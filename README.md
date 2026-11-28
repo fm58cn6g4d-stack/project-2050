@@ -1,5 +1,7 @@
 # Project 2050
 
+For financial decisions, start with the [whole federal budget, year by year](dossiers/foundations/fair-financing/notes/whole-federal-budget.md): current law, the booked plan and their difference, including interest, deficits and public debt. The plan's incremental general-fund margin is a separate account, not an overall federal surplus. The [strategic recommendation register](dossiers/foundations/fair-financing/strategy-review.md) tracks proposed changes, inherited work and validation status; proposals there are not adopted policy.
+
 A country where people have security, time and real power, argued honestly and specified well enough to build. The working plan is [`charter/PLAN.md`](charter/PLAN.md); progress is on [`charter/PROGRESS.md`](charter/PROGRESS.md); how agents work is in [`charter/STANDARDS.md`](charter/STANDARDS.md).
 
 | Folder | Holds |
