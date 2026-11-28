@@ -19,7 +19,7 @@ Status distinguishes a recommendation from authorization to adopt it. All rows a
 
 | ID | Recommendation / deliverable | Status | Next action |
 | --- | --- | --- | --- |
-| R01 | Annual whole-federal-budget current law / booked plan / difference: revenue, primary spending and balance, interest, total spending, deficit, public debt, dollars and GDP shares | Implemented and validated locally; publication blocked | Report and CSV generated, six focused tests and full repository checks passed; publish when write access returns and obtain eligible independent review |
+| R01 | Annual whole-federal-budget current law / booked plan / difference: revenue, primary spending and balance, interest, total spending, deficit, public debt, dollars and GDP shares | Implemented and validated; draft PR #517 | Report and CSV generated, six focused tests and full repository checks passed; obtain eligible independent review of #517; let the gate merge it |
 | R02 | Reconcile stale financing, housing and care summaries | Partly done: board and settlement opening | Continue the dossier audit; identify current adopted commitment before rewriting each summary; historical options stay explicitly historical |
 | R03 | 2029–32 legislative and household-delivery sequence | Queued | Include narrow-majority, procedural-failure and later-loss-of-control branches; distinguish enactment and delivery |
 | R04 | Complete household incidence for omitted adopted provisions | Queued | Transportation taxes and latest housing change first; reconcile every adopted line before claiming completeness |
@@ -36,7 +36,7 @@ Status distinguishes a recommendation from authorization to adopt it. All rows a
 | R15 | Early democratic/labor institutions; delivery-focused competition, innovation and small-business agenda | Queued | Protect enabling institutions and scope new work around concrete bottlenecks |
 | R16 | No-later-VAT, legal/revenue-loss and health-cost contingencies | Queued | Apply joint downside tests; name financing and commitment choices without weakening D3/D4 |
 | R17 | VAT rebate response to current income shocks and household size | Queued | Compare burden and cost of current-income updates and phase-out alternatives |
-| R18 | Compact Espen decision batch and Monday handoff | Initial handoff prepared; later decision batch queued | Exact Monday hand-back time/timezone pending; publishing blocked; no temporary schedule created |
+| R18 | Compact Espen decision batch and Monday handoff | Initial handoff prepared; later decision batch queued | Exact Monday hand-back time/timezone pending; draft PR #517 published; no temporary schedule created |
 | R19 | Practitioner and affected-person scrutiny before a full public release | Queued | Prepare review questions and material; do not contact anyone without Espen's authorization |
 | R20 | Joint tax-stack, avoidance, legal and administrative review | Queued | Assess actual yield and incidence across corporate, wealth, capital, payroll and income taxes; do not assume additional top-rate increases yield their headline amounts |
 | R21 | A few measurable first-term outcomes and household delivery targets | Queued | Use `charter/outcomes.md`; propose targets tied to bank accounts, service access and worker power for Espen to decide, rather than inventing commitments |
@@ -45,7 +45,7 @@ Status distinguishes a recommendation from authorization to adopt it. All rows a
 ## Validation and boundaries
 
 - **R22 finding:** the report uses each year's growing projected nominal GDP, with no plan-induced GDP feedback. FY2029 is explicitly only partly priced in the model card and cash-input register; a complete 2029 governing budget and new program-by-program appropriations choices have not been established. The FAM-1 candidate's old 2029 date must be reconciled to the adopted 2030 start rather than treated as current policy. No fiscal input was changed by this coverage audit.
-- **Access diagnosis refreshed:** installation `173884760` already includes `project-2050` and reports the user's push permission, but Git push (including dry-run) and integration writes still return 403. The exact scope/credential failure remains unverified. Inspect the existing installation's permissions/pending updates and connection authorization; do not assume reselecting an already included repository is sufficient.
+- **Access restored:** Git push, PR creation and a PR comment succeeded after Espen requested another attempt. Draft PR #517 publishes the work; no independent approval or merge is claimed. Installation `173884760` already includes the repository. The earlier 403 cause was not established, so do not claim a particular permission change fixed it.
 
 - **R01 implementation validated:** six focused reporting tests pass; `bash .github/scripts/run-checks.sh` completed with “All checks passed”, no generated-output drift, and 7 toolkit models / 0 errors / 0 warnings. Adopted inputs, recovery-budget JSON/paths and budget/household numerical results are byte-for-byte unchanged against `b41ab8ad`. Subsequent settlement-opening and handoff updates are documentation only. The internal Codex quality check found no reporting-code issues; its stale-board findings were corrected. This is not eligible independent-vendor approval.
 
@@ -54,11 +54,11 @@ Status distinguishes a recommendation from authorization to adopt it. All rows a
 - R01 is reporting only. No adopted tax rate, benefit, spending envelope, D3/D4 rule or debt target changes with it.
 - Codex cannot approve Codex-authored work under current merge policy. Eligible independent review is still required; path ownership may require Claude. Prepare reviewable work while Claude is unavailable and preserve the gate.
 - The old scheduled reviewer/coworker automation remains disabled. No continuing schedule has been created by this register.
-- Initial upstream issue creation and PR-comment claims through the GitHub integration returned HTTP 403; Git push also returned 403. Repository metadata reports the user has push permission, but integration write access could not be verified or recovered. The bounded local claim is November 28, 20:35–21:35 UTC, for the reporting generator, tests, generated report/CSV, rebuild wiring, report links and this register/board. No competing open PRs were present. Record a claim in the task PR when repository writes become available.
+- **Current bounded claim:** PR #517 records November 28 23:25 UTC–November 29 00:10 UTC for board/register publication-status updates only. Initial local work had been preserved while upstream writes returned 403; that publication blocker is resolved. The role and policy boundaries above remain in force.
 
 ## Next working sequence
 
-1. Publish the validated R01 branch/patch when repository write access is restored and obtain eligible independent review. The report is already generated from unchanged booked outputs; do not redo completed implementation or claim it is merged.
+1. Obtain eligible independent review of draft PR #517. The report is already generated from unchanged booked outputs; do not redo completed implementation or claim it is merged.
 2. Recover and complete the inherited SS-1 closure in an isolated task, with all affected accounts and household keys reconciled; refresh R01 after that booking.
 3. Triage inherited small fixes, separating policy/CI inputs from wording-only maintenance.
 4. Complete R04–R06 before asking Espen to choose a financing or governing-sequence revision.
