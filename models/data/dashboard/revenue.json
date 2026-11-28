@@ -638,16 +638,16 @@
  },
  {
   "id": "O1",
-  "option": "Social Security tax on earnings above $250K, with a 2% benefit credit (SS-1)",
+  "option": "Social Security tax on all earnings above the taxable maximum from 2031, no donut, with a 2% benefit credit (SS-1)",
   "channel": "Social Security trust fund",
-  "lo": 3.3,
-  "mid": 3.67,
-  "hi": 3.9,
+  "lo": 3.36,
+  "mid": 3.73,
+  "hi": 3.96,
   "in_base": "No",
   "reaches_middle": "No",
   "legal_risk": "Low",
   "overlap": "Cannot fund general-fund programs",
-  "source": "index/dedicated-funds.md: SSA's 2026 single-year scores (E2.5 base, E2.14 credit) applied from 2031; range estimate"
+  "source": "index/dedicated-funds.md: SSA's 2026 single-year scores (E2.1 base from 2031, the donut closed, DEC-2026-11-27-01; E2.14 credit) applied from 2031; the closed band adds $0.06T to the E2.5 figures; range estimate"
  },
  {
   "id": "O2",

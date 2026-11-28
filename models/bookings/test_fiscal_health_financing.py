@@ -53,6 +53,7 @@ WORK_BOOKING = {2030: -0.3, 2031: -11.0, 2032: -9.0, 2033: -10.2, 2034: -8.4, 20
 WORK_BOOKING_FY2040 = WORK_BOOKING[2040]
 CLI1_STEPDOWN_FY2040 = -10.2    # CLI-1's tail on the decided step-down, FY2040 (cli1_tail.py; memo G25)
 IMM1_ONBUDGET = dict(zip(range(2030, 2040), (0.0, 0.21, 0.41, 0.72, 1.02, 1.12, 1.33, 1.64, 1.84, 1.94)))  # I1 A's yearly change to IMM-1/status (fiscal-years.csv)
+SS1_DONUT = {2031: 3.6, 2032: 2.4, 2033: 1.0}   # SS-1's donut closed from 2031 (DEC-2026-11-27-01): the general fund's income-tax offset on the newly taxed wages (recovery-budget/model.py wage_ss)
 IMM1_ONBUDGET_FY2040 = 2.1      # I1 A: IMM-1's status line on CBO's on-budget figure, FY2040 (DEC-2026-11-25-27; immigration_booking.py)
 
 
@@ -232,7 +233,7 @@ class HealthFinancingBooking(unittest.TestCase):
         before = HF.paths()
         for y in W:     # the rest of the plan's gap before the booking, plus health's first call
             rest = float(before[y]["agenda_gf_primary_bn"]) - HF.need_path(HF.seam())[y]["booked"]
-            self.assertAlmostEqual(paths[y], rest + calls[y] + WORK_BOOKING[y] + IMM1_ONBUDGET[y], delta=6, msg=y)
+            self.assertAlmostEqual(paths[y], rest + calls[y] + WORK_BOOKING[y] + IMM1_ONBUDGET[y] + SS1_DONUT.get(y, 0.0), delta=6, msg=y)
         # with the streams from FY2030 and the steps from 2031, health's own sources exceed its need before 2035
         self.assertTrue(all(calls[y] < 0 for y in range(2030, 2035)))
 
