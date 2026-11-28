@@ -19,8 +19,8 @@ Status distinguishes a recommendation from authorization to adopt it. All rows a
 
 | ID | Recommendation / deliverable | Status | Next action |
 | --- | --- | --- | --- |
-| R01 | Annual whole-federal-budget current law / booked plan / difference: revenue, primary spending and balance, interest, total spending, deficit, public debt, dollars and GDP shares | In progress | Generate from existing booked outputs; validate signs and identities; wire into rebuild and link from settlement summaries |
-| R02 | Reconcile stale financing, housing and care summaries | Queued | Identify current adopted commitment before rewriting each summary; historical options stay explicitly historical |
+| R01 | Annual whole-federal-budget current law / booked plan / difference: revenue, primary spending and balance, interest, total spending, deficit, public debt, dollars and GDP shares | Implemented and validated locally; publication blocked | Report and CSV generated, six focused tests and full repository checks passed; publish when write access returns and obtain eligible independent review |
+| R02 | Reconcile stale financing, housing and care summaries | Partly done: board and settlement opening | Continue the dossier audit; identify current adopted commitment before rewriting each summary; historical options stay explicitly historical |
 | R03 | 2029–32 legislative and household-delivery sequence | Queued | Include narrow-majority, procedural-failure and later-loss-of-control branches; distinguish enactment and delivery |
 | R04 | Complete household incidence for omitted adopted provisions | Queued | Transportation taxes and latest housing change first; reconcile every adopted line before claiming completeness |
 | R05 | Separate earnings, disposable cash and service-inclusive resources; before/after quintile distributions | Queued | Define denominators and populations; do not treat the prior income-equivalent overlay as earnings or national-income shares |
@@ -36,23 +36,25 @@ Status distinguishes a recommendation from authorization to adopt it. All rows a
 | R15 | Early democratic/labor institutions; delivery-focused competition, innovation and small-business agenda | Queued | Protect enabling institutions and scope new work around concrete bottlenecks |
 | R16 | No-later-VAT, legal/revenue-loss and health-cost contingencies | Queued | Apply joint downside tests; name financing and commitment choices without weakening D3/D4 |
 | R17 | VAT rebate response to current income shocks and household size | Queued | Compare burden and cost of current-income updates and phase-out alternatives |
-| R18 | Compact Espen decision batch and Monday handoff | In progress | Record completed work, exact validation, unresolved evidence and genuinely new decisions |
+| R18 | Compact Espen decision batch and Monday handoff | Initial handoff prepared; later decision batch queued | Exact Monday hand-back time/timezone pending; publishing blocked; no temporary schedule created |
 | R19 | Practitioner and affected-person scrutiny before a full public release | Queued | Prepare review questions and material; do not contact anyone without Espen's authorization |
 | R20 | Joint tax-stack, avoidance, legal and administrative review | Queued | Assess actual yield and incidence across corporate, wealth, capital, payroll and income taxes; do not assume additional top-rate increases yield their headline amounts |
 | R21 | A few measurable first-term outcomes and household delivery targets | Queued | Use `charter/outcomes.md`; propose targets tied to bank accounts, service access and worker power for Espen to decide, rather than inventing commitments |
 
 ## Validation and boundaries
 
+- **R01 implementation validated:** six focused reporting tests pass; `bash .github/scripts/run-checks.sh` completed with “All checks passed”, no generated-output drift, and 7 toolkit models / 0 errors / 0 warnings. Adopted inputs, recovery-budget JSON/paths and budget/household numerical results are byte-for-byte unchanged against `b41ab8ad`. Subsequent settlement-opening and handoff updates are documentation only. The internal Codex quality check found no reporting-code issues; its stale-board findings were corrected. This is not eligible independent-vendor approval.
+
 - Earlier chat analysis at `b41ab8ad` checked audit sums, budget identities and mechanical debt comparisons, but did not rerun the full repository suite. It was not a new score or an adopted financing revision.
 - The income-equivalent overlay combined midpoint expanded cash income with decade-average net valued benefits. It was explicitly not earnings, standard after-tax income, or shares of all national income; do not promote it into a canonical result.
 - R01 is reporting only. No adopted tax rate, benefit, spending envelope, D3/D4 rule or debt target changes with it.
 - Codex cannot approve Codex-authored work under current merge policy. Eligible independent review is still required; path ownership may require Claude. Prepare reviewable work while Claude is unavailable and preserve the gate.
 - The old scheduled reviewer/coworker automation remains disabled. No continuing schedule has been created by this register.
-- Initial upstream issue creation and PR-comment claims through the GitHub integration returned HTTP 403. The bounded local claim is November 28, 20:35–21:35 UTC, for the reporting generator, tests, generated report/CSV, rebuild wiring, report links and this register/board. No competing open PRs were present. Record a claim in the task PR when repository writes become available.
+- Initial upstream issue creation and PR-comment claims through the GitHub integration returned HTTP 403; Git push also returned 403. Repository metadata reports the user has push permission, but integration write access could not be verified or recovered. The bounded local claim is November 28, 20:35–21:35 UTC, for the reporting generator, tests, generated report/CSV, rebuild wiring, report links and this register/board. No competing open PRs were present. Record a claim in the task PR when repository writes become available.
 
 ## Next working sequence
 
-1. Finish R01 and make it reviewable, with the report generated from unchanged booked model outputs.
+1. Publish the validated R01 branch/patch when repository write access is restored and obtain eligible independent review. The report is already generated from unchanged booked outputs; do not redo completed implementation or claim it is merged.
 2. Recover and complete the inherited SS-1 closure in an isolated task, with all affected accounts and household keys reconciled; refresh R01 after that booking.
 3. Triage inherited small fixes, separating policy/CI inputs from wording-only maintenance.
 4. Complete R04–R06 before asking Espen to choose a financing or governing-sequence revision.
