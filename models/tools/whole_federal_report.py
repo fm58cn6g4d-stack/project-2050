@@ -82,6 +82,7 @@ def markdown(data, rows, source_hash):
          f'**FY2040: the federal government runs an overall {overall} of ${abs(a["deficit_bn"])/1000:.2f} trillion '
          f'({abs(a["deficit_pct_gdp"]):.2f}% of GDP), compared with an overall {baseline_overall} of ${abs(b["deficit_bn"])/1000:.2f} trillion under current law.** '
          + comparison + ' The primary balance below excludes interest; the overall deficit includes it.', '',
+         '**First-year coverage is incomplete.** FY2029 currently adds only the booked $5B capacity advance. It does not yet include all cash for the passage-effective 2029 child credit, enhanced ACA premium credits and Medicaid restoration, or a complete package of new existing-program appropriations. These omissions are unpriced, not zero; the tables are the booked case, not the completed cost of the latest timing instructions. See the [FY2029 coverage review](fy2029-coverage-review.md).', '',
          '| FY2040, nominal $B | Current law | Booked plan | Plan minus current law |',
          '| --- | ---: | ---: | ---: |']
     for k, label in zip(METRICS, HEADERS):

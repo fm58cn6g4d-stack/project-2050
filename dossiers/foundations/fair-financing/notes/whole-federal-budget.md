@@ -4,6 +4,8 @@ Role: the annual whole-federal-budget report for policy decisions. Status: gener
 
 **FY2040: the federal government runs an overall deficit of $2.21 trillion (4.08% of GDP), compared with an overall deficit of $3.90 trillion under current law.** The plan reduces the annual deficit by $1.69 trillion. The primary balance below excludes interest; the overall deficit includes it.
 
+**First-year coverage is incomplete.** FY2029 currently adds only the booked $5B capacity advance. It does not yet include all cash for the passage-effective 2029 child credit, enhanced ACA premium credits and Medicaid restoration, or a complete package of new existing-program appropriations. These omissions are unpriced, not zero; the tables are the booked case, not the completed cost of the latest timing instructions. See the [FY2029 coverage review](fy2029-coverage-review.md).
+
 | FY2040, nominal $B | Current law | Booked plan | Plan minus current law |
 | --- | ---: | ---: | ---: |
 | Revenue | 9,678.1 | 16,479.1 | 6,801.0 |
