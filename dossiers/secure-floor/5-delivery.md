@@ -55,7 +55,7 @@ Role: section 5 of the secure floor dossier. It says who runs each provision of 
 | Fourth quarter 2032 | The retirement fund's projected shortfall on the 2026 Trustees report [EV-SEC-400]; SS-11.01 covers it if the act's revenue is not yet enough | Treasury; SSA |
 | From 2035 | SS-7.01's trigger reads each Trustees report | SSA's actuaries; Treasury |
 
-**If R1 is late.** The child benefit's tax year moves with it: the benefit takes effect for the first tax year that begins at least six months after enactment, and payments begin within six months (working choice). SNAP's and SSI's dates move to the first fiscal or calendar year after enactment.
+**If R1 is late.** The child benefit remains effective immediately upon passage (DEC-2026-11-28-03); a late bill does not defer entitlement to a later tax year. Identify the first feasible payment run and any catch-up from the passage date in the implementation cash path. SNAP's and SSI's separately specified contingency remains: their dates move to the first fiscal or calendar year after enactment.
 
 **If the 2030 act is late.** SS-11.01 is the piece that cannot wait: if the act has not passed by the end of 2031, a short bill carrying only SS-11.01 moves first (section 8).
 
