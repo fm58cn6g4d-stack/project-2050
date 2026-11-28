@@ -54,7 +54,7 @@ Status distinguishes a recommendation from authorization to adopt it. All rows a
 - R01 is reporting only. No adopted tax rate, benefit, spending envelope, D3/D4 rule or debt target changes with it.
 - Codex cannot approve Codex-authored work under current merge policy. Eligible independent review is still required; path ownership may require Claude. Prepare reviewable work while Claude is unavailable and preserve the gate.
 - The old scheduled reviewer/coworker automation remains disabled. No continuing schedule has been created by this register.
-- **Current bounded claim:** PR #517 records November 28 23:25 UTC–November 29 00:10 UTC for board/register publication-status updates only. Initial local work had been preserved while upstream writes returned 403; that publication blocker is resolved. The role and policy boundaries above remain in force.
+- **Current bounded claim:** PRs #517/#518 record November 28 23:34 UTC–November 29 00:30 UTC for the FY2029 decision/specification work and separate routine reporting/tracker notices. Initial local work had been preserved while upstream writes returned 403; that publication blocker is resolved. The role and policy boundaries above remain in force.
 
 ## Next working sequence
 
