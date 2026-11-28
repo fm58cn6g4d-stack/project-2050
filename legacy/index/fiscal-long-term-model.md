@@ -131,7 +131,7 @@ Reading the tests:
 
 ## FY2029, disclosed (budget choice 3)
 
-Plan totals and the D4 tests keep FY2030-39 (DEC-2026-11-08-05). FY2029 is priced as a separate line, read on the debt path as scenario DEC+FY29 (models/data/inputs/fiscal-fy2029.csv, ASM-FY2029-LINE). Priced: CAP-7S $5.0B. Unpriced, not zero: FAM-1, MOV-29; the file says why for each.
+Plan totals and the D4 tests keep FY2030-39 (DEC-2026-11-08-05). FY2029 is priced as a separate line, read on the debt path as scenario DEC+FY29 (models/data/inputs/fiscal-fy2029.csv, ASM-FY2029-LINE). Priced: CAP-7S $5.0B. Unpriced, not zero: FAM-1, HLT-1, MOV-29; the file says why for each.
 
 | | FY2029 | FY2030 | FY2039 | FY2056 |
 | --- | --- | --- | --- | --- |
