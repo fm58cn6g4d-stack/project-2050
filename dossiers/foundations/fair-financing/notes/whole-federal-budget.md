@@ -201,7 +201,7 @@ Role: the annual whole-federal-budget report for policy decisions. Status: gener
 | 2056 | Booked plan | 32.24 | 31.47 | 0.77 | 4.38 | 35.85 | 3.61 | 109.98 |
 | 2056 | Change | 13.52 | 10.47 | 3.05 | -2.76 | 7.71 | -5.81 | -70.27 |
 
-## Separate reconciliation: the agenda’s incremental general-fund margin
+## Separate reconciliation: the agenda’s incremental general-fund margin (primary, before interest)
 
 The FY2040 incremental general-fund margin is **$413.1B** (positive here means a margin). The whole federal budget has the **$2,207.9B overall deficit** shown above. The incremental margin measures the agenda’s general-fund effect against current law; it excludes the remaining current-law fiscal gap and is not an overall federal surplus. Dedicated-fund surpluses, transfers and reserves also need their own account labels.
 

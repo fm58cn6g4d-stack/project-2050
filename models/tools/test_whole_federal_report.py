@@ -34,6 +34,7 @@ class ReportingTests(unittest.TestCase):
         first = text.index('overall deficit')
         self.assertLess(first,text.index('incremental general-fund margin'))
         self.assertIn('not an overall federal surplus',text)
+        self.assertIn('incremental general-fund margin (primary, before interest)',text)
         self.assertIn('debt held by the public, not gross federal debt',text)
 
     def test_broken_spending_identity_is_rejected(self):

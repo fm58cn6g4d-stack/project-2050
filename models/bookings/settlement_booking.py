@@ -445,7 +445,7 @@ def markdown(r):
          'it. Nominal $B; a positive gap is a shortfall. Project arithmetic on exploratory models, not official scores. '
          '**Start with the [whole federal budget](whole-federal-budget.md): annual current law, booked plan and change, '
          'including interest, deficits and public debt.** The gaps below are the agenda’s incremental general-fund '
-         'account against current law; a negative gap is not an overall federal surplus. '
+         'primary account against current law, before interest; a negative gap is not an overall federal surplus. '
          'Read with [`../2-settlement.md`](../2-settlement.md).', '',
          '## The booked items ($B; − lowers the gap)', '', '| Item | What | Decided by | FY2040 | FY2045 | FY2056 | FY2030-39 |',
          '| --- | --- | --- | --- | --- | --- | --- |']

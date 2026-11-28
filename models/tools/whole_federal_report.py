@@ -104,7 +104,7 @@ def markdown(data, rows, source_hash):
           '| --- | --- |'+' ---: |'*len(METRICS)]
     for r in rows:
         L.append(f'| {r["year"]} | {labels[r["scenario"]]} | '+' | '.join(f'{r[k+"_pct_gdp"]:.2f}' for k in METRICS)+' |')
-    L += ['', '## Separate reconciliation: the agenda’s incremental general-fund margin', '',
+    L += ['', '## Separate reconciliation: the agenda’s incremental general-fund margin (primary, before interest)', '',
           f'The FY2040 incremental general-fund margin is **${margin:,.1f}B** (positive here means a margin). '
           f'The whole federal budget has the **${abs(a["deficit_bn"]):,.1f}B overall {overall}** shown above. '
           'The incremental margin measures the agenda’s general-fund effect against current law; it excludes the '
