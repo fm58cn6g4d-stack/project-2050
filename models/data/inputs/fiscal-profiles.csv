@@ -25,7 +25,7 @@ bill,EDU-4,,out_disc_nondefense,,2,gdp,,,,,
 bill,EDU-5,,out_other_mandatory,,1,cpi,,,,,Pell increment indexed to prices
 bill,EDU-7,,out_other_mandatory,,1,gdp,,,,,Repeal saves from the first year
 bill,EDU-8,,out_disc_nondefense,,2,gdp,,,,,
-bill,SS-1,,out_social_security,,1,special_ss,,,,,"D8 package: net -$4.74T in window (cost $0.19T less own revenue $4.93T); the recovery budget replaces this row with its fund run; after 2039 the benefit credit and CPI-E grow faster than the revenue, so the net saving shrinks ~1.5% a year relative to GDP (estimate)"
+bill,SS-1,,out_social_security,,1,special_ss,,,,,"D8 package: net -$4.80T in window (cost $0.19T less own revenue $4.99T; the donut closed from 2031, DEC-2026-11-27-01); the recovery budget replaces this row with its fund run; after 2039 the benefit credit and CPI-E grow faster than the revenue, so the net saving shrinks ~1.5% a year relative to GDP (estimate)"
 bill,CLI-1,,out_other_mandatory,,1,gdp,,0.8,0.04,,Clean-energy credits; scale down as deployment saturates after 2039 (estimate)
 bill,CLI-2,,out_other_mandatory,,1,gdp,,,,yes,Dividend is paid from the carbon fee; its 20% remainder funds CLI-5 (counted there)
 bill,CLI-3,,out_disc_nondefense,,2,gdp,,,,,

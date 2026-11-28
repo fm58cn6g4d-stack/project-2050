@@ -61,21 +61,21 @@ Delaying C19b/C20 to a three-year 2033–35 phase-in forgoes $0.360T; these rece
 
 | Case | GF primary 2030–39 ($T) | Extra net receipts needed at maturity (% GDP) | FY2040 GF gap ($B) | Total debt/GDP 2056 | FY2056 extra primary adjustment for flat debt/GDP |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Education reference | 3.092 | 1.620% | 673.0 | 184.0% | 4.19% GDP |
-| Recovery: delay C19b/C20 | 3.452 | 1.620% | 673.0 | 185.0% | 4.20% GDP |
-| Recovery downside | 4.692 | 1.928% | 828.4 | 193.6% | 4.56% GDP |
-| Recovery plus housing/service space | 3.953 | 1.801% | 775.5 | 189.6% | 4.41% GDP |
-| Recovery plus housing/service space downside | 5.193 | 2.109% | 930.8 | 198.2% | 4.77% GDP |
-| Replace C19b/C20 plus housing/service space downside | 5.666 | 2.278% | 1014.9 | 202.2% | 4.97% GDP |
+| Education reference | 3.092 | 1.620% | 673.0 | 183.7% | 4.18% GDP |
+| Recovery: delay C19b/C20 | 3.452 | 1.620% | 673.0 | 184.7% | 4.18% GDP |
+| Recovery downside | 4.692 | 1.928% | 828.4 | 193.3% | 4.55% GDP |
+| Recovery plus housing/service space | 3.953 | 1.801% | 775.5 | 189.2% | 4.39% GDP |
+| Recovery plus housing/service space downside | 5.193 | 2.109% | 930.8 | 197.8% | 4.76% GDP |
+| Replace C19b/C20 plus housing/service space downside | 5.666 | 2.278% | 1014.9 | 201.9% | 4.96% GDP |
 
 | Case | Additional net resources phased 2035–44 (% GDP at maturity) | Debt/GDP 2056 after illustrative adjustment |
 | --- | ---: | ---: |
-| Education reference | 3.70% | 114.7% |
-| Recovery: delay C19b/C20 | 3.71% | 115.6% |
-| Recovery downside | 4.03% | 118.1% |
-| Recovery plus housing/service space | 3.89% | 116.7% |
-| Recovery plus housing/service space downside | 4.22% | 119.2% |
-| Replace C19b/C20 plus housing/service space downside | 4.39% | 120.0% |
+| Education reference | 3.69% | 114.6% |
+| Recovery: delay C19b/C20 | 3.69% | 115.5% |
+| Recovery downside | 4.02% | 118.0% |
+| Recovery plus housing/service space | 3.88% | 116.5% |
+| Recovery plus housing/service space downside | 4.21% | 119.0% |
+| Replace C19b/C20 plus housing/service space downside | 4.38% | 119.8% |
 
 The second table solves for nonincreasing debt/GDP in every year 2045–56, with additional net resources phased 2035–44. These are financing requirements after any offsets and protection, not tax rates or scored receipts; SS/HI reforms are not added again. No behavior, inflation or implementation forecast is implied.
 
@@ -87,28 +87,28 @@ Average annual net benefit by quintile, dollars per household. All existing bene
 
 | FY | Q1 | Q2 | Q3 | Q4 |
 | --- | ---: | ---: | ---: | ---: |
-| 2030 | 6,196 | 4,000 | 1,766 | -920 |
-| 2031 | 7,406 | 5,246 | 2,696 | -403 |
-| 2032 | 8,593 | 6,090 | 2,989 | -744 |
-| 2033 | 9,752 | 7,107 | 3,595 | -705 |
-| 2034 | 10,600 | 7,844 | 4,050 | -696 |
-| 2035 | 9,599 | 7,098 | 3,448 | -1,410 |
-| 2036 | 9,538 | 7,057 | 3,364 | -1,627 |
-| 2037 | 10,031 | 7,432 | 3,538 | -1,708 |
-| 2038 | 10,388 | 7,681 | 3,636 | -1,808 |
-| 2039 | 10,802 | 7,998 | 3,802 | -1,855 |
+| 2030 | 6,196 | 4,000 | 1,766 | -923 |
+| 2031 | 7,406 | 5,246 | 2,696 | -407 |
+| 2032 | 8,593 | 6,090 | 2,989 | -748 |
+| 2033 | 9,752 | 7,107 | 3,595 | -709 |
+| 2034 | 10,600 | 7,844 | 4,050 | -700 |
+| 2035 | 9,599 | 7,098 | 3,448 | -1,415 |
+| 2036 | 9,538 | 7,057 | 3,364 | -1,631 |
+| 2037 | 10,031 | 7,432 | 3,538 | -1,713 |
+| 2038 | 10,388 | 7,681 | 3,636 | -1,813 |
+| 2039 | 10,802 | 7,998 | 3,802 | -1,860 |
 
 ## Trust-fund redesign comparisons
 
-Social Security: D8 plus SS-5, with a 0.34-point joint-interaction haircut, needs approximately **2.00 additional payroll points** in the model's 2035–44 phase-in to pass its conservative test (no depletion, terminal reserve ≥ one year's cost, nondeclining final ratio within the engine's tolerance). A rounded **2.0-point** case is compared below. These are additions to the current 12.4% capped-base OASDI rate, split between employer/employee; education uses an uncapped base. Not a joint SSA score.
+Social Security: D8 plus SS-5, with a 0.34-point joint-interaction haircut, needs approximately **1.99 additional payroll points** in the model's 2035–44 phase-in to pass its conservative test (no depletion, terminal reserve ≥ one year's cost, nondeclining final ratio within the engine's tolerance). A rounded **2.0-point** case is compared below. These are additions to the current 12.4% capped-base OASDI rate, split between employer/employee; education uses an uncapped base. Not a joint SSA score.
 
 | SS case | Depletion | Actuarial balance (% payroll) | Conservative solvency test |
 | --- | --- | ---: | --- |
-| D8 | 2062 | -1.60 | False |
-| D8_plus_SS5_joint_haircut | 2073 | -1.04 | False |
-| plus_1_point | 2096 | -0.27 | False |
-| rounded_case | none to 2100 | 0.50 | True |
-| later_2040_case | none to 2100 | 0.34 | False |
+| D8 | 2062 | -1.59 | False |
+| D8_plus_SS5_joint_haircut | 2074 | -1.03 | False |
+| plus_1_point | 2096 | -0.26 | False |
+| rounded_case | none to 2100 | 0.51 | True |
+| later_2040_case | none to 2100 | 0.35 | False |
 
 | Paid leave, high take-up | Loan 2039 ($B) | Loan 2050 ($B) | Loan 2060 ($B) |
 | --- | ---: | ---: | ---: |
