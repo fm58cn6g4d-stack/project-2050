@@ -154,15 +154,31 @@ class Reviews(unittest.TestCase):
         self.assertIn("codex", why)
         self.assertTrue(self.ev([item(review(who="codex t1"), app="chatgpt-codex-connector")], owners=["codex"])[0])
 
-    def test_codex_runs_cannot_review_each_other(self):
-        # A later hourly Codex run is the same recurring worker: not an independent reviewer of Codex's PR.
+    def test_vendor_can_disable_separate_session_review(self):
+        # The opt-out remains supported even though Espen now enables separate Codex sessions.
+        disabled = json.loads(json.dumps(POLICY))
+        disabled["agents"]["codex"]["independent_sessions"] = False
         codex_pr = ("codex", "task-1")
         later_run = item(review(who="codex task-2"), app="chatgpt-codex-connector")
-        self.assertFalse(g.evaluate_reviews([later_run], HEAD, codex_pr, [], POLICY)[0])
+        self.assertFalse(g.evaluate_reviews([later_run], HEAD, codex_pr, [], disabled)[0])
         # Claude sessions stay independent of each other, and Codex can still review Claude's work.
         self.assertTrue(self.ev([item(review(who="claude-code session_B"), app="claude")])[0])
         claude_pr = ("claude-code", "session_A")
         self.assertTrue(g.evaluate_reviews([later_run], HEAD, claude_pr, [], POLICY)[0])
+
+    def test_codex_review_requires_a_distinct_identified_session(self):
+        author = ("codex", "author-task")
+        good = item(review(who="codex reviewer-task"), app="chatgpt-codex-connector")
+        self.assertTrue(g.evaluate_reviews([good], HEAD, author, [], POLICY)[0])
+        for who in ("codex author-task", "codex"):
+            with self.subTest(reviewer=who):
+                bad = item(review(who=who), app="chatgpt-codex-connector")
+                self.assertFalse(g.evaluate_reviews([bad], HEAD, author, [], POLICY)[0])
+        self.assertFalse(g.evaluate_reviews([good], HEAD, ("codex", None), [], POLICY)[0])
+        wrong_app = item(review(who="codex reviewer-task"), app="claude")
+        self.assertFalse(g.evaluate_reviews([wrong_app], HEAD, author, [], POLICY)[0])
+        stale = item(review(who="codex reviewer-task", head="b" * 40), app="chatgpt-codex-connector")
+        self.assertFalse(g.evaluate_reviews([stale], HEAD, author, [], POLICY)[0])
 
     def test_commit_time_is_utc(self):
         t = g.commit_time("HEAD")
