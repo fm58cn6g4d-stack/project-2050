@@ -16,6 +16,55 @@ Role: the annual whole-federal-budget report for policy decisions. Status: gener
 | Deficit (+ borrowing) | 3,900.5 | 2,214.9 | -1,685.6 |
 | Public debt | 71,902.5 | 62,025.2 | -9,877.2 |
 
+## How the primary balance reduces borrowing
+
+**A primary surplus reduces the annual deficit once.** The whole-government identity is net interest minus the primary balance = the overall deficit. A negative primary balance is a primary deficit and adds to borrowing. The agenda’s incremental general-fund margin is already part of the plan’s primary change; subtracting that margin again would double-count the saving.
+
+In FY2040: $2,411.4B net interest − ($196.5B primary balance) = $2,214.9B overall deficit.
+
+| FY2040 bridge from current law, nominal $B | Amount |
+| --- | ---: |
+| Current-law overall deficit | 3,900.5 |
+| Add the agenda’s general-fund primary change | -413.1 |
+| Add other primary effects and account reallocations (residual) | -911.6 |
+| Add the change in net interest | -360.8 |
+| Equals the plan’s overall deficit | 2,214.9 |
+
+Negative changes reduce borrowing; positive changes increase it. The other-primary row is the difference between the unified primary change and the incremental general-fund change; it does not independently rescore individual funds or treat transfers as new resources.
+
+The deficit is the net budget financing requirement, not gross Treasury issuance including debt rollovers. Annual public-debt growth also includes the current-law stock-flow adjustment retained from CBO (for example, financial transactions and cash balances). The bridge CSV checks that debt growth equals the plan deficit plus that adjustment; it does not subtract the primary surplus a second time.
+
+| Annual bridge, nominal $B | Current-law deficit | GF primary change | Other primary residual | Interest change | Plan deficit |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2029 | 2,098.5 | 5.0 | 0.0 | 0.1 | 2,103.5 |
+| 2030 | 2,284.8 | -103.9 | -248.7 | -6.6 | 1,925.5 |
+| 2031 | 2,375.4 | -32.4 | -739.4 | -28.7 | 1,575.0 |
+| 2032 | 2,535.1 | 53.0 | -686.2 | -57.0 | 1,844.9 |
+| 2033 | 2,882.7 | -4.5 | -661.8 | -84.5 | 2,131.8 |
+| 2034 | 2,927.2 | -100.4 | -730.0 | -117.5 | 1,979.3 |
+| 2035 | 2,894.9 | -20.1 | -644.7 | -151.9 | 2,078.2 |
+| 2036 | 3,238.9 | 200.4 | -725.6 | -182.1 | 2,531.6 |
+| 2037 | 3,380.2 | 83.9 | -768.0 | -218.9 | 2,477.3 |
+| 2038 | 3,558.3 | 41.6 | -811.4 | -257.9 | 2,530.6 |
+| 2039 | 3,729.9 | -32.3 | -858.6 | -302.6 | 2,536.5 |
+| 2040 | 3,900.5 | -413.1 | -911.6 | -360.8 | 2,214.9 |
+| 2041 | 4,102.4 | -448.1 | -955.6 | -432.5 | 2,266.2 |
+| 2042 | 4,353.0 | -488.3 | -1,002.4 | -512.1 | 2,350.1 |
+| 2043 | 4,580.3 | -535.8 | -1,118.4 | -599.9 | 2,326.1 |
+| 2044 | 4,834.5 | -576.8 | -1,169.2 | -696.0 | 2,392.6 |
+| 2045 | 5,090.3 | -619.2 | -1,240.0 | -800.4 | 2,430.8 |
+| 2046 | 5,357.8 | -666.3 | -1,374.2 | -916.6 | 2,400.7 |
+| 2047 | 5,651.7 | -717.5 | -1,432.9 | -1,042.8 | 2,458.5 |
+| 2048 | 5,950.8 | -763.3 | -1,402.6 | -1,176.4 | 2,608.6 |
+| 2049 | 6,278.2 | -811.9 | -1,459.0 | -1,317.4 | 2,689.8 |
+| 2050 | 6,602.8 | -849.2 | -1,502.7 | -1,469.0 | 2,781.9 |
+| 2051 | 6,967.2 | -879.7 | -1,553.5 | -1,631.1 | 2,902.8 |
+| 2052 | 7,359.8 | -913.8 | -1,697.6 | -1,806.1 | 2,942.2 |
+| 2053 | 7,719.2 | -950.3 | -1,752.3 | -1,992.6 | 3,024.0 |
+| 2054 | 8,135.4 | -991.3 | -1,813.7 | -2,190.9 | 3,139.4 |
+| 2055 | 8,573.0 | -1,028.5 | -1,878.0 | -2,402.5 | 3,264.1 |
+| 2056 | 9,015.5 | -1,071.5 | -1,835.4 | -2,627.1 | 3,481.5 |
+
 ## Scope and reading the signs
 
 - The first two cases are the **entire federal budget**, including existing programs, trust-fund cash flows and net interest. Internal transfers are not new external resources.
@@ -211,6 +260,6 @@ Use “surplus”, “balanced”, “paid for”, or “closes the gap” only 
 
 ## Reproduce and audit
 
-`python3 models/tools/whole_federal_report.py` generates this report and `models/data/whole-federal-budget.csv` from `models/data/recovery-budget.json`. The common rebuild generates it from the newly rebuilt JSON and checks both outputs for drift. No fiscal assumption is selected by the reporting command.
+`python3 models/tools/whole_federal_report.py` generates this report and `models/data/whole-federal-budget.csv` and `models/data/whole-federal-borrowing-bridge.csv` from `models/data/recovery-budget.json`. The common rebuild generates them from the newly rebuilt JSON and checks all three outputs for drift. No fiscal assumption is selected by the reporting command.
 
 Input SHA-256: `ef4bc2ce0ab66b34c1047827df7aed9d287592234bd1cfb1688225b93f4e3bc2`. The source hash identifies the exact model output; a historical source_commit field inside that output is not a claim that the current report was calculated on that old policy snapshot.

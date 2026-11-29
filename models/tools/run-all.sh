@@ -152,6 +152,7 @@ OUT=(
   'recovery-budget.json|models/data/recovery-budget.json'
   'whole-federal-budget.md|dossiers/foundations/fair-financing/notes/whole-federal-budget.md'
   'whole-federal-budget.csv|models/data/whole-federal-budget.csv'
+  'whole-federal-borrowing-bridge.csv|models/data/whole-federal-borrowing-bridge.csv'
   'recovery-budget-paths.csv|models/data/recovery-budget-paths.csv'
   'recovery-budget-audit.csv|legacy/sources/recovery-budget-audit.csv'
   'education-component-reconciliation.csv|legacy/sources/education-component-reconciliation.csv'
