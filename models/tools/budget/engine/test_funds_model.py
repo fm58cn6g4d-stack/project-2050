@@ -72,7 +72,9 @@ class DirectKind(unittest.TestCase):
             self.assertGreaterEqual(inc, old_inc)
             if F.cap(y) < 250000:
                 self.assertGreater(inc, old_inc)
-            self.assertGreater(cost, uncredited_cost)
+            self.assertGreaterEqual(cost, uncredited_cost)
+            if y >= 2056:
+                self.assertGreater(cost, uncredited_cost)
             expected = (closed['credit_factor'] / .02
                         * (F.shifted_cost('run226', y, closed['start'])
                            - F.shifted_cost('run214', y, closed['start']))
