@@ -10,7 +10,7 @@ Espen explained that incremental general-fund reporting had led them to believe 
 
 - **SS-1 completion merged in #520:** the saved `claude/ss1-donut` branch at `c4ebf55dcd013d8d5f152b641abd2b37b1063c1d` was recovered, audited and completed. Changelogs, recorded runs, settlement text, separate household key, external cash/projection reconciliation, focused regressions, toolkit reassessment, full checks and separate-session review are complete. Read the PR and the completion scope below, rather than repeating the saved worker's unfinished list.
 - **Pinned SS-1 audit:** [the audit](notes/ss1-completion-audit.md) preserves the independent examination of the inherited branch and its omitted direct paths; it is provenance, not the final projection. #520 resolves those findings. VAT remains 2.88%; diagnostic 2.97% supersedes the incomplete saved 2.81% solve. No Social Security payroll revenue diversion is authorized.
-- **Chat-analysis coverage:** [the archive index](notes/chat-analysis/README.md) maps the original 21 recommendations, calculation methods, data, resource proxy, widgets and local patch to their durable files and current replacements. R22 and R23 extend the original register. Historical exhibits are explicitly superseded where appropriate; earnings/national-income shares remain unfinished.
+- **Chat-analysis coverage:** [the archive index](notes/chat-analysis/README.md) maps the original 21 recommendations, calculation methods, data, resource proxy, widgets and local patch to their durable files and current replacements. R22–R24 extend the original register. Historical exhibits are explicitly superseded where appropriate; earnings/national-income shares remain unfinished.
 - **Front-door re-pin:** #516 asks for `build_day.py --pin <merge commit>` after merge, with the anchor lock and preview rebuilt. Public release still requires Espen's review. Fix reporting scope before advancing misleading public claims.
 - **Small fixes:** retain the board's day-page test wiring, stale clean-power cost text, MOD-immigration contribution-rate/income-share mix-up, agenda status fixes, and dynamic double-counting notes. Changes to adopted inputs or `.github/` use their tier-3 route; do not combine them silently with reporting work.
 
@@ -37,12 +37,13 @@ Status distinguishes a recommendation from authorization to adopt it. All rows a
 | R15 | Early democratic/labor institutions; delivery-focused competition, innovation and small-business agenda | Queued | Protect enabling institutions and scope new work around concrete bottlenecks |
 | R16 | No-later-VAT, legal/revenue-loss and health-cost contingencies | Queued | Apply joint downside tests; name financing and commitment choices without weakening D3/D4 |
 | R17 | VAT rebate response to current income shocks and household size | Queued | Compare burden and cost of current-income updates and phase-out alternatives |
-| R18 | Compact Espen decision batch and Monday handoff | Initial handoff prepared; later decision batch queued | Claude handoff reports a November 30 07:30 UTC return check; #517 is merged; hand back the current queue and model scopes, with no Codex continuation schedule |
+| R18 | Compact Espen decision batch and Monday handoff | Initial handoff prepared; later decision batch queued | Espen now sets the November 30 hand-back target at 2 a.m. ET (07:00 UTC); preserve the earlier reported 07:30 UTC trigger as unverified schedule metadata, not the target; hand back current queue and model scopes |
 | R19 | Practitioner and affected-person scrutiny before a full public release | Queued | Prepare review questions and material; do not contact anyone without Espen's authorization |
 | R20 | Joint tax-stack, avoidance, legal and administrative review | Queued | Assess actual yield and incidence across corporate, wealth, capital, payroll and income taxes; do not assume additional top-rate increases yield their headline amounts |
 | R21 | A few measurable first-term outcomes and household delivery targets | Queued | Use `charter/outcomes.md`; propose targets tied to bank accounts, service access and worker power for Espen to decide, rather than inventing commitments |
 | R22 | Complete the FY2029/FY2030 governing-budget bridge, including increases to existing programs | Governing sequence and working cash scenarios merged in #518; booking/allocation pending | See [FY2029 coverage review](notes/fy2029-coverage-review.md); distinguish adopted-but-unbooked cash, new acceleration choices, and additional appropriations above baseline; do not read the booked $5B advance as a completed first-year budget |
 | R23 | Distinguish debt held by the public from gross federal debt | Public debt is explicitly labeled; gross-debt reconciliation queued | The user asked for total debt. Add gross debt only after reconciling all intragovernmental holdings; do not relabel public debt or add selected fund reserves as if they were the entire difference |
+| R24 | Full federal appropriations/outlays and detailed-revenue integration, with an interactive policy-overlay explorer | Requested by Espen; scoped, implementation queued | [Implementation brief](notes/federal-budget-integration.md): reconcile actual/enacted/projected baseline detail, layer policy changes without double counting, and show annual/selectable-decade totals; begin with R22, then full model and interface |
 
 ## Validation and boundaries
 
@@ -59,11 +60,12 @@ Status distinguishes a recommendation from authorization to adopt it. All rows a
 
 ## Next working sequence
 
-1. #517–#521 are merged. Keep the current reports visible and finish the archival coverage check without reopening the completed SS-1 or review work.
+1. #517–#522 are verified merged. Keep the current reports and archive index visible. Record R24’s full-budget explorer scope; do not reopen completed SS-1, borrowing or archival work.
 2. Reconcile R22's cash assumptions and allocate FY2029 existing-program options; the reviewed working estimates already trace carryover, interest and debt. Audit already-decided early receipts without inventing offsets. Book adopted early relief through all affected accounts once; preserve explicit warnings until complete.
 3. Triage inherited small fixes, separating policy/CI inputs from wording-only maintenance.
 4. Complete R04–R06 before asking Espen to choose a financing or governing-sequence revision.
 5. Present R07–R17 in bounded decision memos; carry adopted decisions through the normal approval route.
+6. Advance R24’s staged account/revenue integration and explorer alongside the established toolkit sequence. Its first-year foundation uses R22; a complete explorer is not a prerequisite for delivering or booking already-authorized relief.
 
 
 ### SS-1 completion update
