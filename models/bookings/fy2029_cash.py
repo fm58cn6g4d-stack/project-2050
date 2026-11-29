@@ -46,12 +46,16 @@ def health_anchor():
     growth = original['net_sub_2031'] / original['net_sub_2030']
     # Preserve the representative 2032 payer cells, but use 2029 restoration counts.
     # This is a backcast, not a rebuilt 2029 population baseline.
-    i = dict(original)
-    ph32 = (i['law_unins_2029'] + (i['law_unins_2034'] - i['law_unins_2029']) * (h.YEAR - 2029) / 5)
-    i['law_mcd_unins_2034'] *= i['law_unins_2029'] / ph32
-    for key in ('credits_insured', 'mkt_insured'):
-        n29 = max(0, i[key + '_2030'] - (i[key + '_2035'] - i[key + '_2030']) / 5)
-        i[key + '_2030'] = i[key + '_2035'] = n29
+    def counts_at(year):
+        i = dict(original)
+        ph32 = (i['law_unins_2029'] + (i['law_unins_2034'] - i['law_unins_2029']) * (h.YEAR - 2029) / 5)
+        ph_year = i['law_unins_2029'] + (i['law_unins_2034'] - i['law_unins_2029']) * (year - 2029) / 5
+        i['law_mcd_unins_2034'] *= ph_year / ph32
+        for key in ('credits_insured', 'mkt_insured'):
+            count = max(0, i[key + '_2030'] + (i[key + '_2035'] - i[key + '_2030']) * (year - 2030) / 5)
+            i[key + '_2030'] = i[key + '_2035'] = count
+        return i
+    i = counts_at(2029)
     base = h.build_base(i)
     def cost(p, inputs=i):
         return h.run(inputs, p, base)['federal']['net_change_bn'] * scale30 / growth
@@ -61,7 +65,8 @@ def health_anchor():
     with_medicaid = cost({'restore_credits': 1, 'restore_medicaid': 1})
     all_restore = cost({'restore': 1})
     # January 2030 uses 2030 counts; full annual spending, not the old half-strength year.
-    full30 = h.run(original, {'restore': 1})['federal']['net_change_bn'] * scale30
+    full30_result = h.run(counts_at(2030), {'restore': 1}, base)
+    full30 = full30_result['federal']['net_change_bn'] * scale30
     old30 = json.loads((ROOT / 'models/tools/health-coverage/results.json').read_text())['fy2030_39']['restore']['series'][0]['federal_bn']
     return dict(existing_aca_annual2029_bn=existing,
                 new_aca_annual2029_bn=credits - existing,
@@ -69,6 +74,7 @@ def health_anchor():
                 marketplace_rules_annual2029_bn=all_restore - with_medicaid,
                 total_mature2029_bn=all_restore,
                 total_mature2030_bn=full30, old_calendar2030_bn=old30,
+                restored2030_flow_millions={f['label']: f['millions'] for f in full30_result['flows']},
                 growth_2030_over2029=growth)
 
 
@@ -144,10 +150,15 @@ def health_flows(anchor, passage=4, enrollment_months=6, scale=1.0):
 def child_delivery(passage=4):
     # Existing dossier anchors, nominal CY2030: ID reach2.5, records/admin1.5,
     # offset protection2, territories2; safe harbor1 is paid at filing.
-    annual = (2.5 + 1.5 + 2 + 2) / 1.023
+    monthly_annual = (2.5 + 2 + 2) / 1.023
+    admin_annual = 1.5 / 1.023
     delta = {}
     for month in range(passage, 13):
-        add(delta, 2029, month, annual / 12)
+        add(delta, 2029, month, monthly_annual / 12)
+        # FY2030 already has a FULL fiscal-year admin allocation, unlike the
+        # monthly ID/protection/territory profiles. Add only new FY2029 admin.
+        if month < 10:
+            add(delta, 2029, month, admin_annual / 12)
     delta[2030] = delta.get(2030, 0) + (13 - passage) / 12 / 1.023
     return delta
 

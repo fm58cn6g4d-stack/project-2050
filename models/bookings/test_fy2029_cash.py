@@ -81,7 +81,23 @@ class ScenarioResults(unittest.TestCase):
         h=self.d['health']
         self.assertAlmostEqual(sum(h[k] for k in ('existing_aca_annual2029_bn','new_aca_annual2029_bn',
                                'medicaid_annual2029_bn','marketplace_rules_annual2029_bn')),h['total_mature2029_bn'])
-        self.assertAlmostEqual(h['total_mature2030_bn'],2*h['old_calendar2030_bn'],places=2)
+        self.assertGreater(h['total_mature2030_bn'],h['old_calendar2030_bn'])
+
+    def test_2030_health_run_actually_uses_2030_coverage_counts(self):
+        h=c.module('cash29_count_health','models/tools/health-coverage/model.py')
+        i=h.central(h.load_inputs())
+        flows=self.d['health']['restored2030_flow_millions']
+        self.assertAlmostEqual(flows['restore: enhanced credits'],i['credits_insured_2030'],places=4)
+        self.assertAlmostEqual(flows['restore: marketplace provisions'],i['mkt_insured_2030'],places=4)
+        loss30=i['law_unins_2029']+(i['law_unins_2034']-i['law_unins_2029'])/5
+        self.assertAlmostEqual(flows['restore: Medicaid'],i['law_mcd_unins_2034']*loss30/i['law_unins_2034'],places=4)
+
+    def test_existing_full_fy2030_admin_is_not_added_a_second_time(self):
+        path=c.child_delivery(passage=4)
+        # October–December monthly items plus filing-season safe harbor only.
+        expected=(2.5+2+2)/1.023/4 + .75/1.023
+        self.assertAlmostEqual(path[2030],expected)
+        self.assertAlmostEqual(path[2029],(2.5+1.5+2+2)/1.023/2)
 
     def test_child_calibration_reproduces_the_existing_net_anchor(self):
         hh=self.d['household'];g=self.d['cases']['april']['child']['gross_annual2029_bn']
