@@ -1,0 +1,126 @@
+{
+  "role": "Integrity inventory of original local chat-analysis artifacts; historical, not current policy or financial outputs",
+  "base_analysis_commit": "b41ab8ad114eb294cba8b1868dbf5230616c61ac",
+  "files": [
+    {
+      "path": "originals/output/budget.html",
+      "bytes": 12554,
+      "sha256": "202e2838ec90a5e23c0c38d7249a5e186f70c67a029ac566d3ead96e0e827e91"
+    },
+    {
+      "path": "originals/output/fy2029-cash-picture.html",
+      "bytes": 99008,
+      "sha256": "24c70934c01d164957d76dd2e5d8c3c65da9b034f453cb871b2821c87d0401af"
+    },
+    {
+      "path": "originals/output/households.payload",
+      "bytes": 3487,
+      "sha256": "4fea303bc23a8a519ee02a2743d82554b8cdefd32bf59203dfa04223b7077ab9"
+    },
+    {
+      "path": "originals/output/strategy.payload",
+      "bytes": 1046,
+      "sha256": "986bdcf84a5ed9732b53741ae7bfae7d2f8d9283c07d2fc5779ca87ca5af480b"
+    },
+    {
+      "path": "originals/output/data.json",
+      "bytes": 243920,
+      "sha256": "204f91ad822a219bf7c3677bd5e3020c4c35a88229722a9fd5ec48d9736b625c"
+    },
+    {
+      "path": "originals/output/interim-lead-reporting.patch",
+      "bytes": 148007,
+      "sha256": "24a743b4a956da5218a7bb97c08fc194be3535355ab869aa105cb8dfe2a0228d"
+    },
+    {
+      "path": "originals/output/calculation-log.txt",
+      "bytes": 9309,
+      "sha256": "a460c0e74f63626faf7098108f8ed0bdc0a6b600d70992feea7ede3445586e82"
+    },
+    {
+      "path": "originals/output/money.html",
+      "bytes": 18710,
+      "sha256": "cd6c9916a800e826d0d1ac7868f90338079cb78e83cdbe22011a9e25e0e2c720"
+    },
+    {
+      "path": "originals/output/financial-drivers.csv",
+      "bytes": 44459,
+      "sha256": "326f28b07993035e5d0733d3e18f776f80b3b1054b9c47f22764985e4ade183e"
+    },
+    {
+      "path": "originals/output/households.html",
+      "bytes": 4932,
+      "sha256": "add38309f2ab2bb47062c5f492e2382a5a2d4287f67965dd698b62d7a2f8be46"
+    },
+    {
+      "path": "originals/output/strategy.html",
+      "bytes": 1451,
+      "sha256": "5fe601166029d5ba7ae870f53f381cafd1d226bc9e4b628ebe767f6b943a4dec"
+    },
+    {
+      "path": "originals/output/budget.payload",
+      "bytes": 11233,
+      "sha256": "72309e705ec73f9271ff71c5c3bbc67106e13411acb1bdc70f1ce73087283097"
+    },
+    {
+      "path": "originals/output/budget.csv",
+      "bytes": 20518,
+      "sha256": "4ead1e2da2301714f4fcfc0f0a4df7a676e547db7883054ff640cba7c0ea9a14"
+    },
+    {
+      "path": "originals/output/household-resource-proxy.csv",
+      "bytes": 539,
+      "sha256": "875cd1d1ef04f8fd5dfceeb936a281d7a3f2f57662a100ecc0434ff47979db65"
+    },
+    {
+      "path": "originals/output/funds.payload",
+      "bytes": 7912,
+      "sha256": "1cb5abb2bf3cfdd27ed9f891a2278cb971b809cd77957e6bb01b8f6821f551ed"
+    },
+    {
+      "path": "originals/output/funds.html",
+      "bytes": 9445,
+      "sha256": "ca84052e541dd6044941a50104a273fce3ec7372bc3491e7c3ad8ccccc1d6bc5"
+    },
+    {
+      "path": "originals/output/money.payload",
+      "bytes": 15979,
+      "sha256": "19915597ba3c242bc767ffd6bdbcb63e3ce9020493875ba2abe2d9870c7354dc"
+    },
+    {
+      "path": "originals/output/methods.md",
+      "bytes": 8672,
+      "sha256": "43296377de3f1174235c2ae569141fb1d531dd9d4550326c19d04b7464a87409"
+    },
+    {
+      "path": "originals/analyze.py",
+      "bytes": 8596,
+      "sha256": "5d76680389c2f72882a799f3da150ccee9a4b4f79720383971a9e879591db709"
+    },
+    {
+      "path": "originals/make_charts.py",
+      "bytes": 7223,
+      "sha256": "b5a5c15177f2fc8da010218202a7e21b56dd2dfd27294a65512aad9ad637db22"
+    },
+    {
+      "path": "originals/validate.py",
+      "bytes": 2332,
+      "sha256": "ee880d8be53a4c6b1829fa744044c72f013823e85c4ac2d63868734b3007c3a2"
+    },
+    {
+      "path": "originals/build_cash_visual.py",
+      "bytes": 2670,
+      "sha256": "d04905dcf294f2cd8584d0dff41de1fc766f6682dcaaf82c2a015b833ccc47b1"
+    },
+    {
+      "path": "originals/test_cash_visual.cjs",
+      "bytes": 3282,
+      "sha256": "5a3d057f04c89218725a38b694bd9ee30c1f6fd1e0b0521b658bf3bd8f95a530"
+    },
+    {
+      "path": "originals/interim-lead-pr-body.md",
+      "bytes": 3869,
+      "sha256": "ea974a31f71e49d0eb4760bf007152f5ca6ef5ece43fe12e16ce01c895f08cac"
+    }
+  ]
+}
