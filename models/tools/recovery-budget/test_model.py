@@ -84,6 +84,26 @@ class BudgetTests(unittest.TestCase):
         self.assertAlmostEqual(r['primary_outlay_change_bn'],-routed['primary_outlay_change_bn'])
         self.assertTrue(any(r['line'].startswith('SS actual') and r['year']==2031 for r in ar))
 
+    def test_offbudget_receipts_and_reserves_are_counted_once(self):
+        from unittest.mock import patch
+        base = self.d['cases']['mixed']
+        for pid in ('IMM-EV-SS', 'WRK-UI-SS', 'IMM-1-SS', 'HX-SS'):
+            with patch.dict(self.u.SSF, {pid: lambda y: (0, 0)}):
+                omitted = M.build_case('omit-'+pid, self.f, self.b, self.m, self.u)
+            self.assertNotAlmostEqual(base['ss']['balance'], omitted['ss']['balance'])
+            for a, b in zip(base['rows'], omitted['rows']):
+                expected = (0 if pid == 'HX-SS' else self.u.SSF[pid](a['year'])[0]
+                            / 100 * self.u.payroll(a['year']) * a['macro_translation'])
+                self.assertAlmostEqual(a['revenue_change_bn'] - b['revenue_change_bn'], expected)
+                # These three external cash effects belong to OASDI, not the GF.
+                self.assertAlmostEqual(a['agenda_gf_primary_bn'], b['agenda_gf_primary_bn'])
+                self.assertAlmostEqual(a['primary_outlay_change_bn'], b['primary_outlay_change_bn'])
+        # The pre-settlement case cannot receive the settlement's HX allocation.
+        with patch.dict(self.u.SSF, {'HX-SS': lambda y: (1e6, 0)}):
+            a = M.build_case('pre', self.f, self.b, self.m, self.u, settlement=False)
+        b = M.build_case('pre', self.f, self.b, self.m, self.u, settlement=False)
+        self.assertEqual(a['ss'], b['ss'])
+
     def test_2029_cash_and_surge_advance_not_free(self):
         ar=self.d['cases']['mixed']['audit']
         advances=[r['primary_outlay_change_bn'] for r in ar if r['line'].startswith('2029 delivery')]

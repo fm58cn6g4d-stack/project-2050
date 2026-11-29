@@ -192,6 +192,10 @@ def build_case(name,f,b,m,u,alternative=False,stress=False,rate_shift=0,broad_ra
     edu=edu_fund(comp,b,f,rate=2 if alternative else SW.get('education_rate_points',1.4),gf_share=0 if alternative else e['gf_share_mixed'],stress=stress,corridor=corridor)
     er={r['year']:r for r in edu['rows']}
     ss_paths=[u.SSF[k] for k in ('SS-1','SS-2','SS-3','SS-4','SS-5')]
+    # These off-budget immigration/work effects are absent from the legacy unified
+    # rows (their ledger links are ON-budget counterparts, not these cash flows).
+    # Include them once in both consolidated receipts and the OASDI projection.
+    ss_paths += [u.SSF[k] for k in ('IMM-EV-SS','WRK-UI-SS','IMM-1-SS')]
     ss_paths += [lambda y:(-ss['joint_interaction_payroll_points'] if y>=2031 else 0,0),
                  lambda y:(ss_fallback(y),0)]
     accounts=lambda y:capacity_accounts(y,b,u,medicare_hi_fraction)
@@ -199,7 +203,10 @@ def build_case(name,f,b,m,u,alternative=False,stress=False,rate_shift=0,broad_ra
         factor=b[y]['gdp']/u.gdp(y) if translate and y in b else b[2056]['gdp']/u.gdp(2056) if translate else 1
         return accounts(y)[key]/factor
     ss_paths += [lambda y:(0,100*fund_dollars(y,'oasdi')/u.payroll(y))]
-    sr=u.run_ss(ss_paths)
+    # HX/HEX receipts already enter through the tax ledger; only their reserve
+    # projection is missing here. social_security_part() routes their account
+    # below. Adding HX-SS to ss_paths would double consolidated revenue.
+    sr=u.run_ss(ss_paths + ([u.SSF['HX-SS']] if settlement else []))
     # Internal HI grant: improves that account, never consolidated external resources.
     his=u.HIS
     hlt6_fraction=st['hi_health_savings_fraction'] if stress else 1
@@ -444,7 +451,7 @@ def household_diagnostic(d,f,b,m,u):
             for r in d['education_components']:
                 if r['year']==y:add(y,r['increment_over_current_law_bn'], 'childcare' if r['component']=='care' else 'meals' if r['component']=='meals' else 'education')
             add(y,-a['smi_admin_premiums_bn'],'medicare'); add(y,-ed['receipts'],'wages'); add(y,a['recovery_credit_bn'],'adults')
-            for k,key in [('SS-1','above250k_wages'),('SS-2','inv400k'),('SS-5','surtax')]:
+            for k,key in [('SS-1','ss_above_cap'),('SS-2','inv400k'),('SS-5','surtax')]:
                 add(y,-u.SSF[k](y)[0]/100*u.payroll(y)*scale,key)
             add(y,A['social_security']['joint_interaction_payroll_points']/100*u.payroll(y)*scale if y>=2031 else 0,'inv400k')
             add(y,-ss_fallback(y)/100*u.payroll(y)*scale,'wages_cap')

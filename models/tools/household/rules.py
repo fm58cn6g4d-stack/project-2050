@@ -36,6 +36,17 @@ def afa_child_benefit(u, L):
     return afa - u["t_ctc_total"]
 
 
+def ss_above_cap(u, L):
+    """SS-1's new earnings base, person by person, above today's indexed cap.
+
+    Match payroll()'s 92.35% net self-employment base. Dependent wages are
+    aggregated in the CPS extract, so omit them rather than invent person caps.
+    This is an incidence base, not a new estimate of national receipts.
+    """
+    return sum(max(u['wage_' + p] + .9235 * max(u['se_' + p], 0)
+                   - L['ss_wage_base'], 0) for p in ('h', 's'))
+
+
 def surtax_100k(u, L):
     """C20, the 1-point surtax on income above $100,000 ($200,000 joint), on AGI (a loss, so negative)."""
     line = 200000 if u["t_fs"] == "joint" else 100000
@@ -171,6 +182,6 @@ def cdctc_refundable(u, L, spend_scale=1.0, school_age_netted=0.0):
     return max(credit - u["t_tax_before_credits"], 0.0) if credit > 0 else 0.0
 
 
-RULES = {"afa_child_benefit": afa_child_benefit, "surtax_100k": surtax_100k, "broad_20k": broad_20k,
+RULES = {"ss_above_cap": ss_above_cap, "afa_child_benefit": afa_child_benefit, "surtax_100k": surtax_100k, "broad_20k": broad_20k,
          "inc1_childless_eitc": inc1_childless_eitc, "ssi_exclusions_indexed": ssi_exclusions_indexed,
          "cdctc_refundable": cdctc_refundable}

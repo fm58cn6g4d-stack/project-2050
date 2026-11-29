@@ -42,6 +42,25 @@ def unit(**kw):
     return u
 
 
+class SocialSecurityBase(unittest.TestCase):
+    def test_person_cap_and_closed_donut_band(self):
+        from rules import ss_above_cap
+        L = law(2029)
+        cap = L['ss_wage_base']
+        self.assertEqual(ss_above_cap(unit(wage_h=cap - 1), L), 0)
+        self.assertAlmostEqual(ss_above_cap(unit(wage_h=cap + 1000), L), 1000)
+        # A joint household over the cap is not enough: each person has a cap.
+        self.assertEqual(ss_above_cap(unit(wage_h=.8*cap, wage_s=.8*cap), L), 0)
+        self.assertAlmostEqual(ss_above_cap(unit(wage_h=cap, se_h=10000), L), 9235)
+        self.assertEqual(ss_above_cap(unit(wage_h=cap, se_h=-10000), L), 0)
+        self.assertEqual(P.key_specs()['ss_above_cap']['base'], 'rule:ss_above_cap')
+        self.assertEqual(P.key_specs()['above250k_wages']['method'], 'legacy')
+        rows = {r['id']: r for r in P.read('incidence-rows.csv')}
+        self.assertEqual(rows['O1']['parts'], 'ss_above_cap')
+        for rid in ('HCA', 'HCAg'):
+            self.assertEqual(rows[rid]['parts'], 'above250k_wages')
+
+
 class TaxCases(unittest.TestCase):
     L = law(2025)
 
