@@ -102,7 +102,7 @@ Memo 6 part 1 **C**, part 2 yes to each, part 3 yes; points 11 and 12 yes (`DEC-
 
 | ID | Provision | Key parameters | Agency | Evidence |
 | --- | --- | --- | --- | --- |
-| SS-1.01 | **12.4% on earnings above $250,000** (decided, memo 6 A within C) | From January 2031; the $250,000 line not indexed, so the gap above the wage cap closes over time; a 2% benefit credit on the added taxed earnings. About +2.30 | SSA; Treasury | EV-SEC-447, EV-SEC-449 |
+| SS-1.01 | **12.4% on all earnings above the current-law taxable maximum, with no gap below $250,000** (decided, memo 6 A within C; the donut closed from 2031, `DEC-2026-11-27-01`) | From January 2031; earnings between the taxable maximum (about $226,000 in 2031) and $250,000 are taxed from the start rather than once the maximum passes $250,000 (about 2034); a 2% benefit credit on the added taxed earnings, the closed band included. About +2.31 | SSA; Treasury | EV-SEC-447, EV-SEC-449 |
 | SS-2.01 | **12.4% on net investment income above $400,000, credited to the trust funds** (decided) | From January 2031, unindexed. About +0.99 after the legacy stacking haircut | Treasury (IRS) | EV-SEC-450, EV-SEC-695 |
 | SS-5.01 | **The tax on active S-corporation and partnership income** (decided; Espen, October 26) | SSA's F8 design: active S-corporation holders and limited partners above $200,000 (single) and $250,000 (joint), 12.4 points to the trust funds, from 2031. About +0.87 | Treasury (IRS) | EV-SEC-452, EV-SEC-696 |
 | SS-3.01 | **A minimum benefit at 125% of poverty for 30-year workers** (decided, part 2) | Wage-indexed, from 2031. About −0.11 | SSA | EV-SEC-445, EV-SEC-439 |

@@ -1,6 +1,6 @@
-# SS-1 completion: projection scope and remaining fixes
+# SS-1 completion: scope, reconciliation and limits
 
-Role: the read-only completion audit of Claude's saved donut branch, for the interim lead and returning Claude lead. Status: supported findings; **no correction below is adopted or booked**. The saved source is `claude/ss1-donut` at `c4ebf55dcd013d8d5f152b641abd2b37b1063c1d`; the comparison main is `b41ab8ad114eb294cba8b1868dbf5230616c61ac`. Preserve the saved work. The booked VAT stays 2.88%; the 2.81% goal-B solve is information only.
+Role: the read-only completion audit of Claude's saved donut branch, for the interim lead and returning Claude lead. Status: historical audit of the saved branch, followed by the completion reconciliation below. The saved-branch numbers remain pinned comparisons; they are not the completed plan. The saved source is `claude/ss1-donut` at `c4ebf55dcd013d8d5f152b641abd2b37b1063c1d`; the comparison main is `b41ab8ad114eb294cba8b1868dbf5230616c61ac`. Preserve the saved work. The booked VAT stays 2.88%; the 2.81% goal-B solve is information only.
 
 ## Reproduced scopes
 
@@ -75,3 +75,18 @@ Complete the work in this order:
 ## Audit evidence and limits
 
 The audit used a fresh isolated budget plan run and controlled decompositions on the exact saved source. Six funds tests and five widened revenue-guard tests passed; the widened scan found no newly unclassified revenue decision. The full wrapper was not run for this read-only audit, and no author worktree was edited. The temporary diagnostic scripts are `/tmp/ss1-audit.py`, `/tmp/ss1-audit-before.py` and `/tmp/ss1-audit-credit.py`; they are supporting scratch work, not the durable source of authority. Reproduce from the pinned model functions and recorded cases before adopting a correction.
+
+
+## Completion reconciliation
+
+The completion branch preserves the saved Claude commit and adds the supported fixes. The trace finds that IMM-EV-SS, WRK-UI-SS and IMM-1-SS have separate on-budget counterparts in the legacy rows; their own off-budget cash effects were omitted. They now enter both unified receipts (IMM-1-SS as a net receipt equivalent) and the OASDI projection once. HX/HEX already contain HX-SS receipts; only its reserve projection is added, and the existing general-fund reclassification is retained. The pre-settlement case does not receive that settlement allocation. Regression tests remove each direct path in turn and check reserve effects, consolidated receipts and the unchanged general fund separately.
+
+The corrected integrated result is no depletion through 2100, +0.2455431305 actuarial points, still conservative sustainable=false. Public debt becomes 114.5074% of GDP in FY2040 and 110.2425% in FY2056; the old saved 109.7919% is superseded. The 110% target is now missed, not relaxed; VAT remains 2.88%. The incremental general-fund deficit over FY2030–39 remains $85.4093B. The old 2.81% goal-B solve described above applied to the incomplete scope and must not be presented as the current financing requirement.
+
+A new `ss_above_cap` household key measures the closed band's base separately from Medicare, with hand-checked per-person cap and self-employment cases. The existing estimated credit scaling is retained and tested. CPS top coding, aggregated dependent earnings, static incidence keys and the net legal-status score remain disclosed limitations.
+
+The corrected goal-B VAT solve is **2.97%**, compared with the saved incomplete scope’s 2.81%. This is information about the financing gap, not an adopted increase: the booked VAT remains 2.88%.
+
+On the integrated fiscal-year/GDP basis, the three external paths reduce FY2030–39 receipts by $41.837B (IMM-EV-SS) and $43.288B (WRK-UI-SS), offset by a $22.224B net receipt-equivalent gain (IMM-1-SS): about $62.9B net lower receipts. These are separate from their on-budget counterparts.
+
+The direct-path inputs encode nominal dossier/settlement dollars divided by Trustees payroll, not policy rates to scale again. The integrated bridge converts them into native reserve units by dividing by its GDP translation factor; its fiscal multiplication then recovers the encoded nominal dollars. HX is reserve-only. Beyond FY2056 the factor is held at FY2056 while the existing payroll-share tails continue. Per-year regression identities cover both cash and reserves; the initial unconverted diagnostic above remains a pinned audit comparison, not the completed result.

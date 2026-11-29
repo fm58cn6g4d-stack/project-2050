@@ -1,6 +1,6 @@
 # Stage G: the financing settlement
 
-Role: the plan’s financing package and account allocation. Status: **booked through stage G step 12 (#516): G24 B, G30 and PH-3, after G29 A in #515.** Start with the [whole federal budget](notes/whole-federal-budget.md), which shows annual current law, the booked plan and their difference, including interest, overall deficits and public debt. An incremental general-fund margin is not an overall federal surplus. The **current settlement figures are in part 9** below and [the generated booking note](notes/booking-results.md); adopted choices are in `models/data/inputs/settlement.json`. The health fund follows its adopted G27 A rule, and G29 A credits Social Security’s payroll share to its trust funds from the start. Earlier parts retain preceding booking comparisons and superseded figures; they do not override part 9.
+Role: the plan’s financing package and account allocation. Status: **booked through stage G step 12, with the SS-1 closure and OASDI reconciliation in budget 0.9.0.** Start with the [whole federal budget](notes/whole-federal-budget.md), which shows annual current law, the booked plan and their difference, including interest, overall deficits and public debt. An incremental general-fund margin is not an overall federal surplus. The **current settlement figures are in part 9** below and [the generated booking note](notes/booking-results.md); adopted choices are in `models/data/inputs/settlement.json`. The health fund follows its adopted G27 A rule, and G29 A credits Social Security’s payroll share to its trust funds from the start. Earlier parts retain preceding booking comparisons and superseded figures; they do not override part 9 or the SS-1 reconciliation below it.
 
 **Naming:** "step 7" is stage G's booking step. "G1" to "G14" are the memos in [`memos/`](memos/README.md). The ledger's revenue rows with the same names are called "row G6" and so on; a bare "G6" is a memo.
 
@@ -347,7 +347,7 @@ These add one published page per release and one table a year to reports that al
 
 ## Part 9. G24 B and PH-3 booked (stage G step 12)
 
-Espen decided G29.1 (option 1, `DEC-2026-11-28-01`) and a principle with it: every revenue source the plan has decided is booked wherever the models report it, "so the ongoing accounting is accurate when we're talking about the next set of policy decisions". This part books G24 B's decided sources (`DEC-2026-11-25-14`, `-15`, `-16`; G30, `DEC-2026-11-26-04`) and G17 B's PH-3 hold (`DEC-2026-11-25-03`, a ceiling in law by G25.2, `-18`). No new tax and no rate change. Figures: [`notes/booking-results.md`](notes/booking-results.md) and [`notes/debt-gap-results.md`](notes/debt-gap-results.md); budget model 0.8.0.
+Espen decided G29.1 (option 1, `DEC-2026-11-28-01`) and a principle with it: every revenue source the plan has decided is booked wherever the models report it, "so the ongoing accounting is accurate when we're talking about the next set of policy decisions". This part books G24 B's decided sources (`DEC-2026-11-25-14`, `-15`, `-16`; G30, `DEC-2026-11-26-04`) and G17 B's PH-3 hold (`DEC-2026-11-25-03`, a ceiling in law by G25.2, `-18`). No new tax and no rate change. Figures: [`notes/booking-results.md`](notes/booking-results.md) and [`notes/debt-gap-results.md`](notes/debt-gap-results.md); budget model 0.9.0. The current figures include the SS-1 closure and OASDI cash/projection reconciliation explained below; earlier option comparisons remain historical.
 
 | Item | What | Decided by | FY2035 | FY2040 | FY2056 | FY2030-39 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -360,22 +360,22 @@ Espen decided G29.1 (option 1, `DEC-2026-11-28-01`) and a principle with it: eve
 
 $B; − lowers the gap. Together $499.3B in FY2040: the three steps $313.0B, the VAT net of its rebate $186.3B. PH-3 saves $23.0B in FY2038 and $24.2B in FY2039, measured on CLI-1's corrected tail (the same as `fiscal_revision.py` assumed).
 
-**How they are priced.** `models/bookings/fiscal_revision.py` `booking()`: the sources' paths as in memo G24's mix 2, and the VAT at the decided 2.88%, not re-solved each run. Its own solve, on the plan without these items (`model.without_items`), still gives 2.88% on goal B (`test_fiscal_revision.py`); without that step the rate would solve to zero against itself. `settlement_booking.py` writes them as settlement items S12-S17.
+**How they are priced.** `models/bookings/fiscal_revision.py` `booking()`: the sources' paths as in memo G24's mix 2, and the VAT at the decided 2.88%, not re-solved each run. Its own solve, on the plan without these items (`model.without_items`), now gives 2.97% on goal B (information only; the booked VAT remains 2.88%) (`test_fiscal_revision.py`); without that step the rate would solve to zero against itself. `settlement_booking.py` writes them as settlement items S12-S17.
 
 ### The general fund and debt, restated
 
 | $B | FY2030 | FY2033 | FY2035 | FY2036 | FY2037 | FY2038 | FY2039 | **FY2040** | FY2042 | FY2045 | FY2050 | FY2056 | FY2030-39 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Part 8 (G29 A with R2) | −104 | −6 | 57 | 361 | 361 | 352 | 290 | **86** | 49 | −19 | −133 | −189 | 1,226 |
-| **Booked now** (G24 B and PH-3) | **−104** | **−6** | **−20** | **200** | **84** | **42** | **−32** | **−413** | **−488** | **−619** | **−849** | **−1,072** | **79** |
+| **Booked now** (G24 B, PH-3 and SS reconciliation) | **−104** | **−5** | **−20** | **200** | **84** | **42** | **−32** | **−413** | **−488** | **−619** | **−849** | **−1,072** | **85** |
 
-- **The general fund closes in FY2035 and every year from FY2039.** FY2036-38 stay short ($200.4B, $83.9B, $41.6B): the VAT is still phasing in and the deduction limits and the outside fix start in FY2037, the surtax in FY2040. The decade (FY2030-39) is $78.5B short, against $1,225.9B. From FY2040 the general fund runs a surplus ($413.1B in FY2040, $1,071.5B in FY2056): G24 B was sized for the debt goal, not for the general fund's yearly test.
-- **Debt** is 114.5% of GDP in FY2040, 113.3% in FY2045, 111.4% in FY2050 and **110.0% in FY2056**, the decided goal (G23 B, `DEC-2026-11-25-13`), against 117.8%, 121.4%, 124.5% and 129.3% in part 8.
-- **The health fund, its rate path and Social Security don't move.** The health contribution isn't used to fill the general fund (`DEC-2026-11-25-12`), and no Social Security payroll tax leaves the trust funds (G29 A).
+- **The general fund closes in FY2035 and every year from FY2039.** FY2036-38 stay short ($200.4B, $83.9B, $41.6B): the VAT is still phasing in and the deduction limits and the outside fix start in FY2037, the surtax in FY2040. The decade (FY2030-39) is $85.4B short, against $1,225.9B. From FY2040 the agenda has an incremental general-fund primary margin before interest ($413.1B in FY2040, $1,071.5B in FY2056). These are not overall federal surpluses; the whole-budget report includes interest and continuing annual borrowing.
+- **Debt** is 114.5% of GDP in FY2040, 113.4% in FY2045, 111.6% in FY2050 and **110.2% in FY2056**, above the unchanged 110% goal (G23 B, `DEC-2026-11-25-13`), against 117.8%, 121.4%, 124.5% and 129.3% in part 8.
+- **The health fund and its rate path do not move. Social Security is reconciled below:** the integrated projection has no depletion through 2100 and +0.2455 actuarial points, but still fails its conservative sustainability criterion. The health contribution isn't used to fill the general fund (`DEC-2026-11-25-12`), and no Social Security payroll tax leaves the trust funds (G29 A).
 
 ### Households
 
-- **D3** (scenario Q-G, FY2030-39 average, $ a household a year; the VAT reaches FY2035-39, the deduction limits and the outside fix FY2037-39): Q1 +14,626, Q2 +12,501, Q3 +10,641, **Q4 +4,435**, Q5 −67,982 (part 8: +14,782, +12,855, +11,281, +5,525, −65,283). Every fifth below the top stays ahead. The new rows: the VAT gross on consumption (`VATg`), its rebate on adults phased out by G30 (`VATRg`, the new `vat_rebate` key), the deduction limits and the outside fix on the surtax key (`DEDg`, `OUTg`).
+- **D3** (scenario Q-G, FY2030-39 average, $ a household a year; the VAT reaches FY2035-39, the deduction limits and the outside fix FY2037-39): Q1 +14,626, Q2 +12,501, Q3 +10,641, **Q4 +4,609**, Q5 −68,360 (part 8: +14,782, +12,855, +11,281, +5,525, −65,283). Every fifth below the top stays ahead. The new rows: the VAT gross on consumption (`VATg`), its rebate on adults phased out by G30 (`VATRg`, the new `vat_rebate` key), the deduction limits and the outside fix on the surtax key (`DEDg`, `OUTg`).
 - **The revenue-mix test passes at 61%** over FY2030-39 (65% in part 8; the rule asks more than half). The VAT counts at its general-fund yield, net of the 25% income and payroll offset, as the screens counted it.
 - **Take-home** (FY2040, everything counted, `fiscal_revision.TakeHome`): **54.6% of workers come out ahead**, 95.4% below 200% of poverty (69.0% and 99.5% without G24 B). Memo G24 gave about 50.7% for B at 4.9% before G30; G30's rate puts it here. Both stay well under the 85-90% target, as Espen chose with G24 B; the method reads a VAT about 2 points low.
 
@@ -389,3 +389,14 @@ $B; − lowers the gap. Together $499.3B in FY2040: the three steps $313.0B, the
 - **The take-home test:** `models/tools/health_cost_review.py` through `take_home_vat.py` at each base rate with no VAT (`budget_scan.take_home`).
 - **Sources for the options:** memos G1-G14; the stack note's cap menu (`../notes/stack-2026-11-16.md` part 4); `health-household-contribution.md` sections 2 and 8; `3-budget-scan.md` and its evidence (EV-FIN-001 on); care memo 17 (option 7); the housing dossier's section 6.
 - **Health's first call:** `models/tools/health_booking.py` `first_call()`.
+
+
+## SS-1 closure and OASDI account reconciliation
+
+SS-1 taxes all covered earnings above the indexed current-law taxable maximum from January 2031, closing the former gap below $250,000 and crediting the added earnings on the existing estimated 2% benefit rule (`DEC-2026-11-27-01`). The integrated case now includes the adopted E-Verify, unemployment-tax and legal-status off-budget effects, plus HX's already-booked OASDI receipts in its reserve projection. The first three change consolidated cash once; HX changes its reserve projection without adding receipts a second time.
+
+With the VAT held at 2.88%, public debt is 114.5% of GDP in FY2040 and 110.2% in FY2056. The 110% goal is missed; the target is unchanged. The saved donut-only result of 109.8% omitted other adopted OASDI cash effects and is superseded. The FY2030–39 incremental general-fund deficit is $85.4B; the whole federal budget still runs deficits. Use the [whole-budget report](notes/whole-federal-budget.md) for annual borrowing and debt, rather than interpreting a general-fund primary margin as a federal surplus.
+
+The integrated OASDI projection has no depletion through 2100 and an actuarial balance of +0.2455 percentage points of taxable payroll. It still fails the unchanged conservative sustainability criterion. This is an estimated combined projection, not an SSA package score; the different standalone scope and remaining limits are explained in the [completion audit](notes/ss1-completion-audit.md). Household D3 now uses a separate earnings-above-cap key for SS-1, leaving Medicare's key unchanged.
+
+The corrected goal-B VAT solve is **2.97%**, compared with the saved incomplete scope’s 2.81%. This is information about the financing gap, not an adopted increase: the booked VAT remains 2.88%.

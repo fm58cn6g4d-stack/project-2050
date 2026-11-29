@@ -398,7 +398,7 @@ def report(ctx, d):
                debt={y: round(by[y]['debt_gdp'], 1) for y in (2039, 2040, 2045, 2050, 2056)},
                baseline_debt={y: round(100 * by[y]['baseline_debt_bn'] / by[y]['gdp_bn'], 1) for y in (2039, 2040, 2056)},
                debt_before={y: round(r['debt_gdp'], 1) for r in before['rows'] for y in (r['year'],) if y in (2040, 2056)},
-               summary={k: c['summary'][k] for k in ('ss_depletion', 'ss_actuarial_balance', 'hi_depletion', 'education_depletion')},
+               summary={k: c['summary'][k] for k in ('ss_depletion', 'ss_actuarial_balance', 'ss_sustainable', 'hi_depletion', 'education_depletion')},
                education_reserve_2040=round(next(r['reserve'] for r in c['education']['rows'] if r['year'] == 2040), 1),
                items=[(it['id'], it['line'], it['dec'], round(p[2040], 1), round(p[2045], 1), round(p[2056], 1),
                        round(sum(p[y] for y in K.m.W), 1)) for it, o, p in der],
@@ -469,9 +469,10 @@ def markdown(r):
           '- Debt, %% of GDP: %s (baseline FY2040 %.1f, FY2056 %.1f; before the settlement %.1f and %.1f).' % (
               ', '.join('FY%d %.1f' % kv for kv in r['debt'].items()), r['baseline_debt'][2040], r['baseline_debt'][2056],
               r['debt_before'][2040], r['debt_before'][2056]),
-          '- Social Security: depletion %s, 75-year balance %+.2f%% of payroll. HI (a current-law comparison after 2035): %s. '
+          '- Social Security: depletion %s, 75-year balance %+.2f%% of payroll; conservative sustainability criterion: %s. HI (a current-law comparison after 2035): %s. '
           'The education fund: %s, reserve $%.0fB in FY2040.' % (
-              r['summary']['ss_depletion'] or 'none', r['summary']['ss_actuarial_balance'], r['summary']['hi_depletion'],
+              r['summary']['ss_depletion'] or 'none through 2100', r['summary']['ss_actuarial_balance'],
+              'passes' if r['summary']['ss_sustainable'] else 'fails', r['summary']['hi_depletion'],
               'depletes ' + str(r['summary']['education_depletion']) if r['summary']['education_depletion'] else 'solvent', r['education_reserve_2040']),
           '', '## The backstop (memos G5, G13): the gap if D2 or the wealth tax fails, and the base-rate points that close it', '',
           '| | FY2040 gap | R points | FY2045 gap | R points | FY2056 gap | R points |', '| --- | --- | --- | --- | --- | --- | --- |']

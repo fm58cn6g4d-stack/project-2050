@@ -60,6 +60,28 @@ class DirectKind(unittest.TestCase):
             cls.series = {int(r["year"]): float(r["loss_pct_payroll"]) for r in csv.DictReader(f)}
         cls.first, cls.last = min(cls.series), max(cls.series)
 
+    def test_closed_donut_credits_new_earnings_as_well_as_taxing_them(self):
+        F = self.F
+        closed = dict(F.SSP['SS-1'], threshold=0)
+        donut = dict(closed, threshold=250000)
+        no_credit = dict(closed, credit_factor=0)
+        for y in (2031, 2040, 2056):
+            inc, cost = F.provision_path(closed)(y)
+            old_inc, old_cost = F.provision_path(donut)(y)
+            uncredited_cost = F.provision_path(no_credit)(y)[1]
+            self.assertGreaterEqual(inc, old_inc)
+            if F.cap(y) < 250000:
+                self.assertGreater(inc, old_inc)
+            self.assertGreaterEqual(cost, uncredited_cost)
+            if y >= 2056:
+                self.assertGreater(cost, uncredited_cost)
+            expected = (closed['credit_factor'] / .02
+                        * (F.shifted_cost('run226', y, closed['start'])
+                           - F.shifted_cost('run214', y, closed['start']))
+                        * sum(F.earn_base(0, t) for t in range(closed['start'], y+1))
+                        / sum(F.earn_base(250000, t) for t in range(closed['start'], y+1)))
+            self.assertAlmostEqual(cost - uncredited_cost, expected)
+
     def test_returns_minus_input_and_no_cost(self):
         f = self.F.provision_path(direct(self.first))
         for t, x in self.series.items():

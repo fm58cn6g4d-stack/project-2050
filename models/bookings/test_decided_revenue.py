@@ -5,9 +5,11 @@ decisions, at any given time, are being booked correctly". `models/data/inputs/d
 stage G decision that raises, cuts or rules on revenue, where it is booked (settlement items, switches or the health
 contribution's rate) or why it books nothing (a rule, a goal, a contingent backstop, superseded). The test fails when:
   * a decision from stage G on (dated 2026-11-20 or later) whose headline names a tax, fee, levy, contribution, VAT,
-    surtax or revenue is not in the register (classify it, and book it if it raises money);
+    surtax, revenue, deduction, credit or exclusion is not in the register (classify it, and book it if it raises
+    money; the last three widened in stage G step 13, after the reviewer's note on #516);
   * a register row says booked but its settlement item is missing from settlement-paths.csv or books nothing, or its
-    switch or the health contribution's rate is missing from settlement.json;
+    switch or the health contribution's rate is missing from settlement.json, or its Social Security provision
+    (`funds:<id>`, a payroll tax booked to the trust funds, G29 A) is missing from funds-ss-provisions.csv;
   * a settlement item on the revenue side, or one booked from fiscal_revision.py, is named by no booked row.
 Earlier decisions are booked through the ledger's rows (ledger-revenue.csv), which the ledger checks already cover.
 Run: python3 models/bookings/test_decided_revenue.py
@@ -21,7 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 INPUTS = ROOT / 'models/data/inputs'
 FROM = '2026-11-20'
-KEYWORDS = re.compile(r'\b(VAT|surtax|tax|taxes|fee|fees|revenue|contribution|levy)\b', re.I)
+KEYWORDS = re.compile(r'\b(VAT|surtax|tax|taxes|fee|fees|revenue|contribution|levy|deductions?|credits?|exclusions?)\b', re.I)
 STATUSES = {'booked', 'contingent', 'not_a_source', 'superseded'}
 
 
@@ -43,6 +45,8 @@ class DecidedRevenue(unittest.TestCase):
         cls.doc = json.loads((INPUTS / 'settlement.json').read_text())
         with (INPUTS / 'settlement-paths.csv').open(newline='') as fh:
             cls.paths = {r['id']: max(abs(float(v)) for k, v in r.items() if k.startswith('y')) for r in csv.DictReader(fh)}
+        with (INPUTS / 'funds-ss-provisions.csv').open(newline='') as fh:
+            cls.funds = {r['id']: r for r in csv.DictReader(fh)}
 
     def test_register_rows_are_decisions(self):
         for d, r in self.reg.items():
@@ -57,13 +61,21 @@ class DecidedRevenue(unittest.TestCase):
     def test_booked_rows_are_booked(self):
         for d, r in self.reg.items():
             for b in filter(None, r['booked_as'].split(';')):
-                if b.startswith('switch:'):
+                if b.startswith('funds:'):
+                    self.assertIn(b[6:], self.funds, (d, b))
+                    self.assertIn(d, self.funds[b[6:]]['label'] + self.funds[b[6:]]['basis'], (d, b))   # the row cites its decision
+                elif b.startswith('switch:'):
                     self.assertIn(b[7:], self.doc['switches'], (d, b))
                 elif b == 'health_contribution_base_rate':
                     self.assertIn('path', self.doc[b], d)
                 else:
                     self.assertIn(b, self.paths, (d, b))
                     self.assertGreater(self.paths[b], 0.05, (d, b))   # it books money in some year
+
+    def test_wider_net(self):
+        # stage G step 13: headlines that name only a deduction, credit or exclusion are caught too
+        for h in ('the small business stock exclusion stays', 'the adult credit ends', 'a cap on the deduction'):
+            self.assertTrue(KEYWORDS.search(h), h)
 
     def test_revenue_items_are_registered(self):
         named = {b for r in self.reg.values() for b in r['booked_as'].split(';')}

@@ -123,10 +123,15 @@ def provision_path(p):
     def f(t):
         if t < s: return 0.0, 0.0
         if p["kind"] == "earnings":
+            # threshold 0: every dollar above the current-law taxable maximum is taxed from the start (no donut); E2.1's base
+            # and its cost path (run137). A threshold above the maximum takes E2.5's (run214), the Pareto tail scaling the base.
             inc = rt * earn_base(T, t) * keep
-            cost = shifted_cost("run214", t, s) * rt / 12.4
+            cost = shifted_cost("run137" if T <= cap(s) else "run214", t, s) * rt / 12.4
             if p["credit_factor"]:
-                cost += p["credit_factor"] / 0.02 * (shifted_cost("run226", t, s) - shifted_cost("run214", t, s))
+                # E2.14's credit cost (run226 less run214) is for earnings above $250K; scaled by the earnings credited to
+                # date against E2.14's own, so a lower threshold credits the closed band on the same 2% rule (estimate).
+                sc = sum(earn_base(T, u) for u in range(s, t + 1)) / sum(earn_base(250000, u) for u in range(s, t + 1))
+                cost += p["credit_factor"] / 0.02 * (shifted_cost("run226", t, s) - shifted_cost("run214", t, s)) * sc
             return inc, cost
         if p["kind"] == "nii": return rt * nii_base(T, t) * keep, 0.0
         if p["kind"] == "passthrough": return rt / 12.4 * sinc("run259", max(t, run_start("run259"))) * keep, 0.0
@@ -179,7 +184,8 @@ ss_window_gross = {i: sum(SSF[i](t)[0] / 100 * payroll(t) for t in W) / 1000 for
 def ledger_sum(expr): return sum(REV[x.strip()]["mid"] for x in expr.split("+")) if expr else None
 
 # validation: SSA's own provisions rebuilt from the same bases, at SSA's parameters and start years
-VALID = [("run214", "E2.5: 12.4% above $250K, 2027, no credit", dict(kind="earnings", rate=12.4, threshold=250000, start=2027, credit_factor=0, extra_haircut=0)),
+VALID = [("run137", "E2.1: 12.4% on all earnings above the maximum, 2027, no credit", dict(kind="earnings", rate=12.4, threshold=0, start=2027, credit_factor=0, extra_haircut=0)),
+         ("run214", "E2.5: 12.4% above $250K, 2027, no credit", dict(kind="earnings", rate=12.4, threshold=250000, start=2027, credit_factor=0, extra_haircut=0)),
          ("run220", "E2.17: 12.4% above $400K, 2027, no credit", dict(kind="earnings", rate=12.4, threshold=400000, start=2027, credit_factor=0, extra_haircut=0)),
          ("run226", "E2.14: 12.4% above $250K, 2028, 2% credit", dict(kind="earnings", rate=12.4, threshold=250000, start=2028, credit_factor=0.02, extra_haircut=0)),
          ("run263", "F11: 12.4% on investment income above $400K, 2028", dict(kind="nii", rate=12.4, threshold=400000, start=2028, extra_haircut=0)),
@@ -353,7 +359,7 @@ w("The general-fund ledger counts only general-fund money. This file follows the
 
 w("## Social Security (D8)\n")
 w(f"**Check against the Trustees.** Run on the 2026 Trustees' intermediate rates, the model puts combined-fund depletion in **{cl['depletion']}** with **{cl['payable']:.0f}%** of benefits payable, and the 75-year actuarial balance at **{cl['balance']:.2f}%** of taxable payroll. The Trustees report 2034, 83% and −4.42% (sourced). The model's balance is the Trustees' summarized-rate formula on their annual rates, so a small difference is rounding in the published rates and the interest path.\n")
-w(f"**How the provisions are evaluated.** Each D8 provision is applied on its face (its rate, threshold, start year and benefit credit) to a tax base taken from SSA's single-year scores of the same kind of provision on the 2026 Trustees' assumptions (`funds-ss-ssa-runs.csv`, sourced). Earnings above the taxable maximum come from SSA's E2.1; thresholds above the maximum follow a Pareto tail fitted to E2.5 ($250K) and E2.17 ($400K) (fitted exponent {ALPHA:.2f}); the maximum is ${P['ss_cap_2026']:,.0f} in 2026 and passes $250,000 in {next(t for t in YEARS if cap(t) >= 250000)}, after which SS-1 taxes all earnings. Investment income above an unindexed threshold comes from F11 ($400K) and F9 (ACA thresholds); active pass-through income from F8. The benefit credit's cost comes from E2.14, CPI-E's from A6 and the minimum benefit's from B5.2, each moved to the D8 start year. SSA's behavioral responses are inside those bases. Interactions between provisions are ignored (SSA's F10, which taxes investment and pass-through income together at $400K, scores 1.81 against F11 plus F8's 2.15, so stacking SS-2 and SS-5 likely overstates them by up to a few tenths of a point).\n")
+w(f"**How the provisions are evaluated.** Each D8 provision is applied on its face (its rate, threshold, start year and benefit credit) to a tax base taken from SSA's single-year scores of the same kind of provision on the 2026 Trustees' assumptions (`funds-ss-ssa-runs.csv`, sourced). Earnings above the taxable maximum come from SSA's E2.1; thresholds above the maximum follow a Pareto tail fitted to E2.5 ($250K) and E2.17 ($400K) (fitted exponent {ALPHA:.2f}); the maximum is ${P['ss_cap_2026']:,.0f} in 2026 and would pass $250,000 only in {next(t for t in YEARS if cap(t) >= 250000)}, so SS-1 taxes all earnings above it from {SSP['SS-1']['start']}, with no gap below $250,000 (the donut closed, `DEC-2026-11-27-01`), and credits the added earnings on SS-1's 2% rule (E2.14's credit cost, scaled to the earnings credited). Investment income above an unindexed threshold comes from F11 ($400K) and F9 (ACA thresholds); active pass-through income from F8. The benefit credit's cost comes from E2.14, CPI-E's from A6 and the minimum benefit's from B5.2, each moved to the D8 start year. SSA's behavioral responses are inside those bases. Interactions between provisions are ignored (SSA's F10, which taxes investment and pass-through income together at $400K, scores 1.81 against F11 plus F8's 2.15, so stacking SS-2 and SS-5 likely overstates them by up to a few tenths of a point).\n")
 w("**Check: SSA's own provisions rebuilt from the same bases** (75-year change in the actuarial balance, % of payroll):\n")
 w("| SSA provision | Model | SSA | Difference |")
 w("| --- | --- | --- | --- |")

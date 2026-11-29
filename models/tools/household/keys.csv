@@ -10,6 +10,7 @@ persons,micro,numper,micro,people in the household
 adults,micro,adults,micro,adults 18 and over in the household (SPM units)
 above400k,legacy,,,"kept: all in the top quintile either way; the top 1% split needs tax data, not the CPS"
 above450k,legacy,,,kept: as above400k
+ss_above_cap,micro,rule:ss_above_cap,micro,"SS-1: wages plus 92.35% of positive self-employment earnings above the indexed Social Security cap per head/spouse; dependent earnings omitted because only their aggregate is observed; CPS top coding limits the top-1% estimate"
 above250k_wages,legacy,,,kept: as above400k
 billionaires,legacy,,,kept: as above400k
 death_gains,legacy,,,kept: as above400k

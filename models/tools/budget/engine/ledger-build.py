@@ -116,7 +116,7 @@ GF_RULE = {"FAM-3":"none","CLI-5":"residual","SAF-10":"residual","DEM-1":"all","
            "MOV-29":"all","MOV-30":"all","SS-1":"none","CLI-2":"none"}
 _rv = {r[0]: r[3:6] for r in REV}
 _c5 = tuple(round(0.2 * c1 + c2 + c3, 3) for c1, c2, c3 in zip(_rv["C1"], _rv["C2"], _rv["C3"]))  # CLI-5: REV-C1's 20%, REV-C2 and REV-C3
-OWN_RANGE = {"FAM-3":(0.85,0.9,1.28),"CLI-5":_c5,"SAF-10":(0.08,0.09,0.10),"SS-1":(2.8,3.0,3.3),
+OWN_RANGE = {"FAM-3":(0.85,0.9,1.28),"CLI-5":_c5,"SAF-10":(0.08,0.09,0.10),"SS-1":(2.86,3.06,3.36),
              "CLI-2":tuple(_rv["C1"]),"MOV-29":(round(MA["act29_net"] / 1000, 3),) * 3,"MOV-30":(round(MA["act30_net"] / 1000, 3),) * 3,"COM-1":(0.004,0.004,0.004)}
 ALT_OF = {"C29":"C37","C19":"C19b"}  # alternatives to an accepted cut; listed, never summed
 ALT_CUTS = set(ALT_OF)
