@@ -61,10 +61,10 @@ The sensitivity adds the baseline's own federal health spending (CBO's Medicare 
 
 | | FY2040 | FY2045 | FY2050 | FY2056 | General-fund gap FY2045 / FY2050 / FY2056 |
 | --- | --- | --- | --- | --- | --- |
-| **As booked: G27 A, the fund's rule** (R FY2040 3.80%, FY2043 4.05%, FY2046 4.30%, FY2050 4.05%, FY2056 4.05%) | **114.3 | 113.1 | 111.3 | 109.8** | **-619.2 / -849.2 / -1071.5** |
-| C: R held at 3.80% throughout (step 7's booking) | 114.3 | 113.5 | 112.4 | 112.1 | -550.1 / -764.9 / -964.3 |
-| A: contribution's share fixed, the smooth rate (no steps) | 114.3 | 113.1 | 111.4 | 110.1 | -617.0 / -866.4 / -1122.4 |
-| B: general fund's share fixed | 114.3 | 112.7 | 110.3 | 107.3 | -690.9 / -999.3 / -1428.7 |
+| **As booked: G27 A, the fund's rule** (R FY2040 3.80%, FY2043 4.05%, FY2046 4.30%, FY2050 4.05%, FY2056 4.05%) | **114.5 | 113.4 | 111.6 | 110.2** | **-619.2 / -849.2 / -1071.5** |
+| C: R held at 3.80% throughout (step 7's booking) | 114.5 | 113.7 | 112.7 | 112.5 | -550.1 / -764.9 / -964.3 |
+| A: contribution's share fixed, the smooth rate (no steps) | 114.5 | 113.3 | 111.8 | 110.6 | -617.0 / -866.4 / -1122.4 |
+| B: general fund's share fixed | 114.5 | 113.0 | 110.6 | 107.8 | -690.9 / -999.3 / -1428.7 |
 
 The general-fund gap here has the health fund as its own account (FY2030-34's surplus held in the fund), so its FY2030-39 years differ from step 10's; FY2040 and later are the same accounting.
 

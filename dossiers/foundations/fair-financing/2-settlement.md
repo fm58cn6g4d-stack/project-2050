@@ -389,3 +389,14 @@ $B; − lowers the gap. Together $499.3B in FY2040: the three steps $313.0B, the
 - **The take-home test:** `models/tools/health_cost_review.py` through `take_home_vat.py` at each base rate with no VAT (`budget_scan.take_home`).
 - **Sources for the options:** memos G1-G14; the stack note's cap menu (`../notes/stack-2026-11-16.md` part 4); `health-household-contribution.md` sections 2 and 8; `3-budget-scan.md` and its evidence (EV-FIN-001 on); care memo 17 (option 7); the housing dossier's section 6.
 - **Health's first call:** `models/tools/health_booking.py` `first_call()`.
+
+
+## SS-1 closure and OASDI account reconciliation
+
+SS-1 taxes all covered earnings above the indexed current-law taxable maximum from January 2031, closing the former gap below $250,000 and crediting the added earnings on the existing estimated 2% benefit rule (`DEC-2026-11-27-01`). The integrated case now includes the adopted E-Verify, unemployment-tax and legal-status off-budget effects, plus HX's already-booked OASDI receipts in its reserve projection. The first three change consolidated cash once; HX changes its reserve projection without adding receipts a second time.
+
+With the VAT held at 2.88%, public debt is 114.5% of GDP in FY2040 and 110.2% in FY2056. The 110% goal is missed; the target is unchanged. The saved donut-only result of 109.8% omitted other adopted OASDI cash effects and is superseded. The FY2030–39 incremental general-fund deficit is $85.4B; the whole federal budget still runs deficits. Use the [whole-budget report](notes/whole-federal-budget.md) for annual borrowing and debt, rather than interpreting a general-fund primary margin as a federal surplus.
+
+The integrated OASDI projection has no depletion through 2100 and an actuarial balance of +0.2455 percentage points of taxable payroll. It still fails the unchanged conservative sustainability criterion. This is an estimated combined projection, not an SSA package score; the different standalone scope and remaining limits are explained in the [completion audit](notes/ss1-completion-audit.md). Household D3 now uses a separate earnings-above-cap key for SS-1, leaving Medicare's key unchanged.
+
+The corrected goal-B VAT solve is **2.97%**, compared with the saved incomplete scope’s 2.81%. This is information about the financing gap, not an adopted increase: the booked VAT remains 2.88%.

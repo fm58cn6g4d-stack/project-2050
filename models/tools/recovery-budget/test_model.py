@@ -100,9 +100,10 @@ class BudgetTests(unittest.TestCase):
                 self.assertAlmostEqual(a['primary_outlay_change_bn'], b['primary_outlay_change_bn'])
             omitted_reserves={r['year']:r for r in omitted['ss']['rows']}
             for r in base['ss']['rows']:
-                if r['year'] not in self.b:
+                if r['year'] < min(self.b):
                     continue
-                y=r['year']; factor=self.b[y]['gdp']/self.u.gdp(y)
+                y=r['year']; anchor=y if y in self.b else 2056
+                factor=self.b[anchor]['gdp']/self.u.gdp(anchor)
                 # Convert the native reserve-side income back to booked dollars.
                 # It must equal the nominal input, not nominal input *factor.
                 reserve_cash=(r['income']-omitted_reserves[y]['income'])/100*self.u.payroll(y)*factor

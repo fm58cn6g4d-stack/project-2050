@@ -13357,12 +13357,12 @@
         "new_net_before_unallocated_protection": 1766
       },
       "Q4": {
-        "old_net": -1072,
-        "new_net_before_unallocated_protection": -923
+        "old_net": -916,
+        "new_net_before_unallocated_protection": -767
       },
       "Q5": {
-        "old_net": -42580,
-        "new_net_before_unallocated_protection": -42496
+        "old_net": -42736,
+        "new_net_before_unallocated_protection": -42652
       }
     },
     "2031": {
@@ -13375,16 +13375,16 @@
         "new_net_before_unallocated_protection": 5246
       },
       "Q3": {
-        "old_net": 2649,
-        "new_net_before_unallocated_protection": 2696
+        "old_net": 2648,
+        "new_net_before_unallocated_protection": 2695
       },
       "Q4": {
-        "old_net": -227,
-        "new_net_before_unallocated_protection": -407
+        "old_net": -65,
+        "new_net_before_unallocated_protection": -245
       },
       "Q5": {
-        "old_net": -43706,
-        "new_net_before_unallocated_protection": -44248
+        "old_net": -43867,
+        "new_net_before_unallocated_protection": -44409
       }
     },
     "2032": {
@@ -13401,12 +13401,12 @@
         "new_net_before_unallocated_protection": 2989
       },
       "Q4": {
-        "old_net": -194,
-        "new_net_before_unallocated_protection": -748
+        "old_net": -25,
+        "new_net_before_unallocated_protection": -579
       },
       "Q5": {
-        "old_net": -45157,
-        "new_net_before_unallocated_protection": -46385
+        "old_net": -45326,
+        "new_net_before_unallocated_protection": -46554
       }
     },
     "2033": {
@@ -13419,16 +13419,16 @@
         "new_net_before_unallocated_protection": 7107
       },
       "Q3": {
-        "old_net": 4001,
-        "new_net_before_unallocated_protection": 3595
+        "old_net": 4000,
+        "new_net_before_unallocated_protection": 3594
       },
       "Q4": {
-        "old_net": 256,
-        "new_net_before_unallocated_protection": -709
+        "old_net": 431,
+        "new_net_before_unallocated_protection": -534
       },
       "Q5": {
-        "old_net": -46306,
-        "new_net_before_unallocated_protection": -48278
+        "old_net": -46481,
+        "new_net_before_unallocated_protection": -48453
       }
     },
     "2034": {
@@ -13441,16 +13441,16 @@
         "new_net_before_unallocated_protection": 7844
       },
       "Q3": {
-        "old_net": 4722,
-        "new_net_before_unallocated_protection": 4050
+        "old_net": 4721,
+        "new_net_before_unallocated_protection": 4049
       },
       "Q4": {
-        "old_net": 712,
-        "new_net_before_unallocated_protection": -700
+        "old_net": 895,
+        "new_net_before_unallocated_protection": -517
       },
       "Q5": {
-        "old_net": -47429,
-        "new_net_before_unallocated_protection": -50205
+        "old_net": -47611,
+        "new_net_before_unallocated_protection": -50387
       }
     },
     "2035": {
@@ -13463,16 +13463,16 @@
         "new_net_before_unallocated_protection": 7098
       },
       "Q3": {
-        "old_net": 4407,
-        "new_net_before_unallocated_protection": 3448
+        "old_net": 4406,
+        "new_net_before_unallocated_protection": 3447
       },
       "Q4": {
-        "old_net": 479,
-        "new_net_before_unallocated_protection": -1415
+        "old_net": 669,
+        "new_net_before_unallocated_protection": -1225
       },
       "Q5": {
-        "old_net": -49038,
-        "new_net_before_unallocated_protection": -52680
+        "old_net": -49228,
+        "new_net_before_unallocated_protection": -52870
       }
     },
     "2036": {
@@ -13485,16 +13485,16 @@
         "new_net_before_unallocated_protection": 7057
       },
       "Q3": {
-        "old_net": 4359,
-        "new_net_before_unallocated_protection": 3364
+        "old_net": 4358,
+        "new_net_before_unallocated_protection": 3363
       },
       "Q4": {
-        "old_net": 337,
-        "new_net_before_unallocated_protection": -1631
+        "old_net": 534,
+        "new_net_before_unallocated_protection": -1434
       },
       "Q5": {
-        "old_net": -50909,
-        "new_net_before_unallocated_protection": -54696
+        "old_net": -51106,
+        "new_net_before_unallocated_protection": -54893
       }
     },
     "2037": {
@@ -13511,12 +13511,12 @@
         "new_net_before_unallocated_protection": 3538
       },
       "Q4": {
-        "old_net": 334,
-        "new_net_before_unallocated_protection": -1713
+        "old_net": 539,
+        "new_net_before_unallocated_protection": -1508
       },
       "Q5": {
-        "old_net": -53005,
-        "new_net_before_unallocated_protection": -56943
+        "old_net": -53210,
+        "new_net_before_unallocated_protection": -57148
       }
     },
     "2038": {
@@ -13533,12 +13533,12 @@
         "new_net_before_unallocated_protection": 3636
       },
       "Q4": {
-        "old_net": 317,
-        "new_net_before_unallocated_protection": -1813
+        "old_net": 530,
+        "new_net_before_unallocated_protection": -1600
       },
       "Q5": {
-        "old_net": -55156,
-        "new_net_before_unallocated_protection": -59253
+        "old_net": -55369,
+        "new_net_before_unallocated_protection": -59466
       }
     },
     "2039": {
@@ -13555,12 +13555,12 @@
         "new_net_before_unallocated_protection": 3802
       },
       "Q4": {
-        "old_net": 357,
-        "new_net_before_unallocated_protection": -1860
+        "old_net": 579,
+        "new_net_before_unallocated_protection": -1638
       },
       "Q5": {
-        "old_net": -57324,
-        "new_net_before_unallocated_protection": -61585
+        "old_net": -57545,
+        "new_net_before_unallocated_protection": -61806
       }
     }
   },
@@ -20789,9 +20789,9 @@
     "models/data/inputs/funds-ss-rates.csv": "c6388ac3a0688374d3e9a5accfcaff2ab1e5a336f530df447fe3cc6166cf5d1e",
     "models/data/inputs/funds-ss-ssa-runs.csv": "e8395c782c528874d5d9197564e485285e8fffa42d21c5729d843d8e5948a9e9",
     "models/data/inputs/funds-ss-ssa-summary.csv": "48c6b349c6ea9db6f9c817c861b828a1128a8d86a00d2750241e50a4542a1c42",
-    "models/data/inputs/incidence-keys.csv": "09e3087580cfd50168f3ae952abac4f35599d8410c5a7a163f4bbc7d738c6b79",
+    "models/data/inputs/incidence-keys.csv": "60a8487897e4bec1d27a0afcbb3f281203295f7bb883a6ec039cd3f7c041f2f9",
     "models/data/inputs/incidence-phase-in.csv": "a3b4196f6bf416e88edf39474ddab71797545cad1cc9e26b4091897213707f97",
-    "models/data/inputs/incidence-rows.csv": "015867c390ce5634ebb5d24b66ba0541aa1ec2fec02b410ce178e3b37beafa64",
+    "models/data/inputs/incidence-rows.csv": "66c593bed7b66b2190e5b4614df8bd8beef7d061d53cfce0f02df939ddb65b22",
     "models/data/inputs/ledger-bills.csv": "c3ce5cb08594de3a52ff63e7034adeee9cef44d9ff5c4b90fb8358a21fa63baf",
     "models/data/inputs/ledger-conflicts.csv": "0859546aabb45c1157d860ccc0555cf53b541170e9328f72b6707ba1c19c4cff",
     "models/data/inputs/ledger-cuts.csv": "1bbdea586037a37cf20d43d61b81b1ba8751b2236d4ec600b97b10c3bb308f0a",
