@@ -83,7 +83,7 @@
     "models/data/inputs/education-adoption.json": "1d23c2bc69f16550ae2e5e1695cf5a89c47db3c21f682386be60e420a8c7613f",
     "models/data/inputs/recovery-adoption.json": "55e581ef7b0898d7997b4e3c98540a97db16b0fefc65aa89d528684f76a69b0b",
     "models/tools/recovery-budget/assumptions.json": "a79f624e3374f66d373a33f10d59fd5dbcde1280d8e8981be54a258cd269b8b3",
-    "build/fiscal-model.json": "5a7b23074b21187fad160fea534e20659e789e1e88ba21795a7f8c7630ce578b",
+    "build/fiscal-model.json": "45382a774c1b4f3534110d229551051d19aeffe7482bf1d18b65de96ab961371",
     "build/ledger.json": "8e0b9451798bc3a517d8426becb1c9e93e72d35f9e3393909197b502f9552060",
     "models/tools/budget/engine/fiscal-profiles.py": "fc33a46ecb2ddeeb6e4d5ec74089ea7f9526e5da21702518f0eebd0959a9343d",
     "models/tools/budget/engine/funds-model.py": "28617f1e021cff5039908ee73d9fadae15df94e133562b3446f0e060ec661c6d",
