@@ -19,6 +19,7 @@ fi
 echo "Drift check: every generated file matches its inputs."
 
 echo "::group::focused tests not run by run-all.sh"
+python3 -W ignore::ResourceWarning models/bookings/test_fy2029_cash.py
 python3 -W ignore::ResourceWarning models/tools/test_family_financing.py
 python3 -W ignore::ResourceWarning models/tools/health/test_decision_analysis.py
 python3 -W ignore::ResourceWarning models/tools/strategic-review/test_analysis.py

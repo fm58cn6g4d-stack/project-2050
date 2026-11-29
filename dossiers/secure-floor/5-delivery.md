@@ -40,21 +40,22 @@ Role: section 5 of the secure floor dossier. It says who runs each provision of 
 | --- | --- | --- |
 | 2027-28 (preparation) | Treasury repeats its match of children in health coverage records to returns on 2027 data, to size and test FAM-1.08; a free filing route for simple returns is restored; SSA's actuaries are asked for a whole-package score (point 12); Labor surveys state boards' sector partnerships | Treasury; SSA; Labor (preparation, not launch) |
 | 2029, early | R1 enacted: the child benefit and its delivery, the childless credit, SNAP, SSI, the dependent care credit, the exclusion rule, LAB-10 | Congress |
+| Immediately upon R1 passage in 2029 | Child benefit begins (FAM-1.07; DEC-2026-11-28-03). Use records already available at passage; do not wait for the 2029 return. Specify the first payment run, catch-up from the effective date, and later reconciliation; notices to confirm and the front doors open. First-year cash costing remains incomplete | IRS; SSA; USDA |
 | 2029, by October to January 2030 | R2 enacted: paid leave | Congress |
 | October 1, 2029 (FY2030) | SNAP's cuts end; the federal administrative share returns to 50% | USDA; states |
 | January 2030 | SSI's limits and indexed exclusions; paid leave contributions begin at 0.6%; LAB-10's first grants to boards | SSA; Treasury; Labor |
-| By July 2030 | First monthly child benefit payments (FAM-1.07), for families on the 2029 return and those enrolled from records; notices to confirm; the front doors open | IRS; SSA; USDA |
 | Mid-2030 | Paid leave applications open | SSA |
 | Spring 2030 | The Social Security Solvency and Protection Act of 2030 enacted (D8's plan), with SS-11's rule effective on enactment | Congress |
 | January 2031 | SSI in Puerto Rico, Guam, the Virgin Islands and American Samoa (INC-3.03), AABD's caseload converted from records; paid leave benefits; SS-1, SS-2 and SS-5 revenue; the minimum benefit; job restoration in force | SSA; Treasury; Labor |
-| Filing season 2031 | The childless credit and the refundable dependent care credit for tax year 2030; the first child benefit reconciliation, with the safe harbor | IRS |
+| Filing season 2030 | Reconcile the passage-effective 2029 child benefit under its safe harbor; specify the cash path rather than waiting for 2031 | IRS |
+| Filing season 2031 | The childless credit and the refundable dependent care credit for tax year 2030; continuing child benefit reconciliation with the safe harbor | IRS |
 | December 2031 | The first cost-of-living adjustment on CPI-E | SSA |
 | 2031 | The single plan's enrollment joins the matching (FAM-1.08) | IRS; CMS |
 | 2032 | The investment board begins (SS-8.01), as the reserves grow | Board; Treasury |
 | Fourth quarter 2032 | The retirement fund's projected shortfall on the 2026 Trustees report [EV-SEC-400]; SS-11.01 covers it if the act's revenue is not yet enough | Treasury; SSA |
 | From 2035 | SS-7.01's trigger reads each Trustees report | SSA's actuaries; Treasury |
 
-**If R1 is late.** The child benefit's tax year moves with it: the benefit takes effect for the first tax year that begins at least six months after enactment, and payments begin within six months (working choice). SNAP's and SSI's dates move to the first fiscal or calendar year after enactment.
+**If R1 is late.** The child benefit remains effective immediately upon passage (DEC-2026-11-28-03); a late bill does not defer entitlement to a later tax year. Identify the first feasible payment run and any catch-up from the passage date in the implementation cash path. SNAP's and SSI's separately specified contingency remains: their dates move to the first fiscal or calendar year after enactment.
 
 **If the 2030 act is late.** SS-11.01 is the piece that cannot wait: if the act has not passed by the end of 2031, a short bill carrying only SS-11.01 moves first (section 8).
 

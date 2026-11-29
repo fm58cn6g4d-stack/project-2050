@@ -8,6 +8,11 @@ Complete the decided SS-1 donut closure (`DEC-2026-11-27-01`), preserving Claude
 - Reconcile the integrated OASDI projection with all four adopted direct paths. Include IMM-EV-SS, WRK-UI-SS and IMM-1-SS in the unified budget once; their linked ledger rows are separate on-budget counterparts. Include HX-SS only in the reserve projection because HX/HEX already book its receipts. IMM-1-SS remains a net receipt-equivalent estimate, not a gross tax/benefit split.
 - **Results:** public debt is 114.5% of GDP in FY2040 and 110.2% in FY2056, against 114.5% and 110.0% on main before these changes. The saved donut-only branch showed 114.3% and 109.8%; it omitted the three external OASDI cash effects from the integrated budget. The unchanged 110% goal is now missed. The FY2030–39 incremental general-fund deficit is $85.4B, against $78.5B; this is neither the whole federal deficit nor a surplus. The integrated OASDI actuarial balance is +0.2455 percentage points of taxable payroll with no depletion through 2100, but the unchanged conservative sustainability test still fails. No SSA whole-package score is claimed.
 - VAT stays at the adopted 2.88%; the corrected goal-B solve is 2.97% (saved incomplete scope 2.81%), information only. No debt target, D3/D4 guardrail, benefit commitment or revenue rate is changed to make the corrected results pass.
+## 0.8.1 (2026-11-28)
+
+FY2029 coverage disclosure follows DEC-2026-11-28-02 and -03. The unpriced register now names passage-effective child and enhanced ACA credits and enactment-effective Medicaid restoration. Generated disclosures and reference-result provenance change; numerical result payloads and the interface do not. First-year cash costing and the new appropriations package remain incomplete. This patch is not a booking of the missing spending.
+
+**Results:** all three reference payloads are identical after removing their headers; every deficit, debt, revenue and spending figure is unchanged. Only provenance and model-version headers change.
 
 ## 0.8.0 (2026-11-28)
 
