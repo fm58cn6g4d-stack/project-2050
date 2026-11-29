@@ -33,6 +33,11 @@ class SettlementBooking(unittest.TestCase):
             for y in SB.YEARS:
                 self.assertAlmostEqual(float(committed[it['id']]['y%d' % y]), p[y], delta=0.0006, msg=(it['id'], y))
 
+    def test_current_booking_note_is_fresh(self):
+        note=ROOT/'dossiers/foundations/fair-financing/notes/booking-results.md'
+        self.assertEqual(note.read_text(),SB.markdown(SB.report(self.ctx,self.doc)),
+                         'Regenerate settlement_booking.py --report; current figures must not silently lag the model')
+
     def test_d3_rows_are_the_derivation(self):
         rows = {r['id']: r for r in csv.DictReader((INPUTS / 'incidence-rows.csv').open(newline=''))}
         for rid, amt in SB.d3_amounts(self.der).items():
