@@ -5,9 +5,10 @@
   "agenda": "FAM-1",
   "status": "decided, memo 1 A",
   "decisions": [
-   "DEC-2026-11-12-06"
+   "DEC-2026-11-12-06",
+   "DEC-2026-11-28-03"
   ],
-  "parameters": "For each child under 18: $300 a month at ages 6 to 17 and $360 under 6 (120%), with $2,400 in a newborn's first month (800%), in 2025 dollars, indexed to prices from 2024 and rounded to $10 (about $340 and $410 a month in 2030 on CBO's prices; project arithmetic). Fully refundable. Replaces the 2025 law's $2,200 credit for children; 17-year-olds, whom the 2025 law leaves out, are covered. Effective for tax year 2030, paid monthly (FAM-1.07). The 2,400-dollar first month is paid in the month after the birth is recorded",
+  "parameters": "For each child under 18: $300 a month at ages 6 to 17 and $360 under 6 (120%), with $2,400 in a newborn's first month (800%), in 2025 dollars, indexed to prices from 2024 and rounded to $10 (about $340 and $410 a month in 2030 on CBO's prices; project arithmetic). Fully refundable. Replaces the 2025 law's $2,200 credit for children; 17-year-olds, whom the 2025 law leaves out, are covered. Effective immediately upon R1 passage in 2029, paid monthly (FAM-1.07; DEC-2026-11-28-03). Pre-passage months and the first-year cash/reconciliation path must be specified and priced separately; the existing 2030 amounts below are illustrations, not a delayed start. The 2,400-dollar first month is paid in the month after the birth is recorded",
   "eligibility": "",
   "vehicle": [
    {
@@ -176,9 +177,10 @@
   "agenda": "FAM-1",
   "status": "decided, memo 2 B",
   "decisions": [
-   "DEC-2026-11-12-06"
+   "DEC-2026-11-12-06",
+   "DEC-2026-11-28-03"
   ],
-  "parameters": "Payments begin no later than July 2030; months of 2030 before the first payment are paid with the 2030 return, or as a lump sum with the first payment for families enrolled from records (working choice; `5-delivery.md`, part 3). *Protected from offset and garnishment* (working choice carrying out memo 2 B and point 4): the monthly payments, and any part paid with the return, are not reduced or offset under 26 U.S.C. 6402(c) to (f), 31 U.S.C. 3716 or 3720A or any similar authority, nor for assessed federal taxes, as the 2021 advance payments could not be [EV-SEC-700] [EV-SEC-701]; two months' payments in an account are protected from garnishment, on the model of Treasury's rule for federal benefits (31 C.F.R. part 212). No exception for child support arrears: the payee is the parent the child lives with (FAM-1.05), so an offset would take the child's money for the payee's debt. The refundable parts of INC-1.01 and INC-4.01 stay subject to offsets as today (working choice). Forgone collections are priced in `6-cost.md`, part 2",
+  "parameters": "Payments begin immediately upon R1 passage in 2029 (DEC-2026-11-28-03), replacing the former July-2030 deadline. IRS implementation must identify the first feasible payment run, any catch-up due from the effective date, and tax-return reconciliation; no administrative delay may silently reset the effective date to 2030. The precise first-year cash path is not yet booked (see `../foundations/fair-financing/notes/fy2029-implementation.md`). *Protected from offset and garnishment* (working choice carrying out memo 2 B and point 4): the monthly payments, and any part paid with the return, are not reduced or offset under 26 U.S.C. 6402(c) to (f), 31 U.S.C. 3716 or 3720A or any similar authority, nor for assessed federal taxes, as the 2021 advance payments could not be [EV-SEC-700] [EV-SEC-701]; two months' payments in an account are protected from garnishment, on the model of Treasury's rule for federal benefits (31 C.F.R. part 212). No exception for child support arrears: the payee is the parent the child lives with (FAM-1.05), so an offset would take the child's money for the payee's debt. The refundable parts of INC-1.01 and INC-4.01 stay subject to offsets as today (working choice). Forgone collections are priced in `6-cost.md`, part 2",
   "eligibility": "",
   "vehicle": [
    {

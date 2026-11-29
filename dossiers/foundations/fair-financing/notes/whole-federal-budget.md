@@ -213,4 +213,4 @@ Use “surplus”, “balanced”, “paid for”, or “closes the gap” only 
 
 `python3 models/tools/whole_federal_report.py` generates this report and `models/data/whole-federal-budget.csv` from `models/data/recovery-budget.json`. The common rebuild generates it from the newly rebuilt JSON and checks both outputs for drift. No fiscal assumption is selected by the reporting command.
 
-Input SHA-256: `eeebb7ccb9c2fe20581d48006f206453b02ab56d299a6147b3e85178e2895e62`. The source hash identifies the exact model output; a historical source_commit field inside that output is not a claim that the current report was calculated on that old policy snapshot.
+Input SHA-256: `d4aa3873f58e5250de342a82fa3de868e7dd7e1d7774714a22f4a3d0a1d1b929`. The source hash identifies the exact model output; a historical source_commit field inside that output is not a claim that the current report was calculated on that old policy snapshot.

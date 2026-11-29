@@ -95,10 +95,11 @@
   "agenda": "HLT-1",
   "status": "decided (DEC-2026-11-10-09)",
   "decisions": [
-   "DEC-2026-11-10-09"
+   "DEC-2026-11-10-09",
+   "DEC-2026-11-28-03"
   ],
-  "parameters": "Enhanced credit schedule for plan year 2030; repeal secs. 71303 and 71304 (verification before credits; special-enrollment limits); the individual market joins the plan on January 1, 2031, which ends the credits",
-  "eligibility": "People who buy marketplace coverage and receive the enhanced premium credit, for plan year 2030 only; the individual market joins the plan on January 1, 2031, which ends the credits",
+  "parameters": "Enhanced credit schedule effective immediately upon R1 passage in 2029 and continuing until wave 1 (DEC-2026-11-28-03); specify in-year advance-credit updates, enrollment access and tax-return reconciliation without assuming a January-2030 start; repeal secs. 71303 and 71304 (verification before credits; special-enrollment limits); the individual market joins the plan on January 1, 2031, which ends the credits",
+  "eligibility": "People who buy marketplace coverage and receive the enhanced premium credit, from R1 passage in 2029 until wave 1; the individual market joins the plan on January 1, 2031, which ends the credits",
   "vehicle": [
    {
     "vehicle": "R1",

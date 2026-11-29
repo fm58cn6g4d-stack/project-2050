@@ -2,6 +2,12 @@
 
 Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"), newest first. Status: current.
 
+## 0.8.1 (2026-11-28)
+
+FY2029 coverage disclosure follows DEC-2026-11-28-02 and -03. The unpriced register now names passage-effective child and enhanced ACA credits and enactment-effective Medicaid restoration. Generated disclosures and reference-result provenance change; numerical result payloads and the interface do not. First-year cash costing and the new appropriations package remain incomplete. This patch is not a booking of the missing spending.
+
+**Results:** all three reference payloads are identical after removing their headers; every deficit, debt, revenue and spending figure is unchanged. Only provenance and model-version headers change.
+
 ## 0.8.0 (2026-11-28)
 
 Espen decided G29.1 (option 1, `DEC-2026-11-28-01`): every revenue source the plan has decided is booked wherever the models report it. New inputs and one engine hook; no change to the interface.
