@@ -2,6 +2,13 @@
 
 Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"), newest first. Status: current.
 
+## 0.9.0 (2026-11-29)
+
+Complete the decided SS-1 donut closure (`DEC-2026-11-27-01`), preserving Claude's saved implementation. Tax all earnings above the current-law maximum from 2031, including the newly closed band in the estimated 2% benefit credit.
+- Reconcile the integrated OASDI projection with all four adopted direct paths. Include IMM-EV-SS, WRK-UI-SS and IMM-1-SS in the unified budget once; their linked ledger rows are separate on-budget counterparts. Include HX-SS only in the reserve projection because HX/HEX already book its receipts. IMM-1-SS remains a net receipt-equivalent estimate, not a gross tax/benefit split.
+- **Results:** public debt is 114.5% of GDP in FY2040 and 110.2% in FY2056, against 114.5% and 110.0% on main before these changes. The saved donut-only branch showed 114.3% and 109.8%; it omitted the three external OASDI cash effects from the integrated budget. The unchanged 110% goal is now missed. The FY2030–39 incremental general-fund deficit is $85.4B, against $78.5B; this is neither the whole federal deficit nor a surplus. The integrated OASDI actuarial balance is +0.2235 percentage points of taxable payroll with no depletion through 2100, but the unchanged conservative sustainability test still fails. No SSA whole-package score is claimed.
+- VAT stays at the adopted 2.88%; the corrected goal-B solve is 2.97% (saved incomplete scope 2.81%), information only. No debt target, D3/D4 guardrail, benefit commitment or revenue rate is changed to make the corrected results pass.
+
 ## 0.8.0 (2026-11-28)
 
 Espen decided G29.1 (option 1, `DEC-2026-11-28-01`): every revenue source the plan has decided is booked wherever the models report it. New inputs and one engine hook; no change to the interface.

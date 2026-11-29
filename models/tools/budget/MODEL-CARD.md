@@ -270,3 +270,7 @@ python3 models/tools/budget/test_benchmarks.py   # the benchmarks alone, after a
 ## Run log
 
 Recorded runs are rows in `models/runs.csv` (`RUN-budget-<date>-<letter>`), written by `run.py --record`; a dossier quoting a figure cites the run ID. The reference outputs `results/current-law.json`, `results/cbo-2024-mandatory-2.json` and `results/plan.json` are rebuilt by `run-all.sh` (step 6e2) and compared byte for byte.
+
+### Social Security projection reconciliation (0.9.0)
+
+The integrated case includes the adopted IMM-EV-SS, WRK-UI-SS and IMM-1-SS off-budget effects in both its OASDI projection and unified budget. Their ledger links are separate on-budget effects. IMM-1-SS is a net payroll-tax/benefit estimate represented as a receipt equivalent; its gross split is unavailable. HX-SS enters the reserve projection only: its receipts are already in HX/HEX, and its general-fund allocation is routed separately. No duplicate consolidated receipts are added. The unchanged conservative sustainability test still fails even when reserves remain positive through 2100. These are estimated paths, not an SSA score of the combined package.
