@@ -192,21 +192,31 @@ def build_case(name,f,b,m,u,alternative=False,stress=False,rate_shift=0,broad_ra
     edu=edu_fund(comp,b,f,rate=2 if alternative else SW.get('education_rate_points',1.4),gf_share=0 if alternative else e['gf_share_mixed'],stress=stress,corridor=corridor)
     er={r['year']:r for r in edu['rows']}
     ss_paths=[u.SSF[k] for k in ('SS-1','SS-2','SS-3','SS-4','SS-5')]
-    # These off-budget immigration/work effects are absent from the legacy unified
-    # rows (their ledger links are ON-budget counterparts, not these cash flows).
-    # Include them once in both consolidated receipts and the OASDI projection.
-    ss_paths += [u.SSF[k] for k in ('IMM-EV-SS','WRK-UI-SS','IMM-1-SS')]
     ss_paths += [lambda y:(-ss['joint_interaction_payroll_points'] if y>=2031 else 0,0),
                  lambda y:(ss_fallback(y),0)]
     accounts=lambda y:capacity_accounts(y,b,u,medicare_hi_fraction)
+    def macro_factor(y):
+        anchor=y if y in b else 2056
+        return b[anchor]['gdp']/u.gdp(anchor) if translate else 1
     def fund_dollars(y,key):
-        factor=b[y]['gdp']/u.gdp(y) if translate and y in b else b[2056]['gdp']/u.gdp(2056) if translate else 1
-        return accounts(y)[key]/factor
+        return accounts(y)[key]/macro_factor(y)
+    def booked_nominal(path):
+        # Direct inputs encode booked nominal dollars / raw Trustees payroll,
+        # rather than a policy rate on Trustees-economy earnings. Convert those
+        # dollars into native projection units; fiscal *factor then restores the
+        # original cash, exactly once. Keep the existing payroll-share tails and
+        # freeze the conversion after 2056, as with administrative costs.
+        def converted(y):
+            di,dc=path(y); factor=macro_factor(y)
+            return di/factor,dc/factor
+        return converted
+    # Ledger links identify separate ON-budget counterparts, not these cash flows.
+    ss_paths += [booked_nominal(u.SSF[k]) for k in ('IMM-EV-SS','WRK-UI-SS','IMM-1-SS')]
     ss_paths += [lambda y:(0,100*fund_dollars(y,'oasdi')/u.payroll(y))]
     # HX/HEX receipts already enter through the tax ledger; only their reserve
     # projection is missing here. social_security_part() routes their account
     # below. Adding HX-SS to ss_paths would double consolidated revenue.
-    sr=u.run_ss(ss_paths + ([u.SSF['HX-SS']] if settlement else []))
+    sr=u.run_ss(ss_paths + ([booked_nominal(u.SSF['HX-SS'])] if settlement else []))
     # Internal HI grant: improves that account, never consolidated external resources.
     his=u.HIS
     hlt6_fraction=st['hi_health_savings_fraction'] if stress else 1

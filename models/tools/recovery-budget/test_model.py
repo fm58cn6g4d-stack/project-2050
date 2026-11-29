@@ -93,11 +93,21 @@ class BudgetTests(unittest.TestCase):
             self.assertNotAlmostEqual(base['ss']['balance'], omitted['ss']['balance'])
             for a, b in zip(base['rows'], omitted['rows']):
                 expected = (0 if pid == 'HX-SS' else self.u.SSF[pid](a['year'])[0]
-                            / 100 * self.u.payroll(a['year']) * a['macro_translation'])
+                            / 100 * self.u.payroll(a['year']))
                 self.assertAlmostEqual(a['revenue_change_bn'] - b['revenue_change_bn'], expected)
                 # These three external cash effects belong to OASDI, not the GF.
                 self.assertAlmostEqual(a['agenda_gf_primary_bn'], b['agenda_gf_primary_bn'])
                 self.assertAlmostEqual(a['primary_outlay_change_bn'], b['primary_outlay_change_bn'])
+            omitted_reserves={r['year']:r for r in omitted['ss']['rows']}
+            for r in base['ss']['rows']:
+                if r['year'] not in self.b:
+                    continue
+                y=r['year']; factor=self.b[y]['gdp']/self.u.gdp(y)
+                # Convert the native reserve-side income back to booked dollars.
+                # It must equal the nominal input, not nominal input *factor.
+                reserve_cash=(r['income']-omitted_reserves[y]['income'])/100*self.u.payroll(y)*factor
+                encoded_cash=self.u.SSF[pid](y)[0]/100*self.u.payroll(y)
+                self.assertAlmostEqual(reserve_cash,encoded_cash,places=6)
         # The pre-settlement case cannot receive the settlement's HX allocation.
         with patch.dict(self.u.SSF, {'HX-SS': lambda y: (1e6, 0)}):
             a = M.build_case('pre', self.f, self.b, self.m, self.u, settlement=False)
