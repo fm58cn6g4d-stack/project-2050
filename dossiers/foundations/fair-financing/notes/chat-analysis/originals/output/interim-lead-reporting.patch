@@ -1,0 +1,1142 @@
+From 0694f78feb81dba6e8314abcc6d01e82b3f87df3 Mon Sep 17 00:00:00 2001
+From: Espen Swanson <fg4svqdf5t@privaterelay.appleid.com>
+Date: Sat, 28 Nov 2026 20:35:18 +0000
+Subject: [PATCH 1/6] Track interim lead recommendations and inherited SS-1
+ work
+
+---
+ .../fair-financing/strategy-review.md         | 55 +++++++++++++++++++
+ 1 file changed, 55 insertions(+)
+ create mode 100644 dossiers/foundations/fair-financing/strategy-review.md
+
+diff --git a/dossiers/foundations/fair-financing/strategy-review.md b/dossiers/foundations/fair-financing/strategy-review.md
+new file mode 100644
+index 00000000..dd2657a8
+--- /dev/null
++++ b/dossiers/foundations/fair-financing/strategy-review.md
+@@ -0,0 +1,55 @@
++# Strategic review: recommendations and progress
++
++Role: the working recommendation register and handoff for Espen's strategic review. Status: proposals and work tracking, not adopted policy. Owner: Codex interim lead `interim-lead-root-2026-11-28`, authorized by Espen in chat while Claude is unavailable until Monday morning, November 30. Current-main authority remains `charter/STANDARDS.md` and `charter/decisions.md`; Espen retains all commitment decisions.
++
++## Reporting priority
++
++Espen explained that incremental general-fund reporting had led them to believe the whole federal budget ran surpluses. They asked for a clear whole-budget picture to support policy decisions. R01 addresses presentation and accounting scope, not a change to fiscal inputs or the adopted debt goal. The annual federal deficit, primary balance and incremental general-fund margin must always be identified separately.
++
++## Inherited work comes first
++
++- **SS-1 donut closure from 2031:** PRs #515 and #516 explicitly defer this to its own PR after G24 B is booked. #515 attributes the instruction to Espen on November 27, about 05:05 UTC. It affects the funds engine, recovery-budget tax offset and benefits, ledger SS-1 ranges and household key `above250k_wages`. No closure change is on main `b41ab8ad114eb294cba8b1868dbf5230616c61ac`. The prior 2093 depletion result is not a post-closure estimate. Before editing, recover the exact instruction and any unmerged branch work; then carry the decision and complete booking through the normal tier-3 route. Never divert Social Security payroll revenue or claim a joint SSA score.
++- **Front-door re-pin:** #516 asks for `build_day.py --pin <merge commit>` after merge, with the anchor lock and preview rebuilt. Public release still requires Espen's review. Fix reporting scope before advancing misleading public claims.
++- **Small fixes:** retain the board's day-page test wiring, stale clean-power cost text, MOD-immigration contribution-rate/income-share mix-up, agenda status fixes, and dynamic double-counting notes. Changes to adopted inputs or `.github/` use their tier-3 route; do not combine them silently with reporting work.
++
++## Recommendation register
++
++Status distinguishes a recommendation from authorization to adopt it. All rows are owned by the interim lead for triage; a future worker receives a bounded brief. Implementation links, validation and next actions belong in the relevant PR and this register.
++
++| ID | Recommendation / deliverable | Status | Next action |
++| --- | --- | --- | --- |
++| R01 | Annual whole-federal-budget current law / booked plan / difference: revenue, primary spending and balance, interest, total spending, deficit, public debt, dollars and GDP shares | In progress | Generate from existing booked outputs; validate signs and identities; wire into rebuild and link from settlement summaries |
++| R02 | Reconcile stale financing, housing and care summaries | Queued | Identify current adopted commitment before rewriting each summary; historical options stay explicitly historical |
++| R03 | 2029–32 legislative and household-delivery sequence | Queued | Include narrow-majority, procedural-failure and later-loss-of-control branches; distinguish enactment and delivery |
++| R04 | Complete household incidence for omitted adopted provisions | Queued | Transportation taxes and latest housing change first; reconcile every adopted line before claiming completeness |
++| R05 | Separate earnings, disposable cash and service-inclusive resources; before/after quintile distributions | Queued | Define denominators and populations; do not treat the prior income-equivalent overlay as earnings or national-income shares |
++| R06 | Subgroup winners/losers and household cash flow by year | Queued | Include childless workers, retirees, renters, rural households and income shocks |
++| R07 | Compare smaller/later VAT, lower household health contributions, debt endpoints and bounded early delivery | Analysis only | Prior mechanical illustrations hold GDP/rates fixed; reproduce against current main and jointly stress before any decision |
++| R08 | Price temporary leave/education contribution bridges | Analysis only | Preserve services and reserves; account for offsets and rate responses; the illustrative $300B envelope is not adopted |
++| R09 | Review first health wave and later transition of already-insured children | Queued | Reprice contributions and compensation as well as coverage costs; maintain prompt uninsured-child coverage |
++| R10 | Health continuity and overlapping premiums/contributions | Queued | Trace transition cohorts and identify actual net double-payment cases rather than assume them |
++| R11 | Later additional household fuel taxes with repair/transit bridge | Queued | Price the bridge and household incidence; keep maintenance and service delivery funded |
++| R12 | Faster wage floor and earlier childless-worker assistance | Queued | Compare current path with $12 initially / $17 by 2033 as an option; assess prices, employment and small businesses |
++| R13 | Combined health, child-care, home-care and agency implementation capacity | Queued | Identify shared workforce/system bottlenecks and continuity measures; sequence lower-priority expansions |
++| R14 | Housing/clean-power supply, unmet need, emissions and affordability | Queued | Compare funded reach with promises; price options that change outcomes |
++| R15 | Early democratic/labor institutions; delivery-focused competition, innovation and small-business agenda | Queued | Protect enabling institutions and scope new work around concrete bottlenecks |
++| R16 | No-later-VAT, legal/revenue-loss and health-cost contingencies | Queued | Apply joint downside tests; name financing and commitment choices without weakening D3/D4 |
++| R17 | VAT rebate response to current income shocks and household size | Queued | Compare burden and cost of current-income updates and phase-out alternatives |
++| R18 | Compact Espen decision batch and Monday handoff | In progress | Record completed work, exact validation, unresolved evidence and genuinely new decisions |
++
++## Validation and boundaries
++
++- Earlier chat analysis at `b41ab8ad` checked audit sums, budget identities and mechanical debt comparisons, but did not rerun the full repository suite. It was not a new score or an adopted financing revision.
++- The income-equivalent overlay combined midpoint expanded cash income with decade-average net valued benefits. It was explicitly not earnings, standard after-tax income, or shares of all national income; do not promote it into a canonical result.
++- R01 is reporting only. No adopted tax rate, benefit, spending envelope, D3/D4 rule or debt target changes with it.
++- Codex cannot approve Codex-authored work under current merge policy. Eligible independent review is still required; path ownership may require Claude. Prepare reviewable work while Claude is unavailable and preserve the gate.
++- The old scheduled reviewer/coworker automation remains disabled. No continuing schedule has been created by this register.
++- Initial upstream issue creation and PR-comment claims through the GitHub integration returned HTTP 403. The bounded local claim is November 28, 20:35–21:35 UTC, for the reporting generator, tests, generated report/CSV, rebuild wiring, report links and this register/board. No competing open PRs were present. Record a claim in the task PR when repository writes become available.
++
++## Next working sequence
++
++1. Finish R01 and make it reviewable, with the report generated from unchanged booked model outputs.
++2. Recover and complete the inherited SS-1 closure in an isolated task, with all affected accounts and household keys reconciled; refresh R01 after that booking.
++3. Triage inherited small fixes, separating policy/CI inputs from wording-only maintenance.
++4. Complete R04–R06 before asking Espen to choose a financing or governing-sequence revision.
++5. Present R07–R17 in bounded decision memos; carry adopted decisions through the normal approval route.
+-- 
+2.52.0
+
+
+From 7acd4c4cf1e8148bb4a3b10ad11b2c74e769d805 Mon Sep 17 00:00:00 2001
+From: Espen Swanson <fg4svqdf5t@privaterelay.appleid.com>
+Date: Sat, 28 Nov 2026 20:44:55 +0000
+Subject: [PATCH 2/6] Lead fiscal summaries with the whole federal budget and
+ track interim work
+
+---
+ README.md                                     |   2 +
+ charter/PROGRESS.md                           |  73 +++---
+ .../fair-financing/notes/booking-results.md   |   2 +-
+ .../notes/whole-federal-budget.md             | 214 ++++++++++++++++++
+ .../fair-financing/strategy-review.md         |   4 +
+ models/bookings/settlement_booking.py         |   3 +
+ models/data/whole-federal-budget.csv          |  85 +++++++
+ models/tools/run-all.sh                       |   5 +
+ models/tools/test_whole_federal_report.py     |  68 ++++++
+ models/tools/whole_federal_report.py          | 143 ++++++++++++
+ 10 files changed, 552 insertions(+), 47 deletions(-)
+ create mode 100644 dossiers/foundations/fair-financing/notes/whole-federal-budget.md
+ create mode 100644 models/data/whole-federal-budget.csv
+ create mode 100644 models/tools/test_whole_federal_report.py
+ create mode 100644 models/tools/whole_federal_report.py
+
+diff --git a/README.md b/README.md
+index a1babd08..3d8aebcf 100644
+--- a/README.md
++++ b/README.md
+@@ -1,5 +1,7 @@
+ # Project 2050
+ 
++For financial decisions, start with the [whole federal budget, year by year](dossiers/foundations/fair-financing/notes/whole-federal-budget.md): current law, the booked plan and their difference, including interest, deficits and public debt. The plan's incremental general-fund margin is a separate account, not an overall federal surplus. The [strategic recommendation register](dossiers/foundations/fair-financing/strategy-review.md) tracks proposed changes, inherited work and validation status; proposals there are not adopted policy.
++
+ A country where people have security, time and real power, argued honestly and specified well enough to build. The working plan is [`charter/PLAN.md`](charter/PLAN.md); progress is on [`charter/PROGRESS.md`](charter/PROGRESS.md); how agents work is in [`charter/STANDARDS.md`](charter/STANDARDS.md).
+ 
+ | Folder | Holds |
+diff --git a/charter/PROGRESS.md b/charter/PROGRESS.md
+index d14d41ee..03ac8aba 100644
+--- a/charter/PROGRESS.md
++++ b/charter/PROGRESS.md
+@@ -2,13 +2,14 @@
+ 
+ Role: the live status of the plan (`charter/PLAN.md`, section 6): who is working, what is in motion, where each dossier stands, what comes next, known gaps and open questions for Espen. Only the lead edits it, folding in the "For the board" notes from workers' PRs (`DEC-2026-11-12-03`). Status: current. It holds no history: finished work is in Git and the PRs, decisions are in `charter/decisions.md`, and rules are in `charter/STANDARDS.md`.
+ 
+-Updated November 26, 2026 (about 03:45 UTC) by the lead, session_01UQzgBvwWV1mQ7d8RA8Jnnp (Espen's answers to batch 4, stage H and G26-G28 recorded; the health contribution as a trust fund; stage H's toolkit steps done except H9's Figma sync; two tier-3 PRs wait for Espen's label).
++Updated November 28, 2026 by Codex interim lead `interim-lead-root-2026-11-28`, at Espen’s direct request while Claude is unavailable until Monday morning. The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals, inherited tasks, validation and the handoff. No policy alternative in that register is adopted.
+ 
+ ## Standing sessions
+ 
+ | Role | Session | Title | Since |
+ | --- | --- | --- | --- |
+-| Lead | `session_01UQzgBvwWV1mQ7d8RA8Jnnp` | Project 2050: lead | November 22, about 16:59 UTC (started by the outgoing lead; handoff in this PR) |
++| Interim lead | `codex interim-lead-root-2026-11-28` | Project 2050: interim lead | Espen’s November 28 chat authorization, until Claude returns Monday morning |
++| Returning Claude lead | `session_01UQzgBvwWV1mQ7d8RA8Jnnp` | Project 2050: lead | Temporarily unavailable per Espen; retain its context for the handoff |
+ | Reviewer | `session_01UQzgBurqAxkxJQRyuMUoJS` | Project 2050: reviewer | November 22, about 17:00 UTC; woken every three hours at :32 by the scheduled task `trig_01ATmh4cfjb68QEUEDkZqzMH` (from November 23) |
+ | Strategy | `session_01UQzgBuA3EdnR7Dx4kUq1un` | Project 2050: strategy and systems | October 27 |
+ 
+@@ -42,44 +43,23 @@ Updated November 26, 2026 (about 03:45 UTC) by the lead, session_01UQzgBvwWV1mQ7
+ 
+ ## In motion
+ 
+-**November 25-26, after the overnight run.** Espen answered batch 4 and stage H (`DEC-2026-11-25-13` to `-29`, #503) and G26-G28 and the license (`-30` to `-33`, #504), and set the health contribution as a dedicated trust fund ("essentially a trust fund", `-12`, #501; G10's re-check, #502). Espen chose design direction C (its decision row is in #506). The booking rule (`-28`): each important effect is booked in its appropriate place. G11's rebooking (#507) found that HX's Social Security payroll part sits on the general fund (I2, for Espen). The merge order now in use (Espen, November 25: "Continue orchestrating merge sequence to minimize the need for endless re-approvals"): a labeled, green tier-3 PR merges first; each PR is updated from main once, just before its turn; workers never merge main themselves; small tier-3 items are folded into one PR.
+-
+-**Batch 3 is answered** (`DEC-2026-11-25-01` to `-11`, #487, Espen's label): G15 B made more aggressive on debt ("try to keep rates below growth on average"), with **a VAT or other broad measures now acceptable after the plan's first few years** (amends the VAT part of `DEC-2026-11-20-07`; the populist start `-24-18` stands); G16 B, G17 B, G18 D′, G19 B (re-checked against `-01`), G20 B, G21 A, G22 yes to all four parts. **The overnight run (Espen, November 25, about 07:39 UTC: "pls do as much as you can tonight on all fronts. i can review work later but you have enough context and decisions and direction to work from to deliver some products for me to look at while also continuing the fiscal revision work so the stage h model work can incorporate and build off that too"; also "feel free to consult fable or have worker sessions do so when working on tough analytical work and designing more professionalized versions of the toolkit").** The lead read this as leave for up to four working sessions for that one night, the lead and reviewer included; it is not a standing change to the three-session rule (the usage line, below), and the morning page asks Espen to confirm it (P1). **Merged:** #490 (stage G step 9, the fiscal revision: G15 redrafted, G19 with a VAT, the decisions into the text, batch 4 drafted), #492 (stage H step H2a, the shared toolkit frame and its versioning rule), #494 (H8, the front door's content), #495 (H3, household and health coverage), #496 (H4, the federal budget model released to the toolkit standard: the engine now in `models/tools/budget/engine/`, the bookings in `models/bookings/`, MOD-budget 0.2.0). **Waiting:** #493 (tier 3; step 9's CLI-1 input; MOD-budget 0.3.0) is approved and waits for Espen's G25.1 answer and label; #497 (H4's follow-up: the dossier paths #496 moved) is merged. **Blocked on Espen:** H9, the Figma designs (`session_01UQzgBuyjQgAmULeEgNxrLN`), waits on a Figma permission prompt only Espen can approve (P3); H5 waits on the H2 engine answer; H2b waits on H2. **Espen's morning page** (batch 4 and the stage H questions: G23 to G25.2, H1 to H5, the H2 engine, O1 to O3, P1 to P3): https://claude.ai/artifact/324H8KwDign7SL2h4xW5Zu; the front door preview: https://claude.ai/artifact/R6UNTqc5DQyCVnhuroQoQz. **Process notes from the night:** the account hit its five-hour usage limit at about 10:16 UTC and every session stopped until about 10:30; main's ruleset requires a branch to be current with main, so each merge left the other open PRs behind and needed GitHub's update plus a re-approval (a 405 "3 of 3 required status checks are expected" means that). Espen's standing permissions hold for whichever session is lead: edit and disable scheduled tasks; archive finished workers; use lighter models where reasonable. The Figma connector is on; Lovable, Wix and AnimatedWebs are off (site code stays in this repository for now).
+-1. **Open PRs:** this board PR (tier 1); #506 (tier 3: H2b, the license files and the toolkit checks in CI, plus the decision row for design direction C; approved); #507 (tier 3: G11, the health fund and IMM-1 rebooking; approved; carries working assumptions G27.1a and I2). Both wait only for Espen's label; whichever merges second gets one update from main and a merge-only re-check. Merged since the last board PR (#498): #493, #499, #500, #501, #502, #503, #504, #505, #508, #509, #510, #511, #512.
+-2. **Active sessions:** the reviewer (Standing sessions); G11 (`session_01UQzgBvxDtjoY1aEddiR9zL`, idle, kept for the I2/G27.1a rebooking); H9 (`session_01UQzgBuyjQgAmULeEgNxrLN`, idle, waiting on Espen's Figma approval for the Figma sync). Archived: H4, H6, G10, H7, H8r.
+-3. **Espen's method for stage G** (November 18 about 03:29 UTC): draft on the recommendations, mark new forks provisional, bring Espen one decision batch, then revise for the answers. Tier-3 PRs wait for Espen's label.
+-4. **The lead's next:**
+-   - (a) **Batch 4:** step 9 is merged (#490) and its CLI-1 input waits in #493; batch 4 (G23 to G25.2) is on Espen's morning page, with G23 B and G24 B recommended (G25.1 moves FY2056 debt from 133.1% to 131.5% of GDP); bookings follow Espen's answers.
+-   - (b) **The fiscal path review's open notes** (non-blocking, from the reviewer): G20's line that a CBO disagreement blocks a certified return sits against the dossier's own Bowsher line (*Bowsher v. Synar*: an officer Congress controls can't execute the law; `5-budget-process.md`); G15 B's 117% level reads a little high once the FY2037-39 steps are in; the CBO anchors used in 8a-8c go into the evidence register (EV-FIN); re-score the outside tax options (CBO's December 2024 options) on the post-2025 law.
+-   - (c) **DEC-DYN's double count** (from #459; board item 4(c) before): the dynamic scenario counts DY4 and LAB-1 twice. Step 8a's new dynamic layer (`models/tools/fiscal_dynamic.py`) does not use DEC-DYN; the fix to `ledger-dynamic.csv` (an adopted input) is a later tier-3 clean-up. LAB-18 overlaps AI-4's wage-insurance part (up to about $3B in FY2040) until the AI topic re-scopes it.
+-   - (d) **Small notes from the reviewer:** split question 0a (2027-28) into its parts at the next touch; mark HOU-4D.01's superseded items in the agenda now that G14 C is booked.
+-   - (e) **Stage H, the toolkit and front door:** done: step 1, H2a, H3, H4 (#496, #497), H6 (MOD-immigration 0.1.0, #499, #500), H7 (MOD-housing 0.1.0, #508), H8 and its revision around Espen's three families (#494, #509; `DEC-2026-11-25-23`), H9's direction C and redrawn people (#505, #511, #512; the decision row is in #506). Waiting: H2b (#506, Espen's label); H9's Figma sync (Espen's Figma approval); the money scene's re-pin after #507 and G24.1's threshold. Small items: `models/tools/public-product/day/test_day.py` isn't in CI (wire it into `run-all.sh` after #507); `dossiers/clean-power/6-cost.md`'s "$84B a year from FY2040" is stale after #493; the template's old license placeholder line (#506's nit); MOD-immigration's labor module reads ITEP's contribution rates as income shares (fix at its next version).
+-   - **Later tier-3 PRs** (named in #424): the restatement of memo 3 D's legacy D1 House stipulation; the off-budget E-Verify row (from #405).
+-5. **Outside the repository:** Espen's pages (below). Batch 3 is the one open page.
+-6. **Espen** (they/them) isn't a programmer and wants plain, short updates with numbered asks. After 12:30 am Eastern, tell Espen to go to bed; don't guess the hour.
+-7. **Agenda notes for a later touch:** from #446, LAB-3B, LAB-9's "2035", LAB-18, COM-4, AI-4, AI-4D; from #453 and #458, LAB-1, LAB-3 (new LAB-3.05), LAB-5 (about $2.1B, decided), LAB-12. **Small items:** #459's review notes (`dossiers/work/6-cost.md` part 8's $613.4B wording; LAB-1's funding column "None"); EV-WRK-494 and 495 stay citation rows.
+-
+-- **Where we are in the plan (`charter/PLAN.md` section 6), for every lead:** stages A to F are done. **Stage E closed at Espen's boundary review with no changes** (`DEC-2026-11-16-04` to `-06`, #406). **Stage F closed on November 20:** work and democratic renewal passed L3 (#448, #457) and are booked (#459, #461); Espen's stage F boundary review is offered (November 20). **Stage G closed on November 24** at Espen's boundary review (`DEC-2026-11-24-10`; the settlement booked in #480; the flagships kept, `-11`). **Now: the fiscal path review's decision batch** (`-15` to `-18`; steps 8a to 8c merged, #483 to #485), then stage H. Keep this line current as the stages move.
+-- **After the settlement (#480):** every year FY2040-56 closes on the general fund with the health contribution at 3.80% from 2035; take-home 69.0% of workers ahead (target 85-90%, `DEC-2026-11-24-12`); FY2036-39 run about $190-280B short a year; debt held by the public 117.8% of GDP in FY2040 and 133.1% in FY2056 (current law 180.2%). The fiscal path review (#483 to #485): under 100% by the mid-2050s needs about 1.35-1.54% of GDP a year from FY2036 (about $730-830B in FY2040) on the conventional score; the dynamic reading is a risk, not a margin; the recommended G15 B holds debt flat at about 117% from FY2040 for about $430B a year (net of the $28B outside fix). The 10-year Treasury rate was 4.92% on November 23 against CBO's 4.3% path.
+-- **The plan-wide gap before the settlement** (budget model, case `mixed`, after #461's democratic renewal booking): **$615.6B short in FY2040 and $3,762.5B over FY2030-39** (democratic renewal moved it +$1.6B in FY2040 and +$12.1B over the decade; after #459's work booking it was $614.0B and $3,750.4B, work having moved it +$11.3B and −$23.0B; Social Security depletion 2060 on D8 and 2079 with SS-5; every quintile below the top stays ahead, Q1 +$14,663, Q4 +$8,171). **Since #467 it is $615.6B and $3,998.5B** (H1a counted once, +$236B over the decade; D3 on the booked package: Q4 +$6,837 ±172, every quintile below the top ahead; take-home 70.1% with the 2 points). The settlement draft's package as revised by step 4b (no VAT; the recommended cuts, #476) closes FY2040-56 with the health contribution at 3.85%, provisional on batch 2. Before #459: **$603B short in FY2040 (1.11% of GDP) and $3,773B over FY2030-39**; health's first call on other flagships' booked revenue is $532B of the FY2040 figure (#394 had $588B, $3,592B and $518B; #402 priced HLT-7's status rule on the corrected base). Without D2 the FY2040 gap is about $852B. `checkpoint-financing.md`, transportation's section 6 and the stack note were restated in #414. **Social Security** (after #405, which booked E-Verify's off-budget payroll loss): the D8 baseline closes 63% of the 75-year gap with depletion in 2061, and D8 plus SS-5 closes 83% with depletion in 2080.
+-- **Open PRs and the merge queue** (`DEC-2026-11-14-04`; the lead updates each branch with GitHub's update just before its turn, which keeps approvals; a worker pushes again only on request; a PR that shares no files with the queue's tier-3 PRs may merge as soon as it is approved):
+-  1. This board PR.
+-- **Merged November 17-18:** #421 (board, lead handoff), #423 (board), #420 (democratic renewal follow-up decisions -97 to -99), #415 (board), #416 (#405 follow-ups: the D8 shares are computed, plus a `direct` test), #417 (Q-H7 intervals: Q4 +$8,130, 90% +$7,950 to +$8,310), #418 (work decisions DEC-2026-11-17-01 to -36), #419 (democratic renewal decisions -40 to -96, including the election block grant plus equipment fund at -94, and wage insurance settled for now at -95).
+-- **Merged November 16:** #405 (E-Verify's Social Security funds line, IMM-EV-SS: about −$42B over FY2030-39 to the trust fund; Espen's label), #414 (the gap restated after #402), #402 (the D3 report with health on the corrected path; every quintile below the top comes out ahead, Q4 +$8,130 a household a year; the revenue-mix test reads 66%; Espen's label), #413 (board), #407 (M3: household model intervals and the CBO-convention check; take-home 88.7%, 88.4-89.0, at 2.25%), #408 (board, lead handoff), #410 (work section 2, what works; 102 evidence entries), #409 (democratic renewal section 2, what works; 172 entries; two state and city texts became citation rows in review), #411 (work section 3 and memos 1-9), #412 (democratic renewal section 3 and memos 1-13, with part G's first bottom-up capacity sizing), #393 and #395 (decisions), #394 (the health booking), #398 (the checkpoint memo, decided and booked), #399 (the small-items batch: the immigration printout, INC-4's title, the catalog guard, the CLI-4R test, the secure floor README), #400 (stage G groundwork: the top-rate and capital-income stack, `dossiers/foundations/notes/stack-2026-11-16.md`), #401 (SS-8's budget treatment, `dossiers/secure-floor/notes/ss8-budget-treatment.md`: a Railroad Retirement-style clause keeps it at zero), #403 (transportation section 6 refreshed), #396 (work section 1), #406 (stage E closed), #404 (CAP-7 sizes: the October 26 sizes are booked through the recovery budget; a residual of $7.0B and $20.8B from the immigration booking's USCIS removal, options A to C for stage G), #397 (democratic renewal section 1, renumbered to source numbers 5100 to 5499 after a clash with #396's 5500 to 5899).
+-- **Espen's pages:** the health financing checkpoint (https://claude.ai/artifact/EcjLEk1kcTwn6dJg9rYjX9), the stage E review (https://claude.ai/artifact/TECMpUe3VZMTEVgkpF4Lp5) and the household calculator (https://claude.ai/artifact/UTnkf4c11ANSxt5BbVcsz9, updated to the decided package). Tonight's stage F decision sheets, rebuilt on November 16 as interactive pages (pick an option per question, notes, a live answer block to copy back): work (https://claude.ai/artifact/Tp98idVAzHiKGYmJt63joJ, memos 1-9 and points 1-16) and democratic renewal (https://claude.ai/artifact/Hp45VwEp3HJL5vwbui3y9c, memos 1-13 and points 1-50). All private; the lead republishes from its scratchpad copies to the same URLs (pass the URL explicitly), or a new lead rebuilds them from the memos.
+-- **For stage G, gathered from tonight's PRs** (the list is in `checkpoint-financing.md` part D; additions): the booked 2 points above $20K/$40K (with them about 70% of workers pass); D2's risk (gap about $852B without it, after #402); health's sources exceed its need by about $0.9T over FY2030-34 (after #402); the capital-income stack passes 100% of a 6% return above $50M (#400's cap menu A to F6); the 20% avoidance allowance by tier; the budget model's payroll point about 15% below CBO's; CAP-7's residual (#404; its two wording nits: CAP-7S is $98.0B lifetime including the $5B FY2029 shift, and option B is about $2.7B in FY2040); `fiscal-model.py`'s DEC scenario carries about $639B more capacity than the gap model (a later tier-3 clean-up); SS-8's clause into SS-8.01 and a $0.7T debt-for-stocks memo line (#401); SRC-3666's date is April 1999 (EV-SEC-715). From stage F's section 3s: work's recommended set is about +$0.15-0.33T over FY2030-39 and +$17-32B in FY2040, unbooked (plus about $15-25B a year of employer-financed unemployment benefits); democratic renewal's bottom-up capacity need ($54.8B surge, $249.5B sustained over FY2030-39) sits about $43B and $30B below the booked $98.0B and $279.2B (memo 10 would name the difference a delivery contingency); the Article I immigration court is about $3-10B over FY2030-39, unbooked; democratic renewal memo 9 part 2 B would lower IMM-1 by about $5.5B over FY2036-39 (tier 3 if decided); Rural Development's rebuild is booked in HOU-14.01 while four other flagships use its front doors.
+-- **Scheduled check-ins:** the lead's safety net (`send_later`, re-armed each time, every 3 to 8 hours; now `trig_013B8TLGA8RCp7vKsfnzqkQx`). Espen confirmed on November 23 that the lead may manage scheduled tasks (create, edit, disable; never delete during a handover). The reviewer's task `trig_01ATmh4cfjb68QEUEDkZqzMH`. Disabled, not deleted: `trig_01L9HpHJgoqqSmqGUuAogBLT` (a follow-up for 8c whose fixes landed in #485), `trig_014dea9kWXzAguJempZWBHP8`, `trig_018VpLv6gtcLC3PvbT2BmZBG`, `trig_01JdRazwaPFh8D61ikwRqgxA`, `trig_01LjZtNPe37oziQsgXzFxPAW`, `trig_014ACKS3Y6x384kuQSPJ5jZM`, `trig_01FbVcg596JxvsvPHk6aiu83`, `trig_01Ckm86b2mRYWMi9C3N3eHG5`, `trig_01NoV5GBFDAgTtgu5pCx1Wj3`, and the older ones listed in Git history.
+-- **Parked with clean power, for a later reopening:** the ranked list of new MOD-energy capabilities; design-test finding 6 (the standard's cap could be $20 with the same carbon cut); HI-1 misses narrowly (5.7% against 5%), so MOD-energy stays "working"; CLI-10.03's reach to state-owned land (*United States v. Carmack*) is "to confirm in drafting". A snapshot page of MOD-energy's predictions: https://claude.ai/artifact/HtUiL7sspMPqMT8oG33DYp (not a source of record).
+-- **Gate note:** a `changes-requested` verdict is cleared only by a later approval under the same `Reviewer:` ID (`DEC-2026-11-14-05`). GitHub's own branch update keeps an approval; a worker's pushed merge with a conflict resolution needs a re-approval.
+-- **The decision document** (a Claude Doc; doc id 881ecff6-a8f3-448b-89c5-ed3312e423ce; artifact https://claude.ai/artifact/HouYTVFgnhsepKsZzoopxD): items 1-30, all answered.
+-- **Small items for later:** the secure floor's sections 1-2 still carry draft status lines; HOU-1 to HOU-3 (parent rows at L2); M3's fourth item (moving the budget model's readers to the measured keys); `dossiers/README.md`'s row for the checkpoint memo and `dossiers/foundations/memos/F1` to `F3`'s pointers to its removed part B (#398); democratic renewal memo 9 gives two counts for today's immigration judges (557 and 753) and memo 7 says "34 states" where ratification takes 38 (the decision sheet avoids both; fix the memos at a later touch); SRC-1963 (`library/text/nyc-comptroller-2013-aep-audit.txt`), a New York City work saved as a text with no open license, becomes a citation row (#409's review; `library/README.md` allows only federal and openly licensed texts); Exa and Firecrawl are out of credits, so workers use the `DEC-2026-11-12-02` fallback (WebSearch and direct downloads) and the reviewer spot-checks quotations read through search extracts; the legacy-move tier-3 cleanups; DEC-06's "except 14" means the decision document's item 14 (memo 7), to clarify at a later `charter/decisions.md` touch.
+-- **Codex** stays suspended. **Espen's usage:** Espen lifted the session cap for the night of November 16 ("i'm not worried about a session limit tonight tbh"); from then on, keep to three working sessions and efficient briefs unless Espen says otherwise.
++- **Authority:** Espen directly asked Codex to lead temporarily and begin the strategic/reporting work. This authorization supersedes the earlier Codex suspension for this work only; it does not authorize new policy commitments or changing merge safeguards. Claude's independent review remains unavailable until its usage resets. Codex cannot approve Codex-authored PRs.
++- **Remote state checked:** main `b41ab8ad114eb294cba8b1868dbf5230616c61ac`; #515 and #516 merged; no open PRs at takeover. G24 B, G30 and PH-3 are already booked. Older unbooked/GF-shortfall descriptions do not apply to current main.
++- **R01, reporting only:** implementing a generated whole-federal-budget report and CSV, annual FY2029–2056, current law / booked plan / change, including interest and public debt. Links from the root and settlement report lead with that view. No adopted input or financial result changes.
++- **Inherited next:** SS-1's donut closure from 2031, explicitly deferred in #515 and #516. Recover the exact request and unmerged work before changing the tax base, benefit credits, ledger, income-tax offset or household key. Current Social Security results precede this closure.
++- **Small inherited work:** front-door re-pin after #516; day-page test wiring; stale clean-power cost text; immigration contribution-rate/income-share issue; agenda status updates and dynamic double-counting cleanup. The register preserves their boundaries. Figma sync and full public release still need the previously identified permissions/review.
++- **Review and publication:** integration issue/comment writes and the initial Git push returned HTTP 403; access recovery could not verify repository permissions. Work is preserved in isolated branch `codex/whole-federal-budget-reporting`. No PR, upstream claim, review or merge is claimed until a remote tool confirms it. Initial local bounded claim: November 28, 20:35–21:35 UTC, reporting/register/board paths only.
++- **Schedules:** the old Codex reviewer/coworker task remains disabled. No temporary continuation schedule is yet created; the Monday hand-back time/timezone is pending from Espen. Scheduled attempts would not mean continuous execution.
++- **Financial language:** start with the whole federal budget. The FY2040 overall deficit is about $2.21T, versus $3.90T under current law; the plan's approximately $413B incremental general-fund margin is a separate measure. Source: the generated whole-budget report, once validated. Neither an incremental margin nor a primary surplus establishes an overall federal surplus.
+ 
+ ## Next, in order
+ 
+-1. **The fiscal path decisions** (now): G27.1a A, G29 A with R2 and G30 ($60K / $120K) are decided (`DEC-2026-11-26-01`, `-03`, `-04`) and booked in #515: HX's OASDI part (0.28, sourced) goes to Social Security from the start, as current law does (funds to 2072), so the general fund is short in FY2040-44 ($86B in FY2040) until G24 B is booked: G29.1 is decided (option 1, `DEC-2026-11-28-01`), and booking G24 B with G30 and PH-3 is the next tier-3 PR, which takes debt to 110% by FY2056; the fund keeps a $250B standing reserve; G24 B's VAT is 2.88% with the phased rebate. Next: the money scene's re-pin (tier 2), which #515 leaves stale. Re-run the settlement and the debt path as later waves add cost, at each new CBO baseline, and before 2028.
+-2. **Stage H, the toolkit and front door** (now: H2b's label, H9's Figma sync; next H10, the toolkit page, and H11, publishing, which Espen approves; a full public release needs Espen's review, `DEC-2026-11-25-19`).
+-3. **Maintenance, later:** the small items above. M1 and the immigration small items are done.
++1. **R01 — whole-budget reporting** (most capable for accounting design; mechanical regeneration and checks): finish and validate the annual current-law/plan/difference report from unchanged booked outputs, publish a reviewable PR when access permits, and obtain eligible independent review. See `strategy-review.md` for recommendation status and explicit limitations.
++2. **Inherited SS-1 donut closure** (most capable; tier-3 adoption/booking): recover Espen's November 27 request and existing branch work; close the donut from 2031 through all affected accounts and keys; rerun the whole-budget report and household/fund results. No Social Security payroll revenue diversion. Record any unresolved scope as a decision question.
++3. **Inherited small fixes**, separated by scope and tier; refresh the front-door anchors only after source/account scope is clear. Do not publish without Espen's review.
++4. **Household completeness and governing sequence** (R03–R06): fix omitted adopted provisions before producing earnings/disposable-income/service-inclusive comparisons and the 2029–32 delivery calendar.
++5. **Strategic alternatives** (R07–R17): cost and jointly stress options, then give Espen a bounded decision batch. Keep the current VAT, debt target, benefits and D3/D4 until Espen decides otherwise.
++6. **Return handoff** (R18): exact commits/PRs, validation, remaining inherited work, decisions needed and any time-bounded schedules. Resume the existing stage-H work afterward; H11/full public release still requires Espen's review (`DEC-2026-11-25-19`).
+ 
+ ## Where each dossier stands
+ 
+@@ -90,19 +70,19 @@ Updated November 26, 2026 (about 03:45 UTC) by the lead, session_01UQzgBvwWV1mQ7
+ | Transportation (`dossiers/agenda/transportation/`, wave two) | L3 | Sections 1-9; review passed (#207, #213, #214); booked (MR6 #209; timing #289); closed in stage C; `6-cost.md` refreshed (#403) | Settlement items in its README |
+ | Health (`dossiers/care/`, flagship 2, part A) | L3 | Sections 1-9, memos 1-5; review passed (#224 to #229); booked (#230, #237, #279) | None (README map fixed, #326) |
+ | Care parts B-D (`dossiers/care/`, flagship 2) | L3 (FAM-2A to 2F at L2) | Sections 1b-9bcd, memos 6-17; review passed (#260, #263); booked (#265) | None (README map fixed, #326) |
+-| Secure floor (`dossiers/secure-floor/`, flagship 1) | L3 (alternatives and options at L1-L2) | Sections 1-9 and memos 1-7, decided (`DEC-2026-11-12-06`, `-09`, `-13` to `-15`); review #298, fixes #301; booked (#304, which was also the L3 re-check), then D (#330) and INC-4 rescoped (#339): about $2.59T over FY2030-39 and $298B in FY2040 | SS-8's clause (#401's working assumption) at its next touch; INC-1 to INC-5 are in the D3 test (#320) |
+-| Immigration (`dossiers/immigration/`, flagship 6) | L3 (alternatives at L2) | Sections 1-9, memos 1-7 and the first immigration model (`tools/immigration_model.py`), decided (`DEC-2026-11-12-07`, `-12`, `-17` to `-19`); milestone review #303, fixes #305 and #307; booked (#310, which was also the L3 re-check), memo 6's health factor at 0.67 (#339): about +$149B over FY2030-39 and +$22.5B in FY2040 | IMM-1.23's long-term care text follows option C (the care base correction); E-Verify's funds line (#405) |
+-| Clean power (`dossiers/clean-power/`, flagship 4) | L3 (booked) | Sections 1-9 and memos 1-9, decided (#335; `DEC-2026-11-13-10` to `-14`; `DEC-2026-11-14-01` to `-03`); milestone review and fixes (#344, #346); re-review on MOD-energy (#349, #351, #354); booked (#359, #372): about $1,730.9B over FY2030-39 and $82.0B in FY2040 | Paused (parked items in In motion) |
+-| Work (`dossiers/work/`, flagship 5) | L3 (booked) | Stage F: sections 1-9 and memos 1-10, decided (`DEC-2026-11-17-01` to `-36`, `-95`, `-96`; `DEC-2026-11-18-01` to `-10`; the November 18 confirmations `-19` to `-30`; `-31`); milestone review #439, L3 at #448; booked (#459): +$11.3B in FY2040, −$23.0B over FY2030-39 | Stage G items (In motion, item 4) |
+-| Democratic renewal (`dossiers/foundations/democratic-renewal/`) | L3 (booked) | Stage F: sections 1-9 and memos 1-13, decided (`DEC-2026-11-17-40` to `-99`; `DEC-2026-11-18-11` to `-17`; the November 18 confirmations `-19` to `-30`; `-32`); milestone review #440, L3 at #457; booked (#461): +$1.6B in FY2040, +$12.1B over FY2030-39 | Stage G items (In motion, item 4) |
+-| Fair financing (stage G) | Booked; stage G closed (`DEC-2026-11-24-10`) | The audit (#463), the model fixes (#467, #468), the settlement and memos G1-G14 (#469, #474, #476), batches 1 and 2 (`DEC-2026-11-20-02` to `-14`, `DEC-2026-11-24-01` to `-09`), booked (#480); the fiscal path review, memos G15-G22 provisional (#483 to #485); batch 3 (#487); step 9's revision (#490) | Batch 4 with Espen; #493 (CLI-1's input) after G25.1 |
++| Secure floor (`dossiers/secure-floor/`, flagship 1) | L3 (alternatives and options at L1-L2) | Sections 1-9 and memos 1-7, decided (`DEC-2026-11-12-06`, `-09`, `-13` to `-15`); review #298, fixes #301; booked (#304, which was also the L3 re-check), then D (#330) and INC-4 rescoped (#339); current costs are in the dossier and booked output | Inherited SS-1 donut closure from 2031; reconcile credit cost and distinct household key; SS-8 treatment remains bounded |
++| Immigration (`dossiers/immigration/`, flagship 6) | L3 (alternatives at L2) | Sections 1-9, memos 1-7 and the first immigration model (`tools/immigration_model.py`), decided (`DEC-2026-11-12-07`, `-12`, `-17` to `-19`); milestone review #303, fixes #305 and #307; booked (#310, which was also the L3 re-check), memo 6's health factor at 0.67 (#339); I1 A was rebooked after this initial booking, so use current cost/results rather than the earlier amounts | IMM-1.23's long-term care text follows option C (the care base correction); E-Verify's funds line (#405) |
++| Clean power (`dossiers/clean-power/`, flagship 4) | L3 (booked) | Sections 1-9 and memos 1-9, decided (#335; `DEC-2026-11-13-10` to `-14`; `DEC-2026-11-14-01` to `-03`); milestone review and fixes (#344, #346); re-review on MOD-energy (#349, #351, #354); booked (#359, #372); CLI-1 tail updated in #493 and PH-3 in #516 | Paused; parked technical notes below; R14 strategy review changes no commitment |
++| Work (`dossiers/work/`, flagship 5) | L3 (booked) | Stage F: sections 1-9 and memos 1-10, decided (`DEC-2026-11-17-01` to `-36`, `-95`, `-96`; `DEC-2026-11-18-01` to `-10`; the November 18 confirmations `-19` to `-30`; `-31`); milestone review #439, L3 at #448; booked (#459): +$11.3B in FY2040, −$23.0B over FY2030-39 | Inherited maintenance and R02/R15; financing settlement is booked |
++| Democratic renewal (`dossiers/foundations/democratic-renewal/`) | L3 (booked) | Stage F: sections 1-9 and memos 1-13, decided (`DEC-2026-11-17-40` to `-99`; `DEC-2026-11-18-11` to `-17`; the November 18 confirmations `-19` to `-30`; `-32`); milestone review #440, L3 at #457; booked (#461): +$1.6B in FY2040, +$12.1B over FY2030-39 | Inherited maintenance and R02/R15; financing settlement is booked |
++| Fair financing (stage G) | Booked; stage G closed (`DEC-2026-11-24-10`) | G24 B, G30 and PH-3 booked in #516 after G29 A in #515; CLI-1 correction #493 is merged; current settlement is `2-settlement.md` part 9 | R01 whole-budget reporting; then the inherited SS-1 closure and current-main rebooking |
+ | Rural delivery note (`dossiers/foundations/rural-delivery.md`) | — | Done (#171); applied project-wide by `DEC-2026-11-09-26` | Each dossier reads it for section 5 |
+ 
+ ## Federal budget model (`models/tools/budget/`)
+ 
+ - **Done:** B1 conventions and assumptions; B2 data layer; B3 provision library; B5 viewer; B6 integration; B7 Espen's counting choices (`DEC-2026-11-08-03` to `-07`, `DEC-2026-11-12-08`). The workflow is `WORKFLOW.md` (#104).
+ - **B4 benchmarks:** Espen answered 0r: a light research pass on historical spend-out averages, an evidence-backed placeholder in the model, and B4 closed with PS-4b reported as not fully validated (`DEC-2026-11-12-11`, #297). `MODEL-CARD.md` lists what is validated, bounded and not yet validated.
+-- **Plan-wide FY2040 general-fund primary balance** (case `mixed`, after #339): about $4,245.4B short (7.84% of GDP).
++- **Current financial picture:** use the [whole federal budget](../dossiers/foundations/fair-financing/notes/whole-federal-budget.md), generated from the booked `mixed` case: FY2040 overall deficit about $2.21T (4.08% of GDP), primary surplus about $203B, and public debt 114.5% of GDP. The agenda’s incremental general-fund margin of about $413B is separate. Earlier #339 balances are superseded, not the current fiscal position.
+ - Budget-model workers report to the lead.
+ 
+ ## Known gaps
+@@ -112,9 +92,10 @@ Updated November 26, 2026 (about 03:45 UTC) by the lead, session_01UQzgBvwWV1mQ7
+   - SS-8, the trust funds' stock investment, is booked at zero: how the budget records the purchases (outlays, financing, or returns above Treasury's rate) needs a check of CBO's and OMB's treatment; the Railroad Retirement trust is the nearest precedent.
+   - INC-1 to INC-5 are now in the D3 household test (#320).
+   - Nit: `tools/afa_floor.py`'s docstring should cite sec. 1(f)(6), not 1(f)(4).
++- **Clean power, parked technical notes:** ranked new MOD-energy capabilities; design-test finding 6’s possible $20 compliance cap; HI-1 at 5.7% against its 5% criterion; and CLI-10.03 state-owned land authority to confirm in drafting. Keep the pause; do not silently adopt a new design.
+ - **Budget model:**
+   - Held nits: a missing period after "HLT-3's slot" in HLT-7's ledger note (tier 3); "-0.00 points" on the dedicated-funds page.
+-- **For the financing settlement:** with child care and pre-K inside the education fund (EDU-9B), its reserve goes negative in 2035 at the 1.4-point rate (about 1.7 points keeps it solvent); R1's child benefit adds about $2.3 trillion in the ten years after its window (the Byrd rule).
++- **Education fund / child benefit:** the old 1.4-point depletion comparison is superseded. The booked education fund uses 1.65 points plus general-fund support and has no modeled depletion in the integrated case (`notes/booking-results.md`). R1’s child benefit carries permanent costs beyond reconciliation’s first window; preserve the Byrd-rule question and do not infer an overall federal surplus from a fund result.
+ - **Housing, deferred** (fix step 7, #193):
+   - the HOU-2D tax credits are booked as parts of HOU-1, so they show as outlays; their own revenue row is a tier-3 change;
+   - `models/tools/financing-protection/packages.py`'s screen "additional housing 135 to 100" predates HOU-4D's $115 billion; it stays as a historical screen until the financing settlement rebuilds the screens (#312);
+@@ -132,7 +113,7 @@ Updated November 26, 2026 (about 03:45 UTC) by the lead, session_01UQzgBvwWV1mQ7
+ - **Democratic renewal:** DEM-2's structure is that dossier's memo 3 (#412), with Espen.
+ - **Transportation, fuel taxes may be revisited** (`DEC-2026-11-10-14`): when transportation is next opened, or the financing settlement weighs user fees against general revenue, weigh a smaller or later fuel-tax path, more general-fund support, or the per-mile and weight-distance charges carrying more, with the cost of each.
+ - **Health, Medicare "Part E" as an alternative to weigh later** (Espen, November 11: "worth noting this slight alternative for consideration later"): Jacob Hacker's design as Robert Kuttner describes it (The American Prospect, October 2026), where employers either offer plans meeting Medicare's standards or pay into Medicare, indefinitely, instead of a firm 2035 endpoint.
+-- **Stage H (public site):** ask Espen to turn the Figma connector back on first.
++- **Stage H (public site):** verify the outstanding Figma write permission before the pending sync; do not treat the earlier connector-off note as current evidence. Full public release still requires Espen’s review.
+ - **Innovation, entrepreneurship and small business growth** (Espen, November 20, about 15:30 UTC: "i want to do more to encourage innovation, entrepreneurship and small business growth for the country. One upside of this could be an expanded tax base and faster GDP growth, if it goes well. But this doesn't need to be fully scoped now"). A later agenda topic, not part of stage G: no `agenda.csv` row covers it yet, and `legacy/domains/domain-competition.md` has nothing on it. The settlement books no growth effect from it until a dossier specifies and prices it.
+ 
+ ## Questions for Espen
+diff --git a/dossiers/foundations/fair-financing/notes/booking-results.md b/dossiers/foundations/fair-financing/notes/booking-results.md
+index bd6c1a7d..d332d81a 100644
+--- a/dossiers/foundations/fair-financing/notes/booking-results.md
++++ b/dossiers/foundations/fair-financing/notes/booking-results.md
+@@ -1,6 +1,6 @@
+ # The financing settlement as booked: results
+ 
+-Generated by `models/bookings/settlement_booking.py --report` after the common rebuild (stage G step 7; regenerated in steps 11 and 12, the last with G24 B and PH-3 booked, `DEC-2026-11-28-01`). The budget model's case `mixed` with the settlement booked (`models/data/inputs/settlement.json`), against the plan before it. Nominal $B; a positive gap is a shortfall. Project arithmetic on exploratory models, not official scores. Read with [`../2-settlement.md`](../2-settlement.md).
++Generated by `models/bookings/settlement_booking.py --report` after the common rebuild (stage G step 7; regenerated in steps 11 and 12, the last with G24 B and PH-3 booked, `DEC-2026-11-28-01`). The budget model's case `mixed` with the settlement booked (`models/data/inputs/settlement.json`), against the plan before it. Nominal $B; a positive gap is a shortfall. Project arithmetic on exploratory models, not official scores. **Start with the [whole federal budget](whole-federal-budget.md): annual current law, booked plan and change, including interest, deficits and public debt.** The gaps below are the agenda’s incremental general-fund account against current law; a negative gap is not an overall federal surplus. Read with [`../2-settlement.md`](../2-settlement.md).
+ 
+ ## The booked items ($B; − lowers the gap)
+ 
+diff --git a/dossiers/foundations/fair-financing/notes/whole-federal-budget.md b/dossiers/foundations/fair-financing/notes/whole-federal-budget.md
+new file mode 100644
+index 00000000..6062764b
+--- /dev/null
++++ b/dossiers/foundations/fair-financing/notes/whole-federal-budget.md
+@@ -0,0 +1,214 @@
++# The whole federal budget: current law and Project 2050
++
++Role: the annual whole-federal-budget report for policy decisions. Status: generated from the booked `mixed` case, without changing any model input or result. Project arithmetic on exploratory models, not an official score. Dollar tables use nominal $B by federal fiscal year.
++
++**FY2040: the federal government runs an overall deficit of $2.21 trillion (4.08% of GDP), compared with an overall deficit of $3.90 trillion under current law.** The plan reduces the annual deficit by $1.69 trillion. The primary balance below excludes interest; the overall deficit includes it.
++
++| FY2040, nominal $B | Current law | Booked plan | Plan minus current law |
++| --- | ---: | ---: | ---: |
++| Revenue | 9,678.1 | 16,479.1 | 6,801.0 |
++| Primary spending | 10,806.3 | 16,275.6 | 5,469.3 |
++| Primary balance (+ surplus) | -1,128.2 | 203.5 | 1,331.7 |
++| Net interest | 2,772.2 | 2,411.3 | -360.9 |
++| Total spending | 13,578.6 | 18,686.9 | 5,108.4 |
++| Deficit (+ borrowing) | 3,900.5 | 2,207.9 | -1,692.6 |
++| Public debt | 71,902.5 | 62,018.7 | -9,883.8 |
++
++## Scope and reading the signs
++
++- The first two cases are the **entire federal budget**, including existing programs, trust-fund cash flows and net interest. Internal transfers are not new external resources.
++- **Deficit:** spending including interest minus revenue. Positive means borrowing; negative means an overall surplus. A negative change means a smaller deficit, not necessarily a surplus.
++- **Primary balance:** revenue minus non-interest spending. Positive means a primary surplus. This can coexist with an overall deficit.
++- **Debt:** debt held by the public, not gross federal debt. Trust-fund reserves are separate accounts; do not add selected reserves to public debt to invent a gross-debt total.
++- Dollar figures are nominal, not constant purchasing power. GDP shares use the same denominator for both cases; the change rows are percentage-point changes.
++- These are conventional model paths, not official CBO/JCT/SSA scores. They retain the recovery model’s gross-flow approximations, current-law adjustments and fund-economic translations.
++
++## Every year, nominal $B
++
++| FY | Case | Revenue | Primary spending | Primary balance (+ surplus) | Net interest | Total spending | Deficit (+ borrowing) | Public debt |
++| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
++| 2029 | Current law | 6,260.9 | 7,015.0 | -754.1 | 1,344.3 | 8,359.3 | 2,098.5 | 38,663.9 |
++| 2029 | Booked plan | 6,260.9 | 7,020.0 | -759.1 | 1,344.4 | 8,364.4 | 2,103.5 | 38,669.0 |
++| 2029 | Change | 0.0 | 5.0 | -5.0 | 0.1 | 5.1 | 5.1 | 5.1 |
++| 2030 | Current law | 6,533.8 | 7,363.8 | -830.0 | 1,454.8 | 8,818.6 | 2,284.8 | 40,924.9 |
++| 2030 | Booked plan | 7,574.8 | 8,052.2 | -477.3 | 1,448.1 | 9,500.3 | 1,925.5 | 40,570.7 |
++| 2030 | Change | 1,041.0 | 688.4 | 352.6 | -6.6 | 681.7 | -359.3 | -354.2 |
++| 2031 | Current law | 6,806.0 | 7,606.8 | -800.8 | 1,574.6 | 9,181.5 | 2,375.4 | 43,263.3 |
++| 2031 | Booked plan | 8,807.9 | 8,859.2 | -51.2 | 1,546.4 | 10,405.5 | 1,597.6 | 42,131.3 |
++| 2031 | Change | 2,001.9 | 1,252.4 | 749.6 | -28.3 | 1,224.1 | -777.9 | -1,132.1 |
++| 2032 | Current law | 7,063.8 | 7,898.7 | -834.9 | 1,700.2 | 9,598.9 | 2,535.1 | 45,753.1 |
++| 2032 | Booked plan | 9,339.0 | 9,558.5 | -219.5 | 1,644.4 | 11,202.9 | 1,863.9 | 43,949.9 |
++| 2032 | Change | 2,275.2 | 1,659.8 | 615.4 | -55.8 | 1,604.1 | -671.2 | -1,803.2 |
++| 2033 | Current law | 7,323.1 | 8,387.8 | -1,064.7 | 1,817.9 | 10,205.8 | 2,882.7 | 48,576.8 |
++| 2033 | Booked plan | 10,259.7 | 10,659.1 | -399.4 | 1,735.0 | 12,394.2 | 2,134.5 | 46,025.3 |
++| 2033 | Change | 2,936.6 | 2,271.3 | 665.3 | -82.9 | 2,188.4 | -748.2 | -2,551.4 |
++| 2034 | Current law | 7,598.0 | 8,583.7 | -985.7 | 1,941.5 | 10,525.2 | 2,927.2 | 51,435.2 |
++| 2034 | Booked plan | 11,391.8 | 11,540.1 | -148.3 | 1,825.6 | 13,365.7 | 1,973.9 | 47,930.4 |
++| 2034 | Change | 3,793.8 | 2,956.4 | 837.4 | -116.0 | 2,840.5 | -953.3 | -3,504.8 |
++| 2035 | Current law | 7,898.2 | 8,731.8 | -833.6 | 2,061.3 | 10,793.1 | 2,894.9 | 54,260.4 |
++| 2035 | Booked plan | 12,778.3 | 12,938.6 | -160.2 | 1,910.8 | 14,849.3 | 2,071.0 | 49,931.7 |
++| 2035 | Change | 4,880.1 | 4,206.7 | 673.4 | -150.5 | 4,056.2 | -823.9 | -4,328.7 |
++| 2036 | Current law | 8,224.3 | 9,271.8 | -1,047.5 | 2,191.4 | 11,463.2 | 3,238.9 | 57,433.1 |
++| 2036 | Booked plan | 13,560.0 | 14,073.8 | -513.8 | 2,010.4 | 16,084.2 | 2,524.2 | 52,389.7 |
++| 2036 | Change | 5,335.7 | 4,802.0 | 533.6 | -181.0 | 4,621.0 | -714.7 | -5,043.3 |
++| 2037 | Current law | 8,566.0 | 9,620.9 | -1,055.0 | 2,325.3 | 11,946.2 | 3,380.2 | 60,764.1 |
++| 2037 | Booked plan | 14,279.3 | 14,641.9 | -362.6 | 2,107.2 | 16,749.1 | 2,469.8 | 54,810.3 |
++| 2037 | Change | 5,713.3 | 5,020.9 | 692.4 | -218.1 | 4,802.9 | -910.4 | -5,953.8 |
++| 2038 | Current law | 8,920.4 | 10,011.6 | -1,091.2 | 2,467.2 | 12,478.8 | 3,558.3 | 64,289.8 |
++| 2038 | Booked plan | 14,903.8 | 15,216.7 | -313.0 | 2,209.8 | 17,426.5 | 2,522.8 | 57,300.5 |
++| 2038 | Change | 5,983.3 | 5,205.1 | 778.2 | -257.4 | 4,947.7 | -1,035.6 | -6,989.3 |
++| 2039 | Current law | 9,294.0 | 10,408.9 | -1,114.9 | 2,615.0 | 13,023.9 | 3,729.9 | 68,002.2 |
++| 2039 | Booked plan | 15,565.3 | 15,780.8 | -215.5 | 2,312.6 | 18,093.4 | 2,528.1 | 59,811.0 |
++| 2039 | Change | 6,271.3 | 5,371.9 | 899.4 | -302.4 | 5,069.5 | -1,201.8 | -8,191.2 |
++| 2040 | Current law | 9,678.1 | 10,806.3 | -1,128.2 | 2,772.2 | 13,578.6 | 3,900.5 | 71,902.5 |
++| 2040 | Booked plan | 16,479.1 | 16,275.6 | 203.5 | 2,411.3 | 18,686.9 | 2,207.9 | 62,018.7 |
++| 2040 | Change | 6,801.0 | 5,469.3 | 1,331.7 | -360.9 | 5,108.4 | -1,692.6 | -9,883.8 |
++| 2041 | Current law | 10,084.2 | 11,245.4 | -1,161.2 | 2,941.1 | 14,186.6 | 4,102.4 | 76,006.4 |
++| 2041 | Booked plan | 17,200.8 | 16,949.1 | 251.7 | 2,508.2 | 19,457.3 | 2,256.5 | 64,276.8 |
++| 2041 | Change | 7,116.6 | 5,703.7 | 1,412.9 | -432.9 | 5,270.7 | -1,845.8 | -11,729.6 |
++| 2042 | Current law | 10,501.7 | 11,729.7 | -1,228.0 | 3,124.9 | 14,854.7 | 4,353.0 | 80,359.1 |
++| 2042 | Booked plan | 17,945.1 | 17,672.8 | 272.3 | 2,612.0 | 20,284.8 | 2,339.7 | 66,616.2 |
++| 2042 | Change | 7,443.4 | 5,943.1 | 1,500.4 | -512.9 | 5,430.1 | -2,013.3 | -13,742.9 |
++| 2043 | Current law | 10,938.0 | 12,202.2 | -1,264.2 | 3,316.0 | 15,518.3 | 4,580.3 | 84,940.1 |
++| 2043 | Booked plan | 18,778.6 | 18,380.9 | 397.7 | 2,714.9 | 21,095.7 | 2,317.1 | 68,934.1 |
++| 2043 | Change | 7,840.6 | 6,178.6 | 1,662.0 | -601.2 | 5,577.4 | -2,263.1 | -16,006.0 |
++| 2044 | Current law | 11,375.8 | 12,699.0 | -1,323.2 | 3,511.3 | 16,210.3 | 4,834.5 | 89,774.2 |
++| 2044 | Booked plan | 19,561.7 | 19,128.7 | 433.0 | 2,813.7 | 21,942.4 | 2,380.7 | 71,314.2 |
++| 2044 | Change | 8,185.9 | 6,429.7 | 1,756.2 | -697.7 | 5,732.0 | -2,453.9 | -18,459.9 |
++| 2045 | Current law | 11,830.7 | 13,204.6 | -1,373.9 | 3,716.3 | 16,921.0 | 5,090.3 | 94,864.1 |
++| 2045 | Booked plan | 20,373.1 | 19,879.6 | 493.6 | 2,913.8 | 22,793.4 | 2,420.3 | 73,734.2 |
++| 2045 | Change | 8,542.4 | 6,674.9 | 1,867.5 | -802.5 | 5,872.4 | -2,670.0 | -21,130.0 |
++| 2046 | Current law | 12,308.7 | 13,729.3 | -1,420.5 | 3,937.3 | 17,666.5 | 5,357.8 | 100,222.3 |
++| 2046 | Booked plan | 21,286.6 | 20,655.5 | 631.1 | 3,018.0 | 23,673.5 | 2,386.9 | 76,121.5 |
++| 2046 | Change | 8,977.9 | 6,926.2 | 2,051.6 | -919.2 | 6,007.0 | -2,970.9 | -24,100.8 |
++| 2047 | Current law | 12,788.2 | 14,275.7 | -1,487.5 | 4,164.3 | 18,440.0 | 5,651.7 | 105,875.4 |
++| 2047 | Booked plan | 22,118.4 | 21,446.5 | 671.9 | 3,118.3 | 24,564.7 | 2,446.4 | 78,569.2 |
++| 2047 | Change | 9,330.2 | 7,170.8 | 2,159.4 | -1,046.0 | 6,124.8 | -3,205.4 | -27,306.2 |
++| 2048 | Current law | 13,287.4 | 14,837.3 | -1,549.9 | 4,401.0 | 19,238.3 | 5,950.8 | 111,827.1 |
++| 2048 | Booked plan | 22,901.5 | 22,273.6 | 627.9 | 3,220.9 | 25,494.5 | 2,593.0 | 81,163.0 |
++| 2048 | Change | 9,614.1 | 7,436.3 | 2,177.8 | -1,180.1 | 6,256.2 | -3,357.9 | -30,664.1 |
++| 2049 | Current law | 13,786.0 | 15,415.5 | -1,629.6 | 4,648.6 | 20,064.1 | 6,278.2 | 118,105.8 |
++| 2049 | Booked plan | 23,771.4 | 23,120.4 | 651.0 | 3,326.8 | 26,447.2 | 2,675.8 | 83,839.3 |
++| 2049 | Change | 9,985.5 | 7,704.9 | 2,280.6 | -1,321.8 | 6,383.1 | -3,602.4 | -34,266.5 |
++| 2050 | Current law | 14,305.2 | 15,996.0 | -1,690.8 | 4,912.0 | 20,908.0 | 6,602.8 | 124,708.7 |
++| 2050 | Booked plan | 24,670.0 | 23,998.9 | 671.2 | 3,438.1 | 27,436.9 | 2,766.9 | 86,606.3 |
++| 2050 | Change | 10,364.8 | 8,002.8 | 2,362.0 | -1,473.9 | 6,528.9 | -3,835.9 | -38,102.4 |
++| 2051 | Current law | 14,855.6 | 16,631.3 | -1,775.8 | 5,191.4 | 21,822.7 | 6,967.2 | 131,675.1 |
++| 2051 | Booked plan | 25,617.2 | 24,946.5 | 670.7 | 3,554.6 | 28,501.1 | 2,883.9 | 89,489.6 |
++| 2051 | Change | 10,761.6 | 8,315.1 | 2,446.5 | -1,636.7 | 6,678.4 | -4,083.2 | -42,185.6 |
++| 2052 | Current law | 15,429.1 | 17,301.0 | -1,871.9 | 5,487.9 | 22,788.9 | 7,359.8 | 139,034.6 |
++| 2052 | Booked plan | 26,688.4 | 25,938.0 | 750.4 | 3,675.4 | 29,613.5 | 2,925.1 | 92,414.2 |
++| 2052 | Change | 11,259.3 | 8,637.1 | 2,622.3 | -1,812.5 | 6,824.6 | -4,434.8 | -46,620.4 |
++| 2053 | Current law | 16,013.2 | 17,935.7 | -1,922.4 | 5,796.8 | 23,732.5 | 7,719.2 | 146,755.9 |
++| 2053 | Booked plan | 27,693.2 | 26,898.8 | 794.4 | 3,797.0 | 30,695.8 | 3,002.6 | 95,418.9 |
++| 2053 | Change | 11,680.0 | 8,963.1 | 2,716.9 | -1,999.8 | 6,963.4 | -4,716.6 | -51,337.0 |
++| 2054 | Current law | 16,629.9 | 18,645.1 | -2,015.1 | 6,120.3 | 24,765.3 | 8,135.4 | 154,892.6 |
++| 2054 | Booked plan | 28,749.8 | 27,945.1 | 804.7 | 3,921.2 | 31,866.3 | 3,116.5 | 98,536.8 |
++| 2054 | Change | 12,119.8 | 9,300.0 | 2,819.8 | -2,199.0 | 7,101.0 | -5,018.8 | -56,355.8 |
++| 2055 | Current law | 17,247.6 | 19,358.7 | -2,111.0 | 6,462.0 | 25,820.7 | 8,573.0 | 163,464.9 |
++| 2055 | Booked plan | 29,818.5 | 29,007.7 | 810.8 | 4,050.5 | 33,058.2 | 3,239.7 | 101,775.8 |
++| 2055 | Change | 12,570.8 | 9,649.1 | 2,921.8 | -2,411.5 | 7,237.5 | -5,333.3 | -61,689.1 |
++| 2056 | Current law | 17,909.5 | 20,096.8 | -2,187.3 | 6,828.2 | 26,925.0 | 9,015.5 | 172,480.8 |
++| 2056 | Booked plan | 30,848.1 | 30,116.0 | 732.1 | 4,191.1 | 34,307.1 | 3,459.0 | 105,235.2 |
++| 2056 | Change | 12,938.5 | 10,019.2 | 2,919.4 | -2,637.1 | 7,382.1 | -5,556.5 | -67,245.6 |
++
++## Every year, percent of GDP (change rows: percentage points)
++
++| FY | Case | Revenue | Primary spending | Primary balance (+ surplus) | Net interest | Total spending | Deficit (+ borrowing) | Public debt |
++| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
++| 2029 | Current law | 17.39 | 19.48 | -2.09 | 3.73 | 23.21 | 5.83 | 107.37 |
++| 2029 | Booked plan | 17.39 | 19.49 | -2.11 | 3.73 | 23.23 | 5.84 | 107.38 |
++| 2029 | Change | 0.00 | 0.01 | -0.01 | 0.00 | 0.01 | 0.01 | 0.01 |
++| 2030 | Current law | 17.47 | 19.69 | -2.22 | 3.89 | 23.58 | 6.11 | 109.45 |
++| 2030 | Booked plan | 20.26 | 21.54 | -1.28 | 3.87 | 25.41 | 5.15 | 108.50 |
++| 2030 | Change | 2.78 | 1.84 | 0.94 | -0.02 | 1.82 | -0.96 | -0.95 |
++| 2031 | Current law | 17.54 | 19.60 | -2.06 | 4.06 | 23.66 | 6.12 | 111.47 |
++| 2031 | Booked plan | 22.69 | 22.83 | -0.13 | 3.98 | 26.81 | 4.12 | 108.55 |
++| 2031 | Change | 5.16 | 3.23 | 1.93 | -0.07 | 3.15 | -2.00 | -2.92 |
++| 2032 | Current law | 17.54 | 19.61 | -2.07 | 4.22 | 23.83 | 6.29 | 113.60 |
++| 2032 | Booked plan | 23.19 | 23.73 | -0.54 | 4.08 | 27.82 | 4.63 | 109.12 |
++| 2032 | Change | 5.65 | 4.12 | 1.53 | -0.14 | 3.98 | -1.67 | -4.48 |
++| 2033 | Current law | 17.52 | 20.07 | -2.55 | 4.35 | 24.42 | 6.90 | 116.22 |
++| 2033 | Booked plan | 24.55 | 25.50 | -0.96 | 4.15 | 29.65 | 5.11 | 110.12 |
++| 2033 | Change | 7.03 | 5.43 | 1.59 | -0.20 | 5.24 | -1.79 | -6.10 |
++| 2034 | Current law | 17.52 | 19.79 | -2.27 | 4.48 | 24.27 | 6.75 | 118.59 |
++| 2034 | Booked plan | 26.26 | 26.61 | -0.34 | 4.21 | 30.82 | 4.55 | 110.51 |
++| 2034 | Change | 8.75 | 6.82 | 1.93 | -0.27 | 6.55 | -2.20 | -8.08 |
++| 2035 | Current law | 17.55 | 19.40 | -1.85 | 4.58 | 23.98 | 6.43 | 120.55 |
++| 2035 | Booked plan | 28.39 | 28.75 | -0.36 | 4.25 | 32.99 | 4.60 | 110.93 |
++| 2035 | Change | 10.84 | 9.35 | 1.50 | -0.33 | 9.01 | -1.83 | -9.62 |
++| 2036 | Current law | 17.61 | 19.85 | -2.24 | 4.69 | 24.54 | 6.93 | 122.95 |
++| 2036 | Booked plan | 29.03 | 30.13 | -1.10 | 4.30 | 34.43 | 5.40 | 112.15 |
++| 2036 | Change | 11.42 | 10.28 | 1.14 | -0.39 | 9.89 | -1.53 | -10.80 |
++| 2037 | Current law | 17.67 | 19.85 | -2.18 | 4.80 | 24.65 | 6.97 | 125.36 |
++| 2037 | Booked plan | 29.46 | 30.21 | -0.75 | 4.35 | 34.55 | 5.10 | 113.07 |
++| 2037 | Change | 11.79 | 10.36 | 1.43 | -0.45 | 9.91 | -1.88 | -12.28 |
++| 2038 | Current law | 17.73 | 19.90 | -2.17 | 4.90 | 24.81 | 7.07 | 127.81 |
++| 2038 | Booked plan | 29.63 | 30.25 | -0.62 | 4.39 | 34.64 | 5.02 | 113.91 |
++| 2038 | Change | 11.89 | 10.35 | 1.55 | -0.51 | 9.84 | -2.06 | -13.89 |
++| 2039 | Current law | 17.81 | 19.94 | -2.14 | 5.01 | 24.95 | 7.15 | 130.28 |
++| 2039 | Booked plan | 29.82 | 30.23 | -0.41 | 4.43 | 34.66 | 4.84 | 114.59 |
++| 2039 | Change | 12.01 | 10.29 | 1.72 | -0.58 | 9.71 | -2.30 | -15.69 |
++| 2040 | Current law | 17.87 | 19.95 | -2.08 | 5.12 | 25.07 | 7.20 | 132.74 |
++| 2040 | Booked plan | 30.42 | 30.05 | 0.38 | 4.45 | 34.50 | 4.08 | 114.50 |
++| 2040 | Change | 12.56 | 10.10 | 2.46 | -0.67 | 9.43 | -3.12 | -18.25 |
++| 2041 | Current law | 17.94 | 20.00 | -2.07 | 5.23 | 25.24 | 7.30 | 135.20 |
++| 2041 | Booked plan | 30.60 | 30.15 | 0.45 | 4.46 | 34.61 | 4.01 | 114.34 |
++| 2041 | Change | 12.66 | 10.15 | 2.51 | -0.77 | 9.38 | -3.28 | -20.87 |
++| 2042 | Current law | 18.01 | 20.11 | -2.11 | 5.36 | 25.47 | 7.46 | 137.78 |
++| 2042 | Booked plan | 30.77 | 30.30 | 0.47 | 4.48 | 34.78 | 4.01 | 114.22 |
++| 2042 | Change | 12.76 | 10.19 | 2.57 | -0.88 | 9.31 | -3.45 | -23.56 |
++| 2043 | Current law | 18.08 | 20.17 | -2.09 | 5.48 | 25.65 | 7.57 | 140.38 |
++| 2043 | Booked plan | 31.03 | 30.38 | 0.66 | 4.49 | 34.86 | 3.83 | 113.92 |
++| 2043 | Change | 12.96 | 10.21 | 2.75 | -0.99 | 9.22 | -3.74 | -26.45 |
++| 2044 | Current law | 18.12 | 20.23 | -2.11 | 5.59 | 25.83 | 7.70 | 143.03 |
++| 2044 | Booked plan | 31.17 | 30.48 | 0.69 | 4.48 | 34.96 | 3.79 | 113.62 |
++| 2044 | Change | 13.04 | 10.24 | 2.80 | -1.11 | 9.13 | -3.91 | -29.41 |
++| 2045 | Current law | 18.18 | 20.29 | -2.11 | 5.71 | 26.00 | 7.82 | 145.75 |
++| 2045 | Booked plan | 31.30 | 30.54 | 0.76 | 4.48 | 35.02 | 3.72 | 113.29 |
++| 2045 | Change | 13.12 | 10.26 | 2.87 | -1.23 | 9.02 | -4.10 | -32.46 |
++| 2046 | Current law | 18.25 | 20.35 | -2.11 | 5.84 | 26.19 | 7.94 | 148.57 |
++| 2046 | Booked plan | 31.55 | 30.62 | 0.94 | 4.47 | 35.09 | 3.54 | 112.84 |
++| 2046 | Change | 13.31 | 10.27 | 3.04 | -1.36 | 8.90 | -4.40 | -35.73 |
++| 2047 | Current law | 18.29 | 20.42 | -2.13 | 5.96 | 26.38 | 8.08 | 151.45 |
++| 2047 | Booked plan | 31.64 | 30.68 | 0.96 | 4.46 | 35.14 | 3.50 | 112.39 |
++| 2047 | Change | 13.35 | 10.26 | 3.09 | -1.50 | 8.76 | -4.59 | -39.06 |
++| 2048 | Current law | 18.35 | 20.49 | -2.14 | 6.08 | 26.56 | 8.22 | 154.39 |
++| 2048 | Booked plan | 31.62 | 30.75 | 0.87 | 4.45 | 35.20 | 3.58 | 112.06 |
++| 2048 | Change | 13.27 | 10.27 | 3.01 | -1.63 | 8.64 | -4.64 | -42.34 |
++| 2049 | Current law | 18.37 | 20.55 | -2.17 | 6.20 | 26.74 | 8.37 | 157.41 |
++| 2049 | Booked plan | 31.68 | 30.81 | 0.87 | 4.43 | 35.25 | 3.57 | 111.74 |
++| 2049 | Change | 13.31 | 10.27 | 3.04 | -1.76 | 8.51 | -4.80 | -45.67 |
++| 2050 | Current law | 18.41 | 20.58 | -2.18 | 6.32 | 26.90 | 8.50 | 160.48 |
++| 2050 | Booked plan | 31.75 | 30.88 | 0.86 | 4.42 | 35.31 | 3.56 | 111.45 |
++| 2050 | Change | 13.34 | 10.30 | 3.04 | -1.90 | 8.40 | -4.94 | -49.03 |
++| 2051 | Current law | 18.46 | 20.67 | -2.21 | 6.45 | 27.12 | 8.66 | 163.63 |
++| 2051 | Booked plan | 31.83 | 31.00 | 0.83 | 4.42 | 35.42 | 3.58 | 111.21 |
++| 2051 | Change | 13.37 | 10.33 | 3.04 | -2.03 | 8.30 | -5.07 | -52.42 |
++| 2052 | Current law | 18.52 | 20.77 | -2.25 | 6.59 | 27.35 | 8.83 | 166.88 |
++| 2052 | Booked plan | 32.03 | 31.13 | 0.90 | 4.41 | 35.54 | 3.51 | 110.92 |
++| 2052 | Change | 13.51 | 10.37 | 3.15 | -2.18 | 8.19 | -5.32 | -55.96 |
++| 2053 | Current law | 18.57 | 20.79 | -2.23 | 6.72 | 27.51 | 8.95 | 170.14 |
++| 2053 | Booked plan | 32.11 | 31.19 | 0.92 | 4.40 | 35.59 | 3.48 | 110.63 |
++| 2053 | Change | 13.54 | 10.39 | 3.15 | -2.32 | 8.07 | -5.47 | -59.52 |
++| 2054 | Current law | 18.62 | 20.88 | -2.26 | 6.85 | 27.74 | 9.11 | 173.47 |
++| 2054 | Booked plan | 32.20 | 31.30 | 0.90 | 4.39 | 35.69 | 3.49 | 110.35 |
++| 2054 | Change | 13.57 | 10.42 | 3.16 | -2.46 | 7.95 | -5.62 | -63.11 |
++| 2055 | Current law | 18.66 | 20.94 | -2.28 | 6.99 | 27.93 | 9.27 | 176.84 |
++| 2055 | Booked plan | 32.26 | 31.38 | 0.88 | 4.38 | 35.76 | 3.50 | 110.11 |
++| 2055 | Change | 13.60 | 10.44 | 3.16 | -2.61 | 7.83 | -5.77 | -66.74 |
++| 2056 | Current law | 18.72 | 21.00 | -2.29 | 7.14 | 28.14 | 9.42 | 180.25 |
++| 2056 | Booked plan | 32.24 | 31.47 | 0.77 | 4.38 | 35.85 | 3.61 | 109.98 |
++| 2056 | Change | 13.52 | 10.47 | 3.05 | -2.76 | 7.71 | -5.81 | -70.27 |
++
++## Separate reconciliation: the agenda’s incremental general-fund margin
++
++The FY2040 incremental general-fund margin is **$413.1B** (positive here means a margin). The whole federal budget has the **$2,207.9B overall deficit** shown above. The incremental margin measures the agenda’s general-fund effect against current law; it excludes the remaining current-law fiscal gap and is not an overall federal surplus. Dedicated-fund surpluses, transfers and reserves also need their own account labels.
++
++Use “surplus”, “balanced”, “paid for”, or “closes the gap” only with the account, year, baseline and interest treatment named. Read the [settlement account detail](booking-results.md) after this whole-budget view.
++
++## Reproduce and audit
++
++`python3 models/tools/whole_federal_report.py` generates this report and `models/data/whole-federal-budget.csv` from `models/data/recovery-budget.json`. The common rebuild generates it from the newly rebuilt JSON and checks both outputs for drift. No fiscal assumption is selected by the reporting command.
++
++Input SHA-256: `eeebb7ccb9c2fe20581d48006f206453b02ab56d299a6147b3e85178e2895e62`. The source hash identifies the exact model output; a historical source_commit field inside that output is not a claim that the current report was calculated on that old policy snapshot.
+diff --git a/dossiers/foundations/fair-financing/strategy-review.md b/dossiers/foundations/fair-financing/strategy-review.md
+index dd2657a8..98137e7d 100644
+--- a/dossiers/foundations/fair-financing/strategy-review.md
++++ b/dossiers/foundations/fair-financing/strategy-review.md
+@@ -9,6 +9,7 @@ Espen explained that incremental general-fund reporting had led them to believe
+ ## Inherited work comes first
+ 
+ - **SS-1 donut closure from 2031:** PRs #515 and #516 explicitly defer this to its own PR after G24 B is booked. #515 attributes the instruction to Espen on November 27, about 05:05 UTC. It affects the funds engine, recovery-budget tax offset and benefits, ledger SS-1 ranges and household key `above250k_wages`. No closure change is on main `b41ab8ad114eb294cba8b1868dbf5230616c61ac`. The prior 2093 depletion result is not a post-closure estimate. Before editing, recover the exact instruction and any unmerged branch work; then carry the decision and complete booking through the normal tier-3 route. Never divert Social Security payroll revenue or claim a joint SSA score.
++- **SS-1 handoff audit completed (read-only):** the current spec is 12.4% above unindexed $250K from 2031 with a 2% credit, naturally closing the gap in 2034. No later closure entry is in `charter/decisions.md`; branch-name searches are not exhaustive. `funds-model.py` computes receipts above `max(threshold, current-law cap)` but its credit-cost path does not depend on that threshold, so a threshold-only edit would omit the changed early credit cost. Also `above250k_wages` is shared with HCA/HCAg's Medicare-tax fold-in: add a distinct SS earnings-above-current-law-cap key rather than repurposing it globally. Next task must preserve the existing credit unless Espen decides otherwise, reconcile its incremental cost, update the SS-only ledger/key and offset, then rebuild every account. Evidence paths: `dossiers/secure-floor/4-specification.md` SS-1.01, `models/data/inputs/funds-ss-provisions.csv`, `models/tools/budget/engine/funds-model.py` `earn_base`/`make_ss`, and `models/tools/household/keys.csv`.
+ - **Front-door re-pin:** #516 asks for `build_day.py --pin <merge commit>` after merge, with the anchor lock and preview rebuilt. Public release still requires Espen's review. Fix reporting scope before advancing misleading public claims.
+ - **Small fixes:** retain the board's day-page test wiring, stale clean-power cost text, MOD-immigration contribution-rate/income-share mix-up, agenda status fixes, and dynamic double-counting notes. Changes to adopted inputs or `.github/` use their tier-3 route; do not combine them silently with reporting work.
+ 
+@@ -36,6 +37,9 @@ Status distinguishes a recommendation from authorization to adopt it. All rows a
+ | R16 | No-later-VAT, legal/revenue-loss and health-cost contingencies | Queued | Apply joint downside tests; name financing and commitment choices without weakening D3/D4 |
+ | R17 | VAT rebate response to current income shocks and household size | Queued | Compare burden and cost of current-income updates and phase-out alternatives |
+ | R18 | Compact Espen decision batch and Monday handoff | In progress | Record completed work, exact validation, unresolved evidence and genuinely new decisions |
++| R19 | Practitioner and affected-person scrutiny before a full public release | Queued | Prepare review questions and material; do not contact anyone without Espen's authorization |
++| R20 | Joint tax-stack, avoidance, legal and administrative review | Queued | Assess actual yield and incidence across corporate, wealth, capital, payroll and income taxes; do not assume additional top-rate increases yield their headline amounts |
++| R21 | A few measurable first-term outcomes and household delivery targets | Queued | Use `charter/outcomes.md`; propose targets tied to bank accounts, service access and worker power for Espen to decide, rather than inventing commitments |
+ 
+ ## Validation and boundaries
+ 
+diff --git a/models/bookings/settlement_booking.py b/models/bookings/settlement_booking.py
+index 27153d69..0bf0734a 100644
+--- a/models/bookings/settlement_booking.py
++++ b/models/bookings/settlement_booking.py
+@@ -443,6 +443,9 @@ def markdown(r):
+          'Generated by `models/bookings/settlement_booking.py --report` after the common rebuild (stage G step 7; regenerated in steps 11 and 12, the last with G24 B and PH-3 booked, `DEC-2026-11-28-01`). The budget '
+          'model\'s case `mixed` with the settlement booked (`models/data/inputs/settlement.json`), against the plan before '
+          'it. Nominal $B; a positive gap is a shortfall. Project arithmetic on exploratory models, not official scores. '
++         '**Start with the [whole federal budget](whole-federal-budget.md): annual current law, booked plan and change, '
++         'including interest, deficits and public debt.** The gaps below are the agenda’s incremental general-fund '
++         'account against current law; a negative gap is not an overall federal surplus. '
+          'Read with [`../2-settlement.md`](../2-settlement.md).', '',
+          '## The booked items ($B; − lowers the gap)', '', '| Item | What | Decided by | FY2040 | FY2045 | FY2056 | FY2030-39 |',
+          '| --- | --- | --- | --- | --- | --- | --- |']
+diff --git a/models/data/whole-federal-budget.csv b/models/data/whole-federal-budget.csv
+new file mode 100644
+index 00000000..17ccc34f
+--- /dev/null
++++ b/models/data/whole-federal-budget.csv
+@@ -0,0 +1,85 @@
++year,scenario,gdp_bn,revenue_bn,primary_spending_bn,primary_balance_bn,interest_bn,total_spending_bn,deficit_bn,debt_public_bn,revenue_pct_gdp,primary_spending_pct_gdp,primary_balance_pct_gdp,interest_pct_gdp,total_spending_pct_gdp,deficit_pct_gdp,debt_public_pct_gdp
++2029,current_law,36010.0,6260.884999999999,7015.008000000001,-754.1230000000012,1344.328943726113,8359.336943726114,2098.451943726114,38663.88626410685,17.386517633990554,19.48072202166065,-2.094204387670095,3.733210063110561,23.213932084771212,5.827414450780656,107.36985910610066
++2029,booked_plan,36010.0,6260.884999999999,7020.008000000001,-759.1230000000014,1344.4258137261131,8364.433813726115,2103.5488137261154,38668.98313410685,17.386517633990554,19.494607053596223,-2.108089419605669,3.733479071719281,23.22808612531551,5.841568491324952,107.38401314664496
++2029,plan_minus_current_law,36010.0,0.0,5.0,-5.000000000000227,0.09687000000008084,5.096870000001218,5.096870000001218,5.096870000001218,0.0,0.013885031935573451,-0.013885031935574083,0.0002690086087200245,0.014154040544296633,0.014154040544296633,0.014154040544296633
++2030,current_law,37390.7,6533.836,7363.805,-829.9690000000005,1454.7849102751202,8818.589910275121,2284.7539102751207,40924.88017438198,17.474494994744685,19.694215406504828,-2.2197204117601452,3.8907667154536294,23.58498212195846,6.110487127213775,109.45202998173873
++2030,booked_plan,37390.7,7574.844873070466,8052.164173965227,-477.319300894761,1448.1440043161515,9500.308178281379,1925.463305210913,40570.68643931777,20.25863349193908,21.535205743581233,-1.276572251642149,3.873005865940332,25.408211609521565,5.149578117582482,108.50475235638213
++2030,plan_minus_current_law,37390.7,1041.0088730704656,688.3591739652265,352.6496991052395,-6.640905958968688,681.7182680062579,-359.29060506420774,-354.19373506421107,2.7841384971943977,1.840990337076403,0.943148160117996,-0.017760849513297927,1.823229487563105,-0.9609090096312928,-0.9472776253566023
++2031,current_law,38812.8,6806.004000000001,7606.805,-800.8009999999995,1574.6486901946719,9181.453690194672,2375.4496901946713,43263.33186457665,17.535462527825874,19.598701974606314,-2.0632394467804422,4.057034509735633,23.65573648434195,6.120273956516074,111.46666013422542
++2031,booked_plan,38812.8,8807.946581789565,8859.158856016229,-51.212274226663794,1546.3654099703738,10405.524265986603,1597.5776841970383,42131.266123514804,22.693406767328213,22.825353635955736,-0.1319468686275244,3.9841634975327045,26.80951713348844,4.116110366160231,108.54992714649498
++2031,plan_minus_current_law,38812.8,2001.9425817895644,1252.3538560162287,749.5887257733357,-28.283280224298096,1224.0705757919313,-777.8720059976331,-1132.0657410618442,5.15794423950234,3.2266516613494223,1.9312925781529175,-0.07287101220292815,3.153780649146496,-2.004163590355844,-2.91673298773045
++2032,current_law,40276.5,7063.798,7898.653,-834.8550000000005,1700.2045922523448,9598.857592252345,2535.0595922523453,45753.12745682899,17.538261765545663,19.611070971906695,-2.0728092063610304,4.2213315264542475,23.832402498360942,6.294140732815277,113.59757540210542
++2032,booked_plan,40276.5,9339.001667281962,9558.496264429095,-219.4945971471334,1644.4144369809242,11202.91070141002,1863.909034128057,43949.911157642855,23.18722249272395,23.73219188466996,-0.5449693919460067,4.082813643144077,27.81500552781403,4.627783035090082,109.12048255842204
++2032,plan_minus_current_law,40276.5,2275.203667281962,1659.8432644290951,615.3604028528671,-55.790155271420645,1604.053109157674,-671.1505581242882,-1803.2162991861333,5.648960727178285,4.121120912763262,1.527839814415024,-0.13851788331017006,3.9826030294530903,-1.666357697725195,-4.477092843683372
++2033,current_law,41795.9,7323.107,8387.847,-1064.739999999999,1817.9277401445331,10205.774740144532,2882.667740144532,48576.75719697352,17.521113314942372,20.068588067250612,-2.5474747523082386,4.3495360553177065,24.41812412256832,6.897010807625945,116.22373772779991
++2033,booked_plan,41795.9,10259.715611291278,10659.143155321017,-399.4275440297388,1735.0345273650164,12394.177682686033,2134.462071394755,46025.33522903761,24.547181927632323,25.502843951969016,-0.9556620243366903,4.151207480554352,29.654051432523364,5.1068695048910415,110.11925865703958
++2033,plan_minus_current_law,41795.9,2936.608611291278,2271.296155321017,665.3124559702603,-82.89321277951672,2188.402942541501,-748.205668749777,-2551.4219679359085,7.026068612689947,5.434255884718398,1.5918127279715482,-0.1983285747633541,5.235927309955046,-1.790141302734902,-6.10447907076031
++2034,current_law,43373.3,7597.974,8583.671999999999,-985.6979999999994,1941.5434649698464,10525.215464969846,2927.2414649698458,51435.164661943374,17.51762950939864,19.790221172933574,-2.2725916635349384,4.476356341274116,24.266577514207693,6.748948004809055,118.58715998539049
++2034,booked_plan,43373.3,11391.774373268097,11540.08578810063,-148.31141483253305,1825.5901651991594,13365.67595329979,1973.901580031692,47930.40280906931,26.264486154542304,26.606427890201182,-0.3419417356588801,4.209018371208,30.815446261409182,4.550960106866879,110.50670068698786
++2034,plan_minus_current_law,43373.3,3793.8003732680972,2956.413788100632,837.3865851674664,-115.95329977068695,2840.4604883299435,-953.3398849381538,-3504.761852874064,8.746856645143664,6.816206717267608,1.9306499278760583,-0.2673379700661166,6.548868747201489,-2.197987897942176,-8.080459298402621
++2035,current_law,45011.5,7898.234,8731.825,-833.5910000000003,2061.3237642865606,10793.148764286561,2894.914764286561,54260.41542622993,17.547146840251937,19.399098008286774,-1.8519511680348364,4.57954914696591,23.97864715525268,6.431500315000746,120.54789426308817
++2035,booked_plan,45011.5,12778.3358550262,12938.563237742543,-160.22738271634262,1910.777587191753,14849.340824934296,2071.0049699080955,49931.7437789774,28.38904692140053,28.745016801800745,-0.35596988040021466,4.245087560271826,32.99010436207257,4.601057440672041,110.93108156577185
++2035,plan_minus_current_law,45011.5,4880.1018550262,4206.738237742542,673.3636172836577,-150.54617709480772,4056.1920606477343,-823.9097943784654,-4328.6716472525295,10.841900081148594,9.345918793513972,1.4959812876346215,-0.3344615866940842,9.01145720681989,-1.8304428743287058,-9.616812697316307
++2036,current_law,46712.1,8224.344,9271.806,-1047.4620000000023,2191.422724314197,11463.228724314198,3238.884724314199,57433.08115054413,17.606453145972882,19.84883145908662,-2.242378313113738,4.6913384847056685,24.54016994379229,6.9337167978194065,122.95118641753236
++2036,booked_plan,46712.1,13560.014863213017,14073.830411267118,-513.8155480541009,2010.4061812578452,16084.236592524963,2524.2217293119465,52389.74650828935,29.028912986598797,30.128875411867842,-1.0999624252690436,4.303823166284207,34.43269857815205,5.403785591553252,112.15455205030248
++2036,plan_minus_current_law,46712.1,5335.670863213018,4802.024411267117,533.6464519459014,-181.01654305635157,4621.007868210765,-714.6629950022525,-5043.334642254784,11.422459840625914,10.280043952781222,1.1424158878446942,-0.38751531842146164,9.89252863435976,-1.529931206266155,-10.796634367229869
++2037,current_law,48473.0,8565.955,9620.920999999998,-1054.9659999999994,2325.270588701015,11946.191588701015,3380.2365887010146,60764.06173924514,17.671600684917376,19.847999917479832,-2.1763992325624564,4.797042866546356,24.645042784026188,6.973442099108812,125.3565113346505
++2037,booked_plan,48473.0,14279.291373112963,14641.870138561346,-362.5787654483829,2107.2102753204076,16749.080413881755,2469.789040768792,54810.279549058134,29.458237313789045,30.206238810392065,-0.7480014966030221,4.347183535824907,34.553422346216976,5.095185032427933,113.07383398811325
++2037,plan_minus_current_law,48473.0,5713.336373112963,5020.949138561347,692.3872345516165,-218.06031338060757,4802.88882518074,-910.4475479322227,-5953.782190187005,11.786636628871667,10.358238892912235,1.4283977359594342,-0.4498593307214481,9.908379562190786,-1.8782570666808793,-12.282677346537259
++2038,current_law,50302.0,8920.446,10011.607,-1091.1610000000005,2467.154313008568,12478.761313008568,3558.3153130085684,64289.82805225371,17.733779968987317,19.902999880720447,-2.169219911733133,4.904684332647942,24.80768421336839,7.073904244381075,127.80769761093737
++2038,booked_plan,50302.0,14903.751510755279,15216.743620155421,-312.992109400142,2209.760784940508,17426.50440509593,2522.7528943406505,57300.483443398785,29.62854660004628,30.2507725739641,-0.6222259739178203,4.39298792282714,34.64376049679124,5.015213896744961,113.91293277284956
++2038,plan_minus_current_law,50302.0,5983.305510755279,5205.136620155421,778.1688905998585,-257.3935280680598,4947.743092087361,-1035.5624186679179,-6989.344608854924,11.894766631058962,10.34777269324365,1.5469939378153126,-0.511696409820802,9.836076283422848,-2.0586903476361136,-13.894764838087797
++2039,current_law,52196.0,9293.998,10408.926,-1114.9279999999994,2614.9807182241134,13023.906718224112,3729.908718224113,68002.21177047784,17.805958310981683,19.941999386926202,-2.1360410759445156,5.009925508131109,24.951924895057306,7.145966584075625,130.28241966908928
++2039,booked_plan,52196.0,15565.344847672057,15780.837549263204,-215.49270159114712,2312.582837434001,18093.420386697206,2528.075539025149,59811.03398242395,29.82095342108985,30.233806324743668,-0.41285290365381855,4.430574828404477,34.66438115314814,4.843427732058298,114.58930566024974
++2039,plan_minus_current_law,52196.0,6271.346847672057,5371.9115492632045,899.4352984088523,-302.3978807901126,5069.513668473093,-1201.833179198964,-8191.177788053887,12.014995110108163,10.291806937817466,1.723188172290697,-0.5793506797266316,9.712456258090837,-2.3025388520173267,-15.69311400883954
++2040,current_law,54167.0,9678.093,10806.316,-1128.223,2772.2491043969712,13578.565104396972,3900.472104396971,71902.47387487479,17.86713866376207,19.94999907692876,-2.082860413166688,5.117966851398399,25.06796592832716,7.200827264565088,132.7422118169269
++2040,booked_plan,54167.0,16479.076601804685,16275.619909592426,203.45669221225944,2411.3256358049507,18686.945545397375,2207.86894359269,62018.69292601663,30.422723432725988,30.04711338931901,0.37561004340698106,4.451650702097127,34.49876409141613,4.076040658690143,114.49534389206828
++2040,plan_minus_current_law,54167.0,6800.983601804684,5469.303909592425,1331.6796922122594,-360.9234685920205,5108.380441000403,-1692.6031608042813,-9883.780948858162,12.555584768963916,10.097114312390246,2.4584704565736692,-0.6663161493012729,9.430798163088971,-3.1247866058749447,-18.24686792485861
++2041,current_law,56216.0,10084.204,11245.449,-1161.2450000000003,2941.1242947248816,14186.573294724882,4102.369294724882,76006.44016959968,17.938316493524976,20.00400064038708,-2.065684146862104,5.231827762069307,25.235828402456388,7.29751190893141,135.2042837797063
++2041,booked_plan,56216.0,17200.76728238218,16949.103211535774,251.6640708464074,2508.195468127459,19457.298679663232,2256.531397281051,64276.821323297685,30.597636406685254,30.149963020378138,0.44767338630711434,4.461711021999892,34.61167404237803,4.014037635692776,114.33901615785129
++2041,plan_minus_current_law,56216.0,7116.563282382182,5703.654211535773,1412.9090708464078,-432.92882659742236,5270.7253849383505,-1845.837897443831,-11729.618846301993,12.659319913160278,10.145962379991058,2.5133575331692186,-0.7701167400694151,9.375845639921641,-3.283474273238635,-20.865267621854976
++2042,current_law,58325.0,10501.705,11729.741,-1228.0359999999996,3124.922059320547,14854.663059320546,4352.958059320546,80359.14222892022,18.00549507072439,20.111000428632664,-2.105505357908272,5.357774640926784,25.46877506955944,7.463279998835056,137.77821213702566
++2042,booked_plan,58325.0,17945.132426739503,17672.804824243703,272.3276024957995,2612.002252706246,20284.80707694995,2339.674650210447,66616.23997350811,30.767479514341197,30.30056549377403,0.4669140205671659,4.478357912912552,34.77892340668658,4.011443892345388,114.21558503816222
++2042,plan_minus_current_law,58325.0,7443.427426739503,5943.0638242437035,1500.3636024957991,-512.9198066143008,5430.144017629404,-2013.2834091100995,-13742.902255412104,12.761984443616807,10.18956506514137,2.5724193784754377,-0.8794167280142319,9.310148337127139,-3.4518361064896688,-23.56262709886344
++2043,current_law,60509.0,10938.014000000001,12202.245000000003,-1264.2310000000007,3316.0480275679593,15518.293027567961,4580.27902756796,84940.12525648817,18.07667289163596,20.166000099158808,-2.089327207522849,5.48025587527138,25.646255974430186,7.569583082794229,140.37601886742166
++2043,booked_plan,60509.0,18778.58609642806,18380.85380063831,397.7322957897486,2714.8753165565467,21095.729117194856,2317.143020766798,68934.08699427491,31.034368600419867,30.377057628845805,0.657310971574061,4.486729770045029,34.863787398890835,3.8294187984709684,113.92369233382622
++2043,plan_minus_current_law,60509.0,7840.572096428057,6178.608800638307,1661.9632957897493,-601.1727110114125,5577.436089626895,-2263.136006801162,-16006.03826221326,12.957695708783913,10.211057529686999,2.74663817909691,-0.9935261052263505,9.21753142446065,-3.740164284323261,-26.452326533595432
++2044,current_law,62767.0,11375.799,12699.019,-1323.2199999999984,3511.3148855980917,16210.333885598091,4834.53488559809,89774.16314208627,18.12385329870792,20.231999298994694,-2.1081460002867725,5.594205371609431,25.826204670604128,7.702351371896203,143.02764691969708
++2044,booked_plan,62767.0,19561.699394070412,19128.688979821018,433.01041424939467,2813.661664245047,21942.350644066064,2380.6512499956516,71314.24124427057,31.165579674144716,30.475710134021092,0.6898695401236233,4.482708531943612,34.9584186659647,3.7928389918199876,113.61741240503858
++2044,plan_minus_current_law,62767.0,8185.9003940704115,6429.6699798210175,1756.230414249393,-697.6532213530445,5732.016758467973,-2453.8836356024385,-18459.9218978157,13.041726375436793,10.243710835026395,2.798015540410396,-1.111496839665819,9.132213995360576,-3.909512380076216,-29.4102345146585
++2045,current_law,65086.0,11830.703,13204.648000000001,-1373.9450000000006,3716.3340761295303,16920.98207612953,5090.279076129531,94864.13321821581,18.177031926988906,20.288000491657193,-2.110968564668286,5.7098824265272565,25.99788291818445,7.820850991195543,145.75197925547093
++2045,booked_plan,65086.0,20373.142044375018,19879.56933009513,493.572714279886,2913.823566489466,22793.3928965846,2420.2508522095814,73734.18309648015,31.30188065693854,30.543541360807442,0.7583392961310973,4.476882227344538,35.02042358815198,3.7185429312134426,113.28731692910941
++2045,plan_minus_current_law,65086.0,8542.439044375018,6674.9213300951305,1867.5177142798866,-802.5105096400644,5872.4108204550685,-2670.0282239199496,-21129.95012173566,13.124848729949633,10.255540869150249,2.8693078607993834,-1.2330001991827189,9.022540669967531,-4.1023080599821,-32.46466232636152
++2046,current_law,67459.0,12308.712,13729.255999999998,-1420.543999999999,3937.2696261937735,17666.525626193772,5357.8136261937725,100222.30084440958,18.24621177307698,20.352000474362203,-2.1057887012852237,5.836537194731279,26.18853766909348,7.942325896016502,148.56772386843798
++2046,booked_plan,67459.0,21286.592763123714,20655.502833452858,631.0899296708558,3018.0268497719394,23673.5296832248,2386.936920101085,76121.47401658124,31.554859637889255,30.6193433544121,0.9355162834771577,4.4738683493261675,35.09321170373827,3.5383520658490117,112.8410946153682
++2046,plan_minus_current_law,67459.0,8977.880763123714,6926.24683345286,2051.6339296708547,-919.2427764218342,6007.004057031027,-2970.8767060926875,-24100.826827828336,13.308647864812277,10.267342880049897,3.041304984762381,-1.3626688454051115,8.904674034644787,-4.403973830167491,-35.72662925306977
++2047,current_law,69907.0,12788.235,14275.708000000002,-1487.4730000000009,4164.2722868567735,18439.980286856775,5651.745286856774,105875.43713126636,18.2932109803024,20.420999327678206,-2.1277883473758004,5.95687454311696,26.377873870795163,8.08466289049276,151.45183905941659
++2047,booked_plan,69907.0,22118.39874079882,21446.475810309657,671.9229304891633,3118.2732869525244,24564.74909726218,2446.350356463361,78569.2153730446,31.639748152257745,30.678581272704676,0.961166879553068,4.460602353058383,35.13918362576306,3.4994354735053155,112.39105579275981
++2047,plan_minus_current_law,69907.0,9330.16374079882,7170.767810309655,2159.395930489164,-1045.998999904249,6124.768810405407,-3205.3949303934132,-27306.221758221756,13.346537171955342,10.257581945026471,3.0889552269288685,-1.4962721900585765,8.761309754967895,-4.585227416987444,-39.06078326665678
++2048,current_law,72430.0,13287.436,14837.286,-1549.8500000000004,4400.964080455429,19238.25008045543,5950.81408045543,111827.11521172179,18.34521054811542,20.48500069032169,-2.1397901422062686,6.07616192248437,26.56116261280606,8.21595206469064,154.3933663008723
++2048,booked_plan,72430.0,22901.51815925014,22273.607748433235,627.9104108169049,3220.863642846958,25494.471391280193,2592.953232030053,81163.03260507465,31.618829434281565,30.751909082470295,0.8669203518112728,4.4468640657834575,35.19877314825375,3.579943713972184,112.05720365190481
++2048,plan_minus_current_law,72430.0,9614.08215925014,7436.3217484332345,2177.7604108169053,-1180.100437608471,6256.221310824763,-3357.8608484253764,-30664.082606647135,13.273618886166146,10.266908392148604,3.0067104940175415,-1.6292978567009127,8.637610535447692,-4.636008350718455,-42.336162648967466
++2049,current_law,75033.0,13785.971,15415.530000000002,-1629.559000000003,4648.6094362591575,20064.13943625916,6278.16843625916,118105.75664798093,18.373210454066875,20.545000199912042,-2.171789745845165,6.195419930242903,26.740420130154945,8.367209676088068,157.40508396036535
++2049,booked_plan,75033.0,23771.43230640576,23120.3889056758,651.0434007299591,3326.8192452397343,26447.208150915536,2675.775844509775,83839.2814495844,31.681303301754912,30.813627211594635,0.8676760901602749,4.433808118081023,35.24743532967566,3.5661320279207485,111.73654451985713
++2049,plan_minus_current_law,75033.0,9985.461306405761,7704.858905675799,2280.602400729962,-1321.7901910194232,6383.068714656376,-3602.3925917493852,-34266.475198396525,13.308092847688032,10.268627011682591,3.0394658360054403,-1.7616118121618796,8.507015199520712,-4.80107764816732,-45.668539440508205
++2050,current_law,77711.0,14305.205,15996.032,-1690.8270000000002,4911.979799353047,20908.011799353048,6602.806799353048,124708.68444733399,18.408211192752635,20.583999691163413,-2.1757884984107787,6.320829482766979,26.90482917393039,8.496617981177758,160.477518558935
++2050,booked_plan,77711.0,24670.017208875634,23998.865653001427,671.1515558742067,3438.0742264270953,27436.939879428523,2766.922670552889,86606.3251201373,31.745849633739923,30.88219898470156,0.8636506490383686,4.424179622482139,35.306378607183696,3.560528973443771,111.44667437060042
++2050,plan_minus_current_law,77711.0,10364.812208875634,8002.833653001428,2361.978555874207,-1473.9055729259521,6528.928080075475,-3835.8841288001586,-38102.35932719668,13.33763844098729,10.298199293538145,3.0394391474491473,-1.8966498602848403,8.401549433253304,-4.936089007733987,-49.03084418833458
++2051,current_law,80469.0,14855.552,16631.333,-1775.7809999999981,5191.37159820804,21822.704598208038,6967.152598208038,131675.14304554203,18.46121114963526,20.668000099417164,-2.206788949781901,6.451393205095179,27.119393304512343,8.658182154877082,163.6346208422399
++2051,booked_plan,80469.0,25617.17620546626,24946.461849055697,670.7143564105645,3554.639834643211,28501.101683698907,2883.925478232646,89489.55659836996,31.834838516032583,31.001332002455225,0.8335065135773584,4.417402769567425,35.41873477202265,3.583896255990066,111.2099772562974
++2051,plan_minus_current_law,80469.0,10761.624205466262,8315.128849055698,2446.4953564105626,-1636.7317635648292,6678.397085490869,-4083.2271199753923,-42185.58644717207,13.373627366397324,10.333331903038061,3.0402954633592594,-2.0339904355277554,8.299341467510308,-5.074285898887015,-52.424643585942505
++2052,current_law,83314.0,15429.095,17300.985,-1871.8900000000021,5487.948802457736,22788.933802457737,7359.838802457738,139034.57384799974,18.519210456825984,20.76599971193317,-2.2467892551071875,6.587066762438169,27.35306647437134,8.833856017545356,166.8802048251191
++2052,booked_plan,83314.0,26688.42346838987,25938.048804819777,750.3746635700918,3675.440530938593,29613.48933575837,2925.065867368503,92414.21446573843,32.033539943334695,31.1328813942672,0.9006585490674938,4.411552117217506,35.544433511484705,3.510893568150015,110.92279144650172
++2052,plan_minus_current_law,83314.0,11259.32846838987,8637.063804819776,2622.264663570094,-1812.508271519143,6824.555533300634,-4434.772935089235,-46620.359382261304,13.514329486508714,10.366881682334032,3.147447804174681,-2.175514645220663,8.19136703711337,-5.322962449395342,-55.95741337861741
++2053,current_law,86254.0,16013.237,17935.657,-1922.4199999999992,5796.8004068646305,23732.45740686463,7719.22040686463,146755.85225486438,18.565210888770377,20.794000278247964,-2.2287893894775883,6.720616327201788,27.51461660544975,8.949405716679378,170.1438220312848
++2053,booked_plan,86254.0,27693.23489318352,26898.79636395561,794.4385292279076,3797.0444960628693,30695.84086001848,3002.6059668349626,95418.8784325734,32.10660942470322,31.18556399002436,0.9210454346788642,4.4021662717820265,35.58773026180639,3.4811208371031634,110.625453234138
++2053,plan_minus_current_law,86254.0,11679.99789318352,8963.139363955612,2716.8585292279067,-1999.7559108017613,6963.383453153852,-4716.614440029667,-51336.97382229098,13.54139853593285,10.391563711776396,3.1498348241564527,-2.3184500554197616,8.073113656356636,-5.468284879576213,-59.51836879714678
++2054,current_law,89292.0,16629.931,18645.063,-2015.1319999999987,6120.260296480296,24765.323296480296,8135.392296480295,154892.5945513447,18.624211575505086,20.881000537562155,-2.25678896205707,6.854208995744631,27.735209533306787,9.110997957801702,173.46749378594353
++2054,booked_plan,89292.0,28749.761550344505,27945.06626216537,804.6952881791367,3921.242558006892,31866.30882017226,3116.5472698277554,98536.77570240118,32.19746623476291,31.2962709561499,0.9011952786130187,4.391482504599395,35.68775346074929,3.4902872259863766,110.35341990592794
++2054,plan_minus_current_law,89292.0,12119.830550344504,9300.00326216537,2819.8272881791354,-2199.0177384734043,7100.985523691965,-5018.84502665254,-56355.81884894351,13.573254659257834,10.415270418587745,3.1579842406700886,-2.462726491145236,7.952543927442508,-5.620710731815325,-63.11407388001558
++2055,current_law,92435.0,17247.641,19358.662,-2111.0209999999997,6462.027648946588,25820.689648946587,8573.048648946587,163464.90220029128,18.659210255855463,20.942999945907935,-2.283789690052469,6.990888352838847,27.933888298746783,9.274678042891315,176.84308130068837
++2055,booked_plan,92435.0,29818.468949959533,29007.715737671737,810.7532122877965,4050.4928435598918,33058.20858123163,3239.7396312720957,101775.77433367327,32.25885103041006,31.381744726209483,0.8771063042005696,4.381990418737375,35.76373514494686,3.504884114536805,110.10523539100262
++2055,plan_minus_current_law,92435.0,12570.827949959534,9649.053737671737,2921.774212287796,-2411.534805386696,7237.518932285042,-5333.309017674492,-61689.127866618015,13.599640774554588,10.438744780301548,3.160895994253038,-2.6088979341014724,7.829846846200078,-5.7697939283545105,-66.73784590968575
++2056,current_law,95690.0,17909.542,20096.814,-2187.271999999998,6828.197409804164,26925.011409804163,9015.469409804162,172480.80561009544,18.716210680321876,21.002000209008255,-2.285789528686381,7.1357481552974855,28.137748364305743,9.421537683983866,180.2495617202377
++2056,booked_plan,95690.0,30848.07925758063,30115.98671234564,732.0925452349911,4191.103098389689,34307.08981073533,3459.010553154698,105235.21888682798,32.2375162060619,31.4724492761476,0.7650669299142974,4.3798757429090704,35.85232501905667,3.614808812994773,109.97514775507156
++2056,plan_minus_current_law,95690.0,12938.537257580629,10019.17271234564,2919.3645452349892,-2637.0943114144748,7382.078400931165,-5556.458856649464,-67245.58672326746,13.521305525740024,10.470449067139347,3.0508564586006788,-2.755872412388415,7.71457665475093,-5.806728870989094,-70.27441396516612
+diff --git a/models/tools/run-all.sh b/models/tools/run-all.sh
+index 14e32692..e7ad7264 100644
+--- a/models/tools/run-all.sh
++++ b/models/tools/run-all.sh
+@@ -84,6 +84,9 @@ python3 -W ignore::ResourceWarning "$TOOLS"/fiscal-recovery/test_model.py
+ echo "== 8c. total-federal Recovery and Solvency budget (exploratory)"
+ python3 -W ignore::ResourceWarning "$TOOLS"/recovery-budget/model.py --output-dir "$BUILD" > "$BUILD/recovery-budget.log"
+ python3 -W ignore::ResourceWarning "$TOOLS"/recovery-budget/test_model.py
++echo "== 8c. whole federal budget reporting (current law, booked plan and change; interest included)"
++python3 "$TOOLS"/whole_federal_report.py --input "$BUILD/recovery-budget.json" --out-dir "$BUILD"
++python3 "$TOOLS"/test_whole_federal_report.py
+ echo "== 8c. secure floor booking check (review step 7: FAM-1, INC-1 to 5, the leave step, Social Security as decided)"; BUILD="$BUILD" python3 -W ignore::ResourceWarning "$BOOKINGS"/test_fiscal_secure_floor.py 2>&1 | tail -1
+ echo "== 8c. immigration booking check (review step 5: IMM-1 as components, E-Verify revenue and the H-1B offset apart, USCIS shares out)"; BUILD="$BUILD" python3 -W ignore::ResourceWarning "$BOOKINGS"/test_fiscal_immigration.py 2>&1 | tail -1
+ echo "== 8c. clean power booking check (memo 1 B, CLI-10, CLI-5H, CLI-11, the standard's payments, the transition share from FY2040)"; BUILD="$BUILD" python3 -W ignore::ResourceWarning "$BOOKINGS"/test_fiscal_clean_power.py 2>&1 | tail -1
+@@ -147,6 +150,8 @@ OUT=(
+   'immigration/results.json|models/tools/immigration/results.json'
+   'recovery-budget.md|legacy/index/recovery-budget.md'
+   'recovery-budget.json|models/data/recovery-budget.json'
++  'whole-federal-budget.md|dossiers/foundations/fair-financing/notes/whole-federal-budget.md'
++  'whole-federal-budget.csv|models/data/whole-federal-budget.csv'
+   'recovery-budget-paths.csv|models/data/recovery-budget-paths.csv'
+   'recovery-budget-audit.csv|legacy/sources/recovery-budget-audit.csv'
+   'education-component-reconciliation.csv|legacy/sources/education-component-reconciliation.csv'
+diff --git a/models/tools/test_whole_federal_report.py b/models/tools/test_whole_federal_report.py
+new file mode 100644
+index 00000000..c8880053
+--- /dev/null
++++ b/models/tools/test_whole_federal_report.py
+@@ -0,0 +1,68 @@
++#!/usr/bin/env python3
++"""Scope/sign regression and broken-accounting rejection for the reporting layer."""
++import copy
++import json
++import unittest
++from whole_federal_report import ROOT, build_rows, markdown
++
++
++class ReportingTests(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.data = json.loads((ROOT/'models/data/recovery-budget.json').read_text())
++
++    def test_all_years_and_current_law_plan_difference_reconcile(self):
++        rows = build_rows(self.data)
++        self.assertEqual(len(rows), 28*3)
++        by = {(r['year'],r['scenario']):r for r in rows}
++        for y in range(2029,2057):
++            b,p,d = [by[y,s] for s in ('current_law','booked_plan','plan_minus_current_law')]
++            for k in p:
++                if k not in ('year','scenario','gdp_bn'): self.assertAlmostEqual(d[k],p[k]-b[k])
++            self.assertAlmostEqual(p['deficit_bn'],p['interest_bn']-p['primary_balance_bn'])
++
++    def test_primary_surplus_and_incremental_margin_do_not_hide_overall_deficit(self):
++        d = copy.deepcopy(self.data)
++        r = next(r for r in d['cases']['mixed']['rows'] if r['year']==2040)
++        change = r['primary_outlays_bn'] + 100 - r['revenue_bn']
++        r['revenue_bn'] += change; r['revenue_change_bn'] += change; r['deficit_bn'] -= change
++        rows = build_rows(d)
++        p = next(r for r in rows if r['year']==2040 and r['scenario']=='booked_plan')
++        self.assertAlmostEqual(p['primary_balance_bn'],100)
++        self.assertGreater(p['deficit_bn'],0)
++        text = markdown(d,rows,'test-hash')
++        first = text.index('overall deficit')
++        self.assertLess(first,text.index('incremental general-fund margin'))
++        self.assertIn('not an overall federal surplus',text)
++        self.assertIn('debt held by the public, not gross federal debt',text)
++
++    def test_broken_spending_identity_is_rejected(self):
++        d = copy.deepcopy(self.data)
++        next(r for r in d['cases']['mixed']['rows'] if r['year']==2040)['outlays_bn'] += 1
++        with self.assertRaisesRegex(ValueError,'spending'): build_rows(d)
++
++    def test_missing_duplicate_and_nonfinite_data_are_rejected(self):
++        for mutation in ('missing','duplicate','nonfinite'):
++            with self.subTest(mutation=mutation):
++                d = copy.deepcopy(self.data); rows=d['cases']['mixed']['rows']
++                if mutation=='missing': rows[:]=[r for r in rows if r['year']!=2040]
++                elif mutation=='duplicate': rows.append(copy.deepcopy(rows[-1]))
++                else: next(r for r in rows if r['year']==2040)['revenue_bn']=float('nan')
++                with self.assertRaises((KeyError,ValueError)): build_rows(d)
++
++    def test_primary_and_overall_surplus_labels_are_not_hardcoded(self):
++        d = copy.deepcopy(self.data)
++        r = next(r for r in d['cases']['mixed']['rows'] if r['year']==2040)
++        r['revenue_bn'] += 10000; r['revenue_change_bn'] += 10000; r['deficit_bn'] -= 10000
++        text = markdown(d,build_rows(d),'test-hash')
++        self.assertIn('runs an overall surplus',text)
++
++    def test_worse_deficit_is_reported_as_worse(self):
++        d = copy.deepcopy(self.data)
++        r = next(r for r in d['cases']['mixed']['rows'] if r['year']==2040)
++        r['revenue_bn'] -= 10000; r['revenue_change_bn'] -= 10000; r['deficit_bn'] += 10000
++        text = markdown(d,build_rows(d),'test-hash')
++        self.assertIn('increases the annual deficit',text)
++
++
++if __name__ == '__main__': unittest.main()
+diff --git a/models/tools/whole_federal_report.py b/models/tools/whole_federal_report.py
+new file mode 100644
+index 00000000..2b7add24
+--- /dev/null
++++ b/models/tools/whole_federal_report.py
+@@ -0,0 +1,143 @@
++#!/usr/bin/env python3
++"""Report the whole federal budget from the booked recovery output; never rescore it.
++
++Role: reporting layer for the strategic review's R01. Status: working, reporting only.
++Positive deficit means borrowing; positive primary balance means a pre-interest surplus.
++The agenda's incremental general-fund margin is a separate reconciliation.
++"""
++import argparse
++import csv
++import hashlib
++import json
++import math
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parents[2]
++METRICS = ('revenue', 'primary_spending', 'primary_balance', 'interest',
++           'total_spending', 'deficit', 'debt_public')
++HEADERS = ('Revenue', 'Primary spending', 'Primary balance (+ surplus)', 'Net interest',
++           'Total spending', 'Deficit (+ borrowing)', 'Public debt')
++
++
++def close(a, b, label):
++    if not math.isclose(a, b, rel_tol=1e-10, abs_tol=1e-6):
++        raise ValueError(f'{label}: {a} != {b}')
++
++
++def checked(values, label):
++    if any(not isinstance(v, (int, float)) or not math.isfinite(v) for v in values.values()):
++        raise ValueError(f'{label}: missing, nonnumeric or nonfinite budget value')
++    if values['gdp'] <= 0:
++        raise ValueError(f'{label}: GDP must be positive')
++    close(values['total_spending'], values['primary_spending'] + values['interest'], label+' spending')
++    close(values['deficit'], values['total_spending'] - values['revenue'], label+' deficit')
++    close(values['primary_balance'], values['revenue'] - values['primary_spending'], label+' primary balance')
++    return values
++
++
++def build_rows(data):
++    """One current-law, plan and signed change row for every FY2029–2056."""
++    rows = []
++    raw = data['cases']['mixed']['rows']
++    by = {r['year']: r for r in raw}
++    if len(by) != len(raw):
++        raise ValueError('duplicate fiscal year in booked case')
++    for year in range(2029, 2057):
++        r = by[year]
++        b = data['baseline'][str(year)]
++        close(r['gdp_bn'], b['gdp'], f'FY{year} common GDP denominator')
++        baseline = checked(dict(gdp=b['gdp'], revenue=b['rev'],
++            primary_spending=b['out']-b['interest'], primary_balance=b['rev']-b['out']+b['interest'],
++            interest=b['interest'], total_spending=b['out'], deficit=b['base_deficit'],
++            debt_public=b['base_debt']), f'FY{year} current law')
++        plan = checked(dict(gdp=r['gdp_bn'], revenue=r['revenue_bn'],
++            primary_spending=r['primary_outlays_bn'], primary_balance=r['revenue_bn']-r['primary_outlays_bn'],
++            interest=r['interest_bn'], total_spending=r['outlays_bn'], deficit=r['deficit_bn'],
++            debt_public=r['debt_bn']), f'FY{year} plan')
++        close(plan['revenue']-baseline['revenue'], r['revenue_change_bn'], f'FY{year} revenue change')
++        close(plan['primary_spending']-baseline['primary_spending'], r['primary_outlay_change_bn'], f'FY{year} primary spending change')
++        change = dict(gdp=plan['gdp'], **{k: plan[k]-baseline[k] for k in METRICS})
++        checked(change, f'FY{year} change')
++        for scenario, v in [('current_law', baseline), ('booked_plan', plan), ('plan_minus_current_law', change)]:
++            row = dict(year=year, scenario=scenario, gdp_bn=v['gdp'])
++            row.update({k+'_bn': v[k] for k in METRICS})
++            row.update({k+'_pct_gdp': 100*v[k]/v['gdp'] for k in METRICS})
++            rows.append(row)
++    return rows
++
++
++def markdown(data, rows, source_hash):
++    by = {(r['year'], r['scenario']): r for r in rows}
++    a, b = by[2040, 'booked_plan'], by[2040, 'current_law']
++    margin = -next(r['agenda_gf_primary_bn'] for r in data['cases']['mixed']['rows'] if r['year']==2040)
++    overall = 'deficit' if a['deficit_bn'] >= 0 else 'surplus'
++    baseline_overall = 'deficit' if b['deficit_bn'] >= 0 else 'surplus'
++    delta = a['deficit_bn'] - b['deficit_bn']
++    comparison = ('The overall balance is unchanged.' if abs(delta) < 1e-6 else
++                  f'The plan {"reduces" if delta < 0 else "increases"} the annual deficit by ${abs(delta)/1000:.2f} trillion.')
++    L = ['# The whole federal budget: current law and Project 2050', '',
++         'Role: the annual whole-federal-budget report for policy decisions. Status: generated from the booked '
++         '`mixed` case, without changing any model input or result. Project arithmetic on exploratory models, '
++         'not an official score. Dollar tables use nominal $B by federal fiscal year.', '',
++         f'**FY2040: the federal government runs an overall {overall} of ${abs(a["deficit_bn"])/1000:.2f} trillion '
++         f'({abs(a["deficit_pct_gdp"]):.2f}% of GDP), compared with an overall {baseline_overall} of ${abs(b["deficit_bn"])/1000:.2f} trillion under current law.** '
++         + comparison + ' The primary balance below excludes interest; the overall deficit includes it.', '',
++         '| FY2040, nominal $B | Current law | Booked plan | Plan minus current law |',
++         '| --- | ---: | ---: | ---: |']
++    for k, label in zip(METRICS, HEADERS):
++        L.append('| '+label+' | '+' | '.join(f'{by[2040,s][k+"_bn"]:,.1f}' for s in ('current_law','booked_plan','plan_minus_current_law'))+' |')
++    L += ['', '## Scope and reading the signs', '',
++          '- The first two cases are the **entire federal budget**, including existing programs, trust-fund cash flows and net interest. Internal transfers are not new external resources.',
++          '- **Deficit:** spending including interest minus revenue. Positive means borrowing; negative means an overall surplus. A negative change means a smaller deficit, not necessarily a surplus.',
++          '- **Primary balance:** revenue minus non-interest spending. Positive means a primary surplus. This can coexist with an overall deficit.',
++          '- **Debt:** debt held by the public, not gross federal debt. Trust-fund reserves are separate accounts; do not add selected reserves to public debt to invent a gross-debt total.',
++          '- Dollar figures are nominal, not constant purchasing power. GDP shares use the same denominator for both cases; the change rows are percentage-point changes.',
++          '- These are conventional model paths, not official CBO/JCT/SSA scores. They retain the recovery model’s gross-flow approximations, current-law adjustments and fund-economic translations.', '',
++          '## Every year, nominal $B', '',
++          '| FY | Case | '+' | '.join(HEADERS)+' |',
++          '| --- | --- |'+' ---: |'*len(METRICS)]
++    labels = {'current_law':'Current law','booked_plan':'Booked plan','plan_minus_current_law':'Change'}
++    for r in rows:
++        L.append(f'| {r["year"]} | {labels[r["scenario"]]} | '+' | '.join(f'{r[k+"_bn"]:,.1f}' for k in METRICS)+' |')
++    L += ['', '## Every year, percent of GDP (change rows: percentage points)', '',
++          '| FY | Case | '+' | '.join(HEADERS)+' |',
++          '| --- | --- |'+' ---: |'*len(METRICS)]
++    for r in rows:
++        L.append(f'| {r["year"]} | {labels[r["scenario"]]} | '+' | '.join(f'{r[k+"_pct_gdp"]:.2f}' for k in METRICS)+' |')
++    L += ['', '## Separate reconciliation: the agenda’s incremental general-fund margin', '',
++          f'The FY2040 incremental general-fund margin is **${margin:,.1f}B** (positive here means a margin). '
++          f'The whole federal budget has the **${abs(a["deficit_bn"]):,.1f}B overall {overall}** shown above. '
++          'The incremental margin measures the agenda’s general-fund effect against current law; it excludes the '
++          'remaining current-law fiscal gap and is not an overall federal surplus. Dedicated-fund surpluses, '
++          'transfers and reserves also need their own account labels.', '',
++          'Use “surplus”, “balanced”, “paid for”, or “closes the gap” only with the account, year, baseline and interest treatment named. '
++          'Read the [settlement account detail](booking-results.md) after this whole-budget view.', '',
++          '## Reproduce and audit', '',
++          '`python3 models/tools/whole_federal_report.py` generates this report and '
++          '`models/data/whole-federal-budget.csv` from `models/data/recovery-budget.json`. '
++          'The common rebuild generates it from the newly rebuilt JSON and checks both outputs for drift. '
++          'No fiscal assumption is selected by the reporting command.', '',
++          f'Input SHA-256: `{source_hash}`. The source hash identifies the exact model output; '
++          'a historical source_commit field inside that output is not a claim that the current report was calculated on that old policy snapshot.', '']
++    return '\n'.join(L)
++
++
++def main():
++    ap = argparse.ArgumentParser(description=__doc__)
++    ap.add_argument('--input', type=Path, default=ROOT/'models/data/recovery-budget.json')
++    ap.add_argument('--out-dir', type=Path, help='Write both outputs here instead of their canonical paths')
++    args = ap.parse_args()
++    raw = args.input.read_bytes()
++    data = json.loads(raw)
++    rows = build_rows(data)
++    md = args.out_dir/'whole-federal-budget.md' if args.out_dir else ROOT/'dossiers/foundations/fair-financing/notes/whole-federal-budget.md'
++    csv_path = args.out_dir/'whole-federal-budget.csv' if args.out_dir else ROOT/'models/data/whole-federal-budget.csv'
++    for p in (md, csv_path): p.parent.mkdir(parents=True, exist_ok=True)
++    md.write_text(markdown(data, rows, hashlib.sha256(raw).hexdigest()), encoding='utf-8')
++    with csv_path.open('w', newline='', encoding='utf-8') as f:
++        writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator='\n')
++        writer.writeheader(); writer.writerows(rows)
++
++
++if __name__ == '__main__':
++    main()
+-- 
+2.52.0
+
+
+From 9d816457759a385ef56b0434dfcdc98ab7931ca2 Mon Sep 17 00:00:00 2001
+From: Espen Swanson <fg4svqdf5t@privaterelay.appleid.com>
+Date: Sat, 28 Nov 2026 20:49:52 +0000
+Subject: [PATCH 3/6] Name the incremental margin as primary and before
+ interest
+
+---
+ .../foundations/fair-financing/notes/whole-federal-budget.md    | 2 +-
+ models/bookings/settlement_booking.py                           | 2 +-
+ models/tools/test_whole_federal_report.py                       | 1 +
+ models/tools/whole_federal_report.py                            | 2 +-
+ 4 files changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/dossiers/foundations/fair-financing/notes/whole-federal-budget.md b/dossiers/foundations/fair-financing/notes/whole-federal-budget.md
+index 6062764b..6ee7b88f 100644
+--- a/dossiers/foundations/fair-financing/notes/whole-federal-budget.md
++++ b/dossiers/foundations/fair-financing/notes/whole-federal-budget.md
+@@ -201,7 +201,7 @@ Role: the annual whole-federal-budget report for policy decisions. Status: gener
+ | 2056 | Booked plan | 32.24 | 31.47 | 0.77 | 4.38 | 35.85 | 3.61 | 109.98 |
+ | 2056 | Change | 13.52 | 10.47 | 3.05 | -2.76 | 7.71 | -5.81 | -70.27 |
+ 
+-## Separate reconciliation: the agenda’s incremental general-fund margin
++## Separate reconciliation: the agenda’s incremental general-fund margin (primary, before interest)
+ 
+ The FY2040 incremental general-fund margin is **$413.1B** (positive here means a margin). The whole federal budget has the **$2,207.9B overall deficit** shown above. The incremental margin measures the agenda’s general-fund effect against current law; it excludes the remaining current-law fiscal gap and is not an overall federal surplus. Dedicated-fund surpluses, transfers and reserves also need their own account labels.
+ 
+diff --git a/models/bookings/settlement_booking.py b/models/bookings/settlement_booking.py
+index 0bf0734a..f6b534b8 100644
+--- a/models/bookings/settlement_booking.py
++++ b/models/bookings/settlement_booking.py
+@@ -445,7 +445,7 @@ def markdown(r):
+          'it. Nominal $B; a positive gap is a shortfall. Project arithmetic on exploratory models, not official scores. '
+          '**Start with the [whole federal budget](whole-federal-budget.md): annual current law, booked plan and change, '
+          'including interest, deficits and public debt.** The gaps below are the agenda’s incremental general-fund '
+-         'account against current law; a negative gap is not an overall federal surplus. '
++         'primary account against current law, before interest; a negative gap is not an overall federal surplus. '
+          'Read with [`../2-settlement.md`](../2-settlement.md).', '',
+          '## The booked items ($B; − lowers the gap)', '', '| Item | What | Decided by | FY2040 | FY2045 | FY2056 | FY2030-39 |',
+          '| --- | --- | --- | --- | --- | --- | --- |']
+diff --git a/models/tools/test_whole_federal_report.py b/models/tools/test_whole_federal_report.py
+index c8880053..f5f49d5f 100644
+--- a/models/tools/test_whole_federal_report.py
++++ b/models/tools/test_whole_federal_report.py
+@@ -34,6 +34,7 @@ class ReportingTests(unittest.TestCase):
+         first = text.index('overall deficit')
+         self.assertLess(first,text.index('incremental general-fund margin'))
+         self.assertIn('not an overall federal surplus',text)
++        self.assertIn('incremental general-fund margin (primary, before interest)',text)
+         self.assertIn('debt held by the public, not gross federal debt',text)
+ 
+     def test_broken_spending_identity_is_rejected(self):
+diff --git a/models/tools/whole_federal_report.py b/models/tools/whole_federal_report.py
+index 2b7add24..91e5fb39 100644
+--- a/models/tools/whole_federal_report.py
++++ b/models/tools/whole_federal_report.py
+@@ -104,7 +104,7 @@ def markdown(data, rows, source_hash):
+           '| --- | --- |'+' ---: |'*len(METRICS)]
+     for r in rows:
+         L.append(f'| {r["year"]} | {labels[r["scenario"]]} | '+' | '.join(f'{r[k+"_pct_gdp"]:.2f}' for k in METRICS)+' |')
+-    L += ['', '## Separate reconciliation: the agenda’s incremental general-fund margin', '',
++    L += ['', '## Separate reconciliation: the agenda’s incremental general-fund margin (primary, before interest)', '',
+           f'The FY2040 incremental general-fund margin is **${margin:,.1f}B** (positive here means a margin). '
+           f'The whole federal budget has the **${abs(a["deficit_bn"]):,.1f}B overall {overall}** shown above. '
+           'The incremental margin measures the agenda’s general-fund effect against current law; it excludes the '
+-- 
+2.52.0
+
+
+From cb956066b780af0a7d709d242b8a711f5c04601e Mon Sep 17 00:00:00 2001
+From: Espen Swanson <fg4svqdf5t@privaterelay.appleid.com>
+Date: Sat, 28 Nov 2026 20:50:52 +0000
+Subject: [PATCH 4/6] Regenerate settlement note with explicit before-interest
+ scope
+
+---
+ dossiers/foundations/fair-financing/notes/booking-results.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/dossiers/foundations/fair-financing/notes/booking-results.md b/dossiers/foundations/fair-financing/notes/booking-results.md
+index d332d81a..2de27279 100644
+--- a/dossiers/foundations/fair-financing/notes/booking-results.md
++++ b/dossiers/foundations/fair-financing/notes/booking-results.md
+@@ -1,6 +1,6 @@
+ # The financing settlement as booked: results
+ 
+-Generated by `models/bookings/settlement_booking.py --report` after the common rebuild (stage G step 7; regenerated in steps 11 and 12, the last with G24 B and PH-3 booked, `DEC-2026-11-28-01`). The budget model's case `mixed` with the settlement booked (`models/data/inputs/settlement.json`), against the plan before it. Nominal $B; a positive gap is a shortfall. Project arithmetic on exploratory models, not official scores. **Start with the [whole federal budget](whole-federal-budget.md): annual current law, booked plan and change, including interest, deficits and public debt.** The gaps below are the agenda’s incremental general-fund account against current law; a negative gap is not an overall federal surplus. Read with [`../2-settlement.md`](../2-settlement.md).
++Generated by `models/bookings/settlement_booking.py --report` after the common rebuild (stage G step 7; regenerated in steps 11 and 12, the last with G24 B and PH-3 booked, `DEC-2026-11-28-01`). The budget model's case `mixed` with the settlement booked (`models/data/inputs/settlement.json`), against the plan before it. Nominal $B; a positive gap is a shortfall. Project arithmetic on exploratory models, not official scores. **Start with the [whole federal budget](whole-federal-budget.md): annual current law, booked plan and change, including interest, deficits and public debt.** The gaps below are the agenda’s incremental general-fund primary account against current law, before interest; a negative gap is not an overall federal surplus. Read with [`../2-settlement.md`](../2-settlement.md).
+ 
+ ## The booked items ($B; − lowers the gap)
+ 
+-- 
+2.52.0
+
+
+From 0fbd19238ed7c4b8993427a24295c22e5ff346ac Mon Sep 17 00:00:00 2001
+From: Espen Swanson <fg4svqdf5t@privaterelay.appleid.com>
+Date: Sat, 28 Nov 2026 20:52:35 +0000
+Subject: [PATCH 5/6] Record validated reporting work and clarify current
+ settlement authority
+
+---
+ charter/PROGRESS.md                                  |  6 +++---
+ dossiers/foundations/fair-financing/2-settlement.md  |  4 ++--
+ .../foundations/fair-financing/strategy-review.md    | 12 +++++++-----
+ 3 files changed, 12 insertions(+), 10 deletions(-)
+
+diff --git a/charter/PROGRESS.md b/charter/PROGRESS.md
+index 03ac8aba..5edd2066 100644
+--- a/charter/PROGRESS.md
++++ b/charter/PROGRESS.md
+@@ -45,16 +45,16 @@ Updated November 28, 2026 by Codex interim lead `interim-lead-root-2026-11-28`,
+ 
+ - **Authority:** Espen directly asked Codex to lead temporarily and begin the strategic/reporting work. This authorization supersedes the earlier Codex suspension for this work only; it does not authorize new policy commitments or changing merge safeguards. Claude's independent review remains unavailable until its usage resets. Codex cannot approve Codex-authored PRs.
+ - **Remote state checked:** main `b41ab8ad114eb294cba8b1868dbf5230616c61ac`; #515 and #516 merged; no open PRs at takeover. G24 B, G30 and PH-3 are already booked. Older unbooked/GF-shortfall descriptions do not apply to current main.
+-- **R01, reporting only:** implementing a generated whole-federal-budget report and CSV, annual FY2029–2056, current law / booked plan / change, including interest and public debt. Links from the root and settlement report lead with that view. No adopted input or financial result changes.
++- **R01, reporting only:** implemented and validated locally: a generated whole-federal-budget report and CSV, annual FY2029–2056, current law / booked plan / change, including interest and public debt. Links from the root and settlement report lead with that view. Six focused reporting tests and the full `run-checks.sh` suite pass (no drift; toolkit 7 models, 0 errors/warnings). No adopted input or financial result changes.
+ - **Inherited next:** SS-1's donut closure from 2031, explicitly deferred in #515 and #516. Recover the exact request and unmerged work before changing the tax base, benefit credits, ledger, income-tax offset or household key. Current Social Security results precede this closure.
+ - **Small inherited work:** front-door re-pin after #516; day-page test wiring; stale clean-power cost text; immigration contribution-rate/income-share issue; agenda status updates and dynamic double-counting cleanup. The register preserves their boundaries. Figma sync and full public release still need the previously identified permissions/review.
+ - **Review and publication:** integration issue/comment writes and the initial Git push returned HTTP 403; access recovery could not verify repository permissions. Work is preserved in isolated branch `codex/whole-federal-budget-reporting`. No PR, upstream claim, review or merge is claimed until a remote tool confirms it. Initial local bounded claim: November 28, 20:35–21:35 UTC, reporting/register/board paths only.
+ - **Schedules:** the old Codex reviewer/coworker task remains disabled. No temporary continuation schedule is yet created; the Monday hand-back time/timezone is pending from Espen. Scheduled attempts would not mean continuous execution.
+-- **Financial language:** start with the whole federal budget. The FY2040 overall deficit is about $2.21T, versus $3.90T under current law; the plan's approximately $413B incremental general-fund margin is a separate measure. Source: the generated whole-budget report, once validated. Neither an incremental margin nor a primary surplus establishes an overall federal surplus.
++- **Financial language:** start with the whole federal budget. The FY2040 overall deficit is about $2.21T, versus $3.90T under current law; the plan's approximately $413B incremental general-fund margin is a separate measure. Source: the validated generated whole-budget report. Neither an incremental margin nor a primary surplus establishes an overall federal surplus.
+ 
+ ## Next, in order
+ 
+-1. **R01 — whole-budget reporting** (most capable for accounting design; mechanical regeneration and checks): finish and validate the annual current-law/plan/difference report from unchanged booked outputs, publish a reviewable PR when access permits, and obtain eligible independent review. See `strategy-review.md` for recommendation status and explicit limitations.
++1. **R01 — whole-budget reporting** (most capable for accounting design; mechanical regeneration and checks): the annual current-law/plan/difference report is implemented and validated from unchanged booked outputs; publish a reviewable PR when access permits and obtain eligible independent review. See `strategy-review.md` for recommendation status and explicit limitations.
+ 2. **Inherited SS-1 donut closure** (most capable; tier-3 adoption/booking): recover Espen's November 27 request and existing branch work; close the donut from 2031 through all affected accounts and keys; rerun the whole-budget report and household/fund results. No Social Security payroll revenue diversion. Record any unresolved scope as a decision question.
+ 3. **Inherited small fixes**, separated by scope and tier; refresh the front-door anchors only after source/account scope is clear. Do not publish without Espen's review.
+ 4. **Household completeness and governing sequence** (R03–R06): fix omitted adopted provisions before producing earnings/disposable-income/service-inclusive comparisons and the 2029–32 delivery calendar.
+diff --git a/dossiers/foundations/fair-financing/2-settlement.md b/dossiers/foundations/fair-financing/2-settlement.md
+index b10abf16..beb6e259 100644
+--- a/dossiers/foundations/fair-financing/2-settlement.md
++++ b/dossiers/foundations/fair-financing/2-settlement.md
+@@ -1,6 +1,6 @@
+ # Stage G: the financing settlement
+ 
+-Role: the financing package for the whole plan, the one place where the plan is balanced (`DEC-2026-11-10-05`; `charter/PLAN.md` section 6, stage G; `1-audit.md` part E). It takes health's share from the top-end and corporate rows first (`DEC-2026-11-15-20`), then gives way on other spending across the whole federal budget (`DEC-2026-11-15-04`, `DEC-2026-11-20-07`), and closes FY2040 and every later year on the general fund. Status: **booked, stage G step 7, November 24, 2026.** Every fork is decided (`DEC-2026-11-20-05` to `-14`, `DEC-2026-11-24-01` to `-09`) except **memo G8, the health contribution over time, which is provisional**; the booking holds one rate from 2035 as a labelled working assumption (part 4). The booked choices are in `models/data/inputs/settlement.json`; the figures are in [`notes/booking-results.md`](notes/booking-results.md). **The clean-energy credits' cost after FY2039 is corrected to the decided step-down** (memo [G25](memos/G25-cli1-after-the-fix.md); [`notes/cli1-tail-check.md`](notes/cli1-tail-check.md)): the booking note's figures carry it (FY2040 −$16.1B, the tightest year; FY2056 −$282.8B; debt 131.5% of GDP in FY2056; the lowest base rate that would close every year is now 3.75%, and G16 B holds 3.80%), while the figures in this text's parts are as booked in step 7, before it (FY2040 −$6.0B, FY2042 −$0.4B, FY2056 −$205.4B and 133.1%). **Stage G step 11 booked the health fund as its own account, G26-G28 and I1 A** (part 8, which restates the general fund, the debt path and take-home: every year FY2040-56 closes, FY2030-39 is +$718.5B on the general fund with $250B of health's early surplus held in the fund, and debt is 129.3% of GDP in FY2056; G27.1a A and G29 C with R2 are decided and booked). Memo G8 is answered by G27 A, the fund's own rule.
++Role: the plan’s financing package and account allocation. Status: **booked through stage G step 12 (#516): G24 B, G30 and PH-3, after G29 A in #515.** Start with the [whole federal budget](notes/whole-federal-budget.md), which shows annual current law, the booked plan and their difference, including interest, overall deficits and public debt. An incremental general-fund margin is not an overall federal surplus. The **current settlement figures are in part 9** below and [the generated booking note](notes/booking-results.md); adopted choices are in `models/data/inputs/settlement.json`. The health fund follows its adopted G27 A rule, and G29 A credits Social Security’s payroll share to its trust funds from the start. Earlier parts retain preceding booking comparisons and superseded figures; they do not override part 9.
+ 
+ **Naming:** "step 7" is stage G's booking step. "G1" to "G14" are the memos in [`memos/`](memos/README.md). The ledger's revenue rows with the same names are called "row G6" and so on; a bare "G6" is a memo.
+ 
+@@ -11,7 +11,7 @@ Units and sources:
+ - The step 4 and 4b screens (`packages.py`, `screen.py`, `take_home_vat.py`, `budget_scan.py`) price from the plan before the settlement (`build_case(..., settlement=False)`). Their notes ([`notes/settlement-results.md`](notes/settlement-results.md), the VAT draft, and [`notes/budget-scan-results.md`](notes/budget-scan-results.md)) are the record of how the choices were made.
+ - Project arithmetic on the project's exploratory models, not official scores.
+ 
+-## In plain terms
++## Earlier settlement summary (step 7; superseded by part 9)
+ 
+ 1. **Before the settlement the plan was about 1.1% of GDP short each year from FY2040, and the shortfall grew.** Health's share of other flagships' revenue is $532B of the $615B. It grows after 2045 because the national health budget lets health grow a point faster than the economy (D2), and long-term care grows faster still.
+ 2. **The top end couldn't close it.** Health takes the most durable top-end and corporate rows (part 1), and the top-end stack is already at 68-73% on top wages.
+diff --git a/dossiers/foundations/fair-financing/strategy-review.md b/dossiers/foundations/fair-financing/strategy-review.md
+index 98137e7d..d25576eb 100644
+--- a/dossiers/foundations/fair-financing/strategy-review.md
++++ b/dossiers/foundations/fair-financing/strategy-review.md
+@@ -19,8 +19,8 @@ Status distinguishes a recommendation from authorization to adopt it. All rows a
+ 
+ | ID | Recommendation / deliverable | Status | Next action |
+ | --- | --- | --- | --- |
+-| R01 | Annual whole-federal-budget current law / booked plan / difference: revenue, primary spending and balance, interest, total spending, deficit, public debt, dollars and GDP shares | In progress | Generate from existing booked outputs; validate signs and identities; wire into rebuild and link from settlement summaries |
+-| R02 | Reconcile stale financing, housing and care summaries | Queued | Identify current adopted commitment before rewriting each summary; historical options stay explicitly historical |
++| R01 | Annual whole-federal-budget current law / booked plan / difference: revenue, primary spending and balance, interest, total spending, deficit, public debt, dollars and GDP shares | Implemented and validated locally; publication blocked | Report and CSV generated, six focused tests and full repository checks passed; publish when write access returns and obtain eligible independent review |
++| R02 | Reconcile stale financing, housing and care summaries | Partly done: board and settlement opening | Continue the dossier audit; identify current adopted commitment before rewriting each summary; historical options stay explicitly historical |
+ | R03 | 2029–32 legislative and household-delivery sequence | Queued | Include narrow-majority, procedural-failure and later-loss-of-control branches; distinguish enactment and delivery |
+ | R04 | Complete household incidence for omitted adopted provisions | Queued | Transportation taxes and latest housing change first; reconcile every adopted line before claiming completeness |
+ | R05 | Separate earnings, disposable cash and service-inclusive resources; before/after quintile distributions | Queued | Define denominators and populations; do not treat the prior income-equivalent overlay as earnings or national-income shares |
+@@ -36,23 +36,25 @@ Status distinguishes a recommendation from authorization to adopt it. All rows a
+ | R15 | Early democratic/labor institutions; delivery-focused competition, innovation and small-business agenda | Queued | Protect enabling institutions and scope new work around concrete bottlenecks |
+ | R16 | No-later-VAT, legal/revenue-loss and health-cost contingencies | Queued | Apply joint downside tests; name financing and commitment choices without weakening D3/D4 |
+ | R17 | VAT rebate response to current income shocks and household size | Queued | Compare burden and cost of current-income updates and phase-out alternatives |
+-| R18 | Compact Espen decision batch and Monday handoff | In progress | Record completed work, exact validation, unresolved evidence and genuinely new decisions |
++| R18 | Compact Espen decision batch and Monday handoff | Initial handoff prepared; later decision batch queued | Exact Monday hand-back time/timezone pending; publishing blocked; no temporary schedule created |
+ | R19 | Practitioner and affected-person scrutiny before a full public release | Queued | Prepare review questions and material; do not contact anyone without Espen's authorization |
+ | R20 | Joint tax-stack, avoidance, legal and administrative review | Queued | Assess actual yield and incidence across corporate, wealth, capital, payroll and income taxes; do not assume additional top-rate increases yield their headline amounts |
+ | R21 | A few measurable first-term outcomes and household delivery targets | Queued | Use `charter/outcomes.md`; propose targets tied to bank accounts, service access and worker power for Espen to decide, rather than inventing commitments |
+ 
+ ## Validation and boundaries
+ 
++- **R01 implementation validated:** six focused reporting tests pass; `bash .github/scripts/run-checks.sh` completed with “All checks passed”, no generated-output drift, and 7 toolkit models / 0 errors / 0 warnings. Adopted inputs, recovery-budget JSON/paths and budget/household numerical results are byte-for-byte unchanged against `b41ab8ad`. Subsequent settlement-opening and handoff updates are documentation only. The internal Codex quality check found no reporting-code issues; its stale-board findings were corrected. This is not eligible independent-vendor approval.
++
+ - Earlier chat analysis at `b41ab8ad` checked audit sums, budget identities and mechanical debt comparisons, but did not rerun the full repository suite. It was not a new score or an adopted financing revision.
+ - The income-equivalent overlay combined midpoint expanded cash income with decade-average net valued benefits. It was explicitly not earnings, standard after-tax income, or shares of all national income; do not promote it into a canonical result.
+ - R01 is reporting only. No adopted tax rate, benefit, spending envelope, D3/D4 rule or debt target changes with it.
+ - Codex cannot approve Codex-authored work under current merge policy. Eligible independent review is still required; path ownership may require Claude. Prepare reviewable work while Claude is unavailable and preserve the gate.
+ - The old scheduled reviewer/coworker automation remains disabled. No continuing schedule has been created by this register.
+-- Initial upstream issue creation and PR-comment claims through the GitHub integration returned HTTP 403. The bounded local claim is November 28, 20:35–21:35 UTC, for the reporting generator, tests, generated report/CSV, rebuild wiring, report links and this register/board. No competing open PRs were present. Record a claim in the task PR when repository writes become available.
++- Initial upstream issue creation and PR-comment claims through the GitHub integration returned HTTP 403; Git push also returned 403. Repository metadata reports the user has push permission, but integration write access could not be verified or recovered. The bounded local claim is November 28, 20:35–21:35 UTC, for the reporting generator, tests, generated report/CSV, rebuild wiring, report links and this register/board. No competing open PRs were present. Record a claim in the task PR when repository writes become available.
+ 
+ ## Next working sequence
+ 
+-1. Finish R01 and make it reviewable, with the report generated from unchanged booked model outputs.
++1. Publish the validated R01 branch/patch when repository write access is restored and obtain eligible independent review. The report is already generated from unchanged booked outputs; do not redo completed implementation or claim it is merged.
+ 2. Recover and complete the inherited SS-1 closure in an isolated task, with all affected accounts and household keys reconciled; refresh R01 after that booking.
+ 3. Triage inherited small fixes, separating policy/CI inputs from wording-only maintenance.
+ 4. Complete R04–R06 before asking Espen to choose a financing or governing-sequence revision.
+-- 
+2.52.0
+
+
+From 84e4f8d978c48bd19c719052eea17a00223886a8 Mon Sep 17 00:00:00 2001
+From: Espen Swanson <fg4svqdf5t@privaterelay.appleid.com>
+Date: Sat, 28 Nov 2026 23:12:14 +0000
+Subject: [PATCH 6/6] Track the incomplete FY2029 budget bridge and clarify GDP
+ interpretation
+
+---
+ README.md                                     |  2 +
+ .../notes/fy2029-coverage-review.md           | 42 +++++++++++++++++++
+ .../fair-financing/strategy-review.md         |  4 ++
+ 3 files changed, 48 insertions(+)
+ create mode 100644 dossiers/foundations/fair-financing/notes/fy2029-coverage-review.md
+
+diff --git a/README.md b/README.md
+index 3d8aebcf..aad4c305 100644
+--- a/README.md
++++ b/README.md
+@@ -2,6 +2,8 @@
+ 
+ For financial decisions, start with the [whole federal budget, year by year](dossiers/foundations/fair-financing/notes/whole-federal-budget.md): current law, the booked plan and their difference, including interest, deficits and public debt. The plan's incremental general-fund margin is a separate account, not an overall federal surplus. The [strategic recommendation register](dossiers/foundations/fair-financing/strategy-review.md) tracks proposed changes, inherited work and validation status; proposals there are not adopted policy.
+ 
++**Coverage limit:** FY2029 is only partly priced; the booked delivery advance is not a complete first-year governing budget. See the [FY2029/FY2030 budget-bridge audit](dossiers/foundations/fair-financing/notes/fy2029-coverage-review.md). GDP shares use each year's projected nominal GDP, which grows over time; the conventional comparison gives both cases the same GDP path.
++
+ A country where people have security, time and real power, argued honestly and specified well enough to build. The working plan is [`charter/PLAN.md`](charter/PLAN.md); progress is on [`charter/PROGRESS.md`](charter/PROGRESS.md); how agents work is in [`charter/STANDARDS.md`](charter/STANDARDS.md).
+ 
+ | Folder | Holds |
+diff --git a/dossiers/foundations/fair-financing/notes/fy2029-coverage-review.md b/dossiers/foundations/fair-financing/notes/fy2029-coverage-review.md
+new file mode 100644
+index 00000000..52285b0f
+--- /dev/null
++++ b/dossiers/foundations/fair-financing/notes/fy2029-coverage-review.md
+@@ -0,0 +1,42 @@
++# FY2029 coverage: the missing first-year budget bridge
++
++Role: the first-year coverage audit requested by Espen alongside the whole-budget review. Status: incomplete costing identified; no new funding amount or benefit start date adopted. Read with the [whole federal budget](whole-federal-budget.md) and recommendation R22 in [the strategic review register](../strategy-review.md).
++
++## What the current figures establish
++
++The booked `mixed` case includes the existing federal budget in FY2029, but adds only the $5B delivery advance moved from FY2030. It does not establish a fully specified first-year Democratic governing budget. Do not interpret an unpriced item as having no cost or assume unspecified new appropriations are already included.
++
++Two separate questions need answers:
++
++1. Which adopted provisions have FY2029 receipts or cash outlays that are missing or misaligned in the booking?
++2. What additional increases to existing programs should the incoming government propose through a supplemental and the next annual appropriations acts?
++
++Current-law baseline growth is already included. Additional choices by the new administration need explicit amounts, baselines and outlay paths; the model does not invent that budget automatically.
++
++## Dates and authority
++
++- **FY2029:** October 1, 2028–September 30, 2029. The new administration enters in January, partway through this year.
++- **FY2030:** October 1, 2029–September 30, 2030. Spending beginning in October 2029 belongs here even though it starts in the first calendar year of the administration.
++- Enactment, budget authority, obligations, federal cash outlays and household receipt dates are different. A bill enacted in 2029 can spend across both fiscal years; a multiyear appropriation available on enactment is not necessarily spent immediately in full.
++
++## Evidence already present
++
++- `models/data/inputs/fiscal-fy2029.csv` explicitly has a priced CAP-7S advance and unpriced FAM-1/MOV-29 rows. `models/tools/budget/MODEL-CARD.md` already labels FY2029 as only partly priced. That qualification needs to be prominent in the whole-budget presentation too.
++- The FAM-1 row's old July-2029 possibility is superseded by `dossiers/secure-floor/4-specification.md`: the decided benefit starts in 2030, with monthly payments no later than July 2030. Audit the stale row; do not advance that benefit without a new decision.
++- The MOV-29 row flags unresolved FY2029 increments, timing and the difference between the transportation model's own window and the ledger window. Reconcile actual receipts and cash outlays against the same baseline rather than copying a whole authorization into FY2029.
++- `dossiers/foundations/democratic-renewal/4-specification.md` makes capacity appropriations available on enactment in 2029. Reconcile that authority and realistic spend-out with the booked advance; preserve the lifetime total where a change only moves timing.
++- `models/tools/recovery-budget/model.py` books the FY2029 advance through `early_admin_bn`; most program profiles otherwise start in FY2030. The aggregate report faithfully shows those paths but cannot establish that every intended first-year policy is covered.
++
++## Bounded next work
++
++Build a first-year crosswalk for FY2029 and FY2030 with each provision or proposed program increase, its adopted or proposed status, legal effective date, budget authority, expected outlays, receipts, household delivery date and funding account. Separate:
++
++- corrections needed to implement decisions already made;
++- acceleration options that need Espen's decision;
++- a proposed package of increases to existing programs, above current-law baseline amounts.
++
++Prepare a spring-2029 supplemental and an FY2030 appropriations bridge as options, including agency staffing and realistic spend-out. Bring amounts and tradeoffs to Espen before adopting them. Reconcile funding already inside flagship/capacity lines to avoid double counting. Show any remaining unpriced items next to the annual totals and propagate booked changes through revenue, deficits, interest, debt and affected funds.
++
++## GDP interpretation
++
++The report divides each year's nominal spending and revenue by that same year's projected nominal GDP. GDP grows over time. The conventional comparison uses a common GDP path for current law and the plan; it does not credit the plan with additional growth. A larger federal health-financing role raises federal spending relative to GDP partly by replacing private premium and out-of-pocket payments. It is not a measure of additional national resource use by itself.
+diff --git a/dossiers/foundations/fair-financing/strategy-review.md b/dossiers/foundations/fair-financing/strategy-review.md
+index d25576eb..c04b1b71 100644
+--- a/dossiers/foundations/fair-financing/strategy-review.md
++++ b/dossiers/foundations/fair-financing/strategy-review.md
+@@ -40,9 +40,13 @@ Status distinguishes a recommendation from authorization to adopt it. All rows a
+ | R19 | Practitioner and affected-person scrutiny before a full public release | Queued | Prepare review questions and material; do not contact anyone without Espen's authorization |
+ | R20 | Joint tax-stack, avoidance, legal and administrative review | Queued | Assess actual yield and incidence across corporate, wealth, capital, payroll and income taxes; do not assume additional top-rate increases yield their headline amounts |
+ | R21 | A few measurable first-term outcomes and household delivery targets | Queued | Use `charter/outcomes.md`; propose targets tied to bank accounts, service access and worker power for Espen to decide, rather than inventing commitments |
++| R22 | Complete the FY2029/FY2030 governing-budget bridge, including increases to existing programs | Coverage audit started | See [FY2029 coverage review](notes/fy2029-coverage-review.md); distinguish adopted-but-unbooked cash, new acceleration choices, and additional appropriations above baseline; do not read the booked $5B advance as a completed first-year budget |
+ 
+ ## Validation and boundaries
+ 
++- **R22 finding:** the report uses each year's growing projected nominal GDP, with no plan-induced GDP feedback. FY2029 is explicitly only partly priced in the model card and cash-input register; a complete 2029 governing budget and new program-by-program appropriations choices have not been established. The FAM-1 candidate's old 2029 date must be reconciled to the adopted 2030 start rather than treated as current policy. No fiscal input was changed by this coverage audit.
++- **Access diagnosis refreshed:** installation `173884760` already includes `project-2050` and reports the user's push permission, but Git push (including dry-run) and integration writes still return 403. The exact scope/credential failure remains unverified. Inspect the existing installation's permissions/pending updates and connection authorization; do not assume reselecting an already included repository is sufficient.
++
+ - **R01 implementation validated:** six focused reporting tests pass; `bash .github/scripts/run-checks.sh` completed with “All checks passed”, no generated-output drift, and 7 toolkit models / 0 errors / 0 warnings. Adopted inputs, recovery-budget JSON/paths and budget/household numerical results are byte-for-byte unchanged against `b41ab8ad`. Subsequent settlement-opening and handoff updates are documentation only. The internal Codex quality check found no reporting-code issues; its stale-board findings were corrected. This is not eligible independent-vendor approval.
+ 
+ - Earlier chat analysis at `b41ab8ad` checked audit sums, budget identities and mechanical debt comparisons, but did not rerun the full repository suite. It was not a new score or an adopted financing revision.
+-- 
+2.52.0
+

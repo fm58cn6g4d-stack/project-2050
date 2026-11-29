@@ -1,0 +1,186 @@
+Verified: audit sums, budget identities, debt recurrence, income-share denominators.
+HOUSEHOLDS [
+  {
+    "group": "Q1",
+    "before": 28210,
+    "benefit": 16646,
+    "cost": 2020,
+    "delta": 14626,
+    "after_proxy": 42836,
+    "change_pct": 51.84686281460475,
+    "before_share": 3.0908023157461093,
+    "after_proxy_share": 4.829698882323163
+  },
+  {
+    "group": "Q2",
+    "before": 76862,
+    "benefit": 18974,
+    "cost": 6473,
+    "delta": 12501,
+    "after_proxy": 89363,
+    "change_pct": 16.26421378574588,
+    "before_share": 8.421313278726602,
+    "after_proxy_share": 10.075552834556092
+  },
+  {
+    "group": "Q3",
+    "before": 130663,
+    "benefit": 24026,
+    "cost": 13385,
+    "delta": 10641,
+    "after_proxy": 141304,
+    "change_pct": 8.143850975410023,
+    "before_share": 14.315969620075643,
+    "after_proxy_share": 15.931827688574847
+  },
+  {
+    "group": "Q4",
+    "before": 205982,
+    "benefit": 26797,
+    "cost": 22362,
+    "delta": 4435,
+    "after_proxy": 210417,
+    "change_pct": 2.153100756376771,
+    "before_share": 22.56822554420472,
+    "after_proxy_share": 23.724221442753592
+  },
+  {
+    "group": "Q5",
+    "before": 470991,
+    "benefit": 26979,
+    "cost": 94961,
+    "delta": -67982,
+    "after_proxy": 403009,
+    "change_pct": -14.433821453063858,
+    "before_share": 51.603689241246926,
+    "after_proxy_share": 45.43869915179231
+  }
+]
+DRIVERS 2030 {
+  "revenue": {
+    "Other fees, environmental receipts and tax offsets": 25.912549613634816,
+    "Corporate rate, minimum, buyback and foreign-income taxes": 260.531,
+    "Other income, capital, estate, financial taxes and enforcement": 506.7547925110162,
+    "Wealth tax, after stack cap": 75.8891,
+    "Dedicated receipts matched to spending": 102.45682361783646,
+    "Education payroll contribution, net of tax offset": 0.0,
+    "Social Security reforms, net of income-tax offset": 0.0,
+    "Paid-leave contributions, net of tax offset": 69.46460732797736
+  },
+  "spending": {
+    "Health coverage and health savings": 64.50010650770251,
+    "Child benefit and income security": 207.58599999999998,
+    "Education, child care and pre-K": 81.68384167328063,
+    "Clean power, excluding matched dedicated uses": 112.86899999999999,
+    "Housing": 36.523,
+    "Other programs, capacity and spending adjustments": 79.74643163312317,
+    "Spending matched to dedicated receipts": 102.45682361783646,
+    "Paid-leave benefits and administration": 2.9939705332835103
+  }
+}
+DRIVERS 2035 {
+  "revenue": {
+    "Other fees, environmental receipts and tax offsets": -26.736297624566717,
+    "Corporate rate, minimum, buyback and foreign-income taxes": 303.53000000000003,
+    "Other income, capital, estate, financial taxes and enforcement": 749.9648558622915,
+    "Taxes on former employer premiums converted to pay": 682.786,
+    "Household health contribution, net of replaced taxes": 626.8895,
+    "Employer health contribution, net of tax offset": 934.962,
+    "Wealth tax, after stack cap": 91.36099999999999,
+    "Dedicated receipts matched to spending": 223.34629264117544,
+    "Education payroll contribution, net of tax offset": 237.1332547584,
+    "Social Security reforms, net of income-tax offset": 584.0329023600324,
+    "Paid-leave contributions, net of tax offset": 142.44704935610548,
+    "VAT, net of displaced income and payroll taxes": 108.0535,
+    "AGI surtaxes": 222.33179767276184
+  },
+  "spending": {
+    "Health coverage and health savings": 2665.3310805684014,
+    "Long-term care, net of states\u2019 payment": 134.7532,
+    "Child benefit and income security": 257.449,
+    "Education, child care and pre-K": 314.2824516531195,
+    "Clean power, excluding matched dedicated uses": 140.11700000000002,
+    "Housing": 81.08937296444292,
+    "Other programs, capacity and spending adjustments": 243.445723257827,
+    "Spending matched to dedicated receipts": 223.34629264117544,
+    "Paid-leave benefits and administration": 169.70111665757778,
+    "Defense savings": -53.4144,
+    "VAT rebate": 30.6374
+  }
+}
+DRIVERS 2040 {
+  "revenue": {
+    "Other fees, environmental receipts and tax offsets": -1.3688304213664155,
+    "Corporate rate, minimum, buyback and foreign-income taxes": 370.289,
+    "Other income, capital, estate, financial taxes and enforcement": 1063.2577162092002,
+    "Taxes on former employer premiums converted to pay": 965.82,
+    "Household health contribution, net of replaced taxes": 724.3720999999999,
+    "Employer health contribution, net of tax offset": 1337.6,
+    "Wealth tax, after stack cap": 109.941,
+    "Dedicated receipts matched to spending": 259.17710730664396,
+    "Education payroll contribution, net of tax offset": 288.5088626573661,
+    "Social Security reforms, net of income-tax offset": 778.3959710256852,
+    "Paid-leave contributions, net of tax offset": 187.3717949511622,
+    "AGI surtaxes": 457.5548800759915,
+    "VAT, net of displaced income and payroll taxes": 260.064
+  },
+  "spending": {
+    "Health coverage and health savings": 3553.6610000000005,
+    "Long-term care, net of states\u2019 payment": 356.71540000000005,
+    "Child benefit and income security": 289.27000000000004,
+    "Education, child care and pre-K": 396.9318952885784,
+    "Clean power, excluding matched dedicated uses": 96.10700000000001,
+    "Housing": 100.91580517459656,
+    "Other programs, capacity and spending adjustments": 241.30772836046611,
+    "Spending matched to dedicated receipts": 259.17710730664396,
+    "Paid-leave benefits and administration": 202.92837346213804,
+    "Defense savings": -101.4486,
+    "VAT rebate": 73.7382
+  }
+}
+DRIVERS 2056 {
+  "revenue": {
+    "Other fees, environmental receipts and tax offsets": -3.466428761910941,
+    "Corporate rate, minimum, buyback and foreign-income taxes": 687.1899999999999,
+    "Other income, capital, estate, financial taxes and enforcement": 2018.7878279921833,
+    "Taxes on former employer premiums converted to pay": 2038.46,
+    "Household health contribution, net of replaced taxes": 1561.1165999999998,
+    "Employer health contribution, net of tax offset": 2327.0280000000002,
+    "Wealth tax, after stack cap": 210.6059,
+    "Dedicated receipts matched to spending": 373.0755875862076,
+    "Education payroll contribution, net of tax offset": 540.3716889833292,
+    "Social Security reforms, net of income-tax offset": 1594.098811064826,
+    "Paid-leave contributions, net of tax offset": 323.5426444514514,
+    "AGI surtaxes": 808.3044262645452,
+    "VAT, net of displaced income and payroll taxes": 459.4222
+  },
+  "spending": {
+    "Health coverage and health savings": 7254.535,
+    "Long-term care, net of states\u2019 payment": 751.1668000000001,
+    "Child benefit and income security": 416.213,
+    "Education, child care and pre-K": 699.4452405714219,
+    "Clean power, excluding matched dedicated uses": 34.526,
+    "Housing": 165.48349593584925,
+    "Other programs, capacity and spending adjustments": 467.3763549031338,
+    "Spending matched to dedicated receipts": 373.0755875862076,
+    "Paid-leave benefits and administration": 350.4048333490367,
+    "Defense savings": -623.3176,
+    "VAT rebate": 130.264
+  }
+}
+SENSITIVITY no_vat
+{'year': 2040, 'primary_cost_bn': 186.326, 'extra_interest_bn': 37.544, 'extra_debt_bn': 1052.036, 'debt_gdp': 116.438, 'deficit_bn': 2431.739, 'agenda_gf_gap_bn': -226.818}
+{'year': 2050, 'primary_cost_bn': 267.313, 'extra_interest_bn': 169.061, 'extra_debt_bn': 4368.627, 'debt_gdp': 117.068, 'deficit_bn': 3203.296, 'agenda_gf_gap_bn': -581.908}
+{'year': 2056, 'primary_cost_bn': 329.158, 'extra_interest_bn': 299.248, 'extra_debt_bn': 7629.721, 'debt_gdp': 117.949, 'deficit_bn': 4087.416, 'agenda_gf_gap_bn': -742.37}
+SENSITIVITY half_vat
+{'year': 2040, 'primary_cost_bn': 93.163, 'extra_interest_bn': 18.772, 'extra_debt_bn': 526.018, 'debt_gdp': 115.466, 'deficit_bn': 2319.804, 'agenda_gf_gap_bn': -319.981}
+{'year': 2050, 'primary_cost_bn': 133.657, 'extra_interest_bn': 84.53, 'extra_debt_bn': 2184.313, 'debt_gdp': 114.257, 'deficit_bn': 2985.11, 'agenda_gf_gap_bn': -715.564}
+{'year': 2056, 'primary_cost_bn': 164.579, 'extra_interest_bn': 149.624, 'extra_debt_bn': 3814.86, 'debt_gdp': 113.962, 'deficit_bn': 3773.214, 'agenda_gf_gap_bn': -906.949}
+SENSITIVITY early_delivery
+{'year': 2040, 'primary_cost_bn': 0, 'extra_interest_bn': 17.012, 'extra_debt_bn': 434.492, 'debt_gdp': 115.297, 'deficit_bn': 2224.881, 'agenda_gf_gap_bn': -413.144}
+{'year': 2050, 'primary_cost_bn': 0, 'extra_interest_bn': 26.014, 'extra_debt_bn': 651.652, 'debt_gdp': 112.285, 'deficit_bn': 2792.937, 'agenda_gf_gap_bn': -849.221}
+{'year': 2056, 'primary_cost_bn': 0, 'extra_interest_bn': 33.376, 'extra_debt_bn': 832.612, 'debt_gdp': 110.845, 'deficit_bn': 3492.387, 'agenda_gf_gap_bn': -1071.528}
+SENSITIVITY half_vat_early
+{'year': 2040, 'primary_cost_bn': 93.163, 'extra_interest_bn': 35.784, 'extra_debt_bn': 960.51, 'debt_gdp': 116.269, 'deficit_bn': 2336.816, 'agenda_gf_gap_bn': -319.981}
+{'year': 2050, 'primary_cost_bn': 133.657, 'extra_interest_bn': 110.544, 'extra_debt_bn': 2835.966, 'debt_gdp': 115.096, 'deficit_bn': 3011.124, 'agenda_gf_gap_bn': -715.564}
+{'year': 2056, 'primary_cost_bn': 164.579, 'extra_interest_bn': 183.0, 'extra_debt_bn': 4647.473, 'debt_gdp': 114.832, 'deficit_bn': 3806.59, 'agenda_gf_gap_bn': -906.949}

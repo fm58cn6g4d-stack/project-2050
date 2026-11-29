@@ -1,0 +1,633 @@
+year,side,category,nominal_bn
+2029,revenue,"Other fees, environmental receipts and tax offsets",0.0
+2029,spending,"Other programs, capacity and spending adjustments",5.0
+2030,revenue,"Other fees, environmental receipts and tax offsets",25.912549613634816
+2030,revenue,"Corporate rate, minimum, buyback and foreign-income taxes",260.531
+2030,revenue,"Other income, capital, estate, financial taxes and enforcement",506.7547925110162
+2030,revenue,"Wealth tax, after stack cap",75.8891
+2030,revenue,Dedicated receipts matched to spending,102.45682361783646
+2030,revenue,"Education payroll contribution, net of tax offset",0.0
+2030,revenue,"Social Security reforms, net of income-tax offset",0.0
+2030,revenue,"Paid-leave contributions, net of tax offset",69.46460732797736
+2030,spending,Health coverage and health savings,64.50010650770251
+2030,spending,Child benefit and income security,207.58599999999998
+2030,spending,"Education, child care and pre-K",81.68384167328063
+2030,spending,"Clean power, excluding matched dedicated uses",112.86899999999999
+2030,spending,Housing,36.523
+2030,spending,"Other programs, capacity and spending adjustments",79.74643163312317
+2030,spending,Spending matched to dedicated receipts,102.45682361783646
+2030,spending,Paid-leave benefits and administration,2.9939705332835103
+2031,revenue,"Other fees, environmental receipts and tax offsets",14.906580132673358
+2031,revenue,"Corporate rate, minimum, buyback and foreign-income taxes",269.539
+2031,revenue,"Other income, capital, estate, financial taxes and enforcement",603.0850262361222
+2031,revenue,Taxes on former employer premiums converted to pay,49.308
+2031,revenue,"Household health contribution, net of replaced taxes",209.25209999999998
+2031,revenue,"Employer health contribution, net of tax offset",69.58999999999999
+2031,revenue,"Wealth tax, after stack cap",78.7766
+2031,revenue,Dedicated receipts matched to spending,122.2555021486207
+2031,revenue,"Education payroll contribution, net of tax offset",40.54050000000001
+2031,revenue,"Social Security reforms, net of income-tax offset",472.2671571830692
+2031,revenue,"Paid-leave contributions, net of tax offset",72.42211608908029
+2031,spending,Health coverage and health savings,379.4559454148064
+2031,spending,"Long-term care, net of states’ payment",1.113
+2031,spending,Child benefit and income security,233.64999999999998
+2031,spending,"Education, child care and pre-K",134.313467341367
+2031,spending,"Clean power, excluding matched dedicated uses",138.78599999999997
+2031,spending,Housing,52.282
+2031,spending,"Other programs, capacity and spending adjustments",135.0248132064808
+2031,spending,Spending matched to dedicated receipts,122.2555021486207
+2031,spending,Paid-leave benefits and administration,71.89872790495306
+2031,spending,Defense savings,-16.4256
+2032,revenue,"Other fees, environmental receipts and tax offsets",16.42682275961179
+2032,revenue,"Corporate rate, minimum, buyback and foreign-income taxes",278.762
+2032,revenue,"Other income, capital, estate, financial taxes and enforcement",630.8572752408587
+2032,revenue,Taxes on former employer premiums converted to pay,68.407
+2032,revenue,"Household health contribution, net of replaced taxes",289.5315
+2032,revenue,"Employer health contribution, net of tax offset",96.55199999999999
+2032,revenue,"Wealth tax, after stack cap",81.74470000000001
+2032,revenue,Dedicated receipts matched to spending,139.89091468967706
+2032,revenue,"Education payroll contribution, net of tax offset",84.32424000000002
+2032,revenue,"Social Security reforms, net of income-tax offset",500.64471758468943
+2032,revenue,"Paid-leave contributions, net of tax offset",88.06249700712621
+2032,spending,Health coverage and health savings,558.6162035102993
+2032,spending,"Long-term care, net of states’ payment",1.49
+2032,spending,Child benefit and income security,240.031
+2032,spending,"Education, child care and pre-K",196.00778918292232
+2032,spending,"Clean power, excluding matched dedicated uses",158.27400000000003
+2032,spending,Housing,60.738
+2032,spending,"Other programs, capacity and spending adjustments",218.44543690977522
+2032,spending,Spending matched to dedicated receipts,139.89091468967706
+2032,spending,Paid-leave benefits and administration,119.89862013642046
+2032,spending,Defense savings,-33.5487
+2033,revenue,"Other fees, environmental receipts and tax offsets",9.746328800866019
+2033,revenue,"Corporate rate, minimum, buyback and foreign-income taxes",287.818
+2033,revenue,"Other income, capital, estate, financial taxes and enforcement",655.8423930919045
+2033,revenue,Taxes on former employer premiums converted to pay,221.029
+2033,revenue,"Household health contribution, net of replaced taxes",356.1273
+2033,revenue,"Employer health contribution, net of tax offset",311.994
+2033,revenue,"Wealth tax, after stack cap",84.83089999999999
+2033,revenue,Dedicated receipts matched to spending,171.85889096363525
+2033,revenue,"Education payroll contribution, net of tax offset",131.54581439999998
+2033,revenue,"Social Security reforms, net of income-tax offset",532.1032744458735
+2033,revenue,"Paid-leave contributions, net of tax offset",104.89653607518588
+2033,revenue,AGI surtaxes,68.81617351381303
+2033,spending,Health coverage and health savings,1021.707006131693
+2033,spending,"Long-term care, net of states’ payment",1.49
+2033,spending,Child benefit and income security,245.828
+2033,spending,"Education, child care and pre-K",260.94852003211895
+2033,spending,"Clean power, excluding matched dedicated uses",162.05299999999997
+2033,spending,Housing,63.603
+2033,spending,"Other programs, capacity and spending adjustments",239.32425096929938
+2033,spending,Spending matched to dedicated receipts,171.85889096363525
+2033,spending,Paid-leave benefits and administration,156.20768722426996
+2033,spending,Defense savings,-51.7242
+2034,revenue,"Other fees, environmental receipts and tax offsets",10.164794353447812
+2034,revenue,"Corporate rate, minimum, buyback and foreign-income taxes",295.702
+2034,revenue,"Other income, capital, estate, financial taxes and enforcement",681.5217450957233
+2034,revenue,Taxes on former employer premiums converted to pay,440.548
+2034,revenue,"Household health contribution, net of replaced taxes",446.609
+2034,revenue,"Employer health contribution, net of tax offset",621.8389999999999
+2034,revenue,"Wealth tax, after stack cap",88.0336
+2034,revenue,Dedicated receipts matched to spending,199.4164310440404
+2034,revenue,"Education payroll contribution, net of tax offset",182.41019596800004
+2034,revenue,"Social Security reforms, net of income-tax offset",561.7307557514357
+2034,revenue,"Paid-leave contributions, net of tax offset",122.99818438878232
+2034,revenue,AGI surtaxes,142.82666666666668
+2034,spending,Health coverage and health savings,1617.044114272902
+2034,spending,"Long-term care, net of states’ payment",1.49
+2034,spending,Child benefit and income security,251.59400000000002
+2034,spending,"Education, child care and pre-K",294.82651551156306
+2034,spending,"Clean power, excluding matched dedicated uses",163.546
+2034,spending,Housing,72.111
+2034,spending,"Other programs, capacity and spending adjustments",246.10714398864135
+2034,spending,Spending matched to dedicated receipts,199.4164310440404
+2034,spending,Paid-leave benefits and administration,162.81238328348527
+2034,spending,Defense savings,-52.5338
+2035,revenue,"Other fees, environmental receipts and tax offsets",-26.736297624566717
+2035,revenue,"Corporate rate, minimum, buyback and foreign-income taxes",303.53000000000003
+2035,revenue,"Other income, capital, estate, financial taxes and enforcement",749.9648558622915
+2035,revenue,Taxes on former employer premiums converted to pay,682.786
+2035,revenue,"Household health contribution, net of replaced taxes",626.8895
+2035,revenue,"Employer health contribution, net of tax offset",934.962
+2035,revenue,"Wealth tax, after stack cap",91.36099999999999
+2035,revenue,Dedicated receipts matched to spending,223.34629264117544
+2035,revenue,"Education payroll contribution, net of tax offset",237.1332547584
+2035,revenue,"Social Security reforms, net of income-tax offset",584.0329023600324
+2035,revenue,"Paid-leave contributions, net of tax offset",142.44704935610548
+2035,revenue,"VAT, net of displaced income and payroll taxes",108.0535
+2035,revenue,AGI surtaxes,222.33179767276184
+2035,spending,Health coverage and health savings,2665.3310805684014
+2035,spending,"Long-term care, net of states’ payment",134.7532
+2035,spending,Child benefit and income security,257.449
+2035,spending,"Education, child care and pre-K",314.2824516531195
+2035,spending,"Clean power, excluding matched dedicated uses",140.11700000000002
+2035,spending,Housing,81.08937296444292
+2035,spending,"Other programs, capacity and spending adjustments",243.445723257827
+2035,spending,Spending matched to dedicated receipts,223.34629264117544
+2035,spending,Paid-leave benefits and administration,169.70111665757778
+2035,spending,Defense savings,-53.4144
+2035,spending,VAT rebate,30.6374
+2036,revenue,"Other fees, environmental receipts and tax offsets",-42.653958181927614
+2036,revenue,"Corporate rate, minimum, buyback and foreign-income taxes",316.283
+2036,revenue,"Other income, capital, estate, financial taxes and enforcement",796.0978969942512
+2036,revenue,Taxes on former employer premiums converted to pay,775.172
+2036,revenue,"Household health contribution, net of replaced taxes",628.6451
+2036,revenue,"Employer health contribution, net of tax offset",1054.184
+2036,revenue,"Wealth tax, after stack cap",94.8138
+2036,revenue,Dedicated receipts matched to spending,243.7704450066297
+2036,revenue,"Education payroll contribution, net of tax offset",246.61858494873607
+2036,revenue,"Social Security reforms, net of income-tax offset",605.3305267069765
+2036,revenue,"Paid-leave contributions, net of tax offset",162.40575106772542
+2036,revenue,"VAT, net of displaced income and payroll taxes",224.2719
+2036,revenue,AGI surtaxes,230.73181667062457
+2036,spending,Health coverage and health savings,3074.006
+2036,spending,"Long-term care, net of states’ payment",235.119
+2036,spending,Child benefit and income security,263.478
+2036,spending,"Education, child care and pre-K",331.5357959041372
+2036,spending,"Clean power, excluding matched dedicated uses",142.78
+2036,spending,Housing,90.02002959254209
+2036,spending,"Other programs, capacity and spending adjustments",236.83582167337565
+2036,spending,Spending matched to dedicated receipts,243.7704450066297
+2036,spending,Paid-leave benefits and administration,175.88951909042908
+2036,spending,Defense savings,-55.0
+2036,spending,VAT rebate,63.5898
+2037,revenue,"Other fees, environmental receipts and tax offsets",-45.390201718295074
+2037,revenue,"Corporate rate, minimum, buyback and foreign-income taxes",327.483
+2037,revenue,"Other income, capital, estate, financial taxes and enforcement",939.3333268021867
+2037,revenue,Taxes on former employer premiums converted to pay,818.669
+2037,revenue,"Household health contribution, net of replaced taxes",651.3314
+2037,revenue,"Employer health contribution, net of tax offset",1118.455
+2037,revenue,"Wealth tax, after stack cap",98.3831
+2037,revenue,Dedicated receipts matched to spending,260.74161897668426
+2037,revenue,"Education payroll contribution, net of tax offset",256.4833283466855
+2037,revenue,"Social Security reforms, net of income-tax offset",647.3765190374568
+2037,revenue,"Paid-leave contributions, net of tax offset",168.3143975077126
+2037,revenue,"VAT, net of displaced income and payroll taxes",232.7262
+2037,revenue,AGI surtaxes,239.42968416053193
+2037,spending,Health coverage and health savings,3186.183
+2037,spending,"Long-term care, net of states’ payment",297.96279999999996
+2037,spending,Child benefit and income security,269.70099999999996
+2037,spending,"Education, child care and pre-K",351.1677903279877
+2037,spending,"Clean power, excluding matched dedicated uses",147.567
+2037,spending,Housing,94.28175501741389
+2037,spending,"Other programs, capacity and spending adjustments",225.21864222704858
+2037,spending,Spending matched to dedicated receipts,260.74161897668426
+2037,spending,Paid-leave benefits and administration,182.2887320122137
+2037,spending,Defense savings,-60.1501
+2037,spending,VAT rebate,65.9869
+2038,revenue,"Other fees, environmental receipts and tax offsets",-42.25720877843541
+2038,revenue,"Corporate rate, minimum, buyback and foreign-income taxes",339.399
+2038,revenue,"Other income, capital, estate, financial taxes and enforcement",978.7080995279347
+2038,revenue,Taxes on former employer premiums converted to pay,865.037
+2038,revenue,"Household health contribution, net of replaced taxes",674.8418
+2038,revenue,"Employer health contribution, net of tax offset",1187.226
+2038,revenue,"Wealth tax, after stack cap",102.0991
+2038,revenue,Dedicated receipts matched to spending,258.74225778720694
+2038,revenue,"Education payroll contribution, net of tax offset",266.7426614805529
+2038,revenue,"Social Security reforms, net of income-tax offset",688.3513972036052
+2038,revenue,"Paid-leave contributions, net of tax offset",174.44397572629543
+2038,revenue,"VAT, net of displaced income and payroll taxes",241.5075
+2038,revenue,AGI surtaxes,248.46392780812164
+2038,spending,Health coverage and health savings,3308.6949999999997
+2038,spending,"Long-term care, net of states’ payment",324.19860000000006
+2038,spending,Child benefit and income security,276.084
+2038,spending,"Education, child care and pre-K",365.66588917735675
+2038,spending,"Clean power, excluding matched dedicated uses",152.31500000000005
+2038,spending,Housing,100.28244374836721
+2038,spending,"Other programs, capacity and spending adjustments",230.9965098274353
+2038,spending,Spending matched to dedicated receipts,258.74225778720694
+2038,spending,Paid-leave benefits and administration,188.92721961505794
+2038,spending,Defense savings,-69.2471
+2038,spending,VAT rebate,68.4768
+2039,revenue,"Other fees, environmental receipts and tax offsets",-38.741971085680646
+2039,revenue,"Corporate rate, minimum, buyback and foreign-income taxes",354.95500000000004
+2039,revenue,"Other income, capital, estate, financial taxes and enforcement",1020.5285886377111
+2039,revenue,Taxes on former employer premiums converted to pay,914.045
+2039,revenue,"Household health contribution, net of replaced taxes",699.1163
+2039,revenue,"Employer health contribution, net of tax offset",1260.1970000000001
+2039,revenue,"Wealth tax, after stack cap",105.93980000000002
+2039,revenue,Dedicated receipts matched to spending,257.29586594583304
+2039,revenue,"Education payroll contribution, net of tax offset",277.4123679397751
+2039,revenue,"Social Security reforms, net of income-tax offset",731.3958807656456
+2039,revenue,"Paid-leave contributions, net of tax offset",180.78288013275144
+2039,revenue,"VAT, net of displaced income and payroll taxes",250.6009
+2039,revenue,AGI surtaxes,257.81923533602475
+2039,spending,Health coverage and health savings,3420.412
+2039,spending,"Long-term care, net of states’ payment",340.0834
+2039,spending,Child benefit and income security,282.6
+2039,spending,"Education, child care and pre-K",380.9177610751905
+2039,spending,"Clean power, excluding matched dedicated uses",160.274
+2039,spending,Housing,111.40809867723388
+2039,spending,"Other programs, capacity and spending adjustments",234.72121081305386
+2039,spending,Spending matched to dedicated receipts,257.29586594583304
+2039,spending,Paid-leave benefits and administration,195.79241275188718
+2039,spending,Defense savings,-82.6483
+2039,spending,VAT rebate,71.0551
+2040,revenue,"Other fees, environmental receipts and tax offsets",-1.3688304213664155
+2040,revenue,"Corporate rate, minimum, buyback and foreign-income taxes",370.289
+2040,revenue,"Other income, capital, estate, financial taxes and enforcement",1063.2577162092002
+2040,revenue,Taxes on former employer premiums converted to pay,965.82
+2040,revenue,"Household health contribution, net of replaced taxes",724.3720999999999
+2040,revenue,"Employer health contribution, net of tax offset",1337.6
+2040,revenue,"Wealth tax, after stack cap",109.941
+2040,revenue,Dedicated receipts matched to spending,259.17710730664396
+2040,revenue,"Education payroll contribution, net of tax offset",288.5088626573661
+2040,revenue,"Social Security reforms, net of income-tax offset",778.3959710256852
+2040,revenue,"Paid-leave contributions, net of tax offset",187.3717949511622
+2040,revenue,AGI surtaxes,457.5548800759915
+2040,revenue,"VAT, net of displaced income and payroll taxes",260.064
+2040,spending,Health coverage and health savings,3553.6610000000005
+2040,spending,"Long-term care, net of states’ payment",356.71540000000005
+2040,spending,Child benefit and income security,289.27000000000004
+2040,spending,"Education, child care and pre-K",396.9318952885784
+2040,spending,"Clean power, excluding matched dedicated uses",96.10700000000001
+2040,spending,Housing,100.91580517459656
+2040,spending,"Other programs, capacity and spending adjustments",241.30772836046611
+2040,spending,Spending matched to dedicated receipts,259.17710730664396
+2040,spending,Paid-leave benefits and administration,202.92837346213804
+2040,spending,Defense savings,-101.4486
+2040,spending,VAT rebate,73.7382
+2041,revenue,"Other fees, environmental receipts and tax offsets",-1.4345889237724294
+2041,revenue,"Corporate rate, minimum, buyback and foreign-income taxes",386.76099999999997
+2041,revenue,"Other income, capital, estate, financial taxes and enforcement",1109.8693507027413
+2041,revenue,Taxes on former employer premiums converted to pay,1021.457
+2041,revenue,"Household health contribution, net of replaced taxes",759.0818000000002
+2041,revenue,"Employer health contribution, net of tax offset",1393.73
+2041,revenue,"Wealth tax, after stack cap",114.78540000000001
+2041,revenue,Dedicated receipts matched to spending,265.2505576312849
+2041,revenue,"Education payroll contribution, net of tax offset",300.0492171636607
+2041,revenue,"Social Security reforms, net of income-tax offset",828.0680465811802
+2041,revenue,"Paid-leave contributions, net of tax offset",194.18089775475352
+2041,revenue,AGI surtaxes,474.8630014723343
+2041,revenue,"VAT, net of displaced income and payroll taxes",269.9016
+2041,spending,Health coverage and health savings,3755.444
+2041,spending,"Long-term care, net of states’ payment",377.16189999999995
+2041,spending,Child benefit and income security,295.925
+2041,spending,"Education, child care and pre-K",411.27603779981
+2041,spending,"Clean power, excluding matched dedicated uses",86.12599999999999
+2041,spending,Housing,104.0715592740067
+2041,spending,"Other programs, capacity and spending adjustments",246.39485352423182
+2041,spending,Spending matched to dedicated receipts,265.2505576312849
+2041,spending,Paid-leave benefits and administration,210.3028033064453
+2041,spending,Defense savings,-124.8261
+2041,spending,VAT rebate,76.5276
+2042,revenue,"Other fees, environmental receipts and tax offsets",-1.9330417034822585
+2042,revenue,"Corporate rate, minimum, buyback and foreign-income taxes",402.22999999999996
+2042,revenue,"Other income, capital, estate, financial taxes and enforcement",1157.5779570551244
+2042,revenue,Taxes on former employer premiums converted to pay,1078.003
+2042,revenue,"Household health contribution, net of replaced taxes",795.0648000000001
+2042,revenue,"Employer health contribution, net of tax offset",1452.0100000000002
+2042,revenue,"Wealth tax, after stack cap",119.80219999999998
+2042,revenue,Dedicated receipts matched to spending,273.16556145451875
+2042,revenue,"Education payroll contribution, net of tax offset",312.05118585020716
+2042,revenue,"Social Security reforms, net of income-tax offset",881.5735217088638
+2042,revenue,"Paid-leave contributions, net of tax offset",201.1770528468453
+2042,revenue,AGI surtaxes,492.6779895274281
+2042,revenue,"VAT, net of displaced income and payroll taxes",280.0272
+2042,spending,Health coverage and health savings,3960.641
+2042,spending,"Long-term care, net of states’ payment",397.94789999999995
+2042,spending,Child benefit and income security,302.731
+2042,spending,"Education, child care and pre-K",426.084852786834
+2042,spending,"Clean power, excluding matched dedicated uses",66.396
+2042,spending,Housing,107.72556019916823
+2042,spending,"Other programs, capacity and spending adjustments",261.30893431250365
+2042,spending,Spending matched to dedicated receipts,273.16556145451875
+2042,spending,Paid-leave benefits and administration,217.87981549068084
+2042,spending,Defense savings,-150.2154
+2042,spending,VAT rebate,79.3986
+2043,revenue,"Other fees, environmental receipts and tax offsets",-1.8051774195513859
+2043,revenue,"Corporate rate, minimum, buyback and foreign-income taxes",418.62000000000006
+2043,revenue,"Other income, capital, estate, financial taxes and enforcement",1207.539012344567
+2043,revenue,Taxes on former employer premiums converted to pay,1135.622
+2043,revenue,"Household health contribution, net of replaced taxes",895.7337
+2043,revenue,"Employer health contribution, net of tax offset",1512.5900000000001
+2043,revenue,"Wealth tax, after stack cap",124.97290000000001
+2043,revenue,Dedicated receipts matched to spending,278.6554558601367
+2043,revenue,"Education payroll contribution, net of tax offset",324.53323328421544
+2043,revenue,"Social Security reforms, net of income-tax offset",934.060558492863
+2043,revenue,"Paid-leave contributions, net of tax offset",208.41107795986807
+2043,revenue,AGI surtaxes,511.12643590596065
+2043,revenue,"VAT, net of displaced income and payroll taxes",290.5129
+2043,spending,Health coverage and health savings,4169.831
+2043,spending,"Long-term care, net of states’ payment",419.1345
+2043,spending,Child benefit and income security,309.69399999999996
+2043,spending,"Education, child care and pre-K",441.4296872852679
+2043,spending,"Clean power, excluding matched dedicated uses",49.926
+2043,spending,Housing,111.029544656519
+2043,spending,"Other programs, capacity and spending adjustments",266.84156593731797
+2043,spending,Spending matched to dedicated receipts,278.6554558601367
+2043,spending,Paid-leave benefits and administration,225.71444689906647
+2043,spending,Defense savings,-176.01909999999998
+2043,spending,VAT rebate,82.3717
+2044,revenue,"Other fees, environmental receipts and tax offsets",-1.5889843103369763
+2044,revenue,"Corporate rate, minimum, buyback and foreign-income taxes",435.616
+2044,revenue,"Other income, capital, estate, financial taxes and enforcement",1257.5991450347674
+2044,revenue,Taxes on former employer premiums converted to pay,1194.671
+2044,revenue,"Household health contribution, net of replaced taxes",936.2286999999999
+2044,revenue,"Employer health contribution, net of tax offset",1575.19
+2044,revenue,"Wealth tax, after stack cap",130.2646
+2044,revenue,Dedicated receipts matched to spending,283.9130879725453
+2044,revenue,"Education payroll contribution, net of tax offset",337.5145626155841
+2044,revenue,"Social Security reforms, net of income-tax offset",989.0598142789653
+2044,revenue,"Paid-leave contributions, net of tax offset",215.87846731526827
+2044,revenue,AGI surtaxes,530.2001011636191
+2044,revenue,"VAT, net of displaced income and payroll taxes",301.3539
+2044,spending,Health coverage and health savings,4384.219
+2044,spending,"Long-term care, net of states’ payment",440.8467
+2044,spending,Child benefit and income security,316.818
+2044,spending,"Education, child care and pre-K",457.3171932305853
+2044,spending,"Clean power, excluding matched dedicated uses",41.443999999999996
+2044,spending,Housing,114.48108353229648
+2044,spending,"Other programs, capacity and spending adjustments",274.8895974256561
+2044,spending,Spending matched to dedicated receipts,283.9130879725453
+2044,spending,Paid-leave benefits and administration,233.80181765993694
+2044,spending,Defense savings,-203.50600000000003
+2044,spending,VAT rebate,85.4455
+2045,revenue,"Other fees, environmental receipts and tax offsets",-1.6544501778918193
+2045,revenue,"Corporate rate, minimum, buyback and foreign-income taxes",453.495
+2045,revenue,"Other income, capital, estate, financial taxes and enforcement",1309.669518069315
+2045,revenue,Taxes on former employer premiums converted to pay,1255.08
+2045,revenue,"Household health contribution, net of replaced taxes",977.6016
+2045,revenue,"Employer health contribution, net of tax offset",1634.63
+2045,revenue,"Wealth tax, after stack cap",135.6861
+2045,revenue,Dedicated receipts matched to spending,290.3821464480946
+2045,revenue,"Education payroll contribution, net of tax offset",351.0151451202074
+2045,revenue,"Social Security reforms, net of income-tax offset",1050.723687640182
+2045,revenue,"Paid-leave contributions, net of tax offset",223.53352475077088
+2045,revenue,AGI surtaxes,549.788972524341
+2045,revenue,"VAT, net of displaced income and payroll taxes",312.4878
+2045,spending,Health coverage and health savings,4583.564
+2045,spending,"Long-term care, net of states’ payment",463.05240000000003
+2045,spending,Child benefit and income security,324.103
+2045,spending,"Education, child care and pre-K",473.69634014370513
+2045,spending,"Clean power, excluding matched dedicated uses",36.38399999999999
+2045,spending,Housing,118.05319834758788
+2045,spending,"Other programs, capacity and spending adjustments",286.7271074771888
+2045,spending,Spending matched to dedicated receipts,290.3821464480946
+2045,spending,Paid-leave benefits and administration,242.09243767855122
+2045,spending,Defense savings,-231.7357
+2045,spending,VAT rebate,88.6024
+2046,revenue,"Other fees, environmental receipts and tax offsets",-1.8067362660492556
+2046,revenue,"Corporate rate, minimum, buyback and foreign-income taxes",474.836
+2046,revenue,"Other income, capital, estate, financial taxes and enforcement",1365.0134155369324
+2046,revenue,Taxes on former employer premiums converted to pay,1317.702
+2046,revenue,"Household health contribution, net of replaced taxes",1093.5611000000001
+2046,revenue,"Employer health contribution, net of tax offset",1689.2640000000001
+2046,revenue,"Wealth tax, after stack cap",141.3818
+2046,revenue,Dedicated receipts matched to spending,297.23605011845865
+2046,revenue,"Education payroll contribution, net of tax offset",365.0557509250158
+2046,revenue,"Social Security reforms, net of income-tax offset",1110.5669198675134
+2046,revenue,"Paid-leave contributions, net of tax offset",231.35558906389957
+2046,revenue,AGI surtaxes,569.8339738779388
+2046,revenue,"VAT, net of displaced income and payroll taxes",323.8809
+2046,spending,Health coverage and health savings,4782.527
+2046,spending,"Long-term care, net of states’ payment",486.0715
+2046,spending,Child benefit and income security,331.55799999999994
+2046,spending,"Education, child care and pre-K",490.36933896971215
+2046,spending,"Clean power, excluding matched dedicated uses",31.686000000000003
+2046,spending,Housing,121.73118530605552
+2046,spending,"Other programs, capacity and spending adjustments",303.2197287064196
+2046,spending,Spending matched to dedicated receipts,297.23605011845865
+2046,spending,Paid-leave benefits and administration,250.563930352212
+2046,spending,Defense savings,-260.5487
+2046,spending,VAT rebate,91.8328
+2047,revenue,"Other fees, environmental receipts and tax offsets",-2.00866834878081
+2047,revenue,"Corporate rate, minimum, buyback and foreign-income taxes",493.601
+2047,revenue,"Other income, capital, estate, financial taxes and enforcement",1420.7230680462571
+2047,revenue,Taxes on former employer premiums converted to pay,1380.538
+2047,revenue,"Household health contribution, net of replaced taxes",1141.0335
+2047,revenue,"Employer health contribution, net of tax offset",1746.004
+2047,revenue,"Wealth tax, after stack cap",147.18169999999998
+2047,revenue,Dedicated receipts matched to spending,304.406717399993
+2047,revenue,"Education payroll contribution, net of tax offset",379.65798096201644
+2047,revenue,"Social Security reforms, net of income-tax offset",1153.4679867610446
+2047,revenue,"Paid-leave contributions, net of tax offset",239.41192242331243
+2047,revenue,AGI surtaxes,590.5124335549751
+2047,revenue,"VAT, net of displaced income and payroll taxes",335.6341
+2047,spending,Health coverage and health savings,4980.4890000000005
+2047,spending,"Long-term care, net of states’ payment",509.1851000000001
+2047,spending,Child benefit and income security,339.185
+2047,spending,"Education, child care and pre-K",507.64156190347586
+2047,spending,"Clean power, excluding matched dedicated uses",26.952
+2047,spending,Housing,125.53415579671243
+2047,spending,"Other programs, capacity and spending adjustments",313.98763290569667
+2047,spending,Spending matched to dedicated receipts,304.406717399993
+2047,spending,Paid-leave benefits and administration,259.2891423037789
+2047,spending,Defense savings,-291.0678
+2047,spending,VAT rebate,95.1653
+2048,revenue,"Other fees, environmental receipts and tax offsets",-2.2552335250180917
+2048,revenue,"Corporate rate, minimum, buyback and foreign-income taxes",512.605
+2048,revenue,"Other income, capital, estate, financial taxes and enforcement",1478.7799485183082
+2048,revenue,Taxes on former employer premiums converted to pay,1446.205
+2048,revenue,"Household health contribution, net of replaced taxes",1112.0138
+2048,revenue,"Employer health contribution, net of tax offset",1804.0
+2048,revenue,"Wealth tax, after stack cap",153.156
+2048,revenue,Dedicated receipts matched to spending,311.8659739934391
+2048,revenue,"Education payroll contribution, net of tax offset",394.8443002004971
+2048,revenue,"Social Security reforms, net of income-tax offset",1195.5939358143867
+2048,revenue,"Paid-leave contributions, net of tax offset",247.70148269307373
+2048,revenue,AGI surtaxes,611.82455155545
+2048,revenue,"VAT, net of displaced income and payroll taxes",347.7474
+2048,spending,Health coverage and health savings,5186.482000000001
+2048,spending,"Long-term care, net of states’ payment",533.3263
+2048,spending,Child benefit and income security,346.9860000000001
+2048,spending,"Education, child care and pre-K",525.5201139208614
+2048,spending,"Clean power, excluding matched dedicated uses",27.598
+2048,spending,Housing,129.45810981955856
+2048,spending,"Other programs, capacity and spending adjustments",330.2204058255879
+2048,spending,Spending matched to dedicated receipts,311.8659739934391
+2048,spending,Paid-leave benefits and administration,268.266944873784
+2048,spending,Defense savings,-322.002
+2048,spending,VAT rebate,98.5999
+2049,revenue,"Other fees, environmental receipts and tax offsets",-2.5094184235371895
+2049,revenue,"Corporate rate, minimum, buyback and foreign-income taxes",532.674
+2049,revenue,"Other income, capital, estate, financial taxes and enforcement",1536.5939684257958
+2049,revenue,Taxes on former employer premiums converted to pay,1513.712
+2049,revenue,"Household health contribution, net of replaced taxes",1158.4563
+2049,revenue,"Employer health contribution, net of tax offset",1865.1329999999998
+2049,revenue,"Wealth tax, after stack cap",159.2477
+2049,revenue,Dedicated receipts matched to spending,319.4842863609718
+2049,revenue,"Education payroll contribution, net of tax offset",410.638072208517
+2049,revenue,"Social Security reforms, net of income-tax offset",1241.7338668272653
+2049,revenue,"Paid-leave contributions, net of tax offset",256.24030590582475
+2049,revenue,AGI surtaxes,633.8124251009261
+2049,revenue,"VAT, net of displaced income and payroll taxes",360.2448
+2049,spending,Health coverage and health savings,5397.045
+2049,spending,"Long-term care, net of states’ payment",558.1524999999999
+2049,spending,Child benefit and income security,354.96599999999995
+2049,spending,"Education, child care and pre-K",544.0395915399566
+2049,spending,"Clean power, excluding matched dedicated uses",28.263999999999996
+2049,spending,Housing,133.5059929434066
+2049,spending,"Other programs, capacity and spending adjustments",344.49912934196993
+2049,spending,Spending matched to dedicated receipts,319.4842863609718
+2049,spending,Paid-leave benefits and administration,277.5147054894943
+2049,spending,Defense savings,-354.7557
+2049,spending,VAT rebate,102.1434
+2050,revenue,"Other fees, environmental receipts and tax offsets",-2.828209185824999
+2050,revenue,"Corporate rate, minimum, buyback and foreign-income taxes",553.815
+2050,revenue,"Other income, capital, estate, financial taxes and enforcement",1596.9693432011384
+2050,revenue,Taxes on former employer premiums converted to pay,1582.003
+2050,revenue,"Household health contribution, net of replaced taxes",1206.0640000000003
+2050,revenue,"Employer health contribution, net of tax offset",1927.6490000000003
+2050,revenue,"Wealth tax, after stack cap",165.4897
+2050,revenue,Dedicated receipts matched to spending,327.4674374092382
+2050,revenue,"Education payroll contribution, net of tax offset",427.0635950968577
+2050,revenue,"Social Security reforms, net of income-tax offset",1286.5730529754433
+2050,revenue,"Paid-leave contributions, net of tax offset",265.01023240893784
+2050,revenue,AGI surtaxes,656.4337569698409
+2050,revenue,"VAT, net of displaced income and payroll taxes",373.1023
+2050,spending,Health coverage and health savings,5632.113
+2050,spending,"Long-term care, net of states’ payment",583.2731999999999
+2050,spending,Child benefit and income security,363.13
+2050,spending,"Education, child care and pre-K",564.0265492861553
+2050,spending,"Clean power, excluding matched dedicated uses",28.884999999999998
+2050,spending,Housing,137.67185959944382
+2050,spending,"Other programs, capacity and spending adjustments",362.0357499168884
+2050,spending,Spending matched to dedicated receipts,327.4674374092382
+2050,spending,Paid-leave benefits and administration,287.0127567897079
+2050,spending,Defense savings,-388.5709
+2050,spending,VAT rebate,105.789
+2051,revenue,"Other fees, environmental receipts and tax offsets",-2.9276838722847724
+2051,revenue,"Corporate rate, minimum, buyback and foreign-income taxes",574.353
+2051,revenue,"Other income, capital, estate, financial taxes and enforcement",1661.3916872748107
+2051,revenue,Taxes on former employer premiums converted to pay,1653.55
+2051,revenue,"Household health contribution, net of replaced taxes",1259.6388
+2051,revenue,"Employer health contribution, net of tax offset",1989.2419999999997
+2051,revenue,"Wealth tax, after stack cap",172.3255
+2051,revenue,Dedicated receipts matched to spending,334.64692692459204
+2051,revenue,"Education payroll contribution, net of tax offset",444.146138900732
+2051,revenue,"Social Security reforms, net of income-tax offset",1335.1613845902777
+2051,revenue,"Paid-leave contributions, net of tax offset",274.02160726438353
+2051,revenue,AGI surtaxes,679.7309443837569
+2051,revenue,"VAT, net of displaced income and payroll taxes",386.3439
+2051,spending,Health coverage and health savings,5886.307999999999
+2051,spending,"Long-term care, net of states’ payment",609.5727
+2051,spending,Child benefit and income security,371.48199999999997
+2051,spending,"Education, child care and pre-K",584.6819277647401
+2051,spending,"Clean power, excluding matched dedicated uses",29.759999999999998
+2051,spending,Housing,141.95965535648293
+2051,spending,"Other programs, capacity and spending adjustments",374.6072362727713
+2051,spending,Spending matched to dedicated receipts,334.64692692459204
+2051,spending,Paid-leave benefits and administration,296.7723027371107
+2051,spending,Defense savings,-424.20540000000005
+2051,spending,VAT rebate,109.5435
+2052,revenue,"Other fees, environmental receipts and tax offsets",-3.027741881581048
+2052,revenue,"Corporate rate, minimum, buyback and foreign-income taxes",595.116
+2052,revenue,"Other income, capital, estate, financial taxes and enforcement",1728.4608203042976
+2052,revenue,Taxes on former employer premiums converted to pay,1725.679
+2052,revenue,"Household health contribution, net of replaced taxes",1407.7453
+2052,revenue,"Employer health contribution, net of tax offset",2052.014
+2052,revenue,"Wealth tax, after stack cap",179.506
+2052,revenue,Dedicated receipts matched to spending,341.9709166590981
+2052,revenue,"Education payroll contribution, net of tax offset",461.9119844567612
+2052,revenue,"Social Security reforms, net of income-tax offset",1382.883627404175
+2052,revenue,"Paid-leave contributions, net of tax offset",283.3023979942572
+2052,revenue,AGI surtaxes,703.7629634528615
+2052,revenue,"VAT, net of displaced income and payroll taxes",400.0032
+2052,spending,Health coverage and health savings,6142.715999999999
+2052,spending,"Long-term care, net of states’ payment",636.1089999999999
+2052,spending,Child benefit and income security,380.026
+2052,spending,"Education, child care and pre-K",606.0482953316823
+2052,spending,"Clean power, excluding matched dedicated uses",30.656000000000002
+2052,spending,Housing,146.37708401086155
+2052,spending,"Other programs, capacity and spending adjustments",393.449675955553
+2052,spending,Spending matched to dedicated receipts,341.9709166590981
+2052,spending,Paid-leave benefits and administration,306.82363286257936
+2052,spending,Defense savings,-460.5292
+2052,spending,VAT rebate,113.4164
+2053,revenue,"Other fees, environmental receipts and tax offsets",-3.1323681494938453
+2053,revenue,"Corporate rate, minimum, buyback and foreign-income taxes",616.117
+2053,revenue,"Other income, capital, estate, financial taxes and enforcement",1796.5729929857737
+2053,revenue,Taxes on former employer premiums converted to pay,1799.378
+2053,revenue,"Household health contribution, net of replaced taxes",1468.5246
+2053,revenue,"Employer health contribution, net of tax offset",2118.0780000000004
+2053,revenue,"Wealth tax, after stack cap",186.7973
+2053,revenue,Dedicated receipts matched to spending,349.4651671715084
+2053,revenue,"Education payroll contribution, net of tax offset",480.38846383503176
+2053,revenue,"Social Security reforms, net of income-tax offset",1432.2141555829892
+2053,revenue,"Paid-leave contributions, net of tax offset",292.8785520260535
+2053,revenue,AGI surtaxes,728.5974297316551
+2053,revenue,"VAT, net of displaced income and payroll taxes",414.1186
+2053,spending,Health coverage and health savings,6404.683
+2053,spending,"Long-term care, net of states’ payment",663.2185999999999
+2053,spending,Child benefit and income security,388.76700000000005
+2053,spending,"Education, child care and pre-K",628.1756730557906
+2053,spending,"Clean power, excluding matched dedicated uses",31.580999999999996
+2053,spending,Housing,150.9321784726799
+2053,spending,"Other programs, capacity and spending adjustments",410.0714963719739
+2053,spending,Spending matched to dedicated receipts,349.4651671715084
+2053,spending,Paid-leave benefits and administration,317.1948488836557
+2053,spending,Defense savings,-498.3683
+2053,spending,VAT rebate,117.4187
+2054,revenue,"Other fees, environmental receipts and tax offsets",-3.242547067183126
+2054,revenue,"Corporate rate, minimum, buyback and foreign-income taxes",637.817
+2054,revenue,"Other income, capital, estate, financial taxes and enforcement",1868.5928903801587
+2054,revenue,Taxes on former employer premiums converted to pay,1874.961
+2054,revenue,"Household health contribution, net of replaced taxes",1532.8485999999998
+2054,revenue,"Employer health contribution, net of tax offset",2185.5780000000004
+2054,revenue,"Wealth tax, after stack cap",194.4646
+2054,revenue,Dedicated receipts matched to spending,357.134175555889
+2054,revenue,"Education payroll contribution, net of tax offset",499.60400238843306
+2054,revenue,"Social Security reforms, net of income-tax offset",1486.3496564969719
+2054,revenue,"Paid-leave contributions, net of tax offset",302.758911037159
+2054,revenue,AGI surtaxes,754.2597615530754
+2054,revenue,"VAT, net of displaced income and payroll taxes",428.7045
+2054,spending,Health coverage and health savings,6673.380999999999
+2054,spending,"Long-term care, net of states’ payment",691.0260000000001
+2054,spending,Child benefit and income security,397.709
+2054,spending,"Education, child care and pre-K",651.0865522095962
+2054,spending,"Clean power, excluding matched dedicated uses",32.533
+2054,spending,Housing,155.62912608322551
+2054,spending,"Other programs, capacity and spending adjustments",430.4907817570079
+2054,spending,Spending matched to dedicated receipts,357.134175555889
+2054,spending,Paid-leave benefits and administration,327.8955265596539
+2054,spending,Defense savings,-538.4363000000001
+2054,spending,VAT rebate,121.5544
+2055,revenue,"Other fees, environmental receipts and tax offsets",-3.3522624614991465
+2055,revenue,"Corporate rate, minimum, buyback and foreign-income taxes",660.774
+2055,revenue,"Other income, capital, estate, financial taxes and enforcement",1940.8537025336655
+2055,revenue,Taxes on former employer premiums converted to pay,1955.039
+2055,revenue,"Household health contribution, net of replaced taxes",1598.5970000000002
+2055,revenue,"Employer health contribution, net of tax offset",2255.223
+2055,revenue,"Wealth tax, after stack cap",202.31529999999998
+2055,revenue,Dedicated receipts matched to spending,364.9979734966439
+2055,revenue,"Education payroll contribution, net of tax offset",519.5881624839703
+2055,revenue,"Social Security reforms, net of income-tax offset",1539.2227335388338
+2055,revenue,"Paid-leave contributions, net of tax offset",312.96580534061326
+2055,revenue,AGI surtaxes,780.8090350273094
+2055,revenue,"VAT, net of displaced income and payroll taxes",443.7945
+2055,spending,Health coverage and health savings,6958.051
+2055,spending,"Long-term care, net of states’ payment",720.4873
+2055,spending,Child benefit and income security,406.856
+2055,spending,"Education, child care and pre-K",674.8289124296147
+2055,spending,"Clean power, excluding matched dedicated uses",33.514
+2055,spending,Housing,160.47773063883608
+2055,spending,"Other programs, capacity and spending adjustments",445.30637092459415
+2055,spending,Spending matched to dedicated receipts,364.9979734966439
+2055,spending,Paid-leave benefits and administration,338.9498501820529
+2055,spending,Defense savings,-580.2484
+2055,spending,VAT rebate,125.833
+2056,revenue,"Other fees, environmental receipts and tax offsets",-3.466428761910941
+2056,revenue,"Corporate rate, minimum, buyback and foreign-income taxes",687.1899999999999
+2056,revenue,"Other income, capital, estate, financial taxes and enforcement",2018.7878279921833
+2056,revenue,Taxes on former employer premiums converted to pay,2038.46
+2056,revenue,"Household health contribution, net of replaced taxes",1561.1165999999998
+2056,revenue,"Employer health contribution, net of tax offset",2327.0280000000002
+2056,revenue,"Wealth tax, after stack cap",210.6059
+2056,revenue,Dedicated receipts matched to spending,373.0755875862076
+2056,revenue,"Education payroll contribution, net of tax offset",540.3716889833292
+2056,revenue,"Social Security reforms, net of income-tax offset",1594.098811064826
+2056,revenue,"Paid-leave contributions, net of tax offset",323.5426444514514
+2056,revenue,AGI surtaxes,808.3044262645452
+2056,revenue,"VAT, net of displaced income and payroll taxes",459.4222
+2056,spending,Health coverage and health savings,7254.535
+2056,spending,"Long-term care, net of states’ payment",751.1668000000001
+2056,spending,Child benefit and income security,416.213
+2056,spending,"Education, child care and pre-K",699.4452405714219
+2056,spending,"Clean power, excluding matched dedicated uses",34.526
+2056,spending,Housing,165.48349593584925
+2056,spending,"Other programs, capacity and spending adjustments",467.3763549031338
+2056,spending,Spending matched to dedicated receipts,373.0755875862076
+2056,spending,Paid-leave benefits and administration,350.4048333490367
+2056,spending,Defense savings,-623.3176
+2056,spending,VAT rebate,130.264

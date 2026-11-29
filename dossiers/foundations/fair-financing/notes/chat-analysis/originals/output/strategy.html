@@ -1,0 +1,9 @@
+<div id="p2050-strategy" data-viz-composition>
+  <div data-viz-container></div>
+  <script type="application/json" data-viz-chart data-state="strategy">{"id": "strategy-chart", "title": "FY2056 debt under mechanical financing comparisons", "spec": {"type": "horizontalBar", "y": "Financing case", "x": "Debt / GDP", "xLabel": "Debt held by the public / GDP", "showValues": true, "valueFormat": {"style": "percent", "maximumFractionDigits": 1}}, "rows": [{"Financing case": "Booked: VAT 2.88%", "Debt / GDP": 1.0997514775507156}, {"Financing case": "VAT 1.44%", "Debt / GDP": 1.1396183425551543}, {"Financing case": "VAT 1.44% + $300B early delivery", "Debt / GDP": 1.1483194850878071}, {"Financing case": "No VAT or VAT rebate", "Debt / GDP": 1.1794852075595927}, {"Financing case": "Current law", "Debt / GDP": 1.802495617202377}], "description": "Illustrations, not adopted or fully rescored alternatives. GDP and marginal interest rates fixed. Half-rate case halves the rebate too. Early delivery adds $100B in each FY2030–32. Exact debt target is missed; stress and household checks must be rerun.", "height": 260}</script>
+</div>
+<script type="module">
+  import {mountChart} from 'https://persistent.oaistatic.com/plugins/visualize/charts/1.2.3/element.js';
+  const root=document.getElementById('p2050-strategy');
+  mountChart(root.querySelector('[data-viz-container]'),JSON.parse(root.querySelector('[data-viz-chart]').textContent));
+</script>
