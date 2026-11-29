@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-household`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.5.0 (2026-11-29)
+
+Give the decided SS-1 donut closure its own measured incidence key, `ss_above_cap`, instead of Medicare's `above250k_wages`. Both allocation routes use the measured 2029 CPS base: head/spouse earnings above each person's indexed Social Security maximum, including 92.35% of positive self-employment earnings. CPS top coding and omitted dependent earnings limit the estimate; Medicare rows and their old key remain unchanged.
+- **Results:** Q-G's D3 (model keys, FY2030–39 average) changes from +$14,626 / +$12,501 / +$10,641 / +$4,435 / −$67,982 to +$14,626 / +$12,501 / +$10,641 / +$4,609 / −$68,360. All four lower fifths remain ahead. This is net resources per household, not a claim that wages rise by these amounts. The SS key assigns approximately 0% / 0% / 0.003% / 0.595% / 99.402% of its base to the fifths; the top-1% estimate is 50.783%, subject to CPS limitations. Other changes flow from this explicit new key and the saved SS receipts; no income-tax rule or Medicare allocation changes.
+
 ## 0.4.0 (2026-11-28)
 
 Stage G step 12 books G24 B's decided sources (`DEC-2026-11-28-01`) in scenario Q-G. Inputs and one rule in the revenue-mix test change; no interface change.
