@@ -19,6 +19,8 @@ cd "$BUILD"
 echo "== 0. transportation";    python3 "$TOOLS"/transportation/test_moving_america.py --quiet
                                 python3 "$TOOLS"/transportation/report.py --json "$BUILD"/moving-america.json >/dev/null
 echo "== 0a. ledger precision"; python3 "$ENGINE"/test_ledger_rounding.py
+echo "== demographic reference data and newborn timing"
+python3 -m unittest discover -s "$TOOLS/demographics"
 echo "== 0b. fiscal components"; python3 "$ENGINE"/test_fiscal_components.py
 echo "== 1. ledger";            python3 ledger-build.py >/dev/null
 echo "== 2. floor paths";       python3 ledger-paths.py >/dev/null

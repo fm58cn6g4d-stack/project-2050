@@ -1,0 +1,52 @@
+{
+  "version": "0.1.0",
+  "status": "reference projections for analysis",
+  "publisher": "Congressional Budget Office",
+  "vintage": "2026-01",
+  "report": "SRC-4023",
+  "report_url": "https://www.cbo.gov/publication/61879",
+  "source_id": "SRC-1154",
+  "archive": "library/intake/2026-11-08/cbo/57059-2026-01-Demographic-Projections.zip",
+  "sha256": "60c47190113c6ced49b52fc6e33a45a7ca877c725419c486c692e93c3748585d",
+  "first_year": 2029,
+  "last_year": 2056,
+  "frequency": "annual",
+  "interpolated": false,
+  "extrapolated": false,
+  "working_assumption": false,
+  "scenario": "CBO extended baseline",
+  "coverage_rule": "Select source years within the project horizon. Fail for missing years, disaggregation or universe. No Project 2050 policy response.",
+  "population.csv": {
+    "kind": "stock",
+    "units": "persons",
+    "dimensions": ["year", "universe", "age", "sex"],
+    "age": "Completed years 0 through 99, then open-ended 100+.",
+    "social_security_area": {
+      "geography": "Residents of 50 states and DC, civilian residents of territories, federal civilian and military personnel abroad and their dependents, US citizens abroad, and eligible noncitizens abroad with US covered earnings.",
+      "time_basis": "January 1 of calendar year",
+      "member": "CSV Files/ssArea_pop_byYearAgeMaritalSex.csv",
+      "transformation": "Sum the divorced, married, single and widowed cells at each source age and sex. The archive retains the four source cells.",
+      "benchmark": "61879-Demographic-Projections.xlsx, table 1 rows 10-13, in millions"
+    },
+    "civilian_noninstitutionalized": {
+      "geography": "US civilian noninstitutionalized population, 50 states and DC. Excludes active-duty armed forces and institutional residents.",
+      "time_basis": "calendar-year average",
+      "member": "CSV Files/censusThrough2020+CBOProjection_byYearAgeSex.csv",
+      "transformation": "Select CBO's Census Through 2020 Plus CBO Projection (all ages), preserving person counts at each source age and sex. The BLS Through 2025 alternative starts at age 16 and converges in 2031.",
+      "benchmark": "61879-Demographic-Projections.xlsx, table 8 all ages; table 1 row 32 summarizes ages 16+ only"
+    }
+  },
+  "flows.csv": {
+    "kind": "flow",
+    "units": "estimated events during calendar year",
+    "dimensions": ["year", "universe", "measure"],
+    "universe": "social_security_area",
+    "geography": "Same Social Security area as the January 1 stock.",
+    "time_basis": "January 1 to next January 1 (current calendar year)",
+    "member": "61879-Demographic-Projections.xlsx",
+    "worksheet": "1. Population and growth",
+    "measures": {"births": "row 22", "deaths": "row 24 (expressed as positive events)", "net_immigration": "row 23 (signed net inflow)"},
+    "transformation": "Multiply row 13 January 1 population (millions) by 1000000 and the growth contribution in percentage points divided by 100. Both inputs are published to three decimal places. Report nearest event; a rounding uncertainty of about 1800 events per series-year comes from the published rates. These are reconstructed estimates, not direct event counts.",
+    "other_source_detail": "The archive also contains gross immigration and emigration by sex, age (-1 denotes born during the year), and LPR+, INA nonimmigrant and other foreign national status. Gross flows for those statuses and their net can be read separately from that CSV. Neither gross series is the row 23 contribution."
+  }
+}
