@@ -16,11 +16,11 @@ The table moves the first year's late cash out of FY2030 for the booked rows. It
 | | FY2030 deficit | FY2031 deficit | FY2040 deficit | FY2056 debt, % of GDP |
 | --- | ---: | ---: | ---: | ---: |
 | Booked plan | 2,028.5 | 1,602.2 | 2,226.4 | 110.83 |
-| **Tax year 2030, first-year lag only (central)** | **2,490.5** | 1,620.2 | 2,253.1 | **112.20** |
-| Tax year 2030, lag in every year (upper bound) | 2,490.5 | 1,663.1 | 2,293.4 | 113.75 |
+| **Tax year 2030, first-year lag only (central)** | **2,511.6** | 1,621.0 | 2,254.3 | **112.26** |
+| Tax year 2030, lag in every year (upper bound) | 2,511.6 | 1,664.8 | 2,293.7 | 113.76 |
 
-- **Central reading:** the ledger's ten-year amounts mostly come from fiscal-year cash scores. Later years then already carry payment lags, and only the first year is mistimed: **$453.2B of FY2030 receipts never arrive inside the window**. That is net of the GX overlap offset moving with its parents (−$24.5B).
-- **Upper bound:** treat the booked paths as tax-year liabilities, so the lag recurs as receipts grow. That adds $226B more over FY2031–39.
+- **Central reading:** the ledger's ten-year amounts mostly come from fiscal-year cash scores. Later years then already carry payment lags, and only the first year is mistimed: **$474.0B of FY2030 receipts never arrive inside the window**. That is net of the GX overlap offset moving with its parents (−$24.5B).
+- **Upper bound:** treat the booked paths as tax-year liabilities, so the lag recurs as receipts grow. That adds $205B more over FY2031–39.
 - Either way, interest compounds the gap. The 110% goal is missed by more. No tax is retuned to hide it.
 
 ## Row by row
@@ -36,7 +36,8 @@ The first-fiscal-year cash shares are **inferred** from standard IRS payment rul
 | G6 | Gains taxed at death | 30.3 | 0.05 | 28.8 | Final and estate returns after death |
 | C18 | Top brackets, gains, LIFO | 51.4 | 0.50 | 25.7 | Mixed withholding and April settlement |
 | C39 | Itemized deductions capped at 28% | 33.2 | 0.30 | 23.2 | Settled mostly on the April return |
-| H1b | 5% above $400K (NIIT and Medicare) | 41.4 | 0.50 | 20.7 | Wage half withheld; investment part settled later |
+| H1b | 5% above $400K (NIIT and Medicare), general-fund side | 41.4 | 0.50 | 20.7 | Wage half withheld; investment part settled later |
+| H1a | The same tax, HI side (credited to Medicare's HI fund, FY2030–35; `funds-parameters.csv` `hi_h1a_bn`) | 41.4 | 0.50 | 20.7 | As H1b; it enters the whole budget through the recovery budget's HI line, not the ledger |
 | G5 | Buyback excise and corporate minimum | 34.5 | 0.42 | 20.0 | Buyback excise filed annually after year end |
 | HS3 | Gains and dividends as ordinary income above $1M | 31.0 | 0.38 | 19.3 | Mostly non-wage income |
 | HS4 | Corporate 28→30% and expensing | 48.3 | 0.70 | 14.5 | Corporate estimates |
@@ -49,19 +50,19 @@ The first-fiscal-year cash shares are **inferred** from standard IRS payment rul
 | C41 | Excise on officer pay | 5.2 | 0 | 5.2 | Annual Form 4720 |
 | C40 | Pay-ratio surtax | 6.9 | 0.65 | 2.4 | Corporate estimates |
 | GX | Overlap offset, 15% of G11, G6, G9 and H1b | −41.0 | follows parents | −24.5 | Moves with its parents |
-| **Total** | | | | **453.2** | |
+| **Total** | | | | **474.0** | |
 
 Rows already timed reasonably, left as booked:
 - **HX, HEC, C19 and C19b** start with the 2031 waves on a calendar-to-fiscal blend. HCU is slightly early, because its non-wage part settles in April.
 - **C38** already ramps over two years.
-- **G8**'s ramp is plausible, but the further lag decided in `DEC-2026-11-18-14` (about $16B less over FY2030–39) is **not booked**. That separate correction is listed here for the next booking.
+- **G8**'s ramp is plausible, and its further decided lag (`DEC-2026-11-18-14`) is already booked as **G8P** (−$16.1B over FY2030–39; `ledger-revenue.csv`, `fiscal-years.csv`). Nothing to add.
 - **C20** is booked only in the alternative case.
 
 ## The choice that decides the answer: effective dates
 
 The shortfall exists only if the taxes first apply in tax year 2030. R1 is targeted for February 2029, and several sources ride it. Earlier effective dates would move cash back into FY2030, and some into FY2029, which the models now book at zero for taxes. These are commitments, so they are Espen's.
 
-1. **Tax year 2030 for every decided tax.** What the FY2030 booking implicitly assumes. The cash correction above applies: about +$462B on FY2030's deficit, and FY2056 debt 112.2% on the central reading.
+1. **Tax year 2030 for every decided tax.** What the FY2030 booking implicitly assumes. The cash correction above applies: about +$483B on FY2030's deficit, and FY2056 debt 112.3% on the central reading.
 2. **R1's taxes from tax year 2029.** G1, G7 and G9, plus the health streams that "start with the 2029 act". Corporate rates can apply to tax years beginning after enactment, or be prorated for 2029. Individual rate changes reaching back to January 1, 2029 have precedent (1993) but draw a retroactivity objection. This adds FY2029 receipts and restores most of FY2030's corporate and individual cash.
 3. **The wealth tax's first valuation date at December 31, 2029.** That is after a February 2029 enactment, so it is not retroactive, and the first payment lands in April 2030, inside FY2030. This alone restores $103.5B. Its legal risk is the tax's own (apportionment), not its timing.
 4. **A mix:** option 3, plus corporate rates for tax years beginning after enactment, with the individual changes from tax year 2030. This avoids individual retroactivity and recovers the two largest corporate and wealth amounts.
@@ -72,6 +73,7 @@ The shortfall exists only if the taxes first apply in tax year 2030. R1 is targe
 
 - It changes no rate, base or ten-year amount, and moves no receipt between funds.
 - It does not invent offsets.
+- It covers the tax rows and H1a's HI side. Other fund receipts that start in FY2030 or later (paid-leave contributions, education-fund receipts) follow their own fund models and are not re-timed here; step 3b should check them.
 - It does not treat a payment lag as lost revenue beyond the window effect described above.
 - The shares are inferences for a bounded sensitivity, not scores. A booking should take each source's own first-year profile where it has one: CBO's and JCT's scores show their first-year shares.
 
@@ -91,6 +93,7 @@ rows = {r['id']: r for r in m['rows'] + list(m['opt_rows'].values())}
 A = lambda i: -float(rows[i]['uni']['2030'])          # booked FY2030 receipts
 short = {i: (1 - s) * A(i) for i, s in S.items()}
 short['GX'] = -0.15 * sum(short[p] for p in ('G11', 'G6', 'G9', 'H1b'))
+short['H1a'] = 0.5 * 41.42                            # HI side, funds-parameters.csv hi_h1a_bn FY2030
 delta = {2030: sum(short.values())}                    # central: first-year lag only
 out = {r['year']: r for r in c.bridge(data, delta, fiscal)}
 print(round(delta[2030], 1), round(out[2030]['deficit_bn'], 1), round(out[2056]['debt_pct_gdp'], 2))
