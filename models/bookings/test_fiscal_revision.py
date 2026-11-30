@@ -58,10 +58,11 @@ class Revision(unittest.TestCase):
 
     def test_booking(self):
         # The saved donut-only solve was 2.81%; reconciling the missing adopted
-        # off-budget cash effects raises it to 2.97%. Information only: preserve
-        # the decided 2.88% VAT and the unchanged 110% debt goal, reporting its miss.
+        # off-budget cash effects raises it to 2.97%, and R22's passage-effective health relief (HLT-1E,
+        # DEC-2026-11-30-01) to 3.19%. Information only: preserve the decided 2.88% VAT and the unchanged
+        # 110% debt goal, reporting its miss.
         bk, pp = D['bk'], D['pp']
-        self.assertEqual(R.plug_rate(bk, D['B']['ph3'], D['G']['B']['goal'], R.BOOKED_MIX, 'VAT', R.VAT_START, pp), 2.97)
+        self.assertEqual(R.plug_rate(bk, D['B']['ph3'], D['G']['B']['goal'], R.BOOKED_MIX, 'VAT', R.VAT_START, pp), 3.19)
         self.assertEqual(R.VAT_RATE, 2.88)
         b = R.booking()
         mix = D['M'][('B', '2')]
