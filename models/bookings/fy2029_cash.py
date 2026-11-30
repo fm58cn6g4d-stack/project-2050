@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 YEARS = range(2026, 2057)
-BOOKED_HEALTH_PASSAGE = 2   # HLT-1's booked path: R1 passed in February 2029 (health_booking.R1_PASSAGE_MONTH)
+BOOKED_HEALTH_PASSAGE = 2   # HLT-1E's booked path: R1 passed in February 2029 (health_booking.R1_PASSAGE_MONTH)
 
 
 def module(name, path):
@@ -224,7 +224,7 @@ def build():
              ('april_health_high', 4, 0, 1.25, 0, 1),
              ('april_25ba', 4, 0, 1, 25, 1), ('april_50ba', 4, 0, 1, 50, 1),
              ('april_100ba', 4, 0, 1, 100, 1), ('april_50ba_four_years', 4, 0, 1, 50, 4)]
-    # HLT-1's February path is BOOKED (health_booking.early_restoration; fiscal-fy2029.csv, fiscal-years.csv), so the
+    # The February health path is BOOKED as HLT-1E (health_booking.early_restoration; fiscal-fy2029.csv, fiscal-years.csv), so the
     # recovery-budget base already carries it: each scenario adds only its health difference from that booked path.
     booked_health = health_flows(health, BOOKED_HEALTH_PASSAGE)['delta_net_budget']
     cases = {}
@@ -240,7 +240,7 @@ def build():
                            health_scale=hs, appropriation_ba_bn=ba, appropriation_years=repeat,
                            child=c, health=h, child_delivery=delivery, appropriation_outlays=app,
                            rows=bridge(data, delta, fiscal))
-    return dict(status='working scenario estimates; not booked, except the February health path (HLT-1)',
+    return dict(status='working scenario estimates; not booked, except the February health path (HLT-1E)',
                 booked_health_passage_month=BOOKED_HEALTH_PASSAGE, booked_health_bn=booked_health,
                 household=hh, health=health,
                 booked_child_benefit_fy2030_bn=benefit, booked_child_benefit_decade_tn=amount, cases=cases)
@@ -248,7 +248,7 @@ def build():
 
 def report(d):
     lines = ['# FY2029 cash: working estimates for immediate relief', '',
-             'Role: first-year cash decomposition and whole-budget sensitivity. Status: **working scenarios**, not an official score or a completed FY2029 appropriations package. **One piece is now booked:** HLT-1’s health restoration on February 2029 passage (enhanced premium credits and the Medicaid repeal; `health_booking.early_restoration`, `fiscal-fy2029.csv`, `fiscal-years.csv`). Every scenario below is measured against the plan with that path booked, so it is never added twice. The child benefit, its delivery lines and appropriations remain unbooked. Tax rates are unchanged. Amounts are nominal $B; debt means debt held by the public.', '',
+             'Role: first-year cash decomposition and whole-budget sensitivity. Status: **working scenarios**, not an official score or a completed FY2029 appropriations package. **One piece is now booked:** the health restoration on February 2029 passage (enhanced premium credits and the Medicaid repeal), as the general-fund row HLT-1E (`DEC-2026-11-30-01`; `health_booking.early_restoration`, `fiscal-fy2029.csv`, `fiscal-years.csv`). Every scenario below is measured against the plan with that path booked, so it is never added twice. The child benefit, its delivery lines and appropriations remain unbooked. Tax rates are unchanged. Amounts are nominal $B; debt means debt held by the public.', '',
              '## What is being estimated', '',
              'The April comparison illustration passes R1 in April 2029, with immediate child payments and premium-credit changes for existing enrollees. New health enrollment reaches full take-up over six months. February and July passage, a six-month child-payment delay, and 25% higher health cost are alternatives, not confidence intervals or new policy decisions. No January backdating is assumed. The ledger targets R1 for February 2029; April is a comparison month consistent with the older capacity cash estimate, not a decision to delay R1.', '',
              f'The child benefit uses the existing ${d["booked_child_benefit_decade_tn"]:.2f}T net planning envelope. The household model estimates the displaced TY2029 credit; annual gross benefits are inferred so a full FY2030 of gross payments minus that credit reproduces the booked net amount. Pre-passage months retain a prorated old credit. Refund/credit savings are recognized at filing in FY2030. This also corrects the first-year offset implicit in the old net profile; it is not simply half an annual net cost.', '',

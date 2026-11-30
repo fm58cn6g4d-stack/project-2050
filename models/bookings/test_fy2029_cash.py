@@ -131,14 +131,14 @@ class ScenarioResults(unittest.TestCase):
         self.assertGreater(april[2056]['debt_pct_gdp'],110)
 
     def test_february_health_is_booked_once(self):
-        # HLT-1's February path is in the booked plan (health_booking.early_restoration, fiscal-fy2029.csv and
+        # The February health path is booked as HLT-1E (health_booking.early_restoration, fiscal-fy2029.csv and
         # fiscal-years.csv): the February scenario adds no health cost, and other months add only their difference.
         self.assertEqual(self.d['booked_health_passage_month'],2)
         feb=self.d['cases']['february']['health']
         self.assertTrue(all(abs(v)<1e-9 for v in feb['delta_vs_booked'].values()))
         import csv
         with (ROOT/'models/data/inputs/fiscal-fy2029.csv').open() as f:
-            row=next(r for r in csv.DictReader(f) if r['id']=='HLT-1')
+            row=next(r for r in csv.DictReader(f) if r['id']=='HLT-1E')
         self.assertEqual((row['status'],row['treatment']),('priced','added'))
         self.assertEqual(float(row['fy2029_bn']),round(self.d['booked_health_bn'][2029],2))
         apr=self.d['cases']['april']['health']

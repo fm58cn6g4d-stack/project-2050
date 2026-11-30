@@ -12,10 +12,10 @@ shows up as a failing test rather than a silent drift.
     python3 models/tools/health_booking.py --json    # the same as JSON
 
 What is booked (all $ billion by federal fiscal year unless noted; a cost positive):
-- HLT-1, restoration before wave 1: calendar 2030 on the fiscal-year blend (FY2030 and a quarter in FY2031), which the
-  dossier's path also carries and HLT-7 nets out, plus the R22 increment for HLT-1.01 and HLT-1.04 taking effect on
-  R1's February 2029 passage (DEC-2026-11-28-03; early_restoration()). The increment is outside the dossier's path,
-  so HLT-7 nets only the base. Its FY2029 cash is the HLT-1 row of fiscal-fy2029.csv (the window starts in FY2030).
+- HLT-1, restoration before wave 1: calendar 2030 only, on the fiscal-year blend (FY2030 and a quarter in FY2031).
+- HLT-1E, R22: HLT-1.01 and HLT-1.04 from R1's February 2029 passage (DEC-2026-11-28-03; early_restoration()), above
+  HLT-1's base. It is outside the dossier's path (HLT-7 nets only HLT-1) and outside the health fund: the general fund
+  pays it directly (DEC-2026-11-30-01). Its FY2029 cash is fiscal-fy2029.csv's HLT-1E row (the window starts in FY2030).
 - HLT-2, Medicare upgrades and no disability wait for today's enrollees, calendar 2031-34, on the blend.
 - HLT-3 and HLT-5 retired (memo 1 A and memo 5 D not chosen): $0.
 - HLT-4 split (review F-4 item 2): the safety-net items kept on the legacy profile; children's continuous coverage
@@ -197,16 +197,16 @@ def booking(full=True):
     F = fiscal()
     B = F.read_baseline(os.path.join(ROOT, "models", "data", "fiscal-baseline.csv"))
 
-    # HLT-1: restoration in calendar 2030, on fiscal years (the base the dossier's path carries), plus the
-    # passage-effective increment above it (R22; early_restoration(), FY2029 in fiscal-fy2029.csv)
-    base1 = fy({2030: hp["restore_cal"]})
+    # HLT-1: restoration in calendar 2030, on fiscal years
+    hlt1 = fy({2030: hp["restore_cal"]})
+    # HLT-1E (R22): the passage-effective start above it, on the general fund (DEC-2026-11-30-01); FY2029 in
+    # fiscal-fy2029.csv. Outside the dossier's path, so HLT-7 does not net it.
     early = early_restoration()
-    hlt1 = {y: base1.get(y, 0.0) + early.get(y, 0.0) for y in set(base1) | {y for y in early if y >= W[0]}}
-    # HLT-7 spending line: the path's net cost plus the exclusion revenue it nets, less the base restoration. Booked
+    # HLT-7 spending line: the path's net cost plus the exclusion revenue it nets, less the restoration (HLT-1). Booked
     # on the corrected path, Medicare rebased to CBO (DEC-2026-11-15-05, -28); spend0 is the care dossier's own path
-    spend0 = {y: hp["net"][y] + hp["excl"][y] - base1.get(y, 0.0) for y in W + [2040]}
+    spend0 = {y: hp["net"][y] + hp["excl"][y] - hlt1.get(y, 0.0) for y in W + [2040]}
     cor = corrected() if full else None
-    spend = {y: cor["errors"][y] + hp["excl"][y] - base1.get(y, 0.0) for y in W + [2040]} if full else spend0
+    spend = {y: cor["errors"][y] + hp["excl"][y] - hlt1.get(y, 0.0) for y in W + [2040]} if full else spend0
     # part 6's federal-coverage correction, on HX's path: less spending (a negative component) and less HX
     xf = excl_full(hp)
     fedcov = {y: -FEDCOV_SPEND_2032 / xf * hp["excl"][y] for y in W + [2040]}
@@ -233,7 +233,7 @@ def booking(full=True):
 
     tn = lambda d: sum(d.get(y, 0.0) for y in W) / 1000  # noqa: E731
     years = {
-        "HLT-1": window(hlt1), "HLT-2": window(hlt2), "HLT-6": window(hlt6),
+        "HLT-1": window(hlt1), "HLT-1E": window(early), "HLT-2": window(hlt2), "HLT-6": window(hlt6),
         "HLT-7/plan-spending": window(spend), "HLT-7/transition-fund": window(TRANSITION_FUND),
         "HLT-7/territories": window(terr), "HLT-7/worker-help": window(WORKER_HELP),
         "HLT-7/federal-coverage": window(fedcov), "HLT-7/status-rule": window(status),
@@ -302,6 +302,7 @@ def booking(full=True):
     comps = {"HLT-7": c7}
     ledger = {
         "HLT-1": (r3(amt["HLT-1"]), r3(amt["HLT-1"]), r3(amt["HLT-1"] + 0.25)),   # HLT-1.03's provider-tax range, $0-0.25T
+        "HLT-1E": (r3(amt["HLT-1E"]),) * 3,                                      # R22's passage-effective start
         "HLT-2": (0.31, r3(amt["HLT-2"]), 0.53),                                 # 0.25-0.35 upgrades + 0.06-0.18 wait
         "HLT-3": (0, 0, 0), "HLT-5": (0, 0, 0),
         "HLT-6": (r3(amt["HLT-6"] * (1 - hlt6_part_a_share())),) * 3,   # Part B's share; Part A's goes to HI (funds model)
@@ -337,7 +338,7 @@ def booking(full=True):
                       corrected_window=sum(cor["errors"][y] - cor["model"][y] for y in W) / 1000)
         fy2040.update(seam=cor["model"][2040] - hp["net"][2040], corrections=cor["errors"][2040] - cor["model"][2040],
                       **{k: hlt7_fy[k][2040] for k in NEW_HLT7}, revenue={k: v[2040] for k, v in rev_fy.items()})
-    return dict(years=years, fy2029={"HLT-1": early.get(2029, 0.0)}, components=comps, ledger=ledger, perms=perms, fy2040=fy2040, totals=totals, hlt4_path=hlt4_path,
+    return dict(years=years, fy2029={"HLT-1E": early.get(2029, 0.0)}, components=comps, ledger=ledger, perms=perms, fy2040=fy2040, totals=totals, hlt4_path=hlt4_path,
                 hlt4_parts=hlt4_parts, revenue=revenue, hlt7_fy=hlt7_fy, revenue_fy=rev_fy, hi=hi_part, spend_before=spend0, after=after,
                 contribution={y: hp["contribution"][y] for y in W + [2040]})
 
@@ -716,7 +717,7 @@ def legacy_shapes():
     care_booking.py's, since care parts B-D's booking rebuilt HLT-4."""
     b = booking(full=False)
     sc = lambda v: [round(x / max(v, key=abs), 3) + 0.0 if max(v, key=abs) else 0.0 for x in v]  # noqa: E731
-    return {"H1": sc(b["years"]["HLT-1"]), "H2": sc(b["years"]["HLT-2"]), "MA": sc(b["years"]["HLT-6"])}
+    return {"H1": sc([a + e for a, e in zip(b["years"]["HLT-1"], b["years"]["HLT-1E"])]), "H2": sc(b["years"]["HLT-2"]), "MA": sc(b["years"]["HLT-6"])}
 
 
 # ---- the household test (D3) on the corrected, booked path (incidence-rows.csv; scenario Q-H7) ----
