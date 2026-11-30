@@ -2,7 +2,7 @@
 
 Role: decision memo for Espen. It covers the one open choice in the child benefit's 2029 start, which FAM-1.01 and FAM-1.07 leave unspecified ("pre-passage months and the first-year cash/reconciliation path must be specified and priced separately"). Status: **open, for Espen's decision**. Nothing is booked until it is answered. Benefit design, eligibility, amounts and the passage-effective start (`DEC-2026-11-28-03`) are decided and unchanged. The component costs are in [the crosswalk](../../foundations/fair-financing/notes/fy2029-child-crosswalk.md).
 
-**Decision line.** Recommended: **A**. The new monthly benefit starts in the month R1 passes. Families keep the old credit for the months before passage, prorated, on their 2029 return. For February 2029 passage this adds about **$201B to FY2029's overall federal deficit and $14B to FY2030's**, and raises FY2056 debt from 110.8% to 111.5% of GDP. Evidence: project arithmetic on the household model and the booked envelope; the 2021 advance-payment record.
+**Decision line.** Recommended: **A**. The new monthly benefit starts in the month R1 passes. Families keep the old credit for the months before passage, prorated, on their 2029 return. For February 2029 passage this adds about **$201B of primary spending in FY2029 and $14B in FY2030**. With interest, the overall federal deficit rises by $205B and $22B, to $2,385.8B and $2,050.2B, and FY2056 debt rises from 110.8% to 111.5% of GDP. Evidence: project arithmetic on the household model and the booked envelope; the 2021 advance-payment record.
 
 ## The question
 
@@ -29,6 +29,7 @@ The deficit increases include interest; the primary-cost row does not. The table
 
 - **A** follows the decision as written: passage-effective, no backdating. It treats a family the same whether its child was born before or after passage, except for the month count. Its one complexity is the proration on the 2029 return. The safe harbor (FAM-1.06) still protects families below 200% of poverty from repaying good-faith advances.
 - **B** costs about $13.5B more over the two years ($24.5B more in FY2029, $11.0B less in FY2030). It reads as a full-year 2029 benefit, which may be simpler to explain. But it is retroactive: the decision makes the benefit start on passage, and `fy2029-implementation.md` warns against presuming January retroactivity. Choosing B extends the decided start, so it needs Espen's word, not an accounting choice.
+- **A gap (not offered):** paying neither the old credit nor the new benefit for the months before passage would cost less. But it would take away part of the credit families already have under the 2029 law, for months the decision does not cover. It cuts an existing benefit rather than choosing how the new one starts, so it is outside this choice.
 - **C** costs about **$121B more** than A, almost all in FY2030. It pays two benefits for the same eleven months, which no design document proposes. It is listed only because it needs no proration. Not recommended.
 
 ## What this memo does not change

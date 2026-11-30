@@ -57,10 +57,10 @@ The models keep a net-outlay presentation for the credit. A CBO-style split puts
 | Flow | FY2029 | FY2030 | Note |
 | --- | ---: | ---: | --- |
 | Gross monthly benefit, February–September 2029 | 196.208 | | 8 months × $24.526B |
-| Gross monthly benefit, October–December 2029 | | 73.578 | Already in the booked FY2030 profile |
 | January's old credit not displaced (1/12 of TY2029) | | 11.034 | The booked net profile assumed a full-year offset |
 | Delivery lines above | 5.213 | 2.485 | |
-| **Added to the booked plan** | **201.4** | **13.5** | Matches the whole-budget table |
+| **Added to the booked plan (primary spending)** | **201.4** | **13.5** | With interest, the deficit rises by 205.3 and 21.7: the whole-budget table |
+| *Memo: gross monthly benefit, October–December 2029* | | *73.578* | *Not added: the booked FY2030 profile already carries it* |
 | Of which newborn increment, February registration (#525) | 4.780 | 8.364 | Inside the gross; not added again |
 
 ## What is left before a booking
