@@ -36,7 +36,7 @@ The last column is the total broad-tier rate required under this static tax-yiel
 | Fixed-grant comparison, FY | Current-law revenue | Current-law primary spending | Total revenue | Total spending | Net interest | Deficit | Debt/GDP |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2029 | 6261 | 7015 | 6261 | 8441 | 1346 | 2181 | 107.6% |
-| 2030 | 6534 | 7364 | 7575 | 9603 | 1453 | 2029 | 109.0% |
+| 2030 | 6534 | 7364 | 7575 | 9603 | 1453 | 2028 | 109.0% |
 | 2035 | 7898 | 8732 | 12770 | 14857 | 1919 | 2087 | 111.4% |
 | 2039 | 9294 | 10409 | 15557 | 18104 | 2323 | 2548 | 115.1% |
 | 2045 | 11831 | 13205 | 20363 | 22808 | 2930 | 2445 | 113.9% |

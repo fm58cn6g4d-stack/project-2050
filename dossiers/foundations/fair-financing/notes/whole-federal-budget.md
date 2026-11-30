@@ -37,12 +37,12 @@ The deficit is the net budget financing requirement, not gross Treasury issuance
 | Annual bridge, nominal $B | Current-law deficit | GF primary change | Other primary residual | Interest change | Plan deficit |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 2029 | 2,098.5 | 80.5 | -0.0 | 1.6 | 2,180.5 |
-| 2030 | 2,284.8 | -103.9 | -150.6 | -1.8 | 2,028.5 |
-| 2031 | 2,375.4 | -32.4 | -719.5 | -21.3 | 1,602.2 |
+| 2030 | 2,284.8 | -5.8 | -248.7 | -1.8 | 2,028.5 |
+| 2031 | 2,375.4 | -12.5 | -739.4 | -21.3 | 1,602.2 |
 | 2032 | 2,535.1 | 53.0 | -686.2 | -49.0 | 1,852.9 |
 | 2033 | 2,882.7 | -4.5 | -661.8 | -76.2 | 2,140.2 |
 | 2034 | 2,927.2 | -100.4 | -730.0 | -108.8 | 1,988.0 |
-| 2035 | 2,894.9 | 42.6 | -707.4 | -142.8 | 2,087.3 |
+| 2035 | 2,894.9 | -20.1 | -644.7 | -142.8 | 2,087.3 |
 | 2036 | 3,238.9 | 200.4 | -725.6 | -172.6 | 2,541.2 |
 | 2037 | 3,380.2 | 83.9 | -768.0 | -208.7 | 2,487.4 |
 | 2038 | 3,558.3 | 41.6 | -811.4 | -247.3 | 2,541.2 |
@@ -82,11 +82,11 @@ The deficit is the net budget financing requirement, not gross Treasury issuance
 | 2029 | Booked plan | 6,260.9 | 7,095.5 | -834.6 | 1,345.9 | 8,441.4 | 2,180.5 | 38,745.9 |
 | 2029 | Change | 0.0 | 80.5 | -80.5 | 1.6 | 82.0 | 82.0 | 82.0 |
 | 2030 | Current law | 6,533.8 | 7,363.8 | -830.0 | 1,454.8 | 8,818.6 | 2,284.8 | 40,924.9 |
-| 2030 | Booked plan | 7,574.8 | 8,150.3 | -575.5 | 1,453.0 | 9,603.4 | 2,028.5 | 40,750.7 |
-| 2030 | Change | 1,041.0 | 786.5 | 254.5 | -1.8 | 784.8 | -256.2 | -174.2 |
+| 2030 | Booked plan | 7,574.8 | 8,150.3 | -575.5 | 1,453.0 | 9,603.3 | 2,028.5 | 40,750.7 |
+| 2030 | Change | 1,041.0 | 786.5 | 254.5 | -1.8 | 784.8 | -256.3 | -174.2 |
 | 2031 | Current law | 6,806.0 | 7,606.8 | -800.8 | 1,574.6 | 9,181.5 | 2,375.4 | 43,263.3 |
 | 2031 | Booked plan | 8,830.1 | 8,879.0 | -48.9 | 1,553.3 | 10,432.3 | 1,602.2 | 42,315.9 |
-| 2031 | Change | 2,024.1 | 1,272.2 | 751.9 | -21.3 | 1,250.8 | -773.2 | -947.4 |
+| 2031 | Change | 2,024.1 | 1,272.2 | 751.9 | -21.3 | 1,250.9 | -773.2 | -947.4 |
 | 2032 | Current law | 7,063.8 | 7,898.7 | -834.9 | 1,700.2 | 9,598.9 | 2,535.1 | 45,753.1 |
 | 2032 | Booked plan | 9,350.6 | 9,552.3 | -201.7 | 1,651.2 | 11,203.6 | 1,852.9 | 44,123.6 |
 | 2032 | Change | 2,286.8 | 1,653.7 | 633.1 | -49.0 | 1,604.7 | -682.1 | -1,629.6 |
@@ -157,7 +157,7 @@ The deficit is the net budget financing requirement, not gross Treasury issuance
 | 2054 | Booked plan | 28,735.1 | 27,945.2 | 789.9 | 3,950.1 | 31,895.3 | 3,160.2 | 99,265.4 |
 | 2054 | Change | 12,105.2 | 9,300.1 | 2,805.1 | -2,170.2 | 7,130.0 | -4,975.2 | -55,627.2 |
 | 2055 | Current law | 17,247.6 | 19,358.7 | -2,111.0 | 6,462.0 | 25,820.7 | 8,573.0 | 163,464.9 |
-| 2055 | Booked plan | 29,803.3 | 29,007.8 | 795.5 | 4,081.2 | 33,089.0 | 3,285.7 | 102,550.4 |
+| 2055 | Booked plan | 29,803.3 | 29,007.8 | 795.5 | 4,081.2 | 33,089.0 | 3,285.7 | 102,550.3 |
 | 2055 | Change | 12,555.6 | 9,649.2 | 2,906.5 | -2,380.8 | 7,268.3 | -5,287.3 | -60,914.6 |
 | 2056 | Current law | 17,909.5 | 20,096.8 | -2,187.3 | 6,828.2 | 26,925.0 | 9,015.5 | 172,480.8 |
 | 2056 | Booked plan | 30,832.3 | 30,112.7 | 719.6 | 4,223.7 | 34,336.4 | 3,504.1 | 106,054.9 |
@@ -262,4 +262,4 @@ Use “surplus”, “balanced”, “paid for”, or “closes the gap” only 
 
 `python3 models/tools/whole_federal_report.py` generates this report and `models/data/whole-federal-budget.csv` and `models/data/whole-federal-borrowing-bridge.csv` from `models/data/recovery-budget.json`. The common rebuild generates them from the newly rebuilt JSON and checks all three outputs for drift. No fiscal assumption is selected by the reporting command.
 
-Input SHA-256: `9fed368b8731e9c1e3f0df326cc206e4e7e3575d98456ce546fa78719e51c94a`. The source hash identifies the exact model output; a historical source_commit field inside that output is not a claim that the current report was calculated on that old policy snapshot.
+Input SHA-256: `caeb210776d82afe4b780a04b8c7c724026d94d9c68846fd3d2ded3e17009da7`. The source hash identifies the exact model output; a historical source_commit field inside that output is not a claim that the current report was calculated on that old policy snapshot.

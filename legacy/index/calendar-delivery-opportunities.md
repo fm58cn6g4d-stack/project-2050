@@ -7,6 +7,7 @@ The optimistic implication is plausible as a research direction: early benefits,
 | Policy | Package | Existing lag, months | Favorable opportunity date | Central opportunity date | Adopted floor / scope limitation | Required delivery work |
 | --- | --- | ---: | --- | --- | --- | --- |
 | HLT-1 | R1 | 9 | 2030-01 | 2030-01 | 2030-01-01; Restoration plan year only | Eligibility and payment systems; state and marketplace readiness; lawful effective dates |
+| HLT-1E | R1 | 9 | 2029-10 | 2029-11 | No date verified; Initial effect under unvalidated legacy lag; not full implementation | Effective dates; agency capacity; rules; state/private participation; reach and measurement remain to be specified |
 | HLT-2 | R2 | 24 | 2031-07 | 2031-10 | 2031-01-01; Hearing/vision 2031; dental 2033 | Statutory effective dates; provider and claims readiness |
 | HLT-3 | HLT-3 | 18 | 2031-03 | 2031-07 | 2031-01-01; Public plan 2031; automatic enrollment 2032 | Launch dates fixed; contracts; systems; safeguards; providers |
 | HLT-4 | R1 | 9 | 2030-01 | 2030-01 | 2030-01-01; Only adopted early safety-net components | State choices; rates; workforce; CMS authority and funding |
