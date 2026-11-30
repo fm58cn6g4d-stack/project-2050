@@ -268,6 +268,12 @@ def build_case(name,f,b,m,u,alternative=False,stress=False,rate_shift=0,broad_ra
     broad=SW.get('broad_rate_points',A['tax']['broad_rate_points']) if broad_rate is None else broad_rate
     credit_multiple=credit_multiple*SW.get('recovery_credit_multiple',1)
     booked=settlement_paths() if settlement else []
+    # The FY2029 line (fiscal-fy2029.csv, ASM-FY2029-LINE): priced rows added to FY2029, outside the FY2030-39 window.
+    # CAP-7S's shift is the early_admin_bn line below; the two files must agree so it is counted once.
+    f29=f.read_fy2029()
+    shifted=sum(r['fy2029_bn'] for r in f29.values() if r['status']=='priced' and r['treatment']=='shift_from_2030')
+    if abs(shifted-s['early_admin_bn'])>1e-9: raise ValueError('fiscal-fy2029.csv shift rows differ from early_admin_bn')
+    added29={k:r['fy2029_bn'] for k,r in f29.items() if r['status']=='priced' and r['treatment']=='added'}
     for y in Y:
         key=str(y); baseline=base[key]; dr=do=0
         def entry(label,revenue=0,outlay=0):
@@ -322,6 +328,7 @@ def build_case(name,f,b,m,u,alternative=False,stress=False,rate_shift=0,broad_ra
         # Advance part of the remaining surge, conserving lifetime cash.
         early=s['early_admin_bn'] if y==2029 else -s['early_admin_bn'] if y==2030 else 0
         entry('2029 delivery advance from 2030 surge',outlay=early)
+        for k,v in added29.items(): entry('FY2029 line: '+k+' (fiscal-fy2029.csv)',outlay=v if y==2029 else 0)
         for k,p in extras.items(): entry({'participation':'participation (LAB-10, paid on-ramps)'}.get(k,k),outlay=p[y])
         high=0 if alternative else A['tax']['high_rate_points'] if high_rate is None else high_rate
         taxes=tax_yield(b,y,high,broad,st['new_tax_yield_haircut'] if stress else A['tax']['additional_yield_haircut'])

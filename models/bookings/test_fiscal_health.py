@@ -121,11 +121,22 @@ class HealthBooking(unittest.TestCase):
         self.assertGreater(spend[2042], spend[2041])
         self.assertGreater(spend[2041], spend[2040])
 
+    def test_fy2029_line_is_the_derivation(self):
+        # R22: HLT-1's FY2029 cash (outside the window) is fiscal-fy2029.csv's row, priced and added, to the cent
+        row = next(r for r in rows("fiscal-fy2029.csv") if r["id"] == "HLT-1")
+        self.assertEqual((row["status"], row["treatment"]), ("priced", "added"))
+        self.assertEqual(float(row["fy2029_bn"]), round(self.b["fy2029"]["HLT-1"], 2))
+        early = HB.early_restoration()
+        self.assertEqual(sorted(early), [2029, 2030, 2031])
+        self.assertTrue(all(v > 0 for v in early.values()))
+
     def test_net_cost_is_the_dossiers(self):
         t = lambda p: sum(p[y] for y in W) / 1000  # noqa: E731
         hx = fiscal.row_path(self.base, -self.rev["HX"]["mid"], fiscal.PR.REVENUE["HX"], "HX")
         fedcov = t(self.part("HLT-7", "federal-coverage"))
-        net = t(self.path("HLT-1")) + t(self.part("HLT-7", "plan-spending")) + fedcov + t(hx)
+        # HLT-1 less R22's passage-effective increment, which is outside the dossier's path (health_booking.early_restoration)
+        early = sum(HB.early_restoration().get(y, 0.0) for y in W) / 1000
+        net = t(self.path("HLT-1")) - early + t(self.part("HLT-7", "plan-spending")) + fedcov + t(hx)
         # the dossier's $21.74T, less part 6's federal-coverage correction (FEHB, TRICARE and the VA; B6 item 7), the
         # Medicare seam (-$1.28T, DEC-2026-11-15-28) and the cost review's corrections (DEC-2026-11-15-05)
         T = self.b["totals"]

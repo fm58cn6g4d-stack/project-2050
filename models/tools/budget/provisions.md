@@ -15,7 +15,7 @@ Ten-year amounts are FY2030-39 deficit effects in trillions on the unified basis
 | Kind | Rows | Scored | Bills and base revenue | FY2030-39, $T |
 | --- | --- | --- | --- | --- |
 | Discretionary appropriation | 28 | 28 | 26 | 1.43 |
-| Mandatory (direct) spending | 55 | 55 | 51 | 24.83 |
+| Mandatory (direct) spending | 55 | 55 | 51 | 24.95 |
 | Revenue | 101 | 55 | 36 | -23.16 |
 | Interest-neutral transfer (self-funded) | 2 | 2 | 2 | 0 |
 | No direct budget effect | 23 | 16 | 16 | 0.03 |
@@ -93,7 +93,7 @@ Budget choice 3 (DEC-2026-11-08-05, `ASM-BILL-WINDOW`): plan totals and the D4 t
 
 | Vehicle | Bills | Window | Over its window ($B) | Ten years after it ($B) | FY2029 unpriced |
 | --- | --- | --- | --- | --- | --- |
-| R1 | 12 | FY2029-2038 | 3214 | 3384 | HLT-1, FAM-1, MOV-29 |
+| R1 | 12 | FY2029-2038 | 3408 | 3384 | FAM-1, MOV-29 |
 | R2 | 34 | FY2030-2039 | 4895 | 5751 | none |
 | R3 | 5 | FY2031-2040 | 625 | 483 | none |
 | FLOOR | 30 | FY2029-2038, FY2030-2039 | 16427 | 45211 | none |
@@ -105,7 +105,7 @@ The reconciliation bills, row by row. The Byrd rule bars a reconciliation bill f
 | --- | --- | --- | --- | --- |
 | CAP-7S | R1 | FY2029-2038 | 560.0 | 0.0 |
 | FAM-1 | R1 | FY2029-2038 | 1731.7 | 2390.6 (FY2029 unpriced) |
-| HLT-1 | R1 | FY2029-2038 | 86.0 | 0.0 (FY2029 unpriced) |
+| HLT-1 | R1 | FY2029-2038 | 279.5 | 0.0 |
 | HLT-4 | R1 | FY2029-2038 | 393.7 | 244.8 |
 | HLT-6 | R1 | FY2029-2038 | -328.0 | 0.0 |
 | INC-1 | R1 | FY2029-2038 | 127.6 | 192.8 |

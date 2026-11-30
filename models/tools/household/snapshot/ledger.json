@@ -2,7 +2,7 @@
  "_about": "A snapshot of the budget model's ledger.json: only the three amounts the household model reads (provisions.ledger_values). Refresh with run.py --update-snapshot after the ledger changes; test_household.py fails when it differs from build/ledger.json.",
  "bills": [
   {
-   "cost_mid": 0.086,
+   "cost_mid": 0.204,
    "id": "HLT-1"
   },
   {
@@ -811,7 +811,7 @@
   "dynamic_lo": -1.24,
   "dynamic_mid": -0.26,
   "dynamic_optimistic": 1.14,
-  "gap_after_accepted": 3.16,
-  "gap_mid": 7.67
+  "gap_after_accepted": 3.28,
+  "gap_mid": 7.79
  }
 }
