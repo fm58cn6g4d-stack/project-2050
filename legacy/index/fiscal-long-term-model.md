@@ -118,7 +118,7 @@ The general fund's 2030-35 deficits are mostly CAP-7S's rebuild surge and Moving
 | 2. Investment envelope: room 2030-39 / held by accepted borrowing lines / left ($T) | 1.60 / 1.30 / 0.30 | 1.60 / 1.30 / 0.30 | 1.60 / 1.30 / 0.30 | 1.60 / 1.30 / 0.30 | 1.60 / 1.30 / 0.30 | 1.60 / 1.30 / 0.30 |
 | 3a. Total debt below the real baseline every year 2030-56 | fails | fails | fails | fails | would not pass | would not pass |
 | 3b. Points below the baseline: 2035 / 2045 / 2056 (widening passes) | 5.8 / -3.5 / -14.9 (fails) | 6.8 / -0.7 / -10.0 (fails) | 6.2 / -1.5 / -10.8 (fails) | 7.7 / 1.4 / -6.7 (fails) | -7.8 / -64.8 / -136.6 (would not pass) | 7.1 / -0.2 / -9.9 (would not pass) |
-| 3c. Net interest % of GDP vs baseline: 2035 / 2045 / 2056 | 4.35 / 5.83 / 7.71 vs 4.58 / 5.71 / 7.14 (fails) | 4.31 / 5.73 / 7.52 vs 4.58 / 5.71 / 7.14 (fails) | 4.33 / 5.76 / 7.55 vs 4.58 / 5.71 / 7.14 (fails) | 4.28 / 5.64 / 7.39 vs 4.58 / 5.71 / 7.14 (fails) | 4.79 / 8.18 / 12.49 vs 4.58 / 5.71 / 7.14 (would not pass) | 5.26 / 7.73 / 11.04 vs 5.60 / 7.73 / 10.57 (would not pass) |
+| 3c. Net interest % of GDP vs baseline: 2035 / 2045 / 2056 | 4.35 / 5.83 / 7.71 vs 4.58 / 5.71 / 7.14 (fails) | 4.31 / 5.73 / 7.52 vs 4.58 / 5.71 / 7.14 (fails) | 4.33 / 5.76 / 7.55 vs 4.58 / 5.71 / 7.14 (fails) | 4.28 / 5.64 / 7.39 vs 4.58 / 5.71 / 7.14 (fails) | 4.79 / 8.17 / 12.49 vs 4.58 / 5.71 / 7.14 (would not pass) | 5.26 / 7.73 / 11.04 vs 5.60 / 7.73 / 10.57 (would not pass) |
 | Ten-year GF primary deficit, $T (information; D4-A's old test) | 4.83 | 4.11 | 4.41 | 3.42 | 19.29 | 4.11 |
 | GF-attributable debt, % of GDP: 2039 / 2045 / 2056 (information) | 10.0 / 21.2 / 44.2 | 8.3 / 18.4 / 39.3 | 9.0 / 19.2 / 40.1 | 6.7 / 16.3 / 36.0 | 42.1 / 82.5 / 165.9 | 8.4 / 19.3 / 43.5 |
 
@@ -131,7 +131,7 @@ Reading the tests:
 
 ## FY2029, disclosed (budget choice 3)
 
-Plan totals and the D4 tests keep FY2030-39 (DEC-2026-11-08-05). FY2029 is priced as a separate line, read on the debt path as scenario DEC+FY29 (models/data/inputs/fiscal-fy2029.csv, ASM-FY2029-LINE). Priced: CAP-7S $5.0B, HLT-1 $75.5B. Unpriced, not zero: FAM-1, MOV-29; the file says why for each.
+Plan totals and the D4 tests keep FY2030-39 (DEC-2026-11-08-05). FY2029 is priced as a separate line, read on the debt path as scenario DEC+FY29 (models/data/inputs/fiscal-fy2029.csv, ASM-FY2029-LINE). Priced: CAP-7S $5.0B, HLT-1E $75.5B. Unpriced, not zero: FAM-1, MOV-29; the file says why for each.
 
 | | FY2029 | FY2030 | FY2039 | FY2056 |
 | --- | --- | --- | --- | --- |
@@ -164,7 +164,8 @@ General-fund basis for most rows. SS-1 is shown on its unified basis. % of GDP i
 
 | Row | Group | Category | 2030-39 ($T) | 2039 (% GDP) | 2045 (% GDP) | 2056 (% GDP) | Profile basis |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| HLT-1 | spending | out_health_other | 0.204 | 0.000 | 0.000 | 0.000 | Restoration in calendar 2030 only, on fiscal years (year-by-year shape in fiscal-years.csv); from 2031 the single plan (HLT-7) carries it (care fix step 5, 6-cost.md part 5) |
+| HLT-1 | spending | out_health_other | 0.086 | 0.000 | 0.000 | 0.000 | Restoration in calendar 2030 only, on fiscal years (year-by-year shape in fiscal-years.csv); from 2031 the single plan (HLT-7) carries it (care fix step 5, 6-cost.md part 5) |
+| HLT-1E | spending | out_health_other | 0.118 | 0.000 | 0.000 | 0.000 | HLT-1.01 and HLT-1.04 from R1's February 2029 passage to the single plan (year-by-year shape in fiscal-years.csv), on the general fund (DEC-2026-11-30-01); FY2029 in fiscal-fy2029.csv |
 | HLT-2 | spending | out_medicare_net | 0.399 | 0.000 | 0.000 | 0.000 | Upgrades and no disability wait for today's Medicare enrollees, calendar 2031-34, on fiscal years (fiscal-years.csv); the plan covers them from the 2035 endpoint |
 | HLT-4 | spending | out_health_other | 0.414 | 0.039 | 0.040 | 0.041 | Components in fiscal-components.csv: the safety-net items on this legacy profile; children's continuous coverage and Medicaid dental retired from their waves (care review F-4 item 2); the legacy long-term care part retired and the bridge, the floor in Medicaid 2030-34, training and supply, the small items and the territories' bridge on the care path (care parts B-D booking, dossiers/care/6bcd-cost.md part 5) |
 | HLT-6 | spending | out_medicare_net | -0.328 | 0.000 | 0.000 | 0.000 | Advantage fix at MedPAC's lower estimate, calendar 2030-34, on fiscal years (fiscal-years.csv); Advantage ends at the 2035 endpoint |
