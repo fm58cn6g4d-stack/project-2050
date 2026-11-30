@@ -8,7 +8,7 @@ Updated November 30, 2026 by the Claude lead `session_01UQzgBvwWV1mQ7d8RA8Jnnp`,
 
 | Role | Session | Title | Since |
 | --- | --- | --- | --- |
-| Lead | *successor being started by `session_01UQzgBvwWV1mQ7d8RA8Jnnp`; the new lead puts its own ID here* | Project 2050: lead | November 30 (handover at about 707,000 tokens) |
+| Lead | `session_01UQzgBu4jzutnnWCKAU1Hu5` | Project 2050: lead | November 30 (handover at about 707,000 tokens); safety net `trig_01LCGxg2YWcmiGJ4EZm5XBUG` |
 | Reviewer | `session_01UQzgBwHy3UhanMGa3GZNFY` | Project 2050: reviewer | November 28; task `trig_01My8qHrKCeXthZgXFvaUJtR` |
 | Strategy | `session_01UQzgBuA3EdnR7Dx4kUq1un` | Project 2050: strategy and systems | October 27 |
 
@@ -48,14 +48,14 @@ Updated November 30, 2026 by the Claude lead `session_01UQzgBvwWV1mQ7d8RA8Jnnp`,
 - **Lead handoff (November 30).** The outgoing lead `session_01UQzgBvwWV1mQ7d8RA8Jnnp` handed over at about 707,000 tokens. What it hands over:
   - **Active worker:** R22 cash bridge, `session_01UQzgBtzzGzfyAuw1GhAf5G` (Most capable). Its report-back address is the lead. Branch `claude/r22-hlt1-feb-booking`; no PR yet. It is implementing **option B** for PR 1: the general fund pays the passage-effective HLT-1 increment in FY2029–31; HLT-1's base restoration stays a health-fund line; the reserve stays at $250B, the FY2035 close holds and R stays at 3.80%. Espen chose B on November 30 at about 15:26 UTC, in these words: "i think b makes sense". The worker records the DEC row verbatim. Whole budget: FY2029–31 deficits rise (FY2030 $1.93T → $2.03T), and FY2056 debt goes from 110.2% to 110.8% of GDP. The PR is tier 3: freeze it, bring it current, then ask Espen for the label.
   - **Reviewer:** `session_01UQzgBwHy3UhanMGa3GZNFY`, task `trig_01My8qHrKCeXthZgXFvaUJtR` (32 */3).
-  - **Lead safety net:** `trig_013B8TLGA8RCp7vKsfnzqkQx`, one-shot, next at 17:40 UTC November 30, bound to the outgoing lead. The new lead recreates it for itself, then disables this one (never delete it).
+  - **Lead safety net:** the new lead's `trig_01LCGxg2YWcmiGJ4EZm5XBUG` (one-shot, 18:30 UTC November 30, re-armed every three hours); the outgoing lead's `trig_013B8TLGA8RCp7vKsfnzqkQx` is disabled, not deleted.
   - **Espen's open directions, verbatim:** "in general, keep going to work through the list." On the Gemini review: "i'll want to resolve each of the findings from gemini's review in time". Track all four findings to closure. Two are in R03–R06: the VAT scaling in the take-home test, and Q1–Q4 plus pass-through reporting. One is in R07–R17: the 200–250% FPL cliff. One is in H8: framing. A reviewer nit is also pending, for the next notes edit: the Gemini README line "of workers ahead" should read "of Medicaid workers ahead".
   - **Talking to Espen:** short, plain updates with numbered asks. Espen uses they/them. After 12:30 am Eastern, tell them to go to bed. Lead with the whole budget, and never call a general-fund margin a surplus.
 
 - **Open PRs:** none at main `38c90c23`. `claude/ss1-donut` is superseded by #520; leave it.
 - **Reporting rule:** lead every figure with the whole federal budget (`notes/whole-federal-budget.md`, `models/data/whole-federal-budget.csv`). The booked plan runs an overall deficit every year (about $2.21T in FY2040); the incremental general-fund primary margin is a separate measure and never a surplus.
 - **Booked headline:** public debt 114.5% of GDP in FY2040 and 110.2% in FY2056, just above the unchanged 110% goal; VAT stays 2.88% (diagnostic solve 2.97%, not adopted). OASDI: no depletion through 2100, but the conservative sustainability test still fails. Not retuned automatically; any change goes to Espen as a bounded memo (R07–R17).
-- **Schedules:** the lead's safety net `trig_013B8TLGA8RCp7vKsfnzqkQx` (one-shot, re-armed every three hours); reviewer task `trig_01My8qHrKCeXthZgXFvaUJtR` (32 */3). No Codex schedule is active.
+- **Schedules:** the lead's safety net `trig_01LCGxg2YWcmiGJ4EZm5XBUG` (one-shot, re-armed every three hours); reviewer task `trig_01My8qHrKCeXthZgXFvaUJtR` (32 */3). No Codex schedule is active.
 
 ## Next, in order
 
