@@ -2,6 +2,13 @@
 
 Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"), newest first. Status: current.
 
+## 0.10.0 (2026-11-30)
+
+R22's first booking: the passage-effective health relief (`DEC-2026-11-28-03`), with R1 passed in February 2029, the ledger's target. Enhanced premium credits (HLT-1.04) change for existing enrollees in the passage month; the Medicaid repeal (HLT-1.01, already enactment-effective) and new credit and marketplace enrollment reach full take-up over six months; calendar 2030 is a full year at full strength instead of the old first year. Espen chose to have the general fund pay it directly (`DEC-2026-11-30-01`, option B), so it is a new general-fund row, HLT-1E, outside the health fund. Inputs and one engine hook change; no interface change.
+- **Inputs:** new row HLT-1E (`ledger-bills.csv` $0.118T over FY2030-39, `fiscal-years.csv` $98.4B / $19.9B in FY2030-31, `fiscal-profiles.csv`); `fiscal-fy2029.csv` prices it at $75.5B in FY2029 (added), in place of the unpriced HLT-1 row; `incidence-rows.csv` H1 is HLT-1 plus HLT-1E and `incidence-phase-in.csv` follows. `models/bookings/health_booking.py` derives all of it from the coverage model through the cash tool's `health_flows()` (`early_restoration()`). HLT-1 ($0.086T) and HLT-7 are unchanged.
+- **Engine:** `recovery-budget/model.py` books every priced `added` row of `fiscal-fy2029.csv` in FY2029 (it had only the CAP-7S shift, as `early_admin_bn`, and now checks that the two agree). The long-term model's FY2029 line already read the file.
+- **Results:** in the booked plan, the overall federal deficit is $2,180.5B in FY2029 (+$77.0B, interest included), $2,028.5B in FY2030 (+$103.0B) and $1,602.2B in FY2031 (+$27.2B); FY2040's is $2,226.4B (+$11.5B, interest only). Public debt is 107.6% of GDP in FY2029, 115.0% in FY2040 and 110.8% in FY2056, against 107.4%, 114.5% and 110.2%; the unchanged 110% goal is missed by more. The health fund's $250B standing reserve, the general fund's FY2035 close and the contribution rate path do not move. No tax rate, VAT (2.88%) or debt goal is changed to absorb it. The child benefit's 2029 start, its delivery lines, MOV-29 and the appropriations options remain unbooked.
+
 ## 0.9.0 (2026-11-29)
 
 Complete the decided SS-1 donut closure (`DEC-2026-11-27-01`), preserving Claude's saved implementation. Tax all earnings above the current-law maximum from 2031, including the newly closed band in the estimated 2% benefit credit.

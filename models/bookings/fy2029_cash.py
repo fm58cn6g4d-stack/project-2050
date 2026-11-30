@@ -15,6 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 YEARS = range(2026, 2057)
+BOOKED_HEALTH_PASSAGE = 2   # HLT-1E's booked path: R1 passed in February 2029 (health_booking.R1_PASSAGE_MONTH)
 
 
 def module(name, path):
@@ -223,30 +224,37 @@ def build():
              ('april_health_high', 4, 0, 1.25, 0, 1),
              ('april_25ba', 4, 0, 1, 25, 1), ('april_50ba', 4, 0, 1, 50, 1),
              ('april_100ba', 4, 0, 1, 100, 1), ('april_50ba_four_years', 4, 0, 1, 50, 4)]
+    # The February health path is BOOKED as HLT-1E (health_booking.early_restoration; fiscal-fy2029.csv, fiscal-years.csv), so the
+    # recovery-budget base already carries it: each scenario adds only its health difference from that booked path.
+    booked_health = health_flows(health, BOOKED_HEALTH_PASSAGE)['delta_net_budget']
     cases = {}
     for name, passage, lag, hs, ba, repeat in specs:
         c = child_flows(hh, benefit, passage, lag)
         h = health_flows(health, passage, scale=hs)
+        h['delta_vs_booked'] = {y: h['delta_net_budget'].get(y, 0.0) - booked_health.get(y, 0.0)
+                                for y in set(h['delta_net_budget']) | set(booked_health)}
         delivery = child_delivery(passage)
         app = appropriations(ba, passage, repeat)
-        delta = combine(c['delta_net_budget'], h['delta_net_budget'], delivery, app)
+        delta = combine(c['delta_net_budget'], h['delta_vs_booked'], delivery, app)
         cases[name] = dict(passage_month=passage, child_payment_delay_months=lag,
                            health_scale=hs, appropriation_ba_bn=ba, appropriation_years=repeat,
                            child=c, health=h, child_delivery=delivery, appropriation_outlays=app,
                            rows=bridge(data, delta, fiscal))
-    return dict(status='working scenario estimates; not booked', household=hh, health=health,
+    return dict(status='working scenario estimates; not booked, except the February health path (HLT-1E)',
+                booked_health_passage_month=BOOKED_HEALTH_PASSAGE, booked_health_bn=booked_health,
+                household=hh, health=health,
                 booked_child_benefit_fy2030_bn=benefit, booked_child_benefit_decade_tn=amount, cases=cases)
 
 
 def report(d):
     lines = ['# FY2029 cash: working estimates for immediate relief', '',
-             'Role: first-year cash decomposition and whole-budget sensitivity. Status: **unbooked working scenarios**, not an official score or a completed FY2029 appropriations package. Tax rates and adopted inputs are unchanged. Amounts are nominal $B; debt means debt held by the public.', '',
+             'Role: first-year cash decomposition and whole-budget sensitivity. Status: **working scenarios**, not an official score or a completed FY2029 appropriations package. **One piece is now booked:** the health restoration on February 2029 passage (enhanced premium credits and the Medicaid repeal), as the general-fund row HLT-1E (`DEC-2026-11-30-01`; `health_booking.early_restoration`, `fiscal-fy2029.csv`, `fiscal-years.csv`). Every scenario below is measured against the plan with that path booked, so it is never added twice. The child benefit, its delivery lines and appropriations remain unbooked. Tax rates are unchanged. Amounts are nominal $B; debt means debt held by the public.', '',
              '## What is being estimated', '',
              'The April comparison illustration passes R1 in April 2029, with immediate child payments and premium-credit changes for existing enrollees. New health enrollment reaches full take-up over six months. February and July passage, a six-month child-payment delay, and 25% higher health cost are alternatives, not confidence intervals or new policy decisions. No January backdating is assumed. The ledger targets R1 for February 2029; April is a comparison month consistent with the older capacity cash estimate, not a decision to delay R1.', '',
              f'The child benefit uses the existing ${d["booked_child_benefit_decade_tn"]:.2f}T net planning envelope. The household model estimates the displaced TY2029 credit; annual gross benefits are inferred so a full FY2030 of gross payments minus that credit reproduces the booked net amount. Pre-passage months retain a prorated old credit. Refund/credit savings are recognized at filing in FY2030. This also corrects the first-year offset implicit in the old net profile; it is not simply half an annual net cost.', '',
              f'Household model: current-law TY2029 credit ${d["household"]["current_credit_bn"]:.1f}B, including ${d["household"]["current_refundable_bn"]:.1f}B refundable and ${d["household"]["current_nonrefundable_bn"]:.1f}B nonrefundable. Its own annual AFA gross estimate is ${d["household"]["survey_afa_gross_bn"]:.1f}B; the macro planning envelope implies ${d["cases"]["april"]["child"]["gross_annual2029_bn"]:.1f}B instead. These are different calibrations, not interchangeable scores. The newborn amount is not separately simulated by the household rule; this decomposition assumes it is inside the macro benefit envelope. That assumption needs a bottom-up check before booking.', '',
-             'Health uses the existing coverage model, with restoration counts extrapolated to 2029, 2032 representative payer cells retained, and costs backcast with the model’s federal-subsidy growth. Existing ACA credits update immediately; new ACA/Medicaid/marketplace enrollment ramps. Calendar 2030 is full strength, replacing the old half-strength year; the last quarter flows into FY2031 and ends at the single-plan transition. This backcast is a working proxy, not a new population-level 2029 score.', '',
-             '## Added primary cost relative to the currently booked plan', '',
+             'Health uses the existing coverage model, with restoration counts extrapolated to 2029, 2032 representative payer cells retained, and costs backcast with the model’s federal-subsidy growth. Existing ACA credits update immediately; new ACA/Medicaid/marketplace enrollment ramps. Calendar 2030 is full strength, replacing the old first-year amount; the last quarter flows into FY2031 and ends at the single-plan transition. This backcast is a representative-cohort estimate, not a new population-level 2029 score. Its February path is the booked one: ' + ', '.join(f'FY{y} ${v:,.1f}B' for y, v in sorted((int(k), v) for k, v in d['booked_health_bn'].items())) + '. Other passage months and the high-cost case show only their difference from it.', '',
+             '## Added primary cost relative to the currently booked plan', '', 'The booked plan now includes the February health path, so the February row is the unbooked child benefit and its delivery lines alone.', '',
              '| Scenario | FY2029 | FY2030 | FY2031 | FY2056 debt, % GDP | FY2056 debt added, $B |',
              '| --- | ---: | ---: | ---: | ---: | ---: |']
     for name, case in d['cases'].items():
@@ -254,10 +262,10 @@ def report(d):
         lines.append('| ' + name + ' | ' + ' | '.join(f'{by[y]["primary_change_bn"]:,.1f}' for y in (2029, 2030, 2031)) + f' | {by[2056]["debt_pct_gdp"]:.2f} | {by[2056]["debt_change_bn"]:,.1f} |')
     lines += ['', '## April illustration, component changes', '', '| Component | FY2029 | FY2030 | FY2031 |', '| --- | ---: | ---: | ---: |']
     c = d['cases']['april']
-    for label, path in [('Child benefit cash/profile correction', c['child']['delta_net_budget']), ('Child delivery/ID/protection/territories', c['child_delivery']), ('Health restoration', c['health']['delta_net_budget'])]:
+    for label, path in [('Child benefit cash/profile correction', c['child']['delta_net_budget']), ('Child delivery/ID/protection/territories', c['child_delivery']), ('Health restoration, whole path', c['health']['delta_net_budget']), ('Health, difference from the booked February path', c['health']['delta_vs_booked'])]:
         lines.append('| ' + label + ' | ' + ' | '.join(f'{path.get(y, path.get(str(y), 0)):,.1f}' for y in (2029,2030,2031)) + ' |')
     lines += ['', '## Whole-budget April sensitivity', '',
-              '**The added cost increases overall deficits and debt.** No VAT re-solve is booked, no general-fund margin is described as a federal surplus, and no dedicated-fund reserve is counted as new federal revenue. The existing $5B surge advance is already in the base and is not added again.', '',
+              '**The added cost increases overall deficits and debt.** The component table shows the whole April health path for reference; only its difference from the booked February path enters these totals. No VAT re-solve is booked, no general-fund margin is described as a federal surplus, and no dedicated-fund reserve is counted as new federal revenue. The existing $5B surge advance is already in the base and is not added again.', '',
               'This bridge retains the source model’s net-outlay presentation for credits. The gross child-payment and displaced-credit figures above are separately disclosed; the table does not claim a fully reconciled CBO outlay/revenue split. GDP grows using the same path in both cases. Interest is calculated by the canonical fiscal engine’s debt_roll, including half-year interest on new flows.', '']
     lines += ['', '| FY | Current-law deficit | Booked deficit | Working deficit | Current-law debt | Booked debt | Working debt |', '| --- | ---: | ---: | ---: | ---: | ---: | ---: |']
     for r in c['rows']:
@@ -271,7 +279,7 @@ def report(d):
               'Next, allocate options among existing delivery/benefit administration, housing assistance and health-access programs, reconcile their current funding, and compare household delivery by the 2029 and 2030 elections. No broad-base tax increase or later benefit cut is assumed to pay for these scenarios.', '',
               '## Limits before adoption', '',
               '- The child gross/offset decomposition is a calibrated working assumption. Legal tax-year transition rules, newborn costs and the macro/micro discrepancy need reconciliation before a final booking.',
-              '- Health enrollment/costs are a representative-cohort backcast, not claims-level cash. State payment lags, insurer advance-credit reconciliation and financing-restoration high cases are not fully modeled.',
+              '- Health enrollment/costs, including the booked February path, are a representative-cohort backcast, not claims-level cash. State payment lags, insurer advance-credit reconciliation and financing-restoration high cases are not fully modeled.',
               '- Capacity’s $5B remains as booked. MOV-29 cash, other enactment-effective items and a program-level full-year appropriation are not completed here; these totals remain partial.',
               '- Debt in 2056 moves above the previous target in these examples. Do not conceal this with an automatic tax-rate solve or call this a new adopted debt goal.',
               '- Unaffected trust-fund balance paths are not re-scored by this general-fund scenario. Do not present an apparent fund-reserve gain from borrowing as additional national resources.', '',
@@ -292,6 +300,7 @@ def main():
                'models/tools/health-coverage/results.json', 'models/tools/health-coverage/scenarios.csv',
                'dossiers/secure-floor/tools/secure_floor_path.py', 'models/bookings/secure_floor_booking.py',
                'models/data/budget/spendout-discretionary-cbo.csv',
+               'models/bookings/health_booking.py', 'models/data/inputs/fiscal-fy2029.csv',
                'models/data/cbo/economic_economic_projections_fiscal_2026-02.csv']
     sources += ['models/tools/household/' + p for p in ('rules.py','tax.py','params.py','data.py','budget.py','snap2025.py')]
     sources += ['models/data/household/' + p for p in ('households.csv.gz','spm.csv.gz','units.csv.gz')]

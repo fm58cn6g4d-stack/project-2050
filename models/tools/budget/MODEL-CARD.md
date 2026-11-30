@@ -1,6 +1,6 @@
 # Federal budget model: model card
 
-Role: the model card of `MOD-budget`, the core model that projects the whole federal budget year by year, FY2026-2056, on CBO's current-law baseline, and the change any reform makes to deficits, debt and interest (`charter/PLAN.md` 3.4). Status: **working** for current law, a reform given as yearly changes to revenue or outlays, and the plan as booked (brought to the toolkit standard in stage H step H4, 2026-11-25). It is not marked "preview" or "released": memo H1 is undecided. Owner: the Project 2050 lead session (Claude Code), which holds the budget model by `DEC-2026-11-08-02`, through GitHub issues on this repository. Version: 0.9.0, see `CHANGELOG.md`. License: none yet (memo H2; step H2b adds the line). Every output of this model is analysis of the evidence, not an official score or a benefit determination; its results files carry that line in their header.
+Role: the model card of `MOD-budget`, the core model that projects the whole federal budget year by year, FY2026-2056, on CBO's current-law baseline, and the change any reform makes to deficits, debt and interest (`charter/PLAN.md` 3.4). Status: **working** for current law, a reform given as yearly changes to revenue or outlays, and the plan as booked (brought to the toolkit standard in stage H step H4, 2026-11-25). It is not marked "preview" or "released": memo H1 is undecided. Owner: the Project 2050 lead session (Claude Code), which holds the budget model by `DEC-2026-11-08-02`, through GitHub issues on this repository. Version: 0.10.0, see `CHANGELOG.md`. License: none yet (memo H2; step H2b adds the line). Every output of this model is analysis of the evidence, not an official score or a benefit determination; its results files carry that line in their header.
 
 License: the code is Apache 2.0, this card and the model's other writing are CC BY 4.0, and its parameter and data files are CC0 (see [`LICENSES.md`](../../../LICENSES.md); `DEC-2026-11-25-33`).
 
@@ -133,8 +133,8 @@ Every counting rule and method choice has an `ASM-` ID in `models/data/budget/as
 | --- | --- | --- | --- | --- | --- | --- |
 | BL-1 | The baseline equals CBO's February 2026 projections plus the documented adjustments | **pass** | B2's 3 reproduction tests: 3 pass | every cell of models/data/fiscal-baseline.csv, FY1962-2056 | exact (the file's three decimals; the unrounded values are the same floating-point numbers) | — |
 | ID-1 | Deficit equals outlays minus revenue, every year and scenario | **pass** | 3.64e-12 ($B, largest gap) | 0.00 | $1,000 (1e-6 billion): floating-point error only | — |
-| ID-2 | The program's added debt grows by exactly its added deficit (spending, revenue and interest) | **pass** | 1.73e-11 ($B, largest gap) | 0.00 | $1,000 (1e-6 billion) | — |
-| ID-3 | Debt held by the public: the residual after deficits is CBO's own other means of financing, in every scenario | **pass** | 6.18e-11 ($B, largest gap from CBO's residual) | 0.00 | $1,000 (1e-6 billion) | — |
+| ID-2 | The program's added debt grows by exactly its added deficit (spending, revenue and interest) | **pass** | 1.55e-11 ($B, largest gap) | 0.00 | $1,000 (1e-6 billion) | — |
+| ID-3 | Debt held by the public: the residual after deficits is CBO's own other means of financing, in every scenario | **pass** | 5.82e-11 ($B, largest gap from CBO's residual) | 0.00 | $1,000 (1e-6 billion) | — |
 | ID-4a | Interest on the program's borrowing follows from its debt and the stated rates | **pass** | 0.00 ($B, largest gap) | 0.00 | $1,000 (1e-6 billion) | — |
 | ID-4b | The baseline's net interest is consistent with its debt and CBO's average interest rate | **pass** | 0.10 (points, largest gap (implied minus CBO)) | 0.00 | 0.25 percentage point in every year FY2027-36 | — |
 | ID-5 | Nominal equals real times the deflator, and share of GDP times GDP (B2's two conversions) | **pass** | 2.07e-16 (largest relative error) | 0.00 | relative error 1e-12 | — |
@@ -152,7 +152,7 @@ Every counting rule and method choice has an `ASM-` ID in `models/data/budget/as
 | TF-2 | Medicare Hospital Insurance: current law | **pass** | depletion 2033, 89% payable, balance -0.56% | depletion 2033, 89% payable, balance -0.56% | depletion year exact; payable within 1 point; 75-year balance within 0.05 point of taxable payroll | — |
 | TF-3 | SSA's own scores of seven Social Security provisions, rebuilt by the engine | **pass** | -0.02 (points, largest gap) | 0.00 | 0.05 point of taxable payroll for each provision | — |
 
-Unknown fields in the 229 provision specs the model scores (B3, `provisions.md`): vehicle 35, appropriation type 9, budget authority 17. The growth index is the model's own assumption, not the law's, for 220 rows, and the end year for 200.
+Unknown fields in the 230 provision specs the model scores (B3, `provisions.md`): vehicle 35, appropriation type 9, budget authority 17. The growth index is the model's own assumption, not the law's, for 221 rows, and the end year for 201.
 <!-- generated:results:end -->
 
 **What the groups test.**

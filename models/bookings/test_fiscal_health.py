@@ -121,6 +121,24 @@ class HealthBooking(unittest.TestCase):
         self.assertGreater(spend[2042], spend[2041])
         self.assertGreater(spend[2041], spend[2040])
 
+    def test_fy2029_line_is_the_derivation(self):
+        # R22: HLT-1E's FY2029 cash (outside the window) is fiscal-fy2029.csv's row, priced and added, to the cent;
+        # its FY2030-31 shape is the rest of the same path; HLT-1 keeps the base restoration HLT-7 nets
+        row = next(r for r in rows("fiscal-fy2029.csv") if r["id"] == "HLT-1E")
+        self.assertEqual((row["status"], row["treatment"]), ("priced", "added"))
+        self.assertEqual(float(row["fy2029_bn"]), round(self.b["fy2029"]["HLT-1E"], 2))
+        self.assertNotIn("HLT-1", {r["id"] for r in rows("fiscal-fy2029.csv")})
+        early = HB.early_restoration()
+        self.assertEqual(sorted(early), [2029, 2030, 2031])
+        self.assertTrue(all(v > 0 for v in early.values()))
+        self.assertEqual(self.b["years"]["HLT-1E"][:2], [round(early[2030], 2), round(early[2031], 2)])
+        # DEC-2026-11-30-01: the general fund pays it, so it is not one of the health fund's lines
+        import json
+        fund = json.load(open(INPUTS / "settlement.json"))["health_fund"]["spending"]
+        self.assertIn("HLT-1", fund)
+        self.assertNotIn("HLT-1E", fund)
+        self.assertEqual(self.bills["HLT-1E"]["channel"], "General fund")
+
     def test_net_cost_is_the_dossiers(self):
         t = lambda p: sum(p[y] for y in W) / 1000  # noqa: E731
         hx = fiscal.row_path(self.base, -self.rev["HX"]["mid"], fiscal.PR.REVENUE["HX"], "HX")
@@ -186,7 +204,7 @@ class HealthBooking(unittest.TestCase):
     def test_retired_and_ended_rows(self):
         for rid in ("HLT-3", "HLT-5"):
             self.assertTrue(all(v == 0 for v in self.path(rid).values()), rid)
-        for rid in ("HLT-1", "HLT-2", "HLT-6"):
+        for rid in ("HLT-1", "HLT-1E", "HLT-2", "HLT-6"):
             p = self.path(rid)
             self.assertTrue(all(p[y] == 0 for y in range(2036, 2057)), rid)
         kids, dental = self.part("HLT-4", "children-continuous-coverage"), self.part("HLT-4", "medicaid-dental-and-bundle")

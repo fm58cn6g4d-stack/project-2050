@@ -1,6 +1,8 @@
 case,year,line,revenue_change_bn,primary_outlay_change_bn,primary_deficit_change_bn
 mixed,2029,2029 delivery advance from 2030 surge,0,5,5
+mixed,2029,FY2029 line: HLT-1E (fiscal-fy2029.csv),0,75.49,75.49
 mixed,2030,HLT-1,0,64.5,64.5
+mixed,2030,HLT-1E,0,98.145,98.145
 mixed,2030,HLT-4,0,37.905,37.905
 mixed,2030,HLT-6,0,-22.978,-22.978
 mixed,2030,HLT-8,0,0.361,0.361
@@ -95,6 +97,7 @@ mixed,2030,IRS yield allowance with smaller capacity budget,-7.540407488983799,0
 mixed,2030,2029 delivery advance from 2030 surge,0,-5,-5
 mixed,2030,"participation (LAB-10, paid on-ramps)",0,2.4165110731525408,2.4165110731525408
 mixed,2031,HLT-1,0,21.5,21.5
+mixed,2031,HLT-1E,0,19.855,19.855
 mixed,2031,HLT-2,0,40.5,40.5
 mixed,2031,HLT-4,0,51.846,51.846
 mixed,2031,HLT-6,0,-57.22,-57.22
@@ -3324,7 +3327,9 @@ mixed,2056,"participation (LAB-10, paid on-ramps)",0,24.737268314309887,24.73726
 mixed,2056,New indexed income contributions,472.6554262645452,0,-472.6554262645452
 mixed_before_settlement,2029,Recovery credit,0,39.41419074435397,39.41419074435397
 mixed_before_settlement,2029,2029 delivery advance from 2030 surge,0,5,5
+mixed_before_settlement,2029,FY2029 line: HLT-1E (fiscal-fy2029.csv),0,75.49,75.49
 mixed_before_settlement,2030,HLT-1,0,64.5,64.5
+mixed_before_settlement,2030,HLT-1E,0,98.145,98.145
 mixed_before_settlement,2030,HLT-4,0,37.905,37.905
 mixed_before_settlement,2030,HLT-6,0,-22.978,-22.978
 mixed_before_settlement,2030,HLT-8,0,0.361,0.361
@@ -3418,6 +3423,7 @@ mixed_before_settlement,2030,2029 delivery advance from 2030 surge,0,-5,-5
 mixed_before_settlement,2030,"participation (LAB-10, paid on-ramps)",0,2.4165110731525408,2.4165110731525408
 mixed_before_settlement,2030,delivery_contingency,0,2.4165110731525408,2.4165110731525408
 mixed_before_settlement,2031,HLT-1,0,21.5,21.5
+mixed_before_settlement,2031,HLT-1E,0,19.855,19.855
 mixed_before_settlement,2031,HLT-2,0,40.5,40.5
 mixed_before_settlement,2031,HLT-4,0,51.846,51.846
 mixed_before_settlement,2031,HLT-6,0,-57.22,-57.22
@@ -6337,7 +6343,9 @@ mixed_before_settlement,2056,"participation (LAB-10, paid on-ramps)",0,24.737268
 mixed_before_settlement,2056,delivery_contingency,0,24.737268314309887,24.737268314309887
 mixed_before_settlement,2056,New indexed income contributions,1109.4518332706987,0,-1109.4518332706987
 larger_payroll,2029,2029 delivery advance from 2030 surge,0,5,5
+larger_payroll,2029,FY2029 line: HLT-1E (fiscal-fy2029.csv),0,75.49,75.49
 larger_payroll,2030,HLT-1,0,64.5,64.5
+larger_payroll,2030,HLT-1E,0,98.145,98.145
 larger_payroll,2030,HLT-4,0,37.905,37.905
 larger_payroll,2030,HLT-6,0,-22.978,-22.978
 larger_payroll,2030,HLT-8,0,0.361,0.361
@@ -6432,6 +6440,7 @@ larger_payroll,2030,IRS yield allowance with smaller capacity budget,-7.54040748
 larger_payroll,2030,2029 delivery advance from 2030 surge,0,-5,-5
 larger_payroll,2030,"participation (LAB-10, paid on-ramps)",0,2.4165110731525408,2.4165110731525408
 larger_payroll,2031,HLT-1,0,21.5,21.5
+larger_payroll,2031,HLT-1E,0,19.855,19.855
 larger_payroll,2031,HLT-2,0,40.5,40.5
 larger_payroll,2031,HLT-4,0,51.846,51.846
 larger_payroll,2031,HLT-6,0,-57.22,-57.22
@@ -9663,7 +9672,9 @@ larger_payroll,2056,IRS yield allowance with smaller capacity budget,-65.5744720
 larger_payroll,2056,housing_extra,0,69.76889593584924,69.76889593584924
 larger_payroll,2056,"participation (LAB-10, paid on-ramps)",0,24.737268314309887,24.737268314309887
 mixed_downside,2029,2029 delivery advance from 2030 surge,0,5,5
+mixed_downside,2029,FY2029 line: HLT-1E (fiscal-fy2029.csv),0,75.49,75.49
 mixed_downside,2030,HLT-1,0,64.5,64.5
+mixed_downside,2030,HLT-1E,0,98.145,98.145
 mixed_downside,2030,HLT-4,0,37.905,37.905
 mixed_downside,2030,HLT-6,0,-22.978,-22.978
 mixed_downside,2030,HLT-8,0,0.361,0.361
@@ -9759,6 +9770,7 @@ mixed_downside,2030,2029 delivery advance from 2030 surge,0,-5,-5
 mixed_downside,2030,"participation (LAB-10, paid on-ramps)",0,2.4165110731525408,2.4165110731525408
 mixed_downside,2030,Downside net loss allowance,0,75.27404429103933,75.27404429103933
 mixed_downside,2031,HLT-1,0,21.5,21.5
+mixed_downside,2031,HLT-1E,0,19.855,19.855
 mixed_downside,2031,HLT-2,0,40.5,40.5
 mixed_downside,2031,HLT-4,0,51.846,51.846
 mixed_downside,2031,HLT-6,0,-57.22,-57.22
@@ -13013,7 +13025,9 @@ mixed_downside,2056,"participation (LAB-10, paid on-ramps)",0,24.737268314309887
 mixed_downside,2056,New indexed income contributions,354.4915696984089,0,-354.4915696984089
 mixed_downside,2056,Downside net loss allowance,0,282.2192040456984,282.2192040456984
 mixed_all_debt_rate_plus1,2029,2029 delivery advance from 2030 surge,0,5,5
+mixed_all_debt_rate_plus1,2029,FY2029 line: HLT-1E (fiscal-fy2029.csv),0,75.49,75.49
 mixed_all_debt_rate_plus1,2030,HLT-1,0,64.5,64.5
+mixed_all_debt_rate_plus1,2030,HLT-1E,0,98.145,98.145
 mixed_all_debt_rate_plus1,2030,HLT-4,0,37.905,37.905
 mixed_all_debt_rate_plus1,2030,HLT-6,0,-22.978,-22.978
 mixed_all_debt_rate_plus1,2030,HLT-8,0,0.361,0.361
@@ -13108,6 +13122,7 @@ mixed_all_debt_rate_plus1,2030,IRS yield allowance with smaller capacity budget,
 mixed_all_debt_rate_plus1,2030,2029 delivery advance from 2030 surge,0,-5,-5
 mixed_all_debt_rate_plus1,2030,"participation (LAB-10, paid on-ramps)",0,2.4165110731525408,2.4165110731525408
 mixed_all_debt_rate_plus1,2031,HLT-1,0,21.5,21.5
+mixed_all_debt_rate_plus1,2031,HLT-1E,0,19.855,19.855
 mixed_all_debt_rate_plus1,2031,HLT-2,0,40.5,40.5
 mixed_all_debt_rate_plus1,2031,HLT-4,0,51.846,51.846
 mixed_all_debt_rate_plus1,2031,HLT-6,0,-57.22,-57.22
@@ -16336,7 +16351,9 @@ mixed_all_debt_rate_plus1,2056,housing_extra,0,69.76889593584924,69.768895935849
 mixed_all_debt_rate_plus1,2056,"participation (LAB-10, paid on-ramps)",0,24.737268314309887,24.737268314309887
 mixed_all_debt_rate_plus1,2056,New indexed income contributions,472.6554262645452,0,-472.6554262645452
 mixed_no_macro_translation,2029,2029 delivery advance from 2030 surge,0,5,5
+mixed_no_macro_translation,2029,FY2029 line: HLT-1E (fiscal-fy2029.csv),0,75.49,75.49
 mixed_no_macro_translation,2030,HLT-1,0,64.5,64.5
+mixed_no_macro_translation,2030,HLT-1E,0,98.145,98.145
 mixed_no_macro_translation,2030,HLT-4,0,37.905,37.905
 mixed_no_macro_translation,2030,HLT-6,0,-22.978,-22.978
 mixed_no_macro_translation,2030,HLT-8,0,0.361,0.361
@@ -16431,6 +16448,7 @@ mixed_no_macro_translation,2030,IRS yield allowance with smaller capacity budget
 mixed_no_macro_translation,2030,2029 delivery advance from 2030 surge,0,-5,-5
 mixed_no_macro_translation,2030,"participation (LAB-10, paid on-ramps)",0,2.4165110731525408,2.4165110731525408
 mixed_no_macro_translation,2031,HLT-1,0,21.5,21.5
+mixed_no_macro_translation,2031,HLT-1E,0,19.855,19.855
 mixed_no_macro_translation,2031,HLT-2,0,40.5,40.5
 mixed_no_macro_translation,2031,HLT-4,0,51.846,51.846
 mixed_no_macro_translation,2031,HLT-6,0,-57.22,-57.22
@@ -19659,7 +19677,9 @@ mixed_no_macro_translation,2056,housing_extra,0,69.76889593584924,69.76889593584
 mixed_no_macro_translation,2056,"participation (LAB-10, paid on-ramps)",0,24.737268314309887,24.737268314309887
 mixed_no_macro_translation,2056,New indexed income contributions,472.6554262645452,0,-472.6554262645452
 mixed_leave_admin_high,2029,2029 delivery advance from 2030 surge,0,5,5
+mixed_leave_admin_high,2029,FY2029 line: HLT-1E (fiscal-fy2029.csv),0,75.49,75.49
 mixed_leave_admin_high,2030,HLT-1,0,64.5,64.5
+mixed_leave_admin_high,2030,HLT-1E,0,98.145,98.145
 mixed_leave_admin_high,2030,HLT-4,0,37.905,37.905
 mixed_leave_admin_high,2030,HLT-6,0,-22.978,-22.978
 mixed_leave_admin_high,2030,HLT-8,0,0.361,0.361
@@ -19754,6 +19774,7 @@ mixed_leave_admin_high,2030,IRS yield allowance with smaller capacity budget,-7.
 mixed_leave_admin_high,2030,2029 delivery advance from 2030 surge,0,-5,-5
 mixed_leave_admin_high,2030,"participation (LAB-10, paid on-ramps)",0,2.4165110731525408,2.4165110731525408
 mixed_leave_admin_high,2031,HLT-1,0,21.5,21.5
+mixed_leave_admin_high,2031,HLT-1E,0,19.855,19.855
 mixed_leave_admin_high,2031,HLT-2,0,40.5,40.5
 mixed_leave_admin_high,2031,HLT-4,0,51.846,51.846
 mixed_leave_admin_high,2031,HLT-6,0,-57.22,-57.22
@@ -22982,7 +23003,9 @@ mixed_leave_admin_high,2056,housing_extra,0,69.76889593584924,69.76889593584924
 mixed_leave_admin_high,2056,"participation (LAB-10, paid on-ramps)",0,24.737268314309887,24.737268314309887
 mixed_leave_admin_high,2056,New indexed income contributions,472.6554262645452,0,-472.6554262645452
 mixed_ssa_medicare_all_hi,2029,2029 delivery advance from 2030 surge,0,5,5
+mixed_ssa_medicare_all_hi,2029,FY2029 line: HLT-1E (fiscal-fy2029.csv),0,75.49,75.49
 mixed_ssa_medicare_all_hi,2030,HLT-1,0,64.5,64.5
+mixed_ssa_medicare_all_hi,2030,HLT-1E,0,98.145,98.145
 mixed_ssa_medicare_all_hi,2030,HLT-4,0,37.905,37.905
 mixed_ssa_medicare_all_hi,2030,HLT-6,0,-22.978,-22.978
 mixed_ssa_medicare_all_hi,2030,HLT-8,0,0.361,0.361
@@ -23076,6 +23099,7 @@ mixed_ssa_medicare_all_hi,2030,IRS yield allowance with smaller capacity budget,
 mixed_ssa_medicare_all_hi,2030,2029 delivery advance from 2030 surge,0,-5,-5
 mixed_ssa_medicare_all_hi,2030,"participation (LAB-10, paid on-ramps)",0,2.4165110731525408,2.4165110731525408
 mixed_ssa_medicare_all_hi,2031,HLT-1,0,21.5,21.5
+mixed_ssa_medicare_all_hi,2031,HLT-1E,0,19.855,19.855
 mixed_ssa_medicare_all_hi,2031,HLT-2,0,40.5,40.5
 mixed_ssa_medicare_all_hi,2031,HLT-4,0,51.846,51.846
 mixed_ssa_medicare_all_hi,2031,HLT-6,0,-57.22,-57.22
@@ -26304,7 +26328,9 @@ mixed_ssa_medicare_all_hi,2056,housing_extra,0,69.76889593584924,69.768895935849
 mixed_ssa_medicare_all_hi,2056,"participation (LAB-10, paid on-ramps)",0,24.737268314309887,24.737268314309887
 mixed_ssa_medicare_all_hi,2056,New indexed income contributions,472.6554262645452,0,-472.6554262645452
 mixed_ssa_medicare_all_smi,2029,2029 delivery advance from 2030 surge,0,5,5
+mixed_ssa_medicare_all_smi,2029,FY2029 line: HLT-1E (fiscal-fy2029.csv),0,75.49,75.49
 mixed_ssa_medicare_all_smi,2030,HLT-1,0,64.5,64.5
+mixed_ssa_medicare_all_smi,2030,HLT-1E,0,98.145,98.145
 mixed_ssa_medicare_all_smi,2030,HLT-4,0,37.905,37.905
 mixed_ssa_medicare_all_smi,2030,HLT-6,0,-22.978,-22.978
 mixed_ssa_medicare_all_smi,2030,HLT-8,0,0.361,0.361
@@ -26399,6 +26425,7 @@ mixed_ssa_medicare_all_smi,2030,IRS yield allowance with smaller capacity budget
 mixed_ssa_medicare_all_smi,2030,2029 delivery advance from 2030 surge,0,-5,-5
 mixed_ssa_medicare_all_smi,2030,"participation (LAB-10, paid on-ramps)",0,2.4165110731525408,2.4165110731525408
 mixed_ssa_medicare_all_smi,2031,HLT-1,0,21.5,21.5
+mixed_ssa_medicare_all_smi,2031,HLT-1E,0,19.855,19.855
 mixed_ssa_medicare_all_smi,2031,HLT-2,0,40.5,40.5
 mixed_ssa_medicare_all_smi,2031,HLT-4,0,51.846,51.846
 mixed_ssa_medicare_all_smi,2031,HLT-6,0,-57.22,-57.22
@@ -29627,7 +29654,9 @@ mixed_ssa_medicare_all_smi,2056,housing_extra,0,69.76889593584924,69.76889593584
 mixed_ssa_medicare_all_smi,2056,"participation (LAB-10, paid on-ramps)",0,24.737268314309887,24.737268314309887
 mixed_ssa_medicare_all_smi,2056,New indexed income contributions,472.6554262645452,0,-472.6554262645452
 mixed_reserve_corridor,2029,2029 delivery advance from 2030 surge,0,5,5
+mixed_reserve_corridor,2029,FY2029 line: HLT-1E (fiscal-fy2029.csv),0,75.49,75.49
 mixed_reserve_corridor,2030,HLT-1,0,64.5,64.5
+mixed_reserve_corridor,2030,HLT-1E,0,98.145,98.145
 mixed_reserve_corridor,2030,HLT-4,0,37.905,37.905
 mixed_reserve_corridor,2030,HLT-6,0,-22.978,-22.978
 mixed_reserve_corridor,2030,HLT-8,0,0.361,0.361
@@ -29722,6 +29751,7 @@ mixed_reserve_corridor,2030,IRS yield allowance with smaller capacity budget,-7.
 mixed_reserve_corridor,2030,2029 delivery advance from 2030 surge,0,-5,-5
 mixed_reserve_corridor,2030,"participation (LAB-10, paid on-ramps)",0,2.4165110731525408,2.4165110731525408
 mixed_reserve_corridor,2031,HLT-1,0,21.5,21.5
+mixed_reserve_corridor,2031,HLT-1E,0,19.855,19.855
 mixed_reserve_corridor,2031,HLT-2,0,40.5,40.5
 mixed_reserve_corridor,2031,HLT-4,0,51.846,51.846
 mixed_reserve_corridor,2031,HLT-6,0,-57.22,-57.22
@@ -32950,7 +32980,9 @@ mixed_reserve_corridor,2056,housing_extra,0,69.76889593584924,69.76889593584924
 mixed_reserve_corridor,2056,"participation (LAB-10, paid on-ramps)",0,24.737268314309887,24.737268314309887
 mixed_reserve_corridor,2056,New indexed income contributions,472.6554262645452,0,-472.6554262645452
 mixed_corridor_downside,2029,2029 delivery advance from 2030 surge,0,5,5
+mixed_corridor_downside,2029,FY2029 line: HLT-1E (fiscal-fy2029.csv),0,75.49,75.49
 mixed_corridor_downside,2030,HLT-1,0,64.5,64.5
+mixed_corridor_downside,2030,HLT-1E,0,98.145,98.145
 mixed_corridor_downside,2030,HLT-4,0,37.905,37.905
 mixed_corridor_downside,2030,HLT-6,0,-22.978,-22.978
 mixed_corridor_downside,2030,HLT-8,0,0.361,0.361
@@ -33046,6 +33078,7 @@ mixed_corridor_downside,2030,2029 delivery advance from 2030 surge,0,-5,-5
 mixed_corridor_downside,2030,"participation (LAB-10, paid on-ramps)",0,2.4165110731525408,2.4165110731525408
 mixed_corridor_downside,2030,Downside net loss allowance,0,75.27404429103933,75.27404429103933
 mixed_corridor_downside,2031,HLT-1,0,21.5,21.5
+mixed_corridor_downside,2031,HLT-1E,0,19.855,19.855
 mixed_corridor_downside,2031,HLT-2,0,40.5,40.5
 mixed_corridor_downside,2031,HLT-4,0,51.846,51.846
 mixed_corridor_downside,2031,HLT-6,0,-57.22,-57.22
@@ -36300,7 +36333,9 @@ mixed_corridor_downside,2056,"participation (LAB-10, paid on-ramps)",0,24.737268
 mixed_corridor_downside,2056,New indexed income contributions,354.4915696984089,0,-354.4915696984089
 mixed_corridor_downside,2056,Downside net loss allowance,0,282.2192040456984,282.2192040456984
 mixed_legacy_education_floor,2029,2029 delivery advance from 2030 surge,0,5,5
+mixed_legacy_education_floor,2029,FY2029 line: HLT-1E (fiscal-fy2029.csv),0,75.49,75.49
 mixed_legacy_education_floor,2030,HLT-1,0,64.5,64.5
+mixed_legacy_education_floor,2030,HLT-1E,0,98.145,98.145
 mixed_legacy_education_floor,2030,HLT-4,0,37.905,37.905
 mixed_legacy_education_floor,2030,HLT-6,0,-22.978,-22.978
 mixed_legacy_education_floor,2030,HLT-8,0,0.361,0.361
@@ -36395,6 +36430,7 @@ mixed_legacy_education_floor,2030,IRS yield allowance with smaller capacity budg
 mixed_legacy_education_floor,2030,2029 delivery advance from 2030 surge,0,-5,-5
 mixed_legacy_education_floor,2030,"participation (LAB-10, paid on-ramps)",0,2.4165110731525408,2.4165110731525408
 mixed_legacy_education_floor,2031,HLT-1,0,21.5,21.5
+mixed_legacy_education_floor,2031,HLT-1E,0,19.855,19.855
 mixed_legacy_education_floor,2031,HLT-2,0,40.5,40.5
 mixed_legacy_education_floor,2031,HLT-4,0,51.846,51.846
 mixed_legacy_education_floor,2031,HLT-6,0,-57.22,-57.22
@@ -39624,7 +39660,9 @@ mixed_legacy_education_floor,2056,"participation (LAB-10, paid on-ramps)",0,24.7
 mixed_legacy_education_floor,2056,New indexed income contributions,472.6554262645452,0,-472.6554262645452
 mixed_larger_credit,2029,Recovery credit,0,197.07095372176983,197.07095372176983
 mixed_larger_credit,2029,2029 delivery advance from 2030 surge,0,5,5
+mixed_larger_credit,2029,FY2029 line: HLT-1E (fiscal-fy2029.csv),0,75.49,75.49
 mixed_larger_credit,2030,HLT-1,0,64.5,64.5
+mixed_larger_credit,2030,HLT-1E,0,98.145,98.145
 mixed_larger_credit,2030,HLT-4,0,37.905,37.905
 mixed_larger_credit,2030,HLT-6,0,-22.978,-22.978
 mixed_larger_credit,2030,HLT-8,0,0.361,0.361
@@ -39718,6 +39756,7 @@ mixed_larger_credit,2030,2029 delivery advance from 2030 surge,0,-5,-5
 mixed_larger_credit,2030,"participation (LAB-10, paid on-ramps)",0,2.4165110731525408,2.4165110731525408
 mixed_larger_credit,2030,delivery_contingency,0,2.4165110731525408,2.4165110731525408
 mixed_larger_credit,2031,HLT-1,0,21.5,21.5
+mixed_larger_credit,2031,HLT-1E,0,19.855,19.855
 mixed_larger_credit,2031,HLT-2,0,40.5,40.5
 mixed_larger_credit,2031,HLT-4,0,51.846,51.846
 mixed_larger_credit,2031,HLT-6,0,-57.22,-57.22

@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-household`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.6.0 (2026-11-30)
+
+The ledger snapshot (`snapshot/ledger.json`) follows R22's booking of the passage-effective health relief from R1's February 2029 passage (`DEC-2026-11-28-03`) as a new general-fund row, HLT-1E (`DEC-2026-11-30-01`): $0.118T over FY2030-39 above HLT-1's unchanged $0.086T (its FY2029 cash, $75.5B, is outside the D3 window). D3 row H1 now sums HLT-1 and HLT-1E on HLT-1's key. No code or interface change.
+- **Results:** Q-G's D3 (model keys, FY2030-39 average) moves from +$14,626 / +$12,501 / +$10,641 / +$4,609 / −$68,360 to +$14,789 / +$12,613 / +$10,710 / +$4,645 / −$68,339 (Q1-Q5); every scenario's lower fifths gain about $40-160 a year on the decade average. No poverty, tax-rate or take-home figure moved. This is the decade-average allocation of a two-year benefit, not a per-year household cash amount.
+
 ## 0.5.0 (2026-11-29)
 
 Give the decided SS-1 donut closure its own measured incidence key, `ss_above_cap`, instead of Medicare's `above250k_wages`. Both allocation routes use the measured 2029 CPS base: head/spouse earnings above each person's indexed Social Security maximum, including 92.35% of positive self-employment earnings. CPS top coding and omitted dependent earnings limit the estimate; Medicare rows and their old key remain unchanged.

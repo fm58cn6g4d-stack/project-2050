@@ -35,7 +35,7 @@ package,F3,Paid leave benefits (FAM-3),benefit,[FAM-3],leave_benefit,,ledger
 package,EDU,"Education formula funding and higher education (EDU-1, EDU-5)",benefit,[EDU-1]+[EDU-5],education,,ledger EDU-1 + EDU-5
 package,EDU3,Universal school meals and Summer EBT (EDU-3),benefit,[EDU-3],meals,,ledger EDU-3
 package,EDU4,Educator pipeline (EDU-4),benefit,[EDU-4],education,,ledger EDU-4
-package,H1,Health restoration (HLT-1),benefit,[HLT-1],aca_medicaid,,ledger
+package,H1,"Health restoration (HLT-1, with its passage-effective start HLT-1E)",benefit,[HLT-1]+[HLT-1E],aca_medicaid,,ledger
 package,H2,"Medicare upgrades and no disability wait, gross of premiums (HLT-2)",benefit,1.28*[HLT-2],medicare,,ledger HLT-2 plus PB
 package,H3,Public option and cost-sharing help (HLT-3),benefit,[HLT-3],public_opt,,ledger
 package,H4,"Medicaid bridge, safety net (HLT-4)",benefit,[HLT-4],medicaid_ltc,,"ledger; shape from care_booking.py incidence() (HLT-4's booked path: the bridge and its companions, with health's parts)"
