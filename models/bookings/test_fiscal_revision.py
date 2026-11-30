@@ -76,7 +76,7 @@ class Revision(unittest.TestCase):
         self.assertAlmostEqual(sum(b[k][2040] for k in R.BOOKED_MIX) + b['VAT'][2040] - b['VATR'][2040], 499.3, delta=0.1)
         # The corrected booked plan misses the unchanged goal; never hide that with an automatic tax increase.
         booked = FP.Booked()
-        self.assertEqual(round(booked.rows[2056]['debt_gdp'], 1), 110.2)
+        self.assertEqual(round(booked.rows[2056]['debt_gdp'], 1), 110.8)   # 110.2 before R22's HLT-1E (DEC-2026-11-30-01)
         self.assertEqual(D['G']['B']['goal'], ('end', 2056, 110.0))
         self.assertFalse(R.met(D['G']['B']['goal'], FP.simulate(booked, {})))
 
