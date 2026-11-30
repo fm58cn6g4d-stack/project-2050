@@ -8,20 +8,20 @@
 
 ## 1. Headline numbers
 
-Current values from this run: general-fund claims $30.83T; top-end base $23.16T; ten-year gap $7.67T; gap after accepted options +3.16T; accepted revenue $3.21T; envelope borrowing $1.30T; legacy Senate floor days under F 172; legacy assumed floor-day budget 163; DEC ten-year general-fund deficit $3.99T; DEC total debt, 2056 189.9%; baseline debt, 2056 180.2%; incidence scenario Q, fourth quintile +$-107.
+Current values from this run: general-fund claims $30.95T; top-end base $23.16T; ten-year gap $7.79T; gap after accepted options +3.28T; accepted revenue $3.21T; envelope borrowing $1.30T; legacy Senate floor days under F 172; legacy assumed floor-day budget 163; DEC ten-year general-fund deficit $4.11T; DEC total debt, 2056 190.2%; baseline debt, 2056 180.2%; incidence scenario Q, fourth quintile +$-65.
 
 | File | Line | Figure | Quoted | This run |
 | --- | --- | --- | --- | --- |
-| legacy/domains/domain-revenue.md | 12 | ten-year gap | gap of **$5.87T** | $7.67T |
-| legacy/domains/domain-revenue.md | 26 | general-fund claims | $11.72T claims | $30.83T |
-| legacy/domains/domain-revenue.md | 302 | incidence scenario Q, fourth quintile | fourth quintile nets about +$1,139 | +$-107 |
-| legacy/governing/project-2050-governing-decisions.md | 100 | incidence scenario Q, fourth quintile | fourth quintile nets about +$1,139 | +$-107 |
-| legacy/governing/project-2050-governing-decisions.md | 104 | ten-year gap | a $5.87T gap | $7.67T |
+| legacy/domains/domain-revenue.md | 12 | ten-year gap | gap of **$5.87T** | $7.79T |
+| legacy/domains/domain-revenue.md | 26 | general-fund claims | $11.72T claims | $30.95T |
+| legacy/domains/domain-revenue.md | 302 | incidence scenario Q, fourth quintile | fourth quintile nets about +$1,139 | +$-65 |
+| legacy/governing/project-2050-governing-decisions.md | 100 | incidence scenario Q, fourth quintile | fourth quintile nets about +$1,139 | +$-65 |
+| legacy/governing/project-2050-governing-decisions.md | 104 | ten-year gap | a $5.87T gap | $7.79T |
 | legacy/governing/project-2050-governing-decisions.md | 104 | top-end base | against a $5.85T top-end base | $23.16T |
-| legacy/index/revenue-assignment-audit.md | 72 | general-fund claims | $11.72T of claims | $30.83T |
-| legacy/index/revenue-assignment-audit.md | 118 | general-fund claims | $11.72T of claims | $30.83T |
-| legacy/index/revenue-assignment-audit.md | 176 | incidence scenario Q, fourth quintile | fourth quintile at about +$1,139 | +$-107 |
-| legacy/index/revenue-assignment-audit.md | 180 | ten-year gap | gap $5.87T | $7.67T |
+| legacy/index/revenue-assignment-audit.md | 72 | general-fund claims | $11.72T of claims | $30.95T |
+| legacy/index/revenue-assignment-audit.md | 118 | general-fund claims | $11.72T of claims | $30.95T |
+| legacy/index/revenue-assignment-audit.md | 176 | incidence scenario Q, fourth quintile | fourth quintile at about +$1,139 | +$-65 |
+| legacy/index/revenue-assignment-audit.md | 180 | ten-year gap | gap $5.87T | $7.79T |
 | legacy/index/revenue-assignment-audit.md | 180 | top-end base | base $5.85T | $23.16T |
 
 In dated passages (an "after X" note or a saved state). Usually history to leave alone, sometimes a state line to refresh or mark as dated:
@@ -29,8 +29,8 @@ In dated passages (an "after X" note or a saved state). Usually history to leave
 | File | Line | Figure | Quoted | This run |
 | --- | --- | --- | --- | --- |
 | legacy/index/revenue-assignment-audit.md | 134 | envelope borrowing | $1.15T of borrowing | $1.30T |
-| legacy/index/revenue-assignment-audit.md | 134 | general-fund claims | claims of $11.10T | $30.83T |
-| legacy/index/revenue-assignment-audit.md | 134 | ten-year gap | gap of $5.12T | $7.67T |
+| legacy/index/revenue-assignment-audit.md | 134 | general-fund claims | claims of $11.10T | $30.95T |
+| legacy/index/revenue-assignment-audit.md | 134 | ten-year gap | gap of $5.12T | $7.79T |
 
 ## 2. IDs
 
@@ -92,7 +92,7 @@ For each ledger row with a cost, the domain file's lines that name the ID are se
 
 | ID | Ledger middle ($T) | Domain file | Finding | Nearest figures there ($T) | Ledger note |
 | --- | --- | --- | --- | --- | --- |
-| HLT-1 | 0.086 | legacy/domains/domain-health.md | ledger middle not among the figures given for this ID | 2.25, 2.45, 2.65, 4.4 | Rebooked from the legacy $2.45T (care fix step 5, 6-cost.md part 5 item 2): the coverage model's 2030 restoration, $85.8B, on fiscal years. High adds HLT-1.03's provider taxes and directed payments restored ($0 central, up to about $0.25T until each state's Medicaid moves) |
+| HLT-1 | 0.204 | legacy/domains/domain-health.md | ledger middle not among the figures given for this ID | 2.25, 2.45, 2.65, 4.4 | Rebooked from the legacy $2.45T (care fix step 5, 6-cost.md part 5 item 2): the coverage model's 2030 restoration, $85.8B, on fiscal years, plus R22's passage-effective start (DEC-2026-11-28-03, February 2029 passage): calendar 2030 at full strength ($165.4B) and October-December 2029 cash; FY2029's $75.5B is fiscal-fy2029.csv's HLT-1 row, outside this window. High adds HLT-1.03's provider taxes and directed payments restored ($0 central, up to about $0.25T until each state's Medicaid moves) |
 | HLT-2 | 0.399 | legacy/domains/domain-health.md | ledger middle not among the figures given for this ID | 0.3, 0.55, 0.65, 0.001 | Rebooked (care fix step 5, 6-cost.md part 5 item 2): HLT-2.01 upgrades $0.30T (0.25-0.35; legacy profile moved to 2031) plus HLT-2.03 no disability wait $0.10T (0.06-0.18), calendar 2031-34, on fiscal years; Medicare at 60 is in HLT-7's wave 1 |
 | HLT-4 | 0.414 | legacy/domains/domain-health.md | ledger middle not among the figures given for this ID | 0.4, 0.63, 0.85 | Go-big tab, Title IV, split (fiscal-components.csv): health centers, residency slots, the Momnibus and Title X kept; children's continuous coverage retired from wave 1 (2031) and Medicaid dental with the items costed with it from Medicaid's thirds (2033-35) (care review F-4 item 2). Care parts B-D booking (dossiers/care/6bcd-cost.md part 5 item 1): the legacy HCBS down payment and care workforce ($0.319T) retired and replaced by the bridge (HLT-4.01, $0.12T), the care wage floor in Medicaid in 2030-34 (HLT-10.01, $65B), training and supply (HLT-10.06, 10.07), the small items (HLT-4.02-4.04, 4.07) and the territories' bridge and floor (M-1), so nothing is counted twice. Range: health's parts scaled from the legacy 0.40-0.85; the care parts from the path's low and high readings |
 | HLT-6 | -0.328 | legacy/domains/domain-health.md | ledger middle not among the figures given for this ID | 0.5, 0.55, 0.6, 0.7 | Rebooked (care fix step 5, 6-cost.md part 5 item 3): MedPAC's 14% ($76B in 2026, a total over Parts A and B) grown at Medicare's 7.7%, half in 2030, calendar 2030-34, on fiscal years ($0.546T); Advantage ends at the endpoint and the plan prices its enrollees at traditional rates. Booked here is Part B's 60%; Part A's 40% ($0.218T, FY2030-34) is credited to HI first in the funds model (funds-parameters.csv hi_hlt6_part_a_share; care follow-up 3), replacing the legacy ~$0.7T credit |
