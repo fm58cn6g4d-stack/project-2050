@@ -120,8 +120,12 @@ class BudgetTests(unittest.TestCase):
         advances=[r['primary_outlay_change_bn'] for r in ar if r['line'].startswith('2029 delivery')]
         self.assertAlmostEqual(sum(advances),0)
         row=next(r for r in self.d['cases']['mixed']['rows'] if r['year']==2029)
-        # the settlement ends the $300 adult credit (DEC-2026-11-20-05), so FY2029 carries only the $5B advance
-        self.assertAlmostEqual(row['program_primary_bn'],M.credit(2029)*M.SETTLEMENT['switches']['recovery_credit_multiple']+5)
+        # the settlement ends the $300 adult credit (DEC-2026-11-20-05), so FY2029 carries the $5B advance and the
+        # priced rows fiscal-fy2029.csv adds (R22: HLT-1's passage-effective health relief), each once
+        added=[r['primary_outlay_change_bn'] for r in ar if r['line'].startswith('FY2029 line: ') and r['year']==2029]
+        self.assertEqual(len(added),1)
+        self.assertAlmostEqual(row['program_primary_bn'],M.credit(2029)*M.SETTLEMENT['switches']['recovery_credit_multiple']+5+sum(added))
+        self.assertTrue(all(r['year']==2029 for r in ar if r['line'].startswith('FY2029 line: ')))
 
     def test_fund_grant_is_not_consolidated_revenue(self):
         a=self.d['cases']['mixed']; b=self.d['cases']['mixed_reserve_corridor']
