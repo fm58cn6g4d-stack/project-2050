@@ -8,11 +8,12 @@ Updated November 30, 2026 by the Claude lead `session_01UQzgBvwWV1mQ7d8RA8Jnnp`,
 
 | Role | Session | Title | Since |
 | --- | --- | --- | --- |
-| Lead | `session_01UQzgBvwWV1mQ7d8RA8Jnnp` | Project 2050: lead | November 22; lead returned by Espen November 30 after the Codex interim |
+| Lead | `session_01UQzgBu4jzutnnWCKAU1Hu5` | Project 2050: lead | November 30 (handover at about 707,000 tokens); safety net `trig_01LCGxg2YWcmiGJ4EZm5XBUG` |
 | Reviewer | `session_01UQzgBwHy3UhanMGa3GZNFY` | Project 2050: reviewer | November 28; task `trig_01My8qHrKCeXthZgXFvaUJtR` |
 | Strategy | `session_01UQzgBuA3EdnR7Dx4kUq1un` | Project 2050: strategy and systems | October 27 |
 
 **Former standing sessions** (the most recent; earlier ones are in this file's Git history):
+- Lead `session_01UQzgBvwWV1mQ7d8RA8Jnnp`: November 22–28 and November 30. It covered stage G batches 2–4 and steps 6–13 (G16–G30 decisions; #489–#516, including the G24 B booking in #516 and the booking principle `DEC-2026-11-28-01`); stage H steps H1–H8 and the H9 Figma branch; the reviewer handover of November 28; the handback to the Codex interim lead (#517 comment); taking the lead back on November 30 (#526, #527); and starting R22. It handed over at about 707,000 tokens.
 - Interim lead `codex interim-lead-root-2026-11-28`: November 28–30, while Claude's weekly usage was exhausted. It authored #517–#524 (whole-budget-first reporting, the FY2029 timing record, distinct-Codex-session review policy, SS-1's donut closure completed in #520, the borrowing bridge, chat-analysis preservation, R24 scope, the child-benefit reconciliation); a separate Codex author wrote #525 (demographic reference layer). Interim Codex reviewers `/root/pr_review_517_518`, `/root/review_current_heads` and `/root/review_archive`. Handoff: #525 comment 7281426841.
 - Reviewer `session_01UQzgBurqAxkxJQRyuMUoJS`: PRs #477–#515, November 22–28; Claude lead handoff on #517 reports its task `trig_01ATmh4cfjb68QEUEDkZqzMH` disabled.
 - Reviewer `session_01UQzgBsz7AmuN929K624Sqq`: PRs #463 to #476, including stage G's milestone review (#470) and step 4b (#474, #476); November 20, about 07:39 UTC, to November 22, about 17:00 UTC (handed over at about 700,000 tokens; no outstanding change requests; its task `trig_014dea9kWXzAguJempZWBHP8` is disabled). Its open nit on #476 (G14 C's FY2037-39 saving) goes to step 7.
@@ -44,10 +45,17 @@ Updated November 30, 2026 by the Claude lead `session_01UQzgBvwWV1mQ7d8RA8Jnnp`,
 
 ## In motion
 
+- **Lead handoff (November 30).** The outgoing lead `session_01UQzgBvwWV1mQ7d8RA8Jnnp` handed over at about 707,000 tokens. What it hands over:
+  - **Active worker:** R22 cash bridge, `session_01UQzgBtzzGzfyAuw1GhAf5G` (Most capable). Its report-back address is the lead. Branch `claude/r22-hlt1-feb-booking`; no PR yet. It is implementing **option B** for PR 1: the general fund pays the passage-effective HLT-1 increment in FY2029–31; HLT-1's base restoration stays a health-fund line; the reserve stays at $250B, the FY2035 close holds and R stays at 3.80%. Espen chose B on November 30 at about 15:26 UTC, in these words: "i think b makes sense". The worker records the DEC row verbatim. Whole budget: FY2029–31 deficits rise (FY2030 $1.93T → $2.03T), and FY2056 debt goes from 110.2% to 110.8% of GDP. The PR is tier 3: freeze it, bring it current, then ask Espen for the label.
+  - **Reviewer:** `session_01UQzgBwHy3UhanMGa3GZNFY`, task `trig_01My8qHrKCeXthZgXFvaUJtR` (32 */3).
+  - **Lead safety net:** the new lead's `trig_01LCGxg2YWcmiGJ4EZm5XBUG` (one-shot, 18:30 UTC November 30, re-armed every three hours); the outgoing lead's `trig_013B8TLGA8RCp7vKsfnzqkQx` is disabled, not deleted.
+  - **Espen's open directions, verbatim:** "in general, keep going to work through the list." On the Gemini review: "i'll want to resolve each of the findings from gemini's review in time". Track all four findings to closure. Two are in R03–R06: the VAT scaling in the take-home test, and Q1–Q4 plus pass-through reporting. One is in R07–R17: the 200–250% FPL cliff. One is in H8: framing. A reviewer nit is also pending, for the next notes edit: the Gemini README line "of workers ahead" should read "of Medicaid workers ahead".
+  - **Talking to Espen:** short, plain updates with numbered asks. Espen uses they/them. After 12:30 am Eastern, tell them to go to bed. Lead with the whole budget, and never call a general-fund margin a surplus.
+
 - **Open PRs:** none at main `38c90c23`. `claude/ss1-donut` is superseded by #520; leave it.
 - **Reporting rule:** lead every figure with the whole federal budget (`notes/whole-federal-budget.md`, `models/data/whole-federal-budget.csv`). The booked plan runs an overall deficit every year (about $2.21T in FY2040); the incremental general-fund primary margin is a separate measure and never a surplus.
 - **Booked headline:** public debt 114.5% of GDP in FY2040 and 110.2% in FY2056, just above the unchanged 110% goal; VAT stays 2.88% (diagnostic solve 2.97%, not adopted). OASDI: no depletion through 2100, but the conservative sustainability test still fails. Not retuned automatically; any change goes to Espen as a bounded memo (R07–R17).
-- **Schedules:** the lead's safety net `trig_013B8TLGA8RCp7vKsfnzqkQx` (one-shot, re-armed every three hours); reviewer task `trig_01My8qHrKCeXthZgXFvaUJtR` (32 */3). No Codex schedule is active.
+- **Schedules:** the lead's safety net `trig_01LCGxg2YWcmiGJ4EZm5XBUG` (one-shot, re-armed every three hours); reviewer task `trig_01My8qHrKCeXthZgXFvaUJtR` (32 */3). No Codex schedule is active.
 
 ## Next, in order
 
