@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """R22 step 3b: the decided taxes' effective-date options, priced on the whole federal budget.
 
-Analysis only, not a booking. It moves the decided tax rows' first-year cash under each effective-date option
+Analysis, and the source of the booked option's figures (booking(); option 2+ with G11, DEC-2026-12-01-02). It moves the decided tax rows' first-year cash under each effective-date option
 (dossiers/foundations/fair-financing/notes/fy2029-receipt-timing.md; memo G31) and carries the change through the
-canonical fiscal engine's debt_roll on the booked recovery-budget case (fy2029_cash.bridge). It writes nothing
+canonical fiscal engine's debt_roll on the booked recovery-budget case (fy2029_cash.bridge). After the booking, the
+options' whole-budget tables are measured on a plan that already includes option 2+ with G11 (G31P): read them as each option's
+effect on top of it, or use the memo's pre-booking figures. It writes nothing
 unless --json is given. Run `bash models/tools/run-all.sh` first (it reads build/fiscal-model.json).
 
 Conventions (all stated in the note):
@@ -70,6 +72,8 @@ OPTIONS = {
     '2': dict(label="R1's taxes from tax year 2029", corp=R1_CORP, ind=R1_IND, wealth=True, ftt=FTT),
     '2+': dict(label='Option 2, with the other top-bracket rows also from tax year 2029',
                corp=R1_CORP, ind=R1_IND + TOP_IND, wealth=True, ftt=FTT),
+    '2+G11': dict(label="Option 2+, with G11's first deemed realization at December 31, 2029 (as booked)",
+                  corp=R1_CORP, ind=R1_IND + TOP_IND, wealth=True, mtm=True, ftt=FTT),
     '3': dict(label="The wealth tax's first valuation at December 31, 2029", wealth=True),
     '3+': dict(label='Option 3, with G11\'s first deemed realization at December 31, 2029 too', wealth=True, mtm=True),
     '4': dict(label='Option 3, plus the corporate rates prorated from enactment; individual taxes from tax year 2030',
@@ -126,10 +130,16 @@ def receipts_lost(A, s04, gdp, opt, shares, upper=False):
 
 def price(fiscal, data, A, s04, gdp, shares, upper=False):
     res = {}
+    sourced = {i: v[0] for i, v in SHARES.items()}
+    br0 = receipts_lost(A, s04, gdp, OPTIONS[BOOKED_OPTION], sourced)
+    booked = {y: sum(r[y] for r in br0.values()) for y in YEARS}
     for key, opt in OPTIONS.items():
         rows = receipts_lost(A, s04, gdp, opt, shares, upper)
         delta = {y: sum(r[y] for r in rows.values()) for y in YEARS}
-        br = {r['year']: r for r in C.bridge(data, delta, fiscal)}
+        # G31P (the booked option) is in the booked plan: measure each option net of it, so the booked option
+        # reproduces the booked plan and the others show their own whole-budget results (Codex on #543)
+        net = {y: delta[y] - booked[y] for y in YEARS}
+        br = {r['year']: r for r in C.bridge(data, net, fiscal)}
         res[key] = dict(label=opt['label'], receipts_lost={y: delta[y] for y in YEARS},
                         by_row={i: {y: r[y] for y in (2029, 2030)} for i, r in rows.items()},
                         hi_side={y: rows['H1a'][y] for y in (2029, 2030)},
@@ -138,6 +148,22 @@ def price(fiscal, data, A, s04, gdp, shares, upper=False):
                         debt_pct={y: br[y]['debt_pct_gdp'] for y in (2029, 2030, 2031, 2040, 2056)},
                         booked_debt_pct={y: br[y]['booked_debt_bn'] / br[y]['gdp_bn'] * 100 for y in (2029, 2030, 2040, 2056)})
     return res
+
+
+BOOKED_OPTION = '2+G11'   # DEC-2026-12-01-02: G31 option 2 with the other top-bracket rows too, and G11 ("G11 yes")
+
+
+def booking():
+    """The booked option's cash (R22 booking, tier 3), measured against the plan before it: the general fund's FY2029
+    receipts gained (incl. H1a's TY2029 receipts, which precede DEC-2026-11-16-02's FY2030-35 credit to HI), the
+    general fund's FY2030 receipts lost (G31P, a base-revenue timing row), and HI's extra FY2030 H1a receipts.
+    Reads the rows' own paths, never G31P, so it gives the same answer before and after the booking."""
+    fiscal, data, A, s04, gdp = load()
+    rows = receipts_lost(A, s04, gdp, OPTIONS[BOOKED_OPTION], {i: v[0] for i, v in SHARES.items()})
+    total = {y: sum(r[y] for r in rows.values()) for y in (2029, 2030)}
+    hi30 = -rows['H1a'][2030]
+    return dict(gf_fy2029_bn=total[2029], gf_fy2030_lost_bn=total[2030] + hi30, hi_fy2030_added_bn=hi30,
+                later_years_bn=sum(abs(r[y]) for r in rows.values() for y in range(2031, 2057)))
 
 
 def build():

@@ -53,7 +53,7 @@ The general-fund ledger counts only general-fund money. This file follows the fu
 
 Rates are the 2026 Trustees' HI cost and income rates for every year they publish (Table III.B7: each year 2026-35, then every five years), interpolated between (sourced); HI's taxable payroll is taken as 1.25 times OASDI's because it is uncapped (estimate). **Check:** the model puts depletion in **2033** with 89% payable and a 75-year balance of **-0.56%**, against the Trustees' 2033, 89% and −0.56% (sourced).
 
-**With the program.** HI's sources in the program are REV-H1a ($0.2T credited to HI; from the 2035 endpoint it is health stream (e), paid into the plan's fund, DEC-2026-11-15-19) and HLT-6's Part A share ($0.22T at 40% of the Advantage savings, FY2030-34 only, working assumption), $0.45T in 2030-39. Under the plan HI folds into the plan's fund at the 2035 endpoint (HLT-7.22), so the reading that matters is that HI is kept whole until then; the years after 2035 are shown for current-law comparison only. They improve the 75-year balance by **+0.04%** of HI payroll, against the Trustees' 0.56% gap, leaving about 0.52% for a further HI source; on the model's own rates HI then depletes in 2037 and the balance is -0.52%. The model's current-law balance is -0.00 points off the Trustees' (budget benchmark TF-2), so both the gain and the absolute balance can be read.
+**With the program.** HI's sources in the program are REV-H1a ($0.2T credited to HI; from the 2035 endpoint it is health stream (e), paid into the plan's fund, DEC-2026-11-15-19) and HLT-6's Part A share ($0.22T at 40% of the Advantage savings, FY2030-34 only, working assumption), $0.47T in 2030-39. Under the plan HI folds into the plan's fund at the 2035 endpoint (HLT-7.22), so the reading that matters is that HI is kept whole until then; the years after 2035 are shown for current-law comparison only. They improve the 75-year balance by **+0.04%** of HI payroll, against the Trustees' 0.56% gap, leaving about 0.52% for a further HI source; on the model's own rates HI then depletes in 2037 and the balance is -0.52%. The model's current-law balance is -0.00 points off the Trustees' (budget benchmark TF-2), so both the gain and the absolute balance can be read.
 
 ## Paid leave (FAM-3)
 
@@ -63,9 +63,9 @@ The contribution starts at 0.60% of covered payroll in 2030 (Trustees' taxable p
 
 | Take-up case | Mature cost (% of payroll) | First step-up | Rate 2035 / 2039 / 2050 | Receipts 2030-39 | Benefits 2030-39 | Treasury loan owed 2039 / 2050 ($B) |
 | --- | --- | --- | --- | --- | --- | --- |
-| low | 0.43% | never | 0.60% / 0.60% / 0.60% | $0.97T | $0.60T | 0 / 0 |
-| mid | 0.65% | 2039 | 0.60% / 0.70% / 0.60% | $0.99T | $0.90T | 0 / 0 |
-| high | 1.01% | 2032 | 1.00% / 1.10% / 1.10% | $1.49T | $1.40T | 0 / 0 |
+| low | 0.43% | never | 0.60% / 0.60% / 0.60% | $0.95T | $0.60T | 0 / 0 |
+| mid | 0.65% | 2036 | 0.60% / 0.70% / 0.60% | $1.02T | $0.90T | 0 / 0 |
+| high | 1.01% | 2031 | 1.10% / 1.10% / 0.90% | $1.54T | $1.40T | 0 / 0 |
 
 **Reading.** At low and middle take-up the fund pays its way at or near 0.60%. At high take-up the mature cost (1.01% of payroll) is below the 1.10% ceiling (Espen, October 26), so the rate steps up to cover it and the Treasury loan is a bridge: it peaks at $0B, is $0B in FY2039 (the domain file's about $120B, estimate) and is repaid by 2040. A benefit adjustment or the general-fund backstop (FAM-3E) is needed only if the mature cost rises above the ceiling.
 

@@ -111,7 +111,9 @@ def edu_fund(components,b,f,rate=1.4,gf_share=.3,stress=False,corridor=False):
     for y in range(2030,2105):
         out=by[y] if y<=2056 else by[2056]*(1+cg)**(y-2056)
         shock={2036:.97,2037:.95,2038:.97,2039:.99}.get(y,1) if stress else 1
-        pay=rate*phase(y,e['phase_start'],e['phase_years'])*e['payroll_per_point_2030_bn']*(1+pg)**(y-2030)*shock
+        ph=phase(y,e['phase_start'],e['phase_years'])
+        if e.get('steps_start_january'): ph=.75*ph+.25*phase(y-1,e['phase_start'],e['phase_years'])  # G31.2 B: January steps
+        pay=rate*ph*e['payroll_per_point_2030_bn']*(1+pg)**(y-2030)*shock
         grant=max(gf_share*out,max(0,out-pay) if y<=e['bridge_last_year'] else 0)
         ir=f.marginal_rate(b,y) if y<=2056 else .04
         interest=reserve*ir
@@ -145,7 +147,8 @@ def leave_fund(u,cap=1.1,take_up='high',admin_fraction=None):
         if y>2030:
             if reserve-loan<p['leave_low_years']*cost and rt<cap-1e-9: rt=min(cap,round(rt+p['leave_step'],4))
             elif reserve-loan>p['leave_high_years']*cost and rt>p['leave_rate']+1e-9: rt=max(p['leave_rate'],round(rt-p['leave_step'],4))
-        pay=rt/100*u.payroll(y); reserve=reserve*(1+u.rate(y))+pay-cost
+        pay=rt/100*u.payroll(y)*(float(p.get('leave_first_year_share',1)) if y==2030 else 1)  # contributions from January 2030 (FAM-3.04)
+        reserve=reserve*(1+u.rate(y))+pay-cost
         if reserve<0: loan-=reserve; reserve=0
         loan*=1+u.rate(y)
         repaid=min(loan,reserve); loan-=repaid; reserve-=repaid
@@ -274,6 +277,8 @@ def build_case(name,f,b,m,u,alternative=False,stress=False,rate_shift=0,broad_ra
     shifted=sum(r['fy2029_bn'] for r in f29.values() if r['status']=='priced' and r['treatment']=='shift_from_2030')
     if abs(shifted-s['early_admin_bn'])>1e-9: raise ValueError('fiscal-fy2029.csv shift rows differ from early_admin_bn')
     added29={k:r['fy2029_bn'] for k,r in f29.items() if r['status']=='priced' and r['treatment']=='added'}
+    # A revenue row's FY2029 amount (G31P: tax year 2029's receipts) is a receipt, booked as revenue; a negative amount lowers the deficit.
+    with (ROOT/'models/data/inputs/ledger-revenue.csv').open() as fh: rev29={r['id'] for r in csv.DictReader(fh)}&set(added29)
     for y in Y:
         key=str(y); baseline=base[key]; dr=do=0
         def entry(label,revenue=0,outlay=0):
@@ -328,7 +333,9 @@ def build_case(name,f,b,m,u,alternative=False,stress=False,rate_shift=0,broad_ra
         # Advance part of the remaining surge, conserving lifetime cash.
         early=s['early_admin_bn'] if y==2029 else -s['early_admin_bn'] if y==2030 else 0
         entry('2029 delivery advance from 2030 surge',outlay=early)
-        for k,v in added29.items(): entry('FY2029 line: '+k+' (fiscal-fy2029.csv)',outlay=v if y==2029 else 0)
+        for k,v in added29.items():
+            if k in rev29: entry('FY2029 line: '+k+' (fiscal-fy2029.csv, receipts)',revenue=-v if y==2029 else 0)
+            else: entry('FY2029 line: '+k+' (fiscal-fy2029.csv)',outlay=v if y==2029 else 0)
         for k,p in extras.items(): entry({'participation':'participation (LAB-10, paid on-ramps)'}.get(k,k),outlay=p[y])
         high=0 if alternative else A['tax']['high_rate_points'] if high_rate is None else high_rate
         taxes=tax_yield(b,y,high,broad,st['new_tax_yield_haircut'] if stress else A['tax']['additional_yield_haircut'])

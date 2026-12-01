@@ -145,6 +145,19 @@ class ScenarioResults(unittest.TestCase):
         for y,v in apr['delta_vs_booked'].items():
             self.assertAlmostEqual(v,apr['delta_net_budget'].get(y,0)-self.d['booked_health_bn'].get(y,0))
 
+    def test_february_child_is_booked_once(self):
+        # The February child path (memo 8 A) is booked as FAM-1E (DEC-2026-12-01-01): the February scenario adds nothing.
+        self.assertEqual(self.d['booked_child_passage_month'],2)
+        feb={r['year']:r for r in self.d['cases']['february']['rows']}
+        self.assertTrue(all(abs(r['primary_change_bn'])<1e-9 for r in feb.values()))
+        import csv
+        with (ROOT/'models/data/inputs/fiscal-fy2029.csv').open() as f:
+            row=next(r for r in csv.DictReader(f) if r['id']=='FAM-1E')
+        self.assertEqual(float(row['fy2029_bn']),round(self.d['booked_child_bn'][2029],2))
+        with (ROOT/'models/data/inputs/fiscal-years.csv').open() as f:
+            row=next(r for r in csv.DictReader(f) if r['id']=='FAM-1E')
+        self.assertEqual(float(row['y2030']),round(self.d['booked_child_bn'][2030],2))
+
     def test_generated_outputs_and_every_source_hash_are_current(self):
         ref=json.loads((ROOT/'models/data/fy2029-cash-estimates.json').read_text())
         hashes=ref.pop('source_sha256')
