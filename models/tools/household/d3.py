@@ -130,7 +130,10 @@ class D3:
             return CL.item("retrofits" if rid == "CLIW" else "bill", y) / 1000
         w = self.profiles().get(rid, self.profiles()["flat"])[y - 2030]
         if rid == "E2d":
-            return 1.52 * w + a["dividend_bn"] / 1000
+            # the climate account's annual shape (the legacy $1.52T split plus the account's dividend, $1.53T in all),
+            # scaled to the row's own amount, the decided CLI-2 ($0.97T): years and window agree (DEC-2026-12-01-14)
+            shape = lambda t: 1.52 * self.profiles().get(rid, self.profiles()["flat"])[t - 2030] + CL.account(t)["dividend_bn"] / 1000  # noqa: E731
+            return amount_tn * shape(y) / sum(shape(t) for t in YRS)
         if rid == "E1h":
             return .3 * .9 * w + .3 * CL.CONFIG["credit_split"]["CLI-1"] * CL.item("credits", y) / 1000
         return amount_tn * w

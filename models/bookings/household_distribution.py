@@ -48,13 +48,13 @@ CH_LABEL = {'earnings': 'Earnings (pay)', 'capital': 'Capital income', 'taxes': 
             'prices': 'Consumption taxes and fees', 'services': 'Noncash benefits (SNAP) and services in kind'}
 ROW_CHANNEL = {}
 for ch, ids in {
-    'earnings': ['H7w', 'HEC', 'HLT10'],
+    'earnings': ['H7w', 'HEC', 'HLT10', 'MW'],
     'capital': ['LKE', 'CROP', 'FEES'],
     'taxes': ['G3', 'G9', 'G11', 'G6', 'H1b', 'GX', 'G8', 'G10', 'H1a', 'O1', 'O2', 'P1', 'EDU7', 'C18', 'C35', 'C39',
               'C41', 'C43', 'H7x', 'HCUwg', 'HCUg', 'HCW', 'HCAg', 'HCP', 'HCH', 'HEX', 'HS1', 'HS2g', 'HS3', 'EDUPg',
-              'ICH', 'GXg', 'OUTg', 'DEDg', 'SSF', 'LVc', 'IRSa'],
+              'ICH', 'GXg', 'OUTg', 'DEDg', 'SSF', 'LVc', 'IRSa', 'HXMg'],
     'cash': ['F1', 'INC1', 'INC3', 'INC4', 'F3', 'F5', 'E2d', 'VATRg', 'LAB9', 'LAB11', 'LAB18', 'E12',
-             'H7c', 'LVb', 'LAB10', 'CLI11', 'E1h', 'AI4a', 'PH3'],
+             'H7c', 'LVb', 'LAB10', 'CLI11', 'E1h', 'AI4a', 'PH3', 'H7cm'],
     'health': ['H7h', 'PB', 'MA'],
     'prices': ['C1', 'C2', 'C3', 'C1P', 'CB1', 'MR', 'MRc', 'PS1', 'VATg', 'CES', 'MR3'],
     'services': ['INC2', 'INC2D', 'F2', 'EDU', 'EDU3', 'EDU4', 'LAB8', 'EDUB', 'H9', 'LTCs', 'H1', 'H2', 'H3', 'H4', 'H5p', 'HOU', 'INC5',
@@ -63,8 +63,8 @@ for ch, ids in {
     for i in ids:
         ROW_CHANNEL[i] = ch
 # Corporate rows split by part: the workers' 25% lowers pay, the owners' 75% capital income (the JCT/CBO convention)
-SPLIT = {'G1', 'G5', 'G7', 'C40', 'HS4', 'C38'}
-PART_CHANNEL = {'wages': 'earnings', 'capital': 'capital'}
+SPLIT = {'G1', 'G5', 'G7', 'C40', 'HS4', 'C38', 'MWc'}
+PART_CHANNEL = {'wages': 'earnings', 'capital': 'capital', 'consumption': 'prices'}
 
 # Within a fifth, a typed (legacy) key is spread by a proxy in the household (stated in the note).
 PROXY = {
@@ -103,7 +103,8 @@ def setup():
     R = HR.build()
     HR.register_state_tax(D, hh.B)
     for a in R['added']:
-        rows[a['id']] = dict(side=a['side'], parts=[(a['key'], a['dec'] / 1000)], label=a['label'], added=a)
+        if a['id'] not in rows:               # not yet a Q-G row (before the E standard's rows were written)
+            rows[a['id']] = dict(side=a['side'], parts=[(a['key'], a['dec'] / 1000)], label=a['label'], added=a)
     return D, opts, drop, rows, R, hh, HF, P
 
 
@@ -121,6 +122,21 @@ def per_fifth(D, rows):
                 c[g] += sgn * D.per_hh(dist[g], g)
         out[rid] = res
     return out
+
+
+def new_key_values(key):
+    """{household: value} for the December 1 rows' own keys, as their rows measure them."""
+    import settlement_booking as SB
+    if key == 'health_floor':
+        return SB.hh_values(SB.floor_fall())
+    if key == 'health_credit_medicare':
+        c = SB.credit_base('medicare')
+        return SB.hh_values(lambda u: c.get(u['tid'], 0.0))
+    import min_wage_household as MWH
+    v = {}
+    for e in MWH.estimate().values():
+        v[e['hh']] = v.get(e['hh'], 0.0) + e['gross'][2035] * e['keep']
+    return v
 
 
 def household_bases(B, HF, P):
@@ -144,6 +160,9 @@ def household_bases(B, HF, P):
             f = hb['health_hh']
         elif key == 'health_credit':
             f = (lambda h: vals['band'][h['hh']] if h['n_employer_cov'] + h['n_marketplace'] + h['n_medicare'] == 0 else 0.0)
+        elif key in ('health_floor', 'health_credit_medicare', 'min_wage'):
+            v = new_key_values(key)
+            f = (lambda h, v=v: v.get(h['hh'], 0.0))
         elif key in PROXY:
             f = (lambda h, p=PROXY[key]: p(h, vals))
         else:
@@ -250,15 +269,11 @@ def build():
             rural_q[(lab, 'Q%d' % q)] = sum(h['weight'] * net[h['hh']] for h in S) / w if w else None
     # ---- cash flow by year: Q-G's own path (D.series) and the added rows' booked years
     series = D.series(opts)
-    # D3's year path carries the Climate Dividend on the climate account's annual path, which sums to more than the
-    # ledger's CLI-2 that its window test uses; put it back on the window's amount so years and window agree.
+    # The Climate Dividend's year path is the decided CLI-2 since DEC-2026-12-01-14 (d3.py annual_fraction), so years and
+    # window agree without a correction here.
     amt = next(a for rid, _, _, a, _, _ in D.ROWS if rid == 'E2d')
-    fr = {y: D.annual_fraction('E2d', amt, y) for y in YEARS}
-    e2d_path = sum(fr.values())
-    dist = D.dist(rows['E2d']['parts'])
-    e2d_fix = {y: {g: -dist[g] * (fr[y] - fr[y] / e2d_path * amt) / amt * 1e12 / (D.HH * 0.2) for g in FIFTHS}
-               for y in YEARS}
-    yearly = {y: {g: series[y][g] + e2d_fix[y][g] for g in FIFTHS} for y in YEARS}
+    e2d_path = sum(D.annual_fraction('E2d', amt, y) for y in YEARS)
+    yearly = {y: {g: series[y][g] for g in FIFTHS} for y in YEARS}
     add_y = added_by_year(D, R)
     for y in YEARS:
         for g in FIFTHS:
@@ -280,7 +295,7 @@ def income_shocks():
     import fiscal_revision as FR
     th = FR.TakeHome(FR.Mature())
     HC, price = th.HC, th.hctx['price_2040']
-    o = HC.unified_package(th.hctx, th.case, HC.unified_spec(R=FR.FP.R_BOOKED, S=5.0 + th.fold, hi=2.5, form='linear'))
+    o = HC.unified_package(th.hctx, th.case, HC.unified_spec(R=FR.FP.R_BOOKED, S=5.0 + th.fold, **HC.booked_exemption()))
     reb_adult = FR.VAT_RATE * FR.REBATE_PER_POINT_2040 / price
     out = []
     for lab, fs, n, kids, a0, a1 in SHOCKS:
@@ -308,6 +323,8 @@ def added_by_year(D, R):
     prof = D.profiles()
     out = {y: {g: 0.0 for g in FIFTHS} for y in YEARS}
     for a in R['added']:
+        if a.get('in_d3'):
+            continue                          # Q-G carries it on its own profile (D.series)
         side = a['side']
         if a['id'] == 'SSF':
             path = {y: R['fallback'][y] for y in YEARS}
@@ -341,6 +358,20 @@ def money(v):
     return ('+' if v >= 0 else '−') + '$' + format(round(abs(v)), ',')
 
 
+B3_GROUP = 'Working-age, no children (workers without children)'
+B3_GOAL = 'no more than 10% by FY2035, priced through R12'
+
+
+def f2_text(d):
+    y = d['yearly']
+    bad = [(yr, g) for yr in YEARS for g in FIFTHS[:4] if y[yr][g] < 0]
+    if not bad:
+        return 'met: the thinnest is %s in FY%d (%s)' % (min(((g, yr) for yr in YEARS for g in FIFTHS[:4]), key=lambda t: y[t[1]][t[0]])[0],
+                                                       min(((g, yr) for yr in YEARS for g in FIFTHS[:4]), key=lambda t: y[t[1]][t[0]])[1],
+                                                       money(min(y[yr][g] for yr in YEARS for g in FIFTHS[:4])))
+    return 'not met: ' + '; '.join('%s in FY%d (%s)' % (g, yr, money(y[yr][g])) for yr, g in bad)
+
+
 def pct(v):
     return '—' if v is None else '%.1f%%' % v
 
@@ -350,13 +381,20 @@ def markdown(d):
     tot = lambda f: sum(lev[g]['weight'] * f(g) for g in FIFTHS)   # noqa: E731
     L = ['# Who gains and who pays: earnings, cash and resources by fifth and by kind of household (R05, R06)', '',
          'Generated by `models/bookings/household_distribution.py --write` after the common rebuild. Role: strategic '
-         'review R05 and R06. Status: analysis, not adopted; it books nothing and changes no input. The plan is D3\'s '
-         'scenario Q-G plus the rows R04 added for what D3 leaves out ([household-reconciliation.md]'
-         '(household-reconciliation.md)): %d rows in all. The learnings Espen can react to are in '
+         'review R05 and R06, and the checks of the December 1 household goals (B3\'s guardrail, `DEC-2026-12-01-06`; '
+         'F2\'s first-year test, `-10`). Status: analysis; it books nothing. The plan is D3\'s scenario Q-G, which since '
+         'the E standard (`DEC-2026-12-01-09`) carries every booked household line, with the minimum wage as an estimate '
+         '(`-13`) ([household-reconciliation.md](household-reconciliation.md)): %d rows in all. The learnings are in '
          '[household-learnings.md](household-learnings.md).' % d['n_rows'], '',
-         'Fiscal context first: the booked plan still runs an overall federal deficit of about $2.21T (4.09% of GDP) in '
-         'FY2040, and public debt is 114.5% of GDP ([whole federal budget](whole-federal-budget.md)). These tables show '
-         'who pays and who gains; they do not show whether the budget balances.', '',
+         HR.fiscal_line('Fiscal context first: the booked plan still runs') + ' These tables show who pays and who gains; '
+         'they do not show whether the budget balances.', '',
+         '## The December 1 goal checks', '',
+         '| Goal | Measure | Now |', '| --- | --- | --- |',
+         '| B3 guardrail (`DEC-2026-12-01-06`) | Working-age households without children in Q1-Q4 losing more than 2%% of income (goal: %s) | **%s** (%s lose at all) |' % (
+             B3_GOAL, pct(d['sub'][(B3_GROUP, 'Q1-Q4')]['lose2']), pct(d['sub'][(B3_GROUP, 'Q1-Q4')]['lose'])),
+         '| F2 (`DEC-2026-12-01-10`) | Every fifth below the top ahead in every year from FY2030 | **%s** |' % f2_text(d),
+         '| Each fifth, FY2030-39 average | $ a household a year | %s |' % ', '.join(
+             '%s %s' % (g, money(sum(d['ch'][c][g] for c in CHANNELS))) for g in FIFTHS), '',
          '**Data and denominators.** CPS ASEC 2026 households (survey data, income year 2025), aged to 2029 and grown to '
          'the middle of FY2030-39 (FY2034-35) with nominal GDP per household (×%.3f). Fifths are D3\'s: equal numbers of '
          'households ranked by size-adjusted expanded cash income. Every figure is per household per year, FY2030-39 '
@@ -370,7 +408,7 @@ def markdown(d):
          '| Channel ($ a household a year) | Q1 | Q2 | Q3 | Q4 | Q5 |', '| --- | --- | --- | --- | --- | --- |']
     for c in CHANNELS:
         L.append('| %s | ' % CH_LABEL[c] + ' | '.join(money(ch[c][g]) for g in FIFTHS) + ' |')
-    L.append('| **Net (D3 with the added rows)** | ' + ' | '.join('**%s**' % money(sum(ch[c][g] for c in CHANNELS)) for g in FIFTHS) + ' |')
+    L.append('| **Net (D3, scenario Q-G)** | ' + ' | '.join('**%s**' % money(sum(ch[c][g] for c in CHANNELS)) for g in FIFTHS) + ' |')
     L += ['', '### Levels before and after (FY2034-35 dollars a household)', '',
           '| Measure | | Q1 | Q2 | Q3 | Q4 | Q5 |', '| --- | --- | --- | --- | --- | --- | --- |']
     meas = [('Earnings', 'earnings', ('earnings',)), ('Market income', 'market', ('earnings', 'capital')),
@@ -440,13 +478,9 @@ def markdown(d):
     # cash flow by year
     y = d['yearly']
     L += ['## 3. Cash flow by year, FY2030-39 ($ a household, nominal)', '',
-          'D3\'s own year paths (`incidence-phase-in.csv` profiles) plus the added rows on their booked years. One '
-          'correction: D3\'s year path puts the Climate Dividend (E2d) on the climate account\'s annual path, $%.2fT '
-          'over FY2030-39, while its window test uses the ledger\'s CLI-2, $%.2fT; the years here use the window\'s '
-          'amount so they average to part 1. On the account\'s path every fifth would gain about $%s a household '
-          'a year more. Which amount the plan pays is a question for the climate account ([household-learnings.md]'
-          '(household-learnings.md)).' % (
-              d['e2d'][1], d['e2d'][0], format(round(1e12 * (d['e2d'][1] - d['e2d'][0]) / 10 / 147.06e6), ',')), '',
+          'D3\'s own year paths (`incidence-phase-in.csv` profiles; every E row and the minimum wage on their booked '
+          'years). The Climate Dividend (E2d) is on the climate account\'s annual shape scaled to the decided CLI-2, '
+          '$%.2fT over FY2030-39 (`DEC-2026-12-01-14`; the legacy $1.53T is gone), so years and window agree.' % d['e2d'][1], '',
           '| Year | Q1 | Q2 | Q3 | Q4 | Q5 |', '| --- | --- | --- | --- | --- | --- |']
     for yr in YEARS:
         L.append('| %d | ' % yr + ' | '.join(money(y[yr][g]) for g in FIFTHS) + ' |')
@@ -472,7 +506,8 @@ def markdown(d):
             r['label'], format(r['before'], ','), format(r['after'], ','), money(r['contrib_b']).lstrip('+'),
             money(r['contrib_a']).lstrip('+'), money(r['rebate_b']).lstrip('+'), money(r['rebate_a']).lstrip('+'),
             money(r['copay_b']).lstrip('+'), money(r['copay_a']).lstrip('+'), money(-dc + dr - dp)))
-    L += ['', '- **What responds:** the health contribution falls with income (no charge below 138% of poverty), copays '
+    L += ['', '- **What responds:** the health contribution falls with income (no charge at or below 200% of poverty '
+          'since D3, `DEC-2026-12-01-08`), copays '
           'stop below 200%, and the VAT rebate stays whole below G30\'s $60K/$120K line (it comes back for a household '
           'whose income falls into the phase-out). FAM-1 has no earnings test, so the child '
           'benefit holds when pay stops; today\'s child credit loses its refundable part as earnings fall.',

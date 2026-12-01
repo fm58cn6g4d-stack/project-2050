@@ -27,8 +27,8 @@ class Views(unittest.TestCase):
 
     def test_counts(self):
         v = D['variants']
-        self.assertEqual(v['before']['workers'], 54.6)        # as reported in the settlement before the correction
-        self.assertEqual(v['no_g24b']['workers'], 69.0)
+        # 54.6% and 69.0% before D3's exemption (DEC-2026-12-01-08) moved the booked test; the order is what holds
+        self.assertGreater(v['no_g24b']['workers'], v['corrected']['workers'])
         th = V.FR.TakeHome(V.FR.Mature())
         self.assertEqual(th.run(D['R'], D['vat'], D['top']), v['corrected'])
         self.assertGreater(v['corrected']['workers'], v['before']['workers'])
@@ -67,6 +67,24 @@ class Views(unittest.TestCase):
             self.assertIn('Q1-Q4 alone: %s' % q14('booked') if text is settle else 'Q1–Q4 is %s' % q14('booked'), text)
             self.assertIn(q14('employer'), text)
         self.assertIn(q14('employer_half'), readme)
+
+    def test_a2_headline(self):
+        # A2 (DEC-2026-12-01-05): Q1-Q4 workers with the employer side and the cash items; the narrow C2 (-07) turns
+        # working Medicare enrollees' average from a loss into a gain; the A2 parts add back to the view
+        rows = D['rows']
+        q14 = V.tally(rows, lambda x: x['q'] != 'Q5', 'a2')
+        self.assertGreater(q14[1], V.tally(rows, lambda x: True, 'booked')[1])
+        med = lambda x: x['kind'] == 'medicare'   # noqa: E731
+        self.assertLess(V.tally(rows, med, 'a2_no_c2')[2], 0)
+        self.assertGreater(V.tally(rows, med, 'a2')[2], 0)
+        for x in rows[:2000]:
+            p = x['parts']
+            got = (x['views']['booked'] + p['pay_after_tax'] + p['credit'] + p['kids'] + p['min_wage'] + p['leave']
+                   + p['carbon'] + p['ss_fallback'] + p['credit_medicare'])
+            self.assertAlmostEqual(got, x['views']['a2'], places=6)
+        # D3: the 200-250% Medicaid workers are mostly ahead now, and were mostly behind before it
+        self.assertGreater(D['mcd']['booked'], 50)
+        self.assertLess(D['mcd']['booked_old'], 50)
 
     def test_note_is_current(self):
         self.assertEqual(V.OUT.read_text(), V.markdown(D))

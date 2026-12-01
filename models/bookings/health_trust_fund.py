@@ -37,11 +37,11 @@ FLOOR_R = 3.25
 
 # the health contribution itself (what Espen's rule is about) and the rows it replaces (worker HI, the 0.9%, HI on
 # former premiums, H1b's wage half)
-CONTRIBUTION = ['HCU', 'Settlement S06', 'Settlement S03']
+CONTRIBUTION = ['HCU', 'Settlement S06', 'Settlement S03', 'Settlement S18']   # S18: D3's exemption (DEC-2026-12-01-08)
 FOLD_IN = ['HCW', 'HCA', 'Settlement S02', 'HCP', 'HCH']
 OTHER_SOURCES = ['HEC', 'HEX', 'HX', 'HS1', 'HS2', 'Settlement S04', 'HS3', 'HS4', 'H1a',
                  'HI H1a and Part A HLT-6 share']
-HEALTH_SPENDING = ['HLT-1', 'HLT-2', 'HLT-4', 'HLT-6', 'HLT-7', 'HLT-8']
+HEALTH_SPENDING = ['HLT-1', 'HLT-2', 'HLT-4', 'HLT-6', 'HLT-7', 'HLT-8', 'Settlement S19']   # S19: the narrow C2 credit (DEC-2026-12-01-07)
 CARE_SPENDING = ['HLT-9', 'HLT-10', 'HLT-11']
 CARE_SOURCES = ['Settlement S05']
 
@@ -235,7 +235,7 @@ def markdown(r):
          'baseline already spends on health and today\'s HI tax are committed to the fund by the plan\'s law and are not repeated. '
          'Project arithmetic on exploratory models, not official scores. Read with [`../8-health-trust-fund.md`](../8-health-trust-fund.md).', '',
          '## 1. The account by year', '',
-         '"Contribution" is the unified health contribution at the booked rate (HCU, S06, S03); "fold-in" is the HI revenue it '
+         '"Contribution" is the unified health contribution at the booked rate (HCU, S06, S03, S18); "fold-in" is the HI revenue it '
          'replaces (worker HI, the 0.9%, HI on former premiums, H1b\'s wage half: HCW, HCA with S02, HCP, HCH; negative). '
          '"Other sources" are the employer contribution (HEC, HEX), HX and the five health streams (HS1-HS4 with S04, H1a, and '
          'HI\'s early H1a and HLT-6 Part A credit). "Health spending" is HLT-1, -2, -4, -6, -7 and -8 (`DEC-2026-11-15-20`\'s '

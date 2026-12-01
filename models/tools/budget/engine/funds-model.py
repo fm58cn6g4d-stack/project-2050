@@ -261,9 +261,12 @@ hi_window = sum(HIS(t) / 100 * hi_payroll(t) for t in W) / 1000
 def run_leave(case):
     b = BILL["FAM-3"]; target = {"low": b["cost_lo"], "mid": b["cost_mid"], "high": b["cost_hi"]}[case] * 1000
     ramp = [float(x) for x in P["leave_ramp"].split("/")]
-    ben_shape = {t: (ramp[t - 2031] if t - 2031 < len(ramp) else 1.0) * payroll(t) for t in range(2031, 2101) if t <= 2039}
-    mature = target / sum(ben_shape.values())                     # mature cost, share of payroll
-    def ben(t): return 0.0 if t < 2031 else (ramp[t - 2031] if t - 2031 < len(ramp) else 1.0) * mature * payroll(t)
+    def cal(t): return 0.0 if t < 2031 else (ramp[t - 2031] if t - 2031 < len(ramp) else 1.0)   # by calendar year, from January 2031
+    ben_shape = {t: cal(t) * payroll(t) for t in range(2031, 2101) if t <= 2039}
+    mature = target / sum(ben_shape.values())                     # mature cost, share of payroll (calibrated on the ledger's reading)
+    # Calendar-year ramp (Espen, December 1): fiscal year t is a quarter of calendar t-1 and three quarters of t
+    def share(t): return 0.25 * cal(t - 1) + 0.75 * cal(t) if P.get("leave_ramp_timing", "fiscal") == "calendar" else cal(t)
+    def ben(t): return share(t) * mature * payroll(t)
     rt = P["leave_rate"]; R = 0.0; loan = 0.0; rows = []; first_step = None; peak_loan = 0.0
     for t in range(2030, 2061):
         if t > 2030:

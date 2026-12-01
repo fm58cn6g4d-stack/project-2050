@@ -32,6 +32,7 @@ sys.path.insert(0, str(ROOT / 'models/tools/financing-protection'))
 sys.path.insert(0, str(ROOT / 'models/bookings'))
 import packages as K      # noqa: E402
 import budget_scan as S   # noqa: E402
+from packages import scaled   # noqa: E402
 
 INPUTS = ROOT / 'models/data/inputs'
 YEARS = K.YEARS
@@ -81,7 +82,156 @@ def revision_source(ctx, key):
     return dict(label=key, adjust={key: path}, d3=d3)
 
 
-REVISION_OPTIONS = {'revision_source': revision_source}
+# ---------------------------------------------------------------- D3, the Medicaid and CHIP cliff (Espen, December 1)
+WAVE_STEPS = {2031: 0.6, 2032: 0.6, 2033: 1.0, 2034: 1.4}   # health_booking.WAVE_STEPS (DEC-2026-11-16-01)
+BASE_ALLOWANCE = 0.10                                         # S03: the avoidance allowance on the base rate
+
+
+def exemption_cost_2040(lo, hi, R=3.8, old=(1.38, 2.5)):
+    """FY2040 revenue lost ($B) when the exemption moves from `old` to (lo, hi), at base rate R, net of S03's 10%
+    allowance on the base rate: the statutory base charge on the household model's tax units, as every variant is priced
+    (health_cost_review.unified_statutory_bn), before and after."""
+    import health_cost_review as HC
+    import health_financing as HF
+    hctx = HF.context()
+    st = lambda a, b: HC.unified_statutory_bn(hctx, HC.unified_spec(R=R, S=0.0, lo=a, hi=b, form='linear'), 'base')  # noqa: E731
+    return (st(*old) - st(lo, hi)) * (1 - BASE_ALLOWANCE)
+
+
+def health_exemption(ctx, lo=2.0, hi=3.0):
+    """D3 (Espen, December 1): no health contribution up to `lo` times poverty, the full base rate from `hi`, one steady
+    rate between; copays unchanged. Revenue lost each year ($B, + raises the gap): the FY2040 loss at 3.80% per point of
+    the base rate in force, grown on HCU's path from the 2035 endpoint (as S06 is) and with GDP before it, where the base
+    rate steps with the waves on the fiscal-year blend (DEC-2026-11-16-01). D3 row HXMg: the same amounts as a benefit
+    to the households whose charge falls."""
+    d = doc()
+    rate = d['health_contribution_base_rate']['rate']
+    rp = {int(k): v for k, v in d['health_contribution_base_rate'].get('path', {}).items()}
+    per_point = exemption_cost_2040(lo, hi, rate) / rate
+    hcu = ctx.line('HCU')
+    blend = lambda y: 0.25 * WAVE_STEPS.get(y - 1, 0.0) + 0.75 * WAVE_STEPS.get(y, 0.0)  # noqa: E731
+    p = {}
+    for y in YEARS:
+        if y >= 2035:
+            p[y] = per_point * rp.get(y, rate) * hcu[y] / hcu[2040]
+        else:
+            p[y] = per_point * blend(y) * ctx.gdp[y] / ctx.gdp[2040]
+    amt = sum(p[y] for y in K.m.W) / 1000
+    return dict(label='Health contribution exemption %.0f%%-%.0f%% of poverty' % (100 * lo, 100 * hi),
+                adjust={'Exemption to %.0f%%' % (100 * lo): p},
+                d3=[('add', 'HXMg', 'benefit', amt, 'health_floor',
+                     'The health contribution: nothing to 200% of poverty, the full rate from 300% (D3, Espen, December 1): '
+                     'the charge households no longer pay')])
+
+
+def hh_values(val):
+    """{household: the sum of val(unit) over its tax units}, on the household model's 2029 units."""
+    import health_financing as HF
+    v = {}
+    for u in HF.keys()[4]['B']['units']:
+        v[u['hh']] = v.get(u['hh'], 0.0) + val(u)
+    return v
+
+
+def _unit_key(val):
+    """A D3 key (q1..q5 shares, top 1%'s share), %, from a value per tax unit on the household model's 2029 units,
+    summed to households and spread by D3's fifths."""
+    import health_financing as HF
+    B = HF.keys()[4]['B']
+    v = hh_values(val)
+    H = B['households']
+    tot = sum(h['weight'] * v.get(h['hh'], 0.0) for h in H)
+    sh = [100 * sum(h['weight'] * v.get(h['hh'], 0.0) for h in H if h['g5'] == q) / tot for q in range(1, 6)]
+    t1 = 100 * sum(h['weight'] * v.get(h['hh'], 0.0) for h in H if h['top1']) / tot
+    out = [round(x, 4) for x in sh[:4]]
+    return out + [round(100 - sum(out), 4)], round(t1, 4)
+
+
+def floor_fall(lo=2.0, hi=3.0, R=3.8, old=(1.38, 2.5)):
+    """Each unit's fall in the base charge (FY2040 incomes, 2026 dollars) when the exemption moves to (lo, hi)."""
+    import health_cost_review as HC
+    import health_financing as HF
+    hctx = HF.context()
+    ig = HF.keys()[4]['grow'] / hctx['price_2040']
+    a, b = HC.unified_spec(R=R, S=0.0, lo=old[0], hi=old[1], form='linear'), HC.unified_spec(R=R, S=0.0, lo=lo, hi=hi, form='linear')
+    def val(u):
+        agi, n = u['t_agi'] * ig, max(u['n_people'], 1)
+        return HC.unified_charge(agi, u['t_fs'], n, a, 'base') - HC.unified_charge(agi, u['t_fs'], n, b, 'base')
+    return val
+
+
+def floor_key(lo=2.0, hi=3.0, R=3.8, old=(1.38, 2.5)):
+    """HXMg's key: each unit's fall in the base charge (FY2040 incomes) when the exemption moves to (lo, hi)."""
+    return _unit_key(floor_fall(lo, hi, R, old))
+
+
+# ---------------------------------------------------------------- C1 with a narrow C2 (Espen, December 1)
+def medicare_worker(u):
+    """A working Medicare enrollee with no employer premium to convert: Medicare in the unit, no employer or
+    individual-market coverage (the take-home test's 'Medicare' workers)."""
+    return u['n_medicare'] > 0 and u['n_employer_cov'] == 0 and u['n_marketplace'] == 0
+
+
+def credit_base(group):
+    """The worker transition credit's base on the 2029 units, as health_financing.credit_key builds it (band pay less
+    what employers with no 2028 coverage do not yet charge, times the phase-out between $60,000 and $120,000 of AGI,
+    joint twice): 'nocov' is the booked credit's group, 'medicare' the narrow C2's. {tid: value}."""
+    import health_financing as HF
+    from params import econ
+    _, _, _, _, X = HF.keys()
+    B = X['B']
+    L = B['law']
+    left = HF.phase_left(HF.Y)
+    drawn = HF.no_offer()['drawn']
+    c = HF.WORKER_CREDIT
+    out = {}
+    for u in B['units']:
+        ok = medicare_worker(u) if group == 'medicare' else u['n_employer_cov'] + u['n_marketplace'] + u['n_medicare'] == 0
+        if not ok:
+            continue
+        f = econ('cpiu', L['year'] - 1) / econ('cpiu', HF.LINE_BASE_CPI) * (2 if u['t_fs'] == 'joint' else 1)
+        a0, a1 = c['start'] * f, c['end'] * f
+        ph = 1.0 if u['t_agi'] <= a0 else max(0.0, (a1 - u['t_agi']) / (a1 - a0))
+        v = HF._band_unit(u, L) * ph * ((1 - left) if u['tid'] in drawn else 1.0)
+        if v:
+            out[u['tid']] = v
+    return out
+
+
+def medicare_credit_ratio():
+    """The narrow C2's cost as a share of the booked credit's: the two groups' credit bases on the same units."""
+    import health_financing as HF
+    U = {u['tid']: u['weight'] for u in HF.keys()[4]['B']['units']}
+    t = {g: sum(U[k] * v for k, v in credit_base(g).items()) for g in ('nocov', 'medicare')}
+    return t['medicare'] / t['nocov']
+
+
+def worker_credit_medicare(ctx):
+    """C1 with a narrow C2 (Espen, December 1: "C1 with narrow version of C2 for working medicare enrollees if it makes
+    sense"): the worker transition credit as designed (DEC-2026-11-15-24), extended to working Medicare enrollees with no
+    employer or individual-market coverage: the same refund of the employer contribution on their pay, the same phase-out
+    and the same end (in full through 2044, none from 2049). Cost: the booked credit's path (HLT-7/worker-credit, with
+    its after-window years) times the two groups' base ratio. + raises the gap (an outlay)."""
+    k = medicare_credit_ratio()
+    p = scaled(ctx.component('HLT-7', 'worker-credit'), k)
+    amt = sum(p[y] for y in K.m.W) / 1000
+    return dict(label='Worker transition credit for working Medicare enrollees', adjust={'Credit, Medicare workers': p},
+                ratio=k,
+                d3=[('add', 'H7cm', 'benefit', amt, 'health_credit_medicare',
+                     'Worker transition credit extended to working Medicare enrollees (C1 with a narrow C2, Espen, December 1)')])
+
+
+def medicare_credit_key():
+    import health_financing as HF
+    v = credit_base('medicare')
+    return _unit_key(lambda u: v.get(u['tid'], 0.0))
+
+
+REVISION_OPTIONS = {'revision_source': revision_source, 'health_exemption': health_exemption,
+                    'worker_credit_medicare': worker_credit_medicare}
+NEW_KEYS = {   # the D3 rows of S18 and S19: key, its function, its note
+    'HXMg': ('health_floor', floor_key, "D3's health contribution exemption (DEC-2026-12-01-08): each unit's fall in the base charge when the exemption moves from 138%-250% to 200%-300% of poverty, FY2040 incomes, 2029 CPS units (settlement_booking.py floor_key())"),
+    'H7cm': ('health_credit_medicare', medicare_credit_key, "The worker transition credit for working Medicare enrollees (DEC-2026-12-01-07): their band pay times the credit's phase-out, 2029 CPS units (settlement_booking.py medicare_credit_key())")}
 
 
 def derive(ctx, d=None, rate=None, rate_path=None):
@@ -229,7 +379,8 @@ def write_rule(rule):
 # ---------------------------------------------------------------- D3
 D3_ROWS = {   # new row id: (Q-H7 row it replaces, or None for a row added beside the package's rows)
     'HCUg': 'HCU', 'HCUwg': 'HCUw', 'HCAg': 'HCA', 'HS2g': 'HS2', 'EDUPg': 'EDUP', 'GXg': None,
-    'OUTg': None, 'DEDg': None, 'VATg': None, 'VATRg': None}   # G24 B's sources in FY2030-39 (DEC-2026-11-28-01)
+    'OUTg': None, 'DEDg': None, 'VATg': None, 'VATRg': None,   # G24 B's sources in FY2030-39 (DEC-2026-11-28-01)
+    'HXMg': None, 'H7cm': None}   # D3's exemption (S18) and the narrow C2 credit (S19), December 1
 
 
 def revision_d3(derived):
@@ -307,11 +458,17 @@ def write_d3(derived):
     for rid, (side, amt, key, label, path, src) in rev.items():
         basis = ('stage G step 12, DEC-2026-11-28-01: settlement_booking.py revision_d3(), fiscal_revision.booking()\'s %s '
                  'over FY2030-39%s; scenario Q-G' % (src, ', gross of the income and payroll offset (what households bear)' if rid == 'VATg' else ''))
+        if rid in NEW_KEYS:
+            k, fn, note = NEW_KEYS[rid]
+            sh, t1 = fn()
+            _put_line(INPUTS / 'incidence-keys.csv', k, _csv_line([k] + ['%.4f' % x for x in sh] + ['%g' % t1, note]))
+            basis = ('December 1 household goals (%s): settlement_booking.py, item %s\'s booked FY2030-39 path; scenario Q-G'
+                     % ('DEC-2026-12-01-08' if rid == 'HXMg' else 'DEC-2026-12-01-07', 'S18' if rid == 'HXMg' else 'S19'))
         _put_line(INPUTS / 'incidence-rows.csv', rid, _csv_line(['option', rid, label, side, '%.4f' % amt, key, '', basis]), col=1)
         lv = [path[y] for y in K.m.W]
         top = max(lv) or 1.0
         _put_line(INPUTS / 'incidence-phase-in.csv', rid, _csv_line(
-            [rid, 'norm', ''] + ['%.4g' % (v / top) for v in lv] + ['stage G step 12: the source\'s booked FY2030-39 path (settlement_booking.py write_d3)']))
+            [rid, 'norm', ''] + ['%.4g' % (v / top) for v in lv] + ['stage G step 12: the source\'s booked FY2030-39 path (settlement_booking.py write_d3)' if rid not in NEW_KEYS else 'December 1 household goals: the item\'s booked FY2030-39 path (settlement_booking.py write_d3)']))
     sh, t1 = rebate_key()
     _put_line(INPUTS / 'incidence-keys.csv', 'vat_rebate', _csv_line(
         ['vat_rebate'] + ['%.4f' % s for s in sh] + ['%g' % t1, "G24 B's VAT rebate under G30's phase-out (DEC-2026-11-26-04): the measured adults key times the share of each fifth's adults who keep the rebate (fiscal_revision.rebate_kept()), renormalized; none in the top 1% (settlement_booking.py rebate_key())"]))

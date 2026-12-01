@@ -35,7 +35,7 @@ SOI_2023 = {"eitc_bn": 66.27, "ctc_odc_nonref_bn": 84.42, "actc_bn": 34.53}     
 
 
 MODEL_ID = "MOD-household"
-VERSION = "0.7.0"   # CHANGELOG.md; the rule is in models/schema/README.md, "Versions"
+VERSION = "0.8.0"   # CHANGELOG.md; the rule is in models/schema/README.md, "Versions"
 STATUS = "working"
 CODE = [os.path.join(HERE, f) for f in (
     "budget.py", "conventions.py", "d3.py", "data.py", "distribution.py", "families.py", "params.py", "poverty.py",
@@ -715,11 +715,15 @@ def d3_markdown(R, A):
       "of the stack cap (HS2g), the education fund at 1.65 points counted gross (EDUPg) and GX narrowed (GXg); and G24 B's "
       "sources as booked in stage G step 12 (`DEC-2026-11-28-01`): the outside fix and the deduction limits from FY2037 "
       "(OUTg, DEDg, on the surtax key), the 2.88% VAT gross from FY2035 (VATg, on consumption; the revenue-mix test counts it "
-      "net of the 25% offset) and its rebate under G30 (VATRg, on the `vat_rebate` key). "
+      "net of the 25% offset) and its rebate under G30 (VATRg, on the `vat_rebate` key); and since December 1, D3's "
+      "health contribution exemption (HXMg, `DEC-2026-12-01-08`), the narrow C2 credit (H7cm, `-07`), every booked "
+      "household line under the E standard (`-09`: the SS-7.01 fallback, paid leave as booked, housing stage 2, the "
+      "states' long-term care payment on state income taxes paid, and the other lines `household_reconciliation.py` "
+      "checks) and the minimum wage as an estimate (MW, MWc, `-13`). "
       f"Q1 to Q4 are {', '.join(money(qg[g]['net']) for g in P.GROUPS[:4])} a household a year, FY2030-39 average: "
       f"{'every quintile below the top comes out ahead' if qg_ok else 'not every quintile below the top comes out ahead'}. "
-      f"Its revenue-mix test is {D['model']['gf']['Q-G'][3]}%. D3 has no rows for the settlement's defense, farm, "
-      "like-kind, long-term care state payment, $300 credit or housing stage 2 lines.")
+      f"Its revenue-mix test is {D['model']['gf']['Q-G'][3]}%. D3 has no rows for the settlement's defense lines or the "
+      "$300 credit.")
     A(f"- **Scenario Q-H7 was the package the gap booked before the settlement** (case `mixed`; financing audit part D, item 2). It takes Q "
       "without C19b and C20, which `mixed` does not book, and adds the single plan's household rows on the corrected "
       "path (premiums and out-of-pocket costs households stop paying, employer premiums that become pay, HX's tax and "

@@ -117,9 +117,10 @@ class SecureFloorBooking(unittest.TestCase):
         self.assertEqual(max(r["loan"] for r in lv["rows"]), 0.0)
         self.assertIsNone(lv["repayment_year"])
         rate = {r["year"]: r["rate"] for r in lv["rows"]}
-        # 2035, not 2036, since R22 books nine months of FY2030 contributions (funds-parameters.csv leave_first_year_share):
-        # the smaller first-year reserve brings the first 0.10-point step forward to 2031
-        self.assertEqual(min(y for y in rate if rate[y] >= 1.1 - 1e-9), 2035)
+        # R22 booked nine months of FY2030 contributions (funds-parameters.csv leave_first_year_share), which brought the
+        # ceiling forward to 2035; the calendar-year benefit ramp (leave_ramp_timing, DEC-2026-12-01-12) pays less in
+        # FY2031-33, so the reserve holds longer: the first step comes in 2032 and the ceiling in 2036
+        self.assertEqual(min(y for y in rate if rate[y] >= 1.1 - 1e-9), 2036)
 
     def test_social_security_is_the_decided_package(self):
         ss = self.assumptions["social_security"]

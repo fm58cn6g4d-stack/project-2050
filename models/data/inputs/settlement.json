@@ -19,8 +19,15 @@
     "rate": 3.8,
     "from": 2035,
     "basis": "Re-founded as the health fund's rate (G26 A, DEC-2026-11-25-30): 3.80% from the January 2035 endpoint is the share of the fund's cost the contribution pays, about 29% of its new cost in FY2040 (health_fund.contribution_share), at the fold's price (about $56B a quarter point in FY2040, grown on HCU's path). It was booked in step 7 as the fallback that closed the whole general fund (DEC-2026-11-20-07, memo G3 E); under DEC-2026-11-25-12 it is set against health's costs. From FY2041 it moves only by the health fund's own rule (G27 A, DEC-2026-11-25-31; settlement_booking.rate_rule writes the path), which replaces memo G8's question, G16 B's second leg and G18 D's step-down.",
-    "path": {"2041": 3.80, "2042": 3.80, "2043": 4.05, "2044": 4.05, "2045": 4.05, "2046": 4.30, "2047": 4.30, "2048": 4.05, "2049": 4.05, "2050": 4.05, "2051": 4.05, "2052": 4.30, "2053": 4.30, "2054": 4.30, "2055": 4.30, "2056": 4.05},
+    "path": {"2041": 3.80, "2042": 3.80, "2043": 4.05, "2044": 4.05, "2045": 4.05, "2046": 4.05, "2047": 4.30, "2048": 4.30, "2049": 4.05, "2050": 4.05, "2051": 4.05, "2052": 4.05, "2053": 4.05, "2054": 4.30, "2055": 4.30, "2056": 4.30},
     "path_basis": "The rate by year from FY2041 under the fund's rule: a quarter point at most once a year when the reserve, projected one year ahead, leaves 15-25% of the contribution's share of the fund's cost; never below 3.25%. Decided (G27.1a A, DEC-2026-11-26-01): the band is on the contribution's own share of the fund's cost, tested one year ahead (dossiers/foundations/fair-financing/2-settlement.md part 8)."
+  },
+  "health_contribution_exemption": {
+    "lo": 2.0,
+    "hi": 3.0,
+    "form": "linear",
+    "from": 2031,
+    "basis": "D3 (DEC-2026-12-01-08; Espen, December 1: \"D2 or D3 (clarify the difference)\", then \"i am ok with choosing option D3 though for now (we will maybe return to fine tune this later)\"): no health contribution at or below 200% of poverty for the tax unit's size, the full base rate from 300%, one steady rate between, in every year the contribution is charged (the waves from 2031, the full rate from the January 2035 endpoint). It replaces DEC-2026-11-15-12's 138% to 250%. Copays are unchanged (none below 200% of poverty, memo 4 C): this is the outside review's option E without its copay move. Booked as item S18 against HCU's path, which is priced at the old exemption; health_cost_review.booked_exemption() reads this block for the take-home and household tests."
   },
   "items": [
     {"id": "S01", "option": "gx_narrowed", "params": {}, "side": "revenue", "dec": "agent (2-settlement.md part 6 item 1; 1-audit.md part D item 3)", "line": "GX narrowed: no second haircut on H1b's folded half"},
@@ -39,12 +46,14 @@
     {"id": "S14", "option": "revision_source", "params": {"key": "SUR"}, "side": "revenue", "from": "fiscal_revision", "dec": "DEC-2026-11-25-14 (memo G24 B), booked by DEC-2026-11-28-01 (G29.1 option 1); G19 B's step from FY2040, DEC-2026-11-25-05", "line": "An AGI surtax of 2 points above $100K/$200K (G19 B's step, kept in G24 B), from FY2040"},
     {"id": "S15", "option": "revision_source", "params": {"key": "VAT"}, "side": "revenue", "from": "fiscal_revision", "dec": "DEC-2026-11-25-14 (memo G24 B), booked by DEC-2026-11-28-01 (G29.1 option 1); G24.2, DEC-2026-11-25-16 (from FY2035); the rate re-scored with G30, DEC-2026-11-26-04", "line": "A broad VAT at 2.88% from FY2035 (two-year phase-in), net of the income and payroll offset"},
     {"id": "S16", "option": "revision_source", "params": {"key": "VATR"}, "side": "outlay", "from": "fiscal_revision", "dec": "DEC-2026-11-25-14 (memo G24 B), booked by DEC-2026-11-28-01 (G29.1 option 1); G24.1, DEC-2026-11-25-15; G30, DEC-2026-11-26-04", "line": "The VAT rebate, $150 an adult a point (2040 dollars), phased out over $60-80K / $120-160K of AGI (G30)"},
-    {"id": "S17", "option": "revision_source", "params": {"key": "PH-3"}, "side": "outlay", "from": "fiscal_revision", "dec": "DEC-2026-11-25-03 (memo G17 B; a ceiling in law, G25.2, DEC-2026-11-25-18), booked by DEC-2026-11-28-01", "line": "PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39"}
+    {"id": "S17", "option": "revision_source", "params": {"key": "PH-3"}, "side": "outlay", "from": "fiscal_revision", "dec": "DEC-2026-11-25-03 (memo G17 B; a ceiling in law, G25.2, DEC-2026-11-25-18), booked by DEC-2026-11-28-01", "line": "PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39"},
+    {"id": "S18", "option": "health_exemption", "params": {"lo": 2.0, "hi": 3.0}, "side": "revenue", "dec": "DEC-2026-12-01-08 (D3, the Medicaid and CHIP cliff; Espen, December 1)", "line": "The health contribution's exemption moved to 200%-300% of poverty (D3)"},
+    {"id": "S19", "option": "worker_credit_medicare", "params": {}, "side": "outlay", "dec": "DEC-2026-12-01-07 (C1 with a narrow C2; Espen, December 1)", "line": "The worker transition credit extended to working Medicare enrollees (narrow C2)"}
   ],
   "health_fund": {
     "basis": "The plan's health fund (HLT-7.22) booked as its own account (DEC-2026-11-25-12; the booking rule, DEC-2026-11-25-28; G26 A and G27 A point 2, DEC-2026-11-25-30, -31): recovery-budget/model.py's health_fund() sums these booked lines into the fund's sources and spending, the general fund pays the fund only its transfer, and the fund keeps FY2030-34's surplus, $250B of it as a standing reserve and the rest drawn to lower the FY2035 transfer. Increments to CBO's baseline. HI's own line (HI H1a and Part A HLT-6 share, the $425B) stays HI's until HI folds in at 2035, so it is not listed. The wealth tax (HS2, net of the stack cap S04) is one of the fund's sources by statute (G27 A point 1). The scope is DEC-2026-11-15-20's health rows and HX, with long-term care from 2035 (DEC-2026-11-11-02).",
-    "sources": ["HCU", "Settlement S06", "Settlement S03", "HCW", "HCA", "Settlement S02", "HCP", "HCH", "HEC", "HEX", "HX", "HS1", "HS2", "Settlement S04", "HS3", "HS4", "H1a", "Settlement S05"],
-    "spending": ["HLT-1", "HLT-2", "HLT-4", "HLT-6", "HLT-7", "HLT-8", "HLT-9", "HLT-10", "HLT-11"],
+    "sources": ["HCU", "Settlement S06", "Settlement S03", "Settlement S18", "HCW", "HCA", "Settlement S02", "HCP", "HCH", "HEC", "HEX", "HX", "HS1", "HS2", "Settlement S04", "HS3", "HS4", "H1a", "Settlement S05"],
+    "spending": ["HLT-1", "HLT-2", "HLT-4", "HLT-6", "HLT-7", "HLT-8", "HLT-9", "HLT-10", "HLT-11", "Settlement S19"],
     "first_year": 2030,
     "standing_reserve_bn": 250,
     "fold_in_year": 2035,
@@ -52,9 +61,9 @@
     "source_shares": {"HX": 0.72, "HEX": 0.72},
     "source_shares_basis": "Social Security's part of the tax on former premiums is left out of the fund's sources (G29, DEC-2026-11-26-03). HX (the tax on former premiums) and HEX (the part of it the employer contribution takes back) both carry the payroll tax current law credits to OASDI (ledger-revenue.csv's HX note; dossiers/care/6-cost.md item 4), which can't be health money (DEC-2026-11-25-12, -28), so both take the same weight (G29, finding 3; #507 weighted HX only). The weight is 0.72: OASDI's part is 0.28 of the net exclusion revenue, range 0.22-0.30, as memo G29 sources it (payroll 36-38% of the exclusion, OASDI about 78% of payroll; EV-FIN-094, EV-FIN-095). Step 11's working 0.297 is replaced now that G29 is decided, as this basis said it would be. Where the OASDI part goes is social_security_part",
     "social_security_part": {"from": 2031, "basis": "Decided (G29 A, DEC-2026-11-26-03): the OASDI part of HX and HEX (1 - source_shares) is credited to Social Security's trust funds from FY2031, the first year HX exists, as current law does (42 U.S.C. 401(a)); no law in the plan diverts Social Security payroll tax from the trust funds. recovery-budget/model.py's social_security_part() takes it off the general fund; funds-model.py books it as HX-SS (funds-ss-hx.csv's hx_ss_pct_payroll, written by settlement_booking.py --write). Unified figures don't move. With the plan's package Social Security's funds last to about 2072 instead of 2061; the general fund is short in FY2035 and FY2040-44 (memo G29 part 3 and its question G29.1)."},
-    "contribution": ["HCU", "Settlement S06", "Settlement S03"],
+    "contribution": ["HCU", "Settlement S06", "Settlement S03", "Settlement S18"],
     "share_from": 2040,
-    "contribution_share": 0.290862,
+    "contribution_share": 0.282760,
     "band": [0.15, 0.25],
     "step": 0.25,
     "floor": 3.25,

@@ -58,3 +58,7 @@ health_contrib_avoid,legacy,,,kept: the health financing tools' own key (health_
 employer_contrib,legacy,,,kept: the health financing tools' own key on these households (health_booking.py incidence_booked())
 health_credit,legacy,,,kept: the health financing tools' own key on these households (health_booking.py incidence_booked())
 vat_rebate,legacy,,,"kept: the VAT rebate's key under G30 (incidence-keys.csv), from the measured adults key and the share of each fifth's adults who keep the rebate (settlement_booking.py rebate_key())"
+health_floor,legacy,,,"kept: the D3 exemption's own key (incidence-keys.csv), measured on these units by settlement_booking.py floor_key()"
+health_credit_medicare,legacy,,,"kept: the narrow C2 credit's own key (incidence-keys.csv), measured on these units by settlement_booking.py medicare_credit_key()"
+state_tax,legacy,,,"kept: S05's key under the E standard (incidence-keys.csv): state income taxes paid, measured on these households by household_reconciliation.py state_tax_key()"
+min_wage,legacy,,,"kept: the minimum wage's key (incidence-keys.csv), measured on these units by household_reconciliation.py min_wage_rows() (min_wage_household.py)"

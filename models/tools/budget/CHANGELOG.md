@@ -2,6 +2,13 @@
 
 Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"), newest first. Status: current.
 
+## 0.12.0 (2026-12-01)
+
+Espen's December 1 answers to the household goal options (`DEC-2026-12-01-07`, `-08`, `-12`). Inputs and the leave fund's ramp change; no interface change.
+- **Inputs:** settlement items S18 (D3: the health contribution's exemption moved to 200%-300% of poverty, priced on the household model against HCU's path; `settlement.json` `health_contribution_exemption`) and S19 (the worker transition credit extended to working Medicare enrollees, the booked credit's path times the two groups' base ratio, 0.197), both in the health fund's lists; the fund's contribution share (0.2828) and rate path from FY2041 rewritten by the decided rule (G27 A). `funds-parameters.csv` `leave_ramp_timing` = calendar.
+- **Engine:** `recovery-budget/model.py` and `funds-model.py` apply the leave ramp by calendar year (FY2031 nine months at 0.5, FY2032 three at 0.5 and nine at 0.8, FY2033 three at 0.8 and nine at full), the mature cost still calibrated on the ledger's reading.
+- **Results:** in the booked plan, the overall federal deficit is unchanged in FY2029 ($2,186.8B) and FY2030 ($2,094.2B), $1,601.6B in FY2031 (−$3.7B), $2,291.0B in FY2040 (+$60.8B: S18 $33.4B, S19 $26.0B, leave $1.4B with interest) and $3,540.1B in FY2056 (−$3.8B, the rate rule's higher FY2054-56 rate offsetting the items). Public debt is 115.8% of GDP in FY2040 and 113.0% in FY2056, against 115.2% and 111.1%. The general fund is short in every year FY2035-39 and closes from FY2040.
+
 ## 0.11.0 (2026-12-01)
 
 R22's tier-3 booking of Espen's December 1 answers (`DEC-2026-12-01-01` to `-04`). Inputs and three engine hooks change; no interface change.

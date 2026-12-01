@@ -1,7 +1,7 @@
 {
  "baseline": "adopted: CBO February 2026, FY2026 preliminary actuals, ADJ-T1 and ADJ-T2 (models/data/fiscal-baseline.csv)",
  "inputs": {
-  "legacy/sources/recovery-budget-audit.csv": "7565558c42ed7d532c3206d7336868cf6d0a4407395fc17716d7c1ae8a9b6a62",
+  "legacy/sources/recovery-budget-audit.csv": "9c94d4ef7a1aed01e5354d47f39ddb6fa9e089dc7917c52c1550b8b9cce3fee1",
   "models/data/budget/accounts/groups.csv": "590431abadf6a2bf7a1a8fd6b3949655841d29cba689f270173274d4759561d2",
   "models/data/budget/accounts/policy-accounts.csv": "16e0d8fa3872250755481c782ce004ebf5b2dd150589fd97012e989a47ca0218",
   "models/data/budget/categories.csv": "12dc878b784a96fd287c2638bc8e299e0b6b2dcfd31c87e7528cccf4517ef82e",
@@ -17,8 +17,8 @@
   "outlay:actual": 3167,
   "outlay:bridge": 14,
   "outlay:current_law_projection": 1979,
-  "policy_outlay:booked_plan": 96,
-  "policy_receipt:booked_plan": 63,
+  "policy_outlay:booked_plan": 97,
+  "policy_receipt:booked_plan": 64,
   "receipt:actual": 5,
   "receipt:bridge": 7,
   "receipt:current_law_projection": 5

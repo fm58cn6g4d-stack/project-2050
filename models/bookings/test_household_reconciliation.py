@@ -23,31 +23,35 @@ class Reconciliation(unittest.TestCase):
         self.assertTrue(set(R.MATCHED) <= set(D['cls']))
 
     def test_matching_groups(self):
-        loose = {'IRS enforcement (G8)', 'Social Security: SS-1 and the high-base package (taxes)',
-                 'Paid leave contributions (FAM-3)', 'Paid leave benefits (FAM-3)',
-                 'Clean-energy credits, household share (30% of CLI-1)'}   # corrected by added rows
+        # since the E standard (DEC-2026-12-01-09) the rows that used to correct the loose groups are D3 rows in them
+        loose = {'Social Security: SS-1 and the high-base package (taxes)'}   # HX-SS and the solve's other parts
         for g in D['groups']:
             if g['booked'] is None or not g['booked'] or g['name'] in loose:
                 continue
             self.assertAlmostEqual(g['d3'] / g['booked'], 1.0, delta=0.05, msg=g['name'])
 
-    def test_added_rows_close_the_loose_groups(self):
+    def test_e_rows_are_the_booked_amounts(self):
         a = {x['id']: x for x in D['added']}
         g = {x['name']: x for x in D['groups']}
-        self.assertAlmostEqual(g['Paid leave contributions (FAM-3)']['d3'] + a['LVc']['dec'],
-                               g['Paid leave contributions (FAM-3)']['booked'], places=6)
-        self.assertAlmostEqual(g['Paid leave benefits (FAM-3)']['d3'] + a['LVb']['dec'],
-                               g['Paid leave benefits (FAM-3)']['booked'], places=6)
-        self.assertAlmostEqual(g['IRS enforcement (G8)']['d3'] + a['IRSa']['dec'], g['IRS enforcement (G8)']['booked'],
-                               places=2)
+        self.assertTrue(all(x['in_d3'] for x in D['added']))
+        for name in ('Paid leave contributions (FAM-3)', 'Paid leave benefits (FAM-3)'):
+            self.assertAlmostEqual(g[name]['d3'], g[name]['booked'], delta=0.6)    # rows written to 4 decimals of $T
+        self.assertAlmostEqual(g['IRS enforcement (G8)']['d3'], g['IRS enforcement (G8)']['booked'], delta=1.0)
+        for x in D['added']:                                     # each Q-G row is the booked amount
+            side, amt, parts, _ = D['rows'][x['id']]
+            self.assertAlmostEqual(amt * 1000, x['dec'], delta=0.06, msg=x['id'])
         self.assertGreater(a['SSF']['dec'], 0)
         self.assertLess(a['SSF']['dec'], g['Social Security: SS-1 and the high-base package (taxes)']['booked']
-                        - g['Social Security: SS-1 and the high-base package (taxes)']['d3'])
+                        - g['Social Security: SS-1 and the high-base package (taxes)']['d3'] + a['SSF']['dec'])
 
     def test_reconciled_d3(self):
         for g in R.FIFTHS:
-            self.assertAlmostEqual(sum(v[g] for v in D['per_row'].values()), D['delta'][g], places=6)
-        self.assertEqual(round(D['pub']['Q4']), 4701)            # results.md section 5, Q-G, measured keys (4645 before R22's tier-3 booking)
+            self.assertAlmostEqual(D['delta'][g], 0.0, places=6)       # nothing added outside D3 any more
+            self.assertAlmostEqual(sum(v[g] for v in D['per_row'].values()), D['e_rows'][g], places=6)
+        self.assertEqual(set(D['mw']), {'MW', 'MWc'})
+        self.assertGreater(D['mw']['MW']['Q1'], 0)
+        # results.md section 5, Q-G, measured keys: 4701 before the December 1 rows (4645 before R22's tier-3 booking)
+        self.assertEqual(round(D['pub']['Q4']), 4066)
 
     def test_note_is_current(self):
         self.assertEqual(R.OUT.read_text(), R.markdown(D))
