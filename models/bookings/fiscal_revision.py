@@ -398,12 +398,18 @@ class TakeHome:
         import health_financing as HF
         import take_home_vat as T
         self.HC, self.T = HC, T
-        self.per_point = T.quintile_vat_per_point(mature.hh)       # FY2040 gross VAT a household a point, by fifth
+        # FY2040 household counts (review N-6; the R05 check of the Gemini outside review, 2026-11-30). Units' incomes
+        # grow with GDP per FY2040 household (`X['grow']`, 2029 to 2040). take_home_vat's per-household VAT divides
+        # FY2040's VAT by the FY2034-35 count (D3's HH), and the top-end sources were spread over the 2029 survey
+        # weights; both are put on the FY2040 count here. The step 9 red-team's "1.70 against 1.41" compared GDP from
+        # 2026 with GDP per household from 2029, a different base year, so it is not a bias (notes/take-home-views.md).
+        _, hh2040, _, _, X = HF.keys()
+        self.per_point = {g: v * mature.hh.D.HH / hh2040                # FY2040 gross VAT a household a point, by fifth
+                          for g, v in T.quintile_vat_per_point(mature.hh).items()}
         self.energy_hh = {g: mature.per_hh(1.0, 'energy', g, 2040) for g in ('Q1', 'Q2', 'Q3', 'Q4', 'Q5')}
         self.hctx = HF.context()
         self.case = HC.cost_cases(HC._g40())['design']
         self.fold = HC.h1b_restated(self.hctx)['fold_into_s_points']
-        X = HF.keys()[4]
         self.units = X['B']['units']
         self.g5 = {h['hh']: h['g5'] for h in X['B']['households']}
         self.hh_units = {}
@@ -414,21 +420,22 @@ class TakeHome:
         HC._setup_visible(self.hctx)
         self.g, self.oop = HC._setup_visible(self.hctx)
         self.partb = HC.PART_B_2026 * HC.REAL_HEALTH_2040
-        self.excess_total = sum(u['weight'] * self.excess(u) for u in self.units)
+        # AGI above the surtax lines, all FY2040 households (the 2029 weights grown to the FY2040 count)
+        self.excess_total = sum(u['weight'] * self.excess(u) for u in self.units) * hh2040 / X['n29']
 
     def excess(self, u):
         fs = 'joint' if u['t_fs'] == 'joint' else 'single'
         return max(0.0, u['t_agi'] * self.igrow - SUR_THRESH[fs])
 
-    def run(self, R, vat_rate=0.0, top_bn=0.0, carb_bn=0.0, carb_div_bn=0.0):
-        """Workers ahead (%), FY2040: R; a VAT at vat_rate points with its rebate; top_bn ($B) of SUR, DED and OUT;
-        carb_bn of CARB."""
+    def units_detail(self, R, vat_rate=0.0, top_bn=0.0, carb_bn=0.0, carb_div_bn=0.0):
+        """Each worker tax unit, FY2040, 2026 dollars: today's and the plan's visible health costs and the new sources
+        it pays (`extra`: the VAT less its rebate, the top-end sources and CARB, as run() counts them). Yields dicts;
+        `take_home_views.py` reads them for Q1-Q4 and its companion views."""
         HC, price = self.HC, self.hctx['price_2040']
         o = HC.unified_package(self.hctx, self.case, HC.unified_spec(R=R, S=5.0 + self.fold, hi=2.5, form='linear'))
         reb_adult = vat_rate * REBATE_PER_POINT_2040 / price                  # the VAT rebate, phased out per unit (G30)
         div_adult = carb_div_bn * 1e9 / (adults(2040) * 1e6) / price          # the carbon dividend, for every adult
         top_k = top_bn * 1e9 / price / self.excess_total if self.excess_total else 0.0
-        n = ahead = n_low = ahead_low = 0.0
         for u in self.units:
             if not HC._is_worker(u):
                 continue
@@ -438,8 +445,11 @@ class TakeHome:
             n_ad = max(u['n_people'] - u['n_dep'], 1)
             agi = u['t_agi'] * self.igrow
             fs = 'joint' if u['t_fs'] == 'joint' else 'single'
-            extra = (vat_rate * self.per_point[q] / price * share - (reb_adult * rebate_factor(agi, fs) + div_adult) * n_ad
-                     + top_k * self.excess(u) + carb_bn * self.energy_hh[q] / price * share)
+            vat = vat_rate * self.per_point[q] / price * share
+            rebate = (reb_adult * rebate_factor(agi, fs) + div_adult) * n_ad
+            top = top_k * self.excess(u)
+            carb = carb_bn * self.energy_hh[q] / price * share
+            extra = vat - rebate + top + carb
             nn = max(u['n_people'], 1)
             kind = 'job' if u['n_employer_cov'] > 0 else ('own' if u['n_marketplace'] > 0 else
                                                          ('medicaid' if u['n_medicaid'] > 0 else
@@ -453,11 +463,20 @@ class TakeHome:
             today, plan = HC.visible(agi, fs, nn, kind, prem if kind == 'job' else 0.0,
                                      oo + (prem if kind != 'job' else 0.0), o, HC.fpl200(nn),
                                      earn=HC.earn_unit(u) * self.igrow, low2=False)
-            w = u['weight']
-            ok = plan + extra <= today
+            yield dict(u=u, w=u['weight'], q=q, kind=kind, agi=agi, fs=fs, persons=nn, adults=n_ad,
+                       pov=agi / (HC.fpl200(nn) / 2), today=today, plan=plan, vat=vat, rebate=rebate, top=top,
+                       carb=carb, extra=extra, prem=prem if kind == 'job' else 0.0, o=o, reb_adult=reb_adult, top_k=top_k)
+
+    def run(self, R, vat_rate=0.0, top_bn=0.0, carb_bn=0.0, carb_div_bn=0.0):
+        """Workers ahead (%), FY2040: R; a VAT at vat_rate points with its rebate; top_bn ($B) of SUR, DED and OUT;
+        carb_bn of CARB."""
+        n = ahead = n_low = ahead_low = 0.0
+        for r in self.units_detail(R, vat_rate, top_bn, carb_bn, carb_div_bn):
+            w = r['w']
+            ok = r['plan'] + r['extra'] <= r['today']
             n += w
             ahead += w * ok
-            if agi / (HC.fpl200(nn) / 2) < 2:
+            if r['pov'] < 2:
                 n_low += w
                 ahead_low += w * ok
         return dict(workers=round(100 * ahead / n, 1), below_200fpl=round(100 * ahead_low / n_low, 1))
@@ -609,9 +628,11 @@ def markdown(d):
     if d['th']:
         L += ['## 5. The take-home test, FY2040, everything counted (target 85-90%)', '',
               'Workers whose visible health costs plus the new sources they pay fall under the plan (health\'s test, `take_home_vat.py`\'s method). '
-              '**A known bias against the VAT:** the method grows each fifth\'s VAT with GDP from 2026 (about 1.70 times) but units\' '
-              'incomes by 1.41 times, so the VAT mixes read about 2 points low (the step 9 red-team\'s rescaling: mix 2 on goal B about '
-              '53%, not 51%). Mixes 1 and 7 (no VAT) are unaffected. Compare mix 2 with mix 7, which has the same sources and start.', '',
+              'The VAT and the top-end sources are per FY2040 household, as units\' incomes are (corrected December 1, 2026: they were on the '
+              'FY2034-35 count and the 2029 survey weights, which read each a few percent high). The step 9 red-team\'s "known bias" (VAT '
+              'grown 1.70 times, incomes 1.41 times) compared GDP growth from 2026 with GDP-per-household growth from 2029; on one base year '
+              'they agree, so there is no such bias ([`take-home-views.md`](take-home-views.md) part 1). Compare mix 2 with mix 7, which '
+              'has the same sources and start.', '',
               '| Goal, mix | R | VAT | Workers ahead | Below 200% of poverty |', '| --- | --- | --- | --- | --- |']
         for key, v in d['th'].items():
             lab = 'The base (R 3.80%, nothing new)' if key == 'base' else '%s, mix %s' % key
