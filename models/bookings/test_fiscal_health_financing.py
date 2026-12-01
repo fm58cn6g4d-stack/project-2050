@@ -56,10 +56,10 @@ IMM1_ONBUDGET = dict(zip(range(2030, 2040), (0.0, 0.21, 0.41, 0.72, 1.02, 1.12, 
 SS1_DONUT = {2031: 3.6, 2032: 2.4, 2033: 1.0}   # SS-1's donut closed from 2031 (DEC-2026-11-27-01): the general fund's income-tax offset on the newly taxed wages (recovery-budget/model.py wage_ss)
 HLT1E = {2030: 98.4, 2031: 19.9}   # R22: the passage-effective health relief on the general fund (HLT-1E, DEC-2026-11-30-01; fiscal-years.csv)
 # R22's tier-3 booking (DEC-2026-12-01-01 to -04) on the agenda's general fund before the settlement: FY2030 is G31P's
-# 81.9 + FAM-1E's 13.5 + APP-29's 9.9, less the leave contribution's smaller income-tax offset (2.5); FY2031-35 add
+# 36.1 + FAM-1E's 13.5 + APP-29's 9.9, less the leave contribution's smaller income-tax offset (2.5); FY2031-35 add
 # APP-29's tail and the education fund's bridge grant for the January steps (G31.2 B); FY2035's 41.7 is that grant on the
 # pre-settlement 1.4-point fund, whose bridge now runs through FY2035
-R22 = {2030: 102.6, 2031: 12.5, 2032: 11.4, 2033: 11.2, 2034: 11.6, 2035: 41.7}
+R22 = {2030: 56.8, 2031: 12.5, 2032: 11.4, 2033: 11.2, 2034: 11.6, 2035: 41.7}
 IMM1_ONBUDGET_FY2040 = 2.1      # I1 A: IMM-1's status line on CBO's on-budget figure, FY2040 (DEC-2026-11-25-27; immigration_booking.py)
 
 

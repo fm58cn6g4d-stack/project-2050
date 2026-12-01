@@ -89,7 +89,7 @@ After `DEC-2026-11-25-15` (limit the rebate to people below an income threshold)
 | [G30](G30-rebate-phase-out.md) | The rebate's income threshold and phase-out | **$60K single / $120K joint**, phased out over the next $20K / $40K (options: $100K/$200K, $75K/$150K, $40K/$80K) | As drafted: G24 B's VAT 2.92% instead of 3.92% for the same money; 61% of the rebate's cost kept; workers ahead 54.5% (53.1% with no limit), below 200% of poverty 95.4% (93.5%). As booked with G29 decided: VAT 2.88%, workers ahead 54.6%, below 200% of poverty 95.4% (55.2% and 95.8% on FY2040's household count, corrected December 1: `../notes/take-home-views.md`) |
 ## R22: when the decided taxes start (G31, decided)
 
-After R22 step 3's finding that no decided tax has an effective date ([`../notes/fy2029-receipt-timing.md`](../notes/fy2029-receipt-timing.md)). **Decided December 1, 2026** (`DEC-2026-12-01-02`, `-03`): option 2 with the other top-bracket rows (2+), and G31.2 B; **booked** in R22's tier-3 booking (G31P).
+After R22 step 3's finding that no decided tax has an effective date ([`../notes/fy2029-receipt-timing.md`](../notes/fy2029-receipt-timing.md)). **Decided December 1, 2026** (`DEC-2026-12-01-02`, `-03`): option 2 with the other top-bracket rows (2+) and G11 from December 31, 2029, and G31.2 B; **booked** in R22's tier-3 booking (G31P).
 
 | Memo | Question | Recommended | Effect |
 | --- | --- | --- | --- |

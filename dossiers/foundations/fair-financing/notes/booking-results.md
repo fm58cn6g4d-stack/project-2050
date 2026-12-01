@@ -30,14 +30,14 @@ The switches (no path of their own): the $300 credit ended, the 2 points ended, 
 
 | | FY2030 | FY2033 | FY2035 | FY2036 | FY2037 | FY2038 | FY2039 | FY2040 | FY2041 | FY2042 | FY2045 | FY2050 | FY2056 | FY2030-39 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Before the settlement | 41.1 | 145.2 | 596.7 | 841.4 | 851.6 | 857.2 | 814.0 | 606.5 | 606.7 | 601.2 | 605.9 | 746.0 | 1078.9 | 4321.4 |
-| **Booked** | **96.8** | **8.3** | **-17.7** | **200.4** | **83.9** | **41.6** | **-32.3** | **-413.1** | **-448.1** | **-488.3** | **-619.2** | **-849.2** | **-1075.7** | **361.7** |
+| Before the settlement | -4.7 | 145.2 | 596.7 | 841.4 | 851.6 | 857.2 | 814.0 | 606.5 | 606.7 | 601.2 | 605.9 | 746.0 | 1078.9 | 4275.6 |
+| **Booked** | **51.0** | **8.3** | **-17.7** | **200.4** | **83.9** | **41.6** | **-32.3** | **-413.1** | **-448.1** | **-488.3** | **-619.2** | **-849.2** | **-1075.7** | **315.9** |
 
 - Health contribution base rate R = 3.80% from 2035, re-founded as the health fund's rate (G26 A); from FY2041 the fund's own rule (G27 A; the band on the contribution's own share, tested one year ahead, G27.1a A, `DEC-2026-11-26-01`): FY2040 3.80%, FY2043 4.05%, FY2046 4.30%, FY2048 4.05%, FY2052 4.30%, FY2056 4.05%.
 - The health fund as its own account (`DEC-2026-11-25-28`, `-31`): the general fund's transfer to the fund / the fund's reserve ($B): FY2030 0.0 / 116.9, FY2034 0.0 / 312.7, FY2035 304.6 / 250.0, FY2039 650.5 / 250.0, FY2040 638.1 / 250.0, FY2045 897.5 / 235.9, FY2050 1148.2 / 347.2, FY2056 1614.1 / 510.9. The general fund's gap counts only the transfer; FY2030-34's surplus stays in the fund.
 - Every year FY2040-56 closes: worst FY2040, -413.1.
 - A general-fund reading only, not a rate under `DEC-2026-11-25-12`: the base rate at which the general fund would just close each year: FY2040 1.96%, FY2042 1.80%, FY2045 1.81%, FY2050 1.53%, FY2056 1.54%.
-- Debt, % of GDP: FY2039 115.4, FY2040 115.4, FY2045 114.2, FY2050 112.5, FY2056 111.3 (baseline FY2040 132.7, FY2056 180.2; before the settlement 127.6 and 162.2).
+- Debt, % of GDP: FY2039 115.3, FY2040 115.2, FY2045 114.1, FY2050 112.4, FY2056 111.1 (baseline FY2040 132.7, FY2056 180.2; before the settlement 127.5 and 162.1).
 - Social Security: depletion none through 2100, 75-year balance +0.25% of payroll; conservative sustainability criterion: fails. HI (a current-law comparison after 2035): 2037. The education fund: solvent, reserve $32B in FY2040.
 
 ## The backstop (memos G5, G13): the gap if D2 or the wealth tax fails, and the base-rate points that close it

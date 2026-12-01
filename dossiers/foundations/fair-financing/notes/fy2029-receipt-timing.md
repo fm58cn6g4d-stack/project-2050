@@ -1,6 +1,6 @@
 # FY2029/FY2030: when the decided taxes actually pay
 
-Role: R22 steps 3 and 3b. It audits when the receipts from the plan's already-decided taxes reach Treasury, against the fiscal years the models book them in, and prices the effective-date options for [memo G31](../memos/G31-effective-dates.md). Status: **option 2+ decided and booked** (`DEC-2026-12-01-02`, `-03`): the timing row G31P, HI's FY2030 H1a credit, the education steps on January 1 and paid leave's nine-month first year. The tables below are as priced before the booking. Nominal $B; "debt" means debt held by the public. Figures come from `models/bookings/fy2029_effective_dates.py` on the booked plan, which includes #529's HLT-1E.
+Role: R22 steps 3 and 3b. It audits when the receipts from the plan's already-decided taxes reach Treasury, against the fiscal years the models book them in, and prices the effective-date options for [memo G31](../memos/G31-effective-dates.md). Status: **option 2+ with G11 decided and booked** (`DEC-2026-12-01-02`, `-03`; booked as `fy2029_effective_dates.py`'s option `2+G11`): the timing row G31P, HI's FY2030 H1a credit, the education steps on January 1 and paid leave's nine-month first year. The tables below are as priced before the booking. Nominal $B; "debt" means debt held by the public. Figures come from `models/bookings/fy2029_effective_dates.py` on the booked plan, which includes #529's HLT-1E.
 
 ## Finding
 

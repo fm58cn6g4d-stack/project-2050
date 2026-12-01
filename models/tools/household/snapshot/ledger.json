@@ -819,7 +819,7 @@
   },
   {
    "id": "G31P",
-   "mid": -0.0819
+   "mid": -0.0361
   }
  ],
  "summary": {
@@ -827,7 +827,7 @@
   "dynamic_lo": -1.24,
   "dynamic_mid": -0.26,
   "dynamic_optimistic": 1.14,
-  "gap_after_accepted": 3.38,
-  "gap_mid": 7.89
+  "gap_after_accepted": 3.33,
+  "gap_mid": 7.84
  }
 }

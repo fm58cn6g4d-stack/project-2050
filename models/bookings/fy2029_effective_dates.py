@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """R22 step 3b: the decided taxes' effective-date options, priced on the whole federal budget.
 
-Analysis, and the source of the booked option's figures (booking(); option 2+, DEC-2026-12-01-02). It moves the decided tax rows' first-year cash under each effective-date option
+Analysis, and the source of the booked option's figures (booking(); option 2+ with G11, DEC-2026-12-01-02). It moves the decided tax rows' first-year cash under each effective-date option
 (dossiers/foundations/fair-financing/notes/fy2029-receipt-timing.md; memo G31) and carries the change through the
 canonical fiscal engine's debt_roll on the booked recovery-budget case (fy2029_cash.bridge). After the booking, the
-options' whole-budget tables are measured on a plan that already includes option 2+ (G31P): read them as each option's
+options' whole-budget tables are measured on a plan that already includes option 2+ with G11 (G31P): read them as each option's
 effect on top of it, or use the memo's pre-booking figures. It writes nothing
 unless --json is given. Run `bash models/tools/run-all.sh` first (it reads build/fiscal-model.json).
 
@@ -72,6 +72,8 @@ OPTIONS = {
     '2': dict(label="R1's taxes from tax year 2029", corp=R1_CORP, ind=R1_IND, wealth=True, ftt=FTT),
     '2+': dict(label='Option 2, with the other top-bracket rows also from tax year 2029',
                corp=R1_CORP, ind=R1_IND + TOP_IND, wealth=True, ftt=FTT),
+    '2+G11': dict(label="Option 2+, with G11's first deemed realization at December 31, 2029 (as booked)",
+                  corp=R1_CORP, ind=R1_IND + TOP_IND, wealth=True, mtm=True, ftt=FTT),
     '3': dict(label="The wealth tax's first valuation at December 31, 2029", wealth=True),
     '3+': dict(label='Option 3, with G11\'s first deemed realization at December 31, 2029 too', wealth=True, mtm=True),
     '4': dict(label='Option 3, plus the corporate rates prorated from enactment; individual taxes from tax year 2030',
@@ -142,7 +144,7 @@ def price(fiscal, data, A, s04, gdp, shares, upper=False):
     return res
 
 
-BOOKED_OPTION = '2+'   # DEC-2026-12-01-02: G31 option 2 with the other top-bracket rows too
+BOOKED_OPTION = '2+G11'   # DEC-2026-12-01-02: G31 option 2 with the other top-bracket rows too, and G11 ("G11 yes")
 
 
 def booking():
