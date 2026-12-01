@@ -2,6 +2,14 @@
 
 Role: the version history of `MOD-household`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.8.0 (2026-12-01)
+
+Espen's December 1 answers to the household goal options (`DEC-2026-12-01-05` to `-14`), booked in one tier-3 PR. Data, inputs and one rule change; no interface change.
+- **Data:** the extract (`extract.py`, `models/data/household/units.csv.gz`) gains, per tax unit, the head's and spouse's usual weekly hours and weeks worked (HRSWK, WKSWORK), for the minimum wage's imputed hourly pay, and who is on Medicaid or CHIP now by likely route (children, separate CHIP, adults with a disability, parents and caregivers, women 19-44, other adults, 65+) with members uninsured now, for the take-home note's breakdown of the 200-250% group. Every earlier column is byte-identical.
+- **Inputs:** scenario Q-G gains D3's exemption (HXMg, key `health_floor`) and the narrow C2 credit (H7cm, key `health_credit_medicare`), written by `settlement_booking.py --write`; every booked household line R04 had added outside D3, now as Q-G rows under the E standard (SSF, LVc, LVb, HOU2, HOU2c, LTCs on the new key `state_tax`, PH3, IRSa, AI4a, CES, MR3, LKE, CROP, FEES, LAB10, HLT10, NSC10, CLI11), each on its booked profile; and the minimum wage (MW on the new key `min_wage`, MWc), written by `household_reconciliation.py --write-d3`.
+- **Code:** `d3.py` pays the Climate Dividend on the climate account's annual shape scaled to the row's own amount, the decided CLI-2 ($0.97T over FY2030-39), not the legacy $1.53T (`DEC-2026-12-01-14`).
+- **Results:** Q-G's D3 (model keys, FY2030-39 average) moves from +$14,809 / +$12,640 / +$10,750 / +$4,701 / −$68,225 to +$15,832 / +$13,442 / +$10,848 / +$4,066 / −$70,682 (Q1-Q5). Every fifth below the top stays ahead. Q-G's revenue-mix test reads 60%: the household-only cost rows (SSF, LVc, MR3, FEES, CROP, MWc) are left out of it (`d3.py` `NOT_GF`). No poverty or tax-rate figure moved.
+
 ## 0.7.0 (2026-12-01)
 
 The ledger snapshot (`snapshot/ledger.json`) follows R22's tier-3 booking (`DEC-2026-12-01-01` to `-04`): the child benefit's 2029 start under memo 8 A as a new general-fund row, FAM-1E ($0.0135T over FY2030-39: January 2029's undisplaced old credit and the delivery lines' carryover; its FY2029 cash, $201.4B, is outside the D3 window); the decided taxes' first-year timing under G31 option 2+ as the base-revenue row G31P (−$0.0819T, FY2030 only); and the FY2029 appropriations placeholder APP-29 ($0.0126T in FY2030-32). D3 row F1 now sums FAM-1 and FAM-1E on FAM-1's key. The education contribution's January steps (G31.2 B) lower the EDUP and EDUPg rows (`incidence-rows.csv`: 1.462 to 1.4155 and 1.9692 to 1.9066, as case mixed books them). No code or interface change.

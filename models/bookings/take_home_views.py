@@ -62,7 +62,7 @@ def employer_side(th):
     import health_financing as HF
     import provisions as P
     ctx, HC = th.hctx, th.HC
-    o = HC.unified_package(ctx, th.case, HC.unified_spec(R=FR.FP.R_BOOKED, S=5.0 + th.fold, hi=2.5, form='linear'))
+    o = HC.unified_package(ctx, th.case, HC.unified_spec(R=FR.FP.R_BOOKED, S=5.0 + th.fold, **HC.booked_exemption()))
     K, X = ctx['K'], HF.keys()[4]
     L, scale = X['B']['law'], ctx['hh'] / X['n29']
     unit_base = {'employer_cov': lambda u: u['n_employer_cov'], 'wages_band': lambda u: HF._band_unit(u, L)}
@@ -166,6 +166,9 @@ def build():
     emp, emp_totals, _ = employer_side(th)
     B = baseline(2029)
     cpi = econ('cpiu', 2029) / econ('cpiu', 2026)
+    cash, cash_totals = a2_items(th, mat)
+    old_ex = {r['u']['tid']: r['today'] - r['plan'] - r['extra']        # the booked test before D3 (138%-250%)
+              for r in th.units_detail(R, vat, top, exemption=dict(lo=1.38, hi=2.5, form='linear'))}
     rows = []
     for r in th.units_detail(R, vat, top):
         u = r['u']
@@ -176,14 +179,145 @@ def build():
         full = after_tax(r, d_pay, HC)
         half = after_tax(r, d_pay * (HALF if d_pay > 0 else 1.0), HC)
         kids = child_benefit(u, B['law'], cpi)
-        rows.append(dict(w=r['w'], q=r['q'], band=band(r), kind=r['kind'], pov=r['pov'],
+        c = cash.get(u['tid'], {})
+        a2 = base + full + credit + kids + sum(c.values())
+        rows.append(dict(w=r['w'], q=r['q'], band=band(r), kind=r['kind'], pov=r['pov'], u=u, booked_old=old_ex[u['tid']],
                          kids=u['n_dep_u6'] + u['n_dep_6_16'] + u['n_dep_17'] > 0,
                          views={'booked': base, 'employer': base + full + credit, 'employer_half': base + half + credit,
                                 'employer_kids': base + full + credit + kids,
-                                'outside': base + gemini_pass_through(r, HC)},
+                                'outside': base + gemini_pass_through(r, HC),
+                                'a2': a2, 'a2_no_c2': a2 - c.get('credit_medicare', 0.0)},
                          parts=dict(vat=r['vat'], rebate=r['rebate'], top=r['top'], health=r['today'] - r['plan'],
-                                    pay=d_pay, pay_after_tax=full, credit=credit, kids=kids)))
-    return dict(scaling=scaling, variants=variants, rows=rows, emp_totals=emp_totals, R=R, vat=vat, top=top)
+                                    pay=d_pay, pay_after_tax=full, credit=credit, kids=kids, **c)))
+    return dict(scaling=scaling, variants=variants, rows=rows, emp_totals=emp_totals, R=R, vat=vat, top=top,
+                cash_totals=cash_totals, mcd=medicaid_breakdown(rows, th))
+
+
+MCD_GROUPS = (('n_mcaid_child', 'A child under 19 on Medicaid (CHIP-funded Medicaid included)'),
+              ('n_chip', 'A child in a separate CHIP program'),
+              ('n_mcaid_dis', 'An adult 19-64 with a disability (a disability flag, or SSI or disability income)'),
+              ('n_mcaid_parent', 'A parent or caregiver 19-64 (an adult on Medicaid in a unit with a child)'),
+              ('n_mcaid_women', 'A woman 19-44 with no child in the unit (the pregnancy and postpartum route at most)'),
+              ('n_mcaid_other', 'Another adult 19-64 (no child, no disability recorded)'),
+              ('n_mcaid_65', 'Someone 65 or older (Medicare and Medicaid)'),
+              ('n_uninsured', 'Someone with no coverage now'))
+
+
+def medicaid_breakdown(rows, th):
+    """Who the 200-250% "Medicaid/CHIP workers" are (Espen asked how adults at 200-250% of poverty are on Medicaid at
+    all): the share of those worker units with each kind of member, from the CPS's current coverage (at the February-
+    April 2026 interview, against 2025 income aged to FY2040). And how much of their take-home loss is coverage the test
+    does not value: each member with no coverage now valued at what a marketplace buyer pays today for premiums and
+    out-of-pocket costs (the test's own per-person figure)."""
+    sel = [x for x in rows if x['kind'] == 'medicaid' and x['band'] == '200-250%']
+    w = sum(x['w'] for x in sel)
+    shares = {k: 100 * sum(x['w'] for x in sel if x['u'][k] > 0) / w for k, _ in MCD_GROUPS}
+    only_kids = 100 * sum(x['w'] for x in sel if x['u']['n_mcaid_child'] + x['u']['n_chip'] > 0 and
+                          x['u']['n_mcaid_dis'] + x['u']['n_mcaid_parent'] + x['u']['n_mcaid_women'] +
+                          x['u']['n_mcaid_other'] + x['u']['n_mcaid_65'] == 0) / w
+    adults = 100 * sum(x['w'] for x in sel if x['u']['n_mcaid_dis'] + x['u']['n_mcaid_parent'] + x['u']['n_mcaid_women']
+                       + x['u']['n_mcaid_other'] > 0) / w
+    val = th.hctx['pp_person']['ng'] * th.HC.REAL_HEALTH_2040     # a marketplace buyer's premium and out-of-pocket, per person
+    out = dict(n=w, shares=shares, only_kids=only_kids, adults=adults, per_person=val)
+    for view in ('booked', 'employer', 'a2'):
+        out[view] = 100 * sum(x['w'] for x in sel if x['views'][view] >= 0) / w
+        out[view + '_valued'] = 100 * sum(x['w'] for x in sel if x['views'][view] + val * x['u']['n_uninsured'] >= 0) / w
+        out[view + '_avg'] = sum(x['w'] * x['views'][view] for x in sel) / w
+    out['uninsured_avg'] = sum(x['w'] * val * x['u']['n_uninsured'] for x in sel) / w
+    out['both_kid'] = 100 * sum(x['w'] for x in sel if x['u']['n_mcaid_child'] > 0 and x['u']['n_chip'] > 0) / w
+    out['booked_old'] = 100 * sum(x['w'] for x in sel if x['booked_old'] >= 0) / w
+    out['booked_old_valued'] = 100 * sum(x['w'] for x in sel if x['booked_old'] + val * x['u']['n_uninsured'] >= 0) / w
+    losers = sorted((x['booked_old'], x['w']) for x in sel if x['booked_old'] < 0)
+    half, acc = sum(v for _, v in losers) / 2, 0.0
+    for v, wt in losers:
+        acc += wt
+        if acc >= half:
+            out['median_loss_old'] = v
+            break
+    return out
+
+
+# ---- A2's cash items (DEC-2026-12-01-05) and the E standard's charges (DEC-2026-12-01-09), FY2040, 2026 dollars
+LEAVE_KEY = 'leave_benefit'      # D3's typed key for leave benefits, spread within a fifth by capped pay
+
+
+def a2_items(th, mat):
+    """Per worker unit (tid): the cash items A2 adds to the employer-side view, FY2040 in 2026 dollars (+ = better
+    off): the minimum wage kept after taxes and benefits (LAB-4, an estimate); paid leave's benefits as an expected value
+    less the unit's contributions (both halves, as D3 counts payroll); the Climate Dividend less the carbon fee's price
+    effect; the SS-7.01 fallback rate (E); and the narrow C2 credit for working Medicare enrollees (S19). Returns
+    ({tid: {item: $}}, {item: FY2040 $B nominal})."""
+    import importlib.util
+    import health_financing as HF
+    import min_wage_household as MWH
+    import settlement_booking as SB
+    from params import econ
+    price = th.hctx['price_2040']
+    X = HF.keys()[4]
+    hh2040 = HF.keys()[1]
+    scale = hh2040 / X['n29']
+    spec = importlib.util.spec_from_file_location('rb_model_th', ROOT / 'models/tools/recovery-budget/model.py')
+    M = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(M)
+    f, b, m, uu = M.load()
+    A = M.A['leave']
+    lv = {r['year']: r for r in M.leave_fund(uu, A['cap_points'], A['take_up'])['rows']}[2040]
+    fb_pts = M.ss_fallback(2040)                                   # points of combined payroll, FY2040
+    ig = X['grow']                                                 # 2029 to FY2040 nominal, per household
+    # capped pay per unit, FY2040 nominal: each earner's pay grown with GDP per household, capped at the Social Security
+    # wage base (2026's $184,500 grown with the average wage), the base the leave contribution and the fallback fall on
+    base_2040 = SS_BASE_2026 * MWH.wage_index(2040) / MWH.wage_index(2026)
+
+    def capped(u):
+        return sum(min(max(x, 0.0) * ig, base_2040)
+                   for x in (u['wage_h'] + max(u['se_h'], 0.0), u['wage_s'] + max(u['se_s'], 0.0)))
+    D = mat.hh.D
+    lsh, _ = D.K[LEAVE_KEY]
+    capv = {u['tid']: capped(u) for u in th.units}
+    byq = {}
+    for u in th.units:
+        q = th.g5.get(u['hh'], 3)
+        byq[q] = byq.get(q, 0.0) + u['weight'] * capv[u['tid']]
+    # the Climate Dividend and the carbon fee, FY2040: D3's FY2039 amounts (the decided CLI-2 and the ledger's C1),
+    # grown a year with GDP
+    rows = {rid: (amt, parts) for rid, _, side, amt, parts, _ in D.ROWS}
+    g = econ('gdp', 2036) / econ('gdp', 2035)
+    fee40 = D.annual_fraction('C1', rows['C1'][0], 2039) * 1000 * g
+    div40 = D.annual_fraction('E2d', rows['E2d'][0], 2039) * 1000 * g
+    from fiscal_revision import adults
+    div_adult = div40 * 1e9 / (adults(2040) * 1e6) / price
+    E = MWH.estimate()
+    c2 = SB.credit_base('medicare')
+    c2_total = sum(u['weight'] * c2.get(u['tid'], 0.0) for u in th.units) * scale
+    s19 = SB.medicare_credit_ratio() * th_credit(2040)
+    out = {}
+    for u in th.units:
+        if not th.HC._is_worker(u):
+            continue
+        q = th.g5.get(u['hh'], 3)
+        members = th.hh_units[u['hh']]
+        share = max(u['n_people'], 1) / sum(max(v['n_people'], 1) for v in members)
+        n_ad = max(u['n_people'] - u['n_dep'], 1)
+        cp = capv[u['tid']]
+        ben = lv['benefits'] * 1e9 * lsh[q - 1] / 100 * cp / (byq[q] * scale) / price if byq[q] else 0.0
+        contrib = lv['rate'] / 100 * cp / price
+        e = E.get(u['tid'])
+        out[u['tid']] = dict(
+            min_wage=(e['gross'][2040] * e['keep'] / price) if e else 0.0,
+            leave=ben - contrib,
+            carbon=div_adult * n_ad - fee40 * th.energy_hh['Q%d' % q] / price * share,
+            ss_fallback=-fb_pts / 100 * cp / price,
+            credit_medicare=s19 * 1e9 * c2.get(u['tid'], 0.0) / c2_total / price if c2_total else 0.0)
+    totals = dict(leave_benefits=lv['benefits'], leave_rate=lv['rate'], fallback_points=fb_pts, fee=fee40,
+                  dividend=div40, credit_medicare=s19, credit_medicare_2035=SB.medicare_credit_ratio() * th_credit(2035), min_wage_gross=MWH.totals()['gross'][2040],
+                  min_wage_kept=MWH.totals()['kept'][2040])
+    return out, totals
+
+
+def th_credit(y):
+    """The booked worker transition credit in fiscal year y ($B): HLT-7/worker-credit's path."""
+    import packages as K
+    return K.Context().component('HLT-7', 'worker-credit')[y]
 
 
 VIEWS = (('booked', 'Booked test'), ('employer', '+ employer side (plan rule)'),
@@ -219,17 +353,100 @@ def dollars(v):
 def markdown(d):
     s, v, rows = d['scaling'], d['variants'], d['rows']
     total = sum(x['w'] for x in rows)
-    L = ['# The take-home test, read more ways (R05/R06 and the Gemini outside review)', '',
-         'Generated by `models/bookings/take_home_views.py --write` after the common rebuild. Role: the check of the '
-         '[Gemini outside review](outside-review-gemini-2026-11-30/README.md)\'s take-home findings 1 and 2, and the '
-         'views they ask for. Status: analysis, not adopted; it books nothing and changes no input. Fiscal context first: '
-         'the plan as booked still runs an overall federal deficit (about $2.21T, 4.09% of GDP, in FY2040) and public '
-         'debt of 114.5% of GDP that year ([whole federal budget](whole-federal-budget.md)); nothing here changes that.', '',
+    ct, mc = d['cash_totals'], d['mcd']
+    import household_reconciliation as HR
+    L = ['# The take-home test: the A2 headline, and the test read more ways', '',
+         'Generated by `models/bookings/take_home_views.py --write` after the common rebuild. Role: the take-home test as '
+         'Espen\'s December 1 answers set it (A2, `DEC-2026-12-01-05`: the headline is Q1-Q4 workers with the employer '
+         'side counted, with the plan\'s cash items; E, `-09`: every booked charge counted), with the narrow C2 credit '
+         '(`-07`) and D3\'s exemption (`-08`) booked; and the checks of the [Gemini outside review]'
+         '(outside-review-gemini-2026-11-30/README.md)\'s take-home findings 1 and 2. Status: analysis; it books nothing. '
+         + HR.fiscal_line('Fiscal context first: the plan as booked still runs'), '',
          '**Data.** FY2040, 2026 dollars, worker tax units (anyone with pay or self-employment income, less retirees on '
          'Medicare with no pay) of the CPS ASEC 2026, aged to 2029 and grown to FY2040 with GDP per household: projected '
          'survey microdata, not tax records. The 2029 weights stand for FY2040\'s workers; nobody is re-ranked or moved '
          'between coverage types. Fifths are D3\'s (households by size-adjusted expanded cash income). "Ahead" means the '
          'view\'s costs fall or stay level; a unit exactly level counts as ahead, as in the booked test.', '',
+         '## The A2 headline (FY2040)', '',
+         'The share of workers ahead, and the average change a worker unit a year (2026 dollars, + = better off), on '
+         'the A2 reading: the booked test (visible health costs and the new taxes: the health contribution, the VAT less '
+         'its rebate, the top-end sources), plus the employer side under the plan\'s rule with the transition credit and '
+         'the narrow C2 credit, plus the cash items A2 names: the child benefit (FAM-1, less today\'s credits), the '
+         'minimum wage (an estimate), paid leave\'s benefits as an expected value less its contributions, and the '
+         'Climate Dividend less the carbon fee\'s price effect; and the SS-7.01 fallback rate (E). State taxes stay out; '
+         'services stay in the household test (D3) only. The 85-90% goal (`DEC-2026-11-15-10`) is read on the first line.', '',
+         '| | Workers ahead | Average a worker unit |', '| --- | --- | --- |',
+         '| **Q1-Q4 workers, A2 (the headline)** | **%s%%** | **%s** |' % (f1(tally(rows, lambda x: x['q'] != 'Q5', 'a2')[1]),
+                                                                       dollars(tally(rows, lambda x: x['q'] != 'Q5', 'a2')[2])),
+         '| All workers, the booked test (the old reading, kept as the secondary line) | %s%% | %s |' % (
+             f1(tally(rows, lambda x: True, 'booked')[1]), dollars(tally(rows, lambda x: True, 'booked')[2])),
+         '| All workers, A2 | %s%% | %s |' % (f1(tally(rows, lambda x: True, 'a2')[1]), dollars(tally(rows, lambda x: True, 'a2')[2])),
+         ] + ['| %s, A2 | %s%% | %s |' % (q, f1(tally(rows, lambda x, q=q: x['q'] == q, 'a2')[1]),
+                                          dollars(tally(rows, lambda x, q=q: x['q'] == q, 'a2')[2])) for q in FIFTHS] + [
+         '| Below 200%% of poverty, A2 | %s%% | %s |' % (f1(tally(rows, lambda x: x['pov'] < 2, 'a2')[1]),
+                                                       dollars(tally(rows, lambda x: x['pov'] < 2, 'a2')[2])), '',
+         '### What each A2 item adds, Q1-Q4 workers (average, 2026 dollars a year)', '',
+         '| Item | Average | Basis (FY2040) |', '| --- | --- | --- |'] + [
+         '| %s | %s | %s |' % (lab, dollars(sum(x['w'] * x['parts'].get(k, 0.0) for x in rows if x['q'] != 'Q5')
+                                          / sum(x['w'] for x in rows if x['q'] != 'Q5')), basis) for k, lab, basis in (
+             ('health', 'Visible health costs, today less the plan', 'the booked test, with D3\'s exemption'),
+             ('pay_after_tax', 'Employer side: premiums that become pay less the contribution, after tax', 'the plan\'s rule'),
+             ('credit', 'Worker transition credit', 'as designed (C1)'),
+             ('credit_medicare', 'The narrow C2 credit (working Medicare enrollees)', '$%.1fB' % ct['credit_medicare']),
+             ('kids', 'Child benefit (FAM-1) less today\'s credits', '2029 law, 2026 dollars'),
+             ('min_wage', 'Minimum wage, kept after taxes and benefits (estimate)', '$%.1fB kept of $%.1fB gross' % (ct['min_wage_kept'], ct['min_wage_gross'])),
+             ('leave', 'Paid leave: expected benefits less contributions', '$%.0fB of benefits; %.2f%% of capped pay' % (ct['leave_benefits'], ct['leave_rate'])),
+             ('carbon', 'Climate Dividend less the carbon fee\'s price effect', 'dividend $%.0fB, fee $%.0fB' % (ct['dividend'], ct['fee'])),
+             ('ss_fallback', 'SS-7.01 fallback payroll rate (E)', '%.2f points of capped pay' % ct['fallback_points']))] + [
+         '| VAT less its rebate, and the top-end sources | %s | in the booked test |' % dollars(
+             -sum(x['w'] * (x['parts']['vat'] - x['parts']['rebate'] + x['parts']['top']) for x in rows if x['q'] != 'Q5')
+             / sum(x['w'] for x in rows if x['q'] != 'Q5')), '',
+         'The minimum wage is an estimate on imputed hours ([household-reconciliation.md](household-reconciliation.md) '
+         'gives the method); paid leave\'s benefits are spread as D3 spreads them (its typed key by fifth, capped pay '
+         'within a fifth), so a given worker\'s actual leave will differ; the carbon fee falls on energy spending as D3\'s '
+         'energy key puts it. Not counted: state taxes, services (child care, schooling, housing), the value of new '
+         'coverage.', '',
+         '## C1 with a narrow C2: working Medicare enrollees (`DEC-2026-12-01-07`)', '',
+         'Workers on Medicare with no employer or individual-market coverage face the employer contribution on their pay '
+         'with no employer premium to convert. The narrow C2 gives them the transition credit on the same terms (FY2040 '
+         'cost $%.1fB; $%.1fB in FY2035; none before the January 2035 endpoint).' % (ct['credit_medicare'], ct['credit_medicare_2035']), '',
+         '| Medicare workers (%.1f%% of workers) | Ahead | Average |' % (100 * tally(rows, lambda x: x['kind'] == 'medicare', 'booked')[0] / total),
+         '| --- | --- | --- |',
+         '| Booked test | %s%% | %s |' % (f1(tally(rows, lambda x: x['kind'] == 'medicare', 'booked')[1]), dollars(tally(rows, lambda x: x['kind'] == 'medicare', 'booked')[2])),
+         '| + employer side + FAM-1, before C2 | %s%% | %s |' % (f1(tally(rows, lambda x: x['kind'] == 'medicare', 'employer_kids')[1]), dollars(tally(rows, lambda x: x['kind'] == 'medicare', 'employer_kids')[2])),
+         '| A2, without the narrow C2 | %s%% | %s |' % (f1(tally(rows, lambda x: x['kind'] == 'medicare', 'a2_no_c2')[1]), dollars(tally(rows, lambda x: x['kind'] == 'medicare', 'a2_no_c2')[2])),
+         '| **A2, with the narrow C2 (booked)** | **%s%%** | **%s** |' % (f1(tally(rows, lambda x: x['kind'] == 'medicare', 'a2')[1]), dollars(tally(rows, lambda x: x['kind'] == 'medicare', 'a2')[2])), '',
+         '## The 200-250% "Medicaid/CHIP workers" (D3, `DEC-2026-12-01-08`)', '',
+         'Who they are. Worker tax units at 200-250%% of poverty on FY2040 incomes that report Medicaid or CHIP now and no '
+         'employer or individual-market coverage (%.1f%% of workers). Share of these units with each kind of member '
+         '(a unit can have several):' % (100 * mc['n'] / total), '',
+         '| Member | Share of units |', '| --- | --- |'] + [
+         '| %s | %.0f%% |' % (lab, mc['shares'][k]) for k, lab in MCD_GROUPS] + [
+         '| Children only on Medicaid or CHIP (no adult) | %.0f%% |' % mc['only_kids'],
+         '| An adult 19-64 on Medicaid | %.0f%% |' % mc['adults'], '',
+         '- **How adults at 200-250%% of poverty are on Medicaid at all.** Adult Medicaid stops at 138%% of poverty '
+         '(expansion states) or lower, but: the CPS asks about coverage now (February-April 2026) and income for 2025, '
+         'and Medicaid tests current monthly income, so a year\'s income can be above the line while the months of '
+         'enrollment were below it; disability routes (SSI, the medically needy, buy-in programs) and pregnancy (to '
+         '200%% or more in many states, with twelve months postpartum) reach higher; the test\'s poverty ratio is the tax '
+         'unit\'s AGI aged to FY2040, not Medicaid\'s household income; and survey reports of Medicaid are known to be '
+         'noisy. Children are the clearest route: CHIP and children\'s Medicaid reach 200-300%% of poverty in most '
+         'states, and %.0f%% of these units have a child covered. Adults with no child and no disability recorded (%.0f%%, '
+         'and %.0f%% women 19-44 who may be pregnant or postpartum) are mostly the income-timing and reporting cases.' % (
+             mc['shares']['n_mcaid_child'] + mc['shares']['n_chip'] - mc['both_kid'], mc['shares']['n_mcaid_other'],
+             mc['shares']['n_mcaid_women']),
+         '- **How much of the cliff was coverage the test does not value: almost none.** Before D3 (the exemption from '
+         '138%% to 250%% of poverty), %.1f%% of these units were ahead on the booked test. The %.0f%% with a member who has '
+         'no coverage now were already ahead: the test counts the out-of-pocket costs the plan ends for them. Valuing '
+         'each such member\'s new coverage at what a marketplace buyer pays today (about $%s a person a year in 2026 '
+         'dollars) moves the share only to %.1f%%. The units that lost (a median loss of %s a year) are those whose '
+         'members are all on Medicaid or CHIP today: their coverage costs them almost nothing now, so the contribution '
+         'was a real cash loss, not a valuation gap. That is what D3 addresses.' % (
+             mc['booked_old'], mc['shares']['n_uninsured'], format(round(mc['per_person']), ','), mc['booked_old_valued'],
+             dollars(-mc['median_loss_old']).lstrip('+')),
+         '- **D3\'s effect.** With no contribution to 200%% of poverty and the full rate only at 300%%, %.1f%% of these units '
+         'are ahead on the booked test (%.1f%% before D3), %.1f%% with the employer side and %.1f%% on A2.' % (
+             mc['booked'], mc['booked_old'], mc['employer'], mc['a2']), '',
          '## 1. Finding 1, the VAT scaling: not a bias; two smaller count errors fixed', '',
          'The step 9 red-team (revision-results.md part 5) and the outside review read the test as growing the VAT '
          '%.2f times and incomes %.2f times, so that the VAT reads about 20%% high. The two numbers start in different '
@@ -251,7 +468,7 @@ def markdown(d):
              d['R'], d['vat'], d['top']),
          '| --- | --- | --- |',
          '| Before G24 B (no VAT, no top-end sources) | %s%% | %s%% |' % (f1(v['no_g24b']['workers']), f1(v['no_g24b']['below_200fpl'])),
-         '| As reported until now (both counts off) | %s%% | %s%% |' % (f1(v['before']['workers']), f1(v['before']['below_200fpl'])),
+         '| Both counts off (reported as 54.6%%, before D3\'s exemption) | %s%% | %s%% |' % (f1(v['before']['workers']), f1(v['before']['below_200fpl'])),
          '| VAT count fixed only | %s%% | %s%% |' % (f1(v['vat_only']['workers']), f1(v['vat_only']['below_200fpl'])),
          '| Top-end count fixed only | %s%% | %s%% |' % (f1(v['top_only']['workers']), f1(v['top_only']['below_200fpl'])),
          '| **Both fixed (the test now)** | **%s%%** | **%s%%** |' % (f1(v['corrected']['workers']), f1(v['corrected']['below_200fpl'])),
@@ -321,9 +538,8 @@ def markdown(d):
     L.append('| **All Medicaid workers** | 100%% | %s |' % ' | '.join(f1(tally(med, lambda x: True, k)[1]) for k in keys3))
     L.append('')
     L += ['## 4. What this does and does not show', '',
-          '- **Q1-Q4 is the fairer headline for D3\'s question.** The top fifth is meant to pay more; folding it into '
-          '"all workers" pulls the share down. Both are reported; neither is a substitute for the 85-90% target, which '
-          'Espen set on all workers.',
+          '- **Q1-Q4 is the headline since A2 (`DEC-2026-12-01-05`).** The top fifth is meant to pay more; folding it '
+          'into "all workers" pulls the share down. The old all-workers reading stays as the secondary line.',
           '- **The employer side is the largest missing piece, and it cuts both ways.** Workers whose employers pay '
           'large premiums today gain when those premiums become pay; workers with little or no employer coverage '
           'face a contribution on their pay that their employers did not pay before, met for lower earners by the '
@@ -335,10 +551,9 @@ def markdown(d):
           'passes; the worker\'s marginal income tax on 2026 brackets, 6.2% below the 2026 wage base, health '
           'contribution, copays, G30 rebate and top-end sources recomputed on the new pay; the contribution\'s own base is not '
           'moved by the new pay (second order); no state income tax; full take-up of FAM-1 and of the credit.',
-          '- **Still not counted here (R04/R05 work):** the other adopted provisions that reach workers: paid leave '
-          '(contribution and benefits), child care, the carbon fee and its dividend, transportation charges, '
-          'corporate-tax incidence, the education fund, SNAP, SSI and housing. Their quintile averages are in D3 '
-          '(`models/tools/household/results.md` section 5); unit-level incidence is the next PR\'s work.',
+          '- **Still not counted in the take-home test:** child care and other services, transportation charges, '
+          'corporate-tax incidence, the education fund\'s contribution, SNAP, SSI and housing, and state taxes. A2 keeps '
+          'services out by design; their quintile averages are in D3 (`models/tools/household/results.md` section 5).',
           '- **Coverage value is not cash.** The test compares what leaves pay and wallet. Coverage for the uninsured, '
           'the end of medical debt and of churn have value it does not count.', '']
     return '\n'.join(L)

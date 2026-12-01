@@ -44,7 +44,7 @@ PERSON_COLS = [
     "SPM_FEDTAX", "SPM_FEDTAXBC", "SPM_EITC", "SPM_ACTC", "SPM_FICA", "SPM_STTAX", "SPM_CAPWKCCXPNS",
     "SPM_CHILDCAREXPNS",
     "SPM_MEDXPNS", "SPM_CHILDSUPPD", "SPM_POOR", "SPM_TENMORTSTATUS",
-    "HRSWK", "WKSWORK", "PRDISFLG",
+    "HRSWK", "WKSWORK", "PRDISFLG", "NOW_PCHIP", "NOW_COV", "A_SEX",
 ]
 HH_COLS = ["H_SEQ", "HSUP_WGT", "GESTFIPS", "H_NUMPER", "H_TENURE"]
 
@@ -56,6 +56,9 @@ UNIT_FIELDS = [
     "n_age65", "n_medicaid", "n_medicare", "n_employer_cov", "n_marketplace", "premiums_paid",
     "c_agi", "c_fedtax_bc", "c_fedtax_ac", "c_eitc", "c_ctc", "c_actc", "c_fica", "c_sttax",
     "n_dep_u5", "n_dep_5_12", "ssi_dep", "n_ssi", "n_ssi_earn", "n_ssi_unearned",
+    "hrs_h", "wks_h", "hrs_s", "wks_s",
+    "n_chip", "n_mcaid_child", "n_mcaid_dis", "n_mcaid_parent", "n_mcaid_women", "n_mcaid_other", "n_mcaid_65",
+    "n_uninsured",
 ]
 SPM_FIELDS = [
     "spm", "hh", "weight", "numper", "numkids", "numadults", "threshold", "resources", "totval", "snap",
@@ -193,7 +196,37 @@ def build(archive):
              "n_ssi_earn": sum(i(p["SSI_VAL"]) > 0 and i(p["WSAL_VAL"]) + i(p["SEMP_VAL"]) + i(p["FRSE_VAL"]) > 0
                                for p in ps),
              "n_ssi_unearned": sum(i(p["SSI_VAL"]) > 0 and i(p["PTOTVAL"]) - i(p["SSI_VAL"]) - i(p["WSAL_VAL"])
-                                   - i(p["SEMP_VAL"]) - i(p["FRSE_VAL"]) > 0 for p in ps)}
+                                   - i(p["SEMP_VAL"]) - i(p["FRSE_VAL"]) > 0 for p in ps),
+             # usual hours a week and weeks worked last year (HRSWK, WKSWORK), head and spouse: the minimum wage's
+             # hourly pay in the household tests (household_reconciliation.py min_wage; DEC-2026-12-01, item 6)
+             "hrs_h": max(i(h["HRSWK"]), 0), "wks_h": max(i(h["WKSWORK"]), 0),
+             "hrs_s": max(i(s["HRSWK"]), 0) if s else 0, "wks_s": max(i(s["WKSWORK"]), 0) if s else 0}
+        # who is on Medicaid or CHIP now, by the route that most likely covers them (the take-home note's breakdown of
+        # the 200-250% group, DEC-2026-12-01-08): children under 19; adults 19-64 with a disability flag or disability
+        # or SSI income; other adults in a unit with a child under 19 (parents and caregivers); other women 19-44 (the
+        # pregnancy and postpartum route is not observed in the CPS, so this is its upper bound); other adults; 65+;
+        # and members with no coverage now
+        kid = any(i(p["A_AGE"]) < 19 for p in ps)
+        u.update({k: 0 for k in ("n_chip", "n_mcaid_child", "n_mcaid_dis", "n_mcaid_parent", "n_mcaid_women",
+                                 "n_mcaid_other", "n_mcaid_65", "n_uninsured")})
+        for p in ps:
+            a = i(p["A_AGE"])
+            u["n_chip"] += i(p["NOW_PCHIP"]) == 1
+            u["n_uninsured"] += i(p["NOW_COV"]) != 1
+            if i(p["NOW_MCAID"]) != 1:
+                continue
+            if a < 19:
+                u["n_mcaid_child"] += 1
+            elif a >= 65:
+                u["n_mcaid_65"] += 1
+            elif (i(p["PRDISFLG"]) == 1 or i(p["SSI_VAL"]) > 0 or i(p["DIS_VAL1"]) + i(p["DIS_VAL2"]) > 0):
+                u["n_mcaid_dis"] += 1
+            elif kid:
+                u["n_mcaid_parent"] += 1
+            elif i(p["A_SEX"]) == 2 and a <= 44:
+                u["n_mcaid_women"] += 1
+            else:
+                u["n_mcaid_other"] += 1
         u["n_dep_other"] = (u["n_dep"] - u["n_dep_u6"] - u["n_dep_6_16"] - u["n_dep_17"] - u["n_dep_18"]
                             - u["n_dep_19_23_student"])
         units.append(u)

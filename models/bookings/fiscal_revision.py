@@ -427,12 +427,12 @@ class TakeHome:
         fs = 'joint' if u['t_fs'] == 'joint' else 'single'
         return max(0.0, u['t_agi'] * self.igrow - SUR_THRESH[fs])
 
-    def units_detail(self, R, vat_rate=0.0, top_bn=0.0, carb_bn=0.0, carb_div_bn=0.0):
+    def units_detail(self, R, vat_rate=0.0, top_bn=0.0, carb_bn=0.0, carb_div_bn=0.0, exemption=None):
         """Each worker tax unit, FY2040, 2026 dollars: today's and the plan's visible health costs and the new sources
         it pays (`extra`: the VAT less its rebate, the top-end sources and CARB, as run() counts them). Yields dicts;
         `take_home_views.py` reads them for Q1-Q4 and its companion views."""
         HC, price = self.HC, self.hctx['price_2040']
-        o = HC.unified_package(self.hctx, self.case, HC.unified_spec(R=R, S=5.0 + self.fold, hi=2.5, form='linear'))
+        o = HC.unified_package(self.hctx, self.case, HC.unified_spec(R=R, S=5.0 + self.fold, **(exemption or HC.booked_exemption())))
         reb_adult = vat_rate * REBATE_PER_POINT_2040 / price                  # the VAT rebate, phased out per unit (G30)
         div_adult = carb_div_bn * 1e9 / (adults(2040) * 1e6) / price          # the carbon dividend, for every adult
         top_k = top_bn * 1e9 / price / self.excess_total if self.excess_total else 0.0

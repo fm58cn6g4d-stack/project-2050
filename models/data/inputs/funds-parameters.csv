@@ -10,7 +10,8 @@ leave_cap,1.1,"Espen, Oct 26 (Recovery and Solvency recommendations approved: th
 leave_step,0.1,"Espen, November 12 (DEC-2026-11-12-14): 0.10 points a year, not the legacy 0.05, so the fund reaches the 1.10% ceiling in 2036 and needs no Treasury loan at high take-up (secure floor review A-1; dossiers/secure-floor/6-cost.md part 4)"
 leave_low_years,1,proposal: step up when the reserve is below this many years of next year's benefits
 leave_high_years,1.5,proposal: step down when the reserve is above this many years
-leave_ramp,0.5/0.8,"estimate: benefits in 2031 and 2032 as a share of mature cost (take-up builds), full from 2033"
+leave_ramp,0.5/0.8,"estimate: benefits in calendar years 2031 and 2032 as a share of mature cost (take-up builds), full from 2033"
+leave_ramp_timing,calendar,"Espen, December 1 (DEC-2026-12-01-12): the ramp counts by calendar year, benefits from January 2031, so FY2031 holds nine months at 0.5, FY2032 three at 0.5 and nine at 0.8, FY2033 three at 0.8 and nine at full; the mature cost stays calibrated on the ledger's FAM-3 range. With less paid out in FY2031-33 the fund's rule takes its first step in 2032 and reaches the 1.10% ceiling in 2036 (2031 and 2035 before)"
 leave_first_year_share,0.75,"booked (R22, with DEC-2026-12-01-02): contributions start January 2030 (FAM-3.04), so FY2030 holds nine months of them; later fiscal years run all year. With the smaller first-year reserve the fund's rule steps the rate up from 2031 (was 2032) and reaches the 1.10% ceiling in 2035 (was 2036)"
 pop_2030_m,346,"estimate: U.S. resident population in 2030, millions (Census 2023 projections, rounded)"
 pop_growth,0.004,estimate: population growth a year in the 2030s

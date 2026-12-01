@@ -44,17 +44,17 @@ D3_GROUPS = [
     ('Top-end income, estate and wealth taxes', 'cost',
      ['G3', 'G9', 'G11', 'G6', 'H1b', 'GX', 'G10', 'C18', 'C35', 'C38', 'C39', 'C41', 'C43', 'Settlement S01: GX narrowed: no second haircut on H1b\'s folded half'],
      ['G3', 'G9', 'G11', 'G6', 'H1b', 'GX', 'G10', 'C18', 'C35', 'C38', 'C39', 'C41', 'C43', 'GXg']),
-    ('IRS enforcement (G8)', 'cost', ['G8', 'IRS yield allowance with smaller capacity budget', 'G8P'], ['G8']),
+    ('IRS enforcement (G8)', 'cost', ['G8', 'IRS yield allowance with smaller capacity budget', 'G8P'], ['G8', 'IRSa']),
     ('Health streams and investment-income taxes', 'cost',
      ['HS1', 'HS2', 'HS3', 'HS4', 'H1a', 'HI H1a and Part A HLT-6 share',
       'Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes'],
      ['HS1', 'HS2g', 'HS3', 'HS4', 'H1a']),
     ('Social Security: SS-1 and the high-base package (taxes)', 'cost',
-     ['SS actual 2031 start, high-base package and SS-7.01 fallback'], ['O1', 'O2']),
+     ['SS actual 2031 start, high-base package and SS-7.01 fallback'], ['O1', 'O2', 'SSF']),
     ('Social Security: benefit changes (SS-3, SS-4)', 'benefit',
      ['SS actual 2031 start, high-base package and SS-7.01 fallback'], ['F5']),
-    ('Paid leave contributions (FAM-3)', 'cost', ['Paid leave actual contributions and benefits'], ['P1']),
-    ('Paid leave benefits (FAM-3)', 'benefit', ['Paid leave actual contributions and benefits'], ['F3']),
+    ('Paid leave contributions (FAM-3)', 'cost', ['Paid leave actual contributions and benefits'], ['P1', 'LVc']),
+    ('Paid leave benefits (FAM-3)', 'benefit', ['Paid leave actual contributions and benefits'], ['F3', 'LVb']),
     ('Education fund contribution (EDU-9B; booked net of its 12.5% offset, D3 gross)', 'cost',
      ['EDU replacement, net of existing-law and old agenda'], ['EDUPg'], 1 / 0.875, 'rev'),
     ('Education fund benefits beyond the chosen rows', 'benefit', ['EDU replacement, net of existing-law and old agenda'], ['EDUB']),
@@ -62,11 +62,13 @@ D3_GROUPS = [
     ('Single plan: health contributions and the fold-in', 'cost',
      ['HCU', 'HEC', 'HEX', 'HCW', 'HCA', 'HCP', 'HCH', 'Settlement S02: HCA re-derived at $70B in FY2040',
       'Settlement S03: HCU\'s avoidance allowance by tier: 10% on the base rate, 20% on the surcharge',
-      'Settlement S06: The health contribution\'s base rate R raised from 2.25% from 2035'],
-     ['HCUg', 'HCUwg', 'HEC', 'HEX', 'HCW', 'HCAg', 'HCP', 'HCH']),
+      'Settlement S06: The health contribution\'s base rate R raised from 2.25% from 2035',
+      'Settlement S18: The health contribution\'s exemption moved to 200%-300% of poverty (D3)'],
+     ['HCUg', 'HCUwg', 'HEC', 'HEX', 'HCW', 'HCAg', 'HCP', 'HCH', '-HXMg']),
     ('Single plan: end of the employer exclusion (HX)', 'cost', ['HX'], ['H7x']),
-    ('Single plan: what households and employers stop paying, and the credit (HLT-7)', 'benefit', ['HLT-7'],
-     ['H7h', 'H7w', 'H7c'], None, 'out'),
+    ('Single plan: what households and employers stop paying, and the credit (HLT-7)', 'benefit',
+     ['HLT-7', 'Settlement S19: The worker transition credit extended to working Medicare enrollees (narrow C2)'],
+     ['H7h', 'H7w', 'H7c', 'H7cm'], None, 'out'),
     ('Long-term care (HLT-9)', 'benefit', ['HLT-9'], ['H9']),
     ('Health restoration (HLT-1, HLT-1E)', 'benefit', ['HLT-1', 'HLT-1E'], ['H1']),
     ('Medicare upgrades (HLT-2), net of Part B', 'benefit', ['HLT-2'], ['H2', '-PB']),
@@ -80,7 +82,7 @@ D3_GROUPS = [
     ('Scholarship credit repealed (EDU-7)', 'cost', ['EDU-7'], ['EDU7'], -1.0, 'out'),
     ('Housing (HOU-1)', 'benefit', ['HOU-1'], ['HOU']),
     ('Clean-energy credits, household share (30% of CLI-1)', 'benefit', ['CLI-1', 'Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39'],
-     ['E1h'], 0.3, 'out'),
+     ['E1h', 'PH3'], 0.3, 'out'),
     ('Work: apprenticeships, service, UI, wage insurance', 'benefit', ['LAB-8', 'LAB-9', 'LAB-11', 'LAB-18'],
      ['LAB8', 'LAB9', 'LAB11', 'LAB18']),
     ('AI and work transition support (AI-4)', 'benefit', ['AI-4'], ['E12']),
@@ -91,6 +93,145 @@ D3_GROUPS = [
     ('Moving America: truck, rail and aviation charges (matched)', 'cost', ['MR4', 'MR5'], ['MRc']),
     ('Safe Everywhere revenue title (matched)', 'cost', ['PS1'], ['PS1']),
 ]
+# The minimum wage in D3 (DEC-2026-12-01-13): the raise kept after taxes and benefits, and who pays the gross raise
+MW_ROWS = ('MW', 'MWc')
+E_DEC = 'DEC-2026-12-01-09'
+
+
+def fiscal_context():
+    """The whole federal budget's FY2040 headline as booked (models/data/whole-federal-budget.csv, written by the common
+    rebuild): (deficit $T, deficit % of GDP, public debt % of GDP). The notes quote it so it never goes stale."""
+    with (ROOT / 'models/data/whole-federal-budget.csv').open(newline='') as f:
+        r = next(x for x in csv.DictReader(f) if x['year'] == '2040' and x['scenario'] == 'booked_plan')
+    return float(r['deficit_bn']) / 1000, float(r['deficit_pct_gdp']), float(r['debt_public_pct_gdp'])
+
+
+def fiscal_line(lead='Fiscal context first: the booked plan runs'):
+    t, p, debt = fiscal_context()
+    return ('%s an overall federal deficit of about $%.2fT (%.2f%% of GDP) in FY2040 and public debt of %.1f%% of GDP '
+            'that year ([whole federal budget](whole-federal-budget.md)).' % (lead, t, p, debt))
+
+
+def added_paths(R, D):
+    """Each added row's FY2030-39 path ($B a year): its booked lines' years where the audit has them, the fallback's own
+    path, the leave fund's split, and flat where it has none."""
+    yr = {}
+    with AUDIT.open(newline='') as f:
+        for r in csv.DictReader(f):
+            if r['case'] == 'mixed' and int(r['year']) in DECADE:
+                d = yr.setdefault(r['line'], {})
+                d[int(r['year'])] = (float(r['revenue_change_bn']), float(r['primary_outlay_change_bn']))
+    prof = D.profiles()
+    out = {}
+    for a in R['added']:
+        side = a['side']
+        if a['id'] == 'SSF':
+            path = {y: R['fallback'][y] for y in DECADE}
+        elif a['id'] in ('LVc', 'LVb'):
+            rid, k = ('P1', 0) if a['id'] == 'LVc' else ('F3', 1)
+            pr = prof.get(rid, prof['flat'])
+            path = {y: R['leave_by_year'][y][k] - 900.0 * pr[y - 2030] for y in DECADE}
+        elif a['id'] == 'AI4a':
+            path = {y: a['dec'] / 200.0 * yr['AI-4'].get(y, (0, 0))[1] for y in DECADE}
+        elif a['id'] == 'PH3':
+            path = {y: 0.3 * yr[a['lines'][0]].get(y, (0, 0))[1] for y in DECADE}
+        elif a['lines'] and all(ln in yr for ln in a['lines']):
+            k = 0 if side == 'cost' else 1
+            path = {y: sum(yr[ln].get(y, (0, 0))[k] for ln in a['lines']) for y in DECADE}
+            if a['id'] == 'CROP':
+                path = {y: -sum(yr[ln].get(y, (0, 0))[1] for ln in a['lines']) for y in DECADE}
+        else:
+            path = {y: a['dec'] / 10 for y in DECADE}
+        out[a['id']] = path
+    return out
+
+
+def min_wage_rows(D):
+    """The minimum wage's two D3 rows: MW, the raise kept after taxes and benefits, on its own measured key, and MWc,
+    the gross raise as a cost, 75% in prices and 25% out of profits. FY2030-39 amounts on D3's household count ($T),
+    their year paths ($B), and MW's key."""
+    import min_wage_household as MWH
+    import health_financing as HF
+    X = HF.keys()[4]
+    scale = D.HH / X['n29']
+    E = MWH.estimate()
+    kept = {y: scale * sum(e['w'] * e['gross'][y] * e['keep'] for e in E.values()) / 1e9 for y in DECADE}
+    gross = {y: scale * sum(e['w'] * e['gross'][y] for e in E.values()) / 1e9 for y in DECADE}
+    v = {}
+    for e in E.values():
+        v[e['hh']] = v.get(e['hh'], 0.0) + e['gross'][2035] * e['keep']
+    H = X['B']['households']
+    tot = sum(h['weight'] * v.get(h['hh'], 0.0) for h in H)
+    sh = [round(100 * sum(h['weight'] * v.get(h['hh'], 0.0) for h in H if h['g5'] == q) / tot, 4) for q in range(1, 5)]
+    sh.append(round(100 - sum(sh), 4))
+    t1 = round(100 * sum(h['weight'] * v.get(h['hh'], 0.0) for h in H if h['top1']) / tot, 4)
+    return dict(kept=kept, gross=gross, key=(sh, t1), MW=sum(kept.values()) / 1000, MWc=sum(gross.values()) / 1000)
+
+
+def mw_totals():
+    import min_wage_household as MWH
+    return MWH.totals()
+
+
+def state_tax_key(B):
+    """S05's key: state income taxes paid (positive amounts), measured on the CPS households."""
+    H = B['households']
+    v = lambda h: max(h['state_tax'], 0.0)   # noqa: E731
+    tot = sum(h['weight'] * v(h) for h in H)
+    sh = [round(100 * sum(h['weight'] * v(h) for h in H if h['g5'] == q) / tot, 4) for q in range(1, 5)]
+    sh.append(round(100 - sum(sh), 4))
+    return sh, round(100 * sum(h['weight'] * v(h) for h in H if h['top1']) / tot, 4)
+
+
+def write_d3(R):
+    """The E standard (DEC-2026-12-01-09) and the minimum wage (DEC-2026-12-01-13) in D3's inputs: each added row and
+    MW and MWc as rows of incidence-rows.csv in scenario Q-G, on their own FY2030-39 profiles, with the keys state_tax
+    and min_wage. A tier-3 change (models/data/inputs/)."""
+    import settlement_booking as SB
+    INPUTS = ROOT / 'models/data/inputs'
+    D = R['D']
+    paths = added_paths(R, D)
+    new = []
+    for a in R['added']:
+        p = paths[a['id']]
+        lines = a['lines'] if isinstance(a['lines'], list) else [a['lines']]
+        basis = ('the E standard (%s): household_reconciliation.py, the booked case\'s FY2030-39 amount%s; %s; scenario Q-G'
+                 % (E_DEC, (' (' + '; '.join(x for x in lines if x) + ')') if any(lines) else '', a['note']))
+        SB._put_line(INPUTS / 'incidence-rows.csv', a['id'], SB._csv_line(
+            ['option', a['id'], a['label'], a['side'], '%.4f' % (a['dec'] / 1000), a['key'], '', basis]), col=1)
+        top = max(abs(v) for v in p.values()) or 1.0
+        lv = [p[y] / top for y in DECADE]
+        if sum(lv) == 0:
+            lv = [1.0] * 10
+        SB._put_line(INPUTS / 'incidence-phase-in.csv', a['id'], SB._csv_line(
+            [a['id'], 'norm', ''] + ['%.4g' % x for x in lv] + ['the E standard: the row\'s booked FY2030-39 path (household_reconciliation.py write_d3)']))
+        new.append(a['id'])
+    sh, t1 = state_tax_key(R['hh'].B)
+    SB._put_line(INPUTS / 'incidence-keys.csv', 'state_tax', SB._csv_line(
+        ['state_tax'] + ['%.4f' % x for x in sh] + ['%g' % t1, "S05's key under the E standard: state income taxes paid (positive amounts), measured on the 2029 CPS households (household_reconciliation.py state_tax_key())"]))
+    m = min_wage_rows(D)
+    SB._put_line(INPUTS / 'incidence-keys.csv', 'min_wage', SB._csv_line(
+        ['min_wage'] + ['%.4f' % x for x in m['key'][0]] + ['%g' % m['key'][1], "The minimum wage's raise kept after taxes and benefits (LAB-4, DEC-2026-12-01-13), an estimate on the 2029 CPS workers with imputed hours (min_wage_household.py)"]))
+    for rid, side, label, parts, path in (
+            ('MW', 'benefit', 'Minimum wage (LAB-4.01, 4.02): the raise kept after taxes and benefit phase-outs, an estimate (hours imputed, held fixed)', 'min_wage', m['kept']),
+            ('MWc', 'cost', 'Minimum wage (LAB-4): the gross raise, paid 75% in prices and 25% out of profits (labelled split)', 'consumption 0.75*x; capital 0.25*x', m['gross'])):
+        SB._put_line(INPUTS / 'incidence-rows.csv', rid, SB._csv_line(
+            ['option', rid, label, side, '%.4f' % (sum(path.values()) / 1000), parts, '',
+             'DEC-2026-12-01-13: min_wage_household.py on the 2029 CPS workers, FY2030-39, D3\'s household count; an estimate, not booked in the budget; scenario Q-G']), col=1)
+        top = max(path.values()) or 1.0
+        SB._put_line(INPUTS / 'incidence-phase-in.csv', rid, SB._csv_line(
+            [rid, 'norm', ''] + ['%.4g' % (path[y] / top) for y in DECADE] + ['LAB-4\'s steps from January 2030 on the fiscal-year blend (min_wage_household.py)']))
+        new.append(rid)
+    fn = INPUTS / 'scenarios.json'
+    sc = json.loads(fn.read_text())
+    q = next(x for x in sc['incidence'] if x['id'] == 'Q-G')
+    for rid in new:
+        if rid not in q['options']:
+            q['options'].append(rid)
+    fn.write_text(json.dumps(sc, indent=1, ensure_ascii=False) + '\n')
+    return new
+
+
 # Climate Dividend and transition share: their money is the matched carbon receipts' use; D3 has them as E2d and E2t.
 MATCHED_USES_IN_D3 = ['E2d', 'E2t']
 
@@ -269,6 +410,8 @@ def build():
 
     def row_amt(rid):
         neg = rid.startswith('-')
+        if rid.lstrip('-') not in rows:       # an E row not yet in Q-G (before `--write-d3`)
+            return 0.0
         side, amt, _, _ = rows[rid.lstrip('-')]
         return (-1 if neg else 1) * 1000 * amt
 
@@ -315,7 +458,8 @@ def build():
             y40 = None if any(v is None for v in y40v) else sum(y40v)
             if aid in ('CROP',):          # a cut in outlays is a cost to the farm operators
                 dec, y40 = -sum(B[ln]['out'] for ln in lines_), -sum(B[ln]['out40'] for ln in lines_)
-        added.append(dict(id=aid, label=label, side=side, key=key, dec=dec, y40=y40, note=note, lines=lines_))
+        added.append(dict(id=aid, label=label, side=side, key=key, dec=dec, y40=y40, note=note, lines=lines_,
+                          in_d3=aid in opts))
         if aid not in ('LVc', 'LVb', 'AI4a', 'SSF', 'PH3'):
             used.update(lines_)
 
@@ -340,6 +484,11 @@ def build():
     for g in groups:                       # lines carried by D3 that also have an added amount correction
         for ln in g['lines']:
             cls[ln] = 'D3'
+    for a in added:                        # lines the E standard's rows now carry in Q-G (DEC-2026-12-01-09)
+        if a['in_d3']:
+            for ln in a['lines']:
+                if ln in cls and cls[ln] == 'OMITTED':
+                    cls[ln] = 'D3'
 
     # D3 by fifth, FY2030-39 average: published, and with the added rows
     base = D.run(opts, drop)[0]
@@ -347,11 +496,20 @@ def build():
     delta = {g: 0.0 for g in FIFTHS}
     per_row = {}
     for a in added:
+        a['in_d3'] = a['id'] in opts           # carried by a Q-G row since the E standard (DEC-2026-12-01-09)
         tn = a['dec'] / 1000 * (1 if a['side'] == 'benefit' else -1)
         dist = D.dist([(a['key'], tn)])
         per_row[a['id']] = {g: D.per_hh(dist[g], g) for g in FIFTHS}
         for g in FIFTHS:
-            delta[g] += per_row[a['id']][g]
+            delta[g] += 0.0 if a['in_d3'] else per_row[a['id']][g]
+    # the rows E added to Q-G, by fifth (part of `pub`), and the minimum wage's rows (DEC-2026-12-01-13)
+    e_rows = {g: sum(per_row[a['id']][g] for a in added if a['in_d3']) for g in FIFTHS}
+    mw = {}
+    for rid in MW_ROWS:
+        if rid in opts:
+            side, amt, parts, _ = D.OPTIONS[rid]
+            dist = D.dist(parts)
+            mw[rid] = {g: (1 if side == 'benefit' else -1) * D.per_hh(dist[g], g) for g in FIFTHS}
     # FY2040 amounts a household, for the added rows with an FY2040 figure
     hh2040 = HF.keys()[1]
     y40 = {}
@@ -367,6 +525,7 @@ def build():
         transport[rid] = {g: -D.per_hh(dist[g], g) for g in FIFTHS}
     transport['MR3'] = per_row['MR3']
     return dict(B=B, cls=cls, groups=groups, g24=g24, added=added, pub=pub, delta=delta, per_row=per_row, y40=y40,
+                e_rows=e_rows, mw=mw, D=D, opts=opts, leave=leave, hh=hh, mwt=mw_totals(),
                 leave_admin=leave['admin'], leave_by_year=leave['by_year'],
                 transport=transport,
                 rows=rows, keys=sorted({a['key'] for a in added}), fallback=fallback)
@@ -391,12 +550,12 @@ def markdown(d):
         n[c] = n.get(c, 0) + 1
     L = ['# Every booked line against the household test (R04)', '',
          'Generated by `models/bookings/household_reconciliation.py --write` after the common rebuild. Role: strategic '
-         'review R04, the reconciliation of every line of the booked plan to D3, the household test, with household '
-         'incidence added for the lines D3 leaves out. Status: analysis, not adopted. It books nothing and changes no '
-         'adopted input; the added rows live in this tool, and putting any of them into D3 itself is a tier-3 change.', '',
-         'Fiscal context first: the booked plan runs an overall federal deficit of about $2.21T (4.09% of GDP) in FY2040 '
-         'and public debt of 114.5% of GDP ([whole federal budget](whole-federal-budget.md)). D3 measures who pays and '
-         'who gains among households; it is not a measure of the budget\'s balance.', '',
+         'review R04, the reconciliation of every line of the booked plan to D3, the household test. Status: analysis. '
+         'Since the E standard (`DEC-2026-12-01-09`: every booked household charge and benefit is counted) the rows R04 '
+         'added for what D3 left out are D3 rows of scenario Q-G, written by `--write-d3` (a tier-3 input change), with the '
+         'minimum wage beside them (`DEC-2026-12-01-13`); this note checks every booked line against them.', '',
+         fiscal_line() + ' D3 measures who pays and who gains among households; it is not a measure of the '
+         'budget\'s balance.', '',
          '**Sources.** The booked plan is the budget model\'s case `mixed`, every line of its committed audit '
          '(`legacy/sources/recovery-budget-audit.csv`), with "Matched dedicated uses" unpacked into its %d dedicated '
          'receipts (the ledger\'s ten-year amounts). D3 is scenario Q-G on the household model\'s measured keys '
@@ -405,7 +564,8 @@ def markdown(d):
          '## 1. Every line, classed', '',
          '%d booked lines: %s.' % (len(cls), ', '.join('%d %s' % (v, k) for k, v in sorted(n.items(), key=lambda x: -x[1]))), '',
          '- **D3**: a Q-G row carries it (part 2 checks the amounts).',
-         '- **OMITTED**: it reaches households but D3 has no row for it, or a row at a different amount; part 3 adds it.',
+         '- **OMITTED**: it reaches households but D3 has no row for it, or a row at a different amount (none left '
+         'keyed since the E standard; part 3 lists the rows that now carry them).',
          '- **PUBLIC**: public services and goods, agency capacity, payments to firms, states or other governments, '
          'and defense: D3 leaves these out by convention (`results.md` section 8, Limits).',
          '- **CONVENTION**: scoring conventions and presentation lines: the 24.4-25% income and payroll tax offsets on '
@@ -430,32 +590,66 @@ def markdown(d):
                                                        '—' if r is None else '%.2f' % r, flag, ', '.join(g['rows'])))
     L.append('| %s | mixed | (audit starts FY2035-40) | %s | — | %s |' % (G24_GROUP[0], bn(d['g24']), ', '.join(G24_GROUP[1])))
     L += ['', 'Where D3 / booked is off by more than 5%:', '',
-          '- **Social Security taxes:** the booked line also carries the SS-7.01 fallback (added in part 3) and tax on '
-          'former premiums; D3 has only O1 and O2.',
-          '- **Paid leave:** D3 uses the ledger\'s $0.9T on each side; the leave fund books more of both. The booked '
-          'amounts here are the contributions gross of their 12.5%% income-tax offset and the benefits without the '
-          'fund\'s administration ($%.0fB over FY2030-39); part 3 adds the difference.' % d['leave_admin'],
-          '- **IRS enforcement:** D3\'s G8 is before the yield allowance and the hiring lag (part 3).',
+          '- **Social Security taxes:** the booked line also carries tax on former premiums (HX-SS) and the integrated '
+          'solve\'s other parts; D3 has O1, O2 and the SS-7.01 fallback (SSF).',
+          '- **Paid leave:** D3\'s P1 and F3 are the ledger\'s $0.9T; LVc and LVb carry the rest of what the leave fund '
+          'books. The booked amounts here are the contributions gross of their 12.5%% income-tax offset and the '
+          'benefits without the fund\'s administration ($%.0fB over FY2030-39).' % d['leave_admin'],
+          '- **IRS enforcement:** G8 is before the yield allowance and the hiring lag; IRSa carries them.',
           '- **Single plan (HLT-7):** not comparable by construction. The booked line is the plan\'s federal outlay '
           '(%s over the decade); D3 counts what households and employers stop paying and the credit. Its household '
           'record is health\'s take-home test, not this row.' % bn(B['HLT-7']['out']),
           '- **HLT-2** is booked net; D3 counts it gross with the Part B premium as a cost (H2 less PB).',
-          '- **Clean-energy credits:** E1h is 30% of CLI-1 before PH-3\'s FY2038-39 hold (part 3 adds the hold).', '',
-          '## 3. What D3 leaves out, added (FY2030-39)', '',
-          '| Added row | Side | FY2030-39 $B | FY2040 $B | Key | Why |', '| --- | --- | --- | --- | --- | --- |']
+          '- **Clean-energy credits:** E1h is 30% of CLI-1 before PH-3\'s FY2038-39 hold; PH3 carries the hold.', '',
+          '## 3. What D3 used to leave out, now carried under the E standard (FY2030-39)', '',
+          '| E row (D3 id) | Side | FY2030-39 $B | FY2040 $B | Key | Why |', '| --- | --- | --- | --- | --- | --- |']
     for a in d['added']:
-        L.append('| %s | %s | %s | %s | `%s` | %s |' % (a['label'], a['side'], bn(a['dec']), bn(a['y40']), a['key'], a['note']))
+        L.append('| %s (`%s`) | %s | %s | %s | `%s` | %s |' % (a['label'], a['id'], a['side'], bn(a['dec']), bn(a['y40']), a['key'], a['note']))
     L += ['', 'Bounded, not keyed:', '']
     L += ['- **%s:** %s' % (k, t) for k, t in BOUNDED]
-    L += ['', '### D3 on scenario Q-G, as published and with the added rows ($ a household a year, FY2030-39 average)', '',
+    mwr = d['mw']
+    mwsum = {g: sum(v[g] for v in mwr.values()) for g in FIFTHS}
+    before = {g: d['pub'][g] - d['e_rows'][g] - mwsum[g] for g in FIFTHS}
+    L += ['', '### D3 on scenario Q-G, before and with the E rows and the minimum wage ($ a household a year, FY2030-39 average)', '',
           '| | Q1 | Q2 | Q3 | Q4 | Q5 | Top 1% |', '| --- | --- | --- | --- | --- | --- | --- |',
-          '| Q-G as published | ' + ' | '.join(money(d['pub'][g]) for g in FIFTHS) + ' |',
-          '| The added rows | ' + ' | '.join(money(d['delta'][g]) for g in FIFTHS) + ' |',
-          '| **Q-G reconciled** | ' + ' | '.join('**%s**' % money(d['pub'][g] + d['delta'][g]) for g in FIFTHS) + ' |', '',
-          '| Added row, $ a household a year (FY2030-39) | Q1 | Q2 | Q3 | Q4 | Q5 | Top 1% |', '| --- | --- | --- | --- | --- | --- | --- |']
+          '| Q-G without them | ' + ' | '.join(money(before[g]) for g in FIFTHS) + ' |',
+          '| The E rows | ' + ' | '.join(money(d['e_rows'][g]) for g in FIFTHS) + ' |',
+          '| The minimum wage (MW less MWc) | ' + ' | '.join(money(mwsum[g]) for g in FIFTHS) + ' |',
+          '| **Q-G as booked now** | ' + ' | '.join('**%s**' % money(d['pub'][g] + d['delta'][g]) for g in FIFTHS) + ' |', '',
+          '| E row, $ a household a year (FY2030-39) | Q1 | Q2 | Q3 | Q4 | Q5 | Top 1% |', '| --- | --- | --- | --- | --- | --- | --- |']
     for a in d['added']:
         L.append('| %s | ' % a['id'] + ' | '.join(money(d['per_row'][a['id']][g]) for g in FIFTHS) + ' |')
-    L += ['', '### FY2040: the added rows that run past the window ($ a household, FY2040 households)', '',
+    m = d['mwt']
+    L += ['', '### The minimum wage (LAB-4), an estimate (`DEC-2026-12-01-13`)', '',
+          'Who gains and who pays for LAB-4.01\'s steps ($9.50 in January 2030 to $17.00 in January 2035) and LAB-4.02\'s '
+          'indexing, on the 2029 CPS workers. **Method (labelled):** hourly pay is imputed for each head and spouse with '
+          'wages as 2025 earnings over usual weekly hours times weeks worked (CPS ASEC HRSWK and WKSWORK, added to the '
+          'extract for this purpose), read as $7.25 where the imputed rate is lower; aged with CBO\'s average wage; hours '
+          'held fixed (no job loss, no spillover above the floor); states\' own floors are in the recorded pay. The raise '
+          'is counted net of the 2029 income tax and earned income credit (INC-1\'s childless credit where it applies; no '
+          'child-credit phase-in, which FAM-1 ends), the 7.65%% payroll tax, SNAP\'s 16.5%% reduction on earnings after '
+          'INC-2.02, assisted rent at 30%% of income and the health contribution with the booked exemption. The gross '
+          'raise is paid 75%% in prices and 25%% out of profits (a labelled split; CBO finds the losses mostly at the '
+          'top, in business income, EV-WRK-450). It books nothing in the budget.', '',
+          '| | FY2030 | FY2032 | FY2035 | FY2039 | FY2040 |', '| --- | --- | --- | --- | --- | --- |',
+          '| Gross raise, $B (2029 weights) | ' + ' | '.join('%.1f' % m['gross'][y] for y in (2030, 2032, 2035, 2039, 2040)) + ' |',
+          '| Kept after taxes and benefits, $B | ' + ' | '.join('%.1f' % m['kept'][y] for y in (2030, 2032, 2035, 2039, 2040)) + ' |',
+          '| Share kept | ' + ' | '.join('%.0f%%' % (100 * m['kept'][y] / m['gross'][y]) for y in (2030, 2032, 2035, 2039, 2040)) + ' |',
+          '| Tax units with a raise, millions | ' + ' | '.join('%.1f' % m['units_m'][y] for y in (2030, 2032, 2035, 2039, 2040)) + ' |', '',
+          '| $ a household a year (FY2030-39) | Q1 | Q2 | Q3 | Q4 | Q5 | Top 1% |', '| --- | --- | --- | --- | --- | --- | --- |']
+    for rid, lab in (('MW', 'MW: the raise kept'), ('MWc', 'MWc: the gross raise, in prices and profits')):
+        if rid in mwr:
+            L.append('| %s | ' % lab + ' | '.join(money(mwr[rid][g]) for g in FIFTHS) + ' |')
+    L += ['', '**Check against `dossiers/work/7-validation.md` part 1B.** Its families keep 48-98%% of a raise to the floor '
+          'at full time (more than all of it at half time, where the earned income credit still phases in), and Dube\'s '
+          'average across families is about 66%% (EV-WRK-066). The estimate here keeps %.0f%% on average in FY2035: '
+          'within part 1B\'s range and above Dube\'s average, because it leaves out state taxes, the VAT rebate\'s '
+          'phase-out and copays, and because most workers reached are not in the earned income credit\'s phase-out. '
+          'The size is uncertain: imputed hourly pay from annual earnings has reporting error that pushes rates down, '
+          'which raises the estimate; the work dossier\'s own working figure for the floor\'s added wage bill, about $34B '
+          'for employers under 50 in 2030-35 on a 30%% share (about $113B in all), is below this estimate\'s $%.0fB '
+          'for FY2030-35.' % (100 * m['kept'][2035] / m['gross'][2035], sum(m['gross'][y] for y in range(2030, 2036))), '']
+    L += ['', '### FY2040: the E rows that run past the window ($ a household, FY2040 households)', '',
           '| Added row | Q1 | Q2 | Q3 | Q4 | Q5 |', '| --- | --- | --- | --- | --- | --- |']
     for aid, v in d['y40'].items():
         L.append('| %s | ' % aid + ' | '.join(money(v[g]) for g in FIFTHS[:5]) + ' |')
@@ -467,23 +661,23 @@ def markdown(d):
                      ('MRc', 'MRc: truck, rail and aviation charges (consumption key)'), ('MR3', 'MR3 (added)')):
         L.append('| %s | ' % lab + ' | '.join(money(tr[rid][g]) for g in FIFTHS[:5]) + ' |')
     L += ['', '## 4. What it means', '',
-          '- **Every fifth below the top still comes out ahead over FY2030-39** with the omitted lines added: Q1 %s, '
-          'Q2 %s, Q3 %s, Q4 %s a household a year (published: %s, %s, %s, %s). The fourth fifth moves most in '
-          'proportion (%s).' % (money(rec['Q1']), money(rec['Q2']), money(rec['Q3']), money(rec['Q4']), money(pub['Q1']),
-                                money(pub['Q2']), money(pub['Q3']), money(pub['Q4']), money(d['delta']['Q4'])),
-          '- **The largest omission reaching the middle is the SS-7.01 fallback**, a broad payroll rate booked from 2037: '
+          '- **Every fifth below the top comes out ahead over FY2030-39** with every booked line counted: Q1 %s, '
+          'Q2 %s, Q3 %s, Q4 %s a household a year (without the E rows and the minimum wage: %s, %s, %s, %s).' % (
+              money(rec['Q1']), money(rec['Q2']), money(rec['Q3']), money(rec['Q4']), money(before['Q1']),
+              money(before['Q2']), money(before['Q3']), money(before['Q4'])),
+          '- **The SS-7.01 fallback is the E row reaching the middle most broadly**, a payroll rate booked from 2037: '
           '$%.0fB over FY2030-39 and $%.0fB in FY2040 (%s a Q4 household), rising to a full point of payroll, about '
-          '$%.0fB, in FY2046. Neither D3 nor the take-home test counts it.' % (
+          '$%.0fB, in FY2046. D3 and the take-home test now count it.' % (
               sum(fb[y] for y in DECADE), fb[2040], money(d['y40']['SSF']['Q4']), fb[2046]),
-          '- **The states\' long-term care payment (S05) is the largest omission overall.** Care does not change: '
+          '- **The states\' long-term care payment (S05) is the largest E row.** Care does not change: '
           'S05 changes who pays. But D3\'s H9 is HLT-9\'s federal net cost, which nets the states\' payment at 50%%, so '
           'it implies relief to state budgets on the other half; S05 returns that to the Treasury. Keyed on state '
-          'income taxes paid: %s a Q1 household and %s a Q4 household a year over FY2030-39 (%s and %s in FY2040). Read '
-          'as a change of payer only, with no household effect at all, these rows are zero; the reconciled fifths '
-          'would be that much higher.' % (money(d['per_row']['LTCs']['Q1']), money(d['per_row']['LTCs']['Q4']),
+          'income taxes paid (the reading D3 now takes: the states raise the payment from their own taxpayers): %s a Q1 '
+          'household and %s a Q4 household a year over FY2030-39 (%s and %s in FY2040). Read as a change of payer only, '
+          'with no household effect at all, the row would be zero and the fifths that much higher.' % (money(d['per_row']['LTCs']['Q1']), money(d['per_row']['LTCs']['Q4']),
                                           money(d['y40']['LTCs']['Q1']), money(d['y40']['LTCs']['Q4'])),
           '- **Housing stage 2, the latest housing change, nets to %s a Q1 household a year over FY2030-39** (%s in '
-          'FY2040) after the S11 cap; D3 had no row for it.' % (
+          'FY2040) after the S11 cap; D3 now carries it (HOU2, HOU2c).' % (
               money(d['per_row']['HOU2']['Q1'] + d['per_row']['HOU2c']['Q1']), money(d['y40']['HOU2']['Q1'] + d['y40']['HOU2c']['Q1'])),
           '- **Transportation taxes were already carried** in D3 (MR and MRc, about %s a Q4 household a year), on the '
           'typed gasoline and consumption keys; only the zero-emission truck excise with the EV fee\'s end (MR3, net a '
@@ -493,12 +687,13 @@ def markdown(d):
           '- **The keys stay as typed where the CPS cannot measure them** (gasoline, energy, consumption, leave '
           'benefits, child care, education): `models/tools/household/keys.csv` says which.', '',
           '## 5. Assumptions (labelled)', '',
-          '- Added rows use existing D3 keys, except S05 on state income taxes paid (measured on the CPS for this '
-          'note); three are proxies (crop insurance and the two fees on capital, the care wage floor on SNAP\'s '
+          '- The E rows use existing D3 keys, except S05 on state income taxes paid (`state_tax`, measured on the CPS); '
+          'three are proxies (crop insurance and the two fees on capital, the care wage floor on SNAP\'s '
           'earned-income key, veterans health on the Medicare key).',
-          '- D3\'s own H9 key puts the state-relief part on today\'s Medicaid long-term care users; a tier-3 update of '
-          'D3\'s rows would want to move it, whichever reading of S05 is taken.',
-          '- Amounts are the booked case\'s FY2030-39 sums; D3 spreads them evenly over its window, as it does every row.',
+          '- D3\'s own H9 key puts the state-relief part on today\'s Medicaid long-term care users; LTCs takes it back '
+          'on state income taxes paid, so the two rows together read S05 as a cost to the states\' taxpayers.',
+          '- Amounts are the booked case\'s FY2030-39 sums; each E row has its own year profile, its booked years '
+          '(`incidence-phase-in.csv`).',
           '- The SS-7.01 fallback is the budget model\'s own path (`recovery-budget/model.py` `ss_fallback`, 1 point '
           'of combined payroll from 2037 over ten years), on the capped-wage key; both halves fall on workers, as D3 '
           'treats payroll taxes.',
@@ -510,7 +705,11 @@ def markdown(d):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--write', action='store_true')
+    ap.add_argument('--write-d3', action='store_true', help='write the E rows and the minimum wage into D3 (tier 3)')
     a = ap.parse_args()
+    if a.write_d3:
+        print('wrote D3 rows:', write_d3(build()))
+        return
     md = markdown(build())
     if a.write:
         OUT.write_text(md)

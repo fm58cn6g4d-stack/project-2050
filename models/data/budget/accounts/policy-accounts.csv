@@ -336,6 +336,7 @@ SETTLEMENT-S09,outlay,,,CBO-012-4085-0-3-351-M-OTH,1,"Settlement S09 (DEC-2026-1
 SETTLEMENT-S07,outlay,,,UNALLOCATED,,"defense held flat in real terms (NSC-1A) is a topline rule on function 050 (2-settlement.md: statutory caps on defense discretionary budget authority); no source splits it by service or appropriation title, and spreading it on CBO's baseline mix would be an invention"
 SETTLEMENT-S08,outlay,,,UNALLOCATED,,"the restructuring (memo G10.1 C, 5 percent below the flat-real path) names its cuts without amounts (memos/G10-defense-path.md: Minuteman III, the nuclear cruise missile, missile defense, cost-overrun programs, contracts and headquarters, TRICARE fees) and says 'The 5% is a working assumption, not a score'"
 SETTLEMENT-S16,outlay,,,NEW-TREASURY-VAT-REBATE,1,Settlement S16: the VAT rebate
+SETTLEMENT-S19,outlay,,,UNALLOCATED,,"Settlement S19: the worker transition credit for working Medicare enrollees (DEC-2026-12-01-07), like HLT-7's worker credit a credit against the household health contribution: on CBO's convention lower receipts (HCU), not an outlay of an account"
 APP-29,outlay,,,UNALLOCATED,,memo G32 D's FY2029 increases to existing programs are a placeholder that names no programs (DEC-2026-12-01-04)
 LINE-FY2029-LINE-APP-29-FISCAL-FY2029-CSV,outlay,,,UNALLOCATED,,as APP-29: the placeholder names no programs
 LINE-DEV-P-PERMANENT-DEVELOPMENT-PROGRAMS,outlay,,,UNALLOCATED,,"the permanent development programs ($92B over FY2030-39) restore a gap sized against the FY2024 base by account (legacy/sources/capacity-recovery-components.csv: GHP, DA, IDA, MRA, ESF and others, CRS R47579, R48624), but no source says how the restored money divides among those accounts, and FY2026's account structure differs from FY2024's"
@@ -408,6 +409,7 @@ SETTLEMENT-S02,receipt,,,REC-REV_PAYROLL,1,Settlement receipt line: HCA re-deriv
 SETTLEMENT-S03,receipt,,,REC-REV_INDIVIDUAL,1,Settlement receipt line: HCU's avoidance allowance: HCU is individual income tax (fiscal-profiles.csv)
 SETTLEMENT-S04,receipt,,,REC-REV_INDIVIDUAL,1,Settlement receipt line: the stack cap on the wealth tax: HS2 is booked as individual income tax (fiscal-profiles.csv)
 SETTLEMENT-S06,receipt,,,REC-REV_INDIVIDUAL,1,"Settlement receipt line: the health contribution's base rate: HCU, individual income tax (fiscal-profiles.csv)"
+SETTLEMENT-S18,receipt,,,REC-REV_INDIVIDUAL,1,"Settlement receipt line: the health contribution's exemption at 200%-300% of poverty (D3, DEC-2026-12-01-08): HCU, individual income tax (fiscal-profiles.csv)"
 SETTLEMENT-S10,receipt,,,REC-REV_INDIVIDUAL,1,Settlement receipt line: like-kind exchanges ended above the cap: mostly individual (assumption: corporate exchanges not split)
 SETTLEMENT-S12,receipt,,,REC-REV_INDIVIDUAL,1,Settlement receipt line: the SALT-workaround (pass-through entity tax) fix: individual income tax
 SETTLEMENT-S13,receipt,,,REC-REV_INDIVIDUAL,1,Settlement receipt line: limits on itemized deductions: individual income tax

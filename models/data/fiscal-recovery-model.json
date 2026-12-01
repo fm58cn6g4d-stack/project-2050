@@ -13345,222 +13345,222 @@
   "incidence_diagnostic": {
     "2030": {
       "Q1": {
-        "old_net": 7295,
-        "new_net_before_unallocated_protection": 7541
+        "old_net": 7193,
+        "new_net_before_unallocated_protection": 7439
       },
       "Q2": {
-        "old_net": 4798,
-        "new_net_before_unallocated_protection": 5064
+        "old_net": 4677,
+        "new_net_before_unallocated_protection": 4943
       },
       "Q3": {
-        "old_net": 2220,
-        "new_net_before_unallocated_protection": 2440
+        "old_net": 2080,
+        "new_net_before_unallocated_protection": 2300
       },
       "Q4": {
-        "old_net": -561,
-        "new_net_before_unallocated_protection": -412
+        "old_net": -700,
+        "new_net_before_unallocated_protection": -551
       },
       "Q5": {
-        "old_net": -42629,
-        "new_net_before_unallocated_protection": -42545
+        "old_net": -42779,
+        "new_net_before_unallocated_protection": -42695
       }
     },
     "2031": {
       "Q1": {
-        "old_net": 7426,
-        "new_net_before_unallocated_protection": 7689
+        "old_net": 7286,
+        "new_net_before_unallocated_protection": 7549
       },
       "Q2": {
-        "old_net": 5268,
-        "new_net_before_unallocated_protection": 5471
+        "old_net": 5102,
+        "new_net_before_unallocated_protection": 5305
       },
       "Q3": {
-        "old_net": 2792,
-        "new_net_before_unallocated_protection": 2839
+        "old_net": 2599,
+        "new_net_before_unallocated_protection": 2646
       },
       "Q4": {
-        "old_net": 11,
-        "new_net_before_unallocated_protection": -169
+        "old_net": -179,
+        "new_net_before_unallocated_protection": -359
       },
       "Q5": {
-        "old_net": -43844,
-        "new_net_before_unallocated_protection": -44386
+        "old_net": -44050,
+        "new_net_before_unallocated_protection": -44592
       }
     },
     "2032": {
       "Q1": {
-        "old_net": 8357,
-        "new_net_before_unallocated_protection": 8608
+        "old_net": 8184,
+        "new_net_before_unallocated_protection": 8435
       },
       "Q2": {
-        "old_net": 6001,
-        "new_net_before_unallocated_protection": 6103
+        "old_net": 5795,
+        "new_net_before_unallocated_protection": 5897
       },
       "Q3": {
-        "old_net": 3163,
-        "new_net_before_unallocated_protection": 2998
+        "old_net": 2925,
+        "new_net_before_unallocated_protection": 2760
       },
       "Q4": {
-        "old_net": -20,
-        "new_net_before_unallocated_protection": -574
+        "old_net": -256,
+        "new_net_before_unallocated_protection": -810
       },
       "Q5": {
-        "old_net": -45324,
-        "new_net_before_unallocated_protection": -46552
+        "old_net": -45579,
+        "new_net_before_unallocated_protection": -46807
       }
     },
     "2033": {
       "Q1": {
-        "old_net": 9542,
-        "new_net_before_unallocated_protection": 9767
+        "old_net": 9305,
+        "new_net_before_unallocated_protection": 9530
       },
       "Q2": {
-        "old_net": 7141,
-        "new_net_before_unallocated_protection": 7121
+        "old_net": 6859,
+        "new_net_before_unallocated_protection": 6839
       },
       "Q3": {
-        "old_net": 4010,
-        "new_net_before_unallocated_protection": 3604
+        "old_net": 3684,
+        "new_net_before_unallocated_protection": 3278
       },
       "Q4": {
-        "old_net": 437,
-        "new_net_before_unallocated_protection": -528
+        "old_net": 114,
+        "new_net_before_unallocated_protection": -851
       },
       "Q5": {
-        "old_net": -46480,
-        "new_net_before_unallocated_protection": -48452
+        "old_net": -46828,
+        "new_net_before_unallocated_protection": -48800
       }
     },
     "2034": {
       "Q1": {
-        "old_net": 10425,
-        "new_net_before_unallocated_protection": 10615
+        "old_net": 10134,
+        "new_net_before_unallocated_protection": 10324
       },
       "Q2": {
-        "old_net": 8017,
-        "new_net_before_unallocated_protection": 7858
+        "old_net": 7670,
+        "new_net_before_unallocated_protection": 7511
       },
       "Q3": {
-        "old_net": 4731,
-        "new_net_before_unallocated_protection": 4059
+        "old_net": 4330,
+        "new_net_before_unallocated_protection": 3658
       },
       "Q4": {
-        "old_net": 900,
-        "new_net_before_unallocated_protection": -512
+        "old_net": 502,
+        "new_net_before_unallocated_protection": -910
       },
       "Q5": {
-        "old_net": -47609,
-        "new_net_before_unallocated_protection": -50385
+        "old_net": -48038,
+        "new_net_before_unallocated_protection": -50814
       }
     },
     "2035": {
       "Q1": {
-        "old_net": 9463,
-        "new_net_before_unallocated_protection": 9615
+        "old_net": 9079,
+        "new_net_before_unallocated_protection": 9231
       },
       "Q2": {
-        "old_net": 7423,
-        "new_net_before_unallocated_protection": 7113
+        "old_net": 6965,
+        "new_net_before_unallocated_protection": 6655
       },
       "Q3": {
-        "old_net": 4417,
-        "new_net_before_unallocated_protection": 3458
+        "old_net": 3888,
+        "new_net_before_unallocated_protection": 2929
       },
       "Q4": {
-        "old_net": 675,
-        "new_net_before_unallocated_protection": -1219
+        "old_net": 151,
+        "new_net_before_unallocated_protection": -1743
       },
       "Q5": {
-        "old_net": -49226,
-        "new_net_before_unallocated_protection": -52868
+        "old_net": -49791,
+        "new_net_before_unallocated_protection": -53433
       }
     },
     "2036": {
       "Q1": {
-        "old_net": 9394,
-        "new_net_before_unallocated_protection": 9555
+        "old_net": 8964,
+        "new_net_before_unallocated_protection": 9125
       },
       "Q2": {
-        "old_net": 7392,
-        "new_net_before_unallocated_protection": 7073
+        "old_net": 6880,
+        "new_net_before_unallocated_protection": 6561
       },
       "Q3": {
-        "old_net": 4369,
-        "new_net_before_unallocated_protection": 3374
+        "old_net": 3777,
+        "new_net_before_unallocated_protection": 2782
       },
       "Q4": {
-        "old_net": 540,
-        "new_net_before_unallocated_protection": -1428
+        "old_net": -46,
+        "new_net_before_unallocated_protection": -2014
       },
       "Q5": {
-        "old_net": -51104,
-        "new_net_before_unallocated_protection": -54891
+        "old_net": -51737,
+        "new_net_before_unallocated_protection": -55524
       }
     },
     "2037": {
       "Q1": {
-        "old_net": 9883,
-        "new_net_before_unallocated_protection": 10049
+        "old_net": 9415,
+        "new_net_before_unallocated_protection": 9581
       },
       "Q2": {
-        "old_net": 7781,
-        "new_net_before_unallocated_protection": 7448
+        "old_net": 7224,
+        "new_net_before_unallocated_protection": 6891
       },
       "Q3": {
-        "old_net": 4585,
-        "new_net_before_unallocated_protection": 3549
+        "old_net": 3941,
+        "new_net_before_unallocated_protection": 2905
       },
       "Q4": {
-        "old_net": 546,
-        "new_net_before_unallocated_protection": -1501
+        "old_net": -92,
+        "new_net_before_unallocated_protection": -2139
       },
       "Q5": {
-        "old_net": -53207,
-        "new_net_before_unallocated_protection": -57145
+        "old_net": -53896,
+        "new_net_before_unallocated_protection": -57834
       }
     },
     "2038": {
       "Q1": {
-        "old_net": 10235,
-        "new_net_before_unallocated_protection": 10406
+        "old_net": 9790,
+        "new_net_before_unallocated_protection": 9961
       },
       "Q2": {
-        "old_net": 8047,
-        "new_net_before_unallocated_protection": 7698
+        "old_net": 7516,
+        "new_net_before_unallocated_protection": 7167
       },
       "Q3": {
-        "old_net": 4726,
-        "new_net_before_unallocated_protection": 3647
+        "old_net": 4113,
+        "new_net_before_unallocated_protection": 3034
       },
       "Q4": {
-        "old_net": 537,
-        "new_net_before_unallocated_protection": -1593
+        "old_net": -71,
+        "new_net_before_unallocated_protection": -2201
       },
       "Q5": {
-        "old_net": -55367,
-        "new_net_before_unallocated_protection": -59464
+        "old_net": -56024,
+        "new_net_before_unallocated_protection": -60121
       }
     },
     "2039": {
       "Q1": {
-        "old_net": 10646,
-        "new_net_before_unallocated_protection": 10821
+        "old_net": 10205,
+        "new_net_before_unallocated_protection": 10380
       },
       "Q2": {
-        "old_net": 8380,
-        "new_net_before_unallocated_protection": 8015
+        "old_net": 7854,
+        "new_net_before_unallocated_protection": 7489
       },
       "Q3": {
-        "old_net": 4938,
-        "new_net_before_unallocated_protection": 3814
+        "old_net": 4330,
+        "new_net_before_unallocated_protection": 3206
       },
       "Q4": {
-        "old_net": 586,
-        "new_net_before_unallocated_protection": -1631
+        "old_net": -16,
+        "new_net_before_unallocated_protection": -2233
       },
       "Q5": {
-        "old_net": -57543,
-        "new_net_before_unallocated_protection": -61804
+        "old_net": -58193,
+        "new_net_before_unallocated_protection": -62454
       }
     }
   },
@@ -18603,26 +18603,26 @@
           },
           {
             "year": 2031,
-            "rate": 0.7,
-            "receipts": 96.94011059616086,
-            "benefits": 70.07732989000702,
-            "reserve": 88.81750793117405,
+            "rate": 0.6,
+            "receipts": 83.09152336813789,
+            "benefits": 52.55799741750527,
+            "reserve": 92.48825317565282,
             "loan": 0.0
           },
           {
             "year": 2032,
-            "rate": 0.8,
-            "receipts": 115.72386074048048,
-            "benefits": 117.11836062014838,
-            "reserve": 90.83768658522467,
+            "rate": 0.7,
+            "receipts": 101.25837814792041,
+            "benefits": 106.13851431200948,
+            "reserve": 91.16392104273244,
             "loan": 0.0
           },
           {
             "year": 2033,
-            "rate": 0.9,
-            "receipts": 135.98872207773755,
-            "benefits": 152.91935369693547,
-            "reserve": 77.39940130246731,
+            "rate": 0.8,
+            "receipts": 120.87886406910002,
+            "benefits": 145.2733860120887,
+            "reserve": 70.27428784842891,
             "loan": 0.0
           },
           {
@@ -18630,7 +18630,7 @@
             "rate": 0.9,
             "receipts": 142.0464383557794,
             "benefits": 159.73125724279,
-            "reserve": 62.6902803415346,
+            "reserve": 55.29123472560008,
             "loan": 0.0
           },
           {
@@ -18638,7 +18638,7 @@
             "rate": 0.9,
             "receipts": 148.37400000000002,
             "benefits": 166.84660197379355,
-            "reserve": 46.627869326047616,
+            "reserve": 38.944359950396766,
             "loan": 0.0
           },
           {
@@ -18646,7 +18646,7 @@
             "rate": 0.9,
             "receipts": 154.01745677685759,
             "benefits": 173.19267060175173,
-            "reserve": 29.490446991358603,
+            "reserve": 21.471142945118636,
             "loan": 0.0
           },
           {
@@ -18654,7 +18654,7 @@
             "rate": 0.9,
             "receipts": 159.87556439815063,
             "benefits": 179.78011416066047,
-            "reserve": 10.874726909251184,
+            "reserve": 2.504952859148819,
             "loan": 0.0
           },
           {
@@ -18663,7 +18663,7 @@
             "receipts": 165.95648718352186,
             "benefits": 186.6181134301026,
             "reserve": 0.0,
-            "loan": 9.71858720062758
+            "loan": 18.835920729466146
           },
           {
             "year": 2039,
@@ -18671,7 +18671,7 @@
             "receipts": 172.26869998535594,
             "benefits": 193.71619838381073,
             "reserve": 0.0,
-            "loan": 32.52814620649976
+            "loan": 42.04393724469851
           },
           {
             "year": 2040,
@@ -18679,7 +18679,7 @@
             "receipts": 178.82100000000003,
             "benefits": 201.08426147138812,
             "reserve": 0.0,
-            "loan": 57.185972686244064
+            "loan": 67.11763513955333
           },
           {
             "year": 2041,
@@ -18687,7 +18687,7 @@
             "receipts": 185.45445922658308,
             "benefits": 208.54358811410916,
             "reserve": 0.0,
-            "loan": 84.03484697727355
+            "loan": 94.4316663911587
           },
           {
             "year": 2042,
@@ -18695,7 +18695,7 @@
             "receipts": 192.33399011874653,
             "benefits": 216.27962240941164,
             "reserve": 0.0,
-            "loan": 113.03782709605255
+            "loan": 123.92158945035227
           },
           {
             "year": 2043,
@@ -18703,7 +18703,7 @@
             "receipts": 199.468720834595,
             "benefits": 224.30262897348194,
             "reserve": 0.0,
-            "loan": 144.32906275817214
+            "loan": 155.72257439565146
           },
           {
             "year": 2044,
@@ -18711,7 +18711,7 @@
             "receipts": 206.86811814606833,
             "benefits": 232.62325319385312,
             "reserve": 0.0,
-            "loan": 178.0502205000778
+            "loan": 189.97735591590154
           },
           {
             "year": 2045,
@@ -18719,7 +18719,7 @@
             "receipts": 214.54200000000003,
             "benefits": 241.25253535431827,
             "reserve": 0.0,
-            "loan": 214.35088150417778
+            "loan": 226.83663337363996
           },
           {
             "year": 2046,
@@ -18727,7 +18727,7 @@
             "receipts": 222.3605836255625,
             "benefits": 250.04453469499143,
             "reserve": 0.0,
-            "loan": 253.50641305078713
+            "loan": 266.58394464825636
           },
           {
             "year": 2047,
@@ -18735,7 +18735,7 @@
             "receipts": 230.46410096997687,
             "benefits": 259.1569420773579,
             "reserve": 0.0,
-            "loan": 295.57448374910405
+            "loan": 309.2718433050867
           },
           {
             "year": 2048,
@@ -18743,7 +18743,7 @@
             "receipts": 238.86293591196414,
             "benefits": 268.6014341757669,
             "reserve": 0.0,
-            "loan": 340.73164722630196
+            "loan": 355.07821235654234
           },
           {
             "year": 2049,
@@ -18751,7 +18751,7 @@
             "receipts": 247.56785075136654,
             "benefits": 278.39011319921804,
             "reserve": 0.0,
-            "loan": 389.16422853246013
+            "loan": 404.19076924601916
           },
           {
             "year": 2050,
@@ -18759,7 +18759,7 @@
             "receipts": 256.59000000000003,
             "benefits": 288.5355223991784,
             "reserve": 0.0,
-            "loan": 441.06883841574495
+            "loan": 456.80758310943474
           },
           {
             "year": 2051,
@@ -18767,7 +18767,7 @@
             "receipts": 265.86655399651,
             "benefits": 298.967009804951,
             "reserve": 0.0,
-            "loan": 496.7081823381483
+            "loan": 513.1950433903334
           },
           {
             "year": 2052,
@@ -18775,7 +18775,7 @@
             "receipts": 275.4784852643484,
             "benefits": 309.7756290404268,
             "reserve": 0.0,
-            "loan": 556.2458251912252
+            "loan": 573.5163631308258
           },
           {
             "year": 2053,
@@ -18783,7 +18783,7 @@
             "receipts": 285.4379187708433,
             "benefits": 320.9750146345512,
             "reserve": 0.0,
-            "loan": 619.9123870660848
+            "loan": 638.0038527355703
           },
           {
             "year": 2054,
@@ -18791,7 +18791,7 @@
             "receipts": 295.7574178398995,
             "benefits": 332.5792940483553,
             "reserve": 0.0,
-            "loan": 687.9510887013511
+            "loan": 706.9025036031234
           },
           {
             "year": 2055,
@@ -18799,7 +18799,7 @@
             "receipts": 306.45000000000005,
             "benefits": 344.6031054960373,
             "reserve": 0.0,
-            "loan": 760.618409671569
+            "loan": 780.4706501334847
           },
           {
             "year": 2056,
@@ -18807,7 +18807,7 @@
             "receipts": 317.58453970286257,
             "benefits": 357.1238983166454,
             "reserve": 0.0,
-            "loan": 838.2042775409253
+            "loan": 859.0004674093395
           },
           {
             "year": 2057,
@@ -18815,7 +18815,7 @@
             "receipts": 329.12364124091715,
             "benefits": 370.0996210271943,
             "reserve": 0.0,
-            "loan": 920.9841879062883
+            "loan": 942.7692108044745
           },
           {
             "year": 2058,
@@ -18823,7 +18823,7 @@
             "receipts": 341.08200394461335,
             "benefits": 383.5468030286356,
             "reserve": 0.0,
-            "loan": 1009.2597911262866
+            "loan": 1032.0806648381251
           },
           {
             "year": 2059,
@@ -18831,7 +18831,7 @@
             "receipts": 353.47486122917263,
             "benefits": 397.48257430038734,
             "reserve": 0.0,
-            "loan": 1103.3490674033642
+            "loan": 1127.2550453500317
           },
           {
             "year": 2060,
@@ -18839,15 +18839,15 @@
             "receipts": 366.31800000000004,
             "benefits": 411.92468722172424,
             "reserve": 0.0,
-            "loan": 1203.587175433839
+            "loan": 1228.6298529755884
           }
         ],
-        "first_step": 2031,
-        "peak_loan": 1203.587175433839,
-        "loan_2039": 32.52814620649976,
-        "loan_2050": 441.06883841574495,
-        "receipts_w": 1.3508523401140444,
-        "benefits_w": 1.4,
+        "first_step": 2032,
+        "peak_loan": 1228.6298529755884,
+        "loan_2039": 42.04393724469851,
+        "loan_2050": 456.80758310943474,
+        "receipts_w": 1.3074284122848236,
+        "benefits_w": 1.3638548535345125,
         "at_cap_w": 1.3719717750980585,
         "at_start_w": 0.9684506647751001
       },
@@ -18865,42 +18865,42 @@
           },
           {
             "year": 2031,
-            "rate": 0.7,
-            "receipts": 96.94011059616086,
-            "benefits": 70.07732989000702,
-            "reserve": 88.81750793117405,
+            "rate": 0.6,
+            "receipts": 83.09152336813789,
+            "benefits": 52.55799741750527,
+            "reserve": 92.48825317565282,
             "loan": 0.0
           },
           {
             "year": 2032,
-            "rate": 0.8,
-            "receipts": 115.72386074048048,
-            "benefits": 117.11836062014838,
-            "reserve": 90.83768658522467,
+            "rate": 0.7,
+            "receipts": 101.25837814792041,
+            "benefits": 106.13851431200948,
+            "reserve": 91.16392104273244,
             "loan": 0.0
           },
           {
             "year": 2033,
-            "rate": 0.9,
-            "receipts": 135.98872207773755,
-            "benefits": 152.91935369693547,
-            "reserve": 77.39940130246731,
+            "rate": 0.8,
+            "receipts": 120.87886406910002,
+            "benefits": 145.2733860120887,
+            "reserve": 70.27428784842891,
             "loan": 0.0
           },
           {
             "year": 2034,
-            "rate": 1.0,
-            "receipts": 157.829375950866,
+            "rate": 0.9,
+            "receipts": 142.0464383557794,
             "benefits": 159.73125724279,
-            "reserve": 78.4732179366212,
+            "reserve": 55.29123472560008,
             "loan": 0.0
           },
           {
             "year": 2035,
-            "rate": 1.1,
-            "receipts": 181.34600000000003,
+            "rate": 1.0,
+            "receipts": 164.86,
             "benefits": 166.84660197379355,
-            "reserve": 95.98959785076404,
+            "reserve": 55.430359950396756,
             "loan": 0.0
           },
           {
@@ -18908,7 +18908,7 @@
             "rate": 1.1,
             "receipts": 188.24355828282594,
             "benefits": 173.19267060175173,
-            "reserve": 115.23554716505829,
+            "reserve": 72.90373695896048,
             "loan": 0.0
           },
           {
@@ -18916,7 +18916,7 @@
             "rate": 1.1,
             "receipts": 195.40346759773965,
             "benefits": 179.78011416066047,
-            "reserve": 135.89507362003917,
+            "reserve": 91.71322385927581,
             "loan": 0.0
           },
           {
@@ -18924,7 +18924,7 @@
             "rate": 1.1,
             "receipts": 202.83570655763782,
             "benefits": 186.6181134301026,
-            "reserve": 158.0517291277852,
+            "reserve": 111.93898698945164,
             "loan": 0.0
           },
           {
@@ -18932,7 +18932,7 @@
             "rate": 1.1,
             "receipts": 210.55063331543502,
             "benefits": 193.71619838381073,
-            "reserve": 181.79354527334985,
+            "reserve": 133.6655243998366,
             "loan": 0.0
           },
           {
@@ -18940,7 +18940,7 @@
             "rate": 1.1,
             "receipts": 218.55900000000003,
             "benefits": 201.08426147138812,
-            "reserve": 207.21326059131087,
+            "reserve": 156.98188666319703,
             "loan": 0.0
           },
           {
@@ -18948,7 +18948,7 @@
             "rate": 1.1,
             "receipts": 226.66656127693489,
             "benefits": 208.54358811410916,
-            "reserve": 235.04122432754863,
+            "reserve": 182.45722581802167,
             "loan": 0.0
           },
           {
@@ -18956,7 +18956,7 @@
             "rate": 1.1,
             "receipts": 235.07487681180132,
             "benefits": 216.27962240941164,
-            "reserve": 264.84481313842525,
+            "reserve": 209.79800308686188,
             "loan": 0.0
           },
           {
@@ -18964,7 +18964,7 @@
             "rate": 1.1,
             "receipts": 243.79510324228278,
             "benefits": 224.30262897348194,
-            "reserve": 296.7414955529343,
+            "reserve": 239.1165263086516,
             "loan": 0.0
           },
           {
@@ -18972,7 +18972,7 @@
             "rate": 1.1,
             "receipts": 252.83881106741686,
             "benefits": 232.62325319385312,
-            "reserve": 330.85516693942344,
+            "reserve": 270.53128845683705,
             "loan": 0.0
           },
           {
@@ -18980,7 +18980,7 @@
             "rate": 1.1,
             "receipts": 262.218,
             "benefits": 241.25253535431827,
-            "reserve": 367.3164848289995,
+            "reserve": 304.16729164235153,
             "loan": 0.0
           },
           {
@@ -18988,31 +18988,31 @@
             "rate": 1.1,
             "receipts": 271.77404665346523,
             "benefits": 250.04453469499143,
-            "reserve": 406.4554769499182,
+            "reserve": 340.31323915061375,
             "loan": 0.0
           },
           {
             "year": 2047,
-            "rate": 1.0,
-            "receipts": 256.0712232999743,
+            "rate": 1.1,
+            "receipts": 281.6783456299717,
             "benefits": 259.1569420773579,
-            "reserve": 422.6342857805752,
+            "reserve": 378.9642661497989,
             "loan": 0.0
           },
           {
             "year": 2048,
-            "rate": 0.9,
-            "receipts": 238.86293591196414,
+            "rate": 1.1,
+            "receipts": 291.94358833684504,
             "benefits": 268.6014341757669,
-            "reserve": 412.9271324690453,
+            "reserve": 420.2679634114592,
             "loan": 0.0
           },
           {
             "year": 2049,
-            "rate": 0.9,
-            "receipts": 247.56785075136654,
+            "rate": 1.0,
+            "receipts": 275.07538972374056,
             "benefits": 278.39011319921804,
-            "reserve": 401.67613082262994,
+            "reserve": 436.8724297194981,
             "loan": 0.0
           },
           {
@@ -19020,7 +19020,7 @@
             "rate": 0.9,
             "receipts": 256.59000000000003,
             "benefits": 288.5355223991784,
-            "reserve": 388.7686122161202,
+            "reserve": 425.6330890814282,
             "loan": 0.0
           },
           {
@@ -19028,7 +19028,7 @@
             "rate": 0.9,
             "receipts": 265.86655399651,
             "benefits": 298.967009804951,
-            "reserve": 374.1476580533861,
+            "reserve": 412.7644295728775,
             "loan": 0.0
           },
           {
@@ -19036,7 +19036,7 @@
             "rate": 0.9,
             "receipts": 275.4784852643484,
             "benefits": 309.7756290404268,
-            "reserve": 357.6350319710648,
+            "reserve": 398.08739070213284,
             "loan": 0.0
           },
           {
@@ -19044,7 +19044,7 @@
             "rate": 0.9,
             "receipts": 285.4379187708433,
             "benefits": 320.9750146345512,
-            "reserve": 339.09755221370506,
+            "reserve": 381.4727498938391,
             "loan": 0.0
           },
           {
@@ -19052,23 +19052,23 @@
             "rate": 0.9,
             "receipts": 295.7574178398995,
             "benefits": 332.5792940483553,
-            "reserve": 318.3941423044392,
+            "reserve": 362.78357804459404,
             "loan": 0.0
           },
           {
             "year": 2055,
-            "rate": 1.0,
-            "receipts": 340.5,
+            "rate": 0.9,
+            "receipts": 306.45000000000005,
             "benefits": 344.6031054960373,
-            "reserve": 329.4253992332869,
+            "reserve": 341.8748166567269,
             "loan": 0.0
           },
           {
             "year": 2056,
-            "rate": 1.1,
-            "receipts": 388.15888185905425,
+            "rate": 1.0,
+            "receipts": 352.8717107809584,
             "benefits": 357.1238983166454,
-            "reserve": 376.1241518443984,
+            "reserve": 353.87835254424743,
             "loan": 0.0
           },
           {
@@ -19076,7 +19076,7 @@
             "rate": 1.1,
             "receipts": 402.2622281833432,
             "benefits": 370.0996210271943,
-            "reserve": 426.170995824315,
+            "reserve": 402.86743636420897,
             "loan": 0.0
           },
           {
@@ -19084,7 +19084,7 @@
             "rate": 1.1,
             "receipts": 416.87800482119405,
             "benefits": 383.5468030286356,
-            "reserve": 479.7660997868571,
+            "reserve": 455.3544849833822,
             "loan": 0.0
           },
           {
@@ -19092,7 +19092,7 @@
             "rate": 1.1,
             "receipts": 432.02483039121097,
             "benefits": 397.48257430038734,
-            "reserve": 537.1206387543016,
+            "reserve": 511.54828195046565,
             "loan": 0.0
           },
           {
@@ -19100,16 +19100,16 @@
             "rate": 1.1,
             "receipts": 447.72200000000004,
             "benefits": 411.92468722172424,
-            "reserve": 598.4573715865952,
+            "reserve": 571.6690809402261,
             "loan": 0.0
           }
         ],
-        "first_step": 2031,
+        "first_step": 2032,
         "peak_loan": 0.0,
         "loan_2039": 0.0,
         "loan_2050": 0.0,
-        "receipts_w": 1.5445224351188833,
-        "benefits_w": 1.4,
+        "receipts_w": 1.4688295696945761,
+        "benefits_w": 1.3638548535345125,
         "at_cap_w": 1.775492885421017,
         "at_start_w": 0.9684506647751001
       },
@@ -19127,50 +19127,50 @@
           },
           {
             "year": 2031,
-            "rate": 0.7,
-            "receipts": 96.94011059616086,
-            "benefits": 70.07732989000702,
-            "reserve": 88.81750793117405,
+            "rate": 0.6,
+            "receipts": 83.09152336813789,
+            "benefits": 52.55799741750527,
+            "reserve": 92.48825317565282,
             "loan": 0.0
           },
           {
             "year": 2032,
-            "rate": 0.8,
-            "receipts": 115.72386074048048,
-            "benefits": 117.11836062014838,
-            "reserve": 90.83768658522467,
+            "rate": 0.7,
+            "receipts": 101.25837814792041,
+            "benefits": 106.13851431200948,
+            "reserve": 91.16392104273244,
             "loan": 0.0
           },
           {
             "year": 2033,
-            "rate": 0.9,
-            "receipts": 135.98872207773755,
-            "benefits": 152.91935369693547,
-            "reserve": 77.39940130246731,
+            "rate": 0.8,
+            "receipts": 120.87886406910002,
+            "benefits": 145.2733860120887,
+            "reserve": 70.27428784842891,
             "loan": 0.0
           },
           {
             "year": 2034,
-            "rate": 1.0,
-            "receipts": 157.829375950866,
+            "rate": 0.9,
+            "receipts": 142.0464383557794,
             "benefits": 159.73125724279,
-            "reserve": 78.4732179366212,
+            "reserve": 55.29123472560008,
             "loan": 0.0
           },
           {
             "year": 2035,
-            "rate": 1.1,
-            "receipts": 181.34600000000003,
+            "rate": 1.0,
+            "receipts": 164.86,
             "benefits": 166.84660197379355,
-            "reserve": 95.98959785076404,
+            "reserve": 55.430359950396756,
             "loan": 0.0
           },
           {
             "year": 2036,
-            "rate": 1.2,
-            "receipts": 205.3566090358101,
+            "rate": 1.1,
+            "receipts": 188.24355828282594,
             "benefits": 173.19267060175173,
-            "reserve": 132.34859791804246,
+            "reserve": 72.90373695896048,
             "loan": 0.0
           },
           {
@@ -19178,7 +19178,7 @@
             "rate": 1.2,
             "receipts": 213.16741919753414,
             "benefits": 179.78011416066047,
-            "reserve": 171.51997266421563,
+            "reserve": 109.47717545907031,
             "loan": 0.0
           },
           {
@@ -19186,7 +19186,7 @@
             "rate": 1.2,
             "receipts": 221.2753162446958,
             "benefits": 186.6181134301026,
-            "reserve": 213.67316330212765,
+            "reserve": 148.91889147889293,
             "loan": 0.0
           },
           {
@@ -19194,7 +19194,7 @@
             "rate": 1.2,
             "receipts": 229.69159998047454,
             "benefits": 193.71619838381073,
-            "reserve": 258.9867860132409,
+            "reserve": 191.40253919901718,
             "loan": 0.0
           },
           {
@@ -19202,7 +19202,7 @@
             "rate": 1.2,
             "receipts": 238.428,
             "benefits": 201.08426147138812,
-            "reserve": 307.649100240068,
+            "reserve": 237.11119920529828,
             "loan": 0.0
           },
           {
@@ -19210,39 +19210,39 @@
             "rate": 1.2,
             "receipts": 247.27261230211076,
             "benefits": 208.54358811410916,
-            "reserve": 360.7871038979566,
+            "reserve": 286.9455066486821,
             "loan": 0.0
           },
           {
             "year": 2042,
-            "rate": 1.1,
-            "receipts": 235.07487681180132,
+            "rate": 1.2,
+            "receipts": 256.4453201583287,
             "benefits": 216.27962240941164,
-            "reserve": 396.48009656452155,
+            "reserve": 340.55051532375126,
             "loan": 0.0
           },
           {
             "year": 2043,
-            "rate": 1.0,
-            "receipts": 221.63191203843886,
+            "rate": 1.1,
+            "receipts": 243.79510324228278,
             "benefits": 224.30262897348194,
-            "reserve": 412.3788263372994,
+            "reserve": 375.9929318479668,
             "loan": 0.0
           },
           {
             "year": 2044,
-            "rate": 0.9,
-            "receipts": 206.86811814606833,
+            "rate": 1.0,
+            "receipts": 229.85346460674256,
             "benefits": 232.62325319385312,
-            "reserve": 405.93776709169833,
+            "reserve": 390.83305803581396,
             "loan": 0.0
           },
           {
             "year": 2045,
-            "rate": 0.8,
-            "receipts": 190.704,
+            "rate": 0.9,
+            "receipts": 214.54200000000003,
             "benefits": 241.25253535431827,
-            "reserve": 374.40163563361057,
+            "reserve": 382.4274860472159,
             "loan": 0.0
           },
           {
@@ -19250,7 +19250,7 @@
             "rate": 0.8,
             "receipts": 197.6538521116111,
             "benefits": 250.04453469499143,
-            "reserve": 339.75624387589176,
+            "reserve": 348.162490730532,
             "loan": 0.0
           },
           {
@@ -19258,7 +19258,7 @@
             "rate": 0.8,
             "receipts": 204.85697863997942,
             "benefits": 259.1569420773579,
-            "reserve": 301.5595043125461,
+            "reserve": 310.36417703125994,
             "loan": 0.0
           },
           {
@@ -19266,7 +19266,7 @@
             "rate": 0.8,
             "receipts": 212.32260969952367,
             "benefits": 268.6014341757669,
-            "reserve": 259.573515646735,
+            "reserve": 268.7954981823623,
             "loan": 0.0
           },
           {
@@ -19274,7 +19274,7 @@
             "rate": 0.9,
             "receipts": 247.56785075136654,
             "benefits": 278.39011319921804,
-            "reserve": 241.05410416799188,
+            "reserve": 250.71317550481237,
             "loan": 0.0
           },
           {
@@ -19282,7 +19282,7 @@
             "rate": 1.0,
             "receipts": 285.1,
             "benefits": 288.5355223991784,
-            "reserve": 249.04367924719725,
+            "reserve": 259.1605558222016,
             "loan": 0.0
           },
           {
@@ -19290,7 +19290,7 @@
             "rate": 1.1,
             "receipts": 324.9480104401789,
             "benefits": 298.967009804951,
-            "reserve": 286.86257763416825,
+            "reserve": 297.4603439503776,
             "loan": 0.0
           },
           {
@@ -19298,7 +19298,7 @@
             "rate": 1.2,
             "receipts": 367.30464701913115,
             "benefits": 309.7756290404268,
-            "reserve": 358.02715493764504,
+            "reserve": 369.1286693290008,
             "loan": 0.0
           },
           {
@@ -19306,7 +19306,7 @@
             "rate": 1.2,
             "receipts": 380.58389169445763,
             "benefits": 320.9750146345512,
-            "reserve": 434.6542870494795,
+            "reserve": 446.28349438470605,
             "loan": 0.0
           },
           {
@@ -19314,7 +19314,7 @@
             "rate": 1.2,
             "receipts": 394.3432237865327,
             "benefits": 332.5792940483553,
-            "reserve": 517.0788214775728,
+            "reserve": 529.2608048068914,
             "loan": 0.0
           },
           {
@@ -19322,7 +19322,7 @@
             "rate": 1.1,
             "receipts": 374.55,
             "benefits": 344.6031054960373,
-            "reserve": 571.6042406674303,
+            "reserve": 584.3652753242184,
             "loan": 0.0
           },
           {
@@ -19330,7 +19330,7 @@
             "rate": 1.0,
             "receipts": 352.8717107809584,
             "benefits": 357.1238983166454,
-            "reserve": 594.5311256784998,
+            "reserve": 607.8989317026653,
             "loan": 0.0
           },
           {
@@ -19338,7 +19338,7 @@
             "rate": 0.9,
             "receipts": 329.12364124091715,
             "benefits": 370.0996210271943,
-            "reserve": 581.8243633795757,
+            "reserve": 595.8277919969144,
             "loan": 0.0
           },
           {
@@ -19346,7 +19346,7 @@
             "rate": 0.8,
             "receipts": 303.18400350632294,
             "benefits": 383.5468030286356,
-            "reserve": 529.1265905605281,
+            "reserve": 543.795864836831,
             "loan": 0.0
           },
           {
@@ -19354,7 +19354,7 @@
             "rate": 0.8,
             "receipts": 314.1998766481534,
             "benefits": 397.48257430038734,
-            "reserve": 471.0032058876215,
+            "reserve": 486.3699859579653,
             "loan": 0.0
           },
           {
@@ -19362,16 +19362,16 @@
             "rate": 0.8,
             "receipts": 325.616,
             "benefits": 411.92468722172424,
-            "reserve": 407.0901368083153,
+            "reserve": 423.187588207924,
             "loan": 0.0
           }
         ],
-        "first_step": 2031,
+        "first_step": 2032,
         "peak_loan": 0.0,
         "loan_2039": 0.0,
         "loan_2050": 0.0,
-        "receipts_w": 1.6169800138237596,
-        "benefits_w": 1.4,
+        "receipts_w": 1.5241740976464682,
+        "benefits_w": 1.3638548535345125,
         "at_cap_w": 1.9369013295502002,
         "at_start_w": 0.9684506647751001
       }
@@ -20761,8 +20761,8 @@
     "models/tools/fiscal-recovery/assumptions.json": "cd63d4a56ae602646cce31c61ccd848ebb3d9635244e1f35dab8c42aab47532b",
     "models/data/inputs/education-adoption.json": "1d23c2bc69f16550ae2e5e1695cf5a89c47db3c21f682386be60e420a8c7613f",
     "models/tools/budget/engine/fiscal-model.py": "2013791779751075467c6d3c265583063ff8a69f1cda7cae064b9ce08b256d56",
-    "models/tools/budget/engine/funds-model.py": "956dd43489e803da930d053bbcf7951e39677afa95cb35a0aa2a0c2bb84bca4c",
-    "models/tools/household/d3.py": "cfc46267eca2a3ac4e4d52f6fe79085166b3e4ae9d807235f930036fd738127e",
+    "models/tools/budget/engine/funds-model.py": "c0a1944b2722a3ea37921a05d925efaa8925a265e2c76ca12696929fc471b682",
+    "models/tools/household/d3.py": "8fb6d4d18da1d0ac0c0c994c9ee490ab76645cf04581180b854575b88613cc1d",
     "models/tools/household/provisions.py": "aa506b70779a4b85088f8e0783774d3cbe0c733d0c8d1b65a05ba275bb02f9ef",
     "models/tools/inputs.py": "b3729bfe51f592a0b9540e0bd9fd2ab42081e439a470ed13ed6e97aa706df96b",
     "models/tools/budget/engine/fiscal-profiles.py": "fc33a46ecb2ddeeb6e4d5ec74089ea7f9526e5da21702518f0eebd0959a9343d",
@@ -20773,7 +20773,7 @@
     "legacy/sources/education-transforming-education-act-analysis-and-trust-fund.md": "650339290894199f44c0450abfc89292fb9537810baf5aed5f0ce5fbd914625c",
     "models/data/inputs/capacity-funding.csv": "f673162cb5b44d47401e6b9fc3a5aaa07fa7d0b94d8f203ab5aee6965f352a3f",
     "models/data/inputs/carbon-parameters.csv": "1209e9fbd89f3e64c82a1af263c00fe73cf12db399b0503ca26d226e4609732f",
-    "models/data/inputs/decided-revenue.csv": "58d23a7949ccd59271ac36185a7c0f0341abe0ccabc00c73a07472ecb8cd2c1e",
+    "models/data/inputs/decided-revenue.csv": "813428271f06763ec4ac2d20151682f0e7426e9607938ecdcf0104324a701962",
     "models/data/inputs/excise-offset.csv": "8cc362a5d923b38517a704cfe767364da99bb14871aec80a30ded64c8b337141",
     "models/data/inputs/fiscal-after.csv": "117df2f5b06dd812c977485d678ce63659052700fde4481ca6300f848c33b882",
     "models/data/inputs/fiscal-components.csv": "00368d23575a6d3b2bf62006beafc7acd65be3a8301990f2a75513420e759b05",
@@ -20781,7 +20781,7 @@
     "models/data/inputs/fiscal-profiles.csv": "2bcd4b85df2ad48faa66f390481368c19680fc14487bb72dac418e0dbb7bfd91",
     "models/data/inputs/fiscal-years.csv": "343e512278e896774ba87f681b5afd577eabc9339144cb1029526351674281a3",
     "models/data/inputs/funds-hi-rates.csv": "2255534360d5f7ef1edbc72078f92fd50d9ee3103fc55c20edd3c7f050c4e776",
-    "models/data/inputs/funds-parameters.csv": "c5218b257f36988a4a8f3f26f0914c7948424e9f0b93249c874a9548177391cb",
+    "models/data/inputs/funds-parameters.csv": "0c4c78b2b44a1bd37f34464b9de8c124d62796824daf8ee1afd75da0e2baa4ea",
     "models/data/inputs/funds-ss-economics.csv": "06da6a41f50be9c8d35a319b70fe33bc1cc5563bc19b54623b59291499eee657",
     "models/data/inputs/funds-ss-hx.csv": "9e65b52aa53e7ef1223bd1566212465e04777d95d27cdd299f9c3147990457eb",
     "models/data/inputs/funds-ss-offbudget.csv": "07aa1ce89fed5d9a57ad25a3d095a7467872ed03036ce0baa5c497963a4db60a",
@@ -20789,15 +20789,15 @@
     "models/data/inputs/funds-ss-rates.csv": "c6388ac3a0688374d3e9a5accfcaff2ab1e5a336f530df447fe3cc6166cf5d1e",
     "models/data/inputs/funds-ss-ssa-runs.csv": "e8395c782c528874d5d9197564e485285e8fffa42d21c5729d843d8e5948a9e9",
     "models/data/inputs/funds-ss-ssa-summary.csv": "48c6b349c6ea9db6f9c817c861b828a1128a8d86a00d2750241e50a4542a1c42",
-    "models/data/inputs/incidence-keys.csv": "60a8487897e4bec1d27a0afcbb3f281203295f7bb883a6ec039cd3f7c041f2f9",
-    "models/data/inputs/incidence-phase-in.csv": "df5d742b8c2647e748e719d50904beb2e4eb1afeed3fe7510d463eb8bb8411bd",
-    "models/data/inputs/incidence-rows.csv": "f352ed44e225418fd3f02ae4e6b7f5a61ab07ae074a97691d15b1c71fa643079",
+    "models/data/inputs/incidence-keys.csv": "593be43c09e421de2e67cc14d9e15a3fa59ef41fee58d125fea0125f6ba10802",
+    "models/data/inputs/incidence-phase-in.csv": "4b35e4dfa65f7c099752d74e92463fb8dd5d3c564189a1d75fe496c4d6f27e43",
+    "models/data/inputs/incidence-rows.csv": "4e59145068ddd6bca9137bf71b791d1ae9acef00432f4d67fdffc4b1d59133dc",
     "models/data/inputs/ledger-bills.csv": "9311e3d6f90a8b93a5b4686268365d12921f98c6775b2999eb2d79eec5b0491b",
     "models/data/inputs/ledger-conflicts.csv": "0859546aabb45c1157d860ccc0555cf53b541170e9328f72b6707ba1c19c4cff",
     "models/data/inputs/ledger-cuts.csv": "1bbdea586037a37cf20d43d61b81b1ba8751b2236d4ec600b97b10c3bb308f0a",
     "models/data/inputs/ledger-dynamic.csv": "a82113e9237ea735b6fe885d433a8ff7901bae340926bdb5b94dccc361c2ebdb",
     "models/data/inputs/ledger-revenue.csv": "c743f392e6d49a09f2ee9243e4d6c3184c2b940934fe340c8fc4166954817780",
-    "models/data/inputs/settlement-paths.csv": "5203f5caad3d725261e11a94b8eae83c9d1bd90b613516cfc6448075d18b5334",
+    "models/data/inputs/settlement-paths.csv": "d1ffa3a739880ec61e730a44c478f04eaefcefa34bf353c93960d46ee12d241c",
     "models/data/inputs/votes-bills.csv": "b789257ed53185ba61bad385bddf7714686d4075ccd2d09064ad8585392db0f4",
     "models/data/inputs/votes-senate.csv": "2ba0d75a064e7c62b69b3e6138374ded3aba32a1bf55f23105c9380f78423611"
   }

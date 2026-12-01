@@ -35,8 +35,10 @@ class FiscalPath(unittest.TestCase):
         # DEC-2026-11-30-01): 114.5 and 110.2 before it.
         # And R22's tier-3 booking (DEC-2026-12-01-01 to -04: FAM-1E, G31P, APP-29, the leave and education funds'
         # first years): 115.1 and 110.8 before it.
-        self.assertEqual(round(sim[2040]['debt_gdp'], 1), 115.2)
-        self.assertEqual(round(sim[2056]["debt_gdp"], 1), 111.1)  # VAT remains 2.88%; the 110% goal is not met.
+        # And the December 1 household goals (DEC-2026-12-01-07, -08, -12: the narrow C2 credit, D3's exemption, leave
+        # by calendar year): 115.2 and 111.1 before them.
+        self.assertEqual(round(sim[2040]['debt_gdp'], 1), 115.8)
+        self.assertEqual(round(sim[2056]["debt_gdp"], 1), 113.0)  # VAT remains 2.88%; the 110% goal is not met.
 
     def test_r_minus_g_readings(self):
         for t in (-0.5, 1.5):

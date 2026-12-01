@@ -874,6 +874,18 @@ def unified_spec(R, S=5.0, lo=1.38, hi=2.00, form="quadratic", h1b=0.0):
     return dict(R=R, S=S, lo=lo, hi=hi, form=form, h1b=h1b)
 
 
+def booked_exemption():
+    """The health contribution's low-income exemption as booked (`models/data/inputs/settlement.json`,
+    health_contribution_exemption): nothing at or below `lo` times poverty, the full base rate from `hi`, one steady rate
+    between ('linear'). DEC-2026-11-15-12 set 138% to 250%; Espen's December 1 answer D3 moves it to 200% to 300%
+    (the Medicaid and CHIP cliff), booked as settlement item S18. Returns unified_spec's keyword arguments."""
+    import json
+    from pathlib import Path
+    d = json.loads((Path(__file__).resolve().parents[2] / "models/data/inputs/settlement.json").read_text())
+    e = d.get("health_contribution_exemption", {})
+    return dict(lo=float(e.get("lo", 1.38)), hi=float(e.get("hi", 2.5)), form="linear")
+
+
 def poverty(persons):
     return fpl200(max(persons, 1)) / 2
 

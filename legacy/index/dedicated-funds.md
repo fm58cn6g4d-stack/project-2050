@@ -63,9 +63,9 @@ The contribution starts at 0.60% of covered payroll in 2030 (Trustees' taxable p
 
 | Take-up case | Mature cost (% of payroll) | First step-up | Rate 2035 / 2039 / 2050 | Receipts 2030-39 | Benefits 2030-39 | Treasury loan owed 2039 / 2050 ($B) |
 | --- | --- | --- | --- | --- | --- | --- |
-| low | 0.43% | never | 0.60% / 0.60% / 0.60% | $0.95T | $0.60T | 0 / 0 |
-| mid | 0.65% | 2036 | 0.60% / 0.70% / 0.60% | $1.02T | $0.90T | 0 / 0 |
-| high | 1.01% | 2031 | 1.10% / 1.10% / 0.90% | $1.54T | $1.40T | 0 / 0 |
+| low | 0.43% | never | 0.60% / 0.60% / 0.60% | $0.95T | $0.58T | 0 / 0 |
+| mid | 0.65% | 2039 | 0.60% / 0.70% / 0.60% | $0.97T | $0.88T | 0 / 0 |
+| high | 1.01% | 2032 | 1.00% / 1.10% / 0.90% | $1.47T | $1.36T | 0 / 0 |
 
 **Reading.** At low and middle take-up the fund pays its way at or near 0.60%. At high take-up the mature cost (1.01% of payroll) is below the 1.10% ceiling (Espen, October 26), so the rate steps up to cover it and the Treasury loan is a bridge: it peaks at $0B, is $0B in FY2039 (the domain file's about $120B, estimate) and is repaid by 2040. A benefit adjustment or the general-fund backstop (FAM-3E) is needed only if the mature cost rises above the ceiling.
 

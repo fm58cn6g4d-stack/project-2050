@@ -319,7 +319,7 @@ class LegacyReproduction(unittest.TestCase):
         led = P.default_ledger()      # build/ledger.json if there is one, else the committed snapshot
         D = d3.D3.load(led)
         for rid, label, side, amt, parts, basis in D.ROWS:
-            if rid in ("C1P", "CB1", "CLIW", "CLIL", "E2d", "E1h") or not amt:
+            if rid in ("C1P", "CB1", "CLIW", "CLIL", "E1h") or not amt:
                 continue                                              # the climate account's own paths
             self.assertAlmostEqual(sum(D.annual_fraction(rid, amt, y) for y in d3.YRS), amt, places=9, msg=rid)
 
