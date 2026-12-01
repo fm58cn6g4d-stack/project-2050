@@ -12,7 +12,7 @@ Reads the ledger through `ledger.py` and GDP and the GDP price index through the
 (`data.py`, the only place nominal figures become real dollars or shares of GDP). Values on the page
 are rounded to $1 million; the ledger CSV keeps $1,000.
 """
-import argparse, collections, json, os, sys
+import argparse, collections, csv, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -127,6 +127,14 @@ def explorer_data():
     labels = {c["category"]: c["label"] for c in D.categories("baseline")}
     receipts = L.total(L.lines("receipt"))
     m = json.load(open(os.path.join(L.DIR, "manifest.json")))
+    # The booked plan's change in net interest (the debt engine's interest on the plan's path less its
+    # interest on current law; recovery-budget-paths.csv, case "mixed"): a named line in the all-accounts
+    # view, so "with the plan" is the whole plan, not primary changes with interest held at current law.
+    interest_change = {}
+    with open(os.path.join(L.ROOT, "models", "data", "recovery-budget-paths.csv"), newline="") as f:
+        for r in csv.DictReader(f):
+            if r["case"] == "mixed" and BL.PROJ_FIRST <= int(r["year"]) <= BL.PROJ_LAST:
+                interest_change[int(r["year"])] = (float(r["interest_bn"]) - float(r["baseline_interest_bn"])) * 1000
     return {
         "meta": {"years": YEARS, "hist_last": BL.HIST_LAST, "proj_last": BL.PROJ_LAST, "version": m["version"],
                  "baseline": m["baseline"], "unit": "USD million, nominal",
@@ -135,6 +143,7 @@ def explorer_data():
         "categories": [[c, labels[c]] for c in D.CATS_OUT],
         "accounts": rows, "bridges": bridges, "groups": list(groups.values()),
         "unallocated_plan": _arr(unalloc),
+        "plan_interest_change": _arr(interest_change),
         "totals": {"outlays": _arr({y: base[y]["out_total"] * 1000 for y in YEARS}),
                    "receipts": _arr(receipts)},
         "plan_policies_allocated": sorted(set(plan_lines)),

@@ -295,6 +295,13 @@ class Explorer(unittest.TestCase):
                 continue
             s = sum((a[10][i] or 0) for a in d["accounts"] if a[10]) + (d["unallocated_plan"][i] or 0)
             self.assertAlmostEqual(s, out.get(y, 0), delta=20, msg="FY%d" % y)
+        # with the interest change, the all-accounts plan is the whole-federal report's booked plan
+        with open(os.path.join(ROOT, "models", "data", "whole-federal-budget.csv"), newline="") as f:
+            wf = {int(r["year"]): r for r in csv.DictReader(f) if r["scenario"] == "plan_minus_current_law"}
+        for i, y in enumerate(Y):
+            if y in wf:
+                s = sum((a[10][i] or 0) for a in d["accounts"] if a[10]) + d["unallocated_plan"][i] + d["plan_interest_change"][i]
+                self.assertAlmostEqual(s, float(wf[y]["total_spending_bn"]) * 1000, delta=20, msg="FY%d" % y)
 
     def test_every_group_member_is_on_the_page(self):
         keys = {a[0] for a in self.data["accounts"]}
