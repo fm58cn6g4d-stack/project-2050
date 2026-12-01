@@ -4,7 +4,7 @@
 Role: writes `account-explorer.html`, one self-contained page that shows federal funding by budget
 account and by program group over time: recorded history FY2010-2025, CBO's current-law projection
 FY2026-2036, and the booked Project 2050 plan where a change is allocated to an account. It exports
-what it shows as CSV and JSON. Status: R24.3 (proposed new accounts beside CBO's). Generated; never edit the page by hand.
+what it shows as CSV and JSON. Status: R24.3b (the OMB-to-CBO account crosswalk; groups filtered by outcome). Generated; never edit the page by hand.
 
   python3 models/tools/budget/accounts/build_explorer.py [--out FILE]
 
@@ -12,7 +12,7 @@ Reads the ledger through `ledger.py` and GDP and the GDP price index through the
 (`data.py`, the only place nominal figures become real dollars or shares of GDP). Values on the page
 are rounded to $1 million; the ledger CSV keeps $1,000.
 """
-import argparse, collections, csv, json, os, sys
+import argparse, collections, csv, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -136,9 +136,20 @@ def explorer_data():
     rows.sort(key=lambda r: -abs(r[8][YEARS.index(2026)] or r[8][YEARS.index(2025)] or 0))
     groups = collections.OrderedDict()
     for g in L.groups():
-        e = groups.setdefault(g["group_id"], {"id": g["group_id"], "label": g["label"], "members": [], "basis": []})
+        e = groups.setdefault(g["group_id"], {"id": g["group_id"], "label": g["label"], "members": [], "basis": [],
+                                              "outcomes": [o for o in g["outcome_id"].split(";") if o]})
         e["members"].append(["%s:%s" % (g["federal_account"], g["bea_category"]), float(g["share"])])
         e["basis"].append(g["basis"])
+    # The OMB-to-CBO crosswalk: for each account that carries crosswalked history, where that history comes from
+    xw = collections.defaultdict(list)
+    for r in L.crosswalk():
+        xw[r["cbo_account"]].append([r["omb_account"], float(r["share"]), r["rule"]])
+    outcomes = []
+    with open(os.path.join(L.ROOT, "charter", "outcomes.md")) as f:
+        for line in f:
+            m = re.match(r"\| (OUT-\d\d) \| ([^|]+?) \|", line)
+            if m:
+                outcomes.append([m.group(1), m.group(2)])
     gdp, defl = D.gdp(), D.deflator("gdp_price_index")
     base = D.adopted_baseline()
     labels = {c["category"]: c["label"] for c in D.categories("baseline")}
@@ -151,6 +162,7 @@ def explorer_data():
                 usa[r["federal_account"]].append([int(r["fiscal_year"]), int(round(float(r["obligations"]))),
                                                   int(round(float(r["gross_outlays"])))])
     shown = {a[0].split(":")[0] for a in rows}
+    shown_keys = {a[0] for a in rows}
     # The booked plan's change in net interest (the debt engine's interest on the plan's path less its
     # interest on current law; recovery-budget-paths.csv, case "mixed"): a named line in the all-accounts
     # view, so "with the plan" is the whole plan, not primary changes with interest held at current law.
@@ -165,7 +177,8 @@ def explorer_data():
                  "gdp": [round(gdp[y] * 1000) for y in YEARS],
                  "deflator": [round(defl[y] / defl[2026], 6) for y in YEARS]},
         "categories": [[c, labels[c]] for c in D.CATS_OUT],
-        "accounts": rows, "bridges": bridges, "groups": list(groups.values()),
+        "accounts": rows, "bridges": bridges, "groups": list(groups.values()), "outcomes": outcomes,
+        "crosswalk": {k: v for k, v in sorted(xw.items()) if k in shown_keys},
         "unallocated_plan": _arr(unalloc),
         "plan_interest_change": _arr(interest_change),
         "totals": {"outlays": _arr({y: base[y]["out_total"] * 1000 for y in YEARS}),

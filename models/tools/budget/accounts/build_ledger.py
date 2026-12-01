@@ -12,7 +12,9 @@ OMB's public budget database (FY2027 Budget, April 2026), actual years FY2010-20
 budget authority by account. Receipts: the adopted baseline's five receipt categories. Bridges:
 FY2026 preliminary actuals, the tariff adjustments ADJ-T1 and ADJ-T2, and the gap between OMB's
 account history and CBO's historical categories. Every bridge is a named line with
-`residual_flag` = 1; nothing is spread over accounts.
+`residual_flag` = 1; nothing is spread over accounts. The account crosswalk (`crosswalk.csv`, R24.3b) sets
+`series_account` on OMB history lines where OMB and CBO number a program differently, splitting a line by
+shares where one OMB account became several CBO accounts; it moves no money between years or categories.
 
   python3 models/tools/budget/accounts/build_ledger.py                    # write to models/data/budget/accounts/
   python3 models/tools/budget/accounts/build_ledger.py --out DIR          # write somewhere else
@@ -29,7 +31,7 @@ sys.path.insert(0, BUDGET)
 import data as D            # noqa: E402  the budget data layer's loader (adopted baseline, categories)
 import build_data as B      # noqa: E402  its stdlib xlsx reader
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 DATA = os.path.join(ROOT, "models", "data")
 OUT_DEFAULT = os.path.join(DATA, "budget", "accounts")
 CBO_FILE = os.path.join(DATA, "cbo", "budget_spending_detail_annual_fy_2026-02.csv")
@@ -37,6 +39,8 @@ OMB_OUTLAYS = os.path.join(DATA, "budget", "omb", "outlays_fy2027.xlsx")
 OMB_BA = os.path.join(DATA, "budget", "omb", "budauth_fy2027.xlsx")
 AUDIT = os.path.join(ROOT, "legacy", "sources", "recovery-budget-audit.csv")
 POLICY_ACCOUNTS = os.path.join(OUT_DEFAULT, "policy-accounts.csv")
+CROSSWALK = os.path.join(OUT_DEFAULT, "crosswalk.csv")
+BREAK_FLOOR = 50.0                       # $ millions: the size at which an unmatched start or stop is listed
 GROUPS = os.path.join(OUT_DEFAULT, "groups.csv")
 # The OMB files as downloaded on 2026-12-01 from whitehouse.gov (supplemental materials, FY2027 Budget)
 OMB_SHA256 = {
@@ -57,7 +61,7 @@ CBO_CAT_CODE = {"Defense": "DEF", "Nondefense": "NDF", "Other Spending": "OTH", 
 HEALTH_OTHER_ACCOUNTS = {"075-0515", "020-0949", "075-5733"}
 
 COLUMNS = ["line_id", "kind", "status", "legal_status", "source_id", "source_vintage", "basis", "unit",
-           "price_basis", "sign", "account_id", "federal_account", "bea_category", "cbo_category",
+           "price_basis", "sign", "account_id", "federal_account", "series_account", "bea_category", "cbo_category",
            "mod_category", "function", "subfunction", "agency", "bureau", "title", "on_off_budget",
            "policy_id", "allocation_share", "residual_flag", "note"] + ["FY%d" % y for y in YEARS]
 
@@ -222,6 +226,109 @@ def omb_lines(path, kind):
             ln["FY%d" % y] = format((v / 1000).normalize(), "f") if v else "0"
         lines.append(ln)
     return lines
+
+
+# ---------------------------------------------------------------- the OMB-to-CBO account crosswalk
+def _key(ln):
+    """The explorer's account key: series (or federal) account plus BEA category (ledger.account_key)."""
+    fa = ln["series_account"] or ln["federal_account"] or ln["account_id"] or ln["line_id"].rsplit("-", 1)[0]
+    return "%s:%s" % (fa, ln["bea_category"])
+
+
+def read_crosswalk(path=None):
+    """crosswalk.csv as {omb key: [(cbo key, Decimal share, rule, basis, source)]}. Each OMB account's shares are in
+    (0, 1] and add to exactly 1; a row never changes BEA category; every row has a basis and a source."""
+    out = collections.OrderedDict()
+    with open(path or CROSSWALK, newline="") as f:
+        for r in csv.DictReader(f):
+            sh = Decimal(r["share"])
+            if not (0 < sh <= 1) or not r["basis"].strip() or not r["source"].strip():
+                raise SystemExit("crosswalk.csv: bad share, basis or source: %s" % r)
+            if r["omb_account"].split(":")[1] != r["cbo_account"].split(":")[1]:
+                raise SystemExit("crosswalk.csv: a row changes BEA category: %s" % r)
+            out.setdefault(r["omb_account"], []).append((r["cbo_account"], sh, r["rule"], r["basis"], r["source"]))
+    for k, rows in out.items():
+        if sum(x[1] for x in rows) != 1:
+            raise SystemExit("crosswalk.csv: %s shares add to %s, not 1" % (k, sum(x[1] for x in rows)))
+        if len({x[0] for x in rows}) != len(rows):
+            raise SystemExit("crosswalk.csv: %s names a CBO account twice" % k)
+    return out
+
+
+def apply_crosswalk(spine, hist, xw=None):
+    """OMB history lines, re-keyed by the crosswalk: a line of a crosswalked OMB account carries the CBO account it
+    continues as in `series_account` (its own `federal_account` and `account_id` are kept); a split line becomes one
+    line per CBO account, its amounts times the share, the last part taking the rounding so the parts add back to
+    the line exactly. Category, function and years are the line's own, so no money moves between them."""
+    xw = read_crosswalk() if xw is None else xw
+    cbo_keys = {_key(l) for l in spine}
+    hist_keys = {_key(l) for l in hist}
+    bad = sorted({k for k in xw if k not in hist_keys} | {c for v in xw.values() for c, *_ in v if c not in cbo_keys})
+    if bad:
+        raise SystemExit("crosswalk.csv names accounts the ledger does not have: %s" % bad[:10])
+    out = []
+    for ln in hist:
+        rows = xw.get(_key(ln))
+        if not rows:
+            out.append(ln)
+            continue
+        rows = sorted(rows, key=lambda x: (x[1], x[0]))         # the largest share last: it takes the rounding
+        stem, sfx = ln["line_id"].rsplit("-", 1)
+        done = {y: Decimal(0) for y in YEARS}
+        for i, (cbo, sh, rule, basis, src) in enumerate(rows):
+            part = dict(ln)
+            acct = cbo.split(":")[0]
+            part.update(series_account=acct, allocation_share=format(sh.normalize(), "f"),
+                        note="Crosswalk (%s, share %s): continues as CBO's %s. %s. Source: %s"
+                             % (rule, format(sh.normalize(), "f"), cbo, basis, src))
+            if len(rows) > 1:
+                part["line_id"] = "%s-XW-%s-%s" % (stem, acct, sfx)
+            for y in YEARS:
+                v = ln["FY%d" % y]
+                if v == "":
+                    continue
+                if i == len(rows) - 1:
+                    x = Decimal(v) - done[y]
+                else:
+                    x = (Decimal(v) * sh).quantize(Decimal("0.001"))
+                    done[y] += x
+                part["FY%d" % y] = fmt(float(x)) if x else "0"
+            out.append(part)
+    return out
+
+
+def unmatched(spine, hist):
+    """Accounts of at least $50M that start in FY2026 (CBO only) or stop after FY2025 (OMB only) once the crosswalk
+    is applied, outlays: what the crosswalk does not (yet) join, listed rather than guessed."""
+    def agg(lines, y):
+        d = collections.OrderedDict()
+        for l in lines:
+            if l["kind"] != "outlay":
+                continue
+            e = d.setdefault(_key(l), {"l": l, "v": Decimal(0), "y": collections.defaultdict(Decimal)})
+            for yy in (2024, 2025, 2026):
+                if l["FY%d" % yy] != "":
+                    e["y"][yy] += Decimal(l["FY%d" % yy])
+            e["v"] = e["y"][y]
+        return d
+    c, h = agg(spine, 2026), agg(hist, 2025)
+    # an account with budget authority but no outlays on the other side (new money not yet spent) is not a break
+    keys = {"c": {_key(l) for l in spine}, "h": {_key(l) for l in hist}}
+    rows = []
+    for side, mine, other in (("projection_only", c, keys["h"]), ("history_only", h, keys["c"])):
+        for k, e in mine.items():
+            if k in other or abs(e["v"]) < Decimal(BREAK_FLOOR):
+                continue
+            l = e["l"]
+            kind = ("net_interest" if l["bea_category"] == "net_interest" else
+                    "receipt_or_pseudo_account" if (k.split(":")[0].count("-") > 1 or l["title"].lower().startswith(("receipt", "rcpt"))) else
+                    "program_account")
+            rows.append([side, k, kind, l["agency"], l["bureau"], l["title"],
+                         fmt(float(e["y"][2024])) if side == "history_only" else "",
+                         fmt(float(e["y"][2025])) if side == "history_only" else "",
+                         fmt(float(e["y"][2026])) if side == "projection_only" else ""])
+    rows.sort(key=lambda r: (r[0], -abs(float(r[7] or r[8] or 0)), r[1]))
+    return ["side", "account_key", "kind", "agency", "bureau", "title", "FY2024", "FY2025", "FY2026"], rows
 
 
 # ---------------------------------------------------------------- receipts and bridges
@@ -614,7 +721,7 @@ def render(cols, rows):
 
 def build(audit_path=AUDIT):
     spine = cbo_lines()
-    hist = omb_lines(OMB_OUTLAYS, "outlay") + omb_lines(OMB_BA, "budget_authority")
+    hist = apply_crosswalk(spine, omb_lines(OMB_OUTLAYS, "outlay") + omb_lines(OMB_BA, "budget_authority"))
     other = receipt_and_bridge_lines(spine, hist)
     ledger = spine + hist + other
     ids = [l["line_id"] for l in ledger]
@@ -626,14 +733,15 @@ def build(audit_path=AUDIT):
         "ledger.csv": render(COLUMNS, ledger),
         "reconciliation.csv": render(*reconciliation(spine, hist, other)),
         "policy-layer.csv": render(plan_cols, plan),
+        "crosswalk-unmatched.csv": render(*unmatched(spine, hist)),
     }
-    inputs = [CBO_FILE, OMB_OUTLAYS, OMB_BA, POLICY_ACCOUNTS, NEW_ACCOUNTS, GROUPS,
+    inputs = [CBO_FILE, OMB_OUTLAYS, OMB_BA, CROSSWALK, POLICY_ACCOUNTS, NEW_ACCOUNTS, GROUPS,
               os.path.join(DATA, "budget", "post-february.csv"), os.path.join(DATA, "budget", "categories.csv"),
               os.path.join(DATA, "fiscal-baseline.csv")] + [
               os.path.join(DATA, "inputs", n) for n in ("fiscal-components.csv", "fiscal-years.csv", "fiscal-after.csv",
                                                         "fiscal-profiles.csv")]
     manifest = {
-        "ledger": "MOD-budget account ledger (R24.2; policy-to-account allocations, R24.3)", "version": VERSION, "unit": UNIT,
+        "ledger": "MOD-budget account ledger (R24.2; policy-to-account allocations, R24.3; account crosswalk, R24.3b)", "version": VERSION, "unit": UNIT,
         "years": {"history": [HIST_FIRST, HIST_LAST], "projection": [PROJ_FIRST, PROJ_LAST], "plan": [PROJ_FIRST, PLAN_LAST]},
         "baseline": "adopted: CBO February 2026, FY2026 preliminary actuals, ADJ-T1 and ADJ-T2 (models/data/fiscal-baseline.csv)",
         "lines": dict(collections.Counter("%s:%s" % (l["kind"], l["status"]) for l in ledger + plan)),

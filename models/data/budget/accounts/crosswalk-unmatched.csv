@@ -1,0 +1,403 @@
+side,account_key,kind,agency,bureau,title,FY2024,FY2025,FY2026
+history_only,009-38-800410:mandatory,receipt_or_pseudo_account,Department of Health and Human Services,Centers for Medicare and Medicaid Services,"Federal Contributions, FSMI Fund",-375967,-414966,
+history_only,020-0555:net_interest,net_interest,Department of the Treasury,Interest on the Public Debt,Interest Paid to Trust Fund Receipt Accounts - Shadow Account,183687,187419,
+history_only,200-05-809730:mandatory,receipt_or_pseudo_account,Other Defense--Civil Programs,Military Retirement,"Federal Contributions, Military Retirement Fund",-151521,-154387,
+history_only,009-38-800447:mandatory,receipt_or_pseudo_account,Department of Health and Human Services,Centers for Medicare and Medicaid Services,"Federal Contributions for Benefits, Prescription Drug Account, SMI",-101861,-134405,
+history_only,009-00-800450:mandatory,receipt_or_pseudo_account,Department of Health and Human Services,Department of Health and Human Services,"Premiums Collected for the Aged, FSMI Fund",-124092,-132994,
+history_only,018-00-278110:mandatory,receipt_or_pseudo_account,Department of Education,Department of Education,"Federal Direct Student Loan Program, Negative Subsidies",-885,-132927,
+history_only,902-00-809720:net_interest,net_interest,Undistributed Offsetting Receipts,Undistributed Offsetting Receipts,"Earnings on Investments, Military Retirement Fund",-67904,-65736,
+history_only,184-70-824210:mandatory,receipt_or_pseudo_account,International Assistance Programs,Military Sales Program,"Deposits, Advances, Foreign Military Sales Trust Fund",-67683,-64039,
+history_only,902-00-800620:net_interest,net_interest,Undistributed Offsetting Receipts,Undistributed Offsetting Receipts,"FOASI, Interest Received by Trust Funds",-62891,-63706,
+history_only,017-00-800660:mandatory,receipt_or_pseudo_account,Social Security Administration,Social Security Administration,"FOASI, Federal Payments to the FOASI Trust Fund",-53146,-58499,
+history_only,015-00-149900:net_interest,net_interest,Department of the Treasury,Department of the Treasury,Interest Received from Credit Financing Accounts,-47714,-55841,
+history_only,027-00-813550:mandatory,receipt_or_pseudo_account,Office of Personnel Management,Office of Personnel Management,General Fund Payment to the Civil Service Retirement and Disability Fund,-53255,-51630,
+history_only,902-00-813520:mandatory,receipt_or_pseudo_account,Undistributed Offsetting Receipts,Undistributed Offsetting Receipts,"Agency Contributions, Civil Service Retirement and Disability Fund",-48751,-49981,
+history_only,009-38-800535:mandatory,receipt_or_pseudo_account,Department of Health and Human Services,Centers for Medicare and Medicaid Services,"FHI Trust Fund, Taxation on OASDI Benefits",-39794,-41054,
+history_only,902-00-813540:net_interest,net_interest,Undistributed Offsetting Receipts,Undistributed Offsetting Receipts,"Treasury Interest, Civil Service Retirement and Disability Fund",-26459,-29306,
+history_only,902-00-809710:mandatory,receipt_or_pseudo_account,Undistributed Offsetting Receipts,Undistributed Offsetting Receipts,"Employing Agency Contributions, Military Retirement Fund",-24931,-23171,
+history_only,020-0557:net_interest,net_interest,Department of the Treasury,Interest on the Public Debt,Interest Paid to Federal Fund Receipt Accounts - Shadow Account,24975,22787,
+history_only,902-00-809740:mandatory,receipt_or_pseudo_account,Undistributed Offsetting Receipts,Undistributed Offsetting Receipts,"Federal Contributions (concurrent Receipt Accruals), Military Retirement Fund",-19874,-22588,
+history_only,020-0556:net_interest,net_interest,Department of the Treasury,Interest on the Public Debt,Interest Paid to Expenditure Accounts - Shadow Account,14633,22123,
+history_only,902-00-800612:mandatory,receipt_or_pseudo_account,Undistributed Offsetting Receipts,Undistributed Offsetting Receipts,"FOASI, Federal Employer Contributions (FICA Taxes)",-19917,-20832,
+history_only,200-00-547220:net_interest,net_interest,Other Defense--Civil Programs,Other Defense--Civil Programs,"Earnings on Investments, DoD Medicare-Eligible Retiree Health Care Fund",-18648,-17362,
+history_only,009-00-800470:mandatory,receipt_or_pseudo_account,Department of Health and Human Services,Department of Health and Human Services,"Premiums Collected for the Disabled, FSMI Fund",-13640,-14616,
+history_only,200-07-547230:mandatory,receipt_or_pseudo_account,Other Defense--Civil Programs,Retiree Health Care,"Federal Contributions, DoD Medicare-Eligible Retiree Health Care Fund",-9584,-14569,
+history_only,020-1880:net_interest,net_interest,Department of the Treasury,Fiscal Service,Interest Paid to Credit Financing Accounts,10247,12356,
+history_only,902-00-547250:mandatory,receipt_or_pseudo_account,Undistributed Offsetting Receipts,Undistributed Offsetting Receipts,"Department of Defense Contributions, DoD Medicare-Eligible Retiree Health Care Fund",-10533,-11046,
+history_only,018-00-278130:mandatory,receipt_or_pseudo_account,Department of Education,Department of Education,"Federal Direct Student Loan Program, Downward Reestimates of Subsidies",-1683,-10439,
+history_only,018-00-271830:mandatory,receipt_or_pseudo_account,Department of Education,Department of Education,"Federal Family Education Loan Program, Downward Reestimates of Subsidies",-2339,-9076,
+history_only,028-00-272130:mandatory,receipt_or_pseudo_account,Small Business Administration,Small Business Administration,"Disaster Loan Program, Downward Reestimates of Subsidies",-468,-8639,
+history_only,009-00-800553:mandatory,receipt_or_pseudo_account,Department of Health and Human Services,Department of Health and Human Services,"FHI Trust Fund, Medicare Refunds",-7499,-8563,
+history_only,902-00-800520:net_interest,net_interest,Undistributed Offsetting Receipts,Undistributed Offsetting Receipts,"FHI Trust Fund, Interest Received by Trust Funds",-6049,-8317,
+history_only,024-00-508810:mandatory,receipt_or_pseudo_account,Department of Homeland Security,Department of Homeland Security,Immigration Examination Fee,-6218,-7498,
+history_only,015-00-248500:mandatory,receipt_or_pseudo_account,Department of the Treasury,Department of the Treasury,GSE Fees Pursuant to P.L. 112-78 Sec. 401,-6328,-6400,
+history_only,902-00-800720:net_interest,net_interest,Undistributed Offsetting Receipts,Undistributed Offsetting Receipts,"FDI, Interest Received by Trust Funds",-4529,-6320,
+history_only,015-00-141800:net_interest,net_interest,Department of the Treasury,Department of the Treasury,Interest on Loans to Federal Financing Bank,-3920,-6214,
+history_only,009-00-800435:mandatory,receipt_or_pseudo_account,Department of Health and Human Services,Department of Health and Human Services,"Premiums Collected for Medicare Prescription Drug Account, FSMI",-5895,-6199,
+history_only,446-00-801031:mandatory,receipt_or_pseudo_account,Railroad Retirement Board,Railroad Retirement Board,"Railroad Social Security Equivalent Benefit Account, Receipts from Federal Old-age Survivors Ins. Trust Fund",-5860,-5996,
+history_only,009-00-800590:mandatory,receipt_or_pseudo_account,Department of Health and Human Services,Department of Health and Human Services,"FHI Trust Fund, Premiums Collected for Uninsured Individuals not Otherwise Eligible",-4737,-5481,
+history_only,902-00-800512:mandatory,receipt_or_pseudo_account,Undistributed Offsetting Receipts,Undistributed Offsetting Receipts,"FHI Trust Fund, Federal Employer Contributions (FICA)",-4873,-5192,
+history_only,902-00-813522:mandatory,receipt_or_pseudo_account,Undistributed Offsetting Receipts,Undistributed Offsetting Receipts,"Postal Service Agency Contributions, Civil Service Retirement and Disability Fund",-4882,-5047,
+history_only,029-00-273330:mandatory,receipt_or_pseudo_account,Department of Veterans Affairs,Department of Veterans Affairs,Housing Downward Reestimates,-149,-4728,
+history_only,016-0178:mandatory,program_account,Department of Labor,Employment and Training Administration,Payments to the Unemployment Trust Fund,-2597,-4619,
+history_only,020-1875:net_interest,net_interest,Department of the Treasury,Fiscal Service,Restitution of Forgone Interest,0,4411,
+history_only,009-00-800445:mandatory,receipt_or_pseudo_account,Department of Health and Human Services,Department of Health and Human Services,"Medicare Refunds, SMI",-3482,-4070,
+history_only,902-00-202000:mandatory,receipt_or_pseudo_account,Undistributed Offsetting Receipts,Undistributed Offsetting Receipts,Royalties on Outer Continental Shelf Lands,-5281,-3975,
+history_only,902-00-810220:net_interest,net_interest,Undistributed Offsetting Receipts,Undistributed Offsetting Receipts,"Earnings on Investments, Highway Trust Fund",-6062,-3923,
+history_only,070-5701:mandatory,program_account,Department of Homeland Security,Federal Emergency Management Agency,National Flood Insurance Reserve Fund,302,3792,
+history_only,010-00-500300:mandatory,receipt_or_pseudo_account,Department of the Interior,Department of the Interior,"Receipts from Mineral Leasing, Public Lands",-3816,-3622,
+history_only,016-00-309600:mandatory,receipt_or_pseudo_account,Social Security Administration,Social Security Administration,Recovery of Beneficiary Overpayments from SSI Program,-3044,-3578,
+history_only,902-00-800712:mandatory,receipt_or_pseudo_account,Undistributed Offsetting Receipts,Undistributed Offsetting Receipts,"FDI, Federal Employer Contributions (FICA Taxes)",-3382,-3538,
+history_only,902-00-800420:net_interest,net_interest,Undistributed Offsetting Receipts,Undistributed Offsetting Receipts,"Interest Received by Trust Fund, FSMI Fund",-3792,-3517,
+history_only,902-00-804220:net_interest,net_interest,Undistributed Offsetting Receipts,Undistributed Offsetting Receipts,"Unemployment Trust Fund, Interest and Profits on Investments in Public Debt Securities",-2276,-2826,
+history_only,010-00-500024:mandatory,receipt_or_pseudo_account,Department of the Interior,Department of the Interior,"Reclamation Fund, Royalties on Natural Resources",-2932,-2823,
+history_only,029-00-528740:discretionary,receipt_or_pseudo_account,Department of Veterans Affairs,Department of Veterans Affairs,"Third Party Collections, MCCF",-2690,-2780,
+history_only,014-00-571350:discretionary,receipt_or_pseudo_account,Department of State,Department of State,"Machine-Readable Visa Fee, Consular and Border Security Programs",-2561,-2487,
+history_only,446-00-811810:net_interest,net_interest,Railroad Retirement Board,Railroad Retirement Board,"Gains and Losses on Non-Federal Securities, National Railroad Retirement Investment Trust",-4043,-2405,
+history_only,091-0231:mandatory,program_account,Department of Education,Office of Federal Student Aid,Federal Family Education Loan Program Account,13300,2371,
+history_only,019-00-522720:net_interest,net_interest,Department of Energy,Department of Energy,"Earnings on Investments, Nuclear Waste Disposal Fund",-1868,-1966,
+history_only,014-00-571330:discretionary,receipt_or_pseudo_account,Department of State,Department of State,"Passport Security Surcharge, Consular and Border Security Programs",-1559,-1783,
+history_only,024-00-090000:mandatory,receipt_or_pseudo_account,Department of Homeland Security,Department of Homeland Security,Passenger Security Fees Returned to the General Fund,-760,-1600,
+history_only,025-00-271930:mandatory,receipt_or_pseudo_account,Department of Housing and Urban Development,Department of Housing and Urban Development,"FHA-General and Special Risk, Downward Reestimates of Subsidies",-2013,-1530,
+history_only,017-00-800760:mandatory,receipt_or_pseudo_account,Social Security Administration,Social Security Administration,"FDI, Federal Payments to the FDI Trust Fund",-619,-1508,
+history_only,902-00-813523:mandatory,receipt_or_pseudo_account,Undistributed Offsetting Receipts,Undistributed Offsetting Receipts,"Postal Service Supplemental Contributions, Civil Service Retirement and Disability Fund",-1000,-1500,
+history_only,086-0183:mandatory,program_account,Department of Housing and Urban Development,Housing Programs,FHA-Mutual Mortgage Insurance Program Account,4173,1498,
+history_only,012-2081:mandatory,program_account,Department of Agriculture,Rural Housing Service,Rural Housing Insurance Fund Program Account,492,1426,
+history_only,446-00-801116:mandatory,receipt_or_pseudo_account,Railroad Retirement Board,Railroad Retirement Board,"Payment from the National Railroad Retirement Investment Trust, Rail Industry Pension Fund",-1180,-1367,
+history_only,024-00-569520:mandatory,receipt_or_pseudo_account,Department of Homeland Security,Department of Homeland Security,"Customs Conveyance, Passenger, and Other Fees",-1236,-1318,
+history_only,015-00-322000:mandatory,receipt_or_pseudo_account,Department of the Treasury,Department of the Treasury,All Other General Fund Proprietary Receipts,-368,-1254,
+history_only,028-00-272230:mandatory,receipt_or_pseudo_account,Small Business Administration,Small Business Administration,"Business Loan Program, Downward Reestimates of Subsidies",-2429,-1244,
+history_only,476-00-829540:mandatory,receipt_or_pseudo_account,United Mine Workers of America Benefit Funds,United Mine Workers of America Benefit Funds,Federal Payment to United Mine Workers of America,-1077,-1105,
+history_only,005-00-270230:mandatory,receipt_or_pseudo_account,Department of Agriculture,Department of Agriculture,"Rural Electrification and Telephone Loans, Downward Reestimates of Subsidies",-1659,-1102,
+history_only,068-0254:mandatory,program_account,Environmental Protection Agency,Environmental Protection Agency,Water Infrastructure Finance and Innovation Program Account,556,1093,
+history_only,005-00-388500:mandatory,receipt_or_pseudo_account,Department of Agriculture,Department of Agriculture,Undistributed Intragovernmental Payments and Receivables from Cancelled Accounts,-1026,1043,
+history_only,024-00-570110:mandatory,receipt_or_pseudo_account,Department of Homeland Security,Department of Homeland Security,"Fees, National Flood Insurance Reserve Fund",-988,-1034,
+history_only,015-00-241600:mandatory,receipt_or_pseudo_account,Department of the Treasury,Department of the Treasury,Charges for Administrative Expenses of Social Security Act As Amended,-950,-1027,
+history_only,029-00-528713:discretionary,receipt_or_pseudo_account,Department of Veterans Affairs,Department of Veterans Affairs,Fee Basis 3rd Party MCCF,-605,-993,
+history_only,009-38-800560:mandatory,receipt_or_pseudo_account,Department of Health and Human Services,Centers for Medicare and Medicaid Services,"FHI Trust Fund, Payments from the General Fund (uninsured and Program Management)",-988,-954,
+history_only,009-00-143500:net_interest,net_interest,Department of Health and Human Services,Department of Health and Human Services,"General Fund Proprietary Interest Receipts, not Otherwise Classified",-410,-929,
+history_only,010-00-203900:mandatory,receipt_or_pseudo_account,Department of the Interior,Department of the Interior,"Royalties on Natural Resources, not Otherwise Classified",-932,-877,
+history_only,902-00-500580:mandatory,receipt_or_pseudo_account,Undistributed Offsetting Receipts,Undistributed Offsetting Receipts,"Land and Water Conservation Fund, Royalty Receipts, Outer Continental Shelf",-540,-867,
+history_only,184-22-268930:mandatory,receipt_or_pseudo_account,International Assistance Programs,United States International Development Finance Corporation,"United States International Development Finance Corporation Loans, Downward Reestimates of Subsidy",-555,-856,
+history_only,015-00-146310:net_interest,net_interest,Department of the Treasury,Department of the Treasury,Interest on Quota in International Monetary Fund,-1167,-852,
+history_only,429-00-528010:discretionary,receipt_or_pseudo_account,Nuclear Regulatory Commission,Nuclear Regulatory Commission,"Nuclear Facility Fees, Nuclear Regulatory Commission",-801,-813,
+history_only,028-8704:discretionary,program_account,Social Security Administration,Social Security Administration,Limitation on Administrative Expenses,7,-800,
+history_only,902-00-800513:mandatory,receipt_or_pseudo_account,Undistributed Offsetting Receipts,Undistributed Offsetting Receipts,"FHI Trust Fund, Postal Service Employer Contributions (FICA)",-819,-766,
+history_only,012-00-804240:net_interest,net_interest,Department of Labor,Department of Labor,"Interest on Unemployment Insurance Loans to States, Federal Unemployment Account, Unemployment Trust Fund",-631,-762,
+history_only,073-1154:mandatory,program_account,Small Business Administration,Small Business Administration,Business Loans Program Account,363,762,
+history_only,011-00-322000:mandatory,receipt_or_pseudo_account,Department of Justice,Department of Justice,All Other General Fund Proprietary Receipts Including Budget Clearing Accounts,-412,-752,
+history_only,902-00-818620:net_interest,net_interest,Undistributed Offsetting Receipts,Undistributed Offsetting Receipts,"Interest on Investments, Foreign Service Retirement and Disability Fund",-602,-749,
+history_only,020-4159:discretionary,program_account,Department of the Treasury,United States Mint,United States Mint Public Enterprise Fund,-51,723,
+history_only,349-30-551110:mandatory,receipt_or_pseudo_account,District of Columbia,District of Columbia General and Special Payments,"Federal Contribution, DC Federal Pension Fund",-681,-684,
+history_only,015-00-143300:net_interest,net_interest,Department of the Treasury,Department of the Treasury,"Interest on Loans to National Flood Insurance Fund, DHS",-619,-681,
+history_only,075-0511:discretionary,program_account,Department of Health and Human Services,Centers for Medicare and Medicaid Services,Program Management,-58,-681,
+history_only,014-05-818680:mandatory,receipt_or_pseudo_account,Department of State,Administration of Foreign Affairs,"Federal Contributions, Foreign Service Retirement and Disability Fund",-609,-656,
+history_only,009-00-800448:mandatory,receipt_or_pseudo_account,Department of Health and Human Services,Department of Health and Human Services,"Affordable Care Act Medicare Shared Savings Models, SMI",-490,-616,
+history_only,202-00-886210:mandatory,receipt_or_pseudo_account,Corps of Engineers--Civil Works,Corps of Engineers--Civil Works,"Contributions, Rivers and Harbors, Other Than Port and Harbor User Fees",-739,-608,
+history_only,027-00-539120:net_interest,net_interest,Office of Personnel Management,Office of Personnel Management,"Earnings on Investments, Postal Service Retiree Health Benefits Fund",-689,-575,
+history_only,014-00-571340:discretionary,receipt_or_pseudo_account,Department of State,Department of State,"Western Hemisphere Travel Surcharge, Consular and Border Security Programs",-492,-572,
+history_only,015-00-140100:net_interest,net_interest,Department of the Treasury,Department of the Treasury,Interest on Loans to Commodity Credit Corporation,-573,-561,
+history_only,072-1560:discretionary,program_account,International Assistance Programs,Agency for International Development,Sovereign Credit Program Account,0,535,
+history_only,007-00-544140:mandatory,receipt_or_pseudo_account,Department of Defense--Military Programs,Department of Defense--Military Programs,Contributions for Burdensharing and Other Cooperative Activities (So. Korea),-463,-534,
+history_only,014-00-571390:discretionary,receipt_or_pseudo_account,Department of State,Department of State,"Passport Application and Execution Fee, Consular and Border Security Programs",-470,-534,
+history_only,902-00-810320:net_interest,net_interest,Undistributed Offsetting Receipts,Undistributed Offsetting Receipts,"Interest, Airport and Airway Trust Fund",-493,-525,
+history_only,002-00-511430:mandatory,receipt_or_pseudo_account,Judicial Branch,Judicial Branch,"Advances and Reimbursements, Judiciary Information Technology Fund",-676,-518,
+history_only,077-0110:mandatory,program_account,International Assistance Programs,United States International Development Finance Corporation,Program Account,478,513,
+history_only,009-00-800580:mandatory,receipt_or_pseudo_account,Department of Health and Human Services,Department of Health and Human Services,Affordable Care Act Medicare Shared Savings Models (HI),-379,-504,
+history_only,369-00-529000:mandatory,receipt_or_pseudo_account,Federal Retirement Thrift Investment Board,Federal Retirement Thrift Investment Board,"Reimbursement for Program Expenses, Federal Retirement Thrift Investment Board",-476,-501,
+history_only,902-00-886320:net_interest,net_interest,Undistributed Offsetting Receipts,Undistributed Offsetting Receipts,"Earnings on Investments, Harbor Maintenance Trust Fund",-582,-495,
+history_only,902-00-814520:net_interest,net_interest,Undistributed Offsetting Receipts,Undistributed Offsetting Receipts,"Interest and Profits on Investments, Hazardous Substance Superfund",-603,-489,
+history_only,446-00-801170:mandatory,receipt_or_pseudo_account,Railroad Retirement Board,Railroad Retirement Board,"Federal Payments to Railroad Retirement Trust Funds, Rail Industry Pension Fund",-542,-484,
+history_only,902-00-553520:mandatory,receipt_or_pseudo_account,Undistributed Offsetting Receipts,Undistributed Offsetting Receipts,Outer Continental Shelf Royalties,-350,-461,
+history_only,902-00-818640:mandatory,receipt_or_pseudo_account,Undistributed Offsetting Receipts,Undistributed Offsetting Receipts,"Employing Agency Contributions, Foreign Service Retirement and Disability Fund",-445,-455,
+history_only,018-00-291500:mandatory,receipt_or_pseudo_account,Department of Education,Department of Education,"Repayment of Loans, Capital Contributions, Higher Education Activities",-520,-453,
+history_only,476-00-829530:mandatory,receipt_or_pseudo_account,United Mine Workers of America Benefit Funds,United Mine Workers of America Benefit Funds,Transfers from Abandoned Mine Reclamation Fund,-362,-398,
+history_only,086-0200:mandatory,program_account,Department of Housing and Urban Development,Housing Programs,FHA-General and Special Risk Program Account,546,394,
+history_only,021-04-863410:mandatory,receipt_or_pseudo_account,Department of Transportation,Office of the Secretary,"Payment From The General Fund, National Surface Transportation and Innovative Finance Bureau Highway Trust Fund Account, Upward Reestimates",-1328,-389,
+history_only,069-0149:mandatory,program_account,Department of Transportation,Office of the Secretary,"General Fund Payment To National Surface Transportation and Innovative Finance Bureau Highway Trust Fund Account, Upward Reestimates",1328,389,
+history_only,069-8634:mandatory,program_account,Department of Transportation,Office of the Secretary,TIFIA Highway Trust Fund Program Account,1328,389,
+history_only,029-25-0139:mandatory,receipt_or_pseudo_account,Department of Veterans Affairs,Benefits Programs,Burial benefits,8,386,
+history_only,010-00-511010:mandatory,receipt_or_pseudo_account,Department of the Interior,Department of the Interior,"Recreation Enhancement Fee, National Park System",-378,-385,
+history_only,009-00-322000:mandatory,receipt_or_pseudo_account,Department of Health and Human Services,Department of Health and Human Services,All Other General Fund Proprietary Receipts Including Budget Clearing Accounts,-554,-384,
+history_only,007-00-544150:mandatory,receipt_or_pseudo_account,Department of Defense--Military Programs,Department of Defense--Military Programs,Contributions for Burdensharing and Other Cooperative Activities (Qatar),-450,-380,
+history_only,024-00-554310:discretionary,receipt_or_pseudo_account,Department of Homeland Security,Department of Homeland Security,International Registered Traveler Program Fund,-369,-380,
+history_only,009-00-800440:mandatory,receipt_or_pseudo_account,Department of Health and Human Services,Department of Health and Human Services,"Basic Premium, Medicare Advantage, FSMI Trust Fund",-334,-378,
+history_only,011-00-504220:net_interest,net_interest,Department of Justice,Department of Justice,"Interest and Profit on Investment, Department of Justice Assets Forfeiture Fund",-461,-374,
+history_only,029-00-275510:mandatory,receipt_or_pseudo_account,Department of Veterans Affairs,Department of Veterans Affairs,Housing Negative Subsidies,-5077,-374,
+history_only,005-00-270110:mandatory,receipt_or_pseudo_account,Department of Agriculture,Department of Agriculture,"Agriculture Credit Insurance, Negative Subsidies",-31,-372,
+history_only,446-00-801012:mandatory,receipt_or_pseudo_account,Railroad Retirement Board,Railroad Retirement Board,"Railroad Social Security Equivalent Benefit Account, Income Tax Credits",-412,-371,
+history_only,011-06-811610:mandatory,receipt_or_pseudo_account,Department of Justice,Radiation Exposure Compensation,"Payment from the General Fund, Radiation Exposure Compensation Trust Fund",-80,-360,
+history_only,019-4519:discretionary,program_account,Department of State,Administration of Foreign Affairs,Working Capital Fund,-102,356,
+history_only,902-00-818520:net_interest,net_interest,Undistributed Offsetting Receipts,Undistributed Offsetting Receipts,Earnings on Investments,-362,-349,
+history_only,014-00-571310:discretionary,receipt_or_pseudo_account,Department of State,Department of State,"Expedited Passport Fees, Consular and Border Security Programs",-396,-347,
+history_only,029-00-528710:discretionary,receipt_or_pseudo_account,Department of Veterans Affairs,Department of Veterans Affairs,"Pharmaceutical Co-payments, MCCF",-361,-343,
+history_only,015-00-150120:net_interest,net_interest,Department of the Treasury,Department of the Treasury,Interest on Loans and Repayable Advances to the Federal Unemployment Account,-396,-340,
+history_only,007-00-321021:mandatory,receipt_or_pseudo_account,Department of Defense--Military Programs,Department of Defense--Military Programs,"General Fund Proprietary Receipts, not Otherwise Classified, Army",-251,-339,
+history_only,025-00-271910:discretionary,receipt_or_pseudo_account,Department of Housing and Urban Development,Department of Housing and Urban Development,"FHA-General and Special Risk, Negative Subsidies",-194,-339,
+history_only,095-1299:mandatory,program_account,Patient-Centered Outcomes Research Trust Fund,Patient-Centered Outcomes Research Trust Fund,Payment to the Patient-Centered Outcomes Research Trust Fund,320,338,
+history_only,579-00-829930:mandatory,receipt_or_pseudo_account,Patient-Centered Outcomes Research Trust Fund,Patient-Centered Outcomes Research Trust Fund,"Payment from the General Fund, Patient-Centered Outcomes Research Trust Fund",-320,-338,
+history_only,010-00-571520:net_interest,net_interest,Department of the Interior,Department of the Interior,"Earnings on Investments, National Parks and Public Land Legacy Restoration Fund",-268,-335,
+history_only,902-00-547210:mandatory,receipt_or_pseudo_account,Undistributed Offsetting Receipts,Undistributed Offsetting Receipts,"Non-DoD Employing Agency Contributions, DoD Medicare-Eligible Retiree Health Care Fund",-304,-331,
+history_only,446-00-811830:net_interest,net_interest,Railroad Retirement Board,Railroad Retirement Board,"Interest and Dividends on Non-Federal Securities, National Railroad Retirement Investment Trust",-356,-330,
+history_only,005-00-270130:mandatory,receipt_or_pseudo_account,Department of Agriculture,Department of Agriculture,"Agriculture Credit Insurance, Downward Reestimates of Subsidies",-473,-319,
+history_only,020-00-814560:mandatory,receipt_or_pseudo_account,Environmental Protection Agency,Environmental Protection Agency,"Future Clean Up Cost Settlements, Hazardous Substance Superfund Trust Fund",-218,-309,
+history_only,184-15-272530:mandatory,receipt_or_pseudo_account,International Assistance Programs,Agency for International Development,"Loan Guarantees to Israel, Downward Reestimates of Subsidies",-296,-301,
+history_only,012-00-804210:mandatory,receipt_or_pseudo_account,Department of Labor,Department of Labor,"Deposits by Federal Agencies to the Federal Employees Compensation Account, Unemployment Trust Fund",-257,-296,
+history_only,086-0304:discretionary,program_account,Department of Housing and Urban Development,Public and Indian Housing Programs,Public Housing Capital Fund,624,290,
+history_only,024-00-322000:mandatory,receipt_or_pseudo_account,Department of Homeland Security,Department of Homeland Security,All Other General Fund Proprietary Receipts Including Budget Clearing Accounts,-184,-289,
+history_only,021-00-322000:mandatory,receipt_or_pseudo_account,Department of Transportation,Department of Transportation,All Other General Fund Proprietary Receipts Including Budget Clearing Accounts,-373,-288,
+history_only,019-00-523140:discretionary,receipt_or_pseudo_account,Department of Energy,Department of Energy,"General Fund Payment - Defense, Decontamination and Decommissioning Fund",-285,-285,
+history_only,009-38-800446:mandatory,receipt_or_pseudo_account,Department of Health and Human Services,Centers for Medicare and Medicaid Services,"Federal Contribution for Admin. Contribution for Admin. Costs, Prescription Drug Account, FSMI",-493,-279,
+history_only,902-00-800437:net_interest,net_interest,Undistributed Offsetting Receipts,Undistributed Offsetting Receipts,"Interest, Medicare Prescription Drug Account, FSMI",-223,-276,
+history_only,036-0173:mandatory,program_account,Department of Veterans Affairs,Veterans Health Administration,Veterans Medical Care and Health Fund,1040,271,
+history_only,011-00-507310:discretionary,receipt_or_pseudo_account,Department of Justice,Department of Justice,"Fees for Bankruptcy Oversight, U.S. Trustees System",-255,-263,
+history_only,015-00-149500:mandatory,receipt_or_pseudo_account,Department of the Treasury,Department of the Treasury,Interest Payments on Repayable Advances to the Black Lung Disability Trust Fund,-280,-261,
+history_only,012-1980:mandatory,program_account,Department of Agriculture,Rural Utilities Service,Rural Water and Waste Disposal Program Account,227,258,
+history_only,015-00-569720:net_interest,net_interest,Department of the Treasury,Department of the Treasury,"Earnings on Investments, Treasury Forfeiture Fund",-268,-258,
+history_only,072-1033:discretionary,program_account,International Assistance Programs,Agency for International Development,HIV/AIDS Working Capital Fund,-688,253,
+history_only,024-00-538510:mandatory,receipt_or_pseudo_account,Department of Homeland Security,Department of Homeland Security,"Fees, Aviation Security Capital Fund",-250,-250,
+history_only,009-00-800540:mandatory,receipt_or_pseudo_account,Department of Health and Human Services,Department of Health and Human Services,"FHI Trust Fund, Basic Premium, Medicare Advantage",-228,-248,
+history_only,020-00-268330:mandatory,receipt_or_pseudo_account,Environmental Protection Agency,Environmental Protection Agency,Water Infrastructure Finance and Innovation Downward Reestimate Receipt Account,-25,-247,
+history_only,351-00-272730:mandatory,receipt_or_pseudo_account,Export-Import Bank of the United States,Export-Import Bank of the United States,"Export-Import Bank Loans, Downward Reestimates of Subsidies",-623,-242,
+history_only,005-00-801510:mandatory,receipt_or_pseudo_account,Department of Agriculture,Department of Agriculture,"Deposits of Fees, Inspection and Grading of Farm Products, AMS",-210,-227,
+history_only,005-00-270630:mandatory,receipt_or_pseudo_account,Department of Agriculture,Department of Agriculture,"Rural Housing Insurance, Downward Reestimates of Subsidies",-770,-218,
+history_only,005-00-181100:mandatory,receipt_or_pseudo_account,Department of Agriculture,Department of Agriculture,National Grasslands,-196,-204,
+history_only,005-00-270210:discretionary,receipt_or_pseudo_account,Department of Agriculture,Department of Agriculture,"Rural Electrification and Telephone Loans, Negative Subsidies",-203,-203,
+history_only,015-00-387500:mandatory,receipt_or_pseudo_account,Department of the Treasury,Department of the Treasury,Budget Clearing Account (suspense),-9,-203,
+history_only,021-00-276830:mandatory,receipt_or_pseudo_account,Department of Transportation,Department of Transportation,"Transportation Infrastructure Finance and Innovation Program, Interest on Downward Reestimates",-152,-200,
+history_only,015-00-145000:net_interest,net_interest,Department of the Treasury,Department of the Treasury,"Interest Payments from States, Cash Management Improvement",-152,-193,
+history_only,010-00-543110:mandatory,receipt_or_pseudo_account,Department of the Interior,Department of the Interior,Park Concessions Franchise Fees,-181,-192,
+history_only,007-40-493005:mandatory,receipt_or_pseudo_account,Department of Defense--Military Programs,Revolving and Management Funds,"Working Capital Fund, Defense-wide",275,188,
+history_only,015-00-149700:mandatory,receipt_or_pseudo_account,Department of the Treasury,Department of the Treasury,Payment of Interest on Advances to the Railroad Retirement Board,-150,-185,
+history_only,028-00-272210:discretionary,receipt_or_pseudo_account,Small Business Administration,Small Business Administration,"Business Loan Program, Negative Subsidies",0,-183,
+history_only,095-2726:discretionary,program_account,Corporation for National and Community Service,Corporation for National and Community Service,Payment to the National Service Trust Fund,180,180,
+history_only,485-00-826730:discretionary,receipt_or_pseudo_account,Corporation for National and Community Service,Corporation for National and Community Service,"Payment from the General Fund, National Service Trust Fund",-180,-180,
+history_only,021-00-517200:discretionary,receipt_or_pseudo_account,Department of Transportation,Department of Transportation,Pipeline Safety Fund,-182,-177,
+history_only,009-38-800544:mandatory,receipt_or_pseudo_account,Department of Health and Human Services,Centers for Medicare and Medicaid Services,"FHI Trust Fund, Payment from the General Fund for Health Care Fraud and Abuse Control Account",-168,-174,
+history_only,015-00-544510:mandatory,receipt_or_pseudo_account,Department of the Treasury,Department of the Treasury,"Non Federal Fee, Debt Collection Fund",-188,-173,
+history_only,029-00-528711:discretionary,receipt_or_pseudo_account,Department of Veterans Affairs,Department of Veterans Affairs,"Medical Care Collections Fund, Third Party Prescription Claims",-148,-172,
+history_only,005-00-520110:mandatory,receipt_or_pseudo_account,Department of Agriculture,Department of Agriculture,"National Forests Fund, Payments to States",-160,-168,
+history_only,019-00-279730:mandatory,receipt_or_pseudo_account,Department of Energy,Department of Energy,DOE Loan Guarantees Downward Reestimate Account,-171,-168,
+history_only,019-00-224800:mandatory,receipt_or_pseudo_account,Department of Energy,Department of Energy,"Sale and Transmission of Electric Energy, Southeastern Power Administration",-165,-165,
+history_only,047-4534:mandatory,program_account,General Services Administration,Supply and Technology Activities,Acquisition Services Fund,150,-165,
+history_only,009-38-800548:mandatory,receipt_or_pseudo_account,Department of Health and Human Services,Centers for Medicare and Medicaid Services,"FHI Trust Fund, Transfers from General Fund (asset Forfeitures)",-193,-162,
+history_only,002-00-511410:mandatory,receipt_or_pseudo_account,Judicial Branch,Judicial Branch,"Proceeds from Sale of Property, Judiciary Information Technology Fund",-124,-154,
+history_only,007-00-321057:mandatory,receipt_or_pseudo_account,Department of Defense--Military Programs,Department of Defense--Military Programs,"General Fund Proprietary Receipts, not Otherwise Classified, Air Force",-109,-154,
+history_only,902-00-514010:mandatory,receipt_or_pseudo_account,Undistributed Offsetting Receipts,Undistributed Offsetting Receipts,"Historic Preservation Fund, Rent Receipts, Outer Continental Shelf Lands",-150,-150,
+history_only,024-00-538910:mandatory,receipt_or_pseudo_account,Department of Homeland Security,Department of Homeland Security,H-1B and L Fraud Prevention and Detection Account,-148,-149,
+history_only,007-00-544130:mandatory,receipt_or_pseudo_account,Department of Defense--Military Programs,Department of Defense--Military Programs,Contributions for Burdensharing and Other Cooperative Activities (Japan),-190,-148,
+history_only,011-00-560820:net_interest,net_interest,Department of Justice,Department of Justice,"Earnings on Investments, United States Victims of State Sponsored Terrorism Fund",-200,-147,
+history_only,576-00-560020:net_interest,net_interest,Securities Investor Protection Corporation,Securities Investor Protection Corporation,"Earnings on Investments, SIPC",-127,-145,
+history_only,010-00-523210:mandatory,receipt_or_pseudo_account,Department of the Interior,Department of the Interior,"Land Sales, Southern Nevada Public Land Management",-133,-144,
+history_only,902-00-814730:net_interest,net_interest,Undistributed Offsetting Receipts,Undistributed Offsetting Receipts,"Earnings on Investments, Aquatic Resources Trust Fund",-86,-144,
+history_only,005-00-526810:mandatory,receipt_or_pseudo_account,Department of Agriculture,Department of Agriculture,"Recreation Enhancements Fees, Recreation Fee Demonstration Program",-143,-139,
+history_only,007-00-321097:mandatory,receipt_or_pseudo_account,Department of Defense--Military Programs,Department of Defense--Military Programs,"General Fund Proprietary Receipts, not Otherwise Classified, Defense Agencies",-402,-139,
+history_only,015-00-150110:net_interest,net_interest,Department of the Treasury,Department of the Treasury,Interest on Loans or Advances to the Extended Unemployment Compensation Account,-141,-139,
+history_only,024-00-143500:net_interest,net_interest,Department of Homeland Security,Department of Homeland Security,"General Fund Proprietary Interest Receipts, not Otherwise Classified",-121,-138,
+history_only,010-00-500028:mandatory,receipt_or_pseudo_account,Department of the Interior,Department of the Interior,"Reclamation Fund, Other Proprietary Receipts from the Public",-157,-137,
+history_only,023-00-559410:mandatory,receipt_or_pseudo_account,General Services Administration,General Services Administration,"Asset Proceeds, Asset Proceeds and Space Management Fund",0,-134,
+history_only,011-00-388500:mandatory,receipt_or_pseudo_account,Department of Justice,Department of Justice,Undistributed Intragovernmental Payments and Receivables from Cancelled Accounts,-153,133,
+history_only,902-00-817520:net_interest,net_interest,Undistributed Offsetting Receipts,Undistributed Offsetting Receipts,"Interest and Profits on Investments, Vaccine Injury Compensation Trust Fund",-156,-130,
+history_only,019-00-279530:mandatory,receipt_or_pseudo_account,Department of Energy,Department of Energy,DOE ATVM Direct Loans Downward Reestimate Account,-162,-128,
+history_only,009-00-562810:mandatory,receipt_or_pseudo_account,Department of Health and Human Services,Department of Health and Human Services,"General Fund Payment, NIH Innovation, CURES Act",-407,-127,
+history_only,902-00-500501:mandatory,receipt_or_pseudo_account,Undistributed Offsetting Receipts,Undistributed Offsetting Receipts,"Outer Continental Shelf Royalties, LWCF Share from Certain Leases, National Park Service",-124,-127,
+history_only,069-8634:discretionary,program_account,Department of Transportation,Office of the Secretary,TIFIA Highway Trust Fund Program Account,26,126,
+history_only,015-00-543250:mandatory,receipt_or_pseudo_account,Department of the Treasury,Department of the Treasury,"General User Fees, IRS Miscellaneous Retained Fees",-133,-124,
+history_only,024-00-388500:mandatory,receipt_or_pseudo_account,Department of Homeland Security,Department of Homeland Security,Undistributed Intragovernmental Payments and Receivables from Cancelled Accounts,-378,-124,
+history_only,010-00-559310:mandatory,receipt_or_pseudo_account,Department of the Interior,Department of the Interior,Reclamation Water Settlements Fund,-120,-120,
+history_only,015-00-388500:mandatory,receipt_or_pseudo_account,Department of the Treasury,Department of the Treasury,Undistributed Intragovernmental Payments and Receivables from Cancelled Accounts,8,118,
+history_only,015-00-852440:mandatory,receipt_or_pseudo_account,Department of the Treasury,Department of the Treasury,"Affordable Housing Allocation, Capital Magnet Fund",-105,-117,
+history_only,018-00-274130:mandatory,receipt_or_pseudo_account,Department of Education,Department of Education,"College Housing and Academic Facilities Loan, Downward Reestimates of Subsidies",-42,-117,
+history_only,036-0181:mandatory,program_account,Department of Veterans Affairs,Departmental Administration,Grants for Construction of State Extended Care Facilities,163,117,
+history_only,029-00-528730:discretionary,receipt_or_pseudo_account,Department of Veterans Affairs,Department of Veterans Affairs,"First Party Collections, MCCF",-135,-115,
+history_only,010-00-803050:mandatory,receipt_or_pseudo_account,Department of the Interior,Department of the Interior,"Miscellaneous Sales of Assets, Tribal Trust Fund",-155,-114,
+history_only,075-9941:discretionary,program_account,Department of Health and Human Services,Program Support Center,HHS Service and Supply Fund,30,-113,
+history_only,007-00-304197:mandatory,receipt_or_pseudo_account,Department of Defense--Military Programs,Department of Defense--Military Programs,"Recoveries under the Foreign Military Sales Program, Defense Agencies",-82,-111,
+history_only,020-00-814550:discretionary,receipt_or_pseudo_account,Environmental Protection Agency,Environmental Protection Agency,"Interfund Transactions, Hazardous Substance Superfund",-283,-111,
+history_only,902-00-182000:mandatory,receipt_or_pseudo_account,Undistributed Offsetting Receipts,Undistributed Offsetting Receipts,Rent and Bonuses on Outer Continental Shelf Lands,-214,-110,
+history_only,902-00-813525:net_interest,net_interest,Undistributed Offsetting Receipts,Undistributed Offsetting Receipts,"FFB, TVA, and USPS Interest, Civil Service Retirement and Disability Fund",-138,-110,
+history_only,069-4562:discretionary,program_account,Department of Transportation,Federal Aviation Administration,Administrative Services Franchise Fund,-62,109,
+history_only,010-00-519820:net_interest,net_interest,Department of the Interior,Department of the Interior,"Natural Resources Damages from Legal Actions, EOI",-115,-104,
+history_only,010-00-564810:mandatory,receipt_or_pseudo_account,Department of the Interior,Department of the Interior,"Power Revenues, Indian Irrigation Projects",-101,-99,
+history_only,010-00-565610:mandatory,receipt_or_pseudo_account,Department of the Interior,Department of the Interior,"Revenues, Colorado River Dam Fund, Boulder Canyon Project",-97,-99,
+history_only,010-00-803040:mandatory,receipt_or_pseudo_account,Department of the Interior,Department of the Interior,"Return of Principal from Private Sector Investments, Tribal Trust Fund",-357,-99,
+history_only,007-00-388557:mandatory,receipt_or_pseudo_account,Department of Defense--Military Programs,Department of Defense--Military Programs,"Undistributed Intragovernmental Payments and Receivables from Cancelled Accounts, Air Force",-28,-98,
+history_only,010-00-502920:net_interest,net_interest,Department of the Interior,Department of the Interior,"Earnings on Investments, Federal Aid to Wildlife Restoration Fund",-107,-96,
+history_only,012-05-804213:mandatory,receipt_or_pseudo_account,Department of Labor,Employment and Training Administration,"Payments from the General Fund for Extended Unemployment Benefit, Unemployment Trust Fund",-23,-95,
+history_only,007-00-321017:mandatory,receipt_or_pseudo_account,Department of Defense--Military Programs,Department of Defense--Military Programs,"General Fund Proprietary Receipts, not Otherwise Classified, Navy",-136,-94,
+history_only,010-00-514300:mandatory,receipt_or_pseudo_account,Department of the Interior,Department of the Interior,"Payment from the General Fund, Cooperative Endangered Species Conservation Fund",-86,-90,
+history_only,902-00-862520:net_interest,net_interest,Undistributed Offsetting Receipts,Undistributed Offsetting Receipts,"Earnings on Investments, Gulf Coast Restoration Trust Fund",-135,-89,
+history_only,021-2091:discretionary,program_account,Department of Defense--Military Programs,Operation and Maintenance,Afghanistan Security Forces Fund,-317,-88,
+history_only,349-30-551120:net_interest,net_interest,District of Columbia,District of Columbia General and Special Payments,"Earnings on Investments, DC Federal Pension Fund",-93,-88,
+history_only,010-00-203200:discretionary,receipt_or_pseudo_account,Department of the Interior,Department of the Interior,Hardrock Mining Holding Fee,-59,-87,
+history_only,018-00-388500:mandatory,receipt_or_pseudo_account,Department of Education,Department of Education,Undistributed Intragovernmental Payments and Receivables from Cancelled Accounts,-71,87,
+history_only,083-0100:mandatory,program_account,Export-Import Bank of the United States,Export-Import Bank of the United States,Export-Import Bank Loans Program Account,58,85,
+history_only,202-00-322000:mandatory,receipt_or_pseudo_account,Corps of Engineers--Civil Works,Corps of Engineers--Civil Works,All Other General Fund Proprietary Receipts Including Budget Clearing Accounts,-78,-85,
+history_only,015-00-310100:mandatory,receipt_or_pseudo_account,Department of the Treasury,Department of the Treasury,Recoveries from Federal Agencies for Settlement of Claims for Contract Disputes,-99,-84,
+history_only,010-00-523220:net_interest,net_interest,Department of the Interior,Department of the Interior,"Earnings on Investments, Southern Nevada Public Land Management",-87,-82,
+history_only,016-00-241800:mandatory,receipt_or_pseudo_account,Social Security Administration,Social Security Administration,Receipts from SSI Administrative Fee,-74,-80,
+history_only,029-00-247300:mandatory,receipt_or_pseudo_account,Department of Veterans Affairs,Department of Veterans Affairs,"Contributions from Military Personnel, Veteran's Educational Assistance Act of 1984",-40,-79,
+history_only,015-00-543230:mandatory,receipt_or_pseudo_account,Department of the Treasury,Department of the Treasury,"Restructured Installment Agreements, IRS Miscellaneous Retained Fees",-69,-78,
+history_only,027-1911:discretionary,program_account,Federal Communications Commission,Federal Communications Commission,Affordable Connectivity Fund,5996,78,
+history_only,019-00-500027:mandatory,receipt_or_pseudo_account,Department of Energy,Department of Energy,"Reclamation Fund, All Other, Sale of Power and Other Utilities (WAPA)",-9,-76,
+history_only,007-00-388517:mandatory,receipt_or_pseudo_account,Department of Defense--Military Programs,Department of Defense--Military Programs,"Undistributed Intragovernmental Payments and Receivables from Cancelled Accounts, Navy",-66,-75,
+history_only,012-1902:mandatory,program_account,Department of Agriculture,Rural Business-Cooperative Service,Rural Business Program Account,8,74,
+history_only,075-0118:mandatory,program_account,Department of Health and Human Services,Centers for Medicare and Medicaid Services,Consumer Operated and Oriented Plan Program Account,1,73,
+history_only,902-00-815320:net_interest,net_interest,Undistributed Offsetting Receipts,Undistributed Offsetting Receipts,"Earnings on Investments, Leaking Underground Storage Tank Trust Fund",-79,-72,
+history_only,005-00-274630:mandatory,receipt_or_pseudo_account,Department of Agriculture,Department of Agriculture,"Downward Reestimates, Distance Learning, Telemedicine, and Broadband Program",-28,-70,
+history_only,005-00-972210:mandatory,receipt_or_pseudo_account,Department of Agriculture,Department of Agriculture,"Miscellaneous Special Funds, Forest Service",-44,-70,
+history_only,902-00-826720:net_interest,net_interest,Undistributed Offsetting Receipts,Undistributed Offsetting Receipts,"Interest on Investment, National Service Trust Fund",-63,-70,
+history_only,902-00-812220:net_interest,net_interest,Undistributed Offsetting Receipts,Undistributed Offsetting Receipts,"Interest and Profits on Investments, Judicial Officers' Annuity",-55,-69,
+history_only,016-1800:mandatory,program_account,Department of Labor,Employment and Training Administration,"Federal Additional Unemployment Compensation Program, Recovery",-2164,-68,
+history_only,019-00-089400:discretionary,receipt_or_pseudo_account,Department of Energy,Department of Energy,"Fees and Recoveries, Federal Energy Regulatory Commission",-21,-68,
+history_only,010-00-524810:mandatory,receipt_or_pseudo_account,Department of the Interior,Department of the Interior,"Leases of Lands Acquired for Flood Control, Navigation, and Allied Purposes",-71,-66,
+history_only,069-0750:mandatory,program_account,Department of Transportation,Office of the Secretary,Railroad Rehabilitation and Improvement Program,66,66,
+history_only,010-00-803710:mandatory,receipt_or_pseudo_account,Department of the Interior,Department of the Interior,Donations to National Park Service,-88,-65,
+history_only,485-00-826750:discretionary,receipt_or_pseudo_account,Corporation for National and Community Service,Corporation for National and Community Service,"Payment from the Operating Expenses, National Service Trust Fund",-25,-65,
+history_only,010-00-517330:discretionary,receipt_or_pseudo_account,Department of the Interior,Department of the Interior,"Central Valley Project Restoration Fund, Revenue",-53,-64,
+history_only,069-1752:mandatory,program_account,Department of Transportation,Maritime Administration,Maritime Guaranteed Loan (Title XI) Program Account,81,64,
+history_only,202-00-500700:discretionary,receipt_or_pseudo_account,Corps of Engineers--Civil Works,Corps of Engineers--Civil Works,"Special Recreation Use Fees, Corps of Engineers",0,-64,
+history_only,010-00-322000:mandatory,receipt_or_pseudo_account,Department of the Interior,Department of the Interior,All Other General Fund Proprietary Receipts Including Budget Clearing Accounts,-71,-63,
+history_only,010-00-388500:mandatory,receipt_or_pseudo_account,Department of the Interior,Department of the Interior,Undistributed Intragovernmental Payments and Receivables from Cancelled Accounts,26,-63,
+history_only,019-00-322000:mandatory,receipt_or_pseudo_account,Department of Energy,Department of Energy,All Other General Fund Proprietary Receipts Including Budget Clearing Accounts,-77,-63,
+history_only,200-20-852280:discretionary,receipt_or_pseudo_account,Other Defense--Civil Programs,Armed Forces Retirement Home,General Fund Payment to the Armed Forces Retirement Home,-25,-62,
+history_only,080-4546:discretionary,program_account,National Aeronautics and Space Administration,National Aeronautics and Space Administration,Working Capital Fund,10,60,
+history_only,902-00-835820:net_interest,net_interest,Undistributed Offsetting Receipts,Undistributed Offsetting Receipts,"Earnings on Investments, Support for U.S. Relocation to Guam Activities",-38,-59,
+history_only,004-4505:mandatory,program_account,Legislative Branch,Government Publishing Office,Government Publishing Office Business Operations Revolving Fund,-18,57,
+history_only,036-0151:mandatory,program_account,Department of Veterans Affairs,Benefits Programs,"General Operating Expenses, Veterans Benefits Administration",0,57,
+history_only,089-4180:mandatory,program_account,Department of Energy,Energy Programs,Isotope Production and Distribution Program Fund,12,57,
+history_only,009-00-562910:mandatory,receipt_or_pseudo_account,Department of Health and Human Services,Department of Health and Human Services,"General Fund Payment, FDA Innovation, CURES Act",-50,-55,
+history_only,014-00-322000:mandatory,receipt_or_pseudo_account,Department of State,Department of State,All Other General Fund Proprietary Receipts Including Budget Clearing Accounts,36,-55,
+history_only,014-00-571360:discretionary,receipt_or_pseudo_account,Department of State,Department of State,"Immigrant Visa Security Surcharge, Consular and Border Security Programs",-54,-55,
+history_only,018-00-322000:mandatory,receipt_or_pseudo_account,Department of Education,Department of Education,All Other General Fund Proprietary Receipts Including Budget Clearing Accounts,346,-55,
+history_only,075-0148:mandatory,program_account,Department of Health and Human Services,Food and Drug Administration,"Payment to the FDA Innovation Account, CURES Act",50,55,
+history_only,019-00-288900:mandatory,receipt_or_pseudo_account,Department of Energy,Department of Energy,"Repayments on Miscellaneous Recoverable Costs, not Otherwise Classified",-52,-54,
+history_only,020-0088:discretionary,program_account,International Assistance Programs,Multilateral Assistance,Contribution to the European Bank for Reconstruction and Development,0,54,
+history_only,097-0834:mandatory,program_account,Department of Defense--Military Programs,Family Housing,Department of Defense Family Housing Improvement Fund,0,51,
+history_only,010-00-557330:mandatory,receipt_or_pseudo_account,Department of the Interior,Department of the Interior,Oil and Gas Permit Processing Fee - 85%,-57,-50,
+projection_only,020-9990-8-7-571:mandatory,receipt_or_pseudo_account,Department of Health and Human Services,Department of Health and Human Services,Rcpt of federal contributions to Medicare TFs,,,-503647
+projection_only,020-9991-8-7-571:mandatory,receipt_or_pseudo_account,Department of Health and Human Services,Department of Health and Human Services,"FHI and FSMI, premiums and collections",,,-174098
+projection_only,020-9992-8-7-571:mandatory,receipt_or_pseudo_account,Department of Health and Human Services,Department of Health and Human Services,Federal contribution for part D PDPs,,,-167274
+projection_only,097-9990-8-7-054:mandatory,receipt_or_pseudo_account,Other Defense--Civil Programs,Military Retirement,"Military retirement, federal contribution",,,-161413
+projection_only,099-9990-8-7-902:net_interest,net_interest,Other Independent Agencies,Other Independent Agencies,Interest received by trust funds,,,-130965
+projection_only,020-9991-8-1-651:mandatory,receipt_or_pseudo_account,Social Security Administration,Social Security Administration,Offsetting receipts,,,-66563
+projection_only,020-9990-8-7-903:net_interest,net_interest,Social Security Administration,Social Security Administration,Offsetting receipts,,,-64840
+projection_only,099-9990-8-7-951:mandatory,receipt_or_pseudo_account,Other Independent Agencies,Other Independent Agencies,"Employer share, employee retirement (excluding FOASDI)",,,-63994
+projection_only,011-9990-8-7-155:mandatory,receipt_or_pseudo_account,International Assistance Programs,Military Sales Programs,Foreign Military Sales Trust Fund (Receipts),,,-62000
+projection_only,024-9990-8-7-805:mandatory,receipt_or_pseudo_account,Office of Personnel Management,Office of Personnel Management,"Offsetting receipts, payment to civil service retirement",,,-54330
+projection_only,020-9993-8-1-908:net_interest,net_interest,Governmental Receipts,Governmental Receipts,Net interest paid from credit financing accounts,,,-35000
+projection_only,097-9990-8-7-951:mandatory,receipt_or_pseudo_account,Other Defense--Civil Programs,Military Retirement,"Federal contributions (concurrent receipt accruals), military retirement",,,-26543
+projection_only,099-9990-8-7-952:mandatory,receipt_or_pseudo_account,Other Independent Agencies,Other Independent Agencies,"Employer's share, FOASDI contributions (off-budget)",,,-25196
+projection_only,097-9991-8-7-951:mandatory,receipt_or_pseudo_account,Other Defense--Civil Programs,Military Retirement,"Employing agency contributions, Military retirement fund",,,-22453
+projection_only,097-9990-8-2-908:net_interest,net_interest,Department of Defense--Military Programs,Department of Defense--Military Programs,"Earnings on investments, Department of Defense-Military",,,-21975
+projection_only,097-9990-8-2-054:mandatory,receipt_or_pseudo_account,Other Defense--Civil Programs,Retiree Health Care,"Federal contributions, DOD retiree health care fund",,,-18554
+projection_only,020-8888-8-7-571:mandatory,receipt_or_pseudo_account,Department of Health and Human Services,Department of Health and Human Services,Part D premium collections,,,-15945
+projection_only,020-9994-8-7-571:mandatory,receipt_or_pseudo_account,Department of Health and Human Services,Department of Health and Human Services,Recoveries from Medicare Providers,,,-13738
+projection_only,097-9990-8-2-951:mandatory,receipt_or_pseudo_account,Other Defense--Civil Programs,Retiree Health Care,"Employing agency contributions, DOD retiree health care fund",,,-13193
+projection_only,097-0720:mandatory,program_account,Department of Defense--Military Programs,"Research, Development, Test, and Evaluation","Research, Development, Test, and Evaluation, Reconciliation",,,11786
+projection_only,097-0710:mandatory,program_account,Department of Defense--Military Programs,Operation and Maintenance,"Operation and Maintenance, Reconciliation",,,10357
+projection_only,014-9990-8-1-302:mandatory,receipt_or_pseudo_account,Department of the Interior,Department of the Interior,Interior Mineral Receipts,,,-7510
+projection_only,070-9991-8-1-751:mandatory,receipt_or_pseudo_account,Department of Homeland Security,Department of Homeland Security,Immigration examinations fee,,,-7502
+projection_only,020-9999-9-9-609:mandatory,receipt_or_pseudo_account,Department of the Treasury,Internal Revenue Service,Placeholder TID for outlay effects of Trump Accounts (OBBBA),,,7309
+projection_only,020-2485-8-1-371:mandatory,receipt_or_pseudo_account,Department of the Treasury,Department of the Treasury,"GSE Fees Pursuant to PL112-78, sec. 401",,,-6457
+projection_only,099-9990-8-1-953:mandatory,receipt_or_pseudo_account,Other Independent Agencies,Other Independent Agencies,Rents and Royalties on the Outer Continental Shelf,,,-5900
+projection_only,060-9990-8-7-601:mandatory,receipt_or_pseudo_account,Railroad Retirement Board,Railroad Retirement Board,Payment to Railroad Retirement,,,-5839
+projection_only,097-0715:mandatory,program_account,Department of Defense--Military Programs,Procurement,"Procurement, Reconciliation",,,5828
+projection_only,036-9991-8-1-703:discretionary,receipt_or_pseudo_account,Department of Veterans Affairs,Veterans Health Administration,"Offsetting receipts, VA medical",,,-4279
+projection_only,027-9990-8-1-959:mandatory,receipt_or_pseudo_account,Federal Communications Commission,Federal Communications Commission,"Auction receipts, FCC",,,-3355
+projection_only,028-9991-8-1-609:mandatory,receipt_or_pseudo_account,Social Security Administration,Social Security Administration,SSI proprietary receipts,,,-3275
+projection_only,020-9990-8-1-908:net_interest,net_interest,Department of the Treasury,Department of the Treasury,Interest from FFB,,,-3111
+projection_only,089-9990-8-1-908:net_interest,net_interest,Department of Energy,Department of Energy,Interest from nuclear waste fund,,,-1937
+projection_only,070-9992-8-1-402:mandatory,receipt_or_pseudo_account,Department of Homeland Security,Transportation Security Administration,"Fees, Aviation Security, Deficit Reduction",,,-1640
+projection_only,060-9991-8-7-601:mandatory,receipt_or_pseudo_account,Railroad Retirement Board,Railroad Retirement Board,Payment from the railroad social security equivalent benefit,,,-1575
+projection_only,097-0705:mandatory,program_account,Department of Defense--Military Programs,Military Personnel,"Military Personnel, Reconciliation",,,1490
+projection_only,014-9990-8-7-452:mandatory,receipt_or_pseudo_account,Department of the Interior,Department of the Interior,Indian Tribal Trust Fund receipts,,,-1435
+projection_only,070-9997-8-1-751:mandatory,receipt_or_pseudo_account,Department of Homeland Security,Department of Homeland Security,"US Customs users fees account, conveyance/passenger/other",,,-1320
+projection_only,097-8004:discretionary,program_account,Department of Defense--Military Programs,Operation and Maintenance,DOD operation & maintenance,,,1247
+projection_only,060-9990-8-7-909:net_interest,net_interest,Railroad Retirement Board,Railroad Retirement Board,"Gains and losses on non-federal securities, National railroad retirement",,,-1200
+projection_only,097-9900:discretionary,program_account,Department of Defense--Military Programs,Operation and Maintenance,Undistributed DoD Reductions,,,-1111
+projection_only,024-9990-8-9-908:net_interest,net_interest,Office of Personnel Management,Office of Personnel Management,"Interest, USPS Retiree Health Benefits Fund",,,-1042
+projection_only,020-9992-8-1-908:net_interest,net_interest,Department of the Treasury,Department of the Treasury,Intragovernmental interest,,,-1037
+projection_only,020-9990-8-1-803:mandatory,receipt_or_pseudo_account,Department of the Treasury,Department of the Treasury,Administration of the SS Act,,,-975
+projection_only,060-9992-8-7-601:mandatory,receipt_or_pseudo_account,Railroad Retirement Board,Railroad Retirement Board,"Fed. pymt. to RR TF, Rail Industry Pension",,,-798
+projection_only,097-9998-8-1-051:mandatory,receipt_or_pseudo_account,Department of Defense--Military Programs,Department of Defense--Military Programs,"Receipts, Allied Contributions and Cooperation Account",,,-759
+projection_only,020-1501-8-7-908:net_interest,net_interest,Department of the Treasury,Department of the Treasury,Interest received from unemployment trust fund,,,-707
+projection_only,020-9991-8-1-601:mandatory,receipt_or_pseudo_account,District of Columbia,District of Columbia General and Special Payments,Federal payment to the Federal supplemental District of Columbia pension,,,-705
+projection_only,096-8862-8-7-301:mandatory,receipt_or_pseudo_account,Corps of Engineers--Civil Works,Corps of Engineers--Civil Works,Rivers and harbors contributed funds,,,-700
+projection_only,016-9990-8-1-908:net_interest,net_interest,Department of Labor,Department of Labor,Interest on UI loans to states,,,-685
+projection_only,014-9991-8-1-303:mandatory,receipt_or_pseudo_account,Department of the Interior,Department of the Interior,National Park Service User/Entrance Fees,,,-671
+projection_only,015-9991-8-1-809:mandatory,receipt_or_pseudo_account,Department of Justice,Department of Justice,Proprietary Receipts,,,-667
+projection_only,010-9993-8-1-752:mandatory,receipt_or_pseudo_account,Judicial Branch,Judicial Branch,Judiciary Information Technology Fund,,,-655
+projection_only,476-9990-8-1-551:mandatory,receipt_or_pseudo_account,United Mine Workers of America Benefit Funds,United Mine Workers of America Benefit Funds,Transfers to UMWA combined benefits fund,,,-638
+projection_only,020-9991-8-1-809:mandatory,receipt_or_pseudo_account,Department of the Treasury,Department of the Treasury,"Proprietary receipts, Treasury",,,-528
+projection_only,020-9991-8-1-908:net_interest,net_interest,Department of the Treasury,Department of the Treasury,Proprietary receipts,,,-519
+projection_only,026-9992-8-1-602:mandatory,receipt_or_pseudo_account,Federal Retirement Thrift Investment Board,Federal Retirement Thrift Investment Board,"Reimbursement for program expenses, Federal Retirement Thrift",,,-490
+projection_only,020-9999-8-7-571:mandatory,receipt_or_pseudo_account,Department of Health and Human Services,Department of Health and Human Services,Federal contribution for admin. costs,,,-452
+projection_only,019-9990-8-7-153:mandatory,receipt_or_pseudo_account,Department of State,Department of State,Payment to Foreign Service Retirement Fund,,,-445
+projection_only,014-9990-8-1-452:mandatory,receipt_or_pseudo_account,Department of the Interior,Department of the Interior,"Indian Tribal Special Fund, fed fund payments and rtrn of principal",,,-442
+projection_only,014-9990-8-1-908:net_interest,net_interest,Department of the Interior,Department of the Interior,Subfunction 908 receipts,,,-435
+projection_only,075-9991-8-1-908:net_interest,net_interest,Department of Health and Human Services,Department of Health and Human Services,Proprietary Receipts,,,-425
+projection_only,015-9990-8-1-908:net_interest,net_interest,Department of Justice,Department of Justice,Subfunction 908 receipts,,,-415
+projection_only,016-9990-8-7-603:mandatory,receipt_or_pseudo_account,Department of Labor,Department of Labor,Deposits by Federal Agencies to the Federal Employees Compensation,,,-380
+projection_only,097-0403:mandatory,program_account,Department of Defense--Military Programs,"Research, Development, Test, and Evaluation",Creating Helpful Incentives to Produce Semi-Conductors (CHIPS) F,,,360
+projection_only,020-9990-8-1-809:mandatory,receipt_or_pseudo_account,Department of the Treasury,Department of the Treasury,Intrabudgetary recoveries from salary reductions,,,-351
+projection_only,012-9990-8-1-302:mandatory,receipt_or_pseudo_account,Department of Agriculture,Department of Agriculture,National Forests Fund and Timber Deposit Funds,,,-300
+projection_only,015-9990-8-7-054:mandatory,receipt_or_pseudo_account,Department of Justice,Department of Justice,"Payment from the general fund, Radiation Exposure Compensation TF",,,-300
+projection_only,075-9991-8-1-809:mandatory,receipt_or_pseudo_account,Department of Health and Human Services,Department of Health and Human Services,Proprietary Receipts,,,-292
+projection_only,075-9991-8-7-601:mandatory,receipt_or_pseudo_account,Department of the Treasury,Department of the Treasury,Int. pymts on advances to Black Lung Disability Trust Fund,,,-288
+projection_only,089-9990-8-2-271:discretionary,receipt_or_pseudo_account,Department of Energy,Department of Energy,"Defense, Decontamination & Decommissioning Fund",,,-285
+projection_only,012-9991-8-1-302:mandatory,receipt_or_pseudo_account,Department of Agriculture,Department of Agriculture,Agriculture Miscellaneous Receipts,,,-280
+projection_only,014-9990-8-1-301:mandatory,receipt_or_pseudo_account,Department of the Interior,Bureau of Reclamation,Reclamation Fund and North Platte Project,,,-270
+projection_only,070-9990-8-1-402:mandatory,receipt_or_pseudo_account,Department of Homeland Security,"Security, Enforcement, and Investigations",Airport security fund,,,-250
+projection_only,097-0740:mandatory,program_account,Department of Defense--Military Programs,Revolving and Management Funds,"Revolving and Mangement Funds, Reconciliation",,,231
+projection_only,075-5628:mandatory,program_account,Department of Health and Human Services,National Institutes of Health,"NIH Innovation, Cures Act",,,-226
+projection_only,097-0725:mandatory,program_account,Department of Defense--Military Programs,Military Construction,"Military Construction, Reconciliation",,,215
+projection_only,012-9990-8-7-352:mandatory,receipt_or_pseudo_account,Department of Agriculture,Department of Agriculture,"Misc Contributed Funds, Agric.",,,-212
+projection_only,021-9992-8-1-051:mandatory,receipt_or_pseudo_account,Department of Defense--Military Programs,Department of Defense--Military Programs,"General Fund Receipts, not Otherwise Classified, Army",,,-205
+projection_only,013-0521:mandatory,program_account,Department of Commerce,National Institute of Standards and Technology,CHIPS Loan Program Account,,,200
+projection_only,016-5152:mandatory,program_account,Department of Labor,Employment and Training Administration,High Tech Job Training Demonstration Projects,,,193
+projection_only,019-9999-9-9-151:mandatory,receipt_or_pseudo_account,Department of State,Department of State,Placeholder TID for Spending Russian Seized Assets,,,188
+projection_only,020-9995-8-7-601:mandatory,receipt_or_pseudo_account,Department of the Treasury,Department of the Treasury,Interest Payments on advances to Railroad Retirement,,,-188
+projection_only,069-9990-8-1-407:discretionary,receipt_or_pseudo_account,Department of Transportation,Department of Transportation,"Pipeline safety user fees, DOT",,,-181
+projection_only,089-9998-8-1-271:mandatory,receipt_or_pseudo_account,Department of Energy,Department of Energy,Western Area Power Administration,,,-181
+projection_only,020-8880:mandatory,program_account,Department of the Treasury,Departmental Offices,"Capital Magnet Fund, Community Development Financial Institutions",,,-172
+projection_only,020-9912-8-1-803:mandatory,receipt_or_pseudo_account,Department of the Treasury,Internal Revenue Service,"General use, IRS miscellaneous retained fees",,,-170
+projection_only,097-9994-8-1-051:mandatory,receipt_or_pseudo_account,Department of Defense--Military Programs,Department of Defense--Military Programs,"General Fund Receipts, not Otherwise Classified, Defense Agencies",,,-165
+projection_only,089-9995-8-1-271:mandatory,receipt_or_pseudo_account,Department of Energy,Department of Energy,Southeastern Power,,,-160
+projection_only,014-9992-8-1-908:net_interest,net_interest,Department of the Interior,Department of the Interior,Wildlife restoration fund,,,-158
+projection_only,091-9990-8-1-502:mandatory,receipt_or_pseudo_account,Department of Education,Department of Education,"Repayment of loans, capital contributions, higher ed. activities",,,-156
+projection_only,010-9997-8-1-752:mandatory,receipt_or_pseudo_account,Judicial Branch,Judicial Branch,Judiciary Information Technology Fund proprietary receipts,,,-153
+projection_only,012-9990-8-1-303:mandatory,receipt_or_pseudo_account,Department of Agriculture,Department of Agriculture,"Recreation use Fees, Forest Service",,,-142
+projection_only,014-9991-8-1-908:net_interest,net_interest,Department of the Interior,Department of the Interior,Natural resources damages from legal action,,,-141
+projection_only,021-9995-8-1-051:mandatory,receipt_or_pseudo_account,Department of Defense--Military Programs,Department of Defense--Military Programs,"Undistributed intragovernmental pymnts, Receivables from cancelled accts., Army",,,-130
+projection_only,075-0884:mandatory,program_account,Department of Health and Human Services,National Institutes of Health,National Institute of Diabetes and Digestive and Kidney Diseases (Health,,,130
+projection_only,070-9991-8-1-908:net_interest,net_interest,Department of Homeland Security,Department of Homeland Security,Proprietary Receipts,,,-125
+projection_only,999-9999-9-1-551:mandatory,receipt_or_pseudo_account,Department of Health and Human Services,Department of Health and Human Services,Placeholder TID for sec. 71101 of H.R. 1,,,120
+projection_only,014-9991-8-1-452:mandatory,receipt_or_pseudo_account,Department of the Interior,Department of the Interior,"Indian irrigation projects, O&M and power projects",,,-116
+projection_only,096-9991-8-1-809:mandatory,receipt_or_pseudo_account,Corps of Engineers--Civil Works,Corps of Engineers--Civil Works,Proprietary Receipts,,,-113
+projection_only,014-9993-8-2-302:mandatory,receipt_or_pseudo_account,Department of the Interior,Department of the Interior,Southern Nevada public land management,,,-110
+projection_only,014-9992-8-1-302:mandatory,receipt_or_pseudo_account,Department of the Interior,Department of the Interior,Interior Timber,,,-101
+projection_only,014-9993-8-1-302:mandatory,receipt_or_pseudo_account,Department of the Interior,Department of the Interior,General fund appropriations to FWS special funds,,,-100
+projection_only,020-9990-8-2-908:net_interest,net_interest,District of Columbia,District of Columbia General and Special Payments,"Earnings on investments in US securities, federal supplemental",,,-96
+projection_only,017-9995-8-1-051:mandatory,receipt_or_pseudo_account,Department of Defense--Military Programs,Department of Defense--Military Programs,"General Fund Receipts, not Otherwise Classified, Navy",,,-90
+projection_only,014-5656-8-1-301:mandatory,receipt_or_pseudo_account,Other Defense--Civil Programs,Other Defense--Civil Programs,"Colorado River Dam, Boulder Canyon Project",,,-88
+projection_only,089-9991-8-1-809:mandatory,receipt_or_pseudo_account,Department of Energy,Department of Energy,Proprietary Receipts,,,-87
+projection_only,091-9990-8-1-809:mandatory,receipt_or_pseudo_account,Department of Education,Department of Education,Proprietary Receipts,,,87
+projection_only,097-9931:mandatory,program_account,Department of Defense--Military Programs,Allowances,"Spectrum Relocation, Department of Defense",,,87
+projection_only,014-9991-8-1-809:mandatory,receipt_or_pseudo_account,Department of the Interior,Department of the Interior,Proprietary Receipts,,,-81
+projection_only,028-9990-8-1-609:mandatory,receipt_or_pseudo_account,Social Security Administration,Social Security Administration,"State supplemental fees, SSI",,,-80
+projection_only,069-9991-8-1-809:mandatory,receipt_or_pseudo_account,Department of Transportation,Department of Transportation,Proprietary Receipts,,,-76
+projection_only,070-9991-8-1-304:mandatory,receipt_or_pseudo_account,Department of Homeland Security,United States Coast Guard,"Reimbursements, Oil Spill Liability Trust Fund",,,-71
+projection_only,057-9994-8-1-051:mandatory,receipt_or_pseudo_account,Department of Defense--Military Programs,Department of Defense--Military Programs,"General Fund Receipts, not Otherwise Classified, Air Force",,,-70
+projection_only,096-9990-8-1-303:discretionary,receipt_or_pseudo_account,Corps of Engineers--Civil Works,Corps of Engineers--Civil Works,"Recreation user fees, Corp of Engineers",,,-67
+projection_only,096-9990-8-1-303:mandatory,receipt_or_pseudo_account,Corps of Engineers--Civil Works,Corps of Engineers--Civil Works,"Recreation user fees, Corp of Engineers",,,-67
+projection_only,020-9995-8-7-651:mandatory,receipt_or_pseudo_account,Social Security Administration,Social Security Administration,"FDI, Tax refund offset and proprietary receipts from the public",,,-66
+projection_only,057-9996-8-1-051:mandatory,receipt_or_pseudo_account,Department of Defense--Military Programs,Department of Defense--Military Programs,"Undistributed intragovernmental pymnts, receivables from cancelled accts., A.F.",,,-65
+projection_only,089-9992-8-1-908:net_interest,net_interest,Department of Energy,Department of Energy,"Earnings on investments, Uranium D&D Fund",,,-61
+projection_only,020-9999-9-9-803:mandatory,receipt_or_pseudo_account,Department of the Treasury,Department of the Treasury,Office of Financial Research,,,60
+projection_only,068-9990-8-7-304:mandatory,receipt_or_pseudo_account,Environmental Protection Agency,Environmental Protection Agency,Superfund Recoveries,,,-60
+projection_only,047-9991-8-1-809:mandatory,receipt_or_pseudo_account,General Services Administration,General Services Administration,Proprietary Receipts,,,-58
+projection_only,091-9991-8-1-809:mandatory,receipt_or_pseudo_account,Department of Education,Department of Education,Proprietary Receipts,,,-58
+projection_only,095-9990-8-1-809:mandatory,receipt_or_pseudo_account,Multi-Agency,Undistributed,Intrabudgetary Transactions,,,-57
+projection_only,015-7778:discretionary,program_account,Department of Justice,"State, Local, and Tribal Justice Assistance",Office of Justice Programs Rescission,,,-56
+projection_only,089-9996-8-1-271:mandatory,receipt_or_pseudo_account,Department of Energy,Department of Energy,"Bonneville Power Administration, payment to Corps of Engineers",,,-54

@@ -28,12 +28,11 @@ class Insights(unittest.TestCase):
             self.assertIn("<!-- insights:%s:start -->" % k, text)
 
     def test_footprint_members_exist(self):
-        for _, _, sels, _ in INS.FOOTPRINTS:
-            for sel in sels:
-                self.assertTrue(X.members(sel), sel)
-        for _, _, sels in INS.NO_ROW:
-            for sel in sels:
-                self.assertTrue(X.members(sel), sel)
+        for oid, _, _ in INS.FOOTPRINTS:
+            self.assertTrue(X.members(("group", "PRG-FOOTPRINT-" + oid)), oid)
+            self.assertEqual(X.groups["PRG-FOOTPRINT-" + oid]["outcomes"], oid)
+        for _, gid in INS.NO_ROW:
+            self.assertTrue(X.members(("group", gid)), gid)
 
     def test_accounts_add_to_the_baseline_in_projection_years(self):
         # The explorer's account rows (bridges left out) equal the baseline's outlays FY2027-2036.
