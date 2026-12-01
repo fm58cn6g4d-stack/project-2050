@@ -104,7 +104,7 @@ MOV-29, MOV-30 and MOV-31 stay unallocated: Moving America's packages span FRA, 
 
 ### Lines from legacy domains with no dossier yet
 
-EDU-1 to 091-0900's mandatory part (Title I, 0.24) and 091-0300 IDEA (0.76) on the legacy row's split; EDU-3 (R24.2); EDU-5 to 091-0200 Pell (0.42) and 091-0243 Direct Loans (0.58) on the legacy cost ranges' midpoints; SAF-10 to 015-0404 OJP, mandatory part (assumption). Unallocated: EDU-4 (ED and Labor), EDU-7 (a tax credit's repeal booked as an outlay saving), EDU-8, the education fund's replacement line (a net of three paths), AI-1, AI-9 (a payroll credit), NSC-8 (BARDA and CDC), NSC-10 (three VA accounts), DEV-P (programs not named) and APP-29 (a placeholder with no programs).
+EDU-1 to 091-0900's mandatory part (Title I, 0.24) and 091-0300 IDEA (0.76) on the legacy row's split; EDU-3 (R24.2); EDU-5 to 091-0200 Pell (0.42) and 091-0243 Direct Loans (0.58) on the legacy cost ranges' midpoints; SAF-10 to 015-0404 OJP, discretionary part, as booked (its mandatory-vs-discretionary conflict is unresolved and kept as booked, `models/tools/budget/provisions.md`). Unallocated: EDU-4 (ED and Labor), EDU-7 (a tax credit's repeal booked as an outlay saving), EDU-8, the education fund's replacement line (a net of three paths), AI-1, AI-9 (a payroll credit), NSC-8 (BARDA and CDC), NSC-10 (three VA accounts), DEV-P (programs not named) and APP-29 (a placeholder with no programs).
 
 The scenario dossier books nothing.
 

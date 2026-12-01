@@ -346,7 +346,7 @@ AI-1,outlay,,,UNALLOCATED,,"the AI bill's costs (frontier transparency, evaluati
 AI-9,outlay,,,UNALLOCATED,,the local journalism payroll credit is a tax credit (CBO: lower receipts) and the conversion fund names no account
 NSC-8,outlay,,,UNALLOCATED,,pandemic preparedness spans BARDA (075-0140) and CDC (075-0943) with no sourced split
 NSC-10,outlay,,,UNALLOCATED,,"veterans' health and capacity (12,000 clinicians, claims, rural care) spans VA Medical Services, Community Care and Veterans Benefits operations with no sourced split"
-SAF-10,outlay,,,CBO-015-0404-0-1-754-M-OTH,1,"SAF-10A: the Safety Compacts and Safe Everywhere funding titles as mandatory grants through DOJ's Office of Justice Programs: State and local law enforcement assistance, mandatory part (assumption: the compacts' COPS and juvenile justice shares not split)"
+SAF-10,outlay,,,CBO-015-0404-0-1-754-D-NDF,1,"SAF-10A: the Safety Compacts and Safe Everywhere funding titles through DOJ's Office of Justice Programs: State and local law enforcement assistance, discretionary part, as booked (fiscal-profiles.csv out_disc_nondefense; the mandatory-vs-discretionary conflict is unresolved and kept as booked, models/tools/budget/provisions.md) (assumption: the compacts' COPS and juvenile justice shares not split)"
 MOV-29,outlay,,,UNALLOCATED,,"Moving America's rail and transit package and top-ups span FRA, FTA and FHWA accounts; the transportation model's package composition is not saved by account"
 MOV-30,outlay,,,UNALLOCATED,,"as MOV-29: package two spans FRA, FTA and FHWA accounts"
 MOV-31,outlay,,,UNALLOCATED,,the Moving America Act's authorization and its general-fund draw span the Highway Trust Fund's accounts and rail and transit grants
