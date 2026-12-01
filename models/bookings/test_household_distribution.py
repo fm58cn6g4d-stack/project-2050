@@ -32,6 +32,14 @@ class Distribution(unittest.TestCase):
             mean = sum(D['yearly'][y][g] for y in H.YEARS) / 10
             self.assertAlmostEqual(mean, D['pub'][g] + D['delta'][g], delta=2.0, msg=g)
 
+    def test_learnings_quote_current_figures(self):
+        text = (H.ROOT / 'dossiers/foundations/fair-financing/notes/household-learnings.md').read_text()
+        q4 = D['pub']['Q4'] + D['delta']['Q4']
+        self.assertIn('Q4 %s' % H.money(q4), text)
+        v = D['sub'][('Working-age, no children (workers without children)', 'Q1-Q4')]
+        self.assertIn('%.1f%% of them lose and %.1f%% lose more than 2%%' % (v['lose'], v['lose2']), text)
+        self.assertIn('FY2030 (%s)' % H.money(D['yearly'][2030]['Q4']), text)
+
     def test_note_is_current(self):
         self.assertEqual(H.OUT.read_text(), H.markdown(D))
 

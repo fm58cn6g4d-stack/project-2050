@@ -58,7 +58,7 @@ for ch, ids in {
     'health': ['H7h', 'PB', 'MA'],
     'prices': ['C1', 'C2', 'C3', 'C1P', 'CB1', 'MR', 'MRc', 'PS1', 'VATg', 'CES', 'MR3'],
     'services': ['F2', 'EDU', 'EDU3', 'EDU4', 'LAB8', 'EDUB', 'H9', 'LTCs', 'H1', 'H2', 'H3', 'H4', 'H5p', 'HOU', 'INC5',
-                 'HS2', 'HS2c', 'CLIW', 'CLIL', 'E2t', 'NSC10'],
+                 'HOU2', 'HOU2c', 'CLIW', 'CLIL', 'E2t', 'NSC10'],
 }.items():
     for i in ids:
         ROW_CHANNEL[i] = ch
@@ -78,6 +78,7 @@ PROXY = {
     'exclusion_end': lambda h, v: h['n_employer_cov'], 'employer_contrib': lambda h, v: v['band'][h['hh']],
     'health_contrib': lambda h, v: v['taxable'][h['hh']], 'health_contrib_wave': lambda h, v: v['taxable'][h['hh']],
     'health_contrib_avoid': lambda h, v: v['high'][h['hh']], 'health_hh': None, 'health_credit': None,
+    'state_tax': lambda h, v: max(h['state_tax'], 0.0),
 }
 TOP_KEYS = ('above400k', 'above450k', 'inv400k', 'billionaires', 'death_gains', 'estate', 'brackets_top', 'enforcement',
             'ftt', 'donors', 'above250k_wages')
@@ -100,6 +101,7 @@ def setup():
             side, amt, parts, label = D.OPTIONS[o]
             rows[o] = dict(side=side, parts=parts, label=label)
     R = HR.build()
+    HR.register_state_tax(D, hh.B)
     for a in R['added']:
         rows[a['id']] = dict(side=a['side'], parts=[(a['key'], a['dec'] / 1000)], label=a['label'], added=a)
     return D, opts, drop, rows, R, hh, HF, P
@@ -310,10 +312,9 @@ def added_by_year(D, R):
         if a['id'] == 'SSF':
             path = {y: R['fallback'][y] for y in YEARS}
         elif a['id'] in ('LVc', 'LVb'):
-            ln, rid = a['lines'][0], ('P1' if a['id'] == 'LVc' else 'F3')
-            k = 0 if a['id'] == 'LVc' else 1
+            rid, k = ('P1', 0) if a['id'] == 'LVc' else ('F3', 1)
             pr = prof.get(rid, [0.1] * 10)   # rows without a profile of their own are flat, as in D3.series
-            path = {y: yr[ln].get(y, (0, 0))[k] - 900.0 * pr[YEARS.index(y)] for y in YEARS}
+            path = {y: R['leave_by_year'][y][k] - 900.0 * pr[YEARS.index(y)] for y in YEARS}
         elif a['id'] == 'AI4a':
             path = {y: a['dec'] / 200.0 * yr['AI-4'].get(y, (0, 0))[1] for y in YEARS}
         elif a['id'] == 'PH3':

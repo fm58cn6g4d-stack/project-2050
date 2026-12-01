@@ -13,7 +13,7 @@ All three rest on survey households (CPS 2026) projected forward, not tax record
 
 ## What we learned
 
-1. **The plan does what D3 asks, on average and for most households.** Every fifth below the top comes out ahead over FY2030-39, once every booked line is counted: Q1 +$14,741, Q2 +$12,582, Q3 +$10,619 and Q4 +$4,447 a household a year. In Q1-Q4, 86% of households come out ahead, and 5.1% lose more than 2% of their income.
+1. **The plan does what D3 asks, on average and for most households.** Every fifth below the top comes out ahead over FY2030-39, once every booked line is counted: Q1 +$15,351, Q2 +$12,966, Q3 +$10,675 and Q4 +$4,090 a household a year. In Q1-Q4, 85% of households come out ahead, and 6.2% lose more than 2% of their income.
 
 2. **Two lenses tell different stories, and both are true.**
    - Health's take-home test counts only visible health costs and the new taxes. On that test, 55.2% of all workers are ahead in FY2040, and 67.9% of Q1-Q4 workers.
@@ -22,14 +22,14 @@ All three rest on survey households (CPS 2026) projected forward, not tax record
    - The 85-90% target was set on the narrow lens.
 
 3. **Working-age households without children are the group most likely to come out behind.**
-   - In Q1-Q4, 35.5% of them lose and 13.0% lose more than 2% of income.
-   - For families with children the figures are 1.9% and 0.4%; for retirees, 2.8% and 1.0%.
+   - In Q1-Q4, 38.5% of them lose and 16.3% lose more than 2% of income.
+   - For families with children the figures are 2.3% and 0.5%; for retirees, 2.3% and 0.8%.
    - The reason: these households pay the contributions and the VAT but get few of the benefits aimed at children, care and old age.
 
 4. **Some workers lose on the employer side by design.**
    - Workers on the individual market and working Medicare enrollees face the employer contribution on their pay but have no employer premium to convert. The transition credit leaves them out.
    - On the take-home test, individual-market workers ahead fall from 88% to 62% once the employer side is counted.
-   - Counting the whole household, they still come out ahead on average: 9.7% of Q1-Q4 households of this kind lose.
+   - Counting the whole household, they still come out ahead on average: 10.6% of Q1-Q4 households of this kind lose.
 
 5. **The Medicaid 200-250% of poverty cliff is real.**
    - Workers on Medicaid or CHIP in that band: 26.7% ahead on the booked test. With the employer side and the worker credit counted, 61.6%.
@@ -40,13 +40,15 @@ All three rest on survey households (CPS 2026) projected forward, not tax record
    - In FY2040 it costs a Q4 household about $720. Neither D3 nor the take-home test counted it.
 
 7. **Some booked lines were counted too generously, or not at all.**
-   - Long-term care is counted at its gross federal cost, but states keep paying their former spending back. Netting that out costs Q1 about $640 a year over the decade and about $1,530 in FY2040.
+   - Long-term care: D3 counts its federal net cost, which nets the states' payment at 50%. That implies relief to state budgets on the other half. The settlement raises the payment to 100% (S05), so the relief goes back to the Treasury; care itself doesn't change.
+   - Keyed on state income taxes paid, S05 costs a Q4 household about $420 a year over the decade (about $1,000 in FY2040). Read as a change of payer only, it costs nothing.
+   - Paid leave in D3 is short of the booked fund: $0.9T each way, against $1.47T of contributions (gross) and $1.38T of benefits.
    - Housing stage 2, the latest housing change, was missing. It nets to about +$240 a Q1 household a year after its cap.
    - Transportation fuel taxes were already counted, at about −$450 for a Q4 household.
 
-8. **The early years are the thin ones.** Q4 is behind in FY2030 (−$484), the first year: contributions start before the benefits they pay for. From FY2031 every fifth below the top is ahead in every year.
+8. **The early years are the thin ones.** Q4 is behind in FY2030 (−$604), the first year: contributions start before the benefits they pay for. From FY2031 every fifth below the top is ahead in every year.
 
-9. **How a figure is framed changes how it reads.** Q4's disposable cash falls 3.0%, because the new health contribution is a tax while the premiums it replaces are not income. Its spendable cash, after health costs and the plan's new consumption taxes, rises 1.4%, before any services are counted. A public case built on one measure will be read as the other.
+9. **How a figure is framed changes how it reads.** Q4's disposable cash falls 3.2%, because the new health contribution is a tax while the premiums it replaces are not income. Its spendable cash, after health costs and the plan's new consumption taxes, rises 1.2%, before any services are counted. A public case built on one measure will be read as the other.
 
 10. **The plan handles income shocks better than today's system, if collection keeps pace.**
     - Coverage does not depend on the job, and the child benefit has no earnings test.
@@ -55,7 +57,6 @@ All three rest on survey households (CPS 2026) projected forward, not tax record
 
 11. **Fixes and loose ends from the checks:**
     - The take-home test is corrected from 54.6% to 55.2%. The "VAT bias" was a base-year mix-up.
-    - D3 still carries old paid-leave amounts.
     - D3's year path and its window test disagree on the Climate Dividend ($1.53T against $0.97T over FY2030-39). The climate account should say which amount the plan pays.
     - Bringing D3's rows in line with the booked plan would be a tier-3 inputs PR.
 
@@ -66,13 +67,13 @@ Each one is bounded. Costs go to the R07-R17 decision batch before anything chan
 **A. The take-home target's lens** (the 85-90% goal, `DEC-2026-11-15-10`).
 1. Keep it as set: all workers, visible health costs and new taxes. The plan reads 55.2% today.
 2. Measure it on Q1-Q4 workers with the employer side counted. The plan reads 80.9% today.
-3. Replace it with a household test: the share of Q1-Q4 households whose spendable cash plus services rises. The plan reads 86% today.
+3. Replace it with a household test: the share of Q1-Q4 households whose spendable cash plus services rises. The plan reads 85% today.
 
 Consequence: options 2 and 3 are closer to D3's own question, but they move the goalposts after the fact. Option 1 keeps a demanding target the plan does not meet.
 
 **B. A guardrail for the groups that lose.**
 1. No new goal; monitor and report.
-2. A goal that no more than a set share of Q1-Q4 working households without children lose over 2% of income. Today that share is 13%.
+2. A goal that no more than a set share of Q1-Q4 working households without children lose over 2% of income. Today that share is 16%.
 3. Bring forward help for childless workers (R12: earlier childless-worker assistance), sized to that goal. It is not yet priced.
 
 **C. Workers whose employers paid no premiums** (individual market, working Medicare enrollees).
@@ -84,10 +85,10 @@ Consequence: options 2 and 3 are closer to D3's own question, but they move the 
 2. Widen the ramp to 300%: about $6B in FY2040 (Gemini's option C).
 3. A 200% floor with the ramp to 300%: about $23.7B in FY2040 (option E). Both are already queued for R07-R17.
 
-**E. Count every booked household charge** (a standard, not a policy choice). Put the SS-7.01 fallback, the states' long-term care payment and housing stage 2 into D3 and the take-home test. This would be a tier-3 inputs PR; it changes no policy.
+**E. Count every booked household charge** (a standard, not a policy choice). Put the SS-7.01 fallback, the states' long-term care payment (and how to read it), housing stage 2 and paid leave as booked into D3 and the take-home test. This would be a tier-3 inputs PR; it changes no policy.
 
 **F. An early-years goal.**
 1. Keep D3's year-five test.
-2. Ask that every fifth below the top be ahead from the first year (FY2030), which the plan misses by $484 for Q4. The levers are sequencing (results.md section 8: start the exclusion cap and carbon fee in 2031, or align leave contributions with benefits). Each costs about a year of revenue.
+2. Ask that every fifth below the top be ahead from the first year (FY2030), which the plan misses by $604 for Q4. The levers are sequencing (results.md section 8: start the exclusion cap and carbon fee in 2031, or align leave contributions with benefits). Each costs about a year of revenue.
 
 **G. Feed this into the outcomes refresh** (board item 8). Add household goals by kind of household, not only by fifth: working households without children, renters, rural households and people with an income shock. Those are the places where averages hide the losers.
