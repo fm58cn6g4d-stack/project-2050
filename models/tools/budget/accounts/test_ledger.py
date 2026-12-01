@@ -338,6 +338,21 @@ class Groups(unittest.TestCase):
             self.assertAlmostEqual(tot[y], BASE[y]["out_medicare_net"] * 1000, delta=0.01 * BASE[y]["out_medicare_net"] * 1000, msg="FY%d" % y)
 
 
+    def test_medicare_group_history_nets_its_receipts(self):
+        """The group's OMB history carries the trust funds' offsetting receipts (premiums, federal contributions), so
+        FY2025, the last recorded year, matches the baseline's net Medicare and history is not shown gross."""
+        import build_explorer as BE
+        d = BE.explorer_data()
+        yrs = d["meta"]["years"]
+        by = {a[0]: a for a in d["accounts"]}
+        g = [x for x in d["groups"] if x["id"] == "PRG-MEDICARE"][0]
+        def tot(y):
+            i = yrs.index(y)
+            return sum(sh * (by[k][8][i] or 0) for k, sh in g["members"] if k in by)
+        self.assertAlmostEqual(tot(2025), BASE[2025]["out_medicare_net"] * 1000, delta=0.01 * BASE[2025]["out_medicare_net"] * 1000)
+        for y in range(2010, 2025):
+            self.assertLess(tot(y), BASE[y]["out_medicare_net"] * 1000 * 1.05, msg="FY%d shown gross" % y)
+
     def test_groups_name_real_accounts(self):
         """A group's members are ledger accounts or proposed new accounts the plan uses; shares below 1 split an
         account shared with other programs and must say so with a source."""
