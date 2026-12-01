@@ -98,16 +98,17 @@ def exemption_cost_2040(lo, hi, R=3.8, old=(1.38, 2.5)):
     return (st(*old) - st(lo, hi)) * (1 - BASE_ALLOWANCE)
 
 
-def health_exemption(ctx, lo=2.0, hi=3.0):
+def health_exemption(ctx, lo=2.0, hi=3.0, rate=None, rate_path=None):
     """D3 (Espen, December 1): no health contribution up to `lo` times poverty, the full base rate from `hi`, one steady
     rate between; copays unchanged. Revenue lost each year ($B, + raises the gap): the FY2040 loss at 3.80% per point of
     the base rate in force, grown on HCU's path from the 2035 endpoint (as S06 is) and with GDP before it, where the base
     rate steps with the waves on the fiscal-year blend (DEC-2026-11-16-01). D3 row HXMg: the same amounts as a benefit
     to the households whose charge falls."""
-    d = doc()
-    rate = d['health_contribution_base_rate']['rate']
-    rp = {int(k): v for k, v in d['health_contribution_base_rate'].get('path', {}).items()}
-    per_point = exemption_cost_2040(lo, hi, rate) / rate
+    # the rate and path the derivation or screen is pricing (option() passes them, as for S06); the booked ones if none
+    hr = doc()['health_contribution_base_rate']
+    rate = hr['rate'] if rate is None else rate
+    rp = {int(k): v for k, v in (hr.get('path', {}) if rate_path is None else rate_path).items()}
+    per_point = exemption_cost_2040(lo, hi, 1.0)                  # the base charge is linear in the rate
     hcu = ctx.line('HCU')
     blend = lambda y: 0.25 * WAVE_STEPS.get(y - 1, 0.0) + 0.75 * WAVE_STEPS.get(y, 0.0)  # noqa: E731
     p = {}

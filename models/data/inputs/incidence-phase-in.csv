@@ -74,5 +74,5 @@ LAB10,norm,,0.1791,0.3718,0.5787,0.8007,0.831,0.8624,0.8949,0.9287,0.9637,1,the 
 HLT10,norm,,0,0,0,0,0,0.5096,0.7731,0.8839,0.9478,1,the E standard: the row's booked FY2030-39 path (household_reconciliation.py write_d3)
 NSC10,norm,,0.2387,0.4957,0.7716,0.8008,0.8309,0.8623,0.8949,0.9287,0.9637,1,the E standard: the row's booked FY2030-39 path (household_reconciliation.py write_d3)
 CLI11,norm,,0.3395,0.6695,0.7905,0.8975,1,0.772,0.53,0.4885,0.442,0.3905,the E standard: the row's booked FY2030-39 path (household_reconciliation.py write_d3)
-MW,norm,,0.01727,0.1349,0.2586,0.4189,0.6072,0.8228,0.9032,0.9335,0.9662,1,LAB-4's steps from January 2030 on the fiscal-year blend (min_wage_household.py)
+MW,norm,,0.0173,0.1352,0.259,0.4193,0.6075,0.8229,0.9032,0.9335,0.9662,1,LAB-4's steps from January 2030 on the fiscal-year blend (min_wage_household.py)
 MWc,norm,,0.0165,0.1302,0.2515,0.4119,0.6022,0.8217,0.9032,0.9335,0.9662,1,LAB-4's steps from January 2030 on the fiscal-year blend (min_wage_household.py)

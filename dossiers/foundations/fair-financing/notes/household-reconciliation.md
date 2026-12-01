@@ -269,10 +269,10 @@ Bounded, not keyed:
 
 | | Q1 | Q2 | Q3 | Q4 | Q5 | Top 1% |
 | --- | --- | --- | --- | --- | --- | --- |
-| Q-G without them | +$14,864 | +$12,939 | +$10,930 | +$4,852 | −$68,174 | −$943,761 |
+| Q-G without them | +$14,864 | +$12,939 | +$10,931 | +$4,852 | −$68,174 | −$943,761 |
 | The E rows | +$553 | +$338 | −$53 | −$571 | −$1,705 | −$408 |
-| The minimum wage (MW less MWc) | +$422 | +$170 | −$29 | −$215 | −$803 | −$5,837 |
-| **Q-G as booked now** | **+$15,840** | **+$13,447** | **+$10,848** | **+$4,066** | **−$70,682** | **−$950,006** |
+| The minimum wage (MW less MWc) | +$415 | +$165 | −$29 | −$215 | −$803 | −$5,837 |
+| **Q-G as booked now** | **+$15,832** | **+$13,442** | **+$10,848** | **+$4,066** | **−$70,682** | **−$950,006** |
 
 | E row, $ a household a year (FY2030-39) | Q1 | Q2 | Q3 | Q4 | Q5 | Top 1% |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -302,13 +302,13 @@ Who gains and who pays for LAB-4.01's steps ($9.50 in January 2030 to $17.00 in 
 | | FY2030 | FY2032 | FY2035 | FY2039 | FY2040 |
 | --- | --- | --- | --- | --- | --- |
 | Gross raise, $B (2029 weights) | 1.5 | 23.0 | 75.0 | 91.3 | 94.5 |
-| Kept after taxes and benefits, $B | 1.2 | 18.0 | 57.2 | 69.6 | 72.0 |
-| Share kept | 80% | 78% | 76% | 76% | 76% |
+| Kept after taxes and benefits, $B | 1.2 | 17.8 | 56.7 | 68.9 | 71.3 |
+| Share kept | 79% | 78% | 76% | 76% | 76% |
 | Tax units with a raise, millions | 4.2 | 6.5 | 11.9 | 12.1 | 12.1 |
 
 | $ a household a year (FY2030-39) | Q1 | Q2 | Q3 | Q4 | Q5 | Top 1% |
 | --- | --- | --- | --- | --- | --- | --- |
-| MW: the raise kept | +$558 | +$383 | +$267 | +$172 | +$103 | +$173 |
+| MW: the raise kept | +$550 | +$378 | +$266 | +$172 | +$103 | +$173 |
 | MWc: the gross raise, in prices and profits | −$136 | −$213 | −$296 | −$388 | −$906 | −$6,010 |
 
 **Check against `dossiers/work/7-validation.md` part 1B.** Its families keep 48-98% of a raise to the floor at full time (more than all of it at half time, where the earned income credit still phases in), and Dube's average across families is about 66% (EV-WRK-066). The estimate here keeps 76% on average in FY2035: within part 1B's range and above Dube's average, because it leaves out state taxes, the VAT rebate's phase-out and copays, and because most workers reached are not in the earned income credit's phase-out. The size is uncertain: imputed hourly pay from annual earnings has reporting error that pushes rates down, which raises the estimate; the work dossier's own working figure for the floor's added wage bill, about $34B for employers under 50 in 2030-35 on a 30% share (about $113B in all), is below this estimate's $204B for FY2030-35.
@@ -343,7 +343,7 @@ Who gains and who pays for LAB-4.01's steps ($9.50 in January 2030 to $17.00 in 
 
 ## 4. What it means
 
-- **Every fifth below the top comes out ahead over FY2030-39** with every booked line counted: Q1 +$15,840, Q2 +$13,447, Q3 +$10,848, Q4 +$4,066 a household a year (without the E rows and the minimum wage: +$14,864, +$12,939, +$10,930, +$4,852).
+- **Every fifth below the top comes out ahead over FY2030-39** with every booked line counted: Q1 +$15,832, Q2 +$13,442, Q3 +$10,848, Q4 +$4,066 a household a year (without the E rows and the minimum wage: +$14,864, +$12,939, +$10,931, +$4,852).
 - **The SS-7.01 fallback is the E row reaching the middle most broadly**, a payroll rate booked from 2037: $112B over FY2030-39 and $79B in FY2040 (−$720 a Q4 household), rising to a full point of payroll, about $247B, in FY2046. D3 and the take-home test now count it.
 - **The states' long-term care payment (S05) is the largest E row.** Care does not change: S05 changes who pays. But D3's H9 is HLT-9's federal net cost, which nets the states' payment at 50%, so it implies relief to state budgets on the other half; S05 returns that to the Treasury. Keyed on state income taxes paid (the reading D3 now takes: the states raise the payment from their own taxpayers): −$9 a Q1 household and −$422 a Q4 household a year over FY2030-39 (−$23 and −$1,004 in FY2040). Read as a change of payer only, with no household effect at all, the row would be zero and the fifths that much higher.
 - **Housing stage 2, the latest housing change, nets to +$236 a Q1 household a year over FY2030-39** (+$646 in FY2040) after the S11 cap; D3 now carries it (HOU2, HOU2c).

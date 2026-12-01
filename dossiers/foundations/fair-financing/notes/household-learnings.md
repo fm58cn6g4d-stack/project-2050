@@ -27,7 +27,7 @@ Two other December 1 answers are booked with these: paid leave's benefit ramp by
 
 ## What we learned
 
-1. **The plan does what D3 asks, on average and for most households.** With every booked line and the minimum wage counted, every fifth below the top comes out ahead over FY2030-39: Q1 +$15,840, Q2 +$13,447, Q3 +$10,848 and Q4 +$4,066 a household a year. In Q1-Q4, 85.1% of households come out ahead, and 6.8% lose more than 2% of their income.
+1. **The plan does what D3 asks, on average and for most households.** With every booked line and the minimum wage counted, every fifth below the top comes out ahead over FY2030-39: Q1 +$15,832, Q2 +$13,442, Q3 +$10,848 and Q4 +$4,066 a household a year. In Q1-Q4, 85.1% of households come out ahead, and 6.8% lose more than 2% of their income.
 
 2. **Two lenses tell different stories, and both are true.**
    - The take-home test's old reading counts only visible health costs and the new taxes: 57.2% of all workers are ahead in FY2040.
@@ -47,7 +47,7 @@ Two other December 1 answers are booked with these: paid leave's benefit ramp by
    - Most of these units are there because of a child (47% have a child on Medicaid); 85% have an adult on Medicaid, mostly through income timing, disability, parent coverage, pregnancy or reporting noise.
    - Almost none of the cliff came from the test not valuing coverage: the units with an uninsured member were already ahead. The losers were fully covered by Medicaid or CHIP today, at almost no cost.
 
-6. **The minimum wage helps the bottom two fifths most, and its cost falls mostly on the top.** As an estimate on imputed hours, the floor's raise is about $75B in FY2035, of which workers keep about 76% after taxes and benefit phase-outs. In D3 it adds +$422 a Q1 household and costs a Q5 household −$803 a year over FY2030-39, with prices and profits paying the gross raise.
+6. **The minimum wage helps the bottom two fifths most, and its cost falls mostly on the top.** As an estimate on imputed hours, the floor's raise is about $75B in FY2035, of which workers keep about 76% after taxes and benefit phase-outs. In D3 it adds +$415 a Q1 household and costs a Q5 household −$803 a year over FY2030-39, with prices and profits paying the gross raise.
 
 7. **The early years are the thin ones.** Q4 is behind in FY2030 (−$561), the first year: contributions start before the benefits they pay for. From FY2031 every fifth below the top is ahead in every year. F2 asks to close this.
 

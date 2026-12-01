@@ -17,7 +17,7 @@ Method (working assumptions, each stated where the figures are shown):
     times the same hours: hours held fixed, no job loss and no spillover to pay above the floor (both are part 6 of
     the work dossier's validation). States' own higher floors are already in the recorded pay.
   * Kept after taxes and benefits: the 2029 income tax with its earned income credit (INC-1's childless credit in its
-    place where it applies), less the child credit's refundable phase-in, which FAM-1 ends; the worker's 7.65% payroll
+    place where it applies), without the child credit (both its parts), which FAM-1 replaces; the worker's 7.65% payroll
     tax; SNAP's benefit reduction on earnings under INC-2.02 (30% of the 55% of earnings left after the 45% deduction)
     for units in SNAP households; 30% for units in assisted housing (rent set on income); and the health contribution
     at FY2035 rates with the booked exemption. State taxes, the VAT rebate's phase-out and copays are left out. Checked
@@ -94,7 +94,7 @@ def keep_share(u, raise_, L, spm_snap, R=3.8, spm_housing=False):
         v = dict(u)
         v['wage_h'] = u['wage_h'] + extra
         t = tax.unit_tax(v, L)
-        it = t['income_tax'] + t['actc']                   # FAM-1 replaces the child credit: no phase-in to earn
+        it = t['income_tax'] + t['actc'] + t['ctc_nonref']   # FAM-1 replaces both parts of the child credit
         if not rules.eitc_kids(v):
             w = dict(v, **{'t_' + k: x for k, x in t.items()})
             it -= rules.inc1_childless_eitc(w, L)          # INC-1.01's credit in place of the 2029 one

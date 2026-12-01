@@ -36,7 +36,12 @@ INC = P.LEGACY_INC
 YRS = list(range(2030, 2040))
 GF_IDS = ["G1", "G5", "G7", "G3", "G9", "G11", "G6", "H1b", "GX", "G8", "G10"]
 CORPORATE = ("G1", "G5", "G7")
-NOT_GF = ("SAFR2", "EDUP", "EDUPg")   # EDUP is a dedicated fund, not general-fund revenue; SAF-R2 is a trim, not a raiser
+NOT_GF = ("SAFR2", "EDUP", "EDUPg",   # EDUP is a dedicated fund, not general-fund revenue; SAF-R2 is a trim, not a raiser
+          # the E standard's and the minimum wage's household-only cost rows (DEC-2026-12-01-09, -13): Social Security's
+          # fallback rate and the leave fund's contributions (trust and dedicated funds), the matched transportation and
+          # fee receipts (dedicated uses), crop insurance (an outlay cut), and the minimum wage's prices and profits (no
+          # federal revenue)
+          "SSF", "LVc", "MR3", "FEES", "CROP", "MWc")
 # DEC-2026-11-15-29: health's contributions count outside the revenue-mix test, as replacements for premiums: the
 # household and employer contributions and the taxes folded into them (health_booking.py D3_CONTRIBUTIONS). HEX stays
 # in, netted with HX, and so do the new streams HS1 to HS4.
