@@ -465,7 +465,7 @@ class TakeHome:
                                      earn=HC.earn_unit(u) * self.igrow, low2=False)
             yield dict(u=u, w=u['weight'], q=q, kind=kind, agi=agi, fs=fs, persons=nn, adults=n_ad,
                        pov=agi / (HC.fpl200(nn) / 2), today=today, plan=plan, vat=vat, rebate=rebate, top=top,
-                       carb=carb, extra=extra, prem=prem if kind == 'job' else 0.0, o=o)
+                       carb=carb, extra=extra, prem=prem if kind == 'job' else 0.0, o=o, reb_adult=reb_adult, top_k=top_k)
 
     def run(self, R, vat_rate=0.0, top_bn=0.0, carb_bn=0.0, carb_div_bn=0.0):
         """Workers ahead (%), FY2040: R; a VAT at vat_rate points with its rebate; top_bn ($B) of SUR, DED and OUT;

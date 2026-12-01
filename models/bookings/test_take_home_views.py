@@ -55,6 +55,19 @@ class Views(unittest.TestCase):
             self.assertTrue(min(fifths) <= q14 <= max(fifths), view)
             self.assertGreater(q14, V.tally(rows, lambda x: True, view)[1], view)
 
+    def test_quoted_figures(self):
+        # the hand-written settlement line and the outside review's README quote part 2's figures
+        rows = D['rows']
+        q14 = lambda view: '%.1f%%' % V.tally(rows, lambda x: x['q'] != 'Q5', view)[1]   # noqa: E731
+        settle = (ROOT / 'dossiers/foundations/fair-financing/2-settlement.md').read_text()
+        readme = (ROOT / 'dossiers/foundations/fair-financing/notes/outside-review-gemini-2026-11-30/README.md').read_text()
+        corrected = '%.1f%%' % D['variants']['corrected']['workers']
+        for text in (settle, readme):
+            self.assertIn(corrected, text)
+            self.assertIn('Q1-Q4 alone: %s' % q14('booked') if text is settle else 'Q1–Q4 is %s' % q14('booked'), text)
+            self.assertIn(q14('employer'), text)
+        self.assertIn(q14('employer_half'), readme)
+
     def test_note_is_current(self):
         self.assertEqual(V.OUT.read_text(), V.markdown(D))
 
