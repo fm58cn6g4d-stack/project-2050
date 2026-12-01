@@ -45,7 +45,7 @@ Each column adds to the booked test; the share ahead, then the average change a 
 | All workers | 100.0% | 55.2 | 65.3 | 62.9 | 66.1 | 78.4 |
 | **Q1-Q4** | 75.0% | 67.9 | 80.9 | 78.3 | 82.0 | 89.4 |
 | Q1 | 8.9% | 96.5 | 97.8 | 97.8 | 97.8 | 96.6 |
-| Q2 | 17.8% | 81.5 | 92.7 | 92.3 | 94.2 | 89.2 |
+| Q2 | 17.8% | 81.5 | 92.7 | 92.3 | 94.3 | 89.2 |
 | Q3 | 22.7% | 66.9 | 85.2 | 81.9 | 86.3 | 88.5 |
 | Q4 | 25.6% | 49.3 | 63.2 | 58.6 | 64.0 | 87.9 |
 | Q5 | 25.0% | 17.0 | 18.3 | 16.6 | 18.3 | 45.4 |
@@ -55,32 +55,32 @@ Each column adds to the booked test; the share ahead, then the average change a 
 
 | Group | Share of workers | Booked test | + employer side (plan rule) | + employer side, half of savings passed | + employer side + FAM-1 | Outside review's 50% gross pass-through |
 | --- | --- | --- | --- | --- | --- | --- |
-| All workers | 100.0% | −$2,068 | −$823 | −$2,116 | −$147 | +$2,662 |
-| **Q1-Q4** | 75.0% | +$2,203 | +$5,061 | +$3,477 | +$5,972 | +$6,538 |
-| Q1 | 8.9% | +$3,597 | +$5,865 | +$4,764 | +$8,091 | +$5,276 |
-| Q2 | 17.8% | +$2,996 | +$6,787 | +$4,913 | +$7,892 | +$6,413 |
-| Q3 | 22.7% | +$2,426 | +$6,212 | +$4,257 | +$7,032 | +$7,180 |
-| Q4 | 25.6% | +$970 | +$2,564 | +$1,343 | +$2,964 | +$6,496 |
-| Q5 | 25.0% | −$14,911 | −$18,515 | −$18,936 | −$18,547 | −$8,991 |
-| Below 200% of poverty | 19.7% | +$3,407 | +$6,172 | +$4,816 | +$7,670 | +$5,499 |
+| All workers | 100.0% | −$2,068 | −$848 | −$2,130 | −$172 | +$2,662 |
+| **Q1-Q4** | 75.0% | +$2,203 | +$5,029 | +$3,460 | +$5,940 | +$6,538 |
+| Q1 | 8.9% | +$3,597 | +$5,767 | +$4,719 | +$7,993 | +$5,276 |
+| Q2 | 17.8% | +$2,996 | +$6,734 | +$4,879 | +$7,838 | +$6,413 |
+| Q3 | 22.7% | +$2,426 | +$6,196 | +$4,249 | +$7,016 | +$7,180 |
+| Q4 | 25.6% | +$970 | +$2,557 | +$1,339 | +$2,956 | +$6,496 |
+| Q5 | 25.0% | −$14,911 | −$18,520 | −$18,938 | −$18,552 | −$8,991 |
+| Below 200% of poverty | 19.7% | +$3,407 | +$6,028 | +$4,731 | +$7,527 | +$5,499 |
 
 ## 3. By poverty band and current coverage (share ahead, %; average change)
 
 | Group | Share of workers | Booked | + employer side | + employer side + FAM-1 | Average, booked | Average, + employer + FAM-1 |
 | --- | --- | --- | --- | --- | --- | --- |
-| Below 138% of poverty | 11.4% | 97.5 | 97.5 | 97.6 | +$3,369 | +$7,481 |
-| 138-200% | 8.3% | 93.4 | 97.2 | 97.4 | +$3,460 | +$7,929 |
-| 200-250% | 6.8% | 80.8 | 92.4 | 93.8 | +$2,477 | +$7,459 |
+| Below 138% of poverty | 11.4% | 97.5 | 97.5 | 97.6 | +$3,369 | +$7,462 |
+| 138-200% | 8.3% | 93.4 | 97.2 | 97.4 | +$3,460 | +$7,616 |
+| 200-250% | 6.8% | 80.8 | 92.4 | 93.8 | +$2,477 | +$7,503 |
 | 250-400% | 19.9% | 66.2 | 90.0 | 91.9 | +$2,222 | +$7,002 |
 | 400% to $100K/$200K of AGI | 24.9% | 52.4 | 69.1 | 69.9 | +$1,786 | +$4,612 |
 | Above $100K/$200K | 28.7% | 16.0 | 16.5 | 16.7 | −$13,212 | −$16,385 |
-| Employer coverage | 66.5% | 47.3 | 60.8 | 61.1 | −$3,697 | −$700 |
-| Individual market | 5.1% | 88.3 | 61.7 | 64.2 | +$4,055 | +$1,216 |
+| Employer coverage | 66.5% | 47.3 | 60.8 | 61.1 | −$3,697 | −$743 |
+| Individual market | 5.1% | 88.3 | 61.8 | 64.3 | +$4,055 | +$1,232 |
 | Medicaid or CHIP | 10.2% | 60.9 | 72.5 | 75.8 | +$399 | +$2,530 |
-| Medicare | 4.3% | 82.5 | 69.2 | 69.1 | +$2,803 | −$208 |
-| Uninsured | 13.9% | 68.2 | 81.8 | 82.4 | +$172 | +$60 |
-| With children | 27.0% | 62.6 | 73.9 | 77.0 | −$3,053 | +$4,016 |
-| Without children | 73.0% | 52.5 | 62.1 | 62.0 | −$1,704 | −$1,687 |
+| Medicare | 4.3% | 82.5 | 69.2 | 69.1 | +$2,803 | −$204 |
+| Uninsured | 13.9% | 68.2 | 81.8 | 82.4 | +$172 | +$74 |
+| With children | 27.0% | 62.6 | 73.9 | 77.0 | −$3,053 | +$3,959 |
+| Without children | 73.0% | 52.5 | 62.1 | 62.0 | −$1,704 | −$1,701 |
 
 ### Workers on Medicaid or CHIP today, by poverty band (the outside review's 200-250% cliff)
 
@@ -98,6 +98,6 @@ Each column adds to the booked test; the share ahead, then the average change a 
 
 - **Q1-Q4 is the fairer headline for D3's question.** The top fifth is meant to pay more; folding it into "all workers" pulls the share down. Both are reported; neither is a substitute for the 85-90% target, which Espen set on all workers.
 - **The employer side is the largest missing piece, and it cuts both ways.** Workers whose employers pay large premiums today gain when those premiums become pay; workers with little or no employer coverage face a contribution on their pay that their employers did not pay before, met for lower earners by the transition credit. The outside review's 50% gross view leaves the contribution out and should not be used.
-- **Working assumptions (labelled):** the employer rows are the health package's FY2040 amounts spread within each fifth by the row's base on the unit (premiums by covered people, the contribution by band pay), not each employer's actual plan; the employer's own 6.2% on new pay comes out of the saving it passes; the worker's marginal income tax on 2026 brackets, 6.2% below the 2026 wage base, health contribution, G30 rebate and top-end sources recomputed on the new pay; the contribution's own base is not moved by the new pay (second order); no state income tax; full take-up of FAM-1 and of the credit.
+- **Working assumptions (labelled):** the employer rows are the health package's FY2040 amounts spread within each fifth by the row's base on the unit (premiums by covered people, the contribution by band pay), not each employer's actual plan; the employer's own 6.2% on new pay comes out of the saving it passes; the worker's marginal income tax on 2026 brackets, 6.2% below the 2026 wage base, health contribution, copays, G30 rebate and top-end sources recomputed on the new pay; the contribution's own base is not moved by the new pay (second order); no state income tax; full take-up of FAM-1 and of the credit.
 - **Still not counted here (R04/R05 work):** the other adopted provisions that reach workers: paid leave (contribution and benefits), child care, the carbon fee and its dividend, transportation charges, corporate-tax incidence, the education fund, SNAP, SSI and housing. Their quintile averages are in D3 (`models/tools/household/results.md` section 5); unit-level incidence is the next PR's work.
 - **Coverage value is not cash.** The test compares what leaves pay and wallet. Coverage for the uninsured, the end of medical debt and of churn have value it does not count.
