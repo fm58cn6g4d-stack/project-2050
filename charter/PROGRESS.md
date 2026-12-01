@@ -8,7 +8,7 @@ Updated November 30, 2026 by the Claude lead `session_01UQzgBvwWV1mQ7d8RA8Jnnp`,
 
 | Role | Session | Title | Since |
 | --- | --- | --- | --- |
-| Lead | *(new lead: put your session ID here when you review this PR)* | Project 2050: lead | December 1 (handover from `session_01UQzgBu4jzutnnWCKAU1Hu5` at about 715,000 tokens) |
+| Lead | `session_01UQzgBuUdwPQcHRttN1FE4N` | Project 2050: lead | December 1 (handover from `session_01UQzgBu4jzutnnWCKAU1Hu5` at about 715,000 tokens) |
 | Reviewer | `session_01UQzgBwHy3UhanMGa3GZNFY` | Project 2050: reviewer | November 28; task `trig_01My8qHrKCeXthZgXFvaUJtR` |
 | Strategy | `session_01UQzgBuA3EdnR7Dx4kUq1un` | Project 2050: strategy and systems | October 27 |
 
@@ -68,7 +68,7 @@ Updated November 30, 2026 by the Claude lead `session_01UQzgBvwWV1mQ7d8RA8Jnnp`,
     The outgoing lead will pass their reports on to the new lead. The new lead opens the PRs (tier 1/2), checks them, and sends them for review.
   - **Espen's direction (December 1, verbatim):** "I think we need to do several structured reviews of existing dossiers and plan materials, to more comprehensively translate them into the logic and model structure in the explorer. I also think, vice versa, there are insights about our plans that can come from inspecting the account and program level spending trajectories hardwired into the explorer and connecting the dots with project 2050 objectives that maybe haven't been described in programmatic schema yet. In the future I would also like a version of the explorer as an app (maybe an artifact in Claude) that I can edit spending levels over time and plot different combinations as scenarios. Continue developing the tool's logic, integration with the rest of project 2050 workflow and materials, and its features and accuracy. Is there a worls where we should evolve the budget model into something unified with the approps account explorer model? Or at least have a workflow and level of interoperability?" And: "keep working on as much of this as you can get through overnight."
   - **The lead's answer given to Espen:** unify in stages. The account ledger becomes MOD-budget's detailed base. Every booked line carries an account allocation. The aggregate engine keeps interest, debt, GDP, the trust funds and the rule. The scenario app is the front end. Tests enforce interoperability. The design note gives the options; the choice is Espen's.
-  - **Scheduled check-ins:** `trig_01G6G4xpXbcV8Qf427Y6nsDP` (send_later, 06:32 UTC December 1). The new lead recreates it for itself and then disables it; never delete it.
+  - **Scheduled check-ins:** the new lead's safety net `trig_015mroMT8wT2EJxSpFVhpX9s` (send_later, 06:32 UTC December 1, re-armed every three hours). The outgoing lead's `trig_01G6G4xpXbcV8Qf427Y6nsDP` is disabled, not deleted.
   - **Waiting on Espen:** the household tier-3 label (once it's ready); the B3 threshold and the F2 levers (the worker proposes them); any questions from the overnight reviews.
   - **Espen asked for a morning batch:** the household PR to label, the account-mapping review, and the insights and unification note. Send it as one short message with numbered asks.
 - **Lead handoff (November 30).** The outgoing lead `session_01UQzgBvwWV1mQ7d8RA8Jnnp` handed over at about 707,000 tokens. What it hands over:
