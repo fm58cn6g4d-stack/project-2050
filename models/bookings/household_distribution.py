@@ -45,7 +45,7 @@ YEARS = list(range(2030, 2040))
 CHANNELS = ('earnings', 'capital', 'taxes', 'cash', 'health', 'prices', 'services')
 CH_LABEL = {'earnings': 'Earnings (pay)', 'capital': 'Capital income', 'taxes': 'Direct taxes and contributions',
             'cash': 'Cash benefits', 'health': 'Health premiums and out-of-pocket costs',
-            'prices': 'Consumption taxes and fees', 'services': 'Services in kind'}
+            'prices': 'Consumption taxes and fees', 'services': 'Noncash benefits (SNAP) and services in kind'}
 ROW_CHANNEL = {}
 for ch, ids in {
     'earnings': ['H7w', 'HEC', 'HLT10'],
@@ -53,11 +53,11 @@ for ch, ids in {
     'taxes': ['G3', 'G9', 'G11', 'G6', 'H1b', 'GX', 'G8', 'G10', 'H1a', 'O1', 'O2', 'P1', 'EDU7', 'C18', 'C35', 'C39',
               'C41', 'C43', 'H7x', 'HCUwg', 'HCUg', 'HCW', 'HCAg', 'HCP', 'HCH', 'HEX', 'HS1', 'HS2g', 'HS3', 'EDUPg',
               'ICH', 'GXg', 'OUTg', 'DEDg', 'SSF', 'LVc', 'IRSa'],
-    'cash': ['F1', 'INC1', 'INC2', 'INC2D', 'INC3', 'INC4', 'F3', 'F5', 'E2d', 'VATRg', 'LAB9', 'LAB11', 'LAB18', 'E12',
+    'cash': ['F1', 'INC1', 'INC3', 'INC4', 'F3', 'F5', 'E2d', 'VATRg', 'LAB9', 'LAB11', 'LAB18', 'E12',
              'H7c', 'LVb', 'LAB10', 'CLI11', 'E1h', 'AI4a', 'PH3'],
     'health': ['H7h', 'PB', 'MA'],
     'prices': ['C1', 'C2', 'C3', 'C1P', 'CB1', 'MR', 'MRc', 'PS1', 'VATg', 'CES', 'MR3'],
-    'services': ['F2', 'EDU', 'EDU3', 'EDU4', 'LAB8', 'EDUB', 'H9', 'LTCs', 'H1', 'H2', 'H3', 'H4', 'H5p', 'HOU', 'INC5',
+    'services': ['INC2', 'INC2D', 'F2', 'EDU', 'EDU3', 'EDU4', 'LAB8', 'EDUB', 'H9', 'LTCs', 'H1', 'H2', 'H3', 'H4', 'H5p', 'HOU', 'INC5',
                  'HOU2', 'HOU2c', 'CLIW', 'CLIL', 'E2t', 'NSC10'],
 }.items():
     for i in ids:
@@ -390,7 +390,7 @@ def markdown(d):
         shares.append((lab, {g: 100 * lev[g]['weight'] * before[g] / tb for g in FIFTHS},
                        {g: 100 * lev[g]['weight'] * after[g] / ta for g in FIFTHS}))
     sv = {g: ch['services'][g] for g in FIFTHS}
-    L += ['| Services in kind (new, at cost) | change | ' + ' | '.join(money(sv[g]) for g in FIFTHS) + ' |',
+    L += ['| Noncash benefits and services (new, at cost) | change | ' + ' | '.join(money(sv[g]) for g in FIFTHS) + ' |',
           '| Persons a household | | ' + ' | '.join('%.2f' % lev[g]['persons'] for g in FIFTHS) + ' |', '',
           '"Spendable cash" before is disposable cash less the SPM\'s medical out-of-pocket spending (premiums '
           'included); today\'s consumption taxes are not subtracted, only the plan\'s new ones. Today\'s services in '

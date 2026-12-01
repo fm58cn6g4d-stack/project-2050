@@ -106,7 +106,9 @@ def after_tax(r, d, HC):
     dc = HC.contribution(agi_plan + pay, fs, r['o'], r['persons']) - HC.contribution(agi_plan, fs, r['o'], r['persons'])
     dreb = r['reb_adult'] * r['adults'] * (FR.rebate_factor(r['agi'] + pay, fs) - FR.rebate_factor(r['agi'], fs))
     dtop = r['top_k'] * (max(0.0, r['agi'] + pay - FR.SUR_THRESH[fs]) - max(0.0, r['agi'] - FR.SUR_THRESH[fs]))
-    return pay * (1 - m - ss) - dc + dreb - dtop
+    cp = lambda a: 0.0 if (a < HC.fpl200(r['persons']) or r['kind'] == 'medicaid') else HC.COPAY_2040 * r['persons']  # noqa: E731
+    dcp = cp(r['agi'] + pay) - cp(r['agi'])      # copays switch on and off at 200% of poverty, as in visible()
+    return pay * (1 - m - ss) - dc + dreb - dtop - dcp
 
 
 FR_IGROW = [1.0]
@@ -331,7 +333,7 @@ def markdown(d):
           'within each fifth by the row\'s base on the unit (premiums by covered people, the contribution by band '
           'pay), not each employer\'s actual plan; the employer\'s own 6.2% on new pay comes out of the saving it '
           'passes; the worker\'s marginal income tax on 2026 brackets, 6.2% below the 2026 wage base, health '
-          'contribution, G30 rebate and top-end sources recomputed on the new pay; the contribution\'s own base is not '
+          'contribution, copays, G30 rebate and top-end sources recomputed on the new pay; the contribution\'s own base is not '
           'moved by the new pay (second order); no state income tax; full take-up of FAM-1 and of the credit.',
           '- **Still not counted here (R04/R05 work):** the other adopted provisions that reach workers: paid leave '
           '(contribution and benefits), child care, the carbon fee and its dividend, transportation charges, '
