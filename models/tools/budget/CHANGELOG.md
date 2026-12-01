@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"), newest first. Status: current.
 
+## 0.12.1 (2026-12-01)
+
+Input hash only: `decided-revenue.csv` gains the classification row for `DEC-2026-12-01-21` (item 7's pricing list, `not_a_source`). No code or interface change.
+- **Results:** no figure moved; only the input hash in the results header changes.
+
 ## 0.12.0 (2026-12-01)
 
 Espen's December 1 answers to the household goal options (`DEC-2026-12-01-07`, `-08`, `-12`). Inputs and the leave fund's ramp change; no interface change.
