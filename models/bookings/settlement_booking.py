@@ -495,8 +495,9 @@ def markdown(r):
     L += ['', '## The take-home test with G24 B counted (FY2040)', '',
           'Workers whose visible health costs plus the new sources they pay fall under the plan (`fiscal_revision.TakeHome`, '
           'health\'s test with everything counted): the base rate at %.2f%%, the VAT at %.2f%% less its rebate under G30, and the '
-          'deduction limits, AGI surtax and outside fix ($%.1fB in FY2040) on AGI above $100K/$200K. The method reads a VAT about '
-          '2 points low (revision-results.md part 5).' % (g['R'], g['vat'], g['top']), '',
+          'deduction limits, AGI surtax and outside fix ($%.1fB in FY2040) on AGI above $100K/$200K, all per FY2040 household. '
+          'It counts visible health costs and these sources only; [take-home-views.md](take-home-views.md) adds Q1-Q4, the '
+          'employer side and the child benefit.' % (g['R'], g['vat'], g['top']), '',
           '| | Workers ahead | Below 200% of poverty |', '| --- | --- | --- |',
           '| Before G24 B (R %.2f%%, nothing new) | %.1f%% | %.1f%% |' % (g['R'], g['before']['workers'], g['before']['below_200fpl']),
           '| **G24 B booked** | **%.1f%%** | **%.1f%%** |' % (g['workers'], g['below_200fpl'])]
