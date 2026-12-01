@@ -4,7 +4,7 @@
 Role: writes `account-explorer.html`, one self-contained page that shows federal funding by budget
 account and by program group over time: recorded history FY2010-2025, CBO's current-law projection
 FY2026-2036, and the booked Project 2050 plan where a change is allocated to an account. It exports
-what it shows as CSV and JSON. Status: first build (R24.2). Generated; never edit the page by hand.
+what it shows as CSV and JSON. Status: R24.3 (proposed new accounts beside CBO's). Generated; never edit the page by hand.
 
   python3 models/tools/budget/accounts/build_explorer.py [--out FILE]
 
@@ -77,13 +77,29 @@ def explorer_data():
     stems = {l["line_id"][:-4]: l for l in lines if l["status"] == "current_law_projection" and l["kind"] == "outlay"}
     unalloc = collections.defaultdict(float)
     plan_lines = []
+    new_accounts = BL.read_new_accounts()
     for p in L.plan_lines("policy_outlay"):
         if p["residual_flag"] == "1":
             for y, v in p["values"].items():
                 if y <= BL.PROJ_LAST:
                     unalloc[y] += v
             continue
-        st = stems[p["line_id"][len("PLAN-%s-" % p["policy_id"]):]]
+        st = stems.get(p["line_id"][len("PLAN-%s-" % p["policy_id"]):])
+        if st is None:
+            # A proposed new account (new-accounts.csv): a new program, or a new mandatory part of an existing
+            # account. Current law has nothing on it, so its projection is zero and it has no history.
+            st = p
+            key = L.account_key(p)
+            if key not in accounts:
+                na = new_accounts[p["account_id"]]
+                accounts[key] = {"key": key, "title": na["title"], "agency": na["agency"], "bureau": na["bureau"],
+                                 "bea": p["bea_category"], "src": set(), "slices": collections.OrderedDict(),
+                                 "policies": set()}
+            accounts[key]["src"].add("NEW")
+            zero = slice_of(accounts[key], st["function"], st["mod_category"])
+            for y in range(BL.PROJ_FIRST, BL.PROJ_LAST + 1):
+                zero["out"].setdefault(y, 0.0)
+                zero["ba"].setdefault(y, 0.0)
         a = accounts[L.account_key(st)]
         a["policies"].add(p["policy_id"])
         tgt = slice_of(a, st["function"], st["mod_category"])["plan"]
@@ -107,7 +123,7 @@ def explorer_data():
     for a in accounts.values():
         sl = list(a["slices"].values())
         out, ba, plan = summed(sl, "out"), summed(sl, "ba"), summed(sl, "plan")
-        if not any(abs(v) >= 0.5 for v in list(out.values()) + list(ba.values())):
+        if not any(abs(v) >= 0.5 for v in list(out.values()) + list(ba.values()) + list(plan.values())):
             continue
         keys = list(a["slices"])
         slices = None

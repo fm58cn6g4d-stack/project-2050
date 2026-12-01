@@ -5,7 +5,7 @@ Role: the acceptance checks of the full-budget brief that the first build can me
 (`dossiers/foundations/fair-financing/notes/federal-budget-integration.md`, "Interface and
 acceptance"): detailed lines reconcile to annual totals with named bridges; revenue/spending/deficit
 identities hold; decade flows add up; the booked plan's itemized changes add to the plan's totals;
-nothing is spread silently. Status: first build. Standard library only.
+nothing is spread silently. Status: R24.3 (policy-to-account allocations). Standard library only.
 
   python3 models/tools/budget/accounts/test_ledger.py
 """
@@ -214,30 +214,167 @@ class Plan(unittest.TestCase):
             self.assertAlmostEqual(out.get(y, 0), float(wf[y]["primary_spending_bn"]) * 1000, delta=0.05)
 
     def test_allocations_explicit_and_bounded(self):
-        stems = {l["line_id"][:-4]: l for l in L.lines("outlay", "current_law_projection")}
-        share = collections.defaultdict(float)
-        with open(BL.POLICY_ACCOUNTS, newline="") as f:
-            for r in csv.DictReader(f):
-                self.assertIn(r["account_line"], stems, r)
+        """Every allocation row names a CBO account line, a proposed new account, a receipt category or UNALLOCATED,
+        with a basis; every allocated plan row has an account (or category); every unallocated row carries its own
+        reason, never the generic one."""
+        stems = {l["line_id"][:-4] for l in L.lines("outlay", "current_law_projection")}
+        new = BL.read_new_accounts()
+        recs = {"REC-" + c.upper() for c in D.CATS_REV}
+        for (pid, kind), rows in BL.read_policy_accounts().items():
+            for r in rows:
                 self.assertTrue(r["basis"].strip(), r)
-                share[r["policy_id"]] += float(r["share"])
-        self.assertTrue(all(0 < s <= 1 + 1e-12 for s in share.values()), share)
+                ok = {"outlay": stems | set(new), "receipt": recs}[kind] | {BL.UNALLOCATED}
+                self.assertIn(r["account_line"], ok, r)
+                if r["account_line"] != BL.UNALLOCATED:
+                    self.assertTrue(0 < float(r["share"]) <= 1, r)
         for l in L.plan_lines():
             if l["residual_flag"] == "0":
                 self.assertTrue(l["account_id"], l["line_id"])
+                self.assertTrue(l["note"].strip(), l["line_id"])
             else:
                 self.assertTrue(l["line_id"].endswith("-UNALLOCATED"), l["line_id"])
-        # every line's parts add back to the line: allocated + unallocated shares = 1
+                self.assertTrue(l["note"].startswith("Not allocated: ") and len(l["note"]) > 40, l["line_id"])
+
+    def test_every_line_adds_back_to_the_audit_line(self):
+        """Per booked line and year, the allocated and unallocated parts add to the line in the audit exactly
+        (to the $1,000 rounding of the files): nothing is dropped, doubled or spread."""
+        vals = BL.audit_lines(BL.AUDIT)
         parts = collections.defaultdict(float)
+        for l in L.plan_lines():
+            for y, v in l["values"].items():
+                parts[(l["policy_id"], l["kind"][7:], y)] += v
+        n = 0
+        for label, v in vals.items():
+            pid = BL._policy_id(label)
+            for kind, key in (("outlay", "out"), ("receipt", "rec")):
+                for y in range(BL.PROJ_FIRST, BL.PLAN_LAST + 1):
+                    self.assertAlmostEqual(parts.get((pid, kind, y), 0.0), v[key][y] * 1000, delta=0.01,
+                                           msg="%s %s FY%d" % (pid, kind, y))
+                    n += 1
+        self.assertGreater(n, 5000)
+
+    def test_component_allocations_follow_the_engine(self):
+        """A line split by components lists every component of fiscal-components.csv, and each component's
+        allocated part is the line times the component's share of the engine's path that year (HLT-7's states'
+        payment, FY2040, as the check)."""
+        comps = collections.defaultdict(set)
+        for (pid, kind), rows in BL.read_policy_accounts().items():
+            for r in rows:
+                if r["component"] and not r["component"].startswith("line:"):
+                    comps[pid].add(r["component"])
+        for pid, cs in comps.items():
+            self.assertEqual(cs, set(BL.component_paths(pid)), pid)
+        paths = BL.component_paths("HLT-7")
+        st = {l["account_id"]: l["values"] for l in L.plan_lines("policy_outlay") if l["policy_id"] == "HLT-7"}
+        line = sum(p[2040] for p in paths.values())
+        self.assertAlmostEqual(st["NEW-HHS-PLAN-STATE-PAYMENTS"][2040] / 1000, paths["states-payment"][2040], delta=0.01)
+        self.assertLess(st["NEW-HHS-PLAN-STATE-PAYMENTS"][2040], 0)          # offsetting receipts: negative outlays
+        self.assertGreater(line, 3000)
+
+    def test_receipts_go_to_the_five_categories(self):
+        """Receipt changes sit on the adopted baseline's receipt categories (or stay unallocated); outlay changes
+        never do."""
+        for l in L.plan_lines("policy_receipt"):
+            if l["residual_flag"] == "0":
+                self.assertIn(l["mod_category"], D.CATS_REV, l["line_id"])
+                self.assertEqual(l["bea_category"], "receipts", l["line_id"])
         for l in L.plan_lines("policy_outlay"):
-            parts[l["policy_id"]] += float(l["allocation_share"])
-        self.assertTrue(all(abs(s - 1) < 1e-9 for s in parts.values()))
+            self.assertNotIn(l["mod_category"], D.CATS_REV, l["line_id"])
+
+    def test_new_accounts_are_labeled_and_used(self):
+        """Each proposed new account has its kind, function, agency, category and basis; a new part of an existing
+        account names a real federal account that CBO projects only as discretionary; every one is used."""
+        new = BL.read_new_accounts()
+        keys = {L.account_key(l) for l in L.lines("outlay", "current_law_projection")}
+        used = {l["account_id"] for l in L.plan_lines() if l["account_id"].startswith("NEW-")}
+        for k, a in new.items():
+            self.assertTrue(k.startswith("NEW-"), k)
+            self.assertIn(a["new_kind"], ("new_program", "new_mandatory_part"), k)
+            for f in ("function", "subfunction", "agency", "title", "basis", "mod_category"):
+                self.assertTrue(a[f].strip(), (k, f))
+            self.assertIn(a["mod_category"], D.CATS_OUT, k)
+            if a["new_kind"] == "new_mandatory_part":
+                self.assertIn(a["federal_account"] + ":discretionary", keys, k)
+                self.assertNotIn(a["federal_account"] + ":mandatory", keys, k)
+            else:
+                self.assertEqual(a["federal_account"], "", k)
+            self.assertIn(k, used, k + " is never used")
+
+    def test_coverage_floor(self):
+        """R24.3's coverage, as a guard against a silent loss of allocations: share of the plan's gross outlay
+        pieces on an account (existing or proposed), FY2035 and FY2040, and of its receipt pieces on a category."""
+        for y, out_floor, rec_floor in ((2035, 0.85, 0.9), (2040, 0.85, 0.9)):
+            got = collections.defaultdict(float)
+            for l in L.plan_lines():
+                got[(l["kind"], l["residual_flag"])] += abs(l["values"].get(y, 0.0))
+            for kind, floor in (("policy_outlay", out_floor), ("policy_receipt", rec_floor)):
+                share = got[(kind, "0")] / (got[(kind, "0")] + got[(kind, "1")])
+                self.assertGreater(share, floor, "%s FY%d: %.3f" % (kind, y, share))
 
 
 class Groups(unittest.TestCase):
-    def test_groups_name_real_accounts(self):
-        keys = {L.account_key(l) for l in L.lines()}
+    def test_multi_account_programs(self):
+        """R24.3's program groups: the programs the plan changes most, several spanning accounts."""
+        gs = collections.defaultdict(list)
         for g in L.groups():
+            gs[g["group_id"]].append(g)
+        for gid in ("PRG-MEDICAID", "PRG-MEDICARE", "PRG-ACA-PREMIUM-CREDITS", "PRG-SNAP", "PRG-CHILD-TAX-CREDIT",
+                    "PRG-HOUSING-ASSISTANCE", "PRG-CHILD-CARE-EARLY-ED", "PRG-PELL", "PRG-UNEMPLOYMENT", "PRG-SSI",
+                    "PRG-CLEAN-ENERGY", "PRG-IMMIGRATION", "PRG-NATIONAL-HEALTH-PLAN"):
+            self.assertIn(gid, gs)
+        self.assertGreater(sum(1 for v in gs.values() if len(v) > 1), 8)
+
+    def test_medicare_group_is_cbos_category(self):
+        """The Medicare group is CBO's Medicare category, every year FY2027-2036 (intragovernmental lines net)."""
+        w = {"%s:%s" % (g["federal_account"], g["bea_category"]): float(g["share"]) for g in L.groups()
+             if g["group_id"] == "PRG-MEDICARE"}
+        tot = collections.defaultdict(float)
+        for l in L.lines("outlay", "current_law_projection"):
+            k = L.account_key(l)
+            if k in w:
+                for y, v in l["values"].items():
+                    tot[y] += v * w[k]
+        for y in range(2027, 2037):
+            self.assertAlmostEqual(tot[y], BASE[y]["out_medicare_net"] * 1000, delta=0.01 * BASE[y]["out_medicare_net"] * 1000, msg="FY%d" % y)
+
+
+    def test_medicare_group_history_nets_its_receipts(self):
+        """The group's OMB history carries the trust funds' offsetting receipts (premiums, federal contributions), so
+        FY2025, the last recorded year, matches the baseline's net Medicare and history is not shown gross."""
+        import build_explorer as BE
+        d = BE.explorer_data()
+        yrs = d["meta"]["years"]
+        by = {a[0]: a for a in d["accounts"]}
+        g = [x for x in d["groups"] if x["id"] == "PRG-MEDICARE"][0]
+        def tot(y):
+            i = yrs.index(y)
+            return sum(sh * (by[k][8][i] or 0) for k, sh in g["members"] if k in by)
+        self.assertAlmostEqual(tot(2025), BASE[2025]["out_medicare_net"] * 1000, delta=0.01 * BASE[2025]["out_medicare_net"] * 1000)
+        for y in range(2010, 2025):
+            self.assertLess(tot(y), BASE[y]["out_medicare_net"] * 1000 * 1.05, msg="FY%d shown gross" % y)
+
+    def test_allocations_keep_the_booked_category(self):
+        """An allocated outlay keeps the category its policy is booked under (fiscal-profiles.csv, fiscal-components.csv):
+        the target account's type must not move money between mandatory and discretionary without a booking change."""
+        booked = collections.defaultdict(set)
+        for f, key in (("fiscal-profiles.csv", "id"), ("fiscal-components.csv", "owner")):
+            with open(os.path.join(ROOT, "models", "data", "inputs", f)) as fh:
+                for r in csv.DictReader(fh):
+                    booked[r[key]].add(r["cat"])
+        with open(os.path.join(ROOT, "models", "data", "budget", "accounts", "policy-layer.csv")) as fh:
+            bad = sorted({(r["policy_id"], r["account_id"], r["mod_category"]) for r in csv.DictReader(fh)
+                          if r["kind"] == "policy_outlay" and r["account_id"] != "UNALLOCATED" and r["residual_flag"] != "1"
+                          and booked.get(r["policy_id"]) and r["mod_category"] not in booked[r["policy_id"]]})
+        self.assertEqual(bad, [])
+
+    def test_groups_name_real_accounts(self):
+        """A group's members are ledger accounts or proposed new accounts the plan uses; shares below 1 split an
+        account shared with other programs and must say so with a source."""
+        keys = {L.account_key(l) for l in L.lines()} | {L.account_key(l) for l in L.plan_lines("policy_outlay")
+                                                        if l["account_id"].startswith("NEW-")}
+        for g in L.groups():
+            if float(g["share"]) < 1:
+                self.assertRegex(g["basis"], r"share", g)
             self.assertIn("%s:%s" % (g["federal_account"], g["bea_category"]), keys, g)
             self.assertTrue(0 < float(g["share"]) <= 1, g)
             self.assertTrue(g["basis"].strip(), g)

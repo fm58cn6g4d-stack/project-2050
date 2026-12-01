@@ -1,6 +1,6 @@
 # Account-level federal budget ledger and explorer
 
-Role: the account-level layer of the federal budget model (`MOD-budget`): a versioned ledger of federal spending by budget account, with recorded history, CBO's current-law projection, named bridges to the adopted baseline and the booked Project 2050 plan, and a page to explore it. Status: first build, step R24.2 (option B of `dossiers/foundations/fair-financing/notes/federal-budget-sources.md`, chosen by Espen on December 1, 2026: "r24 B leading to C"). Ledger version 0.1.0. It changes no adopted input, baseline or booked figure.
+Role: the account-level layer of the federal budget model (`MOD-budget`): a versioned ledger of federal spending by budget account, with recorded history, CBO's current-law projection, named bridges to the adopted baseline and the booked Project 2050 plan, and a page to explore it. Status: step R24.3's first pass (policy-to-account allocations and multi-account program groups), on R24.2's build (option B of `dossiers/foundations/fair-financing/notes/federal-budget-sources.md`, chosen by Espen on December 1, 2026: "r24 B leading to C"). Ledger version 0.2.0. It changes no adopted input, baseline or booked figure. The review behind the allocations is `dossiers/foundations/fair-financing/notes/account-mapping-review.md`.
 
 **Open the explorer:** `account-explorer.html` in any browser. No server, no external requests. It shows any account, agency, function, type, baseline category or program group from FY2010 to FY2036, in dollars, constant FY2026 dollars or shares of GDP, with the level before 2025 beside today's and the projection, and downloads what it shows as CSV or JSON.
 
@@ -10,7 +10,7 @@ Role: the account-level layer of the federal budget model (`MOD-budget`): a vers
 | --- | --- |
 | `build_ledger.py` | Writes the ledger, the reconciliation table, the policy layer and the manifest to `models/data/budget/accounts/`. `--check` compares instead; `--audit FILE` reads another copy of the plan's audit (run-all.sh passes this run's) |
 | `ledger.py` | The loader: `lines()`, `plan_lines()`, `long_rows()` (the schema's long form), `total()`, `account_key()`, `groups()` |
-| `test_ledger.py` | 30 tests: the reconciliations and identities below, the plan's totals, the allocations, the page. Run by `run-all.sh` (step 8h) |
+| `test_ledger.py` | 37 tests: the reconciliations and identities below, the plan's totals line by line and year by year, the allocations and their reasons, the program groups, the page. Run by `run-all.sh` (step 8h) |
 | `fetch_usaspending.py` | Refreshes `usaspending-accounts.csv` from USASpending's API; run by hand |
 | `build_explorer.py`, `explorer-template.html` | The page's generator and its template (no figures in the template) |
 | `account-explorer.html` | The generated page. Never edit it by hand |
@@ -21,12 +21,13 @@ Data, in `models/data/budget/accounts/`:
 | File | What it holds | Written by |
 | --- | --- | --- |
 | `ledger.csv` | One row per source line and measure, with the schema's fields and one column per fiscal year, FY2010-2036, in $ millions (to the $1,000) | `build_ledger.py` |
-| `policy-layer.csv` | The booked plan, itemized: one row per plan line and account (or "unallocated"), FY2026-2056 | `build_ledger.py` |
+| `policy-layer.csv` | The booked plan, itemized: one row per plan line and account, proposed new account or receipt category, plus one "unallocated" row per line (or per component) left, FY2026-2056 | `build_ledger.py` |
 | `reconciliation.csv` | Per year and category: lines, bridges, ledger total, the adopted baseline and the difference (zero everywhere) | `build_ledger.py` |
 | `manifest.json` | Version, years, line counts and the sha256 of every input | `build_ledger.py` |
-| `policy-accounts.csv` | The explicit allocations of plan lines to accounts, each with its basis | by hand |
+| `policy-accounts.csv` | The allocations of plan lines: `policy_id`, `kind` (outlay or receipt), `component` (blank for the whole line), `years` (blank for every year), `account_line` (a CBO account line, a proposed new account, a receipt category `REC-...`, or `UNALLOCATED` with the reason), `share`, `basis` | by hand |
+| `new-accounts.csv` | Proposed new accounts: new programs with no existing account, and new mandatory parts of accounts CBO projects only as discretionary, each with its agency, function, category and basis | by hand |
 | `usaspending-accounts.csv` | USASpending's obligations and gross outlays by federal account, FY2017-2026: within-account detail and the latest recorded year, never in a total (gross outlays include intragovernmental payments). Downloaded December 1, 2026 from `https://api.usaspending.gov/api/v2/agency/{code}/federal_account/` | `fetch_usaspending.py` (by hand; the build never calls a live host) |
-| `groups.csv` | Program groups: labeled groupings of whole accounts with a share and a basis (the seed for option C) | by hand |
+| `groups.csv` | Program groups: labeled groupings of accounts (and proposed accounts) with a share and a basis | by hand |
 
 ## Sources
 
@@ -62,18 +63,29 @@ The identities: outlays less receipts equal the baseline's deficit plus its adju
 
 ## The policy layer
 
-Each line of the plan's audit becomes one or more rows of `policy-layer.csv`. Where `policy-accounts.csv` names an account, that share of the line sits on the account; the rest of the line stays as one `-UNALLOCATED` row with `residual_flag` 1. Receipt changes stay whole (receipts are at category level). The rows add to the booked plan's primary-outlay and receipt changes in every year FY2026-2056 (`recovery-budget-paths.csv`, case `mixed`) and to `whole-federal-budget.csv`'s plan-minus-current-law.
+Each line of the plan's audit becomes rows of `policy-layer.csv`, as `policy-accounts.csv` says:
 
-Seven lines are allocated in this build, each to one account with a stated basis: INC-2 and INC-2B (SNAP), INC-3 (SSI), EDU-3 (child nutrition), HLT-8 (Rural Community Facilities), CRT-20.01 (Legal Services Corporation) and DEM-17.02 (IMLS library grants). Everything else, including the single health plan, the child benefit, Social Security and the settlement items, is a new program, a change spread over several accounts, or a line whose outlay and receipt parts are not split (refundable credits such as INC-1); it stays unallocated and visible. Allocating more is option C's work.
+- **On an existing account:** a share of the line (or of one of its components) on a CBO account line, with its source: a spec section, a cost section, a decision, or a labeled assumption. New mandatory money for an account CBO projects only as discretionary goes on that account's **proposed mandatory part** (`new-accounts.csv`, `new_mandatory_part`), so a reconciliation booking never turns into discretionary spending by being allocated.
+- **On a proposed new account:** a new program with no existing account (the single health plan, the child care guarantee, the leave fund, the state housing revolving funds and others) gets a named placeholder with its agency and function (`new_program`). Current law has nothing on it.
+- **Receipt changes** go to the adopted baseline's five receipt categories, from each booked row's category in `fiscal-profiles.csv` (receipts below the five categories are a later step).
+- **Components:** a line booked as components (`fiscal-components.csv`: HLT-4, HLT-7, HLT-9, FAM-1, FAM-2, IMM-1, HOU-1) is split year by year on each component's own path from the long-term model's engine (`row_path`); the components must be listed in full and must add to the line. The capacity trims are split on the three lines they trim (`line:CAP-7S*-0.825` and so on). A `years` range limits a row to some years (HLT-11 goes to the plan from FY2035; before that it stays unallocated).
+- **Unallocated:** whatever has no sourced home stays unallocated with `residual_flag` 1, one row per line (or per component, so that components of opposite sign never net out of sight), each with its own reason. Nothing is spread silently.
 
-## Program groups (option C's starting point)
+The rows add back to each audit line in every year FY2026-2056 (`test_every_line_adds_back_to_the_audit_line`), so they still add to the booked plan's primary-outlay and receipt changes (`recovery-budget-paths.csv`, case `mixed`) and to `whole-federal-budget.csv`'s plan-minus-current-law.
 
-`groups.csv` defines a program as a labeled set of (federal account, BEA category, share) rows. A program view is a weighted sum of account lines, never a separate set of numbers. The seed holds eight single-account programs (Medicaid, SNAP, SSI, child nutrition, Head Start's account, Housing Choice Vouchers, LIHEAP, Pell's account). C adds programs that span accounts or share one, with shares from a cited source.
+**Refundable credits.** The booked plan carries several credits as outlays in full (FAM-1, INC-1, INC-4, HLT-1's premium credits, CLI-1). They are allocated to the Treasury account that pays the refundable part (020-0922, 020-0906, 020-0949, 020-0963, 020-0964, or a proposed one), with a note: on CBO's convention, the part of a credit that offsets tax liability is lower receipts. No dossier gives that split, so none is made; moving it would change the plan's outlay and receipt totals, which is a booking question, not an allocation. Nonrefundable credits booked as outlays (HOU-2D, AI-9, LAB-5, EDU-7, HLT-7's worker transition credit) stay unallocated for the same reason.
+
+Coverage (share of the plan's gross pieces, each allocated or unallocated row counted at its absolute value): outlays 5.7% / 1.5% / 1.3% allocated in FY2030 / FY2035 / FY2040 before R24.3, 75.9% / 87.2% / 88.4% after (72.1% / 15.0% / 11.1% on existing accounts or their mandatory parts, the rest on proposed new accounts, nearly all of it the single health plan); receipts 0% before, 91.8% / 96.6% / 97.2% after. The largest unallocated piece is the "matched dedicated uses" gross-up, shown on both sides ($102-259B a year); without it outlays are 84.0% / 91.0% / 91.7% allocated and receipts 100%.
+
+## Program groups
+
+`groups.csv` defines a program as a labeled set of (federal account, BEA category, share) rows; a program view is a weighted sum of account lines, never a separate set of numbers. A share below 1 splits an account a program shares with others, and must cite its source (Head Start's 0.83 of Children and Families Services Programs; Pell's 0.913 of Student financial assistance's discretionary part). R24.3 adds the programs the plan changes most: Medicare (CBO's Medicare category, tested), the National Health Plan's proposed accounts, ACA premium credits, CHIP, the child tax credit and the EITC (outlay parts), housing assistance, child care and early education, K-12 formula funding, student loans, unemployment insurance, SSI, clean energy and immigration, beside R24.2's seed.
 
 ## Not yet in this build
 
 - FY2026 net outlays by account: the accounts carry CBO's projection, with the FY2026 actuals as category bridges. OMB's database adds FY2026 actuals with the FY2028 Budget; meanwhile the explorer shows USASpending's FY2026 obligations and gross outlays per account, as detail.
-- Receipts by source below the five categories (CBO's revenue file 51138 is in `library/intake/2026-11-08/cbo/`), and tax expenditures beside them.
+- Receipts by source below the five categories (CBO's revenue file 51138 is in `library/intake/2026-11-08/cbo/`), and tax expenditures beside them; the outlay and receipt split of refundable credits the plan books as outlays.
+- The gross presentation of replacements: the single plan is booked net of the Medicare, Medicaid and premium-credit money it replaces, so those accounts carry no plan change from 2035; showing them falling to zero and the plan's account carrying the gross needs the replaced amounts by account (the review's question 1).
 - Years after FY2036 by account (CBO projects categories only); program activity and object class (USASpending File B, within-account detail only).
 - The June 2026 account vintage: moving the baseline to it is Espen's decision (board question 0c).
 

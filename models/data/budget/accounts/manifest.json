@@ -2,29 +2,35 @@
  "baseline": "adopted: CBO February 2026, FY2026 preliminary actuals, ADJ-T1 and ADJ-T2 (models/data/fiscal-baseline.csv)",
  "inputs": {
   "legacy/sources/recovery-budget-audit.csv": "7565558c42ed7d532c3206d7336868cf6d0a4407395fc17716d7c1ae8a9b6a62",
-  "models/data/budget/accounts/groups.csv": "590431abadf6a2bf7a1a8fd6b3949655841d29cba689f270173274d4759561d2",
-  "models/data/budget/accounts/policy-accounts.csv": "16e0d8fa3872250755481c782ce004ebf5b2dd150589fd97012e989a47ca0218",
+  "models/data/budget/accounts/groups.csv": "50568989c4f35ff3b695aa565e8f2f361ed03e35d299b1ee3b709ceca93f4261",
+  "models/data/budget/accounts/new-accounts.csv": "31e2dcb55f6ead974886d6cccee7e10c36178912d89d31094ac5b2ee352727a2",
+  "models/data/budget/accounts/policy-accounts.csv": "92ad12caa02e4b28b87a52d5a8bea69470ddad22979b7dd68edcc9377574e63f",
   "models/data/budget/categories.csv": "12dc878b784a96fd287c2638bc8e299e0b6b2dcfd31c87e7528cccf4517ef82e",
   "models/data/budget/omb/budauth_fy2027.xlsx": "a8c0d0d93c70cac0d571194ba8a53aa8148ccdcc6eb4c78aa330ed94794e6d3f",
   "models/data/budget/omb/outlays_fy2027.xlsx": "d892f2247e6c1aed68414d3e4168f8b4ab97bcfc7acf82a6a449a3fcb1addb07",
   "models/data/budget/post-february.csv": "4f136beb7435800d027f0a1c997a7d7f8f9ed4412d7000937430ea410c303c24",
-  "models/data/cbo/budget_spending_detail_annual_fy_2026-02.csv": "161e2432d955fe37815a761454299a0b61de06298aff9bf4fcd89bb88939e1db"
+  "models/data/cbo/budget_spending_detail_annual_fy_2026-02.csv": "161e2432d955fe37815a761454299a0b61de06298aff9bf4fcd89bb88939e1db",
+  "models/data/fiscal-baseline.csv": "94660448f9e78071a3647351e2467dc28abd2aea9c8923284a82593403b704e7",
+  "models/data/inputs/fiscal-after.csv": "117df2f5b06dd812c977485d678ce63659052700fde4481ca6300f848c33b882",
+  "models/data/inputs/fiscal-components.csv": "00368d23575a6d3b2bf62006beafc7acd65be3a8301990f2a75513420e759b05",
+  "models/data/inputs/fiscal-profiles.csv": "2bcd4b85df2ad48faa66f390481368c19680fc14487bb72dac418e0dbb7bfd91",
+  "models/data/inputs/fiscal-years.csv": "343e512278e896774ba87f681b5afd577eabc9339144cb1029526351674281a3"
  },
- "ledger": "MOD-budget account ledger (R24.2)",
+ "ledger": "MOD-budget account ledger (R24.2; policy-to-account allocations, R24.3)",
  "lines": {
   "budget_authority:actual": 3069,
   "budget_authority:current_law_projection": 1979,
   "outlay:actual": 3167,
   "outlay:bridge": 14,
   "outlay:current_law_projection": 1979,
-  "policy_outlay:booked_plan": 96,
-  "policy_receipt:booked_plan": 63,
+  "policy_outlay:booked_plan": 320,
+  "policy_receipt:booked_plan": 64,
   "receipt:actual": 5,
   "receipt:bridge": 7,
   "receipt:current_law_projection": 5
  },
  "unit": "USD_million_nominal",
- "version": "0.1.0",
+ "version": "0.2.0",
  "years": {
   "history": [
    2010,
