@@ -24,7 +24,7 @@ Yes to a workflow and a contract now; yes to making the account ledger the budge
 **Gaps the contract has to close** (from the R24.2 build and [the account trajectory note](account-trajectory-insights.md)):
 - Accounts stop at FY2036 (CBO projects categories, not accounts, after that); the engine runs to FY2056.
 - FY2026 by account is still CBO's projection; the actuals are category bridges.
-- 212 accounts appear only from FY2026 and 340 stop after FY2025, mostly renumbering between OMB and CBO; there is no crosswalk yet.
+- Before R24.3b, 212 accounts of at least $50M appeared only from FY2026 and 340 stopped after FY2025, mostly renumbering between OMB and CBO. The account crosswalk (`models/data/budget/accounts/crosswalk.csv`, R24.3b) now joins 168 OMB accounts to their CBO accounts (renumbered agency codes, renamed receipt lines, VA's compensation and pensions, the defense working capital funds, and NIH's one OMB account split over CBO's institutes), each row with a share, a basis and its sources, and moves no money between years or categories (tested). What it leaves, mostly receipt and interest lines that net within their category and real starts and stops such as the 2025 law's new accounts, is listed in `crosswalk-unmatched.csv` (the insights note, section 7, gives the counts).
 - Only seven plan lines are allocated to accounts; everything else is one "unallocated" row per line.
 - Receipts are at category level; tax expenditures are absent.
 - The account layer is outside `MOD-budget`'s versioned code hash (its results headers hash the engine and `run.py`, not `accounts/`), so a change there is not a version event.
@@ -113,7 +113,7 @@ Session estimates are for one standard working session each, at the tier shown; 
 | Step | Deliverable | Sessions | Tier | Depends on |
 | --- | --- | --- | --- | --- |
 | **R24.3a** | The interoperability contract (a short `CONTRACT.md` in `models/tools/budget/accounts/`) and its tests: manifest pins, the round trip of a `rows` reform, decade sums. Option A's core | 1 | Most capable | none |
-| **R24.3b** | The account crosswalk (OMB history account to CBO projection account, with shares), so lines run unbroken through FY2025; program groups for the outcome footprints and the programs in the insights note; an `outcome_id` column | 1-2 | Standard, checked by Most capable | none |
+| **R24.3b** | The account crosswalk (OMB history account to CBO projection account, with shares), so lines run unbroken through FY2025; program groups for the outcome footprints and the programs in the insights note; an `outcome_id` column. **Built** (`crosswalk.csv`, `crosswalk-unmatched.csv`, `groups.csv`'s `outcome_id`; the explorer filters groups by outcome) | 1-2 | Standard, checked by Most capable | none |
 | **R24.3c** | Policy-to-account allocations for the next tranche of plan lines, starting with R22's FY2029 bridge (APP-29) and the secure floor; the "existing program stance" rows if Espen wants them (insights note, question 2) | 1-2 | Most capable | R24.3b |
 | **R24.4a** | The scenario app, first version: editable trajectories by rule, named scenarios in local storage and JSON, comparison charts and tables, the illustrative interest, CSV/JSON/reform exports; browser check at phone and desktop widths | 2 | Most capable (design), Standard (build) | R24.3a |
 | **R24.4b** | The full-recompute path: `run.py` reads an app scenario (or its `rows` export), and the app loads the results back and marks the scenario recomputed | 1 | Standard | R24.4a |

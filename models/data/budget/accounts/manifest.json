@@ -2,7 +2,8 @@
  "baseline": "adopted: CBO February 2026, FY2026 preliminary actuals, ADJ-T1 and ADJ-T2 (models/data/fiscal-baseline.csv)",
  "inputs": {
   "legacy/sources/recovery-budget-audit.csv": "7565558c42ed7d532c3206d7336868cf6d0a4407395fc17716d7c1ae8a9b6a62",
-  "models/data/budget/accounts/groups.csv": "50568989c4f35ff3b695aa565e8f2f361ed03e35d299b1ee3b709ceca93f4261",
+  "models/data/budget/accounts/crosswalk.csv": "7d7ab722f00dc0c4229f7ce104d9dfce81c961c4d93fe60e88516d7f620163af",
+  "models/data/budget/accounts/groups.csv": "a312cbb7f497f8fbf0397123a85832cae03ab76c052e5ac2784d068a444f2c15",
   "models/data/budget/accounts/new-accounts.csv": "31e2dcb55f6ead974886d6cccee7e10c36178912d89d31094ac5b2ee352727a2",
   "models/data/budget/accounts/policy-accounts.csv": "92ad12caa02e4b28b87a52d5a8bea69470ddad22979b7dd68edcc9377574e63f",
   "models/data/budget/categories.csv": "12dc878b784a96fd287c2638bc8e299e0b6b2dcfd31c87e7528cccf4517ef82e",
@@ -16,11 +17,11 @@
   "models/data/inputs/fiscal-profiles.csv": "2bcd4b85df2ad48faa66f390481368c19680fc14487bb72dac418e0dbb7bfd91",
   "models/data/inputs/fiscal-years.csv": "343e512278e896774ba87f681b5afd577eabc9339144cb1029526351674281a3"
  },
- "ledger": "MOD-budget account ledger (R24.2; policy-to-account allocations, R24.3)",
+ "ledger": "MOD-budget account ledger (R24.2; policy-to-account allocations, R24.3; account crosswalk, R24.3b)",
  "lines": {
-  "budget_authority:actual": 3069,
+  "budget_authority:actual": 3095,
   "budget_authority:current_law_projection": 1979,
-  "outlay:actual": 3167,
+  "outlay:actual": 3193,
   "outlay:bridge": 14,
   "outlay:current_law_projection": 1979,
   "policy_outlay:booked_plan": 320,
@@ -30,7 +31,7 @@
   "receipt:current_law_projection": 5
  },
  "unit": "USD_million_nominal",
- "version": "0.2.0",
+ "version": "0.3.0",
  "years": {
   "history": [
    2010,

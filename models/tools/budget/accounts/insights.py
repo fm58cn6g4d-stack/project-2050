@@ -34,74 +34,32 @@ import data as D              # noqa: E402
 NOTE = os.path.join(L.ROOT, "dossiers", "foundations", "fair-financing", "notes", "account-trajectory-insights.md")
 NOW = 2026
 
-# Outcome footprints: an analyst's grouping of existing accounts or bureaus that bear most directly on each
-# outcome in charter/outcomes.md. Not program groups (groups.csv) and not a claim of full coverage. Each member
-# is ("acct", federal_account:bea) or ("bureau", agency prefix, bureau prefix, bea or None).
+# Outcome footprints: an analyst's grouping of existing accounts that bear most directly on each outcome in
+# charter/outcomes.md. Their members live in groups.csv as PRG-FOOTPRINT-<outcome> (one home per fact; R24.3b); they
+# are not a claim of full coverage. Each entry: (outcome, label, the booked plan rows that act on it).
 FOOTPRINTS = [
-    ("OUT-01", "Child poverty: food, cash and early childhood", [
-        ("acct", "012-3505:mandatory"), ("acct", "012-3539:mandatory"), ("acct", "012-3510:discretionary"),
-        ("acct", "075-1552:mandatory"), ("acct", "020-0906:mandatory"), ("acct", "020-0922:mandatory"),
-        ("acct", "075-1536:discretionary"), ("acct", "075-1515:discretionary"), ("acct", "075-1515:mandatory")],
-     "FAM-1, FAM-2, INC-1 to INC-5, EDU-3"),
-    ("OUT-03", "Care: Medicaid, CHIP, marketplace credits, health access", [
-        ("acct", "075-0512:mandatory"), ("acct", "075-0515:mandatory"), ("acct", "020-0949:mandatory"),
-        ("acct", "075-0350:discretionary"), ("acct", "075-0390:discretionary"), ("acct", "075-1362:discretionary")],
+    ("OUT-01", "Child poverty: food, cash and early childhood", "FAM-1, FAM-2, INC-1 to INC-5, EDU-3"),
+    ("OUT-03", "Care: Medicaid, CHIP, marketplace credits, health access",
      "HLT-1 to HLT-11 (the single plan replaces most of this footprint)"),
-    ("OUT-04", "A home: rental assistance and homelessness", [
-        ("acct", "086-0302:discretionary"), ("acct", "086-0303:discretionary"), ("acct", "086-0481:discretionary"),
-        ("acct", "086-0192:discretionary"), ("acct", "012-0137:discretionary"), ("acct", "086-0205:discretionary")],
-     "HOU-1, housing stage 2"),
-    ("OUT-05", "Prepared country: energy aid, efficiency, disasters, water", [
-        ("acct", "075-1502:discretionary"), ("acct", "089-0321:discretionary"), ("acct", "070-0702:discretionary"),
-        ("acct", "070-0413:discretionary"), ("acct", "068-0103:discretionary"),
-        ("bureau", "Corps of Engineers", "Corps of Engineers", "discretionary")],
+    ("OUT-04", "A home: rental assistance and homelessness", "HOU-1, housing stage 2"),
+    ("OUT-05", "Prepared country: energy aid, efficiency, disasters, water",
      "CLI-* (credits, contracts, the standard); no row for LIHEAP, FEMA or the Corps"),
-    ("OUT-06", "Work: training, UI, labor-standards agencies", [
-        ("acct", "016-0174:discretionary"), ("acct", "016-8042:mandatory"),
-        ("bureau", "Department of Labor", "Wage and Hour", None),
-        ("bureau", "National Labor Relations", "National Labor Relations", None),
-        ("bureau", "Equal Employment", "Equal Employment", None)],
-     "LAB-1, LAB-8, LAB-11, LAB-18"),
-    ("OUT-07", "Immigration: adjudication against enforcement", [
-        ("acct", "015-0339:discretionary"), ("acct", "015-0339:mandatory"), ("acct", "070-5088:mandatory"),
-        ("bureau", "Department of Homeland Secur", "U.S. Immigration and Customs", None),
-        ("bureau", "Department of Homeland Secur", "U.S. Customs and Border", None)],
-     "IMM-1 to IMM-6"),
-    ("OUT-09", "Delivery: SSA, IRS and CMS administration, elections", [
-        ("bureau", "Social Security Administrati", "Social Security Administration", "discretionary"),
-        ("bureau", "Department of the Treasury", "Internal Revenue Service", "discretionary"),
-        ("bureau", "Election Assistance", "Election Assistance", None)],
-     "CAP-7, CAP-7S, DEM-11, APP-29"),
-    ("OUT-10", "Connection: national service, libraries, public media, arts", [
-        ("bureau", "Corporation for National and", "Corporation for National", None),
-        ("bureau", "Institute of Museum", "Institute of Museum", None),
-        ("bureau", "Corporation for Public Broad", "Corporation for Public", None),
-        ("bureau", "National Endowment for the A", "National Endowment for the A", None),
-        ("bureau", "National Endowment for the H", "National Endowment for the H", None)],
-     "LAB-9, DEM-17, DEM-17.02, AI-9"),
-    ("OUT-12", "Getting around: highways, transit, rail", [
-        ("bureau", "Department of Transportation", "Federal Highway", None),
-        ("bureau", "Department of Transportation", "Federal Transit", None),
-        ("bureau", "Department of Transportation", "Federal Railroad", None),
-        ("bureau", "Department of Transportation", "National Highway Traffic", None)],
-     "MOV-29, MOV-30, MOV-31"),
+    ("OUT-06", "Work: training, UI, labor-standards agencies", "LAB-1, LAB-8, LAB-11, LAB-18"),
+    ("OUT-07", "Immigration: adjudication against enforcement", "IMM-1 to IMM-6"),
+    ("OUT-09", "Delivery: SSA, IRS and CMS administration, elections", "CAP-7, CAP-7S, DEM-11, APP-29"),
+    ("OUT-10", "Connection: national service, libraries, public media, arts", "LAB-9, DEM-17, DEM-17.02, AI-9"),
+    ("OUT-12", "Getting around: highways, transit, rail", "MOV-29, MOV-30, MOV-31"),
 ]
 
 # Existing programs with an outcome link and no flagship row in the booked plan (fy2029-appropriations.md says
-# so for WIC, LIHEAP and Head Start; the others were checked against agenda/agenda.csv and the dossiers).
+# so for WIC, LIHEAP and Head Start; the others were checked against agenda/agenda.csv and the dossiers). Each is a
+# program group in groups.csv, whose outcome_id column gives the outcomes it bears on.
 NO_ROW = [
-    ("WIC", "OUT-01", [("acct", "012-3510:discretionary")]),
-    ("Head Start (children and families services)", "OUT-01", [("acct", "075-1536:discretionary")]),
-    ("TANF", "OUT-01, OUT-02", [("acct", "075-1552:mandatory")]),
-    ("Social Services Block Grant", "OUT-01, OUT-03", [("acct", "075-1534:mandatory")]),
-    ("LIHEAP", "OUT-02, OUT-05", [("acct", "075-1502:discretionary")]),
-    ("FEMA Disaster Relief Fund", "OUT-05", [("acct", "070-0702:discretionary")]),
-    ("Corps of Engineers, civil works", "OUT-05", [("bureau", "Corps of Engineers", "Corps of Engineers", "discretionary")]),
-    ("CDC", "OUT-03", [("bureau", "Department of Health and Hum", "Centers for Disease Control", None)]),
-    ("NIH", "none (research)", [("bureau", "Department of Health and Hum", "National Institutes of Health", None)]),
-    ("National Science Foundation", "none (research)", [("bureau", "National Science Foundation", "National Science Foundation", None)]),
-    ("Corporation for Public Broadcasting", "OUT-09, OUT-10", [("bureau", "Corporation for Public Broad", "Corporation for Public", None)]),
-    ("FCC Universal Service Fund", "OUT-09, OUT-10, OUT-12", [("acct", "027-5183:mandatory")]),
+    ("WIC", "PRG-WIC"), ("Head Start", "PRG-HEAD-START"), ("TANF", "PRG-TANF"),
+    ("Social Services Block Grant", "PRG-SSBG"), ("LIHEAP", "PRG-LIHEAP"), ("FEMA Disaster Relief Fund", "PRG-FEMA-DRF"),
+    ("Corps of Engineers, civil works", "PRG-CORPS-CIVIL-WORKS"), ("CDC", "PRG-CDC"), ("NIH", "PRG-NIH"),
+    ("National Science Foundation", "PRG-NSF"), ("Public broadcasting (CPB)", "PRG-PUBLIC-MEDIA"),
+    ("FCC Universal Service Fund", "PRG-USF"), ("Immigration courts (EOIR)", "PRG-EOIR"),
 ]
 
 FLAGGED_MANDATORY = [
@@ -125,9 +83,15 @@ class Data:
         self.by_key = {a[0]: a for a in self.accounts}
         self.base = D.adopted_baseline()
         self.plan = L.plan_lines()
+        self.groups = collections.OrderedDict()
+        for g in L.groups():
+            e = self.groups.setdefault(g["group_id"], {"members": [], "outcomes": g["outcome_id"]})
+            e["members"].append(("%s:%s" % (g["federal_account"], g["bea_category"]), float(g["share"])))
 
     # account rows: [key, title, agency, bureau, functions, bea, cats, src, out, ba, plan, policies, slices]
     def members(self, sel):
+        if sel[0] == "group":
+            return [self.by_key[k] for k, _ in self.groups[sel[1]]["members"] if k in self.by_key]
         if sel[0] == "acct":
             if sel[1] not in self.by_key:
                 raise KeyError("no account %s on the explorer" % sel[1])
@@ -142,10 +106,14 @@ class Data:
         idx = 8 if measure == "out" else 9
         out = [0.0] * len(self.Y)
         for sel in sels:
-            for a in self.members(sel):
+            if sel[0] == "group":
+                pairs = [(self.by_key[k], sh) for k, sh in self.groups[sel[1]]["members"] if k in self.by_key]
+            else:
+                pairs = [(a, 1.0) for a in self.members(sel)]
+            for a, sh in pairs:
                 for i, v in enumerate(a[idx]):
                     if v is not None:
-                        out[i] += v
+                        out[i] += v * sh
         return out
 
     def real(self, s, y):
@@ -358,11 +326,11 @@ def _policy_out(X, ids, y):
 
 def footprints(X):
     rows = []
-    for oid, label, sels, plan in FOOTPRINTS:
-        s = X.series(sels, "out")
+    for oid, label, plan in FOOTPRINTS:
+        s = X.series([("group", "PRG-FOOTPRINT-" + oid)], "out")
         rows.append([oid, label, bn(X.real(s, 2019)), bn(X.real(s, 2024)), bn(X.real(s, 2026)), bn(X.real(s, 2036)),
                      pc(chg(X.real(s, 2024), X.real(s, 2036))), "%.2f" % X.pct(s, 2024), "%.2f" % X.pct(s, 2036), plan])
-    s1 = X.series(FOOTPRINTS[0][2], "out")
+    s1 = X.series([("group", "PRG-FOOTPRINT-" + FOOTPRINTS[0][0])], "out")
     fall = (X.pct(s1, 2024) - X.pct(s1, 2036)) / 100.0 * X.gdp[X.I[2036]]
     fam1 = _policy_out(X, {"FAM-1"}, 2036)
     return table(["Outcome", "Footprint (outlays)", "FY2019 $B", "FY2024", "FY2026", "FY2036", "Real FY2024 to FY2036",
@@ -372,8 +340,9 @@ def footprints(X):
 
 def no_row(X):
     rows = []
-    for label, outs, sels in NO_ROW:
-        s = X.series(sels, "out")
+    for label, gid in NO_ROW:
+        s = X.series([("group", gid)], "out")
+        outs = ", ".join(X.groups[gid]["outcomes"].split(";")) or "none (research)"
         rows.append([label, outs, bn(X.real(s, 2019)), bn(X.real(s, 2024)), bn(X.real(s, 2026)), bn(X.real(s, 2036)),
                      pc(chg(X.real(s, 2024), X.real(s, 2036)))])
     return table(["Existing program (outlays, FY2026 dollars)", "Outcomes it bears on", "FY2019 $B", "FY2024", "FY2026",
@@ -409,14 +378,48 @@ def candidates(X):
     return table(["Candidate (outlays, nominal $B)", "FY2024", "FY2026", "FY2036", "FY2027-36", "Where the plan stands"], rows)
 
 
+def _breaks(spine, hist):
+    """Accounts with lines from one source only and at least $50M of outlays (FY2026 for CBO only, FY2025 for OMB
+    only), keyed as the explorer keys them: (CBO-only list, OMB-only list) of (key, outlays)."""
+    import build_ledger as BL
+    def agg(lines, y):
+        keys, v = set(), collections.defaultdict(float)
+        for l in lines:
+            k = BL._key(l)
+            keys.add(k)
+            if l["kind"] == "outlay" and l["FY%d" % y] != "":
+                v[k] += float(l["FY%d" % y])
+        return keys, v
+    ck, cv = agg(spine, 2026)
+    hk, hv = agg(hist, 2025)
+    return ([(k, cv[k]) for k in ck - hk if abs(cv[k]) >= 50], [(k, hv[k]) for k in hk - ck if abs(hv[k]) >= 50])
+
+
 def series_breaks(X):
-    cbo_only = [a for a in X.accounts if a[7] == "CBO" and abs(a[8][X.I[2026]] or 0) >= 50]
-    omb_only = [a for a in X.accounts if a[7] == "OMB" and abs(a[8][X.I[2025]] or 0) >= 50]
-    pos = lambda rows, y: sum(max(a[8][X.I[y]] or 0, 0) for a in rows)
-    return ("- Accounts the explorer shows only from FY2026 (CBO, no OMB history), at least $50M: **%d**, $%sB of positive FY2026 outlays. "
-            "Accounts that stop after FY2025 (OMB only): **%d**, $%sB of positive FY2025 outlays. Many are the same programs under a different "
-            "Treasury agency code or split into new accounts (NIH's institutes; AmeriCorps, the NLRB, IMLS and other small agencies) "
-            "rather than real starts and stops." % (len(cbo_only), bn(pos(cbo_only, 2026)), len(omb_only), bn(pos(omb_only, 2025))))
+    import build_ledger as BL
+    spine = BL.cbo_lines()
+    raw = BL.omb_lines(BL.OMB_OUTLAYS, "outlay") + BL.omb_lines(BL.OMB_BA, "budget_authority")
+    c0, h0 = _breaks(spine, raw)
+    c1, h1 = _breaks(spine, BL.apply_crosswalk(spine, raw))
+    pos = lambda rows: sum(max(v, 0) for _, v in rows)
+    xw = L.crosswalk()
+    rules = collections.Counter(r["rule"] for r in xw)
+    un = L.unmatched()
+    kinds = collections.Counter((r["side"], r["kind"]) for r in un)
+    prog = sorted((r for r in un if r["kind"] == "program_account"), key=lambda r: -abs(float(r["FY2025"] or r["FY2026"] or 0)))
+    t = table(["Still unjoined: largest program accounts (outlays, $B)", "Account", "Agency", "Stops after FY2025 (FY2025)", "Starts in FY2026 (FY2026)"],
+              [[r["title"][:58], r["account_key"], r["agency"][:34], bn(float(r["FY2025"])) if r["FY2025"] else "", bn(float(r["FY2026"])) if r["FY2026"] else ""]
+               for r in prog[:14]])
+    return "\n".join([
+        "- Before the crosswalk, accounts the explorer showed only from FY2026 (CBO, no OMB history), at least $50M: **%d**, $%sB of positive FY2026 outlays; accounts that stopped after FY2025 (OMB only): **%d**, $%sB of positive FY2025 outlays." % (
+            len(c0), bn(pos(c0)), len(h0), bn(pos(h0))),
+        "- The crosswalk (`models/data/budget/accounts/crosswalk.csv`, %d rows for %d OMB accounts: %s) joins history to projection where the two sources number a program differently. After it: **%d** start in FY2026 ($%sB) and **%d** stop after FY2025 ($%sB)." % (
+            len(xw), len({r["omb_account"] for r in xw}), ", ".join("%s %d" % kv for kv in sorted(rules.items())), len(c1), bn(pos(c1)), len(h1), bn(pos(h1))),
+        "- What is left is listed in `crosswalk-unmatched.csv`, by kind: program accounts %d stopping, %d starting; receipt and pseudo-accounts %d stopping, %d starting; net interest %d stopping, %d starting. Receipt and interest lines are offsetting entries that net within their category; the program accounts are mostly real starts and stops (the 2025 law's new defense and homeland security accounts, loan program accounts that hold only reestimates, programs that ended)." % (
+            kinds[("history_only", "program_account")], kinds[("projection_only", "program_account")],
+            kinds[("history_only", "receipt_or_pseudo_account")], kinds[("projection_only", "receipt_or_pseudo_account")],
+            kinds[("history_only", "net_interest")], kinds[("projection_only", "net_interest")]),
+        "", t])
 
 
 def headlines(X):

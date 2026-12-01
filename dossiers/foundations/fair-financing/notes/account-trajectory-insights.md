@@ -135,7 +135,7 @@ What stands out for the plan:
 
 ## 5. Outcome footprints and programs with no row
 
-The footprints below are an analyst's grouping of existing accounts that bear most directly on each outcome (listed in `insights.py`, `FOOTPRINTS`); they are not program groups and not complete. Outlays, FY2026 dollars, current law only:
+The footprints below are an analyst's grouping of existing accounts that bear most directly on each outcome; since R24.3b they are program groups in `models/data/budget/accounts/groups.csv` (`PRG-FOOTPRINT-OUT-01` and so on, each tagged with its outcome in `outcome_id`), so the explorer can show them, but they are still not complete. Outlays, FY2026 dollars, current law only:
 
 <!-- insights:footprints:start -->
 | Outcome | Footprint (outlays) | FY2019 $B | FY2024 | FY2026 | FY2036 | Real FY2024 to FY2036 | % GDP FY2024 | % GDP FY2036 | Booked plan rows that act on it |
@@ -177,23 +177,24 @@ The mandatory programs inside those footprints, with the booked plan where its r
 - **OUT-07 is lopsided in current law.** See the FY2025 mandatory money below: Homeland Security's new FY2025 mandatory authority is many times the immigration courts' (the ratio is in section 6's block). The plan's IMM rows fund adjudication and replace ICE, but much of the FY2025 enforcement money is still projected to spend out after January 2029 (section 6's block), and the plan does not address it.
 - **OUT-10 is tiny and falling**: about $2B a year, down a quarter in real terms from FY2024, mostly because public broadcasting was cut by 90%. LAB-9 (national service) and DEM-17 add to it from FY2030.
 
-**Existing programs with an outcome link and no flagship row.** None is in the plan's booked rows; each continues at CBO's baseline, so each shrinks or holds as shown:
+**Existing programs with an outcome link and no flagship row.** None is in the plan's booked rows; each continues at CBO's baseline, so each shrinks or holds as shown. Each is a program group in `groups.csv`, with the outcomes it bears on in `outcome_id` (Head Start is now its sourced 0.83 share of 075-1536 rather than the whole account; FEMA's Disaster Relief Fund includes its small mandatory part; the immigration courts are added):
 
 <!-- insights:no-row:start -->
 | Existing program (outlays, FY2026 dollars) | Outcomes it bears on | FY2019 $B | FY2024 | FY2026 | FY2036 | Real FY2024 to FY2036 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | WIC | OUT-01 | 6.7 | 7.6 | 7.8 | 8.2 | +7% |
-| Head Start (children and families services) | OUT-01 | 14.7 | 15.2 | 15.1 | 14.4 | -5% |
+| Head Start | OUT-01 | 12.2 | 12.6 | 12.5 | 12.0 | -5% |
 | TANF | OUT-01, OUT-02 | 19.7 | 18.6 | 17.0 | 13.7 | -27% |
 | Social Services Block Grant | OUT-01, OUT-03 | 2.1 | 1.7 | 1.6 | 1.4 | -18% |
-| LIHEAP | OUT-02, OUT-05 | 4.7 | 5.2 | 4.2 | 4.1 | -22% |
-| FEMA Disaster Relief Fund | OUT-05 | 16.6 | 28.9 | 37.7 | 20.3 | -30% |
-| Corps of Engineers, civil works | OUT-05 | 8.8 | 12.3 | 13.2 | 8.6 | -30% |
+| LIHEAP | OUT-02, OUT-05 | 4.7 | 5.3 | 4.2 | 4.1 | -22% |
+| FEMA Disaster Relief Fund | OUT-05 | 16.6 | 31.1 | 38.0 | 20.3 | -35% |
+| Corps of Engineers, civil works | OUT-05 | 8.2 | 12.0 | 13.1 | 8.4 | -30% |
 | CDC | OUT-03 | 9.3 | 12.2 | 10.6 | 9.7 | -21% |
 | NIH | none (research) | 45.2 | 50.9 | 47.0 | 45.9 | -10% |
 | National Science Foundation | none (research) | 9.2 | 9.9 | 9.9 | 8.6 | -13% |
-| Corporation for Public Broadcasting | OUT-09, OUT-10 | 0.6 | 0.6 | 0.1 | 0.1 | -90% |
+| Public broadcasting (CPB) | OUT-09, OUT-10 | 0.6 | 0.6 | 0.1 | 0.1 | -90% |
 | FCC Universal Service Fund | OUT-09, OUT-10, OUT-12 | 12.8 | 9.2 | 8.6 | 6.4 | -31% |
+| Immigration courts (EOIR) | OUT-07 | 0.7 | 1.0 | 0.9 | 0.9 | -4% |
 <!-- insights:no-row:end -->
 
 Goals with no programmatic home, or only a partial one:
@@ -238,7 +239,7 @@ The FY2025 mandatory appropriations behind the third and fourth rows (accounts w
 | Operations and Support, CBP | Department of Homeland Security | 8.1 | 7.9 | 5.3 |
 | Exploration | National Aeronautics and Space A | 7.4 | 7.4 | 2.2 |
 
-- All such accounts: new FY2025 budget authority $394.7B; CBO's outlays from them FY2026-35 $354.3B (62 accounts), of which $161.1B (45%) falls in FY2029-35, after the plan starts. CBO's outlay timing is a projection; the obligation schedule is separately uncertain.
+- All such accounts: new FY2025 budget authority $393.7B; CBO's outlays from them FY2026-35 $353.3B (61 accounts), of which $160.4B (45%) falls in FY2029-35, after the plan starts. CBO's outlay timing is a projection; the obligation schedule is separately uncertain.
 - Homeland Security's share: $192.5B of new FY2025 authority, $183.2B of FY2026-35 outlays ($108.3B in FY2029-35). Defense's: $153.6B and $131.2B ($36.6B in FY2029-35) (OMB records defense's FY2025 authority in the regular accounts; CBO projects its spend-out in separate 'Reconciliation' accounts, so the two columns do not pair row by row).
 - The immigration courts (EOIR, discretionary and mandatory): FY2024 BA $0.8B, FY2025 $2.0B, FY2026 $0.9B; FY2026-35 outlays $10.9B.
 - New FY2025 mandatory authority for Homeland Security per dollar of new FY2025 mandatory authority for the immigration courts: **160 to 1**.
@@ -253,10 +254,29 @@ On the candidates:
 ## 7. What the explorer itself shows about the data
 
 <!-- insights:breaks:start -->
-- Accounts the explorer shows only from FY2026 (CBO, no OMB history), at least $50M: **212**, $330.3B of positive FY2026 outlays. Accounts that stop after FY2025 (OMB only): **340**, $485.2B of positive FY2025 outlays. Many are the same programs under a different Treasury agency code or split into new accounts (NIH's institutes; AmeriCorps, the NLRB, IMLS and other small agencies) rather than real starts and stops.
+- Before the crosswalk, accounts the explorer showed only from FY2026 (CBO, no OMB history), at least $50M: **212**, $330.3B of positive FY2026 outlays; accounts that stopped after FY2025 (OMB only): **342**, $488.1B of positive FY2025 outlays.
+- The crosswalk (`models/data/budget/accounts/crosswalk.csv`, 194 rows for 168 OMB accounts: merge 7, same-main-account 109, same-title 51, split 27) joins history to projection where the two sources number a program differently. After it: **126** start in FY2026 ($39.9B) and **276** stop after FY2025 ($268.1B).
+- What is left is listed in `crosswalk-unmatched.csv`, by kind: program accounts 42 stopping, 16 starting; receipt and pseudo-accounts 182 stopping, 90 starting; net interest 52 stopping, 20 starting. Receipt and interest lines are offsetting entries that net within their category; the program accounts are mostly real starts and stops (the 2025 law's new defense and homeland security accounts, loan program accounts that hold only reestimates, programs that ended).
+
+| Still unjoined: largest program accounts (outlays, $B) | Account | Agency | Stops after FY2025 (FY2025) | Starts in FY2026 (FY2026) |
+| --- | ---: | ---: | ---: | ---: |
+| Research, Development, Test, and Evaluation, Reconciliatio | 097-0720:mandatory | Department of Defense--Military Pr |  | 11.8 |
+| Operation and Maintenance, Reconciliation | 097-0710:mandatory | Department of Defense--Military Pr |  | 10.4 |
+| Procurement, Reconciliation | 097-0715:mandatory | Department of Defense--Military Pr |  | 5.8 |
+| Payments to the Unemployment Trust Fund | 016-0178:mandatory | Department of Labor | -4.6 |  |
+| National Flood Insurance Reserve Fund | 070-5701:mandatory | Department of Homeland Security | 3.8 |  |
+| Federal Family Education Loan Program Account | 091-0231:mandatory | Department of Education | 2.4 |  |
+| FHA-Mutual Mortgage Insurance Program Account | 086-0183:mandatory | Department of Housing and Urban De | 1.5 |  |
+| Military Personnel, Reconciliation | 097-0705:mandatory | Department of Defense--Military Pr |  | 1.5 |
+| Rural Housing Insurance Fund Program Account | 012-2081:mandatory | Department of Agriculture | 1.4 |  |
+| DOD operation & maintenance | 097-8004:discretionary | Department of Defense--Military Pr |  | 1.2 |
+| Undistributed DoD Reductions | 097-9900:discretionary | Department of Defense--Military Pr |  | -1.1 |
+| Water Infrastructure Finance and Innovation Program Accoun | 068-0254:mandatory | Environmental Protection Agency | 1.1 |  |
+| Limitation on Administrative Expenses | 028-8704:discretionary | Social Security Administration | -0.8 |  |
+| Business Loans Program Account | 073-1154:mandatory | Small Business Administration | 0.8 |  |
 <!-- insights:breaks:end -->
 
-So, for pre-2025 comparisons, read **bureau-level** views (or program groups) rather than single accounts until an account crosswalk exists: NIH, for one, is a single account in OMB's history and twenty-odd institute accounts in CBO's projection. Offsetting-receipt pseudo-accounts add to the count, but they net to zero against the bridges. A crosswalk table (OMB account to CBO account, with shares) is the first item in the build plan of [the unification note](budget-model-unification.md).
+**The data caveat, after the crosswalk (R24.3b).** An account's line now runs unbroken from FY2010 to FY2036 where OMB's history and CBO's projection number the same program differently: small independent agencies that OMB files under Treasury code 095 (AmeriCorps, the CFTC, the regional commissions) or under an older code (the NLRB, IMLS, the endowments, the TVA); receipt lines the two sources key differently; VA's compensation and pensions, which OMB reports as two accounts and CBO as one; the defense working capital funds; and NIH, which OMB reports as one account and CBO by institute. NIH's history is split over the institutes by each one's share of CBO's FY2026 outlays, so **NIH's total is exact in every year but an institute's line before FY2026 is an estimate of its mix**; read institute trends before FY2026 at the NIH level (the `PRG-NIH` group). The rows, shares and sources are in `models/data/budget/accounts/crosswalk.csv`; the build tests that every share set adds to 1 and that totals by year and category are unchanged. What is left unjoined is listed, not guessed, in `crosswalk-unmatched.csv`: mostly receipt and interest entries that net within their category (the largest are OMB's accounts for interest paid to trust funds, other federal accounts and credit financing accounts, about $245B in FY2025, which CBO's file carries in other interest lines), and real starts and stops (the 2025 law's new defense and homeland security accounts, loan program accounts that carry only reestimates, the Affordable Connectivity Fund). The count before the crosswalk differs by two from this note's earlier figure (342 against 340) because the count now includes accounts with budget authority but no outlays in one source.
 
 ## Questions for Espen
 
@@ -270,8 +290,8 @@ Each is bounded; none blocks R24.3.
 
 ## Suggested additions to the plan's programmatic schema
 
-- **An `outcome_id` column** on `groups.csv` and `policy-accounts.csv`, so every program group and allocated plan row names the outcomes it serves, and the explorer can show an outcome's footprint with and without the plan. The footprints in section 5 are a first draft of those groups.
+- **An `outcome_id` column** on `policy-accounts.csv`, so every allocated plan row names the outcomes it serves. `groups.csv` has one since R24.3b, and the explorer filters its groups by outcome.
 - **An "existing program stance" row type** in the plan: for each outcome-bearing program the plan does not replace, one of keep-at-baseline, restore-to-a-year, hold-a-GDP-share, fold-in or redirect, with its cost computed from the ledger. It makes the absent rows (section 5) explicit, and an absent cost is not zero.
-- **Program groups** for the footprints and for every program named above: WIC, LIHEAP, Head Start, TANF, CDC, NIH, NSF, FEMA's DRF, the Corps, public media, the Universal Service Fund, EOIR, and the bureau-level groups that bridge renumbered accounts.
+- **Program groups** for the footprints and every program named above: done in R24.3b (WIC, LIHEAP, Head Start, TANF, the Social Services Block Grant, CDC, NIH, NSF, FEMA's DRF, the Corps, public broadcasting, the Universal Service Fund, EOIR, and the nine footprints).
 - **A tax expenditure layer** beside receipts (Treasury's and JCT's tables), flagged as revenue forgone against a benchmark and never added to totals, so item 7 can price the tax candidates.
-- **An account crosswalk** (OMB history account to CBO projection account, with shares) so a program's line runs unbroken through FY2025.
+- **An account crosswalk**: done in R24.3b (section 7). Next: NIH's institute shares by year from NIH's own appropriations history by institute, in place of the FY2026 mix, and the Medicare trust funds' receipt history joined line by line to CBO's receipt lines (the `PRG-MEDICARE` group carries it whole meanwhile).

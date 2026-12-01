@@ -58,6 +58,7 @@ tr.focus td{background:var(--hl)}
 <h2 id="sel-h">Choose what to show</h2>
 <div class="controls">
 <label>Search accounts<input type="search" id="q" placeholder="e.g. Head Start, 075-0512" autocomplete="off"></label>
+<label>Outcome<select id="outcome"><option value="">All outcomes</option></select></label>
 <label>Program group<select id="group"><option value="">All accounts</option></select></label>
 <label>Agency<select id="agency"><option value="">All agencies</option></select></label>
 <label>Budget function<select id="func"><option value="">All functions</option></select></label>
@@ -106,7 +107,8 @@ tr.focus td{background:var(--hl)}
 <li><b>The plan:</b> booked Project 2050 changes appear on the account each one adds to, replaces or draws from, with the share and its source in <code>policy-accounts.csv</code>. New programs sit on <b>proposed new accounts</b> (source "NEW"; current law has nothing on them), and new mandatory money for an account CBO projects only as discretionary sits on that account's proposed mandatory part. What has no sourced home (multi-agency lines, tax credits booked as outlays, nets of several programs) stays in "not yet allocated to an account", each line with its reason, and appears only in the all-accounts total. An account with no plan line is not a finding that the plan leaves it alone.</li>
 <li><b>USASpending detail</b> (one account at a time): obligations and gross outlays FY2017-2026, the latest recorded year by account. Gross, so never added to a total.</li>
 <li><b>Program groups</b> are labeled groupings of accounts, each with a share and its source: a whole account at 1, or a program's sourced share of an account it shares with others. A group shows the plan's changes only where they are allocated to its accounts.</li>
-<li>Offsetting receipts are negative amounts. Accounts can be renumbered or split between years, so a series that stops or starts may continue under another account.</li>
+<li><b>Outcomes</b> (<code>charter/outcomes.md</code>): each program group names the outcomes it bears on; choose one to narrow the group list. The "footprint" groups are an analyst's grouping of the accounts that bear most directly on one outcome, not a complete account of it.</li>
+<li><b>Renumbered accounts.</b> Where OMB's history and CBO's projection number the same program differently (a new Treasury agency code, a merged or split account, NIH's one account in OMB's history against CBO's institutes), the crosswalk (<code>crosswalk.csv</code>) joins the history to the CBO account, with a share and a source for each row; a split's shares are an assumption for the mix in other years, and the total is exact. Offsetting receipts are negative amounts. Accounts the crosswalk does not join are listed in <code>crosswalk-unmatched.csv</code>: a series that stops or starts there may still be a real end or start.</li>
 </ul>
 <p class="small">Source data, tests and method: <code>models/tools/budget/accounts/</code> and <code>models/data/budget/accounts/</code> (ledger.csv, policy-layer.csv, reconciliation.csv). Project 2050 analysis of the evidence: not an official score or a benefit determination.</p>
 </section>
@@ -124,13 +126,20 @@ function vals(a,m){if(!S.func&&!S.cat)return a[m];const n=Y.length,o=Array(n).fi
 const BYKEY=new Map(A.map(a=>[a.key,a]));
 const CATL=new Map(DATA.categories);
 const BEAL={discretionary:"Discretionary",mandatory:"Mandatory",net_interest:"Net interest"};
-const S={q:"",group:"",agency:"",func:"",bea:"",cat:"",measure:"out",unit:"nom",focus:null,limit:60};
+const S={q:"",outcome:"",group:"",agency:"",func:"",bea:"",cat:"",measure:"out",unit:"nom",focus:null,limit:60};
 const $=id=>document.getElementById(id);
 function opts(sel,vals){for(const [v,l] of vals){const o=document.createElement("option");o.value=v;o.textContent=l;sel.appendChild(o);}}
 opts($("agency"),[...new Set(A.map(a=>a.agency))].filter(Boolean).sort().map(v=>[v,v]));
 opts($("func"),[...new Set(A.flatMap(a=>a.funcs))].filter(Boolean).sort().map(v=>[v,v]));
 opts($("cat"),DATA.categories);
-opts($("group"),DATA.groups.map(g=>[g.id,g.label]));
+opts($("outcome"),DATA.outcomes.filter(o=>DATA.groups.some(g=>g.outcomes.includes(o[0]))).map(o=>[o[0],o[0]+": "+o[1]]));
+function groupOpts(){const sel=$("group");while(sel.options.length>1)sel.remove(1);
+  opts(sel,DATA.groups.filter(g=>!S.outcome||g.outcomes.includes(S.outcome)).map(g=>[g.id,g.label+(g.outcomes.length?" ("+g.outcomes.join(", ")+")":"")]));
+  sel.value=S.group;}
+groupOpts();
+$("outcome").addEventListener("change",e=>{S.outcome=e.target.value;if(S.group&&!DATA.groups.find(g=>g.id===S.group).outcomes.includes(S.outcome)&&S.outcome){S.group="";}groupOpts();render();});
+function xwNote(key){const x=DATA.crosswalk[key];if(!x)return "";
+  return " History FY2010-"+HL+" is OMB's "+x.map(r=>r[0].replace(":"," · ")+(r[1]<1?" (share "+r[1]+")":"")).join(", ")+", joined to this account by the crosswalk ("+[...new Set(x.map(r=>r[2]))].join(", ")+"; crosswalk.csv).";}
 $("status").textContent="Ledger version "+DATA.meta.version+". Baseline: "+DATA.meta.baseline+". Amounts in millions of dollars, rounded.";
 
 function noFilter(){return !S.q&&!S.group&&!S.agency&&!S.func&&!S.bea&&!S.cat}
@@ -146,7 +155,7 @@ function series(){
   let label, note="";
   if(S.focus){const a=BYKEY.get(S.focus);label=a.title+" ("+a.key.replace(":"," · ")+")"+(a.slices.length>1&&(S.func||S.cat)?", the part in the chosen function or category":"");
     (vals(a,S.measure)||[]).forEach((v,i)=>add(base,i,v)); if(S.measure==="out")(vals(a,"plan")||[]).forEach((v,i)=>add(change,i,v));
-    note="One account. "+(a.pol.length?"Plan lines on it: "+a.pol.join(", ")+".":"No booked plan change is allocated to this account.");
+    note="One account. "+(a.pol.length?"Plan lines on it: "+a.pol.join(", ")+".":"No booked plan change is allocated to this account.")+xwNote(a.key);
   } else {
     const ms=members();
     for(const [a,sh] of ms){(vals(a,S.measure)||[]).forEach((v,i)=>add(base,i,v===null?null:v*sh)); if(S.measure==="out")(vals(a,"plan")||[]).forEach((v,i)=>add(change,i,v===null?null:v*sh));}
@@ -236,7 +245,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;","
 function render(){draw();list();}
 function dl(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();}
 function csvq(s){s=String(s);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
-function selection(){return {focus:S.focus,search:S.q,group:S.group,agency:S.agency,function:S.func,type:S.bea,category:S.cat,measure:S.measure==="out"?"outlays":"budget_authority",units:{nom:"USD million, nominal",real:"USD million, FY2026 dollars (GDP price index)",gdp:"percent of GDP"}[S.unit]};}
+function selection(){return {focus:S.focus,search:S.q,outcome:S.outcome,group:S.group,agency:S.agency,function:S.func,type:S.bea,category:S.cat,measure:S.measure==="out"?"outlays":"budget_authority",units:{nom:"USD million, nominal",real:"USD million, FY2026 dollars (GDP price index)",gdp:"percent of GDP"}[S.unit]};}
 $("dl-series-csv").onclick=()=>{const c=window._current;let t="fiscal_year,status,current_law,with_plan,change\n";Y.forEach((y,i)=>{const r=v=>v===null?"":(S.unit==="gdp"?v.toFixed(4):v.toFixed(0));t+=[y,y<=HL?"actual":"projected",r(c.b[i]),c.p?r(c.p[i]):"",c.p&&c.p[i]!==null&&c.b[i]!==null?r(c.p[i]-c.b[i]):""].join(",")+"\n";});
   dl("account-explorer-series.csv","# "+c.sr.label+" | "+JSON.stringify(selection())+" | ledger "+DATA.meta.version+"\n"+t,"text/csv");};
 $("dl-series-json").onclick=()=>{const c=window._current;dl("account-explorer-series.json",JSON.stringify({label:c.sr.label,note:c.sr.note,selection:selection(),ledger_version:DATA.meta.version,baseline:DATA.meta.baseline,years:Y,hist_last:HL,current_law:c.b,with_plan:c.p,usaspending_gross_not_in_totals:c.usaspending?{columns:["fiscal_year","obligations_usd_million","gross_outlays_usd_million"],rows:c.usaspending}:null},null,1),"application/json");};
@@ -248,7 +257,7 @@ for(const id of ["agency","func","bea","cat","group"])$(id).addEventListener("ch
   else if(id!=="group"){S.group="";$("group").value="";}
   render();});
 let qt;$("q").addEventListener("input",e=>{clearTimeout(qt);qt=setTimeout(()=>{S.q=e.target.value.trim();S.group="";$("group").value="";S.focus=null;S.limit=60;render();},150);});
-$("reset").onclick=()=>{Object.assign(S,{q:"",group:"",agency:"",func:"",bea:"",cat:"",focus:null,limit:60});for(const id of ["q","agency","func","bea","cat","group"])$(id).value="";render();};
+$("reset").onclick=()=>{$("outcome").value="";S.outcome="";groupOpts();Object.assign(S,{q:"",group:"",agency:"",func:"",bea:"",cat:"",focus:null,limit:60});for(const id of ["q","agency","func","bea","cat","group"])$(id).value="";render();};
 $("more").onclick=()=>{S.limit+=120;list();};
 document.querySelectorAll("[data-measure]").forEach(b=>b.onclick=()=>{S.measure=b.dataset.measure;document.querySelectorAll("[data-measure]").forEach(x=>x.setAttribute("aria-pressed",x===b));render();});
 document.querySelectorAll("[data-unit]").forEach(b=>b.onclick=()=>{S.unit=b.dataset.unit;document.querySelectorAll("[data-unit]").forEach(x=>x.setAttribute("aria-pressed",x===b));render();});
