@@ -8,11 +8,12 @@ Updated November 30, 2026 by the Claude lead `session_01UQzgBvwWV1mQ7d8RA8Jnnp`,
 
 | Role | Session | Title | Since |
 | --- | --- | --- | --- |
-| Lead | `session_01UQzgBu4jzutnnWCKAU1Hu5` | Project 2050: lead | November 30 (handover at about 707,000 tokens); safety net `trig_01LCGxg2YWcmiGJ4EZm5XBUG` |
+| Lead | *(new lead: put your session ID here when you review this PR)* | Project 2050: lead | December 1 (handover from `session_01UQzgBu4jzutnnWCKAU1Hu5` at about 715,000 tokens) |
 | Reviewer | `session_01UQzgBwHy3UhanMGa3GZNFY` | Project 2050: reviewer | November 28; task `trig_01My8qHrKCeXthZgXFvaUJtR` |
 | Strategy | `session_01UQzgBuA3EdnR7Dx4kUq1un` | Project 2050: strategy and systems | October 27 |
 
 **Former standing sessions** (the most recent; earlier ones are in this file's Git history):
+- Lead `session_01UQzgBu4jzutnnWCKAU1Hu5`: November 30–December 1. It covered R22 steps 1–4 and the bookings #529 and #543 (memo 8 A, G31 option 2+ with G11, G31.2 B, G32 D placeholder, the leave fix); R24.1 (#533) and R24.2 (#544–#546); R04–R06 (#539–#542); the household goal answers (A2, B3, C1 with a narrow C2, D3, E, F2, G); and board PRs #528, #531, #534, #537, #538 and #547. It handed over at about 715,000 tokens.
 - Lead `session_01UQzgBvwWV1mQ7d8RA8Jnnp`: November 22–28 and November 30. It covered stage G batches 2–4 and steps 6–13 (G16–G30 decisions; #489–#516, including the G24 B booking in #516 and the booking principle `DEC-2026-11-28-01`); stage H steps H1–H8 and the H9 Figma branch; the reviewer handover of November 28; the handback to the Codex interim lead (#517 comment); taking the lead back on November 30 (#526, #527); and starting R22. It handed over at about 707,000 tokens.
 - Interim lead `codex interim-lead-root-2026-11-28`: November 28–30, while Claude's weekly usage was exhausted. It authored #517–#524 (whole-budget-first reporting, the FY2029 timing record, distinct-Codex-session review policy, SS-1's donut closure completed in #520, the borrowing bridge, chat-analysis preservation, R24 scope, the child-benefit reconciliation); a separate Codex author wrote #525 (demographic reference layer). Interim Codex reviewers `/root/pr_review_517_518`, `/root/review_current_heads` and `/root/review_archive`. Handoff: #525 comment 7281426841.
 - Reviewer `session_01UQzgBurqAxkxJQRyuMUoJS`: PRs #477–#515, November 22–28; Claude lead handoff on #517 reports its task `trig_01ATmh4cfjb68QEUEDkZqzMH` disabled.
@@ -45,6 +46,31 @@ Updated November 30, 2026 by the Claude lead `session_01UQzgBvwWV1mQ7d8RA8Jnnp`,
 
 ## In motion
 
+- **Lead handoff (December 1, about 05:50 UTC).** The outgoing lead `session_01UQzgBu4jzutnnWCKAU1Hu5` hands over at about 715,000 tokens.
+  - **Where we are:** R22 is booked (#543) and R04–R06 are done. R24.2 has merged, and the explorer is at `models/tools/budget/accounts/account-explorer.html`.
+  - **Active sessions:**
+    - Household worker `session_01UQzgBuoWkMpSLs38YjKZYk` (started 05:03 UTC; report-back is the new lead). It is building ONE tier-3 PR on `claude/household-standard-d3` that books Espen's household answers:
+      - D3, plus a breakdown of the 200–250% band;
+      - C1, plus a narrow C2 for working Medicare enrollees, booked only "if it makes sense";
+      - paid leave by calendar year;
+      - the Climate Dividend in D3 at $0.97T;
+      - E, so all booked charges are counted;
+      - the minimum wage in the tests;
+      - A2's take-home lens, plus the minimum wage, FAM-1, net paid leave and the net carbon dividend ("include all of those in the take home test");
+      - B3, F2 and G recorded as goals.
+
+      Once approved, freeze it, keep it current only with GitHub's update-branch, put `hold` on other open PRs, then ask Espen for espen-approved.
+    - Reviewer `session_01UQzgBwHy3UhanMGa3GZNFY`.
+  - **In flight outside the repository.** Two background agents inside the outgoing lead's session will push branches without opening PRs:
+    - `claude/r24-3-account-mapping`: a dossier-to-account mapping review, with allocations in the policy layer, multi-account program groups and `notes/account-mapping-review.md`;
+    - `claude/r24-insights-unification`: `notes/account-trajectory-insights.md`, `notes/budget-model-unification.md` and `insights.py`.
+
+    The outgoing lead will pass their reports on to the new lead. The new lead opens the PRs (tier 1/2), checks them, and sends them for review.
+  - **Espen's direction (December 1, verbatim):** "I think we need to do several structured reviews of existing dossiers and plan materials, to more comprehensively translate them into the logic and model structure in the explorer. I also think, vice versa, there are insights about our plans that can come from inspecting the account and program level spending trajectories hardwired into the explorer and connecting the dots with project 2050 objectives that maybe haven't been described in programmatic schema yet. In the future I would also like a version of the explorer as an app (maybe an artifact in Claude) that I can edit spending levels over time and plot different combinations as scenarios. Continue developing the tool's logic, integration with the rest of project 2050 workflow and materials, and its features and accuracy. Is there a worls where we should evolve the budget model into something unified with the approps account explorer model? Or at least have a workflow and level of interoperability?" And: "keep working on as much of this as you can get through overnight."
+  - **The lead's answer given to Espen:** unify in stages. The account ledger becomes MOD-budget's detailed base. Every booked line carries an account allocation. The aggregate engine keeps interest, debt, GDP, the trust funds and the rule. The scenario app is the front end. Tests enforce interoperability. The design note gives the options; the choice is Espen's.
+  - **Scheduled check-ins:** `trig_01G6G4xpXbcV8Qf427Y6nsDP` (send_later, 06:32 UTC December 1). The new lead recreates it for itself and then disables it; never delete it.
+  - **Waiting on Espen:** the household tier-3 label (once it's ready); the B3 threshold and the F2 levers (the worker proposes them); any questions from the overnight reviews.
+  - **Espen asked for a morning batch:** the household PR to label, the account-mapping review, and the insights and unification note. Send it as one short message with numbered asks.
 - **Lead handoff (November 30).** The outgoing lead `session_01UQzgBvwWV1mQ7d8RA8Jnnp` handed over at about 707,000 tokens. What it hands over:
   - **R22 steps 1–4 are done and booked.** #529 booked HLT-1E. #530 added memo 8, #532 the receipt-timing audit, #535 memo G31 and #536 memo G32. **#543 (tier 3, merged December 1 at 03:53 UTC) books Espen's December 1 answers:**
     - memo 8 A;
