@@ -148,30 +148,30 @@ The booked FY2039 position (scenario Q-G: Q1 22,579 / Q2 22,195 / Q3 20,900 / Q4
 
 ## 5. The take-home test, FY2040, everything counted (target 85-90%)
 
-Workers whose visible health costs plus the new sources they pay fall under the plan (health's test, `take_home_vat.py`'s method). **A known bias against the VAT:** the method grows each fifth's VAT with GDP from 2026 (about 1.70 times) but units' incomes by 1.41 times, so the VAT mixes read about 2 points low (the step 9 red-team's rescaling: mix 2 on goal B about 53%, not 51%). Mixes 1 and 7 (no VAT) are unaffected. Compare mix 2 with mix 7, which has the same sources and start.
+Workers whose visible health costs plus the new sources they pay fall under the plan (health's test, `take_home_vat.py`'s method). The VAT and the top-end sources are per FY2040 household, as units' incomes are (corrected December 1, 2026: they were on the FY2034-35 count and the 2029 survey weights, which read each a few percent high). The step 9 red-team's "known bias" (VAT grown 1.70 times, incomes 1.41 times) compared GDP growth from 2026 with GDP-per-household growth from 2029; on one base year they agree, so there is no such bias ([`take-home-views.md`](take-home-views.md) part 1). Compare mix 2 with mix 7, which has the same sources and start.
 
 | Goal, mix | R | VAT | Workers ahead | Below 200% of poverty |
 | --- | --- | --- | --- | --- |
 | The base (R 3.80%, nothing new) | 3.80% | 0.00% | 69.0% | 99.5% |
-| A, mix 1 | 4.33% | 0.00% | 58.6% | 98.2% |
-| A, mix 2 | 3.80% | 2.08% | 57.5% | 96.9% |
-| A, mix 3 | 3.80% | 6.40% | 45.7% | 88.9% |
-| A, mix 4 | 3.80% | 2.11% | 57.3% | 96.9% |
-| A, mix 5 | 3.80% | 2.06% | 57.6% | 97.0% |
-| A, mix 6 | 4.30% | 0.40% | 58.8% | 98.2% |
-| A, mix 7 | 4.39% | 0.00% | 59.4% | 98.4% |
+| A, mix 1 | 4.33% | 0.00% | 58.7% | 98.2% |
+| A, mix 2 | 3.80% | 2.08% | 57.9% | 97.2% |
+| A, mix 3 | 3.80% | 6.40% | 46.3% | 89.4% |
+| A, mix 4 | 3.80% | 2.11% | 57.8% | 97.1% |
+| A, mix 5 | 3.80% | 2.06% | 58.0% | 97.2% |
+| A, mix 6 | 4.30% | 0.40% | 58.9% | 98.2% |
+| A, mix 7 | 4.39% | 0.00% | 59.5% | 98.4% |
 | B, mix 1 | 4.85% | 0.00% | 53.8% | 97.8% |
-| B, mix 2 | 3.80% | 3.19% | 53.6% | 94.8% |
-| B, mix 3 | 3.80% | 6.85% | 44.6% | 88.2% |
-| B, mix 4 | 3.80% | 3.53% | 52.5% | 94.0% |
-| B, mix 5 | 3.80% | 2.90% | 54.5% | 95.4% |
-| B, mix 6 | 4.30% | 1.83% | 53.8% | 96.8% |
-| B, mix 7 | 4.68% | 0.00% | 56.8% | 98.1% |
+| B, mix 2 | 3.80% | 3.19% | 54.1% | 95.2% |
+| B, mix 3 | 3.80% | 6.85% | 45.2% | 88.7% |
+| B, mix 4 | 3.80% | 3.53% | 52.9% | 94.5% |
+| B, mix 5 | 3.80% | 2.90% | 55.1% | 95.8% |
+| B, mix 6 | 4.30% | 1.83% | 54.1% | 97.0% |
+| B, mix 7 | 4.68% | 0.00% | 56.9% | 98.1% |
 | C, mix 1 | 6.13% | 0.00% | 44.6% | 96.8% |
-| C, mix 2 | 3.80% | 6.80% | 43.9% | 88.3% |
-| C, mix 3 | 3.80% | 10.46% | 37.3% | 81.7% |
-| C, mix 4 | 3.80% | 7.52% | 42.3% | 86.7% |
-| C, mix 5 | 3.80% | 6.20% | 45.3% | 89.3% |
-| C, mix 6 | 4.30% | 5.44% | 43.9% | 90.4% |
-| C, mix 7 | 5.67% | 0.00% | 48.5% | 97.4% |
+| C, mix 2 | 3.80% | 6.80% | 44.5% | 88.8% |
+| C, mix 3 | 3.80% | 10.46% | 38.0% | 82.8% |
+| C, mix 4 | 3.80% | 7.52% | 43.0% | 87.4% |
+| C, mix 5 | 3.80% | 6.20% | 45.9% | 89.7% |
+| C, mix 6 | 4.30% | 5.44% | 44.4% | 90.8% |
+| C, mix 7 | 5.67% | 0.00% | 48.6% | 97.4% |
 

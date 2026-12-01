@@ -86,7 +86,7 @@ After `DEC-2026-11-25-15` (limit the rebate to people below an income threshold)
 
 | Memo | Question | Recommended | Effect |
 | --- | --- | --- | --- |
-| [G30](G30-rebate-phase-out.md) | The rebate's income threshold and phase-out | **$60K single / $120K joint**, phased out over the next $20K / $40K (options: $100K/$200K, $75K/$150K, $40K/$80K) | As drafted: G24 B's VAT 2.92% instead of 3.92% for the same money; 61% of the rebate's cost kept; workers ahead 54.5% (53.1% with no limit), below 200% of poverty 95.4% (93.5%). As booked with G29 decided: VAT 2.88%, workers ahead 54.6%, below 200% of poverty 95.4% |
+| [G30](G30-rebate-phase-out.md) | The rebate's income threshold and phase-out | **$60K single / $120K joint**, phased out over the next $20K / $40K (options: $100K/$200K, $75K/$150K, $40K/$80K) | As drafted: G24 B's VAT 2.92% instead of 3.92% for the same money; 61% of the rebate's cost kept; workers ahead 54.5% (53.1% with no limit), below 200% of poverty 95.4% (93.5%). As booked with G29 decided: VAT 2.88%, workers ahead 54.6%, below 200% of poverty 95.4% (55.2% and 95.8% on FY2040's household count, corrected December 1: `../notes/take-home-views.md`) |
 ## What the settlement rests on, and who decided it
 
 | Assumption | Source | Decided by Espen? |
