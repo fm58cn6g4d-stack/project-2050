@@ -190,8 +190,8 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | Health streams and investment-income taxes | cost | 2,827.1 | 2,828.7 | 1.00 | HS1, HS2g, HS3, HS4, H1a |
 | Social Security: SS-1 and the high-base package (taxes) | cost | 5,308.9 | 4,990.0 | 0.94 **check** | O1, O2 |
 | Social Security: benefit changes (SS-3, SS-4) | benefit | 191.5 | 190.0 | 0.99 | F5 |
-| Paid leave contributions (FAM-3) | cost | 1,286.2 | 900.0 | 0.70 **check** | P1 |
-| Paid leave benefits (FAM-3) | benefit | 1,426.4 | 900.0 | 0.63 **check** | F3 |
+| Paid leave contributions (FAM-3) | cost | 1,470.0 | 900.0 | 0.61 **check** | P1 |
+| Paid leave benefits (FAM-3) | benefit | 1,382.0 | 900.0 | 0.65 **check** | F3 |
 | Education fund contribution (EDU-9B; booked net of its 12.5% offset, D3 gross) | cost | 1,969.4 | 1,969.2 | 1.00 | EDUPg |
 | Education fund benefits beyond the chosen rows | benefit | 302.3 | 302.0 | 1.00 | EDUB |
 | New indexed income contribution above $100K/$200K | cost | 1,410.4 | 1,410.0 | 1.00 | ICH |
@@ -222,7 +222,7 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 Where D3 / booked is off by more than 5%:
 
 - **Social Security taxes:** the booked line also carries the SS-7.01 fallback (added in part 3) and tax on former premiums; D3 has only O1 and O2.
-- **Paid leave:** D3 uses the ledger's $0.9T on each side; the leave fund books more of both (part 3 adds the difference).
+- **Paid leave:** D3 uses the ledger's $0.9T on each side; the leave fund books more of both. The booked amounts here are the contributions gross of their 12.5% income-tax offset and the benefits without the fund's administration ($44B over FY2030-39); part 3 adds the difference.
 - **IRS enforcement:** D3's G8 is before the yield allowance and the hiring lag (part 3).
 - **Single plan (HLT-7):** not comparable by construction. The booked line is the plan's federal outlay (18,938.0 over the decade); D3 counts what households and employers stop paying and the credit. Its household record is health's take-home test, not this row.
 - **HLT-2** is booked net; D3 counts it gross with the Part B premium as a cost (H2 less PB).
@@ -233,11 +233,11 @@ Where D3 / booked is off by more than 5%:
 | Added row | Side | FY2030-39 $B | FY2040 $B | Key | Why |
 | --- | --- | --- | --- | --- | --- |
 | SS-7.01 fallback: 1 point of combined payroll from 2037, phased in over ten years (memo 6 C) | cost | 112.1 | 79.5 | `wages_cap` | Booked inside the Social Security line; no D3 row. Broad: every worker below the wage base |
-| Paid leave: contributions as booked, above D3's P1 | cost | 386.2 | — | `wages_cap` | D3's P1 is the ledger's $0.9T; the leave fund books more |
-| Paid leave: benefits as booked, above D3's F3 | benefit | 526.4 | — | `leave_benefit` | D3's F3 is the ledger's $0.9T; the leave fund pays more |
+| Paid leave: contributions as booked (gross of their 12.5% income-tax offset), above D3's P1 | cost | 570.0 | — | `wages_cap` | D3's P1 is the ledger's $0.9T; the leave fund books more. The audit line is net of the offset; households pay the gross charge, as for EDUPg |
+| Paid leave: benefits as booked (without the fund's administration), above D3's F3 | benefit | 482.0 | — | `leave_benefit` | D3's F3 is the ledger's $0.9T; the leave fund pays more. The audit line includes administration, left out here |
 | Housing stage 2 (HOU-4D.01), as booked | benefit | 115.0 | 39.5 | `housing` | The latest housing change: no D3 row, as booked or capped |
 | Housing stage 2 capped, not a right (settlement S11) | benefit | −40.7 | −18.6 | `housing` | Negative: fewer awards |
-| The states' long-term care payment at 100% (S05): H9 net of what states pay back | benefit | −605.3 | −148.1 | `ltc_universal` | D3 counts H9 at its gross federal cost; states keep paying their former long-term care spending to the Treasury, so households gain only the net, spread on H9's own key |
+| The states' long-term care payment at 100% (S05): the state relief D3's H9 implies, returned | benefit | −605.3 | −148.1 | `state_tax` | H9 is the federal net cost of HLT-9, which nets the states' payment at 50%: the other half of their former spending was relief to state budgets. S05 returns it to the Treasury. Care does not change; state budgets lose the relief, so it is keyed on state income taxes paid (CPS, measured) |
 | Clean-energy credits held in FY2038-39 (PH-3, S17): the household 30% | benefit | −14.2 | 0.0 | `hh_clean` | E1h is 30% of CLI-1 before the hold |
 | IRS enforcement as booked: the yield allowance and the hiring lag | cost | −266.1 | −34.2 | `enforcement` | D3's G8 is the ledger's $0.4T before them |
 | AI-4 as booked after the capacity trim (60% kept) | benefit | −80.0 | −11.8 | `workers_ai` | D3's E12 is the ledger's $0.2T; the adopted trim keeps $0.12T |
@@ -262,17 +262,17 @@ Bounded, not keyed:
 | | Q1 | Q2 | Q3 | Q4 | Q5 | Top 1% |
 | --- | --- | --- | --- | --- | --- | --- |
 | Q-G as published | +$14,789 | +$12,613 | +$10,710 | +$4,645 | −$68,339 | −$944,279 |
-| The added rows | −$48 | −$31 | −$91 | −$198 | −$239 | +$5,383 |
-| **Q-G reconciled** | **+$14,741** | **+$12,582** | **+$10,619** | **+$4,447** | **−$68,578** | **−$938,896** |
+| The added rows | +$562 | +$353 | −$35 | −$555 | −$1,708 | −$422 |
+| **Q-G reconciled** | **+$15,351** | **+$12,966** | **+$10,675** | **+$4,090** | **−$70,047** | **−$944,701** |
 
 | Added row, $ a household a year (FY2030-39) | Q1 | Q2 | Q3 | Q4 | Q5 | Top 1% |
 | --- | --- | --- | --- | --- | --- | --- |
 | SSF | −$8 | −$31 | −$61 | −$104 | −$177 | −$219 |
-| LVc | −$27 | −$105 | −$211 | −$359 | −$610 | −$756 |
-| LVb | +$143 | +$304 | +$430 | +$501 | +$412 | +$358 |
-| HS2 | +$365 | +$24 | +$1 | +$0 | +$1 | +$13 |
-| HS2c | −$129 | −$9 | −$0 | −$0 | −$0 | −$5 |
-| LTCs | −$644 | −$529 | −$391 | −$278 | −$216 | −$288 |
+| LVc | −$40 | −$156 | −$312 | −$531 | −$900 | −$1,116 |
+| LVb | +$131 | +$279 | +$393 | +$459 | +$377 | +$328 |
+| HOU2 | +$365 | +$24 | +$1 | +$0 | +$1 | +$13 |
+| HOU2c | −$129 | −$9 | −$0 | −$0 | −$0 | −$5 |
+| LTCs | −$9 | −$68 | −$199 | −$422 | −$1,360 | −$5,704 |
 | PH3 | −$4 | −$7 | −$11 | −$13 | −$13 | −$19 |
 | IRSa | +$18 | +$36 | +$54 | +$72 | +$724 | +$9,952 |
 | AI4a | −$41 | −$68 | −$76 | −$60 | −$27 | +$0 |
@@ -291,9 +291,9 @@ Bounded, not keyed:
 | Added row | Q1 | Q2 | Q3 | Q4 | Q5 |
 | --- | --- | --- | --- | --- | --- |
 | SSF | −$55 | −$211 | −$423 | −$720 | −$1,220 |
-| HS2 | +$1,220 | +$81 | +$2 | +$1 | +$3 |
-| HS2c | −$573 | −$38 | −$1 | −$1 | −$1 |
-| LTCs | −$1,533 | −$1,259 | −$931 | −$661 | −$514 |
+| HOU2 | +$1,220 | +$81 | +$2 | +$1 | +$3 |
+| HOU2c | −$573 | −$38 | −$1 | −$1 | −$1 |
+| LTCs | −$23 | −$163 | −$473 | −$1,004 | −$3,237 |
 | PH3 | +$0 | +$0 | +$0 | +$0 | +$0 |
 | IRSa | +$23 | +$45 | +$68 | +$91 | +$906 |
 | AI4a | −$58 | −$97 | −$109 | −$86 | −$39 |
@@ -315,16 +315,17 @@ Bounded, not keyed:
 
 ## 4. What it means
 
-- **Every fifth below the top still comes out ahead over FY2030-39** with the omitted lines added: Q1 +$14,741, Q2 +$12,582, Q3 +$10,619, Q4 +$4,447 a household a year (published: +$14,789, +$12,613, +$10,710, +$4,645). The fourth fifth moves most in proportion (−$198).
+- **Every fifth below the top still comes out ahead over FY2030-39** with the omitted lines added: Q1 +$15,351, Q2 +$12,966, Q3 +$10,675, Q4 +$4,090 a household a year (published: +$14,789, +$12,613, +$10,710, +$4,645). The fourth fifth moves most in proportion (−$555).
 - **The largest omission reaching the middle is the SS-7.01 fallback**, a broad payroll rate booked from 2037: $112B over FY2030-39 and $79B in FY2040 (−$720 a Q4 household), rising to a full point of payroll, about $247B, in FY2046. Neither D3 nor the take-home test counts it.
-- **The states' long-term care payment (S05) is the largest omission overall.** D3 counts long-term care (H9) at its gross federal cost, but states keep paying their former spending to the Treasury, so the net reaching households is smaller: −$644 a Q1 household a year over FY2030-39, −$1,533 in FY2040.
+- **The states' long-term care payment (S05) is the largest omission overall.** Care does not change: S05 changes who pays. But D3's H9 is HLT-9's federal net cost, which nets the states' payment at 50%, so it implies relief to state budgets on the other half; S05 returns that to the Treasury. Keyed on state income taxes paid: −$9 a Q1 household and −$422 a Q4 household a year over FY2030-39 (−$23 and −$1,004 in FY2040). Read as a change of payer only, with no household effect at all, these rows are zero; the reconciled fifths would be that much higher.
 - **Housing stage 2, the latest housing change, nets to +$236 a Q1 household a year over FY2030-39** (+$646 in FY2040) after the S11 cap; D3 had no row for it.
 - **Transportation taxes were already carried** in D3 (MR and MRc, about −$452 a Q4 household a year), on the typed gasoline and consumption keys; only the zero-emission truck excise with the EV fee's end (MR3, net a small cut) was missing. The transportation dossier's "fairness test once the household model carries fuel taxes" therefore passes at the level of fifths. The CPS has no fuel spending, so the spread within a fifth (rural drivers, long commutes, people without cars) is R06's work.
 - **The keys stay as typed where the CPS cannot measure them** (gasoline, energy, consumption, leave benefits, child care, education): `models/tools/household/keys.csv` says which.
 
 ## 5. Assumptions (labelled)
 
-- Added rows use existing D3 keys; three are proxies (crop insurance and the two fees on capital, the care wage floor on SNAP's earned-income key, veterans health on the Medicare key).
+- Added rows use existing D3 keys, except S05 on state income taxes paid (measured on the CPS for this note); three are proxies (crop insurance and the two fees on capital, the care wage floor on SNAP's earned-income key, veterans health on the Medicare key).
+- D3's own H9 key puts the state-relief part on today's Medicaid long-term care users; a tier-3 update of D3's rows would want to move it, whichever reading of S05 is taken.
 - Amounts are the booked case's FY2030-39 sums; D3 spreads them evenly over its window, as it does every row.
 - The SS-7.01 fallback is the budget model's own path (`recovery-budget/model.py` `ss_fallback`, 1 point of combined payroll from 2037 over ten years), on the capped-wage key; both halves fall on workers, as D3 treats payroll taxes.
 - PUBLIC and CONVENTION lines are not households' cash; services such as transit, agency capacity and defense have value that D3 does not count, on either side.

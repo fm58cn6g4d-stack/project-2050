@@ -98,18 +98,22 @@ MATCHED_USES_IN_D3 = ['E2d', 'E2t']
 ADDED = [
     ('SSF', 'SS-7.01 fallback: 1 point of combined payroll from 2037, phased in over ten years (memo 6 C)', 'cost',
      'wages_cap', None, None, 'Booked inside the Social Security line; no D3 row. Broad: every worker below the wage base'),
-    ('LVc', 'Paid leave: contributions as booked, above D3\'s P1', 'cost', 'wages_cap', None,
-     'Paid leave actual contributions and benefits', 'D3\'s P1 is the ledger\'s $0.9T; the leave fund books more'),
-    ('LVb', 'Paid leave: benefits as booked, above D3\'s F3', 'benefit', 'leave_benefit', None,
-     'Paid leave actual contributions and benefits', 'D3\'s F3 is the ledger\'s $0.9T; the leave fund pays more'),
-    ('HS2', 'Housing stage 2 (HOU-4D.01), as booked', 'benefit', 'housing', None, 'housing_extra',
+    ('LVc', 'Paid leave: contributions as booked (gross of their 12.5% income-tax offset), above D3\'s P1', 'cost',
+     'wages_cap', None, 'Paid leave actual contributions and benefits',
+     'D3\'s P1 is the ledger\'s $0.9T; the leave fund books more. The audit line is net of the offset; households pay '
+     'the gross charge, as for EDUPg'),
+    ('LVb', 'Paid leave: benefits as booked (without the fund\'s administration), above D3\'s F3', 'benefit',
+     'leave_benefit', None, 'Paid leave actual contributions and benefits',
+     'D3\'s F3 is the ledger\'s $0.9T; the leave fund pays more. The audit line includes administration, left out here'),
+    ('HOU2', 'Housing stage 2 (HOU-4D.01), as booked', 'benefit', 'housing', None, 'housing_extra',
      'The latest housing change: no D3 row, as booked or capped'),
-    ('HS2c', 'Housing stage 2 capped, not a right (settlement S11)', 'benefit', 'housing', None,
+    ('HOU2c', 'Housing stage 2 capped, not a right (settlement S11)', 'benefit', 'housing', None,
      'Settlement S11: Housing stage 2 (HOU-4D.01) a capped program, not a right, shaped on enrollment', 'Negative: fewer awards'),
-    ('LTCs', 'The states\' long-term care payment at 100% (S05): H9 net of what states pay back', 'benefit',
-     'ltc_universal', None, 'Settlement S05: The states\' long-term care payment at 100% (HLT-9.09)',
-     'D3 counts H9 at its gross federal cost; states keep paying their former long-term care spending to the '
-     'Treasury, so households gain only the net, spread on H9\'s own key'),
+    ('LTCs', 'The states\' long-term care payment at 100% (S05): the state relief D3\'s H9 implies, returned', 'benefit',
+     'state_tax', None, 'Settlement S05: The states\' long-term care payment at 100% (HLT-9.09)',
+     'H9 is the federal net cost of HLT-9, which nets the states\' payment at 50%: the other half of their former '
+     'spending was relief to state budgets. S05 returns it to the Treasury. Care does not change; state budgets '
+     'lose the relief, so it is keyed on state income taxes paid (CPS, measured)'),
     ('PH3', 'Clean-energy credits held in FY2038-39 (PH-3, S17): the household 30%', 'benefit', 'hh_clean', None,
      'Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39',
      'E1h is 30% of CLI-1 before the hold'),
@@ -192,6 +196,43 @@ def matched_receipts():
     return {k: 1000 * rev[k]['mid'] for k in MATCHED}
 
 
+def register_state_tax(D, B):
+    """S05's key, for this analysis only: state income taxes paid (positive amounts; refundable state credits are not
+    a payment), measured on the CPS households, as shares by fifth and the top 1%'s."""
+    if 'state_tax' in D.K:
+        return
+    H = B['households']
+    v = lambda h: max(h['state_tax'], 0.0)   # noqa: E731
+    tot = sum(h['weight'] * v(h) for h in H)
+    sh = [100 * sum(h['weight'] * v(h) for h in H if h['g5'] == q) / tot for q in range(1, 6)]
+    t1 = 100 * sum(h['weight'] * v(h) for h in H if h['top1']) / tot
+    D.K['state_tax'] = (sh, t1)
+
+
+def leave_split(M, u, B):
+    """The paid-leave audit line split as households see it, FY2030-39 $B: contributions gross of the income-tax
+    offset (the line is net: receipts x (1 - offset)), and benefits without the fund's administration (the line is
+    benefits plus administration), each year's split from the leave fund itself (`model.leave_fund`)."""
+    A = M.A['leave']
+    rows = {r['year']: r for r in M.leave_fund(u, A['cap_points'], A['take_up'])['rows']}
+    gross = ben = 0.0
+    yr = {}
+    with AUDIT.open(newline='') as f:
+        for r in csv.DictReader(f):
+            if r['case'] == 'mixed' and r['line'] == 'Paid leave actual contributions and benefits':
+                yr[int(r['year'])] = (float(r['revenue_change_bn']), float(r['primary_outlay_change_bn']))
+    by = {}
+    for y in DECADE:
+        rev, out = yr.get(y, (0.0, 0.0))
+        lv = rows[y]
+        tot = lv['benefits'] + lv['administration']
+        g, bn_ = rev / (1 - A['income_tax_offset_fraction']), out * (lv['benefits'] / tot if tot else 0.0)
+        gross += g
+        ben += bn_
+        by[y] = (g, bn_)
+    return dict(gross=gross, benefits=ben, by_year=by, admin=B['Paid leave actual contributions and benefits']['out'] - ben)
+
+
 def recovery_model():
     spec = importlib.util.spec_from_file_location('rb_model', ROOT / 'models/tools/recovery-budget/model.py')
     M = importlib.util.module_from_spec(spec)
@@ -202,8 +243,10 @@ def recovery_model():
 def build():
     import packages as K
     import health_financing as HF
+    import provisions as P
     hh = K.Household()
     D = hh.D
+    register_state_tax(D, hh.B)
     name = next(n for n in D.SCEN if n.startswith('Q-G'))
     opts, drop = D.SCEN[name][0], (D.SCEN[name][1] if len(D.SCEN[name]) > 1 else ())
     rows = {rid: (side, amt, parts, label) for rid, label, side, amt, parts, basis in D.ROWS if rid not in drop}
@@ -225,6 +268,9 @@ def build():
         side, amt, _, _ = rows[rid.lstrip('-')]
         return (-1 if neg else 1) * 1000 * amt
 
+    M = recovery_model()
+    f, b, m, u = M.load()
+    leave = leave_split(M, u, B)
     # D3 groups
     groups = []
     used = set()
@@ -233,13 +279,15 @@ def build():
         factor, basis = (gdef[4], gdef[5]) if len(gdef) > 4 else (1.0, 'rev' if side == 'cost' else 'out')
         b = None if factor is None else factor * sum(B[ln][basis] for ln in lines)
         d3 = sum(row_amt(r) for r in rids)
+        if name_ == 'Paid leave contributions (FAM-3)':
+            b = leave['gross']
+        elif name_ == 'Paid leave benefits (FAM-3)':
+            b = leave['benefits']
         groups.append(dict(name=name_, side=side, booked=b, d3=d3, lines=lines, rows=rids))
         used.update(lines)
     g24 = sum(row_amt(r) for r in G24_GROUP[1])
 
     # added rows: decade and FY2040 amounts ($B)
-    M = recovery_model()
-    f, b, m, u = M.load()
     fallback = {y: M.ss_fallback(y) / 100 * u.payroll(y) for y in list(DECADE) + [2040, 2046]}
     added = []
     for aid, label, side, key, amt, lines, note in ADDED:
@@ -247,9 +295,9 @@ def build():
         if aid == 'SSF':
             dec, y40 = sum(fallback[y] for y in DECADE), fallback[2040]
         elif aid == 'LVc':
-            dec, y40 = B[lines_[0]]['rev'] - row_amt('P1'), None
+            dec, y40 = leave['gross'] - row_amt('P1'), None
         elif aid == 'LVb':
-            dec, y40 = B[lines_[0]]['out'] - row_amt('F3'), None
+            dec, y40 = leave['benefits'] - row_amt('F3'), None
         elif aid == 'AI4a':        # the adopted capacity trim (recovery-adoption.json; fiscal-model CAPACITY_TRIMS)
             kept = json.loads((ROOT / 'models/data/inputs/recovery-adoption.json').read_text())['spending']['ai_transition_tn'] / 0.2
             dec, y40 = (kept - 1) * B['AI-4']['out'], (kept - 1) * B['AI-4']['out40']
@@ -315,6 +363,7 @@ def build():
         transport[rid] = {g: -D.per_hh(dist[g], g) for g in FIFTHS}
     transport['MR3'] = per_row['MR3']
     return dict(B=B, cls=cls, groups=groups, g24=g24, added=added, pub=pub, delta=delta, per_row=per_row, y40=y40,
+                leave_admin=leave['admin'], leave_by_year=leave['by_year'],
                 transport=transport,
                 rows=rows, keys=sorted({a['key'] for a in added}), fallback=fallback)
 
@@ -379,8 +428,9 @@ def markdown(d):
     L += ['', 'Where D3 / booked is off by more than 5%:', '',
           '- **Social Security taxes:** the booked line also carries the SS-7.01 fallback (added in part 3) and tax on '
           'former premiums; D3 has only O1 and O2.',
-          '- **Paid leave:** D3 uses the ledger\'s $0.9T on each side; the leave fund books more of both (part 3 adds the '
-          'difference).',
+          '- **Paid leave:** D3 uses the ledger\'s $0.9T on each side; the leave fund books more of both. The booked '
+          'amounts here are the contributions gross of their 12.5%% income-tax offset and the benefits without the '
+          'fund\'s administration ($%.0fB over FY2030-39); part 3 adds the difference.' % d['leave_admin'],
           '- **IRS enforcement:** D3\'s G8 is before the yield allowance and the hiring lag (part 3).',
           '- **Single plan (HLT-7):** not comparable by construction. The booked line is the plan\'s federal outlay '
           '(%s over the decade); D3 counts what households and employers stop paying and the credit. Its household '
@@ -421,13 +471,16 @@ def markdown(d):
           '$%.0fB over FY2030-39 and $%.0fB in FY2040 (%s a Q4 household), rising to a full point of payroll, about '
           '$%.0fB, in FY2046. Neither D3 nor the take-home test counts it.' % (
               sum(fb[y] for y in DECADE), fb[2040], money(d['y40']['SSF']['Q4']), fb[2046]),
-          '- **The states\' long-term care payment (S05) is the largest omission overall.** D3 counts long-term care '
-          '(H9) at its gross federal cost, but states keep paying their former spending to the Treasury, so the net '
-          'reaching households is smaller: %s a Q1 household a year over FY2030-39, %s in FY2040.' % (
-              money(d['per_row']['LTCs']['Q1']), money(d['y40']['LTCs']['Q1'])),
+          '- **The states\' long-term care payment (S05) is the largest omission overall.** Care does not change: '
+          'S05 changes who pays. But D3\'s H9 is HLT-9\'s federal net cost, which nets the states\' payment at 50%%, so '
+          'it implies relief to state budgets on the other half; S05 returns that to the Treasury. Keyed on state '
+          'income taxes paid: %s a Q1 household and %s a Q4 household a year over FY2030-39 (%s and %s in FY2040). Read '
+          'as a change of payer only, with no household effect at all, these rows are zero; the reconciled fifths '
+          'would be that much higher.' % (money(d['per_row']['LTCs']['Q1']), money(d['per_row']['LTCs']['Q4']),
+                                          money(d['y40']['LTCs']['Q1']), money(d['y40']['LTCs']['Q4'])),
           '- **Housing stage 2, the latest housing change, nets to %s a Q1 household a year over FY2030-39** (%s in '
           'FY2040) after the S11 cap; D3 had no row for it.' % (
-              money(d['per_row']['HS2']['Q1'] + d['per_row']['HS2c']['Q1']), money(d['y40']['HS2']['Q1'] + d['y40']['HS2c']['Q1'])),
+              money(d['per_row']['HOU2']['Q1'] + d['per_row']['HOU2c']['Q1']), money(d['y40']['HOU2']['Q1'] + d['y40']['HOU2c']['Q1'])),
           '- **Transportation taxes were already carried** in D3 (MR and MRc, about %s a Q4 household a year), on the '
           'typed gasoline and consumption keys; only the zero-emission truck excise with the EV fee\'s end (MR3, net a '
           'small cut) was missing. The transportation dossier\'s "fairness test once the household model carries fuel '
@@ -436,8 +489,11 @@ def markdown(d):
           '- **The keys stay as typed where the CPS cannot measure them** (gasoline, energy, consumption, leave '
           'benefits, child care, education): `models/tools/household/keys.csv` says which.', '',
           '## 5. Assumptions (labelled)', '',
-          '- Added rows use existing D3 keys; three are proxies (crop insurance and the two fees on capital, the care '
-          'wage floor on SNAP\'s earned-income key, veterans health on the Medicare key).',
+          '- Added rows use existing D3 keys, except S05 on state income taxes paid (measured on the CPS for this '
+          'note); three are proxies (crop insurance and the two fees on capital, the care wage floor on SNAP\'s '
+          'earned-income key, veterans health on the Medicare key).',
+          '- D3\'s own H9 key puts the state-relief part on today\'s Medicaid long-term care users; a tier-3 update of '
+          'D3\'s rows would want to move it, whichever reading of S05 is taken.',
           '- Amounts are the booked case\'s FY2030-39 sums; D3 spreads them evenly over its window, as it does every row.',
           '- The SS-7.01 fallback is the budget model\'s own path (`recovery-budget/model.py` `ss_fallback`, 1 point '
           'of combined payroll from 2037 over ten years), on the capped-wage key; both halves fall on workers, as D3 '
