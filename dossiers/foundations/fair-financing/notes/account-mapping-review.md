@@ -84,7 +84,7 @@ IMM-1's components: status and registry and USCIS's public-interest work to a pr
 
 | Line | Mapped to | Share and source | Unallocated, and why |
 | --- | --- | --- | --- |
-| CLI-1 (FY2040: $46B); S17 | 020-0963 Elective Payment for Energy Property; 020-0964 Clean Vehicle Credit | 0.55 / 0.45: vehicles about 0.45 of the carbon model's credit outlays (legacy climate-portfolio-components.csv, CLI-1A; not a score) | None, but see refundable credits |
+| CLI-1 (FY2040: $46B); S17 | 020-0963 Elective Payment for Energy Property; 020-0964 Clean Vehicle Credit | 0.55 / 0.45, an assumption: vehicles about 0.45 of the carbon model's credit outlays (legacy climate-portfolio-components.csv, CLI-1A; not a score); the 0.55 is a remainder lumping power, heat pumps (25C, a point-of-sale credit, not an elective payment) and unpriced industry | None, but see refundable credits |
 | CLI-9; CLI-10G, CLI-10; CLI-7C | `NEW-DOE-CLEAN-INDUSTRY-CONTRACTS`; `NEW-DOE-PUBLIC-GRID`; `NEW-FEMA-REINSURANCE-FACILITY` | Specification CLI-9.01, CLI-10.01-10.03 | None |
 | CLI-7N; CLI-5W; CLI-5H; CLI-4R | 070-4236 NFIP fund; 089-0321 EERE (WAP, assumption); 075-1502 LIHEAP, mandatory part; 020-0963 (45Q elective pay) | Spec CLI-5H.01 (HHS, LIHEAP); assumptions labeled | None |
 | CLI-13A; CLI-13F | 012-1004 NRCS conservation programs; 012-1105 State, Private and Tribal Forestry | Assumption | None |
