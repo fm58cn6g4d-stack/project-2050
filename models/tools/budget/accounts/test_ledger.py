@@ -53,6 +53,19 @@ class Build(unittest.TestCase):
         self.assertEqual(max(withcat.values()), 1)
         self.assertEqual(len(L.lines("outlay", "current_law_projection")), 1979)
 
+    def test_receipt_pseudo_accounts_keep_their_own_key(self):
+        """CBO's receipt and placeholder lines are keyed by their full code: unrelated programs that share
+        an agency-and-account prefix never merge into one account (Codex on #544: 020-9992)."""
+        by_key = collections.defaultdict(set)
+        for l in L.lines("outlay", "current_law_projection"):
+            by_key[L.account_key(l)].add(l["account_id"])
+            parts = l["account_id"].split("-")
+            if parts[2] != "0" or parts[1] == "9999":
+                self.assertEqual(l["federal_account"], "", l["line_id"])
+        merged = {k: v for k, v in by_key.items() if len({c[:8] + c[8:].split("-")[1] for c in v}) > 1}
+        self.assertFalse(merged, merged)
+        self.assertNotIn("020-9992:mandatory", by_key)
+
     def test_actuals_and_projections_never_share_a_line(self):
         for l in L.lines():
             ys = set(l["values"])
