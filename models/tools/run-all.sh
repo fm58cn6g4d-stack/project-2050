@@ -133,11 +133,21 @@ echo "== 8g. fiscal viewer (B5): tests, then the page from this run's fiscal-mod
 python3 -W ignore::ResourceWarning "$TOOLS"/budget/viewer/test_viewer.py 2>&1 | tail -1
 python3 "$TOOLS"/budget/viewer/build_viewer.py --model "$BUILD/fiscal-model.json" --out "$BUILD/fiscal-viewer.html" --snapshot-out "$BUILD/viewer-snapshot.json" >/dev/null
 
+echo "== 8h. account ledger and explorer (R24.2): this run's plan audit, then the page from that ledger, then the tests"
+python3 "$TOOLS"/budget/accounts/build_ledger.py --audit "$BUILD/recovery-budget-audit.csv" --out "$BUILD/accounts"
+P2050_LEDGER_DIR="$BUILD/accounts" python3 "$TOOLS"/budget/accounts/build_explorer.py --out "$BUILD/account-explorer.html"
+python3 -W ignore::ResourceWarning "$TOOLS"/budget/accounts/test_ledger.py 2>&1 | tail -1
+
 OUT=(
   'climate-ledger-integration.md|legacy/sources/climate-ledger-integration.md'
   'budget-assumptions.md|models/tools/budget/assumptions.md'
   'fiscal-viewer.html|models/tools/budget/viewer/fiscal-viewer.html'
   'viewer-snapshot.json|models/tools/budget/viewer/snapshot.json'
+  'accounts/ledger.csv|models/data/budget/accounts/ledger.csv'
+  'accounts/reconciliation.csv|models/data/budget/accounts/reconciliation.csv'
+  'accounts/policy-layer.csv|models/data/budget/accounts/policy-layer.csv'
+  'accounts/manifest.json|models/data/budget/accounts/manifest.json'
+  'account-explorer.html|models/tools/budget/accounts/account-explorer.html'
   'budget-provisions.md|models/tools/budget/provisions.md'
   'budget-benchmarks.md|models/tools/budget/benchmarks.md'
   'budget-benchmarks.json|models/tools/budget/benchmarks.json'

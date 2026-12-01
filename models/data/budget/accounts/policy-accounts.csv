@@ -1,0 +1,8 @@
+policy_id,account_line,share,basis
+INC-2,CBO-012-3505-0-1-605-M-OTH,1,"SNAP benefit changes (INC-2.01): paid from the SNAP account, mandatory part"
+INC-2B,CBO-012-3505-0-1-605-M-OTH,1,"SNAP earned income deduction (INC-2.02): paid from the SNAP account, mandatory part"
+INC-3,CBO-028-0406-0-1-609-M-OTH,1,"SSI asset limits, exclusions and Puerto Rico: paid from the SSI program account, mandatory part"
+EDU-3,CBO-012-3539-0-1-605-M-OTH,1,"Universal free school meals and Summer EBT: both paid from the child nutrition programs account, mandatory part"
+HLT-8,CBO-012-1951-0-1-452-D-NDF,1,"Rural health through USDA Rural Development's Community Facilities grants and loans: the Rural Community Facilities Program Account, discretionary part"
+CRT-20.01,CBO-020-0501-0-1-752-D-NDF,1,"Civil legal aid through the Legal Services Corporation: the federal payment to LSC"
+DEM-17.02,CBO-474-0300-0-1-503-D-NDF,1,"The permanent library line: IMLS Office of Museum and Library Services grants"
