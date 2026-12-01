@@ -35,10 +35,19 @@ def _arr(vals):
 def explorer_data():
     lines = L.lines()
     accounts = collections.OrderedDict()
-    agency_by_tac = {}
+    # Agency names: an account's own CBO agency when CBO projects it (a Treasury agency code is not unique
+    # to one agency: 020 holds Treasury and the Legal Services Corporation payment; Codex on #544). An
+    # account only in OMB's history takes the CBO name that OMB's agency name maps to on the accounts both
+    # sources share, when that mapping is unanimous; otherwise OMB's own name.
+    cbo_agency = {}
     for l in lines:
-        if l["status"] == "current_law_projection" and l["federal_account"]:
-            agency_by_tac.setdefault(l["federal_account"][:3], l["agency"])
+        if l["status"] == "current_law_projection":
+            cbo_agency.setdefault(L.account_key(l), l["agency"])
+    pair = collections.defaultdict(set)
+    for l in lines:
+        if l["status"] == "actual" and L.account_key(l) in cbo_agency:
+            pair[l["agency"]].add(cbo_agency[L.account_key(l)])
+    omb_to_cbo = {k: next(iter(v)) for k, v in pair.items() if len(v) == 1}
     def slice_of(a, func, cat):
         k = (func, cat)
         if k not in a["slices"]:
@@ -57,7 +66,7 @@ def explorer_data():
         proj = l["status"] == "current_law_projection"
         if proj or not a["title"]:
             a["title"], a["bureau"] = l["title"], l["bureau"]
-            a["agency"] = agency_by_tac.get(l["federal_account"][:3], l["agency"]) if l["federal_account"] else l["agency"]
+            a["agency"] = cbo_agency.get(key) or omb_to_cbo.get(l["agency"], l["agency"])
         a["src"].add("CBO" if proj else "OMB")
         # An account can span budget functions and baseline categories (CBO splits it into lines; OMB by
         # subfunction): each (function, category) slice keeps its own amounts, so filters never move money
@@ -126,6 +135,14 @@ def explorer_data():
                 usa[r["federal_account"]].append([int(r["fiscal_year"]), int(round(float(r["obligations"]))),
                                                   int(round(float(r["gross_outlays"])))])
     shown = {a[0].split(":")[0] for a in rows}
+    # The booked plan's change in net interest (the debt engine's interest on the plan's path less its
+    # interest on current law; recovery-budget-paths.csv, case "mixed"): a named line in the all-accounts
+    # view, so "with the plan" is the whole plan, not primary changes with interest held at current law.
+    interest_change = {}
+    with open(os.path.join(L.ROOT, "models", "data", "recovery-budget-paths.csv"), newline="") as f:
+        for r in csv.DictReader(f):
+            if r["case"] == "mixed" and BL.PROJ_FIRST <= int(r["year"]) <= BL.PROJ_LAST:
+                interest_change[int(r["year"])] = (float(r["interest_bn"]) - float(r["baseline_interest_bn"])) * 1000
     return {
         "meta": {"years": YEARS, "hist_last": BL.HIST_LAST, "proj_last": BL.PROJ_LAST, "version": m["version"],
                  "baseline": m["baseline"], "unit": "USD million, nominal",
@@ -134,6 +151,7 @@ def explorer_data():
         "categories": [[c, labels[c]] for c in D.CATS_OUT],
         "accounts": rows, "bridges": bridges, "groups": list(groups.values()),
         "unallocated_plan": _arr(unalloc),
+        "plan_interest_change": _arr(interest_change),
         "totals": {"outlays": _arr({y: base[y]["out_total"] * 1000 for y in YEARS}),
                    "receipts": _arr(receipts)},
         "plan_policies_allocated": sorted(set(plan_lines)),

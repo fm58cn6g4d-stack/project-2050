@@ -1,6 +1,6 @@
 # FY2029: increases to existing programs after the CR
 
-Role: R22 step 4. It prices options for raising existing programs in the full-year FY2029 appropriation that replaces the CR in early 2029, account by account, for [memo G32](../memos/G32-fy2029-appropriations.md). Status: **analysis, not booked**. No program allocation or amount is adopted. Nominal $B; "debt" means debt held by the public. Figures come from `models/bookings/fy2029_appropriations.py` on the booked plan (with #529's HLT-1E).
+Role: R22 step 4. It prices options for raising existing programs in the full-year FY2029 appropriation that replaces the CR in early 2029, account by account, for [memo G32](../memos/G32-fy2029-appropriations.md). Status: **option D booked as a placeholder** (`DEC-2026-12-01-04`; row APP-29), to be revisited with the R24 engine. No program-level allocation is adopted; the figures below are as drafted, on the plan before the booking. Nominal $B; "debt" means debt held by the public. Figures come from `models/bookings/fy2029_appropriations.py` on the booked plan (with #529's HLT-1E).
 
 ## How the options are counted
 
@@ -36,7 +36,7 @@ April enactment, one year of added BA. Overall federal deficit and debt, interes
 | D. C, plus families +10% | 18.3 | 5.6 / 9.9 / 2.2 | 2,186.2 | 2,038.8 | 2,227.5 | 3,506.2 | 107.61 | 109.03 | 115.10 | 110.89 |
 
 - **February enactment** moves cash earlier: C pays $6.9B in FY2029 and $6.3B in FY2030 instead of $5.2B and $8.0B. Totals are the same.
-- **Continued through FY2038** (the same percentage over the baseline every year): total outlays $55.7B (B), $160.1B (C) or $202.1B (D). FY2056 debt is 110.98%, 111.25% or 111.35%; FY2040 deficit $2,229.4B, $2,236.0B or $2,239.8B.
+- **Continued through FY2038** (the same percentage over the baseline every year): total outlays $55.7B (B), $160.1B (C) or $202.1B (D). As drafted, on the plan before R22's booking: FY2056 debt 110.98%, 111.25% or 111.35%; FY2040 deficit $2,229.4B, $2,236.0B or $2,239.8B. On the plan as booked now (with the one-year D as APP-29, netted out): FY2056 debt 111.21%, 111.48% or 111.58%; FY2040 deficit $2,232.1B, $2,238.7B or $2,242.5B (one-year D: 111.12% and $2,230.2B; no increase at all, A: 111.06% and $2,229.1B).
 - **Scale.** Even D is about 2% of FY2029 nondefense discretionary BA. The generic $25/$50/$100B envelopes in [the cash estimates](fy2029-cash-estimates.md) are 1.4 to 5.5 times D. They remain a scale check, not program choices.
 
 ## Overlaps to net before booking
@@ -44,7 +44,7 @@ April enactment, one year of added BA. Overall federal deficit and debt, interes
 - **Benefit delivery and the capacity surge.** CAP-7S's surge (`capacity-funding.csv`, about $98B lifetime, available on R1's enactment) already funds agency build-out, and $5B of its cash is booked in FY2029. B's increase is base operations (field offices, phone lines, processing staff), not the surge's systems and one-time hiring. Before booking, each agency's hires must be counted once.
 - **Housing.** The housing flagship's vouchers and production rows start in FY2030 (HOU-1 and later rows). A one-year FY2029 increase doesn't overlap them. Continued increases would: from FY2030, renewing extra vouchers belongs inside the flagship's rows, not on top of them.
 - **Health access.** Care keeps health centers and residency slots inside HLT-4 from FY2030 (`dossiers/care/6bcd-cost.md`). Same rule: FY2029 only, then inside HLT-4.
-- **Families.** Child care and Head Start are care parts B–D's (FAM-2) and the education fund's territory from FY2030 onward. WIC and LIHEAP have no flagship row.
+- **Families.** The child care block grant is care parts B–D's (FAM-2) territory from FY2030 onward. Head Start's own grant stays outside the flagship by appropriation (FAM-2.07; `dossiers/care/6bcd-cost.md` books it nowhere), as WIC and LIHEAP have no flagship row: continuing any of the three would be a new commitment.
 - **Trust-fund administration.** SSA's OASI/DI and CMS's HI/SMI administrative accounts are paid from the trust funds. A 15% increase adds about $1.1B of FY2029 authority drawn on Social Security's funds (off-budget) and $1.2B on Medicare's. The whole-budget figures already count it; the funds' own balances would show it once booked.
 - **Not netted, because none is booked:** the child benefit's delivery lines (memo 8; `fy2029_cash.child_delivery`). If memo 8 is booked first, B's SSA and IRS increase is checked against them.
 

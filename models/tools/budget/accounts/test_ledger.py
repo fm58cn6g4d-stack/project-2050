@@ -277,6 +277,16 @@ class Explorer(unittest.TestCase):
         # Codex's example: Medicare's category in FY2030 is $1.356T, not the $2.28T of whole split accounts
         self.assertAlmostEqual(page[("cat", "out_medicare_net", 2030)], BASE[2030]["out_medicare_net"] * 1000, delta=300)
 
+    def test_agency_is_the_accounts_own(self):
+        """Every account CBO projects carries CBO's agency for that account, not one guessed from the
+        Treasury agency code (Codex on #544: 020-0501, the LSC payment, is not Treasury's)."""
+        own = {}
+        for l in L.lines("outlay", "current_law_projection"):
+            own.setdefault(L.account_key(l), l["agency"])
+        for a in self.data["accounts"]:
+            if a[0] in own:
+                self.assertEqual(a[2], own[a[0]], a[0])
+
     def test_plan_on_page_is_the_booked_plan(self):
         d, Y = self.data, self.data["meta"]["years"]
         out = L.total(L.plan_lines("policy_outlay"))
@@ -285,6 +295,13 @@ class Explorer(unittest.TestCase):
                 continue
             s = sum((a[10][i] or 0) for a in d["accounts"] if a[10]) + (d["unallocated_plan"][i] or 0)
             self.assertAlmostEqual(s, out.get(y, 0), delta=20, msg="FY%d" % y)
+        # with the interest change, the all-accounts plan is the whole-federal report's booked plan
+        with open(os.path.join(ROOT, "models", "data", "whole-federal-budget.csv"), newline="") as f:
+            wf = {int(r["year"]): r for r in csv.DictReader(f) if r["scenario"] == "plan_minus_current_law"}
+        for i, y in enumerate(Y):
+            if y in wf:
+                s = sum((a[10][i] or 0) for a in d["accounts"] if a[10]) + d["unallocated_plan"][i] + d["plan_interest_change"][i]
+                self.assertAlmostEqual(s, float(wf[y]["total_spending_bn"]) * 1000, delta=20, msg="FY%d" % y)
 
     def test_usaspending_is_detail_only(self):
         """USASpending's gross figures sit beside the accounts, never in a ledger line or a total:

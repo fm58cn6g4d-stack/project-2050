@@ -151,8 +151,8 @@ function series(){
     const ms=members();
     for(const [a,sh] of ms){(vals(a,S.measure)||[]).forEach((v,i)=>add(base,i,v===null?null:v*sh)); if(S.measure==="out")(vals(a,"plan")||[]).forEach((v,i)=>add(change,i,v===null?null:v*sh));}
     if(noFilter()){label=S.measure==="out"?"All federal outlays":"All budget authority";
-      if(S.measure==="out"){for(const b of DATA.bridges)b.v.forEach((v,i)=>add(base,i,v));DATA.unallocated_plan.forEach((v,i)=>add(change,i,v));
-        note="Every account plus the named adjustments to the project's baseline, and the whole booked plan (allocated or not).";}
+      if(S.measure==="out"){for(const b of DATA.bridges)b.v.forEach((v,i)=>add(base,i,v));DATA.unallocated_plan.forEach((v,i)=>add(change,i,v));DATA.plan_interest_change.forEach((v,i)=>add(change,i,v));
+        note="Every account plus the named adjustments to the project's baseline, and the whole booked plan: allocated and unallocated changes, and the plan's change in net interest.";}
       else note="Budget authority of every account; FY2026 is CBO's projection.";
     } else {
       label=S.group?DATA.groups.find(g=>g.id===S.group).label:"Sum of "+ms.length.toLocaleString()+" matching account"+(ms.length===1?"":"s");
@@ -176,8 +176,10 @@ function draw(){
   // tiles
   const t=[["FY2019",b[IY(2019)]],["FY2024 (last year before 2025)",b[IY(2024)]],["FY2026",b[IY(2026)]],["FY2030, current law",b[IY(2030)]]];
   if(p)t.push(["FY2030, booked plan change",p[IY(2030)]-b[IY(2030)],true]);
-  const r24=sr.base[IY(2024)]/DATA.meta.deflator[IY(2024)], r30=sr.base[IY(2030)]/DATA.meta.deflator[IY(2030)];
-  if(r24&&isFinite(r30/r24)&&r24>0)t.push(["FY2024 to FY2030, real change",null,false,((r30/r24-1)*100).toFixed(1)+"%"]);
+  const v24=sr.base[IY(2024)], v30=sr.base[IY(2030)];
+  const r24=v24===null?null:v24/DATA.meta.deflator[IY(2024)], r30=v30===null?null:v30/DATA.meta.deflator[IY(2030)];
+  // only when both ends exist: a missing projection is a renamed or split account, not a cut to zero
+  if(r24!==null&&r30!==null&&r24>0&&isFinite(r30/r24))t.push(["FY2024 to FY2030, real change",null,false,((r30/r24-1)*100).toFixed(1)+"%"]);
   $("tiles").innerHTML=t.map(x=>'<div class="tile"><div class="k">'+x[0]+'</div><div class="v">'+(x[3]||(x[2]?fmtc(x[1]):fmt(x[1])))+'</div></div>').join("");
   $("legend").innerHTML='<span><span class="sw" style="border-color:var(--s1)"></span>Actual (FY2010-'+HL+')</span><span><span class="sw" style="border-color:var(--s1);border-top-style:dashed"></span>Current law, CBO projection</span>'+(p?'<span><span class="sw" style="border-color:var(--s2)"></span>With the booked Project 2050 plan</span>':'');
   // chart

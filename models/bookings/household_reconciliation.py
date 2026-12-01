@@ -72,7 +72,7 @@ D3_GROUPS = [
     ('Medicare upgrades (HLT-2), net of Part B', 'benefit', ['HLT-2'], ['H2', '-PB']),
     ('Medicaid bridge (HLT-4)', 'benefit', ['HLT-4'], ['H4']),
     ('Medicare Advantage capture (HLT-6): enrollees\' lost extras (30% of the saving)', 'cost', ['HLT-6'], ['MA'], -0.3, 'out'),
-    ('Child benefit (FAM-1)', 'benefit', ['FAM-1'], ['F1']),
+    ('Child benefit (FAM-1, FAM-1E)', 'benefit', ['FAM-1', 'FAM-1E'], ['F1']),
     ('Child care and pre-K (FAM-2)', 'benefit', ['FAM-2'], ['F2']),
     ('Secure floor (INC-1 to INC-5)', 'benefit', ['INC-1', 'INC-2', 'INC-2B', 'INC-3', 'INC-4', 'INC-5'],
      ['INC1', 'INC2', 'INC2D', 'INC3', 'INC4', 'INC5']),
@@ -153,14 +153,18 @@ BOUNDED = [
 ]
 PUBLIC = ['HLT-8', 'HLT-11', 'EDU-8', 'CLI-3', 'CLI-7', 'CLI-7N', 'CLI-7K', 'CLI-7C', 'CLI-9', 'CLI-10', 'CLI-10G',
           'CLI-13A', 'CLI-13F', 'CLI-4R', 'LAB-1', 'LAB-3', 'LAB-4.09', 'LAB-5', 'AI-1', 'AI-9', 'DEM-1', 'DEM-3',
-          'DEM-11', 'DEM-16', 'DEM-17', 'DEM-17.02', 'CRT-P1', 'CRT-20.01', 'CAP-7', 'CAP-8', 'CAP-7S', 'CAP-7P',
+          'DEM-11', 'DEM-16', 'DEM-17', 'DEM-17.02', 'CRT-P1', 'CRT-20.01', 'CAP-7', 'CAP-8', 'CAP-7S', 'CAP-7P', 'APP-29',
           'NSC-8', 'SAF-10', 'MOV-29', 'MOV-30', 'MOV-31', 'DEV-P permanent development programs',
           'Smaller capacity and AI authorizations', 'SSA OASDI capacity reclassification',
           'Settlement S08: Defense restructured, 5% below the flat-real path by FY2033',
           'Settlement S07: Defense flat in real terms from FY2037 (NSC-1A, extended after FY2039)']
 CONVENTION = ['CX', 'CXP', 'CXA', 'MR6', 'IF1T', 'LAB-11T', 'LAB-18T', 'IMM-EV', 'LAB-2P', 'CLI-2O', 'SMI administration premiums',
               'Matched dedicated uses (gross presentation proxy)']
-TIMING = ['2029 delivery advance from 2030 surge', 'FY2029 line: HLT-1E (fiscal-fy2029.csv)', 'C1T', 'CLI-5H',
+TIMING = ['2029 delivery advance from 2030 surge', 'FY2029 line: HLT-1E (fiscal-fy2029.csv)',
+          # R22's tier-3 booking (DEC-2026-12-01-01 to -04): FY2029 cash outside the window, and G31P, the first-year timing of
+          # taxes D3 already counts at their full-year amounts
+          'FY2029 line: FAM-1E (fiscal-fy2029.csv)', 'FY2029 line: APP-29 (fiscal-fy2029.csv)',
+          'FY2029 line: G31P (fiscal-fy2029.csv, receipts)', 'G31P', 'C1T', 'CLI-5H',
           'Settlement S14: An AGI surtax of 2 points above $100K/$200K (G19 B\'s step, kept in G24 B), from FY2040',
           'Settlement S12: The SALT-workaround fix (outside screen; G19 B\'s step, kept in G24 B), from FY2037',
           'Settlement S13: Limits on itemized deductions beyond C39 (G19 B\'s step, kept in G24 B), from FY2037',

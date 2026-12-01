@@ -1,6 +1,6 @@
 # FY2029 child benefit: the component crosswalk
 
-Role: R22 step 2. It crosswalks the child benefit's first-year cash, component by component, for R1's February 2029 passage. It builds on the [reconciliation of the two cost bases](fy2029-child-reconciliation.md) (#524) and the [demographic layer](../../../../models/tools/demographics/NEWBORN.md) (#525) and does not rebuild either. Status: **diagnostic, not booked**. The $1.85T FY2030–39 planning envelope stays the budget assumption. The one open choice, how the first tax year handles the months before passage, is Espen's: [memo 8](../../../secure-floor/memos/8-first-tax-year.md). Nominal $B; "debt" means debt held by the public.
+Role: R22 step 2. It crosswalks the child benefit's first-year cash, component by component, for R1's February 2029 passage. It builds on the [reconciliation of the two cost bases](fy2029-child-reconciliation.md) (#524) and the [demographic layer](../../../../models/tools/demographics/NEWBORN.md) (#525) and does not rebuild either. Status: **diagnostic; its option A is booked as FAM-1E** (`DEC-2026-12-01-01`). The $1.85T FY2030–39 planning envelope stays the budget assumption. The one open choice, how the first tax year handles the months before passage, is Espen's: [memo 8](../../../secure-floor/memos/8-first-tax-year.md). Nominal $B; "debt" means debt held by the public.
 
 ## The whole federal budget first
 

@@ -1,6 +1,6 @@
 # FY2029 cash: working estimates for immediate relief
 
-Role: first-year cash decomposition and whole-budget sensitivity. Status: **working scenarios**, not an official score or a completed FY2029 appropriations package. **One piece is now booked:** the health restoration on February 2029 passage (enhanced premium credits and the Medicaid repeal), as the general-fund row HLT-1E (`DEC-2026-11-30-01`; `health_booking.early_restoration`, `fiscal-fy2029.csv`, `fiscal-years.csv`). Every scenario below is measured against the plan with that path booked, so it is never added twice. The child benefit, its delivery lines and appropriations remain unbooked. Tax rates are unchanged. Amounts are nominal $B; debt means debt held by the public.
+Role: first-year cash decomposition and whole-budget sensitivity. Status: **working scenarios**, not an official score or a completed FY2029 appropriations package. **Two pieces are now booked on February 2029 passage:** the health restoration (enhanced premium credits and the Medicaid repeal) as the general-fund row HLT-1E (`DEC-2026-11-30-01`; `health_booking.early_restoration`), and the child benefit with its delivery lines under memo 8 A as FAM-1E (`DEC-2026-12-01-01`; this tool's `child_flows` and `child_delivery`), both in `fiscal-fy2029.csv` and `fiscal-years.csv`. Every scenario below is measured against the plan with both booked, so each scenario shows only its difference from February and nothing is added twice. The appropriations envelopes below are generic scale checks on top of memo G32 D's booked placeholder (APP-29, `DEC-2026-12-01-04`). Tax rates are unchanged. Amounts are nominal $B; debt means debt held by the public.
 
 ## What is being estimated
 
@@ -14,19 +14,19 @@ Health uses the existing coverage model, with restoration counts extrapolated to
 
 ## Added primary cost relative to the currently booked plan
 
-The booked plan now includes the February health path, so the February row is the unbooked child benefit and its delivery lines alone.
+The booked plan now includes the February health and child paths, so the February row is zero and other months show only their timing difference.
 
 | Scenario | FY2029 | FY2030 | FY2031 | FY2056 debt, % GDP | FY2056 debt added, $B |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| february | 201.4 | 13.5 | 0.0 | 111.50 | 641.9 |
-| april | 125.3 | 35.4 | 0.0 | 111.33 | 477.1 |
-| july | 16.6 | 62.8 | 0.0 | 111.07 | 230.6 |
-| april_cash_delay | -21.9 | 182.6 | 0.0 | 111.31 | 460.7 |
-| april_health_high | 137.7 | 76.1 | 10.3 | 111.52 | 660.2 |
-| april_25ba | 128.3 | 47.4 | 7.4 | 111.40 | 548.1 |
-| april_50ba | 131.4 | 59.3 | 14.9 | 111.48 | 619.2 |
-| april_100ba | 137.5 | 83.1 | 29.7 | 111.63 | 761.3 |
-| april_50ba_four_years | 131.4 | 71.5 | 44.8 | 111.89 | 1,016.2 |
+| february | -0.0 | 0.0 | 0.0 | 111.12 | -0.0 |
+| april | -76.1 | 21.9 | 0.0 | 110.95 | -164.8 |
+| july | -184.8 | 49.2 | 0.0 | 110.69 | -411.3 |
+| april_cash_delay | -223.3 | 169.1 | 0.0 | 110.93 | -181.2 |
+| april_health_high | -63.7 | 62.6 | 10.3 | 111.14 | 18.4 |
+| april_25ba | -73.1 | 33.8 | 7.4 | 111.02 | -93.7 |
+| april_50ba | -70.0 | 45.8 | 14.9 | 111.09 | -22.7 |
+| april_100ba | -63.9 | 69.6 | 29.7 | 111.24 | 119.4 |
+| april_50ba_four_years | -70.0 | 58.0 | 44.8 | 111.51 | 374.4 |
 
 ## April illustration, component changes
 
@@ -46,44 +46,44 @@ This bridge retains the source model’s net-outlay presentation for credits. Th
 
 | FY | Current-law deficit | Booked deficit | Working deficit | Current-law debt | Booked debt | Working debt |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 2029 | 2,098.5 | 2,180.5 | 2,308.2 | 38,663.9 | 38,745.9 | 38,873.7 |
-| 2030 | 2,284.8 | 2,028.5 | 2,069.6 | 40,924.9 | 40,750.7 | 40,919.5 |
-| 2031 | 2,375.4 | 1,602.2 | 1,608.8 | 43,263.3 | 42,315.9 | 42,491.2 |
-| 2040 | 3,900.5 | 2,226.4 | 2,236.2 | 71,902.5 | 62,319.5 | 62,568.5 |
-| 2056 | 9,015.5 | 3,504.1 | 3,523.2 | 172,480.8 | 106,054.9 | 106,532.0 |
+| 2029 | 2,098.5 | 2,186.8 | 2,109.2 | 38,663.9 | 38,752.2 | 38,674.6 |
+| 2030 | 2,284.8 | 2,094.2 | 2,113.5 | 40,924.9 | 40,822.6 | 40,764.4 |
+| 2031 | 2,375.4 | 1,605.3 | 1,603.0 | 43,263.3 | 42,390.9 | 42,330.4 |
+| 2040 | 3,900.5 | 2,230.2 | 2,226.8 | 71,902.5 | 62,415.3 | 62,329.3 |
+| 2056 | 9,015.5 | 3,543.9 | 3,537.3 | 172,480.8 | 106,329.3 | 106,164.5 |
 
 Annual working case:
 
 | FY | Revenue | Total spending | Interest | Overall deficit | Public debt |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 2029 | 6,260.9 | 8,569.1 | 1,348.3 | 2,308.2 | 38,873.7 |
-| 2030 | 7,574.8 | 9,644.4 | 1,458.7 | 2,069.6 | 40,919.5 |
-| 2031 | 8,830.1 | 10,438.9 | 1,559.9 | 1,608.8 | 42,491.2 |
-| 2032 | 9,350.6 | 11,210.4 | 1,658.0 | 1,859.7 | 44,305.7 |
-| 2033 | 10,260.7 | 12,408.0 | 1,748.8 | 2,147.2 | 46,393.9 |
-| 2034 | 11,384.8 | 13,380.2 | 1,840.1 | 1,995.4 | 48,320.5 |
-| 2035 | 12,769.8 | 14,864.8 | 1,926.2 | 2,095.0 | 50,345.8 |
-| 2036 | 13,551.5 | 16,100.7 | 2,026.9 | 2,549.2 | 52,828.8 |
-| 2037 | 14,271.0 | 16,767.0 | 2,125.1 | 2,496.0 | 55,275.5 |
-| 2038 | 14,895.4 | 17,445.6 | 2,228.8 | 2,550.2 | 57,793.1 |
-| 2039 | 15,556.8 | 18,113.7 | 2,332.8 | 2,556.9 | 60,332.5 |
-| 2040 | 16,470.2 | 18,706.4 | 2,432.7 | 2,236.2 | 62,568.5 |
-| 2041 | 17,191.6 | 19,480.0 | 2,530.9 | 2,288.4 | 64,858.5 |
-| 2042 | 17,935.6 | 20,309.0 | 2,636.1 | 2,373.4 | 67,231.6 |
-| 2043 | 18,768.7 | 21,119.1 | 2,740.4 | 2,350.4 | 69,582.7 |
-| 2044 | 19,551.4 | 21,969.4 | 2,840.7 | 2,418.0 | 72,000.2 |
-| 2045 | 20,362.5 | 22,819.7 | 2,942.4 | 2,457.2 | 74,457.1 |
-| 2046 | 21,275.6 | 23,703.8 | 3,048.2 | 2,428.2 | 76,885.7 |
-| 2047 | 22,107.0 | 24,594.2 | 3,150.2 | 2,487.3 | 79,374.3 |
-| 2048 | 22,889.7 | 25,528.2 | 3,254.6 | 2,638.6 | 82,013.7 |
-| 2049 | 23,759.2 | 26,480.2 | 3,362.4 | 2,721.0 | 84,735.2 |
-| 2050 | 24,657.3 | 27,471.7 | 3,475.5 | 2,814.4 | 87,549.7 |
-| 2051 | 25,604.0 | 28,540.7 | 3,594.2 | 2,936.7 | 90,485.8 |
-| 2052 | 26,674.8 | 29,652.4 | 3,717.2 | 2,977.6 | 93,463.0 |
-| 2053 | 27,679.1 | 30,740.0 | 3,841.1 | 3,060.9 | 96,525.9 |
-| 2054 | 28,735.1 | 31,912.9 | 3,967.7 | 3,177.8 | 99,705.0 |
-| 2055 | 29,803.3 | 33,107.4 | 4,099.5 | 3,304.1 | 103,008.3 |
-| 2056 | 30,832.3 | 34,355.6 | 4,242.8 | 3,523.2 | 106,532.0 |
+| 2029 | 6,461.8 | 8,571.0 | 1,344.5 | 2,109.2 | 38,674.6 |
+| 2030 | 7,533.8 | 9,647.3 | 1,451.9 | 2,113.5 | 40,764.4 |
+| 2031 | 8,832.0 | 10,435.1 | 1,553.8 | 1,603.0 | 42,330.4 |
+| 2032 | 9,352.7 | 11,204.7 | 1,651.8 | 1,852.1 | 44,137.2 |
+| 2033 | 10,262.9 | 12,401.4 | 1,742.2 | 2,138.5 | 46,216.6 |
+| 2034 | 11,387.0 | 13,373.2 | 1,833.2 | 1,986.2 | 48,134.0 |
+| 2035 | 12,772.2 | 14,857.5 | 1,918.9 | 2,085.3 | 50,149.6 |
+| 2036 | 13,551.5 | 16,093.0 | 2,019.2 | 2,541.5 | 52,624.9 |
+| 2037 | 14,271.0 | 16,758.8 | 2,116.9 | 2,487.7 | 55,063.4 |
+| 2038 | 14,895.4 | 17,437.0 | 2,220.2 | 2,541.5 | 57,572.4 |
+| 2039 | 15,556.8 | 18,104.7 | 2,323.8 | 2,547.9 | 60,102.7 |
+| 2040 | 16,470.2 | 18,697.0 | 2,423.4 | 2,226.8 | 62,329.3 |
+| 2041 | 17,191.6 | 19,470.2 | 2,521.1 | 2,278.6 | 64,609.6 |
+| 2042 | 17,935.6 | 20,298.7 | 2,625.9 | 2,363.1 | 66,972.5 |
+| 2043 | 18,768.7 | 21,108.4 | 2,729.7 | 2,339.7 | 69,312.9 |
+| 2044 | 19,551.4 | 21,958.3 | 2,829.5 | 2,406.8 | 71,719.2 |
+| 2045 | 20,362.5 | 22,808.1 | 2,930.8 | 2,445.5 | 74,164.5 |
+| 2046 | 21,275.6 | 23,691.7 | 3,036.1 | 2,416.1 | 76,580.9 |
+| 2047 | 22,107.0 | 24,581.6 | 3,137.5 | 2,474.6 | 79,056.9 |
+| 2048 | 22,889.7 | 25,515.1 | 3,241.4 | 2,625.4 | 81,683.2 |
+| 2049 | 23,759.2 | 26,466.4 | 3,348.6 | 2,707.3 | 84,390.9 |
+| 2050 | 24,657.3 | 27,457.4 | 3,461.2 | 2,800.1 | 87,191.1 |
+| 2051 | 25,604.0 | 28,525.8 | 3,579.3 | 2,921.8 | 90,112.2 |
+| 2052 | 26,674.8 | 29,636.8 | 3,701.6 | 2,962.0 | 93,073.8 |
+| 2053 | 27,679.1 | 30,723.7 | 3,824.8 | 3,044.6 | 96,120.5 |
+| 2054 | 28,707.6 | 31,896.5 | 3,951.4 | 3,189.0 | 99,310.9 |
+| 2055 | 29,774.8 | 33,091.5 | 4,083.7 | 3,316.7 | 102,626.8 |
+| 2056 | 30,802.9 | 34,340.2 | 4,227.5 | 3,537.3 | 106,164.5 |
 
 ## Existing-program appropriations: choices, not adopted amounts
 
