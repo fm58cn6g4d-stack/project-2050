@@ -289,7 +289,7 @@ def new_money_2025(X):
     New: an account with at most $0.1B of FY2024 mandatory BA, or a Homeland Security or Defense account whose
     authority at least doubled by $0.5B or more (ICE and CBP operations), where only the increase counts. For a grown
     account the new money's outlays are what the account spends beyond that year's own authority (its ongoing baseline,
-    such as CBP's user fees), from FY2026. For every non-'Reconciliation' account, cumulative new-money outlays from
+    such as CBP's user fees; FY2024's level stands in for it in FY2025). For every non-'Reconciliation' account, cumulative new-money outlays from
     FY2025 are capped at the new authority: money cannot spend out twice. Other agencies' doublings are left out: they
     mix in unrelated swings (the CCC, pandemic credits). CBO's 'Reconciliation' defense accounts count whole (they hold
     only the 2025 law's money, and CBO gives them no FY2025 authority). Returns (account, new BA, outlays by year)."""
@@ -303,10 +303,14 @@ def new_money_2025(X):
             res.append((a, b25, outs))
             continue
         added = b25 - b24
+        # Positive new funding only: FY2025 authority of $0.5B or more on an FY2024 base that is not negative (a
+        # smaller negative balance, such as an offsetting-receipt or reestimate swing, is not new money).
+        if b25 < 500 or b24 < -100:
+            continue
         if not (added >= 500 and b25 >= 2 * b24 and (b24 <= 100 or a[2].startswith(("Department of Homeland", "Department of Defense")))):
             continue
         if b24 > 100:
-            outs = [0.0 if y < 2025 else (outs[i] if y == 2025 else max(0.0, outs[i] - (a[9][i] or 0)))
+            outs = [0.0 if y < 2025 else max(0.0, outs[i] - (b24 if y == 2025 else (a[9][i] or 0)))
                     for i, y in enumerate(X.Y)]
         left, capped = float(added), []
         for i, y in enumerate(X.Y):

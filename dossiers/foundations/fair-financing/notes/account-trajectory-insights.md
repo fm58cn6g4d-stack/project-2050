@@ -211,7 +211,7 @@ These are **candidates, not recommendations**: spending where the outcome case i
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Farm commodity payments (Commodity Credit Corporation fund) | 5.5 | 7.7 | 16.9 | 179.1 | No outcome in outcomes.md; the plan touches crop insurance (settlement S09) but not commodity payments |
 | Crop insurance (Federal Crop Insurance Corporation fund) | 9.8 | 9.4 | 16.0 | 155.5 | Settlement S09 already books a reform; a deeper one is a candidate |
-| FY2025 mandatory Homeland Security funds still spending out | 0.0 | 13.4 | 0.0 | 167.4 | New-money outlays of the accounts in the block below (ICE and CBP operations included, their baseline netted out). IMM-3.07 redirects unobligated wall money (booked at zero); the rest of the FY2025 balances are not addressed |
+| FY2025 mandatory Homeland Security funds still spending out | 0.0 | 13.4 | 0.0 | 169.8 | New-money outlays of the accounts in the block below (ICE and CBP operations included, their baseline netted out). IMM-3.07 redirects unobligated wall money (booked at zero); the rest of the FY2025 balances are not addressed |
 | Defense 'Reconciliation' accounts (FY2025 mandatory defense money) | 0.0 | 29.9 | 0.0 | 98.3 | Settlement S07/S08 restructure defense from FY2036; these balances spend out earlier |
 | Discretionary defense (whole category) | 850.7 | 870.9 | 1100.0 | 9978.9 | Already the largest booked saving (S07, S08); listed for scale |
 <!-- insights:candidates:end -->
@@ -221,7 +221,7 @@ The FY2025 mandatory appropriations behind the third and fourth rows (accounts w
 <!-- insights:fy2025-mandatory:start -->
 | Account (mandatory) | Agency | New FY2025 BA $B (increase over FY2024) | FY2026-35 outlays of the new money $B (CBO) | of which FY2029-35 |
 | --- | ---: | ---: | ---: | ---: |
-| Operations and Support, ICE | Department of Homeland Security | 74.1 | 73.6 | 37.3 |
+| Operations and Support, ICE | Department of Homeland Security | 74.1 | 74.1 | 37.8 |
 | Procurement, Reconciliation | Department of Defense--Military  | 0.0 | 69.8 | 28.9 |
 | Procurement, Construction, and Improvements, CBP | Department of Homeland Security | 56.7 | 51.8 | 41.2 |
 | Operation and maintenance, Defense-wide | Department of Defense--Military  | 52.3 | 0.0 | 0.0 |
@@ -235,11 +235,11 @@ The FY2025 mandatory appropriations behind the third and fourth rows (accounts w
 | State Border Security Reinforcement Fund | Department of Homeland Security | 10.0 | 10.0 | 1.8 |
 | Aircraft Procurement, Air Force | Department of Defense--Military  | 10.0 | 0.0 | 0.0 |
 | Golden Dome for America Fund | Department of Defense--Military  | 8.2 | 0.0 | 0.0 |
-| Operations and Support, CBP | Department of Homeland Security | 8.1 | 6.0 | 3.4 |
+| Operations and Support, CBP | Department of Homeland Security | 8.1 | 7.9 | 5.3 |
 | Exploration | National Aeronautics and Space A | 7.4 | 7.4 | 2.2 |
 
-- All such accounts: new FY2025 budget authority $419.9B; CBO's outlays from them FY2026-35 $352.4B (76 accounts), of which $158.8B (45%) falls in FY2029-35, after the plan starts. CBO's outlay timing is a projection; the obligation schedule is separately uncertain.
-- Homeland Security's share: $192.5B of new FY2025 authority, $180.8B of FY2026-35 outlays ($106.0B in FY2029-35). Defense's: $153.6B and $131.2B ($36.6B in FY2029-35) (OMB records defense's FY2025 authority in the regular accounts; CBO projects its spend-out in separate 'Reconciliation' accounts, so the two columns do not pair row by row).
+- All such accounts: new FY2025 budget authority $394.7B; CBO's outlays from them FY2026-35 $354.3B (62 accounts), of which $161.1B (45%) falls in FY2029-35, after the plan starts. CBO's outlay timing is a projection; the obligation schedule is separately uncertain.
+- Homeland Security's share: $192.5B of new FY2025 authority, $183.2B of FY2026-35 outlays ($108.3B in FY2029-35). Defense's: $153.6B and $131.2B ($36.6B in FY2029-35) (OMB records defense's FY2025 authority in the regular accounts; CBO projects its spend-out in separate 'Reconciliation' accounts, so the two columns do not pair row by row).
 - The immigration courts (EOIR, discretionary and mandatory): FY2024 BA $0.8B, FY2025 $2.0B, FY2026 $0.9B; FY2026-35 outlays $10.9B.
 - New FY2025 mandatory authority for Homeland Security per dollar of new FY2025 mandatory authority for the immigration courts: **160 to 1**.
 <!-- insights:fy2025-mandatory:end -->

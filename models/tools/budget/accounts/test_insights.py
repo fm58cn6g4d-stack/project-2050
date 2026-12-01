@@ -56,6 +56,12 @@ class Insights(unittest.TestCase):
         self.assertGreater(ba, 0)
         self.assertLessEqual(out, ba * 1.001)
 
+    def test_new_money_is_positive_funding(self):
+        for a, added, _ in INS.new_money_2025(X):
+            if "Reconciliation" not in a[1]:
+                self.assertGreater(added, 0, a[0])
+                self.assertGreaterEqual(a[9][X.I[2025]] or 0, 500, a[0])
+
 
 if __name__ == "__main__":
     unittest.main()
