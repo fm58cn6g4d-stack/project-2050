@@ -15,10 +15,10 @@ Each row of the plan goes to one channel. Corporate taxes are split: 25% lowers 
 | Earnings (pay) | +$1,516 | +$3,121 | +$3,524 | +$1,078 | −$7,245 |
 | Capital income | −$102 | −$205 | −$410 | −$819 | −$8,702 |
 | Direct taxes and contributions | −$339 | −$2,586 | −$5,951 | −$9,297 | −$64,382 |
-| Cash benefits | +$5,069 | +$5,026 | +$5,013 | +$4,042 | +$2,410 |
+| Cash benefits | +$4,367 | +$4,709 | +$4,878 | +$3,974 | +$2,379 |
 | Health premiums and out-of-pocket costs | +$1,844 | +$3,990 | +$6,966 | +$9,696 | +$11,293 |
 | Consumption taxes and fees | −$1,187 | −$1,760 | −$2,358 | −$2,896 | −$3,816 |
-| Services in kind | +$8,550 | +$5,380 | +$3,891 | +$2,286 | +$396 |
+| Noncash benefits (SNAP) and services in kind | +$9,251 | +$5,697 | +$4,025 | +$2,353 | +$427 |
 | **Net (D3 with the added rows)** | **+$15,350** | **+$12,966** | **+$10,675** | **+$4,090** | **−$70,047** |
 
 ### Levels before and after (FY2034-35 dollars a household)
@@ -32,12 +32,12 @@ Each row of the plan goes to one channel. Corporate taxes are split: 25% lowers 
 | | after | $14,771 | $55,307 | $108,223 | $179,993 | $419,561 |
 | | change | +10.6% | +5.6% | +3.0% | +0.1% | -3.7% |
 | Disposable cash income | before | $28,016 | $68,103 | $107,228 | $157,593 | $324,481 |
-| | after | $34,159 | $73,459 | $109,404 | $152,597 | $246,560 |
-| | change | +21.9% | +7.9% | +2.0% | -3.2% | -24.0% |
+| | after | $33,458 | $73,142 | $109,269 | $152,529 | $246,529 |
+| | change | +19.4% | +7.4% | +1.9% | -3.2% | -24.0% |
 | Spendable cash (after health costs and consumption taxes) | before | $24,911 | $61,807 | $98,816 | $146,974 | $310,917 |
-| | after | $31,711 | $69,394 | $105,600 | $148,778 | $240,474 |
-| | change | +27.3% | +12.3% | +6.9% | +1.2% | -22.7% |
-| Services in kind (new, at cost) | change | +$8,550 | +$5,380 | +$3,891 | +$2,286 | +$396 |
+| | after | $31,009 | $69,077 | $105,466 | $148,711 | $240,443 |
+| | change | +24.5% | +11.8% | +6.7% | +1.2% | -22.7% |
+| Noncash benefits and services (new, at cost) | change | +$9,251 | +$5,697 | +$4,025 | +$2,353 | +$427 |
 | Persons a household | | 2.08 | 2.39 | 2.51 | 2.52 | 2.52 |
 
 "Spendable cash" before is disposable cash less the SPM's medical out-of-pocket spending (premiums included); today's consumption taxes are not subtracted, only the plan's new ones. Today's services in kind (Medicaid, Medicare, schooling) are not valued, so service-inclusive resources are shown as the change only.
@@ -51,9 +51,9 @@ Each row of the plan goes to one channel. Corporate taxes are split: 25% lowers 
 | Market income | before | 1.7 | 6.7 | 13.4 | 22.9 | 55.4 |
 | | after | 1.9 | 7.1 | 13.9 | 23.1 | 53.9 |
 | Disposable cash income | before | 4.1 | 9.9 | 15.6 | 23.0 | 47.3 |
-| | after | 5.5 | 11.9 | 17.8 | 24.8 | 40.0 |
+| | after | 5.4 | 11.9 | 17.8 | 24.8 | 40.1 |
 | Spendable cash (after health costs and consumption taxes) | before | 3.9 | 9.6 | 15.4 | 22.8 | 48.3 |
-| | after | 5.3 | 11.6 | 17.7 | 25.0 | 40.4 |
+| | after | 5.2 | 11.6 | 17.7 | 25.0 | 40.4 |
 
 - **Earnings move little.** The plan's largest pay effect is the single plan's exchange: employer premiums that become pay against the employer contribution that comes out of pay. For the fifths, these nearly offset; for a given worker they do not (see the take-home views).
 - **The gains are in cash benefits, health costs and services; the costs are in direct taxes and contributions.** "Disposable cash" alone counts the new health contribution but not the premiums it replaces, so it understates the middle; "spendable cash" puts both in.
@@ -89,19 +89,19 @@ Each row's fifth amount is spread over the fifth's households in proportion to t
 
 ### Where it comes from, Q1-Q4 households ($ a year, by channel)
 
-| Kind of household | Earnings (pay) | Capital income | Direct taxes and contributions | Cash benefits | Health premiums and out-of-pocket costs | Consumption taxes and fees | Services in kind |
+| Kind of household | Earnings (pay) | Capital income | Direct taxes and contributions | Cash benefits | Health premiums and out-of-pocket costs | Consumption taxes and fees | Noncash benefits (SNAP) and services in kind |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| All households | +$2,310 | −$384 | −$4,543 | +$4,787 | +$5,624 | −$2,050 | +$5,027 |
-| Working-age, no children (workers without children) | +$1,122 | −$228 | −$5,198 | +$3,262 | +$4,808 | −$2,061 | +$662 |
-| Families with children | +$5,599 | −$337 | −$7,898 | +$10,848 | +$8,126 | −$2,755 | +$11,714 |
-| Retirees (65+, no pay) | +$1,176 | −$603 | −$986 | +$1,510 | +$3,947 | −$1,411 | +$4,365 |
-| Older households with pay (65+, working) | +$1,458 | −$470 | −$4,478 | +$4,184 | +$7,761 | −$2,353 | +$4,741 |
-| Renters | +$1,622 | −$156 | −$3,468 | +$5,358 | +$3,921 | −$1,791 | +$6,335 |
-| Homeowners | +$2,739 | −$522 | −$5,221 | +$4,448 | +$6,678 | −$2,214 | +$4,244 |
-| Rural (outside metro areas) | +$2,391 | −$364 | −$3,961 | +$4,753 | +$5,146 | −$1,935 | +$5,064 |
-| Metro | +$2,292 | −$387 | −$4,657 | +$4,788 | +$5,713 | −$2,072 | +$5,012 |
-| Employer coverage in the household | +$6,151 | −$386 | −$8,071 | +$4,903 | +$7,870 | −$2,485 | +$3,719 |
-| Individual-market coverage, no employer coverage | −$3,666 | −$405 | −$1,840 | +$5,291 | +$9,126 | −$2,059 | +$4,816 |
+| All households | +$2,310 | −$384 | −$4,543 | +$4,482 | +$5,624 | −$2,050 | +$5,332 |
+| Working-age, no children (workers without children) | +$1,122 | −$228 | −$5,198 | +$3,082 | +$4,808 | −$2,061 | +$841 |
+| Families with children | +$5,599 | −$337 | −$7,898 | +$10,265 | +$8,126 | −$2,755 | +$12,297 |
+| Retirees (65+, no pay) | +$1,176 | −$603 | −$986 | +$1,394 | +$3,947 | −$1,411 | +$4,481 |
+| Older households with pay (65+, working) | +$1,458 | −$470 | −$4,478 | +$3,890 | +$7,761 | −$2,353 | +$5,035 |
+| Renters | +$1,622 | −$156 | −$3,468 | +$4,866 | +$3,921 | −$1,791 | +$6,827 |
+| Homeowners | +$2,739 | −$522 | −$5,221 | +$4,258 | +$6,678 | −$2,214 | +$4,433 |
+| Rural (outside metro areas) | +$2,391 | −$364 | −$3,961 | +$4,422 | +$5,146 | −$1,935 | +$5,395 |
+| Metro | +$2,292 | −$387 | −$4,657 | +$4,488 | +$5,713 | −$2,072 | +$5,312 |
+| Employer coverage in the household | +$6,151 | −$386 | −$8,071 | +$4,711 | +$7,870 | −$2,485 | +$3,911 |
+| Individual-market coverage, no employer coverage | −$3,666 | −$405 | −$1,840 | +$4,954 | +$9,126 | −$2,059 | +$5,153 |
 
 ### Rural and metro households by fifth (average change)
 
