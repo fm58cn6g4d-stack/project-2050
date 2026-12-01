@@ -96,7 +96,7 @@ def price(passage=4, continued=False):
     res = {}
     for k, o in OPTIONS.items():
         delta, ba29 = {}, 0.0
-        booked = booking()['outlays_bn'] if not continued else {}
+        booked = booking()['outlays_bn']   # the one-year D booked as APP-29, netted in both the one-year and continued cases
         for g, p in o['pct'].items():
             ba = {y: p * base[g][y] for y in years}
             ba29 += ba[2029]

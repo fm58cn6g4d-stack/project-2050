@@ -36,7 +36,7 @@ April enactment, one year of added BA. Overall federal deficit and debt, interes
 | D. C, plus families +10% | 18.3 | 5.6 / 9.9 / 2.2 | 2,186.2 | 2,038.8 | 2,227.5 | 3,506.2 | 107.61 | 109.03 | 115.10 | 110.89 |
 
 - **February enactment** moves cash earlier: C pays $6.9B in FY2029 and $6.3B in FY2030 instead of $5.2B and $8.0B. Totals are the same.
-- **Continued through FY2038** (the same percentage over the baseline every year): total outlays $55.7B (B), $160.1B (C) or $202.1B (D). FY2056 debt is 110.98%, 111.25% or 111.35%; FY2040 deficit $2,229.4B, $2,236.0B or $2,239.8B.
+- **Continued through FY2038** (the same percentage over the baseline every year): total outlays $55.7B (B), $160.1B (C) or $202.1B (D). As drafted, on the plan before R22's booking: FY2056 debt 110.98%, 111.25% or 111.35%; FY2040 deficit $2,229.4B, $2,236.0B or $2,239.8B. On the plan as booked now (with the one-year D as APP-29, netted out): FY2056 debt 111.21%, 111.48% or 111.58%; FY2040 deficit $2,232.1B, $2,238.7B or $2,242.5B (one-year D: 111.12% and $2,230.2B; no increase at all, A: 111.06% and $2,229.1B).
 - **Scale.** Even D is about 2% of FY2029 nondefense discretionary BA. The generic $25/$50/$100B envelopes in [the cash estimates](fy2029-cash-estimates.md) are 1.4 to 5.5 times D. They remain a scale check, not program choices.
 
 ## Overlaps to net before booking
