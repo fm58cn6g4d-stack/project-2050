@@ -274,13 +274,14 @@ def run_leave(case):
             elif res > P["leave_high_years"] * nxt and rt > P["leave_rate"] + 1e-9:
                 rt = round(rt - P["leave_step"], 4)
         r = rate(t)
-        R = R * (1 + r) + (rt / 100 * payroll(t) - ben(t))
+        first = float(P.get("leave_first_year_share", 1)) if t == 2030 else 1.0   # contributions from January 2030 (FAM-3.04)
+        R = R * (1 + r) + (rt / 100 * payroll(t) * first - ben(t))
         if R < 0: loan += -R; R = 0.0
         loan *= 1 + r
         if loan > 0 and R > 0:
             pay = min(loan, R); loan -= pay; R -= pay
         peak_loan = max(peak_loan, loan)
-        rows.append(dict(year=t, rate=rt, receipts=rt / 100 * payroll(t), benefits=ben(t), reserve=R, loan=loan))
+        rows.append(dict(year=t, rate=rt, receipts=rt / 100 * payroll(t) * first, benefits=ben(t), reserve=R, loan=loan))
     win = [x for x in rows if x["year"] in W]
     return dict(case=case, mature_cost=mature * 100, rows=rows, first_step=first_step, peak_loan=peak_loan,
                 loan_2039=next(x["loan"] for x in rows if x["year"] == 2039), loan_2050=next(x["loan"] for x in rows if x["year"] == 2050),

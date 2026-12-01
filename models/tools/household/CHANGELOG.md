@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-household`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.7.0 (2026-12-01)
+
+The ledger snapshot (`snapshot/ledger.json`) follows R22's tier-3 booking (`DEC-2026-12-01-01` to `-04`): the child benefit's 2029 start under memo 8 A as a new general-fund row, FAM-1E ($0.0135T over FY2030-39: January 2029's undisplaced old credit and the delivery lines' carryover; its FY2029 cash, $201.4B, is outside the D3 window); the decided taxes' first-year timing under G31 option 2+ as the base-revenue row G31P (−$0.0819T, FY2030 only); and the FY2029 appropriations placeholder APP-29 ($0.0126T in FY2030-32). D3 row F1 now sums FAM-1 and FAM-1E on FAM-1's key. The education contribution's January steps (G31.2 B) lower the EDUP and EDUPg rows (`incidence-rows.csv`: 1.462 to 1.4155 and 1.9692 to 1.9066, as case mixed books them). No code or interface change.
+- **Results:** Q-G's D3 (model keys, FY2030-39 average) moves from +$14,789 / +$12,613 / +$10,710 / +$4,645 / −$68,339 to +$14,809 / +$12,640 / +$10,750 / +$4,701 / −$68,225 (Q1-Q5). Every fifth below the top stays ahead. No poverty, tax-rate or take-home figure moved. These are decade averages, not per-year household cash amounts.
+
 ## 0.6.0 (2026-11-30)
 
 The ledger snapshot (`snapshot/ledger.json`) follows R22's booking of the passage-effective health relief from R1's February 2029 passage (`DEC-2026-11-28-03`) as a new general-fund row, HLT-1E (`DEC-2026-11-30-01`): $0.118T over FY2030-39 above HLT-1's unchanged $0.086T (its FY2029 cash, $75.5B, is outside the D3 window). D3 row H1 now sums HLT-1 and HLT-1E on HLT-1's key. No code or interface change.

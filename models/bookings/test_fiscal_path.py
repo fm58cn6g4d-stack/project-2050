@@ -33,8 +33,10 @@ class FiscalPath(unittest.TestCase):
         self.assertAlmostEqual(sim[2056]['debt_gdp'], BK.rows[2056]['debt_gdp'], places=9)
         # Closed donut plus previously omitted OASDI cash effects, plus R22's passage-effective health relief (HLT-1E,
         # DEC-2026-11-30-01): 114.5 and 110.2 before it.
-        self.assertEqual(round(sim[2040]['debt_gdp'], 1), 115.1)
-        self.assertEqual(round(sim[2056]["debt_gdp"], 1), 110.8)  # VAT remains 2.88%; the 110% goal is not met.
+        # And R22's tier-3 booking (DEC-2026-12-01-01 to -04: FAM-1E, G31P, APP-29, the leave and education funds'
+        # first years): 115.1 and 110.8 before it.
+        self.assertEqual(round(sim[2040]['debt_gdp'], 1), 115.4)
+        self.assertEqual(round(sim[2056]["debt_gdp"], 1), 111.3)  # VAT remains 2.88%; the 110% goal is not met.
 
     def test_r_minus_g_readings(self):
         for t in (-0.5, 1.5):

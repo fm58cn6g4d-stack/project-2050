@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """R22 step 4: FY2029 existing-program appropriations options after the CR, priced on the whole federal budget.
 
-Analysis only, not a booking (memo G32). Each option is incremental FY2029 budget authority ABOVE CBO's February 2026
+Analysis, and the source of the booked placeholder (booking(); option D, DEC-2026-12-01-04; memo G32). Each option is incremental FY2029 budget authority ABOVE CBO's February 2026
 baseline for named discretionary accounts: CBO's baseline already assumes a full-year FY2029 appropriation at its
 projected level, and a CR's cash is part of that full year, so neither is added again (federal-budget-integration.md,
 "Spending and funding coverage"). Source lines are keyed by CBO's (date, tin, disc_or_mand, category): without
@@ -109,6 +109,21 @@ def price(passage=4, continued=False):
                       debt_pct={y: br[y]['debt_pct_gdp'] for y in (2029, 2030, 2040, 2056)},
                       booked_debt_pct={y: br[y]['booked_debt_bn'] / br[y]['gdp_bn'] * 100 for y in (2029, 2030, 2040, 2056)})
     return res, base
+
+
+BOOKED_OPTION, BOOKED_PASSAGE = 'D', 4   # DEC-2026-12-01-04: D as a placeholder, revisited with the R24 engine
+
+
+def booking():
+    """The booked placeholder (APP-29): option D, one year of added FY2029 BA enacted in April 2029, its outlays by year."""
+    acct = accounts()
+    out, ba29 = {}, 0.0
+    for g, p in OPTIONS[BOOKED_OPTION]['pct'].items():
+        ba = {2029: p * sum(acct[(2029, t)][0] for t, _ in GROUPS[g]['tins'])}
+        ba29 += ba[2029]
+        for y, v in outlays(ba, GROUPS[g]['spend'], BOOKED_PASSAGE, [2029]).items():
+            out[y] = out.get(y, 0) + v
+    return dict(ba_fy2029_bn=ba29, outlays_bn=dict(sorted(out.items())))
 
 
 def acct_growth(acct, group):

@@ -54,6 +54,10 @@
    "id": "FAM-1"
   },
   {
+   "cost_mid": 0.0135,
+   "id": "FAM-1E"
+  },
+  {
    "cost_mid": 1.484,
    "id": "FAM-2"
   },
@@ -244,6 +248,10 @@
   {
    "cost_mid": 0.56,
    "id": "CAP-7S"
+  },
+  {
+   "cost_mid": 0.0126,
+   "id": "APP-29"
   },
   {
    "cost_mid": 0.0,
@@ -808,6 +816,10 @@
   {
    "id": "G8P",
    "mid": -0.0161
+  },
+  {
+   "id": "G31P",
+   "mid": -0.0819
   }
  ],
  "summary": {
@@ -815,7 +827,7 @@
   "dynamic_lo": -1.24,
   "dynamic_mid": -0.26,
   "dynamic_optimistic": 1.14,
-  "gap_after_accepted": 3.28,
-  "gap_mid": 7.79
+  "gap_after_accepted": 3.38,
+  "gap_mid": 7.89
  }
 }

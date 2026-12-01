@@ -97,7 +97,11 @@ class HealthBooking(unittest.TestCase):
         so the two add to the stream once, and D3 charges households the whole stream (financing audit part D, item 1)."""
         hi = self.b["hi"]["H1a"]
         par = next(r for r in rows("funds-parameters.csv") if r["key"] == "hi_h1a_bn")
-        self.assertEqual([float(x) for x in par["value"].split("/")], hi[:6])
+        # R22 adds tax year 2029's April 2030 settlement of H1a to HI's FY2030 (G31 option 2+, DEC-2026-12-01-02).
+        sys.path.insert(0, str(Path(__file__).resolve().parent)); import fy2029_effective_dates as ED
+        g31 = [ED.booking()["hi_fy2030_added_bn"]] + [0] * 5
+        for got, want in zip([float(x) for x in par["value"].split("/")], [h + a for h, a in zip(hi[:6], g31)]):
+            self.assertAlmostEqual(got, want, delta=0.006)
         self.assertTrue(all(v == 0 for v in hi[6:]))
         gf = self.b["years"]["H1a"]
         self.assertTrue(all(v == 0 for v in gf[:5]))
