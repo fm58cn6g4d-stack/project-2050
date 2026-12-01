@@ -95,6 +95,13 @@ After R22 step 3's finding that no decided tax has an effective date ([`../notes
 | --- | --- | --- | --- |
 | [G31](G31-effective-dates.md) | Which tax year each decided tax first applies to; G31.2, the education contribution's step dates | **Option 2**: R1's taxes from 2029 (individual from January 1, corporate blended from enactment, the wealth tax valued at December 31, 2029); **G31.2 B**: January steps with the bridge grant through FY2035 | Overall deficit FY2029 $2,019.7B, FY2030 $2,205.7B; FY2056 debt 110.88% (tax year 2030 everywhere: FY2030 $2,495.3B, 112.21%) |
 
+## R22: FY2029 increases to existing programs (G32, open)
+
+R22 step 4 ([`../notes/fy2029-appropriations.md`](../notes/fy2029-appropriations.md)). **Open, for Espen; nothing booked.**
+
+| Memo | Question | Recommended | Effect |
+| --- | --- | --- | --- |
+| [G32](G32-fy2029-appropriations.md) | Which existing programs rise above CBO's baseline in the full-year FY2029 bill after the CR | **C**, one year: delivery +15%, housing and health access +10% ($14.4B of FY2029 funding) | Overall deficit +$5.3B in FY2029 and +$8.4B in FY2030; FY2056 debt 110.88% |
 ## What the settlement rests on, and who decided it
 
 | Assumption | Source | Decided by Espen? |
