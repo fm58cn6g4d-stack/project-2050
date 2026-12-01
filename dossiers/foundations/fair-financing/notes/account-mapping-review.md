@@ -1,6 +1,6 @@
 # Dossiers to accounts: the account-mapping review (R24.3)
 
-Role: the structured review behind R24.3's first pass, which allocates the booked plan to federal budget accounts in the account ledger (`models/tools/budget/accounts/`). For each dossier it records what was mapped, to which account, at what share and on what source; what stays unallocated and why; the gaps (provisions with no booked line or no account home); and bounded questions for Espen. Status: working review, December 2026; R24.3b added the program groups for outcomes and the account crosswalk (sections "Program groups" and "The account crosswalk"). It books nothing and changes no adopted input, baseline or booked figure: every allocation divides a line the plan already books, and the parts add back to it in every year FY2026-2056. The brief is [`federal-budget-integration.md`](federal-budget-integration.md); the sources are in [`federal-budget-sources.md`](federal-budget-sources.md).
+Role: the structured review behind R24.3's first pass, which allocates the booked plan to federal budget accounts in the account ledger (`models/tools/budget/accounts/`). For each dossier it records what was mapped, to which account, at what share and on what source; what stays unallocated and why; the gaps (provisions with no booked line or no account home); and bounded questions for Espen. Status: working review, December 2026; R24.3b added the program groups for outcomes and the account crosswalk (sections "Program groups" and "The account crosswalk"); R24.3c allocated the next tranche from sources only (section "R24.3c"). It books nothing and changes no adopted input, baseline or booked figure: every allocation divides a line the plan already books, and the parts add back to it in every year FY2026-2056. The brief is [`federal-budget-integration.md`](federal-budget-integration.md); the sources are in [`federal-budget-sources.md`](federal-budget-sources.md).
 
 ## What was done
 
@@ -17,12 +17,13 @@ Share of the plan's gross pieces allocated (each allocated or unallocated row at
 | | FY2030 | FY2035 | FY2040 |
 | --- | --- | --- | --- |
 | Outlays, before (R24.2's seven lines) | 5.7% | 1.5% | 1.3% |
-| Outlays, after | **75.9%** | **87.2%** | **88.4%** |
-| of which existing accounts and their mandatory parts | 72.1% | 15.0% | 11.1% |
-| of which proposed new accounts | 3.8% | 72.2% | 77.3% |
+| Outlays, after R24.3 | 75.9% | 87.2% | 88.4% |
+| Outlays, after R24.3c | **76.8%** | **87.7%** | **89.1%** |
+| of which existing accounts and their mandatory parts | 72.8% | 15.4% | 11.7% |
+| of which proposed new accounts | 4.0% | 72.3% | 77.4% |
 | Receipts, before | 0% | 0% | 0% |
-| Receipts, after (to the five categories) | **91.8%** | **96.6%** | **97.2%** |
-| Outlays, after, without the matched gross-up (below) | 84.0% | 91.0% | 91.7% |
+| Receipts, after (to the five categories; unchanged by R24.3c) | **91.8%** | **96.6%** | **97.2%** |
+| Outlays, after R24.3c, without the matched gross-up (below) | 85.0% | 91.5% | 92.5% |
 
 From FY2035 the single health plan dominates both the plan and the new-account share: its proposed account carries $3.77 trillion in FY2040, net of the federal money it replaces (question 1).
 
@@ -143,9 +144,35 @@ Provisions with no booked line, or no account home:
 2. **Refundable credit splits** (above): about $275B of credits booked as outlays in FY2040 have no outlay/receipt split.
 3. **Unbooked or unpriced:** MOV-29's FY2029 cash (unpriced in `fiscal-fy2029.csv`); CAP-7S's FY2029 outlays ("unpriced, not zero"); the employer transitional contribution (HLT-7.18, reported at $1,061B net in FY2040, not booked until the settlement sets its share); SS-8 (recorded at zero) and the caregiver credit (SS-B4.01, not on the fund engine); CLI-7C's $75-150B contingent liability (disclosed, not scored); HLT-1.03's provider taxes ($0 central, up to about $0.25T high).
 4. **No account home in the booking's own data:** the matched gross-up's parts, the education fund's gross grants by program, Moving America's packages by account, and HLT-7's status-rule parts are computed by the models but not saved. Saving them would allocate about $300B more a year with no new judgment.
-5. **Multi-agency lines with no split:** HLT-4's safety-net items, IMM-1's eligibility table, NSC-10, CLI-5, CLI-7 and CLI-7K, CLI-11, LAB-1, CAP-8, DEM-1. Each owning dossier's next cost revision could give component paths.
+5. **Multi-agency lines with no split:** HLT-4's safety-net items and training money, IMM-1's eligibility table, NSC-10, CLI-5, CLI-7's extreme-heat piece (D6), CLI-11, LAB-1, CAP-8, the rest of DEM-1, the defense settlement lines and the development programs. R24.3c (below) gives each its sourced reason. Each owning dossier's next cost revision could give component paths.
 6. **Defense** (S07, S08): a topline rule; no account split exists to allocate.
 7. **Agency assumptions to confirm:** paid leave at SSA, AI-4 on the trade-adjustment account, the asylum-and-courts half split, HLT-2's upgrades on Part B.
+
+## R24.3c: the next tranche, from sources only
+
+R24.3c went line by line through the remaining unallocated plan lines that need no decision from Espen and no new export from the fiscal model, and allocated only where a dossier, settlement note or legacy source gives the split. Nothing is spread by a proxy (a baseline mix, a range's midpoint).
+
+**Allocated:**
+
+| Line | Where it now goes | Source |
+| --- | --- | --- |
+| CLI-7 (disaster pieces D2, D3, D6, D7, D8) | D2 and D7 (0.25) to FEMA's Disaster Relief Fund, mandatory part; D3 (0.2205) to the National Flood Insurance Fund, mandatory part; D8 (0.441) to a proposed Treasury Climate Insurance and Recovery Affordability account. D6, extreme heat (0.088), stays unallocated: FEMA and CDC with no split | `legacy/sources/climate-portfolio-disaster-components.csv` (the pieces' ten-year mids add to the booked $0.078T and share one ramp); agencies from `dossiers/clean-power/4-specification.md` CLI-7.01, which puts D8 at Treasury, not HUD or SBA as the earlier reason said |
+| CLI-7K (D1, D5, D9) | D1, the mitigation fund, and D9, buyouts (0.745), to a proposed mandatory part of FEMA's National pre-disaster mitigation fund (070-0716); D5, wildfire (0.255), to the Forest Service's Wildland fire management, mandatory part | The same file (the pieces add to the booked $0.1125T); agencies from 4-specification.md ("FEMA; USDA (Forest Service) for wildfire"). The accounts are assumptions; the agencies are sourced |
+| CLI-5L (bill protection) | LIHEAP's proposed mandatory part, as CLI-5H | 4-specification.md: "paid as part of the same bill credit (CLI-5H.01), not as a second program"; 5-delivery.md: "HHS (LIHEAP), through state LIHEAP offices" |
+| The housing extra (from 2035) | Tenant based rental assistance, proposed mandatory part (086-0302), as HOU-4A.01 | It is HOU-4D.01, stage 2 (`dossiers/home/tools/test_housing.py`): new awards under section 8(o), "like HOU-4A.01" (`dossiers/home/4-specification.md`) |
+| DEM-1 (electoral package) | 0.6 to a proposed FEC small-donor match fund (nondefense discretionary, as booked); 0.4 unallocated | `dossiers/foundations/democratic-renewal/6-cost.md`: the match is "about $6 billion" of $10.0B, "paid from a fund the FEC administers out of general revenue (INT-5B)"; the rest is unassigned room. The decade share is held in every year (an assumption) |
+
+**Left unallocated, with the reason now sourced:**
+- **Defense (S07, S08).** S07 is a topline rule on function 050. S08's memo names its cuts without amounts and says "The 5% is a working assumption, not a score" (`memos/G10-defense-path.md`). Spreading either on CBO's baseline mix by title would be an invention.
+- **NSC-10.** Three pieces are named without amounts (clinicians, claims, community care).
+- **Development programs (DEV-P).** The gap is sized against the FY2024 base by account, but no source divides the restored money among those accounts.
+- **CLI-11.** The pieces can be separated in `clean_power_path.py`, but their shares drift by year (tax-base replacement 0.58 of FY2030-39, 0.76 of FY2040), and the inputs are working assumptions.
+- **CLI-5.** Half of it is tax credits, and the booked line is a net of financing.
+- **LAB-1.** The earlier reason was wrong: the row is CBO's net indirect effect of the wage floor, not enforcement. Enforcement staff are booked in CAP-7.
+- **CAP-8.** Only legacy estimates rounded to $0.01T, with no account split.
+- **HLT-4's safety-net bundle and training money.** The bundle has no dossier split. Its residency slots would belong in Medicare's HI trust fund, which conflicts with the component's booked health category: a booking question. The training money has ranges only.
+
+**Also:** `crosswalk-unmatched.csv` is now in `run-all.sh`'s drift list. NIH's institute mix by year was not added: no public source is in the repository, and NIH's appropriations history by institute would be the one to fetch.
 
 ## Questions for Espen
 
