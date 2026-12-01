@@ -96,16 +96,20 @@ def price(passage=4, continued=False):
     res = {}
     for k, o in OPTIONS.items():
         delta, ba29 = {}, 0.0
+        booked = booking()['outlays_bn'] if not continued else {}
         for g, p in o['pct'].items():
             ba = {y: p * base[g][y] for y in years}
             ba29 += ba[2029]
             for y, v in outlays(ba, GROUPS[g]['spend'], passage, years).items():
                 delta[y] = delta.get(y, 0) + v
-        br = {r['year']: r for r in C.bridge(data, delta, fiscal)}
+        # APP-29 (option D) is in the booked plan: measure every option net of it, so D reproduces the booked plan and
+        # A removes it; the tables keep each option's gross outlays (Codex on #543)
+        net = {y: delta.get(y, 0) - booked.get(y, 0) for y in set(delta) | set(booked)}
+        br = {r['year']: r for r in C.bridge(data, net, fiscal)}
         res[k] = dict(label=o['label'], ba_fy2029=ba29, outlays={y: delta.get(y, 0) for y in (2029, 2030, 2031)},
                       outlays_total=sum(delta.values()),
                       deficit={y: br[y]['deficit_bn'] for y in (2029, 2030, 2040, 2056)},
-                      booked_deficit={y: br[y]['booked_deficit_bn'] for y in (2029, 2030, 2040, 2056)},
+                      booked_deficit={y: br[y]['booked_deficit_bn'] for y in (2029, 2030, 2040, 2056)},  # the plan as booked, with APP-29
                       debt_pct={y: br[y]['debt_pct_gdp'] for y in (2029, 2030, 2040, 2056)},
                       booked_debt_pct={y: br[y]['booked_debt_bn'] / br[y]['gdp_bn'] * 100 for y in (2029, 2030, 2040, 2056)})
     return res, base

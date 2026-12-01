@@ -130,10 +130,16 @@ def receipts_lost(A, s04, gdp, opt, shares, upper=False):
 
 def price(fiscal, data, A, s04, gdp, shares, upper=False):
     res = {}
+    sourced = {i: v[0] for i, v in SHARES.items()}
+    br0 = receipts_lost(A, s04, gdp, OPTIONS[BOOKED_OPTION], sourced)
+    booked = {y: sum(r[y] for r in br0.values()) for y in YEARS}
     for key, opt in OPTIONS.items():
         rows = receipts_lost(A, s04, gdp, opt, shares, upper)
         delta = {y: sum(r[y] for r in rows.values()) for y in YEARS}
-        br = {r['year']: r for r in C.bridge(data, delta, fiscal)}
+        # G31P (the booked option) is in the booked plan: measure each option net of it, so the booked option
+        # reproduces the booked plan and the others show their own whole-budget results (Codex on #543)
+        net = {y: delta[y] - booked[y] for y in YEARS}
+        br = {r['year']: r for r in C.bridge(data, net, fiscal)}
         res[key] = dict(label=opt['label'], receipts_lost={y: delta[y] for y in YEARS},
                         by_row={i: {y: r[y] for y in (2029, 2030)} for i, r in rows.items()},
                         hi_side={y: rows['H1a'][y] for y in (2029, 2030)},
