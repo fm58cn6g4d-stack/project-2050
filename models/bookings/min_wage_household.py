@@ -22,8 +22,10 @@ Method (working assumptions, each stated where the figures are shown):
     for units in SNAP households; 30% for units in assisted housing (rent set on income); and the health contribution
     at FY2035 rates with the booked exemption. State taxes, the VAT rebate's phase-out and copays are left out. Checked
     against dossiers/work/7-validation.md part 1B.
-  * Who pays: the gross raise, 75% in prices (the consumption key) and 25% out of profits (the capital key), a labelled
-    split; CBO (2019) finds the income losses mostly at the top, in business income [EV-WRK-450].
+  * Who pays: the gross raise, 75% in prices (the consumption key) and 25% out of profits (the capital key). This split is
+    a working assumption, not sourced, and a deliberate lean toward prices: it puts more of the cost on the lower and
+    middle fifths than CBO (2019) does, which finds the income losses mostly at the top, in business income
+    [EV-WRK-450]. On CBO's pattern the bottom four fifths would come out somewhat better than D3 shows.
 """
 import sys
 from pathlib import Path
@@ -76,9 +78,12 @@ def workers(B):
 
 
 def gross(ps, y):
-    """The floor's raise in fiscal year y, nominal dollars: each worker's hours times the floor less the worker's rate."""
+    """The floor's raise in fiscal year y, nominal dollars: each worker's hours times the floor less the worker's rate,
+    taken in each calendar year (none where the worker is already above that year's floor) and then blended, a quarter of
+    calendar y-1 and three quarters of y (Codex on #554: blending the floors first missed workers between them)."""
     g = wage_index(y)
-    return sum(max(0.0, floor_fy(y) - rate * g) * hours for rate, hours in ps)
+    return sum((0.25 * max(0.0, floor_cal(y - 1) - rate * g) + 0.75 * max(0.0, floor_cal(y) - rate * g)) * hours
+               for rate, hours in ps)
 
 
 def keep_share(u, raise_, L, spm_snap, R=3.8, spm_housing=False):
@@ -87,8 +92,10 @@ def keep_share(u, raise_, L, spm_snap, R=3.8, spm_housing=False):
     import tax
     import rules
     import health_cost_review as HC
+    from params import econ
     if raise_ <= 0:
         return 0.0
+    defl = econ('cpiu', 2029) / econ('cpiu', 2026)      # Codex on #554
 
     def net(extra):
         v = dict(u)
@@ -99,8 +106,9 @@ def keep_share(u, raise_, L, spm_snap, R=3.8, spm_housing=False):
             w = dict(v, **{'t_' + k: x for k, x in t.items()})
             it -= rules.inc1_childless_eitc(w, L)          # INC-1.01's credit in place of the 2029 one
         fs = 'joint' if t['fs'] == 'joint' else 'single'
-        hc = HC.unified_charge(t['agi'], fs, max(u['n_people'], 1),
-                               HC.unified_spec(R=R, S=0.0, **HC.booked_exemption()), 'base')
+        # the contribution's poverty lines are in 2026 dollars: put the 2029 AGI in 2026 dollars, and the charge back
+        hc = defl * HC.unified_charge(t['agi'] / defl, fs, max(u['n_people'], 1),
+                                      HC.unified_spec(R=R, S=0.0, **HC.booked_exemption()), 'base')
         return -it - hc
     kept = (raise_ * (1 - PAYROLL - (SNAP_RATE if spm_snap else 0.0) - (RENT_RATE if spm_housing else 0.0))
             + net(raise_) - net(0.0))
