@@ -267,6 +267,20 @@ class Explorer(unittest.TestCase):
             s = sum((a[10][i] or 0) for a in d["accounts"] if a[10]) + (d["unallocated_plan"][i] or 0)
             self.assertAlmostEqual(s, out.get(y, 0), delta=20, msg="FY%d" % y)
 
+    def test_usaspending_is_detail_only(self):
+        """USASpending's gross figures sit beside the accounts, never in a ledger line or a total:
+        no ledger or plan line cites it, and the page keeps it in its own block."""
+        for l in L.lines() + L.plan_lines():
+            self.assertNotIn("USASPENDING", l["source_id"].upper(), l["line_id"])
+        usa = self.data["usaspending"]
+        self.assertTrue(usa)
+        for fa, rows in usa.items():
+            self.assertTrue(all(2017 <= r[0] <= 2026 for r in rows), fa)
+        # gross exceeds net: USASpending's FY2025 gross outlays are above OMB's FY2025 budget outlays
+        with open(self.BE.USASPENDING, newline="") as f:
+            gross25 = sum(float(r["gross_outlays"]) for r in csv.DictReader(f) if r["fiscal_year"] == "2025")
+        self.assertGreater(gross25, L.total(L.lines("outlay", "actual"))[2025])
+
     def test_every_group_member_is_on_the_page(self):
         keys = {a[0] for a in self.data["accounts"]}
         for g in self.data["groups"]:

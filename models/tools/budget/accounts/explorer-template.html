@@ -84,6 +84,9 @@ tr.focus td{background:var(--hl)}
 <button type="button" id="dl-list-csv">Download the matching accounts (CSV)</button>
 </div>
 <details><summary>Year-by-year table</summary><div class="tablewrap"><table id="years"></table></div></details>
+<div id="usa" hidden><h3 style="font-size:1rem;margin:14px 0 4px">Recorded detail from USASpending, FY2017-2026 (gross, not budget outlays)</h3>
+<p class="small">Obligations and gross outlays for the whole federal account (all its discretionary and mandatory parts), as agencies report them to USASpending. Gross outlays count payments to other federal accounts and are not net of offsetting collections, so they are larger than budget outlays and never enter a total here. FY2026 is the latest recorded year: OMB's account-level actuals for FY2026 arrive with the FY2028 Budget.</p>
+<div class="tablewrap"><table id="usatab"></table></div></div>
 </section>
 
 <section aria-labelledby="list-h">
@@ -101,6 +104,7 @@ tr.focus td{background:var(--hl)}
 <li><b>FY2026:</b> account amounts are still CBO's February projection. The project's baseline replaces FY2026 with preliminary actual totals; the difference is a named adjustment in the all-accounts total, not spread over accounts.</li>
 <li><b>Two sources for history:</b> OMB's account totals and CBO's historical totals differ slightly (under 0.6% a year); the all-accounts total uses CBO's, with the gap shown as a named adjustment.</li>
 <li><b>The plan:</b> booked Project 2050 changes appear on an account only where a change is clearly that account's. Most of the plan is new programs or changes spread across several accounts; those sit in "not yet allocated to an account" and appear only in the all-accounts total. An account with no plan line is not a finding that the plan leaves it alone.</li>
+<li><b>USASpending detail</b> (one account at a time): obligations and gross outlays FY2017-2026, the latest recorded year by account. Gross, so never added to a total.</li>
 <li><b>Program groups</b> are labeled groupings of whole accounts. The current list is a starting seed; the program view (option C) adds more.</li>
 <li>Offsetting receipts are negative amounts. Accounts can be renumbered or split between years, so a series that stops or starts may continue under another account.</li>
 </ul>
@@ -201,8 +205,12 @@ function draw(){
   let h='<thead><tr><th>Fiscal year</th><th>Status</th><th class="n">Current law</th>'+(p?'<th class="n">With the plan</th><th class="n">Change</th>':'')+'</tr></thead><tbody>';
   Y.forEach((yr,i)=>{h+='<tr><td>FY'+yr+'</td><td>'+(yr<=HL?"actual":"projected")+'</td><td class="n">'+fmt(b[i])+'</td>'+(p?'<td class="n">'+fmt(p[i])+'</td><td class="n">'+(p[i]===null?"–":fmtc(p[i]-b[i]))+'</td>':'')+'</tr>';});
   $("years").innerHTML=h+'</tbody>';
-  window._current={sr,b,p};
+  const fa=S.focus?S.focus.split(":")[0]:null, u=fa&&DATA.usaspending[fa];
+  $("usa").hidden=!u;
+  if(u)$("usatab").innerHTML='<thead><tr><th>Fiscal year</th><th class="n">Obligations</th><th class="n">Gross outlays</th></tr></thead><tbody>'+u.map(r=>'<tr><td>FY'+r[0]+'</td><td class="n">'+fmtRaw(r[1])+'</td><td class="n">'+fmtRaw(r[2])+'</td></tr>').join("")+'</tbody>';
+  window._current={sr,b,p,usaspending:u||null};
 }
+function fmtRaw(v){const a=Math.abs(v),s=v<0?"−":"";if(a>=1e6)return s+"$"+(a/1e6).toFixed(2)+"T";if(a>=1e3)return s+"$"+(a/1e3).toFixed(1)+"B";return s+"$"+a.toFixed(0)+"M";}
 function nice(r){const e=Math.pow(10,Math.floor(Math.log10(r||1))),f=r/e;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*e;}
 function list(){
   const ms=members().map(m=>m[0]).sort((a,b)=>Math.abs(b[S.measure][IY(2026)]||b[S.measure][IY(2025)]||0)-Math.abs(a[S.measure][IY(2026)]||a[S.measure][IY(2025)]||0));
@@ -222,7 +230,7 @@ function csvq(s){s=String(s);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"
 function selection(){return {focus:S.focus,search:S.q,group:S.group,agency:S.agency,function:S.func,type:S.bea,category:S.cat,measure:S.measure==="out"?"outlays":"budget_authority",units:{nom:"USD million, nominal",real:"USD million, FY2026 dollars (GDP price index)",gdp:"percent of GDP"}[S.unit]};}
 $("dl-series-csv").onclick=()=>{const c=window._current;let t="fiscal_year,status,current_law,with_plan,change\n";Y.forEach((y,i)=>{const r=v=>v===null?"":(S.unit==="gdp"?v.toFixed(4):v.toFixed(0));t+=[y,y<=HL?"actual":"projected",r(c.b[i]),c.p?r(c.p[i]):"",c.p&&c.p[i]!==null&&c.b[i]!==null?r(c.p[i]-c.b[i]):""].join(",")+"\n";});
   dl("account-explorer-series.csv","# "+c.sr.label+" | "+JSON.stringify(selection())+" | ledger "+DATA.meta.version+"\n"+t,"text/csv");};
-$("dl-series-json").onclick=()=>{const c=window._current;dl("account-explorer-series.json",JSON.stringify({label:c.sr.label,note:c.sr.note,selection:selection(),ledger_version:DATA.meta.version,baseline:DATA.meta.baseline,years:Y,hist_last:HL,current_law:c.b,with_plan:c.p},null,1),"application/json");};
+$("dl-series-json").onclick=()=>{const c=window._current;dl("account-explorer-series.json",JSON.stringify({label:c.sr.label,note:c.sr.note,selection:selection(),ledger_version:DATA.meta.version,baseline:DATA.meta.baseline,years:Y,hist_last:HL,current_law:c.b,with_plan:c.p,usaspending_gross_not_in_totals:c.usaspending?{columns:["fiscal_year","obligations_usd_million","gross_outlays_usd_million"],rows:c.usaspending}:null},null,1),"application/json");};
 $("dl-list-csv").onclick=()=>{const ms=members();let t="account_key,title,agency,bureau,function,type,baseline_category,share,measure,"+Y.map(y=>"FY"+y).join(",")+",plan_change_"+Y.filter(y=>y>HL).map(y=>"FY"+y).join(",plan_change_")+"\n";
   for(const [a,sh] of ms){t+=[a.key,a.title,a.agency,a.bureau,a.func,a.bea,a.cat,sh,S.measure==="out"?"outlays":"budget_authority"].map(csvq).join(",")+","+a[S.measure].map(v=>v===null?"":v).join(",")+","+Y.filter(y=>y>HL).map(y=>a.plan&&S.measure==="out"?a.plan[IY(y)]:"").join(",")+"\n";}
   dl("account-explorer-accounts.csv","# USD million, nominal | "+JSON.stringify(selection())+" | ledger "+DATA.meta.version+"\n"+t,"text/csv");};

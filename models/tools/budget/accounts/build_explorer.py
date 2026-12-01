@@ -12,7 +12,7 @@ Reads the ledger through `ledger.py` and GDP and the GDP price index through the
 (`data.py`, the only place nominal figures become real dollars or shares of GDP). Values on the page
 are rounded to $1 million; the ledger CSV keeps $1,000.
 """
-import argparse, collections, json, os, sys
+import argparse, collections, csv, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -23,6 +23,7 @@ import build_ledger as BL   # noqa: E402
 
 TEMPLATE = os.path.join(HERE, "explorer-template.html")
 OUT = os.path.join(HERE, "account-explorer.html")
+USASPENDING = os.path.join(L.HAND, "usaspending-accounts.csv")   # committed copy (fetch_usaspending.py)
 YEARS = BL.YEARS
 BEA_LABEL = {"discretionary": "Discretionary", "mandatory": "Mandatory", "net_interest": "Net interest"}
 
@@ -97,6 +98,13 @@ def explorer_data():
     labels = {c["category"]: c["label"] for c in D.categories("baseline")}
     receipts = L.total(L.lines("receipt"))
     m = json.load(open(os.path.join(L.DIR, "manifest.json")))
+    usa = collections.defaultdict(list)       # gross, within-account detail: never added to a total
+    if os.path.exists(USASPENDING):
+        with open(USASPENDING, newline="") as f:
+            for r in csv.DictReader(f):
+                usa[r["federal_account"]].append([int(r["fiscal_year"]), int(round(float(r["obligations"]))),
+                                                  int(round(float(r["gross_outlays"])))])
+    shown = {a[0].split(":")[0] for a in rows}
     return {
         "meta": {"years": YEARS, "hist_last": BL.HIST_LAST, "proj_last": BL.PROJ_LAST, "version": m["version"],
                  "baseline": m["baseline"], "unit": "USD million, nominal",
@@ -108,6 +116,7 @@ def explorer_data():
         "totals": {"outlays": _arr({y: base[y]["out_total"] * 1000 for y in YEARS}),
                    "receipts": _arr(receipts)},
         "plan_policies_allocated": sorted(set(plan_lines)),
+        "usaspending": {k: sorted(v) for k, v in sorted(usa.items()) if k in shown},
     }
 
 

@@ -10,7 +10,8 @@ Role: the account-level layer of the federal budget model (`MOD-budget`): a vers
 | --- | --- |
 | `build_ledger.py` | Writes the ledger, the reconciliation table, the policy layer and the manifest to `models/data/budget/accounts/`. `--check` compares instead; `--audit FILE` reads another copy of the plan's audit (run-all.sh passes this run's) |
 | `ledger.py` | The loader: `lines()`, `plan_lines()`, `long_rows()` (the schema's long form), `total()`, `account_key()`, `groups()` |
-| `test_ledger.py` | 26 tests: the reconciliations and identities below, the plan's totals, the allocations, the page. Run by `run-all.sh` (step 8h) |
+| `test_ledger.py` | 27 tests: the reconciliations and identities below, the plan's totals, the allocations, the page. Run by `run-all.sh` (step 8h) |
+| `fetch_usaspending.py` | Refreshes `usaspending-accounts.csv` from USASpending's API; run by hand |
 | `build_explorer.py`, `explorer-template.html` | The page's generator and its template (no figures in the template) |
 | `account-explorer.html` | The generated page. Never edit it by hand |
 
@@ -23,6 +24,7 @@ Data, in `models/data/budget/accounts/`:
 | `reconciliation.csv` | Per year and category: lines, bridges, ledger total, the adopted baseline and the difference (zero everywhere) | `build_ledger.py` |
 | `manifest.json` | Version, years, line counts and the sha256 of every input | `build_ledger.py` |
 | `policy-accounts.csv` | The explicit allocations of plan lines to accounts, each with its basis | by hand |
+| `usaspending-accounts.csv` | USASpending's obligations and gross outlays by federal account, FY2017-2026: within-account detail and the latest recorded year, never in a total (gross outlays include intragovernmental payments). Downloaded December 1, 2026 from `https://api.usaspending.gov/api/v2/agency/{code}/federal_account/` | `fetch_usaspending.py` (by hand; the build never calls a live host) |
 | `groups.csv` | Program groups: labeled groupings of whole accounts with a share and a basis (the seed for option C) | by hand |
 
 ## Sources
@@ -34,7 +36,7 @@ Data, in `models/data/budget/accounts/`:
 | Receipts | The adopted baseline's five receipt categories: CBO's history (FY2010-2025) and February projection (FY2026-2036) | Category level only in this build |
 | The plan | `legacy/sources/recovery-budget-audit.csv`, case `mixed`: the booked plan as the recovery-budget model reconciles it, line by line, FY2026-2056 | `booked_plan`, legal status `proposed` |
 
-All are US government works or the project's own outputs. USASpending's gross outlays are not used: they count intragovernmental payments and are not budget outlays (R24.1, "Risks").
+All are US government works or the project's own outputs. USASpending's figures (FY2017-2026, `usaspending-accounts.csv`) are shown on the explorer beside one account at a time and never added to a total: its outlays are gross, counting intragovernmental payments and not net of offsetting collections (R24.1, "Risks"). They are the only FY2026 figures by account until OMB's FY2028 Budget database.
 
 ## The key
 
@@ -69,9 +71,9 @@ Seven lines are allocated in this build, each to one account with a stated basis
 
 ## Not yet in this build
 
-- FY2026 by account: the accounts carry CBO's projection, with the FY2026 actuals as category bridges. OMB's database adds FY2026 actuals with the FY2028 Budget; USASpending's FY2026 figures are gross.
+- FY2026 net outlays by account: the accounts carry CBO's projection, with the FY2026 actuals as category bridges. OMB's database adds FY2026 actuals with the FY2028 Budget; meanwhile the explorer shows USASpending's FY2026 obligations and gross outlays per account, as detail.
 - Receipts by source below the five categories (CBO's revenue file 51138 is in `library/intake/2026-11-08/cbo/`), and tax expenditures beside them.
-- Years after FY2036 by account (CBO projects categories only); obligations, program activity and object class (USASpending, within-account detail only).
+- Years after FY2036 by account (CBO projects categories only); program activity and object class (USASpending File B, within-account detail only).
 - The June 2026 account vintage: moving the baseline to it is Espen's decision (board question 0c).
 
 ## Commands
