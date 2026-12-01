@@ -104,6 +104,7 @@ echo "== 8c4. fiscal path revision checks (stage G step 9: G23's debt goals, G24
 echo "== 8c4a. take-home views (R05/R06: the Gemini review's VAT scaling, Q1-Q4, the employer side and FAM-1)"; BUILD="$BUILD" python3 -W ignore::ResourceWarning "$BOOKINGS"/test_take_home_views.py 2>&1 | tail -1
 
 echo "== 8c5. health fund note check (stage G step 11: the account's note is what health_trust_fund.py builds from the booked case)"; BUILD="$BUILD" python3 -W ignore::ResourceWarning "$BOOKINGS"/test_health_trust_fund.py 2>&1 | tail -1
+echo "== 8c5a. household reconciliation (R04: every booked line against D3, the omitted lines added)"; BUILD="$BUILD" python3 -W ignore::ResourceWarning "$BOOKINGS"/test_household_reconciliation.py 2>&1 | tail -1
 
 echo "== 8c. health financing booking check (package E, unified contribution: DEC-2026-11-15-05 to -29)"; BUILD="$BUILD" python3 -W ignore::ResourceWarning "$BOOKINGS"/test_fiscal_health_financing.py 2>&1 | tail -1
 
