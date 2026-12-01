@@ -8,21 +8,21 @@
 
 ## 1. Headline numbers
 
-Current values from this run: general-fund claims $30.97T; top-end base $23.08T; ten-year gap $7.89T; gap after accepted options +3.38T; accepted revenue $3.21T; envelope borrowing $1.30T; legacy Senate floor days under F 172; legacy assumed floor-day budget 163; DEC ten-year general-fund deficit $4.22T; DEC total debt, 2056 190.6%; baseline debt, 2056 180.2%; incidence scenario Q, fourth quintile +$-59.
+Current values from this run: general-fund claims $30.97T; top-end base $23.13T; ten-year gap $7.84T; gap after accepted options +3.33T; accepted revenue $3.21T; envelope borrowing $1.30T; legacy Senate floor days under F 172; legacy assumed floor-day budget 163; DEC ten-year general-fund deficit $4.17T; DEC total debt, 2056 190.4%; baseline debt, 2056 180.2%; incidence scenario Q, fourth quintile +$-59.
 
 | File | Line | Figure | Quoted | This run |
 | --- | --- | --- | --- | --- |
-| legacy/domains/domain-revenue.md | 12 | ten-year gap | gap of **$5.87T** | $7.89T |
+| legacy/domains/domain-revenue.md | 12 | ten-year gap | gap of **$5.87T** | $7.84T |
 | legacy/domains/domain-revenue.md | 26 | general-fund claims | $11.72T claims | $30.97T |
 | legacy/domains/domain-revenue.md | 302 | incidence scenario Q, fourth quintile | fourth quintile nets about +$1,139 | +$-59 |
 | legacy/governing/project-2050-governing-decisions.md | 100 | incidence scenario Q, fourth quintile | fourth quintile nets about +$1,139 | +$-59 |
-| legacy/governing/project-2050-governing-decisions.md | 104 | ten-year gap | a $5.87T gap | $7.89T |
-| legacy/governing/project-2050-governing-decisions.md | 104 | top-end base | against a $5.85T top-end base | $23.08T |
+| legacy/governing/project-2050-governing-decisions.md | 104 | ten-year gap | a $5.87T gap | $7.84T |
+| legacy/governing/project-2050-governing-decisions.md | 104 | top-end base | against a $5.85T top-end base | $23.13T |
 | legacy/index/revenue-assignment-audit.md | 72 | general-fund claims | $11.72T of claims | $30.97T |
 | legacy/index/revenue-assignment-audit.md | 118 | general-fund claims | $11.72T of claims | $30.97T |
 | legacy/index/revenue-assignment-audit.md | 176 | incidence scenario Q, fourth quintile | fourth quintile at about +$1,139 | +$-59 |
-| legacy/index/revenue-assignment-audit.md | 180 | ten-year gap | gap $5.87T | $7.89T |
-| legacy/index/revenue-assignment-audit.md | 180 | top-end base | base $5.85T | $23.08T |
+| legacy/index/revenue-assignment-audit.md | 180 | ten-year gap | gap $5.87T | $7.84T |
+| legacy/index/revenue-assignment-audit.md | 180 | top-end base | base $5.85T | $23.13T |
 
 In dated passages (an "after X" note or a saved state). Usually history to leave alone, sometimes a state line to refresh or mark as dated:
 
@@ -30,7 +30,7 @@ In dated passages (an "after X" note or a saved state). Usually history to leave
 | --- | --- | --- | --- | --- |
 | legacy/index/revenue-assignment-audit.md | 134 | envelope borrowing | $1.15T of borrowing | $1.30T |
 | legacy/index/revenue-assignment-audit.md | 134 | general-fund claims | claims of $11.10T | $30.97T |
-| legacy/index/revenue-assignment-audit.md | 134 | ten-year gap | gap of $5.12T | $7.89T |
+| legacy/index/revenue-assignment-audit.md | 134 | ten-year gap | gap of $5.12T | $7.84T |
 
 ## 2. IDs
 
@@ -152,7 +152,7 @@ For each ledger row with a cost, the domain file's lines that name the ID are se
 | LAB-18T | 0.0016 | legacy/domains/domain-revenue.md | no dollar figure next to the ID | — |  |
 | LAB-2P | 0.0004 | legacy/domains/domain-revenue.md | no dollar figure next to the ID | — |  |
 | G8P | -0.0161 | legacy/domains/domain-revenue.md | no dollar figure next to the ID | — |  |
-| G31P | -0.0819 | legacy/domains/domain-revenue.md | no dollar figure next to the ID | — | Times the decided rows; changes no rate, base or later year. FY2029 receipts (+$200.9B) are fiscal-fy2029.csv's row; H1a's extra FY2030 receipts (+$12.4B) go to HI (funds-parameters.csv hi_h1a_bn) |
+| G31P | -0.0361 | legacy/domains/domain-revenue.md | no dollar figure next to the ID | — | Times the decided rows; changes no rate, base or later year. FY2029 receipts (+$200.9B) are fiscal-fy2029.csv's row; H1a's extra FY2030 receipts (+$12.4B) go to HI (funds-parameters.csv hi_h1a_bn) |
 
 ## 5. Scaled figures
 

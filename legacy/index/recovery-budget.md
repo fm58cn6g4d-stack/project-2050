@@ -6,19 +6,19 @@
 
 | Case | Debt/GDP 2039 | Debt/GDP 2056 | Deficit/GDP 2056 | Stable debt ratio 2045–56? | Broad-income rate needed, total points |
 | --- | ---: | ---: | ---: | --- | ---: |
-| mixed | 115.4% | 111.3% | 3.71% | True | 0.00 |
-| mixed_before_settlement | 125.6% | 162.2% | 8.10% | False | — |
-| larger_payroll | 116.7% | 116.5% | 4.12% | False | 0.44 |
-| mixed_downside | 120.6% | 127.4% | 4.97% | False | 2.34 |
-| mixed_all_debt_rate_plus1 | 122.8% | 140.2% | 6.13% | False | 3.18 |
-| mixed_no_macro_translation | 115.3% | 110.2% | 3.60% | True | — |
-| mixed_leave_admin_high | 115.5% | 111.5% | 3.70% | True | — |
-| mixed_ssa_medicare_all_hi | 115.4% | 111.3% | 3.71% | True | — |
-| mixed_ssa_medicare_all_smi | 115.4% | 111.2% | 3.71% | True | — |
-| mixed_reserve_corridor | 115.4% | 111.3% | 3.71% | True | — |
-| mixed_corridor_downside | 120.6% | 127.4% | 4.97% | False | — |
-| mixed_legacy_education_floor | 115.5% | 111.4% | 3.72% | True | — |
-| mixed_larger_credit | 130.0% | 166.7% | 8.22% | False | — |
+| mixed | 115.3% | 111.1% | 3.70% | True | 0.00 |
+| mixed_before_settlement | 125.5% | 162.1% | 8.10% | False | — |
+| larger_payroll | 116.5% | 116.4% | 4.12% | False | 0.43 |
+| mixed_downside | 120.4% | 127.3% | 4.97% | False | 2.34 |
+| mixed_all_debt_rate_plus1 | 122.7% | 140.1% | 6.12% | False | 3.17 |
+| mixed_no_macro_translation | 115.2% | 110.1% | 3.59% | True | — |
+| mixed_leave_admin_high | 115.4% | 111.3% | 3.69% | True | — |
+| mixed_ssa_medicare_all_hi | 115.3% | 111.1% | 3.70% | True | — |
+| mixed_ssa_medicare_all_smi | 115.3% | 111.1% | 3.70% | True | — |
+| mixed_reserve_corridor | 115.3% | 111.1% | 3.70% | True | — |
+| mixed_corridor_downside | 120.4% | 127.3% | 4.97% | False | — |
+| mixed_legacy_education_floor | 115.4% | 111.3% | 3.71% | True | — |
+| mixed_larger_credit | 129.9% | 166.6% | 8.22% | False | — |
 
 The last column is the total broad-tier rate required under this static tax-yield proxy, replacing the proposed two-point broad tier, with the high tier unchanged. It is not a tax score.
 
@@ -36,11 +36,11 @@ The last column is the total broad-tier rate required under this static tax-yiel
 | Fixed-grant comparison, FY | Current-law revenue | Current-law primary spending | Total revenue | Total spending | Net interest | Deficit | Debt/GDP |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2029 | 6261 | 7015 | 6462 | 8649 | 1346 | 2187 | 107.6% |
-| 2030 | 6534 | 7364 | 7488 | 9629 | 1455 | 2141 | 109.3% |
-| 2035 | 7898 | 8732 | 12772 | 14862 | 1924 | 2090 | 111.7% |
-| 2039 | 9294 | 10409 | 15557 | 18110 | 2330 | 2554 | 115.4% |
-| 2045 | 11831 | 13205 | 20363 | 22816 | 2938 | 2453 | 114.2% |
-| 2056 | 17910 | 20097 | 30803 | 34352 | 4239 | 3549 | 111.3% |
+| 2030 | 6534 | 7364 | 7534 | 9628 | 1455 | 2094 | 109.2% |
+| 2035 | 7898 | 8732 | 12772 | 14860 | 1922 | 2088 | 111.6% |
+| 2039 | 9294 | 10409 | 15557 | 18108 | 2327 | 2551 | 115.3% |
+| 2045 | 11831 | 13205 | 20363 | 22812 | 2935 | 2450 | 114.1% |
+| 2056 | 17910 | 20097 | 30803 | 34347 | 4234 | 3544 | 111.1% |
 
 Totals above are $B, not $T. The audit CSV exposes every increment and matched gross-up. Internal fund grants do not appear as new external resources.
 
