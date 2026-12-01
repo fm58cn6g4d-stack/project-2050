@@ -46,6 +46,16 @@ class Insights(unittest.TestCase):
         self.assertAlmostEqual(X.real(s, 2026), s[X.I[2026]], places=6)   # FY2026 dollars
         self.assertAlmostEqual(X.pct(s, 2024), 100 * s[X.I[2024]] / (X.base[2024]["gdp"] * 1000), delta=0.001)
 
+    def test_new_money_outlays_do_not_exceed_new_authority(self):
+        # Homeland Security's FY2025 new mandatory money: projected outlays of it cannot exceed the new authority.
+        ba = out = 0.0
+        for a, added, outs in INS.new_money_2025(X):
+            if a[2].startswith("Department of Homeland"):
+                ba += added
+                out += sum(outs[X.I[y]] for y in range(2026, 2036))
+        self.assertGreater(ba, 0)
+        self.assertLessEqual(out, ba * 1.001)
+
 
 if __name__ == "__main__":
     unittest.main()
