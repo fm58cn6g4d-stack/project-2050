@@ -96,6 +96,17 @@ def mod_category_omb(bea, subfunction, fed_account):
     return "out_other_mandatory"
 
 
+def federal_account_of_cbo(tin):
+    """Agency plus main account (e.g. 075-0512), the key that joins CBO's projection to OMB's history.
+    CBO's receipt and placeholder lines (transmittal code 8 or 9, or main account 9999) reuse one prefix
+    for unrelated programs (020-9992 holds EPA fees and Medicare Part D receipts), so they keep their
+    full code and are never merged by prefix (Codex on #544)."""
+    parts = tin.split("-")
+    if parts[2] != "0" or parts[1] == "9999":
+        return ""
+    return tin[:8]
+
+
 def bea_of_cbo(r):
     if r["category"] == "Net Interest":
         return "net_interest"
@@ -144,7 +155,7 @@ def cbo_lines():
         r, bea = a["r"], bea_of_cbo(a["r"])
         legal = ("baseline_extrapolation" if bea == "discretionary" else "permanent_law")
         common = dict(status="current_law_projection", legal_status=legal, source_id="CBO-51142",
-                      source_vintage="2026-02", account_id=r["tin"], federal_account=r["tin"][:8],
+                      source_vintage="2026-02", account_id=r["tin"], federal_account=federal_account_of_cbo(r["tin"]),
                       bea_category=bea, cbo_category=r["category"], mod_category=mod_category_cbo(r),
                       function=r["function_code"], subfunction=r["subfunction_code"], agency=r["agency"],
                       bureau=r["bureau"], title=r["title"],

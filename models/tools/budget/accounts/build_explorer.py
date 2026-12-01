@@ -23,6 +23,7 @@ import build_ledger as BL   # noqa: E402
 
 TEMPLATE = os.path.join(HERE, "explorer-template.html")
 OUT = os.path.join(HERE, "account-explorer.html")
+USASPENDING = os.path.join(L.HAND, "usaspending-accounts.csv")   # committed copy (fetch_usaspending.py)
 YEARS = BL.YEARS
 BEA_LABEL = {"discretionary": "Discretionary", "mandatory": "Mandatory", "net_interest": "Net interest"}
 
@@ -127,6 +128,13 @@ def explorer_data():
     labels = {c["category"]: c["label"] for c in D.categories("baseline")}
     receipts = L.total(L.lines("receipt"))
     m = json.load(open(os.path.join(L.DIR, "manifest.json")))
+    usa = collections.defaultdict(list)       # gross, within-account detail: never added to a total
+    if os.path.exists(USASPENDING):
+        with open(USASPENDING, newline="") as f:
+            for r in csv.DictReader(f):
+                usa[r["federal_account"]].append([int(r["fiscal_year"]), int(round(float(r["obligations"]))),
+                                                  int(round(float(r["gross_outlays"])))])
+    shown = {a[0].split(":")[0] for a in rows}
     # The booked plan's change in net interest (the debt engine's interest on the plan's path less its
     # interest on current law; recovery-budget-paths.csv, case "mixed"): a named line in the all-accounts
     # view, so "with the plan" is the whole plan, not primary changes with interest held at current law.
@@ -147,6 +155,7 @@ def explorer_data():
         "totals": {"outlays": _arr({y: base[y]["out_total"] * 1000 for y in YEARS}),
                    "receipts": _arr(receipts)},
         "plan_policies_allocated": sorted(set(plan_lines)),
+        "usaspending": {k: sorted(v) for k, v in sorted(usa.items()) if k in shown},
     }
 
 

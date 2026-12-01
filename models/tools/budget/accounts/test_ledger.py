@@ -53,6 +53,19 @@ class Build(unittest.TestCase):
         self.assertEqual(max(withcat.values()), 1)
         self.assertEqual(len(L.lines("outlay", "current_law_projection")), 1979)
 
+    def test_receipt_pseudo_accounts_keep_their_own_key(self):
+        """CBO's receipt and placeholder lines are keyed by their full code: unrelated programs that share
+        an agency-and-account prefix never merge into one account (Codex on #544: 020-9992)."""
+        by_key = collections.defaultdict(set)
+        for l in L.lines("outlay", "current_law_projection"):
+            by_key[L.account_key(l)].add(l["account_id"])
+            parts = l["account_id"].split("-")
+            if parts[2] != "0" or parts[1] == "9999":
+                self.assertEqual(l["federal_account"], "", l["line_id"])
+        merged = {k: v for k, v in by_key.items() if len({c[:8] + c[8:].split("-")[1] for c in v}) > 1}
+        self.assertFalse(merged, merged)
+        self.assertNotIn("020-9992:mandatory", by_key)
+
     def test_actuals_and_projections_never_share_a_line(self):
         for l in L.lines():
             ys = set(l["values"])
@@ -302,6 +315,20 @@ class Explorer(unittest.TestCase):
             if y in wf:
                 s = sum((a[10][i] or 0) for a in d["accounts"] if a[10]) + d["unallocated_plan"][i] + d["plan_interest_change"][i]
                 self.assertAlmostEqual(s, float(wf[y]["total_spending_bn"]) * 1000, delta=20, msg="FY%d" % y)
+
+    def test_usaspending_is_detail_only(self):
+        """USASpending's gross figures sit beside the accounts, never in a ledger line or a total:
+        no ledger or plan line cites it, and the page keeps it in its own block."""
+        for l in L.lines() + L.plan_lines():
+            self.assertNotIn("USASPENDING", l["source_id"].upper(), l["line_id"])
+        usa = self.data["usaspending"]
+        self.assertTrue(usa)
+        for fa, rows in usa.items():
+            self.assertTrue(all(2017 <= r[0] <= 2026 for r in rows), fa)
+        # gross exceeds net: USASpending's FY2025 gross outlays are above OMB's FY2025 budget outlays
+        with open(self.BE.USASPENDING, newline="") as f:
+            gross25 = sum(float(r["gross_outlays"]) for r in csv.DictReader(f) if r["fiscal_year"] == "2025")
+        self.assertGreater(gross25, L.total(L.lines("outlay", "actual"))[2025])
 
     def test_every_group_member_is_on_the_page(self):
         keys = {a[0] for a in self.data["accounts"]}
