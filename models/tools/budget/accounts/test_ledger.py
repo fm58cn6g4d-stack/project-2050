@@ -258,6 +258,25 @@ class Explorer(unittest.TestCase):
             target = BASE[y]["out_total"] * 1000
             self.assertLess(abs(s - target), 2e-4 * target, "FY%d: %s against %s" % (y, s, target))
 
+    def test_category_and_function_slices_match_the_ledger(self):
+        """A category or function filter on the page sums slices, never whole split accounts (Codex on
+        #544): the page's slices by category and by function equal the ledger's lines, every year."""
+        d, Y = self.data, self.data["meta"]["years"]
+        page = collections.defaultdict(float)
+        for a in d["accounts"]:
+            sl = a[12] or [[a[4][0], a[6][0], a[8], a[9], a[10]]]
+            for f, c, out, ba, plan in sl:
+                for i, y in enumerate(Y):
+                    page[("cat", c, y)] += out[i] or 0
+                    page[("fn", f, y)] += out[i] or 0
+        for key, by in (("cat", "mod_category"), ("fn", "function")):
+            for status in ("actual", "current_law_projection"):
+                led = L.total(L.lines("outlay", status), by=by)
+                for (k, y), v in led.items():
+                    self.assertLess(abs(page[(key, k, y)] - v), 300, "%s %s FY%d" % (key, k, y))
+        # Codex's example: Medicare's category in FY2030 is $1.356T, not the $2.28T of whole split accounts
+        self.assertAlmostEqual(page[("cat", "out_medicare_net", 2030)], BASE[2030]["out_medicare_net"] * 1000, delta=300)
+
     def test_plan_on_page_is_the_booked_plan(self):
         d, Y = self.data, self.data["meta"]["years"]
         out = L.total(L.plan_lines("policy_outlay"))
