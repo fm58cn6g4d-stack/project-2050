@@ -50,7 +50,7 @@ Acceptance requires: detailed lines reconcile to annual totals; authority/outlay
 | Step | Deliverable | Dependency / boundary |
 | --- | --- | --- |
 | R24.1 | Inventory current sources, account/revenue detail, vintages, legal status and missing coverage; define the crosswalk/schema | Reuse the existing toolkit before new research |
-| R24.2 | Reconciled actual/enacted/projected baseline and detailed spending/revenue ledgers | Source retrieval and reconciliation first; baseline adoption only through its existing route |
+| R24.2 | Reconciled actual/enacted/projected baseline and detailed spending/revenue ledgers | Source retrieval and reconciliation first; baseline adoption only through its existing route. First build (option B, December 2026; #544): `models/tools/budget/accounts/`: account ledger FY2010–2036 with named bridges, the booked plan itemized by line, and a minimal account explorer. Receipts are at category level so far |
 | R24.3 | Policy-to-account changes, authority/outlay paths and receipt interactions; annual/decade reconciliation | Use R22's FY2029 bridge as the first concrete application; do not delay already-authorized relief until a complete explorer exists |
 | R24.4 | Interactive explorer over the reconciled model, with exports and reproducible scenarios | Reuse the toolkit/front-door design; historical chat widgets are prototypes, not the complete implementation |
 | R24.5 | Separate model/interface review, coverage audit, documentation and release assessment | Existing stage-H/publication approval requirements remain in force |
