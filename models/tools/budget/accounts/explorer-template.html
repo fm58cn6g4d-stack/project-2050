@@ -110,7 +110,13 @@ tr.focus td{background:var(--hl)}
 <script>
 const DATA=/*__DATA__*/null;
 const Y=DATA.meta.years, HL=DATA.meta.hist_last, IY=y=>Y.indexOf(y);
-const A=DATA.accounts.map(r=>({key:r[0],title:r[1],agency:r[2],bureau:r[3],func:r[4],bea:r[5],cat:r[6],src:r[7],out:r[8],ba:r[9],plan:r[10],pol:r[11]}));
+const A=DATA.accounts.map(r=>({key:r[0],title:r[1],agency:r[2],bureau:r[3],funcs:r[4],bea:r[5],cats:r[6],src:r[7],out:r[8],ba:r[9],plan:r[10],pol:r[11],
+  slices:(r[12]||[[r[4][0],r[6][0],r[8],r[9],r[10]]]).map(s=>({func:s[0],cat:s[1],out:s[2],ba:s[3],plan:s[4]}))}));
+// An account split across budget functions or baseline categories keeps each slice: a function or category
+// filter sums only the matching slices, so no amount moves between classifications.
+function sliceOk(s){return (!S.func||s.func===S.func)&&(!S.cat||s.cat===S.cat);}
+function vals(a,m){if(!S.func&&!S.cat)return a[m];const n=Y.length,o=Array(n).fill(null);let any=false;
+  for(const s of a.slices){if(!sliceOk(s)||!s[m])continue;any=true;s[m].forEach((v,i)=>{if(v!==null)o[i]=(o[i]||0)+v;});}return any?o:null;}
 const BYKEY=new Map(A.map(a=>[a.key,a]));
 const CATL=new Map(DATA.categories);
 const BEAL={discretionary:"Discretionary",mandatory:"Mandatory",net_interest:"Net interest"};
@@ -118,7 +124,7 @@ const S={q:"",group:"",agency:"",func:"",bea:"",cat:"",measure:"out",unit:"nom",
 const $=id=>document.getElementById(id);
 function opts(sel,vals){for(const [v,l] of vals){const o=document.createElement("option");o.value=v;o.textContent=l;sel.appendChild(o);}}
 opts($("agency"),[...new Set(A.map(a=>a.agency))].filter(Boolean).sort().map(v=>[v,v]));
-opts($("func"),[...new Set(A.map(a=>a.func))].filter(Boolean).sort().map(v=>[v,v]));
+opts($("func"),[...new Set(A.flatMap(a=>a.funcs))].filter(Boolean).sort().map(v=>[v,v]));
 opts($("cat"),DATA.categories);
 opts($("group"),DATA.groups.map(g=>[g.id,g.label]));
 $("status").textContent="Ledger version "+DATA.meta.version+". Baseline: "+DATA.meta.baseline+". Amounts in millions of dollars, rounded.";
@@ -127,19 +133,19 @@ function noFilter(){return !S.q&&!S.group&&!S.agency&&!S.func&&!S.bea&&!S.cat}
 function members(){
   if(S.group){const g=DATA.groups.find(g=>g.id===S.group);return g.members.filter(m=>BYKEY.has(m[0])).map(m=>[BYKEY.get(m[0]),m[1]]);}
   const q=S.q.toLowerCase();
-  return A.filter(a=>(!q||a.title.toLowerCase().includes(q)||a.key.includes(q)||a.bureau.toLowerCase().includes(q))&&(!S.agency||a.agency===S.agency)&&(!S.func||a.func===S.func)&&(!S.bea||a.bea===S.bea)&&(!S.cat||a.cat===S.cat)).map(a=>[a,1]);
+  return A.filter(a=>(!q||a.title.toLowerCase().includes(q)||a.key.includes(q)||a.bureau.toLowerCase().includes(q))&&(!S.agency||a.agency===S.agency)&&(!S.bea||a.bea===S.bea)&&a.slices.some(sliceOk)).map(a=>[a,1]);
 }
 function series(){
   // returns {label, base:[...], change:[...]|null, note}
   const n=Y.length, base=Array(n).fill(null), change=Array(n).fill(null);
   const add=(arr,i,v)=>{if(v===null||v===undefined)return;arr[i]=(arr[i]||0)+v;};
   let label, note="";
-  if(S.focus){const a=BYKEY.get(S.focus);label=a.title+" ("+a.key.replace(":"," · ")+")";
-    a[S.measure].forEach((v,i)=>add(base,i,v)); if(S.measure==="out"&&a.plan)a.plan.forEach((v,i)=>add(change,i,v));
+  if(S.focus){const a=BYKEY.get(S.focus);label=a.title+" ("+a.key.replace(":"," · ")+")"+(a.slices.length>1&&(S.func||S.cat)?", the part in the chosen function or category":"");
+    (vals(a,S.measure)||[]).forEach((v,i)=>add(base,i,v)); if(S.measure==="out")(vals(a,"plan")||[]).forEach((v,i)=>add(change,i,v));
     note="One account. "+(a.pol.length?"Plan lines on it: "+a.pol.join(", ")+".":"No booked plan change is allocated to this account.");
   } else {
     const ms=members();
-    for(const [a,sh] of ms){a[S.measure].forEach((v,i)=>add(base,i,v===null?null:v*sh)); if(S.measure==="out"&&a.plan)a.plan.forEach((v,i)=>add(change,i,v===null?null:v*sh));}
+    for(const [a,sh] of ms){(vals(a,S.measure)||[]).forEach((v,i)=>add(base,i,v===null?null:v*sh)); if(S.measure==="out")(vals(a,"plan")||[]).forEach((v,i)=>add(change,i,v===null?null:v*sh));}
     if(noFilter()){label=S.measure==="out"?"All federal outlays":"All budget authority";
       if(S.measure==="out"){for(const b of DATA.bridges)b.v.forEach((v,i)=>add(base,i,v));DATA.unallocated_plan.forEach((v,i)=>add(change,i,v));
         note="Every account plus the named adjustments to the project's baseline, and the whole booked plan (allocated or not).";}
@@ -205,11 +211,12 @@ function draw(){
 }
 function nice(r){const e=Math.pow(10,Math.floor(Math.log10(r||1))),f=r/e;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*e;}
 function list(){
-  const ms=members().map(m=>m[0]).sort((a,b)=>Math.abs(b[S.measure][IY(2026)]||b[S.measure][IY(2025)]||0)-Math.abs(a[S.measure][IY(2026)]||a[S.measure][IY(2025)]||0));
+  const mv=a=>{const v=vals(a,S.measure)||[];return Math.abs(v[IY(2026)]||v[IY(2025)]||0);};
+  const ms=members().map(m=>m[0]).sort((a,b)=>mv(b)-mv(a));
   const cols=[2019,2024,2026,2030];
   let h='<thead><tr><th>Account</th><th>Agency</th><th>Type</th>'+cols.map(c=>'<th class="n">FY'+c+'</th>').join("")+'<th class="n">Plan change FY2030</th><th></th></tr></thead><tbody>';
-  for(const a of ms.slice(0,S.limit)){const v=a[S.measure].map(conv);
-    h+='<tr'+(a.key===S.focus?' class="focus"':'')+'><td>'+esc(a.title)+'<br><span class="small">'+a.key.replace(":"," · ")+' · '+esc(CATL.get(a.cat)||"")+'</span></td><td>'+esc(a.agency)+'</td><td>'+(BEAL[a.bea]||a.bea)+'</td>'+cols.map(c=>'<td class="n">'+fmt(v[IY(c)])+'</td>').join("")+'<td class="n">'+(a.plan&&S.measure==="out"?fmtc(conv(a.plan[IY(2030)],IY(2030))):"–")+'</td><td><button type="button" data-k="'+a.key+'">'+(a.key===S.focus?"Shown":"Show")+'</button></td></tr>';}
+  for(const a of ms.slice(0,S.limit)){const v=(vals(a,S.measure)||Array(Y.length).fill(null)).map(conv), pl=vals(a,"plan");
+    h+='<tr'+(a.key===S.focus?' class="focus"':'')+'><td>'+esc(a.title)+'<br><span class="small">'+a.key.replace(":"," · ")+' · '+esc(a.cats.map(c=>CATL.get(c)||c).join("; "))+(a.slices.length>1&&(S.func||S.cat)?" (matching part only)":"")+'</span></td><td>'+esc(a.agency)+'</td><td>'+(BEAL[a.bea]||a.bea)+'</td>'+cols.map(c=>'<td class="n">'+fmt(v[IY(c)])+'</td>').join("")+'<td class="n">'+(pl&&S.measure==="out"?fmtc(conv(pl[IY(2030)],IY(2030))):"–")+'</td><td><button type="button" data-k="'+a.key+'">'+(a.key===S.focus?"Shown":"Show")+'</button></td></tr>';}
   $("list").innerHTML=h+'</tbody>';
   $("listnote").textContent=ms.length.toLocaleString()+" matching account"+(ms.length===1?"":"s")+", largest first"+(ms.length>S.limit?"; showing "+S.limit:"")+". Choose one to chart it alone.";
   $("more").style.display=ms.length>S.limit?"":"none";
@@ -224,7 +231,7 @@ $("dl-series-csv").onclick=()=>{const c=window._current;let t="fiscal_year,statu
   dl("account-explorer-series.csv","# "+c.sr.label+" | "+JSON.stringify(selection())+" | ledger "+DATA.meta.version+"\n"+t,"text/csv");};
 $("dl-series-json").onclick=()=>{const c=window._current;dl("account-explorer-series.json",JSON.stringify({label:c.sr.label,note:c.sr.note,selection:selection(),ledger_version:DATA.meta.version,baseline:DATA.meta.baseline,years:Y,hist_last:HL,current_law:c.b,with_plan:c.p},null,1),"application/json");};
 $("dl-list-csv").onclick=()=>{const ms=members();let t="account_key,title,agency,bureau,function,type,baseline_category,share,measure,"+Y.map(y=>"FY"+y).join(",")+",plan_change_"+Y.filter(y=>y>HL).map(y=>"FY"+y).join(",plan_change_")+"\n";
-  for(const [a,sh] of ms){t+=[a.key,a.title,a.agency,a.bureau,a.func,a.bea,a.cat,sh,S.measure==="out"?"outlays":"budget_authority"].map(csvq).join(",")+","+a[S.measure].map(v=>v===null?"":v).join(",")+","+Y.filter(y=>y>HL).map(y=>a.plan&&S.measure==="out"?a.plan[IY(y)]:"").join(",")+"\n";}
+  for(const [a,sh] of ms){const v=vals(a,S.measure)||Array(Y.length).fill(null), pl=vals(a,"plan");t+=[a.key,a.title,a.agency,a.bureau,S.func||a.funcs.join(" "),a.bea,S.cat||a.cats.join(" "),sh,S.measure==="out"?"outlays":"budget_authority"].map(csvq).join(",")+","+v.map(x=>x===null?"":x).join(",")+","+Y.filter(y=>y>HL).map(y=>pl&&S.measure==="out"?pl[IY(y)]:"").join(",")+"\n";}
   dl("account-explorer-accounts.csv","# USD million, nominal | "+JSON.stringify(selection())+" | ledger "+DATA.meta.version+"\n"+t,"text/csv");};
 for(const id of ["agency","func","bea","cat","group"])$(id).addEventListener("change",e=>{S[id]=e.target.value;S.focus=null;S.limit=60;
   if(id==="group"&&S.group){Object.assign(S,{q:"",agency:"",func:"",bea:"",cat:""});for(const k of ["q","agency","func","bea","cat"])$(k).value="";}

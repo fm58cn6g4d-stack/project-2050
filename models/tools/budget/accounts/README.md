@@ -10,7 +10,7 @@ Role: the account-level layer of the federal budget model (`MOD-budget`): a vers
 | --- | --- |
 | `build_ledger.py` | Writes the ledger, the reconciliation table, the policy layer and the manifest to `models/data/budget/accounts/`. `--check` compares instead; `--audit FILE` reads another copy of the plan's audit (run-all.sh passes this run's) |
 | `ledger.py` | The loader: `lines()`, `plan_lines()`, `long_rows()` (the schema's long form), `total()`, `account_key()`, `groups()` |
-| `test_ledger.py` | 26 tests: the reconciliations and identities below, the plan's totals, the allocations, the page. Run by `run-all.sh` (step 8h) |
+| `test_ledger.py` | 27 tests: the reconciliations and identities below, the plan's totals, the allocations, the page. Run by `run-all.sh` (step 8h) |
 | `build_explorer.py`, `explorer-template.html` | The page's generator and its template (no figures in the template) |
 | `account-explorer.html` | The generated page. Never edit it by hand |
 

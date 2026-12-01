@@ -38,28 +38,33 @@ def explorer_data():
     for l in lines:
         if l["status"] == "current_law_projection" and l["federal_account"]:
             agency_by_tac.setdefault(l["federal_account"][:3], l["agency"])
+    def slice_of(a, func, cat):
+        k = (func, cat)
+        if k not in a["slices"]:
+            a["slices"][k] = {"out": collections.defaultdict(float), "ba": collections.defaultdict(float),
+                              "plan": collections.defaultdict(float)}
+        return a["slices"][k]
+
     for l in lines:
         if l["status"] == "bridge" or l["kind"] == "receipt":
             continue
         key = L.account_key(l)
         a = accounts.get(key)
         if a is None:
-            a = accounts[key] = {"key": key, "title": "", "agency": "", "bureau": "", "function": "",
-                                 "bea": l["bea_category"], "cat": "", "src": set(),
-                                 "out": collections.defaultdict(float), "ba": collections.defaultdict(float),
-                                 "plan": collections.defaultdict(float), "policies": set()}
+            a = accounts[key] = {"key": key, "title": "", "agency": "", "bureau": "", "bea": l["bea_category"],
+                                 "src": set(), "slices": collections.OrderedDict(), "policies": set()}
         proj = l["status"] == "current_law_projection"
         if proj or not a["title"]:
-            a["title"], a["bureau"], a["function"] = l["title"], l["bureau"], l["function"]
+            a["title"], a["bureau"] = l["title"], l["bureau"]
             a["agency"] = agency_by_tac.get(l["federal_account"][:3], l["agency"]) if l["federal_account"] else l["agency"]
-        if proj or not a["cat"]:
-            a["cat"] = l["mod_category"]
         a["src"].add("CBO" if proj else "OMB")
-        tgt = a["out"] if l["kind"] == "outlay" else a["ba"]
+        # An account can span budget functions and baseline categories (CBO splits it into lines; OMB by
+        # subfunction): each (function, category) slice keeps its own amounts, so filters never move money
+        # between classifications (Codex on #544).
+        tgt = slice_of(a, l["function"], l["mod_category"])["out" if l["kind"] == "outlay" else "ba"]
         for y, v in l["values"].items():
             tgt[y] += v
-    stem_key = {l["line_id"][:-4]: L.account_key(l) for l in lines
-                if l["status"] == "current_law_projection" and l["kind"] == "outlay"}
+    stems = {l["line_id"][:-4]: l for l in lines if l["status"] == "current_law_projection" and l["kind"] == "outlay"}
     unalloc = collections.defaultdict(float)
     plan_lines = []
     for p in L.plan_lines("policy_outlay"):
@@ -68,24 +73,40 @@ def explorer_data():
                 if y <= BL.PROJ_LAST:
                     unalloc[y] += v
             continue
-        key = stem_key[p["line_id"][len("PLAN-%s-" % p["policy_id"]):]]
-        a = accounts[key]
+        st = stems[p["line_id"][len("PLAN-%s-" % p["policy_id"]):]]
+        a = accounts[L.account_key(st)]
         a["policies"].add(p["policy_id"])
+        tgt = slice_of(a, st["function"], st["mod_category"])["plan"]
         for y, v in p["values"].items():
             if y <= BL.PROJ_LAST:
-                a["plan"][y] += v
+                tgt[y] += v
         plan_lines.append(p["policy_id"])
     bridges = []
     for l in lines:
         if l["status"] == "bridge" and l["kind"] == "outlay":
             bridges.append({"id": l["line_id"], "title": l["title"], "cat": l["mod_category"], "v": _arr(l["values"])})
+
+    def summed(sl, m):
+        out = collections.defaultdict(float)
+        for x in sl:
+            for y, v in x[m].items():
+                out[y] += v
+        return out
+
     rows = []
     for a in accounts.values():
-        if not any(abs(v) >= 0.5 for v in list(a["out"].values()) + list(a["ba"].values())):
+        sl = list(a["slices"].values())
+        out, ba, plan = summed(sl, "out"), summed(sl, "ba"), summed(sl, "plan")
+        if not any(abs(v) >= 0.5 for v in list(out.values()) + list(ba.values())):
             continue
-        rows.append([a["key"], a["title"], a["agency"], a["bureau"], a["function"], a["bea"], a["cat"],
-                     "+".join(sorted(a["src"])), _arr(a["out"]), _arr(a["ba"]),
-                     _arr(a["plan"]) if a["plan"] else None, sorted(a["policies"])])
+        keys = list(a["slices"])
+        slices = None
+        if len(keys) > 1:
+            slices = [[f, c, _arr(x["out"]), _arr(x["ba"]), _arr(x["plan"]) if x["plan"] else None]
+                      for (f, c), x in a["slices"].items()]
+        rows.append([a["key"], a["title"], a["agency"], a["bureau"], sorted({f for f, _ in keys}), a["bea"],
+                     sorted({c for _, c in keys}), "+".join(sorted(a["src"])), _arr(out), _arr(ba),
+                     _arr(plan) if plan else None, sorted(a["policies"]), slices])
     rows.sort(key=lambda r: -abs(r[8][YEARS.index(2026)] or r[8][YEARS.index(2025)] or 0))
     groups = collections.OrderedDict()
     for g in L.groups():
