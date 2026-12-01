@@ -137,6 +137,8 @@ echo "== 8h. account ledger and explorer (R24.2): this run's plan audit, then th
 python3 "$TOOLS"/budget/accounts/build_ledger.py --audit "$BUILD/recovery-budget-audit.csv" --out "$BUILD/accounts"
 P2050_LEDGER_DIR="$BUILD/accounts" python3 "$TOOLS"/budget/accounts/build_explorer.py --out "$BUILD/account-explorer.html"
 python3 -W ignore::ResourceWarning "$TOOLS"/budget/accounts/test_ledger.py 2>&1 | tail -1
+echo "== 8h2. account trajectory insights (R24): the note's generated blocks against the committed ledger"
+python3 -W ignore::ResourceWarning "$TOOLS"/budget/accounts/test_insights.py 2>&1 | tail -1
 
 OUT=(
   'climate-ledger-integration.md|legacy/sources/climate-ledger-integration.md'

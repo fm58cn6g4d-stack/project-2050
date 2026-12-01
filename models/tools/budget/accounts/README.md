@@ -14,6 +14,7 @@ Role: the account-level layer of the federal budget model (`MOD-budget`): a vers
 | `fetch_usaspending.py` | Refreshes `usaspending-accounts.csv` from USASpending's API; run by hand |
 | `build_explorer.py`, `explorer-template.html` | The page's generator and its template (no figures in the template) |
 | `account-explorer.html` | The generated page. Never edit it by hand |
+| `insights.py`, `test_insights.py` | Computes every figure in `dossiers/foundations/fair-financing/notes/account-trajectory-insights.md` from the committed ledger and writes its generated blocks (`--write`; `--check`); the test fails if the note is stale. Run by `run-all.sh` (step 8h2) |
 
 Data, in `models/data/budget/accounts/`:
 
