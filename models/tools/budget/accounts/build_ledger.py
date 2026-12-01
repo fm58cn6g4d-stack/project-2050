@@ -12,7 +12,9 @@ OMB's public budget database (FY2027 Budget, April 2026), actual years FY2010-20
 budget authority by account. Receipts: the adopted baseline's five receipt categories. Bridges:
 FY2026 preliminary actuals, the tariff adjustments ADJ-T1 and ADJ-T2, and the gap between OMB's
 account history and CBO's historical categories. Every bridge is a named line with
-`residual_flag` = 1; nothing is spread over accounts.
+`residual_flag` = 1; nothing is spread over accounts. The account crosswalk (`crosswalk.csv`, R24.3b) sets
+`series_account` on OMB history lines where OMB and CBO number a program differently, splitting a line by
+shares where one OMB account became several CBO accounts; it moves no money between years or categories.
 
   python3 models/tools/budget/accounts/build_ledger.py                    # write to models/data/budget/accounts/
   python3 models/tools/budget/accounts/build_ledger.py --out DIR          # write somewhere else
@@ -29,7 +31,7 @@ sys.path.insert(0, BUDGET)
 import data as D            # noqa: E402  the budget data layer's loader (adopted baseline, categories)
 import build_data as B      # noqa: E402  its stdlib xlsx reader
 
-VERSION = "0.1.0"
+VERSION = "0.3.0"
 DATA = os.path.join(ROOT, "models", "data")
 OUT_DEFAULT = os.path.join(DATA, "budget", "accounts")
 CBO_FILE = os.path.join(DATA, "cbo", "budget_spending_detail_annual_fy_2026-02.csv")
@@ -37,6 +39,8 @@ OMB_OUTLAYS = os.path.join(DATA, "budget", "omb", "outlays_fy2027.xlsx")
 OMB_BA = os.path.join(DATA, "budget", "omb", "budauth_fy2027.xlsx")
 AUDIT = os.path.join(ROOT, "legacy", "sources", "recovery-budget-audit.csv")
 POLICY_ACCOUNTS = os.path.join(OUT_DEFAULT, "policy-accounts.csv")
+CROSSWALK = os.path.join(OUT_DEFAULT, "crosswalk.csv")
+BREAK_FLOOR = 50.0                       # $ millions: the size at which an unmatched start or stop is listed
 GROUPS = os.path.join(OUT_DEFAULT, "groups.csv")
 # The OMB files as downloaded on 2026-12-01 from whitehouse.gov (supplemental materials, FY2027 Budget)
 OMB_SHA256 = {
@@ -57,7 +61,7 @@ CBO_CAT_CODE = {"Defense": "DEF", "Nondefense": "NDF", "Other Spending": "OTH", 
 HEALTH_OTHER_ACCOUNTS = {"075-0515", "020-0949", "075-5733"}
 
 COLUMNS = ["line_id", "kind", "status", "legal_status", "source_id", "source_vintage", "basis", "unit",
-           "price_basis", "sign", "account_id", "federal_account", "bea_category", "cbo_category",
+           "price_basis", "sign", "account_id", "federal_account", "series_account", "bea_category", "cbo_category",
            "mod_category", "function", "subfunction", "agency", "bureau", "title", "on_off_budget",
            "policy_id", "allocation_share", "residual_flag", "note"] + ["FY%d" % y for y in YEARS]
 
@@ -224,6 +228,109 @@ def omb_lines(path, kind):
     return lines
 
 
+# ---------------------------------------------------------------- the OMB-to-CBO account crosswalk
+def _key(ln):
+    """The explorer's account key: series (or federal) account plus BEA category (ledger.account_key)."""
+    fa = ln["series_account"] or ln["federal_account"] or ln["account_id"] or ln["line_id"].rsplit("-", 1)[0]
+    return "%s:%s" % (fa, ln["bea_category"])
+
+
+def read_crosswalk(path=None):
+    """crosswalk.csv as {omb key: [(cbo key, Decimal share, rule, basis, source)]}. Each OMB account's shares are in
+    (0, 1] and add to exactly 1; a row never changes BEA category; every row has a basis and a source."""
+    out = collections.OrderedDict()
+    with open(path or CROSSWALK, newline="") as f:
+        for r in csv.DictReader(f):
+            sh = Decimal(r["share"])
+            if not (0 < sh <= 1) or not r["basis"].strip() or not r["source"].strip():
+                raise SystemExit("crosswalk.csv: bad share, basis or source: %s" % r)
+            if r["omb_account"].split(":")[1] != r["cbo_account"].split(":")[1]:
+                raise SystemExit("crosswalk.csv: a row changes BEA category: %s" % r)
+            out.setdefault(r["omb_account"], []).append((r["cbo_account"], sh, r["rule"], r["basis"], r["source"]))
+    for k, rows in out.items():
+        if sum(x[1] for x in rows) != 1:
+            raise SystemExit("crosswalk.csv: %s shares add to %s, not 1" % (k, sum(x[1] for x in rows)))
+        if len({x[0] for x in rows}) != len(rows):
+            raise SystemExit("crosswalk.csv: %s names a CBO account twice" % k)
+    return out
+
+
+def apply_crosswalk(spine, hist, xw=None):
+    """OMB history lines, re-keyed by the crosswalk: a line of a crosswalked OMB account carries the CBO account it
+    continues as in `series_account` (its own `federal_account` and `account_id` are kept); a split line becomes one
+    line per CBO account, its amounts times the share, the last part taking the rounding so the parts add back to
+    the line exactly. Category, function and years are the line's own, so no money moves between them."""
+    xw = read_crosswalk() if xw is None else xw
+    cbo_keys = {_key(l) for l in spine}
+    hist_keys = {_key(l) for l in hist}
+    bad = sorted({k for k in xw if k not in hist_keys} | {c for v in xw.values() for c, *_ in v if c not in cbo_keys})
+    if bad:
+        raise SystemExit("crosswalk.csv names accounts the ledger does not have: %s" % bad[:10])
+    out = []
+    for ln in hist:
+        rows = xw.get(_key(ln))
+        if not rows:
+            out.append(ln)
+            continue
+        rows = sorted(rows, key=lambda x: (x[1], x[0]))         # the largest share last: it takes the rounding
+        stem, sfx = ln["line_id"].rsplit("-", 1)
+        done = {y: Decimal(0) for y in YEARS}
+        for i, (cbo, sh, rule, basis, src) in enumerate(rows):
+            part = dict(ln)
+            acct = cbo.split(":")[0]
+            part.update(series_account=acct, allocation_share=format(sh.normalize(), "f"),
+                        note="Crosswalk (%s, share %s): continues as CBO's %s. %s. Source: %s"
+                             % (rule, format(sh.normalize(), "f"), cbo, basis, src))
+            if len(rows) > 1:
+                part["line_id"] = "%s-XW-%s-%s" % (stem, acct, sfx)
+            for y in YEARS:
+                v = ln["FY%d" % y]
+                if v == "":
+                    continue
+                if i == len(rows) - 1:
+                    x = Decimal(v) - done[y]
+                else:
+                    x = (Decimal(v) * sh).quantize(Decimal("0.001"))
+                    done[y] += x
+                part["FY%d" % y] = fmt(float(x)) if x else "0"
+            out.append(part)
+    return out
+
+
+def unmatched(spine, hist):
+    """Accounts of at least $50M that start in FY2026 (CBO only) or stop after FY2025 (OMB only) once the crosswalk
+    is applied, outlays: what the crosswalk does not (yet) join, listed rather than guessed."""
+    def agg(lines, y):
+        d = collections.OrderedDict()
+        for l in lines:
+            if l["kind"] != "outlay":
+                continue
+            e = d.setdefault(_key(l), {"l": l, "v": Decimal(0), "y": collections.defaultdict(Decimal)})
+            for yy in (2024, 2025, 2026):
+                if l["FY%d" % yy] != "":
+                    e["y"][yy] += Decimal(l["FY%d" % yy])
+            e["v"] = e["y"][y]
+        return d
+    c, h = agg(spine, 2026), agg(hist, 2025)
+    # an account with budget authority but no outlays on the other side (new money not yet spent) is not a break
+    keys = {"c": {_key(l) for l in spine}, "h": {_key(l) for l in hist}}
+    rows = []
+    for side, mine, other in (("projection_only", c, keys["h"]), ("history_only", h, keys["c"])):
+        for k, e in mine.items():
+            if k in other or abs(e["v"]) < Decimal(BREAK_FLOOR):
+                continue
+            l = e["l"]
+            kind = ("net_interest" if l["bea_category"] == "net_interest" else
+                    "receipt_or_pseudo_account" if (k.split(":")[0].count("-") > 1 or l["title"].lower().startswith(("receipt", "rcpt"))) else
+                    "program_account")
+            rows.append([side, k, kind, l["agency"], l["bureau"], l["title"],
+                         fmt(float(e["y"][2024])) if side == "history_only" else "",
+                         fmt(float(e["y"][2025])) if side == "history_only" else "",
+                         fmt(float(e["y"][2026])) if side == "projection_only" else ""])
+    rows.sort(key=lambda r: (r[0], -abs(float(r[7] or r[8] or 0)), r[1]))
+    return ["side", "account_key", "kind", "agency", "bureau", "title", "FY2024", "FY2025", "FY2026"], rows
+
+
 # ---------------------------------------------------------------- receipts and bridges
 def _col(lines, kind, status=None):
     """{(mod_category, year): millions} over lines of one kind (and status)."""
@@ -331,15 +438,180 @@ def _policy_id(label):
     return "LINE-" + _slug(label)
 
 
-def policy_lines(spine, audit_path):
-    """The booked plan, itemized as the recovery-budget audit reconciles it (case "mixed"), FY2026-2056.
-    A line with an explicit allocation in policy-accounts.csv is split over CBO account lines; the rest of
-    every line stays as one unallocated line, residual_flag 1. Receipt changes stay at line level."""
-    alloc = collections.defaultdict(list)
-    with open(POLICY_ACCOUNTS, newline="") as f:
+NEW_ACCOUNTS = os.path.join(OUT_DEFAULT, "new-accounts.csv")
+ENGINE = os.path.join(BUDGET, "engine", "fiscal-model.py")
+UNALLOCATED = "UNALLOCATED"
+REC_PREFIX = "REC-"          # a receipt category of the adopted baseline: REC-REV_INDIVIDUAL and so on
+_ENG = {}
+
+
+def _engine():
+    """The long-term model (models/tools/budget/engine/fiscal-model.py): the one place a booked line's components
+    (models/data/inputs/fiscal-components.csv, read only) become year-by-year amounts."""
+    if not _ENG:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("p2050_fiscal_model", ENGINE)
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        _ENG["m"], _ENG["B"] = m, m.read_baseline(os.path.join(DATA, "fiscal-baseline.csv"))
+    return _ENG["m"], _ENG["B"]
+
+
+def component_paths(pid):
+    """{component: {year: $ billion}} for a booked line split into components, on the engine's own paths."""
+    m, B = _engine()
+    comps = m.PR.COMPONENTS.get(pid)
+    if not comps:
+        raise SystemExit("policy-accounts.csv: %s has no components in fiscal-components.csv" % pid)
+    return {c: m.row_path(B, amt, p, p.get("years")) for c, amt, p in comps}
+
+
+def read_policy_accounts(path=None):
+    """policy-accounts.csv as {(policy_id, kind): [rows]}. A row puts a share of a booked line (or of one of its
+    components) on a CBO account line, on a proposed new account (new-accounts.csv) or, for a receipt change, on a
+    receipt category (REC-...); an UNALLOCATED row says why the rest of the line stays unallocated."""
+    out = collections.defaultdict(list)
+    with open(path or POLICY_ACCOUNTS, newline="") as f:
         for r in csv.DictReader(f):
-            alloc[r["policy_id"]].append(r)
-    stems = {ln["line_id"][:-4]: ln for ln in spine if ln["kind"] == "outlay"}
+            if r["kind"] not in ("outlay", "receipt"):
+                raise SystemExit("policy-accounts.csv: kind must be outlay or receipt: %s" % r)
+            if not r["basis"].strip():
+                raise SystemExit("policy-accounts.csv: every row needs a basis: %s" % r)
+            out[(r["policy_id"], r["kind"])].append(r)
+    return out
+
+
+def read_new_accounts(path=None):
+    with open(path or NEW_ACCOUNTS, newline="") as f:
+        return {r["account_line"]: r for r in csv.DictReader(f)}
+
+
+def _years(spec):
+    """'' every year; '2035-' from FY2035 on; '2031-2034' those years; '2029' one year."""
+    if not spec:
+        return None
+    a, dash, b = spec.partition("-")
+    return range(int(a), (int(b) if b else PLAN_LAST) + 1) if dash else range(int(a), int(a) + 1)
+
+
+def _target(account_line, stems, new):
+    """The classification fields of an allocation target, and what kind of target it is."""
+    if account_line in stems:
+        a = stems[account_line]
+        return {k: a[k] for k in ("account_id", "federal_account", "bea_category", "cbo_category", "mod_category",
+                                  "function", "subfunction", "agency", "bureau", "on_off_budget")}, "account"
+    if account_line in new:
+        a = new[account_line]
+        return dict(account_id=account_line, federal_account=a["federal_account"], bea_category=a["bea_category"],
+                    mod_category=a["mod_category"], function=a["function"], subfunction=a["subfunction"],
+                    agency=a["agency"], bureau=a["bureau"], on_off_budget="on"), "new"
+    cat = account_line[len(REC_PREFIX):].lower()
+    if account_line.startswith(REC_PREFIX) and cat in D.CATS_REV:
+        return dict(account_id=account_line, bea_category="receipts", mod_category=cat), "receipt_category"
+    raise SystemExit("policy-accounts.csv: %s is not a CBO account line, a new account or a receipt category" % account_line)
+
+
+def allocate(pid, kind, v, rows, audit, years):
+    """Split one booked line (v: {year: $ billion}) by its rows in policy-accounts.csv. Returns {account_line:
+    {year: $ billion}}, {account_line: [basis]} and the unallocated rest by component, {component: ({year:
+    $ billion}, reason)} ("" for the whole line), so that components of opposite sign never net out of sight.
+    Component rows weight the line year by year: a component named in fiscal-components.csv by its engine path,
+    'line:ID*F' by another booked line's path times F. Weights only divide the line, so the parts add back to it
+    exactly; the components must be listed in full and must add to the line (within 0.2%)."""
+    reasons = [r for r in rows if r["account_line"] == UNALLOCATED]
+    why = {}
+    for r in reasons:
+        if r["component"] in why:
+            raise SystemExit("policy-accounts.csv: %s %s has two UNALLOCATED reasons for %r" % (pid, kind, r["component"]))
+        why[r["component"]] = r["basis"]
+    parts_rows = [r for r in rows if r["account_line"] != UNALLOCATED]
+    # a component may be named on an UNALLOCATED row only, so that the line's components are listed in full
+    comps = sorted({r["component"] for r in parts_rows} | {r["component"] for r in reasons if r["component"]})
+    weights = None
+    if comps and comps != [""]:
+        if "" in comps:
+            raise SystemExit("policy-accounts.csv: %s %s mixes whole-line rows and component rows" % (pid, kind))
+        weights = {}
+        eng = [c for c in comps if not c.startswith("line:")]
+        if eng:
+            paths = component_paths(pid)
+            if set(eng) != set(paths):
+                raise SystemExit("policy-accounts.csv: %s lists components %s; fiscal-components.csv has %s"
+                                 % (pid, sorted(eng), sorted(paths)))
+            weights.update({c: paths[c] for c in eng})
+        for c in comps:
+            if c.startswith("line:"):
+                ref, _, fac = c[5:].partition("*")
+                weights[c] = {y: audit[ref][y] * float(fac or 1) for y in years}
+        for y in years:
+            w = sum(weights[c].get(y, 0.0) for c in weights)
+            if abs(w - v[y]) > max(0.002 * abs(v[y]), 0.0005):
+                raise SystemExit("policy-accounts.csv: %s %s components add to %.4f in FY%d; the line is %.4f"
+                                 % (pid, kind, w, y, v[y]))
+    amounts = collections.OrderedDict((r["account_line"], {y: 0.0 for y in years}) for r in parts_rows)
+    bases = collections.OrderedDict()
+    for r in parts_rows:
+        bases.setdefault(r["account_line"], [])
+        if r["basis"] not in bases[r["account_line"]]:
+            bases[r["account_line"]].append(r["basis"])
+    rest = collections.OrderedDict((c, {y: 0.0 for y in years}) for c in (comps if weights is not None else [""]))
+    for y in years:
+        if weights is None:
+            part = {"": v[y]}
+        else:
+            w = sum(weights[c].get(y, 0.0) for c in weights)
+            if abs(w) > 1e-12:
+                part = {c: v[y] * weights[c].get(y, 0.0) / w for c in weights}
+            else:      # components add to nothing in a year the line is not zero: the line stays unallocated
+                part = {c: 0.0 for c in weights}
+                rest.setdefault("", {yy: 0.0 for yy in years})[y] += v[y]
+        for c, x in part.items():
+            rest[c][y] += x
+        used = collections.defaultdict(float)
+        for r in parts_rows:
+            ys = _years(r["years"])
+            if ys is not None and y not in ys:
+                continue
+            share = float(r["share"])
+            used[r["component"]] += share
+            amounts[r["account_line"]][y] += part.get(r["component"], 0.0) * share
+            rest[r["component"]][y] -= part.get(r["component"], 0.0) * share
+        bad = {c: s for c, s in used.items() if not 0 < s <= 1 + 1e-9}
+        if bad:
+            raise SystemExit("policy-accounts.csv: %s %s shares outside (0, 1] in FY%d: %s" % (pid, kind, y, bad))
+    out = collections.OrderedDict()
+    for c, r in rest.items():
+        if any(abs(x) > 1e-9 for x in r.values()):
+            reason = why.get(c) or why.get("")
+            if not reason:
+                raise SystemExit("policy-accounts.csv: %s %s leaves %s unallocated with no reason"
+                                 % (pid, kind, c or "a remainder"))
+            out[c] = (r, reason)
+    stale = set(why) - set(out) - ({""} if out else set())
+    if stale:
+        raise SystemExit("policy-accounts.csv: %s %s keeps UNALLOCATED reasons for %s, which is allocated"
+                         % (pid, kind, sorted(stale)))
+    return amounts, bases, out
+
+
+def _share_text(part, v, years):
+    """The part's constant share of the line, or 'by_year' when it moves with components or years."""
+    s = None
+    for y in years:
+        if abs(v[y]) < 1e-9:
+            if abs(part[y]) > 1e-9:
+                return "by_year"
+            continue
+        x = part[y] / v[y]
+        if s is None:
+            s = x
+        elif abs(x - s) > 1e-9:
+            return "by_year"
+    return fmt(s or 0.0)
+
+
+def audit_lines(audit_path):
+    """{audit line label: {"out": {year: bn}, "rec": {year: bn}}}, case "mixed", in the audit's order."""
     vals = collections.OrderedDict()
     with open(audit_path, newline="") as f:
         for r in csv.DictReader(f):
@@ -349,8 +621,22 @@ def policy_lines(spine, audit_path):
             y = int(r["year"])
             v["out"][y] += float(r["primary_outlay_change_bn"])
             v["rec"][y] += float(r["revenue_change_bn"])
-    lines, seen = [], set()
+    return vals
+
+
+def policy_lines(spine, audit_path):
+    """The booked plan, itemized as the recovery-budget audit reconciles it (case "mixed"), FY2026-2056. Each line
+    is split as policy-accounts.csv says: over CBO account lines, proposed new accounts (new-accounts.csv) or, for a
+    receipt change, the adopted baseline's five receipt categories. What is left stays unallocated (residual_flag 1),
+    one line per component left (or one for the line), each with its reason. The parts add back to the line in
+    every year."""
+    alloc = read_policy_accounts()
+    new = read_new_accounts()
+    stems = {ln["line_id"][:-4]: ln for ln in spine if ln["kind"] == "outlay"}
+    vals = audit_lines(audit_path)
     years = range(PROJ_FIRST, PLAN_LAST + 1)
+    audit = {key: {_policy_id(label): v[key] for label, v in vals.items()} for key in ("out", "rec")}
+    lines, seen = [], set()
     for label, v in vals.items():
         pid = _policy_id(label)
         if pid in seen:
@@ -358,37 +644,45 @@ def policy_lines(spine, audit_path):
         seen.add(pid)
         for kind, key in (("outlay", "out"), ("receipt", "rec")):
             if all(abs(v[key][y]) < 1e-12 for y in years):
+                if alloc.get((pid, kind)):
+                    raise SystemExit("policy-accounts.csv: %s has %s rows but no %s change" % (pid, kind, kind))
                 continue
-            rest = 1.0
-            parts = alloc.get(pid, []) if kind == "outlay" else []
-            for p in parts:
-                acct = stems.get(p["account_line"])
-                if acct is None:
-                    raise SystemExit("policy-accounts.csv: %s names %s, not a CBO account line" % (pid, p["account_line"]))
-                share = float(p["share"])
-                rest -= share
-                ln = blank_line(line_id="PLAN-%s-%s" % (pid, p["account_line"]), kind="policy_" + kind,
-                                status="booked_plan", legal_status="proposed", source_id="recovery-budget-audit:mixed",
-                                source_vintage="booked", sign="outlay_positive", account_id=acct["account_id"],
-                                federal_account=acct["federal_account"], bea_category=acct["bea_category"],
-                                cbo_category=acct["cbo_category"], mod_category=acct["mod_category"],
-                                function=acct["function"], subfunction=acct["subfunction"], agency=acct["agency"],
-                                bureau=acct["bureau"], title=label, on_off_budget=acct["on_off_budget"],
-                                policy_id=pid, allocation_share=fmt(share), note=p["basis"])
+            line = {y: v[key][y] for y in years}
+            amounts, bases, rest = allocate(pid, kind, line, alloc.get((pid, kind), []), audit[key], years)
+            for acct, part in amounts.items():
+                if all(abs(x) < 1e-12 for x in part.values()):
+                    continue
+                fields, what = _target(acct, stems, new)
+                if (kind == "receipt") != (what == "receipt_category"):
+                    raise SystemExit("policy-accounts.csv: %s puts a %s change on %s" % (pid, kind, acct))
+                note = " | ".join(bases[acct])
+                if what == "new":
+                    note = "Proposed %s: %s. %s" % ("new account" if new[acct]["new_kind"] == "new_program"
+                                                    else "new mandatory part of an existing account",
+                                                    new[acct]["title"], note)
+                ln = blank_line(line_id="PLAN-%s-%s" % (pid, acct), kind="policy_" + kind, status="booked_plan",
+                                legal_status="proposed", source_id="recovery-budget-audit:mixed", source_vintage="booked",
+                                sign="outlay_positive" if kind == "outlay" else "receipt_positive", title=label,
+                                policy_id=pid, allocation_share=_share_text(part, line, years), note=note, **fields)
                 for y in years:
-                    ln["FY%d" % y] = fmt(v[key][y] * 1000 * share)
+                    ln["FY%d" % y] = fmt(part[y] * 1000)
                 lines.append(ln)
-            if abs(rest) > 1e-12:
-                ln = blank_line(line_id="PLAN-%s-%s-UNALLOCATED" % (pid, "OUT" if kind == "outlay" else "REC"),
+            for comp, (part, reason) in rest.items():
+                tag = "%s-%s" % (re.sub(r"[^A-Za-z0-9]+", "-", comp.replace("line:", "")).strip("-").upper(),
+                                 "OUT" if kind == "outlay" else "REC") if comp else ("OUT" if kind == "outlay" else "REC")
+                ln = blank_line(line_id="PLAN-%s-%s-UNALLOCATED" % (pid, tag),
                                 kind="policy_" + kind, status="booked_plan", legal_status="proposed",
                                 source_id="recovery-budget-audit:mixed", source_vintage="booked",
                                 sign="outlay_positive" if kind == "outlay" else "receipt_positive",
-                                bea_category="unallocated", title=label, policy_id=pid, allocation_share=fmt(rest),
-                                residual_flag="1",
-                                note="Not allocated to an account: a new program, a many-to-many link or a receipt change (receipts are at category level)")
+                                bea_category="unallocated", title=label + (" (%s)" % comp if comp else ""),
+                                policy_id=pid, allocation_share=_share_text(part, line, years), residual_flag="1",
+                                note="Not allocated: " + reason)
                 for y in years:
-                    ln["FY%d" % y] = fmt(v[key][y] * 1000 * rest)
+                    ln["FY%d" % y] = fmt(part[y] * 1000)
                 lines.append(ln)
+    stale = sorted({pid for pid, _ in alloc} - seen)
+    if stale:
+        raise SystemExit("policy-accounts.csv names lines the audit does not have: %s" % stale)
     return lines
 
 
@@ -427,7 +721,7 @@ def render(cols, rows):
 
 def build(audit_path=AUDIT):
     spine = cbo_lines()
-    hist = omb_lines(OMB_OUTLAYS, "outlay") + omb_lines(OMB_BA, "budget_authority")
+    hist = apply_crosswalk(spine, omb_lines(OMB_OUTLAYS, "outlay") + omb_lines(OMB_BA, "budget_authority"))
     other = receipt_and_bridge_lines(spine, hist)
     ledger = spine + hist + other
     ids = [l["line_id"] for l in ledger]
@@ -439,11 +733,15 @@ def build(audit_path=AUDIT):
         "ledger.csv": render(COLUMNS, ledger),
         "reconciliation.csv": render(*reconciliation(spine, hist, other)),
         "policy-layer.csv": render(plan_cols, plan),
+        "crosswalk-unmatched.csv": render(*unmatched(spine, hist)),
     }
-    inputs = [CBO_FILE, OMB_OUTLAYS, OMB_BA, POLICY_ACCOUNTS, GROUPS,
-              os.path.join(DATA, "budget", "post-february.csv"), os.path.join(DATA, "budget", "categories.csv")]
+    inputs = [CBO_FILE, OMB_OUTLAYS, OMB_BA, CROSSWALK, POLICY_ACCOUNTS, NEW_ACCOUNTS, GROUPS,
+              os.path.join(DATA, "budget", "post-february.csv"), os.path.join(DATA, "budget", "categories.csv"),
+              os.path.join(DATA, "fiscal-baseline.csv")] + [
+              os.path.join(DATA, "inputs", n) for n in ("fiscal-components.csv", "fiscal-years.csv", "fiscal-after.csv",
+                                                        "fiscal-profiles.csv")]
     manifest = {
-        "ledger": "MOD-budget account ledger (R24.2)", "version": VERSION, "unit": UNIT,
+        "ledger": "MOD-budget account ledger (R24.2; policy-to-account allocations, R24.3; account crosswalk, R24.3b)", "version": VERSION, "unit": UNIT,
         "years": {"history": [HIST_FIRST, HIST_LAST], "projection": [PROJ_FIRST, PROJ_LAST], "plan": [PROJ_FIRST, PLAN_LAST]},
         "baseline": "adopted: CBO February 2026, FY2026 preliminary actuals, ADJ-T1 and ADJ-T2 (models/data/fiscal-baseline.csv)",
         "lines": dict(collections.Counter("%s:%s" % (l["kind"], l["status"]) for l in ledger + plan)),
