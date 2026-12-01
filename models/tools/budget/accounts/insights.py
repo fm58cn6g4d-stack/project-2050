@@ -197,12 +197,15 @@ def nondefense(X):
     """Nondefense discretionary BA by bureau, FY2024 against FY2026 and FY2030, constant FY2026 dollars."""
     agg = collections.OrderedDict()
     for a in X.accounts:
-        if a[5] != "discretionary" or "out_disc_defense" in a[6]:
+        if a[5] != "discretionary" or "out_disc_nondefense" not in a[6]:
             continue
+        # Accounts with both defense and nondefense slices keep their nondefense slices only.
+        srcs = [sl[3] for sl in a[12] if sl[1] == "out_disc_nondefense"] if a[12] else [a[9]]
         s = agg.setdefault((a[2], a[3]), [0.0] * len(X.Y))
-        for i, v in enumerate(a[9]):
-            if v is not None:
-                s[i] += v
+        for src in srcs:
+            for i, v in enumerate(src):
+                if v is not None:
+                    s[i] += v
     res = []
     for (ag, bu), s in agg.items():
         if s[X.I[2024]] < 300:
@@ -283,31 +286,35 @@ def mandatory_table(X):
 def mandatory_2025(X):
     """Mandatory budget authority that first appears in FY2025 (none in FY2024): the 2025 reconciliation law's
     appropriations as OMB records them, plus CBO's 'Reconciliation' defense accounts."""
-    rows, tot_ba, tot_out = [], 0.0, 0.0
+    rows, tot_ba, tot_out, tot_late = [], 0.0, 0.0, 0.0
     for a in X.accounts:
         if a[5] != "mandatory":
             continue
         ba = a[9]
         b24, b25 = ba[X.I[2024]] or 0, ba[X.I[2025]] or 0
         recon = "Reconciliation" in a[1]
-        if (b25 >= 500 and b24 <= 100) or recon:
+        # New FY2025 authority: a new account (FY2024 at most $0.1B), or a Homeland Security or Defense account whose
+        # authority at least doubled by $0.5B or more (ICE and CBP operations); only the increase over FY2024 counts.
+        # Other agencies' doublings are left out: they mix in unrelated swings (the CCC, pandemic credits).
+        added = b25 - b24
+        grown = added >= 500 and b25 >= 2 * b24 and (b24 <= 100 or a[2].startswith(("Department of Homeland", "Department of Defense")))
+        if recon or grown:
             o = sum(a[8][X.I[y]] or 0 for y in range(2026, 2036))
-            if not recon and b25 < 500:
-                continue
-            rows.append((a, b25, o))
-            tot_ba += b25; tot_out += o
+            late = sum(a[8][X.I[y]] or 0 for y in range(2029, 2036))
+            rows.append((a, max(added, 0) if not recon else b25, o, late))
+            tot_ba += rows[-1][1]; tot_out += o; tot_late += late
     rows.sort(key=lambda t: -(t[1] or t[2]))
     eoir = X.series([("acct", "015-0339:discretionary"), ("acct", "015-0339:mandatory")], "ba")
     eoir_out = sum(X.series([("acct", "015-0339:discretionary"), ("acct", "015-0339:mandatory")], "out")[X.I[y]] for y in range(2026, 2036))
     ice = [r for r in rows if r[0][2].startswith("Department of Homeland")]
-    ice_ba = sum(r[1] for r in ice); ice_out = sum(r[2] for r in ice)
+    ice_ba = sum(r[1] for r in ice); ice_out = sum(r[2] for r in ice); ice_late = sum(r[3] for r in ice)
     dod = [r for r in rows if r[0][2].startswith("Department of Defense")]
-    dod_ba = sum(r[1] for r in dod); dod_out = sum(r[2] for r in dod)
-    t = table(["Account (mandatory)", "Agency", "FY2025 BA $B", "FY2026-35 outlays $B (CBO)"],
-              [[a[1][:60], a[2][:32], bn(b25), bn(o)] for a, b25, o in rows[:16]])
+    dod_ba = sum(r[1] for r in dod); dod_out = sum(r[2] for r in dod); dod_late = sum(r[3] for r in dod)
+    t = table(["Account (mandatory)", "Agency", "New FY2025 BA $B (increase over FY2024)", "FY2026-35 outlays $B (CBO, whole account)", "of which FY2029-35"],
+              [[a[1][:60], a[2][:32], bn(b25), bn(o), bn(l)] for a, b25, o, l in rows[:16]])
     return t + "\n\n" + "\n".join([
-        "- All such accounts: FY2025 budget authority $%sB; CBO's outlays from them FY2026-35 $%sB (%d accounts)." % (bn(tot_ba), bn(tot_out), len(rows)),
-        "- Homeland Security's share: $%sB of FY2025 authority, $%sB of FY2026-35 outlays. Defense's: $%sB and $%sB (OMB records defense's FY2025 authority in the regular accounts; CBO projects its spend-out in separate 'Reconciliation' accounts, so the two columns do not pair row by row)." % (bn(ice_ba), bn(ice_out), bn(dod_ba), bn(dod_out)),
+        "- All such accounts: new FY2025 budget authority $%sB; CBO's outlays from them FY2026-35 $%sB (%d accounts), of which $%sB (%.0f%%) falls in FY2029-35, after the plan starts. CBO's outlay timing is a projection; the obligation schedule is separately uncertain." % (bn(tot_ba), bn(tot_out), len(rows), bn(tot_late), 100 * tot_late / tot_out),
+        "- Homeland Security's share: $%sB of new FY2025 authority, $%sB of FY2026-35 outlays ($%sB in FY2029-35). Defense's: $%sB and $%sB ($%sB in FY2029-35) (OMB records defense's FY2025 authority in the regular accounts; CBO projects its spend-out in separate 'Reconciliation' accounts, so the two columns do not pair row by row)." % (bn(ice_ba), bn(ice_out), bn(ice_late), bn(dod_ba), bn(dod_out), bn(dod_late)),
         "- The immigration courts (EOIR, discretionary and mandatory): FY2024 BA $%sB, FY2025 $%sB, FY2026 $%sB; FY2026-35 outlays $%sB." % (
             bn(eoir[X.I[2024]]), bn(eoir[X.I[2025]]), bn(eoir[X.I[2026]]), bn(eoir_out)),
         "- New FY2025 mandatory authority for Homeland Security per dollar of new FY2025 mandatory authority for the immigration courts: **%.0f to 1**." % (
@@ -359,9 +366,9 @@ def candidates(X):
     add("Crop insurance (Federal Crop Insurance Corporation fund)", acct(["012-4085:mandatory"]),
         "Settlement S09 already books a reform; a deeper one is a candidate")
     dhs = [a[0] for a in X.accounts if a[5] == "mandatory" and a[2].startswith("Department of Homeland")
-           and (a[9][X.I[2024]] or 0) <= 100 and (a[9][X.I[2025]] or 0) >= 500]
+           and (a[9][X.I[2025]] or 0) - (a[9][X.I[2024]] or 0) >= 500 and (a[9][X.I[2025]] or 0) >= 2 * (a[9][X.I[2024]] or 0)]
     add("FY2025 mandatory Homeland Security funds still spending out", acct(dhs),
-        "IMM-3.07 redirects unobligated wall money (booked at zero); the rest of the FY2025 balances are not addressed")
+        "Whole-account outlays of the accounts in the block below (ICE and CBP operations included). IMM-3.07 redirects unobligated wall money (booked at zero); the rest of the FY2025 balances are not addressed")
     dod = [a[0] for a in X.accounts if a[5] == "mandatory" and "Reconciliation" in a[1]]
     add("Defense 'Reconciliation' accounts (FY2025 mandatory defense money)", acct(dod),
         "Settlement S07/S08 restructure defense from FY2036; these balances spend out earlier")

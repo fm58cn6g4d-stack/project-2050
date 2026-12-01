@@ -29,7 +29,7 @@ What follows for the plan:
 
 1. **Current law already squeezes the parts of the budget the outcomes depend on, and the squeeze is quiet.** It comes less from named cuts than from nominal freezes: CBO's baseline carries discretionary programs at their current level plus inflation, so each falls as a share of the economy. A program "held harmless" in the plan is still a program shrinking against the population it serves.
 2. **On CBO's current-law baseline, spending growth comes from interest, health and Social Security; the other categories shrink as shares of GDP.** A reading for item 7, not a finding about policy: its room looks to be mostly on the revenue side and in interest (which only lower deficits reduce), and further cuts to the shrinking categories would buy little and could work against OUT-01 to OUT-10.
-3. **The 2025 law moved money in both directions that the plan answers only partly.** SNAP and Medicaid fall as shares of GDP under it; the plan's INC-2 restores SNAP and the single health plan replaces Medicaid. The FY2025 mandatory money for immigration enforcement and defense spends out FY2026–29, before the plan starts, and only part of it is addressed.
+3. **The 2025 law moved money in both directions that the plan answers only partly.** SNAP and Medicaid fall as shares of GDP under it; the plan's INC-2 restores SNAP and the single health plan replaces Medicaid. The FY2025 mandatory money for immigration enforcement and defense is not spent out before the plan starts: on CBO's projection about half of the Homeland Security money's FY2026–35 outlays fall in FY2029–35 (defense's spend-out is earlier), and only part of it is addressed.
 4. **Several outcome-bearing programs have no row at all.** The plan's own FY2029 note says so for WIC, LIHEAP and Head Start. TANF, disaster relief, the Corps of Engineers, CDC, public media and the Universal Service Fund are in the same position (section 5).
 
 ## 2. Where the money goes as a share of GDP
@@ -57,8 +57,8 @@ The two health categories have to be read together: before FY2025 CBO's Medicare
 ## 3. Cut or eroded since FY2024
 
 <!-- insights:nondefense-summary:start -->
-- Nondefense bureaus with at least $0.3B of FY2024 budget authority: **125**. Median real change FY2024 to FY2026: **-5.2%**; 96 of them lose 4% or more in real terms; 19 lose 15% or more without a one-off FY2024.
-- Their total budget authority, FY2026 dollars: FY2024 $936.8B, FY2026 $826.1B (-11.8%), FY2030 $823.8B (-12.1% against FY2024).
+- Nondefense bureaus with at least $0.3B of FY2024 budget authority: **128**. Median real change FY2024 to FY2026: **-5.2%**; 97 of them lose 4% or more in real terms; 18 lose 15% or more without a one-off FY2024.
+- Their total budget authority, FY2026 dollars: FY2024 $969.5B, FY2026 $859.2B (-11.4%), FY2030 $857.3B (-11.6% against FY2024).
 - Nondefense discretionary outlays, % of GDP: FY2010 4.42, FY2019 3.11, FY2024 3.31, FY2030 2.74, FY2036 2.45. Defense: 4.63, 3.18, 2.94, 2.58, 2.35.
 <!-- insights:nondefense-summary:end -->
 
@@ -67,15 +67,15 @@ The bureaus with the largest real losses in budget authority, FY2024 to FY2026 (
 <!-- insights:nondefense:start -->
 | Bureau (nondefense discretionary BA, $B in FY2026 dollars) | FY2019 | FY2024 | FY2025 | FY2026 | FY2030 | FY2024 to FY2026 | FY2019 to FY2026 | FY2024 one-off? |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Federal Emergency Management Agency (Department of Homeland) | 20.9 | 45.5 | 60.9 | 28.8 | 28.9 | -37% | +37% | yes |
 | International Security Assistance | 14.4 | 27.8 | 9.3 | 11.2 | 11.2 | -60% | -22% |  |
-| Federal Emergency Management Agency (Department of Homeland) | 15.5 | 39.2 | 55.4 | 23.4 | 23.5 | -40% | +51% | yes |
 | Veterans Health Administration (Department of Veterans) | 98.8 | 130.8 | 122.1 | 116.2 | 105.9 | -11% | +18% |  |
 | Agency for International Development (International Assistan) | 12.6 | 20.1 | 7.1 | 11.6 | 11.7 | -42% | -8% |  |
 | Administration of Foreign Affairs (Department of State) | 19.5 | 18.0 | 18.9 | 12.0 | 12.2 | -33% | -38% |  |
-| Energy Programs (Department of Energy) | 15.6 | 28.7 | 26.4 | 23.1 | 23.1 | -19% | +48% |  |
 | Housing Programs (Department of Housing) | 7.6 | 14.6 | 12.7 | 9.4 | 10.3 | -36% | +24% | yes |
 | Other (Department of State) | 18.1 | 20.9 | 14.1 | 16.1 | 16.1 | -23% | -11% |  |
 | Community Planning and Development (Department of Housing) | 15.0 | 13.3 | 21.9 | 9.3 | 9.3 | -30% | -38% |  |
+| Energy Programs (Department of Energy) | 17.0 | 29.4 | 28.4 | 25.8 | 25.7 | -12% | +52% |  |
 | National Institutes of Health (Department of Health a) | 48.1 | 49.8 | 48.3 | 47.0 | 47.2 | -6% | -2% |  |
 | Federal Highway Administration (Department of Transpor) | 6.2 | 12.2 | 18.3 | 9.8 | 9.8 | -20% | +57% |  |
 | Administration for Children, Families, and Commu (Department of Health a) | 33.5 | 36.5 | 35.6 | 34.1 | 34.1 | -6% | +2% |  |
@@ -174,7 +174,7 @@ The mandatory programs inside those footprints, with the booked plan where its r
 
 - **OUT-01 is where current law moves hardest against an outcome.** The child-poverty footprint falls from about 0.97% to 0.67% of GDP by FY2036, mostly SNAP (the 2025 law's changes), the refundable credits (fixed parameters that erode against wages) and TANF. The plan's FAM-1 child benefit is larger than the whole erosion (the line under the table), and INC-2 restores SNAP to about its FY2019 share of GDP. The measure that matters is the net: the R05/R06 household analysis already counts it; the explorer can show it account by account once FAM-1's replacement of the credits is allocated.
 - **CHIP** falls by half as a share of GDP after FY2029. That is partly CBO's convention for a program whose current funding ends (check before citing); the single plan absorbs CHIP in any case.
-- **OUT-07 is lopsided in current law.** See the FY2025 mandatory money below: Homeland Security's new FY2025 mandatory authority is many times the immigration courts' (the ratio is in section 6's block). The plan's IMM rows fund adjudication and replace ICE, but the FY2025 enforcement balances spend out before FY2029.
+- **OUT-07 is lopsided in current law.** See the FY2025 mandatory money below: Homeland Security's new FY2025 mandatory authority is many times the immigration courts' (the ratio is in section 6's block). The plan's IMM rows fund adjudication and replace ICE, but much of the FY2025 enforcement money is still projected to spend out after January 2029 (section 6's block), and the plan does not address it.
 - **OUT-10 is tiny and falling**: about $2B a year, down a quarter in real terms from FY2024, mostly because public broadcasting was cut by 90%. LAB-9 (national service) and DEM-17 add to it from FY2030.
 
 **Existing programs with an outcome link and no flagship row.** None is in the plan's booked rows; each continues at CBO's baseline, so each shrinks or holds as shown:
@@ -211,42 +211,42 @@ These are **candidates, not recommendations**: spending where the outcome case i
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Farm commodity payments (Commodity Credit Corporation fund) | 5.5 | 7.7 | 16.9 | 179.1 | No outcome in outcomes.md; the plan touches crop insurance (settlement S09) but not commodity payments |
 | Crop insurance (Federal Crop Insurance Corporation fund) | 9.8 | 9.4 | 16.0 | 155.5 | Settlement S09 already books a reform; a deeper one is a candidate |
-| FY2025 mandatory Homeland Security funds still spending out | -0.3 | 7.5 | -0.3 | 96.8 | IMM-3.07 redirects unobligated wall money (booked at zero); the rest of the FY2025 balances are not addressed |
+| FY2025 mandatory Homeland Security funds still spending out | 2.3 | 17.3 | 2.2 | 199.6 | Whole-account outlays of the accounts in the block below (ICE and CBP operations included). IMM-3.07 redirects unobligated wall money (booked at zero); the rest of the FY2025 balances are not addressed |
 | Defense 'Reconciliation' accounts (FY2025 mandatory defense money) | 0.0 | 29.9 | 0.0 | 98.3 | Settlement S07/S08 restructure defense from FY2036; these balances spend out earlier |
 | Discretionary defense (whole category) | 850.7 | 870.9 | 1100.0 | 9978.9 | Already the largest booked saving (S07, S08); listed for scale |
 <!-- insights:candidates:end -->
 
-The FY2025 mandatory appropriations behind the third and fourth rows (accounts with mandatory BA in FY2025 and none in FY2024, mostly the 2025 reconciliation law, plus CBO's "Reconciliation" defense accounts):
+The FY2025 mandatory appropriations behind the third and fourth rows (accounts with mandatory BA in FY2025 and none in FY2024; Homeland Security and Defense accounts whose mandatory BA at least doubled, by $0.5B or more, counting only the increase as new authority, such as ICE and CBP operations; and CBO's "Reconciliation" defense accounts. Mostly the 2025 reconciliation law; other agencies' doublings are left out because they mix in unrelated swings. Outlays are whole-account):
 
 <!-- insights:fy2025-mandatory:start -->
-| Account (mandatory) | Agency | FY2025 BA $B | FY2026-35 outlays $B (CBO) |
-| --- | ---: | ---: | ---: |
-| Procurement, Reconciliation | Department of Defense--Military  | 0.0 | 69.8 |
-| Procurement, Construction, and Improvements, CBP | Department of Homeland Security | 56.7 | 51.8 |
-| Operation and maintenance, Defense-wide | Department of Defense--Military  | 52.3 | 0.0 |
-| Research, Development, Test, and Evaluation, Reconciliation | Department of Defense--Military  | 0.0 | 30.4 |
-| Procurement, Construction, and Improvements, CG | Department of Homeland Security | 22.3 | 20.9 |
-| Shipbuilding and conversion, Navy | Department of Defense--Military  | 16.8 | -4.0 |
-| Operation and Maintenance, Reconciliation | Department of Defense--Military  | 0.0 | 16.6 |
-| Facilities and Equipment | Department of Transportation | 12.6 | 12.0 |
-| Departmental Management and Operations | Department of Homeland Security | 10.0 | 10.0 |
-| State Border Security Reinforcement Fund | Department of Homeland Security | 10.0 | 10.0 |
-| Aircraft Procurement, Air Force | Department of Defense--Military  | 10.0 | 0.0 |
-| Golden Dome for America Fund | Department of Defense--Military  | 8.2 | 0.0 |
-| Exploration | National Aeronautics and Space A | 7.4 | 7.4 |
-| Military Construction, Reconciliation | Department of Defense--Military  | 0.0 | 6.9 |
-| Other procurement, Navy | Department of Defense--Military  | 5.5 | 0.1 |
-| Operation and maintenance, Air Force | Department of Defense--Military  | 5.2 | 0.0 |
+| Account (mandatory) | Agency | New FY2025 BA $B (increase over FY2024) | FY2026-35 outlays $B (CBO, whole account) | of which FY2029-35 |
+| --- | ---: | ---: | ---: | ---: |
+| Operations and Support, ICE | Department of Homeland Security | 74.1 | 78.9 | 41.3 |
+| Procurement, Reconciliation | Department of Defense--Military  | 0.0 | 69.8 | 28.9 |
+| Procurement, Construction, and Improvements, CBP | Department of Homeland Security | 56.7 | 51.8 | 41.2 |
+| Operation and maintenance, Defense-wide | Department of Defense--Military  | 52.3 | 0.0 | 0.0 |
+| Research, Development, Test, and Evaluation, Reconciliation | Department of Defense--Military  | 0.0 | 30.4 | 1.3 |
+| Procurement, Construction, and Improvements, CG | Department of Homeland Security | 22.3 | 20.9 | 18.0 |
+| Research, Development, Test and Evaluation, Defense-wide | Department of Defense--Military  | 18.7 | 0.1 | 0.0 |
+| Shipbuilding and conversion, Navy | Department of Defense--Military  | 16.8 | -4.0 | -4.0 |
+| Operation and Maintenance, Reconciliation | Department of Defense--Military  | 0.0 | 16.6 | 0.5 |
+| Facilities and Equipment | Department of Transportation | 12.6 | 12.0 | 7.0 |
+| Departmental Management and Operations | Department of Homeland Security | 10.0 | 10.0 | 0.9 |
+| State Border Security Reinforcement Fund | Department of Homeland Security | 10.0 | 10.0 | 1.8 |
+| Aircraft Procurement, Air Force | Department of Defense--Military  | 10.0 | 0.0 | 0.0 |
+| Golden Dome for America Fund | Department of Defense--Military  | 8.2 | 0.0 | 0.0 |
+| Operations and Support, CBP | Department of Homeland Security | 8.1 | 31.3 | 21.3 |
+| Exploration | National Aeronautics and Space A | 7.4 | 7.4 | 2.2 |
 
-- All such accounts: FY2025 budget authority $289.2B; CBO's outlays from them FY2026-35 $305.4B (59 accounts).
-- Homeland Security's share: $110.2B of FY2025 authority, $104.6B of FY2026-35 outlays. Defense's: $128.7B and $125.8B (OMB records defense's FY2025 authority in the regular accounts; CBO projects its spend-out in separate 'Reconciliation' accounts, so the two columns do not pair row by row).
+- All such accounts: new FY2025 budget authority $419.9B; CBO's outlays from them FY2026-35 $426.7B (76 accounts), of which $198.8B (47%) falls in FY2029-35, after the plan starts. CBO's outlay timing is a projection; the obligation schedule is separately uncertain.
+- Homeland Security's share: $192.5B of new FY2025 authority, $214.7B of FY2026-35 outlays ($128.6B in FY2029-35). Defense's: $153.6B and $126.2B ($31.5B in FY2029-35) (OMB records defense's FY2025 authority in the regular accounts; CBO projects its spend-out in separate 'Reconciliation' accounts, so the two columns do not pair row by row).
 - The immigration courts (EOIR, discretionary and mandatory): FY2024 BA $0.8B, FY2025 $2.0B, FY2026 $0.9B; FY2026-35 outlays $10.9B.
-- New FY2025 mandatory authority for Homeland Security per dollar of new FY2025 mandatory authority for the immigration courts: **92 to 1**.
+- New FY2025 mandatory authority for Homeland Security per dollar of new FY2025 mandatory authority for the immigration courts: **160 to 1**.
 <!-- insights:fy2025-mandatory:end -->
 
 On the candidates:
 - **Farm commodity payments** more than double in nominal terms from FY2026 to FY2036 under current law. They serve no outcome in `outcomes.md`; a bounded option would cap or means-test them and redirect part to the rural delivery the plan already uses (HLT-8, USDA Rural Development).
-- **The FY2025 enforcement and defense balances.** Most of this money is obligated or spent by January 2029, so the savings from a rescission then are much smaller than the totals; what is left in mid-2029 is unknown (the immigration dossier says the same of the wall money). A candidate only for what remains.
+- **The FY2025 enforcement and defense balances.** CBO projects a large part of the Homeland Security money to be spent in FY2029–35 (the block above), so more remains after January 2029 than a front-loaded reading suggests. Outlays lag obligations, though: money obligated before 2029 can still be paid out later and is not available to rescind, and what is unobligated in mid-2029 is unknown (the immigration dossier says the same of the wall money). A candidate only for what remains unobligated.
 - **Tax expenditures** are not in the ledger yet (R24.2 has receipts at category level only), so this note gives them no figures. The candidates worth pricing in item 7, beside the G11 mark-to-market option the board already holds, are the ones that favor the top of the distribution and serve no outcome: stepped-up basis at death, the preferential rate on carried interest, like-kind exchanges beyond settlement S10, and the pass-through deduction. Treasury's and JCT's tax expenditure tables would be the source (a suggested R24 addition below).
 - **Interest** is the largest growth driver and is reduced only by lower deficits; every dollar of the candidates above saves interest on top, which the engine already computes.
 
