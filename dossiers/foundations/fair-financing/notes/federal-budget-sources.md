@@ -1,6 +1,6 @@
 # Federal budget sources: what each one provides at account and program level
 
-Role: step R24.1 of the [full-budget brief](federal-budget-integration.md). It lists the public sources an account- or program-level federal budget engine could draw on and what each one actually holds. It also sets out the identifier crosswalk, a minimal ledger schema, and how the detail would reconcile to `MOD-budget`'s baseline, and it ends with scope options for Espen. Status: research note, November 30, 2026. It changes no model input, number or baseline. All pages and APIs were read on 2026-11-30 unless a row says otherwise.
+Role: step R24.1 of the [full-budget brief](federal-budget-integration.md). It lists the public sources an account- or program-level federal budget engine could draw on and what each one actually holds. It also sets out the identifier crosswalk, a minimal ledger schema, and how the detail would reconcile to `MOD-budget`'s baseline, and it ends with scope options for Espen. Status: research note, November 30, 2026. It changes no model input, number or baseline. All pages and APIs were read on 2026-11-30 unless a row says otherwise. Espen chose option B leading to C on December 1, 2026; R24.2's first build of the ledger and explorer is `models/tools/budget/accounts/` (#544) (its README gives the bridges and tests this note anticipates).
 
 ## What this finds, in brief
 
@@ -91,7 +91,7 @@ What I tested (scripts in this session's scratchpad; not committed):
 - **CBO category ↔ accounts.** Most accounts sit in one category. The 262 accounts split between discretionary and mandatory need both parts kept.
 - **Intragovernmental flows.** Payments such as `075-0580` are outlays of one account and receipts of another. USASpending counts them as gross outlays, which is why its agency totals exceed the budget's net outlays.
 
-**Proposed rule.** Key the ledger on CBO's full `tin` plus the discretionary/mandatory split, because that is what reconciles to the baseline. Hold TAS, federal account, PARK and Assistance Listing as attributes in separate link tables, each with an explicit allocation share and its source. A program view is then a weighted sum over account rows, never a separate set of numbers.
+**Proposed rule.** Key the ledger on CBO's full `tin` plus the discretionary/mandatory split and CBO's `category`, because that is what reconciles to the baseline. Hold TAS, federal account, PARK and Assistance Listing as attributes in separate link tables, each with an explicit allocation share and its source. A program view is then a weighted sum over account rows, never a separate set of numbers. (The category is needed: without it, `(date, tin, disc_or_mand)` repeats 99 times in the February file; Codex on #533. R24.2 keys on all four.)
 
 ## Minimal ledger schema
 
@@ -129,7 +129,7 @@ The adopted baseline is CBO's February 2026 projection, with FY2026 replaced by 
 
 | Years | Detail source | Ties to | Check today |
 | --- | --- | --- | --- |
-| FY2026–36 | CBO account file, February 2026 | The baseline's outlay categories and discretionary BA | Already exact to $1 million every year (`test_data.py`) |
+| FY2026–36 | CBO account file, February 2026 | The baseline's outlay categories and discretionary BA | Exact to $1 million every year against CBO's February categories (`test_data.py`). Against the *adopted* baseline it is exact for FY2027–36 outlays; FY2026 needs the actuals bridge, and receipts need the tariff bridges ADJ-T1 and ADJ-T2 (built as named lines in R24.2) |
 | FY2026 (actual) | MTS Tables 4, 5 and 9 | The baseline's FY2026 totals | Receipts $5,403.3B against $5,403.6B; outlays $7,395.8B against $7,396.0B (live MTS call) |
 | FY2017–2026 (actual) | USASpending File A/B; SF 133 | Account shares within an agency, not totals | Gross outlays: HHS FY2026 is $2,954.9B on USASpending against $2,003.8B net in MTS. Use for *within-account* splits (program activity, object class) only |
 | FY1962–2025 (actual) | OMB public budget database | CBO historical totals | FY2025 outlays $7,011.1B (OMB, sum of all rows) against $7,010.0B (baseline); receipts $5,236.4B against $5,234.6B. Small gaps, needing a named bridge row |
@@ -169,10 +169,11 @@ Each option is a first build that later steps can extend. Effort is in rough age
 **A. Budget function × agency × discretionary/mandatory, from CBO's account file plus OMB history.**
 - Effort: about 2 sessions. All the data is already in the repository.
 - What Espen could see and adjust: every agency and budget function year by year to FY2036, discretionary against mandatory, history back to FY1962. Adjustments would be "raise nondefense discretionary in function 500 by x%," or "cut agency Y."
-- Reconciliation risk: low. CBO's file already sums to the baseline exactly.
+- Reconciliation risk: low. CBO's file already sums exactly to CBO's February baseline; the adopted baseline adds the FY2026-actuals and tariff bridges.
 - Limit: no named programs. Medicaid, SNAP and Pell are visible only as parts of their functions or agencies.
 
-**B. Account level (about 1,700 accounts), with CBO's February 2026 projections as the spine, OMB's database for history, and USASpending for actual detail within accounts.**
+**B. Account level (about 1,700 accounts; see the counts below), with CBO's February 2026 projections as the spine, OMB's database for history, and USASpending for actual detail within accounts.**
+- Counts, which differ by what is counted: CBO's February file has 1,979 FY2026 rows (an account can have a discretionary and a mandatory row, or rows in two categories); 1,712 distinct account codes (`tin`: the "about 1,700"); 1,539 distinct federal accounts (agency plus main account, the "CBO keys" in the crosswalk table); and 1,658 account codes outside net interest (the count the data layer compares with June's 1,691).
 - Effort: about 4–6 sessions. One for the ledger and link tables, one for FY2017–26 actuals from USASpending and MTS, one or two for reconciliation tests and bridges, and one for review.
 - What Espen could see and adjust: any appropriation account (for example "Grants to States for Medicaid," "Head Start," "Tenant-based rental assistance"), its budget authority and outlays to FY2036, and, for past years, what it bought by program activity and object class. Changes could be made to a single account's budget authority, with the outlays following CBO's or the model's spend-out.
 - Reconciliation risk: medium. The main traps are offsetting-receipt pseudo-accounts, split accounts, and keeping USASpending's gross numbers out of totals. All of them can be tested.
@@ -183,7 +184,7 @@ Each option is a first build that later steps can extend. Effort is in rough age
 - What Espen could see and adjust: named programs with CBO's own caseload and benefit detail where it exists (Medicaid, Medicare, SNAP, SSI, Pell, child nutrition, TANF, unemployment, the premium tax credit). Each Project 2050 policy would show against the program it changes or replaces.
 - Reconciliation risk: high. Program-to-account links are many-to-many, outside CBO's ~30 programs there are no program projections, and Assistance Listing dollars do not split cleanly across accounts.
 
-**Recommendation: B, with C added later for the programs Project 2050 changes most.** B is the finest level that still reconciles exactly to the adopted baseline, and it is where appropriations are actually made, so it fits "model appropriations adjustments on a fairly fine-grained level." Program views can then be built as labeled groupings of accounts, without a second set of numbers. A is a quick fallback if Espen wants a working view sooner, and it is a subset of B's work, so nothing is wasted. The choice is Espen's.
+**Recommendation: B, with C added later for the programs Project 2050 changes most.** B is the finest level that still reconciles exactly to the adopted baseline once the FY2026-actuals and tariff bridges are added as named lines, and it is where appropriations are actually made, so it fits "model appropriations adjustments on a fairly fine-grained level." Program views can then be built as labeled groupings of accounts, without a second set of numbers. A is a quick fallback if Espen wants a working view sooner, and it is a subset of B's work, so nothing is wasted. The choice is Espen's.
 
 ## Blocked hosts and tools on 2026-11-30
 
