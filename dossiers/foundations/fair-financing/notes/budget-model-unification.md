@@ -24,7 +24,7 @@ Yes to a workflow and a contract now; yes to making the account ledger the budge
 **Gaps the contract has to close** (from the R24.2 build and [the account trajectory note](account-trajectory-insights.md)):
 - Accounts stop at FY2036 (CBO projects categories, not accounts, after that); the engine runs to FY2056.
 - FY2026 by account is still CBO's projection; the actuals are category bridges.
-- 212 accounts appear only from FY2026 and 342 stop after FY2025, mostly renumbering between OMB and CBO; there is no crosswalk yet.
+- 212 accounts appear only from FY2026 and 340 stop after FY2025, mostly renumbering between OMB and CBO; there is no crosswalk yet.
 - Only seven plan lines are allocated to accounts; everything else is one "unallocated" row per line.
 - Receipts are at category level; tax expenditures are absent.
 - The account layer is outside `MOD-budget`'s versioned code hash (its results headers hash the engine and `run.py`, not `accounts/`), so a change there is not a version event.
