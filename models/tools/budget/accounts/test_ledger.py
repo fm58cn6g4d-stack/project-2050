@@ -353,6 +353,20 @@ class Groups(unittest.TestCase):
         for y in range(2010, 2025):
             self.assertLess(tot(y), BASE[y]["out_medicare_net"] * 1000 * 1.05, msg="FY%d shown gross" % y)
 
+    def test_allocations_keep_the_booked_category(self):
+        """An allocated outlay keeps the category its policy is booked under (fiscal-profiles.csv, fiscal-components.csv):
+        the target account's type must not move money between mandatory and discretionary without a booking change."""
+        booked = collections.defaultdict(set)
+        for f, key in (("fiscal-profiles.csv", "id"), ("fiscal-components.csv", "owner")):
+            with open(os.path.join(ROOT, "models", "data", "inputs", f)) as fh:
+                for r in csv.DictReader(fh):
+                    booked[r[key]].add(r["cat"])
+        with open(os.path.join(ROOT, "models", "data", "budget", "accounts", "policy-layer.csv")) as fh:
+            bad = sorted({(r["policy_id"], r["account_id"], r["mod_category"]) for r in csv.DictReader(fh)
+                          if r["kind"] == "policy_outlay" and r["account_id"] != "UNALLOCATED" and r["residual_flag"] != "1"
+                          and booked.get(r["policy_id"]) and r["mod_category"] not in booked[r["policy_id"]]})
+        self.assertEqual(bad, [])
+
     def test_groups_name_real_accounts(self):
         """A group's members are ledger accounts or proposed new accounts the plan uses; shares below 1 split an
         account shared with other programs and must say so with a source."""
