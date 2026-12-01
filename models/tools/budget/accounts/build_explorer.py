@@ -34,10 +34,19 @@ def _arr(vals):
 def explorer_data():
     lines = L.lines()
     accounts = collections.OrderedDict()
-    agency_by_tac = {}
+    # Agency names: an account's own CBO agency when CBO projects it (a Treasury agency code is not unique
+    # to one agency: 020 holds Treasury and the Legal Services Corporation payment; Codex on #544). An
+    # account only in OMB's history takes the CBO name that OMB's agency name maps to on the accounts both
+    # sources share, when that mapping is unanimous; otherwise OMB's own name.
+    cbo_agency = {}
     for l in lines:
-        if l["status"] == "current_law_projection" and l["federal_account"]:
-            agency_by_tac.setdefault(l["federal_account"][:3], l["agency"])
+        if l["status"] == "current_law_projection":
+            cbo_agency.setdefault(L.account_key(l), l["agency"])
+    pair = collections.defaultdict(set)
+    for l in lines:
+        if l["status"] == "actual" and L.account_key(l) in cbo_agency:
+            pair[l["agency"]].add(cbo_agency[L.account_key(l)])
+    omb_to_cbo = {k: next(iter(v)) for k, v in pair.items() if len(v) == 1}
     def slice_of(a, func, cat):
         k = (func, cat)
         if k not in a["slices"]:
@@ -56,7 +65,7 @@ def explorer_data():
         proj = l["status"] == "current_law_projection"
         if proj or not a["title"]:
             a["title"], a["bureau"] = l["title"], l["bureau"]
-            a["agency"] = agency_by_tac.get(l["federal_account"][:3], l["agency"]) if l["federal_account"] else l["agency"]
+            a["agency"] = cbo_agency.get(key) or omb_to_cbo.get(l["agency"], l["agency"])
         a["src"].add("CBO" if proj else "OMB")
         # An account can span budget functions and baseline categories (CBO splits it into lines; OMB by
         # subfunction): each (function, category) slice keeps its own amounts, so filters never move money

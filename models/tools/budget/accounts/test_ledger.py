@@ -277,6 +277,16 @@ class Explorer(unittest.TestCase):
         # Codex's example: Medicare's category in FY2030 is $1.356T, not the $2.28T of whole split accounts
         self.assertAlmostEqual(page[("cat", "out_medicare_net", 2030)], BASE[2030]["out_medicare_net"] * 1000, delta=300)
 
+    def test_agency_is_the_accounts_own(self):
+        """Every account CBO projects carries CBO's agency for that account, not one guessed from the
+        Treasury agency code (Codex on #544: 020-0501, the LSC payment, is not Treasury's)."""
+        own = {}
+        for l in L.lines("outlay", "current_law_projection"):
+            own.setdefault(L.account_key(l), l["agency"])
+        for a in self.data["accounts"]:
+            if a[0] in own:
+                self.assertEqual(a[2], own[a[0]], a[0])
+
     def test_plan_on_page_is_the_booked_plan(self):
         d, Y = self.data, self.data["meta"]["years"]
         out = L.total(L.plan_lines("policy_outlay"))
