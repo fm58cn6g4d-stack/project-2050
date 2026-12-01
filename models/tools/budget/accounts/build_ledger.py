@@ -1,0 +1,472 @@
+#!/usr/bin/env python3
+"""build_ledger.py: the account-level federal budget ledger (R24.2, option B).
+
+Role: writes the versioned, machine-readable ledger of federal spending by budget account, with
+recorded history and CBO's current-law projection, the named bridges that tie it to the adopted
+baseline (MOD-budget), and the Project 2050 policy layer. Status: first build (R24.2), December 2026.
+Standard library only. Read the outputs with `ledger.py`; the method is in `README.md`.
+
+Spine: CBO's *Spending Projections, by Budget Account*, February 2026 baseline (publication 51142),
+FY2026-2036, one line per (account `tin`, discretionary or mandatory, CBO `category`). History:
+OMB's public budget database (FY2027 Budget, April 2026), actual years FY2010-2025, outlays and
+budget authority by account. Receipts: the adopted baseline's five receipt categories. Bridges:
+FY2026 preliminary actuals, the tariff adjustments ADJ-T1 and ADJ-T2, and the gap between OMB's
+account history and CBO's historical categories. Every bridge is a named line with
+`residual_flag` = 1; nothing is spread over accounts.
+
+  python3 models/tools/budget/accounts/build_ledger.py                    # write to models/data/budget/accounts/
+  python3 models/tools/budget/accounts/build_ledger.py --out DIR          # write somewhere else
+  python3 models/tools/budget/accounts/build_ledger.py --check            # compare with the committed files
+  ... --audit FILE   the recovery-budget audit to itemize the plan from (default: the committed copy)
+"""
+import argparse, collections, csv, hashlib, io, json, os, re, sys
+from decimal import Decimal
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+BUDGET = os.path.dirname(HERE)
+ROOT = os.path.normpath(os.path.join(HERE, "..", "..", "..", ".."))
+sys.path.insert(0, BUDGET)
+import data as D            # noqa: E402  the budget data layer's loader (adopted baseline, categories)
+import build_data as B      # noqa: E402  its stdlib xlsx reader
+
+VERSION = "0.1.0"
+DATA = os.path.join(ROOT, "models", "data")
+OUT_DEFAULT = os.path.join(DATA, "budget", "accounts")
+CBO_FILE = os.path.join(DATA, "cbo", "budget_spending_detail_annual_fy_2026-02.csv")
+OMB_OUTLAYS = os.path.join(DATA, "budget", "omb", "outlays_fy2027.xlsx")
+OMB_BA = os.path.join(DATA, "budget", "omb", "budauth_fy2027.xlsx")
+AUDIT = os.path.join(ROOT, "legacy", "sources", "recovery-budget-audit.csv")
+POLICY_ACCOUNTS = os.path.join(OUT_DEFAULT, "policy-accounts.csv")
+GROUPS = os.path.join(OUT_DEFAULT, "groups.csv")
+# The OMB files as downloaded on 2026-12-01 from whitehouse.gov (supplemental materials, FY2027 Budget)
+OMB_SHA256 = {
+    "outlays_fy2027.xlsx": "d892f2247e6c1aed68414d3e4168f8b4ab97bcfc7acf82a6a449a3fcb1addb07",
+    "budauth_fy2027.xlsx": "a8c0d0d93c70cac0d571194ba8a53aa8148ccdcc6eb4c78aa330ed94794e6d3f",
+}
+
+HIST_FIRST, HIST_LAST = 2010, 2025       # recorded actuals kept from OMB's database
+PROJ_FIRST, PROJ_LAST = 2026, 2036       # CBO's account projection
+PLAN_LAST = 2056                         # the plan's itemized changes run to the baseline's end
+YEARS = list(range(HIST_FIRST, PROJ_LAST + 1))
+UNIT = "USD_million_nominal"
+
+CBO_CAT_CODE = {"Defense": "DEF", "Nondefense": "NDF", "Other Spending": "OTH", "Offsetting receipts": "OFR",
+                "Net Interest": "NIN", "Medicare": "MCR", "Social Security": "SSC", "Medicaid": "MCD"}
+# Accounts CBO counts in its marketplace and CHIP lines (cbo-ten-year: proj_mand_chip,
+# proj_mand_premium_tax_credits): CHIP, the refundable premium tax credit and risk-adjustment payments.
+HEALTH_OTHER_ACCOUNTS = {"075-0515", "020-0949", "075-5733"}
+
+COLUMNS = ["line_id", "kind", "status", "legal_status", "source_id", "source_vintage", "basis", "unit",
+           "price_basis", "sign", "account_id", "federal_account", "bea_category", "cbo_category",
+           "mod_category", "function", "subfunction", "agency", "bureau", "title", "on_off_budget",
+           "policy_id", "allocation_share", "residual_flag", "note"] + ["FY%d" % y for y in YEARS]
+
+
+def mod_category_cbo(r):
+    """The adopted baseline's category for one line of CBO's account file (exact; tested every year)."""
+    c, fa = r["category"], r["tin"][:8]
+    if c == "Social Security":
+        return "out_social_security"
+    if c == "Medicare" or (c == "Offsetting receipts" and r["subfunction_code"] == "571"):
+        return "out_medicare_net"
+    if c == "Medicaid" or fa in HEALTH_OTHER_ACCOUNTS:
+        return "out_health_other"
+    if c == "Defense":
+        return "out_disc_defense"
+    if c == "Nondefense":
+        return "out_disc_nondefense"
+    if c == "Net Interest":
+        return "out_net_interest"
+    return "out_other_mandatory"
+
+
+def mod_category_omb(bea, subfunction, fed_account):
+    """An approximate category for an OMB history line. CBO's historical categories are not defined
+    by account, so the gap per category and year is a named bridge line (BRIDGE-HIST-...)."""
+    if bea == "net_interest":
+        return "out_net_interest"
+    if bea == "discretionary":
+        return "out_disc_defense" if subfunction.startswith("05") else "out_disc_nondefense"
+    if subfunction.startswith("65"):
+        return "out_social_security"
+    if subfunction == "571":
+        return "out_medicare_net"
+    if fed_account == "075-0512" or fed_account[:8] in HEALTH_OTHER_ACCOUNTS:
+        return "out_health_other"
+    return "out_other_mandatory"
+
+
+def bea_of_cbo(r):
+    if r["category"] == "Net Interest":
+        return "net_interest"
+    return r["disc_or_mand"].lower()
+
+
+def fmt(x):
+    """Millions, at most three decimals (the nearest $1,000), no trailing zeros."""
+    if x is None:
+        return ""
+    d = Decimal(repr(round(x, 3))).quantize(Decimal("0.001"))
+    s = format(d.normalize(), "f")
+    return "0" if s in ("-0", "0") else s
+
+
+def sha256(path):
+    with open(path, "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()
+
+
+def blank_line(**kw):
+    r = {c: "" for c in COLUMNS}
+    r.update(basis="fiscal_year", unit=UNIT, price_basis="nominal", residual_flag="0")
+    r.update(kw)
+    return r
+
+
+# ---------------------------------------------------------------- CBO projection (the spine)
+def cbo_lines():
+    """Two lines (outlays, budget authority) per (tin, disc_or_mand, category), FY2026-2036."""
+    acc = collections.OrderedDict()
+    with open(CBO_FILE, newline="") as f:
+        for r in csv.DictReader(f):
+            y = int(r["date"][2:])
+            code = "D" if r["disc_or_mand"] == "Discretionary" else "M"
+            stem = "CBO-%s-%s-%s" % (r["tin"], code, CBO_CAT_CODE[r["category"]])
+            a = acc.get(stem)
+            if a is None:
+                a = acc[stem] = {"r": r, "out": {}, "ba": {}}
+            if y in a["out"]:
+                raise SystemExit("duplicate CBO key %s FY%d" % (stem, y))
+            a["out"][y] = float(r["outlays"])
+            a["ba"][y] = float(r["budget_authority"])
+    lines = []
+    for stem, a in acc.items():
+        r, bea = a["r"], bea_of_cbo(a["r"])
+        legal = ("baseline_extrapolation" if bea == "discretionary" else "permanent_law")
+        common = dict(status="current_law_projection", legal_status=legal, source_id="CBO-51142",
+                      source_vintage="2026-02", account_id=r["tin"], federal_account=r["tin"][:8],
+                      bea_category=bea, cbo_category=r["category"], mod_category=mod_category_cbo(r),
+                      function=r["function_code"], subfunction=r["subfunction_code"], agency=r["agency"],
+                      bureau=r["bureau"], title=r["title"],
+                      on_off_budget="off" if r["off_budget"] else "on")
+        for kind, key, sfx in (("outlay", "out", "OUT"), ("budget_authority", "ba", "BA")):
+            ln = blank_line(line_id="%s-%s" % (stem, sfx), kind=kind,
+                            sign="outlay_positive" if kind == "outlay" else "authority_positive", **common)
+            for y, v in a[key].items():
+                ln["FY%d" % y] = fmt(v)
+            lines.append(ln)
+    return lines
+
+
+# ---------------------------------------------------------------- OMB history
+def _omb_rows(path):
+    name = os.path.basename(path)
+    if sha256(path) != OMB_SHA256[name]:
+        raise SystemExit("%s differs from the copy this builder was written for; review before updating" % name)
+    rows = B.xlsx_rows(path)
+    hdr = rows[0]
+    return hdr, [dict(zip(hdr, [(c or "").strip() for c in r] + [""] * (len(hdr) - len(r)))) for r in rows[1:]]
+
+
+def _slug(s):
+    return re.sub(r"[^A-Za-z0-9]+", "-", s).strip("-")[:40].upper()
+
+
+def omb_lines(path, kind):
+    """One line per OMB account row (grant and nongrant parts summed), actual years FY2010-2025, in
+    millions (OMB publishes thousands). Rows that are zero in every kept year are left out."""
+    hdr, rows = _omb_rows(path)
+    acc = collections.OrderedDict()
+    for r in rows:
+        bea = {"Discretionary": "discretionary", "Mandatory": "mandatory", "Net interest": "net_interest"}[r["BEA Category"]]
+        tac = r["Treasury Agency Code"].zfill(3) if r["Treasury Agency Code"] else ""
+        acct = r["Account Code"]
+        ident = acct if acct else _slug(r["Account Name"])
+        fed = "%s-%s" % (tac, acct) if tac and len(acct) == 4 else ""
+        stem = "OMB-%s-%s-%s-%s-%s-%s" % (r["Agency Code"], r["Bureau Code"], ident, r["Subfunction Code"],
+                                          {"discretionary": "D", "mandatory": "M", "net_interest": "I"}[bea],
+                                          "OFF" if r["On- or Off- Budget"] == "Off-budget" else "ON")
+        a = acc.get(stem)
+        if a is None:
+            a = acc[stem] = {"r": r, "bea": bea, "fed": fed, "v": collections.defaultdict(Decimal)}
+        for y in range(HIST_FIRST, HIST_LAST + 1):
+            raw = r.get(str(y), "")
+            a["v"][y] += Decimal(raw) if raw not in ("", None) else Decimal(0)
+    lines = []
+    sfx = "OUT" if kind == "outlay" else "BA"
+    for stem, a in acc.items():
+        if all(v == 0 for v in a["v"].values()):
+            continue
+        r = a["r"]
+        omb_id = "%s-%s-%s" % (r["Agency Code"], r["Bureau Code"], r["Account Code"]) if r["Account Code"] else ""
+        ln = blank_line(line_id="%s-%s" % (stem, sfx), kind=kind, status="actual", legal_status="recorded_actual",
+                        source_id="OMB-DB-FY2027-" + ("OUTLAYS" if kind == "outlay" else "BUDAUTH"),
+                        source_vintage="2026-04", sign="outlay_positive" if kind == "outlay" else "authority_positive",
+                        account_id=omb_id, federal_account=a["fed"], bea_category=a["bea"],
+                        mod_category=mod_category_omb(a["bea"], r["Subfunction Code"], a["fed"]),
+                        function=r["Subfunction Code"][:2] + "0", subfunction=r["Subfunction Code"],
+                        agency=r["Agency Name"], bureau=r["Bureau Name"], title=r["Account Name"],
+                        on_off_budget="off" if r["On- or Off- Budget"] == "Off-budget" else "on")
+        for y, v in a["v"].items():
+            ln["FY%d" % y] = format((v / 1000).normalize(), "f") if v else "0"
+        lines.append(ln)
+    return lines
+
+
+# ---------------------------------------------------------------- receipts and bridges
+def _col(lines, kind, status=None):
+    """{(mod_category, year): millions} over lines of one kind (and status)."""
+    s = collections.defaultdict(float)
+    for ln in lines:
+        if ln["kind"] != kind or (status and ln["status"] != status):
+            continue
+        for y in YEARS:
+            v = ln["FY%d" % y]
+            if v != "":
+                s[(ln["mod_category"], y)] += float(v)
+    return s
+
+
+def receipt_and_bridge_lines(spine, hist):
+    base = D.adopted_baseline()
+    cbo = D._cbo_rows()
+    cats_out = D.CATS_OUT
+    lines = []
+    labels = {c["category"]: c["label"] for c in D.categories("baseline")}
+    # receipts by category: CBO's recorded history (FY2010-2025) and February projection (FY2026-2036)
+    for cat in D.CATS_REV:
+        for status, y0, y1, src in (("actual", HIST_FIRST, HIST_LAST, "CBO-51134"),
+                                    ("current_law_projection", PROJ_FIRST, PROJ_LAST, "CBO-51118")):
+            ln = blank_line(line_id="REC-%s-%s" % (cat.upper(), "HIST" if status == "actual" else "PROJ"),
+                            kind="receipt", status=status,
+                            legal_status="recorded_actual" if status == "actual" else "permanent_law",
+                            source_id=src, source_vintage="2026-02", sign="receipt_positive",
+                            bea_category="receipts", mod_category=cat, title=labels[cat],
+                            note="Receipts by source at the adopted baseline's category level; account detail for receipts is a later step")
+            for y in range(y0, y1 + 1):
+                ln["FY%d" % y] = fmt(cbo[y][cat] * 1000)
+            lines.append(ln)
+    # FY2026 preliminary actuals: one bridge per category, outlays and receipts
+    spine_out = _col(spine, "outlay")
+    for cat in cats_out:
+        v = base[2026][cat] * 1000 - spine_out[(cat, 2026)]
+        ln = blank_line(line_id="BRIDGE-FY2026-ACTUAL-%s" % cat.upper(), kind="outlay", status="bridge",
+                        legal_status="preliminary_actual", source_id="post-february.csv:FY26",
+                        source_vintage="2026-10", sign="outlay_positive", bea_category="bridge",
+                        mod_category=cat, title="FY2026 preliminary actual less CBO's February projection: " + labels[cat],
+                        residual_flag="1",
+                        note="The adopted baseline replaces FY2026 with CBO's Monthly Budget Review totals and scales the categories (data.adopted_baseline); account-level FY2026 actuals are not yet in the ledger")
+        ln["FY2026"] = fmt(v)
+        lines.append(ln)
+    for cat in D.CATS_REV:
+        v = (base[2026][cat] - cbo[2026][cat]) * 1000
+        ln = blank_line(line_id="BRIDGE-FY2026-ACTUAL-%s" % cat.upper(), kind="receipt", status="bridge",
+                        legal_status="preliminary_actual", source_id="post-february.csv:FY26",
+                        source_vintage="2026-10", sign="receipt_positive", bea_category="bridge",
+                        mod_category=cat, title="FY2026 preliminary actual less CBO's February projection: " + labels[cat],
+                        residual_flag="1")
+        ln["FY2026"] = fmt(v)
+        lines.append(ln)
+    # The tariff adjustments: the adopted baseline carries them in adj_deficit (+ raises the deficit),
+    # which the whole-federal report reads as lower customs receipts.
+    for a in D.post_february():
+        if a["kind"] != "adjustment":
+            continue
+        ln = blank_line(line_id="BRIDGE-%s-REV_CUSTOMS" % a["id"], kind="receipt", status="bridge",
+                        legal_status="analysis_estimate", source_id="post-february.csv:" + a["id"],
+                        source_vintage="2026-10" if a["id"] == "ADJ-T2" else "2026-07", sign="receipt_positive",
+                        bea_category="bridge", mod_category="rev_customs", title=a["label"], residual_flag="1",
+                        note=a["basis"])
+        one = adjustment_path(a, base)
+        for y in range(PROJ_FIRST, PROJ_LAST + 1):
+            ln["FY%d" % y] = fmt(-one.get(y, 0.0) * 1000)
+        lines.append(ln)
+    # History: OMB's accounts against CBO's historical categories, one named residual per category
+    hist_out = _col(hist, "outlay")
+    for cat in cats_out:
+        ln = blank_line(line_id="BRIDGE-HIST-OMB-CBO-%s" % cat.upper(), kind="outlay", status="bridge",
+                        legal_status="recorded_actual", source_id="CBO-51134;OMB-DB-FY2027-OUTLAYS",
+                        source_vintage="2026-02;2026-04", sign="outlay_positive", bea_category="bridge",
+                        mod_category=cat, title="CBO's historical category less OMB's accounts as mapped here: " + labels[cat],
+                        residual_flag="1",
+                        note="Two sources of recorded outlays: OMB's account totals differ from CBO's by up to 0.6% a year in FY2020-2025 (data layer README), and the account-to-category map for history is approximate for mandatory programs")
+        for y in range(HIST_FIRST, HIST_LAST + 1):
+            ln["FY%d" % y] = fmt(base[y][cat] * 1000 - hist_out[(cat, y)])
+        lines.append(ln)
+    return lines
+
+
+def adjustment_path(a, base):
+    """{year: billions of lower receipts} for one post-February adjustment, by data.adopted_baseline's rule."""
+    amt, y0, y1 = float(a["base"]), int(a["year"]), int(a["year_end"])
+    if a["rule"] == "one_time":
+        return {y0: -amt}
+    gsum = sum(base[y]["gdp"] for y in range(y0, y1 + 1))
+    share = amt / gsum
+    out = {}
+    for y in range(y0, 2057):
+        f = 1.0 if y <= y1 else (max(0.5, 1 - 0.5 * (y - y1) / 10) if a["after"] == "fade_half_2046" else 1.0)
+        out[y] = -share * f * base[y]["gdp"]
+    return out
+
+
+# ---------------------------------------------------------------- the policy layer
+def _policy_id(label):
+    m = re.match(r"Settlement (S\d+):", label)
+    if m:
+        return "SETTLEMENT-" + m.group(1)
+    if re.fullmatch(r"[A-Z][A-Z0-9]*(-[A-Z0-9.]+)*", label):
+        return label
+    return "LINE-" + _slug(label)
+
+
+def policy_lines(spine, audit_path):
+    """The booked plan, itemized as the recovery-budget audit reconciles it (case "mixed"), FY2026-2056.
+    A line with an explicit allocation in policy-accounts.csv is split over CBO account lines; the rest of
+    every line stays as one unallocated line, residual_flag 1. Receipt changes stay at line level."""
+    alloc = collections.defaultdict(list)
+    with open(POLICY_ACCOUNTS, newline="") as f:
+        for r in csv.DictReader(f):
+            alloc[r["policy_id"]].append(r)
+    stems = {ln["line_id"][:-4]: ln for ln in spine if ln["kind"] == "outlay"}
+    vals = collections.OrderedDict()
+    with open(audit_path, newline="") as f:
+        for r in csv.DictReader(f):
+            if r["case"] != "mixed":
+                continue
+            v = vals.setdefault(r["line"], {"out": collections.defaultdict(float), "rec": collections.defaultdict(float)})
+            y = int(r["year"])
+            v["out"][y] += float(r["primary_outlay_change_bn"])
+            v["rec"][y] += float(r["revenue_change_bn"])
+    lines, seen = [], set()
+    years = range(PROJ_FIRST, PLAN_LAST + 1)
+    for label, v in vals.items():
+        pid = _policy_id(label)
+        if pid in seen:
+            raise SystemExit("two audit lines give policy id %s" % pid)
+        seen.add(pid)
+        for kind, key in (("outlay", "out"), ("receipt", "rec")):
+            if all(abs(v[key][y]) < 1e-12 for y in years):
+                continue
+            rest = 1.0
+            parts = alloc.get(pid, []) if kind == "outlay" else []
+            for p in parts:
+                acct = stems.get(p["account_line"])
+                if acct is None:
+                    raise SystemExit("policy-accounts.csv: %s names %s, not a CBO account line" % (pid, p["account_line"]))
+                share = float(p["share"])
+                rest -= share
+                ln = blank_line(line_id="PLAN-%s-%s" % (pid, p["account_line"]), kind="policy_" + kind,
+                                status="booked_plan", legal_status="proposed", source_id="recovery-budget-audit:mixed",
+                                source_vintage="booked", sign="outlay_positive", account_id=acct["account_id"],
+                                federal_account=acct["federal_account"], bea_category=acct["bea_category"],
+                                cbo_category=acct["cbo_category"], mod_category=acct["mod_category"],
+                                function=acct["function"], subfunction=acct["subfunction"], agency=acct["agency"],
+                                bureau=acct["bureau"], title=label, on_off_budget=acct["on_off_budget"],
+                                policy_id=pid, allocation_share=fmt(share), note=p["basis"])
+                for y in years:
+                    ln["FY%d" % y] = fmt(v[key][y] * 1000 * share)
+                lines.append(ln)
+            if abs(rest) > 1e-12:
+                ln = blank_line(line_id="PLAN-%s-%s-UNALLOCATED" % (pid, "OUT" if kind == "outlay" else "REC"),
+                                kind="policy_" + kind, status="booked_plan", legal_status="proposed",
+                                source_id="recovery-budget-audit:mixed", source_vintage="booked",
+                                sign="outlay_positive" if kind == "outlay" else "receipt_positive",
+                                bea_category="unallocated", title=label, policy_id=pid, allocation_share=fmt(rest),
+                                residual_flag="1",
+                                note="Not allocated to an account: a new program, a many-to-many link or a receipt change (receipts are at category level)")
+                for y in years:
+                    ln["FY%d" % y] = fmt(v[key][y] * 1000 * rest)
+                lines.append(ln)
+    return lines
+
+
+# ---------------------------------------------------------------- reconciliation table
+def reconciliation(spine, hist, other):
+    """One row per year and category: account or receipt lines, bridges, the adopted baseline as the
+    project's reports use it, and the difference. Customs receipts are shown net of ADJ-T1 and ADJ-T2,
+    which the adopted baseline carries in adj_deficit and the whole-federal report subtracts from receipts."""
+    base = D.adopted_baseline()
+    bridges = [l for l in other if l["status"] == "bridge"]
+    receipts = [l for l in other if l["kind"] == "receipt" and l["status"] != "bridge"]
+    br_out, br_rec = _col(bridges, "outlay"), _col(bridges, "receipt")
+    rec = _col(receipts, "receipt")
+    rows = []
+    for y in YEARS:
+        acc = _col(spine if y >= PROJ_FIRST else hist, "outlay")
+        for cat in D.CATS_OUT:
+            a, b = acc[(cat, y)], br_out[(cat, y)]
+            target = base[y][cat] * 1000
+            rows.append([str(y), cat, "outlays", fmt(a), fmt(b), fmt(a + b), fmt(target), fmt(a + b - target)])
+        for cat in D.CATS_REV:
+            a, b = rec[(cat, y)], br_rec[(cat, y)]
+            target = (base[y][cat] - (base[y]["adj_deficit"] if cat == "rev_customs" else 0.0)) * 1000
+            rows.append([str(y), cat, "receipts", fmt(a), fmt(b), fmt(a + b), fmt(target), fmt(a + b - target)])
+    return ["year", "category", "measure", "lines", "bridges", "ledger_total", "adopted_baseline", "difference"], rows
+
+
+def render(cols, rows):
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow(cols)
+    for r in rows:
+        w.writerow([r[c] for c in cols] if isinstance(r, dict) else r)
+    return buf.getvalue()
+
+
+def build(audit_path=AUDIT):
+    spine = cbo_lines()
+    hist = omb_lines(OMB_OUTLAYS, "outlay") + omb_lines(OMB_BA, "budget_authority")
+    other = receipt_and_bridge_lines(spine, hist)
+    ledger = spine + hist + other
+    ids = [l["line_id"] for l in ledger]
+    if len(ids) != len(set(ids)):
+        raise SystemExit("line_id is not unique: %s" % [k for k, n in collections.Counter(ids).items() if n > 1][:5])
+    plan_cols = COLUMNS[:COLUMNS.index("FY%d" % HIST_FIRST)] + ["FY%d" % y for y in range(PROJ_FIRST, PLAN_LAST + 1)]
+    plan = policy_lines(spine, audit_path)
+    files = {
+        "ledger.csv": render(COLUMNS, ledger),
+        "reconciliation.csv": render(*reconciliation(spine, hist, other)),
+        "policy-layer.csv": render(plan_cols, plan),
+    }
+    inputs = [CBO_FILE, OMB_OUTLAYS, OMB_BA, POLICY_ACCOUNTS, GROUPS,
+              os.path.join(DATA, "budget", "post-february.csv"), os.path.join(DATA, "budget", "categories.csv")]
+    manifest = {
+        "ledger": "MOD-budget account ledger (R24.2)", "version": VERSION, "unit": UNIT,
+        "years": {"history": [HIST_FIRST, HIST_LAST], "projection": [PROJ_FIRST, PROJ_LAST], "plan": [PROJ_FIRST, PLAN_LAST]},
+        "baseline": "adopted: CBO February 2026, FY2026 preliminary actuals, ADJ-T1 and ADJ-T2 (models/data/fiscal-baseline.csv)",
+        "lines": dict(collections.Counter("%s:%s" % (l["kind"], l["status"]) for l in ledger + plan)),
+        "inputs": {os.path.relpath(p, ROOT): sha256(p) for p in inputs},
+    }
+    # the audit is hashed under its committed path, whichever copy (committed or this run's) was read
+    manifest["inputs"]["legacy/sources/recovery-budget-audit.csv"] = sha256(audit_path)
+    files["manifest.json"] = json.dumps(manifest, indent=1, sort_keys=True) + "\n"
+    return files
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--out", default=OUT_DEFAULT)
+    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--audit", default=AUDIT)
+    a = ap.parse_args()
+    files = build(a.audit)
+    bad = 0
+    for name, text in files.items():
+        path = os.path.join(a.out if not a.check else OUT_DEFAULT, name)
+        if a.check:
+            old = open(path).read() if os.path.exists(path) else None
+            if old != text:
+                print("CHANGED " + os.path.relpath(path, ROOT))
+                bad += 1
+            continue
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", newline="") as f:
+            f.write(text)
+    if a.check:
+        print("account ledger: %s" % ("matches its inputs" if not bad else "%d file(s) differ" % bad))
+        sys.exit(1 if bad else 0)
+
+
+if __name__ == "__main__":
+    main()

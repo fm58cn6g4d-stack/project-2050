@@ -1,0 +1,10 @@
+group_id,label,federal_account,bea_category,share,basis
+PRG-MEDICAID,Medicaid (federal grants to states),075-0512,mandatory,1,"One account: Grants to States for Medicaid"
+PRG-SNAP,SNAP (food assistance),012-3505,mandatory,1,"One account: Supplemental Nutrition Assistance Program, mandatory part"
+PRG-SSI,Supplemental Security Income,028-0406,mandatory,1,"One account: SSI program, mandatory benefits (administration is the discretionary part)"
+PRG-CHILD-NUTRITION,Child nutrition (school meals),012-3539,mandatory,1,"One account: Child nutrition programs, mandatory part"
+PRG-HEAD-START,Children and families services (mostly Head Start),075-1536,discretionary,1,"One account, which also funds other ACF programs; Head Start is most of it"
+PRG-RENTAL-ASSISTANCE,Housing Choice Vouchers (tenant-based rental assistance),086-0302,discretionary,1,"One account: Tenant based rental assistance, discretionary part"
+PRG-LIHEAP,LIHEAP (home energy assistance),075-1502,discretionary,1,"One account: Low income home energy assistance"
+PRG-PELL,Student financial assistance (mostly Pell grants),091-0200,discretionary,1,"One account; Pell's mandatory add-on is the account's mandatory part, listed separately"
+PRG-PELL,Student financial assistance (mostly Pell grants),091-0200,mandatory,1,"The mandatory part of the same account"

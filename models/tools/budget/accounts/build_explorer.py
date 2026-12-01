@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""build_explorer.py: the account explorer page (R24.2's minimal explorer).
+
+Role: writes `account-explorer.html`, one self-contained page that shows federal funding by budget
+account and by program group over time: recorded history FY2010-2025, CBO's current-law projection
+FY2026-2036, and the booked Project 2050 plan where a change is allocated to an account. It exports
+what it shows as CSV and JSON. Status: first build (R24.2). Generated; never edit the page by hand.
+
+  python3 models/tools/budget/accounts/build_explorer.py [--out FILE]
+
+Reads the ledger through `ledger.py` and GDP and the GDP price index through the budget data layer
+(`data.py`, the only place nominal figures become real dollars or shares of GDP). Values on the page
+are rounded to $1 million; the ledger CSV keeps $1,000.
+"""
+import argparse, collections, json, os, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.dirname(HERE))
+import ledger as L          # noqa: E402
+import data as D            # noqa: E402
+import build_ledger as BL   # noqa: E402
+
+TEMPLATE = os.path.join(HERE, "explorer-template.html")
+OUT = os.path.join(HERE, "account-explorer.html")
+YEARS = BL.YEARS
+BEA_LABEL = {"discretionary": "Discretionary", "mandatory": "Mandatory", "net_interest": "Net interest"}
+
+
+def _arr(vals):
+    return [None if y not in vals else int(round(vals[y])) for y in YEARS]
+
+
+def explorer_data():
+    lines = L.lines()
+    accounts = collections.OrderedDict()
+    agency_by_tac = {}
+    for l in lines:
+        if l["status"] == "current_law_projection" and l["federal_account"]:
+            agency_by_tac.setdefault(l["federal_account"][:3], l["agency"])
+    for l in lines:
+        if l["status"] == "bridge" or l["kind"] == "receipt":
+            continue
+        key = L.account_key(l)
+        a = accounts.get(key)
+        if a is None:
+            a = accounts[key] = {"key": key, "title": "", "agency": "", "bureau": "", "function": "",
+                                 "bea": l["bea_category"], "cat": "", "src": set(),
+                                 "out": collections.defaultdict(float), "ba": collections.defaultdict(float),
+                                 "plan": collections.defaultdict(float), "policies": set()}
+        proj = l["status"] == "current_law_projection"
+        if proj or not a["title"]:
+            a["title"], a["bureau"], a["function"] = l["title"], l["bureau"], l["function"]
+            a["agency"] = agency_by_tac.get(l["federal_account"][:3], l["agency"]) if l["federal_account"] else l["agency"]
+        if proj or not a["cat"]:
+            a["cat"] = l["mod_category"]
+        a["src"].add("CBO" if proj else "OMB")
+        tgt = a["out"] if l["kind"] == "outlay" else a["ba"]
+        for y, v in l["values"].items():
+            tgt[y] += v
+    stem_key = {l["line_id"][:-4]: L.account_key(l) for l in lines
+                if l["status"] == "current_law_projection" and l["kind"] == "outlay"}
+    unalloc = collections.defaultdict(float)
+    plan_lines = []
+    for p in L.plan_lines("policy_outlay"):
+        if p["residual_flag"] == "1":
+            for y, v in p["values"].items():
+                if y <= BL.PROJ_LAST:
+                    unalloc[y] += v
+            continue
+        key = stem_key[p["line_id"][len("PLAN-%s-" % p["policy_id"]):]]
+        a = accounts[key]
+        a["policies"].add(p["policy_id"])
+        for y, v in p["values"].items():
+            if y <= BL.PROJ_LAST:
+                a["plan"][y] += v
+        plan_lines.append(p["policy_id"])
+    bridges = []
+    for l in lines:
+        if l["status"] == "bridge" and l["kind"] == "outlay":
+            bridges.append({"id": l["line_id"], "title": l["title"], "cat": l["mod_category"], "v": _arr(l["values"])})
+    rows = []
+    for a in accounts.values():
+        if not any(abs(v) >= 0.5 for v in list(a["out"].values()) + list(a["ba"].values())):
+            continue
+        rows.append([a["key"], a["title"], a["agency"], a["bureau"], a["function"], a["bea"], a["cat"],
+                     "+".join(sorted(a["src"])), _arr(a["out"]), _arr(a["ba"]),
+                     _arr(a["plan"]) if a["plan"] else None, sorted(a["policies"])])
+    rows.sort(key=lambda r: -abs(r[8][YEARS.index(2026)] or r[8][YEARS.index(2025)] or 0))
+    groups = collections.OrderedDict()
+    for g in L.groups():
+        e = groups.setdefault(g["group_id"], {"id": g["group_id"], "label": g["label"], "members": [], "basis": []})
+        e["members"].append(["%s:%s" % (g["federal_account"], g["bea_category"]), float(g["share"])])
+        e["basis"].append(g["basis"])
+    gdp, defl = D.gdp(), D.deflator("gdp_price_index")
+    base = D.adopted_baseline()
+    labels = {c["category"]: c["label"] for c in D.categories("baseline")}
+    receipts = L.total(L.lines("receipt"))
+    m = json.load(open(os.path.join(L.DIR, "manifest.json")))
+    return {
+        "meta": {"years": YEARS, "hist_last": BL.HIST_LAST, "proj_last": BL.PROJ_LAST, "version": m["version"],
+                 "baseline": m["baseline"], "unit": "USD million, nominal",
+                 "gdp": [round(gdp[y] * 1000) for y in YEARS],
+                 "deflator": [round(defl[y] / defl[2026], 6) for y in YEARS]},
+        "categories": [[c, labels[c]] for c in D.CATS_OUT],
+        "accounts": rows, "bridges": bridges, "groups": list(groups.values()),
+        "unallocated_plan": _arr(unalloc),
+        "totals": {"outlays": _arr({y: base[y]["out_total"] * 1000 for y in YEARS}),
+                   "receipts": _arr(receipts)},
+        "plan_policies_allocated": sorted(set(plan_lines)),
+    }
+
+
+def build(out=OUT):
+    d = explorer_data()
+    with open(TEMPLATE) as f:
+        t = f.read()
+    blob = json.dumps(d, separators=(",", ":")).replace("</", "<\\/")
+    page = t.replace("/*__DATA__*/null", blob)
+    if page == t:
+        raise SystemExit("template has no /*__DATA__*/null slot")
+    with open(out, "w") as f:
+        f.write(page)
+    return d
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--out", default=OUT)
+    build(ap.parse_args().out)
