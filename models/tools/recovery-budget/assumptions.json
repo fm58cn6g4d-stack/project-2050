@@ -120,7 +120,9 @@
     "tax_offset_fraction": 0.125,
     "phase_start": 2031,
     "phase_years": 5,
-    "bridge_last_year": 2034
+    "bridge_last_year": 2035,
+    "steps_start_january": true,
+    "steps_basis": "G31.2 B (DEC-2026-12-01-03): each phase-in step takes effect on January 1, so a fiscal year gets three months at the old rate and nine at the new; the bridge grant runs through FY2035 (was FY2034)"
   },
   "recovery_credit": {
     "annual_per_adult_2030_dollars": 300,

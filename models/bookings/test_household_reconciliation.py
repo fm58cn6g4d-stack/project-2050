@@ -47,7 +47,7 @@ class Reconciliation(unittest.TestCase):
     def test_reconciled_d3(self):
         for g in R.FIFTHS:
             self.assertAlmostEqual(sum(v[g] for v in D['per_row'].values()), D['delta'][g], places=6)
-        self.assertEqual(round(D['pub']['Q4']), 4645)            # results.md section 5, Q-G, measured keys
+        self.assertEqual(round(D['pub']['Q4']), 4701)            # results.md section 5, Q-G, measured keys (4645 before R22's tier-3 booking)
 
     def test_note_is_current(self):
         self.assertEqual(R.OUT.read_text(), R.markdown(D))

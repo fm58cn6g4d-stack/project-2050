@@ -13,7 +13,7 @@ All three rest on survey households (CPS 2026) projected forward, not tax record
 
 ## What we learned
 
-1. **The plan does what D3 asks, on average and for most households.** Every fifth below the top comes out ahead over FY2030-39, once every booked line is counted: Q1 +$15,351, Q2 +$12,966, Q3 +$10,675 and Q4 +$4,090 a household a year. In Q1-Q4, 85% of households come out ahead, and 6.2% lose more than 2% of their income.
+1. **The plan does what D3 asks, on average and for most households.** Every fifth below the top comes out ahead over FY2030-39, once every booked line is counted: Q1 +$15,367, Q2 +$12,978, Q3 +$10,685 and Q4 +$4,094 a household a year. In Q1-Q4, 85% of households come out ahead, and 6.2% lose more than 2% of their income.
 
 2. **Two lenses tell different stories, and both are true.**
    - Health's take-home test counts only visible health costs and the new taxes. On that test, 55.2% of all workers are ahead in FY2040, and 67.9% of Q1-Q4 workers.
@@ -46,7 +46,7 @@ All three rest on survey households (CPS 2026) projected forward, not tax record
    - Housing stage 2, the latest housing change, was missing. It nets to about +$240 a Q1 household a year after its cap.
    - Transportation fuel taxes were already counted, at about −$450 for a Q4 household.
 
-8. **The early years are the thin ones.** Q4 is behind in FY2030 (−$604), the first year: contributions start before the benefits they pay for. From FY2031 every fifth below the top is ahead in every year.
+8. **The early years are the thin ones.** Q4 is behind in FY2030 (−$415), the first year: contributions start before the benefits they pay for. From FY2031 every fifth below the top is ahead in every year.
 
 9. **How a figure is framed changes how it reads.** Q4's disposable cash falls 3.2%, because the new health contribution is a tax while the premiums it replaces are not income. Its spendable cash, after health costs and the plan's new consumption taxes, rises 1.2%, before any services are counted. A public case built on one measure will be read as the other.
 
@@ -89,6 +89,6 @@ Consequence: options 2 and 3 are closer to D3's own question, but they move the 
 
 **F. An early-years goal.**
 1. Keep D3's year-five test.
-2. Ask that every fifth below the top be ahead from the first year (FY2030), which the plan misses by $604 for Q4. The levers are sequencing (results.md section 8: start the exclusion cap and carbon fee in 2031, or align leave contributions with benefits). Each costs about a year of revenue.
+2. Ask that every fifth below the top be ahead from the first year (FY2030), which the plan misses by $415 for Q4. The levers are sequencing (results.md section 8: start the exclusion cap and carbon fee in 2031, or align leave contributions with benefits). Each costs about a year of revenue.
 
 **G. Feed this into the outcomes refresh** (board item 8). Add household goals by kind of household, not only by fifth: working households without children, renters, rural households and people with an income shock. Those are the places where averages hide the losers.

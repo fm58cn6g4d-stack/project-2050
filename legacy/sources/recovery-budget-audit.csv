@@ -1,12 +1,16 @@
 case,year,line,revenue_change_bn,primary_outlay_change_bn,primary_deficit_change_bn
 mixed,2029,2029 delivery advance from 2030 surge,0,5,5
 mixed,2029,FY2029 line: HLT-1E (fiscal-fy2029.csv),0,75.49,75.49
+mixed,2029,FY2029 line: FAM-1E (fiscal-fy2029.csv),0,201.42,201.42
+mixed,2029,"FY2029 line: G31P (fiscal-fy2029.csv, receipts)",200.9,0,-200.9
+mixed,2029,FY2029 line: APP-29 (fiscal-fy2029.csv),0,5.63,5.63
 mixed,2030,HLT-1,0,64.5,64.5
 mixed,2030,HLT-1E,0,98.145,98.145
 mixed,2030,HLT-4,0,37.905,37.905
 mixed,2030,HLT-6,0,-22.978,-22.978
 mixed,2030,HLT-8,0,0.361,0.361
 mixed,2030,FAM-1,0,173.313,173.313
+mixed,2030,FAM-1E,0,13.0,13.0
 mixed,2030,INC-2,0,20.529,20.529
 mixed,2030,INC-2B,0,12.038,12.038
 mixed,2030,INC-3,0,1.706,1.706
@@ -36,6 +40,7 @@ mixed,2030,CRT-P1,0,0.307,0.307
 mixed,2030,CAP-8,0,1.757,1.757
 mixed,2030,CAP-7,0,13.982,13.982
 mixed,2030,CAP-7S,0,65.34,65.34
+mixed,2030,APP-29,0,10.147,10.147
 mixed,2030,NSC-8,0,0.878,0.878
 mixed,2030,NSC-10,0,2.146,2.146
 mixed,2030,SAF-10,0,0.981,0.981
@@ -74,6 +79,7 @@ mixed,2030,HS1,41.404,0,-41.404
 mixed,2030,HS2,103.5,0,-103.5
 mixed,2030,HS3,31.049,0,-31.049
 mixed,2030,HS4,48.301,0,-48.301
+mixed,2030,G31P,-36.1,0,36.1
 mixed,2030,C18,51.394,0,-51.394
 mixed,2030,C35,11.458,0,-11.458
 mixed,2030,C38,40.122,0,-40.122
@@ -84,8 +90,8 @@ mixed,2030,C43,14.921,0,-14.921
 mixed,2030,Matched dedicated uses (gross presentation proxy),102.45682361783646,102.45682361783646,0.0
 mixed,2030,"EDU replacement, net of existing-law and old agenda",0.0,19.72284167328064,19.72284167328064
 mixed,2030,"SS actual 2031 start, high-base package and SS-7.01 fallback",0.0,0.8856853931950434,0.8856853931950434
-mixed,2030,HI H1a and Part A HLT-6 share,41.336753162867666,-15.287893492297487,-56.62464665516515
-mixed,2030,Paid leave actual contributions and benefits,69.46460732797736,2.9939705332835103,-66.47063679469385
+mixed,2030,HI H1a and Part A HLT-6 share,53.741771072439,-15.287893492297487,-69.02966456473649
+mixed,2030,Paid leave actual contributions and benefits,52.098455495983025,2.9939705332835103,-49.104484962699516
 mixed,2030,Smaller capacity and AI authorizations,0,-59.32709183673469,-59.32709183673469
 mixed,2030,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-27.6109,0,27.6109
 mixed,2030,Settlement S09: Crop insurance reform (REV-SC3),0,-2.0545,-2.0545
@@ -139,6 +145,7 @@ mixed,2031,CRT-P1,0,0.637,0.637
 mixed,2031,CAP-8,0,3.647,3.647
 mixed,2031,CAP-7,0,29.028,29.028
 mixed,2031,CAP-7S,0,112.0,112.0
+mixed,2031,APP-29,0,2.215,2.215
 mixed,2031,NSC-8,0,1.824,1.824
 mixed,2031,NSC-10,0,4.456,4.456
 mixed,2031,SAF-10,0,2.037,2.037
@@ -196,10 +203,10 @@ mixed,2031,C40,7.135,0,-7.135
 mixed,2031,C41,5.351,0,-5.351
 mixed,2031,C43,15.466,0,-15.466
 mixed,2031,Matched dedicated uses (gross presentation proxy),122.2555021486207,122.2555021486207,0.0
-mixed,2031,"EDU replacement, net of existing-law and old agenda",40.54050000000001,15.869467341366985,-24.671032658633024
+mixed,2031,"EDU replacement, net of existing-law and old agenda",30.405375000000003,15.869467341366985,-14.535907658633018
 mixed,2031,"SS actual 2031 start, high-base package and SS-7.01 fallback",494.41069580294,4.039322402153349,-490.37137340078664
 mixed,2031,HI H1a and Part A HLT-6 share,42.82268370333884,-37.99805458519365,-80.82073828853248
-mixed,2031,Paid leave actual contributions and benefits,72.42211608908029,71.89872790495306,-0.5233881841272279
+mixed,2031,Paid leave actual contributions and benefits,84.49246877059367,71.89872790495306,-12.593740865640612
 mixed,2031,Smaller capacity and AI authorizations,0,-106.4709551020408,-106.4709551020408
 mixed,2031,"Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge",15.8201,0,-15.8201
 mixed,2031,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-28.6614,0,28.6614
@@ -252,6 +259,7 @@ mixed,2032,CRT-P1,0,0.991,0.991
 mixed,2032,CAP-8,0,3.785,3.785
 mixed,2032,CAP-7,0,45.183,45.183
 mixed,2032,CAP-7S,0,121.33,121.33
+mixed,2032,APP-29,0,0.639,0.639
 mixed,2032,NSC-8,0,1.892,1.892
 mixed,2032,NSC-10,0,6.936,6.936
 mixed,2032,SAF-10,0,3.171,3.171
@@ -311,10 +319,10 @@ mixed,2032,C40,7.373,0,-7.373
 mixed,2032,C41,5.53,0,-5.53
 mixed,2032,C43,16.062,0,-16.062
 mixed,2032,Matched dedicated uses (gross presentation proxy),139.89091468967706,139.89091468967706,0.0
-mixed,2032,"EDU replacement, net of existing-law and old agenda",84.32424000000002,15.92578918292233,-68.39845081707769
+mixed,2032,"EDU replacement, net of existing-law and old agenda",73.78371000000001,15.92578918292233,-57.857920817077684
 mixed,2032,"SS actual 2031 start, high-base package and SS-7.01 fallback",512.271159511687,2.599797681905684,-509.6713618297813
 mixed,2032,HI H1a and Part A HLT-6 share,44.33882693636455,-46.472796489700706,-90.81162342606525
-mixed,2032,Paid leave actual contributions and benefits,88.06249700712621,119.89862013642046,31.83612312929425
+mixed,2032,Paid leave actual contributions and benefits,100.64285372242996,119.89862013642046,19.2557664139905
 mixed,2032,Smaller capacity and AI authorizations,0,-123.4599887755102,-123.4599887755102
 mixed,2032,"Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge",21.8895,0,-21.8895
 mixed,2032,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-29.7413,0,29.7413
@@ -429,10 +437,10 @@ mixed,2033,C40,7.604,0,-7.604
 mixed,2033,C41,5.703,0,-5.703
 mixed,2033,C43,16.73,0,-16.73
 mixed,2033,Matched dedicated uses (gross presentation proxy),171.85889096363525,171.85889096363525,0.0
-mixed,2033,"EDU replacement, net of existing-law and old agenda",131.54581439999998,31.685520032118916,-99.86029436788107
+mixed,2033,"EDU replacement, net of existing-law and old agenda",120.58366319999999,31.685520032118916,-88.89814316788107
 mixed,2033,"SS actual 2031 start, high-base package and SS-7.01 fallback",533.1333651341213,13.60636244056602,-519.5270026935552
 mixed,2033,HI H1a and Part A HLT-6 share,45.918079418320175,-49.94599386830682,-95.86407328662699
-mixed,2033,Paid leave actual contributions and benefits,104.89653607518588,156.20768722426996,51.31115114908408
+mixed,2033,Paid leave actual contributions and benefits,118.00860308458412,156.20768722426996,38.19908413968584
 mixed,2033,Smaller capacity and AI authorizations,0,-119.67586122448978,-119.67586122448978
 mixed,2033,"Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge",26.9243,0,-26.9243
 mixed,2033,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-30.8641,0,30.8641
@@ -546,10 +554,10 @@ mixed,2034,C40,7.794,0,-7.794
 mixed,2034,C41,5.846,0,-5.846
 mixed,2034,C43,17.439,0,-17.439
 mixed,2034,Matched dedicated uses (gross presentation proxy),199.4164310440404,199.4164310440404,0.0
-mixed,2034,"EDU replacement, net of existing-law and old agenda",182.41019596800004,30.79651551156303,-151.613680456437
+mixed,2034,"EDU replacement, net of existing-law and old agenda",171.00955872000003,30.79651551156303,-140.213043208437
 mixed,2034,"SS actual 2031 start, high-base package and SS-7.01 fallback",554.7389143968122,17.283700155894657,-537.4552142409176
 mixed,2034,HI H1a and Part A HLT-6 share,47.540451027812495,-53.70188572709807,-101.24233675491057
-mixed,2034,Paid leave actual contributions and benefits,122.99818438878232,162.81238328348527,39.814198894702955
+mixed,2034,Paid leave actual contributions and benefits,136.66464932086922,162.81238328348527,26.14773396261606
 mixed,2034,Smaller capacity and AI authorizations,0,-105.30224999999999,-105.30224999999999
 mixed,2034,"Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge",33.765,0,-33.765
 mixed,2034,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-32.0294,0,32.0294
@@ -670,10 +678,10 @@ mixed,2035,C40,7.98,0,-7.98
 mixed,2035,C41,5.985,0,-5.985
 mixed,2035,C43,18.196,0,-18.196
 mixed,2035,Matched dedicated uses (gross presentation proxy),223.34629264117544,223.34629264117544,0.0
-mixed,2035,"EDU replacement, net of existing-law and old agenda",237.1332547584,32.6884516531195,-204.4448031052805
+mixed,2035,"EDU replacement, net of existing-law and old agenda",225.27659202048,32.6884516531195,-192.5881403673605
 mixed,2035,"SS actual 2031 start, high-base package and SS-7.01 fallback",575.5261263600323,21.300908428993175,-554.2252179310392
 mixed,2035,HI H1a and Part A HLT-6 share,12.304051818700364,-13.643919431598778,-25.94797125029914
-mixed,2035,Paid leave actual contributions and benefits,142.44704935610548,169.70111665757778,27.254067301472304
+mixed,2035,Paid leave actual contributions and benefits,156.69175429171605,169.70111665757778,13.009362365861733
 mixed,2035,Smaller capacity and AI authorizations,0,-75.57409387755102,-75.57409387755102
 mixed,2035,Settlement S01: GX narrowed: no second haircut on H1b's folded half,4.0687,0,-4.0687
 mixed,2035,Settlement S02: HCA re-derived at $70B in FY2040,-10.1942,0,10.1942
@@ -3052,7 +3060,7 @@ mixed,2054,C43,39.937,0,-39.937
 mixed,2054,Matched dedicated uses (gross presentation proxy),357.134175555889,357.134175555889,0.0
 mixed,2054,"EDU replacement, net of existing-law and old agenda",499.60400238843306,85.23055220959611,-414.37345017883695
 mixed,2054,"SS actual 2031 start, high-base package and SS-7.01 fallback",1471.693233346239,141.32272007111447,-1330.3705132751245
-mixed,2054,Paid leave actual contributions and benefits,302.758911037159,327.8955265596539,25.13661552249488
+mixed,2054,Paid leave actual contributions and benefits,275.23537367014455,327.8955265596539,52.660152889509334
 mixed,2054,Smaller capacity and AI authorizations,0,-58.27102857142857,-58.27102857142857
 mixed,2054,Settlement S01: GX narrowed: no second haircut on H1b's folded half,11.5494,0,-11.5494
 mixed,2054,Settlement S02: HCA re-derived at $70B in FY2040,-27.1106,0,27.1106
@@ -3176,7 +3184,7 @@ mixed,2055,C43,41.55,0,-41.55
 mixed,2055,Matched dedicated uses (gross presentation proxy),364.9979734966439,364.9979734966439,0.0
 mixed,2055,"EDU replacement, net of existing-law and old agenda",519.5881624839703,90.17291242961471,-429.4152500543556
 mixed,2055,"SS actual 2031 start, high-base package and SS-7.01 fallback",1524.036433538834,146.08971432817185,-1377.9467192106622
-mixed,2055,Paid leave actual contributions and benefits,312.96580534061326,338.9498501820529,25.98404484143964
+mixed,2055,Paid leave actual contributions and benefits,284.5143684914666,338.9498501820529,54.4354816905863
 mixed,2055,Smaller capacity and AI authorizations,0,-60.32225306122449,-60.32225306122449
 mixed,2055,Settlement S01: GX narrowed: no second haircut on H1b's folded half,12.0158,0,-12.0158
 mixed,2055,Settlement S02: HCA re-derived at $70B in FY2040,-28.0502,0,28.0502
@@ -3300,7 +3308,7 @@ mixed,2056,C43,43.252,0,-43.252
 mixed,2056,Matched dedicated uses (gross presentation proxy),373.0755875862076,373.0755875862076,0.0
 mixed,2056,"EDU replacement, net of existing-law and old agenda",540.3716889833292,95.34724057142193,-445.0244484119073
 mixed,2056,"SS actual 2031 start, high-base package and SS-7.01 fallback",1578.360732763995,154.39169457815487,-1423.9690381858402
-mixed,2056,Paid leave actual contributions and benefits,323.5426444514514,350.4048333490367,26.862188897585327
+mixed,2056,Paid leave actual contributions and benefits,294.12967677404663,350.4048333490367,56.27515657499009
 mixed,2056,Smaller capacity and AI authorizations,0,-62.44673469387755,-62.44673469387755
 mixed,2056,Settlement S01: GX narrowed: no second haircut on H1b's folded half,12.508,0,-12.508
 mixed,2056,Settlement S02: HCA re-derived at $70B in FY2040,-29.0275,0,29.0275
@@ -3328,12 +3336,16 @@ mixed,2056,New indexed income contributions,472.6554262645452,0,-472.65542626454
 mixed_before_settlement,2029,Recovery credit,0,39.41419074435397,39.41419074435397
 mixed_before_settlement,2029,2029 delivery advance from 2030 surge,0,5,5
 mixed_before_settlement,2029,FY2029 line: HLT-1E (fiscal-fy2029.csv),0,75.49,75.49
+mixed_before_settlement,2029,FY2029 line: FAM-1E (fiscal-fy2029.csv),0,201.42,201.42
+mixed_before_settlement,2029,"FY2029 line: G31P (fiscal-fy2029.csv, receipts)",200.9,0,-200.9
+mixed_before_settlement,2029,FY2029 line: APP-29 (fiscal-fy2029.csv),0,5.63,5.63
 mixed_before_settlement,2030,HLT-1,0,64.5,64.5
 mixed_before_settlement,2030,HLT-1E,0,98.145,98.145
 mixed_before_settlement,2030,HLT-4,0,37.905,37.905
 mixed_before_settlement,2030,HLT-6,0,-22.978,-22.978
 mixed_before_settlement,2030,HLT-8,0,0.361,0.361
 mixed_before_settlement,2030,FAM-1,0,173.313,173.313
+mixed_before_settlement,2030,FAM-1E,0,13.0,13.0
 mixed_before_settlement,2030,INC-2,0,20.529,20.529
 mixed_before_settlement,2030,INC-2B,0,12.038,12.038
 mixed_before_settlement,2030,INC-3,0,1.706,1.706
@@ -3363,6 +3375,7 @@ mixed_before_settlement,2030,CRT-P1,0,0.307,0.307
 mixed_before_settlement,2030,CAP-8,0,1.757,1.757
 mixed_before_settlement,2030,CAP-7,0,13.982,13.982
 mixed_before_settlement,2030,CAP-7S,0,65.34,65.34
+mixed_before_settlement,2030,APP-29,0,10.147,10.147
 mixed_before_settlement,2030,NSC-8,0,0.878,0.878
 mixed_before_settlement,2030,NSC-10,0,2.146,2.146
 mixed_before_settlement,2030,SAF-10,0,0.981,0.981
@@ -3401,6 +3414,7 @@ mixed_before_settlement,2030,HS1,41.404,0,-41.404
 mixed_before_settlement,2030,HS2,103.5,0,-103.5
 mixed_before_settlement,2030,HS3,31.049,0,-31.049
 mixed_before_settlement,2030,HS4,48.301,0,-48.301
+mixed_before_settlement,2030,G31P,-36.1,0,36.1
 mixed_before_settlement,2030,C18,51.394,0,-51.394
 mixed_before_settlement,2030,C35,11.458,0,-11.458
 mixed_before_settlement,2030,C38,40.122,0,-40.122
@@ -3411,8 +3425,8 @@ mixed_before_settlement,2030,C43,14.921,0,-14.921
 mixed_before_settlement,2030,Matched dedicated uses (gross presentation proxy),102.45682361783646,102.45682361783646,0.0
 mixed_before_settlement,2030,"EDU replacement, net of existing-law and old agenda",0.0,19.72284167328064,19.72284167328064
 mixed_before_settlement,2030,"SS actual 2031 start, high-base package and SS-7.01 fallback",0.0,0.8856853931950434,0.8856853931950434
-mixed_before_settlement,2030,HI H1a and Part A HLT-6 share,41.336753162867666,-15.287893492297487,-56.62464665516515
-mixed_before_settlement,2030,Paid leave actual contributions and benefits,69.46460732797736,2.9939705332835103,-66.47063679469385
+mixed_before_settlement,2030,HI H1a and Part A HLT-6 share,53.741771072439,-15.287893492297487,-69.02966456473649
+mixed_before_settlement,2030,Paid leave actual contributions and benefits,52.098455495983025,2.9939705332835103,-49.104484962699516
 mixed_before_settlement,2030,Recovery credit,0,80.964,80.964
 mixed_before_settlement,2030,Smaller capacity and AI authorizations,0,-59.32709183673469,-59.32709183673469
 mixed_before_settlement,2030,DEV-P permanent development programs,0,3.0435123967053253,3.0435123967053253
@@ -3465,6 +3479,7 @@ mixed_before_settlement,2031,CRT-P1,0,0.637,0.637
 mixed_before_settlement,2031,CAP-8,0,3.647,3.647
 mixed_before_settlement,2031,CAP-7,0,29.028,29.028
 mixed_before_settlement,2031,CAP-7S,0,112.0,112.0
+mixed_before_settlement,2031,APP-29,0,2.215,2.215
 mixed_before_settlement,2031,NSC-8,0,1.824,1.824
 mixed_before_settlement,2031,NSC-10,0,4.456,4.456
 mixed_before_settlement,2031,SAF-10,0,2.037,2.037
@@ -3522,10 +3537,10 @@ mixed_before_settlement,2031,C40,7.135,0,-7.135
 mixed_before_settlement,2031,C41,5.351,0,-5.351
 mixed_before_settlement,2031,C43,15.466,0,-15.466
 mixed_before_settlement,2031,Matched dedicated uses (gross presentation proxy),122.2555021486207,122.2555021486207,0.0
-mixed_before_settlement,2031,"EDU replacement, net of existing-law and old agenda",34.397999999999996,15.869467341366985,-18.52853265863301
+mixed_before_settlement,2031,"EDU replacement, net of existing-law and old agenda",25.7985,15.869467341366985,-9.929032658633016
 mixed_before_settlement,2031,"SS actual 2031 start, high-base package and SS-7.01 fallback",494.41069580294,4.039322402153349,-490.37137340078664
 mixed_before_settlement,2031,HI H1a and Part A HLT-6 share,42.82268370333884,-37.99805458519365,-80.82073828853248
-mixed_before_settlement,2031,Paid leave actual contributions and benefits,72.42211608908029,71.89872790495306,-0.5233881841272279
+mixed_before_settlement,2031,Paid leave actual contributions and benefits,84.49246877059367,71.89872790495306,-12.593740865640612
 mixed_before_settlement,2031,Recovery credit,0,83.15747668799999,83.15747668799999
 mixed_before_settlement,2031,Smaller capacity and AI authorizations,0,-106.4709551020408,-106.4709551020408
 mixed_before_settlement,2031,DEV-P permanent development programs,0,6.224591553741732,6.224591553741732
@@ -3575,6 +3590,7 @@ mixed_before_settlement,2032,CRT-P1,0,0.991,0.991
 mixed_before_settlement,2032,CAP-8,0,3.785,3.785
 mixed_before_settlement,2032,CAP-7,0,45.183,45.183
 mixed_before_settlement,2032,CAP-7S,0,121.33,121.33
+mixed_before_settlement,2032,APP-29,0,0.639,0.639
 mixed_before_settlement,2032,NSC-8,0,1.892,1.892
 mixed_before_settlement,2032,NSC-10,0,6.936,6.936
 mixed_before_settlement,2032,SAF-10,0,3.171,3.171
@@ -3634,10 +3650,10 @@ mixed_before_settlement,2032,C40,7.373,0,-7.373
 mixed_before_settlement,2032,C41,5.53,0,-5.53
 mixed_before_settlement,2032,C43,16.062,0,-16.062
 mixed_before_settlement,2032,Matched dedicated uses (gross presentation proxy),139.89091468967706,139.89091468967706,0.0
-mixed_before_settlement,2032,"EDU replacement, net of existing-law and old agenda",71.54784000000001,15.92578918292233,-55.62205081707768
+mixed_before_settlement,2032,"EDU replacement, net of existing-law and old agenda",62.60436000000001,15.92578918292233,-46.67857081707768
 mixed_before_settlement,2032,"SS actual 2031 start, high-base package and SS-7.01 fallback",512.271159511687,2.599797681905684,-509.6713618297813
 mixed_before_settlement,2032,HI H1a and Part A HLT-6 share,44.33882693636455,-46.472796489700706,-90.81162342606525
-mixed_before_settlement,2032,Paid leave actual contributions and benefits,88.06249700712621,119.89862013642046,31.83612312929425
+mixed_before_settlement,2032,Paid leave actual contributions and benefits,100.64285372242996,119.89862013642046,19.2557664139905
 mixed_before_settlement,2032,Recovery credit,0,85.41037904643129,85.41037904643129
 mixed_before_settlement,2032,Smaller capacity and AI authorizations,0,-123.4599887755102,-123.4599887755102
 mixed_before_settlement,2032,DEV-P permanent development programs,0,9.547900984284443,9.547900984284443
@@ -3749,10 +3765,10 @@ mixed_before_settlement,2033,C40,7.604,0,-7.604
 mixed_before_settlement,2033,C41,5.703,0,-5.703
 mixed_before_settlement,2033,C43,16.73,0,-16.73
 mixed_before_settlement,2033,Matched dedicated uses (gross presentation proxy),171.85889096363525,171.85889096363525,0.0
-mixed_before_settlement,2033,"EDU replacement, net of existing-law and old agenda",111.6146304,31.685520032118916,-79.92911036788108
+mixed_before_settlement,2033,"EDU replacement, net of existing-law and old agenda",102.3134112,31.685520032118916,-70.62789116788109
 mixed_before_settlement,2033,"SS actual 2031 start, high-base package and SS-7.01 fallback",533.1333651341213,13.60636244056602,-519.5270026935552
 mixed_before_settlement,2033,HI H1a and Part A HLT-6 share,45.918079418320175,-49.94599386830682,-95.86407328662699
-mixed_before_settlement,2033,Paid leave actual contributions and benefits,104.89653607518588,156.20768722426996,51.31115114908408
+mixed_before_settlement,2033,Paid leave actual contributions and benefits,118.00860308458412,156.20768722426996,38.19908413968584
 mixed_before_settlement,2033,Recovery credit,0,87.72431703555719,87.72431703555719
 mixed_before_settlement,2033,Smaller capacity and AI authorizations,0,-119.67586122448978,-119.67586122448978
 mixed_before_settlement,2033,DEV-P permanent development programs,0,9.763683546529268,9.763683546529268
@@ -3863,10 +3879,10 @@ mixed_before_settlement,2034,C40,7.794,0,-7.794
 mixed_before_settlement,2034,C41,5.846,0,-5.846
 mixed_before_settlement,2034,C43,17.439,0,-17.439
 mixed_before_settlement,2034,Matched dedicated uses (gross presentation proxy),199.4164310440404,199.4164310440404,0.0
-mixed_before_settlement,2034,"EDU replacement, net of existing-law and old agenda",154.77228748800002,30.79651551156303,-123.97577197643699
+mixed_before_settlement,2034,"EDU replacement, net of existing-law and old agenda",145.09901952000004,30.79651551156303,-114.30250400843701
 mixed_before_settlement,2034,"SS actual 2031 start, high-base package and SS-7.01 fallback",554.7389143968122,17.283700155894657,-537.4552142409176
 mixed_before_settlement,2034,HI H1a and Part A HLT-6 share,47.540451027812495,-53.70188572709807,-101.24233675491057
-mixed_before_settlement,2034,Paid leave actual contributions and benefits,122.99818438878232,162.81238328348527,39.814198894702955
+mixed_before_settlement,2034,Paid leave actual contributions and benefits,136.66464932086922,162.81238328348527,26.14773396261606
 mixed_before_settlement,2034,Recovery credit,0,90.1009442326845,90.1009442326845
 mixed_before_settlement,2034,Smaller capacity and AI authorizations,0,-105.30224999999999,-105.30224999999999
 mixed_before_settlement,2034,DEV-P permanent development programs,0,9.98434279468083,9.98434279468083
@@ -3984,10 +4000,10 @@ mixed_before_settlement,2035,C40,7.98,0,-7.98
 mixed_before_settlement,2035,C41,5.985,0,-5.985
 mixed_before_settlement,2035,C43,18.196,0,-18.196
 mixed_before_settlement,2035,Matched dedicated uses (gross presentation proxy),223.34629264117544,223.34629264117544,0.0
-mixed_before_settlement,2035,"EDU replacement, net of existing-law and old agenda",201.2039737344,32.6884516531195,-168.5155220812805
+mixed_before_settlement,2035,"EDU replacement, net of existing-law and old agenda",191.14377504768,32.6884516531195,-158.4553233945605
 mixed_before_settlement,2035,"SS actual 2031 start, high-base package and SS-7.01 fallback",575.5261263600323,21.300908428993175,-554.2252179310392
 mixed_before_settlement,2035,HI H1a and Part A HLT-6 share,12.304051818700364,-13.643919431598778,-25.94797125029914
-mixed_before_settlement,2035,Paid leave actual contributions and benefits,142.44704935610548,169.70111665757778,27.254067301472304
+mixed_before_settlement,2035,Paid leave actual contributions and benefits,156.69175429171605,169.70111665757778,13.009362365861733
 mixed_before_settlement,2035,Recovery credit,0,92.54195901383638,92.54195901383638
 mixed_before_settlement,2035,Smaller capacity and AI authorizations,0,-75.57409387755102,-75.57409387755102
 mixed_before_settlement,2035,DEV-P permanent development programs,0,10.209988941840615,10.209988941840615
@@ -6111,7 +6127,7 @@ mixed_before_settlement,2054,C43,39.937,0,-39.937
 mixed_before_settlement,2054,Matched dedicated uses (gross presentation proxy),357.134175555889,357.134175555889,0.0
 mixed_before_settlement,2054,"EDU replacement, net of existing-law and old agenda",423.9064262689735,85.23055220959611,-338.6758740593774
 mixed_before_settlement,2054,"SS actual 2031 start, high-base package and SS-7.01 fallback",1471.693233346239,141.32272007111447,-1330.3705132751245
-mixed_before_settlement,2054,Paid leave actual contributions and benefits,302.758911037159,327.8955265596539,25.13661552249488
+mixed_before_settlement,2054,Paid leave actual contributions and benefits,275.23537367014455,327.8955265596539,52.660152889509334
 mixed_before_settlement,2054,Recovery credit,0,153.78581292710598,153.78581292710598
 mixed_before_settlement,2054,Smaller capacity and AI authorizations,0,-58.27102857142857,-58.27102857142857
 mixed_before_settlement,2054,DEV-P permanent development programs,0,15.721445225177522,15.721445225177522
@@ -6221,7 +6237,7 @@ mixed_before_settlement,2055,C43,41.55,0,-41.55
 mixed_before_settlement,2055,Matched dedicated uses (gross presentation proxy),364.9979734966439,364.9979734966439,0.0
 mixed_before_settlement,2055,"EDU replacement, net of existing-law and old agenda",440.8626833197324,90.17291242961471,-350.6897708901177
 mixed_before_settlement,2055,"SS actual 2031 start, high-base package and SS-7.01 fallback",1524.036433538834,146.08971432817185,-1377.9467192106622
-mixed_before_settlement,2055,Paid leave actual contributions and benefits,312.96580534061326,338.9498501820529,25.98404484143964
+mixed_before_settlement,2055,Paid leave actual contributions and benefits,284.5143684914666,338.9498501820529,54.4354816905863
 mixed_before_settlement,2055,Recovery credit,0,157.95217817092714,157.95217817092714
 mixed_before_settlement,2055,Smaller capacity and AI authorizations,0,-60.32225306122449,-60.32225306122449
 mixed_before_settlement,2055,DEV-P permanent development programs,0,16.083038465356605,16.083038465356605
@@ -6331,7 +6347,7 @@ mixed_before_settlement,2056,C43,43.252,0,-43.252
 mixed_before_settlement,2056,Matched dedicated uses (gross presentation proxy),373.0755875862076,373.0755875862076,0.0
 mixed_before_settlement,2056,"EDU replacement, net of existing-law and old agenda",458.4971906525217,95.34724057142193,-363.14995008109975
 mixed_before_settlement,2056,"SS actual 2031 start, high-base package and SS-7.01 fallback",1578.360732763995,154.39169457815487,-1423.9690381858402
-mixed_before_settlement,2056,Paid leave actual contributions and benefits,323.5426444514514,350.4048333490367,26.862188897585327
+mixed_before_settlement,2056,Paid leave actual contributions and benefits,294.12967677404663,350.4048333490367,56.27515657499009
 mixed_before_settlement,2056,Recovery credit,0,162.23141858193392,162.23141858193392
 mixed_before_settlement,2056,Smaller capacity and AI authorizations,0,-62.44673469387755,-62.44673469387755
 mixed_before_settlement,2056,DEV-P permanent development programs,0,16.452948350059803,16.452948350059803
@@ -6344,12 +6360,16 @@ mixed_before_settlement,2056,delivery_contingency,0,24.737268314309887,24.737268
 mixed_before_settlement,2056,New indexed income contributions,1109.4518332706987,0,-1109.4518332706987
 larger_payroll,2029,2029 delivery advance from 2030 surge,0,5,5
 larger_payroll,2029,FY2029 line: HLT-1E (fiscal-fy2029.csv),0,75.49,75.49
+larger_payroll,2029,FY2029 line: FAM-1E (fiscal-fy2029.csv),0,201.42,201.42
+larger_payroll,2029,"FY2029 line: G31P (fiscal-fy2029.csv, receipts)",200.9,0,-200.9
+larger_payroll,2029,FY2029 line: APP-29 (fiscal-fy2029.csv),0,5.63,5.63
 larger_payroll,2030,HLT-1,0,64.5,64.5
 larger_payroll,2030,HLT-1E,0,98.145,98.145
 larger_payroll,2030,HLT-4,0,37.905,37.905
 larger_payroll,2030,HLT-6,0,-22.978,-22.978
 larger_payroll,2030,HLT-8,0,0.361,0.361
 larger_payroll,2030,FAM-1,0,173.313,173.313
+larger_payroll,2030,FAM-1E,0,13.0,13.0
 larger_payroll,2030,INC-2,0,20.529,20.529
 larger_payroll,2030,INC-2B,0,12.038,12.038
 larger_payroll,2030,INC-3,0,1.706,1.706
@@ -6379,6 +6399,7 @@ larger_payroll,2030,CRT-P1,0,0.307,0.307
 larger_payroll,2030,CAP-8,0,1.757,1.757
 larger_payroll,2030,CAP-7,0,13.982,13.982
 larger_payroll,2030,CAP-7S,0,65.34,65.34
+larger_payroll,2030,APP-29,0,10.147,10.147
 larger_payroll,2030,NSC-8,0,0.878,0.878
 larger_payroll,2030,NSC-10,0,2.146,2.146
 larger_payroll,2030,SAF-10,0,0.981,0.981
@@ -6417,6 +6438,7 @@ larger_payroll,2030,HS1,41.404,0,-41.404
 larger_payroll,2030,HS2,103.5,0,-103.5
 larger_payroll,2030,HS3,31.049,0,-31.049
 larger_payroll,2030,HS4,48.301,0,-48.301
+larger_payroll,2030,G31P,-36.1,0,36.1
 larger_payroll,2030,C18,51.394,0,-51.394
 larger_payroll,2030,C35,11.458,0,-11.458
 larger_payroll,2030,C38,40.122,0,-40.122
@@ -6427,8 +6449,8 @@ larger_payroll,2030,C43,14.921,0,-14.921
 larger_payroll,2030,Matched dedicated uses (gross presentation proxy),102.45682361783646,102.45682361783646,0.0
 larger_payroll,2030,"EDU replacement, net of existing-law and old agenda",0.0,19.72284167328064,19.72284167328064
 larger_payroll,2030,"SS actual 2031 start, high-base package and SS-7.01 fallback",0.0,0.8856853931950434,0.8856853931950434
-larger_payroll,2030,HI H1a and Part A HLT-6 share,41.336753162867666,-15.287893492297487,-56.62464665516515
-larger_payroll,2030,Paid leave actual contributions and benefits,69.46460732797736,2.9939705332835103,-66.47063679469385
+larger_payroll,2030,HI H1a and Part A HLT-6 share,53.741771072439,-15.287893492297487,-69.02966456473649
+larger_payroll,2030,Paid leave actual contributions and benefits,52.098455495983025,2.9939705332835103,-49.104484962699516
 larger_payroll,2030,Smaller capacity and AI authorizations,0,-59.32709183673469,-59.32709183673469
 larger_payroll,2030,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-27.6109,0,27.6109
 larger_payroll,2030,Settlement S09: Crop insurance reform (REV-SC3),0,-2.0545,-2.0545
@@ -6482,6 +6504,7 @@ larger_payroll,2031,CRT-P1,0,0.637,0.637
 larger_payroll,2031,CAP-8,0,3.647,3.647
 larger_payroll,2031,CAP-7,0,29.028,29.028
 larger_payroll,2031,CAP-7S,0,112.0,112.0
+larger_payroll,2031,APP-29,0,2.215,2.215
 larger_payroll,2031,NSC-8,0,1.824,1.824
 larger_payroll,2031,NSC-10,0,4.456,4.456
 larger_payroll,2031,SAF-10,0,2.037,2.037
@@ -6539,10 +6562,10 @@ larger_payroll,2031,C40,7.135,0,-7.135
 larger_payroll,2031,C41,5.351,0,-5.351
 larger_payroll,2031,C43,15.466,0,-15.466
 larger_payroll,2031,Matched dedicated uses (gross presentation proxy),122.2555021486207,122.2555021486207,0.0
-larger_payroll,2031,"EDU replacement, net of existing-law and old agenda",49.14,15.869467341366985,-33.270532658633016
+larger_payroll,2031,"EDU replacement, net of existing-law and old agenda",36.85500000000001,15.869467341366985,-20.985532658633026
 larger_payroll,2031,"SS actual 2031 start, high-base package and SS-7.01 fallback",494.41069580294,4.039322402153349,-490.37137340078664
 larger_payroll,2031,HI H1a and Part A HLT-6 share,42.82268370333884,-37.99805458519365,-80.82073828853248
-larger_payroll,2031,Paid leave actual contributions and benefits,72.42211608908029,71.89872790495306,-0.5233881841272279
+larger_payroll,2031,Paid leave actual contributions and benefits,84.49246877059367,71.89872790495306,-12.593740865640612
 larger_payroll,2031,Smaller capacity and AI authorizations,0,-106.4709551020408,-106.4709551020408
 larger_payroll,2031,"Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge",15.8201,0,-15.8201
 larger_payroll,2031,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-28.6614,0,28.6614
@@ -6595,6 +6618,7 @@ larger_payroll,2032,CRT-P1,0,0.991,0.991
 larger_payroll,2032,CAP-8,0,3.785,3.785
 larger_payroll,2032,CAP-7,0,45.183,45.183
 larger_payroll,2032,CAP-7S,0,121.33,121.33
+larger_payroll,2032,APP-29,0,0.639,0.639
 larger_payroll,2032,NSC-8,0,1.892,1.892
 larger_payroll,2032,NSC-10,0,6.936,6.936
 larger_payroll,2032,SAF-10,0,3.171,3.171
@@ -6654,10 +6678,10 @@ larger_payroll,2032,C40,7.373,0,-7.373
 larger_payroll,2032,C41,5.53,0,-5.53
 larger_payroll,2032,C43,16.062,0,-16.062
 larger_payroll,2032,Matched dedicated uses (gross presentation proxy),139.89091468967706,139.89091468967706,0.0
-larger_payroll,2032,"EDU replacement, net of existing-law and old agenda",102.2112,15.92578918292233,-86.28541081707768
+larger_payroll,2032,"EDU replacement, net of existing-law and old agenda",89.43480000000002,15.92578918292233,-73.5090108170777
 larger_payroll,2032,"SS actual 2031 start, high-base package and SS-7.01 fallback",512.271159511687,2.599797681905684,-509.6713618297813
 larger_payroll,2032,HI H1a and Part A HLT-6 share,44.33882693636455,-46.472796489700706,-90.81162342606525
-larger_payroll,2032,Paid leave actual contributions and benefits,88.06249700712621,119.89862013642046,31.83612312929425
+larger_payroll,2032,Paid leave actual contributions and benefits,100.64285372242996,119.89862013642046,19.2557664139905
 larger_payroll,2032,Smaller capacity and AI authorizations,0,-123.4599887755102,-123.4599887755102
 larger_payroll,2032,"Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge",21.8895,0,-21.8895
 larger_payroll,2032,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-29.7413,0,29.7413
@@ -6774,10 +6798,10 @@ larger_payroll,2033,C40,7.604,0,-7.604
 larger_payroll,2033,C41,5.703,0,-5.703
 larger_payroll,2033,C43,16.73,0,-16.73
 larger_payroll,2033,Matched dedicated uses (gross presentation proxy),171.85889096363525,171.85889096363525,0.0
-larger_payroll,2033,"EDU replacement, net of existing-law and old agenda",159.44947200000001,31.685520032118916,-127.7639519678811
+larger_payroll,2033,"EDU replacement, net of existing-law and old agenda",146.16201599999997,31.685520032118916,-114.47649596788105
 larger_payroll,2033,"SS actual 2031 start, high-base package and SS-7.01 fallback",533.1333651341213,13.60636244056602,-519.5270026935552
 larger_payroll,2033,HI H1a and Part A HLT-6 share,45.918079418320175,-49.94599386830682,-95.86407328662699
-larger_payroll,2033,Paid leave actual contributions and benefits,104.89653607518588,156.20768722426996,51.31115114908408
+larger_payroll,2033,Paid leave actual contributions and benefits,118.00860308458412,156.20768722426996,38.19908413968584
 larger_payroll,2033,Smaller capacity and AI authorizations,0,-119.67586122448978,-119.67586122448978
 larger_payroll,2033,"Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge",26.9243,0,-26.9243
 larger_payroll,2033,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-30.8641,0,30.8641
@@ -6892,10 +6916,10 @@ larger_payroll,2034,C40,7.794,0,-7.794
 larger_payroll,2034,C41,5.846,0,-5.846
 larger_payroll,2034,C43,17.439,0,-17.439
 larger_payroll,2034,Matched dedicated uses (gross presentation proxy),199.4164310440404,199.4164310440404,0.0
-larger_payroll,2034,"EDU replacement, net of existing-law and old agenda",221.10326784000006,30.79651551156303,-190.30675232843703
+larger_payroll,2034,"EDU replacement, net of existing-law and old agenda",207.28431360000008,30.79651551156303,-176.48779808843705
 larger_payroll,2034,"SS actual 2031 start, high-base package and SS-7.01 fallback",554.7389143968122,17.283700155894657,-537.4552142409176
 larger_payroll,2034,HI H1a and Part A HLT-6 share,47.540451027812495,-53.70188572709807,-101.24233675491057
-larger_payroll,2034,Paid leave actual contributions and benefits,122.99818438878232,162.81238328348527,39.814198894702955
+larger_payroll,2034,Paid leave actual contributions and benefits,136.66464932086922,162.81238328348527,26.14773396261606
 larger_payroll,2034,Smaller capacity and AI authorizations,0,-105.30224999999999,-105.30224999999999
 larger_payroll,2034,"Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge",33.765,0,-33.765
 larger_payroll,2034,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-32.0294,0,32.0294
@@ -7017,10 +7041,10 @@ larger_payroll,2035,C40,7.98,0,-7.98
 larger_payroll,2035,C41,5.985,0,-5.985
 larger_payroll,2035,C43,18.196,0,-18.196
 larger_payroll,2035,Matched dedicated uses (gross presentation proxy),223.34629264117544,223.34629264117544,0.0
-larger_payroll,2035,"EDU replacement, net of existing-law and old agenda",287.43424819200004,32.6884516531195,-254.74579653888054
+larger_payroll,2035,"EDU replacement, net of existing-law and old agenda",273.06253578240006,32.6884516531195,-240.37408412928056
 larger_payroll,2035,"SS actual 2031 start, high-base package and SS-7.01 fallback",575.5261263600323,21.300908428993175,-554.2252179310392
 larger_payroll,2035,HI H1a and Part A HLT-6 share,12.304051818700364,-13.643919431598778,-25.94797125029914
-larger_payroll,2035,Paid leave actual contributions and benefits,142.44704935610548,169.70111665757778,27.254067301472304
+larger_payroll,2035,Paid leave actual contributions and benefits,156.69175429171605,169.70111665757778,13.009362365861733
 larger_payroll,2035,Smaller capacity and AI authorizations,0,-75.57409387755102,-75.57409387755102
 larger_payroll,2035,Settlement S01: GX narrowed: no second haircut on H1b's folded half,4.0687,0,-4.0687
 larger_payroll,2035,Settlement S02: HCA re-derived at $70B in FY2040,-10.1942,0,10.1942
@@ -9399,7 +9423,7 @@ larger_payroll,2054,C43,39.937,0,-39.937
 larger_payroll,2054,Matched dedicated uses (gross presentation proxy),357.134175555889,357.134175555889,0.0
 larger_payroll,2054,"EDU replacement, net of existing-law and old agenda",605.5806089556766,85.23055220959611,-520.3500567460804
 larger_payroll,2054,"SS actual 2031 start, high-base package and SS-7.01 fallback",1471.693233346239,141.32272007111447,-1330.3705132751245
-larger_payroll,2054,Paid leave actual contributions and benefits,302.758911037159,327.8955265596539,25.13661552249488
+larger_payroll,2054,Paid leave actual contributions and benefits,275.23537367014455,327.8955265596539,52.660152889509334
 larger_payroll,2054,Smaller capacity and AI authorizations,0,-58.27102857142857,-58.27102857142857
 larger_payroll,2054,Settlement S01: GX narrowed: no second haircut on H1b's folded half,11.5494,0,-11.5494
 larger_payroll,2054,Settlement S02: HCA re-derived at $70B in FY2040,-27.1106,0,27.1106
@@ -9523,7 +9547,7 @@ larger_payroll,2055,C43,41.55,0,-41.55
 larger_payroll,2055,Matched dedicated uses (gross presentation proxy),364.9979734966439,364.9979734966439,0.0
 larger_payroll,2055,"EDU replacement, net of existing-law and old agenda",629.8038333139034,90.17291242961471,-539.6309208842887
 larger_payroll,2055,"SS actual 2031 start, high-base package and SS-7.01 fallback",1524.036433538834,146.08971432817185,-1377.9467192106622
-larger_payroll,2055,Paid leave actual contributions and benefits,312.96580534061326,338.9498501820529,25.98404484143964
+larger_payroll,2055,Paid leave actual contributions and benefits,284.5143684914666,338.9498501820529,54.4354816905863
 larger_payroll,2055,Smaller capacity and AI authorizations,0,-60.32225306122449,-60.32225306122449
 larger_payroll,2055,Settlement S01: GX narrowed: no second haircut on H1b's folded half,12.0158,0,-12.0158
 larger_payroll,2055,Settlement S02: HCA re-derived at $70B in FY2040,-28.0502,0,28.0502
@@ -9647,7 +9671,7 @@ larger_payroll,2056,C43,43.252,0,-43.252
 larger_payroll,2056,Matched dedicated uses (gross presentation proxy),373.0755875862076,373.0755875862076,0.0
 larger_payroll,2056,"EDU replacement, net of existing-law and old agenda",654.9959866464596,95.34724057142193,-559.6487460750377
 larger_payroll,2056,"SS actual 2031 start, high-base package and SS-7.01 fallback",1578.360732763995,154.39169457815487,-1423.9690381858402
-larger_payroll,2056,Paid leave actual contributions and benefits,323.5426444514514,350.4048333490367,26.862188897585327
+larger_payroll,2056,Paid leave actual contributions and benefits,294.12967677404663,350.4048333490367,56.27515657499009
 larger_payroll,2056,Smaller capacity and AI authorizations,0,-62.44673469387755,-62.44673469387755
 larger_payroll,2056,Settlement S01: GX narrowed: no second haircut on H1b's folded half,12.508,0,-12.508
 larger_payroll,2056,Settlement S02: HCA re-derived at $70B in FY2040,-29.0275,0,29.0275
@@ -9673,12 +9697,16 @@ larger_payroll,2056,housing_extra,0,69.76889593584924,69.76889593584924
 larger_payroll,2056,"participation (LAB-10, paid on-ramps)",0,24.737268314309887,24.737268314309887
 mixed_downside,2029,2029 delivery advance from 2030 surge,0,5,5
 mixed_downside,2029,FY2029 line: HLT-1E (fiscal-fy2029.csv),0,75.49,75.49
+mixed_downside,2029,FY2029 line: FAM-1E (fiscal-fy2029.csv),0,201.42,201.42
+mixed_downside,2029,"FY2029 line: G31P (fiscal-fy2029.csv, receipts)",200.9,0,-200.9
+mixed_downside,2029,FY2029 line: APP-29 (fiscal-fy2029.csv),0,5.63,5.63
 mixed_downside,2030,HLT-1,0,64.5,64.5
 mixed_downside,2030,HLT-1E,0,98.145,98.145
 mixed_downside,2030,HLT-4,0,37.905,37.905
 mixed_downside,2030,HLT-6,0,-22.978,-22.978
 mixed_downside,2030,HLT-8,0,0.361,0.361
 mixed_downside,2030,FAM-1,0,173.313,173.313
+mixed_downside,2030,FAM-1E,0,13.0,13.0
 mixed_downside,2030,INC-2,0,20.529,20.529
 mixed_downside,2030,INC-2B,0,12.038,12.038
 mixed_downside,2030,INC-3,0,1.706,1.706
@@ -9708,6 +9736,7 @@ mixed_downside,2030,CRT-P1,0,0.307,0.307
 mixed_downside,2030,CAP-8,0,1.757,1.757
 mixed_downside,2030,CAP-7,0,13.982,13.982
 mixed_downside,2030,CAP-7S,0,65.34,65.34
+mixed_downside,2030,APP-29,0,10.147,10.147
 mixed_downside,2030,NSC-8,0,0.878,0.878
 mixed_downside,2030,NSC-10,0,2.146,2.146
 mixed_downside,2030,SAF-10,0,0.981,0.981
@@ -9746,6 +9775,7 @@ mixed_downside,2030,HS1,41.404,0,-41.404
 mixed_downside,2030,HS2,103.5,0,-103.5
 mixed_downside,2030,HS3,31.049,0,-31.049
 mixed_downside,2030,HS4,48.301,0,-48.301
+mixed_downside,2030,G31P,-36.1,0,36.1
 mixed_downside,2030,C18,51.394,0,-51.394
 mixed_downside,2030,C35,11.458,0,-11.458
 mixed_downside,2030,C38,40.122,0,-40.122
@@ -9756,8 +9786,8 @@ mixed_downside,2030,C43,14.921,0,-14.921
 mixed_downside,2030,Matched dedicated uses (gross presentation proxy),102.45682361783646,102.45682361783646,0.0
 mixed_downside,2030,"EDU replacement, net of existing-law and old agenda",0.0,39.22284167328064,39.22284167328064
 mixed_downside,2030,"SS actual 2031 start, high-base package and SS-7.01 fallback",0.0,0.8856853931950434,0.8856853931950434
-mixed_downside,2030,HI H1a and Part A HLT-6 share,41.336753162867666,-7.643946746148743,-48.98069990901641
-mixed_downside,2030,Paid leave actual contributions and benefits,69.46460732797736,2.9939705332835103,-66.47063679469385
+mixed_downside,2030,HI H1a and Part A HLT-6 share,53.741771072439,-7.643946746148743,-61.38571781858774
+mixed_downside,2030,Paid leave actual contributions and benefits,52.098455495983025,2.9939705332835103,-49.104484962699516
 mixed_downside,2030,Smaller capacity and AI authorizations,0,-59.32709183673469,-59.32709183673469
 mixed_downside,2030,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-27.6109,0,27.6109
 mixed_downside,2030,Settlement S09: Crop insurance reform (REV-SC3),0,-2.0545,-2.0545
@@ -9812,6 +9842,7 @@ mixed_downside,2031,CRT-P1,0,0.637,0.637
 mixed_downside,2031,CAP-8,0,3.647,3.647
 mixed_downside,2031,CAP-7,0,29.028,29.028
 mixed_downside,2031,CAP-7S,0,112.0,112.0
+mixed_downside,2031,APP-29,0,2.215,2.215
 mixed_downside,2031,NSC-8,0,1.824,1.824
 mixed_downside,2031,NSC-10,0,4.456,4.456
 mixed_downside,2031,SAF-10,0,2.037,2.037
@@ -9869,10 +9900,10 @@ mixed_downside,2031,C40,7.135,0,-7.135
 mixed_downside,2031,C41,5.351,0,-5.351
 mixed_downside,2031,C43,15.466,0,-15.466
 mixed_downside,2031,Matched dedicated uses (gross presentation proxy),122.2555021486207,122.2555021486207,0.0
-mixed_downside,2031,"EDU replacement, net of existing-law and old agenda",40.345593750000006,43.41397190405014,3.068378154050137
+mixed_downside,2031,"EDU replacement, net of existing-law and old agenda",30.2591953125,43.41397190405014,13.154776591550142
 mixed_downside,2031,"SS actual 2031 start, high-base package and SS-7.01 fallback",494.41069580294,4.039322402153349,-490.37137340078664
 mixed_downside,2031,HI H1a and Part A HLT-6 share,42.82268370333884,-18.999027292596825,-61.82171099593566
-mixed_downside,2031,Paid leave actual contributions and benefits,72.42211608908029,71.89872790495306,-0.5233881841272279
+mixed_downside,2031,Paid leave actual contributions and benefits,84.49246877059367,71.89872790495306,-12.593740865640612
 mixed_downside,2031,Smaller capacity and AI authorizations,0,-106.4709551020408,-106.4709551020408
 mixed_downside,2031,"Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge",15.8201,0,-15.8201
 mixed_downside,2031,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-28.6614,0,28.6614
@@ -9926,6 +9957,7 @@ mixed_downside,2032,CRT-P1,0,0.991,0.991
 mixed_downside,2032,CAP-8,0,3.785,3.785
 mixed_downside,2032,CAP-7,0,45.183,45.183
 mixed_downside,2032,CAP-7S,0,121.33,121.33
+mixed_downside,2032,APP-29,0,0.639,0.639
 mixed_downside,2032,NSC-8,0,1.892,1.892
 mixed_downside,2032,NSC-10,0,6.936,6.936
 mixed_downside,2032,SAF-10,0,3.171,3.171
@@ -9985,10 +10017,10 @@ mixed_downside,2032,C40,7.373,0,-7.373
 mixed_downside,2032,C41,5.53,0,-5.53
 mixed_downside,2032,C43,16.062,0,-16.062
 mixed_downside,2032,Matched dedicated uses (gross presentation proxy),139.89091468967706,139.89091468967706,0.0
-mixed_downside,2032,"EDU replacement, net of existing-law and old agenda",83.51537906249999,52.981757555683146,-30.533621506816843
+mixed_downside,2032,"EDU replacement, net of existing-law and old agenda",73.07595667968751,52.981757555683146,-20.094199124004362
 mixed_downside,2032,"SS actual 2031 start, high-base package and SS-7.01 fallback",512.271159511687,2.599797681905684,-509.6713618297813
 mixed_downside,2032,HI H1a and Part A HLT-6 share,44.33882693636455,-23.236398244850353,-67.5752251812149
-mixed_downside,2032,Paid leave actual contributions and benefits,88.06249700712621,119.89862013642046,31.83612312929425
+mixed_downside,2032,Paid leave actual contributions and benefits,100.64285372242996,119.89862013642046,19.2557664139905
 mixed_downside,2032,Smaller capacity and AI authorizations,0,-123.4599887755102,-123.4599887755102
 mixed_downside,2032,"Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge",21.8895,0,-21.8895
 mixed_downside,2032,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-29.7413,0,29.7413
@@ -10104,10 +10136,10 @@ mixed_downside,2033,C40,7.604,0,-7.604
 mixed_downside,2033,C41,5.703,0,-5.703
 mixed_downside,2033,C43,16.73,0,-16.73
 mixed_downside,2033,Matched dedicated uses (gross presentation proxy),171.85889096363525,171.85889096363525,0.0
-mixed_downside,2033,"EDU replacement, net of existing-law and old agenda",129.6576259945312,78.74802003211886,-50.90960596241234
+mixed_downside,2033,"EDU replacement, net of existing-law and old agenda",118.85282382832025,78.74802003211886,-40.104803796201395
 mixed_downside,2033,"SS actual 2031 start, high-base package and SS-7.01 fallback",533.1333651341213,13.60636244056602,-519.5270026935552
 mixed_downside,2033,HI H1a and Part A HLT-6 share,45.918079418320175,-24.97299693415341,-70.89107635247359
-mixed_downside,2033,Paid leave actual contributions and benefits,104.89653607518588,156.20768722426996,51.31115114908408
+mixed_downside,2033,Paid leave actual contributions and benefits,118.00860308458412,156.20768722426996,38.19908413968584
 mixed_downside,2033,Smaller capacity and AI authorizations,0,-119.67586122448978,-119.67586122448978
 mixed_downside,2033,"Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge",26.9243,0,-26.9243
 mixed_downside,2033,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-30.8641,0,30.8641
@@ -10222,10 +10254,10 @@ mixed_downside,2034,C40,7.794,0,-7.794
 mixed_downside,2034,C41,5.846,0,-5.846
 mixed_downside,2034,C43,17.439,0,-17.439
 mixed_downside,2034,Matched dedicated uses (gross presentation proxy),199.4164310440404,199.4164310440404,0.0
-mixed_downside,2034,"EDU replacement, net of existing-law and old agenda",178.9275238724531,83.21545399333513,-95.71206987911796
+mixed_downside,2034,"EDU replacement, net of existing-law and old agenda",167.74455363042478,83.21545399333513,-84.52909963708964
 mixed_downside,2034,"SS actual 2031 start, high-base package and SS-7.01 fallback",554.7389143968122,17.283700155894657,-537.4552142409176
 mixed_downside,2034,HI H1a and Part A HLT-6 share,47.540451027812495,-26.850942863549037,-74.39139389136153
-mixed_downside,2034,Paid leave actual contributions and benefits,122.99818438878232,162.81238328348527,39.814198894702955
+mixed_downside,2034,Paid leave actual contributions and benefits,136.66464932086922,162.81238328348527,26.14773396261606
 mixed_downside,2034,Smaller capacity and AI authorizations,0,-105.30224999999999,-105.30224999999999
 mixed_downside,2034,"Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge",33.765,0,-33.765
 mixed_downside,2034,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-32.0294,0,32.0294
@@ -10347,10 +10379,10 @@ mixed_downside,2035,C40,7.98,0,-7.98
 mixed_downside,2035,C41,5.985,0,-5.985
 mixed_downside,2035,C43,18.196,0,-18.196
 mixed_downside,2035,Matched dedicated uses (gross presentation proxy),223.34629264117544,223.34629264117544,0.0
-mixed_downside,2035,"EDU replacement, net of existing-law and old agenda",231.48748400998613,88.30940689077613,-143.17807711921
+mixed_downside,2035,"EDU replacement, net of existing-law and old agenda",219.9131098094868,88.30940689077613,-131.60370291871067
 mixed_downside,2035,"SS actual 2031 start, high-base package and SS-7.01 fallback",575.5261263600323,21.300908428993175,-554.2252179310392
 mixed_downside,2035,HI H1a and Part A HLT-6 share,12.304051818700364,-6.821959715799389,-19.126011534499753
-mixed_downside,2035,Paid leave actual contributions and benefits,142.44704935610548,169.70111665757778,27.254067301472304
+mixed_downside,2035,Paid leave actual contributions and benefits,156.69175429171605,169.70111665757778,13.009362365861733
 mixed_downside,2035,Smaller capacity and AI authorizations,0,-75.57409387755102,-75.57409387755102
 mixed_downside,2035,Settlement S01: GX narrowed: no second haircut on H1b's folded half,4.0687,0,-4.0687
 mixed_downside,2035,Settlement S02: HCA re-derived at $70B in FY2040,-10.1942,0,10.1942
@@ -12748,7 +12780,7 @@ mixed_downside,2054,C43,39.937,0,-39.937
 mixed_downside,2054,Matched dedicated uses (gross presentation proxy),357.134175555889,357.134175555889,0.0
 mixed_downside,2054,"EDU replacement, net of existing-law and old agenda",445.03499296115734,208.88442736018828,-236.15056560096906
 mixed_downside,2054,"SS actual 2031 start, high-base package and SS-7.01 fallback",1471.693233346239,141.32272007111447,-1330.3705132751245
-mixed_downside,2054,Paid leave actual contributions and benefits,302.758911037159,327.8955265596539,25.13661552249488
+mixed_downside,2054,Paid leave actual contributions and benefits,275.23537367014455,327.8955265596539,52.660152889509334
 mixed_downside,2054,Smaller capacity and AI authorizations,0,-58.27102857142857,-58.27102857142857
 mixed_downside,2054,Settlement S01: GX narrowed: no second haircut on H1b's folded half,11.5494,0,-11.5494
 mixed_downside,2054,Settlement S02: HCA re-derived at $70B in FY2040,-27.1106,0,27.1106
@@ -12873,7 +12905,7 @@ mixed_downside,2055,C43,41.55,0,-41.55
 mixed_downside,2055,Matched dedicated uses (gross presentation proxy),364.9979734966439,364.9979734966439,0.0
 mixed_downside,2055,"EDU replacement, net of existing-law and old agenda",460.6112177147978,220.3987957320537,-240.2124219827441
 mixed_downside,2055,"SS actual 2031 start, high-base package and SS-7.01 fallback",1524.036433538834,146.08971432817185,-1377.9467192106622
-mixed_downside,2055,Paid leave actual contributions and benefits,312.96580534061326,338.9498501820529,25.98404484143964
+mixed_downside,2055,Paid leave actual contributions and benefits,284.5143684914666,338.9498501820529,54.4354816905863
 mixed_downside,2055,Smaller capacity and AI authorizations,0,-60.32225306122449,-60.32225306122449
 mixed_downside,2055,Settlement S01: GX narrowed: no second haircut on H1b's folded half,12.0158,0,-12.0158
 mixed_downside,2055,Settlement S02: HCA re-derived at $70B in FY2040,-28.0502,0,28.0502
@@ -12998,7 +13030,7 @@ mixed_downside,2056,C43,43.252,0,-43.252
 mixed_downside,2056,Matched dedicated uses (gross presentation proxy),373.0755875862076,373.0755875862076,0.0
 mixed_downside,2056,"EDU replacement, net of existing-law and old agenda",476.73261033481566,232.47364529321976,-244.2589650415959
 mixed_downside,2056,"SS actual 2031 start, high-base package and SS-7.01 fallback",1578.360732763995,154.39169457815487,-1423.9690381858402
-mixed_downside,2056,Paid leave actual contributions and benefits,323.5426444514514,350.4048333490367,26.862188897585327
+mixed_downside,2056,Paid leave actual contributions and benefits,294.12967677404663,350.4048333490367,56.27515657499009
 mixed_downside,2056,Smaller capacity and AI authorizations,0,-62.44673469387755,-62.44673469387755
 mixed_downside,2056,Settlement S01: GX narrowed: no second haircut on H1b's folded half,12.508,0,-12.508
 mixed_downside,2056,Settlement S02: HCA re-derived at $70B in FY2040,-29.0275,0,29.0275
@@ -13026,12 +13058,16 @@ mixed_downside,2056,New indexed income contributions,354.4915696984089,0,-354.49
 mixed_downside,2056,Downside net loss allowance,0,282.2192040456984,282.2192040456984
 mixed_all_debt_rate_plus1,2029,2029 delivery advance from 2030 surge,0,5,5
 mixed_all_debt_rate_plus1,2029,FY2029 line: HLT-1E (fiscal-fy2029.csv),0,75.49,75.49
+mixed_all_debt_rate_plus1,2029,FY2029 line: FAM-1E (fiscal-fy2029.csv),0,201.42,201.42
+mixed_all_debt_rate_plus1,2029,"FY2029 line: G31P (fiscal-fy2029.csv, receipts)",200.9,0,-200.9
+mixed_all_debt_rate_plus1,2029,FY2029 line: APP-29 (fiscal-fy2029.csv),0,5.63,5.63
 mixed_all_debt_rate_plus1,2030,HLT-1,0,64.5,64.5
 mixed_all_debt_rate_plus1,2030,HLT-1E,0,98.145,98.145
 mixed_all_debt_rate_plus1,2030,HLT-4,0,37.905,37.905
 mixed_all_debt_rate_plus1,2030,HLT-6,0,-22.978,-22.978
 mixed_all_debt_rate_plus1,2030,HLT-8,0,0.361,0.361
 mixed_all_debt_rate_plus1,2030,FAM-1,0,173.313,173.313
+mixed_all_debt_rate_plus1,2030,FAM-1E,0,13.0,13.0
 mixed_all_debt_rate_plus1,2030,INC-2,0,20.529,20.529
 mixed_all_debt_rate_plus1,2030,INC-2B,0,12.038,12.038
 mixed_all_debt_rate_plus1,2030,INC-3,0,1.706,1.706
@@ -13061,6 +13097,7 @@ mixed_all_debt_rate_plus1,2030,CRT-P1,0,0.307,0.307
 mixed_all_debt_rate_plus1,2030,CAP-8,0,1.757,1.757
 mixed_all_debt_rate_plus1,2030,CAP-7,0,13.982,13.982
 mixed_all_debt_rate_plus1,2030,CAP-7S,0,65.34,65.34
+mixed_all_debt_rate_plus1,2030,APP-29,0,10.147,10.147
 mixed_all_debt_rate_plus1,2030,NSC-8,0,0.878,0.878
 mixed_all_debt_rate_plus1,2030,NSC-10,0,2.146,2.146
 mixed_all_debt_rate_plus1,2030,SAF-10,0,0.981,0.981
@@ -13099,6 +13136,7 @@ mixed_all_debt_rate_plus1,2030,HS1,41.404,0,-41.404
 mixed_all_debt_rate_plus1,2030,HS2,103.5,0,-103.5
 mixed_all_debt_rate_plus1,2030,HS3,31.049,0,-31.049
 mixed_all_debt_rate_plus1,2030,HS4,48.301,0,-48.301
+mixed_all_debt_rate_plus1,2030,G31P,-36.1,0,36.1
 mixed_all_debt_rate_plus1,2030,C18,51.394,0,-51.394
 mixed_all_debt_rate_plus1,2030,C35,11.458,0,-11.458
 mixed_all_debt_rate_plus1,2030,C38,40.122,0,-40.122
@@ -13109,8 +13147,8 @@ mixed_all_debt_rate_plus1,2030,C43,14.921,0,-14.921
 mixed_all_debt_rate_plus1,2030,Matched dedicated uses (gross presentation proxy),102.45682361783646,102.45682361783646,0.0
 mixed_all_debt_rate_plus1,2030,"EDU replacement, net of existing-law and old agenda",0.0,19.72284167328064,19.72284167328064
 mixed_all_debt_rate_plus1,2030,"SS actual 2031 start, high-base package and SS-7.01 fallback",0.0,0.8856853931950434,0.8856853931950434
-mixed_all_debt_rate_plus1,2030,HI H1a and Part A HLT-6 share,41.336753162867666,-15.287893492297487,-56.62464665516515
-mixed_all_debt_rate_plus1,2030,Paid leave actual contributions and benefits,69.46460732797736,2.9939705332835103,-66.47063679469385
+mixed_all_debt_rate_plus1,2030,HI H1a and Part A HLT-6 share,53.741771072439,-15.287893492297487,-69.02966456473649
+mixed_all_debt_rate_plus1,2030,Paid leave actual contributions and benefits,52.098455495983025,2.9939705332835103,-49.104484962699516
 mixed_all_debt_rate_plus1,2030,Smaller capacity and AI authorizations,0,-59.32709183673469,-59.32709183673469
 mixed_all_debt_rate_plus1,2030,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-27.6109,0,27.6109
 mixed_all_debt_rate_plus1,2030,Settlement S09: Crop insurance reform (REV-SC3),0,-2.0545,-2.0545
@@ -13164,6 +13202,7 @@ mixed_all_debt_rate_plus1,2031,CRT-P1,0,0.637,0.637
 mixed_all_debt_rate_plus1,2031,CAP-8,0,3.647,3.647
 mixed_all_debt_rate_plus1,2031,CAP-7,0,29.028,29.028
 mixed_all_debt_rate_plus1,2031,CAP-7S,0,112.0,112.0
+mixed_all_debt_rate_plus1,2031,APP-29,0,2.215,2.215
 mixed_all_debt_rate_plus1,2031,NSC-8,0,1.824,1.824
 mixed_all_debt_rate_plus1,2031,NSC-10,0,4.456,4.456
 mixed_all_debt_rate_plus1,2031,SAF-10,0,2.037,2.037
@@ -13221,10 +13260,10 @@ mixed_all_debt_rate_plus1,2031,C40,7.135,0,-7.135
 mixed_all_debt_rate_plus1,2031,C41,5.351,0,-5.351
 mixed_all_debt_rate_plus1,2031,C43,15.466,0,-15.466
 mixed_all_debt_rate_plus1,2031,Matched dedicated uses (gross presentation proxy),122.2555021486207,122.2555021486207,0.0
-mixed_all_debt_rate_plus1,2031,"EDU replacement, net of existing-law and old agenda",40.54050000000001,15.869467341366985,-24.671032658633024
+mixed_all_debt_rate_plus1,2031,"EDU replacement, net of existing-law and old agenda",30.405375000000003,15.869467341366985,-14.535907658633018
 mixed_all_debt_rate_plus1,2031,"SS actual 2031 start, high-base package and SS-7.01 fallback",494.41069580294,4.039322402153349,-490.37137340078664
 mixed_all_debt_rate_plus1,2031,HI H1a and Part A HLT-6 share,42.82268370333884,-37.99805458519365,-80.82073828853248
-mixed_all_debt_rate_plus1,2031,Paid leave actual contributions and benefits,72.42211608908029,71.89872790495306,-0.5233881841272279
+mixed_all_debt_rate_plus1,2031,Paid leave actual contributions and benefits,84.49246877059367,71.89872790495306,-12.593740865640612
 mixed_all_debt_rate_plus1,2031,Smaller capacity and AI authorizations,0,-106.4709551020408,-106.4709551020408
 mixed_all_debt_rate_plus1,2031,"Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge",15.8201,0,-15.8201
 mixed_all_debt_rate_plus1,2031,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-28.6614,0,28.6614
@@ -13277,6 +13316,7 @@ mixed_all_debt_rate_plus1,2032,CRT-P1,0,0.991,0.991
 mixed_all_debt_rate_plus1,2032,CAP-8,0,3.785,3.785
 mixed_all_debt_rate_plus1,2032,CAP-7,0,45.183,45.183
 mixed_all_debt_rate_plus1,2032,CAP-7S,0,121.33,121.33
+mixed_all_debt_rate_plus1,2032,APP-29,0,0.639,0.639
 mixed_all_debt_rate_plus1,2032,NSC-8,0,1.892,1.892
 mixed_all_debt_rate_plus1,2032,NSC-10,0,6.936,6.936
 mixed_all_debt_rate_plus1,2032,SAF-10,0,3.171,3.171
@@ -13336,10 +13376,10 @@ mixed_all_debt_rate_plus1,2032,C40,7.373,0,-7.373
 mixed_all_debt_rate_plus1,2032,C41,5.53,0,-5.53
 mixed_all_debt_rate_plus1,2032,C43,16.062,0,-16.062
 mixed_all_debt_rate_plus1,2032,Matched dedicated uses (gross presentation proxy),139.89091468967706,139.89091468967706,0.0
-mixed_all_debt_rate_plus1,2032,"EDU replacement, net of existing-law and old agenda",84.32424000000002,15.92578918292233,-68.39845081707769
+mixed_all_debt_rate_plus1,2032,"EDU replacement, net of existing-law and old agenda",73.78371000000001,15.92578918292233,-57.857920817077684
 mixed_all_debt_rate_plus1,2032,"SS actual 2031 start, high-base package and SS-7.01 fallback",512.271159511687,2.599797681905684,-509.6713618297813
 mixed_all_debt_rate_plus1,2032,HI H1a and Part A HLT-6 share,44.33882693636455,-46.472796489700706,-90.81162342606525
-mixed_all_debt_rate_plus1,2032,Paid leave actual contributions and benefits,88.06249700712621,119.89862013642046,31.83612312929425
+mixed_all_debt_rate_plus1,2032,Paid leave actual contributions and benefits,100.64285372242996,119.89862013642046,19.2557664139905
 mixed_all_debt_rate_plus1,2032,Smaller capacity and AI authorizations,0,-123.4599887755102,-123.4599887755102
 mixed_all_debt_rate_plus1,2032,"Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge",21.8895,0,-21.8895
 mixed_all_debt_rate_plus1,2032,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-29.7413,0,29.7413
@@ -13454,10 +13494,10 @@ mixed_all_debt_rate_plus1,2033,C40,7.604,0,-7.604
 mixed_all_debt_rate_plus1,2033,C41,5.703,0,-5.703
 mixed_all_debt_rate_plus1,2033,C43,16.73,0,-16.73
 mixed_all_debt_rate_plus1,2033,Matched dedicated uses (gross presentation proxy),171.85889096363525,171.85889096363525,0.0
-mixed_all_debt_rate_plus1,2033,"EDU replacement, net of existing-law and old agenda",131.54581439999998,31.685520032118916,-99.86029436788107
+mixed_all_debt_rate_plus1,2033,"EDU replacement, net of existing-law and old agenda",120.58366319999999,31.685520032118916,-88.89814316788107
 mixed_all_debt_rate_plus1,2033,"SS actual 2031 start, high-base package and SS-7.01 fallback",533.1333651341213,13.60636244056602,-519.5270026935552
 mixed_all_debt_rate_plus1,2033,HI H1a and Part A HLT-6 share,45.918079418320175,-49.94599386830682,-95.86407328662699
-mixed_all_debt_rate_plus1,2033,Paid leave actual contributions and benefits,104.89653607518588,156.20768722426996,51.31115114908408
+mixed_all_debt_rate_plus1,2033,Paid leave actual contributions and benefits,118.00860308458412,156.20768722426996,38.19908413968584
 mixed_all_debt_rate_plus1,2033,Smaller capacity and AI authorizations,0,-119.67586122448978,-119.67586122448978
 mixed_all_debt_rate_plus1,2033,"Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge",26.9243,0,-26.9243
 mixed_all_debt_rate_plus1,2033,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-30.8641,0,30.8641
@@ -13571,10 +13611,10 @@ mixed_all_debt_rate_plus1,2034,C40,7.794,0,-7.794
 mixed_all_debt_rate_plus1,2034,C41,5.846,0,-5.846
 mixed_all_debt_rate_plus1,2034,C43,17.439,0,-17.439
 mixed_all_debt_rate_plus1,2034,Matched dedicated uses (gross presentation proxy),199.4164310440404,199.4164310440404,0.0
-mixed_all_debt_rate_plus1,2034,"EDU replacement, net of existing-law and old agenda",182.41019596800004,30.79651551156303,-151.613680456437
+mixed_all_debt_rate_plus1,2034,"EDU replacement, net of existing-law and old agenda",171.00955872000003,30.79651551156303,-140.213043208437
 mixed_all_debt_rate_plus1,2034,"SS actual 2031 start, high-base package and SS-7.01 fallback",554.7389143968122,17.283700155894657,-537.4552142409176
 mixed_all_debt_rate_plus1,2034,HI H1a and Part A HLT-6 share,47.540451027812495,-53.70188572709807,-101.24233675491057
-mixed_all_debt_rate_plus1,2034,Paid leave actual contributions and benefits,122.99818438878232,162.81238328348527,39.814198894702955
+mixed_all_debt_rate_plus1,2034,Paid leave actual contributions and benefits,136.66464932086922,162.81238328348527,26.14773396261606
 mixed_all_debt_rate_plus1,2034,Smaller capacity and AI authorizations,0,-105.30224999999999,-105.30224999999999
 mixed_all_debt_rate_plus1,2034,"Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge",33.765,0,-33.765
 mixed_all_debt_rate_plus1,2034,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-32.0294,0,32.0294
@@ -13695,10 +13735,10 @@ mixed_all_debt_rate_plus1,2035,C40,7.98,0,-7.98
 mixed_all_debt_rate_plus1,2035,C41,5.985,0,-5.985
 mixed_all_debt_rate_plus1,2035,C43,18.196,0,-18.196
 mixed_all_debt_rate_plus1,2035,Matched dedicated uses (gross presentation proxy),223.34629264117544,223.34629264117544,0.0
-mixed_all_debt_rate_plus1,2035,"EDU replacement, net of existing-law and old agenda",237.1332547584,32.6884516531195,-204.4448031052805
+mixed_all_debt_rate_plus1,2035,"EDU replacement, net of existing-law and old agenda",225.27659202048,32.6884516531195,-192.5881403673605
 mixed_all_debt_rate_plus1,2035,"SS actual 2031 start, high-base package and SS-7.01 fallback",575.5261263600323,21.300908428993175,-554.2252179310392
 mixed_all_debt_rate_plus1,2035,HI H1a and Part A HLT-6 share,12.304051818700364,-13.643919431598778,-25.94797125029914
-mixed_all_debt_rate_plus1,2035,Paid leave actual contributions and benefits,142.44704935610548,169.70111665757778,27.254067301472304
+mixed_all_debt_rate_plus1,2035,Paid leave actual contributions and benefits,156.69175429171605,169.70111665757778,13.009362365861733
 mixed_all_debt_rate_plus1,2035,Smaller capacity and AI authorizations,0,-75.57409387755102,-75.57409387755102
 mixed_all_debt_rate_plus1,2035,Settlement S01: GX narrowed: no second haircut on H1b's folded half,4.0687,0,-4.0687
 mixed_all_debt_rate_plus1,2035,Settlement S02: HCA re-derived at $70B in FY2040,-10.1942,0,10.1942
@@ -16077,7 +16117,7 @@ mixed_all_debt_rate_plus1,2054,C43,39.937,0,-39.937
 mixed_all_debt_rate_plus1,2054,Matched dedicated uses (gross presentation proxy),357.134175555889,357.134175555889,0.0
 mixed_all_debt_rate_plus1,2054,"EDU replacement, net of existing-law and old agenda",499.60400238843306,85.23055220959611,-414.37345017883695
 mixed_all_debt_rate_plus1,2054,"SS actual 2031 start, high-base package and SS-7.01 fallback",1471.693233346239,141.32272007111447,-1330.3705132751245
-mixed_all_debt_rate_plus1,2054,Paid leave actual contributions and benefits,302.758911037159,327.8955265596539,25.13661552249488
+mixed_all_debt_rate_plus1,2054,Paid leave actual contributions and benefits,275.23537367014455,327.8955265596539,52.660152889509334
 mixed_all_debt_rate_plus1,2054,Smaller capacity and AI authorizations,0,-58.27102857142857,-58.27102857142857
 mixed_all_debt_rate_plus1,2054,Settlement S01: GX narrowed: no second haircut on H1b's folded half,11.5494,0,-11.5494
 mixed_all_debt_rate_plus1,2054,Settlement S02: HCA re-derived at $70B in FY2040,-27.1106,0,27.1106
@@ -16201,7 +16241,7 @@ mixed_all_debt_rate_plus1,2055,C43,41.55,0,-41.55
 mixed_all_debt_rate_plus1,2055,Matched dedicated uses (gross presentation proxy),364.9979734966439,364.9979734966439,0.0
 mixed_all_debt_rate_plus1,2055,"EDU replacement, net of existing-law and old agenda",519.5881624839703,90.17291242961471,-429.4152500543556
 mixed_all_debt_rate_plus1,2055,"SS actual 2031 start, high-base package and SS-7.01 fallback",1524.036433538834,146.08971432817185,-1377.9467192106622
-mixed_all_debt_rate_plus1,2055,Paid leave actual contributions and benefits,312.96580534061326,338.9498501820529,25.98404484143964
+mixed_all_debt_rate_plus1,2055,Paid leave actual contributions and benefits,284.5143684914666,338.9498501820529,54.4354816905863
 mixed_all_debt_rate_plus1,2055,Smaller capacity and AI authorizations,0,-60.32225306122449,-60.32225306122449
 mixed_all_debt_rate_plus1,2055,Settlement S01: GX narrowed: no second haircut on H1b's folded half,12.0158,0,-12.0158
 mixed_all_debt_rate_plus1,2055,Settlement S02: HCA re-derived at $70B in FY2040,-28.0502,0,28.0502
@@ -16325,7 +16365,7 @@ mixed_all_debt_rate_plus1,2056,C43,43.252,0,-43.252
 mixed_all_debt_rate_plus1,2056,Matched dedicated uses (gross presentation proxy),373.0755875862076,373.0755875862076,0.0
 mixed_all_debt_rate_plus1,2056,"EDU replacement, net of existing-law and old agenda",540.3716889833292,95.34724057142193,-445.0244484119073
 mixed_all_debt_rate_plus1,2056,"SS actual 2031 start, high-base package and SS-7.01 fallback",1578.360732763995,154.39169457815487,-1423.9690381858402
-mixed_all_debt_rate_plus1,2056,Paid leave actual contributions and benefits,323.5426444514514,350.4048333490367,26.862188897585327
+mixed_all_debt_rate_plus1,2056,Paid leave actual contributions and benefits,294.12967677404663,350.4048333490367,56.27515657499009
 mixed_all_debt_rate_plus1,2056,Smaller capacity and AI authorizations,0,-62.44673469387755,-62.44673469387755
 mixed_all_debt_rate_plus1,2056,Settlement S01: GX narrowed: no second haircut on H1b's folded half,12.508,0,-12.508
 mixed_all_debt_rate_plus1,2056,Settlement S02: HCA re-derived at $70B in FY2040,-29.0275,0,29.0275
@@ -16352,12 +16392,16 @@ mixed_all_debt_rate_plus1,2056,"participation (LAB-10, paid on-ramps)",0,24.7372
 mixed_all_debt_rate_plus1,2056,New indexed income contributions,472.6554262645452,0,-472.6554262645452
 mixed_no_macro_translation,2029,2029 delivery advance from 2030 surge,0,5,5
 mixed_no_macro_translation,2029,FY2029 line: HLT-1E (fiscal-fy2029.csv),0,75.49,75.49
+mixed_no_macro_translation,2029,FY2029 line: FAM-1E (fiscal-fy2029.csv),0,201.42,201.42
+mixed_no_macro_translation,2029,"FY2029 line: G31P (fiscal-fy2029.csv, receipts)",200.9,0,-200.9
+mixed_no_macro_translation,2029,FY2029 line: APP-29 (fiscal-fy2029.csv),0,5.63,5.63
 mixed_no_macro_translation,2030,HLT-1,0,64.5,64.5
 mixed_no_macro_translation,2030,HLT-1E,0,98.145,98.145
 mixed_no_macro_translation,2030,HLT-4,0,37.905,37.905
 mixed_no_macro_translation,2030,HLT-6,0,-22.978,-22.978
 mixed_no_macro_translation,2030,HLT-8,0,0.361,0.361
 mixed_no_macro_translation,2030,FAM-1,0,173.313,173.313
+mixed_no_macro_translation,2030,FAM-1E,0,13.0,13.0
 mixed_no_macro_translation,2030,INC-2,0,20.529,20.529
 mixed_no_macro_translation,2030,INC-2B,0,12.038,12.038
 mixed_no_macro_translation,2030,INC-3,0,1.706,1.706
@@ -16387,6 +16431,7 @@ mixed_no_macro_translation,2030,CRT-P1,0,0.307,0.307
 mixed_no_macro_translation,2030,CAP-8,0,1.757,1.757
 mixed_no_macro_translation,2030,CAP-7,0,13.982,13.982
 mixed_no_macro_translation,2030,CAP-7S,0,65.34,65.34
+mixed_no_macro_translation,2030,APP-29,0,10.147,10.147
 mixed_no_macro_translation,2030,NSC-8,0,0.878,0.878
 mixed_no_macro_translation,2030,NSC-10,0,2.146,2.146
 mixed_no_macro_translation,2030,SAF-10,0,0.981,0.981
@@ -16425,6 +16470,7 @@ mixed_no_macro_translation,2030,HS1,41.404,0,-41.404
 mixed_no_macro_translation,2030,HS2,103.5,0,-103.5
 mixed_no_macro_translation,2030,HS3,31.049,0,-31.049
 mixed_no_macro_translation,2030,HS4,48.301,0,-48.301
+mixed_no_macro_translation,2030,G31P,-36.1,0,36.1
 mixed_no_macro_translation,2030,C18,51.394,0,-51.394
 mixed_no_macro_translation,2030,C35,11.458,0,-11.458
 mixed_no_macro_translation,2030,C38,40.122,0,-40.122
@@ -16435,8 +16481,8 @@ mixed_no_macro_translation,2030,C43,14.921,0,-14.921
 mixed_no_macro_translation,2030,Matched dedicated uses (gross presentation proxy),102.45682361783646,102.45682361783646,0.0
 mixed_no_macro_translation,2030,"EDU replacement, net of existing-law and old agenda",0.0,19.72284167328064,19.72284167328064
 mixed_no_macro_translation,2030,"SS actual 2031 start, high-base package and SS-7.01 fallback",0.0,0.8856853931950432,0.8856853931950432
-mixed_no_macro_translation,2030,HI H1a and Part A HLT-6 share,41.42,-15.318681318681321,-56.73868131868132
-mixed_no_macro_translation,2030,Paid leave actual contributions and benefits,69.6045,3.0,-66.6045
+mixed_no_macro_translation,2030,HI H1a and Part A HLT-6 share,53.849999999999994,-15.318681318681321,-69.16868131868131
+mixed_no_macro_translation,2030,Paid leave actual contributions and benefits,52.203375,3.0,-49.203375
 mixed_no_macro_translation,2030,Smaller capacity and AI authorizations,0,-59.32709183673469,-59.32709183673469
 mixed_no_macro_translation,2030,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-27.6109,0,27.6109
 mixed_no_macro_translation,2030,Settlement S09: Crop insurance reform (REV-SC3),0,-2.0545,-2.0545
@@ -16490,6 +16536,7 @@ mixed_no_macro_translation,2031,CRT-P1,0,0.637,0.637
 mixed_no_macro_translation,2031,CAP-8,0,3.647,3.647
 mixed_no_macro_translation,2031,CAP-7,0,29.028,29.028
 mixed_no_macro_translation,2031,CAP-7S,0,112.0,112.0
+mixed_no_macro_translation,2031,APP-29,0,2.215,2.215
 mixed_no_macro_translation,2031,NSC-8,0,1.824,1.824
 mixed_no_macro_translation,2031,NSC-10,0,4.456,4.456
 mixed_no_macro_translation,2031,SAF-10,0,2.037,2.037
@@ -16547,10 +16594,10 @@ mixed_no_macro_translation,2031,C40,7.135,0,-7.135
 mixed_no_macro_translation,2031,C41,5.351,0,-5.351
 mixed_no_macro_translation,2031,C43,15.466,0,-15.466
 mixed_no_macro_translation,2031,Matched dedicated uses (gross presentation proxy),122.2555021486207,122.2555021486207,0.0
-mixed_no_macro_translation,2031,"EDU replacement, net of existing-law and old agenda",40.54050000000001,15.869467341366985,-24.671032658633024
+mixed_no_macro_translation,2031,"EDU replacement, net of existing-law and old agenda",30.405375000000003,15.869467341366985,-14.535907658633018
 mixed_no_macro_translation,2031,"SS actual 2031 start, high-base package and SS-7.01 fallback",496.3541391331857,4.050102091983458,-492.30403704120226
 mixed_no_macro_translation,2031,HI H1a and Part A HLT-6 share,42.99,-38.146520146520146,-81.13652014652016
-mixed_no_macro_translation,2031,Paid leave actual contributions and benefits,72.70508294712064,72.17964978670723,-0.5254331604134137
+mixed_no_macro_translation,2031,Paid leave actual contributions and benefits,84.82259677164076,72.17964978670723,-12.64294698493353
 mixed_no_macro_translation,2031,Smaller capacity and AI authorizations,0,-106.4709551020408,-106.4709551020408
 mixed_no_macro_translation,2031,"Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge",15.8201,0,-15.8201
 mixed_no_macro_translation,2031,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-28.6614,0,28.6614
@@ -16603,6 +16650,7 @@ mixed_no_macro_translation,2032,CRT-P1,0,0.991,0.991
 mixed_no_macro_translation,2032,CAP-8,0,3.785,3.785
 mixed_no_macro_translation,2032,CAP-7,0,45.183,45.183
 mixed_no_macro_translation,2032,CAP-7S,0,121.33,121.33
+mixed_no_macro_translation,2032,APP-29,0,0.639,0.639
 mixed_no_macro_translation,2032,NSC-8,0,1.892,1.892
 mixed_no_macro_translation,2032,NSC-10,0,6.936,6.936
 mixed_no_macro_translation,2032,SAF-10,0,3.171,3.171
@@ -16662,10 +16710,10 @@ mixed_no_macro_translation,2032,C40,7.373,0,-7.373
 mixed_no_macro_translation,2032,C41,5.53,0,-5.53
 mixed_no_macro_translation,2032,C43,16.062,0,-16.062
 mixed_no_macro_translation,2032,Matched dedicated uses (gross presentation proxy),139.89091468967706,139.89091468967706,0.0
-mixed_no_macro_translation,2032,"EDU replacement, net of existing-law and old agenda",84.32424000000002,15.92578918292233,-68.39845081707769
+mixed_no_macro_translation,2032,"EDU replacement, net of existing-law and old agenda",73.78371000000001,15.92578918292233,-57.857920817077684
 mixed_no_macro_translation,2032,"SS actual 2031 start, high-base package and SS-7.01 fallback",515.4340757381001,2.6060770755712586,-512.8279986625288
 mixed_no_macro_translation,2032,HI H1a and Part A HLT-6 share,44.61,-46.75702075702077,-91.36702075702077
-mixed_no_macro_translation,2032,Paid leave actual contributions and benefits,88.60108087943036,120.63191143875284,32.03083055932248
+mixed_no_macro_translation,2032,Paid leave actual contributions and benefits,101.25837814792041,120.63191143875284,19.373533290832427
 mixed_no_macro_translation,2032,Smaller capacity and AI authorizations,0,-123.4599887755102,-123.4599887755102
 mixed_no_macro_translation,2032,"Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge",21.8895,0,-21.8895
 mixed_no_macro_translation,2032,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-29.7413,0,29.7413
@@ -16780,10 +16828,10 @@ mixed_no_macro_translation,2033,C40,7.604,0,-7.604
 mixed_no_macro_translation,2033,C41,5.703,0,-5.703
 mixed_no_macro_translation,2033,C43,16.73,0,-16.73
 mixed_no_macro_translation,2033,Matched dedicated uses (gross presentation proxy),171.85889096363525,171.85889096363525,0.0
-mixed_no_macro_translation,2033,"EDU replacement, net of existing-law and old agenda",131.54581439999998,31.685520032118916,-99.86029436788107
+mixed_no_macro_translation,2033,"EDU replacement, net of existing-law and old agenda",120.58366319999999,31.685520032118916,-88.89814316788107
 mixed_no_macro_translation,2033,"SS actual 2031 start, high-base package and SS-7.01 fallback",537.6163028763266,13.706073296026208,-523.9102295803003
 mixed_no_macro_translation,2033,HI H1a and Part A HLT-6 share,46.3,-50.36141636141637,-96.66141636141637
-mixed_no_macro_translation,2033,Paid leave actual contributions and benefits,105.76900606046252,157.50693430784355,51.737928247381035
+mixed_no_macro_translation,2033,Paid leave actual contributions and benefits,118.99013181802036,157.50693430784355,38.51680248982319
 mixed_no_macro_translation,2033,Smaller capacity and AI authorizations,0,-119.67586122448978,-119.67586122448978
 mixed_no_macro_translation,2033,"Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge",26.9243,0,-26.9243
 mixed_no_macro_translation,2033,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-30.8641,0,30.8641
@@ -16897,10 +16945,10 @@ mixed_no_macro_translation,2034,C40,7.794,0,-7.794
 mixed_no_macro_translation,2034,C41,5.846,0,-5.846
 mixed_no_macro_translation,2034,C43,17.439,0,-17.439
 mixed_no_macro_translation,2034,Matched dedicated uses (gross presentation proxy),199.4164310440404,199.4164310440404,0.0
-mixed_no_macro_translation,2034,"EDU replacement, net of existing-law and old agenda",182.41019596800004,30.79651551156303,-151.613680456437
+mixed_no_macro_translation,2034,"EDU replacement, net of existing-law and old agenda",171.00955872000003,30.79651551156303,-140.213043208437
 mixed_no_macro_translation,2034,"SS actual 2031 start, high-base package and SS-7.01 fallback",560.6415092526662,17.447820685739057,-543.1936885669271
 mixed_no_macro_translation,2034,HI H1a and Part A HLT-6 share,48.04,-54.26617826617828,-102.30617826617828
-mixed_no_macro_translation,2034,Paid leave actual contributions and benefits,124.29063356130698,164.5231949600737,40.232561398766734
+mixed_no_macro_translation,2034,Paid leave actual contributions and benefits,138.10070395700774,164.5231949600737,26.42249100306597
 mixed_no_macro_translation,2034,Smaller capacity and AI authorizations,0,-105.30224999999999,-105.30224999999999
 mixed_no_macro_translation,2034,"Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge",33.765,0,-33.765
 mixed_no_macro_translation,2034,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-32.0294,0,32.0294
@@ -17021,10 +17069,10 @@ mixed_no_macro_translation,2035,C40,7.98,0,-7.98
 mixed_no_macro_translation,2035,C41,5.985,0,-5.985
 mixed_no_macro_translation,2035,C43,18.196,0,-18.196
 mixed_no_macro_translation,2035,Matched dedicated uses (gross presentation proxy),223.34629264117544,223.34629264117544,0.0
-mixed_no_macro_translation,2035,"EDU replacement, net of existing-law and old agenda",237.1332547584,32.6884516531195,-204.4448031052805
+mixed_no_macro_translation,2035,"EDU replacement, net of existing-law and old agenda",225.27659202048,32.6884516531195,-192.5881403673605
 mixed_no_macro_translation,2035,"SS actual 2031 start, high-base package and SS-7.01 fallback",582.928474,21.549173424964046,-561.379300575036
 mixed_no_macro_translation,2035,HI H1a and Part A HLT-6 share,12.46,-13.816849816849818,-26.27684981684982
-mixed_no_macro_translation,2035,Paid leave actual contributions and benefits,144.2525,171.85200003300736,27.59950003300736
+mixed_no_macro_translation,2035,Paid leave actual contributions and benefits,158.67775000000003,171.85200003300736,13.174250033007326
 mixed_no_macro_translation,2035,Smaller capacity and AI authorizations,0,-75.57409387755102,-75.57409387755102
 mixed_no_macro_translation,2035,Settlement S01: GX narrowed: no second haircut on H1b's folded half,4.0687,0,-4.0687
 mixed_no_macro_translation,2035,Settlement S02: HCA re-derived at $70B in FY2040,-10.1942,0,10.1942
@@ -19403,7 +19451,7 @@ mixed_no_macro_translation,2054,C43,39.937,0,-39.937
 mixed_no_macro_translation,2054,Matched dedicated uses (gross presentation proxy),357.134175555889,357.134175555889,0.0
 mixed_no_macro_translation,2054,"EDU replacement, net of existing-law and old agenda",499.60400238843306,85.23055220959611,-414.37345017883695
 mixed_no_macro_translation,2054,"SS actual 2031 start, high-base package and SS-7.01 fallback",1538.1521753470283,147.51576530824298,-1390.6364100387855
-mixed_no_macro_translation,2054,Paid leave actual contributions and benefits,316.2961274121148,342.55667286980594,26.260545457691137
+mixed_no_macro_translation,2054,Paid leave actual contributions and benefits,287.5419340110134,342.55667286980594,55.014738858792555
 mixed_no_macro_translation,2054,Smaller capacity and AI authorizations,0,-58.27102857142857,-58.27102857142857
 mixed_no_macro_translation,2054,Settlement S01: GX narrowed: no second haircut on H1b's folded half,11.5494,0,-11.5494
 mixed_no_macro_translation,2054,Settlement S02: HCA re-derived at $70B in FY2040,-27.1106,0,27.1106
@@ -19527,7 +19575,7 @@ mixed_no_macro_translation,2055,C43,41.55,0,-41.55
 mixed_no_macro_translation,2055,Matched dedicated uses (gross presentation proxy),364.9979734966439,364.9979734966439,0.0
 mixed_no_macro_translation,2055,"EDU replacement, net of existing-law and old agenda",519.5881624839703,90.17291242961471,-429.4152500543556
 mixed_no_macro_translation,2055,"SS actual 2031 start, high-base package and SS-7.01 fallback",1596.6555749999995,152.844451013,-1443.8111239869995
-mixed_no_macro_translation,2055,Paid leave actual contributions and benefits,327.73125,354.9411986609184,27.20994866091843
+mixed_no_macro_translation,2055,Paid leave actual contributions and benefits,297.9375,354.9411986609184,57.00369866091842
 mixed_no_macro_translation,2055,Smaller capacity and AI authorizations,0,-60.32225306122449,-60.32225306122449
 mixed_no_macro_translation,2055,Settlement S01: GX narrowed: no second haircut on H1b's folded half,12.0158,0,-12.0158
 mixed_no_macro_translation,2055,Settlement S02: HCA re-derived at $70B in FY2040,-28.0502,0,28.0502
@@ -19651,7 +19699,7 @@ mixed_no_macro_translation,2056,C43,43.252,0,-43.252
 mixed_no_macro_translation,2056,Matched dedicated uses (gross presentation proxy),373.0755875862076,373.0755875862076,0.0
 mixed_no_macro_translation,2056,"EDU replacement, net of existing-law and old agenda",540.3716889833292,95.34724057142193,-445.0244484119073
 mixed_no_macro_translation,2056,"SS actual 2031 start, high-base package and SS-7.01 fallback",1657.6677921501691,161.92232384623412,-1495.745468303935
-mixed_no_macro_translation,2056,Paid leave actual contributions and benefits,339.63902162667245,367.8376152661448,28.198593639472335
+mixed_no_macro_translation,2056,Paid leave actual contributions and benefits,308.7627469333386,367.8376152661448,59.074868332806204
 mixed_no_macro_translation,2056,Smaller capacity and AI authorizations,0,-62.44673469387755,-62.44673469387755
 mixed_no_macro_translation,2056,Settlement S01: GX narrowed: no second haircut on H1b's folded half,12.508,0,-12.508
 mixed_no_macro_translation,2056,Settlement S02: HCA re-derived at $70B in FY2040,-29.0275,0,29.0275
@@ -19678,12 +19726,16 @@ mixed_no_macro_translation,2056,"participation (LAB-10, paid on-ramps)",0,24.737
 mixed_no_macro_translation,2056,New indexed income contributions,472.6554262645452,0,-472.6554262645452
 mixed_leave_admin_high,2029,2029 delivery advance from 2030 surge,0,5,5
 mixed_leave_admin_high,2029,FY2029 line: HLT-1E (fiscal-fy2029.csv),0,75.49,75.49
+mixed_leave_admin_high,2029,FY2029 line: FAM-1E (fiscal-fy2029.csv),0,201.42,201.42
+mixed_leave_admin_high,2029,"FY2029 line: G31P (fiscal-fy2029.csv, receipts)",200.9,0,-200.9
+mixed_leave_admin_high,2029,FY2029 line: APP-29 (fiscal-fy2029.csv),0,5.63,5.63
 mixed_leave_admin_high,2030,HLT-1,0,64.5,64.5
 mixed_leave_admin_high,2030,HLT-1E,0,98.145,98.145
 mixed_leave_admin_high,2030,HLT-4,0,37.905,37.905
 mixed_leave_admin_high,2030,HLT-6,0,-22.978,-22.978
 mixed_leave_admin_high,2030,HLT-8,0,0.361,0.361
 mixed_leave_admin_high,2030,FAM-1,0,173.313,173.313
+mixed_leave_admin_high,2030,FAM-1E,0,13.0,13.0
 mixed_leave_admin_high,2030,INC-2,0,20.529,20.529
 mixed_leave_admin_high,2030,INC-2B,0,12.038,12.038
 mixed_leave_admin_high,2030,INC-3,0,1.706,1.706
@@ -19713,6 +19765,7 @@ mixed_leave_admin_high,2030,CRT-P1,0,0.307,0.307
 mixed_leave_admin_high,2030,CAP-8,0,1.757,1.757
 mixed_leave_admin_high,2030,CAP-7,0,13.982,13.982
 mixed_leave_admin_high,2030,CAP-7S,0,65.34,65.34
+mixed_leave_admin_high,2030,APP-29,0,10.147,10.147
 mixed_leave_admin_high,2030,NSC-8,0,0.878,0.878
 mixed_leave_admin_high,2030,NSC-10,0,2.146,2.146
 mixed_leave_admin_high,2030,SAF-10,0,0.981,0.981
@@ -19751,6 +19804,7 @@ mixed_leave_admin_high,2030,HS1,41.404,0,-41.404
 mixed_leave_admin_high,2030,HS2,103.5,0,-103.5
 mixed_leave_admin_high,2030,HS3,31.049,0,-31.049
 mixed_leave_admin_high,2030,HS4,48.301,0,-48.301
+mixed_leave_admin_high,2030,G31P,-36.1,0,36.1
 mixed_leave_admin_high,2030,C18,51.394,0,-51.394
 mixed_leave_admin_high,2030,C35,11.458,0,-11.458
 mixed_leave_admin_high,2030,C38,40.122,0,-40.122
@@ -19761,8 +19815,8 @@ mixed_leave_admin_high,2030,C43,14.921,0,-14.921
 mixed_leave_admin_high,2030,Matched dedicated uses (gross presentation proxy),102.45682361783646,102.45682361783646,0.0
 mixed_leave_admin_high,2030,"EDU replacement, net of existing-law and old agenda",0.0,19.72284167328064,19.72284167328064
 mixed_leave_admin_high,2030,"SS actual 2031 start, high-base package and SS-7.01 fallback",0.0,0.8856853931950434,0.8856853931950434
-mixed_leave_admin_high,2030,HI H1a and Part A HLT-6 share,41.336753162867666,-15.287893492297487,-56.62464665516515
-mixed_leave_admin_high,2030,Paid leave actual contributions and benefits,69.46460732797736,2.9939705332835103,-66.47063679469385
+mixed_leave_admin_high,2030,HI H1a and Part A HLT-6 share,53.741771072439,-15.287893492297487,-69.02966456473649
+mixed_leave_admin_high,2030,Paid leave actual contributions and benefits,52.098455495983025,2.9939705332835103,-49.104484962699516
 mixed_leave_admin_high,2030,Smaller capacity and AI authorizations,0,-59.32709183673469,-59.32709183673469
 mixed_leave_admin_high,2030,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-27.6109,0,27.6109
 mixed_leave_admin_high,2030,Settlement S09: Crop insurance reform (REV-SC3),0,-2.0545,-2.0545
@@ -19816,6 +19870,7 @@ mixed_leave_admin_high,2031,CRT-P1,0,0.637,0.637
 mixed_leave_admin_high,2031,CAP-8,0,3.647,3.647
 mixed_leave_admin_high,2031,CAP-7,0,29.028,29.028
 mixed_leave_admin_high,2031,CAP-7S,0,112.0,112.0
+mixed_leave_admin_high,2031,APP-29,0,2.215,2.215
 mixed_leave_admin_high,2031,NSC-8,0,1.824,1.824
 mixed_leave_admin_high,2031,NSC-10,0,4.456,4.456
 mixed_leave_admin_high,2031,SAF-10,0,2.037,2.037
@@ -19873,10 +19928,10 @@ mixed_leave_admin_high,2031,C40,7.135,0,-7.135
 mixed_leave_admin_high,2031,C41,5.351,0,-5.351
 mixed_leave_admin_high,2031,C43,15.466,0,-15.466
 mixed_leave_admin_high,2031,Matched dedicated uses (gross presentation proxy),122.2555021486207,122.2555021486207,0.0
-mixed_leave_admin_high,2031,"EDU replacement, net of existing-law and old agenda",40.54050000000001,15.869467341366985,-24.671032658633024
+mixed_leave_admin_high,2031,"EDU replacement, net of existing-law and old agenda",30.405375000000003,15.869467341366985,-14.535907658633018
 mixed_leave_admin_high,2031,"SS actual 2031 start, high-base package and SS-7.01 fallback",494.41069580294,4.039322402153349,-490.37137340078664
 mixed_leave_admin_high,2031,HI H1a and Part A HLT-6 share,42.82268370333884,-37.99805458519365,-80.82073828853248
-mixed_leave_admin_high,2031,Paid leave actual contributions and benefits,72.42211608908029,73.99286561092258,1.5707495218422878
+mixed_leave_admin_high,2031,Paid leave actual contributions and benefits,84.49246877059367,73.99286561092258,-10.499603159671096
 mixed_leave_admin_high,2031,Smaller capacity and AI authorizations,0,-106.4709551020408,-106.4709551020408
 mixed_leave_admin_high,2031,"Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge",15.8201,0,-15.8201
 mixed_leave_admin_high,2031,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-28.6614,0,28.6614
@@ -19929,6 +19984,7 @@ mixed_leave_admin_high,2032,CRT-P1,0,0.991,0.991
 mixed_leave_admin_high,2032,CAP-8,0,3.785,3.785
 mixed_leave_admin_high,2032,CAP-7,0,45.183,45.183
 mixed_leave_admin_high,2032,CAP-7S,0,121.33,121.33
+mixed_leave_admin_high,2032,APP-29,0,0.639,0.639
 mixed_leave_admin_high,2032,NSC-8,0,1.892,1.892
 mixed_leave_admin_high,2032,NSC-10,0,6.936,6.936
 mixed_leave_admin_high,2032,SAF-10,0,3.171,3.171
@@ -19988,10 +20044,10 @@ mixed_leave_admin_high,2032,C40,7.373,0,-7.373
 mixed_leave_admin_high,2032,C41,5.53,0,-5.53
 mixed_leave_admin_high,2032,C43,16.062,0,-16.062
 mixed_leave_admin_high,2032,Matched dedicated uses (gross presentation proxy),139.89091468967706,139.89091468967706,0.0
-mixed_leave_admin_high,2032,"EDU replacement, net of existing-law and old agenda",84.32424000000002,15.92578918292233,-68.39845081707769
+mixed_leave_admin_high,2032,"EDU replacement, net of existing-law and old agenda",73.78371000000001,15.92578918292233,-57.857920817077684
 mixed_leave_admin_high,2032,"SS actual 2031 start, high-base package and SS-7.01 fallback",512.271159511687,2.599797681905684,-509.6713618297813
 mixed_leave_admin_high,2032,HI H1a and Part A HLT-6 share,44.33882693636455,-46.472796489700706,-90.81162342606525
-mixed_leave_admin_high,2032,Paid leave actual contributions and benefits,88.06249700712621,123.39081295592784,35.32831594880163
+mixed_leave_admin_high,2032,Paid leave actual contributions and benefits,100.64285372242996,123.39081295592784,22.74795923349788
 mixed_leave_admin_high,2032,Smaller capacity and AI authorizations,0,-123.4599887755102,-123.4599887755102
 mixed_leave_admin_high,2032,"Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge",21.8895,0,-21.8895
 mixed_leave_admin_high,2032,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-29.7413,0,29.7413
@@ -20106,10 +20162,10 @@ mixed_leave_admin_high,2033,C40,7.604,0,-7.604
 mixed_leave_admin_high,2033,C41,5.703,0,-5.703
 mixed_leave_admin_high,2033,C43,16.73,0,-16.73
 mixed_leave_admin_high,2033,Matched dedicated uses (gross presentation proxy),171.85889096363525,171.85889096363525,0.0
-mixed_leave_admin_high,2033,"EDU replacement, net of existing-law and old agenda",131.54581439999998,31.685520032118916,-99.86029436788107
+mixed_leave_admin_high,2033,"EDU replacement, net of existing-law and old agenda",120.58366319999999,31.685520032118916,-88.89814316788107
 mixed_leave_admin_high,2033,"SS actual 2031 start, high-base package and SS-7.01 fallback",533.1333651341213,13.60636244056602,-519.5270026935552
 mixed_leave_admin_high,2033,HI H1a and Part A HLT-6 share,45.918079418320175,-49.94599386830682,-95.86407328662699
-mixed_leave_admin_high,2033,Paid leave actual contributions and benefits,104.89653607518588,160.75742568711274,55.860889611926865
+mixed_leave_admin_high,2033,Paid leave actual contributions and benefits,118.00860308458412,160.75742568711274,42.74882260252862
 mixed_leave_admin_high,2033,Smaller capacity and AI authorizations,0,-119.67586122448978,-119.67586122448978
 mixed_leave_admin_high,2033,"Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge",26.9243,0,-26.9243
 mixed_leave_admin_high,2033,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-30.8641,0,30.8641
@@ -20223,10 +20279,10 @@ mixed_leave_admin_high,2034,C40,7.794,0,-7.794
 mixed_leave_admin_high,2034,C41,5.846,0,-5.846
 mixed_leave_admin_high,2034,C43,17.439,0,-17.439
 mixed_leave_admin_high,2034,Matched dedicated uses (gross presentation proxy),199.4164310440404,199.4164310440404,0.0
-mixed_leave_admin_high,2034,"EDU replacement, net of existing-law and old agenda",182.41019596800004,30.79651551156303,-151.613680456437
+mixed_leave_admin_high,2034,"EDU replacement, net of existing-law and old agenda",171.00955872000003,30.79651551156303,-140.213043208437
 mixed_leave_admin_high,2034,"SS actual 2031 start, high-base package and SS-7.01 fallback",554.7389143968122,17.283700155894657,-537.4552142409176
 mixed_leave_admin_high,2034,HI H1a and Part A HLT-6 share,47.540451027812495,-53.70188572709807,-101.24233675491057
-mixed_leave_admin_high,2034,Paid leave actual contributions and benefits,122.99818438878232,167.55449153446057,44.55630714567825
+mixed_leave_admin_high,2034,Paid leave actual contributions and benefits,136.66464932086922,167.55449153446057,30.88984221359135
 mixed_leave_admin_high,2034,Smaller capacity and AI authorizations,0,-105.30224999999999,-105.30224999999999
 mixed_leave_admin_high,2034,"Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge",33.765,0,-33.765
 mixed_leave_admin_high,2034,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-32.0294,0,32.0294
@@ -20347,10 +20403,10 @@ mixed_leave_admin_high,2035,C40,7.98,0,-7.98
 mixed_leave_admin_high,2035,C41,5.985,0,-5.985
 mixed_leave_admin_high,2035,C43,18.196,0,-18.196
 mixed_leave_admin_high,2035,Matched dedicated uses (gross presentation proxy),223.34629264117544,223.34629264117544,0.0
-mixed_leave_admin_high,2035,"EDU replacement, net of existing-law and old agenda",237.1332547584,32.6884516531195,-204.4448031052805
+mixed_leave_admin_high,2035,"EDU replacement, net of existing-law and old agenda",225.27659202048,32.6884516531195,-192.5881403673605
 mixed_leave_admin_high,2035,"SS actual 2031 start, high-base package and SS-7.01 fallback",575.5261263600323,21.300908428993175,-554.2252179310392
 mixed_leave_admin_high,2035,HI H1a and Part A HLT-6 share,12.304051818700364,-13.643919431598778,-25.94797125029914
-mixed_leave_admin_high,2035,Paid leave actual contributions and benefits,142.44704935610548,174.64386762818683,32.196818272081345
+mixed_leave_admin_high,2035,Paid leave actual contributions and benefits,156.69175429171605,174.64386762818683,17.952113336470774
 mixed_leave_admin_high,2035,Smaller capacity and AI authorizations,0,-75.57409387755102,-75.57409387755102
 mixed_leave_admin_high,2035,Settlement S01: GX narrowed: no second haircut on H1b's folded half,4.0687,0,-4.0687
 mixed_leave_admin_high,2035,Settlement S02: HCA re-derived at $70B in FY2040,-10.1942,0,10.1942
@@ -23004,12 +23060,16 @@ mixed_leave_admin_high,2056,"participation (LAB-10, paid on-ramps)",0,24.7372683
 mixed_leave_admin_high,2056,New indexed income contributions,472.6554262645452,0,-472.6554262645452
 mixed_ssa_medicare_all_hi,2029,2029 delivery advance from 2030 surge,0,5,5
 mixed_ssa_medicare_all_hi,2029,FY2029 line: HLT-1E (fiscal-fy2029.csv),0,75.49,75.49
+mixed_ssa_medicare_all_hi,2029,FY2029 line: FAM-1E (fiscal-fy2029.csv),0,201.42,201.42
+mixed_ssa_medicare_all_hi,2029,"FY2029 line: G31P (fiscal-fy2029.csv, receipts)",200.9,0,-200.9
+mixed_ssa_medicare_all_hi,2029,FY2029 line: APP-29 (fiscal-fy2029.csv),0,5.63,5.63
 mixed_ssa_medicare_all_hi,2030,HLT-1,0,64.5,64.5
 mixed_ssa_medicare_all_hi,2030,HLT-1E,0,98.145,98.145
 mixed_ssa_medicare_all_hi,2030,HLT-4,0,37.905,37.905
 mixed_ssa_medicare_all_hi,2030,HLT-6,0,-22.978,-22.978
 mixed_ssa_medicare_all_hi,2030,HLT-8,0,0.361,0.361
 mixed_ssa_medicare_all_hi,2030,FAM-1,0,173.313,173.313
+mixed_ssa_medicare_all_hi,2030,FAM-1E,0,13.0,13.0
 mixed_ssa_medicare_all_hi,2030,INC-2,0,20.529,20.529
 mixed_ssa_medicare_all_hi,2030,INC-2B,0,12.038,12.038
 mixed_ssa_medicare_all_hi,2030,INC-3,0,1.706,1.706
@@ -23039,6 +23099,7 @@ mixed_ssa_medicare_all_hi,2030,CRT-P1,0,0.307,0.307
 mixed_ssa_medicare_all_hi,2030,CAP-8,0,1.757,1.757
 mixed_ssa_medicare_all_hi,2030,CAP-7,0,13.982,13.982
 mixed_ssa_medicare_all_hi,2030,CAP-7S,0,65.34,65.34
+mixed_ssa_medicare_all_hi,2030,APP-29,0,10.147,10.147
 mixed_ssa_medicare_all_hi,2030,NSC-8,0,0.878,0.878
 mixed_ssa_medicare_all_hi,2030,NSC-10,0,2.146,2.146
 mixed_ssa_medicare_all_hi,2030,SAF-10,0,0.981,0.981
@@ -23077,6 +23138,7 @@ mixed_ssa_medicare_all_hi,2030,HS1,41.404,0,-41.404
 mixed_ssa_medicare_all_hi,2030,HS2,103.5,0,-103.5
 mixed_ssa_medicare_all_hi,2030,HS3,31.049,0,-31.049
 mixed_ssa_medicare_all_hi,2030,HS4,48.301,0,-48.301
+mixed_ssa_medicare_all_hi,2030,G31P,-36.1,0,36.1
 mixed_ssa_medicare_all_hi,2030,C18,51.394,0,-51.394
 mixed_ssa_medicare_all_hi,2030,C35,11.458,0,-11.458
 mixed_ssa_medicare_all_hi,2030,C38,40.122,0,-40.122
@@ -23087,8 +23149,8 @@ mixed_ssa_medicare_all_hi,2030,C43,14.921,0,-14.921
 mixed_ssa_medicare_all_hi,2030,Matched dedicated uses (gross presentation proxy),102.45682361783646,102.45682361783646,0.0
 mixed_ssa_medicare_all_hi,2030,"EDU replacement, net of existing-law and old agenda",0.0,19.72284167328064,19.72284167328064
 mixed_ssa_medicare_all_hi,2030,"SS actual 2031 start, high-base package and SS-7.01 fallback",0.0,0.8856853931950434,0.8856853931950434
-mixed_ssa_medicare_all_hi,2030,HI H1a and Part A HLT-6 share,41.336753162867666,-15.287893492297487,-56.62464665516515
-mixed_ssa_medicare_all_hi,2030,Paid leave actual contributions and benefits,69.46460732797736,2.9939705332835103,-66.47063679469385
+mixed_ssa_medicare_all_hi,2030,HI H1a and Part A HLT-6 share,53.741771072439,-15.287893492297487,-69.02966456473649
+mixed_ssa_medicare_all_hi,2030,Paid leave actual contributions and benefits,52.098455495983025,2.9939705332835103,-49.104484962699516
 mixed_ssa_medicare_all_hi,2030,Smaller capacity and AI authorizations,0,-59.32709183673469,-59.32709183673469
 mixed_ssa_medicare_all_hi,2030,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-27.6109,0,27.6109
 mixed_ssa_medicare_all_hi,2030,Settlement S09: Crop insurance reform (REV-SC3),0,-2.0545,-2.0545
@@ -23141,6 +23203,7 @@ mixed_ssa_medicare_all_hi,2031,CRT-P1,0,0.637,0.637
 mixed_ssa_medicare_all_hi,2031,CAP-8,0,3.647,3.647
 mixed_ssa_medicare_all_hi,2031,CAP-7,0,29.028,29.028
 mixed_ssa_medicare_all_hi,2031,CAP-7S,0,112.0,112.0
+mixed_ssa_medicare_all_hi,2031,APP-29,0,2.215,2.215
 mixed_ssa_medicare_all_hi,2031,NSC-8,0,1.824,1.824
 mixed_ssa_medicare_all_hi,2031,NSC-10,0,4.456,4.456
 mixed_ssa_medicare_all_hi,2031,SAF-10,0,2.037,2.037
@@ -23198,10 +23261,10 @@ mixed_ssa_medicare_all_hi,2031,C40,7.135,0,-7.135
 mixed_ssa_medicare_all_hi,2031,C41,5.351,0,-5.351
 mixed_ssa_medicare_all_hi,2031,C43,15.466,0,-15.466
 mixed_ssa_medicare_all_hi,2031,Matched dedicated uses (gross presentation proxy),122.2555021486207,122.2555021486207,0.0
-mixed_ssa_medicare_all_hi,2031,"EDU replacement, net of existing-law and old agenda",40.54050000000001,15.869467341366985,-24.671032658633024
+mixed_ssa_medicare_all_hi,2031,"EDU replacement, net of existing-law and old agenda",30.405375000000003,15.869467341366985,-14.535907658633018
 mixed_ssa_medicare_all_hi,2031,"SS actual 2031 start, high-base package and SS-7.01 fallback",494.41069580294,4.039322402153349,-490.37137340078664
 mixed_ssa_medicare_all_hi,2031,HI H1a and Part A HLT-6 share,42.82268370333884,-37.99805458519365,-80.82073828853248
-mixed_ssa_medicare_all_hi,2031,Paid leave actual contributions and benefits,72.42211608908029,71.89872790495306,-0.5233881841272279
+mixed_ssa_medicare_all_hi,2031,Paid leave actual contributions and benefits,84.49246877059367,71.89872790495306,-12.593740865640612
 mixed_ssa_medicare_all_hi,2031,Smaller capacity and AI authorizations,0,-106.4709551020408,-106.4709551020408
 mixed_ssa_medicare_all_hi,2031,"Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge",15.8201,0,-15.8201
 mixed_ssa_medicare_all_hi,2031,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-28.6614,0,28.6614
@@ -23254,6 +23317,7 @@ mixed_ssa_medicare_all_hi,2032,CRT-P1,0,0.991,0.991
 mixed_ssa_medicare_all_hi,2032,CAP-8,0,3.785,3.785
 mixed_ssa_medicare_all_hi,2032,CAP-7,0,45.183,45.183
 mixed_ssa_medicare_all_hi,2032,CAP-7S,0,121.33,121.33
+mixed_ssa_medicare_all_hi,2032,APP-29,0,0.639,0.639
 mixed_ssa_medicare_all_hi,2032,NSC-8,0,1.892,1.892
 mixed_ssa_medicare_all_hi,2032,NSC-10,0,6.936,6.936
 mixed_ssa_medicare_all_hi,2032,SAF-10,0,3.171,3.171
@@ -23313,10 +23377,10 @@ mixed_ssa_medicare_all_hi,2032,C40,7.373,0,-7.373
 mixed_ssa_medicare_all_hi,2032,C41,5.53,0,-5.53
 mixed_ssa_medicare_all_hi,2032,C43,16.062,0,-16.062
 mixed_ssa_medicare_all_hi,2032,Matched dedicated uses (gross presentation proxy),139.89091468967706,139.89091468967706,0.0
-mixed_ssa_medicare_all_hi,2032,"EDU replacement, net of existing-law and old agenda",84.32424000000002,15.92578918292233,-68.39845081707769
+mixed_ssa_medicare_all_hi,2032,"EDU replacement, net of existing-law and old agenda",73.78371000000001,15.92578918292233,-57.857920817077684
 mixed_ssa_medicare_all_hi,2032,"SS actual 2031 start, high-base package and SS-7.01 fallback",512.271159511687,2.599797681905684,-509.6713618297813
 mixed_ssa_medicare_all_hi,2032,HI H1a and Part A HLT-6 share,44.33882693636455,-46.472796489700706,-90.81162342606525
-mixed_ssa_medicare_all_hi,2032,Paid leave actual contributions and benefits,88.06249700712621,119.89862013642046,31.83612312929425
+mixed_ssa_medicare_all_hi,2032,Paid leave actual contributions and benefits,100.64285372242996,119.89862013642046,19.2557664139905
 mixed_ssa_medicare_all_hi,2032,Smaller capacity and AI authorizations,0,-123.4599887755102,-123.4599887755102
 mixed_ssa_medicare_all_hi,2032,"Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge",21.8895,0,-21.8895
 mixed_ssa_medicare_all_hi,2032,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-29.7413,0,29.7413
@@ -23431,10 +23495,10 @@ mixed_ssa_medicare_all_hi,2033,C40,7.604,0,-7.604
 mixed_ssa_medicare_all_hi,2033,C41,5.703,0,-5.703
 mixed_ssa_medicare_all_hi,2033,C43,16.73,0,-16.73
 mixed_ssa_medicare_all_hi,2033,Matched dedicated uses (gross presentation proxy),171.85889096363525,171.85889096363525,0.0
-mixed_ssa_medicare_all_hi,2033,"EDU replacement, net of existing-law and old agenda",131.54581439999998,31.685520032118916,-99.86029436788107
+mixed_ssa_medicare_all_hi,2033,"EDU replacement, net of existing-law and old agenda",120.58366319999999,31.685520032118916,-88.89814316788107
 mixed_ssa_medicare_all_hi,2033,"SS actual 2031 start, high-base package and SS-7.01 fallback",533.1333651341213,13.60636244056602,-519.5270026935552
 mixed_ssa_medicare_all_hi,2033,HI H1a and Part A HLT-6 share,45.918079418320175,-49.94599386830682,-95.86407328662699
-mixed_ssa_medicare_all_hi,2033,Paid leave actual contributions and benefits,104.89653607518588,156.20768722426996,51.31115114908408
+mixed_ssa_medicare_all_hi,2033,Paid leave actual contributions and benefits,118.00860308458412,156.20768722426996,38.19908413968584
 mixed_ssa_medicare_all_hi,2033,Smaller capacity and AI authorizations,0,-119.67586122448978,-119.67586122448978
 mixed_ssa_medicare_all_hi,2033,"Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge",26.9243,0,-26.9243
 mixed_ssa_medicare_all_hi,2033,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-30.8641,0,30.8641
@@ -23548,10 +23612,10 @@ mixed_ssa_medicare_all_hi,2034,C40,7.794,0,-7.794
 mixed_ssa_medicare_all_hi,2034,C41,5.846,0,-5.846
 mixed_ssa_medicare_all_hi,2034,C43,17.439,0,-17.439
 mixed_ssa_medicare_all_hi,2034,Matched dedicated uses (gross presentation proxy),199.4164310440404,199.4164310440404,0.0
-mixed_ssa_medicare_all_hi,2034,"EDU replacement, net of existing-law and old agenda",182.41019596800004,30.79651551156303,-151.613680456437
+mixed_ssa_medicare_all_hi,2034,"EDU replacement, net of existing-law and old agenda",171.00955872000003,30.79651551156303,-140.213043208437
 mixed_ssa_medicare_all_hi,2034,"SS actual 2031 start, high-base package and SS-7.01 fallback",554.7389143968122,17.283700155894657,-537.4552142409176
 mixed_ssa_medicare_all_hi,2034,HI H1a and Part A HLT-6 share,47.540451027812495,-53.70188572709807,-101.24233675491057
-mixed_ssa_medicare_all_hi,2034,Paid leave actual contributions and benefits,122.99818438878232,162.81238328348527,39.814198894702955
+mixed_ssa_medicare_all_hi,2034,Paid leave actual contributions and benefits,136.66464932086922,162.81238328348527,26.14773396261606
 mixed_ssa_medicare_all_hi,2034,Smaller capacity and AI authorizations,0,-105.30224999999999,-105.30224999999999
 mixed_ssa_medicare_all_hi,2034,"Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge",33.765,0,-33.765
 mixed_ssa_medicare_all_hi,2034,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-32.0294,0,32.0294
@@ -23672,10 +23736,10 @@ mixed_ssa_medicare_all_hi,2035,C40,7.98,0,-7.98
 mixed_ssa_medicare_all_hi,2035,C41,5.985,0,-5.985
 mixed_ssa_medicare_all_hi,2035,C43,18.196,0,-18.196
 mixed_ssa_medicare_all_hi,2035,Matched dedicated uses (gross presentation proxy),223.34629264117544,223.34629264117544,0.0
-mixed_ssa_medicare_all_hi,2035,"EDU replacement, net of existing-law and old agenda",237.1332547584,32.6884516531195,-204.4448031052805
+mixed_ssa_medicare_all_hi,2035,"EDU replacement, net of existing-law and old agenda",225.27659202048,32.6884516531195,-192.5881403673605
 mixed_ssa_medicare_all_hi,2035,"SS actual 2031 start, high-base package and SS-7.01 fallback",575.5261263600323,21.300908428993175,-554.2252179310392
 mixed_ssa_medicare_all_hi,2035,HI H1a and Part A HLT-6 share,12.304051818700364,-13.643919431598778,-25.94797125029914
-mixed_ssa_medicare_all_hi,2035,Paid leave actual contributions and benefits,142.44704935610548,169.70111665757778,27.254067301472304
+mixed_ssa_medicare_all_hi,2035,Paid leave actual contributions and benefits,156.69175429171605,169.70111665757778,13.009362365861733
 mixed_ssa_medicare_all_hi,2035,Smaller capacity and AI authorizations,0,-75.57409387755102,-75.57409387755102
 mixed_ssa_medicare_all_hi,2035,Settlement S01: GX narrowed: no second haircut on H1b's folded half,4.0687,0,-4.0687
 mixed_ssa_medicare_all_hi,2035,Settlement S02: HCA re-derived at $70B in FY2040,-10.1942,0,10.1942
@@ -26054,7 +26118,7 @@ mixed_ssa_medicare_all_hi,2054,C43,39.937,0,-39.937
 mixed_ssa_medicare_all_hi,2054,Matched dedicated uses (gross presentation proxy),357.134175555889,357.134175555889,0.0
 mixed_ssa_medicare_all_hi,2054,"EDU replacement, net of existing-law and old agenda",499.60400238843306,85.23055220959611,-414.37345017883695
 mixed_ssa_medicare_all_hi,2054,"SS actual 2031 start, high-base package and SS-7.01 fallback",1471.693233346239,141.32272007111447,-1330.3705132751245
-mixed_ssa_medicare_all_hi,2054,Paid leave actual contributions and benefits,302.758911037159,327.8955265596539,25.13661552249488
+mixed_ssa_medicare_all_hi,2054,Paid leave actual contributions and benefits,275.23537367014455,327.8955265596539,52.660152889509334
 mixed_ssa_medicare_all_hi,2054,Smaller capacity and AI authorizations,0,-58.27102857142857,-58.27102857142857
 mixed_ssa_medicare_all_hi,2054,Settlement S01: GX narrowed: no second haircut on H1b's folded half,11.5494,0,-11.5494
 mixed_ssa_medicare_all_hi,2054,Settlement S02: HCA re-derived at $70B in FY2040,-27.1106,0,27.1106
@@ -26178,7 +26242,7 @@ mixed_ssa_medicare_all_hi,2055,C43,41.55,0,-41.55
 mixed_ssa_medicare_all_hi,2055,Matched dedicated uses (gross presentation proxy),364.9979734966439,364.9979734966439,0.0
 mixed_ssa_medicare_all_hi,2055,"EDU replacement, net of existing-law and old agenda",519.5881624839703,90.17291242961471,-429.4152500543556
 mixed_ssa_medicare_all_hi,2055,"SS actual 2031 start, high-base package and SS-7.01 fallback",1524.036433538834,146.08971432817185,-1377.9467192106622
-mixed_ssa_medicare_all_hi,2055,Paid leave actual contributions and benefits,312.96580534061326,338.9498501820529,25.98404484143964
+mixed_ssa_medicare_all_hi,2055,Paid leave actual contributions and benefits,284.5143684914666,338.9498501820529,54.4354816905863
 mixed_ssa_medicare_all_hi,2055,Smaller capacity and AI authorizations,0,-60.32225306122449,-60.32225306122449
 mixed_ssa_medicare_all_hi,2055,Settlement S01: GX narrowed: no second haircut on H1b's folded half,12.0158,0,-12.0158
 mixed_ssa_medicare_all_hi,2055,Settlement S02: HCA re-derived at $70B in FY2040,-28.0502,0,28.0502
@@ -26302,7 +26366,7 @@ mixed_ssa_medicare_all_hi,2056,C43,43.252,0,-43.252
 mixed_ssa_medicare_all_hi,2056,Matched dedicated uses (gross presentation proxy),373.0755875862076,373.0755875862076,0.0
 mixed_ssa_medicare_all_hi,2056,"EDU replacement, net of existing-law and old agenda",540.3716889833292,95.34724057142193,-445.0244484119073
 mixed_ssa_medicare_all_hi,2056,"SS actual 2031 start, high-base package and SS-7.01 fallback",1578.360732763995,154.39169457815487,-1423.9690381858402
-mixed_ssa_medicare_all_hi,2056,Paid leave actual contributions and benefits,323.5426444514514,350.4048333490367,26.862188897585327
+mixed_ssa_medicare_all_hi,2056,Paid leave actual contributions and benefits,294.12967677404663,350.4048333490367,56.27515657499009
 mixed_ssa_medicare_all_hi,2056,Smaller capacity and AI authorizations,0,-62.44673469387755,-62.44673469387755
 mixed_ssa_medicare_all_hi,2056,Settlement S01: GX narrowed: no second haircut on H1b's folded half,12.508,0,-12.508
 mixed_ssa_medicare_all_hi,2056,Settlement S02: HCA re-derived at $70B in FY2040,-29.0275,0,29.0275
@@ -26329,12 +26393,16 @@ mixed_ssa_medicare_all_hi,2056,"participation (LAB-10, paid on-ramps)",0,24.7372
 mixed_ssa_medicare_all_hi,2056,New indexed income contributions,472.6554262645452,0,-472.6554262645452
 mixed_ssa_medicare_all_smi,2029,2029 delivery advance from 2030 surge,0,5,5
 mixed_ssa_medicare_all_smi,2029,FY2029 line: HLT-1E (fiscal-fy2029.csv),0,75.49,75.49
+mixed_ssa_medicare_all_smi,2029,FY2029 line: FAM-1E (fiscal-fy2029.csv),0,201.42,201.42
+mixed_ssa_medicare_all_smi,2029,"FY2029 line: G31P (fiscal-fy2029.csv, receipts)",200.9,0,-200.9
+mixed_ssa_medicare_all_smi,2029,FY2029 line: APP-29 (fiscal-fy2029.csv),0,5.63,5.63
 mixed_ssa_medicare_all_smi,2030,HLT-1,0,64.5,64.5
 mixed_ssa_medicare_all_smi,2030,HLT-1E,0,98.145,98.145
 mixed_ssa_medicare_all_smi,2030,HLT-4,0,37.905,37.905
 mixed_ssa_medicare_all_smi,2030,HLT-6,0,-22.978,-22.978
 mixed_ssa_medicare_all_smi,2030,HLT-8,0,0.361,0.361
 mixed_ssa_medicare_all_smi,2030,FAM-1,0,173.313,173.313
+mixed_ssa_medicare_all_smi,2030,FAM-1E,0,13.0,13.0
 mixed_ssa_medicare_all_smi,2030,INC-2,0,20.529,20.529
 mixed_ssa_medicare_all_smi,2030,INC-2B,0,12.038,12.038
 mixed_ssa_medicare_all_smi,2030,INC-3,0,1.706,1.706
@@ -26364,6 +26432,7 @@ mixed_ssa_medicare_all_smi,2030,CRT-P1,0,0.307,0.307
 mixed_ssa_medicare_all_smi,2030,CAP-8,0,1.757,1.757
 mixed_ssa_medicare_all_smi,2030,CAP-7,0,13.982,13.982
 mixed_ssa_medicare_all_smi,2030,CAP-7S,0,65.34,65.34
+mixed_ssa_medicare_all_smi,2030,APP-29,0,10.147,10.147
 mixed_ssa_medicare_all_smi,2030,NSC-8,0,0.878,0.878
 mixed_ssa_medicare_all_smi,2030,NSC-10,0,2.146,2.146
 mixed_ssa_medicare_all_smi,2030,SAF-10,0,0.981,0.981
@@ -26402,6 +26471,7 @@ mixed_ssa_medicare_all_smi,2030,HS1,41.404,0,-41.404
 mixed_ssa_medicare_all_smi,2030,HS2,103.5,0,-103.5
 mixed_ssa_medicare_all_smi,2030,HS3,31.049,0,-31.049
 mixed_ssa_medicare_all_smi,2030,HS4,48.301,0,-48.301
+mixed_ssa_medicare_all_smi,2030,G31P,-36.1,0,36.1
 mixed_ssa_medicare_all_smi,2030,C18,51.394,0,-51.394
 mixed_ssa_medicare_all_smi,2030,C35,11.458,0,-11.458
 mixed_ssa_medicare_all_smi,2030,C38,40.122,0,-40.122
@@ -26412,8 +26482,8 @@ mixed_ssa_medicare_all_smi,2030,C43,14.921,0,-14.921
 mixed_ssa_medicare_all_smi,2030,Matched dedicated uses (gross presentation proxy),102.45682361783646,102.45682361783646,0.0
 mixed_ssa_medicare_all_smi,2030,"EDU replacement, net of existing-law and old agenda",0.0,19.72284167328064,19.72284167328064
 mixed_ssa_medicare_all_smi,2030,"SS actual 2031 start, high-base package and SS-7.01 fallback",0.0,0.8856853931950434,0.8856853931950434
-mixed_ssa_medicare_all_smi,2030,HI H1a and Part A HLT-6 share,41.336753162867666,-15.287893492297487,-56.62464665516515
-mixed_ssa_medicare_all_smi,2030,Paid leave actual contributions and benefits,69.46460732797736,2.9939705332835103,-66.47063679469385
+mixed_ssa_medicare_all_smi,2030,HI H1a and Part A HLT-6 share,53.741771072439,-15.287893492297487,-69.02966456473649
+mixed_ssa_medicare_all_smi,2030,Paid leave actual contributions and benefits,52.098455495983025,2.9939705332835103,-49.104484962699516
 mixed_ssa_medicare_all_smi,2030,Smaller capacity and AI authorizations,0,-59.32709183673469,-59.32709183673469
 mixed_ssa_medicare_all_smi,2030,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-27.6109,0,27.6109
 mixed_ssa_medicare_all_smi,2030,Settlement S09: Crop insurance reform (REV-SC3),0,-2.0545,-2.0545
@@ -26467,6 +26537,7 @@ mixed_ssa_medicare_all_smi,2031,CRT-P1,0,0.637,0.637
 mixed_ssa_medicare_all_smi,2031,CAP-8,0,3.647,3.647
 mixed_ssa_medicare_all_smi,2031,CAP-7,0,29.028,29.028
 mixed_ssa_medicare_all_smi,2031,CAP-7S,0,112.0,112.0
+mixed_ssa_medicare_all_smi,2031,APP-29,0,2.215,2.215
 mixed_ssa_medicare_all_smi,2031,NSC-8,0,1.824,1.824
 mixed_ssa_medicare_all_smi,2031,NSC-10,0,4.456,4.456
 mixed_ssa_medicare_all_smi,2031,SAF-10,0,2.037,2.037
@@ -26524,10 +26595,10 @@ mixed_ssa_medicare_all_smi,2031,C40,7.135,0,-7.135
 mixed_ssa_medicare_all_smi,2031,C41,5.351,0,-5.351
 mixed_ssa_medicare_all_smi,2031,C43,15.466,0,-15.466
 mixed_ssa_medicare_all_smi,2031,Matched dedicated uses (gross presentation proxy),122.2555021486207,122.2555021486207,0.0
-mixed_ssa_medicare_all_smi,2031,"EDU replacement, net of existing-law and old agenda",40.54050000000001,15.869467341366985,-24.671032658633024
+mixed_ssa_medicare_all_smi,2031,"EDU replacement, net of existing-law and old agenda",30.405375000000003,15.869467341366985,-14.535907658633018
 mixed_ssa_medicare_all_smi,2031,"SS actual 2031 start, high-base package and SS-7.01 fallback",494.41069580294,4.039322402153349,-490.37137340078664
 mixed_ssa_medicare_all_smi,2031,HI H1a and Part A HLT-6 share,42.82268370333884,-37.99805458519365,-80.82073828853248
-mixed_ssa_medicare_all_smi,2031,Paid leave actual contributions and benefits,72.42211608908029,71.89872790495306,-0.5233881841272279
+mixed_ssa_medicare_all_smi,2031,Paid leave actual contributions and benefits,84.49246877059367,71.89872790495306,-12.593740865640612
 mixed_ssa_medicare_all_smi,2031,Smaller capacity and AI authorizations,0,-106.4709551020408,-106.4709551020408
 mixed_ssa_medicare_all_smi,2031,"Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge",15.8201,0,-15.8201
 mixed_ssa_medicare_all_smi,2031,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-28.6614,0,28.6614
@@ -26580,6 +26651,7 @@ mixed_ssa_medicare_all_smi,2032,CRT-P1,0,0.991,0.991
 mixed_ssa_medicare_all_smi,2032,CAP-8,0,3.785,3.785
 mixed_ssa_medicare_all_smi,2032,CAP-7,0,45.183,45.183
 mixed_ssa_medicare_all_smi,2032,CAP-7S,0,121.33,121.33
+mixed_ssa_medicare_all_smi,2032,APP-29,0,0.639,0.639
 mixed_ssa_medicare_all_smi,2032,NSC-8,0,1.892,1.892
 mixed_ssa_medicare_all_smi,2032,NSC-10,0,6.936,6.936
 mixed_ssa_medicare_all_smi,2032,SAF-10,0,3.171,3.171
@@ -26639,10 +26711,10 @@ mixed_ssa_medicare_all_smi,2032,C40,7.373,0,-7.373
 mixed_ssa_medicare_all_smi,2032,C41,5.53,0,-5.53
 mixed_ssa_medicare_all_smi,2032,C43,16.062,0,-16.062
 mixed_ssa_medicare_all_smi,2032,Matched dedicated uses (gross presentation proxy),139.89091468967706,139.89091468967706,0.0
-mixed_ssa_medicare_all_smi,2032,"EDU replacement, net of existing-law and old agenda",84.32424000000002,15.92578918292233,-68.39845081707769
+mixed_ssa_medicare_all_smi,2032,"EDU replacement, net of existing-law and old agenda",73.78371000000001,15.92578918292233,-57.857920817077684
 mixed_ssa_medicare_all_smi,2032,"SS actual 2031 start, high-base package and SS-7.01 fallback",512.271159511687,2.599797681905684,-509.6713618297813
 mixed_ssa_medicare_all_smi,2032,HI H1a and Part A HLT-6 share,44.33882693636455,-46.472796489700706,-90.81162342606525
-mixed_ssa_medicare_all_smi,2032,Paid leave actual contributions and benefits,88.06249700712621,119.89862013642046,31.83612312929425
+mixed_ssa_medicare_all_smi,2032,Paid leave actual contributions and benefits,100.64285372242996,119.89862013642046,19.2557664139905
 mixed_ssa_medicare_all_smi,2032,Smaller capacity and AI authorizations,0,-123.4599887755102,-123.4599887755102
 mixed_ssa_medicare_all_smi,2032,"Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge",21.8895,0,-21.8895
 mixed_ssa_medicare_all_smi,2032,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-29.7413,0,29.7413
@@ -26757,10 +26829,10 @@ mixed_ssa_medicare_all_smi,2033,C40,7.604,0,-7.604
 mixed_ssa_medicare_all_smi,2033,C41,5.703,0,-5.703
 mixed_ssa_medicare_all_smi,2033,C43,16.73,0,-16.73
 mixed_ssa_medicare_all_smi,2033,Matched dedicated uses (gross presentation proxy),171.85889096363525,171.85889096363525,0.0
-mixed_ssa_medicare_all_smi,2033,"EDU replacement, net of existing-law and old agenda",131.54581439999998,31.685520032118916,-99.86029436788107
+mixed_ssa_medicare_all_smi,2033,"EDU replacement, net of existing-law and old agenda",120.58366319999999,31.685520032118916,-88.89814316788107
 mixed_ssa_medicare_all_smi,2033,"SS actual 2031 start, high-base package and SS-7.01 fallback",533.1333651341213,13.60636244056602,-519.5270026935552
 mixed_ssa_medicare_all_smi,2033,HI H1a and Part A HLT-6 share,45.918079418320175,-49.94599386830682,-95.86407328662699
-mixed_ssa_medicare_all_smi,2033,Paid leave actual contributions and benefits,104.89653607518588,156.20768722426996,51.31115114908408
+mixed_ssa_medicare_all_smi,2033,Paid leave actual contributions and benefits,118.00860308458412,156.20768722426996,38.19908413968584
 mixed_ssa_medicare_all_smi,2033,Smaller capacity and AI authorizations,0,-119.67586122448978,-119.67586122448978
 mixed_ssa_medicare_all_smi,2033,"Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge",26.9243,0,-26.9243
 mixed_ssa_medicare_all_smi,2033,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-30.8641,0,30.8641
@@ -26874,10 +26946,10 @@ mixed_ssa_medicare_all_smi,2034,C40,7.794,0,-7.794
 mixed_ssa_medicare_all_smi,2034,C41,5.846,0,-5.846
 mixed_ssa_medicare_all_smi,2034,C43,17.439,0,-17.439
 mixed_ssa_medicare_all_smi,2034,Matched dedicated uses (gross presentation proxy),199.4164310440404,199.4164310440404,0.0
-mixed_ssa_medicare_all_smi,2034,"EDU replacement, net of existing-law and old agenda",182.41019596800004,30.79651551156303,-151.613680456437
+mixed_ssa_medicare_all_smi,2034,"EDU replacement, net of existing-law and old agenda",171.00955872000003,30.79651551156303,-140.213043208437
 mixed_ssa_medicare_all_smi,2034,"SS actual 2031 start, high-base package and SS-7.01 fallback",554.7389143968122,17.283700155894657,-537.4552142409176
 mixed_ssa_medicare_all_smi,2034,HI H1a and Part A HLT-6 share,47.540451027812495,-53.70188572709807,-101.24233675491057
-mixed_ssa_medicare_all_smi,2034,Paid leave actual contributions and benefits,122.99818438878232,162.81238328348527,39.814198894702955
+mixed_ssa_medicare_all_smi,2034,Paid leave actual contributions and benefits,136.66464932086922,162.81238328348527,26.14773396261606
 mixed_ssa_medicare_all_smi,2034,Smaller capacity and AI authorizations,0,-105.30224999999999,-105.30224999999999
 mixed_ssa_medicare_all_smi,2034,"Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge",33.765,0,-33.765
 mixed_ssa_medicare_all_smi,2034,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-32.0294,0,32.0294
@@ -26998,10 +27070,10 @@ mixed_ssa_medicare_all_smi,2035,C40,7.98,0,-7.98
 mixed_ssa_medicare_all_smi,2035,C41,5.985,0,-5.985
 mixed_ssa_medicare_all_smi,2035,C43,18.196,0,-18.196
 mixed_ssa_medicare_all_smi,2035,Matched dedicated uses (gross presentation proxy),223.34629264117544,223.34629264117544,0.0
-mixed_ssa_medicare_all_smi,2035,"EDU replacement, net of existing-law and old agenda",237.1332547584,32.6884516531195,-204.4448031052805
+mixed_ssa_medicare_all_smi,2035,"EDU replacement, net of existing-law and old agenda",225.27659202048,32.6884516531195,-192.5881403673605
 mixed_ssa_medicare_all_smi,2035,"SS actual 2031 start, high-base package and SS-7.01 fallback",575.5261263600323,21.300908428993175,-554.2252179310392
 mixed_ssa_medicare_all_smi,2035,HI H1a and Part A HLT-6 share,12.304051818700364,-13.643919431598778,-25.94797125029914
-mixed_ssa_medicare_all_smi,2035,Paid leave actual contributions and benefits,142.44704935610548,169.70111665757778,27.254067301472304
+mixed_ssa_medicare_all_smi,2035,Paid leave actual contributions and benefits,156.69175429171605,169.70111665757778,13.009362365861733
 mixed_ssa_medicare_all_smi,2035,Smaller capacity and AI authorizations,0,-75.57409387755102,-75.57409387755102
 mixed_ssa_medicare_all_smi,2035,Settlement S01: GX narrowed: no second haircut on H1b's folded half,4.0687,0,-4.0687
 mixed_ssa_medicare_all_smi,2035,Settlement S02: HCA re-derived at $70B in FY2040,-10.1942,0,10.1942
@@ -29380,7 +29452,7 @@ mixed_ssa_medicare_all_smi,2054,C43,39.937,0,-39.937
 mixed_ssa_medicare_all_smi,2054,Matched dedicated uses (gross presentation proxy),357.134175555889,357.134175555889,0.0
 mixed_ssa_medicare_all_smi,2054,"EDU replacement, net of existing-law and old agenda",499.60400238843306,85.23055220959611,-414.37345017883695
 mixed_ssa_medicare_all_smi,2054,"SS actual 2031 start, high-base package and SS-7.01 fallback",1471.693233346239,141.32272007111447,-1330.3705132751245
-mixed_ssa_medicare_all_smi,2054,Paid leave actual contributions and benefits,302.758911037159,327.8955265596539,25.13661552249488
+mixed_ssa_medicare_all_smi,2054,Paid leave actual contributions and benefits,275.23537367014455,327.8955265596539,52.660152889509334
 mixed_ssa_medicare_all_smi,2054,Smaller capacity and AI authorizations,0,-58.27102857142857,-58.27102857142857
 mixed_ssa_medicare_all_smi,2054,Settlement S01: GX narrowed: no second haircut on H1b's folded half,11.5494,0,-11.5494
 mixed_ssa_medicare_all_smi,2054,Settlement S02: HCA re-derived at $70B in FY2040,-27.1106,0,27.1106
@@ -29504,7 +29576,7 @@ mixed_ssa_medicare_all_smi,2055,C43,41.55,0,-41.55
 mixed_ssa_medicare_all_smi,2055,Matched dedicated uses (gross presentation proxy),364.9979734966439,364.9979734966439,0.0
 mixed_ssa_medicare_all_smi,2055,"EDU replacement, net of existing-law and old agenda",519.5881624839703,90.17291242961471,-429.4152500543556
 mixed_ssa_medicare_all_smi,2055,"SS actual 2031 start, high-base package and SS-7.01 fallback",1524.036433538834,146.08971432817185,-1377.9467192106622
-mixed_ssa_medicare_all_smi,2055,Paid leave actual contributions and benefits,312.96580534061326,338.9498501820529,25.98404484143964
+mixed_ssa_medicare_all_smi,2055,Paid leave actual contributions and benefits,284.5143684914666,338.9498501820529,54.4354816905863
 mixed_ssa_medicare_all_smi,2055,Smaller capacity and AI authorizations,0,-60.32225306122449,-60.32225306122449
 mixed_ssa_medicare_all_smi,2055,Settlement S01: GX narrowed: no second haircut on H1b's folded half,12.0158,0,-12.0158
 mixed_ssa_medicare_all_smi,2055,Settlement S02: HCA re-derived at $70B in FY2040,-28.0502,0,28.0502
@@ -29628,7 +29700,7 @@ mixed_ssa_medicare_all_smi,2056,C43,43.252,0,-43.252
 mixed_ssa_medicare_all_smi,2056,Matched dedicated uses (gross presentation proxy),373.0755875862076,373.0755875862076,0.0
 mixed_ssa_medicare_all_smi,2056,"EDU replacement, net of existing-law and old agenda",540.3716889833292,95.34724057142193,-445.0244484119073
 mixed_ssa_medicare_all_smi,2056,"SS actual 2031 start, high-base package and SS-7.01 fallback",1578.360732763995,154.39169457815487,-1423.9690381858402
-mixed_ssa_medicare_all_smi,2056,Paid leave actual contributions and benefits,323.5426444514514,350.4048333490367,26.862188897585327
+mixed_ssa_medicare_all_smi,2056,Paid leave actual contributions and benefits,294.12967677404663,350.4048333490367,56.27515657499009
 mixed_ssa_medicare_all_smi,2056,Smaller capacity and AI authorizations,0,-62.44673469387755,-62.44673469387755
 mixed_ssa_medicare_all_smi,2056,Settlement S01: GX narrowed: no second haircut on H1b's folded half,12.508,0,-12.508
 mixed_ssa_medicare_all_smi,2056,Settlement S02: HCA re-derived at $70B in FY2040,-29.0275,0,29.0275
@@ -29655,12 +29727,16 @@ mixed_ssa_medicare_all_smi,2056,"participation (LAB-10, paid on-ramps)",0,24.737
 mixed_ssa_medicare_all_smi,2056,New indexed income contributions,472.6554262645452,0,-472.6554262645452
 mixed_reserve_corridor,2029,2029 delivery advance from 2030 surge,0,5,5
 mixed_reserve_corridor,2029,FY2029 line: HLT-1E (fiscal-fy2029.csv),0,75.49,75.49
+mixed_reserve_corridor,2029,FY2029 line: FAM-1E (fiscal-fy2029.csv),0,201.42,201.42
+mixed_reserve_corridor,2029,"FY2029 line: G31P (fiscal-fy2029.csv, receipts)",200.9,0,-200.9
+mixed_reserve_corridor,2029,FY2029 line: APP-29 (fiscal-fy2029.csv),0,5.63,5.63
 mixed_reserve_corridor,2030,HLT-1,0,64.5,64.5
 mixed_reserve_corridor,2030,HLT-1E,0,98.145,98.145
 mixed_reserve_corridor,2030,HLT-4,0,37.905,37.905
 mixed_reserve_corridor,2030,HLT-6,0,-22.978,-22.978
 mixed_reserve_corridor,2030,HLT-8,0,0.361,0.361
 mixed_reserve_corridor,2030,FAM-1,0,173.313,173.313
+mixed_reserve_corridor,2030,FAM-1E,0,13.0,13.0
 mixed_reserve_corridor,2030,INC-2,0,20.529,20.529
 mixed_reserve_corridor,2030,INC-2B,0,12.038,12.038
 mixed_reserve_corridor,2030,INC-3,0,1.706,1.706
@@ -29690,6 +29766,7 @@ mixed_reserve_corridor,2030,CRT-P1,0,0.307,0.307
 mixed_reserve_corridor,2030,CAP-8,0,1.757,1.757
 mixed_reserve_corridor,2030,CAP-7,0,13.982,13.982
 mixed_reserve_corridor,2030,CAP-7S,0,65.34,65.34
+mixed_reserve_corridor,2030,APP-29,0,10.147,10.147
 mixed_reserve_corridor,2030,NSC-8,0,0.878,0.878
 mixed_reserve_corridor,2030,NSC-10,0,2.146,2.146
 mixed_reserve_corridor,2030,SAF-10,0,0.981,0.981
@@ -29728,6 +29805,7 @@ mixed_reserve_corridor,2030,HS1,41.404,0,-41.404
 mixed_reserve_corridor,2030,HS2,103.5,0,-103.5
 mixed_reserve_corridor,2030,HS3,31.049,0,-31.049
 mixed_reserve_corridor,2030,HS4,48.301,0,-48.301
+mixed_reserve_corridor,2030,G31P,-36.1,0,36.1
 mixed_reserve_corridor,2030,C18,51.394,0,-51.394
 mixed_reserve_corridor,2030,C35,11.458,0,-11.458
 mixed_reserve_corridor,2030,C38,40.122,0,-40.122
@@ -29738,8 +29816,8 @@ mixed_reserve_corridor,2030,C43,14.921,0,-14.921
 mixed_reserve_corridor,2030,Matched dedicated uses (gross presentation proxy),102.45682361783646,102.45682361783646,0.0
 mixed_reserve_corridor,2030,"EDU replacement, net of existing-law and old agenda",0.0,19.72284167328064,19.72284167328064
 mixed_reserve_corridor,2030,"SS actual 2031 start, high-base package and SS-7.01 fallback",0.0,0.8856853931950434,0.8856853931950434
-mixed_reserve_corridor,2030,HI H1a and Part A HLT-6 share,41.336753162867666,-15.287893492297487,-56.62464665516515
-mixed_reserve_corridor,2030,Paid leave actual contributions and benefits,69.46460732797736,2.9939705332835103,-66.47063679469385
+mixed_reserve_corridor,2030,HI H1a and Part A HLT-6 share,53.741771072439,-15.287893492297487,-69.02966456473649
+mixed_reserve_corridor,2030,Paid leave actual contributions and benefits,52.098455495983025,2.9939705332835103,-49.104484962699516
 mixed_reserve_corridor,2030,Smaller capacity and AI authorizations,0,-59.32709183673469,-59.32709183673469
 mixed_reserve_corridor,2030,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-27.6109,0,27.6109
 mixed_reserve_corridor,2030,Settlement S09: Crop insurance reform (REV-SC3),0,-2.0545,-2.0545
@@ -29793,6 +29871,7 @@ mixed_reserve_corridor,2031,CRT-P1,0,0.637,0.637
 mixed_reserve_corridor,2031,CAP-8,0,3.647,3.647
 mixed_reserve_corridor,2031,CAP-7,0,29.028,29.028
 mixed_reserve_corridor,2031,CAP-7S,0,112.0,112.0
+mixed_reserve_corridor,2031,APP-29,0,2.215,2.215
 mixed_reserve_corridor,2031,NSC-8,0,1.824,1.824
 mixed_reserve_corridor,2031,NSC-10,0,4.456,4.456
 mixed_reserve_corridor,2031,SAF-10,0,2.037,2.037
@@ -29850,10 +29929,10 @@ mixed_reserve_corridor,2031,C40,7.135,0,-7.135
 mixed_reserve_corridor,2031,C41,5.351,0,-5.351
 mixed_reserve_corridor,2031,C43,15.466,0,-15.466
 mixed_reserve_corridor,2031,Matched dedicated uses (gross presentation proxy),122.2555021486207,122.2555021486207,0.0
-mixed_reserve_corridor,2031,"EDU replacement, net of existing-law and old agenda",40.54050000000001,15.869467341366985,-24.671032658633024
+mixed_reserve_corridor,2031,"EDU replacement, net of existing-law and old agenda",30.405375000000003,15.869467341366985,-14.535907658633018
 mixed_reserve_corridor,2031,"SS actual 2031 start, high-base package and SS-7.01 fallback",494.41069580294,4.039322402153349,-490.37137340078664
 mixed_reserve_corridor,2031,HI H1a and Part A HLT-6 share,42.82268370333884,-37.99805458519365,-80.82073828853248
-mixed_reserve_corridor,2031,Paid leave actual contributions and benefits,72.42211608908029,71.89872790495306,-0.5233881841272279
+mixed_reserve_corridor,2031,Paid leave actual contributions and benefits,84.49246877059367,71.89872790495306,-12.593740865640612
 mixed_reserve_corridor,2031,Smaller capacity and AI authorizations,0,-106.4709551020408,-106.4709551020408
 mixed_reserve_corridor,2031,"Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge",15.8201,0,-15.8201
 mixed_reserve_corridor,2031,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-28.6614,0,28.6614
@@ -29906,6 +29985,7 @@ mixed_reserve_corridor,2032,CRT-P1,0,0.991,0.991
 mixed_reserve_corridor,2032,CAP-8,0,3.785,3.785
 mixed_reserve_corridor,2032,CAP-7,0,45.183,45.183
 mixed_reserve_corridor,2032,CAP-7S,0,121.33,121.33
+mixed_reserve_corridor,2032,APP-29,0,0.639,0.639
 mixed_reserve_corridor,2032,NSC-8,0,1.892,1.892
 mixed_reserve_corridor,2032,NSC-10,0,6.936,6.936
 mixed_reserve_corridor,2032,SAF-10,0,3.171,3.171
@@ -29965,10 +30045,10 @@ mixed_reserve_corridor,2032,C40,7.373,0,-7.373
 mixed_reserve_corridor,2032,C41,5.53,0,-5.53
 mixed_reserve_corridor,2032,C43,16.062,0,-16.062
 mixed_reserve_corridor,2032,Matched dedicated uses (gross presentation proxy),139.89091468967706,139.89091468967706,0.0
-mixed_reserve_corridor,2032,"EDU replacement, net of existing-law and old agenda",84.32424000000002,15.92578918292233,-68.39845081707769
+mixed_reserve_corridor,2032,"EDU replacement, net of existing-law and old agenda",73.78371000000001,15.92578918292233,-57.857920817077684
 mixed_reserve_corridor,2032,"SS actual 2031 start, high-base package and SS-7.01 fallback",512.271159511687,2.599797681905684,-509.6713618297813
 mixed_reserve_corridor,2032,HI H1a and Part A HLT-6 share,44.33882693636455,-46.472796489700706,-90.81162342606525
-mixed_reserve_corridor,2032,Paid leave actual contributions and benefits,88.06249700712621,119.89862013642046,31.83612312929425
+mixed_reserve_corridor,2032,Paid leave actual contributions and benefits,100.64285372242996,119.89862013642046,19.2557664139905
 mixed_reserve_corridor,2032,Smaller capacity and AI authorizations,0,-123.4599887755102,-123.4599887755102
 mixed_reserve_corridor,2032,"Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge",21.8895,0,-21.8895
 mixed_reserve_corridor,2032,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-29.7413,0,29.7413
@@ -30083,10 +30163,10 @@ mixed_reserve_corridor,2033,C40,7.604,0,-7.604
 mixed_reserve_corridor,2033,C41,5.703,0,-5.703
 mixed_reserve_corridor,2033,C43,16.73,0,-16.73
 mixed_reserve_corridor,2033,Matched dedicated uses (gross presentation proxy),171.85889096363525,171.85889096363525,0.0
-mixed_reserve_corridor,2033,"EDU replacement, net of existing-law and old agenda",131.54581439999998,31.685520032118916,-99.86029436788107
+mixed_reserve_corridor,2033,"EDU replacement, net of existing-law and old agenda",120.58366319999999,31.685520032118916,-88.89814316788107
 mixed_reserve_corridor,2033,"SS actual 2031 start, high-base package and SS-7.01 fallback",533.1333651341213,13.60636244056602,-519.5270026935552
 mixed_reserve_corridor,2033,HI H1a and Part A HLT-6 share,45.918079418320175,-49.94599386830682,-95.86407328662699
-mixed_reserve_corridor,2033,Paid leave actual contributions and benefits,104.89653607518588,156.20768722426996,51.31115114908408
+mixed_reserve_corridor,2033,Paid leave actual contributions and benefits,118.00860308458412,156.20768722426996,38.19908413968584
 mixed_reserve_corridor,2033,Smaller capacity and AI authorizations,0,-119.67586122448978,-119.67586122448978
 mixed_reserve_corridor,2033,"Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge",26.9243,0,-26.9243
 mixed_reserve_corridor,2033,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-30.8641,0,30.8641
@@ -30200,10 +30280,10 @@ mixed_reserve_corridor,2034,C40,7.794,0,-7.794
 mixed_reserve_corridor,2034,C41,5.846,0,-5.846
 mixed_reserve_corridor,2034,C43,17.439,0,-17.439
 mixed_reserve_corridor,2034,Matched dedicated uses (gross presentation proxy),199.4164310440404,199.4164310440404,0.0
-mixed_reserve_corridor,2034,"EDU replacement, net of existing-law and old agenda",182.41019596800004,30.79651551156303,-151.613680456437
+mixed_reserve_corridor,2034,"EDU replacement, net of existing-law and old agenda",171.00955872000003,30.79651551156303,-140.213043208437
 mixed_reserve_corridor,2034,"SS actual 2031 start, high-base package and SS-7.01 fallback",554.7389143968122,17.283700155894657,-537.4552142409176
 mixed_reserve_corridor,2034,HI H1a and Part A HLT-6 share,47.540451027812495,-53.70188572709807,-101.24233675491057
-mixed_reserve_corridor,2034,Paid leave actual contributions and benefits,122.99818438878232,162.81238328348527,39.814198894702955
+mixed_reserve_corridor,2034,Paid leave actual contributions and benefits,136.66464932086922,162.81238328348527,26.14773396261606
 mixed_reserve_corridor,2034,Smaller capacity and AI authorizations,0,-105.30224999999999,-105.30224999999999
 mixed_reserve_corridor,2034,"Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge",33.765,0,-33.765
 mixed_reserve_corridor,2034,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-32.0294,0,32.0294
@@ -30324,10 +30404,10 @@ mixed_reserve_corridor,2035,C40,7.98,0,-7.98
 mixed_reserve_corridor,2035,C41,5.985,0,-5.985
 mixed_reserve_corridor,2035,C43,18.196,0,-18.196
 mixed_reserve_corridor,2035,Matched dedicated uses (gross presentation proxy),223.34629264117544,223.34629264117544,0.0
-mixed_reserve_corridor,2035,"EDU replacement, net of existing-law and old agenda",237.1332547584,32.6884516531195,-204.4448031052805
+mixed_reserve_corridor,2035,"EDU replacement, net of existing-law and old agenda",225.27659202048,32.6884516531195,-192.5881403673605
 mixed_reserve_corridor,2035,"SS actual 2031 start, high-base package and SS-7.01 fallback",575.5261263600323,21.300908428993175,-554.2252179310392
 mixed_reserve_corridor,2035,HI H1a and Part A HLT-6 share,12.304051818700364,-13.643919431598778,-25.94797125029914
-mixed_reserve_corridor,2035,Paid leave actual contributions and benefits,142.44704935610548,169.70111665757778,27.254067301472304
+mixed_reserve_corridor,2035,Paid leave actual contributions and benefits,156.69175429171605,169.70111665757778,13.009362365861733
 mixed_reserve_corridor,2035,Smaller capacity and AI authorizations,0,-75.57409387755102,-75.57409387755102
 mixed_reserve_corridor,2035,Settlement S01: GX narrowed: no second haircut on H1b's folded half,4.0687,0,-4.0687
 mixed_reserve_corridor,2035,Settlement S02: HCA re-derived at $70B in FY2040,-10.1942,0,10.1942
@@ -32706,7 +32786,7 @@ mixed_reserve_corridor,2054,C43,39.937,0,-39.937
 mixed_reserve_corridor,2054,Matched dedicated uses (gross presentation proxy),357.134175555889,357.134175555889,0.0
 mixed_reserve_corridor,2054,"EDU replacement, net of existing-law and old agenda",499.60400238843306,85.23055220959611,-414.37345017883695
 mixed_reserve_corridor,2054,"SS actual 2031 start, high-base package and SS-7.01 fallback",1471.693233346239,141.32272007111447,-1330.3705132751245
-mixed_reserve_corridor,2054,Paid leave actual contributions and benefits,302.758911037159,327.8955265596539,25.13661552249488
+mixed_reserve_corridor,2054,Paid leave actual contributions and benefits,275.23537367014455,327.8955265596539,52.660152889509334
 mixed_reserve_corridor,2054,Smaller capacity and AI authorizations,0,-58.27102857142857,-58.27102857142857
 mixed_reserve_corridor,2054,Settlement S01: GX narrowed: no second haircut on H1b's folded half,11.5494,0,-11.5494
 mixed_reserve_corridor,2054,Settlement S02: HCA re-derived at $70B in FY2040,-27.1106,0,27.1106
@@ -32830,7 +32910,7 @@ mixed_reserve_corridor,2055,C43,41.55,0,-41.55
 mixed_reserve_corridor,2055,Matched dedicated uses (gross presentation proxy),364.9979734966439,364.9979734966439,0.0
 mixed_reserve_corridor,2055,"EDU replacement, net of existing-law and old agenda",519.5881624839703,90.17291242961471,-429.4152500543556
 mixed_reserve_corridor,2055,"SS actual 2031 start, high-base package and SS-7.01 fallback",1524.036433538834,146.08971432817185,-1377.9467192106622
-mixed_reserve_corridor,2055,Paid leave actual contributions and benefits,312.96580534061326,338.9498501820529,25.98404484143964
+mixed_reserve_corridor,2055,Paid leave actual contributions and benefits,284.5143684914666,338.9498501820529,54.4354816905863
 mixed_reserve_corridor,2055,Smaller capacity and AI authorizations,0,-60.32225306122449,-60.32225306122449
 mixed_reserve_corridor,2055,Settlement S01: GX narrowed: no second haircut on H1b's folded half,12.0158,0,-12.0158
 mixed_reserve_corridor,2055,Settlement S02: HCA re-derived at $70B in FY2040,-28.0502,0,28.0502
@@ -32954,7 +33034,7 @@ mixed_reserve_corridor,2056,C43,43.252,0,-43.252
 mixed_reserve_corridor,2056,Matched dedicated uses (gross presentation proxy),373.0755875862076,373.0755875862076,0.0
 mixed_reserve_corridor,2056,"EDU replacement, net of existing-law and old agenda",540.3716889833292,95.34724057142193,-445.0244484119073
 mixed_reserve_corridor,2056,"SS actual 2031 start, high-base package and SS-7.01 fallback",1578.360732763995,154.39169457815487,-1423.9690381858402
-mixed_reserve_corridor,2056,Paid leave actual contributions and benefits,323.5426444514514,350.4048333490367,26.862188897585327
+mixed_reserve_corridor,2056,Paid leave actual contributions and benefits,294.12967677404663,350.4048333490367,56.27515657499009
 mixed_reserve_corridor,2056,Smaller capacity and AI authorizations,0,-62.44673469387755,-62.44673469387755
 mixed_reserve_corridor,2056,Settlement S01: GX narrowed: no second haircut on H1b's folded half,12.508,0,-12.508
 mixed_reserve_corridor,2056,Settlement S02: HCA re-derived at $70B in FY2040,-29.0275,0,29.0275
@@ -32981,12 +33061,16 @@ mixed_reserve_corridor,2056,"participation (LAB-10, paid on-ramps)",0,24.7372683
 mixed_reserve_corridor,2056,New indexed income contributions,472.6554262645452,0,-472.6554262645452
 mixed_corridor_downside,2029,2029 delivery advance from 2030 surge,0,5,5
 mixed_corridor_downside,2029,FY2029 line: HLT-1E (fiscal-fy2029.csv),0,75.49,75.49
+mixed_corridor_downside,2029,FY2029 line: FAM-1E (fiscal-fy2029.csv),0,201.42,201.42
+mixed_corridor_downside,2029,"FY2029 line: G31P (fiscal-fy2029.csv, receipts)",200.9,0,-200.9
+mixed_corridor_downside,2029,FY2029 line: APP-29 (fiscal-fy2029.csv),0,5.63,5.63
 mixed_corridor_downside,2030,HLT-1,0,64.5,64.5
 mixed_corridor_downside,2030,HLT-1E,0,98.145,98.145
 mixed_corridor_downside,2030,HLT-4,0,37.905,37.905
 mixed_corridor_downside,2030,HLT-6,0,-22.978,-22.978
 mixed_corridor_downside,2030,HLT-8,0,0.361,0.361
 mixed_corridor_downside,2030,FAM-1,0,173.313,173.313
+mixed_corridor_downside,2030,FAM-1E,0,13.0,13.0
 mixed_corridor_downside,2030,INC-2,0,20.529,20.529
 mixed_corridor_downside,2030,INC-2B,0,12.038,12.038
 mixed_corridor_downside,2030,INC-3,0,1.706,1.706
@@ -33016,6 +33100,7 @@ mixed_corridor_downside,2030,CRT-P1,0,0.307,0.307
 mixed_corridor_downside,2030,CAP-8,0,1.757,1.757
 mixed_corridor_downside,2030,CAP-7,0,13.982,13.982
 mixed_corridor_downside,2030,CAP-7S,0,65.34,65.34
+mixed_corridor_downside,2030,APP-29,0,10.147,10.147
 mixed_corridor_downside,2030,NSC-8,0,0.878,0.878
 mixed_corridor_downside,2030,NSC-10,0,2.146,2.146
 mixed_corridor_downside,2030,SAF-10,0,0.981,0.981
@@ -33054,6 +33139,7 @@ mixed_corridor_downside,2030,HS1,41.404,0,-41.404
 mixed_corridor_downside,2030,HS2,103.5,0,-103.5
 mixed_corridor_downside,2030,HS3,31.049,0,-31.049
 mixed_corridor_downside,2030,HS4,48.301,0,-48.301
+mixed_corridor_downside,2030,G31P,-36.1,0,36.1
 mixed_corridor_downside,2030,C18,51.394,0,-51.394
 mixed_corridor_downside,2030,C35,11.458,0,-11.458
 mixed_corridor_downside,2030,C38,40.122,0,-40.122
@@ -33064,8 +33150,8 @@ mixed_corridor_downside,2030,C43,14.921,0,-14.921
 mixed_corridor_downside,2030,Matched dedicated uses (gross presentation proxy),102.45682361783646,102.45682361783646,0.0
 mixed_corridor_downside,2030,"EDU replacement, net of existing-law and old agenda",0.0,39.22284167328064,39.22284167328064
 mixed_corridor_downside,2030,"SS actual 2031 start, high-base package and SS-7.01 fallback",0.0,0.8856853931950434,0.8856853931950434
-mixed_corridor_downside,2030,HI H1a and Part A HLT-6 share,41.336753162867666,-7.643946746148743,-48.98069990901641
-mixed_corridor_downside,2030,Paid leave actual contributions and benefits,69.46460732797736,2.9939705332835103,-66.47063679469385
+mixed_corridor_downside,2030,HI H1a and Part A HLT-6 share,53.741771072439,-7.643946746148743,-61.38571781858774
+mixed_corridor_downside,2030,Paid leave actual contributions and benefits,52.098455495983025,2.9939705332835103,-49.104484962699516
 mixed_corridor_downside,2030,Smaller capacity and AI authorizations,0,-59.32709183673469,-59.32709183673469
 mixed_corridor_downside,2030,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-27.6109,0,27.6109
 mixed_corridor_downside,2030,Settlement S09: Crop insurance reform (REV-SC3),0,-2.0545,-2.0545
@@ -33120,6 +33206,7 @@ mixed_corridor_downside,2031,CRT-P1,0,0.637,0.637
 mixed_corridor_downside,2031,CAP-8,0,3.647,3.647
 mixed_corridor_downside,2031,CAP-7,0,29.028,29.028
 mixed_corridor_downside,2031,CAP-7S,0,112.0,112.0
+mixed_corridor_downside,2031,APP-29,0,2.215,2.215
 mixed_corridor_downside,2031,NSC-8,0,1.824,1.824
 mixed_corridor_downside,2031,NSC-10,0,4.456,4.456
 mixed_corridor_downside,2031,SAF-10,0,2.037,2.037
@@ -33177,10 +33264,10 @@ mixed_corridor_downside,2031,C40,7.135,0,-7.135
 mixed_corridor_downside,2031,C41,5.351,0,-5.351
 mixed_corridor_downside,2031,C43,15.466,0,-15.466
 mixed_corridor_downside,2031,Matched dedicated uses (gross presentation proxy),122.2555021486207,122.2555021486207,0.0
-mixed_corridor_downside,2031,"EDU replacement, net of existing-law and old agenda",40.345593750000006,43.41397190405014,3.068378154050137
+mixed_corridor_downside,2031,"EDU replacement, net of existing-law and old agenda",30.2591953125,43.41397190405014,13.154776591550142
 mixed_corridor_downside,2031,"SS actual 2031 start, high-base package and SS-7.01 fallback",494.41069580294,4.039322402153349,-490.37137340078664
 mixed_corridor_downside,2031,HI H1a and Part A HLT-6 share,42.82268370333884,-18.999027292596825,-61.82171099593566
-mixed_corridor_downside,2031,Paid leave actual contributions and benefits,72.42211608908029,71.89872790495306,-0.5233881841272279
+mixed_corridor_downside,2031,Paid leave actual contributions and benefits,84.49246877059367,71.89872790495306,-12.593740865640612
 mixed_corridor_downside,2031,Smaller capacity and AI authorizations,0,-106.4709551020408,-106.4709551020408
 mixed_corridor_downside,2031,"Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge",15.8201,0,-15.8201
 mixed_corridor_downside,2031,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-28.6614,0,28.6614
@@ -33234,6 +33321,7 @@ mixed_corridor_downside,2032,CRT-P1,0,0.991,0.991
 mixed_corridor_downside,2032,CAP-8,0,3.785,3.785
 mixed_corridor_downside,2032,CAP-7,0,45.183,45.183
 mixed_corridor_downside,2032,CAP-7S,0,121.33,121.33
+mixed_corridor_downside,2032,APP-29,0,0.639,0.639
 mixed_corridor_downside,2032,NSC-8,0,1.892,1.892
 mixed_corridor_downside,2032,NSC-10,0,6.936,6.936
 mixed_corridor_downside,2032,SAF-10,0,3.171,3.171
@@ -33293,10 +33381,10 @@ mixed_corridor_downside,2032,C40,7.373,0,-7.373
 mixed_corridor_downside,2032,C41,5.53,0,-5.53
 mixed_corridor_downside,2032,C43,16.062,0,-16.062
 mixed_corridor_downside,2032,Matched dedicated uses (gross presentation proxy),139.89091468967706,139.89091468967706,0.0
-mixed_corridor_downside,2032,"EDU replacement, net of existing-law and old agenda",83.51537906249999,52.981757555683146,-30.533621506816843
+mixed_corridor_downside,2032,"EDU replacement, net of existing-law and old agenda",73.07595667968751,52.981757555683146,-20.094199124004362
 mixed_corridor_downside,2032,"SS actual 2031 start, high-base package and SS-7.01 fallback",512.271159511687,2.599797681905684,-509.6713618297813
 mixed_corridor_downside,2032,HI H1a and Part A HLT-6 share,44.33882693636455,-23.236398244850353,-67.5752251812149
-mixed_corridor_downside,2032,Paid leave actual contributions and benefits,88.06249700712621,119.89862013642046,31.83612312929425
+mixed_corridor_downside,2032,Paid leave actual contributions and benefits,100.64285372242996,119.89862013642046,19.2557664139905
 mixed_corridor_downside,2032,Smaller capacity and AI authorizations,0,-123.4599887755102,-123.4599887755102
 mixed_corridor_downside,2032,"Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge",21.8895,0,-21.8895
 mixed_corridor_downside,2032,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-29.7413,0,29.7413
@@ -33412,10 +33500,10 @@ mixed_corridor_downside,2033,C40,7.604,0,-7.604
 mixed_corridor_downside,2033,C41,5.703,0,-5.703
 mixed_corridor_downside,2033,C43,16.73,0,-16.73
 mixed_corridor_downside,2033,Matched dedicated uses (gross presentation proxy),171.85889096363525,171.85889096363525,0.0
-mixed_corridor_downside,2033,"EDU replacement, net of existing-law and old agenda",129.6576259945312,78.74802003211886,-50.90960596241234
+mixed_corridor_downside,2033,"EDU replacement, net of existing-law and old agenda",118.85282382832025,78.74802003211886,-40.104803796201395
 mixed_corridor_downside,2033,"SS actual 2031 start, high-base package and SS-7.01 fallback",533.1333651341213,13.60636244056602,-519.5270026935552
 mixed_corridor_downside,2033,HI H1a and Part A HLT-6 share,45.918079418320175,-24.97299693415341,-70.89107635247359
-mixed_corridor_downside,2033,Paid leave actual contributions and benefits,104.89653607518588,156.20768722426996,51.31115114908408
+mixed_corridor_downside,2033,Paid leave actual contributions and benefits,118.00860308458412,156.20768722426996,38.19908413968584
 mixed_corridor_downside,2033,Smaller capacity and AI authorizations,0,-119.67586122448978,-119.67586122448978
 mixed_corridor_downside,2033,"Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge",26.9243,0,-26.9243
 mixed_corridor_downside,2033,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-30.8641,0,30.8641
@@ -33530,10 +33618,10 @@ mixed_corridor_downside,2034,C40,7.794,0,-7.794
 mixed_corridor_downside,2034,C41,5.846,0,-5.846
 mixed_corridor_downside,2034,C43,17.439,0,-17.439
 mixed_corridor_downside,2034,Matched dedicated uses (gross presentation proxy),199.4164310440404,199.4164310440404,0.0
-mixed_corridor_downside,2034,"EDU replacement, net of existing-law and old agenda",178.9275238724531,83.21545399333513,-95.71206987911796
+mixed_corridor_downside,2034,"EDU replacement, net of existing-law and old agenda",167.74455363042478,83.21545399333513,-84.52909963708964
 mixed_corridor_downside,2034,"SS actual 2031 start, high-base package and SS-7.01 fallback",554.7389143968122,17.283700155894657,-537.4552142409176
 mixed_corridor_downside,2034,HI H1a and Part A HLT-6 share,47.540451027812495,-26.850942863549037,-74.39139389136153
-mixed_corridor_downside,2034,Paid leave actual contributions and benefits,122.99818438878232,162.81238328348527,39.814198894702955
+mixed_corridor_downside,2034,Paid leave actual contributions and benefits,136.66464932086922,162.81238328348527,26.14773396261606
 mixed_corridor_downside,2034,Smaller capacity and AI authorizations,0,-105.30224999999999,-105.30224999999999
 mixed_corridor_downside,2034,"Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge",33.765,0,-33.765
 mixed_corridor_downside,2034,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-32.0294,0,32.0294
@@ -33655,10 +33743,10 @@ mixed_corridor_downside,2035,C40,7.98,0,-7.98
 mixed_corridor_downside,2035,C41,5.985,0,-5.985
 mixed_corridor_downside,2035,C43,18.196,0,-18.196
 mixed_corridor_downside,2035,Matched dedicated uses (gross presentation proxy),223.34629264117544,223.34629264117544,0.0
-mixed_corridor_downside,2035,"EDU replacement, net of existing-law and old agenda",231.48748400998613,88.30940689077613,-143.17807711921
+mixed_corridor_downside,2035,"EDU replacement, net of existing-law and old agenda",219.9131098094868,88.30940689077613,-131.60370291871067
 mixed_corridor_downside,2035,"SS actual 2031 start, high-base package and SS-7.01 fallback",575.5261263600323,21.300908428993175,-554.2252179310392
 mixed_corridor_downside,2035,HI H1a and Part A HLT-6 share,12.304051818700364,-6.821959715799389,-19.126011534499753
-mixed_corridor_downside,2035,Paid leave actual contributions and benefits,142.44704935610548,169.70111665757778,27.254067301472304
+mixed_corridor_downside,2035,Paid leave actual contributions and benefits,156.69175429171605,169.70111665757778,13.009362365861733
 mixed_corridor_downside,2035,Smaller capacity and AI authorizations,0,-75.57409387755102,-75.57409387755102
 mixed_corridor_downside,2035,Settlement S01: GX narrowed: no second haircut on H1b's folded half,4.0687,0,-4.0687
 mixed_corridor_downside,2035,Settlement S02: HCA re-derived at $70B in FY2040,-10.1942,0,10.1942
@@ -36056,7 +36144,7 @@ mixed_corridor_downside,2054,C43,39.937,0,-39.937
 mixed_corridor_downside,2054,Matched dedicated uses (gross presentation proxy),357.134175555889,357.134175555889,0.0
 mixed_corridor_downside,2054,"EDU replacement, net of existing-law and old agenda",445.03499296115734,208.88442736018828,-236.15056560096906
 mixed_corridor_downside,2054,"SS actual 2031 start, high-base package and SS-7.01 fallback",1471.693233346239,141.32272007111447,-1330.3705132751245
-mixed_corridor_downside,2054,Paid leave actual contributions and benefits,302.758911037159,327.8955265596539,25.13661552249488
+mixed_corridor_downside,2054,Paid leave actual contributions and benefits,275.23537367014455,327.8955265596539,52.660152889509334
 mixed_corridor_downside,2054,Smaller capacity and AI authorizations,0,-58.27102857142857,-58.27102857142857
 mixed_corridor_downside,2054,Settlement S01: GX narrowed: no second haircut on H1b's folded half,11.5494,0,-11.5494
 mixed_corridor_downside,2054,Settlement S02: HCA re-derived at $70B in FY2040,-27.1106,0,27.1106
@@ -36181,7 +36269,7 @@ mixed_corridor_downside,2055,C43,41.55,0,-41.55
 mixed_corridor_downside,2055,Matched dedicated uses (gross presentation proxy),364.9979734966439,364.9979734966439,0.0
 mixed_corridor_downside,2055,"EDU replacement, net of existing-law and old agenda",460.6112177147978,220.3987957320537,-240.2124219827441
 mixed_corridor_downside,2055,"SS actual 2031 start, high-base package and SS-7.01 fallback",1524.036433538834,146.08971432817185,-1377.9467192106622
-mixed_corridor_downside,2055,Paid leave actual contributions and benefits,312.96580534061326,338.9498501820529,25.98404484143964
+mixed_corridor_downside,2055,Paid leave actual contributions and benefits,284.5143684914666,338.9498501820529,54.4354816905863
 mixed_corridor_downside,2055,Smaller capacity and AI authorizations,0,-60.32225306122449,-60.32225306122449
 mixed_corridor_downside,2055,Settlement S01: GX narrowed: no second haircut on H1b's folded half,12.0158,0,-12.0158
 mixed_corridor_downside,2055,Settlement S02: HCA re-derived at $70B in FY2040,-28.0502,0,28.0502
@@ -36306,7 +36394,7 @@ mixed_corridor_downside,2056,C43,43.252,0,-43.252
 mixed_corridor_downside,2056,Matched dedicated uses (gross presentation proxy),373.0755875862076,373.0755875862076,0.0
 mixed_corridor_downside,2056,"EDU replacement, net of existing-law and old agenda",476.73261033481566,232.47364529321976,-244.2589650415959
 mixed_corridor_downside,2056,"SS actual 2031 start, high-base package and SS-7.01 fallback",1578.360732763995,154.39169457815487,-1423.9690381858402
-mixed_corridor_downside,2056,Paid leave actual contributions and benefits,323.5426444514514,350.4048333490367,26.862188897585327
+mixed_corridor_downside,2056,Paid leave actual contributions and benefits,294.12967677404663,350.4048333490367,56.27515657499009
 mixed_corridor_downside,2056,Smaller capacity and AI authorizations,0,-62.44673469387755,-62.44673469387755
 mixed_corridor_downside,2056,Settlement S01: GX narrowed: no second haircut on H1b's folded half,12.508,0,-12.508
 mixed_corridor_downside,2056,Settlement S02: HCA re-derived at $70B in FY2040,-29.0275,0,29.0275
@@ -36334,12 +36422,16 @@ mixed_corridor_downside,2056,New indexed income contributions,354.4915696984089,
 mixed_corridor_downside,2056,Downside net loss allowance,0,282.2192040456984,282.2192040456984
 mixed_legacy_education_floor,2029,2029 delivery advance from 2030 surge,0,5,5
 mixed_legacy_education_floor,2029,FY2029 line: HLT-1E (fiscal-fy2029.csv),0,75.49,75.49
+mixed_legacy_education_floor,2029,FY2029 line: FAM-1E (fiscal-fy2029.csv),0,201.42,201.42
+mixed_legacy_education_floor,2029,"FY2029 line: G31P (fiscal-fy2029.csv, receipts)",200.9,0,-200.9
+mixed_legacy_education_floor,2029,FY2029 line: APP-29 (fiscal-fy2029.csv),0,5.63,5.63
 mixed_legacy_education_floor,2030,HLT-1,0,64.5,64.5
 mixed_legacy_education_floor,2030,HLT-1E,0,98.145,98.145
 mixed_legacy_education_floor,2030,HLT-4,0,37.905,37.905
 mixed_legacy_education_floor,2030,HLT-6,0,-22.978,-22.978
 mixed_legacy_education_floor,2030,HLT-8,0,0.361,0.361
 mixed_legacy_education_floor,2030,FAM-1,0,173.313,173.313
+mixed_legacy_education_floor,2030,FAM-1E,0,13.0,13.0
 mixed_legacy_education_floor,2030,INC-2,0,20.529,20.529
 mixed_legacy_education_floor,2030,INC-2B,0,12.038,12.038
 mixed_legacy_education_floor,2030,INC-3,0,1.706,1.706
@@ -36369,6 +36461,7 @@ mixed_legacy_education_floor,2030,CRT-P1,0,0.307,0.307
 mixed_legacy_education_floor,2030,CAP-8,0,1.757,1.757
 mixed_legacy_education_floor,2030,CAP-7,0,13.982,13.982
 mixed_legacy_education_floor,2030,CAP-7S,0,65.34,65.34
+mixed_legacy_education_floor,2030,APP-29,0,10.147,10.147
 mixed_legacy_education_floor,2030,NSC-8,0,0.878,0.878
 mixed_legacy_education_floor,2030,NSC-10,0,2.146,2.146
 mixed_legacy_education_floor,2030,SAF-10,0,0.981,0.981
@@ -36407,6 +36500,7 @@ mixed_legacy_education_floor,2030,HS1,41.404,0,-41.404
 mixed_legacy_education_floor,2030,HS2,103.5,0,-103.5
 mixed_legacy_education_floor,2030,HS3,31.049,0,-31.049
 mixed_legacy_education_floor,2030,HS4,48.301,0,-48.301
+mixed_legacy_education_floor,2030,G31P,-36.1,0,36.1
 mixed_legacy_education_floor,2030,C18,51.394,0,-51.394
 mixed_legacy_education_floor,2030,C35,11.458,0,-11.458
 mixed_legacy_education_floor,2030,C38,40.122,0,-40.122
@@ -36417,8 +36511,8 @@ mixed_legacy_education_floor,2030,C43,14.921,0,-14.921
 mixed_legacy_education_floor,2030,Matched dedicated uses (gross presentation proxy),102.45682361783646,102.45682361783646,0.0
 mixed_legacy_education_floor,2030,"EDU replacement, net of existing-law and old agenda",0.0,22.408921270210072,22.408921270210072
 mixed_legacy_education_floor,2030,"SS actual 2031 start, high-base package and SS-7.01 fallback",0.0,0.8856853931950434,0.8856853931950434
-mixed_legacy_education_floor,2030,HI H1a and Part A HLT-6 share,41.336753162867666,-15.287893492297487,-56.62464665516515
-mixed_legacy_education_floor,2030,Paid leave actual contributions and benefits,69.46460732797736,2.9939705332835103,-66.47063679469385
+mixed_legacy_education_floor,2030,HI H1a and Part A HLT-6 share,53.741771072439,-15.287893492297487,-69.02966456473649
+mixed_legacy_education_floor,2030,Paid leave actual contributions and benefits,52.098455495983025,2.9939705332835103,-49.104484962699516
 mixed_legacy_education_floor,2030,Smaller capacity and AI authorizations,0,-59.32709183673469,-59.32709183673469
 mixed_legacy_education_floor,2030,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-27.6109,0,27.6109
 mixed_legacy_education_floor,2030,Settlement S09: Crop insurance reform (REV-SC3),0,-2.0545,-2.0545
@@ -36472,6 +36566,7 @@ mixed_legacy_education_floor,2031,CRT-P1,0,0.637,0.637
 mixed_legacy_education_floor,2031,CAP-8,0,3.647,3.647
 mixed_legacy_education_floor,2031,CAP-7,0,29.028,29.028
 mixed_legacy_education_floor,2031,CAP-7S,0,112.0,112.0
+mixed_legacy_education_floor,2031,APP-29,0,2.215,2.215
 mixed_legacy_education_floor,2031,NSC-8,0,1.824,1.824
 mixed_legacy_education_floor,2031,NSC-10,0,4.456,4.456
 mixed_legacy_education_floor,2031,SAF-10,0,2.037,2.037
@@ -36529,10 +36624,10 @@ mixed_legacy_education_floor,2031,C40,7.135,0,-7.135
 mixed_legacy_education_floor,2031,C41,5.351,0,-5.351
 mixed_legacy_education_floor,2031,C43,15.466,0,-15.466
 mixed_legacy_education_floor,2031,Matched dedicated uses (gross presentation proxy),122.2555021486207,122.2555021486207,0.0
-mixed_legacy_education_floor,2031,"EDU replacement, net of existing-law and old agenda",40.54050000000001,21.61795287419541,-18.9225471258046
+mixed_legacy_education_floor,2031,"EDU replacement, net of existing-law and old agenda",30.405375000000003,21.61795287419541,-8.787422125804593
 mixed_legacy_education_floor,2031,"SS actual 2031 start, high-base package and SS-7.01 fallback",494.41069580294,4.039322402153349,-490.37137340078664
 mixed_legacy_education_floor,2031,HI H1a and Part A HLT-6 share,42.82268370333884,-37.99805458519365,-80.82073828853248
-mixed_legacy_education_floor,2031,Paid leave actual contributions and benefits,72.42211608908029,71.89872790495306,-0.5233881841272279
+mixed_legacy_education_floor,2031,Paid leave actual contributions and benefits,84.49246877059367,71.89872790495306,-12.593740865640612
 mixed_legacy_education_floor,2031,Smaller capacity and AI authorizations,0,-106.4709551020408,-106.4709551020408
 mixed_legacy_education_floor,2031,"Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge",15.8201,0,-15.8201
 mixed_legacy_education_floor,2031,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-28.6614,0,28.6614
@@ -36585,6 +36680,7 @@ mixed_legacy_education_floor,2032,CRT-P1,0,0.991,0.991
 mixed_legacy_education_floor,2032,CAP-8,0,3.785,3.785
 mixed_legacy_education_floor,2032,CAP-7,0,45.183,45.183
 mixed_legacy_education_floor,2032,CAP-7S,0,121.33,121.33
+mixed_legacy_education_floor,2032,APP-29,0,0.639,0.639
 mixed_legacy_education_floor,2032,NSC-8,0,1.892,1.892
 mixed_legacy_education_floor,2032,NSC-10,0,6.936,6.936
 mixed_legacy_education_floor,2032,SAF-10,0,3.171,3.171
@@ -36644,10 +36740,10 @@ mixed_legacy_education_floor,2032,C40,7.373,0,-7.373
 mixed_legacy_education_floor,2032,C41,5.53,0,-5.53
 mixed_legacy_education_floor,2032,C43,16.062,0,-16.062
 mixed_legacy_education_floor,2032,Matched dedicated uses (gross presentation proxy),139.89091468967706,139.89091468967706,0.0
-mixed_legacy_education_floor,2032,"EDU replacement, net of existing-law and old agenda",84.32424000000002,23.830322239841166,-60.49391776015885
+mixed_legacy_education_floor,2032,"EDU replacement, net of existing-law and old agenda",73.78371000000001,23.830322239841166,-49.95338776015885
 mixed_legacy_education_floor,2032,"SS actual 2031 start, high-base package and SS-7.01 fallback",512.271159511687,2.599797681905684,-509.6713618297813
 mixed_legacy_education_floor,2032,HI H1a and Part A HLT-6 share,44.33882693636455,-46.472796489700706,-90.81162342606525
-mixed_legacy_education_floor,2032,Paid leave actual contributions and benefits,88.06249700712621,119.89862013642046,31.83612312929425
+mixed_legacy_education_floor,2032,Paid leave actual contributions and benefits,100.64285372242996,119.89862013642046,19.2557664139905
 mixed_legacy_education_floor,2032,Smaller capacity and AI authorizations,0,-123.4599887755102,-123.4599887755102
 mixed_legacy_education_floor,2032,"Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge",21.8895,0,-21.8895
 mixed_legacy_education_floor,2032,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-29.7413,0,29.7413
@@ -36762,10 +36858,10 @@ mixed_legacy_education_floor,2033,C40,7.604,0,-7.604
 mixed_legacy_education_floor,2033,C41,5.703,0,-5.703
 mixed_legacy_education_floor,2033,C43,16.73,0,-16.73
 mixed_legacy_education_floor,2033,Matched dedicated uses (gross presentation proxy),171.85889096363525,171.85889096363525,0.0
-mixed_legacy_education_floor,2033,"EDU replacement, net of existing-law and old agenda",131.54581439999998,31.897253494711606,-99.64856090528838
+mixed_legacy_education_floor,2033,"EDU replacement, net of existing-law and old agenda",120.58366319999999,31.897253494711606,-88.68640970528838
 mixed_legacy_education_floor,2033,"SS actual 2031 start, high-base package and SS-7.01 fallback",533.1333651341213,13.60636244056602,-519.5270026935552
 mixed_legacy_education_floor,2033,HI H1a and Part A HLT-6 share,45.918079418320175,-49.94599386830682,-95.86407328662699
-mixed_legacy_education_floor,2033,Paid leave actual contributions and benefits,104.89653607518588,156.20768722426996,51.31115114908408
+mixed_legacy_education_floor,2033,Paid leave actual contributions and benefits,118.00860308458412,156.20768722426996,38.19908413968584
 mixed_legacy_education_floor,2033,Smaller capacity and AI authorizations,0,-119.67586122448978,-119.67586122448978
 mixed_legacy_education_floor,2033,"Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge",26.9243,0,-26.9243
 mixed_legacy_education_floor,2033,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-30.8641,0,30.8641
@@ -36879,10 +36975,10 @@ mixed_legacy_education_floor,2034,C40,7.794,0,-7.794
 mixed_legacy_education_floor,2034,C41,5.846,0,-5.846
 mixed_legacy_education_floor,2034,C43,17.439,0,-17.439
 mixed_legacy_education_floor,2034,Matched dedicated uses (gross presentation proxy),199.4164310440404,199.4164310440404,0.0
-mixed_legacy_education_floor,2034,"EDU replacement, net of existing-law and old agenda",182.41019596800004,30.79651551156303,-151.613680456437
+mixed_legacy_education_floor,2034,"EDU replacement, net of existing-law and old agenda",171.00955872000003,30.79651551156303,-140.213043208437
 mixed_legacy_education_floor,2034,"SS actual 2031 start, high-base package and SS-7.01 fallback",554.7389143968122,17.283700155894657,-537.4552142409176
 mixed_legacy_education_floor,2034,HI H1a and Part A HLT-6 share,47.540451027812495,-53.70188572709807,-101.24233675491057
-mixed_legacy_education_floor,2034,Paid leave actual contributions and benefits,122.99818438878232,162.81238328348527,39.814198894702955
+mixed_legacy_education_floor,2034,Paid leave actual contributions and benefits,136.66464932086922,162.81238328348527,26.14773396261606
 mixed_legacy_education_floor,2034,Smaller capacity and AI authorizations,0,-105.30224999999999,-105.30224999999999
 mixed_legacy_education_floor,2034,"Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge",33.765,0,-33.765
 mixed_legacy_education_floor,2034,Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,-32.0294,0,32.0294
@@ -37003,10 +37099,10 @@ mixed_legacy_education_floor,2035,C40,7.98,0,-7.98
 mixed_legacy_education_floor,2035,C41,5.985,0,-5.985
 mixed_legacy_education_floor,2035,C43,18.196,0,-18.196
 mixed_legacy_education_floor,2035,Matched dedicated uses (gross presentation proxy),223.34629264117544,223.34629264117544,0.0
-mixed_legacy_education_floor,2035,"EDU replacement, net of existing-law and old agenda",237.1332547584,33.14603403652461,-203.9872207218754
+mixed_legacy_education_floor,2035,"EDU replacement, net of existing-law and old agenda",225.27659202048,33.14603403652461,-192.13055798395538
 mixed_legacy_education_floor,2035,"SS actual 2031 start, high-base package and SS-7.01 fallback",575.5261263600323,21.300908428993175,-554.2252179310392
 mixed_legacy_education_floor,2035,HI H1a and Part A HLT-6 share,12.304051818700364,-13.643919431598778,-25.94797125029914
-mixed_legacy_education_floor,2035,Paid leave actual contributions and benefits,142.44704935610548,169.70111665757778,27.254067301472304
+mixed_legacy_education_floor,2035,Paid leave actual contributions and benefits,156.69175429171605,169.70111665757778,13.009362365861733
 mixed_legacy_education_floor,2035,Smaller capacity and AI authorizations,0,-75.57409387755102,-75.57409387755102
 mixed_legacy_education_floor,2035,Settlement S01: GX narrowed: no second haircut on H1b's folded half,4.0687,0,-4.0687
 mixed_legacy_education_floor,2035,Settlement S02: HCA re-derived at $70B in FY2040,-10.1942,0,10.1942
@@ -39385,7 +39481,7 @@ mixed_legacy_education_floor,2054,C43,39.937,0,-39.937
 mixed_legacy_education_floor,2054,Matched dedicated uses (gross presentation proxy),357.134175555889,357.134175555889,0.0
 mixed_legacy_education_floor,2054,"EDU replacement, net of existing-law and old agenda",499.60400238843306,89.12514026929819,-410.4788621191349
 mixed_legacy_education_floor,2054,"SS actual 2031 start, high-base package and SS-7.01 fallback",1471.693233346239,141.32272007111447,-1330.3705132751245
-mixed_legacy_education_floor,2054,Paid leave actual contributions and benefits,302.758911037159,327.8955265596539,25.13661552249488
+mixed_legacy_education_floor,2054,Paid leave actual contributions and benefits,275.23537367014455,327.8955265596539,52.660152889509334
 mixed_legacy_education_floor,2054,Smaller capacity and AI authorizations,0,-58.27102857142857,-58.27102857142857
 mixed_legacy_education_floor,2054,Settlement S01: GX narrowed: no second haircut on H1b's folded half,11.5494,0,-11.5494
 mixed_legacy_education_floor,2054,Settlement S02: HCA re-derived at $70B in FY2040,-27.1106,0,27.1106
@@ -39509,7 +39605,7 @@ mixed_legacy_education_floor,2055,C43,41.55,0,-41.55
 mixed_legacy_education_floor,2055,Matched dedicated uses (gross presentation proxy),364.9979734966439,364.9979734966439,0.0
 mixed_legacy_education_floor,2055,"EDU replacement, net of existing-law and old agenda",519.5881624839703,94.20075924752575,-425.3874032364446
 mixed_legacy_education_floor,2055,"SS actual 2031 start, high-base package and SS-7.01 fallback",1524.036433538834,146.08971432817185,-1377.9467192106622
-mixed_legacy_education_floor,2055,Paid leave actual contributions and benefits,312.96580534061326,338.9498501820529,25.98404484143964
+mixed_legacy_education_floor,2055,Paid leave actual contributions and benefits,284.5143684914666,338.9498501820529,54.4354816905863
 mixed_legacy_education_floor,2055,Smaller capacity and AI authorizations,0,-60.32225306122449,-60.32225306122449
 mixed_legacy_education_floor,2055,Settlement S01: GX narrowed: no second haircut on H1b's folded half,12.0158,0,-12.0158
 mixed_legacy_education_floor,2055,Settlement S02: HCA re-derived at $70B in FY2040,-28.0502,0,28.0502
@@ -39633,7 +39729,7 @@ mixed_legacy_education_floor,2056,C43,43.252,0,-43.252
 mixed_legacy_education_floor,2056,Matched dedicated uses (gross presentation proxy),373.0755875862076,373.0755875862076,0.0
 mixed_legacy_education_floor,2056,"EDU replacement, net of existing-law and old agenda",540.3716889833292,99.51206272159561,-440.85962626173364
 mixed_legacy_education_floor,2056,"SS actual 2031 start, high-base package and SS-7.01 fallback",1578.360732763995,154.39169457815487,-1423.9690381858402
-mixed_legacy_education_floor,2056,Paid leave actual contributions and benefits,323.5426444514514,350.4048333490367,26.862188897585327
+mixed_legacy_education_floor,2056,Paid leave actual contributions and benefits,294.12967677404663,350.4048333490367,56.27515657499009
 mixed_legacy_education_floor,2056,Smaller capacity and AI authorizations,0,-62.44673469387755,-62.44673469387755
 mixed_legacy_education_floor,2056,Settlement S01: GX narrowed: no second haircut on H1b's folded half,12.508,0,-12.508
 mixed_legacy_education_floor,2056,Settlement S02: HCA re-derived at $70B in FY2040,-29.0275,0,29.0275
@@ -39661,12 +39757,16 @@ mixed_legacy_education_floor,2056,New indexed income contributions,472.655426264
 mixed_larger_credit,2029,Recovery credit,0,197.07095372176983,197.07095372176983
 mixed_larger_credit,2029,2029 delivery advance from 2030 surge,0,5,5
 mixed_larger_credit,2029,FY2029 line: HLT-1E (fiscal-fy2029.csv),0,75.49,75.49
+mixed_larger_credit,2029,FY2029 line: FAM-1E (fiscal-fy2029.csv),0,201.42,201.42
+mixed_larger_credit,2029,"FY2029 line: G31P (fiscal-fy2029.csv, receipts)",200.9,0,-200.9
+mixed_larger_credit,2029,FY2029 line: APP-29 (fiscal-fy2029.csv),0,5.63,5.63
 mixed_larger_credit,2030,HLT-1,0,64.5,64.5
 mixed_larger_credit,2030,HLT-1E,0,98.145,98.145
 mixed_larger_credit,2030,HLT-4,0,37.905,37.905
 mixed_larger_credit,2030,HLT-6,0,-22.978,-22.978
 mixed_larger_credit,2030,HLT-8,0,0.361,0.361
 mixed_larger_credit,2030,FAM-1,0,173.313,173.313
+mixed_larger_credit,2030,FAM-1E,0,13.0,13.0
 mixed_larger_credit,2030,INC-2,0,20.529,20.529
 mixed_larger_credit,2030,INC-2B,0,12.038,12.038
 mixed_larger_credit,2030,INC-3,0,1.706,1.706
@@ -39696,6 +39796,7 @@ mixed_larger_credit,2030,CRT-P1,0,0.307,0.307
 mixed_larger_credit,2030,CAP-8,0,1.757,1.757
 mixed_larger_credit,2030,CAP-7,0,13.982,13.982
 mixed_larger_credit,2030,CAP-7S,0,65.34,65.34
+mixed_larger_credit,2030,APP-29,0,10.147,10.147
 mixed_larger_credit,2030,NSC-8,0,0.878,0.878
 mixed_larger_credit,2030,NSC-10,0,2.146,2.146
 mixed_larger_credit,2030,SAF-10,0,0.981,0.981
@@ -39734,6 +39835,7 @@ mixed_larger_credit,2030,HS1,41.404,0,-41.404
 mixed_larger_credit,2030,HS2,103.5,0,-103.5
 mixed_larger_credit,2030,HS3,31.049,0,-31.049
 mixed_larger_credit,2030,HS4,48.301,0,-48.301
+mixed_larger_credit,2030,G31P,-36.1,0,36.1
 mixed_larger_credit,2030,C18,51.394,0,-51.394
 mixed_larger_credit,2030,C35,11.458,0,-11.458
 mixed_larger_credit,2030,C38,40.122,0,-40.122
@@ -39744,8 +39846,8 @@ mixed_larger_credit,2030,C43,14.921,0,-14.921
 mixed_larger_credit,2030,Matched dedicated uses (gross presentation proxy),102.45682361783646,102.45682361783646,0.0
 mixed_larger_credit,2030,"EDU replacement, net of existing-law and old agenda",0.0,19.72284167328064,19.72284167328064
 mixed_larger_credit,2030,"SS actual 2031 start, high-base package and SS-7.01 fallback",0.0,0.8856853931950434,0.8856853931950434
-mixed_larger_credit,2030,HI H1a and Part A HLT-6 share,41.336753162867666,-15.287893492297487,-56.62464665516515
-mixed_larger_credit,2030,Paid leave actual contributions and benefits,69.46460732797736,2.9939705332835103,-66.47063679469385
+mixed_larger_credit,2030,HI H1a and Part A HLT-6 share,53.741771072439,-15.287893492297487,-69.02966456473649
+mixed_larger_credit,2030,Paid leave actual contributions and benefits,52.098455495983025,2.9939705332835103,-49.104484962699516
 mixed_larger_credit,2030,Recovery credit,0,404.82,404.82
 mixed_larger_credit,2030,Smaller capacity and AI authorizations,0,-59.32709183673469,-59.32709183673469
 mixed_larger_credit,2030,DEV-P permanent development programs,0,3.0435123967053253,3.0435123967053253
@@ -39798,6 +39900,7 @@ mixed_larger_credit,2031,CRT-P1,0,0.637,0.637
 mixed_larger_credit,2031,CAP-8,0,3.647,3.647
 mixed_larger_credit,2031,CAP-7,0,29.028,29.028
 mixed_larger_credit,2031,CAP-7S,0,112.0,112.0
+mixed_larger_credit,2031,APP-29,0,2.215,2.215
 mixed_larger_credit,2031,NSC-8,0,1.824,1.824
 mixed_larger_credit,2031,NSC-10,0,4.456,4.456
 mixed_larger_credit,2031,SAF-10,0,2.037,2.037
@@ -39855,10 +39958,10 @@ mixed_larger_credit,2031,C40,7.135,0,-7.135
 mixed_larger_credit,2031,C41,5.351,0,-5.351
 mixed_larger_credit,2031,C43,15.466,0,-15.466
 mixed_larger_credit,2031,Matched dedicated uses (gross presentation proxy),122.2555021486207,122.2555021486207,0.0
-mixed_larger_credit,2031,"EDU replacement, net of existing-law and old agenda",34.397999999999996,15.869467341366985,-18.52853265863301
+mixed_larger_credit,2031,"EDU replacement, net of existing-law and old agenda",25.7985,15.869467341366985,-9.929032658633016
 mixed_larger_credit,2031,"SS actual 2031 start, high-base package and SS-7.01 fallback",494.41069580294,4.039322402153349,-490.37137340078664
 mixed_larger_credit,2031,HI H1a and Part A HLT-6 share,42.82268370333884,-37.99805458519365,-80.82073828853248
-mixed_larger_credit,2031,Paid leave actual contributions and benefits,72.42211608908029,71.89872790495306,-0.5233881841272279
+mixed_larger_credit,2031,Paid leave actual contributions and benefits,84.49246877059367,71.89872790495306,-12.593740865640612
 mixed_larger_credit,2031,Recovery credit,0,415.7873834399999,415.7873834399999
 mixed_larger_credit,2031,Smaller capacity and AI authorizations,0,-106.4709551020408,-106.4709551020408
 mixed_larger_credit,2031,DEV-P permanent development programs,0,6.224591553741732,6.224591553741732
@@ -39908,6 +40011,7 @@ mixed_larger_credit,2032,CRT-P1,0,0.991,0.991
 mixed_larger_credit,2032,CAP-8,0,3.785,3.785
 mixed_larger_credit,2032,CAP-7,0,45.183,45.183
 mixed_larger_credit,2032,CAP-7S,0,121.33,121.33
+mixed_larger_credit,2032,APP-29,0,0.639,0.639
 mixed_larger_credit,2032,NSC-8,0,1.892,1.892
 mixed_larger_credit,2032,NSC-10,0,6.936,6.936
 mixed_larger_credit,2032,SAF-10,0,3.171,3.171
@@ -39967,10 +40071,10 @@ mixed_larger_credit,2032,C40,7.373,0,-7.373
 mixed_larger_credit,2032,C41,5.53,0,-5.53
 mixed_larger_credit,2032,C43,16.062,0,-16.062
 mixed_larger_credit,2032,Matched dedicated uses (gross presentation proxy),139.89091468967706,139.89091468967706,0.0
-mixed_larger_credit,2032,"EDU replacement, net of existing-law and old agenda",71.54784000000001,15.92578918292233,-55.62205081707768
+mixed_larger_credit,2032,"EDU replacement, net of existing-law and old agenda",62.60436000000001,15.92578918292233,-46.67857081707768
 mixed_larger_credit,2032,"SS actual 2031 start, high-base package and SS-7.01 fallback",512.271159511687,2.599797681905684,-509.6713618297813
 mixed_larger_credit,2032,HI H1a and Part A HLT-6 share,44.33882693636455,-46.472796489700706,-90.81162342606525
-mixed_larger_credit,2032,Paid leave actual contributions and benefits,88.06249700712621,119.89862013642046,31.83612312929425
+mixed_larger_credit,2032,Paid leave actual contributions and benefits,100.64285372242996,119.89862013642046,19.2557664139905
 mixed_larger_credit,2032,Recovery credit,0,427.0518952321564,427.0518952321564
 mixed_larger_credit,2032,Smaller capacity and AI authorizations,0,-123.4599887755102,-123.4599887755102
 mixed_larger_credit,2032,DEV-P permanent development programs,0,9.547900984284443,9.547900984284443
@@ -40082,10 +40186,10 @@ mixed_larger_credit,2033,C40,7.604,0,-7.604
 mixed_larger_credit,2033,C41,5.703,0,-5.703
 mixed_larger_credit,2033,C43,16.73,0,-16.73
 mixed_larger_credit,2033,Matched dedicated uses (gross presentation proxy),171.85889096363525,171.85889096363525,0.0
-mixed_larger_credit,2033,"EDU replacement, net of existing-law and old agenda",111.6146304,31.685520032118916,-79.92911036788108
+mixed_larger_credit,2033,"EDU replacement, net of existing-law and old agenda",102.3134112,31.685520032118916,-70.62789116788109
 mixed_larger_credit,2033,"SS actual 2031 start, high-base package and SS-7.01 fallback",533.1333651341213,13.60636244056602,-519.5270026935552
 mixed_larger_credit,2033,HI H1a and Part A HLT-6 share,45.918079418320175,-49.94599386830682,-95.86407328662699
-mixed_larger_credit,2033,Paid leave actual contributions and benefits,104.89653607518588,156.20768722426996,51.31115114908408
+mixed_larger_credit,2033,Paid leave actual contributions and benefits,118.00860308458412,156.20768722426996,38.19908413968584
 mixed_larger_credit,2033,Recovery credit,0,438.62158517778596,438.62158517778596
 mixed_larger_credit,2033,Smaller capacity and AI authorizations,0,-119.67586122448978,-119.67586122448978
 mixed_larger_credit,2033,DEV-P permanent development programs,0,9.763683546529268,9.763683546529268
@@ -40196,10 +40300,10 @@ mixed_larger_credit,2034,C40,7.794,0,-7.794
 mixed_larger_credit,2034,C41,5.846,0,-5.846
 mixed_larger_credit,2034,C43,17.439,0,-17.439
 mixed_larger_credit,2034,Matched dedicated uses (gross presentation proxy),199.4164310440404,199.4164310440404,0.0
-mixed_larger_credit,2034,"EDU replacement, net of existing-law and old agenda",154.77228748800002,30.79651551156303,-123.97577197643699
+mixed_larger_credit,2034,"EDU replacement, net of existing-law and old agenda",145.09901952000004,30.79651551156303,-114.30250400843701
 mixed_larger_credit,2034,"SS actual 2031 start, high-base package and SS-7.01 fallback",554.7389143968122,17.283700155894657,-537.4552142409176
 mixed_larger_credit,2034,HI H1a and Part A HLT-6 share,47.540451027812495,-53.70188572709807,-101.24233675491057
-mixed_larger_credit,2034,Paid leave actual contributions and benefits,122.99818438878232,162.81238328348527,39.814198894702955
+mixed_larger_credit,2034,Paid leave actual contributions and benefits,136.66464932086922,162.81238328348527,26.14773396261606
 mixed_larger_credit,2034,Recovery credit,0,450.50472116342246,450.50472116342246
 mixed_larger_credit,2034,Smaller capacity and AI authorizations,0,-105.30224999999999,-105.30224999999999
 mixed_larger_credit,2034,DEV-P permanent development programs,0,9.98434279468083,9.98434279468083
@@ -40317,10 +40421,10 @@ mixed_larger_credit,2035,C40,7.98,0,-7.98
 mixed_larger_credit,2035,C41,5.985,0,-5.985
 mixed_larger_credit,2035,C43,18.196,0,-18.196
 mixed_larger_credit,2035,Matched dedicated uses (gross presentation proxy),223.34629264117544,223.34629264117544,0.0
-mixed_larger_credit,2035,"EDU replacement, net of existing-law and old agenda",201.2039737344,32.6884516531195,-168.5155220812805
+mixed_larger_credit,2035,"EDU replacement, net of existing-law and old agenda",191.14377504768,32.6884516531195,-158.4553233945605
 mixed_larger_credit,2035,"SS actual 2031 start, high-base package and SS-7.01 fallback",575.5261263600323,21.300908428993175,-554.2252179310392
 mixed_larger_credit,2035,HI H1a and Part A HLT-6 share,12.304051818700364,-13.643919431598778,-25.94797125029914
-mixed_larger_credit,2035,Paid leave actual contributions and benefits,142.44704935610548,169.70111665757778,27.254067301472304
+mixed_larger_credit,2035,Paid leave actual contributions and benefits,156.69175429171605,169.70111665757778,13.009362365861733
 mixed_larger_credit,2035,Recovery credit,0,462.7097950691819,462.7097950691819
 mixed_larger_credit,2035,Smaller capacity and AI authorizations,0,-75.57409387755102,-75.57409387755102
 mixed_larger_credit,2035,DEV-P permanent development programs,0,10.209988941840615,10.209988941840615
@@ -42444,7 +42548,7 @@ mixed_larger_credit,2054,C43,39.937,0,-39.937
 mixed_larger_credit,2054,Matched dedicated uses (gross presentation proxy),357.134175555889,357.134175555889,0.0
 mixed_larger_credit,2054,"EDU replacement, net of existing-law and old agenda",423.9064262689735,85.23055220959611,-338.6758740593774
 mixed_larger_credit,2054,"SS actual 2031 start, high-base package and SS-7.01 fallback",1471.693233346239,141.32272007111447,-1330.3705132751245
-mixed_larger_credit,2054,Paid leave actual contributions and benefits,302.758911037159,327.8955265596539,25.13661552249488
+mixed_larger_credit,2054,Paid leave actual contributions and benefits,275.23537367014455,327.8955265596539,52.660152889509334
 mixed_larger_credit,2054,Recovery credit,0,768.9290646355299,768.9290646355299
 mixed_larger_credit,2054,Smaller capacity and AI authorizations,0,-58.27102857142857,-58.27102857142857
 mixed_larger_credit,2054,DEV-P permanent development programs,0,15.721445225177522,15.721445225177522
@@ -42554,7 +42658,7 @@ mixed_larger_credit,2055,C43,41.55,0,-41.55
 mixed_larger_credit,2055,Matched dedicated uses (gross presentation proxy),364.9979734966439,364.9979734966439,0.0
 mixed_larger_credit,2055,"EDU replacement, net of existing-law and old agenda",440.8626833197324,90.17291242961471,-350.6897708901177
 mixed_larger_credit,2055,"SS actual 2031 start, high-base package and SS-7.01 fallback",1524.036433538834,146.08971432817185,-1377.9467192106622
-mixed_larger_credit,2055,Paid leave actual contributions and benefits,312.96580534061326,338.9498501820529,25.98404484143964
+mixed_larger_credit,2055,Paid leave actual contributions and benefits,284.5143684914666,338.9498501820529,54.4354816905863
 mixed_larger_credit,2055,Recovery credit,0,789.7608908546357,789.7608908546357
 mixed_larger_credit,2055,Smaller capacity and AI authorizations,0,-60.32225306122449,-60.32225306122449
 mixed_larger_credit,2055,DEV-P permanent development programs,0,16.083038465356605,16.083038465356605
@@ -42664,7 +42768,7 @@ mixed_larger_credit,2056,C43,43.252,0,-43.252
 mixed_larger_credit,2056,Matched dedicated uses (gross presentation proxy),373.0755875862076,373.0755875862076,0.0
 mixed_larger_credit,2056,"EDU replacement, net of existing-law and old agenda",458.4971906525217,95.34724057142193,-363.14995008109975
 mixed_larger_credit,2056,"SS actual 2031 start, high-base package and SS-7.01 fallback",1578.360732763995,154.39169457815487,-1423.9690381858402
-mixed_larger_credit,2056,Paid leave actual contributions and benefits,323.5426444514514,350.4048333490367,26.862188897585327
+mixed_larger_credit,2056,Paid leave actual contributions and benefits,294.12967677404663,350.4048333490367,56.27515657499009
 mixed_larger_credit,2056,Recovery credit,0,811.1570929096696,811.1570929096696
 mixed_larger_credit,2056,Smaller capacity and AI authorizations,0,-62.44673469387755,-62.44673469387755
 mixed_larger_credit,2056,DEV-P permanent development programs,0,16.452948350059803,16.452948350059803

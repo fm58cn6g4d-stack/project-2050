@@ -87,17 +87,17 @@ After `DEC-2026-11-25-15` (limit the rebate to people below an income threshold)
 | Memo | Question | Recommended | Effect |
 | --- | --- | --- | --- |
 | [G30](G30-rebate-phase-out.md) | The rebate's income threshold and phase-out | **$60K single / $120K joint**, phased out over the next $20K / $40K (options: $100K/$200K, $75K/$150K, $40K/$80K) | As drafted: G24 B's VAT 2.92% instead of 3.92% for the same money; 61% of the rebate's cost kept; workers ahead 54.5% (53.1% with no limit), below 200% of poverty 95.4% (93.5%). As booked with G29 decided: VAT 2.88%, workers ahead 54.6%, below 200% of poverty 95.4% (55.2% and 95.8% on FY2040's household count, corrected December 1: `../notes/take-home-views.md`) |
-## R22: when the decided taxes start (G31, open)
+## R22: when the decided taxes start (G31, decided)
 
-After R22 step 3's finding that no decided tax has an effective date ([`../notes/fy2029-receipt-timing.md`](../notes/fy2029-receipt-timing.md)). **Open, for Espen; nothing booked.**
+After R22 step 3's finding that no decided tax has an effective date ([`../notes/fy2029-receipt-timing.md`](../notes/fy2029-receipt-timing.md)). **Decided December 1, 2026** (`DEC-2026-12-01-02`, `-03`): option 2 with the other top-bracket rows (2+) and G11 from December 31, 2029, and G31.2 B; **booked** in R22's tier-3 booking (G31P).
 
 | Memo | Question | Recommended | Effect |
 | --- | --- | --- | --- |
 | [G31](G31-effective-dates.md) | Which tax year each decided tax first applies to; G31.2, the education contribution's step dates | **Option 2**: R1's taxes from 2029 (individual from January 1, corporate blended from enactment, the wealth tax valued at December 31, 2029); **G31.2 B**: January steps with the bridge grant through FY2035 | Overall deficit FY2029 $2,019.7B, FY2030 $2,205.7B; FY2056 debt 110.88% (tax year 2030 everywhere: FY2030 $2,495.3B, 112.21%) |
 
-## R22: FY2029 increases to existing programs (G32, open)
+## R22: FY2029 increases to existing programs (G32, decided)
 
-R22 step 4 ([`../notes/fy2029-appropriations.md`](../notes/fy2029-appropriations.md)). **Open, for Espen; nothing booked.**
+R22 step 4 ([`../notes/fy2029-appropriations.md`](../notes/fy2029-appropriations.md)). **Decided December 1, 2026: D, as a placeholder** (`DEC-2026-12-01-04`), revisited once the R24 engine runs; **booked** as APP-29.
 
 | Memo | Question | Recommended | Effect |
 | --- | --- | --- | --- |

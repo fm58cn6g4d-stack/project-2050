@@ -38,9 +38,10 @@ class LedgerPrecision(unittest.TestCase):
         # 23.42 after the democratic renewal booking added G8P, the IRS yield lagged with the hiring pace
         # (DEC-2026-11-18-14), a base-revenue row of -0.0161;
         # 23.19 after H1a's row kept only the general fund's share, its FY2030-35 years going to Medicare's HI fund
-        # (DEC-2026-11-16-02; financing audit part D, item 1): 0.492 to 0.256
-        self.assertEqual(money_sum(values), 23.19)
-        self.assertEqual(money_sum(reversed(values)), 23.19)
+        # (DEC-2026-11-16-02; financing audit part D, item 1): 0.492 to 0.256;
+        # 23.15 after R22 booked G31P, the decided taxes' FY2030 first-year timing (DEC-2026-12-01-02), a base-revenue row of -0.0361
+        self.assertEqual(money_sum(values), 23.15)
+        self.assertEqual(money_sum(reversed(values)), 23.15)
 
 
 if __name__ == '__main__':

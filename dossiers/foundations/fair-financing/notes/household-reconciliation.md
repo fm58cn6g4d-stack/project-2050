@@ -8,7 +8,7 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 
 ## 1. Every line, classed
 
-161 booked lines: 83 D3, 42 PUBLIC, 13 OMITTED, 12 CONVENTION, 9 TIMING, 2 OMITTED (bounded).
+167 booked lines: 84 D3, 43 PUBLIC, 13 TIMING, 13 OMITTED, 12 CONVENTION, 2 OMITTED (bounded).
 
 - **D3**: a Q-G row carries it (part 2 checks the amounts).
 - **OMITTED**: it reaches households but D3 has no row for it, or a row at a different amount; part 3 adds it.
@@ -49,13 +49,14 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | CLI-1 | D3 | 0.0 | 756.6 | 0.0 | 45.7 |
 | CLI-5L | D3 | 0.0 | 7.2 | 0.0 | 1.9 |
 | CLI-5W | D3 | 0.0 | 84.0 | 0.0 | 0.0 |
-| EDU replacement, net of existing-law and old agenda | D3 | 1,723.2 | 302.3 | 288.5 | 42.6 |
+| EDU replacement, net of existing-law and old agenda | D3 | 1,668.3 | 302.3 | 288.5 | 42.6 |
 | EDU-1 | D3 | 0.0 | 330.0 | 0.0 | 44.0 |
 | EDU-3 | D3 | 0.0 | 270.0 | 0.0 | 30.5 |
 | EDU-4 | D3 | 0.0 | 30.0 | 0.0 | 3.8 |
 | EDU-5 | D3 | 0.0 | 320.0 | 0.0 | 36.2 |
 | EDU-7 | D3 | 0.0 | −40.0 | 0.0 | −4.9 |
 | FAM-1 | D3 | 0.0 | 1,947.0 | 0.0 | 220.3 |
+| FAM-1E | D3 | 0.0 | 13.0 | 0.0 | 0.0 |
 | FAM-2 | D3 | 0.0 | 1,484.0 | 0.0 | 242.8 |
 | G1 | D3 | 1,650.0 | 0.0 | 201.4 | 0.0 |
 | G10 | D3 | 400.0 | 0.0 | 48.8 | 0.0 |
@@ -77,7 +78,7 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | HCW | D3 | −1,386.0 | 0.0 | −326.4 | 0.0 |
 | HEC | D3 | 9,678.0 | 0.0 | 1,945.3 | 0.0 |
 | HEX | D3 | −3,023.0 | 0.0 | −607.7 | 0.0 |
-| HI H1a and Part A HLT-6 share | D3 | 234.3 | −217.1 | 0.0 | 0.0 |
+| HI H1a and Part A HLT-6 share | D3 | 246.7 | −217.1 | 0.0 | 0.0 |
 | HLT-1 | D3 | 0.0 | 86.0 | 0.0 | 0.0 |
 | HLT-1E | D3 | 0.0 | 118.0 | 0.0 | 0.0 |
 | HLT-2 | D3 | 0.0 | 399.0 | 0.0 | 0.0 |
@@ -108,7 +109,7 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | MR5 | D3 | 73.3 | 0.0 | — | 0.0 |
 | New indexed income contributions | D3 | 1,410.4 | 0.0 | 267.6 | 0.0 |
 | PS1 | D3 | 90.0 | 0.0 | — | 0.0 |
-| Paid leave actual contributions and benefits | D3 | 1,286.2 | 1,426.4 | 187.4 | 202.9 |
+| Paid leave actual contributions and benefits | D3 | 1,334.5 | 1,426.4 | 187.4 | 202.9 |
 | SS actual 2031 start, high-base package and SS-7.01 fallback | D3 | 5,308.9 | 191.5 | 769.5 | 44.5 |
 | Settlement S01: GX narrowed: no second haircut on H1b's folded half | D3 | 27.9 | 0.0 | 6.5 | 0.0 |
 | Settlement S02: HCA re-derived at $70B in FY2040 | D3 | −70.2 | 0.0 | −16.5 | 0.0 |
@@ -119,7 +120,11 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | 2029 delivery advance from 2030 surge | TIMING | 0.0 | −5.0 | 0.0 | 0.0 |
 | C1T | TIMING | 0.0 | 0.0 | 33.1 | 0.0 |
 | CLI-5H | TIMING | 0.0 | 0.0 | 0.0 | 9.9 |
+| FY2029 line: APP-29 (fiscal-fy2029.csv) | TIMING | 0.0 | 0.0 | 0.0 | 0.0 |
+| FY2029 line: FAM-1E (fiscal-fy2029.csv) | TIMING | 0.0 | 0.0 | 0.0 | 0.0 |
+| FY2029 line: G31P (fiscal-fy2029.csv, receipts) | TIMING | 0.0 | 0.0 | 0.0 | 0.0 |
 | FY2029 line: HLT-1E (fiscal-fy2029.csv) | TIMING | 0.0 | 0.0 | 0.0 | 0.0 |
+| G31P | TIMING | −36.1 | 0.0 | 0.0 | 0.0 |
 | Settlement S12: The SALT-workaround fix (outside screen; G19 B's step, kept in G24 B), from FY2037 | TIMING | 78.0 | 0.0 | 28.0 | 0.0 |
 | Settlement S13: Limits on itemized deductions beyond C39 (G19 B's step, kept in G24 B), from FY2037 | TIMING | 264.8 | 0.0 | 95.0 | 0.0 |
 | Settlement S14: An AGI surtax of 2 points above $100K/$200K (G19 B's step, kept in G24 B), from FY2040 | TIMING | 0.0 | 0.0 | 190.0 | 0.0 |
@@ -139,6 +144,7 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | SMI administration premiums | CONVENTION | 1.8 | 0.0 | 0.2 | 0.0 |
 | AI-1 | PUBLIC | 0.0 | 20.0 | 0.0 | 2.5 |
 | AI-9 | PUBLIC | 0.0 | 20.0 | 0.0 | 2.4 |
+| APP-29 | PUBLIC | 0.0 | 13.0 | 0.0 | 0.0 |
 | CAP-7 | PUBLIC | 0.0 | 456.0 | 0.0 | 60.8 |
 | CAP-7P | PUBLIC | 0.0 | −17.0 | 0.0 | 0.0 |
 | CAP-7S | PUBLIC | 0.0 | 560.0 | 0.0 | 0.0 |
@@ -187,12 +193,12 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | Corporate taxes (25% on workers, 75% on capital) | cost | 2,540.0 | 2,540.0 | 1.00 | G1, G5, G7, C40 |
 | Top-end income, estate and wealth taxes | cost | 5,832.9 | 5,832.9 | 1.00 | G3, G9, G11, G6, H1b, GX, G10, C18, C35, C38, C39, C41, C43, GXg |
 | IRS enforcement (G8) | cost | 133.9 | 400.0 | 2.99 **check** | G8 |
-| Health streams and investment-income taxes | cost | 2,827.1 | 2,828.7 | 1.00 | HS1, HS2g, HS3, HS4, H1a |
+| Health streams and investment-income taxes | cost | 2,839.5 | 2,828.7 | 1.00 | HS1, HS2g, HS3, HS4, H1a |
 | Social Security: SS-1 and the high-base package (taxes) | cost | 5,308.9 | 4,990.0 | 0.94 **check** | O1, O2 |
 | Social Security: benefit changes (SS-3, SS-4) | benefit | 191.5 | 190.0 | 0.99 | F5 |
-| Paid leave contributions (FAM-3) | cost | 1,470.0 | 900.0 | 0.61 **check** | P1 |
+| Paid leave contributions (FAM-3) | cost | 1,525.2 | 900.0 | 0.59 **check** | P1 |
 | Paid leave benefits (FAM-3) | benefit | 1,382.0 | 900.0 | 0.65 **check** | F3 |
-| Education fund contribution (EDU-9B; booked net of its 12.5% offset, D3 gross) | cost | 1,969.4 | 1,969.2 | 1.00 | EDUPg |
+| Education fund contribution (EDU-9B; booked net of its 12.5% offset, D3 gross) | cost | 1,906.6 | 1,906.6 | 1.00 | EDUPg |
 | Education fund benefits beyond the chosen rows | benefit | 302.3 | 302.0 | 1.00 | EDUB |
 | New indexed income contribution above $100K/$200K | cost | 1,410.4 | 1,410.0 | 1.00 | ICH |
 | Single plan: health contributions and the fold-in | cost | 11,237.3 | 11,308.2 | 1.01 | HCUg, HCUwg, HEC, HEX, HCW, HCAg, HCP, HCH |
@@ -203,7 +209,7 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | Medicare upgrades (HLT-2), net of Part B | benefit | 399.0 | 399.0 | 1.00 | H2, -PB |
 | Medicaid bridge (HLT-4) | benefit | 414.0 | 414.0 | 1.00 | H4 |
 | Medicare Advantage capture (HLT-6): enrollees' lost extras (30% of the saving) | cost | 98.4 | 98.4 | 1.00 | MA |
-| Child benefit (FAM-1) | benefit | 1,947.0 | 1,947.0 | 1.00 | F1 |
+| Child benefit (FAM-1, FAM-1E) | benefit | 1,960.0 | 1,960.5 | 1.00 | F1 |
 | Child care and pre-K (FAM-2) | benefit | 1,484.0 | 1,484.0 | 1.00 | F2 |
 | Secure floor (INC-1 to INC-5) | benefit | 581.0 | 581.0 | 1.00 | INC1, INC2, INC2D, INC3, INC4, INC5 |
 | Education (EDU-1, -3, -4, -5) | benefit | 950.0 | 950.0 | 1.00 | EDU, EDU3, EDU4 |
@@ -233,7 +239,7 @@ Where D3 / booked is off by more than 5%:
 | Added row | Side | FY2030-39 $B | FY2040 $B | Key | Why |
 | --- | --- | --- | --- | --- | --- |
 | SS-7.01 fallback: 1 point of combined payroll from 2037, phased in over ten years (memo 6 C) | cost | 112.1 | 79.5 | `wages_cap` | Booked inside the Social Security line; no D3 row. Broad: every worker below the wage base |
-| Paid leave: contributions as booked (gross of their 12.5% income-tax offset), above D3's P1 | cost | 570.0 | — | `wages_cap` | D3's P1 is the ledger's $0.9T; the leave fund books more. The audit line is net of the offset; households pay the gross charge, as for EDUPg |
+| Paid leave: contributions as booked (gross of their 12.5% income-tax offset), above D3's P1 | cost | 625.2 | — | `wages_cap` | D3's P1 is the ledger's $0.9T; the leave fund books more. The audit line is net of the offset; households pay the gross charge, as for EDUPg |
 | Paid leave: benefits as booked (without the fund's administration), above D3's F3 | benefit | 482.0 | — | `leave_benefit` | D3's F3 is the ledger's $0.9T; the leave fund pays more. The audit line includes administration, left out here |
 | Housing stage 2 (HOU-4D.01), as booked | benefit | 115.0 | 39.5 | `housing` | The latest housing change: no D3 row, as booked or capped |
 | Housing stage 2 capped, not a right (settlement S11) | benefit | −40.7 | −18.6 | `housing` | Negative: fewer awards |
@@ -261,14 +267,14 @@ Bounded, not keyed:
 
 | | Q1 | Q2 | Q3 | Q4 | Q5 | Top 1% |
 | --- | --- | --- | --- | --- | --- | --- |
-| Q-G as published | +$14,789 | +$12,613 | +$10,710 | +$4,645 | −$68,339 | −$944,279 |
-| The added rows | +$562 | +$353 | −$35 | −$555 | −$1,708 | −$422 |
-| **Q-G reconciled** | **+$15,351** | **+$12,966** | **+$10,675** | **+$4,090** | **−$70,047** | **−$944,701** |
+| Q-G as published | +$14,809 | +$12,640 | +$10,750 | +$4,701 | −$68,225 | −$943,768 |
+| The added rows | +$558 | +$338 | −$65 | −$607 | −$1,795 | −$531 |
+| **Q-G reconciled** | **+$15,367** | **+$12,978** | **+$10,685** | **+$4,094** | **−$70,020** | **−$944,299** |
 
 | Added row, $ a household a year (FY2030-39) | Q1 | Q2 | Q3 | Q4 | Q5 | Top 1% |
 | --- | --- | --- | --- | --- | --- | --- |
 | SSF | −$8 | −$31 | −$61 | −$104 | −$177 | −$219 |
-| LVc | −$40 | −$156 | −$312 | −$531 | −$900 | −$1,116 |
+| LVc | −$44 | −$171 | −$342 | −$582 | −$987 | −$1,225 |
 | LVb | +$131 | +$279 | +$393 | +$459 | +$377 | +$328 |
 | HOU2 | +$365 | +$24 | +$1 | +$0 | +$1 | +$13 |
 | HOU2c | −$129 | −$9 | −$0 | −$0 | −$0 | −$5 |
@@ -315,7 +321,7 @@ Bounded, not keyed:
 
 ## 4. What it means
 
-- **Every fifth below the top still comes out ahead over FY2030-39** with the omitted lines added: Q1 +$15,351, Q2 +$12,966, Q3 +$10,675, Q4 +$4,090 a household a year (published: +$14,789, +$12,613, +$10,710, +$4,645). The fourth fifth moves most in proportion (−$555).
+- **Every fifth below the top still comes out ahead over FY2030-39** with the omitted lines added: Q1 +$15,367, Q2 +$12,978, Q3 +$10,685, Q4 +$4,094 a household a year (published: +$14,809, +$12,640, +$10,750, +$4,701). The fourth fifth moves most in proportion (−$607).
 - **The largest omission reaching the middle is the SS-7.01 fallback**, a broad payroll rate booked from 2037: $112B over FY2030-39 and $79B in FY2040 (−$720 a Q4 household), rising to a full point of payroll, about $247B, in FY2046. Neither D3 nor the take-home test counts it.
 - **The states' long-term care payment (S05) is the largest omission overall.** Care does not change: S05 changes who pays. But D3's H9 is HLT-9's federal net cost, which nets the states' payment at 50%, so it implies relief to state budgets on the other half; S05 returns that to the Treasury. Keyed on state income taxes paid: −$9 a Q1 household and −$422 a Q4 household a year over FY2030-39 (−$23 and −$1,004 in FY2040). Read as a change of payer only, with no household effect at all, these rows are zero; the reconciled fifths would be that much higher.
 - **Housing stage 2, the latest housing change, nets to +$236 a Q1 household a year over FY2030-39** (+$646 in FY2040) after the S11 cap; D3 had no row for it.

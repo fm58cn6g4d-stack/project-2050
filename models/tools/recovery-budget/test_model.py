@@ -121,10 +121,12 @@ class BudgetTests(unittest.TestCase):
         self.assertAlmostEqual(sum(advances),0)
         row=next(r for r in self.d['cases']['mixed']['rows'] if r['year']==2029)
         # the settlement ends the $300 adult credit (DEC-2026-11-20-05), so FY2029 carries the $5B advance and the
-        # priced rows fiscal-fy2029.csv adds (R22: HLT-1's passage-effective health relief), each once
+        # priced rows fiscal-fy2029.csv adds (R22: HLT-1E, FAM-1E, APP-29 as outlays; G31P's tax-year-2029 receipts as revenue), each once
         added=[r['primary_outlay_change_bn'] for r in ar if r['line'].startswith('FY2029 line: ') and r['year']==2029]
-        self.assertEqual(len(added),1)
-        self.assertAlmostEqual(row['program_primary_bn'],M.credit(2029)*M.SETTLEMENT['switches']['recovery_credit_multiple']+5+sum(added))
+        self.assertEqual(len(added),4)
+        g31=[r for r in ar if r['line'].startswith('FY2029 line: G31P') and r['year']==2029]
+        self.assertEqual(len(g31),1); self.assertEqual(g31[0]['primary_outlay_change_bn'],0); self.assertGreater(g31[0]['revenue_change_bn'],200)
+        self.assertAlmostEqual(row['program_primary_bn'],M.credit(2029)*M.SETTLEMENT['switches']['recovery_credit_multiple']+5+sum(added)-g31[0]['revenue_change_bn'])
         self.assertTrue(all(r['year']==2029 for r in ar if r['line'].startswith('FY2029 line: ')))
 
     def test_fund_grant_is_not_consolidated_revenue(self):
@@ -149,7 +151,8 @@ class BudgetTests(unittest.TestCase):
         # +28.7 points with G24 B booked (DEC-2026-11-28-01: less debt for the shock to compound on); more than 30 before
         self.assertGreater(c['mixed_all_debt_rate_plus1']['summary']['debt_gdp_2056'],c['mixed']['summary']['debt_gdp_2056']+25)
         self.assertFalse(c['mixed_downside']['summary']['debt_ratio_nonincreasing_2045_56'])
-        self.assertEqual(c['mixed_downside']['summary']['education_depletion'],2035)
+        # 2036, not 2035, since G31.2 B (DEC-2026-12-01-03) runs the bridge grant through FY2035
+        self.assertEqual(c['mixed_downside']['summary']['education_depletion'],2036)
         self.assertIsNone(c['mixed_corridor_downside']['summary']['education_depletion'])
 
     def test_income_tax_solution_actually_stabilizes_not_just_endpoint(self):
