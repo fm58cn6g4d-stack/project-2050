@@ -12,7 +12,7 @@ python3 models/tools/budget/accounts/test_insights.py       # the checks
 
 **How to read the figures.**
 - FY2010–2025 are OMB's recorded actuals (data). FY2026–2036 are CBO's February 2026 current-law projection by account, which for discretionary programs is CBO's extrapolation of the appropriations in force, not enacted law. FY2026 by account is still CBO's projection: the FY2026 actuals exist only as category bridges.
-- "Pre-2025" means FY2024 (the last year before the current administration) and FY2019 (the last year before the pandemic). Real figures are FY2026 dollars on the GDP price index; shares of GDP use each year's GDP. Both are the explorer's own conversions.
+- "Pre-2025" means FY2024, the last year before the current administration: Espen set the pre-Trump reference as pre-2025 (December 1: "pre-trump levels in this case meant pre-2025"). FY2019, the last year before the pandemic, is shown as a second comparison only. Real figures are FY2026 dollars on the GDP price index; shares of GDP use each year's GDP. Both are the explorer's own conversions.
 - Discretionary *funding* is budget authority (BA), what Congress provides. Footprints and mandatory programs are outlays, what is spent.
 - A drop from FY2024 can be an FY2024 one-off (an emergency supplemental), a shift between accounts (VA's Toxic Exposures Fund moved costs from discretionary to mandatory), the end of an advance appropriation (the 2021 infrastructure law's money for highways, energy and water ran FY2022–26), or a real cut. The tables flag the clearest one-offs; the rest needs reading account by account in the explorer.
 
@@ -262,12 +262,11 @@ So, for pre-2025 comparisons, read **bureau-level** views (or program groups) ra
 
 Each is bounded; none blocks R24.3.
 
-1. **Pre-2025 reference year.** Should "pre-Trump level" mean FY2024 (the last year before 2025, but with supplementals in it) or FY2019 (pre-pandemic)? The explorer can show either; the choice changes which programs read as cut.
-2. **Programs with no row.** For WIC, LIHEAP, Head Start, TANF, the child care entitlement and the Social Services Block Grant, should the plan state a stance: (A) leave at CBO's baseline, (B) restore to FY2024 real levels, (C) hold at a FY2024 share of GDP, or (D) fold into FAM-1/FAM-2? (D) is already implied for the child care pieces.
-3. **"Prepared country."** Should OUT-05's disaster and flood half get its own program line (FEMA, the Corps, LIHEAP), or stay outside the plan as appropriations at baseline?
-4. **New outcomes for item 8.** Should the outcomes refresh add one for science and public health (NIH, NSF, CDC) and one for the United States' role abroad (diplomacy, development), or leave both outside the plan?
-5. **Item 7 candidates to price first.** Of farm commodity payments, the remaining FY2025 enforcement balances and the tax expenditures named in section 6, which should the item 7 work price beside G11?
-6. **TANF and the child benefit.** When FAM-1 starts, should TANF's block grant be kept as a flexible state fund, cut back, or redirected?
+1. **Programs with no row.** For WIC, LIHEAP, Head Start, TANF, the child care entitlement and the Social Services Block Grant, should the plan state a stance: (A) leave at CBO's baseline, (B) restore to FY2024 real levels, (C) hold at a FY2024 share of GDP, or (D) fold into FAM-1/FAM-2? (D) is already implied for the child care pieces.
+2. **"Prepared country."** Should OUT-05's disaster and flood half get its own program line (FEMA, the Corps, LIHEAP), or stay outside the plan as appropriations at baseline?
+3. **New outcomes for item 8.** Should the outcomes refresh add one for science and public health (NIH, NSF, CDC) and one for the United States' role abroad (diplomacy, development), or leave both outside the plan?
+4. **Item 7 candidates to price first.** Of farm commodity payments, the remaining FY2025 enforcement balances and the tax expenditures named in section 6, which should the item 7 work price beside G11?
+5. **TANF and the child benefit.** When FAM-1 starts, should TANF's block grant be kept as a flexible state fund, cut back, or redirected?
 
 ## Suggested additions to the plan's programmatic schema
 
