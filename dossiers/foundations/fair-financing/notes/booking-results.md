@@ -74,12 +74,12 @@ Without the wealth tax, the loss is HS2 net of the stack cap.
 
 ## The take-home test with G24 B counted (FY2040)
 
-Workers whose visible health costs plus the new sources they pay fall under the plan (`fiscal_revision.TakeHome`, health's test with everything counted): the base rate at 3.80%, the VAT at 2.88% less its rebate under G30, and the deduction limits, AGI surtax and outside fix ($313.0B in FY2040) on AGI above $100K/$200K. The method reads a VAT about 2 points low (revision-results.md part 5).
+Workers whose visible health costs plus the new sources they pay fall under the plan (`fiscal_revision.TakeHome`, health's test with everything counted): the base rate at 3.80%, the VAT at 2.88% less its rebate under G30, and the deduction limits, AGI surtax and outside fix ($313.0B in FY2040) on AGI above $100K/$200K, all per FY2040 household. It counts visible health costs and these sources only; [take-home-views.md](take-home-views.md) adds Q1-Q4, the employer side and the child benefit.
 
 | | Workers ahead | Below 200% of poverty |
 | --- | --- | --- |
 | Before G24 B (R 3.80%, nothing new) | 69.0% | 99.5% |
-| **G24 B booked** | **54.6%** | **95.4%** |
+| **G24 B booked** | **55.2%** | **95.8%** |
 
 ## The take-home test, both ways, before G24 B (FY2040; no VAT; budget_scan.take_home)
 
