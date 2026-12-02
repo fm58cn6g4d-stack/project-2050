@@ -63,6 +63,6 @@ Two other December 1 answers are booked with these: paid leave's benefit ramp by
 ## Options still open (not booked)
 
 - **B3's lever.** R12, earlier help for childless workers, sized to the 10% goal. Not yet priced.
-- **F2's levers.** Priced in [f2-levers.md](f2-levers.md) (December 2), for Espen to choose: no single lever meets F2. The exclusion cap has nothing to delay; the carbon fee from 2031 is deficit-neutral and takes Q4 to −$417; leave contributions from January 2031 take it to −$16 for +$17B of deficit over FY2029-35; the last two together meet F2. Options only.
+- **F2's levers.** Priced in [f2-levers.md](f2-levers.md) (December 2), for Espen to choose: no single lever meets F2 in every year FY2030-39. The exclusion cap has nothing to delay; the carbon fee from 2031 takes Q4 to −$400 and lowers the deficit $12B over FY2029-35 (the fee's tax offset goes with it); leave contributions from January 2031 take it to −$16 for +$17B; the last two together meet F2 (Q4 +$154) for +$5B. Options only.
 - **D3's fine-tuning.** Espen may return to the exemption's parameters (Espen, December 1: "we will maybe return to fine tune this later").
 - **The wider C2** (the individual market): not chosen; it can be priced alongside R12.
