@@ -258,6 +258,13 @@ hi = {"Current law": run_hi(False), "With HI's program sources": run_hi(True)}
 hi_window = sum(HIS(t) / 100 * hi_payroll(t) for t in W) / 1000
 
 # ---------- Paid leave (FAM-3): 0.6% from 2030, benefits from 2031, automatic step-up to 0.85%, Treasury loan ----------
+def contribution_share(P, t):
+    """The share of fiscal year t's contributions collected: none before leave_contribution_start (January of that year;
+    DEC-2026-12-02-05 moved it from 2030 to 2031), leave_first_year_share (nine months) in its first fiscal year, then all."""
+    start = int(P.get("leave_contribution_start", 2030))
+    return 0.0 if t < start else float(P.get("leave_first_year_share", 1)) if t == start else 1.0
+
+
 def run_leave(case):
     b = BILL["FAM-3"]; target = {"low": b["cost_lo"], "mid": b["cost_mid"], "high": b["cost_hi"]}[case] * 1000
     ramp = [float(x) for x in P["leave_ramp"].split("/")]
@@ -277,7 +284,7 @@ def run_leave(case):
             elif res > P["leave_high_years"] * nxt and rt > P["leave_rate"] + 1e-9:
                 rt = round(rt - P["leave_step"], 4)
         r = rate(t)
-        first = float(P.get("leave_first_year_share", 1)) if t == 2030 else 1.0   # contributions from January 2030 (FAM-3.04)
+        first = contribution_share(P, t)   # contributions from January of leave_contribution_start (FAM-3.04)
         R = R * (1 + r) + (rt / 100 * payroll(t) * first - ben(t))
         if R < 0: loan += -R; R = 0.0
         loan *= 1 + r

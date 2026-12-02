@@ -1,5 +1,6 @@
 key,value,basis
 c1_start_year,2030,proposal: D7 (REV-C1A)
+c1_first_year,2031,"booked (DEC-2026-12-02-05, Espen, December 2: ""go with 2 and 3 together for A3/F2""): the fee is first charged in January 2031; D7's price path still runs from c1_start_year, so the prices from 2031 are unchanged and 2030's $25 is never charged. The carbon model reads it; the energy model (clean power's tool) does not"
 c1_start_price,25,"proposal: D7, $ a ton in 2030 (nominal)"
 c1_price_2037,150,"proposal: D7 as revised by Espen Oct 26, $150 a ton by 2037 (nominal); was $100"
 c1_slope_2037,100,"D7's original slope: equal steps from $25 toward $100 by 2037, used through the kink year"
