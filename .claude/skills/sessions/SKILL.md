@@ -161,6 +161,7 @@ The lead is the one session that knows everything in motion, so a handover or a 
 - **Workers send three messages only**: `ready`, `blocked` and `done`. No progress reports.
 - **One merge queue, run by the lead** (`DEC-2026-11-14-04`). Open PRs merge one at a time, in an order the lead sets and keeps on the board. Workers commit locally and push only when the lead tells them it is their turn, so they don't knock each other's PRs out of date. After each merge the lead updates the next PR's branch once, then lets it merge.
 - **Keeping PRs current.** Tier-3 PRs fall behind main within minutes. Update a PR's branch with GitHub's update (or a merge of main), not a push of new content, so approvals and the label carry over; when the update tool refuses with a head mismatch, ask the PR's author. After Espen labels a PR, update its branch at once if it has fallen behind.
+- **Fixing an approved PR** (`DEC-2026-12-02-07`). A worker's permission check may refuse to push to an approved, frozen PR on a go-ahead the lead relays. When such a PR needs a fix, ask Espen, in the same message as the decision, to type the OK in the author's own session: name the session and give the exact line to paste. Never start a replacement session without asking Espen first.
 - **Report a merge only on the closed event,** or a read showing `merged: true`, never on a gate comment saying "merging now".
 
 ## Pinging another session
