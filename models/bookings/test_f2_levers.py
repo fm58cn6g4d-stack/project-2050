@@ -24,7 +24,8 @@ class Levers(unittest.TestCase):
     def test_lever2_only_the_offset(self):
         # the fee and its matched uses cancel; FY2030's deficit moves by the tax offset CX (a revenue loss) removed
         import packages as K
-        cx = K.m.load()[0].PR.YEARS['CX'][0]
+        c = next(r for r in K.m.load()[3].carbon if r['year'] == 2030)
+        cx = -F.OFFSET * (c['c1'] + c['c2'])
         self.assertAlmostEqual(CASES['L2'][2029]['deficit_bn'], CASES['booked'][2029]['deficit_bn'], places=6)
         self.assertAlmostEqual(CASES['L2'][2030]['deficit_bn'] - CASES['booked'][2030]['deficit_bn'], cx, delta=1.0)
 

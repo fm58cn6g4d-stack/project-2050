@@ -10,13 +10,13 @@ Role: prices the three sequencing levers for F2 (`DEC-2026-12-01-10`) so Espen c
 | --- | --- | --- | --- | --- |
 | Booked plan | (base) | 115.8 / 113.0 | −$570 | no |
 | 1. Exclusion cap from 2031 | $0.0B | 115.8 / 113.0 | −$570 | no |
-| 2. Carbon fee from 2031 | $0.0B | 115.8 / 113.0 | −$417 | no |
+| 2. Carbon fee from 2031 | −$12.3B | 115.8 / 113.0 | −$400 | no |
 | 3. Leave contributions from January 2031 | +$17.2B | 115.9 / 113.1 | −$16 | no |
-| Levers 2 and 3 together | +$17.2B | 115.9 / 113.1 | +$137 | yes |
+| Levers 2 and 3 together | +$4.9B | 115.9 / 113.0 | +$154 | yes |
 
 - No single lever meets F2. Lever 3 comes closest (Q4 at −$16 in FY2030); levers 2 and 3 together meet it.
 - Lever 1 has nothing to delay: the exclusion cap (C19b) already starts in FY2031 and is not in the booked plan.
-- Per dollar of Q4's FY2030 gap closed, lever 2 is cheapest for the budget (it adds nothing to the deficit, since the fee and the dividend it pays for move together), and it closes +$153; Q1 gives up its FY2030 dividend net of the fee (−$6). Lever 3 closes the most (+$554) at +$53.1B of FY2030 deficit, about $9.6B for each $100 a Q4 household gains.
+- Per dollar of Q4's FY2030 gap closed, lever 2 is cheapest for the budget: −$10.1B of deficit in FY2030 (the fee's receipts and the dividend and transition payments they fund move together, so only the fee's income and payroll tax offset, CX, changes the deficit). It closes +$170; Q1 gives up its FY2030 dividend and transition help net of the fee (−$71). Lever 3 closes the most (+$554) at +$53.1B of FY2030 deficit, about $9.6B for each $100 a Q4 household gains.
 
 ## The whole federal budget
 
@@ -26,18 +26,20 @@ The overall deficit's change from the booked plan, $B nominal, interest included
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Booked plan, deficit $B | 2186.8 | 2094.2 | 1601.6 | 1858.8 | 2151.3 | 2010.6 | 2134.9 | 14038.1 | 115.8% | 113.0% |
 | 1. Exclusion cap from 2031 | $0.0B | $0.0B | $0.0B | $0.0B | $0.0B | $0.0B | $0.0B | $0.0B | 115.85% | 113.03% |
-| 2. Carbon fee from 2031 | $0.0B | $0.0B | $0.0B | $0.0B | $0.0B | $0.0B | $0.0B | $0.0B | 115.85% | 113.03% |
+| 2. Carbon fee from 2031 | $0.0B | −$10.1B | −$0.4B | −$0.4B | −$0.4B | −$0.4B | −$0.5B | −$12.3B | 115.82% | 113.00% |
 | 3. Leave contributions from January 2031 | $0.0B | +$53.1B | +$11.3B | −$10.3B | −$11.3B | −$12.3B | −$13.3B | +$17.2B | 115.89% | 113.08% |
+| Levers 2 and 3 together | $0.0B | +$43.0B | +$10.9B | −$10.7B | −$11.7B | −$12.7B | −$13.8B | +$4.9B | 115.86% | 113.05% |
 
 The general fund (the agenda's general-fund margin, $B; + = room, − = short; a margin, not a surplus):
 
 | Lever | FY2030 | FY2031 | FY2032 | FY2033 | FY2034 | FY2035 | FY2036 | FY2037 | FY2038 | FY2039 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Booked plan | -51.0 | 0.2 | -64.2 | -6.4 | 89.0 | -28.4 | -239.0 | -124.7 | -84.9 | -13.6 |
-| 2. Carbon fee from 2031 | -51.0 | 0.2 | -64.2 | -6.4 | 89.0 | -28.4 | -239.0 | -124.7 | -84.9 | -13.6 |
+| 2. Carbon fee from 2031 | -41.1 | 0.2 | -64.2 | -6.4 | 89.0 | -28.4 | -239.0 | -124.7 | -84.9 | -13.6 |
 | 3. Leave contributions from January 2031 | -43.6 | 1.4 | -66.0 | -8.3 | 87.0 | -30.4 | -239.0 | -124.7 | -84.9 | -13.6 |
+| Levers 2 and 3 together | -33.6 | 1.4 | -66.0 | -8.3 | 87.0 | -30.4 | -239.0 | -124.7 | -84.9 | -13.6 |
 
-Lever 1 is the booked plan in every line. Lever 2 moves no line: the carbon fee's receipts are matched to the dividend and transition payments they fund, and both move with the fee. Lever 3 moves the general fund only through the contribution's income-tax offset.
+Lever 1 is the booked plan in every line. Lever 2 moves it only through the fee's income and payroll tax offset (CX) in FY2030: the fee's receipts are matched to the dividend and transition payments they fund, and both move with the fee. Lever 3 moves the general fund only through the contribution's income-tax offset.
 
 ## The leave fund under lever 3
 
@@ -65,9 +67,9 @@ F2, each fifth below the top, $ a household (D3, Q-G; the booked plan's rows re-
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Booked plan | +$8,114 | +$4,094 | +$2,077 | −$570 | +$8,613 | +$5,160 | +$3,398 | +$369 | +$884 (Q4 FY2032) | not met |
 | 1. Exclusion cap from 2031 | +$8,114 | +$4,094 | +$2,077 | −$570 | +$8,613 | +$5,160 | +$3,398 | +$369 | +$884 (Q4 FY2032) | not met |
-| 2. Carbon fee from 2031 | +$8,108 | +$4,124 | +$2,170 | −$417 | +$8,613 | +$5,160 | +$3,398 | +$369 | +$884 (Q4 FY2032) | not met |
+| 2. Carbon fee from 2031 | +$8,043 | +$4,113 | +$2,176 | −$400 | +$8,613 | +$5,160 | +$3,398 | +$369 | +$884 (Q4 FY2032) | not met |
 | 3. Leave contributions from January 2031 | +$8,156 | +$4,257 | +$2,402 | −$16 | +$8,621 | +$5,188 | +$3,454 | +$466 | +$750 (Q4 FY2032) | not met |
-| Levers 2 and 3 together | +$8,151 | +$4,287 | +$2,496 | +$137 | +$8,621 | +$5,188 | +$3,454 | +$466 | +$750 (Q4 FY2032) | met |
+| Levers 2 and 3 together | +$8,086 | +$4,275 | +$2,502 | +$154 | +$8,621 | +$5,188 | +$3,454 | +$466 | +$750 (Q4 FY2032) | met |
 
 D3, FY2030-39 average, $ a household a year:
 
@@ -75,11 +77,12 @@ D3, FY2030-39 average, $ a household a year:
 | --- | --- | --- | --- | --- | --- |
 | Booked plan | +$15,836 | +$13,445 | +$10,848 | +$4,064 | −$70,690 |
 | 1. Exclusion cap from 2031 | +$15,836 | +$13,445 | +$10,848 | +$4,064 | −$70,690 |
-| 2. Carbon fee from 2031 | +$15,836 | +$13,448 | +$10,857 | +$4,079 | −$70,664 |
+| 2. Carbon fee from 2031 | +$15,829 | +$13,447 | +$10,858 | +$4,081 | −$70,661 |
 | 3. Leave contributions from January 2031 | +$15,837 | +$13,447 | +$10,852 | +$4,072 | −$70,676 |
-| Levers 2 and 3 together | +$15,836 | +$13,450 | +$10,862 | +$4,087 | −$70,650 |
+| Levers 2 and 3 together | +$15,830 | +$13,449 | +$10,862 | +$4,089 | −$70,648 |
 
-- **B3** (FY2035): levers 1 and 2 leave it unchanged. Under lever 3 the leave rate in FY2035 is 1.10% rather than 1.00%, so B3 moves slightly the wrong way (estimated, not re-run; 0.1% of wages is well under its 2% threshold).
+B3 (`DEC-2026-12-01-06`): working-age households without children in Q1-Q4 losing more than 2% of income (FY2030-39 average against FY2034-35 income; goal: no more than 10%), re-run with each lever's rows re-timed: booked 18.4%; 1. Exclusion cap from 2031 18.4%; 2. Carbon fee from 2031 18.2%; 3. Leave contributions from January 2031 18.2%; Levers 2 and 3 together 18.1%.
+
 - **A2** (FY2040): unchanged by every lever (the leave rate is at its 1.10% ceiling in FY2040 either way).
 
 ## Interactions and feasibility
@@ -88,4 +91,4 @@ D3, FY2030-39 average, $ a household a year:
 - **Lever 2.** The Climate Dividend and transition payments start with the fee, so the FY2030 dividend (CLI-2) goes too; net of the fee, Q1 loses a little in FY2030 and Q2-Q4 gain. Feasibility: a one-year change to the fee's start date in REV-C1A (D7); the price steps from 2031 are unchanged here.
 - **Lever 3.** It interacts only with the leave fund's own rule (above). Feasibility: a date change in FAM-3.04; a January 2031 start lines contributions up with the first benefits and gives employers a year more to set up withholding.
 
-Method: lever 2 zeroes the carbon model's FY2030 fee receipts in the budget (`u.carbon`) and D3 rows C1/C1P/E2d in FY2030. The budget's process-emissions line (C1P, matched to its uses) is left as booked; being matched, it moves no deficit either way. Lever 3 replaces the leave fund's first-year share (FY2030 none, FY2031 0.75) and scales D3 rows P1/LVc by the fund's contributions each year. The household figures are static and on the survey households, as in [household-distribution.md](household-distribution.md).
+Method: lever 2 zeroes the carbon model's FY2030 fee receipts in the budget (`u.carbon`), the fee's FY2030 tax offset (CX: 24.4% of the fee, as a general-fund adjustment) and D3 rows C1/C1P/C2/CB1/E2d/E2t in FY2030. The budget's process-emissions line (C1P, matched to its uses) is left as booked; being matched, it moves no deficit either way. Lever 3 replaces the leave fund's first-year share (FY2030 none, FY2031 0.75) and scales D3 rows P1/LVc by the fund's contributions each year. The household figures are static and on the survey households, as in [household-distribution.md](household-distribution.md).

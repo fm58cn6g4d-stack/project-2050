@@ -25,6 +25,7 @@ sys.path[:0] = [str(ROOT / 'models/bookings'), str(ROOT / 'models/tools'),
 NOTE = ROOT / 'dossiers/foundations/fair-financing/notes/f2-levers.md'
 Q = ('Q1', 'Q2', 'Q3', 'Q4', 'Q5')
 DECADE = range(2030, 2040)
+OFFSET = 0.244                       # CX: JCT's income and payroll tax offset on the carbon and border fees
 LEAVE_ROWS = ('P1', 'LVc')           # D3's leave contribution and its E-standard correction to the booked path
 CARBON_ROWS = ('C1', 'C1P', 'C2', 'CB1', 'E2d', 'E2t')   # the fee and its parts; the dividend and transition share
 
@@ -35,8 +36,8 @@ def budget():
     m = K.m
     f, b, old, u = m.load()
 
-    def case():
-        return {x['year']: x for x in m.build_case('mixed', f, b, old, u)['rows']}
+    def case(adj=None):
+        return {x['year']: x for x in m.build_case('mixed', f, b, old, u, spending_adjustments=adj)['rows']}
     src = inspect.getsource(m.leave_fund).replace(
         "(float(p.get('leave_first_year_share',1)) if y==2030 else 1)", "(0.0 if y==2030 else 0.75 if y==2031 else 1)")
     assert '0.75 if y==2031' in src, 'leave_fund changed: update the patch'
@@ -44,21 +45,22 @@ def budget():
     exec(src, m.__dict__, ns)
     orig = m.leave_fund
     saved = [dict(r) for r in u.carbon]
-    cx = f.PR.YEARS['CX'][0]
 
     def run(carbon, leave):
+        adj = None
         if carbon:
             for r in u.carbon:
                 if r['year'] == 2030:
+                    # the fee's income and payroll tax offset (CX, 24.4%) goes with the fee: general-fund revenue
+                    # comes back, entered as a negative adjustment (Codex on #557)
+                    adj = {'lever 2: no FY2030 carbon-fee tax offset': {'annual_bn': {'2030': -OFFSET * (r['c1'] + r['c2'])}}}
                     r['c1'] = r['c2'] = 0.0
-            f.PR.YEARS['CX'][0] = 0.0                    # the fee's income and payroll tax offset (Codex on #557)
         if leave:
             m.leave_fund = ns['leave_fund']
         try:
-            return case()
+            return case(adj)
         finally:
             m.leave_fund = orig
-            f.PR.YEARS['CX'][0] = cx
             for r, sv in zip(u.carbon, saved):
                 r.update(sv)
     out = {'booked': run(False, False)}
@@ -281,7 +283,7 @@ def note(cases, fund0, fund3, hh, tot, b3s):
       'withholding.')
     w('')
     w('Method: lever 2 zeroes the carbon model\'s FY2030 fee receipts in the budget (`u.carbon`), the fee\'s FY2030 tax '
-      'offset (CX in fiscal-years.csv) and D3 rows %s in FY2030. The budget\'s process-emissions line (C1P, matched to its uses) is left as booked; being matched, it '
+      'offset (CX: 24.4%% of the fee, as a general-fund adjustment) and D3 rows %s in FY2030. The budget\'s process-emissions line (C1P, matched to its uses) is left as booked; being matched, it '
       'moves no deficit either way. Lever 3 replaces the leave fund\'s first-year share (FY2030 none, FY2031 0.75) and scales D3 rows %s by '
       'the fund\'s contributions each year. The household figures are static and on the survey households, as in '
       '[household-distribution.md](household-distribution.md).' % ('/'.join(CARBON_ROWS), '/'.join(LEAVE_ROWS)))
