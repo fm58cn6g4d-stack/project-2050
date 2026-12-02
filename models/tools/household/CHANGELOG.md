@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-household`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.11.1 (2026-12-02)
+
+Queued bookings (`DEC-2026-12-01-18`, `-27`, `-28`; `DEC-2026-12-02-03`, `-04`): the snapshot ledger gains the four restoration rows (RST-HS, RST-LIHEAP, RST-TANF, RST-SSBG), which D3 lists but does not distribute (`household_reconciliation.py`), and follows the budget model's 0.16.0 amounts. No code, key or interface change.
+- **Results:** the headlines don't move; only the input hash in the results header changes.
+
 ## 0.11.0 (2026-12-02)
 
 Model sync after A3 (`DEC-2026-12-02-05`): the D3 report's by-year text said leave contributions start in 2030 and that starting the carbon fee and leave contributions in 2031 was undecided. It now says both start in January 2031, as booked in 0.10.0. The snapshot ledger follows the budget model's 0.15.0 rebooking (CLI-1, CLI-5, CLI-9, CLI-2O and CXP move by $0.1B or less over ten years), and the household PH3 row (CLI-1's FY2038-39 hold) is rewritten from it ($14.1B, was $14.2B). No code path or interface change.
