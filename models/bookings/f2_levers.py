@@ -26,7 +26,7 @@ NOTE = ROOT / 'dossiers/foundations/fair-financing/notes/f2-levers.md'
 Q = ('Q1', 'Q2', 'Q3', 'Q4', 'Q5')
 DECADE = range(2030, 2040)
 LEAVE_ROWS = ('P1', 'LVc')           # D3's leave contribution and its E-standard correction to the booked path
-CARBON_ROWS = ('C1', 'C1P', 'E2d')   # the fee, process emissions, the dividend that follows the fee
+CARBON_ROWS = ('C1', 'C1P', 'C2', 'CB1', 'E2d', 'E2t')   # the fee and its parts; the dividend and transition share
 
 
 def budget():
@@ -37,25 +37,36 @@ def budget():
 
     def case():
         return {x['year']: x for x in m.build_case('mixed', f, b, old, u)['rows']}
-    out = {'booked': case(), 'L1': None}
-    out['L1'] = out['booked']                            # nothing to delay: the cap is not booked and starts in FY2031
-    saved = [dict(r) for r in u.carbon]
-    for r in u.carbon:
-        if r['year'] == 2030:
-            r['c1'] = r['c2'] = 0.0
-    out['L2'] = case()
-    for r, s in zip(u.carbon, saved):
-        r.update(s)
     src = inspect.getsource(m.leave_fund).replace(
         "(float(p.get('leave_first_year_share',1)) if y==2030 else 1)", "(0.0 if y==2030 else 0.75 if y==2031 else 1)")
     assert '0.75 if y==2031' in src, 'leave_fund changed: update the patch'
     ns = {}
     exec(src, m.__dict__, ns)
     orig = m.leave_fund
-    m.leave_fund = ns['leave_fund']
-    out['L3'] = case()
-    fund3 = m.leave_fund(u)['rows']
-    m.leave_fund = orig
+    saved = [dict(r) for r in u.carbon]
+    cx = f.PR.YEARS['CX'][0]
+
+    def run(carbon, leave):
+        if carbon:
+            for r in u.carbon:
+                if r['year'] == 2030:
+                    r['c1'] = r['c2'] = 0.0
+            f.PR.YEARS['CX'][0] = 0.0                    # the fee's income and payroll tax offset (Codex on #557)
+        if leave:
+            m.leave_fund = ns['leave_fund']
+        try:
+            return case()
+        finally:
+            m.leave_fund = orig
+            f.PR.YEARS['CX'][0] = cx
+            for r, sv in zip(u.carbon, saved):
+                r.update(sv)
+    out = {'booked': run(False, False)}
+    out['L1'] = out['booked']                            # nothing to delay: the cap is not booked and starts in FY2031
+    out['L2'] = run(True, False)
+    out['L3'] = run(False, True)
+    out['L2+L3'] = run(True, True)
+    fund3 = ns['leave_fund'](u)['rows']
     fund0 = m.leave_fund(u)['rows']
     return out, fund0, fund3
 
@@ -124,7 +135,6 @@ def compute():
     cases, fund0, fund3 = budget()
     hh, tot = households(fund0, fund3)
     hh['L2+L3'] = combine(hh['L2'], hh['L3'])
-    cases['L2+L3'] = cases['L3']                        # lever 2 is deficit-neutral (matched): the combination is L3's
     return cases, fund0, fund3, hh, tot, b3(fund0, fund3)
 
 
@@ -181,11 +191,12 @@ def note(cases, fund0, fund3, hh, tot, b3s):
     w('- No single lever meets F2. Lever 3 comes closest (Q4 at %s in FY2030); levers 2 and 3 together meet it.'
       % money(after('L3', 2030, 'Q4')))
     w('- Lever 1 has nothing to delay: the exclusion cap (C19b) already starts in FY2031 and is not in the booked plan.')
-    w('- Per dollar of Q4\'s FY2030 gap closed, lever 2 is cheapest for the budget (it adds nothing to the deficit, since '
-      'the fee and the dividend it pays for move together), and it closes %s; Q1 gives up its FY2030 dividend net of the fee (%s). '
-      'Lever 3 closes the most (%s) at %s of FY2030 deficit, about $%.1fB for each $100 a Q4 household gains.'
-      % (money(q4['L2']), money(hh['L2'][2030]['Q1']), money(q4['L3']), bn(dd(cases['L3'], 2030)),
-         dd(cases['L3'], 2030) * 100 / q4['L3']))
+    w('- Per dollar of Q4\'s FY2030 gap closed, lever 2 is cheapest for the budget: %s of deficit in FY2030 (the fee\'s '
+      'receipts and the dividend and transition payments they fund move together, so only the fee\'s income and payroll '
+      'tax offset, CX, changes the deficit). It closes %s; Q1 gives up its FY2030 dividend and transition help net of '
+      'the fee (%s). Lever 3 closes the most (%s) at %s of FY2030 deficit, about $%.1fB for each $100 a Q4 household '
+      'gains.' % (bn(dd(cases['L2'], 2030)), money(q4['L2']), money(hh['L2'][2030]['Q1']), money(q4['L3']),
+                  bn(dd(cases['L3'], 2030)), dd(cases['L3'], 2030) * 100 / q4['L3']))
     w('')
     w('## The whole federal budget')
     w('')
@@ -196,7 +207,7 @@ def note(cases, fund0, fund3, hh, tot, b3s):
     w('| --- |' + ' --- |' * (len(dy) + 3))
     w('| Booked plan, deficit $B | ' + ' | '.join('%.1f' % B[y]['deficit_bn'] for y in dy) + ' | %.1f | %.1f%% | %.1f%% |'
       % (sum(B[y]['deficit_bn'] for y in dy), debt(B, 2040), debt(B, 2056)))
-    for k in ('L1', 'L2', 'L3'):
+    for k in names:
         c = cases[k]
         w('| %s | ' % names[k] + ' | '.join(bn(dd(c, y)) for y in dy) + ' | %s | %.2f%% | %.2f%% |'
           % (bn(sum(dd(c, y) for y in dy)), debt(c, 2040), debt(c, 2056)))
@@ -205,13 +216,14 @@ def note(cases, fund0, fund3, hh, tot, b3s):
     w('')
     w('| Lever | ' + ' | '.join('FY%d' % y for y in DECADE) + ' |')
     w('| --- |' + ' --- |' * 10)
-    for k in ('booked', 'L2', 'L3'):
+    for k in ('booked', 'L2', 'L3', 'L2+L3'):
         c = cases[k]
         w('| %s | ' % ('Booked plan' if k == 'booked' else names[k]) +
           ' | '.join('%.1f' % -c[y]['agenda_gf_primary_bn'] for y in DECADE) + ' |')
     w('')
-    w('Lever 1 is the booked plan in every line. Lever 2 moves no line: the carbon fee\'s receipts are matched to the '
-      'dividend and transition payments they fund, and both move with the fee. Lever 3 moves the general fund only '
+    w('Lever 1 is the booked plan in every line. Lever 2 moves it only through the fee\'s income and payroll tax '
+      'offset (CX) in FY2030: the fee\'s receipts are matched to the dividend and transition payments they fund, and '
+      'both move with the fee. Lever 3 moves the general fund only '
       'through the contribution\'s income-tax offset.')
     w('')
     w('## The leave fund under lever 3')
@@ -268,8 +280,8 @@ def note(cases, fund0, fund3, hh, tot, b3s):
       'a January 2031 start lines contributions up with the first benefits and gives employers a year more to set up '
       'withholding.')
     w('')
-    w('Method: lever 2 zeroes the carbon model\'s FY2030 fee receipts in the budget (`u.carbon`) and D3 rows %s in '
-      'FY2030. The budget\'s process-emissions line (C1P, matched to its uses) is left as booked; being matched, it '
+    w('Method: lever 2 zeroes the carbon model\'s FY2030 fee receipts in the budget (`u.carbon`), the fee\'s FY2030 tax '
+      'offset (CX in fiscal-years.csv) and D3 rows %s in FY2030. The budget\'s process-emissions line (C1P, matched to its uses) is left as booked; being matched, it '
       'moves no deficit either way. Lever 3 replaces the leave fund\'s first-year share (FY2030 none, FY2031 0.75) and scales D3 rows %s by '
       'the fund\'s contributions each year. The household figures are static and on the survey households, as in '
       '[household-distribution.md](household-distribution.md).' % ('/'.join(CARBON_ROWS), '/'.join(LEAVE_ROWS)))

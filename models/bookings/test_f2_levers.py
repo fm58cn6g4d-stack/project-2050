@@ -3,7 +3,7 @@
 rebuild (run-all.sh step 8c5c).
 
 Checks: the base reproduces the booked Q-G FY2030 row sums; lever 1 changes nothing (the cap is not booked); lever 2
-is deficit-neutral (matched receipts); lever 3 contributes nothing in FY2030 and reaches the 1.10% ceiling a year
+moves the deficit only by the fee's FY2030 tax offset (CX); lever 3 contributes nothing in FY2030 and reaches the 1.10% ceiling a year
 earlier; and the committed note equals what the code writes.
 """
 import sys
@@ -21,9 +21,12 @@ class Levers(unittest.TestCase):
     def test_lever1_changes_nothing(self):
         self.assertTrue(all(v == 0 for y in HH['L1'] for v in HH['L1'][y].values()))
 
-    def test_lever2_deficit_neutral(self):
-        for y in range(2029, 2057):
-            self.assertAlmostEqual(CASES['L2'][y]['deficit_bn'], CASES['booked'][y]['deficit_bn'], places=6)
+    def test_lever2_only_the_offset(self):
+        # the fee and its matched uses cancel; FY2030's deficit moves by the tax offset CX (a revenue loss) removed
+        import packages as K
+        cx = K.m.load()[0].PR.YEARS['CX'][0]
+        self.assertAlmostEqual(CASES['L2'][2029]['deficit_bn'], CASES['booked'][2029]['deficit_bn'], places=6)
+        self.assertAlmostEqual(CASES['L2'][2030]['deficit_bn'] - CASES['booked'][2030]['deficit_bn'], cx, delta=1.0)
 
     def test_lever3_fund(self):
         self.assertEqual(FUND3[0]['receipts'], 0.0)
