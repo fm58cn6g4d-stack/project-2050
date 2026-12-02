@@ -63,9 +63,9 @@ The contribution starts at 0.60% of covered payroll in 2030 (Trustees' taxable p
 
 | Take-up case | Mature cost (% of payroll) | First step-up | Rate 2035 / 2039 / 2050 | Receipts 2030-39 | Benefits 2030-39 | Treasury loan owed 2039 / 2050 ($B) |
 | --- | --- | --- | --- | --- | --- | --- |
-| low | 0.43% | never | 0.60% / 0.60% / 0.60% | $0.95T | $0.58T | 0 / 0 |
-| mid | 0.65% | 2039 | 0.60% / 0.70% / 0.60% | $0.97T | $0.88T | 0 / 0 |
-| high | 1.01% | 2032 | 1.00% / 1.10% / 0.90% | $1.47T | $1.36T | 0 / 0 |
+| low | 0.43% | 2031 | 0.60% / 0.60% / 0.60% | $0.89T | $0.58T | 0 / 0 |
+| mid | 0.65% | 2031 | 0.80% / 0.60% / 0.60% | $1.05T | $0.88T | 0 / 0 |
+| high | 1.01% | 2031 | 1.10% / 1.10% / 1.10% | $1.46T | $1.36T | 0 / 0 |
 
 **Reading.** At low and middle take-up the fund pays its way at or near 0.60%. At high take-up the mature cost (1.01% of payroll) is below the 1.10% ceiling (Espen, October 26), so the rate steps up to cover it and the Treasury loan is a bridge: it peaks at $0B, is $0B in FY2039 (the domain file's about $120B, estimate) and is repaid by 2040. A benefit adjustment or the general-fund backstop (FAM-3E) is needed only if the mature cost rises above the ceiling.
 
@@ -91,21 +91,21 @@ Where an account's receipts fall short of its program, the gap is a general-fund
 
 ## Carbon channel (D7)
 
-REV-C1 ($1.20T) spread over 2030-39 on the fee's durability path (price times a falling emissions index, the C1 profile in `incidence-phase-in.csv`); REV-C2 ($0.03T) on the same path. 80% of C1 is the dividend (CLI-2), the rest the transition share (to CLI-5). The dividend is equal per adult (CLI-2A); it uses a population of 346 million in 2030 growing 0.4% a year, 78% of it adults (estimates).
+REV-C1 ($1.16T) spread over 2030-39 on the fee's durability path (price times a falling emissions index, the C1 profile in `incidence-phase-in.csv`); REV-C2 ($0.03T) on the same path. 80% of C1 is the dividend (CLI-2), the rest the transition share (to CLI-5). The dividend is equal per adult (CLI-2A); it uses a population of 346 million in 2030 growing 0.4% a year, 78% of it adults (estimates).
 
 | Year | C1 ($B) | Dividend ($B) | Per adult ($) | Couple ($) | Transition ($B) | C2 ($B) |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2030 | 40 | 32 | 118 | 236 | 8 | 1 |
-| 2031 | 55 | 44 | 162 | 324 | 11 | 1 |
-| 2032 | 69 | 55 | 202 | 404 | 14 | 2 |
-| 2033 | 95 | 76 | 279 | 557 | 19 | 2 |
-| 2034 | 119 | 95 | 348 | 696 | 24 | 3 |
-| 2035 | 141 | 113 | 409 | 818 | 28 | 4 |
-| 2036 | 159 | 127 | 461 | 922 | 32 | 4 |
-| 2037 | 175 | 140 | 505 | 1,010 | 35 | 4 |
-| 2038 | 175 | 140 | 502 | 1,004 | 35 | 4 |
-| 2039 | 175 | 140 | 501 | 1,002 | 35 | 4 |
-| 2030-39 ($T) | 1.20 | 0.96 | | | 0.24 | 0.03 |
+| 2030 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 2031 | 55 | 44 | 161 | 322 | 11 | 1 |
+| 2032 | 68 | 55 | 201 | 401 | 14 | 2 |
+| 2033 | 95 | 76 | 277 | 554 | 19 | 2 |
+| 2034 | 119 | 95 | 346 | 692 | 24 | 3 |
+| 2035 | 140 | 112 | 407 | 813 | 28 | 4 |
+| 2036 | 158 | 127 | 458 | 917 | 32 | 4 |
+| 2037 | 174 | 139 | 502 | 1,004 | 35 | 5 |
+| 2038 | 174 | 139 | 499 | 998 | 35 | 5 |
+| 2039 | 174 | 139 | 498 | 996 | 35 | 5 |
+| 2030-39 ($T) | 1.16 | 0.93 | | | 0.23 | 0.03 |
 
 ## Historical education-fund comparison (pre-adoption)
 

@@ -61,17 +61,17 @@ Delaying C19b/C20 to a three-year 2033–35 phase-in forgoes $0.360T; these rece
 
 | Case | GF primary 2030–39 ($T) | Extra net receipts needed at maturity (% GDP) | FY2040 GF gap ($B) | Total debt/GDP 2056 | FY2056 extra primary adjustment for flat debt/GDP |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Education reference | 3.272 | 1.620% | 673.0 | 184.2% | 4.18% GDP |
-| Recovery: delay C19b/C20 | 3.632 | 1.620% | 673.0 | 185.2% | 4.19% GDP |
-| Recovery downside | 4.872 | 1.928% | 828.4 | 193.8% | 4.55% GDP |
-| Recovery plus housing/service space | 4.133 | 1.801% | 775.5 | 189.8% | 4.40% GDP |
-| Recovery plus housing/service space downside | 5.373 | 2.109% | 930.8 | 198.3% | 4.77% GDP |
-| Replace C19b/C20 plus housing/service space downside | 5.846 | 2.278% | 1014.9 | 202.4% | 4.96% GDP |
+| Education reference | 3.277 | 1.620% | 673.1 | 184.2% | 4.18% GDP |
+| Recovery: delay C19b/C20 | 3.637 | 1.620% | 673.1 | 185.2% | 4.19% GDP |
+| Recovery downside | 4.877 | 1.929% | 828.4 | 193.8% | 4.55% GDP |
+| Recovery plus housing/service space | 4.138 | 1.801% | 775.5 | 189.8% | 4.40% GDP |
+| Recovery plus housing/service space downside | 5.378 | 2.110% | 930.9 | 198.4% | 4.77% GDP |
+| Replace C19b/C20 plus housing/service space downside | 5.851 | 2.278% | 1014.9 | 202.4% | 4.96% GDP |
 
 | Case | Additional net resources phased 2035–44 (% GDP at maturity) | Debt/GDP 2056 after illustrative adjustment |
 | --- | ---: | ---: |
 | Education reference | 3.69% | 115.0% |
-| Recovery: delay C19b/C20 | 3.70% | 115.9% |
+| Recovery: delay C19b/C20 | 3.70% | 116.0% |
 | Recovery downside | 4.02% | 118.5% |
 | Recovery plus housing/service space | 3.89% | 117.0% |
 | Recovery plus housing/service space downside | 4.21% | 119.5% |
@@ -87,16 +87,16 @@ Average annual net benefit by quintile, dollars per household. All existing bene
 
 | FY | Q1 | Q2 | Q3 | Q4 |
 | --- | ---: | ---: | ---: | ---: |
-| 2030 | 7,439 | 4,943 | 2,300 | -551 |
-| 2031 | 7,549 | 5,305 | 2,646 | -359 |
-| 2032 | 8,435 | 5,897 | 2,760 | -810 |
-| 2033 | 9,530 | 6,839 | 3,278 | -851 |
-| 2034 | 10,324 | 7,511 | 3,658 | -910 |
-| 2035 | 9,231 | 6,655 | 2,929 | -1,743 |
-| 2036 | 9,125 | 6,561 | 2,782 | -2,014 |
-| 2037 | 9,581 | 6,891 | 2,905 | -2,139 |
-| 2038 | 9,961 | 7,167 | 3,034 | -2,201 |
-| 2039 | 10,380 | 7,489 | 3,206 | -2,233 |
+| 2030 | 7,374 | 4,936 | 2,390 | -388 |
+| 2031 | 7,549 | 5,305 | 2,647 | -358 |
+| 2032 | 8,434 | 5,897 | 2,761 | -808 |
+| 2033 | 9,530 | 6,839 | 3,279 | -849 |
+| 2034 | 10,323 | 7,511 | 3,660 | -906 |
+| 2035 | 9,228 | 6,653 | 2,928 | -1,743 |
+| 2036 | 9,122 | 6,558 | 2,781 | -2,014 |
+| 2037 | 9,578 | 6,888 | 2,905 | -2,138 |
+| 2038 | 9,959 | 7,167 | 3,036 | -2,198 |
+| 2039 | 10,378 | 7,489 | 3,208 | -2,230 |
 
 ## Trust-fund redesign comparisons
 
@@ -112,7 +112,7 @@ Social Security: D8 plus SS-5, with a 0.34-point joint-interaction haircut, need
 
 | Paid leave, high take-up | Loan 2039 ($B) | Loan 2050 ($B) | Loan 2060 ($B) |
 | --- | ---: | ---: | ---: |
-| Rate cap 0.85% | 42.0 | 456.8 | 1228.6 |
+| Rate cap 0.85% | 105.9 | 562.4 | 1396.7 |
 | Rate cap 1.1% | 0.0 | 0.0 | 0.0 |
 | Rate cap 1.2% | 0.0 | 0.0 | 0.0 |
 

@@ -1257,7 +1257,7 @@
    "label": "income and payroll tax offset on all four fees (24.4%)"
   },
   "REV-C1A": {
-   "booked_mid_fy2030_39": -1202.7,
+   "booked_mid_fy2030_39": -1156.4,
    "by_year": {
     "2030": -40.61,
     "2031": -55.43,
@@ -1286,7 +1286,7 @@
    "label": "carbon price receipts on covered combustion (REV-C1A, C1G)"
   },
   "REV-C1P.01": {
-   "booked_mid_fy2030_39": -244.3,
+   "booked_mid_fy2030_39": -236.7,
    "by_year": {
     "2030": -7.79,
     "2031": -10.93,
@@ -1395,7 +1395,7 @@
    "models/data/energy/eps-us-4.0.7-generation-2026-11-13.csv": "26b86066c6f03aa0",
    "models/data/energy/eps-us-4.0.7-runs-2026-11-13-p2050.csv": "5566e5a36269c546",
    "models/data/energy/eps-us-4.0.7-runs-2026-11-13.csv": "f6bd2f8c612b1e1f",
-   "models/data/inputs/carbon-parameters.csv": "1209e9fbd89f3e64",
+   "models/data/inputs/carbon-parameters.csv": "09937d6c92030fec",
    "models/data/inputs/excise-offset.csv": "8cc362a5d923b385",
    "models/tools/carbon/cfd-cex-2024.json": "11f4b296801bc20d",
    "models/tools/energy/assumptions.csv": "0f7325e0e127d266",

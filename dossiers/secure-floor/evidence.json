@@ -14029,7 +14029,7 @@
  },
  {
   "id": "EV-SEC-694",
-  "statement": "In the recovery budget's central case, the paid leave fund at high take-up, with the faster contribution step and contributions from January 2031 (DEC-2026-12-02-05), borrows only its FY2030 start-up administration ($3.1B) and repays it in FY2031; its terminal loan is $0.0B.",
+  "statement": "In the recovery budget's central case, the paid leave fund at high take-up, with the faster contribution step and contributions starting with the first benefits, borrows only its start-up administration (peak loan $3.1B), repaid in 2031; its terminal loan is $0.0B.",
   "claim": "analysis",
   "figures": [
    "$3.1B",
