@@ -271,8 +271,8 @@ Bounded, not keyed:
 | --- | --- | --- | --- | --- | --- | --- |
 | Q-G without them | +$14,864 | +$12,939 | +$10,931 | +$4,852 | −$68,174 | −$943,761 |
 | The E rows | +$553 | +$338 | −$53 | −$571 | −$1,705 | −$408 |
-| The minimum wage (MW less MWc) | +$415 | +$165 | −$29 | −$215 | −$803 | −$5,837 |
-| **Q-G as booked now** | **+$15,832** | **+$13,442** | **+$10,848** | **+$4,066** | **−$70,682** | **−$950,006** |
+| The minimum wage (MW less MWc) | +$419 | +$168 | −$29 | −$217 | −$811 | −$5,895 |
+| **Q-G as booked now** | **+$15,836** | **+$13,445** | **+$10,848** | **+$4,064** | **−$70,690** | **−$950,064** |
 
 | E row, $ a household a year (FY2030-39) | Q1 | Q2 | Q3 | Q4 | Q5 | Top 1% |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -297,21 +297,21 @@ Bounded, not keyed:
 
 ### The minimum wage (LAB-4), an estimate (`DEC-2026-12-01-13`)
 
-Who gains and who pays for LAB-4.01's steps ($9.50 in January 2030 to $17.00 in January 2035) and LAB-4.02's indexing, on the 2029 CPS workers. **Method (labelled):** hourly pay is imputed for each head and spouse with wages as 2025 earnings over usual weekly hours times weeks worked (CPS ASEC HRSWK and WKSWORK, added to the extract for this purpose), read as $7.25 where the imputed rate is lower; aged with CBO's average wage; hours held fixed (no job loss, no spillover above the floor); states' own floors are in the recorded pay. The raise is counted net of the 2029 income tax and earned income credit (INC-1's childless credit where it applies; no child-credit phase-in, which FAM-1 ends), the 7.65%% payroll tax, SNAP's 16.5%% reduction on earnings after INC-2.02, assisted rent at 30%% of income and the health contribution with the booked exemption. The gross raise is paid 75%% in prices and 25%% out of profits (a labelled split; CBO finds the losses mostly at the top, in business income, EV-WRK-450). It books nothing in the budget.
+Who gains and who pays for LAB-4.01's steps ($9.50 in January 2030 to $17.00 in January 2035) and LAB-4.02's indexing, on the 2029 CPS workers. **Method (labelled):** hourly pay is imputed for each head and spouse with wages as 2025 earnings over usual weekly hours times weeks worked (CPS ASEC HRSWK and WKSWORK, added to the extract for this purpose), read as $7.25 where the imputed rate is lower; aged with CBO's average wage; hours held fixed (no job loss, no spillover above the floor); states' own floors are in the recorded pay. The raise is counted net of the 2029 income tax and earned income credit (INC-1's childless credit where it applies; no child-credit phase-in, which FAM-1 ends), the 7.65%% payroll tax, SNAP's 16.5%% reduction on earnings after INC-2.02, assisted rent at 30%% of income and the health contribution with the booked exemption. The gross raise is paid 75%% in prices and 25%% out of profits: a working assumption, not sourced, and a deliberate lean toward prices, which puts more of the cost on the lower and middle fifths than CBO does (CBO finds the losses mostly at the top, in business income, EV-WRK-450); on CBO's pattern the bottom four fifths would do somewhat better. It books nothing in the budget.
 
 | | FY2030 | FY2032 | FY2035 | FY2039 | FY2040 |
 | --- | --- | --- | --- | --- | --- |
-| Gross raise, $B (2029 weights) | 1.5 | 23.0 | 75.0 | 91.3 | 94.5 |
-| Kept after taxes and benefits, $B | 1.2 | 17.8 | 56.7 | 68.9 | 71.3 |
+| Gross raise, $B (2029 weights) | 4.1 | 23.5 | 75.6 | 91.3 | 94.5 |
+| Kept after taxes and benefits, $B | 3.2 | 18.2 | 57.2 | 69.1 | 71.5 |
 | Share kept | 79% | 78% | 76% | 76% | 76% |
-| Tax units with a raise, millions | 4.2 | 6.5 | 11.9 | 12.1 | 12.1 |
+| Tax units with a raise, millions | 4.7 | 7.9 | 12.2 | 12.2 | 12.2 |
 
 | $ a household a year (FY2030-39) | Q1 | Q2 | Q3 | Q4 | Q5 | Top 1% |
 | --- | --- | --- | --- | --- | --- | --- |
-| MW: the raise kept | +$550 | +$378 | +$266 | +$172 | +$103 | +$173 |
-| MWc: the gross raise, in prices and profits | −$136 | −$213 | −$296 | −$388 | −$906 | −$6,010 |
+| MW: the raise kept | +$556 | +$383 | +$269 | +$174 | +$104 | +$174 |
+| MWc: the gross raise, in prices and profits | −$137 | −$215 | −$299 | −$392 | −$915 | −$6,069 |
 
-**Check against `dossiers/work/7-validation.md` part 1B.** Its families keep 48-98% of a raise to the floor at full time (more than all of it at half time, where the earned income credit still phases in), and Dube's average across families is about 66% (EV-WRK-066). The estimate here keeps 76% on average in FY2035: within part 1B's range and above Dube's average, because it leaves out state taxes, the VAT rebate's phase-out and copays, and because most workers reached are not in the earned income credit's phase-out. The size is uncertain: imputed hourly pay from annual earnings has reporting error that pushes rates down, which raises the estimate; the work dossier's own working figure for the floor's added wage bill, about $34B for employers under 50 in 2030-35 on a 30% share (about $113B in all), is below this estimate's $204B for FY2030-35.
+**Check against `dossiers/work/7-validation.md` part 1B.** Its families keep 48-98% of a raise to the floor at full time (more than all of it at half time, where the earned income credit still phases in), and Dube's average across families is about 66% (EV-WRK-066). The estimate here keeps 76% on average in FY2035: within part 1B's range and above Dube's average, because it leaves out state taxes, the VAT rebate's phase-out and copays, and because most workers reached are not in the earned income credit's phase-out. The size is uncertain: imputed hourly pay from annual earnings has reporting error that pushes rates down, which raises the estimate; the work dossier's own working figure for the floor's added wage bill, about $34B for employers under 50 in 2030-35 on a 30% share (about $113B in all), is below this estimate's $209B for FY2030-35.
 
 
 ### FY2040: the E rows that run past the window ($ a household, FY2040 households)
@@ -343,7 +343,7 @@ Who gains and who pays for LAB-4.01's steps ($9.50 in January 2030 to $17.00 in 
 
 ## 4. What it means
 
-- **Every fifth below the top comes out ahead over FY2030-39** with every booked line counted: Q1 +$15,832, Q2 +$13,442, Q3 +$10,848, Q4 +$4,066 a household a year (without the E rows and the minimum wage: +$14,864, +$12,939, +$10,931, +$4,852).
+- **Every fifth below the top comes out ahead over FY2030-39** with every booked line counted: Q1 +$15,836, Q2 +$13,445, Q3 +$10,848, Q4 +$4,064 a household a year (without the E rows and the minimum wage: +$14,864, +$12,939, +$10,931, +$4,852).
 - **The SS-7.01 fallback is the E row reaching the middle most broadly**, a payroll rate booked from 2037: $112B over FY2030-39 and $79B in FY2040 (−$720 a Q4 household), rising to a full point of payroll, about $247B, in FY2046. D3 and the take-home test now count it.
 - **The states' long-term care payment (S05) is the largest E row.** Care does not change: S05 changes who pays. But D3's H9 is HLT-9's federal net cost, which nets the states' payment at 50%, so it implies relief to state budgets on the other half; S05 returns that to the Treasury. Keyed on state income taxes paid (the reading D3 now takes: the states raise the payment from their own taxpayers): −$9 a Q1 household and −$422 a Q4 household a year over FY2030-39 (−$23 and −$1,004 in FY2040). Read as a change of payer only, with no household effect at all, the row would be zero and the fifths that much higher.
 - **Housing stage 2, the latest housing change, nets to +$236 a Q1 household a year over FY2030-39** (+$646 in FY2040) after the S11 cap; D3 now carries it (HOU2, HOU2c).

@@ -4,8 +4,7 @@ Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"
 
 ## 0.12.1 (2026-12-01)
 
-Input hash only: `decided-revenue.csv` gains the classification row for `DEC-2026-12-01-21` (item 7's pricing list, `not_a_source`). No code or interface change.
-- **Results:** no figure moved; only the input hash in the results header changes.
+Provenance only: the household model's D3 inputs (`incidence-rows.csv`, `incidence-phase-in.csv`, `incidence-keys.csv`) changed with the minimum wage's corrected estimate, and the reference results record their hashes. **Results:** every deficit, debt, revenue and spending figure is unchanged; only the input hashes and the model-version headers change.
 
 ## 0.12.0 (2026-12-01)
 

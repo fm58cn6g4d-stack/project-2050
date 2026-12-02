@@ -10,15 +10,15 @@ The share of workers ahead, and the average change a worker unit a year (2026 do
 
 | | Workers ahead | Average a worker unit |
 | --- | --- | --- |
-| **Q1-Q4 workers, A2 (the headline)** | **81.6%** | **+$6,497** |
+| **Q1-Q4 workers, A2 (the headline)** | **81.6%** | **+$6,498** |
 | All workers, the booked test (the old reading, kept as the secondary line) | 57.2% | −$1,938 |
 | All workers, A2 | 65.1% | −$318 |
-| Q1, A2 | 99.4% | +$10,468 |
-| Q2, A2 | 97.0% | +$9,077 |
+| Q1, A2 | 99.4% | +$10,473 |
+| Q2, A2 | 97.0% | +$9,079 |
 | Q3, A2 | 85.6% | +$7,397 |
 | Q4, A2 | 61.1% | +$2,527 |
-| Q5, A2 | 15.7% | −$20,810 |
-| Below 200% of poverty, A2 | 98.8% | +$9,572 |
+| Q5, A2 | 15.7% | −$20,809 |
+| Below 200% of poverty, A2 | 98.8% | +$9,577 |
 
 ### What each A2 item adds, Q1-Q4 workers (average, 2026 dollars a year)
 
@@ -29,7 +29,7 @@ The share of workers ahead, and the average change a worker unit a year (2026 do
 | Worker transition credit | +$714 | as designed (C1) |
 | The narrow C2 credit (working Medicare enrollees) | +$98 | $21.9B |
 | Child benefit (FAM-1) less today's credits | +$911 | 2029 law, 2026 dollars |
-| Minimum wage, kept after taxes and benefits (estimate) | +$480 | $71.3B kept of $94.5B gross |
+| Minimum wage, kept after taxes and benefits (estimate) | +$481 | $71.5B kept of $94.5B gross |
 | Paid leave: expected benefits less contributions | +$229 | $201B of benefits; 1.10% of capped pay |
 | Climate Dividend less the carbon fee's price effect | −$106 | dividend $143B, fee $182B |
 | SS-7.01 fallback payroll rate (E) | −$298 | 0.40 points of capped pay |
@@ -45,8 +45,8 @@ Workers on Medicare with no employer or individual-market coverage face the empl
 | --- | --- | --- |
 | Booked test | 82.5% | +$2,903 |
 | + employer side + FAM-1, before C2 | 69.1% | −$99 |
-| A2, without the narrow C2 | 67.0% | −$278 |
-| **A2, with the narrow C2 (booked)** | **76.0%** | **+$1,380** |
+| A2, without the narrow C2 | 67.0% | −$277 |
+| **A2, with the narrow C2 (booked)** | **76.0%** | **+$1,381** |
 
 ## The 200-250% "Medicaid/CHIP workers" (D3, `DEC-2026-12-01-08`)
 

@@ -214,7 +214,7 @@ def write_d3(R):
         ['min_wage'] + ['%.4f' % x for x in m['key'][0]] + ['%g' % m['key'][1], "The minimum wage's raise kept after taxes and benefits (LAB-4, DEC-2026-12-01-13), an estimate on the 2029 CPS workers with imputed hours (min_wage_household.py)"]))
     for rid, side, label, parts, path in (
             ('MW', 'benefit', 'Minimum wage (LAB-4.01, 4.02): the raise kept after taxes and benefit phase-outs, an estimate (hours imputed, held fixed)', 'min_wage', m['kept']),
-            ('MWc', 'cost', 'Minimum wage (LAB-4): the gross raise, paid 75% in prices and 25% out of profits (labelled split)', 'consumption 0.75*x; capital 0.25*x', m['gross'])):
+            ('MWc', 'cost', 'Minimum wage (LAB-4): the gross raise, paid 75% in prices and 25% out of profits (a working assumption leaning toward prices)', 'consumption 0.75*x; capital 0.25*x', m['gross'])):
         SB._put_line(INPUTS / 'incidence-rows.csv', rid, SB._csv_line(
             ['option', rid, label, side, '%.4f' % (sum(path.values()) / 1000), parts, '',
              'DEC-2026-12-01-13: min_wage_household.py on the 2029 CPS workers, FY2030-39, D3\'s household count; an estimate, not booked in the budget; scenario Q-G']), col=1)
@@ -629,8 +629,10 @@ def markdown(d):
           'is counted net of the 2029 income tax and earned income credit (INC-1\'s childless credit where it applies; no '
           'child-credit phase-in, which FAM-1 ends), the 7.65%% payroll tax, SNAP\'s 16.5%% reduction on earnings after '
           'INC-2.02, assisted rent at 30%% of income and the health contribution with the booked exemption. The gross '
-          'raise is paid 75%% in prices and 25%% out of profits (a labelled split; CBO finds the losses mostly at the '
-          'top, in business income, EV-WRK-450). It books nothing in the budget.', '',
+          'raise is paid 75%% in prices and 25%% out of profits: a working assumption, not sourced, and a deliberate lean '
+          'toward prices, which puts more of the cost on the lower and middle fifths than CBO does (CBO finds the losses '
+          'mostly at the top, in business income, EV-WRK-450); on CBO\'s pattern the bottom four fifths would do '
+          'somewhat better. It books nothing in the budget.', '',
           '| | FY2030 | FY2032 | FY2035 | FY2039 | FY2040 |', '| --- | --- | --- | --- | --- | --- |',
           '| Gross raise, $B (2029 weights) | ' + ' | '.join('%.1f' % m['gross'][y] for y in (2030, 2032, 2035, 2039, 2040)) + ' |',
           '| Kept after taxes and benefits, $B | ' + ' | '.join('%.1f' % m['kept'][y] for y in (2030, 2032, 2035, 2039, 2040)) + ' |',

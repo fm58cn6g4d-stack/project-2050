@@ -2,6 +2,13 @@
 
 Role: the version history of `MOD-household`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.9.0 (2026-12-01)
+
+The minimum wage's estimate, corrected after Codex's second review of #554 (`DEC-2026-12-01-13`); no interface change.
+- **Code:** `min_wage_household.py` takes each worker's raise in each calendar year before blending to fiscal years (blending the floors first missed workers between the old and new floor), and reads the health contribution's 2026-dollar poverty lines against AGI in 2026 dollars. The 75/25 split of who pays is stated as a working assumption leaning toward prices.
+- **Inputs:** the MW and MWc rows, their profiles and the `min_wage` key, rewritten by `household_reconciliation.py --write-d3`.
+- **Results:** the gross raise in FY2030 is $4.1B (was $1.5B); FY2030-39 kept $423B (was $418B). Q-G's D3 moves from +$15,832 / +$13,442 / +$10,848 / +$4,066 / −$70,682 to +$15,836 / +$13,445 / +$10,848 / +$4,064 / −$70,690 (Q1-Q5). No poverty or tax-rate figure moved.
+
 ## 0.8.0 (2026-12-01)
 
 Espen's December 1 answers to the household goal options (`DEC-2026-12-01-05` to `-14`), booked in one tier-3 PR. Data, inputs and one rule change; no interface change.
