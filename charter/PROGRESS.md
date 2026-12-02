@@ -2,7 +2,7 @@
 
 Role: the live status of the plan (`charter/PLAN.md`, section 6): who is working, what is in motion, where each dossier stands, what comes next, known gaps and open questions for Espen. Only the lead edits it, folding in the "For the board" notes from workers' PRs (`DEC-2026-11-12-03`). Status: current. It holds no history: finished work is in Git and the PRs, decisions are in `charter/decisions.md`, and rules are in `charter/STANDARDS.md`.
 
-Updated December 1, 2026 (evening) by the Claude lead session_01UQzgBuUdwPQcHRttN1FE4N.
+Updated December 2, 2026 by the Claude lead `session_01UQzgBuUdwPQcHRttN1FE4N`. The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted.
 
 ## Standing sessions
 
@@ -46,16 +46,19 @@ Updated December 1, 2026 (evening) by the Claude lead session_01UQzgBuUdwPQcHRtt
 
 ## In motion
 
-- **Lead picture (December 1, about 22:40 UTC; lead `session_01UQzgBuUdwPQcHRttN1FE4N`).**
+- **Lead picture (December 2, about 19:45 UTC; lead `session_01UQzgBuUdwPQcHRttN1FE4N`).**
+  - **Merged December 2:** #555 (DEC round `DEC-2026-12-01-15` to `-28`, `DEC-2026-12-02-01` to `-04`), #557 (the F2 levers note), #559 (tier 3, A3 booked: `DEC-2026-12-02-05`, `-06`; merged 19:32 UTC with Espen's label). #558 was closed unmerged, superseded by #559.
+  - **The whole budget after #559:** overall deficit +$56.9B in FY2030 and +$22.3B over FY2029-35 against the pre-A3 main; FY2040 deficit $2,292.1B (4.23% of GDP); public debt 115.9% of GDP in FY2040 and 113.1% in FY2056. General-fund margin FY2030 −$47.3B (a margin, not a surplus). F2 met in every year (thinnest Q4 FY2030 +$133); B3 18.1%; A2 81.6%.
+  - **Process lesson (`DEC-2026-12-02-07`):** #558's fix stalled because a worker's permission check would not push to an approved PR on a go-ahead relayed by the lead. Next time the lead asks Espen to type the OK in the author's own session, and asks Espen before starting any replacement session.
   - **Merged December 1:** #548 (lead handoff), #549 (R24 account trajectory insights and the unification design), #550 (R24.3 first pass), #551 (board), #552 (R24.3b: OMB-to-CBO crosswalk, outcome ids, program groups), #553 (R24.3c: sourced allocations; 76.8%, 87.7% and 89.1% of plan outlays placed by account in FY2030, FY2035 and FY2040), #554 (tier 3, household goals, `DEC-2026-12-01-05` to `-14`; labeled by Espen, merged 22:15 UTC); #556 (tier 3, the minimum-wage follow-up; merged December 2, about 01:20 UTC: D3 Q4 +$4,064, F2's FY2030 Q4 −$570, B3 18.4%, no whole-budget change).
   - **The whole budget after #554:** overall deficit FY2040 $2,291.0B (4.23% of GDP), public debt 115.8% of GDP in FY2040 and 113.0% in FY2056. The general fund is short in FY2035-39 (`DEC-2026-12-01-17` sends it to R07-R17); it is a margin, not a surplus.
-  - **Espen's decision sheet answers (December 1 evening):** recorded as `DEC-2026-12-01-15` to `-28`. Five answers asked for advice first (question 0j); four were confirmed December 2 (`DEC-2026-12-02-01` to `-04`), and F2's lever is being priced.
+  - **Espen's decision sheet answers (December 1 evening):** recorded as `DEC-2026-12-01-15` to `-28`; question 0j closed December 2 (`DEC-2026-12-02-01` to `-06`).
   - **Active sessions** (cap 3):
-    - Household worker `session_01UQzgBuoWkMpSLs38YjKZYk`: pricing F2's three levers (0j (1)) as an analysis note.
+    - None working. Stopped: household worker `session_01UQzgBuoWkMpSLs38YjKZYk` (#557, #558; near its context limit) and A3 v2 worker `session_01UQzgBtWkQVv7XDJGkAKzVh` (#559).
     - Reviewer `session_01UQzgBwHy3UhanMGa3GZNFY`.
   - **Pace:** Espen, December 1 (decision sheet E1): "Keep working slowly through the queue" until the weekly usage reset (about December 7). One worker at a time.
-  - **Scheduled check-ins:** the lead's safety net, a send_later one-shot re-armed every three hours (now `trig_01PBGzYKRaxd9DPtUhTtxk4U`, 00:41 UTC December 2).
-  - **Next bookings queued by the answers:** HLT-4 residency slots to Medicare GME (`-27`); LAB-1's category (`-28`); programs with no row restored to FY2024 real levels or folded in (`-18`); OUT-05's own lines with a one-line-per-account test (`-19`); paid leave's account label from "assumption" to SSA (`-26`).
+  - **Scheduled check-ins:** the lead's safety net, a send_later one-shot re-armed every three hours (now `trig_01Qotz2zsUDR7MSetRhKpupb`, 19:55 UTC December 2).
+  - **Next bookings queued by the answers:** HLT-4 residency slots to Medicare GME (`-27`); LAB-1's category (`-28`); programs with no row restored to FY2024 real levels or folded in (`-18`); OUT-05's own lines with a one-line-per-account test (`-19`); paid leave's account label from "assumption" to SSA (`-26`); refundable credits on CBO's convention and nonrefundable credits as lower receipts (`DEC-2026-12-02-03`, `-04`); a TANF memo (`DEC-2026-12-02-01`). #559's two reviewer nits go with the next clean-power or booking PR: footnote `dossiers/clean-power/6-cost.md` line 22's $7.3B as the general-fund cost net of the transition share, and a test that CLI-5's general-fund residual stays positive in FY2030-39.
   - **Espen's December 1 direction (verbatim):** "I think we need to do several structured reviews of existing dossiers and plan materials, to more comprehensively translate them into the logic and model structure in the explorer. I also think, vice versa, there are insights about our plans that can come from inspecting the account and program level spending trajectories hardwired into the explorer and connecting the dots with project 2050 objectives that maybe haven't been described in programmatic schema yet. In the future I would also like a version of the explorer as an app (maybe an artifact in Claude) that I can edit spending levels over time and plot different combinations as scenarios. Continue developing the tool's logic, integration with the rest of project 2050 workflow and materials, and its features and accuracy. Is there a worls where we should evolve the budget model into something unified with the approps account explorer model? Or at least have a workflow and level of interoperability?" And: "keep working on as much of this as you can get through overnight."
 - **Lead handoff (November 30).** The outgoing lead `session_01UQzgBvwWV1mQ7d8RA8Jnnp` handed over at about 707,000 tokens. What it hands over:
   - **R22 steps 1–4 are done and booked.** #529 booked HLT-1E. #530 added memo 8, #532 the receipt-timing audit, #535 memo G31 and #536 memo G32. **#543 (tier 3, merged December 1 at 03:53 UTC) books Espen's December 1 answers:**
@@ -124,6 +127,7 @@ Updated December 1, 2026 (evening) by the Claude lead session_01UQzgBuUdwPQcHRtt
 
 ## Known gaps
 
+- **Carbon fee start (from #559):** A3 moves the carbon fee's first year to 2031 in the account ledger, the C1 profile and O5 only. The carbon and energy models (`models/tools/energy/`) still use D7's 2030 price, so their emissions and energy results assume a 2030 start.
 - **Immigration (from #313):** `dossiers/immigration/3-design.md`'s proposed shared-rule-3 note needs its first sentence changed (long-term care now narrows too) before it goes into `dossiers/shared-rules.md`.
 - **Secure floor (from S4, #287):**
   - SS-8, the trust funds' stock investment, is booked at zero: how the budget records the purchases (outlays, financing, or returns above Treasury's rate) needs a check of CBO's and OMB's treatment; the Railroad Retirement trust is the nearest precedent.
@@ -173,6 +177,6 @@ Updated December 1, 2026 (evening) by the Claude lead session_01UQzgBuUdwPQcHRtt
 
 0i. **Answered December 1 (evening): `DEC-2026-12-01-25` and `-26`; items 2 and 3 are in 0j.** **From #550 (account mapping), none changes the deficit:** (1) show the single plan gross in the explorer (replaced Medicare/Medicaid money moving into the plan's account; recommended once the health booking exports it)? (2) split refundable credits on CBO's convention (a booking change; start with FAM-1 and CLI-1)? (3) reclassify nonrefundable credits booked as outlays as lower receipts at their next booking? (4) which agency runs paid leave: SSA (assumed), Labor, or a new fund?
 
-0j. **Advice asked for on the decision sheet (December 1 evening). Answered December 2: (2) to (5) as recommended, `DEC-2026-12-02-01` to `-04`; C4 confirmed ("great for C4"). Open: (1) F2's lever.** Espen, December 2: "price the three options for A3 before i choose." The household worker prices the exclusion cap in 2031, the carbon fee in 2031 and leave contributions from January 2031 (benefits from January 2031; contributions now start January 2030), each with the whole budget first, in an analysis note; Espen then chooses.
+0j. **Answered December 2: (1) A3 levers 2 and 3, booked in #559 (`DEC-2026-12-02-05`, `-06`); (2) to (5) as recommended (`DEC-2026-12-02-01` to `-04`).**
 
 Optional: HUD's *2025 Annual Homelessness Assessment Report*, Part 1 (May 2026), would raise housing's 2025 homelessness figures from grade C to A.
