@@ -95,7 +95,7 @@ Budget choice 3 (DEC-2026-11-08-05, `ASM-BILL-WINDOW`): plan totals and the D4 t
 | --- | --- | --- | --- | --- | --- |
 | R1 | 14 | FY2029-2038 | 3622 | 3384 | MOV-29 |
 | R2 | 34 | FY2030-2039 | 4902 | 5751 | none |
-| R3 | 5 | FY2031-2040 | 635 | 483 | none |
+| R3 | 5 | FY2031-2040 | 626 | 483 | none |
 | FLOOR | 30 | FY2029-2038, FY2030-2039 | 16427 | 45211 | none |
 | APPROPS | 12 | FY2029-2038, FY2030-2039 | 541 | 839 | none |
 
@@ -152,7 +152,7 @@ The reconciliation bills, row by row. The Byrd rule bars a reconciliation bill f
 | LAB-9 | R2 | FY2030-2039 | 49.0 | 79.6 |
 | NSC-10 | R2 | FY2030-2039 | 70.0 | 110.5 |
 | AI-4 | R3 | FY2031-2040 | 229.5 | 362.0 |
-| CLI-5 | R3 | FY2031-2040 | 269.9 | 68.9 |
+| CLI-5 | R3 | FY2031-2040 | 260.9 | 68.9 |
 | DEM-17 | R3 | FY2031-2040 | 26.2 | 0.0 |
 | MOV-30 | R3 | FY2031-2040 | 74.3 | 0.0 |
 | SAF-10 | R3 | FY2031-2040 | 35.3 | 52.4 |
