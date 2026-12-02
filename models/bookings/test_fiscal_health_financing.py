@@ -62,8 +62,10 @@ HLT1E = {2030: 98.4, 2031: 19.9}   # R22: the passage-effective health relief on
 R22 = {2030: 56.8, 2031: 12.5, 2032: 11.4, 2033: 11.2, 2034: 11.6, 2035: 41.7}
 # A3 (DEC-2026-12-02-05) on the same general fund: FY2030 loses CX's offset on the carbon fee (11.3 back) and the
 # leave contribution's income-tax offset (7.5 back); CLI-5 loses the fee's transition share (its path, spread over
-# the window); from FY2032 the leave rule's higher rate costs a larger offset. Derived from the inputs' changes
-A3 = {2030: -18.5, 2031: -0.9, 2032: 2.3, 2033: 2.6, 2034: 2.9, 2035: 3.2, 2036: 1.3, 2037: 1.5, 2038: 1.6, 2039: 1.6}
+# the window); from FY2032 the leave rule's higher rate costs a larger offset. Derived from the inputs' changes.
+# DEC-2026-12-02-06: CLI-5's FY2030 transition share ($9.27B) is paid in FY2030 by the general fund, not spread over the
+# window, so FY2030 rises 9.0 and FY2031-39 fall 0.4-1.5 against #558 (was -18.5, -0.9, 2.3, 2.6, 2.9, 3.2, 1.3, 1.5, 1.6, 1.6)
+A3 = {2030: -9.5, 2031: -1.3, 2032: 1.8, 2033: 1.9, 2034: 2.0, 2035: 2.2, 2036: 0.1, 2037: 0.1, 2038: 0.2, 2039: 0.1}
 IMM1_ONBUDGET_FY2040 = 2.1      # I1 A: IMM-1's status line on CBO's on-budget figure, FY2040 (DEC-2026-11-25-27; immigration_booking.py)
 
 
