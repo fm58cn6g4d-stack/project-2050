@@ -31,7 +31,7 @@ bill,SS-1,,out_social_security,,1,special_ss,,,,,"D8 package: net -$4.80T in win
 bill,CLI-1,,out_other_mandatory,,1,gdp,,0.8,0.04,,Clean-energy credits; scale down as deployment saturates after 2039 (estimate)
 bill,CLI-2,,out_other_mandatory,,1,gdp,,,,yes,Dividend is paid from the carbon fee; its 20% remainder funds CLI-5 (counted there)
 bill,CLI-3,,out_disc_nondefense,,2,gdp,,,,,
-bill,CLI-5,,out_other_mandatory,,3,gdp,,0.142316,,,"Net of fee and border revenue; year shape in fiscal-years.csv (clean power booking: the booked base plus memo 1 B's lost transition share); perm fitted so FY2040 is the booked base's, as the add-ons end with the window"
+bill,CLI-5,,out_other_mandatory,,3,gdp,,0.147128,,,"Net of fee and border revenue; year shape in fiscal-years.csv (clean power booking: the booked base plus memo 1 B's lost transition share); perm fitted so FY2040 is the booked base's, as the add-ons end with the window"
 bill,CLI-6,,out_other_mandatory,,1,gdp,,,,,
 bill,CLI-7,,out_other_mandatory,,1,gdp,,,,,
 bill,HOU-1,,out_other_mandatory,,2,gdp,,0.55,,,Component paths in fiscal-components.csv book dossiers/home/6-cost.md section 1.2 line by line (housing fix step 7); aggregate columns retained for reference

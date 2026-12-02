@@ -152,8 +152,16 @@ def booking():
     own = lambda c: round(0.2 * c + rv["C2"][1] + rv["C3"][1], 3)  # noqa: E731
     lost = own(C1_BOOKED[1]) - own(c1[1])
     lost_before = own(C1_BOOKED[1]) - own(r((sum(P["c1"][y] for y in W) + a3) / 1000))   # with FY2030's fee
-    s = lost * 1000 / sum(P["c5"][y] for y in W)
-    c5 = {y: base[y] + P["c5"][y] * s for y in FY}
+    # DEC-2026-12-02-06 (Espen, December 2): the general fund pays CLI-5's FY2030 transition help before the fee starts,
+    # sized to what the program needs that year, not one-for-one with the fee revenue lost. On the booking's split the
+    # transition share finances CLI-5 on C1's year shape (memo 1 B's loss above follows the same shape), and CLI-5's
+    # general-fund residual is positive in every year, so the program used all of FY2030's share: 20% of FY2030's REV-C1
+    # on the booked basis. That is the need, booked in FY2030 itself (Codex's P2 on #558: not spread over the window).
+    # The ledger keeps CLI-5's own financing to $1 billion, so its ten-year change is $10.0B; the $0.7B difference is
+    # rounding, spread on memo 1 B's shape as the booking already does for memo 1 B's own rounding.
+    need = 0.2 * a3
+    s = (lost * 1000 - need) / sum(P["c5"][y] for y in W)
+    c5 = {y: base[y] + P["c5"][y] * s + (need if y == 2030 else 0.0) for y in FY}
     years["CLI-5"] = window(c5)
     perms["CLI-5"] = perm_for(F, B, c5[2039], base[2040], "gdp")
     legacy_gf = r(CLI5_LEGACY_GF + lost, 6)
@@ -205,7 +213,8 @@ def booking():
                   acp_kept_window=mid, acp_kept_fy2040=kept[2040],
                   cli4r_window=sum(rq[y] for y in W), cli4r_ledger_window=mid4 * 1000, cli4r_fy2040=rq[2040], cli4r_hi_window=sum(rq_hi[y] for y in W),
                   cli4r_hi_fy2040=rq_hi[2040], c1_window=c1[1], cx_window=revenue["CX"][1], transition_fy2040=P["ts"][2040],
-                  a3_c1_fy2030=a3, a3_change_window=(-OFFSET * a3 + (lost - lost_before) * 1000))
+                  a3_c1_fy2030=a3, a3_cli5_fy2030=need, a3_rounding_window=(lost - lost_before) * 1000 - need,
+                  a3_change_window=(-OFFSET * a3 + (lost - lost_before) * 1000))
     fy2040 = dict(CX=cx[2040], **{"CLI-5": base[2040] + delta[2040]}, **{"CLI-10": 0.0},
                   **{"CLI-5H": P["bills"][2040], "CLI-11": P["g7"][2040], "C1T": P["ts"][2040],
                      "C3A": acp[2040], "CLI-3A": 0.0, "CXA": -OFFSET * acp[2040], "CLI-4R": rq[2040]})
