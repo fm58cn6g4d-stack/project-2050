@@ -14,7 +14,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent)]
 import f2_levers as F  # noqa: E402
 
 R = F.compute()
-CASES, FUND0, FUND3, HH, TOT = R
+CASES, FUND0, FUND3, HH, TOT, B3 = R
 
 
 class Levers(unittest.TestCase):

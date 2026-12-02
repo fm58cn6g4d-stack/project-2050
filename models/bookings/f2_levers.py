@@ -85,6 +85,37 @@ def households(fund0, fund3):
     return {'L1': zero, 'L2': l2, 'L3': l3}, tot
 
 
+def b3(fund0, fund3):
+    """B3's metric (household_distribution.py, Q-G, the FY2030-39 average against FY2034-35 income) re-run with the
+    lever's rows re-timed: {lever: (% losing more than 2%, % losing)}."""
+    import household_distribution as HD
+    r0 = {r['year']: r['receipts'] for r in fund0}
+    r3 = {r['year']: r['receipts'] for r in fund3}
+    weight = {'L2': {r: {y: (0.0 if y == 2030 else 1.0) for y in DECADE} for r in CARBON_ROWS},
+              'L3': {r: {y: r3[y] / r0[y] for y in DECADE} for r in LEAVE_ROWS}}
+    weight['L2+L3'] = dict(weight['L2'], **weight['L3'])
+    orig = HD.setup
+    out = {}
+    for k in ('booked', 'L2', 'L3', 'L2+L3'):
+        def setup(k=k):
+            D, opts, drop, rows, *rest = orig()
+            amt = {r[0]: r[3] for r in D.ROWS}
+            amt.update({o: v[1] for o, v in D.OPTIONS.items()})
+            for rid, wy in weight.get(k, {}).items():
+                fr = {y: D.annual_fraction(rid, amt[rid], y) for y in DECADE}
+                ratio = sum(fr[y] * wy[y] for y in DECADE) / sum(fr.values())
+                rows[rid] = dict(rows[rid], parts=[(key, tn * ratio) for key, tn in rows[rid]['parts']])
+            return (D, opts, drop, rows, *rest)
+        HD.setup = setup
+        try:
+            v = HD.build()['sub'][(HD.B3_GROUP, 'Q1-Q4')]
+        finally:
+            HD.setup = orig
+        out[k] = (v['lose2'], v['lose'])
+    out['L1'] = out['booked']
+    return out
+
+
 def combine(*ds):
     return {y: {g: sum(d[y][g] for d in ds) for g in Q} for y in DECADE}
 
@@ -94,14 +125,14 @@ def compute():
     hh, tot = households(fund0, fund3)
     hh['L2+L3'] = combine(hh['L2'], hh['L3'])
     cases['L2+L3'] = cases['L3']                        # lever 2 is deficit-neutral (matched): the combination is L3's
-    return cases, fund0, fund3, hh, tot
+    return cases, fund0, fund3, hh, tot, b3(fund0, fund3)
 
 
 def ceiling_year(fund):
     return next(r['year'] for r in fund if r['rate'] >= 1.1 - 1e-9)
 
 
-def note(cases, fund0, fund3, hh, tot):
+def note(cases, fund0, fund3, hh, tot, b3s):
     B = cases['booked']
     names = {'L1': '1. Exclusion cap from 2031', 'L2': '2. Carbon fee from 2031', 'L3': '3. Leave contributions from January 2031',
              'L2+L3': 'Levers 2 and 3 together'}
@@ -220,10 +251,10 @@ def note(cases, fund0, fund3, hh, tot):
     for k in names:
         w('| %s | ' % names[k] + ' | '.join(money(avg(k, g)) for g in Q) + ' |')
     w('')
-    w('- **B3** (FY2035): levers 1 and 2 leave it unchanged. Under lever 3 the leave rate in FY2035 is %.2f%% rather '
-      'than %.2f%%, so B3 moves slightly the wrong way (estimated, not re-run; 0.1%% of wages is well under its 2%% '
-      'threshold).'
-      % (next(r['rate'] for r in fund3 if r['year'] == 2035), next(r['rate'] for r in fund0 if r['year'] == 2035)))
+    w('B3 (`DEC-2026-12-01-06`): working-age households without children in Q1-Q4 losing more than 2%% of income '
+      '(FY2030-39 average against FY2034-35 income; goal: no more than 10%%), re-run with each lever\'s rows re-timed: '
+      'booked %.1f%%; %s.' % (b3s['booked'][0], '; '.join('%s %.1f%%' % (names[k], b3s[k][0]) for k in names)))
+    w('')
     w('- **A2** (FY2040): unchanged by every lever (the leave rate is at its 1.10% ceiling in FY2040 either way).')
     w('')
     w('## Interactions and feasibility')
