@@ -39,16 +39,16 @@ The last column is the total broad-tier rate required under this static tax-yiel
 | 2030 | 6534 | 7364 | 7447 | 9598 | 1456 | 2151 | 109.3% |
 | 2035 | 7898 | 8732 | 12751 | 14873 | 1925 | 2122 | 111.8% |
 | 2039 | 9294 | 10409 | 15530 | 18138 | 2338 | 2608 | 115.9% |
-| 2045 | 11831 | 13205 | 20326 | 22862 | 2964 | 2536 | 115.3% |
-| 2056 | 17910 | 20097 | 30881 | 34423 | 4311 | 3543 | 113.1% |
+| 2045 | 11831 | 13205 | 20327 | 22863 | 2964 | 2536 | 115.3% |
+| 2056 | 17910 | 20097 | 30882 | 34424 | 4311 | 3543 | 113.1% |
 
 Totals above are $B, not $T. The audit CSV exposes every increment and matched gross-up. Internal fund grants do not appear as new external resources.
 
 | Household diagnostic, FY2039 annual net $/household | Q1 | Q2 | Q3 | Q4 | Q5 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| mixed | 11,240 | 7,586 | 2,651 | -4,279 | -75,661 |
-| larger_payroll | 11,168 | 7,370 | 2,267 | -4,521 | -70,777 |
-| mixed_larger_credit | 14,098 | 10,851 | 6,135 | -2,233 | -87,222 |
+| mixed | 11,240 | 7,586 | 2,651 | -4,279 | -75,660 |
+| larger_payroll | 11,168 | 7,370 | 2,267 | -4,521 | -70,776 |
+| mixed_larger_credit | 14,098 | 10,851 | 6,136 | -2,233 | -87,222 |
 
 These are approximate quintile averages including modeled benefits, not a D3 certification or guarantees for individual households. See the assumptions and limits in the assessment.
 

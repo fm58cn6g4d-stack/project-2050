@@ -31,7 +31,7 @@ The share of workers ahead, and the average change a worker unit a year (2026 do
 | Child benefit (FAM-1) less today's credits | +$911 | 2029 law, 2026 dollars |
 | Minimum wage, kept after taxes and benefits (estimate) | +$481 | $71.5B kept of $94.5B gross |
 | Paid leave: expected benefits less contributions | +$229 | $201B of benefits; 1.10% of capped pay |
-| Climate Dividend less the carbon fee's price effect | −$105 | dividend $143B, fee $181B |
+| Climate Dividend less the carbon fee's price effect | −$104 | dividend $143B, fee $181B |
 | SS-7.01 fallback payroll rate (E) | −$298 | 0.40 points of capped pay |
 | VAT less its rebate, and the top-end sources | −$937 | in the booked test |
 

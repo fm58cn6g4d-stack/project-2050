@@ -4,8 +4,8 @@ Role: the version history of `MOD-household`, newest first, one entry per versio
 
 ## 0.11.0 (2026-12-02)
 
-Model sync after A3 (`DEC-2026-12-02-05`): the D3 report's by-year text said leave contributions start in 2030 and that starting the carbon fee and leave contributions in 2031 was undecided. It now says both start in January 2031, as booked in 0.10.0. Report text only; no code path, input or interface change.
-- **Results:** no figure moved. D3 (Q-G, FY2030-39 average) stays +$15,827 / +$13,447 / +$10,861 / +$4,089 / −$70,648 (Q1-Q5); F2's thinnest year stays Q4 in FY2030 at +$133.
+Model sync after A3 (`DEC-2026-12-02-05`): the D3 report's by-year text said leave contributions start in 2030 and that starting the carbon fee and leave contributions in 2031 was undecided. It now says both start in January 2031, as booked in 0.10.0. The snapshot ledger follows the budget model's 0.15.0 rebooking (CLI-1, CLI-5, CLI-9, CLI-2O and CXP move by $0.1B or less over ten years), and the household PH3 row (CLI-1's FY2038-39 hold) is rewritten from it ($14.1B, was $14.2B). No code path or interface change.
+- **Results:** the headlines don't move. D3 (Q-G, FY2030-39 average) stays +$15,827 / +$13,447 / +$10,861 / +$4,089 / −$70,648 (Q1-Q5); F2's thinnest year stays Q4 in FY2030 at +$133. A few legacy-key cells move by $1 (scenario Q's Q4 −$42, was −$41).
 
 ## 0.10.1 (2026-12-02)
 
