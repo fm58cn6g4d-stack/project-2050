@@ -34,7 +34,7 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | C41 | D3 | 60.0 | 0.0 | 7.3 | 0.0 |
 | C43 | D3 | 180.0 | 0.0 | 22.6 | 0.0 |
 | CB1 | D3 | −141.5 | 0.0 | — | 0.0 |
-| CLI-1 | D3 | 0.0 | 756.6 | 0.0 | 45.7 |
+| CLI-1 | D3 | 0.0 | 756.5 | 0.0 | 45.8 |
 | CLI-11 | D3 | 0.0 | 14.0 | 0.0 | 0.7 |
 | CLI-5L | D3 | 0.0 | 7.2 | 0.0 | 1.9 |
 | CLI-5W | D3 | 0.0 | 84.0 | 0.0 | 0.0 |
@@ -114,7 +114,7 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | Settlement S09: Crop insurance reform (REV-SC3) | D3 | 0.0 | −42.9 | 0.0 | −5.0 |
 | Settlement S10: Like-kind exchanges ended beyond the booked $500K cap | D3 | 40.0 | 0.0 | 4.9 | 0.0 |
 | Settlement S11: Housing stage 2 (HOU-4D.01) a capped program, not a right, shaped on enrollment | D3 | 0.0 | −40.7 | 0.0 | −18.6 |
-| Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39 | D3 | 0.0 | −47.2 | 0.0 | 0.0 |
+| Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39 | D3 | 0.0 | −47.1 | 0.0 | 0.0 |
 | Settlement S18: The health contribution's exemption moved to 200%-300% of poverty (D3) | D3 | −135.4 | 0.0 | −26.7 | 0.0 |
 | Settlement S19: The worker transition credit extended to working Medicare enrollees (narrow C2) | D3 | 0.0 | 81.2 | 0.0 | 21.9 |
 | housing_extra | D3 | 0.0 | 115.0 | 0.0 | 39.5 |
@@ -132,7 +132,7 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | Settlement S14: An AGI surtax of 2 points above $100K/$200K (G19 B's step, kept in G24 B), from FY2040 | TIMING | 0.0 | 0.0 | 190.0 | 0.0 |
 | Settlement S15: A broad VAT at 2.88% from FY2035 (two-year phase-in), net of the income and payroll offset | TIMING | 1,057.2 | 0.0 | 260.1 | 0.0 |
 | Settlement S16: The VAT rebate, $150 an adult a point (2040 dollars), phased out over $60-80K / $120-160K of AGI (G30) | TIMING | 0.0 | 299.7 | 0.0 | 73.7 |
-| CLI-2O | CONVENTION | 0.0 | −83.9 | 0.0 | 0.1 |
+| CLI-2O | CONVENTION | 0.0 | −83.6 | 0.0 | 0.3 |
 | CX | CONVENTION | −295.0 | 0.0 | −42.3 | 0.0 |
 | CXA | CONVENTION | −39.8 | 0.0 | −10.1 | 0.0 |
 | CXP | CONVENTION | −23.2 | 0.0 | 0.5 | 0.0 |
@@ -161,7 +161,7 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | CLI-7C | PUBLIC | 0.0 | 3.4 | 0.0 | 0.4 |
 | CLI-7K | PUBLIC | 0.0 | 112.5 | 0.0 | 0.0 |
 | CLI-7N | PUBLIC | 0.0 | 2.2 | 0.0 | 0.0 |
-| CLI-9 | PUBLIC | 0.0 | 109.5 | 0.0 | 20.5 |
+| CLI-9 | PUBLIC | 0.0 | 108.8 | 0.0 | 20.4 |
 | CRT-20.01 | PUBLIC | 0.0 | 5.0 | 0.0 | 0.7 |
 | CRT-P1 | PUBLIC | 0.0 | 10.0 | 0.0 | 1.3 |
 | DEM-1 | PUBLIC | 0.0 | 10.0 | 0.0 | 1.2 |
@@ -246,7 +246,7 @@ Where D3 / booked is off by more than 5%:
 | Housing stage 2 (HOU-4D.01), as booked (`HOU2`) | benefit | 115.0 | 39.5 | `housing` | The latest housing change: no D3 row, as booked or capped |
 | Housing stage 2 capped, not a right (settlement S11) (`HOU2c`) | benefit | −40.7 | −18.6 | `housing` | Negative: fewer awards |
 | The states' long-term care payment at 100% (S05): the state relief D3's H9 implies, returned (`LTCs`) | benefit | −605.3 | −148.1 | `state_tax` | H9 is the federal net cost of HLT-9, which nets the states' payment at 50%: the other half of their former spending was relief to state budgets. S05 returns it to the Treasury. Care does not change; state budgets lose the relief, so it is keyed on state income taxes paid (CPS, measured) |
-| Clean-energy credits held in FY2038-39 (PH-3, S17): the household 30% (`PH3`) | benefit | −14.2 | 0.0 | `hh_clean` | E1h is 30% of CLI-1 before the hold |
+| Clean-energy credits held in FY2038-39 (PH-3, S17): the household 30% (`PH3`) | benefit | −14.1 | 0.0 | `hh_clean` | E1h is 30% of CLI-1 before the hold |
 | IRS enforcement as booked: the yield allowance and the hiring lag (`IRSa`) | cost | −266.1 | −34.2 | `enforcement` | D3's G8 is the ledger's $0.4T before them |
 | AI-4 as booked after the capacity trim (60% kept) (`AI4a`) | benefit | −80.0 | −11.8 | `workers_ai` | D3's E12 is the ledger's $0.2T; the adopted trim keeps $0.12T |
 | Clean electricity standard's capped payments (C3A), passed to electricity users (`CES`) | cost | 163.0 | 41.5 | `energy` | Gross; its income-tax offset (CXA) is a scoring convention |
@@ -325,7 +325,7 @@ Who gains and who pays for LAB-4.01's steps ($9.50 in January 2030 to $17.00 in 
 | PH3 | +$0 | +$0 | +$0 | +$0 | +$0 |
 | IRSa | +$23 | +$45 | +$68 | +$91 | +$906 |
 | AI4a | −$58 | −$97 | −$109 | −$86 | −$39 |
-| CES | −$151 | −$206 | −$275 | −$330 | −$412 |
+| CES | −$151 | −$206 | −$274 | −$329 | −$411 |
 | LKE | −$2 | −$3 | −$6 | −$13 | −$137 |
 | CROP | −$2 | −$3 | −$7 | −$13 | −$141 |
 | LAB10 | +$69 | +$116 | +$130 | +$102 | +$46 |

@@ -6,7 +6,7 @@
 
 **How Project 2050's climate policy is represented.**
 
-- **REV-C1 (D7, price revised Oct 26):** $25 a ton in 2030 rising in D7's original equal steps through 2032 ($46), then in equal steps to $150 in 2037, then 5% a year (nominal). CO2 from coal, natural gas and non-road petroleum; gasoline and diesel are outside it, priced only by Moving America's fuel-tax steps (from the transportation model), and half of other transport fuel is treated as exempt diesel (estimate). No ratchet (REV-C1C is an option). 80% returned equally per adult (CLI-2A: adults 18 and over, adult dependents included; children are covered by FAM-1).
+- **REV-C1 (D7, price revised Oct 26; first charged in January 2031, DEC-2026-12-02-05):** D7's path, which starts from $25 a ton in 2030, so the first charge is $36 a ton in 2031, rising in D7's original equal steps through 2032 ($46), then in equal steps to $150 in 2037, then 5% a year (nominal). CO2 from coal, natural gas and non-road petroleum; gasoline and diesel are outside it, priced only by Moving America's fuel-tax steps (from the transportation model), and half of other transport fuel is treated as exempt diesel (estimate). No ratchet (REV-C1C is an option). 80% returned equally per adult (CLI-2A: adults 18 and over, adult dependents included; children are covered by FAM-1).
 - **CLI-1A:** the model's restored credit set (the IRA's credits with bonus adders, from 2030, ten years for consumer credits).
 - **CLI-3A:** a tradable-credit Clean Energy Standard, 80% clean electricity by 2035 on a straight path from the 2029 share, held there after. Fossil output must buy credits; the credit price moves each year toward the level that meets the path and is capped at an alternative compliance payment of $40/MWh (2025 dollars; estimate, CLI-3A sets no figure).
 - **CLI-4A:** the model's standards: vehicle rules as a soft floor on electric sales (25% of cars in 2032, 50% in 2037, 67% in 2040, 100% by 2050; trucks to 65%), unabated coal out by 2040, new baseload gas needing capture from 2033.
@@ -22,23 +22,23 @@ Energy CO2 below 2005 (EIA's 2005 level, 5,999 Mt), net greenhouse gases below 2
 | --- | --- | --- | --- |
 | Current law (with the stipulated 2026-28 permitting deal) | 24% / 29% / 34% / 43% | 29% / 43% | 58% / 84% |
 | + Moving America's fuel-tax steps (no carbon fee) | 24% / 29% / 34% / 44% | 29% / 44% | 58% / 84% |
-| + REV-C1 on D7's path, road fuels exempt (the fee alone) | 31% / 39% / 47% / 56% | 39% / 56% | 73% / 97% |
-| + CLI-1 restored clean-energy credits | 31% / 42% / 52% / 60% | 42% / 60% | 75% / 97% |
-| + CLI-3 Clean Energy Standard (80% by 2035) | 31% / 42% / 52% / 60% | 42% / 60% | 75% / 97% |
-| + CLI-4 vehicle and power standards | 31% / 42% / 53% / 65% | 42% / 65% | 75% / 97% |
-| + CLI-5 Weatherization heat pumps and CLI-6 grid statute | 31% / 42% / 54% / 66% | 42% / 66% | 75% / 97% |
-| + REV-C3 methane fee (the IRA charge reinstated, $1,200 a ton of methane in 2030 to $1,500 from 2032, with a certified leak-prevention exemption): **the decided package** | 31% / 42% / 54% / 66% | 44% / 67% | 75% / 97% |
-| Option: + a funded federal grid build-out (CLI-10's public builder, as the model's grid program) | 31% / 44% / 56% / 66% | 46% / 68% | 81% / 98% |
-| Option: + an advanced nuclear program (CLI-9's reactor fleet order, as the model's nuclear program) | 31% / 42% / 54% / 66% | 44% / 68% | 76% / 98% |
-| Package with the border adjustment switched on (sizes REV-C2) | 31% / 42% / 54% / 66% | 44% / 67% | 75% / 97% |
-| Package with the methane fee on every covered facility (no certification exemption) | 31% / 42% / 54% / 66% | 43% / 67% | 75% / 97% |
-| Package with the methane fee on the IRA's own base (intensity thresholds and exemptions kept) | 31% / 42% / 54% / 66% | 42% / 66% | 75% / 97% |
-| Package with the methane fee at three times the carbon fee per ton CO2e (methane's 20-year warming potential), an option | 31% / 42% / 54% / 66% | 43% / 67% | 75% / 97% |
-| Package with landfills added to the methane fee | 31% / 42% / 54% / 66% | 44% / 68% | 75% / 97% |
-| Package with the carbon fee extended to industrial process CO2 and N2O (an option) | 31% / 42% / 54% / 66% | 44% / 68% | 75% / 97% |
-| Package with road fuels priced at the fee too (REV-C1D-style convergence from 2030) | 31% / 43% / 54% / 66% | 44% / 68% | 75% / 97% |
-| Package without the CES (to show what CLI-3 does on top of the rest) | 31% / 42% / 53% / 66% | 44% / 67% | 75% / 97% |
-| Package with the fee repealed from 2033 (the durability test: credits, CES and standards carry on) | 28% / 38% / 48% / 56% | 40% / 58% | 73% / 93% |
+| + REV-C1 on D7's path, road fuels exempt (the fee alone) | 30% / 39% / 47% / 56% | 39% / 56% | 73% / 97% |
+| + CLI-1 restored clean-energy credits | 30% / 42% / 52% / 60% | 42% / 60% | 75% / 97% |
+| + CLI-3 Clean Energy Standard (80% by 2035) | 30% / 41% / 52% / 60% | 42% / 60% | 75% / 97% |
+| + CLI-4 vehicle and power standards | 30% / 42% / 53% / 65% | 42% / 65% | 75% / 97% |
+| + CLI-5 Weatherization heat pumps and CLI-6 grid statute | 30% / 42% / 54% / 66% | 42% / 66% | 75% / 98% |
+| + REV-C3 methane fee (the IRA charge reinstated, $1,200 a ton of methane in 2030 to $1,500 from 2032, with a certified leak-prevention exemption): **the decided package** | 30% / 42% / 54% / 66% | 44% / 68% | 75% / 98% |
+| Option: + a funded federal grid build-out (CLI-10's public builder, as the model's grid program) | 30% / 44% / 56% / 66% | 46% / 68% | 81% / 98% |
+| Option: + an advanced nuclear program (CLI-9's reactor fleet order, as the model's nuclear program) | 30% / 42% / 54% / 66% | 44% / 68% | 76% / 98% |
+| Package with the border adjustment switched on (sizes REV-C2) | 30% / 42% / 54% / 66% | 44% / 68% | 75% / 98% |
+| Package with the methane fee on every covered facility (no certification exemption) | 30% / 42% / 54% / 66% | 43% / 67% | 75% / 98% |
+| Package with the methane fee on the IRA's own base (intensity thresholds and exemptions kept) | 30% / 42% / 54% / 66% | 42% / 66% | 75% / 98% |
+| Package with the methane fee at three times the carbon fee per ton CO2e (methane's 20-year warming potential), an option | 30% / 42% / 54% / 66% | 43% / 67% | 75% / 98% |
+| Package with landfills added to the methane fee | 30% / 42% / 54% / 66% | 44% / 68% | 75% / 98% |
+| Package with the carbon fee extended to industrial process CO2 and N2O (an option) | 30% / 42% / 54% / 66% | 44% / 68% | 75% / 98% |
+| Package with road fuels priced at the fee too (REV-C1D-style convergence from 2030) | 30% / 43% / 54% / 66% | 44% / 68% | 75% / 97% |
+| Package without the CES (to show what CLI-3 does on top of the rest) | 30% / 42% / 53% / 66% | 44% / 67% | 75% / 97% |
+| Package with the fee repealed from 2033 (the durability test: credits, CES and standards carry on) | 26% / 38% / 48% / 56% | 40% / 58% | 72% / 93% |
 | The model's own design ($40 a ton in 2030 + $8 a year real, ratchet, wider coverage, 90% dividend; no companion measures) | 29% / 38% / 47% / 60% | 40% / 62% | 69% / 96% |
 
 **Uncertainty** (120 draws over the model's uncertain inputs; 10th-90th percentile): the decided package gives 40%-43% below 2005 in 2035 and 64%-67% in 2050 (the fee alone: 37%-40% and 53%-57%). These bands vary the model's inputs only; the disagreement between published models is wider, so treat them as a floor on the uncertainty.
@@ -47,42 +47,42 @@ Energy CO2 below 2005 (EIA's 2005 level, 5,999 Mt), net greenhouse gases below 2
 
 | Year | Power | Transport | Industry | Buildings |
 | --- | --- | --- | --- | --- |
-| 2030 | 862 (-364) | 1,783 (-13) | 947 (-33) | 555 (-13) |
-| 2035 | 526 (-485) | 1,607 (-107) | 861 (-141) | 490 (-62) |
-| 2040 | 202 (-597) | 1,373 (-249) | 776 (-254) | 432 (-105) |
-| 2050 | 62 (-288) | 925 (-548) | 701 (-385) | 364 (-144) |
+| 2030 | 904 (-322) | 1,786 (-10) | 953 (-27) | 557 (-12) |
+| 2035 | 526 (-484) | 1,606 (-107) | 863 (-139) | 491 (-61) |
+| 2040 | 202 (-597) | 1,373 (-249) | 777 (-253) | 432 (-105) |
+| 2050 | 58 (-293) | 925 (-548) | 702 (-385) | 364 (-144) |
 
-**The Clean Energy Standard (CLI-3).** With everything else in the package the clean share reaches 75% in 2035 against the 80% target, and first meets it in 2037. The credit price sits at the payment cap in 2032-2037, so suppliers pay the alternative compliance payment instead: about $0.05T in 2030-39 (CLI-3 sends it to CLI-5's low-income energy lines). The limit is grid access, not price: wind and solar can be connected only as fast as transmission allows (the model's sourced pipeline), which matches the durability session's warning that 80% by 2035 needs about 150 GW a year of clean builds. On top of everything else the CES changes power CO2 by +7 Mt in 2035 and -17 Mt in 2040: the fee and credits already push clean building to the grid limit, so with the fee in place the standard mostly sets a floor. Its value is durability: if the fee were repealed in 2033, the credits, standard and rules alone would still give 73% clean electricity in 2035 and 90% in 2040, and energy CO2 48% below 2005 in 2040 against the package's 54% (row above).
+**The Clean Energy Standard (CLI-3).** With everything else in the package the clean share reaches 75% in 2035 against the 80% target, and first meets it in 2037. The credit price sits at the payment cap in 2032-2037, so suppliers pay the alternative compliance payment instead: about $0.05T in 2030-39 (CLI-3 sends it to CLI-5's low-income energy lines). The limit is grid access, not price: wind and solar can be connected only as fast as transmission allows (the model's sourced pipeline), which matches the durability session's warning that 80% by 2035 needs about 150 GW a year of clean builds. On top of everything else the CES changes power CO2 by +7 Mt in 2035 and -16 Mt in 2040: the fee and credits already push clean building to the grid limit, so with the fee in place the standard mostly sets a floor. Its value is durability: if the fee were repealed in 2033, the credits, standard and rules alone would still give 72% clean electricity in 2035 and 89% in 2040, and energy CO2 48% below 2005 in 2040 against the package's 54% (row above).
 
-**The road-fuel exemption.** Pricing gasoline and diesel at the fee from 2030, on top of the package, would cut energy CO2 by a further 41 Mt in 2035 and 31 Mt in 2050: 0.8 Gt over 2030-50 against the package's 21.7 Gt below current law, about 3% more. With the vehicle standards in place the pump price adds little, as the durability session found. Moving America's fuel steps reach about $23 a ton (2025 dollars) by 2035 and $52 by 2046, against the fee's $87 and $147. The exemption gives up about $1.21T of receipts in 2030-39 (all on-road and most other diesel and gasoline; the revenue file's $0.27T was for the narrower REV-C1E).
+**The road-fuel exemption.** Pricing gasoline and diesel at the fee from 2030, on top of the package, would cut energy CO2 by a further 42 Mt in 2035 and 26 Mt in 2050: 0.8 Gt over 2030-50 against the package's 21.6 Gt below current law, about 3% more. With the vehicle standards in place the pump price adds little, as the durability session found. Moving America's fuel steps reach about $23 a ton (2025 dollars) by 2035 and $52 by 2046, against the fee's $87 and $147. The exemption gives up about $1.17T of receipts in 2030-39 (all on-road and most other diesel and gasoline; the revenue file's $0.27T was for the narrower REV-C1E).
 
 ## Receipts and the dividend
 
-**REV-C1 (the domestic fee), on the decided package.** About **$2.00T** in 2030-39 (10th-90th percentile $1.92-2.14T), against the ledger's $1.16T (range $1.00-1.28T, estimate), which since clean power's booking prices power plants and large industry only (memo 1 B; dossiers/clean-power/6-cost.md part 6), where this model prices the legacy economy-wide fee. The fee alone would raise $2.10T; the companion measures shrink its base by $0.10T. Because the model cuts emissions more slowly in the first decade than the large published models, its receipts sit toward the high side; a faster-responding model would land lower. The dividend (80%) is $1.60T and the transition share $0.40T.
+**REV-C1 (the domestic fee), on the decided package.** About **$1.93T** in 2030-39 (10th-90th percentile $1.86-2.07T), against the ledger's $1.16T (range $1.00-1.28T, estimate), which since clean power's booking prices power plants and large industry only (memo 1 B; dossiers/clean-power/6-cost.md part 6), where this model prices the legacy economy-wide fee. The fee alone would raise $2.04T; the companion measures shrink its base by $0.10T. Because the model cuts emissions more slowly in the first decade than the large published models, its receipts sit toward the high side; a faster-responding model would land lower. The dividend (80%) is $1.55T and the transition share $0.39T.
 
 | Year | Fee ($/t, nominal) | Receipts ($B, nominal) | Energy CO2 (Mt) | Clean electricity | Dividend per adult ($, nominal) | Couple |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2030 | 25 | 66 | 4,148 | 56% | 195 | 390 |
-| 2031 | 36 | 91 | 4,030 | 59% | 268 | 536 |
-| 2032 | 46 | 114 | 3,902 | 63% | 334 | 669 |
-| 2033 | 67 | 158 | 3,765 | 67% | 463 | 925 |
-| 2034 | 88 | 198 | 3,626 | 71% | 578 | 1,157 |
-| 2035 | 109 | 234 | 3,483 | 75% | 681 | 1,362 |
-| 2036 | 129 | 264 | 3,333 | 79% | 769 | 1,538 |
-| 2037 | 150 | 291 | 3,181 | 82% | 845 | 1,690 |
-| 2038 | 158 | 290 | 3,038 | 86% | 843 | 1,685 |
-| 2039 | 165 | 291 | 2,906 | 88% | 844 | 1,687 |
-| 2040 | 174 | 292 | 2,783 | 91% | 847 | 1,695 |
-| 2045 | 222 | 341 | 2,404 | 94% | 984 | 1,968 |
-| 2050 | 283 | 397 | 2,053 | 97% | 1,141 | 2,281 |
+| 2030 | 0 | 0 | 4,199 | 56% | 0 | 0 |
+| 2031 | 36 | 91 | 4,037 | 59% | 269 | 538 |
+| 2032 | 46 | 114 | 3,907 | 63% | 335 | 671 |
+| 2033 | 67 | 158 | 3,769 | 67% | 464 | 927 |
+| 2034 | 88 | 198 | 3,630 | 71% | 579 | 1,159 |
+| 2035 | 109 | 234 | 3,486 | 75% | 682 | 1,364 |
+| 2036 | 129 | 265 | 3,335 | 79% | 770 | 1,540 |
+| 2037 | 150 | 291 | 3,182 | 82% | 846 | 1,692 |
+| 2038 | 158 | 290 | 3,039 | 86% | 843 | 1,686 |
+| 2039 | 165 | 291 | 2,908 | 88% | 844 | 1,689 |
+| 2040 | 174 | 293 | 2,784 | 91% | 848 | 1,696 |
+| 2045 | 222 | 341 | 2,403 | 94% | 983 | 1,967 |
+| 2050 | 283 | 396 | 2,049 | 98% | 1,137 | 2,275 |
 
-By source, 2030-39: industry $0.82T, buildings $0.47T, power $0.44T, non-road transport $0.27T. Industry is the largest base because its abatement (efficiency, capture, electric heat) comes slowly; power is smaller because coal leaves quickly. Receipts keep rising after 2039 because the price (5% a year) rises faster than emissions fall. The per-adult dividend uses CBO's population path (the model's), with adults 77% of it.
+By source, 2030-39: industry $0.80T, buildings $0.45T, power $0.42T, non-road transport $0.26T. Industry is the largest base because its abatement (efficiency, capture, electric heat) comes slowly; power is smaller because coal leaves quickly. Receipts keep rising after 2039 because the price (5% a year) rises faster than emissions fall. The per-adult dividend uses CBO's population path (the model's), with adults 77% of it.
 
-**REV-C2 (the border adjustment).** With the border adjustment on at the same price, the model nets about **$0.053T** in 2030-39: charges on the embodied carbon of covered imports (284 Mt, with a 15% credit for carbon prices paid abroad) less rebates on exports (211 Mt), which nearly offset each other. The ledger carries $0.03T (estimate, scaled from a combined border-and-methane figure). The model's border inputs are partly judgment (see `legacy/sources/climate-border-adjustment-model-notes.md`).
+**REV-C2 (the border adjustment).** With the border adjustment on at the same price, the model nets about **$0.052T** in 2030-39: charges on the embodied carbon of covered imports (284 Mt, with a 15% credit for carbon prices paid abroad) less rebates on exports (211 Mt), which nearly offset each other. The ledger carries $0.03T (estimate, scaled from a combined border-and-methane figure). The model's border inputs are partly judgment (see `legacy/sources/climate-border-adjustment-model-notes.md`).
 
-**REV-C3 (the methane fee).** The IRA's methane charge (the Waste Emissions Charge, Clean Air Act sec. 136) was the first federal fee on a greenhouse gas: $900 a ton of methane in its first year, $1,200 in its second and $1,500 from its third, not indexed, on oil and gas facilities above 25,000 t CO2e, charged only on methane above an intensity threshold and waived once EPA's sec. 111 methane standards (leak detection and repair, limits on venting and flaring) were in effect in every state. Congress repealed EPA's rule for it in March 2025 (P.L. 119-2) and the 2025 reconciliation law delayed the charge to 2034 (P.L. 119-21; CRS R48906, April 2026). REV-C3 reinstates it from 2030 at $1,200 a ton of methane, rising to $1,500 by 2032 (about $54 a ton of CO2e), on all methane at facilities above the 25,000-ton threshold (about 85% of the sector's methane, estimate), with no intensity threshold. It keeps the IRA's structure of a fee with a way out, made facility by facility: a facility is exempt for a year if it certifies, on an independent audit and measurement-based reporting, that it meets the leak-prevention standards; a super-emitter event or a failed audit ends the exemption. The model assumes 20% of covered methane is at certified facilities in 2030 and 80% by 2035, and that certification cuts a facility's methane by 75% (estimates; EPA put its 2024 standards at nearly 80%). It raises about **$0.022T** in 2030-39 (10th-90th percentile $0.020-0.024T), against $0.06T with no exemption: the exemption trades revenue for compliance, which is the point. On the IRA's own narrow base it would raise only about $0.001T. The rate is fixed in dollars, so it falls below REV-C1 per ton of CO2e from 2033 on. Options: three times the carbon fee per ton of CO2e (methane's 20-year warming potential) with coal mines, $0.30T without the exemption; landfills added, $0.078T. Net greenhouse gases: 44% below 2005 in 2035 with the fee, against 42% without it; methane is 122 Mt CO2e lower in 2035 and 55 Mt lower than the same fee with no exemption would leave it, because certification requires the standards' deeper cuts.
+**REV-C3 (the methane fee).** The IRA's methane charge (the Waste Emissions Charge, Clean Air Act sec. 136) was the first federal fee on a greenhouse gas: $900 a ton of methane in its first year, $1,200 in its second and $1,500 from its third, not indexed, on oil and gas facilities above 25,000 t CO2e, charged only on methane above an intensity threshold and waived once EPA's sec. 111 methane standards (leak detection and repair, limits on venting and flaring) were in effect in every state. Congress repealed EPA's rule for it in March 2025 (P.L. 119-2) and the 2025 reconciliation law delayed the charge to 2034 (P.L. 119-21; CRS R48906, April 2026). REV-C3 reinstates it from 2030 at $1,200 a ton of methane, rising to $1,500 by 2032 (about $54 a ton of CO2e), on all methane at facilities above the 25,000-ton threshold (about 85% of the sector's methane, estimate), with no intensity threshold. It keeps the IRA's structure of a fee with a way out, made facility by facility: a facility is exempt for a year if it certifies, on an independent audit and measurement-based reporting, that it meets the leak-prevention standards; a super-emitter event or a failed audit ends the exemption. The model assumes 20% of covered methane is at certified facilities in 2030 and 80% by 2035, and that certification cuts a facility's methane by 75% (estimates; EPA put its 2024 standards at nearly 80%). It raises about **$0.022T** in 2030-39 (10th-90th percentile $0.020-0.024T), against $0.06T with no exemption: the exemption trades revenue for compliance, which is the point. On the IRA's own narrow base it would raise only about $0.001T. The rate is fixed in dollars, so it falls below REV-C1 per ton of CO2e from 2033 on. Options: three times the carbon fee per ton of CO2e (methane's 20-year warming potential) with coal mines, $0.29T without the exemption; landfills added, $0.078T. Net greenhouse gases: 44% below 2005 in 2035 with the fee, against 42% without it; methane is 122 Mt CO2e lower in 2035 and 55 Mt lower than the same fee with no exemption would leave it, because certification requires the standards' deeper cuts.
 
-**Industrial process CO2 and N2O (an option).** Extending REV-C1's price to process emissions (cement, steel, ammonia, petrochemicals) would raise about $0.26T more in 2030-39.
+**Industrial process CO2 and N2O (an option).** Extending REV-C1's price to process emissions (cement, steel, ammonia, petrochemicals) would raise about $0.25T more in 2030-39.
 
 **Credits in the model.** The package's credit outlays come to about $1.50T in 2030-39 in the model's accounting, against the ledger's $0.76T for CLI-1A (range $0.32-0.96T) and CLI-5's transmission ITC and 45X lines (about $0.22T). The model's set includes bonus adders and the hydrogen credit and prices take-up off the larger clean build under the fee and the CES, so it is a cross-check on the high end, not a score.
 
@@ -92,20 +92,20 @@ Per household in 2025 dollars, from the model's household module (BLS Consumer E
 
 | Quintile | Adults | Dividend per adult | Dividend per household | Heating | Electricity | Other goods | Net per household |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| All consumer units | 1.8 | 548 | +986 | -152 | -147 | -973 | -286 |
-| Lowest 20 percent | 1.3 | 548 | +712 | -87 | -102 | -426 | +97 |
-| Second 20 percent | 1.7 | 548 | +931 | -127 | -134 | -607 | +63 |
-| Third 20 percent | 2.0 | 548 | +1,096 | -138 | -145 | -820 | -7 |
-| Fourth 20 percent | 2.2 | 548 | +1,205 | -171 | -162 | -1,112 | -240 |
-| Highest 20 percent | 2.4 | 548 | +1,315 | -238 | -190 | -1,896 | -1,008 |
+| All consumer units | 1.8 | 549 | +987 | -153 | -147 | -975 | -286 |
+| Lowest 20 percent | 1.3 | 549 | +713 | -87 | -102 | -427 | +97 |
+| Second 20 percent | 1.7 | 549 | +933 | -127 | -134 | -608 | +63 |
+| Third 20 percent | 2.0 | 549 | +1,097 | -138 | -145 | -821 | -7 |
+| Fourth 20 percent | 2.2 | 549 | +1,207 | -171 | -162 | -1,113 | -240 |
+| Highest 20 percent | 2.4 | 549 | +1,317 | -238 | -190 | -1,899 | -1,010 |
 
 ## Against the ledger
 
 | Row | This model, 2030-39 ($T) | Ledger, mid (range) | Note |
 | --- | --- | --- | --- |
-| REV-C1 (C1) | 2.00 (1.92-2.14) | 1.16 (1.00-1.28) | the ledger books memo 1 B's power and industry coverage; this model prices the legacy economy-wide fee and responds slowly in the first decade |
-| REV-C2 (C2) | 0.053 | 0.03 (0.02-0.05) | export rebates nearly cancel the import charge |
+| REV-C1 (C1) | 1.93 (1.86-2.07) | 1.16 (1.00-1.28) | the ledger books memo 1 B's power and industry coverage; this model prices the legacy economy-wide fee and responds slowly in the first decade |
+| REV-C2 (C2) | 0.052 | 0.03 (0.02-0.05) | export rebates nearly cancel the import charge |
 | REV-C3 (C3) | 0.022 (0.020-0.024) | 0.02 (0.02-0.03) | credited to CLI-5 |
-| Excise offset (CX) | -0.51 | -0.29 (-0.33--0.26) | 24.4% of the carbon, border and methane fees (JCT's income and payroll tax offset rate, as MR6 for Moving America; DEC-2026-11-12-08) |
+| Excise offset (CX) | -0.49 | -0.29 (-0.33--0.26) | 24.4% of the carbon, border and methane fees (JCT's income and payroll tax offset rate, as MR6 for Moving America; DEC-2026-11-12-08) |
 
 CLI-3's 80%-by-2035 target is not met in the model (75% in 2035); its alternative compliance payments, about $0.05T in 2030-39, are an unsized channel. The incidence model spreads REV-C1 over the window with its own profile (`incidence-phase-in.csv`, C1); the model's year-by-year receipts could replace it.

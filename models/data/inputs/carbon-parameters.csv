@@ -1,6 +1,6 @@
 key,value,basis
 c1_start_year,2030,proposal: D7 (REV-C1A)
-c1_first_year,2031,"booked (DEC-2026-12-02-05, Espen, December 2: ""go with 2 and 3 together for A3/F2""): the fee is first charged in January 2031 on D7's prices from 2031, unchanged. The booking applies it in the ledger (C1, CX, CLI-2 through clean_power_booking.py; the C1 profile in incidence-phase-in.csv) and in the O5 account (climate-integration.py); the carbon and energy models keep D7's 2030 price in their own runs, which stay the evidence base"
+c1_first_year,2031,"booked (DEC-2026-12-02-05, Espen, December 2: ""go with 2 and 3 together for A3/F2""): the fee is first charged in January 2031 on D7's prices from 2031, unchanged. The booking applies it in the ledger (C1, CX, CLI-2 through clean_power_booking.py; the C1 profile in incidence-phase-in.csv) and in the O5 account (climate-integration.py); the carbon model (carbon-model.py) and the energy model (energy/model.py) charge from it too, on D7's path anchored on c1_start_year (model sync, December 2). The clean-power dossier's coverage read (coverage_read.py) keeps D7's 2030 price, because the booking reads its FY2030 receipts and removes them itself (clean_power_booking.py)"
 c1_start_price,25,"proposal: D7, $ a ton in 2030 (nominal)"
 c1_price_2037,150,"proposal: D7 as revised by Espen Oct 26, $150 a ton by 2037 (nominal); was $100"
 c1_slope_2037,100,"D7's original slope: equal steps from $25 toward $100 by 2037, used through the kink year"

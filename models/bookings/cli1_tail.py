@@ -50,10 +50,11 @@ OUT = ROOT / 'dossiers/foundations/fair-financing/notes/cli1-tail-check.md'
 YEARS = range(2026, 2057)
 # The energy model's credit cost on the decided set (case `decided`; `models/tools/energy/model.py` accounts()
 # ['credits'], nominal $B, calendar year y read as fiscal year y, the clean-power booking's convention). Re-run with
-# --engine; it agrees with results.json's FY2040 (62.69) and FY2030-39 total (1,037.03).
-ENERGY_DECIDED = {2030: 86.3, 2031: 98.7, 2032: 126.4, 2033: 130.0, 2034: 128.0, 2035: 98.0, 2036: 103.3,
-                  2037: 98.1, 2038: 81.6, 2039: 86.7, 2040: 62.7, 2041: 56.3, 2042: 47.4, 2043: 24.6, 2044: 11.7,
-                  2045: 7.4, 2046: 3.7, 2047: 0.0, 2048: 0.0, 2049: 0.0, 2050: 0.0}
+# --engine; it agrees with results.json's FY2040 (62.77) and FY2030-39 total (1,037.56); rerun December 2 with the fee from
+# January 2031 (DEC-2026-12-02-05).
+ENERGY_DECIDED = {2030: 86.4, 2031: 99.0, 2032: 126.6, 2033: 130.1, 2034: 128.1, 2035: 97.9, 2036: 103.1,
+                  2037: 98.0, 2038: 81.7, 2039: 86.8, 2040: 62.8, 2041: 56.4, 2042: 47.5, 2043: 24.7, 2044: 11.8,
+                  2045: 7.5, 2046: 3.7, 2047: 0.0, 2048: 0.0, 2049: 0.0, 2050: 0.0}
 AFTER_YEARS = range(2040, 2051)   # fiscal-after.csv's columns; the row grows with its index after FY2050 (from zero)
 
 
@@ -181,7 +182,7 @@ def markdown(d):
     L.append('| **CLI-1 corrected** (the energy model\'s path at the booking\'s FY2030-39 level, ×%.2f) |' % scale(p0) + ' ' + ' | '.join(
         '**%s**' % f1(p1[y]) for y in show) + ' |')
     L += ['', 'The energy model\'s level differs from the booking\'s (it counts the standby builder\'s credited '
-          'generation and prices take-up on its own build: $1,037B over FY2030-39 against the booked $757B, '
+          'generation and prices take-up on its own build: $1,038B over FY2030-39 against the booked $757B, '
           '`dossiers/clean-power/6-cost.md` part 5). Its path after FY2039 is scaled to the booking\'s level by the ten-year ratio.', '']
     sav = {y: p0[y] - p1[y] for y in YEARS}
     L += ['## 2. The correction, priced on the booked case (%s)' % ('booked: `fiscal-after.csv` carries the row' if d['is_booked'] else 'a what-if until the tier-3 input row lands'), '',

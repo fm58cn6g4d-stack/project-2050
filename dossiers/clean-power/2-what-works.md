@@ -33,7 +33,7 @@ Role: section 2 of the clean power dossier: the research and the record at home 
 - Price alone is a modest lever. In the legacy model, the fee alone cuts 2035 energy CO2 about 10 points below current law, and standards and credits add a few more [EV-CLP-704]; independent estimates of measured effects are of the same modest order [EV-CLP-337] [EV-CLP-334].
 - The dividend must be seen: paid before the price rises, named, and delivered as a payment rather than a credit hidden in a premium or a tax return [EV-CLP-319] [EV-CLP-321].
 - Revenue people can see invested where they live (Washington) has outlasted revenue returned invisibly (Canada).
-- Road fuels are the most politically exposed part of any price (France, Canada) and, with vehicle standards in place, add the least: the legacy model finds pricing gasoline and diesel would add only 41 Mt of cuts in 2035 while giving up $1.21 trillion of receipts over 2030-39 [EV-CLP-709].
+- Road fuels are the most politically exposed part of any price (France, Canada) and, with vehicle standards in place, add the least: the legacy model finds pricing gasoline and diesel would add only 42 Mt of cuts in 2035 while giving up $1.17 trillion of receipts over 2030-39 [EV-CLP-709].
 
 ## B. Clean-energy credits: the IRA's record and the 2025 law
 
