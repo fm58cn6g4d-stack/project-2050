@@ -52,14 +52,14 @@ Each mix enacts its fixed sources on their dates and closes the goal with one pl
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | A | 1. G19 B as decided (re-scored), the health contribution last | R from FY2040 | 0.75 points (R 4.55%) | 328 | 168 / 253 | 115.5 / 114.6 | FY2037 |
 | A | 2. G19 B's deduction limits and surtax, then a rebated VAT from FY2035 | VAT from FY2035 | 2.81% | 313 | 182 / 261 | 114.0 / 113.3 | FY2035 |
-| A | 3. A rebated VAT from FY2035 alone (with the outside fix) | VAT from FY2035 | 7.16% | 28 | 463 / 665 | 112.2 / 111.4 | FY2035 |
+| A | 3. A rebated VAT from FY2035 alone (with the outside fix) | VAT from FY2035 | 7.17% | 28 | 464 / 665 | 112.1 / 111.4 | FY2035 |
 | A | 4. As 2, the VAT from FY2037 | VAT from FY2037 | 2.83% | 313 | 183 / 263 | 114.7 / 114.0 | FY2037 |
 | A | 5. As 2, the VAT from FY2033 | VAT from FY2033 | 2.79% | 313 | 181 / 259 | 113.4 / 112.6 | FY2033 |
 | A | 6. As 2, with the health contribution half a point higher from FY2040 (4.30%) | VAT from FY2035 | 1.11% | 425 | 72 / 103 | 115.0 / 114.2 | FY2035 |
-| A | 7. As 2, but the health contribution in the VAT's place from FY2035 (like for like with 2) | R from FY2035 | 0.80 points (R 4.60%) | 313 | 179 / 270 | 113.9 / 113.0 | FY2035 |
+| A | 7. As 2, but the health contribution in the VAT's place from FY2035 (like for like with 2) | R from FY2035 | 0.81 points (R 4.61%) | 313 | 181 / 273 | 113.8 / 112.9 | FY2035 |
 | B | 1. G19 B as decided (re-scored), the health contribution last | R from FY2040 | 1.34 points (R 5.14%) | 328 | 300 / 452 | 112.6 / 110.0 | FY2037 |
 | B | 2. G19 B's deduction limits and surtax, then a rebated VAT from FY2035 | VAT from FY2035 | 4.00% | 313 | 259 / 371 | 111.7 / 110.0 | FY2035 |
-| B | 3. A rebated VAT from FY2035 alone (with the outside fix) | VAT from FY2035 | 7.66% | 28 | 496 / 711 | 111.2 / 110.0 | FY2035 |
+| B | 3. A rebated VAT from FY2035 alone (with the outside fix) | VAT from FY2035 | 7.67% | 28 | 496 / 712 | 111.2 / 110.0 | FY2035 |
 | B | 4. As 2, the VAT from FY2037 | VAT from FY2037 | 4.43% | 313 | 287 / 411 | 112.0 / 110.0 | FY2037 |
 | B | 5. As 2, the VAT from FY2033 | VAT from FY2033 | 3.65% | 313 | 236 / 339 | 111.5 / 110.0 | FY2033 |
 | B | 6. As 2, with the health contribution half a point higher from FY2040 (4.30%) | VAT from FY2035 | 2.65% | 425 | 171 / 246 | 112.0 / 110.0 | FY2035 |
@@ -77,9 +77,9 @@ Each mix enacts its fixed sources on their dates and closes the goal with one pl
 | D | 4. As 2, the VAT from FY2037 | VAT from FY2037 | 11.53% | 313 | 746 / 1,070 | 100.0 / 92.2 | FY2037 |
 | D | 5. As 2, the VAT from FY2033 | VAT from FY2033 | 8.84% | 313 | 572 / 821 | 100.0 / 94.2 | FY2033 |
 | D | 6. As 2, with the health contribution half a point higher from FY2040 (4.30%) | VAT from FY2035 | 8.79% | 425 | 569 / 816 | 100.0 / 93.0 | FY2035 |
-| D | 7. As 2, but the health contribution in the VAT's place from FY2035 (like for like with 2) | R from FY2035 | 2.76 points (R 6.56%) | 313 | 618 / 931 | 100.0 / 93.2 | FY2035 |
+| D | 7. As 2, but the health contribution in the VAT's place from FY2035 (like for like with 2) | R from FY2035 | 2.77 points (R 6.57%) | 313 | 620 / 934 | 99.9 / 93.1 | FY2035 |
 
-**Goal B, mix 2, at the sources' low and high re-scores:** a VAT of 5.23% and 2.59% (central 4.00%).
+**Goal B, mix 2, at the sources' low and high re-scores:** a VAT of 5.23% and 2.60% (central 4.00%).
 
 ## 4. D3 in FY2040 and FY2050 ($ a household a year, nominal)
 
@@ -93,22 +93,22 @@ The booked FY2039 position (scenario Q-G: Q1 24,123 / Q2 23,053 / Q3 20,202 / Q4
 | A, mix 1 | FY2050 | 34,280 | 32,390 | 27,541 | 12,005 | −142,191 | yes |
 | A, mix 2 | FY2040 | 24,568 | 22,995 | 19,357 | 7,914 | −102,742 | yes |
 | A, mix 2 | FY2050 | 33,867 | 31,698 | 26,683 | 10,909 | −141,631 | yes |
-| A, mix 3 | FY2040 | 24,000 | 21,705 | 17,063 | 4,608 | −99,531 | yes |
-| A, mix 3 | FY2050 | 33,084 | 29,921 | 23,522 | 6,353 | −137,205 | yes |
+| A, mix 3 | FY2040 | 23,999 | 21,702 | 17,058 | 4,600 | −99,545 | yes |
+| A, mix 3 | FY2050 | 33,082 | 29,917 | 23,515 | 6,341 | −137,224 | yes |
 | A, mix 4 | FY2040 | 24,565 | 22,989 | 19,346 | 7,896 | −102,769 | yes |
 | A, mix 4 | FY2050 | 33,863 | 31,690 | 26,669 | 10,885 | −141,668 | yes |
 | A, mix 5 | FY2040 | 24,570 | 23,001 | 19,367 | 7,931 | −102,715 | yes |
 | A, mix 5 | FY2050 | 33,870 | 31,706 | 26,698 | 10,933 | −141,594 | yes |
 | A, mix 6 | FY2040 | 24,774 | 23,356 | 19,849 | 8,552 | −102,802 | yes |
 | A, mix 6 | FY2050 | 34,151 | 32,197 | 27,362 | 11,789 | −141,714 | yes |
-| A, mix 7 | FY2040 | 24,909 | 23,600 | 20,192 | 9,013 | −102,718 | yes |
-| A, mix 7 | FY2050 | 34,336 | 32,517 | 27,790 | 12,334 | −141,851 | yes |
+| A, mix 7 | FY2040 | 24,909 | 23,597 | 20,184 | 8,996 | −102,765 | yes |
+| A, mix 7 | FY2050 | 34,336 | 32,513 | 27,778 | 12,310 | −141,918 | yes |
 | B, mix 1 | FY2040 | 24,851 | 23,339 | 19,521 | 7,787 | −105,724 | yes |
 | B, mix 1 | FY2050 | 34,254 | 32,147 | 26,835 | 10,583 | −146,165 | yes |
 | B, mix 2 | FY2040 | 24,412 | 22,642 | 18,722 | 6,884 | −104,330 | yes |
 | B, mix 2 | FY2050 | 33,653 | 31,212 | 25,809 | 9,489 | −143,820 | yes |
-| B, mix 3 | FY2040 | 23,935 | 21,557 | 16,797 | 4,176 | −100,198 | yes |
-| B, mix 3 | FY2050 | 32,994 | 29,717 | 23,155 | 5,756 | −138,125 | yes |
+| B, mix 3 | FY2040 | 23,933 | 21,554 | 16,791 | 4,167 | −100,212 | yes |
+| B, mix 3 | FY2050 | 32,992 | 29,713 | 23,147 | 5,744 | −138,143 | yes |
 | B, mix 4 | FY2040 | 24,356 | 22,514 | 18,493 | 6,512 | −104,903 | yes |
 | B, mix 4 | FY2050 | 33,575 | 31,036 | 25,493 | 8,977 | −144,610 | yes |
 | B, mix 5 | FY2040 | 24,458 | 22,746 | 18,909 | 7,187 | −103,863 | yes |
@@ -143,8 +143,8 @@ The booked FY2039 position (scenario Q-G: Q1 24,123 / Q2 23,053 / Q3 20,202 / Q4
 | D, mix 5 | FY2050 | 32,782 | 29,234 | 22,254 | 3,715 | −152,721 | yes |
 | D, mix 6 | FY2040 | 23,772 | 21,079 | 15,756 | 1,906 | −113,048 | yes |
 | D, mix 6 | FY2050 | 32,770 | 29,058 | 21,720 | 2,627 | −155,838 | yes |
-| D, mix 7 | FY2040 | 24,849 | 23,042 | 18,570 | 5,748 | −111,845 | yes |
-| D, mix 7 | FY2050 | 34,248 | 31,710 | 25,444 | 7,611 | −155,051 | yes |
+| D, mix 7 | FY2040 | 24,848 | 23,039 | 18,562 | 5,731 | −111,891 | yes |
+| D, mix 7 | FY2050 | 34,248 | 31,706 | 25,432 | 7,587 | −155,119 | yes |
 
 ## 5. The take-home test, FY2040, everything counted (target 85-90%)
 
@@ -155,14 +155,14 @@ Workers whose visible health costs plus the new sources they pay fall under the 
 | The base (R 3.80%, nothing new) | 3.80% | 0.00% | 70.1% | 100.0% |
 | A, mix 1 | 4.55% | 0.00% | 58.5% | 100.0% |
 | A, mix 2 | 3.80% | 2.81% | 57.4% | 98.1% |
-| A, mix 3 | 3.80% | 7.16% | 46.6% | 91.3% |
+| A, mix 3 | 3.80% | 7.17% | 46.6% | 91.3% |
 | A, mix 4 | 3.80% | 2.83% | 57.4% | 98.1% |
 | A, mix 5 | 3.80% | 2.79% | 57.5% | 98.2% |
 | A, mix 6 | 4.30% | 1.11% | 58.5% | 99.9% |
-| A, mix 7 | 4.60% | 0.00% | 59.4% | 100.0% |
+| A, mix 7 | 4.61% | 0.00% | 59.3% | 100.0% |
 | B, mix 1 | 5.14% | 0.00% | 54.1% | 100.0% |
 | B, mix 2 | 3.80% | 4.00% | 53.8% | 96.5% |
-| B, mix 3 | 3.80% | 7.66% | 45.5% | 90.2% |
+| B, mix 3 | 3.80% | 7.67% | 45.4% | 90.1% |
 | B, mix 4 | 3.80% | 4.43% | 52.6% | 95.9% |
 | B, mix 5 | 3.80% | 3.65% | 54.9% | 97.1% |
 | B, mix 6 | 4.30% | 2.65% | 54.0% | 98.3% |

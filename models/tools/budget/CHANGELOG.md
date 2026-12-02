@@ -2,6 +2,12 @@
 
 Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"), newest first. Status: current.
 
+## 0.15.0 (2026-12-02)
+
+Model sync after A3 (`DEC-2026-12-02-05`): the carbon model and the energy model now charge the carbon fee from January 2031 (`carbon-parameters.csv` `c1_first_year`), as the ledger and the O5 account already did. The energy model's run feeds three booked rows and CLI-1's tail, which are rebooked from it; nothing else in the booking changes.
+- **Inputs:** `fiscal-years.csv` C3A, CXA (the clean standard's payments and their offset: the same ten-year total, a slightly different year shape, FY2032 +$0.11B, FY2039 −$0.03B) and CLI-4R (FY2039 $1.24B, was $1.26B); their perms in `fiscal-profiles.csv` and `provisions.csv` (C3A and CXA 1.141824, was 1.141671; CLI-4R 1.052721, was 1.057221); `ledger-revenue.csv` C3A's low end $0.075T (was $0.074T) and CXA's high end −$0.0183T (was −$0.0181T); `fiscal-after.csv` CLI-1's FY2040-45 row up $0.05-0.07B a year (`cli1_tail.py` on the energy model's rerun credits). `carbon-parameters.csv` `c1_first_year`'s basis says the two models now read it.
+- **Results:** the overall deficit is unchanged in FY2029-31 ($2,151.1B in FY2030), $0.08B lower in FY2032 and $0.2B lower over FY2029-35; FY2040 is $2,292.2B (was $2,292.1B). Public debt stays 115.9% of GDP in FY2040 and 113.1% in FY2056.
+
 ## 0.14.0 (2026-12-02)
 
 A3's FY2030 fix (`DEC-2026-12-02-06`; Codex's P2 on #558): the general fund pays CLI-5's FY2030 transition help in FY2030 itself, sized to need.

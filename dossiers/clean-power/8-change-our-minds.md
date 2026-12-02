@@ -39,7 +39,7 @@ Role: section 8 of the clean power dossier. For each decided choice, the finding
 - **The Byrd rule strikes the dividend account's permanent appropriation from R2.** The dividend still pays; the permanence moves to the clean power and climate act (regular order).
 - **The Senate rules reform fails.** The standard, the Clean Air Act finding, the clean-heat standard and the grid statute need 60 votes. What reconciliation carries (the price and its reporting base, the dividend, credits, contracts, money for the grid, the guarantee with its coverage, and the disaster package with the premium help) stands alone; the reinsurance facility waits for the act only if the Byrd rule strikes its codes condition from R2. The credits' step-down then holds (part 1).
 - **A court finds the border adjustment inconsistent with trade obligations.** The adjustment is rebuilt on the EU's model; the domestic price stays.
-- **A later Congress repeals the price.** The legacy model's test of a repeal in 2033 keeps 73% clean power in 2035 from the credits, standard and rules alone [EV-CLP-723]; that durability is the standard's purpose.
+- **A later Congress repeals the price.** The legacy model's test of a repeal in 2033 keeps 72% clean power in 2035 from the credits, standard and rules alone [EV-CLP-723]; that durability is the standard's purpose.
 - **A later administration declines to defend rules in court.** The statute's numbers run without a rule (CLI-4E.01), and every required rule has a default standard (CLI-4A.01).
 
 ## Left open (not decided)

@@ -39,7 +39,7 @@ YRS = range(2025, 2051)
 defl = lambda y: (1 + P["inflation"]) ** (y - 2025)
 
 
-def d7_nominal(y):  # the same price path as carbon-model.py
+def d7_nominal(y):  # D7's path as carbon-model.py anchors it, but charged from 2030: clean_power_booking.py reads FY2030 and removes it (A3)
     s, p0, p37 = P["c1_start_year"], P["c1_start_price"], P["c1_price_2037"]
     slope37, k = P.get("c1_slope_2037", p37), int(P.get("c1_kink_year", 2037))
     if y < s:

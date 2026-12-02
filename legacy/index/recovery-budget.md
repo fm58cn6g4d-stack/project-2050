@@ -9,7 +9,7 @@
 | mixed | 115.9% | 113.1% | 3.70% | True | 0.00 |
 | mixed_before_settlement | 125.6% | 162.1% | 8.07% | False | — |
 | larger_payroll | 117.1% | 118.4% | 4.12% | False | 0.41 |
-| mixed_downside | 121.0% | 129.3% | 4.97% | False | 2.20 |
+| mixed_downside | 121.0% | 129.3% | 4.97% | False | 2.21 |
 | mixed_all_debt_rate_plus1 | 123.3% | 142.3% | 6.15% | False | 3.15 |
 | mixed_no_macro_translation | 115.7% | 112.1% | 3.59% | True | — |
 | mixed_leave_admin_high | 116.0% | 113.4% | 3.72% | True | — |
@@ -40,7 +40,7 @@ The last column is the total broad-tier rate required under this static tax-yiel
 | 2035 | 7898 | 8732 | 12751 | 14873 | 1925 | 2122 | 111.8% |
 | 2039 | 9294 | 10409 | 15530 | 18138 | 2338 | 2608 | 115.9% |
 | 2045 | 11831 | 13205 | 20326 | 22862 | 2964 | 2536 | 115.3% |
-| 2056 | 17910 | 20097 | 30881 | 34423 | 4311 | 3542 | 113.1% |
+| 2056 | 17910 | 20097 | 30881 | 34423 | 4311 | 3543 | 113.1% |
 
 Totals above are $B, not $T. The audit CSV exposes every increment and matched gross-up. Internal fund grants do not appear as new external resources.
 

@@ -57,7 +57,7 @@ The single plan's gross cost growing below D2's cap, measured against the D2-hel
 
 | Points below the cap | FY2040 | FY2045 | FY2050 | FY2056 | Debt FY2056 with it (conventional otherwise) |
 | --- | --- | --- | --- | --- | --- |
-| 0.25 | 77 | 216 | 419 | 777 | 104.5 |
+| 0.25 | 77 | 216 | 419 | 777 | 104.6 |
 | 0.50 | 152 | 428 | 825 | 1,518 | 96.3 |
 
 ## 4. The future economy: growth 0.3 points a year off CBO's path (a sensitivity, not a policy effect)

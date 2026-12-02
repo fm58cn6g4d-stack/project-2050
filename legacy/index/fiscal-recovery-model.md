@@ -61,12 +61,12 @@ Delaying C19b/C20 to a three-year 2033–35 phase-in forgoes $0.360T; these rece
 
 | Case | GF primary 2030–39 ($T) | Extra net receipts needed at maturity (% GDP) | FY2040 GF gap ($B) | Total debt/GDP 2056 | FY2056 extra primary adjustment for flat debt/GDP |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Education reference | 3.277 | 1.620% | 673.1 | 184.2% | 4.18% GDP |
-| Recovery: delay C19b/C20 | 3.637 | 1.620% | 673.1 | 185.2% | 4.19% GDP |
-| Recovery downside | 4.877 | 1.929% | 828.4 | 193.8% | 4.55% GDP |
-| Recovery plus housing/service space | 4.138 | 1.801% | 775.5 | 189.8% | 4.40% GDP |
-| Recovery plus housing/service space downside | 5.378 | 2.110% | 930.9 | 198.4% | 4.77% GDP |
-| Replace C19b/C20 plus housing/service space downside | 5.851 | 2.278% | 1014.9 | 202.4% | 4.96% GDP |
+| Education reference | 3.277 | 1.620% | 673.2 | 184.2% | 4.18% GDP |
+| Recovery: delay C19b/C20 | 3.637 | 1.620% | 673.2 | 185.2% | 4.19% GDP |
+| Recovery downside | 4.877 | 1.929% | 828.5 | 193.8% | 4.55% GDP |
+| Recovery plus housing/service space | 4.138 | 1.801% | 775.6 | 189.8% | 4.40% GDP |
+| Recovery plus housing/service space downside | 5.378 | 2.110% | 931.0 | 198.4% | 4.77% GDP |
+| Replace C19b/C20 plus housing/service space downside | 5.851 | 2.278% | 1015.0 | 202.4% | 4.96% GDP |
 
 | Case | Additional net resources phased 2035–44 (% GDP at maturity) | Debt/GDP 2056 after illustrative adjustment |
 | --- | ---: | ---: |
