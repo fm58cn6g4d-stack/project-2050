@@ -2,7 +2,7 @@
 
 Role: the short read-out of strategic review R04-R06 for Espen. It covers who gains and who pays under the plan as booked, and in what form, and records how Espen answered the goal options (A-G) on December 1. Status: current. The answers are `DEC-2026-12-01-05` to `-14` in `charter/decisions.md`; D3, the narrow C2 credit and paid leave by calendar year are booked, A2 and E change how the tests are read, and B3 and G are goals with no lever booked. F2 is met since its levers were booked on December 2 (`DEC-2026-12-02-05`). Written by the R04-R06 worker (`session_01UQzgBtvnmtF8FGKkRV6Qgu`), December 1, 2026; updated for the December 1 answers by `session_01UQzgBuoWkMpSLs38YjKZYk`.
 
-**Fiscal context first.** The booked plan runs an overall federal deficit of about $2.29T (4.23% of GDP) in FY2040, with public debt at 115.9% of GDP ([whole federal budget](whole-federal-budget.md)); the December 1 bookings add about $61B to that year's deficit, and F2's levers (December 2) $15B over FY2029-35. The agenda's general-fund margin is not a surplus.
+**Fiscal context first.** The booked plan runs an overall federal deficit of about $2.29T (4.23% of GDP) in FY2040, with public debt at 115.9% of GDP ([whole federal budget](whole-federal-budget.md)); the December 1 bookings add about $61B to that year's deficit, and F2's levers (December 2) $22B over FY2029-35, including CLI-5's FY2030 transition help from the general fund (`DEC-2026-12-02-06`). The agenda's general-fund margin is not a surplus.
 
 **Where the numbers come from.** Three generated notes:
 - [take-home-views.md](take-home-views.md): workers in FY2040, the take-home test with its A2 headline, the narrow C2 credit and the 200-250% Medicaid group;

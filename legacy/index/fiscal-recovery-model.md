@@ -70,7 +70,7 @@ Delaying C19b/C20 to a three-year 2033–35 phase-in forgoes $0.360T; these rece
 
 | Case | Additional net resources phased 2035–44 (% GDP at maturity) | Debt/GDP 2056 after illustrative adjustment |
 | --- | ---: | ---: |
-| Education reference | 3.69% | 115.0% |
+| Education reference | 3.69% | 115.1% |
 | Recovery: delay C19b/C20 | 3.70% | 116.0% |
 | Recovery downside | 4.02% | 118.5% |
 | Recovery plus housing/service space | 3.89% | 117.0% |

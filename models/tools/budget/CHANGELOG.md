@@ -2,6 +2,13 @@
 
 Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"), newest first. Status: current.
 
+## 0.14.0 (2026-12-02)
+
+A3's FY2030 fix (`DEC-2026-12-02-06`; Codex's P2 on #558): the general fund pays CLI-5's FY2030 transition help in FY2030 itself, sized to need.
+- **Code:** `clean_power_booking.py` books FY2030's lost transition share, 20% of FY2030's REV-C1 ($9.27B), in FY2030, instead of spreading A3's loss over the window on memo 1 B's shape. The ledger's $1 billion rounding of CLI-5's financing ($0.73B) is spread on that shape, as memo 1 B's own rounding already is.
+- **Inputs:** `fiscal-years.csv` CLI-5 (FY2030 $18.70B, was $9.71B); CLI-5's perm 0.147128 (`fiscal-profiles.csv`, `provisions.csv`); `decided-revenue.csv` classifies `DEC-2026-12-02-06` `not_a_source`.
+- **Results:** the overall deficit is $2,151.1B in FY2030 ($2,142.0B in 0.13.0, $2,094.2B on main) and $22.3B higher than main over FY2029-35 ($14.9B in 0.13.0); public debt is unchanged at 115.9% of GDP in FY2040 and 113.1% in FY2056. The general fund's FY2030 margin is −$47.3B (−$38.3B in 0.13.0).
+
 ## 0.13.0 (2026-12-02)
 
 A3, F2's levers booked (`DEC-2026-12-02-05`).
