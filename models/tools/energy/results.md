@@ -96,8 +96,8 @@ Nominal $ billion by fiscal year, a cost positive, the decided set (`results.jso
 
 | Provision | FY2030-39 | FY2040 | Booked, FY2030-39 |
 | --- | --- | --- | --- |
-| REV-C1A: carbon price receipts on covered combustion (REV-C1A, C1G) | -1,185 | -168 | -1,203 |
-| REV-C1P.01: process-emissions receipts | -265 | -43 | -244 |
+| REV-C1A: carbon price receipts on covered combustion (REV-C1A, C1G) | -1,185 | -168 | -1,156 |
+| REV-C1P.01: process-emissions receipts | -265 | -43 | -237 |
 | REV-C2.01: border adjustment, net of export rebates | -44 | -9 | -30 |
 | REV-C3.01: methane fee | -22 | -1 | -22 |
 | CX: income and payroll tax offset on all four fees (24.4%) | 370 | 54 | — |
@@ -263,7 +263,7 @@ Offset rate 0.244, inflation 0.022; calendar year y booked as fiscal year y; nom
 - `models/data/energy/eps-us-4.0.7-generation-2026-11-13.csv`: `26b86066c6f03aa0`
 - `models/data/energy/eps-us-4.0.7-runs-2026-11-13-p2050.csv`: `5566e5a36269c546`
 - `models/data/energy/eps-us-4.0.7-runs-2026-11-13.csv`: `f6bd2f8c612b1e1f`
-- `models/data/inputs/carbon-parameters.csv`: `1209e9fbd89f3e64`
+- `models/data/inputs/carbon-parameters.csv`: `09937d6c92030fec`
 - `models/data/inputs/excise-offset.csv`: `8cc362a5d923b385`
 - `models/tools/carbon/cfd-cex-2024.json`: `11f4b296801bc20d`
 - `models/tools/energy/assumptions.csv`: `0f7325e0e127d266`

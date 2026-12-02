@@ -151,7 +151,8 @@ def leave_fund(u,cap=1.1,take_up='high',admin_fraction=None):
         if y>2030:
             if reserve-loan<p['leave_low_years']*cost and rt<cap-1e-9: rt=min(cap,round(rt+p['leave_step'],4))
             elif reserve-loan>p['leave_high_years']*cost and rt>p['leave_rate']+1e-9: rt=max(p['leave_rate'],round(rt-p['leave_step'],4))
-        pay=rt/100*u.payroll(y)*(float(p.get('leave_first_year_share',1)) if y==2030 else 1)  # contributions from January 2030 (FAM-3.04)
+        start=int(p.get('leave_contribution_start',2030))   # contributions from January of that year (FAM-3.04; DEC-2026-12-02-05: 2031)
+        pay=rt/100*u.payroll(y)*(0.0 if y<start else float(p.get('leave_first_year_share',1)) if y==start else 1)
         reserve=reserve*(1+u.rate(y))+pay-cost
         if reserve<0: loan-=reserve; reserve=0
         loan*=1+u.rate(y)
@@ -159,7 +160,8 @@ def leave_fund(u,cap=1.1,take_up='high',admin_fraction=None):
         rows.append(dict(year=y,rate=rt,receipts=pay,benefits=benefit,administration=administration,reserve=reserve,loan=loan))
     return dict(rows=rows,mature_cost_points=100*mature,terminal_loan=loan,
                 peak_loan=max(r['loan'] for r in rows),
-                repayment_year=next((r['year'] for r in rows if r['year']>2040 and r['loan']<1e-8),None) if any(r['loan']>1e-8 for r in rows) else None)
+                # the first year after the peak with no loan left (A3's FY2030 start-up loan is repaid in FY2031)
+                repayment_year=next((r['year'] for r in rows if r['year']>max(rows,key=lambda q:q['loan'])['year'] and r['loan']<1e-8),None) if any(r['loan']>1e-8 for r in rows) else None)
 
 def credit(y):
     c=A['recovery_credit']

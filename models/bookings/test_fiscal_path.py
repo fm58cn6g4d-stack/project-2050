@@ -37,8 +37,9 @@ class FiscalPath(unittest.TestCase):
         # first years): 115.1 and 110.8 before it.
         # And the December 1 household goals (DEC-2026-12-01-07, -08, -12: the narrow C2 credit, D3's exemption, leave
         # by calendar year): 115.2 and 111.1 before them.
-        self.assertEqual(round(sim[2040]['debt_gdp'], 1), 115.8)
-        self.assertEqual(round(sim[2056]["debt_gdp"], 1), 113.0)  # VAT remains 2.88%; the 110% goal is not met.
+        # And A3 (DEC-2026-12-02-05: the carbon fee and leave contributions from January 2031): 115.8 and 113.0 before it.
+        self.assertEqual(round(sim[2040]['debt_gdp'], 1), 115.9)
+        self.assertEqual(round(sim[2056]["debt_gdp"], 1), 113.1)  # VAT remains 2.88%; the 110% goal is not met.
 
     def test_r_minus_g_readings(self):
         for t in (-0.5, 1.5):

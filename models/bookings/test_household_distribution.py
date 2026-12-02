@@ -32,6 +32,15 @@ class Distribution(unittest.TestCase):
             mean = sum(D['yearly'][y][g] for y in H.YEARS) / 10
             self.assertAlmostEqual(mean, D['pub'][g] + D['delta'][g], delta=2.0, msg=g)
 
+    def test_f2_met_as_booked(self):
+        # DEC-2026-12-02-05 (A3): with the carbon fee and leave contributions from January 2031, every fifth below the
+        # top is ahead in every year FY2030-39 (F2, DEC-2026-12-01-10); Q4 in FY2030 was the one year behind
+        self.assertGreater(D['yearly'][2030]['Q4'], 0)
+        for y in H.YEARS:
+            for g in H.FIFTHS[:4]:
+                self.assertGreater(D['yearly'][y][g], 0, (y, g))
+        self.assertTrue(H.f2_text(D).startswith('met'))
+
     def test_learnings_quote_current_figures(self):
         text = (H.ROOT / 'dossiers/foundations/fair-financing/notes/household-learnings.md').read_text()
         q4 = D['pub']['Q4'] + D['delta']['Q4']

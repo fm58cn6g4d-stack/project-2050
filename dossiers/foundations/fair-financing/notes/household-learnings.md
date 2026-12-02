@@ -1,8 +1,8 @@
 # What the household analysis teaches, and the goals Espen set on December 1 (R04-R06)
 
-Role: the short read-out of strategic review R04-R06 for Espen. It covers who gains and who pays under the plan as booked, and in what form, and records how Espen answered the goal options (A-G) on December 1. Status: current. The answers are `DEC-2026-12-01-05` to `-14` in `charter/decisions.md`; D3, the narrow C2 credit and paid leave by calendar year are booked, A2 and E change how the tests are read, and B3, F2 and G are goals with no lever booked. Written by the R04-R06 worker (`session_01UQzgBtvnmtF8FGKkRV6Qgu`), December 1, 2026; updated for the December 1 answers by `session_01UQzgBuoWkMpSLs38YjKZYk`.
+Role: the short read-out of strategic review R04-R06 for Espen. It covers who gains and who pays under the plan as booked, and in what form, and records how Espen answered the goal options (A-G) on December 1. Status: current. The answers are `DEC-2026-12-01-05` to `-14` in `charter/decisions.md`; D3, the narrow C2 credit and paid leave by calendar year are booked, A2 and E change how the tests are read, and B3 and G are goals with no lever booked. F2 is met since its levers were booked on December 2 (`DEC-2026-12-02-05`). Written by the R04-R06 worker (`session_01UQzgBtvnmtF8FGKkRV6Qgu`), December 1, 2026; updated for the December 1 answers by `session_01UQzgBuoWkMpSLs38YjKZYk`.
 
-**Fiscal context first.** The booked plan runs an overall federal deficit of about $2.29T (4.23% of GDP) in FY2040, with public debt at 115.8% of GDP ([whole federal budget](whole-federal-budget.md)); the December 1 bookings add about $61B to that year's deficit. The agenda's general-fund margin is not a surplus.
+**Fiscal context first.** The booked plan runs an overall federal deficit of about $2.29T (4.23% of GDP) in FY2040, with public debt at 115.9% of GDP ([whole federal budget](whole-federal-budget.md)); the December 1 bookings add about $61B to that year's deficit, and F2's levers (December 2) $22B over FY2029-35, including CLI-5's FY2030 transition help from the general fund (`DEC-2026-12-02-06`). The agenda's general-fund margin is not a surplus.
 
 **Where the numbers come from.** Three generated notes:
 - [take-home-views.md](take-home-views.md): workers in FY2040, the take-home test with its A2 headline, the narrow C2 credit and the 200-250% Medicaid group;
@@ -16,18 +16,18 @@ All three rest on survey households (CPS 2026) projected forward, not tax record
 | Option | Decision | What it does now |
 | --- | --- | --- |
 | A | **A2** (`DEC-2026-12-01-05`) | The take-home headline is Q1-Q4 workers with the employer side and the plan's cash items: **81.6% ahead** in FY2040. The old all-workers reading (57.2%) stays as a secondary line. |
-| B | **B3, as a goal** (`-06`) | Proposed threshold: no more than 10% of working-age households without children in Q1-Q4 lose more than 2% of income by FY2035. Today 18.4% do. R12 (earlier help for childless workers) prices it; later dossiers are expected to close part of the gap. |
+| B | **B3, as a goal** (`-06`) | Proposed threshold: no more than 10% of working-age households without children in Q1-Q4 lose more than 2% of income by FY2035. Today 18.1% do. R12 (earlier help for childless workers) prices it; later dossiers are expected to close part of the gap. |
 | C | **C1 with a narrow C2, booked** (`-07`) | The transition credit extends to working Medicare enrollees: $10.0B in FY2035, $21.9B in FY2040, none in FY2030. Their A2 average moves from −$278 to +$1,380. |
 | D | **D3, booked** (`-08`) | No health contribution to 200% of poverty, the full rate from 300%: $26.7B in FY2040. Of the 200-250% Medicaid/CHIP workers, 75.8% are ahead on the booked test (26.7% before). |
 | E | **Yes, a standard** (`-09`) | D3 and the take-home test count every booked charge and benefit. D3 now carries the SS-7.01 fallback, paid leave as booked, housing stage 2 and the states' long-term care payment, with the other lines R04 found. |
-| F | **F2, a goal** (`-10`) | Every fifth below the top ahead in every year from FY2030. Not met: Q4 in FY2030 (−$570). The sequencing levers are options, not booked. |
+| F | **F2, a goal** (`-10`), **met** (`DEC-2026-12-02-05`) | Every fifth below the top ahead in every year from FY2030. Espen chose two of the three levers on December 2 ("go with 2 and 3 together for A3/F2"): the carbon fee and paid-leave contributions both start January 2031. Q4 in FY2030 goes from −$570 to +$133, the thinnest year. Priced in [f2-levers.md](f2-levers.md). |
 | G | **Yes** (`-11`) | Goals by kind of household feed the outcomes refresh (board item 8). |
 
 Two other December 1 answers are booked with these: paid leave's benefit ramp by calendar year (`-12`) and the minimum wage in the household tests, as an estimate (`-13`). The Climate Dividend in D3 is now the decided CLI-2 amount, $0.97T over FY2030-39 (`-14`).
 
 ## What we learned
 
-1. **The plan does what D3 asks, on average and for most households.** With every booked line and the minimum wage counted, every fifth below the top comes out ahead over FY2030-39: Q1 +$15,836, Q2 +$13,445, Q3 +$10,848 and Q4 +$4,064 a household a year. In Q1-Q4, 85.1% of households come out ahead, and 6.8% lose more than 2% of their income.
+1. **The plan does what D3 asks, on average and for most households.** With every booked line and the minimum wage counted, every fifth below the top comes out ahead over FY2030-39: Q1 +$15,827, Q2 +$13,447, Q3 +$10,861 and Q4 +$4,089 a household a year. In Q1-Q4, 85.2% of households come out ahead, and 6.8% lose more than 2% of their income.
 
 2. **Two lenses tell different stories, and both are true.**
    - The take-home test's old reading counts only visible health costs and the new taxes: 57.2% of all workers are ahead in FY2040.
@@ -35,7 +35,7 @@ Two other December 1 answers are booked with these: paid leave's benefit ramp by
    - The household test counts every benefit as well (child care, services). On that test, most households are well ahead.
 
 3. **Working-age households without children are the group most likely to come out behind.**
-   - In Q1-Q4, 38.2% of them lose and 18.4% lose more than 2% of income.
+   - In Q1-Q4, 38.1% of them lose and 18.1% lose more than 2% of income.
    - For families with children the figures are 2.4% and 0.6%; for retirees, 2.7% and 1.1%.
    - The reason: these households pay the contributions and the VAT but get few of the benefits aimed at children, care and old age. B3's goal is set on this group.
 
@@ -49,7 +49,7 @@ Two other December 1 answers are booked with these: paid leave's benefit ramp by
 
 6. **The minimum wage helps the bottom two fifths most, and its cost falls mostly on the top.** As an estimate on imputed hours, the floor's raise is about $76B in FY2035, of which workers keep about 76% after taxes and benefit phase-outs. In D3 it adds +$419 a Q1 household and costs a Q5 household −$811 a year over FY2030-39, with prices (75%, a working assumption leaning toward prices) and profits paying the gross raise.
 
-7. **The early years are the thin ones.** Q4 is behind in FY2030 (−$570), the first year: contributions start before the benefits they pay for. From FY2031 every fifth below the top is ahead in every year. F2 asks to close this.
+7. **The early years are the thin ones.** Q4 was behind in FY2030 (−$570), the first year: contributions started before the benefits they pay for. With the carbon fee and paid-leave contributions from January 2031 (`DEC-2026-12-02-05`), every fifth below the top is ahead in every year FY2030-39; the thinnest is Q4 in FY2030 (+$133), then Q4 in FY2032 (+$751), when the leave fund's rule steps its rate up a year sooner.
 
 8. **How a figure is framed changes how it reads.** Q4's disposable cash falls, because the new health contribution is a tax while the premiums it replaces are not income. Its spendable cash, after health costs and the plan's new consumption taxes, rises, before any services are counted. A public case built on one measure will be read as the other.
 
@@ -58,11 +58,11 @@ Two other December 1 answers are booked with these: paid leave's benefit ramp by
    - The health contribution and copays fall with the year's income. A couple with two children whose income falls from $110,000 to $60,000 pays about $6,200 less in those charges that year.
    - That relief arrives when income falls only if withholding tracks the year. R17 decides this.
 
-10. **What the December 1 bookings cost.** D3 adds $33.4B to the FY2040 deficit with interest, the narrow C2 credit $26.0B, and leave by calendar year $1.4B (it lowers benefits by $37B over FY2031-33, but the leave fund's rule then steps its contribution rate later, so receipts fall $76B over FY2031-35). The general fund is now short in every year FY2035-39 and still closes from FY2040; public debt is 115.8% of GDP in FY2040 and 113.0% in FY2056 (115.2% and 111.1% before).
+10. **What the December 1 bookings cost.** D3 adds $33.4B to the FY2040 deficit with interest, the narrow C2 credit $26.0B, and leave by calendar year $1.4B (it lowers benefits by $37B over FY2031-33, but the leave fund's rule then steps its contribution rate later, so receipts fall $76B over FY2031-35). The general fund is now short in every year FY2035-39 and still closes from FY2040; public debt is 115.8% of GDP in FY2040 and 113.0% in FY2056 (115.9% and 113.1% with F2's levers, booked December 2: the deficit rises $47.8B in FY2030 and $14.9B over FY2029-35) (115.2% and 111.1% before).
 
 ## Options still open (not booked)
 
 - **B3's lever.** R12, earlier help for childless workers, sized to the 10% goal. Not yet priced.
-- **F2's levers.** Priced in [f2-levers.md](f2-levers.md) (December 2), for Espen to choose: no single lever meets F2 in every year FY2030-39. The exclusion cap has nothing to delay; the carbon fee from 2031 takes Q4 to −$400 and lowers the deficit $12B over FY2029-35 (the fee's tax offset goes with it); leave contributions from January 2031 take it to −$16 for +$17B; the last two together meet F2 (Q4 +$154) for +$5B. Options only.
+- **F2's levers: decided.** Espen chose the carbon fee and leave contributions from January 2031 (December 2, `DEC-2026-12-02-05`), now booked; the pricing of all three is kept in [f2-levers.md](f2-levers.md).
 - **D3's fine-tuning.** Espen may return to the exemption's parameters (Espen, December 1: "we will maybe return to fine tune this later").
 - **The wider C2** (the individual market): not chosen; it can be priced alongside R12.

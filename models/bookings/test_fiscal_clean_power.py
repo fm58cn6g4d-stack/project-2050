@@ -79,7 +79,7 @@ class CleanPowerBooking(unittest.TestCase):
 
     def test_memo_1_b(self):
         c1 = self.b["revenue"]["C1"][1]
-        self.assertAlmostEqual(c1, 1.2027, places=4)
+        self.assertAlmostEqual(c1, 1.1564, places=4)   # 1.2027 before the fee moved to January 2031 (DEC-2026-12-02-05)
         self.assertAlmostEqual(self.b["ledger"]["CLI-2"][1] - 0.8 * c1, 1.5311296000407166 - 0.8 * 1.9, places=4)
         self.assertEqual(self.b["revenue"]["CX"][1], round(-0.244 * (c1 + 0.03 + 0.022), 3))
 
@@ -132,7 +132,9 @@ class CleanPowerBooking(unittest.TestCase):
         window = sum(change[y] for y in W)
         self.assertEqual(round(t["change_window"] * 1000, 1), 43.0)
         self.assertEqual(round(t["change_fy2040"], 1), -51.6)
-        self.assertAlmostEqual(window, 1000 * (t["change_window"] + t["acp_offset_window"] - t["acp_kept_window"] + t["cli4r_ledger_window"] / 1000), delta=0.5)
+        # A3 (DEC-2026-12-02-05) adds its own change: CX without FY2030's offset on C1 and CLI-5's lost transition share
+        self.assertAlmostEqual(window, 1000 * (t["change_window"] + t["acp_offset_window"] - t["acp_kept_window"] + t["cli4r_ledger_window"] / 1000)
+                               + t["a3_change_window"], delta=0.5)
         self.assertAlmostEqual(change[2040], t["change_fy2040"] + t["acp_offset_fy2040"] - t["acp_kept_fy2040"] + t["cli4r_fy2040"], delta=0.5)
 
 

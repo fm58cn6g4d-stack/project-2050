@@ -9,7 +9,7 @@ import os as _os, sys as _sys
 _TOOLS = _os.path.normpath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", ".."))
 if not _os.path.exists(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "inputs.py")) and _TOOLS not in _sys.path:
     _sys.path.append(_TOOLS)
-from inputs import path, offset_rate
+from inputs import path, offset_rate, read
 CONFIG=json.loads(Path(path('climate-adoption.json')).read_text())
 ROOT=Path(path('climate-adoption.json')).resolve().parents[3]
 SOURCE=ROOT/CONFIG['source']
@@ -22,11 +22,23 @@ def item(i,y,case=CASE):
     if y<2030:return 0.
     return ITEMS[i]['path_bn'][case][str(min(y,2050))]*1.022**max(0,y-2050)
 
+# DEC-2026-12-02-05 (A3): the carbon fee is first charged in January 2031 (carbon-parameters.csv c1_first_year), so the
+# O5 account's fee-linked flows (process receipts, the combustion change, the added receipts, the dividend and its
+# diversion, the transition share and the offset on them) are zero before it; the general fund's net cost takes the
+# receipts it no longer gets (CXP and CLI-2O below fall to zero), so delta_rows still adds to the account.
+FEE_LINKED=('added_receipts_bn','process_receipts_bn','combustion_receipts_change_bn','dividend_bn','dividend_vs_d7_bn',
+            'process_dividend_diversion_bn','transition_allocation_bn','cx_cost_bn')
+FIRST_FEE_YEAR=int(float(next((r['value'] for r in read('carbon-parameters.csv') if r['key']=='c1_first_year'),2030)))
+
 def account(y,case=CASE):
     annual=DATA['budget']['payment']['O5']['cases'][case]['annual']
     if y<2030:return {k:0. for k in annual['2030']}
     # Explicit constant-real-flow extension, not a new emissions projection.
-    return {k:v*1.022**max(0,y-2050) for k,v in annual[str(min(y,2050))].items()}
+    a={k:v*1.022**max(0,y-2050) for k,v in annual[str(min(y,2050))].items()}
+    if y<FIRST_FEE_YEAR:
+        a['general_fund_net_cost_bn']-=offset_rate(y)*a['added_receipts_bn']+a['dividend_bn']-a['added_receipts_bn']
+        a.update({k:0. for k in FEE_LINKED})
+    return a
 
 def delta_rows(y,case=CASE):
     a=account(y,case)
