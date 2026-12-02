@@ -175,7 +175,10 @@ def benchmarks(E, ACC, HH):
         tol="reported (direction: restoring lowers prices)", result="pass (direction)" if dr <= 0 else "fail (direction)",
         why="Their figures are total household energy spending, including fuel; this is the electricity price alone.")
     lg = re.search(r"About \*\*\$([0-9.]+)T\*\*", open(os.path.join(ROOT, "legacy/index/climate-carbon-model.md"), encoding="utf-8").read())
-    leg = sum(ACC["b_legacy"][y]["c1"] for y in m.WINDOW) / 1000
+    # carbon-model.py charges from c1_first_year (DEC-2026-12-02-05: January 2031); this engine keeps D7's 2030 price,
+    # so the comparison drops the years before it
+    first = int(m.P.get("c1_first_year", m.WINDOW[0]))
+    leg = sum(ACC["b_legacy"][y]["c1"] for y in m.WINDOW if y >= first) / 1000
     add(id="BK-1", what="The legacy run reproduced: the decided legacy package through this model's driver, REV-C1 receipts FY2030-39", model=f"${leg:.3f}T",
         target=f"legacy/index/climate-carbon-model.md: ${lg.group(1)}T (SRC-0056)", tol="within 0.5% (the legacy figure is rounded)",
         result="pass" if lg and abs(leg - float(lg.group(1))) / float(lg.group(1)) <= 0.005 else "fail",

@@ -60,6 +60,10 @@ HLT1E = {2030: 98.4, 2031: 19.9}   # R22: the passage-effective health relief on
 # APP-29's tail and the education fund's bridge grant for the January steps (G31.2 B); FY2035's 41.7 is that grant on the
 # pre-settlement 1.4-point fund, whose bridge now runs through FY2035
 R22 = {2030: 56.8, 2031: 12.5, 2032: 11.4, 2033: 11.2, 2034: 11.6, 2035: 41.7}
+# A3 (DEC-2026-12-02-05) on the same general fund: FY2030 loses CX's offset on the carbon fee (11.3 back) and the
+# leave contribution's income-tax offset (7.5 back); CLI-5 loses the fee's transition share (its path, spread over
+# the window); from FY2032 the leave rule's higher rate costs a larger offset. Derived from the inputs' changes
+A3 = {2030: -18.5, 2031: -0.9, 2032: 2.3, 2033: 2.6, 2034: 2.9, 2035: 3.2, 2036: 1.3, 2037: 1.5, 2038: 1.6, 2039: 1.6}
 IMM1_ONBUDGET_FY2040 = 2.1      # I1 A: IMM-1's status line on CBO's on-budget figure, FY2040 (DEC-2026-11-25-27; immigration_booking.py)
 
 
@@ -239,7 +243,7 @@ class HealthFinancingBooking(unittest.TestCase):
         before = HF.paths()
         for y in W:     # the rest of the plan's gap before the booking, plus health's first call
             rest = float(before[y]["agenda_gf_primary_bn"]) - HF.need_path(HF.seam())[y]["booked"]
-            self.assertAlmostEqual(paths[y], rest + calls[y] + WORK_BOOKING[y] + IMM1_ONBUDGET[y] + SS1_DONUT.get(y, 0.0) + HLT1E.get(y, 0.0) + R22.get(y, 0.0), delta=6, msg=y)
+            self.assertAlmostEqual(paths[y], rest + calls[y] + WORK_BOOKING[y] + IMM1_ONBUDGET[y] + SS1_DONUT.get(y, 0.0) + HLT1E.get(y, 0.0) + R22.get(y, 0.0) + A3[y], delta=6, msg=y)
         # with the streams from FY2030 and the steps from 2031, health's own sources exceed its need before 2035
         self.assertTrue(all(calls[y] < 0 for y in range(2030, 2035)))
 
