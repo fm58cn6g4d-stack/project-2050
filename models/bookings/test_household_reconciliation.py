@@ -51,7 +51,7 @@ class Reconciliation(unittest.TestCase):
         self.assertEqual(set(D['mw']), {'MW', 'MWc'})
         self.assertGreater(D['mw']['MW']['Q1'], 0)
         # results.md section 5, Q-G, measured keys: 4701 before the December 1 rows (4645 before R22's tier-3 booking)
-        self.assertEqual(round(D['pub']['Q4']), 4082)   # 4064 before A3 (DEC-2026-12-02-05); 4066 before the minimum wage's fixes (Codex on #554)
+        self.assertEqual(round(D['pub']['Q4']), 4089)   # 4064 before A3 (DEC-2026-12-02-05); 4066 before the minimum wage's fixes (Codex on #554)
 
     def test_note_is_current(self):
         self.assertEqual(R.OUT.read_text(), R.markdown(D))

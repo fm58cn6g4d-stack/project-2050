@@ -160,7 +160,8 @@ def leave_fund(u,cap=1.1,take_up='high',admin_fraction=None):
         rows.append(dict(year=y,rate=rt,receipts=pay,benefits=benefit,administration=administration,reserve=reserve,loan=loan))
     return dict(rows=rows,mature_cost_points=100*mature,terminal_loan=loan,
                 peak_loan=max(r['loan'] for r in rows),
-                repayment_year=next((r['year'] for r in rows if r['year']>2040 and r['loan']<1e-8),None) if any(r['loan']>1e-8 for r in rows) else None)
+                # the first year after the peak with no loan left (A3's FY2030 start-up loan is repaid in FY2031)
+                repayment_year=next((r['year'] for r in rows if r['year']>max(rows,key=lambda q:q['loan'])['year'] and r['loan']<1e-8),None) if any(r['loan']>1e-8 for r in rows) else None)
 
 def credit(y):
     c=A['recovery_credit']

@@ -2,6 +2,13 @@
 
 Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"), newest first. Status: current.
 
+## 0.13.0 (2026-12-02)
+
+A3, F2's levers booked (`DEC-2026-12-02-05`).
+- **Code:** `recovery-budget/model.py` and `funds-model.py` read `leave_contribution_start` (contributions from January of that year, nine months in its first fiscal year); `climate-integration.py` zeroes the O5 account's fee-linked flows before `c1_first_year`; `clean_power_booking.py` takes FY2030's REV-C1 out of C1, CX, CLI-2 and CLI-5's financing; the leave fund's repayment year is the first after its peak loan (it read 2041 for a loan repaid in FY2031). The carbon and energy models keep D7's 2030 price in their own runs.
+- **Inputs:** `funds-parameters.csv` `leave_contribution_start` 2031; `carbon-parameters.csv` `c1_first_year` 2031; the ledger's C1, CX, CLI-2, CLI-2O, C1P, CB1 and CXP; `fiscal-years.csv` CX and CLI-5; CLI-5's perm.
+- **Results:** the overall deficit rises $47.8B in FY2030 and $14.9B over FY2029-35 (lower from FY2032, when the leave fund's rate steps up a year sooner); public debt 115.9% of GDP in FY2040 (115.8%) and 113.1% in FY2056 (113.0%).
+
 ## 0.12.2 (2026-12-02)
 
 Input hash only: `decided-revenue.csv` gains classification rows for `DEC-2026-12-01-21` (item 7's pricing list) and `DEC-2026-12-02-03`/`-04` (credit presentation), all `not_a_source`. No code or interface change.

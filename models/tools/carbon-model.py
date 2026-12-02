@@ -35,7 +35,7 @@ def d7_nominal(y):
     # (Oct 26: the original $25-to-$100 steps through 2032, then $150 by 2037), then c1_growth_after a year
     s, p0, p37 = P["c1_start_year"], P["c1_start_price"], P["c1_price_2037"]
     slope37, k = P.get("c1_slope_2037", p37), int(P.get("c1_kink_year", 2037))
-    if y < s or y < P.get("c1_first_year", s): return 0.0   # DEC-2026-12-02-05: charged from January 2031, D7's prices kept
+    if y < s: return 0.0
     early = lambda yy: p0 + (slope37 - p0) * (yy - s) / (2037 - s)
     if y <= k: return early(y)
     if y <= 2037: return early(k) + (p37 - early(k)) * (y - k) / (2037 - k)
