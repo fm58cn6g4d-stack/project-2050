@@ -2,6 +2,10 @@
 
 Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"), newest first. Status: current.
 
+## 0.12.1 (2026-12-01)
+
+Provenance only: the household model's D3 inputs (`incidence-rows.csv`, `incidence-phase-in.csv`, `incidence-keys.csv`) changed with the minimum wage's corrected estimate, and the reference results record their hashes. **Results:** every deficit, debt, revenue and spending figure is unchanged; only the input hashes and the model-version headers change.
+
 ## 0.12.0 (2026-12-01)
 
 Espen's December 1 answers to the household goal options (`DEC-2026-12-01-07`, `-08`, `-12`). Inputs and the leave fund's ramp change; no interface change.
