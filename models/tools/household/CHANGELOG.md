@@ -2,11 +2,16 @@
 
 Role: the version history of `MOD-household`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.10.1 (2026-12-02)
+
+A3's FY2030 fix (`DEC-2026-12-02-06`): the general fund pays CLI-5's FY2030 transition help, sized to need, in FY2030 itself. CLI-5 is a general-fund program the household model does not allocate, so only the version header changes; no code, input or interface change.
+- **Results:** no figure moved. D3 (Q-G, FY2030-39 average) stays +$15,827 / +$13,447 / +$10,861 / +$4,089 / −$70,648 (Q1-Q5); F2's thinnest year stays Q4 in FY2030 at +$133.
+
 ## 0.10.0 (2026-12-02)
 
 A3, F2's levers booked (`DEC-2026-12-02-05`): the carbon fee and paid-leave contributions start in January 2031; no interface change.
 - **Inputs:** `incidence-phase-in.csv` C1 has no FY2030 receipts; the E standard's leave rows (LVc, LVb) follow the booked leave path; the snapshot ledger follows CLI-2, CLI-2O, C1P, CB1 and CXP. The climate account's fee-linked flows (C1P, CB1, the dividend) are zero in FY2030.
-- **Results (D3 Q-G, FY2030-39 average):** Q1 +$15,827 (was +$15,836), Q2 +$13,447 (+$13,445), Q3 +$10,861 (+$10,848), Q4 +$4,089 (+$4,064), Q5 −$70,648 (−$70,690). F2 is met: Q4 in FY2030 +$133 (was −$570).
+- **Results:** D3 (Q-G, FY2030-39 average): Q1 +$15,827 (was +$15,836), Q2 +$13,447 (+$13,445), Q3 +$10,861 (+$10,848), Q4 +$4,089 (+$4,064), Q5 −$70,648 (−$70,690). F2 is met: Q4 in FY2030 +$133 (was −$570).
 
 ## 0.9.0 (2026-12-01)
 
