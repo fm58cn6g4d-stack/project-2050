@@ -117,7 +117,10 @@ def note(cases, fund0, fund3, hh, tot):
         return tot[y][g] + hh[k][y][g]
 
     def f2(k):
-        return all(after(k, y, g) > 0 for y in (2030, 2031) for g in Q[:4])
+        return all(after(k, y, g) > 0 for y in DECADE for g in Q[:4])
+
+    def low(k):
+        return min((after(k, y, g), y, g) for y in range(2032, 2040) for g in Q[:4])
 
     def avg(k, g):
         return sum(tot[y][g] + hh[k][y][g] for y in DECADE) / 10
@@ -136,7 +139,7 @@ def note(cases, fund0, fund3, hh, tot):
     w('')
     w('## Results to paste')
     w('')
-    w('| Lever | Overall deficit, FY2029-35 cumulative | Debt, % of GDP, FY2040 / FY2056 | Q4 in FY2030 | F2 met? |')
+    w('| Lever | Overall deficit, FY2029-35 cumulative | Debt, % of GDP, FY2040 / FY2056 | Q4 in FY2030 | F2 met (every year FY2030-39)? |')
     w('| --- | --- | --- | --- | --- |')
     w('| Booked plan | (base) | %.1f / %.1f | %s | no |' % (debt(B, 2040), debt(B, 2056), money(tot[2030]['Q4'])))
     for k in names:
@@ -199,12 +202,15 @@ def note(cases, fund0, fund3, hh, tot):
     w('')
     w('F2, each fifth below the top, $ a household (D3, Q-G; the booked plan\'s rows re-timed):')
     w('')
-    w('| Lever | FY2030 Q1 | Q2 | Q3 | Q4 | FY2031 Q1 | Q2 | Q3 | Q4 | F2 |')
-    w('| --- |' + ' --- |' * 9)
-    w('| Booked plan | ' + ' | '.join(money(tot[y][g]) for y in (2030, 2031) for g in Q[:4]) + ' | not met |')
+    w('| Lever | FY2030 Q1 | Q2 | Q3 | Q4 | FY2031 Q1 | Q2 | Q3 | Q4 | Lowest Q1-Q4, FY2032-39 | F2 (FY2030-39) |')
+    w('| --- |' + ' --- |' * 10)
+    lb = min((tot[y][g], y, g) for y in range(2032, 2040) for g in Q[:4])
+    w('| Booked plan | ' + ' | '.join(money(tot[y][g]) for y in (2030, 2031) for g in Q[:4]) +
+      ' | %s (%s FY%d) | not met |' % (money(lb[0]), lb[2], lb[1]))
     for k in names:
+        lo = low(k)
         w('| %s | ' % names[k] + ' | '.join(money(after(k, y, g)) for y in (2030, 2031) for g in Q[:4]) +
-          ' | %s |' % ('met' if f2(k) else 'not met'))
+          ' | %s (%s FY%d) | %s |' % (money(lo[0]), lo[2], lo[1], 'met' if f2(k) else 'not met'))
     w('')
     w('D3, FY2030-39 average, $ a household a year:')
     w('')
@@ -215,7 +221,8 @@ def note(cases, fund0, fund3, hh, tot):
         w('| %s | ' % names[k] + ' | '.join(money(avg(k, g)) for g in Q) + ' |')
     w('')
     w('- **B3** (FY2035): levers 1 and 2 leave it unchanged. Under lever 3 the leave rate in FY2035 is %.2f%% rather '
-      'than %.2f%%, so B3 moves slightly the wrong way (not re-run; 0.1%% of wages is well under its 2%% threshold).'
+      'than %.2f%%, so B3 moves slightly the wrong way (estimated, not re-run; 0.1%% of wages is well under its 2%% '
+      'threshold).'
       % (next(r['rate'] for r in fund3 if r['year'] == 2035), next(r['rate'] for r in fund0 if r['year'] == 2035)))
     w('- **A2** (FY2040): unchanged by every lever (the leave rate is at its 1.10% ceiling in FY2040 either way).')
     w('')
@@ -231,7 +238,8 @@ def note(cases, fund0, fund3, hh, tot):
       'withholding.')
     w('')
     w('Method: lever 2 zeroes the carbon model\'s FY2030 fee receipts in the budget (`u.carbon`) and D3 rows %s in '
-      'FY2030. Lever 3 replaces the leave fund\'s first-year share (FY2030 none, FY2031 0.75) and scales D3 rows %s by '
+      'FY2030. The budget\'s process-emissions line (C1P, matched to its uses) is left as booked; being matched, it '
+      'moves no deficit either way. Lever 3 replaces the leave fund\'s first-year share (FY2030 none, FY2031 0.75) and scales D3 rows %s by '
       'the fund\'s contributions each year. The household figures are static and on the survey households, as in '
       '[household-distribution.md](household-distribution.md).' % ('/'.join(CARBON_ROWS), '/'.join(LEAVE_ROWS)))
     return '\n'.join(L) + '\n'

@@ -6,7 +6,7 @@ Role: prices the three sequencing levers for F2 (`DEC-2026-12-01-10`) so Espen c
 
 ## Results to paste
 
-| Lever | Overall deficit, FY2029-35 cumulative | Debt, % of GDP, FY2040 / FY2056 | Q4 in FY2030 | F2 met? |
+| Lever | Overall deficit, FY2029-35 cumulative | Debt, % of GDP, FY2040 / FY2056 | Q4 in FY2030 | F2 met (every year FY2030-39)? |
 | --- | --- | --- | --- | --- |
 | Booked plan | (base) | 115.8 / 113.0 | −$570 | no |
 | 1. Exclusion cap from 2031 | $0.0B | 115.8 / 113.0 | −$570 | no |
@@ -61,13 +61,13 @@ Lever 1 is the booked plan in every line. Lever 2 moves no line: the carbon fee'
 
 F2, each fifth below the top, $ a household (D3, Q-G; the booked plan's rows re-timed):
 
-| Lever | FY2030 Q1 | Q2 | Q3 | Q4 | FY2031 Q1 | Q2 | Q3 | Q4 | F2 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Booked plan | +$8,114 | +$4,094 | +$2,077 | −$570 | +$8,613 | +$5,160 | +$3,398 | +$369 | not met |
-| 1. Exclusion cap from 2031 | +$8,114 | +$4,094 | +$2,077 | −$570 | +$8,613 | +$5,160 | +$3,398 | +$369 | not met |
-| 2. Carbon fee from 2031 | +$8,108 | +$4,124 | +$2,170 | −$417 | +$8,613 | +$5,160 | +$3,398 | +$369 | not met |
-| 3. Leave contributions from January 2031 | +$8,156 | +$4,257 | +$2,402 | −$16 | +$8,621 | +$5,188 | +$3,454 | +$466 | not met |
-| Levers 2 and 3 together | +$8,151 | +$4,287 | +$2,496 | +$137 | +$8,621 | +$5,188 | +$3,454 | +$466 | met |
+| Lever | FY2030 Q1 | Q2 | Q3 | Q4 | FY2031 Q1 | Q2 | Q3 | Q4 | Lowest Q1-Q4, FY2032-39 | F2 (FY2030-39) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Booked plan | +$8,114 | +$4,094 | +$2,077 | −$570 | +$8,613 | +$5,160 | +$3,398 | +$369 | +$884 (Q4 FY2032) | not met |
+| 1. Exclusion cap from 2031 | +$8,114 | +$4,094 | +$2,077 | −$570 | +$8,613 | +$5,160 | +$3,398 | +$369 | +$884 (Q4 FY2032) | not met |
+| 2. Carbon fee from 2031 | +$8,108 | +$4,124 | +$2,170 | −$417 | +$8,613 | +$5,160 | +$3,398 | +$369 | +$884 (Q4 FY2032) | not met |
+| 3. Leave contributions from January 2031 | +$8,156 | +$4,257 | +$2,402 | −$16 | +$8,621 | +$5,188 | +$3,454 | +$466 | +$750 (Q4 FY2032) | not met |
+| Levers 2 and 3 together | +$8,151 | +$4,287 | +$2,496 | +$137 | +$8,621 | +$5,188 | +$3,454 | +$466 | +$750 (Q4 FY2032) | met |
 
 D3, FY2030-39 average, $ a household a year:
 
@@ -79,7 +79,7 @@ D3, FY2030-39 average, $ a household a year:
 | 3. Leave contributions from January 2031 | +$15,837 | +$13,447 | +$10,852 | +$4,072 | −$70,676 |
 | Levers 2 and 3 together | +$15,836 | +$13,450 | +$10,862 | +$4,087 | −$70,650 |
 
-- **B3** (FY2035): levers 1 and 2 leave it unchanged. Under lever 3 the leave rate in FY2035 is 1.10% rather than 1.00%, so B3 moves slightly the wrong way (not re-run; 0.1% of wages is well under its 2% threshold).
+- **B3** (FY2035): levers 1 and 2 leave it unchanged. Under lever 3 the leave rate in FY2035 is 1.10% rather than 1.00%, so B3 moves slightly the wrong way (estimated, not re-run; 0.1% of wages is well under its 2% threshold).
 - **A2** (FY2040): unchanged by every lever (the leave rate is at its 1.10% ceiling in FY2040 either way).
 
 ## Interactions and feasibility
@@ -88,4 +88,4 @@ D3, FY2030-39 average, $ a household a year:
 - **Lever 2.** The Climate Dividend and transition payments start with the fee, so the FY2030 dividend (CLI-2) goes too; net of the fee, Q1 loses a little in FY2030 and Q2-Q4 gain. Feasibility: a one-year change to the fee's start date in REV-C1A (D7); the price steps from 2031 are unchanged here.
 - **Lever 3.** It interacts only with the leave fund's own rule (above). Feasibility: a date change in FAM-3.04; a January 2031 start lines contributions up with the first benefits and gives employers a year more to set up withholding.
 
-Method: lever 2 zeroes the carbon model's FY2030 fee receipts in the budget (`u.carbon`) and D3 rows C1/C1P/E2d in FY2030. Lever 3 replaces the leave fund's first-year share (FY2030 none, FY2031 0.75) and scales D3 rows P1/LVc by the fund's contributions each year. The household figures are static and on the survey households, as in [household-distribution.md](household-distribution.md).
+Method: lever 2 zeroes the carbon model's FY2030 fee receipts in the budget (`u.carbon`) and D3 rows C1/C1P/E2d in FY2030. The budget's process-emissions line (C1P, matched to its uses) is left as booked; being matched, it moves no deficit either way. Lever 3 replaces the leave fund's first-year share (FY2030 none, FY2031 0.75) and scales D3 rows P1/LVc by the fund's contributions each year. The household figures are static and on the survey households, as in [household-distribution.md](household-distribution.md).

@@ -32,8 +32,8 @@ class Levers(unittest.TestCase):
 
     def test_f2_only_together(self):
         def after(k):
-            return min(TOT[y][g] + HH[k][y][g] for y in (2030, 2031) for g in F.Q[:4])
-        self.assertLess(min(TOT[y][g] for y in (2030, 2031) for g in F.Q[:4]), 0)
+            return min(TOT[y][g] + HH[k][y][g] for y in F.DECADE for g in F.Q[:4])
+        self.assertLess(min(TOT[y][g] for y in F.DECADE for g in F.Q[:4]), 0)
         for k in ('L1', 'L2', 'L3'):
             self.assertLess(after(k), 0, k)
         self.assertGreater(after('L2+L3'), 0)
