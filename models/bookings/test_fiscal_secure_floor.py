@@ -114,13 +114,16 @@ class SecureFloorBooking(unittest.TestCase):
         self.assertEqual(float(p["leave_step"]), SFB.LEAVE_STEP)
         self.assertEqual(float(p["leave_cap"]), 1.1)
         lv = self.rb["cases"]["mixed"]["leave"]
-        self.assertEqual(max(r["loan"] for r in lv["rows"]), 0.0)
-        self.assertIsNone(lv["repayment_year"])
+        # A3 (DEC-2026-12-02-05): contributions start January 2031, so the fund borrows FY2030's start-up
+        # administration (about $3.1B) and repays it in FY2031; it never borrows again
+        loan = {r["year"]: r["loan"] for r in lv["rows"]}
+        self.assertAlmostEqual(loan[2030], 3.1, delta=0.1)
+        self.assertEqual(max(v for y, v in loan.items() if y > 2030), 0.0)
         rate = {r["year"]: r["rate"] for r in lv["rows"]}
-        # R22 booked nine months of FY2030 contributions (funds-parameters.csv leave_first_year_share), which brought the
-        # ceiling forward to 2035; the calendar-year benefit ramp (leave_ramp_timing, DEC-2026-12-01-12) pays less in
-        # FY2031-33, so the reserve holds longer: the first step comes in 2032 and the ceiling in 2036
-        self.assertEqual(min(y for y in rate if rate[y] >= 1.1 - 1e-9), 2036)
+        # R22 booked nine months of FY2030 contributions, which brought the ceiling forward to 2035; the calendar-year
+        # benefit ramp (DEC-2026-12-01-12) moved it to 2036; with contributions from January 2031 (nine months of
+        # FY2031, leave_first_year_share) the thinner reserve steps the rate from 2031 and reaches the ceiling in 2035
+        self.assertEqual(min(y for y in rate if rate[y] >= 1.1 - 1e-9), 2035)
 
     def test_social_security_is_the_decided_package(self):
         ss = self.assumptions["social_security"]
