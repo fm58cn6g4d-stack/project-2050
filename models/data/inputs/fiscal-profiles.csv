@@ -36,7 +36,7 @@ bill,CLI-6,,out_other_mandatory,,1,gdp,,,,,
 bill,CLI-7,,out_other_mandatory,,1,gdp,,,,,
 bill,HOU-1,,out_other_mandatory,,2,gdp,,0.55,,,Component paths in fiscal-components.csv book dossiers/home/6-cost.md section 1.2 line by line (housing fix step 7); aggregate columns retained for reference
 bill,HOU-7,,out_other_mandatory,,1,gdp,,,,,
-bill,LAB-1,,out_disc_nondefense,,1,gdp,,0.999975,,,Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's (work booking)
+bill,LAB-1,,out_other_mandatory,,1,gdp,,0.999975,,,"Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's (work booking). Category out_other_mandatory, not discretionary (DEC-2026-12-01-28): the row is CBO's net of mandatory outlays and revenues; discretionary outlays are $0.13B of CBO's $54.1B (The Budgetary Effects of the Raise the Wage Act of 2021, table 2)"
 bill,LAB-5,,out_other_mandatory,2031,1,gdp,2036,0.000000,,,Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's (work booking)
 bill,LAB-8,,out_disc_nondefense,,2,gdp,,0.983518,,,Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's (work booking)
 bill,LAB-9,,out_other_mandatory,,4,gdp,,0.983084,,,Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's (work booking)
@@ -157,3 +157,7 @@ bill,CRT-20.01,,out_disc_nondefense,,1,gdp,,0.908600,,,The foundation's path (fi
 bill,CAP-7P,,out_disc_nondefense,,1,gdp,,0.000000,,,The foundation's path (fiscal-years.csv); perm fitted so FY2040 is the path's (democratic renewal booking)
 base revenue,G8P,,rev_individual,,1,gdp,,0.000000,,,The foundation's path (fiscal-years.csv); perm fitted so FY2040 is the path's (democratic renewal booking)
 base revenue,G31P,,rev_individual,,1,gdp,,0.000000,,,FY2030 only (fiscal-years.csv): the decided taxes' first-year timing under G31 option 2+ with G11 (DEC-2026-12-01-02); FY2029 in fiscal-fy2029.csv
+bill,RST-HS,,out_disc_nondefense,,1,cpi,,0.993717,,,"FY2024's real funding less CBO's baseline (fiscal-years.csv; restorations.py); perm fitted so FY2040 is the gap's, then prices (DEC-2026-12-01-18)"
+bill,RST-LIHEAP,,out_disc_nondefense,,1,cpi,,0.997695,,,"FY2024's real funding less CBO's baseline (fiscal-years.csv; restorations.py); perm fitted so FY2040 is the gap's, then prices (DEC-2026-12-01-18)"
+bill,RST-TANF,,out_other_mandatory,,1,cpi,,1.057527,,,"FY2024's real funding less CBO's baseline (fiscal-years.csv; restorations.py); perm fitted so FY2040 is the gap's, then prices (DEC-2026-12-01-18)"
+bill,RST-SSBG,,out_other_mandatory,,1,cpi,,1.087436,,,"FY2024's real funding less CBO's baseline (fiscal-years.csv; restorations.py); perm fitted so FY2040 is the gap's, then prices (DEC-2026-12-01-18)"

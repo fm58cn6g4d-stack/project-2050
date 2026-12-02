@@ -117,6 +117,17 @@ class CleanPowerBooking(unittest.TestCase):
         self.assertEqual(float(bills["cost_hi"]), round(hi["fy2030_39"] / 1000, 3))
         self.assertEqual(float(bills["cost_hi"]), 0.012)
 
+    def test_cli5_general_fund_residual_positive(self):
+        """CLI-5's general-fund residual (its booked path, after the transition share's financing) is positive in every
+        year FY2030-39, so no year's transition share is left over and the O5 account has nothing to return
+        (DEC-2026-12-02-06; the reviewer's nit 2 on #559). If a reshaped window made a year zero or negative, the
+        excess-share rule would need a return of the share to the general fund in that year."""
+        c5 = next(r for r in rows("fiscal-years.csv") if r["id"] == "CLI-5")
+        path = {y: float(c5["y%d" % y]) for y in W}
+        self.assertEqual({y: v for y, v in path.items() if v <= 0}, {})
+        self.assertGreater(min(path.values()), 10.0)              # lowest FY2031, about $16.5B
+        self.assertTrue(all(v > 0 for v in self.b["years"]["CLI-5"]), self.b["years"]["CLI-5"])
+
     def test_transition_share_from_fy2040_only(self):
         self.assertEqual([self.gf("C1T", y) for y in W], [0.0] * 10)
         self.assertAlmostEqual(self.gf("C1T", 2040), -33.1, places=6)

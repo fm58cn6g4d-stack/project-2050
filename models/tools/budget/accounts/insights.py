@@ -38,12 +38,12 @@ NOW = 2026
 # charter/outcomes.md. Their members live in groups.csv as PRG-FOOTPRINT-<outcome> (one home per fact; R24.3b); they
 # are not a claim of full coverage. Each entry: (outcome, label, the booked plan rows that act on it).
 FOOTPRINTS = [
-    ("OUT-01", "Child poverty: food, cash and early childhood", "FAM-1, FAM-2, INC-1 to INC-5, EDU-3"),
+    ("OUT-01", "Child poverty: food, cash and early childhood", "FAM-1, FAM-2, INC-1 to INC-5, EDU-3, RST-HS, RST-TANF, RST-SSBG"),
     ("OUT-03", "Care: Medicaid, CHIP, marketplace credits, health access",
      "HLT-1 to HLT-11 (the single plan replaces most of this footprint)"),
     ("OUT-04", "A home: rental assistance and homelessness", "HOU-1, housing stage 2"),
     ("OUT-05", "Prepared country: energy aid, efficiency, disasters, water",
-     "CLI-* (credits, contracts, the standard); no row for LIHEAP, FEMA or the Corps"),
+     "CLI-* (credits, contracts, the standard), RST-LIHEAP; no row for FEMA or the Corps"),
     ("OUT-06", "Work: training, UI, labor-standards agencies", "LAB-1, LAB-8, LAB-11, LAB-18"),
     ("OUT-07", "Immigration: adjudication against enforcement", "IMM-1 to IMM-6"),
     ("OUT-09", "Delivery: SSA, IRS and CMS administration, elections", "CAP-7, CAP-7S, DEM-11, APP-29"),
@@ -53,7 +53,9 @@ FOOTPRINTS = [
 
 # Existing programs with an outcome link and no flagship row in the booked plan (fy2029-appropriations.md says
 # so for WIC, LIHEAP and Head Start; the others were checked against agenda/agenda.csv and the dossiers). Each is a
-# program group in groups.csv, whose outcome_id column gives the outcomes it bears on.
+# program group in groups.csv, whose outcome_id column gives the outcomes it bears on. Since DEC-2026-12-01-18, Head
+# Start, LIHEAP, TANF and the Social Services Block Grant have restoration rows (RST-*, models/bookings/restorations.py);
+# the table stays current law, so the gap they close is visible.
 NO_ROW = [
     ("WIC", "PRG-WIC"), ("Head Start", "PRG-HEAD-START"), ("TANF", "PRG-TANF"),
     ("Social Services Block Grant", "PRG-SSBG"), ("LIHEAP", "PRG-LIHEAP"), ("FEMA Disaster Relief Fund", "PRG-FEMA-DRF"),
