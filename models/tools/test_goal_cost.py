@@ -82,10 +82,12 @@ class DebtAccount(unittest.TestCase):
         rows, now = with_row('offset', -1.00, offset='pays for #1')
         self.assertTrue(any('has no row' in e for e in G.check_account(rows, now, DECISIONS)))
 
-    def test_the_opening_balance_is_the_december_drift(self):
-        # DEC-2026-12-03-02's "3.3 points" is 113.5 less 110.2; to two decimals it is 3.25.
+    def test_the_opening_rows_are_the_december_drift(self):
+        # DEC-2026-12-03-02's "3.3 points" is 113.5 less 110.2; to three decimals it is 3.253. Read through #562's
+        # row only, so later bookings and offsets, which move the live balance, leave this test alone.
         self.assertEqual(ROWS[0]['kind'], 'opening')
-        self.assertAlmostEqual(G.balance(ROWS), 3.25, places=2)
+        upto = next(i for i, r in enumerate(ROWS) if r['pr'] == '#562')
+        self.assertAlmostEqual(G.balance(ROWS[:upto + 1]), 3.253, places=3)
 
 
 class TheLine(unittest.TestCase):
