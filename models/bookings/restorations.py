@@ -178,8 +178,9 @@ def write_inputs(b):
                                "fitted so FY2040 is the gap's, then prices (DEC-2026-12-01-18)"))
         yrs.append({"id": rid, **{f"y{y}": f"{v:g}" for y, v in zip(W, r["years"])}, "note": NOTE})
         if disc:
+            # as APP-29: outlays on the row's own years (BA taken as equal; no spend-out profile applied)
             k = dict(kind="discretionary", vehicle="regular_appropriations", vehicle_source="ledger rail APPROPS",
-                     appropriation="annual", budget_authority="outlays")
+                     appropriation="annual", budget_authority="none")
         else:
             k = dict(kind="mandatory", vehicle="reconciliation", vehicle_source="ledger rail R2",
                      appropriation="direct_spending", budget_authority="outlays")
