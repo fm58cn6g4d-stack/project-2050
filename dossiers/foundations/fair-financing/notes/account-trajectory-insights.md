@@ -140,17 +140,17 @@ The footprints below are an analyst's grouping of existing accounts that bear mo
 <!-- insights:footprints:start -->
 | Outcome | Footprint (outlays) | FY2019 $B | FY2024 | FY2026 | FY2036 | Real FY2024 to FY2036 | % GDP FY2024 | % GDP FY2036 | Booked plan rows that act on it |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| OUT-01 | Child poverty: food, cash and early childhood | 268.0 | 296.7 | 279.9 | 254.8 | -14% | 0.97 | 0.67 | FAM-1, FAM-2, INC-1 to INC-5, EDU-3 |
+| OUT-01 | Child poverty: food, cash and early childhood | 268.0 | 296.7 | 279.9 | 254.8 | -14% | 0.97 | 0.67 | FAM-1, FAM-2, INC-1 to INC-5, EDU-3, RST-HS, RST-TANF, RST-SSBG |
 | OUT-03 | Care: Medicaid, CHIP, marketplace credits, health access | 622.5 | 810.5 | 854.8 | 939.8 | +16% | 2.65 | 2.47 | HLT-1 to HLT-11 (the single plan replaces most of this footprint) |
 | OUT-04 | A home: rental assistance and homelessness | 49.1 | 65.7 | 70.6 | 67.8 | +3% | 0.22 | 0.18 | HOU-1, housing stage 2 |
-| OUT-05 | Prepared country: energy aid, efficiency, disasters, water | 39.5 | 61.5 | 75.0 | 55.6 | -10% | 0.20 | 0.15 | CLI-* (credits, contracts, the standard); no row for LIHEAP, FEMA or the Corps |
+| OUT-05 | Prepared country: energy aid, efficiency, disasters, water | 39.5 | 61.5 | 75.0 | 55.6 | -10% | 0.20 | 0.15 | CLI-* (credits, contracts, the standard), RST-LIHEAP; no row for FEMA or the Corps |
 | OUT-06 | Work: training, UI, labor-standards agencies | 39.8 | 47.1 | 49.2 | 51.9 | +10% | 0.15 | 0.14 | LAB-1, LAB-8, LAB-11, LAB-18 |
 | OUT-07 | Immigration: adjudication against enforcement | 34.7 | 41.0 | 48.1 | 43.3 | +6% | 0.13 | 0.11 | IMM-1 to IMM-6 |
 | OUT-09 | Delivery: SSA, IRS and CMS administration, elections | 27.9 | 25.7 | 23.1 | 25.4 | -1% | 0.08 | 0.07 | CAP-7, CAP-7S, DEM-11, APP-29 |
 | OUT-10 | Connection: national service, libraries, public media, arts | 2.5 | 2.7 | 2.0 | 2.0 | -26% | 0.01 | 0.01 | LAB-9, DEM-17, DEM-17.02, AI-9 |
 | OUT-12 | Getting around: highways, transit, rail | 79.2 | 94.6 | 105.6 | 102.4 | +8% | 0.31 | 0.27 | MOV-29, MOV-30, MOV-31 |
 
-OUT-01's fall in share of GDP, FY2024 to FY2036, is $141.5B at FY2036's GDP; the booked child benefit (FAM-1) is $201.1B in FY2036 (nominal).
+OUT-01's fall in share of GDP, FY2024 to FY2036, is $141.5B at FY2036's GDP; the booked child benefit (FAM-1) is $142.2B in FY2036 (nominal).
 <!-- insights:footprints:end -->
 
 The mandatory programs inside those footprints, with the booked plan where its rows are allocated to the account (only SNAP, SSI and child nutrition are, in this build):
@@ -163,8 +163,8 @@ The mandatory programs inside those footprints, with the booked plan where its r
 | CHIP | OUT-01, OUT-03 | 0.083 | 0.067 | 0.079 | 0.065 | 0.033 |  | 20.5 | 12.5 | -39% |
 | Premium tax credit (refundable) | OUT-03 | 0.228 | 0.381 | 0.314 | 0.236 | 0.282 |  | 116.2 | 107.4 | -8% |
 | EITC (refundable part) | OUT-01, OUT-06 | 0.278 | 0.207 | 0.206 | 0.184 | 0.151 | 0.186 | 63.3 | 57.4 | -9% |
-| Child tax credit (refundable part) | OUT-01 | 0.136 | 0.091 | 0.093 | 0.082 | 0.066 | 0.480 | 27.7 | 25.2 | -9% |
-| TANF | OUT-01 | 0.073 | 0.061 | 0.053 | 0.045 | 0.036 |  | 18.6 | 13.7 | -27% |
+| Child tax credit (refundable part) | OUT-01 | 0.136 | 0.091 | 0.093 | 0.082 | 0.066 | 0.353 | 27.7 | 25.2 | -9% |
+| TANF | OUT-01 | 0.073 | 0.061 | 0.053 | 0.045 | 0.036 | 0.046 | 18.6 | 13.7 | -27% |
 | SSI | OUT-01, OUT-02 | 0.263 | 0.198 | 0.209 | 0.201 | 0.195 | 0.205 | 60.6 | 74.3 | +23% |
 | Child nutrition | OUT-01 | 0.109 | 0.113 | 0.110 | 0.114 | 0.113 | 0.173 | 34.5 | 43.2 | +25% |
 | Unemployment trust fund | OUT-02, OUT-06 | 0.128 | 0.137 | 0.139 | 0.131 | 0.123 | 0.135 | 41.9 | 47.0 | +12% |

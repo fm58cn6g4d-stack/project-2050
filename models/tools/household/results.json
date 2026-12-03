@@ -3628,8 +3628,8 @@
    "dynamic_lo": -1.24,
    "dynamic_mid": -0.26,
    "dynamic_optimistic": 1.14,
-   "gap_after_accepted": 3.34,
-   "gap_mid": 7.85
+   "gap_after_accepted": 3.4,
+   "gap_mid": 7.91
   },
   "legacy": {
    "gf": {
@@ -5483,7 +5483,7 @@
    "models/tools/household/poverty.py": "c185628fc8e34a44c11c161e9c2568ae3a3d1c0f86ccdaf7b3eddbfb5341c28c",
    "models/tools/household/provisions.py": "aa506b70779a4b85088f8e0783774d3cbe0c733d0c8d1b65a05ba275bb02f9ef",
    "models/tools/household/rules.py": "c95b16191692060b383d21add447f153f49c44a085e6c38dd312b4cf5aa855bb",
-   "models/tools/household/run.py": "1ffafd03839f1a404568657277f956284abbf5625e64747c400a7654cebeed66",
+   "models/tools/household/run.py": "bfaba27c8bb045afd98e797808b51e7906c14505e012c1ea194b0cc200cd7baf",
    "models/tools/household/snap2025.py": "b019dbd9dc9b541ff8ea56e230396455985813bf9a7cdf44062c48edfeb51a38",
    "models/tools/household/tax.py": "3e2ed576da4f6a12af63ae0854b3bbb86e5f0e3a79570a8f9918234b8354fbae",
    "models/tools/inputs.py": "b3729bfe51f592a0b9540e0bd9fd2ab42081e439a470ed13ed6e97aa706df96b",
@@ -5503,11 +5503,11 @@
    "models/tools/household/intervals.json": "87271d7926d5e16e6cde5571a790001bacfb7086d6e2d4f095a98d55d59ccdca",
    "models/tools/household/keys.csv": "9ed9d12f42b472bcbabe05bcbf6dec300c5a0a03229459a81f417f52f2f76fde",
    "models/tools/household/parameters.csv": "44ca6bae863a432b0fede272c99e9eb0a1de31f77de65ec782576de664bb1afa",
-   "models/tools/household/snapshot/ledger.json": "6cbebcb4c24dd63ec3d7644a674664d4139cf0e29d971b89f8036fa93d7d9af1",
+   "models/tools/household/snapshot/ledger.json": "1ae545e505a5004dde825c7fb94b9a31034971b6c23619d193684de414657f37",
    "models/tools/household/take-home-flags.csv.gz": "46c1bad756fdf5905b86fb6f48e2a8ca4c37b1efb318e0e17b39ce1f8233531e"
   },
   "model_id": "MOD-household",
-  "model_version": "0.11.0",
+  "model_version": "0.12.0",
   "price_basis": "nominal dollars of the year shown (2025 survey dollars aged to 2029 with CBO's February 2026 projections)",
   "scenarios": [
    "A. Base package only (gap unfunded)",

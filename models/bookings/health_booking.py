@@ -100,6 +100,12 @@ WORKER_HELP = {y: 10.0 for y in range(2033, 2039)}
 FEDCOV_SPEND_2032, FEDCOV_REVENUE_2032 = 97.5, 50.0
 
 
+
+# HLT-10.07's 14,000 residency slots inside HLT-4's legacy safety-net part ($T, FY2030-39): the midpoint of the
+# $10-12B ten-year estimate for 14,000 Medicare residency slots (H.R. 4731; legacy/sources/health-working-group-memo-
+# analysis.md, section VI), an estimate (DEC-2026-12-01-27)
+RESIDENCY_SLOTS_TN = 0.011
+
 def _load(name, path):
     spec = importlib.util.spec_from_file_location(name, path)
     mod = importlib.util.module_from_spec(spec)
@@ -283,7 +289,11 @@ def booking(full=True):
 
     # HLT-4's legacy long-term care part (0.3194) is retired by care parts B-D's booking (care_booking.py owns the
     # HLT-4 row: health's three parts below plus the bridge and its companions). Health's parts keep their amounts.
-    hlt4_parts = [("safety-net-centers-residency-momnibus-title-x", round(tn(part["safety_net"]), 4), None),
+    # DEC-2026-12-01-27: the residency slots are their own part, booked as Medicare graduate medical education
+    # (out_medicare_net), on the safety-net part's legacy profile, so HLT-4 is unchanged in every year (category only)
+    safety = round(tn(part["safety_net"]), 4)
+    hlt4_parts = [("safety-net-centers-momnibus-title-x", round(safety - RESIDENCY_SLOTS_TN, 4), None),
+                  ("residency-slots", RESIDENCY_SLOTS_TN, None),
                   ("children-continuous-coverage", round(amt["HLT-4/children-continuous-coverage"], 4), 0.0),
                   ("medicaid-dental-and-bundle", round(amt["HLT-4/medicaid-dental-and-bundle"], 4), 0.0)]
     hlt7_mid, c7 = parts("HLT-7", [("plan-spending", amt["HLT-7/plan-spending"],

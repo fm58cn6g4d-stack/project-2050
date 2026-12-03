@@ -392,6 +392,22 @@
   {
    "cost_mid": -0.017,
    "id": "CAP-7P"
+  },
+  {
+   "cost_mid": 0.0075,
+   "id": "RST-HS"
+  },
+  {
+   "cost_mid": 0.0027,
+   "id": "RST-LIHEAP"
+  },
+  {
+   "cost_mid": 0.0436,
+   "id": "RST-TANF"
+  },
+  {
+   "cost_mid": 0.0034,
+   "id": "RST-SSBG"
   }
  ],
  "cuts": [
@@ -827,7 +843,7 @@
   "dynamic_lo": -1.24,
   "dynamic_mid": -0.26,
   "dynamic_optimistic": 1.14,
-  "gap_after_accepted": 3.34,
-  "gap_mid": 7.85
+  "gap_after_accepted": 3.4,
+  "gap_mid": 7.91
  }
 }

@@ -45,7 +45,8 @@ GROW = "gdp"
 
 # (ledger id, path lines, kind, ledger cat, label for a new row, rail, target month)
 SPENDING = [
-    ("LAB-1", ["floor"], "change", "out_disc_nondefense", None),
+    # LAB-1 is CBO's net of mandatory outlays and revenues, not discretionary spending (DEC-2026-12-01-28)
+    ("LAB-1", ["floor"], "change", "out_other_mandatory", None),
     ("LAB-5", ["credit"], "change", "out_other_mandatory", None),
     ("LAB-8", ["apprenticeship"], "change", "out_disc_nondefense", None),
     ("LAB-9", ["service"], "change", "out_other_mandatory", None),

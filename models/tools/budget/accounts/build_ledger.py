@@ -442,6 +442,7 @@ NEW_ACCOUNTS = os.path.join(OUT_DEFAULT, "new-accounts.csv")
 ENGINE = os.path.join(BUDGET, "engine", "fiscal-model.py")
 UNALLOCATED = "UNALLOCATED"
 REC_PREFIX = "REC-"          # a receipt category of the adopted baseline: REC-REV_INDIVIDUAL and so on
+RECLASSIFIED = "-AS-RECEIPT"  # line_id suffix: a booked outlay (a credit) shown as lower receipts (DEC-2026-12-02-03, -04)
 _ENG = {}
 
 
@@ -653,9 +654,24 @@ def policy_lines(spine, audit_path):
                 if all(abs(x) < 1e-12 for x in part.values()):
                     continue
                 fields, what = _target(acct, stems, new)
-                if (kind == "receipt") != (what == "receipt_category"):
+                as_receipt = kind == "outlay" and what == "receipt_category"
+                if kind == "receipt" and what != "receipt_category":
                     raise SystemExit("policy-accounts.csv: %s puts a %s change on %s" % (pid, kind, acct))
                 note = " | ".join(bases[acct])
+                if as_receipt:
+                    # A credit the budget model books as an outlay, shown on CBO's convention as lower receipts
+                    # (DEC-2026-12-02-03, -04): presentation only, so the line keeps its sign against the deficit.
+                    ln = blank_line(line_id="PLAN-%s-%s%s" % (pid, acct, RECLASSIFIED), kind="policy_receipt",
+                                    status="booked_plan", legal_status="proposed",
+                                    source_id="recovery-budget-audit:mixed", source_vintage="booked",
+                                    sign="receipt_positive", title=label, policy_id=pid,
+                                    allocation_share=_share_text(part, line, years),
+                                    note="Booked as an outlay; shown as lower receipts on CBO's convention. " + note,
+                                    **fields)
+                    for y in years:
+                        ln["FY%d" % y] = fmt(-part[y] * 1000)
+                    lines.append(ln)
+                    continue
                 if what == "new":
                     note = "Proposed %s: %s. %s" % ("new account" if new[acct]["new_kind"] == "new_program"
                                                     else "new mandatory part of an existing account",

@@ -289,6 +289,15 @@ BOUNDED = [
     ('SS residual', 'The booked Social Security line exceeds D3\'s O1 and O2 (and the fallback) over FY2030-39: tax on '
                     'former premiums (HX-SS) and the integrated solve\'s other parts. Not distributed here; it sits '
                     'mostly above the wage base and with former premiums.'),
+    ('RST-TANF', 'TANF\'s block grant restored to its FY2024 real funding (DEC-2026-12-01-18): cash help, work supports and '
+                 'case management through states, to low-income families with children. $43.6B over FY2030-39. Not '
+                 'distributed here: no TANF key yet; nearly all of it reaches Q1-Q2 households.'),
+    ('RST-HS', 'Head Start restored to its FY2024 real funding (DEC-2026-12-01-18): a service to low-income children, '
+               '$7.5B over FY2030-39; no key.'),
+    ('RST-LIHEAP', 'LIHEAP\'s block grant restored to its FY2024 real funding (DEC-2026-12-01-18): $2.7B over FY2030-39; '
+                   'the low_income_energy key would carry it; left out as the other restorations are.'),
+    ('RST-SSBG', 'The Social Services Block Grant restored to its FY2024 real funding (DEC-2026-12-01-18): services through '
+                 'states, $3.4B over FY2030-39; no key.'),
     ('IMM-1', 'Immigration: status, the registry and legal routes. Agency and court spending; the legalized '
               'households\' gains in pay and benefits are not modeled (`results.md` section 8, Limits).'),
 ]

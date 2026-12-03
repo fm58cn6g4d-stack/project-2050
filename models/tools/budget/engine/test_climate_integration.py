@@ -17,6 +17,17 @@ class IntegrationTests(unittest.TestCase):
     self.assertAlmostEqual(a['cx_cost_bn'],C.DATA['budget']['channel']['cx_share']*a['added_receipts_bn'],places=9)
     self.assertAlmostEqual(a['dividend_bn'],.8*a['added_receipts_bn']-a['process_dividend_diversion_bn'],places=9)
     self.assertLessEqual(a['process_dividend_diversion_bn'],.8*a['process_receipts_bn']+1e-8)
+ def test_pinned_export_has_no_fy2030_fee(self):
+  # A3 (DEC-2026-12-02-05): the carbon fee starts in January 2031. The pinned export's FY2030 O5 fee-linked fields
+  # are zero in every case, so account()'s zeroing step changes nothing in FY2030; a re-pin on a 2030 price fails
+  # here instead of relying on that step (the reviewer's nit 2 on #561).
+  self.assertEqual(C.FIRST_FEE_YEAR,2031)
+  for case in C.DATA['budget']['cases']:
+   raw=C.DATA['budget']['payment']['O5']['cases'][case]['annual']['2030']
+   self.assertTrue(C.FEE_LINKED)
+   self.assertEqual({k:raw[k] for k in C.FEE_LINKED if raw[k]!=0},{},case)
+   a=C.account(2030,case)
+   for k,v in raw.items():self.assertAlmostEqual(a[k],v,places=9,msg=(case,k))
  def test_maturity_all_four_cases(self):
   for case in C.DATA['budget']['cases']:
    for y in (2040,2050):self.assertLessEqual(C.account(y,case)['general_fund_net_cost_bn'],1e-8)

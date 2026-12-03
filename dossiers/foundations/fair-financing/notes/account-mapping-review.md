@@ -45,7 +45,7 @@ Shares are of the line (or of the named component, year by year). "Assumption" m
 
 | Line | Mapped to | Share and source | Unallocated, and why |
 | --- | --- | --- | --- |
-| HLT-4 | 075-0512 Medicaid: children's coverage, dental bundle, the bridge, the care floor in Medicaid, the small items, the territories | Components (6bcd-cost.md part 5) | Safety-net items ($18.8B in FY2040: health centers in HRSA, residency slots through Medicare GME, Momnibus, Title X; no split); training and supply ($2.0B: Labor ETA and HRSA) |
+| HLT-4 | 075-0512 Medicaid: children's coverage, dental bundle, the bridge, the care floor in Medicaid, the small items, the territories; 075-8005 HI: the residency slots, as Medicare graduate medical education (`DEC-2026-12-01-27`) | Components (6bcd-cost.md part 5); the slots' $0.011T of the safety-net bundle's $0.1378T over FY2030-39 (an estimate) | Safety-net items (health centers in HRSA, Momnibus, Title X; no split); training and supply ($2.0B: Labor ETA and HRSA) |
 | HLT-9 | `NEW-HHS-NATIONAL-HEALTH-PLAN-LTC` (benefit, institutional care part, territories, status rule); `NEW-HHS-PLAN-STATE-PAYMENTS` (HLT-9.09); 075-0512 Medicaid (room and board and the state option, HLT-4.08) | Components | None |
 | HLT-10; HLT-11 | `NEW-HHS-NATIONAL-HEALTH-PLAN-LTC` (HLT-11 from FY2035) | 4bcd-specification.md HLT-10.01, HLT-9.08 | HLT-11 in FY2031-34: paid through Medicare's skilled nursing benefit and Medicaid rates, no split |
 | FAM-2 (FY2040: $243B) | `NEW-ACF-CHILD-CARE-GUARANTEE` (guarantee, facilities, territories, educator pay); `NEW-ACF-PRE-K`; 075-1550 Child care entitlement to States (CCDF school-age block grant) | Components; FAM-2.01-2.08 | None |
@@ -70,7 +70,7 @@ Shares are of the line (or of the named component, year by year). "Assumption" m
 | LAB-18 | 016-0326 Federal unemployment benefits and allowances (wage insurance); 016-0179 (administration, hours field) | 0.885 / 0.115: same table | None |
 | LAB-9; LAB-8; LAB-4.09 | 485-2728 AmeriCorps operating expenses, mandatory part; 016-0174 Training and employment services (D for LAB-8, M for LAB-4.09) | 6-cost.md; assumption for LAB-4.09's grant | LAB-9's education award (National Service Trust) is not split |
 | LAB-10 participation; AI-4 | 016-0174 mandatory; 016-0326 mandatory | recovery-adoption.json (DOL-led); assumption for AI-4 | None |
-| LAB-1, LAB-3, LAB-5 | — | — | LAB-1 and LAB-3: enforcement across NLRB, WHD, OSHA, BLS, no split; LAB-5: a tax credit booked as an outlay |
+| LAB-1, LAB-3, LAB-5 | — | — | LAB-1: CBO's net indirect effect of the wage floor, booked as other mandatory spending since `DEC-2026-12-01-28` (it was discretionary), with no split by account; LAB-3: enforcement across NLRB, WHD, OSHA, BLS, no split; LAB-5: a refundable payroll credit booked as an outlay, not yet split (`DEC-2026-12-02-03`) |
 | Paid leave (FAM-3) | `NEW-PAID-LEAVE-FUND` (SSA: assumption); receipts to payroll | provisions.csv P1 | None |
 
 ### Home (`dossiers/home/`)
@@ -111,7 +111,13 @@ The scenario dossier books nothing.
 
 ## Refundable credits
 
-The plan books FAM-1, INC-1, INC-4, HLT-1's premium credits and CLI-1 as outlays in full. They now sit on the Treasury accounts that pay the refundable part, each with a note that on CBO's convention the part offsetting tax liability is lower receipts. No dossier gives that split, so none is made: making it would move dollars between the plan's outlay and receipt totals, a booking change. The one figure at hand: in 2029 the child credit's refundable part was $24.0B of $132.4B (`fy2029-cash-estimates.json`); FAM-1 makes nearly all of the benefit payable, so its outlay share is far higher, but unmeasured. Nonrefundable credits booked as outlays (HOU-2D, LAB-5, AI-9, EDU-7's repeal, HLT-7's worker transition credit, about $135B gross in FY2040) stay unallocated for the same reason.
+Booked in the queued bookings (`DEC-2026-12-02-03`, `-04`), in the account ledger only: presentation, with no deficit change and nothing moved in the budget model's own inputs. A credit the budget model books as an outlay is shown, for the part CBO counts as lower receipts, as a negative receipt line (`PLAN-<row>-REC-...-AS-RECEIPT` in `policy-layer.csv`; `build_ledger.py`), so the ledger's outlays plus those lines equal the booked outlays, and its deficit is the booked deficit (`test_ledger.py`).
+- **FAM-1:** 0.691 of the increment over today's child credit is outlays and 0.309 lower individual income tax, from the household model's 2029 tax units (the benefit above each unit's income tax before credits; `models/bookings/credit_splits.py`). The territories' benefit stays an outlay.
+- **FAM-1E:** its FY2030 cash is January 2029's old credit plus the delivery carryover, so it splits on those parts: 0.668 lower receipts (the old credit's nonrefundable part), 0.148 child-credit outlays, 0.184 delivery on Taxpayer Services (`credit_splits.py` `fam1e_shares`).
+- **Settlement S17** (CLI-1 held at FY2037 in FY2038-39) follows CLI-1's split, so no CLI-1 account goes below zero (`test_ledger.py`).
+- **CLI-1:** non-vehicle credits (0.55 of the line) at the investment and production credits' 5% outlay share (CBO publication 61329), the rest lower corporate income tax (an assumption); vehicle credits (0.45) at 78% outlays, the share transferred to dealers in Treasury's first 2024 data (CRS IF12600), the rest lower individual income tax. Both shares are estimates.
+- **Nonrefundable credits booked as outlays,** now lower receipts in full: HOU-2D's credits (corporate, an assumption) and EDU-7's repeal (higher individual receipts).
+- **Not split yet:** INC-1, INC-4 and HLT-1's premium credits (outlays in full, as booked); LAB-5, a refundable payroll credit, and HLT-7's worker transition credit with settlement S19, refundable against the health contribution, all under `-03`'s later extension; AI-9, whose row joins a payroll credit and a conversion fund with no split.
 
 ## Program groups
 
@@ -141,7 +147,7 @@ Results: accounts of at least $50M that start in FY2026 fall from 212 to 126, an
 Provisions with no booked line, or no account home:
 
 1. **The gross picture of replacement.** HLT-7 is booked net of the Medicare, Medicaid, CHIP and premium-credit money it replaces (about $2.1 trillion in 2032, care 6-cost.md part 4). So from 2035 those accounts keep CBO's current-law amounts in the ledger, and the plan's account carries only the net. The accounts do not show Medicare falling to near zero and the plan carrying the gross.
-2. **Refundable credit splits** (above): about $275B of credits booked as outlays in FY2040 have no outlay/receipt split.
+2. **Refundable credit splits** (above): FAM-1 and CLI-1 are split since `DEC-2026-12-02-03`; INC-1, INC-4 and HLT-1's premium credits are not.
 3. **Unbooked or unpriced:** MOV-29's FY2029 cash (unpriced in `fiscal-fy2029.csv`); CAP-7S's FY2029 outlays ("unpriced, not zero"); the employer transitional contribution (HLT-7.18, reported at $1,061B net in FY2040, not booked until the settlement sets its share); SS-8 (recorded at zero) and the caregiver credit (SS-B4.01, not on the fund engine); CLI-7C's $75-150B contingent liability (disclosed, not scored); HLT-1.03's provider taxes ($0 central, up to about $0.25T high).
 4. **No account home in the booking's own data:** the matched gross-up's parts, the education fund's gross grants by program, Moving America's packages by account, and HLT-7's status-rule parts are computed by the models but not saved. Saving them would allocate about $300B more a year with no new judgment.
 5. **Multi-agency lines with no split:** HLT-4's safety-net items and training money, IMM-1's eligibility table, NSC-10, CLI-5, CLI-7's extreme-heat piece (D6), CLI-11, LAB-1, CAP-8, the rest of DEM-1, the defense settlement lines and the development programs. R24.3c (below) gives each its sourced reason. Each owning dossier's next cost revision could give component paths.
