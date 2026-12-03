@@ -49,7 +49,7 @@ Role: six numeric outcome targets the lead proposes for Espen's approval, as Esp
 
 - **Already decided** (`DEC-2026-12-01-06`; kept at 10% by `DEC-2026-12-01-16`). By FY2035, no more than 10% of working-age households without children in income fifths Q1-Q4 lose more than 2% of their income on the household test.
 - **Today:** 18.1% (38.1% lose at all), as booked (`dossiers/foundations/fair-financing/notes/household-distribution.md`; `notes/household-learnings.md`, B). The decision records 18.3% at the time; `notes/f2-levers.md` shows the January 2031 levers moving it to about 18.1-18.2%.
-- **Plan's lever:** none booked. Five bounded options are priced in [memo B3-levers](../dossiers/foundations/fair-financing/memos/B3-levers.md): only a worker credit for workers without a child reaches 10% on its own (about 0.28% of GDP); a health contribution allowance from 2035 is the cheapest per point but reads 14.5% on the decade average.
+- **Plan's lever:** none booked. Bounded options are priced in [memo B3-levers](../dossiers/foundations/fair-financing/memos/B3-levers.md). Read on FY2035-39 the booked figure is **22.1%**, not 18.1%, because the health contribution and the VAT start in 2035. Only a large worker credit for workers without a child (about 0.46% of GDP) reaches 10% on both readings.
 - **Measured by.** The project's household model (`MOD-household`, `models/tools/household/`, through `models/bookings/household_distribution.py`), on CPS ASEC households aged forward. The files measure it on the **FY2030-39 average, against FY2034-35 incomes** (`notes/f2-levers.md`, line 84), not on FY2035 alone. It is a model measure re-run at each booking, not an official statistic; an after-the-fact check would re-run the model on the CPS ASEC for the year (released each September) with the law as enacted.
 
 ## 6. Paid care jobs filled (OUT-03-T2)
@@ -59,6 +59,8 @@ Role: six numeric outcome targets the lead proposes for Espen's approval, as Esp
 - **Plan's models say.** No model projects hiring. The 2.8 million is the need, not a forecast of supply (`tools/workforce_demand.py` in the care dossier). The dossier says pay raises supply but cannot double it in five years.
 - **Proposed target:** **about 2.2 million of the 2.8 million (80%) filled by 2040**, the four occupations at about 10.9 million or more; **the full 2.8 million by 2045** (options: 80% by 2040, or 100% by 2040). Milestone: childcare workers and preschool teachers at about 2.1 million or more by 2033 (today's 1.6 million plus about 0.5 million of the 0.57 million added need). Reason: home care demand starts only in 2035, and five years is the shortest time the dossier thinks supply can roughly double.
 - **Measured by.** BLS's occupation counts, SOC 31-1120 (home health and personal care aides), 31-1131 (nursing assistants), 39-9011 (childcare workers) and 25-2011 (preschool teachers): the Employment Projections matrix each September (same source as the baseline, self-employed included) and OEWS each spring for the May before, by state. Early reads: CES monthly all-employee counts for industries NAICS 6216 (home health care), 62412 (services for the elderly and disabled), 6231 (nursing care facilities) and 6244 (child day care), about one month behind; QCEW by county, about six months behind. Family caregivers paid through self-direction are missed by these surveys; the plan's own workforce counts (HLT-10.05, from payroll records) fill that gap.
+
+**A note on sources.** Release timings (Census each September, EPA each April, HUD's report about two years after each survey) and the BLS occupation and industry codes in sections 1-6 come from general knowledge of those statistics, not from files in `library/`. They should be checked against the agencies' pages before the targets are adopted.
 
 ## How these would be used
 
@@ -73,7 +75,7 @@ Role: six numeric outcome targets the lead proposes for Espen's approval, as Esp
 2. Uninsured: 2% or lower in 2036 (recommended), or 1%?
 3. Renters: 40% of very low-income renters assisted in 2040 (recommended), or 45% with the 2040s route funded?
 4. Emissions: keep the adopted goals and add the plan's path as a review floor (recommended), or the goals alone?
-5. B3: keep measuring it on the FY2030-39 average (as now), or on FY2035 alone?
+5. B3: keep measuring it on the FY2030-39 average (18.1% today), or on FY2035-39 (22.1%), as its wording suggests? (Memo B3-levers asks the same.)
 6. Care jobs: 80% of the need by 2040 and all of it by 2045 (recommended), or all of it by 2040?
 7. Should all six be review triggers, not gates (recommended)?
 8. Once answered, may the lead add the approved targets to `charter/outcomes.md` in the tier-3 PR for this round?

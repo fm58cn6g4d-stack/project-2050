@@ -40,9 +40,36 @@ for u in B['units']:
 base = HD.household_bases(B, HF, P)
 net, _ = HD.spread(D, rows, H, base)
 YEARS = list(range(2030, 2040))
+LATE = list(range(2035, 2040))
+
+# B3 read on FY2035-39 instead of the FY2030-39 average: every row reweighted by its own year path (annual_fraction)
+def row_amount(rid):
+    for r_, _, _, a, _, _ in D.ROWS:
+        if r_ == rid: return a
+    return D.OPTIONS[rid][1] if rid in D.OPTIONS else None
+rows35 = {}
+late_factor = {}
+for rid, r in rows.items():
+    amt = row_amount(rid)
+    if amt:
+        af = {y: D.annual_fraction(rid, amt, y) for y in YEARS}
+        tot = sum(af.values())
+        f = (sum(af[y] for y in LATE) / 5) / (tot / 10) if tot else 1.0
+    else:
+        f = 1.0                                   # rows added outside Q-G: flat
+    late_factor[rid] = f
+    rows35[rid] = dict(r, parts=[(k, tn * f) for k, tn in r['parts']])
+net35, _ = HD.spread(D, rows35, H, base)
 gph = {y: P.per_household('gdp', y, 2029) for y in range(2030, 2037)}   # 2029 -> y nominal per household
 for y in range(2037, 2041):   # CBO's series end in 2036: geometric to the take-home test's own FY2040 growth
     gph[y] = gph[2036] * (ig40 / gph[2036]) ** ((y - 2036) / 4)
+grow35 = (gph[2036] + gph[2037]) / 2          # FY2036-37 income for the 2% line when B3 is read on FY2035-39
+q35 = {}
+for g in range(1, 6):
+    S_ = [h for h in H if h['g5'] == g]; w_ = sum(h['weight'] for h in S_)
+    q35['Q%d' % g] = sum(h['weight'] * net35[h['hh']] for h in S_) / w_
+print('booked FY2035-39 average by fifth (check against household-distribution.md part 3):', {k: round(v) for k, v in q35.items()})
+print('rows flat (no own path):', sorted(k for k, v in late_factor.items() if v == 1.0)[:40])
 
 def kids(u): return u['n_dep'] > 0 and (u['n_dep_u6'] + u['n_dep_6_16'] + u['n_dep_17'] + u['n_dep_18'] + u['n_dep_19_23_student']) > 0
 def earn(u): return max(u['wage_h'], 0) + max(u['wage_s'], 0) + max(u['se_h'], 0) + max(u['se_s'], 0)
@@ -179,10 +206,11 @@ def budget(cost_bn):
 
 grp = lambda h: h['children'] == 0 and h['wages'] > 0 and not old.get(h['hh'])
 th = THV.build()
-def b3(netv):
+def b3(netv, gr=None):
+    gr = grow if gr is None else gr
     S = [h for h in H if grp(h) and h['g5'] <= 4]
     w = sum(h['weight'] for h in S)
-    return (100 * sum(h['weight'] for h in S if netv[h['hh']] < -0.02 * max(h['expanded'] * grow, 1.0)) / w,
+    return (100 * sum(h['weight'] for h in S if netv[h['hh']] < -0.02 * max(h['expanded'] * gr, 1.0)) / w,
             100 * sum(h['weight'] for h in S if netv[h['hh']] < 0) / w)
 def a2(extra):
     n = a = 0.0
@@ -191,19 +219,21 @@ def a2(extra):
         n += x['w']; a += x['w'] * (x['views']['a2'] + extra.get(x['u']['tid'], 0.0) >= 0)
     return 100 * a / n
 
-results = {'booked': dict(b3=b3(net), a2=a2({}))}
+results = {'booked': dict(b3=b3(net), b3_late=b3(net35, grow35), a2=a2({}))}
 print('booked', results['booked'])
 cache = {}
 for k, (label, parts) in LEVERS.items():
-    hhwin = {}; q = {g: 0.0 for g in ('Q1','Q2','Q3','Q4','Q5')}; f2_q4_2030 = 0.0
+    hhwin = {}; hhlate = {}; q = {g: 0.0 for g in ('Q1','Q2','Q3','Q4','Q5')}; f2_q4_2030 = 0.0
     cost = {y: 0.0 for y in range(2030, 2057)}; a2x = {}; anyv = {}
     for f, prof in parts:
         per_unit = cache.setdefault(id(f), {u['tid']: f(u) for u in U})
         hhv = {}
         for u in U: hhv[u['hh']] = hhv.get(u['hh'], 0.0) + per_unit[u['tid']]
         win = sum(prof[y] * gph[y] for y in YEARS) / 10           # window average, 2029 -> nominal
+        late = sum(prof[y] * gph[y] for y in LATE) / 5
         for hh_, v in hhv.items():
             hhwin[hh_] = hhwin.get(hh_, 0.0) + v * win
+            hhlate[hh_] = hhlate.get(hh_, 0.0) + v * late
             if v > 0 and win > 0: anyv[hh_] = True
         for g in range(1, 6):
             S = [h for h in H if h['g5'] == g]; w = sum(h['weight'] for h in S)
@@ -214,11 +244,12 @@ for k, (label, parts) in LEVERS.items():
         for y in cost: cost[y] += c29 * prof[y] * rr[y]['gdp_bn'] / rr[2029]['gdp_bn']
         for u in U: a2x[u['tid']] = a2x.get(u['tid'], 0.0) + per_unit[u['tid']] * ig40 * prof[2040] / price40
     new = {h['hh']: net[h['hh']] + hhwin.get(h['hh'], 0.0) for h in H}
+    new35 = {h['hh']: net35[h['hh']] + hhlate.get(h['hh'], 0.0) for h in H}
     d3 = q
     bud = budget(cost)
     S = [h for h in H if grp(h) and h['g5'] <= 4]; w = sum(h['weight'] for h in S)
     reach = 100 * sum(h['weight'] for h in S if anyv.get(h['hh'])) / w
-    results[k] = dict(label=label, b3=b3(new), a2=a2(a2x), d3=d3, f2_q4_2030=f2_q4_2030, reach_b3_group=reach,
+    results[k] = dict(label=label, b3=b3(new), b3_late=b3(new35, grow35), a2=a2(a2x), d3=d3, f2_q4_2030=f2_q4_2030, reach_b3_group=reach,
                       cost_2030=cost[2030], cost_2035=cost[2035], cost_2040=cost[2040], cost_2056=cost[2056], deficit_2035=bud[2035]['deficit'], debt_2035=bud[2035]['debt_pct'], cum_2029_35=sum(bud[y]['deficit'] for y in range(2029,2036)), cost_window=sum(cost[y] for y in YEARS),
                       deficit_2030=bud[2030]['deficit'], deficit_2040=bud[2040]['deficit'],
                       debt_2040=bud[2040]['debt_pct'], debt_2056=bud[2056]['debt_pct'], dd_2056=bud[2056]['dd'],
