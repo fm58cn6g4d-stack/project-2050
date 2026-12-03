@@ -2,6 +2,8 @@
 
 Role: the decision memos of stage G's financing settlement ([`../2-settlement.md`](../2-settlement.md)): G1-G9 from the settlement draft (step 4), G10-G14 from the whole-budget scan (step 4b, [`../3-budget-scan.md`](../3-budget-scan.md)), and G8 redrafted without a VAT in step 7. Status: **G1-G7 and G9-G14 decided** (`DEC-2026-11-20-05` to `-14`, `DEC-2026-11-24-01` to `-09`) **and booked in step 7; G15-G22 decided November 25** (`DEC-2026-11-25-01` to `-11`; G8, held, is replaced by G18 D′; G15 and G19 come back redrafted as G23 and G24); **G23-G25 provisional (batch 4); G26-G28 provisional (step 10, the health contribution as a trust fund).** Each memo, and each point in G1 B, G3, G9, G10, G11 and G12, was decided on its own (`charter/STANDARDS.md`, "Decision memos"). Each memo keeps the draft's figures as the record of the choice; the booked figures are in `../2-settlement.md` and [`../notes/booking-results.md`](../notes/booking-results.md).
 
+**Later memos.** [B3-levers](B3-levers.md) (December 3, 2026): options to bring working-age households without children to the B3 goal (`DEC-2026-12-01-06`, `-16`). Options only; nothing booked.
+
 ## The forks and the answers
 
 FY2040 effects are each choice's own effect on the general-fund gap as booked (`../2-settlement.md` part 2), in nominal $B.
