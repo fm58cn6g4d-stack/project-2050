@@ -113,11 +113,19 @@ def ceiling(group, case):
     return p('ceiling_pts_' + group, 'none', CEILING_FIELD[case])
 
 
+def baseline_rate(group):
+    """BLS's projected growth for the group, a year (a fraction)."""
+    return (p('emp_2035_' + group, 2035) / p('emp_2025_' + group, 2025)) ** 0.1 - 1
+
+
 def feasible(group, year, case, pts=None):
-    """Workers the plan can add above the baseline by `year`, thousands: the ceiling compounding from the start year."""
+    """Workers the plan can add above the baseline by `year`, thousands. The ceiling is points ADDED to baseline growth:
+    from the year before the start year the group grows at (baseline rate + ceiling) a year, and the plan's addition is
+    that path less the baseline (0.2.0; 0.1.0 compounded the ceiling on top of the baseline factor, review of #570)."""
     c = (ceiling(group, case) if pts is None else pts) / 100.0
-    n = max(0, year - int(p('supply_start_' + group)) + 1)
-    return baseline(group, year) * ((1 + c) ** n - 1)
+    start = int(p('supply_start_' + group))
+    n = max(0, year - start + 1)
+    return baseline(group, start - 1) * (1 + baseline_rate(group) + c) ** n - baseline(group, year)
 
 
 # ---------- Layer B: demand ----------
@@ -132,7 +140,9 @@ def _mature():
         'prek': t(lambda i: W.PREK_ADDED_CHILDREN * W.PREK_NEW_STAFF_SHARE[i] / W.PREK_PER_STAFF / 1e3),
         'rn_plan': t(lambda i: W.RN_2025 * W.HEALTH_EXTRA_DEMAND[i] / 1e3),
         'rn_nursing_homes': (W.RN_HIRES_2024_RULE / 1e3,) * 3,
-        'physicians': t(lambda i: p('physicians_2025', 2025, ('low', 'value', 'high')[i]) * W.HEALTH_EXTRA_DEMAND[i]),
+        # one base for demand and supply: BLS's physician jobs (the care dossier applies the same shares to a round
+        # million active physicians and prints 50,000; on BLS's 862,800 jobs the central reading is 43,000; review of #570)
+        'physicians': t(lambda i: p('emp_2025_physicians', 2025) * W.HEALTH_EXTRA_DEMAND[i]),
     }
 
 
@@ -166,21 +176,23 @@ def target_year(rid):
     return min(int(k) for k, r in rows.items() if r['value'] >= 1.0 - 1e-9)
 
 
-def demand(line, year, case):
+def demand(line, year, case, shift=0):
+    """Workers the line wants in `year`. `shift` moves its whole schedule that many years later (the sensitivity run)."""
     _, _, _, key, rid = line
-    return MATURE[key][DEMAND_INDEX[case]] * ramp(rid, year)
+    return MATURE[key][DEMAND_INDEX[case]] * ramp(rid, year - shift)
 
 
 # ---------- Layers C and G: the balance and the price flag ----------
 
-def required_pts(group, case):
+def required_pts(group, case, shift=0):
     """The extra growth, points a year from the start year, that would meet the group's demand in every year."""
     need = 0.0
+    start, b = int(p('supply_start_' + group)), baseline_rate(group)
     for y in YEARS:
-        d = sum(demand(l, y, case) for l in LINES if l[2] == group)
-        n = y - int(p('supply_start_' + group)) + 1
+        d = sum(demand(l, y, case, shift) for l in LINES if l[2] == group)
+        n = y - start + 1
         if d > 0 and n > 0:
-            need = max(need, ((d / baseline(group, y) + 1) ** (1.0 / n) - 1) * 100)
+            need = max(need, ((((d + baseline(group, y)) / baseline(group, start - 1)) ** (1.0 / n) - 1) - b) * 100)
         elif d > 0:
             return float('inf')
     return need
@@ -195,8 +207,9 @@ def price_flag(group, case):
 
 
 def weights():
-    """Sharing rule when lines want the same group (Espen, December 3: an even split by default, light tuning where data
-    backs it). Stage 1 shares in proportion to each line's own demand: weight 1 for every line."""
+    """Sharing rule when lines want the same group: every line gets the same share of what it asked for (weight 1), so a
+    shortfall falls on each line in proportion to its demand. Espen, December 3: a neutral split by default, light tuning
+    of the weights where data backs it; none is applied yet."""
     return {l[0]: p('share_weight', 'none') for l in LINES}
 
 
@@ -217,10 +230,13 @@ def group_balance(group, case):
     for l in lines:
         ty = target_year(l[4])
         mature = MATURE[l[3]][DEMAND_INDEX[case]]
-        dy = next((y for y in YEARS if y >= ty and years[y]['by_line'][l[0]]['filled'] >= years[y]['by_line'][l[0]]['demand'] - 1e-6
-                   and feasible(group, y, case) >= years[y]['demand'] - 1e-6), None)
+        met = {y: years[y]['by_line'][l[0]]['filled'] >= years[y]['by_line'][l[0]]['demand'] - 1e-6 for y in YEARS}
+        # staffed from the first year after which the line's demand stays met through 2040 (a later line can take the
+        # group short again; review of #570)
+        dy = next((y for y in YEARS if y >= ty and all(met[z] for z in YEARS if z >= y)), None)
+        short_years = [y for y in YEARS if years[y]['by_line'][l[0]]['demand'] > 0 and not met[y]]
         out_lines[l[0]] = dict(what=l[1], group=group, mature=mature, target_year=ty, delivered_year=dy if dy else NOT_BY,
-                               delay_years=(dy - ty) if dy else None,
+                               delay_years=(dy - ty) if dy else None, short_years=short_years,
                                short_at_target=years[ty]['by_line'][l[0]]['demand'] - years[ty]['by_line'][l[0]]['filled'])
     return dict(years=years, lines=out_lines, required_pts=required_pts(group, case), ceiling_pts=ceiling(group, case),
                 price_flag=price_flag(group, case))
@@ -268,7 +284,12 @@ def run():
         context=dict(central_demand_2036_k=res['central']['total_demand_k'][2036],
                      central_demand_share_of_labor_force_growth_2029_36=res['central']['total_demand_k'][2036] / lf_growth,
                      immigration_added_2036_k=imm['central'][2036] * 1e3),
-        sharing_rule='each line shares a group in proportion to its own demand (weight 1); parameters.csv share_weight')
+        sensitivity=dict(note='growth needed, points a year above the baseline, if every schedule ran this many years later (central demand)',
+                         required_pts_by_delay={str(k): {g: required_pts(g, 'central', shift=k) for g in GROUPS if any(l[2] == g for l in LINES)}
+                                                for k in (0, 1, 2, 3)},
+                         ceiling_pts={g: dict(low=p('ceiling_pts_' + g, 'none', 'low'), central=p('ceiling_pts_' + g, 'none'),
+                                              high=p('ceiling_pts_' + g, 'none', 'high')) for g in GROUPS if any(l[2] == g for l in LINES)}),
+        sharing_rule='every line gets the same share of what it asked for (weight 1), so a shortfall falls in proportion to demand; parameters.csv share_weight')
 
 
 def rounded(o, n=3):
