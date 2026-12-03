@@ -50,7 +50,8 @@ HOUSEHOLDS = 'dossiers/foundations/fair-financing/notes/household-distribution.m
 GOAL = 100.0            # under 100% of GDP in FY2056 (DEC-2026-12-03-01)
 SMALL = 0.05            # a booking under this many points of FY2056 debt needs no separate OK
 SMALL_SUM = 0.25        # ... until those without one sum past this
-TOLERANCE = 0.01        # the last row against the booked figure, points
+TOLERANCE = 0.005       # the last row against the booked figure, points. The test is on the level, not on each
+                        # PR's change, so movement with no row can never sum past this, however many PRs it takes.
 KINDS = ('opening', 'booking', 're-estimate', 'offset')
 COLUMNS = ['pr', 'date', 'kind', 'decisions', 'what', 'fy2040_deficit_bn', 'fy2040_debt_pct', 'fy2056_debt_pct',
            'offset', 'espen_ok', 'note']
@@ -108,13 +109,14 @@ def account(text):
 
 
 def changes(rows):
-    """[(row, change in FY2056 debt, points)] for every row after the opening one."""
-    return [(r, r['fy2056_debt_pct'] - p['fy2056_debt_pct']) for p, r in zip(rows, rows[1:])]
+    """[(row, change in FY2056 debt, points)] for every row after the opening one, at the file's three decimals
+    (so a change of exactly 0.05 is 0.05, not a binary float just under it)."""
+    return [(r, round(r['fy2056_debt_pct'] - p['fy2056_debt_pct'], 3)) for p, r in zip(rows, rows[1:])]
 
 
 def balance(rows):
     """Points of FY2056 debt still to be offset: everything added since the opening figure, less offsets."""
-    return rows[-1]['fy2056_debt_pct'] - rows[0]['fy2056_debt_pct']
+    return round(rows[-1]['fy2056_debt_pct'] - rows[0]['fy2056_debt_pct'], 3)
 
 
 def check_account(rows, now, decisions=None):

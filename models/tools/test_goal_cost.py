@@ -45,6 +45,14 @@ class DebtAccount(unittest.TestCase):
         rows, now = with_row('booking', 0.30, offset='the surtax step in this PR')
         self.assertEqual(G.check_account(rows, now, DECISIONS), [])
 
+    def test_exactly_the_small_change_line_is_not_small(self):
+        rows, now = with_row('booking', 0.05)      # 113.545 - 113.495 is 0.0499999... in binary floats
+        self.assertTrue(any('no offset named' in e for e in G.check_account(rows, now, DECISIONS)))
+
+    def test_movement_with_no_row_is_caught_at_half_a_hundredth(self):
+        self.assertTrue(G.check_account(ROWS, dict(NOW, debt_2056=ROWS[-1]['fy2056_debt_pct'] + 0.009), DECISIONS))
+        self.assertEqual(G.check_account(ROWS, dict(NOW, debt_2056=ROWS[-1]['fy2056_debt_pct'] + 0.004), DECISIONS), [])
+
     def test_an_ok_must_be_a_real_decision(self):
         rows, now = with_row('booking', 0.30, espen_ok='DEC-2099-01-01-01')
         self.assertTrue(any('not a decision' in e for e in G.check_account(rows, now, DECISIONS)))
