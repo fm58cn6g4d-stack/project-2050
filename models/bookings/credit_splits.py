@@ -6,12 +6,17 @@ model books as an outlay as lower receipts instead: on CBO's convention the part
 household's tax liability is an outlay and the rest is lower receipts. Presentation only: the deficit does not change,
 and nothing in the budget model's own inputs moves. Status: booked (queued bookings, December 2026).
 
-- **FAM-1** (and FAM-1E, its 2029 start): from the household model's own tax units, as `DEC-2026-12-02-03` asks.
+- **FAM-1**: from the household model's own tax units, as `DEC-2026-12-02-03` asks.
   The plan's row is the increment over the current child credit, so the share is the increment's: (the child
   benefit's part above each unit's income tax before credits, less today's refundable part) over (the benefit
   less today's credit), on the 2029 baseline households at full take-up. One share for every year (an estimate:
   liabilities move a little with bracket indexing). The child benefit offsets tax before the earned income credit,
   as the child credit does today.
+- **FAM-1E** (FAM-1's 2029 start) is not the new benefit's increment: its FY2030 cash is January 2029's old child
+  credit, kept for the month before passage, plus the delivery lines' carryover (`fy2029_cash.py`, child_flows and
+  child_delivery). So it splits on those parts (`fam1e_shares`): the old credit's nonrefundable share is lower
+  receipts, its refundable share an outlay of the child credit account, and the delivery carryover an outlay on
+  FAM-1's delivery account (Codex's P2 on #562).
 - **CLI-1**: the household model has no business liabilities, so each part takes the nearest existing credit's
   outlay share, labeled an estimate (`CLI1_SHARES`).
 
@@ -57,10 +62,29 @@ def fam1_outlay_share():
         current_refundable_bn=old_out / 1e9)
 
 
+def fam1e_shares():
+    """FAM-1E's FY2030 parts, as shares of its booked FY2030 cash: (lower receipts, child-credit outlay, delivery)."""
+    sys.path.insert(0, HERE)
+    import fy2029_cash as c
+    import json
+    hh = json.loads((c.ROOT / 'models/data/fy2029-cash-estimates.json').read_text())['household']
+    fiscal = c.module('fy29_fiscal', 'models/tools/budget/engine/fiscal-model.py')
+    b = fiscal.read_baseline(c.ROOT / 'models/data/fiscal-baseline.csv')
+    _, amount, profile = next(x for x in fiscal.PR.COMPONENTS['FAM-1'] if x[0] == 'benefit')
+    benefit = fiscal.row_path(b, amount, profile)[2030]
+    child = c.child_flows(hh, benefit, c.BOOKED_CHILD_PASSAGE)['delta_net_budget'][2030]
+    delivery = c.child_delivery(c.BOOKED_CHILD_PASSAGE)[2030]
+    kept = (1 - (13 - c.BOOKED_CHILD_PASSAGE) / 12) * hh['current_credit_bn']     # January's old credit
+    total = child + delivery
+    nonref = kept * hh['current_nonrefundable_bn'] / hh['current_credit_bn']
+    return nonref / total, (child - nonref) / total, delivery / total
+
+
 def main():
     s, d = fam1_outlay_share()
     print("FAM-1 increment, outlay share %.3f (receipts %.3f); 2029, $B: %s" % (
         s, 1 - s, {k: round(v, 1) for k, v in d.items()}))
+    print("FAM-1E FY2030 shares (receipts, child-credit outlay, delivery): %.4f %.4f %.4f" % fam1e_shares())
     for k, v in CLI1_SHARES.items():
         print("CLI-1 %s: outlay share %.2f" % (k, v))
 
