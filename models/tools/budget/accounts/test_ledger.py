@@ -591,13 +591,16 @@ class Explorer(unittest.TestCase):
                 continue
             s = sum((a[10][i] or 0) for a in d["accounts"] if a[10]) + (d["unallocated_plan"][i] or 0)
             self.assertAlmostEqual(s, out.get(y, 0), delta=20, msg="FY%d" % y)
-        # with the interest change, the all-accounts plan is the whole-federal report's booked plan
+        # with the interest change, the all-accounts plan is the whole-federal report's booked plan, once the credits
+        # shown as lower receipts on CBO's convention (DEC-2026-12-02-03, -04) are counted back as the outlays the
+        # budget model books
         with open(os.path.join(ROOT, "models", "data", "whole-federal-budget.csv"), newline="") as f:
             wf = {int(r["year"]): r for r in csv.DictReader(f) if r["scenario"] == "plan_minus_current_law"}
+        moved = L.total([l for l in L.plan_lines("policy_receipt") if L.reclassified(l)])
         for i, y in enumerate(Y):
             if y in wf:
                 s = sum((a[10][i] or 0) for a in d["accounts"] if a[10]) + d["unallocated_plan"][i] + d["plan_interest_change"][i]
-                self.assertAlmostEqual(s, float(wf[y]["total_spending_bn"]) * 1000, delta=20, msg="FY%d" % y)
+                self.assertAlmostEqual(s - moved.get(y, 0), float(wf[y]["total_spending_bn"]) * 1000, delta=20, msg="FY%d" % y)
 
     def test_usaspending_is_detail_only(self):
         """USASpending's gross figures sit beside the accounts, never in a ledger line or a total:
