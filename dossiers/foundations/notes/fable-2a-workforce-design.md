@@ -24,6 +24,7 @@ Role: the design note asked for in Fable session 2a's brief, question 1: "Can th
 3. Whether the agencies and states that run it can hire and build systems fast enough.
 4. Whether named physical limits (transformers, grid connections, child care rooms) bind.
 5. How much room the whole economy has for the plan in that year.
+6. Where the plan's demand for workers and goods could push prices up, by sector and year (Espen, December 3, `DEC-2026-12-03-12` on `claude/dec-round-dec3`: "i want to better account for inflation risks, too").
 
 Its main output is a plain table: **each initiative is "on time", "tight" or "late by about N years", with the reason and the change that would fix it.** That table is also the real-resource calendar session 1 asked R03 to become.
 
@@ -61,13 +62,12 @@ Two read-only helpers inventoried the dossiers and the models; I re-checked the 
 
 ## 3. The design
 
-One model, five layers, one shared set of years (2029-2040) and one shared list of worker groups. Every input sits in a parameter file with a source and a low-high range, as the toolkit rules require.
+One model, seven layers, one shared set of years (2029-2040) and one shared list of worker groups. Every input sits in a parameter file with a source and a low-high range, as the toolkit rules require.
 
 ### Layer A. Supply: who is there to hire
 
 - **The whole labor force** by year: CBO's baseline, plus the plan's own effects as separate, switchable lines:
   - immigration (the immigration model's added workers; the care and construction visas at their starting 50,000 a year each);
-  - people freed by the plan (health-insurance administration, coal plants, defense as it shrinks);
   - changes in who works (child care and paid leave raise it; CBO's convention is that wider health coverage lowers it slightly).
 - **About twelve worker groups** that the initiatives actually draw on: home care aides; nursing assistants; registered nurses; physicians and advanced clinicians; child care and pre-K staff; construction trades; electricians; line workers; heavy civil and equipment operators; heating and cooling installers; transit and rail operators; and public administrators (claims, casework, IT, inspectors, judges).
 - **For each group:** today's employment, BLS's expected growth and yearly openings, and a **ceiling on how fast it can grow above that**. The ceiling is the heart of the model. It comes from three kinds of evidence, each with a range:
@@ -85,7 +85,7 @@ Three methods, the best available for each initiative, cross-checked where two a
 | Physical output | Clean power, housing, grid, heat pumps | Units built each year (the energy model's capacity by technology, re-run and saved; homes; line miles) times workers per unit from published studies |
 | Spending | Transportation, anything left | Booked dollars by year times jobs per dollar and the job mix for that kind of spending (BLS's published tables) |
 
-- Demand is **net**: jobs the plan ends are subtracted.
+- Demand is **net**: jobs the plan ends (health-insurance administration, coal plants, defense as it shrinks) are subtracted here, and only here. Those workers are already in CBO's labor force, so they are not added to supply as well; that would count them twice. They also do not move freely between groups: a claims clerk is not a home care aide. The model nets them only within the group they can plausibly join and reports the rest as people needing new work.
 - Each initiative keeps its provision IDs, so a result traces back to `HLT-9`, `FAM-2`, `CLI-3A` and so on.
 
 ### Layer C. The balance: where it binds
@@ -114,11 +114,26 @@ A short list, each treated like a worker group: needed per year, the most ever d
   - the plan's *new claim on real resources* (new purchases and building, less what it displaces), as a share of the economy's potential output;
   - the plan's *net push on demand* (spending less the taxes that pay for it, weighted by who receives and pays).
 - **Read against CBO's baseline,** which has the economy at about full use through 2036 (output gap +0.3% in 2029, −0.5% in 2036). A push well above the gap means higher prices or interest rates unless something else gives.
-- It is an indicator, not a forecast. It says which years are crowded and by roughly how much. It does not predict inflation.
+- It is an indicator, not a forecast. It says which years are crowded and by roughly how much. It does not predict the inflation rate.
+
+### Layer G. Price pressure: where the plan could push prices up
+
+Added for `DEC-2026-12-03-12`. It uses layers C, E and F; it adds no new machinery, only a way of reading them.
+
+- **By sector and year.** Each worker group and each physical limit maps to the prices people and the budget actually pay: home care and nursing-home rates; child care fees; hospital and physician pay; construction costs (homes, transit, power plants); grid equipment; and, from layer F, consumer prices in general.
+- **The flag.** A sector-year is flagged when the plan's added demand is above what supply can add (layer C's shortfall, layer E's ceilings). Three levels, each with a range:
+  - *low*: added demand is inside the growth the group has sustained before;
+  - *raised*: it needs growth at the top of the historical range, which in the past came with pay or prices rising faster than average;
+  - *high*: it is above anything the group has done, so either prices rise or delivery slips.
+- **How big.** For each raised or high flag the model gives a rough size from history: how much faster pay or prices rose in past episodes with similar pressure (for example construction costs in 2004-06 and 2021-23, nurses' pay in 2021-22, home care wages where states raised rates). These are ranges from past episodes, marked as analysis, not predictions.
+- **Who bears it.** Each flag says whether the price rise lands mainly on the federal budget (the plan pays the rates: care, health, building programs), on households (child care fees, rents, general prices) or on both. Where it lands on the budget, the flag carries the affected lines and a rough added cost, so the dossier's cost range and the whole-budget figures can be stress-tested.
+- **Economy-wide.** Layer F's push on demand, set against CBO's output gap, gives a three-level reading by year for general inflation and interest-rate risk. The interest side matters most for the budget: with debt above 100% of GDP, one point more on rates is large. The scenario app's higher-inflation, higher-interest case (another session's work under the same decision) can take these years as its input.
+- **What it will not do:** forecast the inflation rate, model the Federal Reserve, or trace price changes through to wages economy-wide.
 
 ### What comes out
 
 1. **The initiative table** (section 1): on time, tight or late, why, and what would fix it.
+   - With it, **the price-pressure table**: sector by year, flagged low, raised or high, with who bears it.
 2. **The calendar:** workers and agency staff by year, summed across dossiers (R03's real-resource calendar).
 3. **Recommendations for Espen:** specific changes to start dates, ramps, visa numbers, training lead time or priority, each with what it buys. Flags only; nothing is changed without a decision.
 4. Machine-readable results, so the scenario app (R24.4) can later show delivery pressure next to money.
@@ -134,7 +149,7 @@ A short list, each treated like a worker group: needed per year, the most ever d
 ## 5. Limits, stated now
 
 - It will not say where in the country shortages fall. Rural shortages matter (`rural-delivery.md`) and are noted in words only in the first version.
-- Wages are not solved for. The model flags where pay would have to rise; it does not price that into program costs. Where a flag is large, the affected dossier's cost range should be revisited.
+- Wages and prices are not solved for. Layer G flags where they would rise and gives a rough size from past episodes; it does not rebook program costs. Where a flag is large, the affected dossier's cost range should be revisited.
 - The growth ceilings are judgments informed by history. They are the most important and most arguable inputs, so they get the widest ranges and the first review.
 - The economy-wide layer is a bounded indicator, not a macroeconomic model.
 - Enactment risk (session 1's finding 3) is outside it. It can be run on any "what passed" case once those exist.
@@ -148,7 +163,7 @@ Each stage is one routine PR with its tests, card and run log, leading with the 
 | 1 | The model's frame; the supply layer (CBO, BLS, immigration); care, child care and health demand by year | A first answer for the largest known need: can care be staffed by 2035-37, and what would it take |
 | 2 | Construction, power, housing, transportation and heat-pump demand; the competition rule; the named physical limits | Whether the three building programs fit together in 2032-36 |
 | 3 | The agency hiring calendar and the state change-load calendar | Which offices are overloaded in which year |
-| 4 | The spending sort and the two economy-wide indicators | Which years the plan crowds the economy, and by roughly how much |
+| 4 | The spending sort, the two economy-wide indicators and the price-pressure table (layer G; its sector flags for care and building arrive with stages 1 and 2) | Which years the plan crowds the economy, where prices are at risk, and who would bear it |
 | 5 | The history checks completed; a findings note with one entry per initiative and the recommended plan changes; R03's calendar | The answer to the question, in one note, for decision |
 
 - Stages 1 and 2 need new research (workers per unit built, training times, past growth rates). Per the standards, the repository is searched first and each new source is catalogued.
