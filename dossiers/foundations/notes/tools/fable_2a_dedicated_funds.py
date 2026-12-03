@@ -178,6 +178,30 @@ def ss_no_fallback():
     return out
 
 
+def ss_balance(cut):
+    """75-year actuarial balance, % of taxable payroll, with `cut(t)` points taken off booked income (funds-model.py
+    run_ss's formula: the Trustees' summarized rates with the ending-fund target). Returns (balance, rows)."""
+    pv = {t: 1 / _geo(t, 2) for t in range(2025, 2102)}
+    R = R0 = float(P["ss_reserve_2025"]); rows = []
+    for t in SS_YEARS:
+        r = trate(t); inc = SS[t]["income"] - cut(t); c = SS[t]["cost"]; start = R
+        R = R * (1 + r) + (inc - c) / 100 * payroll(t) * (1 + r / 2)
+        rows.append(dict(year=t, income=inc, cost=c, reserve=R, tfr=100 * start / (c / 100 * payroll(t))))
+    pv_inc = sum(x["income"] / 100 * payroll(x["year"]) * pv[x["year"]] for x in rows) + R0
+    pv_cost = sum(x["cost"] / 100 * payroll(x["year"]) * pv[x["year"]] for x in rows) + rows[-1]["cost"] / 100 * payroll(2101) * pv[2100]
+    return 100 * (pv_inc - pv_cost) / sum(payroll(t) * pv[t] for t in SS_YEARS), rows
+
+
+def room_under_75(shape, target=0.0):
+    """Largest multiple of `shape(t)` (payroll points) that can come off booked income with the balance still at `target`."""
+    lo, hi = 0.0, 5.0
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        if ss_balance(lambda t: mid * shape(t))[0] > target: lo = mid
+        else: hi = mid
+    return lo
+
+
 def table(head, rows):
     print("| " + " | ".join(head) + " |"); print("| " + " | ".join(["---"] + ["---:"] * (len(head) - 1)) + " |")
     for r in rows: print("| " + " | ".join(str(x) for x in r) + " |")
@@ -257,6 +281,36 @@ def main():
         bd = float(WFB[("booked_plan", y)]["deficit_bn"]); nd = bd + (x[y] - x[y - 1])
         rows.append([f"FY{y}", f"{bd:,.0f} ({100 * bd / GDP[y]:.2f}%)", f"{nd:,.0f} ({100 * nd / GDP[y]:.2f}%)", f"{p[y]:+,.0f}", f"{x[y] - x[y - 1] - p[y]:+,.0f}"])
     table(["Year", "Booked", "With the cushion rule", "of which less Social Security revenue (net)", "of which more interest"], rows)
+
+    print("## 3b. Keeping the 75-year test: how much Social Security revenue could come down\n")
+    bal, brow = ss_balance(lambda t: 0.0)
+    print(f"Booked 75-year balance: {bal:+.3f}% of taxable payroll (recovery-budget.json: {D['ss']['balance']:+.3f}). "
+          f"Reserve ratio in the last six years: " + ", ".join(f"{x['tfr']:.0f}%" for x in brow[-6:]) + ".\n")
+    # SS-7.01 as decided: 0.1 point a year from 2037 until the reports show balance. The rule's own path is the booked
+    # steps stopped at the first tenth of a point that leaves the balance at zero or better (review of #569).
+    cap = next(c / 10 for c in range(0, 11) if ss_balance(lambda t, c=c: max(0.0, fallback_points(t) - c / 10))[0] >= 0)
+    cut = lambda t: max(0.0, fallback_points(t) - cap)
+    b2, rw = ss_balance(cut)
+    pr = {y: cut(y) / 100 * payroll(y) * ROWS[y]["macro_translation"] * (1 - OFFSET) for y in YB}
+    gv = lambda y: cut(y) / 100 * payroll(y) * ROWS[y]["macro_translation"]
+    print(f"SS-7.01 on its own rule (0.1 point a year, stopping when the balance is zero or better): stops at {cap:.1f} of a point "
+          f"in {2036 + round(cap * 10)}; balance {b2:+.3f}; revenue below booked ${gv(2040):,.0f}B in FY2040 and ${gv(2056):,.0f}B in FY2056; "
+          f"debt FY2056 {debt_pct(pr)[2056]:.1f}%; general revenue for the goal {revenue_for_goal(pr):.2f}% of GDP; "
+          f"reserve ratio in 2100 {rw[-1]['tfr']:.0f}%.\n")
+    shapes = [("A smaller fallback on the same schedule", fallback_points),
+              ("The same cut every year from 2037", lambda t: 1.0 if t >= 2037 else 0.0),
+              ("A cut in 2037-2056 only, booked rates after", lambda t: 1.0 if 2037 <= t <= 2056 else 0.0)]
+    rows = []
+    for target, tname in ((0.0, "balance at zero"), (-0.25, "balance at the fallback's trigger, -0.25")):
+        for name, shp in shapes:
+            k = room_under_75(shp, target); b2, rw = ss_balance(lambda t: k * shp(t))
+            p = {y: k * shp(y) / 100 * payroll(y) * ROWS[y]["macro_translation"] * (1 - OFFSET) for y in YB}
+            g = lambda y: k * shp(y) / 100 * payroll(y) * ROWS[y]["macro_translation"]
+            dep = next((x["year"] for x in rw if x["reserve"] < 0), None)
+            rows.append([tname, name, f"{k * shp(2046):.2f}", f"{g(2040):,.0f}", f"{g(2056):,.0f}", f"{debt_pct(p)[2056]:.1f}",
+                         f"{revenue_for_goal(p):.2f}", dep or "none to 2100", f"{rw[-1]['tfr']:.0f}%"])
+    table(["Test", "Shape of the cut", "Payroll points off in 2046", "Revenue given up FY2040, $B", "FY2056, $B", "Debt FY2056, % of GDP",
+           "General revenue for debt under 100% by FY2056, % of GDP", "Depletion", "Reserve ratio in 2100"], rows)
 
     print("## 4. What a cushion would be for the funds the general fund supports\n")
     rows = []
