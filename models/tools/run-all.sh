@@ -76,6 +76,9 @@ python3 -W ignore::ResourceWarning "$TOOLS"/immigration/immigration_run.py --out
 echo "== 6h. housing model (tests, then results; step H7)"
 python3 -W ignore::ResourceWarning "$TOOLS"/housing/test_housing.py 2>&1 | tail -1
 python3 -W ignore::ResourceWarning "$TOOLS"/housing/housing_run.py --out "$BUILD/housing"
+echo "== 6i. delivery-capacity model (MOD-delivery stage 1: tests, then results)"
+python3 -W ignore::ResourceWarning "$TOOLS"/delivery/test_delivery.py 2>&1 | tail -1
+python3 -W ignore::ResourceWarning "$TOOLS"/delivery/delivery_run.py --out "$BUILD/delivery"
 echo "== 7. dashboard data";   python3 "$TOOLS"/dashboard-data.py >/dev/null
 echo "== 8. consistency check"; cp "$TOOLS"/check-project.py "$ENGINE"/window.py "$BUILD"/; python3 check-project.py
 
@@ -166,6 +169,7 @@ OUT=(
   'health-coverage/results.md|models/tools/health-coverage/results.md'
   'health-coverage/MODEL-CARD.md|models/tools/health-coverage/MODEL-CARD.md'
   'immigration/results.json|models/tools/immigration/results.json'
+  'delivery/results.json|models/tools/delivery/results.json'
   'recovery-budget.md|legacy/index/recovery-budget.md'
   'recovery-budget.json|models/data/recovery-budget.json'
   'whole-federal-budget.md|dossiers/foundations/fair-financing/notes/whole-federal-budget.md'
