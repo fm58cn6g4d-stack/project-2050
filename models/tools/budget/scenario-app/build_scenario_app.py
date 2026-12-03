@@ -1,0 +1,271 @@
+#!/usr/bin/env python3
+"""build_scenario_app.py: the scenario app, first version (R24.4a, an Opus draft for Fable 2b's critique).
+
+Role: writes `scenario-app.html`, one self-contained page where Espen edits federal spending by program group,
+account or plan line over FY2029-2036, switches on what-if cases, and compares scenarios on the whole federal budget
+(outlays, receipts, the deficit and debt held by the public). Status: R24.4a draft, December 3, 2026. Generated;
+never edit the page by hand. It changes no adopted input, baseline or booked figure, and books nothing.
+
+  python3 models/tools/budget/scenario-app/build_scenario_app.py            # rewrite the page
+  python3 models/tools/budget/scenario-app/build_scenario_app.py --check    # fail if the page is stale
+  python3 models/tools/budget/scenario-app/build_scenario_app.py --print    # print the what-if cases' effects
+
+What it reads (all committed files; nothing is fetched):
+  * the account ledger through the explorer's own builder (`../accounts/build_explorer.py`): every account's
+    outlays FY2010-2036 (OMB history, CBO's projection) and the booked plan's allocated change;
+  * `models/data/budget/accounts/groups.csv` (program groups) and `policy-layer.csv` (the plan's lines by account);
+  * `models/data/whole-federal-budget.csv`: current law and the booked plan, FY2029-2056, the whole budget;
+  * `legacy/sources/recovery-budget-audit.csv` (case `mixed`): the booked lines the what-if cases take out;
+  * the fiscal engine (`../engine/fiscal-model.py`): its marginal interest rate, its component paths (`row_path`)
+    and its rate-shift rule (`rate_shift_interest`), read from `models/data/fiscal-baseline.csv`;
+  * `models/bookings/health_booking.py`: the half pass-through ratio (review F-3).
+
+Debt arithmetic in the page is illustrative: an edit's primary change is rolled into debt at the engine's marginal
+rate with half a year of interest on the year's own flow (`fiscal-model.py` `debt_roll`), on top of the booked path.
+It leaves out the settlement's interactions, the trust funds and macroeconomic feedback. R24.4b's full recompute
+(`run.py --reform`) is the version a memo may quote.
+"""
+import argparse, csv, json, os, re, sys, importlib.util, hashlib
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+BUDGET = os.path.dirname(HERE)
+ROOT = os.path.normpath(os.path.join(BUDGET, "..", "..", ".."))
+sys.path.insert(0, os.path.join(BUDGET, "accounts"))
+sys.path.insert(0, BUDGET)
+import ledger as L            # noqa: E402
+import build_explorer as BE   # noqa: E402
+import build_ledger as BL     # noqa: E402
+
+TEMPLATE = os.path.join(HERE, "scenario-template.html")
+OUT = os.path.join(HERE, "scenario-app.html")
+APP_VERSION = "0.1.0"
+YB = list(range(2029, 2057))          # the whole-budget years the page shows
+EDIT = list(range(2029, 2037))        # years an edit sets by account; after FY2036 it holds its FY2036 share of GDP
+HIST_SHOWN = 2015                     # the page's charts start here (FY2015-2024 gives the pre-2025 reference)
+GOAL_FY2056 = 100.0                   # DEC-2026-12-03-01: under 100% of GDP by FY2056
+MILESTONE_FY2056 = 110.0              # DEC-2026-11-25-13, now a milestone on the way
+
+
+def _module(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+F = _module("sa_fiscal", os.path.join(BUDGET, "engine", "fiscal-model.py"))
+B = F.read_baseline(os.path.join(ROOT, "models", "data", "fiscal-baseline.csv"))
+
+
+def whole_budget():
+    out = {"current_law": {}, "booked_plan": {}}
+    with open(os.path.join(ROOT, "models", "data", "whole-federal-budget.csv"), newline="") as f:
+        for r in csv.DictReader(f):
+            if r["scenario"] in out:
+                out[r["scenario"]][int(r["year"])] = {k: float(v) for k, v in r.items() if k.endswith("_bn")}
+    return out
+
+
+def audit():
+    """{line: {year: primary deficit change, $B}} for the booked case."""
+    out = {}
+    with open(os.path.join(ROOT, "legacy", "sources", "recovery-budget-audit.csv"), newline="") as f:
+        for r in csv.DictReader(f):
+            if r["case"] == "mixed":
+                d = out.setdefault(r["line"], {})
+                d[int(r["year"])] = (float(r["revenue_change_bn"]), float(r["primary_outlay_change_bn"]))
+    return {k: {y: v.get(y, (0.0, 0.0)) for y in range(2026, 2057)} for k, v in out.items()}
+
+
+def component(owner, name):
+    for n, amt, p in F.PR.COMPONENTS[owner]:
+        if n == name:
+            return F.row_path(B, amt, p, p.get("years"))
+    raise KeyError(owner + "/" + name)
+
+
+def half_passthrough_ratio():
+    """Share of the exclusion's revenue lost if employers pass only half their premium savings into pay: the health
+    booking's own low case, $370B of $1,042.5B in FY2040 (`health_booking.py`, care review F-3)."""
+    sys.path.insert(0, os.path.join(ROOT, "models", "bookings"))
+    sys.path.insert(0, os.path.join(ROOT, "models", "tools"))
+    import health_booking as H   # noqa: E402
+    return H.HALF_PASSTHROUGH_FY2040 / H.health_path()["excl"][2040]
+
+
+def what_ifs(wfb):
+    """The what-if cases of DEC-2026-12-03-05 and -12, each as yearly changes to the booked plan ($B):
+    `rev` (receipts), `out` (primary outlays) and `int` (net interest added directly, the rate case only);
+    the page rolls rev and out into interest and debt. Positive out or negative rev adds to the deficit."""
+    A = audit()
+    line = lambda pre: next(v for k, v in A.items() if k.startswith(pre))
+    s15, s16, s05 = line("Settlement S15:"), line("Settlement S16:"), line("Settlement S05:")
+    hx, hex_ = A["HX"], A["HEX"]
+    k = half_passthrough_ratio()
+    health = {y: -2 * component("HLT-7", "states-payment").get(y, 0.0) for y in YB}          # receipts, positive
+    ltc = {y: -component("HLT-9", "states-payment").get(y, 0.0) - s05[y][1] for y in YB}
+    cap = {y: -component("HLT-7", "national-budget").get(y, 0.0) for y in YB}                # the savings, positive
+    debt = {y: wfb["booked_plan"][y]["debt_public_bn"] for y in YB}
+    rate = F.rate_shift_interest(B, lambda y: debt[y], 1.0, 2035, F.read_rollover())
+    r1 = lambda d: [round(d.get(y, 0.0), 3) for y in YB]
+    cases = [
+        dict(id="vat", label="The VAT fails",
+             what="The 2.88% VAT from FY2035 (settlement S15) is never enacted, and neither is its rebate (S16).",
+             basis="DEC-2026-12-03-05; the booked lines Settlement S15 and S16 in the recovery audit (case mixed)",
+             rev=r1({y: -s15[y][0] for y in YB}), out=r1({y: -s16[y][1] for y in YB})),
+        dict(id="passthrough", label="Employers pass through only half the health savings",
+             what="Half of the premiums employers stop paying reaches workers as taxable pay, instead of all of it "
+                  "(CBO's convention, which the booking uses). Income and payroll tax on the other half is lost.",
+             basis="DEC-2026-12-03-05; the booked exclusion revenue net of the employer contribution (HX + HEX), "
+                   "times the health booking's own low-case share, %.1f%% (Anand 2017, EV-CAR-299; care review F-3)" % (100 * k),
+             rev=r1({y: -k * (hx[y][0] + hex_[y][0]) for y in YB}), out=r1({})),
+        dict(id="states", label="The states' payment is struck",
+             what="A court bars the states' payments into the plan (health from FY2031, long-term care from FY2035) "
+                  "and nothing replaces them. About $771B in FY2040.",
+             basis="DEC-2026-12-03-05, -07; the engine's components HLT-7/states-payment (doubled: the other half is "
+                   "netted in plan spending), HLT-9/states-payment and Settlement S05, as in PR #571's re-check",
+             rev=r1({}), out=r1({y: health[y] + ltc[y] for y in YB})),
+        dict(id="healthcap", label="Health's budget cap is missed",
+             what="The national health budget's savings (D2) never arrive: the plan spends what the cap was to save.",
+             basis="DEC-2026-12-03-05; the engine's component HLT-7/national-budget ($248.9B in FY2040); the "
+                   "settlement's own risk row is +$243.4B (2-settlement.md part 5)",
+             rev=r1({}), out=r1(cap)),
+        dict(id="rates", label="Higher inflation, higher interest",
+             what="Inflation runs hotter and every interest rate is 1 point higher from FY2035, reaching existing debt "
+                  "as it rolls over. Growth, revenue and spending stay on their paths, so this is the interest effect only.",
+             basis="DEC-2026-12-03-12; the debt-gap review's rate stress (debt-gap-results.md part 5, +100 bp from "
+                   "FY2035) with the engine's rate_shift_interest and Treasury's maturity structure",
+             rev=r1({}), out=r1({}), int=r1(rate), shift=1.0, shift_from=2035),
+    ]
+    return cases
+
+
+def roll(primary, shift=0.0, shift_from=9999):
+    """The page's debt arithmetic in Python (for --print and the tests): fiscal-model.py debt_roll from FY2029."""
+    prev, I, D = 0.0, {}, {}
+    for y in YB:
+        r = F.marginal_rate(B, y) + (shift / 100 if y >= shift_from else 0.0)
+        I[y] = r * prev + r * primary.get(y, 0.0) / 2
+        prev += primary.get(y, 0.0) + I[y]
+        D[y] = prev
+    return I, D
+
+
+def case_path(wfb, c):
+    prim = {y: c["out"][i] - c["rev"][i] for i, y in enumerate(YB)}
+    I, D = roll(prim, c.get("shift", 0.0), c.get("shift_from", 9999))
+    cum, res = 0.0, {}
+    for i, y in enumerate(YB):
+        b = wfb["booked_plan"][y]
+        add = c.get("int", [0.0] * len(YB))[i]
+        cum += add
+        deficit = b["deficit_bn"] + prim[y] + I[y] + add
+        res[y] = dict(deficit_pct=100 * deficit / b["gdp_bn"], debt_pct=100 * (b["debt_public_bn"] + D[y] + cum) / b["gdp_bn"])
+    return res
+
+
+def plan_lines():
+    """The booked plan's outlay lines by account: [{id, label, parts: [[account key or UNALLOC:id, [$M FY2029-2056]]]}]."""
+    labels = {BL._policy_id(l): l for l in audit()}
+    by = {}
+    for p in L.plan_lines("policy_outlay"):
+        key = ("UNALLOC:" + p["policy_id"]) if p["residual_flag"] == "1" else L.account_key(p)
+        e = by.setdefault(p["policy_id"], {"id": p["policy_id"], "label": labels.get(p["policy_id"], p["policy_id"]), "parts": {}})
+        vals = e["parts"].setdefault(key, [0.0] * len(YB))
+        for i, y in enumerate(YB):
+            vals[i] += p["values"].get(y, 0.0)
+    out = []
+    for e in by.values():
+        parts = [[k, [round(v) for v in vals]] for k, vals in e["parts"].items() if any(abs(v) >= 0.5 for v in vals)]
+        if parts:
+            out.append({"id": e["id"], "label": e["label"], "parts": parts})
+    out.sort(key=lambda e: -abs(sum(v[YB.index(2040)] for _, v in e["parts"])))
+    return out
+
+
+def page_data():
+    ex = BE.explorer_data()
+    years = ex["meta"]["years"]
+    i0 = years.index(HIST_SHOWN)
+    keep = years[i0:]
+    wfb = whole_budget()
+    accounts = []
+    for r in ex["accounts"]:
+        key, title, agency, bureau, funcs, bea, cats, src, out, ba, plan, policies, slices = r
+        o = out[i0:]
+        p = plan[i0:] if plan else None
+        if not any(v for v in o if v) and not (p and any(v for v in p if v)):
+            continue
+        accounts.append([key, title, agency, bea, (funcs or [""])[0], o, p, policies])
+    known = {a[0] for a in accounts}
+    groups = []
+    for g in ex["groups"]:
+        members = [m for m in g["members"] if m[0] in known]
+        if members:
+            groups.append({"id": g["id"], "label": g["label"], "outcomes": g["outcomes"], "members": members,
+                           "basis": sorted(set(g["basis"]))[:3]})
+    pl = plan_lines()
+    totals = {s: {k: [round(wfb[s][y][k + "_bn"], 3) for y in YB] for k in
+                  ("gdp", "revenue", "primary_spending", "interest", "deficit", "debt_public")} for s in wfb}
+    cases = what_ifs(wfb)
+    for c in cases:
+        p = case_path(wfb, c)
+        c["check"] = {"deficit_pct_2040": round(p[2040]["deficit_pct"], 2), "debt_pct_2056": round(p[2056]["debt_pct"], 1)}
+    m = ex["meta"]
+    gdp_all = {y: m["gdp"][i] for i, y in enumerate(years)}
+    defl = {y: m["deflator"][i] for i, y in enumerate(years)}
+    for y in YB:   # the two GDP series must be one denominator
+        if y in gdp_all and abs(gdp_all[y] / 1000 - wfb["booked_plan"][y]["gdp_bn"]) > 1.0:
+            raise SystemExit("GDP differs between the ledger and the whole-budget report in FY%d" % y)
+    srcs = [os.path.join(ROOT, p) for p in ("models/data/whole-federal-budget.csv", "legacy/sources/recovery-budget-audit.csv",
+                                            "models/data/budget/accounts/policy-layer.csv", "models/data/budget/accounts/groups.csv",
+                                            "models/data/budget/accounts/manifest.json", "models/data/fiscal-baseline.csv")]
+    h = hashlib.sha256()
+    for s in srcs:
+        with open(s, "rb") as f:
+            h.update(f.read())
+    return {
+        "meta": {"app_version": APP_VERSION, "ledger_version": m["version"], "inputs_sha256": h.hexdigest()[:16],
+                 "years": keep, "hist_last": m["hist_last"], "budget_years": YB, "edit_years": EDIT,
+                 "gdp_m": [gdp_all[y] for y in keep], "deflator": [defl[y] for y in keep],
+                 "goal_fy2056": GOAL_FY2056, "milestone_fy2056": MILESTONE_FY2056,
+                 "booked_debt_fy2056": round(wfb["booked_plan"][2056]["debt_public_bn"] / wfb["booked_plan"][2056]["gdp_bn"] * 100, 2),
+                 "rate": [round(F.marginal_rate(B, y), 6) for y in YB]},
+        "accounts": accounts, "groups": groups, "plan_lines": pl, "totals": totals, "whatifs": cases,
+        "outcomes": ex["outcomes"],
+    }
+
+
+def render():
+    d = page_data()
+    with open(TEMPLATE) as f:
+        t = f.read()
+    blob = json.dumps(d, separators=(",", ":")).replace("<", "\\u003c")
+    page = t.replace("/*__DATA__*/null", blob)
+    if page == t:
+        raise SystemExit("template has no /*__DATA__*/null slot")
+    return page, d
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--out", default=OUT)
+    ap.add_argument("--check", action="store_true", help="fail if the committed page differs from a fresh build")
+    ap.add_argument("--print", action="store_true", help="print each what-if case's effect")
+    a = ap.parse_args()
+    page, d = render()
+    if a.print:
+        for c in d["whatifs"]:
+            print("%-55s deficit FY2040 %5.2f%%  debt FY2056 %6.1f%%" % (c["label"], c["check"]["deficit_pct_2040"], c["check"]["debt_pct_2056"]))
+        print("page %.0f KB, %d accounts, %d groups, %d plan lines" % (len(page) / 1024, len(d["accounts"]), len(d["groups"]), len(d["plan_lines"])))
+    elif a.check:
+        cur = ""
+        if os.path.exists(a.out):
+            with open(a.out) as f:
+                cur = f.read()
+        if cur != page:
+            raise SystemExit("scenario-app.html is stale: run build_scenario_app.py and commit it")
+        print("scenario-app.html is current")
+    else:
+        with open(a.out, "w") as f:
+            f.write(page)

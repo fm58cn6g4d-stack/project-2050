@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""test_scenario_app.py: checks for the scenario app (R24.4a).
+
+Role: proves the page's own arithmetic (the CORE block of `scenario-template.html`, run under Node) against the
+repository: the whole budget with no edits equals `whole-federal-budget.csv`; the what-if cases reproduce the figures
+their sources publish; the debt rule matches the engine and PR #573's rule of thumb; a group edit is stored by account,
+spread in proportion to baseline, and shows the same change in both views; an edited line holds its FY2036 share of GDP
+after FY2036; and the committed page is current. Status: R24.4a draft. Standard library and Node.js only.
+
+    python3 models/tools/budget/scenario-app/test_scenario_app.py
+"""
+import json, os, re, subprocess, sys, unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import build_scenario_app as A   # noqa: E402
+
+PAGE, DATA = A.render()
+
+
+def core_js():
+    with open(A.TEMPLATE) as f:
+        t = f.read()
+    return t[t.index("/*CORE-START*/"):t.index("/*CORE-END*/")]
+
+
+def node(script):
+    """Run `script` with Core initialized on the page's data; it must print one JSON value."""
+    js = core_js() + "\nCore.init(" + json.dumps(DATA) + ");\n" + script
+    r = subprocess.run(["node", "-"], input=js, capture_output=True, text=True, timeout=120)
+    if r.returncode:
+        raise AssertionError(r.stderr)
+    return json.loads(r.stdout)
+
+
+class TestScenarioApp(unittest.TestCase):
+    def test_page_is_current(self):
+        with open(A.OUT) as f:
+            cur = f.read()
+        self.assertEqual(cur, PAGE, "scenario-app.html is stale: run build_scenario_app.py")
+
+    def test_no_edits_is_the_booked_whole_budget(self):
+        t = node("console.log(JSON.stringify(Core.totals([], [])));")
+        wfb = A.whole_budget()["booked_plan"]
+        for i, y in enumerate(A.YB):
+            for k in ("revenue", "interest", "deficit", "debt_public"):
+                self.assertAlmostEqual(t[k][i], wfb[y][k + "_bn"], places=2, msg="FY%d %s" % (y, k))
+        self.assertAlmostEqual(100 * t["debt_public"][-1] / t["gdp"][-1], 113.5, places=1)
+
+    def test_what_ifs_reproduce_their_sources(self):
+        # PR #571's re-check: joint case 151.0% in FY2056; debt-gap-results.md part 5: +100 bp from FY2035, 136.1%
+        js = "var o={};%s.forEach(function(id){var t=Core.totals([], [id]);o[id]=[Core.pct(t,'debt_public',2056),Core.pct(t,'deficit',2040)];});console.log(JSON.stringify(o));"
+        o = node(js % json.dumps([c["id"] for c in DATA["whatifs"]]))
+        self.assertAlmostEqual(o["states"][0], 151.0, places=1)
+        self.assertAlmostEqual(o["rates"][0], 136.1, places=1)
+        for c in DATA["whatifs"]:   # the page and the Python check agree
+            self.assertAlmostEqual(o[c["id"]][0], c["check"]["debt_pct_2056"], places=1, msg=c["id"])
+        vat = next(c for c in DATA["whatifs"] if c["id"] == "vat")
+        self.assertAlmostEqual(vat["rev"][A.YB.index(2040)], -260.064, places=2)      # S15 lost
+        self.assertAlmostEqual(vat["out"][A.YB.index(2040)], -73.7, places=1)         # S16 not paid
+        st = next(c for c in DATA["whatifs"] if c["id"] == "states")
+        self.assertAlmostEqual(st["out"][A.YB.index(2040)], 771.1, places=0)          # about $771B (#571)
+        pt = next(c for c in DATA["whatifs"] if c["id"] == "passthrough")
+        self.assertTrue(120 < -pt["rev"][A.YB.index(2040)] < 135)                    # care 6-cost: about $130B
+
+    def test_debt_rule_matches_the_rule_of_thumb(self):
+        # PR #573 (debt-rules-of-thumb.csv): $100B once in FY2030 is 0.3011 points of FY2056 debt
+        D = json.dumps(DATA)
+        o = node("var T=Core.totals([], []);var rec={kind:'plan',id:'x',parts:[{a:'x',p:1,d:%s}]};"
+                 "var t=Core.totals([rec],[]);console.log(JSON.stringify(Core.pct(t,'debt_public',2056)-Core.pct(T,'debt_public',2056)));"
+                 % json.dumps([100000.0 if y == 2030 else 0.0 for y in A.YB]))
+        self.assertAlmostEqual(o, 0.3011, places=3)
+
+    def test_group_edit_is_stored_by_account_and_both_views_agree(self):
+        o = node("""
+var g=Core.grp('PRG-NIH'), r=Core.makeRecord('group','PRG-NIH',{type:'pct',pct:10,from:2030});
+var gb=Core.groupBase(g), gd=Core.groupDelta([r],g), y36=%d, b36=%d;
+var sum=0; r.parts.forEach(function(p){sum+=Core.accountDelta([r],p.a)[b36];});
+var big=r.parts.slice().sort(function(a,b){return Math.abs(b.d[7])-Math.abs(a.d[7]);})[0];
+var share=Core.acctBase(big.a)[y36]*big.p/gb[y36];
+console.log(JSON.stringify({n:r.parts.length,members:g.members.length,group:gd[b36],want:0.1*gb[y36],accounts:sum,
+  prop:big.d[7]/gd[b36],share:share,before:gd[%d]}));""" % (DATA["meta"]["years"].index(2036), A.YB.index(2036), A.YB.index(2029)))
+        self.assertGreater(o["n"], 1)
+        self.assertAlmostEqual(o["group"], o["want"], delta=1.0)        # the group shows +10%
+        self.assertAlmostEqual(o["accounts"], o["want"], delta=1.0)     # the accounts add to the same change
+        self.assertAlmostEqual(o["prop"], o["share"], places=4)         # spread in proportion to baseline
+        self.assertEqual(o["before"], 0)                                 # nothing before the start year
+
+    def test_partial_share_group_counts_dollars_once(self):
+        # Head Start is 83% of its account: a +$1B group edit adds $1B to the account and $1B to the group, and the
+        # account-wide view of that edit is the same $1B (never 1/0.83)
+        o = node("""
+var g=Core.grp('PRG-HEAD-START'), b=%d, vals={}; [2029,2030,2031,2032,2033,2034,2035,2036].forEach(function(y){vals[y]=null;});
+var base=Core.groupBase(g), i=%d; vals[2036]=base[i]/1000+1;
+var r=Core.makeRecord('group','PRG-HEAD-START',{type:'values',from:2029,values:vals});
+var t=Core.totals([r],[]), T=Core.totals([],[]);
+console.log(JSON.stringify({group:Core.groupDelta([r],g)[b],acct:Core.accountDelta([r],r.parts[0].a)[b],outlays:(t.outlays[b]-T.outlays[b])*1000,p:r.parts[0].p}));
+""" % (A.YB.index(2036), DATA["meta"]["years"].index(2036)))
+        self.assertLess(o["p"], 1)
+        for k in ("group", "acct"):
+            self.assertAlmostEqual(o[k], 1000, delta=0.5)
+        self.assertGreater(o["outlays"], 1000)   # plus the interest on it
+        self.assertLess(o["outlays"], 1100)
+
+    def test_edits_hold_their_fy2036_share_of_gdp(self):
+        o = node("""
+var r=Core.makeRecord('account',%s,{type:'pct',pct:-20,from:2031});
+var f=Core.fullDelta(r.parts[0],r), Y=%s;
+console.log(JSON.stringify(Y.map(function(y,i){return f[i]/Core.gdpM(y);})));""" % (json.dumps(DATA["accounts"][0][0]), json.dumps(A.YB)))
+        i36 = A.YB.index(2036)
+        for v in o[i36 + 1:]:
+            self.assertAlmostEqual(v, o[i36], places=12)
+
+    def test_plan_line_edit_reaches_every_account_and_year(self):
+        o = node("""
+var p=Core.pln('HLT-9'), r=Core.makeRecord('plan','HLT-9',{type:'pct',pct:-50,from:2030});
+var t=Core.recordTotal(r), b=Core.planBase(p), Y=%s;
+console.log(JSON.stringify({ratio:t[Y.indexOf(2050)]/b[Y.indexOf(2050)], parts:r.parts.length, n:p.parts.length, before:t[0]}));""" % json.dumps(A.YB))
+        self.assertAlmostEqual(o["ratio"], -0.5, places=6)
+        self.assertEqual(o["parts"], o["n"])
+        self.assertEqual(o["before"], 0)
+
+    def test_page_never_calls_a_margin_a_surplus(self):
+        self.assertNotIn("general-fund surplus", PAGE.lower())
+        self.assertIn("never shown here as a surplus", PAGE)
+
+    def test_labels(self):
+        self.assertEqual(PAGE.count("What-if, not a booking"), 1)   # one template string, rendered on every case
+        self.assertIn("FY2036 share of GDP", PAGE)
+        self.assertEqual(len(DATA["whatifs"]), 5)
+
+
+if __name__ == "__main__":
+    unittest.main()
