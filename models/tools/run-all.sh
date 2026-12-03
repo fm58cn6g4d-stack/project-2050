@@ -171,6 +171,7 @@ OUT=(
   'whole-federal-budget.md|dossiers/foundations/fair-financing/notes/whole-federal-budget.md'
   'whole-federal-budget.csv|models/data/whole-federal-budget.csv'
   'whole-federal-borrowing-bridge.csv|models/data/whole-federal-borrowing-bridge.csv'
+  'whole-federal-debt-two-ways.csv|models/data/whole-federal-debt-two-ways.csv'
   'recovery-budget-paths.csv|models/data/recovery-budget-paths.csv'
   'recovery-budget-audit.csv|legacy/sources/recovery-budget-audit.csv'
   'education-component-reconciliation.csv|legacy/sources/education-component-reconciliation.csv'
