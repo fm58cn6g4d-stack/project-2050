@@ -92,4 +92,3 @@ Workers whose visible health costs plus the new sources they pay fall under the 
 | R = 4.05% | 65.4% | 65.4% | 98.8% | 75.2% | 97.4% |
 | R = 4.30% | 62.6% | 62.6% | 98.4% | 71.6% | 97.1% |
 | R = 4.45% | 60.8% | 60.8% | 98.2% | 69.0% | 96.9% |
-
