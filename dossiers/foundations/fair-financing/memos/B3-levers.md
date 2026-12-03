@@ -19,12 +19,12 @@ Espen's December 3 debt goal (answer 1a, being recorded on `claude/dec-round-dec
 | Option | Deficit change, FY2030 | Deficit change, FY2040 | FY2029-35 total | Debt, FY2040 | Debt, FY2056 | Points above the under-100% goal, FY2056 | Cost, % of GDP (FY2040) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Booked plan | (base) | (base) | (base) | 116.0% | 113.5% | 13.5 | |
-| 1. Bigger childless earned income credit | +$54.3B | +$109.5B | +$394B | 117.7% | 117.7% | 17.7 | 0.15% |
-| 2. Worker credit for workers without a child | +$103.4B | +$208.5B | +$750B | 119.1% | 121.4% | 21.4 | 0.28% |
-| 2L. The same, larger | +$173.4B | +$349.9B | +$1,258B | 121.2% | 126.8% | 26.8 | 0.46% |
-| 3. Health contribution allowance for households without a child, from 2035 | none | +$103.5B | +$53B | 117.0% | 117.2% | 17.2 | 0.16% |
-| 4. A smaller credit (2s) and the allowance (3) together | +$76.5B | +$257.8B | +$608B | 119.3% | 123.0% | 23.0 | 0.37% |
-| 5. The two small levers already named: the wider C2 and a doubled VAT rebate | none | +$104.2B | +$38B | 116.9% | 116.6% | 16.6 | 0.16% |
+| 1. Bigger childless earned income credit | +$75.3B | +$151.8B | +$546B | 118.3% | 119.3% | 19.3 | 0.20% |
+| 2. Worker credit for workers without a child | +$143.4B | +$289.2B | +$1,040B | 120.3% | 124.5% | 24.5 | 0.38% |
+| 2L. The same, larger | +$240.6B | +$485.3B | +$1,745B | 123.2% | 131.9% | 31.9 | 0.64% |
+| 3. Health contribution allowance for households without a child, from 2035 | none | +$143.5B | +$74B | 117.3% | 118.6% | 18.6 | 0.22% |
+| 4. A smaller credit (2s) and the allowance (3) together | +$106.1B | +$357.6B | +$844B | 120.5% | 126.7% | 26.7 | 0.51% |
+| 5. The two small levers already named: the wider C2 and a doubled VAT rebate | none | +$129.9B | +$46B | 117.1% | 117.5% | 17.5 | 0.21% |
 
 Deficit changes include the interest on the added debt, rolled on the booked path's own average interest rates. Costs grow with nominal GDP from the first year. All are general-fund costs, and the general fund's margin worsens by the cost itself (a margin, not a surplus).
 
@@ -38,7 +38,7 @@ Deficit changes include the interest on the added debt, rolled on the booked pat
 | 2L. Worker credit, larger | **7.1%** | **9.4%** | 13.6% | 94% | +445 / +1,799 / +2,930 / +3,155 / +1,065 | +$2,861 | 90.5% |
 | 3. Health allowance from 2035 | 14.5% | 17.2% | 33.9% | 82% | +11 / +277 / +477 / +466 / +459 | +$133 | 84.7% |
 | 4. Credit 2s and allowance | 11.6% | 13.8% | 23.8% | 95% | +306 / +1,270 / +1,920 / +1,580 / +727 | +$1,097 | 87.6% |
-| 5. Wider C2 and doubled VAT rebate | 17.0% | 20.7% | 36.0% | 84% | +289 / +431 / +481 / +292 / +94 | +$133 | 84.0% |
+| 5. Wider C2 and doubled VAT rebate | 17.0% | 20.7% | 36.1% | 84% | +282 / +396 / +428 / +250 / +78 | +$133 | 83.9% |
 
 - D3's columns are the change from the booked plan.
 - F2 stays met under every option, because each only adds to households.
@@ -52,15 +52,15 @@ Deficit changes include the interest on the added debt, rolled on the booked pat
 2. **A worker credit for workers without a qualifying child.**
    - **Design:** a refundable credit of 7.65% of each earner's pay up to $25,000 (at most $1,913 each), phased out between $70,000 and $100,000 of income ($140,000-$200,000 joint), in 2026 dollars, from 2030. In effect it refunds the worker's payroll tax on the first $25,000, through withholding or the return.
    - **Result:** it meets 10% on the decade average, but not in FY2035-39 (13.2%).
-   - **2L, the larger version** (10% of pay up to $30,000, phased out over $75,000-$120,000): **the only option that meets 10% on both readings.** It costs 0.46% of GDP and adds 13 points to FY2056 debt, about as much as the whole gap to the debt goal.
+   - **2L, the larger version** (10% of pay up to $30,000, phased out over $75,000-$120,000): **the only option that meets 10% on both readings.** It costs 0.64% of GDP and adds 18 points to FY2056 debt, more than the whole 13.5-point gap to the debt goal.
    - **2s, the smaller version** (pay to $20,000, phased out over $60,000-$90,000): 13.1% and 16.4%, for about a quarter less than option 2.
    - **Burden:** it uses pay the IRS already sees on W-2s. Its phase-out adds about 6 cents a dollar (option 2) over $70,000-$100,000. That is above the 200%-of-poverty band that INC-5.02's 65-cent rule protects.
 
 3. **A health contribution allowance for households without a child.** The first $15,000 of each adult's income is not charged by the health contribution's base rate. It applies only where no qualifying child is in the tax unit, from the contribution's January 2035 start.
    - It aims at the charge that makes this group lose, and at about half option 2's cost it closes about half as much (17.2% in FY2035-39).
    - Burden: one subtraction on a charge already computed from the return.
-   - **It lowers the health fund's own receipts.** It is priced here as if the general fund made that up. If the fund's rate rule (G27 A) made it up instead, the rate would rise about 0.4 points (about $56B a quarter point in FY2040), and other payers would carry it.
-   - The same allowance for every household costs about half as much again ($128.9B in FY2040) and moves B3 no further.
+   - **It lowers the health fund's own receipts.** It is priced here as if the general fund made that up. If the fund's rate rule (G27 A) made it up instead, the rate would rise about half a point (about $56B a quarter point in FY2040), and other payers would carry it.
+   - The same allowance for every household costs about half as much again ($178.8B in FY2040) and moves B3 no further.
 
 4. **The smaller credit and the allowance together.** The credit covers FY2030-34, when nothing else reaches this group. In the mature years the two add up. It reaches more of the group than any other option (95%) but reads 13.8% in FY2035-39, still short.
    - A bridge (2s until 2035, then the allowance alone) costs the same as option 3 from FY2035. In the mature years it reads as option 3 does.
@@ -71,12 +71,12 @@ Deficit changes include the interest on the added debt, rolled on the booked pat
 
    Together they move B3 about a point. Each may be worth its own case, but **neither is a B3 lever.**
 
-**What it costs per point.** In the mature years (FY2040 cost against the FY2035-39 reading), options 2, 2L and 3 all cost about $17-20B a year for each point of B3 closed. Options 1 and 5 cost $60-100B. On the decade's total the allowance looks cheaper (about $100B a point, against $150-190B for the credits), but only because it is charged for half the window. No option is a bargain. Closing 12 points in the mature years costs about 0.45% of GDP a year.
+**What it costs per point.** In the mature years (FY2040 cost against the FY2035-39 reading), options 2, 2L and 3 all cost about $23-27B a year for each point of B3 closed. Options 1 and 5 cost $80-140B. On the decade's total the allowance looks cheaper (about $140B a point, against $210-260B for the credits), but only because it is charged for half the window. No option is a bargain. Closing 12 points in the mature years costs about 0.65% of GDP a year.
 
 ## Recommendation
 
 1. **Settle how B3 is read first.** On FY2035-39 the gap is 12 points, not 8, and that is the reading the goal's wording ("by FY2035") points to.
-2. **Weigh B3 against the debt goal, not on its own.** B3 at 10% costs 0.3-0.5% of GDP a year, which takes up most of the 13.5 points the plan is above the under-100% goal in FY2056. Only option 2L meets B3 on both readings, and nothing in the plan pays for it.
+2. **Weigh B3 against the debt goal, not on its own.** B3 at 10% costs 0.4-0.65% of GDP a year, which would use up all of the 13.5 points the plan is above the under-100% goal in FY2056. Only option 2L meets B3 on both readings, and nothing in the plan pays for it.
 3. **If a lever is to be worked up now,** option 4 (the smaller credit with the allowance) covers every year at a middle cost. Option 3 alone is the cheapest way to make a real dent. Neither reaches 10%.
 
 Nothing should be booked until its cost to the under-100% goal has a named offset. Recorded decisions stand: whether 10% is still the right level, given the cost, is Espen's call.
@@ -84,7 +84,7 @@ Nothing should be booked until its cost to the under-100% goal has a named offse
 ## How it was priced
 
 - **Method.** Each option is an amount for each tax unit on the household model's 2029 survey units. It is added to the booked household changes that [household-distribution.md](../notes/household-distribution.md) uses, on the same 2% line.
-- **Check.** The booked B3 (18.1%) and A2 (81.6%) are reproduced exactly before any option is added.
+- **Checks.** The booked B3 (18.1%) and A2 (81.6%) are reproduced exactly before any option is added. Costs total each tax unit's amount at its own survey weight; the same formula gives $15.4B for the booked childless credit (INC-1.01) in 2029 terms, against the secure floor's $14.9-15.2B in FY2031-32 (`dossiers/secure-floor/6-cost.md`).
 - **Indexing.** Credit amounts are set in 2026 or 2021 dollars, indexed to prices to 2029, and then grow with income per household. Against price indexing, this slightly overstates the later years.
 - **Year paths.** Options 3 and 5 follow their rows' own year paths: the health contribution's (`HCUg`) and the VAT rebate's (`VATRg`). The wider C2 follows the worker transition credit's booked path, scaled by the two groups' credit bases, with its after-window years: in full through calendar 2044, down a fifth a year over 2045-48, and none from FY2050.
 - **Limits.** The pricing is static and on survey households, as the household tests are: no change in work or take-up, and full take-up of every credit.
@@ -93,6 +93,6 @@ Nothing should be booked until its cost to the under-100% goal has a named offse
 ## Questions for Espen
 
 1. Should B3 be read on FY2035-39 (22.1% today), as its wording says, or on the FY2030-39 average (18.1%), as it is now measured?
-2. Given that 10% costs 0.3-0.5% of GDP a year against the under-100% debt goal, should B3 stay at 10%?
+2. Given that 10% costs 0.4-0.65% of GDP a year against the under-100% debt goal, should B3 stay at 10%?
 3. Which option, if any, should be worked up for booking: 2, 2L, 3 or 4?
 4. Should the choice wait for the R07-R17 batch, so that its offset is chosen with it?

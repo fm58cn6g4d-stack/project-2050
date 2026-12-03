@@ -145,7 +145,7 @@ ratio = sum(W[k] * v for k, v in c2b.items()) / sum(W[k] * v for k, v in nocov.i
 import take_home_views as THV
 credit_path = {y: THV.th_credit(y) * ratio for y in range(2030, 2057)}     # $B nominal, the booked path with its after-window years
 c2_tot29 = sum(W[k] * v for k, v in c2b.items())
-scale = X['n29'] / sum(W.values())   # survey weights to 2029 households (n29)
+scale = 1.0   # unit weights are already 2029 population weights (tax units sum to 197M; households to n29), so no rescaling
 def lever_D(u):
     # unit's share of the FY2040 cost, put in 2029 terms
     return credit_path[2040] * 1e9 * c2b.get(u['tid'], 0.0) / (c2_tot29 * scale) / ig40
