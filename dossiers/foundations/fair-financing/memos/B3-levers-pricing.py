@@ -126,7 +126,9 @@ def vat_rebate_extra(per_adult_2040):
         a, b = (120_000, 160_000) if u['t_fs'] == 'joint' else (60_000, 80_000)
         agi26 = u['t_agi'] * ig40 / price40   # FY2040 income in 2026 dollars, as the booked G30 rebate tests it (fiscal_revision)
         left = 1.0 if agi26 <= a else 0.0 if agi26 >= b else (b - agi26) / (b - a)
-        return per_adult_2040 * adults(u) * left / ig40
+        # adults as the booked rebate counts them (fiscal_revision.rebate_kept): head, spouse and adult dependents
+        n = 1 + (u['age_s'] >= 0) + u['n_dep_18'] + u['n_dep_19_23_student'] + u['n_dep_other']
+        return per_adult_2040 * n * left / ig40
     return f
 
 # wider C2: the worker transition credit for individual-market workers, on its booked path
