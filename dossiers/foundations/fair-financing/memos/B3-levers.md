@@ -24,7 +24,7 @@ Espen's December 3 debt goal (answer 1a, being recorded on `claude/dec-round-dec
 | 2L. The same, larger | +$240.6B | +$485.3B | +$1,745B | 123.2% | 131.9% | 31.9 | 0.64% |
 | 3. Health contribution allowance for households without a child, from 2035 | none | +$143.5B | +$74B | 117.3% | 118.6% | 18.6 | 0.22% |
 | 4. A smaller credit (2s) and the allowance (3) together | +$106.1B | +$357.6B | +$844B | 120.5% | 126.7% | 26.7 | 0.51% |
-| 5. The two small levers already named: the wider C2 and a doubled VAT rebate | none | +$122.0B | +$44B | 117.1% | 117.2% | 17.2 | 0.19% |
+| 5. The two small levers already named: the wider C2 and a doubled VAT rebate | none | +$125.6B | +$45B | 117.1% | 117.4% | 17.4 | 0.20% |
 
 Deficit changes include the interest on the added debt, rolled on the booked path's own average interest rates. Costs grow with nominal GDP from the first year. All are general-fund costs, and the general fund's margin worsens by the cost itself (a margin, not a surplus).
 
@@ -38,7 +38,7 @@ Deficit changes include the interest on the added debt, rolled on the booked pat
 | 2L. Worker credit, larger | **7.1%** | **9.4%** | 13.6% | 94% | +445 / +1,799 / +2,930 / +3,155 / +1,065 | +$2,861 | 90.5% |
 | 3. Health allowance from 2035 | 14.5% | 17.2% | 33.9% | 82% | +11 / +277 / +477 / +466 / +459 | +$133 | 84.7% |
 | 4. Credit 2s and allowance | 11.6% | 13.8% | 23.8% | 95% | +306 / +1,270 / +1,920 / +1,580 / +727 | +$1,097 | 87.6% |
-| 5. Wider C2 and doubled VAT rebate | 17.3% | 21.1% | 36.3% | 79% | +282 / +393 / +401 / +219 / +74 | +$133 | 83.7% |
+| 5. Wider C2 and doubled VAT rebate | 17.3% | 21.1% | 36.3% | 79% | +295 / +408 / +411 / +222 / +75 | +$133 | 83.7% |
 
 - D3's columns are the change from the booked plan.
 - F2 stays met under every option, because each only adds to households.
@@ -67,7 +67,7 @@ Deficit changes include the interest on the added debt, rolled on the booked pat
 
 5. **The two small levers already on the list:**
    - the wider C2, the worker transition credit for individual-market workers (`DEC-2026-12-01-07` chose the narrow one);
-   - the VAT rebate doubled to $300 an adult a point, with G30's phase-out tested on FY2040 income, as the booked rebate is.
+   - the VAT rebate doubled to $300 an adult a point, with G30's phase-out tested on FY2040 income and adult dependents counted, as the booked rebate does it.
 
    Together they move B3 by about a point or less. Each may be worth its own case, but **neither is a B3 lever.**
 
