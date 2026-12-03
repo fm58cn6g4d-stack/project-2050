@@ -6,6 +6,9 @@ Standard library only.
 
   lines(kind=None, status=None)   ledger.csv as dicts; values in line["values"] = {year: millions}
   plan_lines(kind=None)           policy-layer.csv the same way (the booked plan, itemized)
+  reclassified(line)              True for a booked outlay (a credit) shown as lower receipts on CBO's
+                                  convention (DEC-2026-12-02-03, -04): a policy_receipt line, negative,
+                                  that the budget model books as a positive outlay
   long_rows(lines)                one record per line and fiscal year: the schema's long form
   total(lines, by=None)           {year: millions}, or {(key, year): millions} grouped by a column
   account_key(line)               "075-0512:mandatory": the federal account and BEA category, the key
@@ -87,6 +90,10 @@ def total(rows, by=None):
             k = y if by is None else (r[by], y)
             out[k] = out.get(k, 0.0) + v
     return out
+
+
+def reclassified(r):
+    return r["line_id"].endswith("-AS-RECEIPT")
 
 
 def account_key(r):

@@ -8,20 +8,20 @@
 
 ## 1. Headline numbers
 
-Current values from this run: general-fund claims $30.99T; top-end base $23.14T; ten-year gap $7.85T; gap after accepted options +3.34T; accepted revenue $3.21T; envelope borrowing $1.30T; legacy Senate floor days under F 172; legacy assumed floor-day budget 163; DEC ten-year general-fund deficit $4.18T; DEC total debt, 2056 190.4%; baseline debt, 2056 180.2%; incidence scenario Q, fourth quintile +$-41.
+Current values from this run: general-fund claims $31.05T; top-end base $23.14T; ten-year gap $7.91T; gap after accepted options +3.40T; accepted revenue $3.21T; envelope borrowing $1.30T; legacy Senate floor days under F 172; legacy assumed floor-day budget 163; DEC ten-year general-fund deficit $4.23T; DEC total debt, 2056 190.8%; baseline debt, 2056 180.2%; incidence scenario Q, fourth quintile +$-42.
 
 | File | Line | Figure | Quoted | This run |
 | --- | --- | --- | --- | --- |
-| legacy/domains/domain-revenue.md | 12 | ten-year gap | gap of **$5.87T** | $7.85T |
-| legacy/domains/domain-revenue.md | 26 | general-fund claims | $11.72T claims | $30.99T |
-| legacy/domains/domain-revenue.md | 302 | incidence scenario Q, fourth quintile | fourth quintile nets about +$1,139 | +$-41 |
-| legacy/governing/project-2050-governing-decisions.md | 100 | incidence scenario Q, fourth quintile | fourth quintile nets about +$1,139 | +$-41 |
-| legacy/governing/project-2050-governing-decisions.md | 104 | ten-year gap | a $5.87T gap | $7.85T |
+| legacy/domains/domain-revenue.md | 12 | ten-year gap | gap of **$5.87T** | $7.91T |
+| legacy/domains/domain-revenue.md | 26 | general-fund claims | $11.72T claims | $31.05T |
+| legacy/domains/domain-revenue.md | 302 | incidence scenario Q, fourth quintile | fourth quintile nets about +$1,139 | +$-42 |
+| legacy/governing/project-2050-governing-decisions.md | 100 | incidence scenario Q, fourth quintile | fourth quintile nets about +$1,139 | +$-42 |
+| legacy/governing/project-2050-governing-decisions.md | 104 | ten-year gap | a $5.87T gap | $7.91T |
 | legacy/governing/project-2050-governing-decisions.md | 104 | top-end base | against a $5.85T top-end base | $23.14T |
-| legacy/index/revenue-assignment-audit.md | 72 | general-fund claims | $11.72T of claims | $30.99T |
-| legacy/index/revenue-assignment-audit.md | 118 | general-fund claims | $11.72T of claims | $30.99T |
-| legacy/index/revenue-assignment-audit.md | 176 | incidence scenario Q, fourth quintile | fourth quintile at about +$1,139 | +$-41 |
-| legacy/index/revenue-assignment-audit.md | 180 | ten-year gap | gap $5.87T | $7.85T |
+| legacy/index/revenue-assignment-audit.md | 72 | general-fund claims | $11.72T of claims | $31.05T |
+| legacy/index/revenue-assignment-audit.md | 118 | general-fund claims | $11.72T of claims | $31.05T |
+| legacy/index/revenue-assignment-audit.md | 176 | incidence scenario Q, fourth quintile | fourth quintile at about +$1,139 | +$-42 |
+| legacy/index/revenue-assignment-audit.md | 180 | ten-year gap | gap $5.87T | $7.91T |
 | legacy/index/revenue-assignment-audit.md | 180 | top-end base | base $5.85T | $23.14T |
 
 In dated passages (an "after X" note or a saved state). Usually history to leave alone, sometimes a state line to refresh or mark as dated:
@@ -29,8 +29,8 @@ In dated passages (an "after X" note or a saved state). Usually history to leave
 | File | Line | Figure | Quoted | This run |
 | --- | --- | --- | --- | --- |
 | legacy/index/revenue-assignment-audit.md | 134 | envelope borrowing | $1.15T of borrowing | $1.30T |
-| legacy/index/revenue-assignment-audit.md | 134 | general-fund claims | claims of $11.10T | $30.99T |
-| legacy/index/revenue-assignment-audit.md | 134 | ten-year gap | gap of $5.12T | $7.85T |
+| legacy/index/revenue-assignment-audit.md | 134 | general-fund claims | claims of $11.10T | $31.05T |
+| legacy/index/revenue-assignment-audit.md | 134 | ten-year gap | gap of $5.12T | $7.91T |
 
 ## 2. IDs
 
@@ -120,7 +120,7 @@ For each ledger row with a cost, the domain file's lines that name the ID are se
 | CAP-7 | 0.4557 | legacy/domains/domain-capacity.md | ledger middle not among the figures given for this ID | 0.49, 0.5, 0.4, 0.6 | The lasting increase that follows the front-loaded surge (CAP-7S), lower than the surge; sizing is a working figure until the bottom-up agency review. ~$15B in FY2030, ~$31B in 2031, ~$49B in 2032 (0.12% of GDP), ~$65B in 2040 (estimate; 0.10% and 0.148% are the alternatives). Per-agency split pro rata to CAP-7's table Immigration booking: USCIS's pro-rata 7% share set to zero (lo, mid and hi scaled by 0.93), for the same reason as CAP-7S's; USCIS's other work is fee-funded at cost (IMM-6.02). Democratic renewal booking: memo 10's delivery contingency (CAP-7S.02), about $29.7B on part G's own path and $35.3B on this ramp, is inside this booked amount, not added. The budget model books $279.2B over FY2030-39 after the adopted trim (recovery-adoption.json cap_sustained_tn; fiscal-model.py CAPACITY_TRIMS). The hiring-pace timing (D4 option B, DEC-2026-11-18-14) is the separate row CAP-7P, with the IRS's yield lag in G8P (6-cost.md part 9). |
 | CAP-7S | 0.56 | legacy/domains/domain-capacity.md | ledger middle not among the figures given for this ID | 0.6, 0.5, 0.49, 0.45 | Oct 21 decision: all surge funding immediately available as multi-year money on enactment; R1 target, Byrd/jurisdiction checks pending. The $0.56T here is the ledger's working amount; the budget model books $98.0B after the adopted trim (recovery-adoption.json cap_surge_tn; fiscal-model.py CAPACITY_TRIMS, which the long-term model also applies), and that is the lifetime amount the plan carries. Old FY2030-35 cash proxy retained pending FY2029 agency costing, not an accelerated spending score. No increase or new agency allocation adopted. Immigration booking: USCIS's $40B share (domain-capacity.md line 127) set to zero, because IMM-1's USCIS and asylum lines carry USCIS's public-interest work (dossiers/immigration/6-cost.md part 4; point 9, DEC-2026-11-12-07); the pending $6B batch 4 USCIS proposal is withdrawn. Democratic renewal booking: memo 10's delivery contingency (CAP-7S.02, DEC-2026-11-17-58), about $43.2B on part G's basis, is inside this booked amount, not added; the surge must be obligated by September 30, 2036 (DEC-2026-11-18-32). |
 | SAF-10 | 0.122 | legacy/domains/domain-public-safety.md | ledger middle not among the figures given for this ID | 0.09, 0.012, 0.003 | $12.1B a year by title plus $0.8B one-time; rides R3 (Byrd unchecked). Own revenue is durable sources only (~$9.2B a year) |
-| CLI-2O | -0.0838973472203524 | legacy/domains/domain-climate.md | ledger middle not among the figures given for this ID | 0.092, 0.068, 0.1 | Accounting allocation only, not an additional program. Negative cost is transition financing plus process waterfall; CLI-5 retains the already-booked baseline share. CX is separate. Components are never added on top of this financing aggregate. |
+| CLI-2O | -0.08364747712701673 | legacy/domains/domain-climate.md | ledger middle not among the figures given for this ID | 0.092, 0.068, 0.1 | Accounting allocation only, not an additional program. Negative cost is transition financing plus process waterfall; CLI-5 retains the already-booked baseline share. CX is separate. Components are never added on top of this financing aggregate. |
 | CLI-10 | 0.06 | legacy/domains/domain-climate.md | ledger middle not among the figures given for this ID | 0.1, 0.35, 0.38, 0.45 | Time-limited capital (D4-B), none before FY2033, ending with the window. $280B of grants, loans and contracts at the first tranche's ratio (EV-CLP-717). The public builders' line capital (TVA, Bonneville, WAPA, the eastern corporation) is repaid from rates; only expected forgiveness of unrepaid balances is a net cost, not booked separately (6-cost.md part 2); the energy model's standby-builder program cost overlaps this row and is not added. clean power booking (dossiers/clean-power/6-cost.md part 6; clean_power_booking.py) |
 | CLI-11 | 0.014 | legacy/domains/domain-climate.md | ledger middle not among the figures given for this ID | 0.08, 0.1, 0.27, 0.35 | Bottom-up on judgment inputs; closures early as coal closes by 2035 on the energy model. Paid first from the transition share (CLI-2A.04), so CLI-5's financing falls by the same amount; booked on the general fund, the same net. clean power booking (dossiers/clean-power/6-cost.md part 6; clean_power_booking.py) |
 | CLI-4R | 0.003 | legacy/domains/domain-climate.md | no dollar figure next to the ID | — | DEC-2026-11-14-01. The energy model's case retro1_rcredit (research-based limits, 75% capture) is the central case: about $2.6B over FY2030-39 and $1.6B in FY2040 (nominal fiscal years); the high end is retro_hi_rcredit (90% capture, twice the limits): about $12B and $6.0B. The low end is the central case (no lower case is modeled). The credit runs 12 years a retrofit, so it continues after FY2039. The small dip in carbon-price receipts (about $1-2B over FY2030-39) is not booked. clean power booking (dossiers/clean-power/6-cost.md part 6; clean_power_booking.py) |

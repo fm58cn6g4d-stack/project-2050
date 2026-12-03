@@ -214,8 +214,14 @@ class HealthBooking(unittest.TestCase):
         kids, dental = self.part("HLT-4", "children-continuous-coverage"), self.part("HLT-4", "medicaid-dental-and-bundle")
         self.assertTrue(all(kids[y] == 0 for y in range(2032, 2057)))
         self.assertTrue(all(dental[y] == 0 for y in range(2036, 2057)))
-        safety = self.part("HLT-4", "safety-net-centers-residency-momnibus-title-x")   # long-term care is care's now
+        safety = self.part("HLT-4", "safety-net-centers-momnibus-title-x")   # long-term care is care's now
         self.assertGreater(safety[2040], safety[2039])
+        # DEC-2026-12-01-27: the residency slots are Medicare GME, on the safety-net part's profile (category only)
+        slots = self.part("HLT-4", "residency-slots")
+        comps = {(r["owner"], r["component"]): r for r in rows("fiscal-components.csv")}
+        self.assertEqual(comps[("HLT-4", "residency-slots")]["cat"], "out_medicare_net")
+        for y in range(2030, 2057):
+            self.assertAlmostEqual(slots[y] * 0.1268, safety[y] * 0.011, places=6, msg=y)
         total = self.path("HLT-4")
         self.assertAlmostEqual(sum(total[y] for y in W) / 1000, self.bills["HLT-4"]["gf_mid"], places=9)
 

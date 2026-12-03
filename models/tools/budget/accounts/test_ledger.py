@@ -199,19 +199,26 @@ class Plan(unittest.TestCase):
             self.paths = {int(r["year"]): r for r in csv.DictReader(f) if r["case"] == "mixed"}
 
     def test_itemized_plan_adds_to_the_booked_plan(self):
+        """Outlays as booked are the outlay lines plus the credits shown as lower receipts (DEC-2026-12-02-03, -04);
+        receipts as booked are the other receipt lines. So the deficit is the booked deficit in every year."""
         out = L.total(L.plan_lines("policy_outlay"))
-        rec = L.total(L.plan_lines("policy_receipt"))
+        recs = L.plan_lines("policy_receipt")
+        moved = L.total([l for l in recs if L.reclassified(l)])
+        rec = L.total([l for l in recs if not L.reclassified(l)])
+        self.assertLess(moved.get(2035, 0), -10000)           # FAM-1's part offsetting tax liability, among others
         for y in range(BL.PROJ_FIRST, BL.PLAN_LAST + 1):
             p = self.paths[y]
-            self.assertAlmostEqual(out.get(y, 0), float(p["primary_outlay_change_bn"]) * 1000, delta=0.05, msg="FY%d" % y)
+            self.assertAlmostEqual(out.get(y, 0) - moved.get(y, 0), float(p["primary_outlay_change_bn"]) * 1000,
+                                   delta=0.05, msg="FY%d" % y)
             self.assertAlmostEqual(rec.get(y, 0), float(p["revenue_change_bn"]) * 1000, delta=0.05, msg="FY%d" % y)
 
     def test_whole_federal_plan_minus_current_law(self):
         with open(os.path.join(ROOT, "models", "data", "whole-federal-budget.csv"), newline="") as f:
             wf = {int(r["year"]): r for r in csv.DictReader(f) if r["scenario"] == "plan_minus_current_law"}
         out = L.total(L.plan_lines("policy_outlay"))
+        moved = L.total([l for l in L.plan_lines("policy_receipt") if L.reclassified(l)])
         for y in wf:
-            self.assertAlmostEqual(out.get(y, 0), float(wf[y]["primary_spending_bn"]) * 1000, delta=0.05)
+            self.assertAlmostEqual(out.get(y, 0) - moved.get(y, 0), float(wf[y]["primary_spending_bn"]) * 1000, delta=0.05)
 
     def test_allocations_explicit_and_bounded(self):
         """Every allocation row names a CBO account line, a proposed new account, a receipt category or UNALLOCATED,
@@ -223,7 +230,8 @@ class Plan(unittest.TestCase):
         for (pid, kind), rows in BL.read_policy_accounts().items():
             for r in rows:
                 self.assertTrue(r["basis"].strip(), r)
-                ok = {"outlay": stems | set(new), "receipt": recs}[kind] | {BL.UNALLOCATED}
+                # an outlay row may name a receipt category: a credit shown as lower receipts (DEC-2026-12-02-03, -04)
+                ok = {"outlay": stems | set(new) | recs, "receipt": recs}[kind] | {BL.UNALLOCATED}
                 self.assertIn(r["account_line"], ok, r)
                 if r["account_line"] != BL.UNALLOCATED:
                     self.assertTrue(0 < float(r["share"]) <= 1, r)
@@ -242,7 +250,10 @@ class Plan(unittest.TestCase):
         parts = collections.defaultdict(float)
         for l in L.plan_lines():
             for y, v in l["values"].items():
-                parts[(l["policy_id"], l["kind"][7:], y)] += v
+                if L.reclassified(l):     # a booked outlay shown as lower receipts: it adds back to the outlay line
+                    parts[(l["policy_id"], "outlay", y)] -= v
+                else:
+                    parts[(l["policy_id"], l["kind"][7:], y)] += v
         n = 0
         for label, v in vals.items():
             pid = BL._policy_id(label)
@@ -252,6 +263,24 @@ class Plan(unittest.TestCase):
                                            msg="%s %s FY%d" % (pid, kind, y))
                     n += 1
         self.assertGreater(n, 5000)
+
+    def test_savings_follow_their_programs_split(self):
+        """A saving booked against a program's line (settlement S17 holds CLI-1 at its FY2037 level in FY2038-39) is
+        allocated on that program's own split, so it never pushes one of the program's accounts below zero while
+        another keeps money it should give up (Codex's P2 on #562): S17's rows name CLI-1's targets at CLI-1's shares,
+        and on each target CLI-1 plus S17 keeps CLI-1's sign in every year."""
+        rows = BL.read_policy_accounts()
+        split = lambda pid: sorted((r["account_line"], r["share"]) for r in rows[(pid, "outlay")])  # noqa: E731
+        self.assertEqual(split("SETTLEMENT-S17"), split("CLI-1"))
+        net = collections.defaultdict(float)
+        for l in L.plan_lines():
+            if l["policy_id"] in ("CLI-1", "SETTLEMENT-S17"):
+                for y, v in l["values"].items():
+                    net[(l["account_id"], y)] += v
+        cli1 = {(l["account_id"], y): v for l in L.plan_lines() if l["policy_id"] == "CLI-1" for y, v in l["values"].items()}
+        bad = {k: (round(v), round(cli1.get(k, 0.0))) for k, v in net.items()
+               if abs(v) > 1 and cli1.get(k, 0.0) * v < 0}
+        self.assertEqual(bad, {})
 
     def test_component_allocations_follow_the_engine(self):
         """A line split by components lists every component of fiscal-components.csv, and each component's
@@ -402,6 +431,28 @@ class Groups(unittest.TestCase):
             self.assertIn(gid, gs)
         for oid in ("OUT-01", "OUT-03", "OUT-04", "OUT-05", "OUT-06", "OUT-07", "OUT-09", "OUT-10", "OUT-12"):
             self.assertEqual(gs["PRG-FOOTPRINT-" + oid], {oid})
+
+    def test_out05_lines_map_each_account_once(self):
+        """DEC-2026-12-01-19: disaster relief (FEMA's Disaster Relief Fund), the Corps of Engineers and LIHEAP have their
+        own lines under OUT-05. The lines are the groups tagged OUT-05 other than its footprint: no account (with its
+        BEA category) is in two of them, so nothing is counted twice when the lines are added, and every account of the
+        OUT-05 footprint is in exactly one line, so tracking stays whole."""
+        lines = collections.defaultdict(list)
+        footprint = set()
+        for g in L.groups():
+            if "OUT-05" not in g["outcome_id"].split(";"):
+                continue
+            key = "%s:%s" % (g["federal_account"], g["bea_category"])
+            if g["group_id"] == "PRG-FOOTPRINT-OUT-05":
+                footprint.add(key)
+            else:
+                lines[key].append(g["group_id"])
+        self.assertEqual({k: v for k, v in lines.items() if len(v) != 1}, {})
+        self.assertEqual(sorted(footprint - set(lines)), [])
+        named = {gid for v in lines.values() for gid in v}
+        self.assertTrue({"PRG-FEMA-DRF", "PRG-CORPS-CIVIL-WORKS", "PRG-LIHEAP", "PRG-OUT05-OTHER"} <= named, named)
+        self.assertEqual(lines["070-0702:discretionary"], ["PRG-FEMA-DRF"])
+        self.assertEqual(lines["075-1502:discretionary"], ["PRG-LIHEAP"])
 
     def test_groups_name_real_accounts(self):
         """A group's members are ledger accounts or proposed new accounts the plan uses; shares below 1 split an
@@ -558,13 +609,16 @@ class Explorer(unittest.TestCase):
                 continue
             s = sum((a[10][i] or 0) for a in d["accounts"] if a[10]) + (d["unallocated_plan"][i] or 0)
             self.assertAlmostEqual(s, out.get(y, 0), delta=20, msg="FY%d" % y)
-        # with the interest change, the all-accounts plan is the whole-federal report's booked plan
+        # with the interest change, the all-accounts plan is the whole-federal report's booked plan, once the credits
+        # shown as lower receipts on CBO's convention (DEC-2026-12-02-03, -04) are counted back as the outlays the
+        # budget model books
         with open(os.path.join(ROOT, "models", "data", "whole-federal-budget.csv"), newline="") as f:
             wf = {int(r["year"]): r for r in csv.DictReader(f) if r["scenario"] == "plan_minus_current_law"}
+        moved = L.total([l for l in L.plan_lines("policy_receipt") if L.reclassified(l)])
         for i, y in enumerate(Y):
             if y in wf:
                 s = sum((a[10][i] or 0) for a in d["accounts"] if a[10]) + d["unallocated_plan"][i] + d["plan_interest_change"][i]
-                self.assertAlmostEqual(s, float(wf[y]["total_spending_bn"]) * 1000, delta=20, msg="FY%d" % y)
+                self.assertAlmostEqual(s - moved.get(y, 0), float(wf[y]["total_spending_bn"]) * 1000, delta=20, msg="FY%d" % y)
 
     def test_usaspending_is_detail_only(self):
         """USASpending's gross figures sit beside the accounts, never in a ledger line or a total:

@@ -35,7 +35,7 @@ SOI_2023 = {"eitc_bn": 66.27, "ctc_odc_nonref_bn": 84.42, "actc_bn": 34.53}     
 
 
 MODEL_ID = "MOD-household"
-VERSION = "0.10.1"   # CHANGELOG.md; the rule is in models/schema/README.md, "Versions"
+VERSION = "0.12.0"   # CHANGELOG.md; the rule is in models/schema/README.md, "Versions"
 STATUS = "working"
 CODE = [os.path.join(HERE, f) for f in (
     "budget.py", "conventions.py", "d3.py", "data.py", "distribution.py", "families.py", "params.py", "poverty.py",
@@ -753,8 +753,9 @@ def d3_markdown(R, A):
       "about 4% annual growth for every row, plus ramps; the climate rows follow the climate account's own path). Rows "
       "without a profile of their own, the secure floor's INC1 to INC5 among them, take the flat profile. Child care "
       "reaches the full cap in 2032; the single plan's wave 1 starts in 2031 and its employer and Medicaid waves in "
-      "2033-35; paid-leave benefits start in 2031 while contributions start in 2030; the carbon fee, the dividend and "
-      "the transition share follow the fee's price path. Net dollars per household, nominal.\n")
+      "2033-35; paid-leave benefits and contributions both start in January 2031, and the carbon fee is first charged in "
+      "January 2031 (DEC-2026-12-02-05); the dividend and the transition share follow the fee's price path. Net dollars "
+      "per household, nominal.\n")
     A("| Year | Q: Q1 | Q2 | Q3 | Q4 | Q4, legacy keys | Q-C19: Q4 | Q-EDU: Q4 |\n| --- | --- | --- | --- | --- | --- | --- | --- |")
     ym, yl = D["model"]["years"], D["legacy"]["years"]
     for y in sorted(ym["Q"], key=int):
@@ -767,11 +768,10 @@ def d3_markdown(R, A):
     A(f"\n- The fourth quintile is {money(ym['Q'][yrs[0]]['Q4'])} in 2030 on the decided package"
       + (f", and positive from {first} on." if first else ", and not positive in every later year."))
     A(f"- **Year five (2034) {'passes' if y5 else 'does not pass'} for every quintile below the top**, D3's interim test.")
-    A("- The 2030-33 shortfall is partly sequencing: the carbon fee, leave contributions and the exclusion cap arrive "
-      "before the public option and full child care. The levers are to start C19b and the carbon fee in 2031, to "
-      "front-load the Climate Dividend, or to start leave contributions with benefits in 2031; each costs about a year "
-      "of revenue and needs a D4 check. A shortfall that persists after 2034 is not sequencing: it is the package's "
-      "costs against the fourth quintile's benefits, the financing settlement's question. None is decided.\n")
+    A("- The early years' shortfall was partly sequencing: the carbon fee and leave contributions arrived before the "
+      "public option and full child care. Both now start in January 2031 (A3, DEC-2026-12-02-05, F2's levers 2 and 3); "
+      "the exclusion cap (lever 1) had nothing to delay. A shortfall that persists after 2034 is not sequencing: it is "
+      "the package's costs against the fourth quintile's benefits, the financing settlement's question.\n")
     A("### What moves the fourth quintile (scenario Q, measured keys)\n")
     A("| Item | Benefit or cost | Per Q4 household a year |\n| --- | --- | --- |")
     for it in D["model"]["q4_items"]:

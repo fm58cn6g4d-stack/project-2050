@@ -88,6 +88,8 @@ The optimistic implication is plausible as a research direction: early benefits,
 | LAB-4.09 | R2 | 12 | 2030-07 | 2030-10 | No date verified; Initial effect under unvalidated legacy lag; not full implementation | Effective dates; agency capacity; rules; state/private participation; reach and measurement remain to be specified |
 | LAB-11 | R2 | 12 | 2030-07 | 2030-10 | No date verified; Initial effect under unvalidated legacy lag; not full implementation | Effective dates; agency capacity; rules; state/private participation; reach and measurement remain to be specified |
 | LAB-18 | R2 | 12 | 2030-07 | 2030-10 | No date verified; Initial effect under unvalidated legacy lag; not full implementation | Effective dates; agency capacity; rules; state/private participation; reach and measurement remain to be specified |
+| RST-TANF | R2 | 12 | 2030-07 | 2030-10 | No date verified; Initial effect under unvalidated legacy lag; not full implementation | Effective dates; agency capacity; rules; state/private participation; reach and measurement remain to be specified |
+| RST-SSBG | R2 | 12 | 2030-07 | 2030-10 | No date verified; Initial effect under unvalidated legacy lag; not full implementation | Effective dates; agency capacity; rules; state/private participation; reach and measurement remain to be specified |
 
 ## Focused evidence and health acceleration
 

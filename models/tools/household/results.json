@@ -500,7 +500,7 @@
      "Q3": 3478,
      "Q4": -70,
      "Q5": -50261,
-     "T1": -661030
+     "T1": -661031
     },
     "no_group_pct": 0.03,
     "rates": {
@@ -3628,8 +3628,8 @@
    "dynamic_lo": -1.24,
    "dynamic_mid": -0.26,
    "dynamic_optimistic": 1.14,
-   "gap_after_accepted": 3.34,
-   "gap_mid": 7.85
+   "gap_after_accepted": 3.4,
+   "gap_mid": 7.91
   },
   "legacy": {
    "gf": {
@@ -3842,14 +3842,14 @@
       "Q1": 7286,
       "Q2": 5102,
       "Q3": 2600,
-      "Q4": -178,
+      "Q4": -179,
       "Q5": -44049
      },
      "2032": {
       "Q1": 8183,
       "Q2": 5795,
       "Q3": 2926,
-      "Q4": -254,
+      "Q4": -255,
       "Q5": -45577
      },
      "2033": {
@@ -3885,7 +3885,7 @@
       "Q2": 7221,
       "Q3": 3941,
       "Q4": -91,
-      "Q5": -53893
+      "Q5": -53894
      },
      "2038": {
       "Q1": 9788,
@@ -3913,7 +3913,7 @@
      "2031": {
       "Q1": 7269,
       "Q2": 5016,
-      "Q3": 2394,
+      "Q3": 2393,
       "Q4": -462,
       "Q5": -44315
      },
@@ -3928,7 +3928,7 @@
       "Q1": 9274,
       "Q2": 6706,
       "Q3": 3319,
-      "Q4": -388,
+      "Q4": -389,
       "Q5": -47299
      },
      "2034": {
@@ -3957,7 +3957,7 @@
       "Q2": 7221,
       "Q3": 3941,
       "Q4": -91,
-      "Q5": -53893
+      "Q5": -53894
      },
      "2038": {
       "Q1": 9788,
@@ -3986,7 +3986,7 @@
       "Q1": 7414,
       "Q2": 5247,
       "Q3": 2770,
-      "Q4": 44,
+      "Q4": 43,
       "Q5": -42298
      },
      "2032": {
@@ -4019,8 +4019,8 @@
      },
      "2036": {
       "Q1": 9081,
-      "Q2": 6590,
-      "Q3": 2920,
+      "Q2": 6589,
+      "Q3": 2919,
       "Q4": -1571,
       "Q5": -52577
      },
@@ -4035,8 +4035,8 @@
       "Q1": 9913,
       "Q2": 7199,
       "Q3": 3183,
-      "Q4": -1722,
-      "Q5": -56933
+      "Q4": -1721,
+      "Q5": -56932
      },
      "2039": {
       "Q1": 10332,
@@ -4260,11 +4260,11 @@
       "Q2": 4294,
       "Q3": 2570,
       "Q4": -30,
-      "Q5": -42569
+      "Q5": -42570
      },
      "2032": {
       "Q1": 8746,
-      "Q2": 4952,
+      "Q2": 4951,
       "Q3": 2910,
       "Q4": -82,
       "Q5": -44065
@@ -4277,21 +4277,21 @@
       "Q5": -45265
      },
      "2034": {
-      "Q1": 10679,
+      "Q1": 10678,
       "Q2": 6663,
       "Q3": 4259,
       "Q4": 660,
       "Q5": -46435
      },
      "2035": {
-      "Q1": 9734,
+      "Q1": 9733,
       "Q2": 5978,
       "Q3": 3843,
       "Q4": 341,
       "Q5": -48182
      },
      "2036": {
-      "Q1": 9675,
+      "Q1": 9674,
       "Q2": 5871,
       "Q3": 3746,
       "Q4": 167,
@@ -4306,7 +4306,7 @@
      },
      "2038": {
       "Q1": 10543,
-      "Q2": 6417,
+      "Q2": 6418,
       "Q3": 4086,
       "Q4": 166,
       "Q5": -54217
@@ -4315,7 +4315,7 @@
       "Q1": 10977,
       "Q2": 6713,
       "Q3": 4301,
-      "Q4": 228,
+      "Q4": 229,
       "Q5": -56312
      }
     },
@@ -4330,7 +4330,7 @@
      "2031": {
       "Q1": 7883,
       "Q2": 4212,
-      "Q3": 2374,
+      "Q3": 2373,
       "Q4": -300,
       "Q5": -42823
      },
@@ -4363,7 +4363,7 @@
       "Q5": -48232
      },
      "2036": {
-      "Q1": 9675,
+      "Q1": 9674,
       "Q2": 5871,
       "Q3": 3746,
       "Q4": 167,
@@ -4378,7 +4378,7 @@
      },
      "2038": {
       "Q1": 10543,
-      "Q2": 6417,
+      "Q2": 6418,
       "Q3": 4086,
       "Q4": 166,
       "Q5": -54217
@@ -4387,7 +4387,7 @@
       "Q1": 10977,
       "Q2": 6713,
       "Q3": 4301,
-      "Q4": 228,
+      "Q4": 229,
       "Q5": -56312
      }
     },
@@ -4402,9 +4402,9 @@
      "2031": {
       "Q1": 8035,
       "Q2": 4456,
-      "Q3": 2762,
+      "Q3": 2761,
       "Q4": 185,
-      "Q5": -40972
+      "Q5": -40973
      },
      "2032": {
       "Q1": 8880,
@@ -4457,7 +4457,7 @@
      },
      "2039": {
       "Q1": 11193,
-      "Q2": 6560,
+      "Q2": 6561,
       "Q3": 3550,
       "Q4": -1261,
       "Q5": -57789
@@ -5483,7 +5483,7 @@
    "models/tools/household/poverty.py": "c185628fc8e34a44c11c161e9c2568ae3a3d1c0f86ccdaf7b3eddbfb5341c28c",
    "models/tools/household/provisions.py": "aa506b70779a4b85088f8e0783774d3cbe0c733d0c8d1b65a05ba275bb02f9ef",
    "models/tools/household/rules.py": "c95b16191692060b383d21add447f153f49c44a085e6c38dd312b4cf5aa855bb",
-   "models/tools/household/run.py": "3727a091cd76c191e65e91087a641065f23321896cc27db91dd07b824ce4f2a2",
+   "models/tools/household/run.py": "bfaba27c8bb045afd98e797808b51e7906c14505e012c1ea194b0cc200cd7baf",
    "models/tools/household/snap2025.py": "b019dbd9dc9b541ff8ea56e230396455985813bf9a7cdf44062c48edfeb51a38",
    "models/tools/household/tax.py": "3e2ed576da4f6a12af63ae0854b3bbb86e5f0e3a79570a8f9918234b8354fbae",
    "models/tools/inputs.py": "b3729bfe51f592a0b9540e0bd9fd2ab42081e439a470ed13ed6e97aa706df96b",
@@ -5497,17 +5497,17 @@
    "models/data/household/spm.csv.gz": "2282c395e2c6c2e4589197be39d16cebbfb23fedaaf7bef10b4bf8399c34b6c7",
    "models/data/household/units.csv.gz": "931a0fa064e18cc3eed9d294b9252b6dcf2beff89381a51cc1be2344eb4794e8",
    "models/data/inputs/incidence-keys.csv": "f5717675bf75bfd9483d11ac7d649d70a7ce3337fe4feaeffd0c216c729a29c8",
-   "models/data/inputs/incidence-phase-in.csv": "f14a72693504f753264e5ff7104b828051972e71d0e8448729f1d3e733d9327a",
-   "models/data/inputs/incidence-rows.csv": "abaee6c30c1cfee10002c623a8ad1b8fd76a64bf7dab3b51b8ec3e619594f53d",
+   "models/data/inputs/incidence-phase-in.csv": "73b3030d0f7562033535442b1bba10812833235ee68f381b84eae7d26f2b4c73",
+   "models/data/inputs/incidence-rows.csv": "87d1ce4348cd21f2e8c478b602213b16a543ba847f211f0c9f8877d3d6be924b",
    "models/data/inputs/scenarios.json": "a6812bcc98e40d60aef1285abd3da26406b5d8773d9d3af035f46fd1018a14c5",
    "models/tools/household/intervals.json": "87271d7926d5e16e6cde5571a790001bacfb7086d6e2d4f095a98d55d59ccdca",
    "models/tools/household/keys.csv": "9ed9d12f42b472bcbabe05bcbf6dec300c5a0a03229459a81f417f52f2f76fde",
    "models/tools/household/parameters.csv": "44ca6bae863a432b0fede272c99e9eb0a1de31f77de65ec782576de664bb1afa",
-   "models/tools/household/snapshot/ledger.json": "1c6a8fb428f2208133582b549136cb6a94f9497bc1d0303560257c337dd70ff0",
+   "models/tools/household/snapshot/ledger.json": "1ae545e505a5004dde825c7fb94b9a31034971b6c23619d193684de414657f37",
    "models/tools/household/take-home-flags.csv.gz": "46c1bad756fdf5905b86fb6f48e2a8ca4c37b1efb318e0e17b39ce1f8233531e"
   },
   "model_id": "MOD-household",
-  "model_version": "0.10.1",
+  "model_version": "0.12.0",
   "price_basis": "nominal dollars of the year shown (2025 survey dollars aged to 2029 with CBO's February 2026 projections)",
   "scenarios": [
    "A. Base package only (gap unfunded)",
@@ -7569,7 +7569,7 @@
     "Q1": 8948,
     "Q2": 6653,
     "Q3": 3576,
-    "Q4": -41,
+    "Q4": -42,
     "Q5": -49663,
     "Q5x": -17487,
     "T1": -661019,
@@ -7584,7 +7584,7 @@
     "Q5x": -16647,
     "T1": -629295,
     "change_q1": -430,
-    "change_q4": 1,
+    "change_q4": 2,
     "step": "Households: the CPS count grown to FY2034-35, 147.1M"
    },
    {
@@ -7601,7 +7601,7 @@
    },
    {
     "Q1": 8562,
-    "Q2": 6343,
+    "Q2": 6342,
     "Q3": 3371,
     "Q4": -38,
     "Q5": -47301,
@@ -7613,7 +7613,7 @@
    },
    {
     "Q1": 8562,
-    "Q2": 6343,
+    "Q2": 6342,
     "Q3": 3371,
     "Q4": -38,
     "Q5": -47301,
@@ -7625,7 +7625,7 @@
    },
    {
     "Q1": 8562,
-    "Q2": 6343,
+    "Q2": 6342,
     "Q3": 3371,
     "Q4": -38,
     "Q5": -47301,
@@ -7636,14 +7636,14 @@
     "step": "Key `cdctc` measured on the CPS"
    },
    {
-    "Q1": 8819,
-    "Q2": 6165,
+    "Q1": 8818,
+    "Q2": 6164,
     "Q3": 3555,
     "Q4": 13,
     "Q5": -47614,
     "Q5x": -17004,
     "T1": -629196,
-    "change_q1": 257,
+    "change_q1": 256,
     "change_q4": 51,
     "step": "Key `ctc` measured on the CPS"
    },
@@ -7655,7 +7655,7 @@
     "Q5": -47613,
     "Q5x": -17003,
     "T1": -629198,
-    "change_q1": -1,
+    "change_q1": 0,
     "change_q4": -2,
     "step": "Key `eitc_childless` measured on the CPS"
    },
@@ -7672,14 +7672,14 @@
     "step": "Key `employer_cov` measured on the CPS"
    },
    {
-    "Q1": 9622,
+    "Q1": 9621,
     "Q2": 5712,
     "Q3": 3319,
     "Q4": -83,
     "Q5": -47632,
     "Q5x": -17028,
     "T1": -629116,
-    "change_q1": 804,
+    "change_q1": 803,
     "change_q4": -94,
     "step": "Key `housing` measured on the CPS"
    },
@@ -7691,7 +7691,7 @@
     "Q5": -47621,
     "Q5x": -17017,
     "T1": -629111,
-    "change_q1": 41,
+    "change_q1": 42,
     "change_q4": 13,
     "step": "Key `low_income_energy` measured on the CPS"
    },
@@ -7711,30 +7711,30 @@
     "Q1": 9695,
     "Q2": 5595,
     "Q3": 3363,
-    "Q4": -91,
+    "Q4": -92,
     "Q5": -47624,
     "Q5x": -17012,
     "T1": -629261,
     "change_q1": 48,
-    "change_q4": -27,
+    "change_q4": -28,
     "step": "Key `medicare` measured on the CPS"
    },
    {
     "Q1": 9651,
     "Q2": 5587,
-    "Q3": 3375,
+    "Q3": 3374,
     "Q4": -70,
     "Q5": -47605,
     "Q5x": -16993,
     "T1": -629230,
     "change_q1": -44,
-    "change_q4": 21,
+    "change_q4": 22,
     "step": "Key `partb` measured on the CPS"
    },
    {
     "Q1": 9651,
     "Q2": 5587,
-    "Q3": 3375,
+    "Q3": 3374,
     "Q4": -70,
     "Q5": -47605,
     "Q5x": -16993,
@@ -7748,7 +7748,7 @@
     "Q2": 5586,
     "Q3": 3372,
     "Q4": -70,
-    "Q5": -47604,
+    "Q5": -47605,
     "Q5x": -16992,
     "T1": -629234,
     "change_q1": 2,
@@ -7760,7 +7760,7 @@
     "Q2": 5588,
     "Q3": 3373,
     "Q4": -69,
-    "Q5": -47603,
+    "Q5": -47604,
     "Q5x": -16991,
     "T1": -629237,
     "change_q1": -4,
@@ -7807,12 +7807,12 @@
     "Q1": 9569,
     "Q2": 5587,
     "Q3": 3392,
-    "Q4": -46,
+    "Q4": -47,
     "Q5": -47564,
     "Q5x": -16951,
     "T1": -629210,
     "change_q1": -1,
-    "change_q4": 0,
+    "change_q4": -1,
     "step": "Key `ssi` measured on the CPS"
    },
    {
@@ -7824,7 +7824,7 @@
     "Q5x": -16952,
     "T1": -629210,
     "change_q1": 0,
-    "change_q4": 0,
+    "change_q4": 1,
     "step": "Key `ssi_exclusions` measured on the CPS"
    },
    {
@@ -8140,7 +8140,7 @@
       "pct": null
      },
      "T1": {
-      "benefit": 2562,
+      "benefit": 2561,
       "cost": 617886,
       "net": -615325,
       "pct": -39.1
@@ -8170,7 +8170,7 @@
      "Q4": {
       "benefit": 29496,
       "cost": 24698,
-      "net": 4798,
+      "net": 4799,
       "pct": 2.7
      },
      "Q5": {
@@ -8218,7 +8218,7 @@
       "pct": 2.0
      },
      "Q5": {
-      "benefit": 26178,
+      "benefit": 26179,
       "cost": 96826,
       "net": -70648,
       "pct": -15.0
@@ -8242,7 +8242,7 @@
      "Q1": {
       "benefit": 15720,
       "cost": 1595,
-      "net": 14126,
+      "net": 14125,
       "pct": 61.4
      },
      "Q2": {
@@ -8440,7 +8440,7 @@
      "Q4": {
       "benefit": 5092,
       "cost": 5133,
-      "net": -41,
+      "net": -42,
       "pct": -0.0
      },
      "Q5": {

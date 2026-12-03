@@ -46,7 +46,11 @@ ok("the offset rate is the adopted one (excise-offset.csv)", abs(m.OFFSET - 0.24
 # --- boundary cases
 ok("current law raises nothing", all(abs(a[k]) < 1e-12 for a in ACC["cl"].values() for k in ("c1", "c1p", "c2", "c3", "dividend")))
 ok("memo 1 C (no price) raises no carbon-price receipts", all(abs(a["c1"]) < 1e-12 for a in ACC["opt_1c"].values()))
-ok("no price before 2030", all(abs(ACC["decided"][y]["c1"]) < 1e-12 for y in range(2025, 2030)))
+first = int(m.P["c1_first_year"])
+ok(f"no price before the first charge (January {first}, DEC-2026-12-02-05)",
+   first == 2031 and all(m.price_nominal(y) == 0 and abs(ACC["decided"][y]["c1"]) < 1e-12 for y in range(2025, first)))
+ok("D7's prices from the first charge are unchanged (D7's path anchored on 2030: $25, equal steps to about $46 in 2032, $150 in 2037)",
+   abs(m.price_nominal(2031) - (25 + 75 / 7)) < 1e-9 and abs(m.price_nominal(2032) - (25 + 150 / 7)) < 1e-9 and abs(m.price_nominal(2037) - 150) < 1e-9)
 ok("memo 1 B: homes and commercial buildings pay nothing", all(r["rev"]["buildings"] == 0 and r["feeHeat"] == 0 for r in E["decided"].values()))
 ok("memo 1 A raises more than memo 1 B", m.window(ACC["opt_1a"], "c1") > m.window(ACC["decided"], "c1"))
 ok("the decided set cuts emissions against current law every year from 2031",

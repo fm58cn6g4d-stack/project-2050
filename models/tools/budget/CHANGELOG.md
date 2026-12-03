@@ -2,6 +2,21 @@
 
 Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"), newest first. Status: current.
 
+## 0.16.0 (2026-12-03)
+
+Queued bookings of Espen's December 1-2 decisions.
+- **Inputs, new rows (`DEC-2026-12-01-18`):** RST-HS, RST-LIHEAP, RST-TANF and RST-SSBG restore Head Start, LIHEAP's block grant, TANF and the Social Services Block Grant to their FY2024 real funding from FY2030: the gap between FY2024's budget authority in real terms and CBO's February 2026 account baseline (`models/bookings/restorations.py`; `ledger-bills.csv`, `fiscal-profiles.csv`, `fiscal-years.csv`, `provisions.csv`). WIC needs nothing (its baseline is above its FY2024 real level); the child care entitlement is already in FAM-2.
+- **Inputs, categories:** HLT-4's 14,000 residency slots are their own component on Medicare's category (`out_medicare_net`; $0.011T of the safety-net part's $0.1378T, on its profile, so HLT-4 is unchanged in every year; `DEC-2026-12-01-27`); LAB-1 moves from discretionary to other mandatory spending (`DEC-2026-12-01-28`).
+- **Code:** `health_booking.py` derives the residency part; `build_ledger.py` shows a credit the model books as an outlay as lower receipts where `policy-accounts.csv` says so (FAM-1, FAM-1E and CLI-1 split on CBO's convention, `DEC-2026-12-02-03`; nonrefundable credits as lower receipts, `DEC-2026-12-02-04`), presentation only; `groups.csv` gains OUT-05's "other" line and `test_ledger.py` checks that each OUT-05 account is on one line (`DEC-2026-12-01-19`).
+- **Results:** the overall deficit is $2,154.8B in FY2030 (+$3.7B), +$31.6B over FY2029-35 and $2,303.8B in FY2040 (+$11.6B; 4.25% of GDP). Public debt is 116.0% of GDP in FY2040 (115.9%) and 113.5% in FY2056 (113.1%). Only the restorations move a total: spending +$3.7B in FY2030, +$5.8B in FY2035 and +$8.6B in FY2040, plus the interest on them. The category and presentation changes move no total.
+
+## 0.15.0 (2026-12-02)
+
+Model sync after A3 (`DEC-2026-12-02-05`): the carbon model and the energy model now charge the carbon fee from January 2031 (`carbon-parameters.csv` `c1_first_year`), as the ledger and the O5 account already did. The rows those models drive are rebooked from the reruns; no policy or design changes.
+- **Inputs, from the energy model's rerun:** `fiscal-years.csv` C3A and CXA (the clean standard's payments and their offset: the same ten-year total, a slightly different year shape, FY2032 +$0.11B, FY2039 −$0.03B) and CLI-4R (FY2039 $1.24B, was $1.26B); their perms in `fiscal-profiles.csv` and `provisions.csv` (C3A and CXA 1.141824, was 1.141671; CLI-4R 1.052721, was 1.057221); `ledger-revenue.csv` C3A's low end $0.075T (was $0.074T) and CXA's high end −$0.0183T (was −$0.0181T); `fiscal-after.csv` CLI-1's FY2040-46 row up $0.01-0.11B a year (`cli1_tail.py` on the rerun's credit path).
+- **Inputs, from the climate portfolio's rerun:** the portfolio reads the carbon model's config, so its pricing export (`legacy/sources/climate-portfolio-pricing.json`) is rebuilt and re-pinned in `climate-adoption.json`. `climate-integration.py` already zeroes the fee-linked O5 flows before 2031, so FY2030 moves by only −$0.07B (CLI-9). The ledger's climate rows follow the export's ten-year deltas (`ledger-bills.csv` CLI-1, CLI-5, CLI-5L, CLI-9, CLI-2O; `ledger-revenue.csv` CXP); CLI-5's year path and perm (0.147361, was 0.147128) follow in `clean_power_booking.py`'s derivation; S17 (PH-3) in `settlement-paths.csv` and the household PH3 row follow CLI-1.
+- **Results:** the overall deficit is $2,151.1B in FY2030 ($0.07B lower), $0.8B lower over FY2029-35 and $2,292.3B in FY2040 ($0.1B higher); no year moves by more than $0.25B. Public debt stays 115.9% of GDP in FY2040 and 113.1% in FY2056.
+
 ## 0.14.0 (2026-12-02)
 
 A3's FY2030 fix (`DEC-2026-12-02-06`; Codex's P2 on #558): the general fund pays CLI-5's FY2030 transition help in FY2030 itself, sized to need.

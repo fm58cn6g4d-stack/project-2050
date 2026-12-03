@@ -37,10 +37,12 @@ defl = lambda y: (1 + P["inflation"]) ** (y - 2025)
 
 
 def price_nominal(y):
-    """REV-C1A.01: $25 in 2030, D7's equal steps to the 2032 kink, equal steps to $150 in 2037, then 5% a year (nominal)."""
+    """REV-C1A.01: D7's path from $25 in 2030 (equal steps to the 2032 kink, equal steps to $150 in 2037, then 5% a year,
+    nominal), first charged in c1_first_year: January 2031 (DEC-2026-12-02-05, A3), so 2030 has no price and the prices
+    from 2031 are D7's, unchanged."""
     s, p0, p37 = P["c1_start_year"], P["c1_start_price"], P["c1_price_2037"]
     slope37, k = P.get("c1_slope_2037", p37), int(P.get("c1_kink_year", 2037))
-    if y < s:
+    if y < max(s, int(P.get("c1_first_year", s))):
         return 0.0
     early = lambda yy: p0 + (slope37 - p0) * (yy - s) / (2037 - s)
     if y <= k:

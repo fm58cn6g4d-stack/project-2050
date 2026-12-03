@@ -119,7 +119,7 @@ ROWS = {
     ],
 }
 # Health's parts of HLT-4, kept as booked (health_booking.py derives them)
-HEALTH_HLT4 = ("safety-net-centers-residency-momnibus-title-x", "children-continuous-coverage",
+HEALTH_HLT4 = ("safety-net-centers-momnibus-title-x", "residency-slots", "children-continuous-coverage",
                "medicaid-dental-and-bundle")
 RETIRED = ("HLT-4", "ltc-hcbs-care-workforce", 0.3194)
 

@@ -3,8 +3,8 @@
 <!-- results-header:start -->
 > **Project 2050 analysis of the evidence: not an official score or a benefit determination. It never stands in for a CBO or JCT estimate or for an agency's decision on an individual case.**
 >
-> Model `MOD-household` 0.10.1 (working). Commit: none (a committed reference output: the hashes identify the run).
-> Code: `models/tools/household/budget.py` `2762ce96ba61`, `models/tools/household/conventions.py` `15f5a9c39733`, `models/tools/household/d3.py` `8fb6d4d18da1`, `models/tools/household/data.py` `2a52942d6675`, `models/tools/household/distribution.py` `ad1db44c57d5`, `models/tools/household/families.py` `4bbc64f2f79f`, `models/tools/household/params.py` `9f8afead06f2`, `models/tools/household/poverty.py` `c185628fc8e3`, `models/tools/household/provisions.py` `aa506b70779a`, `models/tools/household/rules.py` `c95b16191692`, `models/tools/household/run.py` `3727a091cd76`, `models/tools/household/snap2025.py` `b019dbd9dc9b`, `models/tools/household/tax.py` `3e2ed576da4f`, `models/tools/inputs.py` `b3729bfe51f5`, `models/tools/scenarios.py` `0d174308e273`. Inputs: `models/tools/household/parameters.csv` `44ca6bae863a`, `models/tools/household/keys.csv` `9ed9d12f42b4`, `models/tools/household/intervals.json` `87271d7926d5`, `models/tools/household/take-home-flags.csv.gz` `46c1bad756fd`, `models/data/household/households.csv.gz` `34413c856024`, `models/data/household/spm.csv.gz` `2282c395e2c6`, `models/data/household/units.csv.gz` `931a0fa064e1`, `models/data/cbo/economic_economic_projections_fiscal_2026-02.csv` `b157c22a3422`, `models/data/inputs/incidence-rows.csv` `abaee6c30c1c`, `models/data/inputs/incidence-keys.csv` `f5717675bf75`, `models/data/inputs/incidence-phase-in.csv` `f14a72693504`, `models/data/inputs/scenarios.json` `a6812bcc98e4`, `models/tools/household/snapshot/ledger.json` `1c6a8fb428f2`.
+> Model `MOD-household` 0.12.0 (working). Commit: none (a committed reference output: the hashes identify the run).
+> Code: `models/tools/household/budget.py` `2762ce96ba61`, `models/tools/household/conventions.py` `15f5a9c39733`, `models/tools/household/d3.py` `8fb6d4d18da1`, `models/tools/household/data.py` `2a52942d6675`, `models/tools/household/distribution.py` `ad1db44c57d5`, `models/tools/household/families.py` `4bbc64f2f79f`, `models/tools/household/params.py` `9f8afead06f2`, `models/tools/household/poverty.py` `c185628fc8e3`, `models/tools/household/provisions.py` `aa506b70779a`, `models/tools/household/rules.py` `c95b16191692`, `models/tools/household/run.py` `bfaba27c8bb0`, `models/tools/household/snap2025.py` `b019dbd9dc9b`, `models/tools/household/tax.py` `3e2ed576da4f`, `models/tools/inputs.py` `b3729bfe51f5`, `models/tools/scenarios.py` `0d174308e273`. Inputs: `models/tools/household/parameters.csv` `44ca6bae863a`, `models/tools/household/keys.csv` `9ed9d12f42b4`, `models/tools/household/intervals.json` `87271d7926d5`, `models/tools/household/take-home-flags.csv.gz` `46c1bad756fd`, `models/data/household/households.csv.gz` `34413c856024`, `models/data/household/spm.csv.gz` `2282c395e2c6`, `models/data/household/units.csv.gz` `931a0fa064e1`, `models/data/cbo/economic_economic_projections_fiscal_2026-02.csv` `b157c22a3422`, `models/data/inputs/incidence-rows.csv` `87d1ce4348cd`, `models/data/inputs/incidence-keys.csv` `f5717675bf75`, `models/data/inputs/incidence-phase-in.csv` `73b3030d0f75`, `models/data/inputs/scenarios.json` `a6812bcc98e4`, `models/tools/household/snapshot/ledger.json` `1ae545e505a5`.
 > Units: dollars a year per household unless a table says otherwise; poverty rates in percent of people; counts in millions; provision amounts in dollars per household per year, FY2030-39 average. Prices: nominal dollars of the year shown (2025 survey dollars aged to 2029 with CBO's February 2026 projections). Years: income year 2025 (the CPS ASEC 2026) and the 2029 current-law baseline; fiscal years for the provision amounts. Baseline: CPS ASEC 2026 (income year 2025); CBO February 2026 economic projections; P.L. 119-21 in force; the budget model's ledger (snapshot/ledger.json). Scoring: static: no behavioral or macroeconomic response; full take-up of new benefits; distribution on the D3 convention (equal households, expanded cash income per square root of size).
 > Scenarios: A. Base package only (gap unfunded), Q-C19. Q with the exclusion cap at the median premium (C19, the fallback), Q-EDU. Q with the EDU-9B education fund (as case mixed books it) in place of C19b and C20, Q-G. The package the gap books after stage G's settlement (step 7): Q-H7 without ICB (the 2 points folded into the health contribution), with HCU, HCUw, HCA, HS2 and EDUP replaced by the settlement's rows (HCUg, HCUwg, HCAg, HS2g, EDUPg, EDUP gross) and GX narrowed (GXg); with G24 B's sources booked (DEC-2026-11-28-01) in FY2030-39: the outside fix (OUTg) and the deduction limits (DEDg) from FY2037, the VAT gross (VATg) and its rebate under G30 (VATRg) from FY2035 (the AGI surtax starts in FY2040). since the December 1 household goals, D3's exemption (HXMg, S18) and the narrow C2 credit (H7cm, S19), every booked household line under the E standard (DEC-2026-12-01-09: SSF, LVc, LVb, HOU2, HOU2c, LTCs, PH3, IRSa, AI4a, CES, MR3, LKE, CROP, FEES, LAB10, HLT10, NSC10, CLI11) and the minimum wage as an estimate (MW, MWc; DEC-2026-12-01-13). D3 has no rows for defense or the $300 credit, which move only the gap, Q-H7. The package the gap books (case mixed): Q without C19b and C20, with the single plan as booked (its household rows on the corrected path, H7h, H7w, H7x and H7c; its long-term care title, H9; package E: HCU, the fold-in, HEC and HEX, the new streams HS1 to HS4; H1a is in Q), the education fund (EDUP, EDUB) and the indexed income contributions (ICH, ICB), Q-SAF. Q with SAF-R2 (alcohol excise dropped), Q. Decided package: Package B (C18, C35, C19b, C20), the sprint package C38, C39-C41 and C43. Uncertainty: 90% sampling intervals from the Census's 160 replicate weights for the headline poverty, tax-rate and D3 outputs (results section 9, intervals.json); under-reporting, top-coding and the model's assumptions are larger for most outputs and not quantified
 <!-- results-header:end -->
@@ -132,7 +132,7 @@ Net dollars per household per year (benefits minus costs). "Legacy" gives the le
 
 | Scenario | Version | Q1 | Q2 | Q3 | Q4 | Q5 | 80-99th | Top 1% |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Q | legacy | +$8,948 | +$6,653 | +$3,576 | −$41 | −$49,663 | −$17,487 | −$661,019 |
+| Q | legacy | +$8,948 | +$6,653 | +$3,576 | −$42 | −$49,663 | −$17,487 | −$661,019 |
 | Q | model | +$9,606 | +$5,687 | +$3,531 | +$143 | −$48,031 | −$17,447 | −$629,118 |
 | A | legacy | +$9,002 | +$6,816 | +$3,935 | +$825 | −$39,632 | −$13,673 | −$532,841 |
 | A | model | +$9,650 | +$5,830 | +$3,865 | +$927 | −$38,411 | −$13,744 | −$507,092 |
@@ -142,37 +142,37 @@ Net dollars per household per year (benefits minus costs). "Legacy" gives the le
 | Q-SAF | model | +$9,635 | +$5,728 | +$3,581 | +$198 | −$47,966 | −$17,384 | −$629,023 |
 | Q-EDU | legacy | +$9,083 | +$6,553 | +$3,153 | −$853 | −$49,465 | −$18,041 | −$646,531 |
 | Q-EDU | model | +$9,793 | +$5,693 | +$3,236 | −$546 | −$48,193 | −$18,344 | −$615,325 |
-| Q-H7 | legacy | +$14,126 | +$14,336 | +$13,316 | +$8,078 | −$65,485 | −$19,249 | −$943,961 |
+| Q-H7 | legacy | +$14,125 | +$14,336 | +$13,316 | +$8,078 | −$65,485 | −$19,249 | −$943,961 |
 | Q-H7 | model | +$15,003 | +$13,344 | +$12,180 | +$7,107 | −$62,515 | −$18,351 | −$901,618 |
-| Q-G | legacy | +$14,846 | +$14,414 | +$11,855 | +$4,798 | −$73,668 | −$25,195 | −$994,654 |
+| Q-G | legacy | +$14,846 | +$14,414 | +$11,855 | +$4,799 | −$73,668 | −$25,195 | −$994,654 |
 | Q-G | model | +$15,827 | +$13,447 | +$10,861 | +$4,089 | −$70,648 | −$24,368 | −$949,959 |
 
 ### Reconciliation, scenario Q: from the legacy figures to the model's, one change at a time
 
 | Step | Q1 | Q2 | Q3 | Q4 | Q5 | Top 1% | Change in Q4 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Legacy model (legacy keys, 140M households) | +$8,948 | +$6,653 | +$3,576 | −$41 | −$49,663 | −$661,019 |  |
-| Households: the CPS count grown to FY2034-35, 147.1M | +$8,518 | +$6,333 | +$3,405 | −$40 | −$47,280 | −$629,295 | +$1 |
+| Legacy model (legacy keys, 140M households) | +$8,948 | +$6,653 | +$3,576 | −$42 | −$49,663 | −$661,019 |  |
+| Households: the CPS count grown to FY2034-35, 147.1M | +$8,518 | +$6,333 | +$3,405 | −$40 | −$47,280 | −$629,295 | +$2 |
 | Key `aca_medicaid` measured on the CPS | +$8,536 | +$6,319 | +$3,392 | −$46 | −$47,264 | −$629,245 | −$6 |
-| Key `adults` measured on the CPS | +$8,562 | +$6,343 | +$3,371 | −$38 | −$47,301 | −$629,202 | +$8 |
-| Key `broad_20k` measured on the CPS | +$8,562 | +$6,343 | +$3,371 | −$38 | −$47,301 | −$629,202 | +$0 |
-| Key `cdctc` measured on the CPS | +$8,562 | +$6,343 | +$3,371 | −$38 | −$47,301 | −$629,202 | +$0 |
-| Key `ctc` measured on the CPS | +$8,819 | +$6,165 | +$3,555 | +$13 | −$47,614 | −$629,196 | +$51 |
+| Key `adults` measured on the CPS | +$8,562 | +$6,342 | +$3,371 | −$38 | −$47,301 | −$629,202 | +$8 |
+| Key `broad_20k` measured on the CPS | +$8,562 | +$6,342 | +$3,371 | −$38 | −$47,301 | −$629,202 | +$0 |
+| Key `cdctc` measured on the CPS | +$8,562 | +$6,342 | +$3,371 | −$38 | −$47,301 | −$629,202 | +$0 |
+| Key `ctc` measured on the CPS | +$8,818 | +$6,164 | +$3,555 | +$13 | −$47,614 | −$629,196 | +$51 |
 | Key `eitc_childless` measured on the CPS | +$8,818 | +$6,165 | +$3,555 | +$11 | −$47,613 | −$629,198 | −$2 |
 | Key `employer_cov` measured on the CPS | +$8,818 | +$6,165 | +$3,555 | +$11 | −$47,613 | −$629,198 | +$0 |
-| Key `housing` measured on the CPS | +$9,622 | +$5,712 | +$3,319 | −$83 | −$47,632 | −$629,116 | −$94 |
+| Key `housing` measured on the CPS | +$9,621 | +$5,712 | +$3,319 | −$83 | −$47,632 | −$629,116 | −$94 |
 | Key `low_income_energy` measured on the CPS | +$9,663 | +$5,593 | +$3,372 | −$70 | −$47,621 | −$629,111 | +$13 |
 | Key `ma` measured on the CPS | +$9,647 | +$5,596 | +$3,383 | −$64 | −$47,625 | −$629,117 | +$6 |
-| Key `medicare` measured on the CPS | +$9,695 | +$5,595 | +$3,363 | −$91 | −$47,624 | −$629,261 | −$27 |
-| Key `partb` measured on the CPS | +$9,651 | +$5,587 | +$3,375 | −$70 | −$47,605 | −$629,230 | +$21 |
-| Key `persons` measured on the CPS | +$9,651 | +$5,587 | +$3,375 | −$70 | −$47,605 | −$629,230 | +$0 |
-| Key `snap` measured on the CPS | +$9,653 | +$5,586 | +$3,372 | −$70 | −$47,604 | −$629,234 | +$0 |
-| Key `snap_cut` measured on the CPS | +$9,649 | +$5,588 | +$3,373 | −$69 | −$47,603 | −$629,237 | +$1 |
+| Key `medicare` measured on the CPS | +$9,695 | +$5,595 | +$3,363 | −$92 | −$47,624 | −$629,261 | −$28 |
+| Key `partb` measured on the CPS | +$9,651 | +$5,587 | +$3,374 | −$70 | −$47,605 | −$629,230 | +$22 |
+| Key `persons` measured on the CPS | +$9,651 | +$5,587 | +$3,374 | −$70 | −$47,605 | −$629,230 | +$0 |
+| Key `snap` measured on the CPS | +$9,653 | +$5,586 | +$3,372 | −$70 | −$47,605 | −$629,234 | +$0 |
+| Key `snap_cut` measured on the CPS | +$9,649 | +$5,588 | +$3,373 | −$69 | −$47,604 | −$629,237 | +$1 |
 | Key `snap_earn` measured on the CPS | +$9,649 | +$5,589 | +$3,373 | −$69 | −$47,606 | −$629,239 | +$0 |
 | Key `ss_above_cap` measured on the CPS | +$9,649 | +$5,589 | +$3,373 | −$69 | −$47,606 | −$629,239 | +$0 |
 | Key `ss_benefit` measured on the CPS | +$9,570 | +$5,586 | +$3,391 | −$46 | −$47,564 | −$629,211 | +$23 |
-| Key `ssi` measured on the CPS | +$9,569 | +$5,587 | +$3,392 | −$46 | −$47,564 | −$629,210 | +$0 |
-| Key `ssi_exclusions` measured on the CPS | +$9,569 | +$5,587 | +$3,392 | −$46 | −$47,565 | −$629,210 | +$0 |
+| Key `ssi` measured on the CPS | +$9,569 | +$5,587 | +$3,392 | −$47 | −$47,564 | −$629,210 | −$1 |
+| Key `ssi_exclusions` measured on the CPS | +$9,569 | +$5,587 | +$3,392 | −$46 | −$47,565 | −$629,210 | +$1 |
 | Key `surtax` measured on the CPS | +$9,569 | +$5,587 | +$3,386 | −$20 | −$47,585 | −$629,210 | +$26 |
 | Key `ui` measured on the CPS | +$9,545 | +$5,570 | +$3,384 | +$0 | −$47,562 | −$629,191 | +$20 |
 | Key `wages` measured on the CPS | +$9,578 | +$5,627 | +$3,442 | +$63 | −$47,773 | −$629,191 | +$63 |
@@ -270,7 +270,7 @@ The typical state gives the same highest rates: the charge starts above 300% of 
 
 This section carries the parts of the retired legacy report (`legacy/index/revenue-household-incidence-model.md`, last generated November 13, 2026) that section 5 does not: D3's revenue-mix test, the year-by-year paths, the rows that move the fourth quintile, the open choices, dynamic effects and the limits. D3's test: every income group below the top comes out ahead on net from the agenda's combined taxes, fees and benefits, and new general-fund revenue comes mostly from the top 1% and corporations. The engine is `d3.py`; "legacy" is the typed keys over 140 million households, which the budget model's readers still use, and "model" the measured keys.
 
-- **Scenario Q, the decided package: the household test passes.** On the measured keys Q1 to Q4 are +$9,606, +$5,687, +$3,531, +$143 a household a year, FY2030-39 average (legacy keys: +$8,948, +$6,653, +$3,576, −$41).
+- **Scenario Q, the decided package: the household test passes.** On the measured keys Q1 to Q4 are +$9,606, +$5,687, +$3,531, +$143 a household a year, FY2030-39 average (legacy keys: +$8,948, +$6,653, +$3,576, −$42).
 - **The revenue-mix test passes in every scenario:** the top 1% (by incidence) and corporations (statutory) bear 76% of new general-fund revenue on scenario Q (legacy keys 76%; the rule is more than half). The EDU-9B fund's contribution and SAF-R2 are not general-fund revenue and are left out of it, and so are health's contributions (`DEC-2026-11-15-29`: the household and employer contributions and the taxes folded into them, as replacements for premiums).
 - **The employer health-exclusion cap is the swing:** at the median premium (C19, the fallback) the fourth quintile reads −$20, against +$143 at the 75th percentile (C19b, decided). Once the employer groups move (2033-35) the exclusion ends (HX), so the cap stops applying; the settlement must take that overlap out.
 - **Scenario Q-G is the package the gap books since stage G's settlement** (step 7; `models/data/inputs/settlement.json`). It is Q-H7 below without ICB (the 2 points folded into the health contribution), with the health contribution at the settlement's base rate and avoidance allowance (HCUg, HCUwg), the 0.9% re-derived (HCAg), the wealth tax net of the stack cap (HS2g), the education fund at 1.65 points counted gross (EDUPg) and GX narrowed (GXg); and G24 B's sources as booked in stage G step 12 (`DEC-2026-11-28-01`): the outside fix and the deduction limits from FY2037 (OUTg, DEDg, on the surtax key), the 2.88% VAT gross from FY2035 (VATg, on consumption; the revenue-mix test counts it net of the 25% offset) and its rebate under G30 (VATRg, on the `vat_rebate` key); and since December 1, D3's health contribution exemption (HXMg, `DEC-2026-12-01-08`), the narrow C2 credit (H7cm, `-07`), every booked household line under the E standard (`-09`: the SS-7.01 fallback, paid leave as booked, housing stage 2, the states' long-term care payment on state income taxes paid, and the other lines `household_reconciliation.py` checks) and the minimum wage as an estimate (MW, MWc, `-13`). Q1 to Q4 are +$15,827, +$13,447, +$10,861, +$4,089 a household a year, FY2030-39 average: every quintile below the top comes out ahead. Its revenue-mix test is 60%. D3 has no rows for the settlement's defense lines or the $300 credit.
@@ -292,24 +292,24 @@ This section carries the parts of the retired legacy report (`legacy/index/reven
 
 ### By year
 
-Each row's ten-year total spread over 2030-39 by its phase-in profile (`models/data/inputs/incidence-phase-in.csv`: about 4% annual growth for every row, plus ramps; the climate rows follow the climate account's own path). Rows without a profile of their own, the secure floor's INC1 to INC5 among them, take the flat profile. Child care reaches the full cap in 2032; the single plan's wave 1 starts in 2031 and its employer and Medicaid waves in 2033-35; paid-leave benefits start in 2031 while contributions start in 2030; the carbon fee, the dividend and the transition share follow the fee's price path. Net dollars per household, nominal.
+Each row's ten-year total spread over 2030-39 by its phase-in profile (`models/data/inputs/incidence-phase-in.csv`: about 4% annual growth for every row, plus ramps; the climate rows follow the climate account's own path). Rows without a profile of their own, the secure floor's INC1 to INC5 among them, take the flat profile. Child care reaches the full cap in 2032; the single plan's wave 1 starts in 2031 and its employer and Medicaid waves in 2033-35; paid-leave benefits and contributions both start in January 2031, and the carbon fee is first charged in January 2031 (DEC-2026-12-02-05); the dividend and the transition share follow the fee's price path. Net dollars per household, nominal.
 
 | Year | Q: Q1 | Q2 | Q3 | Q4 | Q4, legacy keys | Q-C19: Q4 | Q-EDU: Q4 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2030 | +$7,810 | +$3,894 | +$2,045 | **−$433** | −$537 | −$433 | −$238 |
-| 2031 | +$7,899 | +$4,294 | +$2,570 | **−$30** | −$178 | −$300 | +$185 |
-| 2032 | +$8,746 | +$4,952 | +$2,910 | **−$82** | −$254 | −$639 | +$169 |
+| 2031 | +$7,899 | +$4,294 | +$2,570 | **−$30** | −$179 | −$300 | +$185 |
+| 2032 | +$8,746 | +$4,951 | +$2,910 | **−$82** | −$255 | −$639 | +$169 |
 | 2033 | +$9,853 | +$5,925 | +$3,637 | **+$278** | +$116 | −$202 | +$217 |
-| 2034 | +$10,679 | +$6,663 | +$4,259 | **+$660** | +$506 | +$392 | +$21 |
-| 2035 | +$9,734 | +$5,978 | +$3,843 | **+$341** | +$151 | +$288 | −$885 |
-| 2036 | +$9,675 | +$5,871 | +$3,746 | **+$167** | −$46 | +$167 | −$1,155 |
+| 2034 | +$10,678 | +$6,663 | +$4,259 | **+$660** | +$506 | +$392 | +$21 |
+| 2035 | +$9,733 | +$5,978 | +$3,843 | **+$341** | +$151 | +$288 | −$885 |
+| 2036 | +$9,674 | +$5,871 | +$3,746 | **+$167** | −$46 | +$167 | −$1,155 |
 | 2037 | +$10,148 | +$6,167 | +$3,911 | **+$135** | −$91 | +$135 | −$1,242 |
-| 2038 | +$10,543 | +$6,417 | +$4,086 | **+$166** | −$68 | +$166 | −$1,267 |
-| 2039 | +$10,977 | +$6,713 | +$4,301 | **+$228** | −$13 | +$228 | −$1,261 |
+| 2038 | +$10,543 | +$6,418 | +$4,086 | **+$166** | −$68 | +$166 | −$1,267 |
+| 2039 | +$10,977 | +$6,713 | +$4,301 | **+$229** | −$13 | +$229 | −$1,261 |
 
 - The fourth quintile is −$433 in 2030 on the decided package, and positive from 2033 on.
 - **Year five (2034) passes for every quintile below the top**, D3's interim test.
-- The 2030-33 shortfall is partly sequencing: the carbon fee, leave contributions and the exclusion cap arrive before the public option and full child care. The levers are to start C19b and the carbon fee in 2031, to front-load the Climate Dividend, or to start leave contributions with benefits in 2031; each costs about a year of revenue and needs a D4 check. A shortfall that persists after 2034 is not sequencing: it is the package's costs against the fourth quintile's benefits, the financing settlement's question. None is decided.
+- The early years' shortfall was partly sequencing: the carbon fee and leave contributions arrived before the public option and full child care. Both now start in January 2031 (A3, DEC-2026-12-02-05, F2's levers 2 and 3); the exclusion cap (lever 1) had nothing to delay. A shortfall that persists after 2034 is not sequencing: it is the package's costs against the fourth quintile's benefits, the financing settlement's question.
 
 ### What moves the fourth quintile (scenario Q, measured keys)
 

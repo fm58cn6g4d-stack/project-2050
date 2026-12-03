@@ -6,7 +6,7 @@ Role: a summary of `models/data/budget/provisions.csv`, the provision spec for e
 
 ## The rows
 
-The ledger has 213 rows: 98 bills, 83 revenue options, 23 gap-closing options and 9 dynamic-feedback rows. One bill, HOU-1, is split into 73 components, each with its own spec. The fiscal model scores 160 of the rows; the other 53 are on the revenue menu, outside the general fund, or are borrowing lines whose spending sits in other rows.
+The ledger has 217 rows: 102 bills, 83 revenue options, 23 gap-closing options and 9 dynamic-feedback rows. One bill, HOU-1, is split into 74 components, each with its own spec. The fiscal model scores 164 of the rows; the other 53 are on the revenue menu, outside the general fund, or are borrowing lines whose spending sits in other rows.
 
 ### By kind
 
@@ -14,21 +14,21 @@ Ten-year amounts are FY2030-39 deficit effects in trillions on the unified basis
 
 | Kind | Rows | Scored | Bills and base revenue | FY2030-39, $T |
 | --- | --- | --- | --- | --- |
-| Discretionary appropriation | 29 | 29 | 27 | 1.44 |
-| Mandatory (direct) spending | 57 | 57 | 53 | 24.98 |
+| Discretionary appropriation | 31 | 31 | 29 | 1.45 |
+| Mandatory (direct) spending | 60 | 60 | 56 | 25.06 |
 | Revenue | 102 | 56 | 37 | -23.14 |
 | Interest-neutral transfer (self-funded) | 2 | 2 | 2 | 0 |
-| No direct budget effect | 23 | 16 | 16 | 0.03 |
+| No direct budget effect | 22 | 15 | 15 | 0 |
 
 ### By vehicle
 
 | Vehicle | Rows | Scored | Kinds | Rows (if few) |
 | --- | --- | --- | --- | --- |
-| Regular (annual) appropriations | 12 | 12 | discretionary 12 | HLT-8, EDU-8, DEM-11, DEM-16, CAP-7, APP-29, NSC-1, NSC-8, LAB-3, DEM-17.02, CRT-20.01, CAP-7P |
+| Regular (annual) appropriations | 14 | 14 | discretionary 14 |  |
 | Supplemental or emergency appropriations | 0 | 0 |  |  |
 | Advance appropriation | 0 | 0 |  |  |
-| Reconciliation (R1, R2, R3) | 70 | 70 | discretionary 7, mandatory 44, revenue 17, transfer 2 |  |
-| Regular-order authorization | 33 | 33 | discretionary 8, mandatory 9, none 16 |  |
+| Reconciliation (R1, R2, R3) | 72 | 72 | discretionary 7, mandatory 46, revenue 17, transfer 2 |  |
+| Regular-order authorization | 33 | 33 | discretionary 8, mandatory 10, none 15 |  |
 | Not a provision (financing line or feedback) | 16 | 9 | revenue 9, none 7 |  |
 | Unknown | 82 | 36 | discretionary 2, mandatory 4, revenue 76 |  |
 
@@ -38,20 +38,20 @@ No row is modeled as a supplemental, emergency or advance appropriation: nothing
 
 | Appropriation type | Rows |
 | --- | --- |
-| Direct spending provided by the law itself | 129 |
-| Annual appropriation | 12 |
+| Direct spending provided by the law itself | 132 |
+| Annual appropriation | 14 |
 | Unknown | 9 |
 | Authorized, subject to later appropriation | 8 |
-| None | 2 |
+| None | 3 |
 | Multi-year appropriation | 1 |
 
 | Budget authority | Rows |
 | --- | --- |
-| Equal to outlays (a benefit, entitlement or tax credit) | 98 |
+| Equal to outlays (a benefit, entitlement or tax credit) | 101 |
 | Derived from outlays at B2's discretionary spend-out rates (rough) | 28 |
 | Unknown | 17 |
 | Provided in full on enactment; amount not priced | 15 |
-| None (revenue, or no budget effect) | 3 |
+| None (revenue, or no budget effect) | 6 |
 
 **What the discretionary spend-out shows.** For the 26 rows with discretionary budget authority, the library estimates that budget authority (the appropriations) behind the model's outlays: each year's appropriation is the outlays it pays for over B2's spend-out (`spendout-discretionary-cbo.csv`). Defense uses CBO's own rates, the average of its spend-out of three regular defense acts (five years, not fitted or scaled). Nondefense takes its four-year timing from OMB's history, with ground transportation taken out because its outlays run on contract authority (see below), and one scale makes CBO's projected budget authority give CBO's projected outlays. Rebuilt that way, CBO's discretionary outlays come back within 1.7% for defense (FY2030-36, a test, since nothing was fitted to them) and 1.4% for nondefense (FY2029-36, partly fitted), once the nondefense accounts with no discretionary budget authority are carried on their own. The 7 rows that are new nondefense programs needing new rules or delivery infrastructure (EDU-8, DEM-1, DEM-11, DEM-16, DEM-17, SAF-10, C34) use a slower placeholder instead, 10% in the first year and spent out over five, from CBO's estimates for ARRA and IIJA (`spendout-new-programs.csv`, `ASM-SPENDOUT-NEW`, DEC-2026-11-12-11). Over FY2030-39 that is $1.34 trillion of budget authority for $1.30 trillion of outlays. Another $0.11 trillion would have to be appropriated before FY2030, from FY2026 ($0.02 trillion of it for the new programs): at these rates only 25% of new nondefense budget authority (10% for a new program) is spent in its first year, so outlays that start at full speed in FY2030, as most profiles have them, need money enacted earlier. Budget authority before FY2029 cannot happen, so it reads as a sign that those profiles start faster than the money could be spent, not as money to enact; the outlays stay canonical. The scoring window does not count it (CONVENTIONS.md, choice 3).
 
@@ -61,7 +61,7 @@ Spending that budget authority out at the same rates does not give back the mode
 
 ## Unknown fields
 
-A field is `unknown` where the repository does not say. Nothing was guessed. For the 160 scored rows (and the 73 HOU-1 components):
+A field is `unknown` where the repository does not say. Nothing was guessed. For the 164 scored rows (and the 74 HOU-1 components):
 
 | Field | Unknown | Rows |
 | --- | --- | --- |
@@ -84,8 +84,8 @@ The model always has a growth index and an end year (or none) for a scored row; 
 
 | Field | Stated | Model only | Stated for |
 | --- | --- | --- | --- |
-| `indexation_basis` | 9 | 224 | FAM-1, FAM-2, EDU-3, EDU-5, SS-1, DEM-11, CAP-7, C35, FAM-1/benefit |
-| `expiry_basis` | 29 | 204 | CLI-5, LAB-5, DEM-17, MOV-29, MOV-30, MOV-31, CLI-7N, CLI-5W, CLI-10G, CLI-7K, CLI-9, CLI-13F, CLI-10, LAB-4.09, HOU-1/hou-1d-04-one-time-start, HOU-1/hou-3c-01-revolving-fund-grants, HOU-1/hou-3c-02-construction-loan-subsidy, HOU-1/hou-5-01-public-housing-repair, HOU-1/hou-6-01-zoning-reward, HOU-1/hou-8-01-social-housing-pilot, HOU-1/hou-4-10-recovery-housing, HOU-1/hou-4-12-wider-backstop-to-2035, HOU-1/hou-4-06-testing-grants, HOU-1/hou-10-01-down-payment-help, HOU-1/hou-11-01-manufactured-home-grants, HOU-1/hou-12-01-home-repair-fund, HOU-1/hou-14-02-section-502-at-scale, HOU-1/hou-14-03-rural-rental-fund-and-vouchers, HOU-1/hou-14-04-self-help-and-farmworker |
+| `indexation_basis` | 9 | 229 | FAM-1, FAM-2, EDU-3, EDU-5, SS-1, DEM-11, CAP-7, C35, FAM-1/benefit |
+| `expiry_basis` | 29 | 209 | CLI-5, LAB-5, DEM-17, MOV-29, MOV-30, MOV-31, CLI-7N, CLI-5W, CLI-10G, CLI-7K, CLI-9, CLI-13F, CLI-10, LAB-4.09, HOU-1/hou-1d-04-one-time-start, HOU-1/hou-3c-01-revolving-fund-grants, HOU-1/hou-3c-02-construction-loan-subsidy, HOU-1/hou-5-01-public-housing-repair, HOU-1/hou-6-01-zoning-reward, HOU-1/hou-8-01-social-housing-pilot, HOU-1/hou-4-10-recovery-housing, HOU-1/hou-4-12-wider-backstop-to-2035, HOU-1/hou-4-06-testing-grants, HOU-1/hou-10-01-down-payment-help, HOU-1/hou-11-01-manufactured-home-grants, HOU-1/hou-12-01-home-repair-fund, HOU-1/hou-14-02-section-502-at-scale, HOU-1/hou-14-03-rural-rental-fund-and-vouchers, HOU-1/hou-14-04-self-help-and-farmworker |
 
 ## Each bill in its own CBO window
 
@@ -94,10 +94,10 @@ Budget choice 3 (DEC-2026-11-08-05, `ASM-BILL-WINDOW`): plan totals and the D4 t
 | Vehicle | Bills | Window | Over its window ($B) | Ten years after it ($B) | FY2029 unpriced |
 | --- | --- | --- | --- | --- | --- |
 | R1 | 14 | FY2029-2038 | 3622 | 3384 | MOV-29 |
-| R2 | 34 | FY2030-2039 | 4902 | 5751 | none |
+| R2 | 36 | FY2030-2039 | 4949 | 5835 | none |
 | R3 | 5 | FY2031-2040 | 626 | 483 | none |
 | FLOOR | 30 | FY2029-2038, FY2030-2039 | 16427 | 45211 | none |
-| APPROPS | 12 | FY2029-2038, FY2030-2039 | 541 | 839 | none |
+| APPROPS | 14 | FY2029-2038, FY2030-2039 | 551 | 851 | none |
 
 The reconciliation bills, row by row. The Byrd rule bars a reconciliation bill from adding to the deficit in any single year after its window; the test is year by year, so the last column, the sum of the ten years after the window, only shows where to look. It counts the bill's spending rows alone (its revenue is not assigned to it in the ledger, so a bill's net effect in those years is not yet known):
 
@@ -118,23 +118,23 @@ The reconciliation bills, row by row. The Byrd rule bars a reconciliation bill f
 | INC-5 | R1 | FY2029-2038 | 17.5 | 27.9 |
 | MOV-29 | R1 | FY2029-2038 | 257.0 | 0.0 (FY2029 unpriced) |
 | AI-9 | R2 | FY2030-2039 | 20.0 | 28.9 |
-| CLI-1 | R2 | FY2030-2039 | 756.6 | 156.0 |
+| CLI-1 | R2 | FY2030-2039 | 756.5 | 156.3 |
 | CLI-10 | R2 | FY2030-2039 | 60.0 | 0.0 |
 | CLI-10G | R2 | FY2030-2039 | 39.4 | 0.0 |
 | CLI-11 | R2 | FY2030-2039 | 14.0 | 8.5 |
 | CLI-13A | R2 | FY2030-2039 | 30.8 | 38.3 |
 | CLI-13F | R2 | FY2030-2039 | 24.6 | 0.0 |
 | CLI-2 | R2 | FY2030-2039 | 0.0 | 0.0 |
-| CLI-2O | R2 | FY2030-2039 | -83.9 | -101.6 |
+| CLI-2O | R2 | FY2030-2039 | -83.6 | -102.1 |
 | CLI-3A | R2 | FY2030-2039 | 0.0 | 0.0 |
-| CLI-4R | R2 | FY2030-2039 | 3.0 | 19.2 |
+| CLI-4R | R2 | FY2030-2039 | 3.0 | 19.0 |
 | CLI-5H | R2 | FY2030-2039 | 0.0 | 109.9 |
-| CLI-5L | R2 | FY2030-2039 | 7.2 | 20.2 |
+| CLI-5L | R2 | FY2030-2039 | 7.2 | 20.3 |
 | CLI-5W | R2 | FY2030-2039 | 84.0 | 0.0 |
 | CLI-7C | R2 | FY2030-2039 | 3.4 | 4.6 |
 | CLI-7K | R2 | FY2030-2039 | 112.5 | 0.0 |
 | CLI-7N | R2 | FY2030-2039 | 2.2 | 0.0 |
-| CLI-9 | R2 | FY2030-2039 | 109.5 | 42.5 |
+| CLI-9 | R2 | FY2030-2039 | 108.8 | 42.4 |
 | EDU-1 | R2 | FY2030-2039 | 330.0 | 521.1 |
 | EDU-3 | R2 | FY2030-2039 | 270.0 | 338.7 |
 | EDU-4 | R2 | FY2030-2039 | 30.0 | 45.2 |
@@ -151,8 +151,10 @@ The reconciliation bills, row by row. The Byrd rule bars a reconciliation bill f
 | LAB-8 | R2 | FY2030-2039 | 34.0 | 58.2 |
 | LAB-9 | R2 | FY2030-2039 | 49.0 | 79.6 |
 | NSC-10 | R2 | FY2030-2039 | 70.0 | 110.5 |
+| RST-SSBG | R2 | FY2030-2039 | 3.0 | 5.6 |
+| RST-TANF | R2 | FY2030-2039 | 44.0 | 78.0 |
 | AI-4 | R3 | FY2031-2040 | 229.5 | 362.0 |
-| CLI-5 | R3 | FY2031-2040 | 260.9 | 68.9 |
+| CLI-5 | R3 | FY2031-2040 | 260.9 | 69.0 |
 | DEM-17 | R3 | FY2031-2040 | 26.2 | 0.0 |
 | MOV-30 | R3 | FY2031-2040 | 74.3 | 0.0 |
 | SAF-10 | R3 | FY2031-2040 | 35.3 | 52.4 |

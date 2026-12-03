@@ -53,7 +53,7 @@ It cannot answer, by design (`survey.md`, 4.5):
 
 | Input | Value or source | Kind |
 | --- | --- | --- |
-| Price path | REV-C1A.01: $25 in 2030, $150 by 2037, then 5% a year (`carbon-parameters.csv`) | Decision (adopted input) |
+| Price path | REV-C1A.01: D7's path from $25 in 2030 to $150 by 2037, then 5% a year, first charged in January 2031 (`c1_first_year`, `DEC-2026-12-02-05`), so 2030 has no price and the prices from 2031 are D7's (`carbon-parameters.csv`) | Decision (adopted input) |
 | Coverage | Power plants (40 CFR part 75) and industrial facilities at or above 25,000 t CO2e (REV-C1G.01); homes, commercial buildings, road and non-road transport fuel not charged (REV-C1G.02) | Decision |
 | Industry's covered share | 80% (70-90%), applied as a blended price signal | **Labeled assumption** (`assumptions.csv`, `ind_cover`); no count of covered combustion CO2 is in the evidence yet |
 | Clean electricity standard | 80% by 2035, 100% by 2040; payment cap $40/MWh (2025 dollars) | Decision (CLI-3A.01); cap a working choice (CLI-3A.02) |
