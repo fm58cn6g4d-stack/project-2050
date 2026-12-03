@@ -697,7 +697,7 @@ if (typeof module !== "undefined") module.exports = Core;
       else $("saveStatus").textContent = "Not saved: this browser blocks storage. Copy the scenario as text instead.";
     }
   });
-  function load(sc) { S.records = sc.records || []; S.whatifs = sc.whatifs || []; S.name = sc.name || ""; S.desc = sc.description || ""; S.savedId = sc.id; $("scenName").value = S.name; $("scenDesc").value = S.desc; changed(); $("saveStatus").textContent = "Loaded “" + S.name + "”."; }
+  function load(sc) { var c = JSON.parse(JSON.stringify({ r: sc.records || [], w: sc.whatifs || [] })); S.records = c.r; S.whatifs = c.w; S.name = sc.name || ""; S.desc = sc.description || ""; S.savedId = sc.id; $("scenName").value = S.name; $("scenDesc").value = S.desc; changed(); $("saveStatus").textContent = "Loaded “" + S.name + "”."; }
   function renderSaved() {
     var box = $("saved"); box.textContent = "";
     if (!saved.length) { box.appendChild(el("p", { class: "note" }, "No saved scenarios yet. Name this one above and save it; it then appears here for comparing and reloading.")); return; }
