@@ -1,6 +1,6 @@
 # Fable review: briefs for sessions 1 and 2 (draft 3)
 
-Status: draft, scoped with Espen on December 2, with advice from a Fable consult. It runs at the pause after the queued bookings merge, before R24.4 starts. Session 1 runs first. Session 2 starts only after Espen has read session 1's report and set session 2's priorities from it.
+Status: final, scoped with Espen on December 2, with advice from a Fable consult; committed at the pause on December 3. It runs at the pause after the queued bookings merge, before R24.4 starts. Session 1 runs first. Session 2 starts only after Espen has read session 1's report and set session 2's priorities from it.
 
 ## Shared rules (both sessions)
 
@@ -19,7 +19,7 @@ Status: draft, scoped with Espen on December 2, with advice from a Fable consult
 **Goal: find what would most change Espen's decisions.** A fresh, independent look at Project 2050: what is strong, what is weak, what is missing, and what should change before the next big builds (the R24.4 scenario app, R03, the R07–R17 strategy batch, stage H). Choose your own path.
 
 **How to start:**
-1. Read the lead's facts-only page (`<path at the pause>`), then `charter/STANDARDS.md`, `charter/PLAN.md`, `charter/outcomes.md` and `charter/decisions.md`, then whatever the work needs.
+1. Read the lead's facts-only page (`dossiers/foundations/notes/fable-review-facts.md`), then `charter/STANDARDS.md`, `charter/PLAN.md`, `charter/outcomes.md` and `charter/decisions.md`, then whatever the work needs.
 2. Form your own list of concerns **before** reading the "Known gaps" and "Questions for Espen" sections of `charter/PROGRESS.md`.
 3. You may run the existing models, scripts and tests read-only to reproduce figures. Don't change code, models or inputs. An independent reproduction of the FY2040 whole-budget bridge is the most valuable single check.
 
@@ -43,7 +43,7 @@ Status: draft, scoped with Espen on December 2, with advice from a Fable consult
 8. **Do the timing and enactment assumptions agree?** Check `notes/fy2029-coverage-review.md`, `dossiers/scenario/4-2029-plan.md` and the reconciliation limits.
 9. **Is the evidence under the biggest numbers thin, stale or single-source?** Look at fair financing's grade-C entries and the scores made before the 2025 tax law (`1-audit.md` item 22).
 
-**The lead's views, sealed.** The lead's own views on what is going well and badly are in `<sealed path>`. Open them only **after** your ranked findings are drafted, then add a short section, "Where I differ from the lead".
+**The lead's views, sealed.** The lead's own views on what is going well and badly are in `dossiers/foundations/notes/fable-review-lead-views.md`. Open them only **after** your ranked findings are drafted, then add a short section, "Where I differ from the lead".
 
 **Deliverable:** one analysis note in one PR.
 1. **One page for Espen first:** at most seven findings. For each, say what it would change and how confident you are.
