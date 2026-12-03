@@ -24,7 +24,7 @@ Espen's December 3 debt goal (answer 1a, being recorded on `claude/dec-round-dec
 | 2L. The same, larger | +$173.4B | +$349.9B | +$1,258B | 121.2% | 126.8% | 26.8 | 0.46% |
 | 3. Health contribution allowance for households without a child, from 2035 | none | +$103.5B | +$53B | 117.0% | 117.2% | 17.2 | 0.16% |
 | 4. A smaller credit (2s) and the allowance (3) together | +$76.5B | +$257.8B | +$608B | 119.3% | 123.0% | 23.0 | 0.37% |
-| 5. The two small levers already named: the wider C2 and a doubled VAT rebate | none | +$104.2B | +$38B | 116.9% | 116.7% | 16.7 | 0.16% |
+| 5. The two small levers already named: the wider C2 and a doubled VAT rebate | none | +$104.2B | +$38B | 116.9% | 116.6% | 16.6 | 0.16% |
 
 Deficit changes include the interest on the added debt, rolled on the booked path's own average interest rates. Costs grow with nominal GDP from the first year. All are general-fund costs, and the general fund's margin worsens by the cost itself (a margin, not a surplus).
 
@@ -86,7 +86,7 @@ Nothing should be booked until its cost to the under-100% goal has a named offse
 - **Method.** Each option is an amount for each tax unit on the household model's 2029 survey units. It is added to the booked household changes that [household-distribution.md](../notes/household-distribution.md) uses, on the same 2% line.
 - **Check.** The booked B3 (18.1%) and A2 (81.6%) are reproduced exactly before any option is added.
 - **Indexing.** Credit amounts are set in 2026 or 2021 dollars, indexed to prices to 2029, and then grow with income per household. Against price indexing, this slightly overstates the later years.
-- **Year paths.** Options 3 and 5 follow their rows' own year paths: the health contribution's (`HCUg`) and the VAT rebate's (`VATRg`). The wider C2 follows the worker transition credit's booked path, scaled by the two groups' credit bases. It ends after 2048, as the credit does.
+- **Year paths.** Options 3 and 5 follow their rows' own year paths: the health contribution's (`HCUg`) and the VAT rebate's (`VATRg`). The wider C2 follows the worker transition credit's booked path, scaled by the two groups' credit bases, with its after-window years: in full through calendar 2044, down a fifth a year over 2045-48, and none from FY2050.
 - **Limits.** The pricing is static and on survey households, as the household tests are: no change in work or take-up, and full take-up of every credit.
 - No option changes any adopted input or booked figure.
 

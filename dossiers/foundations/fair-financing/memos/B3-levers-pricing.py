@@ -143,7 +143,7 @@ nocov = SB.credit_base('nocov')
 W = {u['tid']: u['weight'] for u in U}
 ratio = sum(W[k] * v for k, v in c2b.items()) / sum(W[k] * v for k, v in nocov.items())
 import take_home_views as THV
-credit_path = {y: THV.th_credit(y) * ratio for y in range(2030, 2041)}     # $B nominal
+credit_path = {y: THV.th_credit(y) * ratio for y in range(2030, 2057)}     # $B nominal, the booked path with its after-window years
 c2_tot29 = sum(W[k] * v for k, v in c2b.items())
 scale = X['n29'] / sum(W.values())   # survey weights to 2029 households (n29)
 def lever_D(u):
@@ -162,7 +162,10 @@ def prof_row(rid):
 def prof_credit():
     ref = credit_path[2040] / gph[2040]
     p = {y: credit_path[y] / gph[y] / ref for y in range(2030, 2041)}
-    p.update({y: 0.0 if y >= 2049 else 1.0 for y in range(2041, 2057)})
+    # after FY2040: the booked credit's own phase-down (calendar 2045-48, a quarter of 2048's 20% in FY2049; none from
+    # FY2050), relative to FY2040 and net of GDP growth, since the cost is grown with GDP below
+    gdp = {r['year']: r['gdp_bn'] for r in json.loads((ROOT/'models/data/recovery-budget.json').read_text())['cases']['mixed']['rows']}
+    p.update({y: credit_path[y] / credit_path[2040] * gdp[2040] / gdp[y] for y in range(2041, 2057)})
     return p
 
 print('profiles:', {r: [round(v, 2) for v in prof_row(r).values()][:10] for r in ('HCUg', 'VATRg')})
