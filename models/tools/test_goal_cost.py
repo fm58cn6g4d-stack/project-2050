@@ -8,11 +8,15 @@ PR that moves booked debt fails here until it adds its row (`DEC-2026-12-03-02`)
 import copy
 import csv
 import io
+import os
 import unittest
+from pathlib import Path
 
 import goal_cost as G
 
-NOW = G.booked(G.read(G.BUDGET))
+# run-all.sh points this at its freshly built copy, so a booking and its row regenerate in one run
+BUILT = os.environ.get('P2050_BUDGET_CSV')
+NOW = G.booked(Path(BUILT).read_text(encoding='utf-8') if BUILT else G.read(G.BUDGET))
 ROWS = G.account(G.read(G.ACCOUNT))
 DECISIONS = G.decision_ids()
 RULES = list(csv.DictReader(io.StringIO(G.read(G.RULES))))
@@ -120,9 +124,12 @@ class TheLine(unittest.TestCase):
         self.assertIn("Espen's OK is DEC-2026-12-03-02", G.line(NOW, now, G.tests(), G.tests(), rows, ROWS, 'main'))
 
     def test_a_late_offset_is_flagged_at_the_peak(self):
-        head = dict(NOW, debt_2040=NOW['debt_2040'] + 0.2, deficit_2040=NOW['deficit_2040'] + 5)
-        s = G.line(NOW, head, G.tests(), G.tests(), ROWS, ROWS, 'main')
-        self.assertIn('not a full offset', s)
+        for head in (dict(NOW, debt_2040=NOW['debt_2040'] + 0.2, deficit_2040=NOW['deficit_2040'] + 5),
+                     dict(NOW, debt_2040=NOW['debt_2040'] + 0.2)):       # the stock alone, no FY2040 flow
+            s = G.line(NOW, head, G.tests(), G.tests(), ROWS, ROWS, 'main')
+            self.assertIn('not a full offset', s)
+            self.assertIn('FY2040 debt +0.20 points', s)
+            self.assertNotIn('none.', s)
 
 
 class RulesOfThumb(unittest.TestCase):

@@ -203,7 +203,7 @@ def line(base, head, base_tests, head_tests, rows, base_rows, base_name):
     d40 = head['debt_2040'] - base['debt_2040']
     dd = head['deficit_2040'] - base['deficit_2040']
     parts = [f'**Cost to the goals** (against {base_name}):']
-    if abs(d56) < 0.0005 and abs(dd) < 0.05:
+    if abs(d56) < 0.0005 and abs(d40) < 0.0005 and abs(dd) < 0.05:
         parts.append(f'none. FY2056 debt stays {head["debt_2056"]:.2f}% of GDP; '
                      f'gap to under {GOAL:.0f}%: {head["debt_2056"] - GOAL:.1f} points.')
     else:
@@ -211,8 +211,10 @@ def line(base, head, base_tests, head_tests, rows, base_rows, base_name):
                      f'({base["deficit_pct_2040"]:.2f}% → {head["deficit_pct_2040"]:.2f}% of GDP).')
         parts.append(f'FY2056 debt {signed(d56, ".2f")} points ({base["debt_2056"]:.2f}% → {head["debt_2056"]:.2f}%); '
                      f'gap to under {GOAL:.0f}%: {head["debt_2056"] - GOAL:.1f} points.')
-        if d56 <= 0 < d40 - 0.005:
-            parts.append(f'The FY2040 peak is {d40:.2f} points higher, so this is not a full offset.')
+        if abs(d40) >= 0.0005:
+            parts.append(f'FY2040 debt {signed(d40, ".2f")} points ({base["debt_2040"]:.2f}% → {head["debt_2040"]:.2f}%).')
+        if d56 <= 0.0005 and d40 >= 0.005:
+            parts.append('FY2056 debt is no higher but the FY2040 peak is, so this is not a full offset.')
     if rows:
         b0 = balance(base_rows) if base_rows is not None else None
         b1 = balance(rows)
@@ -323,11 +325,13 @@ def main():
                     help='once:YEAR:BILLIONS or yearly:YEAR:PERCENT_OF_GDP; a saving is negative; may repeat')
     ap.add_argument('--check', action='store_true', help='check the debt account against the booked figures')
     ap.add_argument('--rules-out', type=Path, help='write the rules of thumb here (after the common rebuild)')
+    ap.add_argument('--budget', type=Path, help='with --check: a freshly rebuilt whole-federal-budget.csv to check '
+                    'against, so a booking and its row can be regenerated in one run (run-all.sh passes its build copy)')
     a = ap.parse_args()
     if a.rules_out:
         a.rules_out.write_text(rules_text(rules_of_thumb()), encoding='utf-8')
         return 0
-    now = booked(read(BUDGET))
+    now = booked(a.budget.read_text(encoding='utf-8') if a.budget else read(BUDGET))
     if a.estimate:
         print(estimate_line(a.estimate, list(csv.DictReader(io.StringIO(read(RULES)))), now))
         return 0
