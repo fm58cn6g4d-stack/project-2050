@@ -124,7 +124,7 @@ def vat_rebate_extra(per_adult_2040):
     """An extra VAT rebate per adult ($, FY2040 nominal), G30's phase-out ($60-80K, joint $120-160K, 2026 $)."""
     def f(u):
         a, b = (120_000, 160_000) if u['t_fs'] == 'joint' else (60_000, 80_000)
-        agi26 = u['t_agi'] / cpi_26_29
+        agi26 = u['t_agi'] * ig40 / price40   # FY2040 income in 2026 dollars, as the booked G30 rebate tests it (fiscal_revision)
         left = 1.0 if agi26 <= a else 0.0 if agi26 >= b else (b - agi26) / (b - a)
         return per_adult_2040 * adults(u) * left / ig40
     return f
