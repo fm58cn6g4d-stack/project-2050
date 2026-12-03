@@ -1,0 +1,3075 @@
+{
+ "cases": {
+  "central": {
+   "groups": {
+    "early_ed": {
+     "ceiling_pts": 3.0,
+     "lines": {
+      "FAM-2 pre-K": {
+       "delay_years": 6,
+       "delivered_year": 2040,
+       "group": "early_ed",
+       "mature": 170.0,
+       "short_at_target": 94.035,
+       "target_year": 2034,
+       "what": "Pre-K for 3- and 4-year-olds (memo 11 A)"
+      },
+      "FAM-2 under 3": {
+       "delay_years": 6,
+       "delivered_year": 2040,
+       "group": "early_ed",
+       "mature": 400.0,
+       "short_at_target": 221.259,
+       "target_year": 2034,
+       "what": "Child care for children under 3 (memo 10 B)"
+      }
+     },
+     "price_flag": "high",
+     "required_pts": 6.624,
+     "years": {
+      "2029": {
+       "baseline": 1596.017,
+       "by_line": {
+        "FAM-2 pre-K": {
+         "demand": 0.0,
+         "filled": 0.0
+        },
+        "FAM-2 under 3": {
+         "demand": 0.0,
+         "filled": 0.0
+        }
+       },
+       "demand": 0.0,
+       "feasible": 0.0,
+       "filled": 0.0,
+       "pressure_pct": 0.0,
+       "shortfall": 0.0
+      },
+      "2030": {
+       "baseline": 1596.647,
+       "by_line": {
+        "FAM-2 pre-K": {
+         "demand": 0.0,
+         "filled": 0.0
+        },
+        "FAM-2 under 3": {
+         "demand": 40.0,
+         "filled": 40.0
+        }
+       },
+       "demand": 40.0,
+       "feasible": 47.899,
+       "filled": 40.0,
+       "pressure_pct": 2.505,
+       "shortfall": 0.0
+      },
+      "2031": {
+       "baseline": 1597.277,
+       "by_line": {
+        "FAM-2 pre-K": {
+         "demand": 42.5,
+         "filled": 22.653
+        },
+        "FAM-2 under 3": {
+         "demand": 140.0,
+         "filled": 74.621
+        }
+       },
+       "demand": 182.5,
+       "feasible": 97.274,
+       "filled": 97.274,
+       "pressure_pct": 11.426,
+       "shortfall": 85.226
+      },
+      "2032": {
+       "baseline": 1597.907,
+       "by_line": {
+        "FAM-2 pre-K": {
+         "demand": 85.0,
+         "filled": 38.752
+        },
+        "FAM-2 under 3": {
+         "demand": 240.0,
+         "filled": 109.417
+        }
+       },
+       "demand": 325.0,
+       "feasible": 148.169,
+       "filled": 148.169,
+       "pressure_pct": 20.339,
+       "shortfall": 176.831
+      },
+      "2033": {
+       "baseline": 1598.538,
+       "by_line": {
+        "FAM-2 pre-K": {
+         "demand": 127.5,
+         "filled": 54.717
+        },
+        "FAM-2 under 3": {
+         "demand": 340.0,
+         "filled": 145.913
+        }
+       },
+       "demand": 467.5,
+       "feasible": 200.631,
+       "filled": 200.631,
+       "pressure_pct": 29.245,
+       "shortfall": 266.869
+      },
+      "2034": {
+       "baseline": 1599.169,
+       "by_line": {
+        "FAM-2 pre-K": {
+         "demand": 170.0,
+         "filled": 75.965
+        },
+        "FAM-2 under 3": {
+         "demand": 400.0,
+         "filled": 178.741
+        }
+       },
+       "demand": 570.0,
+       "feasible": 254.706,
+       "filled": 254.706,
+       "pressure_pct": 35.644,
+       "shortfall": 315.294
+      },
+      "2035": {
+       "baseline": 1599.8,
+       "by_line": {
+        "FAM-2 pre-K": {
+         "demand": 170.0,
+         "filled": 92.589
+        },
+        "FAM-2 under 3": {
+         "demand": 400.0,
+         "filled": 217.856
+        }
+       },
+       "demand": 570.0,
+       "feasible": 310.445,
+       "filled": 310.445,
+       "pressure_pct": 35.629,
+       "shortfall": 259.555
+      },
+      "2036": {
+       "baseline": 1600.431,
+       "by_line": {
+        "FAM-2 pre-K": {
+         "demand": 170.0,
+         "filled": 109.724
+        },
+        "FAM-2 under 3": {
+         "demand": 400.0,
+         "filled": 258.174
+        }
+       },
+       "demand": 570.0,
+       "feasible": 367.897,
+       "filled": 367.897,
+       "pressure_pct": 35.615,
+       "shortfall": 202.103
+      },
+      "2037": {
+       "baseline": 1601.063,
+       "by_line": {
+        "FAM-2 pre-K": {
+         "demand": 170.0,
+         "filled": 127.385
+        },
+        "FAM-2 under 3": {
+         "demand": 400.0,
+         "filled": 299.73
+        }
+       },
+       "demand": 570.0,
+       "feasible": 427.116,
+       "filled": 427.116,
+       "pressure_pct": 35.601,
+       "shortfall": 142.884
+      },
+      "2038": {
+       "baseline": 1601.695,
+       "by_line": {
+        "FAM-2 pre-K": {
+         "demand": 170.0,
+         "filled": 145.59
+        },
+        "FAM-2 under 3": {
+         "demand": 400.0,
+         "filled": 342.564
+        }
+       },
+       "demand": 570.0,
+       "feasible": 488.154,
+       "filled": 488.154,
+       "pressure_pct": 35.587,
+       "shortfall": 81.846
+      },
+      "2039": {
+       "baseline": 1602.327,
+       "by_line": {
+        "FAM-2 pre-K": {
+         "demand": 170.0,
+         "filled": 164.353
+        },
+        "FAM-2 under 3": {
+         "demand": 400.0,
+         "filled": 386.713
+        }
+       },
+       "demand": 570.0,
+       "feasible": 551.066,
+       "filled": 551.066,
+       "pressure_pct": 35.573,
+       "shortfall": 18.934
+      },
+      "2040": {
+       "baseline": 1602.959,
+       "by_line": {
+        "FAM-2 pre-K": {
+         "demand": 170.0,
+         "filled": 170.0
+        },
+        "FAM-2 under 3": {
+         "demand": 400.0,
+         "filled": 400.0
+        }
+       },
+       "demand": 570.0,
+       "feasible": 615.911,
+       "filled": 570.0,
+       "pressure_pct": 35.559,
+       "shortfall": 0.0
+      }
+     }
+    },
+    "home_care": {
+     "ceiling_pts": 3.5,
+     "lines": {
+      "HLT-9": {
+       "delay_years": 2,
+       "delivered_year": 2039,
+       "group": "home_care",
+       "mature": 2265.6,
+       "short_at_target": 456.159,
+       "target_year": 2037,
+       "what": "Long-term care benefit: new paid home care workers (memo 9 E, family carers left out)"
+      }
+     },
+     "price_flag": "raised",
+     "required_pts": 4.265,
+     "years": {
+      "2029": {
+       "baseline": 4999.195,
+       "by_line": {
+        "HLT-9": {
+         "demand": 0.0,
+         "filled": 0.0
+        }
+       },
+       "demand": 0.0,
+       "feasible": 0.0,
+       "filled": 0.0,
+       "pressure_pct": 0.0,
+       "shortfall": 0.0
+      },
+      "2030": {
+       "baseline": 5083.126,
+       "by_line": {
+        "HLT-9": {
+         "demand": 0.0,
+         "filled": 0.0
+        }
+       },
+       "demand": 0.0,
+       "feasible": 177.909,
+       "filled": 0.0,
+       "pressure_pct": 0.0,
+       "shortfall": 0.0
+      },
+      "2031": {
+       "baseline": 5168.467,
+       "by_line": {
+        "HLT-9": {
+         "demand": 0.0,
+         "filled": 0.0
+        }
+       },
+       "demand": 0.0,
+       "feasible": 368.124,
+       "filled": 0.0,
+       "pressure_pct": 0.0,
+       "shortfall": 0.0
+      },
+      "2032": {
+       "baseline": 5255.24,
+       "by_line": {
+        "HLT-9": {
+         "demand": 0.0,
+         "filled": 0.0
+        }
+       },
+       "demand": 0.0,
+       "feasible": 571.339,
+       "filled": 0.0,
+       "pressure_pct": 0.0,
+       "shortfall": 0.0
+      },
+      "2033": {
+       "baseline": 5343.471,
+       "by_line": {
+        "HLT-9": {
+         "demand": 0.0,
+         "filled": 0.0
+        }
+       },
+       "demand": 0.0,
+       "feasible": 788.285,
+       "filled": 0.0,
+       "pressure_pct": 0.0,
+       "shortfall": 0.0
+      },
+      "2034": {
+       "baseline": 5433.182,
+       "by_line": {
+        "HLT-9": {
+         "demand": 0.0,
+         "filled": 0.0
+        }
+       },
+       "demand": 0.0,
+       "feasible": 1019.734,
+       "filled": 0.0,
+       "pressure_pct": 0.0,
+       "shortfall": 0.0
+      },
+      "2035": {
+       "baseline": 5524.4,
+       "by_line": {
+        "HLT-9": {
+         "demand": 1132.8,
+         "filled": 1132.8
+        }
+       },
+       "demand": 1132.8,
+       "feasible": 1266.498,
+       "filled": 1132.8,
+       "pressure_pct": 20.505,
+       "shortfall": 0.0
+      },
+      "2036": {
+       "baseline": 5617.149,
+       "by_line": {
+        "HLT-9": {
+         "demand": 1812.48,
+         "filled": 1529.433
+        }
+       },
+       "demand": 1812.48,
+       "feasible": 1529.433,
+       "filled": 1529.433,
+       "pressure_pct": 32.267,
+       "shortfall": 283.047
+      },
+      "2037": {
+       "baseline": 5711.456,
+       "by_line": {
+        "HLT-9": {
+         "demand": 2265.6,
+         "filled": 1809.441
+        }
+       },
+       "demand": 2265.6,
+       "feasible": 1809.441,
+       "filled": 1809.441,
+       "pressure_pct": 39.668,
+       "shortfall": 456.159
+      },
+      "2038": {
+       "baseline": 5807.345,
+       "by_line": {
+        "HLT-9": {
+         "demand": 2265.6,
+         "filled": 2107.47
+        }
+       },
+       "demand": 2265.6,
+       "feasible": 2107.47,
+       "filled": 2107.47,
+       "pressure_pct": 39.013,
+       "shortfall": 158.13
+      },
+      "2039": {
+       "baseline": 5904.845,
+       "by_line": {
+        "HLT-9": {
+         "demand": 2265.6,
+         "filled": 2265.6
+        }
+       },
+       "demand": 2265.6,
+       "feasible": 2424.522,
+       "filled": 2265.6,
+       "pressure_pct": 38.368,
+       "shortfall": 0.0
+      },
+      "2040": {
+       "baseline": 6003.982,
+       "by_line": {
+        "HLT-9": {
+         "demand": 2265.6,
+         "filled": 2265.6
+        }
+       },
+       "demand": 2265.6,
+       "feasible": 2761.65,
+       "filled": 2265.6,
+       "pressure_pct": 37.735,
+       "shortfall": 0.0
+      }
+     }
+    },
+    "physicians": {
+     "ceiling_pts": 1.5,
+     "lines": {
+      "HLT-7 physicians": {
+       "delay_years": 0,
+       "delivered_year": 2035,
+       "group": "physicians",
+       "mature": 50.0,
+       "short_at_target": 0.0,
+       "target_year": 2035,
+       "what": "Single health plan: physicians"
+      }
+     },
+     "price_flag": "raised",
+     "required_pts": 0.911,
+     "years": {
+      "2029": {
+       "baseline": 875.186,
+       "by_line": {
+        "HLT-7 physicians": {
+         "demand": 0.0,
+         "filled": 0.0
+        }
+       },
+       "demand": 0.0,
+       "feasible": 0.0,
+       "filled": 0.0,
+       "pressure_pct": 0.0,
+       "shortfall": 0.0
+      },
+      "2030": {
+       "baseline": 878.311,
+       "by_line": {
+        "HLT-7 physicians": {
+         "demand": 0.0,
+         "filled": 0.0
+        }
+       },
+       "demand": 0.0,
+       "feasible": 13.175,
+       "filled": 0.0,
+       "pressure_pct": 0.0,
+       "shortfall": 0.0
+      },
+      "2031": {
+       "baseline": 881.446,
+       "by_line": {
+        "HLT-7 physicians": {
+         "demand": 15.0,
+         "filled": 15.0
+        }
+       },
+       "demand": 15.0,
+       "feasible": 26.642,
+       "filled": 15.0,
+       "pressure_pct": 1.702,
+       "shortfall": 0.0
+      },
+      "2032": {
+       "baseline": 884.593,
+       "by_line": {
+        "HLT-7 physicians": {
+         "demand": 15.0,
+         "filled": 15.0
+        }
+       },
+       "demand": 15.0,
+       "feasible": 40.407,
+       "filled": 15.0,
+       "pressure_pct": 1.696,
+       "shortfall": 0.0
+      },
+      "2033": {
+       "baseline": 887.75,
+       "by_line": {
+        "HLT-7 physicians": {
+         "demand": 27.5,
+         "filled": 27.5
+        }
+       },
+       "demand": 27.5,
+       "feasible": 54.476,
+       "filled": 27.5,
+       "pressure_pct": 3.098,
+       "shortfall": 0.0
+      },
+      "2034": {
+       "baseline": 890.92,
+       "by_line": {
+        "HLT-7 physicians": {
+         "demand": 40.0,
+         "filled": 40.0
+        }
+       },
+       "demand": 40.0,
+       "feasible": 68.854,
+       "filled": 40.0,
+       "pressure_pct": 4.49,
+       "shortfall": 0.0
+      },
+      "2035": {
+       "baseline": 894.1,
+       "by_line": {
+        "HLT-7 physicians": {
+         "demand": 50.0,
+         "filled": 50.0
+        }
+       },
+       "demand": 50.0,
+       "feasible": 83.548,
+       "filled": 50.0,
+       "pressure_pct": 5.592,
+       "shortfall": 0.0
+      },
+      "2036": {
+       "baseline": 897.292,
+       "by_line": {
+        "HLT-7 physicians": {
+         "demand": 50.0,
+         "filled": 50.0
+        }
+       },
+       "demand": 50.0,
+       "feasible": 98.563,
+       "filled": 50.0,
+       "pressure_pct": 5.572,
+       "shortfall": 0.0
+      },
+      "2037": {
+       "baseline": 900.495,
+       "by_line": {
+        "HLT-7 physicians": {
+         "demand": 50.0,
+         "filled": 50.0
+        }
+       },
+       "demand": 50.0,
+       "feasible": 113.906,
+       "filled": 50.0,
+       "pressure_pct": 5.553,
+       "shortfall": 0.0
+      },
+      "2038": {
+       "baseline": 903.71,
+       "by_line": {
+        "HLT-7 physicians": {
+         "demand": 50.0,
+         "filled": 50.0
+        }
+       },
+       "demand": 50.0,
+       "feasible": 129.583,
+       "filled": 50.0,
+       "pressure_pct": 5.533,
+       "shortfall": 0.0
+      },
+      "2039": {
+       "baseline": 906.936,
+       "by_line": {
+        "HLT-7 physicians": {
+         "demand": 50.0,
+         "filled": 50.0
+        }
+       },
+       "demand": 50.0,
+       "feasible": 145.6,
+       "filled": 50.0,
+       "pressure_pct": 5.513,
+       "shortfall": 0.0
+      },
+      "2040": {
+       "baseline": 910.173,
+       "by_line": {
+        "HLT-7 physicians": {
+         "demand": 50.0,
+         "filled": 50.0
+        }
+       },
+       "demand": 50.0,
+       "feasible": 161.964,
+       "filled": 50.0,
+       "pressure_pct": 5.493,
+       "shortfall": 0.0
+      }
+     }
+    },
+    "rn": {
+     "ceiling_pts": 1.5,
+     "lines": {
+      "HLT-11 nurses": {
+       "delay_years": 0,
+       "delivered_year": 2031,
+       "group": "rn",
+       "mature": 16.0,
+       "short_at_target": 0.0,
+       "target_year": 2031,
+       "what": "Nursing-home staffing standard: registered nurses"
+      },
+      "HLT-7 nurses": {
+       "delay_years": 0,
+       "delivered_year": 2035,
+       "group": "rn",
+       "mature": 173.27,
+       "short_at_target": 0.0,
+       "target_year": 2035,
+       "what": "Single health plan: registered nurses"
+      }
+     },
+     "price_flag": "low",
+     "required_pts": 0.945,
+     "years": {
+      "2029": {
+       "baseline": 3542.005,
+       "by_line": {
+        "HLT-11 nurses": {
+         "demand": 0.0,
+         "filled": 0.0
+        },
+        "HLT-7 nurses": {
+         "demand": 0.0,
+         "filled": 0.0
+        }
+       },
+       "demand": 0.0,
+       "feasible": 0.0,
+       "filled": 0.0,
+       "pressure_pct": 0.0,
+       "shortfall": 0.0
+      },
+      "2030": {
+       "baseline": 3561.42,
+       "by_line": {
+        "HLT-11 nurses": {
+         "demand": 0.0,
+         "filled": 0.0
+        },
+        "HLT-7 nurses": {
+         "demand": 0.0,
+         "filled": 0.0
+        }
+       },
+       "demand": 0.0,
+       "feasible": 53.421,
+       "filled": 0.0,
+       "pressure_pct": 0.0,
+       "shortfall": 0.0
+      },
+      "2031": {
+       "baseline": 3580.941,
+       "by_line": {
+        "HLT-11 nurses": {
+         "demand": 16.0,
+         "filled": 16.0
+        },
+        "HLT-7 nurses": {
+         "demand": 51.981,
+         "filled": 51.981
+        }
+       },
+       "demand": 67.981,
+       "feasible": 108.234,
+       "filled": 67.981,
+       "pressure_pct": 1.898,
+       "shortfall": 0.0
+      },
+      "2032": {
+       "baseline": 3600.568,
+       "by_line": {
+        "HLT-11 nurses": {
+         "demand": 16.0,
+         "filled": 16.0
+        },
+        "HLT-7 nurses": {
+         "demand": 51.981,
+         "filled": 51.981
+        }
+       },
+       "demand": 67.981,
+       "feasible": 164.468,
+       "filled": 67.981,
+       "pressure_pct": 1.888,
+       "shortfall": 0.0
+      },
+      "2033": {
+       "baseline": 3620.304,
+       "by_line": {
+        "HLT-11 nurses": {
+         "demand": 16.0,
+         "filled": 16.0
+        },
+        "HLT-7 nurses": {
+         "demand": 95.299,
+         "filled": 95.299
+        }
+       },
+       "demand": 111.299,
+       "feasible": 222.155,
+       "filled": 111.299,
+       "pressure_pct": 3.074,
+       "shortfall": 0.0
+      },
+      "2034": {
+       "baseline": 3640.148,
+       "by_line": {
+        "HLT-11 nurses": {
+         "demand": 16.0,
+         "filled": 16.0
+        },
+        "HLT-7 nurses": {
+         "demand": 138.616,
+         "filled": 138.616
+        }
+       },
+       "demand": 154.616,
+       "feasible": 281.325,
+       "filled": 154.616,
+       "pressure_pct": 4.248,
+       "shortfall": 0.0
+      },
+      "2035": {
+       "baseline": 3660.1,
+       "by_line": {
+        "HLT-11 nurses": {
+         "demand": 16.0,
+         "filled": 16.0
+        },
+        "HLT-7 nurses": {
+         "demand": 173.27,
+         "filled": 173.27
+        }
+       },
+       "demand": 189.27,
+       "feasible": 342.012,
+       "filled": 189.27,
+       "pressure_pct": 5.171,
+       "shortfall": 0.0
+      },
+      "2036": {
+       "baseline": 3680.162,
+       "by_line": {
+        "HLT-11 nurses": {
+         "demand": 16.0,
+         "filled": 16.0
+        },
+        "HLT-7 nurses": {
+         "demand": 173.27,
+         "filled": 173.27
+        }
+       },
+       "demand": 189.27,
+       "feasible": 404.247,
+       "filled": 189.27,
+       "pressure_pct": 5.143,
+       "shortfall": 0.0
+      },
+      "2037": {
+       "baseline": 3700.333,
+       "by_line": {
+        "HLT-11 nurses": {
+         "demand": 16.0,
+         "filled": 16.0
+        },
+        "HLT-7 nurses": {
+         "demand": 173.27,
+         "filled": 173.27
+        }
+       },
+       "demand": 189.27,
+       "feasible": 468.065,
+       "filled": 189.27,
+       "pressure_pct": 5.115,
+       "shortfall": 0.0
+      },
+      "2038": {
+       "baseline": 3720.616,
+       "by_line": {
+        "HLT-11 nurses": {
+         "demand": 16.0,
+         "filled": 16.0
+        },
+        "HLT-7 nurses": {
+         "demand": 173.27,
+         "filled": 173.27
+        }
+       },
+       "demand": 189.27,
+       "feasible": 533.499,
+       "filled": 189.27,
+       "pressure_pct": 5.087,
+       "shortfall": 0.0
+      },
+      "2039": {
+       "baseline": 3741.009,
+       "by_line": {
+        "HLT-11 nurses": {
+         "demand": 16.0,
+         "filled": 16.0
+        },
+        "HLT-7 nurses": {
+         "demand": 173.27,
+         "filled": 173.27
+        }
+       },
+       "demand": 189.27,
+       "feasible": 600.585,
+       "filled": 189.27,
+       "pressure_pct": 5.059,
+       "shortfall": 0.0
+      },
+      "2040": {
+       "baseline": 3761.515,
+       "by_line": {
+        "HLT-11 nurses": {
+         "demand": 16.0,
+         "filled": 16.0
+        },
+        "HLT-7 nurses": {
+         "demand": 173.27,
+         "filled": 173.27
+        }
+       },
+       "demand": 189.27,
+       "feasible": 669.358,
+       "filled": 189.27,
+       "pressure_pct": 5.032,
+       "shortfall": 0.0
+      }
+     }
+    }
+   },
+   "total_demand_k": {
+    "2029": 0.0,
+    "2030": 40.0,
+    "2031": 265.481,
+    "2032": 407.981,
+    "2033": 606.298,
+    "2034": 764.616,
+    "2035": 1942.07,
+    "2036": 2621.75,
+    "2037": 3074.87,
+    "2038": 3074.87,
+    "2039": 3074.87,
+    "2040": 3074.87
+   },
+   "total_shortfall_k": {
+    "2029": 0.0,
+    "2030": 0.0,
+    "2031": 85.226,
+    "2032": 176.831,
+    "2033": 266.869,
+    "2034": 315.294,
+    "2035": 259.555,
+    "2036": 485.149,
+    "2037": 599.044,
+    "2038": 239.976,
+    "2039": 18.934,
+    "2040": 0.0
+   }
+  },
+  "favourable": {
+   "groups": {
+    "early_ed": {
+     "ceiling_pts": 4.5,
+     "lines": {
+      "FAM-2 pre-K": {
+       "delay_years": 0,
+       "delivered_year": 2034,
+       "group": "early_ed",
+       "mature": 113.333,
+       "short_at_target": 0.0,
+       "target_year": 2034,
+       "what": "Pre-K for 3- and 4-year-olds (memo 11 A)"
+      },
+      "FAM-2 under 3": {
+       "delay_years": 0,
+       "delivered_year": 2034,
+       "group": "early_ed",
+       "mature": 166.667,
+       "short_at_target": 0.0,
+       "target_year": 2034,
+       "what": "Child care for children under 3 (memo 10 B)"
+      }
+     },
+     "price_flag": "raised",
+     "required_pts": 3.371,
+     "years": {
+      "2029": {
+       "baseline": 1596.017,
+       "by_line": {
+        "FAM-2 pre-K": {
+         "demand": 0.0,
+         "filled": 0.0
+        },
+        "FAM-2 under 3": {
+         "demand": 0.0,
+         "filled": 0.0
+        }
+       },
+       "demand": 0.0,
+       "feasible": 0.0,
+       "filled": 0.0,
+       "pressure_pct": 0.0,
+       "shortfall": 0.0
+      },
+      "2030": {
+       "baseline": 1596.647,
+       "by_line": {
+        "FAM-2 pre-K": {
+         "demand": 0.0,
+         "filled": 0.0
+        },
+        "FAM-2 under 3": {
+         "demand": 16.667,
+         "filled": 16.667
+        }
+       },
+       "demand": 16.667,
+       "feasible": 71.849,
+       "filled": 16.667,
+       "pressure_pct": 1.044,
+       "shortfall": 0.0
+      },
+      "2031": {
+       "baseline": 1597.277,
+       "by_line": {
+        "FAM-2 pre-K": {
+         "demand": 28.333,
+         "filled": 28.333
+        },
+        "FAM-2 under 3": {
+         "demand": 58.333,
+         "filled": 58.333
+        }
+       },
+       "demand": 86.667,
+       "feasible": 146.989,
+       "filled": 86.667,
+       "pressure_pct": 5.426,
+       "shortfall": 0.0
+      },
+      "2032": {
+       "baseline": 1597.907,
+       "by_line": {
+        "FAM-2 pre-K": {
+         "demand": 56.667,
+         "filled": 56.667
+        },
+        "FAM-2 under 3": {
+         "demand": 100.0,
+         "filled": 100.0
+        }
+       },
+       "demand": 156.667,
+       "feasible": 225.57,
+       "filled": 156.667,
+       "pressure_pct": 9.804,
+       "shortfall": 0.0
+      },
+      "2033": {
+       "baseline": 1598.538,
+       "by_line": {
+        "FAM-2 pre-K": {
+         "demand": 85.0,
+         "filled": 85.0
+        },
+        "FAM-2 under 3": {
+         "demand": 141.667,
+         "filled": 141.667
+        }
+       },
+       "demand": 226.667,
+       "feasible": 307.748,
+       "filled": 226.667,
+       "pressure_pct": 14.18,
+       "shortfall": 0.0
+      },
+      "2034": {
+       "baseline": 1599.169,
+       "by_line": {
+        "FAM-2 pre-K": {
+         "demand": 113.333,
+         "filled": 113.333
+        },
+        "FAM-2 under 3": {
+         "demand": 166.667,
+         "filled": 166.667
+        }
+       },
+       "demand": 280.0,
+       "feasible": 393.686,
+       "filled": 280.0,
+       "pressure_pct": 17.509,
+       "shortfall": 0.0
+      },
+      "2035": {
+       "baseline": 1599.8,
+       "by_line": {
+        "FAM-2 pre-K": {
+         "demand": 113.333,
+         "filled": 113.333
+        },
+        "FAM-2 under 3": {
+         "demand": 166.667,
+         "filled": 166.667
+        }
+       },
+       "demand": 280.0,
+       "feasible": 483.556,
+       "filled": 280.0,
+       "pressure_pct": 17.502,
+       "shortfall": 0.0
+      },
+      "2036": {
+       "baseline": 1600.431,
+       "by_line": {
+        "FAM-2 pre-K": {
+         "demand": 113.333,
+         "filled": 113.333
+        },
+        "FAM-2 under 3": {
+         "demand": 166.667,
+         "filled": 166.667
+        }
+       },
+       "demand": 280.0,
+       "feasible": 577.535,
+       "filled": 280.0,
+       "pressure_pct": 17.495,
+       "shortfall": 0.0
+      },
+      "2037": {
+       "baseline": 1601.063,
+       "by_line": {
+        "FAM-2 pre-K": {
+         "demand": 113.333,
+         "filled": 113.333
+        },
+        "FAM-2 under 3": {
+         "demand": 166.667,
+         "filled": 166.667
+        }
+       },
+       "demand": 280.0,
+       "feasible": 675.81,
+       "filled": 280.0,
+       "pressure_pct": 17.488,
+       "shortfall": 0.0
+      },
+      "2038": {
+       "baseline": 1601.695,
+       "by_line": {
+        "FAM-2 pre-K": {
+         "demand": 113.333,
+         "filled": 113.333
+        },
+        "FAM-2 under 3": {
+         "demand": 166.667,
+         "filled": 166.667
+        }
+       },
+       "demand": 280.0,
+       "feasible": 778.576,
+       "filled": 280.0,
+       "pressure_pct": 17.481,
+       "shortfall": 0.0
+      },
+      "2039": {
+       "baseline": 1602.327,
+       "by_line": {
+        "FAM-2 pre-K": {
+         "demand": 113.333,
+         "filled": 113.333
+        },
+        "FAM-2 under 3": {
+         "demand": 166.667,
+         "filled": 166.667
+        }
+       },
+       "demand": 280.0,
+       "feasible": 886.038,
+       "filled": 280.0,
+       "pressure_pct": 17.475,
+       "shortfall": 0.0
+      },
+      "2040": {
+       "baseline": 1602.959,
+       "by_line": {
+        "FAM-2 pre-K": {
+         "demand": 113.333,
+         "filled": 113.333
+        },
+        "FAM-2 under 3": {
+         "demand": 166.667,
+         "filled": 166.667
+        }
+       },
+       "demand": 280.0,
+       "feasible": 998.408,
+       "filled": 280.0,
+       "pressure_pct": 17.468,
+       "shortfall": 0.0
+      }
+     }
+    },
+    "home_care": {
+     "ceiling_pts": 5.3,
+     "lines": {
+      "HLT-9": {
+       "delay_years": 0,
+       "delivered_year": 2037,
+       "group": "home_care",
+       "mature": 595.529,
+       "short_at_target": 0.0,
+       "target_year": 2037,
+       "what": "Long-term care benefit: new paid home care workers (memo 9 E, family carers left out)"
+      }
+     },
+     "price_flag": "low",
+     "required_pts": 1.248,
+     "years": {
+      "2029": {
+       "baseline": 4999.195,
+       "by_line": {
+        "HLT-9": {
+         "demand": 0.0,
+         "filled": 0.0
+        }
+       },
+       "demand": 0.0,
+       "feasible": 0.0,
+       "filled": 0.0,
+       "pressure_pct": 0.0,
+       "shortfall": 0.0
+      },
+      "2030": {
+       "baseline": 5083.126,
+       "by_line": {
+        "HLT-9": {
+         "demand": 0.0,
+         "filled": 0.0
+        }
+       },
+       "demand": 0.0,
+       "feasible": 269.406,
+       "filled": 0.0,
+       "pressure_pct": 0.0,
+       "shortfall": 0.0
+      },
+      "2031": {
+       "baseline": 5168.467,
+       "by_line": {
+        "HLT-9": {
+         "demand": 0.0,
+         "filled": 0.0
+        }
+       },
+       "demand": 0.0,
+       "feasible": 562.376,
+       "filled": 0.0,
+       "pressure_pct": 0.0,
+       "shortfall": 0.0
+      },
+      "2032": {
+       "baseline": 5255.24,
+       "by_line": {
+        "HLT-9": {
+         "demand": 0.0,
+         "filled": 0.0
+        }
+       },
+       "demand": 0.0,
+       "feasible": 880.652,
+       "filled": 0.0,
+       "pressure_pct": 0.0,
+       "shortfall": 0.0
+      },
+      "2033": {
+       "baseline": 5343.471,
+       "by_line": {
+        "HLT-9": {
+         "demand": 0.0,
+         "filled": 0.0
+        }
+       },
+       "demand": 0.0,
+       "feasible": 1226.099,
+       "filled": 0.0,
+       "pressure_pct": 0.0,
+       "shortfall": 0.0
+      },
+      "2034": {
+       "baseline": 5433.182,
+       "by_line": {
+        "HLT-9": {
+         "demand": 0.0,
+         "filled": 0.0
+        }
+       },
+       "demand": 0.0,
+       "feasible": 1600.717,
+       "filled": 0.0,
+       "pressure_pct": 0.0,
+       "shortfall": 0.0
+      },
+      "2035": {
+       "baseline": 5524.4,
+       "by_line": {
+        "HLT-9": {
+         "demand": 297.765,
+         "filled": 297.765
+        }
+       },
+       "demand": 297.765,
+       "feasible": 2006.647,
+       "filled": 297.765,
+       "pressure_pct": 5.39,
+       "shortfall": 0.0
+      },
+      "2036": {
+       "baseline": 5617.149,
+       "by_line": {
+        "HLT-9": {
+         "demand": 476.424,
+         "filled": 476.424
+        }
+       },
+       "demand": 476.424,
+       "feasible": 2446.183,
+       "filled": 476.424,
+       "pressure_pct": 8.482,
+       "shortfall": 0.0
+      },
+      "2037": {
+       "baseline": 5711.456,
+       "by_line": {
+        "HLT-9": {
+         "demand": 595.529,
+         "filled": 595.529
+        }
+       },
+       "demand": 595.529,
+       "feasible": 2921.784,
+       "filled": 595.529,
+       "pressure_pct": 10.427,
+       "shortfall": 0.0
+      },
+      "2038": {
+       "baseline": 5807.345,
+       "by_line": {
+        "HLT-9": {
+         "demand": 595.529,
+         "filled": 595.529
+        }
+       },
+       "demand": 595.529,
+       "feasible": 3436.081,
+       "filled": 595.529,
+       "pressure_pct": 10.255,
+       "shortfall": 0.0
+      },
+      "2039": {
+       "baseline": 5904.845,
+       "by_line": {
+        "HLT-9": {
+         "demand": 595.529,
+         "filled": 595.529
+        }
+       },
+       "demand": 595.529,
+       "feasible": 3991.896,
+       "filled": 595.529,
+       "pressure_pct": 10.085,
+       "shortfall": 0.0
+      },
+      "2040": {
+       "baseline": 6003.982,
+       "by_line": {
+        "HLT-9": {
+         "demand": 595.529,
+         "filled": 595.529
+        }
+       },
+       "demand": 595.529,
+       "feasible": 4592.25,
+       "filled": 595.529,
+       "pressure_pct": 9.919,
+       "shortfall": 0.0
+      }
+     }
+    },
+    "physicians": {
+     "ceiling_pts": 1.7,
+     "lines": {
+      "HLT-7 physicians": {
+       "delay_years": 0,
+       "delivered_year": 2035,
+       "group": "physicians",
+       "mature": 25.884,
+       "short_at_target": 0.0,
+       "target_year": 2035,
+       "what": "Single health plan: physicians"
+      }
+     },
+     "price_flag": "low",
+     "required_pts": 0.477,
+     "years": {
+      "2029": {
+       "baseline": 875.186,
+       "by_line": {
+        "HLT-7 physicians": {
+         "demand": 0.0,
+         "filled": 0.0
+        }
+       },
+       "demand": 0.0,
+       "feasible": 0.0,
+       "filled": 0.0,
+       "pressure_pct": 0.0,
+       "shortfall": 0.0
+      },
+      "2030": {
+       "baseline": 878.311,
+       "by_line": {
+        "HLT-7 physicians": {
+         "demand": 0.0,
+         "filled": 0.0
+        }
+       },
+       "demand": 0.0,
+       "feasible": 14.931,
+       "filled": 0.0,
+       "pressure_pct": 0.0,
+       "shortfall": 0.0
+      },
+      "2031": {
+       "baseline": 881.446,
+       "by_line": {
+        "HLT-7 physicians": {
+         "demand": 7.765,
+         "filled": 7.765
+        }
+       },
+       "demand": 7.765,
+       "feasible": 30.224,
+       "filled": 7.765,
+       "pressure_pct": 0.881,
+       "shortfall": 0.0
+      },
+      "2032": {
+       "baseline": 884.593,
+       "by_line": {
+        "HLT-7 physicians": {
+         "demand": 7.765,
+         "filled": 7.765
+        }
+       },
+       "demand": 7.765,
+       "feasible": 45.886,
+       "filled": 7.765,
+       "pressure_pct": 0.878,
+       "shortfall": 0.0
+      },
+      "2033": {
+       "baseline": 887.75,
+       "by_line": {
+        "HLT-7 physicians": {
+         "demand": 14.236,
+         "filled": 14.236
+        }
+       },
+       "demand": 14.236,
+       "feasible": 61.924,
+       "filled": 14.236,
+       "pressure_pct": 1.604,
+       "shortfall": 0.0
+      },
+      "2034": {
+       "baseline": 890.92,
+       "by_line": {
+        "HLT-7 physicians": {
+         "demand": 20.707,
+         "filled": 20.707
+        }
+       },
+       "demand": 20.707,
+       "feasible": 78.347,
+       "filled": 20.707,
+       "pressure_pct": 2.324,
+       "shortfall": 0.0
+      },
+      "2035": {
+       "baseline": 894.1,
+       "by_line": {
+        "HLT-7 physicians": {
+         "demand": 25.884,
+         "filled": 25.884
+        }
+       },
+       "demand": 25.884,
+       "feasible": 95.163,
+       "filled": 25.884,
+       "pressure_pct": 2.895,
+       "shortfall": 0.0
+      },
+      "2036": {
+       "baseline": 897.292,
+       "by_line": {
+        "HLT-7 physicians": {
+         "demand": 25.884,
+         "filled": 25.884
+        }
+       },
+       "demand": 25.884,
+       "feasible": 112.38,
+       "filled": 25.884,
+       "pressure_pct": 2.885,
+       "shortfall": 0.0
+      },
+      "2037": {
+       "baseline": 900.495,
+       "by_line": {
+        "HLT-7 physicians": {
+         "demand": 25.884,
+         "filled": 25.884
+        }
+       },
+       "demand": 25.884,
+       "feasible": 130.007,
+       "filled": 25.884,
+       "pressure_pct": 2.874,
+       "shortfall": 0.0
+      },
+      "2038": {
+       "baseline": 903.71,
+       "by_line": {
+        "HLT-7 physicians": {
+         "demand": 25.884,
+         "filled": 25.884
+        }
+       },
+       "demand": 25.884,
+       "feasible": 148.052,
+       "filled": 25.884,
+       "pressure_pct": 2.864,
+       "shortfall": 0.0
+      },
+      "2039": {
+       "baseline": 906.936,
+       "by_line": {
+        "HLT-7 physicians": {
+         "demand": 25.884,
+         "filled": 25.884
+        }
+       },
+       "demand": 25.884,
+       "feasible": 166.525,
+       "filled": 25.884,
+       "pressure_pct": 2.854,
+       "shortfall": 0.0
+      },
+      "2040": {
+       "baseline": 910.173,
+       "by_line": {
+        "HLT-7 physicians": {
+         "demand": 25.884,
+         "filled": 25.884
+        }
+       },
+       "demand": 25.884,
+       "feasible": 185.433,
+       "filled": 25.884,
+       "pressure_pct": 2.844,
+       "shortfall": 0.0
+      }
+     }
+    },
+    "rn": {
+     "ceiling_pts": 2.5,
+     "lines": {
+      "HLT-11 nurses": {
+       "delay_years": 0,
+       "delivered_year": 2031,
+       "group": "rn",
+       "mature": 16.0,
+       "short_at_target": 0.0,
+       "target_year": 2031,
+       "what": "Nursing-home staffing standard: registered nurses"
+      },
+      "HLT-7 nurses": {
+       "delay_years": 0,
+       "delivered_year": 2035,
+       "group": "rn",
+       "mature": 103.962,
+       "short_at_target": 0.0,
+       "target_year": 2035,
+       "what": "Single health plan: registered nurses"
+      }
+     },
+     "price_flag": "low",
+     "required_pts": 0.657,
+     "years": {
+      "2029": {
+       "baseline": 3542.005,
+       "by_line": {
+        "HLT-11 nurses": {
+         "demand": 0.0,
+         "filled": 0.0
+        },
+        "HLT-7 nurses": {
+         "demand": 0.0,
+         "filled": 0.0
+        }
+       },
+       "demand": 0.0,
+       "feasible": 0.0,
+       "filled": 0.0,
+       "pressure_pct": 0.0,
+       "shortfall": 0.0
+      },
+      "2030": {
+       "baseline": 3561.42,
+       "by_line": {
+        "HLT-11 nurses": {
+         "demand": 0.0,
+         "filled": 0.0
+        },
+        "HLT-7 nurses": {
+         "demand": 0.0,
+         "filled": 0.0
+        }
+       },
+       "demand": 0.0,
+       "feasible": 89.035,
+       "filled": 0.0,
+       "pressure_pct": 0.0,
+       "shortfall": 0.0
+      },
+      "2031": {
+       "baseline": 3580.941,
+       "by_line": {
+        "HLT-11 nurses": {
+         "demand": 16.0,
+         "filled": 16.0
+        },
+        "HLT-7 nurses": {
+         "demand": 31.189,
+         "filled": 31.189
+        }
+       },
+       "demand": 47.189,
+       "feasible": 181.285,
+       "filled": 47.189,
+       "pressure_pct": 1.318,
+       "shortfall": 0.0
+      },
+      "2032": {
+       "baseline": 3600.568,
+       "by_line": {
+        "HLT-11 nurses": {
+         "demand": 16.0,
+         "filled": 16.0
+        },
+        "HLT-7 nurses": {
+         "demand": 31.189,
+         "filled": 31.189
+        }
+       },
+       "demand": 47.189,
+       "feasible": 276.85,
+       "filled": 47.189,
+       "pressure_pct": 1.311,
+       "shortfall": 0.0
+      },
+      "2033": {
+       "baseline": 3620.304,
+       "by_line": {
+        "HLT-11 nurses": {
+         "demand": 16.0,
+         "filled": 16.0
+        },
+        "HLT-7 nurses": {
+         "demand": 57.179,
+         "filled": 57.179
+        }
+       },
+       "demand": 73.179,
+       "feasible": 375.834,
+       "filled": 73.179,
+       "pressure_pct": 2.021,
+       "shortfall": 0.0
+      },
+      "2034": {
+       "baseline": 3640.148,
+       "by_line": {
+        "HLT-11 nurses": {
+         "demand": 16.0,
+         "filled": 16.0
+        },
+        "HLT-7 nurses": {
+         "demand": 83.17,
+         "filled": 83.17
+        }
+       },
+       "demand": 99.17,
+       "feasible": 478.345,
+       "filled": 99.17,
+       "pressure_pct": 2.724,
+       "shortfall": 0.0
+      },
+      "2035": {
+       "baseline": 3660.1,
+       "by_line": {
+        "HLT-11 nurses": {
+         "demand": 16.0,
+         "filled": 16.0
+        },
+        "HLT-7 nurses": {
+         "demand": 103.962,
+         "filled": 103.962
+        }
+       },
+       "demand": 119.962,
+       "feasible": 584.494,
+       "filled": 119.962,
+       "pressure_pct": 3.278,
+       "shortfall": 0.0
+      },
+      "2036": {
+       "baseline": 3680.162,
+       "by_line": {
+        "HLT-11 nurses": {
+         "demand": 16.0,
+         "filled": 16.0
+        },
+        "HLT-7 nurses": {
+         "demand": 103.962,
+         "filled": 103.962
+        }
+       },
+       "demand": 119.962,
+       "feasible": 694.394,
+       "filled": 119.962,
+       "pressure_pct": 3.26,
+       "shortfall": 0.0
+      },
+      "2037": {
+       "baseline": 3700.333,
+       "by_line": {
+        "HLT-11 nurses": {
+         "demand": 16.0,
+         "filled": 16.0
+        },
+        "HLT-7 nurses": {
+         "demand": 103.962,
+         "filled": 103.962
+        }
+       },
+       "demand": 119.962,
+       "feasible": 808.164,
+       "filled": 119.962,
+       "pressure_pct": 3.242,
+       "shortfall": 0.0
+      },
+      "2038": {
+       "baseline": 3720.616,
+       "by_line": {
+        "HLT-11 nurses": {
+         "demand": 16.0,
+         "filled": 16.0
+        },
+        "HLT-7 nurses": {
+         "demand": 103.962,
+         "filled": 103.962
+        }
+       },
+       "demand": 119.962,
+       "feasible": 925.923,
+       "filled": 119.962,
+       "pressure_pct": 3.224,
+       "shortfall": 0.0
+      },
+      "2039": {
+       "baseline": 3741.009,
+       "by_line": {
+        "HLT-11 nurses": {
+         "demand": 16.0,
+         "filled": 16.0
+        },
+        "HLT-7 nurses": {
+         "demand": 103.962,
+         "filled": 103.962
+        }
+       },
+       "demand": 119.962,
+       "feasible": 1047.799,
+       "filled": 119.962,
+       "pressure_pct": 3.207,
+       "shortfall": 0.0
+      },
+      "2040": {
+       "baseline": 3761.515,
+       "by_line": {
+        "HLT-11 nurses": {
+         "demand": 16.0,
+         "filled": 16.0
+        },
+        "HLT-7 nurses": {
+         "demand": 103.962,
+         "filled": 103.962
+        }
+       },
+       "demand": 119.962,
+       "feasible": 1173.918,
+       "filled": 119.962,
+       "pressure_pct": 3.189,
+       "shortfall": 0.0
+      }
+     }
+    }
+   },
+   "total_demand_k": {
+    "2029": 0.0,
+    "2030": 16.667,
+    "2031": 141.62,
+    "2032": 211.62,
+    "2033": 314.082,
+    "2034": 399.877,
+    "2035": 723.611,
+    "2036": 902.27,
+    "2037": 1021.375,
+    "2038": 1021.375,
+    "2039": 1021.375,
+    "2040": 1021.375
+   },
+   "total_shortfall_k": {
+    "2029": 0.0,
+    "2030": 0.0,
+    "2031": 0.0,
+    "2032": 0.0,
+    "2033": 0.0,
+    "2034": 0.0,
+    "2035": 0.0,
+    "2036": 0.0,
+    "2037": 0.0,
+    "2038": 0.0,
+    "2039": 0.0,
+    "2040": 0.0
+   }
+  },
+  "stress": {
+   "groups": {
+    "early_ed": {
+     "ceiling_pts": 2.0,
+     "lines": {
+      "FAM-2 pre-K": {
+       "delay_years": null,
+       "delivered_year": "not by 2040",
+       "group": "early_ed",
+       "mature": 226.667,
+       "short_at_target": 188.038,
+       "target_year": 2034,
+       "what": "Pre-K for 3- and 4-year-olds (memo 11 A)"
+      },
+      "FAM-2 under 3": {
+       "delay_years": null,
+       "delivered_year": "not by 2040",
+       "group": "early_ed",
+       "mature": 750.0,
+       "short_at_target": 622.186,
+       "target_year": 2034,
+       "what": "Child care for children under 3 (memo 10 B)"
+      }
+     },
+     "price_flag": "high",
+     "required_pts": 10.763,
+     "years": {
+      "2029": {
+       "baseline": 1596.017,
+       "by_line": {
+        "FAM-2 pre-K": {
+         "demand": 0.0,
+         "filled": 0.0
+        },
+        "FAM-2 under 3": {
+         "demand": 0.0,
+         "filled": 0.0
+        }
+       },
+       "demand": 0.0,
+       "feasible": 0.0,
+       "filled": 0.0,
+       "pressure_pct": 0.0,
+       "shortfall": 0.0
+      },
+      "2030": {
+       "baseline": 1596.647,
+       "by_line": {
+        "FAM-2 pre-K": {
+         "demand": 0.0,
+         "filled": 0.0
+        },
+        "FAM-2 under 3": {
+         "demand": 75.0,
+         "filled": 31.933
+        }
+       },
+       "demand": 75.0,
+       "feasible": 31.933,
+       "filled": 31.933,
+       "pressure_pct": 4.697,
+       "shortfall": 43.067
+      },
+      "2031": {
+       "baseline": 1597.277,
+       "by_line": {
+        "FAM-2 pre-K": {
+         "demand": 56.667,
+         "filled": 11.457
+        },
+        "FAM-2 under 3": {
+         "demand": 262.5,
+         "filled": 53.073
+        }
+       },
+       "demand": 319.167,
+       "feasible": 64.53,
+       "filled": 64.53,
+       "pressure_pct": 19.982,
+       "shortfall": 254.637
+      },
+      "2032": {
+       "baseline": 1597.907,
+       "by_line": {
+        "FAM-2 pre-K": {
+         "demand": 113.333,
+         "filled": 19.677
+        },
+        "FAM-2 under 3": {
+         "demand": 450.0,
+         "filled": 78.128
+        }
+       },
+       "demand": 563.333,
+       "feasible": 97.805,
+       "filled": 97.805,
+       "pressure_pct": 35.254,
+       "shortfall": 465.529
+      },
+      "2033": {
+       "baseline": 1598.538,
+       "by_line": {
+        "FAM-2 pre-K": {
+         "demand": 170.0,
+         "filled": 27.741
+        },
+        "FAM-2 under 3": {
+         "demand": 637.5,
+         "filled": 104.03
+        }
+       },
+       "demand": 807.5,
+       "feasible": 131.771,
+       "filled": 131.771,
+       "pressure_pct": 50.515,
+       "shortfall": 675.729
+      },
+      "2034": {
+       "baseline": 1599.169,
+       "by_line": {
+        "FAM-2 pre-K": {
+         "demand": 226.667,
+         "filled": 38.628
+        },
+        "FAM-2 under 3": {
+         "demand": 750.0,
+         "filled": 127.814
+        }
+       },
+       "demand": 976.667,
+       "feasible": 166.443,
+       "filled": 166.443,
+       "pressure_pct": 61.073,
+       "shortfall": 810.224
+      },
+      "2035": {
+       "baseline": 1599.8,
+       "by_line": {
+        "FAM-2 pre-K": {
+         "demand": 226.667,
+         "filled": 46.842
+        },
+        "FAM-2 under 3": {
+         "demand": 750.0,
+         "filled": 154.992
+        }
+       },
+       "demand": 976.667,
+       "feasible": 201.835,
+       "filled": 201.835,
+       "pressure_pct": 61.049,
+       "shortfall": 774.832
+      },
+      "2036": {
+       "baseline": 1600.431,
+       "by_line": {
+        "FAM-2 pre-K": {
+         "demand": 226.667,
+         "filled": 55.226
+        },
+        "FAM-2 under 3": {
+         "demand": 750.0,
+         "filled": 182.735
+        }
+       },
+       "demand": 976.667,
+       "feasible": 237.961,
+       "filled": 237.961,
+       "pressure_pct": 61.025,
+       "shortfall": 738.705
+      },
+      "2037": {
+       "baseline": 1601.063,
+       "by_line": {
+        "FAM-2 pre-K": {
+         "demand": 226.667,
+         "filled": 63.785
+        },
+        "FAM-2 under 3": {
+         "demand": 750.0,
+         "filled": 211.053
+        }
+       },
+       "demand": 976.667,
+       "feasible": 274.837,
+       "filled": 274.837,
+       "pressure_pct": 61.001,
+       "shortfall": 701.829
+      },
+      "2038": {
+       "baseline": 1601.695,
+       "by_line": {
+        "FAM-2 pre-K": {
+         "demand": 226.667,
+         "filled": 72.521
+        },
+        "FAM-2 under 3": {
+         "demand": 750.0,
+         "filled": 239.958
+        }
+       },
+       "demand": 976.667,
+       "feasible": 312.479,
+       "filled": 312.479,
+       "pressure_pct": 60.977,
+       "shortfall": 664.188
+      },
+      "2039": {
+       "baseline": 1602.327,
+       "by_line": {
+        "FAM-2 pre-K": {
+         "demand": 226.667,
+         "filled": 81.438
+        },
+        "FAM-2 under 3": {
+         "demand": 750.0,
+         "filled": 269.463
+        }
+       },
+       "demand": 976.667,
+       "feasible": 350.901,
+       "filled": 350.901,
+       "pressure_pct": 60.953,
+       "shortfall": 625.766
+      },
+      "2040": {
+       "baseline": 1602.959,
+       "by_line": {
+        "FAM-2 pre-K": {
+         "demand": 226.667,
+         "filled": 90.54
+        },
+        "FAM-2 under 3": {
+         "demand": 750.0,
+         "filled": 299.58
+        }
+       },
+       "demand": 976.667,
+       "feasible": 390.119,
+       "filled": 390.119,
+       "pressure_pct": 60.929,
+       "shortfall": 586.548
+      }
+     }
+    },
+    "home_care": {
+     "ceiling_pts": 2.3,
+     "lines": {
+      "HLT-9": {
+       "delay_years": null,
+       "delivered_year": "not by 2040",
+       "group": "home_care",
+       "mature": 7860.465,
+       "short_at_target": 6720.954,
+       "target_year": 2037,
+       "what": "Long-term care benefit: new paid home care workers (memo 9 E, family carers left out)"
+      }
+     },
+     "price_flag": "high",
+     "required_pts": 11.426,
+     "years": {
+      "2029": {
+       "baseline": 4999.195,
+       "by_line": {
+        "HLT-9": {
+         "demand": 0.0,
+         "filled": 0.0
+        }
+       },
+       "demand": 0.0,
+       "feasible": 0.0,
+       "filled": 0.0,
+       "pressure_pct": 0.0,
+       "shortfall": 0.0
+      },
+      "2030": {
+       "baseline": 5083.126,
+       "by_line": {
+        "HLT-9": {
+         "demand": 0.0,
+         "filled": 0.0
+        }
+       },
+       "demand": 0.0,
+       "feasible": 116.912,
+       "filled": 0.0,
+       "pressure_pct": 0.0,
+       "shortfall": 0.0
+      },
+      "2031": {
+       "baseline": 5168.467,
+       "by_line": {
+        "HLT-9": {
+         "demand": 0.0,
+         "filled": 0.0
+        }
+       },
+       "demand": 0.0,
+       "feasible": 240.484,
+       "filled": 0.0,
+       "pressure_pct": 0.0,
+       "shortfall": 0.0
+      },
+      "2032": {
+       "baseline": 5255.24,
+       "by_line": {
+        "HLT-9": {
+         "demand": 0.0,
+         "filled": 0.0
+        }
+       },
+       "demand": 0.0,
+       "feasible": 371.016,
+       "filled": 0.0,
+       "pressure_pct": 0.0,
+       "shortfall": 0.0
+      },
+      "2033": {
+       "baseline": 5343.471,
+       "by_line": {
+        "HLT-9": {
+         "demand": 0.0,
+         "filled": 0.0
+        }
+       },
+       "demand": 0.0,
+       "feasible": 508.821,
+       "filled": 0.0,
+       "pressure_pct": 0.0,
+       "shortfall": 0.0
+      },
+      "2034": {
+       "baseline": 5433.182,
+       "by_line": {
+        "HLT-9": {
+         "demand": 0.0,
+         "filled": 0.0
+        }
+       },
+       "demand": 0.0,
+       "feasible": 654.226,
+       "filled": 0.0,
+       "pressure_pct": 0.0,
+       "shortfall": 0.0
+      },
+      "2035": {
+       "baseline": 5524.4,
+       "by_line": {
+        "HLT-9": {
+         "demand": 3930.233,
+         "filled": 807.571
+        }
+       },
+       "demand": 3930.233,
+       "feasible": 807.571,
+       "filled": 807.571,
+       "pressure_pct": 71.143,
+       "shortfall": 3122.662
+      },
+      "2036": {
+       "baseline": 5617.149,
+       "by_line": {
+        "HLT-9": {
+         "demand": 6288.372,
+         "filled": 969.21
+        }
+       },
+       "demand": 6288.372,
+       "feasible": 969.21,
+       "filled": 969.21,
+       "pressure_pct": 111.95,
+       "shortfall": 5319.162
+      },
+      "2037": {
+       "baseline": 5711.456,
+       "by_line": {
+        "HLT-9": {
+         "demand": 7860.465,
+         "filled": 1139.511
+        }
+       },
+       "demand": 7860.465,
+       "feasible": 1139.511,
+       "filled": 1139.511,
+       "pressure_pct": 137.626,
+       "shortfall": 6720.954
+      },
+      "2038": {
+       "baseline": 5807.345,
+       "by_line": {
+        "HLT-9": {
+         "demand": 7860.465,
+         "filled": 1318.86
+        }
+       },
+       "demand": 7860.465,
+       "feasible": 1318.86,
+       "filled": 1318.86,
+       "pressure_pct": 135.354,
+       "shortfall": 6541.605
+      },
+      "2039": {
+       "baseline": 5904.845,
+       "by_line": {
+        "HLT-9": {
+         "demand": 7860.465,
+         "filled": 1507.657
+        }
+       },
+       "demand": 7860.465,
+       "feasible": 1507.657,
+       "filled": 1507.657,
+       "pressure_pct": 133.119,
+       "shortfall": 6352.808
+      },
+      "2040": {
+       "baseline": 6003.982,
+       "by_line": {
+        "HLT-9": {
+         "demand": 7860.465,
+         "filled": 1706.319
+        }
+       },
+       "demand": 7860.465,
+       "feasible": 1706.319,
+       "filled": 1706.319,
+       "pressure_pct": 130.921,
+       "shortfall": 6154.146
+      }
+     }
+    },
+    "physicians": {
+     "ceiling_pts": 0.5,
+     "lines": {
+      "HLT-7 physicians": {
+       "delay_years": null,
+       "delivered_year": "not by 2040",
+       "group": "physicians",
+       "mature": 83.528,
+       "short_at_target": 56.367,
+       "target_year": 2035,
+       "what": "Single health plan: physicians"
+      }
+     },
+     "price_flag": "raised",
+     "required_pts": 1.5,
+     "years": {
+      "2029": {
+       "baseline": 875.186,
+       "by_line": {
+        "HLT-7 physicians": {
+         "demand": 0.0,
+         "filled": 0.0
+        }
+       },
+       "demand": 0.0,
+       "feasible": 0.0,
+       "filled": 0.0,
+       "pressure_pct": 0.0,
+       "shortfall": 0.0
+      },
+      "2030": {
+       "baseline": 878.311,
+       "by_line": {
+        "HLT-7 physicians": {
+         "demand": 0.0,
+         "filled": 0.0
+        }
+       },
+       "demand": 0.0,
+       "feasible": 4.392,
+       "filled": 0.0,
+       "pressure_pct": 0.0,
+       "shortfall": 0.0
+      },
+      "2031": {
+       "baseline": 881.446,
+       "by_line": {
+        "HLT-7 physicians": {
+         "demand": 25.058,
+         "filled": 8.836
+        }
+       },
+       "demand": 25.058,
+       "feasible": 8.836,
+       "filled": 8.836,
+       "pressure_pct": 2.843,
+       "shortfall": 16.222
+      },
+      "2032": {
+       "baseline": 884.593,
+       "by_line": {
+        "HLT-7 physicians": {
+         "demand": 25.058,
+         "filled": 13.335
+        }
+       },
+       "demand": 25.058,
+       "feasible": 13.335,
+       "filled": 13.335,
+       "pressure_pct": 2.833,
+       "shortfall": 11.723
+      },
+      "2033": {
+       "baseline": 887.75,
+       "by_line": {
+        "HLT-7 physicians": {
+         "demand": 45.94,
+         "filled": 17.889
+        }
+       },
+       "demand": 45.94,
+       "feasible": 17.889,
+       "filled": 17.889,
+       "pressure_pct": 5.175,
+       "shortfall": 28.052
+      },
+      "2034": {
+       "baseline": 890.92,
+       "by_line": {
+        "HLT-7 physicians": {
+         "demand": 66.822,
+         "filled": 22.497
+        }
+       },
+       "demand": 66.822,
+       "feasible": 22.497,
+       "filled": 22.497,
+       "pressure_pct": 7.5,
+       "shortfall": 44.326
+      },
+      "2035": {
+       "baseline": 894.1,
+       "by_line": {
+        "HLT-7 physicians": {
+         "demand": 83.528,
+         "filled": 27.161
+        }
+       },
+       "demand": 83.528,
+       "feasible": 27.161,
+       "filled": 27.161,
+       "pressure_pct": 9.342,
+       "shortfall": 56.367
+      },
+      "2036": {
+       "baseline": 897.292,
+       "by_line": {
+        "HLT-7 physicians": {
+         "demand": 83.528,
+         "filled": 31.88
+        }
+       },
+       "demand": 83.528,
+       "feasible": 31.88,
+       "filled": 31.88,
+       "pressure_pct": 9.309,
+       "shortfall": 51.648
+      },
+      "2037": {
+       "baseline": 900.495,
+       "by_line": {
+        "HLT-7 physicians": {
+         "demand": 83.528,
+         "filled": 36.656
+        }
+       },
+       "demand": 83.528,
+       "feasible": 36.656,
+       "filled": 36.656,
+       "pressure_pct": 9.276,
+       "shortfall": 46.872
+      },
+      "2038": {
+       "baseline": 903.71,
+       "by_line": {
+        "HLT-7 physicians": {
+         "demand": 83.528,
+         "filled": 41.49
+        }
+       },
+       "demand": 83.528,
+       "feasible": 41.49,
+       "filled": 41.49,
+       "pressure_pct": 9.243,
+       "shortfall": 42.038
+      },
+      "2039": {
+       "baseline": 906.936,
+       "by_line": {
+        "HLT-7 physicians": {
+         "demand": 83.528,
+         "filled": 46.381
+        }
+       },
+       "demand": 83.528,
+       "feasible": 46.381,
+       "filled": 46.381,
+       "pressure_pct": 9.21,
+       "shortfall": 37.147
+      },
+      "2040": {
+       "baseline": 910.173,
+       "by_line": {
+        "HLT-7 physicians": {
+         "demand": 83.528,
+         "filled": 51.33
+        }
+       },
+       "demand": 83.528,
+       "feasible": 51.33,
+       "filled": 51.33,
+       "pressure_pct": 9.177,
+       "shortfall": 32.198
+      }
+     }
+    },
+    "rn": {
+     "ceiling_pts": 1.0,
+     "lines": {
+      "HLT-11 nurses": {
+       "delay_years": 1,
+       "delivered_year": 2032,
+       "group": "rn",
+       "mature": 16.0,
+       "short_at_target": 4.387,
+       "target_year": 2031,
+       "what": "Nursing-home staffing standard: registered nurses"
+      },
+      "HLT-7 nurses": {
+       "delay_years": 2,
+       "delivered_year": 2037,
+       "group": "rn",
+       "mature": 277.232,
+       "short_at_target": 64.348,
+       "target_year": 2035,
+       "what": "Single health plan: registered nurses"
+      }
+     },
+     "price_flag": "raised",
+     "required_pts": 1.375,
+     "years": {
+      "2029": {
+       "baseline": 3542.005,
+       "by_line": {
+        "HLT-11 nurses": {
+         "demand": 0.0,
+         "filled": 0.0
+        },
+        "HLT-7 nurses": {
+         "demand": 0.0,
+         "filled": 0.0
+        }
+       },
+       "demand": 0.0,
+       "feasible": 0.0,
+       "filled": 0.0,
+       "pressure_pct": 0.0,
+       "shortfall": 0.0
+      },
+      "2030": {
+       "baseline": 3561.42,
+       "by_line": {
+        "HLT-11 nurses": {
+         "demand": 0.0,
+         "filled": 0.0
+        },
+        "HLT-7 nurses": {
+         "demand": 0.0,
+         "filled": 0.0
+        }
+       },
+       "demand": 0.0,
+       "feasible": 35.614,
+       "filled": 0.0,
+       "pressure_pct": 0.0,
+       "shortfall": 0.0
+      },
+      "2031": {
+       "baseline": 3580.941,
+       "by_line": {
+        "HLT-11 nurses": {
+         "demand": 16.0,
+         "filled": 11.613
+        },
+        "HLT-7 nurses": {
+         "demand": 83.17,
+         "filled": 60.364
+        }
+       },
+       "demand": 99.17,
+       "feasible": 71.977,
+       "filled": 71.977,
+       "pressure_pct": 2.769,
+       "shortfall": 27.193
+      },
+      "2032": {
+       "baseline": 3600.568,
+       "by_line": {
+        "HLT-11 nurses": {
+         "demand": 16.0,
+         "filled": 16.0
+        },
+        "HLT-7 nurses": {
+         "demand": 83.17,
+         "filled": 83.17
+        }
+       },
+       "demand": 99.17,
+       "feasible": 109.101,
+       "filled": 99.17,
+       "pressure_pct": 2.754,
+       "shortfall": 0.0
+      },
+      "2033": {
+       "baseline": 3620.304,
+       "by_line": {
+        "HLT-11 nurses": {
+         "demand": 16.0,
+         "filled": 13.96
+        },
+        "HLT-7 nurses": {
+         "demand": 152.478,
+         "filled": 133.039
+        }
+       },
+       "demand": 168.478,
+       "feasible": 146.999,
+       "filled": 146.999,
+       "pressure_pct": 4.654,
+       "shortfall": 21.479
+      },
+      "2034": {
+       "baseline": 3640.148,
+       "by_line": {
+        "HLT-11 nurses": {
+         "demand": 16.0,
+         "filled": 12.494
+        },
+        "HLT-7 nurses": {
+         "demand": 221.786,
+         "filled": 173.19
+        }
+       },
+       "demand": 237.786,
+       "feasible": 185.684,
+       "filled": 185.684,
+       "pressure_pct": 6.532,
+       "shortfall": 52.101
+      },
+      "2035": {
+       "baseline": 3660.1,
+       "by_line": {
+        "HLT-11 nurses": {
+         "demand": 16.0,
+         "filled": 12.286
+        },
+        "HLT-7 nurses": {
+         "demand": 277.232,
+         "filled": 212.884
+        }
+       },
+       "demand": 293.232,
+       "feasible": 225.17,
+       "filled": 225.17,
+       "pressure_pct": 8.012,
+       "shortfall": 68.062
+      },
+      "2036": {
+       "baseline": 3680.162,
+       "by_line": {
+        "HLT-11 nurses": {
+         "demand": 16.0,
+         "filled": 14.485
+        },
+        "HLT-7 nurses": {
+         "demand": 277.232,
+         "filled": 250.985
+        }
+       },
+       "demand": 293.232,
+       "feasible": 265.47,
+       "filled": 265.47,
+       "pressure_pct": 7.968,
+       "shortfall": 27.762
+      },
+      "2037": {
+       "baseline": 3700.333,
+       "by_line": {
+        "HLT-11 nurses": {
+         "demand": 16.0,
+         "filled": 16.0
+        },
+        "HLT-7 nurses": {
+         "demand": 277.232,
+         "filled": 277.232
+        }
+       },
+       "demand": 293.232,
+       "feasible": 306.597,
+       "filled": 293.232,
+       "pressure_pct": 7.924,
+       "shortfall": 0.0
+      },
+      "2038": {
+       "baseline": 3720.616,
+       "by_line": {
+        "HLT-11 nurses": {
+         "demand": 16.0,
+         "filled": 16.0
+        },
+        "HLT-7 nurses": {
+         "demand": 277.232,
+         "filled": 277.232
+        }
+       },
+       "demand": 293.232,
+       "feasible": 348.567,
+       "filled": 293.232,
+       "pressure_pct": 7.881,
+       "shortfall": 0.0
+      },
+      "2039": {
+       "baseline": 3741.009,
+       "by_line": {
+        "HLT-11 nurses": {
+         "demand": 16.0,
+         "filled": 16.0
+        },
+        "HLT-7 nurses": {
+         "demand": 277.232,
+         "filled": 277.232
+        }
+       },
+       "demand": 293.232,
+       "feasible": 391.392,
+       "filled": 293.232,
+       "pressure_pct": 7.838,
+       "shortfall": 0.0
+      },
+      "2040": {
+       "baseline": 3761.515,
+       "by_line": {
+        "HLT-11 nurses": {
+         "demand": 16.0,
+         "filled": 16.0
+        },
+        "HLT-7 nurses": {
+         "demand": 277.232,
+         "filled": 277.232
+        }
+       },
+       "demand": 293.232,
+       "feasible": 435.088,
+       "filled": 293.232,
+       "pressure_pct": 7.796,
+       "shortfall": 0.0
+      }
+     }
+    }
+   },
+   "total_demand_k": {
+    "2029": 0.0,
+    "2030": 75.0,
+    "2031": 443.395,
+    "2032": 687.561,
+    "2033": 1021.918,
+    "2034": 1281.275,
+    "2035": 5283.659,
+    "2036": 7641.799,
+    "2037": 9213.892,
+    "2038": 9213.892,
+    "2039": 9213.892,
+    "2040": 9213.892
+   },
+   "total_shortfall_k": {
+    "2029": 0.0,
+    "2030": 43.067,
+    "2031": 298.051,
+    "2032": 477.252,
+    "2033": 725.26,
+    "2034": 906.651,
+    "2035": 4021.923,
+    "2036": 6137.278,
+    "2037": 7469.654,
+    "2038": 7247.831,
+    "2039": 7015.721,
+    "2040": 6772.891
+   }
+  }
+ },
+ "context": {
+  "central_demand_2036_k": 2621.75,
+  "central_demand_share_of_labor_force_growth_2029_36": 0.513,
+  "immigration_added_2036_k": 635.1
+ },
+ "header": {
+  "baseline_vintage": "BLS Employment Projections 2025-35 by occupation (SRC-3330), extended to 2040 at the same rate; CBO's February 2026 labor force (ten-year projections to 2036, long-term levels after); the immigration model's added labor force (MOD-immigration, its labor-market module, not booked)",
+  "code": {
+   "dossiers/care/tools/workforce_demand.py": "7d89888bfb8187509670564bbb0d3773b801577b59c469e1e69843ece584f9a2",
+   "models/tools/delivery/delivery_model.py": "0c0b7d1928a200c6749822de3c528f4307602c7be9fafe100eb74d25e5187152",
+   "models/tools/delivery/delivery_run.py": "68e1ee2937bc78318d86d8a87611e207afb23bdddab8e2461b8a719dfc242732"
+  },
+  "commit": null,
+  "disclaimer": "Project 2050 analysis of the evidence: not an official score or a benefit determination. It never stands in for a CBO or JCT estimate or for an agency's decision on an individual case.",
+  "inputs": {
+   "models/data/cbo/economic_economic_projections_fiscal_2026-02.csv": "b157c22a34225d153c4182e701163db837bc5129850b4375b2b01015a1833d87",
+   "models/data/cbo/economic_long_term_economic_levels_2026-02.csv": "94f7ccc10117dd72407129b1a33e903ff0e9c0b8c78d81639dc53261ff7205fe",
+   "models/tools/delivery/parameters.csv": "d9cc5513c268772add1b65df060fe87462ed17f082a7316ca01c428c1ee0ea5c",
+   "models/tools/immigration/results.json": "897a1e4bc383be8106aa2280333cd4e08993f74a57730fa6ba75f8f0c43af044"
+  },
+  "model_id": "MOD-delivery",
+  "model_version": "0.1.0",
+  "price_basis": "not applicable (counts of workers)",
+  "scenarios": [
+   "central",
+   "favourable",
+   "stress"
+  ],
+  "schema": "p2050-results/1",
+  "scoring_convention": "not a budget score: a count of workers needed against workers the country can plausibly add; no wage, price or macroeconomic feedback is solved for; price pressure is a three-level flag, not a forecast",
+  "status": "exploratory",
+  "uncertainty": "bounds, not probability intervals: favourable runs low demand with the high growth ceiling, stress runs high demand with the low ceiling; the growth ceilings are judgments informed by history and are the most arguable inputs",
+  "units": "thousands of workers (people employed, not full-time equivalents) by calendar year 2029-2040; the labor force in millions; growth and ceilings in percentage points a year above the BLS baseline",
+  "year_type": "calendar"
+ },
+ "initiatives": [
+  {
+   "ceiling_pts": {
+    "central": 3.5,
+    "favourable": 5.3,
+    "stress": 2.3
+   },
+   "delivered_year": {
+    "central": 2039,
+    "favourable": 2037,
+    "stress": "not by 2040"
+   },
+   "group": "home_care",
+   "group_name": "Home health and personal care aides",
+   "id": "HLT-9",
+   "mature_k": {
+    "central": 2265.6,
+    "favourable": 595.529,
+    "stress": 7860.465
+   },
+   "price_flag": {
+    "central": "raised",
+    "favourable": "low",
+    "stress": "high"
+   },
+   "required_pts": {
+    "central": 4.265,
+    "favourable": 1.248,
+    "stress": 11.426
+   },
+   "status": "late by 2 years",
+   "target_year": 2037,
+   "what": "Long-term care benefit: new paid home care workers (memo 9 E, family carers left out)"
+  },
+  {
+   "ceiling_pts": {
+    "central": 3.0,
+    "favourable": 4.5,
+    "stress": 2.0
+   },
+   "delivered_year": {
+    "central": 2040,
+    "favourable": 2034,
+    "stress": "not by 2040"
+   },
+   "group": "early_ed",
+   "group_name": "Child care workers and preschool teachers",
+   "id": "FAM-2 under 3",
+   "mature_k": {
+    "central": 400.0,
+    "favourable": 166.667,
+    "stress": 750.0
+   },
+   "price_flag": {
+    "central": "high",
+    "favourable": "raised",
+    "stress": "high"
+   },
+   "required_pts": {
+    "central": 6.624,
+    "favourable": 3.371,
+    "stress": 10.763
+   },
+   "status": "late by 6 years",
+   "target_year": 2034,
+   "what": "Child care for children under 3 (memo 10 B)"
+  },
+  {
+   "ceiling_pts": {
+    "central": 3.0,
+    "favourable": 4.5,
+    "stress": 2.0
+   },
+   "delivered_year": {
+    "central": 2040,
+    "favourable": 2034,
+    "stress": "not by 2040"
+   },
+   "group": "early_ed",
+   "group_name": "Child care workers and preschool teachers",
+   "id": "FAM-2 pre-K",
+   "mature_k": {
+    "central": 170.0,
+    "favourable": 113.333,
+    "stress": 226.667
+   },
+   "price_flag": {
+    "central": "high",
+    "favourable": "raised",
+    "stress": "high"
+   },
+   "required_pts": {
+    "central": 6.624,
+    "favourable": 3.371,
+    "stress": 10.763
+   },
+   "status": "late by 6 years",
+   "target_year": 2034,
+   "what": "Pre-K for 3- and 4-year-olds (memo 11 A)"
+  },
+  {
+   "ceiling_pts": {
+    "central": 1.5,
+    "favourable": 2.5,
+    "stress": 1.0
+   },
+   "delivered_year": {
+    "central": 2035,
+    "favourable": 2035,
+    "stress": 2037
+   },
+   "group": "rn",
+   "group_name": "Registered nurses",
+   "id": "HLT-7 nurses",
+   "mature_k": {
+    "central": 173.27,
+    "favourable": 103.962,
+    "stress": 277.232
+   },
+   "price_flag": {
+    "central": "low",
+    "favourable": "low",
+    "stress": "raised"
+   },
+   "required_pts": {
+    "central": 0.945,
+    "favourable": 0.657,
+    "stress": 1.375
+   },
+   "status": "tight",
+   "target_year": 2035,
+   "what": "Single health plan: registered nurses"
+  },
+  {
+   "ceiling_pts": {
+    "central": 1.5,
+    "favourable": 2.5,
+    "stress": 1.0
+   },
+   "delivered_year": {
+    "central": 2031,
+    "favourable": 2031,
+    "stress": 2032
+   },
+   "group": "rn",
+   "group_name": "Registered nurses",
+   "id": "HLT-11 nurses",
+   "mature_k": {
+    "central": 16.0,
+    "favourable": 16.0,
+    "stress": 16.0
+   },
+   "price_flag": {
+    "central": "low",
+    "favourable": "low",
+    "stress": "raised"
+   },
+   "required_pts": {
+    "central": 0.945,
+    "favourable": 0.657,
+    "stress": 1.375
+   },
+   "status": "tight",
+   "target_year": 2031,
+   "what": "Nursing-home staffing standard: registered nurses"
+  },
+  {
+   "ceiling_pts": {
+    "central": 1.5,
+    "favourable": 1.7,
+    "stress": 0.5
+   },
+   "delivered_year": {
+    "central": 2035,
+    "favourable": 2035,
+    "stress": "not by 2040"
+   },
+   "group": "physicians",
+   "group_name": "Physicians",
+   "id": "HLT-7 physicians",
+   "mature_k": {
+    "central": 50.0,
+    "favourable": 25.884,
+    "stress": 83.528
+   },
+   "price_flag": {
+    "central": "raised",
+    "favourable": "low",
+    "stress": "raised"
+   },
+   "required_pts": {
+    "central": 0.911,
+    "favourable": 0.477,
+    "stress": 1.5
+   },
+   "status": "tight",
+   "target_year": 2035,
+   "what": "Single health plan: physicians"
+  }
+ ],
+ "sharing_rule": "each line shares a group in proportion to its own demand (weight 1); parameters.csv share_weight",
+ "supply": {
+  "groups": {
+   "early_ed": {
+    "baseline_k": {
+     "2029": 1596.017,
+     "2030": 1596.647,
+     "2031": 1597.277,
+     "2032": 1597.907,
+     "2033": 1598.538,
+     "2034": 1599.169,
+     "2035": 1599.8,
+     "2036": 1600.431,
+     "2037": 1601.063,
+     "2038": 1601.695,
+     "2039": 1602.327,
+     "2040": 1602.959
+    },
+    "name": "Child care workers and preschool teachers",
+    "openings_a_year_k": 217.0,
+    "supply_start": 2030
+   },
+   "home_care": {
+    "baseline_k": {
+     "2029": 4999.195,
+     "2030": 5083.126,
+     "2031": 5168.467,
+     "2032": 5255.24,
+     "2033": 5343.471,
+     "2034": 5433.182,
+     "2035": 5524.4,
+     "2036": 5617.149,
+     "2037": 5711.456,
+     "2038": 5807.345,
+     "2039": 5904.845,
+     "2040": 6003.982
+    },
+    "name": "Home health and personal care aides",
+    "openings_a_year_k": 760.5,
+    "supply_start": 2030
+   },
+   "nursing_asst": {
+    "baseline_k": {
+     "2029": 1521.38,
+     "2030": 1525.275,
+     "2031": 1529.18,
+     "2032": 1533.095,
+     "2033": 1537.02,
+     "2034": 1540.955,
+     "2035": 1544.9,
+     "2036": 1548.855,
+     "2037": 1552.82,
+     "2038": 1556.796,
+     "2039": 1560.781,
+     "2040": 1564.777
+    },
+    "name": "Nursing assistants",
+    "openings_a_year_k": 196.2,
+    "supply_start": 2030
+   },
+   "physicians": {
+    "baseline_k": {
+     "2029": 875.186,
+     "2030": 878.311,
+     "2031": 881.446,
+     "2032": 884.593,
+     "2033": 887.75,
+     "2034": 890.92,
+     "2035": 894.1,
+     "2036": 897.292,
+     "2037": 900.495,
+     "2038": 903.71,
+     "2039": 906.936,
+     "2040": 910.173
+    },
+    "name": "Physicians",
+    "openings_a_year_k": 22.1,
+    "supply_start": 2030
+   },
+   "rn": {
+    "baseline_k": {
+     "2029": 3542.005,
+     "2030": 3561.42,
+     "2031": 3580.941,
+     "2032": 3600.568,
+     "2033": 3620.304,
+     "2034": 3640.148,
+     "2035": 3660.1,
+     "2036": 3680.162,
+     "2037": 3700.333,
+     "2038": 3720.616,
+     "2039": 3741.009,
+     "2040": 3761.515
+    },
+    "name": "Registered nurses",
+    "openings_a_year_k": 180.8,
+    "supply_start": 2030
+   }
+  },
+  "immigration_added_m": {
+   "central": {
+    "2029": 0.0,
+    "2030": 0.026,
+    "2031": 0.108,
+    "2032": 0.207,
+    "2033": 0.319,
+    "2034": 0.425,
+    "2035": 0.534,
+    "2036": 0.635,
+    "2037": 0.72,
+    "2038": 0.794,
+    "2039": 0.864,
+    "2040": 0.896
+   },
+   "high": {
+    "2029": 0.0,
+    "2030": 0.031,
+    "2031": 0.157,
+    "2032": 0.306,
+    "2033": 0.473,
+    "2034": 0.613,
+    "2035": 0.756,
+    "2036": 0.902,
+    "2037": 1.051,
+    "2038": 1.201,
+    "2039": 1.339,
+    "2040": 1.408
+   },
+   "low": {
+    "2029": 0.0,
+    "2030": 0.021,
+    "2031": 0.069,
+    "2032": 0.118,
+    "2033": 0.167,
+    "2034": 0.21,
+    "2035": 0.255,
+    "2036": 0.298,
+    "2037": 0.342,
+    "2038": 0.386,
+    "2039": 0.43,
+    "2040": 0.451
+   }
+  },
+  "labor_force_growth_2029_36_k": 5115.0,
+  "labor_force_m": {
+   "2029": 174.79,
+   "2030": 175.677,
+   "2031": 176.531,
+   "2032": 177.324,
+   "2033": 178.048,
+   "2034": 178.704,
+   "2035": 179.317,
+   "2036": 179.905,
+   "2037": 180.463,
+   "2038": 181.03,
+   "2039": 181.594,
+   "2040": 182.124
+  }
+ },
+ "unquantified": [
+  {
+   "group": "nursing_asst",
+   "id": "HLT-11 nursing assistants",
+   "note": "The nursing-home standard's 3.48 hours by 2035 needs more nursing assistants; the care dossier gives no number (1d-problem-workforce.md)."
+  }
+ ]
+}
