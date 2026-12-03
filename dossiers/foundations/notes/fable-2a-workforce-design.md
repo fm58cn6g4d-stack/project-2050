@@ -24,7 +24,7 @@ Role: the design note asked for in Fable session 2a's brief, question 1: "Can th
 3. Whether the agencies and states that run it can hire and build systems fast enough.
 4. Whether named physical limits (transformers, grid connections, child care rooms) bind.
 5. How much room the whole economy has for the plan in that year.
-6. Where the plan's demand for workers and goods could push prices up, by sector and year (Espen, December 3, `DEC-2026-12-03-12` on `claude/dec-round-dec3`: "i want to better account for inflation risks, too").
+6. Where the plan's demand for workers and goods could push prices up, by sector and year (Espen, December 3: "i want to better account for inflation risks, too"; the twelfth December 3 decision, being recorded in PR #567).
 
 Its main output is a plain table: **each initiative is "on time", "tight" or "late by about N years", with the reason and the change that would fix it.** That table is also the real-resource calendar session 1 asked R03 to become.
 
@@ -118,7 +118,7 @@ A short list, each treated like a worker group: needed per year, the most ever d
 
 ### Layer G. Price pressure: where the plan could push prices up
 
-Added for `DEC-2026-12-03-12`. It uses layers C, E and F; it adds no new machinery, only a way of reading them.
+Added for Espen's December 3 inflation decision (PR #567). It uses layers C, E and F; it adds no new machinery, only a way of reading them.
 
 - **By sector and year.** Each worker group and each physical limit maps to the prices people and the budget actually pay: home care and nursing-home rates; child care fees; hospital and physician pay; construction costs (homes, transit, power plants); grid equipment; and, from layer F, consumer prices in general.
 - **The flag.** A sector-year is flagged when the plan's added demand is above what supply can add (layer C's shortfall, layer E's ceilings). Three levels, each with a range:
