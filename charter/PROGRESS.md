@@ -8,7 +8,7 @@ Updated December 3, 2026 by the outgoing Claude lead `session_01UQzgBuUdwPQcHRtt
 
 | Role | Session | Title | Since |
 | --- | --- | --- | --- |
-| Lead | NEW_LEAD_ID | Project 2050: lead | December 3 (handover from `session_01UQzgBuUdwPQcHRttN1FE4N`) |
+| Lead | `session_01UQzgBvJmt1jGqGGnjevmk7` | Project 2050: lead | December 3 (handover from `session_01UQzgBuUdwPQcHRttN1FE4N`) |
 | Reviewer | `session_01UQzgBwHy3UhanMGa3GZNFY` | Project 2050: reviewer | November 28; task `trig_01My8qHrKCeXthZgXFvaUJtR` |
 | Strategy | `session_01UQzgBuA3EdnR7Dx4kUq1un` | Project 2050: strategy and systems | October 27 |
 
@@ -47,7 +47,7 @@ Updated December 3, 2026 by the outgoing Claude lead `session_01UQzgBuUdwPQcHRtt
 
 ## In motion
 
-- **Lead handoff (December 3, about 18:00 UTC).** The outgoing lead `session_01UQzgBuUdwPQcHRttN1FE4N` hands over to NEW_LEAD_ID at Espen's request ("after you record all this and get the queue of next steps set up pls start a new lead and hand over").
+- **Lead handoff (December 3, about 18:00 UTC).** The outgoing lead `session_01UQzgBuUdwPQcHRttN1FE4N` hands over to `session_01UQzgBvJmt1jGqGGnjevmk7` at Espen's request ("after you record all this and get the queue of next steps set up pls start a new lead and hand over").
   - **Where we are in the plan:** the pause for the Fable review, between the queued bookings (#562, merged) and the next big builds (R24.4, R03, R07–R17, stage H). Fable session 1 (assessment) is done (#564, `dossiers/foundations/notes/fable-review-1-findings.md`). Espen's reactions and decision-sheet answers are `DEC-2026-12-03-01` to `-12` (this PR; `-12` is inflation risk). Session 2 is split: 2a (Fable) is running; 2b (Fable, tools and process) follows the Opus drafts. The order is "Next, in order" below.
   - **The whole budget on main (after #562):** FY2040 overall deficit $2,303.8B (4.25% of GDP), primary balance +$139.1B; public debt 116.05% of GDP in FY2040 and 113.50% in FY2056, against the new goal of under 100% by FY2056 (`DEC-2026-12-03-01`). The general fund's incremental margin is a separate measure (FY2030 −$50.9B; short in FY2035-39), never a surplus. F2 thinnest Q4 FY2030 +$133; B3 18.1%; A2 81.6%.
   - **Active sessions** (cap 3, all reporting to the lead; send each a `handoff` message):
