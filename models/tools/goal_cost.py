@@ -154,6 +154,7 @@ def check_account(rows, now, decisions=None):
             for ref in re.findall(r'#\d+', r['offset']):
                 if ref not in seen:
                     errs.append(f'{where}: its offset names {ref}, which has no row')
+    small = round(small, 3)     # at the file's precision: 25 bookings of 0.01 are 0.25, not a float just past it
     if small > SMALL_SUM:
         errs.append(f'small bookings without an OK now sum to {small:.2f} points, past {SMALL_SUM}: bring them to Espen '
                     f'as one item and record the decision ID on their rows')

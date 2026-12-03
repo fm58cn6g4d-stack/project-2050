@@ -22,15 +22,24 @@ DECISIONS = G.decision_ids()
 RULES = list(csv.DictReader(io.StringIO(G.read(G.RULES))))
 
 
+# A fixed account for the tests that add rows: an opening figure and one OK'd booking. The live account (ROWS) is
+# used only where the test is about the live account, so no later row in it can break a threshold test.
+BASE = G.account(
+    'pr,date,kind,decisions,what,fy2040_deficit_bn,fy2040_debt_pct,fy2056_debt_pct,offset,espen_ok,note\n'
+    '#520,2026-11-29,opening,,opening,2214.9,114.507,110.242,,,\n'
+    '#554,2026-12-01,booking,,a booking,2291.0,115.849,113.495,none,DEC-2026-12-03-02,\n')
+BASE_NOW = {'deficit_2040': 2291.0, 'deficit_pct_2040': 4.23, 'debt_2040': 115.849, 'debt_2056': 113.495}
+
+
 def with_row(kind, change, **kw):
-    """The committed account plus one row that moves FY2056 debt by `change`, and booked figures to match."""
-    rows = copy.deepcopy(ROWS)
+    """The fixed account plus one row that moves FY2056 debt by `change`, and booked figures to match."""
+    rows = copy.deepcopy(BASE)
     last = rows[-1]
     row = dict(last, pr='#9999', date='2099-01-01', kind=kind, decisions='', what='test', offset='', espen_ok='', note='',
                fy2056_debt_pct=last['fy2056_debt_pct'] + change)
     row.update(kw)
     rows.append(row)
-    return rows, dict(NOW, debt_2056=row['fy2056_debt_pct'])
+    return rows, dict(BASE_NOW, debt_2056=row['fy2056_debt_pct'])
 
 
 class DebtAccount(unittest.TestCase):
@@ -38,7 +47,7 @@ class DebtAccount(unittest.TestCase):
         self.assertEqual(G.check_account(ROWS, NOW, DECISIONS), [])
 
     def test_booked_debt_that_moves_without_a_row_fails(self):
-        errs = G.check_account(ROWS, dict(NOW, debt_2056=NOW['debt_2056'] + 0.2), DECISIONS)
+        errs = G.check_account(BASE, dict(BASE_NOW, debt_2056=BASE_NOW['debt_2056'] + 0.2), DECISIONS)
         self.assertTrue(any('adds its row' in e for e in errs), errs)
 
     def test_a_booking_needs_an_offset_or_espens_ok(self):
@@ -54,8 +63,9 @@ class DebtAccount(unittest.TestCase):
         self.assertTrue(any('no offset named' in e for e in G.check_account(rows, now, DECISIONS)))
 
     def test_movement_with_no_row_is_caught_at_half_a_hundredth(self):
-        self.assertTrue(G.check_account(ROWS, dict(NOW, debt_2056=ROWS[-1]['fy2056_debt_pct'] + 0.009), DECISIONS))
-        self.assertEqual(G.check_account(ROWS, dict(NOW, debt_2056=ROWS[-1]['fy2056_debt_pct'] + 0.004), DECISIONS), [])
+        self.assertTrue(G.check_account(BASE, dict(BASE_NOW, debt_2056=BASE_NOW['debt_2056'] + 0.009), DECISIONS))
+        self.assertEqual(G.check_account(BASE, dict(BASE_NOW, debt_2056=BASE_NOW['debt_2056'] + 0.004), DECISIONS), [])
+        self.assertEqual(G.check_account(BASE, BASE_NOW, DECISIONS), [])
 
     def test_an_ok_must_be_a_real_decision(self):
         rows, now = with_row('booking', 0.30, espen_ok='DEC-2099-01-01-01')
@@ -66,7 +76,7 @@ class DebtAccount(unittest.TestCase):
     def test_a_re_estimate_needs_neither_and_stays_on_the_balance(self):
         rows, now = with_row('re-estimate', 0.30)
         self.assertEqual(G.check_account(rows, now, DECISIONS), [])
-        self.assertAlmostEqual(G.balance(rows), G.balance(ROWS) + 0.30)
+        self.assertAlmostEqual(G.balance(rows), G.balance(BASE) + 0.30)
 
     def test_small_bookings_pass_until_they_sum_past_the_line(self):
         rows, now = with_row('booking', 0.04)
@@ -74,15 +84,23 @@ class DebtAccount(unittest.TestCase):
         for i in range(2, 8):       # seven of 0.04 = 0.28, past 0.25
             last = rows[-1]
             rows.append(dict(last, pr=f'#999{i}', fy2056_debt_pct=last['fy2056_debt_pct'] + 0.04))
-        errs = G.check_account(rows, dict(NOW, debt_2056=rows[-1]['fy2056_debt_pct']), DECISIONS)
+        errs = G.check_account(rows, dict(BASE_NOW, debt_2056=rows[-1]['fy2056_debt_pct']), DECISIONS)
         self.assertTrue(any('small bookings' in e for e in errs), errs)
+
+    def test_small_bookings_summing_to_exactly_the_line_pass(self):
+        rows = copy.deepcopy(BASE)
+        for i in range(25):         # 25 of 0.01 = 0.25, which is not past 0.25
+            last = rows[-1]
+            rows.append(dict(last, pr=f'#{9000 + i}', date='2099-01-01', kind='booking', decisions='', offset='',
+                             espen_ok='', fy2056_debt_pct=round(last['fy2056_debt_pct'] + 0.01, 3)))
+        self.assertEqual(G.check_account(rows, dict(BASE_NOW, debt_2056=rows[-1]['fy2056_debt_pct']), DECISIONS), [])
 
     def test_an_offset_must_lower_debt_and_lowers_the_balance(self):
         rows, now = with_row('offset', 0.10)
         self.assertTrue(any('must lower' in e for e in G.check_account(rows, now, DECISIONS)))
         rows, now = with_row('offset', -1.00, offset='pays for #554')
         self.assertEqual(G.check_account(rows, now, DECISIONS), [])
-        self.assertAlmostEqual(G.balance(rows), G.balance(ROWS) - 1.00)
+        self.assertAlmostEqual(G.balance(rows), G.balance(BASE) - 1.00)
         rows, now = with_row('offset', -1.00, offset='pays for #1')
         self.assertTrue(any('has no row' in e for e in G.check_account(rows, now, DECISIONS)))
 
@@ -117,11 +135,11 @@ class TheLine(unittest.TestCase):
 
     def test_a_new_booking_row_states_its_offset_or_ok(self):
         rows, now = with_row('booking', 0.30)
-        s = G.line(NOW, now, G.tests(), G.tests(), rows, ROWS, 'main `abc1234`')
+        s = G.line(BASE_NOW, now, G.tests(), G.tests(), rows, BASE, 'main `abc1234`')
         self.assertIn("needs Espen's OK", s)
-        self.assertIn(f'{G.balance(ROWS):.2f} → {G.balance(rows):.2f} points to offset', s)
+        self.assertIn(f'{G.balance(BASE):.2f} → {G.balance(rows):.2f} points to offset', s)
         rows, now = with_row('booking', 0.30, espen_ok='DEC-2026-12-03-02')
-        self.assertIn("Espen's OK is DEC-2026-12-03-02", G.line(NOW, now, G.tests(), G.tests(), rows, ROWS, 'main'))
+        self.assertIn("Espen's OK is DEC-2026-12-03-02", G.line(BASE_NOW, now, G.tests(), G.tests(), rows, BASE, 'main'))
 
     def test_a_late_offset_is_flagged_at_the_peak(self):
         for head in (dict(NOW, debt_2040=NOW['debt_2040'] + 0.2, deficit_2040=NOW['deficit_2040'] + 5),
