@@ -286,6 +286,17 @@ def main():
     bal, brow = ss_balance(lambda t: 0.0)
     print(f"Booked 75-year balance: {bal:+.3f}% of taxable payroll (recovery-budget.json: {D['ss']['balance']:+.3f}). "
           f"Reserve ratio in the last six years: " + ", ".join(f"{x['tfr']:.0f}%" for x in brow[-6:]) + ".\n")
+    # SS-7.01 as decided: 0.1 point a year from 2037 until the reports show balance. The rule's own path is the booked
+    # steps stopped at the first tenth of a point that leaves the balance at zero or better (review of #569).
+    cap = next(c / 10 for c in range(0, 11) if ss_balance(lambda t, c=c: max(0.0, fallback_points(t) - c / 10))[0] >= 0)
+    cut = lambda t: max(0.0, fallback_points(t) - cap)
+    b2, rw = ss_balance(cut)
+    pr = {y: cut(y) / 100 * payroll(y) * ROWS[y]["macro_translation"] * (1 - OFFSET) for y in YB}
+    gv = lambda y: cut(y) / 100 * payroll(y) * ROWS[y]["macro_translation"]
+    print(f"SS-7.01 on its own rule (0.1 point a year, stopping when the balance is zero or better): stops at {cap:.1f} of a point "
+          f"in {2036 + round(cap * 10)}; balance {b2:+.3f}; revenue below booked ${gv(2040):,.0f}B in FY2040 and ${gv(2056):,.0f}B in FY2056; "
+          f"debt FY2056 {debt_pct(pr)[2056]:.1f}%; general revenue for the goal {revenue_for_goal(pr):.2f}% of GDP; "
+          f"reserve ratio in 2100 {rw[-1]['tfr']:.0f}%.\n")
     shapes = [("A smaller fallback on the same schedule", fallback_points),
               ("The same cut every year from 2037", lambda t: 1.0 if t >= 2037 else 0.0),
               ("A cut in 2037-2056 only, booked rates after", lambda t: 1.0 if 2037 <= t <= 2056 else 0.0)]

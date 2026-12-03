@@ -92,15 +92,16 @@ Espen, December 3, after reading this note: "if we stick with the traditional 75
 | Test kept | Shape of the cut | Payroll points off in 2046 | Revenue given up FY2040, $B | FY2056, $B | Debt FY2056, % of GDP | General revenue for debt under 100% by FY2056, % of GDP |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | (booked, nothing cut) | | 0 | 0 | 0 | 113.5 | 0.54 |
-| Balance at zero | A smaller fallback on the same schedule (0.67 of a point, not a full point) | 0.33 | 26 | 112 | 115.2 | 0.61 |
+| Balance at zero or better | **The fallback on its own rule:** a tenth of a point a year from 2037, stopping at 0.7 of a point in 2043 | 0.30 | 0 | 101 | 114.7 | 0.59 |
+| Balance at zero | A smaller fallback spread over the same ten years (0.67 of a point) | 0.33 | 26 | 112 | 115.2 | 0.61 |
 | Balance at zero | The same cut every year from 2037 | 0.30 | 59 | 101 | 115.5 | 0.62 |
 | Balance at zero | A cut in 2037-2056 only, booked rates after | 0.77 | 151 | 260 | 118.7 | 0.75 |
 
 - In each row the fund is never depleted through 2100 and ends with a reserve just above a year's cost.
 - **The last row is the most room the test gives inside the budget window:** most of the fallback point could wait until the late 2050s. It is the 75-year test's version of the cushion idea, at about half the size ($151B in FY2040 against $315B).
 - **A swap by itself does not buy down debt.** A dollar less Social Security revenue and a dollar more general revenue leave the deficit where it was; they change who pays. Debt falls only by general revenue raised beyond the swap. The last column is that total: the swap plus the buy-down.
-- **A flag on the booking.** SS-7.01 as decided raises the rate "until the reports show balance, to at most 1 point". On the model's own numbers the reports would show balance at about 0.67 of a point, so the full point now booked is more than the rule itself would fire. (If the rule stops at its trigger, −0.25, it stops near 0.33 of a point, but the fund is then depleted in 2097.) Booked as the rule reads, FY2056 debt is 115.2% and the general-revenue need is **0.61% of GDP**.
-- **The planning figure Espen asked for** (answer 4: "re-calculate after applying other feedback"): with the health fund as the exception (answer 3, c), carbon-fee transition money staying in the general fund (answer 5) and the 75-year test kept, it is **0.61% of GDP** a year from FY2036 with the fallback booked as its rule reads, or 0.54% if the full point stays booked. It is 0.95% only if the cushion rule replaces the 75-year test.
+- **A flag on the booking.** SS-7.01 as decided raises the rate a tenth of a point a year "until the reports show balance, to at most 1 point". On the model's own numbers the balance turns positive at 0.7 of a point (in 2043; it is still slightly negative at 0.6), so the full point now booked is more than the rule itself would fire. Booked as the rule reads, nothing changes before 2044, FY2056 debt is 114.7% and the general-revenue need is **0.59% of GDP**. (If the steps stopped as soon as the balance was better than the trigger, −0.25, they would stop at 0.4 of a point: 116.2% and 0.65%.)
+- **The planning figure Espen asked for** (answer 4: "re-calculate after applying other feedback"): with the health fund as the exception (answer 3, c), carbon-fee transition money staying in the general fund (answer 5) and the 75-year test kept, it is **0.59% of GDP** a year from FY2036 with the fallback booked as its rule reads, or 0.54% if the full point stays booked. It is 0.95% only if the cushion rule replaces the 75-year test.
 - **One caution on the 75-year test itself.** The booked plan passes on balance but its reserve ratio is falling at the end of the period (248% to 233% over the last six years), so it does not meet the stricter "sustainable solvency" reading, with or without any of these cuts.
 
 ## 4. The health fund
