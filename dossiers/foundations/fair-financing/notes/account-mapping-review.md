@@ -70,7 +70,7 @@ Shares are of the line (or of the named component, year by year). "Assumption" m
 | LAB-18 | 016-0326 Federal unemployment benefits and allowances (wage insurance); 016-0179 (administration, hours field) | 0.885 / 0.115: same table | None |
 | LAB-9; LAB-8; LAB-4.09 | 485-2728 AmeriCorps operating expenses, mandatory part; 016-0174 Training and employment services (D for LAB-8, M for LAB-4.09) | 6-cost.md; assumption for LAB-4.09's grant | LAB-9's education award (National Service Trust) is not split |
 | LAB-10 participation; AI-4 | 016-0174 mandatory; 016-0326 mandatory | recovery-adoption.json (DOL-led); assumption for AI-4 | None |
-| LAB-1, LAB-3, LAB-5 | LAB-5: lower individual income tax receipts (`DEC-2026-12-02-04`) | — | LAB-1: CBO's net indirect effect of the wage floor, booked as other mandatory spending since `DEC-2026-12-01-28` (it was discretionary), with no split by account; LAB-3: enforcement across NLRB, WHD, OSHA, BLS, no split |
+| LAB-1, LAB-3, LAB-5 | — | — | LAB-1: CBO's net indirect effect of the wage floor, booked as other mandatory spending since `DEC-2026-12-01-28` (it was discretionary), with no split by account; LAB-3: enforcement across NLRB, WHD, OSHA, BLS, no split; LAB-5: a refundable payroll credit booked as an outlay, not yet split (`DEC-2026-12-02-03`) |
 | Paid leave (FAM-3) | `NEW-PAID-LEAVE-FUND` (SSA: assumption); receipts to payroll | provisions.csv P1 | None |
 
 ### Home (`dossiers/home/`)
@@ -116,8 +116,8 @@ Booked in the queued bookings (`DEC-2026-12-02-03`, `-04`), in the account ledge
 - **FAM-1E:** its FY2030 cash is January 2029's old credit plus the delivery carryover, so it splits on those parts: 0.668 lower receipts (the old credit's nonrefundable part), 0.148 child-credit outlays, 0.184 delivery on Taxpayer Services (`credit_splits.py` `fam1e_shares`).
 - **Settlement S17** (CLI-1 held at FY2037 in FY2038-39) follows CLI-1's split, so no CLI-1 account goes below zero (`test_ledger.py`).
 - **CLI-1:** non-vehicle credits (0.55 of the line) at the investment and production credits' 5% outlay share (CBO publication 61329), the rest lower corporate income tax (an assumption); vehicle credits (0.45) at 78% outlays, the share transferred to dealers in Treasury's first 2024 data (CRS IF12600), the rest lower individual income tax. Both shares are estimates.
-- **Nonrefundable credits booked as outlays,** now lower receipts in full: HOU-2D's credits (corporate, an assumption), LAB-5 (individual: pass-through owners, an assumption), EDU-7's repeal (higher individual receipts), HLT-7's worker transition credit and settlement S19 (individual income tax, as HCU is booked).
-- **Not split yet:** INC-1, INC-4 and HLT-1's premium credits (outlays in full, as booked); AI-9, whose row joins a payroll credit and a conversion fund with no split.
+- **Nonrefundable credits booked as outlays,** now lower receipts in full: HOU-2D's credits (corporate, an assumption) and EDU-7's repeal (higher individual receipts).
+- **Not split yet:** INC-1, INC-4 and HLT-1's premium credits (outlays in full, as booked); LAB-5, a refundable payroll credit, and HLT-7's worker transition credit with settlement S19, refundable against the health contribution, all under `-03`'s later extension; AI-9, whose row joins a payroll credit and a conversion fund with no split.
 
 ## Program groups
 
