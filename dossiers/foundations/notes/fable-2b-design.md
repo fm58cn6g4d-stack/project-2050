@@ -265,7 +265,7 @@ A2 reads 81.6% of workers in the bottom four fifths ahead in FY2040, by an avera
 - **A lead handover roughly every 12 hours.** The board lists 17 former leads and 13 former reviewers since November 12, most handing over near 600,000 to 700,000 tokens. The cause is a lead that holds everything in its own head. A shorter board, and a lead that hands reading to helpers instead of doing it, would stretch each lead's life. I have not measured how far.
 - **The gate's headline list.** It reports figures nobody steers by and leaves out the ones you do (2.2).
 
-**Not measured, and worth measuring.** I cannot see what a PR costs in usage from inside a session. A cheap way to learn: each worker adds one line to its PR description, "Session size at done: N tokens", read from its own session record. After a week the cost per kind of PR is known and this section can be redone on facts.
+**What a session costs, and how to learn what a PR costs.** Each session's own record carries its running usage and cost (the `usage` block that `get_session` returns). Read on December 3 at about 19:20 UTC, the standing reviewer's record showed about $343 since November 28, at 747,000 tokens of context and close to the point where older context is compacted; the new lead's showed about $18 after two hours. I did not total the workers, so I have no cost per PR. A cheap way to get it: each worker adds one line to its PR description, "Session cost at done", read from its own record. After a week the cost per kind of PR is known and this section can be redone on facts.
 
 ### 4.4 A lighter decision process for Espen
 
@@ -329,7 +329,7 @@ Stages 1 and 2 are the ones every other session is waiting on. Stage 3's table a
 - The states' payment on its merits; the re-check owns it.
 - Whether any risk's size is right. I restated sizes from the files, and Fable 1's roll-forward where marked. The estimation-bias audit tests them.
 - Codex's and Gemini's side of the process; I read only Claude sessions' PRs and the gate.
-- Usage per PR, which I could not measure (4.3).
+- Usage per PR. I read two sessions' cost records and did not total the workers (4.3).
 - I ran the existing checks and the booked path's own simulation, read-only. I changed no file but this one.
 
 ## Appendix. How the new figures were computed
