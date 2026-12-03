@@ -1,0 +1,225 @@
+#!/usr/bin/env python3
+"""Tests and validation benchmarks for the delivery-capacity model (`MOD-delivery`).
+
+    python3 models/tools/delivery/test_delivery.py              # the tests
+    python3 models/tools/delivery/test_delivery.py --write-card # rewrite the card's generated tables
+
+1. The parameter file meets the schema, and its BLS rows are the ones in the library's text of BLS's table (SRC-3330).
+2. The arithmetic: demand at maturity is the care dossier's; nothing is counted twice; supply and the flags behave.
+3. The committed results.json is the one the code writes.
+4. Validation: benchmarks on `models/schema/validation.py`, tolerances fixed here before the model figure is filled in.
+"""
+import contextlib, io, json, os, sys, unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(ROOT, 'models'))
+sys.path.insert(0, os.path.join(ROOT, 'models', 'schema'))
+import parameters as PS  # noqa: E402
+import validation as V  # noqa: E402
+import runlog  # noqa: E402
+import delivery_model as m  # noqa: E402
+import delivery_run as run  # noqa: E402
+
+CARD = os.path.join(HERE, 'MODEL-CARD.md')
+VSTART, VEND = '<!-- generated:validation:start -->', '<!-- generated:validation:end -->'
+BLS_TEXT = os.path.join(ROOT, 'library', 'text', 'bls-2026-occupational-projections-table.txt')
+PHYSICIAN_CODES = ['29-1211', '29-1212', '29-1213', '29-1214', '29-1215', '29-1216', '29-1217', '29-1218', '29-1221',
+                   '29-1222', '29-1223', '29-1224', '29-1229', '29-1241', '29-1242', '29-1243', '29-1249']
+SOC = {'home_care': ['31-1120'], 'nursing_asst': ['31-1131'], 'rn': ['29-1141'], 'early_ed': ['39-9011', '25-2011'],
+       'physicians': PHYSICIAN_CODES}
+
+
+def bls(codes):
+    """(employment 2025, employment 2035, openings a year), thousands, summed over the SOC codes, from the library text."""
+    t = [l.strip() for l in open(BLS_TEXT, encoding='utf-8')]
+    f = lambda s: float(s.replace(',', ''))
+    out = [0.0, 0.0, 0.0]
+    for c in codes:
+        i = t.index(c)
+        out[0] += f(t[i + 1]); out[1] += f(t[i + 2]); out[2] += f(t[i + 5])
+    return out
+
+
+class Parameters(unittest.TestCase):
+    def test_schema(self):
+        self.assertEqual(PS.validate(PS.read(m.PARAMETERS)), [])
+
+    def test_bls_rows_are_the_library_text(self):
+        for g, codes in SOC.items():
+            a, b, o = bls(codes)
+            self.assertAlmostEqual(m.p('emp_2025_' + g, 2025), a, places=1, msg=g)
+            self.assertAlmostEqual(m.p('emp_2035_' + g, 2035), b, places=1, msg=g)
+            self.assertAlmostEqual(m.p('openings_' + g, 'FY2025-FY2035'), o, places=1, msg=g)
+
+    def test_ramps_reach_one_and_never_fall(self):
+        for l in m.LINES:
+            vals = [m.ramp(l[4], y) for y in m.YEARS]
+            self.assertEqual(vals, sorted(vals), l[0])
+            self.assertAlmostEqual(vals[-1], 1.0, msg=l[0])
+
+
+class Arithmetic(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.res = m.run()
+
+    def test_maturity_is_the_care_dossiers(self):
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            m.W.main()
+        text = buf.getvalue()
+        home = m.MATURE['home_care_recruits']
+        child = [m.MATURE['under3'][i] + m.MATURE['prek'][i] for i in range(3)]
+        self.assertIn(', '.join(f'{x / 1e3:.2f}M' for x in home), text)       # "of whom new recruits, memo 9 E"
+        self.assertIn(', '.join(f'{x / 1e3:.2f}M' for x in child), text)      # "child care and pre-K together"
+        self.assertIn(', '.join(f'{x / 1e3:.2f}M' for x in m.MATURE['rn_plan']), text)
+        self.assertIn(', '.join(f'{(home[i] + child[i]) / 1e3:.2f}M' for i in range(3)), text)   # the 2.8 million
+
+    def test_filled_never_exceeds_demand_or_supply_and_lines_sum(self):
+        for case in m.CASES:
+            for g, gb in self.res['cases'][case]['groups'].items():
+                for y, r in gb['years'].items():
+                    self.assertLessEqual(r['filled'], r['demand'] + 1e-9)
+                    self.assertLessEqual(r['filled'], r['feasible'] + 1e-9)
+                    self.assertAlmostEqual(sum(v['demand'] for v in r['by_line'].values()), r['demand'])
+                    self.assertAlmostEqual(sum(v['filled'] for v in r['by_line'].values()), r['filled'])
+                    self.assertAlmostEqual(r['shortfall'], r['demand'] - r['filled'])
+
+    def test_cases_are_ordered(self):
+        for s in self.res['initiatives']:
+            self.assertLessEqual(s['mature_k']['favourable'], s['mature_k']['central'])
+            self.assertLessEqual(s['mature_k']['central'], s['mature_k']['stress'])
+            self.assertGreaterEqual(s['ceiling_pts']['favourable'], s['ceiling_pts']['central'])
+            self.assertGreaterEqual(s['ceiling_pts']['central'], s['ceiling_pts']['stress'])
+            self.assertLessEqual(s['required_pts']['favourable'], s['required_pts']['stress'] + 1e-9)
+
+    def test_required_growth_meets_demand_exactly(self):
+        for g in ('home_care', 'early_ed', 'rn', 'physicians'):
+            need = m.required_pts(g, 'central')
+            for y in m.YEARS:
+                d = sum(m.demand(l, y, 'central') for l in m.LINES if l[2] == g)
+                self.assertGreaterEqual(m.feasible(g, y, 'central', pts=need), d - 1e-6)
+            self.assertTrue(any(abs(m.feasible(g, y, 'central', pts=need) - sum(m.demand(l, y, 'central') for l in m.LINES if l[2] == g)) < 1e-6
+                                for y in m.YEARS))
+
+    def test_flag_follows_the_ceiling_bands(self):
+        for g in ('home_care', 'early_ed', 'rn', 'physicians'):
+            need, lo, hi = m.required_pts(g, 'central'), m.p('ceiling_pts_' + g, 'none', 'low'), m.p('ceiling_pts_' + g, 'none', 'high')
+            self.assertEqual(m.price_flag(g, 'central'), 'low' if need <= lo else 'raised' if need <= hi else 'high')
+
+    def test_a_late_line_is_short_at_its_target(self):
+        for case in m.CASES:
+            for g, gb in self.res['cases'][case]['groups'].items():
+                for k, l in gb['lines'].items():
+                    if l['delay_years'] is None or l['delay_years'] > 0:
+                        self.assertGreater(gb['years'][l['target_year']]['shortfall'], 0, (case, k))
+
+    def test_labor_force_is_cbos(self):
+        lf = self.res['supply']['labor_force_m']
+        self.assertAlmostEqual(lf[2029], 174.79, places=2)
+        self.assertAlmostEqual(lf[2036], 179.905, places=3)
+        self.assertGreater(lf[2040], lf[2036])
+
+
+class Results(unittest.TestCase):
+    def test_committed_results_are_current(self):
+        want = runlog.dumps(runlog.stamp(run.build(), run.header()))
+        with open(os.path.join(HERE, 'results.json'), encoding='utf-8') as fh:
+            self.assertEqual(fh.read(), want, 'results.json is stale: run python3 models/tools/delivery/delivery_run.py')
+
+    def test_report_prints(self):
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            m.report()
+        self.assertIn('HLT-9', buf.getvalue())
+
+
+# ---------------------------------------------------------------- validation
+def B(id, q, target, source, vintage, unit, tol, kind, basis, expl='', in_sample=False):
+    return V.Benchmark(id, q, target, source, vintage, unit, tolerance=tol, tolerance_kind=kind, tolerance_basis=basis,
+                       in_sample=in_sample, explanation=expl)
+
+
+def validation_rows():
+    ev = V.evaluate
+    res = m.run()
+    home, child = m.MATURE['home_care_recruits'][1], m.MATURE['under3'][1] + m.MATURE['prek'][1]
+    rows = [
+        ev(B('BM-DEL-1', 'New paid care recruits at maturity, home care plus child care and pre-K (central)', 2840,
+             'EV-CAR-422; EV-CAR-494; EV-CAR-519', "The care dossier's own arithmetic (dossiers/care/tools/workforce_demand.py; 1d-problem-workforce.md), November 2026",
+             'thousand workers', 5, 'absolute', 'the dossier prints to the nearest ten thousand; set before running',
+             'In-sample by construction: the model imports the dossier\'s arithmetic. It checks that the two cannot drift apart, not that 2.8 million is right.',
+             in_sample=True), home + child),
+        ev(B('BM-DEL-2', 'Home health and personal care aides in 2035 on the baseline', 5524.4, 'SRC-3330',
+             'BLS Employment Projections 2025-35', 'thousand jobs', 0.001, 'relative', 'an identity: the baseline is BLS\'s two end points',
+             'In-sample by construction: the baseline is drawn through BLS\'s 2025 and 2035 figures.', in_sample=True),
+           m.baseline('home_care', 2035)),
+        ev(B('BM-DEL-3', 'U.S. labor force growth, 2029 to 2036', 5115, 'SRC-6154',
+             "CBO, The Budget and Economic Outlook: 2026 to 2036, February 2026 (CBO's fiscal-year economic projections file under models/data/cbo/)", 'thousand people', 1, 'absolute',
+             'the file is read directly, so it must match to rounding',
+             'In-sample by construction: the model reads CBO\'s file.', in_sample=True), res['supply']['labor_force_growth_2029_36_k']),
+    ] + history_rows(ev)
+    return rows
+
+
+OEWS = 'https://www.bls.gov/oes/tables.htm'
+
+
+def history_rows(ev):
+    """The central growth ceilings against what each group has actually done. In-sample: the ceilings were set from these
+    series, so the rows check that the parameter file still says what the card says, not that the ceilings are right."""
+    def total(g):
+        base = ((m.p('emp_2035_' + g, 2035) / m.p('emp_2025_' + g, 2025)) ** 0.1 - 1) * 100
+        return base + m.ceiling(g, 'central')
+    why = ('In-sample by construction: the ceiling was set from this history. An independent check, running the model on a '
+           'past surge it was not set from, is the design note\'s stage 5.')
+    basis = 'a tenth of a point: the published growth rates are rounded to a tenth'
+    return [
+        ev(B('BM-DEL-4', 'Home care aides: yearly job growth at the central ceiling, against the sustained five-year paces on record (2010-19 industry jobs to 2004-09 occupation jobs)',
+             (5.2, 7.0), OEWS + '; https://fred.stlouisfed.org/series/CES6562160001', 'BLS OEWS May 2004-25 and CES, read December 2026', '% a year',
+             0.1, 'range', basis, why, in_sample=True), total('home_care')),
+        ev(B('BM-DEL-5', 'Child care and preschool staff: yearly job growth at the central ceiling, against the five-year paces on record (child care workers 2004-09 to the 2020-25 rebound)',
+             (3.0, 5.0), OEWS + '; https://fred.stlouisfed.org/series/CES6562440001', 'BLS OEWS May 2004-25 and CES, read December 2026', '% a year',
+             0.1, 'range', basis, why, in_sample=True), total('early_ed')),
+        ev(B('BM-DEL-6', 'Registered nurses: yearly job growth at the central ceiling, against the five-year paces on record (2014-19 to 2020-25)',
+             (2.1, 2.5), OEWS, 'BLS OEWS May 2004-25, read December 2026', '% a year', 0.1, 'range', basis, why, in_sample=True), total('rn')),
+        ev(B('BM-DEL-7', 'Physicians: yearly growth at the central ceiling, against active physicians in 2016-25',
+             (1.8, 2.0), 'https://www.aamc.org/data-reports/data/2025-key-findings', 'AAMC active physicians, 2016, 2022 and 2025', '% a year',
+             0.1, 'range', basis, why, in_sample=True), total('physicians')),
+    ]
+
+
+def validation_block():
+    return VSTART + '\n' + V.render(validation_rows()) + '\n' + VEND
+
+
+def parameters_block():
+    return PS.START + '\n' + PS.table(PS.read(m.PARAMETERS)) + '\n' + PS.END
+
+
+def write_card():
+    s = open(CARD, encoding='utf-8').read()
+    for start, end, block in ((VSTART, VEND, validation_block()), (PS.START, PS.END, parameters_block())):
+        a, b = s.index(start), s.index(end) + len(end)
+        s = s[:a] + block + s[b:]
+    with open(CARD, 'w', encoding='utf-8') as f:
+        f.write(s)
+
+
+class Validation(unittest.TestCase):
+    def test_table_has_no_problems(self):
+        self.assertEqual(V.problems(validation_rows()), [])
+
+    def test_card_tables_are_the_ones_the_code_renders(self):
+        s = open(CARD, encoding='utf-8').read()
+        self.assertIn(validation_block(), s, "the card's validation table is stale: run test_delivery.py --write-card")
+        self.assertIn(parameters_block(), s, "the card's evidence map is stale: run test_delivery.py --write-card")
+
+
+if __name__ == '__main__':
+    if '--write-card' in sys.argv:
+        write_card()
+        sys.exit(0)
+    unittest.main()
