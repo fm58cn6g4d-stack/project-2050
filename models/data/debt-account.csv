@@ -1,0 +1,8 @@
+pr,date,kind,decisions,what,fy2040_deficit_bn,fy2040_debt_pct,fy2056_debt_pct,offset,espen_ok,note
+#520,2026-11-29,opening,DEC-2026-11-27-01,"Opening figure: the booked plan after SS-1's completion, the last booking before the drift",2214.9,114.507,110.242,,,"The 110.2% of DEC-2026-12-03-02"
+#529,2026-11-30,booking,DEC-2026-11-30-01,"Early health relief paid by the general fund (HLT-1E)",2226.4,115.051,110.832,none,DEC-2026-12-03-02,"Offset assigned to R07-R17"
+#543,2026-12-01,booking,DEC-2026-12-01-01;DEC-2026-12-01-02;DEC-2026-12-01-03;DEC-2026-12-01-04,"R22: effective dates, FY2029 appropriations placeholder, the child benefit's first year",2230.2,115.228,111.119,none,DEC-2026-12-03-02,"Offset assigned to R07-R17"
+#554,2026-12-01,booking,DEC-2026-12-01-07;DEC-2026-12-01-08,"Household goals: the narrow C2 credit, the D3 exemption and the rest of the December 1 household bookings",2291.0,115.849,113.034,none,DEC-2026-12-03-02,"Offset assigned to R07-R17"
+#559,2026-12-02,booking,DEC-2026-12-02-05;DEC-2026-12-02-06,"Carbon fee and paid-leave contributions from January 2031; FY2030 transition help from the general fund",2292.1,115.900,113.091,none,DEC-2026-12-03-02,"Offset assigned to R07-R17"
+#561,2026-12-02,re-estimate,,"Model sync: the carbon and energy models charge from 2031",2292.3,115.899,113.092,,,
+#562,2026-12-03,booking,DEC-2026-12-01-18;DEC-2026-12-01-19,"Head Start, LIHEAP, TANF and SSBG restored to FY2024 real levels; the other queued bookings",2303.8,116.046,113.495,none,DEC-2026-12-03-02,"Offset assigned to R07-R17"

@@ -1,0 +1,351 @@
+#!/usr/bin/env python3
+"""The "cost to the goals" line and the debt account's check (Fable review 2b, stage 1).
+
+Role: makes the booking rule of `DEC-2026-12-03-02` run by itself. Every booking that adds net cost names its offset
+or carries Espen's OK; this tool writes the one sentence that shows the cost, and checks the table that keeps count.
+Status: current. Design: `dossiers/foundations/notes/fable-2b-design.md` part 2; Espen approved it on December 3, 2026
+("go with fable's recommendations on all six"). Project arithmetic on exploratory models, not an official score.
+
+Three jobs:
+  1. The line for a booking PR: this checkout's booked figures against a base revision (default origin/main).
+         python3 models/tools/goal_cost.py [--base REV]
+  2. A quick estimate for a decision-sheet option, before anything is built, from the rules of thumb in
+     `models/data/debt-rules-of-thumb.csv` (a cost is positive, a saving negative):
+         python3 models/tools/goal_cost.py --estimate once:2030:100     # $100B once, in FY2030
+         python3 models/tools/goal_cost.py --estimate yearly:2035:0.38  # 0.38% of GDP every year from FY2035
+  3. The debt account's check (`models/data/debt-account.csv`), run by the common rebuild through test_goal_cost.py:
+         python3 models/tools/goal_cost.py --check
+     and the rules of thumb themselves, rebuilt after the common rebuild's fiscal-model step:
+         python3 models/tools/goal_cost.py --rules-out build/debt-rules-of-thumb.csv
+
+The measure is debt held by the public as booked: Social Security's surplus is invested in Treasury bonds and lowers
+what the government borrows from others (Espen, December 3). The goal is under 100% of GDP in FY2056
+(`DEC-2026-12-03-01`).
+
+The debt account's rules (the design's part 2.3, with Espen's answers 1 to 3):
+  * one row for every PR that moves booked FY2056 debt; the last row must equal the booked figures;
+  * a `booking` row that adds 0.05 point or more names an offset or carries Espen's OK (a DEC- ID);
+  * a `re-estimate` row (an error fixed, a new baseline, a better estimate of something decided) needs neither, but
+    stays on the balance, as does a booking Espen OK'd, until an `offset` row pays for it;
+  * bookings under 0.05 point need no separate OK, but once those without one sum past 0.25 point the check fails
+    until Espen has seen them.
+"""
+import argparse
+import csv
+import io
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+BUDGET = 'models/data/whole-federal-budget.csv'
+ACCOUNT = 'models/data/debt-account.csv'
+RULES = 'models/data/debt-rules-of-thumb.csv'
+RECOVERY = 'models/data/recovery-budget.json'
+TAKE_HOME = 'dossiers/foundations/fair-financing/notes/take-home-views.md'
+HOUSEHOLDS = 'dossiers/foundations/fair-financing/notes/household-distribution.md'
+
+GOAL = 100.0            # under 100% of GDP in FY2056 (DEC-2026-12-03-01)
+SMALL = 0.05            # a booking under this many points of FY2056 debt needs no separate OK
+SMALL_SUM = 0.25        # ... until those without one sum past this
+TOLERANCE = 0.01        # the last row against the booked figure, points
+KINDS = ('opening', 'booking', 're-estimate', 'offset')
+COLUMNS = ['pr', 'date', 'kind', 'decisions', 'what', 'fy2040_deficit_bn', 'fy2040_debt_pct', 'fy2056_debt_pct',
+           'offset', 'espen_ok', 'note']
+DEC = re.compile(r'^DEC-\d{4}-\d{2}-\d{2}-\d{2}$')
+
+
+# ------------------------------------------------------------------------------------------------
+# Reading the committed files, here or at a revision
+# ------------------------------------------------------------------------------------------------
+def read(path, rev=None):
+    """The file's text in this checkout, or at `rev`; None when it is not there."""
+    if rev is None:
+        p = ROOT / path
+        return p.read_text(encoding='utf-8') if p.exists() else None
+    r = subprocess.run(['git', '-C', str(ROOT), 'show', f'{rev}:{path}'], capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 else None
+
+
+def booked(text):
+    """{'deficit_2040', 'deficit_pct_2040', 'debt_2040', 'debt_2056'} of the booked plan from whole-federal-budget.csv."""
+    by = {int(r['year']): r for r in csv.DictReader(io.StringIO(text)) if r['scenario'] == 'booked_plan'}
+    return {'deficit_2040': float(by[2040]['deficit_bn']), 'deficit_pct_2040': float(by[2040]['deficit_pct_gdp']),
+            'debt_2040': float(by[2040]['debt_public_pct_gdp']), 'debt_2056': float(by[2056]['debt_public_pct_gdp'])}
+
+
+def tests(rev=None):
+    """The other goals, read from the generated files: {'ss75', 'a2', 'b3', 'f2'}; a value is None when its
+    source does not carry it (test_goal_cost.py fails if that happens on the committed files)."""
+    out = {'ss75': None, 'a2': None, 'b3': None, 'f2': None}
+    t = read(RECOVERY, rev)
+    if t:
+        d = json.loads(t)
+        out['ss75'] = d['cases'][d['adoption']['selected_architecture_case']]['summary'].get('ss_actuarial_balance')
+    t = read(TAKE_HOME, rev) or ''
+    m = re.search(r'^\| \*\*Q1-Q4 workers, A2 \(the headline\)\*\* \| \*\*([\d.]+)%\*\*', t, re.M)
+    out['a2'] = float(m.group(1)) if m else None
+    t = read(HOUSEHOLDS, rev) or ''
+    m = re.search(r'^\| B3 guardrail .*\| \*\*([\d.]+)%\*\*', t, re.M)
+    out['b3'] = float(m.group(1)) if m else None
+    m = re.search(r'^\| F2 .*\| \*\*(met|not met)[^|]*?\(([+−-])\$([\d,]+)\)\*\*', t, re.M)
+    if m:
+        out['f2'] = (-1 if m.group(2) in '−-' else 1) * int(m.group(3).replace(',', ''))
+    return out
+
+
+# ------------------------------------------------------------------------------------------------
+# The debt account
+# ------------------------------------------------------------------------------------------------
+def account(text):
+    rows = list(csv.DictReader(io.StringIO(text)))
+    for r in rows:
+        for k in ('fy2040_deficit_bn', 'fy2040_debt_pct', 'fy2056_debt_pct'):
+            r[k] = float(r[k])
+    return rows
+
+
+def changes(rows):
+    """[(row, change in FY2056 debt, points)] for every row after the opening one."""
+    return [(r, r['fy2056_debt_pct'] - p['fy2056_debt_pct']) for p, r in zip(rows, rows[1:])]
+
+
+def balance(rows):
+    """Points of FY2056 debt still to be offset: everything added since the opening figure, less offsets."""
+    return rows[-1]['fy2056_debt_pct'] - rows[0]['fy2056_debt_pct']
+
+
+def check_account(rows, now, decisions=None):
+    """Problems with the debt account against the booked figures `now`; an empty list passes.
+    `decisions` is the set of DEC- IDs in the log, when the caller has it."""
+    errs = []
+    if not rows or rows[0]['kind'] != 'opening':
+        return ['the first row must be the opening figure (kind "opening")']
+    seen = set()
+    for i, r in enumerate(rows):
+        where = f'row {i + 1} ({r["pr"]})'
+        if r['kind'] not in KINDS or (i and r['kind'] == 'opening'):
+            errs.append(f'{where}: kind "{r["kind"]}" is not one of booking, re-estimate, offset')
+        if not re.match(r'^#\d+$', r['pr']) or r['pr'] in seen:
+            errs.append(f'{where}: pr must be a PR number like #562, once')
+        seen.add(r['pr'])
+        if i and r['date'] < rows[i - 1]['date']:
+            errs.append(f'{where}: rows run oldest first')
+        for d in filter(None, r['decisions'].split(';') + [r['espen_ok']]):
+            if not DEC.match(d) or (decisions is not None and d not in decisions):
+                errs.append(f'{where}: {d} is not a decision in charter/decisions.md')
+    small = 0.0
+    for r, ch in changes(rows):
+        where = f'{r["pr"]}'
+        named = r['offset'].strip() not in ('', 'none')
+        if r['kind'] == 'booking' and ch > 0 and not named and not r['espen_ok']:
+            if ch >= SMALL:
+                errs.append(f'{where}: adds {ch:+.2f} points of FY2056 debt with no offset named and no OK from Espen '
+                            f'(DEC-2026-12-03-02): name the offset, or record the decision ID of Espen\'s OK')
+            else:
+                small += ch
+        if r['kind'] == 'offset' and ch >= 0:
+            errs.append(f'{where}: an offset row must lower FY2056 debt (it changes it by {ch:+.2f})')
+        if named:
+            for ref in re.findall(r'#\d+', r['offset']):
+                if ref not in seen:
+                    errs.append(f'{where}: its offset names {ref}, which has no row')
+    if small > SMALL_SUM:
+        errs.append(f'small bookings without an OK now sum to {small:.2f} points, past {SMALL_SUM}: bring them to Espen '
+                    f'as one item and record the decision ID on their rows')
+    last = rows[-1]
+    for label, k, v, tol in (('FY2056 debt', 'fy2056_debt_pct', now['debt_2056'], TOLERANCE),
+                             ('FY2040 debt', 'fy2040_debt_pct', now['debt_2040'], TOLERANCE),
+                             ('the FY2040 deficit', 'fy2040_deficit_bn', now['deficit_2040'], 0.1)):
+        if abs(last[k] - v) > tol:
+            errs.append(f'booked {label} is {v:.3f} but the debt account\'s last row ({last["pr"]}) says {last[k]:.3f}: '
+                        f'a PR that moves the booked debt adds its row to {ACCOUNT} '
+                        f'(python3 models/tools/goal_cost.py prints the figures)')
+    return errs
+
+
+def decision_ids():
+    t = read('charter/decisions.md') or ''
+    return set(re.findall(r'^\| (DEC-\d{4}-\d{2}-\d{2}-\d{2}) \|', t, re.M))
+
+
+# ------------------------------------------------------------------------------------------------
+# The line
+# ------------------------------------------------------------------------------------------------
+def minus(s):
+    return s.replace('-', '−')
+
+
+def signed(v, fmt):
+    return minus(('+' if v >= 0 else '') + format(v, fmt))
+
+
+def money(v, fmt):
+    """A signed dollar amount: +$11.6, −$570."""
+    return ('+' if v >= 0 else '−') + '$' + format(abs(v), fmt)
+
+
+def moved(a, b, fmt, unit=''):
+    if a is None or b is None:
+        return 'not read'
+    if format(a, fmt) == format(b, fmt):
+        return f'{minus(format(b, fmt))}{unit} (no change)'
+    return f'{minus(format(a, fmt))}{unit} → {minus(format(b, fmt))}{unit}'
+
+
+def line(base, head, base_tests, head_tests, rows, base_rows, base_name):
+    """The sentence a booking PR carries. `rows` is this checkout's debt account, `base_rows` the base's."""
+    d56 = head['debt_2056'] - base['debt_2056']
+    d40 = head['debt_2040'] - base['debt_2040']
+    dd = head['deficit_2040'] - base['deficit_2040']
+    parts = [f'**Cost to the goals** (against {base_name}):']
+    if abs(d56) < 0.0005 and abs(dd) < 0.05:
+        parts.append(f'none. FY2056 debt stays {head["debt_2056"]:.2f}% of GDP; '
+                     f'gap to under {GOAL:.0f}%: {head["debt_2056"] - GOAL:.1f} points.')
+    else:
+        parts.append(f'FY2040 deficit {money(dd, ",.1f")}B, to ${head["deficit_2040"]:,.1f}B '
+                     f'({base["deficit_pct_2040"]:.2f}% → {head["deficit_pct_2040"]:.2f}% of GDP).')
+        parts.append(f'FY2056 debt {signed(d56, ".2f")} points ({base["debt_2056"]:.2f}% → {head["debt_2056"]:.2f}%); '
+                     f'gap to under {GOAL:.0f}%: {head["debt_2056"] - GOAL:.1f} points.')
+        if d56 <= 0 < d40 - 0.005:
+            parts.append(f'The FY2040 peak is {d40:.2f} points higher, so this is not a full offset.')
+    if rows:
+        b0 = balance(base_rows) if base_rows is not None else None
+        b1 = balance(rows)
+        parts.append('Debt account: ' + (f'{b1:.2f} points to offset (no change).' if b0 is not None and abs(b0 - b1) < 0.005
+                                         else f'{b0:.2f} → {b1:.2f} points to offset.' if b0 is not None
+                                         else f'{b1:.2f} points to offset.'))
+        if base_rows is None:
+            parts.append('The debt account starts in this PR.')
+        had = {x['pr'] for x in base_rows} if base_rows is not None else {r['pr'] for r in rows}
+        new = [(r, ch) for r, ch in changes(rows) if r['pr'] not in had]
+        for r, ch in new:
+            if r['kind'] == 'booking' and ch > 0:
+                named = r['offset'].strip() not in ('', 'none')
+                parts.append(f'**Offset: {r["offset"]}.**' if named else
+                             f'**Offset: none named; Espen\'s OK is {r["espen_ok"]}.**' if r['espen_ok'] else
+                             '**Offset: none named; under the small-change line.**' if ch < SMALL else
+                             '**Offset: none named; needs Espen\'s OK.**')
+            elif r['kind'] == 're-estimate':
+                parts.append('A re-estimate: it goes on the balance and needs no offset of its own.')
+        if abs(d56) >= 0.0005 and not new and base_rows is not None:
+            parts.append(f'**No row in the debt account yet: add one to {ACCOUNT}.**')
+    s = head_tests.get('ss75')
+    parts.append('75-year test: ' + ('not read.' if s is None else
+                                     f'{"passes" if s >= 0 else "fails"} ({signed(s, ".2f")}% of taxable payroll).'))
+    f0, f1 = base_tests.get('f2'), head_tests.get('f2')
+    f2 = ('not read' if f1 is None else
+          f'thinnest {money(f1, ",.0f")}'
+          + (' (no change)' if f0 == f1 else f' (was {money(f0, ",.0f")})' if f0 is not None else ''))
+    parts.append(f'Household tests: A2 {moved(base_tests.get("a2"), head_tests.get("a2"), ".1f", "%")}, '
+                 f'B3 {moved(base_tests.get("b3"), head_tests.get("b3"), ".1f", "%")}, F2 {f2}.')
+    return ' '.join(parts)
+
+
+# ------------------------------------------------------------------------------------------------
+# Rules of thumb: what a cost adds to FY2056 debt, from the booked path
+# ------------------------------------------------------------------------------------------------
+RULE_COLUMNS = ['year', 'gdp_bn', 'fy2056_points_per_100bn_once', 'fy2040_points_per_100bn_once',
+                'fy2056_points_per_0p1pct_gdp_yearly_from', 'fy2040_points_per_0p1pct_gdp_yearly_from']
+
+
+def rules_of_thumb():
+    """Rows for debt-rules-of-thumb.csv, from fiscal_path.py's own roll-forward of the booked path: an extra cost
+    carries interest at the model's marginal rate, with GDP and rates unchanged (the conventional score). Needs the
+    common rebuild's build/ folder."""
+    sys.path.insert(0, str(ROOT / 'models/tools'))
+    import fiscal_path as FP
+    bk = FP.Booked()
+    base = FP.simulate(bk)
+    out = []
+    for y in range(2029, 2057):
+        once = FP.simulate(bk, {y: -100.0})
+        yearly = FP.simulate(bk, {t: -0.001 * bk.gdp[t] for t in FP.YEARS if t >= y})
+        d = lambda s, t: s[t]['debt_gdp'] - base[t]['debt_gdp']
+        out.append({'year': y, 'gdp_bn': f'{bk.gdp[y]:.1f}',
+                    'fy2056_points_per_100bn_once': f'{d(once, 2056):.4f}',
+                    'fy2040_points_per_100bn_once': f'{d(once, 2040):.4f}' if y <= 2040 else '0.0000',
+                    'fy2056_points_per_0p1pct_gdp_yearly_from': f'{d(yearly, 2056):.4f}',
+                    'fy2040_points_per_0p1pct_gdp_yearly_from': f'{d(yearly, 2040):.4f}' if y <= 2040 else '0.0000'})
+    return out
+
+
+def rules_text(rows):
+    buf = io.StringIO()
+    w = csv.DictWriter(buf, RULE_COLUMNS, lineterminator='\n')
+    w.writeheader()
+    w.writerows(rows)
+    return buf.getvalue()
+
+
+def estimate(specs, rules):
+    """(FY2056 points, FY2040 points, description) for a list of 'once:YEAR:$B' and 'yearly:YEAR:% of GDP' items."""
+    by = {int(r['year']): r for r in rules}
+    p56 = p40 = 0.0
+    said = []
+    for spec in specs:
+        try:
+            kind, year, amount = spec.split(':')
+            year, amount = int(year), float(amount)
+            r = by[year]
+        except (ValueError, KeyError):
+            raise SystemExit(f'--estimate {spec}: write once:YEAR:BILLIONS or yearly:YEAR:PERCENT_OF_GDP, FY2029 to FY2056')
+        if kind == 'once':
+            p56 += amount / 100 * float(r['fy2056_points_per_100bn_once'])
+            p40 += amount / 100 * float(r['fy2040_points_per_100bn_once'])
+            said.append(f'${abs(amount):,.0f}B {"cost" if amount >= 0 else "saving"} once in FY{year}')
+        elif kind == 'yearly':
+            p56 += amount / 0.1 * float(r['fy2056_points_per_0p1pct_gdp_yearly_from'])
+            p40 += amount / 0.1 * float(r['fy2040_points_per_0p1pct_gdp_yearly_from'])
+            said.append(f'{abs(amount):g}% of GDP {"cost" if amount >= 0 else "saving"} every year from FY{year} '
+                        f'(about ${abs(amount) / 100 * float(r["gdp_bn"]):,.0f}B that year)')
+        else:
+            raise SystemExit(f'--estimate {spec}: the kind is once or yearly')
+    return p56, p40, '; '.join(said)
+
+
+def estimate_line(specs, rules, now):
+    p56, p40, said = estimate(specs, rules)
+    after = now['debt_2056'] + p56
+    return (f'**Cost to the goals** (quick estimate, not a model run): {said}. About {signed(p56, ".1f")} points of '
+            f'FY2056 debt ({now["debt_2056"]:.1f}% → about {after:.1f}%); gap to under {GOAL:.0f}%: about '
+            f'{after - GOAL:.1f} points. FY2040 debt about {signed(p40, ".1f")} points. Household tests: not estimated here.')
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('--base', default='origin/main', help='the revision to compare with (default origin/main)')
+    ap.add_argument('--estimate', action='append', metavar='KIND:YEAR:AMOUNT',
+                    help='once:YEAR:BILLIONS or yearly:YEAR:PERCENT_OF_GDP; a saving is negative; may repeat')
+    ap.add_argument('--check', action='store_true', help='check the debt account against the booked figures')
+    ap.add_argument('--rules-out', type=Path, help='write the rules of thumb here (after the common rebuild)')
+    a = ap.parse_args()
+    if a.rules_out:
+        a.rules_out.write_text(rules_text(rules_of_thumb()), encoding='utf-8')
+        return 0
+    now = booked(read(BUDGET))
+    if a.estimate:
+        print(estimate_line(a.estimate, list(csv.DictReader(io.StringIO(read(RULES)))), now))
+        return 0
+    rows = account(read(ACCOUNT))
+    if a.check:
+        errs = check_account(rows, now, decision_ids())
+        for e in errs:
+            print('error:', e)
+        print(f'Debt account: {len(rows) - 1} rows since the opening figure; {balance(rows):.2f} points of FY2056 debt '
+              f'to offset; {len(errs)} problem(s)')
+        return 1 if errs else 0
+    base_text = read(BUDGET, a.base)
+    if base_text is None:
+        raise SystemExit(f'{BUDGET} is not readable at {a.base}: fetch it first (git fetch origin main)')
+    sha = subprocess.run(['git', '-C', str(ROOT), 'rev-parse', '--short', a.base], capture_output=True, text=True).stdout.strip()
+    base_acc = read(ACCOUNT, a.base)
+    print(line(booked(base_text), now, tests(a.base), tests(), rows, account(base_acc) if base_acc else None,
+               f'{a.base.replace("origin/", "")} `{sha}`'))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""Tests for goal_cost.py: the debt account's check, the "cost to the goals" line and the rules of thumb.
+
+Run by the common rebuild (run-all.sh step 8c). The first test is the check itself: the committed debt account
+(`models/data/debt-account.csv`) must agree with the booked figures in `models/data/whole-federal-budget.csv`, so a
+PR that moves booked debt fails here until it adds its row (`DEC-2026-12-03-02`). The rest try to break the check.
+"""
+import copy
+import csv
+import io
+import unittest
+
+import goal_cost as G
+
+NOW = G.booked(G.read(G.BUDGET))
+ROWS = G.account(G.read(G.ACCOUNT))
+DECISIONS = G.decision_ids()
+RULES = list(csv.DictReader(io.StringIO(G.read(G.RULES))))
+
+
+def with_row(kind, change, **kw):
+    """The committed account plus one row that moves FY2056 debt by `change`, and booked figures to match."""
+    rows = copy.deepcopy(ROWS)
+    last = rows[-1]
+    row = dict(last, pr='#9999', date='2099-01-01', kind=kind, decisions='', what='test', offset='', espen_ok='', note='',
+               fy2056_debt_pct=last['fy2056_debt_pct'] + change)
+    row.update(kw)
+    rows.append(row)
+    return rows, dict(NOW, debt_2056=row['fy2056_debt_pct'])
+
+
+class DebtAccount(unittest.TestCase):
+    def test_the_committed_account_matches_the_booked_figures(self):
+        self.assertEqual(G.check_account(ROWS, NOW, DECISIONS), [])
+
+    def test_booked_debt_that_moves_without_a_row_fails(self):
+        errs = G.check_account(ROWS, dict(NOW, debt_2056=NOW['debt_2056'] + 0.2), DECISIONS)
+        self.assertTrue(any('adds its row' in e for e in errs), errs)
+
+    def test_a_booking_needs_an_offset_or_espens_ok(self):
+        rows, now = with_row('booking', 0.30)
+        self.assertTrue(any('no offset named' in e for e in G.check_account(rows, now, DECISIONS)))
+        rows, now = with_row('booking', 0.30, espen_ok='DEC-2026-12-03-02')
+        self.assertEqual(G.check_account(rows, now, DECISIONS), [])
+        rows, now = with_row('booking', 0.30, offset='the surtax step in this PR')
+        self.assertEqual(G.check_account(rows, now, DECISIONS), [])
+
+    def test_an_ok_must_be_a_real_decision(self):
+        rows, now = with_row('booking', 0.30, espen_ok='DEC-2099-01-01-01')
+        self.assertTrue(any('not a decision' in e for e in G.check_account(rows, now, DECISIONS)))
+        rows, now = with_row('booking', 0.30, espen_ok='Espen said yes')
+        self.assertTrue(any('not a decision' in e for e in G.check_account(rows, now, DECISIONS)))
+
+    def test_a_re_estimate_needs_neither_and_stays_on_the_balance(self):
+        rows, now = with_row('re-estimate', 0.30)
+        self.assertEqual(G.check_account(rows, now, DECISIONS), [])
+        self.assertAlmostEqual(G.balance(rows), G.balance(ROWS) + 0.30)
+
+    def test_small_bookings_pass_until_they_sum_past_the_line(self):
+        rows, now = with_row('booking', 0.04)
+        self.assertEqual(G.check_account(rows, now, DECISIONS), [])
+        for i in range(2, 8):       # seven of 0.04 = 0.28, past 0.25
+            last = rows[-1]
+            rows.append(dict(last, pr=f'#999{i}', fy2056_debt_pct=last['fy2056_debt_pct'] + 0.04))
+        errs = G.check_account(rows, dict(NOW, debt_2056=rows[-1]['fy2056_debt_pct']), DECISIONS)
+        self.assertTrue(any('small bookings' in e for e in errs), errs)
+
+    def test_an_offset_must_lower_debt_and_lowers_the_balance(self):
+        rows, now = with_row('offset', 0.10)
+        self.assertTrue(any('must lower' in e for e in G.check_account(rows, now, DECISIONS)))
+        rows, now = with_row('offset', -1.00, offset='pays for #554')
+        self.assertEqual(G.check_account(rows, now, DECISIONS), [])
+        self.assertAlmostEqual(G.balance(rows), G.balance(ROWS) - 1.00)
+        rows, now = with_row('offset', -1.00, offset='pays for #1')
+        self.assertTrue(any('has no row' in e for e in G.check_account(rows, now, DECISIONS)))
+
+    def test_the_opening_balance_is_the_december_drift(self):
+        # DEC-2026-12-03-02's "3.3 points" is 113.5 less 110.2; to two decimals it is 3.25.
+        self.assertEqual(ROWS[0]['kind'], 'opening')
+        self.assertAlmostEqual(G.balance(ROWS), 3.25, places=2)
+
+
+class TheLine(unittest.TestCase):
+    def test_every_goal_is_read_from_the_committed_files(self):
+        t = G.tests()
+        for k in ('ss75', 'a2', 'b3', 'f2'):
+            self.assertIsNotNone(t[k], f'{k} is not readable: the generated note or results file changed its shape')
+        self.assertTrue(0 < t['a2'] < 100 and 0 < t['b3'] < 100)
+
+    def test_no_change_says_none_and_gives_the_gap(self):
+        s = G.line(NOW, NOW, G.tests(), G.tests(), ROWS, ROWS, 'main `abc1234`')
+        self.assertIn('none.', s)
+        self.assertIn(f'{NOW["debt_2056"] - 100:.1f} points', s)
+        self.assertIn('75-year test', s)
+        self.assertNotIn('Offset', s)
+
+    def test_a_cost_without_a_row_is_called_out(self):
+        s = G.line(dict(NOW, debt_2056=NOW['debt_2056'] - 0.41, deficit_2040=NOW['deficit_2040'] - 11.6), NOW,
+                   G.tests(), G.tests(), ROWS, ROWS, 'main `abc1234`')
+        self.assertIn('+0.41 points', s)
+        self.assertIn('+$11.6B', s)
+        self.assertIn('No row in the debt account yet', s)
+
+    def test_a_new_booking_row_states_its_offset_or_ok(self):
+        rows, now = with_row('booking', 0.30)
+        s = G.line(NOW, now, G.tests(), G.tests(), rows, ROWS, 'main `abc1234`')
+        self.assertIn("needs Espen's OK", s)
+        self.assertIn(f'{G.balance(ROWS):.2f} → {G.balance(rows):.2f} points to offset', s)
+        rows, now = with_row('booking', 0.30, espen_ok='DEC-2026-12-03-02')
+        self.assertIn("Espen's OK is DEC-2026-12-03-02", G.line(NOW, now, G.tests(), G.tests(), rows, ROWS, 'main'))
+
+    def test_a_late_offset_is_flagged_at_the_peak(self):
+        head = dict(NOW, debt_2040=NOW['debt_2040'] + 0.2, deficit_2040=NOW['deficit_2040'] + 5)
+        s = G.line(NOW, head, G.tests(), G.tests(), ROWS, ROWS, 'main')
+        self.assertIn('not a full offset', s)
+
+
+class RulesOfThumb(unittest.TestCase):
+    def test_an_earlier_dollar_costs_more(self):
+        once = [float(r['fy2056_points_per_100bn_once']) for r in RULES]
+        yearly = [float(r['fy2056_points_per_0p1pct_gdp_yearly_from']) for r in RULES]
+        self.assertEqual(once, sorted(once, reverse=True))
+        self.assertEqual(yearly, sorted(yearly, reverse=True))
+        self.assertEqual([int(r['year']) for r in RULES], list(range(2029, 2057)))
+
+    def test_the_estimate_adds_up(self):
+        by = {int(r['year']): r for r in RULES}
+        p56, p40, said = G.estimate(['once:2030:100', 'yearly:2036:-0.1'], RULES)
+        want = float(by[2030]['fy2056_points_per_100bn_once']) - float(by[2036]['fy2056_points_per_0p1pct_gdp_yearly_from'])
+        self.assertAlmostEqual(p56, want)
+        self.assertIn('saving', said)
+        with self.assertRaises(SystemExit):
+            G.estimate(['sometimes:2030:1'], RULES)
+
+    def test_a_dollar_in_fy2056_adds_about_itself(self):
+        r = RULES[-1]
+        self.assertAlmostEqual(float(r['fy2056_points_per_100bn_once']), 100 * 100 / float(r['gdp_bn']) * 1.02, delta=0.005)
+
+
+if __name__ == '__main__':
+    unittest.main()
