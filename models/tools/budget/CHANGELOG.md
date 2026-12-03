@@ -2,6 +2,14 @@
 
 Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"), newest first. Status: current.
 
+## 0.16.0 (2026-12-03)
+
+Queued bookings of Espen's December 1-2 decisions.
+- **Inputs, new rows (`DEC-2026-12-01-18`):** RST-HS, RST-LIHEAP, RST-TANF and RST-SSBG restore Head Start, LIHEAP's block grant, TANF and the Social Services Block Grant to their FY2024 real funding from FY2030: the gap between FY2024's budget authority in real terms and CBO's February 2026 account baseline (`models/bookings/restorations.py`; `ledger-bills.csv`, `fiscal-profiles.csv`, `fiscal-years.csv`, `provisions.csv`). WIC needs nothing (its baseline is above its FY2024 real level); the child care entitlement is already in FAM-2.
+- **Inputs, categories:** HLT-4's 14,000 residency slots are their own component on Medicare's category (`out_medicare_net`; $0.011T of the safety-net part's $0.1378T, on its profile, so HLT-4 is unchanged in every year; `DEC-2026-12-01-27`); LAB-1 moves from discretionary to other mandatory spending (`DEC-2026-12-01-28`).
+- **Code:** `health_booking.py` derives the residency part; `build_ledger.py` shows a credit the model books as an outlay as lower receipts where `policy-accounts.csv` says so (FAM-1, FAM-1E and CLI-1 split on CBO's convention, `DEC-2026-12-02-03`; nonrefundable credits as lower receipts, `DEC-2026-12-02-04`), presentation only; `groups.csv` gains OUT-05's "other" line and `test_ledger.py` checks that each OUT-05 account is on one line (`DEC-2026-12-01-19`).
+- **Results:** the overall deficit is $2,154.8B in FY2030 (+$3.7B), +$31.6B over FY2029-35 and $2,303.8B in FY2040 (+$11.6B; 4.25% of GDP). Public debt is 116.0% of GDP in FY2040 (115.9%) and 113.5% in FY2056 (113.1%). Only the restorations move a total: spending +$3.7B in FY2030, +$5.8B in FY2035 and +$8.6B in FY2040, plus the interest on them. The category and presentation changes move no total.
+
 ## 0.15.0 (2026-12-02)
 
 Model sync after A3 (`DEC-2026-12-02-05`): the carbon model and the energy model now charge the carbon fee from January 2031 (`carbon-parameters.csv` `c1_first_year`), as the ledger and the O5 account already did. The rows those models drive are rebooked from the reruns; no policy or design changes.

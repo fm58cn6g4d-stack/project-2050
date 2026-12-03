@@ -8,20 +8,20 @@
 
 ## 1. Headline numbers
 
-Current values from this run: general-fund claims $30.99T; top-end base $23.14T; ten-year gap $7.85T; gap after accepted options +3.34T; accepted revenue $3.21T; envelope borrowing $1.30T; legacy Senate floor days under F 172; legacy assumed floor-day budget 163; DEC ten-year general-fund deficit $4.18T; DEC total debt, 2056 190.4%; baseline debt, 2056 180.2%; incidence scenario Q, fourth quintile +$-42.
+Current values from this run: general-fund claims $31.05T; top-end base $23.14T; ten-year gap $7.91T; gap after accepted options +3.40T; accepted revenue $3.21T; envelope borrowing $1.30T; legacy Senate floor days under F 172; legacy assumed floor-day budget 163; DEC ten-year general-fund deficit $4.23T; DEC total debt, 2056 190.8%; baseline debt, 2056 180.2%; incidence scenario Q, fourth quintile +$-42.
 
 | File | Line | Figure | Quoted | This run |
 | --- | --- | --- | --- | --- |
-| legacy/domains/domain-revenue.md | 12 | ten-year gap | gap of **$5.87T** | $7.85T |
-| legacy/domains/domain-revenue.md | 26 | general-fund claims | $11.72T claims | $30.99T |
+| legacy/domains/domain-revenue.md | 12 | ten-year gap | gap of **$5.87T** | $7.91T |
+| legacy/domains/domain-revenue.md | 26 | general-fund claims | $11.72T claims | $31.05T |
 | legacy/domains/domain-revenue.md | 302 | incidence scenario Q, fourth quintile | fourth quintile nets about +$1,139 | +$-42 |
 | legacy/governing/project-2050-governing-decisions.md | 100 | incidence scenario Q, fourth quintile | fourth quintile nets about +$1,139 | +$-42 |
-| legacy/governing/project-2050-governing-decisions.md | 104 | ten-year gap | a $5.87T gap | $7.85T |
+| legacy/governing/project-2050-governing-decisions.md | 104 | ten-year gap | a $5.87T gap | $7.91T |
 | legacy/governing/project-2050-governing-decisions.md | 104 | top-end base | against a $5.85T top-end base | $23.14T |
-| legacy/index/revenue-assignment-audit.md | 72 | general-fund claims | $11.72T of claims | $30.99T |
-| legacy/index/revenue-assignment-audit.md | 118 | general-fund claims | $11.72T of claims | $30.99T |
+| legacy/index/revenue-assignment-audit.md | 72 | general-fund claims | $11.72T of claims | $31.05T |
+| legacy/index/revenue-assignment-audit.md | 118 | general-fund claims | $11.72T of claims | $31.05T |
 | legacy/index/revenue-assignment-audit.md | 176 | incidence scenario Q, fourth quintile | fourth quintile at about +$1,139 | +$-42 |
-| legacy/index/revenue-assignment-audit.md | 180 | ten-year gap | gap $5.87T | $7.85T |
+| legacy/index/revenue-assignment-audit.md | 180 | ten-year gap | gap $5.87T | $7.91T |
 | legacy/index/revenue-assignment-audit.md | 180 | top-end base | base $5.85T | $23.14T |
 
 In dated passages (an "after X" note or a saved state). Usually history to leave alone, sometimes a state line to refresh or mark as dated:
@@ -29,8 +29,8 @@ In dated passages (an "after X" note or a saved state). Usually history to leave
 | File | Line | Figure | Quoted | This run |
 | --- | --- | --- | --- | --- |
 | legacy/index/revenue-assignment-audit.md | 134 | envelope borrowing | $1.15T of borrowing | $1.30T |
-| legacy/index/revenue-assignment-audit.md | 134 | general-fund claims | claims of $11.10T | $30.99T |
-| legacy/index/revenue-assignment-audit.md | 134 | ten-year gap | gap of $5.12T | $7.85T |
+| legacy/index/revenue-assignment-audit.md | 134 | general-fund claims | claims of $11.10T | $31.05T |
+| legacy/index/revenue-assignment-audit.md | 134 | ten-year gap | gap of $5.12T | $7.91T |
 
 ## 2. IDs
 
