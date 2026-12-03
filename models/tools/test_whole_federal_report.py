@@ -130,8 +130,9 @@ class ReportingTests(unittest.TestCase):
         self.assertAlmostEqual(two[2030]['health_fund_balance_bn'],
             r['health_fund_sources_bn'] - r['health_fund_spending_bn'] + r['health_fund_gf_transfer_bn'])
         text = markdown(self.data, build_rows(self.data), 'test-hash')
-        self.assertIn('## The debt path two ways', text)
-        self.assertLess(text.index('overall deficit'), text.index('The debt path two ways'))
+        self.assertIn('## What if the trust funds only broke even', text)
+        self.assertLess(text.index('overall deficit'), text.index('What if the trust funds only broke even'))
+        self.assertNotIn('cushion', text.lower())
 
     def test_two_ways_arithmetic(self):
         """A one-year surplus is set aside and carries interest; a later draw uses it up first; zero surpluses change nothing."""

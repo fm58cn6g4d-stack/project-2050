@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Report the whole federal budget from the booked recovery output; never rescore it.
 
-Role: reporting layer for the strategic review's R01, with the debt path shown two ways (as booked, and with
-Social Security and the health fund each only breaking even). Status: working, reporting only.
+Role: reporting layer for the strategic review's R01, with a what-if beside the booked debt path (Social Security and
+the health fund each only breaking even: how much their surpluses lower public debt). Status: working, reporting only.
 Positive deficit means borrowing; positive primary balance means a pre-interest surplus.
 The agenda's incremental general-fund margin is a separate reconciliation.
 """
@@ -180,14 +180,14 @@ def debt_two_ways(data):
 def two_ways_markdown(two):
     by = {r['year']: r for r in two}
     a, z = by[2040], by[2056]
-    L = ['## The debt path two ways', '',
-         f'**As booked, debt held by the public is {a["booked_debt_pct_gdp"]:.1f}% of GDP in FY2040 and '
-         f'{z["booked_debt_pct_gdp"]:.1f}% in FY2056. If Social Security and the health fund each only broke even, '
-         f'it would be {a["funds_break_even_debt_pct_gdp"]:.1f}% in FY2040 and {z["funds_break_even_debt_pct_gdp"]:.1f}% in FY2056.**', '',
-         'Both lines are the whole federal budget. The booked line counts every dollar a dedicated fund adds to its reserve as '
-         'lowering what the Treasury borrows from the public, which is how the unified budget works. The second line sets that '
-         'money aside: it is owed to the fund’s future beneficiaries, so it does not pay for anything else. '
-         'It answers “how much of the debt path rests on the trust funds’ surpluses?”', '',
+    L = ['## What if the trust funds only broke even: how much their surpluses lower public debt', '',
+         f'**The plan’s debt path is the booked one: {a["booked_debt_pct_gdp"]:.1f}% of GDP in FY2040 and '
+         f'{z["booked_debt_pct_gdp"]:.1f}% in FY2056.** It counts Social Security’s and the health fund’s surpluses as '
+         'invested in Treasury bonds, as trust fund reserves are, so the Treasury borrows that much less from the public.', '',
+         'This section is a what-if beside that figure, not an alternative to it. It asks how much the trust funds’ surpluses '
+         'lower public debt: if Social Security and the health fund each only broke even, debt held by the public would be '
+         f'{a["funds_break_even_debt_pct_gdp"]:.1f}% of GDP in FY2040 and {z["funds_break_even_debt_pct_gdp"]:.1f}% in FY2056. '
+         'The difference is the part of the debt path the trust funds’ surpluses carry.', '',
          '- **Social Security:** the plan’s income less its cost, before interest, read from the fund’s own path in the booked output. '
          'Its FY2029-30 shortfall, which draws on the reserve the fund already holds under current law, stays as booked.',
          '- **The health fund:** the yearly change in its reserve (its sources less its spending, plus the general fund’s transfer). '
@@ -195,7 +195,7 @@ def two_ways_markdown(two):
          '- **Interest:** the extra debt carries the booked path’s own average interest rate (net interest over the previous year’s debt).',
          '- The other dedicated funds (paid leave, education, Medicare’s Hospital Insurance) are left as booked. '
          'This is a reporting view: no booked figure moves.', '',
-         '| FY | Booked debt, % of GDP | Social Security balance, $B | Health fund balance, $B | Set aside to date, $B | Extra debt with interest, $B | Debt if the funds break even, % of GDP | Deficit if the funds break even, % of GDP |',
+         '| FY | Booked debt, % of GDP | Social Security balance, $B | Health fund balance, $B | Surpluses to date, $B | Their effect on debt with interest, $B | What-if: debt if the funds broke even, % of GDP | What-if: deficit if the funds broke even, % of GDP |',
          '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |']
     for y in TWO_WAYS_YEARS:
         r = by[y]
@@ -224,9 +224,9 @@ def markdown(data, rows, source_hash):
          f'**FY2040: the federal government runs an overall {overall} of ${abs(a["deficit_bn"])/1000:.2f} trillion '
          f'({abs(a["deficit_pct_gdp"]):.2f}% of GDP), compared with an overall {baseline_overall} of ${abs(b["deficit_bn"])/1000:.2f} trillion under current law.** '
          + comparison + ' The primary balance below excludes interest; the overall deficit includes it.', '',
-         f'Debt held by the public is {a["debt_public_pct_gdp"]:.1f}% of GDP in FY2040 and {by[2056, "booked_plan"]["debt_public_pct_gdp"]:.1f}% in FY2056 as booked; '
-         f'if Social Security and the health fund each only broke even it would be {two40["funds_break_even_debt_pct_gdp"]:.1f}% and {two56["funds_break_even_debt_pct_gdp"]:.1f}% '
-         '(see “The debt path two ways”).', '',
+         f'Debt held by the public is {a["debt_public_pct_gdp"]:.1f}% of GDP in FY2040 and {by[2056, "booked_plan"]["debt_public_pct_gdp"]:.1f}% in FY2056, '
+         'counting the trust funds’ surpluses as invested in Treasury bonds, which lowers what the Treasury borrows from the public. '
+         f'A what-if below shows what those surpluses carry: without them, {two40["funds_break_even_debt_pct_gdp"]:.1f}% and {two56["funds_break_even_debt_pct_gdp"]:.1f}%.', '',
          '**First-year coverage is incomplete.** FY2029 currently adds only the booked $5B capacity advance. It does not yet include all cash for the passage-effective 2029 child credit, enhanced ACA premium credits and Medicaid restoration, or a complete package of new existing-program appropriations. These omissions are unpriced, not zero; the tables are the booked case, not the completed cost of the latest timing instructions. See the [FY2029 coverage review](fy2029-coverage-review.md).', '',
          '| FY2040, nominal $B | Current law | Booked plan | Plan minus current law |',
          '| --- | ---: | ---: | ---: |']

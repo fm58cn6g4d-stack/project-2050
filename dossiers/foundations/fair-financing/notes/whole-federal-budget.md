@@ -4,7 +4,7 @@ Role: the annual whole-federal-budget report for policy decisions. Status: gener
 
 **FY2040: the federal government runs an overall deficit of $2.30 trillion (4.25% of GDP), compared with an overall deficit of $3.90 trillion under current law.** The plan reduces the annual deficit by $1.60 trillion. The primary balance below excludes interest; the overall deficit includes it.
 
-Debt held by the public is 116.0% of GDP in FY2040 and 113.5% in FY2056 as booked; if Social Security and the health fund each only broke even it would be 122.0% and 129.9% (see “The debt path two ways”).
+Debt held by the public is 116.0% of GDP in FY2040 and 113.5% in FY2056, counting the trust funds’ surpluses as invested in Treasury bonds, which lowers what the Treasury borrows from the public. A what-if below shows what those surpluses carry: without them, 122.0% and 129.9%.
 
 **First-year coverage is incomplete.** FY2029 currently adds only the booked $5B capacity advance. It does not yet include all cash for the passage-effective 2029 child credit, enhanced ACA premium credits and Medicaid restoration, or a complete package of new existing-program appropriations. These omissions are unpriced, not zero; the tables are the booked case, not the completed cost of the latest timing instructions. See the [FY2029 coverage review](fy2029-coverage-review.md).
 
@@ -67,18 +67,18 @@ The deficit is the net budget financing requirement, not gross Treasury issuance
 | 2055 | 8,573.0 | -951.5 | -1,887.1 | -2,282.8 | 3,451.6 |
 | 2056 | 9,015.5 | -991.5 | -1,952.2 | -2,501.6 | 3,570.2 |
 
-## The debt path two ways
+## What if the trust funds only broke even: how much their surpluses lower public debt
 
-**As booked, debt held by the public is 116.0% of GDP in FY2040 and 113.5% in FY2056. If Social Security and the health fund each only broke even, it would be 122.0% in FY2040 and 129.9% in FY2056.**
+**The plan’s debt path is the booked one: 116.0% of GDP in FY2040 and 113.5% in FY2056.** It counts Social Security’s and the health fund’s surpluses as invested in Treasury bonds, as trust fund reserves are, so the Treasury borrows that much less from the public.
 
-Both lines are the whole federal budget. The booked line counts every dollar a dedicated fund adds to its reserve as lowering what the Treasury borrows from the public, which is how the unified budget works. The second line sets that money aside: it is owed to the fund’s future beneficiaries, so it does not pay for anything else. It answers “how much of the debt path rests on the trust funds’ surpluses?”
+This section is a what-if beside that figure, not an alternative to it. It asks how much the trust funds’ surpluses lower public debt: if Social Security and the health fund each only broke even, debt held by the public would be 122.0% of GDP in FY2040 and 129.9% in FY2056. The difference is the part of the debt path the trust funds’ surpluses carry.
 
 - **Social Security:** the plan’s income less its cost, before interest, read from the fund’s own path in the booked output. Its FY2029-30 shortfall, which draws on the reserve the fund already holds under current law, stays as booked.
 - **The health fund:** the yearly change in its reserve (its sources less its spending, plus the general fund’s transfer). A later draw first uses up what it set aside earlier.
 - **Interest:** the extra debt carries the booked path’s own average interest rate (net interest over the previous year’s debt).
 - The other dedicated funds (paid leave, education, Medicare’s Hospital Insurance) are left as booked. This is a reporting view: no booked figure moves.
 
-| FY | Booked debt, % of GDP | Social Security balance, $B | Health fund balance, $B | Set aside to date, $B | Extra debt with interest, $B | Debt if the funds break even, % of GDP | Deficit if the funds break even, % of GDP |
+| FY | Booked debt, % of GDP | Social Security balance, $B | Health fund balance, $B | Surpluses to date, $B | Their effect on debt with interest, $B | What-if: debt if the funds broke even, % of GDP | What-if: deficit if the funds broke even, % of GDP |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2029 | 107.6 | -338.5 | 0.0 | 0.0 | 0.0 | 107.6 | 6.07 |
 | 2030 | 109.3 | -354.2 | 116.9 | 116.9 | 116.9 | 109.7 | 6.08 |
