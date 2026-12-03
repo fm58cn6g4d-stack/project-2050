@@ -52,3 +52,7 @@ DEC-2026-12-02-03,not_a_source,,"C2: refundable credits split between outlays an
 DEC-2026-12-02-04,not_a_source,,"C3: nonrefundable credits booked as outlays reclassified as lower receipts at the next booking; presentation only, no new source and no deficit change"
 DEC-2026-12-02-05,not_a_source,,"A3: the carbon fee (REV-C1, with its offset CX, CLI-2 and the O5 process account) and paid-leave contributions start January 2031; the timing of sources already booked through the ledger (ledger-revenue.csv C1, CX, C1P, CB1, CXP) and the leave fund (funds-parameters.csv), no new source"
 DEC-2026-12-02-06,not_a_source,,"A3's FY2030 fix: the general fund pays CLI-5's FY2030 transition help before the carbon fee starts, sized to need, and transition-help outlays book need, with any excess share returning to the general fund; the timing and use of a source already booked (ledger-revenue.csv C1; CLI-5's financing in ledger-build.py), no new source"
+DEC-2026-12-03-03,not_a_source,,"Dedicated funds raise what they need plus a cushion; Social Security sizing priced as analysis first; no revenue change booked yet"
+DEC-2026-12-03-09,not_a_source,,"Cost principle and a project-wide estimation-bias audit of costs, savings and revenue; no source booked"
+DEC-2026-12-03-05,not_a_source,,"VAT-fails and other cases are what-ifs in the scenario app; no revenue booked or removed"
+DEC-2026-12-03-12,not_a_source,,"Inflation risk analysis across the review work; no revenue booked"
