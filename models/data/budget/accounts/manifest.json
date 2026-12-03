@@ -5,7 +5,7 @@
   "models/data/budget/accounts/crosswalk.csv": "7d7ab722f00dc0c4229f7ce104d9dfce81c961c4d93fe60e88516d7f620163af",
   "models/data/budget/accounts/groups.csv": "b395630528d2a49ebd0febbcc931c2104fd6c265bacd8ce138114fb5bb4cecf0",
   "models/data/budget/accounts/new-accounts.csv": "274f153b36a476a813a73c0d084ed57796d3d76c48554642eb86e7864016002a",
-  "models/data/budget/accounts/policy-accounts.csv": "67db8614e6ec7627890f5cb1b6cd17f305ff9140f0b8b60f461afa556b3da526",
+  "models/data/budget/accounts/policy-accounts.csv": "6e988c1d1d127467603c9e64bf04fc503ae388a1fe41431732cacb4e72f72dff",
   "models/data/budget/categories.csv": "12dc878b784a96fd287c2638bc8e299e0b6b2dcfd31c87e7528cccf4517ef82e",
   "models/data/budget/omb/budauth_fy2027.xlsx": "a8c0d0d93c70cac0d571194ba8a53aa8148ccdcc6eb4c78aa330ed94794e6d3f",
   "models/data/budget/omb/outlays_fy2027.xlsx": "d892f2247e6c1aed68414d3e4168f8b4ab97bcfc7acf82a6a449a3fcb1addb07",
@@ -25,7 +25,7 @@
   "outlay:bridge": 14,
   "outlay:current_law_projection": 1979,
   "policy_outlay:booked_plan": 325,
-  "policy_receipt:booked_plan": 74,
+  "policy_receipt:booked_plan": 76,
   "receipt:actual": 5,
   "receipt:bridge": 7,
   "receipt:current_law_projection": 5

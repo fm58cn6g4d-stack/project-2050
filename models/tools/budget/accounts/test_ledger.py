@@ -264,6 +264,24 @@ class Plan(unittest.TestCase):
                     n += 1
         self.assertGreater(n, 5000)
 
+    def test_savings_follow_their_programs_split(self):
+        """A saving booked against a program's line (settlement S17 holds CLI-1 at its FY2037 level in FY2038-39) is
+        allocated on that program's own split, so it never pushes one of the program's accounts below zero while
+        another keeps money it should give up (Codex's P2 on #562): S17's rows name CLI-1's targets at CLI-1's shares,
+        and on each target CLI-1 plus S17 keeps CLI-1's sign in every year."""
+        rows = BL.read_policy_accounts()
+        split = lambda pid: sorted((r["account_line"], r["share"]) for r in rows[(pid, "outlay")])  # noqa: E731
+        self.assertEqual(split("SETTLEMENT-S17"), split("CLI-1"))
+        net = collections.defaultdict(float)
+        for l in L.plan_lines():
+            if l["policy_id"] in ("CLI-1", "SETTLEMENT-S17"):
+                for y, v in l["values"].items():
+                    net[(l["account_id"], y)] += v
+        cli1 = {(l["account_id"], y): v for l in L.plan_lines() if l["policy_id"] == "CLI-1" for y, v in l["values"].items()}
+        bad = {k: (round(v), round(cli1.get(k, 0.0))) for k, v in net.items()
+               if abs(v) > 1 and cli1.get(k, 0.0) * v < 0}
+        self.assertEqual(bad, {})
+
     def test_component_allocations_follow_the_engine(self):
         """A line split by components lists every component of fiscal-components.csv, and each component's
         allocated part is the line times the component's share of the engine's path that year (HLT-7's states'
