@@ -73,21 +73,23 @@ The deficit is the net budget financing requirement, not gross Treasury issuance
 
 This section is a what-if beside that figure, not an alternative to it. It asks how much the trust funds’ surpluses lower public debt: if Social Security and the health fund each only broke even, debt held by the public would be 122.0% of GDP in FY2040 and 129.9% in FY2056. The difference is the part of the debt path the trust funds’ surpluses carry.
 
+The health fund can be read two ways. Its reserve grows partly on the general fund’s transfer, which is itself borrowed; counting only the fund’s own surpluses (its sources less its spending, which run short from FY2035), the what-if is 121.5% of GDP in FY2040 and 128.9% in FY2056. Both readings are in the table and the CSV.
+
 - **Social Security:** the plan’s income less its cost, before interest, read from the fund’s own path in the booked output. Its FY2029-30 shortfall, which draws on the reserve the fund already holds under current law, stays as booked.
 - **The health fund:** the yearly change in its reserve (its sources less its spending, plus the general fund’s transfer). A later draw first uses up what it set aside earlier.
 - **Interest:** the extra debt carries the booked path’s own average interest rate (net interest over the previous year’s debt).
 - The other dedicated funds (paid leave, education, Medicare’s Hospital Insurance) are left as booked. This is a reporting view: no booked figure moves.
 
-| FY | Booked debt, % of GDP | Social Security balance, $B | Health fund balance, $B | Surpluses to date, $B | Their effect on debt with interest, $B | What-if: debt if the funds broke even, % of GDP | What-if: deficit if the funds broke even, % of GDP |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 2029 | 107.6 | -338.5 | 0.0 | 0.0 | 0.0 | 107.6 | 6.07 |
-| 2030 | 109.3 | -354.2 | 116.9 | 116.9 | 116.9 | 109.7 | 6.08 |
-| 2031 | 109.4 | 176.5 | 106.5 | 399.8 | 404.3 | 110.4 | 4.91 |
-| 2035 | 111.9 | 252.5 | -45.1 | 1,288.9 | 1,416.5 | 115.0 | 5.29 |
-| 2040 | 116.0 | 311.8 | 0.0 | 2,692.1 | 3,241.3 | 122.0 | 5.04 |
-| 2045 | 115.5 | 432.8 | 3.2 | 4,590.3 | 6,003.3 | 124.7 | 4.93 |
-| 2050 | 114.2 | 463.7 | -7.7 | 7,046.8 | 10,008.8 | 127.1 | 4.82 |
-| 2056 | 113.5 | 367.3 | 65.9 | 9,698.4 | 15,684.6 | 129.9 | 4.81 |
+| FY | Booked debt, % of GDP | Social Security balance, $B | Health fund reserve change, $B | Surpluses to date, $B | Their effect on debt with interest, $B | What-if: debt if the funds broke even, % of GDP | What-if: deficit if the funds broke even, % of GDP | What-if, the health fund’s own surpluses only: debt, % of GDP |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2029 | 107.6 | -338.5 | 0.0 | 0.0 | 0.0 | 107.6 | 6.07 | 107.6 |
+| 2030 | 109.3 | -354.2 | 116.9 | 116.9 | 116.9 | 109.7 | 6.08 | 109.7 |
+| 2031 | 109.4 | 176.5 | 106.5 | 399.8 | 404.3 | 110.4 | 4.91 | 110.4 |
+| 2035 | 111.9 | 252.5 | -45.1 | 1,288.9 | 1,416.5 | 115.0 | 5.29 | 114.5 |
+| 2040 | 116.0 | 311.8 | 0.0 | 2,692.1 | 3,241.3 | 122.0 | 5.04 | 121.5 |
+| 2045 | 115.5 | 432.8 | 3.2 | 4,590.3 | 6,003.3 | 124.7 | 4.93 | 124.2 |
+| 2050 | 114.2 | 463.7 | -7.7 | 7,046.8 | 10,008.8 | 127.1 | 4.82 | 126.3 |
+| 2056 | 113.5 | 367.3 | 65.9 | 9,698.4 | 15,684.6 | 129.9 | 4.81 | 128.9 |
 
 A positive balance is a surplus. Every year is in `models/data/whole-federal-debt-two-ways.csv`.
 

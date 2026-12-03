@@ -24,7 +24,7 @@ Espen's December 3 debt goal (answer 1a, being recorded on `claude/dec-round-dec
 | 2L. The same, larger | +$240.6B | +$485.3B | +$1,745B | 123.2% | 131.9% | 31.9 | 0.64% |
 | 3. Health contribution allowance for households without a child, from 2035 | none | +$143.5B | +$74B | 117.3% | 118.6% | 18.6 | 0.22% |
 | 4. A smaller credit (2s) and the allowance (3) together | +$106.1B | +$357.6B | +$844B | 120.5% | 126.7% | 26.7 | 0.51% |
-| 5. The two small levers already named: the wider C2 and a doubled VAT rebate | none | +$124.2B | +$45B | 117.1% | 117.3% | 17.3 | 0.20% |
+| 5. The two small levers already named: the wider C2 and a doubled VAT rebate | none | +$122.0B | +$44B | 117.1% | 117.2% | 17.2 | 0.19% |
 
 Deficit changes include the interest on the added debt, rolled on the booked path's own average interest rates. Costs grow with nominal GDP from the first year. All are general-fund costs, and the general fund's margin worsens by the cost itself (a margin, not a surplus).
 

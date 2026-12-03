@@ -4,8 +4,8 @@
 Role: the reproducible record behind `B3-levers.md`. Status: analysis, not part of the common rebuild; books nothing.
 Run after the common rebuild (it reads build/ledger.json):
     python3 dossiers/foundations/fair-financing/memos/B3-levers-pricing.py [out.json]
-Option keys here -> memo: A = 1, B0 = 2, B1 = 2s, C2 = 3, C1 = 3 for every household, F = 4, H = 5 (D and E its parts),
-B2/B3/G = larger variants not shown.
+Option keys here -> memo: A = 1, B0 = 2, B3 = 2L, B1 = 2s, C2 = 3, C1 = 3 for every household, G = 4, F = the bridge
+in option 4's note, H = 5 (D and E its parts). B2 is a variant not shown.
 
 
 Each lever is a per-tax-unit amount on the household model's 2029 units. B3, D3 and F2 read it as the booked tools do
@@ -192,6 +192,9 @@ LEVERS = {k: (lab, [(f, pr)]) for k, (lab, f, pr) in LEVERS0.items()}
 LEVERS['F'] = ('Bridge: B1 for FY2030-34, then C2 from the health contribution\'s start',
                [(LEVERS0['B1'][1], until(prof_flat(2030), 2035)), (LEVERS0['C2'][1], LEVERS0['C2'][2])])
 LEVERS['G'] = ('B1 and C2 together', [(LEVERS0['B1'][1], prof_flat(2030)), (LEVERS0['C2'][1], LEVERS0['C2'][2])])
+# The wider C2's aggregate cost is the booked credit's own dollar path times the groups' base ratio (Codex on #565):
+# its per-unit amounts project household benefits with income per household, which must not also set the total.
+COST_PATH = {id(lever_D): {y: credit_path[y] for y in range(2030, 2057)}}
 LEVERS['H'] = ('Wider C2 and the doubled VAT rebate together', [(LEVERS0['D'][1], LEVERS0['D'][2]), (LEVERS0['E'][1], LEVERS0['E'][2])])
 # ---- whole budget roll
 rb = json.loads((ROOT/'models/data/recovery-budget.json').read_text())
@@ -244,7 +247,10 @@ for k, (label, parts) in LEVERS.items():
             q['Q%d' % g] += qq * win
             if g == 4: f2_q4_2030 += qq * prof[2030] * gph[2030]
         c29 = sum(W[t] * v for t, v in per_unit.items()) * scale / 1e9      # $B, 2029 terms, full effect
-        for y in cost: cost[y] += c29 * prof[y] * rr[y]['gdp_bn'] / rr[2029]['gdp_bn']
+        if id(f) in COST_PATH:      # a lever with a booked dollar path: its cost is that path, not the household projection
+            for y in cost: cost[y] += COST_PATH[id(f)].get(y, 0.0)
+        else:
+            for y in cost: cost[y] += c29 * prof[y] * rr[y]['gdp_bn'] / rr[2029]['gdp_bn']
         for u in U: a2x[u['tid']] = a2x.get(u['tid'], 0.0) + per_unit[u['tid']] * ig40 * prof[2040] / price40
     new = {h['hh']: net[h['hh']] + hhwin.get(h['hh'], 0.0) for h in H}
     new35 = {h['hh']: net35[h['hh']] + hhlate.get(h['hh'], 0.0) for h in H}

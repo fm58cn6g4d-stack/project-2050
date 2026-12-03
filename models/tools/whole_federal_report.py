@@ -112,13 +112,14 @@ def fund_balances(data):
     trust fund ratio (reserve at the start of the year over the year's cost) and put on
     the plan's economy with the row's macro translation. The health fund: the yearly
     change in its reserve, which is its sources less its spending plus the general
-    fund's transfer. Interest credited to a fund is a transfer inside the government
-    and is left out.
+    fund's transfer; and, as a second reading (`health_fund_own`), its own sources less its
+    spending, without the general fund's transfer, from its first year. Interest credited
+    to a fund is a transfer inside the government and is left out.
     """
     m = data['cases']['mixed']
     ss = {r['year']: r for r in m['ss']['rows']}
     rows = {r['year']: r for r in m['rows']}
-    out = {}
+    out, started = {}, False
     for year in range(2029, 2057):
         s, start = ss[year], ss[year-1]['reserve']
         if start <= 0 or s['tfr'] <= 0 or s['cost'] <= 0:
@@ -133,7 +134,9 @@ def fund_balances(data):
         if r['health_fund_reserve_bn']:   # before the fund's first year its lines are not kept as a reserve
             close(hf_change, r['health_fund_sources_bn'] - r['health_fund_spending_bn'] + r['health_fund_gf_transfer_bn'],
                   f'FY{year} health fund reserve change')
-        out[year] = dict(social_security=native * r['macro_translation'], health_fund=hf_change)
+        started = started or bool(r['health_fund_reserve_bn'])
+        own = r['health_fund_sources_bn'] - r['health_fund_spending_bn'] if started else 0.0
+        out[year] = dict(social_security=native * r['macro_translation'], health_fund=hf_change, health_fund_own=own)
     return out
 
 
@@ -144,35 +147,48 @@ def debt_two_ways(data):
     surpluses, so that money does not lower borrowing for everything else. A fund's
     later shortfall first uses up its own set-aside; shortfalls with nothing set aside
     (Social Security's FY2029-30 draw on the reserve it holds under current law) stay as
-    booked. The extra debt carries the booked path's own average interest rate. Report
+    booked. The extra debt carries the booked path's own average interest rate. The health
+    fund is read two ways: its reserve's growth (the general fund's transfer included, the
+    `funds_break_even_*` columns) and its own surpluses only (`own_surpluses_*`). Report
     only: no booked figure moves.
     """
     raw = {r['year']: r for r in data['cases']['mixed']['rows']}
     balances = fund_balances(data)
-    stock = {k: 0.0 for k in FUND_LABELS}
-    extra, out = 0.0, []
+
+    def roll(hf_key):
+        stock = {'social_security': 0.0, 'health_fund': 0.0}
+        extra, res = 0.0, {}
+        for year in range(2029, 2057):
+            r, prev = raw[year], raw[year-1]
+            rate = r['interest_bn'] / prev['debt_bn']
+            set_aside = {}
+            for k, src in (('social_security', 'social_security'), ('health_fund', hf_key)):
+                new = max(0.0, stock[k] + balances[year][src])
+                set_aside[k], stock[k] = new - stock[k], new
+            extra_interest = extra * rate
+            flow = sum(set_aside.values())
+            extra += extra_interest + flow
+            res[year] = dict(set_aside=dict(set_aside), stock=dict(stock), extra=extra, extra_interest=extra_interest,
+                             deficit=r['deficit_bn'] + flow + extra_interest, debt=r['debt_bn'] + extra)
+        return res
+
+    main, own = roll('health_fund'), roll('health_fund_own')
+    out = []
     for year in range(2029, 2057):
-        r, prev = raw[year], raw[year-1]
-        rate = r['interest_bn'] / prev['debt_bn']
-        set_aside = {}
-        for k in FUND_LABELS:
-            new = max(0.0, stock[k] + balances[year][k])
-            set_aside[k], stock[k] = new - stock[k], new
-        extra_interest = extra * rate
-        flow = sum(set_aside.values())
-        extra += extra_interest + flow
-        debt = r['debt_bn'] + extra
-        deficit = r['deficit_bn'] + flow + extra_interest
+        r, a, o = raw[year], main[year], own[year]
         row = dict(year=year, gdp_bn=r['gdp_bn'],
                    booked_deficit_bn=r['deficit_bn'], booked_debt_public_bn=r['debt_bn'],
                    booked_debt_pct_gdp=100*r['debt_bn']/r['gdp_bn'])
         for k in FUND_LABELS:
             row[k+'_balance_bn'] = balances[year][k]
-            row[k+'_set_aside_bn'] = set_aside[k]
-            row[k+'_set_aside_stock_bn'] = stock[k]
-        row.update(extra_interest_bn=extra_interest, extra_debt_bn=extra,
-                   funds_break_even_deficit_bn=deficit, funds_break_even_deficit_pct_gdp=100*deficit/r['gdp_bn'],
-                   funds_break_even_debt_bn=debt, funds_break_even_debt_pct_gdp=100*debt/r['gdp_bn'])
+            row[k+'_set_aside_bn'] = a['set_aside'][k]
+            row[k+'_set_aside_stock_bn'] = a['stock'][k]
+        row.update(extra_interest_bn=a['extra_interest'], extra_debt_bn=a['extra'],
+                   funds_break_even_deficit_bn=a['deficit'], funds_break_even_deficit_pct_gdp=100*a['deficit']/r['gdp_bn'],
+                   funds_break_even_debt_bn=a['debt'], funds_break_even_debt_pct_gdp=100*a['debt']/r['gdp_bn'],
+                   health_fund_own_balance_bn=balances[year]['health_fund_own'],
+                   health_fund_own_set_aside_stock_bn=o['stock']['health_fund'],
+                   own_surpluses_debt_bn=o['debt'], own_surpluses_debt_pct_gdp=100*o['debt']/r['gdp_bn'])
         out.append(row)
     return out
 
@@ -188,6 +204,10 @@ def two_ways_markdown(two):
          'lower public debt: if Social Security and the health fund each only broke even, debt held by the public would be '
          f'{a["funds_break_even_debt_pct_gdp"]:.1f}% of GDP in FY2040 and {z["funds_break_even_debt_pct_gdp"]:.1f}% in FY2056. '
          'The difference is the part of the debt path the trust funds’ surpluses carry.', '',
+         'The health fund can be read two ways. Its reserve grows partly on the general fund’s transfer, which is itself borrowed; '
+         'counting only the fund’s own surpluses (its sources less its spending, which run short from FY2035), the what-if is '
+         f'{a["own_surpluses_debt_pct_gdp"]:.1f}% of GDP in FY2040 and {z["own_surpluses_debt_pct_gdp"]:.1f}% in FY2056. '
+         'Both readings are in the table and the CSV.', '',
          '- **Social Security:** the plan’s income less its cost, before interest, read from the fund’s own path in the booked output. '
          'Its FY2029-30 shortfall, which draws on the reserve the fund already holds under current law, stays as booked.',
          '- **The health fund:** the yearly change in its reserve (its sources less its spending, plus the general fund’s transfer). '
@@ -195,13 +215,13 @@ def two_ways_markdown(two):
          '- **Interest:** the extra debt carries the booked path’s own average interest rate (net interest over the previous year’s debt).',
          '- The other dedicated funds (paid leave, education, Medicare’s Hospital Insurance) are left as booked. '
          'This is a reporting view: no booked figure moves.', '',
-         '| FY | Booked debt, % of GDP | Social Security balance, $B | Health fund balance, $B | Surpluses to date, $B | Their effect on debt with interest, $B | What-if: debt if the funds broke even, % of GDP | What-if: deficit if the funds broke even, % of GDP |',
-         '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |']
+         '| FY | Booked debt, % of GDP | Social Security balance, $B | Health fund reserve change, $B | Surpluses to date, $B | Their effect on debt with interest, $B | What-if: debt if the funds broke even, % of GDP | What-if: deficit if the funds broke even, % of GDP | What-if, the health fund’s own surpluses only: debt, % of GDP |',
+         '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |']
     for y in TWO_WAYS_YEARS:
         r = by[y]
         L.append(f'| {y} | {r["booked_debt_pct_gdp"]:.1f} | {r["social_security_balance_bn"]:,.1f} | {r["health_fund_balance_bn"]:,.1f} | '
                  f'{r["social_security_set_aside_stock_bn"]+r["health_fund_set_aside_stock_bn"]:,.1f} | {r["extra_debt_bn"]:,.1f} | '
-                 f'{r["funds_break_even_debt_pct_gdp"]:.1f} | {r["funds_break_even_deficit_pct_gdp"]:.2f} |')
+                 f'{r["funds_break_even_debt_pct_gdp"]:.1f} | {r["funds_break_even_deficit_pct_gdp"]:.2f} | {r["own_surpluses_debt_pct_gdp"]:.1f} |')
     L += ['', 'A positive balance is a surplus. Every year is in `models/data/whole-federal-debt-two-ways.csv`.', '']
     return L
 

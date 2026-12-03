@@ -129,7 +129,15 @@ class ReportingTests(unittest.TestCase):
         r = raw[2030]
         self.assertAlmostEqual(two[2030]['health_fund_balance_bn'],
             r['health_fund_sources_bn'] - r['health_fund_spending_bn'] + r['health_fund_gf_transfer_bn'])
+        # the second health-fund reading: its own sources less spending, no general-fund transfer
+        r40 = raw[2040]
+        self.assertAlmostEqual(two[2040]['health_fund_own_balance_bn'],
+            r40['health_fund_sources_bn'] - r40['health_fund_spending_bn'])
+        for y, r in two.items():
+            self.assertLessEqual(r['own_surpluses_debt_bn'], r['funds_break_even_debt_bn'] + 1e-6)
+            self.assertGreaterEqual(r['own_surpluses_debt_bn'], r['booked_debt_public_bn'] - 1e-6)
         text = markdown(self.data, build_rows(self.data), 'test-hash')
+        self.assertIn('own surpluses only', text)
         self.assertIn('## What if the trust funds only broke even', text)
         self.assertLess(text.index('overall deficit'), text.index('What if the trust funds only broke even'))
         self.assertNotIn('cushion', text.lower())
@@ -137,7 +145,7 @@ class ReportingTests(unittest.TestCase):
     def test_two_ways_arithmetic(self):
         """A one-year surplus is set aside and carries interest; a later draw uses it up first; zero surpluses change nothing."""
         years = range(2029, 2057)
-        zero = {y: dict(social_security=0.0, health_fund=0.0) for y in years}
+        zero = {y: dict(social_security=0.0, health_fund=0.0, health_fund_own=0.0) for y in years}
         with mock.patch.object(wfr, 'fund_balances', return_value=zero):
             for r in debt_two_ways(self.data):
                 self.assertAlmostEqual(r['funds_break_even_debt_bn'], r['booked_debt_public_bn'])
