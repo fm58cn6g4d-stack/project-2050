@@ -15,7 +15,7 @@ Units and sources:
 
 1. **Before the settlement the plan was about 1.1% of GDP short each year from FY2040, and the shortfall grew.** Health's share of other flagships' revenue is $532B of the $615B. It grows after 2045 because the national health budget lets health grow a point faster than the economy (D2), and long-term care grows faster still.
 2. **The top end couldn't close it.** Health takes the most durable top-end and corporate rows (part 1), and the top-end stack is already at 68-73% on top wages.
-3. **There is no VAT** (`DEC-2026-11-20-07`). Cuts across the whole federal budget came first, and a larger health contribution is the fallback for what they don't close.
+3. **No VAT was the November 20 decision** (`DEC-2026-11-20-07`); **it was superseded on November 25:** a rebated VAT of about 4.9% from FY2035 (`DEC-2026-11-25-14` to `-16`; rebate phase-out `DEC-2026-11-26-04`). The rest of this point describes the November 20 position. Cuts across the whole federal budget came first, and a larger health contribution is the fallback for what they don't close.
 4. **The settlement, as booked** (part 2):
    - four pricing fixes, and the wealth tax capped against the income taxes on the same return (G4);
    - the $300 adult credit ends, and the states pay their full current share of long-term care, as they do for health (G1);

@@ -2,7 +2,7 @@
 
 Role: the live status of the plan (`charter/PLAN.md`, section 6): who is working, what is in motion, where each dossier stands, what comes next, known gaps and open questions for Espen. Only the lead edits it, folding in the "For the board" notes from workers' PRs (`DEC-2026-11-12-03`). Status: current. It holds no history: finished work is in Git and the PRs, decisions are in `charter/decisions.md`, and rules are in `charter/STANDARDS.md`.
 
-Updated December 2, 2026 by the Claude lead `session_01UQzgBuUdwPQcHRttN1FE4N`. The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted.
+Updated December 3, 2026 by the Claude lead `session_01UQzgBuUdwPQcHRttN1FE4N`. The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted.
 
 ## Standing sessions
 
@@ -46,6 +46,11 @@ Updated December 2, 2026 by the Claude lead `session_01UQzgBuUdwPQcHRttN1FE4N`. 
 
 ## In motion
 
+- **Lead picture (December 3, about 03:00 UTC; lead `session_01UQzgBuUdwPQcHRttN1FE4N`).**
+  - **Merged December 2-3:** #560 (board, `DEC-2026-12-02-07`), #561 (model sync: the carbon and energy models charge from 2031; audit of models against the Nov 28 to Dec 2 decisions; MOD-budget 0.15.0), #562 (queued bookings `DEC-2026-12-01-18`, `-19`, `-27`, `-28`, `DEC-2026-12-02-01`, `-03`, `-04`; MOD-household 0.12.0).
+  - **#562's effect on the whole budget:** deficit +$3.7B in FY2030, +$31.6B over FY2029-35 and +$11.6B in FY2040, all from restoring Head Start, LIHEAP, TANF and SSBG to FY2024 real levels (about $57B over FY2030-39); debt 116.0% of GDP in FY2040 and 113.5% in FY2056. The general fund's FY2030 margin is −$50.9B.
+  - **The pause (Espen, December 2):** no new build work starts until the Fable review. Session 1 (assessment) runs first; session 2 (process and tools: design, Espen's approval, then build) follows after Espen reads session 1's report. Brief: `dossiers/foundations/notes/fable-review-brief.md`; facts: `fable-review-facts.md`; the lead's sealed views: `fable-review-lead-views.md`.
+  - **Active sessions:** the reviewer; Fable session 1 once this PR merges. The workers for #559 (`session_01UQzgBtWkQVv7XDJGkAKzVh`), #561 (`session_01UQzgBtFZqmkCjMocTwWMRo`) and #562 (`session_01UQzgBw1W6dGyKC2cKQZuFC`) have stopped.
 - **Lead picture (December 2, about 19:45 UTC; lead `session_01UQzgBuUdwPQcHRttN1FE4N`).**
   - **Merged December 2:** #555 (DEC round `DEC-2026-12-01-15` to `-28`, `DEC-2026-12-02-01` to `-04`), #557 (the F2 levers note), #559 (tier 3, A3 booked: `DEC-2026-12-02-05`, `-06`; merged 19:32 UTC with Espen's label). #558 was closed unmerged, superseded by #559.
   - **The whole budget after #559:** overall deficit +$56.9B in FY2030 and +$22.3B over FY2029-35 against the pre-A3 main; FY2040 deficit $2,292.1B (4.23% of GDP); public debt 115.9% of GDP in FY2040 and 113.1% in FY2056. General-fund margin FY2030 −$47.3B (a margin, not a surplus). F2 met in every year (thinnest Q4 FY2030 +$133); B3 18.1%; A2 81.6%.
@@ -122,12 +127,21 @@ Updated December 2, 2026 by the Claude lead `session_01UQzgBuUdwPQcHRttN1FE4N`. 
 
 - **Done:** B1 conventions and assumptions; B2 data layer; B3 provision library; B5 viewer; B6 integration; B7 Espen's counting choices (`DEC-2026-11-08-03` to `-07`, `DEC-2026-11-12-08`). The workflow is `WORKFLOW.md` (#104).
 - **B4 benchmarks:** Espen answered 0r: a light research pass on historical spend-out averages, an evidence-backed placeholder in the model, and B4 closed with PS-4b reported as not fully validated (`DEC-2026-11-12-11`, #297). `MODEL-CARD.md` lists what is validated, bounded and not yet validated.
-- **Current financial picture:** use the [whole federal budget](../dossiers/foundations/fair-financing/notes/whole-federal-budget.md), generated from the booked `mixed` case: FY2040 overall deficit about $2.21T (4.09% of GDP), primary surplus about $197B, and public debt 114.5% of GDP. The agenda’s incremental general-fund margin of about $413B is separate. Earlier #339 balances are superseded, not the current fiscal position.
+- **Current financial picture:** use the [whole federal budget](../dossiers/foundations/fair-financing/notes/whole-federal-budget.md) (`models/data/whole-federal-budget.csv`, `booked_plan`). After #562: FY2040 overall deficit $2,303.8B (4.25% of GDP), primary balance +$139.1B, public debt 116.05% of GDP in FY2040 and 113.50% in FY2056. The agenda's incremental general-fund margin is a separate measure (FY2030 −$50.9B; short in FY2035-39), never a surplus.
 - Budget-model workers report to the lead.
 
 ## Known gaps
 
-- **Carbon fee start (from #559):** A3 moves the carbon fee's first year to 2031 in the account ledger, the C1 profile and O5 only. The carbon and energy models (`models/tools/energy/`) still use D7's 2030 price, so their emissions and energy results assume a 2030 start.
+- **From #561 and #562, for the next booking PR:**
+  - the restorations are rounded to $1B (−$0.14B over FY2030-39);
+  - the explorer's Head Start group share also discounts the restoration row;
+  - FAM-1's credit split uses two different bases;
+  - TANF and SSBG are held flat after FY2040, so they understate;
+  - the OUT-05 test doesn't check that lines stay within the footprint;
+  - accounts 012-4085 (S09) and NEW-HHS-PLAN-STATE-PAYMENTS net negative (this predates #562);
+  - the child-poverty model still charges leave and the carbon proxy in 2030 (rerunning it needs the CPS ASEC file);
+  - the public story's two carbon claims are pinned to a published edition (small-fixes PR);
+  - TANF work-participation rates are for Espen.
 - **Immigration (from #313):** `dossiers/immigration/3-design.md`'s proposed shared-rule-3 note needs its first sentence changed (long-term care now narrows too) before it goes into `dossiers/shared-rules.md`.
 - **Secure floor (from S4, #287):**
   - SS-8, the trust funds' stock investment, is booked at zero: how the budget records the purchases (outlays, financing, or returns above Treasury's rate) needs a check of CBO's and OMB's treatment; the Railroad Retirement trust is the nearest precedent.
