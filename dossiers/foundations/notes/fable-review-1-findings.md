@@ -16,12 +16,13 @@ Seven findings, most decision-changing first. "Confidence" is my confidence that
 - *What it would change:* before R24.4 and R07-R17, decide whether 110% is a rule or an aim. If a rule, every booking should state its debt cost and what pays for it. If an aim, say so, and stop describing the plan as reaching it. Closing today's gap takes about 0.14% of GDP a year from FY2036 (my estimate).
 - *Confidence:* high on the numbers (reproduced); medium on the size of the fix.
 
-**2. Most of the deficit reduction is Social Security's new revenue. The rest of the plan adds to borrowing in most years to FY2039.**
-- In FY2040 the plan lowers the overall deficit by $1,596.6B. Of that, $895.9B (56%) is Social Security's trust funds taking in more than they pay out, $355.7B is the general fund, $329.3B is lower interest, and $15.7B is the other funds.
+**2. Most of the deficit reduction is the improvement in Social Security's finances. The rest of the plan adds to borrowing in most years to FY2039.**
+- In FY2040 the plan lowers the overall deficit by $1,596.6B. Of that, $895.9B (56%) is the improvement in Social Security's own finances against current law, $355.7B is the general fund, $329.3B is lower interest, and $15.7B is the other funds.
 - The bridge's "other primary residual" (−$911.6B in FY2040) is almost entirely this. I traced it to the cent: nothing is counted twice.
 - The general-fund line adds to borrowing in FY2029-33 and FY2035-39.
-- Without the Social Security effect, FY2056 debt would be about 162% of GDP, not 113.5% (current law: 180.2%). By FY2056 the trust funds hold about $20 trillion, 21% of GDP.
-- *What it would change:* how the plan is described ("the plan pays for itself" is not what the numbers say; "Social Security is made solvent and the rest roughly holds its own after 2040" is closer), and whether the debt goal should also be shown without Social Security's surplus. It also raises the stakes on finding 3.
+- That $895.9B is a change from current law, not a cash surplus. About $585B of it closes the shortfall Social Security runs under current law (1.08% of GDP in FY2040); the rest, roughly $310B, is a real yearly surplus that lowers borrowing for everything else (my subtraction).
+- With Social Security left as under current law, FY2056 debt would be about 162% of GDP, not 113.5% (current law: 180.2%). By FY2056 the trust funds hold about $20 trillion, 21% of GDP.
+- *What it would change:* how the plan is described ("the plan pays for itself" is not what the numbers say; "Social Security is made solvent and the rest roughly holds its own after 2040" is closer), and whether the debt goal should also be shown with Social Security set aside. It also raises the stakes on finding 3.
 - *Confidence:* high (reproduced line by line).
 
 **3. The two largest acts ride on a Senate rules change the project's own model gives 63%, and the VAT on a Congress it gives 46%. No booked figure reflects either.**
@@ -40,7 +41,7 @@ Seven findings, most decision-changing first. "Confidence" is my confidence that
 - *Confidence:* high on the figures; the choice of test is Espen's.
 
 **5. The states are booked to pay about $614B in FY2040 through a legal instrument no court has ruled on, and the financing risk table leaves it out.**
-- $466B for health and $148.1B for long-term care, 1.13% of GDP, collected by offset against "any federal payment to the state", which goes beyond the Medicare Part D precedent it rests on.
+- $466B for health and $148.1B for long-term care, 1.13% of GDP, collected by offset against "any federal payment to the state" (`fair-financing/notes/states-2026-11-20.md`; HLT-9.09 in `dossiers/care/4bcd-specification.md`), which goes beyond the Medicare Part D precedent it rests on.
 - The care dossier says so plainly ("One instrument, one risk"). The settlement's risk table and its backstop cover the health budget and the wealth tax only.
 - This is larger than either risk that has a backstop ($243.4B and $104.0B in FY2040).
 - *What it would change:* add it to the risk table with a priced fallback, and reconsider G1 A (long-term care at 100%), which raised the exposure.
@@ -80,6 +81,8 @@ Each claim is marked **verified** (I ran it or read it at the path given) or **i
 | 2056 | −1,952.2 | −1,571.5 | −248.0 | 0.9 | −19.4 | −48.3 | −65.9 | 0.0 |
 
 - **Verified.** FY2040: 795.6 + 100.3 = 895.9; 895.9 / 1,596.6 = 56%. 895.9 + 355.7 + 329.3 + 15.7 = 1,596.6.
+- **Verified.** These fund figures are changes from current law (`model.py` sums each provision's change in income and cost), not the funds' cash balances. `notes/debt-gap-results.md` part 2 gives Social Security's current-law cash shortfall as 1.08% of GDP in FY2040; on GDP of 54,167 that is about $585B. `recovery-budget.json` shows the fund's FY2040 income at 18.03% and cost at 16.43% of taxable payroll.
+- **Inferred.** 895.9 − 585 leaves a cash surplus of roughly $310B in FY2040. The "current law" row in the table below removes the whole improvement, not only that surplus.
 - **Verified.** No money is counted twice between the health fund, the other funds and the general fund in this identity: unified totals are a plain sum of lines, and the fund split only relabels them. The comment in `model.py` on HX ("Adding HX-SS to ss_paths would double consolidated revenue") is honored: HX's Social Security part moves between accounts and adds nothing to the unified total.
 - **Verified.** The general-fund column of `models/data/whole-federal-borrowing-bridge.csv` is positive (adds to borrowing) in FY2029-33 and FY2035-39, and negative in FY2034 and from FY2040.
 - **Verified.** Social Security's reserve is $20,237B in FY2056 (`models/data/recovery-budget.json`, `cases.mixed.ss.rows`); GDP that year is $95,690B, so 21%.
@@ -89,7 +92,7 @@ Each claim is marked **verified** (I ran it or read it at the path given) or **i
 | Case | FY2040 | FY2050 | FY2056 |
 | --- | ---: | ---: | ---: |
 | Booked | 116.0 | 114.2 | 113.5 |
-| Without Social Security's effect (its line and HX's part) | 131.6 | 149.6 | 162.1 |
+| Social Security as under current law (its line and HX's part removed) | 131.6 | 149.6 | 162.1 |
 | Defense grows with GDP after FY2036 (no S07) | 116.2 | 117.1 | 119.7 |
 | The health budget (D2) misses: +$243.4B in FY2040, grown with GDP | 117.2 | 120.1 | 122.4 |
 | The settlement's joint yield risk: +$248.2B in FY2040, grown with GDP, from FY2031 | 120.8 | 123.9 | 126.4 |
@@ -156,13 +159,13 @@ Each claim is marked **verified** (I ran it or read it at the path given) or **i
 Recorded decisions stand; these are flags.
 
 1. **A2, the take-home headline (`DEC-2026-12-01-05`).** It replaced the test Espen wrote with one that depends on employers passing savings into pay, and it was decided in a batch of options answered in one message. I would put the original reading and A2 to Espen side by side, with the half-pass-through column, and ask which one the 85-90% goal is measured on.
-2. **How the debt goal works (`DEC-2026-11-25-13`, with `DEC-2026-11-28-01` holding the VAT at 2.88%).** Not the 110% itself. The open point is whether later bookings may spend it without a matching step, and whether it is read with or without Social Security's surplus.
+2. **How the debt goal works (`DEC-2026-11-25-13`, with `DEC-2026-11-28-01` holding the VAT at 2.88%).** Not the 110% itself. The open point is whether later bookings may spend it without a matching step, and whether it is also read with Social Security set aside.
 3. **G1 A, the states' long-term care payment at 100% (`DEC-2026-11-20-05`).** It added $148B a year to an instrument the care dossier already called untested, to close a general-fund gap. It should be re-decided with the legal risk priced and a fallback named.
 
 ## Part 4. Questions for Espen
 
 1. Is 110% by FY2056 a rule each booking must respect, or an aim reported honestly when missed?
-2. When you set the debt goal, did you have in mind debt reduced partly by Social Security collecting more than it pays for several decades? Would you want the goal also shown without that?
+2. When you set the debt goal, did you have in mind that more than half the improvement would be Social Security's (closing its shortfall, then running a surplus of roughly $310B a year by FY2040)? Would you want the goal also shown with Social Security set aside?
 3. Which take-home reading is the 85-90% goal: money workers see leave their pocket (57.2% of all workers today), or A2 (81.6% of the bottom four fifths)?
 4. Do you want the plan's figures shown for the case where the Senate rules change fails, and for the case where the 2033-34 Congress does not enact the later revenue?
 5. If a court strikes the states' payment, who pays the $614B: the health contribution, the general fund, or a smaller plan?
@@ -173,7 +176,7 @@ Recorded decisions stand; these are flags.
 1. **A standing "cost to the goals" line on every booking and in the scenario app:** the change in FY2040 deficit, FY2056 debt, and the gap to 110%, cumulative since the goal was set. This is the cheapest fix for finding 1 and belongs in R24.4's design.
 2. **Scenario cases for enactment and for the paired risks** in the scenario app: rules change fails; no 2033-34 revenue; pass-through at half (moving revenue, Social Security and take-home together); states' payment struck; D2 misses.
 3. **One risk table for the whole plan,** generated from the dossiers' "what would change our minds" sections, so a risk written in one dossier cannot be missing from the settlement.
-4. **Show the debt path two ways** in the whole-budget report: as now, and without the trust funds' effect.
+4. **Show the debt path two ways** in the whole-budget report: as now, and with the trust funds left as under current law.
 5. **A real-resource calendar for R03:** workers and agency staff by year, summed across dossiers, before dates.
 6. **Process weight.** I did not study it, but the decision log shows 28 decisions recorded on December 1 alone. A decision sheet should say, for each item, its effect on the debt goal and the household tests, and separate "accounting" from "commitment" items.
 7. Small: refresh the stale status labels in `funds-ss-provisions.csv`; rebuild the stack table on current law.
@@ -184,7 +187,7 @@ Read after my own list was written (`fable-review-lead-views.md`).
 
 - **We agree** on the debt drift (the lead's first point and my first), on outcomes without targets, on B3, and on reopening how the debt goal works.
 - **The lead suspected an overlap in state money and did not find one. I looked for double counting and did not find it either.** What I found in its place is larger: the state money is counted once, but it rests on one untested instrument with no fallback (finding 5).
-- **The lead does not mention that the deficit reduction is mostly Social Security** (finding 2), or that the two largest acts and the VAT depend on votes the scenario itself rates at 63% and 46% (finding 3). I rank both above everything on the lead's list except the debt drift.
+- **The lead does not mention that the deficit reduction is mostly Social Security's improvement** (finding 2), or that the two largest acts and the VAT depend on votes the scenario itself rates at 63% and 46% (finding 3). I rank both above everything on the lead's list except the debt drift.
 - **The lead would reopen no program decision. I would reopen A2,** which is a measurement decision with program consequences: it makes a design that misses Espen's first test look close to passing.
 - **The lead lists the FY2035-39 general-fund shortfall as a risk.** I would not rank it: it is a small part of a whole-budget deficit above 4% of GDP in every year, and the general-fund measure is the less informative one.
 - **On legacy dependence** the lead is right and I can add only one number: $4.9T of the decade's revenue rests on scores made before the 2025 tax law.
