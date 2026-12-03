@@ -3,7 +3,9 @@
 import copy
 import json
 import unittest
-from whole_federal_report import ROOT, borrowing_bridge, build_rows, markdown
+from unittest import mock
+import whole_federal_report as wfr
+from whole_federal_report import ROOT, borrowing_bridge, build_rows, debt_two_ways, fund_balances, markdown
 
 
 class ReportingTests(unittest.TestCase):
@@ -106,6 +108,62 @@ class ReportingTests(unittest.TestCase):
         self.change_revenue(d,2040,-10000)
         text = markdown(d,build_rows(d),'test-hash')
         self.assertIn('increases the annual deficit',text)
+
+
+    def test_debt_two_ways_on_the_booked_output(self):
+        """Social Security and the health fund breaking even: a report on the booked path, never below it."""
+        two = {r['year']: r for r in debt_two_ways(self.data)}
+        raw = {r['year']: r for r in self.data['cases']['mixed']['rows']}
+        self.assertEqual(sorted(two), list(range(2029, 2057)))
+        for y, r in two.items():
+            self.assertAlmostEqual(r['booked_debt_public_bn'], raw[y]['debt_bn'])   # the booked figure is untouched
+            self.assertGreaterEqual(r['extra_debt_bn'], 0)
+            self.assertAlmostEqual(r['funds_break_even_debt_bn'], r['booked_debt_public_bn'] + r['extra_debt_bn'])
+            for k in ('social_security', 'health_fund'):
+                self.assertGreaterEqual(r[k+'_set_aside_stock_bn'], 0)
+        self.assertLess(two[2029]['social_security_balance_bn'], 0)    # current-law shortfall before the act: kept as booked
+        self.assertEqual(two[2029]['extra_debt_bn'], 0)
+        self.assertGreater(two[2040]['social_security_balance_bn'], 0)
+        self.assertGreater(two[2056]['funds_break_even_debt_pct_gdp'], two[2056]['booked_debt_pct_gdp'])
+        # the health fund's balance is its reserve change: sources less spending plus the general fund's transfer
+        r = raw[2030]
+        self.assertAlmostEqual(two[2030]['health_fund_balance_bn'],
+            r['health_fund_sources_bn'] - r['health_fund_spending_bn'] + r['health_fund_gf_transfer_bn'])
+        text = markdown(self.data, build_rows(self.data), 'test-hash')
+        self.assertIn('## The debt path two ways', text)
+        self.assertLess(text.index('overall deficit'), text.index('The debt path two ways'))
+
+    def test_two_ways_arithmetic(self):
+        """A one-year surplus is set aside and carries interest; a later draw uses it up first; zero surpluses change nothing."""
+        years = range(2029, 2057)
+        zero = {y: dict(social_security=0.0, health_fund=0.0) for y in years}
+        with mock.patch.object(wfr, 'fund_balances', return_value=zero):
+            for r in debt_two_ways(self.data):
+                self.assertAlmostEqual(r['funds_break_even_debt_bn'], r['booked_debt_public_bn'])
+                self.assertAlmostEqual(r['funds_break_even_deficit_bn'], r['booked_deficit_bn'])
+        flows = copy.deepcopy(zero)
+        flows[2031]['health_fund'] = 100.0; flows[2032]['health_fund'] = -60.0; flows[2033]['health_fund'] = -60.0
+        flows[2033]['social_security'] = -50.0          # a shortfall with nothing set aside stays as booked
+        raw = {r['year']: r for r in self.data['cases']['mixed']['rows']}
+        rate = lambda y: raw[y]['interest_bn'] / raw[y-1]['debt_bn']
+        with mock.patch.object(wfr, 'fund_balances', return_value=flows):
+            two = {r['year']: r for r in debt_two_ways(self.data)}
+        self.assertAlmostEqual(two[2031]['extra_debt_bn'], 100.0)
+        self.assertAlmostEqual(two[2032]['health_fund_set_aside_stock_bn'], 40.0)
+        self.assertAlmostEqual(two[2032]['extra_debt_bn'], 100.0*(1+rate(2032)) - 60.0)
+        self.assertAlmostEqual(two[2033]['health_fund_set_aside_bn'], -40.0)
+        self.assertAlmostEqual(two[2033]['social_security_set_aside_bn'], 0.0)
+        self.assertAlmostEqual(two[2033]['extra_debt_bn'], two[2032]['extra_debt_bn']*(1+rate(2033)) - 40.0)
+
+    def test_two_ways_rejects_a_reserve_path_that_does_not_reconcile(self):
+        d = copy.deepcopy(self.data)
+        next(r for r in d['cases']['mixed']['ss']['rows'] if r['year']==2040)['reserve'] *= 2
+        with self.assertRaisesRegex(ValueError, 'does not reconcile'):
+            fund_balances(d)
+        d = copy.deepcopy(self.data)
+        next(r for r in d['cases']['mixed']['rows'] if r['year']==2040)['health_fund_reserve_bn'] += 50
+        with self.assertRaisesRegex(ValueError, 'health fund reserve change'):
+            fund_balances(d)
 
 
 if __name__ == '__main__': unittest.main()

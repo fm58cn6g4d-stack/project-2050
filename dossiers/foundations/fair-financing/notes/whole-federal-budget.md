@@ -4,6 +4,8 @@ Role: the annual whole-federal-budget report for policy decisions. Status: gener
 
 **FY2040: the federal government runs an overall deficit of $2.30 trillion (4.25% of GDP), compared with an overall deficit of $3.90 trillion under current law.** The plan reduces the annual deficit by $1.60 trillion. The primary balance below excludes interest; the overall deficit includes it.
 
+Debt held by the public is 116.0% of GDP in FY2040 and 113.5% in FY2056 as booked; if Social Security and the health fund each only broke even it would be 122.0% and 129.9% (see “The debt path two ways”).
+
 **First-year coverage is incomplete.** FY2029 currently adds only the booked $5B capacity advance. It does not yet include all cash for the passage-effective 2029 child credit, enhanced ACA premium credits and Medicaid restoration, or a complete package of new existing-program appropriations. These omissions are unpriced, not zero; the tables are the booked case, not the completed cost of the latest timing instructions. See the [FY2029 coverage review](fy2029-coverage-review.md).
 
 | FY2040, nominal $B | Current law | Booked plan | Plan minus current law |
@@ -64,6 +66,30 @@ The deficit is the net budget financing requirement, not gross Treasury issuance
 | 2054 | 8,135.4 | -917.3 | -1,822.3 | -2,078.7 | 3,317.0 |
 | 2055 | 8,573.0 | -951.5 | -1,887.1 | -2,282.8 | 3,451.6 |
 | 2056 | 9,015.5 | -991.5 | -1,952.2 | -2,501.6 | 3,570.2 |
+
+## The debt path two ways
+
+**As booked, debt held by the public is 116.0% of GDP in FY2040 and 113.5% in FY2056. If Social Security and the health fund each only broke even, it would be 122.0% in FY2040 and 129.9% in FY2056.**
+
+Both lines are the whole federal budget. The booked line counts every dollar a dedicated fund adds to its reserve as lowering what the Treasury borrows from the public, which is how the unified budget works. The second line sets that money aside: it is owed to the fund’s future beneficiaries, so it does not pay for anything else. It answers “how much of the debt path rests on the trust funds’ surpluses?”
+
+- **Social Security:** the plan’s income less its cost, before interest, read from the fund’s own path in the booked output. Its FY2029-30 shortfall, which draws on the reserve the fund already holds under current law, stays as booked.
+- **The health fund:** the yearly change in its reserve (its sources less its spending, plus the general fund’s transfer). A later draw first uses up what it set aside earlier.
+- **Interest:** the extra debt carries the booked path’s own average interest rate (net interest over the previous year’s debt).
+- The other dedicated funds (paid leave, education, Medicare’s Hospital Insurance) are left as booked. This is a reporting view: no booked figure moves.
+
+| FY | Booked debt, % of GDP | Social Security balance, $B | Health fund balance, $B | Set aside to date, $B | Extra debt with interest, $B | Debt if the funds break even, % of GDP | Deficit if the funds break even, % of GDP |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2029 | 107.6 | -338.5 | 0.0 | 0.0 | 0.0 | 107.6 | 6.07 |
+| 2030 | 109.3 | -354.2 | 116.9 | 116.9 | 116.9 | 109.7 | 6.08 |
+| 2031 | 109.4 | 176.5 | 106.5 | 399.8 | 404.3 | 110.4 | 4.91 |
+| 2035 | 111.9 | 252.5 | -45.1 | 1,288.9 | 1,416.5 | 115.0 | 5.29 |
+| 2040 | 116.0 | 311.8 | 0.0 | 2,692.1 | 3,241.3 | 122.0 | 5.04 |
+| 2045 | 115.5 | 432.8 | 3.2 | 4,590.3 | 6,003.3 | 124.7 | 4.93 |
+| 2050 | 114.2 | 463.7 | -7.7 | 7,046.8 | 10,008.8 | 127.1 | 4.82 |
+| 2056 | 113.5 | 367.3 | 65.9 | 9,698.4 | 15,684.6 | 129.9 | 4.81 |
+
+A positive balance is a surplus. Every year is in `models/data/whole-federal-debt-two-ways.csv`.
 
 ## Scope and reading the signs
 
@@ -260,6 +286,6 @@ Use “surplus”, “balanced”, “paid for”, or “closes the gap” only 
 
 ## Reproduce and audit
 
-`python3 models/tools/whole_federal_report.py` generates this report and `models/data/whole-federal-budget.csv` and `models/data/whole-federal-borrowing-bridge.csv` from `models/data/recovery-budget.json`. The common rebuild generates them from the newly rebuilt JSON and checks all three outputs for drift. No fiscal assumption is selected by the reporting command.
+`python3 models/tools/whole_federal_report.py` generates this report and `models/data/whole-federal-budget.csv`, `models/data/whole-federal-borrowing-bridge.csv` and `models/data/whole-federal-debt-two-ways.csv` from `models/data/recovery-budget.json`. The common rebuild generates them from the newly rebuilt JSON and checks all four outputs for drift. No fiscal assumption is selected by the reporting command.
 
 Input SHA-256: `a6e07892d8c465b6435ab7a73142b74586308bd260626fb7f94eb728624fb134`. The source hash identifies the exact model output; a historical source_commit field inside that output is not a claim that the current report was calculated on that old policy snapshot.
