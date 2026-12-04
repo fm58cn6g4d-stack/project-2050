@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.join(ROOT, 'models'))
 import runlog  # noqa: E402  (models/runlog.py)
 import delivery_model as M  # noqa: E402
 
-MODEL_ID, VERSION, STATUS = 'MOD-delivery', '0.6.0', 'exploratory'
+MODEL_ID, VERSION, STATUS = 'MOD-delivery', '0.6.1', 'exploratory'
 UNITS = ('thousands of workers (people employed, not full-time equivalents) by calendar year 2029-2040; the labor force '
          'in millions; growth and ceilings in percentage points a year above the BLS baseline; agency staff as people on board at '
          'the end of a fiscal year; changes as counts by calendar year; physical limits in each item\'s own unit; the economy-wide indicators in percent of potential output and $ billion by '

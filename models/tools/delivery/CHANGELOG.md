@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-delivery`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.6.1 (2026-12-04)
+
+- **One fix from Codex's third review of #577.** The stress and favourable cases of the economy-wide indicator took the same end of CBO's range for spending and for taxes, which partly cancel because taxes are subtracted. The stress case now pairs the high spending weights with the low tax weights, and the favourable case the reverse (`economy.py`). The weight on broad taxes also weights the spending that replaces private payments and the health swap; their net is a tax in every year, so it takes the tax side. A test holds the stress reading at or above central, and central at or above favourable, in every year.
+- **Results:** central case unchanged. Stress: the push on demand in FY2030 is 4.40% of potential output (was 3.19%) and the reading against CBO's gap 2.72% (was 1.80%); FY2029 1.98% (was 1.70%); both years stay flagged raised, none high (the high line is 3.0). Favourable: the push is at or below zero in every year (was 0.3% to 0.9%); no year flagged, as before. No flag, verdict or recommendation moved.
+
 ## 0.6.0 (2026-12-04)
 
 - **Two fixes from Codex's review of #577.** (1) An agency's first dated need is now a point in time, not the end of the fiscal year that contains it (`agency_hiring.csv`: `first_need_at`, `first_need_date`): USCIS's filing window opens on October 1, 2030, the first day of FY2031, so its staff are due by the end of FY2030, not FY2031; the IRS's, SSA's, HUD's and CMS's first needs fall inside a fiscal year and are read at that date. (2) The cap on the clean-energy credits in FY2038-39 (settlement S17) is sorted as the credits it reduces, not as bookkeeping (`spending_sort.csv`).

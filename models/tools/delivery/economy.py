@@ -98,7 +98,13 @@ def run(p):
     for case in CASES:
         f = FIELD[case]
         disp = p('real_claim_displaced_share', {'central': 'value', 'favourable': 'high', 'stress': 'low'}[case])
-        m = {k: p('demand_weight_' + k, f) for k in ('people', 'purchases', 'building', 'business', 'tax_high', 'tax_business', 'tax_broad')}
+        # Taxes are subtracted, so a bound pairs the high spending weights with the low tax weights (stress) and the
+        # reverse (favourable); the same end of both would partly cancel (Codex's review of #577). The broad-tax weight
+        # also weights the spending that replaces private payments, which nets against the health swap; the net of
+        # the three is a tax in every year, so it takes the tax side.
+        ft = {'central': 'value', 'favourable': 'high', 'stress': 'low'}[case]
+        m = {k: p('demand_weight_' + k, ft if k.startswith('tax_') else f)
+             for k in ('people', 'purchases', 'building', 'business', 'tax_high', 'tax_business', 'tax_broad')}
         slope = p('inflation_per_point_of_excess', f)
         years, prev = {}, 0.0
         for y in YEARS:

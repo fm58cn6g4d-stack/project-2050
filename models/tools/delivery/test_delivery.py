@@ -270,6 +270,14 @@ class Economy(unittest.TestCase):
                 need.add((x['line'], 'revenue'))
         self.assertEqual(need - set(keys), set())
 
+    def test_stress_and_favourable_bound_the_central_reading(self):
+        """Taxes are subtracted, so the cases must pair opposite ends of the spending and tax weights (Codex, #577)."""
+        ec = m.run()['economy']['cases']
+        for y in m.ECON.YEARS:
+            for k in ('demand_push_pct', 'real_claim_pct'):
+                self.assertGreaterEqual(ec['stress']['years'][y][k], ec['central']['years'][y][k] - 1e-9, (y, k))
+                self.assertGreaterEqual(ec['central']['years'][y][k], ec['favourable']['years'][y][k] - 1e-9, (y, k))
+
     def test_categories_add_to_the_whole_budget(self):
         # the sort loses nothing: its totals are the booked plan less current law in the whole-budget file
         import csv
