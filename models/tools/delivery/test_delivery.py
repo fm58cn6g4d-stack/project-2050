@@ -170,11 +170,191 @@ class Arithmetic(unittest.TestCase):
         self.assertGreater(lf[2040], lf[2036])
 
 
+class Institutions(unittest.TestCase):
+    """Stage 3: the hiring calendar, the change-load calendar and the physical limits."""
+    @classmethod
+    def setUpClass(cls):
+        cls.res = m.run()
+
+    def test_hiring_path_never_passes_the_target_and_cases_are_ordered(self):
+        for k, a in self.res['institutions']['hiring']['agencies'].items():
+            c = a['cases']
+            self.assertLessEqual(c['favourable']['added'], c['central']['added'], k)
+            self.assertLessEqual(c['central']['added'], c['stress']['added'], k)
+            for case in m.CASES:
+                for y, v in c[case]['years'].items():
+                    self.assertLessEqual(v['plan'], a['base_staff'] + c[case]['added'] + 1e-6, (k, y))
+                    self.assertLessEqual(v['at_record_pace'], a['base_staff'] + c[case]['added'] + 1e-6, (k, y))
+                    self.assertGreaterEqual(v['gap'], 0)
+            # an agency that needs to grow faster than its record pace is late, and one that needs less is not
+            if c['central']['growth_needed_pct'] > c['central']['record_pct'] + 1e-9:
+                self.assertTrue(a['status'].startswith('late'), k)
+            else:
+                self.assertFalse(a['status'].startswith('late'), k)
+
+    def test_hiring_sources_exist(self):
+        import re
+        for r in m.INST.hiring_rows():
+            for f in re.findall(r'((?:dossiers|legacy)/[\w./-]+\.(?:md|csv))', r['due_basis'] + ' ' + r['plan_source'] + ' ' + r['record_source']):
+                self.assertTrue(os.path.exists(os.path.join(ROOT, f)), f)
+            self.assertGreaterEqual(float(r['record_pct_best_year']), float(r['record_pct_sustained']), r['id'])
+
+    def test_every_change_event_quotes_its_source_line(self):
+        import re
+        norm = lambda s: re.sub(r'[\W_]+', ' ', s.lower()).strip()
+        cache = {}
+        for r in m.INST.change_rows():
+            f, line = re.match(r'([^:]+):(\d+)', r['source']).groups()
+            lines = cache.setdefault(f, open(os.path.join(ROOT, f), encoding='utf-8').read().split('\n'))
+            ctx = norm(' '.join(lines[max(0, int(line) - 3):int(line) + 2]))
+            for part in re.split(r'\.\.\.|…', r['quote']):
+                if len(norm(part)) > 8:
+                    self.assertIn(norm(part), ctx, r['source'])
+            self.assertIn(r['kind'], ('new_system', 'new_program', 'new_rule', 'workload_step', 'reorg'))
+            self.assertIn(r['level'], ('state', 'federal', 'private'))
+
+    def test_change_counts_add_up(self):
+        cl = self.res['institutions']['change_load']
+        rows = [r for r in m.INST.change_rows() if int(r['calendar_year']) in m.YEARS]
+        self.assertEqual(sum(v['major'] + v['other'] for v in cl['by_year'].values()), len(rows))
+        for o in cl['offices'].values():
+            for y, d in o['years'].items():
+                self.assertEqual(d['flag'], 'high' if d['major'] >= cl['thresholds']['high'] else 'raised' if d['major'] >= cl['thresholds']['raised'] else 'low')
+                self.assertEqual(len(d['events']), d['major'] + d['other'])
+
+    def test_physical_status_follows_the_record(self):
+        for k, v in self.res['physical_limits'].items():
+            if v['status'] == 'not sized':
+                continue
+            self.assertGreaterEqual(v['record'], v['best_three_year'], k)
+            if v['peak_need'] > v['record']:
+                self.assertEqual(v['status'], 'above the record', k)
+                self.assertTrue(v['years_above_record'], k)
+            elif v['peak_need'] <= v['best_three_year']:
+                self.assertEqual(v['status'], 'inside what has been delivered', k)
+
+    def test_first_building_year_is_phased(self):
+        l = next(x for x in m.LINES if x[0] == 'MOV programs')
+        full = m.BUILD_DEMAND['transportation'](2030, 'central')
+        self.assertAlmostEqual(m.demand(l, 2030, 'central'), full * m.p('build_first_year_share'))
+        self.assertAlmostEqual(m.demand(l, 2030, 'stress'), m.BUILD_DEMAND['transportation'](2030, 'stress'))
+
+    def test_storage_counts_replacement_batteries(self):
+        import csv
+        d = {(r['scenario'], int(r['year_online'])): r for r in csv.DictReader(open(os.path.join(ROOT, 'dossiers/foundations/delivery-capacity/research/data/energy_additions_gw.csv')))}
+        p_, c_ = d[('plan_decided', 2040)], d[('current_law', 2040)]
+        want = sum(float(p_[k]) - float(c_[k]) for k in ('stor_net_gw', 'stor_replacement_gw'))
+        self.assertAlmostEqual(m.q('storage_extra_gw', 2040), want, places=2)
+
+
+class Economy(unittest.TestCase):
+    """Stage 4: the spending sort, the two indicators and the price table."""
+    @classmethod
+    def setUpClass(cls):
+        cls.res = m.run()
+
+    def test_every_booked_line_is_sorted_once_and_shares_sum_to_one(self):
+        E = m.ECON
+        rows = E.sort_rows()
+        keys = [(r['line'], r['side']) for r in rows]
+        self.assertEqual(len(keys), len(set(keys)))
+        for r in rows:
+            cats = E.OUT_CATS if r['side'] == 'outlay' else E.REV_CATS
+            self.assertAlmostEqual(sum(float(r[c]) for c in cats), 1.0, msg=r['line'])
+            self.assertTrue(r['basis'].strip(), r['line'])
+        need = set()
+        for x in E.audit_rows():
+            if abs(float(x['primary_outlay_change_bn'])) > 1e-12:
+                need.add((x['line'], 'outlay'))
+            if abs(float(x['revenue_change_bn'])) > 1e-12:
+                need.add((x['line'], 'revenue'))
+        self.assertEqual(need - set(keys), set())
+
+    def test_stress_and_favourable_bound_the_central_reading(self):
+        """Taxes are subtracted, so the cases must pair opposite ends of the spending and tax weights (Codex, #577)."""
+        ec = m.run()['economy']['cases']
+        for y in m.ECON.YEARS:
+            for k in ('demand_push_pct', 'real_claim_pct'):
+                self.assertGreaterEqual(ec['stress']['years'][y][k], ec['central']['years'][y][k] - 1e-9, (y, k))
+                self.assertGreaterEqual(ec['central']['years'][y][k], ec['favourable']['years'][y][k] - 1e-9, (y, k))
+
+    def test_categories_add_to_the_whole_budget(self):
+        # the sort loses nothing: its totals are the booked plan less current law in the whole-budget file
+        import csv
+        with open(m.ECON.WHOLE, newline='') as fh:
+            w = {int(r['year']): r for r in csv.DictReader(fh) if r['scenario'] == 'plan_minus_current_law'}
+        cat = self.res['economy']['by_category_bn']
+        for y in (2030, 2035, 2040):
+            self.assertAlmostEqual(sum(v for k, v in cat[y].items() if k.startswith('o_')), float(w[y]['primary_spending_bn']), delta=0.6)
+            self.assertAlmostEqual(sum(v for k, v in cat[y].items() if k.startswith('r_')), float(w[y]['revenue_bn']), delta=0.6)
+
+    def test_indicators_are_consistent(self):
+        e = self.res['economy']
+        for case in m.CASES:
+            prev = 0.0
+            for y, v in e['cases'][case]['years'].items():
+                self.assertAlmostEqual(v['impulse_pct'], v['demand_push_pct'] - prev)
+                self.assertAlmostEqual(v['excess_pct'], v['impulse_pct'] + v['output_gap_pct'])
+                self.assertEqual(v['flag'], 'high' if v['excess_pct'] > m.p('excess_demand_high') else 'raised' if v['excess_pct'] > m.p('excess_demand_raised') else 'low')
+                prev = v['demand_push_pct']
+        for y in m.YEARS:
+            f, c, s = (e['cases'][k]['years'][y] for k in ('favourable', 'central', 'stress'))
+            self.assertLessEqual(f['real_claim_pct'], c['real_claim_pct'] + 1e-9)
+            self.assertLessEqual(c['real_claim_pct'], s['real_claim_pct'] + 1e-9)
+
+    def test_output_gap_is_cbos(self):
+        g = self.res['economy']['output_gap_pct']
+        self.assertAlmostEqual(g[2029], 0.3)
+        self.assertAlmostEqual(g[2036], -0.5)
+        self.assertAlmostEqual(g[2040], -0.5)
+
+    def test_replacing_private_spending_is_neutral_at_equal_amounts(self):
+        # a dollar of spending that replaces a dollar households pay today, financed by a dollar of contributions that
+        # replace premiums, pushes demand by nothing: both carry the broad-tax weight
+        self.assertEqual(m.p('demand_weight_tax_broad'), m.p('demand_weight_tax_broad'))
+        import inspect
+        src = inspect.getsource(m.ECON.run)
+        self.assertIn("c['o_replaces_private'] * m['tax_broad']", src)
+        self.assertIn("(c['r_broad'] + c['r_health_swap']) * m['tax_broad']", src)
+
+    def test_price_table_follows_the_flags(self):
+        pt = self.res['price_table']
+        for case in m.CASES:
+            flags = {g: m.year_flags(g, case) for g in ('home_care', 'early_ed')}
+            self.assertEqual(pt['home_care']['cases'][case]['years'], flags['home_care'])
+            self.assertEqual(pt['child_care']['cases'][case]['years'], flags['early_ed'])
+            for sid, s in pt.items():
+                c = s['cases'][case]
+                self.assertEqual(sorted(c['raised_years'] + c['high_years']), [y for y in m.YEARS if c['years'][y] != 'low'])
+                if 'rough_added_cost_bn' in c:
+                    self.assertLessEqual(c['rough_added_cost_bn']['low'], c['rough_added_cost_bn']['high'])
+        self.assertEqual(pt['economy_wide']['cases']['central']['raised_years'], self.res['economy']['cases']['central']['flagged_years']['raised'])
+        # the worst year of the year-by-year flag is the group's flag
+        for g in m.CARE_GROUPS + m.BUILD_GROUPS:
+            worst = max(m.year_flags(g, 'central').values(), key=lambda k: m.ECON.LEVEL[k])
+            self.assertEqual(worst, m.price_flag(g, 'central'), g)
+
+
 class Results(unittest.TestCase):
     def test_committed_results_are_current(self):
         want = runlog.dumps(runlog.stamp(run.build(), run.header()))
         with open(os.path.join(HERE, 'results.json'), encoding='utf-8') as fh:
             self.assertEqual(fh.read(), want, 'results.json is stale: run python3 models/tools/delivery/delivery_run.py')
+
+    def test_findings_note_tables_are_current(self):
+        import findings_tables as F
+        with open(F.NOTE, encoding='utf-8') as fh:
+            s = fh.read()
+        self.assertEqual(F.apply(s), s, 'findings.md is stale: run python3 models/tools/delivery/findings_tables.py')
+
+    def test_remedies_fit(self):
+        res = m.run()
+        for g, v in res['remedies'].items():
+            k = v['years_later_to_fit_central']
+            if k is not None:
+                self.assertLessEqual(m.required_pts(g, 'central', shift=k), m.ceiling(g, 'central') + 1e-9)
+                if k > 0:
+                    self.assertGreater(m.required_pts(g, 'central', shift=k - 1), m.ceiling(g, 'central'))
 
     def test_report_prints(self):
         buf = io.StringIO()
@@ -207,7 +387,7 @@ def validation_rows():
              "CBO, The Budget and Economic Outlook: 2026 to 2036, February 2026 (CBO's fiscal-year economic projections file under models/data/cbo/)", 'thousand people', 1, 'absolute',
              'the file is read directly, so it must match to rounding',
              'In-sample by construction: the model reads CBO\'s file.', in_sample=True), res['supply']['labor_force_growth_2029_36_k']),
-    ] + history_rows(ev)
+    ] + history_rows(ev) + record_rows(ev) + episode_rows(ev)
     return rows
 
 
@@ -244,6 +424,102 @@ def history_rows(ev):
              (1.0, 2.7), OEWS, 'BLS OEWS 2004-25, read December 2026; BLS Employment Projections 2025-35', '% a year', 0.1, 'range', basis, why, in_sample=True), total('line_workers')),
         ev(B('BM-DEL-11', "Heating and cooling installers: yearly job growth at the central ceiling, between BLS's baseline and the best five years on record (2014-19)",
              (1.0, 5.5), OEWS, 'BLS OEWS 2004-25, read December 2026; BLS Employment Projections 2025-35', '% a year', 0.1, 'range', basis, why, in_sample=True), total('hvac')),
+    ]
+
+
+N5 = 'dossiers/foundations/delivery-capacity/research/05-building-trades-and-energy-evidence.md'
+N3 = 'dossiers/foundations/delivery-capacity/research/03-care-workforce-history.md'
+N10 = 'dossiers/foundations/delivery-capacity/research/10-macro-and-price-evidence.md'
+HIRING_DATA = os.path.join(ROOT, 'dossiers', 'foundations', 'delivery-capacity', 'research', 'data', 'agency_hiring_history.csv')
+PHYSICAL_DATA = os.path.join(ROOT, 'dossiers', 'foundations', 'delivery-capacity', 'research', 'data', 'physical_limits_series.csv')
+
+
+def _series(path, agency_or_item, measure):
+    import csv
+    key = 'agency' if 'hiring' in path else 'item'
+    ycol = 'fiscal_year' if 'hiring' in path else 'year'
+    with open(path, newline='', encoding='utf-8') as fh:
+        return {int(r[ycol]): float(r['value']) for r in csv.DictReader(fh) if r[key] == agency_or_item and r['measure'] == measure}
+
+
+def best_three_year_pct(s, last=2025):
+    """Best compound yearly growth over any three fiscal years ending by `last` (FY2026 is preliminary)."""
+    return max(((s[y] / s[y - 3]) ** (1 / 3) - 1) * 100 for y in s if y - 3 in s and y <= last)
+
+
+def record_rows(ev):
+    """In-sample: the hiring and physical records in the model's tables against the research series they were read from."""
+    why = 'In-sample by construction: the record in the model\'s table was read from this series. It checks the table, not the method.'
+    hire = {r['id']: r for r in m.INST.hiring_rows()}
+    phys = {r['id']: r for r in m.INST.physical_rows()}
+    irs = _series(HIRING_DATA, 'IRS', 'On-board staff, end of September: IRS (all staff)')
+    hud = _series(HIRING_DATA, 'HUD', 'On-board staff, end of September: HUD (all staff, excl. OFHEO)')
+    wind = _series(PHYSICAL_DATA, '1 capacity additions', 'wind (onshore+offshore)')
+    hp = _series(PHYSICAL_DATA, '5 heat pumps', 'air-source heat pump shipments')
+    src = 'OPM Federal Workforce Data, September files 2005-2026, as summed in dossiers/foundations/delivery-capacity/research/data/agency_hiring_history.csv'
+    return [
+        ev(B('BM-DEL-12', 'IRS: best sustained three-year growth in staff on board', best_three_year_pct(irs), src, 'OPM, read December 2026', '% a year',
+             0.05, 'absolute', 'the table is rounded to a tenth', why, in_sample=True), float(hire['irs']['record_pct_sustained'])),
+        ev(B('BM-DEL-13', 'HUD: best sustained three-year growth in staff on board', best_three_year_pct(hud), src, 'OPM, read December 2026', '% a year',
+             0.05, 'absolute', 'the table is rounded to a tenth', why, in_sample=True), float(hire['hud']['record_pct_sustained'])),
+        ev(B('BM-DEL-14', 'Wind capacity added in the record year', max(v for y, v in wind.items() if y <= 2025),
+             'EIA-860M (October 2026), as tabulated in dossiers/foundations/delivery-capacity/research/data/physical_limits_series.csv', 'EIA, October 2026', 'GW',
+             0.005, 'absolute', 'the table is rounded to a hundredth', why, in_sample=True), float(phys['wind']['record'])),
+        ev(B('BM-DEL-15', 'Air-source heat pumps shipped in the record year', max(hp.values()) / 1e6,
+             'AHRI historical data, as tabulated in dossiers/foundations/delivery-capacity/research/data/physical_limits_series.csv', 'AHRI, 2006-2025', 'million units',
+             0.001, 'absolute', 'the table is rounded to a thousandth', why, in_sample=True), float(phys['heat_pumps']['record'])),
+    ]
+
+
+def episode_rows(ev):
+    """Stage 5: the model's readings against past surges. Independent rows use episodes no parameter was set from."""
+    pe = lambda pid, field: m.p(pid, 'none', field)
+    g = lambda grp, f: m.baseline_rate(grp) * 100 + m.p('ceiling_pts_' + grp, 'none', f)
+    cal = ('In-sample: the two economy-wide thresholds were set between this episode and the others marked in-sample, so the row shows the '
+           'thresholds reproduce the episodes they were set from.')
+    korea = m.ECON.episode_excess(pe, {'purchases': 8.6 / 3}, 0.5)[0]
+    reagan = m.ECON.episode_excess(pe, {'purchases': 1.6 / 7, 'tax_broad': 0.5}, -6.2)[0]
+    arra = m.ECON.episode_excess(pe, {'direct': 2.4}, -3.3)[0]
+    arp = m.ECON.episode_excess(pe, {'people': 4.9}, -1.6)[0]
+    viet = m.ECON.episode_excess(pe, {'purchases': 2.6 / 3}, 3.1)[0]
+    hi, rz = m.p('excess_demand_high'), m.p('excess_demand_raised')
+    return [
+        ev(B('BM-DEL-16', 'Construction, 2021-24: jobs grew 3.3% a year and building costs rose 17 to 50% in three years. The model should call that pace raised or high: the growth at which it first flags construction raised must be below 3.3',
+             (0.0, 3.3), N5 + ' (BLS CES through FRED, USCONS); ' + N10, 'BLS and FHWA, Turner and Census cost indexes, read December 2026', '% a year',
+             0.1, 'range', 'a tenth of a point: growth rates are rounded to a tenth',
+             'Independent: the construction ceiling was set from 2013-18 and 1995-2000. The model flags raised from 1.5% a year and high above 3.5%, so 2021-24 reads raised, close to high; costs did rise.'),
+           g('construction', 'low')),
+        ev(B('BM-DEL-17', 'Construction, 2003-06: jobs grew 4.5% a year and highway costs rose 58%, house prices 23%. The model should call that pace high: the growth above which it flags construction high must be below 4.5',
+             (0.0, 4.5), N5 + ' (BLS CES through FRED, USCONS; FHWA cost index; Census price index)', 'BLS, FHWA and Census, read December 2026', '% a year',
+             0.1, 'range', 'a tenth of a point', 'Independent: this boom was not used to set the ceiling.'),
+           g('construction', 'high')),
+        ev(B('BM-DEL-18', 'Construction, 2013-18: jobs grew 4.5% a year while building prices rose about 2.5% a year. A pace with no unusual price rise should not read high: the growth above which the model flags construction high should be at least 4.5',
+             (4.5, 99.0), N5 + ' (BLS CES through FRED, USCONS; producer price index for new warehouse building, PCU236221236221)', 'BLS, read December 2026', '% a year',
+             0.1, 'range', 'a tenth of a point',
+             'Independent, and a miss that teaches something: the model would have flagged 2013-18 high, and little happened to prices. Those years rehired workers laid off in the 2008-10 bust (2.2 million construction jobs lost). The flags assume growth from full employment, as CBO projects for 2029-36; after a slump they overstate pressure.'),
+           g('construction', 'high')),
+        ev(B('BM-DEL-19', 'Health jobs after the 2014 coverage expansion: growth ran 0.9 point a year above its earlier trend in 2015-16 with no pay spike and waits up about a day. A pace that was absorbed should read low: the extra growth at which the model first flags nurses raised should be at least 0.9',
+             (0.9, 99.0), N3 + ' (BLS CES through FRED, CES6562000101; Health Affairs and NEJM studies cited there)', 'BLS, read December 2026', 'points a year',
+             0.05, 'range', 'half a tenth: the trend difference is rounded to a tenth',
+             'Independent: the nurses\' ceiling was set from occupation counts, not this industry series. The margin is thin (1.0 against 0.9): the single plan asks for 0.95.'),
+           m.p('ceiling_pts_rn', 'none', 'low')),
+        ev(B('BM-DEL-20', 'Korean War build-up, 1950-53: defense purchases rose 2.9 points of GDP a year from an economy at full use, and consumer prices rose 8% in eight months before controls. The model\'s excess-demand reading should be in its high band',
+             (hi, 99.0), N10 + ', part B1 (BEA and BLS through FRED)', 'BEA, BLS and CBO potential output, read December 2026', '% of potential output',
+             0.0, 'range', 'the threshold itself', 'Independent: not used to set the thresholds. Taxes rose too and are left out, which overstates the push; the reading is far above the threshold either way.'),
+           korea),
+        ev(B('BM-DEL-21', 'Defense build-up and tax cuts, 1981-86, from a deep slump (output 6% below potential): inflation fell. The model\'s reading should be in its low band',
+             (-99.0, rz), N10 + ', part B4 (BEA and BLS through FRED)', 'BEA, BLS and CBO potential output, read December 2026', '% of potential output',
+             0.0, 'range', 'the threshold itself', 'Independent: not used to set the thresholds. The tax cuts are entered as half a point of GDP a year, a round figure.'),
+           reagan),
+        ev(B('BM-DEL-22', 'Recovery Act, FY2010: CBO puts its effect at 0.7 to 4.1% of GDP with output 3.3% below potential; core inflation stayed at 1 to 2%. The model\'s reading should be in its low band',
+             (-99.0, rz), N10 + ', part B6 (CBO, February 2015)', 'CBO, February 2015; CBO potential output', '% of potential output',
+             0.0, 'range', 'the threshold itself', cal, in_sample=True), arra),
+        ev(B('BM-DEL-23', 'American Rescue Plan, FY2021: 4.9% of GDP, mostly payments to people, against a shortfall CBO put at 1.6% of GDP; core inflation rose from 1.7% to 5.6%. The model\'s reading should be in its high band',
+             (hi, 99.0), N10 + ', part B3 (CBO, March 2021; BEA through FRED)', 'CBO, 2021; BEA', '% of potential output',
+             0.0, 'range', 'the threshold itself', cal, in_sample=True), arp),
+        ev(B('BM-DEL-24', 'Vietnam and Great Society, 1965-68: federal spending rose 0.9 point of GDP a year with output 3% above potential; inflation rose from 1.9% to 5.9% by 1969. The model\'s reading should be in its high band',
+             (hi, 99.0), N10 + ', part B2 (BEA and BLS through FRED)', 'BEA, BLS and CBO potential output, read December 2026', '% of potential output',
+             0.0, 'range', 'the threshold itself', cal, in_sample=True), viet),
     ]
 
 

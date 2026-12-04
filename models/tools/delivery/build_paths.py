@@ -39,15 +39,35 @@ def build():
         for y in YEARS:
             out.append(dict(quantity=q, year=y, value=round(vals[y], 4), unit=unit, basis=basis))
     add_ = {(r['scenario'], int(r['year_online'])): r for r in rows('energy_additions_gw.csv')}
-    for tech, col in (('solar', 'solar_gw'), ('wind', 'wind_gw'), ('storage', 'stor_net_gw')):
+    def gw(case, y, cols):
+        return sum(float(add_[(case, y)][c]) for c in cols)
+    # storage counts the batteries installed to replace worn-out ones as well as the net addition: the plan's larger
+    # fleet needs more of both (0.3.0; Codex's review of #575)
+    for tech, cols in (('solar', ('solar_gw',)), ('wind', ('wind_gw',)), ('storage', ('stor_net_gw', 'stor_replacement_gw'))):
         add(tech + '_extra_gw', 'GW coming online in the year, plan less current law',
-            'energy_additions_gw.csv: plan_decided less current_law (MOD-energy engine re-run; research note 04)',
-            {y: max(0.0, float(add_[('plan_decided', y)][col]) - float(add_[('current_law', y)][col])) for y in YEARS})
+            'energy_additions_gw.csv: plan_decided less current_law (MOD-energy engine re-run; research note 04)'
+            + ('; net additions plus like-for-like battery replacements' if tech == 'storage' else ''),
+            {y: max(0.0, gw('plan_decided', y, cols) - gw('current_law', y, cols)) for y in YEARS})
+    # the plan's whole build, not only the part above current law: what the physical supply lines have to deliver
+    for tech, cols in (('solar', ('solar_gw',)), ('wind', ('wind_gw',)), ('storage', ('stor_net_gw', 'stor_replacement_gw'))):
+        add(tech + '_plan_gw', 'GW coming online in the year under the plan',
+            'energy_additions_gw.csv: plan_decided (MOD-energy engine re-run; research note 04)',
+            {y: gw('plan_decided', y, cols) for y in YEARS})
     ad = {(r['scenario'], int(r['year'])): r for r in rows('energy_adoption_tx.csv')}
     hp = 'derived_hp_conversions_m_homes_per_yr(=d_hp*84m)'
     add('heat_pump_extra_homes_m', 'million homes converted in the year, plan less current law',
         "energy_adoption_tx.csv: the engine's heat-pump share times its 84 million fossil-heated homes, plan_decided less current_law",
         {y: max(0.0, float(ad[('plan_decided', y)][hp]) - float(ad[('current_law', y)][hp])) for y in YEARS})
+    add('wind_solar_plan_gw', 'GW of wind and solar coming online in the year under the plan',
+        'energy_additions_gw.csv: plan_decided, wind plus solar', {y: gw('plan_decided', y, ('wind_gw', 'solar_gw')) for y in YEARS})
+    add('storage_net_plan_gw', 'GW of batteries added in the year under the plan, net of replacements',
+        'energy_additions_gw.csv: plan_decided, stor_net_gw', {y: gw('plan_decided', y, ('stor_net_gw',)) for y in YEARS})
+    add('heat_pump_plan_homes_m', 'million homes converted in the year under the plan',
+        "energy_adoption_tx.csv: the engine's heat-pump share times its 84 million fossil-heated homes, plan_decided",
+        {y: float(ad[('plan_decided', y)][hp]) for y in YEARS})
+    add('transmission_pace_ratio', "the transmission system's yearly growth under the plan, as a multiple of current law's",
+        "energy_adoption_tx.csv: the engine's transmission growth rate, plan over current law",
+        {y: float(ad[('plan_decided', y)]['tx_growth_pct_per_yr']) / float(ad[('current_law', y)]['tx_growth_pct_per_yr']) for y in YEARS})
     add('transmission_extra_capex_bn', '$ billion a year, 2024 dollars, plan less current law',
         f"energy_adoption_tx.csv: the engine's transmission growth rate, plan over current law, less one, times ${TX_BASE_CAPEX_BN:.0f}B a year (the engine's own figure for today's pace)",
         {y: TX_BASE_CAPEX_BN * (float(ad[('plan_decided', y)]['tx_growth_pct_per_yr']) / float(ad[('current_law', y)]['tx_growth_pct_per_yr']) - 1) for y in YEARS})
