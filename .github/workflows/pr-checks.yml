@@ -1,5 +1,10 @@
 # Project 2050 PR checks. Required checks for main: rebuild-and-tests (this job), and the commit statuses
 # merge-tier and agent-review (set by the gate job here and by agent-gate.yml). Rules: legacy/governing/project-collaboration.md.
+# rebuild-and-tests takes one of two paths. A PR that changes only documents no check reads (no model code or
+# data, no generated output, nothing under .github/) runs the fast checks, well under a minute; every other PR
+# runs the full rebuild, drift check and tests. main's copy of .github/scripts/check_path.py decides, from the
+# merge gate's own rules. Either way the job is the same required check, so the gate treats both alike. The full
+# rebuild also runs on main after every merge (main-checks.yml).
 name: PR checks
 on:
   pull_request:
@@ -26,8 +31,27 @@ jobs:
         run: echo "sha=$(git rev-parse HEAD^1)" >> "$GITHUB_OUTPUT"
       - name: Tool versions
         run: python3 --version && node --version
+      - id: path
+        name: Choose the check path (main's copy of the chooser and the merge rules decides)
+        # Not the PR's copy: a PR cannot change what decides how it is checked. A PR that touches .github/ always
+        # takes the full path. Any error, or a main without the chooser, means the full path.
+        run: |
+          MAIN_COPY="$RUNNER_TEMP/main-copy"; mkdir -p "$MAIN_COPY"
+          if git cat-file -e HEAD^1:.github/scripts/check_path.py 2>/dev/null; then
+            git archive HEAD^1 .github | tar -x -C "$MAIN_COPY"
+            python3 "$MAIN_COPY/.github/scripts/check_path.py" --root "$GITHUB_WORKSPACE" --base HEAD^1 --head HEAD \
+              --github-output "$GITHUB_OUTPUT" | tee "$RUNNER_TEMP/check-path.txt"
+          else
+            echo "main has no check path chooser yet: full checks." | tee "$RUNNER_TEMP/check-path.txt"
+            echo "mode=full" >> "$GITHUB_OUTPUT"
+          fi
+          { echo '### Check path'; echo; echo '```'; cat "$RUNNER_TEMP/check-path.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Rebuild (dry run), drift check and tests
+        if: steps.path.outputs.mode != 'fast'
         run: bash .github/scripts/run-checks.sh
+      - name: Fast checks (registry, rules in force, documents, gate and toolkit tests)
+        if: steps.path.outputs.mode == 'fast'
+        run: bash .github/scripts/run-checks.sh --fast
 
   gate:
     name: merge-gate
