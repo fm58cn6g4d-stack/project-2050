@@ -39,6 +39,16 @@ class RepositoryPaths(unittest.TestCase):
         # Every check that reads it is one the fast path runs (FAST_READERS).
         self.assertEqual(mode("charter/decisions.md", "charter/PROGRESS.md"), "fast")
 
+    def test_not_a_source_list_goes_fast_and_only_its_test_reads_it(self):
+        # The exception for this file under models/ holds only while no model or booking script but
+        # test_decided_revenue.py reads it: the scan of every other code file must find no reader.
+        p = "models/bookings/decided-revenue-not-a-source.csv"
+        self.assertEqual(check_path.FAST_DATA, (p,))
+        self.assertIsNone(INDEX.reader(p, folders=False))
+        self.assertEqual(mode(p, "charter/decisions.md"), "fast")
+        with open(os.path.join(ROOT, "models/bookings/test_decided_revenue.py")) as f:
+            self.assertIn("decided-revenue-not-a-source.csv", f.read())
+
     def test_fast_readers_exist_and_are_run(self):
         with open(os.path.join(ROOT, ".github/scripts/run-checks.sh")) as f:
             script = f.read()

@@ -56,6 +56,10 @@ FAST_READERS = (
     "models/tools/goal_cost.py",
     "models/tools/housing/test_housing.py",
 )
+# Files outside the document rules that only FAST_READERS read, so they may go fast (the lead's exception, December 4).
+# models/bookings/decided-revenue-not-a-source.csv records decisions that book nothing; no model reads it, only
+# test_decided_revenue.py. test_check_path.py fails if any other code starts naming it.
+FAST_DATA = ("models/bookings/decided-revenue-not-a-source.csv",)
 FAST_CODE_TOP = ("library/",)        # only the .py files directly in library/ (the catalog and fetch tools)
 NOT_RUN = ("library/intake/",)       # uploaded originals: never executed
 LITERAL = re.compile(r'"([^"\\\n]*(?:\\.[^"\\\n]*)*)"|\'([^\'\\\n]*(?:\\.[^\'\\\n]*)*)\'')
@@ -133,8 +137,8 @@ class CodeIndex:
                 globs = [s for s in lits if any(ch in s for ch in "*?[")]
                 self.lines.append((f"{p}:{n}", set(lits), comps, globs))
 
-    def reader(self, path):
-        """Where the full path's code names `path`, its file name or a folder of it; None if nowhere."""
+    def reader(self, path, folders=True):
+        """Where the full path's code names `path`, its file name or (with `folders`) a folder of it; None if nowhere."""
         parts = path.split("/")
         name = parts[-1]
         dirs = [parts[:k] for k in range(len(parts) - 1, 1, -1)]  # folders at least two levels deep
@@ -142,7 +146,7 @@ class CodeIndex:
             for i, c in enumerate(comps):
                 if c == name and _same_folder(comps[:i], parts[:-1]):
                     return where, f"names the file '{name}'"
-            for d in dirs:
+            for d in (dirs if folders else []):
                 tail = d[1:]          # the folder below the top level, e.g. ['care', 'tools'] for dossiers/care/tools
                 if _ends_with_folder(comps, tail if len(tail) > 1 else d):
                     return where, f"names the folder '{'/'.join(d)}'"
@@ -191,6 +195,13 @@ def decide(paths, root, policy, index=None):
             continue
         rule = agent_gate.match_rule(p, policy)
         pat = rule.get("pattern")
+        if p in FAST_DATA:
+            if index is None:
+                index = CodeIndex(root)
+            hit = index.reader(p, folders=False)   # by name, path or pattern: models/bookings is named for imports
+            reasons.append((p, "full", f"read by the full checks: {hit[0]} {hit[1]}") if hit else
+                           (p, "fast", "read only by the fast checks (FAST_DATA)"))
+            continue
         if not (pat in FAST_RULES or (pat == CATCH_ALL and p.endswith(DOC_EXT))):
             reasons.append((p, "full", f"merge rule '{pat or 'unlisted'}' ({rule.get('why')}) is not a document rule"))
             continue
