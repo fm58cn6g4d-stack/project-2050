@@ -103,7 +103,7 @@ echo "== 8c. work booking check (the floor, the credit, apprenticeship, service,
 
 echo "== 8c. democratic renewal booking check (the library line, legal aid, D4 option B's two timing rows; CRT-P1, CAP-8, CAP-7 and CAP-7S labels)"; BUILD="$BUILD" python3 -W ignore::ResourceWarning "$BOOKINGS"/test_fiscal_democratic_renewal.py 2>&1 | tail -1
 echo "== 8c. financing settlement booking check (stage G steps 7 and 12: settlement.json, its paths and D3 rows; G24 B booked, the general fund closes FY2035 and FY2039-56)"; BUILD="$BUILD" python3 -W ignore::ResourceWarning "$BOOKINGS"/test_settlement_booking.py 2>&1 | tail -1
-echo "== 8c1. decided revenue booked (DEC-2026-11-28-01: every stage G revenue decision in decided-revenue.csv, each booked one in the settlement)"; python3 -W ignore::ResourceWarning "$BOOKINGS"/test_decided_revenue.py 2>&1 | tail -1
+echo "== 8c1. decided revenue booked (DEC-2026-11-28-01: every stage G revenue decision in decided-revenue.csv or decided-revenue-not-a-source.csv, each booked one in the settlement)"; python3 -W ignore::ResourceWarning "$BOOKINGS"/test_decided_revenue.py 2>&1 | tail -1
 echo "== 8c2. fiscal path review checks (stage G step 8a: the debt goals and the dynamic layer)"; BUILD="$BUILD" python3 -W ignore::ResourceWarning "$BOOKINGS"/test_fiscal_path.py 2>&1 | tail -1
 echo "== 8c2a. debt rules of thumb (what a cost adds to FY2056 debt, for decision sheets; from the booked path)"
 python3 "$TOOLS"/goal_cost.py --rules-out "$BUILD/debt-rules-of-thumb.csv"
