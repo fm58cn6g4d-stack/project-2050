@@ -715,7 +715,8 @@ if (typeof module !== "undefined") module.exports = Core;
   $("saveBtn").addEventListener("click", function () {
     var name = S.name.trim() || "Untitled scenario", now = new Date().toISOString();
     var id = S.savedId || (slug(name) + "-" + now.slice(0, 19).replace(/[^0-9]/g, ""));
-    var doc = { name: name, description: S.desc, records: S.records, whatifs: S.whatifs, app_version: M.app_version, ledger_version: M.ledger_version,
+    var snap = JSON.parse(JSON.stringify({ r: S.records, w: S.whatifs }));   // a saved scenario never shares arrays with the working one
+    var doc = { name: name, description: S.desc, records: snap.r, whatifs: snap.w, app_version: M.app_version, ledger_version: M.ledger_version,
                 inputs_sha256: M.inputs_sha256, updated: now, summary: summary(S), export_text: exportText({ name: name, desc: S.desc, records: S.records, whatifs: S.whatifs }) };
     $("saveStatus").textContent = "Saving…";
     if (store) {
