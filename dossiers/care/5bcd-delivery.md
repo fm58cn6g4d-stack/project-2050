@@ -13,12 +13,12 @@ Role: section 5 of the care dossier for parts B, C and D. It says who runs each 
 | The home and community care benefit and the care part of institutional care | CMS, as the plan's administrator | The plan's claims systems (HLT-7.19), extended to home care providers, fiscal agents and nursing homes; a long-term care deputy in each regional office (S. 1506 title IV) [EV-CAR-280] | HLT-9.01 to 9.11 |
 | The one assessment | States under contract to the plan; the plan's regional offices where a state declines | Today's Medicaid level-of-care assessors and conflict-free case managers, on one national tool | HLT-9.06 |
 | Self-direction payroll | One public fiscal agent per state, under contract to the plan | Today's Medicaid fiscal agents (financial management services) | HLT-9.05, HLT-10.03 |
-| States' long-term care payment | CMS; Treasury | Health's calculation and offset (HLT-7.17), one formula | HLT-9.09 |
+| States' long-term care payment | CMS; Treasury | Health's one election, calculation and consented offset (HLT-7.17), one formula | HLT-9.09 |
 | Room-and-board help after 2035 and the state option below the line | State Medicaid agencies | Medicaid as today, at the regular match | HLT-4.08 |
 | Child care and pre-K | HHS (ACF) with state child care agencies and, for pre-K, state education agencies | CCDF's lead agencies and state pre-K offices; state plans approved by ACF | FAM-2.01 to 2.11 |
 | The HHS fallback where a state declines or fails | ACF's Office of Child Care | Direct contracts with localities, tribes and providers, on the federal marketplace model | FAM-2.07 |
 | Head Start | ACF's Office of Head Start | Federal-to-local grants, as today, plus the guarantee's and pre-K's per-child rates | FAM-2.07 |
-| States' child care and pre-K shares, and the offset for a declining state | ACF; Treasury | Health's offset instrument (HLT-7.17) | FAM-2.08 |
+| States' child care and pre-K shares | ACF | Conditions on the federal money; a declining state owes nothing | FAM-2.08 |
 | The wage floor, the 80% check, family caregivers at the floor | CMS (Medicaid and the plan's rates); states | Rate reviews; providers' payroll; fiscal agents' payroll | HLT-10.01 to 10.04 |
 | Early educators' floor and salary scale | ACF; states | The cost-of-care rate model (FAM-2.04) | FAM-2G.01, 2G.02 |
 | Workforce counts | CMS | Payroll-Based Journal [EV-CAR-604]; fiscal agents' and agencies' payroll | HLT-10.05 |
@@ -61,7 +61,7 @@ Role: section 5 of the care dossier for parts B, C and D. It says who runs each 
 | 2033-36 | The early educator salary scale rises in steps | ACF, states |
 | June 30, 2034 | The family-caregiver evaluation reports (working date) | ASPE |
 | December 31, 2034 | The bridge ends; the hold-harmless date | CMS |
-| January 1, 2035 | The benefit starts: everyone on Medicaid home care moves; new users in the top two tiers start; the plan pays the care part of nursing-home stays; residents pay room and board from income; states' 50% payment begins; the floor moves into the plan's rates; nursing homes at 3.48 total hours | CMS, states, providers |
+| January 1, 2035 | The benefit starts: in states that have joined under HLT-7.17's election, everyone on Medicaid home care moves (in a state that has not, they stay on Medicaid until it joins); new users in the top two tiers start; the plan pays the care part of nursing-home stays; residents pay room and board from income; joining states' 90% long-term care payment begins (HLT-9.09, `DEC-2026-12-04-09`); the floor moves into the plan's rates; nursing homes at 3.48 total hours | CMS, states, providers |
 | July 1, 2035 | New users in the middle tier start (working choice) | CMS |
 | 2036-37 school year | Early educators at parity with elementary teachers | ACF, states |
 | January 1, 2037 | Everyone meeting the line is served | CMS |
@@ -78,19 +78,19 @@ Role: section 5 of the care dossier for parts B, C and D. It says who runs each 
 - **Child care.** A family denied the guarantee or charged above the scale may appeal to the state agency and then to ACF; where HHS runs the program, to ACF directly. Copays are corrected only at the next yearly determination, never reclaimed (FAM-2.06).
 - **Workers.** A worker paid below the floor may complain to the state Medicaid agency or the plan, which recovers the shortfall from the provider's rate payments; the 80% report and payroll records are the evidence. Labor-law remedies are the work flagship's.
 - **Nursing home residents and staffing.** Staffing shortfalls are survey deficiencies with civil money penalties, as today; Payroll-Based Journal data are published quarterly.
-- **States.** A state that disputes its payment (HLT-9.09, FAM-2.08) may seek review before the offset, as under the Part D clawback; the offset proceeds with interest if the dispute fails.
+- **States.** A joining state that disputes its payment (HLT-7.17, HLT-9.09) may seek review before the offset, as under the Part D clawback; the offset proceeds with interest if the dispute fails.
 
 ## 5. States' roles
 
 | Period | What states do |
 | --- | --- |
 | 2030-34 | Run Medicaid home care with the bridge's points; meet the entry conditions and report the measures; pay their share of the floor's added cost at the bridge rate (about $31 billion over 2030-34); run child care and pre-K under state plans, paying 10% then 20% (child care) and 10% then 25% (pre-K) |
-| From 2035 | Pay half of their current long-term care spending to the plan (about $115 billion in 2035), on health's formula; assess need under contract; run room-and-board help and the state option below the line in Medicaid; keep running child care and pre-K |
-| Always | May set higher wages by boards or bargaining, as allowable costs (HLT-10.04); may decline child care or pre-K, but still owe the share (FAM-2.08) |
+| From 2035 | *A state that has joined under HLT-7.17's one election:* pay 90% of its current long-term care spending to the plan, on health's formula (`DEC-2026-12-04-09`). *A state that has not:* keep long-term care for its Medicaid population in its Medicaid program and owe the plan nothing. All states: assess need under contract; run room-and-board help and the state option below the line in Medicaid; keep running child care and pre-K |
+| Always | May set higher wages by boards or bargaining, as allowable costs (HLT-10.04); may decline child care or pre-K and then owe nothing; HHS runs it there (FAM-2.08, `DEC-2026-12-04-09`) |
 
-**The one instrument.** Every state payment in parts B-D uses health's HLT-7.17 instrument: a direct obligation, collected by offset with interest, untested in court. That is one legal risk, not three (review-milestone F-1's lesson: one mechanism, used everywhere). It is stated in sections 4 and 8. In 2030-34 the bridge's points are new money, and their condition (keeping spending) is the ordinary kind a state may decline.
+**The one election.** Part B's state payment is part of health's HLT-7.17 election (redrafted December 2026, `DEC-2026-12-04-09`): a state elects the plan's takeover of its Medicaid costs, health and long-term care together, pays 90% of its former share and consents to collection by offset with interest. A state that declines keeps its Medicaid program for its Medicaid population and owes nothing. One mechanism, used everywhere (review-milestone F-1's lesson), now on the footing of a condition on new money rather than an untested direct obligation (sections 4 and 8). Part C's shares (FAM-2.08) are ordinary conditions on the child care and pre-K money; a declining state owes nothing. In 2030-34 the bridge's points are new money, and their condition (keeping spending) is the ordinary kind a state may decline.
 
-**What a state gains and gives up.** Long-term care: states give up running home care and nursing-home care, and pay half their current spending; in return the plan takes their share of growth and the new benefit. Child care: states run it and pay a fifth; a state that declines saves nothing (the obligation) and only gives up control of rates and providers.
+**What a state gains and gives up.** Long-term care: a state that joins under HLT-7.17's one election gives up running home care and nursing-home care and pays 90% of its current spending; in return the plan takes its share of growth and the new benefit, and the state keeps 10%. Child care: states run it and pay a fifth; a state that declines saves its share and gives up control of rates and providers, and HHS runs the program there at full federal cost (FAM-2.08, `DEC-2026-12-04-09`).
 
 ## 6. Rural delivery
 

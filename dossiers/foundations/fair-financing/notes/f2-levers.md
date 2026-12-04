@@ -81,7 +81,7 @@ D3, FY2030-39 average, $ a household a year:
 | 3. Leave contributions from January 2031 | +$15,837 | +$13,447 | +$10,852 | +$4,072 | −$70,676 |
 | Levers 2 and 3 together | +$15,830 | +$13,449 | +$10,862 | +$4,089 | −$70,648 |
 
-B3 (`DEC-2026-12-01-06`): working-age households without children in Q1-Q4 losing more than 2% of income (FY2030-39 average against FY2034-35 income; goal: no more than 10%), re-run with each lever's rows re-timed: booked 18.4%; 1. Exclusion cap from 2031 18.4%; 2. Carbon fee from 2031 18.2%; 3. Leave contributions from January 2031 18.2%; Levers 2 and 3 together 18.1%.
+B3 (`DEC-2026-12-01-06`): working-age households without children in Q1-Q4 losing more than 2% of income (FY2030-39 average against FY2034-35 income; goal: no more than 10%), re-run with each lever's rows re-timed: booked 18.4%; 1. Exclusion cap from 2031 18.4%; 2. Carbon fee from 2031 18.2%; 3. Leave contributions from January 2031 18.2%; Levers 2 and 3 together 18.1%. (These are on the 2% line in force when this note was written; since `DEC-2026-12-04-08` B3 is read at 3% of income, where the booked plan is at 9.6%: [household-distribution.md](household-distribution.md).)
 
 - **A2** (FY2040): unchanged by every lever (the leave rate is at its 1.10% ceiling in FY2040 either way).
 

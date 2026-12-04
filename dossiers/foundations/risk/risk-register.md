@@ -7,7 +7,7 @@ Role: every risk to the plan in one table, sized against the debt goal, with its
 ## How to read it
 
 - **12 risks.** 8 are sized; 4 wait on the work named beside them.
-- **3 of 12 have a backup that works without a new decision** ("in the law").
+- **2 of 12 have a backup that works without a new decision** ("in the law").
 - **Sizes are computed, not typed.** "The scenario app" means the same what-if case as the app, so the two cannot disagree. The others roll a yearly cost into debt the way the cost line does: interest at the model's marginal rate, with GDP and interest rates unchanged.
 - **Sizes are for one risk at a time** unless a row under "Risks that fail together" says otherwise.
 - **No probabilities.** The project has no basis for them. Rows are ranked by size.
@@ -18,7 +18,7 @@ Role: every risk to the plan in one table, sized against the debt goal, with its
 | ID | Risk | FY2040 cost, $B | FY2040 debt, points | FY2056 debt, points | Sized from | Backup | Standing |
 | --- | --- | ---: | ---: | ---: | --- | --- | --- |
 | RSK-03 | The states' payment into the health plan and long-term care is struck down | +771 | +9.6 | +37.5 | the scenario app | "Hold harmless" and conditions on other federal money | named only |
-| RSK-07 | Interest rates run one point above CBO's path from FY2035 | +535 | +3.7 | +22.6 | the scenario app | The rate-shock watch: a projection, then a plan to Congress (5-budget-process.md 3.5) | in the law |
+| RSK-07 | Interest rates run one point above CBO's path from FY2035 | +535 | +3.7 | +22.6 | the scenario app | The rate-shock watch: a projection, then a plan to Congress (5-budget-process.md 3.5) | named only |
 | RSK-04 | Revenue yields fall short together: the wage stack at the working elasticity and pre-2025 scores 10% low | +248 | +4.7 | +11.7 | the source's figures | None | none |
 | RSK-01 | Health's budget cap (D2) misses: the national health budget's savings never arrive | +249 | +1.2 | +10.0 | the scenario app | The base rate steps up, by about 1.1 points to cover FY2040 (G13) | in the law |
 | RSK-06 | The VAT (S15) and its rebate (S16) are never enacted | +186 | +1.9 | +8.0 | the scenario app | The base rate rises to about 4.5% (memo G23) | named only |
@@ -136,7 +136,7 @@ Rows that share a cause. The sum is the sized rows added up; it leaves out any i
 - **For households:** None directly.
 - **Fails together with:** RSK-10, RSK-12.
 - **Early sign:** The 10-year Treasury yield against CBO's projection.
-- **Backup plan:** The rate-shock watch: a projection, then a plan to Congress (5-budget-process.md 3.5). **Standing:** in the law. **Lands on:** a later Congress.
+- **Backup plan:** The rate-shock watch: a projection, then a plan to Congress (5-budget-process.md 3.5). **Standing:** named only. **Lands on:** a later Congress.
 - **Scenario-app case:** `rates`.
 - **Home:** `dossiers/foundations/fair-financing/notes/debt-gap-results.md`.
 
