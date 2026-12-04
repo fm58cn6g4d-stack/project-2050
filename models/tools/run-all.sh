@@ -129,6 +129,9 @@ PUBLIC_STORY_REPORT_ONLY=1 python3 "$TOOLS"/public-product/story/test_story.py 2
 echo "== 8e. registry (agenda, library catalog, charter IDs, evidence and provisions, references)"
 python3 "$ROOT"/models/registry/check.py
 python3 "$ROOT"/models/registry/test_registry.py 2>&1 | tail -1
+echo "== 8e1. rules in force (the decisions that govern now, on one page; a rule may not rest on a replaced decision)"
+python3 "$ROOT"/models/registry/test_rules_in_force.py 2>&1 | tail -1
+python3 "$ROOT"/models/registry/rules_in_force.py --out "$BUILD/rules-in-force.md"
 # Restatement check (charter/PLAN.md 4): a report, never a failure. Lists what each legacy file a dossier
 # replaces says that the dossier no longer does (models/registry/restatement.py; maps in dossiers/**/restatement.json).
 python3 "$ROOT"/models/registry/test_restatement.py 2>&1 | tail -1
@@ -195,6 +198,7 @@ OUT=(
   'debt-rules-of-thumb.csv|models/data/debt-rules-of-thumb.csv'
   'goals.csv|models/data/goals.csv'
   'risk-register.md|dossiers/foundations/risk/risk-register.md'
+  'rules-in-force.md|charter/rules-in-force.md'
   'recovery-budget-paths.csv|models/data/recovery-budget-paths.csv'
   'recovery-budget-audit.csv|legacy/sources/recovery-budget-audit.csv'
   'education-component-reconciliation.csv|legacy/sources/education-component-reconciliation.csv'

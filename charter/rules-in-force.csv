@@ -1,0 +1,24 @@
+topic,rule,decisions
+Goals and tests,Debt held by the public is under 100% of GDP by FY2056; 110% by FY2056 is a milestone on the way,DEC-2026-12-03-01
+Goals and tests,"The take-home headline is A2: the share of workers in the bottom four fifths who come out ahead, employer side counted. The all-workers reading is shown beside it, labeled secondary",DEC-2026-12-01-05;DEC-2026-12-03-06
+Goals and tests,"B3: by FY2035, no more than 10% of working-age households without children in the bottom four fifths lose more than 2% of income",DEC-2026-12-01-06
+Goals and tests,F2: every fifth below the top comes out ahead in every year from FY2030,DEC-2026-12-01-10
+Goals and tests,Every booked household charge and benefit is counted in the household test and the take-home test,DEC-2026-12-01-09
+Goals and tests,Six numeric outcome targets are set; the numbers are proposed by the lead for Espen's approval,DEC-2026-12-03-08
+Booking and reporting,"A booking that adds net cost names its offset in the same PR, or shows its debt cost and gets Espen's explicit OK. The debt account and the cost line carry this out (charter/STANDARDS.md, ""The debt goal"")",DEC-2026-12-03-02
+Booking and reporting,Every revenue source the plan has decided is booked wherever the models report it,DEC-2026-11-28-01
+Booking and reporting,"The whole-budget report shows the debt path two ways: as booked, and without the dedicated funds' surplus",DEC-2026-12-03-04
+Booking and reporting,Refundable credits are split on CBO's convention; nonrefundable credits booked as outlays become lower receipts at their next booking,DEC-2026-12-02-03;DEC-2026-12-02-04
+Booking and reporting,"Estimate what each goal costs, then choose priorities; booked costs, savings and revenue get a project-wide audit for estimation bias",DEC-2026-12-03-09
+Booking and reporting,Specify commitments and make uncertainty explicit: ask what decision a different answer would change,DEC-2026-11-10-07
+Risks and what-ifs,"The Senate rules change is assumed. A failed VAT, half pass-through, the states' payment struck and a missed health budget cap are what-if cases, not forecasts",DEC-2026-12-03-05
+Risks and what-ifs,"What A2 rests on is mapped with risks and backup plans (the risk register, dossiers/foundations/risk/)",DEC-2026-12-03-06
+Risks and what-ifs,The states' payment gets a legal and fiscal re-check; who pays if it is struck is re-decided after it,DEC-2026-12-03-07
+Risks and what-ifs,"Inflation risk is carried in the workforce model, the scenario app and the risk register",DEC-2026-12-03-12
+Risks and what-ifs,A workforce and real-resource model sizes workers and agency staff by year across the plan,DEC-2026-12-03-10
+How sessions work,"Only the lead edits the progress board; workers write ""For the board"" in their PR",DEC-2026-11-12-03
+How sessions work,"PRs merge one at a time, in an order the lead sets; a worker pushes only at its turn",DEC-2026-11-14-04
+How sessions work,"Ask Espen for the label only when the head is final, current with main and approved by the reviewer",DEC-2026-11-12-04
+How sessions work,"When an approved PR needs a fix pushed, Espen gives the go-ahead in the author's own session",DEC-2026-12-02-07
+How sessions work,A reviewer handover clears outstanding change requests under the old reviewer's ID,DEC-2026-11-14-05
+How sessions work,"Choose the lightest model that does each step well, and the strongest where care matters",DEC-2026-10-28-05
