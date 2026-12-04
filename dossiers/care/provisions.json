@@ -268,9 +268,10 @@
   "agenda": "HLT-7",
   "status": "decided (DEC-2026-11-10-11)",
   "decisions": [
-   "DEC-2026-11-10-11"
+   "DEC-2026-11-10-11",
+   "DEC-2026-12-04-09"
   ],
-  "parameters": "Wave 1, January 1, 2031: the uninsured, the individual market and every child under 19, plus Medicare at 60 (HLT-2.04). Wave 2, 2033-35: Medicaid and CHIP enrollees and employer groups together, required, in three cohorts on January 1 of 2033, 2034 and 2035 (working choice: about a third of each group a year; Medicaid by state, employer groups by firm size, smallest firms first). Endpoint, January 1, 2035: everyone else, including today's Medicare enrollees, FEHB enrollees and any group not yet moved. Each date takes effect unless Congress votes to delay it; HHS publishes a readiness report within nine months of enactment for wave 1 and 18 months before each later date (a published count, not a gate)",
+  "parameters": "Wave 1, January 1, 2031: the uninsured, the individual market and every child under 19, plus Medicare at 60 (HLT-2.04). Wave 2, 2033-35: Medicaid and CHIP enrollees and employer groups together, required, in three cohorts on January 1 of 2033, 2034 and 2035 (working choice: about a third of each group a year; Medicaid by state, employer groups by firm size, smallest firms first). Endpoint, January 1, 2035: everyone else, including today's Medicare enrollees, FEHB enrollees and any group not yet moved. Medicaid and CHIP enrollees move in their state's cohort only if the state has joined under HLT-7.17's election (DEC-2026-12-04-09); in a state that has not, they stay on Medicaid until it joins. Each date takes effect unless Congress votes to delay it; HHS publishes a readiness report within nine months of enactment for wave 1 and 18 months before each later date (a published count, not a gate)",
   "eligibility": "Wave 1: the uninsured, the individual market, every child under 19 and people 60 to 64 (HLT-2.04); wave 2: Medicaid and CHIP enrollees and employer groups in three cohorts; endpoint: everyone else, including Medicare and FEHB enrollees",
   "vehicle": [
    {
@@ -324,9 +325,10 @@
   "agenda": "HLT-7",
   "status": "decided in substance (point 3, DEC-2026-11-10-09: every resident); the wave and the share are working choices",
   "decisions": [
-   "DEC-2026-11-10-09"
+   "DEC-2026-11-10-09",
+   "DEC-2026-12-04-09"
   ],
-  "parameters": "Residents of Puerto Rico, Guam, the U.S. Virgin Islands, the Northern Mariana Islands and American Samoa are residents under HLT-7.01 and are entitled on the same dates: the uninsured, the individual market and children in wave 1 (2031); Medicaid enrollees in wave 2's first cohort (2033, working choice: their programs are the smallest and run on capped allotments); employer groups by firm size with the rest of wave 2; Medicare enrollees at the endpoint. Each territory pays the fund the same share as a state under HLT-7.17 (half of its own current Medicaid spending for the people who move), which is small because federal Medicaid money there is capped; the cap and the territories' separate matching rate end for the care that moves",
+  "parameters": "Residents of Puerto Rico, Guam, the U.S. Virgin Islands, the Northern Mariana Islands and American Samoa are residents under HLT-7.01 and are entitled on the same dates: the uninsured, the individual market and children in wave 1 (2031); Medicaid enrollees in wave 2's first cohort (2033, working choice: their programs are the smallest and run on capped allotments); employer groups by firm size with the rest of wave 2; Medicare enrollees at the endpoint. Each territory elects and pays as a state does under HLT-7.17 (if it joins, 90% of its own current Medicaid spending for the people who move, DEC-2026-12-04-09), which is small because federal Medicaid money there is capped; the cap and the territories' separate matching rate end for the care that moves",
   "eligibility": "Residents of Puerto Rico, Guam, the U.S. Virgin Islands, the Northern Mariana Islands and American Samoa (about 3.5 million people)",
   "vehicle": [
    {
