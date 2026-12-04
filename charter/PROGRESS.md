@@ -2,7 +2,7 @@
 
 Role: the live status of the plan (`charter/PLAN.md`, section 6): who is working, what is in motion, where each dossier stands, what comes next, known gaps and open questions for Espen. Only the lead edits it, folding in the "For the board" notes from workers' PRs (`DEC-2026-11-12-03`). Status: current. It holds no history: finished work is in Git and the PRs, decisions are in `charter/decisions.md`, and rules are in `charter/STANDARDS.md`.
 
-Updated December 3, 2026 by the outgoing Claude lead `session_01UQzgBuUdwPQcHRttN1FE4N` at the handover to its successor (see "Lead handoff (December 3)"). The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted.
+Updated December 4, 2026 by the Claude lead `session_01UQzgBvJmt1jGqGGnjevmk7` (see "Lead picture (December 4)"). The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted.
 
 ## Standing sessions
 
@@ -47,6 +47,13 @@ Updated December 3, 2026 by the outgoing Claude lead `session_01UQzgBuUdwPQcHRtt
 
 ## In motion
 
+- **Lead picture (December 4, about 07:00 UTC; lead `session_01UQzgBvJmt1jGqGGnjevmk7`).**
+  - **Merged December 3-4, one at a time:** #565, #566, #567, #569, #570, #571, #572, #573 (tier 3, the debt account and the cost-to-the-goals line), #575 (MOD-delivery stage 2), #574 (scenario app v1, https://claude.ai/artifact/WeraJcj2PJZSpvWSz3qgva). #576 (the states' payment hook designs) is in review.
+  - **The whole budget:** unchanged by these merges. FY2040 overall deficit $2,303.8B (4.25% of GDP); public debt 113.5% of GDP in FY2056 against the goal of under 100% (`DEC-2026-12-03-01`).
+  - **Espen's answers December 3-4:** `DEC-2026-12-04-01` to `-11` (this round). Cushions withdrawn and the 75-year test kept (`-01`); numeric targets set (`-07`, `charter/outcomes.md`); B3's line moved to 3% (`-08`; model change still to do); the states' payment corrected to about $771B with hook (d) (`-09`).
+  - **Active sessions** (cap 5 this week, `DEC-2026-12-04-05`): reviewer `session_01UQzgBwHy3UhanMGa3GZNFY`; Fable 2b `session_01UQzgBu7vFUnGrzBJe8RrXA` (stage 2 built on `claude/fable-2b-stage2`, tier 3, waits for its slot; open review note on `claude/fable-open-review`, no PR); delivery stages `session_01UQzgBwTK82ZdaxQWFzMRvU` (#577, stages 3-5, draft, with ten recommended plan edits for Espen); states' payment `session_01UQzgBwEUx1ayh841b6v8CN` (#576; next the tier-3 design PR amending HLT-7.17, HLT-9.09 and FAM-2.08); scenario app `session_01UQzgBwh857BKLbBB5ibiHr` (done with #574; next on its line, Fable 2b's critique, then R24.4b).
+  - **Merge line:** #576, then #577, then Fable 2b stage 2 (tier 3), then this round's PR (tier 3), then the B3 3% model change.
+  - **Waiting on Espen:** the label on this PR and on Fable 2b stage 2; the ten delivery-capacity plan edits (#577); Fable's open review (`dossiers/foundations/notes/fable-open-review.md` on `claude/fable-open-review`).
 - **Lead handoff (December 3, about 18:00 UTC).** The outgoing lead `session_01UQzgBuUdwPQcHRttN1FE4N` hands over to `session_01UQzgBvJmt1jGqGGnjevmk7` at Espen's request ("after you record all this and get the queue of next steps set up pls start a new lead and hand over").
   - **Where we are in the plan:** the pause for the Fable review, between the queued bookings (#562, merged) and the next big builds (R24.4, R03, R07–R17, stage H). Fable session 1 (assessment) is done (#564, `dossiers/foundations/notes/fable-review-1-findings.md`). Espen's reactions and decision-sheet answers are `DEC-2026-12-03-01` to `-12` (this PR; `-12` is inflation risk). Session 2 is split: 2a (Fable) is running; 2b (Fable, tools and process) follows the Opus drafts. The order is "Next, in order" below.
   - **The whole budget on main (after #562):** FY2040 overall deficit $2,303.8B (4.25% of GDP), primary balance +$139.1B; public debt 116.05% of GDP in FY2040 and 113.50% in FY2056, against the new goal of under 100% by FY2056 (`DEC-2026-12-03-01`). The general fund's incremental margin is a separate measure (FY2030 −$50.9B; short in FY2035-39), never a surplus. F2 thinnest Q4 FY2030 +$133; B3 18.1%; A2 81.6%.
