@@ -16,7 +16,7 @@ All three rest on survey households (CPS 2026) projected forward, not tax record
 | Option | Decision | What it does now |
 | --- | --- | --- |
 | A | **A2** (`DEC-2026-12-01-05`) | The take-home headline is Q1-Q4 workers with the employer side and the plan's cash items: **81.6% ahead** in FY2040. The old all-workers reading (57.2%) stays as a secondary line. |
-| B | **B3, as a goal** (`-06`) | Proposed threshold: no more than 10% of working-age households without children in Q1-Q4 lose more than 2% of income by FY2035. Today 18.1% do. R12 (earlier help for childless workers) prices it; later dossiers are expected to close part of the gap. |
+| B | **B3, as a goal** (`-06`) | Proposed threshold: no more than 10% of working-age households without children in Q1-Q4 lose more than 2% of income by FY2035. Today 18.1% do. R12 (earlier help for childless workers) prices it; later dossiers are expected to close part of the gap. **Since December 4 the line is 3% of income** (`DEC-2026-12-04-08`: "move B3's line to 3%"): on it 9.6% lose more, so the 10% goal is met on the FY2030-39 average. |
 | C | **C1 with a narrow C2, booked** (`-07`) | The transition credit extends to working Medicare enrollees: $10.0B in FY2035, $21.9B in FY2040, none in FY2030. Their A2 average moves from −$278 to +$1,380. |
 | D | **D3, booked** (`-08`) | No health contribution to 200% of poverty, the full rate from 300%: $26.7B in FY2040. Of the 200-250% Medicaid/CHIP workers, 75.8% are ahead on the booked test (26.7% before). |
 | E | **Yes, a standard** (`-09`) | D3 and the take-home test count every booked charge and benefit. D3 now carries the SS-7.01 fallback, paid leave as booked, housing stage 2 and the states' long-term care payment, with the other lines R04 found. |
@@ -35,7 +35,7 @@ Two other December 1 answers are booked with these: paid leave's benefit ramp by
    - The household test counts every benefit as well (child care, services). On that test, most households are well ahead.
 
 3. **Working-age households without children are the group most likely to come out behind.**
-   - In Q1-Q4, 38.1% of them lose and 18.1% lose more than 2% of income.
+   - In Q1-Q4, 38.1% of them lose and 18.1% lose more than 2% of income; 9.6% lose more than 3%, B3's line since `DEC-2026-12-04-08`.
    - For families with children the figures are 2.4% and 0.6%; for retirees, 2.7% and 1.1%.
    - The reason: these households pay the contributions and the VAT but get few of the benefits aimed at children, care and old age. B3's goal is set on this group.
 
@@ -62,7 +62,7 @@ Two other December 1 answers are booked with these: paid leave's benefit ramp by
 
 ## Options still open (not booked)
 
-- **B3's lever.** R12, earlier help for childless workers, sized to the 10% goal. Not yet priced.
+- **B3's lever.** On the 3% line (`DEC-2026-12-04-08`) the booked plan meets the 10% goal (9.6%), so no lever is needed on the FY2030-39 average. R12, earlier help for childless workers, was sized on the old 2% line; its options are in [memo B3-levers](../memos/B3-levers.md).
 - **F2's levers: decided.** Espen chose the carbon fee and leave contributions from January 2031 (December 2, `DEC-2026-12-02-05`), now booked; the pricing of all three is kept in [f2-levers.md](f2-levers.md).
 - **D3's fine-tuning.** Espen may return to the exemption's parameters (Espen, December 1: "we will maybe return to fine tune this later").
 - **The wider C2** (the individual market): not chosen; it can be priced alongside R12.
