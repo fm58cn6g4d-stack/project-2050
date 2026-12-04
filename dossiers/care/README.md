@@ -66,5 +66,5 @@ From `dossiers/shared-rules.md`; proposed in the design section, never overwritt
 3. **Part B, long-term care:** memos 6-9 and points 1-10, decided (`DEC-2026-11-11-02`).
 4. **Part C, child care and pre-K:** memos 10-13, points 1-10 and the pre-K seam, decided (`DEC-2026-11-11-03`).
 5. **Part D, the care workforce:** memos 14-16 and points 1-9, decided (`DEC-2026-11-11-04`).
-6. **Care's cost options:** memo 17, decided November 11 (`DEC-2026-11-11-06`), including that a state that declines child care or pre-K still owes its share (`memos/17-cost-options.md`).
+6. **Care's cost options:** memo 17, decided November 11 (`DEC-2026-11-11-06`), including that a state that declines child care or pre-K still owes its share (`memos/17-cost-options.md`); that obligation was dropped on December 4, 2026 (`DEC-2026-12-04-09`, FAM-2.08).
 7. **People with no immigration status:** health and long-term care cover people with lawful or registered status, decided (`DEC-2026-11-12-19`, `DEC-2026-11-13-01`); hospitals' uncompensated-care payment for the emergency care of people the plan doesn't cover, decided (`DEC-2026-11-13-02`). Left to the specification: that payment's vehicle and formula (`6-cost.md`, part 2b).

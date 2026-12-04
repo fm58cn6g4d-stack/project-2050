@@ -30,7 +30,7 @@ What the plan needs:
 - **Enrollment from records, not applications**, so volume is a data-matching task, not a paperwork task.
 - **Readiness reports** (HLT-7.03): HHS publishes, 18 months before each date, what is built, what is tested and what is behind. They are published counts with a review trigger, not gates: a date moves only if Congress votes to move it.
 
-**The largest loads.** Wave 1 moves the uninsured, the individual market and every child at once. On the coverage model's 2032 inputs that is about 37 million uninsured under current law (fewer after restoration), 20 million in the individual market and about 37 million children with employer coverage [EV-CAR-051], plus children in Medicaid and CHIP. That is several times Medicare's 1966 launch. The endpoint then moves today's 71 million Medicare enrollees and the last third of Medicaid and employer groups [EV-CAR-051]. Medicare enrollees are already in CMS's own systems, which makes that load smaller than its size. Section 8 names wave 1's size as a risk and says what would slow it.
+**The largest loads.** Wave 1 moves the uninsured, the individual market and every child at once. On the coverage model's 2032 inputs that is about 37 million uninsured under current law (fewer after restoration), 20 million in the individual market and about 37 million children with employer coverage [EV-CAR-051], plus children in Medicaid and CHIP in the states that have joined under HLT-7.17's election (`DEC-2026-12-04-09`). That is several times Medicare's 1966 launch. The endpoint then moves today's 71 million Medicare enrollees and the last third of Medicaid and employer groups [EV-CAR-051]. Medicare enrollees are already in CMS's own systems, which makes that load smaller than its size. Section 8 names wave 1's size as a risk and says what would slow it.
 
 ## 3. Timeline
 
@@ -69,7 +69,7 @@ What the plan needs:
 | Period | What states do |
 | --- | --- |
 | 2029-30 | Run restored Medicaid (HLT-1.01 to 1.03) |
-| 2031 | Their children move into the plan; Medicaid continues for adults until their cohort |
+| 2031 | *If it has joined under HLT-7.17's election (made before wave 1, `DEC-2026-12-04-09`):* its Medicaid and CHIP children move into the plan, and Medicaid continues for adults until their cohort. *If it has not:* its Medicaid and CHIP enrollees, children included, stay where they are until it joins |
 | Their cohort (2033, 2034 or 2035; the territories in 2033) | *If it has joined under HLT-7.17's election:* Medicaid's acute care moves to the plan and the state or territory starts paying 90% of its share (HLT-7.17, 7.28; `DEC-2026-12-04-09`). *If it has not:* it keeps running Medicaid for its Medicaid population and may join at the start of any later year |
 | From then | Long-term care stays in Medicaid until part B decides (HLT-7.07); insurance regulators oversee supplemental coverage and Medigap (HLT-2.02, 7.23) |
 
