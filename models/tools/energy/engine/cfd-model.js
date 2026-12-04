@@ -175,7 +175,7 @@ const CFD = (() => {
   function dispatch0(S, G, P, w, y) {
     const windE = S.windE, solE = S.solE, nucE = S.nuc * w.cf.nuc * 8.76;
     const storE = S.storE || S.stor * 4, dur = storE / S.stor, storShift = storE * 0.365, stC = Math.min(0.85, 0.6 + 0.05 * (dur - 4)); // TWh/yr shifted; longer batteries shift more and count for more at the peak
-    const vs = (windE + solE) / G, thr = 0.42 + w.pmCurt * (S.phi || 0) + w.gpCurt * (S.gp || 0) + w.gsCurt * (S.gs || 0) + Math.min(Math.min(0.2, 0.13 * dur / 4), 3 * storShift / G);
+    const vs = (windE + solE) / G, thr = (w.curtThr != null ? w.curtThr : 0.42) + w.pmCurt * (S.phi || 0) + w.gpCurt * (S.gp || 0) + w.gsCurt * (S.gs || 0) + Math.min(Math.min(0.2, 0.13 * dur / 4), 3 * storShift / G);
     const curt = clamp(w.curtSlope * (vs - thr), 0, 0.5);
     const vre = (windE + solE) * (1 - curt);
     const R = Math.max(0, G - nucE - (w.hydroOther + (S.hyd || 0)) - vre), avg = R / 8.76;
@@ -244,7 +244,7 @@ const CFD = (() => {
 
       const credPower = credNext;
       // M4 (BAAJA paths): permitPath, a year-by-year share of the permitting law's full effect, overrides the four-year ramp from permitYear; gridStart and gridRamp move the grid program's start (default 2031 over six years)
-      const phi = pol.permitPath ? clamp(pol.permitPath(y), 0, 1) : pol.permitYear ? clamp((y - pol.permitYear) / 4, 0, 1) : 0; S.phi = phi; S.gp = pol.grid ? clamp((y - (pol.gridStart || 2031)) / (pol.gridRamp || 6), 0, 1) : 0; S.gs = pol.gridStatute ? clamp((y - 2030) / 4, 0, 1) : 0; S.q45End = pol.credits ? 2045 : 2035; // current law: construction must start by end-2032, so plants online by about 2035; the credit bill extends it ten years
+      const phi = pol.permitPath ? clamp(pol.permitPath(y), 0, 1) : pol.permitYear ? clamp((y - pol.permitYear) / 4, 0, 1) : 0; S.phi = phi; S.gp = pol.grid ? (pol.gridLines ? clamp((y - (pol.gridLines - 1)) / 3, 0, 1) : clamp((y - (pol.gridStart || 2031)) / (pol.gridRamp || 6), 0, 1)) : 0; S.gs = pol.gridStatute ? clamp((y - 2030) / 4, 0, 1) : 0; S.q45End = pol.credits ? 2045 : 2035; // current law: construction must start by end-2032, so plants online by about 2035; the credit bill extends it ten years
       const crOn = pol.credits && y >= 2030, cy = y - (2030 + w.crYears), crCons = !crOn ? 0 : cy < 0 ? 1 : cy === 0 ? 0.75 : cy === 1 ? 0.5 : 0, // consumer credits: ten years, then 75% and 50%
          crPow = crOn && (y < 2032 || powerPrev > w.crPowerTrigger); // IRA phase-out: power CO2 at 25% of 2022
       const erode = Math.pow(1.025, -(y - 2029)); credCost = 0;
@@ -480,6 +480,10 @@ const CFD = (() => {
       const wantW = Math.max(nn <= 2 ? w.pipeline.wind : w.floor.wind * pmF, (need * ws[1] / wsum + dWd) / (w.cf.newWind * 8.76));
       // what can actually be built: mature projects, industry capacity, grid access
       const gp = pol.grid ? clamp((y + 1 - (pol.gridStart ? pol.gridStart - 1 : 2029)) / 3, 0, 1) : 0; // M4 (BAAJA paths): gridStart, when set, also moves the builder's transmission ramp (default from 2029 over three years)
+      // 0.2.1 (gridLines): the year the builder's first new lines carry power (the delivery model's line_arrival). When set, the builder's
+      // transmission growth (gpTx) and its curtailment relief (gpCurt, above) start with those lines, a third in that year and all of it two
+      // years on; its connection access in existing rights-of-way (gpRecon: reconductoring and upgrades) still starts with the builder.
+      const gpL = pol.grid && pol.gridLines ? clamp((y + 1 - (pol.gridLines - 1)) / 3, 0, 1) : gp;
       // M4 (option 2, txDemand): demand-responsive transmission. Without it, the permitting law adds a fixed pmTx points to the growth target.
       // With it, the law's addition is a response to four pressures, normalized to about 1 at a strong signal: the backlog of wind and solar
       // waiting for connection (years of connections, against its first-year level), curtailment above 2%, electricity growth above 1% a year,
@@ -491,7 +495,7 @@ const CFD = (() => {
         const pq = Math.max(0, backlog / txQ0 - 1), pc = Math.max(0, d.curtNet - 0.02) / 0.05, pl = Math.max(0, 100 * need / G - 1), ps = pol.ces ? (S.cesL || 0) / w.cesAcp : 0;
         txPull = { q: pq, c: pc, l: pl, s: ps, all: D.wq * pq + D.wc * pc + D.wl * pl + D.ws * ps };
         txAdd = (D.r0 + (D.r1 - D.r0) * phi) * (1 - Math.exp(-txPull.all)); }
-      tx += w.txLag * (w.txBase + txAdd + (crNext ? w.crTx : 0) + (Pe > 1 ? w.feeTx : 0) + w.gpTx * gp + w.gsTx * (S.gs || 0) - tx);
+      tx += w.txLag * (w.txBase + txAdd + (crNext ? w.crTx : 0) + (Pe > 1 ? w.feeTx : 0) + w.gpTx * gpL + w.gsTx * (S.gs || 0) - tx);
       if (w.txDemand && w.txDemand.capTx) { const c = w.txDemand.capTx[String(y + 1)]; if (c != null) tx = Math.min(tx, c); }
       let T = w.icTime - w.pmIc * phi; const at = w.attr - w.pmAttr * phi;
       // M4 (demand response): icCong, interconnection studies slow as the queue grows against the grid's yearly connections (LBNL: 22 months
@@ -499,14 +503,20 @@ const CFD = (() => {
       if (w.icCong) { const C = w.icCong, b = (PS + PW) / Math.max(1, bld.grid || grid0());
         if (icB0 === null) icB0 = b;
         T *= Math.min(C.max, 1 + C.k * (1 - C.kPhi * phi) * Math.max(0, b / icB0 - 1)); }
-      const readyS = PS / T * (1 - at), readyW = PW / T * (1 - at);
+      // 0.2.1 (siteShare): the share of otherwise-ready projects that can find a site, by year. The engine's attrition (attr, from LBNL's
+      // developer survey) already holds today's siting losses, so the table acts on the pool of ready projects relative to its first year:
+      // siting reform lets more of the queue reach construction. It does not scale the build ceiling (crews and equipment move to the
+      // projects that have sites).
+      const sT = w.siteShare, sK = sT ? Object.keys(sT).map(Number).sort((a, b) => a - b) : null, sAt = yy => sT[String(Math.max(sK[0], Math.min(yy, sK[sK.length - 1])))],
+        site = sT ? sAt(y + 1) / sAt(sK[0]) : 1;
+      const readyS = PS / T * (1 - at) * site, readyW = PW / T * (1 - at) * site;
       const grid = w.gridBase + w.gridPerPt * tx + w.gridRetire * ret + w.gpRecon * gp;
       // scarce grid connections are shared in proportion to the energy each technology would deliver; unused share passes to the other
       const eW = wantW * w.cf.newWind, eS = wantS * w.cf.newSolar;
       let mW = Math.min(wantW, readyW, KW, grid * eW / (eW + eS)), mS = Math.min(wantS, readyS, KS, grid - mW);
       mW = Math.min(wantW, readyW, KW, grid - mS);
-      // M4 (demand response): vreCap, the most wind and solar that can be connected in a year (GW, by year): crews, cranes and
-      // equipment, the delivery model's physical limit grown at an assumed pace from the 2025 record. Both shrink in proportion.
+      // M4 (demand response): vreCap, the most wind and solar that can be connected in a year (GW, by year): what equipment supply and the
+      // workforce support (demand_response.csv). Both shrink in proportion.
       if (w.vreCap) { const cap = w.vreCap[String(y + 1)]; if (cap != null && mS + mW > cap) { const f = cap / (mS + mW); mS *= f; mW *= f; } }
       bld = { want: wantS + wantW, ready: readyS + readyW, grid, industry: KS + KW, built: mS + mW, tx, pull: txPull };
       PS += wantS * 1.2 / (1 - at) - mS / (1 - at) - w.withdraw * PS; PW += wantW * 1.2 / (1 - at) - mW / (1 - at) - w.withdraw * PW;
@@ -543,7 +553,8 @@ const CFD = (() => {
       // M4 (demand response): stCurt, storage built with solar rises when wind and solar output is wasted (above c0, a times each 5 points, to max)
       const stR = w.stCurt ? Math.min(w.stCurt.max, 0.35 * (1 + w.stCurt.a * Math.max(0, d.curtNet - w.stCurt.c0) / 0.05)) : 0.35;
       let mSt = mS * stR * durF0 / durF, mCT = 0; // the same spending buys more storage when it is cheaper
-      const peakN = (G * (1 + w.loadGrowth)) / 8.76 * 1.5, credS2 = clamp(0.35 - 1.2 * d.solShare, 0.04, 0.35);
+      // 0.2.1: with dcLoad, next year's peak counts next year's data-center growth too (it is not in loadGrowth), so firm capacity is planned for the load that is coming
+      const peakN = (G * (1 + w.loadGrowth) + (w.dcLoad ? Math.max(0, dcAt(y + 1) - dcAt(y)) : 0)) / 8.76 * 1.5, credS2 = clamp(0.35 - 1.2 * d.solShare, 0.04, 0.35);
       const firmN = S.nuc * w.cf.nuc + (w.hydroOther + (S.hyd || 0)) / 8.76 + S.coal * 0.8 + S.cc * 0.87 + S.ct * 0.9 + S.ccs * 0.85 + (S.coalR || 0) * 0.8 + (S.gasR || 0) * 0.87 + S.wind * 0.12 + S.solar * credS2 + S.stor * d.stC + mSt * stCN + S.ldes * 0.9;
       const short = Math.max(0, peakN * 1.13 - firmN);
       if (short > 0) { const kCT = (w.capex.ct * w.fcr + w.fom.ct + 0.08 * 8.76 * Pe * 10.5 * EF.gas) / 0.9, kSt = (cSt * durF * w.fcr + w.fom.stor) / stCN, sh = logistic((kSt - kCT) / 12); mCT = Math.min(short * sh / 0.9, Math.max(0, gasK - mCC)); mSt += (short - mCT * 0.9) / stCN; } // turbines beyond the supply limit are replaced by storage

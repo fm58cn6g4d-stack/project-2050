@@ -2,6 +2,19 @@
 
 Role: the version history of `MOD-energy`, newest first, under the rule in `models/schema/README.md` ("Versions"). Status: current. The model's results of record (`results.json`) carry no results header yet, so the toolkit check cannot read their version (`rc_versioned` fails, as before); this file starts the record.
 
+## 0.2.1 (2026-12-04)
+
+The Fable review of 0.2.0 (`dossiers/foundations/notes/fable-energy-review.md`). Results of record unchanged (only the engine's code hash); every change below is in the demand world's options and the BAAJA runs.
+
+- **Fixed: siting was counted twice, and the 2026 ceiling sat below the measured build.** 0.2.0 cut the wind and solar ceiling by a siting share (85% rising to 93%). The engine's attrition (`attr`, a third of queue projects, from the same LBNL survey) already holds siting losses, and the pool of ready projects is two to four times the ceiling in every year from 2029, so crews and equipment are never idle for want of a sited project. The result was a 2026 ceiling of 38.6 GW; EIA's inventory shows 28.8 GW built in January-October 2026, heading for 41-49 GW. The ceiling is now the smaller of equipment and workforce alone (46 GW in 2026). Siting acts on the pool of ready projects (new engine option `siteShare`).
+- **Fixed: productivity counted only from 2030.** The workforce path added 3% a year of productivity from 2030 but none in 2026-29. It now counts in both periods (7% headcount plus 3%: 10% a year, range 6-14%). IREC: solar jobs rose 12% over 2019-24 while yearly installations rose 286%.
+- **Updated: data centers follow LBNL's 2025 update** (June 2026): 192 TWh in 2024, 464 in 2028, 649 in 2030 (range 521-843), then the assumed growth. 0.2.0 used the 2024 report's range and reached 527 TWh in 2030, now LBNL's low end. About 47 GW more average load in 2030 than in 2025 (0.2.0: 31 GW).
+- **Fixed: the builder's new lines credited before they exist.** New policy option `gridLines` (the delivery model's first-line year): the builder's transmission growth and curtailment relief wait for it; its connection access in existing rights-of-way still starts with the builder. Used in every BAAJA case. The results of record still credit the lines early (about 0.8 points of 2035 clean power in a hand-set run); changing that would move the booking, so it is flagged, not changed.
+- **Fixed: next year's peak left out data-center growth** when planning firm capacity (`dcLoad` only). Small effect.
+- **New sensitivity option `curtThr`:** the wind and solar share at which output starts to be wasted (default 0.42). The engine is one region and shows no curtailment until about a 60-70% share with its storage; CAISO, ERCOT and SPP already curtail 4-10% at shares near 35%.
+- **New checks:** the 2026 ceiling against EIA's measured build (`ws_2026_jan_oct`, `ws_jan_oct_share` in `demand_response.csv`), and tests for each change. Reference cases keep 0.2.0's forms visible in `baaja_results.md`.
+- **Results:** the plan's 2035 clean power is 73% on both paths (0.2.0: 69%), 95% in 2040, with 80% reached in 2037. Step by step: 69% as built; 67% with LBNL's update alone; 70% with siting out of the ceiling; 73% with productivity from 2026. Range 64-79% as the build constraints move, 67-80% as data-center load moves. The standard's payments are about $118 billion over FY2030-39 (booked: $163 billion; 0.2.0: $193 billion). Nothing is booked.
+
 ## 0.2.0 (2026-12-04)
 
 - **The demand world** (the lead's brief of December 4, at Espen's request: "more responsive to demand in general, for transmission and more"). Six engine options, each off by default, so the results of record do not move. Each has its inputs in a file, a labeled basis, a validation source and a test (`test_energy.py`). The design note is `dossiers/foundations/notes/energy-demand-response.md`.

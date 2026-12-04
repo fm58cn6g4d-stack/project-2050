@@ -183,9 +183,10 @@ csv_rows = list(__import__("csv").DictReader(open(os.path.join(HERE, "demand_res
 ok("demand_response.csv: every row has a basis, and low <= value <= high (or the reverse for negative elasticities)",
    all(r["basis"].strip() and (float(r["low"]) <= float(r["value"]) <= float(r["high"]) or float(r["low"]) >= float(r["value"]) >= float(r["high"])) for r in csv_rows))
 dc = BR.dc_load()
-ok("data centers: 2023 and 2028 are LBNL's (176 TWh; 325-580, central 452)", abs(dc["2023"] - 176) < 0.01 and abs(dc["2028"] - 452) < 0.01)
-ok("data centers: 2030 adds 30-60 GW of average load over 2025 (Grid Strategies: about 65 GW by 2030, likely overstated)",
-   30 <= (dc["2030"] - dc["2025"]) / 8.76 <= 60, f"{(dc['2030'] - dc['2025']) / 8.76:.0f} GW")
+ok("data centers: 2024, 2028 and 2030 are LBNL's 2025 update (192 TWh; reference 464 and 649)", abs(dc["2024"] - 192) < 0.01 and abs(dc["2028"] - 464) < 0.01 and abs(dc["2030"] - 649) < 0.01)
+ok("data centers: 2030 adds 30-65 GW of average load over 2025 (Grid Strategies: analysts about 65 GW by 2030, utilities' 90 GW likely overstated)",
+   30 <= (dc["2030"] - dc["2025"]) / 8.76 <= 65, f"{(dc['2030'] - dc['2025']) / 8.76:.0f} GW")
+ok("data centers: the low and high paths bracket the central one in every year", all(BR.dc_load("low")[y] <= dc[y] <= BR.dc_load("high")[y] for y in dc))
 L_, _o = m.scenarios()
 _base, _dec = L_[0][2], L_[-1][2]
 _stat = {str(y): v for y, v in BR.B.statutory_path().items()}
@@ -206,8 +207,30 @@ oc = _run([dict(id="a", policy=dict(_base), price=None)], W)["a"]
 oc_k = _run([dict(id="a", policy=dict(_base), price=None)], dict(W, icCong=dict(W["icCong"], k=0.0)))["a"]
 ok("queue congestion: slower studies never connect more projects from the queue (current law, where the queue binds)",
    all(oc[y]["build"]["ready"] <= oc_k[y]["build"]["ready"] + 1e-6 for y in range(2027, 2051)))
+# --- 0.2.1 (the Fable review): the ceiling against the measured 2026 build; siting on the pool of ready projects; the builder's new-line
+# terms waiting for its first lines; next year's peak with data centers
+cap26, m26 = BR.vre_cap()["2026"], BR.dv("ws_2026_jan_oct")
+ok("build ceiling: 2026's ceiling is not below the measured 2026 build (EIA-860M: 28.8 GW in January-October, 59-70% of a year) and not far above it",
+   m26 / BR.dv("ws_jan_oct_share", "high") <= cap26 <= 1.1 * m26 / BR.dv("ws_jan_oct_share", "low"), f"{cap26:.1f} GW against {m26 / BR.dv('ws_jan_oct_share', 'high'):.1f}-{m26 / BR.dv('ws_jan_oct_share', 'low'):.1f}")
+ok("build ceiling: 0.2.0's form (cut by the siting share) sat below the measured 2026 pace", BR.vre_cap("value", 0, True, 0.07)["2026"] < m26 / BR.dv("ws_jan_oct_share", "high"))
+ok("build ceiling: the siting share is not in the ceiling", BR.vre_cap()["2026"] == round(min(BR.dv("cap_equip_2025") * (1 + BR.dv("cap_equip_growth_2026_28")), BR.dv("cap_work_2025") * (1 + BR.dv("cap_work_growth_2026_29"))), 3))
+ok("build ceiling: the central case never builds more than the ceiling", all(o[y]["build"]["built"] <= W["vreCap"][str(y)] + 1e-6 for y in range(2026, 2051)))
+oc_s = _run([dict(id="a", policy=dict(_base), price=None)], dict(W, siteShare=None))["a"]
+ok("siting: a rising siting share never leaves fewer ready projects (current law), and the first year is unchanged",
+   all(oc[y]["build"]["ready"] >= oc_s[y]["build"]["ready"] - 1e-6 for y in range(2027, 2051)) and abs(oc[2026]["build"]["ready"] - oc_s[2026]["build"]["ready"]) / oc_s[2026]["build"]["ready"] < 0.02)
+_hand = dict(BR.OFF, pmTx=2.0)
+h_a = _run([dict(id="a", policy=dict(_dec, permitPath=_stat, gridStart=2031), price=m.PRICE)], _hand)["a"]
+h_b = _run([dict(id="a", policy=dict(_dec, permitPath=_stat, gridStart=2031, gridLines=2038), price=m.PRICE)], _hand)["a"]
+ok("builder's lines: with gridLines, transmission growth before the lines arrive is never higher, and converges once they are in (hand-set run)",
+   all(h_b[y]["build"]["tx"] <= h_a[y]["build"]["tx"] + 1e-9 for y in range(2026, 2051)) and h_b[2033]["build"]["tx"] < h_a[2033]["build"]["tx"] and abs(h_b[2050]["build"]["tx"] - h_a[2050]["build"]["tx"]) < 0.05)
+ok("builder's lines: the builder's connection access in existing rights-of-way still starts with the builder", h_b[2033]["build"]["grid"] > _run([dict(id="a", policy=dict({k: v for k, v in _dec.items() if k != "grid"}, permitPath=_stat), price=m.PRICE)], _hand)["a"][2033]["build"]["grid"])
+o_dc0 = _run([dict(id="a", policy=dict(_dec, permitPath=_stat), price=m.PRICE)], dict(W, dcLoad=None))["a"]
+ok("peak: with data-center growth the model plans at least as much firm capacity (turbines and storage) by 2030", o[2030]["cap"]["ct"] + o[2030]["cap"]["stor"] >= o_dc0[2030]["cap"]["ct"] + o_dc0[2030]["cap"]["stor"])
 R = json.load(open(os.path.join(HERE, "baaja_results.json")))
 c = R["checks"]
+ok("results: the plan's 2035 clean power lies inside its own build-constraint range, and the 0.2.0 reference is below it",
+   R["cases"]["decided_L_caplow"]["clean_share"]["2035"] < R["cases"]["decided_L"]["clean_share"]["2035"] < R["cases"]["decided_L_caphigh"]["clean_share"]["2035"]
+   and R["cases"]["decided_L_sited"]["clean_share"]["2035"] < R["cases"]["decided_L_noprod"]["clean_share"]["2035"] < R["cases"]["decided_L"]["clean_share"]["2035"])
 ok("RFF check: BAAJA at full strength adds 25-40% to transmission by 2041 at RFF-like high demand (RFF: about 30%)", 0.25 <= c["rff_2041"]["model_high_demand"] <= 0.40, f"{c['rff_2041']['model_high_demand']:+.0%}")
 ok("NTP check: current law with BAAJA at high load reaches 1.8-2.8 times the 2020 transmission system by 2050 (NTP, mid demand: 2.1-2.6; NTP's mid demand grows faster than this model's central, which reaches about 1.7: see the design note)",
    1.8 <= c["ntp_2050"]["model_current_law_high_demand"] <= 2.8, f"{c['ntp_2050']['model_current_law_high_demand']:.2f}; central {c['ntp_2050']['model_current_law_with_baaja']:.2f}")

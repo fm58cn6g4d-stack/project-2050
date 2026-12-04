@@ -1,6 +1,6 @@
 # The energy model's demand world: design note for review
 
-Role: the design of `MOD-energy` 0.2.0's demand-responsive mechanisms, written for the Fable session Espen asked to review and improve them. Status: **draft, December 4, 2026**; exploratory, books nothing. The code is in the engine (`models/tools/energy/engine/cfd-model.js`, options `txDemand`, `dcLoad`, `dcElast`, `icCong`, `stCurt`, `vreCap`). The inputs are `models/tools/energy/demand_response.csv` and `models/tools/delivery/baaja_paths.csv` (transmission). The runs are `models/tools/energy/baaja_run.py` → `baaja_results.md`; the tests are at the end of `test_energy.py`. The policy findings are in `dossiers/foundations/notes/baaja-paths.md`.
+Role: the design of `MOD-energy` 0.2.0's demand-responsive mechanisms, written for the Fable session Espen asked to review and improve them. Status: **draft, December 4, 2026, revised the same day by the Fable review (`MOD-energy` 0.2.1)**; exploratory, books nothing. The review, with what it changed and why and its answers to the questions at the end of this note, is `dossiers/foundations/notes/fable-energy-review.md`. The code is in the engine (`models/tools/energy/engine/cfd-model.js`, options `txDemand`, `dcLoad`, `dcElast`, `icCong`, `stCurt`, `vreCap`, and 0.2.1's `siteShare`, `curtThr` and `gridLines`). The inputs are `models/tools/energy/demand_response.csv` and `models/tools/delivery/baaja_paths.csv` (transmission). The runs are `models/tools/energy/baaja_run.py` → `baaja_results.md`; the tests are at the end of `test_energy.py`. The policy findings are in `dossiers/foundations/notes/baaja-paths.md`.
 
 **Whole budget first (unchanged):** FY2040 deficit $2,303.8 billion (4.25% of GDP); debt 116.0% of GDP in FY2040 and 113.5% in FY2056; goal under 100%.
 
@@ -22,10 +22,11 @@ Every mechanism is a world option that is off by default. The model's results of
 | Mechanism | What it does | Evidence | Status |
 | --- | --- | --- | --- |
 | **Transmission** (`txDemand`) | Growth target = base + response + the existing credit, fee, builder and grid-statute terms. Response = ceiling × (1 − e^−pull). The ceiling is 0.3 points without the permitting law and 4.0 at full strength. The pull is a weighted sum of four pressures: queue backlog (years of connections against 2026), curtailment above 2%, load growth above 1% a year, and the clean standard's shadow price over its cap. Growth then follows the engine's existing lag and is capped by a line-mile ceiling: 2,510 miles a year in 2030 (best three years), rising 8% a year to the 3,980-mile record | Calibrated: RFF, +30% transmission by 2041 with BAAJA (model +31% at high load). Checked: DOE NTP 2.1-2.6× by 2050 (model 2.3× at high load, 1.7× central); REPEAT ≥2% a year (plan 3.6%); Rhodium 1.9-2.6 TW-mi a year interregional (plan 3.2 all-transmission); the 2013-15 build | Binds in current law; in the plan it hits the line ceiling from 2033 |
-| **Data centers** (`dcLoad`, `dcElast`) | Use follows LBNL: 176 TWh in 2023, 452 in 2028 (range 325-580), then 8%, 4% and 2% a year. It sits on top of base growth of 0.4% without data centers or electrification (the engine adds vehicles and heat pumps itself). Data centers answer price at −0.05 | LBNL 2024 (SRC-4409); Grid Strategies (SRC-4413): about 65 GW by 2030 from analysts, the utility forecast of about 90 GW likely overstated. The model adds about 31 GW of average load by 2030 | Central adds about 110 TWh to 2030 use over the old 1.1% path; high load cuts 2035 clean power by 6 points |
+| **Data centers** (`dcLoad`, `dcElast`) | Use follows LBNL's 2025 update (0.2.1): 192 TWh in 2024, 464 in 2028, 649 in 2030 (range 521-843), then 8%, 4% and 2% a year. It sits on top of base growth of 0.4% without data centers or electrification (the engine adds vehicles and heat pumps itself). Data centers answer price at −0.05 | LBNL's 2025 update (June 2026; not yet in the library), replacing the 2024 report (SRC-4409); Grid Strategies (SRC-4413): about 65 GW by 2030 from analysts, the utility forecast of about 90 GW likely overstated. The model adds about 47 GW of average load by 2030 | High load cuts 2035 clean power by 6 points; low load adds 6 |
 | **Queue congestion** (`icCong`) | Study time grows 0.3× per unit of backlog growth over 2026, up to 1.75×; BAAJA's automated studies (sec. 2110) halve the slowdown at full strength | LBNL Queued Up: 22 months (2008), 36 (2015), 55 (2024), 61 (2025) as the queue grew about 3.3× (SRC-4784, EV-CLP-733) | Inert in the plan: grid access binds, not study time. Matters in current law only |
 | **Storage** (`stCurt`) | The storage-to-solar ratio rises from 0.35 by half of itself for each 5 points of curtailment above 2%, up to 0.8 | 2025: 16.4 GW of batteries with about 30 GW of solar; LBNL's queue holds 890 GW of storage against 1,400 GW of generation | Inert: the engine's curtailment stays under 2% because the grid limits connections first |
-| **Wind and solar build ceiling** (`vreCap`) | Built from named, sourced constraints, not past growth (Espen, December 4). It counts utility, developer, union and state action from 2026 and the plan's federal measures from 2029. The ceiling is the smaller of what equipment supports (45 GW a year in 2025, +9% a year in 2026-28, +15% from 2029) and what the workforce supports (42 GW, +7% a year in 2026-29, +15% from 2030). It is then cut to the share of projects that can find a site: 85%, rising to 93% by 2033 from 2026 (Espen expects more state reforms). About 57 GW in 2030, 90 in 2033, 118 in 2035 | See "Sources for the build ceiling" below; every row of `demand_response.csv` names its sources and marks [P] or [S]. A history-based ceiling (12% a year) is kept as a reference only | **Binds through the mid-2030s and sets the 2035 figure** |
+| **Siting** (`siteShare`, 0.2.1) | The share of otherwise-ready projects that can find a site (85% today, 93% by 2033) scales the pool of ready projects against its 2025 level. The engine's attrition already holds today's siting losses | LBNL's developer survey; Sabin Center; state siting laws (below) | Inert in the plan: the ready pool is two to four times the ceiling. It matters where the pool binds |
+| **Wind and solar build ceiling** (`vreCap`) | Built from named, sourced constraints, not past growth (Espen, December 4). It counts utility, developer, union and state action from 2026 and the plan's federal measures from 2029. The ceiling is the smaller of what equipment supports (45 GW a year in 2025, +9% a year in 2026-28, +15% from 2029) and what the workforce supports (42 GW, +10% a year in 2026-29, +15% from 2030; both rates are headcount plus 3% productivity). **0.2.1:** siting is no longer in the ceiling. About 46 GW in 2026, 71 in 2030, 108 in 2033, 142 in 2035 | See "Sources for the build ceiling" below; every row of `demand_response.csv` names its sources and marks [P] or [S]. Checked against EIA's inventory: 28.8 GW built in January-October 2026, heading for 41-49 GW. A history-based ceiling (12% a year) is kept as a reference only | **Binds to 2034 and sets the 2035 figure; the grid's connection limit binds from 2035** |
 | **Price feedback** | Already in the engine: retail price changes move load at −0.12, with a lag; data centers now at −0.05 | engine (SRC-0077) | Unchanged |
 | **Retirements** | Already economic for coal (going-forward cost against the cheapest replacement, plus the scheduled and rule-driven exits); gas plants never retire | engine | Not changed; see challenges |
 
@@ -33,22 +34,25 @@ Every mechanism is a world option that is off by default. The model's results of
 
 | Step | Clean power 2035 / 2040 | 80% in |
 | --- | --- | --- |
-| Hand-set transmission effect (the earlier run) | 79% / 96% | 2036 |
+| Hand-set transmission effect (the earlier run, with the builder's lines credited from their arrival) | 78% / 95% | 2036 |
 | Transmission responds to need | 82% / 97% | 2035 |
-| + data centers on their own path | 81% / 96% | 2035 |
-| + queue congestion, + storage response | 81% / 96% | 2035 |
-| **+ the sourced build ceiling (equipment, workforce, siting): the demand world** | **69% / 94%** | **2037** |
-| The plan's orders and training a year earlier; two years earlier | 71%; 73% (2035) | 2037 |
-| Build constraints at their high ends; low ends | 78%; 61% (2035) | 2036; 2040 |
-| High data-center load; low load | 64%; 75% (2035) | 2039; 2036 |
-| Favourable corner; hard corner | 85%; 55% (2035) | 2035; 2042 |
-| Reference: a history-based ceiling (12% a year from 2025) | 70% / 94% | 2037 |
-| Without BAAJA | 67% / 85% | 2039 |
+| + data centers on their own path (LBNL's 2025 update) | 80% / 96% | 2036 |
+| + queue congestion, + storage response | 80% / 96% | 2036 |
+| **+ the sourced build ceiling (equipment, workforce) and siting on the ready pool: the demand world, 0.2.1** | **73% / 95%** | **2037** |
+| The plan's orders and training a year earlier; two years earlier | 75%; 76% (2035) | 2036 |
+| Build constraints at their high ends; low ends | 79%; 64% (2035) | 2036; 2039 |
+| High data-center load; low load | 67%; 80% (2035) | 2038; 2036 |
+| Favourable corner; hard corner | 85%; 59% (2035) | 2035; 2041 |
+| Wind and solar output wasted from a 30% share (regional limits) | 73% / 92% | 2037 |
+| Reference: workforce without productivity gains before 2030 | 70% / 94% | 2037 |
+| Reference: 0.2.0's ceiling, cut by the siting share | 67% / 92% | 2038 |
+| Reference: a history-based ceiling (12% a year from 2025) | 68% / 93% | 2038 |
+| Without BAAJA | 68% / 83% | 2040 |
 
-- **The binding constraint has moved.** It is no longer transmission or permitting but the workforce ramp in 2029-33, with equipment close behind. Transmission runs ahead of what can be connected.
-- **Starting early is the strongest lever:** each year earlier adds about 2 points in 2035.
-- **BAAJA adds about 2 points in 2035 and 9 in 2040.**
-- **The standard's payments rise to about $193 billion** over FY2030-39, above the booked $163 billion.
+- **The binding constraint has moved.** Through 2034 it is the workforce ramp, with equipment close behind; from 2035 the grid's connection limit binds again (about 135-143 GW a year). The starting level matters as much as the ramp: each 5 GW on the 2026 ceiling is worth about 3 to 4 points in 2035.
+- **Starting early helps:** a year earlier adds about 1.5 points in 2035, two years about 2.5.
+- **BAAJA adds about 5 points in 2035 and 12 in 2040.**
+- **The standard's payments are about $118 billion** over FY2030-39, below the booked $163 billion (0.2.0 had $193 billion). Nothing is rebooked.
 
 ## Sources for the build ceiling
 
@@ -85,20 +89,24 @@ From two research passes on December 4. [P] means read in the primary source; [S
 - any published labor-based ceiling in GW a year;
 - a sourced share of projects lost to local siting. The 15% is an estimate.
 
+**Added by the review (0.2.1):** EIA-860M, October 2026, tabulated by first operating month [P]: 28.8 GW of wind and large solar and 13.1 GW of batteries began operating in January-October 2026; January-October was 59-70% of each year's total in 2021-25. EIA's November 2026 outlook implies about 42 GW of wind and solar in 2026 and 50 GW in 2027 (SRC-4404). IREC: solar jobs rose 12% over 2019-24 while yearly installations rose 286%; utility-scale jobs rose 6.8% in 2023 while additions rose about 69% [S]. The "about 53,000 short" workforce figure comes from a recruiting firm, through pv magazine [S]. Forecasters name permitting, interconnection and policy, not labor or equipment, as what holds building back (SEIA/Wood Mackenzie, September 2026 [P]). Curtailment in 2025: ERCOT wind 4.7% and solar about 6% (market monitor [P]); CAISO solar 3.8%, SPP wind 9% (LBNL [P]).
+
 ### The grid statute, the builder and the 2026-35 transmission
 
 - **The grid statute and builder in 2035, Path L.**
-  - **Demand world:** they add nothing (69.3% with them, 69.4% without; about 1.5 points in 2040).
-  - **Corrected hand-set run:** they add 2.4 points, about 2.0 from the builder and 0.3 from the statute.
-  - **The builder's 2.0 points come before its lines exist (2037-38).** About 1.1 is the grid program's connection access (`gpRecon`: reconductoring and upgrades in existing rights-of-way). About 0.8 is its transmission-growth bump (`gpTx`), which credits new lines too early. A reviewer should decide whether `gpTx` should wait for the builder's line arrival year.
-- **Transmission 2026-35, Path L, demand world: 22.5 TW-miles.**
-  - current law without BAAJA, 10.8;
-  - the plan's own pull without BAAJA, +2.4;
-  - BAAJA, +9.2;
-  - the grid statute and builder, +0.1.
+  - **Demand world:** they add nothing (73.2% with them and without; about 1.5 points in 2040).
+  - **Corrected hand-set run (0.2.0):** they add 2.4 points, about 2.0 from the builder and 0.3 from the statute. With 0.2.1's `gridLines` the 0.8 points of early line credit are gone from every BAAJA case (hand-set Path L: 77.8%).
+  - **The builder's 2.0 points come before its lines exist (2037-38).** About 1.1 is the grid program's connection access (`gpRecon`: reconductoring and upgrades in existing rights-of-way). About 0.8 is its transmission-growth bump (`gpTx`), which credits new lines too early. **0.2.1 makes `gpTx` wait for the builder's line arrival year** (`gridLines`); the results of record still credit it early.
+- **Transmission 2026-35, Path L, demand world: 22.9 TW-miles.**
+  - current law without BAAJA, 11.0;
+  - the plan's own pull without BAAJA, +2.6;
+  - BAAJA, +9.3;
+  - the grid statute and builder, 0.
   - Reconductoring counts as connection capacity in GW, not TW-miles.
 
 ## What I was unsure of
+
+*Answered item by item in `fable-energy-review.md`, part 3. The figures in this list are 0.2.0's.*
 
 1. **The build ceiling's constraints are the largest inputs.** They are now sourced (above), but each growth rate is still a reading of the sources, not a published figure. Moving all of them to their high ends gives 78% in 2035; to their low ends, 61%. The workforce's 15% a year from 2030 is the most consequential. It adds 3% of productivity to 12% of headcount growth, and the delivery model's own electrician balance should check it.
 2. **Base load growth without data centers (0.4%).** It rests on 2014-23 history, when total use was flat while data centers grew. The engine's old 1.1% (AEO2026) holds some data-center growth and some electrification that the engine also adds itself, so it may have double counted. A reviewer should check how AEO2026 splits its growth.
@@ -108,6 +116,8 @@ From two research passes on December 4. [P] means read in the primary source; [S
 6. **The line-mile ceiling's crew growth (8% a year)** is a judgment between the delivery model's line-worker ceiling (stricter) and the 2013 record year (looser).
 
 ## What a reviewer should challenge
+
+*Answered item by item in `fable-energy-review.md`, part 3.*
 
 - **The build ceiling's form.** It is one national number for wind and solar together, the smaller of two constraint paths times a siting share. Should it be split, made to grow with investment (as the engine's `kGrow` does), or tied to the delivery model's installer and electrician supply? Does it double-limit with the engine's own `industry` capacity and the grid connection limit?
 - **Whether storage and queue congestion should act at all.** Both are inert because the engine's grid limit binds first and its curtailment stays low. Is the engine's curtailment (`curtNet`) too low against ERCOT and CAISO's 4-6%?

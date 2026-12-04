@@ -50,14 +50,16 @@ def dv(k, col='value'):
 
 
 def dc_load(col='value'):
-    """Data-center use by year (TWh): LBNL's 2023 and 2028 points, geometric between, then the assumed growth rates."""
-    a, b = dv('dc_twh_2023', col), dv('dc_twh_2028', col)
+    """Data-center use by year (TWh): LBNL's 2025 update (192 TWh in 2024, its reference case for 2028 and 2030, geometric
+    between the points), then the assumed growth rates."""
+    pts = [(2024, dv('dc_twh_2024', col)), (2028, dv('dc_twh_2028', col)), (2030, dv('dc_twh_2030', col))]
     out = {}
-    for y in range(2023, 2051):
-        if y <= 2028:
-            v = a * (b / a) ** ((y - 2023) / 5)
+    for y in range(2024, 2051):
+        if y <= 2030:
+            (y0, a), (y1, b) = (pts[0], pts[1]) if y <= 2028 else (pts[1], pts[2])
+            v = a * (b / a) ** ((y - y0) / (y1 - y0))
         else:
-            v = out[y - 1] * (1 + (dv('dc_growth_2029_32', col) if y <= 2032 else dv('dc_growth_2033_40', col) if y <= 2040 else dv('dc_growth_after_2040', col)))
+            v = out[y - 1] * (1 + (dv('dc_growth_2031_32', col) if y <= 2032 else dv('dc_growth_2033_40', col) if y <= 2040 else dv('dc_growth_after_2040', col)))
         out[y] = v
     return {str(y): round(v, 3) for y, v in out.items()}
 
@@ -67,25 +69,43 @@ def demand_world(col='value', cap='value'):
     return dict(loadGrowth=dv('base_load_growth', col), dcLoad=dc_load(col), dcElast=dv('dc_elast', col),
                 icCong=dict(k=dv('ic_cong_k', col), max=dv('ic_cong_max', col), kPhi=dv('ic_cong_kphi', col)),
                 stCurt=dict(c0=dv('st_curt_c0', col), a=dv('st_curt_a', col), max=dv('st_curt_max', col)),
-                vreCap=vre_cap(cap))
+                vreCap=vre_cap(cap), siteShare=site_share(cap))
 
 
-def vre_cap(cap='value', early=0):
-    """The most wind and solar that can be connected in a year (GW): the smaller of what equipment and workforce can support,
-    times the share that can find a site. `cap='history'` gives the reference ceiling grown at a constant past rate."""
+def site_share(cap='value'):
+    """The share of otherwise-ready projects that can find a site, by year (engine option siteShare). It acts on the pool of
+    ready projects, against its 2025 level: the engine's attrition already holds today's siting losses."""
+    cap = 'value' if cap == 'history' else cap
+    s0, s1 = dv('siting_share_2025', cap), dv('siting_share_2033', cap)
+    return {str(y): round(s1 if y >= 2033 else s0 + (s1 - s0) * (y - 2025) / 8, 6) for y in range(2025, 2051)}   # states and developers act now: linear from 2025
+
+
+def vre_cap(cap='value', early=0, sited=False, work_2026_29=None):
+    """The most wind and solar that can be connected in a year (GW): the smaller of what equipment and workforce can support.
+    Siting is not in the ceiling (0.2.1): it thins the pool of ready projects (`site_share`), and crews and equipment move to
+    the projects that have sites. `sited=True` gives 0.2.0's form, the ceiling times the siting share, as a reference.
+    `cap='history'` gives the reference ceiling grown at a constant past rate."""
     if cap == 'history':
         return {str(y): round(dv('vre_cap_2025') * (1 + dv('vre_cap_hist_growth')) ** (y - 2025), 3) for y in range(2026, 2051)}
+    out, eq, wk, site = {}, dv('cap_equip_2025', cap), dv('cap_work_2025', cap), site_share(cap)
+    for y in range(2026, 2051):
+        eq *= 1 + dv('cap_equip_growth_2026_28' if y <= 2028 - early else 'cap_equip_growth_from_2029', cap)
+        wk *= 1 + (work_2026_29 if work_2026_29 is not None and y <= 2029 - early else dv('cap_work_growth_2026_29' if y <= 2029 - early else 'cap_work_growth_from_2030', cap))
+        out[str(y)] = round(min(eq, wk) * (site[str(y)] if sited else 1), 3)
+    return out
+
+
+def binding(cap='value', early=0):
+    """Which constraint sets the ceiling in each year: 'equipment' or 'workforce'."""
     out, eq, wk = {}, dv('cap_equip_2025', cap), dv('cap_work_2025', cap)
     for y in range(2026, 2051):
         eq *= 1 + dv('cap_equip_growth_2026_28' if y <= 2028 - early else 'cap_equip_growth_from_2029', cap)
         wk *= 1 + dv('cap_work_growth_2026_29' if y <= 2029 - early else 'cap_work_growth_from_2030', cap)
-        s0, s1 = dv('siting_share_2025', cap), dv('siting_share_2033', cap)
-        site = s1 if y >= 2033 else s0 + (s1 - s0) * (y - 2025) / 8   # states and developers act now: linear from 2025
-        out[str(y)] = round(min(eq, wk) * site, 3)
+        out[y] = 'equipment' if eq < wk else 'workforce'
     return out
 
 
-OFF = {'txDemand': None, 'dcLoad': None, 'icCong': None, 'stCurt': None, 'dcElast': None, 'vreCap': None, 'loadGrowth': 0.011}
+OFF = {'txDemand': None, 'dcLoad': None, 'icCong': None, 'stCurt': None, 'dcElast': None, 'vreCap': None, 'siteShare': None, 'loadGrowth': 0.011}
 RECORD_METHOD = dict(OFF, pmTx=1.0)   # the results of record: fixed rates, no demand response
 
 
@@ -98,45 +118,58 @@ def cases():
     pp_r = {rd: B.permit_path(readings=(rd,)) for rd in B.READINGS}
     stat = B.statutory_path()
     gs = B.grid_start()
+    la = B.line_arrival()
+    gl = {p: la[p]['first_lines_year'] for p in B.PATHS}   # 0.2.1: the builder's new-line terms wait for its first lines (engine option gridLines)
+    gl_pre = int(la['L']['without_baaja'] + 0.5)
+    Lv = B.levers()
+    gl_stat = int(2030 + B.lever(Lv, 'E', 'line_pick_years') + B.lever(Lv, 'E', 'line_review_years') + B.lever(Lv, 'E', 'line_build_years') + 0.5 - 1e-9)
     tbl = lambda d: {str(y): round(v, 6) for y, v in d.items()}
     lo, hi = tx_demand('tx_r1_low', 'tx_cap_growth_low'), tx_demand('tx_r1_high', 'tx_cap_growth_high')
     hand = dict(OFF, pmTx=B.lever(B.levers(), 'E', 'pm_tx_central'))
-    tx_only = {'dcLoad': None, 'icCong': None, 'stCurt': None, 'dcElast': None, 'vreCap': None, 'loadGrowth': 0.011}
+    tx_only = {'dcLoad': None, 'icCong': None, 'stCurt': None, 'dcElast': None, 'vreCap': None, 'siteShare': None, 'loadGrowth': 0.011}
     out = [('cl_pre', 'Before BAAJA, the results of record\'s method (fixed transmission effect): 2029 current law', dict(base, _world=RECORD_METHOD), None),
            ('decided_pre', 'Before BAAJA, the results of record: the decided set', dict(decided, _world=RECORD_METHOD), m.PRICE),
            ('cl_pre_dem', 'Before BAAJA, demand-responsive transmission: 2029 current law', dict(base), None),
-           ('decided_pre_dem', 'Before BAAJA, demand-responsive transmission: the decided set', dict(decided), m.PRICE),
+           ('decided_pre_dem', 'Before BAAJA, demand-responsive transmission: the decided set', dict(decided, gridLines=gl_pre), m.PRICE),
            ('cl_stat', 'BAAJA at full strength (every agency at target): 2029 current law', dict(base, permitPath=tbl(stat)), None),
            ('decided_stat', 'BAAJA at full strength: the decided set, the builder from 2030 (`DEC-2026-12-04-22`)',
-            dict(decided, permitPath=tbl(stat), gridStart=2030), m.PRICE),
+            dict(decided, permitPath=tbl(stat), gridStart=2030, gridLines=gl_stat), m.PRICE),
            ('cl_pre_dem_hiload', 'Check: before BAAJA, 2029 current law, high load (LBNL\'s high data-center path, base growth 0.8%; RFF ran high demand)', dict(base, _world=demand_world('high', 'value')), None),
            ('cl_stat_hiload', 'Check: BAAJA at full strength, 2029 current law, high load', dict(base, permitPath=tbl(stat), _world=demand_world('high', 'value')), None)]
     for p in B.PATHS:
         out += [(f'cl_{p}', f'{B.PATH_NAMES[p]}: 2029 current law with BAAJA', dict(base, permitPath=tbl(pp[p])), None),
                 (f'decided_{p}', f'{B.PATH_NAMES[p]}: the decided set with BAAJA, the builder from {gs[p]}',
-                 dict(decided, permitPath=tbl(pp[p]), gridStart=gs[p]), m.PRICE),
+                 dict(decided, permitPath=tbl(pp[p]), gridStart=gs[p], gridLines=gl[p]), m.PRICE),
                 (f'nogrid_{p}', f'{B.PATH_NAMES[p]}: the decided set with BAAJA but without the plan\'s grid statute and standby builder (CLI-6, CLI-10)',
                  dict(nogrid, permitPath=tbl(pp[p])), m.PRICE),
                 (f'decided_{p}_txlow', f'{B.PATH_NAMES[p]}: the decided set, low end (response ceiling a quarter lower, crews growing 5% a year)',
-                 dict(decided, permitPath=tbl(pp[p]), gridStart=gs[p], _world={'txDemand': lo}), m.PRICE),
+                 dict(decided, permitPath=tbl(pp[p]), gridStart=gs[p], gridLines=gl[p], _world={'txDemand': lo}), m.PRICE),
                 (f'decided_{p}_txhigh', f'{B.PATH_NAMES[p]}: the decided set, high end (response ceiling a quarter higher, crews growing 15% a year)',
-                 dict(decided, permitPath=tbl(pp[p]), gridStart=gs[p], _world={'txDemand': hi}), m.PRICE),
+                 dict(decided, permitPath=tbl(pp[p]), gridStart=gs[p], gridLines=gl[p], _world={'txDemand': hi}), m.PRICE),
                 (f'decided_{p}_hand', f'{B.PATH_NAMES[p]}: cross-check, the hand-set effect (2.0 points, no demand response, no line ceiling)',
-                 dict(decided, permitPath=tbl(pp[p]), gridStart=gs[p], _world=hand), m.PRICE)]
+                 dict(decided, permitPath=tbl(pp[p]), gridStart=gs[p], gridLines=gl[p], _world=hand), m.PRICE)]
         if p == 'L':
-            Lpol = dict(decided, permitPath=tbl(pp[p]), gridStart=gs[p])
+            Lpol = dict(decided, permitPath=tbl(pp[p]), gridStart=gs[p], gridLines=gl[p])
             out += [('decided_L_tx_only', 'Path L, the decided set: transmission responds to need, everything else at fixed rates (the step before the demand world)',
                      dict(Lpol, _world=tx_only), m.PRICE),
                     ('decided_L_tx_dc', 'Path L: + data-center load on its own path (base growth without data centers)',
-                     dict(Lpol, _world={'icCong': None, 'stCurt': None, 'vreCap': None}), m.PRICE),
-                    ('decided_L_tx_dc_ic', 'Path L: + interconnection studies slow as the queue grows', dict(Lpol, _world={'stCurt': None, 'vreCap': None}), m.PRICE),
-                    ('decided_L_tx_dc_ic_st', 'Path L: + storage answers curtailment (the full demand world without the build ceiling)', dict(Lpol, _world={'vreCap': None}), m.PRICE),
+                     dict(Lpol, _world={'icCong': None, 'stCurt': None, 'vreCap': None, 'siteShare': None}), m.PRICE),
+                    ('decided_L_tx_dc_ic', 'Path L: + interconnection studies slow as the queue grows', dict(Lpol, _world={'stCurt': None, 'vreCap': None, 'siteShare': None}), m.PRICE),
+                    ('decided_L_tx_dc_ic_st', 'Path L: + storage answers curtailment (the full demand world without the build ceiling)', dict(Lpol, _world={'vreCap': None, 'siteShare': None}), m.PRICE),
                     ('decided_L_dclow', 'Path L, the full demand world, low data-center and base load (LBNL low)', dict(Lpol, _world=demand_world('low')), m.PRICE),
                     ('decided_L_dchigh', 'Path L, the full demand world, high data-center and base load (LBNL high)', dict(Lpol, _world=demand_world('high')), m.PRICE),
                     ('decided_L_caplow', 'Path L, the full demand world, the build ceiling\'s constraints at their low ends (equipment, workforce, siting)', dict(Lpol, _world=demand_world('value', 'low')), m.PRICE),
                     ('decided_L_caphigh', 'Path L, the full demand world, the build ceiling\'s constraints at their high ends (equipment, workforce, siting)', dict(Lpol, _world=demand_world('value', 'high')), m.PRICE),
                     ('decided_L_early', 'Path L: the plan\'s equipment orders and workforce training start a year earlier (2028 and 2029)', dict(Lpol, _world=dict(demand_world(), vreCap=vre_cap('value', 1))), m.PRICE),
                     ('decided_L_early2', 'Path L: equipment orders and training start two years earlier (2027 and 2028; the 2027-28 exception)', dict(Lpol, _world=dict(demand_world(), vreCap=vre_cap('value', 2))), m.PRICE),
+                    ('decided_L_sited', 'Reference only: 0.2.0\'s form, the ceiling cut by the siting share (it double counts the engine\'s own siting losses and sits below 2026\'s measured build)',
+                     dict(Lpol, _world=dict(demand_world(), vreCap=vre_cap('value', 0, True, 0.07), siteShare=None)), m.PRICE),
+                    ('decided_L_noprod', 'Reference only: workforce growth of 7% a year in 2026-29 (headcount alone, no productivity gain before 2030, as in 0.2.0), siting out of the ceiling',
+                     dict(Lpol, _world=dict(demand_world(), vreCap=vre_cap('value', 0, False, 0.07))), m.PRICE),
+                    ('decided_L_curt', 'Path L, sensitivity: wind and solar output starts to be wasted at a 30% share, not 42% (regional limits the one-region engine does not see)',
+                     dict(Lpol, _world={'curtThr': 0.30}), m.PRICE),
+                    ('decided_L_noglines', 'Reference only: the builder\'s new-line growth credited from its start, as before 0.2.1',
+                     {k: v for k, v in Lpol.items() if k != 'gridLines'}, m.PRICE),
                     ('decided_L_caphist', 'Reference only: Path L with a history-based build ceiling (12% a year from 2025)', dict(Lpol, _world=demand_world('value', 'history')), m.PRICE),
                     ('decided_L_best', 'Path L, the full demand world, the favourable corner: low load, the build constraints high, high transmission response',
                      dict(Lpol, _world=dict(demand_world('low', 'high'), txDemand=tx_demand('tx_r1_high', 'tx_cap_growth_high'))), m.PRICE),
@@ -145,7 +178,7 @@ def cases():
                     ('cl_L_dchigh', 'Path L: 2029 current law with BAAJA, high data-center and base load', dict(base, permitPath=tbl(pp[p]), _world=demand_world('high')), None)]
         for rd in B.READINGS:
             out.append((f'decided_{p}_{rd}', f'{B.PATH_NAMES[p]}: the decided set, staffing read {"as a percentage of size" if rd == "pct" else "as staff added a year"} only',
-                        dict(decided, permitPath=tbl(pp_r[rd][p]), gridStart=gs[p]), m.PRICE))
+                        dict(decided, permitPath=tbl(pp_r[rd][p]), gridStart=gs[p], gridLines=gl[p]), m.PRICE))
     return out
 
 
@@ -182,6 +215,7 @@ def summarize(cs, rows):
             first_year_at_80=next((y for y in YEARS if R[y]['cleanShare'] >= GOAL - 1e-9), None),
             energy_co2_below_2005={y: R[y]['below2005'] for y in (2030, 2035, 2040)},
             tx_growth_pct={y: R[y]['build']['tx'] for y in range(2026, 2051) if R[y].get('build')},
+            built_gw={y: R[y]['build']['built'] for y in range(2026, 2051) if R[y].get('build')},
             grid_connect_gw={y: R[y]['build']['grid'] for y in range(2026, 2051) if R[y].get('build')},
             tw_miles={y: stock[y] for y in (2025, 2030, 2035, 2040, 2041, 2050)},
             times_2020={y: stock[y] / TW_MILES_2020 for y in (2035, 2050)},
@@ -210,6 +244,11 @@ def checks(S):
                     model_plan_path_L_growth_2030_40=sum(S['decided_L']['tx_growth_pct'][y] for y in range(2030, 2041)) / 11),
         rhodium=dict(what='Rhodium (SRC-4788): 1.9-2.6 TW-miles a year of interregional additions through 2040 against 0.7 in 2015-24 (interregional only; the model counts all transmission)',
                      model_plan_path_L_all_tw_miles_a_year_2026_40=S['decided_L']['tw_miles_added']['2026-40'] / 15),
+        ceiling_2026=dict(what='EIA-860M, October 2026: 28.8 GW of wind and large solar began operating in January-October 2026; January-October was 59-70% of the year in 2021-25, so 2026 is heading for 41-49 GW',
+                          measured_jan_oct=dv('ws_2026_jan_oct'), implied_year=[dv('ws_2026_jan_oct') / dv('ws_jan_oct_share', c) for c in ('high', 'value', 'low')],
+                          model_ceiling_2026=vre_cap()['2026'], model_ceiling_2026_as_0_2_0=vre_cap('value', 0, True, 0.07)['2026'],
+                          ceiling={y: vre_cap()[str(y)] for y in (2026, 2028, 2030, 2033, 2035, 2037)},
+                          binds={y: binding()[y] for y in (2026, 2028, 2030, 2033, 2035, 2037)}),
         build_2013_15=dict(what='The record: 3,980 miles of 345 kV+ line in 2013, 2,510 a year in 2013-15 (Grid Strategies, FERC; physical_limits.csv)',
                            model_plan_peak_E=S['decided_E']['line_miles_peak'], model_plan_peak_L=S['decided_L']['line_miles_peak']))
 
@@ -274,9 +313,9 @@ def report(r):
              '`models/tools/delivery/baaja_paths.csv`, `baaja_agencies.csv`.*\n')
     w.append('BAAJA is now in the baseline of every case except the "before BAAJA" reference rows. Its strength in each '
              'year is the share of its full effect the permitting agencies\' staff allow (`models/tools/delivery/baaja.py`). '
-             'Every case runs in the demand world (`MOD-energy` 0.2.0): data-center load on its own path, transmission that responds to need under a '
-             'line-mile ceiling, interconnection studies that slow as the queue grows, storage that answers curtailment, and a ceiling on how fast '
-             'wind and solar connections can grow. The first two rows keep the results of record\'s fixed rates for comparison.\n')
+             'Every case runs in the demand world (`MOD-energy` 0.2.0): data-center load on its own path (LBNL\'s 2025 update), transmission that responds to need under a '
+             'line-mile ceiling, interconnection studies that slow as the queue grows, storage that answers curtailment, siting that thins the pool of ready projects, and a ceiling on how fast '
+             'wind and solar connections can grow (equipment and workforce). The first two rows keep the results of record\'s fixed rates for comparison.\n')
     w.append('## Clean power and transmission\n')
     w.append('| Case | Clean power 2030 / 2035 / 2040 | First year at 80% | Transmission growth 2030 / 2035, % a year | TW-miles added 2026-35 / 2026-40 | Line miles a year, peak (345 kV+) | Standard\'s payments FY2030-39, $B |')
     w.append('| --- | --- | --- | --- | --- | --- | --- |')
@@ -320,13 +359,22 @@ def report(r):
     w.append(f"| Princeton REPEAT | {c['repeat']['what']} | the plan, Path L: {c['repeat']['model_plan_path_L_growth_2030_40']:.1f}% a year over 2030-40 |")
     w.append(f"| Rhodium | {c['rhodium']['what']} | the plan, Path L: {c['rhodium']['model_plan_path_L_all_tw_miles_a_year_2026_40']:.1f} TW-miles a year of all transmission, 2026-40 |")
     w.append(f"| History | {c['build_2013_15']['what']} | the plan's peak: {c['build_2013_15']['model_plan_peak_E']:,.0f} (E), {c['build_2013_15']['model_plan_peak_L']:,.0f} (L) miles a year |")
+    k = c['ceiling_2026']
+    w.append(f"| EIA's inventory | {k['what']} | the ceiling allows {k['model_ceiling_2026']:.0f} GW in 2026 (0.2.0's form allowed {k['model_ceiling_2026_as_0_2_0']:.0f} GW, below the measured pace) |")
+    w.append('\n## The wind and solar build ceiling\n')
+    w.append('The smaller of what equipment supply and the workforce support (`demand_response.csv`). Siting acts on the pool of ready projects, not on the ceiling.\n')
+    w.append('| | ' + ' | '.join(str(y) for y in k['ceiling']) + ' |')
+    w.append('| --- |' + ' --- |' * len(k['ceiling']))
+    w.append('| Ceiling, GW a year | ' + ' | '.join(f"{v:.0f}" for v in k['ceiling'].values()) + ' |')
+    w.append('| What sets it | ' + ' | '.join(k['binds'].values()) + ' |')
+    w.append('| Built, Path L | ' + ' | '.join(f"{S['decided_L']['built_gw'][y]:.0f}" for y in k['ceiling']) + ' |')
     w.append('\n## The demand world, step by step (Path L, the decided set)\n')
     w.append('Every mechanism is in `demand_response.csv` (data centers, base load, queue congestion, storage, the wind and solar build ceiling) '
              'or `models/tools/delivery/baaja_paths.csv` (transmission). The design note is `dossiers/foundations/notes/energy-demand-response.md`.\n')
     w.append('| Step | Clean power 2035 / 2040 | First year at 80% | Standard\'s payments FY2030-39, $B |')
     w.append('| --- | --- | --- | --- |')
     for k in ('decided_L_hand', 'decided_L_tx_only', 'decided_L_tx_dc', 'decided_L_tx_dc_ic', 'decided_L_tx_dc_ic_st', 'decided_L',
-              'decided_L_dclow', 'decided_L_dchigh', 'decided_L_caplow', 'decided_L_caphigh', 'decided_L_early', 'decided_L_early2', 'decided_L_caphist', 'decided_L_txlow', 'decided_L_txhigh', 'decided_L_best', 'decided_L_worst'):
+              'decided_L_dclow', 'decided_L_dchigh', 'decided_L_caplow', 'decided_L_caphigh', 'decided_L_early', 'decided_L_early2', 'decided_L_curt', 'decided_L_noprod', 'decided_L_sited', 'decided_L_caphist', 'decided_L_txlow', 'decided_L_txhigh', 'decided_L_best', 'decided_L_worst'):
         c = S[k]
         w.append(f"| {c['label']} | {pc(c['clean_share']['2035'])} / {pc(c['clean_share']['2040'])} | {c['first_year_at_80'] or 'after 2050'} | {c['standard_payments_bn']['FY2030-39']:,.0f} |")
     w.append('\n## Cross-check: the hand-set effect\n')
