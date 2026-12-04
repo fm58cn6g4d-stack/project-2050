@@ -8,7 +8,7 @@ Updated December 4, 2026 by the Claude lead `session_01UQzgBvJmt1jGqGGnjevmk7` (
 
 | Role | Session | Title | Since |
 | --- | --- | --- | --- |
-| Lead | `session_01UQzgBvJmt1jGqGGnjevmk7` | Project 2050: lead | December 3 (handover from `session_01UQzgBuUdwPQcHRttN1FE4N`) |
+| Lead | `session_01UQzgBtFxuPjroTM9A3Dphh` | Project 2050: lead | December 4 (handover from `session_01UQzgBvJmt1jGqGGnjevmk7`) |
 | Reviewer | `session_01UQzgBwHy3UhanMGa3GZNFY` | Project 2050: reviewer | November 28; task `trig_01My8qHrKCeXthZgXFvaUJtR` |
 | Strategy | `session_01UQzgBuA3EdnR7Dx4kUq1un` | Project 2050: strategy and systems | October 27 |
 
@@ -16,11 +16,11 @@ Updated December 4, 2026 by the Claude lead `session_01UQzgBvJmt1jGqGGnjevmk7` (
 
 Outgoing lead: session_01UQzgBvJmt1jGqGGnjevmk7. It held the role December 3-4, from #573 to #582, and handed over at about 765k tokens.
 
-## State
+#### State
 - Merged today: #573-#582. Decisions DEC-2026-12-04-01 to -45 are on main (#578, #581).
 - Whole budget, unchanged: FY2040 deficit $2,303.8B (4.25% of GDP); debt 116.0% of GDP in FY2040 and 113.5% in FY2056; goal under 100%. B3 is 9.6% at the 3% line (#582).
 
-## Merge line (one at a time; the lead sends "go")
+#### Merge line (one at a time; the lead sends "go")
 1. **Delivery follow-up** (MOD-delivery 0.8.0). Branch claude/delivery-followup. Worker: session_01UQzgBuAworov7WweEYWCGi (Opus). It got "go delivery" at 21:15 and is opening the PR and asking the reviewer. Tier 2 or 3: check the gate.
 2. **claude/baaja-resources** (7f528d83, the outgoing lead's). Library rows SRC-6200-6209 plus dossiers/foundations/notes/baaja.md. Merge main, run checks, open the PR. The PDFs are not in the repo; sessions ask Espen for them.
 3. **claude/baaja-capacity-paths** (5bc13f5, the Opus worker's). The BAAJA two-path run: MOD-delivery 0.9.0, baaja-paths.md, energy baaja_results.md. Books nothing. Results: clean power in 2035 is 79.5% (Path E) and 79.3% (Path L); recommended plan figure 78%; builder's first lines 2037 (E) and 2038 (L); about 18 TW-miles by 2035. Standard's payments FY2030-39 fall from about $163B to $18B (booking review needed: CLI-3A.02, CLI-5H). -38 proposal: move the LTC transfer to January 2036. **Espen wants to revisit LTC timing before anything is booked.**
@@ -33,7 +33,7 @@ Outgoing lead: session_01UQzgBvJmt1jGqGGnjevmk7. It held the role December 3-4, 
    - the TEMPLATE.md tidy.
    Fable 2b's pointers for the thresholds change: `.github/merge-policy.json` headlines.goals `tier3_from` plus its `_goals_note`; `.github/scripts/test_agent_gate.py` test_goal_tiers (rewrite the "one unit" loop); the wording in charter/STANDARDS.md ("The merge gate watches the goals"), legacy/governing/project-collaboration.md (tier 2 row) and the process branch's decision-sheet.md. All are tier 3.
 
-## Untracked or owed
+#### Untracked or owed
 - The thresholds (DEC-2026-12-04-36) are not yet in the merge gate: a tier-3 PR (see above).
 - charter/PROGRESS.md is stale. It needs a board PR: Standing sessions (new lead), Former standing sessions (this one), the merge line, today's decisions, and "Questions for Espen" (none open right now).
 - Small leftovers:
@@ -60,6 +60,7 @@ Outgoing lead: session_01UQzgBvJmt1jGqGGnjevmk7. It held the role December 3-4, 
 - Outgoing lead's scratch notes, readable only from that session: dec-queue.md, open-items-for-espen.md.
 
 **Former standing sessions** (the most recent; earlier ones are in this file's Git history):
+- Lead `session_01UQzgBvJmt1jGqGGnjevmk7`: December 3–4. It covered #565–#582 (the debt account and cost-to-the-goals line #573, MOD-delivery stage 2 #575, the scenario app #574, the states' payment #576, delivery stages 3–5 #577, Fable reviews 2a and 2b, the December 4 decision rounds #578 and #581 (`DEC-2026-12-04-01` to `-45`), B3 at 3% #582), the BAAJA resources and two-path run, and this handoff (#583). It handed over at about 765,000 tokens.
 - Lead `session_01UQzgBuUdwPQcHRttN1FE4N`: December 1–3. It covered the December 1 handoff (#548); R24.3 and its follow-ups (#549–#553); the household goal round and its bookings (#554, #556, #557, #559; #558 closed unmerged); the DEC rounds #555 and #560 (`DEC-2026-12-01-15` to `DEC-2026-12-02-07`); the model sync #561 and the queued bookings #562; the pause and Fable review 1 (#563, #564); Espen's December 3 reactions and decision sheet, recorded in this PR (`DEC-2026-12-03-01` to `-12`); and the start of the Opus follow-up worker and Fable session 2a. It handed over at Espen's request.
 - Lead `session_01UQzgBu4jzutnnWCKAU1Hu5`: November 30–December 1. It covered R22 steps 1–4 and the bookings #529 and #543 (memo 8 A, G31 option 2+ with G11, G31.2 B, G32 D placeholder, the leave fix); R24.1 (#533) and R24.2 (#544–#546); R04–R06 (#539–#542); the household goal answers (A2, B3, C1 with a narrow C2, D3, E, F2, G); and board PRs #528, #531, #534, #537, #538 and #547. It handed over at about 715,000 tokens.
 - Lead `session_01UQzgBvwWV1mQ7d8RA8Jnnp`: November 22–28 and November 30. It covered stage G batches 2–4 and steps 6–13 (G16–G30 decisions; #489–#516, including the G24 B booking in #516 and the booking principle `DEC-2026-11-28-01`); stage H steps H1–H8 and the H9 Figma branch; the reviewer handover of November 28; the handback to the Codex interim lead (#517 comment); taking the lead back on November 30 (#526, #527); and starting R22. It handed over at about 707,000 tokens.
