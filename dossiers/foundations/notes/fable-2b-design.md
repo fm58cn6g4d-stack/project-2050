@@ -1,10 +1,10 @@
 # Fable session 2b: steering to the debt goal, seeing the risks, and working with less friction (design)
 
-Role: the design note asked for in Fable session 2b's brief (December 3 decision 11; `fable-review-brief.md`, "Session 2"). Status: **a design for Espen to approve, December 3, 2026, on main at `3d85d1b`. Nothing in it is built. It changes no model, input, decision, rule or board line.** Written by `session_01UQzgBu7vFUnGrzBJe8RrXA`. Every figure is read from the committed file named beside it, or computed from the booked path with the method in the appendix; none is an official score. Dollar figures are nominal billions by federal fiscal year. "Debt" is debt held by the public.
+Role: the design note asked for in Fable session 2b's brief (`DEC-2026-12-03-11`; `fable-review-brief.md`, "Session 2"). Status: **a design for Espen to approve, December 3, 2026, on main at `3d85d1b`. Nothing in it is built. It changes no model, input, decision, rule or board line.** Written by `session_01UQzgBu7vFUnGrzBJe8RrXA`. Every figure is read from the committed file named beside it, or computed from the booked path with the method in the appendix; none is an official score. Dollar figures are nominal billions by federal fiscal year. "Debt" is debt held by the public.
 
-Out of scope here, by the brief: the scenario app (an Opus session drafts it; I review that draft later), the workforce model (Fable 2a), and the estimation-bias audit (its own session, December 3 decision 9). The December 3 decisions are in PR #567, which had not merged when this was written, so their IDs do not exist on main yet. They are cited here as "December 3 decision 1" to "12", for that PR's twelve entries dated December 3, in order.
+Out of scope here, by the brief: the scenario app (an Opus session drafts it; I review that draft later), the workforce model (Fable 2a), and the estimation-bias audit (its own session, `DEC-2026-12-03-09`). The December 3 decisions were recorded in PR #567, which merged after this note was written; their IDs are restored here.
 
-**The whole federal budget first.** As booked, the federal government runs an overall deficit of $2,303.8B (4.25% of GDP) in FY2040 and $3,570.2B (3.73%) in FY2056. Debt is 116.05% of GDP in FY2040, its peak, and 113.50% in FY2056 (`models/data/whole-federal-budget.csv`, `booked_plan`). The goal is under 100% by FY2056 (December 3 decision 1), so the plan is 13.5 points short. The general fund's margin is a separate, smaller measure and is not a surplus.
+**The whole federal budget first.** As booked, the federal government runs an overall deficit of $2,303.8B (4.25% of GDP) in FY2040 and $3,570.2B (3.73%) in FY2056. Debt is 116.05% of GDP in FY2040, its peak, and 113.50% in FY2056 (`models/data/whole-federal-budget.csv`, `booked_plan`). The goal is under 100% by FY2056 (`DEC-2026-12-03-01`), so the plan is 13.5 points short. The general fund's margin is a separate, smaller measure and is not a surplus.
 
 ## Part 1. One page for Espen
 
@@ -18,7 +18,7 @@ Out of scope here, by the brief: the scenario app (an Opus session drafts it; I 
 
 | # | Proposal | What it gives you | Part |
 | --- | --- | --- | --- |
-| 1 | A **debt account**: a short table with one row for every booking that moves FY2056 debt, its offset or your OK, and a running balance | The booking rule (December 3 decision 2) enforced by a check, not by memory | 2.3 |
+| 1 | A **debt account**: a short table with one row for every booking that moves FY2056 debt, its offset or your OK, and a running balance | The booking rule (`DEC-2026-12-03-02`) enforced by a check, not by memory | 2.3 |
 | 2 | A **"cost to the goals" line** on every booking PR and every decision-sheet option | You see the debt and household cost before you answer, in one sentence | 2.4 |
 | 3 | **Checkpoints** on the way to FY2056 (FY2035, 2040, 2045, 2050), set once R07–R17 has priced the path | An offset that only arrives in the 2050s cannot pass as "paid for" | 2.5 |
 | 4 | The **R07–R17 batch in two parts**: repay the 3.3 points (about $72B a year in FY2040), then the rest of the way to under 100% (about $294B a year in all) | The December drift is settled as its own item | 2.6 |
@@ -30,7 +30,7 @@ Out of scope here, by the brief: the scenario app (an Opus session drafts it; I 
 
 **What I would build first, if you approve:** proposals 1 and 2 together (one PR, about a day of one session), because every later booking and the R07–R17 batch need them. Then 5, then 6 to 8. The staged plan is in part 6.
 
-**One thing to record.** Your message today withdrew the trust-fund cushion idea. December 3 decision 3 in PR #567 still records the cushion as decided. The lead should add an entry that supersedes it. This design assumes your later message: the 75-year test stands, and the headline is debt held by the public with Social Security's surplus invested in Treasury bonds and lowering what the government borrows from others.
+**One thing to record.** Your message today withdrew the trust-fund cushion idea. `DEC-2026-12-03-03` in PR #567 still records the cushion as decided. The lead should add an entry that supersedes it. This design assumes your later message: the 75-year test stands, and the headline is debt held by the public with Social Security's surplus invested in Treasury bonds and lowering what the government borrows from others.
 
 ## Part 2. Debt steering
 
@@ -57,7 +57,7 @@ Four reasons, each checked in the files.
 1. **No booking shows its debt cost when it is decided.** The December decision rows that cost money give dollars, not debt (`fable-review-1-findings.md` 2.2). The household goals of December 1 added 1.91 points in one PR.
 2. **The gate watches other numbers.** `.github/scripts/agent_gate.py` (`headlines_at`) reports "Total debt 2056" from two places: the legacy long-term model (190.8%, not the plan of record) and the budget's summary (113.495%). The second is treated as an ordinary number that may move 1% of itself, about 1.1 points, and still count as routine. None of your current tests is on the gate's list: not the under-100% goal, not A2, B3 or F2.
 3. **The goal is one year, thirty years out.** A cost now and a promise in the 2050s leave FY2056 unchanged and every year before it worse. Debt already peaks in FY2040.
-4. **The plan's own rule for Congress is stricter than the project's rule for itself.** `5-budget-process.md` part 3 (G20 B, decided) sets a debt path, certifies measured results each year and leans on the lesson that the rules that worked "control what each new law does". Until today the project applied no such rule to its own bookings. December 3 decision 2 is that rule. What follows is how to make it run.
+4. **The plan's own rule for Congress is stricter than the project's rule for itself.** `5-budget-process.md` part 3 (G20 B, decided) sets a debt path, certifies measured results each year and leans on the lesson that the rules that worked "control what each new law does". Until today the project applied no such rule to its own bookings. `DEC-2026-12-03-02` is that rule. What follows is how to make it run.
 
 ### 2.3 The debt account
 
@@ -66,7 +66,7 @@ A small table the project keeps, `models/data/debt-account.csv`, and a check tha
 - **One row per PR that moves booked FY2056 debt.** Columns: PR, date, the decisions it books, the change in FY2040 deficit, the change in FY2040 debt and in FY2056 debt, the kind of change (below), the offset named, your OK by decision ID if there is no offset, and the running balance still to be offset.
 - **The check.** The rebuild compares booked FY2056 debt with the opening figure plus the sum of the rows. If they differ by more than 0.01 point, the checks fail. So a PR that moves debt cannot merge without adding its row, and a row cannot be complete without an offset or your OK. This follows the standards' "checks, not memory".
 - **Three kinds of row.**
-  - **A booking:** a decided change to what the plan does. It names its offset in the same PR, or carries your OK (December 3 decision 2).
+  - **A booking:** a decided change to what the plan does. It names its offset in the same PR, or carries your OK (`DEC-2026-12-03-02`).
   - **A correction or re-estimate:** an error fixed, a new CBO baseline, a better estimate of something already decided. It needs no offset in its own PR, since nobody chose it, but it goes on the balance, and the balance is brought to you at each review. *This is my proposal, not yet your rule: question 1.*
   - **An offset:** a change that lowers debt, tied to the rows it pays for.
 - **Small changes.** A row under 0.05 point (about $17B if it fell in one year in the early 2030s) needs no separate OK. Small rows are summed, and when the sum passes 0.25 point it comes to you as one item. *Question 2.*
@@ -114,7 +114,7 @@ That example is #562 as it would have read. The line goes at the top of the PR d
 
 - **An offset counts if FY2056 debt is no higher and the FY2040 peak is no higher.** If it meets the first and not the second, the line says so ("offset arrives after FY2040; peak +0.2 points") and it needs your OK like an unoffset cost.
 - **An offset names its source's risk.** An offset from a revenue row the settlement lists as uncertain (the wage stack, scores made before the 2025 tax law) is flagged with that row's risk ID from part 3. It still counts; you see what it rests on.
-- **Checkpoints.** Once R07–R17 has priced the path to under 100%, the path's FY2035, 2040, 2045 and 2050 values become checkpoints on the panel, and the cost line reports the nearest one as well as FY2056. Until then the peak test above stands in. Setting checkpoints is a recommendation for the R07–R17 batch; it does not change December 3 decision 1.
+- **Checkpoints.** Once R07–R17 has priced the path to under 100%, the path's FY2035, 2040, 2045 and 2050 values become checkpoints on the panel, and the cost line reports the nearest one as well as FY2056. Until then the peak test above stands in. Setting checkpoints is a recommendation for the R07–R17 batch; it does not change `DEC-2026-12-03-01`.
 - **Where the debt goal sits beside the plan's own rule.** G20 B's path for Congress was drawn for 110%. When R07–R17 prices the new path, `5-budget-process.md` part 3.1's target needs the same update, so the project's bookkeeping and the law it proposes steer to one line.
 
 ### 2.6 Offsetting the 3.3 points through R07–R17
@@ -122,12 +122,12 @@ That example is #562 as it would have read. The line goes at the top of the PR d
 - **The size.** Taking FY2056 debt from 113.50% back to 110.2% needs about **0.13% of GDP a year**, phased in over FY2032–36: about $72B in FY2040 and $127B in FY2056. Fable 1 estimated 0.14% and $77B; the figures agree.
 - **Two parts, decided separately.** Part A repays the drift: 3.3 points, about $72B a year. Part B is the rest of the way: a further 10.2 points, about $222B a year more in FY2040. Part A is the debt account's opening balance going to zero. Part B is the path that the checkpoints then hold.
 - **Every option in the batch carries the cost line with its sign reversed,** and the household results beside it, because most offsets land on households. `debt-gap-results.md` part 6 already shows that frontier: if the health contribution carried the whole under-100% path, the base rate would be about 5.2% and the old take-home reading would fall to about 54%.
-- **Where the candidates come from** (all already on the register or the board; none is new): R07 (VAT size and timing), R11 (fuel taxes), R16 and R20 (the tax stack and contingencies), the mark-to-market option below billionaires (board item 13), and the cost principle of December 3 decision 9: do fewer things well. The estimation-bias audit may also find costs booked too high, which would be re-estimate rows that lower the balance.
+- **Where the candidates come from** (all already on the register or the board; none is new): R07 (VAT size and timing), R11 (fuel taxes), R16 and R20 (the tax stack and contingencies), the mark-to-market option below billionaires (board item 13), and the cost principle of `DEC-2026-12-03-09`: do fewer things well. The estimation-bias audit may also find costs booked too high, which would be re-estimate rows that lower the balance.
 - **Order of work.** The debt account and cost line come first. The estimation-bias audit should finish before the batch is put to you, since it can move the balance in either direction. R07–R17 then prices options against a settled balance.
 
 ### 2.7 A risk in the recorded decisions, flagged and not changed
 
-December 3 decision 2 asks each booking to name its offset, or to show its debt cost and get your explicit OK. As written, an OK settles the booking and nothing afterward tracks it, which is how the first 3.3 points arrived. The debt account's balance closes that gap without changing the decision: an OK'd cost stays on the balance until an offset pays it. If you would rather an OK cleared the cost for good, say so and the balance will only hold re-estimates. *Question 3.*
+`DEC-2026-12-03-02` asks each booking to name its offset, or to show its debt cost and get your explicit OK. As written, an OK settles the booking and nothing afterward tracks it, which is how the first 3.3 points arrived. The debt account's balance closes that gap without changing the decision: an OK'd cost stays on the balance until an offset pays it. If you would rather an OK cleared the cost for good, say so and the balance will only hold re-estimates. *Question 3.*
 
 ## Part 3. The whole-plan risk table
 
@@ -147,7 +147,7 @@ December 3 decision 2 asks each booking to name its offset, or to show its debt 
 | --- | --- |
 | ID | `RSK-01` and so on; the same ID is written beside the risk in its dossier's section 8 |
 | Risk | One plain sentence |
-| Kind | Legal · revenue yield · cost · delivery and workers · prices and interest · behavior · politics (what-if only, December 3 decision 5) |
+| Kind | Legal · revenue yield · cost · delivery and workers · prices and interest · behavior · politics (what-if only, `DEC-2026-12-03-05`) |
 | What rests on it | Provision IDs, and which tests (the debt goal, A2, B3, F2, the 75-year test) |
 | Size on the whole budget | FY2040 deficit, $B; FY2056 debt, points; computed by the same tool as the cost line |
 | Size for households | Change in A2 and B3 where the risk or its backup reaches them |
@@ -172,7 +172,7 @@ Sizes are from the files named. Where a size is marked *F1*, it is Fable 1's rol
 | --- | ---: | ---: | --- | --- | --- |
 | Health's budget cap (D2) misses | +243.4 | about +9 points (*F1*) | Base rate steps up, to about +1.1 points | In the law (G13) | Base rate, so A2 |
 | Wealth tax struck (HS2) | +104.0 | not yet sized | Deferral charge, surcharge, then base rate (+0.46) | In the law (G13) | Base rate |
-| States' payment struck | 614 (466 health, 148 long-term care) | not yet sized | "Hold harmless"; conditions on other money | Named only | **Re-check running** (December 3 decision 7) |
+| States' payment struck | 771 (475 health, 296 long-term care) | 151.0% in FY2056 if the general fund carried it all | "Hold harmless"; conditions on other money | Named only | **See the re-check** (`states-payment-recheck.md`; `DEC-2026-12-03-07`) |
 | Revenue yields fall short together (wage stack and pre-2025 scores) | +248.2 | about +13 points (*F1*) | None | None | — |
 | Employers pass on half their health savings | about −370 of revenue | not yet sized | None | None | General fund, Social Security and A2 at once |
 | VAT not enacted (S15, S16: 186 net in FY2040) | +186 | not yet sized | Base rate to about 4.5% (memo G23) | Named only | Base rate |
@@ -182,10 +182,10 @@ Sizes are from the files named. Where a size is marked *F1*, it is Fable 1's rol
 | Prices rise faster than CBO assumes | not sized | not sized | See 3.5 | Not yet written | See 3.5 |
 
 - **Reading it.** Two of ten rows have a backup that works without a new decision. Three of the four named backups end at the base rate.
-- **The states' payment row is a pointer.** The Opus re-check (`dossiers/foundations/notes/states-payment-recheck.md`, branch `claude/states-payment-recheck`, not yet pushed when I wrote this) owns its size, the legal reading and the fallback. This design only asks that its result fill the columns above, so it slots in. One thing for that session, found in passing: the care specifications still say the states pay "half" (HLT-7.17) and "50%" (HLT-9.09), while the booking is 100% for both (`states-2026-11-20.md`).
-- **Politics.** By December 3 decision 5 the Senate rules change is assumed, and a failed VAT is a what-if. The VAT row above is that what-if, sized; no rules-change row is proposed.
+- **The states' payment row is a pointer.** The Opus re-check (`dossiers/foundations/notes/states-payment-recheck.md`, merged after this note was written) owns its size, the legal reading and the fallback, and the row above now carries its figures: about $771B in FY2040, not the $614B this note first took from `fable-review-1-findings.md`. This design only asks that its result fill the columns above, so it slots in. One thing found in passing: the health specification still says the states pay "half" (HLT-7.17), while the booking is 100% (`states-2026-11-20.md`).
+- **Politics.** By `DEC-2026-12-03-05` the Senate rules change is assumed, and a failed VAT is a what-if. The VAT row above is that what-if, sized; no rules-change row is proposed.
 
-### 3.4 What A2 rests on (the dependency map, December 3 decision 6)
+### 3.4 What A2 rests on (the dependency map, `DEC-2026-12-03-06`)
 
 A2 reads 81.6% of workers in the bottom four fifths ahead in FY2040, by an average of $6,499 a year. The all-workers reading beside it is 57.2% (`fair-financing/notes/take-home-views.md`). Its ten items, with what each rests on:
 
@@ -206,7 +206,7 @@ A2 reads 81.6% of workers in the bottom four fifths ahead in FY2040, by an avera
 - **The base rate links A2 to the backups.** Every backup in 3.3 that lands on the base rate is also a cut in the first item. The table's "lands on" column makes that visible; today nothing does.
 - **Three items rest on generous counting** rather than on a risk: full take-up, no job loss, and an average value of leave. They belong in the map as stated assumptions with a range, and the estimation-bias audit is the place to test them.
 
-### 3.5 Inflation (December 3 decision 12)
+### 3.5 Inflation (`DEC-2026-12-03-12`)
 
 **What the files say today.** No model in the project has an inflation or wage-pressure term. The budget model assumes interest rates do not respond to the plan's borrowing (`models/tools/budget/assumptions.md`, ASM-RATE-NOFEEDBACK). The one priced effect is the rate shock: a point more from FY2035 adds about 4 points to FY2040 debt and 23 by FY2056. One effect was priced once and then dropped: the VAT's price rise lifting indexed benefits (`fair-financing/review-milestone.md`, B-1; `notes/settlement-results.md` line 333). The VAT is booked again at 2.88% and that row has not come back.
 
@@ -295,12 +295,12 @@ A2 reads 81.6% of workers in the bottom four fifths ahead in FY2040, by an avera
 
 Each is under an hour unless noted. None changes a figure.
 
-1. **Supersede December 3 decision 3** with your withdrawal of the cushion idea (the lead's next decision round).
+1. **Supersede `DEC-2026-12-03-03`** with your withdrawal of the cushion idea (the lead's next decision round).
 2. **Put the goals on the gate's headline list** and take the legacy 190.8% off it: FY2056 debt of record, with any move sent to you; A2, B3, F2; the 75-year test. Tier 3, since it edits `.github/`.
 3. **Move the "not a source" rows** out of `models/data/inputs/decided-revenue.csv`.
 4. **The checks fail in a fresh session's clone.** `models/registry/test_toolkit_check.py` treats "commit not in this clone" warnings as a failure when history is shallow, and the script stops there, before the last checks. Every new session meets this. Either the test tolerates the warnings or the brief tells sessions to fetch full history first.
 5. **Update `2-settlement.md` part 5** to point at the generated table, and mark its step-7 figures as historical. Part 9's headline (114.5% and 110.2%) is also behind the generated note (116.0% and 113.5%).
-6. **Correct the care specifications' "half" and "50%"** for the states' payment to match the booking (for the re-check session).
+6. **Correct the health specification's "half"** (HLT-7.17) for the states' payment to match its 100% booking. HLT-9.09's 50% for long-term care is right as written: S05 books the other 50% separately (the reviewer's correction on #572).
 7. **Produce A2 at half pass-through,** one number, in `take-home-views.md`.
 8. **Refresh the stale status labels** in `models/data/inputs/funds-ss-provisions.csv` (Fable 1's item; still open).
 9. **The indexation list:** every booked dollar amount and whether it rises with prices (half a day).
