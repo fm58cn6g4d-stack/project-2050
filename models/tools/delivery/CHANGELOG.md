@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-delivery`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.5.1 (2026-12-04)
+
+- **Two nits from the review of #575:** the care pool reads its start year from its members' `supply_start` parameters instead of a fixed 2030; the card says a building line's "by" year is its peak year, not a due date. (The reviewer's third nit, the replacement-battery undercount in 0.2.0, was fixed in 0.3.0.)
+- **Results:** no figure moved.
+
 ## 0.5.0 (2026-12-04)
 
 - **Stage 5:** thirteen more validation rows (`BM-DEL-12` to `-24`): four check the hiring and physical records against the research series; nine run the model's flags on past surges, six of them independent (construction in 2003-06, 2013-18 and 2021-24, health jobs after 2014, the Korean War build-up, the early-1980s build-up) and three the episodes the economy-wide thresholds were set between. Five of the six independent rows pass; the 2013-18 construction recovery is a miss, explained in the card. `remedies` (how much later each group's schedule would have to run to fit) is a new results key; `findings_tables.py` writes the generated tables of the findings note (`dossiers/foundations/delivery-capacity/findings.md`), and a test keeps them current.

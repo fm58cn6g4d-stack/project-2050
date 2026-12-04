@@ -182,6 +182,7 @@ Every input is a row of `parameters.csv` on the toolkit's schema (`models/schema
 
 ## Limits
 
+- **A building line's "by" year is its peak year, not a due date.** A build program has no single date on which it is due; the report's "needs N by YEAR" gives the year its need for workers is largest (review of #575).
 - **The building lines start with a jump,** now phased over 2030 and 2031 by an assumption (`build_first_year_share`); the stress case keeps the whole step.
 - **The economy-wide flags turn on timing in 2029-30.** Spending that starts on enactment in 2029 (the child benefit, the health restoration) arrives before most taxes, which start in tax year 2030, and CBO has the economy slightly above potential then. A different effective date moves the flag.
 - **A steady push is treated as absorbed.** The plan's push on demand stays at two to three percent of potential output through the 2030s. The indicator flags only changes; whether a standing push of that size keeps interest rates higher is the dynamic layer's question, not answered here.

@@ -1,6 +1,6 @@
 # Can the country deliver what the plan pays for in 2029-2040? Findings and recommended plan changes
 
-Role: the findings note of the delivery-capacity model (`MOD-delivery` 0.5.0, exploratory; `models/tools/delivery/`), asked for by `DEC-2026-12-03-10` and, for inflation risk, `DEC-2026-12-03-12`. It is also the real-resource calendar the strategic review asked R03 to become. Status: **analysis for Espen's decisions, December 4, 2026. It books nothing and changes no adopted input, date or decision.** Every recommendation is a flagged option. Written by `session_01UQzgBwTK82ZdaxQWFzMRvU`; the design is `dossiers/foundations/notes/fable-2a-workforce-design.md`. The figures are from the recorded run `RUN-delivery-2026-12-04-c`; the two tables marked "generated" are rewritten from `results.json` by `models/tools/delivery/findings_tables.py`, and a test fails if they drift.
+Role: the findings note of the delivery-capacity model (`MOD-delivery` 0.5.1, exploratory; `models/tools/delivery/`), asked for by `DEC-2026-12-03-10` and, for inflation risk, `DEC-2026-12-03-12`. It is also the real-resource calendar the strategic review asked R03 to become. Status: **analysis for Espen's decisions, December 4, 2026. It books nothing and changes no adopted input, date or decision.** Every recommendation is a flagged option. Written by `session_01UQzgBwTK82ZdaxQWFzMRvU`; the design is `dossiers/foundations/notes/fable-2a-workforce-design.md`. The figures are from the recorded run `RUN-delivery-2026-12-04-d`; the two tables marked "generated" are rewritten from `results.json` by `models/tools/delivery/findings_tables.py`, and a test fails if they drift.
 
 **The whole federal budget first.** As booked, the federal government runs an overall deficit of $2,303.8 billion (4.25% of GDP) in FY2040, and debt held by the public is 116.0% of GDP in FY2040 and 113.5% in FY2056, against the goal of under 100% (`models/data/whole-federal-budget.csv`). Nothing here moves those figures. This note asks whether the workers, agencies, states and physical supply lines exist to do what that money pays for, on the dates the plan sets. Where they do not, the likely effect is that spending arrives later than booked, which lowers early deficits and delays what households get.
 
@@ -179,6 +179,6 @@ Central case, by year. Care and building workers are calendar years; agency staf
 
 ## 6. For the lead and the board
 
-- All five stages of the approved design are built: `MOD-delivery` 0.5.0, exploratory.
+- All five stages of the approved design are built: `MOD-delivery` 0.5.1, exploratory.
 - The ten recommendations in section 1 are options for a decision sheet. Each changes a date or a volume the dossiers set; none is decided here.
 - Three dossier inconsistencies found on the way (research note 09): the child benefit's start (on enactment in 2029, or July 2030); the carbon price's start (January or July 2030); the VAT's rate in the settlement text (about 4.9% in one place, 2.88% in another).

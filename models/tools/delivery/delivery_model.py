@@ -381,15 +381,16 @@ def care_pool():
     e25 = {g: p('emp_2025_' + g, 2025) for g in POOL}
     tot = sum(e25.values())
     base = lambda y: sum(baseline(g, y) for g in POOL)
+    start = min(int(p('supply_start_' + g)) for g in POOL)   # the members' own first year of added supply (review of #575)
     b = (base(2035) / base(2025)) ** 0.1 - 1
     out = {}
     for case in CASES:
         need = 0.0
         for y in YEARS:
             d = sum(demand(l, y, case) for l in LINES if l[2] in POOL)
-            n = y - 2030 + 1
+            n = y - start + 1
             if d > 0 and n > 0:
-                need = max(need, ((((d + base(y)) / base(2029)) ** (1.0 / n) - 1) - b) * 100)
+                need = max(need, ((((d + base(y)) / base(start - 1)) ** (1.0 / n) - 1) - b) * 100)
         ceil = sum(e25[g] * ceiling(g, case) for g in POOL) / tot
         lo = sum(e25[g] * p('ceiling_pts_' + g, 'none', 'low') for g in POOL) / tot
         hi = sum(e25[g] * p('ceiling_pts_' + g, 'none', 'high') for g in POOL) / tot

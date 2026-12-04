@@ -6604,8 +6604,8 @@
   "code": {
    "dossiers/care/tools/workforce_demand.py": "7d89888bfb8187509670564bbb0d3773b801577b59c469e1e69843ece584f9a2",
    "models/tools/delivery/build_paths.py": "d88befe2e97aca2cba98da5eb2d75c1121408bdb05a3b6668f9f78c98eb3a3cd",
-   "models/tools/delivery/delivery_model.py": "cc3633a8f4c7bee720e7d6cdfba990777ed6447b4a3d2b96a84eb1c8ba587b0f",
-   "models/tools/delivery/delivery_run.py": "2bb182f281a808ee06db11169e44e209790d432518ca9407b1b897fde78438b6",
+   "models/tools/delivery/delivery_model.py": "85f85e293d7c80b3a3e4ef18d046238033a17252d4d0bad42c5d8743a601be15",
+   "models/tools/delivery/delivery_run.py": "26440fa311db8ca7f6394cc40a23d2a7ca814e02c20cb2c011b747b9fb3d6fb1",
    "models/tools/delivery/economy.py": "0b98cf8d726727556548fc5f2a1b4a442f815835ba90105d1fce14e7ab23a32a",
    "models/tools/delivery/institutions.py": "80429b3a9653e75688011d4bb8ed62262f6558020a6154d28908e9dd902b679a"
   },
@@ -6625,7 +6625,7 @@
    "models/tools/immigration/results.json": "897a1e4bc383be8106aa2280333cd4e08993f74a57730fa6ba75f8f0c43af044"
   },
   "model_id": "MOD-delivery",
-  "model_version": "0.5.0",
+  "model_version": "0.5.1",
   "price_basis": "not applicable (counts of workers)",
   "scenarios": [
    "central",
