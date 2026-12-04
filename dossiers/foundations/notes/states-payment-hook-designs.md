@@ -66,7 +66,7 @@ Reading it:
 - **FAM-2.08.** Make it a condition on the child care money, or drop it (the re-check's point 3).
 - **Unchanged:** HLT-7.01's entitlement for everyone outside a holdout state's Medicaid population. How holdout states' Medicaid enrollees get the plan's added benefits (for example, the plan as secondary payer) is a drafting choice for the design PR.
 
-## Recommendation
+## Recommendation (Espen chose it, December 4)
 
 **Hook (d), the whole health-and-care takeover, as one election per state,** with the state's consent to offset written into the agreement. This is a recommendation.
 - It is the only hook that has firm legal ground, collects money and keeps universal access.
@@ -74,10 +74,12 @@ Reading it:
 - Hook (b) is an acceptable variant if Espen wants states to be able to join health first and long-term care later.
 - Hook (a) should not be used. Hook (c) does not raise the money.
 
-## Decisions for Espen
+## Decisions for Espen (answered)
 
-1. Which hook: **(d)**, one election for health and long-term care together (recommended); (b) separate elections; or (a), conditioning residents' access (not recommended)?
-2. In a state that declines, should its Medicaid enrollees stay in Medicaid until the state joins (recommended: costs nothing extra), or move to the plan anyway at federal cost? Moving 20% of the payment's worth would be about +7 points of FY2056 debt.
+Espen answered both, December 4, in this note's authoring session: "go with hook (d), keep enrollees on Medicaid". The lead records the `DEC-` rows.
+
+1. **Which hook: (d)**, one election for health and long-term care together, as recommended. Options (b) and (a) are not chosen.
+2. **In a state that declines, its Medicaid enrollees stay in Medicaid until the state joins**, as recommended. This costs nothing extra: the debt case is 117.2% of GDP in FY2056 with every state in, or slightly lower with holdouts.
 
 ## A correction to the re-check
 
