@@ -21,7 +21,7 @@ BAAJA is now in the baseline of every case except the two "before BAAJA" referen
 | Path E (early): Congress raises permitting and HUD staff steadily over FY2027-29: the decided set, staffing read as a percentage of size only | 57% / 79% / 96% | 2036 | 1.5 / 3.3 | 18.4 / 39.4 | 3,566 | 17 |
 | Path E (early): Congress raises permitting and HUD staff steadily over FY2027-29: the decided set, staffing read as staff added a year only | 57% / 80% / 96% | 2036 | 1.5 / 3.3 | 18.5 / 39.5 | 3,567 | 17 |
 | Path L (late): small increases in FY2027-28; most re-staffing enacted in 2029 with the plan: 2029 current law with BAAJA | 50% / 58% / 65% | 2049 | 1.3 / 2.4 | 14.7 / 29.2 | 2,767 | 0 |
-| Path L (late): small increases in FY2027-28; most re-staffing enacted in 2029 with the plan: the decided set with BAAJA, the builder from 2031 | 57% / 79% / 96% | 2036 | 1.5 / 3.2 | 18.3 / 39.0 | 3,560 | 18 |
+| Path L (late): small increases in FY2027-28; most re-staffing enacted in 2029 with the plan: the decided set with BAAJA, the builder from 2030 | 57% / 79% / 96% | 2036 | 1.5 / 3.2 | 18.3 / 39.0 | 3,560 | 18 |
 | Path L (late): small increases in FY2027-28; most re-staffing enacted in 2029 with the plan: the decided set with BAAJA but without the plan's grid statute and standby builder (CLI-6, CLI-10) | 57% / 76% / 92% | 2036 | 1.5 / 2.8 | 16.8 / 33.8 | 2,912 | 85 |
 | Path L (late): small increases in FY2027-28; most re-staffing enacted in 2029 with the plan: the decided set, BAAJA's transmission effect at the engine's own default (low end) | 57% / 76% / 93% | 2036 | 1.4 / 2.5 | 15.5 / 30.7 | 2,642 | 84 |
 | Path L (late): small increases in FY2027-28; most re-staffing enacted in 2029 with the plan: the decided set, BAAJA's transmission effect at RFF's finding (high end) | 57% / 83% / 97% | 2035 | 1.7 / 4.1 | 21.8 / 49.7 | 4,662 | 3 |
@@ -44,14 +44,14 @@ The record for new 345 kV+ lines is 3,980 miles (2013) and the best three years 
 | Path | Builder starts | Review starts | Review, years | First lines carry power | Range | Without BAAJA |
 | --- | --- | --- | --- | --- | --- | --- |
 | E | 2030 | 2031 | 2.8 | 2037 | 2035-2039 | 2039 |
-| L | 2031 | 2032 | 2.9 | 2038 | 2036-2040 | 2040 |
+| L | 2030 | 2031 | 3.0 | 2037 | 2035-2039 | 2039 |
 
 ## Goals each path supports (2035)
 
 | Path | Clean power 2035 (lower reading) | Range, low to high transmission effect | Model's 2035 share, rounded down | Meets the 80% standard in (range) | Builder's first lines | What the plan's grid provisions add in 2035 |
 | --- | --- | --- | --- | --- | --- | --- |
 | E | 80% (79%) | 76%-83% | 79% | 2036 (2035-2036) | 2037 | +3 points, +1.4 TW-miles |
-| L | 79% (79%) | 76%-83% | 79% | 2036 (2035-2036) | 2038 | +3 points, +1.4 TW-miles |
+| L | 79% (79%) | 76%-83% | 79% | 2036 (2035-2036) | 2037 | +3 points, +1.4 TW-miles |
 
 **Check against RFF.** RFF (SRC-4789): about 30% more transmission by 2041 with BAAJA than without, current policy. The model: +18% at full strength, +17% on Path E and +17% on Path L (current law, 2041 against 2041), with the central transmission effect (2.0 points; the engine's own default, 1.0, is the low end and gives about +9%). The high-end rows raise it until full strength gives +31%.
 

@@ -1,6 +1,6 @@
 # BAAJA in the baseline: two capacity paths, timeline estimates and goals
 
-Role: the findings of the BAAJA re-run of the energy and delivery models, asked for by Espen on December 4, 2026 (`DEC-2026-12-04-42`: "recheck for BAAJA and effect of additional grid provisions of project 2050, calculate timeline estimates and use to set plan goals"). Status: **draft, December 4, 2026.** It is a scenario analysis that books nothing; the clean power booking and the energy model's results of record are unchanged until the lead books a change. Model outputs: `models/tools/energy/baaja_results.md` (generated) and `models/tools/delivery/results.json`, key `baaja_paths` (`MOD-delivery` 0.9.0). Levers: `models/tools/delivery/baaja_paths.csv`; agency facts: `models/tools/delivery/baaja_agencies.csv`. Background on the law: `dossiers/foundations/notes/baaja.md`.
+Role: the findings of the BAAJA re-run of the energy and delivery models, asked for by Espen on December 4, 2026 (`DEC-2026-12-04-42`: "recheck for BAAJA and effect of additional grid provisions of project 2050, calculate timeline estimates and use to set plan goals"). Status: **draft, December 4, 2026.** It is a scenario analysis that books nothing; the clean power booking and the energy model's results of record are unchanged until the lead books a change. Model outputs: `models/tools/energy/baaja_results.md` (generated) and `models/tools/delivery/results.json`, key `baaja_paths` (`MOD-delivery` 0.9.0). Levers: `models/tools/delivery/baaja_paths.csv`; agency facts: `models/tools/delivery/baaja_agencies.csv`. Background on the law: `dossiers/foundations/notes/baaja.md`. **Superseded in part:** the 2035 clean-power figures, the transmission totals and goals 2-4 below use a hand-set transmission effect, and `claude/energy-tx-demand` (`MOD-energy` 0.2.x, the demand-responsive energy model, the next PR) replaces them. Take the staffing, line-date and HUD results from this note, and the energy figures and goals from that branch.
 
 **Whole budget first (unchanged by this note):** FY2040 deficit $2,303.8 billion (4.25% of GDP); debt 116.0% of GDP in FY2040 and 113.5% in FY2056; the goal is under 100%.
 
@@ -64,7 +64,7 @@ The engine's own permitting effect gives about +9% by 2041, a third of RFF's. Bo
 - **The physical build is the catch.** The central case needs about 3,560 miles of 345 kV+ line a year at its peak. That is under the record year (3,980 in 2013) but above the best three years (2,510), and nearly double the pre-BAAJA plan's 1,836. RFF's figure would need about 4,660 miles, above any year on record. This is why the central case stays below RFF.
 - **The builder's first lines** (`baaja.py`, `line_arrival`). The sum is: the builder starts, takes a year to pick projects, goes through BAAJA's review, then about three years of construction. BAAJA's review is about 2.5 years at full staff (range 2 to 3.5), stretched by the capacity index.
   - **Path E:** the builder starts in 2030 (`DEC-2026-12-04-22`); first lines carry power in **2037** (range 2035-39).
-  - **Path L:** the builder's effective start is 2031, because the reviewing agencies are under strength; first lines in **2038** (range 2036-40).
+  - **Path L:** the builder also starts in 2030; its thinner review staff stretch the review (capacity 0.83 against Path E's), and first lines still carry power in **2037** (range 2035-39). An earlier version also moved Path L's start to 2031, counting the understaffing twice (the review of #588).
   - **Without BAAJA,** the same builder would deliver in 2039-40. #577's "after 2036" holds, now with a date. The transmission effect does not move these dates; they rest on review and construction time.
 
 ## What BAAJA does not fix
@@ -73,7 +73,7 @@ The engine's own permitting effect gives about +9% by 2041, a third of RFF's. Bo
 - **Line crews.** #577 found about 5,000 more line workers needed a year than can be trained through 2036, at the pre-BAAJA pace (1,836 miles at peak). The central case raises the peak to about 3,560 miles, so the need for line workers nearly doubles. The FY2029 apprenticeships (#577) become the plan's binding step for the 2035 goal, and they likely need to be larger than #577 sized them.
 - **Agency staff.** Federal permitting staff are down 20-30% since early 2025 (SRC-6208). The table above has the agency-by-agency figures. BAAJA authorizes $150 million a year for ESA consultation and little else, and it penalizes officials for missed deadlines.
 - **Interconnection.** The rules come from FERC within one to two years, but utilities' studies still take years. The engine's faster interconnection assumes the rules work.
-- **Lock-in.** Permit certainty (sec. 1401) protects the plan's approvals after 2029, but it also locks in 2026-28 approvals (`baaja.md`, open question 5). This analysis does not model it.
+- **Lock-in.** For non-federal sponsors, permit certainty (sec. 1401) protects the plan's approvals after 2029, but it also locks in any permit in effect from November 6, 2026, including ones issued earlier (`baaja.md`, open question 5). This analysis does not model it.
 
 ## HUD, housing and transportation
 
@@ -93,10 +93,10 @@ The engine's own permitting effect gives about +9% by 2041, a third of RFF's. Bo
 
 ## Recommended plan goals and the path to assume
 
-1. **Assume Path L for plan goals; treat Path E as the upside and the 2027-28 ask.** Path E depends on a divided government passing staff money in FY2027-29. For clean power the choice barely matters (79.3% against 79.5%). It matters for agency dates (two years) and for the builder's lines (a year).
+1. **Assume Path L for plan goals; treat Path E as the upside and the 2027-28 ask.** Path E depends on a divided government passing staff money in FY2027-29. For clean power the choice barely matters (79.3% against 79.5%). It matters for agency dates (about two years); the builder's first lines arrive in 2037 on both paths, a few months later on Path L.
 2. **Clean power, 2035:** plan on **78%**, up from "73% or lower". That is about a point under the central 79% to allow for transformers and line crews, which the engine does not limit; the range is 76-83%. Keep the standard at 80% by 2035. The central case reaches 80% in 2036, and the high end in 2035, so 80% by 2035 is now a stretch the plan can reach, not a target it is built to miss.
 3. **Grid lines:**
-   - Set the goal as the **public builder's first new lines carrying power in 2038** (Path L; 2037 on Path E).
+   - Set the goal as the **public builder's first new lines carrying power in 2037** (both paths; range 2035-39).
    - Add about **18 TW-miles of transmission in 2026-35 and about 39 by 2040**, against 12.7 and 22.8 before BAAJA. That is a peak of about 3,500 miles of 345 kV+ line a year in the late 2030s.
 4. **Size the line-worker apprenticeships and pooled transformer orders to the central build, not the pre-BAAJA one.** These, not permitting, are what stand between 78% and 80%.
 5. **Keep the plan's grid provisions** (CLI-6, CLI-10) and the builder's start in 2029-30, mainly for 2040. Their 2035 value here (about 3 points) is mostly credited before the builder's lines exist; see the energy section.
@@ -115,7 +115,7 @@ Where the plan's demand is large, lumpy and meets a supply that takes years to g
 
 - **Why this one.** The long-term care transfer rests on state Medicaid home care systems and on the care workforce, where #577 finds the largest gap (about 490,000 workers). The health endpoint is mostly a federal move (Medicare, FEHB, the hospital insurance trust fund). Moving the long-term care transfer separates the two state Medicaid changes by a year and gives the care workforce a year more.
 - **What else moves with it.** The bridge (HLT-4.01) runs one more year at about $27-30 billion; the long-term care benefit starts a year later; "everyone served" stays where the care dossier sets it (January 2037, or 2039 under #577's recommendation 2(a)).
-- **Cost.** It saves money once, by timing, and changes nothing permanent. Part B runs $193 billion in FY2035 and $303 billion in FY2036 (`dossiers/care/6bcd-cost.md`); shifted a year, net of the bridge's extra year, federal outlays fall about $160 billion in FY2035, $100 billion in FY2036 and $45 billion in FY2037. FY2040 is unchanged.
+- **Cost.** It saves money once, by timing, and changes nothing permanent. Part B runs $193 billion in FY2035 and $303 billion in FY2036 (`dossiers/care/6bcd-cost.md`); shifted a year, net of the bridge's extra year, federal outlays fall about $160 billion in FY2035, $100 billion in FY2036 and $45-64 billion in FY2037: $64 billion if the shifted year costs what FY2036 did ($367 billion less $303 billion), about $47 billion if costs keep growing 5.5% a year. The quick estimate below uses the lower figure; the higher one moves FY2056 debt by a few hundredths of a point more. FY2040 is unchanged.
 - **Cost to the goals** (quick estimate, not a model run, `goal_cost.py --estimate`): $160B saving once in FY2035; $100B saving once in FY2036; $45B saving once in FY2037. About −0.7 points of FY2056 debt (113.5% → about 112.8%); gap to under 100%: about 12.8 points. FY2040 debt about −0.7 points. Household tests: not estimated here.
 - **Still to do.** The care dossier confirms the sequence and the bridge's extension, and the booking comes later through the lead.
 

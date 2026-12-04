@@ -1061,7 +1061,7 @@
     "2049": 130.9698,
     "2050": 131.0289
    },
-   "label": "Path L (late): small increases in FY2027-28; most re-staffing enacted in 2029 with the plan: the decided set with BAAJA, the builder from 2031",
+   "label": "Path L (late): small increases in FY2027-28; most re-staffing enacted in 2029 with the plan: the decided set with BAAJA, the builder from 2030",
    "line_miles_a_year": {
     "2030": 1407.4319,
     "2033": 2504.2375,
@@ -2009,7 +2009,7 @@
   },
   "grid_start": {
    "E": 2030,
-   "L": 2031
+   "L": 2030
   },
   "line_arrival": {
    "E": {
@@ -2028,17 +2028,17 @@
    },
    "L": {
     "build_years": 3.0,
-    "builder_start": 2031,
-    "capacity_during_review": 0.8593,
-    "first_lines_in_service": 2037.9095,
-    "first_lines_year": 2038,
+    "builder_start": 2030,
+    "capacity_during_review": 0.8303,
+    "first_lines_in_service": 2037.0109,
+    "first_lines_year": 2037,
     "range": {
-     "early": 2036.0,
-     "late": 2040.0732
+     "early": 2035.0,
+     "late": 2039.2152
     },
-    "review_starts": 2032.0,
-    "review_years": 2.9095,
-    "without_baaja": 2040.0
+    "review_starts": 2031.0,
+    "review_years": 3.0109,
+    "without_baaja": 2039.0
    }
   },
   "permit_path": {
@@ -2138,10 +2138,10 @@
     2036
    ],
    "goal_clean_2035": 0.79,
-   "grid_lines_first_year": 2038,
+   "grid_lines_first_year": 2037,
    "grid_lines_range": [
-    2036.0,
-    2040.0732
+    2035.0,
+    2039.2152
    ],
    "grid_provisions_add_2035": 0.0304,
    "grid_provisions_add_tw_miles_2026_35": 1.4466,
