@@ -2,6 +2,12 @@
 
 Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"), newest first. Status: current.
 
+## 0.16.2 (2026-12-04)
+
+Provenance only. The `not_a_source` rows of `models/data/inputs/decided-revenue.csv` move to `models/bookings/decided-revenue-not-a-source.csv`, which no model reads, so the input hash in each results header changes once (Fable review 2b, small fix 3). From here a decision round that only classifies a decision as booking nothing changes no model input and needs no version step.
+
+**Results:** all three reference payloads are identical after removing their headers; every deficit, debt, revenue and spending figure is unchanged. Only the input hash and model-version headers change.
+
 ## 0.16.1 (2026-12-03)
 
 Provenance only. The December 3 decision round (#567) adds `not_a_source` rows to `models/data/inputs/decided-revenue.csv`, so the input hash in each results header changes.

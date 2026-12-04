@@ -47,6 +47,7 @@ ROOT = Path(__file__).resolve().parents[2]
 BUDGET = 'models/data/whole-federal-budget.csv'
 ACCOUNT = 'models/data/debt-account.csv'
 RULES = 'models/data/debt-rules-of-thumb.csv'
+GOALS = 'models/data/goals.csv'
 RECOVERY = 'models/data/recovery-budget.json'
 TAKE_HOME = 'dossiers/foundations/fair-financing/notes/take-home-views.md'
 HOUSEHOLDS = 'dossiers/foundations/fair-financing/notes/household-distribution.md'
@@ -88,11 +89,12 @@ def f2_worst(cell):
     return min(amounts) if amounts else None
 
 
-def tests(rev=None):
+def tests(rev=None, recovery=None):
     """The other goals, read from the generated files: {'ss75', 'a2', 'b3', 'f2'}; a value is None when its
-    source does not carry it (test_goal_cost.py fails if that happens on the committed files)."""
+    source does not carry it (test_goal_cost.py fails if that happens on the committed files). `recovery` is the
+    text of a freshly rebuilt recovery-budget.json, when the rebuild passes one."""
     out = {'ss75': None, 'a2': None, 'b3': None, 'f2': None}
-    t = read(RECOVERY, rev)
+    t = recovery if recovery is not None else read(RECOVERY, rev)
     if t:
         d = json.loads(t)
         out['ss75'] = d['cases'][d['adoption']['selected_architecture_case']]['summary'].get('ss_actuarial_balance')
@@ -105,6 +107,41 @@ def tests(rev=None):
     m = re.search(r'^\| F2 .*\| \*\*((?:met|not met)[^|]*)\*\* \|\s*$', t, re.M)
     out['f2'] = f2_worst(m.group(1)) if m else None
     return out
+
+
+GOAL_COLUMNS = ['goal', 'value', 'unit', 'passes', 'what', 'source']
+
+
+def goals_rows(now, t):
+    """The goals in one small table (models/data/goals.csv), for the merge gate's headline list: the gate reads
+    committed files only, so it cannot run this script. `passes` is filled only where the goal is a pass-or-fail
+    test today; A2 and B3 are reported as values."""
+    yn = lambda ok: 'yes' if ok else 'no'
+    need = {k: v for k, v in t.items() if v is None}
+    if need:
+        raise SystemExit(f'goals not readable from the generated notes: {", ".join(sorted(need))}')
+    return [
+        {'goal': 'debt_fy2056', 'value': f'{now["debt_2056"]:.3f}', 'unit': '% of GDP', 'passes': yn(now['debt_2056'] < GOAL),
+         'what': 'Debt held by the public in FY2056; the goal is under 100% (DEC-2026-12-03-01)', 'source': BUDGET},
+        {'goal': 'debt_fy2040', 'value': f'{now["debt_2040"]:.3f}', 'unit': '% of GDP', 'passes': '',
+         'what': 'Debt held by the public in FY2040', 'source': BUDGET},
+        {'goal': 'ss75', 'value': f'{t["ss75"]:.3f}', 'unit': '% of taxable payroll', 'passes': yn(t['ss75'] >= 0),
+         'what': "Social Security's 75-year actuarial balance; the test is zero or better", 'source': RECOVERY},
+        {'goal': 'a2', 'value': f'{t["a2"]:.1f}', 'unit': '% of Q1-Q4 workers', 'passes': '',
+         'what': 'A2: workers in the bottom four fifths who come out ahead', 'source': TAKE_HOME},
+        {'goal': 'b3', 'value': f'{t["b3"]:.1f}', 'unit': '% of households', 'passes': '',
+         'what': 'B3: working-age households without children in Q1-Q4 losing more than 2% of income', 'source': HOUSEHOLDS},
+        {'goal': 'f2', 'value': f'{t["f2"]:.0f}', 'unit': 'dollars a year', 'passes': yn(t['f2'] >= 0),
+         'what': 'F2: the thinnest gain of any fifth below the top in any year from FY2030', 'source': HOUSEHOLDS},
+    ]
+
+
+def goals_text(rows):
+    buf = io.StringIO()
+    w = csv.DictWriter(buf, GOAL_COLUMNS, lineterminator='\n')
+    w.writeheader()
+    w.writerows(rows)
+    return buf.getvalue()
 
 
 # ------------------------------------------------------------------------------------------------
@@ -380,11 +417,17 @@ def main():
     ap.add_argument('--rules-out', type=Path, help='write the rules of thumb here (after the common rebuild)')
     ap.add_argument('--budget', type=Path, help='with --check: a freshly rebuilt whole-federal-budget.csv to check '
                     'against, so a booking and its row can be regenerated in one run (run-all.sh passes its build copy)')
+    ap.add_argument('--goals-out', type=Path, help='write the goals table here (the merge gate reads the committed copy)')
+    ap.add_argument('--recovery', type=Path, help='with --goals-out: a freshly rebuilt recovery-budget.json')
     a = ap.parse_args()
     if a.rules_out:
         a.rules_out.write_text(rules_text(rules_of_thumb()), encoding='utf-8')
         return 0
     now = booked(a.budget.read_text(encoding='utf-8') if a.budget else read(BUDGET))
+    if a.goals_out:
+        rec = a.recovery.read_text(encoding='utf-8') if a.recovery else None
+        a.goals_out.write_text(goals_text(goals_rows(now, tests(recovery=rec))), encoding='utf-8')
+        return 0
     if a.estimate:
         print(estimate_line(a.estimate, list(csv.DictReader(io.StringIO(read(RULES)))), now))
         return 0
