@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-delivery`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.7.0 (2026-12-04)
+
+- **Labels and provenance only, from #580** (the states' payment as one opt-in election, `DEC-2026-12-04-09`). A minor version, because the results' labels change (`models/schema/README.md`, "Versions"). Five change events quote lines of `dossiers/care/5-delivery.md` and `5bcd-delivery.md` that #580 rewrote. Their quotes now match the new lines, and their labels say what applies to states that join under HLT-7.17's election: wave 1's Medicaid and CHIP children, the first cohort's 90% payment, Treasury's collection with each state's consent, and the January 1, 2035 move of Medicaid home care users and the 90% long-term care payment (`change_events.csv`). The research copy (`dossiers/foundations/delivery-capacity/research/data/change_events_all.csv`) has the same changes.
+- **Results:** labels and input hash only. No count, date, flag or figure moved: the model still counts every state's events, as if every state joins.
+
 ## 0.6.1 (2026-12-04)
 
 - **One fix from Codex's third review of #577.** The stress and favourable cases of the economy-wide indicator took the same end of CBO's range for spending and for taxes, which partly cancel because taxes are subtracted. The stress case now pairs the high spending weights with the low tax weights, and the favourable case the reverse (`economy.py`). The weight on broad taxes also weights the spending that replaces private payments and the health swap; their net is a tax in every year, so it takes the tax side. A test holds the stress reading at or above central, and central at or above favourable, in every year.
