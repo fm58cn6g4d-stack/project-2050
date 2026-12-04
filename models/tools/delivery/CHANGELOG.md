@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-delivery`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.6.0 (2026-12-04)
+
+- **Two fixes from Codex's review of #577.** (1) An agency's first dated need is now a point in time, not the end of the fiscal year that contains it (`agency_hiring.csv`: `first_need_at`, `first_need_date`): USCIS's filing window opens on October 1, 2030, the first day of FY2031, so its staff are due by the end of FY2030, not FY2031; the IRS's, SSA's, HUD's and CMS's first needs fall inside a fiscal year and are read at that date. (2) The cap on the clean-energy credits in FY2038-39 (settlement S17) is sorted as the credits it reduces, not as bookkeeping (`spending_sort.csv`).
+- **Results:** USCIS is late by six years, not five, and a year late even at its best single year held every year (it needs 29% a year for two years, not 18.5% for three); at its first dated need it has 21% of the added staff, not 32%. Share of added staff on board at the first dated need: IRS 31% (was 36%), SSA 12% (16%), CMS 25% (41%), HUD 5% (6%). Economy-wide: the new claim on real resources in FY2038 and FY2039 is 1.73% and 1.70% of potential output (was 1.75% and 1.73%), the push on demand 2.76% and 2.61% (was 2.80% and 2.65%); no flag moved. Nothing else moved.
+
 ## 0.5.1 (2026-12-04)
 
 - **Two nits from the review of #575:** the care pool reads its start year from its members' `supply_start` parameters instead of a fixed 2030; the card says a building line's "by" year is its peak year, not a due date. (The reviewer's third nit, the replacement-battery undercount in 0.2.0, was fixed in 0.3.0.)

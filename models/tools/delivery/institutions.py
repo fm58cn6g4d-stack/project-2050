@@ -52,7 +52,7 @@ def hiring_rows():
 def staff_at_record_pace(row, year, case):
     """Staff on board at the end of fiscal `year` if the agency grows at its record pace from its first hiring year."""
     base, pace = float(row['base_staff']), float(row[PACE_FIELD[case]]) / 100.0
-    n = max(0, year - int(row['first_fy']) + 1)
+    n = max(0.0, year - int(row['first_fy']) + 1)   # `year` may be a fraction: 2030.25 is three months into FY2031
     return base * (1 + pace) ** n
 
 
@@ -81,7 +81,9 @@ def hiring_calendar(share=0.25, tight_share=0.75):
                      for y in YEARS}
             for y in YEARS:
                 years[y]['gap'] = max(0.0, years[y]['plan'] - years[y]['at_record_pace'])
-            fn = int(r['first_need_fy'])
+            # the first dated need, as a point in time on the fiscal-year-end scale (2030.0 is September 30, 2030, so an
+            # October 1, 2030 opening is 2030.0, not the end of FY2031; Codex's review of #577)
+            fn = float(r['first_need_at'])
             cases[case] = dict(added=add, growth_needed_pct=need_pct, record_pct=float(r[PACE_FIELD[case]]),
                                share_on_board_at_first_need=min(1.0, (staff_at_record_pace(r, fn, case) - base) / add),
                                reached_fy=reached if reached and reached <= 2040 else NOT_BY,
@@ -96,7 +98,7 @@ def hiring_calendar(share=0.25, tight_share=0.75):
         else:
             status = 'on time'
         out[r['id']] = dict(agency=r['agency'], what=r['what'], base_staff=base, base_year=r['base_year'], first_fy=first,
-                            due_fy=due, first_need_fy=int(r['first_need_fy']), due_basis=r['due_basis'], record_basis=r['record_basis'], status=status, cases=cases)
+                            due_fy=due, first_need_at=float(r['first_need_at']), first_need_date=r['first_need_date'], due_basis=r['due_basis'], record_basis=r['record_basis'], status=status, cases=cases)
     total = {y: sum(v['cases']['central']['years'][y]['plan'] - v['base_staff'] for v in out.values()) for y in YEARS}
     return dict(agencies=out, added_staff_central={y: total[y] for y in YEARS},
                 note='staff on board at the end of each fiscal year; the record pace is the agency\'s own best sustained net '

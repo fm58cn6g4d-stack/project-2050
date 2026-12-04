@@ -160,7 +160,7 @@ CLI-4R,outlay,0,0,0,0,1,0,0,0,0,0,0,payments or credits to firms and farms
 "Settlement S11: Housing stage 2 (HOU-4D.01) a capped program, not a right, shaped on enrollment",outlay,1,0,0,0,0,0,0,0,0,0,0,"rental help, paid toward rent"
 "Settlement S12: The SALT-workaround fix (outside screen; G19 B's step, kept in G24 B), from FY2037",revenue,0,0,0,0,0,0,0,0,1,0,0,paid by high-income and high-wealth households
 "Settlement S13: Limits on itemized deductions beyond C39 (G19 B's step, kept in G24 B), from FY2037",revenue,0,0,0,0,0,0,0,0,1,0,0,paid by high-income and high-wealth households
-Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,outlay,0,0,0,0,0,0,0,1,0,0,0,a bookkeeping or debt entry; no spending reaches the economy
+Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,outlay,0,0,0,0.6,0.4,0,0,0,0,0,0,"a cut to the clean-energy credits (CLI-1) in FY2038-39, split as the credits it reduces (Codex's review of #577)"
 CLI-5H,outlay,1,0,0,0,0,0,0,0,0,0,0,payments to workers and households
 C1T,revenue,0,0,0,0,0,0,0,0,0,1,0,broad-based receipts and the income and payroll tax offsets on them
 "Settlement S14: An AGI surtax of 2 points above $100K/$200K (G19 B's step, kept in G24 B), from FY2040",revenue,0,0,0,0,0,0,0,0,0.7,0.3,0,"judgment: a surtax above $100,000 single and $200,000 joint; mostly high incomes"
