@@ -18,7 +18,7 @@ Role: the findings note of the delivery-capacity model (`MOD-delivery` 0.5.1, ex
 
 | # | Change | Why |
 | --- | --- | --- |
-| 1 | Move "every child offered a place" from 2034 to about 2037-38, and pull early educators' pay parity forward from 2036 | The only schedule the workforce can meet; earlier pay is what draws staff |
+| 1 | Move "every child offered a place" from 2034 to about 2037-38 and pull early educators' pay parity forward from 2036; or to 2040 if no faster hiring is assumed | 2037-38 needs hiring at 3.4 to 3.9 points a year, above the central 3.0 and inside the range; at 3.0 the date is 2040 |
 | 2 | Keep the long-term care benefit's January 2035 start; move "everyone served" from January 2037 to January 2039, or keep 2037 and roughly double the care visa (to about 100,000 a year) | Either closes the 490,000 gap; doing neither means waiting lists the plan does not admit |
 | 3 | Start paid leave benefits in January 2032, not 2031 | No state has built such a program in under 30 months; the plan allows about 20 |
 | 4 | Spread the January 2031 unemployment-insurance changes over 2031-33 | Eight changes on 53 state systems in one day, about 20 months after enactment |
@@ -64,7 +64,8 @@ Central case, by year. Care and building workers are calendar years; agency staf
 **Child care for children under 3 and pre-K (FAM-2): late by about six years.**
 - *Reason.* 570,000 more staff by 2034 needs 6.6 points of growth a year above trend. The field's best five years were 3 to 5% a year in total, and BLS expects no growth at all on current law. The shortfall peaks at 315,000 in 2034. State child care agencies also get three new programs in 2030.
 - *Price risk: high in 2031-35.* When Quebec built a universal program, wages in the sector rose about 40% in four years. Rough added cost to the booked line over the flagged years: $120 to $480 billion, borne by the budget and by parents still paying fees.
-- *Recommended.* Set "every 3-year-old offered a place" for about the 2036-37 school year and the under-3 guarantee for 2037-38, and bring pay parity forward from 2036 so the raise does its recruiting early. Two years later fits only at the top of the range; three to four is the central reading. Spending moves later with it.
+- *What fits.* At the central ceiling (3.0 points a year) the staff are there only if the whole schedule runs six years later, in 2040. At the top of the range (4.5) it fits two years later, in 2036. Three years later needs 3.9 points a year and four years later 3.4: above the central reading, inside the range.
+- *Recommended, as a choice between two.* (a) Set "every 3-year-old offered a place" for about the 2036-37 school year and the under-3 guarantee for 2037-38, and bring pay parity forward from 2036 so the raise does its recruiting early. This is a bet that earlier and higher pay lifts hiring to about 3.4 to 3.9 points a year, which the field has reached (child day care jobs grew 3.6% a year in 2014-19) but which this model does not show the pay rise delivering; it has no pay-response term. (b) Plan on 2040, the central reading, and bring dates forward if hiring runs ahead. Under either, spending moves later with the dates.
 - *Other levers.* A care-and-education visa stream; more of the facilities fund early. Neither closes a gap this size alone.
 
 **Long-term care benefit, home care (HLT-9): late by two years.**
