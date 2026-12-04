@@ -148,6 +148,9 @@ P2050_LEDGER_DIR="$BUILD/accounts" python3 "$TOOLS"/budget/accounts/build_explor
 python3 -W ignore::ResourceWarning "$TOOLS"/budget/accounts/test_ledger.py 2>&1 | tail -1
 echo "== 8h2. account trajectory insights (R24): the note's generated blocks against the committed ledger"
 python3 -W ignore::ResourceWarning "$TOOLS"/budget/accounts/test_insights.py 2>&1 | tail -1
+echo "== 8h3. scenario app (R24.4a): the page from this run's ledger, then its tests (the page's arithmetic under Node)"
+P2050_LEDGER_DIR="$BUILD/accounts" python3 "$TOOLS"/budget/scenario-app/build_scenario_app.py --out "$BUILD/scenario-app.html"
+python3 -W ignore::ResourceWarning "$TOOLS"/budget/scenario-app/test_scenario_app.py 2>&1 | tail -1
 
 OUT=(
   'climate-ledger-integration.md|legacy/sources/climate-ledger-integration.md'
@@ -160,6 +163,7 @@ OUT=(
   'accounts/manifest.json|models/data/budget/accounts/manifest.json'
   'accounts/crosswalk-unmatched.csv|models/data/budget/accounts/crosswalk-unmatched.csv'
   'account-explorer.html|models/tools/budget/accounts/account-explorer.html'
+  'scenario-app.html|models/tools/budget/scenario-app/scenario-app.html'
   'budget-provisions.md|models/tools/budget/provisions.md'
   'budget-benchmarks.md|models/tools/budget/benchmarks.md'
   'budget-benchmarks.json|models/tools/budget/benchmarks.json'
