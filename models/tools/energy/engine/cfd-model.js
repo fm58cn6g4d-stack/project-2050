@@ -567,7 +567,8 @@ const CFD = (() => {
       credNext = (mS * cS0 * crItcF + (mSt * cSt0 * durF + mL * lCx) * crItcS) / 1000;
       if (crNext) windElig.push({ twh: mW * w.cf.newWind * 8.76, end: y + 11, f: crC });
       if (pol.nuclear && y + 1 >= 2030) credNext += mN * nucCx * w.npItc / 1000 + (y + 1 < 2040 ? w.npFusion + 1 : 0); // reactor credit, fusion R&D, hydro support ($1bn/yr ASSUMED)
-      if (pol.grid && y + 1 >= 2030 && y + 1 < 2040) credNext += w.gpCost;
+      // 0.2.2 (Codex on #588): with gridStart set, the builder's spending runs ten years from its start, as its construction does; without it, 2030-39 as before
+      if (pol.grid && y + 1 >= (pol.gridStart || 2030) && y + 1 < (pol.gridStart || 2030) + 10) credNext += w.gpCost;
       if (crNext) credNext += 9 * crC; // transmission investment credit: 30% of about $30bn a year (ASSUMED)
       credNext += windElig.filter(c => c.end > y + 1).reduce((a, c) => a + c.twh * (c.f === undefined ? 1 : c.f), 0) * w.crPtc / 1000;
       powerPrev = power; retailAdj = retailNext;

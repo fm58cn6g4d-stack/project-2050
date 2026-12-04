@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-energy`, newest first, under the rule in `models/schema/README.md` ("Versions"). Status: current. The model's results of record (`results.json`) carry no results header yet, so the toolkit check cannot read their version (`rc_versioned` fails, as before); this file starts the record.
 
+## 0.2.2 (2026-12-04)
+
+- **Fixed: the builder's spending did not follow its start year** (Codex on #588). With `gridStart` set, the builder's yearly spending (`gpCost`) now runs ten years from its start, as its construction does; without it, 2030-39 as before. The results of record do not set `gridStart`, so they are unchanged (only the engine's code hash in `results.json` and `results.md`). In the BAAJA runs, which set it (Path E 2030, Path L 2031), Path L's builder spending moves a year later. Test: `test_energy.py`, "builder spending".
+- **Results:** results of record unchanged. BAAJA runs: clean power unchanged (73% in 2035 on both paths); only the credit outlays move, by the builder's spending in its first and last years.
+
 ## 0.2.1 (2026-12-04)
 
 The Fable review of 0.2.0 (`dossiers/foundations/notes/fable-energy-review.md`). Results of record unchanged (only the engine's code hash); every change below is in the demand world's options and the BAAJA runs.

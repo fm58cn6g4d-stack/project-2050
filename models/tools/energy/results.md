@@ -270,7 +270,7 @@ Offset rate 0.244, inflation 0.022; calendar year y booked as fiscal year y; nom
 - `models/tools/energy/data.py`: `f36b324e0b55e161`
 - `models/tools/energy/engine.js`: `873523e7317ed8e4`
 - `models/tools/energy/engine/cfd-households.js`: `cf0b0d33ac3e8213`
-- `models/tools/energy/engine/cfd-model.js`: `48e9da68291c4f9b`
+- `models/tools/energy/engine/cfd-model.js`: `337a3f2bf4f98293`
 - `models/tools/energy/history.js`: `4882d3c65521f29e`
 - `models/tools/energy/history.py`: `6d5db6f13804cfdb`
 - `models/tools/energy/model.py`: `d4d7a218b99b6b77`

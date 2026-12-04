@@ -237,5 +237,17 @@ ok("NTP check: current law with BAAJA at high load reaches 1.8-2.8 times the 202
 ok("history check: the plan's peak line build never passes the 2013 record (3,980 miles)", max(c["build_2013_15"]["model_plan_peak_E"], c["build_2013_15"]["model_plan_peak_L"]) <= 3980 + 1)
 ok("baaja_results are current (python3 models/tools/energy/baaja_run.py --check)", subprocess.run([sys.executable, os.path.join(HERE, "baaja_run.py"), "--check"], capture_output=True).returncode == 0)
 
+# 0.2.2: the builder's spending follows gridStart (Codex on #588); without gridStart it runs 2030-39 as in the results of record.
+# Isolated by running each case again with the builder's spending set to zero; other credits move by up to about $0.1B through small knock-on effects.
+_cases = [dict(id="a", policy=dict(_dec), price=m.PRICE), dict(id="a0", policy=dict(_dec), price=m.PRICE, world={"gpCost": 0}),
+          dict(id="b", policy=dict(_dec, gridStart=2031), price=m.PRICE), dict(id="b0", policy=dict(_dec, gridStart=2031), price=m.PRICE, world={"gpCost": 0})]
+_gs = _run(_cases, {})
+_sp = lambda k, y: _gs[k][y]["credits"] - _gs[k + "0"][y]["credits"]
+_c = m.config()["world"]["gpCost"]
+ok("builder spending: default paid 2030-39; with gridStart=2031 paid 2031-40 (the engine's $%.0fB a year in 2025 dollars)" % _c,
+   abs(_sp("a", 2030) - _c) < 0.2 and abs(_sp("a", 2039) - _c) < 0.2 and abs(_sp("a", 2040)) < 0.2
+   and abs(_sp("b", 2030)) < 0.2 and abs(_sp("b", 2031) - _c) < 0.2 and abs(_sp("b", 2040) - _c) < 0.2 and abs(_sp("b", 2041)) < 0.2,
+   f"default 2030 {_sp('a', 2030):.1f}, 2040 {_sp('a', 2040):.1f}; gridStart 2031: 2030 {_sp('b', 2030):.1f}, 2031 {_sp('b', 2031):.1f}, 2041 {_sp('b', 2041):.1f}")
+
 print(f"{len(fails)} FAILED: {fails}" if fails else "energy model: all passed")
 sys.exit(1 if fails else 0)
