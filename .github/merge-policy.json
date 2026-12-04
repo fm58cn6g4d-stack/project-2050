@@ -90,7 +90,7 @@
     "goals": [
       {"id": "debt_fy2056", "label": "Debt held by the public FY2056, % of GDP (booked plan; goal: under 100%)", "tier3_from": 0.05},
       {"id": "debt_fy2040", "label": "Debt held by the public FY2040, % of GDP (booked plan)", "tier3_from": 0.05},
-      {"id": "ss75", "label": "Social Security 75-year balance, % of taxable payroll", "tier3_from": 0.005},
+      {"id": "ss75", "label": "Social Security 75-year balance, % of taxable payroll", "tier3_from": 0.001},
       {"id": "a2", "label": "A2: Q1-Q4 workers ahead, %", "tier3_from": 0.05},
       {"id": "b3", "label": "B3: Q1-Q4 working-age households without children losing more than 2%, %", "tier3_from": 0.05},
       {"id": "f2", "label": "F2: thinnest gain of any fifth below the top, $ a year", "tier3_from": 0.5}
