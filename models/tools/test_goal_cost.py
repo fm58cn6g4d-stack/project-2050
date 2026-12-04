@@ -80,8 +80,9 @@ class DebtAccount(unittest.TestCase):
         self.assertEqual(G.check_account(rows, dict(BASE_NOW, debt_2056=rows[-1]['fy2056_debt_pct']), DECISIONS), [])
         rows.append(dict(rows[-1], pr='#9003', fy2056_debt_pct=round(rows[-1]['fy2056_debt_pct'] + 10, 3)))
         errs = G.check_account(rows, dict(BASE_NOW, debt_2056=rows[-1]['fy2056_debt_pct']), DECISIONS)
-        self.assertTrue(any('pays for a cost once' in e for e in errs), errs)
-        self.assertTrue(any('no offset named' in e for e in errs), errs)
+        self.assertTrue(any('pays for a cost once' in e and 'no OK from Espen' in e for e in errs), errs)
+        rows[-1]['espen_ok'] = 'DEC-2026-12-03-02'      # Espen's OK covers what the offset does not
+        self.assertEqual(G.check_account(rows, dict(BASE_NOW, debt_2056=rows[-1]['fy2056_debt_pct']), DECISIONS), [])
 
     def test_an_approval_row_restarts_the_small_count_without_editing_history(self):
         rows = copy.deepcopy(BASE)

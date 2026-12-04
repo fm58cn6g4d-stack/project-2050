@@ -167,13 +167,13 @@ def check_account(rows, now, decisions=None, base_rows=None):
                 used = min(left, max(room.get(ref, 0.0), 0.0))
                 room[ref] = round(room[ref] - used, 3)
                 left = round(left - used, 3)
-            if named and left > 0:
-                errs.append(f'{where}: the offset rows it names ({", ".join(named)}) cover all but {left:.2f} points of '
-                            f'its {ch:+.2f}: an offset pays for a cost once')
-            if left > 0 and not r['espen_ok']:
+            if left > 0 and not r['espen_ok']:      # Espen's OK covers whatever the named offsets do not
                 if left >= SMALL:
-                    errs.append(f'{where}: adds {left:+.2f} points of FY2056 debt with no offset named and no OK from '
-                                f'Espen (DEC-2026-12-03-02): name the offset row, or record the decision ID of Espen\'s OK')
+                    short = (f'the offset rows it names ({", ".join(named)}) cover all but {left:.2f} points of its '
+                             f'{ch:+.2f} (an offset pays for a cost once), and it has no OK from Espen' if named else
+                             f'adds {left:+.2f} points of FY2056 debt with no offset named and no OK from Espen')
+                    errs.append(f'{where}: {short} (DEC-2026-12-03-02): name an offset row that covers it, or record '
+                                f'the decision ID of Espen\'s OK')
                 else:
                     small += left
         if r['kind'] == 'offset':
