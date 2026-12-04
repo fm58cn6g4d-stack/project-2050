@@ -1,0 +1,802 @@
+<title>2050 Budget Scenarios</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a working desk. The whole budget sits on top as the reading; what-if switches, then the editor
+   (list beside detail), then the scenario's change list and storage. Paper-and-ink Treasury blues. */
+:root {
+  --bg: #f3f5f7; --panel: #ffffff; --ink: #14212e; --muted: #5a6877; --rule: #d7dde3; --soft: #e9edf1;
+  --accent: #1f4f82; --accent-ink: #ffffff; --scen: #c0571b; --law: #8a96a3; --booked: #1f4f82;
+  --good: #2f7d4f; --warn: #a86b00; --bad: #b3261e; --goal: #2f7d4f;
+  --cmp1: #7b3fa0; --cmp2: #0f7f86; --cmp3: #9a7a12; --cmp4: #c2417a;
+  --font-text: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-num: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f151b; --panel: #16202a; --ink: #e3e9ef; --muted: #98a6b4; --rule: #2a3744; --soft: #1d2834;
+  --accent: #7fb0e6; --accent-ink: #0f151b; --scen: #f08a4b; --law: #7d8a97; --booked: #7fb0e6;
+  --good: #6cc48f; --warn: #e0a83a; --bad: #f07a70; --goal: #6cc48f;
+  --cmp1: #c08be0; --cmp2: #4fc6cd; --cmp3: #d9bd52; --cmp4: #ef86b4; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f151b; --panel: #16202a; --ink: #e3e9ef; --muted: #98a6b4; --rule: #2a3744; --soft: #1d2834;
+  --accent: #7fb0e6; --accent-ink: #0f151b; --scen: #f08a4b; --law: #7d8a97; --booked: #7fb0e6;
+  --good: #6cc48f; --warn: #e0a83a; --bad: #f07a70; --goal: #6cc48f;
+  --cmp1: #c08be0; --cmp2: #4fc6cd; --cmp3: #d9bd52; --cmp4: #ef86b4; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-text); font-size: 15px; line-height: 1.45;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 48px }
+.wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 20px }
+header.top { padding-block: 22px 4px; display: grid; gap: 6px }
+h1 { font-size: 1.55rem; margin: 0; letter-spacing: -0.01em; text-wrap: balance }
+h2 { font-size: 1.08rem; margin: 0; text-wrap: balance }
+h3 { font-size: .95rem; margin: 0 }
+.lede { color: var(--muted); max-width: 72ch; margin: 0 }
+.eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: .72rem; color: var(--muted); font-weight: 600 }
+.num, td.n, .kpi b { font-family: var(--font-num); font-variant-numeric: tabular-nums }
+section.panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 18px; display: grid; gap: 14px; min-width: 0 }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px }
+.kpi { border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; display: grid; gap: 2px; min-width: 0 }
+.kpi b { font-size: 1.35rem; font-weight: 500 }
+.kpi small { color: var(--muted); font-size: .78rem }
+.kpi.lead { border-color: var(--accent); border-width: 2px }
+.costline { font-size: .98rem; padding: 10px 12px; border-radius: 8px; background: var(--soft); border-left: 4px solid var(--warn) }
+.costline.ok { border-left-color: var(--good) }
+.costline.bad { border-left-color: var(--bad) }
+.chart { width: 100%; height: auto; display: block }
+.chart text { fill: var(--muted); font-size: 11px; font-family: var(--font-num) }
+.chart .grid { stroke: var(--rule); stroke-width: 1 }
+.chart .hist { fill: var(--soft) }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .82rem; color: var(--muted) }
+.legend span::before { content: ""; display: inline-block; width: 14px; height: 3px; margin-right: 6px; vertical-align: middle; background: var(--c) }
+.legend span.dash::before { background: repeating-linear-gradient(90deg, var(--c) 0 4px, transparent 4px 7px) }
+.tablewrap { overflow-x: auto }
+table { border-collapse: collapse; width: 100%; font-size: .86rem }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top }
+th { color: var(--muted); font-weight: 600; font-size: .76rem }
+td.n, th.n { text-align: right; white-space: nowrap }
+td .chg { display: block; font-size: .74rem; color: var(--muted) }
+.up { color: var(--bad) } .down { color: var(--good) }
+.whatifs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px }
+.wi { border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; display: grid; gap: 6px; min-width: 0 }
+.wi.on { border-color: var(--scen); box-shadow: inset 3px 0 0 var(--scen) }
+.wi label { display: flex; gap: 8px; align-items: flex-start; font-weight: 600; cursor: pointer }
+.wi p { margin: 0; font-size: .84rem; color: var(--muted) }
+.wi .eff { font-size: .82rem }
+.tag { display: inline-block; font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; padding: 1px 6px; border-radius: 4px; border: 1px solid var(--rule); color: var(--muted); font-weight: 600 }
+.tag.edit { border-color: var(--scen); color: var(--scen) }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--rule); flex-wrap: wrap }
+.tabs button { background: none; border: 0; border-bottom: 3px solid transparent; padding: 8px 12px; font: inherit; color: var(--muted); cursor: pointer; font-weight: 600 }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent) }
+.editor { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 16px }
+@media (max-width: 820px) { .editor { grid-template-columns: minmax(0, 1fr) } }
+.list { border: 1px solid var(--rule); border-radius: 8px; max-height: 560px; overflow-y: auto; min-width: 0 }
+.list button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--rule); padding: 8px 10px; font: inherit; color: inherit; cursor: pointer }
+.list button:hover { background: var(--soft) }
+.list button[aria-current="true"] { background: var(--soft); box-shadow: inset 3px 0 0 var(--accent) }
+.list .t { font-size: .88rem; overflow-wrap: anywhere }
+.list .s { font-size: .74rem; color: var(--muted); grid-column: 1 }
+.list .v { font-family: var(--font-num); font-size: .8rem; text-align: right; white-space: nowrap }
+.detail { display: grid; gap: 12px; min-width: 0; align-content: start }
+input[type="text"], input[type="number"], input[type="search"], select, textarea { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 8px; min-width: 0 }
+select { max-width: 100% } #outcome { flex: 1 1 140px; width: 0 }
+[hidden] { display: none !important }
+input[type="number"] { width: 6.5em } textarea { width: 100%; min-height: 3.2em; resize: vertical }
+input[type="search"] { width: 100% }
+button.btn { font: inherit; font-weight: 600; border-radius: 6px; padding: 7px 12px; cursor: pointer; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink) }
+button.btn.ghost { background: transparent; color: var(--accent) }
+button.btn.danger { background: transparent; color: var(--bad); border-color: var(--bad) }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.rule { border: 1px dashed var(--rule); border-radius: 8px; padding: 12px; display: grid; gap: 10px }
+.valgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px }
+.valgrid label { display: grid; gap: 2px; font-size: .76rem; color: var(--muted) }
+.valgrid input { width: 100% }
+.note { font-size: .8rem; color: var(--muted); margin: 0 }
+.changes { display: grid; gap: 8px }
+.chgitem { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; border-bottom: 1px solid var(--rule); padding-bottom: 8px }
+.chgitem .d { font-size: .8rem; color: var(--muted); grid-column: 1 }
+.saved { display: grid; gap: 6px }
+.saveditem { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; border-bottom: 1px solid var(--rule); padding-block: 6px }
+.saveditem .nm { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere }
+.status { font-size: .82rem; color: var(--muted) }
+pre.export { white-space: pre-wrap; font-family: var(--font-num); font-size: .76rem; background: var(--soft); padding: 10px; border-radius: 6px; max-height: 320px; overflow: auto }
+footer { color: var(--muted); font-size: .78rem; display: grid; gap: 4px }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">Project 2050 · R24.4a · Opus draft for review</div>
+  <h1>2050 Budget Scenarios</h1>
+  <p class="lede">Change federal spending by program, by account or by one of the plan's lines, switch on what-if cases, and see the whole federal budget move: outlays, receipts, the deficit and debt held by the public. Scenarios are working alternatives, never the adopted plan. The debt arithmetic here is illustrative, not an official score.</p>
+  <div class="row"><span class="tag" id="scenTag">Working scenario</span><span class="status" id="scenNameShow"></span></div>
+</header>
+
+<section class="panel" aria-labelledby="h-whole">
+  <div class="row" style="justify-content:space-between">
+    <h2 id="h-whole">The whole federal budget</h2>
+    <div class="row"><label for="unit" class="status">Show</label>
+      <select id="unit"><option value="pct">% of GDP</option><option value="bn">$ billions</option></select></div>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="costline" id="costline"></div>
+  <div>
+    <div class="legend" id="debtLegend"></div>
+    <svg class="chart" id="debtChart" viewBox="0 0 720 280" role="img" aria-label="Debt held by the public, % of GDP, FY2029-2056"></svg>
+  </div>
+  <div class="tablewrap"><table id="totTable"></table></div>
+  <p class="note" id="totNote"></p>
+</section>
+
+<section class="panel" aria-labelledby="h-wi">
+  <h2 id="h-wi">What-if cases</h2>
+  <p class="note">Each case is a what-if, not a booking: it takes the booked plan and changes one thing, using the repository's own figures. Switch on any combination; they add to your edits.</p>
+  <div class="whatifs" id="whatifs"></div>
+</section>
+
+<section class="panel" aria-labelledby="h-edit">
+  <div class="row" style="justify-content:space-between"><h2 id="h-edit">Edit spending</h2>
+    <span class="note">Every edit is stored by account. Program groups, accounts and plan lines are three views of the same scenario.</span></div>
+  <div class="tabs" role="tablist" id="tabs">
+    <button role="tab" id="tab-group" aria-selected="true" data-view="group">Program groups</button>
+    <button role="tab" id="tab-account" aria-selected="false" data-view="account">Accounts</button>
+    <button role="tab" id="tab-plan" aria-selected="false" data-view="plan">The plan's lines</button>
+  </div>
+  <div class="editor">
+    <div style="display:grid;gap:8px;align-content:start;min-width:0">
+      <input type="search" id="search" placeholder="Search" aria-label="Search the list">
+      <div class="row" id="groupFilter"><label for="outcome" class="status">Outcome</label><select id="outcome"><option value="">All outcomes</option></select>
+        <label class="status"><input type="checkbox" id="showFoot"> footprints</label></div>
+      <div class="list" id="list" role="listbox" aria-label="Lines"></div>
+      <p class="note" id="listNote"></p>
+    </div>
+    <div class="detail" id="detail"></div>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="h-chg">
+  <h2 id="h-chg">This scenario</h2>
+  <div class="row">
+    <label for="scenName" class="status">Name</label><input type="text" id="scenName" placeholder="e.g. Restore NIH, hold defense" style="flex:1 1 220px">
+  </div>
+  <textarea id="scenDesc" placeholder="A sentence on what this scenario tests" aria-label="Description"></textarea>
+  <div class="row">
+    <button class="btn" id="saveBtn">Save scenario</button>
+    <button class="btn ghost" id="copyBtn">Copy as structured text</button>
+    <button class="btn ghost" id="newBtn">Start a new scenario</button>
+    <span class="status" id="saveStatus"></span>
+  </div>
+  <div id="newConfirm" class="row" hidden><span class="status">Clear every edit and what-if from the working scenario?</span>
+    <button class="btn danger" id="newYes">Clear</button><button class="btn ghost" id="newNo">Keep</button></div>
+  <pre class="export" id="exportBox" hidden></pre>
+  <h3>Changes, by line</h3>
+  <div class="changes" id="changes"></div>
+  <h3>Saved scenarios</h3>
+  <p class="status" id="storeStatus">Looking for the app's storage…</p>
+  <div class="saved" id="saved"></div>
+  <h3>Compare</h3>
+  <p class="note">Tick up to four saved scenarios to draw them beside this one.</p>
+  <div class="legend" id="cmpLegend"></div>
+  <svg class="chart" id="cmpChart" viewBox="0 0 720 260" role="img" aria-label="Debt held by the public by scenario, % of GDP"></svg>
+  <div class="tablewrap"><table id="cmpTable"></table></div>
+</section>
+
+<footer>
+  <div id="foot"></div>
+  <div>Project arithmetic on exploratory models, not an official score. Built by <code>models/tools/budget/scenario-app/build_scenario_app.py</code> from the committed ledger; see <code>dossiers/foundations/fair-financing/notes/scenario-app-v1.md</code>.</div>
+</footer>
+</div>
+
+<script id="data" type="application/json">/*__DATA__*/null</script>
+<script>
+/*CORE-START*/
+// The app's arithmetic, free of the page: build_scenario_app's tests run this block under Node.
+var Core = (function () {
+  var D, YRS, BY, EY, ACC, GRP, PLN, iY, iB;
+  function init(data) {
+    D = data; YRS = D.meta.years; BY = D.meta.budget_years; EY = D.meta.edit_years;
+    iY = {}; YRS.forEach(function (y, i) { iY[y] = i; });
+    iB = {}; BY.forEach(function (y, i) { iB[y] = i; });
+    ACC = {}; D.accounts.forEach(function (a) { ACC[a[0]] = a; });
+    GRP = {}; D.groups.forEach(function (g) { GRP[g.id] = g; });
+    PLN = {}; D.plan_lines.forEach(function (p) { PLN[p.id] = p; });
+  }
+  function zeros(n) { var a = []; for (var i = 0; i < n; i++) a.push(0); return a; }
+  function gdpM(y) { return y in iY ? D.meta.gdp_m[iY[y]] : D.totals.booked_plan.gdp[iB[y]] * 1000; }
+  // An account's booked-plan path (current law plus the plan's allocated change), $M, over meta.years
+  function acctBase(key) {
+    var a = ACC[key]; if (!a) return zeros(YRS.length);
+    return a[5].map(function (v, i) { return (v || 0) + (a[6] ? (a[6][i] || 0) : 0); });
+  }
+  function acctLaw(key) { var a = ACC[key]; return a ? a[5].map(function (v) { return v || 0; }) : zeros(YRS.length); }
+  function groupBase(g, f) {
+    var out = zeros(YRS.length);
+    g.members.forEach(function (m) { var b = (f || acctBase)(m[0]); for (var i = 0; i < out.length; i++) out[i] += m[1] * b[i]; });
+    return out;
+  }
+  function planBase(p) {
+    var out = zeros(BY.length);
+    p.parts.forEach(function (pt) { for (var i = 0; i < BY.length; i++) out[i] += pt[1][i]; });
+    return out;
+  }
+  // The edit's deltas over the budget years ($M): FY2029-2036 as stored; after FY2036 an account or group edit holds
+  // its FY2036 share of GDP (DEC-2026-12-01-24); a plan-line edit stores every year.
+  function fullDelta(part, rec) {
+    if (rec.kind === "plan") return part.d.slice();
+    var out = zeros(BY.length), last = EY[EY.length - 1];
+    for (var i = 0; i < BY.length; i++) {
+      var y = BY[i];
+      out[i] = y <= last ? part.d[EY.indexOf(y)] : part.d[EY.length - 1] / gdpM(last) * gdpM(y);
+    }
+    return out;
+  }
+  // What a line's target path is under a rule, over the edit years, from its base path over meta.years
+  function target(rule, base) {
+    var from = +rule.from, out = [];
+    var defl = D.meta.deflator;
+    // A start year outside the edit years, or a reference year outside the page's years (only reachable from a
+    // stored scenario, never from the menus), leaves the line unchanged rather than producing NaN.
+    var bad = rule.type !== "values" && (EY.indexOf(from) < 0 || (rule.type === "restore" && !(+rule.ref in iY)));
+    EY.forEach(function (y) {
+      var b = base[iY[y]], t = b, p = iY[from - 1], r;
+      if (bad || y < from) { out.push(b); return; }
+      if (rule.type === "pct") t = b * (1 + (+rule.pct || 0) / 100);
+      else if (rule.type === "flat") t = base[p];
+      else if (rule.type === "real") t = base[p] * defl[iY[y]] / defl[p];
+      else if (rule.type === "gdp") t = base[p] * gdpM(y) / gdpM(from - 1);
+      else if (rule.type === "restore") {
+        r = iY[+rule.ref];
+        t = rule.mode === "gdp" ? base[r] * gdpM(y) / gdpM(+rule.ref) : base[r] * defl[iY[y]] / defl[r];
+      } else if (rule.type === "values") {
+        var v = rule.values && rule.values[y]; t = (v === "" || v == null || isNaN(+v)) ? b : +v * 1000;
+      }
+      out.push(isFinite(t) ? t : b);
+    });
+    return out;
+  }
+  function round3(v) { return Math.round(v * 1000) / 1000; }
+  // Make an edit record. Every edit is stored at account level: parts [{a: account key, p: the share of the account
+  // the edit is about, d: $M deltas}]. A group edit is spread over its accounts in proportion to their baseline.
+  function makeRecord(kind, id, rule) {
+    var rec = { kind: kind, id: id, rule: rule, parts: [] };
+    if (kind === "account") {
+      var b = acctBase(id), t = target(rule, b);
+      rec.label = ACC[id][1];
+      rec.parts.push({ a: id, p: 1, d: EY.map(function (y, i) { return round3(t[i] - b[iY[y]]); }) });
+    } else if (kind === "group") {
+      var g = GRP[id], gb = groupBase(g), gt = target(rule, gb);
+      rec.label = g.label;
+      var bases = g.members.map(function (m) { return acctBase(m[0]); });
+      var ds = g.members.map(function () { return []; });
+      EY.forEach(function (y, k) {
+        var i = iY[y], dG = gt[k] - gb[i], w = g.members.map(function (m, j) { return m[1] * bases[j][i]; });
+        var sw = w.reduce(function (s, v) { return s + v; }, 0);
+        if (Math.abs(sw) < 1e-9) { w = g.members.map(function () { return 1; }); sw = w.length; }
+        g.members.forEach(function (m, j) { ds[j].push(dG * w[j] / sw); });
+      });
+      g.members.forEach(function (m, j) {
+        if (ds[j].some(function (v) { return Math.abs(v) > 1e-9; }))
+          rec.parts.push({ a: m[0], p: m[1], d: ds[j].map(round3) });
+      });
+    } else {
+      var pl = PLN[id], from = +rule.from, k2 = (+rule.pct || 0) / 100;
+      rec.label = pl.label;
+      pl.parts.forEach(function (pt) {
+        rec.parts.push({ a: pt[0], p: 1, d: BY.map(function (y, i) { return y >= from ? round3(pt[1][i] * k2) : 0; }) });
+      });
+    }
+    return rec;
+  }
+  // How much of an account edit a group sees: all of it when the edit is about the group's own part of the account
+  // (p <= s), a share s/p when the edit is about a larger part of the account (an account-wide edit seen by a group
+  // that holds part of it).
+  function seen(s, p) { return Math.min(1, s / p); }
+  function accountDelta(records, key) {
+    var out = zeros(BY.length);
+    records.forEach(function (r) { r.parts.forEach(function (pt) { if (pt.a === key) { var f = fullDelta(pt, r); for (var i = 0; i < out.length; i++) out[i] += f[i]; } }); });
+    return out;
+  }
+  function groupDelta(records, g) {
+    var out = zeros(BY.length), share = {};
+    g.members.forEach(function (m) { share[m[0]] = m[1]; });
+    records.forEach(function (r) { r.parts.forEach(function (pt) {
+      if (pt.a in share) { var f = fullDelta(pt, r), k = seen(share[pt.a], pt.p); for (var i = 0; i < out.length; i++) out[i] += k * f[i]; }
+    }); });
+    return out;
+  }
+  function planDelta(records, p) {
+    var out = zeros(BY.length);
+    records.forEach(function (r) { if (r.kind === "plan" && r.id === p.id) r.parts.forEach(function (pt) { for (var i = 0; i < out.length; i++) out[i] += pt.d[i]; }); });
+    return out;
+  }
+  function recordTotal(r) {
+    var out = zeros(BY.length);
+    r.parts.forEach(function (pt) { var f = fullDelta(pt, r); for (var i = 0; i < out.length; i++) out[i] += f[i]; });
+    return out;
+  }
+  // The whole budget under a scenario ($B): the booked plan plus the edits and the what-if cases, with interest on the
+  // change at the engine's marginal rate (fiscal-model.py debt_roll: half a year on the year's own flow).
+  function totals(records, whatifs) {
+    var n = BY.length, T = D.totals.booked_plan, dOut = zeros(n), dRev = zeros(n), dInt = zeros(n), shift = zeros(n);
+    records.forEach(function (r) { var t = recordTotal(r); for (var i = 0; i < n; i++) dOut[i] += t[i] / 1000; });
+    D.whatifs.forEach(function (c) {
+      if (whatifs.indexOf(c.id) < 0) return;
+      for (var i = 0; i < n; i++) { dOut[i] += c.out[i]; dRev[i] += c.rev[i]; if (c.int) dInt[i] += c.int[i]; if (c.shift && BY[i] >= c.shift_from) shift[i] += c.shift / 100; }
+    });
+    var prev = 0, cumInt = 0, res = { year: BY, gdp: [], revenue: [], primary_spending: [], interest: [], outlays: [], deficit: [], debt_public: [] };
+    for (var i = 0; i < n; i++) {
+      var rate = D.meta.rate[i] + shift[i], prim = dOut[i] - dRev[i];
+      var I = rate * prev + rate * prim / 2; prev += prim + I; cumInt += dInt[i];
+      var rev = T.revenue[i] + dRev[i], ps = T.primary_spending[i] + dOut[i], it = T.interest[i] + I + dInt[i];
+      res.gdp.push(T.gdp[i]); res.revenue.push(rev); res.primary_spending.push(ps); res.interest.push(it);
+      res.outlays.push(ps + it); res.deficit.push(ps + it - rev); res.debt_public.push(T.debt_public[i] + prev + cumInt);
+    }
+    return res;
+  }
+  // The accounts the national health plan replaces (Medicare, Medicaid, CHIP, ACA premium credits). The plan is booked
+  // net of that money, so these accounts show current law after people move; a cut to them would count a saving twice.
+  function lineAccounts(kind, id) {
+    if (kind === "account") return [id];
+    if (kind === "group") return GRP[id] ? GRP[id].members.map(function (m) { return m[0]; }) : [];
+    return PLN[id] ? PLN[id].parts.map(function (p) { return p[0]; }) : [];
+  }
+  function replaced(kind, id) {
+    if (kind === "plan") return false;
+    var R = D.replaced || [];
+    return lineAccounts(kind, id).some(function (k) { return R.indexOf(k) >= 0; });
+  }
+  // Other edits that reach this line's accounts and add to its own (edits are additive: the result does not depend on
+  // the order they were made in)
+  function overlapping(records, kind, id) {
+    var mine = lineAccounts(kind, id);
+    return records.filter(function (r) {
+      return !(r.kind === kind && r.id === id) && r.parts.some(function (pt) { return mine.indexOf(pt.a) >= 0; });
+    });
+  }
+  function pct(t, k, y) { var i = iB[y]; return 100 * t[k][i] / t.gdp[i]; }
+  function law() {
+    var L = D.totals.current_law, res = { year: BY, gdp: L.gdp, revenue: L.revenue, primary_spending: L.primary_spending, interest: L.interest, deficit: L.deficit, debt_public: L.debt_public, outlays: [] };
+    for (var i = 0; i < BY.length; i++) res.outlays.push(L.primary_spending[i] + L.interest[i]);
+    return res;
+  }
+  return { init: init, acctBase: acctBase, acctLaw: acctLaw, groupBase: groupBase, planBase: planBase, target: target,
+           makeRecord: makeRecord, accountDelta: accountDelta, groupDelta: groupDelta, planDelta: planDelta,
+           recordTotal: recordTotal, fullDelta: fullDelta, totals: totals, pct: pct, law: law, gdpM: gdpM,
+           replaced: replaced, overlapping: overlapping, acc: function (k) { return ACC[k]; }, grp: function (k) { return GRP[k]; }, pln: function (k) { return PLN[k]; } };
+})();
+if (typeof module !== "undefined") module.exports = Core;
+/*CORE-END*/
+</script>
+<script>
+(function () {
+  "use strict";
+  var D = JSON.parse(document.getElementById("data").textContent);
+  Core.init(D);
+  var M = D.meta, BY = M.budget_years, EY = M.edit_years, YRS = M.years;
+  var S = { records: [], whatifs: [], name: "", desc: "", view: "group", sel: null, unit: "pct", savedId: null };
+  var saved = [], compare = [], store = null, storeKind = "none";
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, attrs, text) { var e = document.createElement(tag); if (attrs) for (var k in attrs) { if (k === "class") e.className = attrs[k]; else e.setAttribute(k, attrs[k]); } if (text != null) e.textContent = text; return e; }
+  function f1(v) { return (Math.round(v * 10) / 10).toFixed(1); }
+  function f2(v) { return (Math.round(v * 100) / 100).toFixed(2); }
+  function sgn(v, d) { var s = d === 2 ? f2(Math.abs(v)) : f1(Math.abs(v)); return (v > 0.0049 ? "+" : v < -0.0049 ? "−" : "") + s; }
+  function money(m) { var a = Math.abs(m); var s = a >= 1e6 ? (a / 1e6).toFixed(2) + "T" : a >= 1000 ? (a / 1000).toFixed(1) + "B" : a.toFixed(0) + "M"; return (m < -0.5 ? "−$" : "$") + s; }
+  function moneyD(m) { return (m > 0.5 ? "+" : "") + money(m); }
+  function at(arr, y) { return arr[BY.indexOf(y)]; }
+
+  // ---------------------------------------------------------------- draft in the browser (a convenience only)
+  function saveDraft() { try { localStorage.setItem("p2050-scenario-draft", JSON.stringify({ records: S.records, whatifs: S.whatifs, name: S.name, desc: S.desc, savedId: S.savedId })); } catch (e) {} }
+  try { var dr = JSON.parse(localStorage.getItem("p2050-scenario-draft") || "null"); if (dr && dr.records) { S.records = dr.records; S.whatifs = dr.whatifs || []; S.name = dr.name || ""; S.desc = dr.desc || ""; S.savedId = dr.savedId || null; } } catch (e) {}
+
+  // ---------------------------------------------------------------- charts
+  function lineChart(svg, opt) {
+    var W = 720, H = +svg.getAttribute("viewBox").split(" ")[3], l = 54, r = 16, t = 14, b = 26;
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var xs = opt.xs, lo = Infinity, hi = -Infinity;
+    opt.series.forEach(function (s) { s.ys.forEach(function (v) { if (v != null && isFinite(v)) { lo = Math.min(lo, v); hi = Math.max(hi, v); } }); });
+    (opt.marks || []).forEach(function (m) { lo = Math.min(lo, m.y); hi = Math.max(hi, m.y); });
+    if (opt.zero) { lo = Math.min(lo, 0); hi = Math.max(hi, 0); }
+    if (!isFinite(lo)) { lo = 0; hi = 1; }
+    if (hi - lo < 1e-9) { hi += 1; lo -= 1; }
+    var step = niceStep((hi - lo) / 5); lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+    var X = function (x) { return l + (x - xs[0]) / (xs[xs.length - 1] - xs[0]) * (W - l - r); };
+    var Y = function (v) { return t + (hi - v) / (hi - lo) * (H - t - b); };
+    var ns = "http://www.w3.org/2000/svg";
+    function add(tag, a, txt) { var e = document.createElementNS(ns, tag); for (var k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; svg.appendChild(e); return e; }
+    if (opt.shadeTo) add("rect", { x: X(xs[0]), y: t, width: Math.max(0, X(opt.shadeTo + 0.5) - X(xs[0])), height: H - t - b, class: "hist" });
+    for (var v = lo; v <= hi + step / 2; v += step) { add("line", { x1: l, x2: W - r, y1: Y(v), y2: Y(v), class: "grid" }); add("text", { x: l - 6, y: Y(v) + 4, "text-anchor": "end" }, opt.fmt(v)); }
+    var every = xs.length > 24 ? 5 : xs.length > 12 ? 3 : 1;
+    xs.forEach(function (x, i) { if ((x % every === 0) || i === 0 || i === xs.length - 1) add("text", { x: X(x), y: H - 8, "text-anchor": "middle" }, "FY" + String(x).slice(2)); });
+    (opt.marks || []).forEach(function (m) {
+      add("line", { x1: l, x2: W - r, y1: Y(m.y), y2: Y(m.y), stroke: "var(" + m.c + ")", "stroke-dasharray": "2 4", "stroke-width": 1.5 });
+      add("text", { x: W - r, y: Y(m.y) - 4, "text-anchor": "end", style: "fill:var(" + m.c + ")" }, m.label);
+    });
+    opt.series.forEach(function (s) {
+      var d = "", pen = false;
+      s.ys.forEach(function (v, i) { if (v == null || !isFinite(v)) { pen = false; return; } d += (pen ? "L" : "M") + X(xs[i]).toFixed(1) + " " + Y(v).toFixed(1); pen = true; });
+      if (d) add("path", { d: d, fill: "none", stroke: "var(" + s.c + ")", "stroke-width": s.w || 2, "stroke-dasharray": s.dash ? "5 4" : "none", "stroke-linejoin": "round" });
+      var li = s.ys.length - 1; while (li >= 0 && (s.ys[li] == null)) li--;
+      if (li >= 0 && s.dot) add("circle", { cx: X(xs[li]), cy: Y(s.ys[li]), r: 3.5, fill: "var(" + s.c + ")" });
+    });
+  }
+  function niceStep(x) { var p = Math.pow(10, Math.floor(Math.log10(Math.max(x, 1e-9)))), m = x / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p; }
+  function legend(box, items) { box.textContent = ""; items.forEach(function (it) { var s = el("span", { class: it.dash ? "dash" : "" }, it.name); s.style.setProperty("--c", "var(" + it.c + ")"); box.appendChild(s); }); }
+
+  // ---------------------------------------------------------------- the whole budget
+  var LAW = Core.law(), BOOK = Core.totals([], []);
+  function renderTotals() {
+    var T = Core.totals(S.records, S.whatifs);
+    var d56 = Core.pct(T, "debt_public", 2056), b56 = Core.pct(BOOK, "debt_public", 2056), cost = d56 - b56;
+    var k = $("kpis"); k.textContent = "";
+    function kpi(label, val, sub, lead) { var d = el("div", { class: "kpi" + (lead ? " lead" : "") }); d.appendChild(el("small", null, label)); d.appendChild(el("b", null, val)); d.appendChild(el("small", null, sub)); k.appendChild(d); }
+    kpi("Debt held by the public, FY2056", f1(d56) + "%", "Goal: under 100% · booked " + f1(b56) + "%", true);
+    kpi("Deficit, FY2040", f2(Core.pct(T, "deficit", 2040)) + "% of GDP", "$" + (at(T.deficit, 2040) / 1000).toFixed(2) + "T · booked " + f2(Core.pct(BOOK, "deficit", 2040)) + "%");
+    kpi("Outlays, FY2040", f1(Core.pct(T, "outlays", 2040)) + "% of GDP", "booked " + f1(Core.pct(BOOK, "outlays", 2040)) + "% · interest included");
+    kpi("Receipts, FY2040", f1(Core.pct(T, "revenue", 2040)) + "% of GDP", "booked " + f1(Core.pct(BOOK, "revenue", 2040)) + "%");
+    kpi("Debt, FY2040", f1(Core.pct(T, "debt_public", 2040)) + "%", "booked " + f1(Core.pct(BOOK, "debt_public", 2040)) + "%");
+    var c = $("costline"), gap = d56 - M.goal_fy2056;
+    c.className = "costline " + (gap < 0 ? "ok" : cost > 0.05 ? "bad" : "");
+    c.textContent = "Cost to the goals: " + (Math.abs(cost) < 0.05 ? "no change" : sgn(cost) + " points") + " of FY2056 debt against the booked plan. " +
+      (gap < 0 ? "This scenario reaches the goal: " + f1(d56) + "% is under 100% of GDP in FY2056." :
+       "It ends at " + f1(d56) + "% of GDP, " + f1(gap) + " points above the goal of under 100% (" + (d56 <= M.milestone_fy2056 ? "under" : "above") + " the 110% milestone).");
+    var sc = { name: "This scenario", c: "--scen", w: 2.5, dot: true };
+    legend($("debtLegend"), [{ name: "Current law", c: "--law", dash: true }, { name: "Booked plan", c: "--booked" }, sc, { name: "Goal: under 100% by FY2056", c: "--goal", dash: true }]);
+    lineChart($("debtChart"), { xs: BY, fmt: function (v) { return v.toFixed(0) + "%"; },
+      series: [{ ys: BY.map(function (y) { return Core.pct(LAW, "debt_public", y); }), c: "--law", dash: true },
+               { ys: BY.map(function (y) { return Core.pct(BOOK, "debt_public", y); }), c: "--booked" },
+               { ys: BY.map(function (y) { return Core.pct(T, "debt_public", y); }), c: "--scen", w: 2.5, dot: true }],
+      marks: [{ y: M.goal_fy2056, label: "goal 100%", c: "--goal" }, { y: M.milestone_fy2056, label: "milestone 110%", c: "--warn" }] });
+    var tab = $("totTable"); tab.textContent = "";
+    var yrs = [2029, 2030, 2035, 2036, 2040, 2045, 2050, 2056], pctU = S.unit === "pct";
+    var hr = el("tr"); hr.appendChild(el("th", null, pctU ? "% of GDP (change from booked)" : "$ billions (change from booked)")); yrs.forEach(function (y) { hr.appendChild(el("th", { class: "n" }, "FY" + y)); }); tab.appendChild(hr);
+    [["Outlays (interest included)", "outlays"], ["Receipts", "revenue"], ["Net interest", "interest"], ["Deficit (+ borrowing)", "deficit"], ["Debt held by the public", "debt_public"]].forEach(function (row) {
+      var tr = el("tr"); tr.appendChild(el("td", null, row[0]));
+      yrs.forEach(function (y) {
+        var v = pctU ? Core.pct(T, row[1], y) : at(T[row[1]], y), b = pctU ? Core.pct(BOOK, row[1], y) : at(BOOK[row[1]], y);
+        var td = el("td", { class: "n" }, pctU ? (row[1] === "debt_public" ? f1(v) : f2(v)) : Math.round(v).toLocaleString("en-US"));
+        var dlt = v - b; var ch = el("span", { class: "chg" + (row[1] === "revenue" ? (dlt < -1e-6 ? " up" : dlt > 1e-6 ? " down" : "") : (dlt > 1e-6 ? " up" : dlt < -1e-6 ? " down" : "")) }, Math.abs(dlt) < (pctU ? 0.005 : 0.05) ? "·" : (pctU ? sgn(dlt, 2) : sgn(dlt)));
+        td.appendChild(ch); tr.appendChild(td);
+      });
+      tab.appendChild(tr);
+    });
+    $("totNote").textContent = "The booked plan is " + f1(b56) + "% of GDP in FY2056 (" + "models/data/whole-federal-budget.csv). Your edits and what-ifs change it with the engine's interest rule; trust funds, the settlement's interactions and economic feedback are left out until the full recompute (R24.4b). After FY2036 an edited line holds its FY2036 share of GDP. The deficit is the whole budget's; a general-fund margin is a separate measure and is never shown here as a surplus.";
+    return T;
+  }
+
+  // ---------------------------------------------------------------- what-if cases
+  function renderWhatifs() {
+    var box = $("whatifs"); box.textContent = "";
+    D.whatifs.forEach(function (c) {
+      var on = S.whatifs.indexOf(c.id) >= 0;
+      var d = el("div", { class: "wi" + (on ? " on" : "") });
+      var lab = el("label"); var cb = el("input", { type: "checkbox", id: "wi-" + c.id }); cb.checked = on;
+      cb.addEventListener("change", function () { if (cb.checked) S.whatifs.push(c.id); else S.whatifs = S.whatifs.filter(function (x) { return x !== c.id; }); changed(); });
+      lab.appendChild(cb); lab.appendChild(el("span", null, c.label)); d.appendChild(lab);
+      d.appendChild(el("p", null, c.what));
+      var row = el("div", { class: "row" }); row.appendChild(el("span", { class: "tag" }, "What-if, not a booking"));
+      row.appendChild(el("span", { class: "eff num" }, "Alone: debt FY2056 " + f1(c.check.debt_pct_2056) + "% (" + sgn(c.check.debt_pct_2056 - M.booked_debt_fy2056) + " pts); deficit FY2040 " + f2(c.check.deficit_pct_2040) + "%"));
+      d.appendChild(row);
+      d.appendChild(el("p", null, "Source: " + c.basis + "."));
+      box.appendChild(d);
+    });
+  }
+
+  // ---------------------------------------------------------------- the editor
+  var outSel = $("outcome");
+  D.outcomes.forEach(function (o) { if (D.groups.some(function (g) { return g.outcomes.indexOf(o[0]) >= 0; })) outSel.appendChild(el("option", { value: o[0] }, o[0] + " " + o[1])); });
+  var i36 = YRS.indexOf(2036);
+  function items() {
+    var q = $("search").value.trim().toLowerCase(), out = [];
+    if (S.view === "group") {
+      D.groups.forEach(function (g) {
+        if (!$("showFoot").checked && g.id.indexOf("FOOTPRINT") >= 0) return;
+        if (outSel.value && g.outcomes.indexOf(outSel.value) < 0) return;
+        if (q && g.label.toLowerCase().indexOf(q) < 0) return;
+        var base = Core.groupBase(g)[i36], dl = at(Core.groupDelta(S.records, g), 2036);
+        out.push({ id: g.id, t: g.label, s: g.members.length + " account" + (g.members.length > 1 ? "s" : "") + (g.outcomes.length ? " · " + g.outcomes.join(", ") : ""), v: base, d: dl });
+      });
+    } else if (S.view === "account") {
+      for (var i = 0; i < D.accounts.length && out.length < 150; i++) {
+        var a = D.accounts[i];
+        if (q && (a[1] + " " + a[2] + " " + a[0]).toLowerCase().indexOf(q) < 0) continue;
+        var b = Core.acctBase(a[0])[i36];
+        out.push({ id: a[0], t: a[1], s: a[2] + " · " + a[0].replace(":", " · "), v: b, d: at(Core.accountDelta(S.records, a[0]), 2036) });
+      }
+    } else {
+      D.plan_lines.forEach(function (p) {
+        if (q && (p.label + " " + p.id).toLowerCase().indexOf(q) < 0) return;
+        out.push({ id: p.id, t: p.label, s: p.id + " · " + p.parts.length + " part" + (p.parts.length > 1 ? "s" : ""), v: at(Core.planBase(p), 2040), d: at(Core.planDelta(S.records, p), 2040) });
+      });
+    }
+    return out;
+  }
+  function renderList() {
+    var box = $("list"); box.textContent = "";
+    var its = items();
+    its.forEach(function (it) {
+      var b = el("button", { role: "option", "aria-current": String(S.sel === it.id) });
+      b.appendChild(el("span", { class: "t" }, it.t));
+      var v = el("span", { class: "v" }, money(it.v)); b.appendChild(v);
+      b.appendChild(el("span", { class: "s" }, it.s));
+      if (Math.abs(it.d) > 0.5) b.appendChild(el("span", { class: "v " + (it.d > 0 ? "up" : "down") }, moneyD(it.d)));
+      if (S.view !== "plan" && Core.replaced(S.view, it.id)) b.appendChild(el("span", { class: "s" }, "Replaced by the national health plan; shown at current law"));
+      b.addEventListener("click", function () { S.sel = it.id; renderList(); renderDetail(); });
+      box.appendChild(b);
+    });
+    $("groupFilter").hidden = S.view !== "group";
+    $("listNote").textContent = S.view === "group" ? "Figures: FY2036, booked plan; the change your scenario makes, where there is one." :
+      S.view === "account" ? "Largest accounts first; search by name, agency or account code (showing up to 150). Figures: FY2036." :
+      "The plan's outlay lines as booked, largest first. Figures: FY2040 change from current law. Receipt lines (taxes) are reached through the what-if cases.";
+  }
+  function findRec(kind, id) { for (var i = 0; i < S.records.length; i++) if (S.records[i].kind === kind && S.records[i].id === id) return S.records[i]; return null; }
+  function ruleText(r, kind) {
+    if (kind === "plan") return (r.pct >= 0 ? "+" : "") + r.pct + "% of the line's booked change from FY" + r.from;
+    switch (r.type) {
+      case "pct": return (r.pct >= 0 ? "+" : "") + r.pct + "% from FY" + r.from;
+      case "flat": return "held flat in dollars from FY" + r.from + " (at its FY" + (r.from - 1) + " level)";
+      case "real": return "grows with inflation from FY" + r.from + " (FY" + (r.from - 1) + " level in real terms)";
+      case "gdp": return "holds its FY" + (r.from - 1) + " share of GDP from FY" + r.from;
+      case "restore": return "restored to its FY" + r.ref + " level " + (r.mode === "gdp" ? "as a share of GDP" : "in real terms") + " from FY" + r.from;
+      case "values": return "set by hand, FY" + EY[0] + "-" + EY[EY.length - 1];
+    }
+    return "";
+  }
+  function renderDetail() {
+    var box = $("detail"); box.textContent = "";
+    if (!S.sel) { box.appendChild(el("p", { class: "note" }, "Pick a line on the left to see its path and change it.")); return; }
+    var kind = S.view, id = S.sel, title, sub, xs, base, law, scen, shade = null, members = null;
+    if (kind === "group") {
+      var g = Core.grp(id); if (!g) { S.sel = null; return renderDetail(); }
+      title = g.label; sub = g.members.length + " accounts · " + (g.outcomes.join(", ") || "no outcome") + " · basis: " + g.basis[0];
+      xs = YRS; base = Core.groupBase(g); law = Core.groupBase(g, Core.acctLaw); var gd = Core.groupDelta(S.records, g);
+      scen = base.map(function (v, i) { var y = YRS[i]; return y < BY[0] ? null : v + gd[BY.indexOf(y)]; }); shade = M.hist_last; members = g.members;
+    } else if (kind === "account") {
+      var a = Core.acc(id); if (!a) { S.sel = null; return renderDetail(); }
+      title = a[1]; sub = a[2] + " · " + id.replace(":", " · ") + " · function " + a[4] + (a[7] && a[7].length ? " · plan lines on it: " + a[7].join(", ") : "");
+      xs = YRS; base = Core.acctBase(id); law = Core.acctLaw(id); var ad = Core.accountDelta(S.records, id);
+      scen = base.map(function (v, i) { var y = YRS[i]; return y < BY[0] ? null : v + ad[BY.indexOf(y)]; }); shade = M.hist_last;
+    } else {
+      var p = Core.pln(id); if (!p) { S.sel = null; return renderDetail(); }
+      title = p.label; sub = id + " · the booked change from current law, by year; " + p.parts.filter(function (x) { return x[0].indexOf("UNALLOC:") === 0; }).length + " part(s) not yet allocated to an account";
+      xs = BY; base = Core.planBase(p); law = null; var pd = Core.planDelta(S.records, p); scen = base.map(function (v, i) { return v + pd[i]; });
+    }
+    box.appendChild(el("h3", null, title)); box.appendChild(el("p", { class: "note" }, sub));
+    if (kind !== "plan" && Core.replaced(kind, id)) box.appendChild(el("p", { class: "costline bad" },
+      "The national health plan replaces this money as people move to it (the Medicaid waves from FY2031, everyone by FY2035). The plan is booked net: its own line already subtracts what it replaces, so this line shows current law and the whole-budget totals count the money once. A cut here after the switch would count that saving twice; change the plan's own line instead. Showing the plan gross is decided (DEC-2026-12-01-25) and waits on the health booking's export."));
+    var ov = Core.overlapping(S.records, kind, id);
+    if (ov.length) box.appendChild(el("p", { class: "note" }, "Other edits also reach this line and add to its own: " +
+      ov.map(function (r) { return (r.kind === "group" ? "group " : r.kind === "account" ? "account " : "plan line ") + r.label + " (" + ruleText(r.rule, r.kind) + ")"; }).join("; ") +
+      ". Edits add up, so the result does not depend on the order they were made in; check that two of them don't change the same money twice."));
+    var lg = el("div", { class: "legend" }); box.appendChild(lg);
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("viewBox", "0 0 720 240"); svg.setAttribute("class", "chart"); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", title + ", $ billions"); box.appendChild(svg);
+    var ser = [], li = [];
+    if (law) { ser.push({ ys: law.map(function (v) { return v / 1000; }), c: "--law", dash: true }); li.push({ name: "Current law (recorded to FY" + M.hist_last + ", CBO after)", c: "--law", dash: true }); }
+    ser.push({ ys: base.map(function (v) { return v / 1000; }), c: "--booked" }); li.push({ name: kind === "plan" ? "Booked change" : "Booked plan", c: "--booked" });
+    ser.push({ ys: scen.map(function (v) { return v == null ? null : v / 1000; }), c: "--scen", w: 2.5, dot: true }); li.push({ name: "This scenario", c: "--scen" });
+    legend(lg, li);
+    lineChart(svg, { xs: xs, series: ser, shadeTo: shade, zero: kind === "plan", fmt: function (v) { return "$" + (Math.abs(v) >= 100 ? v.toFixed(0) : v.toFixed(1)) + "B"; } });
+    if (shade) box.appendChild(el("p", { class: "note" }, "Shaded: recorded years (OMB, FY2015-" + M.hist_last + "), so the level before 2025 is beside today's. Accounts end at FY2036; after that an edit holds its FY2036 share of GDP in the totals (labeled assumption, DEC-2026-12-01-24)."));
+    // the rule form
+    var rec = findRec(kind, id), r = rec ? rec.rule : { type: "pct", pct: kind === "plan" ? -10 : 5, from: 2030, ref: 2024, mode: "real", values: {} };
+    var form = el("form", { class: "rule" }); box.appendChild(form);
+    form.appendChild(el("h3", null, rec ? "Edit: " + ruleText(r, kind) : "Change this line"));
+    var row = el("div", { class: "row" }); form.appendChild(row);
+    var typ = el("select", { id: "ruleType", "aria-label": "Kind of change" });
+    var opts = kind === "plan" ? [["pct", "Scale the booked change by a percent"]] :
+      [["pct", "Change by a percent"], ["flat", "Hold flat in dollars"], ["real", "Grow with inflation only"], ["gdp", "Hold its share of GDP"], ["restore", "Restore to an earlier level"], ["values", "Type the yearly amounts"]];
+    opts.forEach(function (o) { var op = el("option", { value: o[0] }, o[1]); if (o[0] === r.type) op.selected = true; typ.appendChild(op); });
+    row.appendChild(typ);
+    var pctIn = el("input", { type: "number", id: "rulePct", step: "1", value: r.pct, "aria-label": "Percent" });
+    var pctLab = el("span", { class: "status" }, "%");
+    var fromSel = el("select", { id: "ruleFrom", "aria-label": "Starting year" });
+    EY.forEach(function (y) { var op = el("option", { value: y }, "from FY" + y); if (+r.from === y) op.selected = true; fromSel.appendChild(op); });
+    var refSel = el("select", { id: "ruleRef", "aria-label": "Reference year" });
+    [2019, 2024].forEach(function (y) { var op = el("option", { value: y }, "FY" + y + " level"); if (+r.ref === y) op.selected = true; refSel.appendChild(op); });
+    var modeSel = el("select", { id: "ruleMode", "aria-label": "How to carry the level forward" });
+    [["real", "in real terms"], ["gdp", "as a share of GDP"]].forEach(function (o) { var op = el("option", { value: o[0] }, o[1]); if (r.mode === o[0]) op.selected = true; modeSel.appendChild(op); });
+    var vals = el("div", { class: "valgrid" });
+    EY.forEach(function (y) {
+      var lb = el("label", null, "FY" + y + ", $B"); var inp = el("input", { type: "number", step: "0.1", id: "val-" + y });
+      var bv = kind === "plan" ? 0 : base[YRS.indexOf(y)] / 1000;
+      inp.placeholder = bv.toFixed(1); if (r.values && r.values[y] !== undefined && r.values[y] !== "") inp.value = r.values[y];
+      lb.appendChild(inp); vals.appendChild(lb);
+    });
+    [pctIn, pctLab, refSel, modeSel, fromSel].forEach(function (x) { row.appendChild(x); });
+    form.appendChild(vals);
+    function sync() { var t = typ.value; pctIn.hidden = pctLab.hidden = t !== "pct"; refSel.hidden = modeSel.hidden = t !== "restore"; fromSel.hidden = t === "values"; vals.hidden = t !== "values"; }
+    typ.addEventListener("change", sync); sync();
+    var help = el("p", { class: "note" }, kind === "group" ? "A group edit is spread over its accounts in proportion to each one's booked amount that year, and stored by account; the account view shows the same change." :
+      kind === "plan" ? "A plan-line edit scales the line's booked change on each account it reaches (and on its unallocated part), every year to FY2056." :
+      "An account edit is measured from the account's booked path. Edits on the same account add up.");
+    form.appendChild(help);
+    var btns = el("div", { class: "row" }); form.appendChild(btns);
+    var apply = el("button", { class: "btn", type: "submit" }, rec ? "Update this edit" : "Apply to the scenario"); btns.appendChild(apply);
+    if (rec) { var rm = el("button", { class: "btn danger", type: "button" }, "Remove this edit"); btns.appendChild(rm);
+      rm.addEventListener("click", function () { S.records = S.records.filter(function (x) { return x !== rec; }); changed(); }); }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var rule = { type: typ.value, pct: +pctIn.value || 0, from: +fromSel.value, ref: +refSel.value, mode: modeSel.value, values: {} };
+      if (rule.type === "values") { rule.from = EY[0]; EY.forEach(function (y) { var v = $("val-" + y).value; if (v !== "") rule.values[y] = +v; }); }
+      var nr = Core.makeRecord(kind, id, rule);
+      S.records = S.records.filter(function (x) { return !(x.kind === kind && x.id === id); }); S.records.push(nr); changed();
+    });
+    // where the change lands
+    if (members) {
+      var tb = el("table"), hr = el("tr");
+      ["Account", "Share", "FY2036 booked", "FY2036 change"].forEach(function (h, i) { hr.appendChild(el("th", { class: i ? "n" : "" }, h)); }); tb.appendChild(hr);
+      members.slice().sort(function (x, y) { return Math.abs(Core.acctBase(y[0])[i36] * y[1]) - Math.abs(Core.acctBase(x[0])[i36] * x[1]); }).slice(0, 40).forEach(function (m) {
+        var a = Core.acc(m[0]), tr = el("tr");
+        var td = el("td"); var lk = el("button", { type: "button", class: "btn ghost", style: "padding:0 4px;border:0;font-weight:500;text-align:left" }, a ? a[1] : m[0]);
+        lk.addEventListener("click", function () { setView("account"); S.sel = m[0]; renderList(); renderDetail(); }); td.appendChild(lk); td.appendChild(el("span", { class: "chg" }, m[0])); tr.appendChild(td);
+        tr.appendChild(el("td", { class: "n" }, m[1] === 1 ? "all" : (m[1] * 100).toFixed(1) + "%"));
+        tr.appendChild(el("td", { class: "n" }, money(Core.acctBase(m[0])[i36] * m[1])));
+        tr.appendChild(el("td", { class: "n" }, moneyD(at(Core.accountDelta(S.records, m[0]), 2036))));
+        tb.appendChild(tr);
+      });
+      var w = el("div", { class: "tablewrap" }); w.appendChild(tb); box.appendChild(w);
+      if (members.length > 40) box.appendChild(el("p", { class: "note" }, "Showing the 40 largest of " + members.length + " accounts."));
+    }
+  }
+  function setView(v) { S.view = v; S.sel = null; Array.prototype.forEach.call($("tabs").children, function (b) { b.setAttribute("aria-selected", String(b.dataset.view === v)); }); }
+  Array.prototype.forEach.call($("tabs").children, function (b) { b.addEventListener("click", function () { setView(b.dataset.view); $("search").value = ""; renderList(); renderDetail(); }); });
+  $("search").addEventListener("input", renderList); outSel.addEventListener("change", renderList); $("showFoot").addEventListener("change", renderList);
+  $("unit").addEventListener("change", function () { S.unit = $("unit").value; renderTotals(); });
+
+  // ---------------------------------------------------------------- the change list and export
+  function debtCost(records, whatifs) { return Core.pct(Core.totals(records, whatifs), "debt_public", 2056) - Core.pct(BOOK, "debt_public", 2056); }
+  function renderChanges() {
+    var box = $("changes"); box.textContent = "";
+    if (!S.records.length && !S.whatifs.length) { box.appendChild(el("p", { class: "note" }, "No changes yet: this is the booked plan. Pick a line above and change it, or switch on a what-if case.")); return; }
+    S.records.forEach(function (r) {
+      var d = el("div", { class: "chgitem" }), t = Core.recordTotal(r);
+      d.appendChild(el("span", null, (r.kind === "group" ? "Program group: " : r.kind === "account" ? "Account: " : "Plan line: ") + r.label));
+      d.appendChild(el("span", { class: "num" }, sgn(debtCost([r], [])) + " pts FY2056 debt"));
+      d.appendChild(el("span", { class: "d" }, ruleText(r.rule, r.kind) + " · FY2030 " + moneyD(at(t, 2030)) + ", FY2036 " + moneyD(at(t, 2036)) + ", FY2040 " + moneyD(at(t, 2040)) +
+        " · " + r.parts.length + " account" + (r.parts.length > 1 ? "s" : "") + (r.kind === "plan" ? "" : " · after FY2036 holds its FY2036 share of GDP")));
+      var rm = el("button", { class: "btn ghost", type: "button", style: "justify-self:end" }, "Remove");
+      rm.addEventListener("click", function () { S.records = S.records.filter(function (x) { return x !== r; }); changed(); });
+      d.appendChild(rm); box.appendChild(d);
+    });
+    S.whatifs.forEach(function (id) {
+      var c = D.whatifs.filter(function (x) { return x.id === id; })[0]; if (!c) return;
+      var d = el("div", { class: "chgitem" }); d.appendChild(el("span", null, "What-if: " + c.label));
+      d.appendChild(el("span", { class: "num" }, sgn(debtCost([], [id])) + " pts FY2056 debt")); d.appendChild(el("span", { class: "d" }, "A what-if, not a booking")); box.appendChild(d);
+    });
+  }
+  function slug(s) { return (s || "scenario").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48) || "scenario"; }
+  function exportText(sc) {
+    var T = Core.totals(sc.records, sc.whatifs), L = [], yrs = [2029, 2030, 2035, 2036, 2040, 2045, 2050, 2056];
+    var d56 = Core.pct(T, "debt_public", 2056), cost = debtCost(sc.records, sc.whatifs);
+    L.push("PROJECT 2050 SCENARIO: " + (sc.name || "(unnamed)"));
+    if (sc.desc) L.push(sc.desc);
+    L.push("Made with the scenario app v" + M.app_version + " on ledger " + M.ledger_version + " (inputs " + M.inputs_sha256 + "), " + new Date().toISOString().slice(0, 10) + ". Illustrative arithmetic, not a recompute and not a booking.");
+    L.push("");
+    L.push("EFFECT ON THE WHOLE FEDERAL BUDGET (% of GDP; booked plan in brackets)");
+    L.push(["FY"].concat(yrs).join("\t"));
+    [["Outlays", "outlays"], ["Receipts", "revenue"], ["Deficit", "deficit"], ["Debt held by the public", "debt_public"]].forEach(function (k) {
+      L.push([k[0]].concat(yrs.map(function (y) { return f2(Core.pct(T, k[1], y)) + " [" + f2(Core.pct(BOOK, k[1], y)) + "]"; })).join("\t"));
+    });
+    L.push("Cost to the goals: " + sgn(cost) + " points of FY2056 debt against the booked plan; FY2056 debt " + f1(d56) + "% against the goal of under 100% (DEC-2026-12-03-01).");
+    L.push("");
+    L.push("WHAT-IF CASES ON (what-ifs, not bookings): " + (sc.whatifs.length ? sc.whatifs.map(function (id) { var c = D.whatifs.filter(function (x) { return x.id === id; })[0]; return c ? c.label : id; }).join("; ") : "none"));
+    L.push("");
+    L.push("CHANGES BY ACCOUNT ($ millions; FY" + EY[0] + "-" + EY[EY.length - 1] + "; account and group edits hold their FY2036 share of GDP after FY2036, plan-line edits run to FY2056)");
+    sc.records.forEach(function (r) {
+      L.push("- " + (r.kind === "group" ? "Program group " : r.kind === "account" ? "Account " : "Plan line ") + r.id + " (" + r.label + "): " + ruleText(r.rule, r.kind));
+      r.parts.forEach(function (pt) {
+        var a = Core.acc(pt.a), f = Core.fullDelta(pt, r);
+        L.push("    " + pt.a + (a ? " " + a[1] : pt.a.indexOf("UNALLOC:") === 0 ? " (the line's unallocated part)" : "") + (pt.p < 1 ? " [share " + pt.p + "]" : "") + ": " +
+          EY.map(function (y) { return "FY" + y + " " + Math.round(f[BY.indexOf(y)]); }).join(", ") + (r.kind === "plan" ? ", FY2040 " + Math.round(at(f, 2040)) + ", FY2056 " + Math.round(at(f, 2056)) : ""));
+      });
+    });
+    if (!sc.records.length) L.push("- none");
+    L.push("");
+    L.push("DRAFT PR SCOPE");
+    L.push("Title: Scenario " + slug(sc.name) + ": full recompute (analysis, not a booking)");
+    L.push("1. Commit this scenario as models/data/scenarios/" + slug(sc.name) + ".json (rules and account deltas above).");
+    L.push("2. Run it through the budget engine's full recompute (R24.4b: run.py --reform, or the recovery budget's case for the plan's own lines) and report the whole budget first: deficit and debt held by the public, FY2029-2056.");
+    L.push("3. Compare the recomputed FY2056 debt with this page's " + f1(d56) + "% and explain any gap (trust funds, settlement interactions).");
+    L.push("4. Name what each change would take to become a commitment: a decision memo for Espen, a DEC- entry, then a tier-3 booking PR. No adopted input changes in this PR.");
+    if (sc.whatifs.length) L.push("5. The what-if cases stay labeled as risks; any fallback they suggest is priced in its own memo.");
+    return L.join("\n");
+  }
+  $("copyBtn").addEventListener("click", function () {
+    var txt = exportText({ name: S.name, desc: S.desc, records: S.records, whatifs: S.whatifs }), box = $("exportBox");
+    box.textContent = txt; box.hidden = false;
+    var done = function (ok) { $("saveStatus").textContent = ok ? "Copied. The text is also shown below." : "Your browser blocked copying: select the text below and copy it."; if (!ok) { var rg = document.createRange(); rg.selectNodeContents(box); var sl = window.getSelection(); sl.removeAllRanges(); sl.addRange(rg); } };
+    try { navigator.clipboard.writeText(txt).then(function () { done(true); }, function () { done(false); }); } catch (e) { done(false); }
+  });
+
+  // ---------------------------------------------------------------- storage: the app's own store, the browser as a fallback
+  function summary(sc) { var T = Core.totals(sc.records, sc.whatifs); return { debt_2056: +f2(Core.pct(T, "debt_public", 2056)), deficit_2040: +f2(Core.pct(T, "deficit", 2040)) }; }
+  function localList() { try { return JSON.parse(localStorage.getItem("p2050-scenarios") || "[]"); } catch (e) { return []; } }
+  function localPut(list) { try { localStorage.setItem("p2050-scenarios", JSON.stringify(list)); return true; } catch (e) { return false; } }
+  function setSaved(list) { saved = list.sort(function (a, b) { return (b.updated || "").localeCompare(a.updated || ""); }); compare = compare.filter(function (id) { return saved.some(function (s) { return s.id === id; }); }); renderSaved(); renderCompare(); }
+  $("saveBtn").addEventListener("click", function () {
+    var name = S.name.trim() || "Untitled scenario", now = new Date().toISOString();
+    var id = S.savedId || (slug(name) + "-" + now.slice(0, 19).replace(/[^0-9]/g, ""));
+    var snap = JSON.parse(JSON.stringify({ r: S.records, w: S.whatifs }));   // a saved scenario never shares arrays with the working one
+    var doc = { name: name, description: S.desc, records: snap.r, whatifs: snap.w, app_version: M.app_version, ledger_version: M.ledger_version,
+                inputs_sha256: M.inputs_sha256, updated: now, summary: summary(S), export_text: exportText({ name: name, desc: S.desc, records: S.records, whatifs: S.whatifs }) };
+    $("saveStatus").textContent = "Saving…";
+    if (store) {
+      store.collection("scenarios").doc(id).set(doc).then(function () { S.savedId = id; saveDraft(); $("saveStatus").textContent = "Saved in the app as “" + name + "”."; },
+        function (e) { $("saveStatus").textContent = (e && e.code === "not_granted") ? "Only the app's owner and editors can save here; you can still copy the scenario as text." : "Not saved: " + ((e && e.message) || "the store refused it") + ". Try again, or copy the scenario as text."; });
+    } else {
+      var list = localList().filter(function (s) { return s.id !== id; }); doc.id = id; list.push(doc);
+      if (localPut(list)) { S.savedId = id; saveDraft(); setSaved(list); $("saveStatus").textContent = "Saved in this browser only (the app's store is not available here)."; }
+      else $("saveStatus").textContent = "Not saved: this browser blocks storage. Copy the scenario as text instead.";
+    }
+  });
+  function load(sc) { var c = JSON.parse(JSON.stringify({ r: sc.records || [], w: sc.whatifs || [] })); S.records = c.r; S.whatifs = c.w; S.name = sc.name || ""; S.desc = sc.description || ""; S.savedId = sc.id; $("scenName").value = S.name; $("scenDesc").value = S.desc; changed(); $("saveStatus").textContent = "Loaded “" + S.name + "”."; }
+  function renderSaved() {
+    var box = $("saved"); box.textContent = "";
+    if (!saved.length) { box.appendChild(el("p", { class: "note" }, "No saved scenarios yet. Name this one above and save it; it then appears here for comparing and reloading.")); return; }
+    saved.forEach(function (sc) {
+      var d = el("div", { class: "saveditem" });
+      var cb = el("input", { type: "checkbox", id: "cmp-" + sc.id, "aria-label": "Compare " + sc.name }); cb.checked = compare.indexOf(sc.id) >= 0;
+      cb.addEventListener("change", function () { if (cb.checked) { if (compare.length >= 4) { cb.checked = false; return; } compare.push(sc.id); } else compare = compare.filter(function (x) { return x !== sc.id; }); renderCompare(); });
+      d.appendChild(cb);
+      var nm = el("span", { class: "nm" }); nm.appendChild(el("b", null, sc.name || "Untitled")); nm.appendChild(el("span", { class: "chg" }, (sc.summary ? "Debt FY2056 " + f1(sc.summary.debt_2056) + "% · " : "") + (sc.updated || "").slice(0, 10) + (sc.ledger_version !== M.ledger_version ? " · made on ledger " + sc.ledger_version : ""))); d.appendChild(nm);
+      var ld = el("button", { class: "btn ghost", type: "button" }, "Open"); ld.addEventListener("click", function () { load(sc); }); d.appendChild(ld);
+      var del = el("button", { class: "btn danger", type: "button" }, "Delete"); d.appendChild(del);
+      del.addEventListener("click", function () {
+        if (del.dataset.armed !== "1") { del.dataset.armed = "1"; del.textContent = "Delete for good?"; return; }
+        if (store) store.collection("scenarios").doc(sc.id).delete().catch(function () { $("saveStatus").textContent = "Not deleted: the store refused it."; });
+        else { var l = localList().filter(function (x) { return x.id !== sc.id; }); localPut(l); setSaved(l); }
+        if (S.savedId === sc.id) S.savedId = null;
+      });
+      box.appendChild(d);
+    });
+  }
+  var CMP = ["--cmp1", "--cmp2", "--cmp3", "--cmp4"];
+  function renderCompare() {
+    var picks = compare.map(function (id) { return saved.filter(function (s) { return s.id === id; })[0]; }).filter(Boolean);
+    var rows = [{ name: "Current law", T: LAW, c: "--law", dash: true }, { name: "Booked plan", T: BOOK, c: "--booked" }, { name: "This scenario" + (S.name ? " (" + S.name + ")" : ""), T: Core.totals(S.records, S.whatifs), c: "--scen" }];
+    picks.forEach(function (sc, i) { rows.push({ name: sc.name, T: Core.totals(sc.records || [], sc.whatifs || []), c: CMP[i] }); });
+    legend($("cmpLegend"), rows.map(function (r) { return { name: r.name, c: r.c, dash: r.dash }; }).concat([{ name: "Goal", c: "--goal", dash: true }]));
+    lineChart($("cmpChart"), { xs: BY, fmt: function (v) { return v.toFixed(0) + "%"; }, series: rows.map(function (r) { return { ys: BY.map(function (y) { return Core.pct(r.T, "debt_public", y); }), c: r.c, dash: r.dash, dot: !r.dash }; }), marks: [{ y: M.goal_fy2056, label: "goal 100%", c: "--goal" }] });
+    var tb = $("cmpTable"); tb.textContent = "";
+    var hr = el("tr"); ["Scenario", "Deficit FY2030", "Deficit FY2040", "Debt FY2040", "Debt FY2056", "Cost to the goals"].forEach(function (h, i) { hr.appendChild(el("th", { class: i ? "n" : "" }, h)); }); tb.appendChild(hr);
+    rows.forEach(function (r) {
+      var tr = el("tr"); tr.appendChild(el("td", null, r.name));
+      [f2(Core.pct(r.T, "deficit", 2030)) + "%", f2(Core.pct(r.T, "deficit", 2040)) + "%", f1(Core.pct(r.T, "debt_public", 2040)) + "%", f1(Core.pct(r.T, "debt_public", 2056)) + "%",
+       r.T === LAW ? "n/a" : sgn(Core.pct(r.T, "debt_public", 2056) - Core.pct(BOOK, "debt_public", 2056)) + " pts"].forEach(function (v) { tr.appendChild(el("td", { class: "n" }, v)); });
+      tb.appendChild(tr);
+    });
+  }
+  function startStore() {
+    var timer = setTimeout(function () { if (!store) useLocal("The app's store did not answer, so scenarios are saved in this browser only."); }, 10000);
+    var c = window.claude;
+    if (!c || typeof c.use !== "function") { clearTimeout(timer); useLocal("Opened outside Claude: scenarios are saved in this browser only."); return; }
+    c.use("db").then(function (db) {
+      clearTimeout(timer);
+      if (!db) { useLocal("The app's store is not available to you here (signed out or not shared with you), so scenarios are saved in this browser only."); return; }
+      store = db; storeKind = "db";
+      $("storeStatus").textContent = "Saved in the app itself: they follow you between devices, and Claude can read them.";
+      db.collection("scenarios").onSnapshot(function (snap) {
+        setSaved(snap.docs.map(function (d) { var x = d.data() || {}; x.id = d.id; return x; }));
+      }, function () { $("storeStatus").textContent = "The app's store stopped answering; reload the page to try again."; });
+    }, function () { clearTimeout(timer); useLocal("The app's store is not available here, so scenarios are saved in this browser only."); });
+  }
+  function useLocal(msg) { storeKind = "local"; $("storeStatus").textContent = msg; setSaved(localList()); }
+
+  // ---------------------------------------------------------------- wiring
+  $("scenName").value = S.name; $("scenDesc").value = S.desc;
+  $("scenName").addEventListener("input", function () { S.name = $("scenName").value; $("scenNameShow").textContent = S.name; saveDraft(); });
+  $("scenDesc").addEventListener("input", function () { S.desc = $("scenDesc").value; saveDraft(); });
+  $("newBtn").addEventListener("click", function () { $("newConfirm").hidden = false; });
+  $("newNo").addEventListener("click", function () { $("newConfirm").hidden = true; });
+  $("newYes").addEventListener("click", function () { S.records = []; S.whatifs = []; S.name = ""; S.desc = ""; S.savedId = null; $("scenName").value = ""; $("scenDesc").value = ""; $("newConfirm").hidden = true; $("exportBox").hidden = true; changed(); });
+  function changed() {
+    saveDraft();
+    $("scenNameShow").textContent = S.name;
+    $("scenTag").textContent = S.records.length || S.whatifs.length ? S.records.length + " edit" + (S.records.length === 1 ? "" : "s") + (S.whatifs.length ? " · " + S.whatifs.length + " what-if" + (S.whatifs.length > 1 ? "s" : "") : "") : "Booked plan, no changes";
+    renderTotals(); renderWhatifs(); renderList(); renderDetail(); renderChanges(); renderCompare();
+  }
+  $("foot").textContent = "App v" + M.app_version + " · account ledger v" + M.ledger_version + " · inputs " + M.inputs_sha256 + " · " + D.accounts.length + " accounts, " + D.groups.length + " program groups, " + D.plan_lines.length + " plan lines.";
+  if (!S.sel && S.view === "group") S.sel = "PRG-NIH";
+  changed();
+  startStore();
+})();
+</script>
