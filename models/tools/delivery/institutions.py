@@ -59,8 +59,10 @@ def staff_at_record_pace(row, year, case):
 
 def staff_at_record_number(row, year, case):
     """The second reading of the same record: the agency adds no more staff a year than the most it ever added (a
-    number of people, not a percentage of its size). The two readings differ because every agency here is smaller in
-    September 2026 than when it set its record, so the same percentage is fewer people (the review of #577)."""
+    number of people, not a percentage of its size). The two readings differ because six agencies are smaller in September
+    2026 than when they set their records (the same percentage is fewer people) and four are larger (CMS, USCIS, the
+    immigration courts, FEMA: the same percentage is more people, so this reading is the harsher one for them)
+    (the reviews of #577 and #584)."""
     n = max(0.0, year - int(row['first_fy']) + 1)
     return float(row['base_staff']) + float(row[STAFF_FIELD[case]]) * n
 
