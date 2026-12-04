@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The delivery-capacity model, stage 1: can the plan's care, child care and health initiatives be staffed, year by year?
+"""The delivery-capacity model: can the plan be staffed, administered and physically built, year by year?
 
 Role: the engine of `MOD-delivery` (`MODEL-CARD.md`; design: `dossiers/foundations/notes/fable-2a-workforce-design.md`,
 approved by Espen on December 3, 2026). Status: exploratory. Standard library only; it needs no `build/` folder.
@@ -15,7 +15,7 @@ Stage 1 holds three of the design's layers for the worker groups care draws on:
 Three cases, each a bound and not a probability: `central`; `favourable` (low demand, high ceiling); `stress` (high
 demand, low ceiling). Workers are people employed, not full-time equivalents, as in the care dossier.
 """
-import csv, importlib.util, json, os
+import csv, importlib.util, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
@@ -25,7 +25,9 @@ CBO_LT = os.path.join(ROOT, 'models', 'data', 'cbo', 'economic_long_term_economi
 IMMIGRATION = os.path.join(ROOT, 'models', 'tools', 'immigration', 'results.json')
 CARE_TOOL = os.path.join(ROOT, 'dossiers', 'care', 'tools', 'workforce_demand.py')
 BUILD_PATHS = os.path.join(HERE, 'build_paths.csv')
-INPUT_FILES = [PARAMETERS, BUILD_PATHS, CBO_10YR, CBO_LT, IMMIGRATION]
+sys.path.insert(0, HERE)
+import institutions as INST  # noqa: E402  (stage 3: layers D and E)
+INPUT_FILES = [PARAMETERS, BUILD_PATHS, CBO_10YR, CBO_LT, IMMIGRATION] + INST.INPUT_FILES
 
 YEARS = list(range(2029, 2041))
 CASES = ('central', 'favourable', 'stress')
@@ -175,6 +177,7 @@ def _build_paths():
 
 BUILD = _build_paths()
 CASE_FIELD = {'central': 'value', 'favourable': 'low', 'stress': 'high'}
+BUILD_FIRST_YEAR = 2030
 
 
 def q(name, year):
@@ -228,14 +231,14 @@ def is_build(line):
 def mature(line, case):
     """The line's need at maturity (care lines) or in its peak year (build lines), thousands."""
     if is_build(line):
-        return max(BUILD_DEMAND[line[3][6:]](y, case) for y in YEARS)
+        return max(demand(line, y, case) for y in YEARS)
     return MATURE[line[3]][DEMAND_INDEX[case]]
 
 
 def line_target(line):
     """The year the line's need is due in full: the ramp's end (care lines) or the central peak year (build lines)."""
     if is_build(line):
-        return max(YEARS, key=lambda y: BUILD_DEMAND[line[3][6:]](y, 'central'))
+        return max(YEARS, key=lambda y: demand(line, y, 'central'))
     return target_year(line[4])
 
 
@@ -262,7 +265,12 @@ def demand(line, year, case, shift=0):
     """Workers the line wants in `year`. `shift` moves its whole schedule that many years later (the sensitivity run)."""
     _, _, _, key, rid = line
     if is_build(line):
-        return BUILD_DEMAND[key[6:]](year - shift, case) if year - shift >= YEARS[0] else 0.0
+        if year - shift < YEARS[0]:
+            return 0.0
+        # the first year of building (2030) is phased: the programs open during the year, and part of the measured
+        # 2030 step is the energy model's investors moving ahead of the law (0.3.0; the pickup note's "first-year step")
+        first = c('build_first_year_share', case) if year - shift == BUILD_FIRST_YEAR else 1.0
+        return BUILD_DEMAND[key[6:]](year - shift, case) * first
     return MATURE[key][DEMAND_INDEX[case]] * ramp(rid, year - shift)
 
 
@@ -405,6 +413,9 @@ def run():
                      central_building_demand_2036_k=sum(res['central']['groups'][g]['years'][2036]['demand'] for g in BUILD_GROUPS),
                      immigration_added_2036_k=imm['central'][2036] * 1e3),
         care_pool=care_pool(),
+        institutions=dict(hiring=INST.hiring_calendar(share=p('hiring_pace_share'), tight_share=p('tight_share')),
+                          change_load=INST.change_load(raised=int(p('change_load_raised')), high=int(p('change_load_high')))),
+        physical_limits=INST.physical_limits(q),
         sensitivity=dict(note='growth needed, points a year above the baseline, if every schedule ran this many years later (central demand)',
                          required_pts_by_delay={str(k): {g: required_pts(g, 'central', shift=k) for g in GROUPS if any(l[2] == g for l in LINES)}
                                                 for k in (0, 1, 2, 3)},
@@ -425,7 +436,7 @@ def rounded(o, n=3):
 
 def report(res=None):
     res = res or run()
-    print('Delivery capacity, stages 1 and 2 (care, health, building, power, housing, transportation): thousands of workers; central (favourable, stress)')
+    print('Delivery capacity, stages 1 to 3 (workers; agencies and states; physical limits): thousands of workers; central (favourable, stress)')
     print(f"  U.S. labor force growth 2029-36 (CBO): {res['supply']['labor_force_growth_2029_36_k']:,.0f}; "
           f"the plan's immigration adds {res['context']['immigration_added_2036_k']:,.0f} by 2036; "
           f"in 2036 the plan needs {res['context']['central_care_demand_2036_k']:,.0f} more care and health workers and "
@@ -441,6 +452,21 @@ def report(res=None):
               f"needs +{s['required_pts']['central']:.1f} points a year against a ceiling of {s['ceiling_pts']['central']:.1f}")
     for u in res['unquantified']:
         print(f"  {u['id']:<18} not counted: {u['note']}")
+    print('Agencies (staff on board, fiscal years): growing no faster than each has before, when is the plan\'s number reached?')
+    for a in res['institutions']['hiring']['agencies'].values():
+        c = a['cases']
+        print(f"  {a['agency']:<42} {a['status']:<20} +{c['central']['added']:,.0f} by FY{a['due_fy']}: needs {c['central']['growth_needed_pct']:.1f}% a year, "
+              f"best sustained {c['central']['record_pct']:.1f}%; reached {c['central']['reached_fy']} ({c['favourable']['reached_fy']}, {c['stress']['reached_fy']})")
+    print('Change load: offices with three or more major changes (new system, new program or reorganisation) in one year')
+    for k, o in res['institutions']['change_load']['offices'].items():
+        if o['high_years']:
+            print(f"  {o['name']:<70} " + ', '.join(f"{y}: {o['years'][y]['major']}" for y in o['high_years']))
+    print('Physical limits: the plan\'s peak need against the most ever delivered in a year')
+    for v in res['physical_limits'].values():
+        if v['status'] == 'not sized':
+            print(f"  {v['item']:<50} not sized; {v['lead_time']}")
+        else:
+            print(f"  {v['item']:<50} {v['status']:<32} needs {v['peak_need']:,.1f} {v['unit']} in {v['peak_year']}; record {v['record']:,.1f} ({v['record_year']})")
 
 
 if __name__ == '__main__':

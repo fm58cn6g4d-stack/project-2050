@@ -2,6 +2,12 @@
 
 Role: the version history of `MOD-delivery`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.3.0 (2026-12-04)
+
+- **Stage 3:** the agency hiring calendar (`agency_hiring.csv`: ten agencies, OPM staff records 2005-2026), the change-load calendar (`change_events.csv`: 272 dated changes on 24 kinds of office, each quoted from a dossier line that a test re-reads) and the named physical limits (`physical_limits.csv`: wind and solar connections, batteries, high-voltage lines, heat pumps, homes, transformers), in `institutions.py`. New results keys `institutions` and `physical_limits`.
+- **Two changes to stage 2:** storage now counts the batteries installed to replace worn-out ones (Codex's review of #575); and the first building year is phased, half of the measured 2030 build wanted in 2030 (`build_first_year_share`; a third favourable, all of it in the stress case), because the programs open during the year and part of the step is the energy model's investors acting early.
+- **Results:** care and health did not move. Building: electricians go from short in 2030 to tight (1.5 points a year needed against a ceiling of 2.0, was 2.9); construction trades stay tight (1.7 points against 2.0, was 2.0); line workers stay short in 2030-37 (2.8 points against 1.5, was 3.7); clean-power building peaks at 113,000 workers, not 106,000. New: at their best past pace HUD, OSHA and USDA Rural Development do not reach the plan's staff by 2040, USCIS is five years late, Wage and Hour three, SSA and the immigration courts one; the IRS and CMS are tight; FEMA is on time. The IRS has 11 major changes in 2030, HUD 7; five kinds of state office have three or more in one year. Wind and solar connections, batteries and heat pumps are above the record in every year from 2030 or 2031; high-voltage miles and homes are inside it.
+
 ## 0.2.0 (2026-12-03)
 
 - **Stage 2:** four worker groups (construction trades, electricians, line workers, heating and cooling installers) and eight building lines for clean power, the grid, housing, transportation and heat pumps, from the plan's build above current law (`build_paths.csv`, `build_paths.py`); the shared care pool (`care_pool`); the schedule sensitivity (`sensitivity`).

@@ -170,6 +170,83 @@ class Arithmetic(unittest.TestCase):
         self.assertGreater(lf[2040], lf[2036])
 
 
+class Institutions(unittest.TestCase):
+    """Stage 3: the hiring calendar, the change-load calendar and the physical limits."""
+    @classmethod
+    def setUpClass(cls):
+        cls.res = m.run()
+
+    def test_hiring_path_never_passes_the_target_and_cases_are_ordered(self):
+        for k, a in self.res['institutions']['hiring']['agencies'].items():
+            c = a['cases']
+            self.assertLessEqual(c['favourable']['added'], c['central']['added'], k)
+            self.assertLessEqual(c['central']['added'], c['stress']['added'], k)
+            for case in m.CASES:
+                for y, v in c[case]['years'].items():
+                    self.assertLessEqual(v['plan'], a['base_staff'] + c[case]['added'] + 1e-6, (k, y))
+                    self.assertLessEqual(v['at_record_pace'], a['base_staff'] + c[case]['added'] + 1e-6, (k, y))
+                    self.assertGreaterEqual(v['gap'], 0)
+            # an agency that needs to grow faster than its record pace is late, and one that needs less is not
+            if c['central']['growth_needed_pct'] > c['central']['record_pct'] + 1e-9:
+                self.assertTrue(a['status'].startswith('late'), k)
+            else:
+                self.assertFalse(a['status'].startswith('late'), k)
+
+    def test_hiring_sources_exist(self):
+        import re
+        for r in m.INST.hiring_rows():
+            for f in re.findall(r'((?:dossiers|legacy)/[\w./-]+\.(?:md|csv))', r['due_basis'] + ' ' + r['plan_source'] + ' ' + r['record_source']):
+                self.assertTrue(os.path.exists(os.path.join(ROOT, f)), f)
+            self.assertGreaterEqual(float(r['record_pct_best_year']), float(r['record_pct_sustained']), r['id'])
+
+    def test_every_change_event_quotes_its_source_line(self):
+        import re
+        norm = lambda s: re.sub(r'[\W_]+', ' ', s.lower()).strip()
+        cache = {}
+        for r in m.INST.change_rows():
+            f, line = re.match(r'([^:]+):(\d+)', r['source']).groups()
+            lines = cache.setdefault(f, open(os.path.join(ROOT, f), encoding='utf-8').read().split('\n'))
+            ctx = norm(' '.join(lines[max(0, int(line) - 3):int(line) + 2]))
+            for part in re.split(r'\.\.\.|…', r['quote']):
+                if len(norm(part)) > 8:
+                    self.assertIn(norm(part), ctx, r['source'])
+            self.assertIn(r['kind'], ('new_system', 'new_program', 'new_rule', 'workload_step', 'reorg'))
+            self.assertIn(r['level'], ('state', 'federal', 'private'))
+
+    def test_change_counts_add_up(self):
+        cl = self.res['institutions']['change_load']
+        rows = [r for r in m.INST.change_rows() if int(r['calendar_year']) in m.YEARS]
+        self.assertEqual(sum(v['major'] + v['other'] for v in cl['by_year'].values()), len(rows))
+        for o in cl['offices'].values():
+            for y, d in o['years'].items():
+                self.assertEqual(d['flag'], 'high' if d['major'] >= cl['thresholds']['high'] else 'raised' if d['major'] >= cl['thresholds']['raised'] else 'low')
+                self.assertEqual(len(d['events']), d['major'] + d['other'])
+
+    def test_physical_status_follows_the_record(self):
+        for k, v in self.res['physical_limits'].items():
+            if v['status'] == 'not sized':
+                continue
+            self.assertGreaterEqual(v['record'], v['best_three_year'], k)
+            if v['peak_need'] > v['record']:
+                self.assertEqual(v['status'], 'above the record', k)
+                self.assertTrue(v['years_above_record'], k)
+            elif v['peak_need'] <= v['best_three_year']:
+                self.assertEqual(v['status'], 'inside what has been delivered', k)
+
+    def test_first_building_year_is_phased(self):
+        l = next(x for x in m.LINES if x[0] == 'MOV programs')
+        full = m.BUILD_DEMAND['transportation'](2030, 'central')
+        self.assertAlmostEqual(m.demand(l, 2030, 'central'), full * m.p('build_first_year_share'))
+        self.assertAlmostEqual(m.demand(l, 2030, 'stress'), m.BUILD_DEMAND['transportation'](2030, 'stress'))
+
+    def test_storage_counts_replacement_batteries(self):
+        import csv
+        d = {(r['scenario'], int(r['year_online'])): r for r in csv.DictReader(open(os.path.join(ROOT, 'dossiers/foundations/delivery-capacity/research/data/energy_additions_gw.csv')))}
+        p_, c_ = d[('plan_decided', 2040)], d[('current_law', 2040)]
+        want = sum(float(p_[k]) - float(c_[k]) for k in ('stor_net_gw', 'stor_replacement_gw'))
+        self.assertAlmostEqual(m.q('storage_extra_gw', 2040), want, places=2)
+
+
 class Results(unittest.TestCase):
     def test_committed_results_are_current(self):
         want = runlog.dumps(runlog.stamp(run.build(), run.header()))
