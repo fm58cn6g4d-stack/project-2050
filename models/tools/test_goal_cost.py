@@ -98,6 +98,12 @@ class DebtAccount(unittest.TestCase):
         self.assertEqual(check(), [])
         rows[-2]['espen_ok'] = ''
         self.assertTrue(any('approval row moves no figure' in e for e in check()))
+        del rows[2:]
+        for i in range(7):
+            small(f'#{9300 + i}')                 # 0.28: fails, until the same PR adds the approval
+        self.assertTrue(any('small bookings' in e for e in check()))
+        rows.append(dict(rows[-1], pr='#9400', kind='approval', espen_ok='DEC-2026-12-03-02'))
+        self.assertEqual(check(), [])
 
     def test_rows_already_on_main_may_not_change(self):
         rows, now = with_row('re-estimate', 0.30)

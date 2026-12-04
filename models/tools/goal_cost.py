@@ -188,10 +188,9 @@ def check_account(rows, now, decisions=None, base_rows=None):
             else:
                 small = 0.0
         small = round(small, 3)     # at the file's precision: 25 bookings of 0.01 are 0.25, not a float just past it
-        if small > SMALL_SUM:
-            errs.append(f'{where}: small bookings without an OK now sum to {small:.2f} points, past {SMALL_SUM}: bring '
-                        f'them to Espen as one item and add a row of kind approval with the decision ID')
-            small = 0.0             # reported once, at the row that crossed the line
+    if small > SMALL_SUM:           # judged on the account as it ends, so the PR that crosses the line can carry the approval
+        errs.append(f'small bookings since the last approval sum to {small:.2f} points, past {SMALL_SUM}: bring them to '
+                    f'Espen as one item and add a row of kind approval with the decision ID')
     last = rows[-1]
     for label, k, v, tol in (('FY2056 debt', 'fy2056_debt_pct', now['debt_2056'], TOLERANCE),
                              ('FY2040 debt', 'fy2040_debt_pct', now['debt_2040'], TOLERANCE),
