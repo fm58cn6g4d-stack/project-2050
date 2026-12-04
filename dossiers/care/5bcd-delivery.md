@@ -61,7 +61,7 @@ Role: section 5 of the care dossier for parts B, C and D. It says who runs each 
 | 2033-36 | The early educator salary scale rises in steps | ACF, states |
 | June 30, 2034 | The family-caregiver evaluation reports (working date) | ASPE |
 | December 31, 2034 | The bridge ends; the hold-harmless date | CMS |
-| January 1, 2035 | The benefit starts: everyone on Medicaid home care moves; new users in the top two tiers start; the plan pays the care part of nursing-home stays; residents pay room and board from income; joining states' 90% long-term care payment begins (HLT-9.09, `DEC-2026-12-04-09`); the floor moves into the plan's rates; nursing homes at 3.48 total hours | CMS, states, providers |
+| January 1, 2035 | The benefit starts: in states that have joined under HLT-7.17's election, everyone on Medicaid home care moves (in a state that has not, they stay on Medicaid until it joins); new users in the top two tiers start; the plan pays the care part of nursing-home stays; residents pay room and board from income; joining states' 90% long-term care payment begins (HLT-9.09, `DEC-2026-12-04-09`); the floor moves into the plan's rates; nursing homes at 3.48 total hours | CMS, states, providers |
 | July 1, 2035 | New users in the middle tier start (working choice) | CMS |
 | 2036-37 school year | Early educators at parity with elementary teachers | ACF, states |
 | January 1, 2037 | Everyone meeting the line is served | CMS |

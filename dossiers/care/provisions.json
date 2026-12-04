@@ -1451,9 +1451,10 @@
   "status": "decided, `DEC-2026-11-11-02`",
   "decisions": [
    "DEC-2026-11-11-02",
-   "DEC-2026-11-11-06"
+   "DEC-2026-11-11-06",
+   "DEC-2026-12-04-09"
   ],
-  "parameters": "Everyone receiving Medicaid home and community care on December 31, 2034 is eligible from January 1, 2035, at least at their current level of service, whether or not they meet HLT-9.01's test. They are reassessed only when their needs change (HLT-9.06), never to move them off. People who would have entered Medicaid home care later below the line are served, if at all, by HLT-4.08's state option",
+  "parameters": "Everyone receiving Medicaid home and community care on December 31, 2034 in a state that has joined under HLT-7.17's election (DEC-2026-12-04-09) is eligible from January 1, 2035; in a state that has not, on the date it joins; at least at their current level of service, whether or not they meet HLT-9.01's test. They are reassessed only when their needs change (HLT-9.06), never to move them off. People who would have entered Medicaid home care later below the line are served, if at all, by HLT-4.08's state option",
   "eligibility": "Every plan enrollee of any age who needs help with three of six daily activities or the equivalent, and everyone on Medicaid home care on December 31, 2034",
   "vehicle": [
    {
@@ -1602,9 +1603,10 @@
   "status": "decided, memo 17 option 4",
   "decisions": [
    "DEC-2026-11-11-02",
-   "DEC-2026-11-11-06"
+   "DEC-2026-11-11-06",
+   "DEC-2026-12-04-09"
   ],
-  "parameters": "Everyone under HLT-9.02 moves on January 1, 2035. New users in the top two tiers start on January 1, 2035; the middle tier on July 1, 2035 (working choice); everyone meeting the line by January 1, 2037. The start date follows from the tier the assessment sets, so it adds no test",
+  "parameters": "Everyone under HLT-9.02 moves on January 1, 2035, or, in a state that joins later, on the date it joins (DEC-2026-12-04-09). New users in the top two tiers start on January 1, 2035; the middle tier on July 1, 2035 (working choice); everyone meeting the line by January 1, 2037. The start date follows from the tier the assessment sets, so it adds no test",
   "eligibility": "Every plan enrollee of any age who needs help with three of six daily activities or the equivalent, and everyone on Medicaid home care on December 31, 2034",
   "vehicle": [
    {
@@ -1722,9 +1724,10 @@
   "status": "follows from memos 6 B and 8 C",
   "decisions": [
    "DEC-2026-11-11-02",
-   "DEC-2026-11-11-06"
+   "DEC-2026-11-11-06",
+   "DEC-2026-12-04-09"
   ],
-  "parameters": "HLT-7.07 now reads: Medicaid's long-term care continues, with today's eligibility and state roles, until December 31, 2034; from January 1, 2035 home and community care and the care part of institutional care move to the plan (HLT-9.01 to 9.08), and Medicaid keeps HLT-4.08's roles. The plan publishes yearly: users by tier and age, time from request to services, the share of budgets used, paid family hours, nursing-home residents' room-and-board charges, and the workforce counts (HLT-10.05)",
+  "parameters": "HLT-7.07 now reads: Medicaid's long-term care continues, with today's eligibility and state roles, until December 31, 2034; from January 1, 2035 home and community care and the care part of institutional care move to the plan (HLT-9.01 to 9.08), and Medicaid keeps HLT-4.08's roles; in a state that has not joined under HLT-7.17's election (DEC-2026-12-04-09), Medicaid's long-term care continues for its Medicaid population until the state joins. The plan publishes yearly: users by tier and age, time from request to services, the share of budgets used, paid family hours, nursing-home residents' room-and-board charges, and the workforce counts (HLT-10.05)",
   "eligibility": "Every plan enrollee of any age who needs help with three of six daily activities or the equivalent, and everyone on Medicaid home care on December 31, 2034",
   "vehicle": [
    {
