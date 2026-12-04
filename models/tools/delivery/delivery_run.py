@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.join(ROOT, 'models'))
 import runlog  # noqa: E402  (models/runlog.py)
 import delivery_model as M  # noqa: E402
 
-MODEL_ID, VERSION, STATUS = 'MOD-delivery', '0.8.0', 'exploratory'
+MODEL_ID, VERSION, STATUS = 'MOD-delivery', '0.9.0', 'exploratory'
 UNITS = ('thousands of workers (people employed, not full-time equivalents) by calendar year 2029-2040; the labor force '
          'in millions; growth and ceilings in percentage points a year above the BLS baseline; agency staff as people on board at '
          'the end of a fiscal year; changes as counts by calendar year; physical limits in each item\'s own unit; the economy-wide indicators in percent of potential output and $ billion by '
@@ -40,7 +40,8 @@ UNCERTAINTY = ('bounds, not probability intervals: favourable runs low demand wi
 
 def code_files():
     files = {os.path.realpath(__file__), os.path.realpath(M.__file__), os.path.realpath(M.CARE_TOOL),
-             os.path.join(HERE, 'build_paths.py'), os.path.realpath(M.INST.__file__), os.path.realpath(M.ECON.__file__)}   # build_paths.py writes build_paths.csv, an input
+             os.path.join(HERE, 'build_paths.py'), os.path.realpath(M.INST.__file__), os.path.realpath(M.ECON.__file__),
+             os.path.realpath(M.BAAJA.__file__)}   # build_paths.py writes build_paths.csv, an input
     return sorted(files)
 
 

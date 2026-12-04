@@ -1,0 +1,238 @@
+#!/usr/bin/env python3
+"""MOD-energy with BAAJA in the baseline, under two capacity paths for the permitting agencies.
+
+Role: a scenario run of the energy and climate model, asked for by Espen on December 4, 2026 ("re-run the energy model
+with BAAJA built in", two paths for agency capacity). Status: exploratory; books nothing. The model's results of record
+(`run.py`, `results.json`: the decided set without the permitting law, which the clean power booking reads) are not
+changed by this file; this run sits beside them until the lead books a change.
+
+Usage (from the repository root):
+    python3 models/tools/energy/baaja_run.py                 # writes baaja_results.json and baaja_results.md here
+    python3 models/tools/energy/baaja_run.py --out DIR       # writes them to DIR
+    python3 models/tools/energy/baaja_run.py --check         # fails if the committed copies are stale
+
+What it runs: the energy engine's current law and decided set, with BAAJA's permitting and transmission changes in the
+baseline (the "bill fails" case is gone), at the strength each path's agency staffing allows
+(`models/tools/delivery/baaja.py`, `permit_path`), and the plan's own grid provisions on and off. Every lever is in
+`models/tools/delivery/baaja_paths.csv` and `baaja_agencies.csv`.
+"""
+import argparse, json, os, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, '..', 'delivery'))
+import model as m  # noqa: E402
+import baaja as B  # noqa: E402
+
+YEARS = list(range(2025, 2051))
+TW_MILES_2020 = 85.6        # DOE National Transmission Needs Study (final, October 2023), Table VI-3: the 2020 contiguous-US system,
+                            # TW-miles (dossiers/foundations/delivery-capacity/research/08-physical-limits-evidence.md, 2c)
+GROWTH_2020_25 = 0.6        # % a year, 2020-24 average growth of 345 kV+ line miles (same note, 2b), carried to 2025
+MILES_CL = 930              # 345 kV+ line miles a year at current law's pace (physical_limits.csv, transmission need_scale)
+RECORD_MILES, BEST3_MILES = 3980, 2510   # the record year (2013) and best three years (2013-15), physical_limits.csv
+GOAL = 0.80                 # the plan's clean electricity standard for 2035 (CLI-3A.01)
+
+
+def cases():
+    L, _ = m.scenarios()
+    base = next(c for c in L if c[0] == 'cl')[2]
+    decided = L[-1][2]
+    nogrid = {k: v for k, v in decided.items() if k not in ('grid', 'gridStatute')}
+    pp = B.permit_path()
+    pp_r = {rd: B.permit_path(readings=(rd,)) for rd in B.READINGS}
+    stat = B.statutory_path()
+    gs = B.grid_start()
+    tbl = lambda d: {str(y): round(v, 6) for y, v in d.items()}
+    out = [('cl_pre', 'Before BAAJA (for reference): 2029 current law', dict(base), None),
+           ('decided_pre', 'Before BAAJA (for reference): the decided set, the model\'s results of record', dict(decided), m.PRICE),
+           ('cl_stat', 'BAAJA at full strength (every agency at target): 2029 current law', dict(base, permitPath=tbl(stat)), None),
+           ('decided_stat', 'BAAJA at full strength: the decided set, the builder from 2030 (`DEC-2026-12-04-22`)',
+            dict(decided, permitPath=tbl(stat), gridStart=2030), m.PRICE),
+           ('cl_stat_txhigh', 'BAAJA at full strength, transmission effect at RFF\'s finding (high end): 2029 current law',
+            dict(base, permitPath=tbl(stat), _world={'pmTx': B.lever(B.levers(), 'E', 'pm_tx_high')}), None)]
+    for p in B.PATHS:
+        out += [(f'cl_{p}', f'{B.PATH_NAMES[p]}: 2029 current law with BAAJA', dict(base, permitPath=tbl(pp[p])), None),
+                (f'decided_{p}', f'{B.PATH_NAMES[p]}: the decided set with BAAJA, the builder from {gs[p]}',
+                 dict(decided, permitPath=tbl(pp[p]), gridStart=gs[p]), m.PRICE),
+                (f'nogrid_{p}', f'{B.PATH_NAMES[p]}: the decided set with BAAJA but without the plan\'s grid statute and standby builder (CLI-6, CLI-10)',
+                 dict(nogrid, permitPath=tbl(pp[p])), m.PRICE)]
+        out.append((f'decided_{p}_txlow', f'{B.PATH_NAMES[p]}: the decided set, BAAJA\'s transmission effect at the engine\'s own default (low end)',
+                    dict(decided, permitPath=tbl(pp[p]), gridStart=gs[p], _world={'pmTx': B.lever(B.levers(), p, 'pm_tx_low')}), m.PRICE))
+        out.append((f'decided_{p}_txhigh', f'{B.PATH_NAMES[p]}: the decided set, BAAJA\'s transmission effect at RFF\'s finding (high end)',
+                    dict(decided, permitPath=tbl(pp[p]), gridStart=gs[p], _world={'pmTx': B.lever(B.levers(), p, 'pm_tx_high')}), m.PRICE))
+        for rd in B.READINGS:
+            out.append((f'decided_{p}_{rd}', f'{B.PATH_NAMES[p]}: the decided set, staffing read {"as a percentage of size" if rd == "pct" else "as staff added a year"} only',
+                        dict(decided, permitPath=tbl(pp_r[rd][p]), gridStart=gs[p]), m.PRICE))
+    return out
+
+
+def run_cases():
+    cs = cases()
+    cfg = m.config()
+    def case(c, l, pol, pr):
+        pol = dict(pol)
+        w = pol.pop('_world', None)
+        return dict(id=c, label=l, policy=pol, price=pr, **({'world': w} if w else {}))
+    world = dict(cfg['world'], pmTx=B.lever(B.levers(), 'E', 'pm_tx_central'))   # the central transmission effect for every case; pre-BAAJA cases have none
+    cfg = dict(cases=[case(*x) for x in cs], mcDraws=0, mcSeed=cfg['mcSeed'],
+               world=world, keep=['build'])
+    return cs, m.run_engine(cfg)['cases']
+
+
+def summarize(cs, rows):
+    by = {cid: {r['year']: r for r in rows[cid]} for cid, *_ in cs}
+    tx_cl = {y: by['cl_pre'][y]['build']['tx'] for y in YEARS if y > 2025 and by['cl_pre'][y].get('build')}
+    out = {}
+    for cid, label, pol, pr in cs:
+        R = by[cid]
+        stock, s = {}, TW_MILES_2020 * (1 + GROWTH_2020_25 / 100) ** 5
+        for y in YEARS:
+            b = R[y].get('build') or {}
+            if y > 2025 and 'tx' in b:
+                s *= 1 + b['tx'] / 100
+            stock[y] = s
+        acc = m.accounts(rows[cid])
+        miles = {y: MILES_CL * R[y]['build']['tx'] / tx_cl[y] for y in YEARS if y in tx_cl and R[y].get('build')}
+        out[cid] = dict(
+            label=label,
+            clean_share={y: R[y]['cleanShare'] for y in (2030, 2035, 2040, 2045, 2050)},
+            first_year_at_80=next((y for y in YEARS if R[y]['cleanShare'] >= GOAL - 1e-9), None),
+            energy_co2_below_2005={y: R[y]['below2005'] for y in (2030, 2035, 2040)},
+            tx_growth_pct={y: R[y]['build']['tx'] for y in range(2026, 2051) if R[y].get('build')},
+            grid_connect_gw={y: R[y]['build']['grid'] for y in range(2026, 2051) if R[y].get('build')},
+            tw_miles={y: stock[y] for y in (2025, 2030, 2035, 2040, 2041)},
+            tw_miles_added={'2026-35': stock[2035] - stock[2025], '2026-40': stock[2040] - stock[2025]},
+            line_miles_a_year={y: miles[y] for y in (2030, 2033, 2035, 2037, 2040) if y in miles},
+            line_miles_peak=max(miles.values()) if miles else None,
+            standard_payments_bn={'FY2030-39': sum(acc[y]['acp'] for y in range(2030, 2040)), 'FY2040': acc[2040]['acp']},
+            permit_effect={y: (pol.get('permitPath') or {}).get(str(y), 0.0) for y in (2027, 2028, 2029, 2030, 2031, 2032, 2035)})
+    return out
+
+
+def goals(S, D):
+    """The 2035 goals each path supports. The clean-power goal is the path's own 2035 share rounded down to the nearest
+    whole point (a goal the model reaches, not one it misses), never above the standard's 80%."""
+    out = {}
+    for p in B.PATHS:
+        share = S[f'decided_{p}']['clean_share'][2035]
+        lo = min(S[f'decided_{p}_{rd}']['clean_share'][2035] for rd in B.READINGS)
+        la = D['line_arrival'][p]
+        rng = [S[f'decided_{p}_txlow']['clean_share'][2035], S[f'decided_{p}_txhigh']['clean_share'][2035]]
+        out[p] = dict(clean_share_2035=share, clean_share_2035_low_reading=lo, clean_share_2035_range=rng,
+                      first_year_at_80_range=[S[f'decided_{p}_txhigh']['first_year_at_80'], S[f'decided_{p}_txlow']['first_year_at_80']],
+                      line_miles_peak=S[f'decided_{p}']['line_miles_peak'], goal_clean_2035=min(GOAL, int(lo * 100) / 100),
+                      meets_standard_2035=share >= GOAL, first_year_at_80=S[f'decided_{p}']['first_year_at_80'],
+                      grid_lines_first_year=la['first_lines_year'], grid_lines_range=[la['range']['early'], la['range']['late']],
+                      tw_miles_added_2026_35=S[f'decided_{p}']['tw_miles_added']['2026-35'],
+                      grid_provisions_add_2035=share - S[f'nogrid_{p}']['clean_share'][2035],
+                      grid_provisions_add_tw_miles_2026_35=S[f'decided_{p}']['tw_miles_added']['2026-35'] - S[f'nogrid_{p}']['tw_miles_added']['2026-35'])
+    return out
+
+
+def rnd(o, n=4):
+    if isinstance(o, float):
+        return round(o, n)
+    if isinstance(o, dict):
+        return {str(k): rnd(v, n) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [rnd(v, n) for v in o]
+    return o
+
+
+def build():
+    cs, rows = run_cases()
+    S = summarize(cs, rows)
+    D = B.run()
+    res = dict(note=('Scenario analysis, not a booking (Espen, December 4, 2026): BAAJA in the energy model\'s baseline under two '
+                     'capacity paths. The results of record (results.json) and the clean power booking are unchanged.'),
+               paths=B.PATH_NAMES, cases=S, delivery=dict(permit_path=D['permit_path'], capacity_index=D['capacity_index'],
+                                                          line_arrival=D['line_arrival'], grid_start=D['grid_start']),
+               goals=goals(S, D),
+               checks=dict(rff_transmission_2041=dict(
+                   what='RFF (SRC-4789): about 30% more transmission by 2041 with BAAJA than without, current policy',
+                   model_full_strength=S['cl_stat']['tw_miles'][2041] / S['cl_pre']['tw_miles'][2041] - 1,
+                   model_path_E=S['cl_E']['tw_miles'][2041] / S['cl_pre']['tw_miles'][2041] - 1,
+                   model_path_L=S['cl_L']['tw_miles'][2041] / S['cl_pre']['tw_miles'][2041] - 1,
+                   model_high_sensitivity=S['cl_stat_txhigh']['tw_miles'][2041] / S['cl_pre']['tw_miles'][2041] - 1)))
+    return rnd(res)
+
+
+def pc(v):
+    return f"{100 * v:.0f}%"
+
+
+def report(r):
+    S, G, D = r['cases'], r['goals'], r['delivery']
+    w = []
+    w.append('# Energy model with BAAJA: two capacity paths\n')
+    w.append('*Generated by `models/tools/energy/baaja_run.py`; do not edit by hand. A scenario analysis that books nothing: '
+             'the model\'s results of record (`results.md`) and the clean power booking are unchanged. Levers: '
+             '`models/tools/delivery/baaja_paths.csv`, `baaja_agencies.csv`.*\n')
+    w.append('BAAJA is now in the baseline of every case except the two "before BAAJA" reference rows. Its strength in each '
+             'year is the share of its full effect the permitting agencies\' staff allow (`models/tools/delivery/baaja.py`).\n')
+    w.append('## Clean power and transmission\n')
+    w.append('| Case | Clean power 2030 / 2035 / 2040 | First year at 80% | Transmission growth 2030 / 2035, % a year | TW-miles added 2026-35 / 2026-40 | Line miles a year, peak (345 kV+) | Standard\'s payments FY2030-39, $B |')
+    w.append('| --- | --- | --- | --- | --- | --- | --- |')
+    for cid, c in S.items():
+        cs = c['clean_share']
+        tg = c['tx_growth_pct']
+        w.append(f"| {c['label']} | {pc(cs['2030'])} / {pc(cs['2035'])} / {pc(cs['2040'])} | {c['first_year_at_80'] or 'after 2050'} | "
+                 f"{tg['2030']:.1f} / {tg['2035']:.1f} | {c['tw_miles_added']['2026-35']:.1f} / {c['tw_miles_added']['2026-40']:.1f} | "
+                 f"{c['line_miles_peak']:,.0f} | {c['standard_payments_bn']['FY2030-39']:,.0f} |")
+    w.append(f"\nThe record for new 345 kV+ lines is 3,980 miles (2013) and the best three years averaged 2,510 (2013-15). "
+             f"TW-miles start from DOE's 85.6 in 2020.\n")
+    w.append('## BAAJA\'s effect and agency capacity, by year\n')
+    yrs = ['2027', '2028', '2029', '2030', '2031', '2032', '2035']
+    w.append('| Path | ' + ' | '.join(yrs) + ' |')
+    w.append('| --- |' + ' --- |' * len(yrs))
+    for p in r['paths']:
+        w.append(f"| Capacity index, Path {p} | " + ' | '.join(f"{D['capacity_index'][p][y]:.2f}" for y in yrs) + ' |')
+        w.append(f"| Law's effect, Path {p} | " + ' | '.join(f"{D['permit_path'][p][y]:.2f}" for y in yrs) + ' |')
+    w.append('\n## The public builder\'s first lines\n')
+    w.append('| Path | Builder starts | Review starts | Review, years | First lines carry power | Range | Without BAAJA |')
+    w.append('| --- | --- | --- | --- | --- | --- | --- |')
+    for p, la in D['line_arrival'].items():
+        w.append(f"| {p} | {la['builder_start']} | {la['review_starts']:.0f} | {la['review_years']:.1f} | {la['first_lines_year']} | "
+                 f"{la['range']['early']:.0f}-{la['range']['late']:.0f} | {la['without_baaja']:.0f} |")
+    w.append('\n## Goals each path supports (2035)\n')
+    w.append('| Path | Clean power 2035 (lower reading) | Range, low to high transmission effect | Model\'s 2035 share, rounded down | Meets the 80% standard in (range) | Builder\'s first lines | What the plan\'s grid provisions add in 2035 |')
+    w.append('| --- | --- | --- | --- | --- | --- | --- |')
+    for p, g in G.items():
+        r0, r1 = g['clean_share_2035_range']
+        y0, y1 = g['first_year_at_80_range']
+        w.append(f"| {p} | {pc(g['clean_share_2035'])} ({pc(g['clean_share_2035_low_reading'])}) | {pc(r0)}-{pc(r1)} | {pc(g['goal_clean_2035'])} | {g['first_year_at_80'] or 'after 2050'} ({y0}-{y1}) | "
+                 f"{g['grid_lines_first_year']} | {100 * g['grid_provisions_add_2035']:+.0f} points, "
+                 f"{g['grid_provisions_add_tw_miles_2026_35']:+.1f} TW-miles |")
+    c = r['checks']['rff_transmission_2041']
+    w.append(f"\n**Check against RFF.** {c['what']}. The model: {100 * c['model_full_strength']:+.0f}% at full strength, "
+             f"{100 * c['model_path_E']:+.0f}% on Path E and {100 * c['model_path_L']:+.0f}% on Path L (current law, 2041 against 2041), with the central "
+             f"transmission effect (2.0 points; the engine's own default, 1.0, is the low end and gives about +9%). The high-end rows raise it until full strength gives "
+             f"{100 * c['model_high_sensitivity']:+.0f}%.\n")
+    return '\n'.join(w) + '\n'
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('--out', default=HERE)
+    ap.add_argument('--check', action='store_true')
+    a = ap.parse_args(argv)
+    r = build()
+    js, md = json.dumps(r, indent=1, sort_keys=True) + '\n', report(r)
+    if a.check:
+        stale = [f for f, t in (('baaja_results.json', js), ('baaja_results.md', md))
+                 if not os.path.exists(os.path.join(HERE, f)) or open(os.path.join(HERE, f), encoding='utf-8').read() != t]
+        if stale:
+            print('stale: ' + ', '.join(stale) + ' (run python3 models/tools/energy/baaja_run.py)')
+            return 1
+        print('OK: BAAJA paths are current')
+        return 0
+    os.makedirs(a.out, exist_ok=True)
+    open(os.path.join(a.out, 'baaja_results.json'), 'w', encoding='utf-8').write(js)
+    open(os.path.join(a.out, 'baaja_results.md'), 'w', encoding='utf-8').write(md)
+    print(f"BAAJA paths: clean power 2035 E {pc(r['goals']['E']['clean_share_2035'])}, L {pc(r['goals']['L']['clean_share_2035'])}; "
+          f"builder's lines E {r['goals']['E']['grid_lines_first_year']}, L {r['goals']['L']['grid_lines_first_year']}")
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

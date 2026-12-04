@@ -28,7 +28,8 @@ BUILD_PATHS = os.path.join(HERE, 'build_paths.csv')
 sys.path.insert(0, HERE)
 import institutions as INST  # noqa: E402  (stage 3: layers D and E)
 import economy as ECON  # noqa: E402  (stage 4: layers F and G)
-INPUT_FILES = [PARAMETERS, BUILD_PATHS, CBO_10YR, CBO_LT, IMMIGRATION] + INST.INPUT_FILES + ECON.INPUT_FILES
+import baaja as BAAJA  # noqa: E402  (0.9.0: BAAJA in the baseline under two capacity paths; a scenario layer)
+INPUT_FILES = [PARAMETERS, BUILD_PATHS, CBO_10YR, CBO_LT, IMMIGRATION] + INST.INPUT_FILES + ECON.INPUT_FILES + BAAJA.INPUT_FILES
 
 YEARS = list(range(2029, 2041))
 CASES = ('central', 'favourable', 'stress')
@@ -459,6 +460,7 @@ def run():
                                                 for k in (0, 1, 2, 3, 4, 5, 6)},
                          ceiling_pts={g: dict(low=p('ceiling_pts_' + g, 'none', 'low'), central=p('ceiling_pts_' + g, 'none'),
                                               high=p('ceiling_pts_' + g, 'none', 'high')) for g in GROUPS if any(l[2] == g for l in LINES)}),
+        baaja_paths=BAAJA.run(),
         sharing_rule='every line gets the same share of what it asked for (weight 1), so a shortfall falls in proportion to demand; parameters.csv share_weight')
 
 
