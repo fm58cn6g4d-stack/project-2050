@@ -46,7 +46,7 @@ Families carry the cost of care alone until they are poor enough for Medicaid. T
 
 **Won't care workers be hard to find?** Yes, this is the hardest part. Pay comes first because it has the best evidence for keeping workers. New users of help at home are phased in over 2035-36, the heaviest needs first. Free training starts before the hiring peaks.
 
-**What if a state refuses?** Families are covered either way. For long-term care, the plan pays everyone. For child care and pre-K, the federal government runs the program in that state, and the state still owes its share. That rule has not been tested in court.
+**What if a state refuses?** Families are covered either way. For child care and pre-K, the federal government runs the program in that state and pays for it. For health and long-term care, a state that stays out keeps its Medicaid program, so people on Medicaid stay covered there, and everyone else joins the plan. Staying out costs the state money, because it keeps paying its whole share instead of 90%.
 
 ## Stories (composite illustrations, not real people)
 

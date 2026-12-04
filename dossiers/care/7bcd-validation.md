@@ -94,7 +94,7 @@ Role: section 7 of the care dossier for parts B, C and D: how the cost in sectio
 
 **"Federal wage mandates kill jobs."** The floor is a condition on public money that pays the floor's added cost in its rates, so providers are not left to absorb it; pay is the lever with the best evidence on retention [EV-CAR-624] [EV-CAR-625].
 
-**"States will just decline."** A state that declines child care or pre-K still owes its share, and HHS runs the program there; declining saves it nothing. The instrument is untested in court, which section 8 names.
+**"States will just decline."** Since `DEC-2026-12-04-09` a state that declines child care or pre-K owes nothing, and HHS runs the program there at full federal cost: about $54 billion in FY2040 if every state declined (`6bcd-cost.md`, part 6). Families are covered either way. For long-term care, declining costs a state money: it keeps paying its whole share through Medicaid instead of 90% to the plan (HLT-7.17).
 
 ## 6. Signs of failure
 

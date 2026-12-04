@@ -86,11 +86,11 @@ Role: section 5 of the care dossier for parts B, C and D. It says who runs each 
 | --- | --- |
 | 2030-34 | Run Medicaid home care with the bridge's points; meet the entry conditions and report the measures; pay their share of the floor's added cost at the bridge rate (about $31 billion over 2030-34); run child care and pre-K under state plans, paying 10% then 20% (child care) and 10% then 25% (pre-K) |
 | From 2035 | Pay half of their current long-term care spending to the plan (about $115 billion in 2035), on health's formula; assess need under contract; run room-and-board help and the state option below the line in Medicaid; keep running child care and pre-K |
-| Always | May set higher wages by boards or bargaining, as allowable costs (HLT-10.04); may decline child care or pre-K, but still owe the share (FAM-2.08) |
+| Always | May set higher wages by boards or bargaining, as allowable costs (HLT-10.04); may decline child care or pre-K and then owe nothing; HHS runs it there (FAM-2.08, `DEC-2026-12-04-09`) |
 
 **The one election.** Part B's state payment is part of health's HLT-7.17 election (redrafted December 2026, `DEC-2026-12-04-09`): a state elects the plan's takeover of its Medicaid costs, health and long-term care together, pays 90% of its former share and consents to collection by offset with interest. A state that declines keeps its Medicaid program for its Medicaid population and owes nothing. One mechanism, used everywhere (review-milestone F-1's lesson), now on the footing of a condition on new money rather than an untested direct obligation (sections 4 and 8). Part C's shares (FAM-2.08) are ordinary conditions on the child care and pre-K money; a declining state owes nothing. In 2030-34 the bridge's points are new money, and their condition (keeping spending) is the ordinary kind a state may decline.
 
-**What a state gains and gives up.** Long-term care: states give up running home care and nursing-home care, and pay half their current spending; in return the plan takes their share of growth and the new benefit. Child care: states run it and pay a fifth; a state that declines saves nothing (the obligation) and only gives up control of rates and providers.
+**What a state gains and gives up.** Long-term care: a state that joins under HLT-7.17's one election gives up running home care and nursing-home care and pays 90% of its current spending; in return the plan takes its share of growth and the new benefit, and the state keeps 10%. Child care: states run it and pay a fifth; a state that declines saves its share and gives up control of rates and providers, and HHS runs the program there at full federal cost (FAM-2.08, `DEC-2026-12-04-09`).
 
 ## 6. Rural delivery
 

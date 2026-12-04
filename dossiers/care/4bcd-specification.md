@@ -175,7 +175,7 @@ Every decided amount and date, and where it appears. Search the dossier for an o
 | States, long-term care | 90% of current long-term care spending for states that join (was 50%, then 100% under G1 A) | HLT-9.09; 3b; memo 17; section 6 |
 | Child care guarantee | Free at or below 85% of state median income; at most 7% of income; free tier 2030-31, cap July 2032 | FAM-2.01, 2.03; 3c; memos 10, 12 |
 | Pre-K | 3s and 4s, 1,020 hours, one rate; 4s 2030-31, all 3s 2033-34 | FAM-2.02; 3c; memo 11 |
-| States, child care and pre-K | Child care 90% for three years then 80%; pre-K 90% then 75%; a declining state still owes its share | FAM-2.08; 3c; memo 17; section 6 |
+| States, child care and pre-K | Child care 90% for three years then 80%; pre-K 90% then 75%; a declining state owes nothing (`DEC-2026-12-04-09`) | FAM-2.08; 3c; memo 17; section 6 |
 | Wage floor | $20 an hour (2026 dollars), indexed; Medicaid from January 2030 at the bridge rate; the plan from 2035 | HLT-10.01; 3d; memo 14; sections 5, 6 |
 | Early educators | Floor 2030-31; parity by 2036-37 | FAM-2G.01; 3d; memo 15 |
 | Staffing | RN 24/7 and 0.55 hours from 2031; 3.48 total from 2035 | HLT-11.01, 11.02; 3d; memo 16 |
