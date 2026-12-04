@@ -40,6 +40,8 @@ How to read the table:
 
 ## Energy: clean power and the grid with BAAJA built in
 
+*This section's central case uses a hand-set transmission effect. Option 2, the next section, replaces it with a mechanism; the hand-set figures stay as its cross-check.*
+
 The engine's permitting effect (the `phi` lever: faster interconnection, less attrition in the queue, faster transmission growth) now takes BAAJA's strength in each year from the agencies' capacity. On Path E that strength is 0.66 in 2030 and 0.90 in 2031; on Path L it is 0.64 and 0.87 (full strength is 0.75 and 1.0). The "bill fails" case is gone.
 
 **The transmission effect, central and range** (Espen, December 4: shift the range up toward RFF, since this run adds the plan's provisions and a Democratic government from 2029). Two independent models of BAAJA find large transmission gains:
@@ -67,10 +69,46 @@ The engine's own permitting effect gives about +9% by 2041, a third of RFF's. Bo
   - **Path L:** the builder's effective start is 2031, because the reviewing agencies are under strength; first lines in **2038** (range 2036-40).
   - **Without BAAJA,** the same builder would deliver in 2039-40. #577's "after 2036" holds, now with a date. The transmission effect does not move these dates; they rest on review and construction time.
 
+## Option 2: transmission that responds to need
+
+The lead's brief (December 4, at Espen's request) replaces the hand-set effect above with a mechanism in the engine (option `txDemand`; levers in `baaja_paths.csv`). Each year transmission growth is pulled up by four pressures:
+- the backlog of wind and solar waiting to connect;
+- curtailment above 2%;
+- electricity growth above 1% a year;
+- the clean standard's shadow price.
+
+The most the pull can add rises with BAAJA's strength that year. It was 0.3 points without the law; it is now 4 points at full strength, calibrated so that at RFF's high demand BAAJA adds +32% by 2041 against RFF's +30%. Growth is then capped by a line-mile ceiling. The ceiling starts at the best three years on record (2,510 miles a year) in 2030 and rises 8% a year as the line-worker apprenticeships and pooled orders take hold, up to the 2013 record of 3,980.
+
+| Case (2035) | Clean power | First year at 80% | TW-miles added 2026-35 / 2026-40 | Line miles a year, 2033 / 2035 / 2037 | Standard's payments FY2030-39 |
+| --- | --- | --- | --- | --- | --- |
+| Before BAAJA, results of record | 73% | 2038 | 12.7 / 22.8 | 1,505 / 1,708 / 1,836 | $163B |
+| Before BAAJA, demand-responsive | 75% | 2037 | 14.3 / 26.2 | 1,710 / 1,944 / 2,090 | $128B |
+| **Path E, option 2** | **83%** | **2035** | 22.1 / 47.9 | 3,162 / 3,688 / 3,980 | $2B |
+| **Path L, option 2** | **82%** | **2035** | 21.9 / 47.6 | 3,162 / 3,688 / 3,980 | $4B |
+| Path L, low end (ceiling a quarter lower, crews +5% a year) | 80% | 2035 | 19.9 / 43.2 | 2,845 / 3,203 / 3,532 | $11B |
+| Path L, high end (ceiling a quarter higher, crews +15% a year) | 84% | 2035 | 24.2 / 50.4 | 3,699 / 3,980 / 3,980 | $1B |
+| Path L without the plan's grid statute and builder | 81% | 2035 | 21.7 / 47.2 | 3,074 / 3,688 / 3,980 | $13B |
+| Cross-check, Path L, hand-set 2.0 points | 79% | 2036 | 18.0 / 38.5 | 2,450 / 2,986 / 3,328 | $27B |
+
+**Against the independent studies** (`baaja_results.md`):
+- **RFF:** +21% by 2041 at the engine's demand and +32% at RFF-like high demand (RFF: +30%).
+- **DOE's National Transmission Planning Study:** current law with BAAJA reaches 2.0 times the 2020 system by 2050, 2.4 at high demand (the study: 2.1-2.6); the plan reaches 2.4 times.
+- **Princeton REPEAT:** 3.6% a year over 2030-40, above REPEAT's "2% or more".
+- **Rhodium:** 3.2 TW-miles a year of all transmission over 2026-40, against Rhodium's 1.9-2.6 a year for interregional lines alone.
+- **DOE's Needs Study:** the plan is +29% by 2035, short of the study's +64%. The study measures need, not what crews can build.
+
+**What it shows:**
+- **The line ceiling is now what binds.** From 2033 transmission runs at the ceiling, not at what demand asks for. The 2035 result therefore rests on the crew ramp: about 3,200 miles in 2033 and 3,700 in 2035, 1.3 to 1.5 times the best three years on record, and the 2013 record every year from 2037.
+- **The delivery model's own test is more pessimistic.** Its line-worker test (#577) finds crews short even at the pre-BAAJA plan's 1,836 miles, unless the apprenticeships lift its 1.5-point ceiling.
+- **The plan's grid provisions add about a point in 2035** (82% against 81%). Demand already pulls transmission to the ceiling, so the builder and grid statute mostly bring lines forward in 2030-33.
+- **The builder's first-line years do not change** (2037 on E, 2038 on L). They rest on review and construction time.
+- **The hand-set cross-check is 3 to 4 points lower** (79%, with 80% in 2036). Option 2 is higher because demand keeps pulling and the ceiling, not a fixed rate, sets the pace.
+- **One correction to the BAAJA paths runs.** The builder's start year (Path E 2030, Path L 2031) now also moves the builder's transmission ramp, not just its curtailment term. Before, the engine started that ramp in 2029 whatever the path. This moves the hand-set Path L figure from 79.3% to 78.7%.
+
 ## What BAAJA does not fix
 
 - **Transformers.** Large power transformers take two to four years to deliver and their prices rose 73% in 2020-25 (`physical_limits.csv`). BAAJA has nothing on supply. The pooled early orders (December 4 decision -42 (PR #581)) are the plan's tool.
-- **Line crews.** #577 found about 5,000 more line workers needed a year than can be trained through 2036, at the pre-BAAJA pace (1,836 miles at peak). The central case raises the peak to about 3,560 miles, so the need for line workers nearly doubles. The FY2029 apprenticeships (#577) become the plan's binding step for the 2035 goal, and they likely need to be larger than #577 sized them.
+- **Line crews.** #577 found about 5,000 more line workers needed a year than can be trained through 2036, at the pre-BAAJA pace (1,836 miles at peak). Option 2's central case climbs to the 2013 record pace (about 4,000 miles a year) by 2037, more than double the pre-BAAJA peak, so the need for line workers more than doubles. The FY2029 apprenticeships (#577) become the plan's binding step for the 2035 goal, and they likely need to be larger than #577 sized them.
 - **Agency staff.** Federal permitting staff are down 20-30% since early 2025 (SRC-6208). The table above has the agency-by-agency figures. BAAJA authorizes $150 million a year for ESA consultation and little else, and it penalizes officials for missed deadlines.
 - **Interconnection.** The rules come from FERC within one to two years, but utilities' studies still take years. The engine's faster interconnection assumes the rules work.
 - **Lock-in.** Permit certainty (sec. 1401) protects the plan's approvals after 2029, but it also locks in 2026-28 approvals (`baaja.md`, open question 5). This analysis does not model it.
@@ -93,13 +131,14 @@ The engine's own permitting effect gives about +9% by 2041, a third of RFF's. Bo
 
 ## Recommended plan goals and the path to assume
 
-1. **Assume Path L for plan goals; treat Path E as the upside and the 2027-28 ask.** Path E depends on a divided government passing staff money in FY2027-29. For clean power the choice barely matters (79.3% against 79.5%). It matters for agency dates (two years) and for the builder's lines (a year).
-2. **Clean power, 2035:** plan on **78%**, up from "73% or lower". That is about a point under the central 79% to allow for transformers and line crews, which the engine does not limit; the range is 76-83%. Keep the standard at 80% by 2035. The central case reaches 80% in 2036, and the high end in 2035, so 80% by 2035 is now a stretch the plan can reach, not a target it is built to miss.
+1. **Assume Path L for plan goals; treat Path E as the upside and the 2027-28 ask.** Path E depends on a divided government passing staff money in FY2027-29. For clean power the choice barely matters (82.3% against 82.9% on option 2). It matters for agency dates (two years) and for the builder's lines (a year).
+2. **Clean power, 2035: plan on 80%**, the low end of option 2's range (80-84%; central 82%) and a point above the hand-set cross-check (79%). The central 82% needs crews building line at 1.3 to 1.5 times the best three years on record by 2033-35, which the delivery model's own line-worker test does not yet support. 80% is what the plan reaches with crews growing 5% a year. **The standard's 80% by 2035 is now a planning figure, not a stretch.**
 3. **Grid lines:**
-   - Set the goal as the **public builder's first new lines carrying power in 2038** (Path L; 2037 on Path E).
-   - Add about **18 TW-miles of transmission in 2026-35 and about 39 by 2040**, against 12.7 and 22.8 before BAAJA. That is a peak of about 3,500 miles of 345 kV+ line a year in the late 2030s.
-4. **Size the line-worker apprenticeships and pooled transformer orders to the central build, not the pre-BAAJA one.** These, not permitting, are what stand between 78% and 80%.
-5. **Keep the plan's grid provisions** (CLI-6, CLI-10) and the builder's start in 2029-30. They are worth about 3 points of clean power in 2035 on top of BAAJA.
+   - The **public builder's first new lines carry power in 2038** (Path L; 2037 on Path E).
+   - About **20-22 TW-miles of transmission added in 2026-35 and 43-48 by 2040**, against 12.7 and 22.8 before BAAJA.
+   - A build of about **2,800-3,200 miles of 345 kV+ line in 2033, rising to the record pace (about 4,000 a year) by the late 2030s**.
+4. **The line-worker apprenticeships and pooled transformer orders now set the clean power figure.** Size them to a 345 kV+ build rising to the record pace by about 2036, not to the pre-BAAJA 1,836 miles. If crews grow only at the delivery model's current ceiling, plan on the hand-set 79% instead.
+5. **Keep the plan's grid provisions** (CLI-6, CLI-10) and the builder's start in 2029-30. On the hand-set effect they are worth about 3 points in 2035; with demand-responsive transmission, about 1 point in 2035 and most of their value in 2030-33. Either way they bring lines forward, and the builder is the plan's fallback where utilities do not build.
 6. **Add a permitting-staff line for 2027-28 and from FY2029.**
    - *2027-28 ask (labeled exception):* appropriate BAAJA's ESA consultation authorization and fund FERC's, Energy's and the Corps' review staff in FY2027-28.
    - *From FY2029:* fund every reviewing agency at its record pace, and seek direct-hire and pay authority for reviewers. On the record pace alone, BLM and NOAA Fisheries are not back by 2040.

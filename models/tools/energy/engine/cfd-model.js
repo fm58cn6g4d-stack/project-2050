@@ -227,6 +227,7 @@ const CFD = (() => {
     const soft = (std, mkt) => std <= 0 ? mkt : Math.min(0.99, std + w.stdSoft * Math.log(1 + Math.exp((mkt - std) / w.stdSoft))); // carmakers differ: some are held up by the standard even when the average is above it
     let hiT = 0, saf = 0, sLag1 = null, sLag2 = null, infra = 0, ldvScale = null, evAsc = null, trkE = 0.005, hp = 0, lowT = 0, indEff = 0, bEff = 0, capNew = 0, fomBase = null, avg0 = null, retailAdj = 0;
     const ccsS = { gasproc: 0, ammonia: 0, cement: 0, steel: 0, refH2: 0 };
+    let txQ0 = null, txPull = null; // M4 (option 2): the 2026 backlog reference and the last year's pull, for demand-responsive transmission
     let KC = null, KN = null, nucCum = 1, wave = 0, tx = null, PS = null, PW = null, KS = null, KW = null, bld = { want: 0, ready: 0, grid: 0, industry: 0, built: 0, tx: 0 }, credNext = 0, crTrig = null, load0 = 0, powerPrev = 9999, windElig = [], credCost = 0, price = 0, missedPrev = false, frozen = false, ratchetYears = 0, cumAb = 0, e2029 = null, elecLoadPrev = 0, dElast = 0;
     const rows = [];
     let cesBase = null; const clampT = yy => { const c = pol.ces, b = cesBase === null ? 0.45 : cesBase; if (c.year2 && yy > c.year) return yy >= c.year2 ? c.target2 : c.target + (c.target2 - c.target) * (yy - c.year) / (c.year2 - c.year); return yy >= c.year ? c.target : b + (c.target - b) * (yy - (c.start - 1)) / (c.year - (c.start - 1)); };
@@ -474,8 +475,20 @@ const CFD = (() => {
       const wantS = Math.max(nn <= 2 ? w.pipeline.solar : w.floor.solar * pmF, (need * ws[0] / wsum + dS) / (w.cf.newSolar * 8.76));
       const wantW = Math.max(nn <= 2 ? w.pipeline.wind : w.floor.wind * pmF, (need * ws[1] / wsum + dWd) / (w.cf.newWind * 8.76));
       // what can actually be built: mature projects, industry capacity, grid access
-      const gp = pol.grid ? clamp((y + 1 - 2029) / 3, 0, 1) : 0;
-      tx += w.txLag * (w.txBase + w.pmTx * phi + (crNext ? w.crTx : 0) + (Pe > 1 ? w.feeTx : 0) + w.gpTx * gp + w.gsTx * (S.gs || 0) - tx);
+      const gp = pol.grid ? clamp((y + 1 - (pol.gridStart ? pol.gridStart - 1 : 2029)) / 3, 0, 1) : 0; // M4 (BAAJA paths): gridStart, when set, also moves the builder's transmission ramp (default from 2029 over three years)
+      // M4 (option 2, txDemand): demand-responsive transmission. Without it, the permitting law adds a fixed pmTx points to the growth target.
+      // With it, the law's addition is a response to four pressures, normalized to about 1 at a strong signal: the backlog of wind and solar
+      // waiting for connection (years of connections, against its first-year level), curtailment above 2%, electricity growth above 1% a year,
+      // and the clean standard's shadow price against its cap. The response's ceiling grows with the law's strength (r0 without it, r1 at full
+      // strength); growth is then capped by a line-mile ceiling by year (capTx, points of growth, the delivery model's record and line crews).
+      let txAdd = w.pmTx * phi;
+      if (w.txDemand) { const D = w.txDemand, backlog = (PS + PW) / Math.max(1, bld.grid || w.gridBase + w.gridPerPt * tx);
+        if (txQ0 === null) txQ0 = backlog;
+        const pq = Math.max(0, backlog / txQ0 - 1), pc = Math.max(0, d.curtNet - 0.02) / 0.05, pl = Math.max(0, 100 * need / G - 1), ps = pol.ces ? (S.cesL || 0) / w.cesAcp : 0;
+        txPull = { q: pq, c: pc, l: pl, s: ps, all: D.wq * pq + D.wc * pc + D.wl * pl + D.ws * ps };
+        txAdd = (D.r0 + (D.r1 - D.r0) * phi) * (1 - Math.exp(-txPull.all)); }
+      tx += w.txLag * (w.txBase + txAdd + (crNext ? w.crTx : 0) + (Pe > 1 ? w.feeTx : 0) + w.gpTx * gp + w.gsTx * (S.gs || 0) - tx);
+      if (w.txDemand && w.txDemand.capTx) { const c = w.txDemand.capTx[String(y + 1)]; if (c != null) tx = Math.min(tx, c); }
       const T = w.icTime - w.pmIc * phi, at = w.attr - w.pmAttr * phi;
       const readyS = PS / T * (1 - at), readyW = PW / T * (1 - at);
       const grid = w.gridBase + w.gridPerPt * tx + w.gridRetire * ret + w.gpRecon * gp;
@@ -483,7 +496,7 @@ const CFD = (() => {
       const eW = wantW * w.cf.newWind, eS = wantS * w.cf.newSolar;
       let mW = Math.min(wantW, readyW, KW, grid * eW / (eW + eS)), mS = Math.min(wantS, readyS, KS, grid - mW);
       mW = Math.min(wantW, readyW, KW, grid - mS);
-      bld = { want: wantS + wantW, ready: readyS + readyW, grid, industry: KS + KW, built: mS + mW, tx };
+      bld = { want: wantS + wantW, ready: readyS + readyW, grid, industry: KS + KW, built: mS + mW, tx, pull: txPull };
       PS += wantS * 1.2 / (1 - at) - mS / (1 - at) - w.withdraw * PS; PW += wantW * 1.2 / (1 - at) - mW / (1 - at) - w.withdraw * PW;
       PS = Math.max(0, PS); PW = Math.max(0, PW);
       const kg = crNext ? w.crK : 0, gk = (m, K, g) => K * (1 + (m / K > 0.85 ? g + kg : m / K < 0.6 ? -w.kShrink : 0));

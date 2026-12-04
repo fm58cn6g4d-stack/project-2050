@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-delivery`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.9.1 (2026-12-04)
+
+- **Option 2's levers** (demand-responsive transmission in the energy engine; the lead's brief of December 4 at Espen's request). `baaja_paths.csv` gains the transmission response's levers (`tx_r0`, `tx_r1` and its ends, the four pressure weights, and the line-mile ceiling: `tx_cap_miles_start`, `tx_cap_growth` and its ends, `tx_cap_miles_max`), each with its basis. The energy model reads them (`models/tools/energy/baaja_run.py`; engine option `txDemand`). A patch: nothing in this model's own arithmetic reads them.
+- **Results:** input hash only; no figure moved.
+
 ## 0.9.0 (2026-12-04)
 
 - **BAAJA in the baseline, under two capacity paths** (Espen, December 4, 2026; December 4 decision -42 (PR #581)). A minor version: a new scenario layer that leaves every existing result unchanged. `baaja.py` reads `baaja_paths.csv` (each path's levers by year, each with its basis) and `baaja_agencies.csv` (FERC, Energy, BLM, FWS, the Corps' regulatory program, EPA, NOAA Fisheries, HUD and FHWA: staff in September 2024 and 2026 from OPM's files, targets, records). It gives each agency's staff by fiscal year on Path E (Congress raises staff over FY2027-29) and Path L (small increases, most re-staffing in 2029), on both readings of the record; the verdicts; a permitting capacity index; BAAJA's effect by year for the energy engine; the public builder's first lines; and HUD's staff against the plan's path. `models/tools/energy/baaja_run.py` runs the energy engine on them (two engine options added, `permitPath` and `gridStart`; defaults unchanged, so `MOD-energy`'s results of record do not move). BAAJA's effect on transmission growth is set in the same levers file: central 2.0 points (about 60% of RFF's gain), the engine's default 1.0 as the low end and RFF's figure as the high end (Espen, December 4: shift the range up for the plan's provisions and a Democratic government from 2029).
