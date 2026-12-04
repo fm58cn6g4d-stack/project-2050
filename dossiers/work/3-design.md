@@ -219,6 +219,10 @@ From `dossiers/shared-rules.md`. Rule 6 is this flagship's.
 - The *Janus* decision (2018) catalogued for memo 4.
 - Several new entries were read through search extracts or a web fetch tool, as their catalog notes say (EV-WRK-078, 189, 396, 397, 399); the reviewer should spot-check their wording.
 
+## TANF's work participation rates (open, for Espen)
+
+`DEC-2026-12-04-31` asks this dossier, as owner of rule 6, whether TANF's work participation rates should give way to an outcome measure. The memo is `memos/tanf-participation-rates.md`: it answers Espen's three questions (where the rates came from, whether they restrict who gets help, whether they are only reporting) and sets out four options. **Recommended: option C**, a published yearly scorecard for each state (employment after TANF, reach among poor families, spending by purpose) in place of the rates and the caseload reduction credit, with a federal review instead of a penalty, and no federal rule that states sanction parents, so TANF follows rule 6. Federal cost about zero. **Not decided**; Espen answers in the lead session. The secure floor writes the provision at its next revision.
+
 ## Questions for Espen
 
 The batch is decided (`DEC-2026-11-17-01` to `-36`, `-95`, `-96`). Still open: points 5 and 11, being studied, and memo 10 from section 4 (`4-specification.md`, "Questions for Espen"). Points 5 and 11 and memo 10 were answered November 18 (`DEC-2026-11-18-02`, `DEC-2026-11-18-03`, `DEC-2026-11-18-01`).
