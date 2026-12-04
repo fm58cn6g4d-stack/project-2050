@@ -23,7 +23,8 @@ what the government borrows from others (Espen, December 3). The goal is under 1
 (`DEC-2026-12-03-01`).
 
 The debt account's rules (the design's part 2.3, with Espen's answers 1 to 3):
-  * one row for every PR that moves booked FY2056 debt; the last row must equal the booked figures;
+  * one row for every PR that moves booked FY2056 debt (a PR may add one row of each kind: a booking with its
+    offset, or with an approval); the last row must equal the booked figures;
   * a `booking` row that adds 0.05 point or more names an offset row by PR number or carries Espen's OK (a DEC- ID);
   * rows already on main are history: they may not change, and a correction is a new row;
   * a `re-estimate` row (an error fixed, a new baseline, a better estimate of something decided) needs neither, but
@@ -123,9 +124,10 @@ def balance(rows):
 
 
 def offsets_named(r, rows):
-    """The offset rows a booking row names in its `offset` cell: PR numbers of other rows of kind "offset"."""
-    kinds = {x['pr']: x['kind'] for x in rows}
-    return [ref for ref in re.findall(r'#\d+', r['offset']) if ref != r['pr'] and kinds.get(ref) == 'offset']
+    """The offset rows a booking row names in its `offset` cell: PR numbers that have a row of kind "offset". A PR
+    may carry a booking and its offset as two rows, so a booking may name its own PR number."""
+    offsets = {x['pr'] for x in rows if x['kind'] == 'offset'}
+    return [ref for ref in re.findall(r'#\d+', r['offset']) if ref in offsets]
 
 
 def check_account(rows, now, decisions=None, base_rows=None):
@@ -139,13 +141,14 @@ def check_account(rows, now, decisions=None, base_rows=None):
         if i >= len(rows) or any(rows[i][k] != b[k] for k in COLUMNS if k not in ('what', 'note')):
             errs.append(f'row {i + 1} ({b["pr"]}) is already on main and may not be changed or removed: '
                         f'a correction is a new row of kind re-estimate')
-    seen = set()
+    seen, seen_kind = set(), set()
     for i, r in enumerate(rows):
         where = f'row {i + 1} ({r["pr"]})'
         if r['kind'] not in KINDS or (i and r['kind'] == 'opening'):
             errs.append(f'{where}: kind "{r["kind"]}" is not one of booking, re-estimate, offset, approval')
-        if not re.match(r'^#\d+$', r['pr']) or r['pr'] in seen:
-            errs.append(f'{where}: pr must be a PR number like #562, once')
+        if not re.match(r'^#\d+$', r['pr']) or (r['pr'], r['kind']) in seen_kind:
+            errs.append(f'{where}: pr must be a PR number like #562, with one row of each kind at most')
+        seen_kind.add((r['pr'], r['kind']))
         seen.add(r['pr'])
         if i and r['date'] < rows[i - 1]['date']:
             errs.append(f'{where}: rows run oldest first')
@@ -161,7 +164,7 @@ def check_account(rows, now, decisions=None, base_rows=None):
             named = offsets_named(r, rows)
             if cell and cell.lower() != 'none' and not named:
                 errs.append(f'{where}: its offset cell reads "{cell}", which names no offset row: write the PR number '
-                            f'of a row of kind offset (not its own), or "none"')
+                            f'of a row of kind offset, or "none"')
             left = max(ch, 0.0)             # an offset pays once: each booking draws down the offsets it names
             for ref in named:
                 used = min(left, max(room.get(ref, 0.0), 0.0))
@@ -180,7 +183,7 @@ def check_account(rows, now, decisions=None, base_rows=None):
             if ch >= 0:
                 errs.append(f'{where}: an offset row must lower FY2056 debt (it changes it by {ch:+.2f})')
             for ref in re.findall(r'#\d+', cell):
-                if ref not in seen or ref == r['pr']:
+                if not any(x['pr'] == ref and x['kind'] != 'offset' for x in rows):
                     errs.append(f'{where}: it says it pays for {ref}, which has no row of its own')
         if r['kind'] == 'approval':         # Espen has seen the small bookings so far: the count starts again
             if ch != 0 or not r['espen_ok']:

@@ -55,13 +55,13 @@ class DebtAccount(unittest.TestCase):
         self.assertTrue(any('no offset named' in e for e in G.check_account(rows, now, DECISIONS)))
         rows, now = with_row('booking', 0.30, espen_ok='DEC-2026-12-03-02')
         self.assertEqual(G.check_account(rows, now, DECISIONS), [])
-        rows, now = with_row('booking', 0.30, offset='#9998')      # with the offset row it names, in the same PR
-        rows.append(dict(rows[-1], pr='#9998', kind='offset', offset='pays for #9999',
+        rows, now = with_row('booking', 0.30, offset='#9999')      # with its offset as a second row of the same PR
+        rows.append(dict(rows[-1], pr='#9999', kind='offset', offset='pays for #9999',
                          fy2056_debt_pct=rows[-1]['fy2056_debt_pct'] - 0.30))
         self.assertEqual(G.check_account(rows, dict(BASE_NOW, debt_2056=rows[-1]['fy2056_debt_pct']), DECISIONS), [])
 
     def test_an_offset_cell_must_name_an_offset_row(self):
-        for cell in ('TBD', 'None', 'the surtax step', '#9999', '#554'):     # itself, and a booking row
+        for cell in ('TBD', 'None', 'the surtax step', '#9999', '#554'):     # itself with no offset row; a booking row
             rows, now = with_row('booking', 0.30, offset=cell)
             errs = G.check_account(rows, now, DECISIONS)
             if cell != 'None':
@@ -103,8 +103,10 @@ class DebtAccount(unittest.TestCase):
         for i in range(7):
             small(f'#{9300 + i}')                 # 0.28: fails, until the same PR adds the approval
         self.assertTrue(any('small bookings' in e for e in check()))
-        rows.append(dict(rows[-1], pr='#9400', kind='approval', espen_ok='DEC-2026-12-03-02'))
+        rows.append(dict(rows[-1], kind='approval', espen_ok='DEC-2026-12-03-02'))    # the seventh booking's own PR
         self.assertEqual(check(), [])
+        rows.append(dict(rows[-1]))                                                   # the same PR and kind twice
+        self.assertTrue(any('one row of each kind' in e for e in check()))
 
     def test_rows_already_on_main_may_not_change(self):
         rows, now = with_row('re-estimate', 0.30)
