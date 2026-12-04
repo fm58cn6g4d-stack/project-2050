@@ -80,7 +80,7 @@ def vre_cap(cap='value', early=0):
         eq *= 1 + dv('cap_equip_growth_2026_28' if y <= 2028 - early else 'cap_equip_growth_from_2029', cap)
         wk *= 1 + dv('cap_work_growth_2026_29' if y <= 2029 - early else 'cap_work_growth_from_2030', cap)
         s0, s1 = dv('siting_share_2025', cap), dv('siting_share_2033', cap)
-        site = s0 if y <= 2029 else s1 if y >= 2033 else s0 + (s1 - s0) * (y - 2029) / 4
+        site = s1 if y >= 2033 else s0 + (s1 - s0) * (y - 2025) / 8   # states and developers act now: linear from 2025
         out[str(y)] = round(min(eq, wk) * site, 3)
     return out
 
