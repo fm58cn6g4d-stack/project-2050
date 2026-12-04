@@ -1,6 +1,6 @@
 # BAAJA in the baseline: two capacity paths, timeline estimates and goals
 
-Role: the findings of the BAAJA re-run of the energy and delivery models, asked for by Espen on December 4, 2026 (December 4 decision -42 (PR #581): "recheck for BAAJA and effect of additional grid provisions of project 2050, calculate timeline estimates and use to set plan goals"). Status: **draft, December 4, 2026.** It is a scenario analysis that books nothing; the clean power booking and the energy model's results of record are unchanged until the lead books a change. Model outputs: `models/tools/energy/baaja_results.md` (generated) and `models/tools/delivery/results.json`, key `baaja_paths` (`MOD-delivery` 0.9.0). Levers: `models/tools/delivery/baaja_paths.csv`; agency facts: `models/tools/delivery/baaja_agencies.csv`. Background on the law: `dossiers/foundations/notes/baaja.md`.
+Role: the findings of the BAAJA re-run of the energy and delivery models, asked for by Espen on December 4, 2026 (`DEC-2026-12-04-42`: "recheck for BAAJA and effect of additional grid provisions of project 2050, calculate timeline estimates and use to set plan goals"). Status: **draft, December 4, 2026.** It is a scenario analysis that books nothing; the clean power booking and the energy model's results of record are unchanged until the lead books a change. Model outputs: `models/tools/energy/baaja_results.md` (generated) and `models/tools/delivery/results.json`, key `baaja_paths` (`MOD-delivery` 0.9.0). Levers: `models/tools/delivery/baaja_paths.csv`; agency facts: `models/tools/delivery/baaja_agencies.csv`. Background on the law: `dossiers/foundations/notes/baaja.md`.
 
 **Whole budget first (unchanged by this note):** FY2040 deficit $2,303.8 billion (4.25% of GDP); debt 116.0% of GDP in FY2040 and 113.5% in FY2056; the goal is under 100%.
 
@@ -8,7 +8,7 @@ Role: the findings of the BAAJA re-run of the energy and delivery models, asked 
 
 - **Path E (early).** From FY2027 to FY2029 Congress steadily raises appropriations and staff at the permitting agencies (FERC, Energy, BLM, FWS, the Corps' regulatory program, EPA, NOAA Fisheries) and at HUD. Half a year of hiring at each agency's own record pace in FY2027 (the year began under the outgoing Congress), the full record pace in FY2028-29. BAAJA's own authorizations ($150 million a year for ESA consultation, sec. 1307; $20 million a year for the Permitting Improvement Fund) are appropriated.
 - **Path L (late).** A tenth of the record pace in FY2027 and a quarter in FY2028; the re-staffing plan is enacted in 2029 with the plan's first budget bill (half a year in FY2029).
-- **Both.** From FY2030 the plan funds every agency at its record pace until it reaches its target. No agency is assumed to beat its own record. The record is read two ways, as a percentage of the agency's size and as staff added a year (December 4 decision -25 (PR #581)); the model does not choose.
+- **Both.** From FY2030 the plan funds every agency at its record pace until it reaches its target. No agency is assumed to beat its own record. The record is read two ways, as a percentage of the agency's size and as staff added a year (`DEC-2026-12-04-25`); the model does not choose.
 
 Every lever and its basis is a row in `baaja_paths.csv`. The ones that matter most:
 - **Targets:** September 2024 staff plus BAAJA's added work: 15% at FERC, 10% at BLM, FWS and the Corps, 5% at Energy, EPA and NOAA Fisheries. No published estimate of the staff BAAJA needs exists, so these are labeled assumptions.
@@ -63,13 +63,13 @@ The engine's own permitting effect gives about +9% by 2041, a third of RFF's. Bo
 - **The standard's payments nearly vanish.** Suppliers fall short of the path far less, so the capped payments drop from about $163 billion over FY2030-39 to $17-18 billion. The clean power booking (CLI-3A.02) still carries the pre-BAAJA figure. That is a receipt and an outlay of the same size; the bill credit it funds (CLI-5H) is the part a rebooking would have to look at. This note books nothing.
 - **The physical build is the catch.** The central case needs about 3,560 miles of 345 kV+ line a year at its peak. That is under the record year (3,980 in 2013) but above the best three years (2,510), and nearly double the pre-BAAJA plan's 1,836. RFF's figure would need about 4,660 miles, above any year on record. This is why the central case stays below RFF.
 - **The builder's first lines** (`baaja.py`, `line_arrival`). The sum is: the builder starts, takes a year to pick projects, goes through BAAJA's review, then about three years of construction. BAAJA's review is about 2.5 years at full staff (range 2 to 3.5), stretched by the capacity index.
-  - **Path E:** the builder starts in 2030 (December 4 decision -22, PR #581); first lines carry power in **2037** (range 2035-39).
+  - **Path E:** the builder starts in 2030 (`DEC-2026-12-04-22`); first lines carry power in **2037** (range 2035-39).
   - **Path L:** the builder's effective start is 2031, because the reviewing agencies are under strength; first lines in **2038** (range 2036-40).
   - **Without BAAJA,** the same builder would deliver in 2039-40. #577's "after 2036" holds, now with a date. The transmission effect does not move these dates; they rest on review and construction time.
 
 ## What BAAJA does not fix
 
-- **Transformers.** Large power transformers take two to four years to deliver and their prices rose 73% in 2020-25 (`physical_limits.csv`). BAAJA has nothing on supply. The pooled early orders (December 4 decision -42 (PR #581)) are the plan's tool.
+- **Transformers.** Large power transformers take two to four years to deliver and their prices rose 73% in 2020-25 (`physical_limits.csv`). BAAJA has nothing on supply. The pooled early orders (`DEC-2026-12-04-42`) are the plan's tool.
 - **Line crews.** #577 found about 5,000 more line workers needed a year than can be trained through 2036, at the pre-BAAJA pace (1,836 miles at peak). The central case raises the peak to about 3,560 miles, so the need for line workers nearly doubles. The FY2029 apprenticeships (#577) become the plan's binding step for the 2035 goal, and they likely need to be larger than #577 sized them.
 - **Agency staff.** Federal permitting staff are down 20-30% since early 2025 (SRC-6208). The table above has the agency-by-agency figures. BAAJA authorizes $150 million a year for ESA consultation and little else, and it penalizes officials for missed deadlines.
 - **Interconnection.** The rules come from FERC within one to two years, but utilities' studies still take years. The engine's faster interconnection assumes the rules work.
@@ -77,19 +77,19 @@ The engine's own permitting effect gives about +9% by 2041, a third of RFF's. Bo
 
 ## HUD, housing and transportation
 
-- **HUD staff against the plan's path.** Awards are sized to staff (December 4 decision -20 (PR #581)). The plan's path is 6,670 staff in FY2030, 7,495 in FY2031 and 8,320 in FY2032.
+- **HUD staff against the plan's path.** Awards are sized to staff (`DEC-2026-12-04-20`). The plan's path is 6,670 staff in FY2030, 7,495 in FY2031 and 8,320 in FY2032.
   - **Path E:** HUD has 6,594-6,850 in FY2030 (99-103% of the path), 6,825-7,136 in FY2031 (91-95%) and 7,064-7,424 in FY2032 (85-89%).
   - **Path L:** HUD has 6,231-6,376 in FY2030 (93-96%), 6,449-6,663 in FY2031 (86-89%) and 6,675-6,950 in FY2032 (80-84%).
 - **HUD launch schedule.**
   - **Path E:** the first-year launches can run on schedule, and the later launches (down-payment, the rest of the repair fund, full shared-record work) can come in 2031.
   - **Path L:** keep #577's stagger. Rental awards and construction loans open in 2030; down-payment, the full repair-fund programs and the full shared-record system come in 2031-32.
-  - **Either path, December 4 decision -40 (PR #581):** repair money starts in 2030 through existing channels: public housing capital formulas, HOME and CDBG, and the Weatherization network. These need no new HUD architecture, only formula staff HUD already has. The simple part of the shared-record work goes first: publishing data HUD already collects, and common identifiers. Before BAAJA, CDBG and HOME grantees spent review time on the federal-money trigger, which the law removes; that should speed these channels. The sources do not quantify it.
+  - **Either path, `DEC-2026-12-04-40`:** repair money starts in 2030 through existing channels: public housing capital formulas, HOME and CDBG, and the Weatherization network. These need no new HUD architecture, only formula staff HUD already has. The simple part of the shared-record work goes first: publishing data HUD already collects, and common identifiers. Before BAAJA, CDBG and HOME grantees spent review time on the federal-money trigger, which the law removes; that should speed these channels. The sources do not quantify it.
 - **The ROAD to Housing Act.** It is law: Public Law 119-101, July 11, 2026, enacted without the President's signature; CRS R49354; `dossiers/home/road-act.md`. It is *not* the reason for HUD's staffing need, but it adds to it: about 38 new duties and nine rules, with no money. Path E's early HUD money is, in practice, what lets HUD carry ROAD's duties before the plan.
 - **Housing production.** No source quantifies BAAJA's effect on housing starts; NACo and others name only the general NEPA changes (SRC-6204, SRC-6205). The model claims no production effect.
 - **Transportation.**
   - FHWA lost 35% of its staff and its environmental protection specialists fell from 142 to 72. It reaches its 2024 level in FY2037-38 on Path E and FY2038-40 on Path L.
   - BAAJA's repair exemption takes most of the formula program's repair work out of review. The construction-cost pressure #577 found is unchanged.
-  - **Obligation window:** keep December 4 decision -41 (PR #581)'s run to FY2038. On Path L the plan will probably use it. On Path E the exemption and earlier staff may make it unnecessary.
+  - **Obligation window:** keep `DEC-2026-12-04-41`'s run to FY2038. On Path L the plan will probably use it. On Path E the exemption and earlier staff may make it unnecessary.
 
 ## Recommended plan goals and the path to assume
 
@@ -105,11 +105,11 @@ The engine's own permitting effect gives about +9% by 2041, a third of RFF's. Bo
    - *From FY2029:* fund every reviewing agency at its record pace, and seek direct-hire and pay authority for reviewers. On the record pace alone, BLM and NOAA Fisheries are not back by 2040.
    - Its cost needs a budget run. It is small against the plan, a few hundred million dollars a year, but it is not estimated here.
 
-## Pooled purchasing in other plan areas (December 4 decision -42 (PR #581))
+## Pooled purchasing in other plan areas (`DEC-2026-12-04-42`)
 
 Where the plan's demand is large, lumpy and meets a supply that takes years to grow, pooled early orders help: transformers and switchgear (the grid), heat pumps (the clean-heat standard's first step is above the record shipment, #577), school buses and transit buses (Moving America's bus replacement), and modular housing components for the housing plan's construction loans. Each should be sized to the delivery model's need and timed to the year it is short. That sizing is a follow-up for each dossier; this note gives none.
 
-## The January 2035 state hand-overs (December 4 decision -38 (PR #581))
+## The January 2035 state hand-overs (`DEC-2026-12-04-38`)
 
 **Proposed: move the long-term care transfer (HLT-9's move of Medicaid home care users and the 90% long-term care payment) to January 1, 2036. Keep the health plan's last cohort on January 1, 2035.**
 

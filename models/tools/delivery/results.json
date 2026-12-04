@@ -804,7 +804,7 @@
     "pre2025_staff": 1577.0,
     "record_basis": "+39 a year (2.6%) in FY2021-24",
     "target": 1813.55,
-    "target_basis": "assumption: September 2024 staff plus 15% for BAAJA's new FERC work: backstop siting without corridors (sec. 2101), the planning, consolidated-planning and interconnection rules (secs. 2103, 2106, 2110), data-center pricing; no published estimate of staff BAAJA needs exists. Due FY2030, the plan's first full year with the grid list and builder (December 4 decision -22 (PR #581)). FERC is fee-funded (sec. 2113 reviews its fees), so its hiring depends less on appropriations"
+    "target_basis": "assumption: September 2024 staff plus 15% for BAAJA's new FERC work: backstop siting without corridors (sec. 2101), the planning, consolidated-planning and interconnection rules (secs. 2103, 2106, 2110), data-center pricing; no published estimate of staff BAAJA needs exists. Due FY2030, the plan's first full year with the grid list and builder (`DEC-2026-12-04-22`). FERC is fee-funded (sec. 2113 reviews its fees), so its hiring depends less on appropriations"
    },
    "fhwa": {
     "agency": "Federal Highway Administration",
@@ -8320,7 +8320,7 @@
   "baseline_vintage": "BLS Employment Projections 2025-35 by occupation (SRC-3330), extended to 2040 at the same rate; CBO's February 2026 labor force (ten-year projections to 2036, long-term levels after); the immigration model's added labor force (MOD-immigration, its labor-market module, not booked); the plan's build above current law from the energy, housing and transportation models as read on December 3, 2026 (build_paths.csv); agency staff from OPM's September 2026 files; the dossiers' delivery sections as they stood on December 3, 2026 (change_events.csv); the budget model's case mixed as committed (legacy/sources/recovery-budget-audit.csv, models/data/whole-federal-budget.csv)",
   "code": {
    "dossiers/care/tools/workforce_demand.py": "7d89888bfb8187509670564bbb0d3773b801577b59c469e1e69843ece584f9a2",
-   "models/tools/delivery/baaja.py": "41089e736a406be5bf77fb0583024ff77cbff0428ee14b5eb45e2312b1ac611c",
+   "models/tools/delivery/baaja.py": "61d320c5401ebf7d6c815686174f492937e0e01207a21ad7344e1e0ca24c2df0",
    "models/tools/delivery/build_paths.py": "d88befe2e97aca2cba98da5eb2d75c1121408bdb05a3b6668f9f78c98eb3a3cd",
    "models/tools/delivery/delivery_model.py": "b04cb5f6aeeae96f11c5f8801a067a8c6b112752044bb04a2d8888845cda7fef",
    "models/tools/delivery/delivery_run.py": "fd196483666d50634d1537afa1bc7e0879d9a17c4a3b6f7fd49f190bccb6fc2a",
@@ -8335,10 +8335,10 @@
    "models/data/cbo/economic_long_term_economic_levels_2026-02.csv": "94f7ccc10117dd72407129b1a33e903ff0e9c0b8c78d81639dc53261ff7205fe",
    "models/data/whole-federal-budget.csv": "9937b0fdede50cf537fbd530401495e5fa59f6c41ba2119d0d67337665e0473e",
    "models/tools/delivery/agency_hiring.csv": "c476d75b9bf7b97c5f8fb78edadea17e701f24ba3e6b1bb403bfa8dba64eddba",
-   "models/tools/delivery/baaja_agencies.csv": "03af3435ee8384fd050c46e2c9ed2c08b8bdc03c815bcf059b516ddeb800b9ac",
-   "models/tools/delivery/baaja_paths.csv": "01302193ab19400a75fd862284245ae4709244b79380f13915d965c32a0aa7fd",
+   "models/tools/delivery/baaja_agencies.csv": "0d232b1105b6afb14366619382f1a05ab036d6579dfc428e7d170d1269640857",
+   "models/tools/delivery/baaja_paths.csv": "5b1520192fb3bdff137c17b42c75d1a590ded88e5bc5183b514241b04117f139",
    "models/tools/delivery/build_paths.csv": "c7cb2f6c1d75d9ba4c8ecb499522b1f5ec40092584075c1b0187f676d6349a7b",
-   "models/tools/delivery/change_events.csv": "5334419ce5547185b82e73cc2805f6613a23050e359246c0c1f39994077901e7",
+   "models/tools/delivery/change_events.csv": "03db66168ebdb8a9f04c0b5bee70f5d06cc70820c73f6ab1b922d03c92e22c76",
    "models/tools/delivery/parameters.csv": "73b65f7a73b86e0ca385170354438f3e4a1f90f2da01e75ffe21dedb09d3d2cb",
    "models/tools/delivery/physical_limits.csv": "ade42fbc4b226599b606361b5fcef8e8d91d30fa5b94d8abc43f6f2b8dfdc99f",
    "models/tools/delivery/spending_sort.csv": "3a275897fa46f6836fb9a9baaa9209669fd530ad8012fe0f90896501198f0263",
@@ -8835,7 +8835,7 @@
      "other": 33
     },
     "2030": {
-     "major": 55,
+     "major": 51,
      "offices_high": [
       "HUD",
       "IRS",
@@ -8844,16 +8844,16 @@
       "state_elections",
       "state_housing"
      ],
-     "other": 32
+     "other": 31
     },
     "2031": {
-     "major": 19,
+     "major": 23,
      "offices_high": [
       "IRS",
       "SSA",
       "state_ui"
      ],
-     "other": 36
+     "other": 37
     },
     "2032": {
      "major": 5,
@@ -9579,7 +9579,7 @@
      "name": "Environmental Protection Agency",
      "peak_major": 1,
      "peak_three_years": 1,
-     "peak_year": 2030,
+     "peak_year": 2031,
      "raised_years": [],
      "years": {
       "2029": {
@@ -9592,19 +9592,19 @@
        "other": 1
       },
       "2030": {
+       "events": [],
+       "every_state": 0,
+       "flag": "low",
+       "major": 0,
+       "other": 0
+      },
+      "2031": {
        "events": [
         "REV-C1G.01, REV-C1P.01: EPA certifies covered facilities' emissions totals and sends them to the IRS (new system)"
        ],
        "every_state": 0,
        "flag": "low",
        "major": 1,
-       "other": 0
-      },
-      "2031": {
-       "events": [],
-       "every_state": 0,
-       "flag": "low",
-       "major": 0,
        "other": 0
       },
       "2032": {
@@ -9805,7 +9805,7 @@
      ],
      "level": "federal",
      "name": "IRS",
-     "peak_major": 11,
+     "peak_major": 9,
      "peak_three_years": 18,
      "peak_year": 2030,
      "raised_years": [],
@@ -9831,9 +9831,6 @@
         "FAM-1.06: Filing season 2030: reconcile the 2029 child benefit under the safe harbor (workload step)",
         "CLI-1A.01 to .04: Clean energy credits turned back on: elective pay, transfer registration, dealer portal restarted (new system)",
         "CLI-2A.01 to .04: First Climate Dividend: one-time payment through the 2020-21 economic impact payment process (new program)",
-        "REV-C1A.01, REV-C1G.01: Carbon price begins at $25: new line on the quarterly excise return (Form 720) (new system)",
-        "CLI-2A; FAM-1.09: Quarterly Climate Dividend joins the child benefit's payment file and notice (new system)",
-        "REV-C1A.01: First quarterly carbon excise returns from power plants and industrial facilities (workload step)",
         "IMM-1.06, 1.11, 6.06: IRS yes-or-no residence answers from filing records; back-tax instalment plans (new system)",
         "LAB-5.01: Small-business wage credit: new claim line on Form 941 (three step years) (new system)",
         "MOV-30: Per-mile clean-vehicle charge, weight-distance charge and rail diesel tax begin (new kind of excise) (new system)",
@@ -9844,11 +9841,14 @@
        ],
        "every_state": 0,
        "flag": "high",
-       "major": 11,
-       "other": 3
+       "major": 9,
+       "other": 2
       },
       "2031": {
        "events": [
+        "REV-C1A.01, REV-C1G.01: Carbon price begins: new line on the quarterly excise return (Form 720) (new system)",
+        "CLI-2A; FAM-1.09: Quarterly Climate Dividend joins the child benefit's payment file and notice (new system)",
+        "REV-C1A.01: First quarterly carbon excise returns from power plants and industrial facilities (workload step)",
         "SS-1.01, 2.01, 5.01: Social Security revenue changes: payroll and investment-income tax collection (new rule)",
         "INC-1.01, 1.02, INC-4.01: Filing season 2031: childless EITC and refundable dependent care credit for tax year 2030 (new rule)",
         "FAM-1.08: Single health plan enrollment data joins the child-benefit matching (new system)",
@@ -9859,8 +9859,8 @@
        ],
        "every_state": 0,
        "flag": "high",
-       "major": 4,
-       "other": 3
+       "major": 6,
+       "other": 4
       },
       "2032": {
        "events": [],
@@ -10172,12 +10172,10 @@
      "high_years": [],
      "level": "federal",
      "name": "Treasury Fiscal Service",
-     "peak_major": 2,
+     "peak_major": 1,
      "peak_three_years": 3,
-     "peak_year": 2030,
-     "raised_years": [
-      2030
-     ],
+     "peak_year": 2029,
+     "raised_years": [],
      "years": {
       "2029": {
        "events": [
@@ -10191,19 +10189,20 @@
       },
       "2030": {
        "events": [
-        "CLI-2A.01 to .04: Fiscal Service disburses the first Climate Dividend (new program)",
-        "CLI-2A; FAM-1.09: Fiscal Service pays the quarterly dividend on the shared rail (new system)"
+        "CLI-2A.01 to .04: Fiscal Service disburses the first Climate Dividend (new program)"
        ],
        "every_state": 0,
-       "flag": "raised",
-       "major": 2,
+       "flag": "low",
+       "major": 1,
        "other": 0
       },
       "2031": {
-       "events": [],
+       "events": [
+        "CLI-2A; FAM-1.09: Fiscal Service pays the quarterly dividend on the shared rail (new system)"
+       ],
        "every_state": 0,
        "flag": "low",
-       "major": 0,
+       "major": 1,
        "other": 0
       },
       "2032": {
