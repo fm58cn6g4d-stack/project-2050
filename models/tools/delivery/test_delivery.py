@@ -560,6 +560,59 @@ def write_card():
         f.write(s)
 
 
+class BaajaPaths(unittest.TestCase):
+    """0.9.0: BAAJA in the baseline under two capacity paths (baaja.py; levers in baaja_paths.csv)."""
+
+    @classmethod
+    def setUpClass(cls):
+        import baaja
+        cls.B = baaja
+        cls.L, cls.A = baaja.levers(), baaja.agencies()
+        cls.R = baaja.run()
+
+    def test_every_agency_row_is_sourced(self):
+        for a in self.A:
+            for k in ('target_basis', 'record_basis', 'source', 'base_year'):
+                self.assertTrue(a[k].strip() and 'PLACEHOLDER' not in a[k], f"{a['id']}: {k} is empty")
+
+    def test_every_lever_has_a_basis(self):
+        import csv
+        for r in csv.DictReader(open(self.B.PATHS_FILE, encoding='utf-8')):
+            self.assertTrue(r['basis'].strip(), r['lever'])
+
+    def test_staff_rise_to_target_and_never_past_it(self):
+        sp = self.B.staff_paths(self.L, self.A)
+        for a in self.A:
+            for p in self.B.PATHS:
+                for rd in self.B.READINGS:
+                    path = sp[(a['id'], p, rd)]
+                    prev = a['base_staff']
+                    for fy in self.B.FYS:
+                        self.assertGreaterEqual(path[fy], prev - 1e-9)
+                        self.assertLessEqual(path[fy], max(a['target'], a['base_staff']) + 1e-6)
+                        prev = path[fy]
+
+    def test_early_path_is_never_behind_the_late_one(self):
+        sp = self.B.staff_paths(self.L, self.A)
+        for a in self.A:
+            for rd in self.B.READINGS:
+                for fy in self.B.FYS:
+                    self.assertGreaterEqual(sp[(a['id'], 'E', rd)][fy], sp[(a['id'], 'L', rd)][fy] - 1e-9)
+        la = self.R['line_arrival']
+        self.assertLessEqual(la['E']['first_lines_in_service'], la['L']['first_lines_in_service'])
+
+    def test_the_law_never_beats_its_statutory_strength(self):
+        st = self.R['statutory_path']
+        for p in self.B.PATHS:
+            for y, v in self.R['permit_path'][p].items():
+                self.assertGreaterEqual(v, 0.0)
+                self.assertLessEqual(v, st[y] + 1e-12)
+
+    def test_baaja_shortens_the_builders_lines(self):
+        for p, la in self.R['line_arrival'].items():
+            self.assertLess(la['first_lines_in_service'], la['without_baaja'] + 1e-9, p)
+
+
 class Validation(unittest.TestCase):
     def test_table_has_no_problems(self):
         self.assertEqual(V.problems(validation_rows()), [])
