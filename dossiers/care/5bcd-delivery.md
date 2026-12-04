@@ -61,7 +61,7 @@ Role: section 5 of the care dossier for parts B, C and D. It says who runs each 
 | 2033-36 | The early educator salary scale rises in steps | ACF, states |
 | June 30, 2034 | The family-caregiver evaluation reports (working date) | ASPE |
 | December 31, 2034 | The bridge ends; the hold-harmless date | CMS |
-| January 1, 2035 | The benefit starts: everyone on Medicaid home care moves; new users in the top two tiers start; the plan pays the care part of nursing-home stays; residents pay room and board from income; states' 50% payment begins; the floor moves into the plan's rates; nursing homes at 3.48 total hours | CMS, states, providers |
+| January 1, 2035 | The benefit starts: everyone on Medicaid home care moves; new users in the top two tiers start; the plan pays the care part of nursing-home stays; residents pay room and board from income; joining states' 90% long-term care payment begins (HLT-9.09, `DEC-2026-12-04-09`); the floor moves into the plan's rates; nursing homes at 3.48 total hours | CMS, states, providers |
 | July 1, 2035 | New users in the middle tier start (working choice) | CMS |
 | 2036-37 school year | Early educators at parity with elementary teachers | ACF, states |
 | January 1, 2037 | Everyone meeting the line is served | CMS |
@@ -85,7 +85,7 @@ Role: section 5 of the care dossier for parts B, C and D. It says who runs each 
 | Period | What states do |
 | --- | --- |
 | 2030-34 | Run Medicaid home care with the bridge's points; meet the entry conditions and report the measures; pay their share of the floor's added cost at the bridge rate (about $31 billion over 2030-34); run child care and pre-K under state plans, paying 10% then 20% (child care) and 10% then 25% (pre-K) |
-| From 2035 | Pay half of their current long-term care spending to the plan (about $115 billion in 2035), on health's formula; assess need under contract; run room-and-board help and the state option below the line in Medicaid; keep running child care and pre-K |
+| From 2035 | *A state that has joined under HLT-7.17's one election:* pay 90% of its current long-term care spending to the plan, on health's formula (`DEC-2026-12-04-09`). *A state that has not:* keep long-term care for its Medicaid population in its Medicaid program and owe the plan nothing. All states: assess need under contract; run room-and-board help and the state option below the line in Medicaid; keep running child care and pre-K |
 | Always | May set higher wages by boards or bargaining, as allowable costs (HLT-10.04); may decline child care or pre-K and then owe nothing; HHS runs it there (FAM-2.08, `DEC-2026-12-04-09`) |
 
 **The one election.** Part B's state payment is part of health's HLT-7.17 election (redrafted December 2026, `DEC-2026-12-04-09`): a state elects the plan's takeover of its Medicaid costs, health and long-term care together, pays 90% of its former share and consents to collection by offset with interest. A state that declines keeps its Medicaid program for its Medicaid population and owes nothing. One mechanism, used everywhere (review-milestone F-1's lesson), now on the footing of a condition on new money rather than an untested direct obligation (sections 4 and 8). Part C's shares (FAM-2.08) are ordinary conditions on the child care and pre-K money; a declining state owes nothing. In 2030-34 the bridge's points are new money, and their condition (keeping spending) is the ordinary kind a state may decline.
