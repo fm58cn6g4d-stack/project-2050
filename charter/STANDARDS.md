@@ -127,8 +127,9 @@ Prefer designs that are simple for the people served and for the agencies runnin
 (`DEC-2026-12-03-01`, `-02`; Espen's answers of December 3 to the design in `dossiers/foundations/notes/fable-2b-design.md`)
 - The goal is debt held by the public under 100% of GDP in FY2056, as booked: Social Security's surplus is invested in Treasury bonds and lowers what the government borrows from others.
 - **Every PR that moves booked FY2056 debt adds its row to `models/data/debt-account.csv`.** The checks fail until it does.
-  - A booking that adds cost names its offset in the same PR, or carries Espen's OK by decision ID.
-  - A correction or re-estimate needs neither. It goes on the balance, as does a cost Espen OK'd, until an offset pays for it.
+  - A booking that adds cost names its offset in the same PR (an offset row, by PR number), or carries Espen's OK by decision ID.
+  - A correction or re-estimate needs neither. It goes on the balance, as does a cost Espen OK'd, until an offset pays for it. The label is the whole gate, so the reviewer checks that a re-estimate row is not a new booking.
+  - Rows already on main are history and are never edited. A correction is a new row.
   - A booking under 0.05 point needs no separate OK. Once such bookings sum past 0.25 point, they go to Espen as one item.
 - **Every such PR carries the "cost to the goals" line** at the top of its description, under the whole-budget figures. `python3 models/tools/goal_cost.py` writes it; never write it by hand.
 - **Every decision-sheet option that costs or saves money carries the line as a quick estimate** (`goal_cost.py --estimate`), marked as an estimate until the option is booked.

@@ -55,8 +55,28 @@ class DebtAccount(unittest.TestCase):
         self.assertTrue(any('no offset named' in e for e in G.check_account(rows, now, DECISIONS)))
         rows, now = with_row('booking', 0.30, espen_ok='DEC-2026-12-03-02')
         self.assertEqual(G.check_account(rows, now, DECISIONS), [])
-        rows, now = with_row('booking', 0.30, offset='the surtax step in this PR')
-        self.assertEqual(G.check_account(rows, now, DECISIONS), [])
+        rows, now = with_row('booking', 0.30, offset='#9998')      # with the offset row it names, in the same PR
+        rows.append(dict(rows[-1], pr='#9998', kind='offset', offset='pays for #9999',
+                         fy2056_debt_pct=rows[-1]['fy2056_debt_pct'] - 0.30))
+        self.assertEqual(G.check_account(rows, dict(BASE_NOW, debt_2056=rows[-1]['fy2056_debt_pct']), DECISIONS), [])
+
+    def test_an_offset_cell_must_name_an_offset_row(self):
+        for cell in ('TBD', 'None', 'the surtax step', '#9999', '#554'):     # itself, and a booking row
+            rows, now = with_row('booking', 0.30, offset=cell)
+            errs = G.check_account(rows, now, DECISIONS)
+            if cell != 'None':
+                self.assertTrue(any('names no offset row' in e for e in errs), (cell, errs))
+            self.assertTrue(any('no offset named' in e for e in errs), (cell, errs))
+
+    def test_rows_already_on_main_may_not_change(self):
+        rows, now = with_row('re-estimate', 0.30)
+        self.assertEqual(G.check_account(rows, now, DECISIONS, BASE), [])           # adding a row is fine
+        for change in ({'fy2056_debt_pct': 111.2}, {'kind': 're-estimate', 'espen_ok': ''}, {'offset': '#1'}):
+            old = copy.deepcopy(BASE)
+            old[1].update(change)
+            errs = G.check_account(rows, now, DECISIONS, old)
+            self.assertTrue(any('already on main' in e for e in errs), (change, errs))
+        self.assertTrue(any('already on main' in e for e in G.check_account(BASE[:1], BASE_NOW, DECISIONS, BASE)))
 
     def test_exactly_the_small_change_line_is_not_small(self):
         rows, now = with_row('booking', 0.05)      # 113.545 - 113.495 is 0.0499999... in binary floats
@@ -102,7 +122,7 @@ class DebtAccount(unittest.TestCase):
         self.assertEqual(G.check_account(rows, now, DECISIONS), [])
         self.assertAlmostEqual(G.balance(rows), G.balance(BASE) - 1.00)
         rows, now = with_row('offset', -1.00, offset='pays for #1')
-        self.assertTrue(any('has no row' in e for e in G.check_account(rows, now, DECISIONS)))
+        self.assertTrue(any('has no row of its own' in e for e in G.check_account(rows, now, DECISIONS)))
 
     def test_the_opening_rows_are_the_december_drift(self):
         # DEC-2026-12-03-02's "3.3 points" is 113.5 less 110.2; to three decimals it is 3.253. Read through #562's

@@ -24,7 +24,8 @@ what the government borrows from others (Espen, December 3). The goal is under 1
 
 The debt account's rules (the design's part 2.3, with Espen's answers 1 to 3):
   * one row for every PR that moves booked FY2056 debt; the last row must equal the booked figures;
-  * a `booking` row that adds 0.05 point or more names an offset or carries Espen's OK (a DEC- ID);
+  * a `booking` row that adds 0.05 point or more names an offset row by PR number or carries Espen's OK (a DEC- ID);
+  * rows already on main are history: they may not change, and a correction is a new row;
   * a `re-estimate` row (an error fixed, a new baseline, a better estimate of something decided) needs neither, but
     stays on the balance, as does a booking Espen OK'd, until an `offset` row pays for it;
   * bookings under 0.05 point need no separate OK, but once those without one sum past 0.25 point the check fails
@@ -119,12 +120,23 @@ def balance(rows):
     return round(rows[-1]['fy2056_debt_pct'] - rows[0]['fy2056_debt_pct'], 3)
 
 
-def check_account(rows, now, decisions=None):
+def offsets_named(r, rows):
+    """The offset rows a booking row names in its `offset` cell: PR numbers of other rows of kind "offset"."""
+    kinds = {x['pr']: x['kind'] for x in rows}
+    return [ref for ref in re.findall(r'#\d+', r['offset']) if ref != r['pr'] and kinds.get(ref) == 'offset']
+
+
+def check_account(rows, now, decisions=None, base_rows=None):
     """Problems with the debt account against the booked figures `now`; an empty list passes.
-    `decisions` is the set of DEC- IDs in the log, when the caller has it."""
+    `decisions` is the set of DEC- IDs in the log, when the caller has it. `base_rows` is the account as it stands on
+    main, when the caller has it: those rows are history and may not change."""
     errs = []
     if not rows or rows[0]['kind'] != 'opening':
         return ['the first row must be the opening figure (kind "opening")']
+    for i, b in enumerate(base_rows or []):
+        if i >= len(rows) or any(rows[i][k] != b[k] for k in COLUMNS if k not in ('what', 'note')):
+            errs.append(f'row {i + 1} ({b["pr"]}) is already on main and may not be changed or removed: '
+                        f'a correction is a new row of kind re-estimate')
     seen = set()
     for i, r in enumerate(rows):
         where = f'row {i + 1} ({r["pr"]})'
@@ -141,19 +153,24 @@ def check_account(rows, now, decisions=None):
     small = 0.0
     for r, ch in changes(rows):
         where = f'{r["pr"]}'
-        named = r['offset'].strip() not in ('', 'none')
-        if r['kind'] == 'booking' and ch > 0 and not named and not r['espen_ok']:
-            if ch >= SMALL:
-                errs.append(f'{where}: adds {ch:+.2f} points of FY2056 debt with no offset named and no OK from Espen '
-                            f'(DEC-2026-12-03-02): name the offset, or record the decision ID of Espen\'s OK')
-            else:
-                small += ch
-        if r['kind'] == 'offset' and ch >= 0:
-            errs.append(f'{where}: an offset row must lower FY2056 debt (it changes it by {ch:+.2f})')
-        if named:
-            for ref in re.findall(r'#\d+', r['offset']):
-                if ref not in seen:
-                    errs.append(f'{where}: its offset names {ref}, which has no row')
+        cell = r['offset'].strip()
+        if r['kind'] == 'booking':
+            named = offsets_named(r, rows)
+            if cell and cell.lower() != 'none' and not named:
+                errs.append(f'{where}: its offset cell reads "{cell}", which names no offset row: write the PR number '
+                            f'of a row of kind offset (not its own), or "none"')
+            if ch > 0 and not named and not r['espen_ok']:
+                if ch >= SMALL:
+                    errs.append(f'{where}: adds {ch:+.2f} points of FY2056 debt with no offset named and no OK from '
+                                f'Espen (DEC-2026-12-03-02): name the offset row, or record the decision ID of Espen\'s OK')
+                else:
+                    small += ch
+        if r['kind'] == 'offset':
+            if ch >= 0:
+                errs.append(f'{where}: an offset row must lower FY2056 debt (it changes it by {ch:+.2f})')
+            for ref in re.findall(r'#\d+', cell):
+                if ref not in seen or ref == r['pr']:
+                    errs.append(f'{where}: it says it pays for {ref}, which has no row of its own')
     small = round(small, 3)     # at the file's precision: 25 bookings of 0.01 are 0.25, not a float just past it
     if small > SMALL_SUM:
         errs.append(f'small bookings without an OK now sum to {small:.2f} points, past {SMALL_SUM}: bring them to Espen '
@@ -167,6 +184,16 @@ def check_account(rows, now, decisions=None):
                         f'a PR that moves the booked debt adds its row to {ACCOUNT} '
                         f'(python3 models/tools/goal_cost.py prints the figures)')
     return errs
+
+
+def account_on_main():
+    """The debt account where this branch left main (the merge base with origin/main; in CI, main itself), or None
+    when that cannot be read: a clone without origin/main, or a main from before the account existed."""
+    r = subprocess.run(['git', '-C', str(ROOT), 'merge-base', 'origin/main', 'HEAD'], capture_output=True, text=True)
+    if r.returncode != 0 or not r.stdout.strip():
+        return None
+    t = read(ACCOUNT, r.stdout.strip())
+    return account(t) if t else None
 
 
 def decision_ids():
@@ -228,8 +255,8 @@ def line(base, head, base_tests, head_tests, rows, base_rows, base_name):
         new = [(r, ch) for r, ch in changes(rows) if r['pr'] not in had]
         for r, ch in new:
             if r['kind'] == 'booking' and ch > 0:
-                named = r['offset'].strip() not in ('', 'none')
-                parts.append(f'**Offset: {r["offset"]}.**' if named else
+                named = offsets_named(r, rows)
+                parts.append(f'**Offset: {", ".join(named)}.**' if named else
                              f'**Offset: none named; Espen\'s OK is {r["espen_ok"]}.**' if r['espen_ok'] else
                              '**Offset: none named; under the small-change line.**' if ch < SMALL else
                              '**Offset: none named; needs Espen\'s OK.**')
@@ -338,11 +365,13 @@ def main():
         return 0
     rows = account(read(ACCOUNT))
     if a.check:
-        errs = check_account(rows, now, decision_ids())
+        on_main = account_on_main()
+        errs = check_account(rows, now, decision_ids(), on_main)
         for e in errs:
             print('error:', e)
         print(f'Debt account: {len(rows) - 1} rows since the opening figure; {balance(rows):.2f} points of FY2056 debt '
-              f'to offset; {len(errs)} problem(s)')
+              f'to offset; {len(errs)} problem(s)'
+              + ('' if on_main is not None else '; rows on main not compared (no account at the merge base with origin/main)'))
         return 1 if errs else 0
     base_text = read(BUDGET, a.base)
     if base_text is None:
