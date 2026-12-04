@@ -333,6 +333,21 @@ class Results(unittest.TestCase):
         with open(os.path.join(HERE, 'results.json'), encoding='utf-8') as fh:
             self.assertEqual(fh.read(), want, 'results.json is stale: run python3 models/tools/delivery/delivery_run.py')
 
+    def test_findings_note_tables_are_current(self):
+        import findings_tables as F
+        with open(F.NOTE, encoding='utf-8') as fh:
+            s = fh.read()
+        self.assertEqual(F.apply(s), s, 'findings.md is stale: run python3 models/tools/delivery/findings_tables.py')
+
+    def test_remedies_fit(self):
+        res = m.run()
+        for g, v in res['remedies'].items():
+            k = v['years_later_to_fit_central']
+            if k is not None:
+                self.assertLessEqual(m.required_pts(g, 'central', shift=k), m.ceiling(g, 'central') + 1e-9)
+                if k > 0:
+                    self.assertGreater(m.required_pts(g, 'central', shift=k - 1), m.ceiling(g, 'central'))
+
     def test_report_prints(self):
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
@@ -364,7 +379,7 @@ def validation_rows():
              "CBO, The Budget and Economic Outlook: 2026 to 2036, February 2026 (CBO's fiscal-year economic projections file under models/data/cbo/)", 'thousand people', 1, 'absolute',
              'the file is read directly, so it must match to rounding',
              'In-sample by construction: the model reads CBO\'s file.', in_sample=True), res['supply']['labor_force_growth_2029_36_k']),
-    ] + history_rows(ev)
+    ] + history_rows(ev) + record_rows(ev) + episode_rows(ev)
     return rows
 
 
@@ -401,6 +416,102 @@ def history_rows(ev):
              (1.0, 2.7), OEWS, 'BLS OEWS 2004-25, read December 2026; BLS Employment Projections 2025-35', '% a year', 0.1, 'range', basis, why, in_sample=True), total('line_workers')),
         ev(B('BM-DEL-11', "Heating and cooling installers: yearly job growth at the central ceiling, between BLS's baseline and the best five years on record (2014-19)",
              (1.0, 5.5), OEWS, 'BLS OEWS 2004-25, read December 2026; BLS Employment Projections 2025-35', '% a year', 0.1, 'range', basis, why, in_sample=True), total('hvac')),
+    ]
+
+
+N5 = 'dossiers/foundations/delivery-capacity/research/05-building-trades-and-energy-evidence.md'
+N3 = 'dossiers/foundations/delivery-capacity/research/03-care-workforce-history.md'
+N10 = 'dossiers/foundations/delivery-capacity/research/10-macro-and-price-evidence.md'
+HIRING_DATA = os.path.join(ROOT, 'dossiers', 'foundations', 'delivery-capacity', 'research', 'data', 'agency_hiring_history.csv')
+PHYSICAL_DATA = os.path.join(ROOT, 'dossiers', 'foundations', 'delivery-capacity', 'research', 'data', 'physical_limits_series.csv')
+
+
+def _series(path, agency_or_item, measure):
+    import csv
+    key = 'agency' if 'hiring' in path else 'item'
+    ycol = 'fiscal_year' if 'hiring' in path else 'year'
+    with open(path, newline='', encoding='utf-8') as fh:
+        return {int(r[ycol]): float(r['value']) for r in csv.DictReader(fh) if r[key] == agency_or_item and r['measure'] == measure}
+
+
+def best_three_year_pct(s, last=2025):
+    """Best compound yearly growth over any three fiscal years ending by `last` (FY2026 is preliminary)."""
+    return max(((s[y] / s[y - 3]) ** (1 / 3) - 1) * 100 for y in s if y - 3 in s and y <= last)
+
+
+def record_rows(ev):
+    """In-sample: the hiring and physical records in the model's tables against the research series they were read from."""
+    why = 'In-sample by construction: the record in the model\'s table was read from this series. It checks the table, not the method.'
+    hire = {r['id']: r for r in m.INST.hiring_rows()}
+    phys = {r['id']: r for r in m.INST.physical_rows()}
+    irs = _series(HIRING_DATA, 'IRS', 'On-board staff, end of September: IRS (all staff)')
+    hud = _series(HIRING_DATA, 'HUD', 'On-board staff, end of September: HUD (all staff, excl. OFHEO)')
+    wind = _series(PHYSICAL_DATA, '1 capacity additions', 'wind (onshore+offshore)')
+    hp = _series(PHYSICAL_DATA, '5 heat pumps', 'air-source heat pump shipments')
+    src = 'OPM Federal Workforce Data, September files 2005-2026, as summed in dossiers/foundations/delivery-capacity/research/data/agency_hiring_history.csv'
+    return [
+        ev(B('BM-DEL-12', 'IRS: best sustained three-year growth in staff on board', best_three_year_pct(irs), src, 'OPM, read December 2026', '% a year',
+             0.05, 'absolute', 'the table is rounded to a tenth', why, in_sample=True), float(hire['irs']['record_pct_sustained'])),
+        ev(B('BM-DEL-13', 'HUD: best sustained three-year growth in staff on board', best_three_year_pct(hud), src, 'OPM, read December 2026', '% a year',
+             0.05, 'absolute', 'the table is rounded to a tenth', why, in_sample=True), float(hire['hud']['record_pct_sustained'])),
+        ev(B('BM-DEL-14', 'Wind capacity added in the record year', max(v for y, v in wind.items() if y <= 2025),
+             'EIA-860M (October 2026), as tabulated in dossiers/foundations/delivery-capacity/research/data/physical_limits_series.csv', 'EIA, October 2026', 'GW',
+             0.005, 'absolute', 'the table is rounded to a hundredth', why, in_sample=True), float(phys['wind']['record'])),
+        ev(B('BM-DEL-15', 'Air-source heat pumps shipped in the record year', max(hp.values()) / 1e6,
+             'AHRI historical data, as tabulated in dossiers/foundations/delivery-capacity/research/data/physical_limits_series.csv', 'AHRI, 2006-2025', 'million units',
+             0.001, 'absolute', 'the table is rounded to a thousandth', why, in_sample=True), float(phys['heat_pumps']['record'])),
+    ]
+
+
+def episode_rows(ev):
+    """Stage 5: the model's readings against past surges. Independent rows use episodes no parameter was set from."""
+    pe = lambda pid, field: m.p(pid, 'none', field)
+    g = lambda grp, f: m.baseline_rate(grp) * 100 + m.p('ceiling_pts_' + grp, 'none', f)
+    cal = ('In-sample: the two economy-wide thresholds were set between this episode and the others marked in-sample, so the row shows the '
+           'thresholds reproduce the episodes they were set from.')
+    korea = m.ECON.episode_excess(pe, {'purchases': 8.6 / 3}, 0.5)[0]
+    reagan = m.ECON.episode_excess(pe, {'purchases': 1.6 / 7, 'tax_broad': 0.5}, -6.2)[0]
+    arra = m.ECON.episode_excess(pe, {'direct': 2.4}, -3.3)[0]
+    arp = m.ECON.episode_excess(pe, {'people': 4.9}, -1.6)[0]
+    viet = m.ECON.episode_excess(pe, {'purchases': 2.6 / 3}, 3.1)[0]
+    hi, rz = m.p('excess_demand_high'), m.p('excess_demand_raised')
+    return [
+        ev(B('BM-DEL-16', 'Construction, 2021-24: jobs grew 3.3% a year and building costs rose 17 to 50% in three years. The model should call that pace raised or high: the growth at which it first flags construction raised must be below 3.3',
+             (0.0, 3.3), N5 + ' (BLS CES through FRED, USCONS); ' + N10, 'BLS and FHWA, Turner and Census cost indexes, read December 2026', '% a year',
+             0.1, 'range', 'a tenth of a point: growth rates are rounded to a tenth',
+             'Independent: the construction ceiling was set from 2013-18 and 1995-2000. The model flags raised from 1.5% a year and high above 3.5%, so 2021-24 reads raised, close to high; costs did rise.'),
+           g('construction', 'low')),
+        ev(B('BM-DEL-17', 'Construction, 2003-06: jobs grew 4.5% a year and highway costs rose 58%, house prices 23%. The model should call that pace high: the growth above which it flags construction high must be below 4.5',
+             (0.0, 4.5), N5 + ' (BLS CES through FRED, USCONS; FHWA cost index; Census price index)', 'BLS, FHWA and Census, read December 2026', '% a year',
+             0.1, 'range', 'a tenth of a point', 'Independent: this boom was not used to set the ceiling.'),
+           g('construction', 'high')),
+        ev(B('BM-DEL-18', 'Construction, 2013-18: jobs grew 4.5% a year while building prices rose about 2.5% a year. A pace with no unusual price rise should not read high: the growth above which the model flags construction high should be at least 4.5',
+             (4.5, 99.0), N5 + ' (BLS CES through FRED, USCONS; producer price index for new warehouse building, PCU236221236221)', 'BLS, read December 2026', '% a year',
+             0.1, 'range', 'a tenth of a point',
+             'Independent, and a miss that teaches something: the model would have flagged 2013-18 high, and little happened to prices. Those years rehired workers laid off in the 2008-10 bust (2.2 million construction jobs lost). The flags assume growth from full employment, as CBO projects for 2029-36; after a slump they overstate pressure.'),
+           g('construction', 'high')),
+        ev(B('BM-DEL-19', 'Health jobs after the 2014 coverage expansion: growth ran 0.9 point a year above its earlier trend in 2015-16 with no pay spike and waits up about a day. A pace that was absorbed should read low: the extra growth at which the model first flags nurses raised should be at least 0.9',
+             (0.9, 99.0), N3 + ' (BLS CES through FRED, CES6562000101; Health Affairs and NEJM studies cited there)', 'BLS, read December 2026', 'points a year',
+             0.05, 'range', 'half a tenth: the trend difference is rounded to a tenth',
+             'Independent: the nurses\' ceiling was set from occupation counts, not this industry series. The margin is thin (1.0 against 0.9): the single plan asks for 0.95.'),
+           m.p('ceiling_pts_rn', 'none', 'low')),
+        ev(B('BM-DEL-20', 'Korean War build-up, 1950-53: defense purchases rose 2.9 points of GDP a year from an economy at full use, and consumer prices rose 8% in eight months before controls. The model\'s excess-demand reading should be in its high band',
+             (hi, 99.0), N10 + ', part B1 (BEA and BLS through FRED)', 'BEA, BLS and CBO potential output, read December 2026', '% of potential output',
+             0.0, 'range', 'the threshold itself', 'Independent: not used to set the thresholds. Taxes rose too and are left out, which overstates the push; the reading is far above the threshold either way.'),
+           korea),
+        ev(B('BM-DEL-21', 'Defense build-up and tax cuts, 1981-86, from a deep slump (output 6% below potential): inflation fell. The model\'s reading should be in its low band',
+             (-99.0, rz), N10 + ', part B4 (BEA and BLS through FRED)', 'BEA, BLS and CBO potential output, read December 2026', '% of potential output',
+             0.0, 'range', 'the threshold itself', 'Independent: not used to set the thresholds. The tax cuts are entered as half a point of GDP a year, a round figure.'),
+           reagan),
+        ev(B('BM-DEL-22', 'Recovery Act, FY2010: CBO puts its effect at 0.7 to 4.1% of GDP with output 3.3% below potential; core inflation stayed at 1 to 2%. The model\'s reading should be in its low band',
+             (-99.0, rz), N10 + ', part B6 (CBO, February 2015)', 'CBO, February 2015; CBO potential output', '% of potential output',
+             0.0, 'range', 'the threshold itself', cal, in_sample=True), arra),
+        ev(B('BM-DEL-23', 'American Rescue Plan, FY2021: 4.9% of GDP, mostly payments to people, against a shortfall CBO put at 1.6% of GDP; core inflation rose from 1.7% to 5.6%. The model\'s reading should be in its high band',
+             (hi, 99.0), N10 + ', part B3 (CBO, March 2021; BEA through FRED)', 'CBO, 2021; BEA', '% of potential output',
+             0.0, 'range', 'the threshold itself', cal, in_sample=True), arp),
+        ev(B('BM-DEL-24', 'Vietnam and Great Society, 1965-68: federal spending rose 0.9 point of GDP a year with output 3% above potential; inflation rose from 1.9% to 5.9% by 1969. The model\'s reading should be in its high band',
+             (hi, 99.0), N10 + ', part B2 (BEA and BLS through FRED)', 'BEA, BLS and CBO potential output, read December 2026', '% of potential output',
+             0.0, 'range', 'the threshold itself', cal, in_sample=True), viet),
     ]
 
 

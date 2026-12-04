@@ -6604,9 +6604,9 @@
   "code": {
    "dossiers/care/tools/workforce_demand.py": "7d89888bfb8187509670564bbb0d3773b801577b59c469e1e69843ece584f9a2",
    "models/tools/delivery/build_paths.py": "d88befe2e97aca2cba98da5eb2d75c1121408bdb05a3b6668f9f78c98eb3a3cd",
-   "models/tools/delivery/delivery_model.py": "3047c8168e53d6cba495686dedeb5ecd1653e6e4ed91740bdedbdd11e853408a",
-   "models/tools/delivery/delivery_run.py": "92af66df2dbb3631f1cac6d08ac44b1696a076fada3fc4bd02be182522810798",
-   "models/tools/delivery/economy.py": "331c3441e227fbe1b5b02137f04af999d2795ebde62251980d2c3a0b3b54d6ab",
+   "models/tools/delivery/delivery_model.py": "cc3633a8f4c7bee720e7d6cdfba990777ed6447b4a3d2b96a84eb1c8ba587b0f",
+   "models/tools/delivery/delivery_run.py": "2bb182f281a808ee06db11169e44e209790d432518ca9407b1b897fde78438b6",
+   "models/tools/delivery/economy.py": "0b98cf8d726727556548fc5f2a1b4a442f815835ba90105d1fce14e7ab23a32a",
    "models/tools/delivery/institutions.py": "80429b3a9653e75688011d4bb8ed62262f6558020a6154d28908e9dd902b679a"
   },
   "commit": null,
@@ -6625,7 +6625,7 @@
    "models/tools/immigration/results.json": "897a1e4bc383be8106aa2280333cd4e08993f74a57730fa6ba75f8f0c43af044"
   },
   "model_id": "MOD-delivery",
-  "model_version": "0.4.0",
+  "model_version": "0.5.0",
   "price_basis": "not applicable (counts of workers)",
   "scenarios": [
    "central",
@@ -13438,6 +13438,64 @@
     "low": 5.0
    },
    "sector": "Home care and nursing-home pay and rates"
+  }
+ },
+ "remedies": {
+  "construction": {
+   "peak_shortfall_k": 0.0,
+   "peak_shortfall_year": null,
+   "required_pts": 1.724,
+   "years_later_to_fit_central": 0,
+   "years_later_to_fit_high_ceiling": 0
+  },
+  "early_ed": {
+   "peak_shortfall_k": 315.4,
+   "peak_shortfall_year": 2034,
+   "required_pts": 6.626,
+   "years_later_to_fit_central": 6,
+   "years_later_to_fit_high_ceiling": 2
+  },
+  "electricians": {
+   "peak_shortfall_k": 0.0,
+   "peak_shortfall_year": null,
+   "required_pts": 1.521,
+   "years_later_to_fit_central": 0,
+   "years_later_to_fit_high_ceiling": 0
+  },
+  "home_care": {
+   "peak_shortfall_k": 489.689,
+   "peak_shortfall_year": 2037,
+   "required_pts": 4.336,
+   "years_later_to_fit_central": 2,
+   "years_later_to_fit_high_ceiling": 0
+  },
+  "hvac": {
+   "peak_shortfall_k": 8.024,
+   "peak_shortfall_year": 2032,
+   "required_pts": 3.535,
+   "years_later_to_fit_central": 1,
+   "years_later_to_fit_high_ceiling": 0
+  },
+  "line_workers": {
+   "peak_shortfall_k": 5.456,
+   "peak_shortfall_year": 2034,
+   "required_pts": 2.773,
+   "years_later_to_fit_central": 3,
+   "years_later_to_fit_high_ceiling": 1
+  },
+  "physicians": {
+   "peak_shortfall_k": 0.0,
+   "peak_shortfall_year": null,
+   "required_pts": 0.791,
+   "years_later_to_fit_central": 0,
+   "years_later_to_fit_high_ceiling": 0
+  },
+  "rn": {
+   "peak_shortfall_k": 0.0,
+   "peak_shortfall_year": null,
+   "required_pts": 0.95,
+   "years_later_to_fit_central": 0,
+   "years_later_to_fit_high_ceiling": 0
   }
  },
  "sensitivity": {

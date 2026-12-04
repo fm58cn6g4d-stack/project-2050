@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-delivery`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.5.0 (2026-12-04)
+
+- **Stage 5:** thirteen more validation rows (`BM-DEL-12` to `-24`): four check the hiring and physical records against the research series; nine run the model's flags on past surges, six of them independent (construction in 2003-06, 2013-18 and 2021-24, health jobs after 2014, the Korean War build-up, the early-1980s build-up) and three the episodes the economy-wide thresholds were set between. Five of the six independent rows pass; the 2013-18 construction recovery is a miss, explained in the card. `remedies` (how much later each group's schedule would have to run to fit) is a new results key; `findings_tables.py` writes the generated tables of the findings note (`dossiers/foundations/delivery-capacity/findings.md`), and a test keeps them current.
+- **Results:** no existing figure moved. New: child care and pre-K fit the central ceiling six years later than planned and the high ceiling two years later; home care two years later; line workers three; heating and cooling installers one.
+
 ## 0.4.0 (2026-12-04)
 
 - **Stage 4:** room in the whole economy and the price table (`economy.py`; Espen's inflation-risk decision, `DEC-2026-12-03-12`). `spending_sort.csv` sorts every booked line of the budget model's case `mixed` by kind of spending and by who pays; two indicators by fiscal year against CBO's output gap (the new claim on real resources and the push on demand, with CBO's multiplier ranges as weights); a year-by-year price flag for each worker group (`year_flags`); the sector-by-year price table with who bears it and a rough size from past episodes; the VAT's one-time price step. New results keys `economy` and `price_table`.

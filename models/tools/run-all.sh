@@ -76,9 +76,10 @@ python3 -W ignore::ResourceWarning "$TOOLS"/immigration/immigration_run.py --out
 echo "== 6h. housing model (tests, then results; step H7)"
 python3 -W ignore::ResourceWarning "$TOOLS"/housing/test_housing.py 2>&1 | tail -1
 python3 -W ignore::ResourceWarning "$TOOLS"/housing/housing_run.py --out "$BUILD/housing"
-echo "== 6i. delivery-capacity model (MOD-delivery stages 1-4: tests, then results)"
+echo "== 6i. delivery-capacity model (MOD-delivery, all five stages: tests, then results)"
 python3 -W ignore::ResourceWarning "$TOOLS"/delivery/test_delivery.py 2>&1 | tail -1
 python3 "$TOOLS"/delivery/build_paths.py --check || { echo "delivery: build_paths.csv is stale"; exit 1; }
+python3 "$TOOLS"/delivery/findings_tables.py --check || { echo "delivery: the findings note's generated tables are stale"; exit 1; }
 python3 -W ignore::ResourceWarning "$TOOLS"/delivery/delivery_run.py --out "$BUILD/delivery"
 echo "== 7. dashboard data";   python3 "$TOOLS"/dashboard-data.py >/dev/null
 echo "== 8. consistency check"; cp "$TOOLS"/check-project.py "$ENGINE"/window.py "$BUILD"/; python3 check-project.py

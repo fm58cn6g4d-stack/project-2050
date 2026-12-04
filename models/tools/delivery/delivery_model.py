@@ -397,6 +397,23 @@ def care_pool():
     return dict(groups=list(POOL), employment_2025_k=tot, cases=out)
 
 
+def remedies():
+    """What would make each worker group fit (central demand): how many years later its lines' schedules would have to
+    run to fit the central and the high growth ceiling, and the largest shortfall on the plan's own schedule."""
+    out = {}
+    for g in GROUPS:
+        if not any(l[2] == g for l in LINES):
+            continue
+        cen, hi = p('ceiling_pts_' + g, 'none'), p('ceiling_pts_' + g, 'none', 'high')
+        req = [required_pts(g, 'central', shift=k) for k in range(0, 9)]
+        fit = lambda c: next((k for k, x in enumerate(req) if x <= c + 1e-9), None)
+        gb = group_balance(g, 'central')
+        py = max(YEARS, key=lambda y: gb['years'][y]['shortfall'])
+        out[g] = dict(years_later_to_fit_central=fit(cen), years_later_to_fit_high_ceiling=fit(hi), required_pts=req[0],
+                      peak_shortfall_k=gb['years'][py]['shortfall'], peak_shortfall_year=py if gb['years'][py]['shortfall'] > 0 else None)
+    return out
+
+
 def run():
     lf, imm = cbo_labor_force(), immigration_added()
     res = {}
@@ -430,6 +447,7 @@ def run():
                      central_building_demand_2036_k=sum(res['central']['groups'][g]['years'][2036]['demand'] for g in BUILD_GROUPS),
                      immigration_added_2036_k=imm['central'][2036] * 1e3),
         care_pool=care_pool(),
+        remedies=remedies(),
         institutions=dict(hiring=INST.hiring_calendar(share=p('hiring_pace_share'), tight_share=p('tight_share')),
                           change_load=INST.change_load(raised=int(p('change_load_raised')), high=int(p('change_load_high')))),
         physical_limits=physical, economy=econ,
@@ -469,7 +487,7 @@ def _span(ys):
 
 def report(res=None):
     res = res or run()
-    print('Delivery capacity, stages 1 to 4 (workers; agencies and states; physical limits; room in the economy and prices): thousands of workers; central (favourable, stress)')
+    print('Delivery capacity, all five stages (workers; agencies and states; physical limits; room in the economy and prices): thousands of workers; central (favourable, stress)')
     print(f"  U.S. labor force growth 2029-36 (CBO): {res['supply']['labor_force_growth_2029_36_k']:,.0f}; "
           f"the plan's immigration adds {res['context']['immigration_added_2036_k']:,.0f} by 2036; "
           f"in 2036 the plan needs {res['context']['central_care_demand_2036_k']:,.0f} more care and health workers and "

@@ -1,9 +1,10 @@
 # Delivery capacity: evidence and research notes
 
-Role: the home Espen approved on December 3, 2026 for the evidence behind the delivery-capacity model (`MOD-delivery`, `models/tools/delivery/`; design: `dossiers/foundations/notes/fable-2a-workforce-design.md`, decision 5). Status: started with stage 2; it holds research notes only. No evidence register yet: the entries (each marked data or analysis, with its source saved under `library/`) are written as each stage of the model adopts a figure.
+Role: the home Espen approved on December 3, 2026 for the evidence behind the delivery-capacity model (`MOD-delivery`, `models/tools/delivery/`; design: `dossiers/foundations/notes/fable-2a-workforce-design.md`, decision 5). Status: holds the findings note and the research notes behind the model. No evidence register yet: the entries (each marked data or analysis, with its source saved under `library/`) are written as each stage of the model adopts a figure.
 
 | Path | What it is |
 | --- | --- |
+| `findings.md` | **Start here.** The answer for Espen: each initiative on time, tight or late, why, and the recommended plan change; the real-resource calendar |
 | `research/01-dossier-workforce-inventory.md` | What the dossiers already say about workers, agency staff and physical limits, with file and line |
 | `research/02-model-toolkit-inventory.md` | What the existing models can supply to this one, and the toolkit rules a new model follows |
 | `research/03-care-workforce-history.md` | Job history, training time and pay response for care occupations (behind stage 1's growth ceilings) |
@@ -21,11 +22,11 @@ Role: the home Espen approved on December 3, 2026 for the evidence behind the de
 - Paths under `/tmp/` in the notes were the helpers' scratch folders and no longer exist; the tables they name are in `research/data/`.
 - Note 04's energy tables come from re-running the energy model's engine, which does not store capacity by technology; the commands are in the note.
 
-## Where the model stands (stage 4 built, December 4, 2026)
+## Where the model stands (all five stages built, December 4, 2026)
 
-`MOD-delivery` 0.4.0 holds stages 1 to 4 of the design's five: workers (care, health, building), agency hiring, the change load on states and agencies, named physical limits, room in the whole economy and the price table. Run it with `python3 models/tools/delivery/delivery_run.py --print`. Its card and changelog are in `models/tools/delivery/`.
+`MOD-delivery` 0.5.0 holds every stage of the approved design. The findings and recommended plan changes are in `findings.md`; they are options for Espen and change nothing by themselves. Run the model with `python3 models/tools/delivery/delivery_run.py --print`; its card and changelog are in `models/tools/delivery/`.
 
-**What is left.** Stage 5, validation and findings: the model run on past surges it was not set from, then one findings note with an entry per initiative and the recommended plan changes.
+**What would come next, if Espen wants it:** rerunning the budget model on any date Espen changes; the evidence register below; the dossier fixes listed in `findings.md`, section 6.
 
 **Known weak points.**
 - **Evidence register.** No `evidence.json` exists here yet. The growth ceilings, workers-per-unit figures, agency hiring records and physical series cite public sources by address through the research notes. Each one the model keeps should become an entry with its source saved under `library/`.

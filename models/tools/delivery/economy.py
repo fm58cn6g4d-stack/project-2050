@@ -186,3 +186,13 @@ def price_table(p, worker_year_flags, physical, econ):
                                                  raised_years=econ['cases'][case]['flagged_years']['raised'],
                                                  high_years=econ['cases'][case]['flagged_years']['high']) for case in CASES})
     return out
+
+
+def episode_excess(p, pushes, gap, field='value'):
+    """The economy-wide reading applied to a past episode: `pushes` maps a demand-weight key ('people', 'purchases',
+    'building', 'tax_high', ...) to the yearly change in that kind of spending (or, for a tax key, tax cut) in percent
+    of GDP; a key 'direct' is a change in demand already in percent of GDP. Returns the excess (change in push plus the
+    output gap) and its flag, on the same weights and thresholds the plan is read with."""
+    push = sum(v * (1.0 if k == 'direct' else p('demand_weight_' + k, field)) for k, v in pushes.items())
+    excess = push + gap
+    return excess, ('high' if excess > p('excess_demand_high', 'value') else 'raised' if excess > p('excess_demand_raised', 'value') else 'low')
