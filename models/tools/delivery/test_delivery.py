@@ -28,7 +28,22 @@ BLS_TEXT = os.path.join(ROOT, 'library', 'text', 'bls-2026-occupational-projecti
 PHYSICIAN_CODES = ['29-1211', '29-1212', '29-1213', '29-1214', '29-1215', '29-1216', '29-1217', '29-1218', '29-1221',
                    '29-1222', '29-1223', '29-1224', '29-1229', '29-1241', '29-1242', '29-1243', '29-1249']
 SOC = {'home_care': ['31-1120'], 'nursing_asst': ['31-1131'], 'rn': ['29-1141'], 'early_ed': ['39-9011', '25-2011'],
-       'physicians': PHYSICIAN_CODES}
+       'physicians': PHYSICIAN_CODES, 'electricians': ['47-2111'], 'line_workers': ['49-9051'], 'hvac': ['49-9021']}
+
+
+def construction_codes():
+    """Every detailed construction and extraction occupation (47-) in BLS's table, less electricians."""
+    import re
+    t = [l.strip() for l in open(BLS_TEXT, encoding='utf-8')]
+    out = []
+    for i, l in enumerate(t):
+        if re.fullmatch(r'47-\d{4}', l) and l != '47-2111':
+            try:
+                float(t[i + 1].replace(',', '')); float(t[i + 2].replace(',', '')); float(t[i + 5].replace(',', ''))
+                out.append(l)
+            except ValueError:
+                pass
+    return out
 
 
 def bls(codes):
@@ -47,7 +62,7 @@ class Parameters(unittest.TestCase):
         self.assertEqual(PS.validate(PS.read(m.PARAMETERS)), [])
 
     def test_bls_rows_are_the_library_text(self):
-        for g, codes in SOC.items():
+        for g, codes in list(SOC.items()) + [('construction', construction_codes())]:
             a, b, o = bls(codes)
             self.assertAlmostEqual(m.p('emp_2025_' + g, 2025), a, places=1, msg=g)
             self.assertAlmostEqual(m.p('emp_2035_' + g, 2035), b, places=1, msg=g)
@@ -55,6 +70,8 @@ class Parameters(unittest.TestCase):
 
     def test_ramps_reach_one_and_never_fall(self):
         for l in m.LINES:
+            if m.is_build(l):
+                continue
             vals = [m.ramp(l[4], y) for y in m.YEARS]
             self.assertEqual(vals, sorted(vals), l[0])
             self.assertAlmostEqual(vals[-1], 1.0, msg=l[0])
@@ -95,8 +112,38 @@ class Arithmetic(unittest.TestCase):
             self.assertGreaterEqual(s['ceiling_pts']['central'], s['ceiling_pts']['stress'])
             self.assertLessEqual(s['required_pts']['favourable'], s['required_pts']['stress'] + 1e-9)
 
+    def test_the_ceiling_adds_to_baseline_growth(self):
+        # points ADDED to the baseline rate, not compounded on top of it (review of #570)
+        g, start = 'home_care', int(m.p('supply_start_home_care'))
+        b, c0 = m.baseline_rate(g), m.ceiling(g, 'central') / 100
+        for y in (2031, 2035, 2040):
+            n = y - start + 1
+            self.assertAlmostEqual(m.feasible(g, y, 'central') + m.baseline(g, y), m.baseline(g, start - 1) * (1 + b + c0) ** n)
+
+    def test_staffed_means_staying_staffed(self):
+        for case in m.CASES:
+            for g, gb in self.res['cases'][case]['groups'].items():
+                for k, l in gb['lines'].items():
+                    if isinstance(l['delivered_year'], int):
+                        self.assertFalse([y for y in l['short_years'] if y >= l['delivered_year']], (case, k))
+
+    def test_build_paths_are_current(self):
+        import build_paths
+        self.assertEqual(open(build_paths.OUT).read(), build_paths.text(build_paths.build()),
+                         'build_paths.csv is stale: run python3 models/tools/delivery/build_paths.py')
+
+    def test_groups_do_not_overlap(self):
+        # electricians are taken out of the construction group, so no worker is in two groups
+        self.assertAlmostEqual(m.p('emp_2025_construction', 2025) + m.p('emp_2025_electricians', 2025), 7492.9, places=1)
+
+    def test_care_pool_is_between_its_members(self):
+        cp = self.res['care_pool']['cases']['central']
+        cs = [m.ceiling(g, 'central') for g in m.POOL]
+        self.assertTrue(min(cs) <= cp['ceiling_pts'] <= max(cs))
+        self.assertGreater(cp['required_pts'], 0)
+
     def test_required_growth_meets_demand_exactly(self):
-        for g in ('home_care', 'early_ed', 'rn', 'physicians'):
+        for g in m.CARE_GROUPS + m.BUILD_GROUPS:
             need = m.required_pts(g, 'central')
             for y in m.YEARS:
                 d = sum(m.demand(l, y, 'central') for l in m.LINES if l[2] == g)
@@ -105,7 +152,7 @@ class Arithmetic(unittest.TestCase):
                                 for y in m.YEARS))
 
     def test_flag_follows_the_ceiling_bands(self):
-        for g in ('home_care', 'early_ed', 'rn', 'physicians'):
+        for g in m.CARE_GROUPS + m.BUILD_GROUPS:
             need, lo, hi = m.required_pts(g, 'central'), m.p('ceiling_pts_' + g, 'none', 'low'), m.p('ceiling_pts_' + g, 'none', 'high')
             self.assertEqual(m.price_flag(g, 'central'), 'low' if need <= lo else 'raised' if need <= hi else 'high')
 
@@ -114,7 +161,7 @@ class Arithmetic(unittest.TestCase):
             for g, gb in self.res['cases'][case]['groups'].items():
                 for k, l in gb['lines'].items():
                     if l['delay_years'] is None or l['delay_years'] > 0:
-                        self.assertGreater(gb['years'][l['target_year']]['shortfall'], 0, (case, k))
+                        self.assertTrue(l['short_years'], (case, k))
 
     def test_labor_force_is_cbos(self):
         lf = self.res['supply']['labor_force_m']
@@ -188,6 +235,15 @@ def history_rows(ev):
         ev(B('BM-DEL-7', 'Physicians: yearly growth at the central ceiling, against active physicians in 2016-25',
              (1.8, 2.0), 'https://www.aamc.org/data-reports/data/2025-key-findings', 'AAMC active physicians, 2016, 2022 and 2025', '% a year',
              0.1, 'range', basis, why, in_sample=True), total('physicians')),
+        ev(B('BM-DEL-8', "Construction trades: yearly job growth at the central ceiling, between BLS's baseline and the best five years on record for construction and extraction occupations (2013-18)",
+             (0.5, 3.2), OEWS, 'BLS OEWS 2004-25, read December 2026; BLS Employment Projections 2025-35', '% a year',
+             0.1, 'range', basis, why + ' The central ceiling is set below the record on purpose: the record stretches were recoveries that rehired laid-off workers.', in_sample=True), total('construction')),
+        ev(B('BM-DEL-9', "Electricians: yearly job growth at the central ceiling, between BLS's baseline and the best five years on record (2014-19)",
+             (0.9, 4.0), OEWS, 'BLS OEWS 2004-25, read December 2026; BLS Employment Projections 2025-35', '% a year', 0.1, 'range', basis, why, in_sample=True), total('electricians')),
+        ev(B('BM-DEL-10', "Line workers: yearly job growth at the central ceiling, between BLS's baseline and the best five years on record (2020-25)",
+             (1.0, 2.7), OEWS, 'BLS OEWS 2004-25, read December 2026; BLS Employment Projections 2025-35', '% a year', 0.1, 'range', basis, why, in_sample=True), total('line_workers')),
+        ev(B('BM-DEL-11', "Heating and cooling installers: yearly job growth at the central ceiling, between BLS's baseline and the best five years on record (2014-19)",
+             (1.0, 5.5), OEWS, 'BLS OEWS 2004-25, read December 2026; BLS Employment Projections 2025-35', '% a year', 0.1, 'range', basis, why, in_sample=True), total('hvac')),
     ]
 
 
