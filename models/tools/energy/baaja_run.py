@@ -48,7 +48,7 @@ def cases():
            ('cl_stat', 'BAAJA at full strength (every agency at target): 2029 current law', dict(base, permitPath=tbl(stat)), None),
            ('decided_stat', 'BAAJA at full strength: the decided set, the builder from 2030 (December 4 decision -22 (PR #581))',
             dict(decided, permitPath=tbl(stat), gridStart=2030), m.PRICE),
-           ('cl_stat_txhigh', 'BAAJA at full strength, transmission effect raised to RFF\'s finding (sensitivity): 2029 current law',
+           ('cl_stat_txhigh', 'BAAJA at full strength, transmission effect at RFF\'s finding (high end): 2029 current law',
             dict(base, permitPath=tbl(stat), _world={'pmTx': B.lever(B.levers(), 'E', 'pm_tx_high')}), None)]
     for p in B.PATHS:
         out += [(f'cl_{p}', f'{B.PATH_NAMES[p]}: 2029 current law with BAAJA', dict(base, permitPath=tbl(pp[p])), None),
@@ -56,7 +56,9 @@ def cases():
                  dict(decided, permitPath=tbl(pp[p]), gridStart=gs[p]), m.PRICE),
                 (f'nogrid_{p}', f'{B.PATH_NAMES[p]}: the decided set with BAAJA but without the plan\'s grid statute and standby builder (CLI-6, CLI-10)',
                  dict(nogrid, permitPath=tbl(pp[p])), m.PRICE)]
-        out.append((f'decided_{p}_txhigh', f'{B.PATH_NAMES[p]}: the decided set, with BAAJA\'s transmission effect raised to RFF\'s finding (sensitivity)',
+        out.append((f'decided_{p}_txlow', f'{B.PATH_NAMES[p]}: the decided set, BAAJA\'s transmission effect at the engine\'s own default (low end)',
+                    dict(decided, permitPath=tbl(pp[p]), gridStart=gs[p], _world={'pmTx': B.lever(B.levers(), p, 'pm_tx_low')}), m.PRICE))
+        out.append((f'decided_{p}_txhigh', f'{B.PATH_NAMES[p]}: the decided set, BAAJA\'s transmission effect at RFF\'s finding (high end)',
                     dict(decided, permitPath=tbl(pp[p]), gridStart=gs[p], _world={'pmTx': B.lever(B.levers(), p, 'pm_tx_high')}), m.PRICE))
         for rd in B.READINGS:
             out.append((f'decided_{p}_{rd}', f'{B.PATH_NAMES[p]}: the decided set, staffing read {"as a percentage of size" if rd == "pct" else "as staff added a year"} only',
@@ -71,8 +73,9 @@ def run_cases():
         pol = dict(pol)
         w = pol.pop('_world', None)
         return dict(id=c, label=l, policy=pol, price=pr, **({'world': w} if w else {}))
+    world = dict(cfg['world'], pmTx=B.lever(B.levers(), 'E', 'pm_tx_central'))   # the central transmission effect for every case; pre-BAAJA cases have none
     cfg = dict(cases=[case(*x) for x in cs], mcDraws=0, mcSeed=cfg['mcSeed'],
-               world=cfg['world'], keep=['build'])
+               world=world, keep=['build'])
     return cs, m.run_engine(cfg)['cases']
 
 
@@ -114,7 +117,10 @@ def goals(S, D):
         share = S[f'decided_{p}']['clean_share'][2035]
         lo = min(S[f'decided_{p}_{rd}']['clean_share'][2035] for rd in B.READINGS)
         la = D['line_arrival'][p]
-        out[p] = dict(clean_share_2035=share, clean_share_2035_low_reading=lo, goal_clean_2035=min(GOAL, int(lo * 100) / 100),
+        rng = [S[f'decided_{p}_txlow']['clean_share'][2035], S[f'decided_{p}_txhigh']['clean_share'][2035]]
+        out[p] = dict(clean_share_2035=share, clean_share_2035_low_reading=lo, clean_share_2035_range=rng,
+                      first_year_at_80_range=[S[f'decided_{p}_txhigh']['first_year_at_80'], S[f'decided_{p}_txlow']['first_year_at_80']],
+                      line_miles_peak=S[f'decided_{p}']['line_miles_peak'], goal_clean_2035=min(GOAL, int(lo * 100) / 100),
                       meets_standard_2035=share >= GOAL, first_year_at_80=S[f'decided_{p}']['first_year_at_80'],
                       grid_lines_first_year=la['first_lines_year'], grid_lines_range=[la['range']['early'], la['range']['late']],
                       tw_miles_added_2026_35=S[f'decided_{p}']['tw_miles_added']['2026-35'],
@@ -189,16 +195,18 @@ def report(r):
         w.append(f"| {p} | {la['builder_start']} | {la['review_starts']:.0f} | {la['review_years']:.1f} | {la['first_lines_year']} | "
                  f"{la['range']['early']:.0f}-{la['range']['late']:.0f} | {la['without_baaja']:.0f} |")
     w.append('\n## Goals each path supports (2035)\n')
-    w.append('| Path | Clean power 2035 (lower reading) | Recommended 2035 clean-power goal | Meets the 80% standard in | Builder\'s first lines | What the plan\'s grid provisions add in 2035 |')
-    w.append('| --- | --- | --- | --- | --- | --- |')
+    w.append('| Path | Clean power 2035 (lower reading) | Range, low to high transmission effect | Model\'s 2035 share, rounded down | Meets the 80% standard in (range) | Builder\'s first lines | What the plan\'s grid provisions add in 2035 |')
+    w.append('| --- | --- | --- | --- | --- | --- | --- |')
     for p, g in G.items():
-        w.append(f"| {p} | {pc(g['clean_share_2035'])} ({pc(g['clean_share_2035_low_reading'])}) | {pc(g['goal_clean_2035'])} | "
-                 f"{g['first_year_at_80'] or 'after 2050'} | {g['grid_lines_first_year']} | {100 * g['grid_provisions_add_2035']:+.0f} points, "
+        r0, r1 = g['clean_share_2035_range']
+        y0, y1 = g['first_year_at_80_range']
+        w.append(f"| {p} | {pc(g['clean_share_2035'])} ({pc(g['clean_share_2035_low_reading'])}) | {pc(r0)}-{pc(r1)} | {pc(g['goal_clean_2035'])} | {g['first_year_at_80'] or 'after 2050'} ({y0}-{y1}) | "
+                 f"{g['grid_lines_first_year']} | {100 * g['grid_provisions_add_2035']:+.0f} points, "
                  f"{g['grid_provisions_add_tw_miles_2026_35']:+.1f} TW-miles |")
     c = r['checks']['rff_transmission_2041']
     w.append(f"\n**Check against RFF.** {c['what']}. The model: {100 * c['model_full_strength']:+.0f}% at full strength, "
-             f"{100 * c['model_path_E']:+.0f}% on Path E and {100 * c['model_path_L']:+.0f}% on Path L (current law, 2041 against 2041). "
-             f"The engine's permitting effect on transmission is about a third of RFF's; the rows marked 'sensitivity' raise it until full strength gives "
+             f"{100 * c['model_path_E']:+.0f}% on Path E and {100 * c['model_path_L']:+.0f}% on Path L (current law, 2041 against 2041), with the central "
+             f"transmission effect (2.0 points; the engine's own default, 1.0, is the low end and gives about +9%). The high-end rows raise it until full strength gives "
              f"{100 * c['model_high_sensitivity']:+.0f}%.\n")
     return '\n'.join(w) + '\n'
 
