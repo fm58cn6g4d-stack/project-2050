@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-delivery`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.7.0 (2026-12-04)
+
+- **Three points from the review of #577.** (1) The agency hiring test now shows two readings of each agency's record side by side: as a percentage of its size (as before) and as staff added a year (`agency_hiring.csv`: `record_staff_sustained`, `record_staff_best_year`, the numbers already quoted in `record_basis`; `institutions.py`: `status_by_number`, `readings_agree`, `by_number` in each case). Every agency is smaller in September 2026 than when it set its record, so the readings differ; the model does not choose. The findings note has a generated table of both. (2) The delay sensitivity (`sensitivity.required_pts_by_delay`) runs to six years, not three, so the child-care figures the findings note quotes for four and six years are in `results.json`. (3) The card says the unscaled demand weights err toward flagging, and that BM-DEL-18 is partly in-sample.
+- **Results:** no existing figure moved. New: six agencies are late on either reading (HUD and USDA Rural Development not by 2040 on both; USCIS six years late by percentage, nine by number; Wage and Hour three and five; OSHA not by 2040 and five; immigration courts one year and not by 2040). The IRS is tight on both. Three verdicts depend on the reading: Social Security (late by a year; tight), CMS (tight; late by a year), FEMA (on time; tight).
+
 ## 0.6.1 (2026-12-04)
 
 - **One fix from Codex's third review of #577.** The stress and favourable cases of the economy-wide indicator took the same end of CBO's range for spending and for taxes, which partly cancel because taxes are subtracted. The stress case now pairs the high spending weights with the low tax weights, and the favourable case the reverse (`economy.py`). The weight on broad taxes also weights the spending that replaces private payments and the health swap; their net is a tax in every year, so it takes the tax side. A test holds the stress reading at or above central, and central at or above favourable, in every year.

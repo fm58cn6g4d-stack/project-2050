@@ -24,7 +24,7 @@ Role: the home Espen approved on December 3, 2026 for the evidence behind the de
 
 ## Where the model stands (all five stages built, December 4, 2026)
 
-`MOD-delivery` 0.6.1 holds every stage of the approved design. The findings and recommended plan changes are in `findings.md`; they are options for Espen and change nothing by themselves. Run the model with `python3 models/tools/delivery/delivery_run.py --print`; its card and changelog are in `models/tools/delivery/`.
+`MOD-delivery` 0.7.0 holds every stage of the approved design. The findings and recommended plan changes are in `findings.md`; they are options for Espen and change nothing by themselves. Run the model with `python3 models/tools/delivery/delivery_run.py --print`; its card and changelog are in `models/tools/delivery/`.
 
 **What would come next, if Espen wants it:** rerunning the budget model on any date Espen changes; the evidence register below; the dossier fixes listed in `findings.md`, section 6.
 

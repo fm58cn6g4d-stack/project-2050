@@ -192,6 +192,25 @@ class Institutions(unittest.TestCase):
             else:
                 self.assertFalse(a['status'].startswith('late'), k)
 
+    def test_hiring_by_number_reads_the_same_record(self):
+        """The staff-a-year reading uses the numbers the record basis quotes, and its verdict follows its own arithmetic."""
+        import re
+        for r in m.INST.hiring_rows():
+            quoted = [int(x.replace(',', '')) for x in re.findall(r'\+([\d,]+)', r['record_basis'])][:2]
+            self.assertEqual([int(r['record_staff_sustained']), int(r['record_staff_best_year'])], quoted, r['id'])
+            self.assertGreaterEqual(int(r['record_staff_best_year']), int(r['record_staff_sustained']), r['id'])
+        h = self.res['institutions']['hiring']
+        for k, a in h['agencies'].items():
+            n = a['cases']['central']['by_number']
+            self.assertEqual(a['status_by_number'].startswith('late'), n['needed_a_year'] > n['record_a_year'] + 1e-9, k)
+            late = [a['status'].startswith('late'), a['status_by_number'].startswith('late')]
+            if a['readings_agree'] == 'late under both readings':
+                self.assertEqual(late, [True, True], k)
+            self.assertEqual(k in h['depends_on_reading'], a['readings_agree'] == 'depends on the reading', k)
+        irs = _series(HIRING_DATA, 'IRS', 'On-board staff, end of September: IRS (all staff)')
+        best = max((irs[y] - irs[y - 3]) / 3 for y in irs if y - 3 in irs and y <= 2025)
+        self.assertAlmostEqual(best, float({r['id']: r for r in m.INST.hiring_rows()}['irs']['record_staff_sustained']), delta=0.5)
+
     def test_hiring_sources_exist(self):
         import re
         for r in m.INST.hiring_rows():
