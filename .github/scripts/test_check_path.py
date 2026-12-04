@@ -35,6 +35,17 @@ class RepositoryPaths(unittest.TestCase):
         self.assertEqual(mode("charter/PROGRESS.md"), "fast")
         self.assertEqual(mode("charter/STANDARDS.md"), "fast")
 
+    def test_decision_log_goes_fast(self):
+        # Every check that reads it is one the fast path runs (FAST_READERS).
+        self.assertEqual(mode("charter/decisions.md", "charter/PROGRESS.md"), "fast")
+
+    def test_fast_readers_exist_and_are_run(self):
+        with open(os.path.join(ROOT, ".github/scripts/run-checks.sh")) as f:
+            script = f.read()
+        for p in check_path.FAST_READERS:
+            self.assertTrue(os.path.exists(os.path.join(ROOT, p)), p)
+            self.assertIn(p, script, p)
+
     def test_models_go_full(self):
         self.assertEqual(mode("models/tools/goal_cost.py"), "full")
         self.assertEqual(mode("models/tools/budget/README-test-only.md"), "full")   # any file under models/
@@ -56,7 +67,6 @@ class RepositoryPaths(unittest.TestCase):
             self.assertEqual(mode(p), "full", p)
 
     def test_documents_the_full_checks_read_go_full(self):
-        self.assertEqual(mode("charter/decisions.md"), "full")       # models/bookings/test_decided_revenue.py
         self.assertEqual(mode("charter/outcomes.md"), "full")        # the account explorer
         self.assertEqual(mode("dossiers/clean-power/6-cost.md"), "full")
         self.assertEqual(mode("dossiers/foundations/fair-financing/notes/test-only-note.md"), "full")  # folder read

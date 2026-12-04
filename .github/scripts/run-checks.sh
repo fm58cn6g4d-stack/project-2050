@@ -72,6 +72,16 @@ if [[ $FAST == 1 ]]; then
   python3 models/tools/public-product/story/build_story.py --report
   echo "::endgroup::"
 
+  # The checks that read the decision log, none of which needs the rebuild, so a decisions-only PR can go fast.
+  # goal_cost.py --check reads the committed whole-federal budget: on the fast path no generated output changed.
+  # The list is FAST_READERS in check_path.py; keep the two in step.
+  echo "::group::decision log readers"
+  python3 -W ignore::ResourceWarning models/bookings/test_decided_revenue.py 2>&1 | tail -1
+  python3 -W ignore::ResourceWarning models/bookings/test_decisions_cited.py 2>&1 | tail -1
+  python3 models/tools/goal_cost.py --check --budget models/data/whole-federal-budget.csv
+  python3 -W ignore::ResourceWarning models/tools/housing/test_housing.py 2>&1 | tail -1
+  echo "::endgroup::"
+
   echo "::group::merge gate and path choice tests"
   python3 .github/scripts/test_agent_gate.py
   python3 .github/scripts/test_check_path.py
@@ -103,6 +113,7 @@ python3 -W ignore::ResourceWarning models/tools/strategic-review/test_redesign.p
 python3 models/tools/child-poverty/run_validation.py --out "${RUNNER_TEMP:-/tmp}/child-poverty-validation"
 python3 models/tools/climate-portfolio/test_packages.py
 python3 dossiers/immigration/tools/test_immigration_model.py
+python3 -W ignore::ResourceWarning models/bookings/test_decisions_cited.py   # split from test_settlement_booking.py
 python3 .github/scripts/test_agent_gate.py
 python3 .github/scripts/test_check_path.py
 echo "::endgroup::"

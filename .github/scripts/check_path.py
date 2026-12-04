@@ -14,9 +14,9 @@ A change takes the fast path only when every path it adds, edits, removes or ren
      dossiers/**/provisions.json, evidence.json, agenda/agenda.csv and library/catalog.csv all go full;
   5. no code the full path runs reads it: the file's name, or its folder (two levels or more), is not a string
      in any tracked code file outside the code the fast path itself runs (models/registry/, library/*.py,
-     .github/scripts/). That catches charter/decisions.md (read by the revenue booking tests),
-     charter/outcomes.md (the account explorer), the dossier specifications and cost chapters the booking tools
-     read, and the fair-financing notes the booking checks compare with the model.
+     .github/scripts/ and FAST_READERS). That catches charter/outcomes.md (the account explorer), the dossier
+     specifications and cost chapters the booking tools read, and the fair-financing notes the booking checks
+     compare with the model. charter/decisions.md goes fast: every check that reads it is in FAST_READERS.
 Anything else, or any error while deciding, takes the full path. The full rebuild also runs on main after each
 merge (.github/workflows/main-checks.yml), so a file this list misses is caught there, one merge later.
 
@@ -48,6 +48,14 @@ DATA_EXT = (".json", ".jsonl", ".csv", ".tsv", ".yaml", ".yml", ".toml", ".xlsx"
 CODE_EXT = (".py", ".js", ".mjs", ".cjs", ".ts", ".jsx", ".tsx", ".sh", ".bash", ".ipynb", ".r", ".R", ".jl")
 # Code the fast path runs itself: what it reads is checked there, so it does not force the full path.
 FAST_CODE = ("models/registry/", ".github/scripts/")
+# Checks outside those folders that the fast path also runs (run-checks.sh, "decision log readers"): the full
+# path's readers of charter/decisions.md, none of which needs the rebuild. Keep the two lists in step.
+FAST_READERS = (
+    "models/bookings/test_decided_revenue.py",
+    "models/bookings/test_decisions_cited.py",
+    "models/tools/goal_cost.py",
+    "models/tools/housing/test_housing.py",
+)
 FAST_CODE_TOP = ("library/",)        # only the .py files directly in library/ (the catalog and fetch tools)
 NOT_RUN = ("library/intake/",)       # uploaded originals: never executed
 LITERAL = re.compile(r'"([^"\\\n]*(?:\\.[^"\\\n]*)*)"|\'([^\'\\\n]*(?:\\.[^\'\\\n]*)*)\'')
@@ -94,7 +102,7 @@ def generated_outputs(root):
 
 
 def is_fast_code(path):
-    if path.startswith(FAST_CODE):
+    if path.startswith(FAST_CODE) or path in FAST_READERS:
         return True
     return any(path.startswith(t) and "/" not in path[len(t):] and path.endswith(".py") for t in FAST_CODE_TOP)
 
