@@ -62,8 +62,9 @@ def page(now, law, tests, account_rows, risk_rows, sz, rules):
     w(f'- **Social Security, 75 years:** {"passes" if tests["ss75"] >= 0 else "fails"} '
       f'({G.signed(tests["ss75"], ".2f")}% of taxable payroll).')
     w(f'- **A2, the take-home headline:** {tests["a2"]:.1f}% of workers in the bottom four fifths come out ahead.')
-    w(f'- **B3:** {tests["b3"]:.1f}% of working-age households without children in the bottom four fifths lose more '
-      f'than 2% of income. The goal is no more than 10% by FY2035.')
+    w(f'- **B3:** {"met" if tests["b3"] <= 10 else "not met"}; {tests["b3"]:.1f}% of working-age households without '
+      f'children in the bottom four fifths lose more than 3% of income (FY2030-39 average). The goal is no more than '
+      f'10% by FY2035.')
     w(f'- **F2:** {"met" if tests["f2"] >= 0 else "not met"}; the thinnest result of any fifth below the top in any '
       f'year is {G.signed(tests["f2"], ",.0f").replace("+", "+$").replace("−", "−$")} a year.')
     w('')
