@@ -421,11 +421,12 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--check', action='store_true', help='check the register and its links to the dossiers')
     ap.add_argument('--out', type=Path, help='write the page here')
+    ap.add_argument('--screen-out', type=Path, help='also write the one-screen page for Espen (state_of_plan.py)')
     ap.add_argument('--rules', type=Path, help='a freshly rebuilt debt-rules-of-thumb.csv')
     ap.add_argument('--budget', type=Path, help='a freshly rebuilt whole-federal-budget.csv')
     a = ap.parse_args()
     rows, a2rows = register(), a2_map()
-    cases = app_cases() if a.out else None
+    cases = app_cases() if (a.out or a.screen_out) else None
     errs = check(rows, a2rows, dossier_citations(), cases=set(cases) if cases else None)
     for e in errs:
         print('error:', e)
@@ -433,9 +434,14 @@ def main():
         print(f'Risk register: {len(rows)} risks; {len(errs)} problem(s)')
         return 1 if errs else 0
     rules = list(csv.DictReader(io.StringIO(a.rules.read_text(encoding='utf-8') if a.rules else G.read(G.RULES))))
-    now = G.booked(a.budget.read_text(encoding='utf-8') if a.budget else G.read(G.BUDGET))
+    budget_text = a.budget.read_text(encoding='utf-8') if a.budget else G.read(G.BUDGET)
+    now = G.booked(budget_text)
     sz = sizes(rows, rules, G.read(PATHS), cases)
     text = page(rows, a2rows, sz, now, G.tests(), G.read(G.TAKE_HOME))
+    if a.screen_out:
+        import state_of_plan as S
+        a.screen_out.write_text(S.page(now, S.current_law(budget_text), G.tests(), G.account(G.read(G.ACCOUNT)),
+                                       rows, sz, rules), encoding='utf-8')
     if a.out:
         a.out.write_text(text, encoding='utf-8')
         print(f'Risk register: {len(rows)} risks, {sum(1 for v in sz.values() if v["d56"] is not None)} sized; page written')

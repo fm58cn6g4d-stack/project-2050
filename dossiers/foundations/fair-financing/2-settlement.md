@@ -186,6 +186,8 @@ Memo [G8](memos/G8-later-years.md) is redrafted without a VAT and is **provision
 
 ## Part 5. Risks
 
+**Read the whole-plan risk register first** (`dossiers/foundations/risk/risk-register.md`). It is generated at every rebuild and sizes each risk against the debt goal on the plan as booked now. The figures in this part are from stage G step 7, before the December bookings and before the debt goal changed (`DEC-2026-12-03-01`); they are kept as the record of that step and as the source of two of the register's rows.
+
 Each risk alone, added to the booked package (`settlement_booking.py --report`). "Points" is the base-rate increase that would cover FY2040.
 
 | Risk | Basis | FY2040 | FY2045 | FY2056 | Points |
@@ -370,7 +372,7 @@ $B; − lowers the gap. Together $499.3B in FY2040: the three steps $313.0B, the
 | **Booked now** (G24 B, PH-3 and SS reconciliation) | **−104** | **−5** | **−20** | **200** | **84** | **42** | **−32** | **−413** | **−488** | **−619** | **−849** | **−1,072** | **85** |
 
 - **The general fund closes in FY2035 and every year from FY2039.** FY2036-38 stay short ($200.4B, $83.9B, $41.6B): the VAT is still phasing in and the deduction limits and the outside fix start in FY2037, the surtax in FY2040. The decade (FY2030-39) is $85.4B short, against $1,225.9B. From FY2040 the agenda has an incremental general-fund primary margin before interest ($413.1B in FY2040, $1,071.5B in FY2056). These are not overall federal surpluses; the whole-budget report includes interest and continuing annual borrowing.
-- **Debt** is 114.5% of GDP in FY2040, 113.4% in FY2045, 111.6% in FY2050 and **110.2% in FY2056**, above the unchanged 110% goal (G23 B, `DEC-2026-11-25-13`), against 117.8%, 121.4%, 124.5% and 129.3% in part 8.
+- **Debt, as of this step** (later bookings have moved it; today's figures are in `notes/whole-federal-budget.md` and `models/data/goals.csv`, and the goal is now under 100%, `DEC-2026-12-03-01`) is 114.5% of GDP in FY2040, 113.4% in FY2045, 111.6% in FY2050 and **110.2% in FY2056**, above the unchanged 110% goal (G23 B, `DEC-2026-11-25-13`), against 117.8%, 121.4%, 124.5% and 129.3% in part 8.
 - **The health fund and its rate path do not move. Social Security is reconciled below:** the integrated projection has no depletion through 2100 and +0.2455 actuarial points, but still fails its conservative sustainability criterion. The health contribution isn't used to fill the general fund (`DEC-2026-11-25-12`), and no Social Security payroll tax leaves the trust funds (G29 A).
 
 ### Households

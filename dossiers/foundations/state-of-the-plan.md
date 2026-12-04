@@ -1,0 +1,43 @@
+# The plan on one screen
+
+Role: where the plan stands today, for Espen (they/them): the whole budget, the debt goal, the household tests and the largest risks. Status: current; generated at every rebuild by `models/tools/state_of_plan.py`. Do not edit it. Questions waiting on Espen are on the board (`charter/PROGRESS.md`), which the lead keeps.
+
+## The whole federal budget
+
+- **Deficit:** $2,304B in FY2040, 4.3% of GDP (current law: 7.2%).
+- **Debt held by the public:** 116.0% of GDP in FY2040 and 113.5% in FY2056 (current law: 180.2% in FY2056).
+- The general fund's margin is a separate measure and not a surplus.
+
+## The debt goal: under 100% of GDP in FY2056
+
+- **Not met. The gap is 13.5 points.**
+- **What would close it:** about 0.57% of GDP a year in savings or revenue from FY2035 (about $308B in FY2040), by the rules of thumb. Starting later takes more.
+- **The debt account:** 3.25 points of FY2056 debt added since the opening figure and not yet offset, over 6 entries (`models/data/debt-account.csv`).
+
+## The other tests
+
+- **Social Security, 75 years:** passes (+0.25% of taxable payroll).
+- **A2, the take-home headline:** 81.6% of workers in the bottom four fifths come out ahead.
+- **B3:** 18.1% of working-age households without children in the bottom four fifths lose more than 2% of income. The goal is no more than 10% by FY2035.
+- **F2:** met; the thinnest result of any fifth below the top in any year is +$133 a year.
+
+## The largest risks
+
+What each would add to FY2056 debt if it happened and nothing replaced what was lost (`dossiers/foundations/risk/risk-register.md` has all of them):
+
+| Risk | FY2056 debt, points | Backup | Standing |
+| --- | ---: | --- | --- |
+| The states' payment into the health plan and long-term care is struck down | +37.5 | "Hold harmless" and conditions on other federal money | named only |
+| Interest rates run one point above CBO's path from FY2035 | +22.6 | The rate-shock watch: a projection, then a plan to Congress (5-budget-process.md 3.5) | in the law |
+| Revenue yields fall short together: the wage stack at the working elasticity and pre-2025 scores 10% low | +11.7 | None | none |
+| Health's budget cap (D2) misses: the national health budget's savings never arrive | +10.0 | The base rate steps up, by about 1.1 points to cover FY2040 (G13) | in the law |
+| The VAT (S15) and its rebate (S16) are never enacted | +8.0 | The base rate rises to about 4.5% (memo G23) | named only |
+
+- 3 of 12 risks have a backup that works without a new decision. 4 are not sized yet.
+- 3 backups land on the health contribution's base rate, which is also the largest item in A2.
+
+## Where to look next
+
+- **What governs now:** `charter/rules-in-force.md`.
+- **Try a change yourself:** the scenario app, `models/tools/budget/scenario-app/scenario-app.html`.
+- **The whole budget year by year:** `dossiers/foundations/fair-financing/notes/whole-federal-budget.md`.
