@@ -1,6 +1,6 @@
 # The states' payment: which hook for the opt-in
 
-Role: a follow-up to [`states-payment-recheck.md`](states-payment-recheck.md). It answers Espen's question of December 3 about where the opt-in redesign's condition should attach. Status: **analysis note, December 3, 2026.** It books nothing and changes no model input, provision or decision. The redesign itself is decided: an opt-in with a 10% retained share, G1 A standing at the uniform 90%, and the $771B exposure recorded (Espen, December 3: "11-14 confirmed as recommended"; the lead records the `DEC-` rows). This note compares the hooks only. Figures come from [`tools/states_payment_hooks.py`](tools/states_payment_hooks.py), which reuses the re-check's script. Legal readings marked **Judgment** are mine, not a legal opinion.
+Role: a follow-up to [`states-payment-recheck.md`](states-payment-recheck.md). It answers Espen's question of December 3 about where the opt-in redesign's condition should attach. Status: **analysis note, December 3-4, 2026; Espen's answers recorded December 4.** It books nothing and changes no model input, provision or decision. The redesign itself is decided: an opt-in with a 10% retained share, G1 A standing at the uniform 90%, and the $771B exposure recorded (Espen, December 3: "11-14 confirmed as recommended"; the lead records the `DEC-` rows). This note compares the hooks only. Figures come from [`tools/states_payment_hooks.py`](tools/states_payment_hooks.py), which reuses the re-check's script. Legal readings marked **Judgment** are mine, not a legal opinion.
 
 ## Espen's question
 
@@ -66,9 +66,9 @@ Reading it:
 - **FAM-2.08.** Make it a condition on the child care money, or drop it (the re-check's point 3).
 - **Unchanged:** HLT-7.01's entitlement for everyone outside a holdout state's Medicaid population. How holdout states' Medicaid enrollees get the plan's added benefits (for example, the plan as secondary payer) is a drafting choice for the design PR.
 
-## Recommendation (Espen chose it, December 4)
+## Recommendation, now chosen
 
-**Hook (d), the whole health-and-care takeover, as one election per state,** with the state's consent to offset written into the agreement. This is a recommendation.
+**Hook (d), the whole health-and-care takeover, as one election per state,** with the state's consent to offset written into the agreement. It was recommended here, and Espen chose it on December 4 (below).
 - It is the only hook that has firm legal ground, collects money and keeps universal access.
 - Its cost is the decided 10% retained share: about $77B in FY2040 and +3.7 points of FY2056 debt, with the offset to be named in R07-R17.
 - Hook (b) is an acceptable variant if Espen wants states to be able to join health first and long-term care later.
@@ -83,7 +83,7 @@ Espen answered both, December 4, in this note's authoring session: "go with hook
 
 ## A correction to the re-check
 
-`states-payment-recheck.md` part 4 sized the "smaller plan" fallback at 18.1% of the single plan's spending line ($4,251B in FY2040). That line is net of the federal money the plan replaces and of half the states' payment (`models/data/inputs/fiscal-years.csv`), so it is not the cost of benefits. Against the plan's gross cost, $7,345B in FY2040 (`health-cost-review.md`, the sources table), the $771B payment is about **10.5%**. The smaller-plan fallback would therefore mean cutting benefits by about a tenth, not about a fifth. No recommendation changes. (Codex review of #571.)
+The re-check's "smaller plan" fallback is now about 10.5% of the plan's gross cost, corrected in place in `states-payment-recheck.md` (part 4, row S, and the one-page summary). It had read 18.1% of a net budget line (Codex review of #571). No recommendation changes.
 
 ## What this note did not do
 
