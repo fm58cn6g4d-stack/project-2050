@@ -5834,29 +5834,798 @@
   "central_demand_share_of_labor_force_growth_2029_36": 0.626,
   "immigration_added_2036_k": 635.1
  },
+ "economy": {
+  "by_category_bn": {
+   "2029": {
+    "o_abroad": 0.0,
+    "o_bookkeeping": 0.0,
+    "o_building": 0.0,
+    "o_business": 0.0,
+    "o_people": 239.165,
+    "o_public_pay": 6.315,
+    "o_purchases": 42.06,
+    "o_replaces_private": 0.0,
+    "r_broad": 0.0,
+    "r_business": 0.0,
+    "r_health_swap": 0.0,
+    "r_high": 200.9
+   },
+   "2030": {
+    "o_abroad": 3.044,
+    "o_bookkeeping": 1.344,
+    "o_building": 146.407,
+    "o_business": 5.597,
+    "o_people": 395.447,
+    "o_public_pay": 55.338,
+    "o_purchases": 167.422,
+    "o_replaces_private": 7.308,
+    "r_broad": 51.929,
+    "r_business": 330.074,
+    "r_health_swap": 0.0,
+    "r_high": 530.743
+   },
+   "2031": {
+    "o_abroad": 6.225,
+    "o_bookkeeping": -1.28,
+    "o_building": 194.485,
+    "o_business": -50.009,
+    "o_people": 456.787,
+    "o_public_pay": 83.221,
+    "o_purchases": 189.579,
+    "o_replaces_private": 381.075,
+    "r_broad": 289.986,
+    "r_business": 383.002,
+    "r_health_swap": 325.886,
+    "r_high": 1003.481
+   },
+   "2032": {
+    "o_abroad": 9.548,
+    "o_bookkeeping": -1.573,
+    "o_building": 255.525,
+    "o_business": -64.771,
+    "o_people": 520.081,
+    "o_public_pay": 102.51,
+    "o_purchases": 256.561,
+    "o_replaces_private": 569.31,
+    "r_broad": 393.331,
+    "r_business": 396.118,
+    "r_health_swap": 451.358,
+    "r_high": 1044.669
+   },
+   "2033": {
+    "o_abroad": 9.764,
+    "o_bookkeeping": -1.618,
+    "o_building": 273.502,
+    "o_business": -72.884,
+    "o_people": 602.746,
+    "o_public_pay": 118.306,
+    "o_purchases": 324.277,
+    "o_replaces_private": 1013.819,
+    "r_broad": 555.574,
+    "r_business": 409.005,
+    "r_health_swap": 884.275,
+    "r_high": 1085.631
+   },
+   "2034": {
+    "o_abroad": 9.984,
+    "o_bookkeeping": -1.665,
+    "o_building": 288.349,
+    "o_business": -82.303,
+    "o_people": 647.998,
+    "o_public_pay": 123.445,
+    "o_purchases": 388.046,
+    "o_replaces_private": 1587.409,
+    "r_broad": 725.056,
+    "r_business": 420.236,
+    "r_health_swap": 1501.688,
+    "r_high": 1134.219
+   },
+   "2035": {
+    "o_abroad": 10.21,
+    "o_bookkeeping": -1.713,
+    "o_building": 269.146,
+    "o_business": 1.534,
+    "o_people": 774.479,
+    "o_public_pay": 124.982,
+    "o_purchases": 511.417,
+    "o_replaces_private": 2531.966,
+    "r_broad": 1010.978,
+    "r_business": 431.397,
+    "r_health_swap": 2228.21,
+    "r_high": 1182.193
+   },
+   "2036": {
+    "o_abroad": 10.441,
+    "o_bookkeeping": -1.479,
+    "o_building": 274.643,
+    "o_business": 36.275,
+    "o_people": 865.379,
+    "o_public_pay": 125.72,
+    "o_purchases": 600.266,
+    "o_replaces_private": 2911.923,
+    "r_broad": 1183.605,
+    "r_business": 449.506,
+    "r_health_swap": 2440.626,
+    "r_high": 1229.596
+   },
+   "2037": {
+    "o_abroad": 10.681,
+    "o_bookkeeping": -1.531,
+    "o_building": 265.204,
+    "o_business": 37.448,
+    "o_people": 909.402,
+    "o_public_pay": 130.364,
+    "o_purchases": 660.923,
+    "o_replaces_private": 3031.498,
+    "r_broad": 1239.138,
+    "r_business": 465.435,
+    "r_health_swap": 2570.425,
+    "r_high": 1405.28
+   },
+   "2038": {
+    "o_abroad": 10.927,
+    "o_bookkeeping": -24.493,
+    "o_building": 280.412,
+    "o_business": 49.9,
+    "o_people": 937.145,
+    "o_public_pay": 133.329,
+    "o_purchases": 692.882,
+    "o_replaces_private": 3150.352,
+    "r_broad": 1282.651,
+    "r_business": 482.373,
+    "r_health_swap": 2708.394,
+    "r_high": 1475.857
+   },
+   "2039": {
+    "o_abroad": 11.178,
+    "o_bookkeeping": -25.823,
+    "o_building": 281.331,
+    "o_business": 52.005,
+    "o_people": 974.781,
+    "o_public_pay": 134.54,
+    "o_purchases": 715.046,
+    "o_replaces_private": 3256.4,
+    "r_broad": 1328.777,
+    "r_business": 504.457,
+    "r_health_swap": 2853.943,
+    "r_high": 1548.95
+   },
+   "2040": {
+    "o_abroad": 11.435,
+    "o_bookkeeping": -1.702,
+    "o_building": 193.19,
+    "o_business": 31.376,
+    "o_people": 1012.467,
+    "o_public_pay": 133.434,
+    "o_purchases": 734.154,
+    "o_replaces_private": 3382.778,
+    "r_broad": 1471.236,
+    "r_business": 526.225,
+    "r_health_swap": 3007.644,
+    "r_high": 1759.36
+   }
+  },
+  "cases": {
+   "central": {
+    "flagged_years": {
+     "high": [],
+     "raised": [
+      2029,
+      2030
+     ]
+    },
+    "peak_impulse_year": 2030,
+    "peak_real_claim_year": 2038,
+    "years": {
+     "2029": {
+      "demand_push_pct": 0.839,
+      "excess_pct": 1.139,
+      "flag": "raised",
+      "impulse_pct": 0.839,
+      "interest_cost_of_one_point_bn": 387.522,
+      "output_gap_pct": 0.3,
+      "real_claim_bn": 38.7,
+      "real_claim_pct": 0.108,
+      "rough_inflation_pts": 0.171,
+      "rough_policy_rate_pts": 0.826,
+      "spending_push_bn": 371.519,
+      "tax_pull_bn": 70.315
+     },
+     "2030": {
+      "demand_push_pct": 1.947,
+      "excess_pct": 1.109,
+      "flag": "raised",
+      "impulse_pct": 1.109,
+      "interest_cost_of_one_point_bn": 408.832,
+      "output_gap_pct": 0.0,
+      "real_claim_bn": 295.333,
+      "real_claim_pct": 0.79,
+      "rough_inflation_pts": 0.166,
+      "rough_policy_rate_pts": 0.804,
+      "spending_push_bn": 1026.473,
+      "tax_pull_bn": 298.511
+     },
+     "2031": {
+      "demand_push_pct": 1.502,
+      "excess_pct": -0.646,
+      "flag": "low",
+      "impulse_pct": -0.446,
+      "interest_cost_of_one_point_bn": 424.634,
+      "output_gap_pct": -0.2,
+      "real_claim_bn": 373.828,
+      "real_claim_pct": 0.961,
+      "rough_inflation_pts": 0.0,
+      "rough_policy_rate_pts": 0.0,
+      "spending_push_bn": 1565.979,
+      "tax_pull_bn": 982.104
+     },
+     "2032": {
+      "demand_push_pct": 2.017,
+      "excess_pct": 0.216,
+      "flag": "low",
+      "impulse_pct": 0.516,
+      "interest_cost_of_one_point_bn": 442.716,
+      "output_gap_pct": -0.3,
+      "real_claim_bn": 491.677,
+      "real_claim_pct": 1.217,
+      "rough_inflation_pts": 0.032,
+      "rough_policy_rate_pts": 0.156,
+      "spending_push_bn": 2020.316,
+      "tax_pull_bn": 1205.078
+     },
+     "2033": {
+      "demand_push_pct": 2.175,
+      "excess_pct": -0.242,
+      "flag": "low",
+      "impulse_pct": 0.158,
+      "interest_cost_of_one_point_bn": 463.582,
+      "output_gap_pct": -0.4,
+      "real_claim_bn": 572.869,
+      "real_claim_pct": 1.365,
+      "rough_inflation_pts": 0.0,
+      "rough_policy_rate_pts": 0.0,
+      "spending_push_bn": 2670.721,
+      "tax_pull_bn": 1757.636
+     },
+     "2034": {
+      "demand_push_pct": 2.017,
+      "excess_pct": -0.658,
+      "flag": "low",
+      "impulse_pct": -0.158,
+      "interest_cost_of_one_point_bn": 482.94,
+      "output_gap_pct": -0.5,
+      "real_claim_bn": 639.873,
+      "real_claim_pct": 1.468,
+      "rough_inflation_pts": 0.0,
+      "rough_policy_rate_pts": 0.0,
+      "spending_push_bn": 3364.297,
+      "tax_pull_bn": 2485.093
+     },
+     "2035": {
+      "demand_push_pct": 2.512,
+      "excess_pct": -0.005,
+      "flag": "low",
+      "impulse_pct": 0.495,
+      "interest_cost_of_one_point_bn": 503.531,
+      "output_gap_pct": -0.5,
+      "real_claim_bn": 724.436,
+      "real_claim_pct": 1.601,
+      "rough_inflation_pts": 0.0,
+      "rough_policy_rate_pts": 0.0,
+      "spending_push_bn": 4551.663,
+      "tax_pull_bn": 3415.316
+     },
+     "2036": {
+      "demand_push_pct": 2.926,
+      "excess_pct": -0.086,
+      "flag": "low",
+      "impulse_pct": 0.414,
+      "interest_cost_of_one_point_bn": 528.822,
+      "output_gap_pct": -0.5,
+      "real_claim_bn": 800.503,
+      "real_claim_pct": 1.705,
+      "rough_inflation_pts": 0.0,
+      "rough_policy_rate_pts": 0.0,
+      "spending_push_bn": 5155.724,
+      "tax_pull_bn": 3782.068
+     },
+     "2037": {
+      "demand_push_pct": 2.855,
+      "excess_pct": -0.571,
+      "flag": "low",
+      "impulse_pct": -0.071,
+      "interest_cost_of_one_point_bn": 553.799,
+      "output_gap_pct": -0.5,
+      "real_claim_bn": 845.193,
+      "real_claim_pct": 1.735,
+      "rough_inflation_pts": 0.0,
+      "rough_policy_rate_pts": 0.0,
+      "spending_push_bn": 5404.285,
+      "tax_pull_bn": 4013.541
+     },
+     "2038": {
+      "demand_push_pct": 2.8,
+      "excess_pct": -0.555,
+      "flag": "low",
+      "impulse_pct": -0.055,
+      "interest_cost_of_one_point_bn": 579.538,
+      "output_gap_pct": -0.5,
+      "real_claim_bn": 885.298,
+      "real_claim_pct": 1.751,
+      "rough_inflation_pts": 0.0,
+      "rough_policy_rate_pts": 0.0,
+      "spending_push_bn": 5620.58,
+      "tax_pull_bn": 4204.965
+     },
+     "2039": {
+      "demand_push_pct": 2.654,
+      "excess_pct": -0.646,
+      "flag": "low",
+      "impulse_pct": -0.146,
+      "interest_cost_of_one_point_bn": 605.549,
+      "output_gap_pct": -0.5,
+      "real_claim_bn": 904.734,
+      "real_claim_pct": 1.725,
+      "rough_inflation_pts": 0.0,
+      "rough_policy_rate_pts": 0.0,
+      "spending_push_bn": 5799.747,
+      "tax_pull_bn": 4407.472
+     },
+     "2040": {
+      "demand_push_pct": 2.052,
+      "excess_pct": -1.102,
+      "flag": "low",
+      "impulse_pct": -0.602,
+      "interest_cost_of_one_point_bn": 628.585,
+      "output_gap_pct": -0.5,
+      "real_claim_bn": 848.623,
+      "real_claim_pct": 1.559,
+      "rough_inflation_pts": 0.0,
+      "rough_policy_rate_pts": 0.0,
+      "spending_push_bn": 5868.889,
+      "tax_pull_bn": 4752.013
+     }
+    }
+   },
+   "favourable": {
+    "flagged_years": {
+     "high": [],
+     "raised": []
+    },
+    "peak_impulse_year": 2030,
+    "peak_real_claim_year": 2038,
+    "years": {
+     "2029": {
+      "demand_push_pct": 0.278,
+      "excess_pct": 0.578,
+      "flag": "low",
+      "impulse_pct": 0.278,
+      "interest_cost_of_one_point_bn": 387.522,
+      "output_gap_pct": 0.3,
+      "real_claim_bn": 29.025,
+      "real_claim_pct": 0.081,
+      "rough_inflation_pts": 0.017,
+      "rough_policy_rate_pts": 0.315,
+      "spending_push_bn": 119.853,
+      "tax_pull_bn": 20.09
+     },
+     "2030": {
+      "demand_push_pct": 0.7,
+      "excess_pct": 0.422,
+      "flag": "low",
+      "impulse_pct": 0.422,
+      "interest_cost_of_one_point_bn": 408.832,
+      "output_gap_pct": 0.0,
+      "real_claim_bn": 221.5,
+      "real_claim_pct": 0.593,
+      "rough_inflation_pts": 0.013,
+      "rough_policy_rate_pts": 0.23,
+      "spending_push_bn": 330.314,
+      "tax_pull_bn": 68.653
+     },
+     "2031": {
+      "demand_push_pct": 0.582,
+      "excess_pct": -0.318,
+      "flag": "low",
+      "impulse_pct": -0.118,
+      "interest_cost_of_one_point_bn": 424.634,
+      "output_gap_pct": -0.2,
+      "real_claim_bn": 280.371,
+      "real_claim_pct": 0.721,
+      "rough_inflation_pts": 0.0,
+      "rough_policy_rate_pts": 0.0,
+      "spending_push_bn": 511.231,
+      "tax_pull_bn": 285.11
+     },
+     "2032": {
+      "demand_push_pct": 0.749,
+      "excess_pct": -0.132,
+      "flag": "low",
+      "impulse_pct": 0.168,
+      "interest_cost_of_one_point_bn": 442.716,
+      "output_gap_pct": -0.3,
+      "real_claim_bn": 368.758,
+      "real_claim_pct": 0.913,
+      "rough_inflation_pts": 0.0,
+      "rough_policy_rate_pts": 0.0,
+      "spending_push_bn": 660.571,
+      "tax_pull_bn": 357.874
+     },
+     "2033": {
+      "demand_push_pct": 0.799,
+      "excess_pct": -0.35,
+      "flag": "low",
+      "impulse_pct": 0.05,
+      "interest_cost_of_one_point_bn": 463.582,
+      "output_gap_pct": -0.4,
+      "real_claim_bn": 429.651,
+      "real_claim_pct": 1.024,
+      "rough_inflation_pts": 0.0,
+      "rough_policy_rate_pts": 0.0,
+      "spending_push_bn": 875.937,
+      "tax_pull_bn": 540.518
+     },
+     "2034": {
+      "demand_push_pct": 0.746,
+      "excess_pct": -0.553,
+      "flag": "low",
+      "impulse_pct": -0.053,
+      "interest_cost_of_one_point_bn": 482.94,
+      "output_gap_pct": -0.5,
+      "real_claim_bn": 479.905,
+      "real_claim_pct": 1.101,
+      "rough_inflation_pts": 0.0,
+      "rough_policy_rate_pts": 0.0,
+      "spending_push_bn": 1106.508,
+      "tax_pull_bn": 781.445
+     },
+     "2035": {
+      "demand_push_pct": 0.896,
+      "excess_pct": -0.35,
+      "flag": "low",
+      "impulse_pct": 0.15,
+      "interest_cost_of_one_point_bn": 503.531,
+      "output_gap_pct": -0.5,
+      "real_claim_bn": 543.327,
+      "real_claim_pct": 1.201,
+      "rough_inflation_pts": 0.0,
+      "rough_policy_rate_pts": 0.0,
+      "spending_push_bn": 1495.239,
+      "tax_pull_bn": 1089.976
+     },
+     "2036": {
+      "demand_push_pct": 1.027,
+      "excess_pct": -0.368,
+      "flag": "low",
+      "impulse_pct": 0.132,
+      "interest_cost_of_one_point_bn": 528.822,
+      "output_gap_pct": -0.5,
+      "real_claim_bn": 600.377,
+      "real_claim_pct": 1.279,
+      "rough_inflation_pts": 0.0,
+      "rough_policy_rate_pts": 0.0,
+      "spending_push_bn": 1692.578,
+      "tax_pull_bn": 1210.229
+     },
+     "2037": {
+      "demand_push_pct": 1.009,
+      "excess_pct": -0.518,
+      "flag": "low",
+      "impulse_pct": -0.018,
+      "interest_cost_of_one_point_bn": 553.799,
+      "output_gap_pct": -0.5,
+      "real_claim_bn": 633.895,
+      "real_claim_pct": 1.301,
+      "rough_inflation_pts": 0.0,
+      "rough_policy_rate_pts": 0.0,
+      "spending_push_bn": 1774.935,
+      "tax_pull_bn": 1283.397
+     },
+     "2038": {
+      "demand_push_pct": 0.99,
+      "excess_pct": -0.519,
+      "flag": "low",
+      "impulse_pct": -0.019,
+      "interest_cost_of_one_point_bn": 579.538,
+      "output_gap_pct": -0.5,
+      "real_claim_bn": 663.974,
+      "real_claim_pct": 1.313,
+      "rough_inflation_pts": 0.0,
+      "rough_policy_rate_pts": 0.0,
+      "spending_push_bn": 1845.234,
+      "tax_pull_bn": 1344.899
+     },
+     "2039": {
+      "demand_push_pct": 0.943,
+      "excess_pct": -0.547,
+      "flag": "low",
+      "impulse_pct": -0.047,
+      "interest_cost_of_one_point_bn": 605.549,
+      "output_gap_pct": -0.5,
+      "real_claim_bn": 678.551,
+      "real_claim_pct": 1.294,
+      "rough_inflation_pts": 0.0,
+      "rough_policy_rate_pts": 0.0,
+      "spending_push_bn": 1904.158,
+      "tax_pull_bn": 1409.711
+     },
+     "2040": {
+      "demand_push_pct": 0.756,
+      "excess_pct": -0.687,
+      "flag": "low",
+      "impulse_pct": -0.187,
+      "interest_cost_of_one_point_bn": 628.585,
+      "output_gap_pct": -0.5,
+      "real_claim_bn": 636.467,
+      "real_claim_pct": 1.169,
+      "rough_inflation_pts": 0.0,
+      "rough_policy_rate_pts": 0.0,
+      "spending_push_bn": 1930.891,
+      "tax_pull_bn": 1519.6
+     }
+    }
+   },
+   "stress": {
+    "flagged_years": {
+     "high": [],
+     "raised": [
+      2029,
+      2030
+     ]
+    },
+    "peak_impulse_year": 2030,
+    "peak_real_claim_year": 2038,
+    "years": {
+     "2029": {
+      "demand_push_pct": 1.4,
+      "excess_pct": 1.7,
+      "flag": "raised",
+      "impulse_pct": 1.4,
+      "interest_cost_of_one_point_bn": 387.522,
+      "output_gap_pct": 0.3,
+      "real_claim_bn": 48.375,
+      "real_claim_pct": 0.135,
+      "rough_inflation_pts": 0.425,
+      "rough_policy_rate_pts": 1.487,
+      "spending_push_bn": 623.184,
+      "tax_pull_bn": 120.54
+     },
+     "2030": {
+      "demand_push_pct": 3.195,
+      "excess_pct": 1.795,
+      "flag": "raised",
+      "impulse_pct": 1.795,
+      "interest_cost_of_one_point_bn": 408.832,
+      "output_gap_pct": 0.0,
+      "real_claim_bn": 369.166,
+      "real_claim_pct": 0.988,
+      "rough_inflation_pts": 0.449,
+      "rough_policy_rate_pts": 1.571,
+      "spending_push_bn": 1722.632,
+      "tax_pull_bn": 528.368
+     },
+     "2031": {
+      "demand_push_pct": 2.422,
+      "excess_pct": -0.973,
+      "flag": "low",
+      "impulse_pct": -0.773,
+      "interest_cost_of_one_point_bn": 424.634,
+      "output_gap_pct": -0.2,
+      "real_claim_bn": 467.285,
+      "real_claim_pct": 1.202,
+      "rough_inflation_pts": 0.0,
+      "rough_policy_rate_pts": 0.0,
+      "spending_push_bn": 2620.727,
+      "tax_pull_bn": 1679.097
+     },
+     "2032": {
+      "demand_push_pct": 3.286,
+      "excess_pct": 0.564,
+      "flag": "low",
+      "impulse_pct": 0.864,
+      "interest_cost_of_one_point_bn": 442.716,
+      "output_gap_pct": -0.3,
+      "real_claim_bn": 614.596,
+      "real_claim_pct": 1.521,
+      "rough_inflation_pts": 0.141,
+      "rough_policy_rate_pts": 0.493,
+      "spending_push_bn": 3380.061,
+      "tax_pull_bn": 2052.283
+     },
+     "2033": {
+      "demand_push_pct": 3.552,
+      "excess_pct": -0.134,
+      "flag": "low",
+      "impulse_pct": 0.266,
+      "interest_cost_of_one_point_bn": 463.582,
+      "output_gap_pct": -0.4,
+      "real_claim_bn": 716.086,
+      "real_claim_pct": 1.706,
+      "rough_inflation_pts": 0.0,
+      "rough_policy_rate_pts": 0.0,
+      "spending_push_bn": 4465.506,
+      "tax_pull_bn": 2974.754
+     },
+     "2034": {
+      "demand_push_pct": 3.289,
+      "excess_pct": -0.763,
+      "flag": "low",
+      "impulse_pct": -0.263,
+      "interest_cost_of_one_point_bn": 482.94,
+      "output_gap_pct": -0.5,
+      "real_claim_bn": 799.841,
+      "real_claim_pct": 1.835,
+      "rough_inflation_pts": 0.0,
+      "rough_policy_rate_pts": 0.0,
+      "spending_push_bn": 5622.087,
+      "tax_pull_bn": 4188.742
+     },
+     "2035": {
+      "demand_push_pct": 4.128,
+      "excess_pct": 0.339,
+      "flag": "low",
+      "impulse_pct": 0.839,
+      "interest_cost_of_one_point_bn": 503.531,
+      "output_gap_pct": -0.5,
+      "real_claim_bn": 905.544,
+      "real_claim_pct": 2.002,
+      "rough_inflation_pts": 0.085,
+      "rough_policy_rate_pts": 0.297,
+      "spending_push_bn": 7608.087,
+      "tax_pull_bn": 5740.656
+     },
+     "2036": {
+      "demand_push_pct": 4.825,
+      "excess_pct": 0.196,
+      "flag": "low",
+      "impulse_pct": 0.696,
+      "interest_cost_of_one_point_bn": 528.822,
+      "output_gap_pct": -0.5,
+      "real_claim_bn": 1000.628,
+      "real_claim_pct": 2.131,
+      "rough_inflation_pts": 0.049,
+      "rough_policy_rate_pts": 0.172,
+      "spending_push_bn": 8618.869,
+      "tax_pull_bn": 6353.907
+     },
+     "2037": {
+      "demand_push_pct": 4.701,
+      "excess_pct": -0.624,
+      "flag": "low",
+      "impulse_pct": -0.124,
+      "interest_cost_of_one_point_bn": 553.799,
+      "output_gap_pct": -0.5,
+      "real_claim_bn": 1056.491,
+      "real_claim_pct": 2.169,
+      "rough_inflation_pts": 0.0,
+      "rough_policy_rate_pts": 0.0,
+      "spending_push_bn": 9033.636,
+      "tax_pull_bn": 6743.685
+     },
+     "2038": {
+      "demand_push_pct": 4.611,
+      "excess_pct": -0.59,
+      "flag": "low",
+      "impulse_pct": -0.09,
+      "interest_cost_of_one_point_bn": 579.538,
+      "output_gap_pct": -0.5,
+      "real_claim_bn": 1106.623,
+      "real_claim_pct": 2.189,
+      "rough_inflation_pts": 0.0,
+      "rough_policy_rate_pts": 0.0,
+      "spending_push_bn": 9395.926,
+      "tax_pull_bn": 7065.031
+     },
+     "2039": {
+      "demand_push_pct": 4.366,
+      "excess_pct": -0.745,
+      "flag": "low",
+      "impulse_pct": -0.245,
+      "interest_cost_of_one_point_bn": 605.549,
+      "output_gap_pct": -0.5,
+      "real_claim_bn": 1130.918,
+      "real_claim_pct": 2.156,
+      "rough_inflation_pts": 0.0,
+      "rough_policy_rate_pts": 0.0,
+      "spending_push_bn": 9695.337,
+      "tax_pull_bn": 7405.233
+     },
+     "2040": {
+      "demand_push_pct": 3.348,
+      "excess_pct": -1.518,
+      "flag": "low",
+      "impulse_pct": -1.018,
+      "interest_cost_of_one_point_bn": 628.585,
+      "output_gap_pct": -0.5,
+      "real_claim_bn": 1060.778,
+      "real_claim_pct": 1.949,
+      "rough_inflation_pts": 0.0,
+      "rough_policy_rate_pts": 0.0,
+      "spending_push_bn": 9806.888,
+      "tax_pull_bn": 7984.426
+     }
+    }
+   }
+  },
+  "output_gap_pct": {
+   "2029": 0.3,
+   "2030": 0.0,
+   "2031": -0.2,
+   "2032": -0.3,
+   "2033": -0.4,
+   "2034": -0.5,
+   "2035": -0.5,
+   "2036": -0.5,
+   "2037": -0.5,
+   "2038": -0.5,
+   "2039": -0.5,
+   "2040": -0.5
+  },
+  "potential_output_bn": {
+   "2029": 35913.6,
+   "2030": 37380.2,
+   "2031": 38881.1,
+   "2032": 40409.7,
+   "2033": 41974.7,
+   "2034": 43582.1,
+   "2035": 45236.4,
+   "2036": 46946.7,
+   "2037": 48716.583,
+   "2038": 50554.774,
+   "2039": 52458.291,
+   "2040": 54439.196
+  },
+  "vat_price_step": {
+   "first_year": 2035,
+   "net_receipts_bn": {
+    "2029": 0,
+    "2030": 0,
+    "2031": 0,
+    "2032": 0,
+    "2033": 0,
+    "2034": 0,
+    "2035": 108.053,
+    "2036": 224.272,
+    "2037": 232.726,
+    "2038": 241.507,
+    "2039": 250.601,
+    "2040": 260.064
+   },
+   "note": "the tax collected before the income and payroll offset, as a share of consumer spending, if all of it is passed on to prices; a one-time step spread over the phase-in, not a lasting rise in inflation",
+   "price_level_pct": {
+    "central": 0.929,
+    "favourable": 0.903,
+    "stress": 1.053
+   }
+  }
+ },
  "header": {
-  "baseline_vintage": "BLS Employment Projections 2025-35 by occupation (SRC-3330), extended to 2040 at the same rate; CBO's February 2026 labor force (ten-year projections to 2036, long-term levels after); the immigration model's added labor force (MOD-immigration, its labor-market module, not booked); the plan's build above current law from the energy, housing and transportation models as read on December 3, 2026 (build_paths.csv); agency staff from OPM's September 2026 files; the dossiers' delivery sections as they stood on December 3, 2026 (change_events.csv)",
+  "baseline_vintage": "BLS Employment Projections 2025-35 by occupation (SRC-3330), extended to 2040 at the same rate; CBO's February 2026 labor force (ten-year projections to 2036, long-term levels after); the immigration model's added labor force (MOD-immigration, its labor-market module, not booked); the plan's build above current law from the energy, housing and transportation models as read on December 3, 2026 (build_paths.csv); agency staff from OPM's September 2026 files; the dossiers' delivery sections as they stood on December 3, 2026 (change_events.csv); the budget model's case mixed as committed (legacy/sources/recovery-budget-audit.csv, models/data/whole-federal-budget.csv)",
   "code": {
    "dossiers/care/tools/workforce_demand.py": "7d89888bfb8187509670564bbb0d3773b801577b59c469e1e69843ece584f9a2",
    "models/tools/delivery/build_paths.py": "d88befe2e97aca2cba98da5eb2d75c1121408bdb05a3b6668f9f78c98eb3a3cd",
-   "models/tools/delivery/delivery_model.py": "c6bb3b9e8de4f5501f5f469ec535a334472b29356747f67b6a08d3e904b2d4ba",
-   "models/tools/delivery/delivery_run.py": "f5d770b2c2b1ef81beb05f8e263bc6a819b3104e9398039a9f224060d8a863ef",
+   "models/tools/delivery/delivery_model.py": "3047c8168e53d6cba495686dedeb5ecd1653e6e4ed91740bdedbdd11e853408a",
+   "models/tools/delivery/delivery_run.py": "92af66df2dbb3631f1cac6d08ac44b1696a076fada3fc4bd02be182522810798",
+   "models/tools/delivery/economy.py": "331c3441e227fbe1b5b02137f04af999d2795ebde62251980d2c3a0b3b54d6ab",
    "models/tools/delivery/institutions.py": "80429b3a9653e75688011d4bb8ed62262f6558020a6154d28908e9dd902b679a"
   },
   "commit": null,
   "disclaimer": "Project 2050 analysis of the evidence: not an official score or a benefit determination. It never stands in for a CBO or JCT estimate or for an agency's decision on an individual case.",
   "inputs": {
+   "legacy/sources/recovery-budget-audit.csv": "6421f5e6e08b0f841fa8fe663e8b384c97557f4a76b506ee81892464f2e3c8a7",
    "models/data/cbo/economic_economic_projections_fiscal_2026-02.csv": "b157c22a34225d153c4182e701163db837bc5129850b4375b2b01015a1833d87",
    "models/data/cbo/economic_long_term_economic_levels_2026-02.csv": "94f7ccc10117dd72407129b1a33e903ff0e9c0b8c78d81639dc53261ff7205fe",
+   "models/data/whole-federal-budget.csv": "9937b0fdede50cf537fbd530401495e5fa59f6c41ba2119d0d67337665e0473e",
    "models/tools/delivery/agency_hiring.csv": "04bbe3bdbcf31da69f3233613e36730673b876eded7c157995a30e42b1263d19",
    "models/tools/delivery/build_paths.csv": "c7cb2f6c1d75d9ba4c8ecb499522b1f5ec40092584075c1b0187f676d6349a7b",
    "models/tools/delivery/change_events.csv": "28f2d6e9fd801c72dfeec8f3743579ab46e9f7d63e4f6e1fbe487d599244e862",
-   "models/tools/delivery/parameters.csv": "658a9e13500fcf0af71fcd4ab0e677ac2829e9b80f46294991548d34b7738721",
+   "models/tools/delivery/parameters.csv": "73b65f7a73b86e0ca385170354438f3e4a1f90f2da01e75ffe21dedb09d3d2cb",
    "models/tools/delivery/physical_limits.csv": "ade42fbc4b226599b606361b5fcef8e8d91d30fa5b94d8abc43f6f2b8dfdc99f",
+   "models/tools/delivery/spending_sort.csv": "0de1b9732d09e225534734d4db6ba9d1f1e536b7f3771f4f468895c4a99e9c34",
    "models/tools/immigration/results.json": "897a1e4bc383be8106aa2280333cd4e08993f74a57730fa6ba75f8f0c43af044"
   },
   "model_id": "MOD-delivery",
-  "model_version": "0.3.0",
+  "model_version": "0.4.0",
   "price_basis": "not applicable (counts of workers)",
   "scenarios": [
    "central",
@@ -5864,10 +6633,10 @@
    "stress"
   ],
   "schema": "p2050-results/1",
-  "scoring_convention": "not a budget score: a count of workers needed against workers the country can plausibly add; no wage, price or macroeconomic feedback is solved for; price pressure is a three-level flag, not a forecast",
+  "scoring_convention": "not a budget score: a count of workers needed against workers the country can plausibly add; no wage, price or macroeconomic feedback is solved for; price pressure is a three-level flag, not a forecast; the economy-wide indicators are bounded readings against CBO's output gap, not a macroeconomic model, and book nothing",
   "status": "exploratory",
   "uncertainty": "bounds, not probability intervals: favourable runs low demand with the high growth ceiling, stress runs high demand with the low ceiling; the growth ceilings are judgments informed by history and are the most arguable inputs",
-  "units": "thousands of workers (people employed, not full-time equivalents) by calendar year 2029-2040; the labor force in millions; growth and ceilings in percentage points a year above the BLS baseline; agency staff as people on board at the end of a fiscal year; changes as counts by calendar year; physical limits in each item's own unit",
+  "units": "thousands of workers (people employed, not full-time equivalents) by calendar year 2029-2040; the labor force in millions; growth and ceilings in percentage points a year above the BLS baseline; agency staff as people on board at the end of a fiscal year; changes as counts by calendar year; physical limits in each item's own unit; the economy-wide indicators in percent of potential output and $ billion by fiscal year, nominal",
   "year_type": "calendar"
  },
  "initiatives": [
@@ -11913,6 +12682,762 @@
     2039,
     2040
    ]
+  }
+ },
+ "price_table": {
+  "child_care": {
+   "bears": "the federal budget and parents who still pay fees",
+   "cases": {
+    "central": {
+     "booked_outlays_exposed_bn": 1208.785,
+     "flagged_years_count": 11,
+     "high_years": [
+      2031,
+      2032,
+      2033,
+      2034,
+      2035
+     ],
+     "raised_years": [
+      2030,
+      2036,
+      2037,
+      2038,
+      2039,
+      2040
+     ],
+     "rough_added_cost_bn": {
+      "high": 483.514,
+      "low": 120.879
+     },
+     "years": {
+      "2029": "low",
+      "2030": "raised",
+      "2031": "high",
+      "2032": "high",
+      "2033": "high",
+      "2034": "high",
+      "2035": "high",
+      "2036": "raised",
+      "2037": "raised",
+      "2038": "raised",
+      "2039": "raised",
+      "2040": "raised"
+     }
+    },
+    "favourable": {
+     "booked_outlays_exposed_bn": 722.118,
+     "flagged_years_count": 7,
+     "high_years": [],
+     "raised_years": [
+      2031,
+      2032,
+      2033,
+      2034,
+      2035,
+      2036,
+      2037
+     ],
+     "rough_added_cost_bn": {
+      "high": 288.847,
+      "low": 72.212
+     },
+     "years": {
+      "2029": "low",
+      "2030": "low",
+      "2031": "raised",
+      "2032": "raised",
+      "2033": "raised",
+      "2034": "raised",
+      "2035": "raised",
+      "2036": "raised",
+      "2037": "raised",
+      "2038": "low",
+      "2039": "low",
+      "2040": "low"
+     }
+    },
+    "stress": {
+     "booked_outlays_exposed_bn": 1208.785,
+     "flagged_years_count": 11,
+     "high_years": [
+      2030,
+      2031,
+      2032,
+      2033,
+      2034,
+      2035,
+      2036,
+      2037,
+      2038,
+      2039
+     ],
+     "raised_years": [
+      2040
+     ],
+     "rough_added_cost_bn": {
+      "high": 483.514,
+      "low": 120.879
+     },
+     "years": {
+      "2029": "low",
+      "2030": "high",
+      "2031": "high",
+      "2032": "high",
+      "2033": "high",
+      "2034": "high",
+      "2035": "high",
+      "2036": "high",
+      "2037": "high",
+      "2038": "high",
+      "2039": "high",
+      "2040": "raised"
+     }
+    }
+   },
+   "lines": [
+    "FAM-2"
+   ],
+   "not_sized": [],
+   "premium_pct": {
+    "high": 40.0,
+    "low": 10.0
+   },
+   "sector": "Child care and pre-K pay and fees"
+  },
+  "clinical": {
+   "bears": "the federal budget (the single plan pays providers)",
+   "cases": {
+    "central": {
+     "booked_outlays_exposed_bn": 3002.831,
+     "flagged_years_count": 7,
+     "high_years": [],
+     "raised_years": [
+      2031,
+      2033,
+      2034,
+      2035,
+      2036,
+      2037,
+      2038
+     ],
+     "rough_added_cost_bn": {
+      "high": 300.283,
+      "low": 0.0
+     },
+     "years": {
+      "2029": "low",
+      "2030": "low",
+      "2031": "raised",
+      "2032": "low",
+      "2033": "raised",
+      "2034": "raised",
+      "2035": "raised",
+      "2036": "raised",
+      "2037": "raised",
+      "2038": "raised",
+      "2039": "low",
+      "2040": "low"
+     }
+    },
+    "favourable": {
+     "booked_outlays_exposed_bn": 0.0,
+     "flagged_years_count": 0,
+     "high_years": [],
+     "raised_years": [],
+     "rough_added_cost_bn": {
+      "high": 0.0,
+      "low": 0.0
+     },
+     "years": {
+      "2029": "low",
+      "2030": "low",
+      "2031": "low",
+      "2032": "low",
+      "2033": "low",
+      "2034": "low",
+      "2035": "low",
+      "2036": "low",
+      "2037": "low",
+      "2038": "low",
+      "2039": "low",
+      "2040": "low"
+     }
+    },
+    "stress": {
+     "booked_outlays_exposed_bn": 4494.028,
+     "flagged_years_count": 10,
+     "high_years": [],
+     "raised_years": [
+      2031,
+      2032,
+      2033,
+      2034,
+      2035,
+      2036,
+      2037,
+      2038,
+      2039,
+      2040
+     ],
+     "rough_added_cost_bn": {
+      "high": 449.403,
+      "low": 0.0
+     },
+     "years": {
+      "2029": "low",
+      "2030": "low",
+      "2031": "raised",
+      "2032": "raised",
+      "2033": "raised",
+      "2034": "raised",
+      "2035": "raised",
+      "2036": "raised",
+      "2037": "raised",
+      "2038": "raised",
+      "2039": "raised",
+      "2040": "raised"
+     }
+    }
+   },
+   "lines": [
+    "HLT-7"
+   ],
+   "not_sized": [],
+   "premium_pct": {
+    "high": 10.0,
+    "low": 0.0
+   },
+   "sector": "Nurses' and physicians' pay"
+  },
+  "construction": {
+   "bears": "the federal budget and private builders and home buyers",
+   "cases": {
+    "central": {
+     "booked_outlays_exposed_bn": 530.914,
+     "flagged_years_count": 6,
+     "high_years": [],
+     "raised_years": [
+      2030,
+      2031,
+      2032,
+      2033,
+      2034,
+      2035
+     ],
+     "rough_added_cost_bn": {
+      "high": 265.457,
+      "low": 53.091
+     },
+     "years": {
+      "2029": "low",
+      "2030": "raised",
+      "2031": "raised",
+      "2032": "raised",
+      "2033": "raised",
+      "2034": "raised",
+      "2035": "raised",
+      "2036": "low",
+      "2037": "low",
+      "2038": "low",
+      "2039": "low",
+      "2040": "low"
+     }
+    },
+    "favourable": {
+     "booked_outlays_exposed_bn": 0.0,
+     "flagged_years_count": 0,
+     "high_years": [],
+     "raised_years": [],
+     "rough_added_cost_bn": {
+      "high": 0.0,
+      "low": 0.0
+     },
+     "years": {
+      "2029": "low",
+      "2030": "low",
+      "2031": "low",
+      "2032": "low",
+      "2033": "low",
+      "2034": "low",
+      "2035": "low",
+      "2036": "low",
+      "2037": "low",
+      "2038": "low",
+      "2039": "low",
+      "2040": "low"
+     }
+    },
+    "stress": {
+     "booked_outlays_exposed_bn": 838.914,
+     "flagged_years_count": 10,
+     "high_years": [
+      2030,
+      2031,
+      2032
+     ],
+     "raised_years": [
+      2033,
+      2034,
+      2035,
+      2036,
+      2037,
+      2038,
+      2039
+     ],
+     "rough_added_cost_bn": {
+      "high": 419.457,
+      "low": 83.891
+     },
+     "years": {
+      "2029": "low",
+      "2030": "high",
+      "2031": "high",
+      "2032": "high",
+      "2033": "raised",
+      "2034": "raised",
+      "2035": "raised",
+      "2036": "raised",
+      "2037": "raised",
+      "2038": "raised",
+      "2039": "raised",
+      "2040": "low"
+     }
+    }
+   },
+   "lines": [
+    "MOV-29",
+    "MOV-30",
+    "MOV-31",
+    "CLI-10",
+    "CLI-10G",
+    "CLI-7K",
+    "DEM-17"
+   ],
+   "not_sized": [],
+   "premium_pct": {
+    "high": 50.0,
+    "low": 10.0
+   },
+   "sector": "Construction costs: homes, transportation, power plants and lines"
+  },
+  "economy_wide": {
+   "bears": "households (prices) and the federal budget (interest on the debt)",
+   "cases": {
+    "central": {
+     "high_years": [],
+     "raised_years": [
+      2029,
+      2030
+     ],
+     "years": {
+      "2029": "raised",
+      "2030": "raised",
+      "2031": "low",
+      "2032": "low",
+      "2033": "low",
+      "2034": "low",
+      "2035": "low",
+      "2036": "low",
+      "2037": "low",
+      "2038": "low",
+      "2039": "low",
+      "2040": "low"
+     }
+    },
+    "favourable": {
+     "high_years": [],
+     "raised_years": [],
+     "years": {
+      "2029": "low",
+      "2030": "low",
+      "2031": "low",
+      "2032": "low",
+      "2033": "low",
+      "2034": "low",
+      "2035": "low",
+      "2036": "low",
+      "2037": "low",
+      "2038": "low",
+      "2039": "low",
+      "2040": "low"
+     }
+    },
+    "stress": {
+     "high_years": [],
+     "raised_years": [
+      2029,
+      2030
+     ],
+     "years": {
+      "2029": "raised",
+      "2030": "raised",
+      "2031": "low",
+      "2032": "low",
+      "2033": "low",
+      "2034": "low",
+      "2035": "low",
+      "2036": "low",
+      "2037": "low",
+      "2038": "low",
+      "2039": "low",
+      "2040": "low"
+     }
+    }
+   },
+   "lines": [],
+   "sector": "Prices in general, and interest rates"
+  },
+  "grid_equipment": {
+   "bears": "electricity customers, and the federal budget through the clean-energy credits",
+   "cases": {
+    "central": {
+     "booked_outlays_exposed_bn": 325.178,
+     "flagged_years_count": 11,
+     "high_years": [
+      2030,
+      2031,
+      2032,
+      2033,
+      2034,
+      2035,
+      2036,
+      2037,
+      2038,
+      2039,
+      2040
+     ],
+     "raised_years": [],
+     "rough_added_cost_bn": {
+      "high": 195.107,
+      "low": 65.036
+     },
+     "years": {
+      "2029": "low",
+      "2030": "high",
+      "2031": "high",
+      "2032": "high",
+      "2033": "high",
+      "2034": "high",
+      "2035": "high",
+      "2036": "high",
+      "2037": "high",
+      "2038": "high",
+      "2039": "high",
+      "2040": "high"
+     }
+    },
+    "favourable": {
+     "booked_outlays_exposed_bn": 325.178,
+     "flagged_years_count": 11,
+     "high_years": [
+      2030,
+      2031,
+      2032,
+      2033,
+      2034,
+      2035,
+      2036,
+      2037,
+      2038,
+      2039,
+      2040
+     ],
+     "raised_years": [],
+     "rough_added_cost_bn": {
+      "high": 195.107,
+      "low": 65.036
+     },
+     "years": {
+      "2029": "low",
+      "2030": "high",
+      "2031": "high",
+      "2032": "high",
+      "2033": "high",
+      "2034": "high",
+      "2035": "high",
+      "2036": "high",
+      "2037": "high",
+      "2038": "high",
+      "2039": "high",
+      "2040": "high"
+     }
+    },
+    "stress": {
+     "booked_outlays_exposed_bn": 325.178,
+     "flagged_years_count": 11,
+     "high_years": [
+      2030,
+      2031,
+      2032,
+      2033,
+      2034,
+      2035,
+      2036,
+      2037,
+      2038,
+      2039,
+      2040
+     ],
+     "raised_years": [],
+     "rough_added_cost_bn": {
+      "high": 195.107,
+      "low": 65.036
+     },
+     "years": {
+      "2029": "low",
+      "2030": "high",
+      "2031": "high",
+      "2032": "high",
+      "2033": "high",
+      "2034": "high",
+      "2035": "high",
+      "2036": "high",
+      "2037": "high",
+      "2038": "high",
+      "2039": "high",
+      "2040": "high"
+     }
+    }
+   },
+   "lines": [
+    "CLI-1",
+    "CLI-5"
+   ],
+   "not_sized": [
+    "Large power transformers"
+   ],
+   "premium_pct": {
+    "high": 60.0,
+    "low": 20.0
+   },
+   "sector": "Grid equipment, line crews and power-plant connections"
+  },
+  "heat_pumps": {
+   "bears": "households, and the federal budget through retrofit grants",
+   "cases": {
+    "central": {
+     "booked_outlays_exposed_bn": 84.041,
+     "flagged_years_count": 11,
+     "high_years": [
+      2031,
+      2032,
+      2033,
+      2034,
+      2035,
+      2036,
+      2037,
+      2038,
+      2039,
+      2040
+     ],
+     "raised_years": [
+      2030
+     ],
+     "rough_added_cost_bn": {
+      "high": 16.808,
+      "low": 0.0
+     },
+     "years": {
+      "2029": "low",
+      "2030": "raised",
+      "2031": "high",
+      "2032": "high",
+      "2033": "high",
+      "2034": "high",
+      "2035": "high",
+      "2036": "high",
+      "2037": "high",
+      "2038": "high",
+      "2039": "high",
+      "2040": "high"
+     }
+    },
+    "favourable": {
+     "booked_outlays_exposed_bn": 84.041,
+     "flagged_years_count": 11,
+     "high_years": [
+      2031,
+      2032,
+      2033,
+      2034,
+      2035,
+      2036,
+      2037,
+      2038,
+      2039,
+      2040
+     ],
+     "raised_years": [
+      2030
+     ],
+     "rough_added_cost_bn": {
+      "high": 16.808,
+      "low": 0.0
+     },
+     "years": {
+      "2029": "low",
+      "2030": "raised",
+      "2031": "high",
+      "2032": "high",
+      "2033": "high",
+      "2034": "high",
+      "2035": "high",
+      "2036": "high",
+      "2037": "high",
+      "2038": "high",
+      "2039": "high",
+      "2040": "high"
+     }
+    },
+    "stress": {
+     "booked_outlays_exposed_bn": 84.041,
+     "flagged_years_count": 11,
+     "high_years": [
+      2030,
+      2031,
+      2032,
+      2033,
+      2034,
+      2035,
+      2036,
+      2037,
+      2038,
+      2039,
+      2040
+     ],
+     "raised_years": [],
+     "rough_added_cost_bn": {
+      "high": 16.808,
+      "low": 0.0
+     },
+     "years": {
+      "2029": "low",
+      "2030": "high",
+      "2031": "high",
+      "2032": "high",
+      "2033": "high",
+      "2034": "high",
+      "2035": "high",
+      "2036": "high",
+      "2037": "high",
+      "2038": "high",
+      "2039": "high",
+      "2040": "high"
+     }
+    }
+   },
+   "lines": [
+    "CLI-5W"
+   ],
+   "not_sized": [],
+   "premium_pct": {
+    "high": 20.0,
+    "low": 0.0
+   },
+   "sector": "Heat pumps and their installation"
+  },
+  "home_care": {
+   "bears": "the federal budget (the plan pays the rates)",
+   "cases": {
+    "central": {
+     "booked_outlays_exposed_bn": 1773.236,
+     "flagged_years_count": 6,
+     "high_years": [],
+     "raised_years": [
+      2035,
+      2036,
+      2037,
+      2038,
+      2039,
+      2040
+     ],
+     "rough_added_cost_bn": {
+      "high": 265.985,
+      "low": 88.662
+     },
+     "years": {
+      "2029": "low",
+      "2030": "low",
+      "2031": "low",
+      "2032": "low",
+      "2033": "low",
+      "2034": "low",
+      "2035": "raised",
+      "2036": "raised",
+      "2037": "raised",
+      "2038": "raised",
+      "2039": "raised",
+      "2040": "raised"
+     }
+    },
+    "favourable": {
+     "booked_outlays_exposed_bn": 0.0,
+     "flagged_years_count": 0,
+     "high_years": [],
+     "raised_years": [],
+     "rough_added_cost_bn": {
+      "high": 0.0,
+      "low": 0.0
+     },
+     "years": {
+      "2029": "low",
+      "2030": "low",
+      "2031": "low",
+      "2032": "low",
+      "2033": "low",
+      "2034": "low",
+      "2035": "low",
+      "2036": "low",
+      "2037": "low",
+      "2038": "low",
+      "2039": "low",
+      "2040": "low"
+     }
+    },
+    "stress": {
+     "booked_outlays_exposed_bn": 1773.236,
+     "flagged_years_count": 6,
+     "high_years": [
+      2035,
+      2036,
+      2037,
+      2038,
+      2039,
+      2040
+     ],
+     "raised_years": [],
+     "rough_added_cost_bn": {
+      "high": 265.985,
+      "low": 88.662
+     },
+     "years": {
+      "2029": "low",
+      "2030": "low",
+      "2031": "low",
+      "2032": "low",
+      "2033": "low",
+      "2034": "low",
+      "2035": "high",
+      "2036": "high",
+      "2037": "high",
+      "2038": "high",
+      "2039": "high",
+      "2040": "high"
+     }
+    }
+   },
+   "lines": [
+    "HLT-9",
+    "HLT-10",
+    "HLT-4"
+   ],
+   "not_sized": [],
+   "premium_pct": {
+    "high": 15.0,
+    "low": 5.0
+   },
+   "sector": "Home care and nursing-home pay and rates"
   }
  },
  "sensitivity": {

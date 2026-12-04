@@ -13,20 +13,19 @@ Role: the home Espen approved on December 3, 2026 for the evidence behind the de
 | `research/07-federal-agency-hiring-history.md` | How fast federal agencies have grown their staff, from OPM's records 2005-2026 (behind stage 3's hiring calendar) |
 | `research/08-physical-limits-evidence.md` | Yearly series and records for wind, solar and battery additions, high-voltage lines, transformers and heat pumps (behind stage 3's physical limits) |
 | `research/09-change-events-extraction.md` | Every dated change the dossiers' delivery sections put on an office: counts, undated items and dates that disagree between dossiers |
+| `research/10-macro-and-price-evidence.md` | CBO's multiplier ranges, inflation and interest-rate rules of thumb, the 1950-53, 1965-69, 2009-11 and 2021-22 episodes, and sector price episodes (behind stage 4) |
 | `research/data/` | The year-by-year tables those notes describe, as CSV |
 
-**How to read the research notes.** They are working papers written by read-only helper agents for Fable session 2a (`session_01UQzgBtFBXucSNWCQkUDcNF`) on December 3, 2026 (notes 01 to 05) and for its successor (`session_01UQzgBwTK82ZdaxQWFzMRvU`) on December 3-4 (notes 06 to 09), kept as written so a later session can pick the work up. They are not evidence entries and nothing in them is adopted until the model's parameter file cites it.
-- In notes 03 and 05 to 08 every figure carries a marker: **[P]** read from the primary file or page, **[Pt]** a primary page read through a fetch tool's extraction, **[S]** a secondary source, **[M]** from memory and unverified. Use [M] figures for nothing. Re-check [Pt] and [S] figures before a parameter rests on them.
+**How to read the research notes.** They are working papers written by read-only helper agents for Fable session 2a (`session_01UQzgBtFBXucSNWCQkUDcNF`) on December 3, 2026 (notes 01 to 05) and for its successor (`session_01UQzgBwTK82ZdaxQWFzMRvU`) on December 3-4 (notes 06 to 10), kept as written so a later session can pick the work up. They are not evidence entries and nothing in them is adopted until the model's parameter file cites it.
+- In notes 03, 05 to 08 and 10 every figure carries a marker: **[P]** read from the primary file or page, **[Pt]** a primary page read through a fetch tool's extraction, **[S]** a secondary source, **[M]** from memory and unverified. Use [M] figures for nothing. Re-check [Pt] and [S] figures before a parameter rests on them.
 - Paths under `/tmp/` in the notes were the helpers' scratch folders and no longer exist; the tables they name are in `research/data/`.
 - Note 04's energy tables come from re-running the energy model's engine, which does not store capacity by technology; the commands are in the note.
 
-## Where the model stands (stage 3 built, December 4, 2026)
+## Where the model stands (stage 4 built, December 4, 2026)
 
-`MOD-delivery` 0.3.0 holds stages 1 to 3 of the design's five: workers (care, health, building), agency hiring, the change load on states and agencies, and named physical limits. Run it with `python3 models/tools/delivery/delivery_run.py --print`. Its card and changelog are in `models/tools/delivery/`.
+`MOD-delivery` 0.4.0 holds stages 1 to 4 of the design's five: workers (care, health, building), agency hiring, the change load on states and agencies, named physical limits, room in the whole economy and the price table. Run it with `python3 models/tools/delivery/delivery_run.py --print`. Its card and changelog are in `models/tools/delivery/`.
 
-**What is left.**
-1. **Stage 4, room in the whole economy and the price table** (`DEC-2026-12-03-12`): every booked line sorted by kind of spending, two indicators against CBO's output gap, and the sector-by-year price table with who bears it.
-2. **Stage 5, validation and findings:** the model run on past surges it was not set from, then one findings note with an entry per initiative and the recommended plan changes.
+**What is left.** Stage 5, validation and findings: the model run on past surges it was not set from, then one findings note with an entry per initiative and the recommended plan changes.
 
 **Known weak points.**
 - **Evidence register.** No `evidence.json` exists here yet. The growth ceilings, workers-per-unit figures, agency hiring records and physical series cite public sources by address through the research notes. Each one the model keeps should become an entry with its source saved under `library/`.

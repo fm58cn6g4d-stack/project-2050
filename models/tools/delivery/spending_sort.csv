@@ -1,0 +1,166 @@
+line,side,people,purchases,public_pay,building,business,replaces_private,abroad,bookkeeping,high,broad,health_swap,basis
+2029 delivery advance from 2030 surge,outlay,0,0.3,0.7,0,0,0,0,0,0,0,0,"judgment: agency staff, with about three tenths for systems and contracts"
+FY2029 line: HLT-1E (fiscal-fy2029.csv),outlay,0.5,0.5,0,0,0,0,0,0,0,0,0,"judgment: coverage subsidies; half buys care that would not otherwise be used, half lowers what households already pay"
+FY2029 line: FAM-1E (fiscal-fy2029.csv),outlay,1,0,0,0,0,0,0,0,0,0,0,cash or near-cash benefits paid to households
+"FY2029 line: G31P (fiscal-fy2029.csv, receipts)",revenue,0,0,0,0,0,0,0,0,1,0,0,paid by high-income and high-wealth households
+FY2029 line: APP-29 (fiscal-fy2029.csv),outlay,0,0.5,0.5,0,0,0,0,0,0,0,0,"judgment: increases to existing programs, half staff and half purchases"
+HLT-1,outlay,0.5,0.5,0,0,0,0,0,0,0,0,0,"judgment: coverage subsidies; half buys care that would not otherwise be used, half lowers what households already pay"
+HLT-1E,outlay,0.5,0.5,0,0,0,0,0,0,0,0,0,"judgment: coverage subsidies; half buys care that would not otherwise be used, half lowers what households already pay"
+HLT-4,outlay,0,1,0,0,0,0,0,0,0,0,0,Medicaid and safety-net services bought for people
+HLT-6,outlay,0,0,0,0,1,0,0,0,0,0,0,lower payments to insurers and firms
+HLT-8,outlay,0,0,0,1,0,0,0,0,0,0,0,building and equipment
+FAM-1,outlay,1,0,0,0,0,0,0,0,0,0,0,cash or near-cash benefits paid to households
+FAM-1E,outlay,1,0,0,0,0,0,0,0,0,0,0,cash or near-cash benefits paid to households
+INC-2,outlay,1,0,0,0,0,0,0,0,0,0,0,cash or near-cash benefits paid to households
+INC-2B,outlay,1,0,0,0,0,0,0,0,0,0,0,cash or near-cash benefits paid to households
+INC-3,outlay,1,0,0,0,0,0,0,0,0,0,0,cash or near-cash benefits paid to households
+EDU-1,outlay,0,0.2,0.8,0,0,0,0,0,0,0,0,grants that mostly pay school staff
+EDU-3,outlay,0,0.7,0,0,0,0.3,0,0,0,0,0,judgment: school meals bought by schools; about three tenths replaces what families spend on lunches
+EDU-4,outlay,0,0.2,0.8,0,0,0,0,0,0,0,0,grants that mostly pay school staff
+EDU-5,outlay,1,0,0,0,0,0,0,0,0,0,0,grants and loan relief to students and families
+EDU-7,outlay,1,0,0,0,0,0,0,0,0,0,0,grants and loan relief to students and families
+EDU-8,outlay,0,1,0,0,0,0,0,0,0,0,0,services bought from providers or grantees
+CLI-1,outlay,0,0,0,0.6,0.4,0,0,0,0,0,0,judgment: credits for private clean-energy building; about four tenths pays for building that would happen anyway and is income to its owners
+CLI-3,outlay,0,0,1,0,0,0,0,0,0,0,0,public and publicly paid staff
+CLI-5,outlay,0,0,0,0.7,0.3,0,0,0,0,0,0,judgment: transmission and manufacturing credits
+CLI-7,outlay,0,0.5,0,0.5,0,0,0,0,0,0,0,"judgment: disaster programs, half building and half services"
+HOU-1,outlay,0.7,0,0,0.3,0,0,0,0,0,0,0,"judgment: about three tenths is building money (revolving grants, public housing repair, the repair fund, loan subsidy: $23B of $74B in FY2035; dossiers/foundations/delivery-capacity/research/data/housing_lines_bn.csv), the rest rental and emergency help"
+LAB-1,outlay,0,0,1,0,0,0,0,0,0,0,0,public and publicly paid staff
+LAB-5,outlay,0,0,0,0,1,0,0,0,0,0,0,payments or credits to firms and farms
+LAB-8,outlay,0,1,0,0,0,0,0,0,0,0,0,services bought from providers or grantees
+LAB-9,outlay,0,0,1,0,0,0,0,0,0,0,0,public and publicly paid staff
+IMM-1,outlay,0.4,0,0.6,0,0,0,0,0,0,0,0,"judgment: adjudication staff and systems, with benefits for people newly eligible"
+AI-1,outlay,0,0,1,0,0,0,0,0,0,0,0,public and publicly paid staff
+AI-9,outlay,0,0,0,0,1,0,0,0,0,0,0,payments or credits to firms and farms
+DEM-1,outlay,0,0,1,0,0,0,0,0,0,0,0,public and publicly paid staff
+DEM-11,outlay,0,0,1,0,0,0,0,0,0,0,0,public and publicly paid staff
+DEM-16,outlay,0,0,1,0,0,0,0,0,0,0,0,public and publicly paid staff
+DEM-17,outlay,0,0,0,1,0,0,0,0,0,0,0,building and equipment
+CRT-P1,outlay,0,0,1,0,0,0,0,0,0,0,0,public and publicly paid staff
+CAP-8,outlay,0,0.3,0.7,0,0,0,0,0,0,0,0,"judgment: agency staff, with about three tenths for systems and contracts"
+CAP-7,outlay,0,0.3,0.7,0,0,0,0,0,0,0,0,"judgment: agency staff, with about three tenths for systems and contracts"
+CAP-7S,outlay,0,0.3,0.7,0,0,0,0,0,0,0,0,"judgment: agency staff, with about three tenths for systems and contracts"
+APP-29,outlay,0,0.5,0.5,0,0,0,0,0,0,0,0,"judgment: increases to existing programs, half staff and half purchases"
+NSC-8,outlay,0,1,0,0,0,0,0,0,0,0,0,services bought from providers or grantees
+NSC-10,outlay,0,0,1,0,0,0,0,0,0,0,0,public and publicly paid staff
+SAF-10,outlay,0,0,1,0,0,0,0,0,0,0,0,public and publicly paid staff
+MOV-29,outlay,0,0.2,0,0.8,0,0,0,0,0,0,0,"judgment: transportation programs, about four fifths capital"
+MOV-30,outlay,0,0.2,0,0.8,0,0,0,0,0,0,0,"judgment: transportation programs, about four fifths capital"
+CLI-7N,outlay,0,0,0,0,0,0,0,1,0,0,0,a bookkeeping or debt entry; no spending reaches the economy
+CLI-13A,outlay,0,0,0,0,1,0,0,0,0,0,0,payments or credits to firms and farms
+CLI-10G,outlay,0,0,0,1,0,0,0,0,0,0,0,building and equipment
+CLI-7K,outlay,0,0,0,1,0,0,0,0,0,0,0,building and equipment
+CLI-9,outlay,0,0,0,0.5,0.5,0,0,0,0,0,0,"judgment: clean-industry contracts, half new plant and half operating support"
+CLI-13F,outlay,0,1,0,0,0,0,0,0,0,0,0,services bought from providers or grantees
+CLI-11,outlay,1,0,0,0,0,0,0,0,0,0,0,payments to workers and households
+LAB-4.09,outlay,0,1,0,0,0,0,0,0,0,0,0,services bought from providers or grantees
+LAB-3,outlay,0,0,1,0,0,0,0,0,0,0,0,public and publicly paid staff
+LAB-11,outlay,0.8,0,0.2,0,0,0,0,0,0,0,0,"unemployment benefits, with state administration"
+LAB-18,outlay,1,0,0,0,0,0,0,0,0,0,0,payments to workers and households
+DEM-17.02,outlay,0,0,1,0,0,0,0,0,0,0,0,public and publicly paid staff
+CRT-20.01,outlay,0,0,1,0,0,0,0,0,0,0,0,public and publicly paid staff
+CAP-7P,outlay,0,0.3,0.7,0,0,0,0,0,0,0,0,"judgment: agency staff, with about three tenths for systems and contracts"
+RST-HS,outlay,0,1,0,0,0,0,0,0,0,0,0,services bought from providers or grantees
+RST-LIHEAP,outlay,1,0,0,0,0,0,0,0,0,0,0,payments to workers and households
+RST-TANF,outlay,1,0,0,0,0,0,0,0,0,0,0,payments to workers and households
+RST-SSBG,outlay,0,1,0,0,0,0,0,0,0,0,0,services bought from providers or grantees
+G1,revenue,0,0,0,0,1,0,0,0,0,0,0,paid by corporations
+H1b,revenue,0,0,0,0,0,0,0,0,1,0,0,paid by high-income and high-wealth households
+G3,revenue,0,0,0,0,0,0,0,0,1,0,0,paid by high-income and high-wealth households
+G11,revenue,0,0,0,0,0,0,0,0,1,0,0,paid by high-income and high-wealth households
+G5,revenue,0,0,0,0,1,0,0,0,0,0,0,paid by corporations
+G6,revenue,0,0,0,0,0,0,0,0,1,0,0,paid by high-income and high-wealth households
+G7,revenue,0,0,0,0,1,0,0,0,0,0,0,paid by corporations
+G8,revenue,0,0,0,0,0,0,0,0,1,0,0,paid by high-income and high-wealth households
+G9,revenue,0,0,0,0,0,0,0,0,1,0,0,paid by high-income and high-wealth households
+G10,revenue,0,0,0,0,0.3,0,0,0,0.7,0,0,"judgment: the financial transactions tax, falling mostly on high-wealth holders and financial firms"
+GX,revenue,0,0,0,0,0,0,0,0,1,0,0,paid by high-income and high-wealth households
+CX,revenue,0,0,0,0,0,0,0,0,0,1,0,broad-based receipts and the income and payroll tax offsets on them
+MR6,revenue,0,0,0,0,0,0,0,0,0,1,0,broad-based receipts and the income and payroll tax offsets on them
+HS1,revenue,0,0,0,0,0.3,0,0,0,0.7,0,0,"judgment: the financial transactions tax, falling mostly on high-wealth holders and financial firms"
+HS2,revenue,0,0,0,0,0,0,0,0,1,0,0,paid by high-income and high-wealth households
+HS3,revenue,0,0,0,0,0,0,0,0,1,0,0,paid by high-income and high-wealth households
+HS4,revenue,0,0,0,0,1,0,0,0,0,0,0,paid by corporations
+G31P,revenue,0,0,0,0,0,0,0,0,1,0,0,paid by high-income and high-wealth households
+C18,revenue,0,0,0,0,0,0,0,0,1,0,0,paid by high-income and high-wealth households
+C35,revenue,0,0,0,0,0,0,0,0,1,0,0,paid by high-income and high-wealth households
+C38,revenue,0,0,0,0,1,0,0,0,0,0,0,paid by corporations
+C39,revenue,0,0,0,0,0,0,0,0,1,0,0,paid by high-income and high-wealth households
+C40,revenue,0,0,0,0,1,0,0,0,0,0,0,paid by corporations
+C41,revenue,0,0,0,0,0,0,0,0,1,0,0,paid by high-income and high-wealth households
+C43,revenue,0,0,0,0,0,0,0,0,1,0,0,paid by high-income and high-wealth households
+Matched dedicated uses (gross presentation proxy),outlay,0.6,0,0,0.4,0,0,0,0,0,0,0,"judgment: dedicated receipts and their uses, shown gross (carbon, fuel and road charges; dossiers/foundations/fair-financing/notes/household-reconciliation.md): about six tenths goes back to households as dividends, four tenths to transportation building"
+Matched dedicated uses (gross presentation proxy),revenue,0,0,0,0,0,0,0,0,0,1,0,broad-based contributions and charges
+"EDU replacement, net of existing-law and old agenda",outlay,0,0.2,0.8,0,0,0,0,0,0,0,0,education spending net of what current law already pays
+"EDU replacement, net of existing-law and old agenda",revenue,0,0,0,0,0,0,0,0,0,1,0,broad-based contributions and charges
+"SS actual 2031 start, high-base package and SS-7.01 fallback",outlay,0.97,0,0.03,0,0,0,0,0,0,0,0,benefits paid to people (a small share is administration)
+"SS actual 2031 start, high-base package and SS-7.01 fallback",revenue,0,0,0,0,0,0,0,0,0.8,0.2,0,"judgment: Social Security revenue, mostly from earnings above the cap"
+HI H1a and Part A HLT-6 share,outlay,0,0,0,0,1,0,0,0,0,0,0,lower payments to insurers and firms
+HI H1a and Part A HLT-6 share,revenue,0,0,0,0,0,0,0,0,1,0,0,paid by high-income and high-wealth households
+Paid leave actual contributions and benefits,outlay,0.97,0,0.03,0,0,0,0,0,0,0,0,benefits paid to people (a small share is administration)
+Paid leave actual contributions and benefits,revenue,0,0,0,0,0,0,0,0,0,1,0,broad-based contributions and charges
+Smaller capacity and AI authorizations,outlay,0,0.3,0.7,0,0,0,0,0,0,0,0,"judgment: agency staff, with about three tenths for systems and contracts"
+Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes,revenue,0,0,0,0,0,0,0,0,1,0,0,paid by high-income and high-wealth households
+Settlement S09: Crop insurance reform (REV-SC3),outlay,0,0,0,0,1,0,0,0,0,0,0,lower payments to insurers and firms
+Settlement S10: Like-kind exchanges ended beyond the booked $500K cap,revenue,0,0,0,0,0,0,0,0,1,0,0,paid by high-income and high-wealth households
+DEV-P permanent development programs,outlay,0,0,0,0,0,0,1,0,0,0,0,spent abroad: no claim on U.S. workers
+SSA OASDI capacity reclassification,outlay,0,0,0,0,0,0,0,1,0,0,0,a bookkeeping or debt entry; no spending reaches the economy
+SMI administration premiums,revenue,0,0,0,0,0,0,0,0,0,1,0,broad-based receipts and the income and payroll tax offsets on them
+IRS yield allowance with smaller capacity budget,revenue,0,0,0,0,0,0,0,0,1,0,0,paid by high-income and high-wealth households
+"participation (LAB-10, paid on-ramps)",outlay,0,0,1,0,0,0,0,0,0,0,0,public and publicly paid staff
+HLT-2,outlay,0,0.5,0,0,0,0.5,0,0,0,0,0,"judgment: Medicare upgrades; half is new use of care, half replaces what enrollees pay now"
+HLT-7,outlay,0,0.055,0,0,0,0.945,0,0,0,0,0,"the single plan replaces premiums and out-of-pocket spending; only the extra use of care (3 to 8 percent, central 5.5: dossiers/care/tools/workforce_demand.py HEALTH_EXTRA_DEMAND) is a new claim"
+HLT-11,outlay,0,1,0,0,0,0,0,0,0,0,0,services bought from providers or grantees
+FAM-2,outlay,0,0.7,0,0,0,0.3,0,0,0,0,0,judgment: child care and pre-K are mostly new paid care; about three tenths replaces fees parents pay today
+INC-1,outlay,1,0,0,0,0,0,0,0,0,0,0,cash or near-cash benefits paid to households
+INC-4,outlay,1,0,0,0,0,0,0,0,0,0,0,cash or near-cash benefits paid to households
+INC-5,outlay,1,0,0,0,0,0,0,0,0,0,0,cash or near-cash benefits paid to households
+AI-4,outlay,1,0,0,0,0,0,0,0,0,0,0,payments to workers and households
+CLI-7C,outlay,0,0,0,0,1,0,0,0,0,0,0,payments or credits to firms and farms
+CLI-5W,outlay,0,0,0,1,0,0,0,0,0,0,0,building and equipment
+CLI-2O,outlay,1,0,0,0,0,0,0,0,0,0,0,payments to workers and households
+HX,revenue,0,0,0,0,0,0,0,0,0,0,1,the health contributions and the taxes folded into them: they take the place of premiums households and employers pay today
+CXP,revenue,0,0,0,0,0,0,0,0,0,1,0,broad-based receipts and the income and payroll tax offsets on them
+IMM-EV,revenue,0,0,0,0,0,0,0,0,0,1,0,broad-based receipts and the income and payroll tax offsets on them
+IF1T,revenue,0,0,0,0,0,0,0,0,0,1,0,broad-based receipts and the income and payroll tax offsets on them
+HCU,revenue,0,0,0,0,0,0,0,0,0,0,1,the health contributions and the taxes folded into them: they take the place of premiums households and employers pay today
+HEC,revenue,0,0,0,0,0,0,0,0,0,0,1,the health contributions and the taxes folded into them: they take the place of premiums households and employers pay today
+HEX,revenue,0,0,0,0,0,0,0,0,0,0,1,the health contributions and the taxes folded into them: they take the place of premiums households and employers pay today
+LAB-11T,revenue,0,0,0,0,0,0,0,0,0,1,0,broad-based receipts and the income and payroll tax offsets on them
+LAB-18T,revenue,0,0,0,0,0,0,0,0,0,1,0,broad-based receipts and the income and payroll tax offsets on them
+LAB-2P,revenue,0,0,0,0,0,0,0,0,0,1,0,broad-based receipts and the income and payroll tax offsets on them
+G8P,revenue,0,0,0,0,0,0,0,0,1,0,0,paid by high-income and high-wealth households
+"Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge",revenue,0,0,0,0,0,0,0,0,0,0,1,the health contributions and the taxes folded into them: they take the place of premiums households and employers pay today
+"Settlement S08: Defense restructured, 5% below the flat-real path by FY2033",outlay,0,0.6,0.4,0,0,0,0,0,0,0,0,"judgment: defense savings, about six tenths purchases and four tenths pay"
+Settlement S18: The health contribution's exemption moved to 200%-300% of poverty (D3),revenue,0,0,0,0,0,0,0,0,0,0,1,the health contributions and the taxes folded into them: they take the place of premiums households and employers pay today
+MOV-31,outlay,0,0.2,0,0.8,0,0,0,0,0,0,0,"judgment: transportation programs, about four fifths capital"
+C3A,revenue,0,0,0,0,0,0,0,0,0,1,0,broad-based receipts and the income and payroll tax offsets on them
+CXA,revenue,0,0,0,0,0,0,0,0,0,1,0,broad-based receipts and the income and payroll tax offsets on them
+DEM-3,outlay,0,0,1,0,0,0,0,0,0,0,0,public and publicly paid staff
+CLI-5L,outlay,1,0,0,0,0,0,0,0,0,0,0,payments to workers and households
+CLI-10,outlay,0,0,0,1,0,0,0,0,0,0,0,building and equipment
+New indexed income contributions,revenue,0,0,0,0,0,0,0,0,0,1,0,broad-based contributions and charges
+HLT-9,outlay,0,0.75,0,0,0,0.25,0,0,0,0,0,judgment: long-term care is mostly new paid care; about a quarter replaces what families pay out of pocket today
+HLT-10,outlay,1,0,0,0,0,0,0,0,0,0,0,"the care wage floor in the plan's rates: it raises what care workers are paid for the same hours, so it is income to them and no new claim on workers"
+H1a,revenue,0,0,0,0,0,0,0,0,1,0,0,paid by high-income and high-wealth households
+HCW,revenue,0,0,0,0,0,0,0,0,0,0,1,the health contributions and the taxes folded into them: they take the place of premiums households and employers pay today
+HCA,revenue,0,0,0,0,0,0,0,0,0,0,1,the health contributions and the taxes folded into them: they take the place of premiums households and employers pay today
+HCP,revenue,0,0,0,0,0,0,0,0,0,0,1,the health contributions and the taxes folded into them: they take the place of premiums households and employers pay today
+HCH,revenue,0,0,0,0,0,0,0,0,0,0,1,the health contributions and the taxes folded into them: they take the place of premiums households and employers pay today
+Settlement S01: GX narrowed: no second haircut on H1b's folded half,revenue,0,0,0,0,0,0,0,0,0,0,1,the health contributions and the taxes folded into them: they take the place of premiums households and employers pay today
+Settlement S02: HCA re-derived at $70B in FY2040,revenue,0,0,0,0,0,0,0,0,0,0,1,the health contributions and the taxes folded into them: they take the place of premiums households and employers pay today
+Settlement S05: The states' long-term care payment at 100% (HLT-9.09),outlay,0,0,0,0,0,1,0,0,0,0,0,states pay the federal plan what they spend on long-term care today: it replaces state spending
+Settlement S06: The health contribution's base rate R raised from 2.25% from 2035,revenue,0,0,0,0,0,0,0,0,0,0,1,the health contributions and the taxes folded into them: they take the place of premiums households and employers pay today
+"Settlement S15: A broad VAT at 2.88% from FY2035 (two-year phase-in), net of the income and payroll offset",revenue,0,0,0,0,0,0,0,0,0,1,0,a broad consumption tax
+"Settlement S16: The VAT rebate, $150 an adult a point (2040 dollars), phased out over $60-80K / $120-160K of AGI (G30)",outlay,1,0,0,0,0,0,0,0,0,0,0,payments to households
+Settlement S19: The worker transition credit extended to working Medicare enrollees (narrow C2),outlay,1,0,0,0,0,0,0,0,0,0,0,payments to households
+housing_extra,outlay,1,0,0,0,0,0,0,0,0,0,0,"rental help, paid toward rent"
+CLI-4R,outlay,0,0,0,0,1,0,0,0,0,0,0,payments or credits to firms and farms
+"Settlement S07: Defense flat in real terms from FY2037 (NSC-1A, extended after FY2039)",outlay,0,0.6,0.4,0,0,0,0,0,0,0,0,"judgment: defense savings, about six tenths purchases and four tenths pay"
+"Settlement S11: Housing stage 2 (HOU-4D.01) a capped program, not a right, shaped on enrollment",outlay,1,0,0,0,0,0,0,0,0,0,0,"rental help, paid toward rent"
+"Settlement S12: The SALT-workaround fix (outside screen; G19 B's step, kept in G24 B), from FY2037",revenue,0,0,0,0,0,0,0,0,1,0,0,paid by high-income and high-wealth households
+"Settlement S13: Limits on itemized deductions beyond C39 (G19 B's step, kept in G24 B), from FY2037",revenue,0,0,0,0,0,0,0,0,1,0,0,paid by high-income and high-wealth households
+Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,outlay,0,0,0,0,0,0,0,1,0,0,0,a bookkeeping or debt entry; no spending reaches the economy
+CLI-5H,outlay,1,0,0,0,0,0,0,0,0,0,0,payments to workers and households
+C1T,revenue,0,0,0,0,0,0,0,0,0,1,0,broad-based receipts and the income and payroll tax offsets on them
+"Settlement S14: An AGI surtax of 2 points above $100K/$200K (G19 B's step, kept in G24 B), from FY2040",revenue,0,0,0,0,0,0,0,0,0.7,0.3,0,"judgment: a surtax above $100,000 single and $200,000 joint; mostly high incomes"

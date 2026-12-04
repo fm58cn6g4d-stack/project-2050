@@ -27,7 +27,8 @@ CARE_TOOL = os.path.join(ROOT, 'dossiers', 'care', 'tools', 'workforce_demand.py
 BUILD_PATHS = os.path.join(HERE, 'build_paths.csv')
 sys.path.insert(0, HERE)
 import institutions as INST  # noqa: E402  (stage 3: layers D and E)
-INPUT_FILES = [PARAMETERS, BUILD_PATHS, CBO_10YR, CBO_LT, IMMIGRATION] + INST.INPUT_FILES
+import economy as ECON  # noqa: E402  (stage 4: layers F and G)
+INPUT_FILES = [PARAMETERS, BUILD_PATHS, CBO_10YR, CBO_LT, IMMIGRATION] + INST.INPUT_FILES + ECON.INPUT_FILES
 
 YEARS = list(range(2029, 2041))
 CASES = ('central', 'favourable', 'stress')
@@ -298,6 +299,20 @@ def price_flag(group, case):
     return 'low' if need <= lo + 1e-9 else 'raised' if need <= hi + 1e-9 else 'high'
 
 
+def year_flags(group, case):
+    """The price flag year by year: the extra growth needed to meet the group's demand in that year, counted from the
+    start year, against the ceiling's own low and high (the same bands as `price_flag`, which reads the worst year)."""
+    start, b = int(p('supply_start_' + group)), baseline_rate(group)
+    lo, hi = p('ceiling_pts_' + group, 'none', 'low'), p('ceiling_pts_' + group, 'none', 'high')
+    out = {}
+    for y in YEARS:
+        d = sum(demand(l, y, case) for l in LINES if l[2] == group)
+        n = y - start + 1
+        need = 0.0 if d <= 0 else float('inf') if n <= 0 else ((((d + baseline(group, y)) / baseline(group, start - 1)) ** (1.0 / n) - 1) - b) * 100
+        out[y] = 'low' if need <= lo + 1e-9 else 'raised' if need <= hi + 1e-9 else 'high'
+    return out
+
+
 def weights():
     """Sharing rule when lines want the same group: every line gets the same share of what it asked for (weight 1), so a
     shortfall falls on each line in proportion to its demand. Espen, December 3: a neutral split by default, light tuning
@@ -391,6 +406,8 @@ def run():
         res[case] = dict(groups=groups, total_demand_k=total,
                          total_shortfall_k={y: sum(groups[g]['years'][y]['shortfall'] for g in groups) for y in YEARS})
     lf_growth = (lf[2036] - lf[2029]) * 1e3
+    pe = lambda pid, field: p(pid, 'none', field)
+    physical, econ = INST.physical_limits(q), ECON.run(pe)
     summary = []
     for l in LINES:
         c = res['central']['groups'][l[2]]
@@ -415,7 +432,9 @@ def run():
         care_pool=care_pool(),
         institutions=dict(hiring=INST.hiring_calendar(share=p('hiring_pace_share'), tight_share=p('tight_share')),
                           change_load=INST.change_load(raised=int(p('change_load_raised')), high=int(p('change_load_high')))),
-        physical_limits=INST.physical_limits(q),
+        physical_limits=physical, economy=econ,
+        price_table=ECON.price_table(pe, {case: {g: year_flags(g, case) for g in GROUPS if any(l[2] == g for l in LINES)} for case in CASES},
+                                     physical, econ),
         sensitivity=dict(note='growth needed, points a year above the baseline, if every schedule ran this many years later (central demand)',
                          required_pts_by_delay={str(k): {g: required_pts(g, 'central', shift=k) for g in GROUPS if any(l[2] == g for l in LINES)}
                                                 for k in (0, 1, 2, 3)},
@@ -434,9 +453,23 @@ def rounded(o, n=3):
     return o
 
 
+def _span(ys):
+    """[2031, 2032, 2033, 2036] -> '2031-33, 2036'."""
+    if not ys:
+        return 'none'
+    out, a, b = [], ys[0], ys[0]
+    for y in ys[1:] + [None]:
+        if y is not None and y == b + 1:
+            b = y
+            continue
+        out.append(str(a) if a == b else f'{a}-{str(b)[2:]}')
+        a = b = y
+    return ', '.join(out)
+
+
 def report(res=None):
     res = res or run()
-    print('Delivery capacity, stages 1 to 3 (workers; agencies and states; physical limits): thousands of workers; central (favourable, stress)')
+    print('Delivery capacity, stages 1 to 4 (workers; agencies and states; physical limits; room in the economy and prices): thousands of workers; central (favourable, stress)')
     print(f"  U.S. labor force growth 2029-36 (CBO): {res['supply']['labor_force_growth_2029_36_k']:,.0f}; "
           f"the plan's immigration adds {res['context']['immigration_added_2036_k']:,.0f} by 2036; "
           f"in 2036 the plan needs {res['context']['central_care_demand_2036_k']:,.0f} more care and health workers and "
@@ -452,6 +485,21 @@ def report(res=None):
               f"needs +{s['required_pts']['central']:.1f} points a year against a ceiling of {s['ceiling_pts']['central']:.1f}")
     for u in res['unquantified']:
         print(f"  {u['id']:<18} not counted: {u['note']}")
+    ec = res['economy']['cases']
+    print('Room in the economy (percent of potential output, fiscal years; central (favourable, stress)):')
+    for y in (2029, 2030, 2031, 2033, 2035, 2036, 2040):
+        v = {k: ec[k]['years'][y] for k in CASES}
+        print(f"  {y}: new claim on workers and materials {v['central']['real_claim_pct']:.1f} ({v['favourable']['real_claim_pct']:.1f}, {v['stress']['real_claim_pct']:.1f}); "
+              f"push on demand {v['central']['demand_push_pct']:.1f} ({v['favourable']['demand_push_pct']:.1f}, {v['stress']['demand_push_pct']:.1f}); "
+              f"change from the year before plus CBO's gap {v['central']['excess_pct']:+.1f} ({v['favourable']['excess_pct']:+.1f}, {v['stress']['excess_pct']:+.1f}): {v['central']['flag']}")
+    vp = res['economy']['vat_price_step']
+    print(f"  The VAT from FY{vp['first_year']}: a one-time step of about {vp['price_level_pct']['central']:.1f}% in consumer prices if fully passed on")
+    print('Price table (central): years flagged raised | high; rough added cost to booked lines over those years')
+    for k, s in res['price_table'].items():
+        c = s['cases']['central']
+        cost = c.get('rough_added_cost_bn')
+        print(f"  {s['sector']:<62} raised {_span(c['raised_years'])} | high {_span(c['high_years'])}"
+              + (f"; ${cost['low']:,.0f}B to ${cost['high']:,.0f}B; borne by {s['bears']}" if cost else f"; borne by {s['bears']}"))
     print('Agencies (staff on board, fiscal years): growing no faster than each has before, when is the plan\'s number reached?')
     for a in res['institutions']['hiring']['agencies'].values():
         c = a['cases']

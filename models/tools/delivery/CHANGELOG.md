@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-delivery`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.4.0 (2026-12-04)
+
+- **Stage 4:** room in the whole economy and the price table (`economy.py`; Espen's inflation-risk decision, `DEC-2026-12-03-12`). `spending_sort.csv` sorts every booked line of the budget model's case `mixed` by kind of spending and by who pays; two indicators by fiscal year against CBO's output gap (the new claim on real resources and the push on demand, with CBO's multiplier ranges as weights); a year-by-year price flag for each worker group (`year_flags`); the sector-by-year price table with who bears it and a rough size from past episodes; the VAT's one-time price step. New results keys `economy` and `price_table`.
+- **Results:** no existing figure moved. New (central; favourable and stress in brackets): the plan's new claim on workers and materials rises from 0.8% of potential output in FY2030 to 1.7% in FY2036 (1.3, 2.1); its push on demand is 1.9% in FY2030 (0.7, 3.2) and 2.9% in FY2036 (1.0, 4.8). Read as a change against CBO's gap, FY2029 and FY2030 are flagged raised (about +1.1 points each; not flagged in the favourable case) and no year is flagged high; rough size 0.2 point of inflation (0 to 0.5). By sector, child care is high in 2031-35, grid equipment and line crews high in 2030-40, heat pumps high in 2031-40, construction and home care raised. The VAT is a one-time step of about 0.9% in consumer prices from FY2035.
+
 ## 0.3.0 (2026-12-04)
 
 - **Stage 3:** the agency hiring calendar (`agency_hiring.csv`: ten agencies, OPM staff records 2005-2026), the change-load calendar (`change_events.csv`: 272 dated changes on 24 kinds of office, each quoted from a dossier line that a test re-reads) and the named physical limits (`physical_limits.csv`: wind and solar connections, batteries, high-voltage lines, heat pumps, homes, transformers), in `institutions.py`. New results keys `institutions` and `physical_limits`.

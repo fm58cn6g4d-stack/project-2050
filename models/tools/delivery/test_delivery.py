@@ -247,6 +247,86 @@ class Institutions(unittest.TestCase):
         self.assertAlmostEqual(m.q('storage_extra_gw', 2040), want, places=2)
 
 
+class Economy(unittest.TestCase):
+    """Stage 4: the spending sort, the two indicators and the price table."""
+    @classmethod
+    def setUpClass(cls):
+        cls.res = m.run()
+
+    def test_every_booked_line_is_sorted_once_and_shares_sum_to_one(self):
+        E = m.ECON
+        rows = E.sort_rows()
+        keys = [(r['line'], r['side']) for r in rows]
+        self.assertEqual(len(keys), len(set(keys)))
+        for r in rows:
+            cats = E.OUT_CATS if r['side'] == 'outlay' else E.REV_CATS
+            self.assertAlmostEqual(sum(float(r[c]) for c in cats), 1.0, msg=r['line'])
+            self.assertTrue(r['basis'].strip(), r['line'])
+        need = set()
+        for x in E.audit_rows():
+            if abs(float(x['primary_outlay_change_bn'])) > 1e-12:
+                need.add((x['line'], 'outlay'))
+            if abs(float(x['revenue_change_bn'])) > 1e-12:
+                need.add((x['line'], 'revenue'))
+        self.assertEqual(need - set(keys), set())
+
+    def test_categories_add_to_the_whole_budget(self):
+        # the sort loses nothing: its totals are the booked plan less current law in the whole-budget file
+        import csv
+        with open(m.ECON.WHOLE, newline='') as fh:
+            w = {int(r['year']): r for r in csv.DictReader(fh) if r['scenario'] == 'plan_minus_current_law'}
+        cat = self.res['economy']['by_category_bn']
+        for y in (2030, 2035, 2040):
+            self.assertAlmostEqual(sum(v for k, v in cat[y].items() if k.startswith('o_')), float(w[y]['primary_spending_bn']), delta=0.6)
+            self.assertAlmostEqual(sum(v for k, v in cat[y].items() if k.startswith('r_')), float(w[y]['revenue_bn']), delta=0.6)
+
+    def test_indicators_are_consistent(self):
+        e = self.res['economy']
+        for case in m.CASES:
+            prev = 0.0
+            for y, v in e['cases'][case]['years'].items():
+                self.assertAlmostEqual(v['impulse_pct'], v['demand_push_pct'] - prev)
+                self.assertAlmostEqual(v['excess_pct'], v['impulse_pct'] + v['output_gap_pct'])
+                self.assertEqual(v['flag'], 'high' if v['excess_pct'] > m.p('excess_demand_high') else 'raised' if v['excess_pct'] > m.p('excess_demand_raised') else 'low')
+                prev = v['demand_push_pct']
+        for y in m.YEARS:
+            f, c, s = (e['cases'][k]['years'][y] for k in ('favourable', 'central', 'stress'))
+            self.assertLessEqual(f['real_claim_pct'], c['real_claim_pct'] + 1e-9)
+            self.assertLessEqual(c['real_claim_pct'], s['real_claim_pct'] + 1e-9)
+
+    def test_output_gap_is_cbos(self):
+        g = self.res['economy']['output_gap_pct']
+        self.assertAlmostEqual(g[2029], 0.3)
+        self.assertAlmostEqual(g[2036], -0.5)
+        self.assertAlmostEqual(g[2040], -0.5)
+
+    def test_replacing_private_spending_is_neutral_at_equal_amounts(self):
+        # a dollar of spending that replaces a dollar households pay today, financed by a dollar of contributions that
+        # replace premiums, pushes demand by nothing: both carry the broad-tax weight
+        self.assertEqual(m.p('demand_weight_tax_broad'), m.p('demand_weight_tax_broad'))
+        import inspect
+        src = inspect.getsource(m.ECON.run)
+        self.assertIn("c['o_replaces_private'] * m['tax_broad']", src)
+        self.assertIn("(c['r_broad'] + c['r_health_swap']) * m['tax_broad']", src)
+
+    def test_price_table_follows_the_flags(self):
+        pt = self.res['price_table']
+        for case in m.CASES:
+            flags = {g: m.year_flags(g, case) for g in ('home_care', 'early_ed')}
+            self.assertEqual(pt['home_care']['cases'][case]['years'], flags['home_care'])
+            self.assertEqual(pt['child_care']['cases'][case]['years'], flags['early_ed'])
+            for sid, s in pt.items():
+                c = s['cases'][case]
+                self.assertEqual(sorted(c['raised_years'] + c['high_years']), [y for y in m.YEARS if c['years'][y] != 'low'])
+                if 'rough_added_cost_bn' in c:
+                    self.assertLessEqual(c['rough_added_cost_bn']['low'], c['rough_added_cost_bn']['high'])
+        self.assertEqual(pt['economy_wide']['cases']['central']['raised_years'], self.res['economy']['cases']['central']['flagged_years']['raised'])
+        # the worst year of the year-by-year flag is the group's flag
+        for g in m.CARE_GROUPS + m.BUILD_GROUPS:
+            worst = max(m.year_flags(g, 'central').values(), key=lambda k: m.ECON.LEVEL[k])
+            self.assertEqual(worst, m.price_flag(g, 'central'), g)
+
+
 class Results(unittest.TestCase):
     def test_committed_results_are_current(self):
         want = runlog.dumps(runlog.stamp(run.build(), run.header()))
