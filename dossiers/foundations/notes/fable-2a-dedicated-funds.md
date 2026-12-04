@@ -83,6 +83,27 @@ At a 125% cushion (reached at the end of 2039):
 - **Who is affected.** The fallback is paid by every worker and employer. SS-1, SS-2 and SS-5 fall on high earnings and investment income. Stepping the fallback down first helps workers' take-home pay from 2037; what replaces it in general revenue decides who is ahead overall.
 - **The decided text this touches (flagged, not changed).** SS-7.01's trigger is "two consecutive Trustees reports from 2035 on show a 75-year deficit" (`dossiers/secure-floor/4-specification.md`), and the plan's own sustainability test is also a 75-year one. Both are prefunding tests. The cushion rule is a pay-as-you-go test. They cannot both govern.
 
+## 3b. If the 75-year test stays (added after Espen's December 3 answers)
+
+Espen, December 3, after reading this note: "if we stick with the traditional 75-year rule for social security, does that still leave room for us to downshift any social security revenue at any point and upshift general fund revenue to buy down deficit/debt? i am skeptical of my own ss cushion idea now that i realize it conflicts with the 75-year rule."
+
+**Short answer: yes, a little.** As booked, Social Security passes the 75-year test with room to spare: its 75-year balance is +0.25% of taxable payroll. That room can be given back in different shapes:
+
+| Test kept | Shape of the cut | Payroll points off in 2046 | Revenue given up FY2040, $B | FY2056, $B | Debt FY2056, % of GDP | General revenue for debt under 100% by FY2056, % of GDP |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| (booked, nothing cut) | | 0 | 0 | 0 | 113.5 | 0.54 |
+| Balance at zero or better | **The fallback on its own rule:** a tenth of a point a year from 2037, stopping at 0.7 of a point in 2043 | 0.30 | 0 | 101 | 114.7 | 0.59 |
+| Balance at zero | A smaller fallback spread over the same ten years (0.67 of a point) | 0.33 | 26 | 112 | 115.2 | 0.61 |
+| Balance at zero | The same cut every year from 2037 | 0.30 | 59 | 101 | 115.5 | 0.62 |
+| Balance at zero | A cut in 2037-2056 only, booked rates after | 0.77 | 151 | 260 | 118.7 | 0.75 |
+
+- In each row the fund is never depleted through 2100 and ends with a reserve just above a year's cost.
+- **The last row is the most room the test gives inside the budget window:** most of the fallback point could wait until the late 2050s. It is the 75-year test's version of the cushion idea, at about half the size ($151B in FY2040 against $315B).
+- **A swap by itself does not buy down debt.** A dollar less Social Security revenue and a dollar more general revenue leave the deficit where it was; they change who pays. Debt falls only by general revenue raised beyond the swap. The last column is that total: the swap plus the buy-down.
+- **A flag on the booking.** SS-7.01 as decided raises the rate a tenth of a point a year "until the reports show balance, to at most 1 point". On the model's own numbers the balance turns positive at 0.7 of a point (in 2043; it is still slightly negative at 0.6), so the full point now booked is more than the rule itself would fire. Booked as the rule reads, nothing changes before 2044, FY2056 debt is 114.7% and the general-revenue need is **0.59% of GDP**. (If the steps stopped as soon as the balance was better than the trigger, −0.25, they would stop at 0.4 of a point: 116.2% and 0.65%.)
+- **The planning figure Espen asked for** (answer 4: "re-calculate after applying other feedback"): with the health fund as the exception (answer 3, c), carbon-fee transition money staying in the general fund (answer 5) and the 75-year test kept, it is **0.59% of GDP** a year from FY2036 with the fallback booked as its rule reads, or 0.54% if the full point stays booked. It is 0.95% only if the cushion rule replaces the 75-year test.
+- **One caution on the 75-year test itself.** The booked plan passes on balance but its reserve ratio is falling at the end of the period (248% to 233% over the last six years), so it does not meet the stricter "sustainable solvency" reading, with or without any of these cuts.
+
 ## 4. The health fund
 
 - The fund's own sources pay about 83% of its booked spending in FY2040; the general fund's transfer pays the rest by law ($687B in FY2040, $1,682B in FY2056; G27 A, `DEC-2026-11-25-31`). It keeps a $250B standing reserve, about three weeks of spending.
@@ -133,6 +154,7 @@ Overall deficit, booked and with the 125% cushion:
 ## 7. Method, checks and limits
 
 - **Checks (verified, ran).** The script rebuilds Social Security's booked reserve from its income and cost rates with the fund engine's own formula and matches it to $0.000B. Its debt roll reproduces `debt-gap-results.md`: 0.58% of GDP from FY2036 gives 99.1% in FY2056 (that note: 99.2).
+- **Dollar basis.** Reserves here are in the budget's dollars (the model's `macro_translation` applied), so Social Security's FY2056 reserve is $19,278B; `recovery-budget.json` holds it in the Trustees' dollars as $20,237B, the "about $20 trillion" session 1 quoted.
 - **Income-tax offset.** A lower payroll tax raises taxable pay, so 12.5% of the Social Security revenue given up comes back as income tax (the model's own fraction). Without it, FY2056 debt at a 125% cushion is 125.0%.
 - **The rule is idealized.** It holds the reserve exactly at the cushion; a real rule steps rates by tenths of a point inside the corridor, so the path would be lumpier but close.
 - **Social Security runs on the 2026 Trustees' assumptions** (the model's own caveat). The plan's immigration and wage effects would raise payroll and make the over-collection a little larger. Nothing here is an SSA score.
