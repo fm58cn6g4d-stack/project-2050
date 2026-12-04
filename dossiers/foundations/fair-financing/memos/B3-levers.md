@@ -4,7 +4,7 @@ Role: a short options memo for Espen on B3's lever, asked for on December 3 (Esp
 
 **The goal.** B3 (`DEC-2026-12-01-06`, kept at 10% by `-16`): by FY2035, no more than 10% of working-age households without children in the bottom four fifths (Q1-Q4) lose more than 2% of their income on the household test.
 
-**Update, December 4: B3's line is now 3% of income** (`DEC-2026-12-04-08`; Espen: "move B3's line to 3%"). On it the booked plan reads **9.6%** on the FY2030-39 average, so the goal is met without a lever ([household-distribution.md](../notes/household-distribution.md)). The options below were priced on the 2% line and are kept as a record; the FY2035-39 reading at 3% has not been re-run.
+**Update, December 4: B3's line is now 3% of income** (`DEC-2026-12-04-08`; Espen: "move B3's line to 3%"). On it the booked plan reads **9.6%** on the FY2030-39 average, so the goal is met without a lever ([household-distribution.md](../notes/household-distribution.md)). The options below were priced on the 2% line and are kept as a record. Both questions at the end are answered (December 4).
 
 - As booked, **18.1%** do on the way B3 is measured now: the FY2030-39 average ([household-distribution.md](../notes/household-distribution.md)).
 - Read on **FY2035-39**, the years the goal's wording points to, **22.1%** do. The health contribution and the VAT both start in 2035, so the later years are harder for this group, not easier.
@@ -95,7 +95,7 @@ Nothing should be booked until its cost to the under-100% goal has a named offse
 
 ## Questions for Espen
 
-1. Should B3 be read on FY2035-39 (22.1% today), as its wording says, or on the FY2030-39 average (18.1%), as it is now measured?
-2. Given that 10% costs 0.4-0.65% of GDP a year against the under-100% debt goal, should B3 stay at 10%?
+1. Should B3 be read on FY2035-39 (22.1% today), as its wording says, or on the FY2030-39 average (18.1%), as it is now measured? **Answered: the FY2030-39 average** (`DEC-2026-12-04-07`; Espen: "8 stays as today (over fy30-39)").
+2. Given that 10% costs 0.4-0.65% of GDP a year against the under-100% debt goal, should B3 stay at 10%? **Answered: the goal stays 10% and the line moves to 3% of income** (`DEC-2026-12-04-08`); on it the booked plan reads 9.6%, so no lever is needed.
 3. Which option, if any, should be worked up for booking: 2, 2L, 3 or 4?
 4. Should the choice wait for the R07-R17 batch, so that its offset is chosen with it?
