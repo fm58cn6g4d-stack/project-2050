@@ -8,7 +8,7 @@ Fiscal context first: the booked plan still runs an overall federal deficit of a
 
 | Goal | Measure | Now |
 | --- | --- | --- |
-| B3 guardrail (`DEC-2026-12-01-06`) | Working-age households without children in Q1-Q4 losing more than 2% of income (goal: no more than 10% by FY2035, priced through R12) | **18.1%** (38.1% lose at all) |
+| B3 guardrail (`DEC-2026-12-01-06`; line at 3% since `DEC-2026-12-04-08`) | Working-age households without children in Q1-Q4 losing more than 3% of income, FY2030-39 average (goal: no more than 10% by FY2035, priced through R12) | **9.6%** (goal met; 38.1% lose at all; 18.1% lose more than 2%) |
 | F2 (`DEC-2026-12-01-10`) | Every fifth below the top ahead in every year from FY2030 | **met: the thinnest is Q4 in FY2030 (+$133)** |
 | Each fifth, FY2030-39 average | $ a household a year | Q1 +$15,827, Q2 +$13,447, Q3 +$10,861, Q4 +$4,089, Q5 −$70,648 |
 
@@ -68,32 +68,32 @@ Each row of the plan goes to one channel. Corporate taxes are split: 25% lowers 
 
 ## 2. R06: winners and losers by kind of household
 
-Each row's fifth amount is spread over the fifth's households in proportion to the row's base in the household: measured on the CPS where D3's key is measured (pay, capped pay, coverage counts, Social Security, SNAP, housing assistance, the child benefit's own rule); where the key is typed, a stated proxy (consumption, energy and fuel by expanded income; child care and education by children; leave benefits by pay; top-end taxes by market income). A household "loses" if its net change is negative; "loses over 2%" if the loss exceeds 2% of its expanded cash income.
+Each row's fifth amount is spread over the fifth's households in proportion to the row's base in the household: measured on the CPS where D3's key is measured (pay, capped pay, coverage counts, Social Security, SNAP, housing assistance, the child benefit's own rule); where the key is typed, a stated proxy (consumption, energy and fuel by expanded income; child care and education by children; leave benefits by pay; top-end taxes by market income). A household "loses" if its net change is negative; "loses over 2%" or "over 3%" if the loss exceeds that share of its expanded cash income. B3 is read on the 3% line (`DEC-2026-12-04-08`).
 
-| Kind of household | Scope | Share of households | Average change | Share losing | Losing over 2% of income |
-| --- | --- | --- | --- | --- | --- |
-| All households | all | 100.0% | −$5,286 | 31.8% | 25.2% |
-| All households | Q1-Q4 | 100.0% | +$11,056 | 14.8% | 6.8% |
-| Working-age, no children (workers without children) | all | 35.8% | −$16,389 | 55.7% | 41.3% |
-| Working-age, no children (workers without children) | Q1-Q4 | 32.0% | +$2,758 | 38.1% | 18.1% |
-| Families with children | all | 27.1% | +$2,606 | 21.5% | 19.9% |
-| Families with children | Q1-Q4 | 27.2% | +$25,715 | 2.4% | 0.6% |
-| Retirees (65+, no pay) | all | 20.4% | +$4,600 | 8.2% | 6.6% |
-| Retirees (65+, no pay) | Q1-Q4 | 24.0% | +$7,848 | 2.7% | 1.1% |
-| Older households with pay (65+, working) | all | 14.7% | −$6,819 | 29.9% | 25.8% |
-| Older households with pay (65+, working) | Q1-Q4 | 14.0% | +$11,593 | 7.6% | 2.8% |
-| Renters | all | 33.5% | +$3,631 | 26.6% | 18.6% |
-| Renters | Q1-Q4 | 36.9% | +$12,224 | 16.8% | 7.7% |
-| Homeowners | all | 65.4% | −$10,034 | 34.6% | 28.8% |
-| Homeowners | Q1-Q4 | 61.9% | +$10,366 | 13.7% | 6.2% |
-| Rural (outside metro areas) | all | 14.2% | +$1,588 | 22.9% | 17.0% |
-| Rural (outside metro areas) | Q1-Q4 | 15.4% | +$11,405 | 11.6% | 4.9% |
-| Metro | all | 85.0% | −$6,527 | 33.4% | 26.7% |
-| Metro | Q1-Q4 | 83.7% | +$10,970 | 15.5% | 7.1% |
-| Employer coverage in the household | all | 56.3% | −$12,255 | 43.6% | 35.7% |
-| Employer coverage in the household | Q1-Q4 | 49.8% | +$11,916 | 20.3% | 9.4% |
-| Individual-market coverage, no employer coverage | all | 4.0% | +$2,253 | 20.8% | 15.2% |
-| Individual-market coverage, no employer coverage | Q1-Q4 | 4.4% | +$11,909 | 10.9% | 4.7% |
+| Kind of household | Scope | Share of households | Average change | Share losing | Losing over 2% of income | Losing over 3% of income |
+| --- | --- | --- | --- | --- | --- | --- |
+| All households | all | 100.0% | −$5,286 | 31.8% | 25.2% | 22.6% |
+| All households | Q1-Q4 | 100.0% | +$11,056 | 14.8% | 6.8% | 3.6% |
+| Working-age, no children (workers without children) | all | 35.8% | −$16,389 | 55.7% | 41.3% | 35.3% |
+| Working-age, no children (workers without children) | Q1-Q4 | 32.0% | +$2,758 | 38.1% | 18.1% | 9.6% |
+| Families with children | all | 27.1% | +$2,606 | 21.5% | 19.9% | 19.5% |
+| Families with children | Q1-Q4 | 27.2% | +$25,715 | 2.4% | 0.6% | 0.2% |
+| Retirees (65+, no pay) | all | 20.4% | +$4,600 | 8.2% | 6.6% | 6.0% |
+| Retirees (65+, no pay) | Q1-Q4 | 24.0% | +$7,848 | 2.7% | 1.1% | 0.5% |
+| Older households with pay (65+, working) | all | 14.7% | −$6,819 | 29.9% | 25.8% | 24.4% |
+| Older households with pay (65+, working) | Q1-Q4 | 14.0% | +$11,593 | 7.6% | 2.8% | 1.3% |
+| Renters | all | 33.5% | +$3,631 | 26.6% | 18.6% | 15.5% |
+| Renters | Q1-Q4 | 36.9% | +$12,224 | 16.8% | 7.7% | 4.2% |
+| Homeowners | all | 65.4% | −$10,034 | 34.6% | 28.8% | 26.4% |
+| Homeowners | Q1-Q4 | 61.9% | +$10,366 | 13.7% | 6.2% | 3.2% |
+| Rural (outside metro areas) | all | 14.2% | +$1,588 | 22.9% | 17.0% | 14.9% |
+| Rural (outside metro areas) | Q1-Q4 | 15.4% | +$11,405 | 11.6% | 4.9% | 2.7% |
+| Metro | all | 85.0% | −$6,527 | 33.4% | 26.7% | 23.9% |
+| Metro | Q1-Q4 | 83.7% | +$10,970 | 15.5% | 7.1% | 3.8% |
+| Employer coverage in the household | all | 56.3% | −$12,255 | 43.6% | 35.7% | 32.4% |
+| Employer coverage in the household | Q1-Q4 | 49.8% | +$11,916 | 20.3% | 9.4% | 4.9% |
+| Individual-market coverage, no employer coverage | all | 4.0% | +$2,253 | 20.8% | 15.2% | 13.3% |
+| Individual-market coverage, no employer coverage | Q1-Q4 | 4.4% | +$11,909 | 10.9% | 4.7% | 2.6% |
 
 ### Where it comes from, Q1-Q4 households ($ a year, by channel)
 
