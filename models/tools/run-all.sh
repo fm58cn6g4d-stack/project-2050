@@ -107,6 +107,8 @@ echo "== 8c1. decided revenue booked (DEC-2026-11-28-01: every stage G revenue d
 echo "== 8c2. fiscal path review checks (stage G step 8a: the debt goals and the dynamic layer)"; BUILD="$BUILD" python3 -W ignore::ResourceWarning "$BOOKINGS"/test_fiscal_path.py 2>&1 | tail -1
 echo "== 8c2a. debt rules of thumb (what a cost adds to FY2056 debt, for decision sheets; from the booked path)"
 python3 "$TOOLS"/goal_cost.py --rules-out "$BUILD/debt-rules-of-thumb.csv"
+echo "== 8c2b. the goals in one table (the merge gate's headline list reads the committed copy)"
+python3 "$TOOLS"/goal_cost.py --goals-out "$BUILD/goals.csv" --budget "$BUILD/whole-federal-budget.csv" --recovery "$BUILD/recovery-budget.json"
 echo "== 8c3. CLI-1 tail check (stage G step 9: the clean-energy credits after FY2039 against the decided step-down)"; BUILD="$BUILD" python3 -W ignore::ResourceWarning "$BOOKINGS"/test_cli1_tail.py 2>&1 | tail -1
 echo "== 8c4. fiscal path revision checks (stage G step 9: G23's debt goals, G24's mixes, D3 in FY2040 and FY2050, take-home)"; BUILD="$BUILD" python3 -W ignore::ResourceWarning "$BOOKINGS"/test_fiscal_revision.py 2>&1 | tail -1
 echo "== 8c4a. take-home views (R05/R06: the Gemini review's VAT scaling, Q1-Q4, the employer side and FAM-1)"; BUILD="$BUILD" python3 -W ignore::ResourceWarning "$BOOKINGS"/test_take_home_views.py 2>&1 | tail -1
@@ -182,6 +184,7 @@ OUT=(
   'whole-federal-borrowing-bridge.csv|models/data/whole-federal-borrowing-bridge.csv'
   'whole-federal-debt-two-ways.csv|models/data/whole-federal-debt-two-ways.csv'
   'debt-rules-of-thumb.csv|models/data/debt-rules-of-thumb.csv'
+  'goals.csv|models/data/goals.csv'
   'recovery-budget-paths.csv|models/data/recovery-budget-paths.csv'
   'recovery-budget-audit.csv|legacy/sources/recovery-budget-audit.csv'
   'education-component-reconciliation.csv|legacy/sources/education-component-reconciliation.csv'
