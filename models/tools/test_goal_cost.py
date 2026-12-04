@@ -68,6 +68,37 @@ class DebtAccount(unittest.TestCase):
                 self.assertTrue(any('names no offset row' in e for e in errs), (cell, errs))
             self.assertTrue(any('no offset named' in e for e in errs), (cell, errs))
 
+    def test_an_offset_pays_once(self):
+        rows = copy.deepcopy(BASE)
+        def add(pr, kind, change, **kw):
+            rows.append(dict(rows[-1], pr=pr, date='2099-01-01', kind=kind, decisions='', offset='', espen_ok='',
+                             fy2056_debt_pct=round(rows[-1]['fy2056_debt_pct'] + change, 3), **kw))
+            return G.check_account(rows, dict(BASE_NOW, debt_2056=rows[-1]['fy2056_debt_pct']), DECISIONS, BASE)
+        self.assertEqual(add('#9001', 'offset', -0.30, **{}), [])
+        self.assertEqual(add('#9002', 'booking', 0.30, **{}) != [], True)       # no offset named, no OK
+        rows[-1]['offset'] = '#9001'
+        self.assertEqual(G.check_account(rows, dict(BASE_NOW, debt_2056=rows[-1]['fy2056_debt_pct']), DECISIONS), [])
+        rows.append(dict(rows[-1], pr='#9003', fy2056_debt_pct=round(rows[-1]['fy2056_debt_pct'] + 10, 3)))
+        errs = G.check_account(rows, dict(BASE_NOW, debt_2056=rows[-1]['fy2056_debt_pct']), DECISIONS)
+        self.assertTrue(any('pays for a cost once' in e for e in errs), errs)
+        self.assertTrue(any('no offset named' in e for e in errs), errs)
+
+    def test_an_approval_row_restarts_the_small_count_without_editing_history(self):
+        rows = copy.deepcopy(BASE)
+        def small(pr):
+            rows.append(dict(rows[-1], pr=pr, date='2099-01-01', kind='booking', decisions='', offset='', espen_ok='',
+                             fy2056_debt_pct=round(rows[-1]['fy2056_debt_pct'] + 0.04, 3)))
+        def check():
+            return G.check_account(rows, dict(BASE_NOW, debt_2056=rows[-1]['fy2056_debt_pct']), DECISIONS)
+        for i in range(6):
+            small(f'#{9100 + i}')                 # 0.24: passes
+        self.assertEqual(check(), [])
+        rows.append(dict(rows[-1], pr='#9200', kind='approval', espen_ok='DEC-2026-12-03-02'))
+        small('#9201')                            # 0.04 after the approval, not 0.28
+        self.assertEqual(check(), [])
+        rows[-2]['espen_ok'] = ''
+        self.assertTrue(any('approval row moves no figure' in e for e in check()))
+
     def test_rows_already_on_main_may_not_change(self):
         rows, now = with_row('re-estimate', 0.30)
         self.assertEqual(G.check_account(rows, now, DECISIONS, BASE), [])           # adding a row is fine

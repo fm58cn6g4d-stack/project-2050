@@ -29,7 +29,9 @@ The debt account's rules (the design's part 2.3, with Espen's answers 1 to 3):
   * a `re-estimate` row (an error fixed, a new baseline, a better estimate of something decided) needs neither, but
     stays on the balance, as does a booking Espen OK'd, until an `offset` row pays for it;
   * bookings under 0.05 point need no separate OK, but once those without one sum past 0.25 point the check fails
-    until Espen has seen them.
+    until Espen has seen them: an `approval` row, which moves no figure and carries the decision ID, starts the
+    count again;
+  * an offset pays once: the bookings that name an offset row cannot add up to more than it saved.
 """
 import argparse
 import csv
@@ -53,7 +55,7 @@ SMALL = 0.05            # a booking under this many points of FY2056 debt needs 
 SMALL_SUM = 0.25        # ... until those without one sum past this
 TOLERANCE = 0.005       # the last row against the booked figure, points. The test is on the level, not on each
                         # PR's change, so movement with no row can never sum past this, however many PRs it takes.
-KINDS = ('opening', 'booking', 're-estimate', 'offset')
+KINDS = ('opening', 'booking', 're-estimate', 'offset', 'approval')
 COLUMNS = ['pr', 'date', 'kind', 'decisions', 'what', 'fy2040_deficit_bn', 'fy2040_debt_pct', 'fy2056_debt_pct',
            'offset', 'espen_ok', 'note']
 DEC = re.compile(r'^DEC-\d{4}-\d{2}-\d{2}-\d{2}$')
@@ -141,7 +143,7 @@ def check_account(rows, now, decisions=None, base_rows=None):
     for i, r in enumerate(rows):
         where = f'row {i + 1} ({r["pr"]})'
         if r['kind'] not in KINDS or (i and r['kind'] == 'opening'):
-            errs.append(f'{where}: kind "{r["kind"]}" is not one of booking, re-estimate, offset')
+            errs.append(f'{where}: kind "{r["kind"]}" is not one of booking, re-estimate, offset, approval')
         if not re.match(r'^#\d+$', r['pr']) or r['pr'] in seen:
             errs.append(f'{where}: pr must be a PR number like #562, once')
         seen.add(r['pr'])
@@ -151,6 +153,7 @@ def check_account(rows, now, decisions=None, base_rows=None):
             if not DEC.match(d) or (decisions is not None and d not in decisions):
                 errs.append(f'{where}: {d} is not a decision in charter/decisions.md')
     small = 0.0
+    room = {r['pr']: round(-ch, 3) for r, ch in changes(rows) if r['kind'] == 'offset'}   # what each offset still covers
     for r, ch in changes(rows):
         where = f'{r["pr"]}'
         cell = r['offset'].strip()
@@ -159,22 +162,36 @@ def check_account(rows, now, decisions=None, base_rows=None):
             if cell and cell.lower() != 'none' and not named:
                 errs.append(f'{where}: its offset cell reads "{cell}", which names no offset row: write the PR number '
                             f'of a row of kind offset (not its own), or "none"')
-            if ch > 0 and not named and not r['espen_ok']:
-                if ch >= SMALL:
-                    errs.append(f'{where}: adds {ch:+.2f} points of FY2056 debt with no offset named and no OK from '
+            left = max(ch, 0.0)             # an offset pays once: each booking draws down the offsets it names
+            for ref in named:
+                used = min(left, max(room.get(ref, 0.0), 0.0))
+                room[ref] = round(room[ref] - used, 3)
+                left = round(left - used, 3)
+            if named and left > 0:
+                errs.append(f'{where}: the offset rows it names ({", ".join(named)}) cover all but {left:.2f} points of '
+                            f'its {ch:+.2f}: an offset pays for a cost once')
+            if left > 0 and not r['espen_ok']:
+                if left >= SMALL:
+                    errs.append(f'{where}: adds {left:+.2f} points of FY2056 debt with no offset named and no OK from '
                                 f'Espen (DEC-2026-12-03-02): name the offset row, or record the decision ID of Espen\'s OK')
                 else:
-                    small += ch
+                    small += left
         if r['kind'] == 'offset':
             if ch >= 0:
                 errs.append(f'{where}: an offset row must lower FY2056 debt (it changes it by {ch:+.2f})')
             for ref in re.findall(r'#\d+', cell):
                 if ref not in seen or ref == r['pr']:
                     errs.append(f'{where}: it says it pays for {ref}, which has no row of its own')
-    small = round(small, 3)     # at the file's precision: 25 bookings of 0.01 are 0.25, not a float just past it
-    if small > SMALL_SUM:
-        errs.append(f'small bookings without an OK now sum to {small:.2f} points, past {SMALL_SUM}: bring them to Espen '
-                    f'as one item and record the decision ID on their rows')
+        if r['kind'] == 'approval':         # Espen has seen the small bookings so far: the count starts again
+            if ch != 0 or not r['espen_ok']:
+                errs.append(f'{where}: an approval row moves no figure and carries the decision ID of Espen\'s OK')
+            else:
+                small = 0.0
+        small = round(small, 3)     # at the file's precision: 25 bookings of 0.01 are 0.25, not a float just past it
+        if small > SMALL_SUM:
+            errs.append(f'{where}: small bookings without an OK now sum to {small:.2f} points, past {SMALL_SUM}: bring '
+                        f'them to Espen as one item and add a row of kind approval with the decision ID')
+            small = 0.0             # reported once, at the row that crossed the line
     last = rows[-1]
     for label, k, v, tol in (('FY2056 debt', 'fy2056_debt_pct', now['debt_2056'], TOLERANCE),
                              ('FY2040 debt', 'fy2040_debt_pct', now['debt_2040'], TOLERANCE),
