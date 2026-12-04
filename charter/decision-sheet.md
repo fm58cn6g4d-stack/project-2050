@@ -16,7 +16,7 @@ For each item:
 
 An item belongs here, whatever its size seems, when any of these is true:
 - it moves FY2056 debt by 0.05 point or more;
-- it moves A2, B3, F2 or Social Security's 75-year balance;
+- it moves A2 by 1 point or more, B3 by 0.5 point or more, or the 75-year balance by 0.1% of taxable payroll or more, or crosses a goal's pass line (an F2 fifth falling behind, B3 past 10%) (`DEC-2026-12-04-36`);
 - it adds or removes a program;
 - it changes or replaces a recorded decision.
 

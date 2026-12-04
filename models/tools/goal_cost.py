@@ -115,7 +115,7 @@ GOAL_COLUMNS = ['goal', 'value', 'unit', 'passes', 'what', 'source']
 def goals_rows(now, t):
     """The goals in one small table (models/data/goals.csv), for the merge gate's headline list: the gate reads
     committed files only, so it cannot run this script. `passes` is filled only where the goal is a pass-or-fail
-    test today; A2 and B3 are reported as values."""
+    test today: B3 passes at 10% or fewer (DEC-2026-12-04-08); A2 is reported as a value."""
     yn = lambda ok: 'yes' if ok else 'no'
     need = {k: v for k, v in t.items() if v is None}
     if need:
@@ -129,7 +129,7 @@ def goals_rows(now, t):
          'what': "Social Security's 75-year actuarial balance; the test is zero or better", 'source': RECOVERY},
         {'goal': 'a2', 'value': f'{t["a2"]:.1f}', 'unit': '% of Q1-Q4 workers', 'passes': '',
          'what': 'A2: workers in the bottom four fifths who come out ahead', 'source': TAKE_HOME},
-        {'goal': 'b3', 'value': f'{t["b3"]:.1f}', 'unit': '% of households', 'passes': '',
+        {'goal': 'b3', 'value': f'{t["b3"]:.1f}', 'unit': '% of households', 'passes': yn(t['b3'] <= 10),
          'what': 'B3: working-age households without children in Q1-Q4 losing more than 3% of income (DEC-2026-12-04-08)', 'source': HOUSEHOLDS},
         {'goal': 'f2', 'value': f'{t["f2"]:.0f}', 'unit': 'dollars a year', 'passes': yn(t['f2'] >= 0),
          'what': 'F2: the thinnest gain of any fifth below the top in any year from FY2030', 'source': HOUSEHOLDS},
