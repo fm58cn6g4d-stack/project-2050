@@ -187,6 +187,15 @@ class Check(unittest.TestCase):
         orphan[0], orphan[4] = 'RUN-toy-2026-11-25-b', 'd' * 40
         runs.write_text(','.join(T.RUN_COLUMNS) + '\n' + ','.join(row) + '\n' + ','.join(orphan) + '\n')
         self.assertIn('is not in this clone', self.run_check()[1])
+        # a commit that exists but is not in HEAD's history: an error in a full clone, a warning in a shallow one
+        orphan[4] = sh(self.root, 'commit-tree', 'HEAD^{tree}', '-m', 'side')
+        runs.write_text(','.join(T.RUN_COLUMNS) + '\n' + ','.join(row) + '\n' + ','.join(orphan) + '\n')
+        self.assertIn('ERROR: runs.csv RUN-toy-2026-11-25-b: commit ' + orphan[4][:12] + ' is not an ancestor', self.run_check()[1])
+        (self.root / '.git/shallow').write_text(sh(self.root, 'rev-parse', 'HEAD') + '\n')
+        rc, out = self.run_check()
+        self.assertIn('warning: runs.csv RUN-toy-2026-11-25-b: commit ' + orphan[4][:12] + ' cannot be traced', out)
+        self.assertNotIn('is not an ancestor', out)
+        (self.root / '.git/shallow').unlink()
         self.write_results('0.2.0', {'x': 2})
         self.write_changelog(['0.2.0', '0.1.0'])
         self.assertIn('no RUN- row for the current version 0.2.0', self.run_check('--no-git')[1])

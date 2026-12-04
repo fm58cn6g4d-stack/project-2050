@@ -134,6 +134,7 @@ Prefer designs that are simple for the people served and for the agencies runnin
   - An offset pays once: the bookings that name it cannot add up to more than it saved.
 - **Every such PR carries the "cost to the goals" line** at the top of its description, under the whole-budget figures. `python3 models/tools/goal_cost.py` writes it; never write it by hand.
 - **Every decision-sheet option that costs or saves money carries the line as a quick estimate** (`goal_cost.py --estimate`), marked as an estimate until the option is booked.
+- **The merge gate watches the goals.** The rebuild writes them to `models/data/goals.csv`. A PR needs Espen when booked debt in FY2040 or FY2056 moves by 0.05 point or more, when A2, B3, F2 or Social Security's 75-year balance moves at all, or when a goal starts or stops passing.
 
 ## What needs an answer now
 

@@ -6605,7 +6605,7 @@
    "dossiers/care/tools/workforce_demand.py": "7d89888bfb8187509670564bbb0d3773b801577b59c469e1e69843ece584f9a2",
    "models/tools/delivery/build_paths.py": "d88befe2e97aca2cba98da5eb2d75c1121408bdb05a3b6668f9f78c98eb3a3cd",
    "models/tools/delivery/delivery_model.py": "db97a5150d6b350600f7a323aeb13511e050b13a94dacb5451a04c18414ffbd7",
-   "models/tools/delivery/delivery_run.py": "ba4d3c4ff42b22862169330011ae448e49f26550eb43705decdc68d9e5f1e6f6",
+   "models/tools/delivery/delivery_run.py": "401dc4b012cce4eafe5f5fb3f5500d5a7eca2cf739103b7904daffe5f513b60f",
    "models/tools/delivery/economy.py": "e8923fcd7f16f356077c662554c2743cc077ca53e804d73f4d304b2d35f1a447",
    "models/tools/delivery/institutions.py": "e7cc67643a488d0db7a1ca54c27515c96e16e024940e5655f3befce6c0b7c186"
   },
@@ -6618,14 +6618,14 @@
    "models/data/whole-federal-budget.csv": "9937b0fdede50cf537fbd530401495e5fa59f6c41ba2119d0d67337665e0473e",
    "models/tools/delivery/agency_hiring.csv": "c476d75b9bf7b97c5f8fb78edadea17e701f24ba3e6b1bb403bfa8dba64eddba",
    "models/tools/delivery/build_paths.csv": "c7cb2f6c1d75d9ba4c8ecb499522b1f5ec40092584075c1b0187f676d6349a7b",
-   "models/tools/delivery/change_events.csv": "28f2d6e9fd801c72dfeec8f3743579ab46e9f7d63e4f6e1fbe487d599244e862",
+   "models/tools/delivery/change_events.csv": "5334419ce5547185b82e73cc2805f6613a23050e359246c0c1f39994077901e7",
    "models/tools/delivery/parameters.csv": "73b65f7a73b86e0ca385170354438f3e4a1f90f2da01e75ffe21dedb09d3d2cb",
    "models/tools/delivery/physical_limits.csv": "ade42fbc4b226599b606361b5fcef8e8d91d30fa5b94d8abc43f6f2b8dfdc99f",
    "models/tools/delivery/spending_sort.csv": "3a275897fa46f6836fb9a9baaa9209669fd530ad8012fe0f90896501198f0263",
    "models/tools/immigration/results.json": "897a1e4bc383be8106aa2280333cd4e08993f74a57730fa6ba75f8f0c43af044"
   },
   "model_id": "MOD-delivery",
-  "model_version": "0.7.0",
+  "model_version": "0.8.0",
   "price_basis": "not applicable (counts of workers)",
   "scenarios": [
    "central",
@@ -8495,7 +8495,7 @@
       },
       "2033": {
        "events": [
-        "HLT-7.17, 7.28: Treasury collects states' fixed payments monthly by offset (Part D clawback model) (new system)"
+        "HLT-7.17, 7.28: Treasury collects joining states' payments monthly by offset, with each state's consent in its agreement (new system)"
        ],
        "every_state": 0,
        "flag": "low",
@@ -9594,7 +9594,7 @@
       },
       "2031": {
        "events": [
-        "HLT-7: Wave 1: every child moves from Medicaid/CHIP into the plan; adults stay until cohort (workload step)",
+        "HLT-7: Wave 1: every child in a joining state moves from Medicaid/CHIP into the plan; adults stay until cohort (workload step)",
         "HLT-4.01 to 4.05: Bridge progress points begin (states report progress measures) (new rule)",
         "HOU-4.12: Medicaid tenancy services for supportive housing tenants (if the care bill passes) (new program)"
        ],
@@ -9612,7 +9612,7 @@
       },
       "2033": {
        "events": [
-        "HLT-7.17, 7.28: First cohort of states (and territories): Medicaid acute care moves to plan; fixed state payment starts (reorg)"
+        "HLT-7.17, 7.28: First cohort of states (and territories) that have joined under HLT-7.17's election: Medicaid acute care moves to plan; 90% state payment starts (reorg)"
        ],
        "every_state": 0,
        "flag": "low",
@@ -9631,8 +9631,8 @@
       "2035": {
        "events": [
         "HLT-7.17, 7.28: Last cohort of states: Medicaid acute care moves to plan; fixed payment starts (reorg)",
-        "HLT-9.01 to 9.11; HLT-4.08: Medicaid home care users move to the plan; states shrink to room and board and state option (reorg)",
-        "HLT-9.09: States' 50% long-term care payment to the plan begins (formula, offset) (new rule)",
+        "HLT-9.01 to 9.11; HLT-4.08: Medicaid home care users move to the plan in states that have joined; states shrink to room and board and state option (reorg)",
+        "HLT-9.09: Joining states' 90% long-term care payment to the plan begins (formula, offset) (new rule)",
         "HLT-9.06: State assessors apply the one national assessment tool under contract to the plan (new system)",
         "HLT-9.05, HLT-10.03: One public fiscal agent per state under contract to the plan for self-direction payroll (new system)"
        ],

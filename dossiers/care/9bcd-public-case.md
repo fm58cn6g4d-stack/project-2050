@@ -13,7 +13,7 @@ Role: section 9 of the care dossier for parts B, C and D: a plain-language brief
 - *Child care and pre-K.* For every child in every state and territory: from the 2030-31 school year, child care is free for families at or below 85% of their state's median income, and pre-K is free for 4-year-olds. From July 2032 no family pays more than 7% of its income for child care, with no income limit. By 2033-34 pre-K is free for every 3-year-old too.
 - *Care workers.* From January 2030, home care and nursing home workers paid with public money earn at least $20 an hour in 2026 dollars, rising with wages; child care and pre-K staff get the same floor from the 2030-31 school year. Early educators reach pay parity with elementary teachers by the 2036-37 school year. Nursing homes have a registered nurse on site around the clock from 2031.
 
-**What it costs.** On our estimates, about $3.5 trillion over fiscal years 2030-39 and about $730 billion in 2040, about 1.3% of the economy. About $580 billion of that 2040 figure is new beyond what the plan's budget already counts (section 6). Most of it replaces what families now pay themselves or give in unpaid care. States keep paying a share: half of what they spend on long-term care today, a fifth of child care's cost after three years, and their current pre-K spending plus a quarter of the rest (about $34 billion a year at maturity, against about $20 billion for child care). How the rest is paid is decided with the plan's other taxes.
+**What it costs.** On our estimates, about $3.5 trillion over fiscal years 2030-39 and about $730 billion in 2040, about 1.3% of the economy. About $580 billion of that 2040 figure is new beyond what the plan's budget already counts (section 6). Most of it replaces what families now pay themselves or give in unpaid care. States keep paying a share: states that join the plan's takeover of their Medicaid pay 90% of what they spend on long-term care today, a fifth of child care's cost after three years, and their current pre-K spending plus a quarter of the rest (about $34 billion a year at maturity, against about $20 billion for child care). How the rest is paid is decided with the plan's other taxes.
 
 **What it protects.** From 2035, no one spends down their savings or loses their home to get long-term care, at home or in a nursing home. No family pays more than 7% of its income for child care. Relatives can still be paid for care wherever their state allows it today.
 
@@ -28,7 +28,7 @@ Families carry the cost of care alone until they are poor enough for Medicaid. T
 - **Child care at 7% of income, at most.** That cap starts in July 2032. From 2030-31, care is free at or below 85% of state median income.
 - **Free pre-K for 3s and 4s.** It is free in schools, Head Start, centers and family child care, all at one rate.
 - **Pay the people who care.** A $20 floor for care workers comes first, because pay is what keeps workers in the job.
-- **States pay their share.** They pay half of what they spend on long-term care today, and declining the child care program saves a state nothing.
+- **States pay their share.** States that join the plan's takeover of their Medicaid pay 90% of what they spend on long-term care today. A state that stays out keeps running Medicaid and pays its whole share there.
 
 ## Hard questions, plain answers
 
@@ -46,7 +46,7 @@ Families carry the cost of care alone until they are poor enough for Medicaid. T
 
 **Won't care workers be hard to find?** Yes, this is the hardest part. Pay comes first because it has the best evidence for keeping workers. New users of help at home are phased in over 2035-36, the heaviest needs first. Free training starts before the hiring peaks.
 
-**What if a state refuses?** Families are covered either way. For long-term care, the plan pays everyone. For child care and pre-K, the federal government runs the program in that state, and the state still owes its share. That rule has not been tested in court.
+**What if a state refuses?** Families are covered either way. For child care and pre-K, the federal government runs the program in that state and pays for it. For health and long-term care, a state that stays out keeps its Medicaid program, so people on Medicaid stay covered there, and everyone else joins the plan. Staying out costs the state money, because it keeps paying its whole share instead of 90%.
 
 ## Stories (composite illustrations, not real people)
 
@@ -65,7 +65,7 @@ Families carry the cost of care alone until they are poor enough for Medicaid. T
 | "Most of the cost replaces what families now pay or give in unpaid care" | "Families come out ahead" until the taxes are set |
 | "Home care and nursing home workers paid with public money earn at least $20 an hour in 2026 dollars from January 2030; child care and pre-K staff from the 2030-31 school year" | "A $20 minimum wage": the floor covers publicly paid care only |
 | "Relatives can be paid wherever their state allows it today; a national decision follows a study" | "Pay any family caregiver, anywhere" |
-| "States pay half their current long-term care spending" | "States are off the hook" or "the federal government takes it all" |
+| "States that join pay 90% of their current long-term care spending" | "States are off the hook" or "the federal government takes it all" |
 | "Children 5 to 12 keep today's child care block grant" | "Free after-school care": school-age care stays the block grant it is today |
 | "Every child under 5 in every state and territory" | — |
 | "A registered nurse on site around the clock from 2031" | "Safe staffing in every nursing home from 2030": the full standard starts in 2035 |
@@ -87,7 +87,7 @@ Families carry the cost of care alone until they are poor enough for Medicaid. T
 | About $3.5 trillion over FY2030-39; about $730 billion in FY2040; 1.3% of GDP (project estimate) | Section 6, parts 1 and 5 | Project arithmetic, `tools/care_bcd_path.py` |
 | About $580 billion beyond what is booked, FY2040 (project estimate) | Section 6, part 5 | Project arithmetic, `tools/care_bcd_path.py` |
 | Cut by about a fifth | Memo 17 (19% lower in 2040); section 6, part 1 | Project arithmetic, `tools/care_repricing.py` |
-| States: half of current long-term care spending; a fifth of child care after three years | Section 4, HLT-9.09, FAM-2.08; section 6, part 3 | `DEC-2026-11-11-06` |
+| States: 90% of current long-term care spending for states that join; a fifth of child care after three years | Section 4, HLT-9.09, FAM-2.08; section 6, part 3 | `DEC-2026-11-11-06`, `DEC-2026-12-04-09` |
 | Three daily activities; the hold-harmless; state option below the line | Section 4, HLT-9.01, 9.02, HLT-4.08 | `DEC-2026-11-11-02`, `DEC-2026-11-11-06` |
 | Free at or below 85% of state median income; 7% cap from July 2032; pre-K 4s 2030-31, 3s 2033-34 | Section 4, FAM-2.01-2.03 | `DEC-2026-11-11-03`; EV-CAR-580 |
 | $20 floor from January 2030 (home care and nursing homes) and from 2030-31 (child care and pre-K staff); parity by 2036-37; registered nurse around the clock from 2031, full standard 2035 | Section 4, HLT-10.01, FAM-2G.01, HLT-11 | `DEC-2026-11-11-04` |

@@ -215,6 +215,30 @@ class TheLine(unittest.TestCase):
             self.assertNotIn('none.', s)
 
 
+class GoalsTable(unittest.TestCase):
+    NOW = {'deficit_2040': 2291.0, 'deficit_pct_2040': 4.23, 'debt_2040': 115.849, 'debt_2056': 113.495}
+    T = {'ss75': 0.2455, 'a2': 81.6, 'b3': 18.1, 'f2': 133}
+
+    def test_one_row_a_goal_with_pass_or_fail_where_there_is_a_test(self):
+        rows = {r['goal']: r for r in G.goals_rows(self.NOW, self.T)}
+        self.assertEqual(list(rows), ['debt_fy2056', 'debt_fy2040', 'ss75', 'a2', 'b3', 'f2'])
+        self.assertEqual((rows['debt_fy2056']['value'], rows['debt_fy2056']['passes']), ('113.495', 'no'))
+        self.assertEqual([rows[g]['passes'] for g in ('ss75', 'f2', 'a2', 'b3')], ['yes', 'yes', '', ''])
+        under = {r['goal']: r for r in G.goals_rows({**self.NOW, 'debt_2056': 99.999}, {**self.T, 'ss75': -0.001, 'f2': -40})}
+        self.assertEqual([under[g]['passes'] for g in ('debt_fy2056', 'ss75', 'f2')], ['yes', 'no', 'no'])
+        exact = {r['goal']: r for r in G.goals_rows({**self.NOW, 'debt_2056': 100.0}, self.T)}
+        self.assertEqual(exact['debt_fy2056']['passes'], 'no')          # the goal is under 100%, not 100%
+
+    def test_a_goal_that_cannot_be_read_stops_the_rebuild(self):
+        with self.assertRaises(SystemExit):
+            G.goals_rows(self.NOW, {**self.T, 'a2': None})
+
+    def test_the_committed_table_matches_the_committed_sources(self):
+        if BUILT:
+            self.skipTest('the rebuild writes and drift-checks the table itself')
+        self.assertEqual(G.read(G.GOALS), G.goals_text(G.goals_rows(G.booked(G.read(G.BUDGET)), G.tests())))
+
+
 class RulesOfThumb(unittest.TestCase):
     def test_an_earlier_dollar_costs_more(self):
         once = [float(r['fy2056_points_per_100bn_once']) for r in RULES]
