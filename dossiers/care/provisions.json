@@ -696,10 +696,10 @@
   "id": "HLT-7.17",
   "title": "States that join pay 90% of their former share: one election for the plan's takeover of their Medicaid",
   "agenda": "HLT-7",
-  "status": "decided (DEC-2026-11-10-09); the amount and the opt-in redesign, DEC-PENDING: one election per state, a condition on the plan's takeover (hook (d))",
+  "status": "decided (DEC-2026-11-10-09); the amount and the opt-in redesign, DEC-2026-12-04-09: one election per state, a condition on the plan's takeover (hook (d))",
   "decisions": [
    "DEC-2026-11-10-09",
-   "DEC-PENDING"
+   "DEC-2026-12-04-09"
   ],
   "parameters": "The election. Each state chooses, in an agreement with HHS, whether the plan takes over its Medicaid costs: acute care on its wave's dates (HLT-7.03) and long-term care from January 1, 2035 (HLT-9.09). One election covers both. A state that declines may join at the start of any later year. The payment, for a state that joins: each month, 90% of its own current Medicaid spending for its residents who move, CHIP's state part included, indexed to the plan's per-person cost growth. A state's spending on dual eligibles' Medicare premiums and cost sharing, which end at the endpoint, counts in that spending. The 10% the state keeps is its reason to join. Collection: in its agreement the state consents to collection by offset, with interest, against its remaining federal Medicaid payments and any other federal payment to the state or its agencies other than payments to individuals, through Treasury's offset program. A state that declines keeps its Medicaid program, with its existing federal match, for its Medicaid population. Those enrollees stay on Medicaid until the state joins, and the state owes the plan nothing. Residents outside that population join the plan as HLT-7.01 provides. How the holdout state's Medicaid enrollees get the plan's added benefits (for example, the plan paying second) is set in the Act's drafting. Why a condition and not a direct obligation: the takeover is new federal money. A state that declines loses nothing it has now, and declining costs it money: it keeps paying its whole share through Medicaid instead of 90% to the plan. That is the footing the United States defended for the Part D clawback (42 U.S.C. 1396u-5(c); *Texas v. Leavitt*, 2006), and the state's consent in its agreement answers the offset question (*Bowen v. Public Agencies Opposed to Social Security Entrapment*, 1986). Legal risk, stated: low, under 10-15% (a judgment, not a legal opinion: `dossiers/foundations/notes/states-payment-recheck.md`). The drafted direct obligation it replaces carried a 60-75% risk. If the condition is struck anyway, the general fund pays the difference; the residual risk is a row in the financing settlement's risk table. Cost: the 10% that joining states keep is about $77 billion in FY2040 for health and long-term care together (+3.7 points of FY2056 debt), booked separately with its offset named in R07-R17 (`DEC-2026-12-03-02`). The territories elect and pay on HLT-7.28's terms. This replaces the direct obligation drafted earlier (\"a state owes it whether or not it keeps a Medicaid program\") and its clause moving the payment to a condition when part B decided long-term care.",
   "eligibility": "States that elect the plan's takeover of their Medicaid pay 90% of their former share for their residents who move; a declining state's Medicaid enrollees stay on Medicaid",
@@ -1657,12 +1657,12 @@
   "id": "HLT-9.09",
   "title": "States that join pay 90% of current long-term care spending, in health's one election",
   "agenda": "HLT-9",
-  "status": "decided, `DEC-2026-11-11-06` question 2 and `DEC-2026-11-20-05`; the uniform 90% and the one election, DEC-PENDING",
+  "status": "decided, `DEC-2026-11-11-06` question 2 and `DEC-2026-11-20-05`; the uniform 90% and the one election, DEC-2026-12-04-09",
   "decisions": [
    "DEC-2026-11-11-02",
    "DEC-2026-11-11-06",
    "DEC-2026-11-20-05",
-   "DEC-PENDING"
+   "DEC-2026-12-04-09"
   ],
   "parameters": "A state that has joined under HLT-7.17's election pays the fund, monthly, 90% of its own current Medicaid spending on home care and on the care part of institutional care, indexed as for health, from January 1, 2035, in the same calculation and with the same collection by offset to which it consented. There is no separate election for long-term care: joining covers acute care and long-term care together. For 2030-34 the bridge's points are new federal money for states' long-term care, and their entry condition already requires states to keep their spending (HLT-4.01). A state that has not joined by 2035 keeps long-term care for its Medicaid population in its Medicaid program, with its existing federal match, until it joins (HLT-7.07 continues there), and owes the fund nothing for it. The territories pay on HLT-7.28's terms: 90% of their own current long-term care spending, which is small because their federal Medicaid money is capped. Legal risk, stated as in HLT-7.17: low, as a condition on new money with the state's consent to offset. If it is struck anyway, the general fund pays the difference. This replaces the direct obligation drafted earlier, collected by offset against any federal payment without the state's consent, which the re-check put at high risk. G1 A's move from 50% to the full share stands at the uniform 90%",
   "eligibility": "Every plan enrollee of any age who needs help with three of six daily activities or the equivalent, and everyone on Medicaid home care on December 31, 2034",
@@ -1949,11 +1949,11 @@
   "id": "FAM-2.08",
   "title": "States' shares; a state that declines owes nothing",
   "agenda": "FAM-2",
-  "status": "decided, `DEC-2026-11-11-06`, question 2; the declining-state obligation dropped, DEC-PENDING",
+  "status": "decided, `DEC-2026-11-11-06`, question 2; the declining-state obligation dropped, DEC-2026-12-04-09",
   "decisions": [
    "DEC-2026-11-11-03",
    "DEC-2026-11-11-06",
-   "DEC-PENDING"
+   "DEC-2026-12-04-09"
   ],
   "parameters": "Child care: the federal government pays 90% of direct services net of copayments for the first three school years (2030-31 to 2032-33), then 80%. Pre-K: the federal government pays 90% of the cost above states' current pre-K spending for three years, then 75% of it; states keep paying their current spending ($14.4 billion today) on top, so at maturity they pay about $34 billion of about $91 billion and the federal share of the whole is about 63% (as priced and decided, `3c-design-child-care.md`). States keep their current child care spending as maintenance of effort inside child care's share. The territories pay the same shares. Administration is federal. A state that declines or is replaced under FAM-2.07 owes nothing: HHS runs the program there and pays the whole cost, the hold-harmless case priced in `6bcd-cost.md`, part 6 (about $25 billion in FY2040 if every state declined; nothing is booked for declines). This drops the obligation drafted earlier, which collected for a program the state refused by offset against payments for other programs; the re-check rated it the weakest of the instrument's three uses (high risk). Joining states' shares are conditions on the child care and pre-K money itself, which a state may decline",
   "eligibility": "Every child under 5 (child care) and every 3- and 4-year-old (pre-K) resident in a state or territory",
