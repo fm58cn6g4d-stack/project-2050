@@ -64,10 +64,10 @@ And two simplifications in how help reaches people:
 | January 20, 2029 | Executive action: resume inventory work; pay obligated awards; start rulemakings | The President; EPA; DOE |
 | By January 2030 | R2 enacted: the price and its reporting duty, the dividend, the credits, the contracts, the first grid tranche, bill protection, heat pumps, disaster capital and premium help, the reinsurance facility with its codes condition, NFIP's debt | Congress |
 | From enactment | Credits for tax year 2030; contract rounds open | IRS; DOE |
-| October-December 2030 | The first Climate Dividend, a one-time payment through the 2020-21 payments' process, paid from an advance, in the quarter before the price begins (CLI-2A.03) | Treasury; SSA; VA; RRB |
-| January 2031 | The price begins, at D7's 2031 price (`DEC-2026-12-02-05`): at least six months after enactment and after the first dividend (CLI-2A.03) | IRS; EPA |
-| From January 2031 | The dividend's next payments use the child benefit's monthly rail, running since the benefit started on enactment in 2029 (FAM-1.07, `DEC-2026-12-04-32`) | IRS; Fiscal Service |
-| April 2031 | First quarterly excise returns: power plants on their certified quarter, industrial facilities on estimates | IRS; EPA |
+| April-June 2030 | The first Climate Dividend, a one-time payment through the 2020-21 payments' process, paid from an advance, before the price begins | Treasury; SSA; VA; RRB |
+| July 1, 2030 | The price begins at $25: the first calendar quarter at least six months after enactment and after the first dividend (CLI-2A.03) | IRS; EPA |
+| By July 2030 | The child benefit's first monthly payments (FAM-1.07); the dividend's next payments use the same rail | IRS; Fiscal Service |
+| October 2030 | First quarterly excise returns: power plants on their certified quarter, industrial facilities on estimates | IRS; EPA |
 | 2029-30 | The clean power and climate act: the standard, the Clean Air Act finding and numbers, the clean-heat standard, the grid statute, permitting, the codes condition for rebuilding aid and premium help, the inventory's date | Congress |
 | By summer 2030 | R3 enacted: the border adjustment, the methane fee, the add-ons, the bill credit, the second tranche's authority, the builders' borrowing, the transition guarantee in full | Congress |
 | Winter 2030-31 | The first automatic bill credits, matched from FY2030 rolls | States; HHS |
@@ -80,7 +80,7 @@ And two simplifications in how help reaches people:
 | 2035 | The standard at 80%; the price at about $109 | DOE; IRS |
 | 2040 | The standard at 100% | DOE |
 
-**The price's start, in every case.** The price starts on the first calendar quarter at least six months after R2's enactment, and the first dividend is paid in the quarter before (working choice, CLI-2A.03). The price is set to begin in January 2031 (`DEC-2026-12-02-05`), which meets that rule for any enactment by July 2030; a later enactment moves it later. The credits apply from the tax year of enactment. Section 6 prices FY2030 on the booked year shape, which starts the price in January 2030; the booking sets the shape (`6-cost.md`, part 1).
+**The price's start, in every case.** The price starts on the first calendar quarter at least six months after R2's enactment, and the first dividend is paid in the quarter before (working choice, CLI-2A.03). If R2 is enacted by October 2029, that is April 1, 2030; by January 2030, July 1, 2030 (the working timeline); later, later. The credits apply from the tax year of enactment. Section 6 prices FY2030 on the booked year shape, which starts the price in January 2030; the booking sets the shape (`6-cost.md`, part 1).
 
 **If the clean power and climate act is late or fails.** Nothing in R2 or R3 depends on it; the standard's payments, general-fund receipts (CLI-3A.02, `DEC-2026-11-14-02`), start with the standard itself. The guarantee, the premium help and the price's reporting base ride the reconciliation acts with their money; if the Byrd rule strikes the reinsurance facility's codes condition from R2, the facility waits for the act. Without the standard and the Clean Air Act finding, the credits' step-down (CLI-1A.02) would end subsidies without the rules that replace them; the trigger then reports it, and section 8 says what changes.
 
