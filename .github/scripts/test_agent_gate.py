@@ -105,6 +105,13 @@ class Headlines(unittest.TestCase):
         self.assertEqual(tier(**{debt: 114.5}), [3])          # under the old 1% rule this was routine
         self.assertEqual(tier(**{a2: 81.5}), [3])             # any visible move in a household test
         self.assertEqual(tier(**{"test:x: passes": True}), [3])
+        # each line sits at or below the last decimal goals.csv writes, so one unit there always reaches Espen
+        last = {"ss75": (0.246, 0.245), "a2": (81.6, 81.5), "b3": (18.1, 18.2), "f2": (133.0, 132.0)}
+        for goal in POLICY["headlines"]["goals"]:
+            if goal["id"] in last:
+                b, a = last[goal["id"]]
+                rows = g.compare_headlines({"goal:" + goal["label"]: b}, {"goal:" + goal["label"]: a}, POLICY)
+                self.assertEqual([r[3] for r in rows], [3], goal["id"])
         gone = dict(base); del gone[a2]
         self.assertEqual([r[3] for r in g.compare_headlines(base, gone, POLICY)], [3])
 

@@ -55,6 +55,10 @@ S05 = {y: -float(s05["y%d" % y]) for y in YB}
 LTC = {y: LTC50[y] + S05[y] for y in YB}
 ALL = {y: HEALTH[y] + LTC[y] for y in YB}
 PLAN_SPENDING = component("HLT-7", "plan-spending")
+# The single plan's gross cost in FY2040, $B: health-cost-review.md, the sources table ("Total 7,345").
+# HLT-7/plan-spending is net of the federal money replaced and of half the states' payment, so a benefit cut is
+# sized against this gross figure, not that line.
+PLAN_GROSS_2040 = 7345.0
 LTC_GROSS = {y: component("HLT-9", "home-care-benefit")[y] + component("HLT-9", "institutional-care-part")[y] for y in YB}
 
 # ---- the booked whole budget ----
@@ -142,8 +146,8 @@ def show_fallbacks():
     pt = 243.4 / 1.09   # 2-settlement.md part 5: $243.4B in FY2040 is +1.09 base-rate points
     for label, p in (("Long-term care", LTC), ("Health", HEALTH), ("Both", ALL)):
         print("- %s: FY2040 %.1f = %.2f points of the health contribution's base rate (at $%.0fB a point, settlement part 5);"
-              " %.1f%% of the plan's spending line; %.1f%% of LTC gross. FY2056 %.1f (%.2f%% of GDP)." % (
-                  label, p[2040], p[2040] / pt, pt, 100 * p[2040] / PLAN_SPENDING[2040], 100 * p[2040] / LTC_GROSS[2040],
+              " %.1f%% of the plan's gross cost ($%.0fB); %.1f%% of LTC gross. FY2056 %.1f (%.2f%% of GDP)." % (
+                  label, p[2040], p[2040] / pt, pt, 100 * p[2040] / PLAN_GROSS_2040, PLAN_GROSS_2040, 100 * p[2040] / LTC_GROSS[2040],
                   p[2056], 100 * p[2056] / GDP[2056]))
 
 
