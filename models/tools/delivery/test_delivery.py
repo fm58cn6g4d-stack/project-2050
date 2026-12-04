@@ -192,6 +192,25 @@ class Institutions(unittest.TestCase):
             else:
                 self.assertFalse(a['status'].startswith('late'), k)
 
+    def test_hiring_by_number_reads_the_same_record(self):
+        """The staff-a-year reading uses the numbers the record basis quotes, and its verdict follows its own arithmetic."""
+        import re
+        for r in m.INST.hiring_rows():
+            quoted = [int(x.replace(',', '')) for x in re.findall(r'\+([\d,]+)', r['record_basis'])][:2]
+            self.assertEqual([int(r['record_staff_sustained']), int(r['record_staff_best_year'])], quoted, r['id'])
+            self.assertGreaterEqual(int(r['record_staff_best_year']), int(r['record_staff_sustained']), r['id'])
+        h = self.res['institutions']['hiring']
+        for k, a in h['agencies'].items():
+            n = a['cases']['central']['by_number']
+            self.assertEqual(a['status_by_number'].startswith('late'), n['needed_a_year'] > n['record_a_year'] + 1e-9, k)
+            late = [a['status'].startswith('late'), a['status_by_number'].startswith('late')]
+            if a['readings_agree'] == 'late under both readings':
+                self.assertEqual(late, [True, True], k)
+            self.assertEqual(k in h['depends_on_reading'], a['readings_agree'] == 'depends on the reading', k)
+        irs = _series(HIRING_DATA, 'IRS', 'On-board staff, end of September: IRS (all staff)')
+        best = max((irs[y] - irs[y - 3]) / 3 for y in irs if y - 3 in irs and y <= 2025)
+        self.assertAlmostEqual(best, float({r['id']: r for r in m.INST.hiring_rows()}['irs']['record_staff_sustained']), delta=0.5)
+
     def test_hiring_sources_exist(self):
         import re
         for r in m.INST.hiring_rows():
@@ -496,7 +515,8 @@ def episode_rows(ev):
         ev(B('BM-DEL-18', 'Construction, 2013-18: jobs grew 4.5% a year while building prices rose about 2.5% a year. A pace with no unusual price rise should not read high: the growth above which the model flags construction high should be at least 4.5',
              (4.5, 99.0), N5 + ' (BLS CES through FRED, USCONS; producer price index for new warehouse building, PCU236221236221)', 'BLS, read December 2026', '% a year',
              0.1, 'range', 'a tenth of a point',
-             'Independent, and a miss that teaches something: the model would have flagged 2013-18 high, and little happened to prices. Those years rehired workers laid off in the 2008-10 bust (2.2 million construction jobs lost). The flags assume growth from full employment, as CBO projects for 2029-36; after a slump they overstate pressure.'),
+             'Partly in-sample, and a miss that teaches something: the construction ceiling\'s own evidence cites 2013-18 (`ceiling_pts_construction`), so this is not an independent test. The model would have flagged 2013-18 high, and little happened to prices. Those years rehired workers laid off in the 2008-10 bust (2.2 million construction jobs lost). The flags assume growth from full employment, as CBO projects for 2029-36; after a slump they overstate pressure.',
+             in_sample=True),
            g('construction', 'high')),
         ev(B('BM-DEL-19', 'Health jobs after the 2014 coverage expansion: growth ran 0.9 point a year above its earlier trend in 2015-16 with no pay spike and waits up about a day. A pace that was absorbed should read low: the extra growth at which the model first flags nurses raised should be at least 0.9',
              (0.9, 99.0), N3 + ' (BLS CES through FRED, CES6562000101; Health Affairs and NEJM studies cited there)', 'BLS, read December 2026', 'points a year',
