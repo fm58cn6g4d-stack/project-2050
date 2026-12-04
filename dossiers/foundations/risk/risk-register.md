@@ -177,7 +177,7 @@ Rows that share a cause. The sum is the sized rows added up; it leaves out any i
 
 - **Kind:** prices and interest.
 - **What rests on it:** Every booked dollar amount not tied to prices.
-- **Size:** not sized yet. The indexation list (small fix 9), not yet built.
+- **Size:** not sized yet. The indexation list (dossiers/foundations/risk/indexation-list.md) counts the amounts said to be fixed and those whose text does not say; a dollar size needs a review of each and how many people it reaches.
 - **For households:** Row by row: households where a benefit erodes, revenue where a threshold does.
 - **Fails together with:** none named.
 - **Early sign:** CPI against each amount on the indexation list.
