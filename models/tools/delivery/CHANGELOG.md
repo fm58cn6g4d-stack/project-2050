@@ -2,6 +2,37 @@
 
 Role: the version history of `MOD-delivery`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.6.1 (2026-12-04)
+
+- **One fix from Codex's third review of #577.** The stress and favourable cases of the economy-wide indicator took the same end of CBO's range for spending and for taxes, which partly cancel because taxes are subtracted. The stress case now pairs the high spending weights with the low tax weights, and the favourable case the reverse (`economy.py`). The weight on broad taxes also weights the spending that replaces private payments and the health swap; their net is a tax in every year, so it takes the tax side. A test holds the stress reading at or above central, and central at or above favourable, in every year.
+- **Results:** central case unchanged. Stress: the push on demand in FY2030 is 4.40% of potential output (was 3.19%) and the reading against CBO's gap 2.72% (was 1.80%); FY2029 1.98% (was 1.70%); both years stay flagged raised, none high (the high line is 3.0). Favourable: the push is at or below zero in every year (was 0.3% to 0.9%); no year flagged, as before. No flag, verdict or recommendation moved.
+
+## 0.6.0 (2026-12-04)
+
+- **Two fixes from Codex's review of #577.** (1) An agency's first dated need is now a point in time, not the end of the fiscal year that contains it (`agency_hiring.csv`: `first_need_at`, `first_need_date`): USCIS's filing window opens on October 1, 2030, the first day of FY2031, so its staff are due by the end of FY2030, not FY2031; the IRS's, SSA's, HUD's and CMS's first needs fall inside a fiscal year and are read at that date. (2) The cap on the clean-energy credits in FY2038-39 (settlement S17) is sorted as the credits it reduces, not as bookkeeping (`spending_sort.csv`).
+- **Results:** USCIS is late by six years, not five, and a year late even at its best single year held every year (it needs 29% a year for two years, not 18.5% for three); at its first dated need it has 21% of the added staff, not 32%. Share of added staff on board at the first dated need: IRS 31% (was 36%), SSA 12% (16%), CMS 25% (41%), HUD 5% (6%). Economy-wide: the new claim on real resources in FY2038 and FY2039 is 1.73% and 1.70% of potential output (was 1.75% and 1.73%), the push on demand 2.76% and 2.61% (was 2.80% and 2.65%); no flag moved. Nothing else moved.
+
+## 0.5.1 (2026-12-04)
+
+- **Two nits from the review of #575:** the care pool reads its start year from its members' `supply_start` parameters instead of a fixed 2030; the card says a building line's "by" year is its peak year, not a due date. (The reviewer's third nit, the replacement-battery undercount in 0.2.0, was fixed in 0.3.0.)
+- **Results:** no figure moved.
+
+## 0.5.0 (2026-12-04)
+
+- **Stage 5:** thirteen more validation rows (`BM-DEL-12` to `-24`): four check the hiring and physical records against the research series; nine run the model's flags on past surges, six of them independent (construction in 2003-06, 2013-18 and 2021-24, health jobs after 2014, the Korean War build-up, the early-1980s build-up) and three the episodes the economy-wide thresholds were set between. Five of the six independent rows pass; the 2013-18 construction recovery is a miss, explained in the card. `remedies` (how much later each group's schedule would have to run to fit) is a new results key; `findings_tables.py` writes the generated tables of the findings note (`dossiers/foundations/delivery-capacity/findings.md`), and a test keeps them current.
+- **Results:** no existing figure moved. New: child care and pre-K fit the central ceiling six years later than planned and the high ceiling two years later; home care two years later; line workers three; heating and cooling installers one.
+
+## 0.4.0 (2026-12-04)
+
+- **Stage 4:** room in the whole economy and the price table (`economy.py`; Espen's inflation-risk decision, `DEC-2026-12-03-12`). `spending_sort.csv` sorts every booked line of the budget model's case `mixed` by kind of spending and by who pays; two indicators by fiscal year against CBO's output gap (the new claim on real resources and the push on demand, with CBO's multiplier ranges as weights); a year-by-year price flag for each worker group (`year_flags`); the sector-by-year price table with who bears it and a rough size from past episodes; the VAT's one-time price step. New results keys `economy` and `price_table`.
+- **Results:** no existing figure moved. New (central; favourable and stress in brackets): the plan's new claim on workers and materials rises from 0.8% of potential output in FY2030 to 1.7% in FY2036 (1.3, 2.1); its push on demand is 1.9% in FY2030 (0.7, 3.2) and 2.9% in FY2036 (1.0, 4.8). Read as a change against CBO's gap, FY2029 and FY2030 are flagged raised (about +1.1 points each; not flagged in the favourable case) and no year is flagged high; rough size 0.2 point of inflation (0 to 0.5). By sector, child care is high in 2031-35, grid equipment and line crews high in 2030-40, heat pumps high in 2031-40, construction and home care raised. The VAT is a one-time step of about 0.9% in consumer prices from FY2035.
+
+## 0.3.0 (2026-12-04)
+
+- **Stage 3:** the agency hiring calendar (`agency_hiring.csv`: ten agencies, OPM staff records 2005-2026), the change-load calendar (`change_events.csv`: 272 dated changes on 24 kinds of office, each quoted from a dossier line that a test re-reads) and the named physical limits (`physical_limits.csv`: wind and solar connections, batteries, high-voltage lines, heat pumps, homes, transformers), in `institutions.py`. New results keys `institutions` and `physical_limits`.
+- **Two changes to stage 2:** storage now counts the batteries installed to replace worn-out ones (Codex's review of #575); and the first building year is phased, half of the measured 2030 build wanted in 2030 (`build_first_year_share`; a third favourable, all of it in the stress case), because the programs open during the year and part of the step is the energy model's investors acting early.
+- **Results:** care and health did not move. Building: electricians go from short in 2030 to tight (1.5 points a year needed against a ceiling of 2.0, was 2.9); construction trades stay tight (1.7 points against 2.0, was 2.0); line workers stay short in 2030-37 (2.8 points against 1.5, was 3.7); clean-power building peaks at 113,000 workers, not 106,000. New: at their best past pace HUD, OSHA and USDA Rural Development do not reach the plan's staff by 2040, USCIS is five years late, Wage and Hour three, SSA and the immigration courts one; the IRS and CMS are tight; FEMA is on time. The IRS has 11 major changes in 2030, HUD 7; five kinds of state office have three or more in one year. Wind and solar connections, batteries and heat pumps are above the record in every year from 2030 or 2031; high-voltage miles and homes are inside it.
+
 ## 0.2.0 (2026-12-03)
 
 - **Stage 2:** four worker groups (construction trades, electricians, line workers, heating and cooling installers) and eight building lines for clean power, the grid, housing, transportation and heat pumps, from the plan's build above current law (`build_paths.csv`, `build_paths.py`); the shared care pool (`care_pool`); the schedule sensitivity (`sensitivity`).
