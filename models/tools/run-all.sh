@@ -92,6 +92,9 @@ python3 -W ignore::ResourceWarning "$TOOLS"/recovery-budget/test_model.py
 echo "== 8c. whole federal budget reporting (current law, booked plan and change; interest included)"
 python3 "$TOOLS"/whole_federal_report.py --input "$BUILD/recovery-budget.json" --out-dir "$BUILD"
 python3 "$TOOLS"/test_whole_federal_report.py
+echo "== 8c. debt account and the cost-to-the-goals line (DEC-2026-12-03-02: a PR that moves booked debt adds its row to models/data/debt-account.csv)"
+P2050_BUDGET_CSV="$BUILD/whole-federal-budget.csv" python3 "$TOOLS"/test_goal_cost.py 2>&1 | tail -1
+python3 "$TOOLS"/goal_cost.py --check --budget "$BUILD/whole-federal-budget.csv"
 echo "== 8c. secure floor booking check (review step 7: FAM-1, INC-1 to 5, the leave step, Social Security as decided)"; BUILD="$BUILD" python3 -W ignore::ResourceWarning "$BOOKINGS"/test_fiscal_secure_floor.py 2>&1 | tail -1
 echo "== 8c. immigration booking check (review step 5: IMM-1 as components, E-Verify revenue and the H-1B offset apart, USCIS shares out)"; BUILD="$BUILD" python3 -W ignore::ResourceWarning "$BOOKINGS"/test_fiscal_immigration.py 2>&1 | tail -1
 echo "== 8c. clean power booking check (memo 1 B, CLI-10, CLI-5H, CLI-11, the standard's payments, the transition share from FY2040)"; BUILD="$BUILD" python3 -W ignore::ResourceWarning "$BOOKINGS"/test_fiscal_clean_power.py 2>&1 | tail -1
@@ -102,6 +105,8 @@ echo "== 8c. democratic renewal booking check (the library line, legal aid, D4 o
 echo "== 8c. financing settlement booking check (stage G steps 7 and 12: settlement.json, its paths and D3 rows; G24 B booked, the general fund closes FY2035 and FY2039-56)"; BUILD="$BUILD" python3 -W ignore::ResourceWarning "$BOOKINGS"/test_settlement_booking.py 2>&1 | tail -1
 echo "== 8c1. decided revenue booked (DEC-2026-11-28-01: every stage G revenue decision in decided-revenue.csv, each booked one in the settlement)"; python3 -W ignore::ResourceWarning "$BOOKINGS"/test_decided_revenue.py 2>&1 | tail -1
 echo "== 8c2. fiscal path review checks (stage G step 8a: the debt goals and the dynamic layer)"; BUILD="$BUILD" python3 -W ignore::ResourceWarning "$BOOKINGS"/test_fiscal_path.py 2>&1 | tail -1
+echo "== 8c2a. debt rules of thumb (what a cost adds to FY2056 debt, for decision sheets; from the booked path)"
+python3 "$TOOLS"/goal_cost.py --rules-out "$BUILD/debt-rules-of-thumb.csv"
 echo "== 8c3. CLI-1 tail check (stage G step 9: the clean-energy credits after FY2039 against the decided step-down)"; BUILD="$BUILD" python3 -W ignore::ResourceWarning "$BOOKINGS"/test_cli1_tail.py 2>&1 | tail -1
 echo "== 8c4. fiscal path revision checks (stage G step 9: G23's debt goals, G24's mixes, D3 in FY2040 and FY2050, take-home)"; BUILD="$BUILD" python3 -W ignore::ResourceWarning "$BOOKINGS"/test_fiscal_revision.py 2>&1 | tail -1
 echo "== 8c4a. take-home views (R05/R06: the Gemini review's VAT scaling, Q1-Q4, the employer side and FAM-1)"; BUILD="$BUILD" python3 -W ignore::ResourceWarning "$BOOKINGS"/test_take_home_views.py 2>&1 | tail -1
@@ -176,6 +181,7 @@ OUT=(
   'whole-federal-budget.csv|models/data/whole-federal-budget.csv'
   'whole-federal-borrowing-bridge.csv|models/data/whole-federal-borrowing-bridge.csv'
   'whole-federal-debt-two-ways.csv|models/data/whole-federal-debt-two-ways.csv'
+  'debt-rules-of-thumb.csv|models/data/debt-rules-of-thumb.csv'
   'recovery-budget-paths.csv|models/data/recovery-budget-paths.csv'
   'recovery-budget-audit.csv|legacy/sources/recovery-budget-audit.csv'
   'education-component-reconciliation.csv|legacy/sources/education-component-reconciliation.csv'
