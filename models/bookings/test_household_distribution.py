@@ -47,7 +47,20 @@ class Distribution(unittest.TestCase):
         self.assertIn('Q4 %s' % H.money(q4), text)
         v = D['sub'][('Working-age, no children (workers without children)', 'Q1-Q4')]
         self.assertIn('%.1f%% of them lose and %.1f%% lose more than 2%%' % (v['lose'], v['lose2']), text)
+        self.assertIn('%.1f%% lose more than 3%%, B3\'s line' % v['lose3'], text)
         self.assertIn('FY2030 (%s)' % H.money(D['yearly'][2030]['Q4']), text)
+
+    def test_b3_is_read_on_the_3_percent_line(self):
+        # DEC-2026-12-04-08: B3's line moved from 2% to 3% of income; the goal stays 10% or fewer
+        self.assertEqual(H.B3_LINE, 0.03)
+        v = D['sub'][(H.B3_GROUP, 'Q1-Q4')]
+        self.assertLessEqual(v['lose3'], v['lose2'])
+        self.assertLessEqual(v['lose2'], v['lose'])
+        md = H.markdown(D)
+        line = next(l for l in md.splitlines() if l.startswith('| B3 guardrail'))
+        self.assertIn('losing more than 3% of income', line)
+        self.assertIn('**%.1f%%**' % v['lose3'], line)
+        self.assertIn('goal met' if v['lose3'] <= 10 else 'goal not met', line)
 
     def test_note_is_current(self):
         self.assertEqual(H.OUT.read_text(), H.markdown(D))

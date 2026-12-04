@@ -198,7 +198,7 @@ def line_arrival(L=None, ags=None):
 
 
 def hud_launch(L=None, ags=None):
-    """HUD: the share of the plan's staffing path on board in FY2030-34 (awards are sized to staff, December 4 decision -20 (PR #581)),
+    """HUD: the share of the plan's staffing path on board in FY2030-34 (awards are sized to staff, `DEC-2026-12-04-20`),
     by path and reading. The plan's path is the hiring calendar's: a quarter of the +3,300 target a year from FY2030."""
     L, ags = L or levers(), ags or agencies()
     v = verdicts(L, ags)['hud']

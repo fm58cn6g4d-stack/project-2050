@@ -11,41 +11,41 @@ BAAJA is now in the baseline of every case except the "before BAAJA" reference r
 | Before BAAJA, the results of record's method (fixed transmission effect): 2029 current law | 50% / 56% / 60% | after 2050 | 1.0 / 1.0 | 9.2 / 14.2 | 930 | 0 |
 | Before BAAJA, the results of record: the decided set | 57% / 73% / 87% | 2038 | 1.2 / 1.8 | 12.7 / 22.8 | 1,836 | 163 |
 | Before BAAJA, demand-responsive transmission: 2029 current law | 47% / 53% / 59% | after 2050 | 1.2 / 1.2 | 10.8 / 16.6 | 1,110 | 0 |
-| Before BAAJA, demand-responsive transmission: the decided set | 50% / 67% / 85% | 2039 | 1.4 / 2.1 | 14.6 / 26.5 | 2,097 | 286 |
+| Before BAAJA, demand-responsive transmission: the decided set | 51% / 67% / 85% | 2039 | 1.4 / 2.1 | 14.6 / 26.5 | 2,097 | 284 |
 | BAAJA at full strength (every agency at target): 2029 current law | 48% / 55% / 64% | 2049 | 1.6 / 2.7 | 17.9 / 34.0 | 2,737 | 0 |
-| BAAJA at full strength: the decided set, the builder from 2030 (December 4 decision -22 (PR #581)) | 50% / 69% / 94% | 2037 | 1.8 / 4.0 | 23.0 / 48.9 | 3,980 | 203 |
+| BAAJA at full strength: the decided set, the builder from 2030 (`DEC-2026-12-04-22`) | 51% / 69% / 94% | 2037 | 1.8 / 4.0 | 23.0 / 48.9 | 3,980 | 193 |
 | Check: before BAAJA, 2029 current law, high load (LBNL's high data-center path, base growth 0.8%; RFF ran high demand) | 45% / 50% / 56% | after 2050 | 1.2 / 1.3 | 11.2 / 17.6 | 1,173 | 0 |
 | Check: BAAJA at full strength, 2029 current law, high load | 46% / 53% / 62% | after 2050 | 1.8 / 3.8 | 22.0 / 47.0 | 3,980 | 0 |
-| Path E (early): Congress raises permitting and HUD staff steadily over FY2027-29: 2029 current law with BAAJA | 48% / 55% / 63% | 2050 | 1.6 / 2.6 | 17.2 / 32.7 | 2,689 | 0 |
-| Path E (early): Congress raises permitting and HUD staff steadily over FY2027-29: the decided set with BAAJA, the builder from 2030 | 50% / 69% / 94% | 2037 | 1.8 / 4.0 | 22.8 / 48.6 | 3,980 | 204 |
-| Path E (early): Congress raises permitting and HUD staff steadily over FY2027-29: the decided set with BAAJA but without the plan's grid statute and standby builder (CLI-6, CLI-10) | 50% / 69% / 92% | 2038 | 1.7 / 4.0 | 22.5 / 48.2 | 3,980 | 206 |
-| Path E (early): Congress raises permitting and HUD staff steadily over FY2027-29: the decided set, low end (response ceiling a quarter lower, crews growing 5% a year) | 50% / 69% / 93% | 2038 | 1.7 / 3.4 | 20.7 / 44.1 | 3,980 | 209 |
-| Path E (early): Congress raises permitting and HUD staff steadily over FY2027-29: the decided set, high end (response ceiling a quarter higher, crews growing 15% a year) | 50% / 69% / 94% | 2037 | 1.9 / 4.3 | 25.3 / 51.8 | 3,980 | 204 |
+| Path E (early): Congress raises permitting and HUD staff steadily over FY2027-29: 2029 current law with BAAJA | 48% / 55% / 63% | 2050 | 1.6 / 2.6 | 17.2 / 32.7 | 2,688 | 0 |
+| Path E (early): Congress raises permitting and HUD staff steadily over FY2027-29: the decided set with BAAJA, the builder from 2030 | 51% / 69% / 94% | 2037 | 1.8 / 4.0 | 22.8 / 48.6 | 3,980 | 193 |
+| Path E (early): Congress raises permitting and HUD staff steadily over FY2027-29: the decided set with BAAJA but without the plan's grid statute and standby builder (CLI-6, CLI-10) | 51% / 69% / 92% | 2037 | 1.7 / 4.0 | 22.4 / 48.2 | 3,980 | 195 |
+| Path E (early): Congress raises permitting and HUD staff steadily over FY2027-29: the decided set, low end (response ceiling a quarter lower, crews growing 5% a year) | 51% / 69% / 93% | 2037 | 1.7 / 3.4 | 20.7 / 44.1 | 3,980 | 202 |
+| Path E (early): Congress raises permitting and HUD staff steadily over FY2027-29: the decided set, high end (response ceiling a quarter higher, crews growing 15% a year) | 51% / 69% / 94% | 2037 | 1.9 / 4.3 | 25.3 / 51.8 | 3,980 | 195 |
 | Path E (early): Congress raises permitting and HUD staff steadily over FY2027-29: cross-check, the hand-set effect (2.0 points, no demand response, no line ceiling) | 57% / 80% / 96% | 2036 | 1.5 / 3.3 | 18.5 / 39.4 | 3,567 | 17 |
-| Path E (early): Congress raises permitting and HUD staff steadily over FY2027-29: the decided set, staffing read as a percentage of size only | 50% / 69% / 94% | 2037 | 1.8 / 4.0 | 22.8 / 48.6 | 3,980 | 204 |
-| Path E (early): Congress raises permitting and HUD staff steadily over FY2027-29: the decided set, staffing read as staff added a year only | 50% / 69% / 94% | 2037 | 1.8 / 4.0 | 22.8 / 48.6 | 3,980 | 204 |
-| Path L (late): small increases in FY2027-28; most re-staffing enacted in 2029 with the plan: 2029 current law with BAAJA | 48% / 55% / 63% | 2050 | 1.5 / 2.6 | 17.0 / 32.3 | 2,663 | 0 |
-| Path L (late): small increases in FY2027-28; most re-staffing enacted in 2029 with the plan: the decided set with BAAJA, the builder from 2031 | 50% / 69% / 94% | 2037 | 1.7 / 4.0 | 22.5 / 48.3 | 3,980 | 204 |
-| Path L (late): small increases in FY2027-28; most re-staffing enacted in 2029 with the plan: the decided set with BAAJA but without the plan's grid statute and standby builder (CLI-6, CLI-10) | 50% / 69% / 92% | 2038 | 1.7 / 4.0 | 22.4 / 48.1 | 3,980 | 206 |
-| Path L (late): small increases in FY2027-28; most re-staffing enacted in 2029 with the plan: the decided set, low end (response ceiling a quarter lower, crews growing 5% a year) | 50% / 69% / 93% | 2038 | 1.6 / 3.4 | 20.5 / 43.9 | 3,980 | 209 |
-| Path L (late): small increases in FY2027-28; most re-staffing enacted in 2029 with the plan: the decided set, high end (response ceiling a quarter higher, crews growing 15% a year) | 50% / 69% / 94% | 2037 | 1.8 / 4.3 | 25.1 / 51.5 | 3,980 | 204 |
+| Path E (early): Congress raises permitting and HUD staff steadily over FY2027-29: the decided set, staffing read as a percentage of size only | 51% / 69% / 94% | 2037 | 1.8 / 4.0 | 22.8 / 48.6 | 3,980 | 193 |
+| Path E (early): Congress raises permitting and HUD staff steadily over FY2027-29: the decided set, staffing read as staff added a year only | 51% / 69% / 94% | 2037 | 1.8 / 4.0 | 22.8 / 48.6 | 3,980 | 193 |
+| Path L (late): small increases in FY2027-28; most re-staffing enacted in 2029 with the plan: 2029 current law with BAAJA | 48% / 55% / 63% | 2050 | 1.5 / 2.6 | 17.0 / 32.3 | 2,662 | 0 |
+| Path L (late): small increases in FY2027-28; most re-staffing enacted in 2029 with the plan: the decided set with BAAJA, the builder from 2031 | 51% / 69% / 94% | 2037 | 1.7 / 4.0 | 22.5 / 48.3 | 3,980 | 193 |
+| Path L (late): small increases in FY2027-28; most re-staffing enacted in 2029 with the plan: the decided set with BAAJA but without the plan's grid statute and standby builder (CLI-6, CLI-10) | 51% / 69% / 92% | 2037 | 1.7 / 4.0 | 22.4 / 48.1 | 3,980 | 196 |
+| Path L (late): small increases in FY2027-28; most re-staffing enacted in 2029 with the plan: the decided set, low end (response ceiling a quarter lower, crews growing 5% a year) | 51% / 69% / 93% | 2038 | 1.6 / 3.4 | 20.5 / 43.9 | 3,980 | 202 |
+| Path L (late): small increases in FY2027-28; most re-staffing enacted in 2029 with the plan: the decided set, high end (response ceiling a quarter higher, crews growing 15% a year) | 51% / 69% / 94% | 2037 | 1.8 / 4.3 | 25.1 / 51.5 | 3,980 | 195 |
 | Path L (late): small increases in FY2027-28; most re-staffing enacted in 2029 with the plan: cross-check, the hand-set effect (2.0 points, no demand response, no line ceiling) | 57% / 79% / 96% | 2036 | 1.5 / 3.2 | 18.0 / 38.5 | 3,560 | 27 |
 | Path L, the decided set: transmission responds to need, everything else at fixed rates (the step before the demand world) | 57% / 82% / 97% | 2035 | 1.6 / 4.0 | 21.9 / 47.6 | 3,980 | 4 |
 | Path L: + data-center load on its own path (base growth without data centers) | 56% / 81% / 96% | 2035 | 1.7 / 4.0 | 22.3 / 48.0 | 3,980 | 9 |
 | Path L: + interconnection studies slow as the queue grows | 56% / 81% / 96% | 2035 | 1.7 / 4.0 | 22.3 / 48.0 | 3,980 | 9 |
 | Path L: + storage answers curtailment (the full demand world without the build ceiling) | 56% / 81% / 96% | 2035 | 1.7 / 4.0 | 22.3 / 48.0 | 3,980 | 9 |
-| Path L, the full demand world, low data-center and base load (LBNL low) | 53% / 74% / 96% | 2036 | 1.3 / 4.0 | 20.6 / 46.0 | 3,980 | 77 |
-| Path L, the full demand world, high data-center and base load (LBNL high) | 48% / 63% / 86% | 2039 | 1.9 / 4.0 | 23.2 / 49.1 | 3,980 | 375 |
+| Path L, the full demand world, low data-center and base load (LBNL low) | 53% / 75% / 96% | 2036 | 1.3 / 4.0 | 20.6 / 45.9 | 3,980 | 68 |
+| Path L, the full demand world, high data-center and base load (LBNL high) | 48% / 63% / 87% | 2039 | 1.9 / 4.0 | 23.2 / 49.1 | 3,980 | 365 |
 | Path L, the full demand world, the build ceiling's constraints at their low ends (equipment, workforce, siting) | 48% / 60% / 81% | 2040 | 1.8 / 4.0 | 22.6 / 48.4 | 3,980 | 413 |
-| Path L, the full demand world, the build ceiling's constraints at their high ends (equipment, workforce, siting) | 53% / 77% / 96% | 2036 | 1.7 / 4.0 | 22.4 / 48.2 | 3,980 | 44 |
-| Path L: the plan's equipment orders and workforce training start a year earlier (2028 and 2029) | 51% / 71% / 94% | 2037 | 1.7 / 4.0 | 22.5 / 48.3 | 3,980 | 168 |
-| Path L: equipment orders and training start two years earlier (2027 and 2028; the 2027-28 exception) | 51% / 73% / 95% | 2037 | 1.7 / 4.0 | 22.5 / 48.3 | 3,980 | 118 |
+| Path L, the full demand world, the build ceiling's constraints at their high ends (equipment, workforce, siting) | 53% / 78% / 96% | 2036 | 1.7 / 4.0 | 22.4 / 48.2 | 3,980 | 40 |
+| Path L: the plan's equipment orders and workforce training start a year earlier (2028 and 2029) | 51% / 71% / 94% | 2037 | 1.7 / 4.0 | 22.5 / 48.3 | 3,980 | 159 |
+| Path L: equipment orders and training start two years earlier (2027 and 2028; the 2027-28 exception) | 52% / 73% / 95% | 2037 | 1.7 / 4.0 | 22.5 / 48.3 | 3,980 | 111 |
 | Reference only: Path L with a history-based build ceiling (12% a year from 2025) | 52% / 70% / 94% | 2037 | 1.7 / 4.0 | 22.5 / 48.3 | 3,980 | 168 |
-| Path L, the full demand world, the favourable corner: low load, the build constraints high, high transmission response | 56% / 84% / 98% | 2035 | 1.3 / 4.3 | 21.7 / 47.4 | 3,980 | 3 |
+| Path L, the full demand world, the favourable corner: low load, the build constraints high, high transmission response | 56% / 84% / 98% | 2035 | 1.3 / 4.3 | 21.7 / 47.3 | 3,980 | 3 |
 | Path L, the full demand world, the hard corner: high load, the build constraints low, low transmission response | 46% / 55% / 73% | 2042 | 1.8 / 3.4 | 21.0 / 44.5 | 3,980 | 596 |
 | Path L: 2029 current law with BAAJA, high data-center and base load | 46% / 53% / 62% | after 2050 | 1.7 / 3.5 | 20.6 / 44.1 | 3,919 | 0 |
-| Path L (late): small increases in FY2027-28; most re-staffing enacted in 2029 with the plan: the decided set, staffing read as a percentage of size only | 50% / 69% / 94% | 2037 | 1.7 / 4.0 | 22.5 / 48.3 | 3,980 | 204 |
-| Path L (late): small increases in FY2027-28; most re-staffing enacted in 2029 with the plan: the decided set, staffing read as staff added a year only | 50% / 69% / 94% | 2037 | 1.7 / 4.0 | 22.5 / 48.3 | 3,980 | 204 |
+| Path L (late): small increases in FY2027-28; most re-staffing enacted in 2029 with the plan: the decided set, staffing read as a percentage of size only | 51% / 69% / 94% | 2037 | 1.7 / 4.0 | 22.5 / 48.3 | 3,980 | 194 |
+| Path L (late): small increases in FY2027-28; most re-staffing enacted in 2029 with the plan: the decided set, staffing read as staff added a year only | 51% / 69% / 94% | 2037 | 1.7 / 4.0 | 22.5 / 48.3 | 3,980 | 193 |
 
 The record for new 345 kV+ lines is 3,980 miles (2013) and the best three years averaged 2,510 (2013-15). TW-miles start from DOE's 85.6 in 2020.
 
@@ -69,8 +69,8 @@ The record for new 345 kV+ lines is 3,980 miles (2013) and the best three years 
 
 | Path | Clean power 2035 (lower reading) | Range, the build constraints low to high | Model's 2035 share, rounded down | Meets the 80% standard in (range) | Builder's first lines | What the plan's grid provisions add in 2035 |
 | --- | --- | --- | --- | --- | --- | --- |
-| E | 69% (69%) | 60%-77% | 68% | 2037 (2036-2040) | 2037 | -0 points, +0.3 TW-miles |
-| L | 69% (69%) | 60%-77% | 68% | 2037 (2036-2040) | 2038 | -0 points, +0.2 TW-miles |
+| E | 69% (69%) | 60%-78% | 69% | 2037 (2036-2040) | 2037 | -0 points, +0.3 TW-miles |
+| L | 69% (69%) | 60%-78% | 69% | 2037 (2036-2040) | 2038 | -0 points, +0.2 TW-miles |
 
 ## Transmission that responds to need (option 2): checks against independent studies
 
@@ -94,16 +94,16 @@ Every mechanism is in `demand_response.csv` (data centers, base load, queue cong
 | Path L: + data-center load on its own path (base growth without data centers) | 81% / 96% | 2035 | 9 |
 | Path L: + interconnection studies slow as the queue grows | 81% / 96% | 2035 | 9 |
 | Path L: + storage answers curtailment (the full demand world without the build ceiling) | 81% / 96% | 2035 | 9 |
-| Path L (late): small increases in FY2027-28; most re-staffing enacted in 2029 with the plan: the decided set with BAAJA, the builder from 2031 | 69% / 94% | 2037 | 204 |
-| Path L, the full demand world, low data-center and base load (LBNL low) | 74% / 96% | 2036 | 77 |
-| Path L, the full demand world, high data-center and base load (LBNL high) | 63% / 86% | 2039 | 375 |
+| Path L (late): small increases in FY2027-28; most re-staffing enacted in 2029 with the plan: the decided set with BAAJA, the builder from 2031 | 69% / 94% | 2037 | 193 |
+| Path L, the full demand world, low data-center and base load (LBNL low) | 75% / 96% | 2036 | 68 |
+| Path L, the full demand world, high data-center and base load (LBNL high) | 63% / 87% | 2039 | 365 |
 | Path L, the full demand world, the build ceiling's constraints at their low ends (equipment, workforce, siting) | 60% / 81% | 2040 | 413 |
-| Path L, the full demand world, the build ceiling's constraints at their high ends (equipment, workforce, siting) | 77% / 96% | 2036 | 44 |
-| Path L: the plan's equipment orders and workforce training start a year earlier (2028 and 2029) | 71% / 94% | 2037 | 168 |
-| Path L: equipment orders and training start two years earlier (2027 and 2028; the 2027-28 exception) | 73% / 95% | 2037 | 118 |
+| Path L, the full demand world, the build ceiling's constraints at their high ends (equipment, workforce, siting) | 78% / 96% | 2036 | 40 |
+| Path L: the plan's equipment orders and workforce training start a year earlier (2028 and 2029) | 71% / 94% | 2037 | 159 |
+| Path L: equipment orders and training start two years earlier (2027 and 2028; the 2027-28 exception) | 73% / 95% | 2037 | 111 |
 | Reference only: Path L with a history-based build ceiling (12% a year from 2025) | 70% / 94% | 2037 | 168 |
-| Path L (late): small increases in FY2027-28; most re-staffing enacted in 2029 with the plan: the decided set, low end (response ceiling a quarter lower, crews growing 5% a year) | 69% / 93% | 2038 | 209 |
-| Path L (late): small increases in FY2027-28; most re-staffing enacted in 2029 with the plan: the decided set, high end (response ceiling a quarter higher, crews growing 15% a year) | 69% / 94% | 2037 | 204 |
+| Path L (late): small increases in FY2027-28; most re-staffing enacted in 2029 with the plan: the decided set, low end (response ceiling a quarter lower, crews growing 5% a year) | 69% / 93% | 2038 | 202 |
+| Path L (late): small increases in FY2027-28; most re-staffing enacted in 2029 with the plan: the decided set, high end (response ceiling a quarter higher, crews growing 15% a year) | 69% / 94% | 2037 | 195 |
 | Path L, the full demand world, the favourable corner: low load, the build constraints high, high transmission response | 84% / 98% | 2035 | 3 |
 | Path L, the full demand world, the hard corner: high load, the build constraints low, low transmission response | 55% / 73% | 2042 | 596 |
 
