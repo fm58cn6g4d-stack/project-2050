@@ -1,11 +1,11 @@
 # Project 2050: outcomes record
 
-Role: what the project is trying to change in people's lives, and how it will know. Status: current, approved by Espen on October 28, 2026 (DEC-2026-10-28-06). No numerical targets are set. It is the "small outcomes record" the charter asks for (`legacy/governing/project-charter.md`, section on long-run pathways). Each dossier's problem and validation sections cite these IDs.
+Role: what the project is trying to change in people's lives, and how it will know. Status: current, approved by Espen on October 28, 2026 (DEC-2026-10-28-06); numeric targets added December 4, 2026 (DEC-2026-12-04-07, DEC-2026-12-04-08). It is the "small outcomes record" the charter asks for (`legacy/governing/project-charter.md`, section on long-run pathways). Each dossier's problem and validation sections cite these IDs.
 
 **How to read it.**
 - Each row is an aspiration with the people it must reach, candidate measures and the flagships whose mechanisms are meant to move it.
 - Baselines are to be established from the named sources, each as an evidence entry with a date. This draft quotes no numbers, so nothing here outruns the evidence.
-- **No numerical targets are set.** Targets, like any new instrument or governing test, are Espen's decisions, made through decision memos as the dossiers mature.
+- **Numeric targets** are Espen's decisions, made through decision memos as the dossiers mature. Those set so far are in "Targets" below; they are review triggers, not gates.
 - Aspirations, adopted commitments, observed conditions and conditional model results stay separate.
 - A good trend does not show that a policy caused it, and a good average does not show that every community shares the gain.
 - Numbers are not enough. Each outcome also needs people's own accounts: whether they could get the help they were owed, how the program treated them, whether remedies worked. Dossiers gather these through qualitative research and lived-experience review alongside the measures below.
@@ -25,4 +25,17 @@ Role: what the project is trying to change in people's lives, and how it will kn
 | OUT-11 | The program keeps faith with the fairness and fiscal tests Espen adopted. These are already decided, not aspirations, and they are recorded here so every dossier answers to them | Every income group below the top (D3) | D3, both parts: every group below the top better off on net, and new general-fund revenue mostly from the top 1% and corporations. D4-B: permanent programs paid for at maturity (FY2040 on), time-limited investments inside the borrowing envelope. Both are run by the household incidence and fiscal models (`legacy/governing/project-2050-governing-decisions.md`, D3 and D4) | Fair financing |
 | OUT-12 | People can get where they need to go, safely and affordably | Households without a car; rural residents; low-income commuters; people with disabilities; communities near dangerous roads | Traffic deaths (NHTSA FARS); share of roads and bridges in poor condition (FHWA); transportation's share of household spending (BLS Consumer Expenditure Survey); transit access for households without a car; transportation emissions (EPA inventory) | Transportation (wave two) |
 
-**Open question for Espen.** Should any outcome get a numerical target now, or only once its dossier reaches L3? Espen's approval of the record as written settled the other two questions from the draft: the outcomes stand as listed, and OUT-11 stays here as the guardrail every dossier answers to.
+## Targets
+
+Set by Espen on December 3, 2026 (`DEC-2026-12-04-07`, `DEC-2026-12-04-08`). Each is a review trigger: missing it opens a review of the plan's levers, not a failed test. Baselines, the plan's own projections, milestones and sources are in `charter/outcome-targets-proposed.md`.
+
+| Target | Outcome | Target | Measured by |
+| --- | --- | --- | --- |
+| OUT-01-T1 | OUT-01 | Child poverty (SPM) 8% or lower in 2035; milestone 10% or lower by 2031 | Census, *Poverty in the United States*, child SPM rate |
+| OUT-03-T1 | OUT-03 | Uninsured 2% or lower in 2036; milestone 5% or lower in 2032 | Census, *Health Insurance Coverage in the United States*, uninsured all year |
+| OUT-03-T2 | OUT-03 | About 80% of the 2.8 million added paid care workers needed filled by 2040; all of them by 2045 | BLS Employment Projections and OEWS, four care occupations |
+| OUT-04-T1 | OUT-04 | 40% of very low-income renter households assisted in 2040; milestone 35% in 2036 | HUD, *Worst Case Housing Needs* |
+| OUT-05-T1 | OUT-05 | The adopted goals (61-66% below 2005 by 2035; net zero by 2050), with the plan's own path (29% by 2030, 43% by 2035, 67% by 2050) as a review floor | EPA greenhouse gas inventory |
+| OUT-11-T1 | OUT-11 | B3: by FY2035, no more than 10% of working-age households without children in Q1-Q4 lose more than 3% of their income, on the FY2030-39 average (9.6% as booked) | The project's household model |
+
+The release dates and occupation codes in `charter/outcome-targets-proposed.md` come from general knowledge and are to be checked against the agencies' pages before a target is first read.

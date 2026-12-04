@@ -103,15 +103,25 @@ class Headlines(unittest.TestCase):
         self.assertEqual(tier(**{debt: 113.545}), [3])        # exactly 0.05 point: Espen
         self.assertEqual(tier(**{debt: 113.445}), [3])        # a fall of 0.05 goes to Espen too
         self.assertEqual(tier(**{debt: 114.5}), [3])          # under the old 1% rule this was routine
-        self.assertEqual(tier(**{a2: 81.5}), [3])             # any visible move in a household test
+        self.assertEqual(tier(**{a2: 80.7}), [2])             # A2 under 1 point (DEC-2026-12-04-36): routine
+        self.assertEqual(tier(**{a2: 80.6}), [3])             # A2 exactly 1 point: Espen
         self.assertEqual(tier(**{"test:x: passes": True}), [3])
-        # each line sits at or below the last decimal goals.csv writes, so one unit there always reaches Espen
-        last = {"ss75": (0.246, 0.245), "a2": (81.6, 81.5), "b3": (18.1, 18.2), "f2": (133.0, 132.0)}
+        # Espen's lines (DEC-2026-12-04-36): just under goes through, the line itself reaches Espen
+        lines = {"ss75": (0.246, 0.147, 0.146), "a2": (81.6, 80.7, 80.6), "b3": (9.6, 9.2, 9.1)}
         for goal in POLICY["headlines"]["goals"]:
-            if goal["id"] in last:
-                b, a = last[goal["id"]]
-                rows = g.compare_headlines({"goal:" + goal["label"]: b}, {"goal:" + goal["label"]: a}, POLICY)
-                self.assertEqual([r[3] for r in rows], [3], goal["id"])
+            if goal["id"] in lines:
+                b, under, at = lines[goal["id"]]
+                key = "goal:" + goal["label"]
+                self.assertEqual([r[3] for r in g.compare_headlines({key: b}, {key: under}, POLICY)], [2], goal["id"])
+                self.assertEqual([r[3] for r in g.compare_headlines({key: b}, {key: at}, POLICY)], [3], goal["id"])
+        # F2 has no value line: only a fifth going from ahead to behind (its pass line) reaches Espen
+        f2 = next(x["label"] for x in POLICY["headlines"]["goals"] if x["id"] == "f2")
+        moved = g.compare_headlines({"goal:" + f2: 133.0, "test:" + f2 + ": passes": True},
+                                    {"goal:" + f2: 20.0, "test:" + f2 + ": passes": True}, POLICY)
+        self.assertEqual([r[3] for r in moved], [2])
+        behind = g.compare_headlines({"goal:" + f2: 133.0, "test:" + f2 + ": passes": True},
+                                     {"goal:" + f2: -5.0, "test:" + f2 + ": passes": False}, POLICY)
+        self.assertEqual(max(r[3] for r in behind), 3)
         gone = dict(base); del gone[a2]
         self.assertEqual([r[3] for r in g.compare_headlines(base, gone, POLICY)], [3])
 
@@ -120,7 +130,7 @@ class Headlines(unittest.TestCase):
         h = g.goal_headlines(text, POLICY)
         debt = "Debt held by the public FY2056, % of GDP (booked plan; goal: under 100%)"
         self.assertEqual((h["goal:" + debt], h["test:" + debt + ": passes"]), (99.9, True))
-        self.assertEqual(h["goal:B3: Q1-Q4 working-age households without children losing more than 2%, %"], "missing")
+        self.assertEqual(h["goal:B3: Q1-Q4 working-age households without children losing more than 3%, %"], "missing")
         self.assertEqual(g.goal_headlines(None, POLICY), {})                  # a revision from before the table
         self.assertIn("test:goals.csv readable", g.goal_headlines("goal,value\na2,x\n", POLICY))
 
