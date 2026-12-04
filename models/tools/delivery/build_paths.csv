@@ -21,17 +21,50 @@ wind_extra_gw,2037,24.1,"GW coming online in the year, plan less current law",en
 wind_extra_gw,2038,11.43,"GW coming online in the year, plan less current law",energy_additions_gw.csv: plan_decided less current_law (MOD-energy engine re-run; research note 04)
 wind_extra_gw,2039,9.55,"GW coming online in the year, plan less current law",energy_additions_gw.csv: plan_decided less current_law (MOD-energy engine re-run; research note 04)
 wind_extra_gw,2040,7.8,"GW coming online in the year, plan less current law",energy_additions_gw.csv: plan_decided less current_law (MOD-energy engine re-run; research note 04)
-storage_extra_gw,2030,9.8,"GW coming online in the year, plan less current law",energy_additions_gw.csv: plan_decided less current_law (MOD-energy engine re-run; research note 04)
-storage_extra_gw,2031,9.79,"GW coming online in the year, plan less current law",energy_additions_gw.csv: plan_decided less current_law (MOD-energy engine re-run; research note 04)
-storage_extra_gw,2032,11.05,"GW coming online in the year, plan less current law",energy_additions_gw.csv: plan_decided less current_law (MOD-energy engine re-run; research note 04)
-storage_extra_gw,2033,12.22,"GW coming online in the year, plan less current law",energy_additions_gw.csv: plan_decided less current_law (MOD-energy engine re-run; research note 04)
-storage_extra_gw,2034,10.06,"GW coming online in the year, plan less current law",energy_additions_gw.csv: plan_decided less current_law (MOD-energy engine re-run; research note 04)
-storage_extra_gw,2035,11.62,"GW coming online in the year, plan less current law",energy_additions_gw.csv: plan_decided less current_law (MOD-energy engine re-run; research note 04)
-storage_extra_gw,2036,14.8,"GW coming online in the year, plan less current law",energy_additions_gw.csv: plan_decided less current_law (MOD-energy engine re-run; research note 04)
-storage_extra_gw,2037,15.07,"GW coming online in the year, plan less current law",energy_additions_gw.csv: plan_decided less current_law (MOD-energy engine re-run; research note 04)
-storage_extra_gw,2038,17.02,"GW coming online in the year, plan less current law",energy_additions_gw.csv: plan_decided less current_law (MOD-energy engine re-run; research note 04)
-storage_extra_gw,2039,16.95,"GW coming online in the year, plan less current law",energy_additions_gw.csv: plan_decided less current_law (MOD-energy engine re-run; research note 04)
-storage_extra_gw,2040,16.83,"GW coming online in the year, plan less current law",energy_additions_gw.csv: plan_decided less current_law (MOD-energy engine re-run; research note 04)
+storage_extra_gw,2030,13.54,"GW coming online in the year, plan less current law",energy_additions_gw.csv: plan_decided less current_law (MOD-energy engine re-run; research note 04); net additions plus like-for-like battery replacements
+storage_extra_gw,2031,14.07,"GW coming online in the year, plan less current law",energy_additions_gw.csv: plan_decided less current_law (MOD-energy engine re-run; research note 04); net additions plus like-for-like battery replacements
+storage_extra_gw,2032,15.88,"GW coming online in the year, plan less current law",energy_additions_gw.csv: plan_decided less current_law (MOD-energy engine re-run; research note 04); net additions plus like-for-like battery replacements
+storage_extra_gw,2033,17.66,"GW coming online in the year, plan less current law",energy_additions_gw.csv: plan_decided less current_law (MOD-energy engine re-run; research note 04); net additions plus like-for-like battery replacements
+storage_extra_gw,2034,16.18,"GW coming online in the year, plan less current law",energy_additions_gw.csv: plan_decided less current_law (MOD-energy engine re-run; research note 04); net additions plus like-for-like battery replacements
+storage_extra_gw,2035,18.3,"GW coming online in the year, plan less current law",energy_additions_gw.csv: plan_decided less current_law (MOD-energy engine re-run; research note 04); net additions plus like-for-like battery replacements
+storage_extra_gw,2036,22.12,"GW coming online in the year, plan less current law",energy_additions_gw.csv: plan_decided less current_law (MOD-energy engine re-run; research note 04); net additions plus like-for-like battery replacements
+storage_extra_gw,2037,23.21,"GW coming online in the year, plan less current law",energy_additions_gw.csv: plan_decided less current_law (MOD-energy engine re-run; research note 04); net additions plus like-for-like battery replacements
+storage_extra_gw,2038,26.0,"GW coming online in the year, plan less current law",energy_additions_gw.csv: plan_decided less current_law (MOD-energy engine re-run; research note 04); net additions plus like-for-like battery replacements
+storage_extra_gw,2039,26.88,"GW coming online in the year, plan less current law",energy_additions_gw.csv: plan_decided less current_law (MOD-energy engine re-run; research note 04); net additions plus like-for-like battery replacements
+storage_extra_gw,2040,27.7,"GW coming online in the year, plan less current law",energy_additions_gw.csv: plan_decided less current_law (MOD-energy engine re-run; research note 04); net additions plus like-for-like battery replacements
+solar_plan_gw,2030,47.08,GW coming online in the year under the plan,energy_additions_gw.csv: plan_decided (MOD-energy engine re-run; research note 04)
+solar_plan_gw,2031,45.66,GW coming online in the year under the plan,energy_additions_gw.csv: plan_decided (MOD-energy engine re-run; research note 04)
+solar_plan_gw,2032,44.83,GW coming online in the year under the plan,energy_additions_gw.csv: plan_decided (MOD-energy engine re-run; research note 04)
+solar_plan_gw,2033,41.22,GW coming online in the year under the plan,energy_additions_gw.csv: plan_decided (MOD-energy engine re-run; research note 04)
+solar_plan_gw,2034,33.61,GW coming online in the year under the plan,energy_additions_gw.csv: plan_decided (MOD-energy engine re-run; research note 04)
+solar_plan_gw,2035,41.98,GW coming online in the year under the plan,energy_additions_gw.csv: plan_decided (MOD-energy engine re-run; research note 04)
+solar_plan_gw,2036,46.07,GW coming online in the year under the plan,energy_additions_gw.csv: plan_decided (MOD-energy engine re-run; research note 04)
+solar_plan_gw,2037,50.22,GW coming online in the year under the plan,energy_additions_gw.csv: plan_decided (MOD-energy engine re-run; research note 04)
+solar_plan_gw,2038,62.09,GW coming online in the year under the plan,energy_additions_gw.csv: plan_decided (MOD-energy engine re-run; research note 04)
+solar_plan_gw,2039,63.36,GW coming online in the year under the plan,energy_additions_gw.csv: plan_decided (MOD-energy engine re-run; research note 04)
+solar_plan_gw,2040,64.65,GW coming online in the year under the plan,energy_additions_gw.csv: plan_decided (MOD-energy engine re-run; research note 04)
+wind_plan_gw,2030,20.99,GW coming online in the year under the plan,energy_additions_gw.csv: plan_decided (MOD-energy engine re-run; research note 04)
+wind_plan_gw,2031,25.19,GW coming online in the year under the plan,energy_additions_gw.csv: plan_decided (MOD-energy engine re-run; research note 04)
+wind_plan_gw,2032,30.22,GW coming online in the year under the plan,energy_additions_gw.csv: plan_decided (MOD-energy engine re-run; research note 04)
+wind_plan_gw,2033,36.27,GW coming online in the year under the plan,energy_additions_gw.csv: plan_decided (MOD-energy engine re-run; research note 04)
+wind_plan_gw,2034,43.52,GW coming online in the year under the plan,energy_additions_gw.csv: plan_decided (MOD-energy engine re-run; research note 04)
+wind_plan_gw,2035,37.27,GW coming online in the year under the plan,energy_additions_gw.csv: plan_decided (MOD-energy engine re-run; research note 04)
+wind_plan_gw,2036,35.22,GW coming online in the year under the plan,energy_additions_gw.csv: plan_decided (MOD-energy engine re-run; research note 04)
+wind_plan_gw,2037,32.6,GW coming online in the year under the plan,energy_additions_gw.csv: plan_decided (MOD-energy engine re-run; research note 04)
+wind_plan_gw,2038,19.93,GW coming online in the year under the plan,energy_additions_gw.csv: plan_decided (MOD-energy engine re-run; research note 04)
+wind_plan_gw,2039,18.05,GW coming online in the year under the plan,energy_additions_gw.csv: plan_decided (MOD-energy engine re-run; research note 04)
+wind_plan_gw,2040,16.3,GW coming online in the year under the plan,energy_additions_gw.csv: plan_decided (MOD-energy engine re-run; research note 04)
+storage_plan_gw,2030,29.55,GW coming online in the year under the plan,energy_additions_gw.csv: plan_decided (MOD-energy engine re-run; research note 04)
+storage_plan_gw,2031,30.64,GW coming online in the year under the plan,energy_additions_gw.csv: plan_decided (MOD-energy engine re-run; research note 04)
+storage_plan_gw,2032,33.03,GW coming online in the year under the plan,energy_additions_gw.csv: plan_decided (MOD-energy engine re-run; research note 04)
+storage_plan_gw,2033,35.42,GW coming online in the year under the plan,energy_additions_gw.csv: plan_decided (MOD-energy engine re-run; research note 04)
+storage_plan_gw,2034,34.56,GW coming online in the year under the plan,energy_additions_gw.csv: plan_decided (MOD-energy engine re-run; research note 04)
+storage_plan_gw,2035,37.34,GW coming online in the year under the plan,energy_additions_gw.csv: plan_decided (MOD-energy engine re-run; research note 04)
+storage_plan_gw,2036,41.84,GW coming online in the year under the plan,energy_additions_gw.csv: plan_decided (MOD-energy engine re-run; research note 04)
+storage_plan_gw,2037,44.0,GW coming online in the year under the plan,energy_additions_gw.csv: plan_decided (MOD-energy engine re-run; research note 04)
+storage_plan_gw,2038,48.62,GW coming online in the year under the plan,energy_additions_gw.csv: plan_decided (MOD-energy engine re-run; research note 04)
+storage_plan_gw,2039,51.62,GW coming online in the year under the plan,energy_additions_gw.csv: plan_decided (MOD-energy engine re-run; research note 04)
+storage_plan_gw,2040,54.83,GW coming online in the year under the plan,energy_additions_gw.csv: plan_decided (MOD-energy engine re-run; research note 04)
 heat_pump_extra_homes_m,2030,0.455,"million homes converted in the year, plan less current law","energy_adoption_tx.csv: the engine's heat-pump share times its 84 million fossil-heated homes, plan_decided less current_law"
 heat_pump_extra_homes_m,2031,0.772,"million homes converted in the year, plan less current law","energy_adoption_tx.csv: the engine's heat-pump share times its 84 million fossil-heated homes, plan_decided less current_law"
 heat_pump_extra_homes_m,2032,2.602,"million homes converted in the year, plan less current law","energy_adoption_tx.csv: the engine's heat-pump share times its 84 million fossil-heated homes, plan_decided less current_law"
@@ -43,6 +76,50 @@ heat_pump_extra_homes_m,2037,2.968,"million homes converted in the year, plan le
 heat_pump_extra_homes_m,2038,2.981,"million homes converted in the year, plan less current law","energy_adoption_tx.csv: the engine's heat-pump share times its 84 million fossil-heated homes, plan_decided less current_law"
 heat_pump_extra_homes_m,2039,2.974,"million homes converted in the year, plan less current law","energy_adoption_tx.csv: the engine's heat-pump share times its 84 million fossil-heated homes, plan_decided less current_law"
 heat_pump_extra_homes_m,2040,2.92,"million homes converted in the year, plan less current law","energy_adoption_tx.csv: the engine's heat-pump share times its 84 million fossil-heated homes, plan_decided less current_law"
+wind_solar_plan_gw,2030,68.07,GW of wind and solar coming online in the year under the plan,"energy_additions_gw.csv: plan_decided, wind plus solar"
+wind_solar_plan_gw,2031,70.85,GW of wind and solar coming online in the year under the plan,"energy_additions_gw.csv: plan_decided, wind plus solar"
+wind_solar_plan_gw,2032,75.05,GW of wind and solar coming online in the year under the plan,"energy_additions_gw.csv: plan_decided, wind plus solar"
+wind_solar_plan_gw,2033,77.49,GW of wind and solar coming online in the year under the plan,"energy_additions_gw.csv: plan_decided, wind plus solar"
+wind_solar_plan_gw,2034,77.13,GW of wind and solar coming online in the year under the plan,"energy_additions_gw.csv: plan_decided, wind plus solar"
+wind_solar_plan_gw,2035,79.25,GW of wind and solar coming online in the year under the plan,"energy_additions_gw.csv: plan_decided, wind plus solar"
+wind_solar_plan_gw,2036,81.29,GW of wind and solar coming online in the year under the plan,"energy_additions_gw.csv: plan_decided, wind plus solar"
+wind_solar_plan_gw,2037,82.82,GW of wind and solar coming online in the year under the plan,"energy_additions_gw.csv: plan_decided, wind plus solar"
+wind_solar_plan_gw,2038,82.02,GW of wind and solar coming online in the year under the plan,"energy_additions_gw.csv: plan_decided, wind plus solar"
+wind_solar_plan_gw,2039,81.41,GW of wind and solar coming online in the year under the plan,"energy_additions_gw.csv: plan_decided, wind plus solar"
+wind_solar_plan_gw,2040,80.95,GW of wind and solar coming online in the year under the plan,"energy_additions_gw.csv: plan_decided, wind plus solar"
+storage_net_plan_gw,2030,16.8,"GW of batteries added in the year under the plan, net of replacements","energy_additions_gw.csv: plan_decided, stor_net_gw"
+storage_net_plan_gw,2031,16.96,"GW of batteries added in the year under the plan, net of replacements","energy_additions_gw.csv: plan_decided, stor_net_gw"
+storage_net_plan_gw,2032,18.4,"GW of batteries added in the year under the plan, net of replacements","energy_additions_gw.csv: plan_decided, stor_net_gw"
+storage_net_plan_gw,2033,19.77,"GW of batteries added in the year under the plan, net of replacements","energy_additions_gw.csv: plan_decided, stor_net_gw"
+storage_net_plan_gw,2034,17.81,"GW of batteries added in the year under the plan, net of replacements","energy_additions_gw.csv: plan_decided, stor_net_gw"
+storage_net_plan_gw,2035,19.6,"GW of batteries added in the year under the plan, net of replacements","energy_additions_gw.csv: plan_decided, stor_net_gw"
+storage_net_plan_gw,2036,23.02,"GW of batteries added in the year under the plan, net of replacements","energy_additions_gw.csv: plan_decided, stor_net_gw"
+storage_net_plan_gw,2037,23.9,"GW of batteries added in the year under the plan, net of replacements","energy_additions_gw.csv: plan_decided, stor_net_gw"
+storage_net_plan_gw,2038,27.19,"GW of batteries added in the year under the plan, net of replacements","energy_additions_gw.csv: plan_decided, stor_net_gw"
+storage_net_plan_gw,2039,28.68,"GW of batteries added in the year under the plan, net of replacements","energy_additions_gw.csv: plan_decided, stor_net_gw"
+storage_net_plan_gw,2040,30.29,"GW of batteries added in the year under the plan, net of replacements","energy_additions_gw.csv: plan_decided, stor_net_gw"
+heat_pump_plan_homes_m,2030,0.795,million homes converted in the year under the plan,"energy_adoption_tx.csv: the engine's heat-pump share times its 84 million fossil-heated homes, plan_decided"
+heat_pump_plan_homes_m,2031,1.106,million homes converted in the year under the plan,"energy_adoption_tx.csv: the engine's heat-pump share times its 84 million fossil-heated homes, plan_decided"
+heat_pump_plan_homes_m,2032,2.93,million homes converted in the year under the plan,"energy_adoption_tx.csv: the engine's heat-pump share times its 84 million fossil-heated homes, plan_decided"
+heat_pump_plan_homes_m,2033,3.039,million homes converted in the year under the plan,"energy_adoption_tx.csv: the engine's heat-pump share times its 84 million fossil-heated homes, plan_decided"
+heat_pump_plan_homes_m,2034,3.128,million homes converted in the year under the plan,"energy_adoption_tx.csv: the engine's heat-pump share times its 84 million fossil-heated homes, plan_decided"
+heat_pump_plan_homes_m,2035,3.196,million homes converted in the year under the plan,"energy_adoption_tx.csv: the engine's heat-pump share times its 84 million fossil-heated homes, plan_decided"
+heat_pump_plan_homes_m,2036,3.243,million homes converted in the year under the plan,"energy_adoption_tx.csv: the engine's heat-pump share times its 84 million fossil-heated homes, plan_decided"
+heat_pump_plan_homes_m,2037,3.27,million homes converted in the year under the plan,"energy_adoption_tx.csv: the engine's heat-pump share times its 84 million fossil-heated homes, plan_decided"
+heat_pump_plan_homes_m,2038,3.278,million homes converted in the year under the plan,"energy_adoption_tx.csv: the engine's heat-pump share times its 84 million fossil-heated homes, plan_decided"
+heat_pump_plan_homes_m,2039,3.267,million homes converted in the year under the plan,"energy_adoption_tx.csv: the engine's heat-pump share times its 84 million fossil-heated homes, plan_decided"
+heat_pump_plan_homes_m,2040,3.208,million homes converted in the year under the plan,"energy_adoption_tx.csv: the engine's heat-pump share times its 84 million fossil-heated homes, plan_decided"
+transmission_pace_ratio,2030,1.2227,"the transmission system's yearly growth under the plan, as a multiple of current law's","energy_adoption_tx.csv: the engine's transmission growth rate, plan over current law"
+transmission_pace_ratio,2031,1.3462,"the transmission system's yearly growth under the plan, as a multiple of current law's","energy_adoption_tx.csv: the engine's transmission growth rate, plan over current law"
+transmission_pace_ratio,2032,1.4909,"the transmission system's yearly growth under the plan, as a multiple of current law's","energy_adoption_tx.csv: the engine's transmission growth rate, plan over current law"
+transmission_pace_ratio,2033,1.6182,"the transmission system's yearly growth under the plan, as a multiple of current law's","energy_adoption_tx.csv: the engine's transmission growth rate, plan over current law"
+transmission_pace_ratio,2034,1.7324,"the transmission system's yearly growth under the plan, as a multiple of current law's","energy_adoption_tx.csv: the engine's transmission growth rate, plan over current law"
+transmission_pace_ratio,2035,1.8368,"the transmission system's yearly growth under the plan, as a multiple of current law's","energy_adoption_tx.csv: the engine's transmission growth rate, plan over current law"
+transmission_pace_ratio,2036,1.9151,"the transmission system's yearly growth under the plan, as a multiple of current law's","energy_adoption_tx.csv: the engine's transmission growth rate, plan over current law"
+transmission_pace_ratio,2037,1.9738,"the transmission system's yearly growth under the plan, as a multiple of current law's","energy_adoption_tx.csv: the engine's transmission growth rate, plan over current law"
+transmission_pace_ratio,2038,1.9429,"the transmission system's yearly growth under the plan, as a multiple of current law's","energy_adoption_tx.csv: the engine's transmission growth rate, plan over current law"
+transmission_pace_ratio,2039,1.9196,"the transmission system's yearly growth under the plan, as a multiple of current law's","energy_adoption_tx.csv: the engine's transmission growth rate, plan over current law"
+transmission_pace_ratio,2040,1.9022,"the transmission system's yearly growth under the plan, as a multiple of current law's","energy_adoption_tx.csv: the engine's transmission growth rate, plan over current law"
 transmission_extra_capex_bn,2030,6.681,"$ billion a year, 2024 dollars, plan less current law","energy_adoption_tx.csv: the engine's transmission growth rate, plan over current law, less one, times $30B a year (the engine's own figure for today's pace)"
 transmission_extra_capex_bn,2031,10.386,"$ billion a year, 2024 dollars, plan less current law","energy_adoption_tx.csv: the engine's transmission growth rate, plan over current law, less one, times $30B a year (the engine's own figure for today's pace)"
 transmission_extra_capex_bn,2032,14.727,"$ billion a year, 2024 dollars, plan less current law","energy_adoption_tx.csv: the engine's transmission growth rate, plan over current law, less one, times $30B a year (the engine's own figure for today's pace)"

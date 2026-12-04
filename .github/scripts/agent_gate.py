@@ -123,7 +123,7 @@ def all_domain_ids(rev):
 # Headline numbers, read from committed generated files (the drift check makes them match the inputs)
 # ------------------------------------------------------------------------------------------------
 def headlines_at(rev=None):
-    """{name: value}. Names start with 'test:', 'margin:' or 'num:'; see merge-policy.json for the tiers."""
+    """{name: value}. Names start with 'test:', 'margin:', 'num:' or 'goal:'; see merge-policy.json for the tiers."""
     read = (lambda p: file_at(rev, p)) if rev else (lambda p: _read(p))
     h = {}
     fp = read("models/data/fiscal-paths.csv")
@@ -134,8 +134,6 @@ def headlines_at(rev=None):
             h["margin:D4 general-fund balance FY2040, % of GDP (fiscal model DEC; deficit > 0)"] = round(pct(2040), 4)
             worst = max(pct(y) for y in by if 2040 <= y <= 2056)
             h["test:D4 paid-for-at-maturity test passes, FY2040-56 (fiscal model DEC)"] = worst <= 0
-            h["num:Total debt 2039, % of GDP (fiscal model DEC)"] = float(by[2039]["debt_pct"])
-            h["num:Total debt 2056, % of GDP (fiscal model DEC)"] = float(by[2056]["debt_pct"])
         except (KeyError, ValueError) as e:
             h["test:fiscal-paths.csv readable"] = f"unreadable: {e}"
     rb = read("models/data/recovery-budget.json")
@@ -150,8 +148,6 @@ def headlines_at(rev=None):
             h[f"test:Social Security sustainable {tag}"] = s["ss_sustainable"]
             h[f"test:HI trust fund depletion year {tag}"] = s["hi_depletion"]
             h[f"test:Education fund depletion year {tag}"] = s["education_depletion"]
-            h[f"num:Total debt 2039, % of GDP {tag}"] = round(s["debt_gdp_2039"], 3)
-            h[f"num:Total debt 2056, % of GDP {tag}"] = round(s["debt_gdp_2056"], 3)
             h[f"num:New income tax FY2030-39, $T {tag}"] = round(s["new_income_tax_tn"], 3)
             hh = d["household_diagnostic"]["per_household_annual_dollars"]
             hc = case if case in hh else "mixed"
@@ -162,6 +158,30 @@ def headlines_at(rev=None):
                 h[f"num:{q} net per household 2039, $ (household diagnostic, {hc})"] = hh[hc]["2039"][q]
         except (KeyError, ValueError, TypeError) as e:
             h["test:recovery-budget.json readable"] = f"unreadable: {e}"
+    h.update(goal_headlines(read(GOALS_FILE), load_policy()))
+    return h
+
+
+GOALS_FILE = "models/data/goals.csv"
+
+
+def goal_headlines(text, policy):
+    """Espen's goals, from the table the common rebuild writes (models/tools/goal_cost.py --goals-out; drift-checked).
+    Which goals are watched, and how far each may move before it needs Espen, is in merge-policy.json
+    (headlines.goals). A goal the policy lists but the table lacks reads 'missing', which is tier 3. A revision
+    from before the table existed carries no goal lines at all."""
+    if not text:
+        return {}
+    h = {}
+    try:
+        rows = {r["goal"]: r for r in csv.DictReader(io.StringIO(text))}
+        for g in policy["headlines"].get("goals", []):
+            r = rows.get(g["id"])
+            h["goal:" + g["label"]] = float(r["value"]) if r else "missing"
+            if r and r["passes"]:
+                h[f"test:{g['label']}: passes"] = r["passes"] == "yes"
+    except (KeyError, ValueError, TypeError) as e:
+        h["test:goals.csv readable"] = f"unreadable: {e}"
     return h
 
 
@@ -188,6 +208,10 @@ def compare_headlines(base, head, policy):
         elif kind == "num" and isinstance(a, (int, float)) and isinstance(b, (int, float)):
             rel = abs(a - b) / max(abs(b), hp["absolute_floor"])
             tier = 3 if rel > hp["relative_tolerance"] else 2
+        elif kind == "goal" and isinstance(a, (int, float)) and isinstance(b, (int, float)):
+            label = name.split(":", 1)[1]
+            line = next((g["tier3_from"] for g in hp.get("goals", []) if g["label"] == label), 0)
+            tier = 3 if round(abs(a - b), 6) >= line else 2       # rounded: 113.545 - 113.495 is 0.05, not 0.04999
         rows.append((name.split(":", 1)[1], b, a, tier))
     return rows
 

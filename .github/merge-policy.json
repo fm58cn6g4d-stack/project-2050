@@ -76,14 +76,24 @@
     "legacy/index/check-report.md",
     "legacy/index/vote-simulation.md",
     "legacy/index/dedicated-funds.md",
-    "legacy/index/climate-carbon-model.md"
+    "legacy/index/climate-carbon-model.md",
+    "models/data/goals.csv"
   ],
   "_generated_note": "legacy/index/check-report.md lists document findings; it changes whenever a checked document does, so on its own it counts as a wording-level output (tier 1), not a model change.",
   "wording_outputs": ["legacy/index/check-report.md"],
   "headlines": {
-    "_about": "Tests and the 2040 margin: any change is tier 3. Other headline numbers: tier 2 if every relative change is within tolerance, tier 3 otherwise.",
+    "_about": "Tests and the 2040 margin: any change is tier 3. Other headline numbers: tier 2 if every relative change is within tolerance, tier 3 otherwise. Goals: read from models/data/goals.csv; a move of tier3_from or more (in the goal's own unit) is tier 3, a smaller one is tier 2 (merge and notify), and a change in whether a goal passes is always tier 3.",
     "relative_tolerance": 0.01,
     "absolute_floor": 0.05,
-    "margin_tolerance_pct_gdp": 0.005
+    "margin_tolerance_pct_gdp": 0.005,
+    "_goals_note": "Espen's goals (DEC-2026-12-03-01 and the household tests). Debt: 0.05 point is the line under which a change needs no separate OK (Espen's answer 2 of December 3; the debt account sums the small ones). The other lines sit at or below the precision each figure is reported to, so any visible move goes to Espen.",
+    "goals": [
+      {"id": "debt_fy2056", "label": "Debt held by the public FY2056, % of GDP (booked plan; goal: under 100%)", "tier3_from": 0.05},
+      {"id": "debt_fy2040", "label": "Debt held by the public FY2040, % of GDP (booked plan)", "tier3_from": 0.05},
+      {"id": "ss75", "label": "Social Security 75-year balance, % of taxable payroll", "tier3_from": 0.001},
+      {"id": "a2", "label": "A2: Q1-Q4 workers ahead, %", "tier3_from": 0.05},
+      {"id": "b3", "label": "B3: Q1-Q4 working-age households without children losing more than 2%, %", "tier3_from": 0.05},
+      {"id": "f2", "label": "F2: thinnest gain of any fifth below the top, $ a year", "tier3_from": 0.5}
+    ]
   }
 }
