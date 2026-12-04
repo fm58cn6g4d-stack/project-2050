@@ -1,0 +1,300 @@
+#!/usr/bin/env python3
+"""The delivery-capacity model, stage 1: can the plan's care, child care and health initiatives be staffed, year by year?
+
+Role: the engine of `MOD-delivery` (`MODEL-CARD.md`; design: `dossiers/foundations/notes/fable-2a-workforce-design.md`,
+approved by Espen on December 3, 2026). Status: exploratory. Standard library only; it needs no `build/` folder.
+
+Stage 1 holds three of the design's layers for the worker groups care draws on:
+- **Supply (layer A).** CBO's labor force by year with the immigration model's added workers beside it; for each worker
+  group, BLS's 2025-35 projection as the baseline, and a ceiling on how fast the plan can grow the group above it.
+- **Demand (layer B).** The care dossier's added workers at maturity (`dossiers/care/tools/workforce_demand.py`, imported,
+  so the two cannot disagree), spread over years on the dossier's own start dates.
+- **Balance (layer C) and the price flag (layer G).** Where demand is above what the ceiling allows, how many years late
+  each initiative is, and whether the growth it needs is inside, at the top of, or above what the group has done before.
+
+Three cases, each a bound and not a probability: `central`; `favourable` (low demand, high ceiling); `stress` (high
+demand, low ceiling). Workers are people employed, not full-time equivalents, as in the care dossier.
+"""
+import csv, importlib.util, json, os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+PARAMETERS = os.path.join(HERE, 'parameters.csv')
+CBO_10YR = os.path.join(ROOT, 'models', 'data', 'cbo', 'economic_economic_projections_fiscal_2026-02.csv')
+CBO_LT = os.path.join(ROOT, 'models', 'data', 'cbo', 'economic_long_term_economic_levels_2026-02.csv')
+IMMIGRATION = os.path.join(ROOT, 'models', 'tools', 'immigration', 'results.json')
+CARE_TOOL = os.path.join(ROOT, 'dossiers', 'care', 'tools', 'workforce_demand.py')
+INPUT_FILES = [PARAMETERS, CBO_10YR, CBO_LT, IMMIGRATION]
+
+YEARS = list(range(2029, 2041))
+CASES = ('central', 'favourable', 'stress')
+DEMAND_INDEX = {'central': 1, 'favourable': 0, 'stress': 2}     # workforce_demand.py's tuples are (low, central, high)
+CEILING_FIELD = {'central': 'value', 'favourable': 'high', 'stress': 'low'}
+NOT_BY = 'not by 2040'
+
+
+def _care():
+    spec = importlib.util.spec_from_file_location('p2050_care_workforce_demand', CARE_TOOL)
+    m = importlib.util.module_from_spec(spec)
+    import sys
+    sys.modules[spec.name] = m
+    spec.loader.exec_module(m)
+    return m
+
+
+W = _care()
+
+
+def read_parameters(path=PARAMETERS):
+    """{id: {year or 'none': row}} with value, low and high as numbers where they are numbers."""
+    out = {}
+    with open(path, newline='') as fh:
+        for r in csv.DictReader(fh):
+            for k in ('value', 'low', 'high'):
+                try:
+                    r[k] = float(r[k])
+                except ValueError:
+                    r[k] = None if r[k] == '' else r[k]
+            out.setdefault(r['id'], {})[r['year']] = r
+    return out
+
+
+P = read_parameters()
+
+
+def p(pid, year='none', field='value'):
+    row = P[pid][str(year)]
+    v = row[field]
+    return row['value'] if v is None else v
+
+
+# ---------- Layer A: supply ----------
+
+def cbo_labor_force():
+    """CBO's civilian labor force, millions, by year: the ten-year projections to 2036, then the long-term levels moved
+    by their own growth from 2036 (the two files differ slightly in level in 2036)."""
+    ten, lt = {}, {}
+    with open(CBO_10YR, newline='') as fh:
+        for r in csv.DictReader(fh):
+            if r['variable'] == 'labor_force':
+                ten[int(r['date'])] = float(r['value'])
+    with open(CBO_LT, newline='') as fh:
+        for r in csv.DictReader(fh):
+            if r['variable'] == 'civilian_lf_level':
+                lt[int(r['date'])] = float(r['value'])
+    return {y: ten[y] if y <= 2036 else ten[2036] * lt[y] / lt[2036] for y in YEARS}
+
+
+def immigration_added():
+    """The immigration model's added labor force, millions, by case and year (its labor-market module; not booked)."""
+    with open(IMMIGRATION) as fh:
+        s = json.load(fh)['labor_market']['scenarios']
+    return {c: {y: float(s[c]['fy'].get('labor_force_added_m', {}).get(str(y), 0.0)) for y in YEARS}
+            for c in ('central', 'low', 'high')}
+
+
+GROUPS = {
+    'home_care': 'Home health and personal care aides',
+    'early_ed': 'Child care workers and preschool teachers',
+    'rn': 'Registered nurses',
+    'physicians': 'Physicians',
+    'nursing_asst': 'Nursing assistants',
+}
+
+
+def baseline(group, year):
+    """BLS's projected employment for the group, thousands: geometric between 2025 and 2035, the same rate after."""
+    e25, e35 = p('emp_2025_' + group, 2025), p('emp_2035_' + group, 2035)
+    return e25 * (e35 / e25) ** ((year - 2025) / 10.0)
+
+
+def ceiling(group, case):
+    """Most the plan can add to the group's growth, percentage points a year above BLS's baseline."""
+    return p('ceiling_pts_' + group, 'none', CEILING_FIELD[case])
+
+
+def feasible(group, year, case, pts=None):
+    """Workers the plan can add above the baseline by `year`, thousands: the ceiling compounding from the start year."""
+    c = (ceiling(group, case) if pts is None else pts) / 100.0
+    n = max(0, year - int(p('supply_start_' + group)) + 1)
+    return baseline(group, year) * ((1 + c) ** n - 1)
+
+
+# ---------- Layer B: demand ----------
+
+def _mature():
+    """Added workers at maturity, thousands, (low, central, high), from the care dossier's own arithmetic."""
+    t = W.three
+    home = t(lambda i: (W.NEW_USERS[i] * W.COST_PER_NEW_USER[i] + W.RICHER_BUDGETS[i]) / W.COST_PER_HOUR[i] / W.HOURS_PER_WORKER[i])
+    return {
+        'home_care_recruits': t(lambda i: home[i] * (1 - W.FAMILY_SHARE[i]) / 1e3),
+        'under3': t(lambda i: W.UNDER3_ADDED[i] / W.UNDER3_PER_STAFF[i] / 1e3),
+        'prek': t(lambda i: W.PREK_ADDED_CHILDREN * W.PREK_NEW_STAFF_SHARE[i] / W.PREK_PER_STAFF / 1e3),
+        'rn_plan': t(lambda i: W.RN_2025 * W.HEALTH_EXTRA_DEMAND[i] / 1e3),
+        'rn_nursing_homes': (W.RN_HIRES_2024_RULE / 1e3,) * 3,
+        'physicians': t(lambda i: p('physicians_2025', 2025, ('low', 'value', 'high')[i]) * W.HEALTH_EXTRA_DEMAND[i]),
+    }
+
+
+MATURE = _mature()
+
+# initiative line: (provision ID, what, worker group, key in MATURE, ramp id)
+LINES = [
+    ('HLT-9', 'Long-term care benefit: new paid home care workers (memo 9 E, family carers left out)', 'home_care', 'home_care_recruits', 'ramp_home_care'),
+    ('FAM-2 under 3', 'Child care for children under 3 (memo 10 B)', 'early_ed', 'under3', 'ramp_under3'),
+    ('FAM-2 pre-K', 'Pre-K for 3- and 4-year-olds (memo 11 A)', 'early_ed', 'prek', 'ramp_prek'),
+    ('HLT-7 nurses', 'Single health plan: registered nurses', 'rn', 'rn_plan', 'ramp_health'),
+    ('HLT-11 nurses', 'Nursing-home staffing standard: registered nurses', 'rn', 'rn_nursing_homes', 'ramp_nursing_home_rn'),
+    ('HLT-7 physicians', 'Single health plan: physicians', 'physicians', 'physicians', 'ramp_health'),
+]
+UNQUANTIFIED = [
+    ('HLT-11 nursing assistants', 'nursing_asst', "The nursing-home standard's 3.48 hours by 2035 needs more nursing assistants; the care dossier gives no number (1d-problem-workforce.md)."),
+]
+
+
+def ramp(rid, year):
+    """Share of the mature need wanted in `year` (0 before the first row, the last row's value after it)."""
+    rows = P[rid]
+    ys = sorted(int(k) for k in rows)
+    if year < ys[0]:
+        return 0.0
+    return rows[str(max(y for y in ys if y <= year))]['value']
+
+
+def target_year(rid):
+    rows = P[rid]
+    return min(int(k) for k, r in rows.items() if r['value'] >= 1.0 - 1e-9)
+
+
+def demand(line, year, case):
+    _, _, _, key, rid = line
+    return MATURE[key][DEMAND_INDEX[case]] * ramp(rid, year)
+
+
+# ---------- Layers C and G: the balance and the price flag ----------
+
+def required_pts(group, case):
+    """The extra growth, points a year from the start year, that would meet the group's demand in every year."""
+    need = 0.0
+    for y in YEARS:
+        d = sum(demand(l, y, case) for l in LINES if l[2] == group)
+        n = y - int(p('supply_start_' + group)) + 1
+        if d > 0 and n > 0:
+            need = max(need, ((d / baseline(group, y) + 1) ** (1.0 / n) - 1) * 100)
+        elif d > 0:
+            return float('inf')
+    return need
+
+
+def price_flag(group, case):
+    """low: the growth needed is inside what the group has sustained; raised: at the top of what it has done before;
+    high: above anything it has done. The bands are the ceiling's own low and high (parameters.csv)."""
+    need = required_pts(group, case)
+    lo, hi = p('ceiling_pts_' + group, 'none', 'low'), p('ceiling_pts_' + group, 'none', 'high')
+    return 'low' if need <= lo + 1e-9 else 'raised' if need <= hi + 1e-9 else 'high'
+
+
+def weights():
+    """Sharing rule when lines want the same group (Espen, December 3: an even split by default, light tuning where data
+    backs it). Stage 1 shares in proportion to each line's own demand: weight 1 for every line."""
+    return {l[0]: p('share_weight', 'none') for l in LINES}
+
+
+def group_balance(group, case):
+    lines = [l for l in LINES if l[2] == group]
+    w = weights()
+    years, delivered = {}, {l[0]: None for l in lines}
+    for y in YEARS:
+        ds = {l[0]: demand(l, y, case) for l in lines}
+        total = sum(ds.values())
+        f = feasible(group, y, case)
+        filled = min(total, f)
+        wsum = sum(ds[k] * w[k] for k in ds) or 1.0
+        alloc = {k: min(ds[k], filled * ds[k] * w[k] / wsum) if total else 0.0 for k in ds}
+        years[y] = dict(baseline=baseline(group, y), demand=total, feasible=f, filled=filled, shortfall=total - filled,
+                        pressure_pct=100 * total / baseline(group, y), by_line={k: dict(demand=ds[k], filled=alloc[k]) for k in ds})
+    out_lines = {}
+    for l in lines:
+        ty = target_year(l[4])
+        mature = MATURE[l[3]][DEMAND_INDEX[case]]
+        dy = next((y for y in YEARS if y >= ty and years[y]['by_line'][l[0]]['filled'] >= years[y]['by_line'][l[0]]['demand'] - 1e-6
+                   and feasible(group, y, case) >= years[y]['demand'] - 1e-6), None)
+        out_lines[l[0]] = dict(what=l[1], group=group, mature=mature, target_year=ty, delivered_year=dy if dy else NOT_BY,
+                               delay_years=(dy - ty) if dy else None,
+                               short_at_target=years[ty]['by_line'][l[0]]['demand'] - years[ty]['by_line'][l[0]]['filled'])
+    return dict(years=years, lines=out_lines, required_pts=required_pts(group, case), ceiling_pts=ceiling(group, case),
+                price_flag=price_flag(group, case))
+
+
+def status(line_id, group, results):
+    """on time, tight or late, read from the central case first: late if central is late; tight if central is on time but
+    the stress case is late or the growth needed is more than three quarters of the central ceiling; else on time."""
+    c = results['central']['groups'][group]
+    cl, sl = c['lines'][line_id], results['stress']['groups'][group]['lines'][line_id]
+    if cl['delay_years'] is None:
+        return 'late: ' + NOT_BY
+    if cl['delay_years'] > 0:
+        return f"late by {cl['delay_years']} year" + ('s' if cl['delay_years'] != 1 else '')
+    if sl['delay_years'] is None or sl['delay_years'] > 0 or c['required_pts'] > 0.75 * c['ceiling_pts']:
+        return 'tight'
+    return 'on time'
+
+
+def run():
+    lf, imm = cbo_labor_force(), immigration_added()
+    res = {}
+    for case in CASES:
+        groups = {g: group_balance(g, case) for g in GROUPS if any(l[2] == g for l in LINES)}
+        total = {y: sum(groups[g]['years'][y]['demand'] for g in groups) for y in YEARS}
+        res[case] = dict(groups=groups, total_demand_k=total,
+                         total_shortfall_k={y: sum(groups[g]['years'][y]['shortfall'] for g in groups) for y in YEARS})
+    lf_growth = (lf[2036] - lf[2029]) * 1e3
+    summary = []
+    for l in LINES:
+        c = res['central']['groups'][l[2]]
+        summary.append(dict(id=l[0], what=l[1], group=l[2], group_name=GROUPS[l[2]], status=status(l[0], l[2], res),
+                            mature_k={k: MATURE[l[3]][DEMAND_INDEX[k]] for k in CASES}, target_year=c['lines'][l[0]]['target_year'],
+                            delivered_year={k: res[k]['groups'][l[2]]['lines'][l[0]]['delivered_year'] for k in CASES},
+                            price_flag={k: res[k]['groups'][l[2]]['price_flag'] for k in CASES},
+                            required_pts={k: res[k]['groups'][l[2]]['required_pts'] for k in CASES},
+                            ceiling_pts={k: res[k]['groups'][l[2]]['ceiling_pts'] for k in CASES}))
+    return dict(
+        supply=dict(labor_force_m=lf, immigration_added_m=imm, labor_force_growth_2029_36_k=lf_growth,
+                    groups={g: dict(name=GROUPS[g], baseline_k={y: baseline(g, y) for y in YEARS},
+                                    openings_a_year_k=p('openings_' + g, 'FY2025-FY2035'),
+                                    supply_start=int(p('supply_start_' + g))) for g in GROUPS}),
+        cases=res, initiatives=summary,
+        unquantified=[dict(id=i, group=g, note=n) for i, g, n in UNQUANTIFIED],
+        context=dict(central_demand_2036_k=res['central']['total_demand_k'][2036],
+                     central_demand_share_of_labor_force_growth_2029_36=res['central']['total_demand_k'][2036] / lf_growth,
+                     immigration_added_2036_k=imm['central'][2036] * 1e3),
+        sharing_rule='each line shares a group in proportion to its own demand (weight 1); parameters.csv share_weight')
+
+
+def rounded(o, n=3):
+    if isinstance(o, float):
+        return None if o != o or o in (float('inf'), float('-inf')) else round(o + 0.0, n)
+    if isinstance(o, dict):
+        return {str(k): rounded(v, n) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [rounded(v, n) for v in o]
+    return o
+
+
+def report(res=None):
+    res = res or run()
+    print('Delivery capacity, stage 1 (care, child care, health): thousands of workers; central (favourable, stress)')
+    print(f"  U.S. labor force growth 2029-36 (CBO): {res['supply']['labor_force_growth_2029_36_k']:,.0f}; "
+          f"the plan's immigration adds {res['context']['immigration_added_2036_k']:,.0f} by 2036; "
+          f"care, child care and health need {res['context']['central_demand_2036_k']:,.0f} more workers by 2036 (central)")
+    for s in res['initiatives']:
+        m, d, f = s['mature_k'], s['delivered_year'], s['price_flag']
+        print(f"  {s['id']:<18} {s['status']:<22} needs {m['central']:,.0f} ({m['favourable']:,.0f}, {m['stress']:,.0f}) by {s['target_year']}; "
+              f"met {d['central']} ({d['favourable']}, {d['stress']}); price pressure {f['central']} ({f['favourable']}, {f['stress']}); "
+              f"needs +{s['required_pts']['central']:.1f} points a year against a ceiling of {s['ceiling_pts']['central']:.1f}")
+    for u in res['unquantified']:
+        print(f"  {u['id']:<18} not counted: {u['note']}")
+
+
+if __name__ == '__main__':
+    report()

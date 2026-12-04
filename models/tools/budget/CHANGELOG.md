@@ -2,6 +2,12 @@
 
 Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"), newest first. Status: current.
 
+## 0.16.1 (2026-12-03)
+
+Provenance only. The December 3 decision round (#567) adds `not_a_source` rows to `models/data/inputs/decided-revenue.csv`, so the input hash in each results header changes.
+
+**Results:** all three reference payloads are identical after removing their headers; every deficit, debt, revenue and spending figure is unchanged. Only the input hash and model-version headers change.
+
 ## 0.16.0 (2026-12-03)
 
 Queued bookings of Espen's December 1-2 decisions.
