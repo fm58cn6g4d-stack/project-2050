@@ -260,6 +260,7 @@ def build():
                 avg=sum(h['weight'] * net[h['hh']] for h in S) / w,
                 lose=100 * sum(h['weight'] for h in S if net[h['hh']] < 0) / w,
                 lose2=100 * sum(h['weight'] for h in S if net[h['hh']] < -0.02 * max(h['expanded'] * grow, 1.0)) / w,
+                lose3=100 * sum(h['weight'] for h in S if net[h['hh']] < -B3_LINE * max(h['expanded'] * grow, 1.0)) / w,
                 by_ch={c: sum(h['weight'] * by_ch[c][h['hh']] for h in S) / w for c in CHANNELS})
     rural_q = {}
     for q in range(1, 6):
@@ -360,6 +361,11 @@ def money(v):
 
 B3_GROUP = 'Working-age, no children (workers without children)'
 B3_GOAL = 'no more than 10% by FY2035, priced through R12'
+# B3's line: a household in the B3 group counts against the goal if it loses more than this share of its expanded cash
+# income. 2% until December 4, 2026; Espen moved it to 3% (DEC-2026-12-04-08: "move B3's line to 3%"). The 2% reading
+# stays in the tables beside it, as a measure, not the goal.
+B3_LINE = 0.03
+B3_GOAL_PCT = 10.0     # DEC-2026-12-01-06, kept at 10% by -16
 
 
 def f2_text(d):
@@ -390,8 +396,10 @@ def markdown(d):
          'they do not show whether the budget balances.', '',
          '## The December 1 goal checks', '',
          '| Goal | Measure | Now |', '| --- | --- | --- |',
-         '| B3 guardrail (`DEC-2026-12-01-06`) | Working-age households without children in Q1-Q4 losing more than 2%% of income (goal: %s) | **%s** (%s lose at all) |' % (
-             B3_GOAL, pct(d['sub'][(B3_GROUP, 'Q1-Q4')]['lose2']), pct(d['sub'][(B3_GROUP, 'Q1-Q4')]['lose'])),
+         '| B3 guardrail (`DEC-2026-12-01-06`; line at %d%% since `DEC-2026-12-04-08`) | Working-age households without children in Q1-Q4 losing more than %d%% of income, FY2030-39 average (goal: %s) | **%s** (%s; %s lose at all; %s lose more than 2%%) |' % (
+             round(100 * B3_LINE), round(100 * B3_LINE), B3_GOAL, pct(d['sub'][(B3_GROUP, 'Q1-Q4')]['lose3']),
+             'goal met' if d['sub'][(B3_GROUP, 'Q1-Q4')]['lose3'] <= B3_GOAL_PCT else 'goal not met',
+             pct(d['sub'][(B3_GROUP, 'Q1-Q4')]['lose']), pct(d['sub'][(B3_GROUP, 'Q1-Q4')]['lose2'])),
          '| F2 (`DEC-2026-12-01-10`) | Every fifth below the top ahead in every year from FY2030 | **%s** |' % f2_text(d),
          '| Each fifth, FY2030-39 average | $ a household a year | %s |' % ', '.join(
              '%s %s' % (g, money(sum(d['ch'][c][g] for c in CHANNELS))) for g in FIFTHS), '',
@@ -453,12 +461,13 @@ def markdown(d):
           'household: measured on the CPS where D3\'s key is measured (pay, capped pay, coverage counts, Social '
           'Security, SNAP, housing assistance, the child benefit\'s own rule); where the key is typed, a stated proxy '
           '(consumption, energy and fuel by expanded income; child care and education by children; leave benefits by '
-          'pay; top-end taxes by market income). A household "loses" if its net change is negative; "loses over 2%" if '
-          'the loss exceeds 2% of its expanded cash income.', '',
-          '| Kind of household | Scope | Share of households | Average change | Share losing | Losing over 2% of income |',
-          '| --- | --- | --- | --- | --- | --- |']
+          'pay; top-end taxes by market income). A household "loses" if its net change is negative; "loses over 2%%" or '
+          '"over 3%%" if the loss exceeds that share of its expanded cash income. B3 is read on the 3%% line '
+          '(`DEC-2026-12-04-08`).' % (), '',
+          '| Kind of household | Scope | Share of households | Average change | Share losing | Losing over 2% of income | Losing over 3% of income |',
+          '| --- | --- | --- | --- | --- | --- | --- |']
     for (name, scope), v in sub.items():
-        L.append('| %s | %s | %.1f%% | %s | %s | %s |' % (name, scope, v['share'], money(v['avg']), pct(v['lose']), pct(v['lose2'])))
+        L.append('| %s | %s | %.1f%% | %s | %s | %s | %s |' % (name, scope, v['share'], money(v['avg']), pct(v['lose']), pct(v['lose2']), pct(v['lose3'])))
     L += ['', '### Where it comes from, Q1-Q4 households ($ a year, by channel)', '',
           '| Kind of household | ' + ' | '.join(CH_LABEL[c] for c in CHANNELS) + ' |', '| --- |' + ' --- |' * len(CHANNELS)]
     for (name, scope), v in sub.items():

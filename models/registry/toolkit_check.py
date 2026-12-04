@@ -242,7 +242,14 @@ def check_runs(errs, models, base=None, warns=None):
                 if warns is not None:
                     warns.append(f'runs.csv {rid}: commit {r["commit"][:12]} is not in this clone (a shallow history?); ancestry not checked')
             elif git('merge-base', '--is-ancestor', r['commit'], 'HEAD')[0]:
-                errs.append(f'runs.csv {rid}: commit {r["commit"][:12]} is not an ancestor of HEAD (a squash or rewrite orphaned it)')
+                # In a shallow clone a commit can be present (fetched with another branch) while the history that
+                # joins it to HEAD is cut off, so ancestry cannot be decided there. CI checks out full history.
+                if shallow():
+                    if warns is not None:
+                        warns.append(f'runs.csv {rid}: commit {r["commit"][:12]} cannot be traced to HEAD in this shallow clone; '
+                                     f'ancestry not checked (git fetch --unshallow origin main to check it)')
+                else:
+                    errs.append(f'runs.csv {rid}: commit {r["commit"][:12]} is not an ancestor of HEAD (a squash or rewrite orphaned it)')
         if r['results_path'].startswith('/') or '..' in Path(r['results_path']).parts:
             errs.append(f'runs.csv {rid}: results_path must be a path from the repository root')
     if base:
@@ -273,6 +280,10 @@ def check_headers(errs, rows):
 def git(*args):
     r = subprocess.run(['git', '-C', str(ROOT), *args], capture_output=True, text=True)
     return r.returncode, r.stdout
+
+
+def shallow():
+    return git('rev-parse', '--is-shallow-repository')[1].strip() == 'true'
 
 
 def base_ref(explicit):

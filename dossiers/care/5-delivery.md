@@ -9,7 +9,7 @@ Role: section 5 of the care dossier, health part. It says who runs each provisio
 | Run the plan: enrollment, claims, payment, rules | HHS (CMS) | Medicare's claims contractors and payment systems, extended to every enrollee | HLT-7.01 to 7.14, 7.19 |
 | Find and enroll people from records | CMS with SSA and the IRS | Social Security and tax records, state Medicaid files, marketplace files, and the coverage reports employers already file with the IRS | HLT-7.02, 7.03 |
 | Collect the employer contribution | Treasury (IRS) | The quarterly payroll tax deposit; the base-year premium from the employer-paid cost of coverage already reported on W-2s | HLT-7.18 |
-| Collect the states' and territories' payments | CMS with Treasury | One yearly formula per state and territory, billed monthly as a direct obligation on the Part D clawback model and collected by offset against federal payments to the state, with interest, as the clawback is; not a condition on Medicaid or any grant | HLT-7.17, 7.28 |
+| Collect the states' and territories' payments | CMS with Treasury | One yearly formula per state and territory, for the states and territories that have joined under HLT-7.17's election, billed monthly and collected by offset, with interest, as each consents in its agreement (`DEC-2026-12-04-09`); a state that declines owes nothing | HLT-7.17, 7.28 |
 | Worker help | Labor | American Job Centers, the channel trade adjustment uses (TAA for Workers had $633.6 million in FY2021: CRS, 2022) [EV-CAR-345] | HLT-7.16 |
 | Hospital transition fund and global budgets | CMS | Medicare cost reports for each hospital's baseline revenue and payer mix | HLT-7.11, 7.15 |
 | Rural front door | USDA Rural Development state offices | Community Facilities loans and grants; referral to HRSA, CMS and the Rural Health Transformation Program | HLT-8.01 |
@@ -30,7 +30,7 @@ What the plan needs:
 - **Enrollment from records, not applications**, so volume is a data-matching task, not a paperwork task.
 - **Readiness reports** (HLT-7.03): HHS publishes, 18 months before each date, what is built, what is tested and what is behind. They are published counts with a review trigger, not gates: a date moves only if Congress votes to move it.
 
-**The largest loads.** Wave 1 moves the uninsured, the individual market and every child at once. On the coverage model's 2032 inputs that is about 37 million uninsured under current law (fewer after restoration), 20 million in the individual market and about 37 million children with employer coverage [EV-CAR-051], plus children in Medicaid and CHIP. That is several times Medicare's 1966 launch. The endpoint then moves today's 71 million Medicare enrollees and the last third of Medicaid and employer groups [EV-CAR-051]. Medicare enrollees are already in CMS's own systems, which makes that load smaller than its size. Section 8 names wave 1's size as a risk and says what would slow it.
+**The largest loads.** Wave 1 moves the uninsured, the individual market and every child at once. On the coverage model's 2032 inputs that is about 37 million uninsured under current law (fewer after restoration), 20 million in the individual market and about 37 million children with employer coverage [EV-CAR-051], plus children in Medicaid and CHIP in the states that have joined under HLT-7.17's election (`DEC-2026-12-04-09`). That is several times Medicare's 1966 launch. The endpoint then moves today's 71 million Medicare enrollees and the last third of Medicaid and employer groups [EV-CAR-051]. Medicare enrollees are already in CMS's own systems, which makes that load smaller than its size. Section 8 names wave 1's size as a risk and says what would slow it.
 
 ## 3. Timeline
 
@@ -69,8 +69,8 @@ What the plan needs:
 | Period | What states do |
 | --- | --- |
 | 2029-30 | Run restored Medicaid (HLT-1.01 to 1.03) |
-| 2031 | Their children move into the plan; Medicaid continues for adults until their cohort |
-| Their cohort (2033, 2034 or 2035; the territories in 2033) | Medicaid's acute care moves to the plan; the state or territory starts paying its fixed share (HLT-7.17, 7.28) |
+| 2031 | *If it has joined under HLT-7.17's election (made before wave 1, `DEC-2026-12-04-09`):* its Medicaid and CHIP children move into the plan, and Medicaid continues for adults until their cohort. *If it has not:* its Medicaid and CHIP enrollees, children included, stay where they are until it joins |
+| Their cohort (2033, 2034 or 2035; the territories in 2033) | *If it has joined under HLT-7.17's election:* Medicaid's acute care moves to the plan and the state or territory starts paying 90% of its share (HLT-7.17, 7.28; `DEC-2026-12-04-09`). *If it has not:* it keeps running Medicaid for its Medicaid population and may join at the start of any later year |
 | From then | Long-term care stays in Medicaid until part B decides (HLT-7.07); insurance regulators oversee supplemental coverage and Medigap (HLT-2.02, 7.23) |
 
 State public options and state-funded premium help fold into the plan when their enrollees move.

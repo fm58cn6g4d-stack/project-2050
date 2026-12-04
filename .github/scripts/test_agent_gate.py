@@ -84,6 +84,47 @@ class Headlines(unittest.TestCase):
         self.assertEqual(g.compare_headlines(base, {"num:debt": 100.0, "margin:m": 0.10}, POLICY)[0][3], 3)
 
 
+    def test_goals_are_on_the_list_and_the_legacy_debt_is_off(self):
+        h = g.headlines_at()
+        debt = "goal:Debt held by the public FY2056, % of GDP (booked plan; goal: under 100%)"
+        self.assertIsInstance(h[debt], float)
+        self.assertIn("test:" + debt[5:] + ": passes", h)
+        for label in ("A2:", "B3:", "F2:", "Social Security 75-year"):
+            self.assertTrue(any(k.startswith("goal:" + label) for k in h), label)
+        self.assertFalse(any("fiscal model DEC" in k and "debt" in k.lower() for k in h), h)   # the legacy 190.8%
+        self.assertTrue(g.is_generated("models/data/goals.csv", POLICY))      # so a moved goal is always compared
+
+    def test_goal_tiers(self):
+        debt = "goal:Debt held by the public FY2056, % of GDP (booked plan; goal: under 100%)"
+        a2 = "goal:A2: Q1-Q4 workers ahead, %"
+        base = {debt: 113.495, a2: 81.6, "test:x: passes": False}
+        tier = lambda **ch: [r[3] for r in g.compare_headlines(base, {**base, **ch}, POLICY)]
+        self.assertEqual(tier(**{debt: 113.544}), [2])        # under 0.05 point: merge and notify
+        self.assertEqual(tier(**{debt: 113.545}), [3])        # exactly 0.05 point: Espen
+        self.assertEqual(tier(**{debt: 113.445}), [3])        # a fall of 0.05 goes to Espen too
+        self.assertEqual(tier(**{debt: 114.5}), [3])          # under the old 1% rule this was routine
+        self.assertEqual(tier(**{a2: 81.5}), [3])             # any visible move in a household test
+        self.assertEqual(tier(**{"test:x: passes": True}), [3])
+        # each line sits at or below the last decimal goals.csv writes, so one unit there always reaches Espen
+        last = {"ss75": (0.246, 0.245), "a2": (81.6, 81.5), "b3": (18.1, 18.2), "f2": (133.0, 132.0)}
+        for goal in POLICY["headlines"]["goals"]:
+            if goal["id"] in last:
+                b, a = last[goal["id"]]
+                rows = g.compare_headlines({"goal:" + goal["label"]: b}, {"goal:" + goal["label"]: a}, POLICY)
+                self.assertEqual([r[3] for r in rows], [3], goal["id"])
+        gone = dict(base); del gone[a2]
+        self.assertEqual([r[3] for r in g.compare_headlines(base, gone, POLICY)], [3])
+
+    def test_goal_table_reading(self):
+        text = "goal,value,unit,passes,what,source\ndebt_fy2056,99.9,% of GDP,yes,x,y\na2,81.6,%,,x,y\n"
+        h = g.goal_headlines(text, POLICY)
+        debt = "Debt held by the public FY2056, % of GDP (booked plan; goal: under 100%)"
+        self.assertEqual((h["goal:" + debt], h["test:" + debt + ": passes"]), (99.9, True))
+        self.assertEqual(h["goal:B3: Q1-Q4 working-age households without children losing more than 2%, %"], "missing")
+        self.assertEqual(g.goal_headlines(None, POLICY), {})                  # a revision from before the table
+        self.assertIn("test:goals.csv readable", g.goal_headlines("goal,value\na2,x\n", POLICY))
+
+
 class Reviews(unittest.TestCase):
     author = ("claude-code", "session_A")
 
