@@ -176,5 +176,43 @@ tr = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "
 ok("PR-3: Treasury's figures are in the saved text", all(x in tr for x in ("$2,962 billion", "$2,221 billion", "6,261", "4,930", "non-compliance")))
 ok("PR-3 is reported as a convention comparison", B["PR-3"]["result"] == "reported", B["PR-3"]["model"])
 
+# --- 0.2.0: the demand world (demand_response.csv; engine options txDemand, dcLoad, dcElast, icCong, stCurt, vreCap). Off by default:
+# the results of record above do not use them. Each mechanism is tested for direction, and the calibrated ones against their source.
+import baaja_run as BR  # noqa: E402
+csv_rows = list(__import__("csv").DictReader(open(os.path.join(HERE, "demand_response.csv"), encoding="utf-8")))
+ok("demand_response.csv: every row has a basis, and low <= value <= high (or the reverse for negative elasticities)",
+   all(r["basis"].strip() and (float(r["low"]) <= float(r["value"]) <= float(r["high"]) or float(r["low"]) >= float(r["value"]) >= float(r["high"])) for r in csv_rows))
+dc = BR.dc_load()
+ok("data centers: 2023 and 2028 are LBNL's (176 TWh; 325-580, central 452)", abs(dc["2023"] - 176) < 0.01 and abs(dc["2028"] - 452) < 0.01)
+ok("data centers: 2030 adds 30-60 GW of average load over 2025 (Grid Strategies: about 65 GW by 2030, likely overstated)",
+   30 <= (dc["2030"] - dc["2025"]) / 8.76 <= 60, f"{(dc['2030'] - dc['2025']) / 8.76:.0f} GW")
+L_, _o = m.scenarios()
+_base, _dec = L_[0][2], L_[-1][2]
+_stat = {str(y): v for y, v in BR.B.statutory_path().items()}
+def _run(cases, world):
+    cfg = m.config()
+    return {k: {r["year"]: r for r in v} for k, v in m.run_engine(dict(cases=cases, mcDraws=0, mcSeed=cfg["mcSeed"], world=dict(cfg["world"], **world), keep=["build"]))["cases"].items()}
+W = dict(txDemand=BR.tx_demand(), **BR.demand_world())
+o = _run([dict(id="a", policy=dict(_dec, permitPath=_stat), price=m.PRICE)], W)["a"]
+o_hi = _run([dict(id="a", policy=dict(_dec, permitPath=_stat), price=m.PRICE)], dict(W, dcLoad={k: v * 1.5 for k, v in W["dcLoad"].items()}))["a"]
+ok("data centers: more data-center load means more electricity and a lower clean share in 2035", o_hi[2035]["G"] > o[2035]["G"] and o_hi[2035]["cleanShare"] < o[2035]["cleanShare"])
+o_cap = _run([dict(id="a", policy=dict(_dec, permitPath=_stat), price=m.PRICE)], dict(W, vreCap={k: v * 0.8 for k, v in W["vreCap"].items()}))["a"]
+ok("build ceiling: a lower ceiling never builds more wind and solar, and lowers clean power in 2035",
+   all(o_cap[y]["build"]["built"] <= W["vreCap"][str(y)] * 0.8 + 1e-6 for y in range(2026, 2050)) and o_cap[2035]["cleanShare"] < o[2035]["cleanShare"])
+o_tx = _run([dict(id="a", policy=dict(_dec, permitPath=_stat), price=m.PRICE)], dict(W, txDemand=dict(W["txDemand"], r1=W["txDemand"]["r1"] * 1.5, capTx=None)))["a"]
+ok("transmission: a higher response ceiling means no slower growth, and growth never passes the line ceiling in the central case",
+   all(o_tx[y]["build"]["tx"] >= o[y]["build"]["tx"] - 1e-9 for y in range(2026, 2051)) and all(o[y]["build"]["tx"] <= W["txDemand"]["capTx"][str(y)] + 1e-9 for y in range(2027, 2051)))
+oc = _run([dict(id="a", policy=dict(_base), price=None)], W)["a"]
+oc_k = _run([dict(id="a", policy=dict(_base), price=None)], dict(W, icCong=dict(W["icCong"], k=0.0)))["a"]
+ok("queue congestion: slower studies never connect more projects from the queue (current law, where the queue binds)",
+   all(oc[y]["build"]["ready"] <= oc_k[y]["build"]["ready"] + 1e-6 for y in range(2027, 2051)))
+R = json.load(open(os.path.join(HERE, "baaja_results.json")))
+c = R["checks"]
+ok("RFF check: BAAJA at full strength adds 25-40% to transmission by 2041 at RFF-like high demand (RFF: about 30%)", 0.25 <= c["rff_2041"]["model_high_demand"] <= 0.40, f"{c['rff_2041']['model_high_demand']:+.0%}")
+ok("NTP check: current law with BAAJA at high load reaches 1.8-2.8 times the 2020 transmission system by 2050 (NTP, mid demand: 2.1-2.6; NTP's mid demand grows faster than this model's central, which reaches about 1.7: see the design note)",
+   1.8 <= c["ntp_2050"]["model_current_law_high_demand"] <= 2.8, f"{c['ntp_2050']['model_current_law_high_demand']:.2f}; central {c['ntp_2050']['model_current_law_with_baaja']:.2f}")
+ok("history check: the plan's peak line build never passes the 2013 record (3,980 miles)", max(c["build_2013_15"]["model_plan_peak_E"], c["build_2013_15"]["model_plan_peak_L"]) <= 3980 + 1)
+ok("baaja_results are current (python3 models/tools/energy/baaja_run.py --check)", subprocess.run([sys.executable, os.path.join(HERE, "baaja_run.py"), "--check"], capture_output=True).returncode == 0)
+
 print(f"{len(fails)} FAILED: {fails}" if fails else "energy model: all passed")
 sys.exit(1 if fails else 0)

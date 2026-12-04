@@ -71,6 +71,8 @@ The engine's own permitting effect gives about +9% by 2041, a third of RFF's. Bo
 
 ## Option 2: transmission that responds to need
 
+*Superseded for the 2035 figure by the demand world (next section), which adds a ceiling on wind and solar building; its transmission results still hold.*
+
 The lead's brief (December 4, at Espen's request) replaces the hand-set effect above with a mechanism in the engine (option `txDemand`; levers in `baaja_paths.csv`). Each year transmission growth is pulled up by four pressures:
 - the backlog of wind and solar waiting to connect;
 - curtailment above 2%;
@@ -105,6 +107,31 @@ The most the pull can add rises with BAAJA's strength that year. It was 0.3 poin
 - **The hand-set cross-check is 3 to 4 points lower** (79%, with 80% in 2036). Option 2 is higher because demand keeps pulling and the ceiling, not a fixed rate, sets the pace.
 - **One correction to the BAAJA paths runs.** The builder's start year (Path E 2030, Path L 2031) now also moves the builder's transmission ramp, not just its curtailment term. Before, the engine started that ramp in 2029 whatever the path. This moves the hand-set Path L figure from 79.3% to 78.7%.
 
+## The demand world (MOD-energy 0.2.0): the build pace binds
+
+The lead widened option 2 at Espen's request ("more responsive to demand in general, for transmission and more"). Every BAAJA case now runs in a demand world. The mechanisms, their evidence and what a reviewer should challenge are in `dossiers/foundations/notes/energy-demand-response.md`.
+- **Data centers** follow LBNL's path: 452 TWh in 2028, about 31 GW more average load by 2030 than in 2025.
+- **Interconnection studies** slow as the queue grows.
+- **Storage** answers curtailment.
+- **Transmission** responds to need, as in option 2 above.
+- **A ceiling on wind and solar building:** connections grow at most 12% a year from 2025's 36 GW, to about 63 GW in 2030 and 112 GW in 2035. The record growth was 20.4% a year in 2019-24. #577 found the old plan's 68-83 GW a year not credible.
+
+| Path L (2035 / 2040) | Clean power | 80% in | Standard's payments FY2030-39 |
+| --- | --- | --- | --- |
+| Option 2, transmission only (above) | 82% / 97% | 2035 | $4B |
+| **Demand world, central** | **70% / 94%** | **2037** | $168B |
+| Building growing 14% / 16% / 18% / 20.4% a year | 74% / 77% / 79% / 80% (2035) | 2036 | — |
+| Building growing 8% a year | 64% / 85% | 2039 | $339B |
+| High / low data-center load | 64% / 76% (2035) | 2039 / 2036 | — |
+| Without BAAJA, demand world | 69% / 86% | 2039 | — |
+
+What changes:
+- **How fast wind and solar can be built now sets the 2035 figure**, not transmission or permitting. With building growing 12% a year, the transmission range no longer moves 2035.
+- **BAAJA's gain moves to after 2035.** It adds about 1 point in 2035 and 8 points in 2040 (94% against 86%).
+- **The plan's grid provisions** add nothing measurable in 2035 and 1.4 points in 2040.
+- **The figures that do not change:** both paths give the same 2035 result; the builder's first lines (2037 E, 2038 L) and the transmission figures stay about where option 2 put them (about 22.5 TW-miles by 2035).
+- **The standard's payments return to about the booked level** ($168 billion against $163 billion), because suppliers stay short of the path while building is capped.
+
 ## What BAAJA does not fix
 
 - **Transformers.** Large power transformers take two to four years to deliver and their prices rose 73% in 2020-25 (`physical_limits.csv`). BAAJA has nothing on supply. The pooled early orders (December 4 decision -42 (PR #581)) are the plan's tool.
@@ -131,13 +158,16 @@ The most the pull can add rises with BAAJA's strength that year. It was 0.3 poin
 
 ## Recommended plan goals and the path to assume
 
-1. **Assume Path L for plan goals; treat Path E as the upside and the 2027-28 ask.** Path E depends on a divided government passing staff money in FY2027-29. For clean power the choice barely matters (82.3% against 82.9% on option 2). It matters for agency dates (two years) and for the builder's lines (a year).
-2. **Clean power, 2035: plan on 80%**, the low end of option 2's range (80-84%; central 82%) and a point above the hand-set cross-check (79%). The central 82% needs crews building line at 1.3 to 1.5 times the best three years on record by 2033-35, which the delivery model's own line-worker test does not yet support. 80% is what the plan reaches with crews growing 5% a year. **The standard's 80% by 2035 is now a planning figure, not a stretch.**
+1. **Assume Path L for plan goals; treat Path E as the upside and the 2027-28 ask.** Path E depends on a divided government passing staff money in FY2027-29. For clean power the choice does not matter (70.2% on both in the demand world). It matters for agency dates (two years) and for the builder's lines (a year).
+2. **Clean power, 2035: plan on 70%** (the demand world's central case; range 64-80%), below the old "73% or lower", because the model now caps how fast wind and solar can be built. The standard stays at 80% by 2035; the central case reaches 80% in 2037. **The plan reaches 75-80% in 2035 only if wind and solar building grows 14-20% a year, near the 2019-24 record, for ten years.** That pace is the plan's real lever for 2035.
 3. **Grid lines:**
    - The **public builder's first new lines carry power in 2038** (Path L; 2037 on Path E).
-   - About **20-22 TW-miles of transmission added in 2026-35 and 43-48 by 2040**, against 12.7 and 22.8 before BAAJA.
-   - A build of about **2,800-3,200 miles of 345 kV+ line in 2033, rising to the record pace (about 4,000 a year) by the late 2030s**.
-4. **The line-worker apprenticeships and pooled transformer orders now set the clean power figure.** Size them to a 345 kV+ build rising to the record pace by about 2036, not to the pre-BAAJA 1,836 miles. If crews grow only at the delivery model's current ceiling, plan on the hand-set 79% instead.
+   - About **22 TW-miles of transmission added in 2026-35 and about 48 by 2040**, against 12.7 and 22.8 before BAAJA.
+   - A build of about **3,200 miles of 345 kV+ line in 2033, rising to the record pace (about 4,000 a year) by 2037**.
+4. **Make the build pace a plan goal of its own:**
+   - wind and solar connections growing at least 14% a year from 2025's 36 GW, to about 100 GW a year by 2033 and 130 by 2035;
+   - installer and electrician training, the line-worker apprenticeships, and pooled orders for transformers, inverters and turbines sized to it (December 4 decision -42, PR #581).
+   - This, more than permitting, decides whether 2035 lands nearer 70% or 80%.
 5. **Keep the plan's grid provisions** (CLI-6, CLI-10) and the builder's start in 2029-30. On the hand-set effect they are worth about 3 points in 2035; with demand-responsive transmission, about 1 point in 2035 and most of their value in 2030-33. Either way they bring lines forward, and the builder is the plan's fallback where utilities do not build.
 6. **Add a permitting-staff line for 2027-28 and from FY2029.**
    - *2027-28 ask (labeled exception):* appropriate BAAJA's ESA consultation authorization and fund FERC's, Energy's and the Corps' review staff in FY2027-28.

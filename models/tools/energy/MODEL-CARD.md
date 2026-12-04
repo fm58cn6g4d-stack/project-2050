@@ -25,6 +25,8 @@ It cannot answer, by design (`survey.md`, 4.5):
 - **bills by region:** the engine is one national market (#346's item 3);
 - **official scores or individual benefits** (`charter/PLAN.md` 3.4).
 
+**The demand world (0.2.0, `CHANGELOG.md`).** Six engine options, each off in the results of record, make the power system answer demand: transmission (`txDemand`), data-center load (`dcLoad`, `dcElast`), interconnection-queue congestion (`icCong`), storage against curtailment (`stCurt`) and a ceiling on wind and solar building (`vreCap`). Inputs: `demand_response.csv`. The BAAJA runs (`baaja_run.py`) use them; the design note for review is `dossiers/foundations/notes/energy-demand-response.md`.
+
 ## How it is built
 
 | Layer | File | What it does |
