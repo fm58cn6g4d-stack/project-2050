@@ -81,6 +81,13 @@ def booked(text):
             'debt_2040': float(by[2040]['debt_public_pct_gdp']), 'debt_2056': float(by[2056]['debt_public_pct_gdp'])}
 
 
+def f2_worst(cell):
+    """The thinnest F2 result in the note's cell: the one amount when the goal is met, the worst of the listed
+    losses when it is not ("not met: Q1 in FY2030 (−$1,000); Q4 in FY2035 (−$10)" is −1000)."""
+    amounts = [(-1 if sign in '−-' else 1) * int(n.replace(',', '')) for sign, n in re.findall(r'\(([+−-])\$([\d,]+)\)', cell)]
+    return min(amounts) if amounts else None
+
+
 def tests(rev=None):
     """The other goals, read from the generated files: {'ss75', 'a2', 'b3', 'f2'}; a value is None when its
     source does not carry it (test_goal_cost.py fails if that happens on the committed files)."""
@@ -95,9 +102,8 @@ def tests(rev=None):
     t = read(HOUSEHOLDS, rev) or ''
     m = re.search(r'^\| B3 guardrail .*\| \*\*([\d.]+)%\*\*', t, re.M)
     out['b3'] = float(m.group(1)) if m else None
-    m = re.search(r'^\| F2 .*\| \*\*(met|not met)[^|]*?\(([+−-])\$([\d,]+)\)\*\*', t, re.M)
-    if m:
-        out['f2'] = (-1 if m.group(2) in '−-' else 1) * int(m.group(3).replace(',', ''))
+    m = re.search(r'^\| F2 .*\| \*\*((?:met|not met)[^|]*)\*\* \|\s*$', t, re.M)
+    out['f2'] = f2_worst(m.group(1)) if m else None
     return out
 
 

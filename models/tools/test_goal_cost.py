@@ -179,6 +179,11 @@ class TheLine(unittest.TestCase):
             self.assertIsNotNone(t[k], f'{k} is not readable: the generated note or results file changed its shape')
         self.assertTrue(0 < t['a2'] < 100 and 0 < t['b3'] < 100)
 
+    def test_f2_reports_the_worst_loss_when_several_fail(self):
+        self.assertEqual(G.f2_worst('not met: Q1 in FY2030 (−$1,000); Q4 in FY2035 (−$10)'), -1000)
+        self.assertEqual(G.f2_worst('met: the thinnest is Q4 in FY2030 (+$133)'), 133)
+        self.assertIsNone(G.f2_worst('met'))
+
     def test_no_change_says_none_and_gives_the_gap(self):
         s = G.line(NOW, NOW, G.tests(), G.tests(), ROWS, ROWS, 'main `abc1234`')
         self.assertIn('none.', s)
