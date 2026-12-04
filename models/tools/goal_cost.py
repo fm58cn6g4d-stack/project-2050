@@ -130,7 +130,7 @@ def goals_rows(now, t):
         {'goal': 'a2', 'value': f'{t["a2"]:.1f}', 'unit': '% of Q1-Q4 workers', 'passes': '',
          'what': 'A2: workers in the bottom four fifths who come out ahead', 'source': TAKE_HOME},
         {'goal': 'b3', 'value': f'{t["b3"]:.1f}', 'unit': '% of households', 'passes': '',
-         'what': 'B3: working-age households without children in Q1-Q4 losing more than 2% of income', 'source': HOUSEHOLDS},
+         'what': 'B3: working-age households without children in Q1-Q4 losing more than 3% of income (DEC-2026-12-04-08)', 'source': HOUSEHOLDS},
         {'goal': 'f2', 'value': f'{t["f2"]:.0f}', 'unit': 'dollars a year', 'passes': yn(t['f2'] >= 0),
          'what': 'F2: the thinnest gain of any fifth below the top in any year from FY2030', 'source': HOUSEHOLDS},
     ]
