@@ -67,7 +67,22 @@ def demand_world(col='value', cap='value'):
     return dict(loadGrowth=dv('base_load_growth', col), dcLoad=dc_load(col), dcElast=dv('dc_elast', col),
                 icCong=dict(k=dv('ic_cong_k', col), max=dv('ic_cong_max', col), kPhi=dv('ic_cong_kphi', col)),
                 stCurt=dict(c0=dv('st_curt_c0', col), a=dv('st_curt_a', col), max=dv('st_curt_max', col)),
-                vreCap={str(y): round(dv('vre_cap_2025') * (1 + dv('vre_cap_growth', cap)) ** (y - 2025), 3) for y in range(2026, 2051)})
+                vreCap=vre_cap(cap))
+
+
+def vre_cap(cap='value', early=0):
+    """The most wind and solar that can be connected in a year (GW): the smaller of what equipment and workforce can support,
+    times the share that can find a site. `cap='history'` gives the reference ceiling grown at a constant past rate."""
+    if cap == 'history':
+        return {str(y): round(dv('vre_cap_2025') * (1 + dv('vre_cap_hist_growth')) ** (y - 2025), 3) for y in range(2026, 2051)}
+    out, eq, wk = {}, dv('cap_equip_2025', cap), dv('cap_work_2025', cap)
+    for y in range(2026, 2051):
+        eq *= 1 + dv('cap_equip_growth_2026_28' if y <= 2028 - early else 'cap_equip_growth_from_2029', cap)
+        wk *= 1 + dv('cap_work_growth_2026_29' if y <= 2029 - early else 'cap_work_growth_from_2030', cap)
+        s0, s1 = dv('siting_share_2025', cap), dv('siting_share_2033', cap)
+        site = s0 if y <= 2029 else s1 if y >= 2033 else s0 + (s1 - s0) * (y - 2029) / 4
+        out[str(y)] = round(min(eq, wk) * site, 3)
+    return out
 
 
 OFF = {'txDemand': None, 'dcLoad': None, 'icCong': None, 'stCurt': None, 'dcElast': None, 'vreCap': None, 'loadGrowth': 0.011}
@@ -118,11 +133,14 @@ def cases():
                     ('decided_L_tx_dc_ic_st', 'Path L: + storage answers curtailment (the full demand world without the build ceiling)', dict(Lpol, _world={'vreCap': None}), m.PRICE),
                     ('decided_L_dclow', 'Path L, the full demand world, low data-center and base load (LBNL low)', dict(Lpol, _world=demand_world('low')), m.PRICE),
                     ('decided_L_dchigh', 'Path L, the full demand world, high data-center and base load (LBNL high)', dict(Lpol, _world=demand_world('high')), m.PRICE),
-                    ('decided_L_caplow', 'Path L, the full demand world, wind and solar connections growing 8% a year', dict(Lpol, _world=demand_world('value', 'low')), m.PRICE),
-                    ('decided_L_caphigh', 'Path L, the full demand world, connections growing at the record 20.4% a year', dict(Lpol, _world=demand_world('value', 'high')), m.PRICE),
-                    ('decided_L_best', 'Path L, the full demand world, the favourable corner: low load, record build pace, high transmission response',
+                    ('decided_L_caplow', 'Path L, the full demand world, the build ceiling\'s constraints at their low ends (equipment, workforce, siting)', dict(Lpol, _world=demand_world('value', 'low')), m.PRICE),
+                    ('decided_L_caphigh', 'Path L, the full demand world, the build ceiling\'s constraints at their high ends (equipment, workforce, siting)', dict(Lpol, _world=demand_world('value', 'high')), m.PRICE),
+                    ('decided_L_early', 'Path L: the plan\'s equipment orders and workforce training start a year earlier (2028 and 2029)', dict(Lpol, _world=dict(demand_world(), vreCap=vre_cap('value', 1))), m.PRICE),
+                    ('decided_L_early2', 'Path L: equipment orders and training start two years earlier (2027 and 2028; the 2027-28 exception)', dict(Lpol, _world=dict(demand_world(), vreCap=vre_cap('value', 2))), m.PRICE),
+                    ('decided_L_caphist', 'Reference only: Path L with a history-based build ceiling (12% a year from 2025)', dict(Lpol, _world=demand_world('value', 'history')), m.PRICE),
+                    ('decided_L_best', 'Path L, the full demand world, the favourable corner: low load, the build constraints high, high transmission response',
                      dict(Lpol, _world=dict(demand_world('low', 'high'), txDemand=tx_demand('tx_r1_high', 'tx_cap_growth_high'))), m.PRICE),
-                    ('decided_L_worst', 'Path L, the full demand world, the hard corner: high load, 8% build pace, low transmission response',
+                    ('decided_L_worst', 'Path L, the full demand world, the hard corner: high load, the build constraints low, low transmission response',
                      dict(Lpol, _world=dict(demand_world('high', 'low'), txDemand=tx_demand('tx_r1_low', 'tx_cap_growth_low'))), m.PRICE),
                     ('cl_L_dchigh', 'Path L: 2029 current law with BAAJA, high data-center and base load', dict(base, permitPath=tbl(pp[p]), _world=demand_world('high')), None)]
         for rd in B.READINGS:
@@ -284,7 +302,7 @@ def report(r):
         w.append(f"| {p} | {la['builder_start']} | {la['review_starts']:.0f} | {la['review_years']:.1f} | {la['first_lines_year']} | "
                  f"{la['range']['early']:.0f}-{la['range']['late']:.0f} | {la['without_baaja']:.0f} |")
     w.append('\n## Goals each path supports (2035)\n')
-    w.append('| Path | Clean power 2035 (lower reading) | Range, wind and solar build 8% to 20.4% a year | Model\'s 2035 share, rounded down | Meets the 80% standard in (range) | Builder\'s first lines | What the plan\'s grid provisions add in 2035 |')
+    w.append('| Path | Clean power 2035 (lower reading) | Range, the build constraints low to high | Model\'s 2035 share, rounded down | Meets the 80% standard in (range) | Builder\'s first lines | What the plan\'s grid provisions add in 2035 |')
     w.append('| --- | --- | --- | --- | --- | --- | --- |')
     for p, g in G.items():
         r0, r1 = g['clean_share_2035_range']
@@ -308,7 +326,7 @@ def report(r):
     w.append('| Step | Clean power 2035 / 2040 | First year at 80% | Standard\'s payments FY2030-39, $B |')
     w.append('| --- | --- | --- | --- |')
     for k in ('decided_L_hand', 'decided_L_tx_only', 'decided_L_tx_dc', 'decided_L_tx_dc_ic', 'decided_L_tx_dc_ic_st', 'decided_L',
-              'decided_L_dclow', 'decided_L_dchigh', 'decided_L_caplow', 'decided_L_caphigh', 'decided_L_txlow', 'decided_L_txhigh', 'decided_L_best', 'decided_L_worst'):
+              'decided_L_dclow', 'decided_L_dchigh', 'decided_L_caplow', 'decided_L_caphigh', 'decided_L_early', 'decided_L_early2', 'decided_L_caphist', 'decided_L_txlow', 'decided_L_txhigh', 'decided_L_best', 'decided_L_worst'):
         c = S[k]
         w.append(f"| {c['label']} | {pc(c['clean_share']['2035'])} / {pc(c['clean_share']['2040'])} | {c['first_year_at_80'] or 'after 2050'} | {c['standard_payments_bn']['FY2030-39']:,.0f} |")
     w.append('\n## Cross-check: the hand-set effect\n')
