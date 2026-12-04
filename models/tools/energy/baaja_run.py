@@ -46,7 +46,7 @@ def cases():
     out = [('cl_pre', 'Before BAAJA (for reference): 2029 current law', dict(base), None),
            ('decided_pre', 'Before BAAJA (for reference): the decided set, the model\'s results of record', dict(decided), m.PRICE),
            ('cl_stat', 'BAAJA at full strength (every agency at target): 2029 current law', dict(base, permitPath=tbl(stat)), None),
-           ('decided_stat', 'BAAJA at full strength: the decided set, the builder from 2030 (DEC-2026-12-04-22)',
+           ('decided_stat', 'BAAJA at full strength: the decided set, the builder from 2030 (December 4 decision -22 (PR #581))',
             dict(decided, permitPath=tbl(stat), gridStart=2030), m.PRICE),
            ('cl_stat_txhigh', 'BAAJA at full strength, transmission effect raised to RFF\'s finding (sensitivity): 2029 current law',
             dict(base, permitPath=tbl(stat), _world={'pmTx': B.lever(B.levers(), 'E', 'pm_tx_high')}), None)]

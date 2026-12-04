@@ -11,7 +11,7 @@ BAAJA is now in the baseline of every case except the two "before BAAJA" referen
 | Before BAAJA (for reference): 2029 current law | 50% / 56% / 60% | after 2050 | 1.0 / 1.0 | 9.2 / 14.2 | 930 | 0 |
 | Before BAAJA (for reference): the decided set, the model's results of record | 57% / 73% / 87% | 2038 | 1.2 / 1.8 | 12.7 / 22.8 | 1,836 | 163 |
 | BAAJA at full strength (every agency at target): 2029 current law | 50% / 58% / 65% | 2049 | 1.2 / 1.8 | 12.3 / 22.2 | 1,857 | 0 |
-| BAAJA at full strength: the decided set, the builder from 2030 (DEC-2026-12-04-22) | 57% / 77% / 94% | 2036 | 1.4 / 2.6 | 15.9 / 31.4 | 2,653 | 75 |
+| BAAJA at full strength: the decided set, the builder from 2030 (December 4 decision -22 (PR #581)) | 57% / 77% / 94% | 2036 | 1.4 / 2.6 | 15.9 / 31.4 | 2,653 | 75 |
 | BAAJA at full strength, transmission effect raised to RFF's finding (sensitivity): 2029 current law | 50% / 58% / 65% | 2049 | 1.6 / 3.5 | 19.3 / 41.9 | 3,897 | 0 |
 | Path E (early): Congress raises permitting and HUD staff steadily over FY2027-29: 2029 current law with BAAJA | 50% / 58% / 65% | 2049 | 1.1 / 1.7 | 12.0 / 21.7 | 1,852 | 0 |
 | Path E (early): Congress raises permitting and HUD staff steadily over FY2027-29: the decided set with BAAJA, the builder from 2030 | 57% / 76% / 93% | 2036 | 1.4 / 2.6 | 15.5 / 30.9 | 2,645 | 82 |

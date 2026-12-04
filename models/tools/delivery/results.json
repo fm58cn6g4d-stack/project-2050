@@ -804,7 +804,7 @@
     "pre2025_staff": 1577.0,
     "record_basis": "+39 a year (2.6%) in FY2021-24",
     "target": 1813.55,
-    "target_basis": "assumption: September 2024 staff plus 15% for BAAJA's new FERC work: backstop siting without corridors (sec. 2101), the planning, consolidated-planning and interconnection rules (secs. 2103, 2106, 2110), data-center pricing; no published estimate of staff BAAJA needs exists. Due FY2030, the plan's first full year with the grid list and builder (DEC-2026-12-04-22). FERC is fee-funded (sec. 2113 reviews its fees), so its hiring depends less on appropriations"
+    "target_basis": "assumption: September 2024 staff plus 15% for BAAJA's new FERC work: backstop siting without corridors (sec. 2101), the planning, consolidated-planning and interconnection rules (secs. 2103, 2106, 2110), data-center pricing; no published estimate of staff BAAJA needs exists. Due FY2030, the plan's first full year with the grid list and builder (December 4 decision -22 (PR #581)). FERC is fee-funded (sec. 2113 reviews its fees), so its hiring depends less on appropriations"
    },
    "fhwa": {
     "agency": "Federal Highway Administration",
@@ -8320,7 +8320,7 @@
   "baseline_vintage": "BLS Employment Projections 2025-35 by occupation (SRC-3330), extended to 2040 at the same rate; CBO's February 2026 labor force (ten-year projections to 2036, long-term levels after); the immigration model's added labor force (MOD-immigration, its labor-market module, not booked); the plan's build above current law from the energy, housing and transportation models as read on December 3, 2026 (build_paths.csv); agency staff from OPM's September 2026 files; the dossiers' delivery sections as they stood on December 3, 2026 (change_events.csv); the budget model's case mixed as committed (legacy/sources/recovery-budget-audit.csv, models/data/whole-federal-budget.csv)",
   "code": {
    "dossiers/care/tools/workforce_demand.py": "7d89888bfb8187509670564bbb0d3773b801577b59c469e1e69843ece584f9a2",
-   "models/tools/delivery/baaja.py": "82ffab44854daf03dd785b359c0b8ad06af6950cb864ba51b0074e27c55ecfc2",
+   "models/tools/delivery/baaja.py": "41089e736a406be5bf77fb0583024ff77cbff0428ee14b5eb45e2312b1ac611c",
    "models/tools/delivery/build_paths.py": "d88befe2e97aca2cba98da5eb2d75c1121408bdb05a3b6668f9f78c98eb3a3cd",
    "models/tools/delivery/delivery_model.py": "b04cb5f6aeeae96f11c5f8801a067a8c6b112752044bb04a2d8888845cda7fef",
    "models/tools/delivery/delivery_run.py": "fd196483666d50634d1537afa1bc7e0879d9a17c4a3b6f7fd49f190bccb6fc2a",
@@ -8335,8 +8335,8 @@
    "models/data/cbo/economic_long_term_economic_levels_2026-02.csv": "94f7ccc10117dd72407129b1a33e903ff0e9c0b8c78d81639dc53261ff7205fe",
    "models/data/whole-federal-budget.csv": "9937b0fdede50cf537fbd530401495e5fa59f6c41ba2119d0d67337665e0473e",
    "models/tools/delivery/agency_hiring.csv": "c476d75b9bf7b97c5f8fb78edadea17e701f24ba3e6b1bb403bfa8dba64eddba",
-   "models/tools/delivery/baaja_agencies.csv": "8ad49ee313c8c70639b85c211a1ba6c70f5197dd726ccb3afd82f178f853223a",
-   "models/tools/delivery/baaja_paths.csv": "78f139c9dbdab4f04e74a050bd013d237c5e479beda348e722452c34e5e31831",
+   "models/tools/delivery/baaja_agencies.csv": "03af3435ee8384fd050c46e2c9ed2c08b8bdc03c815bcf059b516ddeb800b9ac",
+   "models/tools/delivery/baaja_paths.csv": "af0e34b521d6009c40445c42808f1d6377b1684f61a7b76bfef1f1c960807101",
    "models/tools/delivery/build_paths.csv": "c7cb2f6c1d75d9ba4c8ecb499522b1f5ec40092584075c1b0187f676d6349a7b",
    "models/tools/delivery/change_events.csv": "5334419ce5547185b82e73cc2805f6613a23050e359246c0c1f39994077901e7",
    "models/tools/delivery/parameters.csv": "73b65f7a73b86e0ca385170354438f3e4a1f90f2da01e75ffe21dedb09d3d2cb",
