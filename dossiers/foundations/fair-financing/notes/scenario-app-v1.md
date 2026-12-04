@@ -29,17 +29,22 @@ The states' case reproduces PR #571's 151.0% and the rate case reproduces the de
   - the **trust funds**: a cut to Social Security or Medicare spending lowers the deficit here, but does not move those funds' balances or the dedicated-fund rules of `DEC-2026-12-03-03`;
   - the **settlement's interactions**: the health fund's general-fund transfer, the backstop and the base-rate points that respond to a gap;
   - **economic feedback** and the inflation that higher spending could cause (Fable 2a's workforce model looks at that);
-  - in the rate case, inflation's lift to nominal revenue and to indexed spending (the estimation-bias audit's question, `-12`).
+  - in the rate case, inflation's lift to nominal revenue and to indexed spending. Espen, December 4: deferred to the estimation-bias audit (`DEC-2026-12-03-09`, `-12`); v1 keeps the interest-only case, labeled.
 - **After FY2036** an edit's size is a fixed share of GDP, not a modeled path.
 - **Where a program shares an account** (Head Start is 83% of its account), an edit made to the program moves that dollar amount on the account; a group that holds part of an account sees an account-wide edit in proportion to its share. Overlapping groups are assumed to nest.
-- **Edits add up.** An account edit and a group edit on the same account both count; the page lists every edit with its own cost to the goals.
-- **Receipts are not editable by line.** Tax lines are reached only through the what-if cases; receipts by source are R24.6.
+- **Edits add up** (Espen, December 4: "do what is best for integrity of the model and forecasting… probably adding together does this better"). An account edit and a group edit on the same account both count, and so do edits on two groups that hold the same account (Head Start inside the child care group). Adding keeps both intents and makes the result independent of the order the edits were made in; replacing would silently drop the earlier one. The page names every other edit that reaches a line, so a change made twice is visible, and lists every edit with its own cost to the goals.
+- **The accounts the national health plan replaces** (Medicare, Medicaid, CHIP, ACA premium credits) show current law even after people move to the plan, because the plan is booked net: its own line already subtracts the money it replaces, so the whole-budget totals count it once (Espen's artifact comment, December 3). The page labels these lines and warns that a cut to them after the switch would count the saving twice. Showing the plan gross, with these accounts falling as people move, is decided (`DEC-2026-12-01-25`) and waits on the health booking's export.
+- **Receipts are not editable by line.** Tax lines are reached only through the what-if cases until receipts by source arrive in R24.6 (Espen, December 4, as recommended).
 - **What the page cannot see:** about 11% of the plan's FY2040 outlays are not yet allocated to accounts (the ledger README's coverage); a plan-line edit reaches them through the line's unallocated part, but an account edit cannot.
 
 ## What R24.4b's full recompute adds
 
 The copied text is the hand-off. R24.4b reads a scenario's account changes as a `rows` reform for `run.py --reform`, or for the plan's own lines through the recovery budget's case, and returns the engine's own results: interest and debt on the full model, the trust funds and their tests, the settlement's responses, and the D4 tests. The page can then load those results back and mark the scenario "recomputed", with the model version and run date. Only recomputed figures go into a memo; a scenario becomes a commitment only through a decision memo, a `DEC-` entry and a tier-3 booking PR.
 
+## Keeping the page current
+
+The common rebuild (`models/tools/run-all.sh`) runs the app's tests, including the check that the committed page matches a fresh build from the ledger, so the page cannot fall behind the ledger unnoticed (Espen, December 4, as recommended). After a rebuild, the page is republished to the same artifact so its link and saved scenarios stay.
+
 ## For Fable 2b's critique
 
-Questions this draft leaves open, for the review: whether stacked edits on one account should replace rather than add; whether a group edit's spread should use the start year's weights rather than each year's; whether the rate case should add inflation's effect on revenue and spending; whether the plan's receipt lines should be editable before R24.6; and whether the app should read PR #573's debt account directly once it merges.
+Questions this draft leaves open, for the review: whether a group edit's spread should use the start year's weights rather than each year's; how the gross view of the national health plan should replace the current labels on the accounts it replaces; and whether the app should read PR #573's debt account directly once it merges. Espen settled four questions on December 4: edits add up; the app's checks run in the common rebuild; the rate case stays interest-only until the estimation-bias audit; tax lines stay in the what-ifs until R24.6.

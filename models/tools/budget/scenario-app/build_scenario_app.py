@@ -44,6 +44,9 @@ EDIT = list(range(2029, 2037))        # years an edit sets by account; after FY2
 HIST_SHOWN = 2015                     # the page's charts start here (FY2015-2024 gives the pre-2025 reference)
 GOAL_FY2056 = 100.0                   # DEC-2026-12-03-01: under 100% of GDP by FY2056
 MILESTONE_FY2056 = 110.0              # DEC-2026-11-25-13, now a milestone on the way
+# The programs the national health plan replaces (HLT-7): booked net, so their accounts show current law after the
+# switch, labeled on the page (Espen's artifact comment, December 3; DEC-2026-12-01-25 decides the gross view later)
+REPLACED_GROUPS = ("PRG-MEDICARE", "PRG-MEDICAID", "PRG-CHIP", "PRG-ACA-PREMIUM-CREDITS")
 
 
 def _module(name, path):
@@ -205,6 +208,7 @@ def page_data():
             groups.append({"id": g["id"], "label": g["label"], "outcomes": g["outcomes"], "members": members,
                            "basis": sorted(set(g["basis"]))[:3]})
     pl = plan_lines()
+    replaced = sorted({m[0] for g in groups if g["id"] in REPLACED_GROUPS for m in g["members"]})
     totals = {s: {k: [round(wfb[s][y][k + "_bn"], 3) for y in YB] for k in
                   ("gdp", "revenue", "primary_spending", "interest", "deficit", "debt_public")} for s in wfb}
     cases = what_ifs(wfb)
@@ -232,7 +236,7 @@ def page_data():
                  "booked_debt_fy2056": round(wfb["booked_plan"][2056]["debt_public_bn"] / wfb["booked_plan"][2056]["gdp_bn"] * 100, 2),
                  "rate": [round(F.marginal_rate(B, y), 6) for y in YB]},
         "accounts": accounts, "groups": groups, "plan_lines": pl, "totals": totals, "whatifs": cases,
-        "outcomes": ex["outcomes"],
+        "outcomes": ex["outcomes"], "replaced": replaced,
     }
 
 

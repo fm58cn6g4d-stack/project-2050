@@ -120,6 +120,31 @@ console.log(JSON.stringify({ratio:t[Y.indexOf(2050)]/b[Y.indexOf(2050)], parts:r
         self.assertEqual(o["parts"], o["n"])
         self.assertEqual(o["before"], 0)
 
+    def test_replaced_health_lines_are_flagged(self):
+        # Espen's artifact comment (December 3): the plan is booked net, so these lines show current law; the page
+        # labels them and warns that a cut after the switch counts twice
+        o = node("console.log(JSON.stringify([Core.replaced('group','PRG-ACA-PREMIUM-CREDITS'), Core.replaced('account','075-0512:mandatory'),"
+                 "Core.replaced('group','PRG-MEDICARE'), Core.replaced('group','PRG-NIH'), Core.replaced('plan','HLT-7')]));")
+        self.assertEqual(o, [True, True, True, False, False])
+        self.assertIn("would count that saving twice", PAGE)
+
+    def test_out_of_range_years_leave_the_line_unchanged(self):
+        # the reviewer's nit on #574: a stored rule with a year outside the page's range must not give NaN
+        o = node("""
+var b=Core.acctBase(%s), r1=Core.target({type:'gdp',from:2050},b), r2=Core.target({type:'restore',ref:2005,mode:'real',from:2030},b);
+console.log(JSON.stringify(r1.concat(r2).every(function(v){return isFinite(v);}) && Core.makeRecord('account',%s,{type:'restore',ref:2005,mode:'real',from:2030}).parts[0].d.every(function(v){return v===0;})));""" % (json.dumps(DATA["accounts"][0][0]), json.dumps(DATA["accounts"][0][0])))
+        self.assertTrue(o)
+
+    def test_overlapping_edits_add_and_are_named(self):
+        # Espen, December 4: keep group and account edits additive; the page names the other edits on a line
+        o = node("""
+var a=Core.makeRecord('group','PRG-HEAD-START',{type:'pct',pct:10,from:2030}), b=Core.makeRecord('group','PRG-CHILD-CARE-EARLY-ED',{type:'pct',pct:10,from:2030});
+var k=a.parts[0].a, i=%d, ab=Core.accountDelta([a,b],k)[i], ba=Core.accountDelta([b,a],k)[i], sum=Core.accountDelta([a],k)[i]+Core.accountDelta([b],k)[i];
+console.log(JSON.stringify({order:Math.abs(ab-ba), add:Math.abs(ab-sum), named:Core.overlapping([a,b],'group','PRG-HEAD-START').length}));""" % A.YB.index(2036))
+        self.assertLess(o["order"], 1e-9)
+        self.assertLess(o["add"], 1e-9)
+        self.assertEqual(o["named"], 1)
+
     def test_page_never_calls_a_margin_a_surplus(self):
         self.assertNotIn("general-fund surplus", PAGE.lower())
         self.assertIn("never shown here as a surplus", PAGE)

@@ -234,9 +234,12 @@ var Core = (function () {
   function target(rule, base) {
     var from = +rule.from, out = [];
     var defl = D.meta.deflator;
+    // A start year outside the edit years, or a reference year outside the page's years (only reachable from a
+    // stored scenario, never from the menus), leaves the line unchanged rather than producing NaN.
+    var bad = rule.type !== "values" && (EY.indexOf(from) < 0 || (rule.type === "restore" && !(+rule.ref in iY)));
     EY.forEach(function (y) {
       var b = base[iY[y]], t = b, p = iY[from - 1], r;
-      if (y < from) { out.push(b); return; }
+      if (bad || y < from) { out.push(b); return; }
       if (rule.type === "pct") t = b * (1 + (+rule.pct || 0) / 100);
       else if (rule.type === "flat") t = base[p];
       else if (rule.type === "real") t = base[p] * defl[iY[y]] / defl[p];
@@ -247,7 +250,7 @@ var Core = (function () {
       } else if (rule.type === "values") {
         var v = rule.values && rule.values[y]; t = (v === "" || v == null || isNaN(+v)) ? b : +v * 1000;
       }
-      out.push(t);
+      out.push(isFinite(t) ? t : b);
     });
     return out;
   }
@@ -330,6 +333,26 @@ var Core = (function () {
     }
     return res;
   }
+  // The accounts the national health plan replaces (Medicare, Medicaid, CHIP, ACA premium credits). The plan is booked
+  // net of that money, so these accounts show current law after people move; a cut to them would count a saving twice.
+  function lineAccounts(kind, id) {
+    if (kind === "account") return [id];
+    if (kind === "group") return GRP[id] ? GRP[id].members.map(function (m) { return m[0]; }) : [];
+    return PLN[id] ? PLN[id].parts.map(function (p) { return p[0]; }) : [];
+  }
+  function replaced(kind, id) {
+    if (kind === "plan") return false;
+    var R = D.replaced || [];
+    return lineAccounts(kind, id).some(function (k) { return R.indexOf(k) >= 0; });
+  }
+  // Other edits that reach this line's accounts and add to its own (edits are additive: the result does not depend on
+  // the order they were made in)
+  function overlapping(records, kind, id) {
+    var mine = lineAccounts(kind, id);
+    return records.filter(function (r) {
+      return !(r.kind === kind && r.id === id) && r.parts.some(function (pt) { return mine.indexOf(pt.a) >= 0; });
+    });
+  }
   function pct(t, k, y) { var i = iB[y]; return 100 * t[k][i] / t.gdp[i]; }
   function law() {
     var L = D.totals.current_law, res = { year: BY, gdp: L.gdp, revenue: L.revenue, primary_spending: L.primary_spending, interest: L.interest, deficit: L.deficit, debt_public: L.debt_public, outlays: [] };
@@ -339,7 +362,7 @@ var Core = (function () {
   return { init: init, acctBase: acctBase, acctLaw: acctLaw, groupBase: groupBase, planBase: planBase, target: target,
            makeRecord: makeRecord, accountDelta: accountDelta, groupDelta: groupDelta, planDelta: planDelta,
            recordTotal: recordTotal, fullDelta: fullDelta, totals: totals, pct: pct, law: law, gdpM: gdpM,
-           acc: function (k) { return ACC[k]; }, grp: function (k) { return GRP[k]; }, pln: function (k) { return PLN[k]; } };
+           replaced: replaced, overlapping: overlapping, acc: function (k) { return ACC[k]; }, grp: function (k) { return GRP[k]; }, pln: function (k) { return PLN[k]; } };
 })();
 if (typeof module !== "undefined") module.exports = Core;
 /*CORE-END*/
@@ -496,6 +519,7 @@ if (typeof module !== "undefined") module.exports = Core;
       var v = el("span", { class: "v" }, money(it.v)); b.appendChild(v);
       b.appendChild(el("span", { class: "s" }, it.s));
       if (Math.abs(it.d) > 0.5) b.appendChild(el("span", { class: "v " + (it.d > 0 ? "up" : "down") }, moneyD(it.d)));
+      if (S.view !== "plan" && Core.replaced(S.view, it.id)) b.appendChild(el("span", { class: "s" }, "Replaced by the national health plan; shown at current law"));
       b.addEventListener("click", function () { S.sel = it.id; renderList(); renderDetail(); });
       box.appendChild(b);
     });
@@ -537,6 +561,12 @@ if (typeof module !== "undefined") module.exports = Core;
       xs = BY; base = Core.planBase(p); law = null; var pd = Core.planDelta(S.records, p); scen = base.map(function (v, i) { return v + pd[i]; });
     }
     box.appendChild(el("h3", null, title)); box.appendChild(el("p", { class: "note" }, sub));
+    if (kind !== "plan" && Core.replaced(kind, id)) box.appendChild(el("p", { class: "costline bad" },
+      "The national health plan replaces this money as people move to it (the Medicaid waves from FY2031, everyone by FY2035). The plan is booked net: its own line already subtracts what it replaces, so this line shows current law and the whole-budget totals count the money once. A cut here after the switch would count that saving twice; change the plan's own line instead. Showing the plan gross is decided (DEC-2026-12-01-25) and waits on the health booking's export."));
+    var ov = Core.overlapping(S.records, kind, id);
+    if (ov.length) box.appendChild(el("p", { class: "note" }, "Other edits also reach this line and add to its own: " +
+      ov.map(function (r) { return (r.kind === "group" ? "group " : r.kind === "account" ? "account " : "plan line ") + r.label + " (" + ruleText(r.rule, r.kind) + ")"; }).join("; ") +
+      ". Edits add up, so the result does not depend on the order they were made in; check that two of them don't change the same money twice."));
     var lg = el("div", { class: "legend" }); box.appendChild(lg);
     var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("viewBox", "0 0 720 240"); svg.setAttribute("class", "chart"); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", title + ", $ billions"); box.appendChild(svg);
     var ser = [], li = [];
