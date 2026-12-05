@@ -6,7 +6,7 @@ Role: decision memo for Espen. It covers strategic review R07-R17 as three compl
 
 As booked, the federal government runs an overall deficit of **$2,303.8B in FY2040 (4.25% of GDP)** and $3,570.2B in FY2056 (3.73%). Debt held by the public is **116.0% of GDP in FY2040 and 113.5% in FY2056** ([whole-federal-budget.md](../notes/whole-federal-budget.md)). The goal is under 100% in FY2056, as booked (`DEC-2026-12-03-01`). The general fund's margin is a separate measure and is not a surplus.
 
-**What is decided but not yet booked adds about 3.0 points** ([the unbooked list](../notes/r07-r17-unbooked.md)). Booking it as it stands takes FY2056 debt to about **116.5%**, or about 118.3% if the holdout states' long-term care gap runs at its upper bound. The states' 10% share is +3.7 points. The long-term care and child care delays save about 1.2. The other fourteen items are each under 0.1 point.
+**What is decided but not yet booked adds about 3.0 points** ([the unbooked list](../notes/r07-r17-unbooked.md)). Booking it as it stands takes FY2056 debt to about **116.5%**, or about 118.3% if the holdout states' long-term care gap runs at its upper bound. The states' 10% share is +3.7 points. The long-term care and child care delays save about 1.2. The other fourteen priced items are each under 0.1 point. One more, the clean-heat standard's slower 2032 step (`DEC-2026-12-04-23`), needs a MOD-energy rerun and is not estimated.
 
 **So each package has to move FY2056 debt down about 16.5 points to land at 100%, and about 19.5 points to land at 97%.**
 - That is about 0.8% of GDP a year from the mid-2030s: about $430B in FY2040 and $750B in FY2056.
