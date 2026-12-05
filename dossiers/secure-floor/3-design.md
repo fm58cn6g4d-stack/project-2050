@@ -31,6 +31,7 @@ Espen decided the batch on November 12, 2026 (`DEC-2026-11-12-06`), each memo an
 - **Memo 2 B; memo 3 part 1 B and part 2 B; memo 4 B; memo 5 B; memo 6 part 1 C, part 2 yes to each, part 3 yes; memo 7 part 1 B and part 2 B.**
 - **Points:** 1 yes (no earnings test); **2 no** (no $2,200 floor); 3-12 yes.
 - **What it changes here:** memo 1 A costs about $0.05 trillion less over FY2030-39 than recommended (`6-cost.md`, part 1); about 8.8 million children in families above about $210,000 (couples) get less than the 2029 law would pay them; no poverty result changes. The bill's ending of section 24 also ends the $500 credit for other dependents, a question the memo did not ask; Espen decided to let it end for now (`DEC-2026-11-12-09`; `4-specification.md`, FAM-1.11).
+- **TANF** (after the batch): kept and refocused (`DEC-2026-12-02-01`), and its work participation rates replaced by a yearly scorecard for each state with no federal sanction mandate, option C of the work dossier's memo (`../work/memos/tanf-participation-rates.md`; `DEC-2026-12-04-51`), with the 24-month work rule ended and maintenance of effort held at 75% (`DEC-2026-12-05-02`). Written as INC-6.01 to 6.06 (`4-specification.md`, part F).
 
 ## Espen's November 11 direction, carried out
 
