@@ -905,7 +905,9 @@ if (typeof module !== "undefined") module.exports = Core;
     $("scenTag").textContent = S.records.length || S.whatifs.length ? S.records.length + " edit" + (S.records.length === 1 ? "" : "s") + (S.whatifs.length ? " · " + S.whatifs.length + " what-if" + (S.whatifs.length > 1 ? "s" : "") : "") : "Booked plan, no changes";
     renderTotals(); renderWhatifs(); renderList(); renderDetail(); renderChanges(); renderCompare(); renderRecomputed();
   }
-  $("foot").textContent = "App v" + M.app_version + " · account ledger v" + M.ledger_version + " · inputs " + M.inputs_sha256 + " · " + D.accounts.length + " accounts, " + D.groups.length + " program groups, " + D.plan_lines.length + " plan lines.";
+  var CY = Object.keys(M.coverage || {}).sort();
+  $("foot").textContent = "App v" + M.app_version + " · account ledger v" + M.ledger_version + " · inputs " + M.inputs_sha256 + " · " + D.accounts.length + " accounts, " + D.groups.length + " program groups, " + D.plan_lines.length + " plan lines." +
+    (CY.length ? " The booked plan's outlays placed by account: " + CY.map(function (y) { return (100 * M.coverage[y].outlays).toFixed(1) + "% in " + y; }).join(", ") + "; the rest reaches the page only through its plan line." : "");
   if (!S.sel && S.view === "group") S.sel = "PRG-NIH";
   changed();
   startStore();

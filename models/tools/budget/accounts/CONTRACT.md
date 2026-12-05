@@ -52,7 +52,20 @@ What a recompute is, and is not:
 
 Ten-year totals are sums of their years, wherever they appear. **Tests:** `results.json`'s FY2030-2039 deficit, for the booked plan and the scenario, is the sum of `paths.csv`'s years; the page's FY2030-2039 deficit is within **$0.05B** of the engine's. (`test_ledger.py`'s `test_decade_flows_add` holds the ledger's own decade totals to its years.)
 
-## 5. When the contract moves
+## 5. Coverage: every priced row on the account record
+
+Espen, December 5: costs estimated now (the P4 trim menu, the R07-R17 packages) must be "harmonized with the account record ... so we continue improving the amount of the projected budget costed and covered in the scenario app and budget account model/explorer". So:
+
+1. **Every priced row names its accounts, shares, program group and outcome.**
+   - *A booked row* is placed in `models/data/budget/accounts/policy-accounts.csv` (an account line, a proposed new account or a receipt category, with a share and a basis; or `UNALLOCATED` with the reason), and each of its accounts belongs to a program group in `groups.csv`, which carries the `outcome_id`.
+   - *A proposed row* (priced in a memo, not booked) carries a **mapping file beside its memo**, named `*-accounts.csv`, with `policy-accounts.csv`'s seven columns plus `group_id` and `outcome_id`: `policy_id,kind,component,years,account_line,share,basis,group_id,outcome_id`. `mapping.py check FILE` says whether it is sound: every account exists (in the ledger or `new-accounts.csv`); shares are in (0, 1] and add to at most 1, with an `UNALLOCATED` line and its reason for any rest; every placed line has a group and an outcome from `charter/outcomes.md`; a receipt goes on one of the baseline's five receipt categories.
+   - *Promotion, when the row is booked:* the tier-3 booking PR appends the file's first seven columns to `policy-accounts.csv` under the booked line's `policy_id`, adds each account to its group in `groups.csv` where it is not yet a member (`mapping.py promote FILE` prints both), and removes the companion file or marks it booked. The ledger rebuild then places the row's money, and this part's tests hold it there.
+2. **A coverage measure.** The rebuild reports the share of the booked plan placed by account (each policy-layer piece at its absolute value, placed against all) in FY2030, FY2035 and FY2040, for outlays and receipts. It is written into `manifest.json` (`coverage`), printed by `run-all.sh` (step 8h), and shown in the explorer's status line and the app's footer, so each booking can show coverage going up, not down. On December 5: outlays 78.6% / 87.7% / 89.0%, receipts 95.7% / 96.7% / 97.3%.
+3. **No booked line without an account, except a short named list.** A booked line with no piece placed on any account in any year FY2026-2056 fails the test unless `models/data/budget/accounts/unplaced-lines.csv` names it, with its class: a presentation gross-up, a topline rule, a placeholder that names no programs, a multi-agency line with no sourced split, a tax credit whose split is unsourced, or a net effect across programs (29 lines on December 5; each one's full reason is its `UNALLOCATED` row). A listed line that has since been placed also fails, so the list only shrinks.
+
+**Tests:** the manifest's coverage is the policy layer's; the explorer and the app carry it; the unplaced lines are exactly the list; every mapping file in `dossiers/` passes `mapping.py check`; the checker catches a missing group, an unknown outcome, account or receipt category, and shares that leave a rest without a reason.
+
+## 6. When the contract moves
 
 - A `MOD-budget` version step, a baseline vintage change or a change to the booked plan: rebuild with `bash models/tools/run-all.sh --write`, which rebuilds the ledger, the page and the pins together, and republish the app to the same artifact.
 - A change to the page's arithmetic (`scenario-template.html`'s `CORE` block): change `scenario_reform.py` to match; the round-trip test fails until they agree.

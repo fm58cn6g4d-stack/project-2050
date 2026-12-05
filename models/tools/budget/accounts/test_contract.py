@@ -13,6 +13,10 @@ R24.3a, December 5, 2026. Standard library, plus Node.js for the page's own arit
      illustrative interest and debt stay within the stated tolerance of the engine's; and the page accepts the
      results back for that scenario and refuses them for a changed one.
   3. Decade sums (part 4): ten-year totals equal the sum of their years, in the engine's results and in the page.
+  4. Coverage (part 5): the manifest reports the share of the booked plan placed by account, and the explorer and the
+     app show it; a booked line placed on no account fails unless `unplaced-lines.csv` names it (and a listed line
+     that has since been placed fails too, so the list only shrinks); every proposed row's mapping file in
+     `dossiers/` (`*-accounts.csv`) passes `mapping.py check`.
 
     python3 models/tools/budget/accounts/test_contract.py
     P2050_BUILD=build python3 models/tools/budget/accounts/test_contract.py    # reuse run-all.sh's engine run
@@ -32,6 +36,7 @@ sys.path.insert(0, str(HERE))
 import build_scenario_app as A   # noqa: E402
 import scenario_reform as SR     # noqa: E402
 import build_ledger as BL        # noqa: E402
+import mapping as MP             # noqa: E402
 
 LEDGER_DIR = Path(os.environ.get('P2050_LEDGER_DIR') or ROOT / 'models' / 'data' / 'budget' / 'accounts')
 BUDGET_CSV = os.environ.get('P2050_BUDGET_CSV') or None
@@ -239,6 +244,57 @@ class DecadeSums(unittest.TestCase):
             rid, t = s['results']['reform']['id'], s['totals']
             page = sum(t['deficit'][YB.index(y)] for y in range(2030, 2040))
             self.assertLess(abs(page - s['results']['reform_result']['FY2030-2039']['deficit_bn']), TOL_DECADE_BN, rid)
+
+
+
+class Coverage(unittest.TestCase):
+    """CONTRACT.md part 5 (Espen, December 5: keep raising the share of the plan costed and covered by account)."""
+    @classmethod
+    def setUpClass(cls):
+        cls.plan = list(csv.DictReader((LEDGER_DIR / 'policy-layer.csv').read_text().splitlines()))
+        cls.m = json.loads((LEDGER_DIR / 'manifest.json').read_text())
+
+    def test_manifest_reports_coverage(self):
+        self.assertEqual(self.m.get('coverage'), BL.coverage(self.plan))
+        for y in ('FY2030', 'FY2035', 'FY2040'):
+            self.assertGreater(self.m['coverage'][y]['outlays'], 0.75, y)
+
+    def test_explorer_and_app_show_it(self):
+        self.assertEqual(DATA['meta']['coverage'], self.m['coverage'])
+        self.assertIn('placed by account', Path(A.TEMPLATE).read_text())
+        self.assertIn('placed by account', (HERE / 'explorer-template.html').read_text())
+
+    def test_every_booked_line_is_placed_or_listed(self):
+        with open(HERE.parents[2] / 'data' / 'budget' / 'accounts' / 'unplaced-lines.csv', newline='') as f:
+            listed = [(r['policy_id'], r['kind']) for r in csv.DictReader(f)]
+        self.assertEqual(len(listed), len(set(listed)))
+        got = BL.unplaced(self.plan)
+        self.assertEqual(sorted(set(got) - set(listed)), [],
+                         'booked lines on no account: allocate them in policy-accounts.csv (or, with a reason, list them in unplaced-lines.csv)')
+        self.assertEqual(sorted(set(listed) - set(got)), [], 'now placed: remove them from unplaced-lines.csv')
+
+    def test_mapping_files_in_the_dossiers(self):
+        for p in MP.files():
+            self.assertEqual(MP.check(p), [], p)
+
+    def test_mapping_check_catches_what_it_should(self):
+        acct = next(k for k in MP.targets() if k.startswith('CBO-'))
+        head = ','.join(MP.COLUMNS) + '\n'
+        good = head + 'X-1,outlay,,,%s,0.6,a source,PRG-NIH,OUT-05\nX-1,outlay,,,UNALLOCATED,,the rest has no split,,\n' % acct
+        bad = head + ('X-1,outlay,,,%s,0.6,a source,,OUT-99\nX-2,receipt,,,REC-REV_VAT,1,x,PRG-X,OUT-01\n'
+                      'X-3,outlay,,,CBO-NOT-AN-ACCOUNT,0.5,x,PRG-NIH,OUT-01\n' % acct)
+        with tempfile.TemporaryDirectory() as t:
+            g, b = Path(t) / 'good-accounts.csv', Path(t) / 'bad-accounts.csv'
+            g.write_text(good)
+            b.write_text(bad)
+            self.assertEqual(MP.check(str(g)), [])
+            errs = ' | '.join(MP.check(str(b)))
+            for want in ('group_id is blank', 'OUT-99', 'REC-REV_VAT is not a receipt category', 'CBO-NOT-AN-ACCOUNT',
+                         'shares add to 0.6000', 'X-3 outlay: shares add to 0.5000'):
+                self.assertIn(want, errs)
+            pol, grp = MP.promote(str(g))
+            self.assertEqual([r['account_line'] for r in pol], [acct, 'UNALLOCATED'])
+            self.assertEqual(list(pol[0]), MP.POLICY_COLUMNS)
 
 
 if __name__ == '__main__':

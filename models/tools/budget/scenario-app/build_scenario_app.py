@@ -240,7 +240,8 @@ def page_data(budget=None):
                  "gdp_m": [gdp_all[y] for y in keep], "deflator": [defl[y] for y in keep],
                  "goal_fy2056": GOAL_FY2056, "milestone_fy2056": MILESTONE_FY2056,
                  "booked_debt_fy2056": round(wfb["booked_plan"][2056]["debt_public_bn"] / wfb["booked_plan"][2056]["gdp_bn"] * 100, 2),
-                 "rate": [round(F.marginal_rate(B, y), 6) for y in YB]},
+                 "rate": [round(F.marginal_rate(B, y), 6) for y in YB],
+                 "coverage": m.get("coverage", {})},
         "accounts": accounts, "groups": groups, "plan_lines": pl, "totals": totals, "whatifs": cases,
         "outcomes": ex["outcomes"], "replaced": replaced,
     }
