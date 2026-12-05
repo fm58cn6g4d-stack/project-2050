@@ -27,4 +27,4 @@ Asked for by Espen's December 4 decisions. Each books nothing until the R07-R17 
 
 | Memo | Asked by | Recommended | Quick estimate |
 | --- | --- | --- | --- |
-| [9. Paid leave from January 2031, rolled out in stages](9-paid-leave-rollout.md) | `DEC-2026-12-04-17` | **C**: birth and adoption leave from January 2031, family care and own illness from January 2032, with an eased first year (90-day filing window, statement-first payment, contracted intake) | about +$29B over FY2031-35, about +0.1 point of FY2056 debt (through the fund's own rate rule) |
+| [9. Paid leave from January 2031, rolled out in stages](9-paid-leave-rollout.md) | `DEC-2026-12-04-17` | **C**: birth and adoption leave from January 2031, family care and own illness from January 2032, with an eased first year (90-day filing window, statement-first payment, contracted intake) | about −$34B over FY2031-32, about −0.1 point of FY2056 debt (fewer benefits in the first two years; receipts unchanged) |

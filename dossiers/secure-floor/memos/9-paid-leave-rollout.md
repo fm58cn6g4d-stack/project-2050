@@ -2,7 +2,7 @@
 
 Role: decision memo of the secure floor dossier, the follow-up `DEC-2026-12-04-17` asks for: paid leave (FAM-3) keeps its January 2031 start, with "roll-out come in stages, though, or some other way to ease build and start timeline". Status: **options for Espen, not decided; books nothing (`DEC-2026-12-04-27`).** Every cost here is a quick estimate (`models/tools/goal_cost.py --estimate`), to be booked with the R07-R17 debt packages.
 
-**Decision line.** Recommended: **C, open the simplest claims first and ease the first year's intake.** Benefits for the birth or arrival of a child (bonding leave, and recovery from pregnancy and childbirth) start in January 2031; leave to care for a family member and for one's own serious illness starts in January 2032. From the first day, claims can be filed up to 90 days after leave begins and are paid back to the start, and SSA may pay on the worker's statement with the certificate following. Quick estimate: **about $29 billion added to deficits over FY2031-35, about +0.1 point of FY2056 debt**, because the leave fund's rule then steps its contribution rate up later (the same effect `DEC-2026-12-01-12` recorded). Evidence: state build times (A Better Balance's table of state dates, 2024, as compiled in the delivery-capacity research); Washington State's claims mix (Washington Employment Security Department, 2025). The staging itself rests on judgment.
+**Decision line.** Recommended: **C, open the simplest claims first and ease the first year's intake.** Benefits for the birth or arrival of a child (bonding leave, and recovery from pregnancy and childbirth) start in January 2031; leave to care for a family member and for one's own serious illness starts in January 2032. From the first day, claims can be filed up to 90 days after leave begins and are paid back to the start, and SSA may pay on the worker's statement with the certificate following. Quick estimate: **about $34 billion less in deficits over FY2031-32, about −0.1 point of FY2056 debt**: fewer benefits are paid in the first two years, and since contributions now start in January 2031 (`DEC-2026-12-02-05`) the fund's rate rises to its ceiling on the same path either way, so receipts do not change. Evidence: state build times (A Better Balance's table of state dates, 2024, as compiled in the delivery-capacity research); Washington State's claims mix (Washington Employment Security Department, 2025). The staging itself rests on judgment.
 
 ## What the start has to carry
 
@@ -18,8 +18,8 @@ All four keep benefits from January 2031. Moving the start to January 2032 is no
 **A. Stage by kind of leave.**
 - *What it does.* January 2031: leave for a new child (bonding) and recovery from pregnancy and childbirth, about half of claims and of benefit dollars on Washington's mix. January 2032: family care and one's own serious illness. Workers in states that keep their own programs (FAM-3.06, about a third of private workers) are unaffected; they keep their state's full program.
 - *What it buys.* The first year's claims are about half as many, and the simplest: a birth record, no medical certificate, the highest approval rate. SSA builds certification and its appeals while the first claims run.
-- *Effect on the booked ramp.* Calendar 2031 falls from 0.5 to about 0.25 of the mature cost (half the claim types, at the booked half take-up; judgment); 2032 stays at 0.8 (range 0.7-0.8, since the second group starts from zero); full from 2033. Benefits fall about $35 billion in 2031. The fund's rule then steps its rate later, so contributions fall more than benefits over FY2031-35, as in `DEC-2026-12-01-12` (benefits −$37 billion, contributions −$76 billion, deficit +$29 billion over FY2031-35); scaled, the deficit rises about $27 billion.
-- *Quick estimate (not a model run):* **Cost to the goals** (quick estimate, not a model run): $27B cost once in FY2033. About +0.1 points of FY2056 debt (113.5% → about 113.6%); gap to under 100%: about 13.6 points. FY2040 debt about +0.1 points. Household tests: not estimated here.
+- *Effect on the booked ramp.* Calendar 2031 falls from 0.5 to about 0.25 of the mature cost (half the claim types, at the booked half take-up; judgment); 2032 stays at 0.8 (range 0.7-0.8, since the second group starts from zero); full from 2033. Benefits and administration fall about $36 billion (about $27 billion in FY2031 and $9 billion in FY2032), holding the mature cost fixed. Receipts do not change: with contributions starting in January 2031 (`DEC-2026-12-02-05`), `leave_fund()` raises the rate from 0.7% in 2031 to the 1.10% ceiling in 2035 under both ramps. (The December 1 change, `DEC-2026-12-01-12`, raised the deficit because contributions then started a year before benefits; that no longer holds.) So the deficit falls about $36 billion.
+- *Quick estimate (not a model run):* **Cost to the goals** (quick estimate, not a model run): $36B saving once in FY2031. About −0.1 points of FY2056 debt (113.5% → about 113.4%); gap to under 100%: about 13.4 points. FY2040 debt about −0.1 points. Household tests: not estimated here.
 - *Burden.* A worker who is ill, or caring for a parent, in 2031 in a state with no program waits a year. Two start dates are one more thing to explain.
 
 **B. One start for every kind of leave, with an eased first year.**
@@ -32,7 +32,7 @@ All four keep benefits from January 2031. Moving the start to January 2032 is no
 **C. Both: stage by kind of leave, and ease the first year (recommended).**
 - *What it does.* A's two starts, with B's 90-day window, statement-first payment and contracted intake for each start.
 - *Effect on the booked ramp.* As A: 2031 about 0.25, 2032 0.8, full from 2033.
-- *Quick estimate (not a model run):* **Cost to the goals** (quick estimate, not a model run): $29B cost once in FY2033. About +0.1 points of FY2056 debt (113.5% → about 113.6%); gap to under 100%: about 13.6 points. FY2040 debt about +0.1 points. Household tests: not estimated here.
+- *Quick estimate (not a model run):* A's saving less B's added cost of about $2 billion. **Cost to the goals** (quick estimate, not a model run): $34B saving once in FY2031. About −0.1 points of FY2056 debt (113.5% → about 113.4%); gap to under 100%: about 13.4 points. FY2040 debt about −0.1 points. Household tests: not estimated here.
 - *Burden.* A's one-year wait for illness and caregiving claims outside the states with programs; B's light sampling.
 
 **D. One start, as booked, no easing.** Benefits for every kind of leave in January 2031 as now written. Costs nothing new. It is the start the delivery work judged the riskiest: no state built from nothing in under 30 months, and SSA has about 20 (judgment from the state cases, not a model test).
@@ -45,21 +45,21 @@ All four keep benefits from January 2031. Moving the start to January 2032 is no
 | January 2032 | Care and own illness added | — | Care and own illness added | — |
 | First-year claims SSA builds for | About half, simplest | All | About half, simplest | All |
 | Booked ramp, 2031 / 2032 | about 0.25 / 0.8 | 0.5 / 0.8 | about 0.25 / 0.8 | 0.5 / 0.8 |
-| Deficit, FY2031-35 (quick estimate) | about +$27B | about +$2B | about +$29B | none |
+| Deficit, FY2031-35 (quick estimate) | about −$36B | about +$2B | about −$34B | none |
 | Who waits | Ill workers and caregivers outside state programs, one year | No one, if SSA is ready | As A | No one, if SSA is ready |
 | Risk of the whole start slipping | Lower | Middle | Lowest | Highest |
 
 ## Recommendation: C
 
 - **It keeps the date Espen chose and lowers the chance that the whole program slips.** States that added leave to a working system were quick and on time; the hard part of a new build is certification, appeals and the first wave. Starting with birth-related claims, which a record proves, gives SSA a working system before the claims that need a doctor's certificate (A Better Balance, 2024; Washington Employment Security Department, 2025).
-- **The cost is timing, not a smaller program.** Mature benefits are unchanged; the deficit effect is about +0.1 point of FY2056 debt, through the fund's own contribution rule, and it is the same kind of effect Espen accepted on December 1.
+- **It saves a little, and only by timing.** Mature benefits are unchanged; the first two years pay less, so the deficit falls about $34 billion (about −0.1 point of FY2056 debt). The saving is benefits not paid to people who would have claimed them, not efficiency.
 - **What it costs in burden:** a worker outside the state programs who is ill or caring for someone in 2031 waits a year. What it buys: a start that is likelier to hold for everyone else.
 
 **What would change this:** SSA's 2029-30 build reports that certification is ready early (then B alone), or that the claims system as a whole is behind (then the lever is the date, which Espen declined, and this memo comes back).
 
 ## Stopped on
 
-- **The fund's rate path under A and C** is scaled from `DEC-2026-12-01-12`'s run, not run. The booking with the R07-R17 packages should run `leave_fund` with the new ramp (a `leave_ramp` of about 0.25/0.8 is an adopted-input change, tier 3).
+- **The fund's path under A and C** was checked by running `leave_fund()` in memory with a 0.25/0.8 ramp (nothing saved): the rate path is unchanged and receipts are identical through FY2035. Left to calibrate, the model raises the mature cost slightly (1.012 to 1.038 points of payroll), which gives about −$21 billion over FY2031-35; the estimate above holds the mature cost fixed, as this memo assumes. The booking with the R07-R17 packages should run it properly (a `leave_ramp` of about 0.25/0.8 is an adopted-input change, tier 3).
 - **Washington's claims mix** needs a catalogued source and evidence entry before section 4 cites it.
 
 ## If you decide

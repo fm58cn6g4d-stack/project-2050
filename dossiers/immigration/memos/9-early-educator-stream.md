@@ -31,7 +31,7 @@ Each worker stays in early education for the three years before the green card (
 
 **B. 25,000 a year, its own number, from 2030 (recommended).**
 - *What it is:* a care-and-education stream beside the care route, on the same terms (IMM-2.09, 2.11, 2.12): portable between early-education employers, a green card after three years, a yearly number from the Labor Department's count of FAM-2's hiring needs up to a 25,000 ceiling, and the same review trigger.
-- *Wage floor:* pay on FAM-2G.01's published scale for the role and credential, which is HLT-10.01's floor from 2030-31 and parity with elementary teachers at the end of the scale. The worker's pay is already in the state's rates (FAM-2.04 pays providers by enrollment at rates built on the scale), so the state's payment record is the wage proof; a small home-based provider does not file a separate attestation.
+- *Wage floor:* pay on FAM-2G.01's published scale for the role and credential, which is HLT-10.01's floor from 2030-31 and parity with elementary teachers at the end of the scale. The employer attests to the wage and the job, as on every route (IMM-2.12), and Wage and Hour enforces the attestation (IMM-4.16). A state's payment record (FAM-2.04) shows what the provider was funded, not what it paid the worker, so it is a cross-check for enforcement, not the proof. The attestation is one short form with the petition, which a small home-based provider can file.
 - *Credentials:* as for anyone else in the field: supported, not mandated (FAM-2G.02). Foreign credentials are recognized through the Office of New Americans (IMM-6.04).
 - *What it does:* up to about 200,000 workers by 2037, roughly the added growth the 2037-38 date bets on, without drawing from home care.
 - *Quick estimate:* health coverage for the added lawful residents on the single plan's path at two-thirds of its average newly covered person (`DEC-2026-11-13-05`), about 1.5 people a worker (the worker, spouses and children, as IMM-2.09 admits them; judgment, range 1.2-1.8), less about $3,000 a worker of on-budget tax in 2026 dollars: about $1.7 billion in FY2035, $4.3 billion in FY2040, about $16 billion over FY2030-39 (same basis as the care visa's rise to 75,000). Entered in steps, as the care visa's rise was (`goal_cost.py --estimate yearly:2031:0.002 --estimate yearly:2034:0.002 --estimate yearly:2038:0.004`):
@@ -39,7 +39,7 @@ Each worker stays in early education for the three years before the green card (
 > **Cost to the goals** (quick estimate, not a model run): 0.002% of GDP cost every year from FY2031 (about $1B that year); 0.002% of GDP cost every year from FY2034 (about $1B that year); 0.004% of GDP cost every year from FY2038 (about $2B that year). About +0.2 points of FY2056 debt (113.5% → about 113.7%); gap to under 100%: about 13.7 points. FY2040 debt about +0.0 points. Household tests: not estimated here.
 
   The estimate leaves out the child benefit and other universal programs for workers' children (small next to health, judgment), and CBO's net-positive fiscal effect of added workers that memo 3's line counts (which would lower it).
-- *Burden:* on employers, none beyond the state's existing payment record; on the Labor Department, one more count in the yearly publication; on USCIS, about 25,000 petitions a year in a route designed to need no new petition for a job change.
+- *Burden:* on employers, the route's one wage-and-job attestation (IMM-2.12); on the Labor Department, one more count in the yearly publication; on USCIS, about 25,000 petitions a year in a route designed to need no new petition for a job change.
 
 **C. 40,000 a year, its own number.**
 - *What it does:* up to about 320,000 by 2037, which would make the 2037-38 date likely even if pay parity lifts hiring less than hoped; it could support an earlier date.
@@ -65,7 +65,7 @@ Each worker stays in early education for the three years before the green card (
 
 - **It leaves home care's numbers whole.** The care route rose to 75,000 for home care's 2037 gap (`DEC-2026-12-04-16`); sharing it (A) reopens that gap.
 - **It is sized to the bet already made.** The 2037-38 date needs about 0.4-0.9 point a year more growth than the field's central pace; 25,000 a year gives about 1.6 points while arrivals last, enough with a margin for workers who leave after the green card (judgment).
-- **The wage proof is a record the state already holds,** so the stream adds no paperwork for small providers (`DEC-2026-11-09-13`).
+- **It uses the route's existing wage rule.** The employer's attestation (IMM-2.12), enforced by Wage and Hour (IMM-4.16) and cross-checked against the state's provider payments (FAM-2.04), adds one form and no new system (`DEC-2026-11-09-13`).
 
 **What would change this:** pay parity lifting hiring faster than 3.9 points a year (A or a smaller B), or a count of immigrants in child care far below direct care's 30% (fewer people abroad in the trade; recruitment would then need more training help).
 
