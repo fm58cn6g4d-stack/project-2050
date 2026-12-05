@@ -130,6 +130,20 @@ class Page(unittest.TestCase):
         with self.assertRaises(SystemExit):
             self.page([row(1)], self.a2('Health', 'VAT', 'Luck'))               # the map has an item the note lacks
 
+    def test_a_risk_with_no_backup_is_listed_as_such_whatever_its_cost_falls_on(self):
+        rows = [row(1, size='anchors:2030;2040=100.0', lands_on='general fund'),
+                row(2, size='anchors:2030;2040=50.0', backup='The base rate', standing='in the law',
+                    lands_on='general fund')]
+        text = self.page(rows, self.a2('Health', 'VAT'))
+        lands = text.split('## By where the backup lands')[1].split('## Risks that fail together')[0]
+        none_row = next(l for l in lands.splitlines() if l.startswith('| nowhere: no backup'))
+        self.assertIn('RSK-01', none_row)
+        self.assertIn('cost falls on general fund', none_row)
+        fund_row = next(l for l in lands.splitlines() if l.startswith('| general fund'))
+        self.assertIn('RSK-02', fund_row)
+        self.assertNotIn('RSK-01', fund_row)
+        self.assertIn('**Cost falls on:** general fund.', text)
+
 
 if __name__ == '__main__':
     unittest.main()

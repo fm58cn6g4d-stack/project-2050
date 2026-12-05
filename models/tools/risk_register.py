@@ -333,7 +333,9 @@ def page(rows, a2rows, sz, now, tests, a2note):
     w('- **Sizes are for one risk at a time** unless a row under "Risks that fail together" says otherwise.')
     w('- **No probabilities.** The project has no basis for them. Rows are ranked by size.')
     w('- **Vintage.** Two rows (marked "stage G step 7 figures" in their source) use the settlement\'s own risk '
-      'figures, which predate the December bookings. They are the best published sizes until those risks are re-run.')
+      'figures, which predate the December bookings. They are the best published sizes until those risks are re-run. '
+      'Part 5 of the settlement gives the general fund\'s gap with each risk; these rows use the change, that gap less '
+      'the settlement\'s own gap in the same year, since the settlement\'s own balance is already in the booked debt.')
     w('')
     w('## By size against the debt goal')
     w('')
@@ -352,13 +354,19 @@ def page(rows, a2rows, sz, now, tests, a2note):
     w('Several backups draw on the same room. The base rate is also the largest thing workers see in the take-home '
       'test (A2).')
     w('')
-    w('| Lands on | Risks | Their FY2056 debt, points, if the backup did not exist |')
+    w('A risk with no backup is listed under "nowhere: no backup", with where its cost falls.')
+    w('')
+    w('| Lands on | Risks | Their FY2056 debt, points, before any backup |')
     w('| --- | --- | --- |')
     lands = {}
     for r in rows:
-        lands.setdefault(r['lands_on'].strip() or 'nowhere: no backup', []).append(r)
+        no_backup = r['standing'] == 'none' or not r['lands_on'].strip()
+        lands.setdefault('nowhere: no backup' if no_backup else r['lands_on'].strip(), []).append(r)
     for place, rs in sorted(lands.items(), key=lambda kv: (-len(kv[1]), kv[0])):
-        parts = ', '.join(f'{r["id"]} ({points(sz[r["id"]]["d56"])})' for r in rs)
+        parts = ', '.join(f'{r["id"]} ({points(sz[r["id"]]["d56"])}'
+                          + (f'; cost falls on {r["lands_on"].strip()}'
+                             if place == 'nowhere: no backup' and r['lands_on'].strip() else '') + ')'
+                          for r in rs)
         tot = [sz[r['id']]['d56'] for r in rs if sz[r['id']]['d56'] is not None]
         w(f'| {place} | {parts} | {points(sum(tot)) + " for the sized rows" if tot else "not sized"} |')
     w('')
@@ -392,7 +400,8 @@ def page(rows, a2rows, sz, now, tests, a2note):
         w(f'- **Fails together with:** {", ".join(ids(r["fails_with"])) or "none named"}.')
         w(f'- **Early sign:** {r["early_sign"]}.')
         w(f'- **Backup plan:** {r["backup"]}. **Standing:** {r["standing"]}.'
-          + (f' **Lands on:** {r["lands_on"]}.' if r['lands_on'].strip() else ''))
+          + ((f' **Cost falls on:** {r["lands_on"]}.' if r['standing'] == 'none' else f' **Lands on:** {r["lands_on"]}.')
+             if r['lands_on'].strip() else ''))
         if r['app_case']:
             w(f'- **Scenario-app case:** `{r["app_case"]}`.')
         w(f'- **Home:** `{r["home"]}`.')
