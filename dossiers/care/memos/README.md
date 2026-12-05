@@ -60,4 +60,4 @@ Status: **decided by Espen, November 11, 2026 (board question 0n, `DEC-2026-11-1
 
 | Memo | Asked by | Recommended | Quick estimate |
 | --- | --- | --- | --- |
-| [18. How many nursing-home aides the staffing standard needs](18-nursing-home-aides.md) | `DEC-2026-12-04-39` | **A**: about 30,000 full-time aides by January 2035 (range 20,000-45,000) as HLT-11's planning number | none: inside HLT-11's priced line |
+| [18. How many nursing-home aides the staffing standard needs](18-nursing-home-aides.md) | `DEC-2026-12-04-39` | **A**: about 20,000 full-time aides by January 2035 (range 15,000-31,000), net of the earlier 0.55 nurse hours as HLT-11's planning number | none: inside HLT-11's priced line |
