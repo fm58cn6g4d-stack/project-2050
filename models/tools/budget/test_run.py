@@ -4,7 +4,7 @@
 Role: checks that `run.py` rebuilds the engine without `build/` and reproduces the committed figures exactly: the
 engine's `models/data/fiscal-paths.csv` and baseline, and the plan's case `mixed` in
 `models/data/recovery-budget-paths.csv`; that a `rows` reform adds exactly its rows and the interest on them; that a
-bad reform file is refused; and that `parameters.csv` says what the engine's code holds. Status: current. Run by
+bad reform file is refused (a `base` other than current law or the plan included); and that `parameters.csv` says what the engine's code holds. Status: current. Run by
 run-all.sh (step 6e2); standard library only.
 """
 import csv, importlib.util, io, json, os, subprocess, sys, tempfile, unittest
@@ -102,6 +102,12 @@ class RowsReform(unittest.TestCase):
                                      'rows': [{'id': 'a', 'side': 'revenue', 'fy': {'2020': 1}}]}))
             with self.assertRaises(SystemExit):
                 R.read_reform(f)
+            for bad in ({'kind': 'rows', 'base': 'cautious', 'rows': []}, {'kind': 'plan', 'base': 'plan', 'case': 'mixed'}):
+                f.write_text(json.dumps({'id': 'x', 'label': 'x', 'source': 'x', **bad}))   # a base only plan or current law, on rows
+                with self.assertRaises(SystemExit):
+                    R.read_reform(f)
+            f.write_text(json.dumps({'id': 'x', 'label': 'x', 'source': 'x', 'kind': 'rows', 'base': 'plan', 'rows': []}))
+            self.assertEqual(R.read_reform(f)[0]['case'], 'mixed')   # a rows reform on the plan defaults to the booked case
 
 
 class Parameters(unittest.TestCase):
