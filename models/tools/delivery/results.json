@@ -8730,7 +8730,7 @@
         2040
        ]
       },
-      "what": "training two years earlier: added workers from 2028 (the 2027-28 exception; the 75% goal needs about this head start)"
+      "what": "training two years earlier: added workers from 2028 (the 2027-28 exception)"
      }
     },
     "years_later_to_fit": {
@@ -9833,7 +9833,7 @@
         2040
        ]
       },
-      "what": "training two years earlier: added workers from 2028 (the 2027-28 exception; the 75% goal needs about this head start)"
+      "what": "training two years earlier: added workers from 2028 (the 2027-28 exception)"
      }
     },
     "years_later_to_fit": {
@@ -10930,7 +10930,7 @@
    "models/tools/delivery/build_paths.py": "d88befe2e97aca2cba98da5eb2d75c1121408bdb05a3b6668f9f78c98eb3a3cd",
    "models/tools/delivery/delivery_model.py": "d68618c81ec8abadbb0a018735b54de85a154ace44d8022d044269ecb488e8d5",
    "models/tools/delivery/delivery_run.py": "7b2108ee8b1108a29c0b071f37ac669ea96e1bf1b82d6b058bf31e04f0a1dd50",
-   "models/tools/delivery/demand_world.py": "1f1c27b21088a759692a4307d6a0907cec1843f61495c4d072187d759ce7d7fe",
+   "models/tools/delivery/demand_world.py": "ef7019428103e79fff1b66318426aab4c3cd83acca14f70e8f20f90c75fc9ef0",
    "models/tools/delivery/economy.py": "e8923fcd7f16f356077c662554c2743cc077ca53e804d73f4d304b2d35f1a447",
    "models/tools/delivery/institutions.py": "70247fbebe10af0ac5524a313c9a2e244958efb25eec88a715da611c00dd536d"
   },

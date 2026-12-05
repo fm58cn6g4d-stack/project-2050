@@ -217,7 +217,7 @@ def levers(D):
     appr = {f'ceiling_pts_{g}': ('value', D.p(f'ceiling_pts_{g}', 'none', 'high')) for g in TRADES}
     return [('as_planned', 'as planned: the plan\'s training from 2030, the central growth ceiling', {}),
             ('early_training', 'training a year earlier: added workers from 2029 (DEC-2026-12-04-47, early training)', early),
-            ('early_training_2', 'training two years earlier: added workers from 2028 (the 2027-28 exception; the 75% goal needs about this head start)', early2),
+            ('early_training_2', 'training two years earlier: added workers from 2028 (the 2027-28 exception)', early2),
             ('apprenticeships', 'larger apprenticeships: the growth ceiling at the high end of its range', appr),
             ('both', 'both: training from 2029 and the high ceiling', dict(early, **appr))]
 
