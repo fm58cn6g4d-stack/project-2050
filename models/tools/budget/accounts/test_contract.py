@@ -132,8 +132,11 @@ class ManifestPins(unittest.TestCase):
                          'the account ledger was built against another MOD-budget version: rebuild it (run-all.sh --write)')
 
     def test_baseline_and_audit_are_pinned(self):
-        for rel in ('models/data/fiscal-baseline.csv', 'legacy/sources/recovery-budget-audit.csv'):
-            self.assertEqual(self.m['inputs'].get(rel), sha256(ROOT / rel), rel + ' moved without a ledger rebuild')
+        # The manifest hashes the audit it was built from under its committed path; run-all.sh builds the ledger from
+        # this run's audit and passes it as P2050_AUDIT_CSV, so compare against that copy when given (Codex on #631)
+        for rel, path in (('models/data/fiscal-baseline.csv', ROOT / 'models/data/fiscal-baseline.csv'),
+                          ('legacy/sources/recovery-budget-audit.csv', Path(AUDIT_CSV) if AUDIT_CSV else ROOT / 'legacy/sources/recovery-budget-audit.csv')):
+            self.assertEqual(self.m['inputs'].get(rel), sha256(path), rel + ' moved without a ledger rebuild')
 
     def test_app_is_built_on_this_ledger(self):
         self.assertEqual(DATA['meta']['ledger_version'], self.m['version'])
