@@ -2,7 +2,7 @@
 
 Role: the live status of the plan (`charter/PLAN.md`, section 6): who is working, what is in motion, where each dossier stands, what comes next, known gaps and open questions for Espen. Only the lead edits it, folding in the "For the board" notes from workers' PRs (`DEC-2026-11-12-03`). Status: current. It holds no history: finished work is in Git and the PRs, decisions are in `charter/decisions.md`, and rules are in `charter/STANDARDS.md`.
 
-Updated December 5, 2026, about 05:00 UTC, by the Claude lead `session_01UQzgBw6nLUUC84Vch71h1T`. The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`, once its PR merges).
+Updated December 5, 2026, about 15:50 UTC, by the Claude lead `session_01UQzgBw6nLUUC84Vch71h1T`. The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`, once its PR merges).
 
 ## Standing sessions
 
@@ -12,53 +12,50 @@ Updated December 5, 2026, about 05:00 UTC, by the Claude lead `session_01UQzgBw6
 | Reviewer | `session_01UQzgBtNKtpn6mZv5V184EU` | Project 2050: reviewer | December 5, about 03:23 UTC; task `trig_014AEiNW13ypTaRfYyVMFy5q` (minute 32, every three hours) |
 | Strategy | none live (`session_01UQzgBuA3EdnR7Dx4kUq1un` is archived) | | |
 
-### Lead picture: December 5, about 05:00 UTC
+### Lead picture: December 5, about 15:50 UTC
 
-- **Whole budget, unchanged:** FY2040 overall deficit $2,303.8B (4.25% of GDP); public debt 116.0% of GDP in FY2040 and 113.5% in FY2056, against the goal of under 100% (`DEC-2026-12-03-01`). Nothing is booked until R07-R17's packages (`DEC-2026-12-04-27`).
-- **Pace:** up to five Claude sessions at once until Monday, December 7 (`DEC-2026-12-04-05`); PRs merge one at a time (`DEC-2026-12-05-04`: quick ones may jump the line; long check runs that are nearly done are not forced to run again).
-- **Merged December 5:** #596 (handoff), #597, #598, #599, #600 (the take_home_vat fix), #601 (tier 3: `DEC-2026-12-05-03`, line workers about 45,000 above trend by 2036; `-04`, the merge-order rule).
+- **Whole budget, unchanged:** FY2040 overall deficit $2,303.8B (4.25% of GDP); public debt 116.0% of GDP in FY2040 and 113.5% in FY2056, against the goal of under 100% (`DEC-2026-12-03-01`), with a 5-point margin: aim for under 95% (`DEC-2026-12-05-11`). Nothing is booked until R07-R17's package is chosen (`DEC-2026-12-04-27`). With the decided-but-unbooked list and the estimation-bias audit's central corrections, the starting point is about 121.3% in FY2056 (#605, #623).
+- **Pace:** up to five Claude sessions at once until Monday, December 7 (`DEC-2026-12-04-05`); PRs merge one at a time (`DEC-2026-12-05-04`). Practice learned today: while a labeled tier-3 PR is in its final checks, routine approvals and merges wait until it lands (#615 restarted its checks three times); PRs are brought up to date only when approved and the gate asks (each update spends Codex review quota, which ran out this morning).
+- **Merged December 5:** #596-#604, #606-#617, #623, #626, #628, #629 (tier 3: #601, #610, #611, #615, #626). Decisions on main through `DEC-2026-12-05-28` (Espen's December 5 page, https://claude.ai/artifact/KZXzmacp8GVffznf4hrRix).
+- **Infrastructure:** the lead and several workers stopped at about 05:20 UTC in a restart (four hours lost); work since is pushed as it goes.
 
 #### Where we are in the plan, and the route back to the stages
 
-The plan's stages (`charter/PLAN.md` section 6): A to G are done; stage G closed November 24 (`DEC-2026-11-24-10`). Stage H (toolkit and front door) ran H1-H8 before the strategic review (R01-R24) and the Fable reviews took over from November 30. That review is stage G's re-run, which the plan calls for when later work adds real cost; it is needed, but it is not a stage of its own. The route back:
-1. **Clear the merge line** (December 5-6): #602, Fable 2b's process and indexation branches, the checks alert, the December 4 follow-ups and the review-fix drafts.
-2. **The budget model, account explorer and scenario app (R24) pick up again**, alongside step 3: the scenario app v1 is built and published (#574, its fixes); the account explorer, ledger and crosswalk are built (R24.2, R24.3b-c); still to do from `notes/budget-model-unification.md` part 5 are R24.3a (the model-ledger contract; no `CONTRACT.md` exists yet), R24.4b (the app's full-recompute path, which the debt packages need for pricing), R24.5 (the ledger as the model's base, option B, `DEC-2026-12-01-22`), R24.6 (receipts by source and tax expenditures) and R24.7 (review). One worker takes R24.3a and R24.4b as soon as a session slot frees, after Fable 2b's stack merges (they touch the same model files).
-3. **R07-R17: book the debt packages.** Stage 1 (drafts) is running now; Espen chooses among 2-3 packages; stage 2 books the chosen one with everything decided but unbooked, and FY2056 debt goes under 100%. That closes stage G's re-run.
-4. **Stage H resumes:** H10 (toolkit page), the front door rebuilt on the new figures (the Figma worker is dropped, `DEC-2026-12-04-35`), the public "state of the plan" brief (`DEC-2026-12-04-27`, page item 24), then H11, the release, after Espen's review (`DEC-2026-11-25-19`).
-5. **Stage boundary review with Espen:** the outcomes and 2050s goals refresh (Espen, November 30), using the household and debt learnings.
+The plan's stages (`charter/PLAN.md` section 6): A to G are done; stage G closed November 24 (`DEC-2026-11-24-10`). Stage H ran H1-H8 before the strategic review (R01-R24) and the Fable reviews took over from November 30; that review is stage G's re-run. **The route back, confirmed by Espen (`DEC-2026-12-05-26`); the project is on step 1, with steps 2 and 3 running beside it:**
+1. **Clear the merge line:** the review-fix batch, Fable 2b's indexation branch.
+2. **R24:** the model-ledger contract (R24.3a), the app's full-recompute path (R24.4b) and the account-coverage measure, in progress; then R24.5 (the ledger as the model's base, `DEC-2026-12-01-22`), R24.6 (receipts by source and tax expenditures), R24.7 (review), and the scenario app v2 from the Fable review (#628).
+3. **R07-R17: book the debt package.** Espen chose no package of P1-P3: no VAT at those levels, trim ambitions instead (`DEC-2026-12-05-10`). P4 and its trim menu (#627) are being revised; then a decision page; then stage 2 books the chosen set.
+4. **Stage H resumes:** H10 (toolkit page), the front door on the new figures, the public "state of the plan" brief, then H11, the release, after Espen's review (`DEC-2026-11-25-19`).
+5. **Stage boundary review with Espen:** the outcomes and 2050s goals refresh.
 6. **Stage I** (wave two: education and transportation to L3).
-The lead keeps this list current and says at each step which number the project is on.
 
 #### Active sessions (all report to the lead)
-- **Reviewer** `session_01UQzgBtNKtpn6mZv5V184EU` (fresh December 5).
-- **December 4 follow-ups worker** `session_01UQzgBtP1pKpv8i48Q8Ux8E` (started about 04:39 UTC): PR A writes the decided items into the dossiers (the care visa at 75,000, `-16`; TANF option C, `-51`; clean power's ramp goals, `-47`; HUD's launch order, `-40`; the IRS launches that move, `-19`); PR B brings options to Espen (paid leave staged, `-17`; HUD and Rural Development capacity funding, `-20`; the immigration window's load, `-21`; clean-heat levers, `-23`; the early-educator visa and nursing-home aides, `-39`). Books nothing; costs go in as estimates for R07-R17.
-- **Review-findings ledger worker** `session_01UQzgBvjK1u65mSEHPw3S6s` (started about 04:43 UTC): one ledger of every review finding (Fable 1, 2a, 2b, open and energy reviews; Gemini; milestone reviews; reviewer and Codex comments on #516-#602; this board) with its status, then the small fixes as draft PRs that wait their turn.
-- **R07-R17 stage 1 worker** `session_01UQzgBswj3nBZHaZPFGygve` (started about 04:44 UTC): the unbooked list and 2-3 debt packages, as a draft PR. Books nothing.
-- **Fast-checks worker** `session_01UQzgBvScAq4MsUdvvVKAHL` (idle, about 470,000 tokens): holds `claude/main-checks-alert` (tier 3) for "go"; then item 3 (parallel booking checks).
-- **Delivery worker** `session_01UQzgBtTfNCtpWujED9FBLp`: finished (#597, #598), nothing unpushed; Espen may archive it.
+- **Reviewer** `session_01UQzgBtNKtpn6mZv5V184EU` (since 03:23 UTC), task `trig_014AEiNW13ypTaRfYyVMFy5q`.
+- **P4 revision worker** `session_01UQzgBtH87cW7xvomJ8s3tP` (#627, branch `claude/r07-r17-trims`): net the health, education and leave funds' financing; the rate-hold option; B3 rerun with the AI-4, LAB-9 and LAB-10 trims; the D2 result (the trims add to D2 at about 97%; an achievability risk, not a double count); an account-mapping file for every trim.
+- **R24 worker** `session_01UQzgBu5Z7xQH1NzMVPVarg` (branch `claude/r24-contract-recompute`): CONTRACT.md with the mapping-file shape, the coverage measure (outlays 78.6 / 87.7 / 89.0% in FY2030 / 2035 / 2040; receipts 95.7 / 96.7 / 97.3%) and its allow-list test; the recompute path with the Fable review's eight points.
+- **Review-ledger worker** `session_01UQzgBvjK1u65mSEHPw3S6s`: the small-fix PRs (#618-#622, #624, #625) through review and merge.
+- **Fast-checks worker** `session_01UQzgBvScAq4MsUdvvVKAHL` (idle): item 3, parallel booking checks, after Fable 2b's indexation branch; Codex's P2 on the alert's issue lookup with the next `main-checks.yml` change.
+- **Finished, nothing unpushed; Espen may archive:** the December 4 follow-ups worker (`session_01UQzgBtP1pKpv8i48Q8Ux8E`), the first R07-R17 worker (`session_01UQzgBswj3nBZHaZPFGygve`, retired past 600,000 tokens), the estimation-bias audit (`session_01UQzgBtXhwf1PW1y59Daoo1`), the Fable scenario-app review (`session_01UQzgBuxUkVz3nvwCFb8Gpb`), the Fable MOD-delivery session (`session_01UQzgBwTK82ZdaxQWFzMRvU`), the delivery worker (`session_01UQzgBtTfNCtpWujED9FBLp`).
 
-#### Merge line (one at a time; the lead sends "go")
-1. #602, the risk register (tier 2; the lead's; in re-review at `3e52197`).
-2. `claude/fable-2b-process` (tier 3, Espen's label): main merged and checks rerun by the lead first; add `charter/decision-status.csv` rows through `DEC-2026-12-05-04`, with `-01` marked changed by `-03`.
-3. `claude/fable-2b-indexation`.
-4. `claude/main-checks-alert` (tier 3, Espen's label).
-5. The December 4 follow-ups (A, then B), the review-fix drafts, then R07-R17 stage 1 for Espen. Doc-only PRs may jump the line under `-04`.
+#### Merge line
+1. The review-fix batch, one at a time as the reviewer approves.
+2. `claude/fable-2b-indexation`: the lead merges main, reruns the full checks and opens its PR.
+3. #627, P4 (revised), then the R24 PR.
 
 #### Waiting on Espen
-- The labels on Fable 2b's process branch and the checks alert, when each is ready.
-- The December 4 follow-ups' option set B, and R07-R17's packages, when they land.
+- The P4 decision page, once #627 is revised and reviewed: the VAT ceiling, each trim yes or no (with its accounts), the rate-hold option, and the scenario app's five v2 questions (#628).
+- Question 19's trial of a Claude Code project after this weekend: the lead recommends the small-fix stream (`DEC-2026-12-05-27`).
 
 #### Owed (the lead's list; each item names its owner)
-- **Sessions skill** (lead): the brief's "Finish" step says the gate reads `Agent-Author: <agent> <session id>` only with nothing after the ID (#595). Also: never re-run an old head's checks after a branch update (#592).
-- **Small text fixes** (review-ledger worker, as drafts): `agenda/agenda.csv` DEM-1F's name ("by spring 2030", #592 nit); `dossiers/clean-power/6-cost.md` lines 43 and 167, the carbon fee's old start (`DEC-2026-12-02-05`); a library source block for the TANF memo's sources (`dossiers/work/memos/tanf-participation-rates.md`); Fable 2b's design-note small fixes; the "value → missing" note.
-- **Scenario app and risk register read the committed budget** (Codex on #602): give `build_scenario_app.py` a budget-path argument and have `run-all.sh` pass the rebuilt file to both (models; after Fable 2b's stack).
-- **December 4 decisions, not yet done:** the take-home test at half pass-through (`-34`, due since B3 merged); the decision log split by month, the FY2040 table by specification level and ranges beside headlines (`-29`; after Fable 2b's stack); the brief for an outside `legacy/` audit by Codex or Gemini (`-29`, item 26); settling the 11 fixed and 213 unstated amounts after the indexation list (`-33`). Outside-review packets wait for later at Espen's word (`-28`).
-- **Every recommendation and workstream** (R01-R24, R24's build steps, the account insights' suggestions, the original 21 chat recommendations, Fable's adopted recommendations) gets a status and a next step in the ledger's second part (`WS-` IDs), so ideas are tracked as well as review findings (Espen, December 5: "we have generated a ton of great ideas in the last week but we're not focused and we're not keeping track well").
-- **Earlier items** from the board's older notes (R22's open items, the Gemini findings, inherited small fixes, reviewer nits held for the next edit) are carried in the review-findings ledger; until it merges, they are in this file's Git history before this PR.
+- **Every priced row maps to the account record** (Espen, December 5): new costings carry a `*-accounts.csv` file in the contract's shape, and coverage must not fall (R24 worker; P4 worker; every booking).
+- **Decided, to be written in:** `DEC-2026-12-05-17` RSK-08's backup and `-18` the long-term care risk row in the risk register (lead); `-19` to `-24`, `-28` into their dossiers (a worker, after the package is chosen, with their costs booked in stage 2); the risk register's "part 4" → "part 3" (lead, with the next register change).
+- **The F2 escalation gap** (Codex on #611; ledger RF-543): the gate compares only F2's aggregate pass flag; until goal_cost.py exports each crossing, the lead reports F2 changes to Espen by hand.
+- **December 4 decisions, not yet done:** the take-home test at half pass-through (`-34`); the decision log split by month, the FY2040 table by specification level and ranges beside headlines (`-29`); the outside `legacy/` audit brief (`-29`, item 26); the 11 fixed and 213 unstated amounts (`-33`, after the indexation list).
+- **Everything else** owed is in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`, RF and WS rows); the ledger worker keeps it current.
 
 #### Scheduled
-- The lead's safety net `trig_01RaiN2XM7qVxm6WQsyp4fTR` (send_later, 06:04 UTC December 5), re-armed every three hours. The outgoing lead's `trig_01Kyorafm489zQGGo7Hnx9so` and the old reviewer's `trig_01AyXy5gNqCupPB8ScPQeVmi` are disabled, not deleted.
-- Espen's decision pages (artifacts, db-backed): December 4, https://claude.ai/artifact/77S1MYLsFwgrLssbVd5Cvg (both rounds recorded as `DEC-2026-12-04-12` to `-45`).
+- The lead's safety net (send_later), re-armed every three hours. The outgoing lead's `trig_01Kyorafm489zQGGo7Hnx9so` and the old reviewer's `trig_01AyXy5gNqCupPB8ScPQeVmi` are disabled, not deleted.
+- Espen's decision pages (artifacts, db-backed): December 4, https://claude.ai/artifact/77S1MYLsFwgrLssbVd5Cvg (`DEC-2026-12-04-12` to `-45`); December 5, https://claude.ai/artifact/KZXzmacp8GVffznf4hrRix (`DEC-2026-12-05-10` to `-28`).
 
 **Former standing sessions** (the most recent; earlier ones are in this file's Git history):
 - Reviewer `session_01UQzgBtpJajrmLHgMpFooya`: PRs #584 to #601, December 4-5 (handed over at about 619,000 tokens; its task `trig_01AyXy5gNqCupPB8ScPQeVmi` is disabled; no outstanding change requests).
@@ -114,6 +111,7 @@ Moved here from older board notes so they are not lost; each is also acted on in
 - Espen, November 30 (the Gemini review): "i'll want to resolve each of the findings from gemini's review in time" The four findings are tracked in the review-findings ledger.
 - Espen, December 1 (the explorer's history): "pre-trump levels in this case meant pre-2025".
 - Espen, December 5 (reviews): "i just don't want to lose these smaller fixes and edits that these valuable reviews turn up and i worry that we are failing to take action on the in-depth reviews we keep running". Hence the review-findings ledger; small fixes may wait as local work or draft PRs while the structural work goes first.
+- Espen, December 5 (the account record): "Can you make sure the costs being estimated and detailed now as part of the trim work are also harmonized with the budget account record so we continue improving the amount of the projected budget costed and covered in the scenario app and budget account model/explorer". Every priced row names its accounts; coverage is measured and must not fall.
 - Espen, December 5 (the stages): "we are so far off track from the original stage-based plan in the repo ... and that's fine because this work has been important, but i do want to make sure we don't stay adrift forever". Hence the route back to the stages above.
 
 ## Where each dossier stands
@@ -189,6 +187,6 @@ Moved here from older board notes so they are not lost; each is also acted on in
 
 0k. **From the Fable review (December 3), as each lands:** approve Fable 2a's workforce model design; approve or change the proposed outcome-target numbers; choose among the B3 lever options; later, decide Social Security's sizing from the analysis (`DEC-2026-12-03-03`) and the states' payment fallback (`-07`).
 
-0l. **The route back to the stages** (Lead picture above): clear the merge line; book R07-R17's chosen package; resume stage H; the outcomes refresh at the boundary; then stage I. Confirm or change the order.
+0l. Answered: the route back to the stages is confirmed (`DEC-2026-12-05-26`), with R24 as its step 2.
 
 Optional: HUD's *2025 Annual Homelessness Assessment Report*, Part 1 (May 2026), would raise housing's 2025 homelessness figures from grade C to A.

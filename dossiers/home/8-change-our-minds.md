@@ -195,6 +195,7 @@ Outcomes the triggers protect: OUT-04 (a home people can keep), OUT-02 (planning
   - *Waits:* median waits for repair above a year in more than a third of grantees after FY2032 (judgment).
   - *Reach:* the share of grants to owners under 50% of area median income falling below half (judgment).
   - *Rents:* rents on landlord-loan units rising faster than the local market after the three-year term (judgment).
+  - *Landlord loans' take-up:* under half of HOU-12.01's landlord-loan money committed by FY2033 (judgment); if so, consider dropping the three-year rent term for a no-pass-through rule alone (milestone review L-3).
   - *Tax match:* fewer than 15 states joined by FY2034, or enrollment under a third of eligible older owners in joined states (judgment).
   - *Older-adult track:* no fall in falls or nursing-home moves among people served, against a comparison group, by 2035.
 - **Who sees it, when.** HUD's yearly repair report, from 2031; Treasury and HUD's yearly tax-match report; the clean-power and care dossiers when they reach CLI-5W and HLT-4.

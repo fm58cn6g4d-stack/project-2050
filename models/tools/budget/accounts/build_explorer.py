@@ -173,7 +173,7 @@ def explorer_data():
                 interest_change[int(r["year"])] = (float(r["interest_bn"]) - float(r["baseline_interest_bn"])) * 1000
     return {
         "meta": {"years": YEARS, "hist_last": BL.HIST_LAST, "proj_last": BL.PROJ_LAST, "version": m["version"],
-                 "baseline": m["baseline"], "unit": "USD million, nominal",
+                 "baseline": m["baseline"], "unit": "USD million, nominal", "coverage": m.get("coverage", {}),
                  "gdp": [round(gdp[y] * 1000) for y in YEARS],
                  "deflator": [round(defl[y] / defl[2026], 6) for y in YEARS]},
         "categories": [[c, labels[c]] for c in D.CATS_OUT],
