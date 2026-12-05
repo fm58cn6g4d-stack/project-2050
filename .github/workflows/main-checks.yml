@@ -3,6 +3,9 @@
 # merge later. A failure here means main itself needs a fix: the next session reads the run log and repairs it.
 # The merge gate merges with GITHUB_TOKEN, which starts no push workflow; its jobs dispatch this one instead
 # (pr-checks.yml and agent-gate.yml, "Full checks on main after a gate merge"). Merges by hand trigger the push.
+# When the full checks fail, the alert job opens an issue titled "Main checks failing" (or comments on the open one),
+# so a red main is seen without anyone reading the Actions tab; when they pass again it closes the issue. A
+# cancelled run (a newer merge superseded it) says nothing.
 name: Main checks
 on:
   push:
@@ -11,8 +14,11 @@ on:
 permissions:
   contents: read
 concurrency:
+  # A running check finishes; GitHub keeps only the newest waiting run, which includes every earlier merge.
+  # (Cancelling the running one, as at first, left main unchecked while merges came less than ~8 minutes apart:
+  # 151ff4b's run was cancelled two minutes in on December 5.)
   group: main-checks
-  cancel-in-progress: true   # the newest main includes every earlier merge
+  cancel-in-progress: false
 jobs:
   full-checks:
     name: main-full-checks
@@ -27,3 +33,40 @@ jobs:
         run: python3 --version && node --version
       - name: Rebuild (dry run), drift check and tests
         run: bash .github/scripts/run-checks.sh
+
+  alert:
+    name: main-checks-alert
+    needs: full-checks
+    if: always() && (needs.full-checks.result == 'success' || needs.full-checks.result == 'failure')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Open, update or close the "Main checks failing" issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          RESULT: ${{ needs.full-checks.result }}
+          SHA: ${{ github.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          TITLE="Main checks failing"
+          FOOTER=$'\n\n---\n_Posted by the Project 2050 main checks (`.github/workflows/main-checks.yml`)._'
+          num=$(gh api "repos/$REPO/issues?state=open&per_page=100" \
+                --jq "[.[] | select(.pull_request == null and .title == \"$TITLE\")][0].number // empty")
+          if [ "$RESULT" = success ]; then
+            if [ -n "$num" ]; then
+              gh api -X POST "repos/$REPO/issues/$num/comments" -f body="The full checks pass again on main at ${SHA:0:7} ($RUN_URL). Closing.$FOOTER" >/dev/null
+              gh api -X PATCH "repos/$REPO/issues/$num" -f state=closed >/dev/null
+              echo "Closed #$num."
+            fi
+          else
+            msg="The full checks failed on main at ${SHA:0:7}: $RUN_URL. Main needs a fix: read the run log, find the merge that broke it and repair it on a branch (a PR that changed only documents took the fast checks, so this is where a miss in .github/scripts/check_path.py shows up).$FOOTER"
+            if [ -n "$num" ]; then
+              gh api -X POST "repos/$REPO/issues/$num/comments" -f body="$msg" >/dev/null
+              echo "Commented on #$num."
+            else
+              gh api -X POST "repos/$REPO/issues" -f title="$TITLE" -f body="$msg" --jq '"Opened #\(.number)."'
+            fi
+          fi
