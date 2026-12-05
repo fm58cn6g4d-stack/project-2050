@@ -17,6 +17,7 @@ Role: the decisions that govern the project now, one line each, by topic. A new 
 
 - A booking that adds net cost names its offset in the same PR, or shows its debt cost and gets Espen's explicit OK. The debt account and the cost line carry this out (charter/STANDARDS.md, "The debt goal"). `DEC-2026-12-03-02`
 - Every revenue source the plan has decided is booked wherever the models report it. `DEC-2026-11-28-01`
+- Dedicated trust-fund revenue is not permanently taken for other programs; internal government lending and investment in Treasury securities under standard practice are allowed. A fund's surplus beyond its own uses goes to the general fund for now. The carbon fee is the stated exception: what is left after the 80% dividend and the transition need returns to the general fund. `DEC-2026-12-04-13`, `DEC-2026-12-04-04`
 - The whole-budget report shows the debt path two ways: as booked, and without the dedicated funds' surplus. `DEC-2026-12-03-04`
 - Refundable credits are split on CBO's convention; nonrefundable credits booked as outlays become lower receipts at their next booking. `DEC-2026-12-02-03`, `DEC-2026-12-02-04`
 - Social Security's fallback rate rise stays at the full point booked. `DEC-2026-12-04-10`
