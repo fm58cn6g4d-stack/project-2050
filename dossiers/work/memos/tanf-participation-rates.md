@@ -19,7 +19,7 @@ Role: decision memo for Espen, asked for by `DEC-2026-12-04-31` ("the work dossi
 | **June 3, 2023** | The **Fiscal Responsibility Act of 2023** (P.L. 118-5), the debt-limit deal, reset the caseload credit again to count declines since **FY2015**, starting **FY2026**; stopped states counting families who get tiny "earnings supplement" payments (under $35 a month) toward the rate; required **every state to report employment outcomes** of families who leave TANF (job entry, job keeping, wages) from FY2024; and allowed **up to five states to run pilots judged on those outcomes instead of the rates** (CRS, 2024 and January 2026) [SRC-3618] [R48827]. | Negotiated by President Biden and Speaker McCarthy; passed with votes from both parties. |
 | **Late 2024 to March 2025** | HHS under President Biden chose five pilot states (California, Kentucky, Maine, Minnesota, Ohio) after the 2024 election. In March 2025 HHS under President Trump withdrew them, saying their measures did not reflect its "views on work" (ACF press release, March 10, 2025; not yet in the register). | Biden administration; reversed by the second Trump administration. |
 | **September 25, 2025** | HHS chose a new set of pilot states (Arizona, Iowa, Nebraska, Ohio, Virginia), running six years from October 1, 2025, judged on employment, earnings growth and "reducing reliance on cash assistance, Medicaid, and SNAP" in place of the rates (ACF press release, 2025; not yet in the register). | Second Trump administration, using the 2023 law's pilot authority. |
-| **April 6, 2026** | HHS proposed rules carrying out the 2023 law's FY2015 reset and the $35 floor (Federal Register 2026-06632; read through a search summary; not yet in the register). | Second Trump administration, carrying out the 2023 law. |
+| **April 6, 2026** | HHS proposed rules carrying out the 2023 law's FY2015 reset and the $35 floor (Federal Register 2026-06632, SRC-6212). | Second Trump administration, carrying out the 2023 law. |
 | **Pending** | A reauthorization bill (H.R. 3156 / S. 1567, Representative LaHood and Senator Daines) would end the rates, judge states on employment outcomes, and add a direct federal work requirement on individual parents (CRS, January 2026) [R48827]. | Republican sponsors; not enacted. |
 
 So the rates date from 1996; the biggest tightening was 2005-06 (Republicans under President Bush); the latest change was the bipartisan 2023 deal; and the current administration's own actions are the pilot choice and the rules carrying out the 2023 law. The 2025 reconciliation law (P.L. 119-21) added work rules to Medicaid and SNAP but did not change TANF's rates (this memo's reading of summaries of that law; the work dossier holds its text as SRC-1374). The administration's statements about its pilot are its own view (`DEC-2026-10-30-01`); the dates and state names are facts.
@@ -112,7 +112,7 @@ Parts 1 to 4 of option C, without part 5: the federal sanction rule and the 24-m
 
 ## Evidence still needed
 
-- Register entries for the sources this memo reads but the register does not hold: CRS R48827 (January 2026; read on EveryCRSReport); the ACF press releases of March 10 and September 25, 2025; the April 6, 2026 proposed rule (Federal Register 2026-06632, read through a search summary); GAO's 2012 decision (GAO-12-1028R) and the August 2017 withdrawal of IM 2012-03; and entries anchoring the passages of SRC-3618 and SRC-3912 cited here. The work dossier's source block (SRC-5500 to 5899) is full, so the lead reserves a new block first.
+- Catalogued December 5 in the library's general numbering (no new block needed): CRS R48827 (SRC-6211), ACF's September 25, 2025 release (SRC-6210) and the April 6, 2026 proposed rule (SRC-6212). Still to add: ACF's March 10, 2025 release (acf.hhs.gov blocks automated downloads); GAO's 2012 decision (GAO-12-1028R; GAO blocks downloads, so Espen uploads it) and the August 2017 withdrawal of IM 2012-03; and evidence entries anchoring the passages of SRC-6211, SRC-3618 and SRC-3912 cited here.
 - HHS records of TANF participation-rate penalties actually imposed in recent years, to replace the assumed bound in options B and C.
 - A count of states with nonzero targets for FY2026 under the FY2015 credit.
 - State administrative cost of verifying hours (a GAO or OPRE study), to size option C's saving for states.
@@ -125,8 +125,8 @@ Parts 1 to 4 of option C, without part 5: the federal sanction rule and the 24-m
 | --- | --- | --- |
 | CRS, 2024 | The TANF Block Grant: Responses to Frequently Asked Questions (CRS RL32760) | SRC-3912 |
 | CRS, 2024 | The TANF Block Grant (CRS IF10036, December 2024) | SRC-3618 |
-| CRS, January 2026 | Work Requirements: The TANF Work Standard and How States Met It (CRS R48827, January 27, 2026), https://www.everycrsreport.com/reports/R48827.html | [R48827], not yet catalogued |
+| CRS, January 2026 | Work Requirements: The TANF Work Standard and How States Met It (CRS R48827, January 27, 2026), https://www.everycrsreport.com/reports/R48827.html | [R48827], SRC-6211 |
 | CBPP, August 2026 | Finch Floyd, Congress, States Have Eroded TANF Programs for 30 Years | EV-SEC-050 (SRC-3637) |
-| ACF, 2025 | ACF press releases, March 10, 2025 (pilot states withdrawn) and September 25, 2025 (new pilot states); second Trump administration | not yet catalogued |
-| Federal Register, 2026 | HHS proposed rule on the 2023 law's TANF changes, April 6, 2026 (2026-06632) | not yet catalogued |
+| ACF, 2025 | ACF press releases, March 10, 2025 (pilot states withdrawn) and September 25, 2025 (new pilot states); second Trump administration | September 25: SRC-6210; March 10: not yet catalogued (acf.hhs.gov blocks automated downloads) |
+| Federal Register, 2026 | HHS proposed rule on the 2023 law's TANF changes, April 6, 2026 (2026-06632) | SRC-6212 |
 | GAO, 2012; CWLA, 2017 | GAO-12-1028R on IM 2012-03; CWLA, "TANF waivers on work removed" (2017) | not yet catalogued |
