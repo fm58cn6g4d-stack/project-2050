@@ -55,7 +55,29 @@ def classify(sentence, start):
             d = min(abs(m.start() - start), abs(m.end() - start))
             if best is None or d < best:
                 best, cls = d, name
+    if cls == 'not indexed' and planned_indexing_beyond(sentence, start):
+        cls = 'indexed'
     return cls
+
+
+PLANNED = re.compile(r'[^.;]{0,30}?\bfrom (?:\w+ )?(?:19|20)\d\d')
+
+
+def planned_indexing_beyond(sentence, start):
+    """True when a fixing phrase after the amount describes current law and a later phrase indexes it from a year.
+
+    "The $20 and $65 exclusions, which are not indexed, indexed to prices from January 2030": the
+    reform, not the description of today's law, decides the class.
+    """
+    fixed = [m for m in FIXED.finditer(sentence) if m.start() >= start]
+    if not fixed:
+        return False
+    first_fixed = min(fixed, key=lambda m: m.start())
+    for m in INDEXED.finditer(sentence):
+        inside = any(f.start() <= m.start() < f.end() for f in FIXED.finditer(sentence))
+        if not inside and m.start() > first_fixed.end() and PLANNED.match(sentence, m.end()):
+            return True
+    return False
 
 
 def scale(amt):

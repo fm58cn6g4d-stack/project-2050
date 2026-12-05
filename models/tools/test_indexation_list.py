@@ -22,6 +22,10 @@ class Reading(unittest.TestCase):
         got = classes('A fee of $50 applies. Other amounts are indexed to prices.')
         self.assertEqual([(a, c) for a, c, _ in got], [('$50', 'not stated')])
 
+    def test_a_planned_indexing_beats_a_description_of_current_law(self):
+        got = classes('The $20 general and $65 earned income exclusions, which are not indexed, indexed to prices from January 2030.')
+        self.assertEqual([c for _, c, _ in got], ['indexed', 'indexed'])
+
     def test_dollars_of_a_year_count_as_tied_to_prices(self):
         self.assertEqual(classes('The grant is $7,395 in 2025 dollars.')[0][1], 'indexed')
 

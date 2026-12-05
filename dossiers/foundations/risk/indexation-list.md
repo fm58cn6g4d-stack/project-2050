@@ -6,7 +6,7 @@ Role: every dollar amount in the specified provisions and whether its text ties 
 
 | | Indexed | Not indexed | Not stated | All |
 | --- | ---: | ---: | ---: | ---: |
-| Amounts per person, and thresholds | 54 | 11 | 128 | 193 |
+| Amounts per person, and thresholds | 56 | 9 | 128 | 193 |
 | Appropriations and totals (millions and up) | 33 | 0 | 688 | 721 |
 
 ## By dossier: amounts per person, and thresholds
@@ -19,7 +19,7 @@ Role: every dollar amount in the specified provisions and whether its text ties 
 | foundations/democratic-renewal | 0 | 0 | 13 |
 | home | 1 | 0 | 9 |
 | immigration | 6 | 0 | 2 |
-| secure-floor | 26 | 7 | 11 |
+| secure-floor | 28 | 5 | 11 |
 | work | 13 | 1 | 61 |
 
 ## Said to be fixed
@@ -35,8 +35,6 @@ Amounts per person and thresholds whose text says they are not indexed. Each one
 | `FAM-1.02` | $2,000 | The extra amount falls by 5% of modified AGI above $150,000 for joint returns and $112,500 for others, indexed from 2022 and rounded to $5,000 (about $180,000 and $135,000 in 2030), down to $166.67 a month a child ($2,000 a year, not indexed); the rest falls by 5% above $400,000 joint and $300,00... |
 | `FAM-1.02` | $400,000 | The extra amount falls by 5% of modified AGI above $150,000 for joint returns and $112,500 for others, indexed from 2022 and rounded to $5,000 (about $180,000 and $135,000 in 2030), down to $166.67 a month a child ($2,000 a year, not indexed); the rest falls by 5% above $400,000 joint and $300,00... |
 | `FAM-1.02` | $300,000 | The extra amount falls by 5% of modified AGI above $150,000 for joint returns and $112,500 for others, indexed from 2022 and rounded to $5,000 (about $180,000 and $135,000 in 2030), down to $166.67 a month a child ($2,000 a year, not indexed); the rest falls by 5% above $400,000 joint and $300,00... |
-| `INC-3.02` | $20 | The $20 general and $65 earned income exclusions, which are not indexed, indexed to prices from January 2030 (working choice: from their 2029 value, not restored to 1972's purchasing power) |
-| `INC-3.02` | $65 | The $20 general and $65 earned income exclusions, which are not indexed, indexed to prices from January 2030 (working choice: from their 2029 value, not restored to 1972's purchasing power) |
 | `SS-1.01` | $250,000 | From January 2031; the $250,000 line not indexed, so the gap above the wage cap closes over time; a 2% benefit credit on the added taxed earnings. |
 | `LAB-18.02` | $10,000 | The $10,000 is not indexed before 2035; the commission's report that year (LAB-4.04) covers it (working choice). |
 
