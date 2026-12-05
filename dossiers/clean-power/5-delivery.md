@@ -62,6 +62,8 @@ And two simplifications in how help reaches people:
 | 2027-28 (attempted under divided government) | NFIP's long reauthorization; LIHEAP's funding; BRIC's court-ordered funding; the permitting fixes. Whatever passes moves into the 2029 baseline | Congress |
 | 2027-28 (preparation) | Draft the dividend's payment type with the child benefit's file; draft the standard's compliance rules with the regional tracking systems; draft model contracts for difference; EPA confirms the reporting program's data cover every facility above the threshold | Treasury; DOE; EPA (preparation, not launch) |
 | January 20, 2029 | Executive action: resume inventory work; pay obligated awards; start rulemakings | The President; EPA; DOE |
+| 2027-28 where the exception allows; otherwise from January 2029 | The plan's pooled orders for transformers, switchgear and inverters placed early, and electrician, installer and line-worker training started before FY2030 (CLI-14.03; `DEC-2026-12-04-42`, `-47`, `DEC-2026-12-05-03`) | DOE; Labor; states and utilities that join |
+| 2030, 2033, from 2035 | The build-ramp goal: about 70 GW a year of wind and solar connected in 2030, 110 in 2033 and 140 a year from 2035, reported each year with the GW connected and the median connection time (CLI-14.03) | DOE (EIA); FERC |
 | On enactment in 2029 | The child benefit's first monthly payments (FAM-1.07; `DEC-2026-12-04-32`); the Climate Dividend's quarterly payments later use the same rail | IRS; Fiscal Service |
 | By January 2030 | R2 enacted: the price and its reporting duty, the dividend, the credits, the contracts, the first grid tranche, bill protection, heat pumps, disaster capital and premium help, the reinsurance facility with its codes condition, NFIP's debt | Congress |
 | From enactment | Credits for tax year 2030; contract rounds open | IRS; DOE |
@@ -79,6 +81,13 @@ And two simplifications in how help reaches people:
 | From 2033, on milestones | The second tranche's money released | DOE |
 | 2035 | The standard at 80%; the price at about $109 | DOE; IRS |
 | 2040 | The standard at 100% | DOE |
+
+**Pooled orders beyond clean power: candidate areas** (`DEC-2026-12-04-42`, Espen on item 49: "do the same for other plan areas where purchasing power can be useful, sized and timed to realistic"). A short list, without costs; each owning dossier sizes and times its own if Espen takes it up:
+1. **Heat pumps and heat-pump water heaters** for the clean-heat standard's first steps (CLI-4H; `DEC-2026-12-04-23` asks for the levers behind a higher first step), bought for weatherization, public housing and federal buildings.
+2. **Grid equipment for rural co-ops, public power and the public builders** (CLI-10), through the same DOE reserve, so small buyers get factory slots large utilities reserve.
+3. **Factory-built and modular housing** for the housing dossier's production programs (`dossiers/home/3-design.md`, fork 7; the ROAD to Housing Act's manufactured-housing sections, `dossiers/home/road-act.md`).
+4. **Transit buses and rail cars** for transportation's capital programs, building on its equipment pool for jointly funded rolling stock (`dossiers/agenda/transportation/4-specification.md`, MOV-31.49, MOV-31.87).
+5. *Already in the plan, by another route:* drug prices for the single health plan, through negotiation (HLT-6.02).
 
 **The price's start, in every case.** The price is first charged on January 1, 2031 (`DEC-2026-12-02-05`, booked), at D7's prices from 2031, and the first dividend is paid in the quarter before, October-December 2030 (CLI-2A.03). The rule that the price starts at least six months after R2's enactment holds for any enactment through June 2030; a later R2 moves both. The credits apply from the tax year of enactment. The child benefit starts on enactment in 2029 (`DEC-2026-12-04-32`), so its payment rail is running before the dividend joins it.
 
