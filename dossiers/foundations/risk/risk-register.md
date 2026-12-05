@@ -74,7 +74,7 @@ Rows that share a cause. The sum is the sized rows added up; it leaves out any i
 
 - **Kind:** legal.
 - **What rests on it:** HS2; the health fund; the debt goal.
-- **Size on the whole budget:** +$110B in FY2040; debt +2.3 points in FY2040 and +6.1 points in FY2056 (to about 119.6% of GDP). Source: dossiers/foundations/fair-financing/2-settlement.md part 5, the change: its gap with the risk (104.0, 109.3, 5.2) less the settlement's own gap (−6.0, −26.4, −205.4, part 4) (net of the stack cap; stage G step 7 figures).
+- **Size on the whole budget:** +$110B in FY2040; debt +2.3 points in FY2040 and +6.1 points in FY2056 (to about 119.6% of GDP). Source: dossiers/foundations/fair-financing/2-settlement.md part 5, the change: its gap with the risk (104.0, 109.3, 5.2) less the settlement's own gap (−6.0, −26.4, −205.4, part 3) (net of the stack cap; stage G step 7 figures).
 - **For households:** The last step of its backup is the base rate (+0.46 point), which cuts A2's largest item.
 - **Fails together with:** RSK-01.
 - **Early sign:** A federal court ruling on whether the tax must be apportioned among the states.
@@ -97,7 +97,7 @@ Rows that share a cause. The sum is the sized rows added up; it leaves out any i
 
 - **Kind:** revenue yield.
 - **What rests on it:** The settlement's revenue lines; the debt goal.
-- **Size on the whole budget:** +$254B in FY2040; debt +4.8 points in FY2040 and +13.5 points in FY2056 (to about 127.0% of GDP). Source: dossiers/foundations/fair-financing/2-settlement.md part 5, the change: its gap with the risk (248.2, 285.3, 271.0) less the settlement's own gap (−6.0, −26.4, −205.4, part 4) (review F-2; stage G step 7 figures).
+- **Size on the whole budget:** +$254B in FY2040; debt +4.8 points in FY2040 and +13.5 points in FY2056 (to about 127.0% of GDP). Source: dossiers/foundations/fair-financing/2-settlement.md part 5, the change: its gap with the risk (248.2, 285.3, 271.0) less the settlement's own gap (−6.0, −26.4, −205.4, part 3) (review F-2; stage G step 7 figures).
 - **For households:** None unless a replacement source is chosen.
 - **Fails together with:** none named.
 - **Early sign:** Receipts by source against the scores, in the Monthly Treasury Statement.

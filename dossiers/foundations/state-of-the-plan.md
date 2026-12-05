@@ -27,9 +27,9 @@ What each would add to FY2056 debt if it happened and nothing replaced what was 
 
 | Risk | FY2056 debt, points | Backup | Standing |
 | --- | ---: | --- | --- |
-| The states' payment into the health plan and long-term care is struck down | +37.5 | "Hold harmless" and conditions on other federal money | named only |
+| The states' payment into the health plan and long-term care is struck down | +37.5 | None decided: the general fund pays by default (G27 A); the fallbacks (the base rate, a smaller plan, long-term care back in Medicaid, cuts to other grants) are named in states-payment-recheck.md part 4, and the opt-in redesign (DEC-2026-12-04-09) lowers the chance of a ruling | named only |
 | Interest rates run one point above CBO's path from FY2035 | +22.6 | The rate-shock watch: a projection, then a plan to Congress (5-budget-process.md 3.5) | named only |
-| Revenue yields fall short together: the wage stack at the working elasticity and pre-2025 scores 10% low | +11.7 | None | none |
+| Revenue yields fall short together: the wage stack at the working elasticity and pre-2025 scores 10% low | +13.5 | None | none |
 | Health's budget cap (D2) misses: the national health budget's savings never arrive | +10.0 | The base rate steps up, by about 1.1 points to cover FY2040 (G13) | in the law |
 | The VAT (S15) and its rebate (S16) are never enacted | +8.0 | The base rate rises to about 4.5% (memo G23) | named only |
 

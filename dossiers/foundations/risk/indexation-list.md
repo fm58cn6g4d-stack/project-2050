@@ -6,8 +6,8 @@ Role: every dollar amount in the specified provisions and whether its text ties 
 
 | | Indexed | Not indexed | Not stated | All |
 | --- | ---: | ---: | ---: | ---: |
-| Amounts per person, and thresholds | 63 | 11 | 213 | 287 |
-| Appropriations and totals (millions and up) | 18 | 0 | 603 | 621 |
+| Amounts per person, and thresholds | 65 | 11 | 213 | 289 |
+| Appropriations and totals (millions and up) | 22 | 0 | 603 | 625 |
 
 ## By dossier: amounts per person, and thresholds
 
@@ -18,7 +18,7 @@ Role: every dollar amount in the specified provisions and whether its text ties 
 | clean-power | 1 | 3 | 16 |
 | foundations/democratic-renewal | 8 | 0 | 28 |
 | home | 1 | 0 | 9 |
-| immigration | 5 | 0 | 3 |
+| immigration | 7 | 0 | 3 |
 | secure-floor | 26 | 7 | 14 |
 | work | 13 | 1 | 85 |
 
