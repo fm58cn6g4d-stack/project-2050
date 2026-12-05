@@ -25,6 +25,8 @@ It cannot answer, by design (`survey.md`, 4.5):
 - **bills by region:** the engine is one national market (#346's item 3);
 - **official scores or individual benefits** (`charter/PLAN.md` 3.4).
 
+**The demand world (0.2.0, `CHANGELOG.md`).** Six engine options, each off in the results of record, make the power system answer demand: transmission (`txDemand`), data-center load (`dcLoad`, `dcElast`), interconnection-queue congestion (`icCong`), storage against curtailment (`stCurt`) and a ceiling on wind and solar building (`vreCap`). Inputs: `demand_response.csv`. The BAAJA runs (`baaja_run.py`) use them; the design note for review is `dossiers/foundations/notes/energy-demand-response.md`. **0.2.1** (the Fable review, `dossiers/foundations/notes/fable-energy-review.md`): siting moved from the ceiling to the pool of ready projects (`siteShare`), productivity counted from 2026, data centers on LBNL's 2025 update, the builder's new lines credited from their arrival (`gridLines`), and a curtailment-threshold sensitivity (`curtThr`). Known limits it leaves: the engine is one region, so it shows almost no curtailment; batteries, gas plants and data centers draw on the same crews and equipment but are not under the ceiling; and the base engine adds about 100 GW of batteries in 2026, far above the 20 GW being built.
+
 ## How it is built
 
 | Layer | File | What it does |

@@ -1,10 +1,96 @@
 #!/usr/bin/env bash
 # PR checks for Project 2050: the common rebuild (dry run), a drift check and the focused test suites
 # that run-all.sh does not already include. Standard-library Python 3.10+ and Node.js only.
-# Usage (from the repo root): bash .github/scripts/run-checks.sh
+# Usage (from the repo root): bash .github/scripts/run-checks.sh          # full: rebuild, drift check, every test
+#                             bash .github/scripts/run-checks.sh --fast   # quick checks only, under a minute
+# --fast first asks .github/scripts/check_path.py whether the change (against origin/main locally, against main
+# in CI) may take the fast path, and stops when it may not: a change to model code or data, a generated output,
+# .github/ or a document the full checks read needs the full run.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$ROOT"
 LOG="${RUNNER_TEMP:-/tmp}/run-all.log"
+FAST=0
+for a in "$@"; do
+  case "$a" in
+    --fast) FAST=1 ;;
+    *) echo "usage: bash .github/scripts/run-checks.sh [--fast]" >&2; exit 2 ;;
+  esac
+done
+
+# The toolkit's frame (stage H step H2a, wired in by H2b): the card, parameter, results-header, run-log and
+# versioning checks. In CI the checkout is the PR merged into main, so its first parent is main: the version
+# comparison runs against it. Locally the check finds origin/main itself (fetch it first).
+toolkit_checks() {
+  echo "::group::toolkit checks (models/registry/toolkit_check.py and its tests)"
+  python3 models/registry/test_toolkit_check.py
+  python3 models/test_runlog.py
+  if [ -n "${GITHUB_ACTIONS:-}" ] && git rev-parse -q --verify HEAD^2 >/dev/null; then
+    python3 models/registry/toolkit_check.py --base "$(git rev-parse HEAD^1)" --require-base
+  else
+    python3 models/registry/toolkit_check.py
+  fi
+  echo "::endgroup::"
+}
+
+no_tracked_changes() {
+  if ! git diff --quiet; then
+    echo "::error::A check modified tracked files:"; git diff --stat; exit 1
+  fi
+}
+
+if [[ $FAST == 1 ]]; then
+  START=$SECONDS
+  echo "::group::path choice (.github/scripts/check_path.py)"
+  if [ -n "${GITHUB_ACTIONS:-}" ] && git rev-parse -q --verify HEAD^2 >/dev/null; then
+    CHOICE=(--base HEAD^1 --head HEAD)        # CI: the PR merged into main; its first parent is main
+  else
+    CHOICE=(--base "${FAST_BASE:-origin/main}")  # locally: the working tree against origin/main (fetch it first)
+  fi
+  if ! python3 .github/scripts/check_path.py "${CHOICE[@]}" --quiet; then
+    echo "::error::This change needs the full checks (reasons above). Run: bash .github/scripts/run-checks.sh"
+    exit 1
+  fi
+  echo "::endgroup::"
+
+  echo "::group::registry, rules in force, library and document checks"
+  python3 models/registry/check.py
+  python3 models/registry/test_registry.py 2>&1 | tail -1
+  python3 models/registry/test_restatement.py 2>&1 | tail -1
+  if [ -f models/registry/rules_in_force.py ]; then
+    python3 models/registry/test_rules_in_force.py 2>&1 | tail -1
+    python3 models/registry/rules_in_force.py --check
+    if [ -f charter/rules-in-force.md ]; then
+      RIF="${RUNNER_TEMP:-/tmp}/rules-in-force.md"
+      python3 models/registry/rules_in_force.py --out "$RIF"
+      diff -q "$RIF" charter/rules-in-force.md >/dev/null || {
+        echo "::error::charter/rules-in-force.md does not match charter/rules-in-force.csv and the decision log. Run the full checks with --write (bash models/tools/run-all.sh --write) or models/registry/rules_in_force.py --out charter/rules-in-force.md."; exit 1; }
+      echo "rules-in-force.md matches its inputs."
+    fi
+  fi
+  python3 library/test_fetch_public.py 2>&1 | tail -1
+  python3 library/test_build_catalog.py 2>&1 | tail -1
+  python3 models/tools/public-product/story/build_story.py --report
+  echo "::endgroup::"
+
+  # The checks that read the decision log, none of which needs the rebuild, so a decisions-only PR can go fast.
+  # goal_cost.py --check reads the committed whole-federal budget: on the fast path no generated output changed.
+  # The list is FAST_READERS in check_path.py; keep the two in step.
+  echo "::group::decision log readers"
+  python3 -W ignore::ResourceWarning models/bookings/test_decided_revenue.py 2>&1 | tail -1
+  python3 -W ignore::ResourceWarning models/bookings/test_decisions_cited.py 2>&1 | tail -1
+  python3 models/tools/goal_cost.py --check --budget models/data/whole-federal-budget.csv
+  python3 -W ignore::ResourceWarning models/tools/housing/test_housing.py 2>&1 | tail -1
+  echo "::endgroup::"
+
+  echo "::group::merge gate and path choice tests"
+  python3 .github/scripts/test_agent_gate.py
+  python3 .github/scripts/test_check_path.py
+  echo "::endgroup::"
+  toolkit_checks
+  no_tracked_changes
+  echo "All fast checks passed in $((SECONDS - START))s. The full rebuild runs on main after the merge."
+  exit 0
+fi
 
 echo "::group::common rebuild (models/tools/run-all.sh, dry run)"
 bash models/tools/run-all.sh | tee "$LOG"
@@ -27,25 +113,14 @@ python3 -W ignore::ResourceWarning models/tools/strategic-review/test_redesign.p
 python3 models/tools/child-poverty/run_validation.py --out "${RUNNER_TEMP:-/tmp}/child-poverty-validation"
 python3 models/tools/climate-portfolio/test_packages.py
 python3 dossiers/immigration/tools/test_immigration_model.py
+python3 -W ignore::ResourceWarning models/bookings/test_decisions_cited.py   # split from test_settlement_booking.py
 python3 .github/scripts/test_agent_gate.py
+python3 .github/scripts/test_check_path.py
 echo "::endgroup::"
 
-# The toolkit's frame (stage H step H2a, wired in by H2b): the card, parameter, results-header, run-log and
-# versioning checks. In CI the checkout is the PR merged into main, so its first parent is main: the version
-# comparison runs against it. Locally the check finds origin/main itself (fetch it first).
-echo "::group::toolkit checks (models/registry/toolkit_check.py and its tests)"
-python3 models/registry/test_toolkit_check.py
-python3 models/test_runlog.py
-if [ -n "${GITHUB_ACTIONS:-}" ] && git rev-parse -q --verify HEAD^2 >/dev/null; then
-  python3 models/registry/toolkit_check.py --base "$(git rev-parse HEAD^1)" --require-base
-else
-  python3 models/registry/toolkit_check.py
-fi
-echo "::endgroup::"
+toolkit_checks
 # Not run: models/tools/public-product/test_build.py stops by design when a pinned source changes
 # ("review ... before advancing source_commit"); the public edition is deliberately not refreshed.
 
-if ! git diff --quiet; then
-  echo "::error::A check modified tracked files:"; git diff --stat; exit 1
-fi
+no_tracked_changes
 echo "All checks passed."

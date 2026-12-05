@@ -43,6 +43,7 @@ def _f(s):
 
 ADD_FIELD = {'central': 'add_central', 'favourable': 'add_low', 'stress': 'add_high'}
 PACE_FIELD = {'central': 'record_pct_sustained', 'favourable': 'record_pct_best_year', 'stress': 'record_pct_sustained'}
+STAFF_FIELD = {'central': 'record_staff_sustained', 'favourable': 'record_staff_best_year', 'stress': 'record_staff_sustained'}
 
 
 def hiring_rows():
@@ -54,6 +55,31 @@ def staff_at_record_pace(row, year, case):
     base, pace = float(row['base_staff']), float(row[PACE_FIELD[case]]) / 100.0
     n = max(0.0, year - int(row['first_fy']) + 1)   # `year` may be a fraction: 2030.25 is three months into FY2031
     return base * (1 + pace) ** n
+
+
+def staff_at_record_number(row, year, case):
+    """The second reading of the same record: the agency adds no more staff a year than the most it ever added (a
+    number of people, not a percentage of its size). The two readings differ because six agencies are smaller in September
+    2026 than when they set their records (the same percentage is fewer people) and four are larger (CMS, USCIS, the
+    immigration courts, FEMA: the same percentage is more people, so this reading is the harsher one for them)
+    (the reviews of #577 and #584)."""
+    n = max(0.0, year - int(row['first_fy']) + 1)
+    return float(row['base_staff']) + float(row[STAFF_FIELD[case]]) * n
+
+
+def _status(c, s, need, record, tight_share):
+    """late / tight / on time from the central and stress years late and the central need against the record."""
+    if c is None:
+        return 'late: ' + NOT_BY
+    if c > 0:
+        return f"late by {c} year" + ('s' if c != 1 else '')
+    if s is None or s > 0 or need > tight_share * record:
+        return 'tight'
+    return 'on time'
+
+
+def _kind(status):
+    return 'late' if status.startswith('late') else status
 
 
 def plan_path(row, year, case, share):
@@ -84,25 +110,31 @@ def hiring_calendar(share=0.25, tight_share=0.75):
             # the first dated need, as a point in time on the fiscal-year-end scale (2030.0 is September 30, 2030, so an
             # October 1, 2030 opening is 2030.0, not the end of FY2031; Codex's review of #577)
             fn = float(r['first_need_at'])
-            cases[case] = dict(added=add, growth_needed_pct=need_pct, record_pct=float(r[PACE_FIELD[case]]),
+            rec_n = float(r[STAFF_FIELD[case]])
+            reached_n = next((y for y in range(first, 2101) if staff_at_record_number(r, y, case) >= base + add - 1e-9), None)
+            by_number = dict(needed_a_year=add / n, record_a_year=rec_n,
+                             share_on_board_at_first_need=min(1.0, (staff_at_record_number(r, fn, case) - base) / add),
+                             reached_fy=reached_n if reached_n <= 2040 else NOT_BY,
+                             years_late=(max(0, reached_n - due) if reached_n <= 2040 else None))
+            cases[case] = dict(added=add, growth_needed_pct=need_pct, record_pct=float(r[PACE_FIELD[case]]), by_number=by_number,
                                share_on_board_at_first_need=min(1.0, (staff_at_record_pace(r, fn, case) - base) / add),
                                reached_fy=reached if reached and reached <= 2040 else NOT_BY,
                                years_late=(max(0, reached - due) if reached and reached <= 2040 else None), years=years)
         c, s = cases['central'], cases['stress']
-        if c['years_late'] is None:
-            status = 'late: ' + NOT_BY
-        elif c['years_late'] > 0:
-            status = f"late by {c['years_late']} year" + ('s' if c['years_late'] != 1 else '')
-        elif s['years_late'] is None or s['years_late'] > 0 or c['growth_needed_pct'] > tight_share * c['record_pct']:
-            status = 'tight'
-        else:
-            status = 'on time'
+        status = _status(c['years_late'], s['years_late'], c['growth_needed_pct'], c['record_pct'], tight_share)
+        cn, sn = c['by_number'], s['by_number']
+        status_n = _status(cn['years_late'], sn['years_late'], cn['needed_a_year'], cn['record_a_year'], tight_share)
+        both = ('late under both readings' if _kind(status) == _kind(status_n) == 'late' else
+                'same under both readings' if _kind(status) == _kind(status_n) else 'depends on the reading')
         out[r['id']] = dict(agency=r['agency'], what=r['what'], base_staff=base, base_year=r['base_year'], first_fy=first,
-                            due_fy=due, first_need_at=float(r['first_need_at']), first_need_date=r['first_need_date'], due_basis=r['due_basis'], record_basis=r['record_basis'], status=status, cases=cases)
+                            due_fy=due, first_need_at=float(r['first_need_at']), first_need_date=r['first_need_date'], due_basis=r['due_basis'], record_basis=r['record_basis'], status=status,
+                            status_by_number=status_n, readings_agree=both, cases=cases)
     total = {y: sum(v['cases']['central']['years'][y]['plan'] - v['base_staff'] for v in out.values()) for y in YEARS}
     return dict(agencies=out, added_staff_central={y: total[y] for y in YEARS},
+                depends_on_reading=sorted(k for k, v in out.items() if v['readings_agree'] == 'depends on the reading'),
                 note='staff on board at the end of each fiscal year; the record pace is the agency\'s own best sustained net '
-                     'growth (central, stress) or its best single year held every year (favourable)')
+                     'growth (central, stress) or its best single year held every year (favourable). `status` reads the record as a '
+                     'percentage of the agency\'s size; `status_by_number` reads the same record as staff added a year')
 
 
 # ---------- Layer D, part 2: the change-load calendar ----------

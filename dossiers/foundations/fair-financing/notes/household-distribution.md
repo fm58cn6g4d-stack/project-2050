@@ -8,7 +8,7 @@ Fiscal context first: the booked plan still runs an overall federal deficit of a
 
 | Goal | Measure | Now |
 | --- | --- | --- |
-| B3 guardrail (`DEC-2026-12-01-06`; line at 3% since `DEC-2026-12-04-08`) | Working-age households without children in Q1-Q4 losing more than 3% of income, FY2030-39 average (goal: no more than 10% by FY2035, priced through R12) | **9.6%** (goal met; 38.1% lose at all; 18.1% lose more than 2%) |
+| B3 guardrail (`DEC-2026-12-01-06`; line at 3% since `DEC-2026-12-04-08`) | Working-age households without children in Q1-Q4 losing more than 3% of income, FY2030-39 average (goal: no more than 10% by FY2035; met on the 3% line, R12 priced on the old 2% line) | **9.6%** (goal met; 38.1% lose at all; 18.1% lose more than 2%) |
 | F2 (`DEC-2026-12-01-10`) | Every fifth below the top ahead in every year from FY2030 | **met: the thinnest is Q4 in FY2030 (+$133)** |
 | Each fifth, FY2030-39 average | $ a household a year | Q1 +$15,827, Q2 +$13,447, Q3 +$10,861, Q4 +$4,089, Q5 −$70,648 |
 

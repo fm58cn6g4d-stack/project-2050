@@ -11,20 +11,20 @@ Role: every risk to the plan in one table, sized against the debt goal, with its
 - **Sizes are computed, not typed.** "The scenario app" means the same what-if case as the app, so the two cannot disagree. The others roll a yearly cost into debt the way the cost line does: interest at the model's marginal rate, with GDP and interest rates unchanged.
 - **Sizes are for one risk at a time** unless a row under "Risks that fail together" says otherwise.
 - **No probabilities.** The project has no basis for them. Rows are ranked by size.
-- **Vintage.** Two rows (marked "stage G step 7 figures" in their source) use the settlement's own risk figures, which predate the December bookings. They are the best published sizes until those risks are re-run.
+- **Vintage.** Two rows (marked "stage G step 7 figures" in their source) use the settlement's own risk figures, which predate the December bookings. They are the best published sizes until those risks are re-run. Part 5 of the settlement gives the general fund's gap with each risk; these rows use the change, that gap less the settlement's own gap in the same year, since the settlement's own balance is already in the booked debt.
 
 ## By size against the debt goal
 
 | ID | Risk | FY2040 cost, $B | FY2040 debt, points | FY2056 debt, points | Sized from | Backup | Standing |
 | --- | --- | ---: | ---: | ---: | --- | --- | --- |
-| RSK-03 | The states' payment into the health plan and long-term care is struck down | +771 | +9.6 | +37.5 | the scenario app | "Hold harmless" and conditions on other federal money | named only |
+| RSK-03 | The states' payment into the health plan and long-term care is struck down | +771 | +9.6 | +37.5 | the scenario app | None decided: the general fund pays by default (G27 A); the fallbacks (the base rate, a smaller plan, long-term care back in Medicaid, cuts to other grants) are named in states-payment-recheck.md part 4, and the opt-in redesign (DEC-2026-12-04-09) lowers the chance of a ruling | named only |
 | RSK-07 | Interest rates run one point above CBO's path from FY2035 | +535 | +3.7 | +22.6 | the scenario app | The rate-shock watch: a projection, then a plan to Congress (5-budget-process.md 3.5) | named only |
-| RSK-04 | Revenue yields fall short together: the wage stack at the working elasticity and pre-2025 scores 10% low | +248 | +4.7 | +11.7 | the source's figures | None | none |
+| RSK-04 | Revenue yields fall short together: the wage stack at the working elasticity and pre-2025 scores 10% low | +254 | +4.8 | +13.5 | the source's figures | None | none |
 | RSK-01 | Health's budget cap (D2) misses: the national health budget's savings never arrive | +249 | +1.2 | +10.0 | the scenario app | The base rate steps up, by about 1.1 points to cover FY2040 (G13) | in the law |
 | RSK-06 | The VAT (S15) and its rebate (S16) are never enacted | +186 | +1.9 | +8.0 | the scenario app | The base rate rises to about 4.5% (memo G23) | named only |
 | RSK-05 | Employers pass on only half of their health savings as pay | +127 | +1.6 | +6.8 | the scenario app | None | none |
 | RSK-08 | Defense grows with the economy after FY2036 instead of staying flat in real terms | +42 | +0.2 | +6.2 | booked lines | None; review points in memo G10 | none |
-| RSK-02 | The wealth tax (HS2) is struck down | +104 | +2.2 | +4.3 | the source's figures | A deferral charge, then a surcharge, then the base rate (G13) | in the law |
+| RSK-02 | The wealth tax (HS2) is struck down | +110 | +2.3 | +6.1 | the source's figures | A deferral charge, then a surcharge, then the base rate (G13) | in the law |
 | RSK-09 | Too few care, health and construction workers in 2029-36 | not sized | not sized | not sized | not sized | Later starts | not yet written |
 | RSK-10 | The plan's own demand for workers and goods pushes up wages and prices in 2029-36 | not sized | not sized | not sized | not sized | A deferral list: starts that can slip a year with the least harm, ranked ahead of time | not yet written |
 | RSK-11 | Fixed-dollar promises lose value, or fixed tax thresholds reach more people than intended | not sized | not sized | not sized | not sized | Index what should be indexed; state the rest | not yet written |
@@ -36,16 +36,16 @@ Role: every risk to the plan in one table, sized against the debt goal, with its
 
 Several backups draw on the same room. The base rate is also the largest thing workers see in the take-home test (A2).
 
-| Lands on | Risks | Their FY2056 debt, points, if the backup did not exist |
+A risk with no backup is listed under "nowhere: no backup", with where its cost falls.
+
+| Lands on | Risks | Their FY2056 debt, points, before any backup |
 | --- | --- | --- |
-| base rate | RSK-01 (+10.0), RSK-02 (+4.3), RSK-06 (+8.0) | +22.3 for the sized rows |
-| general fund | RSK-08 (+6.2), RSK-12 (not sized) | +6.2 for the sized rows |
+| base rate | RSK-01 (+10.0), RSK-02 (+6.1), RSK-06 (+8.0) | +24.1 for the sized rows |
+| nowhere: no backup | RSK-04 (+13.5), RSK-05 (+6.8; cost falls on general fund, Social Security and A2 at once), RSK-08 (+6.2; cost falls on general fund) | +26.5 for the sized rows |
+| general fund | RSK-03 (+37.5), RSK-12 (not sized) | +37.5 for the sized rows |
 | later starts | RSK-09 (not sized), RSK-10 (not sized) | not sized |
 | a later Congress | RSK-07 (+22.6) | +22.6 for the sized rows |
-| general fund, Social Security and A2 at once | RSK-05 (+6.8) | +6.8 for the sized rows |
 | households or revenue, row by row | RSK-11 (not sized) | not sized |
-| nowhere: no backup | RSK-04 (+11.7) | +11.7 for the sized rows |
-| see the re-check | RSK-03 (+37.5) | +37.5 for the sized rows |
 
 ## Risks that fail together
 
@@ -54,7 +54,7 @@ Rows that share a cause. The sum is the sized rows added up; it leaves out any i
 | Group | The risks | FY2056 debt, points | Not yet sized |
 | --- | --- | ---: | --- |
 | RSK-07, RSK-09, RSK-10, RSK-12 | Interest rates run one point above CBO's path from FY2035<br>Too few care, health and construction workers in 2029-36<br>The plan's own demand for workers and goods pushes up wages and prices in 2029-36<br>The VAT and the carbon fee raise the price level when they start, which raises indexed benefits | +22.6 | RSK-09, RSK-10, RSK-12 |
-| RSK-01, RSK-02 | Health's budget cap (D2) misses: the national health budget's savings never arrive<br>The wealth tax (HS2) is struck down | +14.3 | — |
+| RSK-01, RSK-02 | Health's budget cap (D2) misses: the national health budget's savings never arrive<br>The wealth tax (HS2) is struck down | +16.1 | — |
 
 ## Each risk in full
 
@@ -74,7 +74,7 @@ Rows that share a cause. The sum is the sized rows added up; it leaves out any i
 
 - **Kind:** legal.
 - **What rests on it:** HS2; the health fund; the debt goal.
-- **Size on the whole budget:** +$104B in FY2040; debt +2.2 points in FY2040 and +4.3 points in FY2056 (to about 117.8% of GDP). Source: dossiers/foundations/fair-financing/2-settlement.md part 5 (net of the stack cap; stage G step 7 figures).
+- **Size on the whole budget:** +$110B in FY2040; debt +2.3 points in FY2040 and +6.1 points in FY2056 (to about 119.6% of GDP). Source: dossiers/foundations/fair-financing/2-settlement.md part 5, the change: its gap with the risk (104.0, 109.3, 5.2) less the settlement's own gap (−6.0, −26.4, −205.4, part 4) (net of the stack cap; stage G step 7 figures).
 - **For households:** The last step of its backup is the base rate (+0.46 point), which cuts A2's largest item.
 - **Fails together with:** RSK-01.
 - **Early sign:** A federal court ruling on whether the tax must be apportioned among the states.
@@ -89,7 +89,7 @@ Rows that share a cause. The sum is the sized rows added up; it leaves out any i
 - **For households:** None directly; a replacement source would reach households.
 - **Fails together with:** none named.
 - **Early sign:** A state files suit, or a court rules on the payment or its offset.
-- **Backup plan:** "Hold harmless" and conditions on other federal money. **Standing:** named only. **Lands on:** see the re-check.
+- **Backup plan:** None decided: the general fund pays by default (G27 A); the fallbacks (the base rate, a smaller plan, long-term care back in Medicaid, cuts to other grants) are named in states-payment-recheck.md part 4, and the opt-in redesign (DEC-2026-12-04-09) lowers the chance of a ruling. **Standing:** named only. **Lands on:** general fund.
 - **Scenario-app case:** `states`.
 - **Home:** `dossiers/care/8-change-our-minds.md`.
 
@@ -97,7 +97,7 @@ Rows that share a cause. The sum is the sized rows added up; it leaves out any i
 
 - **Kind:** revenue yield.
 - **What rests on it:** The settlement's revenue lines; the debt goal.
-- **Size on the whole budget:** +$248B in FY2040; debt +4.7 points in FY2040 and +11.7 points in FY2056 (to about 125.2% of GDP). Source: dossiers/foundations/fair-financing/2-settlement.md part 5 (review F-2; stage G step 7 figures).
+- **Size on the whole budget:** +$254B in FY2040; debt +4.8 points in FY2040 and +13.5 points in FY2056 (to about 127.0% of GDP). Source: dossiers/foundations/fair-financing/2-settlement.md part 5, the change: its gap with the risk (248.2, 285.3, 271.0) less the settlement's own gap (−6.0, −26.4, −205.4, part 4) (review F-2; stage G step 7 figures).
 - **For households:** None unless a replacement source is chosen.
 - **Fails together with:** none named.
 - **Early sign:** Receipts by source against the scores, in the Monthly Treasury Statement.
@@ -112,7 +112,7 @@ Rows that share a cause. The sum is the sized rows added up; it leaves out any i
 - **For households:** A2's nearest published view falls from 82.2% to 79.6%; A2 itself at half pass-through is not yet produced (small fix 7).
 - **Fails together with:** none named.
 - **Early sign:** Wages against benefit costs in the BLS Employment Cost Index as groups join the plan.
-- **Backup plan:** None. **Standing:** none. **Lands on:** general fund, Social Security and A2 at once.
+- **Backup plan:** None. **Standing:** none. **Cost falls on:** general fund, Social Security and A2 at once.
 - **Scenario-app case:** `passthrough`.
 - **Home:** `dossiers/foundations/fair-financing/notes/take-home-views.md`.
 
@@ -148,7 +148,7 @@ Rows that share a cause. The sum is the sized rows added up; it leaves out any i
 - **For households:** None.
 - **Fails together with:** none named.
 - **Early sign:** Defense appropriations against the booked path.
-- **Backup plan:** None; review points in memo G10. **Standing:** none. **Lands on:** general fund.
+- **Backup plan:** None; review points in memo G10. **Standing:** none. **Cost falls on:** general fund.
 - **Home:** `dossiers/foundations/fair-financing/2-settlement.md`.
 
 ### RSK-09. Too few care, health and construction workers in 2029-36

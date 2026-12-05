@@ -360,7 +360,7 @@ def money(v):
 
 
 B3_GROUP = 'Working-age, no children (workers without children)'
-B3_GOAL = 'no more than 10% by FY2035, priced through R12'
+B3_GOAL = 'no more than 10% by FY2035; met on the 3% line, R12 priced on the old 2% line'
 # B3's line: a household in the B3 group counts against the goal if it loses more than this share of its expanded cash
 # income. 2% until December 4, 2026; Espen moved it to 3% (DEC-2026-12-04-08: "move B3's line to 3%"). The 2% reading
 # stays in the tables beside it, as a measure, not the goal.

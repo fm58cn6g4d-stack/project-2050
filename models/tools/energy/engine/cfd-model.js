@@ -175,7 +175,7 @@ const CFD = (() => {
   function dispatch0(S, G, P, w, y) {
     const windE = S.windE, solE = S.solE, nucE = S.nuc * w.cf.nuc * 8.76;
     const storE = S.storE || S.stor * 4, dur = storE / S.stor, storShift = storE * 0.365, stC = Math.min(0.85, 0.6 + 0.05 * (dur - 4)); // TWh/yr shifted; longer batteries shift more and count for more at the peak
-    const vs = (windE + solE) / G, thr = 0.42 + w.pmCurt * (S.phi || 0) + w.gpCurt * (S.gp || 0) + w.gsCurt * (S.gs || 0) + Math.min(Math.min(0.2, 0.13 * dur / 4), 3 * storShift / G);
+    const vs = (windE + solE) / G, thr = (w.curtThr != null ? w.curtThr : 0.42) + w.pmCurt * (S.phi || 0) + w.gpCurt * (S.gp || 0) + w.gsCurt * (S.gs || 0) + Math.min(Math.min(0.2, 0.13 * dur / 4), 3 * storShift / G);
     const curt = clamp(w.curtSlope * (vs - thr), 0, 0.5);
     const vre = (windE + solE) * (1 - curt);
     const R = Math.max(0, G - nucE - (w.hydroOther + (S.hyd || 0)) - vre), avg = R / 8.76;
@@ -227,6 +227,7 @@ const CFD = (() => {
     const soft = (std, mkt) => std <= 0 ? mkt : Math.min(0.99, std + w.stdSoft * Math.log(1 + Math.exp((mkt - std) / w.stdSoft))); // carmakers differ: some are held up by the standard even when the average is above it
     let hiT = 0, saf = 0, sLag1 = null, sLag2 = null, infra = 0, ldvScale = null, evAsc = null, trkE = 0.005, hp = 0, lowT = 0, indEff = 0, bEff = 0, capNew = 0, fomBase = null, avg0 = null, retailAdj = 0;
     const ccsS = { gasproc: 0, ammonia: 0, cement: 0, steel: 0, refH2: 0 };
+    let txQ0 = null, txPull = null, icB0 = null; const grid0 = () => w.gridBase + w.gridPerPt * w.txBase; // M4 (option 2): the 2026 backlog reference and the last year's pull, for demand-responsive transmission
     let KC = null, KN = null, nucCum = 1, wave = 0, tx = null, PS = null, PW = null, KS = null, KW = null, bld = { want: 0, ready: 0, grid: 0, industry: 0, built: 0, tx: 0 }, credNext = 0, crTrig = null, load0 = 0, powerPrev = 9999, windElig = [], credCost = 0, price = 0, missedPrev = false, frozen = false, ratchetYears = 0, cumAb = 0, e2029 = null, elecLoadPrev = 0, dElast = 0;
     const rows = [];
     let cesBase = null; const clampT = yy => { const c = pol.ces, b = cesBase === null ? 0.45 : cesBase; if (c.year2 && yy > c.year) return yy >= c.year2 ? c.target2 : c.target + (c.target2 - c.target) * (yy - c.year) / (c.year2 - c.year); return yy >= c.year ? c.target : b + (c.target - b) * (yy - (c.start - 1)) / (c.year - (c.start - 1)); };
@@ -242,7 +243,8 @@ const CFD = (() => {
       const dRes = retailAdj, eRes = w.elecRes + dRes, eCom = w.elecCom + dRes, eInd = w.elecInd + dRes; // cents/kWh
 
       const credPower = credNext;
-      const phi = pol.permitYear ? clamp((y - pol.permitYear) / 4, 0, 1) : 0; S.phi = phi; S.gp = pol.grid ? clamp((y - 2031) / 6, 0, 1) : 0; S.gs = pol.gridStatute ? clamp((y - 2030) / 4, 0, 1) : 0; S.q45End = pol.credits ? 2045 : 2035; // current law: construction must start by end-2032, so plants online by about 2035; the credit bill extends it ten years
+      // M4 (BAAJA paths): permitPath, a year-by-year share of the permitting law's full effect, overrides the four-year ramp from permitYear; gridStart and gridRamp move the grid program's start (default 2031 over six years)
+      const phi = pol.permitPath ? clamp(pol.permitPath(y), 0, 1) : pol.permitYear ? clamp((y - pol.permitYear) / 4, 0, 1) : 0; S.phi = phi; S.gp = pol.grid ? (pol.gridLines ? clamp((y - (pol.gridLines - 1)) / 3, 0, 1) : clamp((y - (pol.gridStart || 2031)) / (pol.gridRamp || 6), 0, 1)) : 0; S.gs = pol.gridStatute ? clamp((y - 2030) / 4, 0, 1) : 0; S.q45End = pol.credits ? 2045 : 2035; // current law: construction must start by end-2032, so plants online by about 2035; the credit bill extends it ten years
       const crOn = pol.credits && y >= 2030, cy = y - (2030 + w.crYears), crCons = !crOn ? 0 : cy < 0 ? 1 : cy === 0 ? 0.75 : cy === 1 ? 0.5 : 0, // consumer credits: ten years, then 75% and 50%
          crPow = crOn && (y < 2032 || powerPrev > w.crPowerTrigger); // IRA phase-out: power CO2 at 25% of 2022
       const erode = Math.pow(1.025, -(y - 2029)); credCost = 0;
@@ -327,7 +329,10 @@ const CFD = (() => {
       const elecLoad = evKWh + trkTWh + hpTWh + ltTWh;
       dElast += 0.3 * ((1 - Math.pow(Math.max(0.5, (13.2 + dRes) / 13.2), w.elecElast)) - dElast);
       if (y === Y0) load0 = elecLoad;
-      const G = w.gen2025 * Math.pow(1 + w.loadGrowth, n) * (1 - dElast) + (elecLoad - load0) * 1.05;
+      // M4 (demand response): dcLoad, a table of data-center use by year (TWh), added on top of the base growth (the demand world then sets
+      // loadGrowth to growth without data centers or electrification); dcElast lets data-center use answer the retail price like other load
+      const dcAt = yy => w.dcLoad ? (w.dcLoad[String(Math.min(yy, 2050))] || 0) : 0, dcAdd = (dcAt(y) - dcAt(Y0)) * (1 - (w.dcElast != null ? dElast * w.dcElast / w.elecElast : 0));
+      const G = w.gen2025 * Math.pow(1 + w.loadGrowth, n) * (1 - dElast) + (elecLoad - load0) * 1.05 + dcAdd;
       const L = w.ldes, h2Cr = pol.credits && y >= 2030 ? w.h2.cr * (y <= 2040 ? 1 : clamp((2045 - y) / 5, 0, 1)) : 0; // restored hydrogen credit: ten years of output for plants started in the 2030s
       S.ldesRte = L.rte0 + (L.rte1 - L.rte0) * clamp((y - 2025) / 10, 0, 1);
       S.h2 = y >= 2032 ? { mm: (w.h2.p30 * Math.pow(w.h2.p50 / w.h2.p30, clamp((y - 2030) / 20, 0, 1)) - h2Cr) / 0.134, mt: w.h2.s32 + (w.h2.s50 - w.h2.s32) * (y - 2032) / 18 } : null;
@@ -459,7 +464,11 @@ const CFD = (() => {
           elig = live.filter(c => c.q45 && y + 1 < c.on + 12).reduce((a, c) => a + c.done.coal + c.done.gas, 0);
         S.q45R = tot > 0 ? w.q45 * elig / tot : 0; retroElig = elig; }
       // energy need next year and economic displacement of running fossil plant
-      const need = Math.max(0, w.gen2025 * Math.pow(1 + w.loadGrowth, nn) - w.gen2025 * Math.pow(1 + w.loadGrowth, n)) + Math.max(0, elecLoad - elecLoadPrev) + ret * dx.coalCF * 8.76 * 0.5;
+      // needLoad: new electricity use next year (base growth, the engine's vehicles and heat pumps, data centers); need adds the
+      // generation that replaces retiring coal. 0.2.3: the transmission response's load pressure reads needLoad only (Codex on #595)
+      const needLoad = Math.max(0, w.gen2025 * Math.pow(1 + w.loadGrowth, nn) - w.gen2025 * Math.pow(1 + w.loadGrowth, n)) + Math.max(0, elecLoad - elecLoadPrev)
+        + Math.max(0, dcAt(y + 1) - dcAt(y)); // M4 (demand response): data-center growth needs new supply like other load
+      const need = needLoad + ret * dx.coalCF * 8.76 * 0.5;
       elecLoadPrev = elecLoad;
       const sc = 9, ws = [Math.exp(-effS / sc), Math.exp(-effW / sc), Math.exp(-effCC / sc), Math.exp(-effCCS / sc), y + 1 >= w.firmStart.nuc ? Math.exp(-effN / sc) : 0], wsum = ws.reduce((a, b) => a + b, 0);
       // displacement: running fossil output that a new plant would undercut, tranche by tranche (coal first once the fee bites)
@@ -473,16 +482,46 @@ const CFD = (() => {
       const wantS = Math.max(nn <= 2 ? w.pipeline.solar : w.floor.solar * pmF, (need * ws[0] / wsum + dS) / (w.cf.newSolar * 8.76));
       const wantW = Math.max(nn <= 2 ? w.pipeline.wind : w.floor.wind * pmF, (need * ws[1] / wsum + dWd) / (w.cf.newWind * 8.76));
       // what can actually be built: mature projects, industry capacity, grid access
-      const gp = pol.grid ? clamp((y + 1 - 2029) / 3, 0, 1) : 0;
-      tx += w.txLag * (w.txBase + w.pmTx * phi + (crNext ? w.crTx : 0) + (Pe > 1 ? w.feeTx : 0) + w.gpTx * gp + w.gsTx * (S.gs || 0) - tx);
-      const T = w.icTime - w.pmIc * phi, at = w.attr - w.pmAttr * phi;
-      const readyS = PS / T * (1 - at), readyW = PW / T * (1 - at);
+      const gp = pol.grid ? clamp((y + 1 - (pol.gridStart ? pol.gridStart - 1 : 2029)) / 3, 0, 1) : 0; // M4 (BAAJA paths): gridStart, when set, also moves the builder's transmission ramp (default from 2029 over three years)
+      // 0.2.1 (gridLines): the year the builder's first new lines carry power (the delivery model's line_arrival). When set, the builder's
+      // transmission growth (gpTx) and its curtailment relief (gpCurt, above) start with those lines, a third in that year and all of it two
+      // years on; its connection access in existing rights-of-way (gpRecon: reconductoring and upgrades) still starts with the builder.
+      const gpL = pol.grid && pol.gridLines ? clamp((y + 1 - (pol.gridLines - 1)) / 3, 0, 1) : gp;
+      // M4 (option 2, txDemand): demand-responsive transmission. Without it, the permitting law adds a fixed pmTx points to the growth target.
+      // With it, the law's addition is a response to four pressures, normalized to about 1 at a strong signal: the backlog of wind and solar
+      // waiting for connection (years of connections, against its first-year level), curtailment above 2%, electricity growth above 1% a year (new use only, not generation replacing retired coal: 0.2.3),
+      // and the clean standard's shadow price against its cap. The response's ceiling grows with the law's strength (r0 without it, r1 at full
+      // strength); growth is then capped by a line-mile ceiling by year (capTx, points of growth, the delivery model's record and line crews).
+      let txAdd = w.pmTx * phi;
+      if (w.txDemand) { const D = w.txDemand, backlog = (PS + PW) / Math.max(1, bld.grid || w.gridBase + w.gridPerPt * tx);
+        if (txQ0 === null) txQ0 = backlog;
+        const pq = Math.max(0, backlog / txQ0 - 1), pc = Math.max(0, d.curtNet - 0.02) / 0.05, pl = Math.max(0, 100 * needLoad / G - 1), ps = pol.ces ? (S.cesL || 0) / w.cesAcp : 0;
+        txPull = { q: pq, c: pc, l: pl, s: ps, all: D.wq * pq + D.wc * pc + D.wl * pl + D.ws * ps };
+        txAdd = (D.r0 + (D.r1 - D.r0) * phi) * (1 - Math.exp(-txPull.all)); }
+      tx += w.txLag * (w.txBase + txAdd + (crNext ? w.crTx : 0) + (Pe > 1 ? w.feeTx : 0) + w.gpTx * gpL + w.gsTx * (S.gs || 0) - tx);
+      if (w.txDemand && w.txDemand.capTx) { const c = w.txDemand.capTx[String(y + 1)]; if (c != null) tx = Math.min(tx, c); }
+      let T = w.icTime - w.pmIc * phi; const at = w.attr - w.pmAttr * phi;
+      // M4 (demand response): icCong, interconnection studies slow as the queue grows against the grid's yearly connections (LBNL: 22 months
+      // in 2008, 36 in 2015, 61 in 2025 as the queue grew); BAAJA's automated studies (sec. 2110) cut the slowdown by kPhi at full strength
+      if (w.icCong) { const C = w.icCong, b = (PS + PW) / Math.max(1, bld.grid || grid0());
+        if (icB0 === null) icB0 = b;
+        T *= Math.min(C.max, 1 + C.k * (1 - C.kPhi * phi) * Math.max(0, b / icB0 - 1)); }
+      // 0.2.1 (siteShare): the share of otherwise-ready projects that can find a site, by year. The engine's attrition (attr, from LBNL's
+      // developer survey) already holds today's siting losses, so the table acts on the pool of ready projects relative to its first year:
+      // siting reform lets more of the queue reach construction. It does not scale the build ceiling (crews and equipment move to the
+      // projects that have sites).
+      const sT = w.siteShare, sK = sT ? Object.keys(sT).map(Number).sort((a, b) => a - b) : null, sAt = yy => sT[String(Math.max(sK[0], Math.min(yy, sK[sK.length - 1])))],
+        site = sT ? sAt(y + 1) / sAt(sK[0]) : 1;
+      const readyS = PS / T * (1 - at) * site, readyW = PW / T * (1 - at) * site;
       const grid = w.gridBase + w.gridPerPt * tx + w.gridRetire * ret + w.gpRecon * gp;
       // scarce grid connections are shared in proportion to the energy each technology would deliver; unused share passes to the other
       const eW = wantW * w.cf.newWind, eS = wantS * w.cf.newSolar;
       let mW = Math.min(wantW, readyW, KW, grid * eW / (eW + eS)), mS = Math.min(wantS, readyS, KS, grid - mW);
       mW = Math.min(wantW, readyW, KW, grid - mS);
-      bld = { want: wantS + wantW, ready: readyS + readyW, grid, industry: KS + KW, built: mS + mW, tx };
+      // M4 (demand response): vreCap, the most wind and solar that can be connected in a year (GW, by year): what equipment supply and the
+      // workforce support (demand_response.csv). Both shrink in proportion.
+      if (w.vreCap) { const cap = w.vreCap[String(y + 1)]; if (cap != null && mS + mW > cap) { const f = cap / (mS + mW); mS *= f; mW *= f; } }
+      bld = { want: wantS + wantW, ready: readyS + readyW, grid, industry: KS + KW, built: mS + mW, tx, pull: txPull };
       PS += wantS * 1.2 / (1 - at) - mS / (1 - at) - w.withdraw * PS; PW += wantW * 1.2 / (1 - at) - mW / (1 - at) - w.withdraw * PW;
       PS = Math.max(0, PS); PW = Math.max(0, PW);
       const kg = crNext ? w.crK : 0, gk = (m, K, g) => K * (1 + (m / K > 0.85 ? g + kg : m / K < 0.6 ? -w.kShrink : 0));
@@ -514,8 +553,11 @@ const CFD = (() => {
       S.ldes += mL;
       const durN = y + 1 <= 2038 ? 4 + (w.storDur38 - 4) * clamp((y + 1 - 2028) / 10, 0, 1) : w.storDur38 + (w.storDurEnd - w.storDur38) * (y + 1 - 2038) / 12, durF0 = 0.28 + 0.72 * durN / 4, durF = 0.28 + 0.72 * durN / 4 * (1 - w.storChem * clamp((y + 1 - 2030) / 10, 0, 1)), // new chemistries cut the cost of the energy part below NREL's lithium-ion path
          stCN = Math.min(0.85, 0.6 + 0.05 * (durN - 4)); // new batteries get longer; cost per kW rises with the energy added
-      let mSt = mS * 0.35 * durF0 / durF, mCT = 0; // the same spending buys more storage when it is cheaper
-      const peakN = (G * (1 + w.loadGrowth)) / 8.76 * 1.5, credS2 = clamp(0.35 - 1.2 * d.solShare, 0.04, 0.35);
+      // M4 (demand response): stCurt, storage built with solar rises when wind and solar output is wasted (above c0, a times each 5 points, to max)
+      const stR = w.stCurt ? Math.min(w.stCurt.max, 0.35 * (1 + w.stCurt.a * Math.max(0, d.curtNet - w.stCurt.c0) / 0.05)) : 0.35;
+      let mSt = mS * stR * durF0 / durF, mCT = 0; // the same spending buys more storage when it is cheaper
+      // 0.2.1: with dcLoad, next year's peak counts next year's data-center growth too (it is not in loadGrowth), so firm capacity is planned for the load that is coming
+      const peakN = (G * (1 + w.loadGrowth) + (w.dcLoad ? Math.max(0, dcAt(y + 1) - dcAt(y)) : 0)) / 8.76 * 1.5, credS2 = clamp(0.35 - 1.2 * d.solShare, 0.04, 0.35);
       const firmN = S.nuc * w.cf.nuc + (w.hydroOther + (S.hyd || 0)) / 8.76 + S.coal * 0.8 + S.cc * 0.87 + S.ct * 0.9 + S.ccs * 0.85 + (S.coalR || 0) * 0.8 + (S.gasR || 0) * 0.87 + S.wind * 0.12 + S.solar * credS2 + S.stor * d.stC + mSt * stCN + S.ldes * 0.9;
       const short = Math.max(0, peakN * 1.13 - firmN);
       if (short > 0) { const kCT = (w.capex.ct * w.fcr + w.fom.ct + 0.08 * 8.76 * Pe * 10.5 * EF.gas) / 0.9, kSt = (cSt * durF * w.fcr + w.fom.stor) / stCN, sh = logistic((kSt - kCT) / 12); mCT = Math.min(short * sh / 0.9, Math.max(0, gasK - mCC)); mSt += (short - mCT * 0.9) / stCN; } // turbines beyond the supply limit are replaced by storage
@@ -528,7 +570,8 @@ const CFD = (() => {
       credNext = (mS * cS0 * crItcF + (mSt * cSt0 * durF + mL * lCx) * crItcS) / 1000;
       if (crNext) windElig.push({ twh: mW * w.cf.newWind * 8.76, end: y + 11, f: crC });
       if (pol.nuclear && y + 1 >= 2030) credNext += mN * nucCx * w.npItc / 1000 + (y + 1 < 2040 ? w.npFusion + 1 : 0); // reactor credit, fusion R&D, hydro support ($1bn/yr ASSUMED)
-      if (pol.grid && y + 1 >= 2030 && y + 1 < 2040) credNext += w.gpCost;
+      // 0.2.2 (Codex on #588): with gridStart set, the builder's spending runs ten years from its start, as its construction does; without it, 2030-39 as before
+      if (pol.grid && y + 1 >= (pol.gridStart || 2030) && y + 1 < (pol.gridStart || 2030) + 10) credNext += w.gpCost;
       if (crNext) credNext += 9 * crC; // transmission investment credit: 30% of about $30bn a year (ASSUMED)
       credNext += windElig.filter(c => c.end > y + 1).reduce((a, c) => a + c.twh * (c.f === undefined ? 1 : c.f), 0) * w.crPtc / 1000;
       powerPrev = power; retailAdj = retailNext;

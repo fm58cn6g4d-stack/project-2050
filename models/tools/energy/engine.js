@@ -10,10 +10,11 @@ const path = tbl => tbl ? (y => tbl[String(y)] != null ? tbl[String(y)] : 0) : n
 const KEEP = ['year', 'price', 'power', 'transport', 'ldv', 'industry', 'buildings', 'energy', 'process', 'methane', 'n2o', 'hfc', 'ghgNet',
   'below2005', 'ghgBelow2005', 'rev', 'gross', 'credits', 'methanePrice', 'cleanShare', 'cesPrice', 'cesAcp', 'evShare', 'hp', 'pop',
   'retail', 'wholesale', 'elecDelta', 'feeHeat', 'stored', 'G', 'gen', 'cap', 'retroCoal', 'retroGas', 'retroCapt', 'retroQ45', 'retroStarted', 'q45Other'];
-const slim = rows => rows.map(r => Object.fromEntries(KEEP.map(k => [k, r[k]])));
+const slim = rows => rows.map(r => Object.fromEntries(KEEP.concat(cfg.keep || []).map(k => [k, r[k]])));  // cfg.keep: extra row fields a caller asks for (the BAAJA paths read `build`)
 function polOf(c) {
   const p = JSON.parse(JSON.stringify(c.policy || {}));
   if (p.roadPath) p.roadPath = path(p.roadPath);
+  if (p.permitPath) p.permitPath = path(p.permitPath);
   if (p.methaneFee && p.methaneFee.path) p.methaneFee.path = path(p.methaneFee.path);
   return p;
 }
