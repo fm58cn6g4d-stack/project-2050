@@ -16,22 +16,21 @@ Updated December 4, 2026 by the Claude lead `session_01UQzgBtFxuPjroTM9A3Dphh` (
 
 #### State
 - **Whole budget, unchanged:** FY2040 overall deficit $2,303.8B (4.25% of GDP); public debt 116.0% of GDP in FY2040 and 113.5% in FY2056, against the goal of under 100% (`DEC-2026-12-03-01`). B3 is 9.6% on the 3% line.
-- Merged December 4 evening, one at a time: #583 to #590. Decisions on main through `DEC-2026-12-04-51`.
-- **Active sessions** (5 at once, `DEC-2026-12-04-05`): the lead; the reviewer `session_01UQzgBtpJajrmLHgMpFooya`; the Opus worker `session_01UQzgBuAworov7WweEYWCGi` (the combined energy PR, then MOD-delivery on the demand world, `-49`); fast checks `session_01UQzgBvScAq4MsUdvvVKAHL` (the fast path, then `claude/booking-speed`); TANF and democracy `session_01UQzgBtN42Xw9GyWDVnyKdq` (`claude/democracy-act-2029` waiting). All report to the lead.
+- Merged December 4-5, one at a time: #583 to #591. #591 is the fast check path: PRs that touch no model, and decision rounds, check in about 13 s; the full checks run on main after every merge. Decisions on main through `DEC-2026-12-04-51`.
+- **Active sessions** (5 at once, `DEC-2026-12-04-05`): the lead; the reviewer `session_01UQzgBtpJajrmLHgMpFooya`; the Opus worker `session_01UQzgBuAworov7WweEYWCGi` (the combined energy PR, then MOD-delivery on the demand world, `-49`); fast checks `session_01UQzgBvScAq4MsUdvvVKAHL` (`claude/booking-speed`: the household tables built once, identical outputs; then `claude/main-checks-alert`); TANF and democracy `session_01UQzgBtN42Xw9GyWDVnyKdq` (`claude/democracy-act-2029` in review); delivery demand run `session_01UQzgBtTfNCtpWujED9FBLp` (`claude/delivery-demand-world`, `DEC-2026-12-04-49`). The Opus worker is retiring near its context limit after pushing the combined energy branch. All report to the lead.
 - Scheduled: the lead's safety net (send_later, re-armed every two to three hours); the reviewer's task `trig_01AyXy5gNqCupPB8ScPQeVmi`.
 
 #### Merge line (one at a time; the lead sends "go")
-1. **`claude/fast-checks`** (tier 3; Espen's label). PRs that touch no model run quick checks in about 13 s; decision rounds included.
-2. **`claude/democracy-act-2029`** (0d6fa86): the democracy act's working enactment in 2029 (`DEC-2026-12-04-45`).
-3. **This board PR.**
-4. **The combined energy PR** (`claude/energy-tx-demand` with `claude/fable-energy-review` merged in): MOD-energy 0.2.2, the demand world, Fable's fixes (2035 central 73%, range 64-79%), the builder's spending following gridStart (Codex on #588). Notes cite `DEC-2026-12-04-46`/`-47`.
-5. **Fable 2b's stack**, prepared locally by the lead with main merged and its edits made: `claude/fable-2b-risk-register` (RSK-07 named only; template line moved), then `claude/fable-2b-process` (tier 3: the December 4 decisions in the rules tables; Espen's goal thresholds `-36` in the gate with tests; B3 at 3% and pass-or-fail; SS-2 to SS-5 labeled decided, MOD-budget 0.16.3, no figure moved), then `claude/fable-2b-stage5` with `claude/fable-2b-indexation` (B3 met on the one-screen page).
+1. **`claude/democracy-act-2029`** (0d6fa86): the democracy act's working enactment in 2029 (`DEC-2026-12-04-45`).
+2. **This board PR.**
+3. **The combined energy PR** (the lead opens and shepherds it) (`claude/energy-tx-demand` with `claude/fable-energy-review` merged in): MOD-energy 0.2.2, the demand world, Fable's fixes (2035 central 73%, range 64-79%), the builder's spending following gridStart (Codex on #588). Notes cite `DEC-2026-12-04-46`/`-47`.
+4. **Fable 2b's stack**, prepared by the lead with main merged, its edits made and full checks passing (pushed, no PRs): `claude/fable-2b-risk-register` (RSK-07 named only; template line moved), then `claude/fable-2b-process` (tier 3: the December 4 decisions in the rules tables; Espen's goal thresholds `-36` in the gate with tests; B3 at 3% and pass-or-fail; SS-2 to SS-5 labeled decided, MOD-budget 0.16.3, no figure moved), then `claude/fable-2b-stage5` with `claude/fable-2b-indexation` (B3 met on the one-screen page).
 
 #### Next, in order
 1. Clear the merge line above.
 2. **R07-R17 as 2-3 complete debt packages**, each under 100% of GDP by FY2056, with the margin (`DEC-2026-12-04-27`). They carry the costs decided but not booked: the #577 date changes (`-15` to `-25`), state enforcement partners (`-37`), early care supply (`-39`), the care visa at 75,000 (`-16`), the states' 10% share (about $77B FY2040), the holdout LTC gap (`-12`), the IRS per-mile move, the LTC transfer to January 2036 (`-50`), and the builder timing fix with financing following outcome timing (`-48`).
 3. **Return to long-term care timing** with Espen once everything else open is through (`DEC-2026-12-04-50`).
-4. Outside-review packets (`-28`); the decision log split by month and the L1/L2/L3 table (`-29`, after the queue); ranges beside headlines (after the risk register merges); the public brief.
+4. Outside-review packets (`-28`, held for later at Espen's word); the decision log split by month and the L1/L2/L3 table (`-29`, after the queue); ranges beside headlines (after the risk register merges); the public brief.
 5. Booking-check speed (`claude/booking-speed`): the household tables built once per run; then parallel booking checks once `run-all.sh`'s branches merge.
 
 #### Owed
@@ -39,6 +38,7 @@ Updated December 4, 2026 by the Claude lead `session_01UQzgBtFxuPjroTM9A3Dphh` (
 - Library: a source block for the TANF memo's new sources (CRS R48827, ACF 2025 releases, the 2026 proposed rule), marked "not yet in the register" in `dossiers/work/memos/tanf-participation-rates.md`.
 - MOD-delivery: the change event quoting democratic-renewal `5-delivery.md`'s old "spring 2030" line moves with the `-49` branch.
 - `dossiers/clean-power/6-cost.md` lines 43 and 167 describe the carbon fee's old start; the fee starts January 2031 (`DEC-2026-12-02-05`). Fold into the next clean-power booking review.
+- Add "check the latest main-checks run" to every safety-net check-in until `claude/main-checks-alert` merges.
 - Espen's decision page (artifact, db-backed): https://claude.ai/artifact/77S1MYLsFwgrLssbVd5Cvg; reuse it with a new section at the top.
 
 **Former standing sessions** (the most recent; earlier ones are in this file's Git history):
