@@ -71,7 +71,7 @@ Shares are of the line (or of the named component, year by year). "Assumption" m
 | LAB-9; LAB-8; LAB-4.09 | 485-2728 AmeriCorps operating expenses, mandatory part; 016-0174 Training and employment services (D for LAB-8, M for LAB-4.09) | 6-cost.md; assumption for LAB-4.09's grant | LAB-9's education award (National Service Trust) is not split |
 | LAB-10 participation; AI-4 | 016-0174 mandatory; 016-0326 mandatory | recovery-adoption.json (DOL-led); assumption for AI-4 | None |
 | LAB-1, LAB-3, LAB-5 | — | — | LAB-1: CBO's net indirect effect of the wage floor, booked as other mandatory spending since `DEC-2026-12-01-28` (it was discretionary), with no split by account; LAB-3: enforcement across NLRB, WHD, OSHA, BLS, no split; LAB-5: a refundable payroll credit booked as an outlay, not yet split (`DEC-2026-12-02-03`) |
-| Paid leave (FAM-3) | `NEW-PAID-LEAVE-FUND` (SSA: assumption); receipts to payroll | provisions.csv P1 | None |
+| Paid leave (FAM-3) | `NEW-PAID-LEAVE-FUND` (SSA, FAM-3.08, confirmed by `DEC-2026-12-01-26`); receipts to payroll | provisions.csv P1 | None |
 
 ### Home (`dossiers/home/`)
 
@@ -152,7 +152,7 @@ Provisions with no booked line, or no account home:
 4. **No account home in the booking's own data:** the matched gross-up's parts, the education fund's gross grants by program, Moving America's packages by account, and HLT-7's status-rule parts are computed by the models but not saved. Saving them would allocate about $300B more a year with no new judgment.
 5. **Multi-agency lines with no split:** HLT-4's safety-net items and training money, IMM-1's eligibility table, NSC-10, CLI-5, CLI-7's extreme-heat piece (D6), CLI-11, LAB-1, CAP-8, the rest of DEM-1, the defense settlement lines and the development programs. R24.3c (below) gives each its sourced reason. Each owning dossier's next cost revision could give component paths.
 6. **Defense** (S07, S08): a topline rule; no account split exists to allocate.
-7. **Agency assumptions to confirm:** paid leave at SSA, AI-4 on the trade-adjustment account, the asylum-and-courts half split, HLT-2's upgrades on Part B.
+7. **Agency assumptions to confirm:** AI-4 on the trade-adjustment account, the asylum-and-courts half split, HLT-2's upgrades on Part B.
 
 ## R24.3c: the next tranche, from sources only
 
@@ -181,6 +181,8 @@ R24.3c went line by line through the remaining unallocated plan lines that need 
 **Also:** `crosswalk-unmatched.csv` is now in `run-all.sh`'s drift list. NIH's institute mix by year was not added: no public source is in the repository, and NIH's appropriations history by institute would be the one to fetch.
 
 ## Questions for Espen
+
+All four are answered: (1) gross in the explorer, once the health booking exports the replaced amounts (`DEC-2026-12-01-25`); (2) refundable credits split on CBO's convention in the account ledger, FAM-1 and CLI-1 first (`DEC-2026-12-02-03`); (3) nonrefundable credits booked as outlays become lower receipts at their next booking (`DEC-2026-12-02-04`); (4) paid leave stays at SSA (`DEC-2026-12-01-26`). The questions as asked:
 
 1. **Show the single plan gross or net?** (a) As booked: the plan's account carries the net, and Medicare's and Medicaid's accounts keep current law (now). (b) Gross: from each wave, the replaced amounts leave Medicare, Medicaid, CHIP and the premium credit and enter the plan's account, netting to the same total. Recommendation: (b) for the explorer, once the health booking exports the replaced amounts by account; it changes no total.
 2. **Refundable credits:** keep them as outlays, as booked (now), or split them on CBO's convention once each dossier prices the split? Splitting moves dollars from outlays to receipts in the plan's totals, so it is a booking change. Recommendation: split FAM-1 and CLI-1 first, the two largest.
