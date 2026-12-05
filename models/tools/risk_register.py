@@ -21,7 +21,7 @@ rates unchanged. The page gives no probabilities: the project has no basis for t
 Usage (from the repository root):
   python3 models/tools/risk_register.py --check                 check the register (IDs, columns, links to the dossiers)
   python3 models/tools/risk_register.py --out FILE              write the page (the common rebuild does this)
-      [--rules FILE] [--budget FILE]                            freshly rebuilt inputs, when the rebuild passes them
+      [--rules FILE] [--budget FILE] [--audit FILE]             freshly rebuilt inputs, when the rebuild passes them
 """
 import argparse
 import csv
@@ -216,7 +216,7 @@ def items_path(names, paths_text):
     return {y: -sum(float(rows[n].get(f'y{y}') or 0.0) for n in names) for y in YEARS}
 
 
-def app_cases(budget=None):
+def app_cases(budget=None, audit=None):
     """{case: {'label', 'cost_2040', 'd40', 'd56'}} from the scenario app's own builder: the case's first-round
     cost in FY2040 ($B: lost receipts plus added outlays plus interest the case adds directly) and the change in
     debt held by the public in FY2040 and FY2056 (points of GDP), on the page's own arithmetic. `budget`: a freshly
@@ -226,7 +226,7 @@ def app_cases(budget=None):
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     wfb = mod.whole_budget(budget) if hasattr(mod, 'whole_budget') else None
-    data = mod.page_data(budget)
+    data = mod.page_data(budget, audit)
     yb = data['meta']['budget_years']
     i40 = yb.index(2040)
     tot = data['totals']['booked_plan']
@@ -439,9 +439,10 @@ def main():
     ap.add_argument('--out', type=Path, help='write the page here')
     ap.add_argument('--rules', type=Path, help='a freshly rebuilt debt-rules-of-thumb.csv')
     ap.add_argument('--budget', type=Path, help='a freshly rebuilt whole-federal-budget.csv')
+    ap.add_argument('--audit', type=Path, help='a freshly rebuilt recovery-budget-audit.csv (for the app\'s what-if cases)')
     a = ap.parse_args()
     rows, a2rows = register(), a2_map()
-    cases = app_cases(a.budget) if a.out else None
+    cases = app_cases(a.budget, a.audit) if a.out else None
     errs = check(rows, a2rows, dossier_citations(), cases=set(cases) if cases else None)
     for e in errs:
         print('error:', e)

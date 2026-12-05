@@ -9,14 +9,16 @@ never edit the page by hand. It changes no adopted input, baseline or booked fig
   python3 models/tools/budget/scenario-app/build_scenario_app.py            # rewrite the page
   python3 models/tools/budget/scenario-app/build_scenario_app.py --check    # fail if the page is stale
   python3 models/tools/budget/scenario-app/build_scenario_app.py --print    # print the what-if cases' effects
-  ... --budget build/whole-federal-budget.csv    # read a freshly rebuilt whole budget instead of the committed one
+  ... --budget build/whole-federal-budget.csv --audit build/recovery-budget-audit.csv
+                                                 # read the freshly rebuilt whole budget and audit, not the committed ones
 
 What it reads (all committed files; nothing is fetched):
   * the account ledger through the explorer's own builder (`../accounts/build_explorer.py`): every account's
     outlays FY2010-2036 (OMB history, CBO's projection) and the booked plan's allocated change;
   * `models/data/budget/accounts/groups.csv` (program groups) and `policy-layer.csv` (the plan's lines by account);
   * `models/data/whole-federal-budget.csv` (or `--budget`'s copy): current law and the booked plan, FY2029-2056;
-  * `legacy/sources/recovery-budget-audit.csv` (case `mixed`): the booked lines the what-if cases take out;
+  * `legacy/sources/recovery-budget-audit.csv` (or `--audit`'s copy; case `mixed`): the booked lines the what-if
+    cases take out, and the plan lines' labels;
   * the fiscal engine (`../engine/fiscal-model.py`): its marginal interest rate, its component paths (`row_path`)
     and its rate-shift rule (`rate_shift_interest`), read from `models/data/fiscal-baseline.csv`;
   * `models/bookings/health_booking.py`: the half pass-through ratio (review F-3).
@@ -75,10 +77,13 @@ def whole_budget(path=None):
     return out
 
 
-def audit():
+AUDIT_CSV = os.path.join(ROOT, "legacy", "sources", "recovery-budget-audit.csv")
+
+
+def audit(path=None):
     """{line: {year: primary deficit change, $B}} for the booked case."""
     out = {}
-    with open(os.path.join(ROOT, "legacy", "sources", "recovery-budget-audit.csv"), newline="") as f:
+    with open(path or AUDIT_CSV, newline="") as f:
         for r in csv.DictReader(f):
             if r["case"] == "mixed":
                 d = out.setdefault(r["line"], {})
@@ -102,11 +107,11 @@ def half_passthrough_ratio():
     return H.HALF_PASSTHROUGH_FY2040 / H.health_path()["excl"][2040]
 
 
-def what_ifs(wfb):
+def what_ifs(wfb, audit_csv=None):
     """The what-if cases of DEC-2026-12-03-05 and -12, each as yearly changes to the booked plan ($B):
     `rev` (receipts), `out` (primary outlays) and `int` (net interest added directly, the rate case only);
     the page rolls rev and out into interest and debt. Positive out or negative rev adds to the deficit."""
-    A = audit()
+    A = audit(audit_csv)
     line = lambda pre: next(v for k, v in A.items() if k.startswith(pre))
     s15, s16, s05 = line("Settlement S15:"), line("Settlement S16:"), line("Settlement S05:")
     hx, hex_ = A["HX"], A["HEX"]
@@ -173,9 +178,9 @@ def case_path(wfb, c):
     return res
 
 
-def plan_lines():
+def plan_lines(audit_csv=None):
     """The booked plan's outlay lines by account: [{id, label, parts: [[account key or UNALLOC:id, [$M FY2029-2056]]]}]."""
-    labels = {BL._policy_id(l): l for l in audit()}
+    labels = {BL._policy_id(l): l for l in audit(audit_csv)}
     by = {}
     for p in L.plan_lines("policy_outlay"):
         key = ("UNALLOC:" + p["policy_id"]) if p["residual_flag"] == "1" else L.account_key(p)
@@ -192,7 +197,7 @@ def plan_lines():
     return out
 
 
-def page_data(budget=None):
+def page_data(budget=None, audit_csv=None):
     ex = BE.explorer_data()
     years = ex["meta"]["years"]
     i0 = years.index(HIST_SHOWN)
@@ -213,11 +218,11 @@ def page_data(budget=None):
         if members:
             groups.append({"id": g["id"], "label": g["label"], "outcomes": g["outcomes"], "members": members,
                            "basis": sorted(set(g["basis"]))[:3]})
-    pl = plan_lines()
+    pl = plan_lines(audit_csv)
     replaced = sorted({m[0] for g in groups if g["id"] in REPLACED_GROUPS for m in g["members"]})
     totals = {s: {k: [round(wfb[s][y][k + "_bn"], 3) for y in YB] for k in
                   ("gdp", "revenue", "primary_spending", "interest", "deficit", "debt_public")} for s in wfb}
-    cases = what_ifs(wfb)
+    cases = what_ifs(wfb, audit_csv)
     for c in cases:
         p = case_path(wfb, c)
         c["check"] = {"deficit_pct_2040": round(p[2040]["deficit_pct"], 2), "debt_pct_2056": round(p[2056]["debt_pct"], 1)}
@@ -227,8 +232,8 @@ def page_data(budget=None):
     for y in YB:   # the two GDP series must be one denominator
         if y in gdp_all and abs(gdp_all[y] / 1000 - wfb["booked_plan"][y]["gdp_bn"]) > 1.0:
             raise SystemExit("GDP differs between the ledger and the whole-budget report in FY%d" % y)
-    srcs = [budget or BUDGET_CSV] + [os.path.join(ROOT, p) for p in (
-        "legacy/sources/recovery-budget-audit.csv", "models/data/budget/accounts/policy-layer.csv",
+    srcs = [budget or BUDGET_CSV, audit_csv or AUDIT_CSV] + [os.path.join(ROOT, p) for p in (
+        "models/data/budget/accounts/policy-layer.csv",
         "models/data/budget/accounts/groups.csv", "models/data/budget/accounts/manifest.json", "models/data/fiscal-baseline.csv")]
     h = hashlib.sha256()
     for s in srcs:
@@ -247,8 +252,8 @@ def page_data(budget=None):
     }
 
 
-def render(budget=None):
-    d = page_data(budget)
+def render(budget=None, audit_csv=None):
+    d = page_data(budget, audit_csv)
     with open(TEMPLATE) as f:
         t = f.read()
     blob = json.dumps(d, separators=(",", ":")).replace("<", "\\u003c")
@@ -264,8 +269,9 @@ if __name__ == "__main__":
     ap.add_argument("--check", action="store_true", help="fail if the committed page differs from a fresh build")
     ap.add_argument("--print", action="store_true", help="print each what-if case's effect")
     ap.add_argument("--budget", help="a freshly rebuilt whole-federal-budget.csv (run-all.sh passes build/'s)")
+    ap.add_argument("--audit", help="a freshly rebuilt recovery-budget-audit.csv, for the what-ifs and plan lines (run-all.sh passes build/'s)")
     a = ap.parse_args()
-    page, d = render(a.budget)
+    page, d = render(a.budget, a.audit)
     if a.print:
         for c in d["whatifs"]:
             print("%-55s deficit FY2040 %5.2f%%  debt FY2056 %6.1f%%" % (c["label"], c["check"]["deficit_pct_2040"], c["check"]["debt_pct_2056"]))

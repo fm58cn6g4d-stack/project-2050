@@ -40,7 +40,8 @@ import mapping as MP             # noqa: E402
 
 LEDGER_DIR = Path(os.environ.get('P2050_LEDGER_DIR') or ROOT / 'models' / 'data' / 'budget' / 'accounts')
 BUDGET_CSV = os.environ.get('P2050_BUDGET_CSV') or None
-DATA = A.page_data(BUDGET_CSV)
+AUDIT_CSV = os.environ.get('P2050_AUDIT_CSV') or None
+DATA = A.page_data(BUDGET_CSV, AUDIT_CSV)
 YB = DATA['meta']['budget_years']
 # CONTRACT.md part 3: the page's illustrative interest against the engine's, on the reference scenarios
 TOL_INTEREST_BN = 0.01        # $B in any year (rounding only: the page stores $1,000s and rates to six places)

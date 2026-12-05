@@ -170,7 +170,7 @@ footer { color: var(--muted); font-size: .78rem; display: grid; gap: 4px }
     <button class="btn danger" id="newYes">Clear</button><button class="btn ghost" id="newNo">Keep</button></div>
   <pre class="export" id="exportBox" hidden></pre>
   <h3>Full recompute</h3>
-  <p class="note">This page's interest and debt are illustrative. The full recompute runs the scenario through the budget model itself: copy it as a reform, commit it as <code>models/data/scenarios/NAME.json</code> and run <code>python3 models/tools/budget/run.py --reform FILE --out DIR</code> (or ask Claude to). Paste the run's <code>results.json</code> below to mark this scenario recomputed. Recomputed figures are shown apart and never added to this page's.</p>
+  <p class="note">This page's interest and debt are illustrative. <b>A recompute covers spending and receipt changes only:</b> it does not move the trust funds' balances (Social Security, Medicare) or the settlement's responses, which stay as booked. The full recompute runs the scenario through the budget model itself: copy it as a reform, commit it as <code>models/data/scenarios/NAME.json</code> and run <code>python3 models/tools/budget/run.py --reform FILE --out DIR</code> (or ask Claude to). Paste the run's <code>results.json</code> below to mark this scenario recomputed. Recomputed figures are shown apart and never added to this page's.</p>
   <div class="row"><button class="btn ghost" id="reformBtn">Copy as a run.py reform</button></div>
   <textarea id="resultsIn" placeholder="Paste a recompute's results.json here" aria-label="A recompute's results.json"></textarea>
   <div class="row"><button class="btn ghost" id="resultsBtn">Load the recompute</button><span class="status" id="recStatus"></span></div>
@@ -802,7 +802,7 @@ if (typeof module !== "undefined") module.exports = Core;
     if (!R) { box.appendChild(el("p", { class: "note" }, "Not recomputed: every figure on this page is illustrative.")); return; }
     var T = Core.totals(S.records, S.whatifs.filter(function (w) { return R.not_recomputed.indexOf(w) < 0; }));
     box.appendChild(el("p", { class: "note" }, "Recomputed by " + R.model_id + " v" + R.model_version + (R.commit ? " at " + String(R.commit).slice(0, 10) : "") + ", loaded " + R.loaded +
-      ". The model's own figures, shown apart from this page's illustrative ones and never added to them." +
+      ". The model's own figures, shown apart from this page's illustrative ones and never added to them. They cover spending and receipt changes only, not the trust funds' or the settlement's responses." +
       (R.not_recomputed.length ? " Not in the recompute: " + R.not_recomputed.join(", ") + " (it adds interest directly, which a reform cannot carry)." : "")));
     var tb = el("table"), hr = el("tr");
     ["Debt, % of GDP", "Booked", "Recomputed", "Change", "Page (illustrative)"].forEach(function (h, i) { hr.appendChild(el("th", { class: i ? "n" : "" }, h)); }); tb.appendChild(hr);

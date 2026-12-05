@@ -34,7 +34,7 @@ python3 models/tools/budget/run.py --reform models/data/scenarios/NAME.json --ou
 
 What a recompute is, and is not:
 - **Exact to the model's rule.** For edits to spending, the recompute and the page agree to rounding, because the page applies the same rule to the same booked path. The recompute's value is that the model ran it, from the committed inputs, with its version and hashes in the header: only recomputed figures go into a memo.
-- **Not yet the trust funds or the settlement's responses.** The rows are general-fund changes to the booked plan. An edit to Social Security or Medicare spending moves the unified deficit and debt but not those funds' balances or the dedicated-fund rules (`DEC-2026-12-03-03`), and the settlement's lines are fixed paths that do not respond to a gap. Routing such edits through the funds model is a later step (R24.5 or a follow-up), named in the PR that built this.
+- **Not yet the trust funds or the settlement's responses.** The rows are general-fund changes to the booked plan. An edit to Social Security or Medicare spending moves the unified deficit and debt but not those funds' balances or the dedicated-fund rules (`DEC-2026-12-03-03`), and the settlement's lines are fixed paths that do not respond to a gap. Routing such edits through the funds model is R24.5's first job (part 6).
 - **Not the rate what-if.** That case adds interest directly, which a reform cannot carry; the reform lists it under `not_recomputed`, and the page says so beside the recomputed figures.
 - **Flagged where it cannot fix the scenario** (Fable's review of the app, `dossiers/foundations/notes/fable-scenario-app-review.md`, the points for the recompute worker). The reform's `scenario.flags`, shown beside the recomputed figures, names: a plan-line edit, which scales the line's outlays only and leaves its receipts booked (finding 2); an edit and a what-if case on the same booked line (S15, S16, S05, HLT-7, HLT-9), counted twice; an edit to an account the national health plan replaces, which counts a cut twice after the switch; an edit to Social Security or Medicare spending, which moves unified debt but not the trust fund; and a scenario made on other inputs, whose changes were measured on another baseline (flagged, not refused, so an old scenario can still be read).
 - **Never a booking.** The reform is analysis. A scenario becomes a commitment only through a decision memo, a `DEC-` entry and a tier-3 booking PR that adds rows to the adopted inputs.
@@ -65,7 +65,11 @@ Espen, December 5: costs estimated now (the P4 trim menu, the R07-R17 packages) 
 
 **Tests:** the manifest's coverage is the policy layer's; the explorer and the app carry it; the unplaced lines are exactly the list; every mapping file in `dossiers/` passes `mapping.py check`; the checker catches a missing group, an unknown outcome, account or receipt category, and shares that leave a rest without a reason.
 
-## 6. When the contract moves
+## 6. Open items
+
+- **The trust funds and the settlement's responses (R24.5's first job).** A recompute's rows are general-fund changes to the booked plan: it does not move Social Security's or Medicare's trust-fund balances or their tests, and the settlement's lines do not respond to a gap (part 3). The page says so beside every recomputed figure. Routing edits to Social Security, Medicare and the plan's own funded lines through the funds model and the recovery budget's case, with a line's receipts scaled alongside its outlays, is the first job of R24.5 (the lead, December 5, on #631).
+
+## 7. When the contract moves
 
 - A `MOD-budget` version step, a baseline vintage change or a change to the booked plan: rebuild with `bash models/tools/run-all.sh --write`, which rebuilds the ledger, the page and the pins together, and republish the app to the same artifact.
 - A change to the page's arithmetic (`scenario-template.html`'s `CORE` block): change `scenario_reform.py` to match; the round-trip test fails until they agree.

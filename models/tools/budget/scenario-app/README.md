@@ -6,7 +6,7 @@ Role: the scenario app's source and build: a single page where Espen edits feder
 
 | File | What it is |
 | --- | --- |
-| `build_scenario_app.py` | Writes `scenario-app.html` from the template and the committed ledger, whole-budget report, plan audit and fiscal engine. `--check` fails if the page is stale; `--print` lists the what-if cases' effects; `--budget FILE` reads a freshly rebuilt whole budget (run-all.sh passes its own) |
+| `build_scenario_app.py` | Writes `scenario-app.html` from the template and the committed ledger, whole-budget report, plan audit and fiscal engine. `--check` fails if the page is stale; `--print` lists the what-if cases' effects; `--budget FILE` and `--audit FILE` read a freshly rebuilt whole budget and plan audit (run-all.sh passes its own) |
 | `scenario_reform.py` | A saved scenario as a `rows` reform on the booked plan for `run.py` (R24.4b): the page's own arithmetic in Python, one outlay row per edit and the what-ifs' rows; the rate case is listed as not recomputed. `run.py --reform` calls it on a scenario file itself |
 | `scenario-template.html` | The page's template (no figures). Its `CORE` script block holds all the arithmetic, so the tests run it under Node |
 | `scenario-app.html` | The generated page. Never edit it by hand. Published as a private Claude artifact (link in the note) |
