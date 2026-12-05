@@ -223,7 +223,9 @@ class GoalsTable(unittest.TestCase):
         rows = {r['goal']: r for r in G.goals_rows(self.NOW, self.T)}
         self.assertEqual(list(rows), ['debt_fy2056', 'debt_fy2040', 'ss75', 'a2', 'b3', 'f2'])
         self.assertEqual((rows['debt_fy2056']['value'], rows['debt_fy2056']['passes']), ('113.495', 'no'))
-        self.assertEqual([rows[g]['passes'] for g in ('ss75', 'f2', 'a2', 'b3')], ['yes', 'yes', '', ''])
+        self.assertEqual([rows[g]['passes'] for g in ('ss75', 'f2', 'a2', 'b3')], ['yes', 'yes', '', 'no'])
+        b3 = {r['goal']: r for r in G.goals_rows(self.NOW, {**self.T, 'b3': 10.0})}['b3']
+        self.assertEqual(b3['passes'], 'yes')                          # B3's goal is 10% or fewer (DEC-2026-12-04-08)
         under = {r['goal']: r for r in G.goals_rows({**self.NOW, 'debt_2056': 99.999}, {**self.T, 'ss75': -0.001, 'f2': -40})}
         self.assertEqual([under[g]['passes'] for g in ('debt_fy2056', 'ss75', 'f2')], ['yes', 'no', 'no'])
         exact = {r['goal']: r for r in G.goals_rows({**self.NOW, 'debt_2056': 100.0}, self.T)}

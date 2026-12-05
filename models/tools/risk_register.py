@@ -21,7 +21,7 @@ rates unchanged. The page gives no probabilities: the project has no basis for t
 Usage (from the repository root):
   python3 models/tools/risk_register.py --check                 check the register (IDs, columns, links to the dossiers)
   python3 models/tools/risk_register.py --out FILE              write the page (the common rebuild does this)
-      [--rules FILE] [--budget FILE]                            freshly rebuilt inputs, when the rebuild passes them
+      [--rules FILE] [--budget FILE] [--audit FILE]             freshly rebuilt inputs, when the rebuild passes them
 """
 import argparse
 import csv
@@ -216,15 +216,17 @@ def items_path(names, paths_text):
     return {y: -sum(float(rows[n].get(f'y{y}') or 0.0) for n in names) for y in YEARS}
 
 
-def app_cases():
+def app_cases(budget=None, audit=None):
     """{case: {'label', 'cost_2040', 'd40', 'd56'}} from the scenario app's own builder: the case's first-round
     cost in FY2040 ($B: lost receipts plus added outlays plus interest the case adds directly) and the change in
-    debt held by the public in FY2040 and FY2056 (points of GDP), on the page's own arithmetic."""
+    debt held by the public in FY2040 and FY2056 (points of GDP), on the page's own arithmetic. `budget`: a freshly
+    rebuilt whole-federal-budget.csv, read by the app's builder in place of the committed one (Codex on #602: an
+    interest shock must see the rebuilt debt stock)."""
     spec = importlib.util.spec_from_file_location('build_scenario_app', APP)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    wfb = mod.whole_budget() if hasattr(mod, 'whole_budget') else None
-    data = mod.page_data()
+    wfb = mod.whole_budget(budget) if hasattr(mod, 'whole_budget') else None
+    data = mod.page_data(budget, audit)
     yb = data['meta']['budget_years']
     i40 = yb.index(2040)
     tot = data['totals']['booked_plan']
@@ -435,11 +437,13 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--check', action='store_true', help='check the register and its links to the dossiers')
     ap.add_argument('--out', type=Path, help='write the page here')
+    ap.add_argument('--screen-out', type=Path, help='also write the one-screen page for Espen (state_of_plan.py)')
     ap.add_argument('--rules', type=Path, help='a freshly rebuilt debt-rules-of-thumb.csv')
     ap.add_argument('--budget', type=Path, help='a freshly rebuilt whole-federal-budget.csv')
+    ap.add_argument('--audit', type=Path, help='a freshly rebuilt recovery-budget-audit.csv (for the app\'s what-if cases)')
     a = ap.parse_args()
     rows, a2rows = register(), a2_map()
-    cases = app_cases() if a.out else None
+    cases = app_cases(a.budget, a.audit) if (a.out or a.screen_out) else None
     errs = check(rows, a2rows, dossier_citations(), cases=set(cases) if cases else None)
     for e in errs:
         print('error:', e)
@@ -447,9 +451,14 @@ def main():
         print(f'Risk register: {len(rows)} risks; {len(errs)} problem(s)')
         return 1 if errs else 0
     rules = list(csv.DictReader(io.StringIO(a.rules.read_text(encoding='utf-8') if a.rules else G.read(G.RULES))))
-    now = G.booked(a.budget.read_text(encoding='utf-8') if a.budget else G.read(G.BUDGET))
+    budget_text = a.budget.read_text(encoding='utf-8') if a.budget else G.read(G.BUDGET)
+    now = G.booked(budget_text)
     sz = sizes(rows, rules, G.read(PATHS), cases)
     text = page(rows, a2rows, sz, now, G.tests(), G.read(G.TAKE_HOME))
+    if a.screen_out:
+        import state_of_plan as S
+        a.screen_out.write_text(S.page(now, S.current_law(budget_text), G.tests(), G.account(G.read(G.ACCOUNT)),
+                                       rows, sz, rules), encoding='utf-8')
     if a.out:
         a.out.write_text(text, encoding='utf-8')
         print(f'Risk register: {len(rows)} risks, {sum(1 for v in sz.values() if v["d56"] is not None)} sized; page written')
