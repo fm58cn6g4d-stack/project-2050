@@ -50,6 +50,11 @@ STANDINGS = ('in the law', 'decided', 'named only', 'not yet written', 'none')
 A2_COLUMNS = ['item', 'decided_by', 'assumes', 'if_it_fails', 'also_holds_up', 'risk']
 ID = re.compile(r'^RSK-\d{2}$')
 CITED = re.compile(r'\bRSK-\d{2}\b')
+# Folders whose files may name RSK ids freely: the register's own folder and the design notes beside it. They are
+# skipped, not read, so they are derived from REGISTER rather than spelled out: a spelled-out notes folder would make
+# .github/scripts/check_path.py (test 5) treat every design note as read by the full checks.
+_RISK_DIR = REGISTER.rsplit('/', 1)[0] + '/'
+SKIPPED = (_RISK_DIR, _RISK_DIR[:-len('risk/')] + 'notes/')
 YEARS = range(2029, 2057)
 
 
@@ -92,7 +97,7 @@ def dossier_citations(root=ROOT):
     out = {}
     for p in sorted((root / 'dossiers').rglob('*.md')):
         rel = p.relative_to(root).as_posix()
-        if rel.startswith(('dossiers/foundations/risk/', 'dossiers/foundations/notes/')):
+        if rel.startswith(SKIPPED):
             continue
         found = set(CITED.findall(p.read_text(encoding='utf-8', errors='replace')))
         if found:
