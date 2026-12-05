@@ -5,7 +5,7 @@ Role: the critique of the Opus draft of the scenario app that Fable 2b planned a
 ## The short answer
 
 - **The arithmetic is sound where the app says what it does.** With no edits it equals the booked budget, and its debt rule is the engine's own rule, not an approximation of it (finding 4).
-- **It does not yet help with the decision Espen has in front of them.** The three debt packages are made of tax levers, and the app cannot change a tax (finding 1).
+- **It does not yet help with the decision Espen has in front of them.** The three debt packages in the memo are made of tax levers, and the app cannot change a tax. Espen's December 5 direction, trims instead of a large VAT, moves the decision toward what the app can edit, which makes finding 2 urgent (finding 1).
 - **Its easiest route to "reaches the goal" is an artefact.** Shrinking a program while keeping the taxes that pay for it turns the page green in two clicks (finding 2).
 - **"Restore to an earlier level", the feature built for Espen's pre-2025 comparisons, works for agency budgets and misleads on benefit programs and anything the plan changes** (finding 3).
 
@@ -30,6 +30,8 @@ The page was opened from the file, outside Claude, so the artifact's own store w
 - **The household goals are absent.** Every package crosses B3 (17-24% against 10%) and lowers A2 by 10-13 points (memo part 3). The app's "cost to the goals" line shows FY2056 debt only. The merge gate watches five things: debt in FY2040 and FY2056, A2, B3 and the 75-year balance (`charter/STANDARDS.md`, "The debt goal").
 - **The what-if cases do not move with a package.** The memo says a failed VAT becomes about +24 points under P2 and +30 under P1. The app's VAT case is a fixed series sized at 2.88% and would still say +8.0.
 
+- **Espen's December 5 direction changes what is needed, not the gap.** Recorded as `DEC-2026-12-05-10` in PR #626, which is open as this is written: none of P1-P3, no VAT at 7.9-10.9%, and a fourth package (P2's top-end measures plus trims to the plan, at VAT ceilings of 2.88%, about 4% and about 5%) with a trim menu. Trims are spending edits to the plan's lines, which the app can make. Two things follow. The top-end taxes and the VAT ceiling still cannot be entered. And a trim menu is exactly where finding 2 bites: a trim to a line that pays for itself would be overstated.
+
 Why it ranks first: the brief asked that the app help Espen compare packages. As built it cannot show one.
 
 ### 2. Spending edits leave the paying taxes in place, so the page can reach the goal by accident
@@ -38,7 +40,7 @@ Run, each alone on the booked plan:
 
 | Edit | FY2056 debt | What the page says |
 | --- | ---: | --- |
-| The national health plan's line (HLT-7) scaled by −10%, the form's default for a plan line | −17.0 points, to 96.5% | "This scenario reaches the goal", in green |
+| The national health plan's line (HLT-7) scaled by −10%, the form's default for a plan line | −17.4 points, to 96.1% | "This scenario reaches the goal", in green |
 | "Matched dedicated uses (gross presentation proxy)" scaled by −100% | −12.6 | no warning; this row is a presentation gross-up, shown on both sides of the budget |
 | Paid leave's contributions and benefits, −100% | −10.1 | no warning; the contributions stay |
 | Program group "National Health Plan", restored to its FY2024 level | −175.9 | no warning |
@@ -132,7 +134,7 @@ Yes, with friction.
 None of these costs the goals anything; they are tool behavior.
 
 **A. What the next version is for.**
-1. **Package comparison first (recommended).** Add the packages' own levers as controls (VAT rate, surtax timing and points, G11 band, base rate, the spending envelope), using the same quick-estimate rule as the memo, with P1, P2 and P3 as ready-made scenarios and a switch between "from the booked plan" and "with the unbooked list and corrections". Show A2 and B3 from the packages' household run as a table beside them, since the page cannot compute them.
+1. **Package comparison first (recommended).** Add the packages' own levers as controls (VAT rate, surtax timing and points, G11 band, base rate, the spending envelope), using the same quick-estimate rule as the memo, with the packages then on the table as ready-made scenarios (P4 and its trim menu, if `DEC-2026-12-05-10` merges as written; choice B has to land with it) and a switch between "from the booked plan" and "with the unbooked list and corrections". Show A2 and B3 from the packages' household run as a table beside them, since the page cannot compute them.
 2. Wait for receipts by source (R24.6) and build tax editing properly. Better in the end; too late for this decision.
 3. Leave the app as a spending explorer and compare packages in memos only.
 
