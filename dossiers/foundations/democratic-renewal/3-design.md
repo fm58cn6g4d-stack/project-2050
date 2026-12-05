@@ -87,7 +87,7 @@ Nearly every item homed here is cheap in dollars and expensive in floor time, as
 | Capacity (memo 10) | Inside the booked $98.0 billion and $279.2 billion | Legacy second-round review [EV-DEM-328] | CAP-7S, CAP-7 as booked | None; the residual is stage G's |
 | Verification, civil service, lapses (memos 11, 12) | Small, inside part G's lines | CBO on automatic CRs, as CRS reports [EV-DEM-315] | CAP-8 row $0.04 trillion | None |
 
-**Fiscal-rule effect, for the financing settlement.** The recommended set changes no booked figure by itself. The court's structure (about $3-10 billion over FY2030-39, under $1 billion a year by FY2040, judgment) is inside CRT-P1's booked line, not unbooked. With memo 9 part 2 as decided (the split, `DEC-2026-11-17-56`), the set lowers IMM-1 by about $4.3 billion over FY2036-39 and about $0.9 billion in FY2040 ($5.5 and $1.1 billion as the memo sent it). The IMM-1 change is reported here for stage G, not booked.
+**Fiscal-rule effect, for the financing settlement.** The recommended set changes no booked figure by itself. The court's structure (about $3-10 billion over FY2030-39, under $1 billion a year by FY2040, judgment) is inside CRT-P1's booked line, not unbooked. With memo 9 part 2 as decided (the split, `DEC-2026-11-17-56`), the set lowers IMM-1 by about $4.3 billion over FY2036-39 and about $0.8 billion in FY2040 ($5.5 and $1.1 billion as the memo sent it). The IMM-1 change is reported here for stage G, not booked.
 
 ## Part G: a first bottom-up sizing of the cross-cutting state capacity
 
