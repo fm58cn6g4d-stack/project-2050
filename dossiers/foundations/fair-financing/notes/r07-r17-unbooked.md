@@ -4,7 +4,7 @@ Role: the list of costs and savings Espen has decided but the budget model does 
 
 **The whole federal budget first.** As booked, the federal government runs an overall deficit of $2,303.8B (4.25% of GDP) in FY2040. Debt held by the public is 116.0% of GDP in FY2040 and 113.5% in FY2056, against the goal of under 100% (`DEC-2026-12-03-01`; [whole-federal-budget.md](whole-federal-budget.md)). The 3.3 points that bookings added from November 29 to December 3 are already in the 113.5% (`models/data/debt-account.csv`).
 
-**Taken together, the list adds about +3.0 points to FY2056 debt (113.5% → about 116.5%) and changes FY2040 debt by about −0.1 point.** That is the central case. If the holdout gap runs at its upper bound, the total is about +4.9 points (about 118.3%). The states' 10% share accounts for almost all of the cost. The two long-term care delays and the child care delay are the savings.
+**Taken together, the list adds about +3.0 points (the audit's corrections, below, add about +4.8 more) to FY2056 debt (113.5% → about 116.5%) and changes FY2040 debt by about −0.1 point.** That is the central case. If the holdout gap runs at its upper bound, the total is about +4.9 points (about 118.3%). The states' 10% share accounts for almost all of the cost. The two long-term care delays and the child care delay are the savings.
 
 ## The list
 
@@ -35,6 +35,23 @@ Role: the list of costs and savings Espen has decided but the budget model does 
 | | | **Total, holdout gap at its bound** | row 6's upper bound | +0.3 | +4.9 | about 118.3% |
 
 **Not on the list, already booked.** The 200-250% of poverty Medicaid/CHIP cliff fix that the board still lists for R07-R17 (`charter/PROGRESS.md`, "Next, in order", item 10) was booked as settlement item S18 (`DEC-2026-12-01-08`, $26.7B in FY2040). It is inside the 113.5%. The board line is stale.
+
+## Re-estimates from the estimation-bias audit (`DEC-2026-12-05-05`)
+
+The audit ([`dossiers/foundations/notes/estimation-bias-audit.md`](../../notes/estimation-bias-audit.md), part 4, #623) proposes seven corrections. They are **re-estimates, not new commitments**: each would be a `re-estimate` row on the debt account, booked with the chosen package. They go on the starting balance beside the list above. The estimate arguments here are calibrated to reproduce the audit's own FY2040 and FY2056 points; the audit gives sizes, not arguments.
+
+| # | Correction | Estimate (`--estimate`) | FY2040 points | FY2056 points | Note |
+| --- | --- | --- | ---: | ---: | --- |
+| C1 | G1 to JCT's score ($881B × 1.2, about $1,060B over FY2030-39) | `yearly:2030:0.13` | +1.5 | +3.8 | **Source to catalog:** the $881B is from CBO publication 60814, not yet in the library. +2.8 at the independent $1.0T |
+| C2 | G5's buyback half to JCT's score | `yearly:2030:0.027` | +0.3 | +0.8 | |
+| C3 | Flat-rate revenue rows grow with GDP after FY2039, not with bracket creep | `yearly:2041:0.088` | 0 | +1.5 | |
+| C4 | The health line grows at its own cap (GDP + 1) after FY2039 while D2 is booked | `yearly:2041:-0.10` | 0 | −1.7 | |
+| C5 | The VAT's price step, net of the offset it replaces | `yearly:2035:0.059` | +0.4 | +1.4 | Grows with the VAT rate; at the packages' rates it is larger (memo, part 1) |
+| C6 | CLI-1 to the energy model's count | `once:2036:215` | +0.5 | +0.5 | Lands with the demand-responsive model, beside row 13's builder re-estimate |
+| C7 | The child benefit to the outside score, moved to the 2030s, with the ended credit counted | `yearly:2030:-0.052` | −0.6 | −1.5 | Needs the secure-floor dossier's view |
+| | **Together** | the seven arguments | **+2.0** | **+4.8** | The audit: about +2 and about +5 (range +2 to +9) |
+
+**The starting point for the packages, list and corrections together: about 121.3% of GDP in FY2056** (+7.8 points on the booked 113.5%), and about 118.0% in FY2040. At the corrections' range: about 118.5% (low, +2) to 125.2% (high, +9, the seven scaled by 1.8). Each package must move FY2056 debt down about 21.3 points from today's booked figure to reach 97%. That is the audit's "nearer 21-22 points", measured from the same base.
 
 ## Re-runs owed with the packages (`DEC-2026-12-04-30`)
 

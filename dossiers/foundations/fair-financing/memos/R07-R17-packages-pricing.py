@@ -5,10 +5,29 @@ Role: the reproducible record behind `R07-R17-packages.md` and `../notes/r07-r17
 of the common rebuild. Part 1 solves each package's VAT step with `models/tools/goal_cost.py --estimate` (the quick
 estimate); part 2 reads the household tests (B3, D3, A2) for each package, as memo B3-levers' script does.
 Run from the repository root after the common rebuild (part 2 reads build/ledger.json):
-    python3 dossiers/foundations/fair-financing/memos/R07-R17-packages-pricing.py [target, default 97]
+    python3 dossiers/foundations/fair-financing/memos/R07-R17-packages-pricing.py [target] [corrections scale] [nohh]
+target defaults to 97 (% of GDP in FY2056); the scale multiplies the audit's corrections C1-C7 (1 = central, about
++4.8 points; 1.8 = the high end, about +9; 0.4 = the low end, about +2; 0 = without them); "nohh" skips part 2.
 """
 import subprocess, re, sys, json
 UNBOOKED = ['once:2032:-27.8', 'once:2033:-49.6', 'once:2034:-52.8', 'once:2035:-41.6', 'once:2036:-28.5', 'once:2037:-13.3', 'once:2035:-95.7', 'once:2036:-81.9', 'once:2037:-75.3', 'once:2038:-50.5', 'once:2039:-10.3', 'yearly:2032:0.002', 'once:2029:1.5', 'once:2030:5', 'once:2031:5', 'once:2032:5', 'once:2033:-5', 'once:2034:-5', 'once:2035:-5', 'yearly:2031:0.016', 'yearly:2032:0.010', 'yearly:2033:0.010', 'yearly:2034:0.039', 'yearly:2035:0.039', 'yearly:2037:0.014', 'yearly:2040:0.014', 'yearly:2045:0.012', 'yearly:2050:0.009', 'yearly:2036:0.025', 'once:2031:3.25', 'once:2031:-16', 'once:2032:3.9', 'once:2033:9.4', 'once:2034:9.4', 'once:2035:9.4', 'once:2031:-0.1', 'once:2032:-0.9', 'once:2033:-1.7', 'once:2034:-1.2', 'once:2035:-0.2', 'once:2031:0.2', 'once:2032:0.2', 'once:2033:0.2', 'once:2034:0.2', 'once:2035:0.2', 'once:2036:0.2', 'once:2037:0.2', 'once:2038:0.2', 'once:2030:-3', 'once:2031:-2', 'once:2033:2.5', 'once:2034:2.5', 'once:2030:0.15', 'once:2031:0.15', 'once:2032:0.15', 'once:2033:0.15', 'once:2034:0.15', 'once:2035:0.15', 'once:2036:0.15', 'once:2037:0.15', 'once:2038:0.15', 'once:2039:0.15', 'once:2029:0.15', 'once:2030:0.25', 'once:2031:0.3', 'once:2032:0.3', 'once:2033:0.25', 'once:2034:0.15', 'once:2035:0.1', 'once:2032:-0.81', 'once:2033:-1.01', 'once:2034:-1.24', 'once:2035:-1.47', 'once:2036:-1.53', 'once:2037:-1.60', 'once:2038:-1.25', 'once:2039:-0.65', 'once:2030:2', 'once:2036:-2', 'yearly:2029:0.00083', 'once:2029:1.25', 'once:2030:-0.35']   # the unbooked list, central case (notes/r07-r17-unbooked.md)
+# The estimation-bias audit's corrections C1-C7 (dossiers/foundations/notes/estimation-bias-audit.md part 4), each
+# calibrated to the audit's own FY2040 and FY2056 points: together about +2.0 and +4.8.
+CORRECTIONS = {'C1': ['yearly:2030:0.13'],      # G1 to JCT's score: +1.5 / +3.8
+               'C2': ['yearly:2030:0.027'],     # G5's buyback half to JCT: +0.3 / +0.8
+               'C3': ['yearly:2041:0.088'],     # flat-rate rows grow with GDP after FY2039: 0 / +1.5
+               'C4': ['yearly:2041:-0.10'],     # the health line at its own cap after FY2039: 0 / -1.7
+               'C5': ['yearly:2035:0.059'],     # the VAT's price step, net: +0.4 / +1.4
+               'C6': ['once:2036:215'],         # CLI-1 to the energy model's count: +0.5 / +0.5
+               'C7': ['yearly:2030:-0.052']}    # the child benefit to the outside score: -0.6 / -1.5
+SCALE = float(sys.argv[2]) if len(sys.argv) > 2 else 1.0
+def scaled(items, f):
+    out = []
+    for i in items:
+        k, y, a = i.split(':')
+        out.append('%s:%s:%.5f' % (k, y, float(a) * f))
+    return out
+CORR = scaled(sum(CORRECTIONS.values(), []), SCALE)
 LEVERS = {'SURMOVE': ['once:2037:-169.7', 'once:2038:-176.1', 'once:2039:-182.7'],   # the AGI surtax from FY2037, not FY2040
           'SUR3': ['yearly:2037:-0.175'],                                           # a third surtax point from FY2037
           'G11L': ['yearly:2031:-0.04'],                                            # G11 below billionaires, central
@@ -24,13 +43,16 @@ def est(items):
 target = float(sys.argv[1]) if len(sys.argv) > 1 else 97.0
 SOLVED = {}
 for name, ls in PACKAGES.items():
-    base = UNBOOKED + sum((LEVERS[l] for l in ls), [])
-    lo, hi = 0.0, 10.0
+    base = UNBOOKED + CORR + sum((LEVERS[l] for l in ls), [])
+    lo, hi = 0.0, 15.0
     for _ in range(14):
         m = (lo + hi) / 2
         lo, hi = (m, hi) if est(base + vat(m))[0] > target else (lo, m)
     SOLVED[name] = round(hi, 2)
     print(name, 'VAT +%.2f' % hi, '|', est(base + vat(hi))[1])
+print('starting point (list and corrections, no package) |', est(UNBOOKED + CORR)[1])
+if 'nohh' in sys.argv:
+    sys.exit(0)
 
 # ---- part 2: the household tests
 from pathlib import Path
