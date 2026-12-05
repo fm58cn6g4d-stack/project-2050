@@ -464,8 +464,11 @@ const CFD = (() => {
           elig = live.filter(c => c.q45 && y + 1 < c.on + 12).reduce((a, c) => a + c.done.coal + c.done.gas, 0);
         S.q45R = tot > 0 ? w.q45 * elig / tot : 0; retroElig = elig; }
       // energy need next year and economic displacement of running fossil plant
-      const need = Math.max(0, w.gen2025 * Math.pow(1 + w.loadGrowth, nn) - w.gen2025 * Math.pow(1 + w.loadGrowth, n)) + Math.max(0, elecLoad - elecLoadPrev) + ret * dx.coalCF * 8.76 * 0.5
+      // needLoad: new electricity use next year (base growth, the engine's vehicles and heat pumps, data centers); need adds the
+      // generation that replaces retiring coal. 0.2.3: the transmission response's load pressure reads needLoad only (Codex on #595)
+      const needLoad = Math.max(0, w.gen2025 * Math.pow(1 + w.loadGrowth, nn) - w.gen2025 * Math.pow(1 + w.loadGrowth, n)) + Math.max(0, elecLoad - elecLoadPrev)
         + Math.max(0, dcAt(y + 1) - dcAt(y)); // M4 (demand response): data-center growth needs new supply like other load
+      const need = needLoad + ret * dx.coalCF * 8.76 * 0.5;
       elecLoadPrev = elecLoad;
       const sc = 9, ws = [Math.exp(-effS / sc), Math.exp(-effW / sc), Math.exp(-effCC / sc), Math.exp(-effCCS / sc), y + 1 >= w.firmStart.nuc ? Math.exp(-effN / sc) : 0], wsum = ws.reduce((a, b) => a + b, 0);
       // displacement: running fossil output that a new plant would undercut, tranche by tranche (coal first once the fee bites)
@@ -486,13 +489,13 @@ const CFD = (() => {
       const gpL = pol.grid && pol.gridLines ? clamp((y + 1 - (pol.gridLines - 1)) / 3, 0, 1) : gp;
       // M4 (option 2, txDemand): demand-responsive transmission. Without it, the permitting law adds a fixed pmTx points to the growth target.
       // With it, the law's addition is a response to four pressures, normalized to about 1 at a strong signal: the backlog of wind and solar
-      // waiting for connection (years of connections, against its first-year level), curtailment above 2%, electricity growth above 1% a year,
+      // waiting for connection (years of connections, against its first-year level), curtailment above 2%, electricity growth above 1% a year (new use only, not generation replacing retired coal: 0.2.3),
       // and the clean standard's shadow price against its cap. The response's ceiling grows with the law's strength (r0 without it, r1 at full
       // strength); growth is then capped by a line-mile ceiling by year (capTx, points of growth, the delivery model's record and line crews).
       let txAdd = w.pmTx * phi;
       if (w.txDemand) { const D = w.txDemand, backlog = (PS + PW) / Math.max(1, bld.grid || w.gridBase + w.gridPerPt * tx);
         if (txQ0 === null) txQ0 = backlog;
-        const pq = Math.max(0, backlog / txQ0 - 1), pc = Math.max(0, d.curtNet - 0.02) / 0.05, pl = Math.max(0, 100 * need / G - 1), ps = pol.ces ? (S.cesL || 0) / w.cesAcp : 0;
+        const pq = Math.max(0, backlog / txQ0 - 1), pc = Math.max(0, d.curtNet - 0.02) / 0.05, pl = Math.max(0, 100 * needLoad / G - 1), ps = pol.ces ? (S.cesL || 0) / w.cesAcp : 0;
         txPull = { q: pq, c: pc, l: pl, s: ps, all: D.wq * pq + D.wc * pc + D.wl * pl + D.ws * ps };
         txAdd = (D.r0 + (D.r1 - D.r0) * phi) * (1 - Math.exp(-txPull.all)); }
       tx += w.txLag * (w.txBase + txAdd + (crNext ? w.crTx : 0) + (Pe > 1 ? w.feeTx : 0) + w.gpTx * gpL + w.gsTx * (S.gs || 0) - tx);
