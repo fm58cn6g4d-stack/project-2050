@@ -17,7 +17,7 @@ Role: every risk to the plan in one table, sized against the debt goal, with its
 
 | ID | Risk | FY2040 cost, $B | FY2040 debt, points | FY2056 debt, points | Sized from | Backup | Standing |
 | --- | --- | ---: | ---: | ---: | --- | --- | --- |
-| RSK-03 | The states' payment into the health plan and long-term care is struck down | +771 | +9.6 | +37.5 | the scenario app | "Hold harmless" and conditions on other federal money | named only |
+| RSK-03 | The states' payment into the health plan and long-term care is struck down | +771 | +9.6 | +37.5 | the scenario app | None decided: the general fund pays by default (G27 A); the fallbacks (the base rate, a smaller plan, long-term care back in Medicaid, cuts to other grants) are named in states-payment-recheck.md part 4, and the opt-in redesign (DEC-2026-12-04-09) lowers the chance of a ruling | named only |
 | RSK-07 | Interest rates run one point above CBO's path from FY2035 | +535 | +3.7 | +22.6 | the scenario app | The rate-shock watch: a projection, then a plan to Congress (5-budget-process.md 3.5) | named only |
 | RSK-04 | Revenue yields fall short together: the wage stack at the working elasticity and pre-2025 scores 10% low | +254 | +4.8 | +13.5 | the source's figures | None | none |
 | RSK-01 | Health's budget cap (D2) misses: the national health budget's savings never arrive | +249 | +1.2 | +10.0 | the scenario app | The base rate steps up, by about 1.1 points to cover FY2040 (G13) | in the law |
@@ -42,11 +42,10 @@ A risk with no backup is listed under "nowhere: no backup", with where its cost 
 | --- | --- | --- |
 | base rate | RSK-01 (+10.0), RSK-02 (+6.1), RSK-06 (+8.0) | +24.1 for the sized rows |
 | nowhere: no backup | RSK-04 (+13.5), RSK-05 (+6.8; cost falls on general fund, Social Security and A2 at once), RSK-08 (+6.2; cost falls on general fund) | +26.5 for the sized rows |
+| general fund | RSK-03 (+37.5), RSK-12 (not sized) | +37.5 for the sized rows |
 | later starts | RSK-09 (not sized), RSK-10 (not sized) | not sized |
 | a later Congress | RSK-07 (+22.6) | +22.6 for the sized rows |
-| general fund | RSK-12 (not sized) | not sized |
 | households or revenue, row by row | RSK-11 (not sized) | not sized |
-| see the re-check | RSK-03 (+37.5) | +37.5 for the sized rows |
 
 ## Risks that fail together
 
@@ -90,7 +89,7 @@ Rows that share a cause. The sum is the sized rows added up; it leaves out any i
 - **For households:** None directly; a replacement source would reach households.
 - **Fails together with:** none named.
 - **Early sign:** A state files suit, or a court rules on the payment or its offset.
-- **Backup plan:** "Hold harmless" and conditions on other federal money. **Standing:** named only. **Lands on:** see the re-check.
+- **Backup plan:** None decided: the general fund pays by default (G27 A); the fallbacks (the base rate, a smaller plan, long-term care back in Medicaid, cuts to other grants) are named in states-payment-recheck.md part 4, and the opt-in redesign (DEC-2026-12-04-09) lowers the chance of a ruling. **Standing:** named only. **Lands on:** general fund.
 - **Scenario-app case:** `states`.
 - **Home:** `dossiers/care/8-change-our-minds.md`.
 
