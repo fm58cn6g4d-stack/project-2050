@@ -117,7 +117,7 @@ When this section was drafted, the plan set no target for homes built or preserv
 | Santa Clara trial [EV-HOU-109] | About $2,000 average aid; 81% less likely to become homeless in six months, 73% in twelve |
 | J-PAL review [EV-HOU-407] | $1.99-2.47 of benefits per net dollar in two studies; averting homelessness cost 35% less for very low-income families; each added week of waiting raised the chance of an eviction filing by up to 29% |
 | Five broad pandemic lotteries [EV-HOU-153] | Aid raised rent payment but changed housing stability little |
-| **Plan** (section 6) | $5 billion a year at about $3,500 per household: about 1.4 million households a year; about 0.6 million at the 2021-22 program's average of about $8,700 [EV-HOU-150] |
+| **Plan** (section 6) | $5 billion a year at about $3,500 per household: about 1.4 million households a year; about 0.6 million at the 2021-22 program's appropriation per household served by June 2022, about $8,700 (an allocation, not a measured average) [EV-HOU-150] |
 
 **Verdict: at risk on targeting, not on cost.**
 - The cost per crisis averted is the cost per household divided by how much aid lowers each household's risk. A household whose chance of homelessness is 20% in a year, cut by three-quarters, costs about $23,000 per homelessness averted at $3,500; at a 5% risk, about $93,000 (this section's arithmetic).
