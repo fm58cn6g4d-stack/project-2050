@@ -25,7 +25,7 @@ case nets it the same way.
 Run from the repository root (the household part, 7, reads build/ledger.json after the common rebuild):
     python3 dossiers/foundations/fair-financing/memos/R07-R17-P4-trims-pricing.py [nohh]
 """
-import subprocess, re, sys, json
+import subprocess, re, sys, json, csv, collections
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
@@ -33,6 +33,11 @@ NOHH = 'nohh' in sys.argv
 sys.argv = sys.argv[:1] + ['97', '1', 'nohh']
 exec(open(HERE / 'R07-R17-packages-pricing.py').read().split("target = float")[0])
 G = 54167.0                                           # FY2040 GDP, $B
+# D2 (the health budget cap) is a proportional hold on the gross from FY2037, anchored at FY2036
+# (models/bookings/health_booking.py 439-446), so a provider-rate trim in place by FY2036 lowers the base and the
+# capped path together: about 97% of it survives D2 in FY2040 (the lead's check, December 5: -$122B of row 17's
+# -$126B, -$83B of 17h's -$86B, -$166B of 17b's -$172B). Applied as a constant 0.97 before the fund netting.
+D2 = 0.97
 def y(start, bn): return f"yearly:{start}:{-bn/G*100:.4f}"
 C = [
 ("1 AI-4 held out",[y(2031,17.7)]),
@@ -51,9 +56,9 @@ C = [
 ("13 HLT-9 tiers -10% more",[y(2035,21)]),
 ("14 HLT-9 resident 30%",[y(2035,5)]),
 ("15 HLT-4.08 dropped",[y(2035,14)]),
-("17 HLT-7 hospitals 1.10",[y(2036,126)]),
-("17h HLT-7 physicians 1.025",[y(2036,86)]),             # half of row 17b
-("17b HLT-7 physicians 1.00",[y(2036,172)]),
+("17 HLT-7 hospitals 1.10",[y(2036,126*D2)]),
+("17h HLT-7 physicians 1.025",[y(2036,86*D2)]),          # half of row 17b
+("17b HLT-7 physicians 1.00",[y(2036,172*D2)]),
 ("18 HLT-7 cost sharing 2%",[y(2031,70.6)]),
 ("19 HLT-10 floor -10%",[y(2035,5.4)]),
 ("20 leave -10%",[y(2031,19.7)]),
@@ -238,6 +243,17 @@ if __name__ == '__main__':
         print('%-9s | netted %.1f%% | hold HF %.1f%% (keeps R %.2f points higher, $%.0fB) | hold EF %.1f%% (keeps EF %.2f points higher, $%.0fB) | both %.1f%%'
               % (lab, run(BASE + v + trims(ids))[0], run(BASE + v + trims(ids, ('HF',)))[0], dR, S_HF * hf,
                  run(BASE + v + trims(ids, ('EF',)))[0], dE, (1 - EF_GF) * ef, run(BASE + v + trims(ids, ('HF', 'EF')))[0]))
+    # The ledger's FY2040 dollars for each line the companion file R07-R17-P4-trims-accounts.csv cites
+    # (models/data/budget/accounts/policy-layer.csv, $ millions)
+    led = collections.defaultdict(float)
+    for r in csv.DictReader(open(ROOT / 'models/data/budget/accounts/policy-layer.csv')):
+        led[r['policy_id']] += float(r['FY2040'] or 0) / 1000
+    print('== the ledger, FY2040 $B:', ', '.join('%s %.1f' % (k, led[k]) for k in (
+        'AI-4', 'NSC-10', 'EDU-5', 'EDU-3', 'EDU-1', 'LINE-PARTICIPATION-LAB-10-PAID-ON-RAMPS', 'CAP-7', 'CAP-7S', 'SAF-10',
+        'AI-1', 'NSC-8', 'AI-9', 'EDU-8', 'LAB-9', 'MOV-31', 'CLI-9', 'HLT-7', 'FAM-1', 'FAM-2', 'HLT-9', 'HLT-10',
+        'LINE-PAID-LEAVE-ACTUAL-CONTRIBUTIONS-AND-BENE', 'LINE-HOUSING-EXTRA', 'SETTLEMENT-S11', 'HOU-1', 'CLI-5H',
+        'SETTLEMENT-S19', 'SETTLEMENT-S09', 'INC-2B', 'G11', 'LINE-EDU-REPLACEMENT-NET-OF-EXISTING-LAW-AND-',
+        'LINE-SMALLER-CAPACITY-AND-AI-AUTHORIZATIONS')))
     if NOHH:
         sys.exit(0)
 
@@ -258,8 +274,42 @@ if __name__ == '__main__':
         return .75 * p(yr) + .25 * p(yr - 1) if E.get('steps_start_january') else p(yr)
     pay = {yr: ph(yr) * (1 + E['payroll_growth']) ** (yr - 2030) for yr in range(2030, 2040)}
     late = sum(pay[yr] for yr in range(2036, 2040)) / sum(pay.values())
+    # The trims on the household rows (the Codex finding on #627: AI-4, LAB-9 and LAB-10 are spread by wages and adults,
+    # so they reach the B3 group). Each trim's FY2030-39 dollars (its yearly share of GDP on goal_cost's GDP path, or
+    # its one-time dollars) come off the household row that carries the line; a row held out entirely is zeroed.
+    # Providers' prices (17, 17h, 17b) and lines with no household row (8, 24, 7, 34, 26) move no row.
+    GDP = {int(r['year']): float(r['gdp_bn']) for r in RULES}
+    def decade_tn(i):
+        t = 0.0
+        for it in C[i]:
+            k, yr, a = it.split(':'); yr = int(yr); a = float(a)
+            if k == 'once':
+                t += -a if yr <= 2039 else 0
+            else:
+                t += sum(-a / 100 * GDP[x] for x in range(max(yr, 2030), 2040))
+        return t / 1000
+    HHROW = {'3': 'EDU', '33': 'EDU', '9': 'EDU', '5': 'LAB10', '4': 'EDU3', '12': 'F2', '13': 'H9', '14': 'H9',
+             '15': 'H9', '21': 'HOU2', '22': 'HOU', '23': 'HOU', '31': 'INC2D', '11': 'F1', '11b': 'F1', '20': 'F3'}
+    ZERO = {'1': ('E12', 'AI4a'), '2': ('NSC10',)}            # held out entirely
+    HALF = {'32': 'LAB9'}                                    # the service year halved
+    def row_tn(rid): return sum(float(t) for _, t in rows[rid]['parts'])
+    def trim_rows(ids):
+        cut = collections.defaultdict(float); ch = {}
+        for i in ids:
+            if i in ZERO:
+                for rid in ZERO[i]: ch[rid] = 0.0
+            elif i in HALF:
+                ch[HALF[i]] = 0.5
+            elif i in HHROW:
+                cut[HHROW[i]] += decade_tn(i)
+            elif i == '10':                                  # teacher and staff grants: EF's new benefits row
+                cut['EDUB'] += decade_tn(i)
+        for rid, t in cut.items():
+            ch[rid] = max(0.0, 1 - t / row_tn(rid))
+        return ch
+    import collections
     print('== households (EF: FY2036-39 carry %.0f%% of the decade\'s education contribution)' % (100 * late))
-    print('ceiling | case | B3 | D3 Q1..Q5 ($ a year, FY2030-39) | A2 (Q1-Q4 ahead, FY2040) | A2 at the rule\'s lower R')
+    print('ceiling | case | B3 without the trims / with them | D3 Q1..Q5 with the trims ($ a year, FY2030-39) | A2 (FY2040) | A2 at the rule\'s lower R | rows scaled')
     for lab, st in CEIL.items():
         for vlab in ('central (every fund netted)', 'the health rate held, no cash benefit cut',
                      'the health and education rates held, no cash benefit cut'):
@@ -269,9 +319,12 @@ if __name__ == '__main__':
             dE = 0.0 if 'EF' in vhold else (1 - EF_GF) * fy2040_bn(ids, 'EF') / PP_EF
             ch = {'VATg': f, 'VATRg': f}
             if dE: ch['EDUPg'] = 1 - dE / 1.65 * late
-            netv = scaled(ch, sx(3))
+            net0 = scaled(ch, sx(3))
+            tr = trim_rows(ids)
+            netv = scaled(dict(ch, **tr), sx(3))
             a2 = a2_with(vat=VAT0 + st, top=top0 + 95)
             a2r = a2_with(R=R0 - dR, vat=VAT0 + st, top=top0 + 95) if dR else a2
-            print('%-8s | %-58s | %.1f%% | %s | %.1f%% | %.1f%% (R lower by %.2f; EF by %.2f)'
-                  % (lab, vlab, b3(netv), ' '.join('%+d' % v for v in fifths(netv).values()), a2[0], a2r[0], dR, dE))
+            print('%-8s | %-58s | %.2f%% / %.2f%% | %s | %.1f%% | %.1f%% (R lower by %.2f; EF by %.2f) | %s'
+                  % (lab, vlab, b3(net0), b3(netv), ' '.join('%+d' % v for v in fifths(netv).values()), a2[0], a2r[0], dR, dE,
+                     ' '.join('%s:%.2f' % kv for kv in sorted(tr.items()))))
     print('booked:', res['booked'])
