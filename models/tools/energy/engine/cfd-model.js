@@ -242,7 +242,8 @@ const CFD = (() => {
       const dRes = retailAdj, eRes = w.elecRes + dRes, eCom = w.elecCom + dRes, eInd = w.elecInd + dRes; // cents/kWh
 
       const credPower = credNext;
-      const phi = pol.permitYear ? clamp((y - pol.permitYear) / 4, 0, 1) : 0; S.phi = phi; S.gp = pol.grid ? clamp((y - 2031) / 6, 0, 1) : 0; S.gs = pol.gridStatute ? clamp((y - 2030) / 4, 0, 1) : 0; S.q45End = pol.credits ? 2045 : 2035; // current law: construction must start by end-2032, so plants online by about 2035; the credit bill extends it ten years
+      // M4 (BAAJA paths): permitPath, a year-by-year share of the permitting law's full effect, overrides the four-year ramp from permitYear; gridStart and gridRamp move the grid program's start (default 2031 over six years)
+      const phi = pol.permitPath ? clamp(pol.permitPath(y), 0, 1) : pol.permitYear ? clamp((y - pol.permitYear) / 4, 0, 1) : 0; S.phi = phi; S.gp = pol.grid ? clamp((y - (pol.gridStart || 2031)) / (pol.gridRamp || 6), 0, 1) : 0; S.gs = pol.gridStatute ? clamp((y - 2030) / 4, 0, 1) : 0; S.q45End = pol.credits ? 2045 : 2035; // current law: construction must start by end-2032, so plants online by about 2035; the credit bill extends it ten years
       const crOn = pol.credits && y >= 2030, cy = y - (2030 + w.crYears), crCons = !crOn ? 0 : cy < 0 ? 1 : cy === 0 ? 0.75 : cy === 1 ? 0.5 : 0, // consumer credits: ten years, then 75% and 50%
          crPow = crOn && (y < 2032 || powerPrev > w.crPowerTrigger); // IRA phase-out: power CO2 at 25% of 2022
       const erode = Math.pow(1.025, -(y - 2029)); credCost = 0;

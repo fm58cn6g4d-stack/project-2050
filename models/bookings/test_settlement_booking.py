@@ -4,8 +4,9 @@ Role: the booking's guard, as `test_fiscal_health.py` is health's. Status: curre
     python3 models/tools/test_settlement_booking.py
 It checks that the committed paths and D3 rows equal `settlement_booking.py`'s derivation; that the budget model's
 booked case equals the same package priced the screens' way; that it closes FY2040 and every later year to FY2056 on
-the general fund at the booked base rate and not 0.05 points below it; that every DEC- row the booking names exists;
-and that the duty to house's HOU-1 component is gone (G14 C).
+the general fund at the booked base rate and not 0.05 points below it; and that the duty to house's HOU-1 component
+is gone (G14 C). That every DEC- row the booking names exists is checked in test_decisions_cited.py, which needs no
+rebuild, so a PR that only edits the decision log can take the fast checks.
 """
 import csv
 import json
@@ -133,14 +134,6 @@ class SettlementBooking(unittest.TestCase):
         d = dict(self.doc, items=[it for it in self.doc['items'] if it.get('from') != 'fiscal_revision'])
         at = SB.gap(SB.screened_case(self.ctx, d, rate))
         self.assertTrue(20 < max(at[y] for y in range(2040, 2057)) < 50)
-
-    def test_decisions_named_exist(self):
-        text = (ROOT / 'charter/decisions.md').read_text()
-        import re
-        ids = set(re.findall(r'DEC-\d{4}-\d{2}-\d{2}-\d{2}', json.dumps(self.doc)))
-        self.assertTrue(ids)
-        for d in ids:
-            self.assertIn('| %s |' % d, text, d)
 
     def test_duty_to_house_removed(self):
         comps = list(csv.DictReader((INPUTS / 'fiscal-components.csv').open(newline='')))
