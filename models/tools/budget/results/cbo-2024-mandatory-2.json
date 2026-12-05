@@ -109,7 +109,7 @@
    "models/tools/budget/engine/funds-model.py": "54153b5e38dcd80d513cf1247e6b462f9ef333de6ddf04268391c3d2b44f223b",
    "models/tools/budget/engine/ledger-build.py": "5766e8aa8e5cf603c3bcf8a3d006b7509ba5dbcdecd854a16a921ef062468cfb",
    "models/tools/budget/engine/window.py": "9b831c5d8c20c7ea3a972260413597a096cf56da3b3abb0ff916c5a22b451cf2",
-   "models/tools/budget/run.py": "05088a305eac45ed0d5e505a4fb301cb4f1bfe481eab051f7eaef7ec49fdd249",
+   "models/tools/budget/run.py": "21a1d33be838f82ced8a19b9f91298434df56a096eeae1a128a909dad42384c2",
    "models/tools/inputs.py": "b3729bfe51f592a0b9540e0bd9fd2ab42081e439a470ed13ed6e97aa706df96b",
    "models/tools/scenarios.py": "0d174308e273072ca379ffe74b4195b21272e384438c1afa6624c4cf5f96a709",
    "models/tools/transportation/moving_america.py": "3cc781a2a1312dbb59f769f07a5f169a3c53e8a5c35f731a591741b87409a3b8",
@@ -192,7 +192,7 @@
    "models/tools/budget/reforms/cbo-2024-mandatory-2.json": "5b0508bcbd6813fc558e55e325c52d729cf945af49fe8fe5aac007812794d4c0"
   },
   "model_id": "MOD-budget",
-  "model_version": "0.16.3",
+  "model_version": "0.17.0",
   "price_basis": "nominal dollars",
   "scenarios": [
    "current-law",
