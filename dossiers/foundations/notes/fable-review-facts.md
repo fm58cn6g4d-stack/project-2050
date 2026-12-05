@@ -1,6 +1,6 @@
 # Project 2050: facts for the Fable review (December 3, 2026)
 
-Role: the facts-only starting page for Fable session 1 (`fable-review-brief.md`). It has no rankings and no judgments. The lead's own views are sealed in `fable-review-lead-views.md`; open that file only after your ranked findings are drafted. Status: a snapshot of main at the merge of #562 (commit `225c89a`). Numbers move with later bookings, so read current figures from the files named below.
+Role: the facts-only starting page for Fable session 1 (`fable-review-brief.md`). It has no rankings and no judgments. The lead's own views are sealed in `fable-review-lead-views.md`; open that file only after your ranked findings are drafted. Status: frozen, a snapshot of main at the merge of #562 (commit `225c89a`), not refreshed after the review. Numbers move with later bookings, so read current figures from the files named below.
 
 ## 1. Map of the repository
 
