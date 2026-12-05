@@ -39,6 +39,18 @@ COST = {"REV": "6-cost.md, part 1 (memo 1 B)", "CLI-2": "6-cost.md, part 1 (the 
         "CLI-11": "6-cost.md, part 1 (memo 7 B)", "CLI-13": "6-cost.md, part 1 (farms and forests, as booked)"}
 
 
+# Fields a provision records that its section 4 row does not carry, kept here so a rebuild does not drop them.
+# The status's memo or point names only DEC-2026-11-13-06 or -07; a provision decided on its own decision lists it here.
+OVERRIDE = {
+    "CLI-4R.01": dict(decisions=["DEC-2026-11-14-01"],
+                      cost_source="6-cost.md, part 6, 6c (memo 8 D, the retrofit credit, booked as CLI-4R)"),
+    "CLI-14.03": dict(decisions=["DEC-2026-12-04-42", "DEC-2026-12-04-46", "DEC-2026-12-04-47", "DEC-2026-12-05-03"],
+                      current_law="Wind and solar connections reached a record of about 36 GW in 2024; "
+                                  "no federal equipment reserve or build goal",
+                      cost_source="Not booked; priced with the R07-R17 packages (DEC-2026-12-04-27)"),
+}
+
+
 def cost_source(pid):
     for k in sorted(COST, key=len, reverse=True):
         if pid.startswith(k):
@@ -66,7 +78,8 @@ def build():
                         vehicle=[dict(vehicle=v, kind=k, note=n) for v, k, n in VEHICLE[pid]],
                         agency=agency, current_law="", evidence=evidence, sources=[], cost_source=cost_source(pid),
                         spec="dossiers/clean-power/4-specification.md"))
-    missing = sorted(set(VEHICLE) - {p["id"] for p in out})
+        out[-1].update(OVERRIDE.get(pid, {}))
+    missing = sorted((set(VEHICLE) | set(OVERRIDE)) - {p["id"] for p in out})
     if missing:
         raise SystemExit(f"vehicle set for IDs not in section 4: {missing}")
     return out

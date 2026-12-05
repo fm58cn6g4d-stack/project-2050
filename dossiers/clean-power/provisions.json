@@ -610,7 +610,7 @@
   "agenda": "CLI-4R",
   "status": "decided, memo 8 D, `DEC-2026-11-14-01`",
   "decisions": [
-   "DEC-2026-11-13-06"
+   "DEC-2026-11-14-01"
   ],
   "parameters": "A coal or gas generating unit that captures at least 90% of its CO2, measured over each calendar year under the facility reporting rules (40 CFR part 98, part 75 monitoring), is treated as clean under the power plant standard (CLI-4A.01) and earns clean credits for its captured share under the clean electricity standard (CLI-3A.01). A unit that falls below 90% in a year is unabated for that year. 45Q (26 U.S.C. 45Q) is amended: for a retrofit of an existing unit that begins construction by 2039, 45Q is paid for 12 years on top of the carbon price the stored ton avoids; for any other stored ton, 45Q is reduced by the price avoided, so it earns the larger of the two. On the energy model, about $2-9 billion of retrofit 45Q over 2030-39 (calendar years, 2025 dollars; booked as CLI-4R in nominal fiscal years: about $2.6 billion over FY2030-39 and $1.6 billion in FY2040, range to $12 billion and $6.0 billion, `6-cost.md` part 6, 6c) and 10-19 GW retrofitted by 2040, mostly combined cycles (MOD-energy, cases `retro1_rcredit`, `retro_hi_rcredit`)",
   "eligibility": "",
@@ -636,7 +636,7 @@
    "EV-CLP-732"
   ],
   "sources": [],
-  "cost_source": "6-cost.md, part 1 (no direct cost)",
+  "cost_source": "6-cost.md, part 6, 6c (memo 8 D, the retrofit credit, booked as CLI-4R)",
   "spec": "dossiers/clean-power/4-specification.md"
  },
  {
@@ -754,7 +754,12 @@
   "title": "Delivery goals: the build ramp, early orders, early training and faster interconnection",
   "agenda": "CLI-14",
   "status": "decided, `DEC-2026-12-04-47`; the planning figure `DEC-2026-12-04-46`; line workers `DEC-2026-12-05-03`",
-  "decisions": [],
+  "decisions": [
+   "DEC-2026-12-04-42",
+   "DEC-2026-12-04-46",
+   "DEC-2026-12-04-47",
+   "DEC-2026-12-05-03"
+  ],
   "parameters": "*Clean power in 2035:* the plan works on 70% clean power, with a goal of 75%; the standard stays 80% by 2035 in law (CLI-3A.01; `DEC-2026-12-04-46`, refining `-42`). *The build ramp, a plan goal in round numbers:* about **70 GW a year** of wind and solar connections in **2030**, about **110 GW in 2033** and about **140 GW a year from 2035** (the energy model's demand world gives 71, 108 and 135-143; `dossiers/foundations/notes/baaja-paths.md`, \"Recommended plan goals\", item 4), against a record of 36 GW in 2024 (`dossiers/foundations/delivery-capacity/findings.md`, part 3, clean power). *Early equipment orders, an explicit goal:* pooled orders for large power transformers, switchgear and inverters placed from 2027-28 where the 2027-28 exception allows, and in any case as soon as the plan takes office (`DEC-2026-12-04-42`); the pooled DOE equipment reserve of memo 9 is the vehicle, sold on at cost to ready-to-build projects. Transformers run about 30% short and take two to four years to deliver [EV-CLP-747] [EV-CLP-748]. *Early training, an explicit goal:* electrician, installer and line-worker training starts before FY2030; line workers about **45,000 above the current trend by 2036**, from 2029 (`DEC-2026-12-05-03`). Starting orders and training one year early is worth about 1.5 points of 2035 clean power, two years about 2.5 (`baaja-paths.md`; `fable-energy-review.md`, part 5). *Faster interconnection, an explicit goal:* from 2035 the grid's connection limit, not crews, holds building at about 140 GW a year, so interconnection studies and upgrades keep pace with the ramp: DOE and FERC report each year the median time from request to connection, against a 2025 median of 61 months for finished projects (findings, part 3). *Open:* a numeric target for that time waits on the regional interconnection-reform figures (`fable-energy-review.md`, \"For the board\"). *Reporting:* DOE (EIA) publishes each year the GW connected against the ramp, with CLI-14.01's progress report. These are goals the plan steers toward and reports on, not mandates on suppliers. Not booked: the orders and training are priced with the R07-R17 packages (`DEC-2026-12-04-27`)",
   "eligibility": "",
   "vehicle": [
@@ -765,13 +770,13 @@
    }
   ],
   "agency": "DOE (EIA, the equipment reserve); FERC; Labor (training)",
-  "current_law": "",
+  "current_law": "Wind and solar connections reached a record of about 36 GW in 2024; no federal equipment reserve or build goal",
   "evidence": [
    "EV-CLP-747",
    "EV-CLP-748"
   ],
   "sources": [],
-  "cost_source": "6-cost.md, part 2 (inside EPA's base)",
+  "cost_source": "Not booked; priced with the R07-R17 packages (DEC-2026-12-04-27)",
   "spec": "dossiers/clean-power/4-specification.md"
  },
  {
