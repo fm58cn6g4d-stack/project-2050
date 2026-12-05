@@ -100,6 +100,7 @@ Central case, by year. Care and building workers are calendar years; agency staf
 **Grid lines (CLI-10): line crews short in 2030-37; miles feasible; lead time is the limit.**
 - *Reason.* About 5,000 more line workers than can be trained are needed each year through 2036 (2.8 points a year against 1.5). The mileage is within what the country built in 2013-15. A new high-voltage line takes 7 to 10 years from plan to power.
 - *Recommended.* Fund line-worker apprenticeships from FY2029 (a four-year program; the numbers are small and the cost with them); expect the builder's lines after 2036.
+- *On the energy model's demand world (0.10.0, `DEC-2026-12-04-49`):* the faster build roughly triples the gap: about 15,000 short at the peak (2036) from the plan's own lines, and about 52,000 counting current law's own grid work; held to what line crews can staff, 2035 clean power is 67-73%. Electricians keep up. See `dossiers/foundations/notes/delivery-demand-world.md`.
 
 **Heat pumps (CLI-4H, CLI-5W): one year short of installers; shipments above the record from 2031.**
 - *Reason.* The standard's first step (60% of heating sales in 2032) takes conversions from 1.1 to 2.9 million homes in one year. Shipments would need to reach 6.6 million a year against a record of 4.3 million and a best three-year growth of 12% a year.
