@@ -25,6 +25,10 @@ VEHICLE = {
     **{i: [FLOOR] for i in ["CLI-3A.01", "CLI-3A.02", "CLI-3A.03", "CLI-3A.04", "CLI-4A.01", "CLI-4E.01", "CLI-4H.01",
                             "CLI-14.01", "CLI-14.02", "CLI-6A.01", "CLI-6A.02", "CLI-6A.03", "CLI-10.03", "CLI-9.02",
                             "CLI-7.01", "CLI-8.01", "CLI-11.01", "CLI-11.08"]},
+    # memo 8 D: the compliance rule rides the standard's act, the 45Q retrofit credit the credits' reconciliation act
+    "CLI-4R.01": [FLOOR, R2],
+    "CLI-14.03": [("FLOOR", "authorizing",
+                   "the clean power and climate act (regular order); the orders and training money with the R07-R17 packages")],
 }
 COST = {"REV": "6-cost.md, part 1 (memo 1 B)", "CLI-2": "6-cost.md, part 1 (the dividend's own channel)",
         "CLI-1": "6-cost.md, part 1 (credits, as booked)", "CLI-9": "6-cost.md, part 1 (credits and industry, as booked)",
@@ -33,6 +37,18 @@ COST = {"REV": "6-cost.md, part 1 (memo 1 B)", "CLI-2": "6-cost.md, part 1 (the 
         "CLI-10": "6-cost.md, part 1 (memo 4 B)", "CLI-5": "6-cost.md, part 1 (bills and add-ons; memo 5 B)",
         "CLI-7": "6-cost.md, part 1 (adaptation, as booked)", "CLI-8": "6-cost.md, part 1 (no direct cost)",
         "CLI-11": "6-cost.md, part 1 (memo 7 B)", "CLI-13": "6-cost.md, part 1 (farms and forests, as booked)"}
+
+
+# Fields a provision records that its section 4 row does not carry, kept here so a rebuild does not drop them.
+# The status's memo or point names only DEC-2026-11-13-06 or -07; a provision decided on its own decision lists it here.
+OVERRIDE = {
+    "CLI-4R.01": dict(decisions=["DEC-2026-11-14-01"],
+                      cost_source="6-cost.md, part 6, 6c (memo 8 D, the retrofit credit, booked as CLI-4R)"),
+    "CLI-14.03": dict(decisions=["DEC-2026-12-04-42", "DEC-2026-12-04-46", "DEC-2026-12-04-47", "DEC-2026-12-05-03"],
+                      current_law="Wind and solar connections reached a record of about 36 GW in 2024; "
+                                  "no federal equipment reserve or build goal",
+                      cost_source="Not booked; priced with the R07-R17 packages (DEC-2026-12-04-27)"),
+}
 
 
 def cost_source(pid):
@@ -62,7 +78,8 @@ def build():
                         vehicle=[dict(vehicle=v, kind=k, note=n) for v, k, n in VEHICLE[pid]],
                         agency=agency, current_law="", evidence=evidence, sources=[], cost_source=cost_source(pid),
                         spec="dossiers/clean-power/4-specification.md"))
-    missing = sorted(set(VEHICLE) - {p["id"] for p in out})
+        out[-1].update(OVERRIDE.get(pid, {}))
+    missing = sorted((set(VEHICLE) | set(OVERRIDE)) - {p["id"] for p in out})
     if missing:
         raise SystemExit(f"vehicle set for IDs not in section 4: {missing}")
     return out
