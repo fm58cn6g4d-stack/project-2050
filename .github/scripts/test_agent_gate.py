@@ -422,6 +422,8 @@ class FakeGitHub:
             return [{"number": 40, "title": "Choose a surge size"}]
         if "labels=agent-digest" in path:
             return []
+        if "labels=main-checks" in path:
+            return [{"number": 50, "title": "Main checks failing"}]
         raise AssertionError(path)
 
 
@@ -631,6 +633,8 @@ class Digest(unittest.TestCase):
         self.assertIn("PR #31", text)
         self.assertNotIn("PR #32", text)
         self.assertIn("Issue #40", text)
+        self.assertIn("### Main checks failing", text)
+        self.assertIn("Issue #50 Main checks failing: main needs a fix", text)
         self.assertIn("PR #31 Adopt new input: review: changes requested by codex t1", text)
         self.assertIn("PR #31 Adopt new input: out of date", text)
         writes = FakeGitHub.last.writes

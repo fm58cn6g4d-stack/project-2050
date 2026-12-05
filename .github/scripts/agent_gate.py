@@ -811,6 +811,9 @@ def digest(args, policy):
     waiting = [p for p in opened if {l["name"] for l in p["labels"]} & {f"{L['tier_prefix']}3", L["needs_espen"]}
                and L["espen_approved"] not in {l["name"] for l in p["labels"]}]
     issues = [i for i in gh.pages(f"/issues?state=open&labels={L['needs_espen']}") if "pull_request" not in i]
+    # The full checks on main failing (main-checks.yml opens this issue, labelled main-checks, and closes it when
+    # they pass again). Agents fix it; it is not a decision for Espen.
+    broken = [i for i in gh.pages("/issues?state=open&labels=main-checks") if "pull_request" not in i]
 
     agents_owe = []  # (PR, what it waits for) for ready PRs held up by a review or an out-of-date branch
     for p in opened:
@@ -835,6 +838,10 @@ def digest(args, policy):
     moved = compare_headlines(headlines_at(old), headlines_at("HEAD"), policy) if old else []
 
     out = [f"## Agent digest, {now:%Y-%m-%d} (last {args.hours} hours)", ""]
+    if broken:
+        out += ["### Main checks failing", ""]
+        out += [f"- Issue #{i['number']} {i['title']}: main needs a fix (the run log is linked in the issue)" for i in broken]
+        out.append("")
     out += [f"### Merged ({len(merged)})", ""]
     for p in merged:
         tiers = [l["name"] for l in p["labels"] if l["name"].startswith(L["tier_prefix"])]
@@ -873,7 +880,7 @@ def digest(args, policy):
         gh.call("PATCH", f"/issues/{num}", {"body": body})
     else:
         num = gh.call("POST", "/issues", {"title": "Daily agent digest", "body": body, "labels": ["agent-digest"]})["number"]
-    if merged or waiting or issues or moved:
+    if merged or waiting or issues or moved or broken:
         gh.call("POST", f"/issues/{num}/comments", {"body": text})
     return 0
 

@@ -4,8 +4,9 @@
 # The merge gate merges with GITHUB_TOKEN, which starts no push workflow; its jobs dispatch this one instead
 # (pr-checks.yml and agent-gate.yml, "Full checks on main after a gate merge"). Merges by hand trigger the push.
 # When the full checks fail, the alert job opens an issue titled "Main checks failing" (or comments on the open one),
-# so a red main is seen without anyone reading the Actions tab; when they pass again it closes the issue. A
-# cancelled run (a newer merge superseded it) says nothing.
+# labelled main-checks, so a red main is seen without anyone reading the Actions tab: the daily digest lists it
+# (agent_gate.py digest). When they pass again it closes the issue. A cancelled run (a newer merge superseded it)
+# says nothing.
 name: Main checks
 on:
   push:
@@ -53,8 +54,9 @@ jobs:
         run: |
           TITLE="Main checks failing"
           FOOTER=$'\n\n---\n_Posted by the Project 2050 main checks (`.github/workflows/main-checks.yml`)._'
-          num=$(gh api "repos/$REPO/issues?state=open&per_page=100" \
-                --jq "[.[] | select(.pull_request == null and .title == \"$TITLE\")][0].number // empty")
+          # Found by its label, main-checks, which the daily digest also reads (agent_gate.py digest).
+          num=$(gh api "repos/$REPO/issues?state=open&labels=main-checks&per_page=100" \
+                --jq "[.[] | select(.pull_request == null)][0].number // empty")
           if [ "$RESULT" = success ]; then
             if [ -n "$num" ]; then
               gh api -X POST "repos/$REPO/issues/$num/comments" -f body="The full checks pass again on main at ${SHA:0:7} ($RUN_URL). Closing.$FOOTER" >/dev/null
@@ -67,6 +69,6 @@ jobs:
               gh api -X POST "repos/$REPO/issues/$num/comments" -f body="$msg" >/dev/null
               echo "Commented on #$num."
             else
-              gh api -X POST "repos/$REPO/issues" -f title="$TITLE" -f body="$msg" --jq '"Opened #\(.number)."'
+              gh api -X POST "repos/$REPO/issues" -f title="$TITLE" -f body="$msg" -f "labels[]=main-checks" --jq '"Opened #\(.number)."'
             fi
           fi
