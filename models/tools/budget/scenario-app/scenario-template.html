@@ -169,6 +169,12 @@ footer { color: var(--muted); font-size: .78rem; display: grid; gap: 4px }
   <div id="newConfirm" class="row" hidden><span class="status">Clear every edit and what-if from the working scenario?</span>
     <button class="btn danger" id="newYes">Clear</button><button class="btn ghost" id="newNo">Keep</button></div>
   <pre class="export" id="exportBox" hidden></pre>
+  <h3>Full recompute</h3>
+  <p class="note">This page's interest and debt are illustrative. <b>A recompute covers spending and receipt changes only:</b> it does not move the trust funds' balances (Social Security, Medicare) or the settlement's responses, which stay as booked. The full recompute runs the scenario through the budget model itself: copy it as a reform, commit it as <code>models/data/scenarios/NAME.json</code> and run <code>python3 models/tools/budget/run.py --reform FILE --out DIR</code> (or ask Claude to). Paste the run's <code>results.json</code> below to mark this scenario recomputed. Recomputed figures are shown apart and never added to this page's.</p>
+  <div class="row"><button class="btn ghost" id="reformBtn">Copy as a run.py reform</button></div>
+  <textarea id="resultsIn" placeholder="Paste a recompute's results.json here" aria-label="A recompute's results.json"></textarea>
+  <div class="row"><button class="btn ghost" id="resultsBtn">Load the recompute</button><span class="status" id="recStatus"></span></div>
+  <div id="recBox" style="min-width:0"></div>
   <h3>Changes, by line</h3>
   <div class="changes" id="changes"></div>
   <h3>Saved scenarios</h3>
@@ -359,7 +365,86 @@ var Core = (function () {
     for (var i = 0; i < BY.length; i++) res.outlays.push(L.primary_spending[i] + L.interest[i]);
     return res;
   }
-  return { init: init, acctBase: acctBase, acctLaw: acctLaw, groupBase: groupBase, planBase: planBase, target: target,
+  // The scenario as a `rows` reform for run.py on the booked plan (R24.4b; accounts/CONTRACT.md part 3). Mirrors
+  // scenario_reform.py: one outlay row per edit ($B, FY2029-2056, what the page summed), and each what-if case as
+  // its receipt and outlay rows; the rate case adds interest directly, so it is listed as not recomputed.
+  var KIND = { group: "Program group", account: "Account", plan: "Plan line" };
+  function r6(v) { return Math.round(v * 1e6) / 1e6; }
+  function slug(s) { return (s || "scenario").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48) || "scenario"; }
+  var WHATIF_LINES = { vat: ["SETTLEMENT-S15", "SETTLEMENT-S16"], states: ["HLT-7", "HLT-9", "SETTLEMENT-S05"], healthcap: ["HLT-7"] };
+  // What the recompute cannot fix and the reader must see (scenario_reform.py `flags`, less its inputs check)
+  function flags(sc) {
+    var out = [], R = D.replaced || [];
+    (sc.records || []).forEach(function (r) {
+      var rid = r.kind + ":" + r.id;
+      if (r.kind === "plan") {
+        out.push(rid + ": a plan-line edit scales the line's outlays only; receipts the line carries stay as booked");
+        (sc.whatifs || []).forEach(function (c) { if ((WHATIF_LINES[c] || []).indexOf(r.id) >= 0) out.push(rid + " and the what-if " + c + " both change " + r.id + ": counted twice"); });
+      } else if ((r.parts || []).some(function (pt) { return R.indexOf(pt.a) >= 0; })) {
+        out.push(rid + ": edits an account the national health plan replaces; a cut after the switch counts the saving twice");
+      }
+      if (r.kind !== "plan" && (r.parts || []).some(function (pt) { var a = ACC[pt.a]; return a && (a[4] === "650" || a[4] === "570"); }))
+        out.push(rid + ": edits Social Security or Medicare spending; the recompute moves unified deficits and debt, not the trust fund's balance or its tests");
+    });
+    return out;
+  }
+  function reform(sc) {
+    var M = D.meta, rows = [], skipped = [], name = sc.name || "Untitled scenario";
+    (sc.records || []).forEach(function (r) {
+      var t = recordTotal(r), fy = {}, any = false;
+      BY.forEach(function (y, i) { if (Math.abs(t[i]) >= 5e-4) { fy[y] = r6(t[i] / 1000); any = true; } });
+      if (any) rows.push({ id: r.kind + ":" + r.id, label: (KIND[r.kind] || r.kind) + ": " + (r.label || r.id), side: "outlays", fy: fy });
+    });
+    (sc.whatifs || []).forEach(function (id) {
+      var c = D.whatifs.filter(function (x) { return x.id === id; })[0]; if (!c) return;
+      if (c.int || c.shift) { skipped.push(id); return; }
+      [["revenue", "rev"], ["outlays", "out"]].forEach(function (s) {
+        var fy = {}, any = false;
+        BY.forEach(function (y, i) { if (Math.abs(c[s[1]][i]) >= 5e-7) { fy[y] = r6(c[s[1]][i]); any = true; } });
+        if (any) rows.push({ id: "whatif:" + id + ":" + s[0], label: "What-if (not a booking): " + c.label, side: s[0], fy: fy });
+      });
+    });
+    return { id: "scenario-" + slug(name), label: "Scenario app: " + name, kind: "rows", base: "plan", case: "mixed",
+             source: "scenario app v" + M.app_version + " on account ledger v" + M.ledger_version + " (inputs " + M.inputs_sha256 + ")",
+             scenario: { name: name, description: sc.desc || sc.description || "", app_version: M.app_version, ledger_version: M.ledger_version,
+                         inputs_sha256: M.inputs_sha256, inputs_match: true, whatifs: (sc.whatifs || []).slice(), not_recomputed: skipped, flags: flags(sc) },
+             rows: rows, note: "Generated from a scenario app scenario (R24.4b). Analysis, not a booking: it changes no adopted input. run.py recomputes it on the booked plan (base plan, case mixed); only recomputed figures go into a memo." };
+  }
+  // What a recompute is bound to: this page's inputs (the booked plan and ledger it was made on) and the scenario's
+  // what-ifs, the skipped ones included (Codex on #631: a run on an older booking, or with the rate case toggled since,
+  // must not pass as this scenario's recompute)
+  function recomputeKey(sc) {
+    return JSON.stringify({ inputs: D.meta.inputs_sha256, whatifs: (sc.whatifs || []).slice().sort(), rows: reform(sc).rows });
+  }
+  // A recompute's results.json, checked against this scenario: run by MOD-budget on the booked plan, made on this
+  // page's inputs, with the same what-ifs and the same rows the page would export now (within $1,000 a year).
+  // Returns {ok, why, rec}: rec is what the page keeps.
+  function recomputed(sc, res) {
+    var h = res && res.header, rf = res && res.reform;
+    if (!h || h.model_id !== "MOD-budget") return { ok: false, why: "not a results file from the budget model (MOD-budget)" };
+    if (!rf || rf.kind !== "rows" || rf.base !== "plan" || !res.change_from_plan) return { ok: false, why: "not a recompute on the booked plan (a rows reform with base plan)" };
+    var made = rf.scenario || {};
+    if (made.inputs_sha256 !== D.meta.inputs_sha256 || made.inputs_match === false)
+      return { ok: false, why: "it was made on other inputs (" + (made.inputs_sha256 || "unknown") + "; this page is " + D.meta.inputs_sha256 + "), so its figures may predate a later booking: rerun the reform" };
+    if (JSON.stringify((made.whatifs || []).slice().sort()) !== JSON.stringify((sc.whatifs || []).slice().sort()))
+      return { ok: false, why: "its what-if cases (" + ((made.whatifs || []).join(", ") || "none") + ") are not this scenario's (" + ((sc.whatifs || []).join(", ") || "none") + ")" };
+    var want = reform(sc).rows, got = res.rows || [], key = function (r) { return r.id + "|" + r.side; }, G = {};
+    got.forEach(function (r) { G[key(r)] = r; });
+    if (want.length !== got.length) return { ok: false, why: "it recomputed " + got.length + " change rows; this scenario has " + want.length };
+    for (var i = 0; i < want.length; i++) {
+      var g = G[key(want[i])]; if (!g) return { ok: false, why: "it has no row " + want[i].id + "; was it made from another scenario?" };
+      for (var j = 0; j < BY.length; j++) {
+        var y = BY[j];
+        if (Math.abs((+want[i].fy[y] || 0) - (+g.fy[y] || 0)) > 0.001) return { ok: false, why: "row " + want[i].id + " differs in FY" + y + ": the scenario changed after the run" };
+      }
+    }
+    var rr = res.reform_result, bp = res.booked_plan, ch = res.change_from_plan, yrs = Object.keys(ch);
+    var rec = { model_id: h.model_id, model_version: h.model_version, commit: h.commit || null, key: recomputeKey(sc),
+                not_recomputed: (rf.scenario && rf.scenario.not_recomputed) || [], flags: (rf.scenario && rf.scenario.flags) || [], years: {} };
+    yrs.forEach(function (y) { rec.years[y] = { debt_gdp: rr[y].debt_gdp, deficit_gdp: rr[y].deficit_gdp, booked_debt_gdp: bp[y].debt_gdp, change_debt_gdp: ch[y].debt_gdp, change_deficit_bn: ch[y].deficit_bn }; });
+    return { ok: true, rec: rec };
+  }
+  return { init: init, reform: reform, recomputed: recomputed, recomputeKey: recomputeKey, flags: flags, acctBase: acctBase, acctLaw: acctLaw, groupBase: groupBase, planBase: planBase, target: target,
            makeRecord: makeRecord, accountDelta: accountDelta, groupDelta: groupDelta, planDelta: planDelta,
            recordTotal: recordTotal, fullDelta: fullDelta, totals: totals, pct: pct, law: law, gdpM: gdpM,
            replaced: replaced, overlapping: overlapping, acc: function (k) { return ACC[k]; }, grp: function (k) { return GRP[k]; }, pln: function (k) { return PLN[k]; } };
@@ -373,7 +458,7 @@ if (typeof module !== "undefined") module.exports = Core;
   var D = JSON.parse(document.getElementById("data").textContent);
   Core.init(D);
   var M = D.meta, BY = M.budget_years, EY = M.edit_years, YRS = M.years;
-  var S = { records: [], whatifs: [], name: "", desc: "", view: "group", sel: null, unit: "pct", savedId: null };
+  var S = { records: [], whatifs: [], name: "", desc: "", view: "group", sel: null, unit: "pct", savedId: null, recomputed: null };
   var saved = [], compare = [], store = null, storeKind = "none";
   var $ = function (id) { return document.getElementById(id); };
   function el(tag, attrs, text) { var e = document.createElement(tag); if (attrs) for (var k in attrs) { if (k === "class") e.className = attrs[k]; else e.setAttribute(k, attrs[k]); } if (text != null) e.textContent = text; return e; }
@@ -385,8 +470,8 @@ if (typeof module !== "undefined") module.exports = Core;
   function at(arr, y) { return arr[BY.indexOf(y)]; }
 
   // ---------------------------------------------------------------- draft in the browser (a convenience only)
-  function saveDraft() { try { localStorage.setItem("p2050-scenario-draft", JSON.stringify({ records: S.records, whatifs: S.whatifs, name: S.name, desc: S.desc, savedId: S.savedId })); } catch (e) {} }
-  try { var dr = JSON.parse(localStorage.getItem("p2050-scenario-draft") || "null"); if (dr && dr.records) { S.records = dr.records; S.whatifs = dr.whatifs || []; S.name = dr.name || ""; S.desc = dr.desc || ""; S.savedId = dr.savedId || null; } } catch (e) {}
+  function saveDraft() { try { localStorage.setItem("p2050-scenario-draft", JSON.stringify({ records: S.records, whatifs: S.whatifs, name: S.name, desc: S.desc, savedId: S.savedId, recomputed: S.recomputed })); } catch (e) {} }
+  try { var dr = JSON.parse(localStorage.getItem("p2050-scenario-draft") || "null"); if (dr && dr.records) { S.records = dr.records; S.whatifs = dr.whatifs || []; S.name = dr.name || ""; S.desc = dr.desc || ""; S.savedId = dr.savedId || null; S.recomputed = dr.recomputed || null; } } catch (e) {}
 
   // ---------------------------------------------------------------- charts
   function lineChart(svg, opt) {
@@ -676,6 +761,7 @@ if (typeof module !== "undefined") module.exports = Core;
     [["Outlays", "outlays"], ["Receipts", "revenue"], ["Deficit", "deficit"], ["Debt held by the public", "debt_public"]].forEach(function (k) {
       L.push([k[0]].concat(yrs.map(function (y) { return f2(Core.pct(T, k[1], y)) + " [" + f2(Core.pct(BOOK, k[1], y)) + "]"; })).join("\t"));
     });
+    if (sc.recomputed) L.push("RECOMPUTED by " + sc.recomputed.model_id + " v" + sc.recomputed.model_version + " (loaded " + sc.recomputed.loaded + "): FY2056 debt " + f1(sc.recomputed.years["2056"].debt_gdp) + "% of GDP, " + sgn(sc.recomputed.years["2056"].change_debt_gdp) + " points against the booked plan.");
     L.push("Cost to the goals: " + sgn(cost) + " points of FY2056 debt against the booked plan; FY2056 debt " + f1(d56) + "% against the goal of under 100% (DEC-2026-12-03-01).");
     L.push("");
     L.push("WHAT-IF CASES ON (what-ifs, not bookings): " + (sc.whatifs.length ? sc.whatifs.map(function (id) { var c = D.whatifs.filter(function (x) { return x.id === id; })[0]; return c ? c.label : id; }).join("; ") : "none"));
@@ -694,18 +780,51 @@ if (typeof module !== "undefined") module.exports = Core;
     L.push("DRAFT PR SCOPE");
     L.push("Title: Scenario " + slug(sc.name) + ": full recompute (analysis, not a booking)");
     L.push("1. Commit this scenario as models/data/scenarios/" + slug(sc.name) + ".json (rules and account deltas above).");
-    L.push("2. Run it through the budget engine's full recompute (R24.4b: run.py --reform, or the recovery budget's case for the plan's own lines) and report the whole budget first: deficit and debt held by the public, FY2029-2056.");
+    L.push("2. Run it through the budget model's full recompute (R24.4b: python3 models/tools/budget/run.py --reform models/data/scenarios/" + slug(sc.name) + ".json --out DIR, on the booked plan) and report the whole budget first: deficit and debt held by the public, FY2029-2056.");
     L.push("3. Compare the recomputed FY2056 debt with this page's " + f1(d56) + "% and explain any gap (trust funds, settlement interactions).");
     L.push("4. Name what each change would take to become a commitment: a decision memo for Espen, a DEC- entry, then a tier-3 booking PR. No adopted input changes in this PR.");
     if (sc.whatifs.length) L.push("5. The what-if cases stay labeled as risks; any fallback they suggest is priced in its own memo.");
     return L.join("\n");
   }
   $("copyBtn").addEventListener("click", function () {
-    var txt = exportText({ name: S.name, desc: S.desc, records: S.records, whatifs: S.whatifs }), box = $("exportBox");
+    var txt = exportText({ name: S.name, desc: S.desc, records: S.records, whatifs: S.whatifs, recomputed: S.recomputed }), box = $("exportBox");
     box.textContent = txt; box.hidden = false;
     var done = function (ok) { $("saveStatus").textContent = ok ? "Copied. The text is also shown below." : "Your browser blocked copying: select the text below and copy it."; if (!ok) { var rg = document.createRange(); rg.selectNodeContents(box); var sl = window.getSelection(); sl.removeAllRanges(); sl.addRange(rg); } };
     try { navigator.clipboard.writeText(txt).then(function () { done(true); }, function () { done(false); }); } catch (e) { done(false); }
   });
+
+  // ---------------------------------------------------------------- the full recompute (R24.4b): export a reform, load results back
+  $("reformBtn").addEventListener("click", function () {
+    var txt = JSON.stringify(Core.reform({ name: S.name, desc: S.desc, records: S.records, whatifs: S.whatifs }), null, 1), box = $("exportBox");
+    box.textContent = txt; box.hidden = false;
+    var done = function (ok) { $("recStatus").textContent = ok ? "Copied the reform. It is also shown above." : "Your browser blocked copying: select the reform above and copy it."; };
+    try { navigator.clipboard.writeText(txt).then(function () { done(true); }, function () { done(false); }); } catch (e) { done(false); }
+  });
+  $("resultsBtn").addEventListener("click", function () {
+    var res; try { res = JSON.parse($("resultsIn").value); } catch (e) { $("recStatus").textContent = "That is not JSON: paste the whole results.json."; return; }
+    var sc = { name: S.name, desc: S.desc, records: S.records, whatifs: S.whatifs }, a = Core.recomputed(sc, res);
+    if (!a.ok) { $("recStatus").textContent = "Not loaded: " + a.why + "."; return; }
+    a.rec.loaded = new Date().toISOString().slice(0, 10);
+    S.recomputed = a.rec; $("resultsIn").value = ""; changed();
+    $("recStatus").textContent = "Loaded: this scenario is recomputed. Save it to keep the recompute with it.";
+  });
+  function renderRecomputed() {
+    var box = $("recBox"), R = S.recomputed; box.textContent = "";
+    if (!R) { box.appendChild(el("p", { class: "note" }, "Not recomputed: every figure on this page is illustrative.")); return; }
+    var T = Core.totals(S.records, S.whatifs.filter(function (w) { return R.not_recomputed.indexOf(w) < 0; }));
+    box.appendChild(el("p", { class: "note" }, "Recomputed by " + R.model_id + " v" + R.model_version + (R.commit ? " at " + String(R.commit).slice(0, 10) : "") + ", loaded " + R.loaded +
+      ". The model's own figures, shown apart from this page's illustrative ones and never added to them. They cover spending and receipt changes only, not the trust funds' or the settlement's responses." +
+      (R.not_recomputed.length ? " Not in the recompute: " + R.not_recomputed.join(", ") + " (it adds interest directly, which a reform cannot carry)." : "")));
+    var tb = el("table"), hr = el("tr");
+    ["Debt, % of GDP", "Booked", "Recomputed", "Change", "Page (illustrative)"].forEach(function (h, i) { hr.appendChild(el("th", { class: i ? "n" : "" }, h)); }); tb.appendChild(hr);
+    Object.keys(R.years).forEach(function (y) {
+      var v = R.years[y], tr = el("tr"); tr.appendChild(el("td", null, "FY" + y));
+      [f1(v.booked_debt_gdp), f1(v.debt_gdp), sgn(v.change_debt_gdp), f1(Core.pct(T, "debt_public", +y))].forEach(function (x) { tr.appendChild(el("td", { class: "n" }, x)); });
+      tb.appendChild(tr);
+    });
+    var w = el("div", { class: "tablewrap" }); w.appendChild(tb); box.appendChild(w);
+    if ((R.flags || []).length) { var ul = el("ul", { class: "note" }); R.flags.forEach(function (f) { ul.appendChild(el("li", null, f)); }); box.appendChild(el("p", { class: "note" }, "What the recompute cannot fix:")); box.appendChild(ul); }
+  }
 
   // ---------------------------------------------------------------- storage: the app's own store, the browser as a fallback
   function summary(sc) { var T = Core.totals(sc.records, sc.whatifs); return { debt_2056: +f2(Core.pct(T, "debt_public", 2056)), deficit_2040: +f2(Core.pct(T, "deficit", 2040)) }; }
@@ -717,7 +836,7 @@ if (typeof module !== "undefined") module.exports = Core;
     var id = S.savedId || (slug(name) + "-" + now.slice(0, 19).replace(/[^0-9]/g, ""));
     var snap = JSON.parse(JSON.stringify({ r: S.records, w: S.whatifs }));   // a saved scenario never shares arrays with the working one
     var doc = { name: name, description: S.desc, records: snap.r, whatifs: snap.w, app_version: M.app_version, ledger_version: M.ledger_version,
-                inputs_sha256: M.inputs_sha256, updated: now, summary: summary(S), export_text: exportText({ name: name, desc: S.desc, records: S.records, whatifs: S.whatifs }) };
+                inputs_sha256: M.inputs_sha256, updated: now, summary: summary(S), recomputed: S.recomputed, export_text: exportText({ name: name, desc: S.desc, records: S.records, whatifs: S.whatifs, recomputed: S.recomputed }) };
     $("saveStatus").textContent = "Saving…";
     if (store) {
       store.collection("scenarios").doc(id).set(doc).then(function () { S.savedId = id; saveDraft(); $("saveStatus").textContent = "Saved in the app as “" + name + "”."; },
@@ -728,7 +847,7 @@ if (typeof module !== "undefined") module.exports = Core;
       else $("saveStatus").textContent = "Not saved: this browser blocks storage. Copy the scenario as text instead.";
     }
   });
-  function load(sc) { var c = JSON.parse(JSON.stringify({ r: sc.records || [], w: sc.whatifs || [] })); S.records = c.r; S.whatifs = c.w; S.name = sc.name || ""; S.desc = sc.description || ""; S.savedId = sc.id; $("scenName").value = S.name; $("scenDesc").value = S.desc; changed(); $("saveStatus").textContent = "Loaded “" + S.name + "”."; }
+  function load(sc) { var c = JSON.parse(JSON.stringify({ r: sc.records || [], w: sc.whatifs || [] })); S.records = c.r; S.whatifs = c.w; S.name = sc.name || ""; S.desc = sc.description || ""; S.savedId = sc.id; S.recomputed = sc.recomputed || null; $("scenName").value = S.name; $("scenDesc").value = S.desc; changed(); $("saveStatus").textContent = "Loaded “" + S.name + "”."; }
   function renderSaved() {
     var box = $("saved"); box.textContent = "";
     if (!saved.length) { box.appendChild(el("p", { class: "note" }, "No saved scenarios yet. Name this one above and save it; it then appears here for comparing and reloading.")); return; }
@@ -737,7 +856,7 @@ if (typeof module !== "undefined") module.exports = Core;
       var cb = el("input", { type: "checkbox", id: "cmp-" + sc.id, "aria-label": "Compare " + sc.name }); cb.checked = compare.indexOf(sc.id) >= 0;
       cb.addEventListener("change", function () { if (cb.checked) { if (compare.length >= 4) { cb.checked = false; return; } compare.push(sc.id); } else compare = compare.filter(function (x) { return x !== sc.id; }); renderCompare(); });
       d.appendChild(cb);
-      var nm = el("span", { class: "nm" }); nm.appendChild(el("b", null, sc.name || "Untitled")); nm.appendChild(el("span", { class: "chg" }, (sc.summary ? "Debt FY2056 " + f1(sc.summary.debt_2056) + "% · " : "") + (sc.updated || "").slice(0, 10) + (sc.ledger_version !== M.ledger_version ? " · made on ledger " + sc.ledger_version : ""))); d.appendChild(nm);
+      var nm = el("span", { class: "nm" }); nm.appendChild(el("b", null, sc.name || "Untitled")); nm.appendChild(el("span", { class: "chg" }, (sc.summary ? "Debt FY2056 " + f1(sc.summary.debt_2056) + "% · " : "") + (sc.recomputed ? "recomputed (" + sc.recomputed.model_id + " v" + sc.recomputed.model_version + ") · " : "") + (sc.updated || "").slice(0, 10) + (sc.ledger_version !== M.ledger_version ? " · made on ledger " + sc.ledger_version : ""))); d.appendChild(nm);
       var ld = el("button", { class: "btn ghost", type: "button" }, "Open"); ld.addEventListener("click", function () { load(sc); }); d.appendChild(ld);
       var del = el("button", { class: "btn danger", type: "button" }, "Delete"); d.appendChild(del);
       del.addEventListener("click", function () {
@@ -787,14 +906,19 @@ if (typeof module !== "undefined") module.exports = Core;
   $("scenDesc").addEventListener("input", function () { S.desc = $("scenDesc").value; saveDraft(); });
   $("newBtn").addEventListener("click", function () { $("newConfirm").hidden = false; });
   $("newNo").addEventListener("click", function () { $("newConfirm").hidden = true; });
-  $("newYes").addEventListener("click", function () { S.records = []; S.whatifs = []; S.name = ""; S.desc = ""; S.savedId = null; $("scenName").value = ""; $("scenDesc").value = ""; $("newConfirm").hidden = true; $("exportBox").hidden = true; changed(); });
+  $("newYes").addEventListener("click", function () { S.records = []; S.whatifs = []; S.name = ""; S.desc = ""; S.savedId = null; S.recomputed = null; $("scenName").value = ""; $("scenDesc").value = ""; $("newConfirm").hidden = true; $("exportBox").hidden = true; changed(); });
   function changed() {
+    if (S.recomputed && S.recomputed.key !== Core.recomputeKey({ records: S.records, whatifs: S.whatifs })) {
+      S.recomputed = null; $("recStatus").textContent = "The edits, the what-ifs or the page's inputs changed after the recompute, so its figures are set aside.";
+    }
     saveDraft();
     $("scenNameShow").textContent = S.name;
     $("scenTag").textContent = S.records.length || S.whatifs.length ? S.records.length + " edit" + (S.records.length === 1 ? "" : "s") + (S.whatifs.length ? " · " + S.whatifs.length + " what-if" + (S.whatifs.length > 1 ? "s" : "") : "") : "Booked plan, no changes";
-    renderTotals(); renderWhatifs(); renderList(); renderDetail(); renderChanges(); renderCompare();
+    renderTotals(); renderWhatifs(); renderList(); renderDetail(); renderChanges(); renderCompare(); renderRecomputed();
   }
-  $("foot").textContent = "App v" + M.app_version + " · account ledger v" + M.ledger_version + " · inputs " + M.inputs_sha256 + " · " + D.accounts.length + " accounts, " + D.groups.length + " program groups, " + D.plan_lines.length + " plan lines.";
+  var CY = Object.keys(M.coverage || {}).sort();
+  $("foot").textContent = "App v" + M.app_version + " · account ledger v" + M.ledger_version + " · inputs " + M.inputs_sha256 + " · " + D.accounts.length + " accounts, " + D.groups.length + " program groups, " + D.plan_lines.length + " plan lines." +
+    (CY.length ? " The booked plan's outlays placed by account: " + CY.map(function (y) { return (100 * M.coverage[y].outlays).toFixed(1) + "% in " + y; }).join(", ") + "; the rest reaches the page only through its plan line." : "");
   if (!S.sel && S.view === "group") S.sel = "PRG-NIH";
   changed();
   startStore();

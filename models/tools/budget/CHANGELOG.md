@@ -2,6 +2,22 @@
 
 Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"), newest first. Status: current.
 
+## 0.17.0 (2026-12-05)
+
+The scenario app's full recompute (R24.4b) and the model-ledger contract (R24.3a, `accounts/CONTRACT.md`), on Espen's option B (`DEC-2026-12-01-22`).
+- **Interface, new:** a `rows` reform may set `"base": "plan"` (with `case`, default `mixed`), so its rows apply to the booked plan instead of current law; the results then add `booked_plan` and `change_from_plan`, and `paths.csv` adds a `booked-plan` series. `--reform` also takes a scenario as the scenario app saves it (`scenario-app/scenario_reform.py` converts it). Existing reform files run as before.
+- **Contract:** the account ledger's `manifest.json` now pins this model's version (`model`), beside the baseline and audit hashes it already held; `accounts/test_contract.py` holds the ledger, the app and `run.py` to the contract (manifest pins, the round trip, decade sums) in `run-all.sh`.
+- **Coverage (Espen, December 5):** the manifest reports the share of the booked plan placed by account in FY2030, FY2035 and FY2040 (`coverage`), shown in the explorer and the app; `accounts/unplaced-lines.csv` names the 29 booked lines on no account, and any other fails the contract's tests; a proposed row's mapping file (`*-accounts.csv` beside its memo) is checked by `accounts/mapping.py`, which also prints its promotion into `policy-accounts.csv` and `groups.csv` on booking. Presentation and tests only.
+- **Rebuild inputs:** `run-all.sh` passes its freshly rebuilt `whole-federal-budget.csv` and recovery audit to the scenario app's builder (`--budget` and `--audit`, new) and to the risk register, so neither reads a stale committed budget or audit after a rebuild (Codex on #602, RF-534).
+
+**Results:** no figure moved; the three reference payloads are identical after removing their headers. Only the code hash and model-version headers change.
+
+## 0.16.3 (2026-12-04)
+
+Provenance only. `models/data/inputs/funds-ss-provisions.csv` relabels SS-2 to SS-5 from "proposal" and "option" to "decided", matching `dossiers/secure-floor/4-specification.md` (Fable review 2b, small fix 8). The label is text the model does not compute with, so the input hash in each results header changes once.
+
+**Results:** no figure moved; every deficit, debt, revenue and spending figure is unchanged. Only the input hash and model-version headers change.
+
 ## 0.16.2 (2026-12-04)
 
 Provenance only. The `not_a_source` rows of `models/data/inputs/decided-revenue.csv` move to `models/bookings/decided-revenue-not-a-source.csv`, which no model reads, so the input hash in each results header changes once (Fable review 2b, small fix 3). From here a decision round that only classifies a decision as booking nothing changes no model input and needs no version step.
