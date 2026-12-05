@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-energy`, newest first, under the rule in `models/schema/README.md` ("Versions"). Status: current. The model's results of record (`results.json`) carry no results header yet, so the toolkit check cannot read their version (`rc_versioned` fails, as before); this file starts the record.
 
+## 0.2.3 (2026-12-05)
+
+- **Fixed: the transmission response read generation replacing retired coal as load growth** (Codex on #595). The response's load pressure (`txDemand`, `pl`) now uses new electricity use only (base growth, the engine's vehicles and heat pumps, data centers); the generation that replaces retiring coal still counts toward what is built, as before. The response's ceiling, rechecked against RFF, stays at 4 points: BAAJA in current law gives +31% by 2041 at high demand (was +32%; RFF +30%) and +14% at the engine's demand (was +21%). Lever notes in `models/tools/delivery/baaja_paths.csv`.
+- **Results:** results of record unchanged (only the engine's code hash). BAAJA runs: the plan's clean power unchanged (73.2% in 2035 on Path L, 94.6% in 2040; 80% in 2037), standard's payments $117.5B over FY2030-39 (was $117.5B), transmission added in 2026-35 22.8 TW-miles (was 22.9). Current law grows less transmission: 16.2 TW-miles in 2026-35 on Path L (was 18.2), 1.6 times the 2020 system by 2050 at central demand (was 1.8). Without the grid statute and builder, Path L's 2035 is 73.6% (was 73.2%), so those provisions now read about -0.4 points in 2035 (from about 0), within the noise of the line ceiling.
+
 ## 0.2.2 (2026-12-04)
 
 - **Fixed: the builder's spending did not follow its start year** (Codex on #588). With `gridStart` set, the builder's yearly spending (`gpCost`) now runs ten years from its start, as its construction does; without it, 2030-39 as before. The results of record do not set `gridStart`, so they are unchanged (only the engine's code hash in `results.json` and `results.md`). In the BAAJA runs, which set it (Path E 2030, Path L 2031), Path L's builder spending moves a year later. Test: `test_energy.py`, "builder spending".
