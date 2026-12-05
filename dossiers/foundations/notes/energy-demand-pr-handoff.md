@@ -20,10 +20,10 @@ Role: the handoff for the pull request from `claude/energy-tx-demand`, written b
 
 ## Decisions to cite
 
-DEC-2026-12-04-46 and -47 are on main (PR #589) but **no note on this branch cites them yet**; on main only `charter/decisions.md` does. Add the citations when merging main in:
+DEC-2026-12-04-46 and -47 are on main (PR #589) and are now cited (added when main was merged in, December 5, by session_01UQzgBtTfNCtpWujED9FBLp):
 
 - **DEC-2026-12-04-46** (plan 70% clean power in 2035, goal 75%, the standard stays 80%): cite in `energy-demand-response.md` (results section, against the 73% central result), `baaja-paths.md` (findings on 2035 clean power) and the 0.2.x results paragraph of `models/tools/energy/CHANGELOG.md` if the reviewer wants it there.
-- **DEC-2026-12-04-47** (build ramp, early orders, early training and faster interconnection as explicit goals: about 70 GW a year in 2030, 110 in 2033, about 140 from 2035): cite in `energy-demand-response.md` (the build-ceiling section and the "orders and training one or two years early" cases) and in the `vreCap` growth rows' basis in `demand_response.csv` (`cap_equip_growth_from_2029`, `cap_work_growth_from_2030`). Check the ceiling path against those goals; the central ceiling is below 140 GW in 2035, so say so plainly rather than retuning.
+- **DEC-2026-12-04-47** (build ramp, early orders, early training and faster interconnection as explicit goals: about 70 GW a year in 2030, 110 in 2033, about 140 from 2035): cite in `energy-demand-response.md` (the build-ceiling section and the "orders and training one or two years early" cases) and in the `vreCap` growth rows' basis in `demand_response.csv` (`cap_equip_growth_from_2029`, `cap_work_growth_from_2030`). Checked: the central ceiling is 71, 108 and 142 GW in 2030, 2033 and 2035, and the build 71, 108 and 135 (the grid's connection limit holds 2035 under 140); not retuned.
 
 ## What a successor must know
 
