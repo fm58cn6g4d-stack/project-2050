@@ -279,7 +279,7 @@ Published counts, each with what it triggers (none is a gate; `DEC-2026-11-09-13
 | Measure | Expected | A sign of failure | Response |
 | --- | --- | --- | --- |
 | The rules change (D2) | Adopted in 2029 | Not adopted by mid-2029 | Under the carve-out (G), the democracy act alone; the ethics, courts and civil service bills need 60 votes (part 1.1) |
-| The democracy act's date | Enacted by spring 2030 at the latest | Not law before the 2031 census data | Divisions B and C miss the 2031 maps; the ban applies from enactment (section 5, part 4) |
+| The democracy act's date | Enacted in 2029 (working date, `DEC-2026-12-04-45`); law by about May 9, 2030 still covers November 2030 | Not law before the 2031 census data | Divisions B and C miss the 2031 maps; the ban applies from enactment (section 5, part 4) |
 | Registration by state, each federal election | Rising toward Australia's and Canada's levels where registration from records is in force | Flat in a state after 2030 | The Attorney General's suit (DEM-1.13, decided); the EAC's survey |
 | Citizenship flags | Few, cleared by a person | Many eligible voters flagged | Fix the records match before any removal; the flag never removes |
 | Mail ballots rejected | Below 2024's 584,463 [EV-DEM-018] | No fall once cure is in force | Audit the notice times |

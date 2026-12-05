@@ -1083,13 +1083,14 @@
  },
  {
   "id": "IMM-2.09",
-  "title": "A portable care-worker visa",
+  "title": "A portable care-worker visa, up to 75,000 a year from 2030",
   "agenda": "IMM-2",
-  "status": "decided, memo 3 part 2 B",
+  "status": "decided, memo 3 part 2 B; the number DEC-2026-12-04-16",
   "decisions": [
-   "DEC-2026-11-12-07"
+   "DEC-2026-11-12-07",
+   "DEC-2026-12-04-16"
   ],
-  "parameters": "For direct care occupations: paid at least the care wage floor (`DEC-2026-11-11-04`, memo 14: $20 an hour in 2026 dollars, indexed); portable between care employers without a new petition; a green card after three years of care work. Spouses and children come with the worker. Care occupations count on any shortage list (care's third ask)",
+  "parameters": "For direct care occupations: paid at least the care wage floor (`DEC-2026-11-11-04`, memo 14: $20 an hour in 2026 dollars, indexed); portable between care employers without a new petition; a green card after three years of care work. Spouses and children come with the worker. Care occupations count on any shortage list (care's third ask). *Number:* up to **75,000 visas a year from 2030** (`DEC-2026-12-04-16`; was the 50,000 working ceiling in IMM-2.11), set each year under IMM-2.11 from care's hiring needs; the estimates below take the number as workers, with spouses and children in addition (an estimating assumption, not a decision: counted inside the number, fewer workers come). *What it adds:* about 25,000 more care workers a year than at 50,000, about 200,000 more by 2037, toward home care's gap of about 490,000 that year (`dossiers/foundations/delivery-capacity/findings.md`, part 3, HLT-9); with \"everyone served\" moved to January 2039 under the same decision. *Cost line (quick estimate, not booked; for the R07-R17 packages, `DEC-2026-12-04-27`):* the added people's coverage in the single plan at two-thirds of care's average newly covered person (`immigration_model.per_person_on_care_path`, `lawful_added_cost_factor`), at about 1.5 people a worker, less the added workers' on-budget taxes (about $3,000 a worker in 2026 dollars): about +$1.7 billion in FY2035 and +$4.3 billion in FY2040, about $16 billion over FY2030-39 (range about $10-22 billion), rising slowly after FY2040 as the cohorts stay. Its cost to the goals is in section 6, part 1, as a quick estimate",
   "eligibility": "",
   "vehicle": [
    {
@@ -1138,11 +1139,12 @@
   "id": "IMM-2.11",
   "title": "Numbers for the care and construction routes set each year from the decided programs' hiring needs",
   "agenda": "IMM-2",
-  "status": "decided, memo 3 part 2 B; ceiling a working choice",
+  "status": "decided, memo 3 part 2 B; the care ceiling decided, DEC-2026-12-04-16; the construction ceiling a working choice",
   "decisions": [
-   "DEC-2026-11-12-07"
+   "DEC-2026-11-12-07",
+   "DEC-2026-12-04-16"
   ],
-  "parameters": "The Labor Department publishes, each year, the hiring needs of the decided programs (care's guarantees, housing's and transportation's construction) and sets each route's number, up to a statutory ceiling (working choice: 50,000 a year for each route at the start, reviewed after three years). A review trigger pauses new visas in a route whose national unemployment rate is above its five-year average by two points or more",
+  "parameters": "The Labor Department publishes, each year, the hiring needs of the decided programs (care's guarantees, housing's and transportation's construction) and sets each route's number, up to a statutory ceiling (the construction route's ceiling a working choice of 50,000 a year at the start; the care route's 75,000 a year from 2030, `DEC-2026-12-04-16`; both reviewed after three years). A review trigger pauses new visas in a route whose national unemployment rate is above its five-year average by two points or more",
   "eligibility": "",
   "vehicle": [
    {
@@ -1393,7 +1395,7 @@
   "decisions": [
    "DEC-2026-11-12-07"
   ],
-  "parameters": "Repeal the cap from November 1, 2028 [EV-IMM-105]. Judges with their teams (clerks, staff attorneys, interpreters, space) sized to clear the backlog by FY2035 at the inflow after legalization. *Working assumption* (`tools/immigration_model.py`, `eoir()`): about 1,670 judges in all, about 920 more than the 753 on board [EV-IMM-103] (range about 860-2,400 in all; at the slow end of completions a judge even 250 hires a year clear the backlog only by FY2036), hired about 250 a year from FY2030 so the corps peaks by FY2033, and shrinking by attrition (about 5.6% a year [EV-IMM-646]) once the backlog clears in FY2035. It rests on CRS's average of about 510 completions a judge [EV-IMM-641] (range 450-750), not the higher recent rates that in absentia orders inflate [EV-IMM-106]. CRS found 700 more judges than its 649 would clear a smaller backlog by FY2032 [EV-IMM-642]; the Manhattan Institute, about 250 more a year at 957 completions a judge [EV-IMM-646]. *Cost:* about $1.5 million a judge team a year [EV-IMM-644] [EV-IMM-645], about $13 billion over FY2030-39 (section 6). *A slower ramp:* at 150 hires a year, EOIR's FY2024 request [EV-IMM-644], the same corps clears the backlog about FY2037, two years late; at 800 judges it does not clear within fifteen years. The number is set with democratic renewal, whose CRT-5 carries the court",
+  "parameters": "Repeal the cap from November 1, 2028 [EV-IMM-105]. Judges with their teams (clerks, staff attorneys, interpreters, space) sized to clear the backlog by FY2035 at the inflow after legalization. *Working assumption* (`tools/immigration_model.py`, `eoir()`): about 1,670 judges in all, about 920 more than the 753 on board [EV-IMM-103] (range about 860-2,400 in all; at the slow end of completions a judge, 250 hires a year clear the backlog only by FY2036), hired about 250 a year from FY2030 so the corps peaks by FY2033, and shrinking by attrition (about 5.6% a year [EV-IMM-646]) once the backlog clears in FY2035. It rests on CRS's average of about 510 completions a judge [EV-IMM-641] (range 450-750), not the higher recent rates that in absentia orders inflate [EV-IMM-106]. CRS found 700 more judges than its 649 would clear a smaller backlog by FY2032 [EV-IMM-642]; the Manhattan Institute, about 250 more a year at 957 completions a judge [EV-IMM-646]. *Cost:* about $1.5 million a judge team a year [EV-IMM-644] [EV-IMM-645], about $13 billion over FY2030-39 (section 6). *A slower ramp:* at 150 hires a year, EOIR's FY2024 request [EV-IMM-644], the same corps clears the backlog about FY2037, two years late; at 800 judges it does not clear within fifteen years. The number is set with democratic renewal, whose CRT-5 carries the court",
   "eligibility": "",
   "vehicle": [
    {

@@ -205,12 +205,12 @@ From `dossiers/shared-rules.md`. Rule 3 is this dossier's; rule 8 is shared with
 
 | Rule | Owner | Working answer | Range |
 | --- | --- | --- | --- |
-| 3. Immigrant eligibility | Immigration | Memo 6 C: residence for the plan's universal programs, restored status rules for the older means-tested ones, no new wait, the child's own ID | From current law to every program for everyone |
+| 3. Immigrant eligibility | Immigration | Memo 6 C as amended: lawful or registered status for the single health plan and long-term care (IMM-1.21, IMM-1.23), residence for the plan's other universal programs, restored status rules for the older means-tested ones, no new wait, the child's own ID | From current law to every program for everyone |
 | 8. Workforce | Immigration (visas and status); work (apprenticeships) | Memo 1's tier A work route for current farm, care and construction workers; memo 3 B's portable routes at the decided wage floors | From no sectoral route to guest workers |
 | 5. Who verifies and pays | Democratic renewal | Memo 2 states USCIS's, the IRS's and SSA's matching needs | — |
 | 6. Conditions on help | Work flagship | No status route carries a work condition beyond tier A's work-history test, which is a route in, not a condition on help | — |
 
-**Proposed note for rule 3**, for Espen with memo 6 (amended for health on November 12: the single plan covers lawful or registered status, IMM-1.21; and for long-term care on November 13, IMM-1.23, `DEC-2026-11-13-01`. The note's first sentence needs that change before it is written in: the health plan and long-term care follow lawful or registered status, the other universal programs residence): "The plan's universal programs (the single health plan, long-term care, child care and pre-K, the child benefit by the child's own ID) follow residence, shown by records or attestation, whatever a person's status. The older means-tested programs follow the law before 2025, with the immigration bill's new statuses counted as qualified and no new waiting period. Data a person gives any plan program may not be used for immigration enforcement." The note is written into `dossiers/shared-rules.md` once Espen decides.
+**Note for rule 3.** Written into `dossiers/shared-rules.md` as the owner's answer, with both amendments: the single health plan (IMM-1.21, `DEC-2026-11-12-19`) and the long-term care benefit (IMM-1.23, `DEC-2026-11-13-01`) follow lawful or registered status, and the plan's other universal programs follow residence.
 
 ## Seams with other dossiers (named, not settled)
 

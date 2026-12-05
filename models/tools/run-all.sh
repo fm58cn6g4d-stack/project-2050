@@ -81,6 +81,8 @@ python3 -W ignore::ResourceWarning "$TOOLS"/delivery/test_delivery.py 2>&1 | tai
 python3 "$TOOLS"/delivery/build_paths.py --check || { echo "delivery: build_paths.csv is stale"; exit 1; }
 python3 "$TOOLS"/delivery/findings_tables.py --check || { echo "delivery: the findings note's generated tables are stale"; exit 1; }
 python3 -W ignore::ResourceWarning "$TOOLS"/delivery/delivery_run.py --out "$BUILD/delivery"
+echo "== 6i2. BAAJA capacity paths (MOD-energy engine runs with MOD-delivery 0.9.0's staffing paths; a scenario, books nothing)"
+python3 "$TOOLS"/energy/baaja_run.py --check || exit 1
 echo "== 7. dashboard data";   python3 "$TOOLS"/dashboard-data.py >/dev/null
 echo "== 8. consistency check"; cp "$TOOLS"/check-project.py "$ENGINE"/window.py "$BUILD"/; python3 check-project.py
 

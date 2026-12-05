@@ -4,6 +4,8 @@ Role: the decision memos of stage G's financing settlement ([`../2-settlement.md
 
 **Later memos.** [B3-levers](B3-levers.md) (December 3, 2026): options to bring working-age households without children to the B3 goal (`DEC-2026-12-01-06`, `-16`). Options only; nothing booked.
 
+[R07-R17-packages](R07-R17-packages.md) (December 5, 2026, stage 1 draft): three complete debt packages that reach under 100% of GDP in FY2056 with everything decided but not yet booked ([the unbooked list](../notes/r07-r17-unbooked.md)), the margin on the goal, B3's crossing and G11 below billionaires (`DEC-2026-12-04-27`). Options and a recommendation; nothing booked.
+
 ## The forks and the answers
 
 FY2040 effects are each choice's own effect on the general-fund gap as booked (`../2-settlement.md` part 2), in nominal $B.

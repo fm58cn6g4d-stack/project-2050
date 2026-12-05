@@ -1,6 +1,6 @@
 # Can the country deliver what the plan pays for in 2029-2040? Findings and recommended plan changes
 
-Role: the findings note of the delivery-capacity model (`MOD-delivery` 0.6.1, exploratory; `models/tools/delivery/`), asked for by `DEC-2026-12-03-10` and, for inflation risk, `DEC-2026-12-03-12`. It is also the real-resource calendar the strategic review asked R03 to become. Status: **analysis for Espen's decisions, December 4, 2026. It books nothing and changes no adopted input, date or decision.** Every recommendation is a flagged option. Written by `session_01UQzgBwTK82ZdaxQWFzMRvU`; the design is `dossiers/foundations/notes/fable-2a-workforce-design.md`. The figures are from the recorded run `RUN-delivery-2026-12-04-f`; the two tables marked "generated" are rewritten from `results.json` by `models/tools/delivery/findings_tables.py`, and a test fails if they drift.
+Role: the findings note of the delivery-capacity model (`MOD-delivery` 0.8.0, exploratory; `models/tools/delivery/`), asked for by `DEC-2026-12-03-10` and, for inflation risk, `DEC-2026-12-03-12`. It is also the real-resource calendar the strategic review asked R03 to become. Status: **analysis for Espen's decisions, December 4, 2026. It books nothing and changes no adopted input, date or decision.** Every recommendation is a flagged option. Written by `session_01UQzgBwTK82ZdaxQWFzMRvU`; the design is `dossiers/foundations/notes/fable-2a-workforce-design.md`. The figures are from the recorded run `RUN-delivery-2026-12-04-h`; the two tables marked "generated" are rewritten from `results.json` by `models/tools/delivery/findings_tables.py`, and a test fails if they drift.
 
 **The whole federal budget first.** As booked, the federal government runs an overall deficit of $2,303.8 billion (4.25% of GDP) in FY2040, and debt held by the public is 116.0% of GDP in FY2040 and 113.5% in FY2056, against the goal of under 100% (`models/data/whole-federal-budget.csv`). Nothing here moves those figures. This note asks whether the workers, agencies, states and physical supply lines exist to do what that money pays for, on the dates the plan sets. Where they do not, the likely effect is that spending arrives later than booked, which lowers early deficits and delays what households get.
 
@@ -10,7 +10,7 @@ Role: the findings note of the delivery-capacity model (`MOD-delivery` 0.6.1, ex
 
 1. **Child care and pre-K by 2034 cannot be staffed.** The plan needs 570,000 more early-education workers by 2034. That takes growth 6.6 points a year above trend; the most the field has managed is about 3 (range 2 to 4.5). At that pace the staff are there in 2040. This is the largest miss and the least sensitive to assumptions: even at the top of the range it is two years late.
 2. **The long-term care benefit is two years late, and it competes with child care for the same people.** Home care needs 2.3 million new paid workers by 2037 and is 490,000 short that year. It is staffed in 2039. Home care, child care and nursing homes hire from one pool, and together they need 3.6 points a year against 3.0.
-3. **Several agencies cannot hire at the plan's pace, and too much lands on a few offices in 2030.** Growing as fast as each ever has, HUD, USDA Rural Development and OSHA do not reach the plan's staff by 2040; the immigration agency is six years late for a filing window that opens in October 2030; Social Security is a year late while it builds paid leave from nothing in under two years, which no state has done in under two and a half. The IRS has eleven new systems or programs in 2030 alone. Every state unemployment office gets eight changes on one day, January 1, 2031.
+3. **Several agencies cannot hire at the plan's pace, and too much lands on a few offices in 2030.** Growing as fast as each ever has, HUD and USDA Rural Development do not reach the plan's staff by 2040; the immigration agency is six to nine years late for a filing window that opens in October 2030; OSHA, the Wage and Hour Division and the immigration courts are late by amounts that depend on how the record is read (section 3, "Agencies and states": six agencies are late on either reading, and Social Security, CMS and FEMA are the three whose verdict changes); Social Security is tight on staff (at risk, `DEC-2026-12-04-25`) while it builds paid leave from nothing in under two years, which no state has done in under two and a half. The IRS has nine new systems or programs in 2030 alone, and six more in 2031. Every state unemployment office gets eight changes on one day, January 1, 2031.
 4. **Clean power asks the grid to connect twice the record, every year from 2030.** Workers are tight but there. The limit is physical: 68 to 83 gigawatts of wind and solar a year against a record of 36, wind alone at three times its record, and line crews short through 2037. The energy model already assumes this pace; history does not support it.
 5. **The economy has room, with one soft spot at the start.** The plan's new claim on workers and materials is 1 to 2% of the economy's capacity, and after 2030 its taxes keep step with its spending. In 2029 and 2030 spending starts before most taxes do, and those two years are flagged for some general price pressure: small in size, absent in the favourable case. Price pressure is concentrated in sectors, not the whole economy: child care, grid equipment, heat pumps, then construction and home care.
 
@@ -20,16 +20,16 @@ Role: the findings note of the delivery-capacity model (`MOD-delivery` 0.6.1, ex
 | --- | --- | --- |
 | 1 | Move "every child offered a place" from 2034 to about 2037-38 and pull early educators' pay parity forward from 2036; or to 2040 if no faster hiring is assumed | 2037-38 needs hiring at 3.4 to 3.9 points a year, above the central 3.0 and inside the range; at 3.0 the date is 2040 |
 | 2 | Keep the long-term care benefit's January 2035 start; move "everyone served" from January 2037 to January 2039, or keep 2037 and roughly double the care visa (to about 100,000 a year) | Either closes the 490,000 gap; doing neither means waiting lists the plan does not admit |
-| 3 | Start paid leave benefits in January 2032, not 2031 | No state has built such a program in under 30 months; the plan allows about 20 |
-| 4 | Spread the January 2031 unemployment-insurance changes over 2031-33 | Eight changes on 53 state systems in one day, about 20 months after enactment |
-| 5 | Take four or five of the IRS's eleven 2030 launches into 2031-32 | Protects the child benefit and the main taxes, which have hard dates |
+| 3 | Start paid leave benefits in January 2032, not 2031 (a judgment from state cases, not a model test) | No state has built such a program in under 30 months; the plan allows about 20 |
+| 4 | Spread the January 2031 unemployment-insurance changes over 2031-33 (a judgment) | Eight changes on 53 state systems in one day, about 20 months after enactment |
+| 5 | Take three or four of the IRS's nine 2030 launches into 2031-32 (a judgment) | Protects the child benefit and the main taxes, which have hard dates |
 | 6 | Size HUD's and Rural Development's first-year programs to the staff they can have, and stagger HUD's seven 2030 launches | Neither agency reaches the plan's staff this decade at any pace it has shown |
 | 7 | Phase the immigration filing window by group instead of opening it to everyone in October 2030 | About a fifth of the added staff are on board by then |
 | 8 | Treat 80% clean power by 2035 as at risk; move the grid list, the builder's start and line-crew training into 2029-30 | Connections, not money or workers, set the pace |
 | 9 | Step the clean-heat standard in over two more years (60% of sales in 2034, not 2032) | Heat-pump shipments would have to jump past their record in one year |
 | 10 | No change for the economy as a whole; watch FY2029-30 | The flag is mild and rests on effective dates already decided |
 
-**How far to trust it.** The model is exploratory. Its verdicts come from comparing what the plan needs with the fastest each workforce, agency or supply line has grown before. Those ceilings are judgments with wide ranges, and they decide the answers. Six tests against past episodes the model was not built from: five pass and one misses in a way that matters (it would have cried wolf on construction in 2013-18, when the industry was rehiring after a slump). The ranking above is firmer than any single number.
+**How far to trust it.** The model is exploratory. Its verdicts come from comparing what the plan needs with the fastest each workforce, agency or supply line has grown before. Those ceilings are judgments with wide ranges, and they decide the answers. Five tests against past episodes the model was not built from all pass. A sixth, which is not independent because the construction ceiling was set partly from the same years, misses in a way that matters (the model would have cried wolf on construction in 2013-18, when the industry was rehiring after a slump). The counts of changes landing on one office, behind recommendations 3 to 5, have no test against history: those three are judgments. The ranking above is firmer than any single number.
 
 ## 2. The real-resource calendar
 
@@ -42,8 +42,8 @@ Central case, by year. Care and building workers are calendar years; agency staf
 | Building-trades workers the plan needs (thousands) | 0 | 89 | 286 | 397 | 451 | 487 | 549 | 588 | 614 | 570 | 521 | 471 |
 | Workers short at the central growth ceilings (thousands) | 0 | 0 | 89 | 190 | 272 | 321 | 265 | 518 | 636 | 280 | 19 | 0 |
 | Agency staff added on the plan's path, ten agencies (thousands) | 14 | 36 | 50 | 65 | 71 | 71 | 71 | 71 | 71 | 71 | 71 | 71 |
-| Major changes landing on state offices | 2 | 19 | 4 | 2 | 4 | 2 | 4 | 0 | 0 | 2 | 0 | 0 |
-| Major changes landing on federal offices | 12 | 36 | 15 | 3 | 3 | 2 | 4 | 0 | 0 | 1 | 0 | 0 |
+| Major changes landing on state offices | 3 | 18 | 4 | 2 | 4 | 2 | 4 | 0 | 0 | 2 | 0 | 0 |
+| Major changes landing on federal offices | 12 | 32 | 19 | 3 | 3 | 2 | 4 | 0 | 0 | 1 | 0 | 0 |
 | Kinds of office with three or more major changes | 2 | 6 | 3 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | Wind and solar to connect, GW (record 36) |  | 68 | 71 | 75 | 77 | 77 | 79 | 81 | 83 | 82 | 81 | 81 |
 | New claim on workers and materials (% of potential output) | 0.1 | 0.8 | 1.0 | 1.2 | 1.4 | 1.5 | 1.6 | 1.7 | 1.7 | 1.7 | 1.7 | 1.6 |
@@ -76,7 +76,7 @@ Central case, by year. Care and building workers are calendar years; agency staf
 
 **Single health plan, nurses and physicians (HLT-7): tight, on time.**
 - *Reason.* 173,000 more nurses and 43,000 more physicians by 2035 need 0.8 to 0.9 point a year, inside what both have done. The margin is thin: after the 2014 coverage expansion the system absorbed 0.9 point with waits up about a day.
-- *Institutions.* The health agency (CMS) must grow 7.5% a year against a best of 8.7%: tight. State Medicaid agencies get four major changes in 2035, when the health plan's last cohort and the long-term care transfer land together.
+- *Institutions.* The health agency (CMS) is tight (at risk, no date change, `DEC-2026-12-04-25`). It must grow 7.5% a year against a best of 8.7%; read as staff added a year it needs 500 against a best of 419, a year late. State Medicaid agencies get four major changes in 2035, when the health plan's last cohort and the long-term care transfer land together.
 - *Recommended.* No date change. Start the residency slots and nurse-faculty grants in FY2029. Consider moving one of the two January 2035 state hand-overs by a year; recommendation 2(a) does part of this.
 
 **Nursing-home staffing (HLT-11): tight, on time for nurses; not sized for aides.** The care dossier gives no number for nursing assistants. It should.
@@ -100,6 +100,7 @@ Central case, by year. Care and building workers are calendar years; agency staf
 **Grid lines (CLI-10): line crews short in 2030-37; miles feasible; lead time is the limit.**
 - *Reason.* About 5,000 more line workers than can be trained are needed each year through 2036 (2.8 points a year against 1.5). The mileage is within what the country built in 2013-15. A new high-voltage line takes 7 to 10 years from plan to power.
 - *Recommended.* Fund line-worker apprenticeships from FY2029 (a four-year program; the numbers are small and the cost with them); expect the builder's lines after 2036.
+- *On the energy model's demand world (0.10.0, `DEC-2026-12-04-49`):* the faster build multiplies the gap: about 29,000 short at the peak (2036) from the plan's own lines (about 13,000 with training from 2029 at the trade's best pace), and about 52,000 counting current law's own grid work; held to what line crews can staff, 2035 clean power is 67-72%. Electricians keep up. See `dossiers/foundations/notes/delivery-demand-world.md`.
 
 **Heat pumps (CLI-4H, CLI-5W): one year short of installers; shipments above the record from 2031.**
 - *Reason.* The standard's first step (60% of heating sales in 2032) takes conversions from 1.1 to 2.9 million homes in one year. Shipments would need to reach 6.6 million a year against a record of 4.3 million and a best three-year growth of 12% a year.
@@ -107,20 +108,42 @@ Central case, by year. Care and building workers are calendar years; agency staf
 
 ### Agencies and states
 
-**IRS: hiring tight; eleven major changes in 2030.** It must add 30,000 staff by FY2034, 6.0% a year against a best of 7.2% (FY2021-24, since lost). In 2030 it starts the paid leave contribution, the first climate dividend, the carbon price return, the clean-vehicle and weight-distance charges, a voter-registration feed, immigration record checks, a new employer credit, the wealth tax and the mark-to-market tax, on top of the child benefit. In 2021 it delivered monthly child payments in four months, and its backlog of unprocessed returns went to almost five times normal.
-- *Recommended.* Keep the child benefit and the main taxes on their dates. Move the voter-registration feed, the per-mile charges and the dividend's merger into the monthly payment file to 2031-32. The wealth tax's first valuation date is a decided item (`DEC-2026-12-01-02`); I flag it as the one most exposed to the staff it needs.
+**Two ways to read "the fastest each agency has ever grown", shown side by side.** Six of the ten agencies are smaller in September 2026 than when they set their hiring records (the IRS, Social Security, HUD, the Wage and Hour Division, OSHA and USDA Rural Development); four are larger (CMS, USCIS, the immigration courts and FEMA). So the record can be read two ways, and I cannot say from the evidence which is right:
+- *As a percentage of its size.* The agency grows by the same percentage a year as in its best three years. For the six smaller agencies this starts slower than the record (the same percentage of a smaller agency is fewer people); for the four larger ones it starts faster. It compounds, so it is generous to an agency asked to double, such as the immigration courts.
+- *As staff added a year.* The agency adds the same number of people a year as in its best three years. This treats the hiring and training pipeline as a fixed size. It is kinder to the six smaller agencies at the start and harsher over a long build; for the four larger ones it is the harsher reading from the first year. That is why CMS, USCIS, the immigration courts and FEMA all look worse on it.
 
-**Social Security: one year late on staff; paid leave is the risk.** Paid leave applications open in mid-2030 and benefits in January 2031, about 20 months after enactment. Ten states have built paid leave from nothing: the fastest took 30 months and the median 36. *Recommended:* benefits from January 2032.
+Six agencies are late on either reading: HUD, USDA Rural Development, USCIS, the Wage and Hour Division, OSHA and the immigration courts. How late differs: OSHA reaches its staff in FY2039 by number and not by 2040 by percentage; Wage and Hour is three years late by percentage and five by number; the immigration courts are one year late by percentage and not there by 2040 by number; USCIS is six years late or nine. The IRS is tight on both. Three verdicts change with the reading, and `DEC-2026-12-04-25` calls all three **tight (at risk, no date change)**: Social Security (a year late by percentage, tight by number), CMS (tight by percentage, a year late by number) and FEMA (on time by percentage, tight by number). The table below keeps each reading's own verdict. Elsewhere this note quotes the percentage reading, and states the number reading where it differs.
 
-**State unemployment offices: eight changes on January 1, 2031.** New benefit formula, new duration, a new employee test, work sharing, new triggers, record checks, wage insurance and a higher wage base, in 53 systems at once. In 2020, with three new programs at once, most states missed a 30-day mark on two of them. *Recommended:* the formula and wage base in 2031, the record checks and work sharing in 2032, wage insurance in 2033, with the conformity grant paid ahead.
+<!-- generated:agencies:start -->
+| Agency (staff, September 2026; added by) | Record read as a percentage of its size | Record read as staff added a year | The two readings |
+| --- | --- | --- | --- |
+| Centers for Medicare & Medicaid Services (5,702; +2,500 by FY2034) | tight: needs 7.5% a year, record 8.7%; reached FY2034 | late by 1 year: needs 500 a year, record 419; reached FY2035 | depends on the reading |
+| Immigration courts (756; +914 by FY2033) | late by 1 year: needs 21.9% a year, record 17.4%; reached FY2034 | late: not by 2040: needs 228 a year, record 69; reached not by 2040 | late under both readings |
+| FEMA (20,126; +5,000 by FY2034) | on time: needs 4.5% a year, record 11.6%; reached FY2032 | tight: needs 1,000 a year, record 1,291; reached FY2033 | depends on the reading |
+| Housing and Urban Development (5,845; +3,300 by FY2034) | late: not by 2040: needs 9.4% a year, record 3.5%; reached not by 2040 | late: not by 2040: needs 660 a year, record 287; reached not by 2040 | late under both readings |
+| IRS (71,533; +30,000 by FY2034) | tight: needs 6.0% a year, record 7.2%; reached FY2034 | tight: needs 5,000 a year, record 6,186; reached FY2033 | same under both readings |
+| Labor: OSHA (1,557; +700 by FY2034) | late: not by 2040: needs 7.7% a year, record 3.3%; reached not by 2040 | late by 5 years: needs 140 a year, record 72; reached FY2039 | late under both readings |
+| Social Security Administration (49,720; +12,000 by FY2034) | late by 1 year: needs 4.4% a year, record 3.9%; reached FY2035 | tight: needs 2,400 a year, record 2,519; reached FY2034 | depends on the reading |
+| U.S. Citizenship and Immigration Services (20,322; +13,500 by FY2030) | late by 6 years: needs 29.0% a year, record 6.7%; reached FY2036 | late by 9 years: needs 6,750 a year, record 1,305; reached FY2039 | late under both readings |
+| USDA Rural Development (3,007; +2,000 by FY2032) | late: not by 2040: needs 18.5% a year, record 2.4%; reached not by 2040 | late: not by 2040: needs 667 a year, record 108; reached not by 2040 | late under both readings |
+| Labor: Wage and Hour Division (870; +1,300 by FY2034) | late by 3 years: needs 20.1% a year, record 12.5%; reached FY2037 | late by 5 years: needs 260 a year, record 132; reached FY2039 | late under both readings |
+<!-- generated:agencies:end -->
 
-**Immigration (USCIS and the courts): late.** USCIS needs 13,500 more staff when filing opens on October 1, 2030 and has about a fifth of them by then at its best sustained pace; at its best single year, held every year, it is still a year late. The courts reach 1,670 judges a year late, so the backlog clears about FY2036. *Recommended:* open filing by group through FY2031-33.
+**IRS: hiring tight; nine major changes in 2030 and six in 2031.** It must add 30,000 staff by FY2034, 6.0% a year against a best of 7.2% (FY2021-24, since lost). In 2030 it starts the paid leave contribution, the first climate dividend (October-December), the clean-vehicle and weight-distance charges, a voter-registration feed, immigration record checks, a new employer credit, the wealth tax and the mark-to-market tax, on top of the child benefit; the carbon price's return and the dividend's move onto the child benefit's monthly file come in January 2031 (`DEC-2026-12-02-05`). In 2021 it delivered monthly child payments in four months, and its backlog of unprocessed returns went to almost five times normal.
+- *Recommended, as a judgment (the same caveat: no test against history for how many launches an agency can carry).* Keep the child benefit and the main taxes on their dates. Move the voter-registration feed and the per-mile charges to 2031-32; the dividend's merger into the monthly payment file is already in 2031. The wealth tax's first valuation date is a decided item (`DEC-2026-12-01-02`); I flag it as the one most exposed to the staff it needs.
+- *Decided* (`DEC-2026-12-04-19`): keep as many in 2030 as possible; the per-mile charges move; the voter-registration feed stays early. Which launches move, and how the feed is ready well before the midterms, is in `irs-2030-launches.md`.
 
-**Labor enforcement (Wage and Hour, OSHA): late by three years and more.** The minimum-wage steps arrive on time; the inspectors do not. *Recommended:* accept it and say so, or fund state enforcement partners.
+**Social Security: tight on staff (at risk, no date change, `DEC-2026-12-04-25`: a year late by percentage, tight by number); paid leave is the risk.** Paid leave applications open in mid-2030 and benefits in January 2031, about 20 months after enactment. Ten states have built paid leave from nothing: the fastest took 30 months and the median 36. *Recommended, as a judgment from those cases:* benefits from January 2032.
 
-**Election offices: four new systems before November 2030.** The democratic renewal dossier already says the first covered election is 2032 if the law is late. *Recommended:* plan on 2032.
+**State unemployment offices: eight changes on January 1, 2031.** New benefit formula, new duration, a new employee test, work sharing, new triggers, record checks, wage insurance and a higher wage base, in 53 systems at once. In 2020, with three new programs at once, most states missed a 30-day mark on two of them. *Recommended, as a judgment (the count of changes an office can take has no test against history):* the formula and wage base in 2031, the record checks and work sharing in 2032, wage insurance in 2033, with the conformity grant paid ahead.
 
-**FEMA: on time.**
+**Immigration (USCIS and the courts): late.** USCIS needs 13,500 more staff when filing opens on October 1, 2030 and has about a fifth of them by then at its best sustained pace; at its best single year, held every year, it is still a year late. USCIS reaches its staff in FY2036 on the percentage reading and FY2039 by number. The courts reach 1,670 judges a year late on the percentage reading, so the backlog clears about FY2036; read as judges added a year (69 at best, against the plan's 250), they do not reach it by 2040 and the backlog date does not hold. *Recommended:* open filing by group through FY2031-33.
+
+**Labor enforcement (Wage and Hour, OSHA): late by three to five years or more on either reading.** The minimum-wage steps arrive on time; the inspectors do not. *Recommended:* accept it and say so, or fund state enforcement partners.
+
+**Election offices: four new systems before November 2030.** The democratic renewal dossier already says the first covered election is 2032 if the law is late. *Recommended:* plan on 2032. *Decided otherwise:* Espen kept November 2030 and made passing the act in 2029 a priority (`DEC-2026-12-04-45`); the model now places DEM-11's first grants in 2029, within 60 days of enactment (0.10.0).
+
+**FEMA: tight (at risk, no date change, `DEC-2026-12-04-25`: on time by percentage, tight by number).**
 
 ### The whole economy and prices
 
@@ -180,6 +203,6 @@ Central case, by year. Care and building workers are calendar years; agency staf
 
 ## 6. For the lead and the board
 
-- All five stages of the approved design are built: `MOD-delivery` 0.6.1, exploratory.
+- All five stages of the approved design are built: `MOD-delivery` 0.8.0, exploratory.
 - The ten recommendations in section 1 are options for a decision sheet. Each changes a date or a volume the dossiers set; none is decided here.
 - Three dossier inconsistencies found on the way (research note 09): the child benefit's start (on enactment in 2029, or July 2030); the carbon price's start (January or July 2030); the VAT's rate in the settlement text (about 4.9% in one place, 2.88% in another).

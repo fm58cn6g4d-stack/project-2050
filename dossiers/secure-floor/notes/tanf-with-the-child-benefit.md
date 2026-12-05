@@ -52,4 +52,4 @@ The two are not doubled on the budget: FAM-1 is booked on its own row, and TANF'
 ## Left for the secure floor's next revision
 
 - Whether to write the refocused purposes into TANF's statute or leave them to state plans with published spending by purpose.
-- Whether the work participation rates, which push states toward paperwork rather than help, should give way to an outcome measure. This is a design choice for Espen, not decided here.
+- Whether the work participation rates, which push states toward paperwork rather than help, should give way to an outcome measure. *Since decided:* option C, a yearly state scorecard with no sanction mandate (`DEC-2026-12-04-51`, `DEC-2026-12-05-02`), written as INC-6 in `4-specification.md`, part F.

@@ -192,6 +192,25 @@ class Institutions(unittest.TestCase):
             else:
                 self.assertFalse(a['status'].startswith('late'), k)
 
+    def test_hiring_by_number_reads_the_same_record(self):
+        """The staff-a-year reading uses the numbers the record basis quotes, and its verdict follows its own arithmetic."""
+        import re
+        for r in m.INST.hiring_rows():
+            quoted = [int(x.replace(',', '')) for x in re.findall(r'\+([\d,]+)', r['record_basis'])][:2]
+            self.assertEqual([int(r['record_staff_sustained']), int(r['record_staff_best_year'])], quoted, r['id'])
+            self.assertGreaterEqual(int(r['record_staff_best_year']), int(r['record_staff_sustained']), r['id'])
+        h = self.res['institutions']['hiring']
+        for k, a in h['agencies'].items():
+            n = a['cases']['central']['by_number']
+            self.assertEqual(a['status_by_number'].startswith('late'), n['needed_a_year'] > n['record_a_year'] + 1e-9, k)
+            late = [a['status'].startswith('late'), a['status_by_number'].startswith('late')]
+            if a['readings_agree'] == 'late under both readings':
+                self.assertEqual(late, [True, True], k)
+            self.assertEqual(k in h['depends_on_reading'], a['readings_agree'] == 'depends on the reading', k)
+        irs = _series(HIRING_DATA, 'IRS', 'On-board staff, end of September: IRS (all staff)')
+        best = max((irs[y] - irs[y - 3]) / 3 for y in irs if y - 3 in irs and y <= 2025)
+        self.assertAlmostEqual(best, float({r['id']: r for r in m.INST.hiring_rows()}['irs']['record_staff_sustained']), delta=0.5)
+
     def test_hiring_sources_exist(self):
         import re
         for r in m.INST.hiring_rows():
@@ -496,7 +515,8 @@ def episode_rows(ev):
         ev(B('BM-DEL-18', 'Construction, 2013-18: jobs grew 4.5% a year while building prices rose about 2.5% a year. A pace with no unusual price rise should not read high: the growth above which the model flags construction high should be at least 4.5',
              (4.5, 99.0), N5 + ' (BLS CES through FRED, USCONS; producer price index for new warehouse building, PCU236221236221)', 'BLS, read December 2026', '% a year',
              0.1, 'range', 'a tenth of a point',
-             'Independent, and a miss that teaches something: the model would have flagged 2013-18 high, and little happened to prices. Those years rehired workers laid off in the 2008-10 bust (2.2 million construction jobs lost). The flags assume growth from full employment, as CBO projects for 2029-36; after a slump they overstate pressure.'),
+             'Partly in-sample, and a miss that teaches something: the construction ceiling\'s own evidence cites 2013-18 (`ceiling_pts_construction`), so this is not an independent test. The model would have flagged 2013-18 high, and little happened to prices. Those years rehired workers laid off in the 2008-10 bust (2.2 million construction jobs lost). The flags assume growth from full employment, as CBO projects for 2029-36; after a slump they overstate pressure.',
+             in_sample=True),
            g('construction', 'high')),
         ev(B('BM-DEL-19', 'Health jobs after the 2014 coverage expansion: growth ran 0.9 point a year above its earlier trend in 2015-16 with no pay spike and waits up about a day. A pace that was absorbed should read low: the extra growth at which the model first flags nurses raised should be at least 0.9',
              (0.9, 99.0), N3 + ' (BLS CES through FRED, CES6562000101; Health Affairs and NEJM studies cited there)', 'BLS, read December 2026', 'points a year',
@@ -538,6 +558,101 @@ def write_card():
         s = s[:a] + block + s[b:]
     with open(CARD, 'w', encoding='utf-8') as f:
         f.write(s)
+
+
+class BaajaPaths(unittest.TestCase):
+    """0.9.0: BAAJA in the baseline under two capacity paths (baaja.py; levers in baaja_paths.csv)."""
+
+    @classmethod
+    def setUpClass(cls):
+        import baaja
+        cls.B = baaja
+        cls.L, cls.A = baaja.levers(), baaja.agencies()
+        cls.R = baaja.run()
+
+    def test_every_agency_row_is_sourced(self):
+        for a in self.A:
+            for k in ('target_basis', 'record_basis', 'source', 'base_year'):
+                self.assertTrue(a[k].strip() and 'PLACEHOLDER' not in a[k], f"{a['id']}: {k} is empty")
+
+    def test_every_lever_has_a_basis(self):
+        import csv
+        for r in csv.DictReader(open(self.B.PATHS_FILE, encoding='utf-8')):
+            self.assertTrue(r['basis'].strip(), r['lever'])
+
+    def test_staff_rise_to_target_and_never_past_it(self):
+        sp = self.B.staff_paths(self.L, self.A)
+        for a in self.A:
+            for p in self.B.PATHS:
+                for rd in self.B.READINGS:
+                    path = sp[(a['id'], p, rd)]
+                    prev = a['base_staff']
+                    for fy in self.B.FYS:
+                        self.assertGreaterEqual(path[fy], prev - 1e-9)
+                        self.assertLessEqual(path[fy], max(a['target'], a['base_staff']) + 1e-6)
+                        prev = path[fy]
+
+    def test_early_path_is_never_behind_the_late_one(self):
+        sp = self.B.staff_paths(self.L, self.A)
+        for a in self.A:
+            for rd in self.B.READINGS:
+                for fy in self.B.FYS:
+                    self.assertGreaterEqual(sp[(a['id'], 'E', rd)][fy], sp[(a['id'], 'L', rd)][fy] - 1e-9)
+        la = self.R['line_arrival']
+        self.assertLessEqual(la['E']['first_lines_in_service'], la['L']['first_lines_in_service'])
+
+    def test_the_law_never_beats_its_statutory_strength(self):
+        st = self.R['statutory_path']
+        for p in self.B.PATHS:
+            for y, v in self.R['permit_path'][p].items():
+                self.assertGreaterEqual(v, 0.0)
+                self.assertLessEqual(v, st[y] + 1e-12)
+
+    def test_baaja_shortens_the_builders_lines(self):
+        for p, la in self.R['line_arrival'].items():
+            self.assertLess(la['first_lines_in_service'], la['without_baaja'] + 1e-9, p)
+
+
+class DemandWorld(unittest.TestCase):
+    """0.10.0: the energy model's demand-world build (demand_world.py, DEC-2026-12-04-49)."""
+
+    @classmethod
+    def setUpClass(cls):
+        import demand_world
+        cls.W = demand_world
+        cls.R = demand_world.run(m)
+
+    def test_build_is_the_energy_engines(self):
+        self.assertEqual(open(self.W.OUT).read(), self.W.text(self.W.build()),
+                         'demand_world_build.csv is stale: run python3 models/tools/delivery/demand_world.py')
+
+    def test_plan_build_is_near_the_goal_ramp(self):
+        # DEC-2026-12-04-47's round numbers; the demand world should stay within 10% of them, or the note needs rewriting
+        for y, gw in self.R['goals_gw'].items():
+            self.assertLess(abs(self.R['wind_solar_gw']['plan'][y] / gw - 1), 0.10, y)
+
+    def test_the_scenario_leaves_the_results_of_record_alone(self):
+        before = {k: dict(v) for k, v in m.BUILD.items()}
+        p_before = {k: dict(v['none']) for k, v in m.P.items() if 'none' in v}
+        self.W.run(m)
+        self.assertEqual(before, m.BUILD)
+        self.assertEqual(p_before, {k: dict(v['none']) for k, v in m.P.items() if 'none' in v})
+        for g in self.W.TRADES:
+            self.assertEqual(self.R['results_of_record'][g]['shortfall_k'],
+                             {y: v['shortfall'] for y, v in m.group_balance(g, 'central')['years'].items()})
+
+    def test_the_whole_ramp_is_never_below_the_plans_own(self):
+        a, b = self.W.paths('A'), self.W.paths('B')
+        for k in a:
+            for y in a[k]:
+                self.assertGreaterEqual(b[k][y], a[k][y] - 1e-9, (k, y))
+
+    def test_levers_never_make_a_trade_shorter(self):
+        for rd in ('A', 'B'):
+            L = self.R['readings'][rd]['levers']
+            for g in self.W.TRADES:
+                for name in ('early_training', 'early_training_2', 'apprenticeships', 'both'):
+                    self.assertLessEqual(L[name][g]['peak_shortfall_k'], L['as_planned'][g]['peak_shortfall_k'] + 1e-9, (rd, g, name))
 
 
 class Validation(unittest.TestCase):

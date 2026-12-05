@@ -5,6 +5,7 @@ Role: the home Espen approved on December 3, 2026 for the evidence behind the de
 | Path | What it is |
 | --- | --- |
 | `findings.md` | **Start here.** The answer for Espen: each initiative on time, tight or late, why, and the recommended plan change; the real-resource calendar |
+| `irs-2030-launches.md` | The follow-up to `DEC-2026-12-04-19`: which of the IRS's eleven 2030 launches move (the per-mile charges), and how the voter-registration feed is ready well before the 2030 midterms |
 | `research/01-dossier-workforce-inventory.md` | What the dossiers already say about workers, agency staff and physical limits, with file and line |
 | `research/02-model-toolkit-inventory.md` | What the existing models can supply to this one, and the toolkit rules a new model follows |
 | `research/03-care-workforce-history.md` | Job history, training time and pay response for care occupations (behind stage 1's growth ceilings) |
@@ -24,7 +25,7 @@ Role: the home Espen approved on December 3, 2026 for the evidence behind the de
 
 ## Where the model stands (all five stages built, December 4, 2026)
 
-`MOD-delivery` 0.6.1 holds every stage of the approved design. The findings and recommended plan changes are in `findings.md`; they are options for Espen and change nothing by themselves. Run the model with `python3 models/tools/delivery/delivery_run.py --print`; its card and changelog are in `models/tools/delivery/`.
+`MOD-delivery` 0.9.0 holds every stage of the approved design. The findings and recommended plan changes are in `findings.md`; they are options for Espen and change nothing by themselves. The BAAJA re-run under two capacity paths (0.9.0) is in `dossiers/foundations/notes/baaja-paths.md`. Run the model with `python3 models/tools/delivery/delivery_run.py --print`; its card and changelog are in `models/tools/delivery/`.
 
 **What would come next, if Espen wants it:** rerunning the budget model on any date Espen changes; the evidence register below; the dossier fixes listed in `findings.md`, section 6.
 
