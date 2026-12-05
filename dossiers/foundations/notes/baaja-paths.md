@@ -140,15 +140,15 @@ What changes:
 - **The build ramp sets the 2035 figure through 2034; from 2035 the grid's connection limit binds again.** The ceiling's starting level matters as much as its growth: each 5 GW on the 2026 ceiling is worth 3 to 4 points in 2035. Transmission runs ahead of what can be connected until 2034: the grid could take about 124 GW in 2033, against about 108 GW of building. The transmission range moves 2035 by under a point.
 - **Starting early helps.** A year earlier adds about 1.5 points in 2035; two years, about 2.5. Starting in 2027-28 needs the 2027-28 exception: states, a Democratic Congress, or pooled orders placed as soon as the plan takes office.
 - **BAAJA's gain is about 5 points in 2035 and 12 in 2040** (73% against 68%; 95% against 83%).
-- **The plan's grid provisions** add nothing measurable in 2035 and about 1.5 points in 2040.
+- **The plan's grid provisions** add nothing in 2035 (on 0.2.3, slightly less: 73.2% with them, 73.6% without, within the noise of the line ceiling) and about 1.5 points in 2040.
 - **Unchanged:** both paths give the same clean power. The builder's first lines stay 2037 on both paths. Transmission is about 22.8 TW-miles by 2035.
 - **The standard's payments are lower than booked** (about $118 billion over FY2030-39 against $163 billion; 0.2.0 had $193 billion). They swing from $24 billion to $331 billion across the build-constraint range. Nothing is rebooked.
 
-**The grid statute and builder, and where the transmission comes from** (asked by Espen through the lead, December 4). Path L, 2035, re-run on the current engine (`MOD-energy` 0.2.2, December 5):
+**The grid statute and builder, and where the transmission comes from** (asked by Espen through the lead, December 4). Path L, 2035, re-run on the current engine (`MOD-energy` 0.2.3, December 5; the hand-set row is the same on 0.2.2):
 
 | Run | All | Without builder | Without statute | Without either | Statute share | Builder share |
 | --- | --- | --- | --- | --- | --- | --- |
-| Demand world | 73.2% | 73.2% | 73.2% | 73.2% | 0 | about 0.1 |
+| Demand world (0.2.3) | 73.2% | 73.6% | 73.2% | 73.6% | 0 | about -0.4 |
 | Hand-set effect | 78.1% | 76.7% | 77.8% | 76.3% | about 0.4 | about 1.5 |
 
 - **The "about 3 points" was a leftover.** It came from the hand-set run before the builder's start year moved its transmission ramp. It does not hold in the demand world.
