@@ -2,7 +2,7 @@
 
 Role: an independent, read-only review that Espen ran with Gemini against main, supplied to the lead on November 30. Status: **evidence, not adopted.** Nothing here changes a booked figure or a decision. Each finding has to be checked against the repository before it's used (`DEC-2026-11-13-15`).
 
-The main report is [`handoff-report-take-home-2026-11-30.md`](handoff-report-take-home-2026-11-30.md). Its scripts and outputs sit alongside it. The interactive explorer it built (`take-home-explorer.html`, 3.2 MB) is not committed; `build_take_home_explorer.py` rebuilds it.
+The main report is [`handoff-report-take-home-2026-11-30.md`](handoff-report-take-home-2026-11-30.md). Its scripts and outputs sit alongside it. The interactive explorer it built (`take-home-explorer.html`, 3.2 MB) is not committed; `build_take_home_explorer.py` rebuilds it only on the reviewer's own machine (its paths are hard-coded), and its child-benefit column clamps each unit's change at zero, hiding units that lose the old credit, so it overstates that column (Codex on #527). The project's own views are in `../take-home-views.md`.
 
 Where each finding goes on the board:
 - **VAT scaling in `fiscal_revision.TakeHome`** (said to scale by GDP growth, 1.70×, rather than income growth, 1.41×): verify, and fix it if it's a defect (R05/R06). **Checked December 1, 2026: not a defect.** 1.70× is GDP from 2026 and 1.41× is GDP per household from 2029; on one base year they agree, and the 1.41/1.70 rescaling would cut the VAT by about 17%. Two smaller count errors were real and are fixed: the test read 55.2% of workers ahead, not 54.6%, and since D3's exemption (`DEC-2026-12-01-08`) it reads 57.2% ([`../take-home-views.md`](../take-home-views.md) part 1).

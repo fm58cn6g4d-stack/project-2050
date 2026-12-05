@@ -21,29 +21,29 @@ Status distinguishes a recommendation from authorization to adopt it. All rows a
 | ID | Recommendation / deliverable | Status | Next action |
 | --- | --- | --- | --- |
 | R01 | Annual whole-federal-budget current law / booked plan / difference: revenue, primary spending and balance, interest, total spending, deficit, public debt, dollars and GDP shares | Merged in #517 and #521; refreshed with #520 | Report and CSV generated; refresh from each new numerical booking and validate signs, GDP denominators and provenance |
-| R02 | Reconcile stale financing, housing and care summaries | Partly done: board and settlement opening | Continue the dossier audit; identify current adopted commitment before rewriting each summary; historical options stay explicitly historical |
-| R03 | 2029–32 legislative and household-delivery sequence | Queued | Include narrow-majority, procedural-failure and later-loss-of-control branches; distinguish enactment and delivery |
-| R04 | Complete household incidence for omitted adopted provisions | Queued | Transportation taxes and latest housing change first; reconcile every adopted line before claiming completeness |
-| R05 | Separate earnings, disposable cash and service-inclusive resources; before/after quintile distributions | Queued | Define denominators and populations; do not treat the prior income-equivalent overlay as earnings or national-income shares |
-| R06 | Subgroup winners/losers and household cash flow by year | Queued | Include childless workers, retirees, renters, rural households and income shocks |
-| R07 | Compare smaller/later VAT, lower household health contributions, debt endpoints and bounded early delivery | Analysis only | Prior mechanical illustrations hold GDP/rates fixed; reproduce against current main and jointly stress before any decision |
-| R08 | Price temporary leave/education contribution bridges | Analysis only | Preserve services and reserves; account for offsets and rate responses; the illustrative $300B envelope is not adopted |
-| R09 | Review first health wave and later transition of already-insured children | Queued | Reprice contributions and compensation as well as coverage costs; maintain prompt uninsured-child coverage |
-| R10 | Health continuity and overlapping premiums/contributions | Queued | Trace transition cohorts and identify actual net double-payment cases rather than assume them |
-| R11 | Later additional household fuel taxes with repair/transit bridge | Queued | Price the bridge and household incidence; keep maintenance and service delivery funded |
-| R12 | Faster wage floor and earlier childless-worker assistance | Queued | Compare current path with $12 initially / $17 by 2033 as an option; assess prices, employment and small businesses |
-| R13 | Combined health, child-care, home-care and agency implementation capacity | Queued | Identify shared workforce/system bottlenecks and continuity measures; sequence lower-priority expansions |
-| R14 | Housing/clean-power supply, unmet need, emissions and affordability | Queued | Compare funded reach with promises; price options that change outcomes |
-| R15 | Early democratic/labor institutions; delivery-focused competition, innovation and small-business agenda | Queued | Protect enabling institutions and scope new work around concrete bottlenecks |
-| R16 | No-later-VAT, legal/revenue-loss and health-cost contingencies | Queued | Apply joint downside tests; name financing and commitment choices without weakening D3/D4 |
-| R17 | VAT rebate response to current income shocks and household size | Queued | Compare burden and cost of current-income updates and phase-out alternatives |
-| R18 | Compact Espen decision batch and Monday handoff | Initial handoff prepared; later decision batch queued | Espen now sets the November 30 hand-back target at 2 a.m. ET (07:00 UTC); preserve the earlier reported 07:30 UTC trigger as unverified schedule metadata, not the target; hand back current queue and model scopes |
-| R19 | Practitioner and affected-person scrutiny before a full public release | Queued | Prepare review questions and material; do not contact anyone without Espen's authorization |
-| R20 | Joint tax-stack, avoidance, legal and administrative review | Queued | Assess actual yield and incidence across corporate, wealth, capital, payroll and income taxes; do not assume additional top-rate increases yield their headline amounts |
-| R21 | A few measurable first-term outcomes and household delivery targets | Queued | Use `charter/outcomes.md`; propose targets tied to bank accounts, service access and worker power for Espen to decide, rather than inventing commitments |
-| R22 | Complete the FY2029/FY2030 governing-budget bridge, including increases to existing programs | Governing sequence/cash scenarios merged; child-cost basis audited; booking/allocation pending | See [child-cost reconciliation](notes/fy2029-child-reconciliation.md) and [FY2029 coverage review](notes/fy2029-coverage-review.md); distinguish adopted-but-unbooked cash, new acceleration choices, and additional appropriations above baseline; do not read the booked $5B advance as a completed first-year budget |
-| R23 | Distinguish debt held by the public from gross federal debt | Public debt is explicitly labeled; gross-debt reconciliation queued | The user asked for total debt. Add gross debt only after reconciling all intragovernmental holdings; do not relabel public debt or add selected fund reserves as if they were the entire difference |
-| R24 | Full federal appropriations/outlays and detailed-revenue integration, with an interactive policy-overlay explorer | Requested by Espen; scoped, implementation queued | [Implementation brief](notes/federal-budget-integration.md): reconcile actual/enacted/projected baseline detail, layer policy changes without double counting, and show annual/selectable-decade totals; begin with R22, then full model and interface |
+| R02 | Reconcile stale financing, housing and care summaries | Partly done (#326; the settlement's stale parts on `claude/fable-2b-stage5`) | Re-read each dossier summary against the generated figures after R07-R17 books (ledger WS row) |
+| R03 | 2029–32 legislative and household-delivery sequence | Partly done: delivery capacity by year in MOD-delivery (#577, #597, #598; `DEC-2026-12-04-15` to `-26`) | One calendar joining MOD-delivery's dates with the bills' enactment dates, after R07-R17 |
+| R04 | Complete household incidence for omitted adopted provisions | Done (#540) | — |
+| R05 | Separate earnings, disposable cash and service-inclusive resources; before/after quintile distributions | Done (#539, #541, #542) | — |
+| R06 | Subgroup winners/losers and household cash flow by year | Done (#541, #542) | — |
+| R07 | Compare smaller/later VAT, lower household health contributions, debt endpoints and bounded early delivery | In progress: R07-R17 stage 1 (`DEC-2026-12-04-27`) | Espen chooses among 2-3 debt packages; stage 2 books the chosen one |
+| R08 | Price temporary leave/education contribution bridges | In progress inside R07-R17 | As R07 |
+| R09 | Review first health wave and later transition of already-insured children | In progress inside R07-R17 | As R07 |
+| R10 | Health continuity and overlapping premiums/contributions | Not started | A note tracing who pays twice in 2031-35 |
+| R11 | Later additional household fuel taxes with repair/transit bridge | In progress inside R07-R17 | As R07 |
+| R12 | Faster wage floor and earlier childless-worker assistance | Minimum wage booked (#554, #556); the faster path not priced | Price as an R07-R17 option if B3 or F2 needs it |
+| R13 | Combined health, child-care, home-care and agency implementation capacity | Done: MOD-delivery (#570 to #598) | — |
+| R14 | Housing/clean-power supply, unmet need, emissions and affordability | Clean power done (#587, #588, #595; `DEC-2026-12-04-46`, `-47`); housing reach not redone | A housing reach-against-need table on current bookings |
+| R15 | Early democratic/labor institutions; delivery-focused competition, innovation and small-business agenda | Not started | Scope with Espen at the stage-boundary review |
+| R16 | No-later-VAT, legal/revenue-loss and health-cost contingencies | Done: the risk register (#602) | Backups stay proposals until sized (`DEC-2026-12-04-30`) |
+| R17 | VAT rebate response to current income shocks and household size | In progress inside R07-R17 | As R07 |
+| R18 | Compact Espen decision batch and Monday handoff | Superseded by the decision pages and the three-shelf sheet (`DEC-2026-12-04-06`, `-14`) | — |
+| R19 | Practitioner and affected-person scrutiny before a full public release | Held at Espen's word (`DEC-2026-12-04-28`) | — |
+| R20 | Joint tax-stack, avoidance, legal and administrative review | Not started: the estimation-bias audit (`DEC-2026-12-03-09`) has not run | Espen: run it before or after R07-R17's packages |
+| R21 | A few measurable first-term outcomes and household delivery targets | Done (`DEC-2026-12-03-08`, `DEC-2026-12-04-07`; `charter/outcomes.md`) | Measure each target (ledger WS rows) |
+| R22 | Complete the FY2029/FY2030 governing-budget bridge, including increases to existing programs | Steps 1-4 done and booked (#529 to #543); G32 D is a placeholder | Revisit G32 with the scenario app's recompute (R24.4b); the rest in R07-R17's unbooked list |
+| R23 | Distinguish debt held by the public from gross federal debt | Not started | Reconcile intragovernmental holdings, then add gross debt |
+| R24 | Full federal appropriations/outlays and detailed-revenue integration, with an interactive policy-overlay explorer | R24.1 to R24.4a done (#533, #544-#546, #549-#553, #574); R24.3a, 4b, 4c, 5, 6, 7 owed | R24.3a, the interoperability contract, first (`notes/budget-model-unification.md` part 5) |
 
 ## Validation and boundaries
 

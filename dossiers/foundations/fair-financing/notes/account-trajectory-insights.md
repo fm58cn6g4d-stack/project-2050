@@ -280,6 +280,8 @@ On the candidates:
 
 ## Questions for Espen
 
+All five are answered: (1) restore the six programs to FY2024 real levels (`DEC-2026-12-01-18`, booked in #562); (2) OUT-05's disaster and flood half gets its own lines (`-19`); (3) both new outcome areas, for the outcomes refresh (`-20`); (4) price every item 7 candidate beside G11 (`-21`); (5) TANF is kept and refocused (`DEC-2026-12-02-01`). The questions as asked:
+
 Each is bounded; none blocks R24.3.
 
 1. **Programs with no row.** For WIC, LIHEAP, Head Start, TANF, the child care entitlement and the Social Services Block Grant, should the plan state a stance: (A) leave at CBO's baseline, (B) restore to FY2024 real levels, (C) hold at a FY2024 share of GDP, or (D) fold into FAM-1/FAM-2? (D) is already implied for the child care pieces.

@@ -1,6 +1,6 @@
 # What else I would fix about Project 2050
 
-Role: an open-ended review by the Fable 2b session (`session_01UQzgBu7vFUnGrzBJe8RrXA`), written for Espen (they/them) at their request of December 4, 2026. Status: a note for Espen's review; it decides nothing, changes no file but this one, and proposes no figure of its own.
+Role: an open-ended review by the Fable 2b session (`session_01UQzgBu7vFUnGrzBJe8RrXA`), written for Espen (they/them) at their request of December 4, 2026. Status: a note for Espen's review; its counts are as of December 4, before #578 and #581 merged; it decides nothing, changes no file but this one, and proposes no figure of its own.
 
 **The whole federal budget first.** As booked, the overall federal deficit is $2,303.8B (4.25% of GDP) in FY2040. Debt held by the public is 116.05% of GDP in FY2040 and 113.50% in FY2056, 13.5 points above the goal of under 100% (`DEC-2026-12-03-01`). Nothing here moves those figures. The general fund's margin is a separate measure and not a surplus.
 
@@ -19,7 +19,7 @@ Role: an open-ended review by the Fable 2b session (`session_01UQzgBu7vFUnGrzBJe
 
 ## 1. Close the debt gap before booking anything else
 
-**What I see.** The goal is under 100% of GDP in FY2056. The booked plan is at 113.5%. Closing the gap takes savings or revenue of about 0.54% of GDP a year, phased in over FY2032–36 (about $294B in FY2040). That is the arithmetic of `dossiers/foundations/notes/fable-2b-design.md`, part 2. Every figure the project publishes until then describes a plan that fails its own test. Meanwhile bookings kept arriving: six of them added 3.25 points between November 30 and December 3.
+**What I see.** The goal is under 100% of GDP in FY2056. The booked plan is at 113.5%. Closing the gap takes savings or revenue of about 0.54% of GDP a year, phased in over FY2032–36 (about $294B in FY2040). That is the arithmetic of `dossiers/foundations/notes/fable-2b-design.md`, part 2. Every figure the project publishes until then describes a plan that fails its own test. Meanwhile bookings kept arriving: five bookings and one re-estimate (#561) added 3.25 points between November 30 and December 3.
 
 **What I would do.**
 - Make the financing review (R07–R17) the next piece of work, ahead of new bookings. A booking that cannot wait carries its offset.

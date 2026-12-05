@@ -1236,5 +1236,167 @@
   "sources": [],
   "cost_source": "6-cost.md, part 1",
   "spec": "dossiers/secure-floor/4-specification.md"
+ },
+ {
+  "id": "INC-6.01",
+  "title": "The block grant at its FY2024 real level, aimed at what FAM-1 does not do",
+  "agenda": "INC-6",
+  "status": "decided, DEC-2026-12-02-01; the level DEC-2026-12-01-18; booked as RST-TANF",
+  "decisions": [
+   "DEC-2026-12-01-18",
+   "DEC-2026-12-02-01"
+  ],
+  "parameters": "The grant held at its FY2024 budget authority in real terms ($17.66 billion in FY2026 dollars), on the condition that state effort holds (INC-6.05). Its purposes, as refocused: short-term emergency help when income drops (diversion payments, rent or utility arrears, a repair that keeps a job), paid on the family's own account of the emergency; work supports and case management; child-welfare prevention. Monthly cash help stays allowed; states choose the mix, and HHS publishes each state's spending by purpose (INC-6.03) rather than a cap. States may not count the child benefit as income or a resource for TANF (INC-5.01 already says so; state plans say it plainly). *Open:* whether the refocused purposes go into the statute or stay in state plans with published spending (the note's last section)",
+  "eligibility": "",
+  "vehicle": [
+   {
+    "vehicle": "FLOOR",
+    "kind": "regular_order",
+    "note": "the grant's restoration, booked as RST-TANF; the purposes with the TANF reauthorization"
+   }
+  ],
+  "agency": "HHS (ACF, Office of Family Assistance); states",
+  "current_law": "A fixed $16.5 billion block grant since 1996, flat in dollars in CBO's baseline [EV-SEC-052]",
+  "evidence": [
+   "EV-SEC-050",
+   "EV-SEC-051",
+   "EV-SEC-052"
+  ],
+  "sources": [],
+  "cost_source": "4-specification.md, part F (about zero; RST-TANF for the grant)",
+  "spec": "dossiers/secure-floor/4-specification.md"
+ },
+ {
+  "id": "INC-6.02",
+  "title": "The work participation rates end",
+  "agenda": "INC-6",
+  "status": "decided, option C part 1, DEC-2026-12-04-51",
+  "decisions": [
+   "DEC-2026-12-04-51"
+  ],
+  "parameters": "End the 50% all-family and 90% two-parent rates, the caseload reduction credit and the excess-MOE credit (Social Security Act sec. 407(a)-(b)), and the penalty for missing the rates (sec. 409). States no longer track and verify hours for each work-eligible family each month",
+  "eligibility": "",
+  "vehicle": [
+   {
+    "vehicle": "FLOOR",
+    "kind": "regular_order",
+    "note": "the plan's TANF reauthorization (regular order), or the restoration's own bill"
+   }
+  ],
+  "agency": "HHS; states",
+  "current_law": "50% and 90% work participation rates, the caseload reduction credit and the penalty for missing them (42 U.S.C. 607, 609)",
+  "evidence": [
+   "EV-SEC-050"
+  ],
+  "sources": [],
+  "cost_source": "4-specification.md, part F (about zero; RST-TANF for the grant)",
+  "spec": "dossiers/secure-floor/4-specification.md"
+ },
+ {
+  "id": "INC-6.03",
+  "title": "A yearly scorecard for each state, from data already reported or held",
+  "agenda": "INC-6",
+  "status": "decided, option C part 2",
+  "decisions": [
+   "DEC-2026-12-04-51"
+  ],
+  "parameters": "Published each year from FY2030: *employment after TANF* (job entry, job keeping and earnings, the measures the 2023 law already requires states to report); *reach* (families helped per 100 poor families with children, for cash help and for short-term help); *spending by purpose* (federal and state money, by the refocused purposes). No new report from families; states report what they report today",
+  "eligibility": "",
+  "vehicle": [
+   {
+    "vehicle": "FLOOR",
+    "kind": "regular_order",
+    "note": "the plan's TANF reauthorization (regular order), or the restoration's own bill"
+   }
+  ],
+  "agency": "HHS (Office of Family Assistance)",
+  "current_law": "States report employment outcomes under the 2023 law; no published reach or spending-by-purpose scorecard",
+  "evidence": [
+   "EV-SEC-050",
+   "EV-SEC-051"
+  ],
+  "sources": [],
+  "cost_source": "4-specification.md, part F (about zero; RST-TANF for the grant)",
+  "spec": "dossiers/secure-floor/4-specification.md"
+ },
+ {
+  "id": "INC-6.04",
+  "title": "A review trigger, not a money penalty",
+  "agenda": "INC-6",
+  "status": "decided, option C part 3",
+  "decisions": [
+   "DEC-2026-12-04-51"
+  ],
+  "parameters": "A state in the bottom fifth on reach or on employment after TANF for two years in a row gets a federal review and technical help, and publishes a plan. The only money penalty is for not reporting",
+  "eligibility": "",
+  "vehicle": [
+   {
+    "vehicle": "FLOOR",
+    "kind": "regular_order",
+    "note": "the plan's TANF reauthorization (regular order), or the restoration's own bill"
+   }
+  ],
+  "agency": "HHS",
+  "current_law": "Penalties and corrective plans for missing the rates",
+  "evidence": [
+   "EV-SEC-050"
+  ],
+  "sources": [],
+  "cost_source": "4-specification.md, part F (about zero; RST-TANF for the grant)",
+  "spec": "dossiers/secure-floor/4-specification.md"
+ },
+ {
+  "id": "INC-6.05",
+  "title": "States' own spending held at 75% for every state",
+  "agenda": "INC-6",
+  "status": "decided, option C part 4; confirmed DEC-2026-12-05-02",
+  "decisions": [
+   "DEC-2026-12-04-51",
+   "DEC-2026-12-05-02"
+  ],
+  "parameters": "A conforming amendment to sec. 409(a)(7)(B)(ii): each state's maintenance of effort is 75% of its FY1994 level, the level it reaches today by meeting the rates, so that no state's required spending rises once the rates are gone. The FY1994 base is not reset or indexed; the existing MOE reporting checks it",
+  "eligibility": "",
+  "vehicle": [
+   {
+    "vehicle": "FLOOR",
+    "kind": "regular_order",
+    "note": "the plan's TANF reauthorization (regular order), or the restoration's own bill"
+   }
+  ],
+  "agency": "HHS; states",
+  "current_law": "80% of the FY1994 level, 75% for a state that meets the rates (42 U.S.C. 609(a)(7))",
+  "evidence": [
+   "EV-SEC-052"
+  ],
+  "sources": [],
+  "cost_source": "4-specification.md, part F (about zero; RST-TANF for the grant)",
+  "spec": "dossiers/secure-floor/4-specification.md"
+ },
+ {
+  "id": "INC-6.06",
+  "title": "Shared rule 6 applies: help is an offer",
+  "agenda": "INC-6",
+  "status": "decided, option C part 5; the 24-month rule confirmed DEC-2026-12-05-02",
+  "decisions": [
+   "DEC-2026-12-04-51",
+   "DEC-2026-12-05-02"
+  ],
+  "parameters": "End the federal rule that states must sanction parents who do not take part in work (sec. 407(e)) and the state-plan rule that a parent must be required to work once ready or after 24 months of assistance (sec. 402(a)(1)(A)(ii)). Work supports, training and job search are offered, with child care (FAM-2) and transport; cash help paid from federal TANF or MOE money is not conditioned on work hours",
+  "eligibility": "",
+  "vehicle": [
+   {
+    "vehicle": "FLOOR",
+    "kind": "regular_order",
+    "note": "the plan's TANF reauthorization (regular order), or the restoration's own bill"
+   }
+  ],
+  "agency": "HHS; states",
+  "current_law": "States must sanction parents who refuse work (42 U.S.C. 607(e)) and require work after 24 months (602(a)(1)(A)(ii))",
+  "evidence": [
+   "EV-SEC-050"
+  ],
+  "sources": [],
+  "cost_source": "4-specification.md, part F (about zero; RST-TANF for the grant)",
+  "spec": "dossiers/secure-floor/4-specification.md"
  }
 ]
