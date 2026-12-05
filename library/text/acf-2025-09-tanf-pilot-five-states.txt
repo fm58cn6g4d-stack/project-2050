@@ -1,0 +1,59 @@
+Source: https://peerta.acf.hhs.gov/content/acf-launches-redesigned-welfare-pilot-five-states-promote-work-reduce-government-dependency
+Publisher: Administration for Children and Families (HHS)
+Retrieved: 2026-12-05
+Original SHA-256: fa0fa8a77eaa10f0f273ef0916b8af0008d4294b28941b1c0ef34e3962429212
+Rights: public domain (U.S. government work)
+Text version made by library/fetch_public.py; passages are verbatim.
+---
+ACF Launches Redesigned Welfare Pilot with Five States to Promote Work, Reduce Government Dependency, and Strengthen Families | Peer TA Network - TANF
+Skip to main content
+Policy Announcement / Memoranda
+ACF Launches Redesigned Welfare Pilot with Five States to Promote Work, Reduce Government Dependency, and Strengthen Families
+The pilot is authorized under the Fiscal Responsibility Act of 2023 and reflects the Administration’s commitment to reshaping welfare programs to encourage employment, personal responsibility, and strong, stable two-parent families. States were encouraged to propose alternative performance measures to the work participation rate that prioritize rapid employment outcomes, earnings progression, and reduced dependency on Temporary Assistance for Needy Families (TANF), Medicaid, Supplemental Nutrition Assistance Program (SNAP) benefits, and other welfare.
+The Administration for Children and Families (ACF) at the U.S. Department of Health and Human Services selected Arizona, Iowa, Nebraska, Ohio, and Virginia to participate in the redesigned TANF pilot. These states were chosen from a strong applicant pool to develop models and metrics other states can replicate to help families achieve self-sufficiency. In addition to concretely tracking employment and earnings, pilot states will pursue the following strategies to reduce dependency:
+Arizona will engage directly with employers that have vacancies for in-demand, well-paying positions to directly connect TANF participants with quality, sustainable employment.
+Iowa will improve referral coordination across services, enhance the quality of information available to TANF participants through financial literacy and decision-making tools, and build partnerships with employers to create employment and matched savings opportunities.
+Nebraska, in partnership with community organizations, colleges, and businesses, will develop personalized pathways for TANF participants to strengthen connections to local jobs. Pathways will include referrals to Nebraska’s TANF-funded Fatherhood and Healthy Marriage Initiative.
+Ohio will implement a personalized “well-being assessment” for TANF participants, which will include intensive case management services, financial literacy training, and support for counties to build community capacity.
+Virginia will establish Personalized Results Plans for TANF participants to build upon the success of the Career Pathway Pilot, which blends sector-based training, intensive case management, and employment engagement to support participants as they gain credentials in fields like health care and skilled trades.
+The TANF pilot program officially launches on October 1, 2025.
+Source
+OFA Peer TA
+OFA Initiatives
+TANF Outcomes Technical Assistance and Logistics: TOTAL
+State
+Arizona
+Iowa
+Nebraska
+Ohio
+Virginia
+Topics/Subtopics
+Employment
+Education and Training
+Career Pathways
+Family Strengthening
+Healthy Relationships and Marriage
+Supportive Services
+TANF Program Administration
+Collaborations and Partnerships
+TANF Policy and Legislation
+Fiscal Responsibility Act of 2023 (FRA)
+URL
+https://acf.gov/media/press/2025/acf-launches-red…
+Publication Date
+2025-09-25
+Section/Feed Type
+PeerTA Resources (OFA Initiatives)
+TANF Regulatory Codes
+45 CFR Part 260.20 – (d)
+45 CFR Part 261.2
+45 CFR Part 261.30-36 – (a)
+45 CFR Part 261.20-24
+45 CFR Part 265.3
+You may also like
+Expanding Opportunity for Rural Youth
+Workforce Leaders Webinar Series
+Bridging the Gap: Building Bidirectional Pathways Between Postsecondary Education and Public Human Services Programs
+Watch Now: Understanding Benefit Cliffs, Worker Realities, and Policy Solutions
+Trending on Peer TA
+Arrow Trend Up Project Rental Assistance Program of Section 811 Supportive Housing for Persons with Disabilities FY 2027

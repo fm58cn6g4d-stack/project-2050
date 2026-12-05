@@ -109,7 +109,7 @@
    "models/tools/budget/engine/funds-model.py": "54153b5e38dcd80d513cf1247e6b462f9ef333de6ddf04268391c3d2b44f223b",
    "models/tools/budget/engine/ledger-build.py": "5766e8aa8e5cf603c3bcf8a3d006b7509ba5dbcdecd854a16a921ef062468cfb",
    "models/tools/budget/engine/window.py": "9b831c5d8c20c7ea3a972260413597a096cf56da3b3abb0ff916c5a22b451cf2",
-   "models/tools/budget/run.py": "c6d674db2acd2482e036b10f61d818be4bc2ad0b64741609e0905a09647730ea",
+   "models/tools/budget/run.py": "21a1d33be838f82ced8a19b9f91298434df56a096eeae1a128a909dad42384c2",
    "models/tools/inputs.py": "b3729bfe51f592a0b9540e0bd9fd2ab42081e439a470ed13ed6e97aa706df96b",
    "models/tools/scenarios.py": "0d174308e273072ca379ffe74b4195b21272e384438c1afa6624c4cf5f96a709",
    "models/tools/transportation/moving_america.py": "3cc781a2a1312dbb59f769f07a5f169a3c53e8a5c35f731a591741b87409a3b8",
@@ -170,7 +170,7 @@
    "models/data/inputs/funds-ss-economics.csv": "06da6a41f50be9c8d35a319b70fe33bc1cc5563bc19b54623b59291499eee657",
    "models/data/inputs/funds-ss-hx.csv": "9e65b52aa53e7ef1223bd1566212465e04777d95d27cdd299f9c3147990457eb",
    "models/data/inputs/funds-ss-offbudget.csv": "07aa1ce89fed5d9a57ad25a3d095a7467872ed03036ce0baa5c497963a4db60a",
-   "models/data/inputs/funds-ss-provisions.csv": "d2df455b07ec357736d24df136bdaf2ee8d1767b432ad4c1f4898edfe69bd2d8",
+   "models/data/inputs/funds-ss-provisions.csv": "c75b66a03cb1a00fc1894834734c3af29167e29db994deba9cc778bd1136464c",
    "models/data/inputs/funds-ss-rates.csv": "c6388ac3a0688374d3e9a5accfcaff2ab1e5a336f530df447fe3cc6166cf5d1e",
    "models/data/inputs/funds-ss-ssa-runs.csv": "e8395c782c528874d5d9197564e485285e8fffa42d21c5729d843d8e5948a9e9",
    "models/data/inputs/funds-ss-ssa-summary.csv": "48c6b349c6ea9db6f9c817c861b828a1128a8d86a00d2750241e50a4542a1c42",
@@ -192,7 +192,7 @@
    "models/tools/budget/reforms/cbo-2024-mandatory-2.json": "5b0508bcbd6813fc558e55e325c52d729cf945af49fe8fe5aac007812794d4c0"
   },
   "model_id": "MOD-budget",
-  "model_version": "0.16.2",
+  "model_version": "0.17.0",
   "price_basis": "nominal dollars",
   "scenarios": [
    "current-law",

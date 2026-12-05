@@ -6,6 +6,8 @@ Role: the decision memos of stage G's financing settlement ([`../2-settlement.md
 
 [R07-R17-packages](R07-R17-packages.md) (December 5, 2026, stage 1 draft): three complete debt packages that reach under 100% of GDP in FY2056 with everything decided but not yet booked ([the unbooked list](../notes/r07-r17-unbooked.md)), the margin on the goal, B3's crossing and G11 below billionaires (`DEC-2026-12-04-27`). Options and a recommendation; nothing booked.
 
+[R07-R17-P4-trims](R07-R17-P4-trims.md) (December 5, 2026, draft): package P4 after Espen's answers. P2's top-end measures, the 95% target, and trims to the plan's ambitions in place of a large VAT, at VAT ceilings of 2.88%, about 4% and about 5%, with the full trim menu (the audit's M2 list in context). Options and recommendations; nothing booked.
+
 ## The forks and the answers
 
 FY2040 effects are each choice's own effect on the general-fund gap as booked (`../2-settlement.md` part 2), in nominal $B.
