@@ -116,6 +116,10 @@ C4_NET = net(scaled(CORRECTIONS['C4'], SCALE), 'HF')   # C4 is a health-fund lin
 CORR_NET = scaled(sum((v for k, v in CORRECTIONS.items() if k != 'C4'), []), SCALE) + C4_NET
 BASE_GROSS = UNBOOKED + CORR + LEVERS['SURMOVE'] + LEVERS['SUR3'] + LEVERS['G11L']
 BASE = UNBOOKED + CORR_NET + LEVERS['SURMOVE'] + LEVERS['SUR3'] + LEVERS['G11L']
+def base(hold=()):
+    """The starting point: C4 is a health-fund line, so it counts in full when the health rate is held (the Codex
+    finding on #627 after it merged), and is netted otherwise."""
+    return BASE_GROSS if 'HF' in hold else BASE
 CEIL = {'2.88%': 0.0, 'about 4%': 1.12, 'about 5%': 2.12}
 TARGET = 94.95                                        # "under 95%" as the memo prints it, to 0.1 point
 
@@ -161,7 +165,7 @@ def solve(step, hold=(), order=ORDER):
     vat_items = vat(step) if step else []
     last = None
     for i, ids in steps(order):
-        d56, d40, _ = run(BASE + vat_items + trims(ids, hold))
+        d56, d40, _ = run(base(hold) + vat_items + trims(ids, hold))
         last = (i, ids, d56, d40)
         if d56 < TARGET:
             return True, last
@@ -222,16 +226,16 @@ if __name__ == '__main__':
             ALL[(vlab, lab)] = (ok, st, ids, vhold)
             print('%-9s | %s at step %s | FY2056 %.2f%%, FY2040 %+.1f points | trims in FY2040 $%.0fB (HF $%.0fB, EF $%.0fB) | %s'
                   % (lab, 'reaches 95%' if ok else 'SHORT', last, d56, d40, fy2040_bn(ids), fy2040_bn(ids, 'HF'), fy2040_bn(ids, 'EF'), ' '.join(ids)))
-            print('          | %s' % run(BASE + v + trims(ids, vhold))[2])
+            print('          | %s' % run(base(vhold) + v + trims(ids, vhold))[2])
             if not ok:
-                full = BASE + v + trims(ids, vhold)
+                full = base(vhold) + v + trims(ids, vhold)
                 dv = vat_to_target(full)
                 print('          | added VAT step to 95%%: +%.2f points (VAT about %.2f%%) | %s' % (dv, 2.88 + st + dv, run(full + vat(dv))[2]))
                 for r in NOT_RECOMMENDED + ['30']:
                     print('          | + row %-3s (not recommended): %.2f%%' % (r, run(full + trims([r]))[0]))
                 for hold in (('HF',), ('EF',), ('HF', 'EF')):
                     if set(hold) <= set(vhold): continue
-                    print('          | hold %-6s: %.2f%%' % ('+'.join(hold), run(BASE + v + trims(ids, hold))[0]))
+                    print('          | hold %-6s: %.2f%%' % ('+'.join(hold), run(base(hold) + v + trims(ids, hold))[0]))
     print('== the rate holds on each solved set: FY2056 debt and the rate a hold keeps up in FY2040')
     PP_HF = 4 * 56.0                                  # $B a point of the health contribution in FY2040, net (packages.py)
     PP_EF = RA['education']['payroll_per_point_2030_bn'] * (1 + RA['education']['payroll_growth']) ** 10
@@ -241,8 +245,8 @@ if __name__ == '__main__':
         dR = S_HF * hf / PP_HF                        # the contribution's lower rate under the rule, FY2040
         dE = (1 - EF_GF) * ef / PP_EF                 # the education rate cut that keeps the fund's reserve as booked
         print('%-9s | netted %.1f%% | hold HF %.1f%% (keeps R %.2f points higher, $%.0fB) | hold EF %.1f%% (keeps EF %.2f points higher, $%.0fB) | both %.1f%%'
-              % (lab, run(BASE + v + trims(ids))[0], run(BASE + v + trims(ids, ('HF',)))[0], dR, S_HF * hf,
-                 run(BASE + v + trims(ids, ('EF',)))[0], dE, (1 - EF_GF) * ef, run(BASE + v + trims(ids, ('HF', 'EF')))[0]))
+              % (lab, run(BASE + v + trims(ids))[0], run(base(('HF',)) + v + trims(ids, ('HF',)))[0], dR, S_HF * hf,
+                 run(base(('EF',)) + v + trims(ids, ('EF',)))[0], dE, (1 - EF_GF) * ef, run(base(('HF', 'EF')) + v + trims(ids, ('HF', 'EF')))[0]))
     # The ledger's FY2040 dollars for each line the companion file R07-R17-P4-trims-accounts.csv cites
     # (models/data/budget/accounts/policy-layer.csv, $ millions)
     led = collections.defaultdict(float)
@@ -288,13 +292,19 @@ if __name__ == '__main__':
             else:
                 t += sum(-a / 100 * GDP[x] for x in range(max(yr, 2030), 2040))
         return t / 1000
-    HHROW = {'3': 'EDU', '33': 'EDU', '9': 'EDU', '5': 'LAB10', '4': 'EDU3', '12': 'F2', '13': 'H9', '14': 'H9',
-             '15': 'H9', '21': 'HOU2', '22': 'HOU', '23': 'HOU', '31': 'INC2D', '11': 'F1', '11b': 'F1', '20': 'F3'}
+    HHROW = {'3': 'EDU', '33': 'EDU', '5': 'LAB10', '4': 'EDU3', '12': 'F2', '13': 'H9', '14': 'H9',
+             '15': 'H9', '21': 'HOU2', '22': 'HOU', '23': 'HOU', '31': 'INC2D', '11': 'F1', '11b': 'F1'}
+    EDUB_EDU = ('9', '10')                                   # the fund's top-ups and staff grants: EDUB's education part
     ZERO = {'1': ('E12', 'AI4a'), '2': ('NSC10',)}            # held out entirely
     HALF = {'32': 'LAB9'}                                    # the service year halved
     def row_tn(rid): return sum(float(t) for _, t in rows[rid]['parts'])
+    SHORT = []
     def trim_rows(ids):
-        cut = collections.defaultdict(float); ch = {}
+        """(row scales, replaced rows). Rows 9 and 10 come off EDUB's education part only (incidence-rows.csv: EDUB
+        carries the Title I and IDEA top-ups, the teacher floor and PARA beside a child-care part). Row 20 comes off
+        paid leave's benefits (F3 and LVb together) and, as the leave fund's rule passes it back through the rate,
+        off its contributions (P1 and LVc, gross), less the 12.5% income-tax offset households then pay."""
+        cut = collections.defaultdict(float); ch = {}; extra = {}
         for i in ids:
             if i in ZERO:
                 for rid in ZERO[i]: ch[rid] = 0.0
@@ -302,11 +312,20 @@ if __name__ == '__main__':
                 ch[HALF[i]] = 0.5
             elif i in HHROW:
                 cut[HHROW[i]] += decade_tn(i)
-            elif i == '10':                                  # teacher and staff grants: EF's new benefits row
-                cut['EDUB'] += decade_tn(i)
         for rid, t in cut.items():
             ch[rid] = max(0.0, 1 - t / row_tn(rid))
-        return ch
+        e = sum(decade_tn(i) for i in ids if i in EDUB_EDU)
+        if e:
+            parts = [(k, v) for k, v in rows['EDUB']['parts']]
+            ed = sum(float(v) for k, v in parts if k == 'education')
+            if e > ed: SHORT.append('EDUB education part %.3fT < rows 9+10 %.3fT: clamped at zero' % (ed, e))
+            f = max(0.0, 1 - e / ed)
+            extra['EDUB'] = dict(rows['EDUB'], parts=[(k, float(v) * (f if k == 'education' else 1)) for k, v in parts])
+        if '20' in ids:
+            t = decade_tn('20')
+            ch['F3'] = ch['LVb'] = 1 - t / (row_tn('F3') + row_tn('LVb'))
+            ch['P1'] = ch['LVc'] = 1 - t * (1 - LF_OFF) / (row_tn('P1') + row_tn('LVc'))
+        return ch, extra
     import collections
     print('== households (EF: FY2036-39 carry %.0f%% of the decade\'s education contribution)' % (100 * late))
     print('ceiling | case | B3 without the trims / with them | D3 Q1..Q5 with the trims ($ a year, FY2030-39) | A2 (FY2040) | A2 at the rule\'s lower R | rows scaled')
@@ -320,11 +339,12 @@ if __name__ == '__main__':
             ch = {'VATg': f, 'VATRg': f}
             if dE: ch['EDUPg'] = 1 - dE / 1.65 * late
             net0 = scaled(ch, sx(3))
-            tr = trim_rows(ids)
-            netv = scaled(dict(ch, **tr), sx(3))
+            tr, ex = trim_rows(ids)
+            netv = scaled(dict(ch, **tr), dict(sx(3), **ex))
             a2 = a2_with(vat=VAT0 + st, top=top0 + 95)
             a2r = a2_with(R=R0 - dR, vat=VAT0 + st, top=top0 + 95) if dR else a2
             print('%-8s | %-58s | %.2f%% / %.2f%% | %s | %.1f%% | %.1f%% (R lower by %.2f; EF by %.2f) | %s'
                   % (lab, vlab, b3(net0), b3(netv), ' '.join('%+d' % v for v in fifths(netv).values()), a2[0], a2r[0], dR, dE,
-                     ' '.join('%s:%.2f' % kv for kv in sorted(tr.items()))))
+                     ' '.join('%s:%.2f' % kv for kv in sorted(tr.items())) + (' EDUB-education' if ex else '')))
     print('booked:', res['booked'])
+    for m in sorted(set(SHORT)): print('note:', m)
