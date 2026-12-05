@@ -1,0 +1,60 @@
+# The model-ledger contract
+
+Role: what the budget model (`MOD-budget`: the engine, the recovery budget's booked case and `run.py`), the account ledger (this folder) and the scenario app (`../scenario-app/`) promise each other, and the tests that hold them to it. It is option B's "contract now" (`DEC-2026-12-01-22`; the design is [`budget-model-unification.md`](../../../../dossiers/foundations/fair-financing/notes/budget-model-unification.md), option A and part 5, step R24.3a). Status: R24.3a, December 5, 2026. The tests are [`test_contract.py`](test_contract.py), run by `models/tools/run-all.sh` (step 8h3a). It changes no model figure and books nothing.
+
+## 1. Who computes what
+
+| Side | Computes | Never does |
+| --- | --- | --- |
+| Budget model (`MOD-budget`) | Deficits, interest, debt, GDP, the trust funds, the settlement and the D4 tests; the booked plan (the recovery budget's case `mixed`); a reform's full recompute (`run.py`) | Read the account ledger. Until R24.5 (the ledger as the model's base), its baseline is CBO's category file plus named bridges |
+| Account ledger (`build_ledger.py`) | The baseline and the booked plan by account, FY2010-2036 (the plan to FY2056), reconciled to the model to the dollar (`test_ledger.py`) | Compute interest, debt or a deficit of its own; spread an unallocated plan line over accounts |
+| Scenario app (`build_scenario_app.py`) | Edits to accounts, program groups and plan lines; an illustrative whole budget (the booked plan plus the edits, rolled into interest and debt by the engine's rule); exports | Write `models/data/inputs/`; call a scenario the plan; add an illustrative figure to a recomputed one |
+
+Data flows one way into the ledger and the app: CBO's files → the adopted baseline → the engine and the recovery budget → the audit (`legacy/sources/recovery-budget-audit.csv`) and the whole budget (`models/data/whole-federal-budget.csv`) → the ledger → the app. The one way back is part 3: a scenario returns to the model as a reform, never as an input.
+
+## 2. Manifest pins
+
+The ledger's `manifest.json` records what it was built from:
+- `model`: `MOD-budget`'s id and version (`run.py`'s `VERSION`);
+- `inputs`: the sha256 of every file it reads, the adopted baseline (`models/data/fiscal-baseline.csv`) and the recovery audit included.
+
+The app records the ledger's version and a hash of its own inputs (the whole budget, the audit, the plan layer, the groups, the manifest and the baseline) on the page and in every saved scenario.
+
+**Tests:** the manifest names the current model version, and its baseline and audit hashes are those of the committed files, so a version step or a baseline or audit change without a ledger rebuild fails; the app's ledger version is the manifest's, and the page carries the app's input hash. (`test_ledger.py` already checks that every committed ledger file follows from its inputs.)
+
+## 3. The round trip: a scenario through the full model
+
+A scenario leaves the app as a `rows` reform with `"base": "plan"` (case `mixed`): the booked plan plus one outlay row per edit, in $B a year, FY2029-2056, and each what-if case as its receipt and outlay rows. The page's "Copy as a run.py reform" button and `../scenario-app/scenario_reform.py` produce the same reform from the same scenario; `run.py --reform` also takes the scenario as the app saves it (its store's `scenarios` document) and converts it itself:
+
+```bash
+python3 models/tools/budget/run.py --reform models/data/scenarios/NAME.json --out DIR
+```
+
+`run.py` rebuilds the engine, runs the booked plan's case, adds the rows and the interest on them by the engine's own rule (`fiscal-model.py` `debt_roll`), and writes `results.json` with the booked plan (`booked_plan`), the scenario (`reform_result`) and the change between them (`change_from_plan`). The page loads that file back ("Load the recompute"): it checks that the run is `MOD-budget`'s, on the booked plan, with the rows the scenario would export now, then marks the scenario recomputed with the model version and shows the model's figures beside its own, never added to them. A scenario edited after its recompute loses the mark.
+
+What a recompute is, and is not:
+- **Exact to the model's rule.** For edits to spending, the recompute and the page agree to rounding, because the page applies the same rule to the same booked path. The recompute's value is that the model ran it, from the committed inputs, with its version and hashes in the header: only recomputed figures go into a memo.
+- **Not yet the trust funds or the settlement's responses.** The rows are general-fund changes to the booked plan. An edit to Social Security or Medicare spending moves the unified deficit and debt but not those funds' balances or the dedicated-fund rules (`DEC-2026-12-03-03`), and the settlement's lines are fixed paths that do not respond to a gap. Routing such edits through the funds model is a later step (R24.5 or a follow-up), named in the PR that built this.
+- **Not the rate what-if.** That case adds interest directly, which a reform cannot carry; the reform lists it under `not_recomputed`, and the page says so beside the recomputed figures.
+- **Flagged where it cannot fix the scenario** (Fable's review of the app, `dossiers/foundations/notes/fable-scenario-app-review.md`, the points for the recompute worker). The reform's `scenario.flags`, shown beside the recomputed figures, names: a plan-line edit, which scales the line's outlays only and leaves its receipts booked (finding 2); an edit and a what-if case on the same booked line (S15, S16, S05, HLT-7, HLT-9), counted twice; an edit to an account the national health plan replaces, which counts a cut twice after the switch; an edit to Social Security or Medicare spending, which moves unified debt but not the trust fund; and a scenario made on other inputs, whose changes were measured on another baseline (flagged, not refused, so an old scenario can still be read).
+- **Never a booking.** The reform is analysis. A scenario becomes a commitment only through a decision memo, a `DEC-` entry and a tier-3 booking PR that adds rows to the adopted inputs.
+
+**Tests**, on three fixed reference scenarios made with the page's own code (a program-group edit; a plan-line edit with a restore rule; an account edit with the VAT and rate what-ifs):
+- the page and `scenario_reform.py` export the same rows, to $1,000;
+- `run.py`'s booked plan is the whole budget the app starts from, every year FY2029-2056;
+- the recompute changes outlays and receipts by exactly the rows;
+- **the reference tolerance:** the page's illustrative interest is within **$0.01B** of the engine's in every year, and its FY2056 debt within **0.005 points of GDP** (the gap is rounding: the page stores $1,000s and rates to six places);
+- the rate case is listed as not recomputed and has no row; the page and `scenario_reform.py` give the same flags, and a plan-line edit, a double count and a scenario made on other inputs are flagged;
+- the page accepts each run's results for its scenario and refuses them for a changed scenario or another model;
+- a recompute leaves `models/data/inputs/` untouched.
+
+## 4. Decade sums
+
+Ten-year totals are sums of their years, wherever they appear. **Tests:** `results.json`'s FY2030-2039 deficit, for the booked plan and the scenario, is the sum of `paths.csv`'s years; the page's FY2030-2039 deficit is within **$0.05B** of the engine's. (`test_ledger.py`'s `test_decade_flows_add` holds the ledger's own decade totals to its years.)
+
+## 5. When the contract moves
+
+- A `MOD-budget` version step, a baseline vintage change or a change to the booked plan: rebuild with `bash models/tools/run-all.sh --write`, which rebuilds the ledger, the page and the pins together, and republish the app to the same artifact.
+- A change to the page's arithmetic (`scenario-template.html`'s `CORE` block): change `scenario_reform.py` to match; the round-trip test fails until they agree.
+- A change to this contract: say so in the PR and in `../CHANGELOG.md`; the tests change with it.
+- R24.5 (the ledger as the model's base) adds a zero-difference gate to this contract: the model's results before and after the switch are identical.

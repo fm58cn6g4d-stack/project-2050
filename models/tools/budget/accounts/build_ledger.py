@@ -32,6 +32,14 @@ import data as D            # noqa: E402  the budget data layer's loader (adopte
 import build_data as B      # noqa: E402  its stdlib xlsx reader
 
 VERSION = "0.3.0"
+
+
+def model_version():
+    """MOD-budget's version, read from run.py without importing it: the manifest pins the model the ledger was
+    built against (accounts/CONTRACT.md, part 2), so a version step without a rebuild fails test_contract.py."""
+    with open(os.path.join(HERE, "..", "run.py"), encoding="utf-8") as f:
+        m = re.search(r"MODEL_ID, VERSION, STATUS = '([^']+)', '([^']+)'", f.read())
+    return {"id": m.group(1), "version": m.group(2)}
 DATA = os.path.join(ROOT, "models", "data")
 OUT_DEFAULT = os.path.join(DATA, "budget", "accounts")
 CBO_FILE = os.path.join(DATA, "cbo", "budget_spending_detail_annual_fy_2026-02.csv")
@@ -760,6 +768,7 @@ def build(audit_path=AUDIT):
         "ledger": "MOD-budget account ledger (R24.2; policy-to-account allocations, R24.3; account crosswalk, R24.3b)", "version": VERSION, "unit": UNIT,
         "years": {"history": [HIST_FIRST, HIST_LAST], "projection": [PROJ_FIRST, PROJ_LAST], "plan": [PROJ_FIRST, PLAN_LAST]},
         "baseline": "adopted: CBO February 2026, FY2026 preliminary actuals, ADJ-T1 and ADJ-T2 (models/data/fiscal-baseline.csv)",
+        "model": model_version(),
         "lines": dict(collections.Counter("%s:%s" % (l["kind"], l["status"]) for l in ledger + plan)),
         "inputs": {os.path.relpath(p, ROOT): sha256(p) for p in inputs},
     }

@@ -1,6 +1,6 @@
 # Account-level federal budget ledger and explorer
 
-Role: the account-level layer of the federal budget model (`MOD-budget`): a versioned ledger of federal spending by budget account, with recorded history, CBO's current-law projection, named bridges to the adopted baseline and the booked Project 2050 plan, and a page to explore it. Status: step R24.3b (the OMB-to-CBO account crosswalk; outcome ids and the insights note's program groups) on R24.3's first pass (policy-to-account allocations and multi-account program groups) and R24.2's build (option B of `dossiers/foundations/fair-financing/notes/federal-budget-sources.md`, chosen by Espen on December 1, 2026: "r24 B leading to C"). Ledger version 0.3.0. It changes no adopted input, baseline or booked figure. The review behind the allocations is `dossiers/foundations/fair-financing/notes/account-mapping-review.md`.
+Role: the account-level layer of the federal budget model (`MOD-budget`): a versioned ledger of federal spending by budget account, with recorded history, CBO's current-law projection, named bridges to the adopted baseline and the booked Project 2050 plan, and a page to explore it. Status: step R24.3b (the OMB-to-CBO account crosswalk; outcome ids and the insights note's program groups) on R24.3's first pass (policy-to-account allocations and multi-account program groups) and R24.2's build (option B of `dossiers/foundations/fair-financing/notes/federal-budget-sources.md`, chosen by Espen on December 1, 2026: "r24 B leading to C"). Ledger version 0.3.0. What this layer, the budget model and the scenario app promise each other is [`CONTRACT.md`](CONTRACT.md) (R24.3a, December 5). It changes no adopted input, baseline or booked figure. The review behind the allocations is `dossiers/foundations/fair-financing/notes/account-mapping-review.md`.
 
 **Open the explorer:** `account-explorer.html` in any browser. No server, no external requests. It shows any account, agency, function, type, baseline category or program group (narrowed by outcome) from FY2010 to FY2036, in dollars, constant FY2026 dollars or shares of GDP, with the level before 2025 beside today's and the projection, and downloads what it shows as CSV or JSON.
 
@@ -11,6 +11,7 @@ Role: the account-level layer of the federal budget model (`MOD-budget`): a vers
 | `build_ledger.py` | Writes the ledger, the reconciliation table, the policy layer and the manifest to `models/data/budget/accounts/`. `--check` compares instead; `--audit FILE` reads another copy of the plan's audit (run-all.sh passes this run's) |
 | `ledger.py` | The loader: `lines()`, `plan_lines()`, `long_rows()` (the schema's long form), `total()`, `account_key()`, `groups()`, `crosswalk()`, `unmatched()` |
 | `test_ledger.py` | The reconciliations and identities below, the plan's totals line by line and year by year, the allocations and their reasons, the crosswalk, the program groups and their outcomes, the page. Run by `run-all.sh` (step 8h) |
+| `CONTRACT.md`, `test_contract.py` | The model-ledger contract (R24.3a) and its tests: the manifest pins the model version, the baseline and the audit; a scenario app scenario's round trip through `run.py` on the booked plan; decade sums. Run by `run-all.sh` (step 8h3a) |
 | `crosswalk_candidates.py` | Drafts one-to-one crosswalk rows by rule and prints those not yet in `crosswalk.csv`; run by hand, never by the build |
 | `fetch_usaspending.py` | Refreshes `usaspending-accounts.csv` from USASpending's API; run by hand |
 | `build_explorer.py`, `explorer-template.html` | The page's generator and its template (no figures in the template) |
@@ -25,7 +26,7 @@ Data, in `models/data/budget/accounts/`:
 | `crosswalk-unmatched.csv` | Accounts of at least $50M that still start in FY2026 or stop after FY2025 once the crosswalk is applied, with their kind (program account, receipt or pseudo-account, net interest) | `build_ledger.py` |
 | `policy-layer.csv` | The booked plan, itemized: one row per plan line and account, proposed new account or receipt category, plus one "unallocated" row per line (or per component) left, FY2026-2056 | `build_ledger.py` |
 | `reconciliation.csv` | Per year and category: lines, bridges, ledger total, the adopted baseline and the difference (zero everywhere) | `build_ledger.py` |
-| `manifest.json` | Version, years, line counts and the sha256 of every input | `build_ledger.py` |
+| `manifest.json` | Version, the `MOD-budget` version it was built against (`model`), years, line counts and the sha256 of every input | `build_ledger.py` |
 | `policy-accounts.csv` | The allocations of plan lines: `policy_id`, `kind` (outlay or receipt), `component` (blank for the whole line), `years` (blank for every year), `account_line` (a CBO account line, a proposed new account, a receipt category `REC-...`, or `UNALLOCATED` with the reason), `share`, `basis` | by hand |
 | `new-accounts.csv` | Proposed new accounts: new programs with no existing account, and new mandatory parts of accounts CBO projects only as discretionary, each with its agency, function, category and basis | by hand |
 | `usaspending-accounts.csv` | USASpending's obligations and gross outlays by federal account, FY2017-2026: within-account detail and the latest recorded year, never in a total (gross outlays include intragovernmental payments). Downloaded December 1, 2026 from `https://api.usaspending.gov/api/v2/agency/{code}/federal_account/` | `fetch_usaspending.py` (by hand; the build never calls a live host) |
@@ -100,5 +101,6 @@ Coverage (share of the plan's gross pieces, each allocated or unallocated row co
 python3 models/tools/budget/accounts/build_ledger.py            # rewrite the ledger files
 python3 models/tools/budget/accounts/build_explorer.py          # rewrite the page
 python3 models/tools/budget/accounts/test_ledger.py             # the tests
+python3 models/tools/budget/accounts/test_contract.py           # the contract's tests (builds the engine; P2050_BUILD=build reuses run-all's)
 bash models/tools/run-all.sh --write                            # everything, as the checks run it
 ```

@@ -9,12 +9,13 @@ never edit the page by hand. It changes no adopted input, baseline or booked fig
   python3 models/tools/budget/scenario-app/build_scenario_app.py            # rewrite the page
   python3 models/tools/budget/scenario-app/build_scenario_app.py --check    # fail if the page is stale
   python3 models/tools/budget/scenario-app/build_scenario_app.py --print    # print the what-if cases' effects
+  ... --budget build/whole-federal-budget.csv    # read a freshly rebuilt whole budget instead of the committed one
 
 What it reads (all committed files; nothing is fetched):
   * the account ledger through the explorer's own builder (`../accounts/build_explorer.py`): every account's
     outlays FY2010-2036 (OMB history, CBO's projection) and the booked plan's allocated change;
   * `models/data/budget/accounts/groups.csv` (program groups) and `policy-layer.csv` (the plan's lines by account);
-  * `models/data/whole-federal-budget.csv`: current law and the booked plan, FY2029-2056, the whole budget;
+  * `models/data/whole-federal-budget.csv` (or `--budget`'s copy): current law and the booked plan, FY2029-2056;
   * `legacy/sources/recovery-budget-audit.csv` (case `mixed`): the booked lines the what-if cases take out;
   * the fiscal engine (`../engine/fiscal-model.py`): its marginal interest rate, its component paths (`row_path`)
     and its rate-shift rule (`rate_shift_interest`), read from `models/data/fiscal-baseline.csv`;
@@ -60,9 +61,14 @@ F = _module("sa_fiscal", os.path.join(BUDGET, "engine", "fiscal-model.py"))
 B = F.read_baseline(os.path.join(ROOT, "models", "data", "fiscal-baseline.csv"))
 
 
-def whole_budget():
+BUDGET_CSV = os.path.join(ROOT, "models", "data", "whole-federal-budget.csv")
+
+
+def whole_budget(path=None):
+    """Current law and the booked plan, FY2026-2056, from `whole-federal-budget.csv`: the committed copy, or `path`
+    (run-all.sh passes the copy it has just rebuilt, so the page never reads a stale budget after a rebuild)."""
     out = {"current_law": {}, "booked_plan": {}}
-    with open(os.path.join(ROOT, "models", "data", "whole-federal-budget.csv"), newline="") as f:
+    with open(path or BUDGET_CSV, newline="") as f:
         for r in csv.DictReader(f):
             if r["scenario"] in out:
                 out[r["scenario"]][int(r["year"])] = {k: float(v) for k, v in r.items() if k.endswith("_bn")}
@@ -186,12 +192,12 @@ def plan_lines():
     return out
 
 
-def page_data():
+def page_data(budget=None):
     ex = BE.explorer_data()
     years = ex["meta"]["years"]
     i0 = years.index(HIST_SHOWN)
     keep = years[i0:]
-    wfb = whole_budget()
+    wfb = whole_budget(budget)
     accounts = []
     for r in ex["accounts"]:
         key, title, agency, bureau, funcs, bea, cats, src, out, ba, plan, policies, slices = r
@@ -221,9 +227,9 @@ def page_data():
     for y in YB:   # the two GDP series must be one denominator
         if y in gdp_all and abs(gdp_all[y] / 1000 - wfb["booked_plan"][y]["gdp_bn"]) > 1.0:
             raise SystemExit("GDP differs between the ledger and the whole-budget report in FY%d" % y)
-    srcs = [os.path.join(ROOT, p) for p in ("models/data/whole-federal-budget.csv", "legacy/sources/recovery-budget-audit.csv",
-                                            "models/data/budget/accounts/policy-layer.csv", "models/data/budget/accounts/groups.csv",
-                                            "models/data/budget/accounts/manifest.json", "models/data/fiscal-baseline.csv")]
+    srcs = [budget or BUDGET_CSV] + [os.path.join(ROOT, p) for p in (
+        "legacy/sources/recovery-budget-audit.csv", "models/data/budget/accounts/policy-layer.csv",
+        "models/data/budget/accounts/groups.csv", "models/data/budget/accounts/manifest.json", "models/data/fiscal-baseline.csv")]
     h = hashlib.sha256()
     for s in srcs:
         with open(s, "rb") as f:
@@ -240,8 +246,8 @@ def page_data():
     }
 
 
-def render():
-    d = page_data()
+def render(budget=None):
+    d = page_data(budget)
     with open(TEMPLATE) as f:
         t = f.read()
     blob = json.dumps(d, separators=(",", ":")).replace("<", "\\u003c")
@@ -256,8 +262,9 @@ if __name__ == "__main__":
     ap.add_argument("--out", default=OUT)
     ap.add_argument("--check", action="store_true", help="fail if the committed page differs from a fresh build")
     ap.add_argument("--print", action="store_true", help="print each what-if case's effect")
+    ap.add_argument("--budget", help="a freshly rebuilt whole-federal-budget.csv (run-all.sh passes build/'s)")
     a = ap.parse_args()
-    page, d = render()
+    page, d = render(a.budget)
     if a.print:
         for c in d["whatifs"]:
             print("%-55s deficit FY2040 %5.2f%%  debt FY2056 %6.1f%%" % (c["label"], c["check"]["deficit_pct_2040"], c["check"]["debt_pct_2056"]))
