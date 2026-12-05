@@ -4,7 +4,7 @@ Role: the decisions that govern the project now, one line each, by topic. A new 
 
 ## Goals and tests
 
-- Debt held by the public is under 100% of GDP by FY2056; 110% by FY2056 is a milestone on the way. `DEC-2026-12-03-01`
+- Debt held by the public is under 100% of GDP by FY2056, and the plan aims for under 95% (a 5-point margin, with contingent steps for each sized risk without a backup); 110% by FY2056 is a milestone on the way. `DEC-2026-12-03-01`, `DEC-2026-12-05-11`
 - Social Security keeps the 75-year actuarial test, with no dedicated-fund cushions; its surplus counts in the debt path as it works in law, invested in Treasury bonds. `DEC-2026-12-04-01`
 - The take-home headline is A2: the share of workers in the bottom four fifths who come out ahead, employer side counted. The all-workers reading is shown beside it, labeled secondary. `DEC-2026-12-01-05`, `DEC-2026-12-03-06`
 - B3: by FY2035, no more than 10% of working-age households without children in the bottom four fifths lose more than 3% of income, measured on the FY2030-39 average. `DEC-2026-12-01-06`, `DEC-2026-12-04-08`, `DEC-2026-12-04-07`
@@ -52,6 +52,7 @@ Role: the decisions that govern the project now, one line each, by topic. A new 
 | `DEC-2026-12-03-03` | superseded | `DEC-2026-12-04-01` | Espen withdrew the trust-fund cushion idea; DEC-2026-12-04-01 replaces it in full: no cushion, and Social Security keeps the 75-year test |
 | `DEC-2026-12-03-07` | changed | `DEC-2026-12-04-09` | The payment is about $771B, not $614B, and is redesigned as an opt-in condition with hook (d) |
 | `DEC-2026-12-03-08` | changed | `DEC-2026-12-04-07` | The targets are set, as review triggers, not gates |
+| `DEC-2026-12-04-23` | changed | `DEC-2026-12-05-22` | The clean-heat standard steps to 45% of sales in 2032, not 40%, with the supporting levers; 60% in 2034 stands |
 | `DEC-2026-12-04-42` | changed | `DEC-2026-12-04-46` | Clean power in 2035: plan on 70% with a 75% goal, in place of the energy model's 73% or lower; the standard stays 80% |
 | `DEC-2026-12-05-01` | changed | `DEC-2026-12-05-03` | The line-worker goal is about 45,000 above trend by 2036, not 30,000 |
 
