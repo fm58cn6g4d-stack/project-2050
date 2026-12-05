@@ -7,7 +7,7 @@
   "decisions": [
    "DEC-2026-11-17-65"
   ],
-  "parameters": "Floor consideration begins no later than March 2029. Enactment as soon as the votes allow; spring 2030 is the outer date, not a target (Espen: \"enact ASAP\"). Divisions B and C must be law before states redraw after the 2030 census, whose data arrive in spring 2031 (memo 3). An R1 delay triggers an explicit decision, not an automatic postponement past March (legacy, `domain-democracy.md`:4)",
+  "parameters": "Floor consideration begins no later than March 2029. Enactment as soon as the votes allow, **in 2029** (working date; Espen: \"enact ASAP\", `-65`, and \"prioritize passing this bill in 2029\", `DEC-2026-12-04-45`), so election offices have most of a year to build the floor's systems before November 5, 2030. About May 9, 2030 is the last date that still makes November 2030 the first covered election (section 5, part 4); law after it moves the first covered election to 2032. Divisions B and C must be law before states redraw after the 2030 census, whose data arrive in spring 2031 (memo 3). An R1 delay triggers an explicit decision, not an automatic postponement past March (legacy, `domain-democracy.md`:4)",
   "eligibility": "",
   "vehicle": [
    {
