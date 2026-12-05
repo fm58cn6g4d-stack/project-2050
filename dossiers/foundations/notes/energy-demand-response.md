@@ -96,7 +96,7 @@ From two research passes on December 4. [P] means read in the primary source; [S
 
 - **The grid statute and builder in 2035, Path L.**
   - **Demand world:** they add nothing (73.2% with them and without; about 1.5 points in 2040).
-  - **Corrected hand-set run (0.2.0):** they add 2.4 points, about 2.0 from the builder and 0.3 from the statute. With 0.2.1's `gridLines` the 0.8 points of early line credit are gone from every BAAJA case (hand-set Path L: 77.8%).
+  - **Corrected hand-set run (0.2.0):** they add 2.4 points, about 2.0 from the builder and 0.3 from the statute. With 0.2.1's `gridLines` the 0.8 points of early line credit are gone from every BAAJA case: on 0.2.2 the hand-set Path L figure is 78.1%, and the statute and builder add about 1.8 points (1.5 from the builder, 0.4 from the statute).
   - **The builder's 2.0 points come before its lines exist (2037-38).** About 1.1 is the grid program's connection access (`gpRecon`: reconductoring and upgrades in existing rights-of-way). About 0.8 is its transmission-growth bump (`gpTx`), which credits new lines too early. **0.2.1 makes `gpTx` wait for the builder's line arrival year** (`gridLines`); the results of record still credit it early.
 - **Transmission 2026-35, Path L, demand world: 22.8 TW-miles** (0.2.3).
   - current law without BAAJA, 10.7;

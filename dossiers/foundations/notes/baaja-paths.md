@@ -1,6 +1,6 @@
 # BAAJA in the baseline: two capacity paths, timeline estimates and goals
 
-Role: the findings of the BAAJA re-run of the energy and delivery models, asked for by Espen on December 4, 2026 (`DEC-2026-12-04-42`: "recheck for BAAJA and effect of additional grid provisions of project 2050, calculate timeline estimates and use to set plan goals"). Status: **draft, December 4, 2026; the demand-world section and the recommended goals were revised the same day by the Fable review (`MOD-energy` 0.2.1, `dossiers/foundations/notes/fable-energy-review.md`).** It is a scenario analysis that books nothing; the clean power booking and the energy model's results of record are unchanged until the lead books a change. Model outputs: `models/tools/energy/baaja_results.md` (generated) and `models/tools/delivery/results.json`, key `baaja_paths` (`MOD-delivery` 0.9.0). Levers: `models/tools/delivery/baaja_paths.csv`; agency facts: `models/tools/delivery/baaja_agencies.csv`. Background on the law: `dossiers/foundations/notes/baaja.md`.
+Role: the findings of the BAAJA re-run of the energy and delivery models, asked for by Espen on December 4, 2026 (`DEC-2026-12-04-42`: "recheck for BAAJA and effect of additional grid provisions of project 2050, calculate timeline estimates and use to set plan goals"). Status: **draft, December 4, 2026; the demand-world section and the recommended goals were revised the same day by the Fable review (`MOD-energy` 0.2.1, `dossiers/foundations/notes/fable-energy-review.md`).** It is a scenario analysis that books nothing; the clean power booking and the energy model's results of record are unchanged until the lead books a change. Model outputs: `models/tools/energy/baaja_results.md` (generated) and `models/tools/delivery/results.json`, key `baaja_paths` (`MOD-delivery` 0.9.1). Levers: `models/tools/delivery/baaja_paths.csv`; agency facts: `models/tools/delivery/baaja_agencies.csv`. Background on the law: `dossiers/foundations/notes/baaja.md`.
 
 **Whole budget first (unchanged by this note):** FY2040 deficit $2,303.8 billion (4.25% of GDP); debt 116.0% of GDP in FY2040 and 113.5% in FY2056; the goal is under 100%.
 
@@ -40,7 +40,7 @@ How to read the table:
 
 ## Energy: clean power and the grid with BAAJA built in
 
-*This section's central case uses a hand-set transmission effect. Option 2, the next section, replaces it with a mechanism; the hand-set figures stay as its cross-check. Its figures are from before 0.2.1, which stops crediting the builder's new lines before they arrive: the hand-set Path L figure is now 77.8% in 2035 (`baaja_results.md`).*
+*This section's central case uses a hand-set transmission effect. Option 2, the next section, replaces it with a mechanism; the hand-set figures stay as its cross-check. Its figures are from before 0.2.1, which stops crediting the builder's new lines before they arrive: the hand-set Path L figure is now 78.1% in 2035 (`baaja_results.md`, `MOD-energy` 0.2.2).*
 
 The engine's permitting effect (the `phi` lever: faster interconnection, less attrition in the queue, faster transmission growth) now takes BAAJA's strength in each year from the agencies' capacity. On Path E that strength is 0.66 in 2030 and 0.90 in 2031; on Path L it is 0.64 and 0.87 (full strength is 0.75 and 1.0). The "bill fails" case is gone.
 
@@ -61,7 +61,7 @@ The engine's own permitting effect gives about +9% by 2041, a third of RFF's. Bo
 | Path L without the plan's grid statute and builder | 57% / 76% / 92% | 2036 | 16.8 / 33.8 | 2,912 | $85B |
 
 - **BAAJA, with the plan and a government that uses it, moves the 2035 figure from 73% to about 79%, within reach of the standard's 80%.** The range is 76% to 83%. The paths differ by a fifth of a point: agency staffing governs only part of the law's effect, and by 2032 both paths have most of it. The standard's 80% arrives in 2036 on the central case (2035 at the high end), against 2038 before BAAJA.
-- **The plan's own grid provisions (corrected December 4; see the demand-world section).** An earlier version said the grid statute and the builder (CLI-6, CLI-10) add about 3 points in 2035. On the corrected engine the hand-set run gives 2.4 points: about 2.0 from the builder and 0.3 from the statute (they overlap). The builder's 2 points are credited before its lines exist: the engine's grid program adds connection access (reconductoring and upgrades in existing rights-of-way, about 1.1 points) and transmission growth (about 0.8 points) from the builder's start, while its new lines carry power only in 2037-38. In the demand world the two add nothing in 2035 and about 1.5 points in 2040.
+- **The plan's own grid provisions (corrected December 4; see the demand-world section).** An earlier version said the grid statute and the builder (CLI-6, CLI-10) add about 3 points in 2035. On the current engine (`MOD-energy` 0.2.2) the hand-set run gives about 1.8 points: about 1.5 from the builder and 0.4 from the statute (they overlap). On 0.2.0 it gave 2.4 (2.0 and 0.3), when the engine's grid program added both connection access (reconductoring and upgrades in existing rights-of-way, about 1.1 points) and transmission growth (about 0.8 points) from the builder's start; 0.2.1 makes the transmission growth wait for the builder's first lines (2037), so what remains before then is mostly connection access. In the demand world the two add nothing in 2035 and about 1.5 points in 2040.
 - **The standard's payments nearly vanish.** Suppliers fall short of the path far less, so the capped payments drop from about $163 billion over FY2030-39 to $17-18 billion. The clean power booking (CLI-3A.02) still carries the pre-BAAJA figure. That is a receipt and an outlay of the same size; the bill credit it funds (CLI-5H) is the part a rebooking would have to look at. This note books nothing.
 - **The physical build is the catch.** The central case needs about 3,560 miles of 345 kV+ line a year at its peak. That is under the record year (3,980 in 2013) but above the best three years (2,510), and nearly double the pre-BAAJA plan's 1,836. RFF's figure would need about 4,660 miles, above any year on record. This is why the central case stays below RFF.
 - **The builder's first lines** (`baaja.py`, `line_arrival`). The sum is: the builder starts, takes a year to pick projects, goes through BAAJA's review, then about three years of construction. BAAJA's review is about 2.5 years at full staff (range 2 to 3.5), stretched by the capacity index.
@@ -105,7 +105,7 @@ The most the pull can add rises with BAAJA's strength that year. It was 0.3 poin
 - **The plan's grid provisions add about a point in 2035** (82% against 81%). Demand already pulls transmission to the ceiling, so the builder and grid statute mostly bring lines forward in 2030-33.
 - **The builder's first-line years do not change** (2037 on both paths; Path L a few months later). They rest on review and construction time.
 - **The hand-set cross-check is 3 to 4 points lower** (79%, with 80% in 2036). Option 2 is higher because demand keeps pulling and the ceiling, not a fixed rate, sets the pace.
-- **One correction to the BAAJA paths runs.** The builder's start year (Path E 2030, Path L 2031) now also moves the builder's transmission ramp, not just its curtailment term. Before, the engine started that ramp in 2029 whatever the path. This moves the hand-set Path L figure from 79.3% to 78.7%.
+- **One correction to the BAAJA paths runs.** The builder's start year now also moves the builder's transmission ramp, not just its curtailment term. Before, the engine started that ramp in 2029 whatever the path. When Path L's builder started in 2031 (0.2.0), this moved the hand-set Path L figure from 79.3% to 78.7%; with both paths' builder starting in 2030 (#588) and 0.2.1's line-arrival fix, it is 78.1%.
 
 ## The demand world (MOD-energy 0.2.0): what limits the build
 
@@ -144,15 +144,15 @@ What changes:
 - **Unchanged:** both paths give the same clean power. The builder's first lines stay 2037 on both paths. Transmission is about 22.8 TW-miles by 2035.
 - **The standard's payments are lower than booked** (about $118 billion over FY2030-39 against $163 billion; 0.2.0 had $193 billion). They swing from $24 billion to $331 billion across the build-constraint range. Nothing is rebooked.
 
-**The grid statute and builder, and where the transmission comes from** (asked by Espen through the lead, December 4). Path L, 2035, re-run on the current engine:
+**The grid statute and builder, and where the transmission comes from** (asked by Espen through the lead, December 4). Path L, 2035, re-run on the current engine (`MOD-energy` 0.2.2, December 5):
 
 | Run | All | Without builder | Without statute | Without either | Statute share | Builder share |
 | --- | --- | --- | --- | --- | --- | --- |
-| Demand world (0.2.1) | 73.2% | 73.2% | 73.2% | 73.2% | 0 | 0 |
-| Hand-set effect (corrected engine) | 78.7% | 76.7% | 78.4% | 76.3% | about 0.3 | about 2.0 |
+| Demand world | 73.2% | 73.2% | 73.2% | 73.2% | 0 | about 0.1 |
+| Hand-set effect | 78.1% | 76.7% | 77.8% | 76.3% | about 0.4 | about 1.5 |
 
 - **The "about 3 points" was a leftover.** It came from the hand-set run before the builder's start year moved its transmission ramp. It does not hold in the demand world.
-- **How the engine credits the builder before 2037-38.** In the hand-set run its 2.0 points split into two parts. Connection access is about 1.1 points: 7.5 GW a year at half strength, standing for reconductoring and upgrades in existing rights-of-way. That is plausible before new lines exist, if the builder does that work from 2030-31. A transmission-growth bump is about 0.8 points, and that one is an artifact: it credits new lines years before they can carry power.
+- **How the engine credits the builder before 2037-38.** In 0.2.0's hand-set run its 2.0 points split into two parts. Connection access is about 1.1 points: 7.5 GW a year at half strength, standing for reconductoring and upgrades in existing rights-of-way. That is plausible before new lines exist, if the builder does that work from 2030-31. A transmission-growth bump was about 0.8 points, and that one was an artifact: it credited new lines years before they could carry power. 0.2.1 removed it (`gridLines`), which leaves the builder about 1.5 points in the hand-set run.
 
 **Where 2026-35's transmission comes from** (Path L, demand world on `MOD-energy` 0.2.3, 22.8 TW-miles; the hand-set run's 18.0 has the same shape):
 
