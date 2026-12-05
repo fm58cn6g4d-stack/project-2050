@@ -18,7 +18,8 @@ The arithmetic, in four steps:
    of its own record gain, up to its target. The record is read two ways, as in the hiring calendar
    (`institutions.py`): as a percentage of its size, and as staff added a year. The model does not choose.
 2. **Verdicts** (`verdicts`). The year each agency reaches its target, against the year it is due: on time (a year or
-   more early), tight (the due year), or late.
+   more early), just in time (the due year), or late. ("Just in time", not "tight": the hiring calendar in institutions.py
+   uses "tight" for a different test, a need above three-quarters of the record; the review of #588.)
 3. **Permitting capacity** (`capacity_index`). For the agencies that review energy projects, staff on board against
    target, weighted by each agency's share of that review work and lagged a year for new staff to become productive.
 4. **The law's effect** (`permit_path`). BAAJA's full effect ramps in over four years from 2027 (the energy engine's
@@ -101,7 +102,7 @@ def _verdict(reached, due):
     if reached <= due - 1:
         return 'on time'
     if reached == due:
-        return 'tight'
+        return 'just in time'
     n = reached - due
     return f"late by {n} year" + ('s' if n != 1 else '')
 

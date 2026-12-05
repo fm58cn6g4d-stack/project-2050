@@ -51,6 +51,7 @@ Every mechanism is a world option that is off by default. The model's results of
 
 - **The binding constraint has moved.** Through 2034 it is the workforce ramp, with equipment close behind; from 2035 the grid's connection limit binds again (about 135-143 GW a year). The starting level matters as much as the ramp: each 5 GW on the 2026 ceiling is worth about 3 to 4 points in 2035.
 - **Starting early helps:** a year earlier adds about 1.5 points in 2035, two years about 2.5.
+- **The plan's figures, decided December 4.** The plan works on 70% clean power in 2035 with a goal of 75%, the standard staying at 80% (`DEC-2026-12-04-46`), against this model's central 73%. The build ramp, early orders, early training and faster interconnection are plan goals: about 70 GW a year of wind and solar connections in 2030, 110 in 2033 and about 140 from 2035 (`DEC-2026-12-04-47`). The central ceiling is 71, 108 and 142 GW in those years and the build 71, 108 and 135: in 2035 the grid's connection limit, not the ceiling, holds the build under 140, which it reaches in 2036. The delivery model's check of this ramp against electricians and line workers (`DEC-2026-12-04-49`) is the next PR (`claude/delivery-demand-world`).
 - **BAAJA adds about 5 points in 2035 and 12 in 2040.**
 - **The standard's payments are about $118 billion** over FY2030-39, below the booked $163 billion (0.2.0 had $193 billion). Nothing is rebooked.
 
