@@ -7580,12 +7580,12 @@
     "A_as_planned": {
      "clean_share": {
       "2030": 0.518,
-      "2033": 0.63,
-      "2035": 0.717,
-      "2040": 0.919
+      "2033": 0.627,
+      "2035": 0.713,
+      "2040": 0.918
      },
      "tx_growth_pct": {
-      "2030": 1.787,
+      "2030": 1.884,
       "2033": 2.578,
       "2035": 2.756,
       "2040": 3.645
@@ -7619,19 +7619,19 @@
     },
     "B_as_planned": {
      "clean_share": {
-      "2030": 0.517,
-      "2033": 0.604,
-      "2035": 0.67,
-      "2040": 0.839
+      "2030": 0.518,
+      "2033": 0.605,
+      "2035": 0.671,
+      "2040": 0.84
      },
      "tx_growth_pct": {
-      "2030": 1.161,
+      "2030": 1.259,
       "2033": 1.474,
       "2035": 1.7,
       "2040": 2.337
      },
      "wind_solar_gw": {
-      "2030": 66.464,
+      "2030": 68.994,
       "2033": 73.735,
       "2035": 75.711,
       "2040": 92.248
@@ -7639,13 +7639,13 @@
     },
     "B_both": {
      "clean_share": {
-      "2030": 0.519,
-      "2033": 0.618,
+      "2030": 0.518,
+      "2033": 0.617,
       "2035": 0.696,
       "2040": 0.897
      },
      "tx_growth_pct": {
-      "2030": 1.392,
+      "2030": 1.721,
       "2033": 1.942,
       "2035": 2.349,
       "2040": 3.529
@@ -10929,8 +10929,8 @@
    "models/tools/delivery/baaja.py": "702bed26e861d51974a1f22ca5f29e8515a6a8c536f83b4821175e8ca5fbd285",
    "models/tools/delivery/build_paths.py": "d88befe2e97aca2cba98da5eb2d75c1121408bdb05a3b6668f9f78c98eb3a3cd",
    "models/tools/delivery/delivery_model.py": "d68618c81ec8abadbb0a018735b54de85a154ace44d8022d044269ecb488e8d5",
-   "models/tools/delivery/delivery_run.py": "7b2108ee8b1108a29c0b071f37ac669ea96e1bf1b82d6b058bf31e04f0a1dd50",
-   "models/tools/delivery/demand_world.py": "ef7019428103e79fff1b66318426aab4c3cd83acca14f70e8f20f90c75fc9ef0",
+   "models/tools/delivery/delivery_run.py": "7ee16609b9280a40f59bdbf9628ec1fc0d46d2e6ac5ee8956c99727021461219",
+   "models/tools/delivery/demand_world.py": "7f0c27f66cb4d5fae424a6c5f9b3e633c6e5a802091951272c73879966e973d0",
    "models/tools/delivery/economy.py": "e8923fcd7f16f356077c662554c2743cc077ca53e804d73f4d304b2d35f1a447",
    "models/tools/delivery/institutions.py": "70247fbebe10af0ac5524a313c9a2e244958efb25eec88a715da611c00dd536d"
   },
@@ -10946,14 +10946,14 @@
    "models/tools/delivery/baaja_paths.csv": "983f257f52e86fa380f8d7f33cf230447738aa25c3a16bbfd8740a2bf4c207c2",
    "models/tools/delivery/build_paths.csv": "c7cb2f6c1d75d9ba4c8ecb499522b1f5ec40092584075c1b0187f676d6349a7b",
    "models/tools/delivery/change_events.csv": "a71487d22d0b130338ea0fcfdcd3043e636198a63678f936d0f7ac917a82865e",
-   "models/tools/delivery/demand_world_build.csv": "b05603b4ae697470b61579bc22b8f959b69a00edecd739af89104c31187eb7b6",
+   "models/tools/delivery/demand_world_build.csv": "68a04ac714293fd0250bbddc3ae7db9c1d8664b7672df9718b64e7120b9fcd9d",
    "models/tools/delivery/parameters.csv": "73b65f7a73b86e0ca385170354438f3e4a1f90f2da01e75ffe21dedb09d3d2cb",
    "models/tools/delivery/physical_limits.csv": "ade42fbc4b226599b606361b5fcef8e8d91d30fa5b94d8abc43f6f2b8dfdc99f",
    "models/tools/delivery/spending_sort.csv": "3a275897fa46f6836fb9a9baaa9209669fd530ad8012fe0f90896501198f0263",
    "models/tools/immigration/results.json": "897a1e4bc383be8106aa2280333cd4e08993f74a57730fa6ba75f8f0c43af044"
   },
   "model_id": "MOD-delivery",
-  "model_version": "0.10.0",
+  "model_version": "0.11.0",
   "price_basis": "not applicable (counts of workers)",
   "scenarios": [
    "central",

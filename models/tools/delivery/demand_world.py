@@ -72,7 +72,11 @@ def line_caps(cl_tx, D=None):
                 continue
             with _Swap(D, params=ps):
                 f = {y: max(0.0, D.feasible('line_workers', y, 'central')) for y in D.YEARS}
-            out[f'linecap_{rd}_{name}'] = {y: round((g0 if rd == 'B' else cl_tx[min(y, 2040)]) + g0 * f[min(y, 2040)] * per_k / TX_BASE_CAPEX_BN, 6)
+            # the delivery balance asks for only build_first_year_share of 2030's work (delivery_model.demand), so the
+            # same workers staff 1/share as much transmission growth in 2030 (Codex on #597)
+            first = D.p('build_first_year_share')
+            out[f'linecap_{rd}_{name}'] = {y: round((g0 if rd == 'B' else cl_tx[min(y, 2040)])
+                                                    + g0 * f[min(y, 2040)] * per_k / (first if y == FIRST else 1.0) / TX_BASE_CAPEX_BN, 6)
                                            for y in range(FIRST, 2051)}
     return out
 
