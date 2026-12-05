@@ -32,6 +32,45 @@ import data as D            # noqa: E402  the budget data layer's loader (adopte
 import build_data as B      # noqa: E402  its stdlib xlsx reader
 
 VERSION = "0.3.0"
+
+
+COVERAGE_YEARS = (2030, 2035, 2040)
+
+
+def coverage(plan):
+    """The share of the booked plan placed by account (CONTRACT.md part 5), by year: each policy-layer piece counted
+    at its absolute value, placed (on an existing or proposed account, or a receipt category) against all pieces.
+    {"FY2030": {"outlays": share, "receipts": share}, ...}, to four places."""
+    out = {}
+    for y in COVERAGE_YEARS:
+        got = collections.defaultdict(float)
+        for l in plan:
+            v = l.get("FY%d" % y) or "0"
+            got[(l["kind"], l["residual_flag"] == "1")] += abs(float(v))
+        out["FY%d" % y] = {k: round(got[(kind, False)] / max(got[(kind, False)] + got[(kind, True)], 1e-9), 4)
+                           for k, kind in (("outlays", "policy_outlay"), ("receipts", "policy_receipt"))}
+    return out
+
+
+def unplaced(plan):
+    """[(policy_id, kind)] of booked lines with no piece placed by account in any year FY2026-2056."""
+    placed, seen = set(), set()
+    for l in plan:
+        k = (l["policy_id"], l["kind"].replace("policy_", ""))
+        if l["line_id"].endswith(RECLASSIFIED):     # a credit shown as lower receipts is still the outlay line, placed
+            k = (k[0], "outlay")
+        seen.add(k)
+        if l["residual_flag"] != "1":
+            placed.add(k)
+    return sorted(seen - placed)
+
+
+def model_version():
+    """MOD-budget's version, read from run.py without importing it: the manifest pins the model the ledger was
+    built against (accounts/CONTRACT.md, part 2), so a version step without a rebuild fails test_contract.py."""
+    with open(os.path.join(HERE, "..", "run.py"), encoding="utf-8") as f:
+        m = re.search(r"MODEL_ID, VERSION, STATUS = '([^']+)', '([^']+)'", f.read())
+    return {"id": m.group(1), "version": m.group(2)}
 DATA = os.path.join(ROOT, "models", "data")
 OUT_DEFAULT = os.path.join(DATA, "budget", "accounts")
 CBO_FILE = os.path.join(DATA, "cbo", "budget_spending_detail_annual_fy_2026-02.csv")
@@ -760,6 +799,8 @@ def build(audit_path=AUDIT):
         "ledger": "MOD-budget account ledger (R24.2; policy-to-account allocations, R24.3; account crosswalk, R24.3b)", "version": VERSION, "unit": UNIT,
         "years": {"history": [HIST_FIRST, HIST_LAST], "projection": [PROJ_FIRST, PROJ_LAST], "plan": [PROJ_FIRST, PLAN_LAST]},
         "baseline": "adopted: CBO February 2026, FY2026 preliminary actuals, ADJ-T1 and ADJ-T2 (models/data/fiscal-baseline.csv)",
+        "model": model_version(),
+        "coverage": coverage(plan),
         "lines": dict(collections.Counter("%s:%s" % (l["kind"], l["status"]) for l in ledger + plan)),
         "inputs": {os.path.relpath(p, ROOT): sha256(p) for p in inputs},
     }
@@ -776,6 +817,11 @@ def main():
     ap.add_argument("--audit", default=AUDIT)
     a = ap.parse_args()
     files = build(a.audit)
+    if not a.check:
+        cov = json.loads(files["manifest.json"])["coverage"]
+        print("plan placed by account (CONTRACT.md part 5): outlays %s, receipts %s" % (
+            " / ".join("%.1f%%" % (100 * cov[k]["outlays"]) for k in sorted(cov)),
+            " / ".join("%.1f%%" % (100 * cov[k]["receipts"]) for k in sorted(cov))) + " in " + ", ".join(sorted(cov)))
     bad = 0
     for name, text in files.items():
         path = os.path.join(a.out if not a.check else OUT_DEFAULT, name)
