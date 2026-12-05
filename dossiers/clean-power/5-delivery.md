@@ -61,9 +61,7 @@ And two simplifications in how help reaches people:
 | --- | --- | --- |
 | 2027-28 (attempted under divided government) | NFIP's long reauthorization; LIHEAP's funding; BRIC's court-ordered funding; the permitting fixes. Whatever passes moves into the 2029 baseline | Congress |
 | 2027-28 (preparation) | Draft the dividend's payment type with the child benefit's file; draft the standard's compliance rules with the regional tracking systems; draft model contracts for difference; EPA confirms the reporting program's data cover every facility above the threshold | Treasury; DOE; EPA (preparation, not launch) |
-| January 20, 2029 | Executive action: resume inventory work; pay obligated awards; start rulemakings | The President; EPA; DOE |
-| 2027-28 where the exception allows; otherwise from January 2029 | The plan's pooled orders for transformers, switchgear and inverters placed early, and electrician, installer and line-worker training started before FY2030 (CLI-14.03; `DEC-2026-12-04-42`, `-47`, `DEC-2026-12-05-03`) | DOE; Labor; states and utilities that join |
-| 2030, 2033, from 2035 | The build-ramp goal: about 70 GW a year of wind and solar connected in 2030, 110 in 2033 and 140 a year from 2035, reported each year with the GW connected and the median connection time (CLI-14.03) | DOE (EIA); FERC |
+| January 20, 2029 | Executive action: resume inventory work; pay obligated awards; start rulemakings. The plan's pooled orders for transformers, switchgear and inverters placed (in 2027-28 where the exception allows), and electrician, installer and line-worker training started before FY2030 (CLI-14.03; `DEC-2026-12-04-42`, `-47`, `DEC-2026-12-05-03`) | The President; EPA; DOE; Labor |
 | On enactment in 2029 | The child benefit's first monthly payments (FAM-1.07; `DEC-2026-12-04-32`); the Climate Dividend's quarterly payments later use the same rail | IRS; Fiscal Service |
 | By January 2030 | R2 enacted: the price and its reporting duty, the dividend, the credits, the contracts, the first grid tranche, bill protection, heat pumps, disaster capital and premium help, the reinsurance facility with its codes condition, NFIP's debt | Congress |
 | From enactment | Credits for tax year 2030; contract rounds open | IRS; DOE |
@@ -79,7 +77,7 @@ And two simplifications in how help reaches people:
 | About 2031 | DOE publishes the first national-interest list (CLI-10.03) | DOE |
 | By 2032 | One year after listing, the first windows close (CLI-10.03's one-year trigger); the solicitations and the builder of last resort can start | DOE; TVA; Bonneville; WAPA; the eastern corporation |
 | From 2033, on milestones | The second tranche's money released | DOE |
-| 2035 | The standard at 80%; the price at about $109 | DOE; IRS |
+| 2035 | The standard at 80%; the price at about $109; the build-ramp goal at about 140 GW a year of wind and solar connected, after about 70 GW in 2030 and 110 in 2033, reported yearly with the median connection time (CLI-14.03) | DOE; IRS; FERC |
 | 2040 | The standard at 100% | DOE |
 
 **Pooled orders beyond clean power: candidate areas** (`DEC-2026-12-04-42`, Espen on item 49: "do the same for other plan areas where purchasing power can be useful, sized and timed to realistic"). A short list, without costs; each owning dossier sizes and times its own if Espen takes it up:

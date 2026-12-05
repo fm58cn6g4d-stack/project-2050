@@ -42,9 +42,7 @@ Role: section 5 of the secure floor dossier. It says who runs each provision of 
 | 2029, early | R1 enacted: the child benefit and its delivery, the childless credit, SNAP, SSI, the dependent care credit, the exclusion rule, LAB-10 | Congress |
 | Immediately upon R1 passage in 2029 | Child benefit begins (FAM-1.07; DEC-2026-11-28-03). Use records already available at passage; do not wait for the 2029 return. Specify the first payment run, catch-up from the effective date, and later reconciliation; notices to confirm and the front doors open. First-year cash costing remains incomplete | IRS; SSA; USDA |
 | 2029, by October to January 2030 | R2 enacted: paid leave | Congress |
-| From January 2029 (executive) | HHS forgives penalties for missing TANF's work participation rates under its reasonable-cause authority while Congress acts (INC-6.02) | HHS |
-| FY2030 | TANF's first yearly state scorecard, from the outcome reports HHS already holds (INC-6.03); the rates, the sanction mandate and the 24-month rule end when the TANF reauthorization passes (INC-6.02, 6.06) | HHS (Office of Family Assistance); states |
-| October 1, 2029 (FY2030) | SNAP's cuts end; the federal administrative share returns to 50% | USDA; states |
+| October 1, 2029 (FY2030) | SNAP's cuts end; the federal administrative share returns to 50%; TANF's first yearly state scorecard year (INC-6.03), with HHS forgiving rate penalties under its reasonable-cause authority from January 2029 until the TANF reauthorization ends the rates, the sanction mandate and the 24-month rule (INC-6.02, 6.06) | USDA; states; HHS |
 | January 2030 | SSI's limits and indexed exclusions; paid leave contributions begin at 0.6%; LAB-10's first grants to boards | SSA; Treasury; Labor |
 | Mid-2030 | Paid leave applications open | SSA |
 | Spring 2030 | The Social Security Solvency and Protection Act of 2030 enacted (D8's plan), with SS-11's rule effective on enactment | Congress |
