@@ -67,7 +67,7 @@ Growth needed is in points a year above trend; the central ceiling is the fastes
 - **The 70% plan figure** holds if the plan's line-crew program is large and early and current law's grid work finds its own crews. If both compete for the same crews, it falls to 67%, and the levers bring it back only to about 70%, with none of the 3-point cushion `DEC-2026-12-04-46` was chosen for.
 - **The 75% goal** needs the two-year head start and a favourable ramp (`DEC-2026-12-04-46`). It also needs line workers on the favourable side: on reading B no lever gets there.
 - **The ramp goal of 110 GW in 2033 and 140 from 2035** is out of reach on reading B (74-86 GW in 2033), because the grid cannot connect the projects. On reading A it holds once training is early and large.
-- **Decided: a named line-worker training goal.** Espen said yes on December 5 (#593): about 30,000 line workers above trend by 2036, with training from 2029, beside `DEC-2026-12-04-47`'s goals (about 2.5-3 points a year above trend, roughly the trade's best pace held for a decade). Treat 70% as at risk if the national line-worker count is not growing at about that pace by 2031. It books nothing here.
+- **Decided: a named line-worker training goal.** Espen said yes on December 5 (`DEC-2026-12-05-01`): about 30,000 line workers above trend by 2036, with training from 2029, beside `DEC-2026-12-04-47`'s goals (about 2.5-3 points a year above trend, roughly the trade's best pace held for a decade). Treat 70% as at risk if the national line-worker count is not growing at about that pace by 2031. It books nothing here.
 
 ## How it was run, and what to be careful of
 
@@ -80,10 +80,10 @@ Growth needed is in points a year above trend; the central ceiling is the fastes
 ## Carried items
 
 - **Clean-power change events and the January 2031 carbon fee (#588): confirmed.** The events in `models/tools/delivery/change_events.csv` match `dossiers/clean-power/5-delivery.md`: the first dividend October-December 2030; the price, the quarterly dividend and the excise-return line from January 1, 2031; the first excise returns in April 2031. The test that each event quotes its source line passes.
-- **The democracy act's "spring 2030 the outer date" event** waits for `claude/democracy-act-2029` to merge (see "For the board").
+- **The democracy act's grants event: updated.** With #592 on main, DEM-11's first grants to election offices move from "spring 2030 the outer date" to the 2029 working enactment (`DEC-2026-12-04-45`), within 60 days of it. Election offices now carry one major change in 2029 and three in 2030 (was four), and stay high in 2030.
 
 ## For the board
 
 - **Done:** MOD-delivery 0.10.0, the demand-world scenario (`demand_world`); this note. Books nothing; results of record unchanged.
-- **Next:** write the line-worker goal (Espen's December 5 answer, #593) into the labor dossier's apprenticeship line (LAB-8) and the clean-power goals; when the demand world becomes the energy model's results of record (`DEC-2026-12-04-48`), make it the delivery model's build path too; the democracy-act event row once that branch merges.
+- **Next:** write the line-worker goal (`DEC-2026-12-05-01`) into the labor dossier's apprenticeship line (LAB-8) and the clean-power goals; when the demand world becomes the energy model's results of record (`DEC-2026-12-04-48`), make it the delivery model's build path too.
 - **Open questions for Espen:** none.

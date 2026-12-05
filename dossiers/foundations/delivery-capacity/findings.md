@@ -42,7 +42,7 @@ Central case, by year. Care and building workers are calendar years; agency staf
 | Building-trades workers the plan needs (thousands) | 0 | 89 | 286 | 397 | 451 | 487 | 549 | 588 | 614 | 570 | 521 | 471 |
 | Workers short at the central growth ceilings (thousands) | 0 | 0 | 89 | 190 | 272 | 321 | 265 | 518 | 636 | 280 | 19 | 0 |
 | Agency staff added on the plan's path, ten agencies (thousands) | 14 | 36 | 50 | 65 | 71 | 71 | 71 | 71 | 71 | 71 | 71 | 71 |
-| Major changes landing on state offices | 2 | 19 | 4 | 2 | 4 | 2 | 4 | 0 | 0 | 2 | 0 | 0 |
+| Major changes landing on state offices | 3 | 18 | 4 | 2 | 4 | 2 | 4 | 0 | 0 | 2 | 0 | 0 |
 | Major changes landing on federal offices | 12 | 32 | 19 | 3 | 3 | 2 | 4 | 0 | 0 | 1 | 0 | 0 |
 | Kinds of office with three or more major changes | 2 | 6 | 3 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | Wind and solar to connect, GW (record 36) |  | 68 | 71 | 75 | 77 | 77 | 79 | 81 | 83 | 82 | 81 | 81 |
@@ -140,7 +140,7 @@ Six agencies are late on either reading: HUD, USDA Rural Development, USCIS, the
 
 **Labor enforcement (Wage and Hour, OSHA): late by three to five years or more on either reading.** The minimum-wage steps arrive on time; the inspectors do not. *Recommended:* accept it and say so, or fund state enforcement partners.
 
-**Election offices: four new systems before November 2030.** The democratic renewal dossier already says the first covered election is 2032 if the law is late. *Recommended:* plan on 2032.
+**Election offices: four new systems before November 2030.** The democratic renewal dossier already says the first covered election is 2032 if the law is late. *Recommended:* plan on 2032. *Decided otherwise:* Espen kept November 2030 and made passing the act in 2029 a priority (`DEC-2026-12-04-45`); the model now places DEM-11's first grants in 2029, within 60 days of enactment (0.10.0).
 
 **FEMA: tight (at risk, no date change, `DEC-2026-12-04-25`: on time by percentage, tight by number).**
 

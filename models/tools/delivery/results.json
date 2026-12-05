@@ -10917,7 +10917,7 @@
    "models/tools/delivery/baaja_agencies.csv": "0d232b1105b6afb14366619382f1a05ab036d6579dfc428e7d170d1269640857",
    "models/tools/delivery/baaja_paths.csv": "447c00907ca9d4e355c5d02817e918e67d95ac82b5b254364c006cc429f4e24c",
    "models/tools/delivery/build_paths.csv": "c7cb2f6c1d75d9ba4c8ecb499522b1f5ec40092584075c1b0187f676d6349a7b",
-   "models/tools/delivery/change_events.csv": "03db66168ebdb8a9f04c0b5bee70f5d06cc70820c73f6ab1b922d03c92e22c76",
+   "models/tools/delivery/change_events.csv": "a71487d22d0b130338ea0fcfdcd3043e636198a63678f936d0f7ac917a82865e",
    "models/tools/delivery/demand_world_build.csv": "9ba83a73771886c26727710691c45a05c3fc1c1ae75f2faa3bb43fae376b5253",
    "models/tools/delivery/parameters.csv": "73b65f7a73b86e0ca385170354438f3e4a1f90f2da01e75ffe21dedb09d3d2cb",
    "models/tools/delivery/physical_limits.csv": "ade42fbc4b226599b606361b5fcef8e8d91d30fa5b94d8abc43f6f2b8dfdc99f",
@@ -11407,7 +11407,7 @@
   "change_load": {
    "by_year": {
     "2029": {
-     "major": 14,
+     "major": 15,
      "offices_high": [
       "HUD",
       "IRS"
@@ -11415,7 +11415,7 @@
      "other": 33
     },
     "2030": {
-     "major": 51,
+     "major": 50,
      "offices_high": [
       "HUD",
       "IRS",
@@ -13425,21 +13425,22 @@
      ],
      "level": "state",
      "name": "State and local election offices",
-     "peak_major": 4,
-     "peak_three_years": 5,
+     "peak_major": 3,
+     "peak_three_years": 4,
      "peak_year": 2030,
      "raised_years": [],
      "years": {
       "2029": {
-       "events": [],
-       "every_state": 0,
+       "events": [
+        "DEM-11.01, 11.02: First recurring federal election grants (DEM-11) to states, passed through to local offices, within 60 days of enactment (new program)"
+       ],
+       "every_state": 1,
        "flag": "low",
-       "major": 0,
+       "major": 1,
        "other": 0
       },
       "2030": {
        "events": [
-        "DEM-11.01, 11.02: First recurring federal election grants (DEM-11) to states, passed through to local offices (new program)",
         "DEM-1.01, DEM-11.03: State systems for registration from records built (with notice and decline) (new system)",
         "DEM-1.07: Voter card mailed to every registrant 45 days before the election (about 170 million cards) (workload step)",
         "DEM-1.03: Same-day, online and preregistration (new system)",
@@ -13449,9 +13450,9 @@
         "DEM-1.11: Paper ballots and risk-limiting audits (new rule)",
         "DEM-1.06, 1.10, 1.12, DEM-12.01: Identity by list or statement; no purges for not voting; certification as a duty; restored rights (new rule)"
        ],
-       "every_state": 4,
+       "every_state": 3,
        "flag": "high",
-       "major": 4,
+       "major": 3,
        "other": 5
       },
       "2031": {
