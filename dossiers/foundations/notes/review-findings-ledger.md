@@ -1,13 +1,13 @@
 # Review findings ledger, and the workstreams
 
-Role: one list of every finding the project's reviews have raised, with its status and where it is handled, so that no review finding is lost (Espen, December 5: "i just don't want to lose these smaller fixes and edits that these valuable reviews turn up"). Status: written against main at `2af20d1` (after #601) and updated against main at `c8c8d9a` (after #622), December 5, 2026. Written by the review-ledger worker `session_01UQzgBvjK1u65mSEHPw3S6s`. It decides nothing, books nothing and changes no figure. Later sessions update a row's status and "where handled" when they close it, and add rows for new reviews with the next free ID.
+Role: one list of every finding the project's reviews have raised, with its status and where it is handled, so that no review finding is lost (Espen, December 5: "i just don't want to lose these smaller fixes and edits that these valuable reviews turn up"). Status: written against main at `2af20d1` (after #601) and updated against main at `3b7b44d` (after #624), December 5, 2026. Written by the review-ledger worker `session_01UQzgBvjK1u65mSEHPw3S6s`. It decides nothing, books nothing and changes no figure. Later sessions update a row's status and "where handled" when they close it, and add rows for new reviews with the next free ID.
 
 ## Summary
 
 | Status | Rows |
 | --- | ---: |
-| done | 434 |
-| owed, small | 36 |
+| done | 439 |
+| owed, small | 31 |
 | owed, needs a booking | 19 |
 | owed, needs Espen | 6 |
 | owed, work item | 38 |
@@ -47,14 +47,13 @@ Role: one list of every finding the project's reviews have raised, with its stat
 - RF-046, work item: `models/toolkit.csv` keeps each model's history in its notes column, against "canonical files carry no history"
 - RF-047, work item: A table of booked FY2040 dollars by specification level (L1/L2/L3)
 
-**Clean power and the energy model** (7)
+**Clean power and the energy model** (6)
 - RF-052, needs a booking: The results of record credit the public builder's lines from 2029-32, about a point of 2035 clean power and part of the $163B of standard payments
 - RF-053, needs a booking: The base engine adds about 100 GW of batteries in 2026 (about 20 GW is being built), raising costs and prices from the first year
 - RF-054, work item: Berkeley Lab's June 2026 data-center report is not in the library or the clean-power register
 - RF-055, work item: The "+10-35% throughput" figures have no source; needed before an interconnection lever
 - RF-056, work item: The energy model's results of record carry no version header
 - RF-086, work item: Inherited small fixes: stale clean-power, financing, housing and care summaries; the immigration contribution-rate and income-share issue; agenda…
-- RF-535, small: `dossiers/clean-power/tools/build_provisions.py` fails on main with `KeyError: 'CLI-4R.01'` (its `VEHICLE` table has no row for memo 8 D's retrofit…
 
 **Fair financing** (8)
 - RF-067, work item: Verify the budget resolution and reconciliation instructions that make the 2028 slot usable, and the cross-Congress procedure
@@ -86,9 +85,8 @@ Role: one list of every finding the project's reviews have raised, with its stat
 - RF-542, small: The board's question 0l omits the R24 step
 - RF-558, small: The board's merged list ("#596-#604, #606-#617") leaves out #605, which has merged
 
-**Library** (3)
+**Library** (2)
 - RF-095, work item: CBO, JCT and Treasury first-year sources are not catalogued in `library/`
-- RF-544, small: CBO publication 60814, "An Analysis of the President's 2025 Budget" (October 2024), which the audit's G1 correction rests on, is not in the library
 - RF-559, small: Table 1's figures did not come through in the saved CBO 60814 text (#624): only the "$469B lower" passage is there, so the audit's $881B cannot be…
 
 **Work** (3)
@@ -136,7 +134,7 @@ Role: one list of every finding the project's reviews have raised, with its stat
 - RF-556, small: The indexation classifier misses "inflation-adjusted", "rising with prices", "in FYxxxx dollars" and "held in nominal terms" (none is in today's…
 - RF-557, small: Thresholds of $1 million and up written in full now count as totals (HLT-4.04's $1,000,000 home-equity limit and three MOV project-size thresholds),…
 
-**Plan-wide** (13)
+**Plan-wide** (10)
 - RF-463, needs a booking: HUD's voucher BA includes advance appropriations and renewals; if +10% is booked, check the advance part doesn't shift spend-out into FY2030
 - RF-496, needs a booking: Restorations lose precision: the ledger keeps each bill to $1B, so RST-HS books $7.0B not $7.45B, LIHEAP $3.0B not $2.69B, SSBG $3.0B not $3.44B;…
 - RF-533, small: `size_source` for RSK-02 and RSK-04 cites the settlement's own gap as "part 4"; it is part 3 (`2-settlement.md:120`)
@@ -146,12 +144,9 @@ Role: one list of every finding the project's reviews have raised, with its stat
 - RF-546, work item: Long-term care is costed low against the two outside models
 - RF-547, small: Clean heat: how the standard's "share of sales" is measured is not written down
 - RF-548, work item: Evidence entries still needed: Washington's paid leave claims mix; HUD's and Rural Development's FY2025-26 administrative accounts (HUD's…
-- RF-551, small: `R07-R17-P4-trims-pricing.py` does not apply the health-rate hold to C4 in full (about +0.48 point; on the 2.88% hold route, row 22 reaches about…
-- RF-552, small: The same script deducts the IDEA and Title I top-ups from EDU, not EDUB, which skews D3
-- RF-553, small: Row 20 cuts paid leave without the matching cut to the P1 and LVc contributions, so the B3 and D3 household losses are overstated
 - RF-554, work item: The EF 38.75% netting is approximate under the booked `mixed_reserve_corridor` case
 
-### Fix PRs from this pass (each started from main; the first eleven have merged)
+### Fix PRs from this pass (each started from main; all thirteen have merged)
 
 - Sessions skill: `claude/review-fixes-sessions-skill`, #607 (RF-080, RF-523, RF-526), merged
 - Fable notes: `claude/review-fixes-foundations-notes`, #608 (RF-498, RF-517, RF-518), merged
@@ -164,8 +159,8 @@ Role: one list of every finding the project's reviews have raised, with its stat
 - Housing: `claude/review-fixes-housing`, #619 (RF-202, RF-206, RF-210, RF-230), merged
 - Work: `claude/review-fixes-work`, #620 (RF-172), merged
 - Library (the TANF memo's sources): `claude/review-fixes-library`, #621 (RF-079), merged
-- Library (CBO publication 60814): `claude/review-fixes-library-cbo`, #624 (RF-544), open
-- Clean power (the provisions build): `claude/review-fixes-clean-power-provisions`, #625 (RF-535), open
+- Library (CBO publication 60814): `claude/review-fixes-library-cbo`, #624 (RF-544), merged
+- Clean power (the provisions build): `claude/review-fixes-clean-power-provisions`, #625 (RF-535), merged
 
 ## Part 1. The findings
 
@@ -822,7 +817,7 @@ Role: one list of every finding the project's reviews have raised, with its stat
 
 | ID | Source | Finding | Size | Status | Where handled |
 | --- | --- | --- | --- | --- | --- |
-| RF-535 | The lead, December 5 (#604's notes) | `dossiers/clean-power/tools/build_provisions.py` fails on main with `KeyError: 'CLI-4R.01'` (its `VEHICLE` table has no row for memo 8 D's retrofit credit) | defect | owed, small | #625, `claude/review-fixes-clean-power-provisions` (also adds the CLI-4R agenda row the registry needs) |
+| RF-535 | The lead, December 5 (#604's notes) | `dossiers/clean-power/tools/build_provisions.py` fails on main with `KeyError: 'CLI-4R.01'` (its `VEHICLE` table has no row for memo 8 D's retrofit credit) | defect | done | Done in #625: an `OVERRIDE` table gives CLI-4R.01 and CLI-14.03 their decisions and cost sources, and the build runs on main |
 | RF-536 | MOD-delivery's author (`session_01UQzgBwTK82ZdaxQWFzMRvU`) | `dossiers/foundations/delivery-capacity/` has no evidence register; the research notes are the only record of the ceilings' sources | defect | owed, work item | With RF-503 (the ceilings' history as register entries) |
 | RF-537 | MOD-delivery's author | The hiring calendar and the change-load thresholds have no independent test against history | design question | deferred on purpose | Stated as known limits in `models/tools/delivery/MODEL-CARD.md`; not tasks |
 | RF-538 | MOD-delivery's December 4 sweep (17 items) | The sweep's findings, among them the immigration courts clearing the backlog by FY2036 | design question | done | `DEC-2026-12-04-15` to `-26` and `-32`; the courts' FY2036 date is marked at risk (`DEC-2026-12-04-25`) |
@@ -831,7 +826,7 @@ Role: one list of every finding the project's reviews have raised, with its stat
 | RF-541 | #604, same review | The struck-through paid-leave words in `secure-floor/5-delivery.md` work around the delivery model's source-line test | nit | owed, small | Remove them when `models/tools/delivery/` `change_events.csv` is next updated |
 | RF-542 | #603 (the lead's note) | The board's question 0l omits the R24 step | nit | owed, small | The board (the lead's) |
 | RF-543 | #611, [Codex P2](https://github.com/fm58cn6g4d-stack/project-2050/pull/611#discussion_r4809282808) | F2's escalation cannot see a second fifth or year going from ahead to behind once F2 already fails: the gate compares only the aggregate pass flag, and the threshold is null | defect | owed, small | A model-and-gate change (tier 3): `models/tools/goal_cost.py` exports each crossing and the gate compares them; owed for the next gate PR. Until then the lead reports F2 changes to Espen by hand |
-| RF-544 | The estimation-bias audit (#623), via the lead | CBO publication 60814, "An Analysis of the President's 2025 Budget" (October 2024), which the audit's G1 correction rests on, is not in the library | nit | owed, small | #624, `claude/review-fixes-library-cbo` (fetched through Exa) |
+| RF-544 | The estimation-bias audit (#623), via the lead | CBO publication 60814, "An Analysis of the President's 2025 Budget" (October 2024), which the audit's G1 correction rests on, is not in the library | nit | done | Done in #624: SRC-6213, `library/text/cbo-60814-analysis-presidents-2025-budget.txt` (Table 1's figures are not in the saved text; see the #624 row below) |
 | RF-545 | The estimation-bias audit (#623), part 5 | Memos M1-M4: which score a revenue row uses; what "do fewer things well" is made of; how the defense path is described and backed; long-term care's cost exposure | design question | done | Decided December 5 from the Open Decisions page: M1 A (`DEC-2026-12-05-15`), M2 A (`-16`: the L1 list goes to Espen item by item on its own sheet; #627 drew its trims from it), M3 A (`-17`), M4 A (`-18`) |
 | RF-546 | The estimation-bias audit (#623), M4 | Long-term care is costed low against the two outside models | defect | owed, work item | Decided as M4 A (`DEC-2026-12-05-18`): a risk row at Urban's estimate (about +$330B in FY2040), a review trigger on enrollment and a named backup; not yet in `dossiers/foundations/risk/risks.csv` on main (the lead's) |
 | RF-547 | #606, "Open points found while drafting" (via the lead) | Clean heat: how the standard's "share of sales" is measured is not written down | defect | owed, small | Section 4 of the clean heat dossier settles it after Espen answers memo 10 |
@@ -843,9 +838,9 @@ Role: one list of every finding the project's reviews have raised, with its stat
 | ID | Source | Finding | Size | Status | Where handled |
 | --- | --- | --- | --- | --- | --- |
 | RF-550 | #627, [Codex P2](https://github.com/fm58cn6g4d-stack/project-2050/pull/627#discussion_r4811595884) | The P4 trim memo left the worker-facing trims off their B3 household rows | defect | done | Fixed in #627 before it merged |
-| RF-551 | #627, [Codex P2](https://github.com/fm58cn6g4d-stack/project-2050/pull/627#discussion_r4811928112) | `R07-R17-P4-trims-pricing.py` does not apply the health-rate hold to C4 in full (about +0.48 point; on the 2.88% hold route, row 22 reaches about 94.8%, which may overturn the memo's "needs an extra VAT step") | defect | owed, small | The P4 memo's author, in stage 2 before anything is booked; open on #627 when it merged |
-| RF-552 | #627, [Codex P2](https://github.com/fm58cn6g4d-stack/project-2050/pull/627#discussion_r4811928117) | The same script deducts the IDEA and Title I top-ups from EDU, not EDUB, which skews D3 | defect | owed, small | The P4 memo's author, in stage 2 before booking |
-| RF-553 | #627, [Codex P2](https://github.com/fm58cn6g4d-stack/project-2050/pull/627#discussion_r4811977054) | Row 20 cuts paid leave without the matching cut to the P1 and LVc contributions, so the B3 and D3 household losses are overstated | defect | owed, small | The P4 memo's author, in stage 2 before booking |
+| RF-551 | #627, [Codex P2](https://github.com/fm58cn6g4d-stack/project-2050/pull/627#discussion_r4811928112) | `R07-R17-P4-trims-pricing.py` does not apply the health-rate hold to C4 in full (about +0.48 point; on the 2.88% hold route, row 22 reaches about 94.8%, which may overturn the memo's "needs an extra VAT step") | defect | done | Done in #634 (merged): the three Codex fixes to `R07-R17-P4-trims-pricing.py` (C4 under the health hold, EDUB, paid leave) |
+| RF-552 | #627, [Codex P2](https://github.com/fm58cn6g4d-stack/project-2050/pull/627#discussion_r4811928117) | The same script deducts the IDEA and Title I top-ups from EDU, not EDUB, which skews D3 | defect | done | Done in #634 (merged): the three Codex fixes to `R07-R17-P4-trims-pricing.py` (C4 under the health hold, EDUB, paid leave) |
+| RF-553 | #627, [Codex P2](https://github.com/fm58cn6g4d-stack/project-2050/pull/627#discussion_r4811977054) | Row 20 cuts paid leave without the matching cut to the P1 and LVc contributions, so the B3 and D3 household losses are overstated | defect | done | Done in #634 (merged): the three Codex fixes to `R07-R17-P4-trims-pricing.py` (C4 under the health hold, EDUB, paid leave) |
 | RF-554 | #627, [re-review](https://github.com/fm58cn6g4d-stack/project-2050/pull/627#issuecomment-7440817880) (reviewer, non-blocking) | The EF 38.75% netting is approximate under the booked `mixed_reserve_corridor` case | nit | owed, work item | Check it with R07-R17.8's reserve reconciliation |
 | RF-555 | #632, [review](https://github.com/fm58cn6g4d-stack/project-2050/pull/632#issuecomment-7441195851) (reviewer) | The one-screen page states the goal as "under 100%" and does not show the 95% aim (`DEC-2026-12-05-11`, a gap of 18.5 points) or point to the decided-but-unbooked items and the audit's corrections (about 121.3%) | nit | owed, small | The one-screen page's author (`models/tools/risk_register.py`, the lead's) |
 | RF-556 | #632, [review](https://github.com/fm58cn6g4d-stack/project-2050/pull/632#issuecomment-7441195851) (reviewer) | The indexation classifier misses "inflation-adjusted", "rising with prices", "in FYxxxx dollars" and "held in nominal terms" (none is in today's provisions) | nit | owed, small | `models/tools/indexation_list.py` (the lead's) |
