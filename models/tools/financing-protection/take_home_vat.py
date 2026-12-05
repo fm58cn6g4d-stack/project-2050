@@ -53,7 +53,19 @@ def quintile_vat_per_point(hh):
     return {g: hh.D.per_hh(d[g], g) for g in ('Q1', 'Q2', 'Q3', 'Q4', 'Q5')}
 
 
+_BUILT = []
+
+
 def build():
+    """The take-home table. It reads only committed inputs, so it is computed once per process (budget_scan's
+    take_home and fiscal_path both ask for it) and each caller gets its own copy."""
+    import copy
+    if not _BUILT:
+        _BUILT.append(_build())
+    return copy.deepcopy(_BUILT[0])
+
+
+def _build():
     import health_cost_review as HC
     import health_financing as HF
     ctx = K.Context()

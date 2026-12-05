@@ -409,20 +409,32 @@ def price(ctx, opts, name='screen'):
 class Household:
     """D3 on Q-H7 (the package the gap books), edited per option. Measured keys, $ a household a year, FY2030-39."""
 
+    # The 2029 household baseline and D3 on it take ~10-15 s to build, and the booking checks build a Household
+    # several times in one process (five times in test_settlement_booking.py). Built once per process and ledger
+    # file, and shared: nothing changes B or D after they are built (D3 only fills its own profiles cache), and
+    # run() copies what it edits. Keyed on the ledger's path, size and modification time, so a rebuilt ledger is
+    # read afresh. The figures are the same as building each time (the booking checks and the drift check show it).
+    _BUILT = {}
+
     def __init__(self, ledger=None):
         here = str(ROOT / 'models/tools/household')
         for p in (here, str(ROOT / 'models/tools')):
             if p not in sys.path:
                 sys.path.insert(0, p)
-        cwd = os.getcwd()
-        os.chdir(here)
-        try:
-            from budget import baseline
-            import d3
-            self.B = baseline(2029)
-            self.D = d3.D3.load(str(ledger or ROOT / 'build/ledger.json'), model=self.B)
-        finally:
-            os.chdir(cwd)
+        path = os.path.join(here, str(ledger or ROOT / 'build/ledger.json'))   # a relative path is read from here, as before
+        st = os.stat(path)
+        key = (path, st.st_size, st.st_mtime_ns)
+        if key not in Household._BUILT:
+            cwd = os.getcwd()
+            os.chdir(here)
+            try:
+                from budget import baseline
+                import d3
+                B = baseline(2029)
+                Household._BUILT[key] = (B, d3.D3.load(path, model=B))
+            finally:
+                os.chdir(cwd)
+        self.B, self.D = Household._BUILT[key]
         name = next(n for n in self.D.SCEN if n.startswith('Q-H7'))
         self.opts = list(self.D.SCEN[name][0])
         self.drop = tuple(self.D.SCEN[name][1]) if len(self.D.SCEN[name]) > 1 else ()
