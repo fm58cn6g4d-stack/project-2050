@@ -28,6 +28,7 @@ jobs:
       issues: write
       statuses: write
       checks: read
+      actions: write   # to start main-checks.yml after a gate merge
     steps:
       - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
         with:
@@ -51,3 +52,20 @@ jobs:
           python3 .github/scripts/agent_gate.py gate --pr "${{ github.event.pull_request.number || github.event.issue.number }}"
           --event "${{ github.event.action }}" --label "${{ github.event.label.name }}"
           --event-head "${{ github.event.pull_request.head.sha }}"
+      - name: Full checks on main after a gate merge
+        # A merge made with GITHUB_TOKEN starts no push workflow, so main-checks.yml would not run after the gate's
+        # own merges. Dispatch it (allowed with GITHUB_TOKEN) once the PR is merged and main is at its merge commit,
+        # unless a run for that commit exists already. Never fails the gate job.
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number || github.event.issue.number }}
+        run: |
+          read -r merged sha < <(gh api "repos/$REPO/pulls/$PR" --jq '"\(.merged) \(.merge_commit_sha)"')
+          main=$(gh api "repos/$REPO/branches/main" --jq .commit.sha)
+          if [ "$merged" = true ] && [ "$sha" = "$main" ]; then
+            runs=$(gh api "repos/$REPO/actions/workflows/main-checks.yml/runs?head_sha=$sha" --jq .total_count)
+            if [ "$runs" = 0 ]; then gh workflow run main-checks.yml --repo "$REPO" --ref main; echo "Started main-checks on $sha."; fi
+          fi
