@@ -8323,7 +8323,7 @@
    "models/tools/delivery/baaja.py": "702bed26e861d51974a1f22ca5f29e8515a6a8c536f83b4821175e8ca5fbd285",
    "models/tools/delivery/build_paths.py": "d88befe2e97aca2cba98da5eb2d75c1121408bdb05a3b6668f9f78c98eb3a3cd",
    "models/tools/delivery/delivery_model.py": "b04cb5f6aeeae96f11c5f8801a067a8c6b112752044bb04a2d8888845cda7fef",
-   "models/tools/delivery/delivery_run.py": "fd196483666d50634d1537afa1bc7e0879d9a17c4a3b6f7fd49f190bccb6fc2a",
+   "models/tools/delivery/delivery_run.py": "da7158462d1ce7f431af6a08fe774f1021e7fbd7090548e6851883c15f61481f",
    "models/tools/delivery/economy.py": "e8923fcd7f16f356077c662554c2743cc077ca53e804d73f4d304b2d35f1a447",
    "models/tools/delivery/institutions.py": "70247fbebe10af0ac5524a313c9a2e244958efb25eec88a715da611c00dd536d"
   },
@@ -8336,7 +8336,7 @@
    "models/data/whole-federal-budget.csv": "9937b0fdede50cf537fbd530401495e5fa59f6c41ba2119d0d67337665e0473e",
    "models/tools/delivery/agency_hiring.csv": "c476d75b9bf7b97c5f8fb78edadea17e701f24ba3e6b1bb403bfa8dba64eddba",
    "models/tools/delivery/baaja_agencies.csv": "0d232b1105b6afb14366619382f1a05ab036d6579dfc428e7d170d1269640857",
-   "models/tools/delivery/baaja_paths.csv": "16b4a97b37cc9b434c5f85b83551e623896a5e01b5955e92d7558fa00b288847",
+   "models/tools/delivery/baaja_paths.csv": "447c00907ca9d4e355c5d02817e918e67d95ac82b5b254364c006cc429f4e24c",
    "models/tools/delivery/build_paths.csv": "c7cb2f6c1d75d9ba4c8ecb499522b1f5ec40092584075c1b0187f676d6349a7b",
    "models/tools/delivery/change_events.csv": "03db66168ebdb8a9f04c0b5bee70f5d06cc70820c73f6ab1b922d03c92e22c76",
    "models/tools/delivery/parameters.csv": "73b65f7a73b86e0ca385170354438f3e4a1f90f2da01e75ffe21dedb09d3d2cb",
@@ -8345,7 +8345,7 @@
    "models/tools/immigration/results.json": "897a1e4bc383be8106aa2280333cd4e08993f74a57730fa6ba75f8f0c43af044"
   },
   "model_id": "MOD-delivery",
-  "model_version": "0.9.0",
+  "model_version": "0.9.1",
   "price_basis": "not applicable (counts of workers)",
   "scenarios": [
    "central",
