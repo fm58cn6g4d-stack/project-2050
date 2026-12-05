@@ -1,6 +1,6 @@
 # Can the trades keep up with the energy build? The delivery model on the demand world
 
-Role: findings for Espen on `DEC-2026-12-04-49`: the delivery-capacity model (`MOD-delivery` 0.10.0) run on the energy model's demand-world build (`MOD-energy` 0.2.3), to test whether electricians, line workers and the other building trades keep up with the build ramp in `DEC-2026-12-04-47`. Status: exploratory, December 5, 2026. Books nothing. The model's results of record are unchanged; this is the new `demand_world` scenario in `models/tools/delivery/results.json` (code: `models/tools/delivery/demand_world.py`; recorded run `RUN-delivery-2026-12-05-e`). The section "What moved with MOD-energy 0.2.3" gives the before and after.
+Role: findings for Espen on `DEC-2026-12-04-49`: the delivery-capacity model (`MOD-delivery` 0.10.0) run on the energy model's demand-world build (`MOD-energy` 0.2.3), to test whether electricians, line workers and the other building trades keep up with the build ramp in `DEC-2026-12-04-47`. Status: exploratory, December 5, 2026. Books nothing. The model's results of record are unchanged; this is the new `demand_world` scenario in `models/tools/delivery/results.json` (code: `models/tools/delivery/demand_world.py`; recorded run `RUN-delivery-2026-12-05-f`). The section "What moved with MOD-energy 0.2.3" gives the before and after.
 
 **Whole budget first (unchanged):** FY2040 deficit $2,303.8 billion (4.25% of GDP); public debt 116.0% of GDP in FY2040 and 113.5% in FY2056, against the goal of under 100% (`DEC-2026-12-03-01`). Nothing here moves a booked figure.
 
@@ -9,7 +9,7 @@ Role: findings for Espen on `DEC-2026-12-04-49`: the delivery-capacity model (`M
 1. **Electricians keep up.** In the central case they are short in one year only, 2031, by about 4,000 (a tenth of what the plan needs that year), when the build steps up from 71 to 81 GW. From 2032 the plan's training adds more electricians than the ramp needs. Training a year early (`DEC-2026-12-04-47`) closes 2031. This answers the Fable review's worry that electricians would run short from about 2033 (`fable-energy-review.md`, part 3): they don't, on the central reading.
 2. **Line workers do not keep up, and they are now the binding trade.** Today there are about 132,000. The plan's own grid build needs about 39,000 more than trend by 2035 and 45,000 by 2036. Only about a third can be trained in time on the plan's current schedule: short every year 2031-40, peaking at about 29,000 in 2036. Even training from 2029 at the trade's best pace leaves about 13,000 short in 2036. Counting the extra grid work current law already brings (the permitting law, BAAJA, and data-center load), the need is about 61,000 in 2035 and 68,000 a year from 2036, and three-quarters of it cannot be met: about 48,000 short in 2035 and 52,000 in 2036.
 3. **The other construction trades are just over their limit.** The demand world adds about 190,000 construction jobs over the results of record in 2035 (638,000 against 447,000), all of it the faster power and grid build. Growth needed rises from 1.7 to 2.0 points a year above trend, at the ceiling: about 6,000 short in 2031, then enough. Counting current law's grid work too, they are short in 2031-32 (about 49,000, then 25,000). Training a year early closes both.
-4. **For the 70% and 75% figures, the line workers decide it.** If transmission can grow only as fast as line workers can be trained, 2035 clean power falls from 73% to **72%** when only the plan's own lines need the added crews (the build reaches about 103 GW a year in 2035, not 135), and to **67%** when current law's own grid work draws on the same crews (76 GW). Early training plus larger apprenticeships brings these to **72%** (120 GW) and just under **70%** (69.6%, 93 GW). So 70% holds with the levers either way, but on the harder reading with none of its 3-point cushion; 75% is out of reach on both.
+4. **For the 70% and 75% figures, the line workers decide it.** If transmission can grow only as fast as line workers can be trained, 2035 clean power falls from 73% to **71%** when only the plan's own lines need the added crews (the build reaches about 103 GW a year in 2035, not 135), and to **67%** when current law's own grid work draws on the same crews (76 GW). Early training plus larger apprenticeships brings these to **72%** (120 GW) and just under **70%** (69.6%, 93 GW). So 70% holds with the levers either way, but on the harder reading with none of its 3-point cushion; 75% is out of reach on both.
 
 ## By year (central case, thousands of workers above trend)
 
@@ -59,7 +59,7 @@ Growth needed is in points a year above trend; the central ceiling is the fastes
 | The energy engine rerun with transmission held to what line workers can staff | 2035 clean power | Wind and solar built in 2035 | 2040 clean power |
 | --- | --- | --- | --- |
 | The demand world as modeled (no line-worker limit) | 73% | 135 GW | 95% |
-| Reading A, training as planned | **72%** | 103 GW | 92% |
+| Reading A, training as planned | **71%** | 103 GW | 92% |
 | Reading A, early training and larger apprenticeships | **72%** | 120 GW | 94% |
 | Reading B, training as planned | **67%** | 76 GW | 84% |
 | Reading B, early training and larger apprenticeships | **70%** (69.6%) | 93 GW | 90% |
@@ -82,7 +82,7 @@ Codex found, on #595, that the energy model's transmission response counted gene
 | Line workers, reading A, with both levers | closed | about **13,000** short |
 | Line workers, reading B: short at the peak (2036) | about 52,000 | about 52,000 |
 | Other construction, reading A | fits (0 short) | about 6,000 short in 2031 |
-| 2035 clean power, line-worker limit, reading A as planned / with both levers | 73% / 73% | **72% / 72%** |
+| 2035 clean power, line-worker limit, reading A as planned / with both levers | 73% / 73% | **71% / 72%** |
 | 2035 clean power, line-worker limit, reading B as planned / with both levers | 67% / 70% | 67% / 70% |
 | Wind and solar built in 2035, line-worker limit, reading A as planned / with both levers | 119 / 135 GW | **103 / 120 GW** |
 
@@ -92,6 +92,7 @@ Codex found, on #595, that the energy model's transmission response counted gene
 - **2029.** The demand world has developers building ahead of the law in 2028-29 (61 GW in 2029 against current law's 30). Like the results of record, the model counts the plan's own need from 2030 and leaves 2028-29 to the industry's own hiring, which the energy model assumes grows 10% a year.
 - **2031's electrician gap partly comes from method.** The model counts half of 2030's build (programs open during the year), so 2031 looks like a jump. A smoother start would spread it.
 - **Line workers are the least certain input.** Transmission workers are counted from dollars ($30 billion a year at today's pace, 2.5 on-site workers a year per $ million, 30% of them line workers) scaled by the energy model's growth in high-voltage lines. Lower-voltage and replacement work may not scale that way, so reading B is an upper bound. Even so, the plan's own build (reading A) is short.
+- **The 2030 line cap** (0.11.0, Codex on #597): the delivery balance counts half of 2030's build (`build_first_year_share`), so the transmission growth line workers can staff in 2030 is twice what a full year would allow. The capped reruns now use that; reading A as planned moved from 71.7% to 71.3% in 2035 (72% to 71% rounded), every other capped case by 0.1 point or less. The question for Espen is unchanged: keeping the 30,000 goal is the case with early training and larger apprenticeships, which stays at 72%.
 - **Not counted:** wages pulling workers in from other trades faster than history, productivity gains in line work, crews from abroad, and data-center construction's own pull on electricians (it would make electricians tighter).
 
 ## Carried items

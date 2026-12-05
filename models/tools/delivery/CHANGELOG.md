@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-delivery`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.11.0 (2026-12-05)
+
+- **Fixed: the 2030 line cap ignored the first-year share** (Codex on #597). `demand_world.line_caps` converts the line workers the plan can add into transmission growth; in 2030 the delivery balance asks for only `build_first_year_share` (0.5) of the year's work, so the same workers staff twice the growth. The cap now divides by the share in 2030. A minor version: the `demand_world` results move.
+- **Results:** only `demand_world.line_check` and `demand_world_build.csv`'s capped cases move. 2035 clean power with transmission held to what line workers can staff: reading A as planned 71.3% (was 71.7%; 71% rounded, was 72%); reading A with both levers 72.4% (unchanged); reading B as planned 67.1% (was 67.0%) and with both levers 69.6% (unchanged). Reading B's 2030 wind and solar build 69 GW (was 66). No other figure moved.
+
 ## 0.10.0 (2026-12-05)
 
 - **The energy model's demand world** (`DEC-2026-12-04-49`). A minor version: a new scenario layer, and one change event moved. `demand_world.py` reruns MOD-energy's engine (0.2.3) on `baaja_run.py`'s cases `decided_L` and `cl_L` (Path L, the decided set and 2029 current law, every demand mechanism on) in a child process and writes the yearly solar, wind, battery and transmission build to `demand_world_build.csv`, so the scenario reads the energy model's outputs, not hand-set inputs; a test fails if the file is stale. It then runs stage 2's own arithmetic for electricians, line workers and construction trades with that build in place of `build_paths.csv`'s power and grid lines, on two readings (A: the plan less current law; B: the whole ramp, counting current law's own build above today's 2026 pace), with four levers (training a year or two earlier, the growth ceiling at its high end, training a year earlier with the high ceiling). It also reruns the engine with transmission growth capped at what each reading's line workers can staff.
