@@ -54,9 +54,10 @@ jobs:
         run: |
           TITLE="Main checks failing"
           FOOTER=$'\n\n---\n_Posted by the Project 2050 main checks (`.github/workflows/main-checks.yml`)._'
-          # Found by its label, main-checks, which the daily digest also reads (agent_gate.py digest).
-          num=$(gh api "repos/$REPO/issues?state=open&labels=main-checks&per_page=100" \
-                --jq "[.[] | select(.pull_request == null)][0].number // empty")
+          # Found by its label, main-checks, which the daily digest also reads (agent_gate.py digest), or by its
+          # exact title, should the label ever be missing.
+          num=$(gh api "repos/$REPO/issues?state=open&per_page=100" \
+                --jq "[.[] | select(.pull_request == null and (.title == \"$TITLE\" or any(.labels[]; .name == \"main-checks\")))][0].number // empty")
           if [ "$RESULT" = success ]; then
             if [ -n "$num" ]; then
               gh api -X POST "repos/$REPO/issues/$num/comments" -f body="The full checks pass again on main at ${SHA:0:7} ($RUN_URL). Closing.$FOOTER" >/dev/null

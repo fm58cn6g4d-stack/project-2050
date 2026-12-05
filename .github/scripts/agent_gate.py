@@ -36,6 +36,7 @@ POLICY_PATH = os.path.join(ROOT, ".github", "merge-policy.json")
 MARK = "<!-- agent-gate -->"
 DATA = re.compile(r"<!-- agent-gate-data (\{.*?\}) -->", re.S)
 DIGEST_MARK = "<!-- agent-digest -->"
+MAIN_CHECKS_TITLE = "Main checks failing"   # the issue .github/workflows/main-checks.yml opens (label main-checks)
 
 
 def load_policy(path=POLICY_PATH):
@@ -812,8 +813,12 @@ def digest(args, policy):
                and L["espen_approved"] not in {l["name"] for l in p["labels"]}]
     issues = [i for i in gh.pages(f"/issues?state=open&labels={L['needs_espen']}") if "pull_request" not in i]
     # The full checks on main failing (main-checks.yml opens this issue, labelled main-checks, and closes it when
-    # they pass again). Agents fix it; it is not a decision for Espen.
-    broken = [i for i in gh.pages("/issues?state=open&labels=main-checks") if "pull_request" not in i]
+    # they pass again). Agents fix it; it is not a decision for Espen. Found by its label or, should the label
+    # ever be missing, by its exact title.
+    broken = {i["number"]: i for i in gh.pages("/issues?state=open&labels=main-checks") if "pull_request" not in i}
+    broken.update({i["number"]: i for i in gh.pages("/issues?state=open")
+                   if "pull_request" not in i and i.get("title") == MAIN_CHECKS_TITLE})
+    broken = [broken[k] for k in sorted(broken)]
 
     agents_owe = []  # (PR, what it waits for) for ready PRs held up by a review or an out-of-date branch
     for p in opened:

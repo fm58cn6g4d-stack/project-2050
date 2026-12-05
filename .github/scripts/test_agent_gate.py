@@ -424,6 +424,10 @@ class FakeGitHub:
             return []
         if "labels=main-checks" in path:
             return [{"number": 50, "title": "Main checks failing"}]
+        if path == "/issues?state=open":      # the title fallback: #50 again, plus #51 whose label went missing
+            return [{"number": 50, "title": "Main checks failing"}, {"number": 51, "title": "Main checks failing"},
+                    {"number": 52, "title": "Something else"}, {"number": 53, "title": "Main checks failing",
+                                                                "pull_request": {}}]
         raise AssertionError(path)
 
 
@@ -635,6 +639,10 @@ class Digest(unittest.TestCase):
         self.assertIn("Issue #40", text)
         self.assertIn("### Main checks failing", text)
         self.assertIn("Issue #50 Main checks failing: main needs a fix", text)
+        self.assertEqual(text.count("Issue #50 Main checks failing"), 1)      # found both ways, listed once
+        self.assertIn("Issue #51 Main checks failing", text)                  # by title alone
+        self.assertNotIn("#52", text)
+        self.assertNotIn("#53", text)                                          # a PR, not an issue
         self.assertIn("PR #31 Adopt new input: review: changes requested by codex t1", text)
         self.assertIn("PR #31 Adopt new input: out of date", text)
         writes = FakeGitHub.last.writes
