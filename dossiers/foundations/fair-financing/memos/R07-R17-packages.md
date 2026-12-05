@@ -27,7 +27,7 @@ As booked, the federal government runs an overall deficit of **$2,303.8B in FY20
 | 1 | Which package | **P1** the VAT re-solved; **P2** top first, then a smaller VAT; **P3** the health fund carries more | **P2** |
 | 2 | The margin on the goal | 1 point (99%); 3 points (97%); 5 points (95%); each with or without contingent steps for named risks | **3 points, plus contingent steps; 5 points if Espen adopts the audit's M1 A** (part 4) |
 | 3 | B3, which every package crosses (17-24% against the 10% line) | (a) accept it and read it beside the debt goal; (b) add a guard for the B3 group and pay for it; (c) change B3's line or level | for Espen; the memo leans (b), priced in stage 2 |
-| 4 | G11 below billionaires | none; **a bounded band of $10-50M net worth**; to $1M of income | the band, inside P2 |
+| 4 | G11 below billionaires | none; **a band of $10-50M net worth**; the band plus $50M-$1B; to $1M of income | the band in every package; **score the $50M-$1B extension** in stage 2 and lean toward adding it (about 0.7 VAT point less) |
 | 5 | Checkpoints on the way | the chosen package's FY2040 and FY2050 values become checkpoints on the debt account | yes |
 
 Every package includes the whole unbooked list and the audit's central corrections. Its targets were solved at 97%; the 99% and 95% versions are in part 4. The audit's own choices M1-M4 are shown against each package in part 6, and long-term care's cost exposure as a stress line in part 7.
@@ -41,7 +41,7 @@ Each lever's line is its own quick estimate against the booked path, with no oth
 | **VAT step** | Raise the booked VAT (2.88% from FY2035, G30's rebate; S15, S16) by a point, phased in over FY2035-36 like the booked rate | −64.7 a point | **−2.8 a point** | −0.7 | Net yield a point after the rebate, from the booked lines: $90.3B gross less $25.6B rebate in FY2040 (`models/data/inputs/settlement-paths.csv`; memo [G30](G30-rebate-phase-out.md): $64.7B) | Everyone who spends; the rebate gives back the VAT on the first $15,000 an adult spends, below $60K / $120K of income |
 | **Surtax earlier** | G24 B's AGI surtax, 2 points above $100K / $200K (S14), from FY2037 instead of FY2040 (G19 B's first-step year) | none in FY2040 (−170 to −183 a year in FY2037-39) | −1.2 | −1.1 | 0.35% of GDP a year, the booked line's share in FY2040 | Households above $100K / $200K of income |
 | **Surtax, a third point** | One more point of the same surtax, from FY2037 | −94.8 | **−3.8** | −0.7 | Half the booked 2-point line ($190B in FY2040, 0.175% of GDP a point; memo [G24](G24-later-revenue-with-a-vat.md): "holds up, at about $190B") | Households above $100K / $200K: about the top quarter |
-| **G11 below billionaires** (part 5) | Mark-to-market for holders of $10-50M of net worth, tradable assets yearly, a deferral charge on the rest, from the December 31, 2030 deemed realization | −21.7 (−11 to −38) | **−1.1** (−0.6 to −2.0) | −0.4 | Project assumption, 0.04% of GDP (0.02-0.07%) after the 15% overlap haircut. Above $50M the stack cap absorbs almost all of it (part 5) | The top 1%, below the wealth tax's line |
+| **G11 below billionaires** (part 5) | Mark-to-market for holders of $10-50M of net worth, tradable assets yearly, a deferral charge on the rest, from the December 31, 2030 deemed realization | −21.7 (−11 to −38) | **−1.1** (−0.6 to −2.0) | −0.4 | Project assumption, 0.04% of GDP (0.02-0.07%) after the 15% overlap haircut. Extending it to $50M-$1B adds about −2.0 points (part 5) | The top 1%, below the wealth tax's line |
 | **Do fewer things well** | An envelope of 0.1% of GDP a year, half from FY2033 and all from FY2035, taken from the plan's own new programs by name before it is booked (`DEC-2026-12-03-09`) | −54.2 | −2.5 | −0.7 | A size, not yet a list. The estimation-bias audit and the dossiers name the items | Depends on the items; the audit's M2 names candidates (part 6) |
 | **Health fund share** | The general fund pays a smaller share of the health fund's cost by law (G28 A), so the fund's rate rule sets the base rate 0.75 point higher (4.55%) from FY2040 | −167.6 | **−5.6** | −0.3 | $56B a quarter point in FY2040 (`health-household-contribution.md` section 2; S06). Inside `DEC-2026-11-25-12`: the levy pays only health's costs, and here it replaces general-fund transfers ($538B in FY2040) | Everyone with income above 300% of poverty (D3's exemption), mostly through pay |
 
@@ -182,17 +182,19 @@ Board item 13 (Espen, December 1: "yes, add it to the queue for item 7").
 - **Booked G11** follows Wyden's billionaire design: about $0.65T over ten years after the 15% overlap haircut (JCT's preliminary $557B for 2022-31; `legacy/domains/domain-revenue.md`, REV-G11 and REV-GX).
 - **The legacy stress test** with a lower, unspecified threshold raised about $1.1T, without a haircut.
 
-**The stack cap decides where a lower threshold can raise money.**
-- Above $50M of net worth, anyone taxed on the return every year already faces a combined charge of 105-109% before the cap (memo [G4](G4-stack-cap.md); stack note 2.4).
-- So the C1 ceiling binds for them. Each new dollar of G11 tax on a holder above $50M cuts that holder's wealth tax by a dollar until it reaches zero.
-- A threshold at $100M (the Biden-era billionaire minimum tax's line) would therefore raise almost nothing net under C1.
+**Where the stack cap binds, and where it does not.**
+- The cap (C1) limits the wealth tax plus the federal income taxes on a 6% imputed return to 100% of that return.
+- The 105-109% charges in memo [G4](G4-stack-cap.md) are **marginal** charges, on the last dollar of return. They are not every holder's total.
+- **On a holder's total, the cap usually does not bind in the 2% tier ($50M to $1B).** G4's own example is a $200M holder in listed shares. On a 6% return ($12M), income taxes are about $8.6M and the wealth tax $3.0M. The total is $11.6M, under the $12M ceiling, so no wealth tax is cut. New accrual tax on that tier is mostly kept, up to each holder's room under the ceiling.
+- **The cap binds mainly in the 3% tier, the billionaires.** They are already under G11, so lowering the threshold changes little there.
+- (An earlier draft of this memo read the marginal charges as totals and ruled out the $50M-$1B group. A Codex review of #605 found the error.)
 
 | Option | Who | FY2040, $B | FY2056 debt | Notes |
 | --- | --- | ---: | ---: | --- |
 | None | | 0 | 0 | G11 stays at billionaires |
 | **The $10-50M band (in every package)** | Holders between the line where a $10M household sits and the wealth tax's $50M | −22 (−11 to −38) | −1.1 (−0.6 to −2.0) | Tradable assets marked yearly, a deferral charge on the rest. Net of the 15% haircut. A project assumption (grade E), not a score |
-| Down to $1M of income or $10M of net worth, all holders | The band plus everyone above $50M | about the same as the band | about the same | Above $50M the cap absorbs it. More filers and more valuation work for little more money |
-
+| **Also $50M to $1B** (adds to the band) | Wealth-tax filers below the billionaire line | about −38 (−22 to −54) | about −2.0 (−1.1 to −2.8) | Anchored to the legacy stress test's increment over booked G11 (about $1.1T against $0.65T over ten years, unhaircut; `domain-revenue.md`), less the 15% haircut: about 0.07% of GDP from FY2031 (0.04-0.10%). A scenario figure, not a score. Each holder keeps paying up to the cap; where a holder's total reaches it, the wealth tax gives way. **About 0.7 VAT point less** in any package. Low added burden: these filers already value their assets for the wealth tax |
+| Down to $1M of income, all holders | The two bands, plus high-income holders below $10M | not estimated | not estimated | Many more filers and valuations, mostly of smaller and less liquid holdings |
 - **Who pays.** The top 1% of households, below the wealth tax's line. Nothing reaches Q1-Q4, so A2, B3, D3 and F2 do not move. The household model's top fifth carries it in D3.
 - **Legal risk.** The realization question that *Moore v. United States* (2024) left open. Two justices said realization is required and two more signaled doubt (`domain-revenue.md`, REV-G11 legal note). G11's deferral-charge fallback keeps most of the revenue if a yearly tax on tradable assets is struck. Medium-high, as for G11.
 - **Valuation risk.** It is low for listed assets. For private holdings the deferral charge collects at sale, so the yearly revenue is smaller and later.
@@ -243,7 +245,7 @@ The audit finds long-term care (HLT-9, $444B in FY2040) inside the CBO-based ran
 1. **Package P2**, top first and then a VAT of about 8.6% from FY2035 (about 8.2% if you build its envelope from the audit's M2 list). It reaches 97% with the unbooked list and the audit's central corrections included, keeps the health contribution's decided path, and costs workers least of the three (A2 71.5%). Its envelope has to be named, program by program, before it is booked. If it can't be, the VAT step rises about 0.9 point, toward P1.
 2. **A margin of 3 points (under 97% in FY2056), or 5 points (under 95%) if you adopt the audit's M1 A,** plus contingent ladder steps named for each sized risk that has no backup today, long-term care's included. Checkpoints at the package's FY2040 (about 111%) and FY2050 values.
 3. **B3:** your call among (a), (b) and (c). Every package crosses: 24.3% (P1), 18.8% (P2), 17.0% (P3), against 10%. The memo leans (b), priced on the 3% line in stage 2, with (a) as the fallback if the guard costs more than about 2 VAT points.
-4. **The G11 band at $10-50M,** inside P2, with its realization risk named.
+4. **The G11 band at $10-50M** in every package, with its realization risk named, and **the $50M-$1B extension scored in stage 2**: on the legacy stress test it is worth about 2 more points (0.7 VAT point), at little added burden, since those holders already value their assets for the wealth tax.
 
 **What would change this:**
 - If the VAT's size matters more than the health contribution's path, then **P3**: the smallest VAT, at a higher base rate from FY2040.
@@ -255,7 +257,7 @@ The audit finds long-term care (HLT-9, $444B in FY2040) inside the CBO-based ran
 1. **R07-R17.1, the package.** P2, top first and then a VAT of about 8.6% (recommended)? Or P1, the VAT re-solved to about 10.9%? Or P3, the base rate 0.75 point higher from FY2040 and a VAT of about 7.9%? (Rates include the audit's central corrections; part 6 shows how M1-M4 move them.)
 2. **R07-R17.2, the margin.** Under 97% in FY2056 (3 points), or under 95% (5 points) if you adopt M1 A, with contingent steps named for each sized risk without a backup (recommended)? Or 1 point, with or without the contingent steps?
 3. **R07-R17.3, B3.** Every package crosses B3's 10% line. Accept the crossing and report it (a), add a guard for the B3 group priced in stage 2 (b), or change B3's line or level (c)?
-4. **R07-R17.4, G11.** Add mark-to-market for the $10-50M band (recommended, inside P2)? Or leave G11 at billionaires, or go down to $1M of income for everyone (about the same money, more filers)?
+4. **R07-R17.4, G11.** Add mark-to-market for the $10-50M band (recommended)? Add the $50M-$1B tier too, once scored (recommended to score; about 0.7 VAT point less)? Or leave G11 at billionaires, or go down to $1M of income for everyone (not estimated; many more filers)?
 5. **R07-R17.5, checkpoints.** Make the chosen package's FY2040 and FY2050 debt values checkpoints on the debt account, and move G20 B's path for Congress to the same line (recommended)? Yes or no.
 
 ## How it was priced, and its limits
