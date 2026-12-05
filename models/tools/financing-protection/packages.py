@@ -411,8 +411,9 @@ class Household:
 
     # The 2029 household baseline and D3 on it take ~10-15 s to build, and the booking checks build a Household
     # several times in one process (five times in test_settlement_booking.py). Built once per process and ledger
-    # file, and shared: nothing changes B or D after they are built (D3 only fills its own profiles cache), and
-    # run() copies what it edits. Keyed on the ledger's path, size and modification time, so a rebuilt ledger is
+    # file, and shared: nothing changes B or D after they are built (D3 only fills its own profiles cache, and
+    # household_reconciliation.register_state_tax adds one key, D.K['state_tax'], guarded so it is added once and
+    # used only by that analysis), and run() copies what it edits. Keyed on the ledger's path, size and modification time, so a rebuilt ledger is
     # read afresh. The figures are the same as building each time (the booking checks and the drift check show it).
     _BUILT = {}
 
