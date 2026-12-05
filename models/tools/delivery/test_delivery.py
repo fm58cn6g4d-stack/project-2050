@@ -613,6 +613,48 @@ class BaajaPaths(unittest.TestCase):
             self.assertLess(la['first_lines_in_service'], la['without_baaja'] + 1e-9, p)
 
 
+class DemandWorld(unittest.TestCase):
+    """0.10.0: the energy model's demand-world build (demand_world.py, DEC-2026-12-04-49)."""
+
+    @classmethod
+    def setUpClass(cls):
+        import demand_world
+        cls.W = demand_world
+        cls.R = demand_world.run(m)
+
+    def test_build_is_the_energy_engines(self):
+        self.assertEqual(open(self.W.OUT).read(), self.W.text(self.W.build()),
+                         'demand_world_build.csv is stale: run python3 models/tools/delivery/demand_world.py')
+
+    def test_plan_build_is_near_the_goal_ramp(self):
+        # DEC-2026-12-04-47's round numbers; the demand world should stay within 10% of them, or the note needs rewriting
+        for y, gw in self.R['goals_gw'].items():
+            self.assertLess(abs(self.R['wind_solar_gw']['plan'][y] / gw - 1), 0.10, y)
+
+    def test_the_scenario_leaves_the_results_of_record_alone(self):
+        before = {k: dict(v) for k, v in m.BUILD.items()}
+        p_before = {k: dict(v['none']) for k, v in m.P.items() if 'none' in v}
+        self.W.run(m)
+        self.assertEqual(before, m.BUILD)
+        self.assertEqual(p_before, {k: dict(v['none']) for k, v in m.P.items() if 'none' in v})
+        for g in self.W.TRADES:
+            self.assertEqual(self.R['results_of_record'][g]['shortfall_k'],
+                             {y: v['shortfall'] for y, v in m.group_balance(g, 'central')['years'].items()})
+
+    def test_the_whole_ramp_is_never_below_the_plans_own(self):
+        a, b = self.W.paths('A'), self.W.paths('B')
+        for k in a:
+            for y in a[k]:
+                self.assertGreaterEqual(b[k][y], a[k][y] - 1e-9, (k, y))
+
+    def test_levers_never_make_a_trade_shorter(self):
+        for rd in ('A', 'B'):
+            L = self.R['readings'][rd]['levers']
+            for g in self.W.TRADES:
+                for name in ('early_training', 'early_training_2', 'apprenticeships', 'both'):
+                    self.assertLessEqual(L[name][g]['peak_shortfall_k'], L['as_planned'][g]['peak_shortfall_k'] + 1e-9, (rd, g, name))
+
+
 class Validation(unittest.TestCase):
     def test_table_has_no_problems(self):
         self.assertEqual(V.problems(validation_rows()), [])

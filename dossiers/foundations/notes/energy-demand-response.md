@@ -21,7 +21,7 @@ Every mechanism is a world option that is off by default. The model's results of
 
 | Mechanism | What it does | Evidence | Status |
 | --- | --- | --- | --- |
-| **Transmission** (`txDemand`) | Growth target = base + response + the existing credit, fee, builder and grid-statute terms. Response = ceiling × (1 − e^−pull). The ceiling is 0.3 points without the permitting law and 4.0 at full strength. The pull is a weighted sum of four pressures: queue backlog (years of connections against 2026), curtailment above 2%, load growth above 1% a year, and the clean standard's shadow price over its cap. Growth then follows the engine's existing lag and is capped by a line-mile ceiling: 2,510 miles a year in 2030 (best three years), rising 8% a year to the 3,980-mile record | Calibrated: RFF, +30% transmission by 2041 with BAAJA (model +31% at high load). Checked: DOE NTP 2.1-2.6× by 2050 (model 2.3× at high load, 1.7× central); REPEAT ≥2% a year (plan 3.6%); Rhodium 1.9-2.6 TW-mi a year interregional (plan 3.2 all-transmission); the 2013-15 build | Binds in current law; in the plan it hits the line ceiling from 2033 |
+| **Transmission** (`txDemand`) | Growth target = base + response + the existing credit, fee, builder and grid-statute terms. Response = ceiling × (1 − e^−pull). The ceiling is 0.3 points without the permitting law and 4.0 at full strength. The pull is a weighted sum of four pressures: queue backlog (years of connections against 2026), curtailment above 2%, load growth above 1% a year, and the clean standard's shadow price over its cap. Growth then follows the engine's existing lag and is capped by a line-mile ceiling: 2,510 miles a year in 2030 (best three years), rising 8% a year to the 3,980-mile record | Calibrated: RFF, +30% transmission by 2041 with BAAJA (model +31% at high load; rechecked in 0.2.3, when the load pressure stopped counting generation that replaces retired coal). Checked: DOE NTP 2.1-2.6× by 2050 (model 2.2× at high load, 1.6× central); REPEAT ≥2% a year (plan 3.6%); Rhodium 1.9-2.6 TW-mi a year interregional (plan 3.2 all-transmission); the 2013-15 build | Binds in current law; in the plan it hits the line ceiling from 2033 |
 | **Data centers** (`dcLoad`, `dcElast`) | Use follows LBNL's 2025 update (0.2.1): 192 TWh in 2024, 464 in 2028, 649 in 2030 (range 521-843), then 8%, 4% and 2% a year. It sits on top of base growth of 0.4% without data centers or electrification (the engine adds vehicles and heat pumps itself). Data centers answer price at −0.05 | LBNL's 2025 update (June 2026; not yet in the library), replacing the 2024 report (SRC-4409); Grid Strategies (SRC-4413): about 65 GW by 2030 from analysts, the utility forecast of about 90 GW likely overstated. The model adds about 47 GW of average load by 2030 | High load cuts 2035 clean power by 6 points; low load adds 6 |
 | **Queue congestion** (`icCong`) | Study time grows 0.3× per unit of backlog growth over 2026, up to 1.75×; BAAJA's automated studies (sec. 2110) halve the slowdown at full strength | LBNL Queued Up: 22 months (2008), 36 (2015), 55 (2024), 61 (2025) as the queue grew about 3.3× (SRC-4784, EV-CLP-733) | Inert in the plan: grid access binds, not study time. Matters in current law only |
 | **Storage** (`stCurt`) | The storage-to-solar ratio rises from 0.35 by half of itself for each 5 points of curtailment above 2%, up to 0.8 | 2025: 16.4 GW of batteries with about 30 GW of solar; LBNL's queue holds 890 GW of storage against 1,400 GW of generation | Inert: the engine's curtailment stays under 2% because the grid limits connections first |
@@ -95,13 +95,13 @@ From two research passes on December 4. [P] means read in the primary source; [S
 ### The grid statute, the builder and the 2026-35 transmission
 
 - **The grid statute and builder in 2035, Path L.**
-  - **Demand world:** they add nothing (73.2% with them and without; about 1.5 points in 2040).
+  - **Demand world:** they add nothing in 2035 (73.2% with them; on 0.2.3, 73.6% without, a difference within the noise of the line ceiling) and about 1.5 points in 2040.
   - **Corrected hand-set run (0.2.0):** they add 2.4 points, about 2.0 from the builder and 0.3 from the statute. With 0.2.1's `gridLines` the 0.8 points of early line credit are gone from every BAAJA case: on 0.2.2 the hand-set Path L figure is 78.1%, and the statute and builder add about 1.8 points (1.5 from the builder, 0.4 from the statute).
   - **The builder's 2.0 points come before its lines exist (2037-38).** About 1.1 is the grid program's connection access (`gpRecon`: reconductoring and upgrades in existing rights-of-way). About 0.8 is its transmission-growth bump (`gpTx`), which credits new lines too early. **0.2.1 makes `gpTx` wait for the builder's line arrival year** (`gridLines`); the results of record still credit it early.
-- **Transmission 2026-35, Path L, demand world: 22.9 TW-miles.**
-  - current law without BAAJA, 11.0;
-  - the plan's own pull without BAAJA, +2.6;
-  - BAAJA, +9.3;
+- **Transmission 2026-35, Path L, demand world: 22.8 TW-miles** (0.2.3).
+  - current law without BAAJA, 10.7;
+  - the plan's own pull without BAAJA, +2.9;
+  - BAAJA, +9.2;
   - the grid statute and builder, 0.
   - Reconductoring counts as connection capacity in GW, not TW-miles.
 
@@ -112,7 +112,7 @@ From two research passes on December 4. [P] means read in the primary source; [S
 1. **The build ceiling's constraints are the largest inputs.** They are now sourced (above), but each growth rate is still a reading of the sources, not a published figure. Moving all of them to their high ends gives 78% in 2035; to their low ends, 61%. The workforce's 15% a year from 2030 is the most consequential. It adds 3% of productivity to 12% of headcount growth, and the delivery model's own electrician balance should check it.
 2. **Base load growth without data centers (0.4%).** It rests on 2014-23 history, when total use was flat while data centers grew. The engine's old 1.1% (AEO2026) holds some data-center growth and some electrification that the engine also adds itself, so it may have double counted. A reviewer should check how AEO2026 splits its growth.
 3. **The data-center path after 2028** (8%, then 4%, then 2%) is an assumption; LBNL stops at 2028.
-4. **The transmission calibration uses RFF's high-demand case** with this model's high-load path as a stand-in. At central load, current law with BAAJA reaches only 1.7× the 2020 system by 2050, under NTP's 2.1-2.6×. Either NTP's mid demand grows faster than this model's central, or the response is still too low.
+4. **The transmission calibration uses RFF's high-demand case** with this model's high-load path as a stand-in. At central load, current law with BAAJA reaches only 1.6× the 2020 system by 2050 (1.8× before 0.2.3 took retirement replacement out of the load pressure), under NTP's 2.1-2.6×. Either NTP's mid demand grows faster than this model's central, or the response is still too low.
 5. **The four pressures are weighted 1, 1, 1.5 and 1**, chosen by judgment except load, which was calibrated with the ceiling. Curtailment never acts.
 6. **The line-mile ceiling's crew growth (8% a year)** is a judgment between the delivery model's line-worker ceiling (stricter) and the 2013 record year (looser).
 

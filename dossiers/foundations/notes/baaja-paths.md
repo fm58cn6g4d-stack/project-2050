@@ -79,7 +79,7 @@ The lead's brief (December 4, at Espen's request) replaces the hand-set effect a
 - electricity growth above 1% a year;
 - the clean standard's shadow price.
 
-The most the pull can add rises with BAAJA's strength that year. It was 0.3 points without the law; it is now 4 points at full strength, calibrated so that at RFF's high demand BAAJA adds +32% by 2041 against RFF's +30%. Growth is then capped by a line-mile ceiling. The ceiling starts at the best three years on record (2,510 miles a year) in 2030 and rises 8% a year as the line-worker apprenticeships and pooled orders take hold, up to the 2013 record of 3,980.
+The most the pull can add rises with BAAJA's strength that year. It was 0.3 points without the law; it is now 4 points at full strength, calibrated so that at RFF's high demand BAAJA adds about +31% by 2041 against RFF's +30% (+32% before `MOD-energy` 0.2.3 took generation replacing retired coal out of the load pressure; the ceiling stays 4 points). Growth is then capped by a line-mile ceiling. The ceiling starts at the best three years on record (2,510 miles a year) in 2030 and rises 8% a year as the line-worker apprenticeships and pooled orders take hold, up to the 2013 record of 3,980.
 
 | Case (2035) | Clean power | First year at 80% | TW-miles added 2026-35 / 2026-40 | Line miles a year, 2033 / 2035 / 2037 | Standard's payments FY2030-39 |
 | --- | --- | --- | --- | --- | --- |
@@ -93,8 +93,8 @@ The most the pull can add rises with BAAJA's strength that year. It was 0.3 poin
 | Cross-check, Path L, hand-set 2.0 points | 79% | 2036 | 18.0 / 38.5 | 2,450 / 2,986 / 3,328 | $27B |
 
 **Against the independent studies** (`baaja_results.md`):
-- **RFF:** +21% by 2041 at the engine's demand and +32% at RFF-like high demand (RFF: +30%).
-- **DOE's National Transmission Planning Study:** current law with BAAJA reaches 2.0 times the 2020 system by 2050, 2.4 at high demand (the study: 2.1-2.6); the plan reaches 2.4 times.
+- **RFF:** +21% by 2041 at the engine's demand and +32% at RFF-like high demand (RFF: +30%). On 0.2.3 (the demand world, retirement replacement out of the load pressure): +14% and +31%.
+- **DOE's National Transmission Planning Study:** current law with BAAJA reaches 2.0 times the 2020 system by 2050, 2.4 at high demand (the study: 2.1-2.6); the plan reaches 2.4 times. On 0.2.3 in the demand world: 1.6 and 2.2 times; the plan 2.4.
 - **Princeton REPEAT:** 3.6% a year over 2030-40, above REPEAT's "2% or more".
 - **Rhodium:** 3.2 TW-miles a year of all transmission over 2026-40, against Rhodium's 1.9-2.6 a year for interregional lines alone.
 - **DOE's Needs Study:** the plan is +29% by 2035, short of the study's +64%. The study measures need, not what crews can build.
@@ -140,27 +140,27 @@ What changes:
 - **The build ramp sets the 2035 figure through 2034; from 2035 the grid's connection limit binds again.** The ceiling's starting level matters as much as its growth: each 5 GW on the 2026 ceiling is worth 3 to 4 points in 2035. Transmission runs ahead of what can be connected until 2034: the grid could take about 124 GW in 2033, against about 108 GW of building. The transmission range moves 2035 by under a point.
 - **Starting early helps.** A year earlier adds about 1.5 points in 2035; two years, about 2.5. Starting in 2027-28 needs the 2027-28 exception: states, a Democratic Congress, or pooled orders placed as soon as the plan takes office.
 - **BAAJA's gain is about 5 points in 2035 and 12 in 2040** (73% against 68%; 95% against 83%).
-- **The plan's grid provisions** add nothing measurable in 2035 and about 1.5 points in 2040.
-- **Unchanged:** both paths give the same clean power. The builder's first lines stay 2037 on both paths. Transmission is about 22.9 TW-miles by 2035.
+- **The plan's grid provisions** add nothing in 2035 (on 0.2.3, slightly less: 73.2% with them, 73.6% without, within the noise of the line ceiling) and about 1.5 points in 2040.
+- **Unchanged:** both paths give the same clean power. The builder's first lines stay 2037 on both paths. Transmission is about 22.8 TW-miles by 2035.
 - **The standard's payments are lower than booked** (about $118 billion over FY2030-39 against $163 billion; 0.2.0 had $193 billion). They swing from $24 billion to $331 billion across the build-constraint range. Nothing is rebooked.
 
-**The grid statute and builder, and where the transmission comes from** (asked by Espen through the lead, December 4). Path L, 2035, re-run on the current engine (`MOD-energy` 0.2.2, December 5):
+**The grid statute and builder, and where the transmission comes from** (asked by Espen through the lead, December 4). Path L, 2035, re-run on the current engine (`MOD-energy` 0.2.3, December 5; the hand-set row is the same on 0.2.2):
 
 | Run | All | Without builder | Without statute | Without either | Statute share | Builder share |
 | --- | --- | --- | --- | --- | --- | --- |
-| Demand world | 73.2% | 73.2% | 73.2% | 73.2% | 0 | about 0.1 |
+| Demand world (0.2.3) | 73.2% | 73.6% | 73.2% | 73.6% | 0 | about -0.4 |
 | Hand-set effect | 78.1% | 76.7% | 77.8% | 76.3% | about 0.4 | about 1.5 |
 
 - **The "about 3 points" was a leftover.** It came from the hand-set run before the builder's start year moved its transmission ramp. It does not hold in the demand world.
 - **How the engine credits the builder before 2037-38.** In 0.2.0's hand-set run its 2.0 points split into two parts. Connection access is about 1.1 points: 7.5 GW a year at half strength, standing for reconductoring and upgrades in existing rights-of-way. That is plausible before new lines exist, if the builder does that work from 2030-31. A transmission-growth bump was about 0.8 points, and that one was an artifact: it credited new lines years before they could carry power. 0.2.1 removed it (`gridLines`), which leaves the builder about 1.5 points in the hand-set run.
 
-**Where 2026-35's transmission comes from** (Path L, demand world, 22.9 TW-miles; the hand-set run's 18.0 has the same shape):
+**Where 2026-35's transmission comes from** (Path L, demand world on `MOD-energy` 0.2.3, 22.8 TW-miles; the hand-set run's 18.0 has the same shape):
 
 | Source | TW-miles |
 | --- | --- |
-| Current law without BAAJA | 11.0 |
-| The plan's pull without BAAJA (the standard, credits and carbon price): utilities and regions building to meet it | +2.6 |
-| BAAJA: utility and regional lines under its planning rules and FERC's backstop | +9.3 |
+| Current law without BAAJA | 10.7 |
+| The plan's pull without BAAJA (the standard, credits and carbon price): utilities and regions building to meet it | +2.9 |
+| BAAJA: utility and regional lines under its planning rules and FERC's backstop | +9.2 |
 | The grid statute and builder (the line ceiling binds from 2033; the builder's new lines arrive in 2037) | 0 |
 
 - **Reconductoring** is not in TW-miles. The engine counts the builder's reconductoring as connection capacity in GW, and does not model BAAJA's reconductoring exclusion (sec. 2102) separately.
