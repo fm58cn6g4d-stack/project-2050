@@ -20,3 +20,11 @@ Every memo opens with a **decision line** in the same form: the recommended opti
 Fork 10, the dependent care credit's refundability, is point 7 in section 3: yes, about $3-6 billion a year.
 
 **The recommended set** on the general fund: about $2.4-2.5 trillion over FY2030-39 and $280-300 billion in FY2040, of which about $2.0 trillion is already booked (FAM-1, LAB-10); paid leave and Social Security are fund-financed (`../3-design.md`, "What the options cost").
+
+## December 2026 follow-ups: options for Espen, not decided
+
+Asked for by Espen's December 4 decisions. Each books nothing until the R07-R17 debt packages (`DEC-2026-12-04-27`); every cost is a quick estimate.
+
+| Memo | Asked by | Recommended | Quick estimate |
+| --- | --- | --- | --- |
+| [9. Paid leave from January 2031, rolled out in stages](9-paid-leave-rollout.md) | `DEC-2026-12-04-17` | **C**: birth and adoption leave from January 2031, family care and own illness from January 2032, with an eased first year (90-day filing window, statement-first payment, contracted intake) | about −$34B over FY2031-32, about −0.1 point of FY2056 debt (fewer benefits in the first two years; receipts unchanged) |
