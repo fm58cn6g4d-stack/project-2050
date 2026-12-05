@@ -145,5 +145,31 @@ class Page(unittest.TestCase):
         self.assertIn('**Cost falls on:** general fund.', text)
 
 
+class OneScreen(unittest.TestCase):
+    def test_the_page_leads_with_the_whole_budget_and_states_the_gap(self):
+        import goal_cost as G
+        import state_of_plan as S
+        rows = [row(1, size='items:S07'), row(2, size='anchors:2030;2040=500.0', standing='in the law', backup='A rise',
+                                                  lands_on='base rate'), row(3)]
+        sz = R.sizes(rows, RULES, 'id,y2040\nS07,-41.9\n', {})
+        acct = G.account('pr,date,kind,decisions,what,fy2040_deficit_bn,fy2040_debt_pct,fy2056_debt_pct,offset,espen_ok,note\n'
+                         '#1,2026-11-29,opening,,x,2214.9,114.507,110.242,,,\n#2,2026-11-30,re-estimate,,x,2303.8,116.046,113.495,,,\n')
+        text = S.page(Page.NOW, {'debt_2056': 180.2, 'deficit_pct_2040': 7.2}, {'ss75': 0.2455, 'a2': 81.6, 'b3': 18.1, 'f2': -40},
+                      acct, rows, sz, RULES)
+        self.assertLess(text.index('## The whole federal budget'), text.index('## The debt goal'))
+        self.assertIn('Not met. The gap is 13.5 points', text)
+        self.assertIn('not a surplus', text)
+        self.assertIn('3.25 points of FY2056 debt', text)
+        self.assertIn('**F2:** not met', text)
+        self.assertIn('−$40 a year', text)
+        self.assertIn('1 of 3 risks have a backup that works without a new decision. 1 are not sized yet', text)
+        share, bn = S.closing_share(13.5, RULES)                      # 0.11 x 22 = 2.42 points per 0.1% from FY2035
+        self.assertAlmostEqual(share, 0.1 * 13.5 / 2.42)
+        self.assertAlmostEqual(bn, share / 100 * 50000)
+        met = S.page({**Page.NOW, 'debt_2056': 98.0}, {'debt_2056': 180.2, 'deficit_pct_2040': 7.2},
+                     {'ss75': 0.2, 'a2': 81.6, 'b3': 9.0, 'f2': 5}, acct, rows, sz, RULES)
+        self.assertIn('Met, with 2.0 points to spare', met)
+
+
 if __name__ == '__main__':
     unittest.main()

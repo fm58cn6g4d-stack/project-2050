@@ -86,14 +86,14 @@
     "relative_tolerance": 0.01,
     "absolute_floor": 0.05,
     "margin_tolerance_pct_gdp": 0.005,
-    "_goals_note": "Espen's goals (DEC-2026-12-03-01 and the household tests). Debt: 0.05 point is the line under which a change needs no separate OK (Espen's answer 2 of December 3; the debt account sums the small ones). The other lines sit at or below the precision each figure is reported to, so any visible move goes to Espen.",
+    "_goals_note": "Espen's goals (DEC-2026-12-03-01 and the household tests) and when a change to one comes to Espen (DEC-2026-12-04-36). Debt: 0.05 point of FY2040 or FY2056 debt (DEC-2026-12-04-06; the debt account sums the small ones). A2: 1 point. B3: 0.5 point. The 75-year balance: 0.1% of taxable payroll. F2: only a fifth going from ahead to behind, which is its pass line (tier3_from null). Crossing any goal's pass line (goals.csv passes changing) always comes to Espen.",
     "goals": [
       {"id": "debt_fy2056", "label": "Debt held by the public FY2056, % of GDP (booked plan; goal: under 100%)", "tier3_from": 0.05},
       {"id": "debt_fy2040", "label": "Debt held by the public FY2040, % of GDP (booked plan)", "tier3_from": 0.05},
-      {"id": "ss75", "label": "Social Security 75-year balance, % of taxable payroll", "tier3_from": 0.001},
-      {"id": "a2", "label": "A2: Q1-Q4 workers ahead, %", "tier3_from": 0.05},
-      {"id": "b3", "label": "B3: Q1-Q4 working-age households without children losing more than 2%, %", "tier3_from": 0.05},
-      {"id": "f2", "label": "F2: thinnest gain of any fifth below the top, $ a year", "tier3_from": 0.5}
+      {"id": "ss75", "label": "Social Security 75-year balance, % of taxable payroll", "tier3_from": 0.1},
+      {"id": "a2", "label": "A2: Q1-Q4 workers ahead, %", "tier3_from": 1.0},
+      {"id": "b3", "label": "B3: Q1-Q4 working-age households without children losing more than 3%, %", "tier3_from": 0.5},
+      {"id": "f2", "label": "F2: thinnest gain of any fifth below the top, $ a year", "tier3_from": null}
     ]
   }
 }

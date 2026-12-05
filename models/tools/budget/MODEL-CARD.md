@@ -250,10 +250,11 @@ From a fresh clone, with Python 3 and nothing else (every input is committed):
 python3 models/tools/budget/run.py --out DIR                                                    # current law
 python3 models/tools/budget/run.py --reform models/tools/budget/reforms/cbo-2024-mandatory-2.json --out DIR
 python3 models/tools/budget/run.py --reform models/tools/budget/reforms/plan.json --out DIR       # the plan as booked
+python3 models/tools/budget/run.py --reform models/data/scenarios/NAME.json --out DIR             # a scenario app scenario, on the booked plan
 python3 models/tools/budget/test_run.py                                                         # the command's tests
 ```
 
-Each run writes into `DIR` the baseline (`fiscal-baseline.csv`), the ledger (`ledger.json`), the engine's paths (`fiscal-model.json`, `fiscal-paths.csv`), the dedicated funds (`funds.json`, `dedicated-funds.md`), and `paths.csv` (current law and the reform, FY2026-2056) and `results.json` (the toolkit's results header, then the reform, its rows and the headline years). The plan's run also writes `plan-paths.csv`, which equals `models/data/recovery-budget-paths.csv`, case `mixed`, cell for cell. `--from-build build` reuses run-all's engine run; `--record` records the run (below). To try another published option, copy `reforms/cbo-2024-mandatory-2.json` and type in CBO's yearly row.
+Each run writes into `DIR` the baseline (`fiscal-baseline.csv`), the ledger (`ledger.json`), the engine's paths (`fiscal-model.json`, `fiscal-paths.csv`), the dedicated funds (`funds.json`, `dedicated-funds.md`), and `paths.csv` (current law and the reform, FY2026-2056) and `results.json` (the toolkit's results header, then the reform, its rows and the headline years). The plan's run also writes `plan-paths.csv`, which equals `models/data/recovery-budget-paths.csv`, case `mixed`, cell for cell. `--from-build build` reuses run-all's engine run; `--record` records the run (below). To try another published option, copy `reforms/cbo-2024-mandatory-2.json` and type in CBO's yearly row. A `rows` reform with `"base": "plan"` applies its rows to the booked plan instead of current law; that is how a scenario app scenario is recomputed (R24.4b), and its results add the booked plan and the change from it. What the model, the account ledger and the app promise each other is in `accounts/CONTRACT.md`.
 
 The whole suite, with every benchmark and the drift check:
 

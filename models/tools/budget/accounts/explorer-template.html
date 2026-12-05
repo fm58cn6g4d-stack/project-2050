@@ -140,7 +140,8 @@ groupOpts();
 $("outcome").addEventListener("change",e=>{S.outcome=e.target.value;if(S.group&&!DATA.groups.find(g=>g.id===S.group).outcomes.includes(S.outcome)&&S.outcome){S.group="";}groupOpts();render();});
 function xwNote(key){const x=DATA.crosswalk[key];if(!x)return "";
   return " History FY2010-"+HL+" is OMB's "+x.map(r=>r[0].replace(":"," · ")+(r[1]<1?" (share "+r[1]+")":"")).join(", ")+", joined to this account by the crosswalk ("+[...new Set(x.map(r=>r[2]))].join(", ")+"; crosswalk.csv).";}
-$("status").textContent="Ledger version "+DATA.meta.version+". Baseline: "+DATA.meta.baseline+". Amounts in millions of dollars, rounded.";
+const COV=DATA.meta.coverage||{},CY=Object.keys(COV).sort();
+$("status").textContent="Ledger version "+DATA.meta.version+". Baseline: "+DATA.meta.baseline+". Amounts in millions of dollars, rounded."+(CY.length?" The booked plan placed by account: outlays "+CY.map(y=>(100*COV[y].outlays).toFixed(1)+"%").join(" / ")+", receipts "+CY.map(y=>(100*COV[y].receipts).toFixed(1)+"%").join(" / ")+" in "+CY.join(", ")+"; the rest is unallocated, with its reasons.":"");
 
 function noFilter(){return !S.q&&!S.group&&!S.agency&&!S.func&&!S.bea&&!S.cat}
 function members(){
