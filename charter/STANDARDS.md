@@ -64,7 +64,7 @@ The legacy model suite still writes its generated reports into `legacy/index/` a
 
 ## Session routine
 
-1. Read this page and `charter/PROGRESS.md`. Check open PRs.
+1. Read this page, `charter/rules-in-force.md` (the decisions that govern now, on one page) and `charter/PROGRESS.md`. Check open PRs.
 2. Take the one step the lead names in your brief. Open your PR early, as a draft if the step is long, with the step in its title.
 3. Read that dossier's files and the evidence it needs.
 4. Do the step. One dossier step per session.
@@ -134,7 +134,7 @@ Prefer designs that are simple for the people served and for the agencies runnin
   - An offset pays once: the bookings that name it cannot add up to more than it saved.
 - **Every such PR carries the "cost to the goals" line** at the top of its description, under the whole-budget figures. `python3 models/tools/goal_cost.py` writes it; never write it by hand.
 - **Every decision-sheet option that costs or saves money carries the line as a quick estimate** (`goal_cost.py --estimate`), marked as an estimate until the option is booked.
-- **The merge gate watches the goals.** The rebuild writes them to `models/data/goals.csv`. A PR needs Espen when booked debt in FY2040 or FY2056 moves by 0.05 point or more, when A2, B3, F2 or Social Security's 75-year balance moves at all, or when a goal starts or stops passing.
+- **The merge gate watches the goals.** The rebuild writes them to `models/data/goals.csv`. A PR needs Espen when booked debt in FY2040 or FY2056 moves by 0.05 point or more, when A2 by 1 point or more, B3 by 0.5 point or more, or the 75-year balance by 0.1% of taxable payroll or more (`DEC-2026-12-04-36`), or when a goal starts or stops passing, including any fifth falling behind under F2 or B3 crossing 10%.
 
 ## What needs an answer now
 
@@ -151,6 +151,11 @@ An uncertainty belongs on the critical path only when a plausible answer would c
 - At each real fork Espen gets two to four options, a recommendation and the consequences of each, in the dossier's design section. What a good memo set has is in `dossiers/TEMPLATE.md`, "Decision memos in one batch".
 - Approval is per decision, never as a package: Espen may answer a whole batch at once, but each memo and point is decided on its own.
 - Once decided, it gets a `DEC-` entry in `charter/decisions.md`.
+- **A round of decisions reaches Espen as one sheet with three shelves** (`charter/decision-sheet.md`; Espen's answer of December 3 to Fable review 2b's question 4):
+  - **Commitments,** which Espen decides one by one: anything that changes what the plan promises, who pays or a goal. An item goes here when it moves FY2056 debt by 0.05 point or more, moves A2 by 1 point or more, B3 by 0.5 point or more, or the 75-year balance by 0.1% of taxable payroll or more, crosses a goal's pass line, adds or removes a program, or changes a recorded decision.
+  - **Consent items,** adopted as recommended unless Espen strikes one: accounting, labels, presentation and tool behavior, each confirmed by the tool to cost the goals nothing. None is adopted before Espen answers the sheet, and each is logged as a consent item.
+  - **For information:** decisions agents took under this page, listed so Espen can object.
+- **A decision that replaces or changes an earlier one says so** in `charter/decision-status.csv`, and `charter/rules-in-force.csv` is edited when a rule in force changes. The checks fail if a rule in force rests on a replaced or withdrawn decision.
 
 ## Sessions and handoffs
 
