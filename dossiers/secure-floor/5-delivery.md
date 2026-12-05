@@ -42,11 +42,11 @@ Role: section 5 of the secure floor dossier. It says who runs each provision of 
 | 2029, early | R1 enacted: the child benefit and its delivery, the childless credit, SNAP, SSI, the dependent care credit, the exclusion rule, LAB-10 | Congress |
 | Immediately upon R1 passage in 2029 | Child benefit begins (FAM-1.07; DEC-2026-11-28-03). Use records already available at passage; do not wait for the 2029 return. Specify the first payment run, catch-up from the effective date, and later reconciliation; notices to confirm and the front doors open. First-year cash costing remains incomplete | IRS; SSA; USDA |
 | 2029, by October to January 2030 | R2 enacted: paid leave | Congress |
-| October 1, 2029 (FY2030) | SNAP's cuts end; the federal administrative share returns to 50% | USDA; states |
-| January 2030 | SSI's limits and indexed exclusions; paid leave contributions begin at 0.6%; LAB-10's first grants to boards | SSA; Treasury; Labor |
+| October 1, 2029 (FY2030) | SNAP's cuts end; the federal administrative share returns to 50%; TANF's first yearly state scorecard year (INC-6.03), with HHS forgiving rate penalties under its reasonable-cause authority from January 2029 until the TANF reauthorization ends the rates, the sanction mandate and the 24-month rule (INC-6.02, 6.06) | USDA; states; HHS |
+| January 2030 | SSI's limits and indexed exclusions; ~~paid leave contributions begin at 0.6%~~; LAB-10's first grants to boards | SSA; Treasury; Labor |
 | Mid-2030 | Paid leave applications open | SSA |
 | Spring 2030 | The Social Security Solvency and Protection Act of 2030 enacted (D8's plan), with SS-11's rule effective on enactment | Congress |
-| January 2031 | SSI in Puerto Rico, Guam, the Virgin Islands and American Samoa (INC-3.03), AABD's caseload converted from records; paid leave benefits; SS-1, SS-2 and SS-5 revenue; the minimum benefit; job restoration in force | SSA; Treasury; Labor |
+| January 2031 | SSI in Puerto Rico, Guam, the Virgin Islands and American Samoa (INC-3.03), AABD's caseload converted from records; paid leave benefits; SS-1, SS-2 and SS-5 revenue; the minimum benefit; job restoration in force; paid leave contributions begin at 0.6%, with the first benefits (moved from January 2030, `DEC-2026-12-02-05`) | SSA; Treasury; Labor |
 | Filing season 2030 | Reconcile the passage-effective 2029 child benefit under its safe harbor; specify the cash path rather than waiting for 2031 | IRS |
 | Filing season 2031 | The childless credit and the refundable dependent care credit for tax year 2030; continuing child benefit reconciliation with the safe harbor | IRS |
 | December 2031 | The first cost-of-living adjustment on CPI-E | SSA |
