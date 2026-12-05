@@ -263,7 +263,7 @@ Memo 9 part 1 **A′**, an independent court on the bankruptcy-court model, plus
 | Counsel for children, serious mental illness and everyone detained | IMM-3.12 | CRT-5.08 |
 | Scored together with IMM-1 | `dossiers/immigration/README.md`:21 | The judges and counsel stay in IMM-1; the structure (CRT-5.09) is reported here, unbooked; the regular and temporary split changes IMM-1's booking only by a later tier-3 PR |
 
-**What the split does to IMM-1.** Memo 9's part 2 B, with every added judge on a temporary term, would lower IMM-1 by about $5.5 billion over FY2036-39 and $1.1 billion in FY2040 (`dossiers/immigration/6-cost.md`:56). With about 200 of the about 920 added judges on regular terms, the saving is roughly the temporary share of it, about 78%: **about −$4.3 billion over FY2036-39 and about −$0.9 billion in FY2040** (project arithmetic, working assumption; range about −$3.5 to −$5.0 billion). The rebooking is a later tier-3 PR, not this one.
+**What the split does to IMM-1.** Memo 9's part 2 B, with every added judge on a temporary term, would lower IMM-1 by about $5.5 billion over FY2036-39 and $1.1 billion in FY2040 (`dossiers/immigration/6-cost.md`:56). With about 200 of the about 920 added judges on regular terms, the saving is roughly the temporary share of it, about 78%: **about −$4.3 billion over FY2036-39 and about −$0.8 billion in FY2040** (project arithmetic, working assumption; range about −$3.5 to −$5.0 billion). The rebooking is a later tier-3 PR, not this one.
 
 ### Civil legal aid beyond the court (CRT-20) and public defense
 
@@ -497,7 +497,7 @@ This part reports the costs as section 4 drafted them (`DEC-2026-11-10-05`). **S
 | **DEM-17.02, the permanent library line** | **About $5-10 billion** | **About $0.6-1.2 billion** | — | **Unbooked here; booked as DEM-17.02** (`6-cost.md`, part 9); permanent, paid for at maturity |
 | CRT-1.01, judgeships | About $0.4-0.6 billion | About $0.08 billion | Inside CRT-P1 ($0.01 trillion) | Booked |
 | **CRT-5.09, the immigration court's structure** | **About $3-10 billion** | **Under $1 billion** | — | **Unbooked here; carried inside CRT-P1** (`6-cost.md`, part 4; judgment) |
-| CRT-5.06, the judges' split | About −$4.3 billion over FY2036-39 against IMM-1 | About −$0.9 billion | IMM-1 (IMM-3.08) | A later tier-3 rebooking |
+| CRT-5.06, the judges' split | About −$4.3 billion over FY2036-39 against IMM-1 | About −$0.8 billion | IMM-1 (IMM-3.08) | A later tier-3 rebooking |
 | CRT-20.01, legal aid | About $4.6 billion (range $2.3-8.5 billion; `6-cost.md`, part 3) | About $0.7 billion | — | **Unbooked here; booked as CRT-20.01** (`6-cost.md`, part 9) |
 | **CAP-6.01, statute tracking** | **About $0.06-0.12 billion** | **About $10 million** | — | **Unbooked here; carried inside CAP-8**; inside the legacy "about $0.00" |
 | CAP-7S, CAP-7, with the contingency named inside them | $98.0 billion and $279.2 billion | $37.2 billion | CAP-7S, CAP-7 | Booked; #404's residual ($7.0 billion and $20.8 billion) is stage G's |
@@ -577,7 +577,7 @@ Every decided amount and date, and where it appears. Search the dossier for an o
 | Pay-to-play | Contractors above $10 million a year (working); PACs and covered executives; two-year bar; $350 and $150 exceptions; FEC matching, 30-day refund notice | INT-14.02, 14.03; note, part m |
 | The immigration court | Bankruptcy-court model, with the district courts' jurisdiction and reference (fix 4); appointed by the courts of appeals; 14-year terms; removal by the judicial council; effective October 1, 2031 (working) | CRT-5.01 to 5.03; memo 9 status line; note, part e |
 | The judges | About 1,670 at peak; about 730 long-run; regular judgeships about 950 (753 plus about 200 added), temporary about 720 | CRT-5.06; memo 9; `dossiers/immigration/4-specification.md` IMM-3.08 |
-| The judges' split in IMM-1 | About −$4.3 billion over FY2036-39 and −$0.9 billion in FY2040 (against −$5.5 billion and −$1.1 billion); later tier 3 | CRT-5 table; "What this costs"; 3-design (as decided) |
+| The judges' split in IMM-1 | About −$4.3 billion over FY2036-39 and about −$0.8 billion in FY2040 (against −$5.5 billion and −$1.1 billion); later tier 3 | CRT-5 table; "What this costs"; 3-design (as decided) |
 | Today's immigration judges | 753 on board September 30, 2026 (EOIR); 557 at the end of December 2025 (CRS) | CRT-5.03; memo 9 |
 | The court's structure | About $3-10 billion over FY2030-39, carried inside CRT-P1's booked row (`6-cost.md`, part 4) | CRT-5.09; 3-design; memo 9; README |
 | Judgeships | 71 (2 appellate, 69 district), three tranches (2030, 2033, 2035, working); about $0.4-0.6 billion (section 6; memo 7 and section 3 had about $0.35 billion at the 2024 bill's size) | CRT-1.01; 6-cost part 1.2; memo 7 |
