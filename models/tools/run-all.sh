@@ -161,9 +161,12 @@ P2050_LEDGER_DIR="$BUILD/accounts" python3 "$TOOLS"/budget/scenario-app/build_sc
 python3 -W ignore::ResourceWarning "$TOOLS"/budget/scenario-app/test_scenario_app.py 2>&1 | tail -1
 echo "== 8h3a. model-ledger contract (R24.3a, accounts/CONTRACT.md): manifest pins, the app-to-run.py round trip, decade sums"
 P2050_BUILD="$BUILD" P2050_LEDGER_DIR="$BUILD/accounts" P2050_BUDGET_CSV="$BUILD/whole-federal-budget.csv" P2050_AUDIT_CSV="$BUILD/recovery-budget-audit.csv" python3 -W ignore::ResourceWarning "$TOOLS"/budget/accounts/test_contract.py 2>&1 | tail -1
+echo "== 8h3b. indexation list (every dollar amount in the provisions and whether its text ties it to prices; sizes RSK-11)"
+python3 "$TOOLS"/test_indexation_list.py 2>&1 | tail -1
+python3 "$TOOLS"/indexation_list.py --csv "$BUILD/indexation-list.csv" --page "$BUILD/indexation-list.md"
 echo "== 8h4. whole-plan risk register (Fable 2b stage 3): the register's checks, then the page, sized from the scenario app's cases and the debt rules of thumb"
 python3 "$TOOLS"/test_risk_register.py 2>&1 | tail -1
-P2050_LEDGER_DIR="$BUILD/accounts" python3 "$TOOLS"/risk_register.py --out "$BUILD/risk-register.md" --rules "$BUILD/debt-rules-of-thumb.csv" --budget "$BUILD/whole-federal-budget.csv" --audit "$BUILD/recovery-budget-audit.csv"
+P2050_LEDGER_DIR="$BUILD/accounts" python3 "$TOOLS"/risk_register.py --out "$BUILD/risk-register.md" --screen-out "$BUILD/state-of-the-plan.md" --rules "$BUILD/debt-rules-of-thumb.csv" --budget "$BUILD/whole-federal-budget.csv" --audit "$BUILD/recovery-budget-audit.csv"
 
 OUT=(
   'climate-ledger-integration.md|legacy/sources/climate-ledger-integration.md'
@@ -203,6 +206,9 @@ OUT=(
   'goals.csv|models/data/goals.csv'
   'risk-register.md|dossiers/foundations/risk/risk-register.md'
   'rules-in-force.md|charter/rules-in-force.md'
+  'state-of-the-plan.md|dossiers/foundations/state-of-the-plan.md'
+  'indexation-list.csv|dossiers/foundations/risk/indexation-list.csv'
+  'indexation-list.md|dossiers/foundations/risk/indexation-list.md'
   'recovery-budget-paths.csv|models/data/recovery-budget-paths.csv'
   'recovery-budget-audit.csv|legacy/sources/recovery-budget-audit.csv'
   'education-component-reconciliation.csv|legacy/sources/education-component-reconciliation.csv'
