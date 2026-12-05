@@ -170,7 +170,7 @@ Tier 3, for the lead after the milestone review (`charter/STANDARDS.md`, "Milest
 | Take-up of status | about 70% | 60-85% | Higher take-up raises memos 1 and 6 and shrinks E-Verify's pool | [EV-IMM-609] |
 | Memo 3's added workers | −$40 billion | −$60 to −$20 billion | ±$0.02 trillion | About $10,000 a year per added person [EV-IMM-220] on 0.3-0.6 million |
 | E-Verify's on-budget gain | −$23 billion | −$35 billion to zero | up to +$0.02 trillion | JCT's convention; the pool after memo 1 |
-| The E-Verify start date | about July 2031 (the first passing 90-day check) | from October 2030 to a year later | about ±$4 billion on the general fund (revenue) and ±$7 billion on Social Security | IMM-4.13 |
+| The E-Verify start date | about July 2031 (the first passing 90-day check) | from October 2030 to a year later | about ±$4 billion on the general fund (revenue) and ±$7 billion on Social Security | IMM-4.13; a judgment, not a tool run (milestone review F-4) |
 | The restructure | +$3 billion | $1.5-5 billion | small | Judgment |
 | Case management (memo 5) | 150,000 at a time | 100,000-250,000 | −$5 to +$10 billion | Today's 183,181 [EV-IMM-171], less registrants, plus surge releases |
 | **The general fund, all** | **+$159.2 billion** | **about −$69 to +$430 billion** | | |
