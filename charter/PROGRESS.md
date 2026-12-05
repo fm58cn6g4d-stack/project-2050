@@ -2,50 +2,62 @@
 
 Role: the live status of the plan (`charter/PLAN.md`, section 6): who is working, what is in motion, where each dossier stands, what comes next, known gaps and open questions for Espen. Only the lead edits it, folding in the "For the board" notes from workers' PRs (`DEC-2026-11-12-03`). Status: current. It holds no history: finished work is in Git and the PRs, decisions are in `charter/decisions.md`, and rules are in `charter/STANDARDS.md`.
 
-Updated December 4, 2026 by the Claude lead `session_01UQzgBtFxuPjroTM9A3Dphh` (see "Lead picture (December 4, evening)"). The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted.
+Updated December 5, 2026 by the Claude lead `session_01UQzgBtFxuPjroTM9A3Dphh` (see "Lead handoff: December 5, 2026"). The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted.
 
 ## Standing sessions
 
 | Role | Session | Title | Since |
 | --- | --- | --- | --- |
-| Lead | `session_01UQzgBtFxuPjroTM9A3Dphh` | Project 2050: lead | December 4 (handover from `session_01UQzgBvJmt1jGqGGnjevmk7`, #583) |
+| Lead | (the successor Espen starts; until then `session_01UQzgBtFxuPjroTM9A3Dphh`) | Project 2050: lead | December 5 (handover from `session_01UQzgBtFxuPjroTM9A3Dphh`) |
 | Reviewer | `session_01UQzgBtpJajrmLHgMpFooya` | Project 2050: reviewer | December 4; task `trig_01AyXy5gNqCupPB8ScPQeVmi` (minute 32, every three hours) |
 | Strategy | `session_01UQzgBuA3EdnR7Dx4kUq1un` | Project 2050: strategy and systems | October 27 |
 
-### Lead picture (December 4, evening)
+### Lead handoff: December 5, 2026, about 01:45 UTC
+
+Outgoing lead: `session_01UQzgBtFxuPjroTM9A3Dphh`, December 4-5, at about 575,000 tokens (lineage depth 5, and the strategy session is archived, so Espen starts the successor). The new lead follows "The new lead's first turn" in `.claude/skills/sessions/SKILL.md`.
 
 #### State
-- **Whole budget, unchanged:** FY2040 overall deficit $2,303.8B (4.25% of GDP); public debt 116.0% of GDP in FY2040 and 113.5% in FY2056, against the goal of under 100% (`DEC-2026-12-03-01`). B3 is 9.6% on the 3% line (#582).
-- Merged December 4: #573-#583. Decisions `DEC-2026-12-04-01` to `-45` are on main (#578, #581).
-- Active sessions (cap 5 this week, `DEC-2026-12-04-05`): the lead; the reviewer; the Opus worker `session_01UQzgBuAworov7WweEYWCGi` (#584, then `claude/baaja-capacity-paths` and `claude/energy-tx-demand`; reports to the lead). A fresh Fable session reviews and improves the energy model once the Opus worker reports it built (Espen, December 4).
-- Scheduled: the lead's safety net `trig_01DhSNqYtKEX5KULBi8FkkkH` (send_later, re-armed every two to three hours). Disabled, not deleted: `trig_01NwQZUK3XvW8yDfP6pspya6` (former lead), `trig_01My8qHrKCeXthZgXFvaUJtR` (former reviewer).
-- **Energy check for Espen, reported December 4:** the "about 3 points in 2035 from the grid statute and builder" in `baaja-paths.md` line 62 does not hold. On the demand-responsive build they add nothing in 2035 (70.2% with, 70.3% without) and about 1.4 points by 2040; the older hand-set run's 2.4 points credited the builder before its lines exist (about 0.8 of it a modeling artifact). Transmission to 2035, Path L, 22.5 TW-miles: current law 10.8, the plan's own pull 2.4, BAAJA 9.1, statute and builder 0.2. Espen has asked for constraint-based wind and solar build limits, which will move the 2035 figures; the worker reruns the split with them.
+- **Whole budget, unchanged:** FY2040 overall deficit $2,303.8B (4.25% of GDP); public debt 116.0% of GDP in FY2040 and 113.5% in FY2056, against the goal of under 100% (`DEC-2026-12-03-01`). B3 is 9.6% on the 3% line. Nothing was booked December 4-5.
+- **Where we are in the plan:** clearing the open queue before R07-R17 (`DEC-2026-12-04-27`: no new bookings until R07-R17 come back as 2-3 complete debt packages, each under 100% of GDP by FY2056).
+- Merged December 4-5, one at a time: #583 to #595 (fourteen). Decisions on main through `DEC-2026-12-05-02`. #591 added the fast check path: PRs that touch no model, and decision rounds, check in about 15 s (`bash .github/scripts/run-checks.sh --fast`); the full rebuild runs on main after every merge.
+
+#### Active sessions (all report to the lead; send each a `handoff` with your ID)
+- **Reviewer** `session_01UQzgBtpJajrmLHgMpFooya` (about 500,000 tokens at 00:00 UTC; hand it over before 600,000). Task `trig_01AyXy5gNqCupPB8ScPQeVmi` (minute 32, every three hours).
+- **Delivery worker** `session_01UQzgBtTfNCtpWujED9FBLp`: owns `claude/delivery-demand-world` (MOD-energy 0.2.3, which fixes Codex's P2 on #595, plus MOD-delivery 0.10.0's demand-world run, `DEC-2026-12-04-49`). It had "go" at about 01:36 UTC: merging main, opening the PR (tier 2), then `done`.
+- **Fast checks worker** `session_01UQzgBvScAq4MsUdvvVKAHL`: holds `claude/booking-speed` (0ab2089; tier 1; the household tables built once per process; full checks 614 to 485 s, no generated file changed) and `claude/main-checks-alert` (9b166f7; tier 3; opens an issue when main's full checks fail; main-checks no longer cancels a running check). Both wait for "go". Next for it, after Fable 2b's stack merges: run the booking checks in parallel (item 3).
 
 #### Merge line (one at a time; the lead sends "go")
-1. **#584 delivery follow-up** (MOD-delivery 0.8.0; tier 2; Opus worker). In review.
-2. **This PR** (small fixes and the board; tier 2).
-3. **`claude/fable-open-review`** (Fable 2b's open review note, `dossiers/foundations/notes/fable-open-review.md`; Espen asked for it in the repository, December 4). Main merged and checked; the lead opens the PR.
-4. **`claude/baaja-resources`** (ten library rows, source IDs 6200 to 6209, defined on that branch, plus `dossiers/foundations/notes/baaja.md`). Main merged, checks pass; the lead opens the PR. The PDFs are not in the repository; sessions ask Espen for them.
-5. **`claude/baaja-capacity-paths`** (5bc13f5, the Opus worker's). The BAAJA two-path run: MOD-delivery 0.9.0, `baaja-paths.md`, energy `baaja_results.md`. Books nothing. Clean power in 2035: 79.5% (Path E), 79.3% (Path L); recommended plan figure 78%; the builder's first lines 2037 (E) and 2038 (L). Standard's payments FY2030-39 fall from about $163B to $18B (booking review needed: CLI-3A.02, CLI-5H). Proposal: move the LTC transfer to January 2036. **Espen wants to revisit LTC timing before anything is booked.** Line 62 needs the correction above.
-6. **`claude/energy-tx-demand`** (Opus worker, in progress): MOD-energy responding to demand (transmission, generation vs. load, storage vs. curtailment, retirements, queue throughput, price feedback), with `dossiers/foundations/notes/energy-demand-response.md`. Then the fresh Fable review.
-7. **Fable 2b's held branches** (Fable 2b retired December 4 with nothing unpushed): `claude/fable-2b-risk-register` (49d4d31b), then `claude/fable-2b-process` (37bafe85, tier 3), then `claude/fable-2b-stage5` (a1c3290c) with `claude/fable-2b-indexation` (b3b38219) in one PR. Stage5 builds on risk-register and indexation on stage5. Each needs main merged and the full checks. The lead or a lighter helper makes these edits at each slot:
-   - risk-register: RSK-07 relabeled "named only"; its line in `dossiers/TEMPLATE.md` moved out of "Decision memos in one batch";
-   - process (after the DEC IDs are on main, which they now are): `charter/rules-in-force.csv` and `charter/decision-status.csv` for B3 at 3% (`-12-01-06` changed by `-12-04-08`), targets as review triggers (`-12-03-08` changed by `-12-04-07`), the states' payment (`-12-04-09`), the Social Security fallback (`-12-04-10`), `-12-03-03` replaced by `-12-04-01` (cite it under Goals and tests), session limits (`-12-04-05`);
-   - B3 at 3%: the "losing more than 2%" wording in `goal_cost.py` goals_rows, `.github/merge-policy.json` headlines.goals b3 label, and `state_of_plan.py` on stage5; and `goals.csv`'s empty B3 `passes` cell (#582 nit; gate change, tier 3);
-   - the thresholds from `DEC-2026-12-04-36`: `.github/merge-policy.json` headlines.goals `tier3_from` and `_goals_note`; `.github/scripts/test_agent_gate.py` test_goal_tiers (rewrite the last-decimal loop); the wording in `charter/STANDARDS.md` ("The merge gate watches the goals"), `legacy/governing/project-collaboration.md` (tier 2 row), and on the process branch `charter/decision-sheet.md` and STANDARDS "Decision memos". All tier 3;
-   - the design note's small fixes 7, 8, 10 and 11 (`dossiers/foundations/notes/fable-2b-design.md`, part 6), not yet built.
-   - Know: since #579, an open PR that changes a model output and has not merged main shows each goal as "value → missing" (tier 3) until it merges main.
+1. `claude/delivery-demand-world` (in flight).
+2. `claude/booking-speed` (tier 1).
+3. **Fable 2b's stack**, prepared by the outgoing lead, full checks passing, pushed, no PRs. Each needs main merged and its checks rerun, then a PR from the lead: `claude/fable-2b-risk-register` (5da1016: RSK-07 "named only", `DEC-2026-12-04-30`; the template's risk line under its own heading), then `claude/fable-2b-process` (685b905, tier 3, Espen's label: the December 4 decisions in `charter/rules-in-force.csv` and `decision-status.csv`; Espen's goal thresholds `-36` in `.github/merge-policy.json`, `agent_gate.py` and `test_agent_gate.py`; B3 at 3% and pass-or-fail in `goal_cost.py` and `goals.csv`; SS-2 to SS-5 labeled decided, MOD-budget 0.16.3 with RUN-budget-2026-12-04-b, no figure moved), then `claude/fable-2b-indexation` (afb1ac6; contains stage5: B3 met on the one-screen page; the indexation list regenerated). Merging main may bring new DEC rows that need entries in `charter/decision-status.csv` and new run IDs.
+4. `claude/main-checks-alert` (tier 3, Espen's label).
+5. The next decision round (see "Owed").
+
+#### Waiting on Espen
+- **The line-worker goal, resized on MOD-energy 0.2.3:** `DEC-2026-12-05-01` set about 30,000 above trend by 2036; the plan's own need is now about 45,000 (peak shortfall about 29,000 in 2036). Options: A, raise to about 45,000 by 2036 from 2029 (the outgoing lead's recommendation); B, keep 30,000 and accept that the model's central 2035 figure is 72% rather than 73%, with the build at about 120 GW in 2035. Either clears the 70% plan figure (`-46`); reaching the 75% goal needs line-worker training beyond the decided 30,000, not only early orders.
 
 #### Owed
-- Not booked, needs a budget rerun: the #577 date changes (`-15` to `-25`); `-37` (state enforcement partners); `-39` (care and early supply); the care visa at 75,000 (`-16`); the 10% retained states' share (about $77B FY2040) with its offset in R07-R17; the holdout LTC leak under (a) (`-12`); the IRS per-mile move.
-- The carbon fee starts January 2031 (`DEC-2026-12-02-05`) and the child benefit on enactment in 2029 (`DEC-2026-12-04-32`), but `dossiers/clean-power/5-delivery.md` lines 67-70 and 83 still give April-June 2030 (first dividend), July 1, 2030 (price), "By July 2030" (child benefit) and October 2030 (first returns). MOD-delivery's `models/tools/delivery/change_events.csv` quotes those rows (eight events, lines 143, 174-177, 208, 225-226) and places their workload by year, so the fix moves the events too: the Opus worker's next MOD-delivery branch. `dossiers/clean-power/6-cost.md` lines 43 and 167 describe the old start too: fold into the next clean-power booking review.
-- Next major work once the queue clears: R07-R17 as 2-3 complete debt packages, with the margin (`-27`); outside-review packets (`-28`); split decision log and fast check path (`-29`, Espen: "PLEASE"); the L1/L2/L3 table; the public brief.
-- TANF: the work dossier recommends on work participation rates (`-31`); Espen awaits it.
-- Democracy act: Espen wants it passed in 2029 (`-45`); the democratic renewal dossier moves its working enactment into 2029.
-- Espen's decision page (artifact, db-backed): https://claude.ai/artifact/77S1MYLsFwgrLssbVd5Cvg. Rounds 1 and 2 are answered and recorded; reuse it with a new section at the top.
-- The Figma worker (`session_01UQzgBuyjQgAmULeEgNxrLN`) is dropped (`-35`); use what it made.
+- **Next decision round (fast path):** Espen's answer on the line-worker goal; and Espen's December 5 process rule: "quick ones can jump the line when you feel it makes more sense, but i prefer not to force long processes to run again like that when theyre almost done".
+- The gate reads `Agent-Author: <agent> <session id>` only when nothing follows the ID on that line (#595); add that to the brief's "Finish" step in the sessions skill.
+- Never re-run a PR's checks for an old head after its branch is updated: the concurrency group cancels the current head's run instead (#592).
+- `agenda/agenda.csv` DEM-1F's name still says "by spring 2030" (#592 nit). `dossiers/clean-power/6-cost.md` lines 43 and 167 describe the carbon fee's old start (January 2031, `DEC-2026-12-02-05`).
+- A library source block for the TANF memo's sources (CRS R48827, the ACF 2025 releases, the 2026 proposed rule), marked "not yet in the register" in `dossiers/work/memos/tanf-participation-rates.md`.
+- Fable 2b's design-note small fixes 10 (board trim) and the "value → missing" note: after #579, a PR that changes a model output and has not merged main shows each goal as "value → missing" (tier 3) until it does.
+
+#### Next, in order, once the line clears
+1. **R07-R17 as 2-3 complete debt packages** with the margin (`DEC-2026-12-04-27`). They carry the costs decided but not booked: the #577 date changes (`-15` to `-25`), state enforcement partners (`-37`), early care supply (`-39`), the care visa at 75,000 (`-16`), the states' 10% share (about $77B FY2040), the holdout LTC gap (`-12`), the IRS per-mile move, the LTC transfer to January 2036 (`-50`), the line-worker goal (`DEC-2026-12-05-01`), TANF option C (`-51`, about zero), and the builder timing fix with booked financing following outcome timing (`-48`).
+2. **Return to long-term care timing** with Espen once everything else open is through (`DEC-2026-12-04-50`).
+3. The decision log split by month and the L1/L2/L3 table (`-29`); ranges beside headlines (after the risk register merges); the public brief. Outside-review packets (`-28`) are held for later at Espen's word.
+
+#### Scheduled
+- The outgoing lead's safety net `trig_01SR8xhDAp48DcbACi4m1C4q` (send_later, 02:31 UTC): recreate yours, then disable it with `update_trigger` (`enabled: false`); never delete.
+- Espen's decision page (artifact, db-backed): https://claude.ai/artifact/77S1MYLsFwgrLssbVd5Cvg.
 
 **Former standing sessions** (the most recent; earlier ones are in this file's Git history):
+- Lead `session_01UQzgBtFxuPjroTM9A3Dphh`: December 4-5. It covered the #583 handoff and the reviewer handover; #584 to #595 one at a time (the delivery follow-up, small fixes, the open review note, BAAJA's sources and two-path run, the TANF memo and the democracy act in 2029, the energy demand world with Fable's review, the fast check path); Espen's decisions `DEC-2026-12-04-46` to `-51` and `DEC-2026-12-05-01`, `-02`; Fable 2b's stack prepared; the retirement of Fable 2b, the Opus worker and three finished workers. It handed over at about 575,000 tokens.
+- Worker Opus `session_01UQzgBuAworov7WweEYWCGi`: December 4; #584, #588 and the energy demand world (#595, finished by the delivery worker); archived, nothing unpushed.
+- Worker `session_01UQzgBtN42Xw9GyWDVnyKdq`: December 4-5; the TANF memo (#590) and the democracy act in 2029 (#592); archived.
+- Worker Fable energy review `session_01UQzgBtkwBrrfhLFBRr2PFA`: December 4; reviewed MOD-energy 0.2.0 and released 0.2.1 on `claude/fable-energy-review`; archived, nothing unpushed.
 - Reviewer `session_01UQzgBwHy3UhanMGa3GZNFY`: PRs #516 to #583, November 28 to December 4 (handed over at about 674,000 tokens, Espen's go-ahead; its task `trig_01My8qHrKCeXthZgXFvaUJtR` is disabled; no outstanding change requests).
 - Worker Fable 2b `session_01UQzgBu7vFUnGrzBJe8RrXA` (tools and process design): December 3-4, #573 and #579 merged; retired and archived at about 768,000 tokens at Espen's request, nothing unpushed; its held branches are on the merge line above.
 - Worker `session_01UQzgBuoWkMpSLs38YjKZYk` (household standard and D3/C booking): archived December 4; its three unpushed commits were for #558, closed unmerged and replaced by #559, and the FY2030 transition-help figure they touched is settled by `DEC-2026-12-02-06`.
@@ -84,7 +96,7 @@ Updated December 4, 2026 by the Claude lead `session_01UQzgBtFxuPjroTM9A3Dphh` (
 
 ## In motion
 
-- **Current picture:** see "Lead picture (December 4, evening)" under Standing sessions. The entries below are earlier handoff notes, kept until a board clean-up.
+- **Current picture:** see the latest "Lead picture" under Standing sessions. The entries below are earlier handoff notes, kept until a board clean-up.
 - **Lead handoff (December 3, about 18:00 UTC).** The outgoing lead `session_01UQzgBuUdwPQcHRttN1FE4N` hands over to `session_01UQzgBvJmt1jGqGGnjevmk7` at Espen's request ("after you record all this and get the queue of next steps set up pls start a new lead and hand over").
   - **Where we are in the plan:** the pause for the Fable review, between the queued bookings (#562, merged) and the next big builds (R24.4, R03, R07–R17, stage H). Fable session 1 (assessment) is done (#564, `dossiers/foundations/notes/fable-review-1-findings.md`). Espen's reactions and decision-sheet answers are `DEC-2026-12-03-01` to `-12` (this PR; `-12` is inflation risk). Session 2 is split: 2a (Fable) is running; 2b (Fable, tools and process) follows the Opus drafts. The order is "Next, in order" below.
   - **The whole budget on main (after #562):** FY2040 overall deficit $2,303.8B (4.25% of GDP), primary balance +$139.1B; public debt 116.05% of GDP in FY2040 and 113.50% in FY2056, against the new goal of under 100% by FY2056 (`DEC-2026-12-03-01`). The general fund's incremental margin is a separate measure (FY2030 −$50.9B; short in FY2035-39), never a surplus. F2 thinnest Q4 FY2030 +$133; B3 18.1%; A2 81.6%.

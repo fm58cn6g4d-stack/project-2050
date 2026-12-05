@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.join(ROOT, 'models'))
 import runlog  # noqa: E402  (models/runlog.py)
 import delivery_model as M  # noqa: E402
 
-MODEL_ID, VERSION, STATUS = 'MOD-delivery', '0.9.0', 'exploratory'
+MODEL_ID, VERSION, STATUS = 'MOD-delivery', '0.11.0', 'exploratory'
 UNITS = ('thousands of workers (people employed, not full-time equivalents) by calendar year 2029-2040; the labor force '
          'in millions; growth and ceilings in percentage points a year above the BLS baseline; agency staff as people on board at '
          'the end of a fiscal year; changes as counts by calendar year; physical limits in each item\'s own unit; the economy-wide indicators in percent of potential output and $ billion by '
@@ -27,7 +27,7 @@ UNITS = ('thousands of workers (people employed, not full-time equivalents) by c
 BASELINE = ("BLS Employment Projections 2025-35 by occupation (SRC-3330), extended to 2040 at the same rate; CBO's "
             "February 2026 labor force (ten-year projections to 2036, long-term levels after); the immigration model's "
             "added labor force (MOD-immigration, its labor-market module, not booked); the plan's build above current law "
-            "from the energy, housing and transportation models as read on December 3, 2026 (build_paths.csv); agency staff from "
+            "from the energy, housing and transportation models as read on December 3, 2026 (build_paths.csv); a scenario on MOD-energy's demand world, read from its engine (demand_world_build.csv); agency staff from "
             "OPM's September 2026 files; the dossiers' delivery sections as they stood on December 3, 2026 (change_events.csv); the budget model's case mixed as "
             "committed (legacy/sources/recovery-budget-audit.csv, models/data/whole-federal-budget.csv)")
 SCORING = ('not a budget score: a count of workers needed against workers the country can plausibly add; no wage, price '
@@ -41,7 +41,7 @@ UNCERTAINTY = ('bounds, not probability intervals: favourable runs low demand wi
 def code_files():
     files = {os.path.realpath(__file__), os.path.realpath(M.__file__), os.path.realpath(M.CARE_TOOL),
              os.path.join(HERE, 'build_paths.py'), os.path.realpath(M.INST.__file__), os.path.realpath(M.ECON.__file__),
-             os.path.realpath(M.BAAJA.__file__)}   # build_paths.py writes build_paths.csv, an input
+             os.path.realpath(M.BAAJA.__file__), os.path.realpath(M.DW.__file__)}   # build_paths.py writes build_paths.csv, an input
     return sorted(files)
 
 
