@@ -410,12 +410,24 @@ var Core = (function () {
                          inputs_sha256: M.inputs_sha256, inputs_match: true, whatifs: (sc.whatifs || []).slice(), not_recomputed: skipped, flags: flags(sc) },
              rows: rows, note: "Generated from a scenario app scenario (R24.4b). Analysis, not a booking: it changes no adopted input. run.py recomputes it on the booked plan (base plan, case mixed); only recomputed figures go into a memo." };
   }
-  // A recompute's results.json, checked against this scenario: run by MOD-budget on the booked plan, with the same
-  // rows the page would export now (within $1,000 a year). Returns {ok, why, rec}: rec is what the page keeps.
+  // What a recompute is bound to: this page's inputs (the booked plan and ledger it was made on) and the scenario's
+  // what-ifs, the skipped ones included (Codex on #631: a run on an older booking, or with the rate case toggled since,
+  // must not pass as this scenario's recompute)
+  function recomputeKey(sc) {
+    return JSON.stringify({ inputs: D.meta.inputs_sha256, whatifs: (sc.whatifs || []).slice().sort(), rows: reform(sc).rows });
+  }
+  // A recompute's results.json, checked against this scenario: run by MOD-budget on the booked plan, made on this
+  // page's inputs, with the same what-ifs and the same rows the page would export now (within $1,000 a year).
+  // Returns {ok, why, rec}: rec is what the page keeps.
   function recomputed(sc, res) {
     var h = res && res.header, rf = res && res.reform;
     if (!h || h.model_id !== "MOD-budget") return { ok: false, why: "not a results file from the budget model (MOD-budget)" };
     if (!rf || rf.kind !== "rows" || rf.base !== "plan" || !res.change_from_plan) return { ok: false, why: "not a recompute on the booked plan (a rows reform with base plan)" };
+    var made = rf.scenario || {};
+    if (made.inputs_sha256 !== D.meta.inputs_sha256 || made.inputs_match === false)
+      return { ok: false, why: "it was made on other inputs (" + (made.inputs_sha256 || "unknown") + "; this page is " + D.meta.inputs_sha256 + "), so its figures may predate a later booking: rerun the reform" };
+    if (JSON.stringify((made.whatifs || []).slice().sort()) !== JSON.stringify((sc.whatifs || []).slice().sort()))
+      return { ok: false, why: "its what-if cases (" + ((made.whatifs || []).join(", ") || "none") + ") are not this scenario's (" + ((sc.whatifs || []).join(", ") || "none") + ")" };
     var want = reform(sc).rows, got = res.rows || [], key = function (r) { return r.id + "|" + r.side; }, G = {};
     got.forEach(function (r) { G[key(r)] = r; });
     if (want.length !== got.length) return { ok: false, why: "it recomputed " + got.length + " change rows; this scenario has " + want.length };
@@ -427,12 +439,12 @@ var Core = (function () {
       }
     }
     var rr = res.reform_result, bp = res.booked_plan, ch = res.change_from_plan, yrs = Object.keys(ch);
-    var rec = { model_id: h.model_id, model_version: h.model_version, commit: h.commit || null,
+    var rec = { model_id: h.model_id, model_version: h.model_version, commit: h.commit || null, key: recomputeKey(sc),
                 not_recomputed: (rf.scenario && rf.scenario.not_recomputed) || [], flags: (rf.scenario && rf.scenario.flags) || [], years: {} };
     yrs.forEach(function (y) { rec.years[y] = { debt_gdp: rr[y].debt_gdp, deficit_gdp: rr[y].deficit_gdp, booked_debt_gdp: bp[y].debt_gdp, change_debt_gdp: ch[y].debt_gdp, change_deficit_bn: ch[y].deficit_bn }; });
     return { ok: true, rec: rec };
   }
-  return { init: init, reform: reform, recomputed: recomputed, flags: flags, acctBase: acctBase, acctLaw: acctLaw, groupBase: groupBase, planBase: planBase, target: target,
+  return { init: init, reform: reform, recomputed: recomputed, recomputeKey: recomputeKey, flags: flags, acctBase: acctBase, acctLaw: acctLaw, groupBase: groupBase, planBase: planBase, target: target,
            makeRecord: makeRecord, accountDelta: accountDelta, groupDelta: groupDelta, planDelta: planDelta,
            recordTotal: recordTotal, fullDelta: fullDelta, totals: totals, pct: pct, law: law, gdpM: gdpM,
            replaced: replaced, overlapping: overlapping, acc: function (k) { return ACC[k]; }, grp: function (k) { return GRP[k]; }, pln: function (k) { return PLN[k]; } };
@@ -782,7 +794,6 @@ if (typeof module !== "undefined") module.exports = Core;
   });
 
   // ---------------------------------------------------------------- the full recompute (R24.4b): export a reform, load results back
-  function rowsKey(sc) { return JSON.stringify(Core.reform(sc).rows); }
   $("reformBtn").addEventListener("click", function () {
     var txt = JSON.stringify(Core.reform({ name: S.name, desc: S.desc, records: S.records, whatifs: S.whatifs }), null, 1), box = $("exportBox");
     box.textContent = txt; box.hidden = false;
@@ -793,7 +804,7 @@ if (typeof module !== "undefined") module.exports = Core;
     var res; try { res = JSON.parse($("resultsIn").value); } catch (e) { $("recStatus").textContent = "That is not JSON: paste the whole results.json."; return; }
     var sc = { name: S.name, desc: S.desc, records: S.records, whatifs: S.whatifs }, a = Core.recomputed(sc, res);
     if (!a.ok) { $("recStatus").textContent = "Not loaded: " + a.why + "."; return; }
-    a.rec.loaded = new Date().toISOString().slice(0, 10); a.rec.rows_key = rowsKey(sc);
+    a.rec.loaded = new Date().toISOString().slice(0, 10);
     S.recomputed = a.rec; $("resultsIn").value = ""; changed();
     $("recStatus").textContent = "Loaded: this scenario is recomputed. Save it to keep the recompute with it.";
   });
@@ -897,8 +908,8 @@ if (typeof module !== "undefined") module.exports = Core;
   $("newNo").addEventListener("click", function () { $("newConfirm").hidden = true; });
   $("newYes").addEventListener("click", function () { S.records = []; S.whatifs = []; S.name = ""; S.desc = ""; S.savedId = null; S.recomputed = null; $("scenName").value = ""; $("scenDesc").value = ""; $("newConfirm").hidden = true; $("exportBox").hidden = true; changed(); });
   function changed() {
-    if (S.recomputed && S.recomputed.rows_key !== rowsKey({ name: S.name, records: S.records, whatifs: S.whatifs })) {
-      S.recomputed = null; $("recStatus").textContent = "The edits changed after the recompute, so its figures are set aside.";
+    if (S.recomputed && S.recomputed.key !== Core.recomputeKey({ records: S.records, whatifs: S.whatifs })) {
+      S.recomputed = null; $("recStatus").textContent = "The edits, the what-ifs or the page's inputs changed after the recompute, so its figures are set aside.";
     }
     saveDraft();
     $("scenNameShow").textContent = S.name;

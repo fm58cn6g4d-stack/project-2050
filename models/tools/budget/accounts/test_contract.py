@@ -210,16 +210,24 @@ var runs = %s, out = [];
 runs.forEach(function (r) {
   var a = Core.recomputed(r.sc, r.res), sc2 = JSON.parse(JSON.stringify(r.sc));
   sc2.records[0] = Core.makeRecord(sc2.records[0].kind, sc2.records[0].id, {type: 'pct', pct: 3, from: 2033});
+  var old = JSON.parse(JSON.stringify(r.res)); old.reform.scenario.inputs_sha256 = '0000000000000000';
+  var sc3 = JSON.parse(JSON.stringify(r.sc)); sc3.whatifs = sc3.whatifs.indexOf('rates') >= 0 ? sc3.whatifs.filter(function (w) { return w !== 'rates'; }) : sc3.whatifs.concat(['rates']);
   out.push([a.ok, a.rec && a.rec.model_version, a.rec && a.rec.years['2056'].debt_gdp, Core.recomputed(sc2, r.res).ok,
-            Core.recomputed(r.sc, {header: {model_id: 'MOD-x'}}).ok]);
+            Core.recomputed(r.sc, {header: {model_id: 'MOD-x'}}).ok, Core.recomputed(r.sc, old).ok, Core.recomputed(sc3, r.res).ok,
+            a.rec && a.rec.key === Core.recomputeKey(r.sc), a.rec && a.rec.key !== Core.recomputeKey(sc3)]);
 });
 console.log(JSON.stringify(out));""" % json.dumps([{'sc': s['sc'], 'res': s['results']} for s in RUNS]))
-        for s, (ok, ver, d56, changed_ok, other_ok) in zip(RUNS, o):
+        for s, (ok, ver, d56, changed_ok, other_ok, old_ok, rates_ok, key_same, key_moves) in zip(RUNS, o):
             self.assertTrue(ok, s['sc']['name'])
             self.assertEqual(ver, s['results']['header']['model_version'])
             self.assertEqual(d56, s['results']['reform_result']['2056']['debt_gdp'])
             self.assertFalse(changed_ok, 'a changed scenario must not take the old results')
             self.assertFalse(other_ok)
+            # Codex on #631: a run made on other inputs, or with the rate what-if toggled since, is refused, and the
+            # kept mark moves with the what-ifs (the rate case adds no row, so the rows alone would not show it)
+            self.assertFalse(old_ok, 'a run on other inputs must not pass as current')
+            self.assertFalse(rates_ok, 'toggling the rate what-if must not keep the recompute')
+            self.assertTrue(key_same and key_moves)
 
     def test_a_scenario_is_never_a_booking(self):
         for s in RUNS:

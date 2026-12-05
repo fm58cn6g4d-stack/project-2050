@@ -30,7 +30,7 @@ A scenario leaves the app as a `rows` reform with `"base": "plan"` (case `mixed`
 python3 models/tools/budget/run.py --reform models/data/scenarios/NAME.json --out DIR
 ```
 
-`run.py` rebuilds the engine, runs the booked plan's case, adds the rows and the interest on them by the engine's own rule (`fiscal-model.py` `debt_roll`), and writes `results.json` with the booked plan (`booked_plan`), the scenario (`reform_result`) and the change between them (`change_from_plan`). The page loads that file back ("Load the recompute"): it checks that the run is `MOD-budget`'s, on the booked plan, with the rows the scenario would export now, then marks the scenario recomputed with the model version and shows the model's figures beside its own, never added to them. A scenario edited after its recompute loses the mark.
+`run.py` rebuilds the engine, runs the booked plan's case, adds the rows and the interest on them by the engine's own rule (`fiscal-model.py` `debt_roll`), and writes `results.json` with the booked plan (`booked_plan`), the scenario (`reform_result`) and the change between them (`change_from_plan`). The page loads that file back ("Load the recompute"): it checks that the run is `MOD-budget`'s, on the booked plan, made on the page's current inputs (so a run that predates a later booking is refused), with the scenario's what-ifs (the skipped rate case included) and the rows it would export now, then marks the scenario recomputed with the model version and shows the model's figures beside its own, never added to them. A scenario whose edits, what-ifs or page inputs change after its recompute loses the mark.
 
 What a recompute is, and is not:
 - **Exact to the model's rule.** For edits to spending, the recompute and the page agree to rounding, because the page applies the same rule to the same booked path. The recompute's value is that the model ran it, from the committed inputs, with its version and hashes in the header: only recomputed figures go into a memo.
@@ -45,7 +45,7 @@ What a recompute is, and is not:
 - the recompute changes outlays and receipts by exactly the rows;
 - **the reference tolerance:** the page's illustrative interest is within **$0.01B** of the engine's in every year, and its FY2056 debt within **0.005 points of GDP** (the gap is rounding: the page stores $1,000s and rates to six places);
 - the rate case is listed as not recomputed and has no row; the page and `scenario_reform.py` give the same flags, and a plan-line edit, a double count and a scenario made on other inputs are flagged;
-- the page accepts each run's results for its scenario and refuses them for a changed scenario or another model;
+- the page accepts each run's results for its scenario and refuses them for a changed scenario, another model, a run on other inputs or a toggled rate what-if;
 - a recompute leaves `models/data/inputs/` untouched.
 
 ## 4. Decade sums
