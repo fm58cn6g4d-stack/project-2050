@@ -5,6 +5,7 @@ Role: the home Espen approved on December 3, 2026 for the evidence behind the de
 | Path | What it is |
 | --- | --- |
 | `findings.md` | **Start here.** The answer for Espen: each initiative on time, tight or late, why, and the recommended plan change; the real-resource calendar |
+| `irs-2030-launches.md` | The follow-up to `DEC-2026-12-04-19`: which of the IRS's eleven 2030 launches move (the per-mile charges), and how the voter-registration feed is ready well before the 2030 midterms |
 | `research/01-dossier-workforce-inventory.md` | What the dossiers already say about workers, agency staff and physical limits, with file and line |
 | `research/02-model-toolkit-inventory.md` | What the existing models can supply to this one, and the toolkit rules a new model follows |
 | `research/03-care-workforce-history.md` | Job history, training time and pay response for care occupations (behind stage 1's growth ceilings) |
