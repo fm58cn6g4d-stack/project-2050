@@ -51,7 +51,7 @@ The audit ([`dossiers/foundations/notes/estimation-bias-audit.md`](../../notes/e
 | C7 | The child benefit to the outside score, moved to the 2030s, with the ended credit counted | `yearly:2030:-0.052` | −0.6 | −1.5 | Needs the secure-floor dossier's view |
 | | **Together** | the seven arguments | **+2.0** | **+4.8** | The audit: about +2 and about +5 (range +2 to +9) |
 
-**The starting point for the packages, list and corrections together: about 121.3% of GDP in FY2056** (+7.8 points on the booked 113.5%), and about 118.0% in FY2040. At the corrections' range: about 118.5% (low, +2) to 125.2% (high, +9, the seven scaled by 1.8). Each package must move FY2056 debt down about 21.3 points from today's booked figure to reach 97%. That is the audit's "nearer 21-22 points", measured from the same base.
+**The starting point for the packages, list and corrections together: about 121.3% of GDP in FY2056** (+7.8 points on the booked 113.5%), and about 118.0% in FY2040. At the corrections' range: about 118.5% (low, +2) to 125.2% (high, +9, the seven scaled by 1.8). To reach 97%, each package's own levers must deliver about 24.3 points (121.3% to 97%); net of the list and the corrections, that is about 16.5 points below today's booked 113.5%. The audit's "nearer 21-22 points" is the distance from 121.3% to 100%.
 
 ## Re-runs owed with the packages (`DEC-2026-12-04-30`)
 

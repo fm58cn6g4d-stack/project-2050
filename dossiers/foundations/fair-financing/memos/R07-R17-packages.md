@@ -6,13 +6,13 @@ Role: decision memo for Espen. It covers strategic review R07-R17 as three compl
 
 As booked, the federal government runs an overall deficit of **$2,303.8B in FY2040 (4.25% of GDP)** and $3,570.2B in FY2056 (3.73%). Debt held by the public is **116.0% of GDP in FY2040 and 113.5% in FY2056** ([whole-federal-budget.md](../notes/whole-federal-budget.md)). The goal is under 100% in FY2056, as booked (`DEC-2026-12-03-01`). The general fund's margin is a separate measure and is not a surplus.
 
-**What is decided but not yet booked adds about 3.0 points** ([the unbooked list](../notes/r07-r17-unbooked.md)). Booking it as it stands takes FY2056 debt to about **116.5%**, or about 118.3% if the holdout states' long-term care gap runs at its upper bound. The states' 10% share is +3.7 points. The long-term care and child care delays save about 1.2. The other fourteen priced items are each under 0.1 point. One more, the clean-heat standard's slower 2032 step (`DEC-2026-12-04-23`), needs a MOD-energy rerun and is not estimated.
+**What is decided but not yet booked adds about 3.0 points** ([the unbooked list](../notes/r07-r17-unbooked.md)). Booking it as it stands takes FY2056 debt to about **116.5%**, or about 118.3% if the holdout states' long-term care gap runs at its upper bound. The states' 10% share is +3.7 points and the holdout gap +0.6 (central). The long-term care and child care delays save about 1.2. The other thirteen priced items are each under 0.1 point. One more, the clean-heat standard's slower 2032 step (`DEC-2026-12-04-23`), needs a MOD-energy rerun and is not estimated.
 
 **The estimation-bias audit's corrections add about 4.8 points more** (C1-C7, its part 4; range about +2 to +9). They are re-estimates of what is already booked, not new commitments, and they are listed with their arguments in [the unbooked list](../notes/r07-r17-unbooked.md). The largest is G1, the corporate-rate row, moved to JCT's score: +3.8 points (its source, CBO publication 60814, is still to be catalogued).
 
 **The starting point is therefore about 121.3% of GDP in FY2056** (about 118.0% in FY2040), and 118.5-125.2% across the corrections' range.
 
-**So each package has to move FY2056 debt down about 21.3 points from today's booked 113.5% to land at 97%** (24.3 from the new starting point). That matches the audit's "nearer 21-22 points".
+**So each package's own levers must deliver about 24.3 points of FY2056 debt, from about 121.3% down to 97%.** Net of the list and the corrections (+7.8), that is a move of about 16.5 points from today's booked 113.5%. The audit's "nearer 21-22 points" is the distance from the new starting point to 100% (121.3% to 100%: 21.3 points).
 - That is about 1.0% of GDP a year from the mid-2030s: about $540-570B in FY2040.
 - Fable's 0.54% of GDP a year (`dossiers/foundations/notes/fable-2b-design.md` part 2.1) was for 13.5 points, phased in from FY2032. This memo's figure is about twice that for four reasons:
   - it covers the unbooked list (+3.0 points);
@@ -82,7 +82,7 @@ Each package's own levers are about −24.3 points of FY2056 debt; the list and 
 
 **The corrections' range matters more than the margin.** A package sized on the central corrections lands at about 100.9% if they run to the audit's high end: over the line. Sized on the high end, the VAT step rises about 1.4 points more (the row above). This is why part 4 now leans toward 5 points if M1 A is adopted.
 
-**C5 grows with the VAT.** The audit sized the VAT's price step at the booked 2.88% (+1.4 points, low confidence). If it scales with the rate, each VAT point adds about 0.5 point of its own price-step cost, so a point nets about 2.3 points, not 2.8. Solved through, the 97% rates become about **13.0% (P1), 10.1% (P2) and 9.3% (P3)**. This is shown as a sensitivity, not in the central case: the audit rates C5 low-confidence, and its size depends on how indexed benefits and wages follow a one-time price step (RSK-12). The booking run settles it.
+**C5 grows with the VAT.** The audit sized the VAT's price step at the booked 2.88% (+1.4 points, low confidence). If it scales with the rate, each VAT point carries part of its own price-step cost. Solved through (`R07-R17-packages-pricing.py 97 1 nohh c5scale`), the 97% rates become about **12.6% (P1), 9.8% (P2) and 9.0% (P3)**. This is shown as a sensitivity, not in the central case: the audit rates C5 low-confidence, and its size depends on how indexed benefits and wages follow a one-time price step (RSK-12). The booking run settles it.
 
 ### P1: the VAT re-solved
 

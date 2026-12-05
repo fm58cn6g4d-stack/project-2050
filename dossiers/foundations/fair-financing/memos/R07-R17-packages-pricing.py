@@ -5,9 +5,9 @@ Role: the reproducible record behind `R07-R17-packages.md` and `../notes/r07-r17
 of the common rebuild. Part 1 solves each package's VAT step with `models/tools/goal_cost.py --estimate` (the quick
 estimate); part 2 reads the household tests (B3, D3, A2) for each package, as memo B3-levers' script does.
 Run from the repository root after the common rebuild (part 2 reads build/ledger.json):
-    python3 dossiers/foundations/fair-financing/memos/R07-R17-packages-pricing.py [target] [corrections scale] [nohh]
+    python3 dossiers/foundations/fair-financing/memos/R07-R17-packages-pricing.py [target] [corrections scale] [nohh] [c5scale]
 target defaults to 97 (% of GDP in FY2056); the scale multiplies the audit's corrections C1-C7 (1 = central, about
-+4.8 points; 1.8 = the high end, about +9; 0.4 = the low end, about +2; 0 = without them); "nohh" skips part 2.
++4.8 points; 1.8 = the high end, about +9; 0.4 = the low end, about +2; 0 = without them); "nohh" skips part 2; "c5scale" runs the C5 sensitivity (the price step grows with the VAT rate).
 """
 import subprocess, re, sys, json
 UNBOOKED = ['once:2032:-27.8', 'once:2033:-49.6', 'once:2034:-52.8', 'once:2035:-41.6', 'once:2036:-28.5', 'once:2037:-13.3', 'once:2035:-95.7', 'once:2036:-81.9', 'once:2037:-75.3', 'once:2038:-50.5', 'once:2039:-10.3', 'yearly:2032:0.002', 'once:2029:1.5', 'once:2030:5', 'once:2031:5', 'once:2032:5', 'once:2033:-5', 'once:2034:-5', 'once:2035:-5', 'yearly:2031:0.016', 'yearly:2032:0.010', 'yearly:2033:0.010', 'yearly:2034:0.039', 'yearly:2035:0.039', 'yearly:2037:0.014', 'yearly:2040:0.014', 'yearly:2045:0.012', 'yearly:2050:0.009', 'yearly:2036:0.025', 'once:2031:3.25', 'once:2031:-16', 'once:2032:3.9', 'once:2033:9.4', 'once:2034:9.4', 'once:2035:9.4', 'once:2031:-0.1', 'once:2032:-0.9', 'once:2033:-1.7', 'once:2034:-1.2', 'once:2035:-0.2', 'once:2031:0.2', 'once:2032:0.2', 'once:2033:0.2', 'once:2034:0.2', 'once:2035:0.2', 'once:2036:0.2', 'once:2037:0.2', 'once:2038:0.2', 'once:2030:-3', 'once:2031:-2', 'once:2033:2.5', 'once:2034:2.5', 'once:2030:0.15', 'once:2031:0.15', 'once:2032:0.15', 'once:2033:0.15', 'once:2034:0.15', 'once:2035:0.15', 'once:2036:0.15', 'once:2037:0.15', 'once:2038:0.15', 'once:2039:0.15', 'once:2029:0.15', 'once:2030:0.25', 'once:2031:0.3', 'once:2032:0.3', 'once:2033:0.25', 'once:2034:0.15', 'once:2035:0.1', 'once:2032:-0.81', 'once:2033:-1.01', 'once:2034:-1.24', 'once:2035:-1.47', 'once:2036:-1.53', 'once:2037:-1.60', 'once:2038:-1.25', 'once:2039:-0.65', 'once:2030:2', 'once:2036:-2', 'yearly:2029:0.00083', 'once:2029:1.25', 'once:2030:-0.35']   # the unbooked list, central case (notes/r07-r17-unbooked.md)
@@ -41,15 +41,21 @@ def est(items):
     out = subprocess.run(['python3', 'models/tools/goal_cost.py'] + a, capture_output=True, text=True).stdout
     return float(re.search(r'→ about ([\d.]+)%', out).group(1)), out.split('. About')[-1].strip()
 target = float(sys.argv[1]) if len(sys.argv) > 1 else 97.0
+# "c5scale": the C5 sensitivity. The audit sized the VAT's price step (C5) at the booked 2.88%; here it grows in
+# proportion to the rate, so a VAT step of m points adds C5 x m / 2.88 more.
+def c5extra(m):
+    if 'c5scale' not in sys.argv:
+        return []
+    return ['yearly:2035:%.5f' % (0.059 * SCALE * m / 2.88)]
 SOLVED = {}
 for name, ls in PACKAGES.items():
     base = UNBOOKED + CORR + sum((LEVERS[l] for l in ls), [])
     lo, hi = 0.0, 15.0
     for _ in range(14):
         m = (lo + hi) / 2
-        lo, hi = (m, hi) if est(base + vat(m))[0] > target else (lo, m)
+        lo, hi = (m, hi) if est(base + vat(m) + c5extra(m))[0] > target else (lo, m)
     SOLVED[name] = round(hi, 2)
-    print(name, 'VAT +%.2f' % hi, '|', est(base + vat(hi))[1])
+    print(name, 'VAT +%.2f' % hi, '(rate %.2f%%)' % (2.88 + hi), '|', est(base + vat(hi) + c5extra(hi))[1])
 print('starting point (list and corrections, no package) |', est(UNBOOKED + CORR)[1])
 if 'nohh' in sys.argv:
     sys.exit(0)
