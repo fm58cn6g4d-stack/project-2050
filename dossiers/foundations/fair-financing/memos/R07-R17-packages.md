@@ -210,5 +210,6 @@ Board item 13 (Espen, December 1: "yes, add it to the queue for item 7").
   - F2 is read from the published year path (`household-distribution.md` part 3), with each package's FY2030-39 change placed in FY2035-39, the VAT's years.
   - The G11 band and the envelope are not in the household run. The band reaches no Q1-Q4 household; the envelope's items are not chosen.
 - **Static.** No change in work, prices or behavior beyond the models' own conventions. A VAT or base-rate step of this size raises prices once (RSK-12), which the quick estimate does not count.
+- **The estimation-bias audit** (`DEC-2026-12-05-05`) runs now and finishes before you choose. Costs booked too high or revenue scored too high come back as re-estimate rows that move the 116.5% starting point, and with it each package's VAT step: about 0.36 VAT points for each point of debt.
 - **Vintages.** RSK-02 and RSK-04 are still sized on the stage G step 7 figures. Their re-runs (`DEC-2026-12-04-30`) are stage 2's first step and may move the case for the 5-point margin.
 - **What a booking would replace.** Each package's booked figures replace these estimates when its PRs run the full model. A difference of more than half a point from this memo goes back to Espen with the booking.
