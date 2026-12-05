@@ -21,3 +21,11 @@ Every memo opens with a **decision line**: the recommended option, its cost over
 **The recommended set** on the general fund, as section 3 first estimated it: about +$0.11 trillion over FY2030-39 against the booking, about $1.9 trillion in all, and about $156 billion in FY2040. **As decided and priced in `../6-cost.md`, part 1: about $1.85 trillion over FY2030-39 (+$0.04 trillion against the booking) and about $147 billion in FY2040 (−$17.5 billion)**, mainly because memo 7 B is priced bottom-up on Espen's parameters (about $0.012 trillion, not $0.08 trillion). About 3.5% of the plan-wide FY2040 gap. **As booked** (`../6-cost.md`, part 6), after the re-review on the energy model, the transition share decision (`DEC-2026-11-13-13`) and the offset on the standard's payments: about $1.89 trillion over FY2030-39 and $123 billion in FY2040, 2.9% of the gap; with the standard's payments kept as general-fund receipts (`DEC-2026-11-14-02`) and memo 8 D's retrofit credit, about $1.73 trillion and $84 billion, 2.0% of the gap (the plan-wide FY2040 gap is $4,164.0 billion short).
 
 **Decision sheet.** A one-page sheet of these options and recommendations can be published for Espen alongside the board question.
+
+## December 2026 follow-ups: options for Espen, not decided
+
+Asked for by Espen's December 4 decisions. Each books nothing until the R07-R17 debt packages (`DEC-2026-12-04-27`); every cost is a quick estimate.
+
+| Memo | Asked by | Recommended | Quick estimate |
+| --- | --- | --- | --- |
+| [10. A higher first step for the clean-heat standard](10-clean-heat-levers.md) | `DEC-2026-12-04-23` | **B**: 45% in 2032 (then about 52% and 60% in 2034), with heat-pump training, pooled orders, banked early-action credits and easy-install equipment; 40% is not a hard upper limit | about $3B once, about 0.0 point of FY2056 debt |

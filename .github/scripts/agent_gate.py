@@ -212,7 +212,8 @@ def compare_headlines(base, head, policy):
         elif kind == "goal" and isinstance(a, (int, float)) and isinstance(b, (int, float)):
             label = name.split(":", 1)[1]
             line = next((g["tier3_from"] for g in hp.get("goals", []) if g["label"] == label), 0)
-            tier = 3 if round(abs(a - b), 6) >= line else 2       # rounded: 113.545 - 113.495 is 0.05, not 0.04999
+            # null: only the goal's pass line (its "test:" row) reaches Espen, not a move in its value
+            tier = 2 if line is None else (3 if round(abs(a - b), 6) >= line else 2)   # rounded: 113.545 - 113.495 is 0.05
         rows.append((name.split(":", 1)[1], b, a, tier))
     return rows
 

@@ -55,3 +55,9 @@ Status: **decided by Espen, November 11, 2026 (board question 0n, `DEC-2026-11-1
 | Memo | Question | Decided |
 | --- | --- | --- |
 | [17](17-cost-options.md) | Bringing care's cost down: the new totals after part B's three-activity line, workforce costs at the federal cost only and states' shares; then seven further options | A state option in Medicaid below the three-activity line; states' shares at 50% for long-term care, the bridge rate for the wage floor, 90% then 80% for child care, pre-K unchanged; options 2, 4 and 5 (tier budgets, a 2035-36 phase-in, residents' contribution), not 3 (parity stays at 2036). Parts B-D: about $4.65 trillion over FY2030-39 and $910 billion in FY2040 before; about **$3.80 trillion and $736 billion** as decided |
+
+## December 2026 follow-ups: options for Espen, not decided
+
+| Memo | Asked by | Recommended | Quick estimate |
+| --- | --- | --- | --- |
+| [18. How many nursing-home aides the staffing standard needs](18-nursing-home-aides.md) | `DEC-2026-12-04-39` | **A**: about 23,000 full-time aides by January 2035 (range 19,000-31,000), net of the earlier 0.55 nurse hours as HLT-11's planning number | none: inside HLT-11's priced line |
