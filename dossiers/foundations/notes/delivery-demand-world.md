@@ -1,6 +1,6 @@
 # Can the trades keep up with the energy build? The delivery model on the demand world
 
-Role: findings for Espen on `DEC-2026-12-04-49`: the delivery-capacity model (`MOD-delivery` 0.10.0) run on the energy model's demand-world build (`MOD-energy` 0.2.2), to test whether electricians, line workers and the other building trades keep up with the build ramp in `DEC-2026-12-04-47`. Status: exploratory, December 5, 2026. Books nothing. The model's results of record are unchanged; this is the new `demand_world` scenario in `models/tools/delivery/results.json` (code: `models/tools/delivery/demand_world.py`; recorded run `RUN-delivery-2026-12-05-b`).
+Role: findings for Espen on `DEC-2026-12-04-49`: the delivery-capacity model (`MOD-delivery` 0.10.0) run on the energy model's demand-world build (`MOD-energy` 0.2.2), to test whether electricians, line workers and the other building trades keep up with the build ramp in `DEC-2026-12-04-47`. Status: exploratory, December 5, 2026. Books nothing. The model's results of record are unchanged; this is the new `demand_world` scenario in `models/tools/delivery/results.json` (code: `models/tools/delivery/demand_world.py`; recorded run `RUN-delivery-2026-12-05-c`).
 
 **Whole budget first (unchanged):** FY2040 deficit $2,303.8 billion (4.25% of GDP); public debt 116.0% of GDP in FY2040 and 113.5% in FY2056, against the goal of under 100% (`DEC-2026-12-03-01`). Nothing here moves a booked figure.
 
