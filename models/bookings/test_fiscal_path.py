@@ -199,6 +199,21 @@ class Frontier(unittest.TestCase):
         self.assertAlmostEqual(b[2039], 3.25); self.assertAlmostEqual(b[2040], 3.80)
 
 
+class TakeHomeRates(unittest.TestCase):
+    """Regression (Codex on #599): budget_scan.take_home(rates) sets the scenarios before take_home_vat.build(), so
+    two rate sets asked for in one process must each get their own results, never the first set's (a cache in build
+    that ignored the scenarios did that, and fiscal_path.take_home_curve could then raise a KeyError)."""
+
+    def test_two_rate_sets_in_one_process(self):
+        import budget_scan as S
+        a = S.take_home([2.25, 3.25])
+        b = S.take_home([4.45])
+        self.assertEqual(set(a), {'R = 2.25%', 'R = 3.25%'})
+        self.assertEqual(set(b), {'R = 4.45%'})
+        self.assertNotEqual(a['R = 3.25%']['workers'], b['R = 4.45%']['workers'])
+        self.assertEqual(S.take_home([3.25])['R = 3.25%'], a['R = 3.25%'])
+
+
 class Notes(unittest.TestCase):
     def test_notes_current(self):
         self.assertEqual(FP.OUT.read_text(), FP.markdown(FP.build()), 'run fiscal_path.py --write')

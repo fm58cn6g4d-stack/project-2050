@@ -29,7 +29,8 @@ sys.path.insert(0, HERE)
 import institutions as INST  # noqa: E402  (stage 3: layers D and E)
 import economy as ECON  # noqa: E402  (stage 4: layers F and G)
 import baaja as BAAJA  # noqa: E402  (0.9.0: BAAJA in the baseline under two capacity paths; a scenario layer)
-INPUT_FILES = [PARAMETERS, BUILD_PATHS, CBO_10YR, CBO_LT, IMMIGRATION] + INST.INPUT_FILES + ECON.INPUT_FILES + BAAJA.INPUT_FILES
+import demand_world as DW  # noqa: E402  (0.10.0: the energy model's demand-world build; a scenario layer)
+INPUT_FILES = [PARAMETERS, BUILD_PATHS, CBO_10YR, CBO_LT, IMMIGRATION] + INST.INPUT_FILES + ECON.INPUT_FILES + BAAJA.INPUT_FILES + DW.INPUT_FILES
 
 YEARS = list(range(2029, 2041))
 CASES = ('central', 'favourable', 'stress')
@@ -461,6 +462,7 @@ def run():
                          ceiling_pts={g: dict(low=p('ceiling_pts_' + g, 'none', 'low'), central=p('ceiling_pts_' + g, 'none'),
                                               high=p('ceiling_pts_' + g, 'none', 'high')) for g in GROUPS if any(l[2] == g for l in LINES)}),
         baaja_paths=BAAJA.run(),
+        demand_world=DW.run(sys.modules[__name__]),
         sharing_rule='every line gets the same share of what it asked for (weight 1), so a shortfall falls in proportion to demand; parameters.csv share_weight')
 
 
