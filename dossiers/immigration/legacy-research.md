@@ -31,7 +31,7 @@ A fourth tag, **model**, marks output of a legacy script. "Re-run" says what a 2
    - IMM-3 carries about $10 billion of asylum and refugee processing.
    - The capacity review's bottom-up need for that processing is about $5.4 billion: "IMM-3 is about double the bottom-up figure; the immigration owner may trim it" (`legacy/sources/capacity-recovery-other-agencies-review.md:199`).
    - The overlap of E11 and the USCIS line is "Unchecked" (`domain-capacity.md:149`).
-   - The $6 billion asylum reserve is "pending Espen" (`legacy/governing/project-2050-governing-decisions.md:239`).
+   - The $6 billion asylum reserve is "pending Espen" (`legacy/governing/project-2050-governing-decisions.md:239`). Answered by point 9 (`DEC-2026-11-12-07`).
 4. **The world-state facts were news-sourced.** The October 2026 border, detention, TPS, DACA and H-1B facts in `domain-immigration.md:21-30` cite news sites (Voz, Deseret, Latin Times, WJLA, Bloomberg Law, CDF Labor Law). Section 1 re-checks each one against primary or stronger sources and says where they differ.
 5. **The legacy noted that the 2025 law's enforcement money expires, but never checked the dates.** It says the multi-year funding "runs out before or around FY2029 (my reading; check the expiry dates)" (`domain-immigration.md:25`, open item 2 at `:180`). Whether detention savings can be booked turns on this. Section 1, part D, gives what the statute says.
 6. **Some legacy facts are the author's memory, not a source.** These are marked "my knowledge; not re-checked":
