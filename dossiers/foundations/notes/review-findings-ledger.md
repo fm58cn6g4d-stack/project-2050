@@ -1,19 +1,19 @@
 # Review findings ledger, and the workstreams
 
-Role: one list of every finding the project's reviews have raised, with its status and where it is handled, so that no review finding is lost (Espen, December 5: "i just don't want to lose these smaller fixes and edits that these valuable reviews turn up"). Status: current as of main at `2af20d1` (after #601), December 5, 2026; draft numbers and rows RF-539 to RF-542 added later that day. Written by the review-ledger worker `session_01UQzgBvjK1u65mSEHPw3S6s`. It decides nothing, books nothing and changes no figure. Later sessions update a row's status and "where handled" when they close it, and add rows for new reviews with the next free ID.
+Role: one list of every finding the project's reviews have raised, with its status and where it is handled, so that no review finding is lost (Espen, December 5: "i just don't want to lose these smaller fixes and edits that these valuable reviews turn up"). Status: current as of main at `2af20d1` (after #601), December 5, 2026. Written by the review-ledger worker `session_01UQzgBvjK1u65mSEHPw3S6s`. It decides nothing, books nothing and changes no figure. Later sessions update a row's status and "where handled" when they close it, and add rows for new reviews with the next free ID.
 
 ## Summary
 
 | Status | Rows |
 | --- | ---: |
-| done | 404 |
-| owed, small | 51 |
+| done | 406 |
+| owed, small | 52 |
 | owed, needs a booking | 19 |
 | owed, needs Espen | 7 |
-| owed, work item | 35 |
+| owed, work item | 36 |
 | deferred on purpose | 20 |
 | rejected | 6 |
-| **Total** | **542** |
+| **Total** | **546** |
 
 **The statuses.**
 - **done**: fixed, checked in the current file on main (not taken on a PR's word); the row cites the PR or commit.
@@ -28,13 +28,12 @@ Role: one list of every finding the project's reviews have raised, with its stat
 
 ### Owed items, by the dossier or file they touch
 
-**Plan-wide and process (the Fable reviews)** (18)
+**Plan-wide and process (the Fable reviews)** (17)
 - RF-009, small: `models/data/inputs/funds-ss-provisions.csv` labels SS-2 to SS-4 "proposal" and SS-5 "option", though decided
 - RF-010, needs a booking: Rebuild the tax-stack table (`notes/stack-2026-11-16.md`) on current law (S14, the 3.80% base rate)
 - RF-011, work item: A decision sheet should give each item's effect on the debt goal and the household tests, and separate accounting from commitments
 - RF-012, work item: Whether unused reconciliation instructions carry across Congresses, and the agency surge's Byrd status, are unverified
 - RF-015, needs a booking: The general fund is short in FY2035-39 with no booked fix
-- RF-017, needs Espen: How many headline figures rest on legacy estimates, some from before the 2025 tax law, is unmeasured
 - RF-026, work item: One-at-a-time merges, the three-shelf decision sheet, a shorter board and a rules-in-force page
 - RF-028, needs Espen: Record each session's cost at "done" to learn the cost per kind of PR
 - RF-033, small: `2-settlement.md` part 5 should point at the generated risk table; part 9's 114.5% and 110.2% are behind the whole-budget note
@@ -71,14 +70,13 @@ Role: one list of every finding the project's reviews have raised, with its stat
 - RF-452, small: The explorer clamps FAM-1's signed child-benefit change at zero, hiding about 4,010 units that lose the other-dependents credit, so its child-benefit…
 - RF-477, small: The household-learnings note's fiscal-context line is stale (flagged for the next edit)
 
-**Work** (7)
+**Work** (6)
 - RF-079, small: A library source block for the TANF memo's sources (`dossiers/work/memos/tanf-participation-rates.md`)
 - RF-164, work item: 2031 date rests on an unevidenced $20-40M-a-state systems grant; offer phased alternative
 - RF-172, small: Apprenticeship pays for the 55% who would start anyway: state the trade-off in one line
 - RF-179, work item: Spot-check EV-WRK-168, 189, 350, 396, 407, 409, 029, 032, 435, 450 against originals
 - RF-199, small: LAB-9 note still "by 2034"; LAB-18 note silent on 18.03/18.08; no LAB-3B row; COM-4, AI-4 notes empty
 - RF-200, work item: Work's agenda rows were never moved to L3 although the board says "L3 at #448" and the README says the re-check passed
-- RF-520, small: Status lines need updating once Espen's choice lands
 
 **The board and the decision log (the lead's)** (17)
 - RF-080, small: Fable 2b's small fix 10 (board trim) and the "value → missing" note
@@ -99,8 +97,9 @@ Role: one list of every finding the project's reviews have raised, with its stat
 - RF-528, small: "Merged December 4-5 … #583 to #595 (fourteen)" is thirteen PRs
 - RF-542, small: The board's question 0l omits the R24 step
 
-**Library** (1)
+**Library** (2)
 - RF-095, work item: CBO, JCT and Treasury first-year sources are not catalogued in `library/`
+- RF-544, small: CBO publication 60814, "An Analysis of the President's 2025 Budget" (October 2024), which the audit's G1 correction rests on, is not in the library
 
 **Immigration** (4)
 - RF-099, small: The proposed shared-rule-3 note needs its first sentence changed (long-term care narrows too)
@@ -138,7 +137,7 @@ Role: one list of every finding the project's reviews have raised, with its stat
 - RF-431, work item: Spot-check EV-SEC-600 to 673 against originals
 - RF-433, small: Board still lists the fixed afa_floor docstring nit
 
-**Models** (14)
+**Models** (15)
 - RF-445, small: The climate ledger text says the mixed case "retains only narrow GF headroom" while the table shows a large negative gap; the generator's template…
 - RF-448, work item: The Census birth file was compared against a pinned mirror only; the byte-for-byte check against the file Census serves is still outstanding
 - RF-455, small: HLT-1E's "$98.4B / $19.9B" (FY2030-31) is the input shape; the whole budget books $98.15B / $19.86B after scaling to the rounded $0.118T ledger…
@@ -153,14 +152,17 @@ Role: one list of every finding the project's reviews have raised, with its stat
 - RF-513, small: `goals.csv` leaves `passes` empty for B3, now a pass/fail goal
 - RF-534, small: The register sizes app-backed risks from the committed budget, not the rebuilt one `--budget` supplies (RSK-07's interest shock ignores a changed…
 - RF-541, small: The struck-through paid-leave words in `secure-floor/5-delivery.md` work around the delivery model's source-line test
+- RF-543, small: F2's escalation cannot see a second fifth or year going from ahead to behind once F2 already fails: the gate compares only the aggregate pass flag,…
 
-**Plan-wide** (6)
+**Plan-wide** (8)
 - RF-463, needs a booking: HUD's voucher BA includes advance appropriations and renewals; if +10% is booked, check the advance part doesn't shift spend-out into FY2030
 - RF-496, needs a booking: Restorations lose precision: the ledger keeps each bill to $1B, so RST-HS books $7.0B not $7.45B, LIHEAP $3.0B not $2.69B, SSBG $3.0B not $3.44B;…
 - RF-533, small: `size_source` for RSK-02 and RSK-04 cites the settlement's own gap as "part 4"; it is part 3 (`2-settlement.md:120`)
 - RF-536, work item: `dossiers/foundations/delivery-capacity/` has no evidence register; the research notes are the only record of the ceilings' sources
 - RF-539, needs Espen: `dossiers/foundations/delivery-capacity/irs-2030-launches.md` row 5 says the dividend's merge into the child benefit's monthly file already moved to…
 - RF-540, needs a booking: The care visa's estimate holds flat from FY2038 while the text says it rises after FY2040, so its +0.2 point of FY2056 debt is low, not central
+- RF-545, needs Espen: Memos M1-M4: which score a revenue row uses; what "do fewer things well" is made of; how the defense path is described and backed; long-term care's…
+- RF-546, work item: Long-term care is costed low against the two outside models
 
 **Foundations notes** (3)
 - RF-498, small: The Fable facts page is hand-written data; say it is not refreshed after the review
@@ -215,7 +217,7 @@ Role: one list of every finding the project's reviews have raised, with its stat
 | RF-014 | Item 2 | No cross-check that dossiers do not claim the same tax base, state money or workers twice | defect | done | Fable 1 part 6: state money counted once; workers shared across initiatives in MOD-delivery (`DEC-2026-12-03-10`); the top-end base goes with the stack rebuild above |
 | RF-015 | Item 3 | The general fund is short in FY2035-39 with no booked fix | design question | owed, needs a booking | `DEC-2026-12-01-17` sends it to R07-R17 (`DEC-2026-12-04-27`) |
 | RF-016 | Item 5 | The process is heavy | design question | done | Fable 2b (`DEC-2026-12-04-06`, `-14`); the fast check path (#591); one-at-a-time merges (`DEC-2026-12-05-04`) |
-| RF-017 | Item 7 | How many headline figures rest on legacy estimates, some from before the 2025 tax law, is unmeasured | design question | owed, needs Espen | The estimation-bias audit (`DEC-2026-12-03-09`, `-11`) has not started; Fable 2b advised it finish before R07-R17 is put to Espen, and the board's route now runs R07-R17 first. Fork: run the audit first, or after the packages |
+| RF-017 | Item 7 | How many headline figures rest on legacy estimates, some from before the 2025 tax law, is unmeasured | design question | done | The estimation-bias audit, #623 (`dossiers/foundations/notes/estimation-bias-audit.md`); its choices M1-M4 go to Espen (RF rows below) |
 
 ### Fable 2a: `fable-2a-workforce-design.md` and `fable-2a-dedicated-funds.md`
 
@@ -823,7 +825,7 @@ Role: one list of every finding the project's reviews have raised, with its stat
 | RF-517 | #586, [7425784843](https://github.com/fm58cn6g4d-stack/project-2050/pull/586#issuecomment-7425784843) (R2) | "six of them added 3.25 points" counts five bookings and one re-estimate (#561) | nit | owed, small | Draft #608, `claude/review-fixes-foundations-notes`. Evidence: `dossiers/foundations/notes/fable-open-review.md:22` |
 | RF-518 | #586, [7425784843](https://github.com/fm58cn6g4d-stack/project-2050/pull/586#issuecomment-7425784843) (R2) | Counts are as of before #578 and #581 (394 decisions, 46,000-character board); add an "as of" pointer | nit | owed, small | Draft #608, `claude/review-fixes-foundations-notes`. Evidence: `fable-open-review.md:3` has no "as of" |
 | RF-519 | #588, [r4807047152](https://github.com/fm58cn6g4d-stack/project-2050/pull/588#discussion_r4807047152) (Codex P2) | `gridStart` moved only curtailment; the builder's transmission ramp and spending did not follow it | defect | done | #595 (0.2.2): `models/tools/energy/engine/cfd-model.js:485, 573-574` |
-| RF-520 | #590, [7427224453](https://github.com/fm58cn6g4d-stack/project-2050/pull/590#issuecomment-7427224453) (R2) | Status lines need updating once Espen's choice lands | nit | owed, small | After the December 4 follow-ups PR, which writes TANF option C into the work dossier. Evidence: Fixed in the PR, but stale again since `DEC-2026-12-05-02` (#593) confirmed both additions: `dossiers/work/memos/tanf-participation-rates.md:3` and `dossiers/work/3-design.md:224` still say "for Espen to confirm" Fix: `tanf-participation-rates.md:3`: "as conforming changes found in review, **for Espen to confirm**." → "as conforming changes found in review; Espen confirmed both (`DEC-2026-12-05-02`)." `3-design.md:224`: "found in review, for Espen to confirm:" → "found in review, and confirmed by Espen (`DEC-2026-12-05-02`):" |
+| RF-520 | #590, [7427224453](https://github.com/fm58cn6g4d-stack/project-2050/pull/590#issuecomment-7427224453) (R2) | Status lines need updating once Espen's choice lands | nit | done | #604 (the December 4 follow-ups) rewrote both: the memo's status says Espen confirmed both changes (`DEC-2026-12-05-02`). |
 | RF-521 | #591, [7428030571](https://github.com/fm58cn6g4d-stack/project-2050/pull/591#issuecomment-7428030571) (R2) | A red `main-checks` run notifies no one; add a check to the lead's safety-net check-in | nit | owed, small | In flight: `claude/main-checks-alert` (merge line item 4). Evidence: Held branch `claude/main-checks-alert` (9b166f7; opens an issue when main's full checks fail), merge line item 4 in `charter/PROGRESS.md`; tier 3 |
 | RF-522 | #592, [7428325115](https://github.com/fm58cn6g4d-stack/project-2050/pull/592#issuecomment-7428325115) (R2) | DEM-1F's name in `agenda.csv` still says "by spring 2030" (already on the board's "Owed" list) | nit | owed, small | Draft #617, `claude/review-fixes-agenda`. Evidence: `agenda/agenda.csv:177` |
 | RF-523 | #592, [7428456911](https://github.com/fm58cn6g4d-stack/project-2050/pull/592#issuecomment-7428456911) (lead (on the board's "Owed" list)) | Never re-run a PR's checks for an old head after its branch is updated: the concurrency group cancels the current head's run | nit | owed, small | Draft #607, `claude/review-fixes-sessions-skill`. Evidence: `.github/workflows/pr-checks.yml:14-16` (`cancel-in-progress: true`); not written in `.claude/skills/sessions/SKILL.md` or `charter/STANDARDS.md`; on `charter/PROGRESS.md` "Owed" |
@@ -843,7 +845,7 @@ Role: one list of every finding the project's reviews have raised, with its stat
 
 | ID | Source | Finding | Size | Status | Where handled |
 | --- | --- | --- | --- | --- | --- |
-| RF-535 | The lead, December 5 (#604's notes) | `dossiers/clean-power/tools/build_provisions.py` fails on main with `KeyError: 'CLI-4R.01'` (its `VEHICLE` table has no row for memo 8 D's retrofit credit) | defect | owed, small | A code fix that books nothing; after #604 merges (#604 writes clean-power files) |
+| RF-535 | The lead, December 5 (#604's notes) | `dossiers/clean-power/tools/build_provisions.py` fails on main with `KeyError: 'CLI-4R.01'` (its `VEHICLE` table has no row for memo 8 D's retrofit credit) | defect | owed, small | Draft #625, `claude/review-fixes-clean-power-provisions` (also adds the CLI-4R agenda row the registry needs) |
 | RF-536 | MOD-delivery's author (`session_01UQzgBwTK82ZdaxQWFzMRvU`) | `dossiers/foundations/delivery-capacity/` has no evidence register; the research notes are the only record of the ceilings' sources | defect | owed, work item | With RF-503 (the ceilings' history as register entries) |
 | RF-537 | MOD-delivery's author | The hiring calendar and the change-load thresholds have no independent test against history | design question | deferred on purpose | Stated as known limits in `models/tools/delivery/MODEL-CARD.md`; not tasks |
 | RF-538 | MOD-delivery's December 4 sweep (17 items) | The sweep's findings, among them the immigration courts clearing the backlog by FY2036 | design question | done | `DEC-2026-12-04-15` to `-26` and `-32`; the courts' FY2036 date is marked at risk (`DEC-2026-12-04-25`) |
@@ -851,6 +853,10 @@ Role: one list of every finding the project's reviews have raised, with its stat
 | RF-540 | #604, same review | The care visa's estimate holds flat from FY2038 while the text says it rises after FY2040, so its +0.2 point of FY2056 debt is low, not central | nit | owed, needs a booking | Priced with the R07-R17 packages (the visa at 75,000, `DEC-2026-12-04-16`) |
 | RF-541 | #604, same review | The struck-through paid-leave words in `secure-floor/5-delivery.md` work around the delivery model's source-line test | nit | owed, small | Remove them when `models/tools/delivery/` `change_events.csv` is next updated |
 | RF-542 | #603 (the lead's note) | The board's question 0l omits the R24 step | nit | owed, small | The board (the lead's) |
+| RF-543 | #611, [Codex P2](https://github.com/fm58cn6g4d-stack/project-2050/pull/611#discussion_r4809282808) | F2's escalation cannot see a second fifth or year going from ahead to behind once F2 already fails: the gate compares only the aggregate pass flag, and the threshold is null | defect | owed, small | A model-and-gate change (tier 3): `models/tools/goal_cost.py` exports each crossing and the gate compares them; owed for the next gate PR. Until then the lead reports F2 changes to Espen by hand |
+| RF-544 | The estimation-bias audit (#623), via the lead | CBO publication 60814, "An Analysis of the President's 2025 Budget" (October 2024), which the audit's G1 correction rests on, is not in the library | nit | owed, small | Draft #624, `claude/review-fixes-library-cbo` (SRC-6213, fetched through Exa) |
+| RF-545 | The estimation-bias audit (#623), part 5 | Memos M1-M4: which score a revenue row uses; what "do fewer things well" is made of; how the defense path is described and backed; long-term care's cost exposure | design question | owed, needs Espen | They go to Espen with the R07-R17 packages (#605); the audit recommends A on each |
+| RF-546 | The estimation-bias audit (#623), M4 | Long-term care is costed low against the two outside models | defect | owed, work item | A risk-register row and a review trigger (the lead's, `dossiers/foundations/risk/`), per M4 A if Espen agrees |
 
 ## Part 2. Workstreams and recommendations
 
@@ -858,18 +864,18 @@ Role: every workstream and recommendation the project adopted or proposed from a
 
 | Status | Rows |
 | --- | ---: |
-| done | 47 |
+| done | 50 |
 | owed, work item | 35 |
 | owed, small | 31 |
 | deferred on purpose | 18 |
 | owed, needs a booking | 15 |
-| owed, needs Espen | 13 |
+| owed, needs Espen | 10 |
 | rejected | 3 |
 | **Total** | **162** |
 
 **The workstreams that most need picking up, ranked** (the review-ledger worker's judgment):
 1. **R24.3a, the interoperability contract** (WS rows for R24): never built, and the scenario app's full recompute (R24.4b), the ledger as the model's base (R24.5, option B, `DEC-2026-12-01-22`) and receipts by source (R24.6) all wait on it. This is most of the answer to "what happened to the scenario app, the budget model and the explorer". One Most capable session.
-2. **The estimation-bias audit** (`DEC-2026-12-03-09`): never run, no note on any branch. RSK-12, the app's indexed revenue, the stack rebuild and the "do fewer things well" list wait on it. Espen's fork: run it before choosing a debt package (Fable 2b's advice) or after (the board's order).
+2. **The estimation-bias audit's four choices** (#623, `estimation-bias-audit.md` part 5, memos M1-M4: which score a revenue row uses, the "do fewer things well" list, the defense path, long-term care's exposure): the audit ran on December 5; its memos go to Espen with the R07-R17 packages.
 3. **Item 7's candidates** (`DEC-2026-12-01-21`: price each beside G11): the R07-R17 draft (#605) prices only G11. Three may already be booked (gains at death in G6, carried interest in C38, like-kind exchanges in S10) and need confirming and closing; the rest need pricing in the packages.
 4. **Measuring the six outcome targets** (`DEC-2026-12-04-07`): only emissions and B3 are measured; child poverty in 2035 and the renters' share have nothing behind them, and the draft packages report none.
 5. **The scenario app's loose ends:** confirm it is published as an artifact (R24.4c; no link is recorded), and the Fable critique of the Opus draft that Fable 2b planned never ran.
@@ -899,7 +905,7 @@ Role: every workstream and recommendation the project adopted or proposed from a
 | WS-017 | R17 | The VAT rebate's response to income shocks and household size | owed, needs a booking | Not priced; inside R07-R17's scope | As R07 |
 | WS-018 | R18 | A compact decision batch and the Monday handoff | done | Superseded by the decision pages and the three-shelf sheet (`DEC-2026-12-04-06`, `-14`) | — |
 | WS-019 | R19 | Practitioner and affected-person scrutiny before public release | deferred on purpose | `DEC-2026-12-04-28` (outside-review packets held at Espen's word); H11 needs Espen's review (`DEC-2026-11-25-19`) | — |
-| WS-020 | R20 | A joint tax-stack, avoidance, legal and administrative review | owed, needs Espen | The stack table is pre-S14 (RF-010); the estimation-bias audit (`DEC-2026-12-03-09`) has not run. Fork: run the audit before R07-R17's packages go to Espen (Fable 2b's advice), or after | Decide the order; then one Fable or Opus session |
+| WS-020 | R20 | A joint tax-stack, avoidance, legal and administrative review | done | The estimation-bias audit, #623 (`DEC-2026-12-03-09`); the stack table itself is still pre-S14 (RF-010) | Espen answers the audit's memos M1-M4 with the R07-R17 packages |
 | WS-021 | R21 | A few measurable first-term outcomes | done | `DEC-2026-12-03-08`, `DEC-2026-12-04-07` (`charter/outcomes.md`) | Measuring them: see the outcome-target rows below |
 | WS-022 | R22 | The FY2029/FY2030 governing-budget bridge | owed, needs a booking | Steps 1-4 done and booked (#529, #530, #532, #535, #536, #543); open: G32 D is a placeholder "to be revisited with the R24 engine" (`DEC-2026-12-01-04`), the corporate fiscal-year filers (RF-094), MOV-29 and CAP-7S FY2029 cash (RF-068), the cross-Congress procedure (RF-067) | Revisit G32 with the app's recompute path (R24.4b); the rest in R07-R17's unbooked list |
 | WS-023 | R23 | Gross debt beside debt held by the public | owed, work item | Not started | One reconciliation of intragovernmental holdings (the trust funds are now the main driver) |
@@ -1010,7 +1016,7 @@ Role: every workstream and recommendation the project adopted or proposed from a
 | WS-113 | fable-review-brief Session 1 | Assessment | done | #564 |  |
 | WS-114 | fable-review-brief Session 2 | Design, then staged build | owed, small | Designs #566, #572; stages 1-3 #573, #579, #602; stages 4-5 in flight (rows above) | Merge line items 2-3 |
 | WS-115 | fable-review-brief lead prep | Facts page, sealed views, board fixes | done | #563 (facts page "frozen" note in flight, #608) |  |
-| WS-116 | fable-review-brief / DEC-12-03-11 | Estimation-bias audit as its own Fable session | owed, needs Espen | See D1 | See D1 |
+| WS-116 | fable-review-brief / DEC-12-03-11 | Estimation-bias audit as its own Fable session | done | #623 (`dossiers/foundations/notes/estimation-bias-audit.md`) | Espen answers memos M1-M4 with the #605 packages |
 | WS-117 | fable-energy-review Next 1 | Run MOD-delivery on the demand world | done | DEC-12-04-49; #597, #598; DEC-12-05-01, -03 |  |
 | WS-118 | fable-energy-review Next 2 | Berkeley Lab's June 2026 data-center update into library and register | owed, small | Library has only the Dec 2024 report (SRC-4406, SRC-4409) | Catalog entry + EV-CLP row |
 | WS-119 | fable-energy-review Next 3 | Source the interconnection-reform figures, then a lever | owed, work item | `energy-demand-response.md:126` unsourced; DEC-12-04-47 makes interconnection a goal | Find sources; then design the lever |
@@ -1057,7 +1063,7 @@ Role: every workstream and recommendation the project adopted or proposed from a
 
 | ID | Source | Workstream | Status | Where handled | Next step |
 | --- | --- | --- | --- | --- | --- |
-| WS-148 | DEC-12-03-09, -11 | Estimation-bias audit (its own Fable session; defense and health caps, $4.9T pre-2025 scores, inflation response) | owed, needs Espen | Never ran: no note on main or any branch. Waiting on it: RSK-12, the app's indexed revenue (DEC-12-04-11), #605's "do fewer things well" list, the stack rebuild. Fable 2b: finish before packages; board route runs R07-R17 first | Fork: run before Espen picks a package, or after |
+| WS-148 | DEC-12-03-09, -11 | Estimation-bias audit (its own Fable session; defense and health caps, $4.9T pre-2025 scores, inflation response) | done | #623 (`dossiers/foundations/notes/estimation-bias-audit.md`) | Espen answers memos M1-M4 with the #605 packages |
 | WS-149 | fable-2b-design line 5, part 6 "Later"; DEC-12-03-11 | Fable critique of the Opus scenario-app draft (#574) | owed, work item | Never ran: #574 has only the standing reviewer and Codex; Fable 2b archived; open questions in `scenario-app-v1.md` "For Fable 2b's critique" | Brief a Fable session before R24.4b starts |
 | WS-150 | DEC-12-03-11 | Fable critiques other Opus drafts (B3 memo, targets, #605 packages) | owed, needs Espen | None critiqued by Fable; only the app was named | Fork: Fable critique of #605 before Espen chooses, or not |
 | WS-151 | DEC-12-04-28 item 19 | Outside-review packets: health cost/financing, pass-through, states' payment | deferred on purpose | Decision says prepare them for Espen to keep; #603 owed list: "wait for later at Espen's word". None exist | Confirm the timing with Espen; then one session per packet |
