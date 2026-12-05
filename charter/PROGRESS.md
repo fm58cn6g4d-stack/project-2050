@@ -34,7 +34,7 @@ Outgoing lead: `session_01UQzgBtFxuPjroTM9A3Dphh`, December 4-5, at about 575,00
 5. The next decision round (see "Owed").
 
 #### Waiting on Espen
-- **The line-worker goal, resized on MOD-energy 0.2.3:** `DEC-2026-12-05-01` set about 30,000 above trend by 2036; the plan's own need is now about 45,000 (peak shortfall about 29,000 in 2036). Options: A, raise to about 45,000 by 2036 from 2029 (the outgoing lead's recommendation); B, keep 30,000 and plan on 72% in 2035 with the build at about 120 GW. Either clears the 70% plan figure (`-46`).
+- **The line-worker goal, resized on MOD-energy 0.2.3:** `DEC-2026-12-05-01` set about 30,000 above trend by 2036; the plan's own need is now about 45,000 (peak shortfall about 29,000 in 2036). Options: A, raise to about 45,000 by 2036 from 2029 (the outgoing lead's recommendation); B, keep 30,000 and accept that the model's central 2035 figure is 72% rather than 73%, with the build at about 120 GW in 2035. Either clears the 70% plan figure (`-46`); reaching the 75% goal needs line-worker training beyond the decided 30,000, not only early orders.
 
 #### Owed
 - **Next decision round (fast path):** Espen's answer on the line-worker goal; and Espen's December 5 process rule: "quick ones can jump the line when you feel it makes more sense, but i prefer not to force long processes to run again like that when theyre almost done".
