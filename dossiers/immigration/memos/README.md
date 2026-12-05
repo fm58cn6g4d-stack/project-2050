@@ -19,3 +19,12 @@ Fork 10's other items (codifying *Barbara*, denaturalization, the test) are poin
 **Decided** (`DEC-2026-11-12-07`): every row as recommended except memo 5, which Espen decided as part 1 **B with A's rules** (replace ICE, no new name, A's conduct rules and the 30,000 cap in statute) and part 2 **A with B's enforcement** (mandatory E-Verify, phased by size, starting on a passing check of the status programs no earlier than October 1 of the year after enactment, `DEC-2026-11-12-12`). The decided set costs about **+$0.18 trillion over FY2030-39 (range about −$0.06 to +$0.43 trillion) and about +$28.8 billion in FY2040** on the general fund (`../6-cost.md`, part 1).
 
 **The recommended set** on the general fund: about +$0.13 trillion over FY2030-39 (range about −$0.04 to +$0.31 trillion) and about +$19 billion in FY2040, against the legacy ledger's −$0.14 trillion, a scaled 2013 pattern from a different bill, not a score (`../3-design.md`, "IMM-1's score, re-derived"). Social Security's funds gain separately; the H-1B fee is retained; CRT-5 is scored with democratic renewal.
+
+## December 2026 follow-ups: options for Espen, not decided
+
+Asked for by Espen's December 4 decisions. Each books nothing until the R07-R17 debt packages (`DEC-2026-12-04-27`); every cost is a quick estimate.
+
+| Memo | Asked by | Recommended | Quick estimate |
+| --- | --- | --- | --- |
+| [8. Easing USCIS's load when filing opens](8-filing-window-capacity.md) | `DEC-2026-12-04-21` | **A1-A3 with B1**: a records-first fast lane, intake and biometrics shared with SSA, IRS, Rural Development and contractors, detailed non-enforcement officers; keep October 1, 2030 | about +$2B once (up to $4B gross) |
+| [9. A care-and-education visa stream for early educators](9-early-educator-stream.md) | `DEC-2026-12-04-39` | **B**: 25,000 a year, its own number beside the care route's 75,000 | about $1.7B in FY2035, $4.3B in FY2040 |
