@@ -1,0 +1,29 @@
+# The full checks on main after every merge. PRs that change only documents take the fast checks
+# (pr-checks.yml, .github/scripts/check_path.py); this run catches anything the fast path's choice missed, one
+# merge later. A failure here means main itself needs a fix: the next session reads the run log and repairs it.
+# The merge gate merges with GITHUB_TOKEN, which starts no push workflow; its jobs dispatch this one instead
+# (pr-checks.yml and agent-gate.yml, "Full checks on main after a gate merge"). Merges by hand trigger the push.
+name: Main checks
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: main-checks
+  cancel-in-progress: true   # the newest main includes every earlier merge
+jobs:
+  full-checks:
+    name: main-full-checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Tool versions
+        run: python3 --version && node --version
+      - name: Rebuild (dry run), drift check and tests
+        run: bash .github/scripts/run-checks.sh

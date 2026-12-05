@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Writes the generated tables of the delivery-capacity findings note from the committed results.
 
-Role: keeps `dossiers/foundations/delivery-capacity/findings.md`'s two tables (the real-resource calendar and the
-readings behind each verdict) equal to `results.json`. Status: exploratory. Standard library only.
+Role: keeps `dossiers/foundations/delivery-capacity/findings.md`'s three tables (the real-resource calendar, the
+two readings of the agency hiring test, and the readings behind each verdict) equal to `results.json`. Status: exploratory. Standard library only.
 
     python3 models/tools/delivery/findings_tables.py            # rewrites the blocks in findings.md
     python3 models/tools/delivery/findings_tables.py --check    # exit 1 if the note is stale
@@ -14,7 +14,8 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 NOTE = os.path.join(ROOT, 'dossiers', 'foundations', 'delivery-capacity', 'findings.md')
 RESULTS = os.path.join(HERE, 'results.json')
 MARK = {'calendar': ('<!-- generated:calendar:start -->', '<!-- generated:calendar:end -->'),
-        'readings': ('<!-- generated:readings:start -->', '<!-- generated:readings:end -->')}
+        'readings': ('<!-- generated:readings:start -->', '<!-- generated:readings:end -->'),
+        'agencies': ('<!-- generated:agencies:start -->', '<!-- generated:agencies:end -->')}
 YEARS = [str(y) for y in range(2029, 2041)]
 
 
@@ -69,10 +70,26 @@ def readings(r):
     return '\n'.join(out)
 
 
+def agencies(r):
+    """Both readings of each agency's hiring record, side by side (the review of #577)."""
+    def reached(x):
+        return f"FY{x}" if isinstance(x, int) else x
+    out = ['| Agency (staff, September 2026; added by) | Record read as a percentage of its size | Record read as staff added a year | The two readings |',
+           '| --- | --- | --- | --- |']
+    for a in r['institutions']['hiring']['agencies'].values():
+        c = a['cases']['central']
+        n = c['by_number']
+        out.append(f"| {a['agency']} ({a['base_staff']:,.0f}; +{c['added']:,.0f} by FY{a['due_fy']}) "
+                   f"| {a['status']}: needs {c['growth_needed_pct']:.1f}% a year, record {c['record_pct']:.1f}%; reached {reached(c['reached_fy'])} "
+                   f"| {a['status_by_number']}: needs {n['needed_a_year']:,.0f} a year, record {n['record_a_year']:,.0f}; reached {reached(n['reached_fy'])} "
+                   f"| {a['readings_agree']} |")
+    return '\n'.join(out)
+
+
 def blocks():
     with open(RESULTS, encoding='utf-8') as fh:
         r = json.load(fh)
-    return {'calendar': calendar(r), 'readings': readings(r)}
+    return {'calendar': calendar(r), 'readings': readings(r), 'agencies': agencies(r)}
 
 
 def apply(text):
