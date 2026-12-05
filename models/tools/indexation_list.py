@@ -30,8 +30,11 @@ ROOT = Path(__file__).resolve().parents[2]
 CSV_OUT = 'dossiers/foundations/risk/indexation-list.csv'
 PAGE_OUT = 'dossiers/foundations/risk/indexation-list.md'
 COLUMNS = ['provision', 'dossier', 'amount', 'scale', 'class', 'sentence']
-AMOUNT = re.compile(r'\$\d[\d,]*(?:\.\d+)?(?:\s?(?:million|billion|trillion)\b|[MBT]\b)?')
+# a range such as "$1.5-3 billion" is one amount, so its shared magnitude is kept
+AMOUNT = re.compile(r'\$\d[\d,]*(?:\.\d+)?(?:[-–]\d[\d,]*(?:\.\d+)?)?(?:\s?(?:million|billion|trillion)\b|[MBT]\b)?')
 BIG = re.compile(r'(million|billion|trillion|[MBT])$')
+LEAD = re.compile(r'\$(\d[\d,]*(?:\.\d+)?)')
+TOTAL_FROM = 1_000_000  # an amount written in full ("$80,971,000,000") is a total from a million up
 INDEXED = re.compile(r'\b(index(?:ed|ing|ation)?|adjusted (?:each year |annually )?for (?:inflation|prices)|CPI|chained|'
                      r'cost-of-living|rises? with (?:prices|wages|inflation)|grows? with (?:prices|wages|inflation)|'
                      r'in (?:19|20)\d\d dollars|real terms)\b', re.I)
@@ -55,13 +58,20 @@ def classify(sentence, start):
     return cls
 
 
+def scale(amt):
+    """Amounts in millions and up are totals, whether written with a magnitude word or in full."""
+    if BIG.search(amt) or float(LEAD.match(amt).group(1).replace(',', '')) >= TOTAL_FROM:
+        return 'appropriation or total'
+    return 'per person or threshold'
+
+
 def rows_for(provision, dossier):
     out = []
     for s in sentences(provision.get('parameters')):
         for m in AMOUNT.finditer(s):
             amt = m.group(0)
             out.append({'provision': provision['id'], 'dossier': dossier, 'amount': amt,
-                        'scale': 'appropriation or total' if BIG.search(amt) else 'per person or threshold',
+                        'scale': scale(amt),
                         'class': classify(s, m.start()), 'sentence': s if len(s) <= 300 else s[:297] + '...'})
     return out
 

@@ -29,6 +29,15 @@ class Reading(unittest.TestCase):
         got = classes('The fund gets $2.5 billion a year and pays $400 a household; the program costs $105.8B.')
         self.assertEqual([s for _, _, s in got], ['appropriation or total', 'per person or threshold', 'appropriation or total'])
 
+    def test_a_range_keeps_its_shared_magnitude(self):
+        got = classes('About $1.5-3 billion a year, and $0.14-0.26 billion for the rest.')
+        self.assertEqual([(a, s) for a, _, s in got], [('$1.5-3 billion', 'appropriation or total'),
+                                                       ('$0.14-0.26 billion', 'appropriation or total')])
+
+    def test_amounts_written_in_full_are_classed_by_size(self):
+        got = classes('Obligations are limited to $80,971,000,000 in 2030; the fee is $1,250.')
+        self.assertEqual([s for _, _, s in got], ['appropriation or total', 'per person or threshold'])
+
     def test_no_text_no_rows(self):
         self.assertEqual(X.rows_for({'id': 'T-1.02'}, 'toy'), [])
 

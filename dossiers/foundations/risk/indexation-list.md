@@ -6,21 +6,21 @@ Role: every dollar amount in the specified provisions and whether its text ties 
 
 | | Indexed | Not indexed | Not stated | All |
 | --- | ---: | ---: | ---: | ---: |
-| Amounts per person, and thresholds | 65 | 11 | 213 | 289 |
-| Appropriations and totals (millions and up) | 22 | 0 | 603 | 625 |
+| Amounts per person, and thresholds | 54 | 11 | 128 | 193 |
+| Appropriations and totals (millions and up) | 33 | 0 | 688 | 721 |
 
 ## By dossier: amounts per person, and thresholds
 
 | Dossier | Indexed | Not indexed | Not stated |
 | --- | ---: | ---: | ---: |
-| agenda/transportation | 4 | 0 | 49 |
-| care | 5 | 0 | 9 |
-| clean-power | 1 | 3 | 16 |
-| foundations/democratic-renewal | 8 | 0 | 28 |
+| agenda/transportation | 4 | 0 | 17 |
+| care | 3 | 0 | 4 |
+| clean-power | 1 | 3 | 11 |
+| foundations/democratic-renewal | 0 | 0 | 13 |
 | home | 1 | 0 | 9 |
-| immigration | 7 | 0 | 3 |
-| secure-floor | 26 | 7 | 14 |
-| work | 13 | 1 | 85 |
+| immigration | 6 | 0 | 2 |
+| secure-floor | 26 | 7 | 11 |
+| work | 13 | 1 | 61 |
 
 ## Said to be fixed
 
@@ -42,40 +42,23 @@ Amounts per person and thresholds whose text says they are not indexed. Each one
 
 ## Not stated: the list to review
 
-92 provisions carry an amount per person or a threshold with no word on indexing in its sentence. Some are indexed elsewhere in the provision or by the law they amend; the review settles each.
+53 provisions carry an amount per person or a threshold with no word on indexing in its sentence. Some are indexed elsewhere in the provision or by the law they amend; the review settles each.
 
 | Provision | Amounts |
 | --- | --- |
-| `CAP-1.01` | $1.5 |
 | `CAP-7.05` | $17 |
 | `CLI-11.02` | $114,000 |
 | `CLI-11.03` | $20,000 |
 | `CLI-2A.01` | $120, $405, $486, $133,, $439, $492 |
-| `CLI-3A.02` | $20 |
-| `CLI-7C.01` | $75 |
-| `CLI-7K.01` | $3, $1.5, $1.9 |
-| `CRT-1.01` | $0.4 |
-| `CRT-5.09` | $3 |
-| `DEM-1.07` | $0.85, $0.30, $0.55, $0.14, $0.02, $5.50 |
-| `DEM-11.01` | $1 |
-| `DEM-11.02` | $100, $1 |
-| `DEM-11.03` | $0.2 |
-| `DEM-17.01` | $0.02 |
-| `DEM-3.01` | $0.01 |
-| `DEM-5.01` | $5, $25 |
+| `DEM-1.07` | $0.85-1.50, $0.30-0.70, $0.55-0.82, $5.50 |
 | `FAM-1.01` | $2,200 |
-| `FAM-1.02` | $4 |
 | `FAM-1.03` | $2,500 |
 | `FAM-1.06` | $1,000 |
-| `FAM-1.11` | $500, $5, $500, |
+| `FAM-1.11` | $500, $500, |
 | `FAM-3.04` | $60,000, $180, $330 |
 | `HLT-10.01` | $20 |
-| `HLT-10.06` | $1 |
-| `HLT-10.07` | $0.5 |
-| `HLT-11.04` | $1 |
 | `HLT-2.01` | $5,000 |
 | `HLT-7.06` | $1,000 |
-| `HLT-8.01` | $3, $200 |
 | `HLT-9.03` | $35 |
 | `HOU-10.01` | $20,000, $25,000,, $30,000 |
 | `HOU-12.01` | $25,000, $15,000 |
@@ -84,57 +67,35 @@ Amounts per person and thresholds whose text says they are not indexed. Each one
 | `HOU-2D.02` | $0.50 |
 | `HOU-2D.03` | $9 |
 | `IMM-3.06` | $100, $550 |
-| `IMM-6.01` | $17 |
-| `INC-3.03` | $15 |
 | `INT-1.04` | $200 |
 | `INT-14.02` | $350,, $150 |
 | `INT-15.01` | $50,000, |
-| `INT-5.01` | $200, $25, $175, $4 |
+| `INT-5.01` | $200, $25, $175 |
 | `INT-6.01` | $5,000 |
 | `LAB-11.01` | $1,000, $1,500, $25 |
 | `LAB-11.05` | $7,000, $13,000, $19,000, $25,000, $13,000,, $42, $46,, $49 and more |
-| `LAB-11.06` | $100 |
-| `LAB-11.09` | $1, $20 |
-| `LAB-12.02` | $1,128, $1,310 |
+| `LAB-12.02` | $1,128, $1,310-1,370 |
 | `LAB-13.01` | $1,000 |
-| `LAB-18.02` | $10,000, $32, $24, $4, $2, $0.02 |
+| `LAB-18.02` | $10,000, $32, $24, $4 |
 | `LAB-18.08` | $100, |
-| `LAB-19.01` | $0.2 |
-| `LAB-19.03` | $20 |
 | `LAB-19.05` | $0 |
 | `LAB-2.01` | $50,000, $100,000 |
-| `LAB-2.05` | $0.10, $256,000, $1.0, $10 |
+| `LAB-2.05` | $256,000 |
 | `LAB-4.01` | $9.50, $11.00, $12.50, $14.00, $15.50, $17.00, $17, $35,360 |
 | `LAB-4.02` | $0.05, $24.51, $17.60 |
 | `LAB-4.06` | $4.25 |
 | `LAB-4.07` | $2.13, $3.20, $17.60 |
 | `LAB-4.08` | $5.00 |
-| `LAB-4.09` | $1, $0.2 |
 | `LAB-4.10` | $1.00, $12.09, $16.02, $19.42, $9.97, $15.00, $17.00, $14.50 and more |
-| `LAB-5.01` | $20,000, $0.02, $0.8 |
-| `LAB-7.01` | $0.3 |
-| `LAB-8.01` | $4, $0.04, $5,171 |
-| `LAB-8.07` | $1 |
+| `LAB-5.01` | $20,000 |
+| `LAB-8.01` | $5,171 |
 | `LAB-9.01` | $32,600, $25,200 |
-| `LAB-9.03` | $35,000, $1.8 |
-| `LAB-9.06` | $0.04, $7 |
+| `LAB-9.03` | $35,000-45,000 |
 | `MOV-29.01` | $4.00 |
-| `MOV-29.03` | $750,000,000, $25,000,000, $77, $141,, $221,, $267, $427, $126 |
-| `MOV-29.06` | $35, $60 |
+| `MOV-29.03` | $77, $141,, $221,, $267, $427, $126 |
 | `MOV-30.01` | $3,400, $550 |
 | `MOV-30.03` | $4, $2, $12, $0.40, $16 |
-| `MOV-31.06` | $25,000,000,000, $19,250,000,000, $0 |
-| `MOV-31.08` | $25,000,000,000 |
-| `MOV-31.20` | $80,971,000,000, $84,995,000,000, $89,070,000,000, $93,197,000,000, $97,377,000,000 |
-| `MOV-31.22` | $2,050,000,000,, $4,101,000,000,, $6,154,000,000,, $8,208,000,000, $10,263,000,000,, $500,000,000, $45, $20 |
-| `MOV-31.24` | $100,000,000 |
-| `MOV-31.27` | $1,230,000,000, $2,050,000,000 |
-| `MOV-31.30` | $500,000,000 |
-| `MOV-31.50` | $190,920,000,000 |
-| `MOV-31.63` | $1,000,000,000, $14,000,000,000, $19,250,000,000, |
-| `MOV-31.65` | $46 |
-| `MOV-31.66` | $300,000,000 |
+| `MOV-31.06` | $0 |
 | `MOV-31.69` | $25,000 |
-| `MOV-31.71` | $60 |
 | `REV-C1A.01` | $25, $46, $150 |
 | `SS-5.01` | $200,000, $250,000 |
