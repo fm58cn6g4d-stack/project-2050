@@ -441,6 +441,7 @@ def main():
     ap.add_argument('--rules', type=Path, help='a freshly rebuilt debt-rules-of-thumb.csv')
     ap.add_argument('--budget', type=Path, help='a freshly rebuilt whole-federal-budget.csv')
     ap.add_argument('--audit', type=Path, help='a freshly rebuilt recovery-budget-audit.csv (for the app\'s what-if cases)')
+    ap.add_argument('--recovery', type=Path, help='a freshly rebuilt recovery-budget.json (for the goal tests)')
     a = ap.parse_args()
     rows, a2rows = register(), a2_map()
     cases = app_cases(a.budget, a.audit) if (a.out or a.screen_out) else None
@@ -454,10 +455,11 @@ def main():
     budget_text = a.budget.read_text(encoding='utf-8') if a.budget else G.read(G.BUDGET)
     now = G.booked(budget_text)
     sz = sizes(rows, rules, G.read(PATHS), cases)
-    text = page(rows, a2rows, sz, now, G.tests(), G.read(G.TAKE_HOME))
+    goal_tests = G.tests(recovery=a.recovery.read_text(encoding='utf-8') if a.recovery else None)
+    text = page(rows, a2rows, sz, now, goal_tests, G.read(G.TAKE_HOME))
     if a.screen_out:
         import state_of_plan as S
-        a.screen_out.write_text(S.page(now, S.current_law(budget_text), G.tests(), G.account(G.read(G.ACCOUNT)),
+        a.screen_out.write_text(S.page(now, S.current_law(budget_text), goal_tests, G.account(G.read(G.ACCOUNT)),
                                        rows, sz, rules), encoding='utf-8')
     if a.out:
         a.out.write_text(text, encoding='utf-8')

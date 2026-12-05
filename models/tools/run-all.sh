@@ -166,7 +166,7 @@ python3 "$TOOLS"/test_indexation_list.py 2>&1 | tail -1
 python3 "$TOOLS"/indexation_list.py --csv "$BUILD/indexation-list.csv" --page "$BUILD/indexation-list.md"
 echo "== 8h4. whole-plan risk register (Fable 2b stage 3): the register's checks, then the page, sized from the scenario app's cases and the debt rules of thumb"
 python3 "$TOOLS"/test_risk_register.py 2>&1 | tail -1
-P2050_LEDGER_DIR="$BUILD/accounts" python3 "$TOOLS"/risk_register.py --out "$BUILD/risk-register.md" --screen-out "$BUILD/state-of-the-plan.md" --rules "$BUILD/debt-rules-of-thumb.csv" --budget "$BUILD/whole-federal-budget.csv" --audit "$BUILD/recovery-budget-audit.csv"
+P2050_LEDGER_DIR="$BUILD/accounts" python3 "$TOOLS"/risk_register.py --out "$BUILD/risk-register.md" --screen-out "$BUILD/state-of-the-plan.md" --rules "$BUILD/debt-rules-of-thumb.csv" --budget "$BUILD/whole-federal-budget.csv" --audit "$BUILD/recovery-budget-audit.csv" --recovery "$BUILD/recovery-budget.json"
 
 OUT=(
   'climate-ledger-integration.md|legacy/sources/climate-ledger-integration.md'
