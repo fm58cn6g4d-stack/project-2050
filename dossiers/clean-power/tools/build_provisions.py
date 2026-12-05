@@ -25,6 +25,10 @@ VEHICLE = {
     **{i: [FLOOR] for i in ["CLI-3A.01", "CLI-3A.02", "CLI-3A.03", "CLI-3A.04", "CLI-4A.01", "CLI-4E.01", "CLI-4H.01",
                             "CLI-14.01", "CLI-14.02", "CLI-6A.01", "CLI-6A.02", "CLI-6A.03", "CLI-10.03", "CLI-9.02",
                             "CLI-7.01", "CLI-8.01", "CLI-11.01", "CLI-11.08"]},
+    # memo 8 D: the compliance rule rides the standard's act, the 45Q retrofit credit the credits' reconciliation act
+    "CLI-4R.01": [FLOOR, R2],
+    "CLI-14.03": [("FLOOR", "authorizing",
+                   "the clean power and climate act (regular order); the orders and training money with the R07-R17 packages")],
 }
 COST = {"REV": "6-cost.md, part 1 (memo 1 B)", "CLI-2": "6-cost.md, part 1 (the dividend's own channel)",
         "CLI-1": "6-cost.md, part 1 (credits, as booked)", "CLI-9": "6-cost.md, part 1 (credits and industry, as booked)",
