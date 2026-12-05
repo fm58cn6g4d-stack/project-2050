@@ -7,13 +7,13 @@ Role: one list of every finding the project's reviews have raised, with its stat
 | Status | Rows |
 | --- | ---: |
 | done | 406 |
-| owed, small | 52 |
+| owed, small | 53 |
 | owed, needs a booking | 19 |
-| owed, needs Espen | 7 |
-| owed, work item | 36 |
+| owed, needs Espen | 8 |
+| owed, work item | 37 |
 | deferred on purpose | 20 |
 | rejected | 6 |
-| **Total** | **546** |
+| **Total** | **549** |
 
 **The statuses.**
 - **done**: fixed, checked in the current file on main (not taken on a PR's word); the row cites the PR or commit.
@@ -154,7 +154,7 @@ Role: one list of every finding the project's reviews have raised, with its stat
 - RF-541, small: The struck-through paid-leave words in `secure-floor/5-delivery.md` work around the delivery model's source-line test
 - RF-543, small: F2's escalation cannot see a second fifth or year going from ahead to behind once F2 already fails: the gate compares only the aggregate pass flag,…
 
-**Plan-wide** (8)
+**Plan-wide** (11)
 - RF-463, needs a booking: HUD's voucher BA includes advance appropriations and renewals; if +10% is booked, check the advance part doesn't shift spend-out into FY2030
 - RF-496, needs a booking: Restorations lose precision: the ledger keeps each bill to $1B, so RST-HS books $7.0B not $7.45B, LIHEAP $3.0B not $2.69B, SSBG $3.0B not $3.44B;…
 - RF-533, small: `size_source` for RSK-02 and RSK-04 cites the settlement's own gap as "part 4"; it is part 3 (`2-settlement.md:120`)
@@ -163,6 +163,9 @@ Role: one list of every finding the project's reviews have raised, with its stat
 - RF-540, needs a booking: The care visa's estimate holds flat from FY2038 while the text says it rises after FY2040, so its +0.2 point of FY2056 debt is low, not central
 - RF-545, needs Espen: Memos M1-M4: which score a revenue row uses; what "do fewer things well" is made of; how the defense path is described and backed; long-term care's…
 - RF-546, work item: Long-term care is costed low against the two outside models
+- RF-547, small: Clean heat: how the standard's "share of sales" is measured is not written down
+- RF-548, work item: Evidence entries still needed: Washington's paid leave claims mix; HUD's and Rural Development's FY2025-26 administrative accounts (HUD's…
+- RF-549, needs Espen: Memo 8's A2 asks SSA and the IRS to lend intake capacity in 2030-31; the loan is not sized against the IRS note (`irs-2030-launches.md`) or the…
 
 **Foundations notes** (3)
 - RF-498, small: The Fable facts page is hand-written data; say it is not refreshed after the review
@@ -845,7 +848,7 @@ Role: one list of every finding the project's reviews have raised, with its stat
 
 | ID | Source | Finding | Size | Status | Where handled |
 | --- | --- | --- | --- | --- | --- |
-| RF-535 | The lead, December 5 (#604's notes) | `dossiers/clean-power/tools/build_provisions.py` fails on main with `KeyError: 'CLI-4R.01'` (its `VEHICLE` table has no row for memo 8 D's retrofit credit) | defect | owed, small | Draft #625, `claude/review-fixes-clean-power-provisions` (also adds the CLI-4R agenda row the registry needs) |
+| RF-535 | The lead, December 5 (#604's notes) | `dossiers/clean-power/tools/build_provisions.py` fails on main with `KeyError: 'CLI-4R.01'` (its `VEHICLE` table has no row for memo 8 D's retrofit credit) | defect | owed, small | #625, `claude/review-fixes-clean-power-provisions` (also adds the CLI-4R agenda row the registry needs) |
 | RF-536 | MOD-delivery's author (`session_01UQzgBwTK82ZdaxQWFzMRvU`) | `dossiers/foundations/delivery-capacity/` has no evidence register; the research notes are the only record of the ceilings' sources | defect | owed, work item | With RF-503 (the ceilings' history as register entries) |
 | RF-537 | MOD-delivery's author | The hiring calendar and the change-load thresholds have no independent test against history | design question | deferred on purpose | Stated as known limits in `models/tools/delivery/MODEL-CARD.md`; not tasks |
 | RF-538 | MOD-delivery's December 4 sweep (17 items) | The sweep's findings, among them the immigration courts clearing the backlog by FY2036 | design question | done | `DEC-2026-12-04-15` to `-26` and `-32`; the courts' FY2036 date is marked at risk (`DEC-2026-12-04-25`) |
@@ -854,9 +857,12 @@ Role: one list of every finding the project's reviews have raised, with its stat
 | RF-541 | #604, same review | The struck-through paid-leave words in `secure-floor/5-delivery.md` work around the delivery model's source-line test | nit | owed, small | Remove them when `models/tools/delivery/` `change_events.csv` is next updated |
 | RF-542 | #603 (the lead's note) | The board's question 0l omits the R24 step | nit | owed, small | The board (the lead's) |
 | RF-543 | #611, [Codex P2](https://github.com/fm58cn6g4d-stack/project-2050/pull/611#discussion_r4809282808) | F2's escalation cannot see a second fifth or year going from ahead to behind once F2 already fails: the gate compares only the aggregate pass flag, and the threshold is null | defect | owed, small | A model-and-gate change (tier 3): `models/tools/goal_cost.py` exports each crossing and the gate compares them; owed for the next gate PR. Until then the lead reports F2 changes to Espen by hand |
-| RF-544 | The estimation-bias audit (#623), via the lead | CBO publication 60814, "An Analysis of the President's 2025 Budget" (October 2024), which the audit's G1 correction rests on, is not in the library | nit | owed, small | Draft #624, `claude/review-fixes-library-cbo` (fetched through Exa) |
-| RF-545 | The estimation-bias audit (#623), part 5 | Memos M1-M4: which score a revenue row uses; what "do fewer things well" is made of; how the defense path is described and backed; long-term care's cost exposure | design question | owed, needs Espen | They go to Espen with the R07-R17 packages (#605); the audit recommends A on each |
+| RF-544 | The estimation-bias audit (#623), via the lead | CBO publication 60814, "An Analysis of the President's 2025 Budget" (October 2024), which the audit's G1 correction rests on, is not in the library | nit | owed, small | #624, `claude/review-fixes-library-cbo` (fetched through Exa) |
+| RF-545 | The estimation-bias audit (#623), part 5 | Memos M1-M4: which score a revenue row uses; what "do fewer things well" is made of; how the defense path is described and backed; long-term care's cost exposure | design question | owed, needs Espen | They go to Espen with the R07-R17 packages (#605) and are on Espen's December 5 decision page ([questions 1-19](https://claude.ai/artifact/KZXzmacp8GVffznf4hrRix)); the audit recommends A on each |
 | RF-546 | The estimation-bias audit (#623), M4 | Long-term care is costed low against the two outside models | defect | owed, work item | A risk-register row and a review trigger (the lead's, `dossiers/foundations/risk/`), per M4 A if Espen agrees |
+| RF-547 | #606, "Open points found while drafting" (via the lead) | Clean heat: how the standard's "share of sales" is measured is not written down | defect | owed, small | Section 4 of the clean heat dossier settles it after Espen answers memo 10 |
+| RF-548 | #606, same list | Evidence entries still needed: Washington's paid leave claims mix; HUD's and Rural Development's FY2025-26 administrative accounts (HUD's justification is an upload under the HUD rule); AHRI shipment data and the BLS heating-technician count; CMS's 2024 rule tables 25-26 as an EV-CAR entry; USCIS's contracted share of intake and biometrics | defect | owed, work item | The owning dossiers' evidence registers; HUD's justification waits on Espen's upload |
+| RF-549 | #606, same list | Memo 8's A2 asks SSA and the IRS to lend intake capacity in 2030-31; the loan is not sized against the IRS note (`irs-2030-launches.md`) or the paid-leave roll-out | design question | owed, needs Espen | Sized after Espen answers memo 8 |
 
 ## Part 2. Workstreams and recommendations
 
