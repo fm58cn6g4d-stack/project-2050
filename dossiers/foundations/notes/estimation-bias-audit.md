@@ -120,7 +120,7 @@ G3's JCT score is also lower ($191B against Treasury's $246B), but G3 and G9 tog
 
 ### 3.6 Inflation: how costs, revenue and interest respond
 
-**Where:** `models/tools/budget/assumptions.md` (ASM-CPI-PATH, ASM-RATE-*, ASM-PROF-*); `fair-financing/review-milestone.md` B-1; the indexation list (`claude/fable-2b-indexation`); RSK-07, RSK-10 to RSK-12.
+**Where:** `models/tools/budget/assumptions.md` (ASM-CPI-PATH, ASM-RATE-NOFEEDBACK, ASM-PROF-REVENUE, ASM-PROF-HEALTH); `fair-financing/review-milestone.md` B-1; the indexation list (`claude/fable-2b-indexation`); RSK-07, RSK-10 to RSK-12.
 
 **What the model does today (helper, spot-checked).** Everything is nominal on CBO's February 2026 path: prices about 2.0% (GDP index) and 2.3% (CPI), nominal growth 3.5-3.8%, average interest on the debt rising from 3.8% to 4.2%. No line responds to a different price path. The scenario app's "higher inflation, higher interest" case changes interest only.
 
