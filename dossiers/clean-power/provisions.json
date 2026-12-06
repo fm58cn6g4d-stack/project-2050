@@ -227,7 +227,7 @@
    "DEC-2026-11-13-06",
    "DEC-2026-11-13-07"
   ],
-  "parameters": "The fee's receipts go to a Climate Dividend account with a permanent, indefinite appropriation and Treasury's standing disbursement authority, so a lapse in appropriations or a later Congress cannot stop a payment without changing the law. **The first payment is a one-time payment, made the way the 2020-21 economic impact payments were** [EV-CLP-056]: to filers from their latest return, and automatically to Social Security, SSI, VA and Railroad Retirement beneficiaries from those agencies' payment records, in the calendar quarter before the price begins, from an advance repaid from the account's receipts within the year. From the child benefit's first monthly payment (no later than July 2030, FAM-1.07) the dividend moves to the shared rail (CLI-2A.02). **The price begins on the first calendar quarter that starts at least six months after enactment and after the first dividend is paid** (working choice): on the working timeline, R2 by about January 2030, so the price begins July 1, 2030 and the first dividend goes out in April-June 2030",
+  "parameters": "The fee's receipts go to a Climate Dividend account with a permanent, indefinite appropriation and Treasury's standing disbursement authority, so a lapse in appropriations or a later Congress cannot stop a payment without changing the law. **The first payment is a one-time payment, made the way the 2020-21 economic impact payments were** [EV-CLP-056]: to filers from their latest return, and automatically to Social Security, SSI, VA and Railroad Retirement beneficiaries from those agencies' payment records, in the calendar quarter before the price begins, from an advance repaid from the account's receipts within the year. From the child benefit's first monthly payment (from enactment in 2029, FAM-1.07, `DEC-2026-12-04-32`) the dividend moves to the shared rail (CLI-2A.02). **The price begins on the first calendar quarter that starts at least six months after enactment and after the first dividend is paid** (working choice): on the working timeline, R2 by about January 2030, so the price begins July 1, 2030 and the first dividend goes out in April-June 2030",
   "eligibility": "",
   "vehicle": [
    {
@@ -497,11 +497,11 @@
   "id": "CLI-3A.02",
   "title": "The capped payment, and where it goes",
   "agenda": "CLI-3A",
-  "status": "decided, memo 3 part 1 B",
+  "status": "decided, memo 3 part 1 B; where it goes, `DEC-2026-11-14-02`, amending memo 9 B",
   "decisions": [
    "DEC-2026-11-13-06"
   ],
-  "parameters": "A supplier short of credits pays an alternative compliance payment per missing megawatt-hour, capped at $40 in 2025 dollars, indexed to prices (working choice, the carbon model's figure). Treasury collects the payments, and they go to the bill credit (CLI-5H.01) for as long as they are paid: first to bill protection (CLI-5L.01) while it runs, then to the credit itself, so none is stranded when bill protection ends. On the energy model's run of the decided set (MOD-energy, `models/tools/energy/results.md`), the clean share is 73% in 2035, 87% in 2040 and 92% in 2045, limited by grid access, not price, so suppliers pay about **$0.16 trillion over FY2030-39 and about $41 billion in FY2040**, then $20-36 billion a year to 2050 ($0.07 trillion and $21 billion if the permitting package passes; `6-cost.md`, part 2). They are a charge on electricity bills, returned to lower- and moderate-income households",
+  "parameters": "A supplier short of credits pays an alternative compliance payment per missing megawatt-hour, capped at $40 in 2025 dollars, indexed to prices (working choice, the carbon model's figure). Treasury collects the payments as **general-fund receipts**; they fund no separate account or pay-out (`DEC-2026-11-14-02`). Grid build-out is paid from the general fund through the second tranche and the standby builder (CLI-10.01, CLI-10.03), which can be enlarged if ready-to-build need appears; a grid account funded by the payments was weighed and set aside for now (memo 9). On the energy model's run of the decided set (MOD-energy, `models/tools/energy/results.md`), the clean share is 73% in 2035, 87% in 2040 and 92% in 2045, limited by grid access, not price, so suppliers pay about **$0.16 trillion over FY2030-39 and about $41 billion in FY2040**, then $20-36 billion a year to 2050 ($0.07 trillion and $21 billion if the permitting package passes; `6-cost.md`, part 2). They are a charge on electricity bills; lower- and moderate-income households keep the bill credit's own funding (CLI-5H.01)",
   "eligibility": "",
   "vehicle": [
    {
@@ -602,6 +602,41 @@
   ],
   "sources": [],
   "cost_source": "6-cost.md, part 1 (no direct cost)",
+  "spec": "dossiers/clean-power/4-specification.md"
+ },
+ {
+  "id": "CLI-4R.01",
+  "title": "Carbon capture retrofits: a verified retrofit counts as compliance, and a retrofit credit",
+  "agenda": "CLI-4R",
+  "status": "decided, memo 8 D, `DEC-2026-11-14-01`",
+  "decisions": [
+   "DEC-2026-11-14-01"
+  ],
+  "parameters": "A coal or gas generating unit that captures at least 90% of its CO2, measured over each calendar year under the facility reporting rules (40 CFR part 98, part 75 monitoring), is treated as clean under the power plant standard (CLI-4A.01) and earns clean credits for its captured share under the clean electricity standard (CLI-3A.01). A unit that falls below 90% in a year is unabated for that year. 45Q (26 U.S.C. 45Q) is amended: for a retrofit of an existing unit that begins construction by 2039, 45Q is paid for 12 years on top of the carbon price the stored ton avoids; for any other stored ton, 45Q is reduced by the price avoided, so it earns the larger of the two. On the energy model, about $2-9 billion of retrofit 45Q over 2030-39 (calendar years, 2025 dollars; booked as CLI-4R in nominal fiscal years: about $2.6 billion over FY2030-39 and $1.6 billion in FY2040, range to $12 billion and $6.0 billion, `6-cost.md` part 6, 6c) and 10-19 GW retrofitted by 2040, mostly combined cycles (MOD-energy, cases `retro1_rcredit`, `retro_hi_rcredit`)",
+  "eligibility": "",
+  "vehicle": [
+   {
+    "vehicle": "FLOOR",
+    "kind": "authorizing",
+    "note": "the clean power and climate act (regular order)"
+   },
+   {
+    "vehicle": "R2",
+    "kind": "mandatory",
+    "note": "FY2030 reconciliation act"
+   }
+  ],
+  "agency": "EPA; Treasury (45Q, amended)",
+  "current_law": "",
+  "evidence": [
+   "EV-CLP-725",
+   "EV-CLP-727",
+   "EV-CLP-728",
+   "EV-CLP-729",
+   "EV-CLP-732"
+  ],
+  "sources": [],
+  "cost_source": "6-cost.md, part 6, 6c (memo 8 D, the retrofit credit, booked as CLI-4R)",
   "spec": "dossiers/clean-power/4-specification.md"
  },
  {
@@ -718,7 +753,7 @@
   "id": "CLI-14.03",
   "title": "Delivery goals: the build ramp, early orders, early training and faster interconnection",
   "agenda": "CLI-14",
-  "status": "decided, DEC-2026-12-04-47; the planning figure DEC-2026-12-04-46; line workers DEC-2026-12-05-03",
+  "status": "decided, `DEC-2026-12-04-47`; the planning figure `DEC-2026-12-04-46`; line workers `DEC-2026-12-05-03`",
   "decisions": [
    "DEC-2026-12-04-42",
    "DEC-2026-12-04-46",
@@ -916,7 +951,7 @@
   "decisions": [
    "DEC-2026-11-13-06"
   ],
-  "parameters": "*The list.* DOE keeps a national-interest list of lines, drawn from its needs study and FERC-approved plans. *The trigger:* a listed line is open to the federal builder if no regional builder has filed to build it within one year of listing, or a filed project misses its construction start by more than a year (working choices). *The competitive-cost test:* DOE first offers the line in a competitive solicitation, to build and own or to build and transfer; the federal builder takes it only if no bid comes or none meets the test, and only if its own estimated cost of service (capital, financing at Treasury's rate, operation) is no higher than the best bid or the regulated estimate, which DOE certifies and publishes. It is not a standing builder everywhere: it acts where existing utilities and builders fail to act. *Who builds:* TVA in its service area; Bonneville in its area; WAPA under its Transmission Infrastructure Program, which already lets it construct lines with at least one terminus in its area [EV-CLP-465]; in the Eastern Interconnection outside TVA, a new federal transmission corporation on TVA's model, with a board, bond authority set in its charter (working choice: $10 billion to start, raised as lines are assigned) and rates under FERC. The corporation starts lean, a small staff that prepares solicitations and cost tests, and grows only with the lines it takes on, contracting their construction (working choice). *Texas:* lines wholly inside ERCOT are off the list unless Texas agrees with DOE to site them and recover their cost through the PUCT-approved transmission cost-of-service charge, because federal backstop siting does not apply in ERCOT [EV-CLP-271] and FERC sets no rates there; ties between ERCOT and its neighbors stay on the list, sited in Texas under Texas law. *Cost recovery* through rates FERC approves from the users of the line, as Bonneville's are. It uses the existing federal siting backstops outside ERCOT, not new eminent domain",
+  "parameters": "*The list.* DOE keeps a national-interest list of lines, drawn from its needs study and FERC-approved plans. *The trigger:* a listed line is open to the federal builder if no regional builder has filed to build it within one year of listing, or a filed project misses its construction start by more than a year (working choices). *The competitive-cost test:* DOE first offers the line in a competitive solicitation, to build and own or to build and transfer; the federal builder takes it only if no bid comes or none meets the test, and only if its own estimated cost of service (capital, financing at Treasury's rate, operation) is no higher than the best bid or the regulated estimate, which DOE certifies and publishes. It is not a standing builder everywhere: it acts where existing utilities and builders fail to act. *Who builds:* TVA in its service area; Bonneville in its area; WAPA under its Transmission Infrastructure Program, which already lets it construct lines with at least one terminus in its area [EV-CLP-465]; in the Eastern Interconnection outside TVA, a new federal transmission corporation on TVA's model, with a board, bond authority set in its charter (working choice: $10 billion to start, raised as lines are assigned) and rates under FERC. The corporation starts lean, a small staff that prepares solicitations and cost tests, and grows only with the lines it takes on, contracting their construction (working choice). *Texas:* lines wholly inside ERCOT are off the list unless Texas agrees with DOE to site them and recover their cost through the PUCT-approved transmission cost-of-service charge, because federal backstop siting does not apply in ERCOT [EV-CLP-271] and FERC sets no rates there; ties between ERCOT and its neighbors stay on the list, sited in Texas under Texas law. *Cost recovery* through rates FERC approves from the users of the line, as Bonneville's are. *Siting.* TVA and Bonneville site with their own statutory powers, which include condemnation (TVA, 16 U.S.C. 831c(h) and 831x; Bonneville, 16 U.S.C. 832a; WAPA's to be confirmed). **The eastern corporation's charter grants it federal eminent domain for transmission rights-of-way on TVA's model** (`DEC-2026-11-14-03`): exercised in the name of the United States, in federal district court where the land lies, with just compensation under the Fifth Amendment, and only for lines on the list that it takes after the trigger and the cost test. Whether it reaches state-owned land follows the general rule for federal condemnation (it can, *United States v. Carmack*, 1946), to confirm in drafting. In the East this is the first siting path, ahead of FERC's permits under the bill. Burden: condemnation suits add litigation time and cost to each contested line (counted in the line's cost of service, as TVA's are), and the power is likely to draw political opposition from landowners and states; nothing new is booked. Federal backstop siting does not work under current law: FPA 216's permits and their eminent domain (216(e)) reach only lines inside a DOE national-interest corridor (SRC-4771), and DOE cancelled its last three corridors on August 12, 2026 [EV-CLP-736] [EV-CLP-737]. If the permitting bill is enacted (CLI-3A.03), its §2101 drops the corridor requirement, has FERC issue permits for lines of 230 kV and up once a state has held the application for a year, and keeps 216(e)'s eminent domain for permit holders (S.5653 as introduced [EV-CLP-740]; the November substitute keeps it as well, extends it to state-owned land and has the state go first [EV-CLP-741] [EV-CLP-742] [EV-CLP-263]); the builder uses that path. If it is not, the builder's interstate lines rely on CLI-3A.04's FERC backstop, which must reach listed lines without a DOE corridor, or on Congress listing the lines itself (legacy CLI-6D, \"Congress permits the backbone\", the stronger lever).",
   "eligibility": "",
   "vehicle": [
    {
@@ -947,7 +982,7 @@
   "decisions": [
    "DEC-2026-11-13-06"
   ],
-  "parameters": "A household enrolled in SNAP, SSI, LIHEAP or the Food Distribution Program on Indian Reservations (whose households cannot take SNAP in the same month [EV-CLP-267]) at any time in the prior year gets a yearly credit on its energy bill, with no separate application. Sized from the state's (or tribe's) own LIHEAP benefit table toward 6% of income, using the household's income already on file. **A fixed yearly sum** (working choice): if the matched households' credits exceed the allotment, every credit is scaled down in the same proportion, so the cost is known and the formula is published (`6-cost.md`, memo 5 B, for the matched count and the average credit). Paid by the state LIHEAP office, or by the tribe for tribes that run their own LIHEAP grant [EV-CLP-055], to the household's utility or fuel vendor under the vendor agreements they already hold, or to the household where heat is included in rent. Others apply as now. Money: LIHEAP's block grant made mandatory at about $12 billion a year from FY2031 (R3, with the first credits in winter 2030-31), indexed (working assumption), against about $4 billion today, plus the standard's payments (CLI-3A.02)",
+  "parameters": "A household enrolled in SNAP, SSI, LIHEAP or the Food Distribution Program on Indian Reservations (whose households cannot take SNAP in the same month [EV-CLP-267]) at any time in the prior year gets a yearly credit on its energy bill, with no separate application. Sized from the state's (or tribe's) own LIHEAP benefit table toward 6% of income, using the household's income already on file. **A fixed yearly sum** (working choice): if the matched households' credits exceed the allotment, every credit is scaled down in the same proportion, so the cost is known and the formula is published (`6-cost.md`, memo 5 B, for the matched count and the average credit). Paid by the state LIHEAP office, or by the tribe for tribes that run their own LIHEAP grant [EV-CLP-055], to the household's utility or fuel vendor under the vendor agreements they already hold, or to the household where heat is included in rent. Others apply as now. Money: LIHEAP's block grant made mandatory at about $12 billion a year from FY2031 (R3, with the first credits in winter 2030-31), indexed (working assumption), against about $4 billion today (the standard's payments are general-fund receipts, CLI-3A.02, `DEC-2026-11-14-02`)",
   "eligibility": "",
   "vehicle": [
    {
@@ -1032,7 +1067,7 @@
    "DEC-2026-11-13-06",
    "DEC-2026-11-13-07"
   ],
-  "parameters": "Low- and moderate-income households get added help while the standard and the price raise bills, funded first by the standard's capped payments (CLI-3A.02) and paid as part of the same bill credit (CLI-5H.01), not as a second program. It ends when EIA's average residential price, adjusted for inflation, is below its 2029 level for two years in a row, not on a fixed date; the standard's payments then continue to the bill credit (CLI-3A.02)",
+  "parameters": "Low- and moderate-income households get added help while the standard and the price raise bills, funded by its booked line and paid as part of the same bill credit (CLI-5H.01), not as a second program (the standard's payments are general-fund receipts, CLI-3A.02, `DEC-2026-11-14-02`). It ends when EIA's average residential price, adjusted for inflation, is below its 2029 level for two years in a row, not on a fixed date",
   "eligibility": "",
   "vehicle": [
    {

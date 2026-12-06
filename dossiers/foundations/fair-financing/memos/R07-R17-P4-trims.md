@@ -1,6 +1,6 @@
 # Memo R07-R17-P4: trim the plan's ambitions, keep the VAT small
 
-Role: decision memo for Espen. It covers package P4 and its trim menu, asked for after Espen's answers to the R07-R17 page on December 5, 2026 (`#626`, December 5 item 1). Status: **draft, December 5, 2026: options and recommendations; not decided; nothing booked.** No model input or generated output changes. Every figure is a **quick estimate** (`models/tools/goal_cost.py --estimate`), not a model run. [`R07-R17-P4-trims-pricing.py`](R07-R17-P4-trims-pricing.py), beside this memo, reproduces every figure. Written by `session_01UQzgBswj3nBZHaZPFGygve` on main at `e170bb7`; **revised by `session_01UQzgBtH87cW7xvomJ8s3tP`** to net every trim against the fund that pays for it (the Fable scenario-app review's finding 2, [`../../notes/fable-scenario-app-review.md`](../../notes/fable-scenario-app-review.md); the first author's correction and the milestone review on #627), to carry the provider-rate trims at 97% after D2 (the lead's check), to put the trims on the household rows for B3 (the Codex finding on #627), and to map every row to the account ledger (part 7). Each trim is decided on its own (`charter/STANDARDS.md`, "Decision memos").
+Role: decision memo for Espen. It covers package P4 and its trim menu, asked for after Espen's answers to the R07-R17 page on December 5, 2026 (`#626`, December 5 item 1). Status: **draft, December 5, 2026: options and recommendations; not decided; nothing booked.** No model input or generated output changes. Every figure is a **quick estimate** (`models/tools/goal_cost.py --estimate`), not a model run. [`R07-R17-P4-trims-pricing.py`](R07-R17-P4-trims-pricing.py), beside this memo, reproduces every figure. Written by `session_01UQzgBswj3nBZHaZPFGygve` on main at `e170bb7`; **revised by `session_01UQzgBtH87cW7xvomJ8s3tP`** to net every trim against the fund that pays for it (the Fable scenario-app review's finding 2, [`../../notes/fable-scenario-app-review.md`](../../notes/fable-scenario-app-review.md); the first author's correction and the milestone review on #627), to carry the provider-rate trims at 97% after D2 (the lead's check), to put the trims on the household rows for B3 (the Codex finding on #627), and to map every row to the account ledger (part 7). A follow-up after #627 merged fixes three Codex findings: the health-rate hold now counts C4 in full too, rows 9 and 10 come off the fund's new-benefits row, and row 20's contribution cut reaches households. Each trim is decided on its own (`charter/STANDARDS.md`, "Decision memos").
 
 ## The whole federal budget first
 
@@ -41,13 +41,13 @@ With the unbooked list and the corrections, those leave FY2056 debt at about 115
 
 Two more corrections since the first draft:
 - **D2.** The provider-rate trims add to the booked health budget cap (D2), at about 97% of their standalone value. D2 is a proportional hold on the plan's gross from FY2037, anchored at FY2036, so a lower rate lowers the base and the capped path together (the lead's check of `models/bookings/health_booking.py` 439-446; part 5). That is a risk to achieving D2, not a double count.
-- **B3.** The first draft left the trims out of the household test. AI-4, LAB-9 and LAB-10 are cash rows that the household model spreads by wages and adults, so they reach the B3 group (the Codex finding on #627). With the trims on the household rows, **B3 is crossed at every ceiling**, narrowly at 2.88% (part 4).
+- **B3.** The first draft left the trims out of the household test. AI-4, LAB-9 and LAB-10 are cash rows that the household model spreads by wages and adults, so they reach the B3 group (the Codex finding on #627). With the trims on the household rows, **B3 is crossed at 4% and 5%, and at 2.88% when the education rate is held (10.2%)**; it is met at 2.88% when the education rate falls (9.8%) (part 4).
 
 **The three ceilings re-solved** (every fund netted; the menu in the memo's order: fewer things well, then provider pay, then services, then cash benefits; each set stops at the first step under 95%):
 
 | VAT ceiling | Reaches 95%? | Trims beyond "fewer things well" | Trims, FY2040 | **FY2056 debt** | FY2040 debt | B3 (goal: at most 10%) | A2 (Q1-Q4 ahead) | Smallest added step |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| **2.88% (booked)** | **No** | Every row the memo doesn't rule out, four cash cuts included: hospitals; physicians at 1.00; nine service steps; the energy credit, SNAP's deduction, the child benefit 10% lower, paid leave | about $575B | **about 96.4%** | about 109.4% | 10.1% (crossed) | 81.4% | Hold the health contribution's rate (93.3%), or the education rate (94.1%), or a VAT 0.53 points higher (about 3.41%) |
+| **2.88% (booked)** | **No** | Every row the memo doesn't rule out, four cash cuts included: hospitals; physicians at 1.00; nine service steps; the energy credit, SNAP's deduction, the child benefit 10% lower, paid leave | about $575B | **about 96.4%** | about 109.4% | 9.8% (met) | 81.4% | Hold the health contribution's rate (92.8%; or 94.8% with no cash cut, through row 22), or the education rate (94.1%), or a VAT 0.53 points higher (about 3.41%) |
 | **about 4%** | Yes, with two cash trims | Hospitals; physicians at 1.00; all nine service steps; the energy credit and SNAP's deduction | about $534B | **about 94.6%** | about 109.1% | 10.7% (crossed) | 79.2% | none |
 | **about 5%** | Yes | Hospitals; physicians at 1.00; meals; IDEA and Title I; child care | about $449B | **about 94.7%** | about 109.3% | 11.7% (crossed) | 77.3% | none |
 
@@ -57,11 +57,11 @@ FY2040 debt is 116.0% as booked less the package's FY2040 points. B3 and A2 come
 
 | VAT ceiling | Trims beyond "fewer things well" | Trims, FY2040 | **FY2056 debt** | B3 | A2 | What the holds keep up (FY2040) |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| **2.88%** | Hospitals; physicians at 1.00; meals; IDEA and Title I; child care; long-term care tiers | about $470B | **about 94.5%** | 10.2% (crossed, narrowly) | 81.4% | The health contribution about 0.39 points above the rule's path ($88B), from FY2041; the education rate at 1.65, not about 1.34 ($63B), from FY2036 |
-| **about 4%** | Hospitals; physicians at 1.00; meals | about $396B | **about 94.9%** | 11.2% (crossed) | 79.2% | Smaller, on a smaller set |
-| **about 5%** | Hospitals; physicians at 1.00 | about $375B | **about 93.2%** | 12.6% (crossed) | 77.3% | Smaller still |
+| **2.88%** | Hospitals; physicians at 1.00; meals; IDEA and Title I; child care; long-term care tiers | about $470B | **about 94.1%** | 10.2% (crossed, narrowly) | 81.4% | The health contribution about 0.39 points above the rule's path ($88B), from FY2041; the education rate at 1.65, not about 1.34 ($63B), from FY2036 |
+| **about 4%** | Hospitals; physicians at 1.00; meals | about $396B | **about 94.4%** | 11.2% (crossed) | 79.2% | Smaller, on a smaller set |
+| **about 5%** | Hospitals; physicians at 1.00 | about $375B | **about 92.7%** | 12.6% (crossed) | 77.3% | Smaller still |
 
-The 2.88% set here is the first draft's recommended set plus row 13. Holding the health rate alone is nearly enough at 2.88%: with all nine service steps it lands at about 95.2%, and a VAT 0.08 points higher (about 2.96%) closes it; B3 there is about 9.8%, met.
+The 2.88% set here is the first draft's recommended set plus row 13. Holding the health rate alone is enough at 2.88%: through row 22 (eight service steps, no cash cut) it lands at about **94.8%**, about $506B, and B3 is about 9.8%, met, because the education rate falls. Holding the health rate also counts the audit's C4 in full, since C4 is a health-fund line (about 0.5 points).
 
 **What the menu shows, before any choice:**
 
@@ -73,11 +73,11 @@ The 2.88% set here is the first draft's recommended set plus row 13. Holding the
 3. **Health provider pay still decides it, but it is worth less.**
    - Hospitals at 1.10 times Medicare: about **−3.9 points** netted (−5.1 held).
    - Physicians at Medicare's own rate: about **−5.4** (−7.0 held). At 1.025 times: about −2.7 (−3.5 held).
-   - **Every set that reaches 95% at 2.88% or 4% has physicians at 1.00,** with or without the holds. Sparing them there takes a VAT of about 4.2-4.4%.
-4. **The holds are worth as much as a provider trim.** On the 2.88% set, holding the health rate is worth about 3.1 points, and holding the education rate about 2.3.
+   - **Every set that reaches 95% at 2.88% or 4% has physicians at 1.00,** with or without the holds. Sparing them there takes a VAT of about 4.05-4.4%.
+4. **The holds are worth as much as a provider trim.** On the 2.88% set, holding the health rate is worth about 3.6 points (its trims and C4), and holding the education rate about 2.3.
 5. **Five lines the first draft put on the general fund are health-fund lines** (rows 13, 14, 15, 19 and 27: long-term care, the state option, the care wage floor and the narrow C2 credit; `settlement.json`, `health_fund.spending`). They are netted too.
-6. **B3 needs the stage 2 guard at every ceiling** on this reading (`#626`, December 5 item 3, already asks for it).
-7. **If D2 cannot be met on top of lower provider rates** (its achievability risk, RSK-01), the provider trims would not hold, and no ceiling reaches 95% from the rest of the menu: about 105.7%, 102.7% and 99.9% (103.1%, 100.0% and 97.2% with both rates held). That would take a VAT of about 5.8-6.8% (part 5).
+6. **B3 needs the stage 2 guard on every route but the 2.88% routes where the education rate falls** (9.8%), on this reading (`#626`, December 5 item 3, already asks for it).
+7. **If D2 cannot be met on top of lower provider rates** (its achievability risk, RSK-01), the provider trims would not hold, and no ceiling reaches 95% from the rest of the menu: about 105.7%, 102.7% and 99.9% (102.6%, 99.5% and 96.7% with both rates held). That would take a VAT of about 5.65-6.8% (part 5).
 
 ## 2. The trim menu
 
@@ -177,30 +177,30 @@ Each set stops at the first step that prints under 95%. The rows the memo does n
 
 | Route | 2.88% | About 4% | About 5% |
 | --- | --- | --- | --- |
-| **Central: every fund netted** | **96.4%, short** with the whole menu, cash cuts included. Added step: a VAT of about 3.41%, or hold the health rate (93.3%), or the education rate (94.1%), or cost sharing (row 18, not recommended: 93.4%) | **94.6%**: through row 31 (all nine service steps, the energy credit and SNAP's deduction) | **94.7%**: through row 12 |
-| Physicians at 1.025 at most | 99.1%, short with the whole menu. Added step: a VAT of about 4.39%, or both holds (94.5%) | 96.0%, short with the whole menu. Added step: a VAT of about 4.39%, or hold the health rate (93.7%) | **94.5%**: through row 31 |
-| No physician trim | 101.8%, short. A VAT of about 5.36% | 98.7%, short. A VAT of about 5.36%, or both holds (94.9%) | 95.9%, short. A VAT of about 5.36%, or hold either rate (94.4% or 93.7%) |
-| **The health rate held, no cash cut** | 95.2%, short by 0.2 with all nine service steps. A VAT of about 2.96%, or the education rate held too | **94.7%**: through row 12 | **93.6%**: hospitals and physicians at 1.00 only |
-| **Both rates held, no cash cut** | **94.5%**: through row 13 | **94.9%**: through row 4 | **93.2%**: hospitals and physicians at 1.00 only |
-| The health rate held, physicians at 1.025 at most, no cash cut | 98.7%, short. A VAT of about 4.22%; holding the education rate too reaches only 96.4% | 95.6%, short. A VAT of about 4.22%, or the education rate held too (93.3%) | **94.5%**: through row 13 |
+| **Central: every fund netted** | **96.4%, short** with the whole menu, cash cuts included. Added step: a VAT of about 3.41%, or hold the health rate (92.8%), or the education rate (94.1%), or cost sharing (row 18, not recommended: 93.4%) | **94.6%**: through row 31 (all nine service steps, the energy credit and SNAP's deduction) | **94.7%**: through row 12 |
+| Physicians at 1.025 at most | 99.1%, short with the whole menu. Added step: a VAT of about 4.39%, or both holds (94.0%) | 96.0%, short with the whole menu. Added step: a VAT of about 4.39%, or hold the health rate (93.2%) | **94.5%**: through row 31 |
+| No physician trim | 101.8%, short. A VAT of about 5.36% | 98.7%, short. A VAT of about 5.36%, or both holds (94.4%) | 95.9%, short. A VAT of about 5.36%, or hold either rate (93.9% or 93.7%) |
+| **The health rate held, no cash cut** | **94.8%**: through row 22 | **94.7%**: through row 9 | **93.1%**: hospitals and physicians at 1.00 only |
+| **Both rates held, no cash cut** | **94.1%**: through row 13 | **94.4%**: through row 4 | **92.7%**: hospitals and physicians at 1.00 only |
+| The health rate held, physicians at 1.025 at most, no cash cut | 98.2%, short. A VAT of about 4.05%; holding the education rate too reaches only 95.9% | 95.1%, short. A VAT of about 4.05% (0.05 points more), or the education rate held too (92.8%) | **94.9%**: through row 12 |
 | No provider-rate trim (if D2 can't be met on top of them) | 105.7%, short. A VAT of about 6.79% | 102.7%, short. The same | 99.9%, short. The same |
-| No provider-rate trim, both rates held | 103.1%, short. A VAT of about 5.82% | 100.0%, short. The same | 97.2%, short. The same |
+| No provider-rate trim, both rates held | 102.6%, short. A VAT of about 5.65% | 99.5%, short. The same | 96.7%, short. The same |
 
 **The cost lines** (quick estimates, with the list and corrections):
 - **Central, 2.88%:** −17.1 points of FY2056 debt (113.5% → about 96.4%); FY2040 debt about −6.6 points.
 - **Central, about 4%:** −18.9 points (113.5% → about 94.6%); FY2040 about −6.9 points.
 - **Central, about 5%:** −18.8 points (113.5% → about 94.7%); FY2040 about −6.7 points.
-- **Both rates held, 2.88%:** −18.9 points (113.5% → about 94.5%, as the tool prints it); FY2040 about −6.1 points.
+- **Both rates held, 2.88%:** −19.4 points (113.5% → about 94.1%); FY2040 about −6.1 points.
+- **The health rate held, 2.88%:** −18.7 points (113.5% → about 94.8%); FY2040 about −6.1 points.
 
 **Plainly, by ceiling:**
 - **2.88% cannot reach 95% on the menu with the funds netted.** It needs every trim the memo does not rule out, including four cash cuts (a 10% lower child benefit among them), and still lands at about 96.4%. The smallest added steps that close it:
-  - hold both fund rates (no VAT change, and no cash cut is needed: 94.5%);
-  - hold the health rate alone, with a VAT 0.08 points higher (about 2.96%: 94.9%);
+  - hold both fund rates (94.1%, through row 13), or the health rate alone (94.8%, through row 22); neither needs a VAT change or a cash cut;
   - a VAT 0.53 points higher with every cash cut (about 3.41%);
   - or accept about 96.4%, a 3.6-point margin.
   - Of the trims the memo does not recommend, only cost sharing (row 18) is large enough alone.
-- **About 4% reaches 95% netted only with physicians at 1.00, all nine service steps and two cash trims** (the energy credit and SNAP's deduction). With the health rate held, it needs no cash trim and stops at child care (94.7%).
-- **About 5% reaches 95% with physicians at 1.00, meals, IDEA and Title I, and child care.** Or it can keep physicians at 1.025 and take every service step and two cash trims (94.5%), or hold the health rate and stop at long-term care tiers (94.5%).
+- **About 4% reaches 95% netted only with physicians at 1.00, all nine service steps and two cash trims** (the energy credit and SNAP's deduction). With the health rate held, it needs no cash trim and stops at IDEA and Title I (94.7%).
+- **About 5% reaches 95% with physicians at 1.00, meals, IDEA and Title I, and child care.** Or it can keep physicians at 1.025 and take every service step and two cash trims (94.5%), or hold the health rate and stop at child care (94.9%).
 
 **Which ceiling.** The choice is Espen's, and it is now a choice of what to hold as well as what to trim:
 - **2.88%, both rates held**: the first draft's set plus long-term care tiers. The VAT stays as booked, A2 holds at about 81%, and no cash benefit is cut. B3 is crossed narrowly (10.2%), so the guard is needed. Households forgo the lower health and education rates the trims would otherwise bring.
@@ -210,32 +210,34 @@ Each set stops at the first step that prints under 95%. The rows the memo does n
 
 The household figures are scratch runs of the household tools (as in memo R07-R17-packages), with the ceiling's VAT step, the surtax, each route's fund rates, and **the trims on the household rows that carry them**:
 - AI-4 held out (rows E12 and AI4a to zero), veterans' capacity held out (NSC10 to zero), the service year halved (LAB9 at 0.5);
-- the other trims take their FY2030-39 dollars off their rows: LAB-10's on-ramps, education (EDU-1, EDU-5), meals, the fund's new staffing grants (EDUB), child care, long-term care, housing, SNAP's deduction, the child benefit and paid leave, where a set includes them;
+- the other trims take their FY2030-39 dollars off their rows: LAB-10's on-ramps, higher education (EDU, rows 3 and 33), meals, child care, long-term care, housing, SNAP's deduction and the child benefit, where a set includes them;
+- the education fund's IDEA and Title I top-ups and staff grants (rows 9 and 10) come off the education part of the fund's new-benefits row (EDUB), not EDU, leaving its child-care part alone. That part ($0.187T over the decade, net of the transfers it replaces) is smaller than the two rows' gross $0.270T, so it is cut to zero and the rest is not counted;
+- paid leave's 10% (row 20) comes off its benefits (F3 and LVb together) and, since the fund's rule passes it back through the rate, off its contributions (P1 and LVc), less the 12.5% income-tax offset;
 - provider prices and lines with no household row move nothing.
 
 | Ceiling and route | B3 without the trims → with them | D3 with the trims (FY2030-39, $ a year): Q1 / Q2 / Q3 / Q4 / Q5 | A2, FY2040 | A2 at the health rate the rule reaches |
 | --- | ---: | --- | ---: | ---: |
 | As booked | 9.65% | +15,827 / +13,447 / +10,861 / +4,089 / −70,648 | 81.6% | — |
-| 2.88%, netted (short) | 9.4% → 10.1% | +14,389 / +12,224 / +9,828 / +3,276 / −73,316 | 81.4% | 83.0% (rate about 0.42 points lower) |
-| 2.88%, the health rate held | 9.4% → 9.8% | +14,705 / +12,549 / +10,123 / +3,509 / −73,194 | 81.4% | 81.4% |
-| 2.88%, both rates held | 9.9% → 10.2% | +15,093 / +12,590 / +10,071 / +3,365 / −73,580 | 81.4% | 81.4% |
-| 4%, netted | 10.3% → 10.7% | +14,576 / +12,325 / +9,835 / +3,087 / −73,824 | 79.2% | 81.0% |
-| 4%, the health rate held | 10.3% → 10.6% | +15,147 / +12,589 / +9,992 / +3,190 / −73,749 | 79.2% | 79.2% |
-| 4%, both rates held | 10.8% → 11.2% | +15,396 / +12,819 / +10,118 / +3,163 / −74,079 | 79.2% | 79.2% |
-| 5%, netted | 11.2% → 11.7% | +15,092 / +12,466 / +9,771 / +2,831 / −74,302 | 77.3% | 79.0% |
-| 5%, the health rate held | 11.9% → 12.4% | +15,383 / +12,803 / +10,048 / +2,963 / −74,466 | 77.3% | 77.3% |
-| 5%, both rates held | 11.9% → 12.6% | +15,381 / +12,793 / +10,028 / +2,930 / −74,540 | 77.3% | 77.3% |
+| 2.88%, netted (short) | 9.4% → 9.8% | +14,471 / +12,337 / +9,963 / +3,439 / −73,088 | 81.4% | 83.0% (rate about 0.42 points lower) |
+| 2.88%, the health rate held | 9.4% → 9.8% | +14,803 / +12,629 / +10,188 / +3,552 / −73,170 | 81.4% | 81.4% |
+| 2.88%, both rates held | 9.9% → 10.2% | +15,166 / +12,669 / +10,135 / +3,407 / −73,557 | 81.4% | 81.4% |
+| 4%, netted | 10.3% → 10.7% | +14,649 / +12,403 / +9,899 / +3,130 / −73,800 | 79.2% | 81.0% |
+| 4%, the health rate held | 10.4% → 10.8% | +15,338 / +12,783 / +10,132 / +3,240 / −73,816 | 79.2% | 79.2% |
+| 4%, both rates held | 10.8% → 11.2% | +15,401 / +12,824 / +10,121 / +3,158 / −74,087 | 79.2% | 79.2% |
+| 5%, netted | 11.2% → 11.7% | +15,165 / +12,544 / +9,835 / +2,874 / −74,278 | 77.3% | 79.0% |
+| 5%, the health rate held | 11.9% → 12.4% | +15,388 / +12,808 / +10,050 / +2,958 / −74,474 | 77.3% | 77.3% |
+| 5%, both rates held | 11.9% → 12.6% | +15,386 / +12,798 / +10,031 / +2,925 / −74,548 | 77.3% | 77.3% |
 
 Each route's set differs (part 3), so the D3 rows are not a clean comparison of the holds alone.
 
-- **B3.** With the trims on the rows, B3 rises 0.3-0.7 points and is **crossed at every ceiling and route but one** (2.88% with the health rate alone held, 9.8%, which is 0.2 points short of 95% without a VAT step). The trims that reach the B3 group are AI-4, LAB-10 and LAB-9, which the model spreads by wages and adults; the others fall mostly on families with children and older people. The stage 2 guard (`#626`, December 5 item 3) is needed on any recommended route.
+- **B3.** With the trims on the rows, B3 rises 0.3-0.7 points. It is **met on the two 2.88% routes where the education rate falls** (9.8%), including the health-rate hold that reaches 94.8%, and **crossed everywhere else**. The trims that reach the B3 group are AI-4, LAB-10 and LAB-9, which the model spreads by wages and adults; the others fall mostly on families with children and older people. The stage 2 guard (`#626`, December 5 item 3) is needed on any recommended route.
 - **What holding the health rate costs households (A2).** Netted, the fund's rule lowers the health contribution from FY2041, by about 0.36-0.42 points on these sets (about $82-93B a year in FY2040 dollars). Holding it keeps the contribution on its booked path. So it is not a new tax, but it is a tax cut forgone.
   - Nothing moves in FY2030-39, so B3 and D3 are unchanged, and A2's own year, FY2040, is unchanged.
   - At the rate the rule would reach, A2 would be about 1.6-1.8 points higher. That is what the hold costs Q1-Q4 workers.
 - **What holding the education rate costs households (B3, D3).** Netted, the education rate falls from 1.65 to about 1.34 points from FY2036 on these sets (about $63B in FY2040). Holding it raises B3 about 0.45-0.65 points (the "without the trims" column) and lowers every fifth's decade average a little. A2 does not count the education contribution.
 - **A2.** The take-home test counts cash and pay, not services, and not the cash rows the trims touch. The central 2.88% and 4% sets cut cash (the child benefit, SNAP's deduction, the energy credit, paid leave), which A2 does not see; the hold routes cut none.
 - **D3 and F2.**
-  - On the decade average every fifth below the top stays ahead on every route; Q4 falls from about +$4,100 to about +$2,800-3,500.
+  - On the decade average every fifth below the top stays ahead on every route; Q4 falls from about +$4,100 to about +$2,900-3,550.
   - **F2 (every fifth ahead in every year) was not re-run by year.** Meals start in FY2032, after Q4's thin FY2030 year (+$133), as before. But rows 2, 3, 5, 32 and 33 (the EDU-5 phase-in takes $19.3B in FY2030 alone) start in FY2030 and reach the household rows. Stage 2 must test FY2030 by year; if Q4 falls behind, row 33 moves to FY2031 or drops.
   - Meals are worth about $239 a year to a Q4 household (FY2030-39 average). Child care 10% leaner is about −$66 a year for a Q4 household from FY2034, when its margin is about +$3,000.
 - **Providers.** Hospital and physician rate trims fall on providers' prices, not on patients' bills. CBO's lower-rate case cut supply about 2%; the review's grade marks rural and safety-net hospitals as the risk.
@@ -250,6 +252,7 @@ Each route's set differs (part 3), so the D3 rows are not a clean comparison of 
 4. **The education fund's rate and reserve.**
    - The booked fund already ends with about 6.7 years of outlays in reserve. Memo G7 and `DEC-2026-11-20-11` describe a thin reserve, so the two sources disagree; the booking has to reconcile them.
    - If the fund already carries more than it needs, a netted rate cut is more likely, and the hold is worth less than it looks.
+   - The booked case is `mixed_reserve_corridor`, whose excess cuts the general fund's grant before the contribution (the milestone review's stage 2 note). So the 38.75% netting is an approximation; check it with R07-R17.8's reserve reconciliation.
 5. **F2 by year** (part 4): the FY2030 trims against Q4's +$133.
 6. **Overlap with the adopted trim.** "Smaller capacity and AI authorizations" (−$35.3B in FY2040) already nets AI-4 and capacity (the ledger carries AI-4 at $29.5B and the adopted line keeps 60% of it, about $17.7B, the size of row 1), so rows 1 and 24 may overlap it in part.
 7. **Static and constant-share pricing.** Each trim is booked as a fixed share of GDP from its start. That overstates lines that shrink against GDP (the child benefit) and understates those that grow faster (long-term care, child care). The unbooked list's own lines are not re-netted, except C4. Its health and education items fall in years where trims count in full.
@@ -284,13 +287,14 @@ Espen, December 5 (through the lead): the costs estimated here must be "harmoniz
 ## Recommendation
 
 1. **P4 at the 2.88% ceiling with both fund rates held.**
-   - Fewer things well, hospitals at 1.10, physicians at 1.00, meals from FY2032, IDEA and Title I at the original increase, child care 10% leaner, and long-term care tiers 10% lower: about $470B in FY2040, about **94.5%** in FY2056.
+   - Fewer things well, hospitals at 1.10, physicians at 1.00, meals from FY2032, IDEA and Title I at the original increase, child care 10% leaner, and long-term care tiers 10% lower: about $470B in FY2040, about **94.1%** in FY2056.
    - It keeps the VAT where Espen decided it, holds A2 near 81%, and cuts no cash benefit.
-   - B3 is crossed narrowly (10.2%), so it needs the stage 2 guard, as every route does.
+   - B3 is crossed narrowly (10.2%), so it needs the stage 2 guard, as every route does except the health-only hold below.
    - Its cost to households is the tax cuts the trims would otherwise have paid for: the health contribution about 0.4 points lower from FY2041, and the education rate about 0.3 points lower from FY2036.
    - Its weight falls on providers' prices rather than on people's benefits. The plan's 1.15 times Medicare for hospitals is at the top of the 1.10-1.15 range that outside single-payer designs use. Lower rates make D2 harder to achieve (part 5).
+   - **An alternative at the same ceiling: hold the health rate only.** Add housing stage 2 at half, the state option, nursing-home residents and down-payment awards (rows 21, 15, 14, 22): about $506B, about 94.8%. The education rate then falls about 0.3 points, and B3 is met (9.8%), so no guard is needed on this reading; the price is four more benefit trims.
 2. **If Espen would rather pass the trims back as lower rates: P4 at about 5%, netted.** Hospitals, physicians at 1.00, meals, IDEA and Title I, and child care: about $449B, about 94.7%. B3 is crossed by more (11.7%), and A2 falls to about 77%.
-3. **If physicians at Medicare's rate is a step too far:** P4 at about 5% with the health rate held and physicians at 1.025, through long-term care tiers (94.5%). At 2.88% or 4%, sparing physicians takes a VAT of about 4.2-4.4%.
+3. **If physicians at Medicare's rate is a step too far:** P4 at about 5% with the health rate held and physicians at 1.025, through child care (94.9%). At 2.88% or 4%, sparing physicians takes a VAT of about 4.05-4.4%.
 4. **Before booking any ceiling:** the share's derivation in the booking (part 5, point 2), the education fund's reserve, F2 by year, the B3 guard's design, and the current-law C1.
 
 **Rows not recommended at any ceiling:**
@@ -314,6 +318,6 @@ Espen kept or chose each of these, or each works against a goal the plan relies 
 - Every figure is `goal_cost.py --estimate`'s rule of thumb on the booked path, with no change in GDP or rates. The pricer calls its `estimate()` directly, so a set's "under 95%" is tested on the unrounded figure, as printed to 0.1 point.
 - Each trim is a constant share of GDP from its first year, sized on its FY2040 dollars (`build/recovery-budget-audit.csv`, case `mixed`, whose FY2040 lines sum to $5,497.1B) or on its own source where noted. The provider-rate rows carry 97% of their standalone value (D2, part 5).
 - Each fund line is netted with the fund's own parameters, read from `models/data/inputs/settlement.json` (the health share, 0.28276, from FY2040) and `models/tools/recovery-budget/assumptions.json` (the education fund's 30% general-fund share from FY2036 and its 12.5% offset; paid leave's 12.5% offset).
-- The household figures are scratch runs of the household tools with P4's VAT and surtax steps, each route's fund rates, and the trims on their household rows (part 4). The education rate's change is applied to its D3 row for FY2036-39, which carry 63% of the decade's contribution. F2 was not re-run by year.
+- The household figures are scratch runs of the household tools with P4's VAT and surtax steps, each route's fund rates, and the trims on their household rows (part 4; rows 9 and 10 on EDUB's education part, clamped at zero; row 20 on paid leave's benefits and contributions). The education rate's change is applied to its D3 row for FY2036-39, which carry 63% of the decade's contribution. F2 was not re-run by year.
 - A menu helper gathered the candidates and their sources. Each row's pricing was re-run and checked, and the two largest (the hospital rate and the education fund's components) were checked against their source files.
 - Nothing here changes a booked figure. A chosen set is booked through stage 2 (memo R07-R17-packages, "For the board").
