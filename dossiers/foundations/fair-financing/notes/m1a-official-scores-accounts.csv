@@ -1,0 +1,3 @@
+policy_id,kind,component,years,account_line,share,basis,group_id,outcome_id
+G1,receipt,"G1, the corporate rate to 28%, at JCT's score (M1 A)",FY2030-,REC-REV_CORPORATE,1,"Booked row already placed (policy-accounts.csv: G1 on REC-REV_CORPORATE); M1 A (DEC-2026-12-05-15) changes its size ($1.65T to $1.02T over FY2030-39), not its placement",PRG-TOP-END-TAXES,OUT-11
+G5,receipt,"G5, the buyback tax and corporate minimum, the buyback half at JCT's score (M1 A)",FY2030-,REC-REV_CORPORATE,1,"Booked row already placed (policy-accounts.csv: G5 on REC-REV_CORPORATE); M1 A changes its size ($0.40T to $0.27T over FY2030-39), not its placement",PRG-TOP-END-TAXES,OUT-11

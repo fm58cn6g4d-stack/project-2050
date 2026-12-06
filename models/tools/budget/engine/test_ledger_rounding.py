@@ -40,9 +40,11 @@ class LedgerPrecision(unittest.TestCase):
         # 23.19 after H1a's row kept only the general fund's share, its FY2030-35 years going to Medicare's HI fund
         # (DEC-2026-11-16-02; financing audit part D, item 1): 0.492 to 0.256;
         # 23.15 after R22 booked G31P, the decided taxes' FY2030 first-year timing (DEC-2026-12-01-02), a base-revenue row of -0.0361;
-        # 23.16 after the carbon fee moved to January 2031 (DEC-2026-12-02-05): CX loses FY2030's offset, -0.306 to -0.295
-        self.assertEqual(money_sum(values), 23.16)
-        self.assertEqual(money_sum(reversed(values)), 23.16)
+        # 23.16 after the carbon fee moved to January 2031 (DEC-2026-12-02-05): CX loses FY2030's offset, -0.306 to -0.295;
+        # 22.40 after M1 A (DEC-2026-12-05-15) put G1 at JCT's score on CBO's current-law corporate base (1.65 to 1.02)
+        # and G5's buyback half at JCT's (0.40 to 0.27): -0.76
+        self.assertEqual(money_sum(values), 22.40)
+        self.assertEqual(money_sum(reversed(values)), 22.40)
 
 
 if __name__ == '__main__':

@@ -83,12 +83,12 @@ class CostTool(unittest.TestCase):
         self.assertAlmostEqual(c["surge"], 43.2, delta=0.05)
         self.assertAlmostEqual(c["sustained"], 29.7, delta=0.05)
         self.assertAlmostEqual(c["fy2040"], 4.7, delta=0.05)
-        self.assertAlmostEqual(self.s["gap_2040"], 615.3, delta=0.05)   # 606.7 before the queued bookings (DEC-2026-12-01-18: the FY2024 restorations, +$8.6B in FY2040); 606.6 before the model sync of December 2 (the carbon and energy models on the fee from 2031, its rows rebooked); before stage G's settlement; 606.5 before A3 moved the carbon fee to 2031 (DEC-2026-12-02-05: CLI-5 loses FY2030's transition share); 604.5 before I1 A rebooked IMM-1 (DEC-2026-11-25-27); 614.6 before CLI-1's step-down (memo G25); 615.6 before G14 C's duty-to-house removal, 602.7 before the work booking, 614.0 before this one
+        self.assertAlmostEqual(self.s["gap_2040"], 708.1, delta=0.05)   # 615.3 before M1 A put G1 and G5 at JCT's scores (DEC-2026-12-05-15); 606.7 before the queued bookings (DEC-2026-12-01-18: the FY2024 restorations, +$8.6B in FY2040); 606.6 before the model sync of December 2 (the carbon and energy models on the fee from 2031, its rows rebooked); before stage G's settlement; 606.5 before A3 moved the carbon fee to 2031 (DEC-2026-12-02-05: CLI-5 loses FY2030's transition share); 604.5 before I1 A rebooked IMM-1 (DEC-2026-11-25-27); 614.6 before CLI-1's step-down (memo G25); 615.6 before G14 C's duty-to-house removal, 602.7 before the work booking, 614.0 before this one
         sh = self.s["share_of_gap_2040"]
-        self.assertAlmostEqual(100 * sh["booked"], 8.38, delta=0.005)   # 8.50 on 606.7 (before the queued bookings' restorations); 8.53 on 604.5 (before I1 A); 8.39 on 614.6 (before CLI-1's step-down); 8.37 on 615.6; 8.29 on the 602.7 gap and nine rows; 8.14 on 614.0
-        self.assertAlmostEqual(100 * sh["unbooked"], 0.16, delta=0.005)  # the court's structure and statute tracking
-        self.assertAlmostEqual(100 * sh["unbooked_hi"], 0.22, delta=0.005)
-        self.assertAlmostEqual(100 * sh["priced"], 0.41, delta=0.005)    # all four lines section 6 priced (0.42 before the queued bookings' restorations; 0.41 before CLI-1's step-down)
+        self.assertAlmostEqual(100 * sh["booked"], 7.28, delta=0.005)   # 8.38 on 615.3 (before M1 A); 8.50 on 606.7 (before the queued bookings' restorations); 8.53 on 604.5 (before I1 A); 8.39 on 614.6 (before CLI-1's step-down); 8.37 on 615.6; 8.29 on the 602.7 gap and nine rows; 8.14 on 614.0
+        self.assertAlmostEqual(100 * sh["unbooked"], 0.14, delta=0.005)  # 0.16 before M1 A; the court's structure and statute tracking
+        self.assertAlmostEqual(100 * sh["unbooked_hi"], 0.19, delta=0.005)  # 0.22 before M1 A (DEC-2026-12-05-15)
+        self.assertAlmostEqual(100 * sh["priced"], 0.36, delta=0.005)    # 0.41 before M1 A (DEC-2026-12-05-15); all four lines section 6 priced (0.42 before the queued bookings' restorations; 0.41 before CLI-1's step-down)
 
     def test_other_lines(self):
         o = self.s["other"]

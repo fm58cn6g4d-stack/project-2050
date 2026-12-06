@@ -507,7 +507,7 @@
  "revenue": [
   {
    "id": "G1",
-   "mid": 1.65
+   "mid": 1.02
   },
   {
    "id": "H1a",
@@ -535,7 +535,7 @@
   },
   {
    "id": "G5",
-   "mid": 0.4
+   "mid": 0.27
   },
   {
    "id": "G6",
@@ -843,7 +843,7 @@
   "dynamic_lo": -1.24,
   "dynamic_mid": -0.26,
   "dynamic_optimistic": 1.14,
-  "gap_after_accepted": 3.4,
-  "gap_mid": 7.91
+  "gap_after_accepted": 4.16,
+  "gap_mid": 8.67
  }
 }

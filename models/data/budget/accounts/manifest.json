@@ -3,19 +3,19 @@
  "coverage": {
   "FY2030": {
    "outlays": 0.7859,
-   "receipts": 0.957
+   "receipts": 0.9546
   },
   "FY2035": {
    "outlays": 0.8771,
-   "receipts": 0.967
+   "receipts": 0.9666
   },
   "FY2040": {
    "outlays": 0.8898,
-   "receipts": 0.9728
+   "receipts": 0.9725
   }
  },
  "inputs": {
-  "legacy/sources/recovery-budget-audit.csv": "6421f5e6e08b0f841fa8fe663e8b384c97557f4a76b506ee81892464f2e3c8a7",
+  "legacy/sources/recovery-budget-audit.csv": "8f8fcb40a0de26d87585ce005571ce53971a888666d5e7b269ea6f4f2761f584",
   "models/data/budget/accounts/crosswalk.csv": "7d7ab722f00dc0c4229f7ce104d9dfce81c961c4d93fe60e88516d7f620163af",
   "models/data/budget/accounts/groups.csv": "b395630528d2a49ebd0febbcc931c2104fd6c265bacd8ce138114fb5bb4cecf0",
   "models/data/budget/accounts/new-accounts.csv": "274f153b36a476a813a73c0d084ed57796d3d76c48554642eb86e7864016002a",
