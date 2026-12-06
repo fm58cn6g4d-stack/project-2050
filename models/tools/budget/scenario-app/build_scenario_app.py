@@ -41,7 +41,7 @@ import build_ledger as BL     # noqa: E402
 
 TEMPLATE = os.path.join(HERE, "scenario-template.html")
 OUT = os.path.join(HERE, "scenario-app.html")
-APP_VERSION = "0.1.0"
+APP_VERSION = "0.2.0"   # v2: packages, locked lines, restore from current law, register risks, JSON export
 YB = list(range(2029, 2057))          # the whole-budget years the page shows
 EDIT = list(range(2029, 2037))        # years an edit sets by account; after FY2036 it holds its FY2036 share of GDP
 HIST_SHOWN = 2015                     # the page's charts start here (FY2015-2024 gives the pre-2025 reference)

@@ -1,13 +1,20 @@
-# Scenario app (R24.4a)
+# Scenario app (R24.4a, version 2)
 
-Role: the scenario app's source and build: a single page where Espen edits federal spending by program group, account or plan line, switches on what-if cases, and compares scenarios on the whole federal budget. Status: **first version, an Opus draft** (R24.4a, December 3, 2026) for Fable 2b's critique (`DEC-2026-12-03-11`), with the full-recompute path (R24.4b, December 5) under the model-ledger contract ([`../accounts/CONTRACT.md`](../accounts/CONTRACT.md)). It changes no adopted input, baseline or booked figure, and books nothing. What it does and approximates is in [`scenario-app-v1.md`](../../../../dossiers/foundations/fair-financing/notes/scenario-app-v1.md).
+Role: the scenario app's source and build: a single page where Espen edits federal spending by program group, account or plan line, switches on what-if cases, and compares scenarios on the whole federal budget. Status: **first version, an Opus draft** (R24.4a, December 3, 2026) for Fable 2b's critique (`DEC-2026-12-03-11`), with the full-recompute path (R24.4b, December 5) under the model-ledger contract ([`../accounts/CONTRACT.md`](../accounts/CONTRACT.md)). It changes no adopted input, baseline or booked figure, and books nothing. What it does and approximates is in [`scenario-app-v1.md`](../../../../dossiers/foundations/fair-financing/notes/scenario-app-v1.md). **Version 2** (December 6) is described in [`scenario-app-v2.md`](../../../../dossiers/foundations/fair-financing/notes/scenario-app-v2.md). It builds Espen's answers to Fable's review:
+- packages (P4, draft, not decided) as levers and ready-made scenarios;
+- receipts scaled with a self-paying line;
+- fund-paid lines locked until recomputed;
+- restores measured from current law;
+- every sized register risk as a what-if with backup switches;
+- "Copy as JSON";
+- the review's small fixes.
 
 ## Files
 
 | File | What it is |
 | --- | --- |
-| `build_scenario_app.py` | Writes `scenario-app.html` from the template and the committed ledger, whole-budget report, plan audit and fiscal engine. `--check` fails if the page is stale; `--print` lists the what-if cases' effects; `--budget FILE` and `--audit FILE` read a freshly rebuilt whole budget and plan audit (run-all.sh passes its own) |
-| `scenario_reform.py` | A saved scenario as a `rows` reform on the booked plan for `run.py` (R24.4b): the page's own arithmetic in Python, one outlay row per edit and the what-ifs' rows; the rate case is listed as not recomputed. `run.py --reform` calls it on a scenario file itself |
+| `build_scenario_app.py` | Writes `scenario-app.html` from the template and the committed ledger, whole-budget report, plan audit and fiscal engine. `--check` fails if the page is stale; `--print` lists the what-if cases' effects; `--budget FILE` and `--audit FILE` read a freshly rebuilt whole budget and plan audit (run-all.sh passes its own). It also reads P4's memo and pricing script, the risk register (`risks.csv`, through `risk_register.py`) and `provisions.csv`; all are in the inputs hash |
+| `scenario_reform.py` | A saved scenario as a `rows` reform on the booked plan for `run.py` (R24.4b): the page's own arithmetic in Python, one outlay row per edit (and a revenue row where a plan line carries its own receipts), the what-ifs' rows and a package's rows. The rate case and locked edits are listed as not recomputed. `run.py --reform` calls it on a scenario file itself |
 | `scenario-template.html` | The page's template (no figures). Its `CORE` script block holds all the arithmetic, so the tests run it under Node |
 | `scenario-app.html` | The generated page. Never edit it by hand. Published as a private Claude artifact (link in the note) |
 | `test_scenario_app.py` | The checks: no edits equal the booked whole budget; the what-if cases reproduce their sources (151.0% and 136.1% in FY2056); the debt rule matches PR #573's rule of thumb; a group edit is stored by account, spread by baseline and the same in both views; shares below 1 count dollars once; edits hold their FY2036 share of GDP; the page is current |
@@ -19,6 +26,7 @@ Role: the scenario app's source and build: a single page where Espen edits feder
 - `DEC-2026-12-02-02`: scenarios stored in the app itself (the artifact's `db` store, collection `scenarios`; owner and editors write), with "copy as structured text".
 - `DEC-2026-12-03-01`, `-02`: totals lead with the whole budget and debt against under 100% of GDP by FY2056, with a "cost to the goals" line in FY2056 debt points.
 - `DEC-2026-12-03-05`, `-12`: the five what-if cases, labeled as what-ifs, not bookings.
+- Espen's answers A-E to Fable's scenario-app review (version 2; `fable-scenario-app-review.md`).
 - `DEC-2026-12-01-22`: the contract with the budget model; a scenario returns to the model only as a reform, never as an input.
 
 ## The full recompute (R24.4b)
