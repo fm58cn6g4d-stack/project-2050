@@ -10,6 +10,8 @@ import io
 
 import goal_cost as G
 
+AIM_MARGIN = 5.0  # DEC-2026-12-05-11: aim for under 95%, a 5-point margin on the 100% goal
+
 PAGE = 'dossiers/foundations/state-of-the-plan.md'
 CLOSE_FROM = 2035          # the year the "what would close the gap" line starts its yearly saving
 
@@ -53,6 +55,11 @@ def page(now, law, tests, account_rows, risk_rows, sz, rules):
           f'(about ${bn:,.0f}B in FY2040), by the rules of thumb. Starting later takes more.')
     else:
         w(f'- **Met, with {-gap:.1f} points to spare.**')
+    w(f'- **The aim:** under {G.GOAL - AIM_MARGIN:.0f}% (a {AIM_MARGIN:.0f}-point margin, `DEC-2026-12-05-11`), '
+      f'{now["debt_2056"] - (G.GOAL - AIM_MARGIN):.1f} points from today\'s booked figure.')
+    w('- **Where the package starts:** the decided but unbooked items and the estimation-bias audit\'s central '
+      'corrections take FY2056 to about 121.8% before any package (as of December 5: '
+      '`dossiers/foundations/fair-financing/notes/r07-r17-unbooked.md`; memo R07-R17-P4, "The whole federal budget first").')
     rows = account_rows[1:]
     w(f'- **The debt account:** {G.balance(account_rows):.2f} points of FY2056 debt added since the opening figure '
       f'and not yet offset, over {len(rows)} entries (`models/data/debt-account.csv`).')

@@ -37,8 +37,8 @@ LEAD = re.compile(r'\$(\d[\d,]*(?:\.\d+)?)')
 TOTAL_FROM = 1_000_000  # an amount written in full ("$80,971,000,000") is a total from a million up
 INDEXED = re.compile(r'\b(index(?:ed|ing|ation)?|adjusted (?:each year |annually )?for (?:inflation|prices)|CPI|chained|'
                      r'cost-of-living|rises? with (?:prices|wages|inflation)|grows? with (?:prices|wages|inflation)|'
-                     r'in (?:19|20)\d\d dollars|real terms)\b', re.I)
-FIXED = re.compile(r'\b(not indexed|unindexed|not adjusted|fixed in nominal|nominal dollars|stays? fixed)\b', re.I)
+                     r'in (?:19|20)\d\d dollars|real terms|inflation-adjusted)\b', re.I)
+FIXED = re.compile(r'\b(not indexed|unindexed|not adjusted|fixed in nominal|nominal dollars|nominal terms|stays? fixed)\b', re.I)
 CLASSES = ('indexed', 'not indexed', 'not stated')
 
 
@@ -46,8 +46,17 @@ def sentences(text):
     return [s.strip() for s in re.split(r'(?<=[.;])\s+(?=[A-Z(])', text or '') if s.strip()]
 
 
-def classify(sentence, start):
-    """The class of the amount at `start`: by the nearest indexing or fixing words in its sentence."""
+def classify(sentence, start, end=None, nxt=None):
+    """The class of the amount at sentence[start:end].
+
+    Words after the amount, up to the next amount (`nxt`), speak about it first: "$50 not indexed, $70
+    indexed from 2031". If that stretch says nothing, the nearest words in the whole sentence decide.
+    """
+    if end is not None:
+        part = sentence[:nxt] if nxt is not None else sentence
+        own = part[end:]
+        if FIXED.search(own) or INDEXED.search(own):
+            return classify(own, 0)
     best, cls = None, 'not stated'
     for pattern, name in ((FIXED, 'not indexed'), (INDEXED, 'indexed')):
         for m in pattern.finditer(sentence):
@@ -90,11 +99,13 @@ def scale(amt):
 def rows_for(provision, dossier):
     out = []
     for s in sentences(provision.get('parameters')):
-        for m in AMOUNT.finditer(s):
+        found = list(AMOUNT.finditer(s))
+        for k, m in enumerate(found):
             amt = m.group(0)
+            nxt = found[k + 1].start() if k + 1 < len(found) else None
             out.append({'provision': provision['id'], 'dossier': dossier, 'amount': amt,
                         'scale': scale(amt),
-                        'class': classify(s, m.start()), 'sentence': s if len(s) <= 300 else s[:297] + '...'})
+                        'class': classify(s, m.start(), m.end(), nxt), 'sentence': s if len(s) <= 300 else s[:297] + '...'})
     return out
 
 
