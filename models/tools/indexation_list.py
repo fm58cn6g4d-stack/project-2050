@@ -36,9 +36,9 @@ BIG = re.compile(r'(million|billion|trillion|[MBT])$')
 LEAD = re.compile(r'\$(\d[\d,]*(?:\.\d+)?)')
 TOTAL_FROM = 1_000_000  # an amount written in full ("$80,971,000,000") is a total from a million up
 INDEXED = re.compile(r'\b(index(?:ed|ing|ation)?|adjusted (?:each year |annually )?for (?:inflation|prices)|CPI|chained|'
-                     r'cost-of-living|rises? with (?:prices|wages|inflation)|grows? with (?:prices|wages|inflation)|'
-                     r'in (?:19|20)\d\d dollars|real terms)\b', re.I)
-FIXED = re.compile(r'\b(not indexed|unindexed|not adjusted|fixed in nominal|nominal dollars|stays? fixed)\b', re.I)
+                     r'cost-of-living|(?:rises?|rising) with (?:prices|wages|inflation)|grows? with (?:prices|wages|inflation)|'
+                     r'in (?:19|20)\d\d dollars|real terms|inflation-adjusted)\b', re.I)
+FIXED = re.compile(r'\b(not indexed|unindexed|not adjusted|fixed in nominal|nominal dollars|nominal terms|stays? fixed)\b', re.I)
 CLASSES = ('indexed', 'not indexed', 'not stated')
 
 
@@ -46,8 +46,17 @@ def sentences(text):
     return [s.strip() for s in re.split(r'(?<=[.;])\s+(?=[A-Z(])', text or '') if s.strip()]
 
 
-def classify(sentence, start):
-    """The class of the amount at `start`: by the nearest indexing or fixing words in its sentence."""
+def classify(sentence, start, end=None, nxt=None):
+    """The class of the amount at sentence[start:end].
+
+    Words after the amount, up to the next amount (`nxt`), speak about it first: "$50 not indexed, $70
+    indexed from 2031". If that stretch says nothing, the nearest words in the whole sentence decide.
+    """
+    if end is not None:
+        part = sentence[:nxt] if nxt is not None else sentence
+        own = part[end:]
+        if FIXED.search(own) or INDEXED.search(own):
+            return classify(own, 0)
     best, cls = None, 'not stated'
     for pattern, name in ((FIXED, 'not indexed'), (INDEXED, 'indexed')):
         for m in pattern.finditer(sentence):
@@ -80,9 +89,24 @@ def planned_indexing_beyond(sentence, start):
     return False
 
 
-def scale(amt):
-    """Amounts in millions and up are totals, whether written with a magnitude word or in full."""
-    if BIG.search(amt) or float(LEAD.match(amt).group(1).replace(',', '')) >= TOTAL_FROM:
+# Words around an amount that make it a line people or projects cross, not a sum of money spent (RSK-11 is about
+# thresholds): "above $50 million", "a project of $100,000,000 or more", "the 2025 law's $1,000,000 home equity
+# limit". "not more than" and "up to" cap an appropriation, so they are not threshold words.
+THRESHOLD_STRONG = re.compile(r'(?:\b(?:above|exceeding)|\b(?:threshold|limit|project|projects) of)\s+(?:about\s+)?$', re.I)
+# weaker words also introduce estimates ("more than $4.1 billion", "under $1 billion a year"); they mark a threshold
+# only for an amount written in full, the way a statute writes a line ("no project under $1,000,000,000")
+THRESHOLD_WEAK = re.compile(r'(?<!not )\b(?:over|below|under|at least|not less than|more than|less than)\s+$', re.I)
+THRESHOLD_AFTER = re.compile(r'\s*(?:or more|or less|and above|and up|home[- ]equity)\b', re.I)
+
+
+def scale(amt, before='', after=''):
+    """Thresholds stay with per-person amounts at any size; other amounts in millions and up are totals, whether
+    written with a magnitude word or in full."""
+    in_full = not BIG.search(amt)
+    if (THRESHOLD_STRONG.search(before[-40:]) or THRESHOLD_AFTER.match(after)
+            or (in_full and THRESHOLD_WEAK.search(before[-40:]))):
+        return 'per person or threshold'
+    if not in_full or float(LEAD.match(amt).group(1).replace(',', '')) >= TOTAL_FROM:
         return 'appropriation or total'
     return 'per person or threshold'
 
@@ -90,11 +114,13 @@ def scale(amt):
 def rows_for(provision, dossier):
     out = []
     for s in sentences(provision.get('parameters')):
-        for m in AMOUNT.finditer(s):
+        found = list(AMOUNT.finditer(s))
+        for k, m in enumerate(found):
             amt = m.group(0)
+            nxt = found[k + 1].start() if k + 1 < len(found) else None
             out.append({'provision': provision['id'], 'dossier': dossier, 'amount': amt,
-                        'scale': scale(amt),
-                        'class': classify(s, m.start()), 'sentence': s if len(s) <= 300 else s[:297] + '...'})
+                        'scale': scale(amt, s[:m.start()], s[m.end():]),
+                        'class': classify(s, m.start(), m.end(), nxt), 'sentence': s if len(s) <= 300 else s[:297] + '...'})
     return out
 
 
