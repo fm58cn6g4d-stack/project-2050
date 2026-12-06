@@ -329,7 +329,7 @@ def p4_data():
         "source": "memo R07-R17-P4-trims and its pricing script (quick estimates, not model runs)",
         "unbooked": series(P.UNBOOKED),
         "corr": series(P.scaled(sum((v for k, v in P.CORRECTIONS.items() if k != "C4"), []), P.SCALE)),
-        "c4": series(P.scaled(P.CORRECTIONS["C4"], P.SCALE)),
+        "c4": series(P.scaled(P.CORRECTIONS.get("C4", []), P.SCALE)),   # empty once C4 is booked (batch 3)
         "top": [{"id": k, "label": lab, "s": series(P.LEVERS[k])} for k, lab in (
             ("SURMOVE", "The AGI surtax from FY2037, not FY2040"), ("SUR3", "A third surtax point from FY2037"),
             ("G11L", "The G11 band ($10-50M)"))],

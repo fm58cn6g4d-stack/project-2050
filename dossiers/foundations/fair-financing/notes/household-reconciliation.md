@@ -8,7 +8,7 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 
 ## 1. Every line, classed
 
-175 booked lines: 99 D3, 43 PUBLIC, 13 TIMING, 12 CONVENTION, 6 OMITTED (bounded), 2 None.
+175 booked lines: 99 D3, 43 PUBLIC, 13 TIMING, 13 CONVENTION, 7 OMITTED (bounded).
 
 - **D3**: a Q-G row carries it (part 2 checks the amounts).
 - **OMITTED**: it reaches households but D3 has no row for it, or a row at a different amount (none left keyed since the E standard; part 3 lists the rows that now carry them).
@@ -24,6 +24,7 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | RST-LIHEAP | OMITTED (bounded) | 0.0 | 3.0 | 0.0 | 0.3 |
 | RST-SSBG | OMITTED (bounded) | 0.0 | 3.0 | 0.0 | 0.5 |
 | RST-TANF | OMITTED (bounded) | 0.0 | 44.0 | 0.0 | 7.0 |
+| Settlement S20: The VAT's price step: outlays indexed to prices (Social Security, other indexed mandatory spending, the plan's CPI rows) rise once by the 2.88% rate | OMITTED (bounded) | 0.0 | 488.2 | 0.0 | 120.1 |
 | AI-4 | D3 | 0.0 | 200.0 | 0.0 | 29.5 |
 | C1 | D3 | 1,156.4 | 0.0 | — | 0.0 |
 | C18 | D3 | 620.0 | 0.0 | 77.8 | 0.0 |
@@ -148,6 +149,7 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | MR6 | CONVENTION | −125.3 | 0.0 | −24.5 | 0.0 |
 | Matched dedicated uses (gross presentation proxy) | CONVENTION | 1,926.0 | 1,926.0 | 258.3 | 258.3 |
 | SMI administration premiums | CONVENTION | 1.8 | 0.0 | 0.2 | 0.0 |
+| Settlement S21: The VAT's price step: the 25% income and payroll offset S15 is net of goes away when prices rise | CONVENTION | 352.4 | 0.0 | 86.7 | 0.0 |
 | AI-1 | PUBLIC | 0.0 | 20.0 | 0.0 | 2.5 |
 | AI-9 | PUBLIC | 0.0 | 20.0 | 0.0 | 2.4 |
 | APP-29 | PUBLIC | 0.0 | 13.0 | 0.0 | 0.0 |
@@ -191,8 +193,6 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | Settlement S07: Defense flat in real terms from FY2037 (NSC-1A, extended after FY2039) | PUBLIC | 0.0 | −40.4 | 0.0 | −41.9 |
 | Settlement S08: Defense restructured, 5% below the flat-real path by FY2033 | PUBLIC | 0.0 | −434.3 | 0.0 | −59.5 |
 | Smaller capacity and AI authorizations | PUBLIC | 0.0 | −718.8 | 0.0 | −35.3 |
-| Settlement S20: The VAT's price step: outlays indexed to prices (Social Security, other indexed mandatory spending, the plan's CPI rows) rise once by the 2.88% rate | None | 0.0 | 488.2 | 0.0 | 120.1 |
-| Settlement S21: The VAT's price step: the 25% income and payroll offset S15 is net of goes away when prices rise | None | 352.4 | 0.0 | 86.7 | 0.0 |
 
 ## 2. Lines D3 carries: booked amount against the D3 rows (FY2030-39, $B)
 
@@ -273,6 +273,7 @@ Bounded, not keyed:
 - **RST-HS:** Head Start restored to its FY2024 real funding (DEC-2026-12-01-18): a service to low-income children, $7.5B over FY2030-39; no key.
 - **RST-LIHEAP:** LIHEAP's block grant restored to its FY2024 real funding (DEC-2026-12-01-18): $2.7B over FY2030-39; the low_income_energy key would carry it; left out as the other restorations are.
 - **RST-SSBG:** The Social Services Block Grant restored to its FY2024 real funding (DEC-2026-12-01-18): services through states, $3.4B over FY2030-39; no key.
+- **Settlement S20: The VAT's price step: outlays indexed to prices (Social Security, other indexed mandatory spending, the plan's CPI rows) rise once by the 2.88% rate:** The VAT's price step (C5, R07-R17 stage 2 batch 3): indexed benefits rise with the one-time price rise, so retirees, SSI and SNAP households and the plan's own benefit recipients keep what the VAT's prices would take; D3 counts the VAT gross on consumption without the price rise, so neither side is keyed. About $120B in FY2040.
 - **IMM-1:** Immigration: status, the registry and legal routes. Agency and court spending; the legalized households' gains in pay and benefits are not modeled (`results.md` section 8, Limits).
 
 ### D3 on scenario Q-G, before and with the E rows and the minimum wage ($ a household a year, FY2030-39 average)

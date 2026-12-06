@@ -298,6 +298,10 @@ BOUNDED = [
                    'the low_income_energy key would carry it; left out as the other restorations are.'),
     ('RST-SSBG', 'The Social Services Block Grant restored to its FY2024 real funding (DEC-2026-12-01-18): services through '
                  'states, $3.4B over FY2030-39; no key.'),
+    ("Settlement S20: The VAT's price step: outlays indexed to prices (Social Security, other indexed mandatory spending, the plan's CPI rows) rise once by the 2.88% rate",
+     'The VAT\'s price step (C5, R07-R17 stage 2 batch 3): indexed benefits rise with the one-time price rise, so retirees, '
+     'SSI and SNAP households and the plan\'s own benefit recipients keep what the VAT\'s prices would take; D3 counts the '
+     'VAT gross on consumption without the price rise, so neither side is keyed. About $120B in FY2040.'),
     ('IMM-1', 'Immigration: status, the registry and legal routes. Agency and court spending; the legalized '
               'households\' gains in pay and benefits are not modeled (`results.md` section 8, Limits).'),
 ]
@@ -309,7 +313,9 @@ PUBLIC = ['HLT-8', 'HLT-11', 'EDU-8', 'CLI-3', 'CLI-7', 'CLI-7N', 'CLI-7K', 'CLI
           'Settlement S08: Defense restructured, 5% below the flat-real path by FY2033',
           'Settlement S07: Defense flat in real terms from FY2037 (NSC-1A, extended after FY2039)']
 CONVENTION = ['CX', 'CXP', 'CXA', 'MR6', 'IF1T', 'LAB-11T', 'LAB-18T', 'IMM-EV', 'LAB-2P', 'CLI-2O', 'SMI administration premiums',
-              'Matched dedicated uses (gross presentation proxy)']
+              'Matched dedicated uses (gross presentation proxy)',
+              # C5 (R07-R17 stage 2 batch 3): the VAT's 25% offset going away is a scoring convention; D3 already counts the VAT gross
+              "Settlement S21: The VAT's price step: the 25% income and payroll offset S15 is net of goes away when prices rise"]
 TIMING = ['2029 delivery advance from 2030 surge', 'FY2029 line: HLT-1E (fiscal-fy2029.csv)',
           # R22's tier-3 booking (DEC-2026-12-01-01 to -04): FY2029 cash outside the window, and G31P, the first-year timing of
           # taxes D3 already counts at their full-year amounts

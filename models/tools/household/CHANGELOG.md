@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-household`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.14.0 (2026-12-06)
+
+The estimation-bias audit's C7 (R07-R17 stage 2, batch 3): the snapshot ledger follows FAM-1, the child benefit at the outside score ($1.65T over FY2030-39, was $1.85T) with the ended credit for other dependents. C3, C4 and C5 start after the window or are settlement items, so they move no D3 row. No code, key or interface change.
+- **Results:** D3 (Q-G, FY2030-39 average) falls a little in every fifth below the top: Q1 +$15,534 (was +$15,858), Q2 +$13,290 (+$13,531), Q3 +$10,819 (+$11,029), Q4 +$4,284 (+$4,397). B3 8.9% (was 9.0%). A results change, so a minor version.
+
 ## 0.13.0 (2026-12-06)
 
 M1 A, the official scorers' method (`DEC-2026-12-05-15`; R07-R17 stage 2, batch 2): the snapshot ledger follows the budget model's G1 (the corporate rate, $1.65T to $1.02T over FY2030-39, JCT's score on CBO's current-law corporate base) and G5 (the buyback half at JCT's score, $0.40T to $0.27T). No code, key or interface change.

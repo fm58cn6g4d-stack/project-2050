@@ -10937,10 +10937,10 @@
   "commit": null,
   "disclaimer": "Project 2050 analysis of the evidence: not an official score or a benefit determination. It never stands in for a CBO or JCT estimate or for an agency's decision on an individual case.",
   "inputs": {
-   "legacy/sources/recovery-budget-audit.csv": "2fae83bb19f3960bb3f615e722e93de610fe84a610fa4d69c0c388ee6bea965c",
+   "legacy/sources/recovery-budget-audit.csv": "79ff646bdb2cbac606da7b3178f7a0118a1c9f7df722a92804c358b3d4260722",
    "models/data/cbo/economic_economic_projections_fiscal_2026-02.csv": "b157c22a34225d153c4182e701163db837bc5129850b4375b2b01015a1833d87",
    "models/data/cbo/economic_long_term_economic_levels_2026-02.csv": "94f7ccc10117dd72407129b1a33e903ff0e9c0b8c78d81639dc53261ff7205fe",
-   "models/data/whole-federal-budget.csv": "2ac499da53eb8e59f02973b480a836784b055259c2a08197d576a65380bdfe8e",
+   "models/data/whole-federal-budget.csv": "cc991d9ed3055cbf0566f1e8ea0ea464d7ced142f2fd870cf20fad3934706fb2",
    "models/tools/delivery/agency_hiring.csv": "c476d75b9bf7b97c5f8fb78edadea17e701f24ba3e6b1bb403bfa8dba64eddba",
    "models/tools/delivery/baaja_agencies.csv": "0d232b1105b6afb14366619382f1a05ab036d6579dfc428e7d170d1269640857",
    "models/tools/delivery/baaja_paths.csv": "983f257f52e86fa380f8d7f33cf230447738aa25c3a16bbfd8740a2bf4c207c2",

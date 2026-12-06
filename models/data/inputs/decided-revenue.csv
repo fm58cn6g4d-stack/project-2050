@@ -22,3 +22,4 @@ DEC-2026-11-20-05,booked,S05;switch:recovery_credit_multiple,"G1 A: the $300 adu
 DEC-2026-11-25-18,booked,S17,"G25.2: G17 B's hold on the clean-energy credits in FY2038-39 written into law as a ceiling (PH-3, an outlay saving); flagged by the wider net (credits), stage G step 13"
 DEC-2026-11-27-01,booked,funds:SS-1,"SS-1's donut closed: 12.4% on all earnings above the current-law taxable maximum from 2031, with SS-1's 2% benefit credit; booked to the trust funds (G29 A) in funds-ss-provisions.csv"
 DEC-2026-12-01-08,booked,S18,"D3: the health contribution's exemption to 200%-300% of poverty, revenue lost, booked as settlement item S18 against HCU's path"
+DEC-2026-12-05-05,booked,S20;S21,"The estimation-bias audit's C5 (a re-estimate, R07-R17 stage 2 batch 3): the VAT's price step, indexed outlays rising by the rate (S20, an outlay) and the offset S15 is net of going away (S21, revenue)"
