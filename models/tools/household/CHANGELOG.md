@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-household`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.13.0 (2026-12-06)
+
+M1 A, the official scorers' method (`DEC-2026-12-05-15`; R07-R17 stage 2, batch 2): the snapshot ledger follows the budget model's G1 (the corporate rate, $1.65T to $1.02T over FY2030-39, JCT's score on CBO's current-law corporate base) and G5 (the buyback half at JCT's score, $0.40T to $0.27T). No code, key or interface change.
+- **Results:** households carry less corporate tax, so D3 (Q-G, FY2030-39 average) rises in every fifth: Q1 +$15,858 (was +$15,827), Q2 +$13,531 (+$13,447), Q3 +$11,029 (+$10,861), Q4 +$4,397 (+$4,089), Q5 −$68,653 (−$70,648). A results change, so a minor version.
+
 ## 0.12.0 (2026-12-03)
 
 Queued bookings (`DEC-2026-12-01-18`, `-27`, `-28`; `DEC-2026-12-02-03`, `-04`): the snapshot ledger gains the four restoration rows (RST-HS, RST-LIHEAP, RST-TANF, RST-SSBG), which D3 lists but does not distribute (`household_reconciliation.py`), and follows the budget model's 0.16.0 amounts. No code, key or interface change.

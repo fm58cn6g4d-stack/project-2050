@@ -21,8 +21,12 @@ class ReviewChecks(unittest.TestCase):
         new=self.r['cases'][2]
         # Compare the increment over DEC: the Oct 26 carbon price moved DEC's FY2040 gap, not the corporate route
         base_prior=json.loads((ROOT/'legacy/sources/family-financing-comparison.json').read_text())['base_fy2040_gap_bn']
-        self.assertAlmostEqual(new['fy2040_gap_bn']-self.r['cases'][0]['fy2040_gap_bn'],prior['fy2040_primary_gap_bn']-base_prior)
-        self.assertAlmostEqual(new['revenue_2030_39_tn'],prior['revenue_2030_39_tn'])
+        # The corporate route scales off G1's booked size; the prior report priced it at G1 = $1.65T. M1 A
+        # (DEC-2026-12-05-15) put G1 at JCT's score ($1.02T), so the prior increment is scaled by the same ratio.
+        g1 = next(r['mid'] for r in json.loads((ROOT/'build/ledger.json').read_text())['revenue'] if r['id'] == 'G1')
+        k = g1 / 1.65
+        self.assertAlmostEqual(new['fy2040_gap_bn']-self.r['cases'][0]['fy2040_gap_bn'],(prior['fy2040_primary_gap_bn']-base_prior)*k)
+        self.assertAlmostEqual(new['revenue_2030_39_tn'],prior['revenue_2030_39_tn']*k)
 
     def test_joint_loss_calibration_and_monotonicity(self):
         cases=self.r['cases']

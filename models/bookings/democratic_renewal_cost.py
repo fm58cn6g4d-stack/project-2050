@@ -190,7 +190,7 @@ def check():
     assert abs(b["CAP-7"]["fy2030_39"] - 279.2) < 0.05, b["CAP-7"]
     assert abs(b["CAP-7"]["fy2040"] - 37.2) < 0.05, b["CAP-7"]
     assert abs(b["DEM-11"]["fy2030_39"] - 20.0) < 0.05 and abs(b["DEM-11"]["fy2040"] - 2.26) < 0.01
-    assert abs(s["gap_2040"] - 615.3) < 0.1, s["gap_2040"]        # 606.7 before the queued bookings restored Head Start, LIHEAP, TANF and the block grant to FY2024 real funding (DEC-2026-12-01-18, +$8.6B in FY2040); 606.5 before the model sync of December 2 rebooked C3A, CXA, CLI-4R, CLI-1's tail and the climate export on the carbon fee from 2031; before the settlement; 604.5 before I1 A rebooked IMM-1; 614.6 before CLI-1's step-down (memo G25); 615.6 before G14 C took out the duty to house's HOU-1 component, 614.0 before this booking
+    assert abs(s["gap_2040"] - 708.1) < 0.1, s["gap_2040"]        # 615.3 before M1 A put G1 and G5 at JCT's scores (DEC-2026-12-05-15, -$94B of receipts in FY2040); 606.7 before the queued bookings restored Head Start, LIHEAP, TANF and the block grant to FY2024 real funding (DEC-2026-12-01-18, +$8.6B in FY2040); 606.5 before the model sync of December 2 rebooked C3A, CXA, CLI-4R, CLI-1's tail and the climate export on the carbon fee from 2031; before the settlement; 604.5 before I1 A rebooked IMM-1; 614.6 before CLI-1's step-down (memo G25); 615.6 before G14 C took out the duty to house's HOU-1 component, 614.0 before this booking
     t = s["later_tier3"]["CRT-5.06, the judges' split, against IMM-1"]
     assert abs(t["fy2030_39"] + 4.3) < 0.01 and abs(t["fy2040"] + 0.83) < 0.01, t
     d = s["d4_booked"]

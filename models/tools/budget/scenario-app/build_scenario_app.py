@@ -260,7 +260,18 @@ def _p4_module():
         spec.loader.exec_module(m)
     finally:
         sys.argv = argv
+    # The audit's corrections that are now booked leave the memo's starting point, so the page does not count them twice:
+    # C1 and C2, M1 A (DEC-2026-12-05-15), booked in R07-R17 stage 2's batch 2 and so already in the booked path.
+    m.CORRECTIONS = {k: v for k, v in m.CORRECTIONS.items() if k not in BOOKED_CORRECTIONS}
+    m.CORR = m.scaled(sum(m.CORRECTIONS.values(), []), m.SCALE)
+    m.CORR_NET = m.scaled(sum((v for k, v in m.CORRECTIONS.items() if k != "C4"), []), m.SCALE) + m.C4_NET
+    top = m.LEVERS["SURMOVE"] + m.LEVERS["SUR3"] + m.LEVERS["G11L"]
+    m.BASE_GROSS = m.UNBOOKED + m.CORR + top
+    m.BASE = m.UNBOOKED + m.CORR_NET + top
     return m
+
+
+BOOKED_CORRECTIONS = ("C1", "C2")   # the audit's corrections booked so far (M1 A, DEC-2026-12-05-15)
 
 
 def p4_data():

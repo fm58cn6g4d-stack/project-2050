@@ -122,10 +122,12 @@ class SettlementBooking(unittest.TestCase):
         with SB.K.m.without_items(SB.K.m.revision_items()):
             alone = SB.gap(SB.booked_case(self.ctx))
         self.assertEqual(sorted(SB.K.m.revision_items()), ['S12', 'S13', 'S14', 'S15', 'S16', 'S17'])
-        # without G24 B and PH-3 it would be short through FY2046 (FY2044 before December 1), closing from FY2047
-        self.assertTrue(all(alone[y] <= 0.05 for y in range(2047, 2057)))
-        self.assertTrue(all(alone[y] > 0 for y in range(2040, 2047)))
-        self.assertTrue(all(alone[y] - ssp[y] <= 0.05 for y in range(2042, 2057)))
+        # without G24 B and PH-3 it would be short in every year through FY2056 since M1 A (DEC-2026-12-05-15) put G1 and
+        # G5 at JCT's scores (about $94B less in FY2040); before M1 A short through FY2046 (FY2044 before December 1),
+        # closing from FY2047. Net of HX's Social Security part it closes from FY2046 (FY2042 before M1 A).
+        self.assertTrue(all(alone[y] > 0 for y in range(2040, 2057)))
+        self.assertTrue(all(alone[y] - ssp[y] > 0 for y in range(2040, 2046)))
+        self.assertTrue(all(alone[y] - ssp[y] <= 0.05 for y in range(2046, 2057)))
         # The rate's own check, on the settlement before G24 B and PH-3 (step 7's package). Step 7 booked 3.80% as the
         # lowest closing rate and G16 B (DEC-2026-11-25-02) held it to FY2040; since December 1's S18 and S19 the step 7
         # package at 3.80% is about $35B short in FY2040 (about 4.0% would close it), which G24 B's room covers in the booked
@@ -133,7 +135,9 @@ class SettlementBooking(unittest.TestCase):
         self.assertEqual(rate, 3.80)
         d = dict(self.doc, items=[it for it in self.doc['items'] if it.get('from') != 'fiscal_revision'])
         at = SB.gap(SB.screened_case(self.ctx, d, rate))
-        self.assertTrue(20 < max(at[y] for y in range(2040, 2057)) < 50)
+        # Since M1 A (DEC-2026-12-05-15: G1 and G5 at JCT's scores) the step 7 package at 3.80% is about $136B short at
+        # its worst (FY2040), not about $35B; the R07-R17 package (P4, DEC-2026-12-06-01) is what closes it, not the rate.
+        self.assertTrue(120 < max(at[y] for y in range(2040, 2057)) < 150)
 
     def test_duty_to_house_removed(self):
         comps = list(csv.DictReader((INPUTS / 'fiscal-components.csv').open(newline='')))

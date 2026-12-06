@@ -3,14 +3,14 @@
   "id": "G1",
   "option": "Corporate rate 21% to 28%",
   "channel": "General fund",
-  "lo": 1.6,
-  "mid": 1.65,
-  "hi": 1.75,
+  "lo": 0.88,
+  "mid": 1.02,
+  "hi": 1.41,
   "in_base": "Yes",
   "reaches_middle": "No",
   "legal_risk": "Low",
   "overlap": "",
-  "source": "Go-big tab (Treasury; CBO $135.7B per point)"
+  "source": "M1 A (DEC-2026-12-05-15): JCT's $881B for 2025-34 (CBO publication 60814, SRC-6213) carried to FY2030-39 on CBO's own corporate base: its February 2026 baseline (current law, the 2025 act included) over its January 2025 baseline for 2025-34, x1.159; lo JCT unadjusted, hi the Tax Foundation's conventional $1,410B for 2027-36 on the 2025-act baseline (Options 3.0, July 2026). Was Treasury x1.2 ($1.65T)"
  },
  {
   "id": "H1a",
@@ -94,14 +94,14 @@
   "id": "G5",
   "option": "Buyback tax to 4%; corporate minimum to 21%",
   "channel": "General fund",
-  "lo": 0.4,
-  "mid": 0.4,
+  "lo": 0.22,
+  "mid": 0.27,
   "hi": 0.4,
   "in_base": "Yes",
   "reaches_middle": "No",
   "legal_risk": "Low",
   "overlap": "",
-  "source": "Go-big tab (Treasury)"
+  "source": "M1 A (DEC-2026-12-05-15): the buyback half at JCT's score (Treasury's $166.0B less JCT's $87B gap, CBO publication 60814, SRC-6213) x1.159 on CBO's corporate base = $91.6B; the minimum-tax half kept at Treasury's $137.4B x1.318 = $181.1B (no JCT gap named); lo both halves at the 2025-34 scores unadjusted ($0.22T); hi as booked before (Treasury x1.32, $0.40T)"
  },
  {
   "id": "G6",

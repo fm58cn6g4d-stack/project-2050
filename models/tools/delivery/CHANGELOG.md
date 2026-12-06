@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-delivery`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.12.0 (2026-12-06)
+
+M1 A (`DEC-2026-12-05-15`; R07-R17 stage 2, batch 2): the model reads the budget model's lower corporate rows (G1 and G5 at JCT's scores). No code, input or interface change.
+- **Results:** the business receipts the IRS's workload reads (`r_business`) fall about 17-20% a year (FY2030 $264.5B, was $330.1B); the demand-pressure readings follow the larger deficit (the rough inflation reading 0.172 points, was 0.166; the rough policy-rate reading 0.829, was 0.804; `demand_push_pct`, `tax_pull_bn` and the interest cost of a point move with them). A results change, so a minor version.
+
 ## 0.11.0 (2026-12-05)
 
 - **Fixed: the 2030 line cap ignored the first-year share** (Codex on #597). `demand_world.line_caps` converts the line workers the plan can add into transmission growth; in 2030 the delivery balance asks for only `build_first_year_share` (0.5) of the year's work, so the same workers staff twice the growth. The cap now divides by the share in 2030. A minor version: the `demand_world` results move.
