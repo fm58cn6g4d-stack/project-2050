@@ -57,7 +57,7 @@ Empty.
   - the take-home test at half pass-through (`-34`);
   - the decision log split by month, the FY2040 table by specification level and ranges beside headlines (`-29`);
   - the outside `legacy/` audit brief (`-29`, item 26);
-  - the 11 fixed and 136 unstated amounts (`-33`; the indexation list, #632, #639).
+  - the 9 fixed and 136 unstated amounts (`-33`; the indexation list, #632, #639).
 - **Everything else** owed is in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`, RF and WS rows).
 
 #### Scheduled
