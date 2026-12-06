@@ -22,9 +22,10 @@ A new panel, **"Packages to close the gap"**, carries package P4 as booked on ma
 | P4 at a VAT of about 4%, every fund netted | 94.60% |
 | P4 at a VAT of about 5%, every fund netted | 94.66% |
 | P4 at the booked VAT, both fund rates held, no cash cut | 94.07% |
-| Espen's choices (rows 1, 2, 3, 5, 24, 7, 8, 10, 32, 34, 33, 17, 17h, 9, 12, 13, 30; meals kept universal), booked VAT, both fund rates held | 98.45% |
+| Espen's choices (rows 1, 2, 3, 5, 24, 7, 8, 10, 32, 34, 33, 17, 17h, 9, 12, 13; meals kept universal), booked VAT, both fund rates held; row 30 off | 98.60% |
+| The recommended way on toward 95%: Espen's choices with physicians at 1.00 (17b in place of 17h) and reserve row 21 (housing stage 2 at half); row 30 off | 94.65% |
 
-- **Espen's set needs a choice.** None of the ceiling-and-hold combinations gives the 98.6% the lead quoted: at the booked VAT it is 102.84% with nothing held, 100.21% with health held and 98.44% with both held. The page uses both held until the lead or Espen says which.
+- **Row 30 is uncertain.** Espen chose the booked 2.88% VAT with both rates held (the lead, December 6). Row 30, the DHS rescission, is Espen's choice but marked uncertain ("if there's any left"), so it has its own switch, tagged uncertain, and is off in the ready-made sets. Switched on, it brings Espen's set to 98.44%. Espen is still choosing how to close the gap to 95%.
 - **Households.** The household table (memo part 1) sits beside the packages, because the page cannot compute it.
 - **Room for R24.6.** The levers are shaped as receipt and outlay series, so R24.6's editing by tax source can replace the VAT and top-end switches with real tax lines.
 - **In a recompute,** a package goes to `run.py` as rows: the starting point and each netted trim as outlays, and the top-end and VAT steps as receipts.

@@ -244,7 +244,11 @@ P4_MEMO = os.path.join(ROOT, "dossiers", "foundations", "fair-financing", "memos
 P4_PRICING = os.path.join(ROOT, "dossiers", "foundations", "fair-financing", "memos", "R07-R17-P4-trims-pricing.py")
 # Espen's own trims (the lead, December 6, from Espen's P4 page): meals kept universal (row 4 out). The page shows the
 # set at the booked VAT with both rates held until the lead names the ceiling and holds that go with it.
-ESPEN_P4 = ["1", "2", "3", "5", "24", "7", "8", "10", "32", "34", "33", "17", "17h", "9", "12", "13", "30"]
+ESPEN_P4 = ["1", "2", "3", "5", "24", "7", "8", "10", "32", "34", "33", "17", "17h", "9", "12", "13"]
+# Row 30 (the DHS rescission) is Espen's too, but marked uncertain ("if there's any left"): its own switch, off in the set
+UNCERTAIN_P4 = ("30",)
+# The lead's recommended way on to 95% (December 6): physicians at 1.00 (17b in place of 17h) and reserve row 21
+RECOMMENDED_P4 = [i for i in ESPEN_P4 if i != "17h"] + ["17b", "21"]
 
 
 def _p4_module():
@@ -297,7 +301,7 @@ def p4_data():
         m = memo.get(i, {})
         trims.append({"id": i, "line": m.get("line", ""), "label": m.get("change") or names.get(i, i),
                       "who": m.get("who", ""), "fund": P.FUND.get(i, "GF"), "group": group.get(i, "other"),
-                      "not_recommended": i in P.NOT_RECOMMENDED, "illustrative": i == "30",
+                      "not_recommended": i in P.NOT_RECOMMENDED, "illustrative": i == "30", "uncertain": i in UNCERTAIN_P4,
                       "replaces": P.REPLACES.get(i), "s": series(items)})
     nocash = [i for i in P.ORDER if i not in P.CASH]
     sets = []
@@ -312,7 +316,9 @@ def p4_data():
         add("p4-" + str(st), "P4 at a VAT of %s, every fund netted%s" % (lab, "" if ok else " (short of 95%)"), st, (), ids)
     ok, (_, ids, _, _) = P.solve(0.0, hold=("HF", "EF"), order=nocash)
     add("p4-held", "P4 at the booked VAT, both fund rates held, no cash cut", 0.0, ("HF", "EF"), ids)
-    add("p4-espen", "Espen's choices (meals kept universal), booked VAT, both fund rates held", 0.0, ("HF", "EF"), ESPEN_P4)
+    add("p4-espen", "Espen's choices (meals kept universal), booked VAT, both fund rates held; row 30 (uncertain) off", 0.0, ("HF", "EF"), ESPEN_P4)
+    add("p4-recommended", "Espen's choices with physicians at 1.00 (17b for 17h) and reserve row 21, booked VAT, both held; row 30 off",
+        0.0, ("HF", "EF"), RECOMMENDED_P4)
     hf_keep, ef_keep, lf_keep = P.NET["HF"], P.NET["EF"], P.NET["LF"]
     return {
         "status": "draft, not decided",

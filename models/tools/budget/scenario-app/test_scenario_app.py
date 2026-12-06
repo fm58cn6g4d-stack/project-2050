@@ -226,13 +226,19 @@ console.log(JSON.stringify({same:T.debt_public.every(function(v,i){return Math.a
         sets = DATA["p4"]["sets"]
         o = node("""var out = {}; %s.forEach(function (s) { out[s.id] = Core.pct(Core.totals([], [], {on: true, footing: s.footing, top: s.top,
                  vat: s.vat, hold: s.hold, trims: s.trims}), 'debt_public', 2056); }); console.log(JSON.stringify(out));""" % json.dumps(sets))
-        self.assertEqual(len(sets), 5)
+        self.assertEqual(len(sets), 6)
         for s in sets:
             self.assertAlmostEqual(o[s["id"]], s["check"], delta=0.01, msg=s["id"])
         self.assertIn("Draft, not decided", PAGE)
         esp = next(s for s in sets if s["id"] == "p4-espen")
         self.assertNotIn("4", esp["trims"])                    # meals kept universal
         self.assertEqual(esp["trims"], A.ESPEN_P4)
+        # the lead, December 6: Espen's set is 98.6% with row 30 (uncertain) off; the recommended way on is about 94.65%
+        self.assertAlmostEqual(esp["check"], 98.6, places=1)
+        self.assertNotIn("30", esp["trims"])
+        self.assertAlmostEqual(next(s for s in sets if s["id"] == "p4-recommended")["check"], 94.65, places=1)
+        self.assertTrue(next(t for t in DATA["p4"]["trims"] if t["id"] == "30")["uncertain"])
+        self.assertIn('id="pkgRow30"', PAGE)
         # a fund line nets: the health-fund row counts less when the fund's rate is not held
         n = node("var t=Core.pkgParts({on:true,trims:['17']}).trims, h=Core.pkgParts({on:true,hold:['HF'],trims:['17']}).trims;"
                  "console.log(JSON.stringify([t[%d], h[%d]]));" % (A.YB.index(2050), A.YB.index(2050)))

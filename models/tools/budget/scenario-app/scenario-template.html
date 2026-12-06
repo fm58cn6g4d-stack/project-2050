@@ -151,6 +151,7 @@ footer { color: var(--muted); font-size: .78rem; display: grid; gap: 4px }
     <label>VAT <select id="pkgVat"></select></label>
     <label><input type="checkbox" id="pkgHoldHF"> Hold the health contribution's rate</label>
     <label><input type="checkbox" id="pkgHoldEF"> Hold the education fund's rate</label>
+    <label><input type="checkbox" id="pkgRow30"> Row 30, the DHS rescission <span class="tag warnTag">uncertain: only if any is left</span></label>
   </div>
   <p class="costline" id="pkgLine"></p>
   <details id="pkgMenuBox"><summary>The trim menu (<span id="pkgCount">0</span> chosen)</summary><div id="pkgMenu"></div></details>
@@ -922,6 +923,7 @@ if (typeof module !== "undefined") module.exports = Core;
     });
     var clr = el("button", { class: "btn ghost", type: "button" }, "No package"); clr.addEventListener("click", function () { S.pkg = JSON.parse(JSON.stringify(PKG0)); changed(); }); sets.appendChild(clr);
     $("pkgOn").checked = !!pk.on; $("pkgFoot").checked = !!pk.footing; $("pkgTop").checked = !!pk.top;
+    $("pkgRow30").checked = (pk.trims || []).indexOf("30") >= 0;
     $("pkgHoldHF").checked = (pk.hold || []).indexOf("HF") >= 0; $("pkgHoldEF").checked = (pk.hold || []).indexOf("EF") >= 0;
     var vs = $("pkgVat"); vs.textContent = "";
     [0, 0.5, 1.12, 1.5, 2.12, 2.5, 3].forEach(function (st) {
@@ -947,7 +949,7 @@ if (typeof module !== "undefined") module.exports = Core;
           S.pkg.trims = ids; S.pkg.on = true; delete S.pkg.set; changed();
         });
         r.appendChild(cb);
-        r.appendChild(el("span", null, t.id + ". " + (t.line ? t.line + ": " : "") + t.label + (t.not_recommended ? " (the memo does not recommend it)" : "") + (t.illustrative ? " (illustrative)" : "")));
+        r.appendChild(el("span", null, t.id + ". " + (t.line ? t.line + ": " : "") + t.label + (t.not_recommended ? " (the memo does not recommend it)" : "") + (t.illustrative ? " (illustrative)" : "") + (t.uncertain ? " (uncertain: only if any is left)" : "")));
         r.appendChild(el("span", { class: "num" }, sgn(single(t.id)) + " pts"));
         r.appendChild(el("span", { class: "who" }, "Paid by the " + FUNDNAME[t.fund] + (t.fund !== "GF" && (pk.hold || []).indexOf(t.fund) < 0 ? " (netted: only part reaches debt)" : "") + (t.who ? " · " + t.who : "") + (t.replaces ? " · replaces row " + t.replaces : "")));
         menu.appendChild(r);
@@ -962,6 +964,11 @@ if (typeof module !== "undefined") module.exports = Core;
   $("pkgFoot").addEventListener("change", function () { pkgToggle("footing", $("pkgFoot").checked); });
   $("pkgTop").addEventListener("change", function () { pkgToggle("top", $("pkgTop").checked); });
   $("pkgVat").addEventListener("change", function () { pkgToggle("vat", +$("pkgVat").value); });
+  // Row 30 is Espen's choice but uncertain (the lead, December 6): its own switch, off in Espen's ready-made sets
+  $("pkgRow30").addEventListener("change", function () {
+    var ids = (S.pkg.trims || []).filter(function (x) { return x !== "30"; }); if ($("pkgRow30").checked) ids.push("30");
+    S.pkg.trims = ids; S.pkg.on = true; delete S.pkg.set; changed();
+  });
   ["HF", "EF"].forEach(function (f) { $("pkgHold" + f).addEventListener("change", function () {
     var h = (S.pkg.hold || []).filter(function (x) { return x !== f; }); if ($("pkgHold" + f).checked) h.push(f); pkgToggle("hold", h); }); });
 
