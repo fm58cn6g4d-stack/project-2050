@@ -8,6 +8,8 @@ Role: the decision memos of stage G's financing settlement ([`../2-settlement.md
 
 [R07-R17-P4-trims](R07-R17-P4-trims.md) (December 5, 2026, draft): package P4 after Espen's answers. P2's top-end measures, the 95% target, and trims to the plan's ambitions in place of a large VAT, at VAT ceilings of 2.88%, about 4% and about 5%, with the full trim menu (the audit's M2 list in context). Options and recommendations; nothing booked.
 
+[R07-R17-stage2-booking-plan](R07-R17-stage2-booking-plan.md) (December 6, 2026, plan): how P4, as Espen chose it (`DEC-2026-12-06-01` to `-07`), is booked into the models in eleven batches, with each of the P4 memo's part 5 checks settled and the expected FY2056 result. Nothing booked by the plan itself.
+
 ## The forks and the answers
 
 FY2040 effects are each choice's own effect on the general-fund gap as booked (`../2-settlement.md` part 2), in nominal $B.
