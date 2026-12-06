@@ -48,6 +48,11 @@ class Reading(unittest.TestCase):
         self.assertEqual([(a, s) for a, _, s in got], [('$1.5-3 billion', 'appropriation or total'),
                                                        ('$0.14-0.26 billion', 'appropriation or total')])
 
+    def test_thresholds_stay_thresholds_at_any_size(self):
+        got = classes('The 2025 law\'s $1,000,000 home equity limit; no federal funds for a project of $100,000,000 or more; '
+                      'a tax on wealth above $50 million; not more than $25,000,000,000 appropriated.')
+        self.assertEqual([s for _, _, s in got], ['per person or threshold'] * 3 + ['appropriation or total'])
+
     def test_amounts_written_in_full_are_classed_by_size(self):
         got = classes('Obligations are limited to $80,971,000,000 in 2030; the fee is $1,250.')
         self.assertEqual([s for _, _, s in got], ['appropriation or total', 'per person or threshold'])
