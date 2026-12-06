@@ -145,6 +145,25 @@ console.log(JSON.stringify({order:Math.abs(ab-ba), add:Math.abs(ab-sum), named:C
         self.assertLess(o["add"], 1e-9)
         self.assertEqual(o["named"], 1)
 
+    def test_p4_sets_reproduce_the_memo(self):
+        # scenario app v2 (Espen's answer A): each ready-made P4 set gives the FY2056 debt that the memo's own pricing
+        # script gives (R07-R17-P4-trims-pricing.py, goal_cost.py --estimate), to 0.01 point
+        sets = DATA["p4"]["sets"]
+        o = node("""var out = {}; %s.forEach(function (s) { out[s.id] = Core.pct(Core.totals([], [], {on: true, footing: s.footing, top: s.top,
+                 vat: s.vat, hold: s.hold, trims: s.trims}), 'debt_public', 2056); }); console.log(JSON.stringify(out));""" % json.dumps(sets))
+        self.assertEqual(len(sets), 5)
+        for s in sets:
+            self.assertAlmostEqual(o[s["id"]], s["check"], delta=0.01, msg=s["id"])
+        self.assertIn("Draft, not decided", PAGE)
+        esp = next(s for s in sets if s["id"] == "p4-espen")
+        self.assertNotIn("4", esp["trims"])                    # meals kept universal
+        self.assertEqual(esp["trims"], A.ESPEN_P4)
+        # a fund line nets: the health-fund row counts less when the fund's rate is not held
+        n = node("var t=Core.pkgParts({on:true,trims:['17']}).trims, h=Core.pkgParts({on:true,hold:['HF'],trims:['17']}).trims;"
+                 "console.log(JSON.stringify([t[%d], h[%d]]));" % (A.YB.index(2050), A.YB.index(2050)))
+        self.assertLess(abs(n[0]), abs(n[1]))
+        self.assertAlmostEqual(n[0] / n[1], DATA["p4"]["net"]["HF"][1], places=5)
+
     def test_page_never_calls_a_margin_a_surplus(self):
         self.assertNotIn("general-fund surplus", PAGE.lower())
         self.assertIn("never shown here as a surplus", PAGE)

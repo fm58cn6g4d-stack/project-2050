@@ -101,6 +101,12 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .status { font-size: .82rem; color: var(--muted) }
 pre.export { white-space: pre-wrap; font-family: var(--font-num); font-size: .76rem; background: var(--soft); padding: 10px; border-radius: 6px; max-height: 320px; overflow: auto }
 footer { color: var(--muted); font-size: .78rem; display: grid; gap: 4px }
+.pkgctl { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .9rem }
+.pkgctl label { display: inline-flex; gap: 6px; align-items: center }
+.trimgrp { margin: 10px 0 4px; font-weight: 600; font-size: .9rem }
+.trimrow { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 8px; align-items: start; padding: 4px 0; border-bottom: 1px solid var(--rule); font-size: .86rem }
+.trimrow .who { grid-column: 2 / 4; color: var(--muted); font-size: .8rem }
+.warnTag { background: var(--soft); color: var(--warn) }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important } }
 </style>
 
@@ -126,6 +132,23 @@ footer { color: var(--muted); font-size: .78rem; display: grid; gap: 4px }
   </div>
   <div class="tablewrap"><table id="totTable"></table></div>
   <p class="note" id="totNote"></p>
+</section>
+
+<section class="panel" aria-labelledby="h-pkg">
+  <div class="row" style="justify-content:space-between"><h2 id="h-pkg">Packages to close the gap</h2><span class="tag warnTag" id="pkgStatus">Draft, not decided</span></div>
+  <p class="note" id="pkgIntro"></p>
+  <div class="row" id="pkgSets"></div>
+  <div class="pkgctl">
+    <label><input type="checkbox" id="pkgOn"> Use a package</label>
+    <label><input type="checkbox" id="pkgFoot"> Start from the unbooked list and the audit's corrections</label>
+    <label><input type="checkbox" id="pkgTop"> P2's top-end measures: the surtax from FY2037, a third point, the G11 band</label>
+    <label>VAT <select id="pkgVat"></select></label>
+    <label><input type="checkbox" id="pkgHoldHF"> Hold the health contribution's rate</label>
+    <label><input type="checkbox" id="pkgHoldEF"> Hold the education fund's rate</label>
+  </div>
+  <p class="costline" id="pkgLine"></p>
+  <details id="pkgMenuBox"><summary>The trim menu (<span id="pkgCount">0</span> chosen)</summary><div id="pkgMenu"></div></details>
+  <details><summary>Household tests for the memo's sets (from the memo's household run; this page cannot compute them)</summary><div class="tablewrap"><table id="pkgHH"></table></div></details>
 </section>
 
 <section class="panel" aria-labelledby="h-wi">
@@ -322,9 +345,30 @@ var Core = (function () {
   }
   // The whole budget under a scenario ($B): the booked plan plus the edits and the what-if cases, with interest on the
   // change at the engine's marginal rate (fiscal-model.py debt_roll: half a year on the year's own flow).
-  function totals(records, whatifs) {
+  // Package P4 (memo R07-R17-P4-trims; draft, not decided) as yearly $B: `foot` the starting point (the unbooked list
+  // and the audit's corrections), `trims` the menu rows netted for the fund that pays each (unless its rate is held),
+  // `rev` the receipts P2's top-end measures and the VAT step add. pk: {on, footing, top, vat, hold: [], trims: []}.
+  function pkgNet(fund, s, hold) {
+    var P = D.p4, nt = P.net[fund];
+    if (!nt || (hold || []).indexOf(fund) >= 0) return s.slice();
+    return s.map(function (v, i) { return BY[i] >= nt[0] ? v * nt[1] : v; });
+  }
+  function pkgTrim(id) { return (D.p4.trims || []).filter(function (t) { return t.id === id; })[0]; }
+  function pkgParts(pk) {
+    var n = BY.length, out = { foot: zeros(n), trims: zeros(n), rev: zeros(n), byTrim: {} }, P = D.p4;
+    if (!pk || !pk.on || !P) return out;
+    var hold = pk.hold || [], add = function (a, s, k) { for (var i = 0; i < n; i++) a[i] += k * s[i]; };
+    if (pk.footing) { add(out.foot, P.unbooked, 1); add(out.foot, P.corr, 1); add(out.foot, pkgNet("HF", P.c4, hold), 1); }
+    if (pk.top) P.top.forEach(function (t) { add(out.rev, t.s, -1); });
+    if (+pk.vat) add(out.rev, P.vat_point, -(+pk.vat));
+    (pk.trims || []).forEach(function (id) { var t = pkgTrim(id); if (!t) return; var s = pkgNet(t.fund, t.s, hold); out.byTrim[id] = s; add(out.trims, s, 1); });
+    return out;
+  }
+  function totals(records, whatifs, pk) {
     var n = BY.length, T = D.totals.booked_plan, dOut = zeros(n), dRev = zeros(n), dInt = zeros(n), shift = zeros(n);
     records.forEach(function (r) { var t = recordTotal(r); for (var i = 0; i < n; i++) dOut[i] += t[i] / 1000; });
+    var pp = pkgParts(pk);
+    for (var j = 0; j < n; j++) { dOut[j] += pp.foot[j] + pp.trims[j]; dRev[j] += pp.rev[j]; }
     D.whatifs.forEach(function (c) {
       if (whatifs.indexOf(c.id) < 0) return;
       for (var i = 0; i < n; i++) { dOut[i] += c.out[i]; dRev[i] += c.rev[i]; if (c.int) dInt[i] += c.int[i]; if (c.shift && BY[i] >= c.shift_from) shift[i] += c.shift / 100; }
@@ -375,6 +419,7 @@ var Core = (function () {
   // What the recompute cannot fix and the reader must see (scenario_reform.py `flags`, less its inputs check)
   function flags(sc) {
     var out = [], R = D.replaced || [];
+    if (sc.pkg && sc.pkg.on) out.push("package (draft, not decided): its rows are the memo's quick estimates, each trim already netted for the fund that pays it; the recompute adds them as general-fund rows");
     (sc.records || []).forEach(function (r) {
       var rid = r.kind + ":" + r.id;
       if (r.kind === "plan") {
@@ -387,6 +432,17 @@ var Core = (function () {
         out.push(rid + ": edits Social Security or Medicare spending; the recompute moves unified deficits and debt, not the trust fund's balance or its tests");
     });
     return out;
+  }
+  // A package as reform rows: the starting point and each trim as outlays (each trim already netted for its fund, as
+  // the memo prices it), P2's top-end measures and the VAT step as receipts. Mirrors scenario_reform.py `package_rows`.
+  function pkgRows(pk) {
+    var rows = [], pp = pkgParts(pk);
+    if (!pk || !pk.on) return rows;
+    var put = function (id, label, side, s) { var fy = {}, any = false; BY.forEach(function (y, i) { if (Math.abs(s[i]) >= 5e-7) { fy[y] = r6(s[i]); any = true; } }); if (any) rows.push({ id: id, label: label, side: side, fy: fy }); };
+    put("package:footing", "Package (draft): the unbooked list and the audit's corrections", "outlays", pp.foot);
+    put("package:receipts", "Package (draft): P2's top-end measures and the VAT step", "revenue", pp.rev);
+    (pk.trims || []).forEach(function (id) { if (pp.byTrim[id]) put("package:trim:" + id, "Package (draft): trim " + id + " " + (pkgTrim(id).line || ""), "outlays", pp.byTrim[id]); });
+    return rows;
   }
   function reform(sc) {
     var M = D.meta, rows = [], skipped = [], name = sc.name || "Untitled scenario";
@@ -404,6 +460,7 @@ var Core = (function () {
         if (any) rows.push({ id: "whatif:" + id + ":" + s[0], label: "What-if (not a booking): " + c.label, side: s[0], fy: fy });
       });
     });
+    pkgRows(sc.pkg).forEach(function (r) { rows.push(r); });
     return { id: "scenario-" + slug(name), label: "Scenario app: " + name, kind: "rows", base: "plan", case: "mixed",
              source: "scenario app v" + M.app_version + " on account ledger v" + M.ledger_version + " (inputs " + M.inputs_sha256 + ")",
              scenario: { name: name, description: sc.desc || sc.description || "", app_version: M.app_version, ledger_version: M.ledger_version,
@@ -414,7 +471,7 @@ var Core = (function () {
   // what-ifs, the skipped ones included (Codex on #631: a run on an older booking, or with the rate case toggled since,
   // must not pass as this scenario's recompute)
   function recomputeKey(sc) {
-    return JSON.stringify({ inputs: D.meta.inputs_sha256, whatifs: (sc.whatifs || []).slice().sort(), rows: reform(sc).rows });
+    return JSON.stringify({ inputs: D.meta.inputs_sha256, whatifs: (sc.whatifs || []).slice().sort(), pkg: sc.pkg && sc.pkg.on ? sc.pkg : null, rows: reform(sc).rows });
   }
   // A recompute's results.json, checked against this scenario: run by MOD-budget on the booked plan, made on this
   // page's inputs, with the same what-ifs and the same rows the page would export now (within $1,000 a year).
@@ -444,7 +501,7 @@ var Core = (function () {
     yrs.forEach(function (y) { rec.years[y] = { debt_gdp: rr[y].debt_gdp, deficit_gdp: rr[y].deficit_gdp, booked_debt_gdp: bp[y].debt_gdp, change_debt_gdp: ch[y].debt_gdp, change_deficit_bn: ch[y].deficit_bn }; });
     return { ok: true, rec: rec };
   }
-  return { init: init, reform: reform, recomputed: recomputed, recomputeKey: recomputeKey, flags: flags, acctBase: acctBase, acctLaw: acctLaw, groupBase: groupBase, planBase: planBase, target: target,
+  return { init: init, pkgParts: pkgParts, pkgTrim: pkgTrim, reform: reform, recomputed: recomputed, recomputeKey: recomputeKey, flags: flags, acctBase: acctBase, acctLaw: acctLaw, groupBase: groupBase, planBase: planBase, target: target,
            makeRecord: makeRecord, accountDelta: accountDelta, groupDelta: groupDelta, planDelta: planDelta,
            recordTotal: recordTotal, fullDelta: fullDelta, totals: totals, pct: pct, law: law, gdpM: gdpM,
            replaced: replaced, overlapping: overlapping, acc: function (k) { return ACC[k]; }, grp: function (k) { return GRP[k]; }, pln: function (k) { return PLN[k]; } };
@@ -458,7 +515,8 @@ if (typeof module !== "undefined") module.exports = Core;
   var D = JSON.parse(document.getElementById("data").textContent);
   Core.init(D);
   var M = D.meta, BY = M.budget_years, EY = M.edit_years, YRS = M.years;
-  var S = { records: [], whatifs: [], name: "", desc: "", view: "group", sel: null, unit: "pct", savedId: null, recomputed: null };
+  var PKG0 = { on: false, footing: true, top: true, vat: 0, hold: [], trims: [] };
+  var S = { records: [], whatifs: [], name: "", desc: "", view: "group", sel: null, unit: "pct", savedId: null, recomputed: null, pkg: JSON.parse(JSON.stringify(PKG0)) };
   var saved = [], compare = [], store = null, storeKind = "none";
   var $ = function (id) { return document.getElementById(id); };
   function el(tag, attrs, text) { var e = document.createElement(tag); if (attrs) for (var k in attrs) { if (k === "class") e.className = attrs[k]; else e.setAttribute(k, attrs[k]); } if (text != null) e.textContent = text; return e; }
@@ -470,8 +528,8 @@ if (typeof module !== "undefined") module.exports = Core;
   function at(arr, y) { return arr[BY.indexOf(y)]; }
 
   // ---------------------------------------------------------------- draft in the browser (a convenience only)
-  function saveDraft() { try { localStorage.setItem("p2050-scenario-draft", JSON.stringify({ records: S.records, whatifs: S.whatifs, name: S.name, desc: S.desc, savedId: S.savedId, recomputed: S.recomputed })); } catch (e) {} }
-  try { var dr = JSON.parse(localStorage.getItem("p2050-scenario-draft") || "null"); if (dr && dr.records) { S.records = dr.records; S.whatifs = dr.whatifs || []; S.name = dr.name || ""; S.desc = dr.desc || ""; S.savedId = dr.savedId || null; S.recomputed = dr.recomputed || null; } } catch (e) {}
+  function saveDraft() { try { localStorage.setItem("p2050-scenario-draft", JSON.stringify({ records: S.records, whatifs: S.whatifs, pkg: S.pkg, name: S.name, desc: S.desc, savedId: S.savedId, recomputed: S.recomputed })); } catch (e) {} }
+  try { var dr = JSON.parse(localStorage.getItem("p2050-scenario-draft") || "null"); if (dr && dr.records) { S.records = dr.records; S.whatifs = dr.whatifs || []; S.name = dr.name || ""; S.desc = dr.desc || ""; S.savedId = dr.savedId || null; S.recomputed = dr.recomputed || null; if (dr.pkg) S.pkg = dr.pkg; } } catch (e) {}
 
   // ---------------------------------------------------------------- charts
   function lineChart(svg, opt) {
@@ -510,7 +568,7 @@ if (typeof module !== "undefined") module.exports = Core;
   // ---------------------------------------------------------------- the whole budget
   var LAW = Core.law(), BOOK = Core.totals([], []);
   function renderTotals() {
-    var T = Core.totals(S.records, S.whatifs);
+    var T = Core.totals(S.records, S.whatifs, S.pkg);
     var d56 = Core.pct(T, "debt_public", 2056), b56 = Core.pct(BOOK, "debt_public", 2056), cost = d56 - b56;
     var k = $("kpis"); k.textContent = "";
     function kpi(label, val, sub, lead) { var d = el("div", { class: "kpi" + (lead ? " lead" : "") }); d.appendChild(el("small", null, label)); d.appendChild(el("b", null, val)); d.appendChild(el("small", null, sub)); k.appendChild(d); }
@@ -727,6 +785,72 @@ if (typeof module !== "undefined") module.exports = Core;
   $("search").addEventListener("input", renderList); outSel.addEventListener("change", renderList); $("showFoot").addEventListener("change", renderList);
   $("unit").addEventListener("change", function () { S.unit = $("unit").value; renderTotals(); });
 
+  // ---------------------------------------------------------------- packages (memo R07-R17-P4-trims; draft, not decided)
+  var P4 = D.p4, GRPNAME = { fewer: "Fewer things well", providers: "Provider pay (health fund)", services: "Benefits and the number served", cash: "Cash benefits", other: "Current-law lines, timing, and rows the memo does not recommend" };
+  var FUNDNAME = { GF: "general fund", HF: "health fund", EF: "education fund", LF: "paid-leave fund" };
+  function pkgCost(pk) { return Core.pct(Core.totals([], [], pk), "debt_public", 2056) - Core.pct(BOOK, "debt_public", 2056); }
+  function pkgLabel(pk) {
+    if (!pk || !pk.on) return "";
+    var v = P4.vat_booked + (+pk.vat || 0);
+    return "Package (draft, not decided): VAT " + v.toFixed(2) + "%" + (pk.top ? ", P2's top-end measures" : "") + (pk.footing ? ", from the unbooked list and corrections" : ", from the booked plan") +
+      ((pk.hold || []).length ? ", " + pk.hold.map(function (f) { return FUNDNAME[f]; }).join(" and ") + " rate held" : "") + ", " + (pk.trims || []).length + " trims";
+  }
+  function renderPkg() {
+    if (!P4) return;
+    var pk = S.pkg;
+    $("pkgIntro").textContent = "Package P4 from memo R07-R17-P4-trims: " + P4.status + ". Every figure is the memo's quick estimate, not a model run, and illustrative. " +
+      "A trim to a line a dedicated fund pays reaches debt only in part (the fund's own rate falls instead) unless that fund's rate is held. Starting from the unbooked list and the audit's corrections puts FY2056 at about 121.8% before any package.";
+    var sets = $("pkgSets"); sets.textContent = "";
+    P4.sets.forEach(function (st) {
+      var b = el("button", { class: "btn ghost", type: "button" }, st.label);
+      b.addEventListener("click", function () { S.pkg = { on: true, footing: st.footing, top: st.top, vat: st.vat, hold: st.hold.slice(), trims: st.trims.slice(), set: st.id }; changed(); });
+      sets.appendChild(b);
+    });
+    var clr = el("button", { class: "btn ghost", type: "button" }, "No package"); clr.addEventListener("click", function () { S.pkg = JSON.parse(JSON.stringify(PKG0)); changed(); }); sets.appendChild(clr);
+    $("pkgOn").checked = !!pk.on; $("pkgFoot").checked = !!pk.footing; $("pkgTop").checked = !!pk.top;
+    $("pkgHoldHF").checked = (pk.hold || []).indexOf("HF") >= 0; $("pkgHoldEF").checked = (pk.hold || []).indexOf("EF") >= 0;
+    var vs = $("pkgVat"); vs.textContent = "";
+    [0, 0.5, 1.12, 1.5, 2.12, 2.5, 3].forEach(function (st) {
+      var c = P4.ceilings.filter(function (x) { return Math.abs(x.step - st) < 1e-9; })[0];
+      var op = el("option", { value: st }, (P4.vat_booked + st).toFixed(2) + "%" + (c ? " (" + (st ? c.label : "booked") + ")" : "")); if (Math.abs((+pk.vat || 0) - st) < 1e-9) op.selected = true; vs.appendChild(op);
+    });
+    var cost = pkgCost(pk), d56 = Core.pct(Core.totals([], [], pk), "debt_public", 2056);
+    $("pkgLine").className = "costline" + (pk.on && d56 < 95 ? " ok" : "");
+    $("pkgLine").textContent = pk.on ? "The package alone: FY2056 debt about " + f1(d56) + "% of GDP (" + sgn(cost) + " points against the booked plan), illustrative; the target is under 95% (a 5-point margin). " + pkgLabel(pk) + "." :
+      "No package. Pick a ready-made set above or switch one on and choose trims.";
+    $("pkgCount").textContent = (pk.trims || []).length;
+    var menu = $("pkgMenu"); menu.textContent = "";
+    var single = function (id) { return pkgCost({ on: true, footing: false, top: false, vat: 0, hold: pk.hold || [], trims: [id] }); };
+    ["fewer", "providers", "services", "cash", "other"].forEach(function (g) {
+      var rows = P4.trims.filter(function (t) { return t.group === g; }); if (!rows.length) return;
+      menu.appendChild(el("div", { class: "trimgrp" }, GRPNAME[g]));
+      rows.forEach(function (t) {
+        var r = el("div", { class: "trimrow" }), cb = el("input", { type: "checkbox", id: "trim-" + t.id, "aria-label": "Trim " + t.id });
+        cb.checked = (pk.trims || []).indexOf(t.id) >= 0;
+        cb.addEventListener("change", function () {
+          var ids = (S.pkg.trims || []).filter(function (x) { return x !== t.id; });
+          if (cb.checked) { ids = ids.filter(function (x) { return x !== t.replaces && !(P4.trims.some(function (o) { return o.id === x && o.replaces === t.id; })); }); ids.push(t.id); }
+          S.pkg.trims = ids; S.pkg.on = true; delete S.pkg.set; changed();
+        });
+        r.appendChild(cb);
+        r.appendChild(el("span", null, t.id + ". " + (t.line ? t.line + ": " : "") + t.label + (t.not_recommended ? " (the memo does not recommend it)" : "") + (t.illustrative ? " (illustrative)" : "")));
+        r.appendChild(el("span", { class: "num" }, sgn(single(t.id)) + " pts"));
+        r.appendChild(el("span", { class: "who" }, "Paid by the " + FUNDNAME[t.fund] + (t.fund !== "GF" && (pk.hold || []).indexOf(t.fund) < 0 ? " (netted: only part reaches debt)" : "") + (t.who ? " · " + t.who : "") + (t.replaces ? " · replaces row " + t.replaces : "")));
+        menu.appendChild(r);
+      });
+    });
+    var hh = $("pkgHH"); hh.textContent = "";
+    var hr = el("tr"); ["VAT ceiling", "Reaches 95%?", "Trims beyond fewer things well", "Trims, FY2040", "FY2056 debt", "FY2040 debt", "B3 (at most 10%)", "A2", "Smallest added step"].forEach(function (h) { hr.appendChild(el("th", null, h)); }); hh.appendChild(hr);
+    P4.households.forEach(function (row) { var tr = el("tr"); row.forEach(function (c) { tr.appendChild(el("td", null, c)); }); hh.appendChild(tr); });
+  }
+  function pkgToggle(key, val) { S.pkg[key] = val; if (key !== "on") S.pkg.on = true; delete S.pkg.set; changed(); }
+  $("pkgOn").addEventListener("change", function () { pkgToggle("on", $("pkgOn").checked); });
+  $("pkgFoot").addEventListener("change", function () { pkgToggle("footing", $("pkgFoot").checked); });
+  $("pkgTop").addEventListener("change", function () { pkgToggle("top", $("pkgTop").checked); });
+  $("pkgVat").addEventListener("change", function () { pkgToggle("vat", +$("pkgVat").value); });
+  ["HF", "EF"].forEach(function (f) { $("pkgHold" + f).addEventListener("change", function () {
+    var h = (S.pkg.hold || []).filter(function (x) { return x !== f; }); if ($("pkgHold" + f).checked) h.push(f); pkgToggle("hold", h); }); });
+
   // ---------------------------------------------------------------- the change list and export
   function debtCost(records, whatifs) { return Core.pct(Core.totals(records, whatifs), "debt_public", 2056) - Core.pct(BOOK, "debt_public", 2056); }
   function renderChanges() {
@@ -750,8 +874,8 @@ if (typeof module !== "undefined") module.exports = Core;
   }
   function slug(s) { return (s || "scenario").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48) || "scenario"; }
   function exportText(sc) {
-    var T = Core.totals(sc.records, sc.whatifs), L = [], yrs = [2029, 2030, 2035, 2036, 2040, 2045, 2050, 2056];
-    var d56 = Core.pct(T, "debt_public", 2056), cost = debtCost(sc.records, sc.whatifs);
+    var T = Core.totals(sc.records, sc.whatifs, sc.pkg), L = [], yrs = [2029, 2030, 2035, 2036, 2040, 2045, 2050, 2056];
+    var d56 = Core.pct(T, "debt_public", 2056), cost = d56 - Core.pct(BOOK, "debt_public", 2056);
     L.push("PROJECT 2050 SCENARIO: " + (sc.name || "(unnamed)"));
     if (sc.desc) L.push(sc.desc);
     L.push("Made with the scenario app v" + M.app_version + " on ledger " + M.ledger_version + " (inputs " + M.inputs_sha256 + "), " + new Date().toISOString().slice(0, 10) + ". Illustrative arithmetic, not a recompute and not a booking.");
@@ -764,6 +888,7 @@ if (typeof module !== "undefined") module.exports = Core;
     if (sc.recomputed) L.push("RECOMPUTED by " + sc.recomputed.model_id + " v" + sc.recomputed.model_version + " (loaded " + sc.recomputed.loaded + "): FY2056 debt " + f1(sc.recomputed.years["2056"].debt_gdp) + "% of GDP, " + sgn(sc.recomputed.years["2056"].change_debt_gdp) + " points against the booked plan.");
     L.push("Cost to the goals: " + sgn(cost) + " points of FY2056 debt against the booked plan; FY2056 debt " + f1(d56) + "% against the goal of under 100% (DEC-2026-12-03-01).");
     L.push("");
+    if (sc.pkg && sc.pkg.on) L.push("PACKAGE (draft, not decided; quick estimate): " + pkgLabel(sc.pkg).replace(/^Package \(draft, not decided\): /, "") + "; trims: " + (sc.pkg.trims.join(", ") || "none") + ". The package alone: " + sgn(pkgCost(sc.pkg)) + " points of FY2056 debt.");
     L.push("WHAT-IF CASES ON (what-ifs, not bookings): " + (sc.whatifs.length ? sc.whatifs.map(function (id) { var c = D.whatifs.filter(function (x) { return x.id === id; })[0]; return c ? c.label : id; }).join("; ") : "none"));
     L.push("");
     L.push("CHANGES BY ACCOUNT ($ millions; FY" + EY[0] + "-" + EY[EY.length - 1] + "; account and group edits hold their FY2036 share of GDP after FY2036, plan-line edits run to FY2056)");
@@ -787,7 +912,7 @@ if (typeof module !== "undefined") module.exports = Core;
     return L.join("\n");
   }
   $("copyBtn").addEventListener("click", function () {
-    var txt = exportText({ name: S.name, desc: S.desc, records: S.records, whatifs: S.whatifs, recomputed: S.recomputed }), box = $("exportBox");
+    var txt = exportText({ name: S.name, desc: S.desc, records: S.records, whatifs: S.whatifs, pkg: S.pkg, recomputed: S.recomputed }), box = $("exportBox");
     box.textContent = txt; box.hidden = false;
     var done = function (ok) { $("saveStatus").textContent = ok ? "Copied. The text is also shown below." : "Your browser blocked copying: select the text below and copy it."; if (!ok) { var rg = document.createRange(); rg.selectNodeContents(box); var sl = window.getSelection(); sl.removeAllRanges(); sl.addRange(rg); } };
     try { navigator.clipboard.writeText(txt).then(function () { done(true); }, function () { done(false); }); } catch (e) { done(false); }
@@ -811,7 +936,7 @@ if (typeof module !== "undefined") module.exports = Core;
   function renderRecomputed() {
     var box = $("recBox"), R = S.recomputed; box.textContent = "";
     if (!R) { box.appendChild(el("p", { class: "note" }, "Not recomputed: every figure on this page is illustrative.")); return; }
-    var T = Core.totals(S.records, S.whatifs.filter(function (w) { return R.not_recomputed.indexOf(w) < 0; }));
+    var T = Core.totals(S.records, S.whatifs.filter(function (w) { return R.not_recomputed.indexOf(w) < 0; }), S.pkg);
     box.appendChild(el("p", { class: "note" }, "Recomputed by " + R.model_id + " v" + R.model_version + (R.commit ? " at " + String(R.commit).slice(0, 10) : "") + ", loaded " + R.loaded +
       ". The model's own figures, shown apart from this page's illustrative ones and never added to them. They cover spending and receipt changes only, not the trust funds' or the settlement's responses." +
       (R.not_recomputed.length ? " Not in the recompute: " + R.not_recomputed.join(", ") + " (it adds interest directly, which a reform cannot carry)." : "")));
@@ -827,16 +952,16 @@ if (typeof module !== "undefined") module.exports = Core;
   }
 
   // ---------------------------------------------------------------- storage: the app's own store, the browser as a fallback
-  function summary(sc) { var T = Core.totals(sc.records, sc.whatifs); return { debt_2056: +f2(Core.pct(T, "debt_public", 2056)), deficit_2040: +f2(Core.pct(T, "deficit", 2040)) }; }
+  function summary(sc) { var T = Core.totals(sc.records, sc.whatifs, sc.pkg); return { debt_2056: +f2(Core.pct(T, "debt_public", 2056)), deficit_2040: +f2(Core.pct(T, "deficit", 2040)) }; }
   function localList() { try { return JSON.parse(localStorage.getItem("p2050-scenarios") || "[]"); } catch (e) { return []; } }
   function localPut(list) { try { localStorage.setItem("p2050-scenarios", JSON.stringify(list)); return true; } catch (e) { return false; } }
   function setSaved(list) { saved = list.sort(function (a, b) { return (b.updated || "").localeCompare(a.updated || ""); }); compare = compare.filter(function (id) { return saved.some(function (s) { return s.id === id; }); }); renderSaved(); renderCompare(); }
   $("saveBtn").addEventListener("click", function () {
     var name = S.name.trim() || "Untitled scenario", now = new Date().toISOString();
     var id = S.savedId || (slug(name) + "-" + now.slice(0, 19).replace(/[^0-9]/g, ""));
-    var snap = JSON.parse(JSON.stringify({ r: S.records, w: S.whatifs }));   // a saved scenario never shares arrays with the working one
-    var doc = { name: name, description: S.desc, records: snap.r, whatifs: snap.w, app_version: M.app_version, ledger_version: M.ledger_version,
-                inputs_sha256: M.inputs_sha256, updated: now, summary: summary(S), recomputed: S.recomputed, export_text: exportText({ name: name, desc: S.desc, records: S.records, whatifs: S.whatifs, recomputed: S.recomputed }) };
+    var snap = JSON.parse(JSON.stringify({ r: S.records, w: S.whatifs, p: S.pkg }));   // a saved scenario never shares arrays with the working one
+    var doc = { name: name, description: S.desc, records: snap.r, whatifs: snap.w, pkg: snap.p, app_version: M.app_version, ledger_version: M.ledger_version,
+                inputs_sha256: M.inputs_sha256, updated: now, summary: summary(S), recomputed: S.recomputed, export_text: exportText({ name: name, desc: S.desc, records: S.records, whatifs: S.whatifs, pkg: S.pkg, recomputed: S.recomputed }) };
     $("saveStatus").textContent = "Saving…";
     if (store) {
       store.collection("scenarios").doc(id).set(doc).then(function () { S.savedId = id; saveDraft(); $("saveStatus").textContent = "Saved in the app as “" + name + "”."; },
@@ -847,7 +972,7 @@ if (typeof module !== "undefined") module.exports = Core;
       else $("saveStatus").textContent = "Not saved: this browser blocks storage. Copy the scenario as text instead.";
     }
   });
-  function load(sc) { var c = JSON.parse(JSON.stringify({ r: sc.records || [], w: sc.whatifs || [] })); S.records = c.r; S.whatifs = c.w; S.name = sc.name || ""; S.desc = sc.description || ""; S.savedId = sc.id; S.recomputed = sc.recomputed || null; $("scenName").value = S.name; $("scenDesc").value = S.desc; changed(); $("saveStatus").textContent = "Loaded “" + S.name + "”."; }
+  function load(sc) { var c = JSON.parse(JSON.stringify({ r: sc.records || [], w: sc.whatifs || [], p: sc.pkg || PKG0 })); S.records = c.r; S.whatifs = c.w; S.pkg = c.p; S.name = sc.name || ""; S.desc = sc.description || ""; S.savedId = sc.id; S.recomputed = sc.recomputed || null; $("scenName").value = S.name; $("scenDesc").value = S.desc; changed(); $("saveStatus").textContent = "Loaded “" + S.name + "”."; }
   function renderSaved() {
     var box = $("saved"); box.textContent = "";
     if (!saved.length) { box.appendChild(el("p", { class: "note" }, "No saved scenarios yet. Name this one above and save it; it then appears here for comparing and reloading.")); return; }
@@ -871,8 +996,8 @@ if (typeof module !== "undefined") module.exports = Core;
   var CMP = ["--cmp1", "--cmp2", "--cmp3", "--cmp4"];
   function renderCompare() {
     var picks = compare.map(function (id) { return saved.filter(function (s) { return s.id === id; })[0]; }).filter(Boolean);
-    var rows = [{ name: "Current law", T: LAW, c: "--law", dash: true }, { name: "Booked plan", T: BOOK, c: "--booked" }, { name: "This scenario" + (S.name ? " (" + S.name + ")" : ""), T: Core.totals(S.records, S.whatifs), c: "--scen" }];
-    picks.forEach(function (sc, i) { rows.push({ name: sc.name, T: Core.totals(sc.records || [], sc.whatifs || []), c: CMP[i] }); });
+    var rows = [{ name: "Current law", T: LAW, c: "--law", dash: true }, { name: "Booked plan", T: BOOK, c: "--booked" }, { name: "This scenario" + (S.name ? " (" + S.name + ")" : ""), T: Core.totals(S.records, S.whatifs, S.pkg), c: "--scen" }];
+    picks.forEach(function (sc, i) { rows.push({ name: sc.name, T: Core.totals(sc.records || [], sc.whatifs || [], sc.pkg), c: CMP[i] }); });
     legend($("cmpLegend"), rows.map(function (r) { return { name: r.name, c: r.c, dash: r.dash }; }).concat([{ name: "Goal", c: "--goal", dash: true }]));
     lineChart($("cmpChart"), { xs: BY, fmt: function (v) { return v.toFixed(0) + "%"; }, series: rows.map(function (r) { return { ys: BY.map(function (y) { return Core.pct(r.T, "debt_public", y); }), c: r.c, dash: r.dash, dot: !r.dash }; }), marks: [{ y: M.goal_fy2056, label: "goal 100%", c: "--goal" }] });
     var tb = $("cmpTable"); tb.textContent = "";
@@ -906,15 +1031,15 @@ if (typeof module !== "undefined") module.exports = Core;
   $("scenDesc").addEventListener("input", function () { S.desc = $("scenDesc").value; saveDraft(); });
   $("newBtn").addEventListener("click", function () { $("newConfirm").hidden = false; });
   $("newNo").addEventListener("click", function () { $("newConfirm").hidden = true; });
-  $("newYes").addEventListener("click", function () { S.records = []; S.whatifs = []; S.name = ""; S.desc = ""; S.savedId = null; S.recomputed = null; $("scenName").value = ""; $("scenDesc").value = ""; $("newConfirm").hidden = true; $("exportBox").hidden = true; changed(); });
+  $("newYes").addEventListener("click", function () { S.records = []; S.whatifs = []; S.pkg = JSON.parse(JSON.stringify(PKG0)); S.name = ""; S.desc = ""; S.savedId = null; S.recomputed = null; $("scenName").value = ""; $("scenDesc").value = ""; $("newConfirm").hidden = true; $("exportBox").hidden = true; changed(); });
   function changed() {
     if (S.recomputed && S.recomputed.key !== Core.recomputeKey({ records: S.records, whatifs: S.whatifs })) {
       S.recomputed = null; $("recStatus").textContent = "The edits, the what-ifs or the page's inputs changed after the recompute, so its figures are set aside.";
     }
     saveDraft();
     $("scenNameShow").textContent = S.name;
-    $("scenTag").textContent = S.records.length || S.whatifs.length ? S.records.length + " edit" + (S.records.length === 1 ? "" : "s") + (S.whatifs.length ? " · " + S.whatifs.length + " what-if" + (S.whatifs.length > 1 ? "s" : "") : "") : "Booked plan, no changes";
-    renderTotals(); renderWhatifs(); renderList(); renderDetail(); renderChanges(); renderCompare(); renderRecomputed();
+    $("scenTag").textContent = S.records.length || S.whatifs.length || S.pkg.on ? (S.pkg.on ? "Package (draft) · " : "") + S.records.length + " edit" + (S.records.length === 1 ? "" : "s") + (S.whatifs.length ? " · " + S.whatifs.length + " what-if" + (S.whatifs.length > 1 ? "s" : "") : "") : "Booked plan, no changes";
+    renderTotals(); renderPkg(); renderWhatifs(); renderList(); renderDetail(); renderChanges(); renderCompare(); renderRecomputed();
   }
   var CY = Object.keys(M.coverage || {}).sort();
   $("foot").textContent = "App v" + M.app_version + " · account ledger v" + M.ledger_version + " · inputs " + M.inputs_sha256 + " · " + D.accounts.length + " accounts, " + D.groups.length + " program groups, " + D.plan_lines.length + " plan lines." +

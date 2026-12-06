@@ -178,6 +178,99 @@ def case_path(wfb, c):
     return res
 
 
+P4_MEMO = os.path.join(ROOT, "dossiers", "foundations", "fair-financing", "memos", "R07-R17-P4-trims.md")
+P4_PRICING = os.path.join(ROOT, "dossiers", "foundations", "fair-financing", "memos", "R07-R17-P4-trims-pricing.py")
+# Espen's own trims (the lead, December 6, from Espen's P4 page): meals kept universal (row 4 out). The page shows the
+# set at the booked VAT with both rates held until the lead names the ceiling and holds that go with it.
+ESPEN_P4 = ["1", "2", "3", "5", "24", "7", "8", "10", "32", "34", "33", "17", "17h", "9", "12", "13", "30"]
+
+
+def _p4_module():
+    """The P4 memo's own pricing script, imported (it prints only when run as a script)."""
+    argv = sys.argv[:]
+    try:
+        spec = importlib.util.spec_from_file_location("p4_pricing", P4_PRICING)
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+    finally:
+        sys.argv = argv
+    return m
+
+
+def p4_data():
+    """Package P4 (memo R07-R17-P4-trims, draft, not decided) as yearly series the page can add up: the starting
+    point (the unbooked list and the audit's corrections), P2's top-end measures, the VAT step per point above the
+    booked 2.88%, and every row of the trim menu, each with the fund that pays for it. Every item is the memo's own
+    quick-estimate item ('yearly:FY:% of GDP' or 'once:FY:$B'), turned into $B a year on goal_cost.py's GDP path, so
+    the page's debt rule reproduces the memo's figures (test_scenario_app.py checks every ready-made set)."""
+    P = _p4_module()
+    gdp = {int(r["year"]): float(r["gdp_bn"]) for r in P.RULES}
+
+    def series(items):
+        s = {y: 0.0 for y in YB}
+        for it in items:
+            k, yr, a = it.split(":")
+            yr, a = int(yr), float(a)
+            if k == "once":
+                s[yr] += a
+            else:
+                for y in YB:
+                    if y >= yr:
+                        s[y] += a / 100 * gdp[y]
+        return [round(s[y], 4) for y in YB]
+
+    names = dict(re.findall(r'^\("(\S+) ([^"]+)",\[', open(P4_PRICING).read(), re.M))
+    memo = {}
+    for line in open(P4_MEMO):
+        m = re.match(r"^\| (\d+[a-z]?) \| ([^|]+) \| ([^|]+) \|", line)
+        if m and m.group(1) in P.C:
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            memo[m.group(1)] = {"line": cells[1], "change": cells[2], "who": cells[6] if len(cells) > 6 else ""}
+    group = {}
+    for g, ids in (("fewer", P.FEWER), ("providers", P.PROVIDERS), ("services", P.SERVICES), ("cash", P.CASH)):
+        for i in ids:
+            group[i] = g
+    trims = []
+    for i, items in P.C.items():
+        m = memo.get(i, {})
+        trims.append({"id": i, "line": m.get("line", ""), "label": m.get("change") or names.get(i, i),
+                      "who": m.get("who", ""), "fund": P.FUND.get(i, "GF"), "group": group.get(i, "other"),
+                      "not_recommended": i in P.NOT_RECOMMENDED, "illustrative": i == "30",
+                      "replaces": P.REPLACES.get(i), "s": series(items)})
+    nocash = [i for i in P.ORDER if i not in P.CASH]
+    sets = []
+
+    def add(sid, label, step, hold, ids, solved=None):
+        items = P.base(hold) + (P.vat(step) if step else []) + P.trims(ids, hold)
+        sets.append({"id": sid, "label": label, "footing": True, "top": True, "vat": step, "hold": list(hold),
+                     "trims": list(ids), "check": round(P.run(items)[0], 3)})
+
+    for lab, st in P.CEIL.items():
+        ok, (_, ids, _, _) = P.solve(st)
+        add("p4-" + str(st), "P4 at a VAT of %s, every fund netted%s" % (lab, "" if ok else " (short of 95%)"), st, (), ids)
+    ok, (_, ids, _, _) = P.solve(0.0, hold=("HF", "EF"), order=nocash)
+    add("p4-held", "P4 at the booked VAT, both fund rates held, no cash cut", 0.0, ("HF", "EF"), ids)
+    add("p4-espen", "Espen's choices (meals kept universal), booked VAT, both fund rates held", 0.0, ("HF", "EF"), ESPEN_P4)
+    hf_keep, ef_keep, lf_keep = P.NET["HF"], P.NET["EF"], P.NET["LF"]
+    return {
+        "status": "draft, not decided",
+        "source": "memo R07-R17-P4-trims and its pricing script (quick estimates, not model runs)",
+        "unbooked": series(P.UNBOOKED),
+        "corr": series(P.scaled(sum((v for k, v in P.CORRECTIONS.items() if k != "C4"), []), P.SCALE)),
+        "c4": series(P.scaled(P.CORRECTIONS["C4"], P.SCALE)),
+        "top": [{"id": k, "label": lab, "s": series(P.LEVERS[k])} for k, lab in (
+            ("SURMOVE", "The AGI surtax from FY2037, not FY2040"), ("SUR3", "A third surtax point from FY2037"),
+            ("G11L", "The G11 band ($10-50M)"))],
+        "vat_point": series(P.vat(1.0)), "vat_booked": 2.88,
+        "ceilings": [{"label": lab, "step": st} for lab, st in P.CEIL.items()],
+        "net": {"HF": [hf_keep[0], round(hf_keep[1], 6)], "EF": [ef_keep[0], round(ef_keep[1], 6)],
+                "LF": [lf_keep[0], round(lf_keep[1], 6)]},
+        "trims": trims, "sets": sets,
+        "households": [[c.strip().replace("**", "") for c in l.strip().strip("|").split("|")]
+                       for l in open(P4_MEMO) if re.match(r"^\| \*\*(2\.88%|about [45]%)", l)],
+    }
+
+
 def plan_lines(audit_csv=None):
     """The booked plan's outlay lines by account: [{id, label, parts: [[account key or UNALLOC:id, [$M FY2029-2056]]]}]."""
     labels = {BL._policy_id(l): l for l in audit(audit_csv)}
@@ -234,7 +327,8 @@ def page_data(budget=None, audit_csv=None):
             raise SystemExit("GDP differs between the ledger and the whole-budget report in FY%d" % y)
     srcs = [budget or BUDGET_CSV, audit_csv or AUDIT_CSV] + [os.path.join(ROOT, p) for p in (
         "models/data/budget/accounts/policy-layer.csv",
-        "models/data/budget/accounts/groups.csv", "models/data/budget/accounts/manifest.json", "models/data/fiscal-baseline.csv")]
+        "models/data/budget/accounts/groups.csv", "models/data/budget/accounts/manifest.json", "models/data/fiscal-baseline.csv")] + [
+        P4_MEMO, P4_PRICING, P4_PRICING.replace("P4-trims-pricing", "packages-pricing")]
     h = hashlib.sha256()
     for s in srcs:
         with open(s, "rb") as f:
@@ -248,7 +342,7 @@ def page_data(budget=None, audit_csv=None):
                  "rate": [round(F.marginal_rate(B, y), 6) for y in YB],
                  "coverage": m.get("coverage", {})},
         "accounts": accounts, "groups": groups, "plan_lines": pl, "totals": totals, "whatifs": cases,
-        "outcomes": ex["outcomes"], "replaced": replaced,
+        "outcomes": ex["outcomes"], "replaced": replaced, "p4": p4_data(),
     }
 
 

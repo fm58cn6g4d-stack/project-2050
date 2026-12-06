@@ -52,10 +52,63 @@ def full_delta(part, rec, meta, gdp_plan):
     return [float(part["d"][EY.index(y)]) if y <= last else float(part["d"][-1]) / gdp(last) * gdp(y) for y in BY]
 
 
+def package_parts(pk, data):
+    """Core.pkgParts: package P4 (draft, not decided) as $B a year: the starting point, P2's top-end measures and the VAT
+    step as receipts (positive raises them), and each trim netted for the fund that pays it unless its rate is held."""
+    P, BY = data.get("p4"), data["meta"]["budget_years"]
+    n = len(BY)
+    out = {"foot": [0.0] * n, "rev": [0.0] * n, "trims": {}}
+    if not pk or not pk.get("on") or not P:
+        return out
+    hold = pk.get("hold") or []
+
+    def net(fund, s):
+        nt = P["net"].get(fund)
+        if not nt or fund in hold:
+            return list(s)
+        return [v * nt[1] if y >= nt[0] else v for y, v in zip(BY, s)]
+    add = lambda a, s, k: [a.__setitem__(i, a[i] + k * s[i]) for i in range(n)]
+    if pk.get("footing"):
+        add(out["foot"], P["unbooked"], 1)
+        add(out["foot"], P["corr"], 1)
+        add(out["foot"], net("HF", P["c4"]), 1)
+    if pk.get("top"):
+        for t in P["top"]:
+            add(out["rev"], t["s"], -1)
+    if float(pk.get("vat") or 0):
+        add(out["rev"], P["vat_point"], -float(pk["vat"]))
+    trims = {t["id"]: t for t in P["trims"]}
+    for i in pk.get("trims") or []:
+        if i in trims:
+            out["trims"][i] = (trims[i], net(trims[i]["fund"], trims[i]["s"]))
+    return out
+
+
+def package_rows(pk, data):
+    """Core.pkgRows: the package as reform rows."""
+    BY, pp, rows = data["meta"]["budget_years"], package_parts(pk, data), []
+    if not pk or not pk.get("on"):
+        return rows
+
+    def put(rid, label, side, s):
+        fy = {str(y): round(v, 6) for y, v in zip(BY, s) if abs(v) >= 5e-7}
+        if fy:
+            rows.append({"id": rid, "label": label, "side": side, "fy": fy})
+    put("package:footing", "Package (draft): the unbooked list and the audit's corrections", "outlays", pp["foot"])
+    put("package:receipts", "Package (draft): P2's top-end measures and the VAT step", "revenue", pp["rev"])
+    for i in pk.get("trims") or []:
+        if i in pp["trims"]:
+            t, s = pp["trims"][i]
+            put("package:trim:" + i, "Package (draft): trim %s %s" % (i, t.get("line") or ""), "outlays", s)
+    return rows
+
+
 def flags(sc, data):
     """What the recompute cannot fix and the reader must see (Fable's scenario-app review, points for the recompute
     worker 4, 6 and 7). The page's Core `flags` gives the same list, less the inputs check (the page is always current)."""
     out, replaced = [], set(data.get("replaced") or [])
+    if (sc.get("pkg") or {}).get("on"):
+        out.append("package (draft, not decided): its rows are the memo's quick estimates, each trim already netted for the fund that pays it; the recompute adds them as general-fund rows")
     funds = {a[0] for a in data["accounts"] if a[4] in TRUST_FUNCTIONS}
     for r in sc.get("records") or []:
         rid = "%s:%s" % (r["kind"], r["id"])
@@ -102,6 +155,7 @@ def reform_from_scenario(sc, data=None):
             fy = {str(y): round(v, 6) for y, v in zip(BY, c[key]) if abs(v) >= 5e-7}
             if fy:
                 rows.append({"id": "whatif:%s:%s" % (cid, side), "label": "What-if (not a booking): %s" % c["label"], "side": side, "fy": fy})
+    rows += package_rows(sc.get("pkg"), d)
     name = sc.get("name") or "Untitled scenario"
     return {
         "id": "scenario-" + slug(name), "label": "Scenario app: " + name, "kind": "rows", "base": "plan", "case": "mixed",

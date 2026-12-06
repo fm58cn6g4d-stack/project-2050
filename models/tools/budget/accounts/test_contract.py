@@ -57,7 +57,8 @@ REFERENCE = [
      'edits': [('plan', 'HLT-9', {'type': 'pct', 'pct': -50, 'from': 2030}),
                ('group', 'PRG-HEAD-START', {'type': 'restore', 'ref': 2019, 'mode': 'real', 'from': 2031})], 'whatifs': []},
     {'name': 'Contract reference 3: the VAT fails, WIC held flat', 'description': 'what-if cases and an account edit',
-     'edits': [('account', '012-3510:discretionary', {'type': 'flat', 'from': 2032})], 'whatifs': ['vat', 'rates']},
+     'edits': [('account', '012-3510:discretionary', {'type': 'flat', 'from': 2032})], 'whatifs': ['vat', 'rates'],
+     'pkg': 'p4-espen'},   # scenario app v2: a draft package (memo R07-R17-P4-trims) rides along as reform rows
 ]
 
 TMP = RUNS = None
@@ -82,13 +83,17 @@ def make_scenarios():
     specs = []
     for s in REFERENCE:
         edits = [list(e) for e in s['edits']]
-        specs.append({'name': s['name'], 'description': s['description'], 'edits': edits, 'whatifs': s['whatifs']})
+        pk = None
+        if s.get('pkg'):
+            st = next(x for x in DATA['p4']['sets'] if x['id'] == s['pkg'])
+            pk = {'on': True, 'footing': st['footing'], 'top': st['top'], 'vat': st['vat'], 'hold': st['hold'], 'trims': st['trims']}
+        specs.append({'name': s['name'], 'description': s['description'], 'edits': edits, 'whatifs': s['whatifs'], 'pkg': pk})
     return node("""
 var out = %s.map(function (s) {
   var recs = s.edits.map(function (e) { return Core.makeRecord(e[0], e[1], e[2]); });
-  var sc = {name: s.name, description: s.description, records: recs, whatifs: s.whatifs, app_version: %s, ledger_version: %s, inputs_sha256: %s};
+  var sc = {name: s.name, description: s.description, records: recs, whatifs: s.whatifs, pkg: s.pkg, app_version: %s, ledger_version: %s, inputs_sha256: %s};
   var rf = Core.reform(sc), kept = s.whatifs.filter(function (w) { return rf.scenario.not_recomputed.indexOf(w) < 0; });
-  return {sc: sc, reform: rf, totals: Core.totals(recs, kept), booked: Core.totals([], [])};
+  return {sc: sc, reform: rf, totals: Core.totals(recs, kept, s.pkg), booked: Core.totals([], [])};
 });
 console.log(JSON.stringify(out));""" % (json.dumps(specs), json.dumps(DATA['meta']['app_version']), json.dumps(DATA['meta']['ledger_version']),
                                         json.dumps(DATA['meta']['inputs_sha256'])))
