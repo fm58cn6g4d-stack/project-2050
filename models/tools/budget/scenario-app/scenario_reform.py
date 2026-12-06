@@ -13,7 +13,9 @@ library only. It changes no adopted input and books nothing: a reform is analysi
 The arithmetic is the page's own (`scenario-template.html`, Core `fullDelta` and `reform`), so the rows are exactly
 what the page summed: every edit is stored by account in $M; an account or group edit's FY2029-2036 changes are
 kept, and after FY2036 it holds its FY2036 share of GDP (`DEC-2026-12-01-24`); a plan-line edit carries every year to
-FY2056. Each edit becomes one outlay row ($B). A what-if case becomes its receipt and outlay rows; the rate case adds
+FY2056. Each edit becomes one outlay row ($B); a plan-line edit on a line that carries its own receipts also scales them
+(a revenue row), and an edit the page locks (a line paid by a dedicated fund) is left out and listed under
+`not_recomputed` (Espen's answer B, v2). A what-if case becomes its receipt and outlay rows; the rate case adds
 interest directly, which a `rows` reform cannot express, so it is listed under `not_recomputed` and left out.
 `scenario.flags` names what the recompute cannot fix: a plan-line edit scales outlays only, an edit and a what-if on the
 same booked line count twice, a cut to an account the national health plan replaces counts twice, and a scenario
@@ -103,6 +105,16 @@ def package_rows(pk, data):
     return rows
 
 
+def locked(r, data):
+    """Core.locked: why an edit waits for the full model (Espen's answer B), or None. A locked edit is left out of the
+    page's figures and of the reform, and listed under `not_recomputed`."""
+    if r["kind"] == "plan":
+        pl = {p["id"]: p for p in data["plan_lines"]}.get(r["id"])
+        return pl.get("locked") if pl else None
+    L = set(data.get("locked_accounts") or [])
+    return "reaches a proposed account the plan pays from a dedicated fund" if any(pt["a"] in L for pt in r.get("parts") or []) else None
+
+
 def flags(sc, data):
     """What the recompute cannot fix and the reader must see (Fable's scenario-app review, points for the recompute
     worker 4, 6 and 7). The page's Core `flags` gives the same list, less the inputs check (the page is always current)."""
@@ -110,10 +122,14 @@ def flags(sc, data):
     if (sc.get("pkg") or {}).get("on"):
         out.append("package (draft, not decided): its rows are the memo's quick estimates, each trim already netted for the fund that pays it; the recompute adds them as general-fund rows")
     funds = {a[0] for a in data["accounts"] if a[4] in TRUST_FUNCTIONS}
+    pls = {p["id"]: p for p in data["plan_lines"]}
     for r in sc.get("records") or []:
-        rid = "%s:%s" % (r["kind"], r["id"])
+        rid, lk = "%s:%s" % (r["kind"], r["id"]), locked(r, data)
+        if lk:
+            out.append(rid + ": locked until the full model recomputes it (" + lk + "); not added to the page's figures or the reform")
         if r["kind"] == "plan":
-            out.append(rid + ": a plan-line edit scales the line's outlays only; receipts the line carries stay as booked")
+            if not (pls.get(r["id"]) or {}).get("rec"):
+                out.append(rid + ": a plan-line edit scales the line's outlays; the line carries no receipts of its own, so whatever pays for it stays as booked")
             for cid in sc.get("whatifs") or []:
                 if r["id"] in WHATIF_LINES.get(cid, ()):
                     out.append(rid + " and the what-if " + cid + " both change " + r["id"] + ": counted twice")
@@ -132,8 +148,11 @@ def reform_from_scenario(sc, data=None):
     d = data or _data()
     meta, BY = d["meta"], d["meta"]["budget_years"]
     gdp_plan = d["totals"]["booked_plan"]["gdp"]
-    rows = []
+    rows, skipped = [], []
     for r in sc.get("records") or []:
+        if locked(r, d):
+            skipped.append("locked:%s:%s" % (r["kind"], r["id"]))
+            continue
         tot = [0.0] * len(BY)
         for pt in r.get("parts") or []:
             for i, v in enumerate(full_delta(pt, r, meta, gdp_plan)):
@@ -142,8 +161,12 @@ def reform_from_scenario(sc, data=None):
         if fy:
             rows.append({"id": "%s:%s" % (r["kind"], r["id"]), "label": "%s: %s" % (KIND.get(r["kind"], r["kind"]), r.get("label") or r["id"]),
                          "side": "outlays", "fy": fy})
+        fr = {str(y): round(float(v) / 1000, 6) for y, v in zip(BY, r.get("rev") or []) if abs(float(v)) >= 5e-4}
+        if fr:
+            rows.append({"id": "%s:%s:receipts" % (r["kind"], r["id"]),
+                         "label": "%s: %s (its own receipts)" % (KIND.get(r["kind"], r["kind"]), r.get("label") or r["id"]),
+                         "side": "revenue", "fy": fr})
     cases = {c["id"]: c for c in d["whatifs"]}
-    skipped = []
     for cid in sc.get("whatifs") or []:
         c = cases.get(cid)
         if c is None:

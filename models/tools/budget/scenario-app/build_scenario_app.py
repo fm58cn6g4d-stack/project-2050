@@ -271,21 +271,50 @@ def p4_data():
     }
 
 
+# Espen's answer B (December 6, the Fable review's question 2): a plan-line edit scales the line's own receipts where
+# the line carries both; a line paid by a dedicated fund, or whose payment answers to another booked line, is locked
+# until the full model recomputes it: its edit is shown, never added to the page's debt figure, and left out of the
+# run.py reform (the recompute does not model the funds until R24.5).
+EF_LINES = ("EDU-1", "EDU-3", "FAM-2")            # the education fund's lines (memo R07-R17-P4-trims, the fund column)
+LOCK_OTHER = {"SETTLEMENT-S16": "the VAT rebate, paid by the VAT (S15)",
+              "SETTLEMENT-S05": "the states' payment toward long-term care, which the plan's line nets"}
+
+
+def locked_lines():
+    """{plan line id: why it is locked}: the health fund's spending (settlement.json), the education fund's lines,
+    and the lines whose payment answers to another booked line."""
+    with open(os.path.join(ROOT, "models", "data", "inputs", "settlement.json")) as f:
+        hf = json.load(f)["health_fund"]["spending"]
+    out = {BL._policy_id(x if not x.startswith("Settlement ") else x + ":"): "paid by the health fund" for x in hf}
+    out.update({x: "paid by the education fund" for x in EF_LINES})
+    out.update(LOCK_OTHER)
+    return out
+
+
 def plan_lines(audit_csv=None):
-    """The booked plan's outlay lines by account: [{id, label, parts: [[account key or UNALLOC:id, [$M FY2029-2056]]]}]."""
+    """The booked plan's outlay lines by account: [{id, label, parts: [[account key or UNALLOC:id, [$M FY2029-2056]]],
+    rec: [$M FY2029-2056] the line's own receipts (positive raises them) or None, locked: why, or None}]."""
     labels = {BL._policy_id(l): l for l in audit(audit_csv)}
-    by = {}
+    lock = locked_lines()
+    by, rec = {}, {}
     for p in L.plan_lines("policy_outlay"):
         key = ("UNALLOC:" + p["policy_id"]) if p["residual_flag"] == "1" else L.account_key(p)
         e = by.setdefault(p["policy_id"], {"id": p["policy_id"], "label": labels.get(p["policy_id"], p["policy_id"]), "parts": {}})
         vals = e["parts"].setdefault(key, [0.0] * len(YB))
         for i, y in enumerate(YB):
             vals[i] += p["values"].get(y, 0.0)
+    for p in L.plan_lines("policy_receipt"):   # a credit shown as lower receipts (FAM-1, CLI-1) scales with its line too
+        r = rec.setdefault(p["policy_id"], [0.0] * len(YB))
+        for i, y in enumerate(YB):
+            r[i] += p["values"].get(y, 0.0)
     out = []
     for e in by.values():
         parts = [[k, [round(v) for v in vals]] for k, vals in e["parts"].items() if any(abs(v) >= 0.5 for v in vals)]
         if parts:
-            out.append({"id": e["id"], "label": e["label"], "parts": parts})
+            r = rec.get(e["id"])
+            out.append({"id": e["id"], "label": e["label"], "parts": parts,
+                        "rec": [round(v) for v in r] if r and any(abs(v) >= 500 for v in r) else None,
+                        "locked": lock.get(e["id"])})
     out.sort(key=lambda e: -abs(sum(v[YB.index(2040)] for _, v in e["parts"])))
     return out
 
@@ -312,6 +341,8 @@ def page_data(budget=None, audit_csv=None):
             groups.append({"id": g["id"], "label": g["label"], "outcomes": g["outcomes"], "members": members,
                            "basis": sorted(set(g["basis"]))[:3]})
     pl = plan_lines(audit_csv)
+    lock = {p["id"] for p in pl if p["locked"]}
+    locked_accounts = sorted(a[0] for a in accounts if a[0].startswith("NEW-") and set(a[7] or []) & lock)
     replaced = sorted({m[0] for g in groups if g["id"] in REPLACED_GROUPS for m in g["members"]})
     totals = {s: {k: [round(wfb[s][y][k + "_bn"], 3) for y in YB] for k in
                   ("gdp", "revenue", "primary_spending", "interest", "deficit", "debt_public")} for s in wfb}
@@ -342,7 +373,7 @@ def page_data(budget=None, audit_csv=None):
                  "rate": [round(F.marginal_rate(B, y), 6) for y in YB],
                  "coverage": m.get("coverage", {})},
         "accounts": accounts, "groups": groups, "plan_lines": pl, "totals": totals, "whatifs": cases,
-        "outcomes": ex["outcomes"], "replaced": replaced, "p4": p4_data(),
+        "outcomes": ex["outcomes"], "replaced": replaced, "locked_accounts": locked_accounts, "p4": p4_data(),
     }
 
 

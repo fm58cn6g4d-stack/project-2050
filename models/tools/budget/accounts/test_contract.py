@@ -52,9 +52,10 @@ TOL_DECADE_BN = 0.05          # $B over FY2030-2039
 REFERENCE = [
     {'name': 'Contract reference 1: NIH up 10% from FY2030', 'description': 'a program-group edit',
      'edits': [('group', 'PRG-NIH', {'type': 'pct', 'pct': 10, 'from': 2030})], 'whatifs': []},
-    {'name': 'Contract reference 2: HLT-9 halved, Head Start at its FY2019 real level',
-     'description': 'a plan-line edit and a restore rule',
-     'edits': [('plan', 'HLT-9', {'type': 'pct', 'pct': -50, 'from': 2030}),
+    {'name': 'Contract reference 2: paid leave halved, HLT-9 halved (locked), Head Start at its FY2019 real level',
+     'description': 'a plan-line edit that scales its own receipts, a locked plan-line edit and a restore rule',
+     'edits': [('plan', 'LINE-PAID-LEAVE-ACTUAL-CONTRIBUTIONS-AND-BENE', {'type': 'pct', 'pct': -50, 'from': 2030}),
+               ('plan', 'HLT-9', {'type': 'pct', 'pct': -50, 'from': 2030}),   # v2: paid by the health fund, so left out
                ('group', 'PRG-HEAD-START', {'type': 'restore', 'ref': 2019, 'mode': 'real', 'from': 2031})], 'whatifs': []},
     {'name': 'Contract reference 3: the VAT fails, WIC held flat', 'description': 'what-if cases and an account edit',
      'edits': [('account', '012-3510:discretionary', {'type': 'flat', 'from': 2032})], 'whatifs': ['vat', 'rates'],
@@ -200,7 +201,10 @@ class RoundTrip(unittest.TestCase):
         # Fable's review, points for the recompute worker 4 and 7: a plan-line edit scales outlays only; a scenario
         # made on other inputs is flagged, not silently recomputed
         f = RUNS[1]['results']['reform']['scenario']['flags']
-        self.assertTrue(any(x.startswith('plan:HLT-9: a plan-line edit scales the line\'s outlays only') for x in f), f)
+        self.assertTrue(any(x.startswith('plan:HLT-9: locked until the full model recomputes it') for x in f), f)   # v2, Espen's answer B
+        self.assertIn('locked:plan:HLT-9', RUNS[1]['results']['reform']['scenario']['not_recomputed'])
+        self.assertTrue(any(r['id'] == 'plan:LINE-PAID-LEAVE-ACTUAL-CONTRIBUTIONS-AND-BENE:receipts' and r['side'] == 'revenue'
+                            for r in RUNS[1]['reform']['rows']))
         self.assertEqual(RUNS[0]['results']['reform']['scenario']['flags'], [])
         old = dict(RUNS[0]['sc'], inputs_sha256='0' * 16)
         self.assertIn('made on other inputs', SR.reform_from_scenario(old, DATA)['scenario']['flags'][-1])

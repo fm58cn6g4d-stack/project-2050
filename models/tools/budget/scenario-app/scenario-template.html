@@ -313,6 +313,8 @@ var Core = (function () {
       pl.parts.forEach(function (pt) {
         rec.parts.push({ a: pt[0], p: 1, d: BY.map(function (y, i) { return y >= from ? round3(pt[1][i] * k2) : 0; }) });
       });
+      // Espen's answer B: a line that carries its own receipts has them scaled with its spending ($M, + raises receipts)
+      if (pl.rec) rec.rev = BY.map(function (y, i) { return y >= from ? round3(pl.rec[i] * k2) : 0; });
     }
     return rec;
   }
@@ -338,6 +340,15 @@ var Core = (function () {
     records.forEach(function (r) { if (r.kind === "plan" && r.id === p.id) r.parts.forEach(function (pt) { for (var i = 0; i < out.length; i++) out[i] += pt.d[i]; }); });
     return out;
   }
+  // Why an edit is locked until the full model recomputes it (Espen's answer B), or null: a plan line paid by a dedicated
+  // fund, or whose payment answers to another booked line; an account or group edit that reaches one of the plan's
+  // proposed accounts carrying such a line. A locked edit is shown, never added to the page's totals.
+  function locked(r) {
+    if (r.kind === "plan") return PLN[r.id] && PLN[r.id].locked ? PLN[r.id].locked : null;
+    var L = D.locked_accounts || [];
+    return (r.parts || []).some(function (pt) { return L.indexOf(pt.a) >= 0; }) ? "reaches a proposed account the plan pays from a dedicated fund" : null;
+  }
+  function recordRev(r) { return r.rev ? r.rev.slice() : zeros(BY.length); }
   function recordTotal(r) {
     var out = zeros(BY.length);
     r.parts.forEach(function (pt) { var f = fullDelta(pt, r); for (var i = 0; i < out.length; i++) out[i] += f[i]; });
@@ -366,7 +377,7 @@ var Core = (function () {
   }
   function totals(records, whatifs, pk) {
     var n = BY.length, T = D.totals.booked_plan, dOut = zeros(n), dRev = zeros(n), dInt = zeros(n), shift = zeros(n);
-    records.forEach(function (r) { var t = recordTotal(r); for (var i = 0; i < n; i++) dOut[i] += t[i] / 1000; });
+    records.forEach(function (r) { if (locked(r)) return; var t = recordTotal(r), v = recordRev(r); for (var i = 0; i < n; i++) { dOut[i] += t[i] / 1000; dRev[i] += v[i] / 1000; } });
     var pp = pkgParts(pk);
     for (var j = 0; j < n; j++) { dOut[j] += pp.foot[j] + pp.trims[j]; dRev[j] += pp.rev[j]; }
     D.whatifs.forEach(function (c) {
@@ -421,9 +432,10 @@ var Core = (function () {
     var out = [], R = D.replaced || [];
     if (sc.pkg && sc.pkg.on) out.push("package (draft, not decided): its rows are the memo's quick estimates, each trim already netted for the fund that pays it; the recompute adds them as general-fund rows");
     (sc.records || []).forEach(function (r) {
-      var rid = r.kind + ":" + r.id;
+      var rid = r.kind + ":" + r.id, lk = locked(r);
+      if (lk) out.push(rid + ": locked until the full model recomputes it (" + lk + "); not added to the page's figures or the reform");
       if (r.kind === "plan") {
-        out.push(rid + ": a plan-line edit scales the line's outlays only; receipts the line carries stay as booked");
+        if (!PLN[r.id] || !PLN[r.id].rec) out.push(rid + ": a plan-line edit scales the line's outlays; the line carries no receipts of its own, so whatever pays for it stays as booked");
         (sc.whatifs || []).forEach(function (c) { if ((WHATIF_LINES[c] || []).indexOf(r.id) >= 0) out.push(rid + " and the what-if " + c + " both change " + r.id + ": counted twice"); });
       } else if ((r.parts || []).some(function (pt) { return R.indexOf(pt.a) >= 0; })) {
         out.push(rid + ": edits an account the national health plan replaces; a cut after the switch counts the saving twice");
@@ -447,9 +459,13 @@ var Core = (function () {
   function reform(sc) {
     var M = D.meta, rows = [], skipped = [], name = sc.name || "Untitled scenario";
     (sc.records || []).forEach(function (r) {
+      if (locked(r)) { skipped.push("locked:" + r.kind + ":" + r.id); return; }
       var t = recordTotal(r), fy = {}, any = false;
       BY.forEach(function (y, i) { if (Math.abs(t[i]) >= 5e-4) { fy[y] = r6(t[i] / 1000); any = true; } });
       if (any) rows.push({ id: r.kind + ":" + r.id, label: (KIND[r.kind] || r.kind) + ": " + (r.label || r.id), side: "outlays", fy: fy });
+      var v = recordRev(r), fr = {}, anr = false;
+      BY.forEach(function (y, i) { if (Math.abs(v[i]) >= 5e-4) { fr[y] = r6(v[i] / 1000); anr = true; } });
+      if (anr) rows.push({ id: r.kind + ":" + r.id + ":receipts", label: (KIND[r.kind] || r.kind) + ": " + (r.label || r.id) + " (its own receipts)", side: "revenue", fy: fr });
     });
     (sc.whatifs || []).forEach(function (id) {
       var c = D.whatifs.filter(function (x) { return x.id === id; })[0]; if (!c) return;
@@ -501,7 +517,7 @@ var Core = (function () {
     yrs.forEach(function (y) { rec.years[y] = { debt_gdp: rr[y].debt_gdp, deficit_gdp: rr[y].deficit_gdp, booked_debt_gdp: bp[y].debt_gdp, change_debt_gdp: ch[y].debt_gdp, change_deficit_bn: ch[y].deficit_bn }; });
     return { ok: true, rec: rec };
   }
-  return { init: init, pkgParts: pkgParts, pkgTrim: pkgTrim, reform: reform, recomputed: recomputed, recomputeKey: recomputeKey, flags: flags, acctBase: acctBase, acctLaw: acctLaw, groupBase: groupBase, planBase: planBase, target: target,
+  return { init: init, locked: locked, recordRev: recordRev, pkgParts: pkgParts, pkgTrim: pkgTrim, reform: reform, recomputed: recomputed, recomputeKey: recomputeKey, flags: flags, acctBase: acctBase, acctLaw: acctLaw, groupBase: groupBase, planBase: planBase, target: target,
            makeRecord: makeRecord, accountDelta: accountDelta, groupDelta: groupDelta, planDelta: planDelta,
            recordTotal: recordTotal, fullDelta: fullDelta, totals: totals, pct: pct, law: law, gdpM: gdpM,
            replaced: replaced, overlapping: overlapping, acc: function (k) { return ACC[k]; }, grp: function (k) { return GRP[k]; }, pln: function (k) { return PLN[k]; } };
@@ -706,6 +722,9 @@ if (typeof module !== "undefined") module.exports = Core;
     box.appendChild(el("h3", null, title)); box.appendChild(el("p", { class: "note" }, sub));
     if (kind !== "plan" && Core.replaced(kind, id)) box.appendChild(el("p", { class: "costline bad" },
       "The national health plan replaces this money as people move to it (the Medicaid waves from FY2031, everyone by FY2035). The plan is booked net: its own line already subtracts what it replaces, so this line shows current law and the whole-budget totals count the money once. A cut here after the switch would count that saving twice; change the plan's own line instead. Showing the plan gross is decided (DEC-2026-12-01-25) and waits on the health booking's export."));
+    var lkw = Core.locked({ kind: kind, id: id, parts: kind === "plan" ? [] : (members || [[id]]).map(function (m) { return { a: m[0] }; }) });
+    if (lkw) box.appendChild(el("p", { class: "costline bad" }, "Needs the full model: " + lkw + ". An edit here is kept in the scenario and in its export, but this page does not add it to its figures: " +
+      "the fund that pays for it moves with it, and only a recompute can follow that. It goes to the model when the full model takes fund lines (R24.5)."));
     var ov = Core.overlapping(S.records, kind, id);
     if (ov.length) box.appendChild(el("p", { class: "note" }, "Other edits also reach this line and add to its own: " +
       ov.map(function (r) { return (r.kind === "group" ? "group " : r.kind === "account" ? "account " : "plan line ") + r.label + " (" + ruleText(r.rule, r.kind) + ")"; }).join("; ") +
@@ -749,7 +768,8 @@ if (typeof module !== "undefined") module.exports = Core;
     function sync() { var t = typ.value; pctIn.hidden = pctLab.hidden = t !== "pct"; refSel.hidden = modeSel.hidden = t !== "restore"; fromSel.hidden = t === "values"; vals.hidden = t !== "values"; }
     typ.addEventListener("change", sync); sync();
     var help = el("p", { class: "note" }, kind === "group" ? "A group edit is spread over its accounts in proportion to each one's booked amount that year, and stored by account; the account view shows the same change." :
-      kind === "plan" ? "A plan-line edit scales the line's booked change on each account it reaches (and on its unallocated part), every year to FY2056." :
+      kind === "plan" ? "A plan-line edit scales the line's booked change on each account it reaches (and on its unallocated part), every year to FY2056." +
+        (Core.pln(id).rec ? " This line carries its own receipts (it pays for itself in part); they scale with it, so a cut here also loses them." : "") :
       "An account edit is measured from the account's booked path. Edits on the same account add up.");
     form.appendChild(help);
     var btns = el("div", { class: "row" }); form.appendChild(btns);
@@ -857,11 +877,12 @@ if (typeof module !== "undefined") module.exports = Core;
     var box = $("changes"); box.textContent = "";
     if (!S.records.length && !S.whatifs.length) { box.appendChild(el("p", { class: "note" }, "No changes yet: this is the booked plan. Pick a line above and change it, or switch on a what-if case.")); return; }
     S.records.forEach(function (r) {
-      var d = el("div", { class: "chgitem" }), t = Core.recordTotal(r);
+      var d = el("div", { class: "chgitem" }), t = Core.recordTotal(r), lk = Core.locked(r);
       d.appendChild(el("span", null, (r.kind === "group" ? "Program group: " : r.kind === "account" ? "Account: " : "Plan line: ") + r.label));
-      d.appendChild(el("span", { class: "num" }, sgn(debtCost([r], [])) + " pts FY2056 debt"));
+      d.appendChild(el("span", { class: "num" + (lk ? " warnTag" : "") }, lk ? "needs the full model" : sgn(debtCost([r], [])) + " pts FY2056 debt"));
       d.appendChild(el("span", { class: "d" }, ruleText(r.rule, r.kind) + " · FY2030 " + moneyD(at(t, 2030)) + ", FY2036 " + moneyD(at(t, 2036)) + ", FY2040 " + moneyD(at(t, 2040)) +
-        " · " + r.parts.length + " account" + (r.parts.length > 1 ? "s" : "") + (r.kind === "plan" ? "" : " · after FY2036 holds its FY2036 share of GDP")));
+        " · " + r.parts.length + " account" + (r.parts.length > 1 ? "s" : "") + (r.kind === "plan" ? "" : " · after FY2036 holds its FY2036 share of GDP") +
+        (r.rev ? " · its own receipts FY2040 " + moneyD(at(r.rev, 2040)) : "") + (lk ? " · not counted: " + lk : "")));
       var rm = el("button", { class: "btn ghost", type: "button", style: "justify-self:end" }, "Remove");
       rm.addEventListener("click", function () { S.records = S.records.filter(function (x) { return x !== r; }); changed(); });
       d.appendChild(rm); box.appendChild(d);
@@ -893,7 +914,9 @@ if (typeof module !== "undefined") module.exports = Core;
     L.push("");
     L.push("CHANGES BY ACCOUNT ($ millions; FY" + EY[0] + "-" + EY[EY.length - 1] + "; account and group edits hold their FY2036 share of GDP after FY2036, plan-line edits run to FY2056)");
     sc.records.forEach(function (r) {
-      L.push("- " + (r.kind === "group" ? "Program group " : r.kind === "account" ? "Account " : "Plan line ") + r.id + " (" + r.label + "): " + ruleText(r.rule, r.kind));
+      var lk = Core.locked(r);
+      L.push("- " + (r.kind === "group" ? "Program group " : r.kind === "account" ? "Account " : "Plan line ") + r.id + " (" + r.label + "): " + ruleText(r.rule, r.kind) + (lk ? " [LOCKED, not counted above: " + lk + "]" : ""));
+      if (r.rev) L.push("    its own receipts (+ raises receipts): " + EY.map(function (y) { return "FY" + y + " " + Math.round(at(r.rev, y)); }).join(", ") + ", FY2040 " + Math.round(at(r.rev, 2040)) + ", FY2056 " + Math.round(at(r.rev, 2056)));
       r.parts.forEach(function (pt) {
         var a = Core.acc(pt.a), f = Core.fullDelta(pt, r);
         L.push("    " + pt.a + (a ? " " + a[1] : pt.a.indexOf("UNALLOC:") === 0 ? " (the line's unallocated part)" : "") + (pt.p < 1 ? " [share " + pt.p + "]" : "") + ": " +
@@ -939,7 +962,7 @@ if (typeof module !== "undefined") module.exports = Core;
     var T = Core.totals(S.records, S.whatifs.filter(function (w) { return R.not_recomputed.indexOf(w) < 0; }), S.pkg);
     box.appendChild(el("p", { class: "note" }, "Recomputed by " + R.model_id + " v" + R.model_version + (R.commit ? " at " + String(R.commit).slice(0, 10) : "") + ", loaded " + R.loaded +
       ". The model's own figures, shown apart from this page's illustrative ones and never added to them. They cover spending and receipt changes only, not the trust funds' or the settlement's responses." +
-      (R.not_recomputed.length ? " Not in the recompute: " + R.not_recomputed.join(", ") + " (it adds interest directly, which a reform cannot carry)." : "")));
+      (R.not_recomputed.length ? " Not in the recompute: " + R.not_recomputed.join(", ") + " (a what-if that adds interest directly, which a reform cannot carry; a locked edit, which waits for the full model)." : "")));
     var tb = el("table"), hr = el("tr");
     ["Debt, % of GDP", "Booked", "Recomputed", "Change", "Page (illustrative)"].forEach(function (h, i) { hr.appendChild(el("th", { class: i ? "n" : "" }, h)); }); tb.appendChild(hr);
     Object.keys(R.years).forEach(function (y) {

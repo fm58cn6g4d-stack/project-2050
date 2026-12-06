@@ -145,6 +145,30 @@ console.log(JSON.stringify({order:Math.abs(ab-ba), add:Math.abs(ab-sum), named:C
         self.assertLess(o["add"], 1e-9)
         self.assertEqual(o["named"], 1)
 
+    def test_a_line_that_pays_for_itself_scales_its_receipts(self):
+        # Espen's answer B (v2): a plan-line edit on a line carrying its own receipts scales them with it
+        o = node("""
+var id='LINE-PAID-LEAVE-ACTUAL-CONTRIBUTIONS-AND-BENE', p=Core.pln(id), r=Core.makeRecord('plan',id,{type:'pct',pct:-50,from:2030}), Y=%s, i=Y.indexOf(2040);
+var T=Core.totals([r],[]), B=Core.totals([],[]), t=Core.recordTotal(r);
+console.log(JSON.stringify({rev:r.rev[i]/p.rec[i], dRev:T.revenue[i]-B.revenue[i], want:r.rev[i]/1000, dOut:T.primary_spending[i]-B.primary_spending[i], wantOut:t[i]/1000,
+  rows:Core.reform({records:[r],whatifs:[]}).rows.map(function(x){return x.side;})}));""" % json.dumps(A.YB))
+        self.assertAlmostEqual(o["rev"], -0.5, places=6)
+        self.assertAlmostEqual(o["dRev"], o["want"], places=6)
+        self.assertAlmostEqual(o["dOut"], o["wantOut"], places=6)
+        self.assertEqual(o["rows"], ["outlays", "revenue"])
+
+    def test_fund_paid_lines_are_locked_until_recomputed(self):
+        # Espen's answer B (v2): a line a dedicated fund pays for, or an edit reaching one, stays out of the figures
+        o = node("""
+var a=Core.makeRecord('plan','HLT-7',{type:'pct',pct:-20,from:2030}), k=%s, b=Core.makeRecord('account',k,{type:'pct',pct:-20,from:2030});
+var B=Core.totals([],[]), T=Core.totals([a,b],[]), R=Core.reform({records:[a,b],whatifs:[]});
+console.log(JSON.stringify({same:T.debt_public.every(function(v,i){return Math.abs(v-B.debt_public[i])<1e-9;}), lockA:!!Core.locked(a), lockB:!!Core.locked(b),
+  rows:R.rows.length, skipped:R.scenario.not_recomputed}));""" % json.dumps(DATA["locked_accounts"][0]))
+        self.assertTrue(o["same"] and o["lockA"] and o["lockB"])
+        self.assertEqual(o["rows"], 0)
+        self.assertEqual(o["skipped"], ["locked:plan:HLT-7", "locked:account:" + DATA["locked_accounts"][0]])
+        self.assertTrue({"HLT-7", "SETTLEMENT-S16", "EDU-1"} <= {p["id"] for p in DATA["plan_lines"] if p["locked"]})
+
     def test_p4_sets_reproduce_the_memo(self):
         # scenario app v2 (Espen's answer A): each ready-made P4 set gives the FY2056 debt that the memo's own pricing
         # script gives (R07-R17-P4-trims-pricing.py, goal_cost.py --estimate), to 0.01 point
