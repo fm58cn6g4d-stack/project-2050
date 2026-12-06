@@ -47,6 +47,7 @@ Role: the decisions that govern the project now, one line each, by topic. A new 
 | --- | --- | --- | --- |
 | `DEC-2026-11-15-02` | changed | `DEC-2026-12-01-05` | The take-home test's headline is now A2 |
 | `DEC-2026-11-25-13` | changed | `DEC-2026-12-03-01` | 110% by FY2056 is now a milestone on the way to under 100% |
+| `DEC-2026-11-25-31` | changed | `DEC-2026-12-06-03` | the contribution's fixed share of the health fund's cost is re-founded on the trimmed cost (the rate is held on its booked path), so health-fund trims lower debt in full |
 | `DEC-2026-12-01-06` | changed | `DEC-2026-12-04-08` | B3's line is now losing more than 3% of income, not 2%. The entry's 18.3% at the 2% line was 18.1% on the model (PR #565) |
 | `DEC-2026-12-01-16` | changed | `DEC-2026-12-04-08` | B3's goal stays at 10%, but it counts households losing more than 3% of income, not 2% |
 | `DEC-2026-12-03-03` | superseded | `DEC-2026-12-04-01` | Espen withdrew the trust-fund cushion idea; DEC-2026-12-04-01 replaces it in full: no cushion, and Social Security keeps the 75-year test |
