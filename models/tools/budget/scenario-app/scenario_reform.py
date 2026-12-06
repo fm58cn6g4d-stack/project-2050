@@ -132,7 +132,7 @@ def flags(sc, data):
             if not (pls.get(r["id"]) or {}).get("rec"):
                 out.append(rid + ": a plan-line edit scales the line's outlays; the line carries no receipts of its own, so whatever pays for it stays as booked")
             lines = {c["id"]: c.get("lines") or [] for c in data["whatifs"]}
-            for cid in sc.get("whatifs") or []:
+            for cid in ([] if lk else sc.get("whatifs") or []):   # a locked edit is not counted, so not twice
                 if r["id"] in tuple(WHATIF_LINES.get(cid, ())) + tuple(lines.get(cid, ())):
                     out.append(rid + " and the what-if " + cid + " both change " + r["id"] + ": counted twice")
         elif any(pt["a"] in replaced for pt in r.get("parts") or []):

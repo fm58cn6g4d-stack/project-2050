@@ -208,8 +208,12 @@ class RoundTrip(unittest.TestCase):
         self.assertEqual(RUNS[0]['results']['reform']['scenario']['flags'], [])
         old = dict(RUNS[0]['sc'], inputs_sha256='0' * 16)
         self.assertIn('made on other inputs', SR.reform_from_scenario(old, DATA)['scenario']['flags'][-1])
-        both = dict(RUNS[1]['sc'], whatifs=['states'])
-        self.assertIn('plan:HLT-9 and the what-if states both change HLT-9: counted twice', SR.reform_from_scenario(both, DATA)['scenario']['flags'])
+        both = dict(RUNS[1]['sc'], whatifs=['states'])   # v2: HLT-9 is locked, so it is not counted at all, let alone twice
+        self.assertFalse(any('counted twice' in f for f in SR.reform_from_scenario(both, DATA)['scenario']['flags']))
+        s07 = {'records': [{'kind': 'plan', 'id': 'SETTLEMENT-S07', 'rule': {'type': 'pct', 'pct': -10, 'from': 2030}, 'parts': []}],
+               'whatifs': ['risk-rsk-08']}   # a register risk names its booked lines too
+        self.assertIn('plan:SETTLEMENT-S07 and the what-if risk-rsk-08 both change SETTLEMENT-S07: counted twice',
+                      SR.reform_from_scenario(s07, DATA)['scenario']['flags'])
 
     def test_rate_case_is_named_not_recomputed(self):
         rf = RUNS[2]['results']['reform']

@@ -457,7 +457,7 @@ var Core = (function () {
       if (lk) out.push(rid + ": locked until the full model recomputes it (" + lk + "); not added to the page's figures or the reform");
       if (r.kind === "plan") {
         if (!PLN[r.id] || !PLN[r.id].rec) out.push(rid + ": a plan-line edit scales the line's outlays; the line carries no receipts of its own, so whatever pays for it stays as booked");
-        (sc.whatifs || []).forEach(function (c) { if (caseLines(c).indexOf(r.id) >= 0) out.push(rid + " and the what-if " + c + " both change " + r.id + ": counted twice"); });
+        if (!lk) (sc.whatifs || []).forEach(function (c) { if (caseLines(c).indexOf(r.id) >= 0) out.push(rid + " and the what-if " + c + " both change " + r.id + ": counted twice"); });
       } else if ((r.parts || []).some(function (pt) { return R.indexOf(pt.a) >= 0; })) {
         out.push(rid + ": edits an account the national health plan replaces; a cut after the switch counts the saving twice");
       }
@@ -690,7 +690,7 @@ if (typeof module !== "undefined") module.exports = Core;
       row.appendChild(el("span", { class: "eff num" }, "Alone: debt FY2056 " + f1(c.check.debt_pct_2056) + "% (" + sgn(c.check.debt_pct_2056 - M.booked_debt_fy2056) + " pts); deficit FY2040 " + f2(c.check.deficit_pct_2040) + "%"));
       d.appendChild(row);
       d.appendChild(el("p", null, "Source: " + c.basis + "."));
-      var both = S.records.filter(function (r) { return r.kind === "plan" && Core.caseLines(c.id).indexOf(r.id) >= 0; });
+      var both = S.records.filter(function (r) { return r.kind === "plan" && !Core.locked(r) && Core.caseLines(c.id).indexOf(r.id) >= 0; });
       if (both.length) d.appendChild(el("p", { class: "costline bad" }, "Your edit to " + both.map(function (r) { return r.id; }).join(", ") + " changes a line this case also takes out: with both on, it counts twice."));
       if (c.risk) d.appendChild(el("p", null, "Risk register " + c.risk + ". Backup: " + (c.backup || "none") + (c.backup_standing ? " (" + c.backup_standing + ")" : "") + "."));
       if (bk) {
