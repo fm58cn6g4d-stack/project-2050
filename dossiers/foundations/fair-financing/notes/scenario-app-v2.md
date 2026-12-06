@@ -50,13 +50,14 @@ A new panel, **"Packages to close the gap"**, carries package P4 as booked on ma
 The cases now come from the risk register (`dossiers/foundations/risk/risks.csv`).
 
 - **The five existing cases** carry their register id and backup.
-- **Three new cases** are sized by the register's own code:
+- **Four new cases** are sized by the register's own code:
 
 | Risk | Deficit FY2040 | Debt FY2056 |
 | --- | ---: | ---: |
 | RSK-02: the wealth tax (HS2) is struck down ($110B of receipts in FY2040) | 4.54% | 119.6% |
 | RSK-04: revenue yields fall short together ($254B in FY2040) | 4.90% | 127.0% |
 | RSK-08: defense grows with the economy after FY2036 (S07 lost) | 4.34% | 119.7% |
+| RSK-13: long-term care use runs at Urban's estimate (+$330B in FY2040; added to the register in #639) | 5.00% | 128.0% |
 
 - **Backup switches.** A backup that the register says covers its risk through receipts has a switch under its risk: the base rate for RSK-01, RSK-02 and RSK-06. The switch counts only while its risk is on.
   - **It is priced as covering the risk's first-round cost in full.** That is an upper bound on what the backup does. Who pays for it is in the register.

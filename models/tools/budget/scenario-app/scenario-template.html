@@ -1184,7 +1184,7 @@ if (typeof module !== "undefined") module.exports = Core;
   $("newNo").addEventListener("click", function () { $("newConfirm").hidden = true; });
   $("newYes").addEventListener("click", function () { S.records = []; S.whatifs = []; S.pkg = JSON.parse(JSON.stringify(PKG0)); S.name = ""; S.desc = ""; S.savedId = null; S.recomputed = null; $("scenName").value = ""; $("scenDesc").value = ""; $("newConfirm").hidden = true; $("exportBox").hidden = true; changed(); });
   function changed() {
-    if (S.recomputed && S.recomputed.key !== Core.recomputeKey({ records: S.records, whatifs: S.whatifs })) {
+    if (S.recomputed && S.recomputed.key !== Core.recomputeKey({ records: S.records, whatifs: S.whatifs, pkg: S.pkg })) {
       S.recomputed = null; $("recStatus").textContent = "The edits, the what-ifs or the page's inputs changed after the recompute, so its figures are set aside.";
     }
     saveDraft();

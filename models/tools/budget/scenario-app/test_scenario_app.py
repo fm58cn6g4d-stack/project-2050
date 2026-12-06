@@ -179,6 +179,19 @@ console.log(JSON.stringify({a:Core.recordTotal(a)[Y.indexOf(2045)], b:Core.recor
         self.assertIn("(illustrative)", PAGE)                                                   # 1
         self.assertIn('id="strip"', PAGE)                                                       # 3
 
+    def test_a_package_recompute_survives_the_page(self):
+        # Codex P2 on #640: the page's own check of a loaded recompute must key the package too, or a package
+        # scenario's recompute is cleared at once; and the key must move when the package changes
+        calls = re.findall(r"Core\.recomputeKey\(\{[^}]*\}\)", PAGE)
+        self.assertTrue(calls)
+        self.assertTrue(all("pkg" in c for c in calls), calls)
+        o = node("""
+var st=D_SET, pk={on:true,footing:st.footing,top:st.top,vat:st.vat,hold:st.hold,trims:st.trims}, sc={records:[],whatifs:[],pkg:pk};
+var pk2=JSON.parse(JSON.stringify(pk)); pk2.trims=pk2.trims.concat(['30']);
+console.log(JSON.stringify([Core.recomputeKey(sc)===Core.recomputeKey({records:[],whatifs:[],pkg:pk}), Core.recomputeKey(sc)!==Core.recomputeKey({records:[],whatifs:[]}),
+  Core.recomputeKey(sc)!==Core.recomputeKey({records:[],whatifs:[],pkg:pk2})]));""".replace("D_SET", json.dumps(next(x for x in DATA["p4"]["sets"] if x["id"] == "p4-espen"))))
+        self.assertEqual(o, [True, True, True])
+
     def test_out_of_range_years_leave_the_line_unchanged(self):
         # the reviewer's nit on #574: a stored rule with a year outside the page's range must not give NaN
         o = node("""
@@ -252,7 +265,9 @@ console.log(JSON.stringify({same:T.debt_public.every(function(v,i){return Math.a
     def test_labels(self):
         self.assertEqual(PAGE.count("What-if, not a booking"), 1)   # one template string, rendered on every case
         self.assertIn("FY2036 share of GDP", PAGE)
-        self.assertEqual(len([c for c in DATA["whatifs"] if not c.get("backup_of")]), 8)   # v2: every sized register risk
+        # v2: one case per sized register risk (the reviewer on #640: counted from the register, so a new risk needs no edit)
+        self.assertEqual(len([c for c in DATA["whatifs"] if not c.get("backup_of")]),
+                         sum(1 for r in A.risk_rows() if r["size"] != "not_sized"))
 
     def test_every_sized_risk_is_a_what_if_with_its_backup(self):
         # Espen's answer D (v2): sourced from the register; a backup counts only while its risk is on
