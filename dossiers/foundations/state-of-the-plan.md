@@ -4,15 +4,15 @@ Role: where the plan stands today, for Espen (they/them): the whole budget, the 
 
 ## The whole federal budget
 
-- **Deficit:** $2,436B in FY2040, 4.5% of GDP (current law: 7.2%).
-- **Debt held by the public:** 118.0% of GDP in FY2040 and 118.6% in FY2056 (current law: 180.2% in FY2056).
+- **Deficit:** $2,433B in FY2040, 4.5% of GDP (current law: 7.2%).
+- **Debt held by the public:** 117.7% of GDP in FY2040 and 116.7% in FY2056 (current law: 180.2% in FY2056).
 - The general fund's margin is a separate measure and not a surplus.
 
 ## The debt goal: under 100% of GDP in FY2056
 
-- **Not met. The gap is 18.6 points.**
-- **What would close it:** about 0.78% of GDP a year in savings or revenue from FY2035 (about $425B in FY2040), by the rules of thumb. Starting later takes more.
-- **The aim:** under 95% (a 5-point margin, `DEC-2026-12-05-11`), 23.6 points from today's booked figure.
+- **Not met. The gap is 16.7 points.**
+- **What would close it:** about 0.70% of GDP a year in savings or revenue from FY2035 (about $380B in FY2040), by the rules of thumb. Starting later takes more.
+- **The aim:** under 95% (a 5-point margin, `DEC-2026-12-05-11`), 21.7 points from today's booked figure.
 - **Where the package starts:** the decided but unbooked items and the estimation-bias audit's central corrections take FY2056 to about 121.8% before any package (as of December 5: `dossiers/foundations/fair-financing/notes/r07-r17-unbooked.md`; memo R07-R17-P4, "The whole federal budget first").
 - **The debt account:** 8.38 points of FY2056 debt added since the opening figure and not yet offset, over 7 entries (`models/data/debt-account.csv`).
 
@@ -29,11 +29,11 @@ What each would add to FY2056 debt if it happened and nothing replaced what was 
 
 | Risk | FY2056 debt, points | Backup | Standing |
 | --- | ---: | --- | --- |
-| The states' payment into the health plan and long-term care is struck down | +37.5 | None decided: the general fund pays by default (G27 A); the fallbacks (the base rate, a smaller plan, long-term care back in Medicaid, cuts to other grants) are named in states-payment-recheck.md part 4, and the opt-in redesign (DEC-2026-12-04-09) lowers the chance of a ruling | named only |
-| Interest rates run one point above CBO's path from FY2035 | +23.2 | The rate-shock watch: a projection, then a plan to Congress (5-budget-process.md 3.5) | named only |
+| The states' payment into the health plan and long-term care is struck down | +37.0 | None decided: the general fund pays by default (G27 A); the fallbacks (the base rate, a smaller plan, long-term care back in Medicaid, cuts to other grants) are named in states-payment-recheck.md part 4, and the opt-in redesign (DEC-2026-12-04-09) lowers the chance of a ruling | named only |
+| Interest rates run one point above CBO's path from FY2035 | +23.0 | The rate-shock watch: a projection, then a plan to Congress (5-budget-process.md 3.5) | named only |
 | Long-term care use runs at Urban's estimate, above the booked cost (DEC-2026-12-05-18) | +14.5 | A contingent step on G20 B's revenue ladder, named in the financing act and off unless measured debt runs above the checkpoints (DEC-2026-12-05-11, -14); which step is chosen in stage 2 (DEC-2026-12-05-18) | named only |
 | Revenue yields fall short together: the wage stack at the working elasticity and pre-2025 scores 10% low | +13.5 | None | none |
-| Health's budget cap (D2) misses: the national health budget's savings never arrive | +10.0 | The base rate steps up, by about 1.1 points to cover FY2040 (G13) | in the law |
+| Health's budget cap (D2) misses: the national health budget's savings never arrive | +9.8 | The base rate steps up, by about 1.1 points to cover FY2040 (G13) | in the law |
 
 - 2 of 13 risks have a backup that works without a new decision. 4 are not sized yet.
 - 3 backups land on the health contribution's base rate, which is also the largest item in A2.

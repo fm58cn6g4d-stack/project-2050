@@ -6,7 +6,7 @@ Role: a summary of `models/data/budget/provisions.csv`, the provision spec for e
 
 ## The rows
 
-The ledger has 217 rows: 102 bills, 83 revenue options, 23 gap-closing options and 9 dynamic-feedback rows. One bill, HOU-1, is split into 74 components, each with its own spec. The fiscal model scores 164 of the rows; the other 53 are on the revenue menu, outside the general fund, or are borrowing lines whose spending sits in other rows.
+The ledger has 217 rows: 102 bills, 83 revenue options, 23 gap-closing options and 9 dynamic-feedback rows. One bill, HOU-1, is split into 75 components, each with its own spec. The fiscal model scores 164 of the rows; the other 53 are on the revenue menu, outside the general fund, or are borrowing lines whose spending sits in other rows.
 
 ### By kind
 
@@ -15,7 +15,7 @@ Ten-year amounts are FY2030-39 deficit effects in trillions on the unified basis
 | Kind | Rows | Scored | Bills and base revenue | FY2030-39, $T |
 | --- | --- | --- | --- | --- |
 | Discretionary appropriation | 31 | 31 | 29 | 1.45 |
-| Mandatory (direct) spending | 60 | 60 | 56 | 25.06 |
+| Mandatory (direct) spending | 60 | 60 | 56 | 24.80 |
 | Revenue | 102 | 56 | 37 | -22.38 |
 | Interest-neutral transfer (self-funded) | 2 | 2 | 2 | 0 |
 | No direct budget effect | 22 | 15 | 15 | 0 |
@@ -38,7 +38,7 @@ No row is modeled as a supplemental, emergency or advance appropriation: nothing
 
 | Appropriation type | Rows |
 | --- | --- |
-| Direct spending provided by the law itself | 132 |
+| Direct spending provided by the law itself | 133 |
 | Annual appropriation | 14 |
 | Unknown | 9 |
 | Authorized, subject to later appropriation | 8 |
@@ -47,7 +47,7 @@ No row is modeled as a supplemental, emergency or advance appropriation: nothing
 
 | Budget authority | Rows |
 | --- | --- |
-| Equal to outlays (a benefit, entitlement or tax credit) | 101 |
+| Equal to outlays (a benefit, entitlement or tax credit) | 102 |
 | Derived from outlays at B2's discretionary spend-out rates (rough) | 28 |
 | Unknown | 17 |
 | Provided in full on enactment; amount not priced | 15 |
@@ -61,7 +61,7 @@ Spending that budget authority out at the same rates does not give back the mode
 
 ## Unknown fields
 
-A field is `unknown` where the repository does not say. Nothing was guessed. For the 164 scored rows (and the 74 HOU-1 components):
+A field is `unknown` where the repository does not say. Nothing was guessed. For the 164 scored rows (and the 75 HOU-1 components):
 
 | Field | Unknown | Rows |
 | --- | --- | --- |
@@ -84,8 +84,8 @@ The model always has a growth index and an end year (or none) for a scored row; 
 
 | Field | Stated | Model only | Stated for |
 | --- | --- | --- | --- |
-| `indexation_basis` | 9 | 229 | FAM-1, FAM-2, EDU-3, EDU-5, SS-1, DEM-11, CAP-7, C35, FAM-1/benefit |
-| `expiry_basis` | 29 | 209 | CLI-5, LAB-5, DEM-17, MOV-29, MOV-30, MOV-31, CLI-7N, CLI-5W, CLI-10G, CLI-7K, CLI-9, CLI-13F, CLI-10, LAB-4.09, HOU-1/hou-1d-04-one-time-start, HOU-1/hou-3c-01-revolving-fund-grants, HOU-1/hou-3c-02-construction-loan-subsidy, HOU-1/hou-5-01-public-housing-repair, HOU-1/hou-6-01-zoning-reward, HOU-1/hou-8-01-social-housing-pilot, HOU-1/hou-4-10-recovery-housing, HOU-1/hou-4-12-wider-backstop-to-2035, HOU-1/hou-4-06-testing-grants, HOU-1/hou-10-01-down-payment-help, HOU-1/hou-11-01-manufactured-home-grants, HOU-1/hou-12-01-home-repair-fund, HOU-1/hou-14-02-section-502-at-scale, HOU-1/hou-14-03-rural-rental-fund-and-vouchers, HOU-1/hou-14-04-self-help-and-farmworker |
+| `indexation_basis` | 9 | 230 | FAM-1, FAM-2, EDU-3, EDU-5, SS-1, DEM-11, CAP-7, C35, FAM-1/benefit |
+| `expiry_basis` | 29 | 210 | CLI-5, LAB-5, DEM-17, MOV-29, MOV-30, MOV-31, CLI-7N, CLI-5W, CLI-10G, CLI-7K, CLI-9, CLI-13F, CLI-10, LAB-4.09, HOU-1/hou-1d-04-one-time-start, HOU-1/hou-3c-01-revolving-fund-grants, HOU-1/hou-3c-02-construction-loan-subsidy, HOU-1/hou-5-01-public-housing-repair, HOU-1/hou-6-01-zoning-reward, HOU-1/hou-8-01-social-housing-pilot, HOU-1/hou-4-10-recovery-housing, HOU-1/hou-4-12-wider-backstop-to-2035, HOU-1/hou-4-06-testing-grants, HOU-1/hou-10-01-down-payment-help, HOU-1/hou-11-01-manufactured-home-grants, HOU-1/hou-12-01-home-repair-fund, HOU-1/hou-14-02-section-502-at-scale, HOU-1/hou-14-03-rural-rental-fund-and-vouchers, HOU-1/hou-14-04-self-help-and-farmworker |
 
 ## Each bill in its own CBO window
 
@@ -93,10 +93,10 @@ Budget choice 3 (DEC-2026-11-08-05, `ASM-BILL-WINDOW`): plan totals and the D4 t
 
 | Vehicle | Bills | Window | Over its window ($B) | Ten years after it ($B) | FY2029 unpriced |
 | --- | --- | --- | --- | --- | --- |
-| R1 | 14 | FY2029-2038 | 3622 | 3384 | MOV-29 |
+| R1 | 14 | FY2029-2038 | 3392 | 3059 | MOV-29 |
 | R2 | 36 | FY2030-2039 | 4949 | 5835 | none |
 | R3 | 5 | FY2031-2040 | 626 | 483 | none |
-| FLOOR | 30 | FY2029-2038, FY2030-2039 | 16427 | 45211 | none |
+| FLOOR | 30 | FY2029-2038, FY2030-2039 | 16427 | 44159 | none |
 | APPROPS | 14 | FY2029-2038, FY2030-2039 | 551 | 851 | none |
 
 The reconciliation bills, row by row. The Byrd rule bars a reconciliation bill from adding to the deficit in any single year after its window; the test is year by year, so the last column, the sum of the ten years after the window, only shows where to look. It counts the bill's spending rows alone (its revenue is not assigned to it in the ledger, so a bill's net effect in those years is not yet known):
@@ -104,7 +104,7 @@ The reconciliation bills, row by row. The Byrd rule bars a reconciliation bill f
 | Row | Vehicle | Window | Over its window ($B) | Ten years after it ($B) |
 | --- | --- | --- | --- | --- |
 | CAP-7S | R1 | FY2029-2038 | 560.0 | 0.0 |
-| FAM-1 | R1 | FY2029-2038 | 1731.7 | 2390.6 |
+| FAM-1 | R1 | FY2029-2038 | 1501.9 | 2065.8 |
 | FAM-1E | R1 | FY2029-2038 | 214.4 | 0.0 |
 | HLT-1 | R1 | FY2029-2038 | 86.0 | 0.0 |
 | HLT-1E | R1 | FY2029-2038 | 193.5 | 0.0 |

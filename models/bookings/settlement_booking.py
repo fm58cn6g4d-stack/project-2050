@@ -72,7 +72,7 @@ assert tuple(v[0] for v in REVISION_D3.values()) == ('OUTg', 'DEDg', 'VATg', 'VA
 def revision_source(ctx, key):
     import fiscal_revision as FR
     p = FR.booking()[key]
-    sign = 1 if key in ('VATR',) else -1   # the rebate is an outlay; the others raise revenue or cut outlays
+    sign = 1 if key in ('VATR', 'VATP') else -1   # the rebate and the price step are outlays; the others raise revenue or cut outlays
     path = {y: sign * p.get(y, 0.0) for y in YEARS}
     d3 = []
     if key in REVISION_D3:

@@ -41,8 +41,18 @@ W = list(range(2030, 2040))
 FY = list(range(2030, 2041))
 GROW = "cpi"   # every line here is fixed in dollars or indexed to prices (6-cost.md part 5, "permanent cost")
 
-# The child benefit, decided: the legacy planning range less the declined floor (6-cost.md part 1 and part 6 item 1)
-BENEFIT_TN = (1.65, 1.85, 2.05)
+# The child benefit, decided: the legacy planning range less the declined floor (6-cost.md part 1 and part 6 item 1),
+# $1.85T (1.65-2.05) until R07-R17 stage 2's batch 3. Since then it is booked at the outside score: the estimation-bias
+# audit's C7 (notes/estimation-bias-audit.md 3.7), a re-estimate. The Tax Policy Center's score of the bill moved to the
+# 2030s gives $1.6-1.7T (6-cost.md part 7: "about the low-to-middle" of the range), so the central figure is $1.65T;
+# the low end is the dossier's own static check at full take-up, about $1.45-1.5T; the high end stays the legacy 2.05.
+BENEFIT_TN = (1.45, 1.65, 2.05)
+BENEFIT_BEFORE_C7_TN = 1.85
+# FAM-1.11: the $500 credit for other dependents ends as the bill provides (DEC-2026-11-12-09), about -$5-7B a year
+# against the 2029 law (6-cost.md part 1, an upper bound: the credit is nonrefundable). C7 counts it: the middle, -$6B
+# in tax year 2030, grown with prices, on the filing year. It is a receipts effect booked net in the child benefit's
+# line, where the dossier counts it.
+OTHER_DEPENDENTS_TY2030_BN = (-7.0, -6.0, -5.0)
 # Part 2's two lines left to the booking: the middle of each $1-3B range in calendar 2030, prices, paid monthly
 B1_M1_CY2030_BN = (1.0, 2.0, 3.0)
 PRICES = 0.023     # the path's own price growth (secure_floor_path.py)
@@ -105,6 +115,12 @@ def b1_m1(P, i):
     return P.monthly_to_fy(P.grown(2030, B1_M1_CY2030_BN[i], PRICES))
 
 
+def odc(P, i):
+    """FAM-1.11's saving (C7) for reading i (0 low, 1 central, 2 high): tax years from 2030, on the filing year."""
+    fy = P.filed_to_fy(P.grown(2030, OTHER_DEPENDENTS_TY2030_BN[i], PRICES))
+    return {y: fy.get(y, 0.0) for y in FY}
+
+
 def window(d):
     return [round(d.get(y, 0.0) + 0.0, 2) for y in W]
 
@@ -138,7 +154,7 @@ def booking():
     years, perms, ledger, fy2040, rows_fy = {}, {}, {}, {}, {}
     # FAM-1: the benefit on its CPI profile, then the path's components
     lines = {"delivery": total([L[k] for k in FAM1_PARTS["delivery"]]),
-             "offset-protection": b1_m1(P, 1), "territories": b1_m1(P, 1)}
+             "offset-protection": b1_m1(P, 1), "territories": b1_m1(P, 1), "other-dependents-ended": odc(P, 1)}
     parts = []
     for name, s in lines.items():
         key = "FAM-1/" + name
@@ -149,12 +165,12 @@ def booking():
     # The ledger keeps $1 billion; the benefit stays at the decided $1.85T and delivery takes the rounding
     parts[0][1] = round(mid - BENEFIT_TN[1] - sum(a for _, a, _ in parts[1:]), 4)
     comps = [("benefit", BENEFIT_TN[1], None)] + [tuple(p) for p in parts]
-    other_lo = parts[0][1] + 2 * sum(b1_m1(P, 0)[y] for y in W) / 1000
-    other_hi = parts[0][1] + 2 * sum(b1_m1(P, 2)[y] for y in W) / 1000
+    other_lo = parts[0][1] + (2 * sum(b1_m1(P, 0)[y] for y in W) + sum(odc(P, 0).get(y, 0.0) for y in W)) / 1000
+    other_hi = parts[0][1] + (2 * sum(b1_m1(P, 2)[y] for y in W) + sum(odc(P, 2).get(y, 0.0) for y in W)) / 1000
     ledger["FAM-1"] = (r3(BENEFIT_TN[0] + other_lo), mid, r3(BENEFIT_TN[2] + other_hi))
     g = F.growth_index(B, GROW)
     booked_fam1 = dict(zip(FY, P.BOOKED_FAM1))
-    benefit = {y: booked_fam1[y] * BENEFIT_TN[1] / 1.9 for y in FY}   # the CPI profile scaled to $1.85T
+    benefit = {y: booked_fam1[y] * BENEFIT_TN[1] / 1.9 for y in FY}   # the CPI profile scaled to the central figure
     rows_fy["FAM-1"] = total([benefit] + list(lines.values()))
     # INC-1 to INC-5: one years row each
     for rid, keys in INC_ROWS.items():

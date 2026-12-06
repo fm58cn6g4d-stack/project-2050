@@ -153,6 +153,8 @@ Settlement S05: The states' long-term care payment at 100% (HLT-9.09),outlay,0,0
 Settlement S06: The health contribution's base rate R raised from 2.25% from 2035,revenue,0,0,0,0,0,0,0,0,0,0,1,the health contributions and the taxes folded into them: they take the place of premiums households and employers pay today
 "Settlement S15: A broad VAT at 2.88% from FY2035 (two-year phase-in), net of the income and payroll offset",revenue,0,0,0,0,0,0,0,0,0,1,0,a broad consumption tax
 "Settlement S16: The VAT rebate, $150 an adult a point (2040 dollars), phased out over $60-80K / $120-160K of AGI (G30)",outlay,1,0,0,0,0,0,0,0,0,0,0,payments to households
+"Settlement S20: The VAT's price step: outlays indexed to prices (Social Security, other indexed mandatory spending, the plan's CPI rows) rise once by the 2.88% rate",outlay,1,0,0,0,0,0,0,0,0,0,0,"payments to households: indexed benefits rising with the VAT's one-time price step (C5)"
+"Settlement S21: The VAT's price step: the 25% income and payroll offset S15 is net of goes away when prices rise",revenue,0,0,0,0,0,0,0,0,0,1,0,"a broad consumption tax: the VAT's offset, which goes away when prices rise (C5)"
 Settlement S19: The worker transition credit extended to working Medicare enrollees (narrow C2),outlay,1,0,0,0,0,0,0,0,0,0,0,payments to households
 housing_extra,outlay,1,0,0,0,0,0,0,0,0,0,0,"rental help, paid toward rent"
 CLI-4R,outlay,0,0,0,0,1,0,0,0,0,0,0,payments or credits to firms and farms

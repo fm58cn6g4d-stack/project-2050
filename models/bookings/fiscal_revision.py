@@ -202,13 +202,24 @@ def plug_path(bk, kind, start, rate, pp):
 # not re-solved at each run; test_fiscal_revision.py checks that goal B's solve on the plan without G24 B still gives it.
 BOOKED_MIX = ('OUT', 'DED', 'SUR')
 VAT_RATE, VAT_START = 2.88, 2035
+# The VAT's price step (the estimation-bias audit's C5, notes/estimation-bias-audit.md 3.6; a re-estimate booked in
+# R07-R17 stage 2's batch 3 as settlement items S20 and S21). Reading (a) of the fair-financing milestone review's B-1:
+# prices rise once by about the rate and the Federal Reserve allows it, so (1) indexed outlays rise by the rate: Social
+# Security's cost-of-living adjustment ($3,144B in FY2040, CBO's long-term baseline), the indexed part of other
+# mandatory spending (SSI, federal and military retirement, veterans' compensation, SNAP's food plan) and the plan's own
+# CPI rows (the child benefit, the secure floor's amounts), about $4.17T in FY2040 on the audit's formula ($120B at
+# 2.88%), grown with GDP; and (2) the 25% income and payroll offset the booked VAT carries, which assumes prices do not
+# rise, mostly goes away: the VAT's net is grossed back up. Net, about 0.06% of GDP. Not counted: the income-tax brackets,
+# also indexed to prices, which would raise less (a cost), and the plan's dollar thresholds, which would raise more.
+PRICE_STEP_BASE_2040 = 4170.0            # $B of FY2040 outlays that rise with prices (audit 3.6: $120B at 2.88%)
 _BOOKING = {}
 REVISION_D3_ROWS = ('OUTg', 'DEDg', 'VATg', 'VATRg')   # their D3 rows in scenario Q-G (settlement_booking.REVISION_D3)
 
 
 def booking():
     """The booked paths, $B by year, + raises revenue or cuts outlays: OUT, DED, SUR; VAT (net of the income and payroll
-    offset, before the rebate); VATR (the rebate's cost, phased out by G30); PH-3 (G17 B's hold on CLI-1, from
+    offset, before the rebate); VATR (the rebate's cost, phased out by G30); VATP and VATO (C5: the price step on
+    indexed outlays, a cost, and the offset it takes away, revenue); PH-3 (G17 B's hold on CLI-1, from
     fiscal_frontier.phasing on the plan without it). Cached: settlement_booking.derive() calls it for each item."""
     if not _BOOKING:
         B = base()
@@ -217,6 +228,9 @@ def booking():
         ph = {y: K.m.phase(y, VAT_START, 2) for y in YEARS}
         out['VAT'] = {y: VAT_RATE * K.VAT_POINT_2040 * bk.gdp[y] / bk.gdp[2040] * ph[y] for y in YEARS}
         out['VATR'] = {y: VAT_RATE * vat_point(bk, y)[1] * ph[y] for y in YEARS}
+        # C5 (above): the price step on indexed outlays, and the offset the price rise takes away
+        out['VATP'] = {y: VAT_RATE / 100 * PRICE_STEP_BASE_2040 * bk.gdp[y] / bk.gdp[2040] * ph[y] for y in YEARS}
+        out['VATO'] = {y: out['VAT'][y] * K.EXCISE_OFFSET / (1 - K.EXCISE_OFFSET) for y in YEARS}
         out['PH-3'] = dict(B['ph3'])
         _BOOKING.update(out)
     return _BOOKING

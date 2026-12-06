@@ -338,6 +338,24 @@ def ledger_amounts(ledger_path):
 # ---------------------------------------------------------------- the methods
 
 def growth_index(B, key):
+    if ">" in key:
+        # "a>b": index a through FY2040, then index b (the estimation-bias audit's C3 and C4, re-estimates booked in
+        # R07-R17 stage 2's batch 3): a row keeps its own category's path through FY2040, so the window and FY2040 do
+        # not move, and grows with b after it, e.g. "rev_individual>gdp" for a flat-rate tax on a base that grows with
+        # the economy, or "out_medicare_net>lower(out_medicare_net;gdp+1.0)" for the health line held to its own cap
+        a, b = key.split(">", 1)
+        ga, gb = growth_index(B, a), growth_index(B, b)
+        return {y: ga[y] if y <= 2040 else ga[2040] * gb[y] / gb[2040] for y in ga}
+    if key.startswith("lower(") and key.endswith(")"):
+        # "lower(a;b)": each year grows by the lower of a's and b's growth that year, from FY2026 (a cap: GDP + 1
+        # caps CBO's Medicare category only in the years Medicare grows faster; C4, R07-R17 stage 2 batch 3)
+        a, b = key[6:-1].split(";")
+        ga, gb = growth_index(B, a), growth_index(B, b)
+        ys = sorted(ga)
+        idx = {ys[0]: 1.0}
+        for p, y in zip(ys, ys[1:]):
+            idx[y] = idx[p] * min(ga[y] / ga[p], gb[y] / gb[p])
+        return idx
     if key == "gdp":
         return {y: B[y]["gdp"] for y in B if y >= Y0}
     if key == "cpi":
