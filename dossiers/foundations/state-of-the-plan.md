@@ -14,14 +14,14 @@ Role: where the plan stands today, for Espen (they/them): the whole budget, the 
 - **What would close it:** about 0.70% of GDP a year in savings or revenue from FY2035 (about $380B in FY2040), by the rules of thumb. Starting later takes more.
 - **The aim:** under 95% (a 5-point margin, `DEC-2026-12-05-11`), 21.7 points from today's booked figure.
 - **Where the package starts:** the decided but unbooked items and the estimation-bias audit's central corrections take FY2056 to about 121.8% before any package (as of December 5: `dossiers/foundations/fair-financing/notes/r07-r17-unbooked.md`; memo R07-R17-P4, "The whole federal budget first").
-- **The debt account:** 8.38 points of FY2056 debt added since the opening figure and not yet offset, over 7 entries (`models/data/debt-account.csv`).
+- **The debt account:** 6.42 points of FY2056 debt added since the opening figure and not yet offset, over 8 entries (`models/data/debt-account.csv`).
 
 ## The other tests
 
 - **Social Security, 75 years:** passes (+0.25% of taxable payroll).
 - **A2, the take-home headline:** 81.6% of workers in the bottom four fifths come out ahead.
-- **B3:** met; 9.0% of working-age households without children in the bottom four fifths lose more than 3% of income (FY2030-39 average). The goal is no more than 10% by FY2035.
-- **F2:** met; the thinnest result of any fifth below the top in any year is +$390 a year.
+- **B3:** met; 8.9% of working-age households without children in the bottom four fifths lose more than 3% of income (FY2030-39 average). The goal is no more than 10% by FY2035.
+- **F2:** met; the thinnest result of any fifth below the top in any year is +$296 a year.
 
 ## The largest risks
 
