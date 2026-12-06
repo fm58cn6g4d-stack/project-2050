@@ -150,7 +150,7 @@ The footprints below are an analyst's grouping of existing accounts that bear mo
 | OUT-10 | Connection: national service, libraries, public media, arts | 2.5 | 2.7 | 2.0 | 2.0 | -26% | 0.01 | 0.01 | LAB-9, DEM-17, DEM-17.02, AI-9 |
 | OUT-12 | Getting around: highways, transit, rail | 79.2 | 94.6 | 105.6 | 102.4 | +8% | 0.31 | 0.27 | MOV-29, MOV-30, MOV-31 |
 
-OUT-01's fall in share of GDP, FY2024 to FY2036, is $141.5B at FY2036's GDP; the booked child benefit (FAM-1) is $142.2B in FY2036 (nominal).
+OUT-01's fall in share of GDP, FY2024 to FY2036, is $141.5B at FY2036's GDP; the booked child benefit (FAM-1) is $127.9B in FY2036 (nominal).
 <!-- insights:footprints:end -->
 
 The mandatory programs inside those footprints, with the booked plan where its rows are allocated to the account (only SNAP, SSI and child nutrition are, in this build):
@@ -163,12 +163,12 @@ The mandatory programs inside those footprints, with the booked plan where its r
 | CHIP | OUT-01, OUT-03 | 0.083 | 0.067 | 0.079 | 0.065 | 0.033 |  | 20.5 | 12.5 | -39% |
 | Premium tax credit (refundable) | OUT-03 | 0.228 | 0.381 | 0.314 | 0.236 | 0.282 |  | 116.2 | 107.4 | -8% |
 | EITC (refundable part) | OUT-01, OUT-06 | 0.278 | 0.207 | 0.206 | 0.184 | 0.151 | 0.186 | 63.3 | 57.4 | -9% |
-| Child tax credit (refundable part) | OUT-01 | 0.136 | 0.091 | 0.093 | 0.082 | 0.066 | 0.353 | 27.7 | 25.2 | -9% |
+| Child tax credit (refundable part) | OUT-01 | 0.136 | 0.091 | 0.093 | 0.082 | 0.066 | 0.323 | 27.7 | 25.2 | -9% |
 | TANF | OUT-01 | 0.073 | 0.061 | 0.053 | 0.045 | 0.036 | 0.046 | 18.6 | 13.7 | -27% |
 | SSI | OUT-01, OUT-02 | 0.263 | 0.198 | 0.209 | 0.201 | 0.195 | 0.205 | 60.6 | 74.3 | +23% |
 | Child nutrition | OUT-01 | 0.109 | 0.113 | 0.110 | 0.114 | 0.113 | 0.173 | 34.5 | 43.2 | +25% |
 | Unemployment trust fund | OUT-02, OUT-06 | 0.128 | 0.137 | 0.139 | 0.131 | 0.123 | 0.135 | 41.9 | 47.0 | +12% |
-| Social Security (OASI) | OUT-02, OUT-08 | 4.197 | 4.492 | 4.710 | 5.059 | 5.367 | 5.416 | 1371.5 | 2045.4 | +49% |
+| Social Security (OASI) | OUT-02, OUT-08 | 4.197 | 4.492 | 4.710 | 5.059 | 5.367 | 5.569 | 1371.5 | 2045.4 | +49% |
 | Medicare SMI (Parts B and D) | OUT-03 | 1.713 | 1.801 | 1.925 | 2.177 | 2.735 |  | 550.1 | 1042.2 | +89% |
 <!-- insights:mandatory:end -->
 
