@@ -187,6 +187,7 @@ footer { color: var(--muted); font-size: .78rem; display: grid; gap: 4px }
   <div class="row">
     <button class="btn" id="saveBtn">Save scenario</button>
     <button class="btn ghost" id="copyBtn">Copy as structured text</button>
+    <button class="btn ghost" id="jsonBtn">Copy as JSON</button>
     <button class="btn ghost" id="newBtn">Start a new scenario</button>
     <span class="status" id="saveStatus"></span>
   </div>
@@ -461,6 +462,26 @@ var Core = (function () {
   }
   // A package as reform rows: the starting point and each trim as outlays (each trim already netted for its fund, as
   // the memo prices it), P2's top-end measures and the VAT step as receipts. Mirrors scenario_reform.py `package_rows`.
+  // The scenario as JSON (Espen's answer E): the rules, each edit's exact yearly change to FY2056 ($B, and by account),
+  // the what-ifs, the package and the inputs it was made on, beside the page's totals. It keeps `records`, so
+  // scenario_reform.py and the page's own loader read it as a saved scenario.
+  function exportJSON(sc) {
+    var M = D.meta, T = totals(sc.records || [], sc.whatifs || [], sc.pkg), B = D.totals.booked_plan, fy = function (s, k) { var o = {}; BY.forEach(function (y, i) { if (Math.abs(s[i]) >= 5e-7) o[y] = r6(s[i] * (k || 1)); }); return o; };
+    return {
+      format: "project-2050 scenario app scenario (JSON)", app_version: M.app_version, ledger_version: M.ledger_version, inputs_sha256: M.inputs_sha256,
+      name: sc.name || "", description: sc.desc || sc.description || "", note: "Illustrative arithmetic on the booked plan, not a recompute and not a booking. $B a year unless named.",
+      edits: (sc.records || []).map(function (r) {
+        return { kind: r.kind, id: r.id, label: r.label, rule: r.rule, locked: locked(r), outlays: fy(recordTotal(r), 1e-3), receipts: fy(recordRev(r), 1e-3),
+                 by_account: r.parts.map(function (pt) { return { account: pt.a, share: pt.p, outlays: fy(fullDelta(pt, r), 1e-3) }; }) };
+      }),
+      whatif_cases: (sc.whatifs || []).map(function (id) { var c = D.whatifs.filter(function (x) { return x.id === id; })[0]; return { id: id, label: c ? c.label : id, risk: c && c.risk || null, backup_of: c && c.backup_of || null, counted: !!(c && caseOn(c, sc.whatifs)) }; }),
+      package: sc.pkg && sc.pkg.on ? { status: D.p4 && D.p4.status, settings: sc.pkg, rows: pkgRows(sc.pkg) } : null,
+      totals: BY.map(function (y, i) { return { fy: y, revenue: r6(T.revenue[i]), outlays: r6(T.outlays[i]), deficit: r6(T.deficit[i]), debt_public: r6(T.debt_public[i]), gdp: r6(T.gdp[i]),
+                                                debt_pct_gdp: r6(pct(T, "debt_public", y)), booked_debt_pct_gdp: r6(100 * B.debt_public[i] / B.gdp[i]) }; }),
+      flags: flags(sc), recomputed: sc.recomputed || null,
+      records: sc.records || [], whatifs: (sc.whatifs || []).slice(), pkg: sc.pkg || null
+    };
+  }
   function pkgRows(pk) {
     var rows = [], pp = pkgParts(pk);
     if (!pk || !pk.on) return rows;
@@ -531,7 +552,7 @@ var Core = (function () {
     yrs.forEach(function (y) { rec.years[y] = { debt_gdp: rr[y].debt_gdp, deficit_gdp: rr[y].deficit_gdp, booked_debt_gdp: bp[y].debt_gdp, change_debt_gdp: ch[y].debt_gdp, change_deficit_bn: ch[y].deficit_bn }; });
     return { ok: true, rec: rec };
   }
-  return { init: init, caseOn: caseOn, locked: locked, defaultMode: defaultMode, recordRev: recordRev, pkgParts: pkgParts, pkgTrim: pkgTrim, reform: reform, recomputed: recomputed, recomputeKey: recomputeKey, flags: flags, acctBase: acctBase, acctLaw: acctLaw, groupBase: groupBase, planBase: planBase, target: target,
+  return { init: init, exportJSON: exportJSON, caseOn: caseOn, locked: locked, defaultMode: defaultMode, recordRev: recordRev, pkgParts: pkgParts, pkgTrim: pkgTrim, reform: reform, recomputed: recomputed, recomputeKey: recomputeKey, flags: flags, acctBase: acctBase, acctLaw: acctLaw, groupBase: groupBase, planBase: planBase, target: target,
            makeRecord: makeRecord, accountDelta: accountDelta, groupDelta: groupDelta, planDelta: planDelta,
            recordTotal: recordTotal, fullDelta: fullDelta, totals: totals, pct: pct, law: law, gdpM: gdpM,
            replaced: replaced, overlapping: overlapping, acc: function (k) { return ACC[k]; }, grp: function (k) { return GRP[k]; }, pln: function (k) { return PLN[k]; } };
@@ -973,16 +994,23 @@ if (typeof module !== "undefined") module.exports = Core;
     try { navigator.clipboard.writeText(txt).then(function () { done(true); }, function () { done(false); }); } catch (e) { done(false); }
   });
 
+  $("jsonBtn").addEventListener("click", function () {
+    var txt = JSON.stringify(Core.exportJSON({ name: S.name, desc: S.desc, records: S.records, whatifs: S.whatifs, pkg: S.pkg, recomputed: S.recomputed }), null, 1), box = $("exportBox");
+    box.textContent = txt; box.hidden = false;
+    var done = function (ok) { $("saveStatus").textContent = ok ? "Copied the JSON. It is also shown below." : "Your browser blocked copying: select the JSON below and copy it."; };
+    try { navigator.clipboard.writeText(txt).then(function () { done(true); }, function () { done(false); }); } catch (e) { done(false); }
+  });
+
   // ---------------------------------------------------------------- the full recompute (R24.4b): export a reform, load results back
   $("reformBtn").addEventListener("click", function () {
-    var txt = JSON.stringify(Core.reform({ name: S.name, desc: S.desc, records: S.records, whatifs: S.whatifs }), null, 1), box = $("exportBox");
+    var txt = JSON.stringify(Core.reform({ name: S.name, desc: S.desc, records: S.records, whatifs: S.whatifs, pkg: S.pkg }), null, 1), box = $("exportBox");
     box.textContent = txt; box.hidden = false;
     var done = function (ok) { $("recStatus").textContent = ok ? "Copied the reform. It is also shown above." : "Your browser blocked copying: select the reform above and copy it."; };
     try { navigator.clipboard.writeText(txt).then(function () { done(true); }, function () { done(false); }); } catch (e) { done(false); }
   });
   $("resultsBtn").addEventListener("click", function () {
     var res; try { res = JSON.parse($("resultsIn").value); } catch (e) { $("recStatus").textContent = "That is not JSON: paste the whole results.json."; return; }
-    var sc = { name: S.name, desc: S.desc, records: S.records, whatifs: S.whatifs }, a = Core.recomputed(sc, res);
+    var sc = { name: S.name, desc: S.desc, records: S.records, whatifs: S.whatifs, pkg: S.pkg }, a = Core.recomputed(sc, res);
     if (!a.ok) { $("recStatus").textContent = "Not loaded: " + a.why + "."; return; }
     a.rec.loaded = new Date().toISOString().slice(0, 10);
     S.recomputed = a.rec; $("resultsIn").value = ""; changed();

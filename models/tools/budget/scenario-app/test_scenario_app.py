@@ -142,6 +142,20 @@ console.log(JSON.stringify({got:r.parts[0].d[j], want:Core.target(rule, law)[j]-
         self.assertAlmostEqual(o["got"], o["want"], delta=0.001)
         self.assertEqual(o["modes"], ["real", "gdp", "real"])
 
+    def test_json_export_carries_the_exact_changes_and_round_trips(self):
+        # Espen's answer E (v2): rules, the exact yearly changes to FY2056, what-ifs, the package and the inputs hash
+        import scenario_reform as SR
+        o = node("""
+var r=Core.makeRecord('group','PRG-NIH',{type:'pct',pct:10,from:2030}), sc={name:'J',records:[r],whatifs:['vat','backup-vat'],pkg:{on:false}};
+console.log(JSON.stringify({j:Core.exportJSON(sc), reform:Core.reform(sc)}));""")
+        j = o["j"]
+        self.assertEqual(j["inputs_sha256"], DATA["meta"]["inputs_sha256"])
+        self.assertEqual(j["edits"][0]["rule"]["pct"], 10)
+        self.assertIn("2056", j["edits"][0]["outlays"])
+        self.assertEqual([c["counted"] for c in j["whatif_cases"]], [True, True])
+        self.assertEqual(SR.reform_from_scenario(j, DATA)["rows"], o["reform"]["rows"])   # the JSON is a scenario file
+        self.assertIn('id="jsonBtn"', PAGE)
+
     def test_out_of_range_years_leave_the_line_unchanged(self):
         # the reviewer's nit on #574: a stored rule with a year outside the page's range must not give NaN
         o = node("""
