@@ -70,6 +70,13 @@ bl = {'__file__': str(HERE / 'B3-levers-pricing.py'), '__name__': 'b3levers'}
 exec(compile(bsrc[:bsrc.index('# ---- whole budget roll')], 'b3levers', 'exec'), bl)
 U, W, gph, YEARS = bl['U'], bl['W'], bl['gph'], bl['YEARS']
 worker_credit, health_allowance, prof_flat, prof_row = bl['worker_credit'], bl['health_allowance'], bl['prof_flat'], bl['prof_row']
+def working_age(f):
+    """The guard is for the working-age group B3 counts: no unit whose head or spouse is 65 or older (Codex on #646;
+    the B3-levers pricer's own levers test children only)."""
+    return lambda u: 0.0 if max(u['age_h'], u['age_s'] or 0) >= 65 else f(u)
+_wc, _ha = worker_credit, health_allowance
+worker_credit = lambda *a: working_age(_wc(*a))
+health_allowance = lambda *a: working_age(_ha(*a))
 rb = json.loads((ROOT / 'models/data/recovery-budget.json').read_text())
 gdp_rb = {r['year']: r['gdp_bn'] for r in rb['cases']['mixed']['rows']}
 

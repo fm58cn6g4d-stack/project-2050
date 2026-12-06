@@ -8,9 +8,9 @@ As booked, the federal government runs an overall deficit of **$2,303.8B in FY20
 
 | Item | FY2056 debt, quick estimate | Recommended |
 | --- | ---: | --- |
-| The B3 guard (1, below) | **+0.4 to +1.2 points** for the cheapest designs that bring B3 to 10% | A small worker credit from 2035, phased out at $90-130K (about +0.57 points) |
+| The B3 guard (1, below) | **+0.3 to +1.0 points** for the cheapest designs that bring B3 to 10% | A small worker credit from 2035, phased out at $90-130K (about +0.50 points) |
 | G11's $50M-$1B tier (2) | **about −1.8 points** (−1.1 to −2.5) | Add it |
-| Both | **about −1.2 points** | P4 would land near **97.4%** |
+| Both | **about −1.3 points** | P4 would land near **97.3%** |
 
 ## 1. The B3 guard
 
@@ -27,27 +27,31 @@ So the guard has to move about one household in fifty in the group. It is small,
 
 | Design | First year | B3 at 10%: cost FY2040 | FY2056 debt | B3 at 9.5%: cost FY2040 | FY2056 debt |
 | --- | --- | ---: | ---: | ---: | ---: |
-| **Worker credit, phased out $90-130K** ($180-260K joint): a share of each worker's pay up to $20K, for working-age units with no qualifying child | **2035** | $13.1B (0.024% of GDP; 0.20 VAT point) | **+0.57** | $38.5B | +1.69 |
-| The same | 2030 | $7.1B (0.013% of GDP; 0.11 VAT point) | +0.38 | $20.8B | +1.13 |
-| Worker credit, phased out $75-110K, pay to $25K | 2030 | $8.7B | +0.47 | $25.4B | +1.37 |
-| Worker credit, phased out $60-90K, pay to $20K (B3-levers' option 2s) | 2030 | $14.1B | +0.77 | $47.6B | +2.58 |
-| The same | 2035 | $26.2B | +1.15 | $88.1B | +3.86 |
-| Health contribution allowance, units with no child (B3-levers' option 3, about $2,500 of AGI per adult) | 2035 | $21.1B | +0.91 | $67.2B | +2.90 |
-| Worker credit, narrow: phased out $35-50K, pay to $15K | 2030 | $47.8B | +2.59 | not reached | |
+| **Worker credit, phased out $90-130K** ($180-260K joint): a share of each worker's pay up to $20K, for working-age units with no qualifying child | **2035** | $11.3B (0.021% of GDP; 0.18 VAT point) | **+0.50** | $33.3B | +1.46 |
+| The same | 2030 | $6.1B (0.011% of GDP; 0.09 VAT point) | +0.33 | $18.0B | +0.97 |
+| Worker credit, phased out $75-110K, pay to $25K | 2030 | $7.6B | +0.41 | $22.0B | +1.19 |
+| Worker credit, phased out $60-90K, pay to $20K (B3-levers' option 2s) | 2030 | $12.3B | +0.67 | $41.3B | +2.24 |
+| The same | 2035 | $22.8B | +1.00 | $76.6B | +3.36 |
+| Health contribution allowance, working-age units with no child (B3-levers' option 3, about $2,500 of AGI per adult) | 2035 | $15.2B | +0.66 | $48.3B | +2.09 |
+| Worker credit, narrow: phased out $35-50K, pay to $15K | 2030 | $41.4B | +2.24 | not reached | |
 
 **What the table shows.**
-1. **The households near the line sit higher in the bottom four fifths than a low-income credit reaches.** A credit that phases out low (the narrow row) costs six times as much for the same result; phasing out higher is cheaper because it reaches the few who cross. (This is read from the results, not from a tabulation of the households.)
+1. **The households near the line sit higher in the bottom four fifths than a low-income credit reaches.** A credit that phases out low (the narrow row) costs almost seven times as much for the same result; phasing out higher is cheaper because it reaches the few who cross. (This is read from the results, not from a tabulation of the households.)
 2. **Every design is far below the fallback's trigger.** `DEC-2026-12-05-12` falls back to report-only if the guard costs more than about 2 VAT points. The cheapest designs cost about 0.1-0.2 of a VAT point.
 3. **A margin is expensive.** Each half-point of B3 below 10% roughly triples the cost.
 4. **Timing.** B3 is read on the FY2030-39 average. The group's losses come from FY2035, when the health contribution and the VAT start. A credit from 2030 is cheaper on debt because it pays smaller amounts in 2030-34 years when the group is not losing, and those count in the average. That meets the measure, not the purpose. **A credit from 2035 is the honest design:** it pays when the loss happens.
 5. **Who gains.** D3 by fifth barely moves (Q4 about +$60-100 a year on the decade average); A2 rises a little (not re-run; the credit is cash to Q1-Q4 workers).
 
+**Who is eligible.** Every lever here is limited to working-age units: no head or spouse 65 or older, the group B3 counts (Codex on #646 found the first run paid older workers too, overstating the cost by about 13%).
+
+**Batch 2 moves B3 too.** M1 A (batch 2) books less corporate tax, which the household model spreads partly to wages, so D3 rises in every fifth (Q4 by about $300 a year) and B3 should fall a little. P4's crossing may shrink or close before batch 10 sizes the guard on the booked rows; the costs here are an upper guide.
+
 **Burden** (`DEC-2026-11-09-13`). A worker credit with no qualifying child runs through the existing income tax return and W-2 records: no new application. The B3-levers memo's worker credit was designed the same way. It is refundable, so the IRS pays it to people with no tax due. The health allowance changes the base of a tax that starts in 2035, so it needs no new payment channel either, but it reaches fewer of the group per dollar.
 
 **Options.**
-- **(A, recommended) A worker credit for working-age units with no qualifying child, from 2035, phased out at $90-130K ($180-260K joint),** sized to bring B3 to 10%: about 0.5% of pay up to $20K (at most about $100 a worker a year, in 2026 dollars), about $13.1B (0.024% of GDP; 0.20 VAT point) in FY2040, about +0.57 points of FY2056 debt.
-- **(B) The same from 2030:** cheaper on debt (+0.38), and B3 still reads 10%. It reads well on the measure without helping in the years of loss.
-- **(C) Size it to 9.5%,** a half-point margin, for about three times the cost (+1.69 from 2035).
+- **(A, recommended) A worker credit for working-age units with no qualifying child, from 2035, phased out at $90-130K ($180-260K joint),** sized to bring B3 to 10%: about 0.5% of pay up to $20K (at most about $100 a worker a year, in 2026 dollars), about $11.3B (0.021% of GDP; 0.18 VAT point) in FY2040, about +0.50 points of FY2056 debt.
+- **(B) The same from 2030:** cheaper on debt (+0.33), and B3 still reads 10%. It reads well on the measure without helping in the years of loss.
+- **(C) Size it to 9.5%,** a half-point margin, for about three times the cost (+1.46 from 2035).
 - **(D) Report-only** (the decision's fallback, (a)): no cost; B3 reads 10.18%, crossed, and is reported beside the debt goal.
 
 **What would change this.** B3 is a count across a line, and the household tools' FY2030-39 average is one reading of it. P4's booked figures (batches 2-9 of the plan) will move B3 a little each way; the credit's rate is re-sized in batch 10 on the booked rows, so the cost here is a guide, not the booking.
@@ -82,13 +86,13 @@ So the guard has to move about one household in fifty in the group. It is small,
 
 ## Recommendation
 
-1. **The B3 guard: option A.** A worker credit for working-age units with no qualifying child, from 2035, phased out at $90-130K, sized in batch 10 to bring B3 to 10% on the booked rows: about +0.6 points of FY2056 debt.
+1. **The B3 guard: option A.** A worker credit for working-age units with no qualifying child, from 2035, phased out at $90-130K, sized in batch 10 to bring B3 to 10% on the booked rows: about +0.5 points of FY2056 debt.
 2. **G11's tier: option A,** about −1.8 points. It would more than pay for the guard.
-3. Together they would take P4 from about 98.6% to **about 97.4%** in FY2056.
+3. Together they would take P4 from about 98.6% to **about 97.3%** in FY2056.
 
 ## Questions for Espen
 
-1. **R07-R17.10, the B3 guard.** (A) a worker credit from 2035, phased out at $90-130K (recommended, about +0.6 points); (B) the same from 2030 (+0.38); (C) sized for a 9.5% margin (+1.69); or (D) report-only?
+1. **R07-R17.10, the B3 guard.** (A) a worker credit from 2035, phased out at $90-130K (recommended, about +0.5 points); (B) the same from 2030 (+0.33); (C) sized for a 9.5% margin (+1.46); or (D) report-only?
 2. **R07-R17.11, G11's $50M-$1B tier.** (A) add it from tax year 2030 (recommended, about −1.8 points); (B) wait for a JCT score; or (C) leave G11 at the band?
 
 ## How it was priced, and its limits
