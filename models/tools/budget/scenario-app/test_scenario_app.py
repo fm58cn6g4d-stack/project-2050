@@ -128,6 +128,20 @@ console.log(JSON.stringify({ratio:t[Y.indexOf(2050)]/b[Y.indexOf(2050)], parts:r
         self.assertEqual(o, [True, True, True, False, False])
         self.assertIn("would count that saving twice", PAGE)
 
+    def test_restore_works_on_current_law(self):
+        # Espen's answer C (v2): restore the current-law program to its reference level, the plan's change kept on top;
+        # benefit programs default to a share of GDP, agency budgets to real terms
+        Y, E = DATA["meta"]["years"], DATA["meta"]["edit_years"]
+        k = next(a[0] for a in DATA["accounts"] if a[0].endswith(":discretionary") and a[6] and abs(a[6][Y.index(2034)] or 0) > 100
+                 and (a[5][Y.index(2019)] or 0) > 100)
+        o = node("""
+var k=%s, rule={type:'restore',ref:2019,mode:'real',from:2030}, r=Core.makeRecord('account',k,rule), law=Core.acctLaw(k), i=%d, j=%d;
+console.log(JSON.stringify({got:r.parts[0].d[j], want:Core.target(rule, law)[j]-law[i],
+  modes:[Core.defaultMode('account',k), Core.defaultMode('group','PRG-MEDICARE'), Core.defaultMode('group','PRG-NIH')]}));""" % (
+            json.dumps(k), Y.index(2034), E.index(2034)))
+        self.assertAlmostEqual(o["got"], o["want"], delta=0.001)
+        self.assertEqual(o["modes"], ["real", "gdp", "real"])
+
     def test_out_of_range_years_leave_the_line_unchanged(self):
         # the reviewer's nit on #574: a stored rule with a year outside the page's range must not give NaN
         o = node("""

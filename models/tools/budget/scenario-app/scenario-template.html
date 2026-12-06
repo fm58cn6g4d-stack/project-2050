@@ -275,6 +275,7 @@ var Core = (function () {
       else if (rule.type === "gdp") t = base[p] * gdpM(y) / gdpM(from - 1);
       else if (rule.type === "restore") {
         r = iY[+rule.ref];
+        if (!base[r]) { out.push(b); return; }   // nothing at the reference year (a line that did not exist): unchanged
         t = rule.mode === "gdp" ? base[r] * gdpM(y) / gdpM(+rule.ref) : base[r] * defl[iY[y]] / defl[r];
       } else if (rule.type === "values") {
         var v = rule.values && rule.values[y]; t = (v === "" || v == null || isNaN(+v)) ? b : +v * 1000;
@@ -283,17 +284,26 @@ var Core = (function () {
     });
     return out;
   }
+  // How a restore carries its level forward unless the reader picks otherwise (Espen's answer C): a benefit program
+  // (mandatory) as a share of GDP, an agency budget (discretionary) in real terms; a group by the larger of the two.
+  function defaultMode(kind, id) {
+    var keys = kind === "account" ? [[id, 1]] : kind === "group" && GRP[id] ? GRP[id].members : [], m = 0, d = 0;
+    keys.forEach(function (k) { var v = Math.abs(acctLaw(k[0])[iY[2024]] * k[1]) || 0; if (/:mandatory$/.test(k[0])) m += v; else d += v; });
+    return m > d ? "gdp" : "real";
+  }
   function round3(v) { return Math.round(v * 1000) / 1000; }
   // Make an edit record. Every edit is stored at account level: parts [{a: account key, p: the share of the account
   // the edit is about, d: $M deltas}]. A group edit is spread over its accounts in proportion to their baseline.
+  // A restore rule works on current law (Espen's answer C, v2): it restores the current-law program to its reference
+  // level and keeps the plan's own change on top, so the change is the restored level less current law that year.
   function makeRecord(kind, id, rule) {
-    var rec = { kind: kind, id: id, rule: rule, parts: [] };
+    var rec = { kind: kind, id: id, rule: rule, parts: [] }, law = rule.type === "restore";
     if (kind === "account") {
-      var b = acctBase(id), t = target(rule, b);
+      var b = law ? acctLaw(id) : acctBase(id), t = target(rule, b);
       rec.label = ACC[id][1];
       rec.parts.push({ a: id, p: 1, d: EY.map(function (y, i) { return round3(t[i] - b[iY[y]]); }) });
     } else if (kind === "group") {
-      var g = GRP[id], gb = groupBase(g), gt = target(rule, gb);
+      var g = GRP[id], gb = law ? groupBase(g, acctLaw) : groupBase(g), gt = target(rule, gb);
       rec.label = g.label;
       var bases = g.members.map(function (m) { return acctBase(m[0]); });
       var ds = g.members.map(function () { return []; });
@@ -517,7 +527,7 @@ var Core = (function () {
     yrs.forEach(function (y) { rec.years[y] = { debt_gdp: rr[y].debt_gdp, deficit_gdp: rr[y].deficit_gdp, booked_debt_gdp: bp[y].debt_gdp, change_debt_gdp: ch[y].debt_gdp, change_deficit_bn: ch[y].deficit_bn }; });
     return { ok: true, rec: rec };
   }
-  return { init: init, locked: locked, recordRev: recordRev, pkgParts: pkgParts, pkgTrim: pkgTrim, reform: reform, recomputed: recomputed, recomputeKey: recomputeKey, flags: flags, acctBase: acctBase, acctLaw: acctLaw, groupBase: groupBase, planBase: planBase, target: target,
+  return { init: init, locked: locked, defaultMode: defaultMode, recordRev: recordRev, pkgParts: pkgParts, pkgTrim: pkgTrim, reform: reform, recomputed: recomputed, recomputeKey: recomputeKey, flags: flags, acctBase: acctBase, acctLaw: acctLaw, groupBase: groupBase, planBase: planBase, target: target,
            makeRecord: makeRecord, accountDelta: accountDelta, groupDelta: groupDelta, planDelta: planDelta,
            recordTotal: recordTotal, fullDelta: fullDelta, totals: totals, pct: pct, law: law, gdpM: gdpM,
            replaced: replaced, overlapping: overlapping, acc: function (k) { return ACC[k]; }, grp: function (k) { return GRP[k]; }, pln: function (k) { return PLN[k]; } };
@@ -695,7 +705,7 @@ if (typeof module !== "undefined") module.exports = Core;
       case "flat": return "held flat in dollars from FY" + r.from + " (at its FY" + (r.from - 1) + " level)";
       case "real": return "grows with inflation from FY" + r.from + " (FY" + (r.from - 1) + " level in real terms)";
       case "gdp": return "holds its FY" + (r.from - 1) + " share of GDP from FY" + r.from;
-      case "restore": return "restored to its FY" + r.ref + " level " + (r.mode === "gdp" ? "as a share of GDP" : "in real terms") + " from FY" + r.from;
+      case "restore": return "current law restored to its FY" + r.ref + " level " + (r.mode === "gdp" ? "as a share of GDP" : "in real terms") + " from FY" + r.from;
       case "values": return "set by hand, FY" + EY[0] + "-" + EY[EY.length - 1];
     }
     return "";
@@ -739,13 +749,13 @@ if (typeof module !== "undefined") module.exports = Core;
     lineChart(svg, { xs: xs, series: ser, shadeTo: shade, zero: kind === "plan", fmt: function (v) { return "$" + (Math.abs(v) >= 100 ? v.toFixed(0) : v.toFixed(1)) + "B"; } });
     if (shade) box.appendChild(el("p", { class: "note" }, "Shaded: recorded years (OMB, FY2015-" + M.hist_last + "), so the level before 2025 is beside today's. Accounts end at FY2036; after that an edit holds its FY2036 share of GDP in the totals (labeled assumption, DEC-2026-12-01-24)."));
     // the rule form
-    var rec = findRec(kind, id), r = rec ? rec.rule : { type: "pct", pct: kind === "plan" ? -10 : 5, from: 2030, ref: 2024, mode: "real", values: {} };
+    var rec = findRec(kind, id), r = rec ? rec.rule : { type: "pct", pct: kind === "plan" ? -10 : 5, from: 2030, ref: 2024, mode: Core.defaultMode(kind, id), values: {} };
     var form = el("form", { class: "rule" }); box.appendChild(form);
     form.appendChild(el("h3", null, rec ? "Edit: " + ruleText(r, kind) : "Change this line"));
     var row = el("div", { class: "row" }); form.appendChild(row);
     var typ = el("select", { id: "ruleType", "aria-label": "Kind of change" });
     var opts = kind === "plan" ? [["pct", "Scale the booked change by a percent"]] :
-      [["pct", "Change by a percent"], ["flat", "Hold flat in dollars"], ["real", "Grow with inflation only"], ["gdp", "Hold its share of GDP"], ["restore", "Restore to an earlier level"], ["values", "Type the yearly amounts"]];
+      [["pct", "Change by a percent"], ["flat", "Hold flat in dollars"], ["real", "Grow with inflation only"], ["gdp", "Hold its share of GDP"], ["restore", "Restore current law to an earlier level"], ["values", "Type the yearly amounts"]];
     opts.forEach(function (o) { var op = el("option", { value: o[0] }, o[1]); if (o[0] === r.type) op.selected = true; typ.appendChild(op); });
     row.appendChild(typ);
     var pctIn = el("input", { type: "number", id: "rulePct", step: "1", value: r.pct, "aria-label": "Percent" });
@@ -772,6 +782,9 @@ if (typeof module !== "undefined") module.exports = Core;
         (Core.pln(id).rec ? " This line carries its own receipts (it pays for itself in part); they scale with it, so a cut here also loses them." : "") :
       "An account edit is measured from the account's booked path. Edits on the same account add up.");
     form.appendChild(help);
+    var rhelp = el("p", { class: "note", id: "restoreHelp" }, "A restore works on current law: it brings the current-law program back to its FY2019 or FY2024 level and keeps the plan's own change on top. " +
+      "By default a benefit program keeps that level as a share of GDP and an agency budget keeps it in real terms (" + (Core.defaultMode(kind, id) === "gdp" ? "a share of GDP here" : "real terms here") + "). A line with nothing in the reference year is left unchanged.");
+    form.appendChild(rhelp); rhelp.hidden = typ.value !== "restore"; typ.addEventListener("change", function () { rhelp.hidden = typ.value !== "restore"; });
     var btns = el("div", { class: "row" }); form.appendChild(btns);
     var apply = el("button", { class: "btn", type: "submit" }, rec ? "Update this edit" : "Apply to the scenario"); btns.appendChild(apply);
     if (rec) { var rm = el("button", { class: "btn danger", type: "button" }, "Remove this edit"); btns.appendChild(rm);
