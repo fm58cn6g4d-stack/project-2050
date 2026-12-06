@@ -144,9 +144,10 @@ def what_ifs(wfb, audit_csv=None):
              basis="DEC-2026-12-03-05; the engine's component HLT-7/national-budget ($248.9B in FY2040); the "
                    "settlement's own risk row is +$243.4B (2-settlement.md part 5)",
              rev=r1({}), out=r1(cap)),
-        dict(id="rates", label="Higher inflation, higher interest",
-             what="Inflation runs hotter and every interest rate is 1 point higher from FY2035, reaching existing debt "
-                  "as it rolls over. Growth, revenue and spending stay on their paths, so this is the interest effect only.",
+        dict(id="rates", label="Interest rates one point higher",   # Fable review small fix 5: interest only until the inflation half exists
+             what="Every interest rate is 1 point higher from FY2035, reaching existing debt as it rolls over. Growth, "
+                  "revenue and spending stay on their paths: this is the interest effect only. Higher inflation would also "
+                  "raise nominal GDP and receipts; that half waits on the estimation-bias audit.",
              basis="DEC-2026-12-03-12; the debt-gap review's rate stress (debt-gap-results.md part 5, +100 bp from "
                    "FY2035) with the engine's rate_shift_interest and Treasury's maturity structure",
              rev=r1({}), out=r1({}), int=r1(rate), shift=1.0, shift_from=2035),
@@ -352,10 +353,54 @@ def locked_lines():
     return out
 
 
+# Program groups by budget function (Fable review small fix 10), for the big programs the explorer's groups leave out
+FUNCTION_GROUPS = (("050", "Defense (budget function 050)"), ("650", "Social Security (budget function 650)"),
+                   ("700", "Veterans' benefits and services (budget function 700)"), ("150", "International affairs and aid (budget function 150)"))
+RECEIPT_ACCOUNT = re.compile(r"^\d{3}-\d{2}-\d{6}:")   # a receipt account (offsetting receipts), not a spending account
+
+
+def is_offset_or_interest(key, func):
+    """An account that is not program spending: net interest, or an offsetting receipt (hidden from the list unless
+    searched for, Fable review small fix 9, and left out of the function groups)."""
+    return key.endswith(":net_interest") or func in ("900", "950") or bool(RECEIPT_ACCOUNT.match(key))
+
+
+def function_groups(accounts):
+    out = []
+    for f, label in FUNCTION_GROUPS:
+        members = [[a[0], 1] for a in accounts if a[4] == f and not is_offset_or_interest(a[0], a[4])]
+        if members:
+            out.append({"id": "FN-" + f, "label": label, "outcomes": [], "members": members,
+                        "basis": ["every spending account in budget function %s (OMB), offsetting receipts left out" % f]})
+    return out
+
+
+PROVISIONS_CSV = os.path.join(ROOT, "models", "data", "budget", "provisions.csv")
+
+
+def provision_titles():
+    """{policy id: its title} from the model's provisions (Fable review small fix 2: a plain name beside every ID)."""
+    with open(PROVISIONS_CSV, newline="", encoding="utf-8") as f:
+        return {r["id"]: r["label"] for r in csv.DictReader(f) if r["table"] == "bill"}
+
+
+def plain_name(pid, label, titles):
+    """A plan line's name: its audit label, or for a bare policy ID the provision's title beside it, trimmed to a
+    readable length at a clause boundary."""
+    if label != pid or pid not in titles:
+        return label
+    t = titles[pid].strip().rstrip(",;")
+    if len(t) >= 88 or t.count("(") > t.count(")"):   # provisions.csv cuts its labels at 90 characters
+        cut = t.rfind(" (") if t.count("(") > t.count(")") else max(t.rfind(", "), t.rfind(": "))
+        t = (t[:cut] if cut > 20 else t).rstrip(",;: ") + "…"
+    return "%s: %s" % (pid, t)
+
+
 def plan_lines(audit_csv=None):
     """The booked plan's outlay lines by account: [{id, label, parts: [[account key or UNALLOC:id, [$M FY2029-2056]]],
     rec: [$M FY2029-2056] the line's own receipts (positive raises them) or None, locked: why, or None}]."""
     labels = {BL._policy_id(l): l for l in audit(audit_csv)}
+    titles = provision_titles()
     lock = locked_lines()
     by, rec = {}, {}
     for p in L.plan_lines("policy_outlay"):
@@ -373,7 +418,7 @@ def plan_lines(audit_csv=None):
         parts = [[k, [round(v) for v in vals]] for k, vals in e["parts"].items() if any(abs(v) >= 0.5 for v in vals)]
         if parts:
             r = rec.get(e["id"])
-            out.append({"id": e["id"], "label": e["label"], "parts": parts,
+            out.append({"id": e["id"], "label": plain_name(e["id"], e["label"], titles), "parts": parts,
                         "rec": [round(v) for v in r] if r and any(abs(v) >= 500 for v in r) else None,
                         "locked": lock.get(e["id"])})
     out.sort(key=lambda e: -abs(sum(v[YB.index(2040)] for _, v in e["parts"])))
@@ -393,7 +438,11 @@ def page_data(budget=None, audit_csv=None):
         p = plan[i0:] if plan else None
         if not any(v for v in o if v) and not (p and any(v for v in p if v)):
             continue
-        accounts.append([key, title, agency, bea, (funcs or [""])[0], o, p, policies])
+        f0 = (funcs or [""])[0]
+        # [8] 1 for net interest or an offsetting receipt (hidden unless searched); [9] budget authority ($M, same years)
+        # for a discretionary account, where it differs from outlays (Fable review small fixes 9 and 11)
+        bav = ba[i0:] if ba and key.endswith(":discretionary") and any(v for v in ba[i0:]) else None
+        accounts.append([key, title, agency, bea, f0, o, p, policies, 1 if is_offset_or_interest(key, f0) else 0, bav])
     known = {a[0] for a in accounts}
     groups = []
     for g in ex["groups"]:
@@ -401,6 +450,7 @@ def page_data(budget=None, audit_csv=None):
         if members:
             groups.append({"id": g["id"], "label": g["label"], "outcomes": g["outcomes"], "members": members,
                            "basis": sorted(set(g["basis"]))[:3]})
+    groups += function_groups(accounts)
     pl = plan_lines(audit_csv)
     lock = {p["id"] for p in pl if p["locked"]}
     locked_accounts = sorted(a[0] for a in accounts if a[0].startswith("NEW-") and set(a[7] or []) & lock)
@@ -424,7 +474,7 @@ def page_data(budget=None, audit_csv=None):
     srcs = [budget or BUDGET_CSV, audit_csv or AUDIT_CSV] + [os.path.join(ROOT, p) for p in (
         "models/data/budget/accounts/policy-layer.csv",
         "models/data/budget/accounts/groups.csv", "models/data/budget/accounts/manifest.json", "models/data/fiscal-baseline.csv")] + [
-        P4_MEMO, P4_PRICING, P4_PRICING.replace("P4-trims-pricing", "packages-pricing"), RISKS_CSV, RISK_REGISTER,
+        P4_MEMO, P4_PRICING, P4_PRICING.replace("P4-trims-pricing", "packages-pricing"), RISKS_CSV, RISK_REGISTER, PROVISIONS_CSV,
         os.path.join(ROOT, "models", "data", "inputs", "settlement-paths.csv"), os.path.join(ROOT, "models", "data", "debt-rules-of-thumb.csv")]
     h = hashlib.sha256()
     for s in srcs:

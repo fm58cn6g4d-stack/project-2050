@@ -51,7 +51,8 @@ def full_delta(part, rec, meta, gdp_plan):
         return [float(v) for v in part["d"]]
     gdp = lambda y: meta["gdp_m"][YRS.index(y)] if y in YRS else gdp_plan[BY.index(y)] * 1000
     last = EY[-1]
-    return [float(part["d"][EY.index(y)]) if y <= last else float(part["d"][-1]) / gdp(last) * gdp(y) for y in BY]
+    stop = (rec.get("rule") or {}).get("after") is False   # a typed FY2036 value the reader chose not to continue
+    return [float(part["d"][EY.index(y)]) if y <= last else 0.0 if stop else float(part["d"][-1]) / gdp(last) * gdp(y) for y in BY]
 
 
 def package_parts(pk, data):

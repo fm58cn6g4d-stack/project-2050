@@ -156,6 +156,29 @@ console.log(JSON.stringify({j:Core.exportJSON(sc), reform:Core.reform(sc)}));"""
         self.assertEqual(SR.reform_from_scenario(j, DATA)["rows"], o["reform"]["rows"])   # the JSON is a scenario file
         self.assertIn('id="jsonBtn"', PAGE)
 
+    def test_small_fixes_from_the_review(self):
+        # Fable's scenario-app review, small fixes 2, 5, 7, 9, 10, 11
+        import re as _re, scenario_reform as SR
+        bare = [p["id"] for p in DATA["plan_lines"] if _re.fullmatch(r"[A-Z]+-\d+[A-Za-z]?(\.\d+)?", p["label"])]
+        self.assertEqual(bare, [])                                                              # 2
+        self.assertEqual(next(c for c in DATA["whatifs"] if c["id"] == "rates")["label"], "Interest rates one point higher")   # 5
+        self.assertEqual({g["id"] for g in DATA["groups"] if g["id"].startswith("FN-")}, {"FN-050", "FN-650", "FN-700", "FN-150"})   # 10
+        self.assertTrue(all(a[8] for a in DATA["accounts"] if a[0].endswith(":net_interest")))   # 9
+        self.assertTrue(any(a[9] for a in DATA["accounts"] if a[0].endswith(":discretionary")))  # 11
+        k = DATA["accounts"][0][0]
+        o = node("""
+var mk=function(after){var r=Core.makeRecord('account',%s,{type:'values',from:2029,values:{2036:1},after:after});return r;};
+var a=mk(true), b=mk(false), Y=%s;
+console.log(JSON.stringify({a:Core.recordTotal(a)[Y.indexOf(2045)], b:Core.recordTotal(b)[Y.indexOf(2045)], b36:Core.recordTotal(b)[Y.indexOf(2036)], rec:b}));""" % (json.dumps(k), json.dumps(A.YB)))
+        self.assertNotEqual(o["a"], 0)                                                          # 7: continued by default
+        self.assertEqual(o["b"], 0)                                                             # 7: stopped when asked
+        self.assertNotEqual(o["b36"], 0)
+        py = SR.full_delta(o["rec"]["parts"][0], o["rec"], DATA["meta"], DATA["totals"]["booked_plan"]["gdp"])
+        self.assertEqual(py[A.YB.index(2045)], 0.0)
+        self.assertIn("Continue the FY2036 change after FY2036", PAGE)
+        self.assertIn("(illustrative)", PAGE)                                                   # 1
+        self.assertIn('id="strip"', PAGE)                                                       # 3
+
     def test_out_of_range_years_leave_the_line_unchanged(self):
         # the reviewer's nit on #574: a stored rule with a year outside the page's range must not give NaN
         o = node("""
