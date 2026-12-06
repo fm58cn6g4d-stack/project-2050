@@ -130,8 +130,9 @@ def flags(sc, data):
         if r["kind"] == "plan":
             if not (pls.get(r["id"]) or {}).get("rec"):
                 out.append(rid + ": a plan-line edit scales the line's outlays; the line carries no receipts of its own, so whatever pays for it stays as booked")
+            lines = {c["id"]: c.get("lines") or [] for c in data["whatifs"]}
             for cid in sc.get("whatifs") or []:
-                if r["id"] in WHATIF_LINES.get(cid, ()):
+                if r["id"] in tuple(WHATIF_LINES.get(cid, ())) + tuple(lines.get(cid, ())):
                     out.append(rid + " and the what-if " + cid + " both change " + r["id"] + ": counted twice")
         elif any(pt["a"] in replaced for pt in r.get("parts") or []):
             out.append(rid + ": edits an account the national health plan replaces; a cut after the switch counts the saving twice")
@@ -171,6 +172,8 @@ def reform_from_scenario(sc, data=None):
         c = cases.get(cid)
         if c is None:
             raise SystemExit("scenario: unknown what-if case %r" % cid)
+        if c.get("backup_of") and c["backup_of"] not in (sc.get("whatifs") or []):
+            continue   # Core.caseOn: a backup counts only while its risk is on
         if c.get("int") or c.get("shift"):
             skipped.append(cid)
             continue

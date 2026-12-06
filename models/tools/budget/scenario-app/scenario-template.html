@@ -63,6 +63,7 @@ td .chg { display: block; font-size: .74rem; color: var(--muted) }
 .wi label { display: flex; gap: 8px; align-items: flex-start; font-weight: 600; cursor: pointer }
 .wi p { margin: 0; font-size: .84rem; color: var(--muted) }
 .wi .eff { font-size: .82rem }
+.wi label.bk { font-weight: 500; padding-left: 14px; font-size: .9rem }
 .tag { display: inline-block; font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; padding: 1px 6px; border-radius: 4px; border: 1px solid var(--rule); color: var(--muted); font-weight: 600 }
 .tag.edit { border-color: var(--scen); color: var(--scen) }
 .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--rule); flex-wrap: wrap }
@@ -385,13 +386,15 @@ var Core = (function () {
     (pk.trims || []).forEach(function (id) { var t = pkgTrim(id); if (!t) return; var s = pkgNet(t.fund, t.s, hold); out.byTrim[id] = s; add(out.trims, s, 1); });
     return out;
   }
+  // A what-if counts when it is on; a backup (Espen's answer D) only while its risk is on as well
+  function caseOn(c, whatifs) { return whatifs.indexOf(c.id) >= 0 && (!c.backup_of || whatifs.indexOf(c.backup_of) >= 0); }
   function totals(records, whatifs, pk) {
     var n = BY.length, T = D.totals.booked_plan, dOut = zeros(n), dRev = zeros(n), dInt = zeros(n), shift = zeros(n);
     records.forEach(function (r) { if (locked(r)) return; var t = recordTotal(r), v = recordRev(r); for (var i = 0; i < n; i++) { dOut[i] += t[i] / 1000; dRev[i] += v[i] / 1000; } });
     var pp = pkgParts(pk);
     for (var j = 0; j < n; j++) { dOut[j] += pp.foot[j] + pp.trims[j]; dRev[j] += pp.rev[j]; }
     D.whatifs.forEach(function (c) {
-      if (whatifs.indexOf(c.id) < 0) return;
+      if (!caseOn(c, whatifs)) return;
       for (var i = 0; i < n; i++) { dOut[i] += c.out[i]; dRev[i] += c.rev[i]; if (c.int) dInt[i] += c.int[i]; if (c.shift && BY[i] >= c.shift_from) shift[i] += c.shift / 100; }
     });
     var prev = 0, cumInt = 0, res = { year: BY, gdp: [], revenue: [], primary_spending: [], interest: [], outlays: [], deficit: [], debt_public: [] };
@@ -438,6 +441,7 @@ var Core = (function () {
   function slug(s) { return (s || "scenario").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48) || "scenario"; }
   var WHATIF_LINES = { vat: ["SETTLEMENT-S15", "SETTLEMENT-S16"], states: ["HLT-7", "HLT-9", "SETTLEMENT-S05"], healthcap: ["HLT-7"] };
   // What the recompute cannot fix and the reader must see (scenario_reform.py `flags`, less its inputs check)
+  function caseLines(id) { var c = D.whatifs.filter(function (x) { return x.id === id; })[0]; return (WHATIF_LINES[id] || []).concat(c && c.lines || []); }
   function flags(sc) {
     var out = [], R = D.replaced || [];
     if (sc.pkg && sc.pkg.on) out.push("package (draft, not decided): its rows are the memo's quick estimates, each trim already netted for the fund that pays it; the recompute adds them as general-fund rows");
@@ -446,7 +450,7 @@ var Core = (function () {
       if (lk) out.push(rid + ": locked until the full model recomputes it (" + lk + "); not added to the page's figures or the reform");
       if (r.kind === "plan") {
         if (!PLN[r.id] || !PLN[r.id].rec) out.push(rid + ": a plan-line edit scales the line's outlays; the line carries no receipts of its own, so whatever pays for it stays as booked");
-        (sc.whatifs || []).forEach(function (c) { if ((WHATIF_LINES[c] || []).indexOf(r.id) >= 0) out.push(rid + " and the what-if " + c + " both change " + r.id + ": counted twice"); });
+        (sc.whatifs || []).forEach(function (c) { if (caseLines(c).indexOf(r.id) >= 0) out.push(rid + " and the what-if " + c + " both change " + r.id + ": counted twice"); });
       } else if ((r.parts || []).some(function (pt) { return R.indexOf(pt.a) >= 0; })) {
         out.push(rid + ": edits an account the national health plan replaces; a cut after the switch counts the saving twice");
       }
@@ -478,7 +482,7 @@ var Core = (function () {
       if (anr) rows.push({ id: r.kind + ":" + r.id + ":receipts", label: (KIND[r.kind] || r.kind) + ": " + (r.label || r.id) + " (its own receipts)", side: "revenue", fy: fr });
     });
     (sc.whatifs || []).forEach(function (id) {
-      var c = D.whatifs.filter(function (x) { return x.id === id; })[0]; if (!c) return;
+      var c = D.whatifs.filter(function (x) { return x.id === id; })[0]; if (!c || !caseOn(c, sc.whatifs)) return;
       if (c.int || c.shift) { skipped.push(id); return; }
       [["revenue", "rev"], ["outlays", "out"]].forEach(function (s) {
         var fy = {}, any = false;
@@ -527,7 +531,7 @@ var Core = (function () {
     yrs.forEach(function (y) { rec.years[y] = { debt_gdp: rr[y].debt_gdp, deficit_gdp: rr[y].deficit_gdp, booked_debt_gdp: bp[y].debt_gdp, change_debt_gdp: ch[y].debt_gdp, change_deficit_bn: ch[y].deficit_bn }; });
     return { ok: true, rec: rec };
   }
-  return { init: init, locked: locked, defaultMode: defaultMode, recordRev: recordRev, pkgParts: pkgParts, pkgTrim: pkgTrim, reform: reform, recomputed: recomputed, recomputeKey: recomputeKey, flags: flags, acctBase: acctBase, acctLaw: acctLaw, groupBase: groupBase, planBase: planBase, target: target,
+  return { init: init, caseOn: caseOn, locked: locked, defaultMode: defaultMode, recordRev: recordRev, pkgParts: pkgParts, pkgTrim: pkgTrim, reform: reform, recomputed: recomputed, recomputeKey: recomputeKey, flags: flags, acctBase: acctBase, acctLaw: acctLaw, groupBase: groupBase, planBase: planBase, target: target,
            makeRecord: makeRecord, accountDelta: accountDelta, groupDelta: groupDelta, planDelta: planDelta,
            recordTotal: recordTotal, fullDelta: fullDelta, totals: totals, pct: pct, law: law, gdpM: gdpM,
            replaced: replaced, overlapping: overlapping, acc: function (k) { return ACC[k]; }, grp: function (k) { return GRP[k]; }, pln: function (k) { return PLN[k]; } };
@@ -636,16 +640,29 @@ if (typeof module !== "undefined") module.exports = Core;
   function renderWhatifs() {
     var box = $("whatifs"); box.textContent = "";
     D.whatifs.forEach(function (c) {
-      var on = S.whatifs.indexOf(c.id) >= 0;
+      if (c.backup_of) return;
+      var on = S.whatifs.indexOf(c.id) >= 0, bk = D.whatifs.filter(function (x) { return x.backup_of === c.id; })[0];
       var d = el("div", { class: "wi" + (on ? " on" : "") });
       var lab = el("label"); var cb = el("input", { type: "checkbox", id: "wi-" + c.id }); cb.checked = on;
-      cb.addEventListener("change", function () { if (cb.checked) S.whatifs.push(c.id); else S.whatifs = S.whatifs.filter(function (x) { return x !== c.id; }); changed(); });
+      cb.addEventListener("change", function () {
+        if (cb.checked) S.whatifs.push(c.id);
+        else S.whatifs = S.whatifs.filter(function (x) { return x !== c.id && !(bk && x === bk.id); });
+        changed();
+      });
       lab.appendChild(cb); lab.appendChild(el("span", null, c.label)); d.appendChild(lab);
       d.appendChild(el("p", null, c.what));
       var row = el("div", { class: "row" }); row.appendChild(el("span", { class: "tag" }, "What-if, not a booking"));
       row.appendChild(el("span", { class: "eff num" }, "Alone: debt FY2056 " + f1(c.check.debt_pct_2056) + "% (" + sgn(c.check.debt_pct_2056 - M.booked_debt_fy2056) + " pts); deficit FY2040 " + f2(c.check.deficit_pct_2040) + "%"));
       d.appendChild(row);
       d.appendChild(el("p", null, "Source: " + c.basis + "."));
+      if (c.risk) d.appendChild(el("p", null, "Risk register " + c.risk + ". Backup: " + (c.backup || "none") + (c.backup_standing ? " (" + c.backup_standing + ")" : "") + "."));
+      if (bk) {
+        var bon = S.whatifs.indexOf(bk.id) >= 0, bl = el("label", { class: "bk" }), bc = el("input", { type: "checkbox", id: "wi-" + bk.id });
+        bc.checked = bon; bc.disabled = !on;
+        bc.addEventListener("change", function () { if (bc.checked) S.whatifs.push(bk.id); else S.whatifs = S.whatifs.filter(function (x) { return x !== bk.id; }); changed(); });
+        bl.appendChild(bc); bl.appendChild(el("span", null, "Switch on its backup: " + (c.backup || "").split(" (")[0]));
+        d.appendChild(bl); d.appendChild(el("p", null, bk.what + (on ? "" : " Switch the risk on first.")));
+      }
       box.appendChild(d);
     });
   }
@@ -903,7 +920,9 @@ if (typeof module !== "undefined") module.exports = Core;
     S.whatifs.forEach(function (id) {
       var c = D.whatifs.filter(function (x) { return x.id === id; })[0]; if (!c) return;
       var d = el("div", { class: "chgitem" }); d.appendChild(el("span", null, "What-if: " + c.label));
-      d.appendChild(el("span", { class: "num" }, sgn(debtCost([], [id])) + " pts FY2056 debt")); d.appendChild(el("span", { class: "d" }, "A what-if, not a booking")); box.appendChild(d);
+      var cost = c.backup_of ? debtCost([], [c.backup_of, id]) - debtCost([], [c.backup_of]) : debtCost([], [id]);
+      d.appendChild(el("span", { class: "num" }, (Core.caseOn(c, S.whatifs) ? sgn(cost) + " pts FY2056 debt" : "off: its risk is off")));
+      d.appendChild(el("span", { class: "d" }, c.backup_of ? "A backup, priced as covering its risk in full" : "A what-if, not a booking")); box.appendChild(d);
     });
   }
   function slug(s) { return (s || "scenario").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48) || "scenario"; }

@@ -209,7 +209,24 @@ console.log(JSON.stringify({same:T.debt_public.every(function(v,i){return Math.a
     def test_labels(self):
         self.assertEqual(PAGE.count("What-if, not a booking"), 1)   # one template string, rendered on every case
         self.assertIn("FY2036 share of GDP", PAGE)
-        self.assertEqual(len(DATA["whatifs"]), 5)
+        self.assertEqual(len([c for c in DATA["whatifs"] if not c.get("backup_of")]), 8)   # v2: every sized register risk
+
+    def test_every_sized_risk_is_a_what_if_with_its_backup(self):
+        # Espen's answer D (v2): sourced from the register; a backup counts only while its risk is on
+        sized = {r["id"] for r in A.risk_rows() if r["size"] != "not_sized"}
+        self.assertEqual({c["risk"] for c in DATA["whatifs"] if c.get("risk")}, sized)
+        bk = {c["backup_of"]: c["id"] for c in DATA["whatifs"] if c.get("backup_of")}
+        self.assertEqual(set(bk), {"healthcap", "vat", "risk-rsk-02"})
+        o = node("""
+var b=%s, o={}, B=Core.pct(Core.totals([],[]),'debt_public',2056); Object.keys(b).forEach(function(k){ o[k]=[Core.pct(Core.totals([],[k,b[k]]),'debt_public',2056), Core.pct(Core.totals([],[b[k]]),'debt_public',2056)-B,
+  Core.reform({records:[],whatifs:[b[k]]}).rows.length]; });
+console.log(JSON.stringify(o));""" % json.dumps(bk))
+        for k, (both, alone, rows) in o.items():
+            self.assertAlmostEqual(both, DATA["meta"]["booked_debt_fy2056"], places=1, msg=k)    # covers its risk in full
+            self.assertAlmostEqual(alone, 0, places=9, msg=k)   # nothing without its risk
+            self.assertEqual(rows, 0)
+        r8 = next(c for c in DATA["whatifs"] if c.get("risk") == "RSK-08")
+        self.assertTrue(r8["out"][A.YB.index(2050)] > 0 and r8["lines"] == ["SETTLEMENT-S07"])
 
 
 if __name__ == "__main__":

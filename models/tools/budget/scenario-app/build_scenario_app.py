@@ -154,6 +154,67 @@ def what_ifs(wfb, audit_csv=None):
     return cases
 
 
+RISKS_CSV = os.path.join(ROOT, "dossiers", "foundations", "risk", "risks.csv")
+RISK_REGISTER = os.path.join(ROOT, "models", "tools", "risk_register.py")
+# Which side of the budget a register risk sized in $B lands on: a tax struck down or yielding less is lost receipts;
+# a cost is added outlays (the register's `kind`)
+RISK_REVENUE_KINDS = ("legal", "revenue yield")
+# A backup the register describes as covering the risk in full through receipts (the base rate's steps, G13, G23):
+# switched on, the page offsets the case's whole first-round cost with receipts. A backup that is "None", undecided,
+# a later start or a plan to Congress has no switch.
+RISK_BACKUP_COVERS = ("The base rate", "A deferral charge, then a surcharge, then the base rate")
+
+
+def risk_rows():
+    with open(RISKS_CSV, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def risk_cases(cases):
+    """Espen's answer D (v2): every sized register risk as a what-if, with a switch for its backup.
+
+    A risk the app already carries (`app:CASE`) gets its register id and backup on that case; a risk sized from booked
+    lines (`items:`) or from its source's figures (`anchors:`) becomes a case of its own, its yearly cost computed by
+    the register's own code (`models/tools/risk_register.py`, imported by path; it imports this file only inside
+    `app_cases`, so there is no cycle). A backup that covers the risk through receipts becomes a case `backup-ID`
+    with `backup_of`, counted only while its risk is on. Returns the cases, the existing ones updated in place."""
+    spec = importlib.util.spec_from_file_location("risk_register", RISK_REGISTER)
+    R = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(R)
+    rules = list(csv.DictReader(R.G.read(R.G.RULES).splitlines()))
+    paths = R.G.read(R.PATHS)
+    by = {c["id"]: c for c in cases}
+    out = list(cases)
+    for r in risk_rows():
+        sz = R.parse_size(r["size"])
+        if sz[0] == "not_sized":
+            continue
+        if sz[0] == "app":
+            c = by[sz[1]]
+        else:
+            path = R.items_path(sz[1], paths) if sz[0] == "items" else R.anchors_path(sz[1], sz[2], rules)
+            cost = {y: path.get(y, 0.0) for y in YB}
+            rev = r["kind"] in RISK_REVENUE_KINDS
+            c = dict(id="risk-" + r["id"].lower(), label=r["risk"].split(":")[0],
+                     what=r["risk"] + ". " + ("Lost receipts" if rev else "Added outlays") + " as the risk register sizes it; GDP and rates unchanged.",
+                     basis="the risk register (%s, %s): %s" % (r["id"], r["size"], r["size_source"]),
+                     rev=[round(-cost[y], 3) if rev else 0.0 for y in YB], out=[0.0 if rev else round(cost[y], 3) for y in YB])
+            if sz[0] == "items":
+                c["lines"] = ["SETTLEMENT-" + n for n in sz[1]]
+            out.append(c)
+        c["risk"] = r["id"]
+        c["backup"] = r["backup"]
+        c["backup_standing"] = r["standing"]
+        if r["backup"].startswith(RISK_BACKUP_COVERS) and not (c.get("int") or c.get("shift")):
+            out.append(dict(id="backup-" + c["id"], backup_of=c["id"], label="Its backup: " + r["backup"].split(" (")[0],
+                            what="The register's backup for %s (%s; %s): receipts rise by the case's first-round cost each year, "
+                                 "so the case's deficit effect is offset in full, an upper bound on what the backup does. Who pays "
+                                 "is in the register (%s)." % (r["id"], r["backup"], r["standing"], r["households"]),
+                            basis="the risk register (%s, backup)" % r["id"],
+                            rev=[round(c["out"][i] - c["rev"][i], 3) for i in range(len(YB))], out=[0.0] * len(YB)))
+    return out
+
+
 def roll(primary, shift=0.0, shift_from=9999):
     """The page's debt arithmetic in Python (for --print and the tests): fiscal-model.py debt_roll from FY2029."""
     prev, I, D = 0.0, {}, {}
@@ -346,9 +407,13 @@ def page_data(budget=None, audit_csv=None):
     replaced = sorted({m[0] for g in groups if g["id"] in REPLACED_GROUPS for m in g["members"]})
     totals = {s: {k: [round(wfb[s][y][k + "_bn"], 3) for y in YB] for k in
                   ("gdp", "revenue", "primary_spending", "interest", "deficit", "debt_public")} for s in wfb}
-    cases = what_ifs(wfb, audit_csv)
+    cases = risk_cases(what_ifs(wfb, audit_csv))
     for c in cases:
-        p = case_path(wfb, c)
+        if c.get("backup_of"):   # its effect with its risk on
+            base = next(x for x in cases if x["id"] == c["backup_of"])
+            p = case_path(wfb, dict(c, rev=[a + b for a, b in zip(c["rev"], base["rev"])], out=base["out"]))
+        else:
+            p = case_path(wfb, c)
         c["check"] = {"deficit_pct_2040": round(p[2040]["deficit_pct"], 2), "debt_pct_2056": round(p[2056]["debt_pct"], 1)}
     m = ex["meta"]
     gdp_all = {y: m["gdp"][i] for i, y in enumerate(years)}
@@ -359,7 +424,8 @@ def page_data(budget=None, audit_csv=None):
     srcs = [budget or BUDGET_CSV, audit_csv or AUDIT_CSV] + [os.path.join(ROOT, p) for p in (
         "models/data/budget/accounts/policy-layer.csv",
         "models/data/budget/accounts/groups.csv", "models/data/budget/accounts/manifest.json", "models/data/fiscal-baseline.csv")] + [
-        P4_MEMO, P4_PRICING, P4_PRICING.replace("P4-trims-pricing", "packages-pricing")]
+        P4_MEMO, P4_PRICING, P4_PRICING.replace("P4-trims-pricing", "packages-pricing"), RISKS_CSV, RISK_REGISTER,
+        os.path.join(ROOT, "models", "data", "inputs", "settlement-paths.csv"), os.path.join(ROOT, "models", "data", "debt-rules-of-thumb.csv")]
     h = hashlib.sha256()
     for s in srcs:
         with open(s, "rb") as f:
