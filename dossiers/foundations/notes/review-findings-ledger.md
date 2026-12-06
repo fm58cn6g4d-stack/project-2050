@@ -841,9 +841,9 @@ Role: every workstream and recommendation the project adopted or proposed from a
 
 | Status | Rows |
 | --- | ---: |
-| done | 452 |
-| owed, work item | 37 |
-| owed, small | 19 |
+| done | 53 |
+| owed, work item | 33 |
+| owed, small | 30 |
 | deferred on purpose | 18 |
 | owed, needs a booking | 15 |
 | owed, needs Espen | 10 |
