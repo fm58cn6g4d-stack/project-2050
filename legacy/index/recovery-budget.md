@@ -6,17 +6,17 @@
 
 | Case | Debt/GDP 2039 | Debt/GDP 2056 | Deficit/GDP 2056 | Stable debt ratio 2045–56? | Broad-income rate needed, total points |
 | --- | ---: | ---: | ---: | --- | ---: |
-| mixed | 117.5% | 116.7% | 3.96% | False | 0.20 |
-| mixed_before_settlement | 126.9% | 164.3% | 8.24% | False | — |
-| larger_payroll | 118.7% | 121.9% | 4.38% | False | 0.85 |
-| mixed_downside | 122.6% | 132.8% | 5.22% | False | 2.84 |
-| mixed_all_debt_rate_plus1 | 125.0% | 146.4% | 6.47% | False | 3.66 |
+| mixed | 117.4% | 116.6% | 3.96% | False | 0.20 |
+| mixed_before_settlement | 126.9% | 164.2% | 8.24% | False | — |
+| larger_payroll | 118.7% | 121.9% | 4.37% | False | 0.85 |
+| mixed_downside | 122.6% | 132.7% | 5.22% | False | 2.84 |
+| mixed_all_debt_rate_plus1 | 124.9% | 146.4% | 6.47% | False | 3.66 |
 | mixed_no_macro_translation | 117.3% | 115.6% | 3.85% | True | — |
-| mixed_leave_admin_high | 117.6% | 117.0% | 3.99% | False | — |
-| mixed_ssa_medicare_all_hi | 117.5% | 116.7% | 3.96% | False | — |
-| mixed_ssa_medicare_all_smi | 117.5% | 116.7% | 3.96% | False | — |
-| mixed_reserve_corridor | 117.5% | 116.7% | 3.96% | False | — |
-| mixed_corridor_downside | 122.6% | 132.8% | 5.22% | False | — |
+| mixed_leave_admin_high | 117.5% | 116.9% | 3.98% | False | — |
+| mixed_ssa_medicare_all_hi | 117.4% | 116.6% | 3.96% | False | — |
+| mixed_ssa_medicare_all_smi | 117.4% | 116.6% | 3.96% | False | — |
+| mixed_reserve_corridor | 117.4% | 116.6% | 3.96% | False | — |
+| mixed_corridor_downside | 122.6% | 132.7% | 5.22% | False | — |
 | mixed_legacy_education_floor | 117.5% | 116.8% | 3.97% | False | — |
 | mixed_larger_credit | 131.3% | 168.8% | 8.36% | False | — |
 
@@ -35,12 +35,12 @@ The last column is the total broad-tier rate required under this static tax-yiel
 
 | Fixed-grant comparison, FY | Current-law revenue | Current-law primary spending | Total revenue | Total spending | Net interest | Deficit | Debt/GDP |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 2029 | 6261 | 7015 | 6462 | 8649 | 1346 | 2187 | 107.6% |
-| 2030 | 6534 | 7364 | 7381 | 9584 | 1457 | 2203 | 109.5% |
-| 2035 | 7898 | 8732 | 12711 | 14914 | 1937 | 2203 | 112.6% |
-| 2039 | 9294 | 10409 | 15525 | 18263 | 2368 | 2738 | 117.5% |
-| 2045 | 11831 | 13205 | 20264 | 22920 | 3025 | 2656 | 117.7% |
-| 2056 | 17910 | 20097 | 30709 | 34501 | 4446 | 3792 | 116.7% |
+| 2029 | 6261 | 7015 | 6462 | 8636 | 1346 | 2175 | 107.6% |
+| 2030 | 6534 | 7364 | 7381 | 9584 | 1456 | 2203 | 109.4% |
+| 2035 | 7898 | 8732 | 12711 | 14913 | 1936 | 2202 | 112.6% |
+| 2039 | 9294 | 10409 | 15525 | 18262 | 2367 | 2737 | 117.4% |
+| 2045 | 11831 | 13205 | 20264 | 22919 | 3024 | 2655 | 117.6% |
+| 2056 | 17910 | 20097 | 30709 | 34499 | 4444 | 3791 | 116.6% |
 
 Totals above are $B, not $T. The audit CSV exposes every increment and matched gross-up. Internal fund grants do not appear as new external resources.
 

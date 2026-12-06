@@ -80,7 +80,7 @@ All program scenarios include every program row (with MOV-31 and DEM-3, which th
 | BASE-R1 | Baseline with interest rates 1 point higher from 2030, phased in as debt rolls over | — | — | 121.4 | 138.4 | 162.0 | 217.4 | 10.6 | 3.28 |
 | DEC+TRIMS | Decided plus the five trims declined in Decision Brief 2 (reference only) | 4.05 | -1.53 | 111.4 | 127.3 | 146.2 | 189.3 | 7.5 | 2.79 |
 | DEC-CAUT | Decided, at the cautious end: every bill at its ledger high cost and every base revenue row at its low yield (disclosure, not a test) | 20.26 | 17.34 | 123.1 | 163.5 | 213.5 | 320.2 | 12.6 | 7.25 |
-| DEC+FY29 | Decided, with the priced FY2029 line on the debt path (disclosure; FY2029 rows still unpriced are listed) | 4.73 | -0.67 | 112.4 | 129.2 | 148.6 | 192.9 | 7.6 | 2.90 |
+| DEC+FY29 | Decided, with the priced FY2029 line on the debt path (disclosure; FY2029 rows still unpriced are listed) | 4.73 | -0.68 | 112.4 | 129.1 | 148.6 | 192.8 | 7.6 | 2.90 |
 
 "GF" is the general fund (what D4's pay-for rule governs). "Unified" adds the dedicated channels, mainly SS-1's surplus; it is what moves debt held by the public. Negative numbers reduce deficits.
 
@@ -131,12 +131,12 @@ Reading the tests:
 
 ## FY2029, disclosed (budget choice 3)
 
-Plan totals and the D4 tests keep FY2030-39 (DEC-2026-11-08-05). FY2029 is priced as a separate line, read on the debt path as scenario DEC+FY29 (models/data/inputs/fiscal-fy2029.csv, ASM-FY2029-LINE). Priced: CAP-7S $5.0B, HLT-1E $75.5B, FAM-1E $201.4B, G31P $-200.9B, APP-29 $5.6B. Unpriced, not zero: MOV-29; the file says why for each.
+Plan totals and the D4 tests keep FY2030-39 (DEC-2026-11-08-05). FY2029 is priced as a separate line, read on the debt path as scenario DEC+FY29 (models/data/inputs/fiscal-fy2029.csv, ASM-FY2029-LINE). Priced: CAP-7S $5.0B, HLT-1E $75.5B, FAM-1E $189.6B, G31P $-200.9B, APP-29 $5.6B. Unpriced, not zero: MOV-29; the file says why for each.
 
 | | FY2029 | FY2030 | FY2039 | FY2056 |
 | --- | --- | --- | --- | --- |
-| Program primary deficit, DEC+FY29 less DEC ($B) | 86.6 | -5.0 | 0.0 | 0.0 |
-| Program debt, DEC+FY29 less DEC ($B) | 88.3 | 86.6 | 122.8 | 244.9 |
+| Program primary deficit, DEC+FY29 less DEC ($B) | 74.8 | -5.0 | 0.0 | 0.0 |
+| Program debt, DEC+FY29 less DEC ($B) | 76.3 | 74.1 | 105.1 | 209.5 |
 
 Each bill's score over its own CBO window (R1 under the FY2029 resolution is FY2029-38) is in models/tools/budget/provisions.md, from the same annual series.
 

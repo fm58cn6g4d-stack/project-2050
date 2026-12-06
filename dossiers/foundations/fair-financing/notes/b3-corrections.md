@@ -2,19 +2,19 @@
 
 Role: the method and sources for batch 3's booking, four re-estimates from the estimation-bias audit ([`../../notes/estimation-bias-audit.md`](../../notes/estimation-bias-audit.md), part 4; `DEC-2026-12-05-05`). Status: booked in R07-R17 stage 2, batch 3 (#649), December 6, 2026. Written by `session_01UQzgBxMvCSJatduiihkULC`. The account mapping is [`b3-corrections-accounts.csv`](b3-corrections-accounts.csv). None of the four is a new commitment: each is a `re-estimate` row on the debt account, which needs neither an offset nor a separate OK (`charter/STANDARDS.md`, "The debt goal").
 
-**The whole federal budget first.** With batch 3 booked, the federal government runs an overall deficit of $2,432.8B in FY2040 (4.49% of GDP; $2,436.0B before). Debt held by the public is 117.7% of GDP in FY2040 (118.0% before) and **116.7% in FY2056 (118.6% before)**, against the goal of under 100% (`DEC-2026-12-03-01`) and the aim of under 95% (`DEC-2026-12-05-11`).
+**The whole federal budget first.** With batch 3 booked, the federal government runs an overall deficit of $2,432.1B in FY2040 (4.49% of GDP; $2,436.0B before). Debt held by the public is 117.6% of GDP in FY2040 (118.0% before) and **116.6% in FY2056 (118.6% before)**, against the goal of under 100% (`DEC-2026-12-03-01`) and the aim of under 95% (`DEC-2026-12-05-11`).
 
 ## What is booked
 
 | # | Correction | How it is booked | FY2056 points, full model | Quick estimate |
 | --- | --- | --- | ---: | ---: |
-| C3 | Flat-rate revenue rows grow with GDP after FY2040, not with bracket creep | The rows' growth key becomes `rev_individual>gdp`: CBO's individual receipts through FY2040, GDP after. The rows: the household health contribution (HCU) and HCH, its fold-in of H1b's wage half; the wealth tax (HS2); gains and dividends as ordinary income above $1M (HS3); the investment-income rows H1a and H1b; mark-to-market (G11); gains at death (G6). About $1,217B in FY2040 net. Settlement items that scale with them (S03, S04, S06) follow | +1.71 | +1.5 |
+| C3 | Flat-rate revenue rows grow with GDP after FY2040, not with bracket creep | The rows' growth key becomes `rev_individual>gdp`: CBO's individual receipts through FY2040, GDP after. The rows: the household health contribution (HCU) and HCH, its fold-in of H1b's wage half; the wealth tax (HS2); gains and dividends as ordinary income above $1M (HS3); the investment-income rows H1a and H1b; mark-to-market (G11); gains at death (G6). About $1,217B in FY2040 net. Settlement items that scale with them (S03, S04) follow, and the health fund's rule answers through S06 (below) | +1.65 | +1.5 |
 | C4 | The health line held to its own cap after FY2040 | HLT-7's components grow at the lower of CBO's Medicare growth and GDP + 1 each year after FY2040 (`out_medicare_net>lower(out_medicare_net;gdp+1.0)`): plan spending, administration, drug prices, the national budget, the federal-coverage and status-rule corrections, and the states' payment and worker credit, which the inputs grow "as the spending line". The territories keep CBO's other-health growth | −3.47 | −1.7 (in full) |
 | C5 | The VAT's price step, net of the offset it replaces | Two settlement items from `fiscal_revision.py`. **S20**: outlays indexed to prices rise once by the 2.88% rate: Social Security's cost-of-living adjustment ($3,144B in FY2040, CBO's long-term baseline), the indexed part of other mandatory spending and the plan's CPI rows, about $4,170B on the audit's formula, grown with GDP: **$120.1B in FY2040**. **S21**: the 25% income and payroll offset S15 is net of goes away when prices rise: **−$86.7B in FY2040**. Net $33.4B, 0.06% of GDP | +1.43 | +1.4 |
-| C7 | The child benefit at the outside score, with the ended credit counted | FAM-1's benefit $1.65T over FY2030-39, not $1.85T: the Tax Policy Center's score of the bill moved to the 2030s, $1.6-1.7T (secure-floor `6-cost.md` part 7). Range 1.45-2.05 (the low end is the dossier's static check at full take-up). FAM-1.11, the $500 credit for other dependents ending (`DEC-2026-11-12-09`), is counted: −$6B in tax year 2030, grown with prices, on the filing year (−$59.2B over FY2030-39), a receipts effect booked net in FAM-1's line | −1.56 | −1.5 |
-| | **Together** | | **−1.96** (FY2040 −0.31) | **−0.3** (C4 in full); +0.2 with C4 netted |
+| C7 | The child benefit at the outside score, with the ended credit counted | FAM-1's benefit $1.65T over FY2030-39, not $1.85T: the Tax Policy Center's score of the bill moved to the 2030s, $1.6-1.7T (secure-floor `6-cost.md` part 7). Range 1.45-2.05 (the low end is the dossier's static check at full take-up). FAM-1.11, the $500 credit for other dependents ending (`DEC-2026-11-12-09`), is counted: −$6B in tax year 2030, grown with prices, on the filing year (−$59.2B over FY2030-39), a receipts effect booked net in FAM-1's line. FAM-1E's FY2029 cash, inferred from the same envelope, follows: $189.6B, was $201.4B | −1.60 | −1.5 |
+| | **Together** | | **−2.00** (FY2040 −0.34) | **−0.3** (C4 in full); +0.2 with C4 netted |
 
-The points per correction are the full model's yearly changes, by line, run through `goal_cost.py`'s rule of thumb; they add to the model's −1.96.
+The points per correction are the full model's yearly changes, by line, run through `goal_cost.py`'s rule of thumb; they add to the model's −2.00 (the health fund's rule, S06, counted with C3).
 
 ## Full model against the quick estimate
 
@@ -22,7 +22,7 @@ The points per correction are the full model's yearly changes, by line, run thro
 
 A plain GDP + 1 key would have made the line grow *faster* than CBO's Medicare category from FY2050, which a cap cannot do; hence `lower(...)`.
 
-**The running total.** P4 was about 99.1% after batch 2 (+0.5 over its quick figure). With C3, C4, C5 and C7 booked, the scenario app reads **Espen's P4 set at about 97.5%** and the lead's recommended way on (physicians at 1.00 and housing stage 2 at half) at **about 93.5%**, under the 95% aim. Cumulatively the full model is now about 1.2 points *below* the quick figures (batch 2 +0.5, batch 3 −1.7). The stop rule's line is about a point; this crosses it in the favorable direction, and is reported to the lead.
+**The running total.** P4 was about 99.1% after batch 2 (+0.5 over its quick figure). With C3, C4, C5 and C7 booked, the scenario app reads **Espen's P4 set at about 97.4%** and the lead's recommended way on (physicians at 1.00 and housing stage 2 at half) at **about 93.5%**, under the 95% aim. Cumulatively the full model is now about 1.2 points *below* the quick figures (batch 2 +0.5, batch 3 −1.7). The stop rule's line is about a point; this crosses it in the favorable direction, and is reported to the lead.
 
 ## What moves with it
 

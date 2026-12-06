@@ -93,7 +93,7 @@ Budget choice 3 (DEC-2026-11-08-05, `ASM-BILL-WINDOW`): plan totals and the D4 t
 
 | Vehicle | Bills | Window | Over its window ($B) | Ten years after it ($B) | FY2029 unpriced |
 | --- | --- | --- | --- | --- | --- |
-| R1 | 14 | FY2029-2038 | 3392 | 3059 | MOV-29 |
+| R1 | 14 | FY2029-2038 | 3380 | 3059 | MOV-29 |
 | R2 | 36 | FY2030-2039 | 4949 | 5835 | none |
 | R3 | 5 | FY2031-2040 | 626 | 483 | none |
 | FLOOR | 30 | FY2029-2038, FY2030-2039 | 16427 | 44159 | none |
@@ -105,7 +105,7 @@ The reconciliation bills, row by row. The Byrd rule bars a reconciliation bill f
 | --- | --- | --- | --- | --- |
 | CAP-7S | R1 | FY2029-2038 | 560.0 | 0.0 |
 | FAM-1 | R1 | FY2029-2038 | 1501.9 | 2065.8 |
-| FAM-1E | R1 | FY2029-2038 | 214.4 | 0.0 |
+| FAM-1E | R1 | FY2029-2038 | 202.6 | 0.0 |
 | HLT-1 | R1 | FY2029-2038 | 86.0 | 0.0 |
 | HLT-1E | R1 | FY2029-2038 | 193.5 | 0.0 |
 | HLT-4 | R1 | FY2029-2038 | 393.7 | 244.8 |

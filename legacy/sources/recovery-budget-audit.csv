@@ -1,7 +1,7 @@
 case,year,line,revenue_change_bn,primary_outlay_change_bn,primary_deficit_change_bn
 mixed,2029,2029 delivery advance from 2030 surge,0,5,5
 mixed,2029,FY2029 line: HLT-1E (fiscal-fy2029.csv),0,75.49,75.49
-mixed,2029,FY2029 line: FAM-1E (fiscal-fy2029.csv),0,201.42,201.42
+mixed,2029,FY2029 line: FAM-1E (fiscal-fy2029.csv),0,189.59,189.59
 mixed,2029,"FY2029 line: G31P (fiscal-fy2029.csv, receipts)",200.9,0,-200.9
 mixed,2029,FY2029 line: APP-29 (fiscal-fy2029.csv),0,5.63,5.63
 mixed,2030,HLT-1,0,64.5,64.5
@@ -3527,7 +3527,7 @@ mixed,2056,New indexed income contributions,472.6554262645452,0,-472.65542626454
 mixed_before_settlement,2029,Recovery credit,0,39.41419074435397,39.41419074435397
 mixed_before_settlement,2029,2029 delivery advance from 2030 surge,0,5,5
 mixed_before_settlement,2029,FY2029 line: HLT-1E (fiscal-fy2029.csv),0,75.49,75.49
-mixed_before_settlement,2029,FY2029 line: FAM-1E (fiscal-fy2029.csv),0,201.42,201.42
+mixed_before_settlement,2029,FY2029 line: FAM-1E (fiscal-fy2029.csv),0,189.59,189.59
 mixed_before_settlement,2029,"FY2029 line: G31P (fiscal-fy2029.csv, receipts)",200.9,0,-200.9
 mixed_before_settlement,2029,FY2029 line: APP-29 (fiscal-fy2029.csv),0,5.63,5.63
 mixed_before_settlement,2030,HLT-1,0,64.5,64.5
@@ -6657,7 +6657,7 @@ mixed_before_settlement,2056,delivery_contingency,0,24.737268314309887,24.737268
 mixed_before_settlement,2056,New indexed income contributions,1109.4518332706987,0,-1109.4518332706987
 larger_payroll,2029,2029 delivery advance from 2030 surge,0,5,5
 larger_payroll,2029,FY2029 line: HLT-1E (fiscal-fy2029.csv),0,75.49,75.49
-larger_payroll,2029,FY2029 line: FAM-1E (fiscal-fy2029.csv),0,201.42,201.42
+larger_payroll,2029,FY2029 line: FAM-1E (fiscal-fy2029.csv),0,189.59,189.59
 larger_payroll,2029,"FY2029 line: G31P (fiscal-fy2029.csv, receipts)",200.9,0,-200.9
 larger_payroll,2029,FY2029 line: APP-29 (fiscal-fy2029.csv),0,5.63,5.63
 larger_payroll,2030,HLT-1,0,64.5,64.5
@@ -10185,7 +10185,7 @@ larger_payroll,2056,housing_extra,0,69.76889593584924,69.76889593584924
 larger_payroll,2056,"participation (LAB-10, paid on-ramps)",0,24.737268314309887,24.737268314309887
 mixed_downside,2029,2029 delivery advance from 2030 surge,0,5,5
 mixed_downside,2029,FY2029 line: HLT-1E (fiscal-fy2029.csv),0,75.49,75.49
-mixed_downside,2029,FY2029 line: FAM-1E (fiscal-fy2029.csv),0,201.42,201.42
+mixed_downside,2029,FY2029 line: FAM-1E (fiscal-fy2029.csv),0,189.59,189.59
 mixed_downside,2029,"FY2029 line: G31P (fiscal-fy2029.csv, receipts)",200.9,0,-200.9
 mixed_downside,2029,FY2029 line: APP-29 (fiscal-fy2029.csv),0,5.63,5.63
 mixed_downside,2030,HLT-1,0,64.5,64.5
@@ -13737,7 +13737,7 @@ mixed_downside,2056,New indexed income contributions,354.4915696984089,0,-354.49
 mixed_downside,2056,Downside net loss allowance,0,276.1427040456984,276.1427040456984
 mixed_all_debt_rate_plus1,2029,2029 delivery advance from 2030 surge,0,5,5
 mixed_all_debt_rate_plus1,2029,FY2029 line: HLT-1E (fiscal-fy2029.csv),0,75.49,75.49
-mixed_all_debt_rate_plus1,2029,FY2029 line: FAM-1E (fiscal-fy2029.csv),0,201.42,201.42
+mixed_all_debt_rate_plus1,2029,FY2029 line: FAM-1E (fiscal-fy2029.csv),0,189.59,189.59
 mixed_all_debt_rate_plus1,2029,"FY2029 line: G31P (fiscal-fy2029.csv, receipts)",200.9,0,-200.9
 mixed_all_debt_rate_plus1,2029,FY2029 line: APP-29 (fiscal-fy2029.csv),0,5.63,5.63
 mixed_all_debt_rate_plus1,2030,HLT-1,0,64.5,64.5
@@ -17262,7 +17262,7 @@ mixed_all_debt_rate_plus1,2056,"participation (LAB-10, paid on-ramps)",0,24.7372
 mixed_all_debt_rate_plus1,2056,New indexed income contributions,472.6554262645452,0,-472.6554262645452
 mixed_no_macro_translation,2029,2029 delivery advance from 2030 surge,0,5,5
 mixed_no_macro_translation,2029,FY2029 line: HLT-1E (fiscal-fy2029.csv),0,75.49,75.49
-mixed_no_macro_translation,2029,FY2029 line: FAM-1E (fiscal-fy2029.csv),0,201.42,201.42
+mixed_no_macro_translation,2029,FY2029 line: FAM-1E (fiscal-fy2029.csv),0,189.59,189.59
 mixed_no_macro_translation,2029,"FY2029 line: G31P (fiscal-fy2029.csv, receipts)",200.9,0,-200.9
 mixed_no_macro_translation,2029,FY2029 line: APP-29 (fiscal-fy2029.csv),0,5.63,5.63
 mixed_no_macro_translation,2030,HLT-1,0,64.5,64.5
@@ -20787,7 +20787,7 @@ mixed_no_macro_translation,2056,"participation (LAB-10, paid on-ramps)",0,24.737
 mixed_no_macro_translation,2056,New indexed income contributions,472.6554262645452,0,-472.6554262645452
 mixed_leave_admin_high,2029,2029 delivery advance from 2030 surge,0,5,5
 mixed_leave_admin_high,2029,FY2029 line: HLT-1E (fiscal-fy2029.csv),0,75.49,75.49
-mixed_leave_admin_high,2029,FY2029 line: FAM-1E (fiscal-fy2029.csv),0,201.42,201.42
+mixed_leave_admin_high,2029,FY2029 line: FAM-1E (fiscal-fy2029.csv),0,189.59,189.59
 mixed_leave_admin_high,2029,"FY2029 line: G31P (fiscal-fy2029.csv, receipts)",200.9,0,-200.9
 mixed_leave_admin_high,2029,FY2029 line: APP-29 (fiscal-fy2029.csv),0,5.63,5.63
 mixed_leave_admin_high,2030,HLT-1,0,64.5,64.5
@@ -24312,7 +24312,7 @@ mixed_leave_admin_high,2056,"participation (LAB-10, paid on-ramps)",0,24.7372683
 mixed_leave_admin_high,2056,New indexed income contributions,472.6554262645452,0,-472.6554262645452
 mixed_ssa_medicare_all_hi,2029,2029 delivery advance from 2030 surge,0,5,5
 mixed_ssa_medicare_all_hi,2029,FY2029 line: HLT-1E (fiscal-fy2029.csv),0,75.49,75.49
-mixed_ssa_medicare_all_hi,2029,FY2029 line: FAM-1E (fiscal-fy2029.csv),0,201.42,201.42
+mixed_ssa_medicare_all_hi,2029,FY2029 line: FAM-1E (fiscal-fy2029.csv),0,189.59,189.59
 mixed_ssa_medicare_all_hi,2029,"FY2029 line: G31P (fiscal-fy2029.csv, receipts)",200.9,0,-200.9
 mixed_ssa_medicare_all_hi,2029,FY2029 line: APP-29 (fiscal-fy2029.csv),0,5.63,5.63
 mixed_ssa_medicare_all_hi,2030,HLT-1,0,64.5,64.5
@@ -27836,7 +27836,7 @@ mixed_ssa_medicare_all_hi,2056,"participation (LAB-10, paid on-ramps)",0,24.7372
 mixed_ssa_medicare_all_hi,2056,New indexed income contributions,472.6554262645452,0,-472.6554262645452
 mixed_ssa_medicare_all_smi,2029,2029 delivery advance from 2030 surge,0,5,5
 mixed_ssa_medicare_all_smi,2029,FY2029 line: HLT-1E (fiscal-fy2029.csv),0,75.49,75.49
-mixed_ssa_medicare_all_smi,2029,FY2029 line: FAM-1E (fiscal-fy2029.csv),0,201.42,201.42
+mixed_ssa_medicare_all_smi,2029,FY2029 line: FAM-1E (fiscal-fy2029.csv),0,189.59,189.59
 mixed_ssa_medicare_all_smi,2029,"FY2029 line: G31P (fiscal-fy2029.csv, receipts)",200.9,0,-200.9
 mixed_ssa_medicare_all_smi,2029,FY2029 line: APP-29 (fiscal-fy2029.csv),0,5.63,5.63
 mixed_ssa_medicare_all_smi,2030,HLT-1,0,64.5,64.5
@@ -31361,7 +31361,7 @@ mixed_ssa_medicare_all_smi,2056,"participation (LAB-10, paid on-ramps)",0,24.737
 mixed_ssa_medicare_all_smi,2056,New indexed income contributions,472.6554262645452,0,-472.6554262645452
 mixed_reserve_corridor,2029,2029 delivery advance from 2030 surge,0,5,5
 mixed_reserve_corridor,2029,FY2029 line: HLT-1E (fiscal-fy2029.csv),0,75.49,75.49
-mixed_reserve_corridor,2029,FY2029 line: FAM-1E (fiscal-fy2029.csv),0,201.42,201.42
+mixed_reserve_corridor,2029,FY2029 line: FAM-1E (fiscal-fy2029.csv),0,189.59,189.59
 mixed_reserve_corridor,2029,"FY2029 line: G31P (fiscal-fy2029.csv, receipts)",200.9,0,-200.9
 mixed_reserve_corridor,2029,FY2029 line: APP-29 (fiscal-fy2029.csv),0,5.63,5.63
 mixed_reserve_corridor,2030,HLT-1,0,64.5,64.5
@@ -34886,7 +34886,7 @@ mixed_reserve_corridor,2056,"participation (LAB-10, paid on-ramps)",0,24.7372683
 mixed_reserve_corridor,2056,New indexed income contributions,472.6554262645452,0,-472.6554262645452
 mixed_corridor_downside,2029,2029 delivery advance from 2030 surge,0,5,5
 mixed_corridor_downside,2029,FY2029 line: HLT-1E (fiscal-fy2029.csv),0,75.49,75.49
-mixed_corridor_downside,2029,FY2029 line: FAM-1E (fiscal-fy2029.csv),0,201.42,201.42
+mixed_corridor_downside,2029,FY2029 line: FAM-1E (fiscal-fy2029.csv),0,189.59,189.59
 mixed_corridor_downside,2029,"FY2029 line: G31P (fiscal-fy2029.csv, receipts)",200.9,0,-200.9
 mixed_corridor_downside,2029,FY2029 line: APP-29 (fiscal-fy2029.csv),0,5.63,5.63
 mixed_corridor_downside,2030,HLT-1,0,64.5,64.5
@@ -38438,7 +38438,7 @@ mixed_corridor_downside,2056,New indexed income contributions,354.4915696984089,
 mixed_corridor_downside,2056,Downside net loss allowance,0,276.1427040456984,276.1427040456984
 mixed_legacy_education_floor,2029,2029 delivery advance from 2030 surge,0,5,5
 mixed_legacy_education_floor,2029,FY2029 line: HLT-1E (fiscal-fy2029.csv),0,75.49,75.49
-mixed_legacy_education_floor,2029,FY2029 line: FAM-1E (fiscal-fy2029.csv),0,201.42,201.42
+mixed_legacy_education_floor,2029,FY2029 line: FAM-1E (fiscal-fy2029.csv),0,189.59,189.59
 mixed_legacy_education_floor,2029,"FY2029 line: G31P (fiscal-fy2029.csv, receipts)",200.9,0,-200.9
 mixed_legacy_education_floor,2029,FY2029 line: APP-29 (fiscal-fy2029.csv),0,5.63,5.63
 mixed_legacy_education_floor,2030,HLT-1,0,64.5,64.5
@@ -41964,7 +41964,7 @@ mixed_legacy_education_floor,2056,New indexed income contributions,472.655426264
 mixed_larger_credit,2029,Recovery credit,0,197.07095372176983,197.07095372176983
 mixed_larger_credit,2029,2029 delivery advance from 2030 surge,0,5,5
 mixed_larger_credit,2029,FY2029 line: HLT-1E (fiscal-fy2029.csv),0,75.49,75.49
-mixed_larger_credit,2029,FY2029 line: FAM-1E (fiscal-fy2029.csv),0,201.42,201.42
+mixed_larger_credit,2029,FY2029 line: FAM-1E (fiscal-fy2029.csv),0,189.59,189.59
 mixed_larger_credit,2029,"FY2029 line: G31P (fiscal-fy2029.csv, receipts)",200.9,0,-200.9
 mixed_larger_credit,2029,FY2029 line: APP-29 (fiscal-fy2029.csv),0,5.63,5.63
 mixed_larger_credit,2030,HLT-1,0,64.5,64.5
