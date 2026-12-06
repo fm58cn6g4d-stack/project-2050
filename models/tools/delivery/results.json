@@ -10929,7 +10929,7 @@
    "models/tools/delivery/baaja.py": "702bed26e861d51974a1f22ca5f29e8515a6a8c536f83b4821175e8ca5fbd285",
    "models/tools/delivery/build_paths.py": "d88befe2e97aca2cba98da5eb2d75c1121408bdb05a3b6668f9f78c98eb3a3cd",
    "models/tools/delivery/delivery_model.py": "d68618c81ec8abadbb0a018735b54de85a154ace44d8022d044269ecb488e8d5",
-   "models/tools/delivery/delivery_run.py": "7ee16609b9280a40f59bdbf9628ec1fc0d46d2e6ac5ee8956c99727021461219",
+   "models/tools/delivery/delivery_run.py": "c3dc9862cf95fba778d295de95f1a121f3cdf02710967d60291a5d4446edc9a1",
    "models/tools/delivery/demand_world.py": "7f0c27f66cb4d5fae424a6c5f9b3e633c6e5a802091951272c73879966e973d0",
    "models/tools/delivery/economy.py": "e8923fcd7f16f356077c662554c2743cc077ca53e804d73f4d304b2d35f1a447",
    "models/tools/delivery/institutions.py": "70247fbebe10af0ac5524a313c9a2e244958efb25eec88a715da611c00dd536d"
@@ -10953,7 +10953,7 @@
    "models/tools/immigration/results.json": "897a1e4bc383be8106aa2280333cd4e08993f74a57730fa6ba75f8f0c43af044"
   },
   "model_id": "MOD-delivery",
-  "model_version": "0.11.0",
+  "model_version": "0.12.0",
   "price_basis": "not applicable (counts of workers)",
   "scenarios": [
    "central",

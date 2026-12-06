@@ -2,6 +2,12 @@
 
 Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"), newest first. Status: current.
 
+## 0.18.0 (2026-12-06)
+
+M1 A, the official scorers' method (`DEC-2026-12-05-15`; R07-R17 stage 2, batch 2): two revenue rows move to JCT's scores carried to FY2030-39 on CBO's current-law corporate base (`dossiers/foundations/fair-financing/notes/m1a-official-scores.md`). No code or interface change.
+- **Inputs:** `ledger-revenue.csv` G1 (the corporate rate) $1.65T → $1.02T over FY2030-39; G5 (the buyback tax and corporate minimum) $0.40T → $0.27T, the buyback half at JCT's score.
+- **Results:** the booked plan's FY2040 deficit $2,436.0B (4.50% of GDP; was $2,303.8B, 4.25%); debt held by the public 118.0% of GDP in FY2040 (was 116.0%) and 118.6% in FY2056 (was 113.5%). A results change, so a minor version.
+
 ## 0.17.0 (2026-12-05)
 
 The scenario app's full recompute (R24.4b) and the model-ledger contract (R24.3a, `accounts/CONTRACT.md`), on Espen's option B (`DEC-2026-12-01-22`).
