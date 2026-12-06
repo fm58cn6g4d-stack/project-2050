@@ -128,6 +128,70 @@ console.log(JSON.stringify({ratio:t[Y.indexOf(2050)]/b[Y.indexOf(2050)], parts:r
         self.assertEqual(o, [True, True, True, False, False])
         self.assertIn("would count that saving twice", PAGE)
 
+    def test_restore_works_on_current_law(self):
+        # Espen's answer C (v2): restore the current-law program to its reference level, the plan's change kept on top;
+        # benefit programs default to a share of GDP, agency budgets to real terms
+        Y, E = DATA["meta"]["years"], DATA["meta"]["edit_years"]
+        k = next(a[0] for a in DATA["accounts"] if a[0].endswith(":discretionary") and a[6] and abs(a[6][Y.index(2034)] or 0) > 100
+                 and (a[5][Y.index(2019)] or 0) > 100)
+        o = node("""
+var k=%s, rule={type:'restore',ref:2019,mode:'real',from:2030}, r=Core.makeRecord('account',k,rule), law=Core.acctLaw(k), i=%d, j=%d;
+console.log(JSON.stringify({got:r.parts[0].d[j], want:Core.target(rule, law)[j]-law[i],
+  modes:[Core.defaultMode('account',k), Core.defaultMode('group','PRG-MEDICARE'), Core.defaultMode('group','PRG-NIH')]}));""" % (
+            json.dumps(k), Y.index(2034), E.index(2034)))
+        self.assertAlmostEqual(o["got"], o["want"], delta=0.001)
+        self.assertEqual(o["modes"], ["real", "gdp", "real"])
+
+    def test_json_export_carries_the_exact_changes_and_round_trips(self):
+        # Espen's answer E (v2): rules, the exact yearly changes to FY2056, what-ifs, the package and the inputs hash
+        import scenario_reform as SR
+        o = node("""
+var r=Core.makeRecord('group','PRG-NIH',{type:'pct',pct:10,from:2030}), sc={name:'J',records:[r],whatifs:['vat','backup-vat'],pkg:{on:false}};
+console.log(JSON.stringify({j:Core.exportJSON(sc), reform:Core.reform(sc)}));""")
+        j = o["j"]
+        self.assertEqual(j["inputs_sha256"], DATA["meta"]["inputs_sha256"])
+        self.assertEqual(j["edits"][0]["rule"]["pct"], 10)
+        self.assertIn("2056", j["edits"][0]["outlays"])
+        self.assertEqual([c["counted"] for c in j["whatif_cases"]], [True, True])
+        self.assertEqual(SR.reform_from_scenario(j, DATA)["rows"], o["reform"]["rows"])   # the JSON is a scenario file
+        self.assertIn('id="jsonBtn"', PAGE)
+
+    def test_small_fixes_from_the_review(self):
+        # Fable's scenario-app review, small fixes 2, 5, 7, 9, 10, 11
+        import re as _re, scenario_reform as SR
+        bare = [p["id"] for p in DATA["plan_lines"] if _re.fullmatch(r"[A-Z]+-\d+[A-Za-z]?(\.\d+)?", p["label"])]
+        self.assertEqual(bare, [])                                                              # 2
+        self.assertEqual(next(c for c in DATA["whatifs"] if c["id"] == "rates")["label"], "Interest rates one point higher")   # 5
+        self.assertEqual({g["id"] for g in DATA["groups"] if g["id"].startswith("FN-")}, {"FN-050", "FN-650", "FN-700", "FN-150"})   # 10
+        self.assertTrue(all(a[8] for a in DATA["accounts"] if a[0].endswith(":net_interest")))   # 9
+        self.assertTrue(any(a[9] for a in DATA["accounts"] if a[0].endswith(":discretionary")))  # 11
+        k = DATA["accounts"][0][0]
+        o = node("""
+var mk=function(after){var r=Core.makeRecord('account',%s,{type:'values',from:2029,values:{2036:1},after:after});return r;};
+var a=mk(true), b=mk(false), Y=%s;
+console.log(JSON.stringify({a:Core.recordTotal(a)[Y.indexOf(2045)], b:Core.recordTotal(b)[Y.indexOf(2045)], b36:Core.recordTotal(b)[Y.indexOf(2036)], rec:b}));""" % (json.dumps(k), json.dumps(A.YB)))
+        self.assertNotEqual(o["a"], 0)                                                          # 7: continued by default
+        self.assertEqual(o["b"], 0)                                                             # 7: stopped when asked
+        self.assertNotEqual(o["b36"], 0)
+        py = SR.full_delta(o["rec"]["parts"][0], o["rec"], DATA["meta"], DATA["totals"]["booked_plan"]["gdp"])
+        self.assertEqual(py[A.YB.index(2045)], 0.0)
+        self.assertIn("Continue the FY2036 change after FY2036", PAGE)
+        self.assertIn("(illustrative)", PAGE)                                                   # 1
+        self.assertIn('id="strip"', PAGE)                                                       # 3
+
+    def test_a_package_recompute_survives_the_page(self):
+        # Codex P2 on #640: the page's own check of a loaded recompute must key the package too, or a package
+        # scenario's recompute is cleared at once; and the key must move when the package changes
+        calls = re.findall(r"Core\.recomputeKey\(\{[^}]*\}\)", PAGE)
+        self.assertTrue(calls)
+        self.assertTrue(all("pkg" in c for c in calls), calls)
+        o = node("""
+var st=D_SET, pk={on:true,footing:st.footing,top:st.top,vat:st.vat,hold:st.hold,trims:st.trims}, sc={records:[],whatifs:[],pkg:pk};
+var pk2=JSON.parse(JSON.stringify(pk)); pk2.trims=pk2.trims.concat(['30']);
+console.log(JSON.stringify([Core.recomputeKey(sc)===Core.recomputeKey({records:[],whatifs:[],pkg:pk}), Core.recomputeKey(sc)!==Core.recomputeKey({records:[],whatifs:[]}),
+  Core.recomputeKey(sc)!==Core.recomputeKey({records:[],whatifs:[],pkg:pk2})]));""".replace("D_SET", json.dumps(next(x for x in DATA["p4"]["sets"] if x["id"] == "p4-espen"))))
+        self.assertEqual(o, [True, True, True])
+
     def test_out_of_range_years_leave_the_line_unchanged(self):
         # the reviewer's nit on #574: a stored rule with a year outside the page's range must not give NaN
         o = node("""
@@ -145,6 +209,55 @@ console.log(JSON.stringify({order:Math.abs(ab-ba), add:Math.abs(ab-sum), named:C
         self.assertLess(o["add"], 1e-9)
         self.assertEqual(o["named"], 1)
 
+    def test_a_line_that_pays_for_itself_scales_its_receipts(self):
+        # Espen's answer B (v2): a plan-line edit on a line carrying its own receipts scales them with it
+        o = node("""
+var id='LINE-PAID-LEAVE-ACTUAL-CONTRIBUTIONS-AND-BENE', p=Core.pln(id), r=Core.makeRecord('plan',id,{type:'pct',pct:-50,from:2030}), Y=%s, i=Y.indexOf(2040);
+var T=Core.totals([r],[]), B=Core.totals([],[]), t=Core.recordTotal(r);
+console.log(JSON.stringify({rev:r.rev[i]/p.rec[i], dRev:T.revenue[i]-B.revenue[i], want:r.rev[i]/1000, dOut:T.primary_spending[i]-B.primary_spending[i], wantOut:t[i]/1000,
+  rows:Core.reform({records:[r],whatifs:[]}).rows.map(function(x){return x.side;})}));""" % json.dumps(A.YB))
+        self.assertAlmostEqual(o["rev"], -0.5, places=6)
+        self.assertAlmostEqual(o["dRev"], o["want"], places=6)
+        self.assertAlmostEqual(o["dOut"], o["wantOut"], places=6)
+        self.assertEqual(o["rows"], ["outlays", "revenue"])
+
+    def test_fund_paid_lines_are_locked_until_recomputed(self):
+        # Espen's answer B (v2): a line a dedicated fund pays for, or an edit reaching one, stays out of the figures
+        o = node("""
+var a=Core.makeRecord('plan','HLT-7',{type:'pct',pct:-20,from:2030}), k=%s, b=Core.makeRecord('account',k,{type:'pct',pct:-20,from:2030});
+var B=Core.totals([],[]), T=Core.totals([a,b],[]), R=Core.reform({records:[a,b],whatifs:[]});
+console.log(JSON.stringify({same:T.debt_public.every(function(v,i){return Math.abs(v-B.debt_public[i])<1e-9;}), lockA:!!Core.locked(a), lockB:!!Core.locked(b),
+  rows:R.rows.length, skipped:R.scenario.not_recomputed}));""" % json.dumps(DATA["locked_accounts"][0]))
+        self.assertTrue(o["same"] and o["lockA"] and o["lockB"])
+        self.assertEqual(o["rows"], 0)
+        self.assertEqual(o["skipped"], ["locked:plan:HLT-7", "locked:account:" + DATA["locked_accounts"][0]])
+        self.assertTrue({"HLT-7", "SETTLEMENT-S16", "EDU-1"} <= {p["id"] for p in DATA["plan_lines"] if p["locked"]})
+
+    def test_p4_sets_reproduce_the_memo(self):
+        # scenario app v2 (Espen's answer A): each ready-made P4 set gives the FY2056 debt that the memo's own pricing
+        # script gives (R07-R17-P4-trims-pricing.py, goal_cost.py --estimate), to 0.01 point
+        sets = DATA["p4"]["sets"]
+        o = node("""var out = {}; %s.forEach(function (s) { out[s.id] = Core.pct(Core.totals([], [], {on: true, footing: s.footing, top: s.top,
+                 vat: s.vat, hold: s.hold, trims: s.trims}), 'debt_public', 2056); }); console.log(JSON.stringify(out));""" % json.dumps(sets))
+        self.assertEqual(len(sets), 6)
+        for s in sets:
+            self.assertAlmostEqual(o[s["id"]], s["check"], delta=0.01, msg=s["id"])
+        self.assertIn("Draft, not decided", PAGE)
+        esp = next(s for s in sets if s["id"] == "p4-espen")
+        self.assertNotIn("4", esp["trims"])                    # meals kept universal
+        self.assertEqual(esp["trims"], A.ESPEN_P4)
+        # the lead, December 6: Espen's set is 98.6% with row 30 (uncertain) off; the recommended way on is about 94.65%
+        self.assertAlmostEqual(esp["check"], 98.6, places=1)
+        self.assertNotIn("30", esp["trims"])
+        self.assertAlmostEqual(next(s for s in sets if s["id"] == "p4-recommended")["check"], 94.65, places=1)
+        self.assertTrue(next(t for t in DATA["p4"]["trims"] if t["id"] == "30")["uncertain"])
+        self.assertIn('id="pkgRow30"', PAGE)
+        # a fund line nets: the health-fund row counts less when the fund's rate is not held
+        n = node("var t=Core.pkgParts({on:true,trims:['17']}).trims, h=Core.pkgParts({on:true,hold:['HF'],trims:['17']}).trims;"
+                 "console.log(JSON.stringify([t[%d], h[%d]]));" % (A.YB.index(2050), A.YB.index(2050)))
+        self.assertLess(abs(n[0]), abs(n[1]))
+        self.assertAlmostEqual(n[0] / n[1], DATA["p4"]["net"]["HF"][1], places=5)
+
     def test_page_never_calls_a_margin_a_surplus(self):
         self.assertNotIn("general-fund surplus", PAGE.lower())
         self.assertIn("never shown here as a surplus", PAGE)
@@ -152,7 +265,26 @@ console.log(JSON.stringify({order:Math.abs(ab-ba), add:Math.abs(ab-sum), named:C
     def test_labels(self):
         self.assertEqual(PAGE.count("What-if, not a booking"), 1)   # one template string, rendered on every case
         self.assertIn("FY2036 share of GDP", PAGE)
-        self.assertEqual(len(DATA["whatifs"]), 5)
+        # v2: one case per sized register risk (the reviewer on #640: counted from the register, so a new risk needs no edit)
+        self.assertEqual(len([c for c in DATA["whatifs"] if not c.get("backup_of")]),
+                         sum(1 for r in A.risk_rows() if r["size"] != "not_sized"))
+
+    def test_every_sized_risk_is_a_what_if_with_its_backup(self):
+        # Espen's answer D (v2): sourced from the register; a backup counts only while its risk is on
+        sized = {r["id"] for r in A.risk_rows() if r["size"] != "not_sized"}
+        self.assertEqual({c["risk"] for c in DATA["whatifs"] if c.get("risk")}, sized)
+        bk = {c["backup_of"]: c["id"] for c in DATA["whatifs"] if c.get("backup_of")}
+        self.assertEqual(set(bk), {"healthcap", "vat", "risk-rsk-02"})
+        o = node("""
+var b=%s, o={}, B=Core.pct(Core.totals([],[]),'debt_public',2056); Object.keys(b).forEach(function(k){ o[k]=[Core.pct(Core.totals([],[k,b[k]]),'debt_public',2056), Core.pct(Core.totals([],[b[k]]),'debt_public',2056)-B,
+  Core.reform({records:[],whatifs:[b[k]]}).rows.length]; });
+console.log(JSON.stringify(o));""" % json.dumps(bk))
+        for k, (both, alone, rows) in o.items():
+            self.assertAlmostEqual(both, DATA["meta"]["booked_debt_fy2056"], places=1, msg=k)    # covers its risk in full
+            self.assertAlmostEqual(alone, 0, places=9, msg=k)   # nothing without its risk
+            self.assertEqual(rows, 0)
+        r8 = next(c for c in DATA["whatifs"] if c.get("risk") == "RSK-08")
+        self.assertTrue(r8["out"][A.YB.index(2050)] > 0 and r8["lines"] == ["SETTLEMENT-S07"])
 
 
 if __name__ == "__main__":

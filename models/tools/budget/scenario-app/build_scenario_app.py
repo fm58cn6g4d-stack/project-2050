@@ -41,7 +41,7 @@ import build_ledger as BL     # noqa: E402
 
 TEMPLATE = os.path.join(HERE, "scenario-template.html")
 OUT = os.path.join(HERE, "scenario-app.html")
-APP_VERSION = "0.1.0"
+APP_VERSION = "0.2.0"   # v2: packages, locked lines, restore from current law, register risks, JSON export
 YB = list(range(2029, 2057))          # the whole-budget years the page shows
 EDIT = list(range(2029, 2037))        # years an edit sets by account; after FY2036 it holds its FY2036 share of GDP
 HIST_SHOWN = 2015                     # the page's charts start here (FY2015-2024 gives the pre-2025 reference)
@@ -144,14 +144,76 @@ def what_ifs(wfb, audit_csv=None):
              basis="DEC-2026-12-03-05; the engine's component HLT-7/national-budget ($248.9B in FY2040); the "
                    "settlement's own risk row is +$243.4B (2-settlement.md part 5)",
              rev=r1({}), out=r1(cap)),
-        dict(id="rates", label="Higher inflation, higher interest",
-             what="Inflation runs hotter and every interest rate is 1 point higher from FY2035, reaching existing debt "
-                  "as it rolls over. Growth, revenue and spending stay on their paths, so this is the interest effect only.",
+        dict(id="rates", label="Interest rates one point higher",   # Fable review small fix 5: interest only until the inflation half exists
+             what="Every interest rate is 1 point higher from FY2035, reaching existing debt as it rolls over. Growth, "
+                  "revenue and spending stay on their paths: this is the interest effect only. Higher inflation would also "
+                  "raise nominal GDP and receipts; that half waits on the estimation-bias audit.",
              basis="DEC-2026-12-03-12; the debt-gap review's rate stress (debt-gap-results.md part 5, +100 bp from "
                    "FY2035) with the engine's rate_shift_interest and Treasury's maturity structure",
              rev=r1({}), out=r1({}), int=r1(rate), shift=1.0, shift_from=2035),
     ]
     return cases
+
+
+RISKS_CSV = os.path.join(ROOT, "dossiers", "foundations", "risk", "risks.csv")
+RISK_REGISTER = os.path.join(ROOT, "models", "tools", "risk_register.py")
+# Which side of the budget a register risk sized in $B lands on: a tax struck down or yielding less is lost receipts;
+# a cost is added outlays (the register's `kind`)
+RISK_REVENUE_KINDS = ("legal", "revenue yield")
+# A backup the register describes as covering the risk in full through receipts (the base rate's steps, G13, G23):
+# switched on, the page offsets the case's whole first-round cost with receipts. A backup that is "None", undecided,
+# a later start or a plan to Congress has no switch.
+RISK_BACKUP_COVERS = ("The base rate", "A deferral charge, then a surcharge, then the base rate")
+
+
+def risk_rows():
+    with open(RISKS_CSV, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def risk_cases(cases):
+    """Espen's answer D (v2): every sized register risk as a what-if, with a switch for its backup.
+
+    A risk the app already carries (`app:CASE`) gets its register id and backup on that case; a risk sized from booked
+    lines (`items:`) or from its source's figures (`anchors:`) becomes a case of its own, its yearly cost computed by
+    the register's own code (`models/tools/risk_register.py`, imported by path; it imports this file only inside
+    `app_cases`, so there is no cycle). A backup that covers the risk through receipts becomes a case `backup-ID`
+    with `backup_of`, counted only while its risk is on. Returns the cases, the existing ones updated in place."""
+    spec = importlib.util.spec_from_file_location("risk_register", RISK_REGISTER)
+    R = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(R)
+    rules = list(csv.DictReader(R.G.read(R.G.RULES).splitlines()))
+    paths = R.G.read(R.PATHS)
+    by = {c["id"]: c for c in cases}
+    out = list(cases)
+    for r in risk_rows():
+        sz = R.parse_size(r["size"])
+        if sz[0] == "not_sized":
+            continue
+        if sz[0] == "app":
+            c = by[sz[1]]
+        else:
+            path = R.items_path(sz[1], paths) if sz[0] == "items" else R.anchors_path(sz[1], sz[2], rules)
+            cost = {y: path.get(y, 0.0) for y in YB}
+            rev = r["kind"] in RISK_REVENUE_KINDS
+            c = dict(id="risk-" + r["id"].lower(), label=r["risk"].split(":")[0],
+                     what=r["risk"] + ". " + ("Lost receipts" if rev else "Added outlays") + " as the risk register sizes it; GDP and rates unchanged.",
+                     basis="the risk register (%s, %s): %s" % (r["id"], r["size"], r["size_source"]),
+                     rev=[round(-cost[y], 3) if rev else 0.0 for y in YB], out=[0.0 if rev else round(cost[y], 3) for y in YB])
+            if sz[0] == "items":
+                c["lines"] = ["SETTLEMENT-" + n for n in sz[1]]
+            out.append(c)
+        c["risk"] = r["id"]
+        c["backup"] = r["backup"]
+        c["backup_standing"] = r["standing"]
+        if r["backup"].startswith(RISK_BACKUP_COVERS) and not (c.get("int") or c.get("shift")):
+            out.append(dict(id="backup-" + c["id"], backup_of=c["id"], label="Its backup: " + r["backup"].split(" (")[0],
+                            what="The register's backup for %s (%s; %s): receipts rise by the case's first-round cost each year, "
+                                 "so the case's deficit effect is offset in full, an upper bound on what the backup does. Who pays "
+                                 "is in the register (%s)." % (r["id"], r["backup"], r["standing"], r["households"]),
+                            basis="the risk register (%s, backup)" % r["id"],
+                            rev=[round(c["out"][i] - c["rev"][i], 3) for i in range(len(YB))], out=[0.0] * len(YB)))
+    return out
 
 
 def roll(primary, shift=0.0, shift_from=9999):
@@ -178,21 +240,193 @@ def case_path(wfb, c):
     return res
 
 
+P4_MEMO = os.path.join(ROOT, "dossiers", "foundations", "fair-financing", "memos", "R07-R17-P4-trims.md")
+P4_PRICING = os.path.join(ROOT, "dossiers", "foundations", "fair-financing", "memos", "R07-R17-P4-trims-pricing.py")
+# Espen's own trims (the lead, December 6, from Espen's P4 page): meals kept universal (row 4 out). The page shows the
+# set at the booked VAT with both rates held until the lead names the ceiling and holds that go with it.
+ESPEN_P4 = ["1", "2", "3", "5", "24", "7", "8", "10", "32", "34", "33", "17", "17h", "9", "12", "13"]
+# Row 30 (the DHS rescission) is Espen's too, but marked uncertain ("if there's any left"): its own switch, off in the set
+UNCERTAIN_P4 = ("30",)
+# The lead's recommended way on to 95% (December 6): physicians at 1.00 (17b in place of 17h) and reserve row 21
+RECOMMENDED_P4 = [i for i in ESPEN_P4 if i != "17h"] + ["17b", "21"]
+
+
+def _p4_module():
+    """The P4 memo's own pricing script, imported (it prints only when run as a script)."""
+    argv = sys.argv[:]
+    try:
+        spec = importlib.util.spec_from_file_location("p4_pricing", P4_PRICING)
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+    finally:
+        sys.argv = argv
+    return m
+
+
+def p4_data():
+    """Package P4 (memo R07-R17-P4-trims, draft, not decided) as yearly series the page can add up: the starting
+    point (the unbooked list and the audit's corrections), P2's top-end measures, the VAT step per point above the
+    booked 2.88%, and every row of the trim menu, each with the fund that pays for it. Every item is the memo's own
+    quick-estimate item ('yearly:FY:% of GDP' or 'once:FY:$B'), turned into $B a year on goal_cost.py's GDP path, so
+    the page's debt rule reproduces the memo's figures (test_scenario_app.py checks every ready-made set)."""
+    P = _p4_module()
+    gdp = {int(r["year"]): float(r["gdp_bn"]) for r in P.RULES}
+
+    def series(items):
+        s = {y: 0.0 for y in YB}
+        for it in items:
+            k, yr, a = it.split(":")
+            yr, a = int(yr), float(a)
+            if k == "once":
+                s[yr] += a
+            else:
+                for y in YB:
+                    if y >= yr:
+                        s[y] += a / 100 * gdp[y]
+        return [round(s[y], 4) for y in YB]
+
+    names = dict(re.findall(r'^\("(\S+) ([^"]+)",\[', open(P4_PRICING).read(), re.M))
+    memo = {}
+    for line in open(P4_MEMO):
+        m = re.match(r"^\| (\d+[a-z]?) \| ([^|]+) \| ([^|]+) \|", line)
+        if m and m.group(1) in P.C:
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            memo[m.group(1)] = {"line": cells[1], "change": cells[2], "who": cells[6] if len(cells) > 6 else ""}
+    group = {}
+    for g, ids in (("fewer", P.FEWER), ("providers", P.PROVIDERS), ("services", P.SERVICES), ("cash", P.CASH)):
+        for i in ids:
+            group[i] = g
+    trims = []
+    for i, items in P.C.items():
+        m = memo.get(i, {})
+        trims.append({"id": i, "line": m.get("line", ""), "label": m.get("change") or names.get(i, i),
+                      "who": m.get("who", ""), "fund": P.FUND.get(i, "GF"), "group": group.get(i, "other"),
+                      "not_recommended": i in P.NOT_RECOMMENDED, "illustrative": i == "30", "uncertain": i in UNCERTAIN_P4,
+                      "replaces": P.REPLACES.get(i), "s": series(items)})
+    nocash = [i for i in P.ORDER if i not in P.CASH]
+    sets = []
+
+    def add(sid, label, step, hold, ids, solved=None):
+        items = P.base(hold) + (P.vat(step) if step else []) + P.trims(ids, hold)
+        sets.append({"id": sid, "label": label, "footing": True, "top": True, "vat": step, "hold": list(hold),
+                     "trims": list(ids), "check": round(P.run(items)[0], 3)})
+
+    for lab, st in P.CEIL.items():
+        ok, (_, ids, _, _) = P.solve(st)
+        add("p4-" + str(st), "P4 at a VAT of %s, every fund netted%s" % (lab, "" if ok else " (short of 95%)"), st, (), ids)
+    ok, (_, ids, _, _) = P.solve(0.0, hold=("HF", "EF"), order=nocash)
+    add("p4-held", "P4 at the booked VAT, both fund rates held, no cash cut", 0.0, ("HF", "EF"), ids)
+    add("p4-espen", "Espen's choices (meals kept universal), booked VAT, both fund rates held; row 30 (uncertain) off", 0.0, ("HF", "EF"), ESPEN_P4)
+    add("p4-recommended", "Espen's choices with physicians at 1.00 (17b for 17h) and reserve row 21, booked VAT, both held; row 30 off",
+        0.0, ("HF", "EF"), RECOMMENDED_P4)
+    hf_keep, ef_keep, lf_keep = P.NET["HF"], P.NET["EF"], P.NET["LF"]
+    return {
+        "status": "draft, not decided",
+        "source": "memo R07-R17-P4-trims and its pricing script (quick estimates, not model runs)",
+        "unbooked": series(P.UNBOOKED),
+        "corr": series(P.scaled(sum((v for k, v in P.CORRECTIONS.items() if k != "C4"), []), P.SCALE)),
+        "c4": series(P.scaled(P.CORRECTIONS["C4"], P.SCALE)),
+        "top": [{"id": k, "label": lab, "s": series(P.LEVERS[k])} for k, lab in (
+            ("SURMOVE", "The AGI surtax from FY2037, not FY2040"), ("SUR3", "A third surtax point from FY2037"),
+            ("G11L", "The G11 band ($10-50M)"))],
+        "vat_point": series(P.vat(1.0)), "vat_booked": 2.88,
+        "ceilings": [{"label": lab, "step": st} for lab, st in P.CEIL.items()],
+        "net": {"HF": [hf_keep[0], round(hf_keep[1], 6)], "EF": [ef_keep[0], round(ef_keep[1], 6)],
+                "LF": [lf_keep[0], round(lf_keep[1], 6)]},
+        "trims": trims, "sets": sets,
+        "households": [[c.strip().replace("**", "") for c in l.strip().strip("|").split("|")]
+                       for l in open(P4_MEMO) if re.match(r"^\| \*\*(2\.88%|about [45]%)", l)],
+    }
+
+
+# Espen's answer B (December 6, the Fable review's question 2): a plan-line edit scales the line's own receipts where
+# the line carries both; a line paid by a dedicated fund, or whose payment answers to another booked line, is locked
+# until the full model recomputes it: its edit is shown, never added to the page's debt figure, and left out of the
+# run.py reform (the recompute does not model the funds until R24.5).
+EF_LINES = ("EDU-1", "EDU-3", "FAM-2")            # the education fund's lines (memo R07-R17-P4-trims, the fund column)
+LOCK_OTHER = {"SETTLEMENT-S16": "the VAT rebate, paid by the VAT (S15)",
+              "SETTLEMENT-S05": "the states' payment toward long-term care, which the plan's line nets"}
+
+
+def locked_lines():
+    """{plan line id: why it is locked}: the health fund's spending (settlement.json), the education fund's lines,
+    and the lines whose payment answers to another booked line."""
+    with open(os.path.join(ROOT, "models", "data", "inputs", "settlement.json")) as f:
+        hf = json.load(f)["health_fund"]["spending"]
+    out = {BL._policy_id(x if not x.startswith("Settlement ") else x + ":"): "paid by the health fund" for x in hf}
+    out.update({x: "paid by the education fund" for x in EF_LINES})
+    out.update(LOCK_OTHER)
+    return out
+
+
+# Program groups by budget function (Fable review small fix 10), for the big programs the explorer's groups leave out
+FUNCTION_GROUPS = (("050", "Defense (budget function 050)"), ("650", "Social Security (budget function 650)"),
+                   ("700", "Veterans' benefits and services (budget function 700)"), ("150", "International affairs and aid (budget function 150)"))
+RECEIPT_ACCOUNT = re.compile(r"^\d{3}-\d{2}-\d{6}:")   # a receipt account (offsetting receipts), not a spending account
+
+
+def is_offset_or_interest(key, func):
+    """An account that is not program spending: net interest, or an offsetting receipt (hidden from the list unless
+    searched for, Fable review small fix 9, and left out of the function groups)."""
+    return key.endswith(":net_interest") or func in ("900", "950") or bool(RECEIPT_ACCOUNT.match(key))
+
+
+def function_groups(accounts):
+    out = []
+    for f, label in FUNCTION_GROUPS:
+        members = [[a[0], 1] for a in accounts if a[4] == f and not is_offset_or_interest(a[0], a[4])]
+        if members:
+            out.append({"id": "FN-" + f, "label": label, "outcomes": [], "members": members,
+                        "basis": ["every spending account in budget function %s (OMB), offsetting receipts left out" % f]})
+    return out
+
+
+PROVISIONS_CSV = os.path.join(ROOT, "models", "data", "budget", "provisions.csv")
+
+
+def provision_titles():
+    """{policy id: its title} from the model's provisions (Fable review small fix 2: a plain name beside every ID)."""
+    with open(PROVISIONS_CSV, newline="", encoding="utf-8") as f:
+        return {r["id"]: r["label"] for r in csv.DictReader(f) if r["table"] == "bill"}
+
+
+def plain_name(pid, label, titles):
+    """A plan line's name: its audit label, or for a bare policy ID the provision's title beside it, trimmed to a
+    readable length at a clause boundary."""
+    if label != pid or pid not in titles:
+        return label
+    t = titles[pid].strip().rstrip(",;")
+    if len(t) >= 88 or t.count("(") > t.count(")"):   # provisions.csv cuts its labels at 90 characters
+        cut = t.rfind(" (") if t.count("(") > t.count(")") else max(t.rfind(", "), t.rfind(": "))
+        t = (t[:cut] if cut > 20 else t).rstrip(",;: ") + "…"
+    return "%s: %s" % (pid, t)
+
+
 def plan_lines(audit_csv=None):
-    """The booked plan's outlay lines by account: [{id, label, parts: [[account key or UNALLOC:id, [$M FY2029-2056]]]}]."""
+    """The booked plan's outlay lines by account: [{id, label, parts: [[account key or UNALLOC:id, [$M FY2029-2056]]],
+    rec: [$M FY2029-2056] the line's own receipts (positive raises them) or None, locked: why, or None}]."""
     labels = {BL._policy_id(l): l for l in audit(audit_csv)}
-    by = {}
+    titles = provision_titles()
+    lock = locked_lines()
+    by, rec = {}, {}
     for p in L.plan_lines("policy_outlay"):
         key = ("UNALLOC:" + p["policy_id"]) if p["residual_flag"] == "1" else L.account_key(p)
         e = by.setdefault(p["policy_id"], {"id": p["policy_id"], "label": labels.get(p["policy_id"], p["policy_id"]), "parts": {}})
         vals = e["parts"].setdefault(key, [0.0] * len(YB))
         for i, y in enumerate(YB):
             vals[i] += p["values"].get(y, 0.0)
+    for p in L.plan_lines("policy_receipt"):   # a credit shown as lower receipts (FAM-1, CLI-1) scales with its line too
+        r = rec.setdefault(p["policy_id"], [0.0] * len(YB))
+        for i, y in enumerate(YB):
+            r[i] += p["values"].get(y, 0.0)
     out = []
     for e in by.values():
         parts = [[k, [round(v) for v in vals]] for k, vals in e["parts"].items() if any(abs(v) >= 0.5 for v in vals)]
         if parts:
-            out.append({"id": e["id"], "label": e["label"], "parts": parts})
+            r = rec.get(e["id"])
+            out.append({"id": e["id"], "label": plain_name(e["id"], e["label"], titles), "parts": parts,
+                        "rec": [round(v) for v in r] if r and any(abs(v) >= 500 for v in r) else None,
+                        "locked": lock.get(e["id"])})
     out.sort(key=lambda e: -abs(sum(v[YB.index(2040)] for _, v in e["parts"])))
     return out
 
@@ -210,7 +444,11 @@ def page_data(budget=None, audit_csv=None):
         p = plan[i0:] if plan else None
         if not any(v for v in o if v) and not (p and any(v for v in p if v)):
             continue
-        accounts.append([key, title, agency, bea, (funcs or [""])[0], o, p, policies])
+        f0 = (funcs or [""])[0]
+        # [8] 1 for net interest or an offsetting receipt (hidden unless searched); [9] budget authority ($M, same years)
+        # for a discretionary account, where it differs from outlays (Fable review small fixes 9 and 11)
+        bav = ba[i0:] if ba and key.endswith(":discretionary") and any(v for v in ba[i0:]) else None
+        accounts.append([key, title, agency, bea, f0, o, p, policies, 1 if is_offset_or_interest(key, f0) else 0, bav])
     known = {a[0] for a in accounts}
     groups = []
     for g in ex["groups"]:
@@ -218,13 +456,20 @@ def page_data(budget=None, audit_csv=None):
         if members:
             groups.append({"id": g["id"], "label": g["label"], "outcomes": g["outcomes"], "members": members,
                            "basis": sorted(set(g["basis"]))[:3]})
+    groups += function_groups(accounts)
     pl = plan_lines(audit_csv)
+    lock = {p["id"] for p in pl if p["locked"]}
+    locked_accounts = sorted(a[0] for a in accounts if a[0].startswith("NEW-") and set(a[7] or []) & lock)
     replaced = sorted({m[0] for g in groups if g["id"] in REPLACED_GROUPS for m in g["members"]})
     totals = {s: {k: [round(wfb[s][y][k + "_bn"], 3) for y in YB] for k in
                   ("gdp", "revenue", "primary_spending", "interest", "deficit", "debt_public")} for s in wfb}
-    cases = what_ifs(wfb, audit_csv)
+    cases = risk_cases(what_ifs(wfb, audit_csv))
     for c in cases:
-        p = case_path(wfb, c)
+        if c.get("backup_of"):   # its effect with its risk on
+            base = next(x for x in cases if x["id"] == c["backup_of"])
+            p = case_path(wfb, dict(c, rev=[a + b for a, b in zip(c["rev"], base["rev"])], out=base["out"]))
+        else:
+            p = case_path(wfb, c)
         c["check"] = {"deficit_pct_2040": round(p[2040]["deficit_pct"], 2), "debt_pct_2056": round(p[2056]["debt_pct"], 1)}
     m = ex["meta"]
     gdp_all = {y: m["gdp"][i] for i, y in enumerate(years)}
@@ -234,7 +479,9 @@ def page_data(budget=None, audit_csv=None):
             raise SystemExit("GDP differs between the ledger and the whole-budget report in FY%d" % y)
     srcs = [budget or BUDGET_CSV, audit_csv or AUDIT_CSV] + [os.path.join(ROOT, p) for p in (
         "models/data/budget/accounts/policy-layer.csv",
-        "models/data/budget/accounts/groups.csv", "models/data/budget/accounts/manifest.json", "models/data/fiscal-baseline.csv")]
+        "models/data/budget/accounts/groups.csv", "models/data/budget/accounts/manifest.json", "models/data/fiscal-baseline.csv")] + [
+        P4_MEMO, P4_PRICING, P4_PRICING.replace("P4-trims-pricing", "packages-pricing"), RISKS_CSV, RISK_REGISTER, PROVISIONS_CSV,
+        os.path.join(ROOT, "models", "data", "inputs", "settlement-paths.csv"), os.path.join(ROOT, "models", "data", "debt-rules-of-thumb.csv")]
     h = hashlib.sha256()
     for s in srcs:
         with open(s, "rb") as f:
@@ -248,7 +495,7 @@ def page_data(budget=None, audit_csv=None):
                  "rate": [round(F.marginal_rate(B, y), 6) for y in YB],
                  "coverage": m.get("coverage", {})},
         "accounts": accounts, "groups": groups, "plan_lines": pl, "totals": totals, "whatifs": cases,
-        "outcomes": ex["outcomes"], "replaced": replaced,
+        "outcomes": ex["outcomes"], "replaced": replaced, "locked_accounts": locked_accounts, "p4": p4_data(),
     }
 
 
