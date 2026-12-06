@@ -10,6 +10,8 @@ Role: the decision memos of stage G's financing settlement ([`../2-settlement.md
 
 [R07-R17-stage2-booking-plan](R07-R17-stage2-booking-plan.md) (December 6, 2026, plan): how P4, as Espen chose it (`DEC-2026-12-06-01` to `-07`), is booked into the models in eleven batches, with each of the P4 memo's part 5 checks settled and the expected FY2056 result. Nothing booked by the plan itself.
 
+[R07-R17-stage2-b3-g11](R07-R17-stage2-b3-g11.md) (December 6, 2026, stage 2 batch 1): the B3 guard designed and priced on the 3% line on P4 (`DEC-2026-12-05-12`), and G11's $50M-$1B tier scored against Treasury's minimum income tax (`-13`). Options and recommendations; nothing booked.
+
 ## The forks and the answers
 
 FY2040 effects are each choice's own effect on the general-fund gap as booked (`../2-settlement.md` part 2), in nominal $B.
