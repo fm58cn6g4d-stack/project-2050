@@ -6,15 +6,15 @@ Role: every dollar amount in the specified provisions and whether its text ties 
 
 | | Indexed | Not indexed | Not stated | All |
 | --- | ---: | ---: | ---: | ---: |
-| Amounts per person, and thresholds | 56 | 9 | 128 | 193 |
-| Appropriations and totals (millions and up) | 33 | 0 | 693 | 726 |
+| Amounts per person, and thresholds | 57 | 9 | 136 | 202 |
+| Appropriations and totals (millions and up) | 32 | 0 | 685 | 717 |
 
 ## By dossier: amounts per person, and thresholds
 
 | Dossier | Indexed | Not indexed | Not stated |
 | --- | ---: | ---: | ---: |
-| agenda/transportation | 4 | 0 | 17 |
-| care | 3 | 0 | 4 |
+| agenda/transportation | 4 | 0 | 25 |
+| care | 4 | 0 | 4 |
 | clean-power | 1 | 3 | 11 |
 | foundations/democratic-renewal | 0 | 0 | 13 |
 | home | 1 | 0 | 9 |
@@ -40,7 +40,7 @@ Amounts per person and thresholds whose text says they are not indexed. Each one
 
 ## Not stated: the list to review
 
-53 provisions carry an amount per person or a threshold with no word on indexing in its sentence. Some are indexed elsewhere in the provision or by the law they amend; the review settles each.
+59 provisions carry an amount per person or a threshold with no word on indexing in its sentence. Some are indexed elsewhere in the provision or by the law they amend; the review settles each.
 
 | Provision | Amounts |
 | --- | --- |
@@ -94,6 +94,12 @@ Amounts per person and thresholds whose text says they are not indexed. Each one
 | `MOV-30.01` | $3,400, $550 |
 | `MOV-30.03` | $4, $2, $12, $0.40, $16 |
 | `MOV-31.06` | $0 |
+| `MOV-31.22` | $500,000,000 |
+| `MOV-31.24` | $100,000,000 |
+| `MOV-31.44` | $1B |
+| `MOV-31.63` | $1,000,000,000 |
+| `MOV-31.66` | $300,000,000 |
+| `MOV-31.67` | $2B, $300M |
 | `MOV-31.69` | $25,000 |
 | `REV-C1A.01` | $25, $46, $150 |
 | `SS-5.01` | $200,000, $250,000 |

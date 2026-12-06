@@ -6,8 +6,8 @@ Role: every risk to the plan in one table, sized against the debt goal, with its
 
 ## How to read it
 
-- **12 risks.** 8 are sized; 4 wait on the work named beside them.
-- **2 of 12 have a backup that works without a new decision** ("in the law").
+- **13 risks.** 9 are sized; 4 wait on the work named beside them.
+- **2 of 13 have a backup that works without a new decision** ("in the law").
 - **Sizes are computed, not typed.** "The scenario app" means the same what-if case as the app, so the two cannot disagree. The others roll a yearly cost into debt the way the cost line does: interest at the model's marginal rate, with GDP and interest rates unchanged.
 - **Sizes are for one risk at a time** unless a row under "Risks that fail together" says otherwise.
 - **No probabilities.** The project has no basis for them. Rows are ranked by size.
@@ -19,11 +19,12 @@ Role: every risk to the plan in one table, sized against the debt goal, with its
 | --- | --- | ---: | ---: | ---: | --- | --- | --- |
 | RSK-03 | The states' payment into the health plan and long-term care is struck down | +771 | +9.6 | +37.5 | the scenario app | None decided: the general fund pays by default (G27 A); the fallbacks (the base rate, a smaller plan, long-term care back in Medicaid, cuts to other grants) are named in states-payment-recheck.md part 4, and the opt-in redesign (DEC-2026-12-04-09) lowers the chance of a ruling | named only |
 | RSK-07 | Interest rates run one point above CBO's path from FY2035 | +535 | +3.7 | +22.6 | the scenario app | The rate-shock watch: a projection, then a plan to Congress (5-budget-process.md 3.5) | named only |
+| RSK-13 | Long-term care use runs at Urban's estimate, above the booked cost (DEC-2026-12-05-18) | +330 | +3.8 | +14.5 | the source's figures | A contingent step on G20 B's revenue ladder, named in the financing act and off unless measured debt runs above the checkpoints (DEC-2026-12-05-11, -14); which step is chosen in stage 2 (DEC-2026-12-05-18) | named only |
 | RSK-04 | Revenue yields fall short together: the wage stack at the working elasticity and pre-2025 scores 10% low | +254 | +4.8 | +13.5 | the source's figures | None | none |
 | RSK-01 | Health's budget cap (D2) misses: the national health budget's savings never arrive | +249 | +1.2 | +10.0 | the scenario app | The base rate steps up, by about 1.1 points to cover FY2040 (G13) | in the law |
 | RSK-06 | The VAT (S15) and its rebate (S16) are never enacted | +186 | +1.9 | +8.0 | the scenario app | The base rate rises to about 4.5% (memo G23) | named only |
 | RSK-05 | Employers pass on only half of their health savings as pay | +127 | +1.6 | +6.8 | the scenario app | None | none |
-| RSK-08 | Defense grows with the economy after FY2036 instead of staying flat in real terms | +42 | +0.2 | +6.2 | booked lines | None; review points in memo G10 | none |
+| RSK-08 | Defense grows with the economy after FY2036 instead of keeping pace with prices (the decided path, on which what defense buys shrinks about 1% a year: DEC-2026-12-05-17) | +42 | +0.2 | +6.2 | booked lines | A contingent step on G20 B's revenue ladder, named in the financing act and off unless measured debt runs above the checkpoints (DEC-2026-12-05-11, -14); which step is chosen in stage 2 (DEC-2026-12-05-17) | named only |
 | RSK-02 | The wealth tax (HS2) is struck down | +110 | +2.3 | +6.1 | the source's figures | A deferral charge, then a surcharge, then the base rate (G13) | in the law |
 | RSK-09 | Too few care, health and construction workers in 2029-36 | not sized | not sized | not sized | not sized | Later starts | not yet written |
 | RSK-10 | The plan's own demand for workers and goods pushes up wages and prices in 2029-36 | not sized | not sized | not sized | not sized | A deferral list: starts that can slip a year with the least harm, ranked ahead of time | not yet written |
@@ -41,9 +42,10 @@ A risk with no backup is listed under "nowhere: no backup", with where its cost 
 | Lands on | Risks | Their FY2056 debt, points, before any backup |
 | --- | --- | --- |
 | base rate | RSK-01 (+10.0), RSK-02 (+6.1), RSK-06 (+8.0) | +24.1 for the sized rows |
-| nowhere: no backup | RSK-04 (+13.5), RSK-05 (+6.8; cost falls on general fund, Social Security and A2 at once), RSK-08 (+6.2; cost falls on general fund) | +26.5 for the sized rows |
+| G20 B's revenue ladder | RSK-08 (+6.2), RSK-13 (+14.5) | +20.6 for the sized rows |
 | general fund | RSK-03 (+37.5), RSK-12 (not sized) | +37.5 for the sized rows |
 | later starts | RSK-09 (not sized), RSK-10 (not sized) | not sized |
+| nowhere: no backup | RSK-04 (+13.5), RSK-05 (+6.8; cost falls on general fund, Social Security and A2 at once) | +20.3 for the sized rows |
 | a later Congress | RSK-07 (+22.6) | +22.6 for the sized rows |
 | households or revenue, row by row | RSK-11 (not sized) | not sized |
 
@@ -140,7 +142,7 @@ Rows that share a cause. The sum is the sized rows added up; it leaves out any i
 - **Scenario-app case:** `rates`.
 - **Home:** `dossiers/foundations/fair-financing/notes/debt-gap-results.md`.
 
-### RSK-08. Defense grows with the economy after FY2036 instead of staying flat in real terms
+### RSK-08. Defense grows with the economy after FY2036 instead of keeping pace with prices (the decided path, on which what defense buys shrinks about 1% a year: DEC-2026-12-05-17)
 
 - **Kind:** cost.
 - **What rests on it:** S07 (NSC-1A); the debt goal.
@@ -148,7 +150,7 @@ Rows that share a cause. The sum is the sized rows added up; it leaves out any i
 - **For households:** None.
 - **Fails together with:** none named.
 - **Early sign:** Defense appropriations against the booked path.
-- **Backup plan:** None; review points in memo G10. **Standing:** none. **Cost falls on:** general fund.
+- **Backup plan:** A contingent step on G20 B's revenue ladder, named in the financing act and off unless measured debt runs above the checkpoints (DEC-2026-12-05-11, -14); which step is chosen in stage 2 (DEC-2026-12-05-17). **Standing:** named only. **Lands on:** G20 B's revenue ladder.
 - **Home:** `dossiers/foundations/fair-financing/2-settlement.md`.
 
 ### RSK-09. Too few care, health and construction workers in 2029-36
@@ -194,6 +196,17 @@ Rows that share a cause. The sum is the sized rows added up; it leaves out any i
 - **Early sign:** CPI in the months each one starts.
 - **Backup plan:** Book the effect; stagger the two start dates if 2a shows a crowded year. **Standing:** not yet written. **Lands on:** general fund.
 - **Home:** `dossiers/foundations/notes/fable-2b-design.md`.
+
+### RSK-13. Long-term care use runs at Urban's estimate, above the booked cost (DEC-2026-12-05-18)
+
+- **Kind:** cost.
+- **What rests on it:** HLT-9; the debt goal.
+- **Size on the whole budget:** +$330B in FY2040; debt +3.8 points in FY2040 and +14.5 points in FY2056 (to about 128.0% of GDP). Source: The estimation-bias audit, M4 (Urban's estimate, about +$330B in FY2040; an upper reading now that everyone is served from 2039, DEC-2026-12-04-16).
+- **For households:** None unless the backup step is a tax.
+- **Fails together with:** none named.
+- **Early sign:** Enrollment in the benefit's first two years above the booked path (DEC-2026-12-05-18's review trigger).
+- **Backup plan:** A contingent step on G20 B's revenue ladder, named in the financing act and off unless measured debt runs above the checkpoints (DEC-2026-12-05-11, -14); which step is chosen in stage 2 (DEC-2026-12-05-18). **Standing:** named only. **Lands on:** G20 B's revenue ladder.
+- **Home:** `dossiers/care/4bcd-specification.md`.
 
 ## What A2 rests on
 

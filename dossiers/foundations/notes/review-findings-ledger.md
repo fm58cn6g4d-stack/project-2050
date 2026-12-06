@@ -1,13 +1,13 @@
 # Review findings ledger, and the workstreams
 
-Role: one list of every finding the project's reviews have raised, with its status and where it is handled, so that no review finding is lost (Espen, December 5: "i just don't want to lose these smaller fixes and edits that these valuable reviews turn up"). Status: written against main at `2af20d1` (after #601) and updated against main at `3b7b44d` (after #624), December 5, 2026. Written by the review-ledger worker `session_01UQzgBvjK1u65mSEHPw3S6s`. It decides nothing, books nothing and changes no figure. Later sessions update a row's status and "where handled" when they close it, and add rows for new reviews with the next free ID.
+Role: one list of every finding the project's reviews have raised, with its status and where it is handled, so that no review finding is lost (Espen, December 5: "i just don't want to lose these smaller fixes and edits that these valuable reviews turn up"). Status: written against main at `2af20d1` (after #601) and updated against main at `8e500a1` (December 6), December 5, 2026. Written by the review-ledger worker `session_01UQzgBvjK1u65mSEHPw3S6s`. It decides nothing, books nothing and changes no figure. Later sessions update a row's status and "where handled" when they close it, and add rows for new reviews with the next free ID.
 
 ## Summary
 
 | Status | Rows |
 | --- | ---: |
-| done | 439 |
-| owed, small | 31 |
+| done | 445 |
+| owed, small | 25 |
 | owed, needs a booking | 19 |
 | owed, needs Espen | 6 |
 | owed, work item | 38 |
@@ -28,8 +28,7 @@ Role: one list of every finding the project's reviews have raised, with its stat
 
 ### Owed items, by the dossier or file they touch
 
-**Plan-wide and process (the Fable reviews)** (17)
-- RF-009, small: `models/data/inputs/funds-ss-provisions.csv` labels SS-2 to SS-4 "proposal" and SS-5 "option", though decided
+**Plan-wide and process (the Fable reviews)** (14)
 - RF-010, needs a booking: Rebuild the tax-stack table (`notes/stack-2026-11-16.md`) on current law (S14, the 3.80% base rate)
 - RF-011, work item: A decision sheet should give each item's effect on the debt goal and the household tests, and separate accounting from commitments
 - RF-012, work item: Whether unused reconciliation instructions carry across Congresses, and the agency surge's Byrd status, are unverified
@@ -38,9 +37,7 @@ Role: one list of every finding the project's reviews have raised, with its stat
 - RF-028, needs Espen: Record each session's cost at "done" to learn the cost per kind of PR
 - RF-033, small: `2-settlement.md` part 5 should point at the generated risk table; part 9's 114.5% and 110.2% are behind the whole-budget note
 - RF-035, small: Produce A2 at half pass-through, one number, in `take-home-views.md`
-- RF-036, small: Refresh the status labels in `funds-ss-provisions.csv`
 - RF-037, work item: The indexation list: every booked dollar amount and whether it rises with prices
-- RF-039, small: `DEC-2026-12-01-06` and `-16` give B3 as 18.3%; the model says 18.1%
 - RF-040, small: The decision log needs a status column, a rules-in-force page and one file per month
 - RF-041, work item: Point the stale-figure check at the board and the dossier READMEs; summaries cite generated headline figures
 - RF-045, work item: Split the decision log; move former sessions off the board; a reading budget with a check
@@ -65,7 +62,7 @@ Role: one list of every finding the project's reviews have raised, with its stat
 - RF-073, work item: The models compute but do not save the matched gross-up, the education fund's grants by program, Moving America's packages and HLT-7's status-rule…
 - RF-076, work item: AI-4 on the trade-adjustment account, the asylum-and-courts half split and HLT-2's upgrades on Part B are agency assumptions
 
-**The board and the decision log (the lead's)** (18)
+**The board and the decision log (the lead's)** (17)
 - RF-080, small: Fable 2b's small fix 10 (board trim) and the "value → missing" note
 - RF-081, needs a booking: R07-R17 as 2-3 debt packages carrying the decided but unbooked costs
 - RF-082, needs Espen: Return to long-term care timing with Espen
@@ -80,14 +77,12 @@ Role: one list of every finding the project's reviews have raised, with its stat
 - RF-450, small: The R24 quote of Espen's November 30 note could not be verified word for word; the lead should check it against the source
 - RF-495, work item: Accounts `012-4085-0-3-351` (S09) and `NEW-HHS-PLAN-STATE-PAYMENTS` net negative in the account ledger (predates #562)
 - RF-510, small: `-08`'s shares at 3% (9.6%) and 5% (1.5%) are not reproducible from the repository yet
-- RF-521, small: A red `main-checks` run notifies no one; add a check to the lead's safety-net check-in
 - RF-528, small: "Merged December 4-5 … #583 to #595 (fourteen)" is thirteen PRs
 - RF-542, small: The board's question 0l omits the R24 step
 - RF-558, small: The board's merged list ("#596-#604, #606-#617") leaves out #605, which has merged
 
-**Library** (2)
+**Library** (1)
 - RF-095, work item: CBO, JCT and Treasury first-year sources are not catalogued in `library/`
-- RF-559, small: Table 1's figures did not come through in the saved CBO 60814 text (#624): only the "$469B lower" passage is there, so the audit's $881B cannot be…
 
 **Work** (3)
 - RF-164, work item: 2031 date rests on an unevidenced $20-40M-a-state systems grant; offer phased alternative
@@ -115,7 +110,7 @@ Role: one list of every finding the project's reviews have raised, with its stat
 - RF-431, work item: Spot-check EV-SEC-600 to 673 against originals
 - RF-433, small: Board still lists the fixed afa_floor docstring nit
 
-**Models** (17)
+**Models** (16)
 - RF-445, small: The climate ledger text says the mixed case "retains only narrow GF headroom" while the table shows a large negative gap; the generator's template…
 - RF-448, work item: The Census birth file was compared against a pinned mirror only; the byte-for-byte check against the file Census serves is still outstanding
 - RF-455, small: HLT-1E's "$98.4B / $19.9B" (FY2030-31) is the input shape; the whole budget books $98.15B / $19.86B after scaling to the rounded $0.118T ledger…
@@ -127,7 +122,6 @@ Role: one list of every finding the project's reviews have raised, with its stat
 - RF-499, small: The new not-a-source rows are out of order (-03, -09, -05, -12)
 - RF-503, work item: The growth ceilings decide every status; their cited history should become evidence entries before stage 2 relies on it
 - RF-511, small: Step 8c2b writes `goals.csv` before the household notes are rebuilt (8c4a, 8c5b), so a regeneration pass can leave it one run behind
-- RF-513, small: `goals.csv` leaves `passes` empty for B3, now a pass/fail goal
 - RF-541, small: The struck-through paid-leave words in `secure-floor/5-delivery.md` work around the delivery model's source-line test
 - RF-543, small: F2's escalation cannot see a second fifth or year going from ahead to behind once F2 already fails: the gate compares only the aggregate pass flag,…
 - RF-555, small: The one-screen page states the goal as "under 100%" and does not show the 95% aim (`DEC-2026-12-05-11`, a gap of 18.5 points) or point to the…
@@ -176,7 +170,7 @@ Role: one list of every finding the project's reviews have raised, with its stat
 | RF-006 | Finding 6; part 5 item 5 | Nobody has checked the workers and real resources for 2029-36 | defect | done | `DEC-2026-12-03-10`, `DEC-2026-12-04-03`; MOD-delivery (#575, #577, #597, #598) |
 | RF-007 | Finding 7; part 4 Q6 | The outcomes have no numeric targets; B3 has no lever | design question | done | `DEC-2026-12-03-08`, `DEC-2026-12-04-07` (targets in `charter/outcomes.md`); B3 on a 3% line, `DEC-2026-12-04-08` (#582) |
 | RF-008 | Part 5 item 3 | One risk table for the whole plan, generated from the dossiers | design question | done | #602 (the risk register, merged December 5), `DEC-2026-12-04-30` |
-| RF-009 | Part 2.7; part 5 item 7 | `models/data/inputs/funds-ss-provisions.csv` labels SS-2 to SS-4 "proposal" and SS-5 "option", though decided | nit | owed, small | In flight: `claude/fable-2b-process` (f00e404), merge line item 2 (tier 3) |
+| RF-009 | Part 2.7; part 5 item 7 | `models/data/inputs/funds-ss-provisions.csv` labels SS-2 to SS-4 "proposal" and SS-5 "option", though decided | nit | done | Done on main (`claude/fable-2b-process` merged): SS-2 to SS-5 read "decided" in `models/data/inputs/funds-ss-provisions.csv` |
 | RF-010 | Part 5 item 7 | Rebuild the tax-stack table (`notes/stack-2026-11-16.md`) on current law (S14, the 3.80% base rate) | nit | owed, needs a booking | The stack is repriced in the R07-R17 packages (`DEC-2026-12-04-27`); the estimation-bias audit (`DEC-2026-12-03-09`) |
 | RF-011 | Part 5 item 6 | A decision sheet should give each item's effect on the debt goal and the household tests, and separate accounting from commitments | design question | owed, work item | Decided (`DEC-2026-12-04-06`, `-14`); in flight: the sheet's shelves on `claude/fable-2b-stage5` stage 4, inside `claude/fable-2b-indexation` (merge line) |
 | RF-012 | Part 2.3 (helper) | Whether unused reconciliation instructions carry across Congresses, and the agency surge's Byrd status, are unverified | design question | owed, work item | `notes/fy2029-implementation.md` line 15 ("Procedure remains to verify"); no slot on the board |
@@ -218,11 +212,11 @@ Role: one list of every finding the project's reviews have raised, with its stat
 | RF-033 | Small fix 5 | `2-settlement.md` part 5 should point at the generated risk table; part 9's 114.5% and 110.2% are behind the whole-budget note | nit | owed, small | In flight: `claude/fable-2b-stage5` (a1c3290, "the settlement's stale parts point at the generated pages"), inside `claude/fable-2b-indexation`, merge line item 3 |
 | RF-034 | Small fix 6 | HLT-7.17's "half" for the states' payment does not match its 100% booking | defect | done | #580 rewrote HLT-7.17 as the opt-in election at 90% (`DEC-2026-12-04-09`) |
 | RF-035 | Small fix 7 | Produce A2 at half pass-through, one number, in `take-home-views.md` | nit | owed, small | `DEC-2026-12-04-34`: run after B3 merged (#582); a run of `models/bookings/take_home_views.py`, which writes the note; on the lead's owed list (#603) |
-| RF-036 | Small fix 8 | Refresh the status labels in `funds-ss-provisions.csv` | nit | owed, small | Same as Fable 1's item: `claude/fable-2b-process` (f00e404) |
+| RF-036 | Small fix 8 | Refresh the status labels in `funds-ss-provisions.csv` | nit | done | Done with RF-009: the status labels in `funds-ss-provisions.csv` read "decided" |
 | RF-037 | Small fix 9 | The indexation list: every booked dollar amount and whether it rises with prices | defect | owed, work item | In flight: `claude/fable-2b-indexation` (merge line); settling the amounts follows (`DEC-2026-12-04-33`) |
 | RF-038 | Small fix 10; part 4.5 | Trim the board to what is true now | nit | done | #603 (the board, December 5) moves the history out and carries older notes into this ledger |
-| RF-039 | Small fix 11 | `DEC-2026-12-01-06` and `-16` give B3 as 18.3%; the model says 18.1% | nit | owed, small | In flight: `claude/fable-2b-process` (f00e404, "the log's 18.3% noted as 18.1%") |
-| RF-040 | Part 4.5 | The decision log needs a status column, a rules-in-force page and one file per month | design question | owed, small | Status column and rules in force on `claude/fable-2b-process`; the monthly split is `DEC-2026-12-04-29`, after Fable 2b's stack (#603 owed list) |
+| RF-039 | Small fix 11 | `DEC-2026-12-01-06` and `-16` give B3 as 18.3%; the model says 18.1% | nit | done | Done on main: `charter/rules-in-force.md` notes the entry's 18.3% at the 2% line was 18.1% on the model (PR #565) |
+| RF-040 | Part 4.5 | The decision log needs a status column, a rules-in-force page and one file per month | design question | owed, small | The status column (`charter/decision-status.csv`) and the rules-in-force page are on main; the one-file-a-month split is still owed (`DEC-2026-12-04-29`) |
 | RF-041 | Part 4.5 | Point the stale-figure check at the board and the dossier READMEs; summaries cite generated headline figures | design question | owed, work item | Not scheduled; `DEC-2026-12-04-29` covers ranges and rounding only |
 
 ### Fable open review: `dossiers/foundations/notes/fable-open-review.md`
@@ -790,7 +784,7 @@ Role: one list of every finding the project's reviews have raised, with its stat
 | RF-510 | #578, [7417598138](https://github.com/fm58cn6g4d-stack/project-2050/pull/578#issuecomment-7417598138) (R1) | `-08`'s shares at 3% (9.6%) and 5% (1.5%) are not reproducible from the repository yet | nit | owed, small | `charter/decisions.md` (tier 3): the lead's next decision round, or print the 5% line in `household-distribution.md`. Evidence: #582 reproduces 9.6%; 1.5% at 5% still appears only in `charter/decisions.md:409` with no committed output behind it Fix: `charter/decisions.md:409` (tier 3, in the next decision round): "(at 2%: 18.1%; at 5%: 1.5%)" → "(at 2%: 18.1%; at 5%: about 1.5%, the lead's run, not a committed output)", or print the 5% line in `household-distribution.md` |
 | RF-511 | #579, [7409184227](https://github.com/fm58cn6g4d-stack/project-2050/pull/579#issuecomment-7409184227) (R1) | Step 8c2b writes `goals.csv` before the household notes are rebuilt (8c4a, 8c5b), so a regeneration pass can leave it one run behind | nit | owed, small | Outside this pass (`models/tools/run-all.sh`). Evidence: Unchanged: `models/tools/run-all.sh:114-115` (8c2b) runs before lines 118 and 122 Fix: `models/tools/run-all.sh`: move lines 114-115 after line 122, and have `goal_cost.py --goals-out` read the build copies of `take-home-views.md` and `household-distribution.md` (as `--budget`/`--recovery` already do) |
 | RF-512 | #582, [7423209698](https://github.com/fm58cn6g4d-stack/project-2050/pull/582#issuecomment-7423209698) (R1) | B3 row still says "priced through R12" | nit | done | #585: `notes/household-distribution.md:11` |
-| RF-513 | #582, [7423209698](https://github.com/fm58cn6g4d-stack/project-2050/pull/582#issuecomment-7423209698) (R1) | `goals.csv` leaves `passes` empty for B3, now a pass/fail goal | nit | owed, small | In flight: `claude/fable-2b-process` (merge line item 2). Evidence: Main: `models/data/goals.csv` row `b3,9.6,…,,` (empty). Fixed on held branch `claude/fable-2b-process` (685b905: `b3,…,yes`), merge line item 3 in `charter/PROGRESS.md`; tier 3 |
+| RF-513 | #582, [7423209698](https://github.com/fm58cn6g4d-stack/project-2050/pull/582#issuecomment-7423209698) (R1) | `goals.csv` leaves `passes` empty for B3, now a pass/fail goal | nit | done | Done on main: `models/data/goals.csv` row b3 reads "yes" under `passes` |
 | RF-514 | #583, [7424990291](https://github.com/fm58cn6g4d-stack/project-2050/pull/583#issuecomment-7424990291) (R1) | Board header still stamped December 4; an owed item already half done by the PR | nit | done | Board rewritten (#585, #594, #596); `charter/PROGRESS.md:5` stamped December 5 |
 | RF-515 | #585, [7425732704](https://github.com/fm58cn6g4d-stack/project-2050/pull/585#issuecomment-7425732704) (R2) | `democratic-renewal/5-delivery.md:143` cites `clean-power/5-delivery.md:69`, which no longer carries the child benefit's start | nit | done | Done in #614, `claude/review-fixes-democratic-renewal`. Evidence: The cited row is now `dossiers/clean-power/5-delivery.md:65` ("On enactment in 2029 \| The child benefit's first monthly payments"); line 69 is "By summer 2030 \| R3 enacted" |
 | RF-516 | #585, [7425732704](https://github.com/fm58cn6g4d-stack/project-2050/pull/585#issuecomment-7425732704) (R2) | Older "In motion" entries still name the former reviewer | nit | deferred on purpose | `charter/PROGRESS.md:99` ("earlier handoff notes, kept until a board clean-up"); board trim is Fable 2b's small fix 10 in the board's "Owed" list |
@@ -798,7 +792,7 @@ Role: one list of every finding the project's reviews have raised, with its stat
 | RF-518 | #586, [7425784843](https://github.com/fm58cn6g4d-stack/project-2050/pull/586#issuecomment-7425784843) (R2) | Counts are as of before #578 and #581 (394 decisions, 46,000-character board); add an "as of" pointer | nit | done | Done in #608, `claude/review-fixes-foundations-notes`. Evidence: `fable-open-review.md:3` has no "as of" |
 | RF-519 | #588, [r4807047152](https://github.com/fm58cn6g4d-stack/project-2050/pull/588#discussion_r4807047152) (Codex P2) | `gridStart` moved only curtailment; the builder's transmission ramp and spending did not follow it | defect | done | #595 (0.2.2): `models/tools/energy/engine/cfd-model.js:485, 573-574` |
 | RF-520 | #590, [7427224453](https://github.com/fm58cn6g4d-stack/project-2050/pull/590#issuecomment-7427224453) (R2) | Status lines need updating once Espen's choice lands | nit | done | #604 (the December 4 follow-ups) rewrote both: the memo's status says Espen confirmed both changes (`DEC-2026-12-05-02`). |
-| RF-521 | #591, [7428030571](https://github.com/fm58cn6g4d-stack/project-2050/pull/591#issuecomment-7428030571) (R2) | A red `main-checks` run notifies no one; add a check to the lead's safety-net check-in | nit | owed, small | In flight: `claude/main-checks-alert` (merge line item 4). Evidence: Held branch `claude/main-checks-alert` (9b166f7; opens an issue when main's full checks fail), merge line item 4 in `charter/PROGRESS.md`; tier 3 |
+| RF-521 | #591, [7428030571](https://github.com/fm58cn6g4d-stack/project-2050/pull/591#issuecomment-7428030571) (R2) | A red `main-checks` run notifies no one; add a check to the lead's safety-net check-in | nit | done | Done on main (`claude/main-checks-alert` merged): `.github/workflows/main-checks.yml` opens a "Main checks failing" issue when main's full checks fail |
 | RF-522 | #592, [7428325115](https://github.com/fm58cn6g4d-stack/project-2050/pull/592#issuecomment-7428325115) (R2) | DEM-1F's name in `agenda.csv` still says "by spring 2030" (already on the board's "Owed" list) | nit | done | Done in #617, `claude/review-fixes-agenda`. Evidence: `agenda/agenda.csv:177` |
 | RF-523 | #592, [7428456911](https://github.com/fm58cn6g4d-stack/project-2050/pull/592#issuecomment-7428456911) (lead (on the board's "Owed" list)) | Never re-run a PR's checks for an old head after its branch is updated: the concurrency group cancels the current head's run | nit | done | Done in #607, `claude/review-fixes-sessions-skill`. Evidence: `.github/workflows/pr-checks.yml:14-16` (`cancel-in-progress: true`); not written in `.claude/skills/sessions/SKILL.md` or `charter/STANDARDS.md`; on `charter/PROGRESS.md` "Owed" |
 | RF-524 | #593, [7428407597](https://github.com/fm58cn6g4d-stack/project-2050/pull/593#issuecomment-7428407597) (R2) | `-05-01` cites a note that is only on a branch | nit | done | #597 merged `dossiers/foundations/notes/delivery-demand-world.md` |
@@ -828,7 +822,7 @@ Role: one list of every finding the project's reviews have raised, with its stat
 | RF-543 | #611, [Codex P2](https://github.com/fm58cn6g4d-stack/project-2050/pull/611#discussion_r4809282808) | F2's escalation cannot see a second fifth or year going from ahead to behind once F2 already fails: the gate compares only the aggregate pass flag, and the threshold is null | defect | owed, small | A model-and-gate change (tier 3): `models/tools/goal_cost.py` exports each crossing and the gate compares them; owed for the next gate PR. Until then the lead reports F2 changes to Espen by hand |
 | RF-544 | The estimation-bias audit (#623), via the lead | CBO publication 60814, "An Analysis of the President's 2025 Budget" (October 2024), which the audit's G1 correction rests on, is not in the library | nit | done | Done in #624: SRC-6213, `library/text/cbo-60814-analysis-presidents-2025-budget.txt` (Table 1's figures are not in the saved text; see the #624 row below) |
 | RF-545 | The estimation-bias audit (#623), part 5 | Memos M1-M4: which score a revenue row uses; what "do fewer things well" is made of; how the defense path is described and backed; long-term care's cost exposure | design question | done | Decided December 5 from the Open Decisions page: M1 A (`DEC-2026-12-05-15`), M2 A (`-16`: the L1 list goes to Espen item by item on its own sheet; #627 drew its trims from it), M3 A (`-17`), M4 A (`-18`) |
-| RF-546 | The estimation-bias audit (#623), M4 | Long-term care is costed low against the two outside models | defect | owed, work item | Decided as M4 A (`DEC-2026-12-05-18`): a risk row at Urban's estimate (about +$330B in FY2040), a review trigger on enrollment and a named backup; not yet in `dossiers/foundations/risk/risks.csv` on main (the lead's) |
+| RF-546 | The estimation-bias audit (#623), M4 | Long-term care is costed low against the two outside models | defect | done | Done on `claude/risk-dec5-and-nits`: RSK-13 in `risks.csv` (anchors 2035; 2040=$330B; +14.5 points of FY2056 debt), the enrollment trigger, and a G20 B ladder step as its backup (standing: named only) |
 | RF-547 | #606, "Open points found while drafting" (via the lead) | Clean heat: how the standard's "share of sales" is measured is not written down | defect | owed, small | Section 4 of the clean heat dossier settles it after Espen answers memo 10 |
 | RF-548 | #606, same list | Evidence entries still needed: Washington's paid leave claims mix; HUD's and Rural Development's FY2025-26 administrative accounts (HUD's justification is an upload under the HUD rule); AHRI shipment data and the BLS heating-technician count; CMS's 2024 rule tables 25-26 as an EV-CAR entry; USCIS's contracted share of intake and biometrics | defect | owed, work item | The owning dossiers' evidence registers; HUD's justification waits on Espen's upload |
 | RF-549 | #606, same list | Memo 8's A2 asks SSA and the IRS to lend intake capacity in 2030-31; the loan is not sized against the IRS note (`irs-2030-launches.md`) or the paid-leave roll-out | design question | done | Overtaken by `DEC-2026-12-05-28` (memo 8, part a, A1-A4): A2 is decided, and the loan is sized after the IRS and paid-leave launches |
@@ -842,11 +836,11 @@ Role: one list of every finding the project's reviews have raised, with its stat
 | RF-552 | #627, [Codex P2](https://github.com/fm58cn6g4d-stack/project-2050/pull/627#discussion_r4811928117) | The same script deducts the IDEA and Title I top-ups from EDU, not EDUB, which skews D3 | defect | done | Done in #634 (merged): the three Codex fixes to `R07-R17-P4-trims-pricing.py` (C4 under the health hold, EDUB, paid leave) |
 | RF-553 | #627, [Codex P2](https://github.com/fm58cn6g4d-stack/project-2050/pull/627#discussion_r4811977054) | Row 20 cuts paid leave without the matching cut to the P1 and LVc contributions, so the B3 and D3 household losses are overstated | defect | done | Done in #634 (merged): the three Codex fixes to `R07-R17-P4-trims-pricing.py` (C4 under the health hold, EDUB, paid leave) |
 | RF-554 | #627, [re-review](https://github.com/fm58cn6g4d-stack/project-2050/pull/627#issuecomment-7440817880) (reviewer, non-blocking) | The EF 38.75% netting is approximate under the booked `mixed_reserve_corridor` case | nit | owed, work item | Check it with R07-R17.8's reserve reconciliation |
-| RF-555 | #632, [review](https://github.com/fm58cn6g4d-stack/project-2050/pull/632#issuecomment-7441195851) (reviewer) | The one-screen page states the goal as "under 100%" and does not show the 95% aim (`DEC-2026-12-05-11`, a gap of 18.5 points) or point to the decided-but-unbooked items and the audit's corrections (about 121.3%) | nit | owed, small | The one-screen page's author (`models/tools/risk_register.py`, the lead's) |
-| RF-556 | #632, [review](https://github.com/fm58cn6g4d-stack/project-2050/pull/632#issuecomment-7441195851) (reviewer) | The indexation classifier misses "inflation-adjusted", "rising with prices", "in FYxxxx dollars" and "held in nominal terms" (none is in today's provisions) | nit | owed, small | `models/tools/indexation_list.py` (the lead's) |
-| RF-557 | #632, [review](https://github.com/fm58cn6g4d-stack/project-2050/pull/632#issuecomment-7441342397) (reviewer) | Thresholds of $1 million and up written in full now count as totals (HLT-4.04's $1,000,000 home-equity limit and three MOV project-size thresholds), though RSK-11 is about thresholds | defect | owed, small | A threshold-vs-total word test in `models/tools/indexation_list.py` ("above", "over", "not less than", "home equity") |
+| RF-555 | #632, [review](https://github.com/fm58cn6g4d-stack/project-2050/pull/632#issuecomment-7441195851) (reviewer) | The one-screen page states the goal as "under 100%" and does not show the 95% aim (`DEC-2026-12-05-11`, a gap of 18.5 points) or point to the decided-but-unbooked items and the audit's corrections (about 121.3%) | nit | done | Done on `claude/risk-dec5-and-nits`: the one-screen page shows the 95% aim and its gap, and points to the about-121.8% starting point |
+| RF-556 | #632, [review](https://github.com/fm58cn6g4d-stack/project-2050/pull/632#issuecomment-7441195851) (reviewer) | The indexation classifier misses "inflation-adjusted", "rising with prices", "in FYxxxx dollars" and "held in nominal terms" (none is in today's provisions) | nit | done | Done on `claude/risk-dec5-and-nits`: "inflation-adjusted", "rising with" and "nominal terms" added. "In FYxxxx dollars" is left out on purpose: in the provisions it describes cost estimates (LAB-9.06), not indexing. Each amount now reads its own words first (the reviewer's "$50 not indexed, $70 indexed from 2031" case) |
+| RF-557 | #632, [review](https://github.com/fm58cn6g4d-stack/project-2050/pull/632#issuecomment-7441342397) (reviewer) | Thresholds of $1 million and up written in full now count as totals (HLT-4.04's $1,000,000 home-equity limit and three MOV project-size thresholds), though RSK-11 is about thresholds | defect | done | Done on `claude/risk-dec5-and-nits`: threshold words ("above", "exceeding", "... of", "or more", "home equity"; the weaker "over", "under", "more than" and the like only for amounts written in full) keep thresholds with per-person amounts at any size; 9 amounts move, HLT-4.04 and MOV-31 among them |
 | RF-558 | #630, [review](https://github.com/fm58cn6g4d-stack/project-2050/pull/630#issuecomment-7440827770) (reviewer) | The board's merged list ("#596-#604, #606-#617") leaves out #605, which has merged | nit | owed, small | The board (the lead's): say "#596-#617" |
-| RF-559 | #624, [review](https://github.com/fm58cn6g4d-stack/project-2050/pull/624#issuecomment-7441725489) (reviewer) | Table 1's figures did not come through in the saved CBO 60814 text (#624): only the "$469B lower" passage is there, so the audit's $881B cannot be read from the saved text alone | nit | owed, small | The library: capture Table 1 again from the PDF, or note the gap on its catalog row |
+| RF-559 | #624, [review](https://github.com/fm58cn6g4d-stack/project-2050/pull/624#issuecomment-7441725489) (reviewer) | Table 1's figures did not come through in the saved CBO 60814 text (#624): only the "$469B lower" passage is there, so the audit's $881B cannot be read from the saved text alone | nit | done | Done here: SRC-6213's catalog row says the tables came through as titles and notes only and points to CBO's supplemental data (www.cbo.gov/publication/60438#data) |
 
 ## Part 2. Workstreams and recommendations
 

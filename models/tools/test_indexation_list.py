@@ -26,6 +26,16 @@ class Reading(unittest.TestCase):
         got = classes('The $20 general and $65 earned income exclusions, which are not indexed, indexed to prices from January 2030.')
         self.assertEqual([c for _, c, _ in got], ['indexed', 'indexed'])
 
+    def test_each_amount_reads_its_own_words_first(self):
+        got = classes('The fee is $50 not indexed, $70 indexed from 2031.')
+        self.assertEqual([c for _, c, _ in got], ['not indexed', 'indexed'])
+
+    def test_more_phrases(self):
+        self.assertEqual(classes('A $500 credit, inflation-adjusted.')[0][1], 'indexed')
+        # fiscal-year dollars describe cost estimates ("about $6.7 billion ... in FY2040 dollars"), not indexing
+        self.assertEqual(classes('About $6.7 billion in FY2040 dollars.')[0][1], 'not stated')
+        self.assertEqual(classes('A $500 credit, in nominal terms.')[0][1], 'not indexed')
+
     def test_dollars_of_a_year_count_as_tied_to_prices(self):
         self.assertEqual(classes('The grant is $7,395 in 2025 dollars.')[0][1], 'indexed')
 
@@ -37,6 +47,11 @@ class Reading(unittest.TestCase):
         got = classes('About $1.5-3 billion a year, and $0.14-0.26 billion for the rest.')
         self.assertEqual([(a, s) for a, _, s in got], [('$1.5-3 billion', 'appropriation or total'),
                                                        ('$0.14-0.26 billion', 'appropriation or total')])
+
+    def test_thresholds_stay_thresholds_at_any_size(self):
+        got = classes('The 2025 law\'s $1,000,000 home equity limit; no federal funds for a project of $100,000,000 or more; '
+                      'a tax on wealth above $50 million; not more than $25,000,000,000 appropriated.')
+        self.assertEqual([s for _, _, s in got], ['per person or threshold'] * 3 + ['appropriation or total'])
 
     def test_amounts_written_in_full_are_classed_by_size(self):
         got = classes('Obligations are limited to $80,971,000,000 in 2030; the fee is $1,250.')
