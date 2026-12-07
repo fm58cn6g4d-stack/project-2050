@@ -51,3 +51,5 @@ DEC-2026-12-06-03,"holds the health contribution on its booked path instead of l
 DEC-2026-12-06-05,"reserve trims (SNAP's earned-income deduction and paid leave among them), not booked; no revenue source"
 DEC-2026-12-06-06,"rows left as decided (the energy bill credit and the narrow credit among them are outlays or existing credits); books nothing"
 DEC-2026-12-06-08,"a design choice for the scenario app (tax editing later); books nothing"
+DEC-2026-12-06-14,"G11's $50M-$1B tier is decided but not yet booked: it is booked as a source in stage 2 batch 6, which moves it to models/data/inputs/decided-revenue.csv; nothing booked now"
+DEC-2026-12-06-15,"a rule for the health contribution's held path (no new source); applied in stage 2 batch 7"
