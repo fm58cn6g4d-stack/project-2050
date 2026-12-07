@@ -30,7 +30,7 @@
    "id": "HLT-6"
   },
   {
-   "cost_mid": 18.938,
+   "cost_mid": 19.1873,
    "id": "HLT-7"
   },
   {
@@ -843,7 +843,7 @@
   "dynamic_lo": -1.3,
   "dynamic_mid": -0.34,
   "dynamic_optimistic": 1.0,
-  "gap_after_accepted": 3.34,
-  "gap_mid": 7.85
+  "gap_after_accepted": 3.59,
+  "gap_mid": 8.1
  }
 }

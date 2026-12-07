@@ -48,8 +48,9 @@ RAILS = {
 }
 
 # Rows the ledger keeps to $0.1 billion, not $1 billion: the restorations, each a few billion over the window, which
-# rounding moved by up to 14% (RF-496, Codex on #562; R07-R17 stage 2 batch 3b).
-EXACT_ROWS = {"RST-HS", "RST-LIHEAP", "RST-TANF", "RST-SSBG"}
+# rounding moved by up to 14% (RF-496, Codex on #562; R07-R17 stage 2 batch 3b); and HLT-7, whose components are kept
+# to $0.1B and must sum to the line exactly (the states' payment at 90%, DEC-2026-12-04-09; batch 4).
+EXACT_ROWS = {"RST-HS", "RST-LIHEAP", "RST-TANF", "RST-SSBG", "HLT-7"}
 
 def _moving_america():
     """Draft 2's figures from the transportation model (models/tools/transportation/), at the precision Draft 2 prints:

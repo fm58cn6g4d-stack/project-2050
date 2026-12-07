@@ -3628,8 +3628,8 @@
    "dynamic_lo": -1.3,
    "dynamic_mid": -0.34,
    "dynamic_optimistic": 1.0,
-   "gap_after_accepted": 3.34,
-   "gap_mid": 7.85
+   "gap_after_accepted": 3.59,
+   "gap_mid": 8.1
   },
   "legacy": {
    "gf": {
@@ -5503,7 +5503,7 @@
    "models/tools/household/intervals.json": "87271d7926d5e16e6cde5571a790001bacfb7086d6e2d4f095a98d55d59ccdca",
    "models/tools/household/keys.csv": "9ed9d12f42b472bcbabe05bcbf6dec300c5a0a03229459a81f417f52f2f76fde",
    "models/tools/household/parameters.csv": "44ca6bae863a432b0fede272c99e9eb0a1de31f77de65ec782576de664bb1afa",
-   "models/tools/household/snapshot/ledger.json": "38aee68a50b274c2558fa88b1e77a876c1f142fecc7771849b9e250f370c5319",
+   "models/tools/household/snapshot/ledger.json": "0648f1da6086a8981588d9260e0223b9a66ee753e7c071ed56b019645a5470b8",
    "models/tools/household/take-home-flags.csv.gz": "46c1bad756fdf5905b86fb6f48e2a8ca4c37b1efb318e0e17b39ce1f8233531e"
   },
   "model_id": "MOD-household",
