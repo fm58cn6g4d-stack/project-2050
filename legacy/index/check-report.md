@@ -8,7 +8,7 @@
 
 ## 1. Headline numbers
 
-Current values from this run: general-fund claims $30.23T; top-end base $22.38T; ten-year gap $7.85T; gap after accepted options +3.34T; accepted revenue $3.21T; envelope borrowing $1.30T; legacy Senate floor days under F 172; legacy assumed floor-day budget 163; DEC ten-year general-fund deficit $4.18T; DEC total debt, 2056 191.2%; baseline debt, 2056 180.2%; incidence scenario Q, fourth quintile +$93.
+Current values from this run: general-fund claims $30.23T; top-end base $22.38T; ten-year gap $7.85T; gap after accepted options +3.34T; accepted revenue $3.21T; envelope borrowing $1.30T; legacy Senate floor days under F 172; legacy assumed floor-day budget 163; DEC ten-year general-fund deficit $4.18T; DEC total debt, 2056 191.3%; baseline debt, 2056 180.2%; incidence scenario Q, fourth quintile +$93.
 
 | File | Line | Figure | Quoted | This run |
 | --- | --- | --- | --- | --- |

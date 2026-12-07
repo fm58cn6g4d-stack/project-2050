@@ -2,7 +2,7 @@
 
 Role: the method and sources for batch 3b's booking, rows 1 and 2 of the decided-but-unbooked list ([`r07-r17-unbooked.md`](r07-r17-unbooked.md)): the child care and pre-K delay (`DEC-2026-12-04-15`) and the long-term care delay with the transfer a year later (`DEC-2026-12-04-16`, `-50`). Status: booked in R07-R17 stage 2, batch 3b, December 7, 2026. Written by `session_01UQzgBwGhe5HA3sM3jxcqtV`. The account mapping is [`b3b-care-delays-accounts.csv`](b3b-care-delays-accounts.csv). Both rows are decided savings: `booking` rows on the debt account that need no offset (`charter/STANDARDS.md`, "The debt goal").
 
-**The whole federal budget first.** With batch 3b booked, the federal government runs an overall deficit of $2,410.8B in FY2040 (4.45% of GDP; $2,432.1B before). Debt held by the public is 116.6% of GDP in FY2040 (117.6% before) and **115.5% in FY2056 (116.6% before)**, against the goal of under 100% (`DEC-2026-12-03-01`) and the aim of under 95% (`DEC-2026-12-05-11`).
+**The whole federal budget first.** With batch 3b booked, the federal government runs an overall deficit of $2,410.8B in FY2040 (4.45% of GDP; $2,432.1B before). Debt held by the public is 116.6% of GDP in FY2040 (117.6% before) and **115.6% in FY2056 (116.6% before; 115.5% with the delays alone, before the restorations' re-estimates below)**, against the goal of under 100% (`DEC-2026-12-03-01`) and the aim of under 95% (`DEC-2026-12-05-11`).
 
 ## The timeline, written first
 
@@ -49,7 +49,7 @@ Parts B-D are $3,108B over FY2030-39 as booked ($3,662B before) and $750B in FY2
 - **Long-term care: less than quick, about +0.2.** Net of the states' payment (S05 included) and the bridge's extra year, it saves about $210B over FY2035-39 against the quick $314B. The quick figure phased new users in a straight line; the workforce ceiling serves about two-thirds in the benefit's first year, more than the old schedule's half, so less is saved in 2036-38.
 - **Option 2 on the budgets paid.** The booked path took the 10% lower tiers off every new user, served or not. It now applies to those served; that adds about $10B over the window. Small, and inside the figures above.
 
-**The running total.** Batch 2 was +0.5 over its quick figure, batch 3 −1.7, batch 3b +0.1. Cumulatively the full model is now about 1.1 points below the quick figures. The scenario app (`models/tools/budget/scenario-app/`, its P4 pricer's starting point now without rows 1 and 2, `BOOKED_UNBOOKED_ROWS`) reads **Espen's P4 set at about 97.6%** in FY2056 (97.4% before) and the recommended way on at **about 93.7%** (93.5% before). Inside the stop rule.
+**The running total.** Batch 2 was +0.5 over its quick figure, batch 3 −1.7, batch 3b +0.1. Cumulatively the full model is now about 1.1 points below the quick figures. The scenario app (`models/tools/budget/scenario-app/`, its P4 pricer's starting point now without rows 1 and 2, `BOOKED_UNBOOKED_ROWS`) reads **Espen's P4 set at about 97.7%** in FY2056 (97.4% before; 97.6% with the delays alone) and the recommended way on at **about 93.8%** (93.5% before), the restorations' re-estimates below included. Inside the stop rule.
 
 ## What moves with it
 
@@ -59,6 +59,13 @@ Parts B-D are $3,108B over FY2030-39 as booked ($3,662B before) and $750B in FY2
 - **The delivery model's change calendar** (`MOD-delivery` 0.14.0) follows the dates: the 2035 peak of four major changes on state Medicaid offices splits into one in 2035 and four in 2036, which was the point of `-50`. Its care workforce ramps keep the dates the findings note assessed; re-running them on the new dates is owed (below).
 - **Coverage.** Outlays placed by account: 78.3% / 86.6% / 89.1% in FY2030 / 2035 / 2040 (78.3 / 87.8 / 89.1 before); receipts 95.4 / 96.7 / 97.3, unchanged. FY2035's dip is arithmetic: two placed lines (the long-term care benefit and child care) are smaller that year. No line lost its placement (`DEC-2026-12-06-17`).
 - **Model versions:** household 0.15.0 and delivery 0.14.0, with changelogs.
+
+## The restorations' re-estimates (RF-493, RF-496)
+
+Batch 3 deferred two review findings on the restorations (`models/bookings/restorations.py`, `DEC-2026-12-01-18`) to this batch. Both are re-estimates, booked as their own `re-estimate` row:
+- **RF-496, precision.** The ledger rounded each restoration row to $1B over FY2030-39, so Head Start booked $7.0B, not $7.5B; LIHEAP $3.0B, not $2.7B; TANF $44.0B, not $43.6B; the Social Services Block Grant $3.0B, not $3.4B. `ledger-build.py` now keeps these four rows to $0.1B (`EXACT_ROWS`).
+- **RF-493, growth after FY2040.** TANF's and the block grant's amounts in law are flat, so the gap to their FY2024 real level grows faster than prices. They now carry the gap itself after the window in `fiscal-after.csv` through FY2050 (TANF $13.0B in FY2050, was $8.8B on the CPI), then the CPI.
+- **Together: +0.08 points of FY2056 debt** (115.53% → 115.60%); FY2040 is unchanged.
 
 ## Owed, not done here
 

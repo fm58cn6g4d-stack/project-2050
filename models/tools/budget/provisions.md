@@ -94,7 +94,7 @@ Budget choice 3 (DEC-2026-11-08-05, `ASM-BILL-WINDOW`): plan totals and the D4 t
 | Vehicle | Bills | Window | Over its window ($B) | Ten years after it ($B) | FY2029 unpriced |
 | --- | --- | --- | --- | --- | --- |
 | R1 | 14 | FY2029-2038 | 3432 | 3059 | MOV-29 |
-| R2 | 36 | FY2030-2039 | 4720 | 5835 | none |
+| R2 | 36 | FY2030-2039 | 4720 | 5855 | none |
 | R3 | 5 | FY2031-2040 | 626 | 483 | none |
 | FLOOR | 30 | FY2029-2038, FY2030-2039 | 16050 | 44159 | none |
 | APPROPS | 14 | FY2029-2038, FY2030-2039 | 551 | 851 | none |
@@ -151,8 +151,8 @@ The reconciliation bills, row by row. The Byrd rule bars a reconciliation bill f
 | LAB-8 | R2 | FY2030-2039 | 34.0 | 58.2 |
 | LAB-9 | R2 | FY2030-2039 | 49.0 | 79.6 |
 | NSC-10 | R2 | FY2030-2039 | 70.0 | 110.5 |
-| RST-SSBG | R2 | FY2030-2039 | 3.0 | 5.6 |
-| RST-TANF | R2 | FY2030-2039 | 44.0 | 78.0 |
+| RST-SSBG | R2 | FY2030-2039 | 3.4 | 8.2 |
+| RST-TANF | R2 | FY2030-2039 | 43.6 | 95.7 |
 | AI-4 | R3 | FY2031-2040 | 229.5 | 362.0 |
 | CLI-5 | R3 | FY2031-2040 | 260.9 | 69.0 |
 | DEM-17 | R3 | FY2031-2040 | 26.2 | 0.0 |

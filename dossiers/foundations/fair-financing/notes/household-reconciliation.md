@@ -20,10 +20,10 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | --- | --- | --- | --- | --- | --- |
 | CLI-5 | OMITTED (bounded) | 0.0 | 281.9 | 0.0 | −0.2 |
 | IMM-1 | OMITTED (bounded) | 0.0 | 179.0 | 0.0 | 28.2 |
-| RST-HS | OMITTED (bounded) | 0.0 | 7.0 | 0.0 | 0.8 |
-| RST-LIHEAP | OMITTED (bounded) | 0.0 | 3.0 | 0.0 | 0.3 |
-| RST-SSBG | OMITTED (bounded) | 0.0 | 3.0 | 0.0 | 0.5 |
-| RST-TANF | OMITTED (bounded) | 0.0 | 44.0 | 0.0 | 7.0 |
+| RST-HS | OMITTED (bounded) | 0.0 | 7.5 | 0.0 | 0.8 |
+| RST-LIHEAP | OMITTED (bounded) | 0.0 | 2.7 | 0.0 | 0.3 |
+| RST-SSBG | OMITTED (bounded) | 0.0 | 3.4 | 0.0 | 0.6 |
+| RST-TANF | OMITTED (bounded) | 0.0 | 43.6 | 0.0 | 7.0 |
 | Settlement S20: The VAT's price step: outlays indexed to prices (Social Security, other indexed mandatory spending, the plan's CPI rows) rise once by the 2.88% rate | OMITTED (bounded) | 0.0 | 488.2 | 0.0 | 120.1 |
 | AI-4 | D3 | 0.0 | 200.0 | 0.0 | 29.5 |
 | C1 | D3 | 1,156.4 | 0.0 | — | 0.0 |

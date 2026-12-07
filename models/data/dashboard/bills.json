@@ -2952,7 +2952,7 @@
   "cost_mid": 0.0075,
   "cost_hi": 0.0075,
   "own_revenue": 0,
-  "net_mid": 0.007,
+  "net_mid": 0.0075,
   "basis": "estimate",
   "basis_note": "Queued bookings (DEC-2026-12-01-18, FY2024 base DEC-2026-12-01-15): FY2024's budget authority, $12.92B in FY2026 dollars, restored in real terms from FY2030; the gap to CBO's February 2026 account baseline; zero where the baseline is higher",
   "floor_days": 0,
@@ -2965,9 +2965,9 @@
   "own_rev_hi": 0,
   "own_rev_channel": "",
   "gf_rule": "all",
-  "gf_lo": 0.007,
-  "gf_mid": 0.007,
-  "gf_hi": 0.007
+  "gf_lo": 0.0075,
+  "gf_mid": 0.0075,
+  "gf_hi": 0.0075
  },
  {
   "id": "RST-LIHEAP",
@@ -2982,7 +2982,7 @@
   "cost_mid": 0.0027,
   "cost_hi": 0.0027,
   "own_revenue": 0,
-  "net_mid": 0.003,
+  "net_mid": 0.0027,
   "basis": "estimate",
   "basis_note": "Queued bookings (DEC-2026-12-01-18, FY2024 base DEC-2026-12-01-15): FY2024's budget authority, $4.35B in FY2026 dollars, restored in real terms from FY2030; the gap to CBO's February 2026 account baseline; zero where the baseline is higher",
   "floor_days": 0,
@@ -2995,9 +2995,9 @@
   "own_rev_hi": 0,
   "own_rev_channel": "",
   "gf_rule": "all",
-  "gf_lo": 0.003,
-  "gf_mid": 0.003,
-  "gf_hi": 0.003
+  "gf_lo": 0.0027,
+  "gf_mid": 0.0027,
+  "gf_hi": 0.0027
  },
  {
   "id": "RST-TANF",
@@ -3012,7 +3012,7 @@
   "cost_mid": 0.0436,
   "cost_hi": 0.0436,
   "own_revenue": 0,
-  "net_mid": 0.044,
+  "net_mid": 0.0436,
   "basis": "estimate",
   "basis_note": "Queued bookings (DEC-2026-12-01-18, FY2024 base DEC-2026-12-01-15): FY2024's budget authority, $17.66B in FY2026 dollars, restored in real terms from FY2030; the gap to CBO's February 2026 account baseline; zero where the baseline is higher",
   "floor_days": 0,
@@ -3025,9 +3025,9 @@
   "own_rev_hi": 0,
   "own_rev_channel": "",
   "gf_rule": "all",
-  "gf_lo": 0.044,
-  "gf_mid": 0.044,
-  "gf_hi": 0.044
+  "gf_lo": 0.0436,
+  "gf_mid": 0.0436,
+  "gf_hi": 0.0436
  },
  {
   "id": "RST-SSBG",
@@ -3042,7 +3042,7 @@
   "cost_mid": 0.0034,
   "cost_hi": 0.0034,
   "own_revenue": 0,
-  "net_mid": 0.003,
+  "net_mid": 0.0034,
   "basis": "estimate",
   "basis_note": "Queued bookings (DEC-2026-12-01-18, FY2024 base DEC-2026-12-01-15): FY2024's budget authority, $1.69B in FY2026 dollars, restored in real terms from FY2030; the gap to CBO's February 2026 account baseline; zero where the baseline is higher",
   "floor_days": 0,
@@ -3055,8 +3055,8 @@
   "own_rev_hi": 0,
   "own_rev_channel": "",
   "gf_rule": "all",
-  "gf_lo": 0.003,
-  "gf_mid": 0.003,
-  "gf_hi": 0.003
+  "gf_lo": 0.0034,
+  "gf_mid": 0.0034,
+  "gf_hi": 0.0034
  }
 ]
