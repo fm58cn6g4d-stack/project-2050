@@ -251,9 +251,12 @@ ADDED = [
     ('HOU2c', 'Housing stage 2 capped, not a right (settlement S11)', 'benefit', 'housing', None,
      'Settlement S11: Housing stage 2 (HOU-4D.01) a capped program, not a right, shaped on enrollment', 'Negative: fewer awards'),
     ('LTCs', 'The states\' long-term care payment at 90% (S05): the state relief D3\'s H9 implies, returned', 'benefit',
-     'state_tax', None, 'Settlement S05: The states\' long-term care payment at 100% (HLT-9.09)',
+     'state_tax', None, ['Settlement S05: The states\' long-term care payment at 90% (HLT-9.09)',
+                         'Settlement S22: Holdout states: federal long-term care for residents outside Medicaid, with '
+                         'no state payment (5% of the payment at 90%)'],
      'H9 is the federal net cost of HLT-9, which nets the states\' payment at 50%: the other half of their former '
-     'spending was relief to state budgets. S05 returns it to the Treasury. Care does not change; state budgets '
+     'spending was relief to state budgets. S05 returns it to the Treasury, less the 10% the states keep '
+     '(DEC-2026-12-04-09) and less the holdout states\' part, S22, which is not returned (DEC-2026-12-04-12). Care does not change; state budgets '
      'lose the relief, so it is keyed on state income taxes paid (CPS, measured)'),
     ('PH3', 'Clean-energy credits held in FY2038-39 (PH-3, S17): the household 30%', 'benefit', 'hh_clean', None,
      'Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39',

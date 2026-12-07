@@ -150,7 +150,7 @@ HCH,revenue,0,0,0,0,0,0,0,0,0,0,1,the health contributions and the taxes folded 
 Settlement S01: GX narrowed: no second haircut on H1b's folded half,revenue,0,0,0,0,0,0,0,0,0,0,1,the health contributions and the taxes folded into them: they take the place of premiums households and employers pay today
 Settlement S02: HCA re-derived at $70B in FY2040,revenue,0,0,0,0,0,0,0,0,0,0,1,the health contributions and the taxes folded into them: they take the place of premiums households and employers pay today
 Settlement S05: The states' long-term care payment at 90% (HLT-9.09),outlay,0,0,0,0,0,1,0,0,0,0,0,states pay the federal plan what they spend on long-term care today: it replaces state spending
-Settlement S22: Holdout states: federal long-term care for residents outside Medicaid, with no state payment (5% of the payment at 90%),outlay,0,0,0,0,0,1,0,0,0,0,0,a state payment not collected: the mirror of S05
+"Settlement S22: Holdout states: federal long-term care for residents outside Medicaid, with no state payment (5% of the payment at 90%)",outlay,0,0,0,0,0,1,0,0,0,0,0,a state payment not collected: the mirror of S05
 Settlement S06: The health contribution's base rate R raised from 2.25% from 2035,revenue,0,0,0,0,0,0,0,0,0,0,1,the health contributions and the taxes folded into them: they take the place of premiums households and employers pay today
 "Settlement S15: A broad VAT at 2.88% from FY2035 (two-year phase-in), net of the income and payroll offset",revenue,0,0,0,0,0,0,0,0,0,1,0,a broad consumption tax
 "Settlement S16: The VAT rebate, $150 an adult a point (2040 dollars), phased out over $60-80K / $120-160K of AGI (G30)",outlay,1,0,0,0,0,0,0,0,0,0,0,payments to households
