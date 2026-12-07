@@ -119,11 +119,15 @@ def trims(ids, hold=()):
 BOOKED_CORRECTIONS = ('C1', 'C2', 'C3', 'C4', 'C5', 'C7')
 CORRECTIONS = {k: v for k, v in CORRECTIONS.items() if k not in BOOKED_CORRECTIONS}
 # The same for the unbooked list's rows as stage 2 books them (notes/r07-r17-unbooked.md): rows 1 and 2, the child care
-# and long-term care delays (DEC-2026-12-04-15, -16, -50), in batch 3b. Their quick-estimate arguments leave the starting
+# and long-term care delays (DEC-2026-12-04-15, -16, -50), in batch 3b; rows 5 and 6, the states keeping 10% and the
+# holdout states' long-term care (DEC-2026-12-04-09, -12), in batch 4. Their quick-estimate arguments leave the starting
 # point; the booked path carries them from the full model. The scenario app reads UNBOOKED from here.
 BOOKED_UNBOOKED_ROWS = {
     1: ['once:2032:-27.8', 'once:2033:-49.6', 'once:2034:-52.8', 'once:2035:-41.6', 'once:2036:-28.5', 'once:2037:-13.3'],
     2: ['once:2035:-95.7', 'once:2036:-81.9', 'once:2037:-75.3', 'once:2038:-50.5', 'once:2039:-10.3'],
+    5: ['yearly:2031:0.016', 'yearly:2032:0.010', 'yearly:2033:0.010', 'yearly:2034:0.039', 'yearly:2035:0.039',
+        'yearly:2037:0.014', 'yearly:2040:0.014', 'yearly:2045:0.012', 'yearly:2050:0.009'],
+    6: ['yearly:2036:0.025'],
 }
 for _row in BOOKED_UNBOOKED_ROWS.values():
     for _arg in _row:

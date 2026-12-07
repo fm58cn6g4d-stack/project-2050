@@ -188,6 +188,20 @@ def opt_ltc_state_share(ctx, share=1.0):
                 d3=[('absent', "a state payment: D3 counts federal rows only, so households' benefits (H9) do not move")])
 
 
+def opt_ltc_holdout_gap(ctx, holdout=0.05, share=0.9):
+    """The holdout states' long-term care gap (DEC-2026-12-04-12, option (a): priced as a gap). Under hook (d)
+    (DEC-2026-12-04-09) a state that has not joined pays nothing, while its residents outside Medicaid still get the
+    federal long-term care benefit. Sized as the holdout states' part (`holdout`) of the payment they would have made at
+    `share` of their long-term care spending: the decision's bound, about $53B in FY2040, is 20% x 90% x the $296B
+    full-rate payment; the central case is 5% (notes/r07-r17-unbooked.md, row 6). It follows HLT-9.09's states-payment
+    line, so it starts with the transfer (FY2036) and grows with it. A cost: positive."""
+    sp = ctx.component('HLT-9', 'states-payment')     # negative: the 50% payment, an offsetting receipt
+    p = scaled(sp, -2 * share * holdout)
+    return dict(label="Holdout states' long-term care, %.0f%% of the payment unpaid" % (100 * holdout),
+                adjust={"LTC holdout gap at %.0f%%" % (100 * holdout): p},
+                d3=[('absent', "a state payment not collected: D3 counts federal rows only, and households' benefits (H9) do not move")])
+
+
 def opt_hi_grant_ended(ctx):
     """A proposed accounting correction (for G5 to check, G7 to book): the recovery budget's general-fund grant to
     Medicare's HI fund, 0.35 points of HI payroll phased in from 2035 (`recovery-budget/assumptions.json` `hi`, "not an

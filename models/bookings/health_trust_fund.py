@@ -43,7 +43,7 @@ OTHER_SOURCES = ['HEC', 'HEX', 'HX', 'HS1', 'HS2', 'Settlement S04', 'HS3', 'HS4
                  'HI H1a and Part A HLT-6 share']
 HEALTH_SPENDING = ['HLT-1', 'HLT-2', 'HLT-4', 'HLT-6', 'HLT-7', 'HLT-8', 'Settlement S19']   # S19: the narrow C2 credit (DEC-2026-12-01-07)
 CARE_SPENDING = ['HLT-9', 'HLT-10', 'HLT-11']
-CARE_SOURCES = ['Settlement S05']
+CARE_SOURCES = ['Settlement S05', 'Settlement S22']   # S22: the holdout states' gap (DEC-2026-12-04-12), a payment not collected
 
 
 def lines_of(case):

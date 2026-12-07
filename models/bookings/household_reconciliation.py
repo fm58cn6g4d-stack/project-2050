@@ -250,7 +250,7 @@ ADDED = [
      'The latest housing change: no D3 row, as booked or capped'),
     ('HOU2c', 'Housing stage 2 capped, not a right (settlement S11)', 'benefit', 'housing', None,
      'Settlement S11: Housing stage 2 (HOU-4D.01) a capped program, not a right, shaped on enrollment', 'Negative: fewer awards'),
-    ('LTCs', 'The states\' long-term care payment at 100% (S05): the state relief D3\'s H9 implies, returned', 'benefit',
+    ('LTCs', 'The states\' long-term care payment at 90% (S05): the state relief D3\'s H9 implies, returned', 'benefit',
      'state_tax', None, 'Settlement S05: The states\' long-term care payment at 100% (HLT-9.09)',
      'H9 is the federal net cost of HLT-9, which nets the states\' payment at 50%: the other half of their former '
      'spending was relief to state budgets. S05 returns it to the Treasury. Care does not change; state budgets '

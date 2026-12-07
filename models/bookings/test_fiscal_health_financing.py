@@ -124,11 +124,14 @@ class HealthFinancingBooking(unittest.TestCase):
         lo, mid, hi = self.b["ledger"]["HLT-7"]
         self.assertGreater(hi - mid, -sum(d2[y] for y in W) / 1000)
 
-    def test_states_at_100_percent(self):
+    def test_states_at_90_percent(self):
+        # DEC-2026-12-04-09: the states keep 10%, so they pay 90% of health_cost_review's $465.6B in FY2040 (100% before
+        # R07-R17 stage 2 batch 4)
+        self.assertEqual(HB.STATES_SHARE, 0.9)
         st = self.b["hlt7_fy"]["states-payment"]
-        g40 = st[2040] / -(self.cor["state_former_full"] - self.cor["states_netted_full"])
+        g40 = st[2040] / -(HB.STATES_SHARE * self.cor["state_former_full"] - self.cor["states_netted_full"])
         total = -st[2040] + self.cor["states_netted_full"] * g40
-        self.assertAlmostEqual(total, 465.6, delta=2)                     # health_cost_review's states, FY2040
+        self.assertAlmostEqual(total, 0.9 * 465.6, delta=2)               # 90% of health_cost_review's states, FY2040
         self.assertEqual(st[2030], 0)
         self.assertTrue(all(st[y] < 0 for y in range(2031, 2041)))
 

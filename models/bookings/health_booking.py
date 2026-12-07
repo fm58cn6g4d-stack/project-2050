@@ -41,7 +41,7 @@ The health financing booking (stage E's financing checkpoint, DEC-2026-11-15-05 
 health-cost-review.md part 5; test_fiscal_health_financing.py):
 - HLT-7's spending line on the corrected path (corrected()): each year's coverage groups from health_cost_review.rebuild()
   with the cost review's nine corrections, Medicare and Medicaid rebased to CBO (the seam, DEC-2026-11-15-28);
-  components for D1 (admin-4pct), D5 (drug-prices), D2 (national-budget, from FY2037), the states at 100%
+  components for D1 (admin-4pct), D5 (drug-prices), D2 (national-budget, from FY2037), the states at 90% (`DEC-2026-12-04-09`; 100% before batch 4)
   (states-payment) and the worker transition credit (worker-credit, from FY2035);
 - package E's revenue rows with the unified household contribution (financing()): HCU, the fold-in's HCW, HCA, HCP and
   HCH, the employer contribution HEC with HEX (the tax it takes from HX), and the five new streams HS1 to HS4 and H1a.
@@ -371,7 +371,8 @@ WAVE_STEPS = {2031: 0.6, 2032: 0.6, 2033: 1.0, 2034: 1.4}
 NEW_HLT7 = ("admin-4pct", "drug-prices", "national-budget", "states-payment", "worker-credit")
 D1_ADMIN, D5_DRUGS = 0.04, 0.25           # DEC-2026-11-15-07, -06
 D2_EXTRA, D2_START = 0.01, 2037           # DEC-2026-11-15-08
-STATES_SHARE = 1.0                        # DEC-2026-11-15-25: 100% of former Medicaid spending, on the rebased base
+STATES_SHARE = 0.9                        # DEC-2026-11-15-25 at 100% of former Medicaid spending, on the rebased base;
+                                          # DEC-2026-12-04-09: the states keep 10% (hook (d)), so 90% (stage 2 batch 4)
 UNIFIED = dict(R=2.25, S_BASE=5.0, lo=1.38, hi=2.5, form="linear")   # DEC-2026-11-15-11 to -13; S = 5 + H1b's points
 ENDPOINT = {y: (0.0 if y < 2035 else (0.75 if y == 2035 else 1.0)) for y in FY}   # calendar 2035 on fiscal years
 # The package's revenue rows ($B a year, a gain positive): (id, the cost review's FY2040 figure's key, category, growth
@@ -402,7 +403,7 @@ def corrected():
     (CORRECTED) and Medicare rebased to CBO (health_financing.coverage(True)), in place of health_path.groups(). rebuild()
     at its DEFAULT options reproduces groups() exactly (check_reproduces()), so the corrections are the only change.
     Then D1 and D5 on the same path, each its own component; D2 on the gross cost from FY2037; and the states' payment
-    from 50% (what the path nets) to 100% of their former spending on the rebased base, CHIP's included ($ billion by
+    from 50% (what the path nets) to STATES_SHARE (90%, DEC-2026-12-04-09) of their former spending on the rebased base, CHIP's included ($ billion by
     fiscal year; a cost positive)."""
     if "corrected" in _CACHE:
         return _CACHE["corrected"]
@@ -430,7 +431,7 @@ def corrected():
         HP.groups = orig
     tot = {k: {y: s[y]["total"] for y in FY} for k, s in series.items()}
     r0 = reb["errors"][HP.TARGET]
-    # the states: the path nets sp_state_moe (50%) of Medicaid's state part outside long-term care; at 100% they pay all
+    # the states: the path nets sp_state_moe (50%) of Medicaid's state part outside long-term care; at STATES_SHARE (90%) they pay 90%
     # of their former spending for the people who move, CHIP's state part included (health_cost_review's states, $466B)
     netted = r0["state_moe_booked"] - I["sp_retained_other"]
     extra_full = STATES_SHARE * r0["state_former"] - netted
