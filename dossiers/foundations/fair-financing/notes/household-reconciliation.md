@@ -79,7 +79,7 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | HLT-2 | D3 | 0.0 | 399.0 | 0.0 | 0.0 |
 | HLT-4 | D3 | 0.0 | 466.0 | 0.0 | 21.1 |
 | HLT-6 | D3 | 0.0 | −328.0 | 0.0 | 0.0 |
-| HLT-7 | D3 | 0.0 | 19,187.3 | 0.0 | 3,578.7 |
+| HLT-7 | D3 | 0.0 | 19,187.0 | 0.0 | 3,578.6 |
 | HLT-9 | D3 | 0.0 | 1,362.0 | 0.0 | 444.2 |
 | HOU-1 | D3 | 0.0 | 688.0 | 0.0 | 80.0 |
 | HS1 | D3 | 492.0 | 0.0 | 60.0 | 0.0 |
@@ -239,7 +239,7 @@ Where D3 / booked is off by more than 5%:
 - **Social Security taxes:** the booked line also carries tax on former premiums (HX-SS) and the integrated solve's other parts; D3 has O1, O2 and the SS-7.01 fallback (SSF).
 - **Paid leave:** D3's P1 and F3 are the ledger's $0.9T; LVc and LVb carry the rest of what the leave fund books. The booked amounts here are the contributions gross of their 12.5% income-tax offset and the benefits without the fund's administration ($43B over FY2030-39).
 - **IRS enforcement:** G8 is before the yield allowance and the hiring lag; IRSa carries them.
-- **Single plan (HLT-7):** not comparable by construction. The booked line is the plan's federal outlay (19,187.3 over the decade); D3 counts what households and employers stop paying and the credit. Its household record is health's take-home test, not this row.
+- **Single plan (HLT-7):** not comparable by construction. The booked line is the plan's federal outlay (19,187.0 over the decade); D3 counts what households and employers stop paying and the credit. Its household record is health's take-home test, not this row.
 - **HLT-2** is booked net; D3 counts it gross with the Part B premium as a cost (H2 less PB).
 - **Clean-energy credits:** E1h is 30% of CLI-1 before PH-3's FY2038-39 hold; PH3 carries the hold.
 
@@ -281,10 +281,10 @@ Bounded, not keyed:
 
 | | Q1 | Q2 | Q3 | Q4 | Q5 | Top 1% |
 | --- | --- | --- | --- | --- | --- | --- |
-| Q-G without them | +$14,073 | +$12,283 | +$10,473 | +$4,723 | −$66,616 | −$924,243 |
+| Q-G without them | +$14,075 | +$12,299 | +$10,519 | +$4,822 | −$66,297 | −$922,903 |
 | The E rows | +$515 | +$315 | +$10 | −$397 | −$1,120 | +$2,021 |
 | The minimum wage (MW less MWc) | +$419 | +$168 | −$29 | −$217 | −$811 | −$5,895 |
-| **Q-G as booked now** | **+$15,007** | **+$12,766** | **+$10,453** | **+$4,109** | **−$68,547** | **−$928,117** |
+| **Q-G as booked now** | **+$15,009** | **+$12,782** | **+$10,499** | **+$4,208** | **−$68,228** | **−$926,777** |
 
 | E row, $ a household a year (FY2030-39) | Q1 | Q2 | Q3 | Q4 | Q5 | Top 1% |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -355,7 +355,7 @@ Who gains and who pays for LAB-4.01's steps ($9.50 in January 2030 to $17.00 in 
 
 ## 4. What it means
 
-- **Every fifth below the top comes out ahead over FY2030-39** with every booked line counted: Q1 +$15,007, Q2 +$12,766, Q3 +$10,453, Q4 +$4,109 a household a year (without the E rows and the minimum wage: +$14,073, +$12,283, +$10,473, +$4,723).
+- **Every fifth below the top comes out ahead over FY2030-39** with every booked line counted: Q1 +$15,009, Q2 +$12,782, Q3 +$10,499, Q4 +$4,208 a household a year (without the E rows and the minimum wage: +$14,075, +$12,299, +$10,519, +$4,822).
 - **The SS-7.01 fallback is the E row reaching the middle most broadly**, a payroll rate booked from 2037: $112B over FY2030-39 and $79B in FY2040 (−$720 a Q4 household), rising to a full point of payroll, about $247B, in FY2046. D3 and the take-home test now count it.
 - **The states' long-term care payment (S05) is the largest E row.** Care does not change: S05 changes who pays. But D3's H9 is HLT-9's federal net cost, which nets the states' payment at 50%, so it implies relief to state budgets on the other half; S05 returns that to the Treasury. Keyed on state income taxes paid (the reading D3 now takes: the states raise the payment from their own taxpayers): −$5 a Q1 household and −$243 a Q4 household a year over FY2030-39 (−$16 and −$713 in FY2040). Read as a change of payer only, with no household effect at all, the row would be zero and the fifths that much higher.
 - **Housing stage 2, the latest housing change, nets to +$236 a Q1 household a year over FY2030-39** (+$646 in FY2040) after the S11 cap; D3 now carries it (HOU2, HOU2c).

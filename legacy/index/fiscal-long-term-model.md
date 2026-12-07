@@ -78,7 +78,7 @@ All program scenarios include every program row (with MOV-31 and DEM-3, which th
 | DEC-DYN | Decided, with CBO-style dynamic feedback (the ledger's dynamic rows: about -$0.26T over FY2030-39, a net revenue loss) | 4.77 | -0.69 | 112.1 | 129.0 | 149.7 | 196.8 | 7.8 | 3.05 |
 | DEC-R1 | Decided, with interest rates 1 point higher from 2030, phased in as debt rolls over | 4.43 | -1.30 | 114.6 | 135.9 | 164.0 | 231.0 | 11.2 | 3.68 |
 | BASE-R1 | Baseline with interest rates 1 point higher from 2030, phased in as debt rolls over | — | — | 121.4 | 138.4 | 162.0 | 217.4 | 10.6 | 3.28 |
-| DEC+TRIMS | Decided plus the five trims declined in Decision Brief 2 (reference only) | 3.74 | -1.91 | 111.2 | 126.6 | 146.0 | 190.3 | 7.5 | 2.83 |
+| DEC+TRIMS | Decided plus the five trims declined in Decision Brief 2 (reference only) | 3.74 | -1.91 | 111.2 | 126.6 | 146.0 | 190.3 | 7.5 | 2.82 |
 | DEC-CAUT | Decided, at the cautious end: every bill at its ledger high cost and every base revenue row at its low yield (disclosure, not a test) | 19.46 | 16.38 | 122.7 | 161.7 | 212.1 | 319.9 | 12.6 | 7.24 |
 | DEC+FY29 | Decided, with the priced FY2029 line on the debt path (disclosure; FY2029 rows still unpriced are listed) | 4.43 | -1.05 | 112.1 | 128.4 | 148.4 | 193.8 | 7.7 | 2.94 |
 
@@ -92,7 +92,7 @@ All program scenarios include every program row (with MOV-31 and DEM-3, which th
 | 2031 | -199 | -0.51 | -0.86 | -618 | -33 | -3.06 | 4.4 | 108.4 | 111.5 |
 | 2032 | -90 | -0.22 | -1.08 | -525 | -56 | -4.39 | 4.8 | 109.2 | 113.6 |
 | 2033 | -18 | -0.04 | -1.13 | -471 | -78 | -5.54 | 5.6 | 110.7 | 116.2 |
-| 2034 | 3 | 0.01 | -1.12 | -466 | -100 | -6.65 | 5.4 | 111.9 | 118.6 |
+| 2034 | 3 | 0.01 | -1.13 | -466 | -100 | -6.65 | 5.4 | 111.9 | 118.6 |
 | 2035 | 558 | 1.24 | 0.14 | 72 | -112 | -6.49 | 6.3 | 114.1 | 120.5 |
 | 2036 | 983 | 2.10 | 2.28 | 478 | -106 | -5.46 | 7.7 | 117.5 | 123.0 |
 | 2037 | 1,070 | 2.21 | 4.54 | 547 | -92 | -4.32 | 7.9 | 121.0 | 125.4 |
@@ -102,9 +102,9 @@ All program scenarios include every program row (with MOV-31 and DEM-3, which th
 | 2042 | 1,026 | 1.76 | 14.59 | 425 | -5 | 0.15 | 8.2 | 137.9 | 137.8 |
 | 2045 | 1,127 | 1.73 | 20.10 | 486 | 53 | 2.42 | 8.6 | 148.2 | 145.8 |
 | 2048 | 1,250 | 1.73 | 25.71 | 568 | 128 | 4.81 | 9.2 | 159.2 | 154.4 |
-| 2050 | 1,376 | 1.77 | 29.59 | 666 | 191 | 6.57 | 9.6 | 167.0 | 160.5 |
+| 2050 | 1,375 | 1.77 | 29.58 | 666 | 191 | 6.57 | 9.6 | 167.0 | 160.5 |
 | 2053 | 1,639 | 1.90 | 35.86 | 886 | 317 | 9.69 | 10.3 | 179.8 | 170.1 |
-| 2056 | 1,924 | 2.01 | 42.62 | 1,126 | 489 | 13.35 | 11.1 | 193.6 | 180.2 |
+| 2056 | 1,924 | 2.01 | 42.62 | 1,126 | 489 | 13.34 | 11.1 | 193.6 | 180.2 |
 
 The general fund's 2030-35 deficits are mostly CAP-7S's rebuild surge and Moving America's capital lines, which the envelope holds; from 2040 the general fund runs a surplus. "GF-attributable debt" is reported for information: under the decided rule it is not a guardrail.
 

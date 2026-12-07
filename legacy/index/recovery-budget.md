@@ -13,11 +13,11 @@
 | mixed_all_debt_rate_plus1 | 124.7% | 149.8% | 6.83% | False | 4.23 |
 | mixed_no_macro_translation | 117.1% | 118.8% | 4.17% | False | — |
 | mixed_leave_admin_high | 117.4% | 120.1% | 4.31% | False | — |
-| mixed_ssa_medicare_all_hi | 117.3% | 119.8% | 4.29% | False | — |
+| mixed_ssa_medicare_all_hi | 117.3% | 119.8% | 4.28% | False | — |
 | mixed_ssa_medicare_all_smi | 117.3% | 119.8% | 4.28% | False | — |
 | mixed_reserve_corridor | 117.3% | 119.8% | 4.28% | False | — |
 | mixed_corridor_downside | 122.3% | 135.8% | 5.54% | False | — |
-| mixed_legacy_education_floor | 117.3% | 120.0% | 4.30% | False | — |
+| mixed_legacy_education_floor | 117.3% | 119.9% | 4.29% | False | — |
 | mixed_larger_credit | 130.6% | 169.7% | 8.50% | False | — |
 
 The last column is the total broad-tier rate required under this static tax-yield proxy, replacing the proposed two-point broad tier, with the high tier unchanged. It is not a tax score.
@@ -39,8 +39,8 @@ The last column is the total broad-tier rate required under this static tax-yiel
 | 2030 | 6534 | 7364 | 7381 | 9584 | 1456 | 2203 | 109.4% |
 | 2035 | 7898 | 8732 | 12711 | 14808 | 1931 | 2097 | 112.1% |
 | 2039 | 9294 | 10409 | 15525 | 18338 | 2362 | 2813 | 117.3% |
-| 2045 | 11831 | 13205 | 20264 | 23057 | 3045 | 2793 | 118.5% |
-| 2056 | 17910 | 20097 | 30709 | 34809 | 4563 | 4100 | 119.8% |
+| 2045 | 11831 | 13205 | 20264 | 23057 | 3045 | 2792 | 118.5% |
+| 2056 | 17910 | 20097 | 30709 | 34809 | 4562 | 4100 | 119.8% |
 
 Totals above are $B, not $T. The audit CSV exposes every increment and matched gross-up. Internal fund grants do not appear as new external resources.
 

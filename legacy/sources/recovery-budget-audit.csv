@@ -109,7 +109,7 @@ mixed,2031,HLT-1E,0,19.855,19.855
 mixed,2031,HLT-2,0,40.5,40.5
 mixed,2031,HLT-4,0,51.828,51.828
 mixed,2031,HLT-6,0,-57.22,-57.22
-mixed,2031,HLT-7,0,366.649,366.649
+mixed,2031,HLT-7,0,366.642,366.642
 mixed,2031,HLT-8,0,0.369,0.369
 mixed,2031,HLT-11,0,1.113,1.113
 mixed,2031,FAM-1,0,155.426,155.426
@@ -228,7 +228,7 @@ mixed,2031,"participation (LAB-10, paid on-ramps)",0,5.016838999005365,5.0168389
 mixed,2032,HLT-2,0,78.0,78.0
 mixed,2032,HLT-4,0,72.636,72.636
 mixed,2032,HLT-6,0,-70.136,-70.136
-mixed,2032,HLT-7,0,532.76,532.76
+mixed,2032,HLT-7,0,532.752,532.752
 mixed,2032,HLT-8,0,0.377,0.377
 mixed,2032,HLT-11,0,1.49,1.49
 mixed,2032,FAM-1,0,158.938,158.938
@@ -349,7 +349,7 @@ mixed,2032,"participation (LAB-10, paid on-ramps)",0,7.809049435113141,7.8090494
 mixed,2033,HLT-2,0,113.0,113.0
 mixed,2033,HLT-4,0,72.729,72.729
 mixed,2033,HLT-6,0,-75.542,-75.542
-mixed,2033,HLT-7,0,975.865,975.865
+mixed,2033,HLT-7,0,975.849,975.849
 mixed,2033,HLT-8,0,0.386,0.386
 mixed,2033,HLT-11,0,1.49,1.49
 mixed,2033,FAM-1,0,162.537,162.537
@@ -473,7 +473,7 @@ mixed,2033,New indexed income contributions,68.81617351381303,0,-68.816173513813
 mixed,2034,HLT-2,0,133.25,133.25
 mixed,2034,HLT-4,0,71.559,71.559
 mixed,2034,HLT-6,0,-81.399,-81.399
-mixed,2034,HLT-7,0,1570.572,1570.572
+mixed,2034,HLT-7,0,1570.547,1570.547
 mixed,2034,HLT-8,0,0.395,0.395
 mixed,2034,HLT-11,0,1.49,1.49
 mixed,2034,FAM-1,0,166.227,166.227
@@ -595,7 +595,7 @@ mixed,2034,New indexed income contributions,142.82666666666668,0,-142.8266666666
 mixed,2035,HLT-2,0,34.25,34.25
 mixed,2035,HLT-4,0,70.232,70.232
 mixed,2035,HLT-6,0,-20.725,-20.725
-mixed,2035,HLT-7,0,2668.171,2668.171
+mixed,2035,HLT-7,0,2668.13,2668.13
 mixed,2035,HLT-8,0,0.404,0.404
 mixed,2035,HLT-11,0,4.848,4.848
 mixed,2035,FAM-1,0,169.977,169.977
@@ -729,7 +729,7 @@ mixed,2035,housing_extra,0,6.938372964442921,6.938372964442921
 mixed,2035,"participation (LAB-10, paid on-ramps)",0,11.636132853271599,11.636132853271599
 mixed,2035,New indexed income contributions,222.33179767276184,0,-222.33179767276184
 mixed,2036,HLT-4,0,30.427,30.427
-mixed,2036,HLT-7,0,3092.759,3092.759
+mixed,2036,HLT-7,0,3092.712,3092.712
 mixed,2036,HLT-8,0,0.413,0.413
 mixed,2036,HLT-9,0,229.419,229.419
 mixed,2036,HLT-10,0,29.186,29.186
@@ -864,7 +864,7 @@ mixed,2036,housing_extra,0,14.40102959254209,14.40102959254209
 mixed,2036,"participation (LAB-10, paid on-ramps)",0,12.075762892934211,12.075762892934211
 mixed,2036,New indexed income contributions,230.73181667062457,0,-230.73181667062457
 mixed,2037,HLT-4,0,18.847,18.847
-mixed,2037,HLT-7,0,3206.382,3206.382
+mixed,2037,HLT-7,0,3206.332,3206.332
 mixed,2037,HLT-8,0,0.422,0.422
 mixed,2037,HLT-9,0,335.374,335.374
 mixed,2037,HLT-10,0,41.943,41.943
@@ -1002,7 +1002,7 @@ mixed,2037,housing_extra,0,22.41585501741388,22.41585501741388
 mixed,2037,"participation (LAB-10, paid on-ramps)",0,12.530981366909218,12.530981366909218
 mixed,2037,New indexed income contributions,239.42968416053193,0,-239.42968416053193
 mixed,2038,HLT-4,0,19.555,19.555
-mixed,2038,HLT-7,0,3330.405,3330.405
+mixed,2038,HLT-7,0,3330.352,3330.352
 mixed,2038,HLT-8,0,0.432,0.432
 mixed,2038,HLT-9,0,378.507,378.507
 mixed,2038,HLT-10,0,46.325,46.325
@@ -1141,7 +1141,7 @@ mixed,2038,housing_extra,0,31.015543748367225,31.015543748367225
 mixed,2038,"participation (LAB-10, paid on-ramps)",0,13.003804689585284,13.003804689585284
 mixed,2038,New indexed income contributions,248.46392780812164,0,-248.46392780812164
 mixed,2039,HLT-4,0,20.299,20.299
-mixed,2039,HLT-7,0,3443.738,3443.738
+mixed,2039,HLT-7,0,3443.683,3443.683
 mixed,2039,HLT-8,0,0.442,0.442
 mixed,2039,HLT-9,0,418.7,418.7
 mixed,2039,HLT-10,0,50.547,50.547
@@ -1280,7 +1280,7 @@ mixed,2039,housing_extra,0,40.22919867723389,40.22919867723389
 mixed,2039,"participation (LAB-10, paid on-ramps)",0,13.49343146550025,13.49343146550025
 mixed,2039,New indexed income contributions,257.81923533602475,0,-257.81923533602475
 mixed,2040,HLT-4,0,21.069,21.069
-mixed,2040,HLT-7,0,3578.703,3578.703
+mixed,2040,HLT-7,0,3578.641,3578.641
 mixed,2040,HLT-8,0,0.452,0.452
 mixed,2040,HLT-9,0,444.231,444.231
 mixed,2040,HLT-10,0,53.712,53.712
@@ -1415,7 +1415,7 @@ mixed,2040,housing_extra,0,39.49390517459657,39.49390517459657
 mixed,2040,"participation (LAB-10, paid on-ramps)",0,14.002963870636675,14.002963870636675
 mixed,2040,New indexed income contributions,267.5548800759915,0,-267.5548800759915
 mixed,2041,HLT-4,0,21.971,21.971
-mixed,2041,HLT-7,0,3749.876,3749.876
+mixed,2041,HLT-7,0,3749.811,3749.811
 mixed,2041,HLT-8,0,0.462,0.462
 mixed,2041,HLT-9,0,469.821,469.821
 mixed,2041,HLT-10,0,56.806,56.806
@@ -1550,7 +1550,7 @@ mixed,2041,housing_extra,0,40.9878592740067,40.9878592740067
 mixed,2041,"participation (LAB-10, paid on-ramps)",0,14.532660419659782,14.532660419659782
 mixed,2041,New indexed income contributions,277.67580147233434,0,-277.67580147233434
 mixed,2042,HLT-4,0,22.904,22.904
-mixed,2042,HLT-7,0,3928.101,3928.101
+mixed,2042,HLT-7,0,3928.033,3928.033
 mixed,2042,HLT-8,0,0.473,0.473
 mixed,2042,HLT-9,0,495.829,495.829
 mixed,2042,HLT-10,0,59.95,59.95
@@ -1684,7 +1684,7 @@ mixed,2042,housing_extra,0,42.52556019916822,42.52556019916822
 mixed,2042,"participation (LAB-10, paid on-ramps)",0,15.077867848595714,15.077867848595714
 mixed,2042,New indexed income contributions,288.0930895274281,0,-288.0930895274281
 mixed,2043,HLT-4,0,23.875,23.875
-mixed,2043,HLT-7,0,4114.519,4114.519
+mixed,2043,HLT-7,0,4114.447,4114.447
 mixed,2043,HLT-8,0,0.484,0.484
 mixed,2043,HLT-9,0,522.331,522.331
 mixed,2043,HLT-10,0,63.155,63.155
@@ -1818,7 +1818,7 @@ mixed,2043,housing_extra,0,44.117944656518986,44.117944656518986
 mixed,2043,"participation (LAB-10, paid on-ramps)",0,15.642463877422685,15.642463877422685
 mixed,2043,New indexed income contributions,298.8808359059606,0,-298.8808359059606
 mixed,2044,HLT-4,0,24.864,24.864
-mixed,2044,HLT-7,0,4309.222,4309.222
+mixed,2044,HLT-7,0,4309.147,4309.147
 mixed,2044,HLT-8,0,0.495,0.495
 mixed,2044,HLT-9,0,549.491,549.491
 mixed,2044,HLT-10,0,66.438,66.438
@@ -1952,7 +1952,7 @@ mixed,2044,housing_extra,0,45.764283532296474,45.764283532296474
 mixed,2044,"participation (LAB-10, paid on-ramps)",0,16.22618999147548,16.22618999147548
 mixed,2044,New indexed income contributions,310.0341011636191,0,-310.0341011636191
 mixed,2045,HLT-4,0,25.864,25.864
-mixed,2045,HLT-7,0,4491.55,4491.55
+mixed,2045,HLT-7,0,4491.472,4491.472
 mixed,2045,HLT-8,0,0.506,0.506
 mixed,2045,HLT-9,0,577.276,577.276
 mixed,2045,HLT-10,0,69.798,69.798
@@ -2086,7 +2086,7 @@ mixed,2045,housing_extra,0,47.45509834758788,47.45509834758788
 mixed,2045,"participation (LAB-10, paid on-ramps)",0,16.825685500106314,16.825685500106314
 mixed,2045,New indexed income contributions,321.488672524341,0,-321.488672524341
 mixed,2046,HLT-4,0,26.891,26.891
-mixed,2046,HLT-7,0,4672.838,4672.838
+mixed,2046,HLT-7,0,4672.756,4672.756
 mixed,2046,HLT-8,0,0.518,0.518
 mixed,2046,HLT-9,0,606.079,606.079
 mixed,2046,HLT-10,0,73.281,73.281
@@ -2220,7 +2220,7 @@ mixed,2046,housing_extra,0,49.18528530605553,49.18528530605553
 mixed,2046,"participation (LAB-10, paid on-ramps)",0,17.439140800658695,17.439140800658695
 mixed,2046,New indexed income contributions,333.20997387793875,0,-333.20997387793875
 mixed,2047,HLT-4,0,27.976,27.976
-mixed,2047,HLT-7,0,4861.071,4861.071
+mixed,2047,HLT-7,0,4860.985,4860.985
 mixed,2047,HLT-8,0,0.53,0.53
 mixed,2047,HLT-9,0,634.981,634.981
 mixed,2047,HLT-10,0,76.775,76.775
@@ -2353,7 +2353,7 @@ mixed,2047,housing_extra,0,50.97015579671243,50.97015579671243
 mixed,2047,"participation (LAB-10, paid on-ramps)",0,18.07198470110211,18.07198470110211
 mixed,2047,New indexed income contributions,345.3017335549751,0,-345.3017335549751
 mixed,2048,HLT-4,0,29.064,29.064
-mixed,2048,HLT-7,0,5056.327,5056.327
+mixed,2048,HLT-7,0,5056.236,5056.236
 mixed,2048,HLT-8,0,0.542,0.542
 mixed,2048,HLT-9,0,665.185,665.185
 mixed,2048,HLT-10,0,80.427,80.427
@@ -2486,7 +2486,7 @@ mixed,2048,housing_extra,0,52.80970981955858,52.80970981955858
 mixed,2048,"participation (LAB-10, paid on-ramps)",0,18.724217201436563,18.724217201436563
 mixed,2048,New indexed income contributions,357.76395155545,0,-357.76395155545
 mixed,2049,HLT-4,0,30.214,30.214
-mixed,2049,HLT-7,0,5259.134,5259.134
+mixed,2049,HLT-7,0,5259.039,5259.039
 mixed,2049,HLT-8,0,0.555,0.555
 mixed,2049,HLT-9,0,696.234,696.234
 mixed,2049,HLT-10,0,84.181,84.181
@@ -2619,7 +2619,7 @@ mixed,2049,housing_extra,0,54.70759294340659,54.70759294340659
 mixed,2049,"participation (LAB-10, paid on-ramps)",0,19.397130874988125,19.397130874988125
 mixed,2049,New indexed income contributions,370.62132510092613,0,-370.62132510092613
 mixed,2050,HLT-4,0,31.389,31.389
-mixed,2050,HLT-7,0,5488.181,5488.181
+mixed,2050,HLT-7,0,5488.082,5488.082
 mixed,2050,HLT-8,0,0.567,0.567
 mixed,2050,HLT-9,0,727.645,727.645
 mixed,2050,HLT-10,0,87.979,87.979
@@ -2751,7 +2751,7 @@ mixed,2050,housing_extra,0,56.66015959944383,56.66015959944383
 mixed,2050,"participation (LAB-10, paid on-ramps)",0,20.089433148430718,20.089433148430718
 mixed,2050,New indexed income contributions,383.8491569698409,0,-383.8491569698409
 mixed,2051,HLT-4,0,32.566,32.566
-mixed,2051,HLT-7,0,5736.122,5736.122
+mixed,2051,HLT-7,0,5736.019,5736.019
 mixed,2051,HLT-8,0,0.58,0.58
 mixed,2051,HLT-9,0,760.553,760.553
 mixed,2051,HLT-10,0,91.958,91.958
@@ -2883,7 +2883,7 @@ mixed,2051,housing_extra,0,58.67105535648294,58.67105535648294
 mixed,2051,"participation (LAB-10, paid on-ramps)",0,20.802416595090417,20.802416595090417
 mixed,2051,New indexed income contributions,397.47214438375687,0,-397.47214438375687
 mixed,2052,HLT-4,0,33.821,33.821
-mixed,2052,HLT-7,0,5986.155,5986.155
+mixed,2052,HLT-7,0,5986.048,5986.048
 mixed,2052,HLT-8,0,0.594,0.594
 mixed,2052,HLT-9,0,793.729,793.729
 mixed,2052,HLT-10,0,95.969,95.969
@@ -3015,7 +3015,7 @@ mixed,2052,housing_extra,0,60.745384010861564,60.745384010861564
 mixed,2052,"participation (LAB-10, paid on-ramps)",0,21.537890817623715,21.537890817623715
 mixed,2052,New indexed income contributions,411.52486345286155,0,-411.52486345286155
 mixed,2053,HLT-4,0,35.095,35.095
-mixed,2053,HLT-7,0,6241.619,6241.619
+mixed,2053,HLT-7,0,6241.507,6241.507
 mixed,2053,HLT-8,0,0.607,0.607
 mixed,2053,HLT-9,0,827.627,827.627
 mixed,2053,HLT-10,0,100.068,100.068
@@ -3147,7 +3147,7 @@ mixed,2053,housing_extra,0,62.8889784726799,62.8889784726799
 mixed,2053,"participation (LAB-10, paid on-ramps)",0,22.297923933352333,22.297923933352333
 mixed,2053,New indexed income contributions,426.0468297316551,0,-426.0468297316551
 mixed,2054,HLT-4,0,36.415,36.415
-mixed,2054,HLT-7,0,6503.633,6503.633
+mixed,2054,HLT-7,0,6503.516,6503.516
 mixed,2054,HLT-8,0,0.621,0.621
 mixed,2054,HLT-9,0,862.392,862.392
 mixed,2054,HLT-10,0,104.271,104.271
@@ -3279,7 +3279,7 @@ mixed,2054,housing_extra,0,65.10402608322552,65.10402608322552
 mixed,2054,"participation (LAB-10, paid on-ramps)",0,23.0832914862719,23.0832914862719
 mixed,2054,New indexed income contributions,441.05286155307533,0,-441.05286155307533
 mixed,2055,HLT-4,0,37.812,37.812
-mixed,2055,HLT-7,0,6781.223,6781.223
+mixed,2055,HLT-7,0,6781.101,6781.101
 mixed,2055,HLT-8,0,0.636,0.636
 mixed,2055,HLT-9,0,899.223,899.223
 mixed,2055,HLT-10,0,108.724,108.724
@@ -3411,7 +3411,7 @@ mixed,2055,housing_extra,0,67.39563063883608,67.39563063883608
 mixed,2055,"participation (LAB-10, paid on-ramps)",0,23.89580307903892,23.89580307903892
 mixed,2055,New indexed income contributions,456.5775350273094,0,-456.5775350273094
 mixed,2056,HLT-4,0,39.233,39.233
-mixed,2056,HLT-7,0,7070.367,7070.367
+mixed,2056,HLT-7,0,7070.24,7070.24
 mixed,2056,HLT-8,0,0.65,0.65
 mixed,2056,HLT-9,0,937.593,937.593
 mixed,2056,HLT-10,0,113.364,113.364
@@ -3652,7 +3652,7 @@ mixed_before_settlement,2031,HLT-1E,0,19.855,19.855
 mixed_before_settlement,2031,HLT-2,0,40.5,40.5
 mixed_before_settlement,2031,HLT-4,0,51.828,51.828
 mixed_before_settlement,2031,HLT-6,0,-57.22,-57.22
-mixed_before_settlement,2031,HLT-7,0,366.649,366.649
+mixed_before_settlement,2031,HLT-7,0,366.642,366.642
 mixed_before_settlement,2031,HLT-8,0,0.369,0.369
 mixed_before_settlement,2031,HLT-11,0,1.113,1.113
 mixed_before_settlement,2031,FAM-1,0,155.426,155.426
@@ -3767,7 +3767,7 @@ mixed_before_settlement,2031,delivery_contingency,0,5.016838999005365,5.01683899
 mixed_before_settlement,2032,HLT-2,0,78.0,78.0
 mixed_before_settlement,2032,HLT-4,0,72.636,72.636
 mixed_before_settlement,2032,HLT-6,0,-70.136,-70.136
-mixed_before_settlement,2032,HLT-7,0,532.76,532.76
+mixed_before_settlement,2032,HLT-7,0,532.752,532.752
 mixed_before_settlement,2032,HLT-8,0,0.377,0.377
 mixed_before_settlement,2032,HLT-11,0,1.49,1.49
 mixed_before_settlement,2032,FAM-1,0,158.938,158.938
@@ -3884,7 +3884,7 @@ mixed_before_settlement,2032,delivery_contingency,0,7.809049435113141,7.80904943
 mixed_before_settlement,2033,HLT-2,0,113.0,113.0
 mixed_before_settlement,2033,HLT-4,0,72.729,72.729
 mixed_before_settlement,2033,HLT-6,0,-75.542,-75.542
-mixed_before_settlement,2033,HLT-7,0,975.865,975.865
+mixed_before_settlement,2033,HLT-7,0,975.849,975.849
 mixed_before_settlement,2033,HLT-8,0,0.386,0.386
 mixed_before_settlement,2033,HLT-11,0,1.49,1.49
 mixed_before_settlement,2033,FAM-1,0,162.537,162.537
@@ -4004,7 +4004,7 @@ mixed_before_settlement,2033,New indexed income contributions,68.81617351381303,
 mixed_before_settlement,2034,HLT-2,0,133.25,133.25
 mixed_before_settlement,2034,HLT-4,0,71.559,71.559
 mixed_before_settlement,2034,HLT-6,0,-81.399,-81.399
-mixed_before_settlement,2034,HLT-7,0,1570.572,1570.572
+mixed_before_settlement,2034,HLT-7,0,1570.547,1570.547
 mixed_before_settlement,2034,HLT-8,0,0.395,0.395
 mixed_before_settlement,2034,HLT-11,0,1.49,1.49
 mixed_before_settlement,2034,FAM-1,0,166.227,166.227
@@ -4122,7 +4122,7 @@ mixed_before_settlement,2034,New indexed income contributions,142.82666666666668
 mixed_before_settlement,2035,HLT-2,0,34.25,34.25
 mixed_before_settlement,2035,HLT-4,0,70.232,70.232
 mixed_before_settlement,2035,HLT-6,0,-20.725,-20.725
-mixed_before_settlement,2035,HLT-7,0,2668.171,2668.171
+mixed_before_settlement,2035,HLT-7,0,2668.13,2668.13
 mixed_before_settlement,2035,HLT-8,0,0.404,0.404
 mixed_before_settlement,2035,HLT-11,0,4.848,4.848
 mixed_before_settlement,2035,FAM-1,0,169.977,169.977
@@ -4244,7 +4244,7 @@ mixed_before_settlement,2035,"participation (LAB-10, paid on-ramps)",0,11.636132
 mixed_before_settlement,2035,delivery_contingency,0,11.636132853271599,11.636132853271599
 mixed_before_settlement,2035,New indexed income contributions,252.28598460343113,0,-252.28598460343113
 mixed_before_settlement,2036,HLT-4,0,30.427,30.427
-mixed_before_settlement,2036,HLT-7,0,3092.759,3092.759
+mixed_before_settlement,2036,HLT-7,0,3092.712,3092.712
 mixed_before_settlement,2036,HLT-8,0,0.413,0.413
 mixed_before_settlement,2036,HLT-9,0,229.419,229.419
 mixed_before_settlement,2036,HLT-10,0,29.186,29.186
@@ -4365,7 +4365,7 @@ mixed_before_settlement,2036,"participation (LAB-10, paid on-ramps)",0,12.075762
 mixed_before_settlement,2036,delivery_contingency,0,12.075762892934211,12.075762892934211
 mixed_before_settlement,2036,New indexed income contributions,292.903616114061,0,-292.903616114061
 mixed_before_settlement,2037,HLT-4,0,18.847,18.847
-mixed_before_settlement,2037,HLT-7,0,3206.382,3206.382
+mixed_before_settlement,2037,HLT-7,0,3206.332,3206.332
 mixed_before_settlement,2037,HLT-8,0,0.422,0.422
 mixed_before_settlement,2037,HLT-9,0,335.374,335.374
 mixed_before_settlement,2037,HLT-10,0,41.943,41.943
@@ -4485,7 +4485,7 @@ mixed_before_settlement,2037,"participation (LAB-10, paid on-ramps)",0,12.530981
 mixed_before_settlement,2037,delivery_contingency,0,12.530981366909218,12.530981366909218
 mixed_before_settlement,2037,New indexed income contributions,336.20290676522194,0,-336.20290676522194
 mixed_before_settlement,2038,HLT-4,0,19.555,19.555
-mixed_before_settlement,2038,HLT-7,0,3330.405,3330.405
+mixed_before_settlement,2038,HLT-7,0,3330.352,3330.352
 mixed_before_settlement,2038,HLT-8,0,0.432,0.432
 mixed_before_settlement,2038,HLT-9,0,378.507,378.507
 mixed_before_settlement,2038,HLT-10,0,46.325,46.325
@@ -4605,7 +4605,7 @@ mixed_before_settlement,2038,"participation (LAB-10, paid on-ramps)",0,13.003804
 mixed_before_settlement,2038,delivery_contingency,0,13.003804689585284,13.003804689585284
 mixed_before_settlement,2038,New indexed income contributions,382.36353221913026,0,-382.36353221913026
 mixed_before_settlement,2039,HLT-4,0,20.299,20.299
-mixed_before_settlement,2039,HLT-7,0,3443.738,3443.738
+mixed_before_settlement,2039,HLT-7,0,3443.683,3443.683
 mixed_before_settlement,2039,HLT-8,0,0.442,0.442
 mixed_before_settlement,2039,HLT-9,0,418.7,418.7
 mixed_before_settlement,2039,HLT-10,0,50.547,50.547
@@ -4725,7 +4725,7 @@ mixed_before_settlement,2039,"participation (LAB-10, paid on-ramps)",0,13.493431
 mixed_before_settlement,2039,delivery_contingency,0,13.49343146550025,13.49343146550025
 mixed_before_settlement,2039,New indexed income contributions,431.49582254520647,0,-431.49582254520647
 mixed_before_settlement,2040,HLT-4,0,21.069,21.069
-mixed_before_settlement,2040,HLT-7,0,3578.703,3578.703
+mixed_before_settlement,2040,HLT-7,0,3578.641,3578.641
 mixed_before_settlement,2040,HLT-8,0,0.452,0.452
 mixed_before_settlement,2040,HLT-9,0,444.231,444.231
 mixed_before_settlement,2040,HLT-10,0,53.712,53.712
@@ -4841,7 +4841,7 @@ mixed_before_settlement,2040,"participation (LAB-10, paid on-ramps)",0,14.002963
 mixed_before_settlement,2040,delivery_contingency,0,14.002963870636675,14.002963870636675
 mixed_before_settlement,2040,New indexed income contributions,483.8367338431708,0,-483.8367338431708
 mixed_before_settlement,2041,HLT-4,0,21.971,21.971
-mixed_before_settlement,2041,HLT-7,0,3749.876,3749.876
+mixed_before_settlement,2041,HLT-7,0,3749.811,3749.811
 mixed_before_settlement,2041,HLT-8,0,0.462,0.462
 mixed_before_settlement,2041,HLT-9,0,469.821,469.821
 mixed_before_settlement,2041,HLT-10,0,56.806,56.806
@@ -4957,7 +4957,7 @@ mixed_before_settlement,2041,"participation (LAB-10, paid on-ramps)",0,14.532660
 mixed_before_settlement,2041,delivery_contingency,0,14.532660419659782,14.532660419659782
 mixed_before_settlement,2041,New indexed income contributions,539.5495894478861,0,-539.5495894478861
 mixed_before_settlement,2042,HLT-4,0,22.904,22.904
-mixed_before_settlement,2042,HLT-7,0,3928.101,3928.101
+mixed_before_settlement,2042,HLT-7,0,3928.033,3928.033
 mixed_before_settlement,2042,HLT-8,0,0.473,0.473
 mixed_before_settlement,2042,HLT-9,0,495.829,495.829
 mixed_before_settlement,2042,HLT-10,0,59.95,59.95
@@ -5072,7 +5072,7 @@ mixed_before_settlement,2042,"participation (LAB-10, paid on-ramps)",0,15.077867
 mixed_before_settlement,2042,delivery_contingency,0,15.077867848595714,15.077867848595714
 mixed_before_settlement,2042,New indexed income contributions,598.6053724295822,0,-598.6053724295822
 mixed_before_settlement,2043,HLT-4,0,23.875,23.875
-mixed_before_settlement,2043,HLT-7,0,4114.519,4114.519
+mixed_before_settlement,2043,HLT-7,0,4114.447,4114.447
 mixed_before_settlement,2043,HLT-8,0,0.484,0.484
 mixed_before_settlement,2043,HLT-9,0,522.331,522.331
 mixed_before_settlement,2043,HLT-10,0,63.155,63.155
@@ -5187,7 +5187,7 @@ mixed_before_settlement,2043,"participation (LAB-10, paid on-ramps)",0,15.642463
 mixed_before_settlement,2043,delivery_contingency,0,15.642463877422685,15.642463877422685
 mixed_before_settlement,2043,New indexed income contributions,661.2878001904397,0,-661.2878001904397
 mixed_before_settlement,2044,HLT-4,0,24.864,24.864
-mixed_before_settlement,2044,HLT-7,0,4309.222,4309.222
+mixed_before_settlement,2044,HLT-7,0,4309.147,4309.147
 mixed_before_settlement,2044,HLT-8,0,0.495,0.495
 mixed_before_settlement,2044,HLT-9,0,549.491,549.491
 mixed_before_settlement,2044,HLT-10,0,66.438,66.438
@@ -5302,7 +5302,7 @@ mixed_before_settlement,2044,"participation (LAB-10, paid on-ramps)",0,16.226189
 mixed_before_settlement,2044,delivery_contingency,0,16.22618999147548,16.22618999147548
 mixed_before_settlement,2044,New indexed income contributions,727.7350111704667,0,-727.7350111704667
 mixed_before_settlement,2045,HLT-4,0,25.864,25.864
-mixed_before_settlement,2045,HLT-7,0,4491.55,4491.55
+mixed_before_settlement,2045,HLT-7,0,4491.472,4491.472
 mixed_before_settlement,2045,HLT-8,0,0.506,0.506
 mixed_before_settlement,2045,HLT-9,0,577.276,577.276
 mixed_before_settlement,2045,HLT-10,0,69.798,69.798
@@ -5417,7 +5417,7 @@ mixed_before_settlement,2045,"participation (LAB-10, paid on-ramps)",0,16.825685
 mixed_before_settlement,2045,delivery_contingency,0,16.825685500106314,16.825685500106314
 mixed_before_settlement,2045,New indexed income contributions,754.6220296818549,0,-754.6220296818549
 mixed_before_settlement,2046,HLT-4,0,26.891,26.891
-mixed_before_settlement,2046,HLT-7,0,4672.838,4672.838
+mixed_before_settlement,2046,HLT-7,0,4672.756,4672.756
 mixed_before_settlement,2046,HLT-8,0,0.518,0.518
 mixed_before_settlement,2046,HLT-9,0,606.079,606.079
 mixed_before_settlement,2046,HLT-10,0,73.281,73.281
@@ -5532,7 +5532,7 @@ mixed_before_settlement,2046,"participation (LAB-10, paid on-ramps)",0,17.439140
 mixed_before_settlement,2046,delivery_contingency,0,17.439140800658695,17.439140800658695
 mixed_before_settlement,2046,New indexed income contributions,782.1351365932499,0,-782.1351365932499
 mixed_before_settlement,2047,HLT-4,0,27.976,27.976
-mixed_before_settlement,2047,HLT-7,0,4861.071,4861.071
+mixed_before_settlement,2047,HLT-7,0,4860.985,4860.985
 mixed_before_settlement,2047,HLT-8,0,0.53,0.53
 mixed_before_settlement,2047,HLT-9,0,634.981,634.981
 mixed_before_settlement,2047,HLT-10,0,76.775,76.775
@@ -5646,7 +5646,7 @@ mixed_before_settlement,2047,"participation (LAB-10, paid on-ramps)",0,18.071984
 mixed_before_settlement,2047,delivery_contingency,0,18.07198470110211,18.07198470110211
 mixed_before_settlement,2047,New indexed income contributions,810.5178107268758,0,-810.5178107268758
 mixed_before_settlement,2048,HLT-4,0,29.064,29.064
-mixed_before_settlement,2048,HLT-7,0,5056.327,5056.327
+mixed_before_settlement,2048,HLT-7,0,5056.236,5056.236
 mixed_before_settlement,2048,HLT-8,0,0.542,0.542
 mixed_before_settlement,2048,HLT-9,0,665.185,665.185
 mixed_before_settlement,2048,HLT-10,0,80.427,80.427
@@ -5760,7 +5760,7 @@ mixed_before_settlement,2048,"participation (LAB-10, paid on-ramps)",0,18.724217
 mixed_before_settlement,2048,delivery_contingency,0,18.724217201436563,18.724217201436563
 mixed_before_settlement,2048,New indexed income contributions,839.7700520827328,0,-839.7700520827328
 mixed_before_settlement,2049,HLT-4,0,30.214,30.214
-mixed_before_settlement,2049,HLT-7,0,5259.134,5259.134
+mixed_before_settlement,2049,HLT-7,0,5259.039,5259.039
 mixed_before_settlement,2049,HLT-8,0,0.555,0.555
 mixed_before_settlement,2049,HLT-9,0,696.234,696.234
 mixed_before_settlement,2049,HLT-10,0,84.181,84.181
@@ -5874,7 +5874,7 @@ mixed_before_settlement,2049,"participation (LAB-10, paid on-ramps)",0,19.397130
 mixed_before_settlement,2049,delivery_contingency,0,19.397130874988125,19.397130874988125
 mixed_before_settlement,2049,New indexed income contributions,869.94983180897,0,-869.94983180897
 mixed_before_settlement,2050,HLT-4,0,31.389,31.389
-mixed_before_settlement,2050,HLT-7,0,5488.181,5488.181
+mixed_before_settlement,2050,HLT-7,0,5488.082,5488.082
 mixed_before_settlement,2050,HLT-8,0,0.567,0.567
 mixed_before_settlement,2050,HLT-9,0,727.645,727.645
 mixed_before_settlement,2050,HLT-10,0,87.979,87.979
@@ -5988,7 +5988,7 @@ mixed_before_settlement,2050,"participation (LAB-10, paid on-ramps)",0,20.089433
 mixed_before_settlement,2050,delivery_contingency,0,20.089433148430718,20.089433148430718
 mixed_before_settlement,2050,New indexed income contributions,900.9991787574384,0,-900.9991787574384
 mixed_before_settlement,2051,HLT-4,0,32.566,32.566
-mixed_before_settlement,2051,HLT-7,0,5736.122,5736.122
+mixed_before_settlement,2051,HLT-7,0,5736.019,5736.019
 mixed_before_settlement,2051,HLT-8,0,0.58,0.58
 mixed_before_settlement,2051,HLT-9,0,760.553,760.553
 mixed_before_settlement,2051,HLT-10,0,91.958,91.958
@@ -6102,7 +6102,7 @@ mixed_before_settlement,2051,"participation (LAB-10, paid on-ramps)",0,20.802416
 mixed_before_settlement,2051,delivery_contingency,0,20.802416595090417,20.802416595090417
 mixed_before_settlement,2051,New indexed income contributions,932.9760640762867,0,-932.9760640762867
 mixed_before_settlement,2052,HLT-4,0,33.821,33.821
-mixed_before_settlement,2052,HLT-7,0,5986.155,5986.155
+mixed_before_settlement,2052,HLT-7,0,5986.048,5986.048
 mixed_before_settlement,2052,HLT-8,0,0.594,0.594
 mixed_before_settlement,2052,HLT-9,0,793.729,793.729
 mixed_before_settlement,2052,HLT-10,0,95.969,95.969
@@ -6216,7 +6216,7 @@ mixed_before_settlement,2052,"participation (LAB-10, paid on-ramps)",0,21.537890
 mixed_before_settlement,2052,delivery_contingency,0,21.537890817623715,21.537890817623715
 mixed_before_settlement,2052,New indexed income contributions,965.9616473729229,0,-965.9616473729229
 mixed_before_settlement,2053,HLT-4,0,35.095,35.095
-mixed_before_settlement,2053,HLT-7,0,6241.619,6241.619
+mixed_before_settlement,2053,HLT-7,0,6241.507,6241.507
 mixed_before_settlement,2053,HLT-8,0,0.607,0.607
 mixed_before_settlement,2053,HLT-9,0,827.627,827.627
 mixed_before_settlement,2053,HLT-10,0,100.068,100.068
@@ -6330,7 +6330,7 @@ mixed_before_settlement,2053,"participation (LAB-10, paid on-ramps)",0,22.297923
 mixed_before_settlement,2053,delivery_contingency,0,22.297923933352333,22.297923933352333
 mixed_before_settlement,2053,New indexed income contributions,1000.0486824843855,0,-1000.0486824843855
 mixed_before_settlement,2054,HLT-4,0,36.415,36.415
-mixed_before_settlement,2054,HLT-7,0,6503.633,6503.633
+mixed_before_settlement,2054,HLT-7,0,6503.516,6503.516
 mixed_before_settlement,2054,HLT-8,0,0.621,0.621
 mixed_before_settlement,2054,HLT-9,0,862.392,862.392
 mixed_before_settlement,2054,HLT-10,0,104.271,104.271
@@ -6444,7 +6444,7 @@ mixed_before_settlement,2054,"participation (LAB-10, paid on-ramps)",0,23.083291
 mixed_before_settlement,2054,delivery_contingency,0,23.0832914862719,23.0832914862719
 mixed_before_settlement,2054,New indexed income contributions,1035.2719520995636,0,-1035.2719520995636
 mixed_before_settlement,2055,HLT-4,0,37.812,37.812
-mixed_before_settlement,2055,HLT-7,0,6781.223,6781.223
+mixed_before_settlement,2055,HLT-7,0,6781.101,6781.101
 mixed_before_settlement,2055,HLT-8,0,0.636,0.636
 mixed_before_settlement,2055,HLT-9,0,899.223,899.223
 mixed_before_settlement,2055,HLT-10,0,108.724,108.724
@@ -6558,7 +6558,7 @@ mixed_before_settlement,2055,"participation (LAB-10, paid on-ramps)",0,23.895803
 mixed_before_settlement,2055,delivery_contingency,0,23.89580307903892,23.89580307903892
 mixed_before_settlement,2055,New indexed income contributions,1071.7126158258652,0,-1071.7126158258652
 mixed_before_settlement,2056,HLT-4,0,39.233,39.233
-mixed_before_settlement,2056,HLT-7,0,7070.367,7070.367
+mixed_before_settlement,2056,HLT-7,0,7070.24,7070.24
 mixed_before_settlement,2056,HLT-8,0,0.65,0.65
 mixed_before_settlement,2056,HLT-9,0,937.593,937.593
 mixed_before_settlement,2056,HLT-10,0,113.364,113.364
@@ -6781,7 +6781,7 @@ larger_payroll,2031,HLT-1E,0,19.855,19.855
 larger_payroll,2031,HLT-2,0,40.5,40.5
 larger_payroll,2031,HLT-4,0,51.828,51.828
 larger_payroll,2031,HLT-6,0,-57.22,-57.22
-larger_payroll,2031,HLT-7,0,366.649,366.649
+larger_payroll,2031,HLT-7,0,366.642,366.642
 larger_payroll,2031,HLT-8,0,0.369,0.369
 larger_payroll,2031,HLT-11,0,1.113,1.113
 larger_payroll,2031,FAM-1,0,155.426,155.426
@@ -6900,7 +6900,7 @@ larger_payroll,2031,"participation (LAB-10, paid on-ramps)",0,5.016838999005365,
 larger_payroll,2032,HLT-2,0,78.0,78.0
 larger_payroll,2032,HLT-4,0,72.636,72.636
 larger_payroll,2032,HLT-6,0,-70.136,-70.136
-larger_payroll,2032,HLT-7,0,532.76,532.76
+larger_payroll,2032,HLT-7,0,532.752,532.752
 larger_payroll,2032,HLT-8,0,0.377,0.377
 larger_payroll,2032,HLT-11,0,1.49,1.49
 larger_payroll,2032,FAM-1,0,158.938,158.938
@@ -7021,7 +7021,7 @@ larger_payroll,2032,"participation (LAB-10, paid on-ramps)",0,7.809049435113141,
 larger_payroll,2033,HLT-2,0,113.0,113.0
 larger_payroll,2033,HLT-4,0,72.729,72.729
 larger_payroll,2033,HLT-6,0,-75.542,-75.542
-larger_payroll,2033,HLT-7,0,975.865,975.865
+larger_payroll,2033,HLT-7,0,975.849,975.849
 larger_payroll,2033,HLT-8,0,0.386,0.386
 larger_payroll,2033,HLT-11,0,1.49,1.49
 larger_payroll,2033,FAM-1,0,162.537,162.537
@@ -7146,7 +7146,7 @@ larger_payroll,2033,"participation (LAB-10, paid on-ramps)",0,10.804853095810058
 larger_payroll,2034,HLT-2,0,133.25,133.25
 larger_payroll,2034,HLT-4,0,71.559,71.559
 larger_payroll,2034,HLT-6,0,-81.399,-81.399
-larger_payroll,2034,HLT-7,0,1570.572,1570.572
+larger_payroll,2034,HLT-7,0,1570.547,1570.547
 larger_payroll,2034,HLT-8,0,0.395,0.395
 larger_payroll,2034,HLT-11,0,1.49,1.49
 larger_payroll,2034,FAM-1,0,166.227,166.227
@@ -7269,7 +7269,7 @@ larger_payroll,2034,"participation (LAB-10, paid on-ramps)",0,11.21263412871833,
 larger_payroll,2035,HLT-2,0,34.25,34.25
 larger_payroll,2035,HLT-4,0,70.232,70.232
 larger_payroll,2035,HLT-6,0,-20.725,-20.725
-larger_payroll,2035,HLT-7,0,2668.171,2668.171
+larger_payroll,2035,HLT-7,0,2668.13,2668.13
 larger_payroll,2035,HLT-8,0,0.404,0.404
 larger_payroll,2035,HLT-11,0,4.848,4.848
 larger_payroll,2035,FAM-1,0,169.977,169.977
@@ -7404,7 +7404,7 @@ larger_payroll,2035,IRS yield allowance with smaller capacity budget,-27.5867441
 larger_payroll,2035,housing_extra,0,6.938372964442921,6.938372964442921
 larger_payroll,2035,"participation (LAB-10, paid on-ramps)",0,11.636132853271599,11.636132853271599
 larger_payroll,2036,HLT-4,0,30.427,30.427
-larger_payroll,2036,HLT-7,0,3092.759,3092.759
+larger_payroll,2036,HLT-7,0,3092.712,3092.712
 larger_payroll,2036,HLT-8,0,0.413,0.413
 larger_payroll,2036,HLT-9,0,229.419,229.419
 larger_payroll,2036,HLT-10,0,29.186,29.186
@@ -7539,7 +7539,7 @@ larger_payroll,2036,IRS yield allowance with smaller capacity budget,-28.7865030
 larger_payroll,2036,housing_extra,0,14.40102959254209,14.40102959254209
 larger_payroll,2036,"participation (LAB-10, paid on-ramps)",0,12.075762892934211,12.075762892934211
 larger_payroll,2037,HLT-4,0,18.847,18.847
-larger_payroll,2037,HLT-7,0,3206.382,3206.382
+larger_payroll,2037,HLT-7,0,3206.332,3206.332
 larger_payroll,2037,HLT-8,0,0.422,0.422
 larger_payroll,2037,HLT-9,0,335.374,335.374
 larger_payroll,2037,HLT-10,0,41.943,41.943
@@ -7677,7 +7677,7 @@ larger_payroll,2037,IRS yield allowance with smaller capacity budget,-30.0616731
 larger_payroll,2037,housing_extra,0,22.41585501741388,22.41585501741388
 larger_payroll,2037,"participation (LAB-10, paid on-ramps)",0,12.530981366909218,12.530981366909218
 larger_payroll,2038,HLT-4,0,19.555,19.555
-larger_payroll,2038,HLT-7,0,3330.405,3330.405
+larger_payroll,2038,HLT-7,0,3330.352,3330.352
 larger_payroll,2038,HLT-8,0,0.432,0.432
 larger_payroll,2038,HLT-9,0,378.507,378.507
 larger_payroll,2038,HLT-10,0,46.325,46.325
@@ -7816,7 +7816,7 @@ larger_payroll,2038,IRS yield allowance with smaller capacity budget,-31.4243004
 larger_payroll,2038,housing_extra,0,31.015543748367225,31.015543748367225
 larger_payroll,2038,"participation (LAB-10, paid on-ramps)",0,13.003804689585284,13.003804689585284
 larger_payroll,2039,HLT-4,0,20.299,20.299
-larger_payroll,2039,HLT-7,0,3443.738,3443.738
+larger_payroll,2039,HLT-7,0,3443.683,3443.683
 larger_payroll,2039,HLT-8,0,0.442,0.442
 larger_payroll,2039,HLT-9,0,418.7,418.7
 larger_payroll,2039,HLT-10,0,50.547,50.547
@@ -7955,7 +7955,7 @@ larger_payroll,2039,IRS yield allowance with smaller capacity budget,-32.8126113
 larger_payroll,2039,housing_extra,0,40.22919867723389,40.22919867723389
 larger_payroll,2039,"participation (LAB-10, paid on-ramps)",0,13.49343146550025,13.49343146550025
 larger_payroll,2040,HLT-4,0,21.069,21.069
-larger_payroll,2040,HLT-7,0,3578.703,3578.703
+larger_payroll,2040,HLT-7,0,3578.641,3578.641
 larger_payroll,2040,HLT-8,0,0.452,0.452
 larger_payroll,2040,HLT-9,0,444.231,444.231
 larger_payroll,2040,HLT-10,0,53.712,53.712
@@ -8090,7 +8090,7 @@ larger_payroll,2040,IRS yield allowance with smaller capacity budget,-34.2314837
 larger_payroll,2040,housing_extra,0,39.49390517459657,39.49390517459657
 larger_payroll,2040,"participation (LAB-10, paid on-ramps)",0,14.002963870636675,14.002963870636675
 larger_payroll,2041,HLT-4,0,21.971,21.971
-larger_payroll,2041,HLT-7,0,3749.876,3749.876
+larger_payroll,2041,HLT-7,0,3749.811,3749.811
 larger_payroll,2041,HLT-8,0,0.462,0.462
 larger_payroll,2041,HLT-9,0,469.821,469.821
 larger_payroll,2041,HLT-10,0,56.806,56.806
@@ -8225,7 +8225,7 @@ larger_payroll,2041,IRS yield allowance with smaller capacity budget,-35.7396492
 larger_payroll,2041,housing_extra,0,40.9878592740067,40.9878592740067
 larger_payroll,2041,"participation (LAB-10, paid on-ramps)",0,14.532660419659782,14.532660419659782
 larger_payroll,2042,HLT-4,0,22.904,22.904
-larger_payroll,2042,HLT-7,0,3928.101,3928.101
+larger_payroll,2042,HLT-7,0,3928.033,3928.033
 larger_payroll,2042,HLT-8,0,0.473,0.473
 larger_payroll,2042,HLT-9,0,495.829,495.829
 larger_payroll,2042,HLT-10,0,59.95,59.95
@@ -8359,7 +8359,7 @@ larger_payroll,2042,IRS yield allowance with smaller capacity budget,-37.3017429
 larger_payroll,2042,housing_extra,0,42.52556019916822,42.52556019916822
 larger_payroll,2042,"participation (LAB-10, paid on-ramps)",0,15.077867848595714,15.077867848595714
 larger_payroll,2043,HLT-4,0,23.875,23.875
-larger_payroll,2043,HLT-7,0,4114.519,4114.519
+larger_payroll,2043,HLT-7,0,4114.447,4114.447
 larger_payroll,2043,HLT-8,0,0.484,0.484
 larger_payroll,2043,HLT-9,0,522.331,522.331
 larger_payroll,2043,HLT-10,0,63.155,63.155
@@ -8493,7 +8493,7 @@ larger_payroll,2043,IRS yield allowance with smaller capacity budget,-38.9116876
 larger_payroll,2043,housing_extra,0,44.117944656518986,44.117944656518986
 larger_payroll,2043,"participation (LAB-10, paid on-ramps)",0,15.642463877422685,15.642463877422685
 larger_payroll,2044,HLT-4,0,24.864,24.864
-larger_payroll,2044,HLT-7,0,4309.222,4309.222
+larger_payroll,2044,HLT-7,0,4309.147,4309.147
 larger_payroll,2044,HLT-8,0,0.495,0.495
 larger_payroll,2044,HLT-9,0,549.491,549.491
 larger_payroll,2044,HLT-10,0,66.438,66.438
@@ -8627,7 +8627,7 @@ larger_payroll,2044,IRS yield allowance with smaller capacity budget,-40.5593549
 larger_payroll,2044,housing_extra,0,45.764283532296474,45.764283532296474
 larger_payroll,2044,"participation (LAB-10, paid on-ramps)",0,16.22618999147548,16.22618999147548
 larger_payroll,2045,HLT-4,0,25.864,25.864
-larger_payroll,2045,HLT-7,0,4491.55,4491.55
+larger_payroll,2045,HLT-7,0,4491.472,4491.472
 larger_payroll,2045,HLT-8,0,0.506,0.506
 larger_payroll,2045,HLT-9,0,577.276,577.276
 larger_payroll,2045,HLT-10,0,69.798,69.798
@@ -8761,7 +8761,7 @@ larger_payroll,2045,IRS yield allowance with smaller capacity budget,-42.2474819
 larger_payroll,2045,housing_extra,0,47.45509834758788,47.45509834758788
 larger_payroll,2045,"participation (LAB-10, paid on-ramps)",0,16.825685500106314,16.825685500106314
 larger_payroll,2046,HLT-4,0,26.891,26.891
-larger_payroll,2046,HLT-7,0,4672.838,4672.838
+larger_payroll,2046,HLT-7,0,4672.756,4672.756
 larger_payroll,2046,HLT-8,0,0.518,0.518
 larger_payroll,2046,HLT-9,0,606.079,606.079
 larger_payroll,2046,HLT-10,0,73.281,73.281
@@ -8895,7 +8895,7 @@ larger_payroll,2046,IRS yield allowance with smaller capacity budget,-44.0208844
 larger_payroll,2046,housing_extra,0,49.18528530605553,49.18528530605553
 larger_payroll,2046,"participation (LAB-10, paid on-ramps)",0,17.439140800658695,17.439140800658695
 larger_payroll,2047,HLT-4,0,27.976,27.976
-larger_payroll,2047,HLT-7,0,4861.071,4861.071
+larger_payroll,2047,HLT-7,0,4860.985,4860.985
 larger_payroll,2047,HLT-8,0,0.53,0.53
 larger_payroll,2047,HLT-9,0,634.981,634.981
 larger_payroll,2047,HLT-10,0,76.775,76.775
@@ -9028,7 +9028,7 @@ larger_payroll,2047,IRS yield allowance with smaller capacity budget,-45.8267319
 larger_payroll,2047,housing_extra,0,50.97015579671243,50.97015579671243
 larger_payroll,2047,"participation (LAB-10, paid on-ramps)",0,18.07198470110211,18.07198470110211
 larger_payroll,2048,HLT-4,0,29.064,29.064
-larger_payroll,2048,HLT-7,0,5056.327,5056.327
+larger_payroll,2048,HLT-7,0,5056.236,5056.236
 larger_payroll,2048,HLT-8,0,0.542,0.542
 larger_payroll,2048,HLT-9,0,665.185,665.185
 larger_payroll,2048,HLT-10,0,80.427,80.427
@@ -9161,7 +9161,7 @@ larger_payroll,2048,IRS yield allowance with smaller capacity budget,-47.6867514
 larger_payroll,2048,housing_extra,0,52.80970981955858,52.80970981955858
 larger_payroll,2048,"participation (LAB-10, paid on-ramps)",0,18.724217201436563,18.724217201436563
 larger_payroll,2049,HLT-4,0,30.214,30.214
-larger_payroll,2049,HLT-7,0,5259.134,5259.134
+larger_payroll,2049,HLT-7,0,5259.039,5259.039
 larger_payroll,2049,HLT-8,0,0.555,0.555
 larger_payroll,2049,HLT-9,0,696.234,696.234
 larger_payroll,2049,HLT-10,0,84.181,84.181
@@ -9294,7 +9294,7 @@ larger_payroll,2049,IRS yield allowance with smaller capacity budget,-49.5835315
 larger_payroll,2049,housing_extra,0,54.70759294340659,54.70759294340659
 larger_payroll,2049,"participation (LAB-10, paid on-ramps)",0,19.397130874988125,19.397130874988125
 larger_payroll,2050,HLT-4,0,31.389,31.389
-larger_payroll,2050,HLT-7,0,5488.181,5488.181
+larger_payroll,2050,HLT-7,0,5488.082,5488.082
 larger_payroll,2050,HLT-8,0,0.567,0.567
 larger_payroll,2050,HLT-9,0,727.645,727.645
 larger_payroll,2050,HLT-10,0,87.979,87.979
@@ -9426,7 +9426,7 @@ larger_payroll,2050,IRS yield allowance with smaller capacity budget,-51.5269567
 larger_payroll,2050,housing_extra,0,56.66015959944383,56.66015959944383
 larger_payroll,2050,"participation (LAB-10, paid on-ramps)",0,20.089433148430718,20.089433148430718
 larger_payroll,2051,HLT-4,0,32.566,32.566
-larger_payroll,2051,HLT-7,0,5736.122,5736.122
+larger_payroll,2051,HLT-7,0,5736.019,5736.019
 larger_payroll,2051,HLT-8,0,0.58,0.58
 larger_payroll,2051,HLT-9,0,760.553,760.553
 larger_payroll,2051,HLT-10,0,91.958,91.958
@@ -9558,7 +9558,7 @@ larger_payroll,2051,IRS yield allowance with smaller capacity budget,-53.6555127
 larger_payroll,2051,housing_extra,0,58.67105535648294,58.67105535648294
 larger_payroll,2051,"participation (LAB-10, paid on-ramps)",0,20.802416595090417,20.802416595090417
 larger_payroll,2052,HLT-4,0,33.821,33.821
-larger_payroll,2052,HLT-7,0,5986.155,5986.155
+larger_payroll,2052,HLT-7,0,5986.048,5986.048
 larger_payroll,2052,HLT-8,0,0.594,0.594
 larger_payroll,2052,HLT-9,0,793.729,793.729
 larger_payroll,2052,HLT-10,0,95.969,95.969
@@ -9690,7 +9690,7 @@ larger_payroll,2052,IRS yield allowance with smaller capacity budget,-55.8911796
 larger_payroll,2052,housing_extra,0,60.745384010861564,60.745384010861564
 larger_payroll,2052,"participation (LAB-10, paid on-ramps)",0,21.537890817623715,21.537890817623715
 larger_payroll,2053,HLT-4,0,35.095,35.095
-larger_payroll,2053,HLT-7,0,6241.619,6241.619
+larger_payroll,2053,HLT-7,0,6241.507,6241.507
 larger_payroll,2053,HLT-8,0,0.607,0.607
 larger_payroll,2053,HLT-9,0,827.627,827.627
 larger_payroll,2053,HLT-10,0,100.068,100.068
@@ -9822,7 +9822,7 @@ larger_payroll,2053,IRS yield allowance with smaller capacity budget,-58.1615070
 larger_payroll,2053,housing_extra,0,62.8889784726799,62.8889784726799
 larger_payroll,2053,"participation (LAB-10, paid on-ramps)",0,22.297923933352333,22.297923933352333
 larger_payroll,2054,HLT-4,0,36.415,36.415
-larger_payroll,2054,HLT-7,0,6503.633,6503.633
+larger_payroll,2054,HLT-7,0,6503.516,6503.516
 larger_payroll,2054,HLT-8,0,0.621,0.621
 larger_payroll,2054,HLT-9,0,862.392,862.392
 larger_payroll,2054,HLT-10,0,104.271,104.271
@@ -9954,7 +9954,7 @@ larger_payroll,2054,IRS yield allowance with smaller capacity budget,-60.5488096
 larger_payroll,2054,housing_extra,0,65.10402608322552,65.10402608322552
 larger_payroll,2054,"participation (LAB-10, paid on-ramps)",0,23.0832914862719,23.0832914862719
 larger_payroll,2055,HLT-4,0,37.812,37.812
-larger_payroll,2055,HLT-7,0,6781.223,6781.223
+larger_payroll,2055,HLT-7,0,6781.101,6781.101
 larger_payroll,2055,HLT-8,0,0.636,0.636
 larger_payroll,2055,HLT-9,0,899.223,899.223
 larger_payroll,2055,HLT-10,0,108.724,108.724
@@ -10086,7 +10086,7 @@ larger_payroll,2055,IRS yield allowance with smaller capacity budget,-62.9931974
 larger_payroll,2055,housing_extra,0,67.39563063883608,67.39563063883608
 larger_payroll,2055,"participation (LAB-10, paid on-ramps)",0,23.89580307903892,23.89580307903892
 larger_payroll,2056,HLT-4,0,39.233,39.233
-larger_payroll,2056,HLT-7,0,7070.367,7070.367
+larger_payroll,2056,HLT-7,0,7070.24,7070.24
 larger_payroll,2056,HLT-8,0,0.65,0.65
 larger_payroll,2056,HLT-9,0,937.593,937.593
 larger_payroll,2056,HLT-10,0,113.364,113.364
@@ -10328,7 +10328,7 @@ mixed_downside,2031,HLT-1E,0,19.855,19.855
 mixed_downside,2031,HLT-2,0,40.5,40.5
 mixed_downside,2031,HLT-4,0,51.828,51.828
 mixed_downside,2031,HLT-6,0,-57.22,-57.22
-mixed_downside,2031,HLT-7,0,366.649,366.649
+mixed_downside,2031,HLT-7,0,366.642,366.642
 mixed_downside,2031,HLT-8,0,0.369,0.369
 mixed_downside,2031,HLT-11,0,1.113,1.113
 mixed_downside,2031,FAM-1,0,155.426,155.426
@@ -10448,7 +10448,7 @@ mixed_downside,2031,Downside net loss allowance,0,131.83646364846643,131.8364636
 mixed_downside,2032,HLT-2,0,78.0,78.0
 mixed_downside,2032,HLT-4,0,72.636,72.636
 mixed_downside,2032,HLT-6,0,-70.136,-70.136
-mixed_downside,2032,HLT-7,0,532.76,532.76
+mixed_downside,2032,HLT-7,0,532.752,532.752
 mixed_downside,2032,HLT-8,0,0.377,0.377
 mixed_downside,2032,HLT-11,0,1.49,1.49
 mixed_downside,2032,FAM-1,0,158.938,158.938
@@ -10570,7 +10570,7 @@ mixed_downside,2032,Downside net loss allowance,0,153.07793643386697,153.0779364
 mixed_downside,2033,HLT-2,0,113.0,113.0
 mixed_downside,2033,HLT-4,0,72.729,72.729
 mixed_downside,2033,HLT-6,0,-75.542,-75.542
-mixed_downside,2033,HLT-7,0,975.865,975.865
+mixed_downside,2033,HLT-7,0,975.849,975.849
 mixed_downside,2033,HLT-8,0,0.386,0.386
 mixed_downside,2033,HLT-11,0,1.49,1.49
 mixed_downside,2033,FAM-1,0,162.537,162.537
@@ -10695,7 +10695,7 @@ mixed_downside,2033,Downside net loss allowance,0,161.81319432033453,161.8131943
 mixed_downside,2034,HLT-2,0,133.25,133.25
 mixed_downside,2034,HLT-4,0,71.559,71.559
 mixed_downside,2034,HLT-6,0,-81.399,-81.399
-mixed_downside,2034,HLT-7,0,1570.572,1570.572
+mixed_downside,2034,HLT-7,0,1570.547,1570.547
 mixed_downside,2034,HLT-8,0,0.395,0.395
 mixed_downside,2034,HLT-11,0,1.49,1.49
 mixed_downside,2034,FAM-1,0,166.227,166.227
@@ -10818,7 +10818,7 @@ mixed_downside,2034,Downside net loss allowance,0,171.00498932940675,171.0049893
 mixed_downside,2035,HLT-2,0,34.25,34.25
 mixed_downside,2035,HLT-4,0,70.232,70.232
 mixed_downside,2035,HLT-6,0,-20.725,-20.725
-mixed_downside,2035,HLT-7,0,2668.171,2668.171
+mixed_downside,2035,HLT-7,0,2668.13,2668.13
 mixed_downside,2035,HLT-8,0,0.404,0.404
 mixed_downside,2035,HLT-11,0,4.848,4.848
 mixed_downside,2035,FAM-1,0,169.977,169.977
@@ -10953,7 +10953,7 @@ mixed_downside,2035,"participation (LAB-10, paid on-ramps)",0,11.636132853271599
 mixed_downside,2035,New indexed income contributions,166.74884825457136,0,-166.74884825457136
 mixed_downside,2035,Downside net loss allowance,0,109.3340679942636,109.3340679942636
 mixed_downside,2036,HLT-4,0,30.427,30.427
-mixed_downside,2036,HLT-7,0,3092.759,3092.759
+mixed_downside,2036,HLT-7,0,3092.712,3092.712
 mixed_downside,2036,HLT-8,0,0.413,0.413
 mixed_downside,2036,HLT-9,0,229.419,229.419
 mixed_downside,2036,HLT-10,0,29.186,29.186
@@ -11089,7 +11089,7 @@ mixed_downside,2036,"participation (LAB-10, paid on-ramps)",0,12.075762892934211
 mixed_downside,2036,New indexed income contributions,173.0488625029684,0,-173.0488625029684
 mixed_downside,2036,Downside net loss allowance,0,90.99741982826058,90.99741982826058
 mixed_downside,2037,HLT-4,0,18.847,18.847
-mixed_downside,2037,HLT-7,0,3206.382,3206.382
+mixed_downside,2037,HLT-7,0,3206.332,3206.332
 mixed_downside,2037,HLT-8,0,0.422,0.422
 mixed_downside,2037,HLT-9,0,335.374,335.374
 mixed_downside,2037,HLT-10,0,41.943,41.943
@@ -11228,7 +11228,7 @@ mixed_downside,2037,"participation (LAB-10, paid on-ramps)",0,12.530981366909218
 mixed_downside,2037,New indexed income contributions,179.57226312039893,0,-179.57226312039893
 mixed_downside,2037,Downside net loss allowance,0,94.73195025290379,94.73195025290379
 mixed_downside,2038,HLT-4,0,19.555,19.555
-mixed_downside,2038,HLT-7,0,3330.405,3330.405
+mixed_downside,2038,HLT-7,0,3330.352,3330.352
 mixed_downside,2038,HLT-8,0,0.432,0.432
 mixed_downside,2038,HLT-9,0,378.507,378.507
 mixed_downside,2038,HLT-10,0,46.325,46.325
@@ -11368,7 +11368,7 @@ mixed_downside,2038,"participation (LAB-10, paid on-ramps)",0,13.003804689585284
 mixed_downside,2038,New indexed income contributions,186.34794585609117,0,-186.34794585609117
 mixed_downside,2038,Downside net loss allowance,0,98.72301040692976,98.72301040692976
 mixed_downside,2039,HLT-4,0,20.299,20.299
-mixed_downside,2039,HLT-7,0,3443.738,3443.738
+mixed_downside,2039,HLT-7,0,3443.683,3443.683
 mixed_downside,2039,HLT-8,0,0.442,0.442
 mixed_downside,2039,HLT-9,0,418.7,418.7
 mixed_downside,2039,HLT-10,0,50.547,50.547
@@ -11508,7 +11508,7 @@ mixed_downside,2039,"participation (LAB-10, paid on-ramps)",0,13.49343146550025,
 mixed_downside,2039,New indexed income contributions,193.36442650201852,0,-193.36442650201852
 mixed_downside,2039,Downside net loss allowance,0,103.20692349452834,103.20692349452834
 mixed_downside,2040,HLT-4,0,21.069,21.069
-mixed_downside,2040,HLT-7,0,3578.703,3578.703
+mixed_downside,2040,HLT-7,0,3578.641,3578.641
 mixed_downside,2040,HLT-8,0,0.452,0.452
 mixed_downside,2040,HLT-9,0,444.231,444.231
 mixed_downside,2040,HLT-10,0,53.712,53.712
@@ -11644,7 +11644,7 @@ mixed_downside,2040,"participation (LAB-10, paid on-ramps)",0,14.002963870636675
 mixed_downside,2040,New indexed income contributions,200.66616005699356,0,-200.66616005699356
 mixed_downside,2040,Downside net loss allowance,0,148.47999675023996,148.47999675023996
 mixed_downside,2041,HLT-4,0,21.971,21.971
-mixed_downside,2041,HLT-7,0,3749.876,3749.876
+mixed_downside,2041,HLT-7,0,3749.811,3749.811
 mixed_downside,2041,HLT-8,0,0.462,0.462
 mixed_downside,2041,HLT-9,0,469.821,469.821
 mixed_downside,2041,HLT-10,0,56.806,56.806
@@ -11780,7 +11780,7 @@ mixed_downside,2041,"participation (LAB-10, paid on-ramps)",0,14.532660419659782
 mixed_downside,2041,New indexed income contributions,208.25685110425076,0,-208.25685110425076
 mixed_downside,2041,Downside net loss allowance,0,154.78396260860535,154.78396260860535
 mixed_downside,2042,HLT-4,0,22.904,22.904
-mixed_downside,2042,HLT-7,0,3928.101,3928.101
+mixed_downside,2042,HLT-7,0,3928.033,3928.033
 mixed_downside,2042,HLT-8,0,0.473,0.473
 mixed_downside,2042,HLT-9,0,495.829,495.829
 mixed_downside,2042,HLT-10,0,59.95,59.95
@@ -11915,7 +11915,7 @@ mixed_downside,2042,"participation (LAB-10, paid on-ramps)",0,15.077867848595714
 mixed_downside,2042,New indexed income contributions,216.0698171455711,0,-216.0698171455711
 mixed_downside,2042,Downside net loss allowance,0,161.14353585385192,161.14353585385192
 mixed_downside,2043,HLT-4,0,23.875,23.875
-mixed_downside,2043,HLT-7,0,4114.519,4114.519
+mixed_downside,2043,HLT-7,0,4114.447,4114.447
 mixed_downside,2043,HLT-8,0,0.484,0.484
 mixed_downside,2043,HLT-9,0,522.331,522.331
 mixed_downside,2043,HLT-10,0,63.155,63.155
@@ -12050,7 +12050,7 @@ mixed_downside,2043,"participation (LAB-10, paid on-ramps)",0,15.642463877422685
 mixed_downside,2043,New indexed income contributions,224.16062692947045,0,-224.16062692947045
 mixed_downside,2043,Downside net loss allowance,0,167.7508171014596,167.7508171014596
 mixed_downside,2044,HLT-4,0,24.864,24.864
-mixed_downside,2044,HLT-7,0,4309.222,4309.222
+mixed_downside,2044,HLT-7,0,4309.147,4309.147
 mixed_downside,2044,HLT-8,0,0.495,0.495
 mixed_downside,2044,HLT-9,0,549.491,549.491
 mixed_downside,2044,HLT-10,0,66.438,66.438
@@ -12185,7 +12185,7 @@ mixed_downside,2044,"participation (LAB-10, paid on-ramps)",0,16.22618999147548,
 mixed_downside,2044,New indexed income contributions,232.5255758727143,0,-232.5255758727143
 mixed_downside,2044,Downside net loss allowance,0,174.55188018466802,174.55188018466802
 mixed_downside,2045,HLT-4,0,25.864,25.864
-mixed_downside,2045,HLT-7,0,4491.55,4491.55
+mixed_downside,2045,HLT-7,0,4491.472,4491.472
 mixed_downside,2045,HLT-8,0,0.506,0.506
 mixed_downside,2045,HLT-9,0,577.276,577.276
 mixed_downside,2045,HLT-10,0,69.798,69.798
@@ -12320,7 +12320,7 @@ mixed_downside,2045,"participation (LAB-10, paid on-ramps)",0,16.825685500106314
 mixed_downside,2045,New indexed income contributions,241.11650439325575,0,-241.11650439325575
 mixed_downside,2045,Downside net loss allowance,0,181.5710481103967,181.5710481103967
 mixed_downside,2046,HLT-4,0,26.891,26.891
-mixed_downside,2046,HLT-7,0,4672.838,4672.838
+mixed_downside,2046,HLT-7,0,4672.756,4672.756
 mixed_downside,2046,HLT-8,0,0.518,0.518
 mixed_downside,2046,HLT-9,0,606.079,606.079
 mixed_downside,2046,HLT-10,0,73.281,73.281
@@ -12455,7 +12455,7 @@ mixed_downside,2046,"participation (LAB-10, paid on-ramps)",0,17.439140800658695
 mixed_downside,2046,New indexed income contributions,249.90748040845403,0,-249.90748040845403
 mixed_downside,2046,Downside net loss allowance,0,189.1529495255756,189.1529495255756
 mixed_downside,2047,HLT-4,0,27.976,27.976
-mixed_downside,2047,HLT-7,0,4861.071,4861.071
+mixed_downside,2047,HLT-7,0,4860.985,4860.985
 mixed_downside,2047,HLT-8,0,0.53,0.53
 mixed_downside,2047,HLT-9,0,634.981,634.981
 mixed_downside,2047,HLT-10,0,76.775,76.775
@@ -12589,7 +12589,7 @@ mixed_downside,2047,"participation (LAB-10, paid on-ramps)",0,18.07198470110211,
 mixed_downside,2047,New indexed income contributions,258.9763001662313,0,-258.9763001662313
 mixed_downside,2047,Downside net loss allowance,0,196.6007625302684,196.6007625302684
 mixed_downside,2048,HLT-4,0,29.064,29.064
-mixed_downside,2048,HLT-7,0,5056.327,5056.327
+mixed_downside,2048,HLT-7,0,5056.236,5056.236
 mixed_downside,2048,HLT-8,0,0.542,0.542
 mixed_downside,2048,HLT-9,0,665.185,665.185
 mixed_downside,2048,HLT-10,0,80.427,80.427
@@ -12723,7 +12723,7 @@ mixed_downside,2048,"participation (LAB-10, paid on-ramps)",0,18.724217201436563
 mixed_downside,2048,New indexed income contributions,268.3229636665875,0,-268.3229636665875
 mixed_downside,2048,Downside net loss allowance,0,204.24113792853552,204.24113792853552
 mixed_downside,2049,HLT-4,0,30.214,30.214
-mixed_downside,2049,HLT-7,0,5259.134,5259.134
+mixed_downside,2049,HLT-7,0,5259.039,5259.039
 mixed_downside,2049,HLT-8,0,0.555,0.555
 mixed_downside,2049,HLT-9,0,696.234,696.234
 mixed_downside,2049,HLT-10,0,84.181,84.181
@@ -12857,7 +12857,7 @@ mixed_downside,2049,"participation (LAB-10, paid on-ramps)",0,19.397130874988125
 mixed_downside,2049,New indexed income contributions,277.96599382569457,0,-277.96599382569457
 mixed_downside,2049,Downside net loss allowance,0,212.1235528486487,212.1235528486487
 mixed_downside,2050,HLT-4,0,31.389,31.389
-mixed_downside,2050,HLT-7,0,5488.181,5488.181
+mixed_downside,2050,HLT-7,0,5488.082,5488.082
 mixed_downside,2050,HLT-8,0,0.567,0.567
 mixed_downside,2050,HLT-9,0,727.645,727.645
 mixed_downside,2050,HLT-10,0,87.979,87.979
@@ -12990,7 +12990,7 @@ mixed_downside,2050,"participation (LAB-10, paid on-ramps)",0,20.089433148430718
 mixed_downside,2050,New indexed income contributions,287.88686772738066,0,-287.88686772738066
 mixed_downside,2050,Downside net loss allowance,0,220.26618623463472,220.26618623463472
 mixed_downside,2051,HLT-4,0,32.566,32.566
-mixed_downside,2051,HLT-7,0,5736.122,5736.122
+mixed_downside,2051,HLT-7,0,5736.019,5736.019
 mixed_downside,2051,HLT-8,0,0.58,0.58
 mixed_downside,2051,HLT-9,0,760.553,760.553
 mixed_downside,2051,HLT-10,0,91.958,91.958
@@ -13123,7 +13123,7 @@ mixed_downside,2051,"participation (LAB-10, paid on-ramps)",0,20.802416595090417
 mixed_downside,2051,New indexed income contributions,298.1041082878176,0,-298.1041082878176
 mixed_downside,2051,Downside net loss allowance,0,228.79083631533504,228.79083631533504
 mixed_downside,2052,HLT-4,0,33.821,33.821
-mixed_downside,2052,HLT-7,0,5986.155,5986.155
+mixed_downside,2052,HLT-7,0,5986.048,5986.048
 mixed_downside,2052,HLT-8,0,0.594,0.594
 mixed_downside,2052,HLT-9,0,793.729,793.729
 mixed_downside,2052,HLT-10,0,95.969,95.969
@@ -13256,7 +13256,7 @@ mixed_downside,2052,"participation (LAB-10, paid on-ramps)",0,21.537890817623715
 mixed_downside,2052,New indexed income contributions,308.64364758964615,0,-308.64364758964615
 mixed_downside,2052,Downside net loss allowance,0,237.62531930280318,237.62531930280318
 mixed_downside,2053,HLT-4,0,35.095,35.095
-mixed_downside,2053,HLT-7,0,6241.619,6241.619
+mixed_downside,2053,HLT-7,0,6241.507,6241.507
 mixed_downside,2053,HLT-8,0,0.607,0.607
 mixed_downside,2053,HLT-9,0,827.627,827.627
 mixed_downside,2053,HLT-10,0,100.068,100.068
@@ -13389,7 +13389,7 @@ mixed_downside,2053,"participation (LAB-10, paid on-ramps)",0,22.297923933352333
 mixed_downside,2053,New indexed income contributions,319.5351222987414,0,-319.5351222987414
 mixed_downside,2053,Downside net loss allowance,0,246.62617488175238,246.62617488175238
 mixed_downside,2054,HLT-4,0,36.415,36.415
-mixed_downside,2054,HLT-7,0,6503.633,6503.633
+mixed_downside,2054,HLT-7,0,6503.516,6503.516
 mixed_downside,2054,HLT-8,0,0.621,0.621
 mixed_downside,2054,HLT-9,0,862.392,862.392
 mixed_downside,2054,HLT-10,0,104.271,104.271
@@ -13522,7 +13522,7 @@ mixed_downside,2054,"participation (LAB-10, paid on-ramps)",0,23.0832914862719,2
 mixed_downside,2054,New indexed income contributions,330.78964616480647,0,-330.78964616480647
 mixed_downside,2054,Downside net loss allowance,0,256.0125669805873,256.0125669805873
 mixed_downside,2055,HLT-4,0,37.812,37.812
-mixed_downside,2055,HLT-7,0,6781.223,6781.223
+mixed_downside,2055,HLT-7,0,6781.101,6781.101
 mixed_downside,2055,HLT-8,0,0.636,0.636
 mixed_downside,2055,HLT-9,0,899.223,899.223
 mixed_downside,2055,HLT-10,0,108.724,108.724
@@ -13655,7 +13655,7 @@ mixed_downside,2055,"participation (LAB-10, paid on-ramps)",0,23.89580307903892,
 mixed_downside,2055,New indexed income contributions,342.4331512704821,0,-342.4331512704821
 mixed_downside,2055,Downside net loss allowance,0,265.72142989952886,265.72142989952886
 mixed_downside,2056,HLT-4,0,39.233,39.233
-mixed_downside,2056,HLT-7,0,7070.367,7070.367
+mixed_downside,2056,HLT-7,0,7070.24,7070.24
 mixed_downside,2056,HLT-8,0,0.65,0.65
 mixed_downside,2056,HLT-9,0,937.593,937.593
 mixed_downside,2056,HLT-10,0,113.364,113.364
@@ -13897,7 +13897,7 @@ mixed_all_debt_rate_plus1,2031,HLT-1E,0,19.855,19.855
 mixed_all_debt_rate_plus1,2031,HLT-2,0,40.5,40.5
 mixed_all_debt_rate_plus1,2031,HLT-4,0,51.828,51.828
 mixed_all_debt_rate_plus1,2031,HLT-6,0,-57.22,-57.22
-mixed_all_debt_rate_plus1,2031,HLT-7,0,366.649,366.649
+mixed_all_debt_rate_plus1,2031,HLT-7,0,366.642,366.642
 mixed_all_debt_rate_plus1,2031,HLT-8,0,0.369,0.369
 mixed_all_debt_rate_plus1,2031,HLT-11,0,1.113,1.113
 mixed_all_debt_rate_plus1,2031,FAM-1,0,155.426,155.426
@@ -14016,7 +14016,7 @@ mixed_all_debt_rate_plus1,2031,"participation (LAB-10, paid on-ramps)",0,5.01683
 mixed_all_debt_rate_plus1,2032,HLT-2,0,78.0,78.0
 mixed_all_debt_rate_plus1,2032,HLT-4,0,72.636,72.636
 mixed_all_debt_rate_plus1,2032,HLT-6,0,-70.136,-70.136
-mixed_all_debt_rate_plus1,2032,HLT-7,0,532.76,532.76
+mixed_all_debt_rate_plus1,2032,HLT-7,0,532.752,532.752
 mixed_all_debt_rate_plus1,2032,HLT-8,0,0.377,0.377
 mixed_all_debt_rate_plus1,2032,HLT-11,0,1.49,1.49
 mixed_all_debt_rate_plus1,2032,FAM-1,0,158.938,158.938
@@ -14137,7 +14137,7 @@ mixed_all_debt_rate_plus1,2032,"participation (LAB-10, paid on-ramps)",0,7.80904
 mixed_all_debt_rate_plus1,2033,HLT-2,0,113.0,113.0
 mixed_all_debt_rate_plus1,2033,HLT-4,0,72.729,72.729
 mixed_all_debt_rate_plus1,2033,HLT-6,0,-75.542,-75.542
-mixed_all_debt_rate_plus1,2033,HLT-7,0,975.865,975.865
+mixed_all_debt_rate_plus1,2033,HLT-7,0,975.849,975.849
 mixed_all_debt_rate_plus1,2033,HLT-8,0,0.386,0.386
 mixed_all_debt_rate_plus1,2033,HLT-11,0,1.49,1.49
 mixed_all_debt_rate_plus1,2033,FAM-1,0,162.537,162.537
@@ -14261,7 +14261,7 @@ mixed_all_debt_rate_plus1,2033,New indexed income contributions,68.8161735138130
 mixed_all_debt_rate_plus1,2034,HLT-2,0,133.25,133.25
 mixed_all_debt_rate_plus1,2034,HLT-4,0,71.559,71.559
 mixed_all_debt_rate_plus1,2034,HLT-6,0,-81.399,-81.399
-mixed_all_debt_rate_plus1,2034,HLT-7,0,1570.572,1570.572
+mixed_all_debt_rate_plus1,2034,HLT-7,0,1570.547,1570.547
 mixed_all_debt_rate_plus1,2034,HLT-8,0,0.395,0.395
 mixed_all_debt_rate_plus1,2034,HLT-11,0,1.49,1.49
 mixed_all_debt_rate_plus1,2034,FAM-1,0,166.227,166.227
@@ -14383,7 +14383,7 @@ mixed_all_debt_rate_plus1,2034,New indexed income contributions,142.826666666666
 mixed_all_debt_rate_plus1,2035,HLT-2,0,34.25,34.25
 mixed_all_debt_rate_plus1,2035,HLT-4,0,70.232,70.232
 mixed_all_debt_rate_plus1,2035,HLT-6,0,-20.725,-20.725
-mixed_all_debt_rate_plus1,2035,HLT-7,0,2668.171,2668.171
+mixed_all_debt_rate_plus1,2035,HLT-7,0,2668.13,2668.13
 mixed_all_debt_rate_plus1,2035,HLT-8,0,0.404,0.404
 mixed_all_debt_rate_plus1,2035,HLT-11,0,4.848,4.848
 mixed_all_debt_rate_plus1,2035,FAM-1,0,169.977,169.977
@@ -14517,7 +14517,7 @@ mixed_all_debt_rate_plus1,2035,housing_extra,0,6.938372964442921,6.9383729644429
 mixed_all_debt_rate_plus1,2035,"participation (LAB-10, paid on-ramps)",0,11.636132853271599,11.636132853271599
 mixed_all_debt_rate_plus1,2035,New indexed income contributions,222.33179767276184,0,-222.33179767276184
 mixed_all_debt_rate_plus1,2036,HLT-4,0,30.427,30.427
-mixed_all_debt_rate_plus1,2036,HLT-7,0,3092.759,3092.759
+mixed_all_debt_rate_plus1,2036,HLT-7,0,3092.712,3092.712
 mixed_all_debt_rate_plus1,2036,HLT-8,0,0.413,0.413
 mixed_all_debt_rate_plus1,2036,HLT-9,0,229.419,229.419
 mixed_all_debt_rate_plus1,2036,HLT-10,0,29.186,29.186
@@ -14652,7 +14652,7 @@ mixed_all_debt_rate_plus1,2036,housing_extra,0,14.40102959254209,14.401029592542
 mixed_all_debt_rate_plus1,2036,"participation (LAB-10, paid on-ramps)",0,12.075762892934211,12.075762892934211
 mixed_all_debt_rate_plus1,2036,New indexed income contributions,230.73181667062457,0,-230.73181667062457
 mixed_all_debt_rate_plus1,2037,HLT-4,0,18.847,18.847
-mixed_all_debt_rate_plus1,2037,HLT-7,0,3206.382,3206.382
+mixed_all_debt_rate_plus1,2037,HLT-7,0,3206.332,3206.332
 mixed_all_debt_rate_plus1,2037,HLT-8,0,0.422,0.422
 mixed_all_debt_rate_plus1,2037,HLT-9,0,335.374,335.374
 mixed_all_debt_rate_plus1,2037,HLT-10,0,41.943,41.943
@@ -14790,7 +14790,7 @@ mixed_all_debt_rate_plus1,2037,housing_extra,0,22.41585501741388,22.415855017413
 mixed_all_debt_rate_plus1,2037,"participation (LAB-10, paid on-ramps)",0,12.530981366909218,12.530981366909218
 mixed_all_debt_rate_plus1,2037,New indexed income contributions,239.42968416053193,0,-239.42968416053193
 mixed_all_debt_rate_plus1,2038,HLT-4,0,19.555,19.555
-mixed_all_debt_rate_plus1,2038,HLT-7,0,3330.405,3330.405
+mixed_all_debt_rate_plus1,2038,HLT-7,0,3330.352,3330.352
 mixed_all_debt_rate_plus1,2038,HLT-8,0,0.432,0.432
 mixed_all_debt_rate_plus1,2038,HLT-9,0,378.507,378.507
 mixed_all_debt_rate_plus1,2038,HLT-10,0,46.325,46.325
@@ -14929,7 +14929,7 @@ mixed_all_debt_rate_plus1,2038,housing_extra,0,31.015543748367225,31.01554374836
 mixed_all_debt_rate_plus1,2038,"participation (LAB-10, paid on-ramps)",0,13.003804689585284,13.003804689585284
 mixed_all_debt_rate_plus1,2038,New indexed income contributions,248.46392780812164,0,-248.46392780812164
 mixed_all_debt_rate_plus1,2039,HLT-4,0,20.299,20.299
-mixed_all_debt_rate_plus1,2039,HLT-7,0,3443.738,3443.738
+mixed_all_debt_rate_plus1,2039,HLT-7,0,3443.683,3443.683
 mixed_all_debt_rate_plus1,2039,HLT-8,0,0.442,0.442
 mixed_all_debt_rate_plus1,2039,HLT-9,0,418.7,418.7
 mixed_all_debt_rate_plus1,2039,HLT-10,0,50.547,50.547
@@ -15068,7 +15068,7 @@ mixed_all_debt_rate_plus1,2039,housing_extra,0,40.22919867723389,40.229198677233
 mixed_all_debt_rate_plus1,2039,"participation (LAB-10, paid on-ramps)",0,13.49343146550025,13.49343146550025
 mixed_all_debt_rate_plus1,2039,New indexed income contributions,257.81923533602475,0,-257.81923533602475
 mixed_all_debt_rate_plus1,2040,HLT-4,0,21.069,21.069
-mixed_all_debt_rate_plus1,2040,HLT-7,0,3578.703,3578.703
+mixed_all_debt_rate_plus1,2040,HLT-7,0,3578.641,3578.641
 mixed_all_debt_rate_plus1,2040,HLT-8,0,0.452,0.452
 mixed_all_debt_rate_plus1,2040,HLT-9,0,444.231,444.231
 mixed_all_debt_rate_plus1,2040,HLT-10,0,53.712,53.712
@@ -15203,7 +15203,7 @@ mixed_all_debt_rate_plus1,2040,housing_extra,0,39.49390517459657,39.493905174596
 mixed_all_debt_rate_plus1,2040,"participation (LAB-10, paid on-ramps)",0,14.002963870636675,14.002963870636675
 mixed_all_debt_rate_plus1,2040,New indexed income contributions,267.5548800759915,0,-267.5548800759915
 mixed_all_debt_rate_plus1,2041,HLT-4,0,21.971,21.971
-mixed_all_debt_rate_plus1,2041,HLT-7,0,3749.876,3749.876
+mixed_all_debt_rate_plus1,2041,HLT-7,0,3749.811,3749.811
 mixed_all_debt_rate_plus1,2041,HLT-8,0,0.462,0.462
 mixed_all_debt_rate_plus1,2041,HLT-9,0,469.821,469.821
 mixed_all_debt_rate_plus1,2041,HLT-10,0,56.806,56.806
@@ -15338,7 +15338,7 @@ mixed_all_debt_rate_plus1,2041,housing_extra,0,40.9878592740067,40.9878592740067
 mixed_all_debt_rate_plus1,2041,"participation (LAB-10, paid on-ramps)",0,14.532660419659782,14.532660419659782
 mixed_all_debt_rate_plus1,2041,New indexed income contributions,277.67580147233434,0,-277.67580147233434
 mixed_all_debt_rate_plus1,2042,HLT-4,0,22.904,22.904
-mixed_all_debt_rate_plus1,2042,HLT-7,0,3928.101,3928.101
+mixed_all_debt_rate_plus1,2042,HLT-7,0,3928.033,3928.033
 mixed_all_debt_rate_plus1,2042,HLT-8,0,0.473,0.473
 mixed_all_debt_rate_plus1,2042,HLT-9,0,495.829,495.829
 mixed_all_debt_rate_plus1,2042,HLT-10,0,59.95,59.95
@@ -15472,7 +15472,7 @@ mixed_all_debt_rate_plus1,2042,housing_extra,0,42.52556019916822,42.525560199168
 mixed_all_debt_rate_plus1,2042,"participation (LAB-10, paid on-ramps)",0,15.077867848595714,15.077867848595714
 mixed_all_debt_rate_plus1,2042,New indexed income contributions,288.0930895274281,0,-288.0930895274281
 mixed_all_debt_rate_plus1,2043,HLT-4,0,23.875,23.875
-mixed_all_debt_rate_plus1,2043,HLT-7,0,4114.519,4114.519
+mixed_all_debt_rate_plus1,2043,HLT-7,0,4114.447,4114.447
 mixed_all_debt_rate_plus1,2043,HLT-8,0,0.484,0.484
 mixed_all_debt_rate_plus1,2043,HLT-9,0,522.331,522.331
 mixed_all_debt_rate_plus1,2043,HLT-10,0,63.155,63.155
@@ -15606,7 +15606,7 @@ mixed_all_debt_rate_plus1,2043,housing_extra,0,44.117944656518986,44.11794465651
 mixed_all_debt_rate_plus1,2043,"participation (LAB-10, paid on-ramps)",0,15.642463877422685,15.642463877422685
 mixed_all_debt_rate_plus1,2043,New indexed income contributions,298.8808359059606,0,-298.8808359059606
 mixed_all_debt_rate_plus1,2044,HLT-4,0,24.864,24.864
-mixed_all_debt_rate_plus1,2044,HLT-7,0,4309.222,4309.222
+mixed_all_debt_rate_plus1,2044,HLT-7,0,4309.147,4309.147
 mixed_all_debt_rate_plus1,2044,HLT-8,0,0.495,0.495
 mixed_all_debt_rate_plus1,2044,HLT-9,0,549.491,549.491
 mixed_all_debt_rate_plus1,2044,HLT-10,0,66.438,66.438
@@ -15740,7 +15740,7 @@ mixed_all_debt_rate_plus1,2044,housing_extra,0,45.764283532296474,45.76428353229
 mixed_all_debt_rate_plus1,2044,"participation (LAB-10, paid on-ramps)",0,16.22618999147548,16.22618999147548
 mixed_all_debt_rate_plus1,2044,New indexed income contributions,310.0341011636191,0,-310.0341011636191
 mixed_all_debt_rate_plus1,2045,HLT-4,0,25.864,25.864
-mixed_all_debt_rate_plus1,2045,HLT-7,0,4491.55,4491.55
+mixed_all_debt_rate_plus1,2045,HLT-7,0,4491.472,4491.472
 mixed_all_debt_rate_plus1,2045,HLT-8,0,0.506,0.506
 mixed_all_debt_rate_plus1,2045,HLT-9,0,577.276,577.276
 mixed_all_debt_rate_plus1,2045,HLT-10,0,69.798,69.798
@@ -15874,7 +15874,7 @@ mixed_all_debt_rate_plus1,2045,housing_extra,0,47.45509834758788,47.455098347587
 mixed_all_debt_rate_plus1,2045,"participation (LAB-10, paid on-ramps)",0,16.825685500106314,16.825685500106314
 mixed_all_debt_rate_plus1,2045,New indexed income contributions,321.488672524341,0,-321.488672524341
 mixed_all_debt_rate_plus1,2046,HLT-4,0,26.891,26.891
-mixed_all_debt_rate_plus1,2046,HLT-7,0,4672.838,4672.838
+mixed_all_debt_rate_plus1,2046,HLT-7,0,4672.756,4672.756
 mixed_all_debt_rate_plus1,2046,HLT-8,0,0.518,0.518
 mixed_all_debt_rate_plus1,2046,HLT-9,0,606.079,606.079
 mixed_all_debt_rate_plus1,2046,HLT-10,0,73.281,73.281
@@ -16008,7 +16008,7 @@ mixed_all_debt_rate_plus1,2046,housing_extra,0,49.18528530605553,49.185285306055
 mixed_all_debt_rate_plus1,2046,"participation (LAB-10, paid on-ramps)",0,17.439140800658695,17.439140800658695
 mixed_all_debt_rate_plus1,2046,New indexed income contributions,333.20997387793875,0,-333.20997387793875
 mixed_all_debt_rate_plus1,2047,HLT-4,0,27.976,27.976
-mixed_all_debt_rate_plus1,2047,HLT-7,0,4861.071,4861.071
+mixed_all_debt_rate_plus1,2047,HLT-7,0,4860.985,4860.985
 mixed_all_debt_rate_plus1,2047,HLT-8,0,0.53,0.53
 mixed_all_debt_rate_plus1,2047,HLT-9,0,634.981,634.981
 mixed_all_debt_rate_plus1,2047,HLT-10,0,76.775,76.775
@@ -16141,7 +16141,7 @@ mixed_all_debt_rate_plus1,2047,housing_extra,0,50.97015579671243,50.970155796712
 mixed_all_debt_rate_plus1,2047,"participation (LAB-10, paid on-ramps)",0,18.07198470110211,18.07198470110211
 mixed_all_debt_rate_plus1,2047,New indexed income contributions,345.3017335549751,0,-345.3017335549751
 mixed_all_debt_rate_plus1,2048,HLT-4,0,29.064,29.064
-mixed_all_debt_rate_plus1,2048,HLT-7,0,5056.327,5056.327
+mixed_all_debt_rate_plus1,2048,HLT-7,0,5056.236,5056.236
 mixed_all_debt_rate_plus1,2048,HLT-8,0,0.542,0.542
 mixed_all_debt_rate_plus1,2048,HLT-9,0,665.185,665.185
 mixed_all_debt_rate_plus1,2048,HLT-10,0,80.427,80.427
@@ -16274,7 +16274,7 @@ mixed_all_debt_rate_plus1,2048,housing_extra,0,52.80970981955858,52.809709819558
 mixed_all_debt_rate_plus1,2048,"participation (LAB-10, paid on-ramps)",0,18.724217201436563,18.724217201436563
 mixed_all_debt_rate_plus1,2048,New indexed income contributions,357.76395155545,0,-357.76395155545
 mixed_all_debt_rate_plus1,2049,HLT-4,0,30.214,30.214
-mixed_all_debt_rate_plus1,2049,HLT-7,0,5259.134,5259.134
+mixed_all_debt_rate_plus1,2049,HLT-7,0,5259.039,5259.039
 mixed_all_debt_rate_plus1,2049,HLT-8,0,0.555,0.555
 mixed_all_debt_rate_plus1,2049,HLT-9,0,696.234,696.234
 mixed_all_debt_rate_plus1,2049,HLT-10,0,84.181,84.181
@@ -16407,7 +16407,7 @@ mixed_all_debt_rate_plus1,2049,housing_extra,0,54.70759294340659,54.707592943406
 mixed_all_debt_rate_plus1,2049,"participation (LAB-10, paid on-ramps)",0,19.397130874988125,19.397130874988125
 mixed_all_debt_rate_plus1,2049,New indexed income contributions,370.62132510092613,0,-370.62132510092613
 mixed_all_debt_rate_plus1,2050,HLT-4,0,31.389,31.389
-mixed_all_debt_rate_plus1,2050,HLT-7,0,5488.181,5488.181
+mixed_all_debt_rate_plus1,2050,HLT-7,0,5488.082,5488.082
 mixed_all_debt_rate_plus1,2050,HLT-8,0,0.567,0.567
 mixed_all_debt_rate_plus1,2050,HLT-9,0,727.645,727.645
 mixed_all_debt_rate_plus1,2050,HLT-10,0,87.979,87.979
@@ -16539,7 +16539,7 @@ mixed_all_debt_rate_plus1,2050,housing_extra,0,56.66015959944383,56.660159599443
 mixed_all_debt_rate_plus1,2050,"participation (LAB-10, paid on-ramps)",0,20.089433148430718,20.089433148430718
 mixed_all_debt_rate_plus1,2050,New indexed income contributions,383.8491569698409,0,-383.8491569698409
 mixed_all_debt_rate_plus1,2051,HLT-4,0,32.566,32.566
-mixed_all_debt_rate_plus1,2051,HLT-7,0,5736.122,5736.122
+mixed_all_debt_rate_plus1,2051,HLT-7,0,5736.019,5736.019
 mixed_all_debt_rate_plus1,2051,HLT-8,0,0.58,0.58
 mixed_all_debt_rate_plus1,2051,HLT-9,0,760.553,760.553
 mixed_all_debt_rate_plus1,2051,HLT-10,0,91.958,91.958
@@ -16671,7 +16671,7 @@ mixed_all_debt_rate_plus1,2051,housing_extra,0,58.67105535648294,58.671055356482
 mixed_all_debt_rate_plus1,2051,"participation (LAB-10, paid on-ramps)",0,20.802416595090417,20.802416595090417
 mixed_all_debt_rate_plus1,2051,New indexed income contributions,397.47214438375687,0,-397.47214438375687
 mixed_all_debt_rate_plus1,2052,HLT-4,0,33.821,33.821
-mixed_all_debt_rate_plus1,2052,HLT-7,0,5986.155,5986.155
+mixed_all_debt_rate_plus1,2052,HLT-7,0,5986.048,5986.048
 mixed_all_debt_rate_plus1,2052,HLT-8,0,0.594,0.594
 mixed_all_debt_rate_plus1,2052,HLT-9,0,793.729,793.729
 mixed_all_debt_rate_plus1,2052,HLT-10,0,95.969,95.969
@@ -16803,7 +16803,7 @@ mixed_all_debt_rate_plus1,2052,housing_extra,0,60.745384010861564,60.74538401086
 mixed_all_debt_rate_plus1,2052,"participation (LAB-10, paid on-ramps)",0,21.537890817623715,21.537890817623715
 mixed_all_debt_rate_plus1,2052,New indexed income contributions,411.52486345286155,0,-411.52486345286155
 mixed_all_debt_rate_plus1,2053,HLT-4,0,35.095,35.095
-mixed_all_debt_rate_plus1,2053,HLT-7,0,6241.619,6241.619
+mixed_all_debt_rate_plus1,2053,HLT-7,0,6241.507,6241.507
 mixed_all_debt_rate_plus1,2053,HLT-8,0,0.607,0.607
 mixed_all_debt_rate_plus1,2053,HLT-9,0,827.627,827.627
 mixed_all_debt_rate_plus1,2053,HLT-10,0,100.068,100.068
@@ -16935,7 +16935,7 @@ mixed_all_debt_rate_plus1,2053,housing_extra,0,62.8889784726799,62.8889784726799
 mixed_all_debt_rate_plus1,2053,"participation (LAB-10, paid on-ramps)",0,22.297923933352333,22.297923933352333
 mixed_all_debt_rate_plus1,2053,New indexed income contributions,426.0468297316551,0,-426.0468297316551
 mixed_all_debt_rate_plus1,2054,HLT-4,0,36.415,36.415
-mixed_all_debt_rate_plus1,2054,HLT-7,0,6503.633,6503.633
+mixed_all_debt_rate_plus1,2054,HLT-7,0,6503.516,6503.516
 mixed_all_debt_rate_plus1,2054,HLT-8,0,0.621,0.621
 mixed_all_debt_rate_plus1,2054,HLT-9,0,862.392,862.392
 mixed_all_debt_rate_plus1,2054,HLT-10,0,104.271,104.271
@@ -17067,7 +17067,7 @@ mixed_all_debt_rate_plus1,2054,housing_extra,0,65.10402608322552,65.104026083225
 mixed_all_debt_rate_plus1,2054,"participation (LAB-10, paid on-ramps)",0,23.0832914862719,23.0832914862719
 mixed_all_debt_rate_plus1,2054,New indexed income contributions,441.05286155307533,0,-441.05286155307533
 mixed_all_debt_rate_plus1,2055,HLT-4,0,37.812,37.812
-mixed_all_debt_rate_plus1,2055,HLT-7,0,6781.223,6781.223
+mixed_all_debt_rate_plus1,2055,HLT-7,0,6781.101,6781.101
 mixed_all_debt_rate_plus1,2055,HLT-8,0,0.636,0.636
 mixed_all_debt_rate_plus1,2055,HLT-9,0,899.223,899.223
 mixed_all_debt_rate_plus1,2055,HLT-10,0,108.724,108.724
@@ -17199,7 +17199,7 @@ mixed_all_debt_rate_plus1,2055,housing_extra,0,67.39563063883608,67.395630638836
 mixed_all_debt_rate_plus1,2055,"participation (LAB-10, paid on-ramps)",0,23.89580307903892,23.89580307903892
 mixed_all_debt_rate_plus1,2055,New indexed income contributions,456.5775350273094,0,-456.5775350273094
 mixed_all_debt_rate_plus1,2056,HLT-4,0,39.233,39.233
-mixed_all_debt_rate_plus1,2056,HLT-7,0,7070.367,7070.367
+mixed_all_debt_rate_plus1,2056,HLT-7,0,7070.24,7070.24
 mixed_all_debt_rate_plus1,2056,HLT-8,0,0.65,0.65
 mixed_all_debt_rate_plus1,2056,HLT-9,0,937.593,937.593
 mixed_all_debt_rate_plus1,2056,HLT-10,0,113.364,113.364
@@ -17440,7 +17440,7 @@ mixed_no_macro_translation,2031,HLT-1E,0,19.855,19.855
 mixed_no_macro_translation,2031,HLT-2,0,40.5,40.5
 mixed_no_macro_translation,2031,HLT-4,0,51.828,51.828
 mixed_no_macro_translation,2031,HLT-6,0,-57.22,-57.22
-mixed_no_macro_translation,2031,HLT-7,0,366.649,366.649
+mixed_no_macro_translation,2031,HLT-7,0,366.642,366.642
 mixed_no_macro_translation,2031,HLT-8,0,0.369,0.369
 mixed_no_macro_translation,2031,HLT-11,0,1.113,1.113
 mixed_no_macro_translation,2031,FAM-1,0,155.426,155.426
@@ -17559,7 +17559,7 @@ mixed_no_macro_translation,2031,"participation (LAB-10, paid on-ramps)",0,5.0168
 mixed_no_macro_translation,2032,HLT-2,0,78.0,78.0
 mixed_no_macro_translation,2032,HLT-4,0,72.636,72.636
 mixed_no_macro_translation,2032,HLT-6,0,-70.136,-70.136
-mixed_no_macro_translation,2032,HLT-7,0,532.76,532.76
+mixed_no_macro_translation,2032,HLT-7,0,532.752,532.752
 mixed_no_macro_translation,2032,HLT-8,0,0.377,0.377
 mixed_no_macro_translation,2032,HLT-11,0,1.49,1.49
 mixed_no_macro_translation,2032,FAM-1,0,158.938,158.938
@@ -17680,7 +17680,7 @@ mixed_no_macro_translation,2032,"participation (LAB-10, paid on-ramps)",0,7.8090
 mixed_no_macro_translation,2033,HLT-2,0,113.0,113.0
 mixed_no_macro_translation,2033,HLT-4,0,72.729,72.729
 mixed_no_macro_translation,2033,HLT-6,0,-75.542,-75.542
-mixed_no_macro_translation,2033,HLT-7,0,975.865,975.865
+mixed_no_macro_translation,2033,HLT-7,0,975.849,975.849
 mixed_no_macro_translation,2033,HLT-8,0,0.386,0.386
 mixed_no_macro_translation,2033,HLT-11,0,1.49,1.49
 mixed_no_macro_translation,2033,FAM-1,0,162.537,162.537
@@ -17804,7 +17804,7 @@ mixed_no_macro_translation,2033,New indexed income contributions,68.816173513813
 mixed_no_macro_translation,2034,HLT-2,0,133.25,133.25
 mixed_no_macro_translation,2034,HLT-4,0,71.559,71.559
 mixed_no_macro_translation,2034,HLT-6,0,-81.399,-81.399
-mixed_no_macro_translation,2034,HLT-7,0,1570.572,1570.572
+mixed_no_macro_translation,2034,HLT-7,0,1570.547,1570.547
 mixed_no_macro_translation,2034,HLT-8,0,0.395,0.395
 mixed_no_macro_translation,2034,HLT-11,0,1.49,1.49
 mixed_no_macro_translation,2034,FAM-1,0,166.227,166.227
@@ -17926,7 +17926,7 @@ mixed_no_macro_translation,2034,New indexed income contributions,142.82666666666
 mixed_no_macro_translation,2035,HLT-2,0,34.25,34.25
 mixed_no_macro_translation,2035,HLT-4,0,70.232,70.232
 mixed_no_macro_translation,2035,HLT-6,0,-20.725,-20.725
-mixed_no_macro_translation,2035,HLT-7,0,2668.171,2668.171
+mixed_no_macro_translation,2035,HLT-7,0,2668.13,2668.13
 mixed_no_macro_translation,2035,HLT-8,0,0.404,0.404
 mixed_no_macro_translation,2035,HLT-11,0,4.848,4.848
 mixed_no_macro_translation,2035,FAM-1,0,169.977,169.977
@@ -18060,7 +18060,7 @@ mixed_no_macro_translation,2035,housing_extra,0,6.938372964442921,6.938372964442
 mixed_no_macro_translation,2035,"participation (LAB-10, paid on-ramps)",0,11.636132853271599,11.636132853271599
 mixed_no_macro_translation,2035,New indexed income contributions,222.33179767276184,0,-222.33179767276184
 mixed_no_macro_translation,2036,HLT-4,0,30.427,30.427
-mixed_no_macro_translation,2036,HLT-7,0,3092.759,3092.759
+mixed_no_macro_translation,2036,HLT-7,0,3092.712,3092.712
 mixed_no_macro_translation,2036,HLT-8,0,0.413,0.413
 mixed_no_macro_translation,2036,HLT-9,0,229.419,229.419
 mixed_no_macro_translation,2036,HLT-10,0,29.186,29.186
@@ -18195,7 +18195,7 @@ mixed_no_macro_translation,2036,housing_extra,0,14.40102959254209,14.40102959254
 mixed_no_macro_translation,2036,"participation (LAB-10, paid on-ramps)",0,12.075762892934211,12.075762892934211
 mixed_no_macro_translation,2036,New indexed income contributions,230.73181667062457,0,-230.73181667062457
 mixed_no_macro_translation,2037,HLT-4,0,18.847,18.847
-mixed_no_macro_translation,2037,HLT-7,0,3206.382,3206.382
+mixed_no_macro_translation,2037,HLT-7,0,3206.332,3206.332
 mixed_no_macro_translation,2037,HLT-8,0,0.422,0.422
 mixed_no_macro_translation,2037,HLT-9,0,335.374,335.374
 mixed_no_macro_translation,2037,HLT-10,0,41.943,41.943
@@ -18333,7 +18333,7 @@ mixed_no_macro_translation,2037,housing_extra,0,22.41585501741388,22.41585501741
 mixed_no_macro_translation,2037,"participation (LAB-10, paid on-ramps)",0,12.530981366909218,12.530981366909218
 mixed_no_macro_translation,2037,New indexed income contributions,239.42968416053193,0,-239.42968416053193
 mixed_no_macro_translation,2038,HLT-4,0,19.555,19.555
-mixed_no_macro_translation,2038,HLT-7,0,3330.405,3330.405
+mixed_no_macro_translation,2038,HLT-7,0,3330.352,3330.352
 mixed_no_macro_translation,2038,HLT-8,0,0.432,0.432
 mixed_no_macro_translation,2038,HLT-9,0,378.507,378.507
 mixed_no_macro_translation,2038,HLT-10,0,46.325,46.325
@@ -18472,7 +18472,7 @@ mixed_no_macro_translation,2038,housing_extra,0,31.015543748367225,31.0155437483
 mixed_no_macro_translation,2038,"participation (LAB-10, paid on-ramps)",0,13.003804689585284,13.003804689585284
 mixed_no_macro_translation,2038,New indexed income contributions,248.46392780812164,0,-248.46392780812164
 mixed_no_macro_translation,2039,HLT-4,0,20.299,20.299
-mixed_no_macro_translation,2039,HLT-7,0,3443.738,3443.738
+mixed_no_macro_translation,2039,HLT-7,0,3443.683,3443.683
 mixed_no_macro_translation,2039,HLT-8,0,0.442,0.442
 mixed_no_macro_translation,2039,HLT-9,0,418.7,418.7
 mixed_no_macro_translation,2039,HLT-10,0,50.547,50.547
@@ -18611,7 +18611,7 @@ mixed_no_macro_translation,2039,housing_extra,0,40.22919867723389,40.22919867723
 mixed_no_macro_translation,2039,"participation (LAB-10, paid on-ramps)",0,13.49343146550025,13.49343146550025
 mixed_no_macro_translation,2039,New indexed income contributions,257.81923533602475,0,-257.81923533602475
 mixed_no_macro_translation,2040,HLT-4,0,21.069,21.069
-mixed_no_macro_translation,2040,HLT-7,0,3578.703,3578.703
+mixed_no_macro_translation,2040,HLT-7,0,3578.641,3578.641
 mixed_no_macro_translation,2040,HLT-8,0,0.452,0.452
 mixed_no_macro_translation,2040,HLT-9,0,444.231,444.231
 mixed_no_macro_translation,2040,HLT-10,0,53.712,53.712
@@ -18746,7 +18746,7 @@ mixed_no_macro_translation,2040,housing_extra,0,39.49390517459657,39.49390517459
 mixed_no_macro_translation,2040,"participation (LAB-10, paid on-ramps)",0,14.002963870636675,14.002963870636675
 mixed_no_macro_translation,2040,New indexed income contributions,267.5548800759915,0,-267.5548800759915
 mixed_no_macro_translation,2041,HLT-4,0,21.971,21.971
-mixed_no_macro_translation,2041,HLT-7,0,3749.876,3749.876
+mixed_no_macro_translation,2041,HLT-7,0,3749.811,3749.811
 mixed_no_macro_translation,2041,HLT-8,0,0.462,0.462
 mixed_no_macro_translation,2041,HLT-9,0,469.821,469.821
 mixed_no_macro_translation,2041,HLT-10,0,56.806,56.806
@@ -18881,7 +18881,7 @@ mixed_no_macro_translation,2041,housing_extra,0,40.9878592740067,40.987859274006
 mixed_no_macro_translation,2041,"participation (LAB-10, paid on-ramps)",0,14.532660419659782,14.532660419659782
 mixed_no_macro_translation,2041,New indexed income contributions,277.67580147233434,0,-277.67580147233434
 mixed_no_macro_translation,2042,HLT-4,0,22.904,22.904
-mixed_no_macro_translation,2042,HLT-7,0,3928.101,3928.101
+mixed_no_macro_translation,2042,HLT-7,0,3928.033,3928.033
 mixed_no_macro_translation,2042,HLT-8,0,0.473,0.473
 mixed_no_macro_translation,2042,HLT-9,0,495.829,495.829
 mixed_no_macro_translation,2042,HLT-10,0,59.95,59.95
@@ -19015,7 +19015,7 @@ mixed_no_macro_translation,2042,housing_extra,0,42.52556019916822,42.52556019916
 mixed_no_macro_translation,2042,"participation (LAB-10, paid on-ramps)",0,15.077867848595714,15.077867848595714
 mixed_no_macro_translation,2042,New indexed income contributions,288.0930895274281,0,-288.0930895274281
 mixed_no_macro_translation,2043,HLT-4,0,23.875,23.875
-mixed_no_macro_translation,2043,HLT-7,0,4114.519,4114.519
+mixed_no_macro_translation,2043,HLT-7,0,4114.447,4114.447
 mixed_no_macro_translation,2043,HLT-8,0,0.484,0.484
 mixed_no_macro_translation,2043,HLT-9,0,522.331,522.331
 mixed_no_macro_translation,2043,HLT-10,0,63.155,63.155
@@ -19149,7 +19149,7 @@ mixed_no_macro_translation,2043,housing_extra,0,44.117944656518986,44.1179446565
 mixed_no_macro_translation,2043,"participation (LAB-10, paid on-ramps)",0,15.642463877422685,15.642463877422685
 mixed_no_macro_translation,2043,New indexed income contributions,298.8808359059606,0,-298.8808359059606
 mixed_no_macro_translation,2044,HLT-4,0,24.864,24.864
-mixed_no_macro_translation,2044,HLT-7,0,4309.222,4309.222
+mixed_no_macro_translation,2044,HLT-7,0,4309.147,4309.147
 mixed_no_macro_translation,2044,HLT-8,0,0.495,0.495
 mixed_no_macro_translation,2044,HLT-9,0,549.491,549.491
 mixed_no_macro_translation,2044,HLT-10,0,66.438,66.438
@@ -19283,7 +19283,7 @@ mixed_no_macro_translation,2044,housing_extra,0,45.764283532296474,45.7642835322
 mixed_no_macro_translation,2044,"participation (LAB-10, paid on-ramps)",0,16.22618999147548,16.22618999147548
 mixed_no_macro_translation,2044,New indexed income contributions,310.0341011636191,0,-310.0341011636191
 mixed_no_macro_translation,2045,HLT-4,0,25.864,25.864
-mixed_no_macro_translation,2045,HLT-7,0,4491.55,4491.55
+mixed_no_macro_translation,2045,HLT-7,0,4491.472,4491.472
 mixed_no_macro_translation,2045,HLT-8,0,0.506,0.506
 mixed_no_macro_translation,2045,HLT-9,0,577.276,577.276
 mixed_no_macro_translation,2045,HLT-10,0,69.798,69.798
@@ -19417,7 +19417,7 @@ mixed_no_macro_translation,2045,housing_extra,0,47.45509834758788,47.45509834758
 mixed_no_macro_translation,2045,"participation (LAB-10, paid on-ramps)",0,16.825685500106314,16.825685500106314
 mixed_no_macro_translation,2045,New indexed income contributions,321.488672524341,0,-321.488672524341
 mixed_no_macro_translation,2046,HLT-4,0,26.891,26.891
-mixed_no_macro_translation,2046,HLT-7,0,4672.838,4672.838
+mixed_no_macro_translation,2046,HLT-7,0,4672.756,4672.756
 mixed_no_macro_translation,2046,HLT-8,0,0.518,0.518
 mixed_no_macro_translation,2046,HLT-9,0,606.079,606.079
 mixed_no_macro_translation,2046,HLT-10,0,73.281,73.281
@@ -19551,7 +19551,7 @@ mixed_no_macro_translation,2046,housing_extra,0,49.18528530605553,49.18528530605
 mixed_no_macro_translation,2046,"participation (LAB-10, paid on-ramps)",0,17.439140800658695,17.439140800658695
 mixed_no_macro_translation,2046,New indexed income contributions,333.20997387793875,0,-333.20997387793875
 mixed_no_macro_translation,2047,HLT-4,0,27.976,27.976
-mixed_no_macro_translation,2047,HLT-7,0,4861.071,4861.071
+mixed_no_macro_translation,2047,HLT-7,0,4860.985,4860.985
 mixed_no_macro_translation,2047,HLT-8,0,0.53,0.53
 mixed_no_macro_translation,2047,HLT-9,0,634.981,634.981
 mixed_no_macro_translation,2047,HLT-10,0,76.775,76.775
@@ -19684,7 +19684,7 @@ mixed_no_macro_translation,2047,housing_extra,0,50.97015579671243,50.97015579671
 mixed_no_macro_translation,2047,"participation (LAB-10, paid on-ramps)",0,18.07198470110211,18.07198470110211
 mixed_no_macro_translation,2047,New indexed income contributions,345.3017335549751,0,-345.3017335549751
 mixed_no_macro_translation,2048,HLT-4,0,29.064,29.064
-mixed_no_macro_translation,2048,HLT-7,0,5056.327,5056.327
+mixed_no_macro_translation,2048,HLT-7,0,5056.236,5056.236
 mixed_no_macro_translation,2048,HLT-8,0,0.542,0.542
 mixed_no_macro_translation,2048,HLT-9,0,665.185,665.185
 mixed_no_macro_translation,2048,HLT-10,0,80.427,80.427
@@ -19817,7 +19817,7 @@ mixed_no_macro_translation,2048,housing_extra,0,52.80970981955858,52.80970981955
 mixed_no_macro_translation,2048,"participation (LAB-10, paid on-ramps)",0,18.724217201436563,18.724217201436563
 mixed_no_macro_translation,2048,New indexed income contributions,357.76395155545,0,-357.76395155545
 mixed_no_macro_translation,2049,HLT-4,0,30.214,30.214
-mixed_no_macro_translation,2049,HLT-7,0,5259.134,5259.134
+mixed_no_macro_translation,2049,HLT-7,0,5259.039,5259.039
 mixed_no_macro_translation,2049,HLT-8,0,0.555,0.555
 mixed_no_macro_translation,2049,HLT-9,0,696.234,696.234
 mixed_no_macro_translation,2049,HLT-10,0,84.181,84.181
@@ -19950,7 +19950,7 @@ mixed_no_macro_translation,2049,housing_extra,0,54.70759294340659,54.70759294340
 mixed_no_macro_translation,2049,"participation (LAB-10, paid on-ramps)",0,19.397130874988125,19.397130874988125
 mixed_no_macro_translation,2049,New indexed income contributions,370.62132510092613,0,-370.62132510092613
 mixed_no_macro_translation,2050,HLT-4,0,31.389,31.389
-mixed_no_macro_translation,2050,HLT-7,0,5488.181,5488.181
+mixed_no_macro_translation,2050,HLT-7,0,5488.082,5488.082
 mixed_no_macro_translation,2050,HLT-8,0,0.567,0.567
 mixed_no_macro_translation,2050,HLT-9,0,727.645,727.645
 mixed_no_macro_translation,2050,HLT-10,0,87.979,87.979
@@ -20082,7 +20082,7 @@ mixed_no_macro_translation,2050,housing_extra,0,56.66015959944383,56.66015959944
 mixed_no_macro_translation,2050,"participation (LAB-10, paid on-ramps)",0,20.089433148430718,20.089433148430718
 mixed_no_macro_translation,2050,New indexed income contributions,383.8491569698409,0,-383.8491569698409
 mixed_no_macro_translation,2051,HLT-4,0,32.566,32.566
-mixed_no_macro_translation,2051,HLT-7,0,5736.122,5736.122
+mixed_no_macro_translation,2051,HLT-7,0,5736.019,5736.019
 mixed_no_macro_translation,2051,HLT-8,0,0.58,0.58
 mixed_no_macro_translation,2051,HLT-9,0,760.553,760.553
 mixed_no_macro_translation,2051,HLT-10,0,91.958,91.958
@@ -20214,7 +20214,7 @@ mixed_no_macro_translation,2051,housing_extra,0,58.67105535648294,58.67105535648
 mixed_no_macro_translation,2051,"participation (LAB-10, paid on-ramps)",0,20.802416595090417,20.802416595090417
 mixed_no_macro_translation,2051,New indexed income contributions,397.47214438375687,0,-397.47214438375687
 mixed_no_macro_translation,2052,HLT-4,0,33.821,33.821
-mixed_no_macro_translation,2052,HLT-7,0,5986.155,5986.155
+mixed_no_macro_translation,2052,HLT-7,0,5986.048,5986.048
 mixed_no_macro_translation,2052,HLT-8,0,0.594,0.594
 mixed_no_macro_translation,2052,HLT-9,0,793.729,793.729
 mixed_no_macro_translation,2052,HLT-10,0,95.969,95.969
@@ -20346,7 +20346,7 @@ mixed_no_macro_translation,2052,housing_extra,0,60.745384010861564,60.7453840108
 mixed_no_macro_translation,2052,"participation (LAB-10, paid on-ramps)",0,21.537890817623715,21.537890817623715
 mixed_no_macro_translation,2052,New indexed income contributions,411.52486345286155,0,-411.52486345286155
 mixed_no_macro_translation,2053,HLT-4,0,35.095,35.095
-mixed_no_macro_translation,2053,HLT-7,0,6241.619,6241.619
+mixed_no_macro_translation,2053,HLT-7,0,6241.507,6241.507
 mixed_no_macro_translation,2053,HLT-8,0,0.607,0.607
 mixed_no_macro_translation,2053,HLT-9,0,827.627,827.627
 mixed_no_macro_translation,2053,HLT-10,0,100.068,100.068
@@ -20478,7 +20478,7 @@ mixed_no_macro_translation,2053,housing_extra,0,62.8889784726799,62.888978472679
 mixed_no_macro_translation,2053,"participation (LAB-10, paid on-ramps)",0,22.297923933352333,22.297923933352333
 mixed_no_macro_translation,2053,New indexed income contributions,426.0468297316551,0,-426.0468297316551
 mixed_no_macro_translation,2054,HLT-4,0,36.415,36.415
-mixed_no_macro_translation,2054,HLT-7,0,6503.633,6503.633
+mixed_no_macro_translation,2054,HLT-7,0,6503.516,6503.516
 mixed_no_macro_translation,2054,HLT-8,0,0.621,0.621
 mixed_no_macro_translation,2054,HLT-9,0,862.392,862.392
 mixed_no_macro_translation,2054,HLT-10,0,104.271,104.271
@@ -20610,7 +20610,7 @@ mixed_no_macro_translation,2054,housing_extra,0,65.10402608322552,65.10402608322
 mixed_no_macro_translation,2054,"participation (LAB-10, paid on-ramps)",0,23.0832914862719,23.0832914862719
 mixed_no_macro_translation,2054,New indexed income contributions,441.05286155307533,0,-441.05286155307533
 mixed_no_macro_translation,2055,HLT-4,0,37.812,37.812
-mixed_no_macro_translation,2055,HLT-7,0,6781.223,6781.223
+mixed_no_macro_translation,2055,HLT-7,0,6781.101,6781.101
 mixed_no_macro_translation,2055,HLT-8,0,0.636,0.636
 mixed_no_macro_translation,2055,HLT-9,0,899.223,899.223
 mixed_no_macro_translation,2055,HLT-10,0,108.724,108.724
@@ -20742,7 +20742,7 @@ mixed_no_macro_translation,2055,housing_extra,0,67.39563063883608,67.39563063883
 mixed_no_macro_translation,2055,"participation (LAB-10, paid on-ramps)",0,23.89580307903892,23.89580307903892
 mixed_no_macro_translation,2055,New indexed income contributions,456.5775350273094,0,-456.5775350273094
 mixed_no_macro_translation,2056,HLT-4,0,39.233,39.233
-mixed_no_macro_translation,2056,HLT-7,0,7070.367,7070.367
+mixed_no_macro_translation,2056,HLT-7,0,7070.24,7070.24
 mixed_no_macro_translation,2056,HLT-8,0,0.65,0.65
 mixed_no_macro_translation,2056,HLT-9,0,937.593,937.593
 mixed_no_macro_translation,2056,HLT-10,0,113.364,113.364
@@ -20983,7 +20983,7 @@ mixed_leave_admin_high,2031,HLT-1E,0,19.855,19.855
 mixed_leave_admin_high,2031,HLT-2,0,40.5,40.5
 mixed_leave_admin_high,2031,HLT-4,0,51.828,51.828
 mixed_leave_admin_high,2031,HLT-6,0,-57.22,-57.22
-mixed_leave_admin_high,2031,HLT-7,0,366.649,366.649
+mixed_leave_admin_high,2031,HLT-7,0,366.642,366.642
 mixed_leave_admin_high,2031,HLT-8,0,0.369,0.369
 mixed_leave_admin_high,2031,HLT-11,0,1.113,1.113
 mixed_leave_admin_high,2031,FAM-1,0,155.426,155.426
@@ -21102,7 +21102,7 @@ mixed_leave_admin_high,2031,"participation (LAB-10, paid on-ramps)",0,5.01683899
 mixed_leave_admin_high,2032,HLT-2,0,78.0,78.0
 mixed_leave_admin_high,2032,HLT-4,0,72.636,72.636
 mixed_leave_admin_high,2032,HLT-6,0,-70.136,-70.136
-mixed_leave_admin_high,2032,HLT-7,0,532.76,532.76
+mixed_leave_admin_high,2032,HLT-7,0,532.752,532.752
 mixed_leave_admin_high,2032,HLT-8,0,0.377,0.377
 mixed_leave_admin_high,2032,HLT-11,0,1.49,1.49
 mixed_leave_admin_high,2032,FAM-1,0,158.938,158.938
@@ -21223,7 +21223,7 @@ mixed_leave_admin_high,2032,"participation (LAB-10, paid on-ramps)",0,7.80904943
 mixed_leave_admin_high,2033,HLT-2,0,113.0,113.0
 mixed_leave_admin_high,2033,HLT-4,0,72.729,72.729
 mixed_leave_admin_high,2033,HLT-6,0,-75.542,-75.542
-mixed_leave_admin_high,2033,HLT-7,0,975.865,975.865
+mixed_leave_admin_high,2033,HLT-7,0,975.849,975.849
 mixed_leave_admin_high,2033,HLT-8,0,0.386,0.386
 mixed_leave_admin_high,2033,HLT-11,0,1.49,1.49
 mixed_leave_admin_high,2033,FAM-1,0,162.537,162.537
@@ -21347,7 +21347,7 @@ mixed_leave_admin_high,2033,New indexed income contributions,68.81617351381303,0
 mixed_leave_admin_high,2034,HLT-2,0,133.25,133.25
 mixed_leave_admin_high,2034,HLT-4,0,71.559,71.559
 mixed_leave_admin_high,2034,HLT-6,0,-81.399,-81.399
-mixed_leave_admin_high,2034,HLT-7,0,1570.572,1570.572
+mixed_leave_admin_high,2034,HLT-7,0,1570.547,1570.547
 mixed_leave_admin_high,2034,HLT-8,0,0.395,0.395
 mixed_leave_admin_high,2034,HLT-11,0,1.49,1.49
 mixed_leave_admin_high,2034,FAM-1,0,166.227,166.227
@@ -21469,7 +21469,7 @@ mixed_leave_admin_high,2034,New indexed income contributions,142.82666666666668,
 mixed_leave_admin_high,2035,HLT-2,0,34.25,34.25
 mixed_leave_admin_high,2035,HLT-4,0,70.232,70.232
 mixed_leave_admin_high,2035,HLT-6,0,-20.725,-20.725
-mixed_leave_admin_high,2035,HLT-7,0,2668.171,2668.171
+mixed_leave_admin_high,2035,HLT-7,0,2668.13,2668.13
 mixed_leave_admin_high,2035,HLT-8,0,0.404,0.404
 mixed_leave_admin_high,2035,HLT-11,0,4.848,4.848
 mixed_leave_admin_high,2035,FAM-1,0,169.977,169.977
@@ -21603,7 +21603,7 @@ mixed_leave_admin_high,2035,housing_extra,0,6.938372964442921,6.938372964442921
 mixed_leave_admin_high,2035,"participation (LAB-10, paid on-ramps)",0,11.636132853271599,11.636132853271599
 mixed_leave_admin_high,2035,New indexed income contributions,222.33179767276184,0,-222.33179767276184
 mixed_leave_admin_high,2036,HLT-4,0,30.427,30.427
-mixed_leave_admin_high,2036,HLT-7,0,3092.759,3092.759
+mixed_leave_admin_high,2036,HLT-7,0,3092.712,3092.712
 mixed_leave_admin_high,2036,HLT-8,0,0.413,0.413
 mixed_leave_admin_high,2036,HLT-9,0,229.419,229.419
 mixed_leave_admin_high,2036,HLT-10,0,29.186,29.186
@@ -21738,7 +21738,7 @@ mixed_leave_admin_high,2036,housing_extra,0,14.40102959254209,14.40102959254209
 mixed_leave_admin_high,2036,"participation (LAB-10, paid on-ramps)",0,12.075762892934211,12.075762892934211
 mixed_leave_admin_high,2036,New indexed income contributions,230.73181667062457,0,-230.73181667062457
 mixed_leave_admin_high,2037,HLT-4,0,18.847,18.847
-mixed_leave_admin_high,2037,HLT-7,0,3206.382,3206.382
+mixed_leave_admin_high,2037,HLT-7,0,3206.332,3206.332
 mixed_leave_admin_high,2037,HLT-8,0,0.422,0.422
 mixed_leave_admin_high,2037,HLT-9,0,335.374,335.374
 mixed_leave_admin_high,2037,HLT-10,0,41.943,41.943
@@ -21876,7 +21876,7 @@ mixed_leave_admin_high,2037,housing_extra,0,22.41585501741388,22.41585501741388
 mixed_leave_admin_high,2037,"participation (LAB-10, paid on-ramps)",0,12.530981366909218,12.530981366909218
 mixed_leave_admin_high,2037,New indexed income contributions,239.42968416053193,0,-239.42968416053193
 mixed_leave_admin_high,2038,HLT-4,0,19.555,19.555
-mixed_leave_admin_high,2038,HLT-7,0,3330.405,3330.405
+mixed_leave_admin_high,2038,HLT-7,0,3330.352,3330.352
 mixed_leave_admin_high,2038,HLT-8,0,0.432,0.432
 mixed_leave_admin_high,2038,HLT-9,0,378.507,378.507
 mixed_leave_admin_high,2038,HLT-10,0,46.325,46.325
@@ -22015,7 +22015,7 @@ mixed_leave_admin_high,2038,housing_extra,0,31.015543748367225,31.01554374836722
 mixed_leave_admin_high,2038,"participation (LAB-10, paid on-ramps)",0,13.003804689585284,13.003804689585284
 mixed_leave_admin_high,2038,New indexed income contributions,248.46392780812164,0,-248.46392780812164
 mixed_leave_admin_high,2039,HLT-4,0,20.299,20.299
-mixed_leave_admin_high,2039,HLT-7,0,3443.738,3443.738
+mixed_leave_admin_high,2039,HLT-7,0,3443.683,3443.683
 mixed_leave_admin_high,2039,HLT-8,0,0.442,0.442
 mixed_leave_admin_high,2039,HLT-9,0,418.7,418.7
 mixed_leave_admin_high,2039,HLT-10,0,50.547,50.547
@@ -22154,7 +22154,7 @@ mixed_leave_admin_high,2039,housing_extra,0,40.22919867723389,40.22919867723389
 mixed_leave_admin_high,2039,"participation (LAB-10, paid on-ramps)",0,13.49343146550025,13.49343146550025
 mixed_leave_admin_high,2039,New indexed income contributions,257.81923533602475,0,-257.81923533602475
 mixed_leave_admin_high,2040,HLT-4,0,21.069,21.069
-mixed_leave_admin_high,2040,HLT-7,0,3578.703,3578.703
+mixed_leave_admin_high,2040,HLT-7,0,3578.641,3578.641
 mixed_leave_admin_high,2040,HLT-8,0,0.452,0.452
 mixed_leave_admin_high,2040,HLT-9,0,444.231,444.231
 mixed_leave_admin_high,2040,HLT-10,0,53.712,53.712
@@ -22289,7 +22289,7 @@ mixed_leave_admin_high,2040,housing_extra,0,39.49390517459657,39.49390517459657
 mixed_leave_admin_high,2040,"participation (LAB-10, paid on-ramps)",0,14.002963870636675,14.002963870636675
 mixed_leave_admin_high,2040,New indexed income contributions,267.5548800759915,0,-267.5548800759915
 mixed_leave_admin_high,2041,HLT-4,0,21.971,21.971
-mixed_leave_admin_high,2041,HLT-7,0,3749.876,3749.876
+mixed_leave_admin_high,2041,HLT-7,0,3749.811,3749.811
 mixed_leave_admin_high,2041,HLT-8,0,0.462,0.462
 mixed_leave_admin_high,2041,HLT-9,0,469.821,469.821
 mixed_leave_admin_high,2041,HLT-10,0,56.806,56.806
@@ -22424,7 +22424,7 @@ mixed_leave_admin_high,2041,housing_extra,0,40.9878592740067,40.9878592740067
 mixed_leave_admin_high,2041,"participation (LAB-10, paid on-ramps)",0,14.532660419659782,14.532660419659782
 mixed_leave_admin_high,2041,New indexed income contributions,277.67580147233434,0,-277.67580147233434
 mixed_leave_admin_high,2042,HLT-4,0,22.904,22.904
-mixed_leave_admin_high,2042,HLT-7,0,3928.101,3928.101
+mixed_leave_admin_high,2042,HLT-7,0,3928.033,3928.033
 mixed_leave_admin_high,2042,HLT-8,0,0.473,0.473
 mixed_leave_admin_high,2042,HLT-9,0,495.829,495.829
 mixed_leave_admin_high,2042,HLT-10,0,59.95,59.95
@@ -22558,7 +22558,7 @@ mixed_leave_admin_high,2042,housing_extra,0,42.52556019916822,42.52556019916822
 mixed_leave_admin_high,2042,"participation (LAB-10, paid on-ramps)",0,15.077867848595714,15.077867848595714
 mixed_leave_admin_high,2042,New indexed income contributions,288.0930895274281,0,-288.0930895274281
 mixed_leave_admin_high,2043,HLT-4,0,23.875,23.875
-mixed_leave_admin_high,2043,HLT-7,0,4114.519,4114.519
+mixed_leave_admin_high,2043,HLT-7,0,4114.447,4114.447
 mixed_leave_admin_high,2043,HLT-8,0,0.484,0.484
 mixed_leave_admin_high,2043,HLT-9,0,522.331,522.331
 mixed_leave_admin_high,2043,HLT-10,0,63.155,63.155
@@ -22692,7 +22692,7 @@ mixed_leave_admin_high,2043,housing_extra,0,44.117944656518986,44.11794465651898
 mixed_leave_admin_high,2043,"participation (LAB-10, paid on-ramps)",0,15.642463877422685,15.642463877422685
 mixed_leave_admin_high,2043,New indexed income contributions,298.8808359059606,0,-298.8808359059606
 mixed_leave_admin_high,2044,HLT-4,0,24.864,24.864
-mixed_leave_admin_high,2044,HLT-7,0,4309.222,4309.222
+mixed_leave_admin_high,2044,HLT-7,0,4309.147,4309.147
 mixed_leave_admin_high,2044,HLT-8,0,0.495,0.495
 mixed_leave_admin_high,2044,HLT-9,0,549.491,549.491
 mixed_leave_admin_high,2044,HLT-10,0,66.438,66.438
@@ -22826,7 +22826,7 @@ mixed_leave_admin_high,2044,housing_extra,0,45.764283532296474,45.76428353229647
 mixed_leave_admin_high,2044,"participation (LAB-10, paid on-ramps)",0,16.22618999147548,16.22618999147548
 mixed_leave_admin_high,2044,New indexed income contributions,310.0341011636191,0,-310.0341011636191
 mixed_leave_admin_high,2045,HLT-4,0,25.864,25.864
-mixed_leave_admin_high,2045,HLT-7,0,4491.55,4491.55
+mixed_leave_admin_high,2045,HLT-7,0,4491.472,4491.472
 mixed_leave_admin_high,2045,HLT-8,0,0.506,0.506
 mixed_leave_admin_high,2045,HLT-9,0,577.276,577.276
 mixed_leave_admin_high,2045,HLT-10,0,69.798,69.798
@@ -22960,7 +22960,7 @@ mixed_leave_admin_high,2045,housing_extra,0,47.45509834758788,47.45509834758788
 mixed_leave_admin_high,2045,"participation (LAB-10, paid on-ramps)",0,16.825685500106314,16.825685500106314
 mixed_leave_admin_high,2045,New indexed income contributions,321.488672524341,0,-321.488672524341
 mixed_leave_admin_high,2046,HLT-4,0,26.891,26.891
-mixed_leave_admin_high,2046,HLT-7,0,4672.838,4672.838
+mixed_leave_admin_high,2046,HLT-7,0,4672.756,4672.756
 mixed_leave_admin_high,2046,HLT-8,0,0.518,0.518
 mixed_leave_admin_high,2046,HLT-9,0,606.079,606.079
 mixed_leave_admin_high,2046,HLT-10,0,73.281,73.281
@@ -23094,7 +23094,7 @@ mixed_leave_admin_high,2046,housing_extra,0,49.18528530605553,49.18528530605553
 mixed_leave_admin_high,2046,"participation (LAB-10, paid on-ramps)",0,17.439140800658695,17.439140800658695
 mixed_leave_admin_high,2046,New indexed income contributions,333.20997387793875,0,-333.20997387793875
 mixed_leave_admin_high,2047,HLT-4,0,27.976,27.976
-mixed_leave_admin_high,2047,HLT-7,0,4861.071,4861.071
+mixed_leave_admin_high,2047,HLT-7,0,4860.985,4860.985
 mixed_leave_admin_high,2047,HLT-8,0,0.53,0.53
 mixed_leave_admin_high,2047,HLT-9,0,634.981,634.981
 mixed_leave_admin_high,2047,HLT-10,0,76.775,76.775
@@ -23227,7 +23227,7 @@ mixed_leave_admin_high,2047,housing_extra,0,50.97015579671243,50.97015579671243
 mixed_leave_admin_high,2047,"participation (LAB-10, paid on-ramps)",0,18.07198470110211,18.07198470110211
 mixed_leave_admin_high,2047,New indexed income contributions,345.3017335549751,0,-345.3017335549751
 mixed_leave_admin_high,2048,HLT-4,0,29.064,29.064
-mixed_leave_admin_high,2048,HLT-7,0,5056.327,5056.327
+mixed_leave_admin_high,2048,HLT-7,0,5056.236,5056.236
 mixed_leave_admin_high,2048,HLT-8,0,0.542,0.542
 mixed_leave_admin_high,2048,HLT-9,0,665.185,665.185
 mixed_leave_admin_high,2048,HLT-10,0,80.427,80.427
@@ -23360,7 +23360,7 @@ mixed_leave_admin_high,2048,housing_extra,0,52.80970981955858,52.80970981955858
 mixed_leave_admin_high,2048,"participation (LAB-10, paid on-ramps)",0,18.724217201436563,18.724217201436563
 mixed_leave_admin_high,2048,New indexed income contributions,357.76395155545,0,-357.76395155545
 mixed_leave_admin_high,2049,HLT-4,0,30.214,30.214
-mixed_leave_admin_high,2049,HLT-7,0,5259.134,5259.134
+mixed_leave_admin_high,2049,HLT-7,0,5259.039,5259.039
 mixed_leave_admin_high,2049,HLT-8,0,0.555,0.555
 mixed_leave_admin_high,2049,HLT-9,0,696.234,696.234
 mixed_leave_admin_high,2049,HLT-10,0,84.181,84.181
@@ -23493,7 +23493,7 @@ mixed_leave_admin_high,2049,housing_extra,0,54.70759294340659,54.70759294340659
 mixed_leave_admin_high,2049,"participation (LAB-10, paid on-ramps)",0,19.397130874988125,19.397130874988125
 mixed_leave_admin_high,2049,New indexed income contributions,370.62132510092613,0,-370.62132510092613
 mixed_leave_admin_high,2050,HLT-4,0,31.389,31.389
-mixed_leave_admin_high,2050,HLT-7,0,5488.181,5488.181
+mixed_leave_admin_high,2050,HLT-7,0,5488.082,5488.082
 mixed_leave_admin_high,2050,HLT-8,0,0.567,0.567
 mixed_leave_admin_high,2050,HLT-9,0,727.645,727.645
 mixed_leave_admin_high,2050,HLT-10,0,87.979,87.979
@@ -23625,7 +23625,7 @@ mixed_leave_admin_high,2050,housing_extra,0,56.66015959944383,56.66015959944383
 mixed_leave_admin_high,2050,"participation (LAB-10, paid on-ramps)",0,20.089433148430718,20.089433148430718
 mixed_leave_admin_high,2050,New indexed income contributions,383.8491569698409,0,-383.8491569698409
 mixed_leave_admin_high,2051,HLT-4,0,32.566,32.566
-mixed_leave_admin_high,2051,HLT-7,0,5736.122,5736.122
+mixed_leave_admin_high,2051,HLT-7,0,5736.019,5736.019
 mixed_leave_admin_high,2051,HLT-8,0,0.58,0.58
 mixed_leave_admin_high,2051,HLT-9,0,760.553,760.553
 mixed_leave_admin_high,2051,HLT-10,0,91.958,91.958
@@ -23757,7 +23757,7 @@ mixed_leave_admin_high,2051,housing_extra,0,58.67105535648294,58.67105535648294
 mixed_leave_admin_high,2051,"participation (LAB-10, paid on-ramps)",0,20.802416595090417,20.802416595090417
 mixed_leave_admin_high,2051,New indexed income contributions,397.47214438375687,0,-397.47214438375687
 mixed_leave_admin_high,2052,HLT-4,0,33.821,33.821
-mixed_leave_admin_high,2052,HLT-7,0,5986.155,5986.155
+mixed_leave_admin_high,2052,HLT-7,0,5986.048,5986.048
 mixed_leave_admin_high,2052,HLT-8,0,0.594,0.594
 mixed_leave_admin_high,2052,HLT-9,0,793.729,793.729
 mixed_leave_admin_high,2052,HLT-10,0,95.969,95.969
@@ -23889,7 +23889,7 @@ mixed_leave_admin_high,2052,housing_extra,0,60.745384010861564,60.74538401086156
 mixed_leave_admin_high,2052,"participation (LAB-10, paid on-ramps)",0,21.537890817623715,21.537890817623715
 mixed_leave_admin_high,2052,New indexed income contributions,411.52486345286155,0,-411.52486345286155
 mixed_leave_admin_high,2053,HLT-4,0,35.095,35.095
-mixed_leave_admin_high,2053,HLT-7,0,6241.619,6241.619
+mixed_leave_admin_high,2053,HLT-7,0,6241.507,6241.507
 mixed_leave_admin_high,2053,HLT-8,0,0.607,0.607
 mixed_leave_admin_high,2053,HLT-9,0,827.627,827.627
 mixed_leave_admin_high,2053,HLT-10,0,100.068,100.068
@@ -24021,7 +24021,7 @@ mixed_leave_admin_high,2053,housing_extra,0,62.8889784726799,62.8889784726799
 mixed_leave_admin_high,2053,"participation (LAB-10, paid on-ramps)",0,22.297923933352333,22.297923933352333
 mixed_leave_admin_high,2053,New indexed income contributions,426.0468297316551,0,-426.0468297316551
 mixed_leave_admin_high,2054,HLT-4,0,36.415,36.415
-mixed_leave_admin_high,2054,HLT-7,0,6503.633,6503.633
+mixed_leave_admin_high,2054,HLT-7,0,6503.516,6503.516
 mixed_leave_admin_high,2054,HLT-8,0,0.621,0.621
 mixed_leave_admin_high,2054,HLT-9,0,862.392,862.392
 mixed_leave_admin_high,2054,HLT-10,0,104.271,104.271
@@ -24153,7 +24153,7 @@ mixed_leave_admin_high,2054,housing_extra,0,65.10402608322552,65.10402608322552
 mixed_leave_admin_high,2054,"participation (LAB-10, paid on-ramps)",0,23.0832914862719,23.0832914862719
 mixed_leave_admin_high,2054,New indexed income contributions,441.05286155307533,0,-441.05286155307533
 mixed_leave_admin_high,2055,HLT-4,0,37.812,37.812
-mixed_leave_admin_high,2055,HLT-7,0,6781.223,6781.223
+mixed_leave_admin_high,2055,HLT-7,0,6781.101,6781.101
 mixed_leave_admin_high,2055,HLT-8,0,0.636,0.636
 mixed_leave_admin_high,2055,HLT-9,0,899.223,899.223
 mixed_leave_admin_high,2055,HLT-10,0,108.724,108.724
@@ -24285,7 +24285,7 @@ mixed_leave_admin_high,2055,housing_extra,0,67.39563063883608,67.39563063883608
 mixed_leave_admin_high,2055,"participation (LAB-10, paid on-ramps)",0,23.89580307903892,23.89580307903892
 mixed_leave_admin_high,2055,New indexed income contributions,456.5775350273094,0,-456.5775350273094
 mixed_leave_admin_high,2056,HLT-4,0,39.233,39.233
-mixed_leave_admin_high,2056,HLT-7,0,7070.367,7070.367
+mixed_leave_admin_high,2056,HLT-7,0,7070.24,7070.24
 mixed_leave_admin_high,2056,HLT-8,0,0.65,0.65
 mixed_leave_admin_high,2056,HLT-9,0,937.593,937.593
 mixed_leave_admin_high,2056,HLT-10,0,113.364,113.364
@@ -24525,7 +24525,7 @@ mixed_ssa_medicare_all_hi,2031,HLT-1E,0,19.855,19.855
 mixed_ssa_medicare_all_hi,2031,HLT-2,0,40.5,40.5
 mixed_ssa_medicare_all_hi,2031,HLT-4,0,51.828,51.828
 mixed_ssa_medicare_all_hi,2031,HLT-6,0,-57.22,-57.22
-mixed_ssa_medicare_all_hi,2031,HLT-7,0,366.649,366.649
+mixed_ssa_medicare_all_hi,2031,HLT-7,0,366.642,366.642
 mixed_ssa_medicare_all_hi,2031,HLT-8,0,0.369,0.369
 mixed_ssa_medicare_all_hi,2031,HLT-11,0,1.113,1.113
 mixed_ssa_medicare_all_hi,2031,FAM-1,0,155.426,155.426
@@ -24644,7 +24644,7 @@ mixed_ssa_medicare_all_hi,2031,"participation (LAB-10, paid on-ramps)",0,5.01683
 mixed_ssa_medicare_all_hi,2032,HLT-2,0,78.0,78.0
 mixed_ssa_medicare_all_hi,2032,HLT-4,0,72.636,72.636
 mixed_ssa_medicare_all_hi,2032,HLT-6,0,-70.136,-70.136
-mixed_ssa_medicare_all_hi,2032,HLT-7,0,532.76,532.76
+mixed_ssa_medicare_all_hi,2032,HLT-7,0,532.752,532.752
 mixed_ssa_medicare_all_hi,2032,HLT-8,0,0.377,0.377
 mixed_ssa_medicare_all_hi,2032,HLT-11,0,1.49,1.49
 mixed_ssa_medicare_all_hi,2032,FAM-1,0,158.938,158.938
@@ -24765,7 +24765,7 @@ mixed_ssa_medicare_all_hi,2032,"participation (LAB-10, paid on-ramps)",0,7.80904
 mixed_ssa_medicare_all_hi,2033,HLT-2,0,113.0,113.0
 mixed_ssa_medicare_all_hi,2033,HLT-4,0,72.729,72.729
 mixed_ssa_medicare_all_hi,2033,HLT-6,0,-75.542,-75.542
-mixed_ssa_medicare_all_hi,2033,HLT-7,0,975.865,975.865
+mixed_ssa_medicare_all_hi,2033,HLT-7,0,975.849,975.849
 mixed_ssa_medicare_all_hi,2033,HLT-8,0,0.386,0.386
 mixed_ssa_medicare_all_hi,2033,HLT-11,0,1.49,1.49
 mixed_ssa_medicare_all_hi,2033,FAM-1,0,162.537,162.537
@@ -24889,7 +24889,7 @@ mixed_ssa_medicare_all_hi,2033,New indexed income contributions,68.8161735138130
 mixed_ssa_medicare_all_hi,2034,HLT-2,0,133.25,133.25
 mixed_ssa_medicare_all_hi,2034,HLT-4,0,71.559,71.559
 mixed_ssa_medicare_all_hi,2034,HLT-6,0,-81.399,-81.399
-mixed_ssa_medicare_all_hi,2034,HLT-7,0,1570.572,1570.572
+mixed_ssa_medicare_all_hi,2034,HLT-7,0,1570.547,1570.547
 mixed_ssa_medicare_all_hi,2034,HLT-8,0,0.395,0.395
 mixed_ssa_medicare_all_hi,2034,HLT-11,0,1.49,1.49
 mixed_ssa_medicare_all_hi,2034,FAM-1,0,166.227,166.227
@@ -25011,7 +25011,7 @@ mixed_ssa_medicare_all_hi,2034,New indexed income contributions,142.826666666666
 mixed_ssa_medicare_all_hi,2035,HLT-2,0,34.25,34.25
 mixed_ssa_medicare_all_hi,2035,HLT-4,0,70.232,70.232
 mixed_ssa_medicare_all_hi,2035,HLT-6,0,-20.725,-20.725
-mixed_ssa_medicare_all_hi,2035,HLT-7,0,2668.171,2668.171
+mixed_ssa_medicare_all_hi,2035,HLT-7,0,2668.13,2668.13
 mixed_ssa_medicare_all_hi,2035,HLT-8,0,0.404,0.404
 mixed_ssa_medicare_all_hi,2035,HLT-11,0,4.848,4.848
 mixed_ssa_medicare_all_hi,2035,FAM-1,0,169.977,169.977
@@ -25145,7 +25145,7 @@ mixed_ssa_medicare_all_hi,2035,housing_extra,0,6.938372964442921,6.9383729644429
 mixed_ssa_medicare_all_hi,2035,"participation (LAB-10, paid on-ramps)",0,11.636132853271599,11.636132853271599
 mixed_ssa_medicare_all_hi,2035,New indexed income contributions,222.33179767276184,0,-222.33179767276184
 mixed_ssa_medicare_all_hi,2036,HLT-4,0,30.427,30.427
-mixed_ssa_medicare_all_hi,2036,HLT-7,0,3092.759,3092.759
+mixed_ssa_medicare_all_hi,2036,HLT-7,0,3092.712,3092.712
 mixed_ssa_medicare_all_hi,2036,HLT-8,0,0.413,0.413
 mixed_ssa_medicare_all_hi,2036,HLT-9,0,229.419,229.419
 mixed_ssa_medicare_all_hi,2036,HLT-10,0,29.186,29.186
@@ -25280,7 +25280,7 @@ mixed_ssa_medicare_all_hi,2036,housing_extra,0,14.40102959254209,14.401029592542
 mixed_ssa_medicare_all_hi,2036,"participation (LAB-10, paid on-ramps)",0,12.075762892934211,12.075762892934211
 mixed_ssa_medicare_all_hi,2036,New indexed income contributions,230.73181667062457,0,-230.73181667062457
 mixed_ssa_medicare_all_hi,2037,HLT-4,0,18.847,18.847
-mixed_ssa_medicare_all_hi,2037,HLT-7,0,3206.382,3206.382
+mixed_ssa_medicare_all_hi,2037,HLT-7,0,3206.332,3206.332
 mixed_ssa_medicare_all_hi,2037,HLT-8,0,0.422,0.422
 mixed_ssa_medicare_all_hi,2037,HLT-9,0,335.374,335.374
 mixed_ssa_medicare_all_hi,2037,HLT-10,0,41.943,41.943
@@ -25418,7 +25418,7 @@ mixed_ssa_medicare_all_hi,2037,housing_extra,0,22.41585501741388,22.415855017413
 mixed_ssa_medicare_all_hi,2037,"participation (LAB-10, paid on-ramps)",0,12.530981366909218,12.530981366909218
 mixed_ssa_medicare_all_hi,2037,New indexed income contributions,239.42968416053193,0,-239.42968416053193
 mixed_ssa_medicare_all_hi,2038,HLT-4,0,19.555,19.555
-mixed_ssa_medicare_all_hi,2038,HLT-7,0,3330.405,3330.405
+mixed_ssa_medicare_all_hi,2038,HLT-7,0,3330.352,3330.352
 mixed_ssa_medicare_all_hi,2038,HLT-8,0,0.432,0.432
 mixed_ssa_medicare_all_hi,2038,HLT-9,0,378.507,378.507
 mixed_ssa_medicare_all_hi,2038,HLT-10,0,46.325,46.325
@@ -25557,7 +25557,7 @@ mixed_ssa_medicare_all_hi,2038,housing_extra,0,31.015543748367225,31.01554374836
 mixed_ssa_medicare_all_hi,2038,"participation (LAB-10, paid on-ramps)",0,13.003804689585284,13.003804689585284
 mixed_ssa_medicare_all_hi,2038,New indexed income contributions,248.46392780812164,0,-248.46392780812164
 mixed_ssa_medicare_all_hi,2039,HLT-4,0,20.299,20.299
-mixed_ssa_medicare_all_hi,2039,HLT-7,0,3443.738,3443.738
+mixed_ssa_medicare_all_hi,2039,HLT-7,0,3443.683,3443.683
 mixed_ssa_medicare_all_hi,2039,HLT-8,0,0.442,0.442
 mixed_ssa_medicare_all_hi,2039,HLT-9,0,418.7,418.7
 mixed_ssa_medicare_all_hi,2039,HLT-10,0,50.547,50.547
@@ -25696,7 +25696,7 @@ mixed_ssa_medicare_all_hi,2039,housing_extra,0,40.22919867723389,40.229198677233
 mixed_ssa_medicare_all_hi,2039,"participation (LAB-10, paid on-ramps)",0,13.49343146550025,13.49343146550025
 mixed_ssa_medicare_all_hi,2039,New indexed income contributions,257.81923533602475,0,-257.81923533602475
 mixed_ssa_medicare_all_hi,2040,HLT-4,0,21.069,21.069
-mixed_ssa_medicare_all_hi,2040,HLT-7,0,3578.703,3578.703
+mixed_ssa_medicare_all_hi,2040,HLT-7,0,3578.641,3578.641
 mixed_ssa_medicare_all_hi,2040,HLT-8,0,0.452,0.452
 mixed_ssa_medicare_all_hi,2040,HLT-9,0,444.231,444.231
 mixed_ssa_medicare_all_hi,2040,HLT-10,0,53.712,53.712
@@ -25831,7 +25831,7 @@ mixed_ssa_medicare_all_hi,2040,housing_extra,0,39.49390517459657,39.493905174596
 mixed_ssa_medicare_all_hi,2040,"participation (LAB-10, paid on-ramps)",0,14.002963870636675,14.002963870636675
 mixed_ssa_medicare_all_hi,2040,New indexed income contributions,267.5548800759915,0,-267.5548800759915
 mixed_ssa_medicare_all_hi,2041,HLT-4,0,21.971,21.971
-mixed_ssa_medicare_all_hi,2041,HLT-7,0,3749.876,3749.876
+mixed_ssa_medicare_all_hi,2041,HLT-7,0,3749.811,3749.811
 mixed_ssa_medicare_all_hi,2041,HLT-8,0,0.462,0.462
 mixed_ssa_medicare_all_hi,2041,HLT-9,0,469.821,469.821
 mixed_ssa_medicare_all_hi,2041,HLT-10,0,56.806,56.806
@@ -25966,7 +25966,7 @@ mixed_ssa_medicare_all_hi,2041,housing_extra,0,40.9878592740067,40.9878592740067
 mixed_ssa_medicare_all_hi,2041,"participation (LAB-10, paid on-ramps)",0,14.532660419659782,14.532660419659782
 mixed_ssa_medicare_all_hi,2041,New indexed income contributions,277.67580147233434,0,-277.67580147233434
 mixed_ssa_medicare_all_hi,2042,HLT-4,0,22.904,22.904
-mixed_ssa_medicare_all_hi,2042,HLT-7,0,3928.101,3928.101
+mixed_ssa_medicare_all_hi,2042,HLT-7,0,3928.033,3928.033
 mixed_ssa_medicare_all_hi,2042,HLT-8,0,0.473,0.473
 mixed_ssa_medicare_all_hi,2042,HLT-9,0,495.829,495.829
 mixed_ssa_medicare_all_hi,2042,HLT-10,0,59.95,59.95
@@ -26100,7 +26100,7 @@ mixed_ssa_medicare_all_hi,2042,housing_extra,0,42.52556019916822,42.525560199168
 mixed_ssa_medicare_all_hi,2042,"participation (LAB-10, paid on-ramps)",0,15.077867848595714,15.077867848595714
 mixed_ssa_medicare_all_hi,2042,New indexed income contributions,288.0930895274281,0,-288.0930895274281
 mixed_ssa_medicare_all_hi,2043,HLT-4,0,23.875,23.875
-mixed_ssa_medicare_all_hi,2043,HLT-7,0,4114.519,4114.519
+mixed_ssa_medicare_all_hi,2043,HLT-7,0,4114.447,4114.447
 mixed_ssa_medicare_all_hi,2043,HLT-8,0,0.484,0.484
 mixed_ssa_medicare_all_hi,2043,HLT-9,0,522.331,522.331
 mixed_ssa_medicare_all_hi,2043,HLT-10,0,63.155,63.155
@@ -26234,7 +26234,7 @@ mixed_ssa_medicare_all_hi,2043,housing_extra,0,44.117944656518986,44.11794465651
 mixed_ssa_medicare_all_hi,2043,"participation (LAB-10, paid on-ramps)",0,15.642463877422685,15.642463877422685
 mixed_ssa_medicare_all_hi,2043,New indexed income contributions,298.8808359059606,0,-298.8808359059606
 mixed_ssa_medicare_all_hi,2044,HLT-4,0,24.864,24.864
-mixed_ssa_medicare_all_hi,2044,HLT-7,0,4309.222,4309.222
+mixed_ssa_medicare_all_hi,2044,HLT-7,0,4309.147,4309.147
 mixed_ssa_medicare_all_hi,2044,HLT-8,0,0.495,0.495
 mixed_ssa_medicare_all_hi,2044,HLT-9,0,549.491,549.491
 mixed_ssa_medicare_all_hi,2044,HLT-10,0,66.438,66.438
@@ -26368,7 +26368,7 @@ mixed_ssa_medicare_all_hi,2044,housing_extra,0,45.764283532296474,45.76428353229
 mixed_ssa_medicare_all_hi,2044,"participation (LAB-10, paid on-ramps)",0,16.22618999147548,16.22618999147548
 mixed_ssa_medicare_all_hi,2044,New indexed income contributions,310.0341011636191,0,-310.0341011636191
 mixed_ssa_medicare_all_hi,2045,HLT-4,0,25.864,25.864
-mixed_ssa_medicare_all_hi,2045,HLT-7,0,4491.55,4491.55
+mixed_ssa_medicare_all_hi,2045,HLT-7,0,4491.472,4491.472
 mixed_ssa_medicare_all_hi,2045,HLT-8,0,0.506,0.506
 mixed_ssa_medicare_all_hi,2045,HLT-9,0,577.276,577.276
 mixed_ssa_medicare_all_hi,2045,HLT-10,0,69.798,69.798
@@ -26502,7 +26502,7 @@ mixed_ssa_medicare_all_hi,2045,housing_extra,0,47.45509834758788,47.455098347587
 mixed_ssa_medicare_all_hi,2045,"participation (LAB-10, paid on-ramps)",0,16.825685500106314,16.825685500106314
 mixed_ssa_medicare_all_hi,2045,New indexed income contributions,321.488672524341,0,-321.488672524341
 mixed_ssa_medicare_all_hi,2046,HLT-4,0,26.891,26.891
-mixed_ssa_medicare_all_hi,2046,HLT-7,0,4672.838,4672.838
+mixed_ssa_medicare_all_hi,2046,HLT-7,0,4672.756,4672.756
 mixed_ssa_medicare_all_hi,2046,HLT-8,0,0.518,0.518
 mixed_ssa_medicare_all_hi,2046,HLT-9,0,606.079,606.079
 mixed_ssa_medicare_all_hi,2046,HLT-10,0,73.281,73.281
@@ -26636,7 +26636,7 @@ mixed_ssa_medicare_all_hi,2046,housing_extra,0,49.18528530605553,49.185285306055
 mixed_ssa_medicare_all_hi,2046,"participation (LAB-10, paid on-ramps)",0,17.439140800658695,17.439140800658695
 mixed_ssa_medicare_all_hi,2046,New indexed income contributions,333.20997387793875,0,-333.20997387793875
 mixed_ssa_medicare_all_hi,2047,HLT-4,0,27.976,27.976
-mixed_ssa_medicare_all_hi,2047,HLT-7,0,4861.071,4861.071
+mixed_ssa_medicare_all_hi,2047,HLT-7,0,4860.985,4860.985
 mixed_ssa_medicare_all_hi,2047,HLT-8,0,0.53,0.53
 mixed_ssa_medicare_all_hi,2047,HLT-9,0,634.981,634.981
 mixed_ssa_medicare_all_hi,2047,HLT-10,0,76.775,76.775
@@ -26769,7 +26769,7 @@ mixed_ssa_medicare_all_hi,2047,housing_extra,0,50.97015579671243,50.970155796712
 mixed_ssa_medicare_all_hi,2047,"participation (LAB-10, paid on-ramps)",0,18.07198470110211,18.07198470110211
 mixed_ssa_medicare_all_hi,2047,New indexed income contributions,345.3017335549751,0,-345.3017335549751
 mixed_ssa_medicare_all_hi,2048,HLT-4,0,29.064,29.064
-mixed_ssa_medicare_all_hi,2048,HLT-7,0,5056.327,5056.327
+mixed_ssa_medicare_all_hi,2048,HLT-7,0,5056.236,5056.236
 mixed_ssa_medicare_all_hi,2048,HLT-8,0,0.542,0.542
 mixed_ssa_medicare_all_hi,2048,HLT-9,0,665.185,665.185
 mixed_ssa_medicare_all_hi,2048,HLT-10,0,80.427,80.427
@@ -26902,7 +26902,7 @@ mixed_ssa_medicare_all_hi,2048,housing_extra,0,52.80970981955858,52.809709819558
 mixed_ssa_medicare_all_hi,2048,"participation (LAB-10, paid on-ramps)",0,18.724217201436563,18.724217201436563
 mixed_ssa_medicare_all_hi,2048,New indexed income contributions,357.76395155545,0,-357.76395155545
 mixed_ssa_medicare_all_hi,2049,HLT-4,0,30.214,30.214
-mixed_ssa_medicare_all_hi,2049,HLT-7,0,5259.134,5259.134
+mixed_ssa_medicare_all_hi,2049,HLT-7,0,5259.039,5259.039
 mixed_ssa_medicare_all_hi,2049,HLT-8,0,0.555,0.555
 mixed_ssa_medicare_all_hi,2049,HLT-9,0,696.234,696.234
 mixed_ssa_medicare_all_hi,2049,HLT-10,0,84.181,84.181
@@ -27035,7 +27035,7 @@ mixed_ssa_medicare_all_hi,2049,housing_extra,0,54.70759294340659,54.707592943406
 mixed_ssa_medicare_all_hi,2049,"participation (LAB-10, paid on-ramps)",0,19.397130874988125,19.397130874988125
 mixed_ssa_medicare_all_hi,2049,New indexed income contributions,370.62132510092613,0,-370.62132510092613
 mixed_ssa_medicare_all_hi,2050,HLT-4,0,31.389,31.389
-mixed_ssa_medicare_all_hi,2050,HLT-7,0,5488.181,5488.181
+mixed_ssa_medicare_all_hi,2050,HLT-7,0,5488.082,5488.082
 mixed_ssa_medicare_all_hi,2050,HLT-8,0,0.567,0.567
 mixed_ssa_medicare_all_hi,2050,HLT-9,0,727.645,727.645
 mixed_ssa_medicare_all_hi,2050,HLT-10,0,87.979,87.979
@@ -27167,7 +27167,7 @@ mixed_ssa_medicare_all_hi,2050,housing_extra,0,56.66015959944383,56.660159599443
 mixed_ssa_medicare_all_hi,2050,"participation (LAB-10, paid on-ramps)",0,20.089433148430718,20.089433148430718
 mixed_ssa_medicare_all_hi,2050,New indexed income contributions,383.8491569698409,0,-383.8491569698409
 mixed_ssa_medicare_all_hi,2051,HLT-4,0,32.566,32.566
-mixed_ssa_medicare_all_hi,2051,HLT-7,0,5736.122,5736.122
+mixed_ssa_medicare_all_hi,2051,HLT-7,0,5736.019,5736.019
 mixed_ssa_medicare_all_hi,2051,HLT-8,0,0.58,0.58
 mixed_ssa_medicare_all_hi,2051,HLT-9,0,760.553,760.553
 mixed_ssa_medicare_all_hi,2051,HLT-10,0,91.958,91.958
@@ -27299,7 +27299,7 @@ mixed_ssa_medicare_all_hi,2051,housing_extra,0,58.67105535648294,58.671055356482
 mixed_ssa_medicare_all_hi,2051,"participation (LAB-10, paid on-ramps)",0,20.802416595090417,20.802416595090417
 mixed_ssa_medicare_all_hi,2051,New indexed income contributions,397.47214438375687,0,-397.47214438375687
 mixed_ssa_medicare_all_hi,2052,HLT-4,0,33.821,33.821
-mixed_ssa_medicare_all_hi,2052,HLT-7,0,5986.155,5986.155
+mixed_ssa_medicare_all_hi,2052,HLT-7,0,5986.048,5986.048
 mixed_ssa_medicare_all_hi,2052,HLT-8,0,0.594,0.594
 mixed_ssa_medicare_all_hi,2052,HLT-9,0,793.729,793.729
 mixed_ssa_medicare_all_hi,2052,HLT-10,0,95.969,95.969
@@ -27431,7 +27431,7 @@ mixed_ssa_medicare_all_hi,2052,housing_extra,0,60.745384010861564,60.74538401086
 mixed_ssa_medicare_all_hi,2052,"participation (LAB-10, paid on-ramps)",0,21.537890817623715,21.537890817623715
 mixed_ssa_medicare_all_hi,2052,New indexed income contributions,411.52486345286155,0,-411.52486345286155
 mixed_ssa_medicare_all_hi,2053,HLT-4,0,35.095,35.095
-mixed_ssa_medicare_all_hi,2053,HLT-7,0,6241.619,6241.619
+mixed_ssa_medicare_all_hi,2053,HLT-7,0,6241.507,6241.507
 mixed_ssa_medicare_all_hi,2053,HLT-8,0,0.607,0.607
 mixed_ssa_medicare_all_hi,2053,HLT-9,0,827.627,827.627
 mixed_ssa_medicare_all_hi,2053,HLT-10,0,100.068,100.068
@@ -27563,7 +27563,7 @@ mixed_ssa_medicare_all_hi,2053,housing_extra,0,62.8889784726799,62.8889784726799
 mixed_ssa_medicare_all_hi,2053,"participation (LAB-10, paid on-ramps)",0,22.297923933352333,22.297923933352333
 mixed_ssa_medicare_all_hi,2053,New indexed income contributions,426.0468297316551,0,-426.0468297316551
 mixed_ssa_medicare_all_hi,2054,HLT-4,0,36.415,36.415
-mixed_ssa_medicare_all_hi,2054,HLT-7,0,6503.633,6503.633
+mixed_ssa_medicare_all_hi,2054,HLT-7,0,6503.516,6503.516
 mixed_ssa_medicare_all_hi,2054,HLT-8,0,0.621,0.621
 mixed_ssa_medicare_all_hi,2054,HLT-9,0,862.392,862.392
 mixed_ssa_medicare_all_hi,2054,HLT-10,0,104.271,104.271
@@ -27695,7 +27695,7 @@ mixed_ssa_medicare_all_hi,2054,housing_extra,0,65.10402608322552,65.104026083225
 mixed_ssa_medicare_all_hi,2054,"participation (LAB-10, paid on-ramps)",0,23.0832914862719,23.0832914862719
 mixed_ssa_medicare_all_hi,2054,New indexed income contributions,441.05286155307533,0,-441.05286155307533
 mixed_ssa_medicare_all_hi,2055,HLT-4,0,37.812,37.812
-mixed_ssa_medicare_all_hi,2055,HLT-7,0,6781.223,6781.223
+mixed_ssa_medicare_all_hi,2055,HLT-7,0,6781.101,6781.101
 mixed_ssa_medicare_all_hi,2055,HLT-8,0,0.636,0.636
 mixed_ssa_medicare_all_hi,2055,HLT-9,0,899.223,899.223
 mixed_ssa_medicare_all_hi,2055,HLT-10,0,108.724,108.724
@@ -27827,7 +27827,7 @@ mixed_ssa_medicare_all_hi,2055,housing_extra,0,67.39563063883608,67.395630638836
 mixed_ssa_medicare_all_hi,2055,"participation (LAB-10, paid on-ramps)",0,23.89580307903892,23.89580307903892
 mixed_ssa_medicare_all_hi,2055,New indexed income contributions,456.5775350273094,0,-456.5775350273094
 mixed_ssa_medicare_all_hi,2056,HLT-4,0,39.233,39.233
-mixed_ssa_medicare_all_hi,2056,HLT-7,0,7070.367,7070.367
+mixed_ssa_medicare_all_hi,2056,HLT-7,0,7070.24,7070.24
 mixed_ssa_medicare_all_hi,2056,HLT-8,0,0.65,0.65
 mixed_ssa_medicare_all_hi,2056,HLT-9,0,937.593,937.593
 mixed_ssa_medicare_all_hi,2056,HLT-10,0,113.364,113.364
@@ -28068,7 +28068,7 @@ mixed_ssa_medicare_all_smi,2031,HLT-1E,0,19.855,19.855
 mixed_ssa_medicare_all_smi,2031,HLT-2,0,40.5,40.5
 mixed_ssa_medicare_all_smi,2031,HLT-4,0,51.828,51.828
 mixed_ssa_medicare_all_smi,2031,HLT-6,0,-57.22,-57.22
-mixed_ssa_medicare_all_smi,2031,HLT-7,0,366.649,366.649
+mixed_ssa_medicare_all_smi,2031,HLT-7,0,366.642,366.642
 mixed_ssa_medicare_all_smi,2031,HLT-8,0,0.369,0.369
 mixed_ssa_medicare_all_smi,2031,HLT-11,0,1.113,1.113
 mixed_ssa_medicare_all_smi,2031,FAM-1,0,155.426,155.426
@@ -28187,7 +28187,7 @@ mixed_ssa_medicare_all_smi,2031,"participation (LAB-10, paid on-ramps)",0,5.0168
 mixed_ssa_medicare_all_smi,2032,HLT-2,0,78.0,78.0
 mixed_ssa_medicare_all_smi,2032,HLT-4,0,72.636,72.636
 mixed_ssa_medicare_all_smi,2032,HLT-6,0,-70.136,-70.136
-mixed_ssa_medicare_all_smi,2032,HLT-7,0,532.76,532.76
+mixed_ssa_medicare_all_smi,2032,HLT-7,0,532.752,532.752
 mixed_ssa_medicare_all_smi,2032,HLT-8,0,0.377,0.377
 mixed_ssa_medicare_all_smi,2032,HLT-11,0,1.49,1.49
 mixed_ssa_medicare_all_smi,2032,FAM-1,0,158.938,158.938
@@ -28308,7 +28308,7 @@ mixed_ssa_medicare_all_smi,2032,"participation (LAB-10, paid on-ramps)",0,7.8090
 mixed_ssa_medicare_all_smi,2033,HLT-2,0,113.0,113.0
 mixed_ssa_medicare_all_smi,2033,HLT-4,0,72.729,72.729
 mixed_ssa_medicare_all_smi,2033,HLT-6,0,-75.542,-75.542
-mixed_ssa_medicare_all_smi,2033,HLT-7,0,975.865,975.865
+mixed_ssa_medicare_all_smi,2033,HLT-7,0,975.849,975.849
 mixed_ssa_medicare_all_smi,2033,HLT-8,0,0.386,0.386
 mixed_ssa_medicare_all_smi,2033,HLT-11,0,1.49,1.49
 mixed_ssa_medicare_all_smi,2033,FAM-1,0,162.537,162.537
@@ -28432,7 +28432,7 @@ mixed_ssa_medicare_all_smi,2033,New indexed income contributions,68.816173513813
 mixed_ssa_medicare_all_smi,2034,HLT-2,0,133.25,133.25
 mixed_ssa_medicare_all_smi,2034,HLT-4,0,71.559,71.559
 mixed_ssa_medicare_all_smi,2034,HLT-6,0,-81.399,-81.399
-mixed_ssa_medicare_all_smi,2034,HLT-7,0,1570.572,1570.572
+mixed_ssa_medicare_all_smi,2034,HLT-7,0,1570.547,1570.547
 mixed_ssa_medicare_all_smi,2034,HLT-8,0,0.395,0.395
 mixed_ssa_medicare_all_smi,2034,HLT-11,0,1.49,1.49
 mixed_ssa_medicare_all_smi,2034,FAM-1,0,166.227,166.227
@@ -28554,7 +28554,7 @@ mixed_ssa_medicare_all_smi,2034,New indexed income contributions,142.82666666666
 mixed_ssa_medicare_all_smi,2035,HLT-2,0,34.25,34.25
 mixed_ssa_medicare_all_smi,2035,HLT-4,0,70.232,70.232
 mixed_ssa_medicare_all_smi,2035,HLT-6,0,-20.725,-20.725
-mixed_ssa_medicare_all_smi,2035,HLT-7,0,2668.171,2668.171
+mixed_ssa_medicare_all_smi,2035,HLT-7,0,2668.13,2668.13
 mixed_ssa_medicare_all_smi,2035,HLT-8,0,0.404,0.404
 mixed_ssa_medicare_all_smi,2035,HLT-11,0,4.848,4.848
 mixed_ssa_medicare_all_smi,2035,FAM-1,0,169.977,169.977
@@ -28688,7 +28688,7 @@ mixed_ssa_medicare_all_smi,2035,housing_extra,0,6.938372964442921,6.938372964442
 mixed_ssa_medicare_all_smi,2035,"participation (LAB-10, paid on-ramps)",0,11.636132853271599,11.636132853271599
 mixed_ssa_medicare_all_smi,2035,New indexed income contributions,222.33179767276184,0,-222.33179767276184
 mixed_ssa_medicare_all_smi,2036,HLT-4,0,30.427,30.427
-mixed_ssa_medicare_all_smi,2036,HLT-7,0,3092.759,3092.759
+mixed_ssa_medicare_all_smi,2036,HLT-7,0,3092.712,3092.712
 mixed_ssa_medicare_all_smi,2036,HLT-8,0,0.413,0.413
 mixed_ssa_medicare_all_smi,2036,HLT-9,0,229.419,229.419
 mixed_ssa_medicare_all_smi,2036,HLT-10,0,29.186,29.186
@@ -28823,7 +28823,7 @@ mixed_ssa_medicare_all_smi,2036,housing_extra,0,14.40102959254209,14.40102959254
 mixed_ssa_medicare_all_smi,2036,"participation (LAB-10, paid on-ramps)",0,12.075762892934211,12.075762892934211
 mixed_ssa_medicare_all_smi,2036,New indexed income contributions,230.73181667062457,0,-230.73181667062457
 mixed_ssa_medicare_all_smi,2037,HLT-4,0,18.847,18.847
-mixed_ssa_medicare_all_smi,2037,HLT-7,0,3206.382,3206.382
+mixed_ssa_medicare_all_smi,2037,HLT-7,0,3206.332,3206.332
 mixed_ssa_medicare_all_smi,2037,HLT-8,0,0.422,0.422
 mixed_ssa_medicare_all_smi,2037,HLT-9,0,335.374,335.374
 mixed_ssa_medicare_all_smi,2037,HLT-10,0,41.943,41.943
@@ -28961,7 +28961,7 @@ mixed_ssa_medicare_all_smi,2037,housing_extra,0,22.41585501741388,22.41585501741
 mixed_ssa_medicare_all_smi,2037,"participation (LAB-10, paid on-ramps)",0,12.530981366909218,12.530981366909218
 mixed_ssa_medicare_all_smi,2037,New indexed income contributions,239.42968416053193,0,-239.42968416053193
 mixed_ssa_medicare_all_smi,2038,HLT-4,0,19.555,19.555
-mixed_ssa_medicare_all_smi,2038,HLT-7,0,3330.405,3330.405
+mixed_ssa_medicare_all_smi,2038,HLT-7,0,3330.352,3330.352
 mixed_ssa_medicare_all_smi,2038,HLT-8,0,0.432,0.432
 mixed_ssa_medicare_all_smi,2038,HLT-9,0,378.507,378.507
 mixed_ssa_medicare_all_smi,2038,HLT-10,0,46.325,46.325
@@ -29100,7 +29100,7 @@ mixed_ssa_medicare_all_smi,2038,housing_extra,0,31.015543748367225,31.0155437483
 mixed_ssa_medicare_all_smi,2038,"participation (LAB-10, paid on-ramps)",0,13.003804689585284,13.003804689585284
 mixed_ssa_medicare_all_smi,2038,New indexed income contributions,248.46392780812164,0,-248.46392780812164
 mixed_ssa_medicare_all_smi,2039,HLT-4,0,20.299,20.299
-mixed_ssa_medicare_all_smi,2039,HLT-7,0,3443.738,3443.738
+mixed_ssa_medicare_all_smi,2039,HLT-7,0,3443.683,3443.683
 mixed_ssa_medicare_all_smi,2039,HLT-8,0,0.442,0.442
 mixed_ssa_medicare_all_smi,2039,HLT-9,0,418.7,418.7
 mixed_ssa_medicare_all_smi,2039,HLT-10,0,50.547,50.547
@@ -29239,7 +29239,7 @@ mixed_ssa_medicare_all_smi,2039,housing_extra,0,40.22919867723389,40.22919867723
 mixed_ssa_medicare_all_smi,2039,"participation (LAB-10, paid on-ramps)",0,13.49343146550025,13.49343146550025
 mixed_ssa_medicare_all_smi,2039,New indexed income contributions,257.81923533602475,0,-257.81923533602475
 mixed_ssa_medicare_all_smi,2040,HLT-4,0,21.069,21.069
-mixed_ssa_medicare_all_smi,2040,HLT-7,0,3578.703,3578.703
+mixed_ssa_medicare_all_smi,2040,HLT-7,0,3578.641,3578.641
 mixed_ssa_medicare_all_smi,2040,HLT-8,0,0.452,0.452
 mixed_ssa_medicare_all_smi,2040,HLT-9,0,444.231,444.231
 mixed_ssa_medicare_all_smi,2040,HLT-10,0,53.712,53.712
@@ -29374,7 +29374,7 @@ mixed_ssa_medicare_all_smi,2040,housing_extra,0,39.49390517459657,39.49390517459
 mixed_ssa_medicare_all_smi,2040,"participation (LAB-10, paid on-ramps)",0,14.002963870636675,14.002963870636675
 mixed_ssa_medicare_all_smi,2040,New indexed income contributions,267.5548800759915,0,-267.5548800759915
 mixed_ssa_medicare_all_smi,2041,HLT-4,0,21.971,21.971
-mixed_ssa_medicare_all_smi,2041,HLT-7,0,3749.876,3749.876
+mixed_ssa_medicare_all_smi,2041,HLT-7,0,3749.811,3749.811
 mixed_ssa_medicare_all_smi,2041,HLT-8,0,0.462,0.462
 mixed_ssa_medicare_all_smi,2041,HLT-9,0,469.821,469.821
 mixed_ssa_medicare_all_smi,2041,HLT-10,0,56.806,56.806
@@ -29509,7 +29509,7 @@ mixed_ssa_medicare_all_smi,2041,housing_extra,0,40.9878592740067,40.987859274006
 mixed_ssa_medicare_all_smi,2041,"participation (LAB-10, paid on-ramps)",0,14.532660419659782,14.532660419659782
 mixed_ssa_medicare_all_smi,2041,New indexed income contributions,277.67580147233434,0,-277.67580147233434
 mixed_ssa_medicare_all_smi,2042,HLT-4,0,22.904,22.904
-mixed_ssa_medicare_all_smi,2042,HLT-7,0,3928.101,3928.101
+mixed_ssa_medicare_all_smi,2042,HLT-7,0,3928.033,3928.033
 mixed_ssa_medicare_all_smi,2042,HLT-8,0,0.473,0.473
 mixed_ssa_medicare_all_smi,2042,HLT-9,0,495.829,495.829
 mixed_ssa_medicare_all_smi,2042,HLT-10,0,59.95,59.95
@@ -29643,7 +29643,7 @@ mixed_ssa_medicare_all_smi,2042,housing_extra,0,42.52556019916822,42.52556019916
 mixed_ssa_medicare_all_smi,2042,"participation (LAB-10, paid on-ramps)",0,15.077867848595714,15.077867848595714
 mixed_ssa_medicare_all_smi,2042,New indexed income contributions,288.0930895274281,0,-288.0930895274281
 mixed_ssa_medicare_all_smi,2043,HLT-4,0,23.875,23.875
-mixed_ssa_medicare_all_smi,2043,HLT-7,0,4114.519,4114.519
+mixed_ssa_medicare_all_smi,2043,HLT-7,0,4114.447,4114.447
 mixed_ssa_medicare_all_smi,2043,HLT-8,0,0.484,0.484
 mixed_ssa_medicare_all_smi,2043,HLT-9,0,522.331,522.331
 mixed_ssa_medicare_all_smi,2043,HLT-10,0,63.155,63.155
@@ -29777,7 +29777,7 @@ mixed_ssa_medicare_all_smi,2043,housing_extra,0,44.117944656518986,44.1179446565
 mixed_ssa_medicare_all_smi,2043,"participation (LAB-10, paid on-ramps)",0,15.642463877422685,15.642463877422685
 mixed_ssa_medicare_all_smi,2043,New indexed income contributions,298.8808359059606,0,-298.8808359059606
 mixed_ssa_medicare_all_smi,2044,HLT-4,0,24.864,24.864
-mixed_ssa_medicare_all_smi,2044,HLT-7,0,4309.222,4309.222
+mixed_ssa_medicare_all_smi,2044,HLT-7,0,4309.147,4309.147
 mixed_ssa_medicare_all_smi,2044,HLT-8,0,0.495,0.495
 mixed_ssa_medicare_all_smi,2044,HLT-9,0,549.491,549.491
 mixed_ssa_medicare_all_smi,2044,HLT-10,0,66.438,66.438
@@ -29911,7 +29911,7 @@ mixed_ssa_medicare_all_smi,2044,housing_extra,0,45.764283532296474,45.7642835322
 mixed_ssa_medicare_all_smi,2044,"participation (LAB-10, paid on-ramps)",0,16.22618999147548,16.22618999147548
 mixed_ssa_medicare_all_smi,2044,New indexed income contributions,310.0341011636191,0,-310.0341011636191
 mixed_ssa_medicare_all_smi,2045,HLT-4,0,25.864,25.864
-mixed_ssa_medicare_all_smi,2045,HLT-7,0,4491.55,4491.55
+mixed_ssa_medicare_all_smi,2045,HLT-7,0,4491.472,4491.472
 mixed_ssa_medicare_all_smi,2045,HLT-8,0,0.506,0.506
 mixed_ssa_medicare_all_smi,2045,HLT-9,0,577.276,577.276
 mixed_ssa_medicare_all_smi,2045,HLT-10,0,69.798,69.798
@@ -30045,7 +30045,7 @@ mixed_ssa_medicare_all_smi,2045,housing_extra,0,47.45509834758788,47.45509834758
 mixed_ssa_medicare_all_smi,2045,"participation (LAB-10, paid on-ramps)",0,16.825685500106314,16.825685500106314
 mixed_ssa_medicare_all_smi,2045,New indexed income contributions,321.488672524341,0,-321.488672524341
 mixed_ssa_medicare_all_smi,2046,HLT-4,0,26.891,26.891
-mixed_ssa_medicare_all_smi,2046,HLT-7,0,4672.838,4672.838
+mixed_ssa_medicare_all_smi,2046,HLT-7,0,4672.756,4672.756
 mixed_ssa_medicare_all_smi,2046,HLT-8,0,0.518,0.518
 mixed_ssa_medicare_all_smi,2046,HLT-9,0,606.079,606.079
 mixed_ssa_medicare_all_smi,2046,HLT-10,0,73.281,73.281
@@ -30179,7 +30179,7 @@ mixed_ssa_medicare_all_smi,2046,housing_extra,0,49.18528530605553,49.18528530605
 mixed_ssa_medicare_all_smi,2046,"participation (LAB-10, paid on-ramps)",0,17.439140800658695,17.439140800658695
 mixed_ssa_medicare_all_smi,2046,New indexed income contributions,333.20997387793875,0,-333.20997387793875
 mixed_ssa_medicare_all_smi,2047,HLT-4,0,27.976,27.976
-mixed_ssa_medicare_all_smi,2047,HLT-7,0,4861.071,4861.071
+mixed_ssa_medicare_all_smi,2047,HLT-7,0,4860.985,4860.985
 mixed_ssa_medicare_all_smi,2047,HLT-8,0,0.53,0.53
 mixed_ssa_medicare_all_smi,2047,HLT-9,0,634.981,634.981
 mixed_ssa_medicare_all_smi,2047,HLT-10,0,76.775,76.775
@@ -30312,7 +30312,7 @@ mixed_ssa_medicare_all_smi,2047,housing_extra,0,50.97015579671243,50.97015579671
 mixed_ssa_medicare_all_smi,2047,"participation (LAB-10, paid on-ramps)",0,18.07198470110211,18.07198470110211
 mixed_ssa_medicare_all_smi,2047,New indexed income contributions,345.3017335549751,0,-345.3017335549751
 mixed_ssa_medicare_all_smi,2048,HLT-4,0,29.064,29.064
-mixed_ssa_medicare_all_smi,2048,HLT-7,0,5056.327,5056.327
+mixed_ssa_medicare_all_smi,2048,HLT-7,0,5056.236,5056.236
 mixed_ssa_medicare_all_smi,2048,HLT-8,0,0.542,0.542
 mixed_ssa_medicare_all_smi,2048,HLT-9,0,665.185,665.185
 mixed_ssa_medicare_all_smi,2048,HLT-10,0,80.427,80.427
@@ -30445,7 +30445,7 @@ mixed_ssa_medicare_all_smi,2048,housing_extra,0,52.80970981955858,52.80970981955
 mixed_ssa_medicare_all_smi,2048,"participation (LAB-10, paid on-ramps)",0,18.724217201436563,18.724217201436563
 mixed_ssa_medicare_all_smi,2048,New indexed income contributions,357.76395155545,0,-357.76395155545
 mixed_ssa_medicare_all_smi,2049,HLT-4,0,30.214,30.214
-mixed_ssa_medicare_all_smi,2049,HLT-7,0,5259.134,5259.134
+mixed_ssa_medicare_all_smi,2049,HLT-7,0,5259.039,5259.039
 mixed_ssa_medicare_all_smi,2049,HLT-8,0,0.555,0.555
 mixed_ssa_medicare_all_smi,2049,HLT-9,0,696.234,696.234
 mixed_ssa_medicare_all_smi,2049,HLT-10,0,84.181,84.181
@@ -30578,7 +30578,7 @@ mixed_ssa_medicare_all_smi,2049,housing_extra,0,54.70759294340659,54.70759294340
 mixed_ssa_medicare_all_smi,2049,"participation (LAB-10, paid on-ramps)",0,19.397130874988125,19.397130874988125
 mixed_ssa_medicare_all_smi,2049,New indexed income contributions,370.62132510092613,0,-370.62132510092613
 mixed_ssa_medicare_all_smi,2050,HLT-4,0,31.389,31.389
-mixed_ssa_medicare_all_smi,2050,HLT-7,0,5488.181,5488.181
+mixed_ssa_medicare_all_smi,2050,HLT-7,0,5488.082,5488.082
 mixed_ssa_medicare_all_smi,2050,HLT-8,0,0.567,0.567
 mixed_ssa_medicare_all_smi,2050,HLT-9,0,727.645,727.645
 mixed_ssa_medicare_all_smi,2050,HLT-10,0,87.979,87.979
@@ -30710,7 +30710,7 @@ mixed_ssa_medicare_all_smi,2050,housing_extra,0,56.66015959944383,56.66015959944
 mixed_ssa_medicare_all_smi,2050,"participation (LAB-10, paid on-ramps)",0,20.089433148430718,20.089433148430718
 mixed_ssa_medicare_all_smi,2050,New indexed income contributions,383.8491569698409,0,-383.8491569698409
 mixed_ssa_medicare_all_smi,2051,HLT-4,0,32.566,32.566
-mixed_ssa_medicare_all_smi,2051,HLT-7,0,5736.122,5736.122
+mixed_ssa_medicare_all_smi,2051,HLT-7,0,5736.019,5736.019
 mixed_ssa_medicare_all_smi,2051,HLT-8,0,0.58,0.58
 mixed_ssa_medicare_all_smi,2051,HLT-9,0,760.553,760.553
 mixed_ssa_medicare_all_smi,2051,HLT-10,0,91.958,91.958
@@ -30842,7 +30842,7 @@ mixed_ssa_medicare_all_smi,2051,housing_extra,0,58.67105535648294,58.67105535648
 mixed_ssa_medicare_all_smi,2051,"participation (LAB-10, paid on-ramps)",0,20.802416595090417,20.802416595090417
 mixed_ssa_medicare_all_smi,2051,New indexed income contributions,397.47214438375687,0,-397.47214438375687
 mixed_ssa_medicare_all_smi,2052,HLT-4,0,33.821,33.821
-mixed_ssa_medicare_all_smi,2052,HLT-7,0,5986.155,5986.155
+mixed_ssa_medicare_all_smi,2052,HLT-7,0,5986.048,5986.048
 mixed_ssa_medicare_all_smi,2052,HLT-8,0,0.594,0.594
 mixed_ssa_medicare_all_smi,2052,HLT-9,0,793.729,793.729
 mixed_ssa_medicare_all_smi,2052,HLT-10,0,95.969,95.969
@@ -30974,7 +30974,7 @@ mixed_ssa_medicare_all_smi,2052,housing_extra,0,60.745384010861564,60.7453840108
 mixed_ssa_medicare_all_smi,2052,"participation (LAB-10, paid on-ramps)",0,21.537890817623715,21.537890817623715
 mixed_ssa_medicare_all_smi,2052,New indexed income contributions,411.52486345286155,0,-411.52486345286155
 mixed_ssa_medicare_all_smi,2053,HLT-4,0,35.095,35.095
-mixed_ssa_medicare_all_smi,2053,HLT-7,0,6241.619,6241.619
+mixed_ssa_medicare_all_smi,2053,HLT-7,0,6241.507,6241.507
 mixed_ssa_medicare_all_smi,2053,HLT-8,0,0.607,0.607
 mixed_ssa_medicare_all_smi,2053,HLT-9,0,827.627,827.627
 mixed_ssa_medicare_all_smi,2053,HLT-10,0,100.068,100.068
@@ -31106,7 +31106,7 @@ mixed_ssa_medicare_all_smi,2053,housing_extra,0,62.8889784726799,62.888978472679
 mixed_ssa_medicare_all_smi,2053,"participation (LAB-10, paid on-ramps)",0,22.297923933352333,22.297923933352333
 mixed_ssa_medicare_all_smi,2053,New indexed income contributions,426.0468297316551,0,-426.0468297316551
 mixed_ssa_medicare_all_smi,2054,HLT-4,0,36.415,36.415
-mixed_ssa_medicare_all_smi,2054,HLT-7,0,6503.633,6503.633
+mixed_ssa_medicare_all_smi,2054,HLT-7,0,6503.516,6503.516
 mixed_ssa_medicare_all_smi,2054,HLT-8,0,0.621,0.621
 mixed_ssa_medicare_all_smi,2054,HLT-9,0,862.392,862.392
 mixed_ssa_medicare_all_smi,2054,HLT-10,0,104.271,104.271
@@ -31238,7 +31238,7 @@ mixed_ssa_medicare_all_smi,2054,housing_extra,0,65.10402608322552,65.10402608322
 mixed_ssa_medicare_all_smi,2054,"participation (LAB-10, paid on-ramps)",0,23.0832914862719,23.0832914862719
 mixed_ssa_medicare_all_smi,2054,New indexed income contributions,441.05286155307533,0,-441.05286155307533
 mixed_ssa_medicare_all_smi,2055,HLT-4,0,37.812,37.812
-mixed_ssa_medicare_all_smi,2055,HLT-7,0,6781.223,6781.223
+mixed_ssa_medicare_all_smi,2055,HLT-7,0,6781.101,6781.101
 mixed_ssa_medicare_all_smi,2055,HLT-8,0,0.636,0.636
 mixed_ssa_medicare_all_smi,2055,HLT-9,0,899.223,899.223
 mixed_ssa_medicare_all_smi,2055,HLT-10,0,108.724,108.724
@@ -31370,7 +31370,7 @@ mixed_ssa_medicare_all_smi,2055,housing_extra,0,67.39563063883608,67.39563063883
 mixed_ssa_medicare_all_smi,2055,"participation (LAB-10, paid on-ramps)",0,23.89580307903892,23.89580307903892
 mixed_ssa_medicare_all_smi,2055,New indexed income contributions,456.5775350273094,0,-456.5775350273094
 mixed_ssa_medicare_all_smi,2056,HLT-4,0,39.233,39.233
-mixed_ssa_medicare_all_smi,2056,HLT-7,0,7070.367,7070.367
+mixed_ssa_medicare_all_smi,2056,HLT-7,0,7070.24,7070.24
 mixed_ssa_medicare_all_smi,2056,HLT-8,0,0.65,0.65
 mixed_ssa_medicare_all_smi,2056,HLT-9,0,937.593,937.593
 mixed_ssa_medicare_all_smi,2056,HLT-10,0,113.364,113.364
@@ -31611,7 +31611,7 @@ mixed_reserve_corridor,2031,HLT-1E,0,19.855,19.855
 mixed_reserve_corridor,2031,HLT-2,0,40.5,40.5
 mixed_reserve_corridor,2031,HLT-4,0,51.828,51.828
 mixed_reserve_corridor,2031,HLT-6,0,-57.22,-57.22
-mixed_reserve_corridor,2031,HLT-7,0,366.649,366.649
+mixed_reserve_corridor,2031,HLT-7,0,366.642,366.642
 mixed_reserve_corridor,2031,HLT-8,0,0.369,0.369
 mixed_reserve_corridor,2031,HLT-11,0,1.113,1.113
 mixed_reserve_corridor,2031,FAM-1,0,155.426,155.426
@@ -31730,7 +31730,7 @@ mixed_reserve_corridor,2031,"participation (LAB-10, paid on-ramps)",0,5.01683899
 mixed_reserve_corridor,2032,HLT-2,0,78.0,78.0
 mixed_reserve_corridor,2032,HLT-4,0,72.636,72.636
 mixed_reserve_corridor,2032,HLT-6,0,-70.136,-70.136
-mixed_reserve_corridor,2032,HLT-7,0,532.76,532.76
+mixed_reserve_corridor,2032,HLT-7,0,532.752,532.752
 mixed_reserve_corridor,2032,HLT-8,0,0.377,0.377
 mixed_reserve_corridor,2032,HLT-11,0,1.49,1.49
 mixed_reserve_corridor,2032,FAM-1,0,158.938,158.938
@@ -31851,7 +31851,7 @@ mixed_reserve_corridor,2032,"participation (LAB-10, paid on-ramps)",0,7.80904943
 mixed_reserve_corridor,2033,HLT-2,0,113.0,113.0
 mixed_reserve_corridor,2033,HLT-4,0,72.729,72.729
 mixed_reserve_corridor,2033,HLT-6,0,-75.542,-75.542
-mixed_reserve_corridor,2033,HLT-7,0,975.865,975.865
+mixed_reserve_corridor,2033,HLT-7,0,975.849,975.849
 mixed_reserve_corridor,2033,HLT-8,0,0.386,0.386
 mixed_reserve_corridor,2033,HLT-11,0,1.49,1.49
 mixed_reserve_corridor,2033,FAM-1,0,162.537,162.537
@@ -31975,7 +31975,7 @@ mixed_reserve_corridor,2033,New indexed income contributions,68.81617351381303,0
 mixed_reserve_corridor,2034,HLT-2,0,133.25,133.25
 mixed_reserve_corridor,2034,HLT-4,0,71.559,71.559
 mixed_reserve_corridor,2034,HLT-6,0,-81.399,-81.399
-mixed_reserve_corridor,2034,HLT-7,0,1570.572,1570.572
+mixed_reserve_corridor,2034,HLT-7,0,1570.547,1570.547
 mixed_reserve_corridor,2034,HLT-8,0,0.395,0.395
 mixed_reserve_corridor,2034,HLT-11,0,1.49,1.49
 mixed_reserve_corridor,2034,FAM-1,0,166.227,166.227
@@ -32097,7 +32097,7 @@ mixed_reserve_corridor,2034,New indexed income contributions,142.82666666666668,
 mixed_reserve_corridor,2035,HLT-2,0,34.25,34.25
 mixed_reserve_corridor,2035,HLT-4,0,70.232,70.232
 mixed_reserve_corridor,2035,HLT-6,0,-20.725,-20.725
-mixed_reserve_corridor,2035,HLT-7,0,2668.171,2668.171
+mixed_reserve_corridor,2035,HLT-7,0,2668.13,2668.13
 mixed_reserve_corridor,2035,HLT-8,0,0.404,0.404
 mixed_reserve_corridor,2035,HLT-11,0,4.848,4.848
 mixed_reserve_corridor,2035,FAM-1,0,169.977,169.977
@@ -32231,7 +32231,7 @@ mixed_reserve_corridor,2035,housing_extra,0,6.938372964442921,6.938372964442921
 mixed_reserve_corridor,2035,"participation (LAB-10, paid on-ramps)",0,11.636132853271599,11.636132853271599
 mixed_reserve_corridor,2035,New indexed income contributions,222.33179767276184,0,-222.33179767276184
 mixed_reserve_corridor,2036,HLT-4,0,30.427,30.427
-mixed_reserve_corridor,2036,HLT-7,0,3092.759,3092.759
+mixed_reserve_corridor,2036,HLT-7,0,3092.712,3092.712
 mixed_reserve_corridor,2036,HLT-8,0,0.413,0.413
 mixed_reserve_corridor,2036,HLT-9,0,229.419,229.419
 mixed_reserve_corridor,2036,HLT-10,0,29.186,29.186
@@ -32366,7 +32366,7 @@ mixed_reserve_corridor,2036,housing_extra,0,14.40102959254209,14.40102959254209
 mixed_reserve_corridor,2036,"participation (LAB-10, paid on-ramps)",0,12.075762892934211,12.075762892934211
 mixed_reserve_corridor,2036,New indexed income contributions,230.73181667062457,0,-230.73181667062457
 mixed_reserve_corridor,2037,HLT-4,0,18.847,18.847
-mixed_reserve_corridor,2037,HLT-7,0,3206.382,3206.382
+mixed_reserve_corridor,2037,HLT-7,0,3206.332,3206.332
 mixed_reserve_corridor,2037,HLT-8,0,0.422,0.422
 mixed_reserve_corridor,2037,HLT-9,0,335.374,335.374
 mixed_reserve_corridor,2037,HLT-10,0,41.943,41.943
@@ -32504,7 +32504,7 @@ mixed_reserve_corridor,2037,housing_extra,0,22.41585501741388,22.41585501741388
 mixed_reserve_corridor,2037,"participation (LAB-10, paid on-ramps)",0,12.530981366909218,12.530981366909218
 mixed_reserve_corridor,2037,New indexed income contributions,239.42968416053193,0,-239.42968416053193
 mixed_reserve_corridor,2038,HLT-4,0,19.555,19.555
-mixed_reserve_corridor,2038,HLT-7,0,3330.405,3330.405
+mixed_reserve_corridor,2038,HLT-7,0,3330.352,3330.352
 mixed_reserve_corridor,2038,HLT-8,0,0.432,0.432
 mixed_reserve_corridor,2038,HLT-9,0,378.507,378.507
 mixed_reserve_corridor,2038,HLT-10,0,46.325,46.325
@@ -32643,7 +32643,7 @@ mixed_reserve_corridor,2038,housing_extra,0,31.015543748367225,31.01554374836722
 mixed_reserve_corridor,2038,"participation (LAB-10, paid on-ramps)",0,13.003804689585284,13.003804689585284
 mixed_reserve_corridor,2038,New indexed income contributions,248.46392780812164,0,-248.46392780812164
 mixed_reserve_corridor,2039,HLT-4,0,20.299,20.299
-mixed_reserve_corridor,2039,HLT-7,0,3443.738,3443.738
+mixed_reserve_corridor,2039,HLT-7,0,3443.683,3443.683
 mixed_reserve_corridor,2039,HLT-8,0,0.442,0.442
 mixed_reserve_corridor,2039,HLT-9,0,418.7,418.7
 mixed_reserve_corridor,2039,HLT-10,0,50.547,50.547
@@ -32782,7 +32782,7 @@ mixed_reserve_corridor,2039,housing_extra,0,40.22919867723389,40.22919867723389
 mixed_reserve_corridor,2039,"participation (LAB-10, paid on-ramps)",0,13.49343146550025,13.49343146550025
 mixed_reserve_corridor,2039,New indexed income contributions,257.81923533602475,0,-257.81923533602475
 mixed_reserve_corridor,2040,HLT-4,0,21.069,21.069
-mixed_reserve_corridor,2040,HLT-7,0,3578.703,3578.703
+mixed_reserve_corridor,2040,HLT-7,0,3578.641,3578.641
 mixed_reserve_corridor,2040,HLT-8,0,0.452,0.452
 mixed_reserve_corridor,2040,HLT-9,0,444.231,444.231
 mixed_reserve_corridor,2040,HLT-10,0,53.712,53.712
@@ -32917,7 +32917,7 @@ mixed_reserve_corridor,2040,housing_extra,0,39.49390517459657,39.49390517459657
 mixed_reserve_corridor,2040,"participation (LAB-10, paid on-ramps)",0,14.002963870636675,14.002963870636675
 mixed_reserve_corridor,2040,New indexed income contributions,267.5548800759915,0,-267.5548800759915
 mixed_reserve_corridor,2041,HLT-4,0,21.971,21.971
-mixed_reserve_corridor,2041,HLT-7,0,3749.876,3749.876
+mixed_reserve_corridor,2041,HLT-7,0,3749.811,3749.811
 mixed_reserve_corridor,2041,HLT-8,0,0.462,0.462
 mixed_reserve_corridor,2041,HLT-9,0,469.821,469.821
 mixed_reserve_corridor,2041,HLT-10,0,56.806,56.806
@@ -33052,7 +33052,7 @@ mixed_reserve_corridor,2041,housing_extra,0,40.9878592740067,40.9878592740067
 mixed_reserve_corridor,2041,"participation (LAB-10, paid on-ramps)",0,14.532660419659782,14.532660419659782
 mixed_reserve_corridor,2041,New indexed income contributions,277.67580147233434,0,-277.67580147233434
 mixed_reserve_corridor,2042,HLT-4,0,22.904,22.904
-mixed_reserve_corridor,2042,HLT-7,0,3928.101,3928.101
+mixed_reserve_corridor,2042,HLT-7,0,3928.033,3928.033
 mixed_reserve_corridor,2042,HLT-8,0,0.473,0.473
 mixed_reserve_corridor,2042,HLT-9,0,495.829,495.829
 mixed_reserve_corridor,2042,HLT-10,0,59.95,59.95
@@ -33186,7 +33186,7 @@ mixed_reserve_corridor,2042,housing_extra,0,42.52556019916822,42.52556019916822
 mixed_reserve_corridor,2042,"participation (LAB-10, paid on-ramps)",0,15.077867848595714,15.077867848595714
 mixed_reserve_corridor,2042,New indexed income contributions,288.0930895274281,0,-288.0930895274281
 mixed_reserve_corridor,2043,HLT-4,0,23.875,23.875
-mixed_reserve_corridor,2043,HLT-7,0,4114.519,4114.519
+mixed_reserve_corridor,2043,HLT-7,0,4114.447,4114.447
 mixed_reserve_corridor,2043,HLT-8,0,0.484,0.484
 mixed_reserve_corridor,2043,HLT-9,0,522.331,522.331
 mixed_reserve_corridor,2043,HLT-10,0,63.155,63.155
@@ -33320,7 +33320,7 @@ mixed_reserve_corridor,2043,housing_extra,0,44.117944656518986,44.11794465651898
 mixed_reserve_corridor,2043,"participation (LAB-10, paid on-ramps)",0,15.642463877422685,15.642463877422685
 mixed_reserve_corridor,2043,New indexed income contributions,298.8808359059606,0,-298.8808359059606
 mixed_reserve_corridor,2044,HLT-4,0,24.864,24.864
-mixed_reserve_corridor,2044,HLT-7,0,4309.222,4309.222
+mixed_reserve_corridor,2044,HLT-7,0,4309.147,4309.147
 mixed_reserve_corridor,2044,HLT-8,0,0.495,0.495
 mixed_reserve_corridor,2044,HLT-9,0,549.491,549.491
 mixed_reserve_corridor,2044,HLT-10,0,66.438,66.438
@@ -33454,7 +33454,7 @@ mixed_reserve_corridor,2044,housing_extra,0,45.764283532296474,45.76428353229647
 mixed_reserve_corridor,2044,"participation (LAB-10, paid on-ramps)",0,16.22618999147548,16.22618999147548
 mixed_reserve_corridor,2044,New indexed income contributions,310.0341011636191,0,-310.0341011636191
 mixed_reserve_corridor,2045,HLT-4,0,25.864,25.864
-mixed_reserve_corridor,2045,HLT-7,0,4491.55,4491.55
+mixed_reserve_corridor,2045,HLT-7,0,4491.472,4491.472
 mixed_reserve_corridor,2045,HLT-8,0,0.506,0.506
 mixed_reserve_corridor,2045,HLT-9,0,577.276,577.276
 mixed_reserve_corridor,2045,HLT-10,0,69.798,69.798
@@ -33588,7 +33588,7 @@ mixed_reserve_corridor,2045,housing_extra,0,47.45509834758788,47.45509834758788
 mixed_reserve_corridor,2045,"participation (LAB-10, paid on-ramps)",0,16.825685500106314,16.825685500106314
 mixed_reserve_corridor,2045,New indexed income contributions,321.488672524341,0,-321.488672524341
 mixed_reserve_corridor,2046,HLT-4,0,26.891,26.891
-mixed_reserve_corridor,2046,HLT-7,0,4672.838,4672.838
+mixed_reserve_corridor,2046,HLT-7,0,4672.756,4672.756
 mixed_reserve_corridor,2046,HLT-8,0,0.518,0.518
 mixed_reserve_corridor,2046,HLT-9,0,606.079,606.079
 mixed_reserve_corridor,2046,HLT-10,0,73.281,73.281
@@ -33722,7 +33722,7 @@ mixed_reserve_corridor,2046,housing_extra,0,49.18528530605553,49.18528530605553
 mixed_reserve_corridor,2046,"participation (LAB-10, paid on-ramps)",0,17.439140800658695,17.439140800658695
 mixed_reserve_corridor,2046,New indexed income contributions,333.20997387793875,0,-333.20997387793875
 mixed_reserve_corridor,2047,HLT-4,0,27.976,27.976
-mixed_reserve_corridor,2047,HLT-7,0,4861.071,4861.071
+mixed_reserve_corridor,2047,HLT-7,0,4860.985,4860.985
 mixed_reserve_corridor,2047,HLT-8,0,0.53,0.53
 mixed_reserve_corridor,2047,HLT-9,0,634.981,634.981
 mixed_reserve_corridor,2047,HLT-10,0,76.775,76.775
@@ -33855,7 +33855,7 @@ mixed_reserve_corridor,2047,housing_extra,0,50.97015579671243,50.97015579671243
 mixed_reserve_corridor,2047,"participation (LAB-10, paid on-ramps)",0,18.07198470110211,18.07198470110211
 mixed_reserve_corridor,2047,New indexed income contributions,345.3017335549751,0,-345.3017335549751
 mixed_reserve_corridor,2048,HLT-4,0,29.064,29.064
-mixed_reserve_corridor,2048,HLT-7,0,5056.327,5056.327
+mixed_reserve_corridor,2048,HLT-7,0,5056.236,5056.236
 mixed_reserve_corridor,2048,HLT-8,0,0.542,0.542
 mixed_reserve_corridor,2048,HLT-9,0,665.185,665.185
 mixed_reserve_corridor,2048,HLT-10,0,80.427,80.427
@@ -33988,7 +33988,7 @@ mixed_reserve_corridor,2048,housing_extra,0,52.80970981955858,52.80970981955858
 mixed_reserve_corridor,2048,"participation (LAB-10, paid on-ramps)",0,18.724217201436563,18.724217201436563
 mixed_reserve_corridor,2048,New indexed income contributions,357.76395155545,0,-357.76395155545
 mixed_reserve_corridor,2049,HLT-4,0,30.214,30.214
-mixed_reserve_corridor,2049,HLT-7,0,5259.134,5259.134
+mixed_reserve_corridor,2049,HLT-7,0,5259.039,5259.039
 mixed_reserve_corridor,2049,HLT-8,0,0.555,0.555
 mixed_reserve_corridor,2049,HLT-9,0,696.234,696.234
 mixed_reserve_corridor,2049,HLT-10,0,84.181,84.181
@@ -34121,7 +34121,7 @@ mixed_reserve_corridor,2049,housing_extra,0,54.70759294340659,54.70759294340659
 mixed_reserve_corridor,2049,"participation (LAB-10, paid on-ramps)",0,19.397130874988125,19.397130874988125
 mixed_reserve_corridor,2049,New indexed income contributions,370.62132510092613,0,-370.62132510092613
 mixed_reserve_corridor,2050,HLT-4,0,31.389,31.389
-mixed_reserve_corridor,2050,HLT-7,0,5488.181,5488.181
+mixed_reserve_corridor,2050,HLT-7,0,5488.082,5488.082
 mixed_reserve_corridor,2050,HLT-8,0,0.567,0.567
 mixed_reserve_corridor,2050,HLT-9,0,727.645,727.645
 mixed_reserve_corridor,2050,HLT-10,0,87.979,87.979
@@ -34253,7 +34253,7 @@ mixed_reserve_corridor,2050,housing_extra,0,56.66015959944383,56.66015959944383
 mixed_reserve_corridor,2050,"participation (LAB-10, paid on-ramps)",0,20.089433148430718,20.089433148430718
 mixed_reserve_corridor,2050,New indexed income contributions,383.8491569698409,0,-383.8491569698409
 mixed_reserve_corridor,2051,HLT-4,0,32.566,32.566
-mixed_reserve_corridor,2051,HLT-7,0,5736.122,5736.122
+mixed_reserve_corridor,2051,HLT-7,0,5736.019,5736.019
 mixed_reserve_corridor,2051,HLT-8,0,0.58,0.58
 mixed_reserve_corridor,2051,HLT-9,0,760.553,760.553
 mixed_reserve_corridor,2051,HLT-10,0,91.958,91.958
@@ -34385,7 +34385,7 @@ mixed_reserve_corridor,2051,housing_extra,0,58.67105535648294,58.67105535648294
 mixed_reserve_corridor,2051,"participation (LAB-10, paid on-ramps)",0,20.802416595090417,20.802416595090417
 mixed_reserve_corridor,2051,New indexed income contributions,397.47214438375687,0,-397.47214438375687
 mixed_reserve_corridor,2052,HLT-4,0,33.821,33.821
-mixed_reserve_corridor,2052,HLT-7,0,5986.155,5986.155
+mixed_reserve_corridor,2052,HLT-7,0,5986.048,5986.048
 mixed_reserve_corridor,2052,HLT-8,0,0.594,0.594
 mixed_reserve_corridor,2052,HLT-9,0,793.729,793.729
 mixed_reserve_corridor,2052,HLT-10,0,95.969,95.969
@@ -34517,7 +34517,7 @@ mixed_reserve_corridor,2052,housing_extra,0,60.745384010861564,60.74538401086156
 mixed_reserve_corridor,2052,"participation (LAB-10, paid on-ramps)",0,21.537890817623715,21.537890817623715
 mixed_reserve_corridor,2052,New indexed income contributions,411.52486345286155,0,-411.52486345286155
 mixed_reserve_corridor,2053,HLT-4,0,35.095,35.095
-mixed_reserve_corridor,2053,HLT-7,0,6241.619,6241.619
+mixed_reserve_corridor,2053,HLT-7,0,6241.507,6241.507
 mixed_reserve_corridor,2053,HLT-8,0,0.607,0.607
 mixed_reserve_corridor,2053,HLT-9,0,827.627,827.627
 mixed_reserve_corridor,2053,HLT-10,0,100.068,100.068
@@ -34649,7 +34649,7 @@ mixed_reserve_corridor,2053,housing_extra,0,62.8889784726799,62.8889784726799
 mixed_reserve_corridor,2053,"participation (LAB-10, paid on-ramps)",0,22.297923933352333,22.297923933352333
 mixed_reserve_corridor,2053,New indexed income contributions,426.0468297316551,0,-426.0468297316551
 mixed_reserve_corridor,2054,HLT-4,0,36.415,36.415
-mixed_reserve_corridor,2054,HLT-7,0,6503.633,6503.633
+mixed_reserve_corridor,2054,HLT-7,0,6503.516,6503.516
 mixed_reserve_corridor,2054,HLT-8,0,0.621,0.621
 mixed_reserve_corridor,2054,HLT-9,0,862.392,862.392
 mixed_reserve_corridor,2054,HLT-10,0,104.271,104.271
@@ -34781,7 +34781,7 @@ mixed_reserve_corridor,2054,housing_extra,0,65.10402608322552,65.10402608322552
 mixed_reserve_corridor,2054,"participation (LAB-10, paid on-ramps)",0,23.0832914862719,23.0832914862719
 mixed_reserve_corridor,2054,New indexed income contributions,441.05286155307533,0,-441.05286155307533
 mixed_reserve_corridor,2055,HLT-4,0,37.812,37.812
-mixed_reserve_corridor,2055,HLT-7,0,6781.223,6781.223
+mixed_reserve_corridor,2055,HLT-7,0,6781.101,6781.101
 mixed_reserve_corridor,2055,HLT-8,0,0.636,0.636
 mixed_reserve_corridor,2055,HLT-9,0,899.223,899.223
 mixed_reserve_corridor,2055,HLT-10,0,108.724,108.724
@@ -34913,7 +34913,7 @@ mixed_reserve_corridor,2055,housing_extra,0,67.39563063883608,67.39563063883608
 mixed_reserve_corridor,2055,"participation (LAB-10, paid on-ramps)",0,23.89580307903892,23.89580307903892
 mixed_reserve_corridor,2055,New indexed income contributions,456.5775350273094,0,-456.5775350273094
 mixed_reserve_corridor,2056,HLT-4,0,39.233,39.233
-mixed_reserve_corridor,2056,HLT-7,0,7070.367,7070.367
+mixed_reserve_corridor,2056,HLT-7,0,7070.24,7070.24
 mixed_reserve_corridor,2056,HLT-8,0,0.65,0.65
 mixed_reserve_corridor,2056,HLT-9,0,937.593,937.593
 mixed_reserve_corridor,2056,HLT-10,0,113.364,113.364
@@ -35155,7 +35155,7 @@ mixed_corridor_downside,2031,HLT-1E,0,19.855,19.855
 mixed_corridor_downside,2031,HLT-2,0,40.5,40.5
 mixed_corridor_downside,2031,HLT-4,0,51.828,51.828
 mixed_corridor_downside,2031,HLT-6,0,-57.22,-57.22
-mixed_corridor_downside,2031,HLT-7,0,366.649,366.649
+mixed_corridor_downside,2031,HLT-7,0,366.642,366.642
 mixed_corridor_downside,2031,HLT-8,0,0.369,0.369
 mixed_corridor_downside,2031,HLT-11,0,1.113,1.113
 mixed_corridor_downside,2031,FAM-1,0,155.426,155.426
@@ -35275,7 +35275,7 @@ mixed_corridor_downside,2031,Downside net loss allowance,0,131.83646364846643,13
 mixed_corridor_downside,2032,HLT-2,0,78.0,78.0
 mixed_corridor_downside,2032,HLT-4,0,72.636,72.636
 mixed_corridor_downside,2032,HLT-6,0,-70.136,-70.136
-mixed_corridor_downside,2032,HLT-7,0,532.76,532.76
+mixed_corridor_downside,2032,HLT-7,0,532.752,532.752
 mixed_corridor_downside,2032,HLT-8,0,0.377,0.377
 mixed_corridor_downside,2032,HLT-11,0,1.49,1.49
 mixed_corridor_downside,2032,FAM-1,0,158.938,158.938
@@ -35397,7 +35397,7 @@ mixed_corridor_downside,2032,Downside net loss allowance,0,153.07793643386697,15
 mixed_corridor_downside,2033,HLT-2,0,113.0,113.0
 mixed_corridor_downside,2033,HLT-4,0,72.729,72.729
 mixed_corridor_downside,2033,HLT-6,0,-75.542,-75.542
-mixed_corridor_downside,2033,HLT-7,0,975.865,975.865
+mixed_corridor_downside,2033,HLT-7,0,975.849,975.849
 mixed_corridor_downside,2033,HLT-8,0,0.386,0.386
 mixed_corridor_downside,2033,HLT-11,0,1.49,1.49
 mixed_corridor_downside,2033,FAM-1,0,162.537,162.537
@@ -35522,7 +35522,7 @@ mixed_corridor_downside,2033,Downside net loss allowance,0,161.81319432033453,16
 mixed_corridor_downside,2034,HLT-2,0,133.25,133.25
 mixed_corridor_downside,2034,HLT-4,0,71.559,71.559
 mixed_corridor_downside,2034,HLT-6,0,-81.399,-81.399
-mixed_corridor_downside,2034,HLT-7,0,1570.572,1570.572
+mixed_corridor_downside,2034,HLT-7,0,1570.547,1570.547
 mixed_corridor_downside,2034,HLT-8,0,0.395,0.395
 mixed_corridor_downside,2034,HLT-11,0,1.49,1.49
 mixed_corridor_downside,2034,FAM-1,0,166.227,166.227
@@ -35645,7 +35645,7 @@ mixed_corridor_downside,2034,Downside net loss allowance,0,171.00498932940675,17
 mixed_corridor_downside,2035,HLT-2,0,34.25,34.25
 mixed_corridor_downside,2035,HLT-4,0,70.232,70.232
 mixed_corridor_downside,2035,HLT-6,0,-20.725,-20.725
-mixed_corridor_downside,2035,HLT-7,0,2668.171,2668.171
+mixed_corridor_downside,2035,HLT-7,0,2668.13,2668.13
 mixed_corridor_downside,2035,HLT-8,0,0.404,0.404
 mixed_corridor_downside,2035,HLT-11,0,4.848,4.848
 mixed_corridor_downside,2035,FAM-1,0,169.977,169.977
@@ -35780,7 +35780,7 @@ mixed_corridor_downside,2035,"participation (LAB-10, paid on-ramps)",0,11.636132
 mixed_corridor_downside,2035,New indexed income contributions,166.74884825457136,0,-166.74884825457136
 mixed_corridor_downside,2035,Downside net loss allowance,0,109.3340679942636,109.3340679942636
 mixed_corridor_downside,2036,HLT-4,0,30.427,30.427
-mixed_corridor_downside,2036,HLT-7,0,3092.759,3092.759
+mixed_corridor_downside,2036,HLT-7,0,3092.712,3092.712
 mixed_corridor_downside,2036,HLT-8,0,0.413,0.413
 mixed_corridor_downside,2036,HLT-9,0,229.419,229.419
 mixed_corridor_downside,2036,HLT-10,0,29.186,29.186
@@ -35916,7 +35916,7 @@ mixed_corridor_downside,2036,"participation (LAB-10, paid on-ramps)",0,12.075762
 mixed_corridor_downside,2036,New indexed income contributions,173.0488625029684,0,-173.0488625029684
 mixed_corridor_downside,2036,Downside net loss allowance,0,90.99741982826058,90.99741982826058
 mixed_corridor_downside,2037,HLT-4,0,18.847,18.847
-mixed_corridor_downside,2037,HLT-7,0,3206.382,3206.382
+mixed_corridor_downside,2037,HLT-7,0,3206.332,3206.332
 mixed_corridor_downside,2037,HLT-8,0,0.422,0.422
 mixed_corridor_downside,2037,HLT-9,0,335.374,335.374
 mixed_corridor_downside,2037,HLT-10,0,41.943,41.943
@@ -36055,7 +36055,7 @@ mixed_corridor_downside,2037,"participation (LAB-10, paid on-ramps)",0,12.530981
 mixed_corridor_downside,2037,New indexed income contributions,179.57226312039893,0,-179.57226312039893
 mixed_corridor_downside,2037,Downside net loss allowance,0,94.73195025290379,94.73195025290379
 mixed_corridor_downside,2038,HLT-4,0,19.555,19.555
-mixed_corridor_downside,2038,HLT-7,0,3330.405,3330.405
+mixed_corridor_downside,2038,HLT-7,0,3330.352,3330.352
 mixed_corridor_downside,2038,HLT-8,0,0.432,0.432
 mixed_corridor_downside,2038,HLT-9,0,378.507,378.507
 mixed_corridor_downside,2038,HLT-10,0,46.325,46.325
@@ -36195,7 +36195,7 @@ mixed_corridor_downside,2038,"participation (LAB-10, paid on-ramps)",0,13.003804
 mixed_corridor_downside,2038,New indexed income contributions,186.34794585609117,0,-186.34794585609117
 mixed_corridor_downside,2038,Downside net loss allowance,0,98.72301040692976,98.72301040692976
 mixed_corridor_downside,2039,HLT-4,0,20.299,20.299
-mixed_corridor_downside,2039,HLT-7,0,3443.738,3443.738
+mixed_corridor_downside,2039,HLT-7,0,3443.683,3443.683
 mixed_corridor_downside,2039,HLT-8,0,0.442,0.442
 mixed_corridor_downside,2039,HLT-9,0,418.7,418.7
 mixed_corridor_downside,2039,HLT-10,0,50.547,50.547
@@ -36335,7 +36335,7 @@ mixed_corridor_downside,2039,"participation (LAB-10, paid on-ramps)",0,13.493431
 mixed_corridor_downside,2039,New indexed income contributions,193.36442650201852,0,-193.36442650201852
 mixed_corridor_downside,2039,Downside net loss allowance,0,103.20692349452834,103.20692349452834
 mixed_corridor_downside,2040,HLT-4,0,21.069,21.069
-mixed_corridor_downside,2040,HLT-7,0,3578.703,3578.703
+mixed_corridor_downside,2040,HLT-7,0,3578.641,3578.641
 mixed_corridor_downside,2040,HLT-8,0,0.452,0.452
 mixed_corridor_downside,2040,HLT-9,0,444.231,444.231
 mixed_corridor_downside,2040,HLT-10,0,53.712,53.712
@@ -36471,7 +36471,7 @@ mixed_corridor_downside,2040,"participation (LAB-10, paid on-ramps)",0,14.002963
 mixed_corridor_downside,2040,New indexed income contributions,200.66616005699356,0,-200.66616005699356
 mixed_corridor_downside,2040,Downside net loss allowance,0,148.47999675023996,148.47999675023996
 mixed_corridor_downside,2041,HLT-4,0,21.971,21.971
-mixed_corridor_downside,2041,HLT-7,0,3749.876,3749.876
+mixed_corridor_downside,2041,HLT-7,0,3749.811,3749.811
 mixed_corridor_downside,2041,HLT-8,0,0.462,0.462
 mixed_corridor_downside,2041,HLT-9,0,469.821,469.821
 mixed_corridor_downside,2041,HLT-10,0,56.806,56.806
@@ -36607,7 +36607,7 @@ mixed_corridor_downside,2041,"participation (LAB-10, paid on-ramps)",0,14.532660
 mixed_corridor_downside,2041,New indexed income contributions,208.25685110425076,0,-208.25685110425076
 mixed_corridor_downside,2041,Downside net loss allowance,0,154.78396260860535,154.78396260860535
 mixed_corridor_downside,2042,HLT-4,0,22.904,22.904
-mixed_corridor_downside,2042,HLT-7,0,3928.101,3928.101
+mixed_corridor_downside,2042,HLT-7,0,3928.033,3928.033
 mixed_corridor_downside,2042,HLT-8,0,0.473,0.473
 mixed_corridor_downside,2042,HLT-9,0,495.829,495.829
 mixed_corridor_downside,2042,HLT-10,0,59.95,59.95
@@ -36742,7 +36742,7 @@ mixed_corridor_downside,2042,"participation (LAB-10, paid on-ramps)",0,15.077867
 mixed_corridor_downside,2042,New indexed income contributions,216.0698171455711,0,-216.0698171455711
 mixed_corridor_downside,2042,Downside net loss allowance,0,161.14353585385192,161.14353585385192
 mixed_corridor_downside,2043,HLT-4,0,23.875,23.875
-mixed_corridor_downside,2043,HLT-7,0,4114.519,4114.519
+mixed_corridor_downside,2043,HLT-7,0,4114.447,4114.447
 mixed_corridor_downside,2043,HLT-8,0,0.484,0.484
 mixed_corridor_downside,2043,HLT-9,0,522.331,522.331
 mixed_corridor_downside,2043,HLT-10,0,63.155,63.155
@@ -36877,7 +36877,7 @@ mixed_corridor_downside,2043,"participation (LAB-10, paid on-ramps)",0,15.642463
 mixed_corridor_downside,2043,New indexed income contributions,224.16062692947045,0,-224.16062692947045
 mixed_corridor_downside,2043,Downside net loss allowance,0,167.7508171014596,167.7508171014596
 mixed_corridor_downside,2044,HLT-4,0,24.864,24.864
-mixed_corridor_downside,2044,HLT-7,0,4309.222,4309.222
+mixed_corridor_downside,2044,HLT-7,0,4309.147,4309.147
 mixed_corridor_downside,2044,HLT-8,0,0.495,0.495
 mixed_corridor_downside,2044,HLT-9,0,549.491,549.491
 mixed_corridor_downside,2044,HLT-10,0,66.438,66.438
@@ -37012,7 +37012,7 @@ mixed_corridor_downside,2044,"participation (LAB-10, paid on-ramps)",0,16.226189
 mixed_corridor_downside,2044,New indexed income contributions,232.5255758727143,0,-232.5255758727143
 mixed_corridor_downside,2044,Downside net loss allowance,0,174.55188018466802,174.55188018466802
 mixed_corridor_downside,2045,HLT-4,0,25.864,25.864
-mixed_corridor_downside,2045,HLT-7,0,4491.55,4491.55
+mixed_corridor_downside,2045,HLT-7,0,4491.472,4491.472
 mixed_corridor_downside,2045,HLT-8,0,0.506,0.506
 mixed_corridor_downside,2045,HLT-9,0,577.276,577.276
 mixed_corridor_downside,2045,HLT-10,0,69.798,69.798
@@ -37147,7 +37147,7 @@ mixed_corridor_downside,2045,"participation (LAB-10, paid on-ramps)",0,16.825685
 mixed_corridor_downside,2045,New indexed income contributions,241.11650439325575,0,-241.11650439325575
 mixed_corridor_downside,2045,Downside net loss allowance,0,181.5710481103967,181.5710481103967
 mixed_corridor_downside,2046,HLT-4,0,26.891,26.891
-mixed_corridor_downside,2046,HLT-7,0,4672.838,4672.838
+mixed_corridor_downside,2046,HLT-7,0,4672.756,4672.756
 mixed_corridor_downside,2046,HLT-8,0,0.518,0.518
 mixed_corridor_downside,2046,HLT-9,0,606.079,606.079
 mixed_corridor_downside,2046,HLT-10,0,73.281,73.281
@@ -37282,7 +37282,7 @@ mixed_corridor_downside,2046,"participation (LAB-10, paid on-ramps)",0,17.439140
 mixed_corridor_downside,2046,New indexed income contributions,249.90748040845403,0,-249.90748040845403
 mixed_corridor_downside,2046,Downside net loss allowance,0,189.1529495255756,189.1529495255756
 mixed_corridor_downside,2047,HLT-4,0,27.976,27.976
-mixed_corridor_downside,2047,HLT-7,0,4861.071,4861.071
+mixed_corridor_downside,2047,HLT-7,0,4860.985,4860.985
 mixed_corridor_downside,2047,HLT-8,0,0.53,0.53
 mixed_corridor_downside,2047,HLT-9,0,634.981,634.981
 mixed_corridor_downside,2047,HLT-10,0,76.775,76.775
@@ -37416,7 +37416,7 @@ mixed_corridor_downside,2047,"participation (LAB-10, paid on-ramps)",0,18.071984
 mixed_corridor_downside,2047,New indexed income contributions,258.9763001662313,0,-258.9763001662313
 mixed_corridor_downside,2047,Downside net loss allowance,0,196.6007625302684,196.6007625302684
 mixed_corridor_downside,2048,HLT-4,0,29.064,29.064
-mixed_corridor_downside,2048,HLT-7,0,5056.327,5056.327
+mixed_corridor_downside,2048,HLT-7,0,5056.236,5056.236
 mixed_corridor_downside,2048,HLT-8,0,0.542,0.542
 mixed_corridor_downside,2048,HLT-9,0,665.185,665.185
 mixed_corridor_downside,2048,HLT-10,0,80.427,80.427
@@ -37550,7 +37550,7 @@ mixed_corridor_downside,2048,"participation (LAB-10, paid on-ramps)",0,18.724217
 mixed_corridor_downside,2048,New indexed income contributions,268.3229636665875,0,-268.3229636665875
 mixed_corridor_downside,2048,Downside net loss allowance,0,204.24113792853552,204.24113792853552
 mixed_corridor_downside,2049,HLT-4,0,30.214,30.214
-mixed_corridor_downside,2049,HLT-7,0,5259.134,5259.134
+mixed_corridor_downside,2049,HLT-7,0,5259.039,5259.039
 mixed_corridor_downside,2049,HLT-8,0,0.555,0.555
 mixed_corridor_downside,2049,HLT-9,0,696.234,696.234
 mixed_corridor_downside,2049,HLT-10,0,84.181,84.181
@@ -37684,7 +37684,7 @@ mixed_corridor_downside,2049,"participation (LAB-10, paid on-ramps)",0,19.397130
 mixed_corridor_downside,2049,New indexed income contributions,277.96599382569457,0,-277.96599382569457
 mixed_corridor_downside,2049,Downside net loss allowance,0,212.1235528486487,212.1235528486487
 mixed_corridor_downside,2050,HLT-4,0,31.389,31.389
-mixed_corridor_downside,2050,HLT-7,0,5488.181,5488.181
+mixed_corridor_downside,2050,HLT-7,0,5488.082,5488.082
 mixed_corridor_downside,2050,HLT-8,0,0.567,0.567
 mixed_corridor_downside,2050,HLT-9,0,727.645,727.645
 mixed_corridor_downside,2050,HLT-10,0,87.979,87.979
@@ -37817,7 +37817,7 @@ mixed_corridor_downside,2050,"participation (LAB-10, paid on-ramps)",0,20.089433
 mixed_corridor_downside,2050,New indexed income contributions,287.88686772738066,0,-287.88686772738066
 mixed_corridor_downside,2050,Downside net loss allowance,0,220.26618623463472,220.26618623463472
 mixed_corridor_downside,2051,HLT-4,0,32.566,32.566
-mixed_corridor_downside,2051,HLT-7,0,5736.122,5736.122
+mixed_corridor_downside,2051,HLT-7,0,5736.019,5736.019
 mixed_corridor_downside,2051,HLT-8,0,0.58,0.58
 mixed_corridor_downside,2051,HLT-9,0,760.553,760.553
 mixed_corridor_downside,2051,HLT-10,0,91.958,91.958
@@ -37950,7 +37950,7 @@ mixed_corridor_downside,2051,"participation (LAB-10, paid on-ramps)",0,20.802416
 mixed_corridor_downside,2051,New indexed income contributions,298.1041082878176,0,-298.1041082878176
 mixed_corridor_downside,2051,Downside net loss allowance,0,228.79083631533504,228.79083631533504
 mixed_corridor_downside,2052,HLT-4,0,33.821,33.821
-mixed_corridor_downside,2052,HLT-7,0,5986.155,5986.155
+mixed_corridor_downside,2052,HLT-7,0,5986.048,5986.048
 mixed_corridor_downside,2052,HLT-8,0,0.594,0.594
 mixed_corridor_downside,2052,HLT-9,0,793.729,793.729
 mixed_corridor_downside,2052,HLT-10,0,95.969,95.969
@@ -38083,7 +38083,7 @@ mixed_corridor_downside,2052,"participation (LAB-10, paid on-ramps)",0,21.537890
 mixed_corridor_downside,2052,New indexed income contributions,308.64364758964615,0,-308.64364758964615
 mixed_corridor_downside,2052,Downside net loss allowance,0,237.62531930280318,237.62531930280318
 mixed_corridor_downside,2053,HLT-4,0,35.095,35.095
-mixed_corridor_downside,2053,HLT-7,0,6241.619,6241.619
+mixed_corridor_downside,2053,HLT-7,0,6241.507,6241.507
 mixed_corridor_downside,2053,HLT-8,0,0.607,0.607
 mixed_corridor_downside,2053,HLT-9,0,827.627,827.627
 mixed_corridor_downside,2053,HLT-10,0,100.068,100.068
@@ -38216,7 +38216,7 @@ mixed_corridor_downside,2053,"participation (LAB-10, paid on-ramps)",0,22.297923
 mixed_corridor_downside,2053,New indexed income contributions,319.5351222987414,0,-319.5351222987414
 mixed_corridor_downside,2053,Downside net loss allowance,0,246.62617488175238,246.62617488175238
 mixed_corridor_downside,2054,HLT-4,0,36.415,36.415
-mixed_corridor_downside,2054,HLT-7,0,6503.633,6503.633
+mixed_corridor_downside,2054,HLT-7,0,6503.516,6503.516
 mixed_corridor_downside,2054,HLT-8,0,0.621,0.621
 mixed_corridor_downside,2054,HLT-9,0,862.392,862.392
 mixed_corridor_downside,2054,HLT-10,0,104.271,104.271
@@ -38349,7 +38349,7 @@ mixed_corridor_downside,2054,"participation (LAB-10, paid on-ramps)",0,23.083291
 mixed_corridor_downside,2054,New indexed income contributions,330.78964616480647,0,-330.78964616480647
 mixed_corridor_downside,2054,Downside net loss allowance,0,256.0125669805873,256.0125669805873
 mixed_corridor_downside,2055,HLT-4,0,37.812,37.812
-mixed_corridor_downside,2055,HLT-7,0,6781.223,6781.223
+mixed_corridor_downside,2055,HLT-7,0,6781.101,6781.101
 mixed_corridor_downside,2055,HLT-8,0,0.636,0.636
 mixed_corridor_downside,2055,HLT-9,0,899.223,899.223
 mixed_corridor_downside,2055,HLT-10,0,108.724,108.724
@@ -38482,7 +38482,7 @@ mixed_corridor_downside,2055,"participation (LAB-10, paid on-ramps)",0,23.895803
 mixed_corridor_downside,2055,New indexed income contributions,342.4331512704821,0,-342.4331512704821
 mixed_corridor_downside,2055,Downside net loss allowance,0,265.72142989952886,265.72142989952886
 mixed_corridor_downside,2056,HLT-4,0,39.233,39.233
-mixed_corridor_downside,2056,HLT-7,0,7070.367,7070.367
+mixed_corridor_downside,2056,HLT-7,0,7070.24,7070.24
 mixed_corridor_downside,2056,HLT-8,0,0.65,0.65
 mixed_corridor_downside,2056,HLT-9,0,937.593,937.593
 mixed_corridor_downside,2056,HLT-10,0,113.364,113.364
@@ -38724,7 +38724,7 @@ mixed_legacy_education_floor,2031,HLT-1E,0,19.855,19.855
 mixed_legacy_education_floor,2031,HLT-2,0,40.5,40.5
 mixed_legacy_education_floor,2031,HLT-4,0,51.828,51.828
 mixed_legacy_education_floor,2031,HLT-6,0,-57.22,-57.22
-mixed_legacy_education_floor,2031,HLT-7,0,366.649,366.649
+mixed_legacy_education_floor,2031,HLT-7,0,366.642,366.642
 mixed_legacy_education_floor,2031,HLT-8,0,0.369,0.369
 mixed_legacy_education_floor,2031,HLT-11,0,1.113,1.113
 mixed_legacy_education_floor,2031,FAM-1,0,155.426,155.426
@@ -38843,7 +38843,7 @@ mixed_legacy_education_floor,2031,"participation (LAB-10, paid on-ramps)",0,5.01
 mixed_legacy_education_floor,2032,HLT-2,0,78.0,78.0
 mixed_legacy_education_floor,2032,HLT-4,0,72.636,72.636
 mixed_legacy_education_floor,2032,HLT-6,0,-70.136,-70.136
-mixed_legacy_education_floor,2032,HLT-7,0,532.76,532.76
+mixed_legacy_education_floor,2032,HLT-7,0,532.752,532.752
 mixed_legacy_education_floor,2032,HLT-8,0,0.377,0.377
 mixed_legacy_education_floor,2032,HLT-11,0,1.49,1.49
 mixed_legacy_education_floor,2032,FAM-1,0,158.938,158.938
@@ -38964,7 +38964,7 @@ mixed_legacy_education_floor,2032,"participation (LAB-10, paid on-ramps)",0,7.80
 mixed_legacy_education_floor,2033,HLT-2,0,113.0,113.0
 mixed_legacy_education_floor,2033,HLT-4,0,72.729,72.729
 mixed_legacy_education_floor,2033,HLT-6,0,-75.542,-75.542
-mixed_legacy_education_floor,2033,HLT-7,0,975.865,975.865
+mixed_legacy_education_floor,2033,HLT-7,0,975.849,975.849
 mixed_legacy_education_floor,2033,HLT-8,0,0.386,0.386
 mixed_legacy_education_floor,2033,HLT-11,0,1.49,1.49
 mixed_legacy_education_floor,2033,FAM-1,0,162.537,162.537
@@ -39088,7 +39088,7 @@ mixed_legacy_education_floor,2033,New indexed income contributions,68.8161735138
 mixed_legacy_education_floor,2034,HLT-2,0,133.25,133.25
 mixed_legacy_education_floor,2034,HLT-4,0,71.559,71.559
 mixed_legacy_education_floor,2034,HLT-6,0,-81.399,-81.399
-mixed_legacy_education_floor,2034,HLT-7,0,1570.572,1570.572
+mixed_legacy_education_floor,2034,HLT-7,0,1570.547,1570.547
 mixed_legacy_education_floor,2034,HLT-8,0,0.395,0.395
 mixed_legacy_education_floor,2034,HLT-11,0,1.49,1.49
 mixed_legacy_education_floor,2034,FAM-1,0,166.227,166.227
@@ -39210,7 +39210,7 @@ mixed_legacy_education_floor,2034,New indexed income contributions,142.826666666
 mixed_legacy_education_floor,2035,HLT-2,0,34.25,34.25
 mixed_legacy_education_floor,2035,HLT-4,0,70.232,70.232
 mixed_legacy_education_floor,2035,HLT-6,0,-20.725,-20.725
-mixed_legacy_education_floor,2035,HLT-7,0,2668.171,2668.171
+mixed_legacy_education_floor,2035,HLT-7,0,2668.13,2668.13
 mixed_legacy_education_floor,2035,HLT-8,0,0.404,0.404
 mixed_legacy_education_floor,2035,HLT-11,0,4.848,4.848
 mixed_legacy_education_floor,2035,FAM-1,0,169.977,169.977
@@ -39344,7 +39344,7 @@ mixed_legacy_education_floor,2035,housing_extra,0,6.938372964442921,6.9383729644
 mixed_legacy_education_floor,2035,"participation (LAB-10, paid on-ramps)",0,11.636132853271599,11.636132853271599
 mixed_legacy_education_floor,2035,New indexed income contributions,222.33179767276184,0,-222.33179767276184
 mixed_legacy_education_floor,2036,HLT-4,0,30.427,30.427
-mixed_legacy_education_floor,2036,HLT-7,0,3092.759,3092.759
+mixed_legacy_education_floor,2036,HLT-7,0,3092.712,3092.712
 mixed_legacy_education_floor,2036,HLT-8,0,0.413,0.413
 mixed_legacy_education_floor,2036,HLT-9,0,229.419,229.419
 mixed_legacy_education_floor,2036,HLT-10,0,29.186,29.186
@@ -39479,7 +39479,7 @@ mixed_legacy_education_floor,2036,housing_extra,0,14.40102959254209,14.401029592
 mixed_legacy_education_floor,2036,"participation (LAB-10, paid on-ramps)",0,12.075762892934211,12.075762892934211
 mixed_legacy_education_floor,2036,New indexed income contributions,230.73181667062457,0,-230.73181667062457
 mixed_legacy_education_floor,2037,HLT-4,0,18.847,18.847
-mixed_legacy_education_floor,2037,HLT-7,0,3206.382,3206.382
+mixed_legacy_education_floor,2037,HLT-7,0,3206.332,3206.332
 mixed_legacy_education_floor,2037,HLT-8,0,0.422,0.422
 mixed_legacy_education_floor,2037,HLT-9,0,335.374,335.374
 mixed_legacy_education_floor,2037,HLT-10,0,41.943,41.943
@@ -39617,7 +39617,7 @@ mixed_legacy_education_floor,2037,housing_extra,0,22.41585501741388,22.415855017
 mixed_legacy_education_floor,2037,"participation (LAB-10, paid on-ramps)",0,12.530981366909218,12.530981366909218
 mixed_legacy_education_floor,2037,New indexed income contributions,239.42968416053193,0,-239.42968416053193
 mixed_legacy_education_floor,2038,HLT-4,0,19.555,19.555
-mixed_legacy_education_floor,2038,HLT-7,0,3330.405,3330.405
+mixed_legacy_education_floor,2038,HLT-7,0,3330.352,3330.352
 mixed_legacy_education_floor,2038,HLT-8,0,0.432,0.432
 mixed_legacy_education_floor,2038,HLT-9,0,378.507,378.507
 mixed_legacy_education_floor,2038,HLT-10,0,46.325,46.325
@@ -39756,7 +39756,7 @@ mixed_legacy_education_floor,2038,housing_extra,0,31.015543748367225,31.01554374
 mixed_legacy_education_floor,2038,"participation (LAB-10, paid on-ramps)",0,13.003804689585284,13.003804689585284
 mixed_legacy_education_floor,2038,New indexed income contributions,248.46392780812164,0,-248.46392780812164
 mixed_legacy_education_floor,2039,HLT-4,0,20.299,20.299
-mixed_legacy_education_floor,2039,HLT-7,0,3443.738,3443.738
+mixed_legacy_education_floor,2039,HLT-7,0,3443.683,3443.683
 mixed_legacy_education_floor,2039,HLT-8,0,0.442,0.442
 mixed_legacy_education_floor,2039,HLT-9,0,418.7,418.7
 mixed_legacy_education_floor,2039,HLT-10,0,50.547,50.547
@@ -39895,7 +39895,7 @@ mixed_legacy_education_floor,2039,housing_extra,0,40.22919867723389,40.229198677
 mixed_legacy_education_floor,2039,"participation (LAB-10, paid on-ramps)",0,13.49343146550025,13.49343146550025
 mixed_legacy_education_floor,2039,New indexed income contributions,257.81923533602475,0,-257.81923533602475
 mixed_legacy_education_floor,2040,HLT-4,0,21.069,21.069
-mixed_legacy_education_floor,2040,HLT-7,0,3578.703,3578.703
+mixed_legacy_education_floor,2040,HLT-7,0,3578.641,3578.641
 mixed_legacy_education_floor,2040,HLT-8,0,0.452,0.452
 mixed_legacy_education_floor,2040,HLT-9,0,444.231,444.231
 mixed_legacy_education_floor,2040,HLT-10,0,53.712,53.712
@@ -40030,7 +40030,7 @@ mixed_legacy_education_floor,2040,housing_extra,0,39.49390517459657,39.493905174
 mixed_legacy_education_floor,2040,"participation (LAB-10, paid on-ramps)",0,14.002963870636675,14.002963870636675
 mixed_legacy_education_floor,2040,New indexed income contributions,267.5548800759915,0,-267.5548800759915
 mixed_legacy_education_floor,2041,HLT-4,0,21.971,21.971
-mixed_legacy_education_floor,2041,HLT-7,0,3749.876,3749.876
+mixed_legacy_education_floor,2041,HLT-7,0,3749.811,3749.811
 mixed_legacy_education_floor,2041,HLT-8,0,0.462,0.462
 mixed_legacy_education_floor,2041,HLT-9,0,469.821,469.821
 mixed_legacy_education_floor,2041,HLT-10,0,56.806,56.806
@@ -40165,7 +40165,7 @@ mixed_legacy_education_floor,2041,housing_extra,0,40.9878592740067,40.9878592740
 mixed_legacy_education_floor,2041,"participation (LAB-10, paid on-ramps)",0,14.532660419659782,14.532660419659782
 mixed_legacy_education_floor,2041,New indexed income contributions,277.67580147233434,0,-277.67580147233434
 mixed_legacy_education_floor,2042,HLT-4,0,22.904,22.904
-mixed_legacy_education_floor,2042,HLT-7,0,3928.101,3928.101
+mixed_legacy_education_floor,2042,HLT-7,0,3928.033,3928.033
 mixed_legacy_education_floor,2042,HLT-8,0,0.473,0.473
 mixed_legacy_education_floor,2042,HLT-9,0,495.829,495.829
 mixed_legacy_education_floor,2042,HLT-10,0,59.95,59.95
@@ -40299,7 +40299,7 @@ mixed_legacy_education_floor,2042,housing_extra,0,42.52556019916822,42.525560199
 mixed_legacy_education_floor,2042,"participation (LAB-10, paid on-ramps)",0,15.077867848595714,15.077867848595714
 mixed_legacy_education_floor,2042,New indexed income contributions,288.0930895274281,0,-288.0930895274281
 mixed_legacy_education_floor,2043,HLT-4,0,23.875,23.875
-mixed_legacy_education_floor,2043,HLT-7,0,4114.519,4114.519
+mixed_legacy_education_floor,2043,HLT-7,0,4114.447,4114.447
 mixed_legacy_education_floor,2043,HLT-8,0,0.484,0.484
 mixed_legacy_education_floor,2043,HLT-9,0,522.331,522.331
 mixed_legacy_education_floor,2043,HLT-10,0,63.155,63.155
@@ -40433,7 +40433,7 @@ mixed_legacy_education_floor,2043,housing_extra,0,44.117944656518986,44.11794465
 mixed_legacy_education_floor,2043,"participation (LAB-10, paid on-ramps)",0,15.642463877422685,15.642463877422685
 mixed_legacy_education_floor,2043,New indexed income contributions,298.8808359059606,0,-298.8808359059606
 mixed_legacy_education_floor,2044,HLT-4,0,24.864,24.864
-mixed_legacy_education_floor,2044,HLT-7,0,4309.222,4309.222
+mixed_legacy_education_floor,2044,HLT-7,0,4309.147,4309.147
 mixed_legacy_education_floor,2044,HLT-8,0,0.495,0.495
 mixed_legacy_education_floor,2044,HLT-9,0,549.491,549.491
 mixed_legacy_education_floor,2044,HLT-10,0,66.438,66.438
@@ -40567,7 +40567,7 @@ mixed_legacy_education_floor,2044,housing_extra,0,45.764283532296474,45.76428353
 mixed_legacy_education_floor,2044,"participation (LAB-10, paid on-ramps)",0,16.22618999147548,16.22618999147548
 mixed_legacy_education_floor,2044,New indexed income contributions,310.0341011636191,0,-310.0341011636191
 mixed_legacy_education_floor,2045,HLT-4,0,25.864,25.864
-mixed_legacy_education_floor,2045,HLT-7,0,4491.55,4491.55
+mixed_legacy_education_floor,2045,HLT-7,0,4491.472,4491.472
 mixed_legacy_education_floor,2045,HLT-8,0,0.506,0.506
 mixed_legacy_education_floor,2045,HLT-9,0,577.276,577.276
 mixed_legacy_education_floor,2045,HLT-10,0,69.798,69.798
@@ -40701,7 +40701,7 @@ mixed_legacy_education_floor,2045,housing_extra,0,47.45509834758788,47.455098347
 mixed_legacy_education_floor,2045,"participation (LAB-10, paid on-ramps)",0,16.825685500106314,16.825685500106314
 mixed_legacy_education_floor,2045,New indexed income contributions,321.488672524341,0,-321.488672524341
 mixed_legacy_education_floor,2046,HLT-4,0,26.891,26.891
-mixed_legacy_education_floor,2046,HLT-7,0,4672.838,4672.838
+mixed_legacy_education_floor,2046,HLT-7,0,4672.756,4672.756
 mixed_legacy_education_floor,2046,HLT-8,0,0.518,0.518
 mixed_legacy_education_floor,2046,HLT-9,0,606.079,606.079
 mixed_legacy_education_floor,2046,HLT-10,0,73.281,73.281
@@ -40835,7 +40835,7 @@ mixed_legacy_education_floor,2046,housing_extra,0,49.18528530605553,49.185285306
 mixed_legacy_education_floor,2046,"participation (LAB-10, paid on-ramps)",0,17.439140800658695,17.439140800658695
 mixed_legacy_education_floor,2046,New indexed income contributions,333.20997387793875,0,-333.20997387793875
 mixed_legacy_education_floor,2047,HLT-4,0,27.976,27.976
-mixed_legacy_education_floor,2047,HLT-7,0,4861.071,4861.071
+mixed_legacy_education_floor,2047,HLT-7,0,4860.985,4860.985
 mixed_legacy_education_floor,2047,HLT-8,0,0.53,0.53
 mixed_legacy_education_floor,2047,HLT-9,0,634.981,634.981
 mixed_legacy_education_floor,2047,HLT-10,0,76.775,76.775
@@ -40968,7 +40968,7 @@ mixed_legacy_education_floor,2047,housing_extra,0,50.97015579671243,50.970155796
 mixed_legacy_education_floor,2047,"participation (LAB-10, paid on-ramps)",0,18.07198470110211,18.07198470110211
 mixed_legacy_education_floor,2047,New indexed income contributions,345.3017335549751,0,-345.3017335549751
 mixed_legacy_education_floor,2048,HLT-4,0,29.064,29.064
-mixed_legacy_education_floor,2048,HLT-7,0,5056.327,5056.327
+mixed_legacy_education_floor,2048,HLT-7,0,5056.236,5056.236
 mixed_legacy_education_floor,2048,HLT-8,0,0.542,0.542
 mixed_legacy_education_floor,2048,HLT-9,0,665.185,665.185
 mixed_legacy_education_floor,2048,HLT-10,0,80.427,80.427
@@ -41101,7 +41101,7 @@ mixed_legacy_education_floor,2048,housing_extra,0,52.80970981955858,52.809709819
 mixed_legacy_education_floor,2048,"participation (LAB-10, paid on-ramps)",0,18.724217201436563,18.724217201436563
 mixed_legacy_education_floor,2048,New indexed income contributions,357.76395155545,0,-357.76395155545
 mixed_legacy_education_floor,2049,HLT-4,0,30.214,30.214
-mixed_legacy_education_floor,2049,HLT-7,0,5259.134,5259.134
+mixed_legacy_education_floor,2049,HLT-7,0,5259.039,5259.039
 mixed_legacy_education_floor,2049,HLT-8,0,0.555,0.555
 mixed_legacy_education_floor,2049,HLT-9,0,696.234,696.234
 mixed_legacy_education_floor,2049,HLT-10,0,84.181,84.181
@@ -41234,7 +41234,7 @@ mixed_legacy_education_floor,2049,housing_extra,0,54.70759294340659,54.707592943
 mixed_legacy_education_floor,2049,"participation (LAB-10, paid on-ramps)",0,19.397130874988125,19.397130874988125
 mixed_legacy_education_floor,2049,New indexed income contributions,370.62132510092613,0,-370.62132510092613
 mixed_legacy_education_floor,2050,HLT-4,0,31.389,31.389
-mixed_legacy_education_floor,2050,HLT-7,0,5488.181,5488.181
+mixed_legacy_education_floor,2050,HLT-7,0,5488.082,5488.082
 mixed_legacy_education_floor,2050,HLT-8,0,0.567,0.567
 mixed_legacy_education_floor,2050,HLT-9,0,727.645,727.645
 mixed_legacy_education_floor,2050,HLT-10,0,87.979,87.979
@@ -41366,7 +41366,7 @@ mixed_legacy_education_floor,2050,housing_extra,0,56.66015959944383,56.660159599
 mixed_legacy_education_floor,2050,"participation (LAB-10, paid on-ramps)",0,20.089433148430718,20.089433148430718
 mixed_legacy_education_floor,2050,New indexed income contributions,383.8491569698409,0,-383.8491569698409
 mixed_legacy_education_floor,2051,HLT-4,0,32.566,32.566
-mixed_legacy_education_floor,2051,HLT-7,0,5736.122,5736.122
+mixed_legacy_education_floor,2051,HLT-7,0,5736.019,5736.019
 mixed_legacy_education_floor,2051,HLT-8,0,0.58,0.58
 mixed_legacy_education_floor,2051,HLT-9,0,760.553,760.553
 mixed_legacy_education_floor,2051,HLT-10,0,91.958,91.958
@@ -41498,7 +41498,7 @@ mixed_legacy_education_floor,2051,housing_extra,0,58.67105535648294,58.671055356
 mixed_legacy_education_floor,2051,"participation (LAB-10, paid on-ramps)",0,20.802416595090417,20.802416595090417
 mixed_legacy_education_floor,2051,New indexed income contributions,397.47214438375687,0,-397.47214438375687
 mixed_legacy_education_floor,2052,HLT-4,0,33.821,33.821
-mixed_legacy_education_floor,2052,HLT-7,0,5986.155,5986.155
+mixed_legacy_education_floor,2052,HLT-7,0,5986.048,5986.048
 mixed_legacy_education_floor,2052,HLT-8,0,0.594,0.594
 mixed_legacy_education_floor,2052,HLT-9,0,793.729,793.729
 mixed_legacy_education_floor,2052,HLT-10,0,95.969,95.969
@@ -41630,7 +41630,7 @@ mixed_legacy_education_floor,2052,housing_extra,0,60.745384010861564,60.74538401
 mixed_legacy_education_floor,2052,"participation (LAB-10, paid on-ramps)",0,21.537890817623715,21.537890817623715
 mixed_legacy_education_floor,2052,New indexed income contributions,411.52486345286155,0,-411.52486345286155
 mixed_legacy_education_floor,2053,HLT-4,0,35.095,35.095
-mixed_legacy_education_floor,2053,HLT-7,0,6241.619,6241.619
+mixed_legacy_education_floor,2053,HLT-7,0,6241.507,6241.507
 mixed_legacy_education_floor,2053,HLT-8,0,0.607,0.607
 mixed_legacy_education_floor,2053,HLT-9,0,827.627,827.627
 mixed_legacy_education_floor,2053,HLT-10,0,100.068,100.068
@@ -41762,7 +41762,7 @@ mixed_legacy_education_floor,2053,housing_extra,0,62.8889784726799,62.8889784726
 mixed_legacy_education_floor,2053,"participation (LAB-10, paid on-ramps)",0,22.297923933352333,22.297923933352333
 mixed_legacy_education_floor,2053,New indexed income contributions,426.0468297316551,0,-426.0468297316551
 mixed_legacy_education_floor,2054,HLT-4,0,36.415,36.415
-mixed_legacy_education_floor,2054,HLT-7,0,6503.633,6503.633
+mixed_legacy_education_floor,2054,HLT-7,0,6503.516,6503.516
 mixed_legacy_education_floor,2054,HLT-8,0,0.621,0.621
 mixed_legacy_education_floor,2054,HLT-9,0,862.392,862.392
 mixed_legacy_education_floor,2054,HLT-10,0,104.271,104.271
@@ -41894,7 +41894,7 @@ mixed_legacy_education_floor,2054,housing_extra,0,65.10402608322552,65.104026083
 mixed_legacy_education_floor,2054,"participation (LAB-10, paid on-ramps)",0,23.0832914862719,23.0832914862719
 mixed_legacy_education_floor,2054,New indexed income contributions,441.05286155307533,0,-441.05286155307533
 mixed_legacy_education_floor,2055,HLT-4,0,37.812,37.812
-mixed_legacy_education_floor,2055,HLT-7,0,6781.223,6781.223
+mixed_legacy_education_floor,2055,HLT-7,0,6781.101,6781.101
 mixed_legacy_education_floor,2055,HLT-8,0,0.636,0.636
 mixed_legacy_education_floor,2055,HLT-9,0,899.223,899.223
 mixed_legacy_education_floor,2055,HLT-10,0,108.724,108.724
@@ -42026,7 +42026,7 @@ mixed_legacy_education_floor,2055,housing_extra,0,67.39563063883608,67.395630638
 mixed_legacy_education_floor,2055,"participation (LAB-10, paid on-ramps)",0,23.89580307903892,23.89580307903892
 mixed_legacy_education_floor,2055,New indexed income contributions,456.5775350273094,0,-456.5775350273094
 mixed_legacy_education_floor,2056,HLT-4,0,39.233,39.233
-mixed_legacy_education_floor,2056,HLT-7,0,7070.367,7070.367
+mixed_legacy_education_floor,2056,HLT-7,0,7070.24,7070.24
 mixed_legacy_education_floor,2056,HLT-8,0,0.65,0.65
 mixed_legacy_education_floor,2056,HLT-9,0,937.593,937.593
 mixed_legacy_education_floor,2056,HLT-10,0,113.364,113.364
@@ -42267,7 +42267,7 @@ mixed_larger_credit,2031,HLT-1E,0,19.855,19.855
 mixed_larger_credit,2031,HLT-2,0,40.5,40.5
 mixed_larger_credit,2031,HLT-4,0,51.828,51.828
 mixed_larger_credit,2031,HLT-6,0,-57.22,-57.22
-mixed_larger_credit,2031,HLT-7,0,366.649,366.649
+mixed_larger_credit,2031,HLT-7,0,366.642,366.642
 mixed_larger_credit,2031,HLT-8,0,0.369,0.369
 mixed_larger_credit,2031,HLT-11,0,1.113,1.113
 mixed_larger_credit,2031,FAM-1,0,155.426,155.426
@@ -42382,7 +42382,7 @@ mixed_larger_credit,2031,delivery_contingency,0,5.016838999005365,5.016838999005
 mixed_larger_credit,2032,HLT-2,0,78.0,78.0
 mixed_larger_credit,2032,HLT-4,0,72.636,72.636
 mixed_larger_credit,2032,HLT-6,0,-70.136,-70.136
-mixed_larger_credit,2032,HLT-7,0,532.76,532.76
+mixed_larger_credit,2032,HLT-7,0,532.752,532.752
 mixed_larger_credit,2032,HLT-8,0,0.377,0.377
 mixed_larger_credit,2032,HLT-11,0,1.49,1.49
 mixed_larger_credit,2032,FAM-1,0,158.938,158.938
@@ -42499,7 +42499,7 @@ mixed_larger_credit,2032,delivery_contingency,0,7.809049435113141,7.809049435113
 mixed_larger_credit,2033,HLT-2,0,113.0,113.0
 mixed_larger_credit,2033,HLT-4,0,72.729,72.729
 mixed_larger_credit,2033,HLT-6,0,-75.542,-75.542
-mixed_larger_credit,2033,HLT-7,0,975.865,975.865
+mixed_larger_credit,2033,HLT-7,0,975.849,975.849
 mixed_larger_credit,2033,HLT-8,0,0.386,0.386
 mixed_larger_credit,2033,HLT-11,0,1.49,1.49
 mixed_larger_credit,2033,FAM-1,0,162.537,162.537
@@ -42619,7 +42619,7 @@ mixed_larger_credit,2033,New indexed income contributions,172.04043378453258,0,-
 mixed_larger_credit,2034,HLT-2,0,133.25,133.25
 mixed_larger_credit,2034,HLT-4,0,71.559,71.559
 mixed_larger_credit,2034,HLT-6,0,-81.399,-81.399
-mixed_larger_credit,2034,HLT-7,0,1570.572,1570.572
+mixed_larger_credit,2034,HLT-7,0,1570.547,1570.547
 mixed_larger_credit,2034,HLT-8,0,0.395,0.395
 mixed_larger_credit,2034,HLT-11,0,1.49,1.49
 mixed_larger_credit,2034,FAM-1,0,166.227,166.227
@@ -42737,7 +42737,7 @@ mixed_larger_credit,2034,New indexed income contributions,357.0666666666667,0,-3
 mixed_larger_credit,2035,HLT-2,0,34.25,34.25
 mixed_larger_credit,2035,HLT-4,0,70.232,70.232
 mixed_larger_credit,2035,HLT-6,0,-20.725,-20.725
-mixed_larger_credit,2035,HLT-7,0,2668.171,2668.171
+mixed_larger_credit,2035,HLT-7,0,2668.13,2668.13
 mixed_larger_credit,2035,HLT-8,0,0.404,0.404
 mixed_larger_credit,2035,HLT-11,0,4.848,4.848
 mixed_larger_credit,2035,FAM-1,0,169.977,169.977
@@ -42859,7 +42859,7 @@ mixed_larger_credit,2035,"participation (LAB-10, paid on-ramps)",0,11.6361328532
 mixed_larger_credit,2035,delivery_contingency,0,11.636132853271599,11.636132853271599
 mixed_larger_credit,2035,New indexed income contributions,585.783681112574,0,-585.783681112574
 mixed_larger_credit,2036,HLT-4,0,30.427,30.427
-mixed_larger_credit,2036,HLT-7,0,3092.759,3092.759
+mixed_larger_credit,2036,HLT-7,0,3092.712,3092.712
 mixed_larger_credit,2036,HLT-8,0,0.413,0.413
 mixed_larger_credit,2036,HLT-9,0,229.419,229.419
 mixed_larger_credit,2036,HLT-10,0,29.186,29.186
@@ -42980,7 +42980,7 @@ mixed_larger_credit,2036,"participation (LAB-10, paid on-ramps)",0,12.0757628929
 mixed_larger_credit,2036,delivery_contingency,0,12.075762892934211,12.075762892934211
 mixed_larger_credit,2036,New indexed income contributions,639.0013411199977,0,-639.0013411199977
 mixed_larger_credit,2037,HLT-4,0,18.847,18.847
-mixed_larger_credit,2037,HLT-7,0,3206.382,3206.382
+mixed_larger_credit,2037,HLT-7,0,3206.332,3206.332
 mixed_larger_credit,2037,HLT-8,0,0.422,0.422
 mixed_larger_credit,2037,HLT-9,0,335.374,335.374
 mixed_larger_credit,2037,HLT-10,0,41.943,41.943
@@ -43100,7 +43100,7 @@ mixed_larger_credit,2037,"participation (LAB-10, paid on-ramps)",0,12.5309813669
 mixed_larger_credit,2037,delivery_contingency,0,12.530981366909218,12.530981366909218
 mixed_larger_credit,2037,New indexed income contributions,695.3474330060197,0,-695.3474330060197
 mixed_larger_credit,2038,HLT-4,0,19.555,19.555
-mixed_larger_credit,2038,HLT-7,0,3330.405,3330.405
+mixed_larger_credit,2038,HLT-7,0,3330.352,3330.352
 mixed_larger_credit,2038,HLT-8,0,0.432,0.432
 mixed_larger_credit,2038,HLT-9,0,378.507,378.507
 mixed_larger_credit,2038,HLT-10,0,46.325,46.325
@@ -43220,7 +43220,7 @@ mixed_larger_credit,2038,"participation (LAB-10, paid on-ramps)",0,13.0038046895
 mixed_larger_credit,2038,delivery_contingency,0,13.003804689585284,13.003804689585284
 mixed_larger_credit,2038,New indexed income contributions,755.0594239313127,0,-755.0594239313127
 mixed_larger_credit,2039,HLT-4,0,20.299,20.299
-mixed_larger_credit,2039,HLT-7,0,3443.738,3443.738
+mixed_larger_credit,2039,HLT-7,0,3443.683,3443.683
 mixed_larger_credit,2039,HLT-8,0,0.442,0.442
 mixed_larger_credit,2039,HLT-9,0,418.7,418.7
 mixed_larger_credit,2039,HLT-10,0,50.547,50.547
@@ -43340,7 +43340,7 @@ mixed_larger_credit,2039,"participation (LAB-10, paid on-ramps)",0,13.4934314655
 mixed_larger_credit,2039,delivery_contingency,0,13.49343146550025,13.49343146550025
 mixed_larger_credit,2039,New indexed income contributions,818.2246755492434,0,-818.2246755492434
 mixed_larger_credit,2040,HLT-4,0,21.069,21.069
-mixed_larger_credit,2040,HLT-7,0,3578.703,3578.703
+mixed_larger_credit,2040,HLT-7,0,3578.641,3578.641
 mixed_larger_credit,2040,HLT-8,0,0.452,0.452
 mixed_larger_credit,2040,HLT-9,0,444.231,444.231
 mixed_larger_credit,2040,HLT-10,0,53.712,53.712
@@ -43456,7 +43456,7 @@ mixed_larger_credit,2040,"participation (LAB-10, paid on-ramps)",0,14.0029638706
 mixed_larger_credit,2040,delivery_contingency,0,14.002963870636675,14.002963870636675
 mixed_larger_credit,2040,New indexed income contributions,885.1690539571581,0,-885.1690539571581
 mixed_larger_credit,2041,HLT-4,0,21.971,21.971
-mixed_larger_credit,2041,HLT-7,0,3749.876,3749.876
+mixed_larger_credit,2041,HLT-7,0,3749.811,3749.811
 mixed_larger_credit,2041,HLT-8,0,0.462,0.462
 mixed_larger_credit,2041,HLT-9,0,469.821,469.821
 mixed_larger_credit,2041,HLT-10,0,56.806,56.806
@@ -43572,7 +43572,7 @@ mixed_larger_credit,2041,"participation (LAB-10, paid on-ramps)",0,14.5326604196
 mixed_larger_credit,2041,delivery_contingency,0,14.532660419659782,14.532660419659782
 mixed_larger_credit,2041,New indexed income contributions,956.0632916563875,0,-956.0632916563875
 mixed_larger_credit,2042,HLT-4,0,22.904,22.904
-mixed_larger_credit,2042,HLT-7,0,3928.101,3928.101
+mixed_larger_credit,2042,HLT-7,0,3928.033,3928.033
 mixed_larger_credit,2042,HLT-8,0,0.473,0.473
 mixed_larger_credit,2042,HLT-9,0,495.829,495.829
 mixed_larger_credit,2042,HLT-10,0,59.95,59.95
@@ -43687,7 +43687,7 @@ mixed_larger_credit,2042,"participation (LAB-10, paid on-ramps)",0,15.0778678485
 mixed_larger_credit,2042,delivery_contingency,0,15.077867848595714,15.077867848595714
 mixed_larger_credit,2042,New indexed income contributions,1030.7450067207244,0,-1030.7450067207244
 mixed_larger_credit,2043,HLT-4,0,23.875,23.875
-mixed_larger_credit,2043,HLT-7,0,4114.519,4114.519
+mixed_larger_credit,2043,HLT-7,0,4114.447,4114.447
 mixed_larger_credit,2043,HLT-8,0,0.484,0.484
 mixed_larger_credit,2043,HLT-9,0,522.331,522.331
 mixed_larger_credit,2043,HLT-10,0,63.155,63.155
@@ -43802,7 +43802,7 @@ mixed_larger_credit,2043,"participation (LAB-10, paid on-ramps)",0,15.6424638774
 mixed_larger_credit,2043,delivery_contingency,0,15.642463877422685,15.642463877422685
 mixed_larger_credit,2043,New indexed income contributions,1109.6090540493808,0,-1109.6090540493808
 mixed_larger_credit,2044,HLT-4,0,24.864,24.864
-mixed_larger_credit,2044,HLT-7,0,4309.222,4309.222
+mixed_larger_credit,2044,HLT-7,0,4309.147,4309.147
 mixed_larger_credit,2044,HLT-8,0,0.495,0.495
 mixed_larger_credit,2044,HLT-9,0,549.491,549.491
 mixed_larger_credit,2044,HLT-10,0,66.438,66.438
@@ -43917,7 +43917,7 @@ mixed_larger_credit,2044,"participation (LAB-10, paid on-ramps)",0,16.2261899914
 mixed_larger_credit,2044,delivery_contingency,0,16.22618999147548,16.22618999147548
 mixed_larger_credit,2044,New indexed income contributions,1192.7861629158951,0,-1192.7861629158951
 mixed_larger_credit,2045,HLT-4,0,25.864,25.864
-mixed_larger_credit,2045,HLT-7,0,4491.55,4491.55
+mixed_larger_credit,2045,HLT-7,0,4491.472,4491.472
 mixed_larger_credit,2045,HLT-8,0,0.506,0.506
 mixed_larger_credit,2045,HLT-9,0,577.276,577.276
 mixed_larger_credit,2045,HLT-10,0,69.798,69.798
@@ -44032,7 +44032,7 @@ mixed_larger_credit,2045,"participation (LAB-10, paid on-ramps)",0,16.8256855001
 mixed_larger_credit,2045,delivery_contingency,0,16.825685500106314,16.825685500106314
 mixed_larger_credit,2045,New indexed income contributions,1236.8550384683663,0,-1236.8550384683663
 mixed_larger_credit,2046,HLT-4,0,26.891,26.891
-mixed_larger_credit,2046,HLT-7,0,4672.838,4672.838
+mixed_larger_credit,2046,HLT-7,0,4672.756,4672.756
 mixed_larger_credit,2046,HLT-8,0,0.518,0.518
 mixed_larger_credit,2046,HLT-9,0,606.079,606.079
 mixed_larger_credit,2046,HLT-10,0,73.281,73.281
@@ -44147,7 +44147,7 @@ mixed_larger_credit,2046,"participation (LAB-10, paid on-ramps)",0,17.4391408006
 mixed_larger_credit,2046,delivery_contingency,0,17.439140800658695,17.439140800658695
 mixed_larger_credit,2046,New indexed income contributions,1281.950097410158,0,-1281.950097410158
 mixed_larger_credit,2047,HLT-4,0,27.976,27.976
-mixed_larger_credit,2047,HLT-7,0,4861.071,4861.071
+mixed_larger_credit,2047,HLT-7,0,4860.985,4860.985
 mixed_larger_credit,2047,HLT-8,0,0.53,0.53
 mixed_larger_credit,2047,HLT-9,0,634.981,634.981
 mixed_larger_credit,2047,HLT-10,0,76.775,76.775
@@ -44261,7 +44261,7 @@ mixed_larger_credit,2047,"participation (LAB-10, paid on-ramps)",0,18.0719847011
 mixed_larger_credit,2047,delivery_contingency,0,18.07198470110211,18.07198470110211
 mixed_larger_credit,2047,New indexed income contributions,1328.4704110593384,0,-1328.4704110593384
 mixed_larger_credit,2048,HLT-4,0,29.064,29.064
-mixed_larger_credit,2048,HLT-7,0,5056.327,5056.327
+mixed_larger_credit,2048,HLT-7,0,5056.236,5056.236
 mixed_larger_credit,2048,HLT-8,0,0.542,0.542
 mixed_larger_credit,2048,HLT-9,0,665.185,665.185
 mixed_larger_credit,2048,HLT-10,0,80.427,80.427
@@ -44375,7 +44375,7 @@ mixed_larger_credit,2048,"participation (LAB-10, paid on-ramps)",0,18.7242172014
 mixed_larger_credit,2048,delivery_contingency,0,18.724217201436563,18.724217201436563
 mixed_larger_credit,2048,New indexed income contributions,1376.4159794159077,0,-1376.4159794159077
 mixed_larger_credit,2049,HLT-4,0,30.214,30.214
-mixed_larger_credit,2049,HLT-7,0,5259.134,5259.134
+mixed_larger_credit,2049,HLT-7,0,5259.039,5259.039
 mixed_larger_credit,2049,HLT-8,0,0.555,0.555
 mixed_larger_credit,2049,HLT-9,0,696.234,696.234
 mixed_larger_credit,2049,HLT-10,0,84.181,84.181
@@ -44489,7 +44489,7 @@ mixed_larger_credit,2049,"participation (LAB-10, paid on-ramps)",0,19.3971308749
 mixed_larger_credit,2049,delivery_contingency,0,19.397130874988125,19.397130874988125
 mixed_larger_credit,2049,New indexed income contributions,1425.881819460359,0,-1425.881819460359
 mixed_larger_credit,2050,HLT-4,0,31.389,31.389
-mixed_larger_credit,2050,HLT-7,0,5488.181,5488.181
+mixed_larger_credit,2050,HLT-7,0,5488.082,5488.082
 mixed_larger_credit,2050,HLT-8,0,0.567,0.567
 mixed_larger_credit,2050,HLT-9,0,727.645,727.645
 mixed_larger_credit,2050,HLT-10,0,87.979,87.979
@@ -44603,7 +44603,7 @@ mixed_larger_credit,2050,"participation (LAB-10, paid on-ramps)",0,20.0894331484
 mixed_larger_credit,2050,delivery_contingency,0,20.089433148430718,20.089433148430718
 mixed_larger_credit,2050,New indexed income contributions,1476.7729142121996,0,-1476.7729142121996
 mixed_larger_credit,2051,HLT-4,0,32.566,32.566
-mixed_larger_credit,2051,HLT-7,0,5736.122,5736.122
+mixed_larger_credit,2051,HLT-7,0,5736.019,5736.019
 mixed_larger_credit,2051,HLT-8,0,0.58,0.58
 mixed_larger_credit,2051,HLT-9,0,760.553,760.553
 mixed_larger_credit,2051,HLT-10,0,91.958,91.958
@@ -44717,7 +44717,7 @@ mixed_larger_credit,2051,"participation (LAB-10, paid on-ramps)",0,20.8024165950
 mixed_larger_credit,2051,delivery_contingency,0,20.802416595090417,20.802416595090417
 mixed_larger_credit,2051,New indexed income contributions,1529.1842806519219,0,-1529.1842806519219
 mixed_larger_credit,2052,HLT-4,0,33.821,33.821
-mixed_larger_credit,2052,HLT-7,0,5986.155,5986.155
+mixed_larger_credit,2052,HLT-7,0,5986.048,5986.048
 mixed_larger_credit,2052,HLT-8,0,0.594,0.594
 mixed_larger_credit,2052,HLT-9,0,793.729,793.729
 mixed_larger_credit,2052,HLT-10,0,95.969,95.969
@@ -44831,7 +44831,7 @@ mixed_larger_credit,2052,"participation (LAB-10, paid on-ramps)",0,21.5378908176
 mixed_larger_credit,2052,delivery_contingency,0,21.537890817623715,21.537890817623715
 mixed_larger_credit,2052,New indexed income contributions,1583.248942552215,0,-1583.248942552215
 mixed_larger_credit,2053,HLT-4,0,35.095,35.095
-mixed_larger_credit,2053,HLT-7,0,6241.619,6241.619
+mixed_larger_credit,2053,HLT-7,0,6241.507,6241.507
 mixed_larger_credit,2053,HLT-8,0,0.607,0.607
 mixed_larger_credit,2053,HLT-9,0,827.627,827.627
 mixed_larger_credit,2053,HLT-10,0,100.068,100.068
@@ -44945,7 +44945,7 @@ mixed_larger_credit,2053,"participation (LAB-10, paid on-ramps)",0,22.2979239333
 mixed_larger_credit,2053,delivery_contingency,0,22.297923933352333,22.297923933352333
 mixed_larger_credit,2053,New indexed income contributions,1639.118927081868,0,-1639.118927081868
 mixed_larger_credit,2054,HLT-4,0,36.415,36.415
-mixed_larger_credit,2054,HLT-7,0,6503.633,6503.633
+mixed_larger_credit,2054,HLT-7,0,6503.516,6503.516
 mixed_larger_credit,2054,HLT-8,0,0.621,0.621
 mixed_larger_credit,2054,HLT-9,0,862.392,862.392
 mixed_larger_credit,2054,HLT-10,0,104.271,104.271
@@ -45059,7 +45059,7 @@ mixed_larger_credit,2054,"participation (LAB-10, paid on-ramps)",0,23.0832914862
 mixed_larger_credit,2054,delivery_contingency,0,23.0832914862719,23.0832914862719
 mixed_larger_credit,2054,New indexed income contributions,1696.8512444291764,0,-1696.8512444291764
 mixed_larger_credit,2055,HLT-4,0,37.812,37.812
-mixed_larger_credit,2055,HLT-7,0,6781.223,6781.223
+mixed_larger_credit,2055,HLT-7,0,6781.101,6781.101
 mixed_larger_credit,2055,HLT-8,0,0.636,0.636
 mixed_larger_credit,2055,HLT-9,0,899.223,899.223
 mixed_larger_credit,2055,HLT-10,0,108.724,108.724
@@ -45173,7 +45173,7 @@ mixed_larger_credit,2055,"participation (LAB-10, paid on-ramps)",0,23.8958030790
 mixed_larger_credit,2055,delivery_contingency,0,23.89580307903892,23.89580307903892
 mixed_larger_credit,2055,New indexed income contributions,1756.5789183668292,0,-1756.5789183668292
 mixed_larger_credit,2056,HLT-4,0,39.233,39.233
-mixed_larger_credit,2056,HLT-7,0,7070.367,7070.367
+mixed_larger_credit,2056,HLT-7,0,7070.24,7070.24
 mixed_larger_credit,2056,HLT-8,0,0.65,0.65
 mixed_larger_credit,2056,HLT-9,0,937.593,937.593
 mixed_larger_credit,2056,HLT-10,0,113.364,113.364
