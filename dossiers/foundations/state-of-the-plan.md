@@ -18,7 +18,7 @@ Role: where the plan stands today, for Espen (they/them): the whole budget, the 
 
 ## The other tests
 
-- **Social Security, 75 years:** fails (−0.16% of taxable payroll).
+- **Social Security, 75 years:** passes (+0.24% of taxable payroll).
 - **A2, the take-home headline:** 81.6% of workers in the bottom four fifths come out ahead.
 - **B3:** met; 8.9% of working-age households without children in the bottom four fifths lose more than 3% of income (FY2030-39 average). The goal is no more than 10% by FY2035.
 - **F2:** met; the thinnest result of any fifth below the top in any year is +$296 a year.

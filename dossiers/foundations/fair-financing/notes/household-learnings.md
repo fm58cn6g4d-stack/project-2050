@@ -27,7 +27,7 @@ Two other December 1 answers are booked with these: paid leave's benefit ramp by
 
 ## What we learned
 
-1. **The plan does what D3 asks, on average and for most households.** With every booked line and the minimum wage counted, every fifth below the top comes out ahead over FY2030-39: Q1 +$15,534, Q2 +$13,290, Q3 +$10,819 and Q4 +$4,284 a household a year. In Q1-Q4, 85.8% of households come out ahead, and 6.1% lose more than 2% of their income.
+1. **The plan does what D3 asks, on average and for most households.** With every booked line and the minimum wage counted, every fifth below the top comes out ahead over FY2030-39: Q1 +$15,873, Q2 +$13,743, Q3 +$11,187 and Q4 +$4,546 a household a year. In Q1-Q4, 86.1% of households come out ahead, and 6.0% lose more than 2% of their income.
 
 2. **Two lenses tell different stories, and both are true.**
    - The take-home test's old reading counts only visible health costs and the new taxes: 57.2% of all workers are ahead in FY2040.
@@ -35,7 +35,7 @@ Two other December 1 answers are booked with these: paid leave's benefit ramp by
    - The household test counts every benefit as well (child care, services). On that test, most households are well ahead.
 
 3. **Working-age households without children are the group most likely to come out behind.**
-   - In Q1-Q4, 37.0% of them lose and 16.5% lose more than 2% of income; 8.9% lose more than 3%, B3's line since `DEC-2026-12-04-08` (9.0% before the audit's corrections in R07-R17 stage 2 batch 3; 9.6% before M1 A booked less corporate tax, `DEC-2026-12-05-15`).
+   - In Q1-Q4, 36.9% of them lose and 16.5% lose more than 2% of income; 8.9% lose more than 3%, B3's line since `DEC-2026-12-04-08` (9.0% before the audit's corrections in R07-R17 stage 2 batch 3; 9.6% before M1 A booked less corporate tax, `DEC-2026-12-05-15`).
    - For families with children the figures are 2.4% and 0.6%; for retirees, 2.7% and 1.1%.
    - The reason: these households pay the contributions and the VAT but get few of the benefits aimed at children, care and old age. B3's goal is set on this group.
 
