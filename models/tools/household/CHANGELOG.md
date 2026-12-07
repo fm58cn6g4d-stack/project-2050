@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-household`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.15.0 (2026-12-07)
+
+The child care and long-term care delays (R07-R17 stage 2, batch 3b; `DEC-2026-12-04-15`, `-16`, `-50`): the snapshot ledger and the phase-in shapes follow the care path's new dates. FAM-2's places grow to every child under 3 in 2037-38 (F2's shape), HLT-4's bridge runs a year longer (H4) and HLT-9 starts in 2036 (H9); the E standard's rows follow (LTCs, the states' long-term care payment from 2036, and HLT10, the floor in the plan's rates). No code, key or interface change.
+- **Results:** D3 (Q-G, FY2030-39 average) falls in every fifth below the top, because child care and long-term care reach households later: Q1 +$15,007 (was +$15,534), Q2 +$12,766 (+$13,290), Q3 +$10,453 (+$10,819), Q4 +$4,109 (+$4,284). A results change, so a minor version.
+
 ## 0.14.0 (2026-12-06)
 
 The estimation-bias audit's C7 (R07-R17 stage 2, batch 3): the snapshot ledger follows FAM-1, the child benefit at the outside score ($1.65T over FY2030-39, was $1.85T) with the ended credit for other dependents. C3, C4 and C5 start after the window or are settlement items, so they move no D3 row. No code, key or interface change.

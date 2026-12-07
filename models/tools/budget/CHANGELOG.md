@@ -2,6 +2,12 @@
 
 Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"), newest first. Status: current.
 
+## 0.20.0 (2026-12-07)
+
+The child care and long-term care delays (`DEC-2026-12-04-15`, `-16`, `-50`; booked in R07-R17 stage 2, batch 3b; `dossiers/foundations/fair-financing/notes/b3b-care-delays.md`). No code or interface change.
+- **Inputs:** the care rows follow the care dossier's rebuilt path (`dossiers/care/tools/care_bcd_path.py` on `care_timeline.py`; `models/bookings/care_booking.py --write`): FAM-2's places grow to every child under 3 in 2037-38 with parity in 2034-35; HLT-9 and HLT-10 start January 1, 2036, with new users served as the home care workforce allows to 2039; HLT-4's bridge and the floor in Medicaid run to December 31, 2035. Settlement item S05 follows HLT-9's states' payment. `provisions.csv` carries the new perms.
+- **Results:** the booked plan's FY2040 deficit $2,410.8B (4.45% of GDP; was $2,432.1B); debt held by the public 116.6% of GDP in FY2040 (was 117.6%) and 115.5% in FY2056 (was 116.6%). A results change, so a minor version.
+
 ## 0.19.0 (2026-12-06)
 
 The estimation-bias audit's C3, C4, C5 and C7 (`DEC-2026-12-05-05`; re-estimates booked in R07-R17 stage 2, batch 3; `dossiers/foundations/fair-financing/notes/b3-corrections.md`).

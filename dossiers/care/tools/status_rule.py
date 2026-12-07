@@ -160,23 +160,25 @@ def health(i=1):
 def ltc(i=1):
     """HLT-9's and HLT-10's corrections, $ billion by fiscal year (negative: savings)."""
     R = importlib.import_module('care_repricing')
+    T = importlib.import_module('care_timeline')     # the dates (stage 2 batch 3b: from 2036, all served 2039)
     G = R.GROWTH
     c = 1                     # care's own pieces at their central reading; the readings vary who has no status
     users = R.NEW_USERS_2ADL[c] * R.RETAINED[c]
     newb = users * R.COST_EACH_2ADL[c] * R.COST_LIFT[c] / 1e9      # care_bcd_path.newb[1]
     _, total = no_status(i)
     home, floor, inst = {}, {}, {}
-    for y in range(2035, 2041):
+    for y in range(T.LTC_START, 2041):
         t = y - 2035
-        opt4 = {0: 0.5, 1: 0.2 * G}.get(t, 0.0)
-        new_home = newb * G ** t * (1 - 0.07) - newb * opt4               # memo 6 B's new users, options 2 and 4
-        new_floor = newb * R.LABOR_SHARE * R.FLOOR_LIFT[c] * (G ** t - opt4)   # memo 14 on their hours
+        served = T.served(y)                                              # option 4 as the workforce allows
+        new_home = newb * G ** t * served * (1 - 0.07)                    # memo 6 B's new users, options 2 and 4
+        new_floor = newb * R.LABOR_SHARE * R.FLOOR_LIFT[c] * G ** t * served   # memo 14 on their hours
         care_part = R.MEMO8C_2035[c] / 1e9 * G ** t - 8.0 * G ** t       # memo 8 C, net of option 5
         share = total[y] / population(y, i)
         home[y] = -new_home * share * val('ltc_need_home', i)
         floor[y] = -new_floor * share * val('ltc_need_home', i)
         inst[y] = -care_part * share * val('ltc_need_institution', i)
-    users_no_status = {y: users / 1e6 * total[y] / population(y, i) * val('ltc_need_home', i) for y in range(2035, 2041)}
+    users_no_status = {y: users / 1e6 * total[y] / population(y, i) * val('ltc_need_home', i)
+                       for y in range(T.LTC_START, 2041)}
     return dict(home=fy_from_cy(home), floor=fy_from_cy(floor), institutional=fy_from_cy(inst),
                 users_m=users_no_status)
 

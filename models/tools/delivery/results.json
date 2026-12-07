@@ -10180,7 +10180,7 @@
     "o_business": 5.597,
     "o_people": 377.415,
     "o_public_pay": 55.338,
-    "o_purchases": 167.422,
+    "o_purchases": 167.405,
     "o_replaces_private": 7.308,
     "r_broad": 51.929,
     "r_business": 264.507,
@@ -10194,7 +10194,7 @@
     "o_business": -50.009,
     "o_people": 432.358,
     "o_public_pay": 83.221,
-    "o_purchases": 189.579,
+    "o_purchases": 189.562,
     "o_replaces_private": 381.075,
     "r_broad": 289.986,
     "r_business": 315.219,
@@ -10208,8 +10208,8 @@
     "o_business": -64.771,
     "o_people": 495.096,
     "o_public_pay": 102.51,
-    "o_purchases": 256.561,
-    "o_replaces_private": 569.31,
+    "o_purchases": 235.221,
+    "o_replaces_private": 560.181,
     "r_broad": 393.331,
     "r_business": 326.07,
     "r_health_swap": 451.358,
@@ -10222,8 +10222,8 @@
     "o_business": -72.884,
     "o_people": 577.195,
     "o_public_pay": 118.306,
-    "o_purchases": 324.277,
-    "o_replaces_private": 1013.819,
+    "o_purchases": 287.39,
+    "o_replaces_private": 998.029,
     "r_broad": 555.574,
     "r_business": 336.765,
     "r_health_swap": 884.275,
@@ -10236,8 +10236,8 @@
     "o_business": -82.303,
     "o_people": 621.872,
     "o_public_pay": 123.445,
-    "o_purchases": 388.046,
-    "o_replaces_private": 1587.409,
+    "o_purchases": 344.602,
+    "o_replaces_private": 1568.811,
     "r_broad": 725.056,
     "r_business": 346.191,
     "r_health_swap": 1501.688,
@@ -10248,10 +10248,10 @@
     "o_bookkeeping": -1.713,
     "o_building": 269.146,
     "o_business": 1.534,
-    "o_people": 797.656,
+    "o_people": 771.646,
     "o_public_pay": 124.982,
-    "o_purchases": 511.417,
-    "o_replaces_private": 2531.966,
+    "o_purchases": 378.679,
+    "o_replaces_private": 2557.657,
     "r_broad": 1046.996,
     "r_business": 355.587,
     "r_health_swap": 2228.21,
@@ -10262,10 +10262,10 @@
     "o_bookkeeping": -1.479,
     "o_building": 274.643,
     "o_business": 36.275,
-    "o_people": 941.619,
+    "o_people": 931.345,
     "o_public_pay": 125.72,
-    "o_purchases": 600.266,
-    "o_replaces_private": 2911.923,
+    "o_purchases": 532.604,
+    "o_replaces_private": 2912.102,
     "r_broad": 1258.363,
     "r_business": 370.436,
     "r_health_swap": 2440.626,
@@ -10276,10 +10276,10 @@
     "o_bookkeeping": -1.531,
     "o_building": 265.204,
     "o_business": 37.448,
-    "o_people": 988.912,
+    "o_people": 985.741,
     "o_public_pay": 130.364,
-    "o_purchases": 660.923,
-    "o_replaces_private": 3031.498,
+    "o_purchases": 624.434,
+    "o_replaces_private": 3018.543,
     "r_broad": 1316.713,
     "r_business": 383.606,
     "r_health_swap": 2570.425,
@@ -10290,10 +10290,10 @@
     "o_bookkeeping": -1.585,
     "o_building": 266.667,
     "o_business": 40.737,
-    "o_people": 1020.066,
+    "o_people": 1018.014,
     "o_public_pay": 133.329,
-    "o_purchases": 692.882,
-    "o_replaces_private": 3150.352,
+    "o_purchases": 674.958,
+    "o_replaces_private": 3144.395,
     "r_broad": 1363.153,
     "r_business": 397.595,
     "r_health_swap": 2708.394,
@@ -10304,10 +10304,10 @@
     "o_bookkeeping": -1.64,
     "o_building": 266.821,
     "o_business": 42.332,
-    "o_people": 1061.245,
+    "o_people": 1060.753,
     "o_public_pay": 134.54,
-    "o_purchases": 715.046,
-    "o_replaces_private": 3256.4,
+    "o_purchases": 712.017,
+    "o_replaces_private": 3255.409,
     "r_broad": 1412.31,
     "r_business": 415.625,
     "r_health_swap": 2853.943,
@@ -10318,10 +10318,10 @@
     "o_bookkeeping": -1.702,
     "o_building": 193.19,
     "o_business": 31.376,
-    "o_people": 1102.631,
+    "o_people": 1102.491,
     "o_public_pay": 133.434,
-    "o_purchases": 734.154,
-    "o_replaces_private": 3382.778,
+    "o_purchases": 734.271,
+    "o_replaces_private": 3382.837,
     "r_broad": 1557.924,
     "r_business": 433.444,
     "r_health_swap": 3007.644,
@@ -10338,7 +10338,7 @@
      ]
     },
     "peak_impulse_year": 2030,
-    "peak_real_claim_year": 2037,
+    "peak_real_claim_year": 2038,
     "years": {
      "2029": {
       "demand_push_pct": 0.798,
@@ -10361,11 +10361,11 @@
       "impulse_pct": 1.125,
       "interest_cost_of_one_point_bn": 409.192,
       "output_gap_pct": 0.0,
-      "real_claim_bn": 295.333,
+      "real_claim_bn": 295.319,
       "real_claim_pct": 0.79,
       "rough_inflation_pts": 0.169,
       "rough_policy_rate_pts": 0.815,
-      "spending_push_bn": 1003.933,
+      "spending_push_bn": 1003.908,
       "tax_pull_bn": 285.397
      },
      "2031": {
@@ -10375,137 +10375,137 @@
       "impulse_pct": -0.464,
       "interest_cost_of_one_point_bn": 425.449,
       "output_gap_pct": -0.2,
-      "real_claim_bn": 373.828,
+      "real_claim_bn": 373.814,
       "real_claim_pct": 0.961,
       "rough_inflation_pts": 0.0,
       "rough_policy_rate_pts": 0.0,
-      "spending_push_bn": 1535.443,
+      "spending_push_bn": 1535.417,
       "tax_pull_bn": 968.547
      },
      "2032": {
-      "demand_push_pct": 1.975,
-      "excess_pct": 0.217,
+      "demand_push_pct": 1.875,
+      "excess_pct": 0.117,
       "flag": "low",
-      "impulse_pct": 0.517,
-      "interest_cost_of_one_point_bn": 444.022,
+      "impulse_pct": 0.417,
+      "interest_cost_of_one_point_bn": 443.711,
       "output_gap_pct": -0.3,
-      "real_claim_bn": 491.677,
-      "real_claim_pct": 1.217,
-      "rough_inflation_pts": 0.033,
-      "rough_policy_rate_pts": 0.157,
-      "spending_push_bn": 1989.085,
+      "real_claim_bn": 474.605,
+      "real_claim_pct": 1.174,
+      "rough_inflation_pts": 0.018,
+      "rough_policy_rate_pts": 0.085,
+      "spending_push_bn": 1948.858,
       "tax_pull_bn": 1191.069
      },
      "2033": {
-      "demand_push_pct": 2.134,
-      "excess_pct": -0.241,
+      "demand_push_pct": 1.968,
+      "excess_pct": -0.307,
       "flag": "low",
-      "impulse_pct": 0.159,
-      "interest_cost_of_one_point_bn": 465.415,
+      "impulse_pct": 0.093,
+      "interest_cost_of_one_point_bn": 464.555,
       "output_gap_pct": -0.4,
-      "real_claim_bn": 572.869,
-      "real_claim_pct": 1.365,
+      "real_claim_bn": 543.358,
+      "real_claim_pct": 1.294,
       "rough_inflation_pts": 0.0,
       "rough_policy_rate_pts": 0.0,
-      "spending_push_bn": 2638.783,
+      "spending_push_bn": 2569.24,
       "tax_pull_bn": 1743.188
      },
      "2034": {
-      "demand_push_pct": 1.976,
-      "excess_pct": -0.657,
+      "demand_push_pct": 1.788,
+      "excess_pct": -0.68,
       "flag": "low",
-      "impulse_pct": -0.157,
-      "interest_cost_of_one_point_bn": 485.333,
+      "impulse_pct": -0.18,
+      "interest_cost_of_one_point_bn": 483.807,
       "output_gap_pct": -0.5,
-      "real_claim_bn": 639.873,
-      "real_claim_pct": 1.468,
+      "real_claim_bn": 605.117,
+      "real_claim_pct": 1.388,
       "rough_inflation_pts": 0.0,
       "rough_policy_rate_pts": 0.0,
-      "spending_push_bn": 3331.64,
+      "spending_push_bn": 3249.735,
       "tax_pull_bn": 2470.284
      },
      "2035": {
-      "demand_push_pct": 2.538,
-      "excess_pct": 0.062,
+      "demand_push_pct": 2.077,
+      "excess_pct": -0.211,
       "flag": "low",
-      "impulse_pct": 0.562,
-      "interest_cost_of_one_point_bn": 506.659,
+      "impulse_pct": 0.289,
+      "interest_cost_of_one_point_bn": 503.717,
       "output_gap_pct": -0.5,
-      "real_claim_bn": 724.436,
-      "real_claim_pct": 1.601,
-      "rough_inflation_pts": 0.009,
-      "rough_policy_rate_pts": 0.045,
-      "spending_push_bn": 4580.634,
+      "real_claim_bn": 618.245,
+      "real_claim_pct": 1.367,
+      "rough_inflation_pts": 0.0,
+      "rough_policy_rate_pts": 0.0,
+      "spending_push_bn": 4372.136,
       "tax_pull_bn": 3432.57
      },
      "2036": {
-      "demand_push_pct": 3.019,
-      "excess_pct": -0.019,
+      "demand_push_pct": 2.776,
+      "excess_pct": 0.199,
       "flag": "low",
-      "impulse_pct": 0.481,
-      "interest_cost_of_one_point_bn": 532.895,
+      "impulse_pct": 0.699,
+      "interest_cost_of_one_point_bn": 529.044,
       "output_gap_pct": -0.5,
-      "real_claim_bn": 800.503,
-      "real_claim_pct": 1.705,
-      "rough_inflation_pts": 0.0,
-      "rough_policy_rate_pts": 0.0,
-      "spending_push_bn": 5251.024,
+      "real_claim_bn": 746.373,
+      "real_claim_pct": 1.59,
+      "rough_inflation_pts": 0.03,
+      "rough_policy_rate_pts": 0.144,
+      "spending_push_bn": 5136.85,
       "tax_pull_bn": 3833.536
      },
      "2037": {
-      "demand_push_pct": 2.949,
-      "excess_pct": -0.57,
+      "demand_push_pct": 2.805,
+      "excess_pct": -0.472,
       "flag": "low",
-      "impulse_pct": -0.07,
-      "interest_cost_of_one_point_bn": 558.892,
+      "impulse_pct": 0.028,
+      "interest_cost_of_one_point_bn": 554.348,
       "output_gap_pct": -0.5,
-      "real_claim_bn": 845.193,
-      "real_claim_pct": 1.735,
+      "real_claim_bn": 816.001,
+      "real_claim_pct": 1.675,
       "rough_inflation_pts": 0.0,
       "rough_policy_rate_pts": 0.0,
-      "spending_push_bn": 5503.674,
+      "spending_push_bn": 5433.316,
       "tax_pull_bn": 4066.993
      },
      "2038": {
-      "demand_push_pct": 2.856,
-      "excess_pct": -0.593,
+      "demand_push_pct": 2.788,
+      "excess_pct": -0.517,
       "flag": "low",
-      "impulse_pct": -0.093,
-      "interest_cost_of_one_point_bn": 585.727,
+      "impulse_pct": -0.017,
+      "interest_cost_of_one_point_bn": 580.734,
       "output_gap_pct": -0.5,
-      "real_claim_bn": 874.303,
-      "real_claim_pct": 1.729,
+      "real_claim_bn": 859.964,
+      "real_claim_pct": 1.701,
       "rough_inflation_pts": 0.0,
       "rough_policy_rate_pts": 0.0,
-      "spending_push_bn": 5704.53,
+      "spending_push_bn": 5669.719,
       "tax_pull_bn": 4260.462
      },
      "2039": {
-      "demand_push_pct": 2.711,
-      "excess_pct": -0.645,
+      "demand_push_pct": 2.699,
+      "excess_pct": -0.588,
       "flag": "low",
-      "impulse_pct": -0.145,
-      "interest_cost_of_one_point_bn": 612.926,
+      "impulse_pct": -0.088,
+      "interest_cost_of_one_point_bn": 607.684,
       "output_gap_pct": -0.5,
-      "real_claim_bn": 893.126,
-      "real_claim_pct": 1.703,
+      "real_claim_bn": 890.703,
+      "real_claim_pct": 1.698,
       "rough_inflation_pts": 0.0,
       "rough_policy_rate_pts": 0.0,
-      "spending_push_bn": 5887.03,
+      "spending_push_bn": 5880.979,
       "tax_pull_bn": 4464.886
      },
      "2040": {
-      "demand_push_pct": 2.149,
-      "excess_pct": -1.062,
+      "demand_push_pct": 2.15,
+      "excess_pct": -1.05,
       "flag": "low",
-      "impulse_pct": -0.562,
-      "interest_cost_of_one_point_bn": 637.245,
+      "impulse_pct": -0.55,
+      "interest_cost_of_one_point_bn": 631.79,
       "output_gap_pct": -0.5,
-      "real_claim_bn": 848.623,
+      "real_claim_bn": 848.716,
       "real_claim_pct": 1.559,
       "rough_inflation_pts": 0.0,
       "rough_policy_rate_pts": 0.0,
-      "spending_push_bn": 5981.594,
+      "spending_push_bn": 5981.647,
       "tax_pull_bn": 4811.476
      }
     }
@@ -10516,7 +10516,7 @@
      "raised": []
     },
     "peak_impulse_year": 2036,
-    "peak_real_claim_year": 2037,
+    "peak_real_claim_year": 2038,
     "years": {
      "2029": {
       "demand_push_pct": -0.015,
@@ -10539,11 +10539,11 @@
       "impulse_pct": -0.44,
       "interest_cost_of_one_point_bn": 409.192,
       "output_gap_pct": 0.0,
-      "real_claim_bn": 221.5,
+      "real_claim_bn": 221.489,
       "real_claim_pct": 0.593,
       "rough_inflation_pts": 0.0,
       "rough_policy_rate_pts": 0.0,
-      "spending_push_bn": 331.87,
+      "spending_push_bn": 331.862,
       "tax_pull_bn": 502.142
      },
      "2031": {
@@ -10553,137 +10553,137 @@
       "impulse_pct": -1.327,
       "interest_cost_of_one_point_bn": 425.449,
       "output_gap_pct": -0.2,
-      "real_claim_bn": 280.371,
+      "real_claim_bn": 280.36,
       "real_claim_pct": 0.721,
       "rough_inflation_pts": 0.0,
       "rough_policy_rate_pts": 0.0,
-      "spending_push_bn": 958.749,
+      "spending_push_bn": 958.741,
       "tax_pull_bn": 1651.984
      },
      "2032": {
-      "demand_push_pct": -1.709,
-      "excess_pct": -0.226,
+      "demand_push_pct": -1.769,
+      "excess_pct": -0.286,
       "flag": "low",
-      "impulse_pct": 0.074,
-      "interest_cost_of_one_point_bn": 444.022,
+      "impulse_pct": 0.014,
+      "interest_cost_of_one_point_bn": 443.711,
       "output_gap_pct": -0.3,
-      "real_claim_bn": 368.758,
-      "real_claim_pct": 0.913,
+      "real_claim_bn": 355.954,
+      "real_claim_pct": 0.881,
       "rough_inflation_pts": 0.0,
       "rough_policy_rate_pts": 0.0,
-      "spending_push_bn": 1333.749,
+      "spending_push_bn": 1309.386,
       "tax_pull_bn": 2024.264
      },
      "2033": {
-      "demand_push_pct": -2.057,
-      "excess_pct": -0.749,
+      "demand_push_pct": -2.158,
+      "excess_pct": -0.789,
       "flag": "low",
-      "impulse_pct": -0.349,
-      "interest_cost_of_one_point_bn": 465.415,
+      "impulse_pct": -0.389,
+      "interest_cost_of_one_point_bn": 464.555,
       "output_gap_pct": -0.4,
-      "real_claim_bn": 429.651,
-      "real_claim_pct": 1.024,
+      "real_claim_bn": 407.519,
+      "real_claim_pct": 0.971,
       "rough_inflation_pts": 0.0,
       "rough_policy_rate_pts": 0.0,
-      "spending_push_bn": 2082.299,
+      "spending_push_bn": 2040.17,
       "tax_pull_bn": 2945.858
      },
      "2034": {
-      "demand_push_pct": -2.657,
-      "excess_pct": -1.1,
-      "flag": "low",
-      "impulse_pct": -0.6,
-      "interest_cost_of_one_point_bn": 485.333,
-      "output_gap_pct": -0.5,
-      "real_claim_bn": 479.905,
-      "real_claim_pct": 1.101,
-      "rough_inflation_pts": 0.0,
-      "rough_policy_rate_pts": 0.0,
-      "spending_push_bn": 3000.948,
-      "tax_pull_bn": 4159.124
-     },
-     "2035": {
-      "demand_push_pct": -2.7,
-      "excess_pct": -0.543,
-      "flag": "low",
-      "impulse_pct": -0.043,
-      "interest_cost_of_one_point_bn": 506.659,
-      "output_gap_pct": -0.5,
-      "real_claim_bn": 543.327,
-      "real_claim_pct": 1.201,
-      "rough_inflation_pts": 0.0,
-      "rough_policy_rate_pts": 0.0,
-      "spending_push_bn": 4542.869,
-      "tax_pull_bn": 5764.359
-     },
-     "2036": {
-      "demand_push_pct": -2.592,
-      "excess_pct": -0.392,
-      "flag": "low",
-      "impulse_pct": 0.108,
-      "interest_cost_of_one_point_bn": 532.895,
-      "output_gap_pct": -0.5,
-      "real_claim_bn": 600.377,
-      "real_claim_pct": 1.279,
-      "rough_inflation_pts": 0.0,
-      "rough_policy_rate_pts": 0.0,
-      "spending_push_bn": 5217.383,
-      "tax_pull_bn": 6434.415
-     },
-     "2037": {
-      "demand_push_pct": -2.838,
-      "excess_pct": -0.746,
-      "flag": "low",
-      "impulse_pct": -0.246,
-      "interest_cost_of_one_point_bn": 558.892,
-      "output_gap_pct": -0.5,
-      "real_claim_bn": 633.895,
-      "real_claim_pct": 1.301,
-      "rough_inflation_pts": 0.0,
-      "rough_policy_rate_pts": 0.0,
-      "spending_push_bn": 5444.537,
-      "tax_pull_bn": 6827.317
-     },
-     "2038": {
-      "demand_push_pct": -2.964,
-      "excess_pct": -0.626,
-      "flag": "low",
-      "impulse_pct": -0.126,
-      "interest_cost_of_one_point_bn": 585.727,
-      "output_gap_pct": -0.5,
-      "real_claim_bn": 655.727,
-      "real_claim_pct": 1.297,
-      "rough_inflation_pts": 0.0,
-      "rough_policy_rate_pts": 0.0,
-      "spending_push_bn": 5653.326,
-      "tax_pull_bn": 7151.874
-     },
-     "2039": {
-      "demand_push_pct": -3.154,
-      "excess_pct": -0.69,
-      "flag": "low",
-      "impulse_pct": -0.19,
-      "interest_cost_of_one_point_bn": 612.926,
-      "output_gap_pct": -0.5,
-      "real_claim_bn": 669.845,
-      "real_claim_pct": 1.277,
-      "rough_inflation_pts": 0.0,
-      "rough_policy_rate_pts": 0.0,
-      "spending_push_bn": 5840.62,
-      "tax_pull_bn": 7495.001
-     },
-     "2040": {
-      "demand_push_pct": -3.768,
+      "demand_push_pct": -2.771,
       "excess_pct": -1.114,
       "flag": "low",
       "impulse_pct": -0.614,
-      "interest_cost_of_one_point_bn": 637.245,
+      "interest_cost_of_one_point_bn": 483.807,
       "output_gap_pct": -0.5,
-      "real_claim_bn": 636.467,
+      "real_claim_bn": 453.838,
+      "real_claim_pct": 1.041,
+      "rough_inflation_pts": 0.0,
+      "rough_policy_rate_pts": 0.0,
+      "spending_push_bn": 2951.328,
+      "tax_pull_bn": 4159.124
+     },
+     "2035": {
+      "demand_push_pct": -2.785,
+      "excess_pct": -0.513,
+      "flag": "low",
+      "impulse_pct": -0.013,
+      "interest_cost_of_one_point_bn": 503.717,
+      "output_gap_pct": -0.5,
+      "real_claim_bn": 463.684,
+      "real_claim_pct": 1.025,
+      "rough_inflation_pts": 0.0,
+      "rough_policy_rate_pts": 0.0,
+      "spending_push_bn": 4504.633,
+      "tax_pull_bn": 5764.359
+     },
+     "2036": {
+      "demand_push_pct": -2.673,
+      "excess_pct": -0.388,
+      "flag": "low",
+      "impulse_pct": 0.112,
+      "interest_cost_of_one_point_bn": 529.044,
+      "output_gap_pct": -0.5,
+      "real_claim_bn": 559.78,
+      "real_claim_pct": 1.192,
+      "rough_inflation_pts": 0.0,
+      "rough_policy_rate_pts": 0.0,
+      "spending_push_bn": 5179.711,
+      "tax_pull_bn": 6434.415
+     },
+     "2037": {
+      "demand_push_pct": -2.918,
+      "excess_pct": -0.746,
+      "flag": "low",
+      "impulse_pct": -0.246,
+      "interest_cost_of_one_point_bn": 554.348,
+      "output_gap_pct": -0.5,
+      "real_claim_bn": 612.001,
+      "real_claim_pct": 1.256,
+      "rough_inflation_pts": 0.0,
+      "rough_policy_rate_pts": 0.0,
+      "spending_push_bn": 5405.591,
+      "tax_pull_bn": 6827.317
+     },
+     "2038": {
+      "demand_push_pct": -3.001,
+      "excess_pct": -0.583,
+      "flag": "low",
+      "impulse_pct": -0.083,
+      "interest_cost_of_one_point_bn": 580.734,
+      "output_gap_pct": -0.5,
+      "real_claim_bn": 644.973,
+      "real_claim_pct": 1.276,
+      "rough_inflation_pts": 0.0,
+      "rough_policy_rate_pts": 0.0,
+      "spending_push_bn": 5634.609,
+      "tax_pull_bn": 7151.874
+     },
+     "2039": {
+      "demand_push_pct": -3.16,
+      "excess_pct": -0.659,
+      "flag": "low",
+      "impulse_pct": -0.159,
+      "interest_cost_of_one_point_bn": 607.684,
+      "output_gap_pct": -0.5,
+      "real_claim_bn": 668.027,
+      "real_claim_pct": 1.273,
+      "rough_inflation_pts": 0.0,
+      "rough_policy_rate_pts": 0.0,
+      "spending_push_bn": 5837.422,
+      "tax_pull_bn": 7495.001
+     },
+     "2040": {
+      "demand_push_pct": -3.767,
+      "excess_pct": -1.108,
+      "flag": "low",
+      "impulse_pct": -0.608,
+      "interest_cost_of_one_point_bn": 631.79,
+      "output_gap_pct": -0.5,
+      "real_claim_bn": 636.537,
       "real_claim_pct": 1.169,
       "rough_inflation_pts": 0.0,
       "rough_policy_rate_pts": 0.0,
-      "spending_push_bn": 6026.29,
+      "spending_push_bn": 6026.38,
       "tax_pull_bn": 8077.345
      }
     }
@@ -10697,7 +10697,7 @@
      ]
     },
     "peak_impulse_year": 2030,
-    "peak_real_claim_year": 2037,
+    "peak_real_claim_year": 2038,
     "years": {
      "2029": {
       "demand_push_pct": 1.61,
@@ -10720,11 +10720,11 @@
       "impulse_pct": 2.69,
       "interest_cost_of_one_point_bn": 409.192,
       "output_gap_pct": 0.0,
-      "real_claim_bn": 369.166,
+      "real_claim_bn": 369.149,
       "real_claim_pct": 0.988,
       "rough_inflation_pts": 0.672,
       "rough_policy_rate_pts": 2.354,
-      "spending_push_bn": 1675.996,
+      "spending_push_bn": 1675.953,
       "tax_pull_bn": 68.653
      },
      "2031": {
@@ -10734,137 +10734,137 @@
       "impulse_pct": 0.399,
       "interest_cost_of_one_point_bn": 425.449,
       "output_gap_pct": -0.2,
-      "real_claim_bn": 467.285,
+      "real_claim_bn": 467.267,
       "real_claim_pct": 1.202,
       "rough_inflation_pts": 0.05,
       "rough_policy_rate_pts": 0.174,
-      "spending_push_bn": 2112.136,
+      "spending_push_bn": 2112.093,
       "tax_pull_bn": 285.11
      },
      "2032": {
-      "demand_push_pct": 5.658,
-      "excess_pct": 0.659,
+      "demand_push_pct": 5.52,
+      "excess_pct": 0.521,
       "flag": "low",
-      "impulse_pct": 0.959,
-      "interest_cost_of_one_point_bn": 444.022,
+      "impulse_pct": 0.821,
+      "interest_cost_of_one_point_bn": 443.711,
       "output_gap_pct": -0.3,
-      "real_claim_bn": 614.596,
-      "real_claim_pct": 1.521,
-      "rough_inflation_pts": 0.165,
-      "rough_policy_rate_pts": 0.577,
-      "spending_push_bn": 2644.42,
+      "real_claim_bn": 593.256,
+      "real_claim_pct": 1.468,
+      "rough_inflation_pts": 0.13,
+      "rough_policy_rate_pts": 0.456,
+      "spending_push_bn": 2588.33,
       "tax_pull_bn": 357.874
      },
      "2033": {
-      "demand_push_pct": 6.325,
-      "excess_pct": 0.266,
+      "demand_push_pct": 6.094,
+      "excess_pct": 0.174,
       "flag": "low",
-      "impulse_pct": 0.666,
-      "interest_cost_of_one_point_bn": 465.415,
+      "impulse_pct": 0.574,
+      "interest_cost_of_one_point_bn": 464.555,
       "output_gap_pct": -0.4,
-      "real_claim_bn": 716.086,
-      "real_claim_pct": 1.706,
-      "rough_inflation_pts": 0.067,
-      "rough_policy_rate_pts": 0.233,
-      "spending_push_bn": 3195.266,
+      "real_claim_bn": 679.198,
+      "real_claim_pct": 1.618,
+      "rough_inflation_pts": 0.044,
+      "rough_policy_rate_pts": 0.152,
+      "spending_push_bn": 3098.309,
       "tax_pull_bn": 540.518
      },
      "2034": {
-      "demand_push_pct": 6.61,
-      "excess_pct": -0.214,
+      "demand_push_pct": 6.348,
+      "excess_pct": -0.245,
       "flag": "low",
-      "impulse_pct": 0.286,
-      "interest_cost_of_one_point_bn": 485.333,
+      "impulse_pct": 0.255,
+      "interest_cost_of_one_point_bn": 483.807,
       "output_gap_pct": -0.5,
-      "real_claim_bn": 799.841,
-      "real_claim_pct": 1.835,
+      "real_claim_bn": 756.397,
+      "real_claim_pct": 1.736,
       "rough_inflation_pts": 0.0,
       "rough_policy_rate_pts": 0.0,
-      "spending_push_bn": 3662.331,
+      "spending_push_bn": 3548.141,
       "tax_pull_bn": 781.445
      },
      "2035": {
-      "demand_push_pct": 7.776,
-      "excess_pct": 0.666,
+      "demand_push_pct": 6.939,
+      "excess_pct": 0.091,
       "flag": "low",
-      "impulse_pct": 1.166,
-      "interest_cost_of_one_point_bn": 506.659,
+      "impulse_pct": 0.591,
+      "interest_cost_of_one_point_bn": 503.717,
       "output_gap_pct": -0.5,
-      "real_claim_bn": 905.544,
-      "real_claim_pct": 2.002,
-      "rough_inflation_pts": 0.166,
-      "rough_policy_rate_pts": 0.583,
-      "spending_push_bn": 4618.398,
+      "real_claim_bn": 772.806,
+      "real_claim_pct": 1.708,
+      "rough_inflation_pts": 0.023,
+      "rough_policy_rate_pts": 0.079,
+      "spending_push_bn": 4239.639,
       "tax_pull_bn": 1100.781
      },
      "2036": {
-      "demand_push_pct": 8.631,
-      "excess_pct": 0.355,
+      "demand_push_pct": 8.225,
+      "excess_pct": 0.786,
       "flag": "low",
-      "impulse_pct": 0.855,
-      "interest_cost_of_one_point_bn": 532.895,
+      "impulse_pct": 1.286,
+      "interest_cost_of_one_point_bn": 529.044,
       "output_gap_pct": -0.5,
-      "real_claim_bn": 1000.628,
-      "real_claim_pct": 2.131,
-      "rough_inflation_pts": 0.089,
-      "rough_policy_rate_pts": 0.311,
-      "spending_push_bn": 5284.665,
+      "real_claim_bn": 932.967,
+      "real_claim_pct": 1.987,
+      "rough_inflation_pts": 0.197,
+      "rough_policy_rate_pts": 0.688,
+      "spending_push_bn": 5093.99,
       "tax_pull_bn": 1232.656
      },
      "2037": {
-      "demand_push_pct": 8.737,
-      "excess_pct": -0.395,
+      "demand_push_pct": 8.528,
+      "excess_pct": -0.197,
       "flag": "low",
-      "impulse_pct": 0.105,
-      "interest_cost_of_one_point_bn": 558.892,
+      "impulse_pct": 0.303,
+      "interest_cost_of_one_point_bn": 554.348,
       "output_gap_pct": -0.5,
-      "real_claim_bn": 1056.491,
-      "real_claim_pct": 2.169,
+      "real_claim_bn": 1020.001,
+      "real_claim_pct": 2.094,
       "rough_inflation_pts": 0.0,
       "rough_policy_rate_pts": 0.0,
-      "spending_push_bn": 5562.81,
+      "spending_push_bn": 5461.041,
       "tax_pull_bn": 1306.669
      },
      "2038": {
-      "demand_push_pct": 8.677,
-      "excess_pct": -0.559,
+      "demand_push_pct": 8.576,
+      "excess_pct": -0.451,
       "flag": "low",
-      "impulse_pct": -0.059,
-      "interest_cost_of_one_point_bn": 585.727,
+      "impulse_pct": 0.049,
+      "interest_cost_of_one_point_bn": 580.734,
       "output_gap_pct": -0.5,
-      "real_claim_bn": 1092.878,
-      "real_claim_pct": 2.162,
+      "real_claim_bn": 1074.955,
+      "real_claim_pct": 2.126,
       "rough_inflation_pts": 0.0,
       "rough_policy_rate_pts": 0.0,
-      "spending_push_bn": 5755.734,
+      "spending_push_bn": 5704.829,
       "tax_pull_bn": 1369.05
      },
      "2039": {
-      "demand_push_pct": 8.576,
-      "excess_pct": -0.601,
+      "demand_push_pct": 8.559,
+      "excess_pct": -0.518,
       "flag": "low",
-      "impulse_pct": -0.101,
-      "interest_cost_of_one_point_bn": 612.926,
+      "impulse_pct": -0.018,
+      "interest_cost_of_one_point_bn": 607.684,
       "output_gap_pct": -0.5,
-      "real_claim_bn": 1116.408,
-      "real_claim_pct": 2.128,
+      "real_claim_bn": 1113.379,
+      "real_claim_pct": 2.122,
       "rough_inflation_pts": 0.0,
       "rough_policy_rate_pts": 0.0,
-      "spending_push_bn": 5933.44,
+      "spending_push_bn": 5924.537,
       "tax_pull_bn": 1434.771
      },
      "2040": {
       "demand_push_pct": 8.066,
-      "excess_pct": -1.009,
+      "excess_pct": -0.992,
       "flag": "low",
-      "impulse_pct": -0.509,
-      "interest_cost_of_one_point_bn": 637.245,
+      "impulse_pct": -0.492,
+      "interest_cost_of_one_point_bn": 631.79,
       "output_gap_pct": -0.5,
-      "real_claim_bn": 1060.778,
+      "real_claim_bn": 1060.895,
       "real_claim_pct": 1.949,
       "rough_inflation_pts": 0.0,
       "rough_policy_rate_pts": 0.0,
-      "spending_push_bn": 5936.899,
+      "spending_push_bn": 5936.913,
       "tax_pull_bn": 1545.606
      }
     }
@@ -10929,7 +10929,7 @@
    "models/tools/delivery/baaja.py": "702bed26e861d51974a1f22ca5f29e8515a6a8c536f83b4821175e8ca5fbd285",
    "models/tools/delivery/build_paths.py": "d88befe2e97aca2cba98da5eb2d75c1121408bdb05a3b6668f9f78c98eb3a3cd",
    "models/tools/delivery/delivery_model.py": "d68618c81ec8abadbb0a018735b54de85a154ace44d8022d044269ecb488e8d5",
-   "models/tools/delivery/delivery_run.py": "08e1a1be79d6a578da3340195d11d474e751bb5f45523ede0b438405c77c6782",
+   "models/tools/delivery/delivery_run.py": "54496654ef447d64cd0e4b5f097d72bdc4d3ba4120a776477205cffa6d0a9d2a",
    "models/tools/delivery/demand_world.py": "7f0c27f66cb4d5fae424a6c5f9b3e633c6e5a802091951272c73879966e973d0",
    "models/tools/delivery/economy.py": "e8923fcd7f16f356077c662554c2743cc077ca53e804d73f4d304b2d35f1a447",
    "models/tools/delivery/institutions.py": "70247fbebe10af0ac5524a313c9a2e244958efb25eec88a715da611c00dd536d"
@@ -10937,15 +10937,15 @@
   "commit": null,
   "disclaimer": "Project 2050 analysis of the evidence: not an official score or a benefit determination. It never stands in for a CBO or JCT estimate or for an agency's decision on an individual case.",
   "inputs": {
-   "legacy/sources/recovery-budget-audit.csv": "e0f46ee04b06923dd58447393f57e64b37775bdfa379bdb2bcecb5948cd98776",
+   "legacy/sources/recovery-budget-audit.csv": "56e7950fb6a5d1e47fc12b2fc754f03bd94ac4909c1407154711468f97c5f428",
    "models/data/cbo/economic_economic_projections_fiscal_2026-02.csv": "b157c22a34225d153c4182e701163db837bc5129850b4375b2b01015a1833d87",
    "models/data/cbo/economic_long_term_economic_levels_2026-02.csv": "94f7ccc10117dd72407129b1a33e903ff0e9c0b8c78d81639dc53261ff7205fe",
-   "models/data/whole-federal-budget.csv": "9321b5041b65473f96a337d1318e7a10e01e721f51a20d417050e005f9fdf960",
+   "models/data/whole-federal-budget.csv": "a50f0cfca24a69ea8fdccd1e1dc63597b46110beb3079e318151f11475598cf6",
    "models/tools/delivery/agency_hiring.csv": "c476d75b9bf7b97c5f8fb78edadea17e701f24ba3e6b1bb403bfa8dba64eddba",
    "models/tools/delivery/baaja_agencies.csv": "0d232b1105b6afb14366619382f1a05ab036d6579dfc428e7d170d1269640857",
    "models/tools/delivery/baaja_paths.csv": "983f257f52e86fa380f8d7f33cf230447738aa25c3a16bbfd8740a2bf4c207c2",
    "models/tools/delivery/build_paths.csv": "c7cb2f6c1d75d9ba4c8ecb499522b1f5ec40092584075c1b0187f676d6349a7b",
-   "models/tools/delivery/change_events.csv": "a71487d22d0b130338ea0fcfdcd3043e636198a63678f936d0f7ac917a82865e",
+   "models/tools/delivery/change_events.csv": "8d3d68eaf67146dec503cefa40aed969ad3c5215fc9b256470d5043b498cd866",
    "models/tools/delivery/demand_world_build.csv": "68a04ac714293fd0250bbddc3ae7db9c1d8664b7672df9718b64e7120b9fcd9d",
    "models/tools/delivery/parameters.csv": "73b65f7a73b86e0ca385170354438f3e4a1f90f2da01e75ffe21dedb09d3d2cb",
    "models/tools/delivery/physical_limits.csv": "ade42fbc4b226599b606361b5fcef8e8d91d30fa5b94d8abc43f6f2b8dfdc99f",
@@ -10953,7 +10953,7 @@
    "models/tools/immigration/results.json": "897a1e4bc383be8106aa2280333cd4e08993f74a57730fa6ba75f8f0c43af044"
   },
   "model_id": "MOD-delivery",
-  "model_version": "0.13.0",
+  "model_version": "0.14.0",
   "price_basis": "not applicable (counts of workers)",
   "scenarios": [
    "central",
@@ -11469,31 +11469,31 @@
      "other": 14
     },
     "2033": {
-     "major": 8,
+     "major": 7,
      "offices_high": [],
-     "other": 13
+     "other": 14
     },
     "2034": {
      "major": 4,
      "offices_high": [],
-     "other": 9
+     "other": 10
     },
     "2035": {
-     "major": 8,
+     "major": 4,
+     "offices_high": [],
+     "other": 6
+    },
+    "2036": {
+     "major": 6,
      "offices_high": [
       "state_medicaid"
      ],
-     "other": 8
-    },
-    "2036": {
-     "major": 0,
-     "offices_high": [],
-     "other": 4
+     "other": 5
     },
     "2037": {
      "major": 0,
      "offices_high": [],
-     "other": 3
+     "other": 2
     },
     "2038": {
      "major": 3,
@@ -11503,7 +11503,7 @@
     "2039": {
      "major": 0,
      "offices_high": [],
-     "other": 2
+     "other": 3
     },
     "2040": {
      "major": 0,
@@ -11558,7 +11558,7 @@
       },
       "2033": {
        "events": [
-        "FAM-2; FAM-2.08: ACF: pre-K for every 3-year-old; federal shares step to 80%/75% (new rule)"
+        "FAM-2; FAM-2.08: ACF: federal shares step to 80%/75% (new rule)"
        ],
        "every_state": 0,
        "flag": "low",
@@ -11580,10 +11580,12 @@
        "other": 0
       },
       "2036": {
-       "events": [],
+       "events": [
+        "FAM-2; FAM-2.08: ACF: pre-K for every 3-year-old (DEC-2026-12-04-15) (new program)"
+       ],
        "every_state": 0,
        "flag": "low",
-       "major": 0,
+       "major": 1,
        "other": 0
       },
       "2037": {
@@ -11624,8 +11626,7 @@
      "peak_three_years": 3,
      "peak_year": 2031,
      "raised_years": [
-      2031,
-      2035
+      2031
      ],
      "years": {
       "2029": {
@@ -11690,32 +11691,30 @@
       },
       "2035": {
        "events": [
-        "HLT-7: Endpoint: last cohort, 71 million Medicare enrollees and FEHB move; Advantage, Medigap, COBRA end (new program)",
-        "HLT-9.01 to 9.11: Long-term care benefit starts in the plan: about 12 million home care users, nursing-home care part (new program)",
-        "HLT-9.07: Long-term care: new users in the middle tier start (workload step)"
+        "HLT-7: Endpoint: last cohort, 71 million Medicare enrollees and FEHB move; Advantage, Medigap, COBRA end (new program)"
        ],
        "every_state": 0,
-       "flag": "raised",
-       "major": 2,
-       "other": 1
+       "flag": "low",
+       "major": 1,
+       "other": 0
       },
       "2036": {
        "events": [
+        "HLT-9.01 to 9.11: Long-term care benefit starts in the plan: about 12 million home care users, nursing-home care part (new program)",
+        "HLT-9.07: Long-term care: new users in the other tiers start as the workforce allows (workload step)",
         "HLT-7.11: Hospital rates reach about 1.15 times Medicare (end of glide) (new rule)"
        ],
        "every_state": 0,
        "flag": "low",
-       "major": 0,
-       "other": 1
+       "major": 1,
+       "other": 2
       },
       "2037": {
-       "events": [
-        "HLT-9.07: Long-term care: everyone meeting the line is served (workload step)"
-       ],
+       "events": [],
        "every_state": 0,
        "flag": "low",
        "major": 0,
-       "other": 1
+       "other": 0
       },
       "2038": {
        "events": [],
@@ -11725,11 +11724,13 @@
        "other": 0
       },
       "2039": {
-       "events": [],
+       "events": [
+        "HLT-9.07: Long-term care: everyone meeting the line is served (workload step)"
+       ],
        "every_state": 0,
        "flag": "low",
        "major": 0,
-       "other": 0
+       "other": 1
       },
       "2040": {
        "events": [],
@@ -13266,7 +13267,7 @@
       },
       "2031": {
        "events": [
-        "FAM-2: Pre-K hiring peak (workload step)"
+        "FAM-2: Child care and pre-K places grow with the staff hired (workload step)"
        ],
        "every_state": 0,
        "flag": "low",
@@ -13284,20 +13285,22 @@
       },
       "2033": {
        "events": [
-        "FAM-2; FAM-2.08: Pre-K for every 3-year-old; state share rises to 20% (child care) and 25% (pre-K) (new program)",
-        "FAM-2G.02: Early educator salary scale rises in steps (new rule)"
+        "FAM-2; FAM-2.08: State share rises to 20% (child care) and 25% (pre-K) (new rule)",
+        "FAM-2G.02: Early educator salary scale: first step (new rule)"
        ],
-       "every_state": 1,
-       "flag": "low",
-       "major": 1,
-       "other": 1
-      },
-      "2034": {
-       "events": [],
        "every_state": 0,
        "flag": "low",
        "major": 0,
-       "other": 0
+       "other": 2
+      },
+      "2034": {
+       "events": [
+        "FAM-2G.02: Early educators at parity with elementary teachers (new rule)"
+       ],
+       "every_state": 0,
+       "flag": "low",
+       "major": 0,
+       "other": 1
       },
       "2035": {
        "events": [],
@@ -13308,12 +13311,12 @@
       },
       "2036": {
        "events": [
-        "FAM-2G.02: Early educators at parity with elementary teachers (new rule)"
+        "FAM-2; FAM-2.08: Pre-K for every 3-year-old (DEC-2026-12-04-15) (new program)"
        ],
-       "every_state": 0,
+       "every_state": 1,
        "flag": "low",
-       "major": 0,
-       "other": 1
+       "major": 1,
+       "other": 0
       },
       "2037": {
        "events": [],
@@ -13889,13 +13892,13 @@
     },
     "state_medicaid": {
      "high_years": [
-      2035
+      2036
      ],
      "level": "state",
      "name": "State Medicaid agencies",
-     "peak_major": 4,
-     "peak_three_years": 6,
-     "peak_year": 2035,
+     "peak_major": 3,
+     "peak_three_years": 5,
+     "peak_year": 2036,
      "raised_years": [],
      "years": {
       "2029": {
@@ -13958,7 +13961,15 @@
       },
       "2035": {
        "events": [
-        "HLT-7.17, 7.28: Last cohort of states: Medicaid acute care moves to plan; fixed payment starts (reorg)",
+        "HLT-7.17, 7.28: Last cohort of states: Medicaid acute care moves to plan; fixed payment starts (reorg)"
+       ],
+       "every_state": 0,
+       "flag": "low",
+       "major": 1,
+       "other": 0
+      },
+      "2036": {
+       "events": [
         "HLT-9.01 to 9.11; HLT-4.08: Medicaid home care users move to the plan in states that have joined; states shrink to room and board and state option (reorg)",
         "HLT-9.09: Joining states' 90% long-term care payment to the plan begins (formula, offset) (new rule)",
         "HLT-9.06: State assessors apply the one national assessment tool under contract to the plan (new system)",
@@ -13966,15 +13977,8 @@
        ],
        "every_state": 3,
        "flag": "high",
-       "major": 4,
+       "major": 3,
        "other": 1
-      },
-      "2036": {
-       "events": [],
-       "every_state": 0,
-       "flag": "low",
-       "major": 0,
-       "other": 0
       },
       "2037": {
        "events": [],
@@ -17262,7 +17266,7 @@
    "bears": "the federal budget and parents who still pay fees",
    "cases": {
     "central": {
-     "booked_outlays_exposed_bn": 1208.785,
+     "booked_outlays_exposed_bn": 1048.489,
      "flagged_years_count": 11,
      "high_years": [
       2031,
@@ -17280,8 +17284,8 @@
       2040
      ],
      "rough_added_cost_bn": {
-      "high": 483.514,
-      "low": 120.879
+      "high": 419.395,
+      "low": 104.849
      },
      "years": {
       "2029": "low",
@@ -17299,7 +17303,7 @@
      }
     },
     "favourable": {
-     "booked_outlays_exposed_bn": 722.118,
+     "booked_outlays_exposed_bn": 561.813,
      "flagged_years_count": 7,
      "high_years": [],
      "raised_years": [
@@ -17312,8 +17316,8 @@
       2037
      ],
      "rough_added_cost_bn": {
-      "high": 288.847,
-      "low": 72.212
+      "high": 224.725,
+      "low": 56.181
      },
      "years": {
       "2029": "low",
@@ -17331,7 +17335,7 @@
      }
     },
     "stress": {
-     "booked_outlays_exposed_bn": 1208.785,
+     "booked_outlays_exposed_bn": 1048.489,
      "flagged_years_count": 11,
      "high_years": [
       2030,
@@ -17349,8 +17353,8 @@
       2040
      ],
      "rough_added_cost_bn": {
-      "high": 483.514,
-      "low": 120.879
+      "high": 419.395,
+      "low": 104.849
      },
      "years": {
       "2029": "low",
@@ -17914,7 +17918,7 @@
    "bears": "the federal budget (the plan pays the rates)",
    "cases": {
     "central": {
-     "booked_outlays_exposed_bn": 1773.236,
+     "booked_outlays_exposed_bn": 1545.861,
      "flagged_years_count": 6,
      "high_years": [],
      "raised_years": [
@@ -17926,8 +17930,8 @@
       2040
      ],
      "rough_added_cost_bn": {
-      "high": 265.985,
-      "low": 88.662
+      "high": 231.879,
+      "low": 77.293
      },
      "years": {
       "2029": "low",
@@ -17969,7 +17973,7 @@
      }
     },
     "stress": {
-     "booked_outlays_exposed_bn": 1773.236,
+     "booked_outlays_exposed_bn": 1545.861,
      "flagged_years_count": 6,
      "high_years": [
       2035,
@@ -17981,8 +17985,8 @@
      ],
      "raised_years": [],
      "rough_added_cost_bn": {
-      "high": 265.985,
-      "low": 88.662
+      "high": 231.879,
+      "low": 77.293
      },
      "years": {
       "2029": "low",

@@ -4,8 +4,12 @@ Role: protects the care booking. Run by run-all.sh after the fiscal model (it re
 library only, plus the dossier's own path script through care_booking.py. Checks that:
 - every care shape, component, perm and ledger amount in models/data/inputs/ equals care_booking.py's derivation from
   dossiers/care/tools/care_bcd_path.py, so a change to the dossier's path fails here instead of drifting;
-- every line of the path is booked once, and the booked rows add to section 6's figures: $3,665B over FY2030-39 and
-  $751B in FY2040 all-in ($3,537B and $729B for the decided pieces);
+- every line of the path is booked once, and the booked rows add to section 6's figures: $3,108B over FY2030-39 and
+  $750B in FY2040 all-in ($2,988B and $729B for the decided pieces), on the timeline of stage 2 batch 3b
+  (dossiers/care/tools/care_timeline.py: the transfer in 2036, everyone served in 2039, every child offered a place
+  in 2037-38; DEC-2026-12-04-15, -16, -50);
+- the timeline's dates hold: nothing of the benefit or the states' payment before FY2036, the bridge to December 31,
+  2035, and child care and pre-K at their mature levels only from the guarantee's school year;
 - HLT-4's legacy long-term care component (0.3194) is gone and the bridge carries the down payment, so nothing is
   counted twice; health's parts of HLT-4 keep their amounts;
 - the states' long-term care payment is a negative (offsetting receipt) component labeled with the joint risk;
@@ -77,9 +81,9 @@ class CareBooking(unittest.TestCase):
 
     def test_totals_are_section_6s(self):
         t = self.b["totals"]
-        self.assertEqual(round(t["decided_window"] * 1000), 3537)
+        self.assertEqual(round(t["decided_window"] * 1000), 2988)   # 3,537 before batch 3b's dates
         self.assertEqual(round(t["decided_fy2040"]), 729)
-        self.assertEqual(round(t["allin_window"] * 1000), 3662)   # 3,665 less the status rule (DEC-2026-11-13-01)
+        self.assertEqual(round(t["allin_window"] * 1000), 3108)     # 3,662 before batch 3b's dates
         self.assertEqual(round(t["allin_fy2040"]), 750)
         self.assertAlmostEqual(t["booked_window"], t["allin_window"], places=9)   # every line booked once
         # the fiscal model's paths: the ledger keeps $1 billion per row, so the window is within $3 billion
@@ -96,12 +100,35 @@ class CareBooking(unittest.TestCase):
         names = [n for n, _, _, _ in self.b["components"]["HLT-9"]]
         self.assertIn("status-rule", names)
         sr = self.part("HLT-9", "status-rule")
-        self.assertTrue(all(sr[y] == 0 for y in range(2030, 2035)))
-        self.assertTrue(all(sr[y] < 0 for y in range(2035, 2041)))
+        self.assertTrue(all(sr[y] == 0 for y in range(2030, 2036)))
+        self.assertTrue(all(sr[y] < 0 for y in range(2036, 2041)))
         win = sum(sr[y] for y in W)
-        self.assertAlmostEqual(win, -3.3, delta=0.15)                 # 6bcd-cost.md part 2b
+        self.assertAlmostEqual(win, -2.6, delta=0.15)                 # 6bcd-cost.md part 2b, from 2036 (batch 3b)
         benefit = sum(self.part("HLT-9", "home-care-benefit")[y] for y in W)
         self.assertLess(-win, 0.01 * benefit)                          # a small share: few users have no status
+
+    def test_the_timeline_holds(self):
+        """Stage 2 batch 3b (DEC-2026-12-04-15, -16, -50): the long-term care benefit and transfer from January 1, 2036,
+        with the bridge one more year; everyone served from 2039; child care and pre-K at their mature levels from the
+        guarantee's school year (FY2038, FY2037), with parity per worker in 2034-35."""
+        P, T = CB.path_module(), CB.path_module().T
+        self.assertEqual((T.LTC_START, T.BRIDGE_LAST_CY, T.ALL_SERVED), (2036, 2035, 2039))
+        self.assertEqual((T.CC_FULL_PY, T.PREK_FULL_PY, T.PARITY_PY), (2037, 2036, 2034))
+        y = self.b["years"]
+        for k in ("HLT-9/home-care-benefit", "HLT-9/institutional-care-part", "HLT-9/states-payment"):
+            self.assertTrue(all(v == 0 for v in y[k][:6]), k)            # nothing in FY2030-35
+            self.assertNotEqual(y[k][6], 0, k)
+        self.assertEqual(y["HLT-10"][:6], [0.0] * 6)
+        self.assertGreater(y["HLT-4/bridge"][5], 25)                        # FY2035: a full year of the bridge
+        self.assertGreater(y["HLT-4/bridge"][6], 0)                         # FY2036: its last quarter
+        self.assertTrue(all(v == 0 for v in y["HLT-4/bridge"][7:]))
+        served = [T.served(c) for c in range(2035, 2041)]
+        self.assertEqual(served[0], 0.0)
+        self.assertTrue(all(a < b for a, b in zip(served[1:4], served[2:5])) and served[4] == served[5] == 1.0)
+        # places: below the mature program until the guarantee's school year, at it from then
+        for py in range(2031, 2041):
+            self.assertEqual(P.CC90[py] < P.CC_FULL[py], py < T.CC_FULL_PY, py)
+            self.assertEqual(P.PREK[py] < P.PREK_FULL[py], py < T.PREK_FULL_PY, py)
 
     def test_down_payment_retired_not_double_counted(self):
         comps = {(r["owner"], r["component"]) for r in rows("fiscal-components.csv")}
@@ -111,13 +138,13 @@ class CareBooking(unittest.TestCase):
         for n in CB.HEALTH_HLT4:
             self.assertIn(("HLT-4", n), comps)
         bridge = self.part("HLT-4", "bridge")
-        self.assertTrue(all(bridge[y] == 0 for y in range(2036, 2057)))
+        self.assertTrue(all(bridge[y] == 0 for y in range(2037, 2057)))   # to December 31, 2035 (batch 3b)
         self.assertAlmostEqual(sum(self.path("HLT-4")[y] for y in W) / 1000, self.bills["HLT-4"]["gf_mid"], places=9)
 
     def test_states_payment_is_an_offsetting_receipt(self):
         pay = self.part("HLT-9", "states-payment")
-        self.assertTrue(all(pay[y] < 0 for y in range(2035, 2057)))
-        self.assertTrue(all(pay[y] == 0 for y in range(2030, 2035)))
+        self.assertTrue(all(pay[y] < 0 for y in range(2036, 2057)))
+        self.assertTrue(all(pay[y] == 0 for y in range(2030, 2036)))
         self.assertAlmostEqual(-pay[2040], self.b["totals"]["receipts_fy2040"], delta=0.5)
         note = next(r for r in rows("fiscal-components.csv") if r["owner"] == "HLT-9" and r["component"] == "states-payment")
         self.assertIn("JOINT RISK", note["basis"])

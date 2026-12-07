@@ -116,8 +116,11 @@ class SettlementBooking(unittest.TestCase):
         # leave ramp cost the general fund about $27B, $22B and nothing in FY2040: it is now short in FY2035 and every year
         # FY2035-39 (S18 from FY2031 and S19 from FY2035; the leave fund's lower contributions in FY2031-35), and still
         # closes every year from FY2040 with G24 B's room.
+        # R07-R17 stage 2 batch 3b (DEC-2026-12-04-15, -16, -50): with long-term care a year later and child care's places
+        # growing to 2037-38, FY2035 closes again (about -$6B); FY2036-39 stay short.
         ssp = SB.K.m.social_security_part(SB.booked_case(self.ctx)['audit'], self.doc['health_fund'])
-        self.assertTrue(all(self.booked[y] > 0.05 for y in range(2035, 2040)))
+        self.assertLessEqual(self.booked[2035], 0.05)
+        self.assertTrue(all(self.booked[y] > 0.05 for y in range(2036, 2040)))
         self.assertTrue(all(self.booked[y] <= 0.05 for y in range(2040, 2057)))
         with SB.K.m.without_items(SB.K.m.revision_items()):
             alone = SB.gap(SB.booked_case(self.ctx))

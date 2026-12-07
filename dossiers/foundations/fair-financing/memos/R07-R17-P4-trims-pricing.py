@@ -118,6 +118,16 @@ def trims(ids, hold=()):
 # the list from here. C6 waits for the energy model's rerun (batch 5 or 5b).
 BOOKED_CORRECTIONS = ('C1', 'C2', 'C3', 'C4', 'C5', 'C7')
 CORRECTIONS = {k: v for k, v in CORRECTIONS.items() if k not in BOOKED_CORRECTIONS}
+# The same for the unbooked list's rows as stage 2 books them (notes/r07-r17-unbooked.md): rows 1 and 2, the child care
+# and long-term care delays (DEC-2026-12-04-15, -16, -50), in batch 3b. Their quick-estimate arguments leave the starting
+# point; the booked path carries them from the full model. The scenario app reads UNBOOKED from here.
+BOOKED_UNBOOKED_ROWS = {
+    1: ['once:2032:-27.8', 'once:2033:-49.6', 'once:2034:-52.8', 'once:2035:-41.6', 'once:2036:-28.5', 'once:2037:-13.3'],
+    2: ['once:2035:-95.7', 'once:2036:-81.9', 'once:2037:-75.3', 'once:2038:-50.5', 'once:2039:-10.3'],
+}
+for _row in BOOKED_UNBOOKED_ROWS.values():
+    for _arg in _row:
+        UNBOOKED.remove(_arg)         # each argument once; a missing one fails here rather than counting a row twice
 CORR = scaled(sum(CORRECTIONS.values(), []), SCALE)
 C4_NET = net(scaled(CORRECTIONS.get('C4', []), SCALE), 'HF')   # C4 is a health-fund line
 CORR_NET = scaled(sum((v for k, v in CORRECTIONS.items() if k != 'C4'), []), SCALE) + C4_NET
