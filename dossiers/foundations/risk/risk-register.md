@@ -17,7 +17,7 @@ Role: every risk to the plan in one table, sized against the debt goal, with its
 
 | ID | Risk | FY2040 cost, $B | FY2040 debt, points | FY2056 debt, points | Sized from | Backup | Standing |
 | --- | --- | ---: | ---: | ---: | --- | --- | --- |
-| RSK-03 | The states' payment into the health plan and long-term care is struck down | +648 | +7.5 | +30.6 | the scenario app | None decided: the general fund pays by default (G27 A); the fallbacks (the base rate, a smaller plan, long-term care back in Medicaid, cuts to other grants) are named in states-payment-recheck.md part 4, and the opt-in redesign (DEC-2026-12-04-09) lowers the chance of a ruling | named only |
+| RSK-03 | The states' payment into the health plan and long-term care is struck down | +683 | +8.1 | +32.3 | the scenario app | None decided: the general fund pays by default (G27 A); the fallbacks (the base rate, a smaller plan, long-term care back in Medicaid, cuts to other grants) are named in states-payment-recheck.md part 4, and the opt-in redesign (DEC-2026-12-04-09) lowers the chance of a ruling | named only |
 | RSK-07 | Interest rates run one point above CBO's path from FY2035 | +542 | +3.8 | +23.2 | the scenario app | The rate-shock watch: a projection, then a plan to Congress (5-budget-process.md 3.5) | named only |
 | RSK-13 | Long-term care use runs at Urban's estimate, above the booked cost (DEC-2026-12-05-18) | +330 | +3.8 | +14.5 | the source's figures | A contingent step on G20 B's revenue ladder, named in the financing act and off unless measured debt runs above the checkpoints (DEC-2026-12-05-11, -14); which step is chosen in stage 2 (DEC-2026-12-05-18) | named only |
 | RSK-04 | Revenue yields fall short together: the wage stack at the working elasticity and pre-2025 scores 10% low | +254 | +4.8 | +13.5 | the source's figures | None | none |
@@ -43,7 +43,7 @@ A risk with no backup is listed under "nowhere: no backup", with where its cost 
 | --- | --- | --- |
 | base rate | RSK-01 (+9.8), RSK-02 (+6.1), RSK-06 (+6.5) | +22.4 for the sized rows |
 | G20 B's revenue ladder | RSK-08 (+6.2), RSK-13 (+14.5) | +20.6 for the sized rows |
-| general fund | RSK-03 (+30.6), RSK-12 (not sized) | +30.6 for the sized rows |
+| general fund | RSK-03 (+32.3), RSK-12 (not sized) | +32.3 for the sized rows |
 | later starts | RSK-09 (not sized), RSK-10 (not sized) | not sized |
 | nowhere: no backup | RSK-04 (+13.5), RSK-05 (+6.8; cost falls on general fund, Social Security and A2 at once) | +20.3 for the sized rows |
 | a later Congress | RSK-07 (+23.2) | +23.2 for the sized rows |
@@ -87,7 +87,7 @@ Rows that share a cause. The sum is the sized rows added up; it leaves out any i
 
 - **Kind:** legal.
 - **What rests on it:** HLT-7.17; HLT-9.09; S05; the debt goal.
-- **Size on the whole budget:** +$648B in FY2040; debt +7.5 points in FY2040 and +30.6 points in FY2056 (to about 150.4% of GDP). Source: The scenario app's case; the legal reading and the fallback are in dossiers/foundations/notes/states-payment-recheck.md.
+- **Size on the whole budget:** +$683B in FY2040; debt +8.1 points in FY2040 and +32.3 points in FY2056 (to about 152.1% of GDP). Source: The scenario app's case; the legal reading and the fallback are in dossiers/foundations/notes/states-payment-recheck.md.
 - **For households:** None directly; a replacement source would reach households.
 - **Fails together with:** none named.
 - **Early sign:** A state files suit, or a court rules on the payment or its offset.

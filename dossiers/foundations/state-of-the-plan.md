@@ -14,13 +14,13 @@ Role: where the plan stands today, for Espen (they/them): the whole budget, the 
 - **What would close it:** about 0.83% of GDP a year in savings or revenue from FY2035 (about $452B in FY2040), by the rules of thumb. Starting later takes more.
 - **The aim:** under 95% (a 5-point margin, `DEC-2026-12-05-11`), 24.8 points from today's booked figure.
 - **Where the package starts:** the decided but unbooked items and the estimation-bias audit's central corrections take FY2056 to about 121.8% before any package (as of December 5: `dossiers/foundations/fair-financing/notes/r07-r17-unbooked.md`; memo R07-R17-P4, "The whole federal budget first").
-- **The debt account:** 5.36 points of FY2056 debt added since the opening figure and not yet offset, over 10 entries (`models/data/debt-account.csv`).
+- **The debt account:** 9.55 points of FY2056 debt added since the opening figure and not yet offset, over 11 entries (`models/data/debt-account.csv`).
 
 ## The other tests
 
 - **Social Security, 75 years:** fails (−0.16% of taxable payroll).
 - **A2, the take-home headline:** 81.6% of workers in the bottom four fifths come out ahead.
-- **B3:** met; 8.8% of working-age households without children in the bottom four fifths lose more than 3% of income (FY2030-39 average). The goal is no more than 10% by FY2035.
+- **B3:** met; 8.7% of working-age households without children in the bottom four fifths lose more than 3% of income (FY2030-39 average). The goal is no more than 10% by FY2035.
 - **F2:** met; the thinnest result of any fifth below the top in any year is +$296 a year.
 
 ## The largest risks
@@ -29,7 +29,7 @@ What each would add to FY2056 debt if it happened and nothing replaced what was 
 
 | Risk | FY2056 debt, points | Backup | Standing |
 | --- | ---: | --- | --- |
-| The states' payment into the health plan and long-term care is struck down | +30.6 | None decided: the general fund pays by default (G27 A); the fallbacks (the base rate, a smaller plan, long-term care back in Medicaid, cuts to other grants) are named in states-payment-recheck.md part 4, and the opt-in redesign (DEC-2026-12-04-09) lowers the chance of a ruling | named only |
+| The states' payment into the health plan and long-term care is struck down | +32.3 | None decided: the general fund pays by default (G27 A); the fallbacks (the base rate, a smaller plan, long-term care back in Medicaid, cuts to other grants) are named in states-payment-recheck.md part 4, and the opt-in redesign (DEC-2026-12-04-09) lowers the chance of a ruling | named only |
 | Interest rates run one point above CBO's path from FY2035 | +23.2 | The rate-shock watch: a projection, then a plan to Congress (5-budget-process.md 3.5) | named only |
 | Long-term care use runs at Urban's estimate, above the booked cost (DEC-2026-12-05-18) | +14.5 | A contingent step on G20 B's revenue ladder, named in the financing act and off unless measured debt runs above the checkpoints (DEC-2026-12-05-11, -14); which step is chosen in stage 2 (DEC-2026-12-05-18) | named only |
 | Revenue yields fall short together: the wage stack at the working elasticity and pre-2025 scores 10% low | +13.5 | None | none |
