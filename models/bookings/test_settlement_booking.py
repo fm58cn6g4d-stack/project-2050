@@ -135,10 +135,12 @@ class SettlementBooking(unittest.TestCase):
         # FY2047 since R07-R17 stage 2 batch 3 (C4 holds the health line to its own cap after FY2040; with M1 A alone,
         # DEC-2026-12-05-15, it was short in every year through FY2056; before M1 A short through FY2046, FY2044 before
         # December 1). Net of HX's Social Security part it closes from FY2043 (FY2046 with M1 A alone, FY2042 before it).
-        self.assertTrue(all(alone[y] > 0 for y in range(2040, 2047)))
-        self.assertTrue(all(alone[y] <= 0.05 for y in range(2047, 2057)))
-        self.assertTrue(all(alone[y] - ssp[y] > 0 for y in range(2040, 2043)))
-        self.assertTrue(all(alone[y] - ssp[y] <= 0.05 for y in range(2043, 2057)))
+        # R07-R17 stage 2 batch 4 (the states keep 10%, DEC-2026-12-04-09; the holdout states' gap, -12): without G24 B
+        # and PH-3 it is short in every year through FY2056 (about $100B in FY2056); net of HX's Social Security part it
+        # closes from FY2046 (from FY2047 and FY2043 before batch 4).
+        self.assertTrue(all(alone[y] > 0 for y in range(2040, 2057)))
+        self.assertTrue(all(alone[y] - ssp[y] > 0 for y in range(2040, 2046)))
+        self.assertTrue(all(alone[y] - ssp[y] <= 0.05 for y in range(2046, 2057)))
         # The rate's own check, on the settlement before G24 B and PH-3 (step 7's package). Step 7 booked 3.80% as the
         # lowest closing rate and G16 B (DEC-2026-11-25-02) held it to FY2040; since December 1's S18 and S19 the step 7
         # package at 3.80% is about $35B short in FY2040 (about 4.0% would close it), which G24 B's room covers in the booked

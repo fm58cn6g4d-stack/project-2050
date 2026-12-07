@@ -252,7 +252,8 @@ class HealthFinancingBooking(unittest.TestCase):
     def test_first_call_and_the_plan_wide_gap(self):
         calls, need, own = HB.first_call(self.b)
         # DEC-2026-11-15-20's about $516B, plus the status rule priced on the corrected base (about $15B in FY2040)
-        self.assertAlmostEqual(calls[2040], 532.1, delta=3)
+        # and the states at 90% (R07-R17 stage 2 batch 4, DEC-2026-12-04-09): about $47B more; 532.1 before it
+        self.assertAlmostEqual(calls[2040], 578.7, delta=3)
         paths = {int(r["year"]): float(r["agenda_gf_primary_bn"]) for r in csv.DictReader(open(BUILD / "recovery-budget-paths.csv"))
                  if r["case"] == "mixed_before_settlement"}   # stage G's settlement (step 7) closes FY2040 on; this is the plan before it
         self.assertAlmostEqual(paths[2040], CR.GAP_BEFORE_REASSIGN + calls[2040] + WORK_BOOKING_FY2040 + CLI1_STEPDOWN_FY2040

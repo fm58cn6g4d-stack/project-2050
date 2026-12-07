@@ -68,11 +68,12 @@ class Revision(unittest.TestCase):
         # G1 and G5 at JCT's scores) to 6.00%, and the audit's C3, C4, C5 and C7 (R07-R17 stage 2 batch 3) to 4.76% (the
         # plug is priced without its own price step: S20 and S21 are on the booked 2.88%), and the child care and long-term
         # care delays (batch 3b, DEC-2026-12-04-15, -16, -50) to 4.37%, and the restorations' re-estimates (RF-493, RF-496)
-        # to 4.39%. Information only:
+        # to 4.39%, and the states' payment at 90% with the holdout states' gap (batch 4, DEC-2026-12-04-09, -12) to 5.91%.
+        # Information only:
         # preserve the decided 2.88% VAT and the unchanged
         # 110% debt goal, reporting its miss.
         bk, pp = D['bk'], D['pp']
-        self.assertEqual(R.plug_rate(bk, D['B']['ph3'], D['G']['B']['goal'], R.BOOKED_MIX, 'VAT', R.VAT_START, pp), 4.39)
+        self.assertEqual(R.plug_rate(bk, D['B']['ph3'], D['G']['B']['goal'], R.BOOKED_MIX, 'VAT', R.VAT_START, pp), 5.91)
         self.assertEqual(R.VAT_RATE, 2.88)
         b = R.booking()
         mix = D['M'][('B', '2')]

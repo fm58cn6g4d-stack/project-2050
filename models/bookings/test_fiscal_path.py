@@ -43,8 +43,10 @@ class FiscalPath(unittest.TestCase):
         # And the audit's C3, C4, C5 and C7 (R07-R17 stage 2 batch 3, re-estimates): 118.0 and 118.6 before them.
         # And the child care and long-term care delays (batch 3b, DEC-2026-12-04-15, -16, -50): 117.6 and 116.6 before them;
         # with the restorations' re-estimates (RF-493, RF-496) 115.6 in FY2056.
-        self.assertEqual(round(sim[2040]['debt_gdp'], 1), 116.6)
-        self.assertEqual(round(sim[2056]["debt_gdp"], 1), 115.6)  # VAT remains 2.88%; the 110% goal is not met.
+        # And the states' payment at 90% with the holdout states' gap (batch 4, DEC-2026-12-04-09, -12): 116.6 and 115.6
+        # before it.
+        self.assertEqual(round(sim[2040]['debt_gdp'], 1), 117.6)
+        self.assertEqual(round(sim[2056]["debt_gdp"], 1), 119.8)  # VAT remains 2.88%; the 110% goal is not met.
 
     def test_r_minus_g_readings(self):
         for t in (-0.5, 1.5):

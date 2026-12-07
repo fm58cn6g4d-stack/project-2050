@@ -45,14 +45,14 @@ class TestScenarioApp(unittest.TestCase):
         for i, y in enumerate(A.YB):
             for k in ("revenue", "interest", "deficit", "debt_public"):
                 self.assertAlmostEqual(t[k][i], wfb[y][k + "_bn"], places=2, msg="FY%d %s" % (y, k))
-        self.assertAlmostEqual(100 * t["debt_public"][-1] / t["gdp"][-1], 115.6, places=1)   # 115.5 before the restorations' re-estimates (RF-493, RF-496); 116.6 before batch 3b (the child care and long-term care delays); 118.6 before batch 3 (the audit's C3-C5, C7); 113.5 before M1 A (DEC-2026-12-05-15)
+        self.assertAlmostEqual(100 * t["debt_public"][-1] / t["gdp"][-1], 119.8, places=1)   # 115.6 before batch 4 (the states keep 10%, the holdout states' gap); 115.5 before the restorations' re-estimates (RF-493, RF-496); 116.6 before batch 3b (the child care and long-term care delays); 118.6 before batch 3 (the audit's C3-C5, C7); 113.5 before M1 A (DEC-2026-12-05-15)
 
     def test_what_ifs_reproduce_their_sources(self):
         # PR #571's re-check: joint case 151.0% in FY2056; debt-gap-results.md part 5: +100 bp from FY2035, 136.1%
         js = "var o={};%s.forEach(function(id){var t=Core.totals([], [id]);o[id]=[Core.pct(t,'debt_public',2056),Core.pct(t,'deficit',2040)];});console.log(JSON.stringify(o));"
         o = node(js % json.dumps([c["id"] for c in DATA["whatifs"]]))
         # The what-if adds its fixed increment to the booked path: 151.0 on the path before M1 A (DEC-2026-12-05-15, +5.1 points)
-        self.assertAlmostEqual(o["states"][0], 152.1, places=1)   # 152.0 before the restorations' re-estimates; 153.6 before batch 3b; 156.1 before batch 3
+        self.assertAlmostEqual(o["states"][0], 150.4, places=1)   # 152.1 before batch 4 (a smaller payment to lose); 152.0 before the restorations' re-estimates; 153.6 before batch 3b; 156.1 before batch 3
         self.assertAlmostEqual(o["rates"][0], 138.4, places=1)   # debt-gap-results.md part 5 as regenerated; 138.3 before the restorations' re-estimates; 139.6 before batch 3b; 141.8 before batch 3; 136.1 before M1 A (DEC-2026-12-05-15)
         for c in DATA["whatifs"]:   # the page and the Python check agree
             self.assertAlmostEqual(o[c["id"]][0], c["check"]["debt_pct_2056"], places=1, msg=c["id"])
