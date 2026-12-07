@@ -6567,7 +6567,7 @@
     "dossiers/secure-floor/tools/secure_floor_path.py": "21c11399682d5e996a39a530e6d316166483fc8fd5da199a2d32434d8b85406b",
     "models/bookings/fy2029_cash.py": "6f33b349caea3f0f3647ec7095a5b04139c905fd0042b52b1f5a596817dcd2cf",
     "models/bookings/health_booking.py": "3d64fd11f4330150e36213729ca4fc1b55fa4feff21d463bfd43a3664dd15a48",
-    "models/bookings/secure_floor_booking.py": "cce52f7b3fb28e4b793bfe2de9c116ecbc2d3acdde733b258eddf38a4551c27b",
+    "models/bookings/secure_floor_booking.py": "c8cfb59c3c604c5e5b75778f28f6327089e9d298c3f41c091ce16726b3044f26",
     "models/data/budget/spendout-discretionary-cbo.csv": "d6a6bdd8b75b9327a2be1d35a8b03b4d596e9cc91d072566d993244f9406a507",
     "models/data/cbo/economic_economic_projections_fiscal_2026-02.csv": "b157c22a34225d153c4182e701163db837bc5129850b4375b2b01015a1833d87",
     "models/data/fiscal-baseline.csv": "94660448f9e78071a3647351e2467dc28abd2aea9c8923284a82593403b704e7",

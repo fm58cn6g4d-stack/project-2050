@@ -57,8 +57,12 @@ class TestScenarioApp(unittest.TestCase):
         for c in DATA["whatifs"]:   # the page and the Python check agree
             self.assertAlmostEqual(o[c["id"]][0], c["check"]["debt_pct_2056"], places=1, msg=c["id"])
         vat = next(c for c in DATA["whatifs"] if c["id"] == "vat")
-        self.assertAlmostEqual(vat["rev"][A.YB.index(2040)], -260.064, places=2)      # S15 lost
-        self.assertAlmostEqual(vat["out"][A.YB.index(2040)], -73.7, places=1)         # S16 not paid
+        # S15 lost and S21 (the offset's gross-up, C5) with it: -260.064 - 86.688
+        self.assertAlmostEqual(vat["rev"][A.YB.index(2040)], -260.064 - 86.688, places=1)
+        # S16 not paid, nor S20 (the price step on indexed outlays, C5): -73.7 - 120.1
+        self.assertAlmostEqual(vat["out"][A.YB.index(2040)], -73.7 - 120.1, places=1)
+        # without the VAT its net price step (+$33.4B in FY2040) goes too, so the case nets C5 out
+        self.assertAlmostEqual(vat["rev"][A.YB.index(2040)] - vat["out"][A.YB.index(2040)], -260.064 + 73.7 - 86.688 + 120.1, places=0)
         st = next(c for c in DATA["whatifs"] if c["id"] == "states")
         self.assertAlmostEqual(st["out"][A.YB.index(2040)], 771.1, places=0)          # about $771B (#571)
         pt = next(c for c in DATA["whatifs"] if c["id"] == "passthrough")

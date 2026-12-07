@@ -114,6 +114,7 @@ def what_ifs(wfb, audit_csv=None):
     A = audit(audit_csv)
     line = lambda pre: next(v for k, v in A.items() if k.startswith(pre))
     s15, s16, s05 = line("Settlement S15:"), line("Settlement S16:"), line("Settlement S05:")
+    s20, s21 = line("Settlement S20:"), line("Settlement S21:")   # C5, the VAT's price step: it goes with the VAT
     hx, hex_ = A["HX"], A["HEX"]
     k = half_passthrough_ratio()
     health = {y: -2 * component("HLT-7", "states-payment").get(y, 0.0) for y in YB}          # receipts, positive
@@ -124,9 +125,10 @@ def what_ifs(wfb, audit_csv=None):
     r1 = lambda d: [round(d.get(y, 0.0), 3) for y in YB]
     cases = [
         dict(id="vat", label="The VAT fails",
-             what="The 2.88% VAT from FY2035 (settlement S15) is never enacted, and neither is its rebate (S16).",
-             basis="DEC-2026-12-03-05; the booked lines Settlement S15 and S16 in the recovery audit (case mixed)",
-             rev=r1({y: -s15[y][0] for y in YB}), out=r1({y: -s16[y][1] for y in YB})),
+             what="The 2.88% VAT from FY2035 (settlement S15) is never enacted, and neither is its rebate (S16) nor "
+                  "its price step (S20, S21: no price rise lifts indexed benefits, and the offset stays).",
+             basis="DEC-2026-12-03-05; the booked lines Settlement S15, S16, S20 and S21 in the recovery audit (case mixed)",
+             rev=r1({y: -s15[y][0] - s21[y][0] for y in YB}), out=r1({y: -s16[y][1] - s20[y][1] for y in YB})),
         dict(id="passthrough", label="Employers pass through only half the health savings",
              what="Half of the premiums employers stop paying reaches workers as taxable pay, instead of all of it "
                   "(CBO's convention, which the booking uses). Income and payroll tax on the other half is lost.",

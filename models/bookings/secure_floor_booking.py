@@ -13,7 +13,7 @@ that the inputs equal them, so a change to the dossier's path shows up as a fail
 
 What is booked (central path, $ billion by federal fiscal year; a cost positive):
 - FAM-1 (R1), as components: the child benefit at the decided path, the American Family Act without the $2,200
-  floor (DEC-2026-11-12-06, point 2): $1.85T over FY2030-39 (range 1.65-2.05) on the CPI profile it had, in place
+  floor (DEC-2026-11-12-06, point 2): $1.65T over FY2030-39 (range 1.45-2.05; $1.85T, 1.65-2.05, before C7) on the CPI profile it had, in place
   of $1.9T (6-cost.md part 1, "Memo 1 A without the floor"); delivery (FAM-1.04 the child's own ID, FAM-1.06 the
   repayment safe harbor, FAM-1.08-1.10 records-based delivery) on the path; and the two lines part 2 leaves to the
   booking, each at the middle of its range (judgment): no offset or garnishment of the benefit (FAM-1.07, review
@@ -162,7 +162,7 @@ def booking():
         fy2040[key] = s[2040]
         parts.append([name, round(sum(years[key]) / 1000, 4), perm_for(F, B, years[key][-1], s[2040])])
     mid = r3(BENEFIT_TN[1] + sum(a for _, a, _ in parts))
-    # The ledger keeps $1 billion; the benefit stays at the decided $1.85T and delivery takes the rounding
+    # The ledger keeps $1 billion; the benefit stays at its booked figure (BENEFIT_TN[1], $1.65T since C7) and delivery takes the rounding
     parts[0][1] = round(mid - BENEFIT_TN[1] - sum(a for _, a, _ in parts[1:]), 4)
     comps = [("benefit", BENEFIT_TN[1], None)] + [tuple(p) for p in parts]
     other_lo = parts[0][1] + (2 * sum(b1_m1(P, 0)[y] for y in W) + sum(odc(P, 0).get(y, 0.0) for y in W)) / 1000

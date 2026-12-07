@@ -22,8 +22,8 @@ Role: every risk to the plan in one table, sized against the debt goal, with its
 | RSK-13 | Long-term care use runs at Urban's estimate, above the booked cost (DEC-2026-12-05-18) | +330 | +3.8 | +14.5 | the source's figures | A contingent step on G20 B's revenue ladder, named in the financing act and off unless measured debt runs above the checkpoints (DEC-2026-12-05-11, -14); which step is chosen in stage 2 (DEC-2026-12-05-18) | named only |
 | RSK-04 | Revenue yields fall short together: the wage stack at the working elasticity and pre-2025 scores 10% low | +254 | +4.8 | +13.5 | the source's figures | None | none |
 | RSK-01 | Health's budget cap (D2) misses: the national health budget's savings never arrive | +249 | +1.2 | +9.8 | the scenario app | The base rate steps up, by about 1.1 points to cover FY2040 (G13) | in the law |
-| RSK-06 | The VAT (S15) and its rebate (S16) are never enacted | +186 | +1.9 | +8.0 | the scenario app | The base rate rises to about 4.5% (memo G23) | named only |
 | RSK-05 | Employers pass on only half of their health savings as pay | +127 | +1.6 | +6.8 | the scenario app | None | none |
+| RSK-06 | The VAT (S15), its rebate (S16) and its price step (S20, S21) are never enacted | +153 | +1.6 | +6.5 | the scenario app | The base rate rises to about 4.5% (memo G23) | named only |
 | RSK-08 | Defense grows with the economy after FY2036 instead of keeping pace with prices (the decided path, on which what defense buys shrinks about 1% a year: DEC-2026-12-05-17) | +42 | +0.2 | +6.2 | booked lines | A contingent step on G20 B's revenue ladder, named in the financing act and off unless measured debt runs above the checkpoints (DEC-2026-12-05-11, -14); which step is chosen in stage 2 (DEC-2026-12-05-17) | named only |
 | RSK-02 | The wealth tax (HS2) is struck down | +110 | +2.3 | +6.1 | the source's figures | A deferral charge, then a surcharge, then the base rate (G13) | in the law |
 | RSK-09 | Too few care, health and construction workers in 2029-36 | not sized | not sized | not sized | not sized | Later starts | not yet written |
@@ -41,7 +41,7 @@ A risk with no backup is listed under "nowhere: no backup", with where its cost 
 
 | Lands on | Risks | Their FY2056 debt, points, before any backup |
 | --- | --- | --- |
-| base rate | RSK-01 (+9.8), RSK-02 (+6.1), RSK-06 (+8.0) | +23.9 for the sized rows |
+| base rate | RSK-01 (+9.8), RSK-02 (+6.1), RSK-06 (+6.5) | +22.4 for the sized rows |
 | G20 B's revenue ladder | RSK-08 (+6.2), RSK-13 (+14.5) | +20.6 for the sized rows |
 | general fund | RSK-03 (+37.0), RSK-12 (not sized) | +37.0 for the sized rows |
 | later starts | RSK-09 (not sized), RSK-10 (not sized) | not sized |
@@ -118,11 +118,11 @@ Rows that share a cause. The sum is the sized rows added up; it leaves out any i
 - **Scenario-app case:** `passthrough`.
 - **Home:** `dossiers/foundations/fair-financing/notes/take-home-views.md`.
 
-### RSK-06. The VAT (S15) and its rebate (S16) are never enacted
+### RSK-06. The VAT (S15), its rebate (S16) and its price step (S20, S21) are never enacted
 
 - **Kind:** politics (what-if only).
-- **What rests on it:** S15; S16; the debt goal.
-- **Size on the whole budget:** +$186B in FY2040; debt +1.9 points in FY2040 and +8.0 points in FY2056 (to about 124.6% of GDP). Source: The scenario app's case, from the booked lines S15 and S16.
+- **What rests on it:** S15; S16; S20; S21; the debt goal.
+- **Size on the whole budget:** +$153B in FY2040; debt +1.6 points in FY2040 and +6.5 points in FY2056 (to about 123.2% of GDP). Source: The scenario app's case, from the booked lines S15, S16, S20 and S21.
 - **For households:** The written fallback raises the base rate to about 4.5%, which cuts A2; without the VAT, A2 loses its VAT item (a gain).
 - **Fails together with:** none named.
 - **Early sign:** The financing act as passed.
@@ -190,7 +190,7 @@ Rows that share a cause. The sum is the sized rows added up; it leaves out any i
 
 - **Kind:** prices and interest.
 - **What rests on it:** S15; REV-C1; indexed benefits.
-- **Size:** not sized yet. The dropped price-rise row (fair-financing/review-milestone.md B-1), to be restored; the estimation-bias audit.
+- **Size:** not sized yet. The dropped price-rise row (fair-financing/review-milestone.md B-1), to be restored; the estimation-bias audit. The VAT's part is booked since R07-R17 stage 2 batch 3 (C5: S20 and S21, net $33.4B in FY2040; Social Security's share not yet in the 75-year test); the carbon fee's part is not sized.
 - **For households:** A one-time step in prices; indexed benefits follow, wages may lag.
 - **Fails together with:** RSK-07, RSK-10.
 - **Early sign:** CPI in the months each one starts.
