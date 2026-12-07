@@ -232,10 +232,11 @@ def build_case(name,f,b,m,u,alternative=False,stress=False,rate_shift=0,broad_ra
     # consolidated outlays; its Social Security share (the cost-of-living adjustment) also reaches the trust funds'
     # projection here, as HX-SS's does, so the 75-year test sees it. Persistent, as booked: S20's dollars to FY2056,
     # then held at FY2056's share of payroll. Not added to ss_paths, which would count the outlay twice.
-    # Hold-harmless (Espen, December 7; milestone review B-1, option 1): the general fund transfers the same dollars to
+    # Hold-harmless (DEC-2026-12-07-01; milestone review B-1, option 1): the general fund transfers the same dollars to
     # OASDI each year, so the trust funds' income rises with the cost and the 75-year balance does not move. The general
-    # fund's view already carries all of S20 (it is not in ss_paths), so the transfer changes no general-fund or
-    # consolidated figure; it is intragovernmental.
+    # fund's view already carries all of S20 (it is not in ss_paths), so booked (consolidated) debt and the general fund's
+    # own balance do not move; Social Security's surplus does, by the transfer, so the what-if without the trust funds'
+    # surpluses (whole-federal-budget.md) rises: the general fund now pays this cost.
     s20=next((p for i,_,_,p in settlement_paths() if i=='S20'),None) if settlement else None
     def s20_ss(y):
         if s20 is None or y<2026: return (0,0)

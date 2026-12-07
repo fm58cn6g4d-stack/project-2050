@@ -4,8 +4,8 @@ Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"
 
 ## 0.20.0 (2026-12-07)
 
-Espen's December 7 answer on the VAT's price step (milestone review B-1, option 1; R07-R17 stage 2, the batch 3 follow-up).
-- **Code (recovery budget):** a general-fund transfer holds Social Security harmless for settlement item S20's Social Security share: `run_ss()` gets income equal to that cost each year (`s20_hold_harmless`). The general fund's view already carries all of S20, so no general-fund or consolidated figure moves; the transfer is intragovernmental.
+Espen's December 7 answer on the VAT's price step (`DEC-2026-12-07-01`) (milestone review B-1, option 1; R07-R17 stage 2, the batch 3 follow-up).
+- **Code (recovery budget):** a general-fund transfer holds Social Security harmless for settlement item S20's Social Security share: `run_ss()` gets income equal to that cost each year (`s20_hold_harmless`). The general fund's view already carries all of S20, so booked (consolidated) debt and the general fund's own balance do not move; the transfer is intragovernmental. Social Security's surplus grows by the transfer, so the what-if without the trust funds' surpluses rises: 123.6% of GDP in FY2040 (was 122.7%) and 132.9% in FY2056 (was 129.2%).
 - **Results:** the 75-year balance +0.24% of taxable payroll (was −0.16%), a pass again. Debt unchanged (117.6% of GDP in FY2040, 116.6% in FY2056). A results change, so a minor version.
 
 ## 0.19.0 (2026-12-06)
