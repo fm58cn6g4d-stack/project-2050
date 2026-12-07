@@ -2,6 +2,14 @@
 
 Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"), newest first. Status: current.
 
+## 0.19.0 (2026-12-06)
+
+The estimation-bias audit's C3, C4, C5 and C7 (`DEC-2026-12-05-05`; re-estimates booked in R07-R17 stage 2, batch 3; `dossiers/foundations/fair-financing/notes/b3-corrections.md`).
+- **Code:** `growth_index` (the engine and `provisions.py`) takes two new keys: `a>b`, index a through FY2040 and b after it; and `lower(a;b)`, each year's growth the lower of a's and b's (a cap).
+- **Inputs:** C3, the flat-rate revenue rows (HCU, HCH, HS2, HS3, H1a, H1b, G11, G6) grow with GDP after FY2040 (`rev_individual>gdp`). C4, HLT-7's components grow at the lower of CBO's Medicare growth and GDP + 1 after FY2040. C5, settlement items S20 (the VAT's price step on indexed outlays, $120B in FY2040) and S21 (the 25% offset S15 is net of going away, $87B). C7, FAM-1's benefit at the outside score ($1.65T, was $1.85T over FY2030-39), FAM-1.11's ended credit for other dependents (−$59B) and FAM-1E's FY2029 cash on the same envelope ($189.6B, was $201.4B).
+- **Code (recovery budget):** settlement item S20's Social Security share reaches `run_ss()` (the 75-year test), not the consolidated lines, which already carry it.
+- **Results:** the booked plan's FY2040 deficit $2,432.1B (4.49% of GDP; was $2,436.0B); debt held by the public 117.6% of GDP in FY2040 (was 118.0%) and 116.6% in FY2056 (was 118.6%); the 75-year balance −0.16% of taxable payroll (was +0.25%), a fail. A results change, so a minor version.
+
 ## 0.18.0 (2026-12-06)
 
 M1 A, the official scorers' method (`DEC-2026-12-05-15`; R07-R17 stage 2, batch 2): two revenue rows move to JCT's scores carried to FY2030-39 on CBO's current-law corporate base (`dossiers/foundations/fair-financing/notes/m1a-official-scores.md`). No code or interface change.

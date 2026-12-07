@@ -114,6 +114,7 @@ def what_ifs(wfb, audit_csv=None):
     A = audit(audit_csv)
     line = lambda pre: next(v for k, v in A.items() if k.startswith(pre))
     s15, s16, s05 = line("Settlement S15:"), line("Settlement S16:"), line("Settlement S05:")
+    s20, s21 = line("Settlement S20:"), line("Settlement S21:")   # C5, the VAT's price step: it goes with the VAT
     hx, hex_ = A["HX"], A["HEX"]
     k = half_passthrough_ratio()
     health = {y: -2 * component("HLT-7", "states-payment").get(y, 0.0) for y in YB}          # receipts, positive
@@ -124,9 +125,10 @@ def what_ifs(wfb, audit_csv=None):
     r1 = lambda d: [round(d.get(y, 0.0), 3) for y in YB]
     cases = [
         dict(id="vat", label="The VAT fails",
-             what="The 2.88% VAT from FY2035 (settlement S15) is never enacted, and neither is its rebate (S16).",
-             basis="DEC-2026-12-03-05; the booked lines Settlement S15 and S16 in the recovery audit (case mixed)",
-             rev=r1({y: -s15[y][0] for y in YB}), out=r1({y: -s16[y][1] for y in YB})),
+             what="The 2.88% VAT from FY2035 (settlement S15) is never enacted, and neither is its rebate (S16) nor "
+                  "its price step (S20, S21: no price rise lifts indexed benefits, and the offset stays).",
+             basis="DEC-2026-12-03-05; the booked lines Settlement S15, S16, S20 and S21 in the recovery audit (case mixed)",
+             rev=r1({y: -s15[y][0] - s21[y][0] for y in YB}), out=r1({y: -s16[y][1] - s20[y][1] for y in YB})),
         dict(id="passthrough", label="Employers pass through only half the health savings",
              what="Half of the premiums employers stop paying reaches workers as taxable pay, instead of all of it "
                   "(CBO's convention, which the booking uses). Income and payroll tax on the other half is lost.",
@@ -260,18 +262,11 @@ def _p4_module():
         spec.loader.exec_module(m)
     finally:
         sys.argv = argv
-    # The audit's corrections that are now booked leave the memo's starting point, so the page does not count them twice:
-    # C1 and C2, M1 A (DEC-2026-12-05-15), booked in R07-R17 stage 2's batch 2 and so already in the booked path.
-    m.CORRECTIONS = {k: v for k, v in m.CORRECTIONS.items() if k not in BOOKED_CORRECTIONS}
-    m.CORR = m.scaled(sum(m.CORRECTIONS.values(), []), m.SCALE)
-    m.CORR_NET = m.scaled(sum((v for k, v in m.CORRECTIONS.items() if k != "C4"), []), m.SCALE) + m.C4_NET
-    top = m.LEVERS["SURMOVE"] + m.LEVERS["SUR3"] + m.LEVERS["G11L"]
-    m.BASE_GROSS = m.UNBOOKED + m.CORR + top
-    m.BASE = m.UNBOOKED + m.CORR_NET + top
+    # The audit's corrections already booked leave the memo's starting point there (its BOOKED_CORRECTIONS), so the
+    # page does not count them twice.
     return m
 
 
-BOOKED_CORRECTIONS = ("C1", "C2")   # the audit's corrections booked so far (M1 A, DEC-2026-12-05-15)
 
 
 def p4_data():
@@ -336,7 +331,7 @@ def p4_data():
         "source": "memo R07-R17-P4-trims and its pricing script (quick estimates, not model runs)",
         "unbooked": series(P.UNBOOKED),
         "corr": series(P.scaled(sum((v for k, v in P.CORRECTIONS.items() if k != "C4"), []), P.SCALE)),
-        "c4": series(P.scaled(P.CORRECTIONS["C4"], P.SCALE)),
+        "c4": series(P.scaled(P.CORRECTIONS.get("C4", []), P.SCALE)),   # empty once C4 is booked (batch 3)
         "top": [{"id": k, "label": lab, "s": series(P.LEVERS[k])} for k, lab in (
             ("SURMOVE", "The AGI surtax from FY2037, not FY2040"), ("SUR3", "A third surtax point from FY2037"),
             ("G11L", "The G11 band ($10-50M)"))],

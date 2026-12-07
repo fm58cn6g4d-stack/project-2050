@@ -17,12 +17,12 @@ It answers three questions the ten-year ledger cannot:
 ## Bottom line
 
 - **The current-law baseline is the dominant fact.** On CBO's February 2026 path, adjusted for the FY2026 actual and the tariff ruling, debt held by the public rises from 101.6% of GDP in 2026 to 130.3% in 2039 and 180.2% in 2056. Net interest rises from 3.4% to 7.1% of GDP. Holding debt at its 2029 ratio through 2056 would take a permanent improvement of about **2.48% of GDP a year from 2030**, roughly $1.12T a year at 2035's GDP (the fiscal gap).
-- **The decided program (scenario DEC) falls short of D4's maturity test.** The general fund runs a primary deficit of 1.76% of GDP in 2040 (about $956B), and 2.01% in its worst year to 2056; permanent programs need that much more permanent revenue or less permanent cost. The other D4 tests are below.
-- Over 2030-39 the general fund runs a primary deficit of $4.99T, mostly the time-limited lines the investment envelope holds ($1.30T of borrowing readings and CAP-7S's rebuild surge, of $1.6T of room) plus later-Congress rows.
-- **Total debt does not stay below the real baseline.** It is 129.5% of GDP in 2039 and 196.0% in 2056, against the baseline's 130.3% and 180.2%: -5.5, 4.0 and 15.7 points above it in 2035, 2045 and 2056. Net interest is 7.74% of GDP in 2056 against the baseline's 7.14%. Under the decided fiscal rule each dossier reports its cost and the financing settlement balances the plan (DEC-2026-11-10-05); this is the running plan-wide total, not a verdict on any one dossier.
-- **The structural gap remains, and is reported, not required.** The program narrows the fiscal gap from 2.48% to 3.02% of GDP. Bending the total path down (peak by the mid-2030s, falling through the 2040s) would take a sustainability layer of about 2% of GDP (Decision Brief 2). Under the decided rule that is a separate track (health cost growth, SS-5, further revenue), not a condition on the program.
-- **Filling the rest of the envelope is affordable.** New time-limited investments using the remaining ~$0.30T of room, with no return counted, add about 0.8 points to 2056 debt and take the ten-year general-fund deficit to $5.29T.
-- **Interest rates are the biggest risk to every path.** One point higher on every rate from 2030, reaching existing debt as it rolls over, takes the baseline to 217.4% of GDP in 2056 and the decided program to 233.8%. CBO-style dynamic feedback (about −$0.56T in the window) costs about 2.5 points by 2056 and would turn the 2040 balance to 1.87% of GDP; D4 counts no dynamic revenue, but the cushion is thin against it.
+- **The decided program (scenario DEC) falls short of D4's maturity test.** The general fund runs a primary deficit of 1.71% of GDP in 2040 (about $926B), and 1.91% in its worst year to 2056; permanent programs need that much more permanent revenue or less permanent cost. The other D4 tests are below.
+- Over 2030-39 the general fund runs a primary deficit of $4.74T, mostly the time-limited lines the investment envelope holds ($1.30T of borrowing readings and CAP-7S's rebuild surge, of $1.6T of room) plus later-Congress rows.
+- **Total debt does not stay below the real baseline.** It is 128.9% of GDP in 2039 and 192.6% in 2056, against the baseline's 130.3% and 180.2%: -5.9, 2.6 and 12.4 points above it in 2035, 2045 and 2056. Net interest is 7.61% of GDP in 2056 against the baseline's 7.14%. Under the decided fiscal rule each dossier reports its cost and the financing settlement balances the plan (DEC-2026-11-10-05); this is the running plan-wide total, not a verdict on any one dossier.
+- **The structural gap remains, and is reported, not required.** The program narrows the fiscal gap from 2.48% to 2.90% of GDP. Bending the total path down (peak by the mid-2030s, falling through the 2040s) would take a sustainability layer of about 2% of GDP (Decision Brief 2). Under the decided rule that is a separate track (health cost growth, SS-5, further revenue), not a condition on the program.
+- **Filling the rest of the envelope is affordable.** New time-limited investments using the remaining ~$0.30T of room, with no return counted, add about 0.8 points to 2056 debt and take the ten-year general-fund deficit to $5.03T.
+- **Interest rates are the biggest risk to every path.** One point higher on every rate from 2030, reaching existing debt as it rolls over, takes the baseline to 217.4% of GDP in 2056 and the decided program to 230.1%. CBO-style dynamic feedback (about −$0.56T in the window) costs about 2.5 points by 2056 and would turn the 2040 balance to 1.81% of GDP; D4 counts no dynamic revenue, but the cushion is thin against it.
 
 ## History: the federal budget since 1962 (% of GDP, decade averages; debt at decade end)
 
@@ -70,17 +70,17 @@ All program scenarios include every program row (with MOV-31 and DEM-3, which th
 | ID | Scenario | GF 10-yr primary ($T) | Unified 10-yr with interest ($T) | Debt % 2034 | Debt % 2039 | Debt % 2045 | Debt % 2056 | Net interest % 2056 | Fiscal gap (% GDP, hold 2029 ratio) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | BASE | Current-law baseline (CBO Feb 2026, adjusted) | — | — | 118.6 | 130.3 | 145.8 | 180.2 | 7.1 | 2.48 |
-| GROSS | Program spending with the top-end base only (no new options) | 8.21 | 3.50 | 116.3 | 137.0 | 161.8 | 217.6 | 8.6 | 3.75 |
-| PB | Package B (C18, C35, C19b, C20) | 6.60 | 1.55 | 114.3 | 133.2 | 155.9 | 207.1 | 8.2 | 3.40 |
-| PB+S | Package B + sprint package (C38) | 5.71 | 0.48 | 113.3 | 131.2 | 152.5 | 200.9 | 7.9 | 3.19 |
-| DEC | Decided: Package B + sprint + TS12, HP1, HP3 (C39-C41) + REV-SC1 (C43); none of Decision Brief 2's trims; the adopted capacity and AI trims (CAPACITY_TRIMS) in | 4.99 | -0.39 | 112.5 | 129.5 | 149.8 | 196.0 | 7.7 | 3.02 |
-| DEC+ENV | Decided, plus new time-limited investments filling the D4-B envelope room left after the borrowing readings and CAP-7S | 5.29 | -0.02 | 112.9 | 130.3 | 150.5 | 196.8 | 7.8 | 3.04 |
-| DEC-DYN | Decided, with CBO-style dynamic feedback (the ledger's dynamic rows: about -$0.26T over FY2030-39, a net revenue loss) | 5.25 | -0.10 | 112.6 | 130.1 | 151.0 | 198.4 | 7.8 | 3.10 |
-| DEC-R1 | Decided, with interest rates 1 point higher from 2030, phased in as debt rolls over | 4.99 | -0.58 | 115.2 | 137.3 | 165.7 | 233.8 | 11.4 | 3.77 |
+| GROSS | Program spending with the top-end base only (no new options) | 7.95 | 3.18 | 116.0 | 136.4 | 160.4 | 214.2 | 8.5 | 3.64 |
+| PB | Package B (C18, C35, C19b, C20) | 6.35 | 1.23 | 114.0 | 132.6 | 154.5 | 203.7 | 8.0 | 3.28 |
+| PB+S | Package B + sprint package (C38) | 5.46 | 0.16 | 113.0 | 130.6 | 151.1 | 197.6 | 7.8 | 3.07 |
+| DEC | Decided: Package B + sprint + TS12, HP1, HP3 (C39-C41) + REV-SC1 (C43); none of Decision Brief 2's trims; the adopted capacity and AI trims (CAPACITY_TRIMS) in | 4.74 | -0.71 | 112.2 | 128.9 | 148.3 | 192.6 | 7.6 | 2.90 |
+| DEC+ENV | Decided, plus new time-limited investments filling the D4-B envelope room left after the borrowing readings and CAP-7S | 5.03 | -0.33 | 112.6 | 129.7 | 149.1 | 193.4 | 7.6 | 2.93 |
+| DEC-DYN | Decided, with CBO-style dynamic feedback (the ledger's dynamic rows: about -$0.26T over FY2030-39, a net revenue loss) | 5.00 | -0.41 | 112.3 | 129.5 | 149.6 | 195.1 | 7.7 | 2.99 |
+| DEC-R1 | Decided, with interest rates 1 point higher from 2030, phased in as debt rolls over | 4.74 | -0.91 | 114.8 | 136.6 | 164.2 | 230.1 | 11.2 | 3.66 |
 | BASE-R1 | Baseline with interest rates 1 point higher from 2030, phased in as debt rolls over | — | — | 121.4 | 138.4 | 162.0 | 217.4 | 10.6 | 3.28 |
-| DEC+TRIMS | Decided plus the five trims declined in Decision Brief 2 (reference only) | 4.30 | -1.22 | 111.7 | 127.9 | 147.6 | 192.7 | 7.6 | 2.91 |
-| DEC-CAUT | Decided, at the cautious end: every bill at its ledger high cost and every base revenue row at its low yield (disclosure, not a test) | 20.31 | 17.40 | 123.1 | 163.6 | 214.4 | 323.5 | 12.7 | 7.36 |
-| DEC+FY29 | Decided, with the priced FY2029 line on the debt path (disclosure; FY2029 rows still unpriced are listed) | 4.99 | -0.36 | 112.7 | 129.8 | 150.0 | 196.2 | 7.8 | 3.02 |
+| DEC+TRIMS | Decided plus the five trims declined in Decision Brief 2 (reference only) | 4.05 | -1.53 | 111.4 | 127.3 | 146.2 | 189.3 | 7.5 | 2.79 |
+| DEC-CAUT | Decided, at the cautious end: every bill at its ledger high cost and every base revenue row at its low yield (disclosure, not a test) | 20.26 | 17.34 | 123.1 | 163.5 | 213.5 | 320.2 | 12.6 | 7.25 |
+| DEC+FY29 | Decided, with the priced FY2029 line on the debt path (disclosure; FY2029 rows still unpriced are listed) | 4.73 | -0.68 | 112.4 | 129.1 | 148.6 | 192.8 | 7.6 | 2.90 |
 
 "GF" is the general fund (what D4's pay-for rule governs). "Unified" adds the dedicated channels, mainly SS-1's surplus; it is what moves debt held by the public. Negative numbers reduce deficits.
 
@@ -88,23 +88,23 @@ All program scenarios include every program row (with MOV-31 and DEM-3, which th
 
 | FY | GF primary $B | GF primary % GDP | GF-attributable debt % GDP | Unified primary $B | Program interest $B | Program debt % GDP | Total deficit % GDP | Total debt % GDP | Baseline debt % GDP |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2030 | -105 | -0.28 | -0.29 | -508 | -10 | -1.39 | 4.7 | 108.1 | 109.5 |
-| 2031 | -180 | -0.46 | -0.76 | -600 | -32 | -2.96 | 4.5 | 108.5 | 111.5 |
-| 2032 | -43 | -0.11 | -0.87 | -479 | -54 | -4.18 | 5.0 | 109.4 | 113.6 |
-| 2033 | 45 | 0.11 | -0.76 | -407 | -73 | -5.17 | 5.7 | 111.0 | 116.2 |
-| 2034 | 68 | 0.16 | -0.60 | -401 | -92 | -6.12 | 5.6 | 112.5 | 118.6 |
-| 2035 | 770 | 1.71 | 1.14 | 284 | -99 | -5.49 | 6.8 | 115.1 | 120.5 |
-| 2036 | 1,079 | 2.31 | 3.50 | 574 | -86 | -4.24 | 8.0 | 118.7 | 123.0 |
-| 2037 | 1,111 | 2.29 | 5.85 | 588 | -68 | -3.02 | 8.0 | 122.3 | 125.4 |
-| 2038 | 1,136 | 2.26 | 8.17 | 593 | -47 | -1.82 | 8.2 | 126.0 | 127.8 |
-| 2039 | 1,114 | 2.13 | 10.37 | 551 | -26 | -0.75 | 8.2 | 129.5 | 130.3 |
-| 2040 | 956 | 1.76 | 12.20 | 380 | -8 | -0.04 | 7.9 | 132.7 | 132.7 |
-| 2042 | 1,050 | 1.80 | 15.94 | 449 | 26 | 1.51 | 8.3 | 139.3 | 137.8 |
-| 2045 | 1,185 | 1.82 | 21.71 | 543 | 93 | 4.02 | 8.8 | 149.8 | 145.8 |
-| 2048 | 1,315 | 1.82 | 27.62 | 633 | 182 | 6.72 | 9.3 | 161.1 | 154.4 |
-| 2050 | 1,434 | 1.85 | 31.68 | 725 | 254 | 8.67 | 9.8 | 169.1 | 160.5 |
-| 2053 | 1,672 | 1.94 | 38.15 | 919 | 395 | 11.98 | 10.5 | 182.1 | 170.1 |
-| 2056 | 1,925 | 2.01 | 44.99 | 1,126 | 580 | 15.72 | 11.2 | 196.0 | 180.2 |
+| 2030 | -123 | -0.33 | -0.33 | -526 | -10 | -1.43 | 4.7 | 108.0 | 109.5 |
+| 2031 | -205 | -0.53 | -0.87 | -624 | -33 | -3.08 | 4.4 | 108.4 | 111.5 |
+| 2032 | -68 | -0.17 | -1.05 | -504 | -56 | -4.35 | 4.9 | 109.2 | 113.6 |
+| 2033 | 19 | 0.05 | -1.00 | -433 | -76 | -5.41 | 5.7 | 110.8 | 116.2 |
+| 2034 | 41 | 0.10 | -0.90 | -428 | -97 | -6.42 | 5.5 | 112.2 | 118.6 |
+| 2035 | 744 | 1.65 | 0.78 | 257 | -104 | -5.85 | 6.8 | 114.7 | 120.5 |
+| 2036 | 1,052 | 2.25 | 3.08 | 547 | -93 | -4.67 | 7.9 | 118.3 | 123.0 |
+| 2037 | 1,083 | 2.23 | 5.37 | 560 | -77 | -3.50 | 8.0 | 121.9 | 125.4 |
+| 2038 | 1,107 | 2.20 | 7.63 | 564 | -57 | -2.36 | 8.1 | 125.4 | 127.8 |
+| 2039 | 1,085 | 2.08 | 9.77 | 521 | -38 | -1.35 | 8.1 | 128.9 | 130.3 |
+| 2040 | 926 | 1.71 | 11.54 | 350 | -22 | -0.70 | 7.8 | 132.0 | 132.7 |
+| 2042 | 974 | 1.67 | 15.05 | 373 | 7 | 0.61 | 8.1 | 138.4 | 137.8 |
+| 2045 | 1,066 | 1.64 | 20.28 | 425 | 59 | 2.60 | 8.6 | 148.3 | 145.8 |
+| 2048 | 1,179 | 1.63 | 25.60 | 497 | 126 | 4.70 | 9.1 | 159.1 | 154.4 |
+| 2050 | 1,297 | 1.67 | 29.26 | 587 | 182 | 6.25 | 9.5 | 166.7 | 160.5 |
+| 2053 | 1,550 | 1.80 | 35.22 | 797 | 296 | 9.05 | 10.2 | 179.2 | 170.1 |
+| 2056 | 1,824 | 1.91 | 41.64 | 1,026 | 454 | 12.37 | 11.0 | 192.6 | 180.2 |
 
 The general fund's 2030-35 deficits are mostly CAP-7S's rebuild surge and Moving America's capital lines, which the envelope holds; from 2040 the general fund runs a surplus. "GF-attributable debt" is reported for information: under the decided rule it is not a guardrail.
 
@@ -112,31 +112,31 @@ The general fund's 2030-35 deficits are mostly CAP-7S's rebuild surge and Moving
 
 | Test | PB+S | DEC (decided) | DEC+ENV | DEC+TRIMS (reference) | DEC-CAUT (cautious end, disclosure) | DEC-R1 (rates +1 point, disclosure) |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1. Paid for at maturity: GF balance in FY2040, % of GDP (≤ 0 passes) | 1.93 | 1.76 | 1.76 | 1.68 | 6.48 | 1.76 |
-| … worst year 2040-56 (≤ 0 passes) | 2.19 (fails) | 2.01 (fails) | 2.01 (fails) | 1.93 (fails) | 7.22 (would not pass) | 2.01 (would not pass) |
-| … FY2039, gross of time-limited lines (information) | 2.30 | 2.13 | 2.15 | 1.97 | 6.87 | 2.13 |
+| 1. Paid for at maturity: GF balance in FY2040, % of GDP (≤ 0 passes) | 1.88 | 1.71 | 1.71 | 1.62 | 6.47 | 1.71 |
+| … worst year 2040-56 (≤ 0 passes) | 2.08 (fails) | 1.91 (fails) | 1.91 (fails) | 1.82 (fails) | 7.05 (would not pass) | 1.91 (would not pass) |
+| … FY2039, gross of time-limited lines (information) | 2.24 | 2.08 | 2.09 | 1.91 | 6.86 | 2.08 |
 | 2. Investment envelope: room 2030-39 / held by accepted borrowing lines / left ($T) | 1.60 / 1.30 / 0.30 | 1.60 / 1.30 / 0.30 | 1.60 / 1.30 / 0.30 | 1.60 / 1.30 / 0.30 | 1.60 / 1.30 / 0.30 | 1.60 / 1.30 / 0.30 |
 | 3a. Total debt below the real baseline every year 2030-56 | fails | fails | fails | fails | would not pass | would not pass |
-| 3b. Points below the baseline: 2035 / 2045 / 2056 (widening passes) | 4.5 / -6.8 / -20.7 (fails) | 5.5 / -4.0 / -15.7 (fails) | 4.9 / -4.8 / -16.5 (fails) | 6.4 / -1.9 / -12.4 (fails) | -9.3 / -68.6 / -143.2 (would not pass) | 5.7 / -3.7 / -16.4 (would not pass) |
-| 3c. Net interest % of GDP vs baseline: 2035 / 2045 / 2056 | 4.39 / 5.96 / 7.94 vs 4.58 / 5.71 / 7.14 (fails) | 4.36 / 5.85 / 7.74 vs 4.58 / 5.71 / 7.14 (fails) | 4.38 / 5.88 / 7.77 vs 4.58 / 5.71 / 7.14 (fails) | 4.33 / 5.77 / 7.61 vs 4.58 / 5.71 / 7.14 (fails) | 4.84 / 8.32 / 12.75 vs 4.58 / 5.71 / 7.14 (would not pass) | 5.32 / 7.90 / 11.35 vs 5.60 / 7.73 / 10.57 (would not pass) |
-| Ten-year GF primary deficit, $T (information; D4-A's old test) | 5.71 | 4.99 | 5.29 | 4.30 | 20.31 | 4.99 |
-| GF-attributable debt, % of GDP: 2039 / 2045 / 2056 (information) | 12.0 / 24.4 / 49.9 | 10.4 / 21.7 / 45.0 | 11.1 / 22.4 / 45.8 | 8.8 / 19.5 / 41.7 | 44.5 / 86.3 / 172.5 | 10.6 / 22.9 / 50.1 |
+| 3b. Points below the baseline: 2035 / 2045 / 2056 (widening passes) | 4.9 / -5.3 / -17.3 (fails) | 5.9 / -2.6 / -12.4 (fails) | 5.3 / -3.3 / -13.2 (fails) | 6.8 / -0.4 / -9.1 (fails) | -9.3 / -67.7 / -140.0 (would not pass) | 6.1 / -2.2 / -12.7 (would not pass) |
+| 3c. Net interest % of GDP vs baseline: 2035 / 2045 / 2056 | 4.38 / 5.91 / 7.80 vs 4.58 / 5.71 / 7.14 (fails) | 4.35 / 5.80 / 7.61 vs 4.58 / 5.71 / 7.14 (fails) | 4.37 / 5.83 / 7.64 vs 4.58 / 5.71 / 7.14 (fails) | 4.32 / 5.72 / 7.48 vs 4.58 / 5.71 / 7.14 (fails) | 4.84 / 8.29 / 12.62 vs 4.58 / 5.71 / 7.14 (would not pass) | 5.30 / 7.83 / 11.17 vs 5.60 / 7.73 / 10.57 (would not pass) |
+| Ten-year GF primary deficit, $T (information; D4-A's old test) | 5.46 | 4.74 | 5.03 | 4.05 | 20.26 | 4.74 |
+| GF-attributable debt, % of GDP: 2039 / 2045 / 2056 (information) | 11.4 / 23.0 / 46.6 | 9.8 / 20.3 / 41.6 | 10.5 / 21.0 / 42.4 | 8.2 / 18.1 / 38.4 | 44.3 / 85.4 / 169.3 | 9.9 / 21.4 / 46.4 |
 
 Reading the tests:
 - **CLI-7C contingent exposure:** $75–150B, disclosed and unscored in every D4 scenario; expected net cost is scored separately. Post-2050 climate flows use a constant-real-2050 extension, not an emissions forecast.
 - **Decided rule (Oct 20).** Permanent programs are paid for at maturity, tested in FY2040 (FY2039 net of time-limited lines) and every later year. Time-limited investments may be borrowed for inside an envelope of 0.5% of GDP to 2034, tapering to zero by 2040, which holds the borrowing readings (C21, C30-C32, C37) and CAP-7S's rebuild surge (C42); unused room does not carry forward, and the envelope is available only while test 1 passes. Guardrails are measured against the real (CBO, adjusted) baseline, not the program's own debt. Judgment Fund-backed contracts are counted (CLI-9 at full cost when obligated; AAJA damages as a disclosed contingent-liability line). No dynamic revenue is counted.
 - "Social-insurance funds whole on 75 years" is tested in legacy/index/dedicated-funds.md, not here (on SSA's 2026 scores the D8 baseline closes about 76% of the 75-year gap and SS-5 brings it to about 96%).
 - The fiscal gap (scenario table) is the reported sustainability track.
-- **Disclosed beside the tests, not tests** (budget choices 2, 4 and 5; DEC-2026-11-08-04, -06 and -07). *DEC-CAUT* is the cautious end: every bill at its ledger high cost and every base revenue row at its low yield, each on its own profile (options, climate rows and the dynamic table have no ledger range and stay central). It adds $15.32T to the ten-year unified primary deficit. *DEC-R1* is the one-point interest stress, phased in as debt rolls over. The midpoints at CBO's rates decide; these two columns show how far the readings move. The general-fund rows (GF balance and GF-attributable debt) are the reading without Social Security beside the unified guardrails.
+- **Disclosed beside the tests, not tests** (budget choices 2, 4 and 5; DEC-2026-11-08-04, -06 and -07). *DEC-CAUT* is the cautious end: every bill at its ledger high cost and every base revenue row at its low yield, each on its own profile (options, climate rows and the dynamic table have no ledger range and stay central). It adds $15.53T to the ten-year unified primary deficit. *DEC-R1* is the one-point interest stress, phased in as debt rolls over. The midpoints at CBO's rates decide; these two columns show how far the readings move. The general-fund rows (GF balance and GF-attributable debt) are the reading without Social Security beside the unified guardrails.
 
 ## FY2029, disclosed (budget choice 3)
 
-Plan totals and the D4 tests keep FY2030-39 (DEC-2026-11-08-05). FY2029 is priced as a separate line, read on the debt path as scenario DEC+FY29 (models/data/inputs/fiscal-fy2029.csv, ASM-FY2029-LINE). Priced: CAP-7S $5.0B, HLT-1E $75.5B, FAM-1E $201.4B, G31P $-200.9B, APP-29 $5.6B. Unpriced, not zero: MOV-29; the file says why for each.
+Plan totals and the D4 tests keep FY2030-39 (DEC-2026-11-08-05). FY2029 is priced as a separate line, read on the debt path as scenario DEC+FY29 (models/data/inputs/fiscal-fy2029.csv, ASM-FY2029-LINE). Priced: CAP-7S $5.0B, HLT-1E $75.5B, FAM-1E $189.6B, G31P $-200.9B, APP-29 $5.6B. Unpriced, not zero: MOV-29; the file says why for each.
 
 | | FY2029 | FY2030 | FY2039 | FY2056 |
 | --- | --- | --- | --- | --- |
-| Program primary deficit, DEC+FY29 less DEC ($B) | 86.6 | -5.0 | 0.0 | 0.0 |
-| Program debt, DEC+FY29 less DEC ($B) | 88.3 | 86.6 | 122.8 | 244.9 |
+| Program primary deficit, DEC+FY29 less DEC ($B) | 74.8 | -5.0 | 0.0 | 0.0 |
+| Program debt, DEC+FY29 less DEC ($B) | 76.3 | 74.1 | 105.1 | 209.5 |
 
 Each bill's score over its own CBO window (R1 under the FY2029 resolution is FY2029-38) is in models/tools/budget/provisions.md, from the same annual series.
 
@@ -144,15 +144,15 @@ Each bill's score over its own CBO window (R1 under the FY2029 resolution is FY2
 
 | Category | 2026 | 2039 baseline | 2039 with program | 2056 baseline | 2056 with program |
 | --- | --- | --- | --- | --- | --- |
-| Individual income tax | 8.7 | 9.3 | 12.9 | 10.1 | 14.4 |
+| Individual income tax | 8.7 | 9.3 | 12.9 | 10.1 | 14.2 |
 | Payroll taxes | 5.8 | 5.7 | 8.5 | 5.7 | 8.6 |
 | Corporate income tax | 1.3 | 1.2 | 2.0 | 1.3 | 2.1 |
 | Customs (before the tariff adjustment) | 0.5 | 0.8 | 0.8 | 0.7 | 0.7 |
 | Excise, estate and other | 0.6 | 0.9 | 1.2 | 1.0 | 1.3 |
 | Social Security | 5.1 | 5.9 | 4.8 | 6.0 | 5.2 |
 | Medicare (net of premiums) | 3.3 | 4.5 | 4.5 | 5.5 | 5.5 |
-| Medicaid, CHIP and marketplace subsidies | 2.6 | 2.5 | 10.0 | 2.6 | 11.3 |
-| Other mandatory (incl. CTC, child care, income security) | 2.9 | 2.5 | 4.3 | 2.3 | 3.7 |
+| Medicaid, CHIP and marketplace subsidies | 2.6 | 2.5 | 10.0 | 2.6 | 11.1 |
+| Other mandatory (incl. CTC, child care, income security) | 2.9 | 2.5 | 4.3 | 2.3 | 3.6 |
 | Defense discretionary | 2.7 | 2.3 | 2.3 | 2.3 | 2.3 |
 | Nondefense discretionary | 3.1 | 2.4 | 2.6 | 2.4 | 2.6 |
 
@@ -169,12 +169,12 @@ General-fund basis for most rows. SS-1 is shown on its unified basis. % of GDP i
 | HLT-2 | spending | out_medicare_net | 0.399 | 0.000 | 0.000 | 0.000 | Upgrades and no disability wait for today's Medicare enrollees, calendar 2031-34, on fiscal years (fiscal-years.csv); the plan covers them from the 2035 endpoint |
 | HLT-4 | spending | out_health_other | 0.414 | 0.039 | 0.040 | 0.041 | Components in fiscal-components.csv: the safety-net items on this legacy profile; children's continuous coverage and Medicaid dental retired from their waves (care review F-4 item 2); the legacy long-term care part retired and the bridge, the floor in Medicaid 2030-34, training and supply, the small items and the territories' bridge on the care path (care parts B-D booking, dossiers/care/6bcd-cost.md part 5) |
 | HLT-6 | spending | out_medicare_net | -0.328 | 0.000 | 0.000 | 0.000 | Advantage fix at MedPAC's lower estimate, calendar 2030-34, on fiscal years (fiscal-years.csv); Advantage ends at the 2035 endpoint |
-| HLT-7 | spending | out_health_other | 18.938 | 6.513 | 7.002 | 7.540 | Components in fiscal-components.csv: the plan's spending line on the dossier's fiscal-year path, the hospital transition fund and the territories (care fix step 5, 6-cost.md part 5) |
+| HLT-7 | spending | out_health_other | 18.938 | 6.513 | 6.811 | 7.290 | Components in fiscal-components.csv: the plan's spending line on the dossier's fiscal-year path, the hospital transition fund and the territories (care fix step 5, 6-cost.md part 5) |
 | HLT-8 | spending | out_disc_nondefense | 0.004 | 0.001 | 0.001 | 0.001 | USDA rural health grants, $200-500M a year, subject to appropriation (HLT-8.01) |
 | HLT-9 | spending | out_health_other | 1.697 | 0.810 | 0.887 | 0.979 | Components in fiscal-components.csv: the long-term care title of the Medicare for All Act from January 1, 2035, gross, with the states' payment as offsetting receipts (care parts B-D booking, dossiers/care/6bcd-cost.md part 5) |
 | HLT-10 | spending | out_health_other | 0.210 | 0.098 | 0.108 | 0.119 | HLT-10.01: the care wage floor in the plan's rates from 2035, net of option 4's delay on new users' hours; year-by-year shape in fiscal-years.csv; perm fitted so FY2040 is the path's $53.9B (care parts B-D booking, dossiers/care/6bcd-cost.md part 5) |
 | HLT-11 | spending | out_health_other | 0.036 | 0.013 | 0.013 | 0.013 | HLT-11.01-11.05: RN around the clock and 0.55 RN hours from 2031, 3.48 total hours from 2035; year-by-year shape in fiscal-years.csv; perm fitted so FY2040 is the path's $6.9B (care parts B-D booking, dossiers/care/6bcd-cost.md part 5) |
-| FAM-1 | spending | out_other_mandatory | 1.947 | 0.413 | 0.379 | 0.331 | Components in fiscal-components.csv (secure floor booking, dossiers/secure-floor/6-cost.md part 6): the benefit on the CPI profile (CTC indexed to prices; child population roughly flat), delivery, offset protection and the territories on the dossier's fiscal-year path |
+| FAM-1 | spending | out_other_mandatory | 1.688 | 0.357 | 0.328 | 0.286 | Components in fiscal-components.csv (secure floor booking, dossiers/secure-floor/6-cost.md part 6): the benefit on the CPI profile (CTC indexed to prices; child population roughly flat), delivery, offset protection and the territories on the dossier's fiscal-year path |
 | FAM-1E | spending | out_other_mandatory | 0.013 | 0.000 | 0.000 | 0.000 | FAM-1's 2029 start (memo 8 A, DEC-2026-12-01-01): FY2030's carryover in fiscal-years.csv; FY2029 in fiscal-fy2029.csv |
 | FAM-2 | spending | out_other_mandatory | 1.484 | 0.444 | 0.448 | 0.448 | Components in fiscal-components.csv on the care path (care parts B-D booking, dossiers/care/6bcd-cost.md part 5): child care, pre-K, facilities, CCDF for school-age children, the territories, early educators' pay; after 2040 they track wages (GDP). Was a six-year GDP ramp |
 | INC-1 | spending | out_other_mandatory | 0.145 | 0.033 | 0.031 | 0.027 | The childless earned income credit (INC-1.01), paid from FY2031 on the dossier's fiscal-year path (fiscal-years.csv); perm fitted so FY2040 is the path's $17.8B, then prices (secure floor booking, dossiers/secure-floor/6-cost.md part 6) |
@@ -245,13 +245,13 @@ General-fund basis for most rows. SS-1 is shown on its unified basis. % of GDP i
 | RST-TANF | spending | out_other_mandatory | 0.044 | 0.012 | 0.012 | 0.011 | FY2024's real funding less CBO's baseline (fiscal-years.csv; restorations.py); perm fitted so FY2040 is the gap's, then prices (DEC-2026-12-01-18) |
 | RST-SSBG | spending | out_other_mandatory | 0.003 | 0.001 | 0.001 | 0.001 | FY2024's real funding less CBO's baseline (fiscal-years.csv; restorations.py); perm fitted so FY2040 is the gap's, then prices (DEC-2026-12-01-18) |
 | G1 | base revenue | rev_corporate | -1.020 | -0.228 | -0.234 | -0.241 |  |
-| H1a | base revenue | rev_individual | -0.256 | -0.111 | -0.114 | -0.120 | Health financing booking (DEC-2026-11-15-09 to -24): shape in fiscal-years.csv (the fold-in from the January 2035 endpoint, HCU and HEC from 2031, the streams from FY2030: DEC-2026-11-16-01 to -03); perm fitted so FY2040 is $60.0B, then the row's category (health_booking.py) |
-| H1b | base revenue | rev_individual | -0.500 | -0.115 | -0.119 | -0.126 |  |
+| H1a | base revenue | rev_individual | -0.256 | -0.111 | -0.111 | -0.111 | Health financing booking (DEC-2026-11-15-09 to -24): shape in fiscal-years.csv (the fold-in from the January 2035 endpoint, HCU and HEC from 2031, the streams from FY2030: DEC-2026-11-16-01 to -03); perm fitted so FY2040 is $60.0B, then the row's category (health_booking.py) |
+| H1b | base revenue | rev_individual | -0.500 | -0.115 | -0.116 | -0.116 |  |
 | HX | base revenue | rev_individual | -4.835 | -1.751 | -1.928 | -2.130 | Ending the employer tax exclusion as groups move (HLT-7.22); shape from the dossier's path (fiscal-years.csv); grows with premiums after 2039 (CBO's Medicare category, as C19b); perm fitted so FY2040 is the path's $966B after part 6's federal-coverage correction ($1,043B before) |
 | G3 | base revenue | rev_individual | -0.300 | -0.069 | -0.071 | -0.075 |  |
-| G11 | base revenue | rev_individual | -0.650 | -0.150 | -0.155 | -0.163 | Mark-to-market; the deemed-realization transition is front-loaded in scores, flattened here |
+| G11 | base revenue | rev_individual | -0.650 | -0.150 | -0.151 | -0.151 | Mark-to-market; the deemed-realization transition is front-loaded in scores, flattened here |
 | G5 | base revenue | rev_corporate | -0.270 | -0.060 | -0.062 | -0.064 |  |
-| G6 | base revenue | rev_individual | -0.700 | -0.168 | -0.174 | -0.183 |  |
+| G6 | base revenue | rev_individual | -0.700 | -0.168 | -0.169 | -0.169 |  |
 | G7 | base revenue | rev_corporate | -0.410 | -0.092 | -0.094 | -0.097 |  |
 | G8 | base revenue | rev_individual | -0.400 | -0.101 | -0.104 | -0.110 | Enforcement yield builds as staff are hired |
 | G9 | base revenue | rev_individual | -1.450 | -0.334 | -0.345 | -0.364 |  |
@@ -265,16 +265,16 @@ General-fund basis for most rows. SS-1 is shown on its unified basis. % of GDP i
 | C1T | base revenue | rev_individual | 0.000 | 0.000 | -0.061 | -0.061 | Nothing in FY2030-39; from FY2040 fiscal-after.csv, then GDP (DEC-2026-11-13-13; clean power booking) |
 | C3A | base revenue | rev_individual | -0.163 | -0.067 | -0.077 | -0.077 | The standard's payments: shape in fiscal-years.csv; perm fitted so FY2040 is the energy model's $41.4B, then GDP (clean power booking) |
 | CXA | base revenue | rev_individual | 0.040 | 0.016 | 0.019 | 0.019 | 24.4% offset on C3A: shape in fiscal-years.csv; perm as C3A (clean power booking) |
-| HCU | base revenue | rev_individual | -4.606 | -1.422 | -1.461 | -1.542 | Health financing booking (DEC-2026-11-15-09 to -24): shape in fiscal-years.csv (the fold-in from the January 2035 endpoint, HCU and HEC from 2031, the streams from FY2030: DEC-2026-11-16-01 to -03); perm fitted so FY2040 is $770.3B, then the row's category (health_booking.py) |
+| HCU | base revenue | rev_individual | -4.606 | -1.422 | -1.422 | -1.422 | Health financing booking (DEC-2026-11-15-09 to -24): shape in fiscal-years.csv (the fold-in from the January 2035 endpoint, HCU and HEC from 2031, the streams from FY2030: DEC-2026-11-16-01 to -03); perm fitted so FY2040 is $770.3B, then the row's category (health_booking.py) |
 | HCW | base revenue | rev_payroll | 1.386 | 0.601 | 0.601 | 0.599 | Health financing booking (DEC-2026-11-15-09 to -24): shape in fiscal-years.csv (the fold-in from the January 2035 endpoint, HCU and HEC from 2031, the streams from FY2030: DEC-2026-11-16-01 to -03); perm fitted so FY2040 is $-326.4B, then the row's category (health_booking.py) |
 | HCA | base revenue | rev_payroll | 0.227 | 0.098 | 0.098 | 0.098 | Health financing booking (DEC-2026-11-15-09 to -24): shape in fiscal-years.csv (the fold-in from the January 2035 endpoint, HCU and HEC from 2031, the streams from FY2030: DEC-2026-11-16-01 to -03); perm fitted so FY2040 is $-53.5B, then the row's category (health_booking.py) |
 | HCP | base revenue | rev_payroll | 0.065 | 0.029 | 0.030 | 0.030 | Health financing booking (DEC-2026-11-15-09 to -24): shape in fiscal-years.csv (the fold-in from the January 2035 endpoint, HCU and HEC from 2031, the streams from FY2030: DEC-2026-11-16-01 to -03); perm fitted so FY2040 is $-16.1B, then the row's category (health_booking.py) |
-| HCH | base revenue | rev_individual | 0.186 | 0.080 | 0.083 | 0.087 | Health financing booking (DEC-2026-11-15-09 to -24): shape in fiscal-years.csv (the fold-in from the January 2035 endpoint, HCU and HEC from 2031, the streams from FY2030: DEC-2026-11-16-01 to -03); perm fitted so FY2040 is $-43.5B, then the row's category (health_booking.py) |
+| HCH | base revenue | rev_individual | 0.186 | 0.080 | 0.080 | 0.080 | Health financing booking (DEC-2026-11-15-09 to -24): shape in fiscal-years.csv (the fold-in from the January 2035 endpoint, HCU and HEC from 2031, the streams from FY2030: DEC-2026-11-16-01 to -03); perm fitted so FY2040 is $-43.5B, then the row's category (health_booking.py) |
 | HEC | base revenue | rev_payroll | -9.678 | -3.511 | -3.652 | -3.636 | Health financing booking (DEC-2026-11-15-09 to -24): shape in fiscal-years.csv (the fold-in from the January 2035 endpoint, HCU and HEC from 2031, the streams from FY2030: DEC-2026-11-16-01 to -03); perm fitted so FY2040 is $1945.3B, then the row's category (health_booking.py) |
 | HEX | base revenue | rev_individual | 3.023 | 1.097 | 1.141 | 1.205 | Health financing booking (DEC-2026-11-15-09 to -24): shape in fiscal-years.csv (the fold-in from the January 2035 endpoint, HCU and HEC from 2031, the streams from FY2030: DEC-2026-11-16-01 to -03); perm fitted so FY2040 is $-607.7B, then the row's category (health_booking.py) |
 | HS1 | base revenue | rev_other | -0.492 | -0.111 | -0.118 | -0.126 | Health financing booking (DEC-2026-11-15-09 to -24): shape in fiscal-years.csv (the fold-in from the January 2035 endpoint, HCU and HEC from 2031, the streams from FY2030: DEC-2026-11-16-01 to -03); perm fitted so FY2040 is $60.0B, then the row's category (health_booking.py) |
-| HS2 | base revenue | rev_individual | -1.230 | -0.277 | -0.284 | -0.300 | Health financing booking (DEC-2026-11-15-09 to -24): shape in fiscal-years.csv (the fold-in from the January 2035 endpoint, HCU and HEC from 2031, the streams from FY2030: DEC-2026-11-16-01 to -03); perm fitted so FY2040 is $150.0B, then the row's category (health_booking.py) |
-| HS3 | base revenue | rev_individual | -0.369 | -0.083 | -0.085 | -0.090 | Health financing booking (DEC-2026-11-15-09 to -24): shape in fiscal-years.csv (the fold-in from the January 2035 endpoint, HCU and HEC from 2031, the streams from FY2030: DEC-2026-11-16-01 to -03); perm fitted so FY2040 is $45.0B, then the row's category (health_booking.py) |
+| HS2 | base revenue | rev_individual | -1.230 | -0.277 | -0.277 | -0.277 | Health financing booking (DEC-2026-11-15-09 to -24): shape in fiscal-years.csv (the fold-in from the January 2035 endpoint, HCU and HEC from 2031, the streams from FY2030: DEC-2026-11-16-01 to -03); perm fitted so FY2040 is $150.0B, then the row's category (health_booking.py) |
+| HS3 | base revenue | rev_individual | -0.369 | -0.083 | -0.083 | -0.083 | Health financing booking (DEC-2026-11-15-09 to -24): shape in fiscal-years.csv (the fold-in from the January 2035 endpoint, HCU and HEC from 2031, the streams from FY2030: DEC-2026-11-16-01 to -03); perm fitted so FY2040 is $45.0B, then the row's category (health_booking.py) |
 | HS4 | base revenue | rev_corporate | -0.574 | -0.129 | -0.132 | -0.136 | Health financing booking (DEC-2026-11-15-09 to -24): shape in fiscal-years.csv (the fold-in from the January 2035 endpoint, HCU and HEC from 2031, the streams from FY2030: DEC-2026-11-16-01 to -03); perm fitted so FY2040 is $70.0B, then the row's category (health_booking.py) |
 | LAB-11T | base revenue | rev_individual | 0.027 | 0.007 | 0.007 | 0.007 | Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's, then GDP (work booking) |
 | LAB-18T | base revenue | rev_individual | -0.002 | -0.000 | -0.000 | -0.000 | Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's, then GDP (work booking) |
@@ -299,7 +299,7 @@ General-fund basis for most rows. SS-1 is shown on its unified basis. % of GDP i
 
 ## Method and limits
 
-**Calibration.** Calibration: program claims 31.307T = ledger 31.05T + 0.259T of later-Congress rows the ledger leaves out of first-Congress claims (MOV-31, DEM-3), which the long-term model includes; base revenue 22.380T before headline rounding (ledger 22.38T)
+**Calibration.** Calibration: program claims 31.048T = ledger 30.79T + 0.259T of later-Congress rows the ledger leaves out of first-Congress claims (MOV-31, DEM-3), which the long-term model includes; base revenue 22.380T before headline rounding (ledger 22.38T)
 
 **Interest.** The program's own borrowing pays the higher of CBO's average rate on debt and a 40/60 blend of CBO's 3-month bill and 10-year note rates through 2036 (about 3.9-4.0%). After that it pays the long-term baseline's implied average rate (about 4.0-4.2%). Each year's new flow carries half a year of interest. The baseline's own interest is CBO's. Interest-rate feedback from higher debt is not modeled except in the +1 point stress cases.
 

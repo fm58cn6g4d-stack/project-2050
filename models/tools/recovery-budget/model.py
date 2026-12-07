@@ -31,6 +31,9 @@ class without_items:
 def revision_items():
     """The ids of the settlement items booked from fiscal_revision.py (G24 B's sources and G17 B's PH-3)."""
     return [it['id'] for it in SETTLEMENT['items'] if it.get('from')=='fiscal_revision']
+# S20's Social Security share: Social Security's benefits in the VAT price step's indexed base ($3,144.4B of $4,170B in
+# FY2040; fiscal_revision.PRICE_STEP_BASE_2040, CBO's long-term baseline), as policy-accounts.csv places it
+S20_SS_SHARE = 3144.394/4170.0
 Y = range(2026,2057)
 BUILD = ROOT/'build'   # the engine's outputs (load() can point it elsewhere)
 W = range(2030,2040)
@@ -225,7 +228,17 @@ def build_case(name,f,b,m,u,alternative=False,stress=False,rate_shift=0,broad_ra
     # HX/HEX receipts already enter through the tax ledger; only their reserve
     # projection is missing here. social_security_part() routes their account
     # below. Adding HX-SS to ss_paths would double consolidated revenue.
-    sr=u.run_ss(ss_paths + ([booked_nominal(u.SSF['HX-SS'])] if settlement else []))
+    # C5 (R07-R17 stage 2 batch 3): settlement item S20, the VAT's price step on indexed outlays, is booked in the
+    # consolidated outlays; its Social Security share (the cost-of-living adjustment) also reaches the trust funds'
+    # projection here, as HX-SS's does, so the 75-year test sees it. Persistent, as booked: S20's dollars to FY2056,
+    # then held at FY2056's share of payroll. Not added to ss_paths, which would count the outlay twice.
+    s20=next((p for i,_,_,p in settlement_paths() if i=='S20'),None) if settlement else None
+    def s20_ss(y):
+        if s20 is None or y<2026: return (0,0)
+        bn=s20[min(y,2056)]*S20_SS_SHARE
+        if y>2056: bn*=u.payroll(y)/u.payroll(2056)
+        return (0,100*bn/u.payroll(y))
+    sr=u.run_ss(ss_paths + ([booked_nominal(u.SSF['HX-SS']),booked_nominal(s20_ss)] if settlement else []))
     # Internal HI grant: improves that account, never consolidated external resources.
     his=u.HIS
     hlt6_fraction=st['hi_health_savings_fraction'] if stress else 1

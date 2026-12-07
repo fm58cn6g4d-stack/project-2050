@@ -27,7 +27,7 @@ Two other December 1 answers are booked with these: paid leave's benefit ramp by
 
 ## What we learned
 
-1. **The plan does what D3 asks, on average and for most households.** With every booked line and the minimum wage counted, every fifth below the top comes out ahead over FY2030-39: Q1 +$15,858, Q2 +$13,531, Q3 +$11,029 and Q4 +$4,397 a household a year. In Q1-Q4, 85.2% of households come out ahead, and 6.8% lose more than 2% of their income.
+1. **The plan does what D3 asks, on average and for most households.** With every booked line and the minimum wage counted, every fifth below the top comes out ahead over FY2030-39: Q1 +$15,534, Q2 +$13,290, Q3 +$10,819 and Q4 +$4,284 a household a year. In Q1-Q4, 85.8% of households come out ahead, and 6.1% lose more than 2% of their income.
 
 2. **Two lenses tell different stories, and both are true.**
    - The take-home test's old reading counts only visible health costs and the new taxes: 57.2% of all workers are ahead in FY2040.
@@ -35,7 +35,7 @@ Two other December 1 answers are booked with these: paid leave's benefit ramp by
    - The household test counts every benefit as well (child care, services). On that test, most households are well ahead.
 
 3. **Working-age households without children are the group most likely to come out behind.**
-   - In Q1-Q4, 37.1% of them lose and 16.5% lose more than 2% of income; 9.0% lose more than 3%, B3's line since `DEC-2026-12-04-08` (9.6% before M1 A booked less corporate tax, `DEC-2026-12-05-15`).
+   - In Q1-Q4, 37.0% of them lose and 16.5% lose more than 2% of income; 8.9% lose more than 3%, B3's line since `DEC-2026-12-04-08` (9.0% before the audit's corrections in R07-R17 stage 2 batch 3; 9.6% before M1 A booked less corporate tax, `DEC-2026-12-05-15`).
    - For families with children the figures are 2.4% and 0.6%; for retirees, 2.7% and 1.1%.
    - The reason: these households pay the contributions and the VAT but get few of the benefits aimed at children, care and old age. B3's goal is set on this group.
 
@@ -49,7 +49,7 @@ Two other December 1 answers are booked with these: paid leave's benefit ramp by
 
 6. **The minimum wage helps the bottom two fifths most, and its cost falls mostly on the top.** As an estimate on imputed hours, the floor's raise is about $76B in FY2035, of which workers keep about 76% after taxes and benefit phase-outs. In D3 it adds +$419 a Q1 household and costs a Q5 household −$811 a year over FY2030-39, with prices (75%, a working assumption leaning toward prices) and profits paying the gross raise.
 
-7. **The early years are the thin ones.** Q4 was behind in FY2030 (−$570), the first year: contributions started before the benefits they pay for. With the carbon fee and paid-leave contributions from January 2031 (`DEC-2026-12-02-05`), every fifth below the top is ahead in every year FY2030-39; the thinnest is Q4 in FY2030 (+$390), +$133 before M1 A (`DEC-2026-12-05-15`),, then Q4 in FY2031 (+$733) and FY2032 (+$1,028), when the leave fund's rule steps its rate up a year sooner.
+7. **The early years are the thin ones.** Q4 was behind in FY2030 (−$570), the first year: contributions started before the benefits they pay for. With the carbon fee and paid-leave contributions from January 2031 (`DEC-2026-12-02-05`), every fifth below the top is ahead in every year FY2030-39; the thinnest is Q4 in FY2030 (+$296), +$390 before the child benefit was booked at the outside score in R07-R17 stage 2 batch 3 and +$133 before M1 A (`DEC-2026-12-05-15`); then Q4 in FY2031 (+$636) and FY2032 (+$927), when the leave fund's rule steps its rate up a year sooner.
 
 8. **How a figure is framed changes how it reads.** Q4's disposable cash falls, because the new health contribution is a tax while the premiums it replaces are not income. Its spendable cash, after health costs and the plan's new consumption taxes, rises, before any services are counted. A public case built on one measure will be read as the other.
 
@@ -62,7 +62,7 @@ Two other December 1 answers are booked with these: paid leave's benefit ramp by
 
 ## Options still open (not booked)
 
-- **B3's lever.** On the 3% line (`DEC-2026-12-04-08`) the booked plan meets the 10% goal (9.0%; 9.6% before M1 A), so no lever is needed on the FY2030-39 average. R12, earlier help for childless workers, was sized on the old 2% line; its options are in [memo B3-levers](../memos/B3-levers.md).
+- **B3's lever.** On the 3% line (`DEC-2026-12-04-08`) the booked plan meets the 10% goal (8.9%; 9.0% before batch 3, 9.6% before M1 A), so no lever is needed on the FY2030-39 average. R12, earlier help for childless workers, was sized on the old 2% line; its options are in [memo B3-levers](../memos/B3-levers.md).
 - **F2's levers: decided.** Espen chose the carbon fee and leave contributions from January 2031 (December 2, `DEC-2026-12-02-05`), now booked; the pricing of all three is kept in [f2-levers.md](f2-levers.md).
 - **D3's fine-tuning.** Espen may return to the exemption's parameters (Espen, December 1: "we will maybe return to fine tune this later").
 - **The wider C2** (the individual market): not chosen; it can be priced alongside R12.

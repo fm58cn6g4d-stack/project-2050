@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-delivery`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.13.0 (2026-12-06)
+
+The estimation-bias audit's C3, C4, C5 and C7 (R07-R17 stage 2, batch 3): the model reads the budget model's re-estimated rows. Two new lines in the spending sort: S20 (the VAT's price step, payments to households) and S21 (the offset going away, the consumption tax). No code or interface change.
+- **Results:** the demand-pressure readings follow the booked path. A results change, so a minor version.
+
 ## 0.12.0 (2026-12-06)
 
 M1 A (`DEC-2026-12-05-15`; R07-R17 stage 2, batch 2): the model reads the budget model's lower corporate rows (G1 and G5 at JCT's scores). No code, input or interface change.

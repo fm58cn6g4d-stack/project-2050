@@ -75,10 +75,10 @@ class SecureFloorBooking(unittest.TestCase):
 
     def test_the_benefit_is_the_decided_path(self):
         parts = {n: a for n, a, _ in self.b["components"]["FAM-1"]}
-        self.assertEqual(parts["benefit"], 1.85)
+        self.assertEqual(parts["benefit"], 1.65)   # the outside score since C7 (R07-R17 stage 2 batch 3); 1.85 before
         self.assertAlmostEqual(sum(parts.values()), self.b["ledger"]["FAM-1"][1], places=9)
         lo, _, hi = self.b["ledger"]["FAM-1"]
-        self.assertTrue(SFB.BENEFIT_TN[0] < lo < parts["benefit"] < SFB.BENEFIT_TN[2] < hi)   # the range sits on 1.65-2.05
+        self.assertTrue(SFB.BENEFIT_TN[0] < lo < parts["benefit"] < SFB.BENEFIT_TN[2] < hi)   # the range sits on 1.45-2.05 (1.65-2.05 before C7)
 
     def test_totals_are_section_6s(self):
         t = self.b["totals"]
@@ -86,8 +86,10 @@ class SecureFloorBooking(unittest.TestCase):
         self.assertEqual(round(t["dossier_window"] * 1000), 2587)
         self.assertEqual(round(t["dossier_fy2040"]), 298)
         self.assertEqual(round(t["before_window"] * 1000), 2000)
-        # The booking: part 1 less the benefit's rounding to $1.85T, plus B-1 and M-1
-        self.assertAlmostEqual(t["booked_window"], t["dossier_window"] + t["b1_m1_window"] - (1.9 - 0.0477 - 1.85), places=2)
+        # The booking: part 1 less the benefit's move to $1.65T (C7; the rounding to $1.85T before), plus B-1 and M-1,
+        # less FAM-1.11's ended credit for other dependents (C7)
+        odc = sum(SFB.odc(SFB.path_module(), 1)[y] for y in W) / 1000
+        self.assertAlmostEqual(t["booked_window"], t["dossier_window"] + t["b1_m1_window"] + odc - (1.9 - 0.0477 - 1.65), places=2)
 
     def test_model_books_the_rows(self):
         booked = sum(sum(self.path(r)[y] for y in W) for r in ("FAM-1", "INC-1", "INC-2", "INC-2B", "INC-3", "INC-4", "INC-5"))

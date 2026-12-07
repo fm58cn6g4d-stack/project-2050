@@ -112,7 +112,14 @@ def net(items, fund, hold=False):
 def trims(ids, hold=()):
     return sum((net(C[i], FUND.get(i), FUND.get(i) in hold) for i in ids), [])
 
-C4_NET = net(scaled(CORRECTIONS['C4'], SCALE), 'HF')   # C4 is a health-fund line
+# The audit's corrections already booked leave the starting point, since the booked path (NOW, below) carries them
+# from the full model; counting them here too would add them twice. R07-R17 stage 2 extends this list as it books:
+# C1 and C2 (M1 A, DEC-2026-12-05-15) in batch 2; C3, C4, C5 and C7 (re-estimates) in batch 3. The scenario app reads
+# the list from here. C6 waits for the energy model's rerun (batch 5 or 5b).
+BOOKED_CORRECTIONS = ('C1', 'C2', 'C3', 'C4', 'C5', 'C7')
+CORRECTIONS = {k: v for k, v in CORRECTIONS.items() if k not in BOOKED_CORRECTIONS}
+CORR = scaled(sum(CORRECTIONS.values(), []), SCALE)
+C4_NET = net(scaled(CORRECTIONS.get('C4', []), SCALE), 'HF')   # C4 is a health-fund line
 CORR_NET = scaled(sum((v for k, v in CORRECTIONS.items() if k != 'C4'), []), SCALE) + C4_NET
 BASE_GROSS = UNBOOKED + CORR + LEVERS['SURMOVE'] + LEVERS['SUR3'] + LEVERS['G11L']
 BASE = UNBOOKED + CORR_NET + LEVERS['SURMOVE'] + LEVERS['SUR3'] + LEVERS['G11L']
