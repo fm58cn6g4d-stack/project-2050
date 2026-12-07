@@ -95,11 +95,15 @@ class SettlementBooking(unittest.TestCase):
             self.assertGreaterEqual(r, hf['floor'])
             prev = r
         fund = SB.booked_case(self.ctx)['health_fund']
-        self.assertEqual([fund[y]['transfer'] for y in range(2030, 2035)], [0.0] * 5)
-        built = sum(fund[y]['balance'] for y in range(2030, 2035))
+        # R07-R17 stage 2 batch 4 (the states keep 10%, DEC-2026-12-04-09): the fund runs short in FY2033-34, so its
+        # FY2030-34 balances add to about $242B, under the $250B standing reserve; the general fund's FY2034 transfer
+        # (about $8B) tops the reserve up. Before batch 4 no transfer was needed before FY2035.
+        self.assertEqual([fund[y]['transfer'] for y in range(2030, 2034)], [0.0] * 4)
+        self.assertLess(fund[2034]['transfer'], 10)
+        built = sum(fund[y]['balance'] + fund[y]['transfer'] for y in range(2030, 2035))
         keep = built if hf['standing_reserve_bn'] is None else hf['standing_reserve_bn']   # None: as built
         self.assertEqual(hf['standing_reserve_bn'], 250)   # G29 R2 (DEC-2026-11-26-03): $250B standing, the rest drawn in FY2035
-        self.assertGreater(built, keep)
+        self.assertGreaterEqual(built + 1e-6, keep)
         self.assertAlmostEqual(fund[2039]['reserve'], keep, places=6)
         # G29: OASDI's part is 0.28 of HX and of HEX alike (sourced, EV-FIN-094, -095), out of the fund's sources
         self.assertEqual(hf['source_shares'], {'HX': 0.72, 'HEX': 0.72})
@@ -118,9 +122,10 @@ class SettlementBooking(unittest.TestCase):
         # closes every year from FY2040 with G24 B's room.
         # R07-R17 stage 2 batch 3b (DEC-2026-12-04-15, -16, -50): with long-term care a year later and child care's places
         # growing to 2037-38, FY2035 closes again (about -$6B); FY2036-39 stay short.
+        # R07-R17 stage 2 batch 4 (the states keep 10%, DEC-2026-12-04-09, and the holdout states' gap, -12): FY2035 is
+        # short again (about $73B); FY2040 on still closes. P4's offsets (batches 6-9) are booked after.
         ssp = SB.K.m.social_security_part(SB.booked_case(self.ctx)['audit'], self.doc['health_fund'])
-        self.assertLessEqual(self.booked[2035], 0.05)
-        self.assertTrue(all(self.booked[y] > 0.05 for y in range(2036, 2040)))
+        self.assertTrue(all(self.booked[y] > 0.05 for y in range(2035, 2040)))
         self.assertTrue(all(self.booked[y] <= 0.05 for y in range(2040, 2057)))
         with SB.K.m.without_items(SB.K.m.revision_items()):
             alone = SB.gap(SB.booked_case(self.ctx))
