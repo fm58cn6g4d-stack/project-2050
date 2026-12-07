@@ -87,7 +87,7 @@ class Revision(unittest.TestCase):
         self.assertAlmostEqual(sum(b[k][2040] for k in R.BOOKED_MIX) + b['VAT'][2040] - b['VATR'][2040], 499.3, delta=0.1)
         # The corrected booked plan misses the unchanged goal; never hide that with an automatic tax increase.
         booked = FP.Booked()
-        self.assertEqual(round(booked.rows[2056]["debt_gdp"], 1), 115.6)   # 115.5 before the restorations' re-estimates (RF-493, RF-496); 116.6 before the child care and long-term care delays (batch 3b); 118.6 before the audit's C3, C4, C5 and C7 (R07-R17 stage 2 batch 3); 113.5 before M1 A (DEC-2026-12-05-15); 113.1 before the queued bookings' FY2024 restorations (DEC-2026-12-01-18); 113.0 before A3 (DEC-2026-12-02-05); 110.2 before R22's HLT-1E (DEC-2026-11-30-01); 110.8 before R22's tier-3 booking (DEC-2026-12-01-01 to -04); 111.1 before the December 1 household goals (DEC-2026-12-01-07, -08, -12)
+        self.assertEqual(round(booked.rows[2056]["debt_gdp"], 1), 119.8)   # 115.6 before batch 4 (the states' payment at 90%, the holdout states' gap); 115.5 before the restorations' re-estimates (RF-493, RF-496); 116.6 before the child care and long-term care delays (batch 3b); 118.6 before the audit's C3, C4, C5 and C7 (R07-R17 stage 2 batch 3); 113.5 before M1 A (DEC-2026-12-05-15); 113.1 before the queued bookings' FY2024 restorations (DEC-2026-12-01-18); 113.0 before A3 (DEC-2026-12-02-05); 110.2 before R22's HLT-1E (DEC-2026-11-30-01); 110.8 before R22's tier-3 booking (DEC-2026-12-01-01 to -04); 111.1 before the December 1 household goals (DEC-2026-12-01-07, -08, -12)
         self.assertEqual(D['G']['B']['goal'], ('end', 2056, 110.0))
         self.assertFalse(R.met(D['G']['B']['goal'], FP.simulate(booked, {})))
 

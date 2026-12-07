@@ -52,8 +52,8 @@ class TestScenarioApp(unittest.TestCase):
         js = "var o={};%s.forEach(function(id){var t=Core.totals([], [id]);o[id]=[Core.pct(t,'debt_public',2056),Core.pct(t,'deficit',2040)];});console.log(JSON.stringify(o));"
         o = node(js % json.dumps([c["id"] for c in DATA["whatifs"]]))
         # The what-if adds its fixed increment to the booked path: 151.0 on the path before M1 A (DEC-2026-12-05-15, +5.1 points)
-        self.assertAlmostEqual(o["states"][0], 150.4, places=1)   # 152.1 before batch 4 (a smaller payment to lose); 152.0 before the restorations' re-estimates; 153.6 before batch 3b; 156.1 before batch 3
-        self.assertAlmostEqual(o["rates"][0], 138.4, places=1)   # debt-gap-results.md part 5 as regenerated; 138.3 before the restorations' re-estimates; 139.6 before batch 3b; 141.8 before batch 3; 136.1 before M1 A (DEC-2026-12-05-15)
+        self.assertAlmostEqual(o["states"][0], 152.1, places=1)   # unchanged by batch 4: struck, the whole payment is lost whatever share the states keep; 152.0 before the restorations' re-estimates; 153.6 before batch 3b; 156.1 before batch 3
+        self.assertAlmostEqual(o["rates"][0], 143.0, places=1)   # debt-gap-results.md part 5 as regenerated; 138.4 before batch 4; 138.3 before the restorations' re-estimates; 139.6 before batch 3b; 141.8 before batch 3; 136.1 before M1 A (DEC-2026-12-05-15)
         for c in DATA["whatifs"]:   # the page and the Python check agree
             self.assertAlmostEqual(o[c["id"]][0], c["check"]["debt_pct_2056"], places=1, msg=c["id"])
         vat = next(c for c in DATA["whatifs"] if c["id"] == "vat")
@@ -64,7 +64,7 @@ class TestScenarioApp(unittest.TestCase):
         # without the VAT its net price step (+$33.4B in FY2040) goes too, so the case nets C5 out
         self.assertAlmostEqual(vat["rev"][A.YB.index(2040)] - vat["out"][A.YB.index(2040)], -260.064 + 73.7 - 86.688 + 120.1, places=0)
         st = next(c for c in DATA["whatifs"] if c["id"] == "states")
-        self.assertAlmostEqual(st["out"][A.YB.index(2040)], 771.1, places=0)          # about $771B (#571)
+        self.assertAlmostEqual(st["out"][A.YB.index(2040)], 682.7, places=0)          # 90% of about $771B (#571; the states keep 10%, DEC-2026-12-04-09), less the holdout states' $13B (S22)
         pt = next(c for c in DATA["whatifs"] if c["id"] == "passthrough")
         self.assertTrue(120 < -pt["rev"][A.YB.index(2040)] < 135)                    # care 6-cost: about $130B
 

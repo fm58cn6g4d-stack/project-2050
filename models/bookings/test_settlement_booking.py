@@ -151,8 +151,9 @@ class SettlementBooking(unittest.TestCase):
         # Since M1 A (DEC-2026-12-05-15: G1 and G5 at JCT's scores) the step 7 package at 3.80% is short at its worst
         # (FY2040) by about $106B since R07-R17 stage 2 batch 3 (C7's child benefit at the outside score, about $30B less
         # in FY2040), $136B with M1 A alone, not about $35B; the R07-R17 package (P4, DEC-2026-12-06-01) is what closes
-        # it, not the rate.
-        self.assertTrue(95 < max(at[y] for y in range(2040, 2057)) < 120)
+        # it, not the rate. Batch 4 (the states keep 10%, DEC-2026-12-04-09; the holdout states' gap, -12) adds about $90B:
+        # about $196B short in FY2040.
+        self.assertTrue(180 < max(at[y] for y in range(2040, 2057)) < 210)
 
     def test_duty_to_house_removed(self):
         comps = list(csv.DictReader((INPUTS / 'fiscal-components.csv').open(newline='')))

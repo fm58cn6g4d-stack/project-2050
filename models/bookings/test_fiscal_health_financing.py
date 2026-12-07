@@ -258,7 +258,7 @@ class HealthFinancingBooking(unittest.TestCase):
                  if r["case"] == "mixed_before_settlement"}   # stage G's settlement (step 7) closes FY2040 on; this is the plan before it
         self.assertAlmostEqual(paths[2040], CR.GAP_BEFORE_REASSIGN + calls[2040] + WORK_BOOKING_FY2040 + CLI1_STEPDOWN_FY2040
                                + IMM1_ONBUDGET_FY2040 + RESTORATIONS_FY2040 + M1A_FY2040 + B3C_FY2040, delta=3)
-        self.assertAlmostEqual(paths[2040], 678.2, delta=5)        # 708.1 before batch 3's C7 (R07-R17 stage 2); 615.3 before M1 A (DEC-2026-12-05-15); 606.7 before the queued bookings' restorations (DEC-2026-12-01-18); DEC-2026-11-15-11's $586B, plus the status rule, plus work's booking (602.7 before it), less CLI-1's step-down (614.0 before it), plus I1 A (604.5 before it)
+        self.assertAlmostEqual(paths[2040], 724.7, delta=5)        # 678.2 before batch 4 (the states at 90%, DEC-2026-12-04-09); 708.1 before batch 3's C7 (R07-R17 stage 2); 615.3 before M1 A (DEC-2026-12-05-15); 606.7 before the queued bookings' restorations (DEC-2026-12-01-18); DEC-2026-11-15-11's $586B, plus the status rule, plus work's booking (602.7 before it), less CLI-1's step-down (614.0 before it), plus I1 A (604.5 before it)
         before = HF.paths()
         for y in W:     # the rest of the plan's gap before the booking, plus health's first call
             rest = float(before[y]["agenda_gf_primary_bn"]) - HF.need_path(HF.seam())[y]["booked"]
