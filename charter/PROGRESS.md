@@ -21,7 +21,7 @@ Updated December 7, 2026, about 17:20 UTC, by the Claude lead `session_01UQzgBsh
 **Stage 2** (plan: `dossiers/foundations/fair-financing/memos/R07-R17-stage2-booking-plan.md`). Merged: the plan, batches 1-3 (#646, #647, #649). Espen, December 7: "continue booking until all the booked path is fully up to date with my decisions" (with `DEC-2026-12-07-02`, "carry on"). Order, one PR at a time:
 1. the follow-up PR (`DEC-2026-12-07-01`'s transfer, S20's D3 recipient keys, a flat 3.80% health line costed beside path (a), `DEC-2026-12-07-03`), by the batches-3 worker;
 2. batch 3b (the child care and long-term care delays; `care_bcd_path.py` rebuilt), by the batches-3b worker, which pushes only after the follow-up merges;
-3. then batches 4, 5 (5b if needed), 6, 7-9 in one PR, 10, 11, by the same worker or its successor.
+3. then batches 4, 5 (5b if needed), 6, 7-9 in one PR, 10, 11, by the same worker or its successor. Batch 6 also fixes `models/bookings/test_decided_revenue.py`, which stops at the first "Espen" in a row and so misses `DEC-2026-12-06-01` and `DEC-2026-12-05-13`.
 After each stage 2 merge, the lead republishes the scenario app (https://claude.ai/artifact/WeraJcj2PJZSpvWSz3qgva) from `models/tools/budget/scenario-app/scenario-app.html`.
 
 **Active sessions (all report to the lead; cap 4 at once through December 13, `DEC-2026-12-07-04`):**
