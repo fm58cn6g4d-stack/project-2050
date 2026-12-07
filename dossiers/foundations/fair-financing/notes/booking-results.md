@@ -42,7 +42,7 @@ The switches (no path of their own): the $300 credit ended, the 2 points ended, 
 - Every year FY2040-56 closes: worst FY2040, -259.5.
 - A general-fund reading only, not a rate under `DEC-2026-11-25-12`: the base rate at which the general fund would just close each year: FY2040 2.64%, FY2042 2.32%, FY2045 2.17%, FY2050 1.99%, FY2056 2.24%.
 - Debt, % of GDP: FY2039 117.4, FY2040 117.6, FY2045 117.6, FY2050 116.7, FY2056 116.6 (baseline FY2040 132.7, FY2056 180.2; before the settlement 129.0 and 164.2).
-- Social Security: depletion none through 2100, 75-year balance +0.25% of payroll; conservative sustainability criterion: fails. HI (a current-law comparison after 2035): 2037. The education fund: solvent, reserve $32B in FY2040.
+- Social Security: depletion none through 2100, 75-year balance -0.16% of payroll; conservative sustainability criterion: fails. HI (a current-law comparison after 2035): 2037. The education fund: solvent, reserve $32B in FY2040.
 
 ## The backstop (memos G5, G13): the gap if D2 or the wealth tax fails, and the base-rate points that close it
 
