@@ -5503,7 +5503,7 @@
    "models/tools/household/intervals.json": "87271d7926d5e16e6cde5571a790001bacfb7086d6e2d4f095a98d55d59ccdca",
    "models/tools/household/keys.csv": "9ed9d12f42b472bcbabe05bcbf6dec300c5a0a03229459a81f417f52f2f76fde",
    "models/tools/household/parameters.csv": "44ca6bae863a432b0fede272c99e9eb0a1de31f77de65ec782576de664bb1afa",
-   "models/tools/household/snapshot/ledger.json": "25be81cc86857818eda4d57ac208e3d6677147f79e6fef7c6eb2420b5f225362",
+   "models/tools/household/snapshot/ledger.json": "243e3654e35e3a16d9167762b1f180e048b00b967a40a5a6e480c7a9b278d54c",
    "models/tools/household/take-home-flags.csv.gz": "46c1bad756fdf5905b86fb6f48e2a8ca4c37b1efb318e0e17b39ce1f8233531e"
   },
   "model_id": "MOD-household",

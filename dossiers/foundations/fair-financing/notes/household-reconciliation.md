@@ -34,7 +34,7 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | C35 | D3 | 150.0 | 0.0 | 20.2 | 0.0 |
 | C38 | D3 | 890.0 | 0.0 | 113.5 | 0.0 |
 | C39 | D3 | 400.0 | 0.0 | 50.2 | 0.0 |
-| C3A | D3 | 163.0 | 0.0 | 41.5 | 0.0 |
+| C3A | D3 | 157.0 | 0.0 | 40.6 | 0.0 |
 | C40 | D3 | 80.0 | 0.0 | 9.8 | 0.0 |
 | C41 | D3 | 60.0 | 0.0 | 7.3 | 0.0 |
 | C43 | D3 | 180.0 | 0.0 | 22.6 | 0.0 |
@@ -144,14 +144,14 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | Settlement S16: The VAT rebate, $150 an adult a point (2040 dollars), phased out over $60-80K / $120-160K of AGI (G30) | TIMING | 0.0 | 299.7 | 0.0 | 73.7 |
 | CLI-2O | CONVENTION | 0.0 | −83.6 | 0.0 | 0.3 |
 | CX | CONVENTION | −295.0 | 0.0 | −42.3 | 0.0 |
-| CXA | CONVENTION | −39.8 | 0.0 | −10.1 | 0.0 |
+| CXA | CONVENTION | −38.3 | 0.0 | −9.9 | 0.0 |
 | CXP | CONVENTION | −23.2 | 0.0 | 0.5 | 0.0 |
 | IF1T | CONVENTION | −3.7 | 0.0 | −0.5 | 0.0 |
 | IMM-EV | CONVENTION | 23.3 | 0.0 | 4.1 | 0.0 |
 | LAB-11T | CONVENTION | −27.0 | 0.0 | −3.7 | 0.0 |
 | LAB-18T | CONVENTION | 1.2 | 0.0 | 0.2 | 0.0 |
 | LAB-2P | CONVENTION | 0.4 | 0.0 | 0.1 | 0.0 |
-| MR6 | CONVENTION | −125.1 | 0.0 | −24.5 | 0.0 |
+| MR6 | CONVENTION | −125.1 | 0.0 | −24.7 | 0.0 |
 | Matched dedicated uses (gross presentation proxy) | CONVENTION | 1,925.2 | 1,925.2 | 258.2 | 258.2 |
 | SMI administration premiums | CONVENTION | 1.8 | 0.0 | 0.2 | 0.0 |
 | Settlement S21: The VAT's price step: the 25% income and payroll offset S15 is net of goes away when prices rise | CONVENTION | 352.4 | 0.0 | 86.7 | 0.0 |
@@ -168,7 +168,7 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | CLI-13F | PUBLIC | 0.0 | 24.6 | 0.0 | 0.0 |
 | CLI-14P | PUBLIC | 0.0 | 3.7 | 0.0 | 0.5 |
 | CLI-3 | PUBLIC | 0.0 | 20.0 | 0.0 | 2.5 |
-| CLI-4R | PUBLIC | 0.0 | 3.0 | 0.0 | 1.6 |
+| CLI-4R | PUBLIC | 0.0 | 2.0 | 0.0 | 1.6 |
 | CLI-7 | PUBLIC | 0.0 | 78.1 | 0.0 | 9.4 |
 | CLI-7C | PUBLIC | 0.0 | 3.4 | 0.0 | 0.4 |
 | CLI-7K | PUBLIC | 0.0 | 112.5 | 0.0 | 0.0 |
@@ -195,7 +195,7 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | LAB-8L | PUBLIC | 0.0 | 1.4 | 0.0 | 0.0 |
 | MOV-29 | PUBLIC | 0.0 | 258.0 | 0.0 | 0.0 |
 | MOV-30 | PUBLIC | 0.0 | 91.0 | 0.0 | 0.0 |
-| MOV-31 | PUBLIC | 0.0 | 250.0 | 0.0 | 29.0 |
+| MOV-31 | PUBLIC | 0.0 | 250.0 | 0.0 | 29.3 |
 | NSC-8 | PUBLIC | 0.0 | 20.0 | 0.0 | 2.5 |
 | SAF-10 | PUBLIC | 0.0 | 32.0 | 0.0 | 4.3 |
 | SSA OASDI capacity reclassification | PUBLIC | 0.0 | −15.0 | 0.0 | −1.7 |
@@ -264,7 +264,7 @@ Where D3 / booked is off by more than 5%:
 | Clean-energy credits held in FY2038-39 (PH-3, S17): the household 30% (`PH3`) | benefit | −14.1 | 0.0 | `hh_clean` | E1h is 30% of CLI-1 before the hold |
 | IRS enforcement as booked: the yield allowance and the hiring lag (`IRSa`) | cost | −266.1 | −34.2 | `enforcement` | D3's G8 is the ledger's $0.4T before them |
 | AI-4 as booked after the capacity trim (60% kept) (`AI4a`) | benefit | −80.0 | −11.8 | `workers_ai` | D3's E12 is the ledger's $0.2T; the adopted trim keeps $0.12T |
-| Clean electricity standard's capped payments (C3A), passed to electricity users (`CES`) | cost | 163.0 | 41.5 | `energy` | Gross; its income-tax offset (CXA) is a scoring convention |
+| Clean electricity standard's capped payments (C3A), passed to electricity users (`CES`) | cost | 157.0 | 40.6 | `energy` | Gross; its income-tax offset (CXA) is a scoring convention |
 | Zero-emission truck excise at 4%, with the EV fee ended after FY2030 (MR3, matched; net a cut) (`MR3`) | cost | −23.1 | — | `consumption` | In the matched transportation receipts; no D3 row |
 | Like-kind exchanges ended (S10) (`LKE`) | cost | 40.0 | 4.9 | `capital` | Owners of real property |
 | Crop insurance reform (S09): smaller subsidies to farm operators (`CROP`) | cost | 42.9 | 5.0 | `capital` | Farm operators; on capital as a proxy |
@@ -289,8 +289,8 @@ Bounded, not keyed:
 
 | | Q1 | Q2 | Q3 | Q4 | Q5 | Top 1% |
 | --- | --- | --- | --- | --- | --- | --- |
-| Q-G without them | +$14,083 | +$12,318 | +$10,544 | +$4,852 | −$66,272 | −$922,879 |
-| The E rows | +$505 | +$294 | −$19 | −$430 | −$1,148 | +$1,997 |
+| Q-G without them | +$14,081 | +$12,315 | +$10,540 | +$4,847 | −$66,278 | −$922,891 |
+| The E rows | +$508 | +$297 | −$15 | −$426 | −$1,141 | +$2,009 |
 | The minimum wage (MW less MWc) | +$419 | +$168 | −$29 | −$217 | −$811 | −$5,895 |
 | **Q-G as booked now** | **+$15,007** | **+$12,780** | **+$10,496** | **+$4,204** | **−$68,230** | **−$926,777** |
 
@@ -305,7 +305,7 @@ Bounded, not keyed:
 | PH3 | −$4 | −$7 | −$11 | −$13 | −$13 | −$19 |
 | IRSa | +$18 | +$36 | +$54 | +$72 | +$724 | +$9,952 |
 | AI4a | −$41 | −$68 | −$76 | −$60 | −$27 | +$0 |
-| CES | −$61 | −$83 | −$111 | −$133 | −$166 | −$333 |
+| CES | −$59 | −$80 | −$107 | −$128 | −$160 | −$320 |
 | MR3 | +$7 | +$11 | +$15 | +$19 | +$27 | +$63 |
 | LKE | −$1 | −$3 | −$5 | −$11 | −$116 | −$1,359 |
 | CROP | −$1 | −$3 | −$6 | −$12 | −$124 | −$1,458 |
@@ -345,7 +345,7 @@ Who gains and who pays for LAB-4.01's steps ($9.50 in January 2030 to $17.00 in 
 | PH3 | +$0 | +$0 | +$0 | +$0 | +$0 |
 | IRSa | +$23 | +$45 | +$68 | +$91 | +$906 |
 | AI4a | −$58 | −$97 | −$109 | −$86 | −$39 |
-| CES | −$151 | −$206 | −$274 | −$329 | −$411 |
+| CES | −$148 | −$201 | −$269 | −$322 | −$403 |
 | LKE | −$2 | −$3 | −$6 | −$13 | −$137 |
 | CROP | −$2 | −$3 | −$7 | −$13 | −$141 |
 | LAB10 | +$69 | +$116 | +$130 | +$102 | +$46 |
@@ -363,7 +363,7 @@ Who gains and who pays for LAB-4.01's steps ($9.50 in January 2030 to $17.00 in 
 
 ## 4. What it means
 
-- **Every fifth below the top comes out ahead over FY2030-39** with every booked line counted: Q1 +$15,007, Q2 +$12,780, Q3 +$10,496, Q4 +$4,204 a household a year (without the E rows and the minimum wage: +$14,083, +$12,318, +$10,544, +$4,852).
+- **Every fifth below the top comes out ahead over FY2030-39** with every booked line counted: Q1 +$15,007, Q2 +$12,780, Q3 +$10,496, Q4 +$4,204 a household a year (without the E rows and the minimum wage: +$14,081, +$12,315, +$10,540, +$4,847).
 - **The SS-7.01 fallback is the E row reaching the middle most broadly**, a payroll rate booked from 2037: $112B over FY2030-39 and $79B in FY2040 (−$720 a Q4 household), rising to a full point of payroll, about $247B, in FY2046. D3 and the take-home test now count it.
 - **The states' long-term care payment (S05) is the largest E row.** Care does not change: S05 changes who pays. But D3's H9 is HLT-9's federal net cost, which nets the states' payment at 50%, so it implies relief to state budgets on the other half; S05 returns that to the Treasury. Keyed on state income taxes paid (the reading D3 now takes: the states raise the payment from their own taxpayers): −$5 a Q1 household and −$243 a Q4 household a year over FY2030-39 (−$16 and −$713 in FY2040). Read as a change of payer only, with no household effect at all, the row would be zero and the fifths that much higher.
 - **Housing stage 2, the latest housing change, nets to +$236 a Q1 household a year over FY2030-39** (+$646 in FY2040) after the S11 cap; D3 now carries it (HOU2, HOU2c).

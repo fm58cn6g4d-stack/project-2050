@@ -45,8 +45,9 @@ class FiscalPath(unittest.TestCase):
         # with the restorations' re-estimates (RF-493, RF-496) 115.6 in FY2056.
         # And the states' payment at 90% with the holdout states' gap (batch 4, DEC-2026-12-04-09, -12): 116.6 and 115.6
         # before it.
-        self.assertEqual(round(sim[2040]['debt_gdp'], 1), 117.6)
-        self.assertEqual(round(sim[2056]["debt_gdp"], 1), 119.8)  # VAT remains 2.88%; the 110% goal is not met.
+        # And the other decided items (batch 5: DEC-2026-12-05-19 to -28 and the unbooked rows): 117.6 and 119.8 before them.
+        self.assertEqual(round(sim[2040]['debt_gdp'], 1), 117.7)
+        self.assertEqual(round(sim[2056]["debt_gdp"], 1), 120.2)  # VAT remains 2.88%; the 110% goal is not met.
 
     def test_r_minus_g_readings(self):
         for t in (-0.5, 1.5):

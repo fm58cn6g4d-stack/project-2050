@@ -79,6 +79,11 @@ B3C_FY2040 = -29.9
 # case before the settlement: child care's places to 2037-38 (FAM-2; from FY2035 the general fund carries 30% of it in case
 # mixed, the education fund the rest) and long-term care a year later, net of the bridge's extra year. FY2040 is unchanged
 B3B = {2032: -33.0, 2033: -49.2, 2034: -60.5, 2035: -219.6, 2036: -84.7, 2037: -43.3, 2038: -25.2, 2039: -3.6}
+# R07-R17 stage 2 batch 5 (the decided items: the care streams and filing window in IMM-1, care training from 2029 and
+# the facilities fund front-loaded, the per-mile charges a year later, wage insurance from 2033, LAB-7P, LAB-8L, CLI-14P,
+# HOU-ADM and HUD's staggered launches), read from the rebuilt case before the settlement as the rest of the gap
+B5 = {2030: 3.6, 2031: 4.8, 2032: 7.8, 2033: -3.0, 2034: -1.7, 2035: 0.0, 2036: 6.0, 2037: 7.1, 2038: 8.0, 2039: 8.9}
+B5_FY2040 = 11.2
 IMM1_ONBUDGET_FY2040 = 2.1      # I1 A: IMM-1's status line on CBO's on-budget figure, FY2040 (DEC-2026-11-25-27; immigration_booking.py)
 
 
@@ -257,12 +262,12 @@ class HealthFinancingBooking(unittest.TestCase):
         paths = {int(r["year"]): float(r["agenda_gf_primary_bn"]) for r in csv.DictReader(open(BUILD / "recovery-budget-paths.csv"))
                  if r["case"] == "mixed_before_settlement"}   # stage G's settlement (step 7) closes FY2040 on; this is the plan before it
         self.assertAlmostEqual(paths[2040], CR.GAP_BEFORE_REASSIGN + calls[2040] + WORK_BOOKING_FY2040 + CLI1_STEPDOWN_FY2040
-                               + IMM1_ONBUDGET_FY2040 + RESTORATIONS_FY2040 + M1A_FY2040 + B3C_FY2040, delta=3)
-        self.assertAlmostEqual(paths[2040], 724.7, delta=5)        # 678.2 before batch 4 (the states at 90%, DEC-2026-12-04-09); 708.1 before batch 3's C7 (R07-R17 stage 2); 615.3 before M1 A (DEC-2026-12-05-15); 606.7 before the queued bookings' restorations (DEC-2026-12-01-18); DEC-2026-11-15-11's $586B, plus the status rule, plus work's booking (602.7 before it), less CLI-1's step-down (614.0 before it), plus I1 A (604.5 before it)
+                               + IMM1_ONBUDGET_FY2040 + RESTORATIONS_FY2040 + M1A_FY2040 + B3C_FY2040 + B5_FY2040, delta=3)
+        self.assertAlmostEqual(paths[2040], 734.7, delta=5)        # 724.7 before batch 5 (the decided items); 678.2 before batch 4 (the states at 90%, DEC-2026-12-04-09); 708.1 before batch 3's C7 (R07-R17 stage 2); 615.3 before M1 A (DEC-2026-12-05-15); 606.7 before the queued bookings' restorations (DEC-2026-12-01-18); DEC-2026-11-15-11's $586B, plus the status rule, plus work's booking (602.7 before it), less CLI-1's step-down (614.0 before it), plus I1 A (604.5 before it)
         before = HF.paths()
         for y in W:     # the rest of the plan's gap before the booking, plus health's first call
             rest = float(before[y]["agenda_gf_primary_bn"]) - HF.need_path(HF.seam())[y]["booked"]
-            self.assertAlmostEqual(paths[y], rest + calls[y] + WORK_BOOKING[y] + IMM1_ONBUDGET[y] + SS1_DONUT.get(y, 0.0) + HLT1E.get(y, 0.0) + R22.get(y, 0.0) + A3[y] + RESTORATIONS[y] + M1A[y] + B3C[y] + B3B.get(y, 0.0), delta=6, msg=y)
+            self.assertAlmostEqual(paths[y], rest + calls[y] + WORK_BOOKING[y] + IMM1_ONBUDGET[y] + SS1_DONUT.get(y, 0.0) + HLT1E.get(y, 0.0) + R22.get(y, 0.0) + A3[y] + RESTORATIONS[y] + M1A[y] + B3C[y] + B3B.get(y, 0.0) + B5[y], delta=6, msg=y)
         # with the streams from FY2030 and the steps from 2031, health's own sources exceed its need before 2035
         self.assertTrue(all(calls[y] < 0 for y in range(2030, 2035)))
 
