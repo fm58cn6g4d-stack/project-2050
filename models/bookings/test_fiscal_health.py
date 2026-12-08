@@ -153,13 +153,13 @@ class HealthBooking(unittest.TestCase):
         T = self.b["totals"]
         self.assertAlmostEqual(net, T["net_window"] + T["federal_coverage_net"] + T["seam_window"] + T["corrected_window"],
                                delta=0.002)
-        self.assertAlmostEqual(round(T["net_window"], 2), 21.74)
-        self.assertAlmostEqual(T["seam_window"], -1.28, delta=0.005)
+        self.assertAlmostEqual(round(T["net_window"], 2), 20.16)   # 21.74 before R07-R17 stage 2 batch 8 (hospitals 1.10, P4 row 17; the dossier quotes 21.74)
+        self.assertAlmostEqual(T["seam_window"], -1.235, delta=0.005)   # -1.28 before R07-R17 stage 2 batch 8 (hospitals 1.10)
         self.assertAlmostEqual(self.b["totals"]["federal_coverage_net"], -0.365, delta=0.005)   # part 6: $0.2-0.5T high
         self.assertLess(fedcov, 0)
         self.assertAlmostEqual(t(self.part("HLT-7", "worker-help")), 0.06, places=9)   # HLT-7.16, FY2033-38
         self.assertEqual(self.part("HLT-7", "worker-help")[2040], 0)
-        self.assertAlmostEqual(round(self.b["totals"]["with_contribution"], 2), 16.43)
+        self.assertAlmostEqual(round(self.b["totals"]["with_contribution"], 2), 15.24)   # 16.43 before R07-R17 stage 2 batch 8
 
     def test_status_rule_is_booked_once(self):
         """DEC-2026-11-12-19: care's base no longer covers people with no status beyond the residual; Emergency
@@ -172,8 +172,8 @@ class HealthBooking(unittest.TestCase):
         # part 2b's -$0.41T on care's base; on the corrected base the people removed cost the cost review's price for
         # the newly covered, with D1 and D5 (health_booking.status_rule(); #394's follow-up)
         sr_ = HB.status_rule(HB.corrected())
-        self.assertAlmostEqual(sr_["care_base"][1] / 1000, -0.4105, delta=0.0005)
-        self.assertAlmostEqual(self.b["totals"]["status_rule_window"], -0.2293, delta=0.0005)
+        self.assertAlmostEqual(sr_["care_base"][1] / 1000, -0.3982, delta=0.0005)   # -0.4105 before R07-R17 stage 2 batch 8 (hospitals 1.10)
+        self.assertAlmostEqual(self.b["totals"]["status_rule_window"], -0.2249, delta=0.0005)   # -0.2293 before R07-R17 stage 2 batch 8
         self.assertTrue(all(0.5 < sr_["scale"][y] < 0.7 for y in range(2031, 2041)))
         self.assertTrue(all(sr[y] < 0 for y in range(2031, 2041)))     # a saving from wave 1
         self.assertEqual(sr[2030], 0)
@@ -183,7 +183,7 @@ class HealthBooking(unittest.TestCase):
         # the same people as the immigration model's care_base_correction, whose coverage part it is
         SR = load("t_status_rule", ROOT / "dossiers/care/tools/status_rule.py")
         h = SR.health(1)
-        self.assertAlmostEqual(sum(h["removed"][y] for y in W), -429.5, delta=0.5)
+        self.assertAlmostEqual(sum(h["removed"][y] for y in W), -417.2, delta=0.5)   # -429.5 before R07-R17 stage 2 batch 8 (hospitals 1.10)
         self.assertGreater(sum(h["em_kept"][y] for y in W), 0)
         # DEC-2026-11-13-02: the DSH-type share, on everyone with no status as Medicaid moves into the plan
         dsh = h["dsh_kept"]
@@ -299,7 +299,7 @@ class HealthIncidence(unittest.TestCase):
         self.assertEqual(self.phase["C19"]["same_as"], "C19b")
 
     def test_household_total_is_the_dossiers(self):
-        self.assertAlmostEqual(self.inc["full_scale"]["household_removed"], 1547.3, delta=1.0)  # 6-cost.md part 8
+        self.assertAlmostEqual(self.inc["full_scale"]["household_removed"], 1554.0, delta=1.0)  # 6-cost.md part 8 says 1547.3, before R07-R17 stage 2 batch 8 (hospitals 1.10)
 
 
 if __name__ == "__main__":

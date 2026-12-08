@@ -735,7 +735,17 @@ def policy_lines(spine, audit_path):
                 for y in years:
                     ln["FY%d" % y] = fmt(part[y] * 1000)
                 lines.append(ln)
-    stale = sorted({pid for pid, _ in alloc} - seen)
+    # A ledger line held at nothing to the general fund (R07-R17 stage 2 batch 7: NSC-10 and P4 row 8's lines held until
+    # designed, SAF-10 held to its own sources) books no audit line; its placement stays for when it is designed.
+    held = set()
+    with open(os.path.join(ROOT, "models", "data", "inputs", "ledger-bills.csv"), newline="", encoding="utf-8") as f:
+        for b in csv.DictReader(f):
+            try:
+                if float(b["cost_mid"]) - float(b["own_revenue_mid"] or 0) <= 1e-12:
+                    held.add(b["id"])
+            except ValueError:
+                pass
+    stale = sorted({pid for pid, _ in alloc} - seen - held)
     if stale:
         raise SystemExit("policy-accounts.csv names lines the audit does not have: %s" % stale)
     return lines

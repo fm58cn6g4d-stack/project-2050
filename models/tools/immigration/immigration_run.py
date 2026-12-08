@@ -31,7 +31,7 @@ import immigration_model as M  # noqa: E402
 import immigration_path as P  # noqa: E402
 import immigration_labor as L  # noqa: E402
 
-MODEL_ID, VERSION, STATUS = 'MOD-immigration', '0.2.0', 'working'
+MODEL_ID, VERSION, STATUS = 'MOD-immigration', '0.3.0', 'working'
 SCENARIOS = ('central', 'low', 'high')
 INPUT_FILES = [M.PARAMETERS, M.PLAN, L.PARAMETERS,
                # read by care's path, which memo 6's coverage line and care's base correction run on

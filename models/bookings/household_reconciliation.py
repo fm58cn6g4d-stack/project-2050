@@ -44,6 +44,13 @@ D3_GROUPS = [
     ('Top-end income, estate and wealth taxes', 'cost',
      ['G3', 'G9', 'G11', 'G6', 'H1b', 'GX', 'G10', 'C18', 'C35', 'C38', 'C39', 'C41', 'C43', 'Settlement S01: GX narrowed: no second haircut on H1b\'s folded half'],
      ['G3', 'G9', 'G11', 'G6', 'H1b', 'GX', 'G10', 'C18', 'C35', 'C38', 'C39', 'C41', 'C43', 'GXg']),
+    # P4's top-end measures (DEC-2026-12-06-01, -05-13, -06-14; R07-R17 stage 2 batch 6): the surtax from FY2037, its
+    # third point and G11's band and tier, each with its own D3 row (settlement_booking.py write_d3)
+    ('P4\'s top-end measures: the surtax from FY2037, its third point, G11\'s band and tier', 'cost',
+     ['Settlement S14: An AGI surtax of 2 points above $100K/$200K (G19 B\'s step, kept in G24 B), from FY2037',
+      'Settlement S23: A third point of the AGI surtax above $100K/$200K, from FY2037',
+      'Settlement S24: G11 mark-to-market extended to the $10-50M band and the $50M-$1B tier, from FY2031'],
+     ['SURg', 'SUR3g', 'G11Tg']),
     ('IRS enforcement (G8)', 'cost', ['G8', 'IRS yield allowance with smaller capacity budget', 'G8P'], ['G8', 'IRSa']),
     ('Health streams and investment-income taxes', 'cost',
      ['HS1', 'HS2', 'HS3', 'HS4', 'H1a', 'HI H1a and Part A HLT-6 share',
@@ -266,8 +273,8 @@ ADDED = [
      'E1h is 30% of CLI-1 before the hold'),
     ('IRSa', 'IRS enforcement as booked: the yield allowance and the hiring lag', 'cost', 'enforcement', None,
      ['IRS yield allowance with smaller capacity budget', 'G8P'], 'D3\'s G8 is the ledger\'s $0.4T before them'),
-    ('AI4a', 'AI-4 as booked after the capacity trim (60% kept)', 'benefit', 'workers_ai', None, None,
-     'D3\'s E12 is the ledger\'s $0.2T; the adopted trim keeps $0.12T'),
+    ('AI4a', 'AI-4 as booked after the capacity trim (held out, P4 row 1; 60% kept before R07-R17 stage 2 batch 7)', 'benefit', 'workers_ai', None, None,
+     'D3\'s E12 is the ledger\'s $0.2T; held out until designed (DEC-2026-12-06-02 row 1), so nothing is kept ($0.12T before batch 7)'),
     ('CES', 'Clean electricity standard\'s capped payments (C3A), passed to electricity users', 'cost', 'energy', None,
      'C3A', 'Gross; its income-tax offset (CXA) is a scoring convention'),
     ('MR3', 'Zero-emission truck excise at 4%, with the EV fee ended after FY2030 (MR3, matched; net a cut)', 'cost',
@@ -310,6 +317,8 @@ BOUNDED = [
 PUBLIC = ['HLT-8', 'HLT-11', 'EDU-8', 'CLI-3', 'CLI-7', 'CLI-7N', 'CLI-7K', 'CLI-7C', 'CLI-9', 'CLI-10', 'CLI-10G',
           'CLI-13A', 'CLI-13F', 'CLI-4R', 'LAB-1', 'LAB-3', 'LAB-4.09', 'LAB-5', 'AI-1', 'AI-9', 'DEM-1', 'DEM-3',
           'DEM-11', 'DEM-16', 'DEM-17', 'DEM-17.02', 'CRT-P1', 'CRT-20.01', 'CAP-7', 'CAP-8', 'CAP-7S', 'CAP-7P', 'APP-29',
+          # R07-R17 stage 2 batch 5: state enforcement partners, line-worker training, permitting staff, HUD and RD capacity
+          'LAB-7P', 'LAB-8L', 'CLI-14P', 'HOU-ADM',
           'NSC-8', 'SAF-10', 'MOV-29', 'MOV-30', 'MOV-31', 'DEV-P permanent development programs',
           'Smaller capacity and AI authorizations', 'SSA OASDI capacity reclassification',
           'Settlement S08: Defense restructured, 5% below the flat-real path by FY2033',
@@ -323,7 +332,9 @@ TIMING = ['2029 delivery advance from 2030 surge', 'FY2029 line: HLT-1E (fiscal-
           # taxes D3 already counts at their full-year amounts
           'FY2029 line: FAM-1E (fiscal-fy2029.csv)', 'FY2029 line: APP-29 (fiscal-fy2029.csv)',
           'FY2029 line: G31P (fiscal-fy2029.csv, receipts)', 'G31P', 'C1T', 'CLI-5H',
-          'Settlement S14: An AGI surtax of 2 points above $100K/$200K (G19 B\'s step, kept in G24 B), from FY2040',
+          # R07-R17 stage 2 batch 5: FY2029 cash outside the window
+          'FY2029 line: HLT-4 (fiscal-fy2029.csv)', 'FY2029 line: DEM-11 (fiscal-fy2029.csv)',
+          'FY2029 line: LAB-8L (fiscal-fy2029.csv)', 'FY2029 line: CLI-14P (fiscal-fy2029.csv)',
           'Settlement S12: The SALT-workaround fix (outside screen; G19 B\'s step, kept in G24 B), from FY2037',
           'Settlement S13: Limits on itemized deductions beyond C39 (G19 B\'s step, kept in G24 B), from FY2037',
           'Settlement S15: A broad VAT at 2.88% from FY2035 (two-year phase-in), net of the income and payroll offset',
@@ -470,8 +481,10 @@ def build():
             dec, y40 = 0.3 * B[lines_[0]]['out'], 0.3 * B[lines_[0]]['out40']
         else:
             sgn = 1.0
-            dec = sum((B[ln]['rev'] if side == 'cost' else B[ln]['out']) for ln in lines_)
-            y40v = [(B[ln]['rev40'] if side == 'cost' else B[ln]['out40']) for ln in lines_]
+            # a line held to zero (R07-R17 stage 2 batch 7: NSC-10, P4 row 2) has no booked amount: its row is zero
+            Z = dict(rev=0.0, out=0.0, rev40=0.0, out40=0.0)
+            dec = sum((B.get(ln, Z)['rev'] if side == 'cost' else B.get(ln, Z)['out']) for ln in lines_)
+            y40v = [(B.get(ln, Z)['rev40'] if side == 'cost' else B.get(ln, Z)['out40']) for ln in lines_]
             y40 = None if any(v is None for v in y40v) else sum(y40v)
             if aid in ('CROP',):          # a cut in outlays is a cost to the farm operators
                 dec, y40 = -sum(B[ln]['out'] for ln in lines_), -sum(B[ln]['out40'] for ln in lines_)

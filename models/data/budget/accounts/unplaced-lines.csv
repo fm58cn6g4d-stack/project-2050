@@ -7,20 +7,15 @@ SETTLEMENT-S08,outlay,a topline rule: the defense restructuring names cuts witho
 APP-29,outlay,names no programs: memo G32 D's placeholder (DEC-2026-12-01-04)
 LINE-FY2029-LINE-APP-29-FISCAL-FY2029-CSV,outlay,names no programs: memo G32 D's placeholder (DEC-2026-12-01-04)
 DEM-17,outlay,names no programs: the public space fund names no administering account
-AI-1,outlay,several agencies with no sourced split
 CAP-8,outlay,several agencies with no sourced split
 CLI-3,outlay,several agencies with no sourced split
 CLI-5,outlay,several agencies with no sourced split
 CLI-11,outlay,several agencies with no sourced split
 EDU-4,outlay,several agencies with no sourced split
-EDU-8,outlay,several agencies with no sourced split
 LAB-3,outlay,several agencies with no sourced split
-NSC-8,outlay,several agencies with no sourced split
-NSC-10,outlay,several agencies with no sourced split
 MOV-29,outlay,several agencies with no sourced split: the transportation model does not save its package by account
 MOV-30,outlay,several agencies with no sourced split: the transportation model does not save its package by account
 MOV-31,outlay,several agencies with no sourced split: the transportation model does not save its package by account
-AI-9,outlay,a tax credit: lower receipts on CBO's convention; the split is not sourced
 LAB-5,outlay,a tax credit: lower receipts on CBO's convention; the split is not sourced
 SETTLEMENT-S19,outlay,a tax credit: lower receipts on CBO's convention; the split is not sourced
 INC-5,outlay,a net effect across programs: the floor's forgone offsets in SNAP SSI housing and others
@@ -28,3 +23,6 @@ LAB-1,outlay,a net effect across programs: CBO's net indirect effect of the wage
 CLI-2O,outlay,a net effect: carbon receipts less the dividend booked as one net line
 LINE-EDU-REPLACEMENT-NET-OF-EXISTING-LAW-AND-,outlay,a net effect: the education fund net of the transfers it replaces
 LINE-DEV-P-PERMANENT-DEVELOPMENT-PROGRAMS,outlay,sized against accounts but not saved by account (legacy capacity comparison)
+CLI-14P,outlay,several agencies with no sourced split
+LINE-FY2029-LINE-CLI-14P-FISCAL-FY2029-CSV,outlay,several agencies with no sourced split
+LINE-FY2029-LINE-HLT-4-FISCAL-FY2029-CSV,outlay,several agencies with no sourced split

@@ -206,6 +206,29 @@ class SecureFloorRules(unittest.TestCase):
         kid = self.taxed(age_h=40, wage_h=10000, filestat=4, n_dep=1, n_dep_6_16=1)
         self.assertEqual(inc1_childless_eitc(kid, self.L), 0)                # families with children: unchanged
 
+    def test_inc1_upper_tier(self):
+        """INC-1's upper tier (DEC-2026-12-06-13): booked at rate 0, so zero for every unit; switched on, a rate of
+        each working-age childless worker's pay up to the cap, phased out over $90-130K ($180-260K joint)."""
+        from rules import INC1_UPPER, RULES, inc1_upper_amounts, inc1_upper_tier
+        self.assertEqual(INC1_UPPER["rate"], 0.0)                            # booked at zero (batch 10)
+        self.assertIs(RULES["inc1_upper_tier"], inc1_upper_tier)
+        self.assertEqual(inc1_upper_tier(self.taxed(age_h=40, wage_h=30000), self.L), 0.0)
+        cap, lo, hi = inc1_upper_amounts(self.L)
+        self.assertTrue(20000 < cap < 23000 and 90000 < lo < hi < 140000)    # 2026 dollars indexed to 2029
+        on = dict(INC1_UPPER, rate=0.005)
+        u = self.taxed(age_h=40, wage_h=50000)
+        self.assertAlmostEqual(inc1_upper_tier(u, self.L, on), 0.005 * cap)
+        j = self.taxed(age_h=40, age_s=40, wage_h=50000, wage_s=10000, filestat=1)
+        self.assertEqual(j["t_fs"], "joint")
+        self.assertAlmostEqual(inc1_upper_tier(j, self.L, on), 0.005 * (cap + 10000))     # each worker's pay to the cap
+        mid = self.taxed(age_h=40, wage_h=(lo + hi) / 2)
+        self.assertAlmostEqual(inc1_upper_tier(mid, self.L, on), 0.005 * cap * (hi - mid["t_agi"]) / (hi - lo))
+        self.assertEqual(inc1_upper_tier(self.taxed(age_h=40, wage_h=hi + 1), self.L, on), 0.0)
+        self.assertEqual(inc1_upper_tier(self.taxed(age_h=66, wage_h=30000), self.L, on), 0.0)          # 65 or older
+        self.assertEqual(inc1_upper_tier(self.taxed(age_h=40, age_s=65, wage_h=30000, filestat=1), self.L, on), 0.0)
+        kid = self.taxed(age_h=40, wage_h=30000, filestat=4, n_dep=1, n_dep_6_16=1)
+        self.assertEqual(inc1_upper_tier(kid, self.L, on), 0.0)              # a qualifying child: not this tier
+
     def test_care_credit_rate(self):
         self.assertEqual(cdctc_rate(15000, "single"), 0.50)
         self.assertEqual(cdctc_rate(15001, "single"), 0.49)                  # each $2,000 or fraction

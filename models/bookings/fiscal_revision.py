@@ -202,6 +202,12 @@ def plug_path(bk, kind, start, rate, pp):
 # not re-solved at each run; test_fiscal_revision.py checks that goal B's solve on the plan without G24 B still gives it.
 BOOKED_MIX = ('OUT', 'DED', 'SUR')
 VAT_RATE, VAT_START = 2.88, 2035
+# P4's top-end measures (DEC-2026-12-06-01, booked in R07-R17 stage 2 batch 6): the AGI surtax from FY2037, G19 B's
+# first-step year, not FY2040 (settlement S14), and a third point of the same surtax from FY2037 (S23), half the booked
+# 2-point line (memo G24: "holds up, at about $190B" in FY2040, 0.175% of GDP a point). SOURCES keeps G19 B's FY2040
+# start: the mixes and goal solves below re-run the decided G19 B and G24 B screens as they were priced.
+SUR_START = 2037
+SUR3_POINTS = 1.0
 # The VAT's price step (the estimation-bias audit's C5, notes/estimation-bias-audit.md 3.6; a re-estimate booked in
 # R07-R17 stage 2's batch 3 as settlement items S20 and S21). Reading (a) of the fair-financing milestone review's B-1:
 # prices rise once by about the rate and the Federal Reserve allows it, so (1) indexed outlays rise by the rate: Social
@@ -213,11 +219,12 @@ VAT_RATE, VAT_START = 2.88, 2035
 # also indexed to prices, which would raise less (a cost), and the plan's dollar thresholds, which would raise more.
 PRICE_STEP_BASE_2040 = 4170.0            # $B of FY2040 outlays that rise with prices (audit 3.6: $120B at 2.88%)
 _BOOKING = {}
-REVISION_D3_ROWS = ('OUTg', 'DEDg', 'VATg', 'VATRg')   # their D3 rows in scenario Q-G (settlement_booking.REVISION_D3)
+REVISION_D3_ROWS = ('OUTg', 'DEDg', 'VATg', 'VATRg', 'SURg', 'SUR3g')   # their D3 rows in scenario Q-G (settlement_booking.REVISION_D3)
 
 
 def booking():
-    """The booked paths, $B by year, + raises revenue or cuts outlays: OUT, DED, SUR; VAT (net of the income and payroll
+    """The booked paths, $B by year, + raises revenue or cuts outlays: OUT, DED, SUR (from FY2037) and SUR3 (its third
+    point, from FY2037; DEC-2026-12-06-01); VAT (net of the income and payroll
     offset, before the rebate); VATR (the rebate's cost, phased out by G30); VATP and VATO (C5: the price step on
     indexed outlays, a cost, and the offset it takes away, revenue); PH-3 (G17 B's hold on CLI-1, from
     fiscal_frontier.phasing on the plan without it). Cached: settlement_booking.derive() calls it for each item."""
@@ -225,6 +232,9 @@ def booking():
         B = base()
         bk = B['bk']
         out = source_paths(bk, BOOKED_MIX)
+        _, lvl, _, _, _, ramp, _ = SOURCES['SUR']
+        out['SUR'] = path(bk, lvl, SUR_START, ramp)                       # S14, from FY2037 (DEC-2026-12-06-01)
+        out['SUR3'] = path(bk, lvl * SUR3_POINTS / 2, SUR_START, ramp)    # S23, the third point
         ph = {y: K.m.phase(y, VAT_START, 2) for y in YEARS}
         out['VAT'] = {y: VAT_RATE * K.VAT_POINT_2040 * bk.gdp[y] / bk.gdp[2040] * ph[y] for y in YEARS}
         out['VATR'] = {y: VAT_RATE * vat_point(bk, y)[1] * ph[y] for y in YEARS}

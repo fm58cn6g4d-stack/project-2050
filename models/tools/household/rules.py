@@ -98,6 +98,49 @@ def inc1_childless_eitc(u, L):
     return new - u["t_eitc"]
 
 
+# INC-1's upper tier, the B3 guard (DEC-2026-12-06-13; R07-R17 stage 2 batch 10). Booked at a rate of 0: B3 reads 9.1%
+# on the booked rows, under its 10% line, so option A sizes to zero. Switching it on is a change to `rate` here (and
+# the row, key and budget line that carry its cost; memo R07-R17-stage2-b10-b3-guard); B3 crossing 10% goes to Espen
+# first (DEC-2026-12-04-36). Dollar amounts are 2026 dollars, indexed as the earned income credit's are (chained CPI-U,
+# sec. 32(j), $10 steps); the phase-out points double on a joint return.
+INC1_UPPER = {
+    "rate": 0.0,                 # share of each worker's pay up to `pay_cap`; booked 0.0 (DEC-2026-12-06-13, sized in batch 10)
+    "pay_cap": 20000,            # pay counted per worker (head and spouse), 2026 dollars
+    "po_start": 90000,           # phase-out starts, AGI, 2026 dollars ($180,000 joint)
+    "po_end": 130000,            # phase-out ends, AGI, 2026 dollars ($260,000 joint)
+    "first_tax_year": 2035,      # from tax year 2035, when the health contribution and the VAT start (the row's profile)
+    "base_year": 2026,
+}
+
+
+def inc1_upper_amounts(L, P=None):
+    """The upper tier's pay cap and phase-out points for tax year L['year'], indexed from 2026 as sec. 32(j) indexes
+    the credit's amounts (chained CPI-U for the year ending in August of the prior year, rounded down to $10)."""
+    P = P or INC1_UPPER
+    f = econ("chained_cpiu", L["year"] - 1) / econ("chained_cpiu", P["base_year"] - 1)
+    step = lambda x: int(x * f // 10) * 10     # noqa: E731
+    return step(P["pay_cap"]), step(P["po_start"]), step(P["po_end"])
+
+
+def inc1_upper_tier(u, L, P=None):
+    """INC-1's upper tier (`DEC-2026-12-06-13`): a refundable credit for working-age units (no head or spouse 65 or
+    older) with no qualifying child, claimed on the earned income credit's line and Schedule EIC. `rate` of each
+    worker's pay (wages and self-employment earnings, head and spouse each) up to the pay cap, phased out linearly
+    between the two AGI points (doubled on a joint return). A separate tier beside INC-1.01's phase-in, not more of it:
+    it does not change `inc1_childless_eitc`. Full effect on the unit's law year; the tier starts in tax year 2035,
+    which the row's year profile carries, as for the model's other 2035 items. Zero while `rate` is 0 (as booked)."""
+    P = P or INC1_UPPER
+    if not P["rate"] or eitc_kids(u) or max(u["age_h"], u["age_s"] or 0) >= 65:
+        return 0.0
+    cap, lo, hi = inc1_upper_amounts(L, P)
+    pay = min(max(u["wage_h"] + u["se_h"], 0), cap) + min(max(u["wage_s"] + u["se_s"], 0), cap)
+    if u["t_fs"] == "joint":
+        lo, hi = 2 * lo, 2 * hi
+    agi = u["t_agi"]
+    left = 1.0 if agi <= lo else 0.0 if agi >= hi else (hi - agi) / (hi - lo)
+    return P["rate"] * pay * left
+
+
 def inc1_02_age_aligned(u, L):
     """INC-1.02's other reading, for the record, not a key: if the credit's age test were aligned to the child
     benefit's (children under 18), children 18 and students 19-23 would stop qualifying. The unit's change in its
@@ -184,4 +227,4 @@ def cdctc_refundable(u, L, spend_scale=1.0, school_age_netted=0.0):
 
 RULES = {"ss_above_cap": ss_above_cap, "afa_child_benefit": afa_child_benefit, "surtax_100k": surtax_100k, "broad_20k": broad_20k,
          "inc1_childless_eitc": inc1_childless_eitc, "ssi_exclusions_indexed": ssi_exclusions_indexed,
-         "cdctc_refundable": cdctc_refundable}
+         "cdctc_refundable": cdctc_refundable, "inc1_upper_tier": inc1_upper_tier}

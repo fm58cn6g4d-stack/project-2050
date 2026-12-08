@@ -151,7 +151,7 @@ Every input is one row of `parameters.csv`, on the toolkit's parameter schema (`
 | `esi.worker_share` Worker share of the family premium | 0.264 | share | 2026 | evidence | EV-CAR-111; EV-CAR-112 |  |
 <!-- generated:parameters:end -->
 
-Not in the file, and where each is: the reform parameters of the decided plan (the American Family Act credit, the 2021 childless credit, the care credit and guarantee charge, the surtaxes, the plan's layers in `families.py`) are plan design, not current law, and stay in `rules.py` and `families.py`; the labeled assumptions A-1 to A-10 below are structural choices (which CBO series moves which amount), not single numbers; the typed incidence keys and rows are the budget model's adopted inputs (`models/data/inputs/`). Listed in Known issues.
+Not in the file, and where each is: the reform parameters of the decided plan (the American Family Act credit, the 2021 childless credit and INC-1's upper tier, the B3 guard, booked at a rate of 0 (`INC1_UPPER`, `DEC-2026-12-06-13`), the care credit and guarantee charge, the surtaxes, the plan's layers in `families.py`) are plan design, not current law, and stay in `rules.py` and `families.py`; the labeled assumptions A-1 to A-10 below are structural choices (which CBO series moves which amount), not single numbers; the typed incidence keys and rows are the budget model's adopted inputs (`models/data/inputs/`). Listed in Known issues.
 
 ### Data
 

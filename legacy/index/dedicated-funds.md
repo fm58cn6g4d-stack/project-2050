@@ -57,15 +57,15 @@ Rates are the 2026 Trustees' HI cost and income rates for every year they publis
 
 ## Paid leave (FAM-3)
 
-The contribution starts at 0.60% of covered payroll in 2030 (Trustees' taxable payroll used as the base, estimate) and benefits start in 2031, ramping over 2 years. Benefit cost is set so 2030-39 benefits match the ledger's FAM-3 range ($0.6T / $0.9T / $1.4T). The rule: when the reserve is below 1 year of next year's benefits the rate steps up 0.10 points the next January, to 1.10%; above 1.5 years it steps back down; a shortfall at the cap is a Treasury loan repaid with interest.
+The contribution starts at 0.60% of covered payroll in 2030 (Trustees' taxable payroll used as the base, estimate) and benefits start in 2031, ramping over 2 years. Benefit cost is set so 2030-39 benefits on the calibration ramp (0.5/0.8) match the ledger's FAM-3 range; the booked ramp is 0.25/0.8 ($0.6T / $0.9T / $1.4T). The rule: when the reserve is below 1 year of next year's benefits the rate steps up 0.10 points the next January, to 1.10%; above 1.5 years it steps back down; a shortfall at the cap is a Treasury loan repaid with interest.
 
 **Check:** at 0.60% the contribution raises $0.97T in 2030-39 (ledger P1: $0.90T) and $1.78T at the 1.10% cap (the ledger's high end, $1.28T, was set at the old 0.85% cap).
 
 | Take-up case | Mature cost (% of payroll) | First step-up | Rate 2035 / 2039 / 2050 | Receipts 2030-39 | Benefits 2030-39 | Treasury loan owed 2039 / 2050 ($B) |
 | --- | --- | --- | --- | --- | --- | --- |
-| low | 0.43% | 2031 | 0.60% / 0.60% / 0.60% | $0.89T | $0.58T | 0 / 0 |
-| mid | 0.65% | 2031 | 0.80% / 0.60% / 0.60% | $1.05T | $0.88T | 0 / 0 |
-| high | 1.01% | 2031 | 1.10% / 1.10% / 1.10% | $1.46T | $1.36T | 0 / 0 |
+| low | 0.43% | 2031 | 0.60% / 0.60% / 0.60% | $0.89T | $0.57T | 0 / 0 |
+| mid | 0.65% | 2031 | 0.70% / 0.60% / 0.70% | $0.99T | $0.85T | 0 / 0 |
+| high | 1.01% | 2031 | 1.10% / 1.10% / 0.90% | $1.46T | $1.33T | 0 / 0 |
 
 **Reading.** At low and middle take-up the fund pays its way at or near 0.60%. At high take-up the mature cost (1.01% of payroll) is below the 1.10% ceiling (Espen, October 26), so the rate steps up to cover it and the Treasury loan is a bridge: it peaks at $0B, is $0B in FY2039 (the domain file's about $120B, estimate) and is repaid by 2040. A benefit adjustment or the general-fund backstop (FAM-3E) is needed only if the mature cost rises above the ceiling.
 
@@ -77,11 +77,11 @@ From the transportation model (`transportation/moving_america.py`, Draft 2's des
 | --- | --- | --- | --- | --- |
 | 2029 | 43 / 77 / 34 | 7 / 24 / 17 | 0 / 18 / 18 | 0 |
 | 2030 | 46 / 78 / 32 | 11 / 33 / 22 | 1 / 30 / 28 | 0 |
-| 2031 | 51 / 80 / 28 | 17 / 36 / 19 | 3 / 39 / 36 | 0 |
+| 2031 | 50 / 80 / 30 | 15 / 36 / 21 | 3 / 39 / 36 | 0 |
 | 2032 | 55 / 84 / 29 | 21 / 40 / 19 | 8 / 40 / 32 | 0 |
-| 2034 | 64 / 92 / 28 | 31 / 44 / 14 | 14 / 52 / 38 | 0 |
+| 2034 | 64 / 92 / 28 | 30 / 44 / 14 | 14 / 52 / 38 | 0 |
 | 2036 | 74 / 101 / 27 | 41 / 48 / 7 | 21 / 59 / 38 | 0 |
-| 2038 | 91 / 106 / 14 | 43 / 52 / 9 | 25 / 43 / 18 | 0 |
+| 2038 | 91 / 106 / 15 | 43 / 52 / 9 | 25 / 43 / 18 | 0 |
 | 2040 | 101 / 111 / 10 | 49 / 56 / 7 | 30 / 43 / 13 | 0 |
 | 2042 | 109 / 117 / 8 | 54 / 60 / 6 | 37 / 48 / 11 | 0 |
 | 2044 | 118 / 123 / 5 | 60 / 64 / 4 | 43 / 48 / 6 | 0 |
@@ -116,4 +116,4 @@ Historical comparison: Espen subsequently adopted the full EDU-9B scope and payr
 | E1 counted ($0.35T) | 1.38 | -509 (2049) / -509 | +56 (2039) / +210 |
 | E1's new money only ($0.15T) | 1.50 | -1283 (2049) / -1283 | -564 (2049) / -564 |
 
-The domain file estimates about 1.4 points with REV-E1 counted, and slightly above with only its new money (estimate). General-fund relief if taken up: FAM-2, EDU-1, EDU-3 and EDU-4 leave the general fund, $1.89T in 2030-39 on the long-term model's rows (domain file: $1.23T), plus the current spending the fund absorbs (about $0.77T, estimate).
+The domain file estimates about 1.4 points with REV-E1 counted, and slightly above with only its new money (estimate). General-fund relief if taken up: FAM-2, EDU-1, EDU-3 and EDU-4 leave the general fund, $1.78T in 2030-39 on the long-term model's rows (domain file: $1.23T), plus the current spending the fund absorbs (about $0.77T, estimate).

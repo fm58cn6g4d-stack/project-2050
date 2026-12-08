@@ -24,7 +24,7 @@ bill,INC-5,,out_other_mandatory,,1,cpi,,1.008251,,,"The exclusion rule's forgone
 bill,EDU-1,,out_other_mandatory,,3,gdp,,,,,Formula funding steps up over three years
 bill,EDU-3,,out_other_mandatory,,1,cpi,,,,,"Universal meals at once, price-indexed"
 bill,EDU-4,,out_disc_nondefense,,2,gdp,,,,,
-bill,EDU-5,,out_other_mandatory,,1,cpi,,,,,Pell increment indexed to prices
+bill,EDU-5,,out_other_mandatory,,1,cpi,,,,,"Pell increment indexed to prices; from R07-R17 stage 2 batch 7 the FY2030-39 shape is fiscal-years.csv (the three-year phase-in, P4 row 33)"
 bill,EDU-7,,out_other_mandatory,,1,gdp,,,,,Repeal saves from the first year
 bill,EDU-8,,out_disc_nondefense,,2,gdp,,,,,
 bill,SS-1,,out_social_security,,1,special_ss,,,,,"D8 package: net -$4.80T in window (cost $0.19T less own revenue $4.99T; the donut closed from 2031, DEC-2026-11-27-01); the recovery budget replaces this row with its fund run; after 2039 the benefit credit and CPI-E grow faster than the revenue, so the net saving shrinks ~1.5% a year relative to GDP (estimate)"
@@ -36,10 +36,10 @@ bill,CLI-6,,out_other_mandatory,,1,gdp,,,,,
 bill,CLI-7,,out_other_mandatory,,1,gdp,,,,,
 bill,HOU-1,,out_other_mandatory,,2,gdp,,0.55,,,Component paths in fiscal-components.csv book dossiers/home/6-cost.md section 1.2 line by line (housing fix step 7); aggregate columns retained for reference
 bill,HOU-7,,out_other_mandatory,,1,gdp,,,,,
-bill,LAB-1,,out_other_mandatory,,1,gdp,,0.999975,,,"Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's (work booking). Category out_other_mandatory, not discretionary (DEC-2026-12-01-28): the row is CBO's net of mandatory outlays and revenues; discretionary outlays are $0.13B of CBO's $54.1B (The Budgetary Effects of the Raise the Wage Act of 2021, table 2)"
+bill,LAB-1,,out_other_mandatory,,1,gdp,,0.999975,,,Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's (work booking)
 bill,LAB-5,,out_other_mandatory,2031,1,gdp,2036,0.000000,,,Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's (work booking)
 bill,LAB-8,,out_disc_nondefense,,2,gdp,,0.983518,,,Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's (work booking)
-bill,LAB-9,,out_other_mandatory,,4,gdp,,0.983084,,,Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's (work booking)
+bill,LAB-9,,out_other_mandatory,,4,gdp,,0.983090,,,Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's (work booking)
 bill,LAB-9D,,out_other_mandatory,,1,gdp,,,,,Authorization only; its cost sits in LAB-9
 bill,COM-1,,out_disc_nondefense,,1,gdp,,,,,
 bill,IMM-1,,out_other_mandatory,,1,gdp,,,,,"Components in fiscal-components.csv (immigration booking, dossiers/immigration/6-cost.md part 6): cost rising through the decade as statuses and coverage phase in, on the dossier's fiscal-year path; revenue effects in IMM-EV and IF1T"
@@ -129,10 +129,10 @@ bill,CLI-10,,out_other_mandatory,,1,gdp,,0.0,,,"Time-limited capital (D4-B): sha
 bill,CLI-5H,,out_other_mandatory,2040,1,cpi,,,,,"Nothing in FY2030-39 (inside CLI-5); from FY2040 fiscal-after.csv, then CPI (clean power booking)"
 bill,CLI-11,,out_other_mandatory,,1,gdp,,0.797989,,,"Shape in fiscal-years.csv; perm fitted so FY2040 is the path's $0.7B, then GDP (clean power booking)"
 bill,CLI-3A,,out_other_mandatory,,1,gdp,,0.0,,,"Pays out nothing (DEC-2026-11-14-02): the standard's payments are all general-fund receipts (C3A); kept at zero so the provision stays visible (clean power booking)"
-bill,CLI-4R,,out_other_mandatory,,1,gdp,,1.052721,,,"Shape in fiscal-years.csv; perm fitted so FY2040 is the model path's $1.6B, then GDP (clean power booking)"
+bill,CLI-4R,,out_other_mandatory,,1,gdp,,1.560256,,,"Shape in fiscal-years.csv; perm fitted so FY2040 is the model path's $1.6B, then GDP (clean power booking)"
 base revenue,C1T,,rev_individual,2040,1,gdp,,,,,"Nothing in FY2030-39; from FY2040 fiscal-after.csv, then GDP (DEC-2026-11-13-13; clean power booking)"
-base revenue,C3A,,rev_individual,,1,gdp,,1.141824,,,"The standard's payments: shape in fiscal-years.csv; perm fitted so FY2040 is the energy model's $41.4B, then GDP (clean power booking)"
-base revenue,CXA,,rev_individual,,1,gdp,,1.141824,,,24.4% offset on C3A: shape in fiscal-years.csv; perm as C3A (clean power booking)
+base revenue,C3A,,rev_individual,,1,gdp,,1.148748,,,"The standard's payments: shape in fiscal-years.csv; perm fitted so FY2040 is the energy model's $41.4B, then GDP (clean power booking)"
+base revenue,CXA,,rev_individual,,1,gdp,,1.148748,,,24.4% offset on C3A: shape in fiscal-years.csv; perm as C3A (clean power booking)
 base revenue,HCU,,rev_individual,,1,rev_individual>gdp,,0.994746,,,"Health financing booking (DEC-2026-11-15-09 to -24): shape in fiscal-years.csv (the fold-in from the January 2035 endpoint, HCU and HEC from 2031, the streams from FY2030: DEC-2026-11-16-01 to -03); perm fitted so FY2040 is $770.3B, then the row's category (health_booking.py)"
 base revenue,HCW,,rev_payroll,,1,rev_payroll,,1.002510,,,"Health financing booking (DEC-2026-11-15-09 to -24): shape in fiscal-years.csv (the fold-in from the January 2035 endpoint, HCU and HEC from 2031, the streams from FY2030: DEC-2026-11-16-01 to -03); perm fitted so FY2040 is $-326.4B, then the row's category (health_booking.py)"
 base revenue,HCA,,rev_payroll,,1,rev_payroll,,1.002581,,,"Health financing booking (DEC-2026-11-15-09 to -24): shape in fiscal-years.csv (the fold-in from the January 2035 endpoint, HCU and HEC from 2031, the streams from FY2030: DEC-2026-11-16-01 to -03); perm fitted so FY2040 is $-53.5B, then the row's category (health_booking.py)"
@@ -148,12 +148,16 @@ base revenue,H1a,,rev_individual,,1,rev_individual>gdp,,0.994691,,,"Health finan
 bill,LAB-4.09,,out_other_mandatory,,1,gdp,2034,0.000000,,,Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's (work booking)
 bill,LAB-3,,out_disc_nondefense,,1,gdp,,1.066470,,,Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's (work booking)
 bill,LAB-11,,out_other_mandatory,,1,gdp,,0.997874,,,Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's (work booking)
-bill,LAB-18,,out_other_mandatory,,1,gdp,,1.002296,,,Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's (work booking)
+bill,LAB-18,,out_other_mandatory,,1,gdp,,0.991901,,,Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's (work booking)
 base revenue,LAB-11T,,rev_individual,,1,gdp,,1.003944,,,"Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's, then GDP (work booking)"
-base revenue,LAB-18T,,rev_individual,,1,gdp,,1.001966,,,"Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's, then GDP (work booking)"
+base revenue,LAB-18T,,rev_individual,,1,gdp,,1.003599,,,"Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's, then GDP (work booking)"
 base revenue,LAB-2P,,rev_individual,,1,gdp,,1.084064,,,"Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's, then GDP (work booking)"
 bill,DEM-17.02,,out_disc_nondefense,,1,gdp,,0.962904,,,The foundation's path (fiscal-years.csv); perm fitted so FY2040 is the path's (democratic renewal booking)
 bill,CRT-20.01,,out_disc_nondefense,,1,gdp,,0.908600,,,The foundation's path (fiscal-years.csv); perm fitted so FY2040 is the path's (democratic renewal booking)
+bill,LAB-7P,,out_disc_nondefense,,1,gdp,,0.000000,,,"Shape in fiscal-years.csv, FY2031-38, none after (R07-R17 stage 2 batch 5)"
+bill,LAB-8L,,out_disc_nondefense,,1,gdp,,0.000000,,,"Shape in fiscal-years.csv, FY2030-35, none after; FY2029 in fiscal-fy2029.csv (R07-R17 stage 2 batch 5)"
+bill,CLI-14P,,out_disc_nondefense,2030,1,gdp,,1.0,,,"A share of GDP every year, 0.00083%, from FY2029 (FY2029 in fiscal-fy2029.csv); permanent (R07-R17 stage 2 batch 5)"
+bill,HOU-ADM,,out_disc_nondefense,,1,gdp,,0.000000,,,"Shape in fiscal-years.csv, FY2030-34, none after (R07-R17 stage 2 batch 5)"
 bill,CAP-7P,,out_disc_nondefense,,1,gdp,,0.000000,,,The foundation's path (fiscal-years.csv); perm fitted so FY2040 is the path's (democratic renewal booking)
 base revenue,G8P,,rev_individual,,1,gdp,,0.000000,,,The foundation's path (fiscal-years.csv); perm fitted so FY2040 is the path's (democratic renewal booking)
 base revenue,G31P,,rev_individual,,1,gdp,,0.000000,,,FY2030 only (fiscal-years.csv): the decided taxes' first-year timing under G31 option 2+ with G11 (DEC-2026-12-01-02); FY2029 in fiscal-fy2029.csv

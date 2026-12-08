@@ -275,7 +275,10 @@
     "VATPs",
     "VATPi",
     "VATPn",
-    "VATPc"
+    "VATPc",
+    "SURg",
+    "SUR3g",
+    "G11Tg"
    ],
    "remove": [
     "C19b",

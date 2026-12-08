@@ -90,6 +90,10 @@ def fiscal():
     return _load("wrk_fiscal", os.path.join(HERE, "fiscal-model.py"))
 
 
+# Rows the ledger keeps to $0.1B (ledger-build.py EXACT_ROWS): LAB-9 once halved (R07-R17 stage 2 batch 7, P4 row 32)
+EXACT = {"LAB-9"}
+
+
 def r(x, n=4):
     return round(x + 0.0, n)
 
@@ -117,7 +121,7 @@ def booking():
         c = [_sum(by, ids, "central", k) for k in range(11)]
         lo, hi = sorted([P.dec([_sum(by, ids, "low", k) for k in range(11)]) / 1000,
                          P.dec([_sum(by, ids, "high", k) for k in range(11)]) / 1000])
-        mid = r(P.dec(c) / 1000, 3)
+        mid = r(P.dec(c) / 1000, 4 if rid in EXACT else 3)
         ledger[rid] = (r(lo, 3), mid, r(hi, 3))
         years[rid] = [r(c[k], 4) for k in range(10)]
         fy2040[rid] = c[10]
@@ -282,7 +286,7 @@ def write_inputs(b):
     led, prof, yrs, rev, prev, ends = [], [], [], [], [], {}
     for rid, (lo, mid, hi) in b["ledger"].items():
         how, cat, label = b["meta"][rid]
-        row = dict(id=rid, cost_lo=f"{lo:.3f}", cost_mid=f"{mid:.3f}", cost_hi=f"{hi:.3f}")
+        row = dict(id=rid, cost_lo=f"{lo:.3f}", cost_mid=(f"{mid:.4f}" if rid in EXACT else f"{mid:.3f}"), cost_hi=f"{hi:.3f}")
         if how == "new":
             row.update(legacy_id="—", bill=label, domain="Labor", source="dossiers/work/6-cost.md",
                        rail=RAIL.get(rid, "R2"), channel="General fund", own_revenue_mid="0", basis="estimate",

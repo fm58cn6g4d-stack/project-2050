@@ -70,6 +70,11 @@ def below_line_share(y, end_share):
     return end_share * (y - T.LTC_START) / (2040 - T.LTC_START) if y >= T.LTC_START else 0.0
 
 
+# The tiers below the top (about 70% of spending): 10% lower (memo 17 option 2), and a further 10% of their budgets
+# from R07-R17 stage 2 batch 8 (DEC-2026-12-06-02, P4 row 13). 0.10 before batch 8.
+TIER_CUT = 0.20
+
+
 def part_b(i):
     lines = {k: {} for k in ('bridge', 'memo6b', 'below_line', 'opt2', 'opt4', 'memo8c', 'opt5', 'state_option')}
     # Fiscal years (Medicaid match). $24B in FY2030 is the full 10 points (3b). The 6 entry points run from
@@ -86,8 +91,9 @@ def part_b(i):
         s = T.served(y)                  # new users served (HLT-9.07 as the workforce allows, DEC-2026-12-04-16)
         lines['memo6b'][y] = first6b[i] * G ** t
         lines['below_line'][y] = -R.medicaid_home(y) * below_line_share(y, R.ATTRITION_2040[i]) / 1e9
-        # option 2's 10% lower tiers apply to the budgets paid: today's users and the new users served
-        lines['opt2'][y] = -0.07 * (R.RICHER_2035[i] / 1e9 + newb[i] * s) * G ** t
+        # option 2's 10% lower tiers apply to the budgets paid: today's users and the new users served; tiers one to four
+        # a further 10% lower from R07-R17 stage 2 batch 8 (DEC-2026-12-06-02, P4 row 13), 20% in all (TIER_CUT)
+        lines['opt2'][y] = -TIER_CUT * 0.7 * (R.RICHER_2035[i] / 1e9 + newb[i] * s) * G ** t
         lines['opt4'][y] = -newb[i] * (1 - s) * G ** t     # new users not yet served (memo 17 option 4)
         lines['memo8c'][y] = R.MEMO8C_2035[i] / 1e9 * G ** t
         lines['opt5'][y] = -8.0 * G ** t
@@ -125,7 +131,9 @@ CC_PLACES = {py: T.places(py, CC90_DECIDED[2030] / CC_FULL[2030], T.CC_FULL_PY) 
 PREK_PLACES = {py: T.places(py, PREK_DECIDED[2030] / PREK_FULL[2030], T.PREK_FULL_PY) for py in PREK_FULL}
 CC90 = {py: CC_FULL[py] * CC_PLACES[py] for py in CC_FULL}
 PREK = {py: PREK_FULL[py] * PREK_PLACES[py] for py in PREK_FULL}
-FACILITIES = {py: 5.0 for py in range(2030, 2035)}            # 3c point 7
+# 3c point 7, its $25B front-loaded (DEC-2026-12-04-39): program years 2029-31 (FY2030-32), was $5B in each of
+# program years 2030-34 (FY2031-35) before R07-R17 stage 2 batch 5
+FACILITIES = {2029: 5.0, 2030: 10.0, 2031: 10.0}
 
 
 def staff_share(cc, pk, py):
@@ -186,7 +194,9 @@ def part_d(i):
     staffing = {y: 1.5 for y in range(2031, 2035)}                                 # memo 16 C, calendar
     for y in range(2035, 2041):
         staffing[y] = 6.0 * (7.0 / 6.0) ** ((y - 2035) / 5)
-    points = {y: 2.0 for y in range(2030, 2041)}                                  # points 5 and 7
+    # points 5 and 7; the training money starts in calendar 2029 (DEC-2026-12-04-39): FY2030 takes $2.0B, not $1.5B,
+    # and FY2029's $1.5B is booked in fiscal-fy2029.csv (HLT-4), outside this FY2030-40 path
+    points = {y: 2.0 for y in range(2029, 2041)}
     return {'floor_bridge': floor_bridge, 'floor_plan': floor_plan, 'floor_opt4': floor_opt4,
             'parity_py': parity, 'staffing': staffing, 'points': points}
 

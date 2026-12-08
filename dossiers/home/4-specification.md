@@ -205,6 +205,7 @@ Espen asked that the guarantee, the vouchers and emergency rent help be "harmoni
 - **Starting point.** Current law's list of pre-inspected units [EV-HOU-232].
 - **Under the 2037 right,** search help and landlord recruitment are part of the duty to house (HOU-4D.01, `DEC-2026-11-09-10`).
 - **Amount.** A per-award fee set by HUD. Section 6 sizes it.
+- **Core first** (`DEC-2026-12-05-07`, resolving RF-227). Until the design research lands, the fee funds the evidence-backed core: pre-inspection of units, deposits and application fees, and search counseling on the Seattle/King County model. Full funding at about $2,000 an award waits for the research. Section 6 keeps the booked line as the ceiling.
 - **Vehicle.** R2, mandatory, within HOU-4A.02's administration allowance or beside it (section 6 decides). Evaluation money comes through appropriations.
 - **Evidence.** [EV-HOU-091] [EV-HOU-188] [EV-HOU-232].
 - **Open research ask (point 3, `DEC-2026-11-09-02`).** Espen agreed "with research on its design and how to make it available." That research is not yet done. It should cover:

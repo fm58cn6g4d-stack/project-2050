@@ -236,10 +236,10 @@ class Design:
     steps: dict = field(default_factory=lambda: {y: 3 for y in range(2030, 2040)})   # Fix-It-First, cents [A-10]
     prem_steps: dict = field(default_factory=lambda: {y: 2 for y in range(2040, 2045)})  # fossil premium [A-28]
     wd: float = 3.0                  # weight-distance average, cents a mile [A-12]
-    wd_from: int = 2031
-    clean_from: int = 2031           # clean-vehicle per-mile charge starts [A-11]
+    wd_from: int = 2032             # FY2032, a year later than drafted: the IRS's per-mile launch moves to 2031-32 (DEC-2026-12-04-19); 2031 before R07-R17 stage 2 batch 5
+    clean_from: int = 2032           # clean-vehicle per-mile charge starts [A-11]; FY2032 (DEC-2026-12-04-19), 2031 before R07-R17 stage 2 batch 5
     index_from: int = 2030           # CPI indexing of fuel rates
-    ev_to: int = 2030                # EV fee bridge into the fund through FY2030
+    ev_to: int = 2031                # EV fee bridge into the fund through FY2031, a year longer with the per-mile charges (DEC-2026-12-04-19); 2030 before R07-R17 stage 2 batch 5
     mpg: float = 40.0                # clean cars pay parity with a 40-mpg car [A-11]
     hmpg: float = 6.5                # clean trucks: parity with a 6.5-mpg truck
     ld_factor: float = 1 - 0.20 * 0.70   # PHEVs (20% of plug-ins) pay 30% [A-11]

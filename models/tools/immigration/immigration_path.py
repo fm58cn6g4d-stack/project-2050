@@ -103,6 +103,14 @@ def lines():
     out['IMM-6.01, IMM-5.04: USCIS beyond memos 2 and 4; naturalization fees (memo 7)'] = from_model('memo7')
     # Point 7 as decided: unobligated wall money redirected, not rescinded. Against CBO's
     # baseline, which projects the appropriation as spent (EV-IMM-034), about zero.
+    # The care visa at 75,000 a year from 2030 (DEC-2026-12-04-16) and the early-educator stream of 25,000
+    # (DEC-2026-12-05-23): the added workers' families in the single plan less their taxes (immigration_model.care_streams).
+    out['IMM-2.09: the care visa at 75,000 and the early-educator stream (DEC-2026-12-04-16, DEC-2026-12-05-23)'] = from_model('streams')
+    # Memo 8 part a, A1-A4 (DEC-2026-12-05-28): USCIS's load at the October 1, 2030 filing window shared four ways.
+    # A1-A3 about $2 billion once net of the hires they replace (up to $4 billion gross), A4's grants to accredited
+    # community organizations about $0.5-1 billion, central $0.75 billion, over FY2030-33 (judgment, memo 8).
+    out['IMM-6.04, memo 8 A1-A4: the filing window\'s load shared (DEC-2026-12-05-28)'] = (
+        path([0.6, 1.3, 0.65, 0.2, 0, 0, 0, 0, 0, 0, 0]), 2.5, 5, 0, 0)
     out['IMM-3.07: wall money redirected (point 7)'] = (path([0] * 11), 0, 0, 0, 0)
     return out
 

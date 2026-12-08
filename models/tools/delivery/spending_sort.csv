@@ -4,6 +4,10 @@ FY2029 line: HLT-1E (fiscal-fy2029.csv),outlay,0.5,0.5,0,0,0,0,0,0,0,0,0,"judgme
 FY2029 line: FAM-1E (fiscal-fy2029.csv),outlay,1,0,0,0,0,0,0,0,0,0,0,cash or near-cash benefits paid to households
 "FY2029 line: G31P (fiscal-fy2029.csv, receipts)",revenue,0,0,0,0,0,0,0,0,1,0,0,paid by high-income and high-wealth households
 FY2029 line: APP-29 (fiscal-fy2029.csv),outlay,0,0.5,0.5,0,0,0,0,0,0,0,0,"judgment: increases to existing programs, half staff and half purchases"
+FY2029 line: HLT-4 (fiscal-fy2029.csv),outlay,0,1,0,0,0,0,0,0,0,0,0,services bought from providers or grantees (care-workforce training)
+FY2029 line: DEM-11 (fiscal-fy2029.csv),outlay,0,0.5,0.5,0,0,0,0,0,0,0,0,"judgment: election administration grants, half staff and half purchases"
+FY2029 line: LAB-8L (fiscal-fy2029.csv),outlay,0,1,0,0,0,0,0,0,0,0,0,services bought from providers or grantees (apprenticeship and line training)
+FY2029 line: CLI-14P (fiscal-fy2029.csv),outlay,0,0,1,0,0,0,0,0,0,0,0,public and publicly paid staff
 HLT-1,outlay,0.5,0.5,0,0,0,0,0,0,0,0,0,"judgment: coverage subsidies; half buys care that would not otherwise be used, half lowers what households already pay"
 HLT-1E,outlay,0.5,0.5,0,0,0,0,0,0,0,0,0,"judgment: coverage subsidies; half buys care that would not otherwise be used, half lowers what households already pay"
 HLT-4,outlay,0,1,0,0,0,0,0,0,0,0,0,Medicaid and safety-net services bought for people
@@ -59,6 +63,10 @@ LAB-11,outlay,0.8,0,0.2,0,0,0,0,0,0,0,0,"unemployment benefits, with state admin
 LAB-18,outlay,1,0,0,0,0,0,0,0,0,0,0,payments to workers and households
 DEM-17.02,outlay,0,0,1,0,0,0,0,0,0,0,0,public and publicly paid staff
 CRT-20.01,outlay,0,0,1,0,0,0,0,0,0,0,0,public and publicly paid staff
+LAB-7P,outlay,0,1,0,0,0,0,0,0,0,0,0,services bought from providers or grantees (state enforcement partners)
+LAB-8L,outlay,0,1,0,0,0,0,0,0,0,0,0,services bought from providers or grantees (apprenticeship and line training)
+CLI-14P,outlay,0,0,1,0,0,0,0,0,0,0,0,public and publicly paid staff
+HOU-ADM,outlay,0,0.5,0.5,0,0,0,0,0,0,0,0,"judgment: about half contracts and details, half federal staff and retention pay (housing memo 14, B)"
 CAP-7P,outlay,0,0.3,0.7,0,0,0,0,0,0,0,0,"judgment: agency staff, with about three tenths for systems and contracts"
 RST-HS,outlay,0,1,0,0,0,0,0,0,0,0,0,services bought from providers or grantees
 RST-LIHEAP,outlay,1,0,0,0,0,0,0,0,0,0,0,payments to workers and households
@@ -166,4 +174,6 @@ CLI-4R,outlay,0,0,0,0,1,0,0,0,0,0,0,payments or credits to firms and farms
 Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,outlay,0,0,0,0.6,0.4,0,0,0,0,0,0,"a cut to the clean-energy credits (CLI-1) in FY2038-39, split as the credits it reduces (Codex's review of #577)"
 CLI-5H,outlay,1,0,0,0,0,0,0,0,0,0,0,payments to workers and households
 C1T,revenue,0,0,0,0,0,0,0,0,0,1,0,broad-based receipts and the income and payroll tax offsets on them
-"Settlement S14: An AGI surtax of 2 points above $100K/$200K (G19 B's step, kept in G24 B), from FY2040",revenue,0,0,0,0,0,0,0,0,0.7,0.3,0,"judgment: a surtax above $100,000 single and $200,000 joint; mostly high incomes"
+"Settlement S14: An AGI surtax of 2 points above $100K/$200K (G19 B's step, kept in G24 B), from FY2037",revenue,0,0,0,0,0,0,0,0,0.7,0.3,0,"judgment: a surtax above $100,000 single and $200,000 joint; mostly high incomes"
+"Settlement S23: A third point of the AGI surtax above $100K/$200K, from FY2037",revenue,0,0,0,0,0,0,0,0,0.7,0.3,0,"judgment: a surtax above $100,000 single and $200,000 joint; mostly high incomes (as S14)"
+"Settlement S24: G11 mark-to-market extended to the $10-50M band and the $50M-$1B tier, from FY2031",revenue,0,0,0,0,0,0,0,0,1,0,0,paid by high-wealth households (as G11)

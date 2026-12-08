@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-immigration`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.3.0 (2026-12-08)
+
+- **New (R07-R17 stage 2, batch 5):** `care_streams()`, the care visa's rise from 50,000 to 75,000 a year (`DEC-2026-12-04-16`) and the early-educator stream of 25,000 a year (`DEC-2026-12-05-23`), both from 2030: the added workers' families in the single plan, priced as memo 6's coverage line on care's path at `lawful_added_cost_factor`, less the workers' on-budget taxes. New parameters `stream_people_per_worker` (1.5, range 1.2-1.8) and `stream_worker_tax_usd` ($3,000 in 2026 dollars, range $2,000-4,000), and the plan's `care_visa_added_k` and `early_educator_k` (25 each). `lines()` adds `streams` (an interface addition); `immigration_path.lines()` adds it and memo 8's filing-window line (A1-A4, `DEC-2026-12-05-28`; judgment, $2.75 billion over FY2030-33).
+- **Results:** the streams cost $30.0 billion over FY2030-39 (central; range $13.0-57.0 billion across the scenarios) and $8.3 billion in FY2040; the filing window $2.75 billion over FY2030-33. Section 6's general-fund total rises from +$159.2 billion to +$192.0 billion over FY2030-39 and from +$24.6 billion to +$32.9 billion in FY2040. No other line moved.
+
 ## 0.2.0 (2026-11-25)
 
 - **Change (I1 A, `DEC-2026-11-25-27`; the booking rule, `-28`):** the status line (`status_fiscal`) scales CBO's on-budget deficit figure for H.R. 6, $42.48 billion (EV-IMM-669, read from the PDF), instead of the unified $35.33 billion; a new `status_offbudget()` scales CBO's off-budget figure (−$7.15 billion: payroll tax less added Social Security benefits) the same way, with no health netting, for the booking's Social Security line (IMM-1-SS). Parameters: `hr6_deficit_bn` replaced by `hr6_onbudget_deficit_bn` and `hr6_offbudget_deficit_bn`. BM-CBO-1 and BM-CBO-3 read the on-budget figure. The results file adds `path.status_off_budget` (an interface addition).
