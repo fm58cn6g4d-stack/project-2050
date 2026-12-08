@@ -7,6 +7,7 @@ Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"
 P4's trims (R07-R17 stage 2, batches 7, 8 and 9: `DEC-2026-12-06-02`; the health rate held on path (a), `DEC-2026-12-06-03`, `-15`, `DEC-2026-12-07-03`; the education rate held at 1.65, `-06-04`).
 - **Code:** `recovery-budget/model.py` `education_components()` reads `held_from` (the staffing grants held from FY2033, row 10) and `old_agenda_from` (IDEA and Title I at the agenda's original increase from FY2033, row 9); `ledger-build.py` `MOV31_GF_KEEP` 0.9 (row 34) and `EXACT_ROWS` gains EDU-5 and LAB-9; `settlement_booking.py` pins the health contribution's rate path (`PINNED_PATH`, `pinned_rule()`; `rate_rule(fixed=...)` reports the reserve on it).
 - **Inputs:** `recovery-adoption.json` (AI-4 held out, CAP-7 at five sixths, CAP-7S's surge at $59.8B, LAB-10 at its run rate) and `policy-accounts.csv`'s trim factors to match; `ledger-bills.csv` (NSC-10 and row 8's lines held, SAF-10 to its own sources, EDU-5 at the low end and phased in); the work, care and health bookings rewritten (LAB-9 halved; hospitals 1.10, physicians 1.025; long-term care tiers 20% below the top; FAM-2 10% leaner from FY2034); `assumptions.json` education components.
+- **Results:** the booked plan's FY2040 deficit $1,874.2B (was $2,331.0B); debt held by the public 110.0% of GDP in FY2040 (was 114.9%) and 95.3% in FY2056 (was 112.7%). A results change, so a minor version.
 
 ## 0.22.0 (2026-12-08)
 
