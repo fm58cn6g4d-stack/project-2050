@@ -2,10 +2,15 @@
 
 Role: the version history of `MOD-household`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
-## 0.15.0 (2026-12-07)
+## 0.16.0 (2026-12-08)
 
 The child care and long-term care delays (R07-R17 stage 2, batch 3b; `DEC-2026-12-04-15`, `-16`, `-50`): the snapshot ledger and the phase-in shapes follow the care path's new dates. FAM-2's places grow to every child under 3 in 2037-38 (F2's shape), HLT-4's bridge runs a year longer (H4) and HLT-9 starts in 2036 (H9); the E standard's rows follow (LTCs, the states' long-term care payment from 2036, and HLT10, the floor in the plan's rates). No code, key or interface change.
-- **Results:** D3 (Q-G, FY2030-39 average) falls in every fifth below the top, because child care and long-term care reach households later: Q1 +$15,007 (was +$15,534), Q2 +$12,766 (+$13,290), Q3 +$10,453 (+$10,819), Q4 +$4,109 (+$4,284). A results change, so a minor version.
+- **Results:** D3 (Q-G, FY2030-39 average) falls in every fifth below the top, because child care and long-term care reach households later: Q1 +$15,346 (was +$15,873), Q2 +$13,219 (+$13,743), Q3 +$10,821 (+$11,187), Q4 +$4,371 (+$4,546); B3 8.8% (was 8.9%). A results change, so a minor version.
+
+## 0.15.0 (2026-12-07)
+
+Settlement item S20, the VAT's price step on indexed benefits (C5), on its recipients' keys (Codex on #649): D3 already counts the VAT gross on consumption (VATg), so the benefits that rise with its prices are counted beside it, as `take_home_vat.py`'s reading (a) does. Four new Q-G rows from FY2035, $488.2B over FY2030-39 on S20's account shares (`settlement_booking.VATP_D3`): VATPs (Social Security, and federal and military retirement and veterans' compensation as a proxy, on `ss_benefit`), VATPi (`ssi`), VATPn (`snap`) and VATPc (the EITC and the child credit, on `ctc`). No code or key change in the model.
+- **Results:** D3 (Q-G, FY2030-39 average) rises in every fifth below the top: Q1 +$15,873 (was +$15,534), Q2 +$13,743 (+$13,290), Q3 +$11,187 (+$10,819), Q4 +$4,546 (+$4,284). B3 and F2 unchanged (the step starts in FY2035). A results change, so a minor version.
 
 ## 0.14.0 (2026-12-06)
 

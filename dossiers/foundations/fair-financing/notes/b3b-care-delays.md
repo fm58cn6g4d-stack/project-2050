@@ -55,10 +55,10 @@ Parts B-D are $3,108B over FY2030-39 as booked ($3,662B before) and $750B in FY2
 
 - **The general fund before the settlement:** short in FY2036-39 and closing in FY2035 again (it was short every year FY2035-39). The settlement still closes every year from FY2040.
 - **The health fund's rate path does not move:** the fund's rule, run on the rebuilt case, gives the booked path (a), 4.30% from FY2047 and 4.55% in FY2056 (`DEC-2026-12-07-03`), and the contribution share stays 0.282760.
-- **Household tests.** Care reaches households later, so D3 falls in every fifth below the top (Q-G, FY2030-39 average): Q1 +$15,007 (was +$15,534), Q2 +$12,766 (+$13,290), Q3 +$10,453 (+$10,819), Q4 +$4,109 (+$4,284). **B3 8.9% → 8.8%** (the states' long-term care payment, on state taxes, also starts a year later). F2's thinnest year stays Q4 in FY2030 at +$296. A2 81.6%, unchanged.
+- **Household tests.** Care reaches households later, so D3 falls in every fifth below the top (Q-G, FY2030-39 average): Q1 +$15,346 (was +$15,873), Q2 +$13,219 (+$13,743), Q3 +$10,821 (+$11,187), Q4 +$4,371 (+$4,546), after main's S20 recipient keys (#654). **B3 8.9% → 8.8%** (the states' long-term care payment, on state taxes, also starts a year later). F2's thinnest year stays Q4 in FY2030 at +$296. A2 81.6%, unchanged.
 - **The delivery model's change calendar** (`MOD-delivery` 0.14.0) follows the dates: the 2035 peak of four major changes on state Medicaid offices splits into one in 2035 and four in 2036, which was the point of `-50`. Its care workforce ramps keep the dates the findings note assessed; re-running them on the new dates is owed (below).
 - **Coverage.** Outlays placed by account: 78.3% / 86.6% / 89.1% in FY2030 / 2035 / 2040 (78.3 / 87.8 / 89.1 before); receipts 95.4 / 96.7 / 97.3, unchanged. FY2035's dip is arithmetic: two placed lines (the long-term care benefit and child care) are smaller that year. No line lost its placement (`DEC-2026-12-06-17`).
-- **Model versions:** household 0.15.0 and delivery 0.14.0, with changelogs.
+- **Model versions:** budget 0.21.0, household 0.16.0 and delivery 0.14.0, with changelogs (main's #654 took budget 0.20.0 and household 0.15.0).
 
 ## The restorations' re-estimates (RF-493, RF-496)
 

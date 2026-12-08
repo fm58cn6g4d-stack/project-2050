@@ -271,7 +271,11 @@
     "NSC10",
     "CLI11",
     "MW",
-    "MWc"
+    "MWc",
+    "VATPs",
+    "VATPi",
+    "VATPn",
+    "VATPc"
    ],
    "remove": [
     "C19b",

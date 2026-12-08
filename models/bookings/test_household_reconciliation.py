@@ -51,7 +51,7 @@ class Reconciliation(unittest.TestCase):
         self.assertEqual(set(D['mw']), {'MW', 'MWc'})
         self.assertGreater(D['mw']['MW']['Q1'], 0)
         # results.md section 5, Q-G, measured keys: 4701 before the December 1 rows (4645 before R22's tier-3 booking)
-        self.assertEqual(round(D["pub"]["Q4"]), 4208)   # 4109 before batch 4 (the states keep 10%: less state relief returned, DEC-2026-12-04-09); 4284 before the child care and long-term care delays (batch 3b: care reaches households later); 4397 before the audit's C7 (R07-R17 stage 2 batch 3: the child benefit at the outside score); 4089 before M1 A (DEC-2026-12-05-15: less corporate tax on households); 4064 before A3 (DEC-2026-12-02-05); 4066 before the minimum wage's fixes (Codex on #554)
+        self.assertEqual(round(D["pub"]["Q4"]), 4371)   # 4546 before the child care and long-term care delays (batch 3b: care reaches households later); 4284 before S20's indexed benefits went on their recipients' keys (batch 3's follow-up, Codex on #649); 4397 before the audit's C7 (R07-R17 stage 2 batch 3: the child benefit at the outside score); 4089 before M1 A (DEC-2026-12-05-15: less corporate tax on households); 4064 before A3 (DEC-2026-12-02-05); 4066 before the minimum wage's fixes (Codex on #554)
 
     def test_note_is_current(self):
         self.assertEqual(R.OUT.read_text(), R.markdown(D))

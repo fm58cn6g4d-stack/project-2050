@@ -2,12 +2,18 @@
 
 Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"), newest first. Status: current.
 
-## 0.20.0 (2026-12-07)
+## 0.21.0 (2026-12-08)
 
 The child care and long-term care delays (`DEC-2026-12-04-15`, `-16`, `-50`; booked in R07-R17 stage 2, batch 3b; `dossiers/foundations/fair-financing/notes/b3b-care-delays.md`), with two re-estimates of the restorations deferred from batch 3 (RF-493, RF-496).
 - **Code:** `ledger-build.py` keeps the four restoration rows to $0.1 billion (`EXACT_ROWS`, RF-496), not $1 billion: Head Start books $7.5B over FY2030-39, not $7.0B; LIHEAP $2.7B, not $3.0B; TANF $43.6B, not $44.0B; the block grant $3.4B, not $3.0B.
 - **Inputs:** the care rows follow the care dossier's rebuilt path (`dossiers/care/tools/care_bcd_path.py` on `care_timeline.py`; `models/bookings/care_booking.py --write`): FAM-2's places grow to every child under 3 in 2037-38 with parity in 2034-35; HLT-9 and HLT-10 start January 1, 2036, with new users served as the home care workforce allows to 2039; HLT-4's bridge and the floor in Medicaid run to December 31, 2035. Settlement item S05 follows HLT-9's states' payment. `provisions.csv` carries the new perms. RF-493: TANF's and the Social Services Block Grant's restorations carry their gap to the flat baseline after the window in `fiscal-after.csv` through FY2050 (`restorations.py --write`), not the CPI from FY2040: TANF $13.0B in FY2050, was $8.8B.
-- **Results:** the booked plan's FY2040 deficit $2,410.8B (4.45% of GDP; was $2,432.1B); debt held by the public 116.6% of GDP in FY2040 (was 117.6%) and 115.5% in FY2056 (was 116.6%). A results change, so a minor version.
+- **Results:** the booked plan's FY2040 deficit $2,410.8B (4.45% of GDP; was $2,432.1B); debt held by the public 116.6% of GDP in FY2040 (was 117.6%) and 115.6% in FY2056 (was 116.6%; 115.5% from the delays alone, before RF-493/496's +0.08). A results change, so a minor version.
+
+## 0.20.0 (2026-12-07)
+
+Espen's December 7 answer on the VAT's price step (milestone review B-1, option 1; R07-R17 stage 2, the batch 3 follow-up).
+- **Code (recovery budget):** a general-fund transfer holds Social Security harmless for settlement item S20's Social Security share: `run_ss()` gets income equal to that cost each year (`s20_hold_harmless`). The general fund's view already carries all of S20, so booked (consolidated) debt and the general fund's own balance do not move; the transfer is intragovernmental. Social Security's surplus grows by the transfer, so the what-if without the trust funds' surpluses rises: 123.6% of GDP in FY2040 (was 122.7%) and 132.9% in FY2056 (was 129.2%).
+- **Results:** the 75-year balance +0.24% of taxable payroll (was −0.16%), a pass again. Debt unchanged (117.6% of GDP in FY2040, 116.6% in FY2056). A results change, so a minor version.
 
 ## 0.19.0 (2026-12-06)
 

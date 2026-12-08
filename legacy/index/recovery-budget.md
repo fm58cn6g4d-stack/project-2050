@@ -55,10 +55,10 @@ These are approximate quintile averages including modeled benefits, not a D3 cer
 | Fund, mixed case | Result |
 | --- | --- |
 | Education | Depletion: None; terminal reserve/outlays 6.85; rising: True |
-| Combined OASDI | Depletion: None; conservative model solvency: False; actuarial balance -0.16% payroll |
+| Combined OASDI | Depletion: None; conservative model solvency: False; actuarial balance +0.24% payroll |
 | HI | Depletion: 2037; terminal reserve/cost -11.32; rising: False |
 | Leave, high take-up | Loan repaid 2031; peak loan $3.1B; terminal loan $0.0B |
 
-Combined OASDI has no modeled depletion through 2100; its reserve/cost ratio moves from 61.0% in 2095 to 24.2% in 2100. The final-period decline is 36.81 percentage points: the unchanged maximum-decline test of 0.5 points fails. Sustainability also requires no depletion and a terminal ratio of at least 100%. Actuarial balance: -0.157% of payroll. SSA administration is charged to OASDI in this case.
+Combined OASDI has no modeled depletion through 2100; its reserve/cost ratio moves from 242.3% in 2095 to 227.4% in 2100. The final-period decline is 14.89 percentage points: the unchanged maximum-decline test of 0.5 points fails. Sustainability also requires no depletion and a terminal ratio of at least 100%. Actuarial balance: +0.241% of payroll. SSA administration is charged to OASDI in this case.
 
 OASI/DI legal separation, the HI annual-data calibration, HTF beyond 2046, and long-run category/cash mappings remain unresolved. A positive balance in one fund cannot fund a second account without legislation.
