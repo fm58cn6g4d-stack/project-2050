@@ -12,7 +12,7 @@ Role: the decision memos of stage G's financing settlement ([`../2-settlement.md
 
 [R07-R17-stage2-b3-g11](R07-R17-stage2-b3-g11.md) (December 6, 2026, stage 2 batch 1): the B3 guard designed and priced on the 3% line on P4 (`DEC-2026-12-05-12`), and G11's $50M-$1B tier scored against Treasury's minimum income tax (`-13`). Options and recommendations; nothing booked.
 
-[R07-R17-stage2-close](R07-R17-stage2-close.md) (December 8, 2026, stage 2 batch 11): the close-out. P4 as booked (95.34% in FY2056) reconciled against the plan's 98.6% by driver; the checkpoints at 110.04% (FY2040) and 100.79% (FY2050), with G20 B's path moved to them (`DEC-2026-12-05-14`); the contingent steps left to Espen; RF-015; what stage 2 leaves owed. No figure moves.
+[R07-R17-stage2-close](R07-R17-stage2-close.md) (December 8, 2026, stage 2 batch 11): the close-out. P4 as booked (95.34% in FY2056) reconciled against the plan's 98.6% by driver; the checkpoints at 110.04% (FY2040) and 100.79% (FY2050), with G20 B's path moved to them (`DEC-2026-12-05-14`) and on down the booked line to 95.3% in FY2056 (`DEC-2026-12-08-04`); the contingent steps, answered by naming the reserve trims as return-plan items (`DEC-2026-12-08-03`); RF-015; what stage 2 leaves owed. No figure moves.
 
 ## The forks and the answers
 

@@ -1,6 +1,6 @@
 # Memo R07-R17 stage 2, batch 11: the close-out and the reconciliation
 
-Role: the close-out memo for batch 11 of [the booking plan](R07-R17-stage2-booking-plan.md): the checkpoints on the debt account and G20 B's path moved to them (`DEC-2026-12-05-14`), the contingent steps for the sized risks without a backup (`DEC-2026-12-05-11`), the final reconciliation of stage 2 against the plan's expected 98.6%, and what stage 2 leaves owed. Status: **December 8, 2026. Books no policy: no figure moves.** The checkpoints are in `models/tools/goal_cost.py` and on the debt account's row #9911 (a placeholder PR number, renumbered when the stack lands). Part 4 finds a fork and leaves it to Espen. Written by `session_01UQzgBt7rkeNyN2cU7cDEwN` on `claude/r07-r17-stage2-close`, stacked on batches 3b-10 (base `fab5a62d`).
+Role: the close-out memo for batch 11 of [the booking plan](R07-R17-stage2-booking-plan.md): the checkpoints on the debt account and G20 B's path moved to them (`DEC-2026-12-05-14`), the contingent steps for the sized risks without a backup (`DEC-2026-12-05-11`), the final reconciliation of stage 2 against the plan's expected 98.6%, and what stage 2 leaves owed. Status: **December 8, 2026. Books no policy: no figure moves.** The checkpoints are in `models/tools/goal_cost.py` and on the debt account's row #9911 (a placeholder PR number, renumbered when the stack lands). Part 4 found a fork, and Espen answered it and the path after FY2050 on December 8 (`DEC-2026-12-08-03`, `-04`; For the board): the register's backups for seven risks and G20 B's path after FY2050 are updated to match. Written by `session_01UQzgBt7rkeNyN2cU7cDEwN` on `claude/r07-r17-stage2-close`, stacked on batches 3b-10 (base `fab5a62d`).
 
 ## The whole federal budget first
 
@@ -16,8 +16,8 @@ With stage 2 booked, the federal government runs an overall deficit of **$1,874.
 
 - **P4 landed 3.3 points better than the plan expected: 95.3%, not 98.6%.** About half of that is not the model at all. The $50M-$1B mark-to-market tier (−1.8) was decided after the 98.6% was priced, and C6 (+0.5) was deferred, not booked. The rest, about 1.2 points, is the full model doing better than the quick estimates, mostly because the audit's health correction (C4) and the health trims grow with the health lines rather than with GDP (part 2).
 - **Nothing drifted the wrong way.** Each batch's own figure is on the debt account, and the last row matches the model to the hundredth. No batch landed more than about a point worse than its quick estimate; the worst was M1 A, +0.5.
-- **The checkpoints are set:** 110.04% in FY2040 and 100.79% in FY2050. G20 B's path for Congress now runs through the same two figures (part 3).
-- **The contingent steps could not be named without a decision.** Every revenue step on G20 B's ladder is already booked, so there is no step left to hold in reserve, and the rule allows no automatic cuts. Seven sized risks stay without a working backup, and the choice is Espen's (part 4).
+- **The checkpoints are set:** 110.04% in FY2040 and 100.79% in FY2050. G20 B's path for Congress now runs through the same two figures and then keeps falling with the booked line, to 95.3% in FY2056 (`DEC-2026-12-08-04`; part 3).
+- **The contingent steps could not be named without a decision, and Espen chose (a).** Every revenue step on G20 B's ladder is already booked, so there is no step left to hold in reserve, and the rule allows no automatic cuts. For the seven sized risks without a working backup, the reserve trims (about −2.2 points) are now named as the first items a President's return plan must consider, not a switch (`DEC-2026-12-08-03`; part 4).
 - **The goals:** under 100% passes; B3 9.1% passes on the decade average but reads over 10% in every year from FY2034; A2 81.7%; F2 passes (thinnest +$181); the 75-year test still fails at −0.16% of payroll, with its fix decided but not on this stack (part 5).
 
 ## 1. The batches: full model and quick estimate
@@ -92,25 +92,31 @@ Batches 2 and 3 merged before the stack: M1 A (#647) was +5.12 full against +4.6
 | **The checkpoints** (`goal_cost.py` `CHECKPOINTS`; row #9911) | **110.042%** | **100.791%** |
 | G20 B's path for Congress | 110.0% | 100.8% |
 
-- **What the checkpoint check does.** `python3 models/tools/goal_cost.py --check` prints the checkpoints beside the booked figures, and the cost line in each PR reports them beside FY2056. While booked debt runs 0.05 point or more above either checkpoint, a new booking row needs Espen's OK by its decision ID, even if it names an offset: an offset that lands after FY2040 does not bring the path back to the FY2040 checkpoint (`fable-2b-design.md` part 2.5). Re-estimates and offsets are reported against the checkpoints but not stopped, as the account's rules already say. `test_goal_cost.py` checks both the committed figures and the rule.
-- **G20 B's path** ([memo G20](G20-debt-path-rule.md); [`../2-settlement.md`](../2-settlement.md) part 10; `../5-budget-process.md` part 3.1): P4's booked line, fixed at the close, from 110.0% in FY2040 to 100.8% in FY2050, then 100% from FY2051, where the rule's ratchet stops. It replaces G23 B's fall to 110% by FY2056 (`DEC-2026-11-25-13`), drawn before the goal became under 100%. The rule's mechanics do not change.
-- **One question this leaves.** The booked plan goes on below 100% (95.3% in FY2056), but the rule's ratchet stops at 100% and returns what runs below it. Whether the path should follow the booked line toward the 95% aim is left for Espen (For the board, question 2).
+After FY2050 G20 B's path follows the same booked line (`DEC-2026-12-08-04`); these years are the path for Congress, not checkpoints:
 
-## 4. Contingent steps for the sized risks without a backup: a fork
+| | FY2051 | FY2052 | FY2053 | FY2054 | FY2055 | FY2056 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| G20 B's path for Congress (the booked plan at the close) | 99.81% | 98.89% | 97.97% | 97.10% | 96.25% | 95.34% |
+
+- **What the checkpoint check does.** `python3 models/tools/goal_cost.py --check` prints the checkpoints beside the booked figures, and the cost line in each PR reports them beside FY2056. While booked debt runs 0.05 point or more above either checkpoint, a new booking row needs Espen's OK by its decision ID, even if it names an offset: an offset that lands after FY2040 does not bring the path back to the FY2040 checkpoint (`fable-2b-design.md` part 2.5). Re-estimates and offsets are reported against the checkpoints but not stopped, as the account's rules already say. `test_goal_cost.py` checks both the committed figures and the rule.
+- **G20 B's path** ([memo G20](G20-debt-path-rule.md); [`../2-settlement.md`](../2-settlement.md) part 10; `../5-budget-process.md` part 3.1): P4's booked line, fixed at the close, from 110.0% in FY2040 to 100.8% in FY2050 and on down to 95.3% in FY2056; the ratchet no longer stops at 100% (`DEC-2026-12-08-04`). It replaces G23 B's fall to 110% by FY2056 (`DEC-2026-11-25-13`), drawn before the goal became under 100%. The rule's mechanics do not change.
+- **The question this left, answered.** The booked plan goes on below 100% (95.3% in FY2056), but the rule's ratchet stopped at 100%. Espen: "target should be to reduce debt as much as possible while still delivering on plan's goals and government responsibilities, so keep path lowering" (`DEC-2026-12-08-04`, For the board, question 2). The path now follows the booked line toward 95%; what runs below it is still split as before.
+
+## 4. Contingent steps for the sized risks without a backup: a fork, and Espen's answer
 
 `DEC-2026-12-05-11` asks for "contingent steps named for each sized risk without a backup, long-term care's included". The R07-R17 packages memo (part 4) recommended naming, for each such risk, "which ladder step switches on", off unless measured debt runs above the checkpoints. The register leaves the choice for RSK-08 and RSK-13 to stage 2 (`DEC-2026-12-05-17`, `-18`).
 
-**The sized risks without a backup that works without a new decision** (`dossiers/foundations/risk/risks.csv`; FY2056 debt if the risk happens and nothing replaces what is lost):
+**The sized risks without a backup that works without a new decision** (`dossiers/foundations/risk/risks.csv`; FY2056 debt if the risk happens and nothing replaces what is lost). "Before" is the register as this batch found it; "now" is after `DEC-2026-12-08-03`:
 
-| Risk | FY2056 points | Backup in the register | Standing |
-| --- | ---: | --- | --- |
-| RSK-03, the states' payment struck down | +32.3 | None decided: the general fund pays by default; fallbacks named in `states-payment-recheck.md` part 4 | named only |
-| RSK-07, rates a point above CBO's path from FY2035 | +20.5 | The rate-shock watch: a projection, then a plan to Congress | named only |
-| RSK-04, revenue yields short together | +14.7 | None | none |
-| RSK-13, long-term care use at Urban's estimate | +14.5 | A contingent ladder step; which one is for stage 2 | named only |
-| RSK-05, employers pass on half their health savings | +6.8 | None | none |
-| RSK-06, the VAT never enacted | +6.5 | The base rate rises to about 4.5% (memo G23) | named only |
-| RSK-08, defense grows with the economy after FY2036 | +6.2 | A contingent ladder step; which one is for stage 2 | named only |
+| Risk | FY2056 points | Backup in the register, before | Now | Standing now |
+| --- | ---: | --- | --- | --- |
+| RSK-03, the states' payment struck down | +32.3 | None decided: the general fund pays by default; fallbacks named in `states-payment-recheck.md` part 4 | the same, then return-plan items: the reserve trims | named only |
+| RSK-07, rates a point above CBO's path from FY2035 | +20.5 | The rate-shock watch: a projection, then a plan to Congress | the same; return-plan items: the reserve trims | named only |
+| RSK-04, revenue yields short together | +14.7 | None | return-plan items: the reserve trims | named only (was none) |
+| RSK-13, long-term care use at Urban's estimate | +14.5 | A contingent ladder step; which one is for stage 2 | return-plan items: the reserve trims; no ladder step held back | named only |
+| RSK-05, employers pass on half their health savings | +6.8 | None | return-plan items: the reserve trims | named only (was none) |
+| RSK-06, the VAT never enacted | +6.5 | The base rate rises to about 4.5% (memo G23) | the same; return-plan items: the reserve trims | named only |
+| RSK-08, defense grows with the economy after FY2036 | +6.2 | A contingent ladder step; which one is for stage 2 | return-plan items: the reserve trims; no ladder step held back | named only |
 
 RSK-01 and RSK-02 have backups in the law (G13's base-rate steps). RSK-09 to RSK-12 are not sized.
 
@@ -120,7 +126,7 @@ RSK-01 and RSK-02 have backups in the law (G13's base-rate steps). RSK-09 to RSK
 - **A larger VAT is priced but not decided.** Memo R07-R17-P4 part 3 prices the package at about 4% and about 5%. Espen chose 2.88% and declined a VAT at the packages' levels (`DEC-2026-12-05-10`); a contingent VAT step is a new commitment.
 - **The health contribution's base rate is not a ladder step** (G28 A, `DEC-2026-11-25-32`), and it already carries G13's backstop for RSK-01 and RSK-02 and the named backup for RSK-06.
 
-**So this batch names no step and changes no row of the register.** The seven risks above are listed for the board as without a working backup. The options for Espen are in For the board, question 1. The register's text for RSK-08 and RSK-13 ("which step is chosen in stage 2") stays until Espen answers.
+**So this batch named no step and put the choice to Espen** (For the board, question 1). **Espen chose (a)** (`DEC-2026-12-08-03`): "(a) for question on backups for seven risks". The seven reserve trims (`DEC-2026-12-06-05`, about −2.2 points) are named as the first items a President's return plan under G20 B must consider. They are not an automatic switch: the return plan is a plan Congress votes on, as G20 B requires. The register now says so for all seven risks (the table's "now" column), each with standing "named only"; RSK-04 and RSK-05 move up from "none". RSK-08's and RSK-13's "which step is chosen in stage 2" is settled: no revenue step is held back for them, and their backup lands on a later Congress, not on G20 B's ladder. No booked figure moves. As the agent's reading said, (a) needs no new commitment but is not a switched-on step; `DEC-2026-12-08-03` accepts it as the answer to `-11`.
 
 ## 5. The goals at the close
 
@@ -167,17 +173,17 @@ The FY2040 primary balance is a surplus again: **+$447.4B** (`whole-federal-borr
 ## What would change this
 
 - **If the stack is restacked on a main that has moved,** every figure here moves with it. The checkpoints do not: they are fixed at 110.042% and 100.791% unless Espen resets them. A restack that lands above them needs Espen's OK on its booking rows.
-- **If Espen names contingent steps** (question 1), the register's backups for the seven risks change and the scenario app's switches follow (`DEC-2026-12-06-11`); no booked figure moves, since the steps are off unless debt runs above the checkpoints.
+- **If Espen later enacts a contingent revenue step** (question 1's option b), the register's backups for the seven risks change again and the scenario app's switches follow (`DEC-2026-12-06-11`); no booked figure moves, since such a step is off unless debt runs above the path.
 - **If C6 is booked when the energy model is replaced,** FY2056 debt rises by about 0.3 to 0.65 points, to about 95.6-96.0%, and FY2050 by part of that, so above its checkpoint: that booking would need Espen's OK.
 - **If the follow-up PR's transfer lands** (`DEC-2026-12-07-01`), the 75-year test passes (about +0.25%) with no change to booked debt.
 
 ## For the board
 
-- **Done:** R07-R17 stage 2's close-out. P4 as booked: FY2056 debt 95.34% (goal under 100% passes; the 95% aim missed by 0.34), FY2040 110.04%, FY2050 100.79%; FY2040 deficit $1,874.2B (3.46% of GDP). The full model landed 3.26 points better than the plan's 98.6%: the tier decided later (−1.80), C6 deferred (−0.50), the full model (−1.18, mostly C4's shape), less +0.22 of quick-estimate drift. Checkpoints set at 110.04% and 100.79%; G20 B's path moved to them. FY2040 primary balance test back to a surplus (+$447.4B).
+- **Done:** R07-R17 stage 2's close-out. P4 as booked: FY2056 debt 95.34% (goal under 100% passes; the 95% aim missed by 0.34), FY2040 110.04%, FY2050 100.79%; FY2040 deficit $1,874.2B (3.46% of GDP). The full model landed 3.26 points better than the plan's 98.6%: the tier decided later (−1.80), C6 deferred (−0.50), the full model (−1.18, mostly C4's shape), less +0.22 of quick-estimate drift. Checkpoints set at 110.04% and 100.79%; G20 B's path moved to them and, after FY2050, follows the booked line to 95.3% in FY2056 (`DEC-2026-12-08-04`). The seven sized risks without a working backup name the reserve trims as return-plan items (`DEC-2026-12-08-03`). FY2040 primary balance test back to a surplus (+$447.4B).
 - **Next:** stage 2's follow-up PR (the Social Security transfer, `DEC-2026-12-07-01`); the restack of batches 3b-11 onto main, one tier-3 PR at a time.
-- **Questions for Espen:**
-  1. **The contingent steps (`DEC-2026-12-05-11`).** No unbooked ladder step is left, and G20 B allows no automatic cuts. Seven sized risks have no working backup (part 4). Options: (a) name the reserve trims (`DEC-2026-12-06-05`, about −2.2 points) as the items a return plan must consider first, not a switch; (b) enact a contingent revenue step, such as a VAT step above 2.88% (priced at about 4% and 5% in memo R07-R17-P4), off unless measured debt runs a point above the path for two years; (c) leave the seven risks as reported, without backups, and rely on the return plan and the 4.66 points under 100%. The agent's reading: (a) is the only one that needs no new commitment, but it does not meet `-11`'s "contingent steps" on its own.
-  2. **G20 B's path below 100%.** The path stops at 100% from FY2051 (the ratchet); the booked plan runs to 95.3% in FY2056. Keep the stop, or let the path follow the booked line toward the 95% aim?
+- **Questions for Espen (1 and 2 answered December 8):**
+  1. **Answered: (a)** (`DEC-2026-12-08-03`; Espen: "(a) for question on backups for seven risks"). **The contingent steps (`DEC-2026-12-05-11`).** No unbooked ladder step is left, and G20 B allows no automatic cuts. Seven sized risks have no working backup (part 4). Options: (a) name the reserve trims (`DEC-2026-12-06-05`, about −2.2 points) as the items a return plan must consider first, not a switch; (b) enact a contingent revenue step, such as a VAT step above 2.88% (priced at about 4% and 5% in memo R07-R17-P4), off unless measured debt runs a point above the path for two years; (c) leave the seven risks as reported, without backups, and rely on the return plan and the 4.66 points under 100%. The agent's reading: (a) is the only one that needs no new commitment, but it does not meet `-11`'s "contingent steps" on its own.
+  2. **Answered: follow the booked line** (`DEC-2026-12-08-04`; Espen: "target should be to reduce debt as much as possible while still delivering on plan's goals and government responsibilities, so keep path lowering"). **G20 B's path below 100%.** The path stopped at 100% from FY2051 (the ratchet); the booked plan runs to 95.3% in FY2056. Keep the stop, or let the path follow the booked line toward the 95% aim? The path now follows it: 99.81% in FY2051 to 95.34% in FY2056 (part 3).
   3. **For information:** B3 passes on the decade average (9.1%) but reads over 10% in every year from FY2034; the guard is wired at zero. RF-015 leaves FY2036 short by $41.2B.
 
 ## How it was measured, and its limits
