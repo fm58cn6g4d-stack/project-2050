@@ -232,13 +232,20 @@ def build_case(name,f,b,m,u,alternative=False,stress=False,rate_shift=0,broad_ra
     # consolidated outlays; its Social Security share (the cost-of-living adjustment) also reaches the trust funds'
     # projection here, as HX-SS's does, so the 75-year test sees it. Persistent, as booked: S20's dollars to FY2056,
     # then held at FY2056's share of payroll. Not added to ss_paths, which would count the outlay twice.
+    # Hold-harmless (Espen, December 7; milestone review B-1, option 1): the general fund transfers the same dollars to
+    # OASDI each year, so the trust funds' income rises with the cost and the 75-year balance does not move. The general
+    # fund's view already carries all of S20 (it is not in ss_paths), so booked (consolidated) debt and the general fund's
+    # own balance do not move; Social Security's surplus does, by the transfer, so the what-if without the trust funds'
+    # surpluses (whole-federal-budget.md) rises: the general fund now pays this cost.
     s20=next((p for i,_,_,p in settlement_paths() if i=='S20'),None) if settlement else None
     def s20_ss(y):
         if s20 is None or y<2026: return (0,0)
         bn=s20[min(y,2056)]*S20_SS_SHARE
         if y>2056: bn*=u.payroll(y)/u.payroll(2056)
         return (0,100*bn/u.payroll(y))
-    sr=u.run_ss(ss_paths + ([booked_nominal(u.SSF['HX-SS']),booked_nominal(s20_ss)] if settlement else []))
+    def s20_hold_harmless(y):
+        di,dc=s20_ss(y); return (dc,0)
+    sr=u.run_ss(ss_paths + ([booked_nominal(u.SSF['HX-SS']),booked_nominal(s20_ss),booked_nominal(s20_hold_harmless)] if settlement else []))
     # Internal HI grant: improves that account, never consolidated external resources.
     his=u.HIS
     hlt6_fraction=st['hi_health_savings_fraction'] if stress else 1

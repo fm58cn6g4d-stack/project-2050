@@ -75,6 +75,9 @@ D3_GROUPS = [
     ('Medicaid bridge (HLT-4)', 'benefit', ['HLT-4'], ['H4']),
     ('Medicare Advantage capture (HLT-6): enrollees\' lost extras (30% of the saving)', 'cost', ['HLT-6'], ['MA'], -0.3, 'out'),
     ('Child benefit (FAM-1, FAM-1E)', 'benefit', ['FAM-1', 'FAM-1E'], ['F1']),
+    # C5 (R07-R17 stage 2 batch 3; Codex on #649): S20's indexed benefits on their recipients' keys, beside the VAT gross
+    ("The VAT's price step on indexed benefits (S20)", 'benefit',
+     ["Settlement S20: The VAT's price step: outlays indexed to prices (Social Security, other indexed mandatory spending, the plan's CPI rows) rise once by the 2.88% rate"], ['VATPs', 'VATPi', 'VATPn', 'VATPc']),
     ('Child care and pre-K (FAM-2)', 'benefit', ['FAM-2'], ['F2']),
     ('Secure floor (INC-1 to INC-5)', 'benefit', ['INC-1', 'INC-2', 'INC-2B', 'INC-3', 'INC-4', 'INC-5'],
      ['INC1', 'INC2', 'INC2D', 'INC3', 'INC4', 'INC5']),
@@ -298,10 +301,6 @@ BOUNDED = [
                    'the low_income_energy key would carry it; left out as the other restorations are.'),
     ('RST-SSBG', 'The Social Services Block Grant restored to its FY2024 real funding (DEC-2026-12-01-18): services through '
                  'states, $3.4B over FY2030-39; no key.'),
-    ("Settlement S20: The VAT's price step: outlays indexed to prices (Social Security, other indexed mandatory spending, the plan's CPI rows) rise once by the 2.88% rate",
-     'The VAT\'s price step (C5, R07-R17 stage 2 batch 3): indexed benefits rise with the one-time price rise, so retirees, '
-     'SSI and SNAP households and the plan\'s own benefit recipients keep what the VAT\'s prices would take; D3 counts the '
-     'VAT gross on consumption without the price rise, so neither side is keyed. About $120B in FY2040.'),
     ('IMM-1', 'Immigration: status, the registry and legal routes. Agency and court spending; the legalized '
               'households\' gains in pay and benefits are not modeled (`results.md` section 8, Limits).'),
 ]

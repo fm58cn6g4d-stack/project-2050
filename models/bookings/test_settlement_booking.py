@@ -45,11 +45,13 @@ class SettlementBooking(unittest.TestCase):
             self.assertAlmostEqual(float(rows[rid]['amount']), amt, delta=0.0006, msg=rid)
         q = next(s for s in json.loads((INPUTS / 'scenarios.json').read_text())['incidence'] if s['id'] == 'Q-G')
         self.assertNotIn('ICB', q['options'])
-        self.assertEqual(set(q['replace'].values()) | {'GXg', 'OUTg', 'DEDg', 'VATg', 'VATRg', 'HXMg', 'H7cm'}, set(SB.D3_ROWS))
+        self.assertEqual(set(q['replace'].values()) | {'GXg', 'OUTg', 'DEDg', 'VATg', 'VATRg', 'HXMg', 'H7cm', 'VATPs', 'VATPi', 'VATPn', 'VATPc'}, set(SB.D3_ROWS))
         # G24 B's rows (DEC-2026-11-28-01): in Q-G, each on its own booked FY2030-39 profile, the rebate on G30's key
         rev = SB.revision_d3(self.der)
         # and the December 1 rows: D3's exemption (S18, HXMg) and the narrow C2 credit (S19, H7cm), each on its own key
-        self.assertEqual(set(rev), {'OUTg', 'DEDg', 'VATg', 'VATRg', 'HXMg', 'H7cm'})
+        # and C5's price step on its recipients' keys (S20; batch 3's follow-up): the four rows sum to S20's FY2030-39 cost
+        self.assertEqual(set(rev), {'OUTg', 'DEDg', 'VATg', 'VATRg', 'HXMg', 'H7cm', 'VATPs', 'VATPi', 'VATPn', 'VATPc'})
+        self.assertAlmostEqual(sum(rev[r][1] for r in ('VATPs', 'VATPi', 'VATPn', 'VATPc')), 0.4882, delta=0.0005)
         self.assertTrue(set(rev) <= set(q['options']))
         prof = {r['id']: r for r in csv.DictReader((INPUTS / 'incidence-phase-in.csv').open(newline=''))}
         for rid, (side, amt, key, label, path, src) in rev.items():
