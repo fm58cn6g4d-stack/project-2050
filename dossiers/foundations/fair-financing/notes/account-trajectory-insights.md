@@ -159,7 +159,7 @@ The mandatory programs inside those footprints, with the booked plan where its r
 | Program (outlays) | Outcomes | FY2019 % GDP | FY2024 | FY2026 | FY2030 | FY2036 | FY2036 with the booked plan's allocated rows | FY2024 $B (FY2026 $) | FY2036 $B (FY2026 $) | Real change FY2024 to FY2036 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | SNAP | OUT-01 | 0.298 | 0.369 | 0.314 | 0.257 | 0.221 | 0.309 | 112.6 | 84.2 | -25% |
-| Medicaid | OUT-03 | 1.923 | 2.133 | 2.219 | 2.077 | 2.099 | 2.109 | 651.4 | 799.9 | +23% |
+| Medicaid | OUT-03 | 1.923 | 2.133 | 2.219 | 2.077 | 2.099 | 2.130 | 651.4 | 799.9 | +23% |
 | CHIP | OUT-01, OUT-03 | 0.083 | 0.067 | 0.079 | 0.065 | 0.033 |  | 20.5 | 12.5 | -39% |
 | Premium tax credit (refundable) | OUT-03 | 0.228 | 0.381 | 0.314 | 0.236 | 0.282 |  | 116.2 | 107.4 | -8% |
 | EITC (refundable part) | OUT-01, OUT-06 | 0.278 | 0.207 | 0.206 | 0.184 | 0.151 | 0.190 | 63.3 | 57.4 | -9% |

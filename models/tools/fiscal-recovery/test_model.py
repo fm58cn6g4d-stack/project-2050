@@ -20,10 +20,11 @@ class RecoveryTests(unittest.TestCase):
             model.check_comparison_inputs(prov,{},lambda p:b'new')
     def test_full_scope_reconciles_without_duplicate_old_benefits(self):
         t=self.r['totals_2030_39_tn']
-        # 1.23 until care parts B-D were booked: FAM-2 on the decided path is $1.484T, not the legacy $0.6T
-        self.assertAlmostEqual(t['old_agenda_transfer_bn'],2.114,places=5)
+        # 1.23 until care parts B-D were booked: FAM-2 on the decided path is $1.484T, not the legacy $0.6T;
+        # 2.114 until stage 2 batch 3b's dates (FAM-2 $1.255T: places grow to every child in 2037-38)
+        self.assertAlmostEqual(t['old_agenda_transfer_bn'],1.885,places=5)
         self.assertAlmostEqual(t['current_law_absorbed_bn'],.77)
-        self.assertAlmostEqual(t['new_benefits_bn'],t['fund_outlays_bn']-2.884,places=5)   # -2 until the care booking
+        self.assertAlmostEqual(t['new_benefits_bn'],t['fund_outlays_bn']-2.655,places=5)   # -2 until the care booking
         # .59-.62 until the care booking: the aggregate's legacy care curve ($0.79T) ran $0.19T above legacy FAM-2
         # ($0.60T), and that excess counted as new benefits; care is now FAM-2's booked path on both sides
         self.assertGreater(t['new_benefits_bn'],.40)

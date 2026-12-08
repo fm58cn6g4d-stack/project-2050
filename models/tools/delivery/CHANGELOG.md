@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-delivery`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.14.0 (2026-12-07)
+
+The care dates Espen moved on December 4 (`DEC-2026-12-04-15`, `-16`, `-50`; R07-R17 stage 2, batch 3b): `change_events.csv` follows the care dossier's new timeline (`dossiers/care/5bcd-delivery.md`, part 3). The long-term care transfer, the states' payment, the assessors and the fiscal agents move to January 1, 2036; new users' later tiers to 2036-38 and everyone served to January 1, 2039; pre-K for every 3-year-old to 2036-37 (now its own event; the federal shares still step in 2033-34); early educators' parity to 2034-35. The workforce lines' ramps (`ramp_home_care`, `ramp_under3`, `ramp_prek`) keep the dates the findings note assessed. No code or interface change.
+- **Results:** the change calendar's major changes on state offices are 3 in 2033, 1 in 2035 and 4 in 2036 (were 4, 4 and 0), and on federal offices 3 in 2035 and 2 in 2036 (were 4 and 0). The economy-wide lines read the booked spending, so the push on demand is lower in FY2032-37 (FY2036 2.8% of potential output, was 3.0%); no workforce or agency-hiring figure moves. A results change, so a minor version.
+
 ## 0.13.0 (2026-12-06)
 
 The estimation-bias audit's C3, C4, C5 and C7 (R07-R17 stage 2, batch 3): the model reads the budget model's re-estimated rows. Two new lines in the spending sort: S20 (the VAT's price step, payments to households) and S21 (the offset going away, the consumption tax). No code or interface change.

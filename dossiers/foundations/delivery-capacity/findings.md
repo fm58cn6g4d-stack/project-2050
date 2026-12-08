@@ -1,6 +1,6 @@
 # Can the country deliver what the plan pays for in 2029-2040? Findings and recommended plan changes
 
-Role: the findings note of the delivery-capacity model (`MOD-delivery` 0.8.0, exploratory; `models/tools/delivery/`), asked for by `DEC-2026-12-03-10` and, for inflation risk, `DEC-2026-12-03-12`. It is also the real-resource calendar the strategic review asked R03 to become. Status: **analysis for Espen's decisions, December 4, 2026. It books nothing and changes no adopted input, date or decision.** Every recommendation is a flagged option. Written by `session_01UQzgBwTK82ZdaxQWFzMRvU`; the design is `dossiers/foundations/notes/fable-2a-workforce-design.md`. The figures are from the recorded run `RUN-delivery-2026-12-04-h`; the two tables marked "generated" are rewritten from `results.json` by `models/tools/delivery/findings_tables.py`, and a test fails if they drift.
+Role: the findings note of the delivery-capacity model (`MOD-delivery` 0.8.0, exploratory; `models/tools/delivery/`), asked for by `DEC-2026-12-03-10` and, for inflation risk, `DEC-2026-12-03-12`. It is also the real-resource calendar the strategic review asked R03 to become. Status: **analysis for Espen's decisions, December 4, 2026. It books nothing and changes no adopted input, date or decision.** Every recommendation is a flagged option. Written by `session_01UQzgBwTK82ZdaxQWFzMRvU`; the design is `dossiers/foundations/notes/fable-2a-workforce-design.md`. The figures are from the recorded run `RUN-delivery-2026-12-04-h`, except that since R07-R17 stage 2 batch 3b (MOD-delivery 0.14.0) the calendar's counts of major changes follow the care dates Espen moved after this note (`DEC-2026-12-04-15`, `-16`, `-50`: the long-term care transfer in 2036, so 2035's state Medicaid changes split over 2035 and 2036), and the economy-wide lines follow the booked spending on those dates (the push on demand is at most about 2.8% of potential output, in FY2036-39, not 3.0% in FY2036); the care workforce lines still carry the dates this note assessed, so their verdicts are the ones the decisions answered; the two tables marked "generated" are rewritten from `results.json` by `models/tools/delivery/findings_tables.py`, and a test fails if they drift.
 
 **The whole federal budget first.** As booked, the federal government runs an overall deficit of $2,303.8 billion (4.25% of GDP) in FY2040, and debt held by the public is 116.0% of GDP in FY2040 and 113.5% in FY2056, against the goal of under 100% (`models/data/whole-federal-budget.csv`). Nothing here moves those figures. This note asks whether the workers, agencies, states and physical supply lines exist to do what that money pays for, on the dates the plan sets. Where they do not, the likely effect is that spending arrives later than booked, which lowers early deficits and delays what households get.
 
@@ -42,12 +42,12 @@ Central case, by year. Care and building workers are calendar years; agency staf
 | Building-trades workers the plan needs (thousands) | 0 | 89 | 286 | 397 | 451 | 487 | 549 | 588 | 614 | 570 | 521 | 471 |
 | Workers short at the central growth ceilings (thousands) | 0 | 0 | 89 | 190 | 272 | 321 | 265 | 518 | 636 | 280 | 19 | 0 |
 | Agency staff added on the plan's path, ten agencies (thousands) | 14 | 36 | 50 | 65 | 71 | 71 | 71 | 71 | 71 | 71 | 71 | 71 |
-| Major changes landing on state offices | 3 | 18 | 4 | 2 | 4 | 2 | 4 | 0 | 0 | 2 | 0 | 0 |
-| Major changes landing on federal offices | 12 | 32 | 19 | 3 | 3 | 2 | 4 | 0 | 0 | 1 | 0 | 0 |
-| Kinds of office with three or more major changes | 2 | 6 | 3 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| Major changes landing on state offices | 3 | 18 | 4 | 2 | 3 | 2 | 1 | 4 | 0 | 2 | 0 | 0 |
+| Major changes landing on federal offices | 12 | 32 | 19 | 3 | 3 | 2 | 3 | 2 | 0 | 1 | 0 | 0 |
+| Kinds of office with three or more major changes | 2 | 6 | 3 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | Wind and solar to connect, GW (record 36) |  | 68 | 71 | 75 | 77 | 77 | 79 | 81 | 83 | 82 | 81 | 81 |
-| New claim on workers and materials (% of potential output) | 0.1 | 0.8 | 1.0 | 1.2 | 1.4 | 1.5 | 1.6 | 1.7 | 1.7 | 1.7 | 1.7 | 1.6 |
-| Push on demand (% of potential output) | 0.8 | 1.9 | 1.5 | 2.0 | 2.1 | 2.0 | 2.5 | 3.0 | 2.9 | 2.9 | 2.7 | 2.1 |
+| New claim on workers and materials (% of potential output) | 0.1 | 0.8 | 1.0 | 1.2 | 1.3 | 1.4 | 1.4 | 1.6 | 1.7 | 1.7 | 1.7 | 1.6 |
+| Push on demand (% of potential output) | 0.8 | 1.9 | 1.5 | 1.9 | 2.0 | 1.8 | 2.1 | 2.8 | 2.8 | 2.8 | 2.7 | 2.1 |
 | Economy-wide flag | raised | raised | low | low | low | low | low | low | low | low | low | low |
 <!-- generated:calendar:end -->
 

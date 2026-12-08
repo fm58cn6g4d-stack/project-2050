@@ -10,12 +10,13 @@ that the inputs equal them, so a change to the dossier's path shows up as a fail
 
     python3 models/tools/care_booking.py           # the rows and the totals
     python3 models/tools/care_booking.py --json    # the same as JSON
+    python3 models/tools/care_booking.py --write   # write them into models/data/inputs/ (stage 2 batch 3b)
 
 What is booked (central path, $ billion by federal fiscal year; a cost positive). Every line of care_bcd_path.py's
 decided path and of part 2's items goes to exactly one row, by the vehicle section 4 gives it
 (dossiers/care/4bcd-specification.md, "The vehicles"):
 - HLT-4 (the 2029 reconciliation act, R1): HLT-4's legacy long-term care component (0.3194, "HCBS down payment and
-  care workforce") is retired; in its place the bridge (HLT-4.01), the care wage floor in Medicaid in 2030-34
+  care workforce") is retired; in its place the bridge (HLT-4.01), the care wage floor in Medicaid in 2030-35
   (HLT-10.01's Medicaid part), the training and supply money (HLT-10.06, 10.07), the small items (HLT-4.02-4.04,
   4.07) and the territories' bridge and floor outside the capped allotments (M-1). Health's parts (safety net,
   children's coverage, Medicaid dental) are unchanged.
@@ -24,7 +25,7 @@ decided path and of part 2's items goes to exactly one row, by the vehicle secti
   offsetting receipt on HLT-7.17's offset instrument, its own negative component, labeled with the joint-failure
   risk (review F-1); the state option below the line and room-and-board help (HLT-4.08, 9.08; B-1), which exist
   only with the title; the territories' long-term care (M-1).
-- HLT-10 (the same act): the floor in the plan's rates from 2035, net of option 4's delay on new users' hours.
+- HLT-10 (the same act): the floor in the plan's rates from 2036 (the transfer's date, DEC-2026-12-04-50), net of option 4's delay on new users' hours.
 - HLT-11 (the same act): the nursing home staffing standard.
 - FAM-2 (reconciliation on the FY2030 budget resolution, R2): child care at the decided shares with labor grown with
   wages, pre-K, the facilities fund, CCDF kept for school-age children (M-2), the territories (M-1) and early
@@ -63,20 +64,20 @@ def path_module():
 ROWS = {
     "HLT-4": [
         ("bridge", OTHER_GROW, [("D", "B bridge (point 1)")],
-         "HLT-4.01, the bridge: 6 entry points from FY2030, up to 4 progress points from FY2032, to December 31, 2034"),
+         "HLT-4.01, the bridge: 6 entry points from FY2030, up to 4 progress points from FY2032, to December 31, 2035 (DEC-2026-12-04-50)"),
         ("care-floor-in-medicaid", OTHER_GROW, [("D", "D floor, bridge (memo 14)")],
-         "HLT-10.01's Medicaid part: the $20 care wage floor in Medicaid home care, 2030-34, at each state's bridge rate"),
+         "HLT-10.01's Medicaid part: the $20 care wage floor in Medicaid home care, 2030-35, at each state's bridge rate"),
         ("training-and-supply", OTHER_GROW, [("D", "D points 5 and 7")],
          "HLT-10.06 and 10.07: training money and health supply, about $2B a year"),
         ("small-items", OTHER_GROW, [("X", "B small items (points 2-4, 6)")],
          "HLT-4.02-4.04 and 4.07: Money Follows the Person, the resource limits, no estate recovery, CAPABLE"),
         ("territories-bridge-floor", OTHER_GROW, [("X", "Territories: bridge and floor outside the cap (M-1)")],
-         "M-1: the territories' bridge points and floor outside the capped allotments, 2030-34"),
+         "M-1: the territories' bridge points and floor outside the capped allotments, 2030-35"),
     ],
     "HLT-9": [
         ("home-care-benefit", LTC_GROW,
          [("D", "B memo6b"), ("D", "B below_line"), ("D", "B opt2"), ("D", "B opt4"), ("MOE", "home")],
-         "HLT-9.01-9.07: the home and community care benefit from January 1, 2035 (memo 6 B, three activities, the "
+         "HLT-9.01-9.07: the home and community care benefit from January 1, 2036 (DEC-2026-12-04-50; everyone served from January 1, 2039, DEC-2026-12-04-16) (memo 6 B, three activities, the "
          "hold-harmless; options 2 and 4; people below the line out), gross of the states' payment"),
         ("institutional-care-part", LTC_GROW, [("D", "B memo8c"), ("D", "B opt5"), ("MOE", "inst")],
          "HLT-9.08: the care part of institutional care (memo 8 C; option 5), gross of the states' payment"),
@@ -86,9 +87,9 @@ ROWS = {
         ("state-option-below-line", LTC_GROW, [("D", "B state_option")],
          "HLT-4.08: the state option below the line at the regular match"),
         ("room-and-board", LTC_GROW, [("X", "B room and board without an asset test (B-1)")],
-         "HLT-4.08, 9.08 (B-1): room-and-board help income-tested only from 2035"),
+         "HLT-4.08, 9.08 (B-1): room-and-board help income-tested only from 2036"),
         ("territories", LTC_GROW, [("X", "Territories: long-term care from 2035 (M-1)")],
-         "HLT-9.01 (M-1): the territories' long-term care from 2035"),
+         "HLT-9.01 (M-1): the territories' long-term care from 2036"),
         ("status-rule", LTC_GROW, [("X", "B status rule: new users with no status (DEC-2026-11-13-01)"),
                                    ("X", "B status rule: care part of institutional care (DEC-2026-11-13-01)")],
          "HLT-9.01, 9.08 (DEC-2026-11-13-01): the benefit covers people with lawful or registered status, so new users "
@@ -97,7 +98,7 @@ ROWS = {
     "HLT-10": [
         ("floor-in-plan-rates", LTC_GROW, [("D", "D floor, plan (memo 14)"), ("X", "D floor delayed with option 4"),
                                            ("X", "D status rule: floor on new users' hours (DEC-2026-11-13-01)")],
-         "HLT-10.01: the care wage floor in the plan's rates from 2035, net of option 4's delay on new users' hours "
+         "HLT-10.01: the care wage floor in the plan's rates from 2036, net of option 4's delay on new users' hours "
          "and of the hours of new users with no status (DEC-2026-11-13-01)"),
     ],
     "HLT-11": [
@@ -115,7 +116,7 @@ ROWS = {
         ("territories", CARE_GROW, [("X", "Territories: child care and pre-K (M-1)")],
          "FAM-2.07 (M-1): the territories' child care and pre-K"),
         ("educator-pay", CARE_GROW, [("D", "D parity (memo 15)")],
-         "FAM-2G.01: early educators' floor and salary scale to parity in 2036-37, at child care's share"),
+         "FAM-2G.01: early educators' floor and salary scale to parity in 2034-35 (DEC-2026-12-04-15; working date), at child care's share"),
     ],
 }
 # Health's parts of HLT-4, kept as booked (health_booking.py derives them)
@@ -125,12 +126,13 @@ RETIRED = ("HLT-4", "ltc-hcbs-care-workforce", 0.3194)
 
 
 def moe(P):
-    """States' long-term care payment (HLT-9.09), calendar years from 2035, by part: 50% of states' 2035 home and
+    """States' long-term care payment (HLT-9.09), calendar years from the transfer (2036), by part: 50% of states' 2035 home and
     institutional spending (47% state share), indexed with the line (care_bcd_path.py main(); 6bcd-cost.md part 3)."""
     R = P.R
     home35 = R.STATE_LTC_SHARE * R.medicaid_home(2035) * 0.5 / 1e9
     inst35 = R.STATE_LTC_SHARE * R.MEDICAID_INST_2023 * R.GROWTH ** 12 * 0.5 / 1e9
-    cy = lambda v: {y: v * R.GROWTH ** (y - 2035) for y in range(2035, 2041)}  # noqa: E731
+    # from the transfer (January 1, 2036, DEC-2026-12-04-50), at each year's level
+    cy = lambda v: {y: v * R.GROWTH ** (y - 2035) for y in range(P.T.LTC_START, 2041)}  # noqa: E731
     return {"home": P.fy_from_cy(cy(home35)), "inst": P.fy_from_cy(cy(inst35))}
 
 
@@ -293,7 +295,75 @@ def dynamic_dy6():
     return tuple(round(v * r, 2) for v in legacy), r
 
 
+def _num(v, nd):
+    v = round(v + 0.0, nd) + 0.0
+    t = ("%%.%df" % nd) % v
+    return t.rstrip("0").rstrip(".") if "." in t else t
+
+
+def _edit(name, match, update):
+    """Rewrite the rows of models/data/inputs/<name> that match(row) with update(row); other lines are kept byte for
+    byte."""
+    import csv
+    import io
+    path = os.path.join(ROOT, "models", "data", "inputs", name)
+    lines = open(path, encoding="utf-8").read().split("\n")
+    head = next(csv.reader([lines[0]]))
+    hits = 0
+    for k, line in enumerate(lines[1:], 1):
+        if not line:
+            continue
+        row = dict(zip(head, next(csv.reader([line]))))
+        if match(row):
+            update(row)
+            buf = io.StringIO()
+            csv.writer(buf, lineterminator="").writerow([row[h] for h in head])
+            lines[k] = buf.getvalue()
+            hits += 1
+    open(path, "w", encoding="utf-8").write("\n".join(lines))
+    return hits
+
+
+def write():
+    """Write the derivation into the adopted inputs that test_fiscal_care.py checks (stage 2 batch 3b): the years
+    rows, the components' amounts and perms, the bills' perms and ledger ranges, the household rows' shapes and DY6.
+    Text fields are left as they are."""
+    b, inc = booking(), incidence()
+    dy6, _ = dynamic_dy6()
+    put = lambda row, cols, vals: row.update({c: v for c, v in zip(cols, vals)})  # noqa: E731
+    for key, vals in b["years"].items():
+        n = _edit("fiscal-years.csv", lambda r, key=key: r["id"] == key,
+                  lambda r, vals=vals: put(r, ["y%d" % y for y in W], [_num(v, 2) for v in vals]))
+        assert n == 1, key
+    for owner, parts in b["components"].items():
+        for name, amount, perm, _ in parts:
+            def upd(r, amount=amount, perm=perm):
+                r["mid10"] = "%.4f" % amount
+                if perm is not None:
+                    r["perm"] = "0" if perm == 0 else "%.6f" % perm
+            assert _edit("fiscal-components.csv", lambda r, o=owner, n=name: (r["owner"], r["component"]) == (o, n), upd) == 1
+    for rid, perm in b["perms"].items():
+        assert _edit("fiscal-profiles.csv", lambda r, rid=rid: (r["table"], r["id"]) == ("bill", rid),
+                     lambda r, perm=perm: r.update(perm="%.6f" % perm)) == 1
+    for rid, (lo, mid, hi) in b["ledger"].items():
+        assert _edit("ledger-bills.csv", lambda r, rid=rid: r["id"] == rid,
+                     lambda r, v=(lo, mid, hi): put(r, ("cost_lo", "cost_mid", "cost_hi"), [_num(x, 3) for x in v])) == 1
+    for rid, shape in inc["shapes"].items():
+        assert _edit("incidence-phase-in.csv", lambda r, rid=rid: r["id"] == rid,
+                     lambda r, v=shape: put(r, ["y%d" % y for y in W], [_num(x, 3) for x in v])) == 1
+    for key, (q, t1) in inc["key"].items():
+        assert _edit("incidence-keys.csv", lambda r, key=key: r["key"] == key,
+                     lambda r, q=q, t1=t1: put(r, ("q1", "q2", "q3", "q4", "q5", "top1"), [_num(x, 1) for x in list(q) + [t1]])) == 1
+    assert _edit("ledger-dynamic.csv", lambda r: r["id"] == "DY6",
+                 lambda r: put(r, ("lo", "mid", "hi", "optimistic_mid"), [_num(x, 2) for x in dy6])) == 1
+
+
 if __name__ == "__main__":
+    if "--write" in sys.argv:
+        write()
+        print("wrote the care rows into models/data/inputs/ (fiscal-years, fiscal-components, fiscal-profiles, "
+              "ledger-bills, incidence-phase-in, incidence-keys, ledger-dynamic)")
+        sys.exit(0)
     b = booking()
     if "--json" in sys.argv:
         print(json.dumps(dict(b, incidence=incidence(), dy6=dynamic_dy6()), indent=1, default=str))

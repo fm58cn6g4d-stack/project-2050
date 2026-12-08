@@ -18,7 +18,7 @@
    "id": "HLT-3"
   },
   {
-   "cost_mid": 0.414,
+   "cost_mid": 0.466,
    "id": "HLT-4"
   },
   {
@@ -38,11 +38,11 @@
    "id": "HLT-8"
   },
   {
-   "cost_mid": 1.697,
+   "cost_mid": 1.362,
    "id": "HLT-9"
   },
   {
-   "cost_mid": 0.21,
+   "cost_mid": 0.168,
    "id": "HLT-10"
   },
   {
@@ -58,7 +58,7 @@
    "id": "FAM-1E"
   },
   {
-   "cost_mid": 1.484,
+   "cost_mid": 1.255,
    "id": "FAM-2"
   },
   {
@@ -839,11 +839,11 @@
   }
  ],
  "summary": {
-  "dynamic_hi": 0.66,
-  "dynamic_lo": -1.24,
-  "dynamic_mid": -0.26,
-  "dynamic_optimistic": 1.14,
-  "gap_after_accepted": 3.9,
-  "gap_mid": 8.41
+  "dynamic_hi": 0.56,
+  "dynamic_lo": -1.3,
+  "dynamic_mid": -0.34,
+  "dynamic_optimistic": 1.0,
+  "gap_after_accepted": 3.34,
+  "gap_mid": 7.85
  }
 }

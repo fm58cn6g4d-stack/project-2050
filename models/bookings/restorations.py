@@ -24,8 +24,12 @@ Method (`gaps()`):
   budget authority gap (`ASM-BA-EQUALS-OUTLAYS`; grants that spend out within a year or two).
 - **FY2030-36** are CBO's account baseline. **FY2037-39**, past CBO's account years: the discretionary programs'
   baselines grow with prices (CBO's convention for discretionary accounts), and TANF's and the block grant's fixed
-  amounts in law stay flat; prices grow on the budget model's CPI path past FY2036. After FY2039 each row grows with
-  the CPI from its FY2040 amount (a fitted `perm`), which understates TANF's and the block grant's gap a little.
+  amounts in law stay flat; prices grow on the budget model's CPI path past FY2036. After FY2039 the discretionary
+  rows grow with the CPI from their FY2040 amount (a fitted `perm`), which is their gap's own growth. TANF's and the
+  block grant's gap grows faster than prices, since their baselines stay flat: since R07-R17 stage 2 batch 3b (RF-493)
+  they carry the gap itself in `fiscal-after.csv` through FY2050, then grow with the CPI.
+- **Precision** (RF-496): the ledger keeps these rows to $0.1 billion (`ledger-build.py`'s `EXACT_ROWS`), not the
+  usual $1 billion, so each books its own FY2030-39 sum (Head Start $7.5B, not $7.0B).
 
   python3 models/bookings/restorations.py            # print the paths
   python3 models/bookings/restorations.py --write    # write the rows into models/data/inputs and provisions.csv
@@ -42,6 +46,7 @@ INPUTS = os.path.join(ROOT, "models", "data", "inputs")
 ACCOUNTS = os.path.join(ROOT, "models", "tools", "budget", "accounts")
 W = list(range(2030, 2040))
 GROW = "cpi"
+AFTER_LAST = 2050          # fiscal-after.csv's last column: the fixed programs' gap after the window (RF-493)
 
 # (row, label, selector on the explorer, fixed amount in law (flat nominal) or discretionary (grows with prices), category)
 PROGRAMS = [
@@ -95,7 +100,7 @@ def gaps(X=None, F=None, B=None):
         r24 = X.real(ba, 2024)
         real24[rid] = r24 / 1000
         path = {}
-        for y in range(2030, 2041):
+        for y in range(2030, AFTER_LAST + 1):
             if y <= last:
                 base = ba[X.I[y]]
             elif how == "fixed":
@@ -124,7 +129,8 @@ def booking():
         mid = round(sum(years) / 1000, 4)
         v39 = years[-1] * (mid * 1000 / sum(years))
         perm = g[rid][2040] / (v39 * cpi[2040] / cpi[2039])
-        rows[rid] = dict(years=years, mid=mid, perm=perm, fy2040=g[rid][2040], real24=real24[rid])
+        rows[rid] = dict(years=years, mid=mid, perm=perm, fy2040=g[rid][2040], real24=real24[rid],
+                         after={y: g[rid][y] for y in range(2040, AFTER_LAST + 1)})
     return dict(rows=rows, wic_margin_bn=wic_check(X))
 
 
@@ -160,7 +166,7 @@ NOTE = ("restorations.py (DEC-2026-12-01-18): the gap between FY2024's budget au
 
 
 def write_inputs(b):
-    led, prof, yrs, spec = [], [], [], []
+    led, prof, yrs, spec, after = [], [], [], [], []
     for rid, label, sel, how, cat, _, _ in PROGRAMS:
         r = b["rows"][rid]
         disc = cat == "out_disc_nondefense"
@@ -177,6 +183,10 @@ def write_inputs(b):
                          basis="FY2024's real funding less CBO's baseline (fiscal-years.csv; restorations.py); perm "
                                "fitted so FY2040 is the gap's, then prices (DEC-2026-12-01-18)"))
         yrs.append({"id": rid, **{f"y{y}": f"{v:g}" for y, v in zip(W, r["years"])}, "note": NOTE})
+        if how == "fixed":     # RF-493: a flat baseline, so the gap grows faster than prices; carried to FY2050
+            after.append({"id": rid, **{f"y{y}": f"{v:.4f}" for y, v in r["after"].items()},
+                          "note": "restorations.py (DEC-2026-12-01-18; RF-493): the gap to the flat baseline after the "
+                                  "window, FY2024's real funding on the CPI less the fixed amount in law; then the CPI; $B"})
         if disc:
             # as APP-29: outlays on the row's own years (BA taken as equal; no spend-out profile applied)
             k = dict(kind="discretionary", vehicle="regular_appropriations", vehicle_source="ledger rail APPROPS",
@@ -193,6 +203,7 @@ def write_inputs(b):
     _patch(os.path.join(INPUTS, "ledger-bills.csv"), led)
     _patch(os.path.join(INPUTS, "fiscal-profiles.csv"), prof, match=("table", "bill"))
     _patch(os.path.join(INPUTS, "fiscal-years.csv"), yrs)
+    _patch(os.path.join(INPUTS, "fiscal-after.csv"), after)
     _patch(os.path.join(ROOT, "models", "data", "budget", "provisions.csv"), spec)
 
 

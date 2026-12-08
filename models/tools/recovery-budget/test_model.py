@@ -46,8 +46,9 @@ class BudgetTests(unittest.TestCase):
         for r in self.d['education_components']:
             self.assertAlmostEqual(r['full_fund_outlays_bn'],r['current_law_transfer_bn']+r['old_agenda_transfer_bn']+r['change_over_old_agenda_bn'])
         w=[r for r in self.d['education_components'] if r['year'] in M.W]
-        # 1.23 until care parts B-D were booked: FAM-2 on the decided path is $1.484T, not the legacy $0.6T
-        self.assertAlmostEqual(sum(r['old_agenda_transfer_bn'] for r in w)/1000,2.114,places=5)
+        # 1.23 until care parts B-D were booked: FAM-2 on the decided path is $1.484T, not the legacy $0.6T;
+        # 2.114 until stage 2 batch 3b's dates (FAM-2 $1.255T)
+        self.assertAlmostEqual(sum(r['old_agenda_transfer_bn'] for r in w)/1000,1.885,places=5)
         self.assertGreater(sum(r['current_law_transfer_bn'] for r in w)/1000,.85)
         self.assertLess(sum(r['change_over_old_agenda_bn'] for r in w)/1000,.50)
 

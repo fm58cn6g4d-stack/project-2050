@@ -47,6 +47,10 @@ RAILS = {
     "T2": "Second trifecta (2033-36)",
 }
 
+# Rows the ledger keeps to $0.1 billion, not $1 billion: the restorations, each a few billion over the window, which
+# rounding moved by up to 14% (RF-496, Codex on #562; R07-R17 stage 2 batch 3b).
+EXACT_ROWS = {"RST-HS", "RST-LIHEAP", "RST-TANF", "RST-SSBG"}
+
 def _moving_america():
     """Draft 2's figures from the transportation model (models/tools/transportation/), at the precision Draft 2 prints:
     package and top-up amounts to $0.01B, reconciliation scores to $0.1B. run-all.sh writes moving-america.json first."""
@@ -177,7 +181,7 @@ def main():
         if rule=="all": g = (b["cost_lo"],b["cost_mid"],b["cost_hi"])
         elif rule=="residual": g = (max(0,b["cost_lo"]-rhi), max(0,b["cost_mid"]-rmid), max(0,b["cost_hi"]-rlo))
         else: g = (0,0,0)
-        b["gf_lo"],b["gf_mid"],b["gf_hi"] = [x if b["id"] in CL.delta_rows(2030) else round(x,3) for x in g]
+        b["gf_lo"],b["gf_mid"],b["gf_hi"] = [x if b["id"] in CL.delta_rows(2030) else round(x,4 if b["id"] in EXACT_ROWS else 3) for x in g]
         b["net_mid"] = b["gf_mid"] if rule!="none" else round(b["cost_mid"]-b["own_revenue"],3)
     with open("bills.csv","w",newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(bills[0].keys())); w.writeheader(); w.writerows(bills)

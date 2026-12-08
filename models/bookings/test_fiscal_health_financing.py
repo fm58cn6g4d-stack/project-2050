@@ -75,6 +75,10 @@ M1A_FY2040 = 92.8               # DEC-2026-12-05-15 (M1 A): G1 and G5's buyback 
 # after FY2040, and C5 is settlement items S20 and S21)
 B3C = {2030: -18.0, 2031: -24.4, 2032: -25.0, 2033: -25.6, 2034: -26.1, 2035: -26.7, 2036: -27.3, 2037: -28.0, 2038: -28.6, 2039: -29.3}
 B3C_FY2040 = -29.9
+# R07-R17 stage 2 batch 3b (DEC-2026-12-04-15, -16, -50): the child care and long-term care delays, read from the rebuilt
+# case before the settlement: child care's places to 2037-38 (FAM-2; from FY2035 the general fund carries 30% of it in case
+# mixed, the education fund the rest) and long-term care a year later, net of the bridge's extra year. FY2040 is unchanged
+B3B = {2032: -33.0, 2033: -49.2, 2034: -60.5, 2035: -219.6, 2036: -84.7, 2037: -43.3, 2038: -25.2, 2039: -3.6}
 IMM1_ONBUDGET_FY2040 = 2.1      # I1 A: IMM-1's status line on CBO's on-budget figure, FY2040 (DEC-2026-11-25-27; immigration_booking.py)
 
 
@@ -254,7 +258,7 @@ class HealthFinancingBooking(unittest.TestCase):
         before = HF.paths()
         for y in W:     # the rest of the plan's gap before the booking, plus health's first call
             rest = float(before[y]["agenda_gf_primary_bn"]) - HF.need_path(HF.seam())[y]["booked"]
-            self.assertAlmostEqual(paths[y], rest + calls[y] + WORK_BOOKING[y] + IMM1_ONBUDGET[y] + SS1_DONUT.get(y, 0.0) + HLT1E.get(y, 0.0) + R22.get(y, 0.0) + A3[y] + RESTORATIONS[y] + M1A[y] + B3C[y], delta=6, msg=y)
+            self.assertAlmostEqual(paths[y], rest + calls[y] + WORK_BOOKING[y] + IMM1_ONBUDGET[y] + SS1_DONUT.get(y, 0.0) + HLT1E.get(y, 0.0) + R22.get(y, 0.0) + A3[y] + RESTORATIONS[y] + M1A[y] + B3C[y] + B3B.get(y, 0.0), delta=6, msg=y)
         # with the streams from FY2030 and the steps from 2031, health's own sources exceed its need before 2035
         self.assertTrue(all(calls[y] < 0 for y in range(2030, 2035)))
 
