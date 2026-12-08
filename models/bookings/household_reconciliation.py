@@ -311,6 +311,8 @@ BOUNDED = [
 PUBLIC = ['HLT-8', 'HLT-11', 'EDU-8', 'CLI-3', 'CLI-7', 'CLI-7N', 'CLI-7K', 'CLI-7C', 'CLI-9', 'CLI-10', 'CLI-10G',
           'CLI-13A', 'CLI-13F', 'CLI-4R', 'LAB-1', 'LAB-3', 'LAB-4.09', 'LAB-5', 'AI-1', 'AI-9', 'DEM-1', 'DEM-3',
           'DEM-11', 'DEM-16', 'DEM-17', 'DEM-17.02', 'CRT-P1', 'CRT-20.01', 'CAP-7', 'CAP-8', 'CAP-7S', 'CAP-7P', 'APP-29',
+          # R07-R17 stage 2 batch 5: state enforcement partners, line-worker training, permitting staff, HUD and RD capacity
+          'LAB-7P', 'LAB-8L', 'CLI-14P', 'HOU-ADM',
           'NSC-8', 'SAF-10', 'MOV-29', 'MOV-30', 'MOV-31', 'DEV-P permanent development programs',
           'Smaller capacity and AI authorizations', 'SSA OASDI capacity reclassification',
           'Settlement S08: Defense restructured, 5% below the flat-real path by FY2033',
@@ -324,6 +326,9 @@ TIMING = ['2029 delivery advance from 2030 surge', 'FY2029 line: HLT-1E (fiscal-
           # taxes D3 already counts at their full-year amounts
           'FY2029 line: FAM-1E (fiscal-fy2029.csv)', 'FY2029 line: APP-29 (fiscal-fy2029.csv)',
           'FY2029 line: G31P (fiscal-fy2029.csv, receipts)', 'G31P', 'C1T', 'CLI-5H',
+          # R07-R17 stage 2 batch 5: FY2029 cash outside the window
+          'FY2029 line: HLT-4 (fiscal-fy2029.csv)', 'FY2029 line: DEM-11 (fiscal-fy2029.csv)',
+          'FY2029 line: LAB-8L (fiscal-fy2029.csv)', 'FY2029 line: CLI-14P (fiscal-fy2029.csv)',
           'Settlement S14: An AGI surtax of 2 points above $100K/$200K (G19 B\'s step, kept in G24 B), from FY2040',
           'Settlement S12: The SALT-workaround fix (outside screen; G19 B\'s step, kept in G24 B), from FY2037',
           'Settlement S13: Limits on itemized deductions beyond C39 (G19 B\'s step, kept in G24 B), from FY2037',

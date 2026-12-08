@@ -308,7 +308,7 @@ line("hours", "Hours in state wage records, one-time grant", ["LAB-18.06"], "gf"
      [0.0, 0.05, 0.1, 0.05] + [0.0] * 7, [0.0, 0.03, 0.05, 0.02] + [0.0] * 7,
      [0.0, 0.1, 0.2, 0.1] + [0.0] * 7, "R1", "Section 5's $0.2-0.5B, less occupation's part")
 
-# 11. Wage insurance benefits (LAB-18.01-18.05, 18.07): separations from January 1, 2031;
+# 11. Wage insurance benefits (LAB-18.01-18.05, 18.07): separations from January 1, 2033 (DEC-2026-12-04-18; was 2031 before R07-R17 stage 2 batch 5);
 # payments start on reemployment within 12 months and run up to two years. The chain
 # (milestone review O-2; each step judgment unless tagged):
 #   about 1.1M long-tenured workers displaced a year [EV-WRK-315] (layoffs only: plant
@@ -339,9 +339,10 @@ def wi_steady(chain=WI_CHAIN):
 
 def wi_ramp():
     """Share of the steady-state rolls paid in each FY2030-40, from monthly cohorts:
-    separations from January 2031, reemployment spread evenly over 12 months, payments
-    lasting 1.2 to 2.0 years (1.6 on average)."""
-    m0 = 2031 * 12  # January 2031, in months
+    separations from January 2033 (wage insurance is the last of unemployment insurance's changes, spread over
+    2031-33, DEC-2026-12-04-18; January 2031 before R07-R17 stage 2 batch 5), reemployment spread evenly over 12
+    months, payments lasting 1.2 to 2.0 years (1.6 on average)."""
+    m0 = 2033 * 12  # January 2033, in months
     durs = [14.4 + 9.6 * (k + 0.5) / 8 for k in range(8)]  # 1.2-2.0 years, in months
     flow = {}
     for m in range(2029 * 12, 2041 * 12):

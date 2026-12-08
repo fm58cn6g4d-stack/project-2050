@@ -125,7 +125,9 @@ CC_PLACES = {py: T.places(py, CC90_DECIDED[2030] / CC_FULL[2030], T.CC_FULL_PY) 
 PREK_PLACES = {py: T.places(py, PREK_DECIDED[2030] / PREK_FULL[2030], T.PREK_FULL_PY) for py in PREK_FULL}
 CC90 = {py: CC_FULL[py] * CC_PLACES[py] for py in CC_FULL}
 PREK = {py: PREK_FULL[py] * PREK_PLACES[py] for py in PREK_FULL}
-FACILITIES = {py: 5.0 for py in range(2030, 2035)}            # 3c point 7
+# 3c point 7, its $25B front-loaded (DEC-2026-12-04-39): program years 2029-31 (FY2030-32), was $5B in each of
+# program years 2030-34 (FY2031-35) before R07-R17 stage 2 batch 5
+FACILITIES = {2029: 5.0, 2030: 10.0, 2031: 10.0}
 
 
 def staff_share(cc, pk, py):
@@ -186,7 +188,9 @@ def part_d(i):
     staffing = {y: 1.5 for y in range(2031, 2035)}                                 # memo 16 C, calendar
     for y in range(2035, 2041):
         staffing[y] = 6.0 * (7.0 / 6.0) ** ((y - 2035) / 5)
-    points = {y: 2.0 for y in range(2030, 2041)}                                  # points 5 and 7
+    # points 5 and 7; the training money starts in calendar 2029 (DEC-2026-12-04-39): FY2030 takes $2.0B, not $1.5B,
+    # and FY2029's $1.5B is booked in fiscal-fy2029.csv (HLT-4), outside this FY2030-40 path
+    points = {y: 2.0 for y in range(2029, 2041)}
     return {'floor_bridge': floor_bridge, 'floor_plan': floor_plan, 'floor_opt4': floor_opt4,
             'parity_py': parity, 'staffing': staffing, 'points': points}
 

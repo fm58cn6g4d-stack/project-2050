@@ -1,6 +1,6 @@
 id,method,same_as,y2030,y2031,y2032,y2033,y2034,y2035,y2036,y2037,y2038,y2039,note
 flat,ramp,,1,1,1,1,1,1,1,1,1,1,default for every row without its own profile
-F2,norm,,0,0.183,0.262,0.368,0.466,0.612,0.718,0.857,0.954,1,"FAM-2's booked path (care_booking.py incidence()): child care and pre-K from the 2030-31 school year, early educators' pay to parity in 2034-35, places growing to every child in 2037-38 (DEC-2026-12-04-15)"
+F2,norm,,0.022,0.205,0.284,0.346,0.444,0.59,0.718,0.857,0.954,1,"FAM-2's booked path (care_booking.py incidence()): child care and pre-K from the 2030-31 school year, early educators' pay to parity in 2034-35, places growing to every child in 2037-38 (DEC-2026-12-04-15)"
 H3,ramp,,0,.5,1,1,1,1,1,1,1,1,
 H2,norm,,0.0,0.304,0.585,0.848,1.0,0.257,0.0,0.0,0.0,0.0,HLT-2's booked fiscal-year path (health_booking.py legacy_shapes)
 PB,,H2,,,,,,,,,,,as H2
@@ -23,7 +23,7 @@ C1,norm,,0.0,91.0,113.9,157.9,197.9,233.5,264.3,290.7,290.1,290.7,"carbon fee, c
 E2d,,C1,,,,,,,,,,,the dividend follows the fee
 E2t,,C1,,,,,,,,,,,the transition share follows the fee
 H1,norm,,1.0,0.254,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,HLT-1's booked fiscal-year path (FY2030-31; its FY2029 cash is outside the D3 window)
-H4,norm,,0.521,0.713,0.999,1,0.984,0.965,0.418,0.259,0.269,0.279,"HLT-4's booked path (care_booking.py incidence()): the bridge and the floor in Medicaid to 2035 (DEC-2026-12-04-50), the children's and dental parts end as the groups move"
+H4,norm,,0.528,0.713,0.999,1,0.984,0.965,0.418,0.259,0.269,0.279,"HLT-4's booked path (care_booking.py incidence()): the bridge and the floor in Medicaid to 2035 (DEC-2026-12-04-50), the children's and dental parts end as the groups move"
 MA,norm,,0.282,0.703,0.862,0.928,1.0,0.255,0.0,0.0,0.0,0.0,HLT-6's booked fiscal-year path (calendar 2030-34)
 H7h,norm,,0.0,0.109,0.152,0.247,0.381,0.715,0.848,0.896,0.946,1.0,health_booking.py incidence_booked(): the groups' moves on the fiscal-year path
 H9,norm,,0,0,0,0,0,0,0.548,0.801,0.904,1,"HLT-9's booked net path (care_booking.py incidence()): from January 1, 2036 (DEC-2026-12-04-50)"

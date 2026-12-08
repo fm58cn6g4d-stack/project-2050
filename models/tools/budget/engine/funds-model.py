@@ -269,7 +269,12 @@ def run_leave(case):
     b = BILL["FAM-3"]; target = {"low": b["cost_lo"], "mid": b["cost_mid"], "high": b["cost_hi"]}[case] * 1000
     ramp = [float(x) for x in P["leave_ramp"].split("/")]
     def cal(t): return 0.0 if t < 2031 else (ramp[t - 2031] if t - 2031 < len(ramp) else 1.0)   # by calendar year, from January 2031
-    ben_shape = {t: cal(t) * payroll(t) for t in range(2031, 2101) if t <= 2039}
+    # The mature cost is calibrated on the ledger's reading with the ramp the ledger was read on (leave_calibration_ramp,
+    # 0.5/0.8), so a staged roll-out (DEC-2026-12-05-19: 0.25 in 2031) lowers the first years' benefits, not raises the
+    # mature cost (secure-floor memo 9, which holds the mature cost fixed). Without the key, leave_ramp calibrates it.
+    cramp = [float(x) for x in P.get("leave_calibration_ramp", P["leave_ramp"]).split("/")]
+    def ccal(t): return 0.0 if t < 2031 else (cramp[t - 2031] if t - 2031 < len(cramp) else 1.0)
+    ben_shape = {t: ccal(t) * payroll(t) for t in range(2031, 2101) if t <= 2039}
     mature = target / sum(ben_shape.values())                     # mature cost, share of payroll (calibrated on the ledger's reading)
     # Calendar-year ramp (Espen, December 1): fiscal year t is a quarter of calendar t-1 and three quarters of t
     def share(t): return 0.25 * cal(t - 1) + 0.75 * cal(t) if P.get("leave_ramp_timing", "fiscal") == "calendar" else cal(t)
@@ -406,7 +411,7 @@ w(f"**With the program.** HI's sources in the program are REV-H1a (${hi_h1a_wind
 
 w("## Paid leave (FAM-3)\n")
 lm = leave["mid"]
-w(f"The contribution starts at {P['leave_rate']:.2f}% of covered payroll in 2030 (Trustees' taxable payroll used as the base, estimate) and benefits start in 2031, ramping over {len(P['leave_ramp'].split('/'))} years. Benefit cost is set so 2030-39 benefits match the ledger's FAM-3 range (${BILL['FAM-3']['cost_lo']:.1f}T / ${BILL['FAM-3']['cost_mid']:.1f}T / ${BILL['FAM-3']['cost_hi']:.1f}T). The rule: when the reserve is below {P['leave_low_years']:.0f} year of next year's benefits the rate steps up {P['leave_step']:.2f} points the next January, to {P['leave_cap']:.2f}%; above {P['leave_high_years']:.1f} years it steps back down; a shortfall at the cap is a Treasury loan repaid with interest.\n")
+w(f"The contribution starts at {P['leave_rate']:.2f}% of covered payroll in 2030 (Trustees' taxable payroll used as the base, estimate) and benefits start in 2031, ramping over {len(P['leave_ramp'].split('/'))} years. Benefit cost is set so 2030-39 benefits on the calibration ramp ({P.get('leave_calibration_ramp', P['leave_ramp'])}) match the ledger's FAM-3 range; the booked ramp is {P['leave_ramp']} (${BILL['FAM-3']['cost_lo']:.1f}T / ${BILL['FAM-3']['cost_mid']:.1f}T / ${BILL['FAM-3']['cost_hi']:.1f}T). The rule: when the reserve is below {P['leave_low_years']:.0f} year of next year's benefits the rate steps up {P['leave_step']:.2f} points the next January, to {P['leave_cap']:.2f}%; above {P['leave_high_years']:.1f} years it steps back down; a shortfall at the cap is a Treasury loan repaid with interest.\n")
 w(f"**Check:** at {P['leave_rate']:.2f}% the contribution raises ${lm['at_start_w']:.2f}T in 2030-39 (ledger P1: ${REV['P1']['mid']:.2f}T) and ${lm['at_cap_w']:.2f}T at the {P['leave_cap']:.2f}% cap (the ledger's high end, ${REV['P1']['hi']:.2f}T, was set at the old 0.85% cap).\n")
 w("| Take-up case | Mature cost (% of payroll) | First step-up | Rate 2035 / 2039 / 2050 | Receipts 2030-39 | Benefits 2030-39 | Treasury loan owed 2039 / 2050 ($B) |")
 w("| --- | --- | --- | --- | --- | --- | --- |")

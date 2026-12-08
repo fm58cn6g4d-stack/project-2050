@@ -59,6 +59,10 @@ LAB-11,outlay,0.8,0,0.2,0,0,0,0,0,0,0,0,"unemployment benefits, with state admin
 LAB-18,outlay,1,0,0,0,0,0,0,0,0,0,0,payments to workers and households
 DEM-17.02,outlay,0,0,1,0,0,0,0,0,0,0,0,public and publicly paid staff
 CRT-20.01,outlay,0,0,1,0,0,0,0,0,0,0,0,public and publicly paid staff
+LAB-7P,outlay,0,1,0,0,0,0,0,0,0,0,0,services bought from providers or grantees (state enforcement partners)
+LAB-8L,outlay,0,1,0,0,0,0,0,0,0,0,0,services bought from providers or grantees (apprenticeship and line training)
+CLI-14P,outlay,0,0,1,0,0,0,0,0,0,0,0,public and publicly paid staff
+HOU-ADM,outlay,0,0.5,0.5,0,0,0,0,0,0,0,0,"judgment: about half contracts and details, half federal staff and retention pay (housing memo 14, B)"
 CAP-7P,outlay,0,0.3,0.7,0,0,0,0,0,0,0,0,"judgment: agency staff, with about three tenths for systems and contracts"
 RST-HS,outlay,0,1,0,0,0,0,0,0,0,0,0,services bought from providers or grantees
 RST-LIHEAP,outlay,1,0,0,0,0,0,0,0,0,0,0,payments to workers and households

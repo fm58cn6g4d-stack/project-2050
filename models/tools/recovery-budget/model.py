@@ -145,7 +145,11 @@ def leave_fund(u,cap=1.1,take_up='high',admin_fraction=None):
     # September of t, so FY2031 = 9 months at 0.5, FY2032 = 3 at 0.5 and 9 at 0.8, FY2033 = 3 at 0.8 and 9 at 1.0.
     # The mature cost stays calibrated on the ledger's reading (the ramp on fiscal years), since timing does not change it.
     ph=(lambda t: 0.25*cal(t-1)+0.75*cal(t)) if p.get('leave_ramp_timing','fiscal')=='calendar' else cal
-    mature=target/sum(cal(y)*u.payroll(y) for y in W)
+    # Held on the ramp the ledger was read on (leave_calibration_ramp; DEC-2026-12-05-19's staged roll-out lowers 2031's
+    # benefits without raising the mature cost, as the engine's run_leave does)
+    cr=[float(x) for x in p.get('leave_calibration_ramp',p['leave_ramp']).split('/')]
+    ccal=lambda t: 0 if t<2031 else cr[t-2031] if t-2031<len(cr) else 1
+    mature=target/sum(ccal(y)*u.payroll(y) for y in W)
     rt=p['leave_rate']; reserve=loan=0; rows=[]
     for y in range(2030,2101):
         benefit=ph(y)*mature*u.payroll(y)

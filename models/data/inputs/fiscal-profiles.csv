@@ -36,7 +36,7 @@ bill,CLI-6,,out_other_mandatory,,1,gdp,,,,,
 bill,CLI-7,,out_other_mandatory,,1,gdp,,,,,
 bill,HOU-1,,out_other_mandatory,,2,gdp,,0.55,,,Component paths in fiscal-components.csv book dossiers/home/6-cost.md section 1.2 line by line (housing fix step 7); aggregate columns retained for reference
 bill,HOU-7,,out_other_mandatory,,1,gdp,,,,,
-bill,LAB-1,,out_other_mandatory,,1,gdp,,0.999975,,,"Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's (work booking). Category out_other_mandatory, not discretionary (DEC-2026-12-01-28): the row is CBO's net of mandatory outlays and revenues; discretionary outlays are $0.13B of CBO's $54.1B (The Budgetary Effects of the Raise the Wage Act of 2021, table 2)"
+bill,LAB-1,,out_other_mandatory,,1,gdp,,0.999975,,,Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's (work booking)
 bill,LAB-5,,out_other_mandatory,2031,1,gdp,2036,0.000000,,,Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's (work booking)
 bill,LAB-8,,out_disc_nondefense,,2,gdp,,0.983518,,,Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's (work booking)
 bill,LAB-9,,out_other_mandatory,,4,gdp,,0.983084,,,Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's (work booking)
@@ -148,12 +148,16 @@ base revenue,H1a,,rev_individual,,1,rev_individual>gdp,,0.994691,,,"Health finan
 bill,LAB-4.09,,out_other_mandatory,,1,gdp,2034,0.000000,,,Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's (work booking)
 bill,LAB-3,,out_disc_nondefense,,1,gdp,,1.066470,,,Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's (work booking)
 bill,LAB-11,,out_other_mandatory,,1,gdp,,0.997874,,,Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's (work booking)
-bill,LAB-18,,out_other_mandatory,,1,gdp,,1.002296,,,Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's (work booking)
+bill,LAB-18,,out_other_mandatory,,1,gdp,,0.991901,,,Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's (work booking)
 base revenue,LAB-11T,,rev_individual,,1,gdp,,1.003944,,,"Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's, then GDP (work booking)"
-base revenue,LAB-18T,,rev_individual,,1,gdp,,1.001966,,,"Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's, then GDP (work booking)"
+base revenue,LAB-18T,,rev_individual,,1,gdp,,1.003599,,,"Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's, then GDP (work booking)"
 base revenue,LAB-2P,,rev_individual,,1,gdp,,1.084064,,,"Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's, then GDP (work booking)"
 bill,DEM-17.02,,out_disc_nondefense,,1,gdp,,0.962904,,,The foundation's path (fiscal-years.csv); perm fitted so FY2040 is the path's (democratic renewal booking)
 bill,CRT-20.01,,out_disc_nondefense,,1,gdp,,0.908600,,,The foundation's path (fiscal-years.csv); perm fitted so FY2040 is the path's (democratic renewal booking)
+bill,LAB-7P,,out_disc_nondefense,,1,gdp,,0.000000,,,"Shape in fiscal-years.csv, FY2031-38, none after (R07-R17 stage 2 batch 5)"
+bill,LAB-8L,,out_disc_nondefense,,1,gdp,,0.000000,,,"Shape in fiscal-years.csv, FY2030-35, none after; FY2029 in fiscal-fy2029.csv (R07-R17 stage 2 batch 5)"
+bill,CLI-14P,,out_disc_nondefense,2030,1,gdp,,1.0,,,"A share of GDP every year, 0.00083%, from FY2029 (FY2029 in fiscal-fy2029.csv); permanent (R07-R17 stage 2 batch 5)"
+bill,HOU-ADM,,out_disc_nondefense,,1,gdp,,0.000000,,,"Shape in fiscal-years.csv, FY2030-34, none after (R07-R17 stage 2 batch 5)"
 bill,CAP-7P,,out_disc_nondefense,,1,gdp,,0.000000,,,The foundation's path (fiscal-years.csv); perm fitted so FY2040 is the path's (democratic renewal booking)
 base revenue,G8P,,rev_individual,,1,gdp,,0.000000,,,The foundation's path (fiscal-years.csv); perm fitted so FY2040 is the path's (democratic renewal booking)
 base revenue,G31P,,rev_individual,,1,gdp,,0.000000,,,FY2030 only (fiscal-years.csv): the decided taxes' first-year timing under G31 option 2+ with G11 (DEC-2026-12-01-02); FY2029 in fiscal-fy2029.csv
