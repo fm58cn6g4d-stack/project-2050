@@ -45,7 +45,7 @@ The switches (no path of their own): the $300 credit ended, the 2 points ended, 
 - Every year FY2040-56 closes: worst FY2040, -586.3.
 - A general-fund reading only, not a rate under `DEC-2026-11-25-12`: the base rate at which the general fund would just close each year: FY2040 1.18%, FY2042 0.85%, FY2045 0.70%, FY2050 0.51%, FY2056 0.71%.
 - Debt, % of GDP: FY2039 110.9, FY2040 110.4, FY2045 106.7, FY2050 101.7, FY2056 96.6 (baseline FY2040 132.7, FY2056 180.2; before the settlement 123.8 and 149.6).
-- Social Security: depletion none through 2100, 75-year balance -0.16% of payroll; conservative sustainability criterion: fails. HI (a current-law comparison after 2035): 2037. The education fund: solvent, reserve $412B in FY2040.
+- Social Security: depletion none through 2100, 75-year balance +0.24% of payroll; conservative sustainability criterion: fails. HI (a current-law comparison after 2035): 2037. The education fund: solvent, reserve $412B in FY2040.
 
 ## The backstop (memos G5, G13): the gap if D2 or the wealth tax fails, and the base-rate points that close it
 
@@ -74,10 +74,10 @@ Without the wealth tax, the loss is HS2 net of the stack cap.
 | | Q1 | Q2 | Q3 | Q4 | Q5 | Top 1% |
 | --- | --- | --- | --- | --- | --- | --- |
 | Q-H7 (before the settlement) | +13731 | +12202 | +11410 | +7112 | -60571 | -880910 |
-| **Q-G (booked)** | **+14375** | **+12083** | **+9939** | **+3962** | **-72035** | **-981382** |
+| **Q-G (booked)** | **+14714** | **+12536** | **+10307** | **+4224** | **-71797** | **-981158** |
 
 - Revenue-mix test (top 1% and corporations; health's contributions out), FY2030-39: 59%.
-- By year (Q1 / Q2 / Q3 / Q4 / Q5): FY2033 +10714 / +7615 / +5671 / +1456 / -60995; FY2035 +14670 / +13330 / +11788 / +5555 / -73957; FY2037 +19808 / +18491 / +15801 / +6836 / -93258; FY2039 +22324 / +20938 / +17898 / +7856 / -100896.
+- By year (Q1 / Q2 / Q3 / Q4 / Q5): FY2033 +10714 / +7615 / +5671 / +1456 / -60995; FY2035 +15017 / +13792 / +12164 / +5823 / -73713; FY2037 +20555 / +19488 / +16611 / +7413 / -92734; FY2039 +23128 / +22011 / +18770 / +8477 / -100332.
 
 ## The take-home test with G24 B counted (FY2040)
 

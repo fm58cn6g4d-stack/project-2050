@@ -4,7 +4,7 @@ Role: the annual whole-federal-budget report for policy decisions. Status: gener
 
 **FY2040: the federal government runs an overall deficit of $1.91 trillion (3.53% of GDP), compared with an overall deficit of $3.90 trillion under current law.** The plan reduces the annual deficit by $1.99 trillion. The primary balance below excludes interest; the overall deficit includes it.
 
-Debt held by the public is 110.4% of GDP in FY2040 and 96.6% in FY2056, counting the trust funds’ surpluses as invested in Treasury bonds, which lowers what the Treasury borrows from the public. A what-if below shows what those surpluses carry: without them, 115.4% and 109.2%.
+Debt held by the public is 110.4% of GDP in FY2040 and 96.6% in FY2056, counting the trust funds’ surpluses as invested in Treasury bonds, which lowers what the Treasury borrows from the public. A what-if below shows what those surpluses carry: without them, 116.4% and 112.9%.
 
 **First-year coverage is incomplete.** FY2029 currently adds only the booked $5B capacity advance. It does not yet include all cash for the passage-effective 2029 child credit, enhanced ACA premium credits and Medicaid restoration, or a complete package of new existing-program appropriations. These omissions are unpriced, not zero; the tables are the booked case, not the completed cost of the latest timing instructions. See the [FY2029 coverage review](fy2029-coverage-review.md).
 
@@ -71,9 +71,9 @@ The deficit is the net budget financing requirement, not gross Treasury issuance
 
 **The plan’s debt path is the booked one: 110.4% of GDP in FY2040 and 96.6% in FY2056.** It counts Social Security’s and the health fund’s surpluses as invested in Treasury bonds, as trust fund reserves are, so the Treasury borrows that much less from the public.
 
-This section is a what-if beside that figure, not an alternative to it. It asks how much the trust funds’ surpluses lower public debt: if Social Security and the health fund each only broke even, debt held by the public would be 115.4% of GDP in FY2040 and 109.2% in FY2056. The difference is the part of the debt path the trust funds’ surpluses carry.
+This section is a what-if beside that figure, not an alternative to it. It asks how much the trust funds’ surpluses lower public debt: if Social Security and the health fund each only broke even, debt held by the public would be 116.4% of GDP in FY2040 and 112.9% in FY2056. The difference is the part of the debt path the trust funds’ surpluses carry.
 
-The health fund can be read two ways. Its reserve grows partly on the general fund’s transfer, which is itself borrowed; counting only the fund’s own surpluses (its sources less its spending, which run short from FY2035), the what-if is 114.9% of GDP in FY2040 and 108.3% in FY2056. Both readings are in the table and the CSV.
+The health fund can be read two ways. Its reserve grows partly on the general fund’s transfer, which is itself borrowed; counting only the fund’s own surpluses (its sources less its spending, which run short from FY2035), the what-if is 115.8% of GDP in FY2040 and 112.1% in FY2056. Both readings are in the table and the CSV.
 
 - **Social Security:** the plan’s income less its cost, before interest, read from the fund’s own path in the booked output. Its FY2029-30 shortfall, which draws on the reserve the fund already holds under current law, stays as booked.
 - **The health fund:** the yearly change in its reserve (its sources less its spending, plus the general fund’s transfer). A later draw first uses up what it set aside earlier.
@@ -85,11 +85,11 @@ The health fund can be read two ways. Its reserve grows partly on the general fu
 | 2029 | 107.6 | -338.5 | 0.0 | 0.0 | 0.0 | 107.6 | 6.05 | 107.6 |
 | 2030 | 109.3 | -354.2 | 116.4 | 116.4 | 116.4 | 109.7 | 6.11 | 109.7 |
 | 2031 | 109.2 | 176.5 | 107.4 | 400.3 | 404.7 | 110.3 | 4.74 | 110.3 |
-| 2035 | 110.0 | 214.8 | -82.8 | 1,251.2 | 1,380.9 | 113.1 | 4.43 | 112.8 |
-| 2040 | 110.4 | 221.3 | -0.0 | 2,233.4 | 2,741.3 | 115.4 | 4.11 | 114.9 |
-| 2045 | 106.7 | 324.0 | -0.6 | 3,624.2 | 4,841.8 | 114.1 | 3.72 | 113.6 |
-| 2050 | 101.7 | 333.7 | 40.1 | 5,529.8 | 7,978.7 | 112.0 | 3.42 | 111.2 |
-| 2056 | 96.6 | 207.3 | 44.9 | 7,180.7 | 11,997.9 | 109.2 | 3.22 | 108.3 |
+| 2035 | 110.0 | 252.5 | -82.8 | 1,288.9 | 1,418.5 | 113.2 | 4.52 | 112.9 |
+| 2040 | 110.4 | 311.8 | -0.0 | 2,692.1 | 3,242.1 | 116.4 | 4.31 | 115.8 |
+| 2045 | 106.7 | 432.8 | -0.6 | 4,589.3 | 6,000.5 | 115.9 | 3.95 | 115.3 |
+| 2050 | 101.7 | 463.7 | 40.1 | 7,101.0 | 10,049.8 | 114.6 | 3.68 | 113.8 |
+| 2056 | 96.6 | 367.3 | 44.9 | 9,633.7 | 15,605.6 | 112.9 | 3.53 | 112.1 |
 
 A positive balance is a surplus. Every year is in `models/data/whole-federal-debt-two-ways.csv`.
 
@@ -290,4 +290,4 @@ Use “surplus”, “balanced”, “paid for”, or “closes the gap” only 
 
 `python3 models/tools/whole_federal_report.py` generates this report and `models/data/whole-federal-budget.csv`, `models/data/whole-federal-borrowing-bridge.csv` and `models/data/whole-federal-debt-two-ways.csv` from `models/data/recovery-budget.json`. The common rebuild generates them from the newly rebuilt JSON and checks all four outputs for drift. No fiscal assumption is selected by the reporting command.
 
-Input SHA-256: `9494b3994d10f7053e300f172ce8fae57c5a52449e65244bb06dde089dd1cfc5`. The source hash identifies the exact model output; a historical source_commit field inside that output is not a claim that the current report was calculated on that old policy snapshot.
+Input SHA-256: `85a71087065f327bd3f61fa134aed28efda0b6230773514530922845e8030574`. The source hash identifies the exact model output; a historical source_commit field inside that output is not a claim that the current report was calculated on that old policy snapshot.

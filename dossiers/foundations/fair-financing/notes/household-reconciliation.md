@@ -8,7 +8,7 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 
 ## 1. Every line, classed
 
-181 booked lines: 103 D3, 42 PUBLIC, 16 TIMING, 13 CONVENTION, 7 OMITTED (bounded).
+181 booked lines: 104 D3, 42 PUBLIC, 16 TIMING, 13 CONVENTION, 6 OMITTED (bounded).
 
 - **D3**: a Q-G row carries it (part 2 checks the amounts).
 - **OMITTED**: it reaches households but D3 has no row for it, or a row at a different amount (none left keyed since the E standard; part 3 lists the rows that now carry them).
@@ -24,7 +24,6 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | RST-LIHEAP | OMITTED (bounded) | 0.0 | 2.7 | 0.0 | 0.3 |
 | RST-SSBG | OMITTED (bounded) | 0.0 | 3.4 | 0.0 | 0.6 |
 | RST-TANF | OMITTED (bounded) | 0.0 | 43.6 | 0.0 | 7.0 |
-| Settlement S20: The VAT's price step: outlays indexed to prices (Social Security, other indexed mandatory spending, the plan's CPI rows) rise once by the 2.88% rate | OMITTED (bounded) | 0.0 | 488.2 | 0.0 | 120.1 |
 | AI-4 | D3 | 0.0 | 200.0 | 0.0 | 29.5 |
 | C1 | D3 | 1,156.4 | 0.0 | — | 0.0 |
 | C18 | D3 | 620.0 | 0.0 | 77.8 | 0.0 |
@@ -123,6 +122,7 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39 | D3 | 0.0 | −47.1 | 0.0 | 0.0 |
 | Settlement S18: The health contribution's exemption moved to 200%-300% of poverty (D3) | D3 | −135.4 | 0.0 | −26.7 | 0.0 |
 | Settlement S19: The worker transition credit extended to working Medicare enrollees (narrow C2) | D3 | 0.0 | 81.2 | 0.0 | 21.9 |
+| Settlement S20: The VAT's price step: outlays indexed to prices (Social Security, other indexed mandatory spending, the plan's CPI rows) rise once by the 2.88% rate | D3 | 0.0 | 488.2 | 0.0 | 120.1 |
 | Settlement S22: Holdout states: federal long-term care for residents outside Medicaid, with no state payment (5% of the payment at 90%) | D3 | 0.0 | 44.1 | 0.0 | 13.3 |
 | Settlement S23: A third point of the AGI surtax above $100K/$200K, from FY2037 | D3 | 264.8 | 0.0 | 95.0 | 0.0 |
 | Settlement S24: G11 mark-to-market extended to the $10-50M band and the $50M-$1B tier, from FY2031 | D3 | 427.3 | 0.0 | 56.9 | 0.0 |
@@ -225,6 +225,7 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | Medicaid bridge (HLT-4) | benefit | 466.0 | 466.0 | 1.00 | H4 |
 | Medicare Advantage capture (HLT-6): enrollees' lost extras (30% of the saving) | cost | 98.4 | 98.4 | 1.00 | MA |
 | Child benefit (FAM-1, FAM-1E) | benefit | 1,701.0 | 1,701.5 | 1.00 | F1 |
+| The VAT's price step on indexed benefits (S20) | benefit | 488.2 | 488.2 | 1.00 | VATPs, VATPi, VATPn, VATPc |
 | Child care and pre-K (FAM-2) | benefit | 1,149.0 | 1,149.0 | 1.00 | F2 |
 | Secure floor (INC-1 to INC-5) | benefit | 581.0 | 581.0 | 1.00 | INC1, INC2, INC2D, INC3, INC4, INC5 |
 | INC-1's upper tier, the B3 guard (INC-1U) | benefit | 132.0 | 159.8 | 1.21 **check** | INC1U |
@@ -281,17 +282,16 @@ Bounded, not keyed:
 - **RST-HS:** Head Start restored to its FY2024 real funding (DEC-2026-12-01-18): a service to low-income children, $7.5B over FY2030-39; no key.
 - **RST-LIHEAP:** LIHEAP's block grant restored to its FY2024 real funding (DEC-2026-12-01-18): $2.7B over FY2030-39; the low_income_energy key would carry it; left out as the other restorations are.
 - **RST-SSBG:** The Social Services Block Grant restored to its FY2024 real funding (DEC-2026-12-01-18): services through states, $3.4B over FY2030-39; no key.
-- **Settlement S20: The VAT's price step: outlays indexed to prices (Social Security, other indexed mandatory spending, the plan's CPI rows) rise once by the 2.88% rate:** The VAT's price step (C5, R07-R17 stage 2 batch 3): indexed benefits rise with the one-time price rise, so retirees, SSI and SNAP households and the plan's own benefit recipients keep what the VAT's prices would take; D3 counts the VAT gross on consumption without the price rise, so neither side is keyed. About $120B in FY2040.
 - **IMM-1:** Immigration: status, the registry and legal routes. Agency and court spending; the legalized households' gains in pay and benefits are not modeled (`results.md` section 8, Limits).
 
 ### D3 on scenario Q-G, before and with the E rows and the minimum wage ($ a household a year, FY2030-39 average)
 
 | | Q1 | Q2 | Q3 | Q4 | Q5 | Top 1% |
 | --- | --- | --- | --- | --- | --- | --- |
-| Q-G without them | +$13,583 | +$11,796 | +$10,162 | +$4,742 | −$70,005 | −$977,468 |
+| Q-G without them | +$13,922 | +$12,249 | +$10,530 | +$5,004 | −$69,767 | −$977,244 |
 | The E rows | +$374 | +$119 | −$193 | −$563 | −$1,219 | +$1,981 |
 | The minimum wage (MW less MWc) | +$419 | +$168 | −$29 | −$217 | −$811 | −$5,895 |
-| **Q-G as booked now** | **+$14,375** | **+$12,083** | **+$9,939** | **+$3,962** | **−$72,035** | **−$981,382** |
+| **Q-G as booked now** | **+$14,714** | **+$12,536** | **+$10,307** | **+$4,224** | **−$71,797** | **−$981,158** |
 
 | E row, $ a household a year (FY2030-39) | Q1 | Q2 | Q3 | Q4 | Q5 | Top 1% |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -362,7 +362,7 @@ Who gains and who pays for LAB-4.01's steps ($9.50 in January 2030 to $17.00 in 
 
 ## 4. What it means
 
-- **Every fifth below the top comes out ahead over FY2030-39** with every booked line counted: Q1 +$14,375, Q2 +$12,083, Q3 +$9,939, Q4 +$3,962 a household a year (without the E rows and the minimum wage: +$13,583, +$11,796, +$10,162, +$4,742).
+- **Every fifth below the top comes out ahead over FY2030-39** with every booked line counted: Q1 +$14,714, Q2 +$12,536, Q3 +$10,307, Q4 +$4,224 a household a year (without the E rows and the minimum wage: +$13,922, +$12,249, +$10,530, +$5,004).
 - **The SS-7.01 fallback is the E row reaching the middle most broadly**, a payroll rate booked from 2037: $112B over FY2030-39 and $79B in FY2040 (−$720 a Q4 household), rising to a full point of payroll, about $247B, in FY2046. D3 and the take-home test now count it.
 - **The states' long-term care payment (S05) is the largest E row.** Care does not change: S05 changes who pays. But D3's H9 is HLT-9's federal net cost, which nets the states' payment at 50%, so it implies relief to state budgets on the other half; S05 returns that to the Treasury. Keyed on state income taxes paid (the reading D3 now takes: the states raise the payment from their own taxpayers): −$5 a Q1 household and −$243 a Q4 household a year over FY2030-39 (−$16 and −$713 in FY2040). Read as a change of payer only, with no household effect at all, the row would be zero and the fifths that much higher.
 - **Housing stage 2, the latest housing change, nets to +$236 a Q1 household a year over FY2030-39** (+$646 in FY2040) after the S11 cap; D3 now carries it (HOU2, HOU2c).

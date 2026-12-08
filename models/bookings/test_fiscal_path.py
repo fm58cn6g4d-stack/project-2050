@@ -47,8 +47,8 @@ class FiscalPath(unittest.TestCase):
         # before it.
         # And the other decided items (batch 5: DEC-2026-12-05-19 to -28 and the unbooked rows): 117.6 and 119.8 before them.
         # And P4's top-end measures (batch 6: DEC-2026-12-06-01, -05-13, -06-14): 117.7 and 120.2 before them.
-        self.assertEqual(round(sim[2040]['debt_gdp'], 1), 110.0)   # P4's trims (batches 7-9, DEC-2026-12-06-02): 114.9 and 112.7 before them
-        self.assertEqual(round(sim[2056]["debt_gdp"], 1), 95.3)  # VAT remains 2.88%; the 110% goal is met with P4's trims (not before them).
+        self.assertEqual(round(sim[2040]['debt_gdp'], 1), 110.4)   # 110.0 before batch 10 (the B3 guard, option B: INC-1U, DEC-2026-12-08-05); P4's trims (batches 7-9, DEC-2026-12-06-02): 114.9 and 112.7 before them
+        self.assertEqual(round(sim[2056]["debt_gdp"], 1), 96.6)  # 95.3 before batch 10 (the B3 guard, option B, DEC-2026-12-08-05); VAT remains 2.88%; the 110% goal is met with P4's trims (not before them).
 
     def test_r_minus_g_readings(self):
         for t in (-0.5, 1.5):

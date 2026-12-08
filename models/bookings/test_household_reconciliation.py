@@ -24,7 +24,10 @@ class Reconciliation(unittest.TestCase):
 
     def test_matching_groups(self):
         # since the E standard (DEC-2026-12-01-09) the rows that used to correct the loose groups are D3 rows in them
-        loose = {'Social Security: SS-1 and the high-base package (taxes)'}   # HX-SS and the solve's other parts
+        loose = {'Social Security: SS-1 and the high-base package (taxes)',   # HX-SS and the solve's other parts
+                 # the B3 guard is booked by fiscal year (FY2035-39 pay tax years 2034-38) and counted in D3 by tax
+                 # year (2034-39), so D3 runs a year ahead of the booked line (about 1.21; b3_guard_booking.py)
+                 "INC-1's upper tier, the B3 guard (INC-1U)"}
         for g in D['groups']:
             if g['booked'] is None or not g['booked'] or g['name'] in loose:
                 continue
@@ -51,7 +54,7 @@ class Reconciliation(unittest.TestCase):
         self.assertEqual(set(D['mw']), {'MW', 'MWc'})
         self.assertGreater(D['mw']['MW']['Q1'], 0)
         # results.md section 5, Q-G, measured keys: 4701 before the December 1 rows (4645 before R22's tier-3 booking)
-        self.assertEqual(round(D["pub"]["Q4"]), 4470)   # 4371 before batch 4 (the states keep 10%: less state relief returned, DEC-2026-12-04-09); 4546 before the child care and long-term care delays (batch 3b: care reaches households later); 4284 before S20's indexed benefits went on their recipients' keys (batch 3's follow-up, Codex on #649); 4397 before the audit's C7 (R07-R17 stage 2 batch 3: the child benefit at the outside score); 4089 before M1 A (DEC-2026-12-05-15: less corporate tax on households); 4064 before A3 (DEC-2026-12-02-05); 4066 before the minimum wage's fixes (Codex on #554)
+        self.assertEqual(round(D["pub"]["Q4"]), 4224)   # 4470 before R07-R17 stage 2 batches 5-10 merged into #658 (the decided items, P4's top-end measures and trims, the B3 guard as option B; on the stack, before main's VATP rows: 3962 after batch 10, 3670 before it, 4044 before batches 7-9, 4175 before batch 6, 4208 before batch 5); 4371 before batch 4 (the states keep 10%: less state relief returned, DEC-2026-12-04-09); 4546 before the child care and long-term care delays (batch 3b: care reaches households later); 4284 before S20's indexed benefits went on their recipients' keys (batch 3's follow-up, Codex on #649); 4397 before the audit's C7 (R07-R17 stage 2 batch 3: the child benefit at the outside score); 4089 before M1 A (DEC-2026-12-05-15: less corporate tax on households); 4064 before A3 (DEC-2026-12-02-05); 4066 before the minimum wage's fixes (Codex on #554)
 
     def test_note_is_current(self):
         self.assertEqual(R.OUT.read_text(), R.markdown(D))
