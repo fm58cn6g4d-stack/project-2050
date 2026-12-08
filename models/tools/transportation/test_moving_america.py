@@ -9,8 +9,11 @@ sys.path.insert(0, HERE)
 import moving_america as MA, report
 
 # Draft 2's protected figures ($B, percent of GDP, percent coverage)
-PROTECTED = dict(program_fy32_36=936.57, general_fund_fy32_36=390.73, expansion_fy32_36=123.66, topups_fy32_36=267.07,
-                 draw_avg_fy32_36=0.180, draw_peak_fy32_36=0.200, draw_all_in_peak=0.208, draw_avg_fy42_46=0.026,
+# R07-R17 stage 2 batch 5 moved the per-mile charges a year later (DEC-2026-12-04-19; Design.clean_from and wd_from 2032,
+# ev_to 2031). Before it, Draft 2's figures: general_fund_fy32_36 390.73, expansion_fy32_36 123.66, topups_fy32_36 267.07,
+# draw_avg_fy42_46 0.026, dedicated FY2032-36 545.84, the 2029 act's net revenue 290.0.
+PROTECTED = dict(program_fy32_36=936.57, general_fund_fy32_36=391.77, expansion_fy32_36=123.7, topups_fy32_36=268.07,
+                 draw_avg_fy32_36=0.180, draw_peak_fy32_36=0.200, draw_all_in_peak=0.208, draw_avg_fy42_46=0.027,
                  renewal_coverage_fy42_46={"hwy": 95, "tra": 109, "rail": 135})
 
 def check():
@@ -19,9 +22,9 @@ def check():
     for k, v in PROTECTED.items():
         if f[k] != v: fails.append(f"{k}: model {f[k]}, Draft 2 {v}")
     # dedicated receipts: Draft 2 prints $545.84B (program less general fund); the period sum rounds to 545.85
-    if round(f["program_fy32_36"] - f["general_fund_fy32_36"], 2) != 545.84: fails.append("dedicated FY2032-36 is not $545.84B")
+    if round(f["program_fy32_36"] - f["general_fund_fy32_36"], 2) != 544.80: fails.append("dedicated FY2032-36 is not $544.80B")
     s = MA.score_2029()
-    if round(s["net"], 1) != 290.0: fails.append(f"2029 act net revenue {s['net']:.1f}, Draft 2 290.0")
+    if round(s["net"], 1) != 289.5: fails.append(f"2029 act net revenue {s['net']:.1f}, batch 5 289.5")
     if round(MA.expansion_authority(), 2) != 123.70: fails.append("expansion authority is not $123.70B")
     lines = []; report.main(out=lines.append)
     golden = open(os.path.join(HERE, "golden", "report.txt")).read().splitlines()

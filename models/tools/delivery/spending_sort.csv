@@ -4,6 +4,10 @@ FY2029 line: HLT-1E (fiscal-fy2029.csv),outlay,0.5,0.5,0,0,0,0,0,0,0,0,0,"judgme
 FY2029 line: FAM-1E (fiscal-fy2029.csv),outlay,1,0,0,0,0,0,0,0,0,0,0,cash or near-cash benefits paid to households
 "FY2029 line: G31P (fiscal-fy2029.csv, receipts)",revenue,0,0,0,0,0,0,0,0,1,0,0,paid by high-income and high-wealth households
 FY2029 line: APP-29 (fiscal-fy2029.csv),outlay,0,0.5,0.5,0,0,0,0,0,0,0,0,"judgment: increases to existing programs, half staff and half purchases"
+FY2029 line: HLT-4 (fiscal-fy2029.csv),outlay,0,1,0,0,0,0,0,0,0,0,0,services bought from providers or grantees (care-workforce training)
+FY2029 line: DEM-11 (fiscal-fy2029.csv),outlay,0,0.5,0.5,0,0,0,0,0,0,0,0,"judgment: election administration grants, half staff and half purchases"
+FY2029 line: LAB-8L (fiscal-fy2029.csv),outlay,0,1,0,0,0,0,0,0,0,0,0,services bought from providers or grantees (apprenticeship and line training)
+FY2029 line: CLI-14P (fiscal-fy2029.csv),outlay,0,0,1,0,0,0,0,0,0,0,0,public and publicly paid staff
 HLT-1,outlay,0.5,0.5,0,0,0,0,0,0,0,0,0,"judgment: coverage subsidies; half buys care that would not otherwise be used, half lowers what households already pay"
 HLT-1E,outlay,0.5,0.5,0,0,0,0,0,0,0,0,0,"judgment: coverage subsidies; half buys care that would not otherwise be used, half lowers what households already pay"
 HLT-4,outlay,0,1,0,0,0,0,0,0,0,0,0,Medicaid and safety-net services bought for people

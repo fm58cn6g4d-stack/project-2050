@@ -121,13 +121,15 @@ class BudgetTests(unittest.TestCase):
         advances=[r['primary_outlay_change_bn'] for r in ar if r['line'].startswith('2029 delivery')]
         self.assertAlmostEqual(sum(advances),0)
         row=next(r for r in self.d['cases']['mixed']['rows'] if r['year']==2029)
-        # the settlement ends the $300 adult credit (DEC-2026-11-20-05), so FY2029 carries the $5B advance and the
+        # the settlement ends the $300 adult credit (DEC-2026-11-20-05), so FY2029 carries the $5.35B advance ($5B before
+        # R07-R17 stage 2 batch 5 fronted CAP-13's records build, DEC-2026-12-04-45) and the
         # priced rows fiscal-fy2029.csv adds (R22: HLT-1E, FAM-1E, APP-29 as outlays; G31P's tax-year-2029 receipts as revenue), each once
         added=[r['primary_outlay_change_bn'] for r in ar if r['line'].startswith('FY2029 line: ') and r['year']==2029]
-        self.assertEqual(len(added),4)
+        # 8 since R07-R17 stage 2 batch 5 added HLT-4, DEM-11, LAB-8L and CLI-14P's FY2029 lines (4 before it)
+        self.assertEqual(len(added),8)
         g31=[r for r in ar if r['line'].startswith('FY2029 line: G31P') and r['year']==2029]
         self.assertEqual(len(g31),1); self.assertEqual(g31[0]['primary_outlay_change_bn'],0); self.assertGreater(g31[0]['revenue_change_bn'],200)
-        self.assertAlmostEqual(row['program_primary_bn'],M.credit(2029)*M.SETTLEMENT['switches']['recovery_credit_multiple']+5+sum(added)-g31[0]['revenue_change_bn'])
+        self.assertAlmostEqual(row['program_primary_bn'],M.credit(2029)*M.SETTLEMENT['switches']['recovery_credit_multiple']+5.35+sum(added)-g31[0]['revenue_change_bn'])
         self.assertTrue(all(r['year']==2029 for r in ar if r['line'].startswith('FY2029 line: ')))
 
     def test_fund_grant_is_not_consolidated_revenue(self):

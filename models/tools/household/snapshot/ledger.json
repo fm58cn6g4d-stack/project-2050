@@ -174,7 +174,7 @@
    "id": "COM-1"
   },
   {
-   "cost_mid": 0.179,
+   "cost_mid": 0.212,
    "id": "IMM-1"
   },
   {
@@ -282,15 +282,15 @@
    "id": "SAF-10"
   },
   {
-   "cost_mid": 0.25674,
+   "cost_mid": 0.25752,
    "id": "MOV-29"
   },
   {
-   "cost_mid": 0.09083,
+   "cost_mid": 0.09105,
    "id": "MOV-30"
   },
   {
-   "cost_mid": 0.2492,
+   "cost_mid": 0.24993,
    "id": "MOV-31"
   },
   {
@@ -378,7 +378,7 @@
    "id": "LAB-11"
   },
   {
-   "cost_mid": 0.022,
+   "cost_mid": 0.017,
    "id": "LAB-18"
   },
   {
@@ -388,6 +388,22 @@
   {
    "cost_mid": 0.005,
    "id": "CRT-20.01"
+  },
+  {
+   "cost_mid": 0.0016,
+   "id": "LAB-7P"
+  },
+  {
+   "cost_mid": 0.0014,
+   "id": "LAB-8L"
+  },
+  {
+   "cost_mid": 0.0037,
+   "id": "CLI-14P"
+  },
+  {
+   "cost_mid": 0.0016,
+   "id": "HOU-ADM"
   },
   {
    "cost_mid": -0.017,
@@ -723,7 +739,7 @@
   },
   {
    "id": "MR2",
-   "mid": 0.0294
+   "mid": 0.0286
   },
   {
    "id": "MR3",
@@ -739,7 +755,7 @@
   },
   {
    "id": "MR6",
-   "mid": -0.1253
+   "mid": -0.1251
   },
   {
    "id": "C1P",
@@ -823,7 +839,7 @@
   },
   {
    "id": "LAB-18T",
-   "mid": 0.0016
+   "mid": 0.0012
   },
   {
    "id": "LAB-2P",
@@ -843,7 +859,7 @@
   "dynamic_lo": -1.3,
   "dynamic_mid": -0.34,
   "dynamic_optimistic": 1.0,
-  "gap_after_accepted": 3.59,
-  "gap_mid": 8.1
+  "gap_after_accepted": 3.63,
+  "gap_mid": 8.14
  }
 }

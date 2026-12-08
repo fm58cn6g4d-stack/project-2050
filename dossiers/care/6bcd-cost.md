@@ -46,7 +46,7 @@ Role: section 6 of the care dossier for parts B, C and D. It prices the provisio
 | The floor in Medicaid, 2030-35, at the bridge rate | HLT-10.01 | 80 | 0 | 12% of payroll on Medicaid home care, 68% federal |
 | The floor in the plan's rates, from 2036 | HLT-10.01 | 178 | 54 | About $44 billion in calendar 2036 |
 | Early educators' floor and scale to parity | FAM-2G.01 | 240 | 53 | Paid on the staff on board; each at parity from 2034-35 (two steps from 2033-34's); 80% from 2033-34 |
-| Nursing home staffing | HLT-11 | 36 | 7 | $1-2 billion a year in 2031-34; $5-7 billion from 2035 |
+| Nursing home staffing | HLT-11 | 36 | 7 | $1-2 billion a year in 2031-34; $5-7 billion from 2035. About 23,000 added nursing-home aides (range 19,000-31,000; `DEC-2026-12-05-24`, care memo 18, option A) are inside this line: no new cost |
 | Training and health supply | HLT-10.06, 10.07 | 20 | 2 | About $2 billion a year |
 | **Part D** | | **554** | **116** | |
 
@@ -148,7 +148,7 @@ Under `DEC-2026-11-10-05`, parts B-D report their effect and pass it to the sett
 | | of which the territories | 0.016 | 4.8 |
 | | of which the status rule (part 2b) | −0.003 | −0.9 |
 | HLT-10 | The care wage floor in the plan's rates from 2036, net of option 4's delay and of the new users with no status | 0.168 | **53.7** |
-| HLT-11 | The nursing home staffing standard | 0.036 | **6.9** |
+| HLT-11 | The nursing home staffing standard (with about 23,000 aides, `DEC-2026-12-05-24`, inside it) | 0.036 | **6.9** |
 | FAM-2 | Child care and pre-K with early educators' pay (FAM-2G), reconciliation (R2): in case `mixed` the EDU-9B fund carries it | 1.255 | **242.8** |
 | | of which child care (FAM-2.01, 2.08) | 0.524 | 102.3 |
 | | of which pre-K (FAM-2.02) | 0.411 | 80.0 |

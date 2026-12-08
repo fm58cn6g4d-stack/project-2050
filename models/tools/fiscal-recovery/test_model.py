@@ -36,7 +36,8 @@ class RecoveryTests(unittest.TestCase):
     def test_transition_not_a_free_payfor(self):
         self.assertAlmostEqual(self.rows[2030]['payroll_bn'],0)
         # 142 until the care booking: FAM-2's first program year (2030-31) is FY2031, so the fund's FY2030 care is 0, not 12
-        self.assertAlmostEqual(self.rows[2030]['gf_bridge_bn'],130)
+        # 135 since R07-R17 stage 2 batch 5 front-loaded the facilities fund ($5B in FY2030, DEC-2026-12-04-39); 130 before it
+        self.assertAlmostEqual(self.rows[2030]['gf_bridge_bn'],135)
         self.assertGreater(self.rows[2030]['unified_delta_bn'],25)   # 28 until the care booking (FY2030 care 0, not 12)
         self.assertEqual(self.r['education_cases']['phased_2.0_no_bridge']['first_negative_reserve'],2030)
     def test_no_double_counted_estates_and_no_existing_tax_removal(self):
@@ -51,7 +52,8 @@ class RecoveryTests(unittest.TestCase):
         # None until the care booking: with part C's decided path in the fund ($1.48T, not $0.79T), the legacy aggregate's
         # mixed 1.4 case runs dry in 2035. That is the fund-solvency effect 6bcd-cost.md part 5 reports for the
         # settlement to cover with the fund's rate (or by booking part C on the general fund); reported, not tuned away
-        self.assertEqual(c['mixed_1.4_GF30']['first_negative_reserve'],2035)
+        # 2036 since R07-R17 stage 2 batch 5 front-loaded the facilities fund (the bridge pays FY2030's $5B); 2035 before it
+        self.assertEqual(c['mixed_1.4_GF30']['first_negative_reserve'],2036)
         self.assertFalse(c['mixed_1.4_GF30_low_payroll_high_cost']['nondeclining_terminal_ratio'])
     def test_care_state_cost_is_not_free(self):
         rows={r['year']:r for r in self.r['education_cases']['mixed_1.4_GF30_care_floor80']['rows']}

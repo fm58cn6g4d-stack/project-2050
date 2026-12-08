@@ -1,6 +1,6 @@
 goal,value,unit,passes,what,source
-debt_fy2056,119.797,% of GDP,no,Debt held by the public in FY2056; the goal is under 100% (DEC-2026-12-03-01),models/data/whole-federal-budget.csv
-debt_fy2040,117.646,% of GDP,,Debt held by the public in FY2040,models/data/whole-federal-budget.csv
+debt_fy2056,120.123,% of GDP,no,Debt held by the public in FY2056; the goal is under 100% (DEC-2026-12-03-01),models/data/whole-federal-budget.csv
+debt_fy2040,117.662,% of GDP,,Debt held by the public in FY2040,models/data/whole-federal-budget.csv
 ss75,-0.157,% of taxable payroll,no,Social Security's 75-year actuarial balance; the test is zero or better,models/data/recovery-budget.json
 a2,81.6,% of Q1-Q4 workers,,A2: workers in the bottom four fifths who come out ahead,dossiers/foundations/fair-financing/notes/take-home-views.md
 b3,8.7,% of households,yes,B3: working-age households without children in Q1-Q4 losing more than 3% of income (DEC-2026-12-04-08),dossiers/foundations/fair-financing/notes/household-distribution.md

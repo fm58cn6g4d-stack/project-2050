@@ -15,20 +15,20 @@ Nominal dollars; FY2030–39 totals in trillions. No estate receipts are moved o
 | current law absorbed | 0.770 |
 | new benefits | 0.416 |
 | payroll | 1.671 |
-| gf grants including transition | 1.269 |
+| gf grants including transition | 1.273 |
 | tax offset | 0.209 |
 | protection reserve | 0.334 |
-| gf delta | -0.843 |
+| gf delta | -0.839 |
 | unified delta | -0.712 |
 
 Negative delta improves the balance. GF relief includes transfers; unified improvement only counts new external receipts minus additional benefits and allowances. Bridge grants cancel inside the consolidated government. Fund interest is intragovernmental; it is not new unified revenue.
 
 | FY | Gross fund outlays | New benefits | Payroll | GF grants | Net GF relief | Unified improvement |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 2030 | 130.0 | 27.0 | 0.0 | 130.0 | -27.0 | -27.0 |
-| 2031 | 193.7 | 33.5 | 39.3 | 154.4 | -6.9 | -6.9 |
-| 2033 | 261.1 | 39.7 | 127.6 | 133.6 | 46.4 | 46.4 |
-| 2035 | 330.2 | 43.7 | 229.9 | 99.1 | 112.7 | 111.5 |
+| 2030 | 135.0 | 27.0 | 0.0 | 135.0 | -27.0 | -27.0 |
+| 2031 | 198.7 | 33.5 | 39.3 | 159.4 | -6.9 | -6.9 |
+| 2033 | 256.1 | 39.7 | 127.6 | 128.5 | 46.4 | 46.4 |
+| 2035 | 325.2 | 43.7 | 229.9 | 97.6 | 109.2 | 111.5 |
 | 2040 | 463.8 | 52.4 | 279.8 | 139.2 | 181.3 | 136.4 |
 | 2049 | 635.4 | 77.6 | 398.2 | 190.6 | 237.8 | 191.2 |
 | 2056 | 820.7 | 118.5 | 524.0 | 246.2 | 285.7 | 235.2 |
@@ -40,20 +40,20 @@ Seventy-five years, 2030–2104. Post-2049 extrapolations are assumptions, not a
 | Case | Payroll 2030–39 ($T) | Total GF grants ($T) | First negative reserve | Reserve / spending 2104 | Terminal ratio stable/rising? |
 | --- | ---: | ---: | --- | ---: | --- |
 | source_1.4_immediate_no_estate | 2.269 | 0.000 | 2033 | -26.31 | False |
-| phased_1.4_with_bridge | 1.671 | 0.679 | 2035 | -26.06 | False |
-| phased_1.8_with_bridge | 2.148 | 0.558 | 2035 | -11.96 | False |
-| phased_2.0_with_bridge | 2.387 | 0.497 | 2035 | -4.90 | False |
-| phased_2.0_recession | 2.344 | 0.497 | 2035 | -5.03 | False |
-| phased_2.0_cost_plus10 | 2.387 | 0.608 | 2035 | -11.32 | False |
-| phased_2.0_low_payroll_high_cost | 2.319 | 0.506 | 2035 | -19.30 | False |
-| phased_2.0_interest_minus1 | 2.387 | 0.497 | 2035 | -3.16 | True |
-| phased_2.0_no_bridge | 2.387 | 0.000 | 2030 | -6.68 | False |
-| mixed_1.4_GF30 | 1.671 | 1.269 | 2035 | -3.43 | False |
-| mixed_1.4_GF30_care_floor80 | 1.671 | 1.283 | 2035 | -10.17 | False |
-| mixed_1.4_GF30_care_floor100 | 1.671 | 1.349 | 2035 | -15.50 | False |
-| mixed_1.4_GF30_recession | 1.641 | 1.269 | 2035 | -3.52 | False |
-| mixed_1.4_GF30_cost_plus10 | 1.671 | 1.439 | 2035 | -7.92 | False |
-| mixed_1.4_GF30_low_payroll_high_cost | 1.623 | 1.275 | 2035 | -13.51 | False |
+| phased_1.4_with_bridge | 1.671 | 0.684 | 2035 | -26.05 | False |
+| phased_1.8_with_bridge | 2.148 | 0.563 | 2035 | -11.94 | False |
+| phased_2.0_with_bridge | 2.387 | 0.502 | 2036 | -4.89 | False |
+| phased_2.0_recession | 2.344 | 0.502 | 2036 | -5.01 | False |
+| phased_2.0_cost_plus10 | 2.387 | 0.613 | 2035 | -11.30 | False |
+| phased_2.0_low_payroll_high_cost | 2.319 | 0.511 | 2035 | -19.29 | False |
+| phased_2.0_interest_minus1 | 2.387 | 0.502 | 2036 | -3.16 | True |
+| phased_2.0_no_bridge | 2.387 | 0.000 | 2030 | -6.69 | False |
+| mixed_1.4_GF30 | 1.671 | 1.273 | 2036 | -3.42 | False |
+| mixed_1.4_GF30_care_floor80 | 1.671 | 1.287 | 2036 | -10.16 | False |
+| mixed_1.4_GF30_care_floor100 | 1.671 | 1.353 | 2035 | -15.50 | False |
+| mixed_1.4_GF30_recession | 1.641 | 1.273 | 2036 | -3.51 | False |
+| mixed_1.4_GF30_cost_plus10 | 1.671 | 1.442 | 2035 | -7.91 | False |
+| mixed_1.4_GF30_low_payroll_high_cost | 1.623 | 1.279 | 2035 | -13.50 | False |
 
 ## General-fund and whole-government paths
 
@@ -61,21 +61,21 @@ Delaying C19b/C20 to a three-year 2033–35 phase-in forgoes $0.360T; these rece
 
 | Case | GF primary 2030–39 ($T) | Extra net receipts needed at maturity (% GDP) | FY2040 GF gap ($B) | Total debt/GDP 2056 | FY2056 extra primary adjustment for flat debt/GDP |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Education reference | 3.588 | 1.812% | 791.3 | 187.4% | 4.39% GDP |
-| Recovery: delay C19b/C20 | 3.948 | 1.812% | 791.3 | 188.4% | 4.40% GDP |
-| Recovery downside | 5.188 | 2.115% | 946.6 | 196.9% | 4.76% GDP |
-| Recovery plus housing/service space | 4.449 | 1.993% | 893.7 | 192.9% | 4.61% GDP |
-| Recovery plus housing/service space downside | 5.689 | 2.296% | 1049.0 | 201.5% | 4.97% GDP |
-| Replace C19b/C20 plus housing/service space downside | 6.163 | 2.464% | 1133.1 | 205.5% | 5.17% GDP |
+| Education reference | 3.630 | 1.829% | 800.2 | 187.7% | 4.41% GDP |
+| Recovery: delay C19b/C20 | 3.990 | 1.829% | 800.2 | 188.8% | 4.42% GDP |
+| Recovery downside | 5.230 | 2.131% | 955.5 | 197.3% | 4.78% GDP |
+| Recovery plus housing/service space | 4.491 | 2.010% | 902.6 | 193.3% | 4.63% GDP |
+| Recovery plus housing/service space downside | 5.731 | 2.312% | 1057.9 | 201.8% | 4.99% GDP |
+| Replace C19b/C20 plus housing/service space downside | 6.205 | 2.480% | 1142.0 | 205.9% | 5.19% GDP |
 
 | Case | Additional net resources phased 2035–44 (% GDP at maturity) | Debt/GDP 2056 after illustrative adjustment |
 | --- | ---: | ---: |
-| Education reference | 3.88% | 114.6% |
-| Recovery: delay C19b/C20 | 3.89% | 115.6% |
-| Recovery downside | 4.21% | 118.1% |
-| Recovery plus housing/service space | 4.08% | 116.6% |
-| Recovery plus housing/service space downside | 4.39% | 119.2% |
-| Replace C19b/C20 plus housing/service space downside | 4.57% | 120.0% |
+| Education reference | 3.90% | 114.7% |
+| Recovery: delay C19b/C20 | 3.90% | 115.6% |
+| Recovery downside | 4.22% | 118.2% |
+| Recovery plus housing/service space | 4.09% | 116.7% |
+| Recovery plus housing/service space downside | 4.41% | 119.2% |
+| Replace C19b/C20 plus housing/service space downside | 4.58% | 120.1% |
 
 The second table solves for nonincreasing debt/GDP in every year 2045–56, with additional net resources phased 2035–44. These are financing requirements after any offsets and protection, not tax rates or scored receipts; SS/HI reforms are not added again. No behavior, inflation or implementation forecast is implied.
 
@@ -87,16 +87,16 @@ Average annual net benefit by quintile, dollars per household. All existing bene
 
 | FY | Q1 | Q2 | Q3 | Q4 |
 | --- | ---: | ---: | ---: | ---: |
-| 2030 | 7,153 | 4,789 | 2,386 | -198 |
-| 2031 | 7,319 | 5,152 | 2,643 | -161 |
-| 2032 | 7,892 | 5,413 | 2,496 | -744 |
-| 2033 | 8,755 | 6,111 | 2,824 | -880 |
-| 2034 | 9,444 | 6,674 | 3,123 | -972 |
-| 2035 | 9,242 | 6,369 | 2,754 | -1,612 |
-| 2036 | 8,774 | 6,174 | 2,592 | -1,876 |
-| 2037 | 9,167 | 6,566 | 2,796 | -1,944 |
-| 2038 | 9,657 | 6,966 | 3,031 | -1,938 |
-| 2039 | 10,064 | 7,281 | 3,203 | -1,959 |
+| 2030 | 7,210 | 4,845 | 2,429 | -176 |
+| 2031 | 7,366 | 5,203 | 2,683 | -140 |
+| 2032 | 7,938 | 5,464 | 2,536 | -723 |
+| 2033 | 8,700 | 6,052 | 2,777 | -906 |
+| 2034 | 9,389 | 6,615 | 3,076 | -999 |
+| 2035 | 9,186 | 6,310 | 2,706 | -1,638 |
+| 2036 | 8,770 | 6,170 | 2,588 | -1,879 |
+| 2037 | 9,163 | 6,562 | 2,793 | -1,947 |
+| 2038 | 9,653 | 6,962 | 3,027 | -1,941 |
+| 2039 | 10,060 | 7,276 | 3,199 | -1,962 |
 
 ## Trust-fund redesign comparisons
 
@@ -112,7 +112,7 @@ Social Security: D8 plus SS-5, with a 0.34-point joint-interaction haircut, need
 
 | Paid leave, high take-up | Loan 2039 ($B) | Loan 2050 ($B) | Loan 2060 ($B) |
 | --- | ---: | ---: | ---: |
-| Rate cap 0.85% | 105.9 | 562.4 | 1396.7 |
+| Rate cap 0.85% | 55.5 | 479.0 | 1263.9 |
 | Rate cap 1.1% | 0.0 | 0.0 | 0.0 |
 | Rate cap 1.2% | 0.0 | 0.0 | 0.0 |
 

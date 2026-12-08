@@ -21,9 +21,9 @@
    "dossiers/care/tools/health_path.py": "afd20f9e3d76e7ee6dd75c8af50b396746920c6497ba934d0d0ba83b16faeeea",
    "models/tools/health-coverage/model.py": "f8a2a86023c0f3a38be1f84874564a2ed3dde53a89f24bf331fc7d2198effa5b",
    "models/tools/immigration/immigration_labor.py": "7cc17f9848baec8c0792f0db551e4be753d83bbf82477a93a0e5799debff2f2a",
-   "models/tools/immigration/immigration_model.py": "808a45e21ccaea4a065ab8803798405247e069348f96071d5134e33c629de3f0",
-   "models/tools/immigration/immigration_path.py": "668d2802c0f07749f2f41e20fd252883b762312aeb0b3ccd098fe094a58261ad",
-   "models/tools/immigration/immigration_run.py": "e9d456e920f754b2a8660164ac48ace12aa1d58dd753bb8e8c8a934699b50f7b"
+   "models/tools/immigration/immigration_model.py": "90aa37c48a98cb9092823fb34fd680d370d278717b2042e4b6ce222b8df9cd57",
+   "models/tools/immigration/immigration_path.py": "dc635672b43d1635b072dbfa8a44b01aa57941a66a7a03b87fdbba30021e4969",
+   "models/tools/immigration/immigration_run.py": "bf858cee900fdf76405ca0fd5e35b6595ab465519e5ebab2090813288e935d22"
   },
   "commit": null,
   "disclaimer": "Project 2050 analysis of the evidence: not an official score or a benefit determination. It never stands in for a CBO or JCT estimate or for an agency's decision on an individual case.",
@@ -32,11 +32,11 @@
    "models/tools/health-coverage/results.json": "d0a31903368e07c5363bb931bb16f7c3f4e8478a90509fceb0d67fe3ccabecc3",
    "models/tools/health-coverage/scenarios.csv": "92cf583c7b79d89eb1b023b7ecdfd21f05d43ea04226cb7348a3cbc2992af37a",
    "models/tools/immigration/labor.csv": "5437412b5692378c297d0366af2b168899185587e3ea1890484694c1dc51c907",
-   "models/tools/immigration/parameters.csv": "374e2ab5d978207f378543df0b203c58491f81bab7bd304a8c8b5ea929466f55",
-   "models/tools/immigration/plan.csv": "cf44d427ad0e89cd130459d4d50b8ea3e402dcbe910e8ca4b68284b518699df6"
+   "models/tools/immigration/parameters.csv": "90d17315d06ef7afe3f6544e3779f22f1e4f00136b6ddcc5d861af93c91d8300",
+   "models/tools/immigration/plan.csv": "b947f9c77ef082a04d82bfc5dc0422c6773c0cd1f5cb688df890c23a4526e222"
   },
   "model_id": "MOD-immigration",
-  "model_version": "0.2.0",
+  "model_version": "0.3.0",
   "price_basis": "nominal dollars (unit costs grown at price_growth from their price year)",
   "scenarios": [
    "central",
@@ -1112,6 +1112,58 @@
    {
     "fy": {
      "2030": 0.0,
+     "2031": 0.3683,
+     "2032": 1.0223,
+     "2033": 1.631,
+     "2034": 2.311,
+     "2035": 3.0566,
+     "2036": 3.8767,
+     "2037": 4.8114,
+     "2038": 5.86,
+     "2039": 7.0235,
+     "2040": 8.3113
+    },
+    "fy2030_39": 29.9607,
+    "fy2040": 8.3113,
+    "line": "IMM-2.09: the care visa at 75,000 and the early-educator stream (DEC-2026-12-04-16, DEC-2026-12-05-23)",
+    "range_fy2030_39": [
+     10.2,
+     60.1
+    ],
+    "range_fy2040": [
+     3.0,
+     16.4
+    ]
+   },
+   {
+    "fy": {
+     "2030": 0.6,
+     "2031": 1.3,
+     "2032": 0.65,
+     "2033": 0.2,
+     "2034": 0.0,
+     "2035": 0.0,
+     "2036": 0.0,
+     "2037": 0.0,
+     "2038": 0.0,
+     "2039": 0.0,
+     "2040": 0.0
+    },
+    "fy2030_39": 2.75,
+    "fy2040": 0.0,
+    "line": "IMM-6.04, memo 8 A1-A4: the filing window's load shared (DEC-2026-12-05-28)",
+    "range_fy2030_39": [
+     2.5,
+     5.0
+    ],
+    "range_fy2040": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "fy": {
+     "2030": 0.0,
      "2031": 0.0,
      "2032": 0.0,
      "2033": 0.0,
@@ -1157,27 +1209,27 @@
   "totals": {
    "all_general_fund": {
     "fy": {
-     "2030": 4.2973,
-     "2031": 12.489,
-     "2032": 14.4701,
-     "2033": 14.9504,
-     "2034": 15.9399,
-     "2035": 15.9571,
-     "2036": 16.7635,
-     "2037": 19.4343,
-     "2038": 21.5931,
-     "2039": 23.3504,
-     "2040": 24.5757
+     "2030": 4.8973,
+     "2031": 14.1573,
+     "2032": 16.1424,
+     "2033": 16.7814,
+     "2034": 18.2509,
+     "2035": 19.0137,
+     "2036": 20.6402,
+     "2037": 24.2457,
+     "2038": 27.4531,
+     "2039": 30.3739,
+     "2040": 32.887
     },
-    "fy2030_39": 159.2451,
-    "fy2040": 24.5757,
+    "fy2030_39": 191.9558,
+    "fy2040": 32.887,
     "range_fy2030_39": [
-     -68.8,
-     429.9
+     -56.1,
+     495.0
     ],
     "range_fy2040": [
-     -8.6,
-     60.2
+     -5.6,
+     76.6
     ]
    },
    "revenue": {
@@ -1207,27 +1259,27 @@
    },
    "spending": {
     "fy": {
-     "2030": 4.2973,
-     "2031": 12.258,
-     "2032": 14.8719,
-     "2033": 16.1526,
-     "2034": 18.0464,
-     "2035": 18.9119,
-     "2036": 19.8427,
-     "2037": 22.643,
-     "2038": 24.9367,
-     "2039": 26.8344,
-     "2040": 28.2059
+     "2030": 4.8973,
+     "2031": 13.9262,
+     "2032": 16.5442,
+     "2033": 17.9836,
+     "2034": 20.3574,
+     "2035": 21.9685,
+     "2036": 23.7194,
+     "2037": 27.4544,
+     "2038": 30.7967,
+     "2039": 33.8579,
+     "2040": 36.5172
     },
-    "fy2030_39": 178.795,
-    "fy2040": 28.2059,
+    "fy2030_39": 211.5056,
+    "fy2040": 36.5172,
     "range_fy2030_39": [
-     -36.2,
-     425.4
+     -23.5,
+     490.5
     ],
     "range_fy2040": [
-     -2.8,
-     59.7
+     0.2,
+     76.1
     ]
    }
   }
@@ -1296,7 +1348,8 @@
     "memo2": 0.1179,
     "memo4": 2.7735,
     "memo6": 16.9297,
-    "memo7": 0.5532
+    "memo7": 0.5532,
+    "streams": 8.3113
    },
    "lines": {
     "detention": {
@@ -1389,6 +1442,19 @@
      "2038": 0.53,
      "2039": 0.5415,
      "2040": 0.5532
+    },
+    "streams": {
+     "2030": 0.0,
+     "2031": 0.3683,
+     "2032": 1.0223,
+     "2033": 1.631,
+     "2034": 2.311,
+     "2035": 3.0566,
+     "2036": 3.8767,
+     "2037": 4.8114,
+     "2038": 5.86,
+     "2039": 7.0235,
+     "2040": 8.3113
     }
    },
    "term_increment": {
@@ -1422,7 +1488,8 @@
     "memo2": 5.4146,
     "memo4": 27.23,
     "memo6": 86.0619,
-    "memo7": 9.7793
+    "memo7": 9.7793,
+    "streams": 29.9607
    }
   },
   "high": {
@@ -1488,7 +1555,8 @@
     "memo2": 0.2962,
     "memo4": 4.5858,
     "memo6": 31.8938,
-    "memo7": 1.0167
+    "memo7": 1.0167,
+    "streams": 16.4131
    },
    "lines": {
     "detention": {
@@ -1581,6 +1649,19 @@
      "2038": 0.9652,
      "2039": 0.9905,
      "2040": 1.0167
+    },
+    "streams": {
+     "2030": 0.0,
+     "2031": 0.7571,
+     "2032": 2.0959,
+     "2033": 3.3258,
+     "2034": 4.6883,
+     "2035": 6.1735,
+     "2036": 7.7972,
+     "2037": 9.6315,
+     "2038": 11.6752,
+     "2039": 13.9299,
+     "2040": 16.4131
     }
    },
    "term_increment": {
@@ -1614,7 +1695,8 @@
     "memo2": 12.9107,
     "memo4": 44.6376,
     "memo6": 158.3555,
-    "memo7": 17.6487
+    "memo7": 17.6487,
+    "streams": 60.0743
    }
   },
   "low": {
@@ -1680,7 +1762,8 @@
     "memo2": 0.0399,
     "memo4": 1.5308,
     "memo6": 8.036,
-    "memo7": 0.2957
+    "memo7": 0.2957,
+    "streams": 3.0027
    },
    "lines": {
     "detention": {
@@ -1773,6 +1856,19 @@
      "2038": 0.2858,
      "2039": 0.2907,
      "2040": 0.2957
+    },
+    "streams": {
+     "2030": 0.0,
+     "2031": 0.1125,
+     "2032": 0.3166,
+     "2033": 0.5176,
+     "2034": 0.7499,
+     "2035": 1.0109,
+     "2036": 1.3047,
+     "2037": 1.6504,
+     "2038": 2.0477,
+     "2039": 2.4969,
+     "2040": 3.0027
     }
    },
    "term_increment": {
@@ -1806,7 +1902,8 @@
     "memo2": 2.0234,
     "memo4": 15.6655,
     "memo6": 43.2401,
-    "memo7": 5.647
+    "memo7": 5.647,
+    "streams": 10.2072
    }
   }
  }

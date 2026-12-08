@@ -74,8 +74,8 @@ class ImmigrationBooking(unittest.TestCase):
 
     def test_totals_are_section_6s(self):
         t = self.b["totals"]
-        self.assertEqual(round(t["dossier_window"] * 1000, 1), 159.2)
-        self.assertEqual(round(t["dossier_fy2040"], 1), 24.6)
+        self.assertEqual(round(t["dossier_window"] * 1000, 1), 192.0)   # 159.2 before R07-R17 stage 2 batch 5 (the care streams, the filing window)
+        self.assertEqual(round(t["dossier_fy2040"], 1), 32.9)   # 24.6 before R07-R17 stage 2 batch 5
         self.assertAlmostEqual(t["spending_window"] + t["revenue_window"], t["dossier_window"], places=3)
         self.assertGreater(self.b["ledger"]["IMM-1"][1], 0)    # a cost now, not the S.744 saving
 

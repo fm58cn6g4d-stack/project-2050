@@ -38,6 +38,8 @@ Each worker stays in early education for the three years before the green card (
 
 > **Cost to the goals** (quick estimate, not a model run): 0.002% of GDP cost every year from FY2031 (about $1B that year); 0.002% of GDP cost every year from FY2034 (about $1B that year); 0.004% of GDP cost every year from FY2038 (about $2B that year). About +0.2 points of FY2056 debt (113.5% → about 113.7%); gap to under 100%: about 13.7 points. FY2040 debt about +0.0 points. Household tests: not estimated here.
 
+  **Booked** (R07-R17 stage 2, batch 5, on `DEC-2026-12-05-23`): with the care visa's rise, as IMM-1's `care-streams` component on the model (`immigration_model.care_streams`, MOD-immigration 0.3.0); this stream is about $15 billion over FY2030-39 and $4.2 billion in FY2040, close to the estimate above (`6-cost.md`, part 1).
+
   The estimate leaves out the child benefit and other universal programs for workers' children (small next to health, judgment), and CBO's net-positive fiscal effect of added workers that memo 3's line counts (which would lower it).
 - *Burden:* on employers, the route's one wage-and-job attestation (IMM-2.12); on the Labor Department, one more count in the yearly publication; on USCIS, about 25,000 petitions a year in a route designed to need no new petition for a job change.
 
