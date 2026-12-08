@@ -59,7 +59,7 @@ FY2030-33 read 0.2, 0.3, 0.5 and 4.5% under every option except B'+timing, where
 | The budget line | INC-1U in `ledger-bills.csv` (rail R1, general fund), `fiscal-years.csv`, `fiscal-profiles.csv` (GDP after FY2039, all continuing), `provisions.csv`; outlay on the EITC's account (`policy-accounts.csv`) | Each tax year's credit paid in the next fiscal year, as INC-1's credit is: $24.5B in FY2035 (tax year 2034) rising to $28.4B in FY2039 and **$29.4B in FY2040**; $0.132T over FY2030-39 (range $0.112-0.145T) |
 | The household row | INC1U in `incidence-rows.csv` with its profile in `incidence-phase-in.csv`; key `inc1_upper` (`keys.csv`, measured on the rule; typed shares in `incidence-keys.csv`) | Tax years 2034-39 in D3's years FY2034-39 ($0.160T), each year grown as the B3 test grows income |
 | The derivation | `models/bookings/b3_guard_booking.py` (`--write`, `--check`; `run-all.sh` runs the check) | The ledger row, the household row, its profile and the key from the rule |
-| The debt account | `#658` (batch 10's row), kind booking | +1.29 points of FY2056 debt; Espen's OK `DEC-2026-12-08-05`; no offset (`DEC-2026-12-08-06`) |
+| The debt account | `#658` (batch 10's row), kind booking | +1.29 points of FY2056 debt; Espen's OK `DEC-2026-12-08-05`. No new offset was sought for option B: `DEC-2026-12-08-06` resets the checkpoints to B's path instead. On the debt account the row is summed into #658's one booking row, whose `offset` cell names #658's own offset row (batches 6-9), so the PR's bookings are covered inside it |
 
 **The full model against the sizing.**
 

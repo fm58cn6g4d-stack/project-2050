@@ -172,6 +172,10 @@ The FY2040 primary balance is a surplus again: **+$418.0B** (`whole-federal-borr
 - **Outside this package,** as the plan lists them: RF-053 (the energy engine's 2026 batteries, at its next rebuild); RF-084 and RF-068 (FY2029 appropriations and cash, wait for the R24 engine); RF-467 (the A2 base, a design question for Espen); RF-069 (display only).
 - **RF-015:** reported in part 6, still open for its FY2036 year.
 
+**Owed from #658's review** (`f857b58`):
+- **The stack cap does not net the 2 surtax points G24 B already booked from FY2040 (RF-560, needs a booking).** Batch 6 rules that each surtax point on a capped holder's imputed return cuts the wealth tax by about $7.5B (FY2040), and nets only P4's added points by it (S04 in `settlement.json`). The 2 points G24 B booked from FY2040 are not netted: **about $15B in FY2040, rising to about $26B by FY2056, about +0.4-0.5 points of FY2056 debt** by the batch's own split, now booked as revenue the cap would take back. Not booked here.
+- **The specification's CAP-7 allocation has to be re-cut to the trimmed CAP-7.** Since batch 7 (P4 row 24) the budget books CAP-7 at $232.7B over FY2030-39 and **$31.0B in FY2040, below part G's agency-by-agency allocation of $249.5B and $32.5B** (`democratic-renewal/4-specification.md`, CAP-7.01; `6-cost.md`, part 1.3). The allocation no longer fits inside the booking, and memo 10's sustained contingency is gone. The re-cut is owed to democratic renewal's specification; no booked figure moves with it.
+
 **Not booked by decision:** the DHS rescission (`DEC-2026-12-06-07`, about −0.16 if a balance remains); the reserve trims (`-05`); the items left as decided (`-06`).
 
 **The 75-year test passes at +0.24% of taxable payroll** with main's transfer (`DEC-2026-12-07-01`), which moves no booked debt.

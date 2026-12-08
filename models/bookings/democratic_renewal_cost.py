@@ -27,9 +27,21 @@ PATHS = os.path.join(ROOT, "models", "data", "recovery-budget-paths.csv")
 YEARS = list(range(2030, 2041))
 WINDOW = list(range(2030, 2040))
 
-# The budget model's scaling of the capacity rows to Espen's October 26 sizes (recovery-adoption.json,
-# cap_surge_tn 0.105 against 0.6; cap_sustained_tn 0.3 against 0.49; models/tools/budget/note-cap7-sizes.md).
-CAP_SCALE = {"CAP-7S": 0.105 / 0.6, "CAP-7": 0.3 / 0.49}
+# The budget model's scaling of the capacity rows to their booked sizes, read from recovery-adoption.json "spending"
+# (cap_surge_tn 0.0640714 against 0.6; cap_sustained_tn 0.25 against 0.49 since R07-R17 stage 2 batch 7, P4 rows 7
+# and 24, DEC-2026-12-06-02), the same table as fiscal-model.py CAPACITY_TRIMS. Before batch 7 this was hard-coded to
+# Espen's October 26 sizes, 0.105 / 0.6 and 0.3 / 0.49 (CAP-7S $98.0B, CAP-7 $279.2B; note-cap7-sizes.md).
+ADOPTION = os.path.join(ROOT, "models", "data", "inputs", "recovery-adoption.json")
+CAP_TRIMMED_FROM = {"CAP-7S": ("cap_surge_tn", 0.6), "CAP-7": ("cap_sustained_tn", 0.49)}
+
+
+def _cap_scale():
+    with open(ADOPTION, encoding="utf-8") as f:
+        sp = json.load(f)["spending"]
+    return {k: sp[key] / amt for k, (key, amt) in CAP_TRIMMED_FROM.items()}
+
+
+CAP_SCALE = _cap_scale()
 BOOKED_ROWS = ["DEM-1", "DEM-11", "DEM-16", "DEM-17", "DEM-3", "CRT-P1", "CAP-8", "CAP-7S", "CAP-7",
                "DEM-17.02", "CRT-20.01", "CAP-7P"]          # the last three are this booking's (not scaled)
 OTHER_LINES = {
@@ -186,9 +198,9 @@ def summary():
 def check():
     s = summary()
     b = s["booked"]
-    assert abs(b["CAP-7S"]["fy2030_39"] - 98.0) < 0.05, b["CAP-7S"]
-    assert abs(b["CAP-7"]["fy2030_39"] - 279.2) < 0.05, b["CAP-7"]
-    assert abs(b["CAP-7"]["fy2040"] - 37.2) < 0.05, b["CAP-7"]
+    assert abs(b["CAP-7S"]["fy2030_39"] - 59.8) < 0.05, b["CAP-7S"]     # 98.0 before R07-R17 stage 2 batch 7 (P4 row 7)
+    assert abs(b["CAP-7"]["fy2030_39"] - 232.7) < 0.05, b["CAP-7"]      # 279.2 before R07-R17 stage 2 batch 7 (P4 row 24)
+    assert abs(b["CAP-7"]["fy2040"] - 31.0) < 0.05, b["CAP-7"]          # 37.2 before R07-R17 stage 2 batch 7 (P4 row 24)
     assert abs(b["DEM-11"]["fy2030_39"] - 20.0) < 0.05 and abs(b["DEM-11"]["fy2040"] - 2.26) < 0.01
     assert abs(s["gap_2040"] - 452.8) < 0.1, s["gap_2040"]        # 423.3 before R07-R17 stage 2 batch 10 (the B3 guard, option B); 735.1 before R07-R17 stage 2 batches 7-9 (P4's trims);        # 724.7 before R07-R17 stage 2 batch 5 (the decided items); 678.2 before R07-R17 stage 2 batch 4 (the states keep 10%, DEC-2026-12-04-09, and the holdout states' gap, -12); 708.1 before R07-R17 stage 2 batch 3 (C7: the child benefit at the outside score, -$29.9B in FY2040); 615.3 before M1 A put G1 and G5 at JCT's scores (DEC-2026-12-05-15, -$94B of receipts in FY2040); 606.7 before the queued bookings restored Head Start, LIHEAP, TANF and the block grant to FY2024 real funding (DEC-2026-12-01-18, +$8.6B in FY2040); 606.5 before the model sync of December 2 rebooked C3A, CXA, CLI-4R, CLI-1's tail and the climate export on the carbon fee from 2031; before the settlement; 604.5 before I1 A rebooked IMM-1; 614.6 before CLI-1's step-down (memo G25); 615.6 before G14 C took out the duty to house's HOU-1 component, 614.0 before this booking
     t = s["later_tier3"]["CRT-5.06, the judges' split, against IMM-1"]
@@ -197,14 +209,15 @@ def check():
     assert abs(d["outlay_fy2030_39"] + 17.0) < 0.05 and abs(d["revenue_lag_fy2030_39"] - 16.1) < 0.05, d
     assert abs(d["fy2040"]) < 0.005, d
     c = s["contingency"]
-    assert abs(c["surge"] - 43.2) < 0.1 and abs(c["sustained"] - 29.7) < 0.1, c
+    # 43.2 and 29.7 before R07-R17 stage 2 batch 7: booked CAP-7 is now below part G's allocation (FY2040 31.0 vs 32.5)
+    assert abs(c["surge"] - 5.0) < 0.1 and abs(c["sustained"] + 16.8) < 0.1 and abs(c["fy2040"] + 1.5) < 0.1, c
     u = s["priced_all"]
     assert 8 <= u["lo_30_39"] and u["fy2030_39"] <= 30, u
     print("democratic_renewal_cost: all checks passed")
 
 
 def fmt(s):
-    out = ["Booked rows (case mixed; CAP rows at the October 26 scaling), $B: FY2030-39 | FY2040"]
+    out = ["Booked rows (case mixed; CAP rows at their booked sizes, recovery-adoption.json), $B: FY2030-39 | FY2040"]
     for k, v in s["booked"].items():
         out.append(f"  {k:8} {v['fy2030_39']:8.1f} | {v['fy2040']:6.2f}")
     out.append(f"  {'all':8} {s['booked_all']['fy2030_39']:8.1f} | {s['booked_all']['fy2040']:6.2f}")

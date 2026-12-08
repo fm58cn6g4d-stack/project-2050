@@ -84,7 +84,7 @@ Nearly every item homed here is cheap in dollars and expensive in floor time, as
 | Stock ban and ethics (memos 6, 8) | Near zero | ETHICS Act: −$3 million of revenue [EV-DEM-325]; H.R. 7008: under $500,000 [EV-DEM-326]; SCERT: $5 million [EV-DEM-327] | INT-1 $0 | None |
 | Terms and judgeships (memo 7) | Judgeships about $0.35 billion over eleven years at the 2024 bill's size [EV-DEM-324] | No score of a term-limit bill exists | CRT-P1 $0.01 trillion | Within it |
 | Immigration court (memo 9) | Structure about $3-10 billion (judgment); added judges split between regular and temporary terms (decided with a change, `DEC-2026-11-17-56`): about −$4.3 billion over FY2036-39 (the all-temporary −$5.5 billion is the memo as sent) | None | Judges and counsel in IMM-1; structure inside CRT-P1's booked $10.0 billion | The structure is inside CRT-P1, not unbooked; −$4.3 billion in IMM-1 as a later tier-3 rebooking (`6-cost.md`, part 5) |
-| Capacity (memo 10) | Inside the booked $98.0 billion and $279.2 billion | Legacy second-round review [EV-DEM-328] | CAP-7S, CAP-7 as booked | None; the residual is stage G's |
+| Capacity (memo 10) | Inside the booked $59.8 billion; CAP-7's booked $232.7 billion is now below the sustained allocation (R07-R17 stage 2 batch 7; $98.0 billion and $279.2 billion before) | Legacy second-round review [EV-DEM-328] | CAP-7S, CAP-7 as booked | None; the residual is stage G's |
 | Verification, civil service, lapses (memos 11, 12) | Small, inside part G's lines | CBO on automatic CRs, as CRS reports [EV-DEM-315] | CAP-8 row $0.04 trillion | None |
 
 **Fiscal-rule effect, for the financing settlement.** The recommended set changes no booked figure by itself. The court's structure (about $3-10 billion over FY2030-39, under $1 billion a year by FY2040, judgment) is inside CRT-P1's booked line, not unbooked. With memo 9 part 2 as decided (the split, `DEC-2026-11-17-56`), the set lowers IMM-1 by about $4.3 billion over FY2036-39 and about $0.8 billion in FY2040 ($5.5 and $1.1 billion as the memo sent it). The IMM-1 change is reported here for stage G, not booked.
@@ -134,7 +134,7 @@ Sums are this section's arithmetic; rows may not add exactly because of rounding
 | --- | --- | --- | --- |
 | Bottom-up, all entities | $54.8 billion | $249.5 billion | $32.5 billion |
 | Legacy review's high case, before the overlaps | $103.3 billion | $355.1 billion | — |
-| Booked (budget model, case `mixed`) | $98.0 billion | $279.2 billion | $37.2 billion |
+| Booked (budget model, case `mixed`; since R07-R17 stage 2 batch 7, `DEC-2026-12-06-02` rows 7 and 24) | $59.8 billion ($98.0 billion before) | $232.7 billion ($279.2 billion before) | $31.0 billion ($37.2 billion before) |
 | Espen's October 26 sizes (legacy governing decisions, lines 506-521) | About $105 billion | $300 billion ceiling | — |
 | Difference, booked less bottom-up | About $43 billion | About $30 billion | About $5 billion |
 

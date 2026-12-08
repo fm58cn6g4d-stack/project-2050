@@ -149,7 +149,9 @@ def opt_stack_cap(ctx, design='C1', end='central', surtax_netting=None):
     {'per_point_2040': $B a point in FY2040, 'points': {first year: points}}, a step path scaled on HS2's path. The
     working figure: about $6.7T of billionaire wealth (the stack note, part 4; Forbes) grown with GDP to about $12.5T in
     FY2040, at 6% and one point: about $7.5B, some 8% of a point's $95B. The G11 tiers are not netted: the ceiling counts
-    income taxes on the imputed return, not on what is marked, and the $10-50M band is below the wealth tax's line."""
+    G11's accrual tax with the rest of the stack (DEC-2026-11-15-16), but it mostly does not bind in the $50M-$1B tier (a
+    $200M holder in listed shares stays under the 100% ceiling; memo R07-R17-stage2-b3-g11, risks; memo R07-R17-packages
+    part 5; memo G4), and the $10-50M band is below the wealth tax's line."""
     label, central, lo, hi = CAP_MENU[design]
     cost = dict(central=central, low=lo, high=hi)[end]
     hs2 = ctx.line('HS2')

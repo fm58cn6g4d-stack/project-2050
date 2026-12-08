@@ -646,7 +646,7 @@ if (typeof module !== "undefined") module.exports = Core;
     var c = $("costline"), gap = d56 - M.goal_fy2056;
     c.className = "costline " + (gap < 0 ? "ok" : cost > 0.05 ? "bad" : "");
     c.textContent = "Cost to the goals: " + (Math.abs(cost) < 0.05 ? "no change" : sgn(cost) + " points") + " of FY2056 debt against the booked plan. " +
-      (gap < 0 ? "Under 100% on this page's arithmetic (" + f1(d56) + "% of GDP in FY2056); not yet recomputed" + (S.recomputed ? " in this form: see the recompute below." : ".") :
+      (gap < 0 ? "It ends at " + f1(d56) + "% of GDP in FY2056, " + f1(-gap) + " points under the goal of under 100% on this page's arithmetic; not yet recomputed" + (S.recomputed ? " in this form: see the recompute below." : ".") :
        "It ends at " + f1(d56) + "% of GDP, " + f1(gap) + " points above the goal of under 100% (" + (d56 <= M.milestone_fy2056 ? "under" : "above") + " the 110% milestone).");
     var sc = { name: "This scenario", c: "--scen", w: 2.5, dot: true };
     legend($("debtLegend"), [{ name: "Current law", c: "--law", dash: true }, { name: "Booked plan", c: "--booked" }, sc, { name: "Goal: under 100% by FY2056", c: "--goal", dash: true }]);

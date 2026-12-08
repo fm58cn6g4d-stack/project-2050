@@ -190,6 +190,15 @@ class Checkpoints(unittest.TestCase):
         self.assertTrue(self.above('booking', offset='#9998'))
         self.assertEqual(self.above('booking', espen_ok='DEC-2026-12-03-02'), [])
 
+    def test_without_mains_account_every_row_of_the_last_pr_is_checked(self):
+        # A booking that sits before its own PR's offset row (as #658's do) is still checked when main is not to hand.
+        rows, _ = with_row('booking', 0.30)
+        rows.append(dict(rows[-1], kind='offset', fy2056_debt_pct=rows[-1]['fy2056_debt_pct'] - 0.50))
+        now = dict(BASE_NOW, debt_2040=G.CHECKPOINTS[0][1] + 0.10, debt_2050=G.CHECKPOINTS[1][1])
+        self.assertTrue(any(e.startswith('#9999:') for e in G.check_checkpoints(rows, now)))
+        rows[-2]['espen_ok'] = 'DEC-2026-12-03-02'
+        self.assertEqual(G.check_checkpoints(rows, now), [])
+
     def test_re_estimates_and_offsets_are_reported_not_stopped(self):
         self.assertEqual(self.above('re-estimate'), [])
         self.assertEqual(self.above('offset'), [])

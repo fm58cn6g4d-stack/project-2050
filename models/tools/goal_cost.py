@@ -36,7 +36,8 @@ The debt account's rules (the design's part 2.3, with Espen's answers 1 to 3):
   * an offset pays once: the bookings that name an offset row cannot add up to more than it saved.
 
 The checkpoints (`DEC-2026-12-05-14`; fable-2b-design.md part 2.5): P4's booked FY2040 and FY2050 debt, set when R07-R17
-stage 2 closed (batch 11). G20 B's path for Congress steers to the same line (memo G20). The line reports them beside
+stage 2 closed (batch 11), with the B3 guard's option B booked: 110.38% and 101.71% of GDP (`DEC-2026-12-08-06`; 110.04%
+and 100.79% before it). G20 B's path for Congress steers to the same line (memo G20). The line reports them beside
 FY2056. While booked debt runs 0.05 point or more above a checkpoint, a new booking row needs Espen's OK (its own
 decision ID), even if it names an offset: an offset that lands after the checkpoint year does not bring the path back
 to it. Re-estimates and offsets are reported against the checkpoints but not stopped, as the account's rules say.
@@ -266,12 +267,16 @@ def checkpoints(now):
 
 def check_checkpoints(rows, now, base_rows=None):
     """Problems with the checkpoints; an empty list passes. While booked debt runs SMALL or more above a checkpoint,
-    every new booking row (one not on main; the last row when main's account is not to hand) needs Espen's OK."""
+    every new booking row (one not on main; when main's account is not to hand, every row of the last row's PR, so a
+    booking that sits before its PR's offset row is still checked) needs Espen's OK."""
     above = [(y, cp, v, d) for y, cp, v, d in checkpoints(now) if d >= SMALL]
     if not above or not rows:
         return []
     had = {(x['pr'], x['kind']) for x in base_rows} if base_rows is not None else None
-    new = [r for r in rows if (r['pr'], r['kind']) not in had] if had is not None else rows[-1:]
+    if had is not None:
+        new = [r for r in rows if (r['pr'], r['kind']) not in had]
+    else:
+        new = [r for r in rows if r['pr'] == rows[-1]['pr']]
     where = '; '.join(f'FY{y} {v:.2f}%, {d:.2f} points above its checkpoint of {cp:.2f}%' for y, cp, v, d in above)
     return [f'{r["pr"]}: a booking while booked debt runs above the checkpoints ({where}; {CHECKPOINT_DEC}) needs '
             f'Espen\'s OK: record the decision ID in its espen_ok cell'
@@ -279,7 +284,7 @@ def check_checkpoints(rows, now, base_rows=None):
 
 
 def checkpoints_text(now):
-    """'FY2040 110.04% (booked 110.04%), FY2050 100.79% (booked 100.79%)', or '' when `now` carries neither year."""
+    """'FY2040 110.38% (booked 110.38%), FY2050 101.71% (booked 101.71%)', or '' when `now` carries neither year."""
     return ', '.join(f'FY{y} {cp:.2f}% (booked {v:.2f}%' + (f', {signed(d, ".2f")} points)' if abs(d) >= 0.005 else ')')
                      for y, cp, v, d in checkpoints(now))
 
