@@ -34,10 +34,7 @@ class ReportingTests(unittest.TestCase):
             self.assertAlmostEqual(r['plan_public_debt_change_bn'],r['plan_deficit_bn']+r['baseline_stock_flow_adjustment_bn'])
         r=next(r for r in bridge if r['year']==2040)
         self.assertLess(r['gf_primary_change_bn'],0)
-        # R07-R17 stage 2 books P4's decided costs (batch 4: the states keep 10%, about $110B in FY2040) before its
-        # offsets (batches 6-9), so FY2040's primary balance is briefly below zero (about -$47B after batch 4); batch 11
-        # restores the test to a surplus once the package is booked
-        self.assertGreater(r['plan_primary_balance_bn'],-100)
+        self.assertGreater(r['plan_primary_balance_bn'],0)
         self.assertGreater(r['plan_deficit_bn'],0)
 
     def test_second_subtraction_is_rejected_even_if_spending_identities_match(self):
