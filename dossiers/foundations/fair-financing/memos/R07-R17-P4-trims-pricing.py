@@ -82,7 +82,9 @@ C = dict((n.split()[0], a) for n, a in C)
 # quick-estimate arguments leave the menu as the booked levers' do (BOOKED_LEVERS below); the booked path carries them
 # from the full model, so a set that names them prices them at nothing more. Before booking, each was (FY2056 points,
 # held): 1 -0.92, 2 -0.50, 3 -0.54, 5 -0.14, 24 -0.54, 7 -0.11, 8 -0.74, 32 -0.18, 34 -0.15, 33 -0.09; -3.91 together.
-BOOKED_TRIMS = ('1', '2', '3', '5', '24', '7', '8', '32', '34', '33')
+# The health fund's in batch 8, the rate held on its pinned path (DEC-2026-12-07-03): 17 -5.10, 17h -3.48, 13 -0.92;
+# -9.51 together (-13.41 with batch 7's).
+BOOKED_TRIMS = ('1', '2', '3', '5', '24', '7', '8', '32', '34', '33', '17', '17h', '13')
 C = {k: ([] if k in BOOKED_TRIMS else v) for k, v in C.items()}
 
 # ---- the funds' own financing

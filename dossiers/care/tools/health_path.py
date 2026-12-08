@@ -44,7 +44,7 @@ WAVE1 = 2031
 WAVE2 = (2033, 2034, 2035)          # a third of Medicaid and of employer groups each January
 ENDPOINT = 2035
 GLIDE_START, GLIDE_YEARS = 2031, 5  # hospital rates reach the target in 2036
-TARGET = 1.15
+TARGET = 1.10   # hospitals after the glide: 1.15 before R07-R17 stage 2 batch 8 (DEC-2026-12-06-02, P4 row 17)
 CHILD_MCD_SHARE = 0.20              # children's share of Medicaid and CHIP spending (assumption; range 0.15-0.25),
                                     # all of it outside long-term care (a simplification), so a larger share of the
                                     # Medicaid spending that moves (child_share_moving in groups())

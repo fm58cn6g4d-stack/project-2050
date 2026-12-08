@@ -70,6 +70,11 @@ def below_line_share(y, end_share):
     return end_share * (y - T.LTC_START) / (2040 - T.LTC_START) if y >= T.LTC_START else 0.0
 
 
+# The tiers below the top (about 70% of spending): 10% lower (memo 17 option 2), and a further 10% of their budgets
+# from R07-R17 stage 2 batch 8 (DEC-2026-12-06-02, P4 row 13). 0.10 before batch 8.
+TIER_CUT = 0.20
+
+
 def part_b(i):
     lines = {k: {} for k in ('bridge', 'memo6b', 'below_line', 'opt2', 'opt4', 'memo8c', 'opt5', 'state_option')}
     # Fiscal years (Medicaid match). $24B in FY2030 is the full 10 points (3b). The 6 entry points run from
@@ -86,8 +91,9 @@ def part_b(i):
         s = T.served(y)                  # new users served (HLT-9.07 as the workforce allows, DEC-2026-12-04-16)
         lines['memo6b'][y] = first6b[i] * G ** t
         lines['below_line'][y] = -R.medicaid_home(y) * below_line_share(y, R.ATTRITION_2040[i]) / 1e9
-        # option 2's 10% lower tiers apply to the budgets paid: today's users and the new users served
-        lines['opt2'][y] = -0.07 * (R.RICHER_2035[i] / 1e9 + newb[i] * s) * G ** t
+        # option 2's 10% lower tiers apply to the budgets paid: today's users and the new users served; tiers one to four
+        # a further 10% lower from R07-R17 stage 2 batch 8 (DEC-2026-12-06-02, P4 row 13), 20% in all (TIER_CUT)
+        lines['opt2'][y] = -TIER_CUT * 0.7 * (R.RICHER_2035[i] / 1e9 + newb[i] * s) * G ** t
         lines['opt4'][y] = -newb[i] * (1 - s) * G ** t     # new users not yet served (memo 17 option 4)
         lines['memo8c'][y] = R.MEMO8C_2035[i] / 1e9 * G ** t
         lines['opt5'][y] = -8.0 * G ** t

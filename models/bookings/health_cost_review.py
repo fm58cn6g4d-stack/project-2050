@@ -44,8 +44,8 @@ ADMIN = ["state_admin", "fed_admin", "net_cost"]
 # The decided plan prices, as multiples of Medicare (HLT-7.10, HLT-7.12, memo 5 B): hospitals 1.15 after the glide;
 # physicians and other clinicians on Medicare's fee schedules with primary-care and rural add-ons on about half of
 # spending, 1.05; the same for the other services Medicare prices on fee schedules.
-PLAN_HOSPITAL = 1.15
-PLAN_FEE = 1.05
+PLAN_HOSPITAL = 1.10   # 1.15 before R07-R17 stage 2 batch 8 (DEC-2026-12-06-02, P4 row 17: hospitals at 1.10)
+PLAN_FEE = 1.025   # 1.05 before R07-R17 stage 2 batch 8 (DEC-2026-12-06-02, P4 row 17h: physicians at 1.025)
 # Dental: Medicare has no dental fee schedule. The plan pays dentists on its own schedule, set here at 90% of private
 # dental prices (a working assumption, range 75-100%; Medicaid's dental fees are about half of private ones).
 PLAN_DENTAL_OF_PRIVATE = 0.90
@@ -113,7 +113,7 @@ def model_pieces(HP, I, B, P):
                                                      medicare=g["medicare"]))
 
 
-DEFAULT = dict(physician=1.15, newly="all_ages", mix="national", average="spending", admin="model", oop="model",
+DEFAULT = dict(physician=1.10, newly="all_ages", mix="national", average="spending", admin="model", oop="model",
                medicaid_hosp="fee_index", chip="out", medicaid_level="cms")
 
 
