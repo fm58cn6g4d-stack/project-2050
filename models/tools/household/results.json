@@ -3976,74 +3976,74 @@
     },
     "Q-EDU": {
      "2030": {
-      "Q1": 7090,
-      "Q2": 4715,
-      "Q3": 2321,
-      "Q4": -133,
-      "Q5": -38934
+      "Q1": 6940,
+      "Q2": 4553,
+      "Q3": 2187,
+      "Q4": -225,
+      "Q5": -38985
      },
      "2031": {
-      "Q1": 7153,
-      "Q2": 5061,
-      "Q3": 2736,
-      "Q4": 208,
-      "Q5": -40588
+      "Q1": 7032,
+      "Q2": 4930,
+      "Q3": 2628,
+      "Q4": 134,
+      "Q5": -40630
      },
      "2032": {
-      "Q1": 7700,
-      "Q2": 5389,
-      "Q3": 2824,
-      "Q4": -5,
-      "Q5": -42304
+      "Q1": 7579,
+      "Q2": 5258,
+      "Q3": 2716,
+      "Q4": -78,
+      "Q5": -42346
      },
      "2033": {
-      "Q1": 8565,
-      "Q2": 6080,
-      "Q3": 3129,
-      "Q4": -148,
-      "Q5": -44138
+      "Q1": 8323,
+      "Q2": 5820,
+      "Q3": 2914,
+      "Q4": -295,
+      "Q5": -44221
      },
      "2034": {
-      "Q1": 9097,
-      "Q2": 6431,
-      "Q3": 3158,
-      "Q4": -495,
-      "Q5": -46159
+      "Q1": 8863,
+      "Q2": 6179,
+      "Q3": 2949,
+      "Q4": -637,
+      "Q5": -46239
      },
      "2035": {
-      "Q1": 8847,
-      "Q2": 6033,
-      "Q3": 2617,
-      "Q4": -1326,
-      "Q5": -48635
+      "Q1": 8598,
+      "Q2": 5764,
+      "Q3": 2395,
+      "Q4": -1477,
+      "Q5": -48720
      },
      "2036": {
-      "Q1": 8414,
-      "Q2": 5862,
-      "Q3": 2449,
-      "Q4": -1615,
-      "Q5": -50593
+      "Q1": 8132,
+      "Q2": 5558,
+      "Q3": 2198,
+      "Q4": -1786,
+      "Q5": -50689
      },
      "2037": {
-      "Q1": 8766,
-      "Q2": 6212,
-      "Q3": 2625,
-      "Q4": -1686,
-      "Q5": -52700
+      "Q1": 8475,
+      "Q2": 5899,
+      "Q3": 2365,
+      "Q4": -1863,
+      "Q5": -52799
      },
      "2038": {
-      "Q1": 9225,
-      "Q2": 6583,
-      "Q3": 2839,
-      "Q4": -1677,
-      "Q5": -54757
+      "Q1": 8924,
+      "Q2": 6259,
+      "Q3": 2571,
+      "Q4": -1859,
+      "Q5": -54860
      },
      "2039": {
-      "Q1": 9615,
-      "Q2": 6882,
-      "Q3": 3004,
-      "Q4": -1686,
-      "Q5": -56875
+      "Q1": 9303,
+      "Q2": 6545,
+      "Q3": 2726,
+      "Q4": -1875,
+      "Q5": -56982
      }
     }
    }
@@ -4393,74 +4393,74 @@
     },
     "Q-EDU": {
      "2030": {
-      "Q1": 7741,
-      "Q2": 3946,
-      "Q3": 2163,
-      "Q4": -90,
-      "Q5": -37504
+      "Q1": 7598,
+      "Q2": 3792,
+      "Q3": 2035,
+      "Q4": -177,
+      "Q5": -37553
      },
      "2031": {
-      "Q1": 7752,
-      "Q2": 4288,
-      "Q3": 2696,
-      "Q4": 321,
-      "Q5": -39267
+      "Q1": 7637,
+      "Q2": 4164,
+      "Q3": 2593,
+      "Q4": 251,
+      "Q5": -39306
      },
      "2032": {
-      "Q1": 8279,
-      "Q2": 4624,
-      "Q3": 2835,
-      "Q4": 165,
-      "Q5": -41032
+      "Q1": 8163,
+      "Q2": 4499,
+      "Q3": 2732,
+      "Q4": 95,
+      "Q5": -41071
      },
      "2033": {
-      "Q1": 9155,
-      "Q2": 5271,
-      "Q3": 3156,
-      "Q4": 65,
-      "Q5": -42887
+      "Q1": 8925,
+      "Q2": 5023,
+      "Q3": 2951,
+      "Q4": -74,
+      "Q5": -42966
      },
      "2034": {
-      "Q1": 9714,
-      "Q2": 5600,
-      "Q3": 3220,
-      "Q4": -224,
-      "Q5": -44936
+      "Q1": 9491,
+      "Q2": 5360,
+      "Q3": 3021,
+      "Q4": -359,
+      "Q5": -45012
      },
      "2035": {
-      "Q1": 9555,
-      "Q2": 5242,
-      "Q3": 2742,
-      "Q4": -963,
-      "Q5": -47483
+      "Q1": 9318,
+      "Q2": 4987,
+      "Q3": 2531,
+      "Q4": -1106,
+      "Q5": -47564
      },
      "2036": {
-      "Q1": 9194,
-      "Q2": 5060,
-      "Q3": 2595,
-      "Q4": -1221,
-      "Q5": -49409
+      "Q1": 8926,
+      "Q2": 4771,
+      "Q3": 2356,
+      "Q4": -1383,
+      "Q5": -49500
      },
      "2037": {
-      "Q1": 9575,
-      "Q2": 5368,
-      "Q3": 2776,
-      "Q4": -1273,
-      "Q5": -51463
+      "Q1": 9298,
+      "Q2": 5069,
+      "Q3": 2529,
+      "Q4": -1441,
+      "Q5": -51557
      },
      "2038": {
-      "Q1": 10051,
-      "Q2": 5698,
-      "Q3": 2995,
-      "Q4": -1250,
-      "Q5": -53466
+      "Q1": 9765,
+      "Q2": 5389,
+      "Q3": 2739,
+      "Q4": -1424,
+      "Q5": -53564
      },
      "2039": {
-      "Q1": 10463,
-      "Q2": 5962,
-      "Q3": 3163,
-      "Q4": -1245,
-      "Q5": -55529
+      "Q1": 10166,
+      "Q2": 5642,
+      "Q3": 2899,
+      "Q4": -1425,
+      "Q5": -55631
      }
     }
    }
@@ -5497,8 +5497,8 @@
    "models/data/household/spm.csv.gz": "2282c395e2c6c2e4589197be39d16cebbfb23fedaaf7bef10b4bf8399c34b6c7",
    "models/data/household/units.csv.gz": "931a0fa064e18cc3eed9d294b9252b6dcf2beff89381a51cc1be2344eb4794e8",
    "models/data/inputs/incidence-keys.csv": "f5717675bf75bfd9483d11ac7d649d70a7ce3337fe4feaeffd0c216c729a29c8",
-   "models/data/inputs/incidence-phase-in.csv": "1b21b5cd19a2b36ee0acb10d734b2a00cf3770075bcade78e5065784a1f77a6f",
-   "models/data/inputs/incidence-rows.csv": "56a15319725035dc1b10d6057b022c6a4a4c7666882436f56b655d9453690c21",
+   "models/data/inputs/incidence-phase-in.csv": "8f0988b1dc6b8052ce929aa8477e442ce39f4c36861880d3fb27ee07e1b8fb7d",
+   "models/data/inputs/incidence-rows.csv": "1655697bd4095f2bb21d9acbe6d6cef5e275c801532c04ddccd0a21ec6908764",
    "models/data/inputs/scenarios.json": "60ff5a0c1eeae5f8ae167a4c45136fdbc769ca50074d8ced0c54083174d5d2c5",
    "models/tools/household/intervals.json": "87271d7926d5e16e6cde5571a790001bacfb7086d6e2d4f095a98d55d59ccdca",
    "models/tools/household/keys.csv": "9ed9d12f42b472bcbabe05bcbf6dec300c5a0a03229459a81f417f52f2f76fde",
@@ -5653,7 +5653,7 @@
      "value": -637885.0
     },
     "Q-EDU_net_Q1": {
-     "current": 9148,
+     "current": 8929,
      "drifted": true,
      "half90": 102.7835,
      "hi90": 9732.7835,
@@ -5663,7 +5663,7 @@
      "value": 9630.0
     },
     "Q-EDU_net_Q2": {
-     "current": 5106,
+     "current": 4869,
      "drifted": true,
      "half90": 86.2967,
      "hi90": 5644.2967,
@@ -5673,7 +5673,7 @@
      "value": 5558.0
     },
     "Q-EDU_net_Q3": {
-     "current": 2834,
+     "current": 2638,
      "drifted": true,
      "half90": 66.0663,
      "hi90": 3192.0663,
@@ -5683,7 +5683,7 @@
      "value": 3126.0
     },
     "Q-EDU_net_Q4": {
-     "current": -571,
+     "current": -704,
      "drifted": true,
      "half90": 57.0349,
      "hi90": -758.9651,
@@ -5693,7 +5693,7 @@
      "value": -816.0
     },
     "Q-EDU_net_Q5": {
-     "current": -46298,
+     "current": -46372,
      "drifted": true,
      "half90": 276.6255,
      "hi90": -47672.3745,
@@ -5703,7 +5703,7 @@
      "value": -47949.0
     },
     "Q-EDU_net_T1": {
-     "current": -594436,
+     "current": -594490,
      "drifted": true,
      "half90": 3529.6011,
      "hi90": -620744.3989,
@@ -5713,7 +5713,7 @@
      "value": -624274.0
     },
     "Q-H7_net_Q1": {
-     "current": 13951,
+     "current": 13731,
      "drifted": true,
      "half90": 151.9603,
      "hi90": 14991.9603,
@@ -5723,7 +5723,7 @@
      "value": 14840.0
     },
     "Q-H7_net_Q2": {
-     "current": 12436,
+     "current": 12199,
      "drifted": true,
      "half90": 195.74,
      "hi90": 13404.74,
@@ -5733,7 +5733,7 @@
      "value": 13209.0
     },
     "Q-H7_net_Q3": {
-     "current": 11562,
+     "current": 11366,
      "drifted": true,
      "half90": 190.1982,
      "hi90": 12260.1982,
@@ -5743,8 +5743,8 @@
      "value": 12070.0
     },
     "Q-H7_net_Q4": {
-     "current": 6952,
-     "drifted": true,
+     "current": 6819,
+     "drifted": false,
      "half90": 172.1762,
      "hi90": 7009.1762,
      "lo90": 6664.8238,
@@ -5753,7 +5753,7 @@
      "value": 6837.0
     },
     "Q-H7_net_Q5": {
-     "current": -60700,
+     "current": -60775,
      "drifted": true,
      "half90": 400.4171,
      "hi90": -61870.5829,
@@ -5763,7 +5763,7 @@
      "value": -62271.0
     },
     "Q-H7_net_T1": {
-     "current": -880866,
+     "current": -880919,
      "drifted": true,
      "half90": 5154.2121,
      "hi90": -905412.7879,
@@ -8060,89 +8060,89 @@
    "Q-EDU. Q with the EDU-9B education fund (as case mixed books it) in place of C19b and C20": {
     "legacy": {
      "Q1": {
-      "benefit": 9726,
+      "benefit": 9495,
       "cost": 1278,
-      "net": 8447,
-      "pct": 36.7
+      "net": 8217,
+      "pct": 35.7
      },
      "Q2": {
-      "benefit": 8366,
+      "benefit": 8118,
       "cost": 2442,
-      "net": 5925,
-      "pct": 9.9
+      "net": 5677,
+      "pct": 9.5
      },
      "Q3": {
-      "benefit": 6571,
+      "benefit": 6365,
       "cost": 3801,
-      "net": 2770,
-      "pct": 2.6
+      "net": 2565,
+      "pct": 2.4
      },
      "Q4": {
-      "benefit": 4916,
+      "benefit": 4776,
       "cost": 5772,
-      "net": -856,
-      "pct": -0.5
+      "net": -996,
+      "pct": -0.6
      },
      "Q5": {
-      "benefit": 3291,
+      "benefit": 3213,
       "cost": 50860,
-      "net": -47568,
-      "pct": -9.1
+      "net": -47647,
+      "pct": -9.2
      },
      "Q5x": {
-      "benefit": 3330,
+      "benefit": 3250,
       "cost": 20529,
-      "net": -17199,
+      "net": -17279,
       "pct": null
      },
      "T1": {
-      "benefit": 2565,
+      "benefit": 2509,
       "cost": 627152,
-      "net": -624587,
+      "net": -624643,
       "pct": -14.5
      }
     },
     "model": {
      "Q1": {
-      "benefit": 10314,
+      "benefit": 10095,
       "cost": 1166,
-      "net": 9148,
-      "pct": 32.4
+      "net": 8929,
+      "pct": 31.7
      },
      "Q2": {
-      "benefit": 7230,
+      "benefit": 6994,
       "cost": 2124,
-      "net": 5106,
-      "pct": 6.6
+      "net": 4869,
+      "pct": 6.3
      },
      "Q3": {
-      "benefit": 6194,
+      "benefit": 5998,
       "cost": 3360,
-      "net": 2834,
-      "pct": 2.2
+      "net": 2638,
+      "pct": 2.0
      },
      "Q4": {
-      "benefit": 4658,
+      "benefit": 4525,
       "cost": 5230,
-      "net": -571,
+      "net": -704,
       "pct": -0.3
      },
      "Q5": {
-      "benefit": 2896,
+      "benefit": 2821,
       "cost": 49194,
-      "net": -46298,
+      "net": -46372,
       "pct": -9.8
      },
      "Q5x": {
-      "benefit": 2916,
+      "benefit": 2840,
       "cost": 20364,
-      "net": -17448,
+      "net": -17524,
       "pct": null
      },
      "T1": {
-      "benefit": 2519,
+      "benefit": 2466,
       "cost": 596955,
-      "net": -594436,
+      "net": -594490,
       "pct": -37.8
      }
     }
@@ -8150,89 +8150,89 @@
    "Q-G. The package the gap books after stage G's settlement (step 7): Q-H7 without ICB (the 2 points folded into the health contribution), with HCU, HCUw, HCA, HS2 and EDUP replaced by the settlement's rows (HCUg, HCUwg, HCAg, HS2g, EDUPg, EDUP gross) and GX narrowed (GXg); with G24 B's sources booked (DEC-2026-11-28-01) in FY2030-39: the outside fix (OUTg) and the deduction limits (DEDg) from FY2037, the VAT gross (VATg) and its rebate under G30 (VATRg) from FY2035 (the AGI surtax starts in FY2040). since the December 1 household goals, D3's exemption (HXMg, S18) and the narrow C2 credit (H7cm, S19), every booked household line under the E standard (DEC-2026-12-01-09: SSF, LVc, LVb, HOU2, HOU2c, LTCs, PH3, IRSa, AI4a, CES, MR3, LKE, CROP, FEES, LAB10, HLT10, NSC10, CLI11) and the minimum wage as an estimate (MW, MWc; DEC-2026-12-01-13). D3 has no rows for defense or the $300 credit, which move only the gap": {
     "legacy": {
      "Q1": {
-      "benefit": 16072,
+      "benefit": 15707,
       "cost": 2338,
-      "net": 13733,
-      "pct": 59.7
+      "net": 13369,
+      "pct": 58.1
      },
      "Q2": {
-      "benefit": 20726,
+      "benefit": 20290,
       "cost": 7323,
-      "net": 13403,
-      "pct": 22.3
+      "net": 12967,
+      "pct": 21.6
      },
      "Q3": {
-      "benefit": 26104,
+      "benefit": 25709,
       "cost": 14824,
-      "net": 11281,
-      "pct": 10.7
+      "net": 10885,
+      "pct": 10.4
      },
      "Q4": {
-      "benefit": 29157,
+      "benefit": 28869,
       "cost": 24523,
-      "net": 4634,
-      "pct": 2.6
+      "net": 4346,
+      "pct": 2.4
      },
      "Q5": {
-      "benefit": 27466,
+      "benefit": 27306,
       "cost": 102715,
-      "net": -75249,
+      "net": -75409,
       "pct": -14.5
      },
      "Q5x": {
-      "benefit": 27529,
+      "benefit": 27365,
       "cost": 52654,
-      "net": -25126,
+      "net": -25289,
       "pct": null
      },
      "T1": {
-      "benefit": 26277,
+      "benefit": 26171,
       "cost": 1053862,
-      "net": -1027585,
+      "net": -1027690,
       "pct": -23.9
      }
     },
     "model": {
      "Q1": {
-      "benefit": 16914,
+      "benefit": 16561,
       "cost": 2186,
-      "net": 14728,
-      "pct": 52.2
+      "net": 14375,
+      "pct": 51.0
      },
      "Q2": {
-      "benefit": 19277,
+      "benefit": 18861,
       "cost": 6781,
-      "net": 12496,
-      "pct": 16.3
+      "net": 12081,
+      "pct": 15.7
      },
      "Q3": {
-      "benefit": 24136,
+      "benefit": 23762,
       "cost": 13866,
-      "net": 10269,
-      "pct": 7.9
+      "net": 9895,
+      "pct": 7.6
      },
      "Q4": {
-      "benefit": 26920,
+      "benefit": 26650,
       "cost": 22980,
-      "net": 3940,
-      "pct": 1.9
+      "net": 3670,
+      "pct": 1.8
      },
      "Q5": {
-      "benefit": 26542,
+      "benefit": 26389,
       "cost": 98628,
-      "net": -72086,
+      "net": -72239,
       "pct": -15.3
      },
      "Q5x": {
-      "benefit": 26790,
+      "benefit": 26633,
       "cost": 51022,
-      "net": -24232,
+      "net": -24389,
       "pct": null
      },
      "T1": {
-      "benefit": 21822,
+      "benefit": 21741,
       "cost": 1003133,
-      "net": -981311,
+      "net": -981392,
       "pct": -62.4
      }
     }
@@ -8240,89 +8240,89 @@
    "Q-H7. The package the gap books (case mixed): Q without C19b and C20, with the single plan as booked (its household rows on the corrected path, H7h, H7w, H7x and H7c; its long-term care title, H9; package E: HCU, the fold-in, HEC and HEX, the new streams HS1 to HS4; H1a is in Q), the education fund (EDUP, EDUB) and the indexed income contributions (ICH, ICB)": {
     "legacy": {
      "Q1": {
-      "benefit": 14616,
+      "benefit": 14385,
       "cost": 1554,
-      "net": 13062,
-      "pct": 56.8
+      "net": 12832,
+      "pct": 55.8
      },
      "Q2": {
-      "benefit": 19086,
+      "benefit": 18838,
       "cost": 5716,
-      "net": 13370,
-      "pct": 22.3
+      "net": 13122,
+      "pct": 21.9
      },
      "Q3": {
-      "benefit": 24902,
+      "benefit": 24697,
       "cost": 12196,
-      "net": 12706,
-      "pct": 12.1
+      "net": 12501,
+      "pct": 11.9
      },
      "Q4": {
-      "benefit": 28419,
+      "benefit": 28280,
       "cost": 20481,
-      "net": 7939,
-      "pct": 4.4
+      "net": 7799,
+      "pct": 4.3
      },
      "Q5": {
-      "benefit": 27686,
+      "benefit": 27607,
       "cost": 91359,
-      "net": -63673,
-      "pct": -12.2
+      "net": -63752,
+      "pct": -12.3
      },
      "Q5x": {
-      "benefit": 27608,
+      "benefit": 27529,
       "cost": 46098,
-      "net": -18490,
+      "net": -18570,
       "pct": null
      },
      "T1": {
-      "benefit": 29161,
+      "benefit": 29105,
       "cost": 951322,
-      "net": -922161,
+      "net": -922217,
       "pct": -21.4
      }
     },
     "model": {
      "Q1": {
-      "benefit": 15437,
+      "benefit": 15218,
       "cost": 1487,
-      "net": 13951,
-      "pct": 49.5
+      "net": 13731,
+      "pct": 48.7
      },
      "Q2": {
-      "benefit": 17762,
+      "benefit": 17526,
       "cost": 5327,
-      "net": 12436,
-      "pct": 16.2
+      "net": 12199,
+      "pct": 15.9
      },
      "Q3": {
-      "benefit": 23018,
+      "benefit": 22822,
       "cost": 11456,
-      "net": 11562,
-      "pct": 8.8
+      "net": 11366,
+      "pct": 8.7
      },
      "Q4": {
-      "benefit": 26231,
+      "benefit": 26098,
       "cost": 19279,
-      "net": 6952,
-      "pct": 3.4
+      "net": 6819,
+      "pct": 3.3
      },
      "Q5": {
-      "benefit": 26756,
+      "benefit": 26681,
       "cost": 87456,
-      "net": -60700,
+      "net": -60775,
       "pct": -12.9
      },
      "Q5x": {
-      "benefit": 26870,
+      "benefit": 26794,
       "cost": 44404,
-      "net": -17533,
+      "net": -17609,
       "pct": null
      },
      "T1": {
-      "benefit": 24582,
+      "benefit": 24528,
       "cost": 905448,
-      "net": -880866,
+      "net": -880919,
       "pct": -56.0
      }
     }
