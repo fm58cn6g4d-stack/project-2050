@@ -96,7 +96,7 @@ Budget choice 3 (DEC-2026-11-08-05, `ASM-BILL-WINDOW`): plan totals and the D4 t
 | R1 | 14 | FY2029-2038 | 3435 | 3059 | MOV-29 |
 | R2 | 36 | FY2030-2039 | 4373 | 5263 | none |
 | R3 | 5 | FY2031-2040 | 591 | 431 | none |
-| FLOOR | 30 | FY2029-2038, FY2030-2039 | 15319 | 42026 | none |
+| FLOOR | 30 | FY2029-2038, FY2030-2039 | 15315 | 42011 | none |
 | APPROPS | 18 | FY2029-2038, FY2030-2039, FY2031-2040 | 524 | 804 | none |
 
 The reconciliation bills, row by row. The Byrd rule bars a reconciliation bill from adding to the deficit in any single year after its window; the test is year by year, so the last column, the sum of the ten years after the window, only shows where to look. It counts the bill's spending rows alone (its revenue is not assigned to it in the ledger, so a bill's net effect in those years is not yet known):
@@ -140,7 +140,7 @@ The reconciliation bills, row by row. The Byrd rule bars a reconciliation bill f
 | EDU-4 | R2 | FY2030-2039 | 30.0 | 45.2 |
 | EDU-5 | R2 | FY2030-2039 | 200.0 | 275.9 |
 | EDU-7 | R2 | FY2030-2039 | -40.0 | -57.8 |
-| FAM-2 | R2 | FY2030-2039 | 1149.0 | 2589.1 |
+| FAM-2 | R2 | FY2030-2039 | 1149.0 | 2589.2 |
 | FAM-3 | R2 | FY2030-2039 | 0.0 | 0.0 |
 | HLT-2 | R2 | FY2030-2039 | 399.0 | 0.0 |
 | HOU-1 | R2 | FY2030-2039 | 688.0 | 918.6 |

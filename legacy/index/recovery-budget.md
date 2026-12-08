@@ -6,17 +6,17 @@
 
 | Case | Debt/GDP 2039 | Debt/GDP 2056 | Deficit/GDP 2056 | Stable debt ratio 2045–56? | Broad-income rate needed, total points |
 | --- | ---: | ---: | ---: | --- | ---: |
-| mixed | 110.6% | 95.4% | 2.37% | True | 0.00 |
+| mixed | 110.6% | 95.3% | 2.37% | True | 0.00 |
 | mixed_before_settlement | 122.0% | 148.3% | 7.03% | False | — |
-| larger_payroll | 111.9% | 100.7% | 2.79% | True | 0.00 |
-| mixed_downside | 115.4% | 110.2% | 3.52% | True | 0.00 |
-| mixed_all_debt_rate_plus1 | 117.9% | 122.4% | 4.55% | False | 1.02 |
-| mixed_no_macro_translation | 110.5% | 94.4% | 2.26% | True | — |
+| larger_payroll | 111.8% | 100.6% | 2.78% | True | 0.00 |
+| mixed_downside | 115.3% | 110.2% | 3.52% | True | 0.00 |
+| mixed_all_debt_rate_plus1 | 117.9% | 122.3% | 4.55% | False | 1.02 |
+| mixed_no_macro_translation | 110.5% | 94.3% | 2.26% | True | — |
 | mixed_leave_admin_high | 110.7% | 95.6% | 2.36% | True | — |
 | mixed_ssa_medicare_all_hi | 110.6% | 95.4% | 2.37% | True | — |
-| mixed_ssa_medicare_all_smi | 110.6% | 95.4% | 2.37% | True | — |
-| mixed_reserve_corridor | 110.6% | 95.4% | 2.37% | True | — |
-| mixed_corridor_downside | 115.4% | 110.2% | 3.52% | True | — |
+| mixed_ssa_medicare_all_smi | 110.6% | 95.3% | 2.37% | True | — |
+| mixed_reserve_corridor | 110.6% | 95.3% | 2.37% | True | — |
+| mixed_corridor_downside | 115.3% | 110.2% | 3.52% | True | — |
 | mixed_legacy_education_floor | 110.7% | 95.5% | 2.38% | True | — |
 | mixed_larger_credit | 126.4% | 152.8% | 7.15% | False | — |
 
@@ -37,10 +37,10 @@ The last column is the total broad-tier rate required under this static tax-yiel
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2029 | 6261 | 7015 | 6462 | 8640 | 1346 | 2178 | 107.6% |
 | 2030 | 6534 | 7364 | 7381 | 9548 | 1456 | 2167 | 109.3% |
-| 2035 | 7898 | 8732 | 12758 | 14549 | 1900 | 1792 | 110.0% |
-| 2039 | 9294 | 10409 | 15832 | 17879 | 2240 | 2047 | 110.6% |
-| 2045 | 11831 | 13205 | 20437 | 22311 | 2734 | 1874 | 106.1% |
-| 2056 | 17910 | 20097 | 30933 | 33202 | 3644 | 2270 | 95.4% |
+| 2035 | 7898 | 8732 | 12758 | 14549 | 1900 | 1791 | 110.0% |
+| 2039 | 9294 | 10409 | 15832 | 17878 | 2239 | 2046 | 110.6% |
+| 2045 | 11831 | 13205 | 20437 | 22309 | 2733 | 1872 | 106.0% |
+| 2056 | 17910 | 20097 | 30933 | 33199 | 3643 | 2266 | 95.3% |
 
 Totals above are $B, not $T. The audit CSV exposes every increment and matched gross-up. Internal fund grants do not appear as new external resources.
 

@@ -47,7 +47,7 @@ Central case, by year. Care and building workers are calendar years; agency staf
 | Kinds of office with three or more major changes | 2 | 6 | 3 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | Wind and solar to connect, GW (record 36) |  | 68 | 71 | 75 | 77 | 77 | 79 | 81 | 83 | 82 | 81 | 81 |
 | New claim on workers and materials (% of potential output) | 0.1 | 0.8 | 0.9 | 1.1 | 1.1 | 1.2 | 1.2 | 1.4 | 1.5 | 1.5 | 1.5 | 1.4 |
-| Push on demand (% of potential output) | 0.8 | 1.8 | 1.2 | 1.6 | 1.6 | 1.4 | 1.5 | 2.2 | 1.9 | 1.9 | 1.8 | 1.5 |
+| Push on demand (% of potential output) | 0.8 | 1.8 | 1.2 | 1.6 | 1.6 | 1.4 | 1.5 | 2.2 | 1.9 | 1.9 | 1.8 | 1.4 |
 | Economy-wide flag | raised | low | low | low | low | low | low | low | low | low | low | low |
 <!-- generated:calendar:end -->
 

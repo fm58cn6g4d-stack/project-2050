@@ -61,21 +61,21 @@ Delaying C19b/C20 to a three-year 2033–35 phase-in forgoes $0.360T; these rece
 
 | Case | GF primary 2030–39 ($T) | Extra net receipts needed at maturity (% GDP) | FY2040 GF gap ($B) | Total debt/GDP 2056 | FY2056 extra primary adjustment for flat debt/GDP |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Education reference | 2.058 | 1.228% | 506.8 | 172.9% | 3.68% GDP |
-| Recovery: delay C19b/C20 | 2.417 | 1.228% | 506.8 | 173.9% | 3.69% GDP |
-| Recovery downside | 3.657 | 1.531% | 662.1 | 182.4% | 4.05% GDP |
-| Recovery plus housing/service space | 2.919 | 1.409% | 609.2 | 178.5% | 3.90% GDP |
-| Recovery plus housing/service space downside | 4.159 | 1.712% | 764.6 | 187.0% | 4.26% GDP |
-| Replace C19b/C20 plus housing/service space downside | 4.632 | 1.880% | 848.6 | 191.0% | 4.45% GDP |
+| Education reference | 2.054 | 1.226% | 505.7 | 172.8% | 3.68% GDP |
+| Recovery: delay C19b/C20 | 2.413 | 1.226% | 505.7 | 173.9% | 3.68% GDP |
+| Recovery downside | 3.653 | 1.529% | 661.0 | 182.4% | 4.04% GDP |
+| Recovery plus housing/service space | 2.915 | 1.407% | 608.2 | 178.4% | 3.90% GDP |
+| Recovery plus housing/service space downside | 4.155 | 1.710% | 763.5 | 186.9% | 4.26% GDP |
+| Replace C19b/C20 plus housing/service space downside | 4.628 | 1.878% | 847.5 | 191.0% | 4.45% GDP |
 
 | Case | Additional net resources phased 2035–44 (% GDP at maturity) | Debt/GDP 2056 after illustrative adjustment |
 | --- | ---: | ---: |
 | Education reference | 3.25% | 112.0% |
-| Recovery: delay C19b/C20 | 3.26% | 112.9% |
+| Recovery: delay C19b/C20 | 3.25% | 112.9% |
 | Recovery downside | 3.57% | 115.5% |
 | Recovery plus housing/service space | 3.44% | 114.0% |
 | Recovery plus housing/service space downside | 3.76% | 116.5% |
-| Replace C19b/C20 plus housing/service space downside | 3.94% | 117.3% |
+| Replace C19b/C20 plus housing/service space downside | 3.93% | 117.3% |
 
 The second table solves for nonincreasing debt/GDP in every year 2045–56, with additional net resources phased 2035–44. These are financing requirements after any offsets and protection, not tax rates or scored receipts; SS/HI reforms are not added again. No behavior, inflation or implementation forecast is implied.
 

@@ -1298,11 +1298,11 @@
   "rail": "FLOOR",
   "rail_name": "Regular order (needs majority cloture)",
   "channel": "General fund",
-  "cost_lo": -0.021,
-  "cost_mid": 0.212,
-  "cost_hi": 0.487,
+  "cost_lo": -0.022,
+  "cost_mid": 0.208,
+  "cost_hi": 0.481,
   "own_revenue": 0,
-  "net_mid": 0.212,
+  "net_mid": 0.208,
   "basis": "estimate",
   "basis_note": "Immigration booking (dossiers/immigration/6-cost.md part 6; milestone review step 5; DEC-2026-11-12-07, -12 and Espen's November 12 answers): re-derived from the dossier's path (models/tools/immigration_booking.py), replacing the legacy S.744 pattern (-0.14T, which did not transfer). Spending only, as components on the fiscal-year path: status 0.0662T; table 0.0865T (taking the ledger's rounding); legal -0.0400T; asylum-courts 0.0432T; enforcement 0.0136T; uscis 0.0098T; care-streams 0.0300T (the care visa at 75,000, DEC-2026-12-04-16, and the early-educator stream, DEC-2026-12-05-23); filing-window 0.0027T (memo 8 A1-A4, DEC-2026-12-05-28). I1 A (DEC-2026-11-25-27): the status component scales CBO's on-budget figure for H.R. 6 (EV-IMM-669), and Social Security's off-budget gain is booked in its own place, IMM-1-SS in funds-ss-provisions.csv (DEC-2026-11-25-28). Revenue effects are their own base-revenue rows (IMM-EV, E-Verify's on-budget revenue under JCT's convention; IF1T, the H-1B fee's 25% income-tax offset). Project arithmetic bounded by CBO's 2013 and 2021 scores; not a score. CRT-5's court structure is democratic renewal's and stays unscored (ledger-conflicts.csv)",
   "floor_days": 12,
@@ -1315,9 +1315,9 @@
   "own_rev_hi": 0,
   "own_rev_channel": "",
   "gf_rule": "all",
-  "gf_lo": -0.021,
-  "gf_mid": 0.212,
-  "gf_hi": 0.487
+  "gf_lo": -0.022,
+  "gf_mid": 0.208,
+  "gf_hi": 0.481
  },
  {
   "id": "AI-1",

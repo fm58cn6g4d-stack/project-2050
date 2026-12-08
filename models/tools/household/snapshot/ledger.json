@@ -174,7 +174,7 @@
    "id": "COM-1"
   },
   {
-   "cost_mid": 0.212,
+   "cost_mid": 0.208,
    "id": "IMM-1"
   },
   {
@@ -859,7 +859,7 @@
   "dynamic_lo": -1.32,
   "dynamic_mid": -0.37,
   "dynamic_optimistic": 0.94,
-  "gap_after_accepted": 2.22,
-  "gap_mid": 6.73
+  "gap_after_accepted": 2.21,
+  "gap_mid": 6.72
  }
 }

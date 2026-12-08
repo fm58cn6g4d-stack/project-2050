@@ -22,9 +22,9 @@ class RecoveryTests(unittest.TestCase):
         t=self.r['totals_2030_39_tn']
         # 1.23 until care parts B-D were booked: FAM-2 on the decided path is $1.484T, not the legacy $0.6T;
         # 2.114 until stage 2 batch 3b's dates (FAM-2 $1.255T: places grow to every child in 2037-38)
-        self.assertAlmostEqual(t['old_agenda_transfer_bn'],1.885,places=5)
+        self.assertAlmostEqual(t['old_agenda_transfer_bn'],1.779001,places=5)   # 1.885 before R07-R17 stage 2 batch 9 (FAM-2 10% leaner from FY2034, P4 row 12)
         self.assertAlmostEqual(t['current_law_absorbed_bn'],.77)
-        self.assertAlmostEqual(t['new_benefits_bn'],t['fund_outlays_bn']-2.655,places=5)   # -2 until the care booking
+        self.assertAlmostEqual(t['new_benefits_bn'],t['fund_outlays_bn']-2.549001,places=5)   # -2.655 before R07-R17 stage 2 batch 9; -2 until the care booking
         # .59-.62 until the care booking: the aggregate's legacy care curve ($0.79T) ran $0.19T above legacy FAM-2
         # ($0.60T), and that excess counted as new benefits; care is now FAM-2's booked path on both sides
         self.assertGreater(t['new_benefits_bn'],.40)
@@ -53,7 +53,7 @@ class RecoveryTests(unittest.TestCase):
         # mixed 1.4 case runs dry in 2035. That is the fund-solvency effect 6bcd-cost.md part 5 reports for the
         # settlement to cover with the fund's rate (or by booking part C on the general fund); reported, not tuned away
         # 2036 since R07-R17 stage 2 batch 5 front-loaded the facilities fund (the bridge pays FY2030's $5B); 2035 before it
-        self.assertEqual(c['mixed_1.4_GF30']['first_negative_reserve'],2036)
+        self.assertEqual(c['mixed_1.4_GF30']['first_negative_reserve'],2037)   # 2036 before R07-R17 stage 2 batch 9 (the trimmed fund lasts a year longer)
         self.assertFalse(c['mixed_1.4_GF30_low_payroll_high_cost']['nondeclining_terminal_ratio'])
     def test_care_state_cost_is_not_free(self):
         rows={r['year']:r for r in self.r['education_cases']['mixed_1.4_GF30_care_floor80']['rows']}

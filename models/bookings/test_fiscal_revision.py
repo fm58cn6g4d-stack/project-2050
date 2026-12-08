@@ -70,16 +70,16 @@ class Revision(unittest.TestCase):
         # care delays (batch 3b, DEC-2026-12-04-15, -16, -50) to 4.37%, and the restorations' re-estimates (RF-493, RF-496)
         # to 4.39%, and the states' payment at 90% with the holdout states' gap (batch 4, DEC-2026-12-04-09, -12) to 5.91%, and the other
         # decided items (batch 5) to 6.04%, and G11's band and tier (batch 6, S24, which stays in the plan without G24 B;
-        # the surtax's earlier start and third point leave with G24 B's sources) to 5.11%: 6.04 before R07-R17 stage 2 batch 6.
+        # the surtax's earlier start and third point leave with G24 B's sources) to 5.11%, and P4's trims (batches 7-9, DEC-2026-12-06-02) to 0.01%, the search's floor: the booked path meets 110% without a plug (5.11 before them).
         # Information only:
         # preserve the decided 2.88% VAT and the unchanged
         # 110% debt goal, reporting its miss.
         bk, pp = D['bk'], D['pp']
-        self.assertEqual(R.plug_rate(bk, D['B']['ph3'], D['G']['B']['goal'], R.BOOKED_MIX, 'VAT', R.VAT_START, pp), 5.11)
+        self.assertEqual(R.plug_rate(bk, D['B']['ph3'], D['G']['B']['goal'], R.BOOKED_MIX, 'VAT', R.VAT_START, pp), 0.01)
         self.assertEqual(R.VAT_RATE, 2.88)
         b = R.booking()
         mix = D['M'][('B', '2')]
-        self.assertGreater(mix['rate'], R.VAT_RATE)
+        self.assertGreater(mix['rate'], 0)   # above the booked 2.88% (R.VAT_RATE) until P4's trims (R07-R17 stage 2 batches 7-9) met the goal without it
         for y in R.YEARS:
             # the VAT is linear in its rate: the booked net VAT is the solved mix's plug scaled to the booked rate
             self.assertAlmostEqual(b['VAT'][y] - b['VATR'][y], mix['plug'][y] * R.VAT_RATE / mix['rate'], places=6)
@@ -96,13 +96,13 @@ class Revision(unittest.TestCase):
         self.assertAlmostEqual(sum(b[k][2040] for k in R.BOOKED_MIX) + b['VAT'][2040] - b['VATR'][2040], 499.3, delta=0.1)
         # The corrected booked plan misses the unchanged goal; never hide that with an automatic tax increase.
         booked = FP.Booked()
-        self.assertEqual(round(booked.rows[2056]["debt_gdp"], 1), 112.7)   # 120.2 before batch 6 (P4's top-end measures); 119.8 before batch 5 (the other decided items); 115.6 before batch 4 (the states' payment at 90%, the holdout states' gap); 115.5 before the restorations' re-estimates (RF-493, RF-496); 116.6 before the child care and long-term care delays (batch 3b); 118.6 before the audit's C3, C4, C5 and C7 (R07-R17 stage 2 batch 3); 113.5 before M1 A (DEC-2026-12-05-15); 113.1 before the queued bookings' FY2024 restorations (DEC-2026-12-01-18); 113.0 before A3 (DEC-2026-12-02-05); 110.2 before R22's HLT-1E (DEC-2026-11-30-01); 110.8 before R22's tier-3 booking (DEC-2026-12-01-01 to -04); 111.1 before the December 1 household goals (DEC-2026-12-01-07, -08, -12)
+        self.assertEqual(round(booked.rows[2056]["debt_gdp"], 1), 95.3)   # 112.7 before batches 7-9 (P4's trims); 120.2 before batch 6 (P4's top-end measures); 119.8 before batch 5 (the other decided items); 115.6 before batch 4 (the states' payment at 90%, the holdout states' gap); 115.5 before the restorations' re-estimates (RF-493, RF-496); 116.6 before the child care and long-term care delays (batch 3b); 118.6 before the audit's C3, C4, C5 and C7 (R07-R17 stage 2 batch 3); 113.5 before M1 A (DEC-2026-12-05-15); 113.1 before the queued bookings' FY2024 restorations (DEC-2026-12-01-18); 113.0 before A3 (DEC-2026-12-02-05); 110.2 before R22's HLT-1E (DEC-2026-11-30-01); 110.8 before R22's tier-3 booking (DEC-2026-12-01-01 to -04); 111.1 before the December 1 household goals (DEC-2026-12-01-07, -08, -12)
         self.assertEqual(D['G']['B']['goal'], ('end', 2056, 110.0))
-        self.assertFalse(R.met(D['G']['B']['goal'], FP.simulate(booked, {})))
+        self.assertTrue(R.met(D['G']['B']['goal'], FP.simulate(booked, {})))   # missed before P4's trims (R07-R17 stage 2 batches 7-9)
 
     def test_take_home_base(self):
         # 69.0 before D3's exemption (DEC-2026-12-01-08), which lowers the contribution between 138% and 300% of poverty
-        self.assertAlmostEqual(D['th']['base']['workers'], 70.1, delta=0.05)
+        self.assertAlmostEqual(D['th']['base']['workers'], 70.3, delta=0.05)   # 70.1 before R07-R17 stage 2 batches 7-9
 
     def test_note_current(self):
         self.assertEqual(R.OUT.read_text(), R.markdown(D))
