@@ -17,14 +17,14 @@ Role: every risk to the plan in one table, sized against the debt goal, with its
 
 | ID | Risk | FY2040 cost, $B | FY2040 debt, points | FY2056 debt, points | Sized from | Backup | Standing |
 | --- | --- | ---: | ---: | ---: | --- | --- | --- |
-| RSK-03 | The states' payment into the health plan and long-term care is struck down | +683 | +8.1 | +32.3 | the scenario app | None decided: the general fund pays by default (G27 A); the fallbacks (the base rate, a smaller plan, long-term care back in Medicaid, cuts to other grants) are named in states-payment-recheck.md part 4, and the opt-in redesign (DEC-2026-12-04-09) lowers the chance of a ruling | named only |
-| RSK-07 | Interest rates run one point above CBO's path from FY2035 | +506 | +3.6 | +20.5 | the scenario app | The rate-shock watch: a projection, then a plan to Congress (5-budget-process.md 3.5) | named only |
-| RSK-04 | Revenue yields fall short together: the wage stack at the working elasticity and pre-2025 scores 10% low | +279 | +5.3 | +14.7 | the source's figures | None | none |
-| RSK-13 | Long-term care use runs at Urban's estimate, above the booked cost (DEC-2026-12-05-18) | +330 | +3.8 | +14.5 | the source's figures | A contingent step on G20 B's revenue ladder, named in the financing act and off unless measured debt runs above the checkpoints (DEC-2026-12-05-11, -14); which step is chosen in stage 2 (DEC-2026-12-05-18) | named only |
+| RSK-03 | The states' payment into the health plan and long-term care is struck down | +683 | +8.1 | +32.3 | the scenario app | None decided: the general fund pays by default (G27 A); the fallbacks (the base rate, a smaller plan, long-term care back in Medicaid, cuts to other grants) are named in states-payment-recheck.md part 4, and the opt-in redesign (DEC-2026-12-04-09) lowers the chance of a ruling; return-plan items: the reserve trims (DEC-2026-12-08-03), the first items a President's return plan under G20 B must consider if measured debt runs above the path; a plan Congress votes on, not a switch | named only |
+| RSK-07 | Interest rates run one point above CBO's path from FY2035 | +506 | +3.6 | +20.5 | the scenario app | The rate-shock watch: a projection, then a plan to Congress (5-budget-process.md 3.5); return-plan items: the reserve trims (DEC-2026-12-08-03), the first items a President's return plan under G20 B must consider if measured debt runs above the path; a plan Congress votes on, not a switch | named only |
+| RSK-04 | Revenue yields fall short together: the wage stack at the working elasticity and pre-2025 scores 10% low | +279 | +5.3 | +14.7 | the source's figures | Return-plan items: the reserve trims (DEC-2026-12-08-03), the first items a President's return plan under G20 B must consider if measured debt runs above the path; a plan Congress votes on, not a switch | named only |
+| RSK-13 | Long-term care use runs at Urban's estimate, above the booked cost (DEC-2026-12-05-18) | +330 | +3.8 | +14.5 | the source's figures | Return-plan items: the reserve trims (DEC-2026-12-08-03), the first items a President's return plan under G20 B must consider if measured debt runs above the path; a plan Congress votes on, not a switch. No revenue step is held in reserve: every step on G20 B's ladder is booked (DEC-2026-12-05-11, -14; settles DEC-2026-12-05-18's step left to stage 2) | named only |
 | RSK-01 | Health's budget cap (D2) misses: the national health budget's savings never arrive. From R07-R17 stage 2 batch 8 the plan pays hospitals 1.10 and physicians 1.025 times Medicare (DEC-2026-12-06-02, P4 rows 17 and 17h), so D2's growth cap runs from a lower level and is harder to achieve (memo R07-R17-P4, part 5 point 1) | +243 | +1.1 | +9.5 | the scenario app | The base rate steps up, by about 1.1 points to cover FY2040 (G13) | in the law |
-| RSK-05 | Employers pass on only half of their health savings as pay | +127 | +1.6 | +6.8 | the scenario app | None | none |
-| RSK-06 | The VAT (S15), its rebate (S16) and its price step (S20, S21) are never enacted | +153 | +1.6 | +6.5 | the scenario app | The base rate rises to about 4.5% (memo G23) | named only |
-| RSK-08 | Defense grows with the economy after FY2036 instead of keeping pace with prices (the decided path, on which what defense buys shrinks about 1% a year: DEC-2026-12-05-17) | +42 | +0.2 | +6.2 | booked lines | A contingent step on G20 B's revenue ladder, named in the financing act and off unless measured debt runs above the checkpoints (DEC-2026-12-05-11, -14); which step is chosen in stage 2 (DEC-2026-12-05-17) | named only |
+| RSK-05 | Employers pass on only half of their health savings as pay | +127 | +1.6 | +6.8 | the scenario app | Return-plan items: the reserve trims (DEC-2026-12-08-03), the first items a President's return plan under G20 B must consider if measured debt runs above the path; a plan Congress votes on, not a switch | named only |
+| RSK-06 | The VAT (S15), its rebate (S16) and its price step (S20, S21) are never enacted | +153 | +1.6 | +6.5 | the scenario app | The base rate rises to about 4.5% (memo G23); return-plan items: the reserve trims (DEC-2026-12-08-03), the first items a President's return plan under G20 B must consider if measured debt runs above the path; a plan Congress votes on, not a switch | named only |
+| RSK-08 | Defense grows with the economy after FY2036 instead of keeping pace with prices (the decided path, on which what defense buys shrinks about 1% a year: DEC-2026-12-05-17) | +42 | +0.2 | +6.2 | booked lines | Return-plan items: the reserve trims (DEC-2026-12-08-03), the first items a President's return plan under G20 B must consider if measured debt runs above the path; a plan Congress votes on, not a switch. No revenue step is held in reserve: every step on G20 B's ladder is booked (DEC-2026-12-05-11, -14; settles DEC-2026-12-05-17's step left to stage 2) | named only |
 | RSK-02 | The wealth tax (HS2) is struck down | +102 | +2.1 | +5.6 | the source's figures | A deferral charge, then a surcharge, then the base rate (G13) | in the law |
 | RSK-09 | Too few care, health and construction workers in 2029-36 | not sized | not sized | not sized | not sized | Later starts | not yet written |
 | RSK-10 | The plan's own demand for workers and goods pushes up wages and prices in 2029-36 | not sized | not sized | not sized | not sized | A deferral list: starts that can slip a year with the least harm, ranked ahead of time | not yet written |
@@ -41,12 +41,10 @@ A risk with no backup is listed under "nowhere: no backup", with where its cost 
 
 | Lands on | Risks | Their FY2056 debt, points, before any backup |
 | --- | --- | --- |
+| a later Congress | RSK-04 (+14.7), RSK-05 (+6.8), RSK-07 (+20.5), RSK-08 (+6.2), RSK-13 (+14.5) | +62.6 for the sized rows |
 | base rate | RSK-01 (+9.5), RSK-02 (+5.6), RSK-06 (+6.5) | +21.6 for the sized rows |
-| G20 B's revenue ladder | RSK-08 (+6.2), RSK-13 (+14.5) | +20.6 for the sized rows |
 | general fund | RSK-03 (+32.3), RSK-12 (not sized) | +32.3 for the sized rows |
 | later starts | RSK-09 (not sized), RSK-10 (not sized) | not sized |
-| nowhere: no backup | RSK-04 (+14.7), RSK-05 (+6.8; cost falls on general fund, Social Security and A2 at once) | +21.5 for the sized rows |
-| a later Congress | RSK-07 (+20.5) | +20.5 for the sized rows |
 | households or revenue, row by row | RSK-11 (not sized) | not sized |
 
 ## Risks that fail together
@@ -91,7 +89,7 @@ Rows that share a cause. The sum is the sized rows added up; it leaves out any i
 - **For households:** None directly; a replacement source would reach households.
 - **Fails together with:** none named.
 - **Early sign:** A state files suit, or a court rules on the payment or its offset.
-- **Backup plan:** None decided: the general fund pays by default (G27 A); the fallbacks (the base rate, a smaller plan, long-term care back in Medicaid, cuts to other grants) are named in states-payment-recheck.md part 4, and the opt-in redesign (DEC-2026-12-04-09) lowers the chance of a ruling. **Standing:** named only. **Lands on:** general fund.
+- **Backup plan:** None decided: the general fund pays by default (G27 A); the fallbacks (the base rate, a smaller plan, long-term care back in Medicaid, cuts to other grants) are named in states-payment-recheck.md part 4, and the opt-in redesign (DEC-2026-12-04-09) lowers the chance of a ruling; return-plan items: the reserve trims (DEC-2026-12-08-03), the first items a President's return plan under G20 B must consider if measured debt runs above the path; a plan Congress votes on, not a switch. **Standing:** named only. **Lands on:** general fund.
 - **Scenario-app case:** `states`.
 - **Home:** `dossiers/care/8-change-our-minds.md`.
 
@@ -103,7 +101,7 @@ Rows that share a cause. The sum is the sized rows added up; it leaves out any i
 - **For households:** None unless a replacement source is chosen.
 - **Fails together with:** none named.
 - **Early sign:** Receipts by source against the scores, in the Monthly Treasury Statement.
-- **Backup plan:** None. **Standing:** none.
+- **Backup plan:** Return-plan items: the reserve trims (DEC-2026-12-08-03), the first items a President's return plan under G20 B must consider if measured debt runs above the path; a plan Congress votes on, not a switch. **Standing:** named only. **Lands on:** a later Congress.
 - **Home:** `dossiers/foundations/fair-financing/2-settlement.md`.
 
 ### RSK-05. Employers pass on only half of their health savings as pay
@@ -114,7 +112,7 @@ Rows that share a cause. The sum is the sized rows added up; it leaves out any i
 - **For households:** A2's nearest published view falls from 82.2% to 79.6%; A2 itself at half pass-through is not yet produced (small fix 7).
 - **Fails together with:** none named.
 - **Early sign:** Wages against benefit costs in the BLS Employment Cost Index as groups join the plan.
-- **Backup plan:** None. **Standing:** none. **Cost falls on:** general fund, Social Security and A2 at once.
+- **Backup plan:** Return-plan items: the reserve trims (DEC-2026-12-08-03), the first items a President's return plan under G20 B must consider if measured debt runs above the path; a plan Congress votes on, not a switch. **Standing:** named only. **Lands on:** a later Congress.
 - **Scenario-app case:** `passthrough`.
 - **Home:** `dossiers/foundations/fair-financing/notes/take-home-views.md`.
 
@@ -126,7 +124,7 @@ Rows that share a cause. The sum is the sized rows added up; it leaves out any i
 - **For households:** The written fallback raises the base rate to about 4.5%, which cuts A2; without the VAT, A2 loses its VAT item (a gain).
 - **Fails together with:** none named.
 - **Early sign:** The financing act as passed.
-- **Backup plan:** The base rate rises to about 4.5% (memo G23). **Standing:** named only. **Lands on:** base rate.
+- **Backup plan:** The base rate rises to about 4.5% (memo G23); return-plan items: the reserve trims (DEC-2026-12-08-03), the first items a President's return plan under G20 B must consider if measured debt runs above the path; a plan Congress votes on, not a switch. **Standing:** named only. **Lands on:** base rate.
 - **Scenario-app case:** `vat`.
 - **Home:** `dossiers/foundations/fair-financing/2-settlement.md`.
 
@@ -138,7 +136,7 @@ Rows that share a cause. The sum is the sized rows added up; it leaves out any i
 - **For households:** None directly.
 - **Fails together with:** RSK-10, RSK-12.
 - **Early sign:** The 10-year Treasury yield against CBO's projection.
-- **Backup plan:** The rate-shock watch: a projection, then a plan to Congress (5-budget-process.md 3.5). **Standing:** named only. **Lands on:** a later Congress.
+- **Backup plan:** The rate-shock watch: a projection, then a plan to Congress (5-budget-process.md 3.5); return-plan items: the reserve trims (DEC-2026-12-08-03), the first items a President's return plan under G20 B must consider if measured debt runs above the path; a plan Congress votes on, not a switch. **Standing:** named only. **Lands on:** a later Congress.
 - **Scenario-app case:** `rates`.
 - **Home:** `dossiers/foundations/fair-financing/notes/debt-gap-results.md`.
 
@@ -150,7 +148,7 @@ Rows that share a cause. The sum is the sized rows added up; it leaves out any i
 - **For households:** None.
 - **Fails together with:** none named.
 - **Early sign:** Defense appropriations against the booked path.
-- **Backup plan:** A contingent step on G20 B's revenue ladder, named in the financing act and off unless measured debt runs above the checkpoints (DEC-2026-12-05-11, -14); which step is chosen in stage 2 (DEC-2026-12-05-17). **Standing:** named only. **Lands on:** G20 B's revenue ladder.
+- **Backup plan:** Return-plan items: the reserve trims (DEC-2026-12-08-03), the first items a President's return plan under G20 B must consider if measured debt runs above the path; a plan Congress votes on, not a switch. No revenue step is held in reserve: every step on G20 B's ladder is booked (DEC-2026-12-05-11, -14; settles DEC-2026-12-05-17's step left to stage 2). **Standing:** named only. **Lands on:** a later Congress.
 - **Home:** `dossiers/foundations/fair-financing/2-settlement.md`.
 
 ### RSK-09. Too few care, health and construction workers in 2029-36
@@ -202,10 +200,10 @@ Rows that share a cause. The sum is the sized rows added up; it leaves out any i
 - **Kind:** cost.
 - **What rests on it:** HLT-9; the debt goal.
 - **Size on the whole budget:** +$330B in FY2040; debt +3.8 points in FY2040 and +14.5 points in FY2056 (to about 109.8% of GDP). Source: The estimation-bias audit, M4 (Urban's estimate, about +$330B in FY2040; an upper reading now that everyone is served from 2039, DEC-2026-12-04-16).
-- **For households:** None unless the backup step is a tax.
+- **For households:** None directly; the reserve trims, if a return plan uses them, reach the households in the programs trimmed.
 - **Fails together with:** none named.
 - **Early sign:** Enrollment in the benefit's first two years above the booked path (DEC-2026-12-05-18's review trigger).
-- **Backup plan:** A contingent step on G20 B's revenue ladder, named in the financing act and off unless measured debt runs above the checkpoints (DEC-2026-12-05-11, -14); which step is chosen in stage 2 (DEC-2026-12-05-18). **Standing:** named only. **Lands on:** G20 B's revenue ladder.
+- **Backup plan:** Return-plan items: the reserve trims (DEC-2026-12-08-03), the first items a President's return plan under G20 B must consider if measured debt runs above the path; a plan Congress votes on, not a switch. No revenue step is held in reserve: every step on G20 B's ladder is booked (DEC-2026-12-05-11, -14; settles DEC-2026-12-05-18's step left to stage 2). **Standing:** named only. **Lands on:** a later Congress.
 - **Home:** `dossiers/care/4bcd-specification.md`.
 
 ## What A2 rests on
