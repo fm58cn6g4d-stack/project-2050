@@ -67,6 +67,18 @@ REVISION_D3 = {   # source: (D3 row, side, key, label)
 
 
 assert tuple(v[0] for v in REVISION_D3.values()) == ('OUTg', 'DEDg', 'VATg', 'VATRg')   # fiscal_revision.REVISION_D3_ROWS
+# C5's price step (S20) on its recipients' keys (Codex on #649): D3 counts the VAT gross on consumption (VATg), so the
+# indexed benefits that rise with its prices are counted beside it, as take_home_vat.py's reading (a) does for Social
+# Security and SSI. Shares are S20's account placement (policy-accounts.csv); federal and military retirement and
+# veterans' compensation (16.7%) have no key of their own and ride on the Social Security key, a proxy; the EITC and
+# the child credit ride on the child credit's key.
+VATP_D3 = (   # (D3 row, key, share of S20, label)
+    ('VATPs', 'ss_benefit', 0.921366, "The VAT's price step on Social Security, federal and military retirement and veterans' compensation (S20; the last three on the Social Security key, a proxy)"),
+    ('VATPi', 'ssi', 0.024223, "The VAT's price step on SSI (S20)"),
+    ('VATPn', 'snap', 0.027460, "The VAT's price step on SNAP's food plan (S20)"),
+    ('VATPc', 'ctc', 0.026951, "The VAT's price step on the EITC and the child credit (S20; the child credit's key)"),
+)
+assert abs(sum(v[2] for v in VATP_D3) - 1) < 1e-9
 
 
 def revision_source(ctx, key):
@@ -79,6 +91,9 @@ def revision_source(ctx, key):
         rid, side, k, label = REVISION_D3[key]
         amt = sum(p.get(y, 0.0) for y in K.m.W) / 1000 * (FR.VAT_GROSS if key == 'VAT' else 1.0)
         d3.append(('add', rid, side, amt, k, label))
+    if key == 'VATP':
+        amt = sum(p.get(y, 0.0) for y in K.m.W) / 1000
+        d3 += [('add', rid, 'benefit', amt * sh, k, label) for rid, k, sh, label in VATP_D3]
     return dict(label=key, adjust={key: path}, d3=d3)
 
 
@@ -381,7 +396,8 @@ def write_rule(rule):
 D3_ROWS = {   # new row id: (Q-H7 row it replaces, or None for a row added beside the package's rows)
     'HCUg': 'HCU', 'HCUwg': 'HCUw', 'HCAg': 'HCA', 'HS2g': 'HS2', 'EDUPg': 'EDUP', 'GXg': None,
     'OUTg': None, 'DEDg': None, 'VATg': None, 'VATRg': None,   # G24 B's sources in FY2030-39 (DEC-2026-11-28-01)
-    'HXMg': None, 'H7cm': None}   # D3's exemption (S18) and the narrow C2 credit (S19), December 1
+    'HXMg': None, 'H7cm': None,   # D3's exemption (S18) and the narrow C2 credit (S19), December 1
+    'VATPs': None, 'VATPi': None, 'VATPn': None, 'VATPc': None}   # C5's price step on indexed benefits (S20)
 
 
 def revision_d3(derived):
@@ -459,6 +475,9 @@ def write_d3(derived):
     for rid, (side, amt, key, label, path, src) in rev.items():
         basis = ('stage G step 12, DEC-2026-11-28-01: settlement_booking.py revision_d3(), fiscal_revision.booking()\'s %s '
                  'over FY2030-39%s; scenario Q-G' % (src, ', gross of the income and payroll offset (what households bear)' if rid == 'VATg' else ''))
+        if rid.startswith('VATP'):
+            basis = ('R07-R17 stage 2 batch 3 (C5, DEC-2026-12-05-05): settlement_booking.py VATP_D3, item S20\'s booked '
+                     'FY2030-39 path times its account share; scenario Q-G')
         if rid in NEW_KEYS:
             k, fn, note = NEW_KEYS[rid]
             sh, t1 = fn()
@@ -469,7 +488,7 @@ def write_d3(derived):
         lv = [path[y] for y in K.m.W]
         top = max(lv) or 1.0
         _put_line(INPUTS / 'incidence-phase-in.csv', rid, _csv_line(
-            [rid, 'norm', ''] + ['%.4g' % (v / top) for v in lv] + ['stage G step 12: the source\'s booked FY2030-39 path (settlement_booking.py write_d3)' if rid not in NEW_KEYS else 'December 1 household goals: the item\'s booked FY2030-39 path (settlement_booking.py write_d3)']))
+            [rid, 'norm', ''] + ['%.4g' % (v / top) for v in lv] + ['C5: item S20\'s booked FY2030-39 path (settlement_booking.py write_d3)' if rid.startswith('VATP') else 'stage G step 12: the source\'s booked FY2030-39 path (settlement_booking.py write_d3)' if rid not in NEW_KEYS else 'December 1 household goals: the item\'s booked FY2030-39 path (settlement_booking.py write_d3)']))
     sh, t1 = rebate_key()
     _put_line(INPUTS / 'incidence-keys.csv', 'vat_rebate', _csv_line(
         ['vat_rebate'] + ['%.4f' % s for s in sh] + ['%g' % t1, "G24 B's VAT rebate under G30's phase-out (DEC-2026-11-26-04): the measured adults key times the share of each fifth's adults who keep the rebate (fiscal_revision.rebate_kept()), renormalized; none in the top 1% (settlement_booking.py rebate_key())"]))

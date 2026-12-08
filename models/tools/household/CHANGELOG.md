@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-household`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.15.0 (2026-12-07)
+
+Settlement item S20, the VAT's price step on indexed benefits (C5), on its recipients' keys (Codex on #649): D3 already counts the VAT gross on consumption (VATg), so the benefits that rise with its prices are counted beside it, as `take_home_vat.py`'s reading (a) does. Four new Q-G rows from FY2035, $488.2B over FY2030-39 on S20's account shares (`settlement_booking.VATP_D3`): VATPs (Social Security, and federal and military retirement and veterans' compensation as a proxy, on `ss_benefit`), VATPi (`ssi`), VATPn (`snap`) and VATPc (the EITC and the child credit, on `ctc`). No code or key change in the model.
+- **Results:** D3 (Q-G, FY2030-39 average) rises in every fifth below the top: Q1 +$15,873 (was +$15,534), Q2 +$13,743 (+$13,290), Q3 +$11,187 (+$10,819), Q4 +$4,546 (+$4,284). B3 and F2 unchanged (the step starts in FY2035). A results change, so a minor version.
+
 ## 0.14.0 (2026-12-06)
 
 The estimation-bias audit's C7 (R07-R17 stage 2, batch 3): the snapshot ledger follows FAM-1, the child benefit at the outside score ($1.65T over FY2030-39, was $1.85T) with the ended credit for other dependents. C3, C4 and C5 start after the window or are settlement items, so they move no D3 row. No code, key or interface change.
