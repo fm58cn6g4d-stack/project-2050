@@ -13,7 +13,7 @@ Role: where the plan stands today, for Espen (they/them): the whole budget, the 
 - **Met, with 3.4 points to spare.**
 - **The aim:** under 95% (a 5-point margin, `DEC-2026-12-05-11`), 1.6 points from today's booked figure.
 - **Where the package starts:** the decided but unbooked items and the estimation-bias audit's central corrections take FY2056 to about 121.8% before any package (as of December 5: `dossiers/foundations/fair-financing/notes/r07-r17-unbooked.md`; memo R07-R17-P4, "The whole federal budget first").
-- **The debt account:** -14.90 points of FY2056 debt added since the opening figure and not yet offset, over 18 entries (`models/data/debt-account.csv`).
+- **The debt account:** -13.61 points of FY2056 debt added since the opening figure and not yet offset, over 12 entries (`models/data/debt-account.csv`).
 
 ## The other tests
 
