@@ -314,7 +314,7 @@ def solve(ctx, d):
 
 
 # ---------------------------------------------------------------- the health fund's rate rule (G27 A)
-def rate_rule(ctx, d=None):
+def rate_rule(ctx, d=None, fixed=None):
     """The base rate from FY2041 under the health fund's own rule (G27 A, DEC-2026-11-25-31), on the booked case.
 
     The contribution pays a fixed share s of the fund's cost from FY2040: its FY2040 yield at 3.80% over the fund's
@@ -324,7 +324,9 @@ def rate_rule(ctx, d=None):
     if it would leave the band (15-25%) the rate steps a quarter point, at most once a year, never below 3.25%. No
     yearly reset. Decided (G27.1a A, DEC-2026-11-26-01): the band is read on the contribution's own share of the
     fund's cost and tested one year ahead (part 8 of 2-settlement.md shows the other readings). The reserve starts at FY2039's (the $250B standing reserve). Interest on the reserve is not modeled.
-    Returns dict(share, path {year: rate}, reserve {year: $B}, needed {year: the smooth share's rate})."""
+    Returns dict(share, path {year: rate}, reserve {year: $B}, ratio {year: reserve / the contribution's part of the
+    cost}, needed {year: the smooth share's rate}). With `fixed` ({year: rate}) the rate follows that path instead of
+    the rule's steps (the pinned path, PINNED_PATH), so the reserve is the one the booked path leaves."""
     d = d or doc()
     hf, hr = d['health_fund'], d['health_contribution_base_rate']
     case = booked_case(ctx)
@@ -339,20 +341,23 @@ def rate_rule(ctx, d=None):
     share = c0[y0] / fund[y0]['spending']
     lo, hi = hf['band']
     rate, res = hr['rate'], fund[y0 - 1]['reserve']
-    path, reserve, needed = {}, {}, {}
+    path, reserve, needed, ratio = {}, {}, {}, {}
     for y in range(y0, 2057):
         target = share * fund[y]['spending']
         if y > y0:
             proj = res + c0[y] + (rate - hr['rate']) * pp[y] - target
-            if proj < lo * target:
+            if fixed is not None:
+                rate = fixed[y]
+            elif proj < lo * target:
                 rate = rate + hf['step']
             elif proj > hi * target and rate - hf['step'] >= hf['floor'] - 1e-9:
                 rate = rate - hf['step']
             path[y] = round(rate, 2)
         res += c0[y] + (rate - hr['rate']) * pp[y] - target
         reserve[y] = res
+        ratio[y] = res / target
         needed[y] = hr['rate'] + (target - c0[y]) / pp[y]
-    return dict(share=share, path=path, reserve=reserve, needed=needed)
+    return dict(share=share, path=path, reserve=reserve, ratio=ratio, needed=needed)
 
 
 def write_ss_part(ctx):
@@ -368,8 +373,22 @@ def write_ss_part(ctx):
     (INPUTS / 'funds-ss-hx.csv').write_text('\n'.join(rows) + '\n')
 
 
+# The health contribution's rate path is pinned (R07-R17 stage 2 batch 7): DEC-2026-12-06-03 holds the rate on its booked
+# path, DEC-2026-12-06-15 lets that path govern over the fund's rule, and DEC-2026-12-07-03 names it, path (a), the path
+# as booked after stage 2 batch 3. --write keeps it and re-founds only the share; rate_rule() still derives the path
+# the rule would choose on the booked (trimmed) case, which --write prints beside it as a check.
+PINNED_PATH = {2041: 3.8, 2042: 3.8, **{y: 4.05 for y in range(2043, 2047)}, **{y: 4.3 for y in range(2047, 2056)},
+               2056: 4.55}
+
+
+def pinned_rule(rule):
+    """The rule as --write books it: the share re-founded on the booked case, the rate path the pinned one."""
+    return dict(rule, path=dict(PINNED_PATH))
+
+
 def write_rule(rule):
-    """settlement.json's health fund share and the rate path, written in place (the file's other text unchanged)."""
+    """settlement.json's health fund share and the rate path, written in place (the file's other text unchanged).
+    main() passes pinned_rule(), so the path written is PINNED_PATH, never the rule's own."""
     import re
     fn = INPUTS / 'settlement.json'
     t = fn.read_text()
@@ -705,9 +724,13 @@ def main():
             it['id'], it['line'][:80], p[2040], p[2056], sum(p[y] for y in K.m.W)))
     print('D3:', d3_amounts(der))
     rule = rate_rule(ctx, d)
-    print('health fund: contribution share %.4f; rate path %s' % (rule['share'], rule['path']))
+    print('health fund: contribution share %.4f; rate path pinned (DEC-2026-12-07-03) %s' % (rule['share'], PINNED_PATH))
+    print('  the path the fund\'s rule would choose on the booked case (a check, not booked): %s' % rule['path'])
+    held = rate_rule(ctx, d, fixed=PINNED_PATH)
+    print('  the reserve on the pinned path, as a share of the contribution\'s part of the cost (band 15-25%%): %s' % {
+        y: round(held['ratio'][y], 3) for y in (2041, 2046, 2051, 2056)})
     if a.write:
-        write_rule(rule)
+        write_rule(pinned_rule(rule))
         write_ss_part(ctx)
         d = doc()
         der = derive(ctx, d)

@@ -89,7 +89,19 @@ class SettlementBooking(unittest.TestCase):
         hr, hf = self.doc['health_contribution_base_rate'], self.doc['health_fund']
         rule = SB.rate_rule(self.ctx, self.doc)
         self.assertAlmostEqual(hf['contribution_share'], rule['share'], places=6)
-        self.assertEqual({int(k): v for k, v in hr['path'].items()}, rule['path'])
+        # R07-R17 stage 2 batch 7: the path is pinned at path (a) (DEC-2026-12-07-03; DEC-2026-12-06-03, -15), not the
+        # rule's on the trimmed fund (before batch 7 this test read the rule's path): the committed path is the pin, and
+        # what --write books keeps it whatever path the rule would choose
+        path_a = {2041: 3.8, 2042: 3.8, 2043: 4.05, 2044: 4.05, 2045: 4.05, 2046: 4.05, 2047: 4.3, 2048: 4.3, 2049: 4.3,
+                  2050: 4.3, 2051: 4.3, 2052: 4.3, 2053: 4.3, 2054: 4.3, 2055: 4.3, 2056: 4.55}
+        self.assertEqual(SB.PINNED_PATH, path_a)
+        self.assertEqual({int(k): v for k, v in hr['path'].items()}, path_a)
+        other = dict(rule, path={y: 3.25 for y in range(2041, 2057)})
+        self.assertEqual(SB.pinned_rule(other)['path'], path_a)
+        self.assertEqual(SB.pinned_rule(other)['share'], rule['share'])
+        held = SB.rate_rule(self.ctx, self.doc, fixed=SB.PINNED_PATH)
+        self.assertEqual(held['path'], path_a)
+        self.assertAlmostEqual(held['share'], rule['share'], places=12)
         prev = hr['rate']
         for y in range(2041, 2057):
             r = hr['path'][str(y)]

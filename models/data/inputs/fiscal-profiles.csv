@@ -24,7 +24,7 @@ bill,INC-5,,out_other_mandatory,,1,cpi,,1.008251,,,"The exclusion rule's forgone
 bill,EDU-1,,out_other_mandatory,,3,gdp,,,,,Formula funding steps up over three years
 bill,EDU-3,,out_other_mandatory,,1,cpi,,,,,"Universal meals at once, price-indexed"
 bill,EDU-4,,out_disc_nondefense,,2,gdp,,,,,
-bill,EDU-5,,out_other_mandatory,,1,cpi,,,,,Pell increment indexed to prices
+bill,EDU-5,,out_other_mandatory,,1,cpi,,,,,"Pell increment indexed to prices; from R07-R17 stage 2 batch 7 the FY2030-39 shape is fiscal-years.csv (the three-year phase-in, P4 row 33)"
 bill,EDU-7,,out_other_mandatory,,1,gdp,,,,,Repeal saves from the first year
 bill,EDU-8,,out_disc_nondefense,,2,gdp,,,,,
 bill,SS-1,,out_social_security,,1,special_ss,,,,,"D8 package: net -$4.80T in window (cost $0.19T less own revenue $4.99T; the donut closed from 2031, DEC-2026-11-27-01); the recovery budget replaces this row with its fund run; after 2039 the benefit credit and CPI-E grow faster than the revenue, so the net saving shrinks ~1.5% a year relative to GDP (estimate)"
@@ -39,7 +39,7 @@ bill,HOU-7,,out_other_mandatory,,1,gdp,,,,,
 bill,LAB-1,,out_other_mandatory,,1,gdp,,0.999975,,,Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's (work booking)
 bill,LAB-5,,out_other_mandatory,2031,1,gdp,2036,0.000000,,,Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's (work booking)
 bill,LAB-8,,out_disc_nondefense,,2,gdp,,0.983518,,,Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's (work booking)
-bill,LAB-9,,out_other_mandatory,,4,gdp,,0.983084,,,Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's (work booking)
+bill,LAB-9,,out_other_mandatory,,4,gdp,,0.983090,,,Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's (work booking)
 bill,LAB-9D,,out_other_mandatory,,1,gdp,,,,,Authorization only; its cost sits in LAB-9
 bill,COM-1,,out_disc_nondefense,,1,gdp,,,,,
 bill,IMM-1,,out_other_mandatory,,1,gdp,,,,,"Components in fiscal-components.csv (immigration booking, dossiers/immigration/6-cost.md part 6): cost rising through the decade as statuses and coverage phase in, on the dossier's fiscal-year path; revenue effects in IMM-EV and IF1T"

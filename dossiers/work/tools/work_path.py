@@ -418,9 +418,12 @@ def _civic_per(y):
     return (25.2 * (1 + PRICE_G) ** (y - 2026)) * 1.05 + 7.395
 
 
-_civic_n = {y: min(30 * (y - 2029), 150) for y in YEARS}
+# R07-R17 stage 2 batch 7 (DEC-2026-12-06-02, P4 row 32): the service year halved, 15,000 more a year to 75,000 in
+# FY2034 (30,000 a year to 150,000 before batch 7).
+CIVIC_ADD = 15   # thousand positions added a year (30 before R07-R17 stage 2 batch 7)
+_civic_n = {y: min(CIVIC_ADD * (y - 2029), 5 * CIVIC_ADD) for y in YEARS}
 _civic = [_civic_n[y] * _civic_per(y) / 1000 for y in YEARS]
-line("service", "National service: 150,000 more civic positions", ["LAB-9.01", "LAB-9.02",
+line("service", "National service: 75,000 more civic positions (halved, P4 row 32)", ["LAB-9.01", "LAB-9.02",
                                                                    "LAB-9.04", "LAB-9.05",
                                                                    "LAB-9.06"],
      "gf", "firm", _civic, scale(_civic, 0.85), scale(_civic, 1.15),
@@ -443,9 +446,9 @@ def _match_share(grant_year):
 def _match(y, share=None):
     grant = 25.2 * (1 + PRICE_G) ** (y - 2026)
     total = 0.0
-    for start in range(2030, min(y, 2034) + 1):  # 30,000 positions added each year
+    for start in range(2030, min(y, 2034) + 1):  # CIVIC_ADD thousand positions added each year
         s = share if share is not None else _match_share(y - start + 1)
-        total += 30 * grant * s / (1 - s)
+        total += CIVIC_ADD * grant * s / (1 - s)
     return total / 1000
 
 

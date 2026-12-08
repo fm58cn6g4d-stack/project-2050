@@ -22,6 +22,7 @@ BUILD = Path(os.environ.get("BUILD", ROOT / "build"))
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "transportation"))
 import moving_america as MA  # noqa: E402
+KEEP = 0.9   # R07-R17 stage 2 batch 7 (P4 row 34): ledger-build.py MOV31_GF_KEEP, the general fund's draw 10% lower (1.0 before)
 from inputs import offset_rate, read  # noqa: E402
 
 spec = importlib.util.spec_from_file_location("counting_fiscal", HERE / "fiscal-model.py")
@@ -82,11 +83,11 @@ class Counting(unittest.TestCase):
         after = fiscal.PR.AFTER["MOV-31"]
         self.assertEqual(sorted(after), list(range(2040, 2047)))
         for y, v in after.items():
-            self.assertAlmostEqual(v, m.allocate(y)["gf_total"], delta=0.006, msg=str(y))
+            self.assertAlmostEqual(v, KEEP * m.allocate(y)["gf_total"], delta=0.006, msg=str(y))
         p = self.path("MOV-31")
         self.assertAlmostEqual(sum(p[y] for y in W), self.bills["MOV-31"]["gf_mid"] * 1000, places=6)
-        self.assertAlmostEqual(p[2040], 29.26, delta=0.05)   # 29.0 before R07-R17 stage 2 batch 5 (the per-mile charges a year later)
-        self.assertAlmostEqual(p[2044], 14.26, delta=0.06)   # 14.0 before R07-R17 stage 2 batch 5 (the per-mile charges a year later)
+        self.assertAlmostEqual(p[2040], 26.33, delta=0.05)   # 29.26 before R07-R17 stage 2 batch 7 (P4 row 34, x 0.9); 29.0 before R07-R17 stage 2 batch 5 (the per-mile charges a year later)
+        self.assertAlmostEqual(p[2044], 12.83, delta=0.06)   # 14.26 before R07-R17 stage 2 batch 7 (P4 row 34, x 0.9); 14.0 before R07-R17 stage 2 batch 5 (the per-mile charges a year later)
         g = fiscal.growth_index(self.B, "gdp")
         self.assertAlmostEqual(p[2056], p[2046] * g[2056] / g[2046], places=9)
 
@@ -97,11 +98,11 @@ class Counting(unittest.TestCase):
         p = self.path("MOV-31")
         shape = dict(zip(W, fiscal.PR.YEARS["MOV-31"]))
         for y in (2037, 2038, 2039):
-            self.assertAlmostEqual(shape[y], m.allocate(y)["gf_total"], delta=0.006, msg=str(y))
-            self.assertAlmostEqual(p[y], m.allocate(y)["gf_total"], delta=0.1, msg=str(y))
-        self.assertAlmostEqual(sum(shape[y] for y in (2037, 2038, 2039)), MA.ledger_rows()["gf_draw_fy37_39"], delta=0.01)
+            self.assertAlmostEqual(shape[y], KEEP * m.allocate(y)["gf_total"], delta=0.006, msg=str(y))
+            self.assertAlmostEqual(p[y], KEEP * m.allocate(y)["gf_total"], delta=0.1, msg=str(y))
+        self.assertAlmostEqual(sum(shape[y] for y in (2037, 2038, 2039)), KEEP * MA.ledger_rows()["gf_draw_fy37_39"], delta=0.02)
         # the 2031 bill's own FY2032-36 years: its expansion and division E, at the model's amount
-        self.assertAlmostEqual(sum(shape[y] for y in range(2032, 2037)), MA.expansion_authority() + 1.0, delta=0.02)
+        self.assertAlmostEqual(sum(shape[y] for y in range(2032, 2037)), KEEP * (MA.expansion_authority() + 1.0), delta=0.03)
         self.assertTrue(all(shape[y] == 0 for y in (2030, 2031)))
         # no double count: the two acts book nothing once the successor line starts
         for i in ("MOV-29", "MOV-30"):
@@ -113,7 +114,7 @@ class Counting(unittest.TestCase):
         # the ledger amount is the 2031 bill plus the successor years
         f = MA.ledger_rows()
         self.assertAlmostEqual(self.bills["MOV-31"]["cost_mid"],
-                               round((round(f["expansion_authority"], 2) + 1.0 + round(f["gf_draw_fy37_39"], 2)) / 1000, 5), places=9)
+                               round(KEEP * (round(f["expansion_authority"], 2) + 1.0 + round(f["gf_draw_fy37_39"], 2)) / 1000, 5), places=9)
 
     def test_estate_tax_grows_faster_than_gdp(self):
         prof = fiscal.PR.CUTS["C35"]

@@ -78,6 +78,12 @@ C = [
 ("34 MOV-31 -10%",[y(2032,2.9)]),
 ]
 C = dict((n.split()[0], a) for n, a in C)
+# P4's trims as stage 2 books them (DEC-2026-12-06-02): the general fund's "fewer things well" rows in batch 7. Their
+# quick-estimate arguments leave the menu as the booked levers' do (BOOKED_LEVERS below); the booked path carries them
+# from the full model, so a set that names them prices them at nothing more. Before booking, each was (FY2056 points,
+# held): 1 -0.92, 2 -0.50, 3 -0.54, 5 -0.14, 24 -0.54, 7 -0.11, 8 -0.74, 32 -0.18, 34 -0.15, 33 -0.09; -3.91 together.
+BOOKED_TRIMS = ('1', '2', '3', '5', '24', '7', '8', '32', '34', '33')
+C = {k: ([] if k in BOOKED_TRIMS else v) for k, v in C.items()}
 
 # ---- the funds' own financing
 SET = json.loads((ROOT / 'models/data/inputs/settlement.json').read_text())
