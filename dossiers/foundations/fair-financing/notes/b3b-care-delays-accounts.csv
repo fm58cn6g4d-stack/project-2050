@@ -1,0 +1,17 @@
+policy_id,kind,component,years,account_line,share,basis,group_id,outcome_id
+HLT-4,outlay,bridge,FY2035-36,CBO-075-0512-0-1-551-M-MCD,1,"Booked component already placed (policy-accounts.csv: HLT-4/bridge on Medicaid's grants to states); batch 3b runs it one more year, to December 31, 2035 (DEC-2026-12-04-50)",PRG-MEDICAID,OUT-03
+HLT-4,outlay,care-floor-in-medicaid,FY2035-36,CBO-075-0512-0-1-551-M-MCD,1,Booked component already placed; one more year in Medicaid with the bridge (DEC-2026-12-04-50),PRG-MEDICAID,OUT-03
+HLT-4,outlay,small-items,FY2035,CBO-075-0512-0-1-551-M-MCD,1,Booked component already placed; Medicaid's items run one more year with the bridge (DEC-2026-12-04-50),PRG-MEDICAID,OUT-03
+HLT-4,outlay,territories-bridge-floor,FY2035-36,CBO-075-0512-0-1-551-M-MCD,1,Booked component already placed; one more year with the bridge (DEC-2026-12-04-50),PRG-MEDICAID,OUT-03
+HLT-9,outlay,home-care-benefit,FY2035-40,NEW-HHS-NATIONAL-HEALTH-PLAN-LTC,1,"Booked component already placed (policy-accounts.csv: HLT-9/home-care-benefit on the proposed long-term care account); batch 3b starts it January 1, 2036 and phases new users to 2039 (DEC-2026-12-04-50, -16): timing only",PRG-NATIONAL-HEALTH-PLAN,OUT-03
+HLT-9,outlay,institutional-care-part,FY2035-36,NEW-HHS-NATIONAL-HEALTH-PLAN-LTC,1,Booked component already placed; from January 1 2036 (DEC-2026-12-04-50),PRG-NATIONAL-HEALTH-PLAN,OUT-03
+HLT-9,outlay,territories,FY2035-36,NEW-HHS-NATIONAL-HEALTH-PLAN-LTC,1,Booked component already placed; from 2036,PRG-NATIONAL-HEALTH-PLAN,OUT-03
+HLT-9,outlay,status-rule,FY2035-39,NEW-HHS-NATIONAL-HEALTH-PLAN-LTC,1,Booked component already placed; follows the new-user schedule,PRG-NATIONAL-HEALTH-PLAN,OUT-03
+HLT-9,outlay,states-payment,FY2035-36,NEW-HHS-PLAN-STATE-PAYMENTS,1,"Booked component already placed (offsetting receipts on HLT-7.17's instrument); from the transfer, January 1, 2036. Settlement item S05 (the other half) follows it",PRG-NATIONAL-HEALTH-PLAN,OUT-03
+HLT-9,outlay,state-option-below-line,FY2035-40,CBO-075-0512-0-1-551-M-MCD,1,Booked component already placed; from the transfer,PRG-MEDICAID,OUT-03
+HLT-9,outlay,room-and-board,FY2035-36,CBO-075-0512-0-1-551-M-MCD,1,Booked component already placed; from the transfer,PRG-MEDICAID,OUT-03
+HLT-10,outlay,,FY2035-39,NEW-HHS-NATIONAL-HEALTH-PLAN-LTC,1,Booked row already placed; the floor in the plan's rates from 2036 on the new-user schedule,PRG-NATIONAL-HEALTH-PLAN,OUT-03
+FAM-2,outlay,child-care,FY2032-38,NEW-ACF-CHILD-CARE-GUARANTEE,1,"Booked component already placed; places grow in equal steps to every child under 3 in 2037-38 (DEC-2026-12-04-15): timing only",PRG-CHILD-CARE-EARLY-ED,OUT-01;OUT-08
+FAM-2,outlay,pre-k,FY2032-37,NEW-ACF-PRE-K,1,Booked component already placed; every 3-year-old in 2036-37 (DEC-2026-12-04-15),PRG-CHILD-CARE-EARLY-ED,OUT-01;OUT-08
+FAM-2,outlay,territories,FY2032-38,NEW-ACF-CHILD-CARE-GUARANTEE,1,Booked component already placed; follows child care and pre-K,PRG-CHILD-CARE-EARLY-ED,OUT-01;OUT-08
+FAM-2,outlay,educator-pay,FY2032-37,NEW-ACF-CHILD-CARE-GUARANTEE,1,"Booked component already placed; paid on the staff on board, each at parity from 2034-35 (DEC-2026-12-04-15)",PRG-CHILD-CARE-EARLY-ED,OUT-01;OUT-08

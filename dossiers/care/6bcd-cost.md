@@ -18,35 +18,37 @@ Role: section 6 of the care dossier for parts B, C and D. It prices the provisio
 
 | FY | 2030 | 2031 | 2032 | 2033 | 2034 | 2035 | 2036 | 2037 | 2038 | 2039 | **FY2030-39** | **2040** |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Part B, long-term care | 14 | 15 | 27 | 28 | 30 | 193 | 303 | 367 | 396 | 416 | **1,789** | **437** |
-| Part C, child care and pre-K | 0 | 35 | 80 | 116 | 140 | 146 | 148 | 154 | 161 | 169 | **1,149** | **176** |
-| Part D, the workforce | 10 | 18 | 22 | 32 | 40 | 72 | 90 | 100 | 105 | 111 | **600** | **116** |
-| **All three** | **25** | **68** | **128** | **176** | **210** | **412** | **541** | **621** | **663** | **695** | **3,537** | **729** |
+| Part B, long-term care | 14 | 15 | 27 | 28 | 30 | 31 | 233 | 329 | 372 | 412 | **1,491** | **437** |
+| Part C, child care and pre-K | 0 | 35 | 52 | 70 | 84 | 105 | 122 | 145 | 161 | 169 | **943** | **176** |
+| Part D, the workforce | 10 | 18 | 20 | 26 | 35 | 52 | 81 | 98 | 105 | 111 | **554** | **116** |
+| **All three** | **25** | **68** | **98** | **124** | **149** | **188** | **436** | **572** | **638** | **691** | **2,988** | **729** |
+
+**On the December 4 dates** (`tools/care_timeline.py`; section 5, part 3): the long-term care benefit and transfer from January 1, 2036, with the bridge to December 31, 2035 (`DEC-2026-12-04-50`); new users served as the home care workforce allows, everyone by January 1, 2039 (`DEC-2026-12-04-16`); every 3-year-old in pre-K in 2036-37 and every child under 3 offered a place in 2037-38, with early educators' parity pulled forward to 2034-35 (`DEC-2026-12-04-15`). Each piece keeps its decided level in each year; the dates decide when it is paid and to how many. Against the earlier dates (2035, 2037, 2033-34, 2036-37) the decided pieces are $549 billion lower over FY2030-39 ($3,537 billion before) and the same in FY2040, since everything is at its mature level by then: a timing change, booked in stage 2 batch 3b (`dossiers/foundations/fair-financing/notes/b3b-care-delays.md`).
 
 **By line, FY2030-39 and FY2040 ($ billion):**
 
 | Line | Provision | FY2030-39 | FY2040 | Shape |
 | --- | --- | --- | --- | --- |
-| The bridge: 6 points from FY2030, up to 10 from FY2032 | HLT-4.01 | 122 | 0 | About $14 billion in FY2030 at 6 points; up to about $27-30 billion a year in FY2032-34; to December 31, 2034, so FY2035 takes a quarter |
-| The benefit (memo 6 B): states' relief net of their payment, richer budgets, new users | HLT-9.01-9.06 | 1,579 | 386 | About $300 billion in calendar 2035, growing 5.5% a year |
-| People below the line after 2034 (not served by the plan) | HLT-9.02 | −39 | −23 | Ramps to about 6% of the Medicaid home care line by 2040 |
-| The state option below the line, at the regular match | HLT-4.08 | 24 | 14 | 60% of the line above |
-| Option 2, tiers one to four 10% lower | HLT-9.03 | −84 | −21 | 7% of richer budgets and new users |
-| Option 4, new users phased over 2035-36 | HLT-9.07 | −140 | 0 | Half the new-user line in 2035, a fifth in 2036 |
-| Institutional care, the care part (memo 8 C) | HLT-9.08 | 369 | 90 | About $70 billion in calendar 2035 (range $50-90 billion) |
-| Option 5, residents contribute up to 20% | HLT-9.08 | −42 | −10 | About $8 billion in 2035 |
-| **Part B** | | **1,789** | **437** | |
-| Child care (memo 10 B) at 90% | FAM-2.01 | 699 | 110 | $20 billion in 2030-31, $85 billion in 2033-34, $110 billion in 2039-40 |
-| Child care at 80% from 2033-34 | FAM-2.08 | −69 | −14 | About $10 billion from the fourth year, growing |
-| Pre-K (memo 11 A), 90% then 75% | FAM-2.02 | 493 | 80 | $10 billion in 2030-31 to $60 billion in 2033-34 and $80 billion in 2039-40 |
+| The bridge: 6 points from FY2030, up to 10 from FY2032 | HLT-4.01 | 154 | 0 | About $14 billion in FY2030 at 6 points; up to about $27-31 billion a year in FY2032-35; to December 31, 2035, so FY2036 takes a quarter |
+| The benefit (memo 6 B): states' relief net of their payment, richer budgets, new users | HLT-9.01-9.06 | 1,280 | 386 | About $300 billion at calendar 2035's level, growing 5.5% a year, from January 1, 2036 |
+| People below the line after the transfer (not served by the plan) | HLT-9.02 | −29 | −23 | Ramps from the transfer to about 6% of the Medicaid home care line by 2040 |
+| The state option below the line, at the regular match | HLT-4.08 | 18 | 14 | 60% of the line above |
+| Option 2, tiers one to four 10% lower | HLT-9.03 | −58 | −21 | 7% of richer budgets and of the new users served |
+| Option 4, new users phased over 2036-38 | HLT-9.07 | −137 | 0 | The new users not yet served: about a third in 2036, a fifth in 2037, a tenth in 2038 |
+| Institutional care, the care part (memo 8 C) | HLT-9.08 | 299 | 90 | About $70 billion at calendar 2035's level (range $50-90 billion), from 2036 |
+| Option 5, residents contribute up to 20% | HLT-9.08 | −34 | −10 | About $8 billion at 2035's level |
+| **Part B** | | **1,491** | **437** | |
+| Child care (memo 10 B) at 90% | FAM-2.01 | 564 | 110 | $20 billion in 2030-31, then places in equal steps to every child under 3 in 2037-38 ($101 billion); $110 billion in 2039-40 |
+| Child care at 80% from 2033-34 | FAM-2.08 | −58 | −14 | About $10 billion of the mature program from the fourth year, on the places offered |
+| Pre-K (memo 11 A), 90% then 75% | FAM-2.02 | 411 | 80 | $10 billion in 2030-31, then places in equal steps to every 3-year-old in 2036-37 ($69 billion); $80 billion in 2039-40 |
 | Facilities fund | FAM-2.05 | 25 | 0 | $5 billion a year, five school years |
-| **Part C** | | **1,149** | **176** | |
-| The floor in Medicaid, 2030-34, at the bridge rate | HLT-10.01 | 65 | 0 | 12% of payroll on Medicaid home care, 68% federal |
-| The floor in the plan's rates, from 2035 | HLT-10.01 | 220 | 54 | About $42 billion in calendar 2035 |
-| Early educators' floor and scale to parity | FAM-2G.01 | 259 | 53 | About $25 billion in 2033-34 at 90%; parity in 2036-37; 80% from 2033-34 |
+| **Part C** | | **943** | **176** | |
+| The floor in Medicaid, 2030-35, at the bridge rate | HLT-10.01 | 80 | 0 | 12% of payroll on Medicaid home care, 68% federal |
+| The floor in the plan's rates, from 2036 | HLT-10.01 | 178 | 54 | About $44 billion in calendar 2036 |
+| Early educators' floor and scale to parity | FAM-2G.01 | 240 | 53 | Paid on the staff on board; each at parity from 2034-35 (two steps from 2033-34's); 80% from 2033-34 |
 | Nursing home staffing | HLT-11 | 36 | 7 | $1-2 billion a year in 2031-34; $5-7 billion from 2035 |
 | Training and health supply | HLT-10.06, 10.07 | 20 | 2 | About $2 billion a year |
-| **Part D** | | **600** | **116** | |
+| **Part D** | | **554** | **116** | |
 
 **From the decided figures to the fiscal-year figures.** Memo 17 gives about $3.80 trillion over 2030-39 and $736 billion in 2040, on calendar and school years. Two steps take it to this section's $3.54 trillion and $729 billion:
 
@@ -57,7 +59,9 @@ Role: section 6 of the care dossier for parts B, C and D. It prices the provisio
 | *of which:* memo 15's path, rebuilt from its own anchors (about $25 billion in 2033 and parity by 2036-37), sums to about $0.31 trillion over school years 2030-39, not the $0.22 trillion memo 15 and 3d give (a correction, below) | +0.09 | — |
 | *of which:* the bridge's progress points start in FY2032, as HLT-4.01 says, not FY2030 as memo 17 priced them; the bridge runs to December 31, 2034 | −0.01 | — |
 | On fiscal years: a quarter of calendar 2039 moves past FY2039 for the benefit and the floor; school year 2039-40 (child care, pre-K and parity) is FY2040 | −0.35 | −7 |
-| **This section, fiscal years** | **3.54** | **729** |
+| On fiscal years, the earlier dates | 3.54 | 729 |
+| The December 4 dates (`DEC-2026-12-04-15`, `-16`, `-50`; stage 2 batch 3b), in order: long-term care and its transfer a year later, with the bridge a year longer (−0.34); new users served as the workforce allows, everyone by 2039, against the old schedule a year later (+0.01); child care and pre-K places in equal steps to 2037-38 and 2036-37 (−0.22); parity pulled forward to 2034-35, paid on the staff on board (+0.02); reading the first years and the salary scale as equal steps (−0.01) | −0.55 | 0 |
+| **This section, fiscal years** | **2.99** | **729** |
 
 - **The fiscal-year total is lower in the window** because costs grow fastest at its end, and child care's first school year (2030-31) is FY2031. It is a timing change, not a saving: FY2040 is about the same ($729 billion against $736 billion; the gap is the same timing on a smaller scale).
 - **The correction to memo 15's cost.** Memo 15 B reaches the same end point as option A (parity, about $53 billion in FY2040 at the child care share) four years later. Its stated total, $0.22 trillion, would need the scale to stay near the floor until about 2035. Laid on the memo's own dates, with the scale rising in equal steps from about $25 billion in 2033-34 to parity in 2036-37, the cost is about $0.26 trillion on fiscal years ($0.31 trillion on school years 2030-39; $0.34 trillion at 90%). The decision is unchanged (Espen kept parity at 2036, `DEC-2026-11-11-06`); the figure is reported, not trimmed (`DEC-2026-11-10-05`). Part D's FY2030-39 cost here, $0.60 trillion, uses the corrected path. Parity's FY2040 end point is program year 2039-40, as child care's and pre-K's are, so it is about $53 billion, as memo 15 gives. Memo 17's option 3 (parity by 2038) would have saved somewhat more than its stated $0.04 trillion on this path.
@@ -66,14 +70,14 @@ Role: section 6 of the care dossier for parts B, C and D. It prices the provisio
 
 | Item | Provision | FY2030-39 | FY2040 | Basis | Firm or contingent |
 | --- | --- | --- | --- | --- | --- |
-| Money Follows the Person, the resource limits, no estate recovery, the CAPABLE demonstration | HLT-4.02, 4.03, 4.04, 4.07 | about $26 billion | under $1 billion | Points 2-4 and 6: $0.45 billion, $2-6 billion and under $0.5 billion a year; the demonstration small (judgment) | Firm |
-| Child care's labor grown with wages, not prices (3d's finding) | FAM-2.01, 2.04 | about $20 billion | about $6 billion | Two-thirds of child care cost is labor; care wages about 1% a year above prices (judgment) | Firm if wages grow so |
+| Money Follows the Person, the resource limits, no estate recovery, the CAPABLE demonstration | HLT-4.02, 4.03, 4.04, 4.07 | about $30 billion | under $1 billion | Points 2-4 and 6: $0.45 billion, $2-6 billion and under $0.5 billion a year; the demonstration small (judgment) | Firm |
+| Child care's labor grown with wages, not prices (3d's finding) | FAM-2.01, 2.04 | about $18 billion | about $6 billion | Two-thirds of child care cost is labor; care wages about 1% a year above prices (judgment) | Firm if wages grow so |
 | The floor on new users' hours delayed by option 4 | HLT-10.01 | about −$10 billion | 0 | Memo 17 took option 4's saving off part B but not off the floor on the same hours | Firm |
-| Room and board from 2035 without an asset test (the milestone review's B-1) | HLT-4.08, 9.08 | about $14 billion | about $3.5 billion | Memo 8 C as decided: Medicaid's room-and-board help income-tested only. A few hundred thousand long-stay residents with savings above $10,000 and income below room and board; $3-6 billion a year in all in 2035, about 60% federal (judgment; range $1.8-3.6 billion federal in 2035) | Firm |
+| Room and board from 2035 without an asset test (the milestone review's B-1) | HLT-4.08, 9.08 | about $12 billion | about $3.5 billion | Memo 8 C as decided: Medicaid's room-and-board help income-tested only. A few hundred thousand long-stay residents with savings above $10,000 and income below room and board; $3-6 billion a year in all in 2035, about 60% federal (judgment; range $1.8-3.6 billion federal in 2035) | Firm |
 | CCDF kept for school-age children (M-2) | FAM-2.04 | about $48 billion | about $6 billion | Part C netted all of today's CCDF into the under-5 guarantee; only its under-5 share moves now. In ACF's FY2023 data, 34% of the children CCDF serves are 6 to under 13 and 10% are 5 to under 6 [EV-CAR-700]; school-age care costs less a child, so the working share of spending is 35% (range 30-44%) of about $12.4 billion, at the FY2029 level indexed to prices (`care_bcd_path.py`, `CCDF_SCHOOL_AGE_SHARE`) | Firm |
-| The territories (M-1): child care and pre-K; long-term care from 2035; the bridge and floor outside the capped allotments in 2030-34 | FAM-2.07, HLT-9.01, HLT-4.01, HLT-10.01 | about $29 billion ($8, $19 and $2 billion) | about $6 billion | About 3.5 million people [EV-CAR-356] [EV-CAR-357], with about 92,431 children under 5 in Puerto Rico [EV-CAR-701], not in the part files' national figures; CCDF already reserves up to half of 1% for the four smaller territories and treats Puerto Rico as a state [EV-CAR-702]: 0.5-1.0% of part C's path, 0.5-1.5% of the benefit and the care part, and $0.2-1.0 billion a year for the bridge and floor (judgment) | Firm |
-| The status rule (part 2b): new users with no status not covered | HLT-9.01, 9.08, HLT-10.01 | about −$3.6 billion | about −$0.9 billion | `DEC-2026-11-13-01`; `tools/status_rule.py` | Firm |
-| **With these, all three** | | **about $3.66 trillion** | **about $750 billion** | | |
+| The territories (M-1): child care and pre-K; long-term care from 2035; the bridge and floor outside the capped allotments in 2030-34 | FAM-2.07, HLT-9.01, HLT-4.01, HLT-10.01 | about $25 billion ($7, $16 and $3 billion) | about $6 billion | About 3.5 million people [EV-CAR-356] [EV-CAR-357], with about 92,431 children under 5 in Puerto Rico [EV-CAR-701], not in the part files' national figures; CCDF already reserves up to half of 1% for the four smaller territories and treats Puerto Rico as a state [EV-CAR-702]: 0.5-1.0% of part C's path, 0.5-1.5% of the benefit and the care part, and $0.2-1.0 billion a year for the bridge and floor (judgment) | Firm |
+| The status rule (part 2b): new users with no status not covered | HLT-9.01, 9.08, HLT-10.01 | about −$2.8 billion | about −$0.9 billion | `DEC-2026-11-13-01`; `tools/status_rule.py` | Firm |
+| **With these, all three** | | **about $3.11 trillion** | **about $750 billion** | | |
 | Respite and training in the bridge | HLT-4.06 | inside the bridge | — | "A few billion a year inside point 1's match" (memo 9) | — |
 | The hold-harmless | HLT-9.02 | inside the benefit | inside | About $0.18 trillion over 2035-39 and $24 billion in FY2040, already counted (3b) | — |
 | Rural home care add-on | `5bcd-delivery.md`, part 6 | not priced | not priced | A working choice inside tier budgets | Inside the range |
@@ -83,7 +87,7 @@ Role: section 6 of the care dossier for parts B, C and D. It prices the provisio
 | The floor in mixed-payer providers, 2030-34 | HLT-10.01 | not counted | — | A provider cannot pay the same aide $20 for Medicaid clients and less for others, so in practice the floor lifts the whole payroll, and private payers and Medicare bear the rest through prices until 2035. Not a federal cost under `DEC-2026-11-11-05`, except Medicare's share of skilled nursing and home health, which is not counted (working assumption) | Not counted |
 | The residency slots | HLT-10.07 | outside | outside | Already in HLT-4's booked safety-net component; not counted again | Booked |
 
-**All-in:** about **$3.66 trillion** over FY2030-39 and **$750 billion** in FY2040 (range about $2.1-6.3 trillion and $400-1,390 billion, part 6). It is not a score. Part 5's booked-basis figures and the margin run use the decided pieces; the items above add about $22 billion in FY2040 to a booking (about $9 billion to the general-fund gap (room and board $3.5 billion, the territories' long-term care $4.8 billion, the small part B items $0.3 billion), and the rest with part C, wherever it is booked).
+**All-in:** about **$3.11 trillion** over FY2030-39 and **$750 billion** in FY2040 (range about $2.1-6.3 trillion and $400-1,390 billion, part 6). It is not a score. Part 5's booked-basis figures and the margin run use the decided pieces; the items above add about $22 billion in FY2040 to a booking (about $9 billion to the general-fund gap (room and board $3.5 billion, the territories' long-term care $4.8 billion, the small part B items $0.3 billion), and the rest with part C, wherever it is booked).
 
 **Who pays now.** Most of the long-term care and child care cost replaces what families pay out of pocket or give unpaid [EV-CAR-401] [EV-CAR-436] [EV-CAR-514]. CBO counts about two-fifths of a broad long-term care benefit's federal cost as replacing state and out-of-pocket spending [EV-CAR-452]. It is a shift to public money as well as new care.
 
@@ -123,7 +127,7 @@ What states pay toward parts B-D, beside the federal cost (central; `care_bcd_pa
 
 ## 4. Fit with the legacy rows and the down payment
 
-- **HLT-4's legacy down payment.** HLT-4 is booked at $0.498 trillion over FY2030-39, of which **$0.319 trillion is "HCBS down payment and care workforce"** (`models/data/inputs/fiscal-components.csv`, line 34), about $44 billion in FY2040 on the legacy profile. The bridge ($122 billion) and the bridge-period floor ($65 billion) are that down payment. A booking **retires the long-term care component and books parts B and D in its place**, so nothing is counted twice. The bridge and floor together, $187 billion, are less than the component over 2030-34; the component also runs on past 2034, which the decided design replaces with the benefit.
+- **HLT-4's legacy down payment.** HLT-4 is booked at $0.498 trillion over FY2030-39, of which **$0.319 trillion is "HCBS down payment and care workforce"** (`models/data/inputs/fiscal-components.csv`, line 34), about $44 billion in FY2040 on the legacy profile. The bridge ($154 billion, to December 31, 2035) and the bridge-period floor ($80 billion) are that down payment. A booking **retires the long-term care component and books parts B and D in its place**, so nothing is counted twice. The bridge and floor together, $187 billion, are less than the component over 2030-34; the component also runs on past 2034, which the decided design replaces with the benefit.
 - **HLT-4's other parts stay.** The safety-net component (health centers, 14,000 residency slots, the Momnibus, Title X: $0.138 trillion) is untouched; HLT-10.07's slots are those slots, not new ones. Children's coverage and Medicaid dental already end with their waves.
 - **FAM-2's legacy row.** FAM-2 is booked at $0.6 trillion over FY2030-39 ($94 billion in FY2040) on a six-year ramp (`ledger-bills.csv`, line 11). In the budget model's case `mixed`, FAM-2 is transferred into the adopted EDU-9B education fund, whose **care component** runs $12 billion in 2030, $88 billion in 2033 and $106 billion from 2036 (`models/tools/recovery-budget/assumptions.json`, `education_components.care`): about $786 billion over FY2030-39 and $106 billion in FY2040. Part C and memo 15 replace it: about $1,407 billion and $230 billion.
 - **LAB-3's note** that a home care wage floor "adds an unscored Medicaid rate cost" (HLT-4's ledger note) is answered: HLT-10.01 prices it.
@@ -134,27 +138,27 @@ Under `DEC-2026-11-10-05`, parts B-D report their effect and pass it to the sett
 
 | Row | What it books | FY2030-39 ($ trillion) | FY2040 ($ billion) |
 | --- | --- | --- | --- |
-| HLT-4, care's parts | The bridge (HLT-4.01), the care wage floor in Medicaid in 2030-34, training and supply money (HLT-10.06, 10.07), the small items (HLT-4.02 to 4.04, 4.07) and the territories' bridge and floor. They replace HLT-4's legacy long-term care component ("HCBS down payment and care workforce", 0.3194). Health's parts of the row are in `6-cost.md`, part 5; the whole row is 0.414 and 21.1 | 0.235 | 2.3 |
-| HLT-9 | Long-term care, regular order from 2035 (rail FLOOR): the home and community care benefit and the care part of institutional care gross, the states' payment as an offsetting receipt, the state option below the line, room and board, the territories, and the status rule (`DEC-2026-11-13-01`) | 1.697 | **444.1** |
-| | of which the home and community care benefit (HLT-9.01 to 9.07) | 1.702 | 437.4 |
-| | of which the care part of institutional care (HLT-9.08) | 0.546 | 133.6 |
-| | of which the states' payment (HLT-9.09, an offsetting receipt) | −0.605 | −148.1 |
-| | of which the state option below the line | 0.024 | 13.8 |
-| | of which room and board help | 0.014 | 3.5 |
-| | of which the territories | 0.019 | 4.8 |
-| | of which the status rule (part 2b) | −0.003 | −0.8 |
-| HLT-10 | The care wage floor in the plan's rates from 2035, net of option 4's delay and of the new users with no status | 0.210 | **53.9** |
+| HLT-4, care's parts | The bridge (HLT-4.01, to December 31, 2035), the care wage floor in Medicaid in 2030-35, training and supply money (HLT-10.06, 10.07), the small items (HLT-4.02 to 4.04, 4.07) and the territories' bridge and floor. They replace HLT-4's legacy long-term care component ("HCBS down payment and care workforce", 0.3194). Health's parts of the row are in `6-cost.md`, part 5; the whole row is 0.466 and 21.1 | 0.287 | 2.3 |
+| HLT-9 | Long-term care, regular order from 2036 (rail FLOOR; `DEC-2026-12-04-50`): the home and community care benefit and the care part of institutional care gross, the states' payment as an offsetting receipt, the state option below the line, room and board, the territories, and the status rule (`DEC-2026-11-13-01`) | 1.362 | **444.2** |
+| | of which the home and community care benefit (HLT-9.01 to 9.07) | 1.368 | 437.8 |
+| | of which the care part of institutional care (HLT-9.08) | 0.442 | 133.6 |
+| | of which the states' payment (HLT-9.09, an offsetting receipt) | −0.490 | −148.1 |
+| | of which the state option below the line | 0.018 | 13.6 |
+| | of which room and board help | 0.011 | 3.5 |
+| | of which the territories | 0.016 | 4.8 |
+| | of which the status rule (part 2b) | −0.003 | −0.9 |
+| HLT-10 | The care wage floor in the plan's rates from 2036, net of option 4's delay and of the new users with no status | 0.168 | **53.7** |
 | HLT-11 | The nursing home staffing standard | 0.036 | **6.9** |
-| FAM-2 | Child care and pre-K with early educators' pay (FAM-2G), reconciliation (R2): in case `mixed` the EDU-9B fund carries it | 1.484 | **242.8** |
-| | of which child care (FAM-2.01, 2.08) | 0.651 | 102.3 |
-| | of which pre-K (FAM-2.02) | 0.493 | 80.0 |
-| | of which early educators' pay (FAM-2G.01) | 0.259 | 53.3 |
+| FAM-2 | Child care and pre-K with early educators' pay (FAM-2G), reconciliation (R2): in case `mixed` the EDU-9B fund carries it | 1.255 | **242.8** |
+| | of which child care (FAM-2.01, 2.08) | 0.524 | 102.3 |
+| | of which pre-K (FAM-2.02) | 0.411 | 80.0 |
+| | of which early educators' pay (FAM-2G.01) | 0.240 | 53.3 |
 | | of which CCDF kept for school-age children (FAM-2.04) | 0.048 | 6.0 |
 | | of which the facilities fund (FAM-2.05, FY2030-34) | 0.025 | 0 |
-| | of which the territories | 0.008 | 1.2 |
-| **Parts B-D, as booked** (the rows above) | | **3.662** | **750.0** |
+| | of which the territories | 0.007 | 1.2 |
+| **Parts B-D, as booked** (the rows above) | | **3.108** | **750.0** |
 
-A row's components can differ from its total by 0.1 in the last place, from rounding. The booked total is $3,662 billion over FY2030-39 and $750 billion in FY2040, and `test_fiscal_care.py` checks both against the dossier's path (part 1's decided pieces are $3,537 billion and $729 billion; the booked rows add part 2's items and the status rule).
+A row's components can differ from its total by 0.1 in the last place, from rounding. The booked total is $3,108 billion over FY2030-39 and $750 billion in FY2040 on the December 4 dates ($3,662 billion over FY2030-39 before stage 2 batch 3b), and `test_fiscal_care.py` checks both against the dossier's path (part 1's decided pieces are $2,988 billion and $729 billion; the booked rows add part 2's items and the status rule).
 
 | Measure, FY2040 | As booked |
 | --- | --- |

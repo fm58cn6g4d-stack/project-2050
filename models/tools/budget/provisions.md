@@ -15,7 +15,7 @@ Ten-year amounts are FY2030-39 deficit effects in trillions on the unified basis
 | Kind | Rows | Scored | Bills and base revenue | FY2030-39, $T |
 | --- | --- | --- | --- | --- |
 | Discretionary appropriation | 31 | 31 | 29 | 1.45 |
-| Mandatory (direct) spending | 60 | 60 | 56 | 24.80 |
+| Mandatory (direct) spending | 60 | 60 | 56 | 24.24 |
 | Revenue | 102 | 56 | 37 | -22.38 |
 | Interest-neutral transfer (self-funded) | 2 | 2 | 2 | 0 |
 | No direct budget effect | 22 | 15 | 15 | 0 |
@@ -93,10 +93,10 @@ Budget choice 3 (DEC-2026-11-08-05, `ASM-BILL-WINDOW`): plan totals and the D4 t
 
 | Vehicle | Bills | Window | Over its window ($B) | Ten years after it ($B) | FY2029 unpriced |
 | --- | --- | --- | --- | --- | --- |
-| R1 | 14 | FY2029-2038 | 3380 | 3059 | MOV-29 |
-| R2 | 36 | FY2030-2039 | 4949 | 5835 | none |
+| R1 | 14 | FY2029-2038 | 3432 | 3059 | MOV-29 |
+| R2 | 36 | FY2030-2039 | 4720 | 5855 | none |
 | R3 | 5 | FY2031-2040 | 626 | 483 | none |
-| FLOOR | 30 | FY2029-2038, FY2030-2039 | 16427 | 44159 | none |
+| FLOOR | 30 | FY2029-2038, FY2030-2039 | 16050 | 44159 | none |
 | APPROPS | 14 | FY2029-2038, FY2030-2039 | 551 | 851 | none |
 
 The reconciliation bills, row by row. The Byrd rule bars a reconciliation bill from adding to the deficit in any single year after its window; the test is year by year, so the last column, the sum of the ten years after the window, only shows where to look. It counts the bill's spending rows alone (its revenue is not assigned to it in the ledger, so a bill's net effect in those years is not yet known):
@@ -108,7 +108,7 @@ The reconciliation bills, row by row. The Byrd rule bars a reconciliation bill f
 | FAM-1E | R1 | FY2029-2038 | 202.6 | 0.0 |
 | HLT-1 | R1 | FY2029-2038 | 86.0 | 0.0 |
 | HLT-1E | R1 | FY2029-2038 | 193.5 | 0.0 |
-| HLT-4 | R1 | FY2029-2038 | 393.7 | 244.8 |
+| HLT-4 | R1 | FY2029-2038 | 445.7 | 244.8 |
 | HLT-6 | R1 | FY2029-2038 | -328.0 | 0.0 |
 | INC-1 | R1 | FY2029-2038 | 127.6 | 192.8 |
 | INC-2 | R1 | FY2029-2038 | 204.4 | 285.1 |
@@ -140,7 +140,7 @@ The reconciliation bills, row by row. The Byrd rule bars a reconciliation bill f
 | EDU-4 | R2 | FY2030-2039 | 30.0 | 45.2 |
 | EDU-5 | R2 | FY2030-2039 | 320.0 | 401.4 |
 | EDU-7 | R2 | FY2030-2039 | -40.0 | -57.8 |
-| FAM-2 | R2 | FY2030-2039 | 1484.0 | 2877.7 |
+| FAM-2 | R2 | FY2030-2039 | 1255.0 | 2877.7 |
 | FAM-3 | R2 | FY2030-2039 | 0.0 | 0.0 |
 | HLT-2 | R2 | FY2030-2039 | 399.0 | 0.0 |
 | HOU-1 | R2 | FY2030-2039 | 688.0 | 918.5 |
@@ -151,8 +151,8 @@ The reconciliation bills, row by row. The Byrd rule bars a reconciliation bill f
 | LAB-8 | R2 | FY2030-2039 | 34.0 | 58.2 |
 | LAB-9 | R2 | FY2030-2039 | 49.0 | 79.6 |
 | NSC-10 | R2 | FY2030-2039 | 70.0 | 110.5 |
-| RST-SSBG | R2 | FY2030-2039 | 3.0 | 5.6 |
-| RST-TANF | R2 | FY2030-2039 | 44.0 | 78.0 |
+| RST-SSBG | R2 | FY2030-2039 | 3.4 | 8.2 |
+| RST-TANF | R2 | FY2030-2039 | 43.6 | 95.7 |
 | AI-4 | R3 | FY2031-2040 | 229.5 | 362.0 |
 | CLI-5 | R3 | FY2031-2040 | 260.9 | 69.0 |
 | DEM-17 | R3 | FY2031-2040 | 26.2 | 0.0 |

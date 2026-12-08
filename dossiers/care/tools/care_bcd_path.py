@@ -16,14 +16,27 @@ Conventions:
 - Child care and pre-K run on school or program years that start in the fall (2030-31 is the first). A
   program year starting in the fall of y falls almost entirely in FY y+1, so it is counted there.
 - Readings are (low, central, high), pairing each piece's low and high, as the part files do.
+- The dates are the timeline's (`care_timeline.py`, section 5 part 3): since stage 2 batch 3b, the long-term care
+  benefit and transfer from January 1, 2036 with the bridge to December 31, 2035 (`DEC-2026-12-04-50`), new users
+  served as the workforce allows to January 1, 2039 (`-16`), every child offered a place by 2037-38 and parity in
+  2034-35 (`-15`). Each line keeps its decided level in each year (the pieces grow from their 2035 values whatever
+  the start); the dates decide when it is paid and to how many.
 """
 import importlib.util
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-spec = importlib.util.spec_from_file_location('care_repricing', HERE / 'care_repricing.py')
-R = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(R)
+
+
+def _load(name):
+    spec = importlib.util.spec_from_file_location(name, HERE / (name + '.py'))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+R = _load('care_repricing')
+T = _load('care_timeline')
 
 G = R.GROWTH
 CY = range(2029, 2041)
@@ -50,21 +63,32 @@ newb = three(lambda i: users3[i] * cost3[i] / 1e9)                         # new
 first6b = three(lambda i: (R.RELIEF_2035[i] + R.RICHER_2035[i]) / 1e9 + newb[i])
 
 
+def below_line_share(y, end_share):
+    """People below the line who leave the Medicaid home-care line after the transfer: care_repricing.ramp() started
+    at the transfer, still reaching ATTRITION_2040's share in 2040 (its definition), so the level after FY2040, which
+    the budget model carries forward, does not move with the date."""
+    return end_share * (y - T.LTC_START) / (2040 - T.LTC_START) if y >= T.LTC_START else 0.0
+
+
 def part_b(i):
     lines = {k: {} for k in ('bridge', 'memo6b', 'below_line', 'opt2', 'opt4', 'memo8c', 'opt5', 'state_option')}
     # Fiscal years (Medicaid match). $24B in FY2030 is the full 10 points (3b). The 6 entry points run from
     # FY2030 and the 4 progress points from FY2032 (HLT-4.01), so FY2030-31 pay at most 6/10. Low: entry
-    # points only. The bridge runs to December 31, 2034, so FY2035 takes its first quarter (review of #254).
+    # points only. The bridge runs to December 31 of T.BRIDGE_LAST_CY (2035, DEC-2026-12-04-50), so the next
+    # fiscal year takes its first quarter (review of #254).
     full = (0.6, 1.0, 1.0)[i]
-    for y in range(2030, 2036):
+    end = T.BRIDGE_LAST_CY + 1
+    for y in range(2030, end + 1):
         share = 0.6 if y < 2032 else full
-        lines['bridge'][y] = 24.0 * G ** (y - 2030) * share * (0.25 if y == 2035 else 1.0)
-    for y in range(2035, 2041):          # calendar years from January 1, 2035
-        t = y - 2035
+        lines['bridge'][y] = 24.0 * G ** (y - 2030) * share * (0.25 if y == end else 1.0)
+    for y in range(T.LTC_START, 2041):   # calendar years from the transfer, January 1, 2036
+        t = y - 2035                     # each piece at its decided level for the year (grown from 2035)
+        s = T.served(y)                  # new users served (HLT-9.07 as the workforce allows, DEC-2026-12-04-16)
         lines['memo6b'][y] = first6b[i] * G ** t
-        lines['below_line'][y] = -R.medicaid_home(y) * R.ramp(y, R.ATTRITION_2040[i]) / 1e9
-        lines['opt2'][y] = -0.07 * (R.RICHER_2035[i] / 1e9 + newb[i]) * G ** t
-        lines['opt4'][y] = -newb[i] * {0: 0.5, 1: 0.2 * G}.get(t, 0.0)
+        lines['below_line'][y] = -R.medicaid_home(y) * below_line_share(y, R.ATTRITION_2040[i]) / 1e9
+        # option 2's 10% lower tiers apply to the budgets paid: today's users and the new users served
+        lines['opt2'][y] = -0.07 * (R.RICHER_2035[i] / 1e9 + newb[i] * s) * G ** t
+        lines['opt4'][y] = -newb[i] * (1 - s) * G ** t     # new users not yet served (memo 17 option 4)
         lines['memo8c'][y] = R.MEMO8C_2035[i] / 1e9 * G ** t
         lines['opt5'][y] = -8.0 * G ** t
         lines['state_option'][y] = -lines['below_line'][y] * R.FMAP_REGULAR
@@ -76,27 +100,43 @@ def part_b_small():
     out = {}
     for y in range(2030, 2041):
         v = 0.3                                      # point 3, no estate recovery: under $0.5B a year
-        if y <= 2034:
+        if y <= T.BRIDGE_LAST_CY:                    # Medicaid's items until the benefit (one year later, -50)
             v += 0.45 + 4.0 + 0.1                    # point 2 MFP $0.45B; point 4 limits $2-6B; point 6 demo
         out[y] = v
     return out                                       # fiscal-year basis (Medicaid)
 
 
 # ---------------- Part C (program years) ----------------
-CC90 = {2030: 20.0, 2031: 45.0, 2032: 65.0, 2033: 85.0}     # 3c: $20B in 2030, $85B at maturity (2033)
-r_cc = (110.0 / 85.0) ** (1 / 6)                              # to 3c's $110B in FY2040 (program year 2039)
+# The mature program in each program year: 3c's $85B (child care) and $60B (pre-K) at maturity in 2033-34, grown to
+# 3c's $110B and $80B in FY2040 (program year 2039), and read back to 2030-31 at the same rates.
+r_cc = (110.0 / 85.0) ** (1 / 6)
+r_pk = (80.0 / 60.0) ** (1 / 6)
+CC_FULL = {py: 85.0 * r_cc ** (py - 2033) for py in range(2030, 2041)}
+PREK_FULL = {py: 60.0 * r_pk ** (py - 2033) for py in range(2030, 2041)}
+# As decided in November (3c): $20B and $10B in 2030-31, maturity in 2033-34. Kept for the record and for parity's
+# per-worker steps below; the booked path follows the timeline.
+CC90_DECIDED = {2030: 20.0, 2031: 45.0, 2032: 65.0, 2033: 85.0}
+PREK_DECIDED = {2030: 10.0, 2031: 30.0, 2032: 46.0, 2033: 60.0}
 for py in range(2034, 2041):
-    CC90[py] = 85.0 * r_cc ** (py - 2033)
-PREK = {2030: 10.0, 2031: 30.0, 2032: 46.0, 2033: 60.0}       # 3c: about $60B at maturity; 3s everywhere 2033-34
-r_pk = (80.0 / 60.0) ** (1 / 6)                               # to 3c's $80B in FY2040
-for py in range(2034, 2041):
-    PREK[py] = 60.0 * r_pk ** (py - 2033)
+    CC90_DECIDED[py], PREK_DECIDED[py] = CC_FULL[py], PREK_FULL[py]
+# The timeline (DEC-2026-12-04-15): the first year as decided, then places in equal steps to every child under 3 in
+# 2037-38 and every 3-year-old in 2036-37.
+CC_PLACES = {py: T.places(py, CC90_DECIDED[2030] / CC_FULL[2030], T.CC_FULL_PY) for py in CC_FULL}
+PREK_PLACES = {py: T.places(py, PREK_DECIDED[2030] / PREK_FULL[2030], T.PREK_FULL_PY) for py in PREK_FULL}
+CC90 = {py: CC_FULL[py] * CC_PLACES[py] for py in CC_FULL}
+PREK = {py: PREK_FULL[py] * PREK_PLACES[py] for py in PREK_FULL}
 FACILITIES = {py: 5.0 for py in range(2030, 2035)}            # 3c point 7
+
+
+def staff_share(cc, pk, py):
+    """Early educators on staff as a share of the mature program's, weighting child care and pre-K by cost."""
+    return (cc[py] + pk[py]) / (CC_FULL[py] + PREK_FULL[py])
 
 
 def part_c(i):
     scale = (0.62, 1.0, 1.5)[i]          # 3c's range: about $0.85-2.0T on $1.32T
-    cut = {py: -10.0 * G ** (py - 2033) for py in range(2033, 2041)}   # 80% from the fourth year (2033-34)
+    # 80% from the fourth year (2033-34), on the places offered
+    cut = {py: -10.0 * G ** (py - 2033) * CC_PLACES[py] for py in range(2033, 2041)}
     # Labor grown with wages, not prices (3d, "What is and isn't counted"): about two-thirds of child care
     # cost is labor; care wages assumed to run about 1% a year above prices from 2030 (judgment).
     wage = {py: (CC90[py] + cut.get(py, 0.0)) * (2 / 3) * (1.01 ** (py - 2030) - 1) for py in CC90}
@@ -111,12 +151,13 @@ def part_c(i):
 def part_d(i):
     lift = R.FLOOR_LIFT[i]
     floor_bridge = {y: R.medicaid_home(y) * R.LABOR_SHARE * lift * (R.FMAP_REGULAR + R.BRIDGE_POINTS) / 1e9
-                    for y in range(2030, 2035)}                                   # calendar years
+                    for y in range(2030, T.BRIDGE_LAST_CY + 1)}                   # calendar years, to the transfer
     base35 = (R.medicaid_home(2035) + R.RICHER_2035[i] + users3[i] * cost3[i]) / 1e9
     floor_plan = {y: (base35 * R.LABOR_SHARE * lift + R.NURSING_HOMES_2035 / 1e9) * G ** (y - 2035)
-                  for y in range(2035, 2041)}
+                  for y in range(T.LTC_START, 2041)}
     # memo 17 option 4 delays some new users' hours, so the floor on those hours is delayed too (not in #250)
-    floor_opt4 = {2035: -newb[i] * 0.5 * R.LABOR_SHARE * lift, 2036: -newb[i] * 0.2 * G * R.LABOR_SHARE * lift}
+    floor_opt4 = {y: -newb[i] * (1 - T.served(y)) * G ** (y - 2035) * R.LABOR_SHARE * lift
+                  for y in range(T.LTC_START, T.ALL_SERVED)}
     # memo 15 B on program years, at 90% federal, then the child care share (80%) from 2033-34.
     # Anchors (judgment, from memo 15 and 3d): the floor alone about $10B a year at maturity, scaled by the
     # program's size before then; about $25B in 2033; parity (option A's level, $45B in 2032-33 growing to
@@ -128,6 +169,18 @@ def part_d(i):
         p90[py] = 25.0 + (a_level(2036) - 25.0) * (k + 1) / 3
     for py in range(2037, 2041):
         p90[py] = a_level(py)
+    # The timeline (DEC-2026-12-04-15): parity is paid on the early educators actually on staff (the places offered),
+    # and each one's pay reaches parity in 2034-35, not 2036-37. p90 above is memo 15 B as decided: the program's
+    # staff as decided times each one's step toward parity. Its per-worker step is read back from it, kept through
+    # 2032-33's, then rises in equal steps to parity in T.PARITY_PY.
+    w_dec = {py: staff_share(CC90_DECIDED, PREK_DECIDED, py) for py in p90}
+    w_new = {py: staff_share(CC90, PREK, py) for py in p90}
+    step = {py: p90[py] / (a_level(py) * w_dec[py]) for py in p90}
+    k0 = T.SCALE_FIRST_PY - 1
+    for py in p90:
+        if py > k0:
+            step[py] = 1.0 if py >= T.PARITY_PY else step[k0] + (1.0 - step[k0]) * (py - k0) / (T.PARITY_PY - k0)
+    p90 = {py: a_level(py) * w_new[py] * step[py] for py in p90}
     pscale = (0.6, 1.0, 1.4)[i]          # memo 15's range, $15-35B on $25B in 2033
     parity = {py: v * pscale * (0.8 / 0.9 if py >= 2033 else 1.0) for py, v in p90.items()}
     staffing = {y: 1.5 for y in range(2031, 2035)}                                 # memo 16 C, calendar
@@ -162,13 +215,13 @@ TERR_BRIDGE = (0.2, 0.5, 1.0)
 
 
 def review_items(i, b, c):
-    room = {y: ROOM_BOARD_FED_2035[i] * G ** (y - 2035) for y in range(2035, 2041)}
+    room = {y: ROOM_BOARD_FED_2035[i] * G ** (y - 2035) for y in range(T.LTC_START, 2041)}
     ccdf = {py: CCDF_2026 * CCDF_SCHOOL_AGE_SHARE[i] * 1.025 ** (py - 2026) for py in range(2030, 2041)}
     c_all = {py: sum(c[k].get(py, 0.0) for k in ('child_care', 'state_share_cut', 'pre_k', 'facilities'))
              for py in range(2030, 2041)}
     terr_c = {py: v * TERR_C[i] for py, v in c_all.items()}
-    terr_b = {y: (b['memo6b'].get(y, 0) + b['memo8c'].get(y, 0)) * TERR_B[i] for y in range(2035, 2041)}
-    terr_bridge = {y: TERR_BRIDGE[i] for y in range(2030, 2035)}
+    terr_b = {y: (b['memo6b'].get(y, 0) + b['memo8c'].get(y, 0)) * TERR_B[i] for y in range(T.LTC_START, 2041)}
+    terr_bridge = {y: TERR_BRIDGE[i] for y in range(2030, T.BRIDGE_LAST_CY + 1)}
     return {'B room and board without an asset test (B-1)': fy_from_cy(room),
             'C CCDF kept for school-age children (M-2)': fy_from_py(ccdf),
             'Territories: child care and pre-K (M-1)': fy_from_py(terr_c),
