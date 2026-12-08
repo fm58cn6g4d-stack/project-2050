@@ -1,0 +1,2 @@
+policy_id,kind,component,years,account_line,share,basis,group_id,outcome_id
+INC-1U,outlay,,FY2035-,CBO-020-0906-0-1-609-M-OTH,1,"New row, placed in policy-accounts.csv: INC-1's upper tier, the B3 guard (DEC-2026-12-08-05; R07-R17 stage 2 batch 10), claimed on the earned income credit's line, so the payment where the earned income credit exceeds liability for tax, as INC-1 is. Booked as an outlay in full; for workers with pay of $70-100K much of it would offset liability (a receipt effect), but the split is not estimated",PRG-EITC,OUT-11;OUT-02
