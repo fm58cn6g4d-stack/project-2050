@@ -64,7 +64,7 @@ SMALL = 0.05            # a booking under this many points of FY2056 debt needs 
 SMALL_SUM = 0.25        # ... until those without one sum past this
 TOLERANCE = 0.005       # the last row against the booked figure, points. The test is on the level, not on each
                         # PR's change, so movement with no row can never sum past this, however many PRs it takes.
-CHECKPOINTS = ((2040, 110.042), (2050, 100.791))   # % of GDP: P4 as booked at R07-R17 stage 2's close (batch 11)
+CHECKPOINTS = ((2040, 110.377), (2050, 101.710))   # % of GDP: P4 as booked at R07-R17 stage 2's close, with the B3 guard's option B (DEC-2026-12-08-06: "Reset the checkpoints to B's path"); 110.042 and 100.791 before it
 CHECKPOINT_DEC = 'DEC-2026-12-05-14'
 KINDS = ('opening', 'booking', 're-estimate', 'offset', 'approval')
 COLUMNS = ['pr', 'date', 'kind', 'decisions', 'what', 'fy2040_deficit_bn', 'fy2040_debt_pct', 'fy2056_debt_pct',

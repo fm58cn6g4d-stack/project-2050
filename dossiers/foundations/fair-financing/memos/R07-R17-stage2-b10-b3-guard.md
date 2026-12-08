@@ -1,6 +1,6 @@
 # Memo R07-R17 stage 2, batch 10: the B3 guard, booked as option B
 
-Role: the booking memo for batch 10 of [the booking plan](R07-R17-stage2-booking-plan.md): the B3 guard as Espen chose and shaped it (`DEC-2026-12-06-13`, then `DEC-2026-12-08-02`, `-08-05` and `-08-06`), sized and booked. Status: **booked, December 8, 2026: INC-1's upper tier at 5.09% of pay between $70K and $100K, from tax year 2034; full model run.** Figures are from this branch's full rebuild and will be refreshed at the top rebuild of the combined batches 4-11 branch. [`R07-R17-stage2-b10-b3-guard-pricing.py`](R07-R17-stage2-b10-b3-guard-pricing.py) reproduces part 3's B3 readings; [`R07-R17-stage2-b10-sizing/`](R07-R17-stage2-b10-sizing/README.md) holds the sizing scripts and `options.json` behind part 2. Written by `session_01UQzgBt7rkeNyN2cU7cDEwN` on `claude/r07-r17-stage2-b3-guard`.
+Role: the booking memo for batch 10 of [the booking plan](R07-R17-stage2-booking-plan.md): the B3 guard as Espen chose and shaped it (`DEC-2026-12-06-13`, then `DEC-2026-12-08-02`, `-08-05` and `-08-06`), sized and booked. Status: **booked, December 8, 2026: INC-1's upper tier at 5.09% of pay between $70K and $100K, from tax year 2034; full model run.** Figures are from this branch's full rebuild; the top rebuild of the combined batches 4-11 branch (#658, with main) gave the same debt figures to the thousandth and the same B3 by year to a tenth. [`R07-R17-stage2-b10-b3-guard-pricing.py`](R07-R17-stage2-b10-b3-guard-pricing.py) reproduces part 3's B3 readings; [`R07-R17-stage2-b10-sizing/`](R07-R17-stage2-b10-sizing/README.md) holds the sizing scripts and `options.json` behind part 2. Written by `session_01UQzgBt7rkeNyN2cU7cDEwN` on `claude/r07-r17-stage2-b3-guard`.
 
 ## The whole federal budget first
 
@@ -55,11 +55,11 @@ FY2030-33 read 0.2, 0.3, 0.5 and 4.5% under every option except B'+timing, where
 
 | Piece | File | As booked |
 | --- | --- | --- |
-| The rule | `models/tools/household/rules.py`, `INC1_UPPER`, `inc1_upper_tier` (MOD-household 0.16.0) | `rate` 0.0509 of each worker's pay (head and spouse each) between `pay_floor` $70,000 and `pay_cap` $100,000; phase-out `po_start` $100,000 to `po_end` $130,000 of AGI, doubled on a joint return; `first_tax_year` 2034; 2026 dollars indexed as the EITC's (chained CPI-U, $10 steps); working-age units (no head or spouse 65 or over) with no qualifying child; refundable, on the EITC's line and Schedule EIC, with W-2 matching |
+| The rule | `models/tools/household/rules.py`, `INC1_UPPER`, `inc1_upper_tier` (MOD-household 0.18.0) | `rate` 0.0509 of each worker's pay (head and spouse each) between `pay_floor` $70,000 and `pay_cap` $100,000; phase-out `po_start` $100,000 to `po_end` $130,000 of AGI, doubled on a joint return; `first_tax_year` 2034; 2026 dollars indexed as the EITC's (chained CPI-U, $10 steps); working-age units (no head or spouse 65 or over) with no qualifying child; refundable, on the EITC's line and Schedule EIC, with W-2 matching |
 | The budget line | INC-1U in `ledger-bills.csv` (rail R1, general fund), `fiscal-years.csv`, `fiscal-profiles.csv` (GDP after FY2039, all continuing), `provisions.csv`; outlay on the EITC's account (`policy-accounts.csv`) | Each tax year's credit paid in the next fiscal year, as INC-1's credit is: $24.5B in FY2035 (tax year 2034) rising to $28.4B in FY2039 and **$29.4B in FY2040**; $0.132T over FY2030-39 (range $0.112-0.145T) |
 | The household row | INC1U in `incidence-rows.csv` with its profile in `incidence-phase-in.csv`; key `inc1_upper` (`keys.csv`, measured on the rule; typed shares in `incidence-keys.csv`) | Tax years 2034-39 in D3's years FY2034-39 ($0.160T), each year grown as the B3 test grows income |
 | The derivation | `models/bookings/b3_guard_booking.py` (`--write`, `--check`; `run-all.sh` runs the check) | The ledger row, the household row, its profile and the key from the rule |
-| The debt account | `#9910`, kind booking | +1.29 points of FY2056 debt; Espen's OK `DEC-2026-12-08-05`; no offset (`DEC-2026-12-08-06`) |
+| The debt account | `#658` (batch 10's row), kind booking | +1.29 points of FY2056 debt; Espen's OK `DEC-2026-12-08-05`; no offset (`DEC-2026-12-08-06`) |
 
 **The full model against the sizing.**
 

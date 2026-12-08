@@ -2,6 +2,12 @@
 
 Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"), newest first. Status: current.
 
+## 0.26.0 (2026-12-08)
+
+The B3 guard, option B (R07-R17 stage 2, batch 10: `DEC-2026-12-06-13`, `DEC-2026-12-08-02`, `-05`; the checkpoints reset to its path, `-06`, batch 11).
+- **Inputs:** a new ledger line, INC-1U (INC-1's upper tier: 5.09% of each working-age childless worker's pay between $70K and $100K, phased out over AGI $100-130K, $200-260K joint, from tax year 2034), on the general fund in `ledger-bills.csv`, `fiscal-years.csv`, `fiscal-profiles.csv` and `provisions.csv`, outlay on the EITC's account (`policy-accounts.csv`); derived from the household model's rule by `models/bookings/b3_guard_booking.py`. Each tax year is paid the fiscal year after: $24.5B in FY2035 to $29.4B in FY2040.
+- **Results:** the booked plan's FY2040 deficit $1,910.2B (3.53% of GDP; was $1,874.2B, 3.46%); debt held by the public 110.4% of GDP in FY2040 (was 110.0%), 101.7% in FY2050 (was 100.8%) and 96.6% in FY2056 (was 95.3%); the 75-year balance +0.24% of taxable payroll, a pass. Figures from the top rebuild of #658's branch (batches 4-11 with main at `920ac3b4`). A results change, so a minor version.
+
 ## 0.25.0 (2026-12-08)
 
 P4's trims (R07-R17 stage 2, batches 7, 8 and 9: `DEC-2026-12-06-02`; the health rate held on path (a), `DEC-2026-12-06-03`, `-15`, `DEC-2026-12-07-03`; the education rate held at 1.65, `-06-04`).
