@@ -76,3 +76,6 @@ NSC10,norm,,0.2387,0.4957,0.7716,0.8008,0.8309,0.8623,0.8949,0.9287,0.9637,1,the
 CLI11,norm,,0.3395,0.6695,0.7905,0.8975,1,0.772,0.53,0.4885,0.442,0.3905,the E standard: the row's booked FY2030-39 path (household_reconciliation.py write_d3)
 MW,norm,,0.04634,0.1383,0.2641,0.4244,0.6134,0.8286,0.9031,0.9335,0.9662,1,LAB-4's steps from January 2030 on the fiscal-year blend (min_wage_household.py)
 MWc,norm,,0.04445,0.1336,0.2571,0.4175,0.6087,0.8277,0.9032,0.9335,0.9662,1,LAB-4's steps from January 2030 on the fiscal-year blend (min_wage_household.py)
+SURg,norm,,0,0,0,0,0,0,0,0.9287,0.9637,1,stage G step 12: the source's booked FY2030-39 path (settlement_booking.py write_d3)
+SUR3g,norm,,0,0,0,0,0,0,0,0.9287,0.9637,1,stage G step 12: the source's booked FY2030-39 path (settlement_booking.py write_d3)
+G11Tg,norm,,0,0.7436,0.7716,0.8007,0.831,0.8624,0.8949,0.9287,0.9637,1,stage G step 12: the source's booked FY2030-39 path (settlement_booking.py write_d3)

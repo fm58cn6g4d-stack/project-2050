@@ -271,7 +271,10 @@
     "NSC10",
     "CLI11",
     "MW",
-    "MWc"
+    "MWc",
+    "SURg",
+    "SUR3g",
+    "G11Tg"
    ],
    "remove": [
     "C19b",

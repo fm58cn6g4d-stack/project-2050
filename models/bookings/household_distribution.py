@@ -52,7 +52,8 @@ for ch, ids in {
     'capital': ['LKE', 'CROP', 'FEES'],
     'taxes': ['G3', 'G9', 'G11', 'G6', 'H1b', 'GX', 'G8', 'G10', 'H1a', 'O1', 'O2', 'P1', 'EDU7', 'C18', 'C35', 'C39',
               'C41', 'C43', 'H7x', 'HCUwg', 'HCUg', 'HCW', 'HCAg', 'HCP', 'HCH', 'HEX', 'HS1', 'HS2g', 'HS3', 'EDUPg',
-              'ICH', 'GXg', 'OUTg', 'DEDg', 'SSF', 'LVc', 'IRSa', 'HXMg'],
+              'ICH', 'GXg', 'OUTg', 'DEDg', 'SSF', 'LVc', 'IRSa', 'HXMg',
+              'SURg', 'SUR3g', 'G11Tg'],   # P4's top-end measures (R07-R17 stage 2 batch 6)
     'cash': ['F1', 'INC1', 'INC3', 'INC4', 'F3', 'F5', 'E2d', 'VATRg', 'LAB9', 'LAB11', 'LAB18', 'E12',
              'H7c', 'LVb', 'LAB10', 'CLI11', 'E1h', 'AI4a', 'PH3', 'H7cm'],
     'health': ['H7h', 'PB', 'MA'],

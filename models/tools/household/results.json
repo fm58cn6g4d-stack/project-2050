@@ -3658,10 +3658,10 @@
      77
     ],
     "Q-G": [
-     14.9,
-     7.02,
+     16.12,
+     7.88,
      1.7,
-     58
+     59
     ],
     "Q-H7": [
      14.37,
@@ -4075,10 +4075,10 @@
      77
     ],
     "Q-G": [
-     14.9,
-     7.02,
+     16.12,
+     7.88,
      1.7,
-     58
+     59
     ],
     "Q-H7": [
      14.37,
@@ -5497,9 +5497,9 @@
    "models/data/household/spm.csv.gz": "2282c395e2c6c2e4589197be39d16cebbfb23fedaaf7bef10b4bf8399c34b6c7",
    "models/data/household/units.csv.gz": "931a0fa064e18cc3eed9d294b9252b6dcf2beff89381a51cc1be2344eb4794e8",
    "models/data/inputs/incidence-keys.csv": "f5717675bf75bfd9483d11ac7d649d70a7ce3337fe4feaeffd0c216c729a29c8",
-   "models/data/inputs/incidence-phase-in.csv": "412595ae157f91b2b886af1659ccd430f7264f7e85c39c21c5dcfcba1921939f",
-   "models/data/inputs/incidence-rows.csv": "7585e985b2895bb860a3e9aa4cc5ccaaa48fec425da312a47340798701d89985",
-   "models/data/inputs/scenarios.json": "a6812bcc98e40d60aef1285abd3da26406b5d8773d9d3af035f46fd1018a14c5",
+   "models/data/inputs/incidence-phase-in.csv": "44a4d23b2174592f5a9860b41c13030ed22173a35b935cc931829e48868f2872",
+   "models/data/inputs/incidence-rows.csv": "6d2e3be7e67d76a7d7c62cce70802911cd68a25679efa2463bef4cdba6a27405",
+   "models/data/inputs/scenarios.json": "60ff5a0c1eeae5f8ae167a4c45136fdbc769ca50074d8ced0c54083174d5d2c5",
    "models/tools/household/intervals.json": "87271d7926d5e16e6cde5571a790001bacfb7086d6e2d4f095a98d55d59ccdca",
    "models/tools/household/keys.csv": "9ed9d12f42b472bcbabe05bcbf6dec300c5a0a03229459a81f417f52f2f76fde",
    "models/tools/household/parameters.csv": "44ca6bae863a432b0fede272c99e9eb0a1de31f77de65ec782576de664bb1afa",
@@ -8169,27 +8169,27 @@
      },
      "Q4": {
       "benefit": 29266,
-      "cost": 24352,
-      "net": 4914,
-      "pct": 2.7
+      "cost": 24523,
+      "net": 4743,
+      "pct": 2.6
      },
      "Q5": {
       "benefit": 27499,
-      "cost": 98746,
-      "net": -71247,
-      "pct": -13.7
+      "cost": 102939,
+      "net": -75440,
+      "pct": -14.5
      },
      "Q5x": {
       "benefit": 27563,
-      "cost": 51490,
-      "net": -23927,
+      "cost": 52654,
+      "net": -25092,
       "pct": null
      },
      "T1": {
       "benefit": 26296,
-      "cost": 996610,
-      "net": -970314,
-      "pct": -22.6
+      "cost": 1058340,
+      "net": -1032044,
+      "pct": -24.0
      }
     },
     "model": {
@@ -8201,39 +8201,39 @@
      },
      "Q2": {
       "benefit": 19543,
-      "cost": 6780,
+      "cost": 6781,
       "net": 12762,
       "pct": 16.6
      },
      "Q3": {
       "benefit": 24330,
-      "cost": 13859,
-      "net": 10471,
+      "cost": 13866,
+      "net": 10464,
       "pct": 8.0
      },
      "Q4": {
       "benefit": 27025,
-      "cost": 22849,
-      "net": 4175,
+      "cost": 22980,
+      "net": 4044,
       "pct": 2.0
      },
      "Q5": {
       "benefit": 26573,
-      "cost": 94825,
-      "net": -68252,
-      "pct": -14.5
+      "cost": 98841,
+      "net": -72268,
+      "pct": -15.3
      },
      "Q5x": {
       "benefit": 26822,
-      "cost": 49888,
-      "net": -23066,
+      "cost": 51022,
+      "net": -24200,
       "pct": null
      },
      "T1": {
       "benefit": 21840,
-      "cost": 948629,
-      "net": -926789,
-      "pct": -58.9
+      "cost": 1007396,
+      "net": -985556,
+      "pct": -62.6
      }
     }
    },

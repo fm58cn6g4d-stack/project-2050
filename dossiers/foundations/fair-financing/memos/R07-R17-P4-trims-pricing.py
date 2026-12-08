@@ -146,6 +146,12 @@ BOOKED_UNBOOKED_ROWS = {
 for _row in BOOKED_UNBOOKED_ROWS.values():
     for _arg in _row:
         UNBOOKED.remove(_arg)         # each argument once; a missing one fails here rather than counting a row twice
+# P4's own top-end measures, as stage 2 books them (DEC-2026-12-06-01): the surtax from FY2037 (S14), its third point
+# (S23) and G11's $10-50M band (S24, with the $50M-$1B tier, DEC-2026-12-05-13, -06-14), in batch 6. Their
+# quick-estimate arguments leave the starting point as the booked corrections' do; the booked path carries them from the
+# full model (the tier was never in it: it lowers every package by what the full model books for it).
+BOOKED_LEVERS = ('SURMOVE', 'SUR3', 'G11L')
+LEVERS = {k: ([] if k in BOOKED_LEVERS else v) for k, v in LEVERS.items()}
 CORR = scaled(sum(CORRECTIONS.values(), []), SCALE)
 C4_NET = net(scaled(CORRECTIONS.get('C4', []), SCALE), 'HF')   # C4 is a health-fund line
 CORR_NET = scaled(sum((v for k, v in CORRECTIONS.items() if k != 'C4'), []), SCALE) + C4_NET
