@@ -2,6 +2,12 @@
 
 Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"), newest first. Status: current.
 
+## 0.22.0 (2026-12-08)
+
+The states' payment under hook (d) (`DEC-2026-12-04-09`, `-12`; booked in R07-R17 stage 2, batch 4; unbooked rows 5 and 6).
+- **Inputs:** the states keep 10% of their health and long-term care payment: HLT-7.17's states-payment component (`health_booking.STATES_SHARE` 0.9; `fiscal-years.csv`, `fiscal-components.csv`, HLT-7's ledger line) and settlement item S05 are paid at 90% of the states' former spending. A new settlement item, S22, books the holdout states' long-term care gap at the central case: 5% of the payment at 90% goes unpaid from the transfer (FY2036), growing with HLT-9.09's line ($13.3B in FY2040). The health fund's contribution share re-founds at 0.2796 (was 0.2828); the rate path is unchanged.
+- **Results:** the booked plan's FY2040 deficit $2,519.9B (4.65% of GDP; was $2,410.8B, 4.45%); debt held by the public 117.6% of GDP in FY2040 (was 116.6%) and 119.8% in FY2056 (was 115.6%); the 75-year balance +0.24% of taxable payroll, unchanged. A results change, so a minor version.
+
 ## 0.21.0 (2026-12-08)
 
 The child care and long-term care delays (`DEC-2026-12-04-15`, `-16`, `-50`; booked in R07-R17 stage 2, batch 3b; `dossiers/foundations/fair-financing/notes/b3b-care-delays.md`), with two re-estimates of the restorations deferred from batch 3 (RF-493, RF-496).

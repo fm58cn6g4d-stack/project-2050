@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-household`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.17.0 (2026-12-08)
+
+The states' payment at 90% (R07-R17 stage 2, batch 4; `DEC-2026-12-04-09`, `-12`): the snapshot ledger follows the booked plan, and D3's LTCs row (the state relief returned, on state income taxes paid) is the states' long-term care payment at 90% less the holdout states' part (S22), which is not returned.
+- **Results:** D3 (Q-G, FY2030-39 average) rises slightly in every fifth below the top, because less state relief is returned: Q1 +$15,348 (was +$15,346), Q2 +$13,235 (+$13,219), Q3 +$10,867 (+$10,821), Q4 +$4,470 (+$4,371); B3 8.6% (was 8.8%). A results change, so a minor version.
+
 ## 0.16.0 (2026-12-08)
 
 The child care and long-term care delays (R07-R17 stage 2, batch 3b; `DEC-2026-12-04-15`, `-16`, `-50`): the snapshot ledger and the phase-in shapes follow the care path's new dates. FAM-2's places grow to every child under 3 in 2037-38 (F2's shape), HLT-4's bridge runs a year longer (H4) and HLT-9 starts in 2036 (H9); the E standard's rows follow (LTCs, the states' long-term care payment from 2036, and HLT10, the floor in the plan's rates). No code, key or interface change.
