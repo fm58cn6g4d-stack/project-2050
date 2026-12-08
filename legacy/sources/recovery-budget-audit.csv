@@ -602,6 +602,7 @@ mixed,2035,INC-2B,0,13.953,13.953
 mixed,2035,INC-3,0,4.716,4.716
 mixed,2035,INC-4,0,0.552,0.552
 mixed,2035,INC-5,0,2.215,2.215
+mixed,2035,INC-1U,0,24.484,24.484
 mixed,2035,EDU-1,0,36.543,36.543
 mixed,2035,EDU-3,0,27.24,27.24
 mixed,2035,EDU-4,0,3.172,3.172
@@ -736,6 +737,7 @@ mixed,2036,INC-2B,0,14.375,14.375
 mixed,2036,INC-3,0,4.887,4.887
 mixed,2036,INC-4,0,0.572,0.572
 mixed,2036,INC-5,0,2.283,2.283
+mixed,2036,INC-1U,0,25.404,25.404
 mixed,2036,EDU-1,0,37.923,37.923
 mixed,2036,EDU-3,0,27.856,27.856
 mixed,2036,EDU-4,0,3.292,3.292
@@ -868,6 +870,7 @@ mixed,2037,INC-2B,0,14.806,14.806
 mixed,2037,INC-3,0,5.048,5.048
 mixed,2037,INC-4,0,0.582,0.582
 mixed,2037,INC-5,0,2.352,2.352
+mixed,2037,INC-1U,0,26.364,26.364
 mixed,2037,EDU-1,0,39.353,39.353
 mixed,2037,EDU-3,0,28.497,28.497
 mixed,2037,EDU-4,0,3.416,3.416
@@ -1005,6 +1008,7 @@ mixed,2038,INC-2B,0,15.248,15.248
 mixed,2038,INC-3,0,5.218,5.218
 mixed,2038,INC-4,0,0.592,0.592
 mixed,2038,INC-5,0,2.421,2.421
+mixed,2038,INC-1U,0,27.354,27.354
 mixed,2038,EDU-1,0,40.838,40.838
 mixed,2038,EDU-3,0,29.152,29.152
 mixed,2038,EDU-4,0,3.545,3.545
@@ -1143,6 +1147,7 @@ mixed,2039,INC-2B,0,15.709,15.709
 mixed,2039,INC-3,0,5.389,5.389
 mixed,2039,INC-4,0,0.612,0.612
 mixed,2039,INC-5,0,2.49,2.49
+mixed,2039,INC-1U,0,28.394,28.394
 mixed,2039,EDU-1,0,42.375,42.375
 mixed,2039,EDU-3,0,29.823,29.823
 mixed,2039,EDU-4,0,3.679,3.679
@@ -1280,6 +1285,7 @@ mixed,2040,INC-2B,0,16.177,16.177
 mixed,2040,INC-3,0,5.556,5.556
 mixed,2040,INC-4,0,0.627,0.627
 mixed,2040,INC-5,0,2.568,2.568
+mixed,2040,INC-1U,0,29.467,29.467
 mixed,2040,EDU-1,0,43.975,43.975
 mixed,2040,EDU-3,0,30.508,30.508
 mixed,2040,EDU-4,0,3.818,3.818
@@ -1412,6 +1418,7 @@ mixed,2041,INC-2B,0,16.549,16.549
 mixed,2041,INC-3,0,5.684,5.684
 mixed,2041,INC-4,0,0.641,0.641
 mixed,2041,INC-5,0,2.628,2.628
+mixed,2041,INC-1U,0,30.581,30.581
 mixed,2041,EDU-1,0,45.639,45.639
 mixed,2041,EDU-3,0,31.21,31.21
 mixed,2041,EDU-4,0,3.962,3.962
@@ -1544,6 +1551,7 @@ mixed,2042,INC-2B,0,16.93,16.93
 mixed,2042,INC-3,0,5.815,5.815
 mixed,2042,INC-4,0,0.656,0.656
 mixed,2042,INC-5,0,2.688,2.688
+mixed,2042,INC-1U,0,31.728,31.728
 mixed,2042,EDU-1,0,47.351,47.351
 mixed,2042,EDU-3,0,31.928,31.928
 mixed,2042,EDU-4,0,4.111,4.111
@@ -1675,6 +1683,7 @@ mixed,2043,INC-2B,0,17.32,17.32
 mixed,2043,INC-3,0,5.948,5.948
 mixed,2043,INC-4,0,0.671,0.671
 mixed,2043,INC-5,0,2.75,2.75
+mixed,2043,INC-1U,0,32.917,32.917
 mixed,2043,EDU-1,0,49.124,49.124
 mixed,2043,EDU-3,0,32.662,32.662
 mixed,2043,EDU-4,0,4.265,4.265
@@ -1806,6 +1815,7 @@ mixed,2044,INC-2B,0,17.718,17.718
 mixed,2044,INC-3,0,6.085,6.085
 mixed,2044,INC-4,0,0.687,0.687
 mixed,2044,INC-5,0,2.813,2.813
+mixed,2044,INC-1U,0,34.145,34.145
 mixed,2044,EDU-1,0,50.957,50.957
 mixed,2044,EDU-3,0,33.414,33.414
 mixed,2044,EDU-4,0,4.424,4.424
@@ -1937,6 +1947,7 @@ mixed,2045,INC-2B,0,18.125,18.125
 mixed,2045,INC-3,0,6.225,6.225
 mixed,2045,INC-4,0,0.702,0.702
 mixed,2045,INC-5,0,2.878,2.878
+mixed,2045,INC-1U,0,35.406,35.406
 mixed,2045,EDU-1,0,52.84,52.84
 mixed,2045,EDU-3,0,34.182,34.182
 mixed,2045,EDU-4,0,4.587,4.587
@@ -2068,6 +2079,7 @@ mixed,2046,INC-2B,0,18.542,18.542
 mixed,2046,INC-3,0,6.368,6.368
 mixed,2046,INC-4,0,0.719,0.719
 mixed,2046,INC-5,0,2.944,2.944
+mixed,2046,INC-1U,0,36.697,36.697
 mixed,2046,EDU-1,0,54.767,54.767
 mixed,2046,EDU-3,0,34.968,34.968
 mixed,2046,EDU-4,0,4.755,4.755
@@ -2199,6 +2211,7 @@ mixed,2047,INC-2B,0,18.969,18.969
 mixed,2047,INC-3,0,6.515,6.515
 mixed,2047,INC-4,0,0.735,0.735
 mixed,2047,INC-5,0,3.012,3.012
+mixed,2047,INC-1U,0,38.029,38.029
 mixed,2047,EDU-1,0,56.754,56.754
 mixed,2047,EDU-3,0,35.772,35.772
 mixed,2047,EDU-4,0,4.927,4.927
@@ -2329,6 +2342,7 @@ mixed,2048,INC-2B,0,19.405,19.405
 mixed,2048,INC-3,0,6.665,6.665
 mixed,2048,INC-4,0,0.752,0.752
 mixed,2048,INC-5,0,3.081,3.081
+mixed,2048,INC-1U,0,39.401,39.401
 mixed,2048,EDU-1,0,58.802,58.802
 mixed,2048,EDU-3,0,36.595,36.595
 mixed,2048,EDU-4,0,5.105,5.105
@@ -2459,6 +2473,7 @@ mixed,2049,INC-2B,0,19.851,19.851
 mixed,2049,INC-3,0,6.818,6.818
 mixed,2049,INC-4,0,0.769,0.769
 mixed,2049,INC-5,0,3.152,3.152
+mixed,2049,INC-1U,0,40.817,40.817
 mixed,2049,EDU-1,0,60.916,60.916
 mixed,2049,EDU-3,0,37.437,37.437
 mixed,2049,EDU-4,0,5.288,5.288
@@ -2589,6 +2604,7 @@ mixed,2050,INC-2B,0,20.308,20.308
 mixed,2050,INC-3,0,6.975,6.975
 mixed,2050,INC-4,0,0.787,0.787
 mixed,2050,INC-5,0,3.224,3.224
+mixed,2050,INC-1U,0,42.274,42.274
 mixed,2050,EDU-1,0,63.09,63.09
 mixed,2050,EDU-3,0,38.298,38.298
 mixed,2050,EDU-4,0,5.477,5.477
@@ -2718,6 +2734,7 @@ mixed,2051,INC-2B,0,20.775,20.775
 mixed,2051,INC-3,0,7.135,7.135
 mixed,2051,INC-4,0,0.805,0.805
 mixed,2051,INC-5,0,3.298,3.298
+mixed,2051,INC-1U,0,43.775,43.775
 mixed,2051,EDU-1,0,65.329,65.329
 mixed,2051,EDU-3,0,39.179,39.179
 mixed,2051,EDU-4,0,5.672,5.672
@@ -2847,6 +2864,7 @@ mixed,2052,INC-2B,0,21.253,21.253
 mixed,2052,INC-3,0,7.299,7.299
 mixed,2052,INC-4,0,0.824,0.824
 mixed,2052,INC-5,0,3.374,3.374
+mixed,2052,INC-1U,0,45.322,45.322
 mixed,2052,EDU-1,0,67.638,67.638
 mixed,2052,EDU-3,0,40.08,40.08
 mixed,2052,EDU-4,0,5.872,5.872
@@ -2976,6 +2994,7 @@ mixed,2053,INC-2B,0,21.742,21.742
 mixed,2053,INC-3,0,7.467,7.467
 mixed,2053,INC-4,0,0.843,0.843
 mixed,2053,INC-5,0,3.452,3.452
+mixed,2053,INC-1U,0,46.922,46.922
 mixed,2053,EDU-1,0,70.025,70.025
 mixed,2053,EDU-3,0,41.002,41.002
 mixed,2053,EDU-4,0,6.079,6.079
@@ -3105,6 +3124,7 @@ mixed,2054,INC-2B,0,22.242,22.242
 mixed,2054,INC-3,0,7.639,7.639
 mixed,2054,INC-4,0,0.862,0.862
 mixed,2054,INC-5,0,3.531,3.531
+mixed,2054,INC-1U,0,48.574,48.574
 mixed,2054,EDU-1,0,72.492,72.492
 mixed,2054,EDU-3,0,41.945,41.945
 mixed,2054,EDU-4,0,6.293,6.293
@@ -3234,6 +3254,7 @@ mixed,2055,INC-2B,0,22.753,22.753
 mixed,2055,INC-3,0,7.815,7.815
 mixed,2055,INC-4,0,0.882,0.882
 mixed,2055,INC-5,0,3.612,3.612
+mixed,2055,INC-1U,0,50.284,50.284
 mixed,2055,EDU-1,0,75.043,75.043
 mixed,2055,EDU-3,0,42.91,42.91
 mixed,2055,EDU-4,0,6.515,6.515
@@ -3363,6 +3384,7 @@ mixed,2056,INC-2B,0,23.277,23.277
 mixed,2056,INC-3,0,7.994,7.994
 mixed,2056,INC-4,0,0.902,0.902
 mixed,2056,INC-5,0,3.696,3.696
+mixed,2056,INC-1U,0,52.055,52.055
 mixed,2056,EDU-1,0,77.686,77.686
 mixed,2056,EDU-3,0,43.897,43.897
 mixed,2056,EDU-4,0,6.744,6.744
@@ -4061,6 +4083,7 @@ mixed_before_settlement,2035,INC-2B,0,13.953,13.953
 mixed_before_settlement,2035,INC-3,0,4.716,4.716
 mixed_before_settlement,2035,INC-4,0,0.552,0.552
 mixed_before_settlement,2035,INC-5,0,2.215,2.215
+mixed_before_settlement,2035,INC-1U,0,24.484,24.484
 mixed_before_settlement,2035,EDU-1,0,36.543,36.543
 mixed_before_settlement,2035,EDU-3,0,27.24,27.24
 mixed_before_settlement,2035,EDU-4,0,3.172,3.172
@@ -4182,6 +4205,7 @@ mixed_before_settlement,2036,INC-2B,0,14.375,14.375
 mixed_before_settlement,2036,INC-3,0,4.887,4.887
 mixed_before_settlement,2036,INC-4,0,0.572,0.572
 mixed_before_settlement,2036,INC-5,0,2.283,2.283
+mixed_before_settlement,2036,INC-1U,0,25.404,25.404
 mixed_before_settlement,2036,EDU-1,0,37.923,37.923
 mixed_before_settlement,2036,EDU-3,0,27.856,27.856
 mixed_before_settlement,2036,EDU-4,0,3.292,3.292
@@ -4299,6 +4323,7 @@ mixed_before_settlement,2037,INC-2B,0,14.806,14.806
 mixed_before_settlement,2037,INC-3,0,5.048,5.048
 mixed_before_settlement,2037,INC-4,0,0.582,0.582
 mixed_before_settlement,2037,INC-5,0,2.352,2.352
+mixed_before_settlement,2037,INC-1U,0,26.364,26.364
 mixed_before_settlement,2037,EDU-1,0,39.353,39.353
 mixed_before_settlement,2037,EDU-3,0,28.497,28.497
 mixed_before_settlement,2037,EDU-4,0,3.416,3.416
@@ -4415,6 +4440,7 @@ mixed_before_settlement,2038,INC-2B,0,15.248,15.248
 mixed_before_settlement,2038,INC-3,0,5.218,5.218
 mixed_before_settlement,2038,INC-4,0,0.592,0.592
 mixed_before_settlement,2038,INC-5,0,2.421,2.421
+mixed_before_settlement,2038,INC-1U,0,27.354,27.354
 mixed_before_settlement,2038,EDU-1,0,40.838,40.838
 mixed_before_settlement,2038,EDU-3,0,29.152,29.152
 mixed_before_settlement,2038,EDU-4,0,3.545,3.545
@@ -4531,6 +4557,7 @@ mixed_before_settlement,2039,INC-2B,0,15.709,15.709
 mixed_before_settlement,2039,INC-3,0,5.389,5.389
 mixed_before_settlement,2039,INC-4,0,0.612,0.612
 mixed_before_settlement,2039,INC-5,0,2.49,2.49
+mixed_before_settlement,2039,INC-1U,0,28.394,28.394
 mixed_before_settlement,2039,EDU-1,0,42.375,42.375
 mixed_before_settlement,2039,EDU-3,0,29.823,29.823
 mixed_before_settlement,2039,EDU-4,0,3.679,3.679
@@ -4646,6 +4673,7 @@ mixed_before_settlement,2040,INC-2B,0,16.177,16.177
 mixed_before_settlement,2040,INC-3,0,5.556,5.556
 mixed_before_settlement,2040,INC-4,0,0.627,0.627
 mixed_before_settlement,2040,INC-5,0,2.568,2.568
+mixed_before_settlement,2040,INC-1U,0,29.467,29.467
 mixed_before_settlement,2040,EDU-1,0,43.975,43.975
 mixed_before_settlement,2040,EDU-3,0,30.508,30.508
 mixed_before_settlement,2040,EDU-4,0,3.818,3.818
@@ -4757,6 +4785,7 @@ mixed_before_settlement,2041,INC-2B,0,16.549,16.549
 mixed_before_settlement,2041,INC-3,0,5.684,5.684
 mixed_before_settlement,2041,INC-4,0,0.641,0.641
 mixed_before_settlement,2041,INC-5,0,2.628,2.628
+mixed_before_settlement,2041,INC-1U,0,30.581,30.581
 mixed_before_settlement,2041,EDU-1,0,45.639,45.639
 mixed_before_settlement,2041,EDU-3,0,31.21,31.21
 mixed_before_settlement,2041,EDU-4,0,3.962,3.962
@@ -4868,6 +4897,7 @@ mixed_before_settlement,2042,INC-2B,0,16.93,16.93
 mixed_before_settlement,2042,INC-3,0,5.815,5.815
 mixed_before_settlement,2042,INC-4,0,0.656,0.656
 mixed_before_settlement,2042,INC-5,0,2.688,2.688
+mixed_before_settlement,2042,INC-1U,0,31.728,31.728
 mixed_before_settlement,2042,EDU-1,0,47.351,47.351
 mixed_before_settlement,2042,EDU-3,0,31.928,31.928
 mixed_before_settlement,2042,EDU-4,0,4.111,4.111
@@ -4978,6 +5008,7 @@ mixed_before_settlement,2043,INC-2B,0,17.32,17.32
 mixed_before_settlement,2043,INC-3,0,5.948,5.948
 mixed_before_settlement,2043,INC-4,0,0.671,0.671
 mixed_before_settlement,2043,INC-5,0,2.75,2.75
+mixed_before_settlement,2043,INC-1U,0,32.917,32.917
 mixed_before_settlement,2043,EDU-1,0,49.124,49.124
 mixed_before_settlement,2043,EDU-3,0,32.662,32.662
 mixed_before_settlement,2043,EDU-4,0,4.265,4.265
@@ -5088,6 +5119,7 @@ mixed_before_settlement,2044,INC-2B,0,17.718,17.718
 mixed_before_settlement,2044,INC-3,0,6.085,6.085
 mixed_before_settlement,2044,INC-4,0,0.687,0.687
 mixed_before_settlement,2044,INC-5,0,2.813,2.813
+mixed_before_settlement,2044,INC-1U,0,34.145,34.145
 mixed_before_settlement,2044,EDU-1,0,50.957,50.957
 mixed_before_settlement,2044,EDU-3,0,33.414,33.414
 mixed_before_settlement,2044,EDU-4,0,4.424,4.424
@@ -5198,6 +5230,7 @@ mixed_before_settlement,2045,INC-2B,0,18.125,18.125
 mixed_before_settlement,2045,INC-3,0,6.225,6.225
 mixed_before_settlement,2045,INC-4,0,0.702,0.702
 mixed_before_settlement,2045,INC-5,0,2.878,2.878
+mixed_before_settlement,2045,INC-1U,0,35.406,35.406
 mixed_before_settlement,2045,EDU-1,0,52.84,52.84
 mixed_before_settlement,2045,EDU-3,0,34.182,34.182
 mixed_before_settlement,2045,EDU-4,0,4.587,4.587
@@ -5308,6 +5341,7 @@ mixed_before_settlement,2046,INC-2B,0,18.542,18.542
 mixed_before_settlement,2046,INC-3,0,6.368,6.368
 mixed_before_settlement,2046,INC-4,0,0.719,0.719
 mixed_before_settlement,2046,INC-5,0,2.944,2.944
+mixed_before_settlement,2046,INC-1U,0,36.697,36.697
 mixed_before_settlement,2046,EDU-1,0,54.767,54.767
 mixed_before_settlement,2046,EDU-3,0,34.968,34.968
 mixed_before_settlement,2046,EDU-4,0,4.755,4.755
@@ -5418,6 +5452,7 @@ mixed_before_settlement,2047,INC-2B,0,18.969,18.969
 mixed_before_settlement,2047,INC-3,0,6.515,6.515
 mixed_before_settlement,2047,INC-4,0,0.735,0.735
 mixed_before_settlement,2047,INC-5,0,3.012,3.012
+mixed_before_settlement,2047,INC-1U,0,38.029,38.029
 mixed_before_settlement,2047,EDU-1,0,56.754,56.754
 mixed_before_settlement,2047,EDU-3,0,35.772,35.772
 mixed_before_settlement,2047,EDU-4,0,4.927,4.927
@@ -5527,6 +5562,7 @@ mixed_before_settlement,2048,INC-2B,0,19.405,19.405
 mixed_before_settlement,2048,INC-3,0,6.665,6.665
 mixed_before_settlement,2048,INC-4,0,0.752,0.752
 mixed_before_settlement,2048,INC-5,0,3.081,3.081
+mixed_before_settlement,2048,INC-1U,0,39.401,39.401
 mixed_before_settlement,2048,EDU-1,0,58.802,58.802
 mixed_before_settlement,2048,EDU-3,0,36.595,36.595
 mixed_before_settlement,2048,EDU-4,0,5.105,5.105
@@ -5636,6 +5672,7 @@ mixed_before_settlement,2049,INC-2B,0,19.851,19.851
 mixed_before_settlement,2049,INC-3,0,6.818,6.818
 mixed_before_settlement,2049,INC-4,0,0.769,0.769
 mixed_before_settlement,2049,INC-5,0,3.152,3.152
+mixed_before_settlement,2049,INC-1U,0,40.817,40.817
 mixed_before_settlement,2049,EDU-1,0,60.916,60.916
 mixed_before_settlement,2049,EDU-3,0,37.437,37.437
 mixed_before_settlement,2049,EDU-4,0,5.288,5.288
@@ -5745,6 +5782,7 @@ mixed_before_settlement,2050,INC-2B,0,20.308,20.308
 mixed_before_settlement,2050,INC-3,0,6.975,6.975
 mixed_before_settlement,2050,INC-4,0,0.787,0.787
 mixed_before_settlement,2050,INC-5,0,3.224,3.224
+mixed_before_settlement,2050,INC-1U,0,42.274,42.274
 mixed_before_settlement,2050,EDU-1,0,63.09,63.09
 mixed_before_settlement,2050,EDU-3,0,38.298,38.298
 mixed_before_settlement,2050,EDU-4,0,5.477,5.477
@@ -5854,6 +5892,7 @@ mixed_before_settlement,2051,INC-2B,0,20.775,20.775
 mixed_before_settlement,2051,INC-3,0,7.135,7.135
 mixed_before_settlement,2051,INC-4,0,0.805,0.805
 mixed_before_settlement,2051,INC-5,0,3.298,3.298
+mixed_before_settlement,2051,INC-1U,0,43.775,43.775
 mixed_before_settlement,2051,EDU-1,0,65.329,65.329
 mixed_before_settlement,2051,EDU-3,0,39.179,39.179
 mixed_before_settlement,2051,EDU-4,0,5.672,5.672
@@ -5963,6 +6002,7 @@ mixed_before_settlement,2052,INC-2B,0,21.253,21.253
 mixed_before_settlement,2052,INC-3,0,7.299,7.299
 mixed_before_settlement,2052,INC-4,0,0.824,0.824
 mixed_before_settlement,2052,INC-5,0,3.374,3.374
+mixed_before_settlement,2052,INC-1U,0,45.322,45.322
 mixed_before_settlement,2052,EDU-1,0,67.638,67.638
 mixed_before_settlement,2052,EDU-3,0,40.08,40.08
 mixed_before_settlement,2052,EDU-4,0,5.872,5.872
@@ -6072,6 +6112,7 @@ mixed_before_settlement,2053,INC-2B,0,21.742,21.742
 mixed_before_settlement,2053,INC-3,0,7.467,7.467
 mixed_before_settlement,2053,INC-4,0,0.843,0.843
 mixed_before_settlement,2053,INC-5,0,3.452,3.452
+mixed_before_settlement,2053,INC-1U,0,46.922,46.922
 mixed_before_settlement,2053,EDU-1,0,70.025,70.025
 mixed_before_settlement,2053,EDU-3,0,41.002,41.002
 mixed_before_settlement,2053,EDU-4,0,6.079,6.079
@@ -6181,6 +6222,7 @@ mixed_before_settlement,2054,INC-2B,0,22.242,22.242
 mixed_before_settlement,2054,INC-3,0,7.639,7.639
 mixed_before_settlement,2054,INC-4,0,0.862,0.862
 mixed_before_settlement,2054,INC-5,0,3.531,3.531
+mixed_before_settlement,2054,INC-1U,0,48.574,48.574
 mixed_before_settlement,2054,EDU-1,0,72.492,72.492
 mixed_before_settlement,2054,EDU-3,0,41.945,41.945
 mixed_before_settlement,2054,EDU-4,0,6.293,6.293
@@ -6290,6 +6332,7 @@ mixed_before_settlement,2055,INC-2B,0,22.753,22.753
 mixed_before_settlement,2055,INC-3,0,7.815,7.815
 mixed_before_settlement,2055,INC-4,0,0.882,0.882
 mixed_before_settlement,2055,INC-5,0,3.612,3.612
+mixed_before_settlement,2055,INC-1U,0,50.284,50.284
 mixed_before_settlement,2055,EDU-1,0,75.043,75.043
 mixed_before_settlement,2055,EDU-3,0,42.91,42.91
 mixed_before_settlement,2055,EDU-4,0,6.515,6.515
@@ -6399,6 +6442,7 @@ mixed_before_settlement,2056,INC-2B,0,23.277,23.277
 mixed_before_settlement,2056,INC-3,0,7.994,7.994
 mixed_before_settlement,2056,INC-4,0,0.902,0.902
 mixed_before_settlement,2056,INC-5,0,3.696,3.696
+mixed_before_settlement,2056,INC-1U,0,52.055,52.055
 mixed_before_settlement,2056,EDU-1,0,77.686,77.686
 mixed_before_settlement,2056,EDU-3,0,43.897,43.897
 mixed_before_settlement,2056,EDU-4,0,6.744,6.744
@@ -7099,6 +7143,7 @@ larger_payroll,2035,INC-2B,0,13.953,13.953
 larger_payroll,2035,INC-3,0,4.716,4.716
 larger_payroll,2035,INC-4,0,0.552,0.552
 larger_payroll,2035,INC-5,0,2.215,2.215
+larger_payroll,2035,INC-1U,0,24.484,24.484
 larger_payroll,2035,EDU-1,0,36.543,36.543
 larger_payroll,2035,EDU-3,0,27.24,27.24
 larger_payroll,2035,EDU-4,0,3.172,3.172
@@ -7234,6 +7279,7 @@ larger_payroll,2036,INC-2B,0,14.375,14.375
 larger_payroll,2036,INC-3,0,4.887,4.887
 larger_payroll,2036,INC-4,0,0.572,0.572
 larger_payroll,2036,INC-5,0,2.283,2.283
+larger_payroll,2036,INC-1U,0,25.404,25.404
 larger_payroll,2036,EDU-1,0,37.923,37.923
 larger_payroll,2036,EDU-3,0,27.856,27.856
 larger_payroll,2036,EDU-4,0,3.292,3.292
@@ -7366,6 +7412,7 @@ larger_payroll,2037,INC-2B,0,14.806,14.806
 larger_payroll,2037,INC-3,0,5.048,5.048
 larger_payroll,2037,INC-4,0,0.582,0.582
 larger_payroll,2037,INC-5,0,2.352,2.352
+larger_payroll,2037,INC-1U,0,26.364,26.364
 larger_payroll,2037,EDU-1,0,39.353,39.353
 larger_payroll,2037,EDU-3,0,28.497,28.497
 larger_payroll,2037,EDU-4,0,3.416,3.416
@@ -7503,6 +7550,7 @@ larger_payroll,2038,INC-2B,0,15.248,15.248
 larger_payroll,2038,INC-3,0,5.218,5.218
 larger_payroll,2038,INC-4,0,0.592,0.592
 larger_payroll,2038,INC-5,0,2.421,2.421
+larger_payroll,2038,INC-1U,0,27.354,27.354
 larger_payroll,2038,EDU-1,0,40.838,40.838
 larger_payroll,2038,EDU-3,0,29.152,29.152
 larger_payroll,2038,EDU-4,0,3.545,3.545
@@ -7641,6 +7689,7 @@ larger_payroll,2039,INC-2B,0,15.709,15.709
 larger_payroll,2039,INC-3,0,5.389,5.389
 larger_payroll,2039,INC-4,0,0.612,0.612
 larger_payroll,2039,INC-5,0,2.49,2.49
+larger_payroll,2039,INC-1U,0,28.394,28.394
 larger_payroll,2039,EDU-1,0,42.375,42.375
 larger_payroll,2039,EDU-3,0,29.823,29.823
 larger_payroll,2039,EDU-4,0,3.679,3.679
@@ -7778,6 +7827,7 @@ larger_payroll,2040,INC-2B,0,16.177,16.177
 larger_payroll,2040,INC-3,0,5.556,5.556
 larger_payroll,2040,INC-4,0,0.627,0.627
 larger_payroll,2040,INC-5,0,2.568,2.568
+larger_payroll,2040,INC-1U,0,29.467,29.467
 larger_payroll,2040,EDU-1,0,43.975,43.975
 larger_payroll,2040,EDU-3,0,30.508,30.508
 larger_payroll,2040,EDU-4,0,3.818,3.818
@@ -7910,6 +7960,7 @@ larger_payroll,2041,INC-2B,0,16.549,16.549
 larger_payroll,2041,INC-3,0,5.684,5.684
 larger_payroll,2041,INC-4,0,0.641,0.641
 larger_payroll,2041,INC-5,0,2.628,2.628
+larger_payroll,2041,INC-1U,0,30.581,30.581
 larger_payroll,2041,EDU-1,0,45.639,45.639
 larger_payroll,2041,EDU-3,0,31.21,31.21
 larger_payroll,2041,EDU-4,0,3.962,3.962
@@ -8042,6 +8093,7 @@ larger_payroll,2042,INC-2B,0,16.93,16.93
 larger_payroll,2042,INC-3,0,5.815,5.815
 larger_payroll,2042,INC-4,0,0.656,0.656
 larger_payroll,2042,INC-5,0,2.688,2.688
+larger_payroll,2042,INC-1U,0,31.728,31.728
 larger_payroll,2042,EDU-1,0,47.351,47.351
 larger_payroll,2042,EDU-3,0,31.928,31.928
 larger_payroll,2042,EDU-4,0,4.111,4.111
@@ -8173,6 +8225,7 @@ larger_payroll,2043,INC-2B,0,17.32,17.32
 larger_payroll,2043,INC-3,0,5.948,5.948
 larger_payroll,2043,INC-4,0,0.671,0.671
 larger_payroll,2043,INC-5,0,2.75,2.75
+larger_payroll,2043,INC-1U,0,32.917,32.917
 larger_payroll,2043,EDU-1,0,49.124,49.124
 larger_payroll,2043,EDU-3,0,32.662,32.662
 larger_payroll,2043,EDU-4,0,4.265,4.265
@@ -8304,6 +8357,7 @@ larger_payroll,2044,INC-2B,0,17.718,17.718
 larger_payroll,2044,INC-3,0,6.085,6.085
 larger_payroll,2044,INC-4,0,0.687,0.687
 larger_payroll,2044,INC-5,0,2.813,2.813
+larger_payroll,2044,INC-1U,0,34.145,34.145
 larger_payroll,2044,EDU-1,0,50.957,50.957
 larger_payroll,2044,EDU-3,0,33.414,33.414
 larger_payroll,2044,EDU-4,0,4.424,4.424
@@ -8435,6 +8489,7 @@ larger_payroll,2045,INC-2B,0,18.125,18.125
 larger_payroll,2045,INC-3,0,6.225,6.225
 larger_payroll,2045,INC-4,0,0.702,0.702
 larger_payroll,2045,INC-5,0,2.878,2.878
+larger_payroll,2045,INC-1U,0,35.406,35.406
 larger_payroll,2045,EDU-1,0,52.84,52.84
 larger_payroll,2045,EDU-3,0,34.182,34.182
 larger_payroll,2045,EDU-4,0,4.587,4.587
@@ -8566,6 +8621,7 @@ larger_payroll,2046,INC-2B,0,18.542,18.542
 larger_payroll,2046,INC-3,0,6.368,6.368
 larger_payroll,2046,INC-4,0,0.719,0.719
 larger_payroll,2046,INC-5,0,2.944,2.944
+larger_payroll,2046,INC-1U,0,36.697,36.697
 larger_payroll,2046,EDU-1,0,54.767,54.767
 larger_payroll,2046,EDU-3,0,34.968,34.968
 larger_payroll,2046,EDU-4,0,4.755,4.755
@@ -8697,6 +8753,7 @@ larger_payroll,2047,INC-2B,0,18.969,18.969
 larger_payroll,2047,INC-3,0,6.515,6.515
 larger_payroll,2047,INC-4,0,0.735,0.735
 larger_payroll,2047,INC-5,0,3.012,3.012
+larger_payroll,2047,INC-1U,0,38.029,38.029
 larger_payroll,2047,EDU-1,0,56.754,56.754
 larger_payroll,2047,EDU-3,0,35.772,35.772
 larger_payroll,2047,EDU-4,0,4.927,4.927
@@ -8827,6 +8884,7 @@ larger_payroll,2048,INC-2B,0,19.405,19.405
 larger_payroll,2048,INC-3,0,6.665,6.665
 larger_payroll,2048,INC-4,0,0.752,0.752
 larger_payroll,2048,INC-5,0,3.081,3.081
+larger_payroll,2048,INC-1U,0,39.401,39.401
 larger_payroll,2048,EDU-1,0,58.802,58.802
 larger_payroll,2048,EDU-3,0,36.595,36.595
 larger_payroll,2048,EDU-4,0,5.105,5.105
@@ -8957,6 +9015,7 @@ larger_payroll,2049,INC-2B,0,19.851,19.851
 larger_payroll,2049,INC-3,0,6.818,6.818
 larger_payroll,2049,INC-4,0,0.769,0.769
 larger_payroll,2049,INC-5,0,3.152,3.152
+larger_payroll,2049,INC-1U,0,40.817,40.817
 larger_payroll,2049,EDU-1,0,60.916,60.916
 larger_payroll,2049,EDU-3,0,37.437,37.437
 larger_payroll,2049,EDU-4,0,5.288,5.288
@@ -9087,6 +9146,7 @@ larger_payroll,2050,INC-2B,0,20.308,20.308
 larger_payroll,2050,INC-3,0,6.975,6.975
 larger_payroll,2050,INC-4,0,0.787,0.787
 larger_payroll,2050,INC-5,0,3.224,3.224
+larger_payroll,2050,INC-1U,0,42.274,42.274
 larger_payroll,2050,EDU-1,0,63.09,63.09
 larger_payroll,2050,EDU-3,0,38.298,38.298
 larger_payroll,2050,EDU-4,0,5.477,5.477
@@ -9216,6 +9276,7 @@ larger_payroll,2051,INC-2B,0,20.775,20.775
 larger_payroll,2051,INC-3,0,7.135,7.135
 larger_payroll,2051,INC-4,0,0.805,0.805
 larger_payroll,2051,INC-5,0,3.298,3.298
+larger_payroll,2051,INC-1U,0,43.775,43.775
 larger_payroll,2051,EDU-1,0,65.329,65.329
 larger_payroll,2051,EDU-3,0,39.179,39.179
 larger_payroll,2051,EDU-4,0,5.672,5.672
@@ -9345,6 +9406,7 @@ larger_payroll,2052,INC-2B,0,21.253,21.253
 larger_payroll,2052,INC-3,0,7.299,7.299
 larger_payroll,2052,INC-4,0,0.824,0.824
 larger_payroll,2052,INC-5,0,3.374,3.374
+larger_payroll,2052,INC-1U,0,45.322,45.322
 larger_payroll,2052,EDU-1,0,67.638,67.638
 larger_payroll,2052,EDU-3,0,40.08,40.08
 larger_payroll,2052,EDU-4,0,5.872,5.872
@@ -9474,6 +9536,7 @@ larger_payroll,2053,INC-2B,0,21.742,21.742
 larger_payroll,2053,INC-3,0,7.467,7.467
 larger_payroll,2053,INC-4,0,0.843,0.843
 larger_payroll,2053,INC-5,0,3.452,3.452
+larger_payroll,2053,INC-1U,0,46.922,46.922
 larger_payroll,2053,EDU-1,0,70.025,70.025
 larger_payroll,2053,EDU-3,0,41.002,41.002
 larger_payroll,2053,EDU-4,0,6.079,6.079
@@ -9603,6 +9666,7 @@ larger_payroll,2054,INC-2B,0,22.242,22.242
 larger_payroll,2054,INC-3,0,7.639,7.639
 larger_payroll,2054,INC-4,0,0.862,0.862
 larger_payroll,2054,INC-5,0,3.531,3.531
+larger_payroll,2054,INC-1U,0,48.574,48.574
 larger_payroll,2054,EDU-1,0,72.492,72.492
 larger_payroll,2054,EDU-3,0,41.945,41.945
 larger_payroll,2054,EDU-4,0,6.293,6.293
@@ -9732,6 +9796,7 @@ larger_payroll,2055,INC-2B,0,22.753,22.753
 larger_payroll,2055,INC-3,0,7.815,7.815
 larger_payroll,2055,INC-4,0,0.882,0.882
 larger_payroll,2055,INC-5,0,3.612,3.612
+larger_payroll,2055,INC-1U,0,50.284,50.284
 larger_payroll,2055,EDU-1,0,75.043,75.043
 larger_payroll,2055,EDU-3,0,42.91,42.91
 larger_payroll,2055,EDU-4,0,6.515,6.515
@@ -9861,6 +9926,7 @@ larger_payroll,2056,INC-2B,0,23.277,23.277
 larger_payroll,2056,INC-3,0,7.994,7.994
 larger_payroll,2056,INC-4,0,0.902,0.902
 larger_payroll,2056,INC-5,0,3.696,3.696
+larger_payroll,2056,INC-1U,0,52.055,52.055
 larger_payroll,2056,EDU-1,0,77.686,77.686
 larger_payroll,2056,EDU-3,0,43.897,43.897
 larger_payroll,2056,EDU-4,0,6.744,6.744
@@ -10584,6 +10650,7 @@ mixed_downside,2035,INC-2B,0,13.953,13.953
 mixed_downside,2035,INC-3,0,4.716,4.716
 mixed_downside,2035,INC-4,0,0.552,0.552
 mixed_downside,2035,INC-5,0,2.215,2.215
+mixed_downside,2035,INC-1U,0,24.484,24.484
 mixed_downside,2035,EDU-1,0,36.543,36.543
 mixed_downside,2035,EDU-3,0,27.24,27.24
 mixed_downside,2035,EDU-4,0,3.172,3.172
@@ -10719,6 +10786,7 @@ mixed_downside,2036,INC-2B,0,14.375,14.375
 mixed_downside,2036,INC-3,0,4.887,4.887
 mixed_downside,2036,INC-4,0,0.572,0.572
 mixed_downside,2036,INC-5,0,2.283,2.283
+mixed_downside,2036,INC-1U,0,25.404,25.404
 mixed_downside,2036,EDU-1,0,37.923,37.923
 mixed_downside,2036,EDU-3,0,27.856,27.856
 mixed_downside,2036,EDU-4,0,3.292,3.292
@@ -10852,6 +10920,7 @@ mixed_downside,2037,INC-2B,0,14.806,14.806
 mixed_downside,2037,INC-3,0,5.048,5.048
 mixed_downside,2037,INC-4,0,0.582,0.582
 mixed_downside,2037,INC-5,0,2.352,2.352
+mixed_downside,2037,INC-1U,0,26.364,26.364
 mixed_downside,2037,EDU-1,0,39.353,39.353
 mixed_downside,2037,EDU-3,0,28.497,28.497
 mixed_downside,2037,EDU-4,0,3.416,3.416
@@ -10990,6 +11059,7 @@ mixed_downside,2038,INC-2B,0,15.248,15.248
 mixed_downside,2038,INC-3,0,5.218,5.218
 mixed_downside,2038,INC-4,0,0.592,0.592
 mixed_downside,2038,INC-5,0,2.421,2.421
+mixed_downside,2038,INC-1U,0,27.354,27.354
 mixed_downside,2038,EDU-1,0,40.838,40.838
 mixed_downside,2038,EDU-3,0,29.152,29.152
 mixed_downside,2038,EDU-4,0,3.545,3.545
@@ -11129,6 +11199,7 @@ mixed_downside,2039,INC-2B,0,15.709,15.709
 mixed_downside,2039,INC-3,0,5.389,5.389
 mixed_downside,2039,INC-4,0,0.612,0.612
 mixed_downside,2039,INC-5,0,2.49,2.49
+mixed_downside,2039,INC-1U,0,28.394,28.394
 mixed_downside,2039,EDU-1,0,42.375,42.375
 mixed_downside,2039,EDU-3,0,29.823,29.823
 mixed_downside,2039,EDU-4,0,3.679,3.679
@@ -11267,6 +11338,7 @@ mixed_downside,2040,INC-2B,0,16.177,16.177
 mixed_downside,2040,INC-3,0,5.556,5.556
 mixed_downside,2040,INC-4,0,0.627,0.627
 mixed_downside,2040,INC-5,0,2.568,2.568
+mixed_downside,2040,INC-1U,0,29.467,29.467
 mixed_downside,2040,EDU-1,0,43.975,43.975
 mixed_downside,2040,EDU-3,0,30.508,30.508
 mixed_downside,2040,EDU-4,0,3.818,3.818
@@ -11400,6 +11472,7 @@ mixed_downside,2041,INC-2B,0,16.549,16.549
 mixed_downside,2041,INC-3,0,5.684,5.684
 mixed_downside,2041,INC-4,0,0.641,0.641
 mixed_downside,2041,INC-5,0,2.628,2.628
+mixed_downside,2041,INC-1U,0,30.581,30.581
 mixed_downside,2041,EDU-1,0,45.639,45.639
 mixed_downside,2041,EDU-3,0,31.21,31.21
 mixed_downside,2041,EDU-4,0,3.962,3.962
@@ -11533,6 +11606,7 @@ mixed_downside,2042,INC-2B,0,16.93,16.93
 mixed_downside,2042,INC-3,0,5.815,5.815
 mixed_downside,2042,INC-4,0,0.656,0.656
 mixed_downside,2042,INC-5,0,2.688,2.688
+mixed_downside,2042,INC-1U,0,31.728,31.728
 mixed_downside,2042,EDU-1,0,47.351,47.351
 mixed_downside,2042,EDU-3,0,31.928,31.928
 mixed_downside,2042,EDU-4,0,4.111,4.111
@@ -11665,6 +11739,7 @@ mixed_downside,2043,INC-2B,0,17.32,17.32
 mixed_downside,2043,INC-3,0,5.948,5.948
 mixed_downside,2043,INC-4,0,0.671,0.671
 mixed_downside,2043,INC-5,0,2.75,2.75
+mixed_downside,2043,INC-1U,0,32.917,32.917
 mixed_downside,2043,EDU-1,0,49.124,49.124
 mixed_downside,2043,EDU-3,0,32.662,32.662
 mixed_downside,2043,EDU-4,0,4.265,4.265
@@ -11797,6 +11872,7 @@ mixed_downside,2044,INC-2B,0,17.718,17.718
 mixed_downside,2044,INC-3,0,6.085,6.085
 mixed_downside,2044,INC-4,0,0.687,0.687
 mixed_downside,2044,INC-5,0,2.813,2.813
+mixed_downside,2044,INC-1U,0,34.145,34.145
 mixed_downside,2044,EDU-1,0,50.957,50.957
 mixed_downside,2044,EDU-3,0,33.414,33.414
 mixed_downside,2044,EDU-4,0,4.424,4.424
@@ -11929,6 +12005,7 @@ mixed_downside,2045,INC-2B,0,18.125,18.125
 mixed_downside,2045,INC-3,0,6.225,6.225
 mixed_downside,2045,INC-4,0,0.702,0.702
 mixed_downside,2045,INC-5,0,2.878,2.878
+mixed_downside,2045,INC-1U,0,35.406,35.406
 mixed_downside,2045,EDU-1,0,52.84,52.84
 mixed_downside,2045,EDU-3,0,34.182,34.182
 mixed_downside,2045,EDU-4,0,4.587,4.587
@@ -12061,6 +12138,7 @@ mixed_downside,2046,INC-2B,0,18.542,18.542
 mixed_downside,2046,INC-3,0,6.368,6.368
 mixed_downside,2046,INC-4,0,0.719,0.719
 mixed_downside,2046,INC-5,0,2.944,2.944
+mixed_downside,2046,INC-1U,0,36.697,36.697
 mixed_downside,2046,EDU-1,0,54.767,54.767
 mixed_downside,2046,EDU-3,0,34.968,34.968
 mixed_downside,2046,EDU-4,0,4.755,4.755
@@ -12193,6 +12271,7 @@ mixed_downside,2047,INC-2B,0,18.969,18.969
 mixed_downside,2047,INC-3,0,6.515,6.515
 mixed_downside,2047,INC-4,0,0.735,0.735
 mixed_downside,2047,INC-5,0,3.012,3.012
+mixed_downside,2047,INC-1U,0,38.029,38.029
 mixed_downside,2047,EDU-1,0,56.754,56.754
 mixed_downside,2047,EDU-3,0,35.772,35.772
 mixed_downside,2047,EDU-4,0,4.927,4.927
@@ -12324,6 +12403,7 @@ mixed_downside,2048,INC-2B,0,19.405,19.405
 mixed_downside,2048,INC-3,0,6.665,6.665
 mixed_downside,2048,INC-4,0,0.752,0.752
 mixed_downside,2048,INC-5,0,3.081,3.081
+mixed_downside,2048,INC-1U,0,39.401,39.401
 mixed_downside,2048,EDU-1,0,58.802,58.802
 mixed_downside,2048,EDU-3,0,36.595,36.595
 mixed_downside,2048,EDU-4,0,5.105,5.105
@@ -12455,6 +12535,7 @@ mixed_downside,2049,INC-2B,0,19.851,19.851
 mixed_downside,2049,INC-3,0,6.818,6.818
 mixed_downside,2049,INC-4,0,0.769,0.769
 mixed_downside,2049,INC-5,0,3.152,3.152
+mixed_downside,2049,INC-1U,0,40.817,40.817
 mixed_downside,2049,EDU-1,0,60.916,60.916
 mixed_downside,2049,EDU-3,0,37.437,37.437
 mixed_downside,2049,EDU-4,0,5.288,5.288
@@ -12586,6 +12667,7 @@ mixed_downside,2050,INC-2B,0,20.308,20.308
 mixed_downside,2050,INC-3,0,6.975,6.975
 mixed_downside,2050,INC-4,0,0.787,0.787
 mixed_downside,2050,INC-5,0,3.224,3.224
+mixed_downside,2050,INC-1U,0,42.274,42.274
 mixed_downside,2050,EDU-1,0,63.09,63.09
 mixed_downside,2050,EDU-3,0,38.298,38.298
 mixed_downside,2050,EDU-4,0,5.477,5.477
@@ -12716,6 +12798,7 @@ mixed_downside,2051,INC-2B,0,20.775,20.775
 mixed_downside,2051,INC-3,0,7.135,7.135
 mixed_downside,2051,INC-4,0,0.805,0.805
 mixed_downside,2051,INC-5,0,3.298,3.298
+mixed_downside,2051,INC-1U,0,43.775,43.775
 mixed_downside,2051,EDU-1,0,65.329,65.329
 mixed_downside,2051,EDU-3,0,39.179,39.179
 mixed_downside,2051,EDU-4,0,5.672,5.672
@@ -12846,6 +12929,7 @@ mixed_downside,2052,INC-2B,0,21.253,21.253
 mixed_downside,2052,INC-3,0,7.299,7.299
 mixed_downside,2052,INC-4,0,0.824,0.824
 mixed_downside,2052,INC-5,0,3.374,3.374
+mixed_downside,2052,INC-1U,0,45.322,45.322
 mixed_downside,2052,EDU-1,0,67.638,67.638
 mixed_downside,2052,EDU-3,0,40.08,40.08
 mixed_downside,2052,EDU-4,0,5.872,5.872
@@ -12976,6 +13060,7 @@ mixed_downside,2053,INC-2B,0,21.742,21.742
 mixed_downside,2053,INC-3,0,7.467,7.467
 mixed_downside,2053,INC-4,0,0.843,0.843
 mixed_downside,2053,INC-5,0,3.452,3.452
+mixed_downside,2053,INC-1U,0,46.922,46.922
 mixed_downside,2053,EDU-1,0,70.025,70.025
 mixed_downside,2053,EDU-3,0,41.002,41.002
 mixed_downside,2053,EDU-4,0,6.079,6.079
@@ -13106,6 +13191,7 @@ mixed_downside,2054,INC-2B,0,22.242,22.242
 mixed_downside,2054,INC-3,0,7.639,7.639
 mixed_downside,2054,INC-4,0,0.862,0.862
 mixed_downside,2054,INC-5,0,3.531,3.531
+mixed_downside,2054,INC-1U,0,48.574,48.574
 mixed_downside,2054,EDU-1,0,72.492,72.492
 mixed_downside,2054,EDU-3,0,41.945,41.945
 mixed_downside,2054,EDU-4,0,6.293,6.293
@@ -13236,6 +13322,7 @@ mixed_downside,2055,INC-2B,0,22.753,22.753
 mixed_downside,2055,INC-3,0,7.815,7.815
 mixed_downside,2055,INC-4,0,0.882,0.882
 mixed_downside,2055,INC-5,0,3.612,3.612
+mixed_downside,2055,INC-1U,0,50.284,50.284
 mixed_downside,2055,EDU-1,0,75.043,75.043
 mixed_downside,2055,EDU-3,0,42.91,42.91
 mixed_downside,2055,EDU-4,0,6.515,6.515
@@ -13366,6 +13453,7 @@ mixed_downside,2056,INC-2B,0,23.277,23.277
 mixed_downside,2056,INC-3,0,7.994,7.994
 mixed_downside,2056,INC-4,0,0.902,0.902
 mixed_downside,2056,INC-5,0,3.696,3.696
+mixed_downside,2056,INC-1U,0,52.055,52.055
 mixed_downside,2056,EDU-1,0,77.686,77.686
 mixed_downside,2056,EDU-3,0,43.897,43.897
 mixed_downside,2056,EDU-4,0,6.744,6.744
@@ -14085,6 +14173,7 @@ mixed_all_debt_rate_plus1,2035,INC-2B,0,13.953,13.953
 mixed_all_debt_rate_plus1,2035,INC-3,0,4.716,4.716
 mixed_all_debt_rate_plus1,2035,INC-4,0,0.552,0.552
 mixed_all_debt_rate_plus1,2035,INC-5,0,2.215,2.215
+mixed_all_debt_rate_plus1,2035,INC-1U,0,24.484,24.484
 mixed_all_debt_rate_plus1,2035,EDU-1,0,36.543,36.543
 mixed_all_debt_rate_plus1,2035,EDU-3,0,27.24,27.24
 mixed_all_debt_rate_plus1,2035,EDU-4,0,3.172,3.172
@@ -14219,6 +14308,7 @@ mixed_all_debt_rate_plus1,2036,INC-2B,0,14.375,14.375
 mixed_all_debt_rate_plus1,2036,INC-3,0,4.887,4.887
 mixed_all_debt_rate_plus1,2036,INC-4,0,0.572,0.572
 mixed_all_debt_rate_plus1,2036,INC-5,0,2.283,2.283
+mixed_all_debt_rate_plus1,2036,INC-1U,0,25.404,25.404
 mixed_all_debt_rate_plus1,2036,EDU-1,0,37.923,37.923
 mixed_all_debt_rate_plus1,2036,EDU-3,0,27.856,27.856
 mixed_all_debt_rate_plus1,2036,EDU-4,0,3.292,3.292
@@ -14351,6 +14441,7 @@ mixed_all_debt_rate_plus1,2037,INC-2B,0,14.806,14.806
 mixed_all_debt_rate_plus1,2037,INC-3,0,5.048,5.048
 mixed_all_debt_rate_plus1,2037,INC-4,0,0.582,0.582
 mixed_all_debt_rate_plus1,2037,INC-5,0,2.352,2.352
+mixed_all_debt_rate_plus1,2037,INC-1U,0,26.364,26.364
 mixed_all_debt_rate_plus1,2037,EDU-1,0,39.353,39.353
 mixed_all_debt_rate_plus1,2037,EDU-3,0,28.497,28.497
 mixed_all_debt_rate_plus1,2037,EDU-4,0,3.416,3.416
@@ -14488,6 +14579,7 @@ mixed_all_debt_rate_plus1,2038,INC-2B,0,15.248,15.248
 mixed_all_debt_rate_plus1,2038,INC-3,0,5.218,5.218
 mixed_all_debt_rate_plus1,2038,INC-4,0,0.592,0.592
 mixed_all_debt_rate_plus1,2038,INC-5,0,2.421,2.421
+mixed_all_debt_rate_plus1,2038,INC-1U,0,27.354,27.354
 mixed_all_debt_rate_plus1,2038,EDU-1,0,40.838,40.838
 mixed_all_debt_rate_plus1,2038,EDU-3,0,29.152,29.152
 mixed_all_debt_rate_plus1,2038,EDU-4,0,3.545,3.545
@@ -14626,6 +14718,7 @@ mixed_all_debt_rate_plus1,2039,INC-2B,0,15.709,15.709
 mixed_all_debt_rate_plus1,2039,INC-3,0,5.389,5.389
 mixed_all_debt_rate_plus1,2039,INC-4,0,0.612,0.612
 mixed_all_debt_rate_plus1,2039,INC-5,0,2.49,2.49
+mixed_all_debt_rate_plus1,2039,INC-1U,0,28.394,28.394
 mixed_all_debt_rate_plus1,2039,EDU-1,0,42.375,42.375
 mixed_all_debt_rate_plus1,2039,EDU-3,0,29.823,29.823
 mixed_all_debt_rate_plus1,2039,EDU-4,0,3.679,3.679
@@ -14763,6 +14856,7 @@ mixed_all_debt_rate_plus1,2040,INC-2B,0,16.177,16.177
 mixed_all_debt_rate_plus1,2040,INC-3,0,5.556,5.556
 mixed_all_debt_rate_plus1,2040,INC-4,0,0.627,0.627
 mixed_all_debt_rate_plus1,2040,INC-5,0,2.568,2.568
+mixed_all_debt_rate_plus1,2040,INC-1U,0,29.467,29.467
 mixed_all_debt_rate_plus1,2040,EDU-1,0,43.975,43.975
 mixed_all_debt_rate_plus1,2040,EDU-3,0,30.508,30.508
 mixed_all_debt_rate_plus1,2040,EDU-4,0,3.818,3.818
@@ -14895,6 +14989,7 @@ mixed_all_debt_rate_plus1,2041,INC-2B,0,16.549,16.549
 mixed_all_debt_rate_plus1,2041,INC-3,0,5.684,5.684
 mixed_all_debt_rate_plus1,2041,INC-4,0,0.641,0.641
 mixed_all_debt_rate_plus1,2041,INC-5,0,2.628,2.628
+mixed_all_debt_rate_plus1,2041,INC-1U,0,30.581,30.581
 mixed_all_debt_rate_plus1,2041,EDU-1,0,45.639,45.639
 mixed_all_debt_rate_plus1,2041,EDU-3,0,31.21,31.21
 mixed_all_debt_rate_plus1,2041,EDU-4,0,3.962,3.962
@@ -15027,6 +15122,7 @@ mixed_all_debt_rate_plus1,2042,INC-2B,0,16.93,16.93
 mixed_all_debt_rate_plus1,2042,INC-3,0,5.815,5.815
 mixed_all_debt_rate_plus1,2042,INC-4,0,0.656,0.656
 mixed_all_debt_rate_plus1,2042,INC-5,0,2.688,2.688
+mixed_all_debt_rate_plus1,2042,INC-1U,0,31.728,31.728
 mixed_all_debt_rate_plus1,2042,EDU-1,0,47.351,47.351
 mixed_all_debt_rate_plus1,2042,EDU-3,0,31.928,31.928
 mixed_all_debt_rate_plus1,2042,EDU-4,0,4.111,4.111
@@ -15158,6 +15254,7 @@ mixed_all_debt_rate_plus1,2043,INC-2B,0,17.32,17.32
 mixed_all_debt_rate_plus1,2043,INC-3,0,5.948,5.948
 mixed_all_debt_rate_plus1,2043,INC-4,0,0.671,0.671
 mixed_all_debt_rate_plus1,2043,INC-5,0,2.75,2.75
+mixed_all_debt_rate_plus1,2043,INC-1U,0,32.917,32.917
 mixed_all_debt_rate_plus1,2043,EDU-1,0,49.124,49.124
 mixed_all_debt_rate_plus1,2043,EDU-3,0,32.662,32.662
 mixed_all_debt_rate_plus1,2043,EDU-4,0,4.265,4.265
@@ -15289,6 +15386,7 @@ mixed_all_debt_rate_plus1,2044,INC-2B,0,17.718,17.718
 mixed_all_debt_rate_plus1,2044,INC-3,0,6.085,6.085
 mixed_all_debt_rate_plus1,2044,INC-4,0,0.687,0.687
 mixed_all_debt_rate_plus1,2044,INC-5,0,2.813,2.813
+mixed_all_debt_rate_plus1,2044,INC-1U,0,34.145,34.145
 mixed_all_debt_rate_plus1,2044,EDU-1,0,50.957,50.957
 mixed_all_debt_rate_plus1,2044,EDU-3,0,33.414,33.414
 mixed_all_debt_rate_plus1,2044,EDU-4,0,4.424,4.424
@@ -15420,6 +15518,7 @@ mixed_all_debt_rate_plus1,2045,INC-2B,0,18.125,18.125
 mixed_all_debt_rate_plus1,2045,INC-3,0,6.225,6.225
 mixed_all_debt_rate_plus1,2045,INC-4,0,0.702,0.702
 mixed_all_debt_rate_plus1,2045,INC-5,0,2.878,2.878
+mixed_all_debt_rate_plus1,2045,INC-1U,0,35.406,35.406
 mixed_all_debt_rate_plus1,2045,EDU-1,0,52.84,52.84
 mixed_all_debt_rate_plus1,2045,EDU-3,0,34.182,34.182
 mixed_all_debt_rate_plus1,2045,EDU-4,0,4.587,4.587
@@ -15551,6 +15650,7 @@ mixed_all_debt_rate_plus1,2046,INC-2B,0,18.542,18.542
 mixed_all_debt_rate_plus1,2046,INC-3,0,6.368,6.368
 mixed_all_debt_rate_plus1,2046,INC-4,0,0.719,0.719
 mixed_all_debt_rate_plus1,2046,INC-5,0,2.944,2.944
+mixed_all_debt_rate_plus1,2046,INC-1U,0,36.697,36.697
 mixed_all_debt_rate_plus1,2046,EDU-1,0,54.767,54.767
 mixed_all_debt_rate_plus1,2046,EDU-3,0,34.968,34.968
 mixed_all_debt_rate_plus1,2046,EDU-4,0,4.755,4.755
@@ -15682,6 +15782,7 @@ mixed_all_debt_rate_plus1,2047,INC-2B,0,18.969,18.969
 mixed_all_debt_rate_plus1,2047,INC-3,0,6.515,6.515
 mixed_all_debt_rate_plus1,2047,INC-4,0,0.735,0.735
 mixed_all_debt_rate_plus1,2047,INC-5,0,3.012,3.012
+mixed_all_debt_rate_plus1,2047,INC-1U,0,38.029,38.029
 mixed_all_debt_rate_plus1,2047,EDU-1,0,56.754,56.754
 mixed_all_debt_rate_plus1,2047,EDU-3,0,35.772,35.772
 mixed_all_debt_rate_plus1,2047,EDU-4,0,4.927,4.927
@@ -15812,6 +15913,7 @@ mixed_all_debt_rate_plus1,2048,INC-2B,0,19.405,19.405
 mixed_all_debt_rate_plus1,2048,INC-3,0,6.665,6.665
 mixed_all_debt_rate_plus1,2048,INC-4,0,0.752,0.752
 mixed_all_debt_rate_plus1,2048,INC-5,0,3.081,3.081
+mixed_all_debt_rate_plus1,2048,INC-1U,0,39.401,39.401
 mixed_all_debt_rate_plus1,2048,EDU-1,0,58.802,58.802
 mixed_all_debt_rate_plus1,2048,EDU-3,0,36.595,36.595
 mixed_all_debt_rate_plus1,2048,EDU-4,0,5.105,5.105
@@ -15942,6 +16044,7 @@ mixed_all_debt_rate_plus1,2049,INC-2B,0,19.851,19.851
 mixed_all_debt_rate_plus1,2049,INC-3,0,6.818,6.818
 mixed_all_debt_rate_plus1,2049,INC-4,0,0.769,0.769
 mixed_all_debt_rate_plus1,2049,INC-5,0,3.152,3.152
+mixed_all_debt_rate_plus1,2049,INC-1U,0,40.817,40.817
 mixed_all_debt_rate_plus1,2049,EDU-1,0,60.916,60.916
 mixed_all_debt_rate_plus1,2049,EDU-3,0,37.437,37.437
 mixed_all_debt_rate_plus1,2049,EDU-4,0,5.288,5.288
@@ -16072,6 +16175,7 @@ mixed_all_debt_rate_plus1,2050,INC-2B,0,20.308,20.308
 mixed_all_debt_rate_plus1,2050,INC-3,0,6.975,6.975
 mixed_all_debt_rate_plus1,2050,INC-4,0,0.787,0.787
 mixed_all_debt_rate_plus1,2050,INC-5,0,3.224,3.224
+mixed_all_debt_rate_plus1,2050,INC-1U,0,42.274,42.274
 mixed_all_debt_rate_plus1,2050,EDU-1,0,63.09,63.09
 mixed_all_debt_rate_plus1,2050,EDU-3,0,38.298,38.298
 mixed_all_debt_rate_plus1,2050,EDU-4,0,5.477,5.477
@@ -16201,6 +16305,7 @@ mixed_all_debt_rate_plus1,2051,INC-2B,0,20.775,20.775
 mixed_all_debt_rate_plus1,2051,INC-3,0,7.135,7.135
 mixed_all_debt_rate_plus1,2051,INC-4,0,0.805,0.805
 mixed_all_debt_rate_plus1,2051,INC-5,0,3.298,3.298
+mixed_all_debt_rate_plus1,2051,INC-1U,0,43.775,43.775
 mixed_all_debt_rate_plus1,2051,EDU-1,0,65.329,65.329
 mixed_all_debt_rate_plus1,2051,EDU-3,0,39.179,39.179
 mixed_all_debt_rate_plus1,2051,EDU-4,0,5.672,5.672
@@ -16330,6 +16435,7 @@ mixed_all_debt_rate_plus1,2052,INC-2B,0,21.253,21.253
 mixed_all_debt_rate_plus1,2052,INC-3,0,7.299,7.299
 mixed_all_debt_rate_plus1,2052,INC-4,0,0.824,0.824
 mixed_all_debt_rate_plus1,2052,INC-5,0,3.374,3.374
+mixed_all_debt_rate_plus1,2052,INC-1U,0,45.322,45.322
 mixed_all_debt_rate_plus1,2052,EDU-1,0,67.638,67.638
 mixed_all_debt_rate_plus1,2052,EDU-3,0,40.08,40.08
 mixed_all_debt_rate_plus1,2052,EDU-4,0,5.872,5.872
@@ -16459,6 +16565,7 @@ mixed_all_debt_rate_plus1,2053,INC-2B,0,21.742,21.742
 mixed_all_debt_rate_plus1,2053,INC-3,0,7.467,7.467
 mixed_all_debt_rate_plus1,2053,INC-4,0,0.843,0.843
 mixed_all_debt_rate_plus1,2053,INC-5,0,3.452,3.452
+mixed_all_debt_rate_plus1,2053,INC-1U,0,46.922,46.922
 mixed_all_debt_rate_plus1,2053,EDU-1,0,70.025,70.025
 mixed_all_debt_rate_plus1,2053,EDU-3,0,41.002,41.002
 mixed_all_debt_rate_plus1,2053,EDU-4,0,6.079,6.079
@@ -16588,6 +16695,7 @@ mixed_all_debt_rate_plus1,2054,INC-2B,0,22.242,22.242
 mixed_all_debt_rate_plus1,2054,INC-3,0,7.639,7.639
 mixed_all_debt_rate_plus1,2054,INC-4,0,0.862,0.862
 mixed_all_debt_rate_plus1,2054,INC-5,0,3.531,3.531
+mixed_all_debt_rate_plus1,2054,INC-1U,0,48.574,48.574
 mixed_all_debt_rate_plus1,2054,EDU-1,0,72.492,72.492
 mixed_all_debt_rate_plus1,2054,EDU-3,0,41.945,41.945
 mixed_all_debt_rate_plus1,2054,EDU-4,0,6.293,6.293
@@ -16717,6 +16825,7 @@ mixed_all_debt_rate_plus1,2055,INC-2B,0,22.753,22.753
 mixed_all_debt_rate_plus1,2055,INC-3,0,7.815,7.815
 mixed_all_debt_rate_plus1,2055,INC-4,0,0.882,0.882
 mixed_all_debt_rate_plus1,2055,INC-5,0,3.612,3.612
+mixed_all_debt_rate_plus1,2055,INC-1U,0,50.284,50.284
 mixed_all_debt_rate_plus1,2055,EDU-1,0,75.043,75.043
 mixed_all_debt_rate_plus1,2055,EDU-3,0,42.91,42.91
 mixed_all_debt_rate_plus1,2055,EDU-4,0,6.515,6.515
@@ -16846,6 +16955,7 @@ mixed_all_debt_rate_plus1,2056,INC-2B,0,23.277,23.277
 mixed_all_debt_rate_plus1,2056,INC-3,0,7.994,7.994
 mixed_all_debt_rate_plus1,2056,INC-4,0,0.902,0.902
 mixed_all_debt_rate_plus1,2056,INC-5,0,3.696,3.696
+mixed_all_debt_rate_plus1,2056,INC-1U,0,52.055,52.055
 mixed_all_debt_rate_plus1,2056,EDU-1,0,77.686,77.686
 mixed_all_debt_rate_plus1,2056,EDU-3,0,43.897,43.897
 mixed_all_debt_rate_plus1,2056,EDU-4,0,6.744,6.744
@@ -17564,6 +17674,7 @@ mixed_no_macro_translation,2035,INC-2B,0,13.953,13.953
 mixed_no_macro_translation,2035,INC-3,0,4.716,4.716
 mixed_no_macro_translation,2035,INC-4,0,0.552,0.552
 mixed_no_macro_translation,2035,INC-5,0,2.215,2.215
+mixed_no_macro_translation,2035,INC-1U,0,24.484,24.484
 mixed_no_macro_translation,2035,EDU-1,0,36.543,36.543
 mixed_no_macro_translation,2035,EDU-3,0,27.24,27.24
 mixed_no_macro_translation,2035,EDU-4,0,3.172,3.172
@@ -17698,6 +17809,7 @@ mixed_no_macro_translation,2036,INC-2B,0,14.375,14.375
 mixed_no_macro_translation,2036,INC-3,0,4.887,4.887
 mixed_no_macro_translation,2036,INC-4,0,0.572,0.572
 mixed_no_macro_translation,2036,INC-5,0,2.283,2.283
+mixed_no_macro_translation,2036,INC-1U,0,25.404,25.404
 mixed_no_macro_translation,2036,EDU-1,0,37.923,37.923
 mixed_no_macro_translation,2036,EDU-3,0,27.856,27.856
 mixed_no_macro_translation,2036,EDU-4,0,3.292,3.292
@@ -17830,6 +17942,7 @@ mixed_no_macro_translation,2037,INC-2B,0,14.806,14.806
 mixed_no_macro_translation,2037,INC-3,0,5.048,5.048
 mixed_no_macro_translation,2037,INC-4,0,0.582,0.582
 mixed_no_macro_translation,2037,INC-5,0,2.352,2.352
+mixed_no_macro_translation,2037,INC-1U,0,26.364,26.364
 mixed_no_macro_translation,2037,EDU-1,0,39.353,39.353
 mixed_no_macro_translation,2037,EDU-3,0,28.497,28.497
 mixed_no_macro_translation,2037,EDU-4,0,3.416,3.416
@@ -17967,6 +18080,7 @@ mixed_no_macro_translation,2038,INC-2B,0,15.248,15.248
 mixed_no_macro_translation,2038,INC-3,0,5.218,5.218
 mixed_no_macro_translation,2038,INC-4,0,0.592,0.592
 mixed_no_macro_translation,2038,INC-5,0,2.421,2.421
+mixed_no_macro_translation,2038,INC-1U,0,27.354,27.354
 mixed_no_macro_translation,2038,EDU-1,0,40.838,40.838
 mixed_no_macro_translation,2038,EDU-3,0,29.152,29.152
 mixed_no_macro_translation,2038,EDU-4,0,3.545,3.545
@@ -18105,6 +18219,7 @@ mixed_no_macro_translation,2039,INC-2B,0,15.709,15.709
 mixed_no_macro_translation,2039,INC-3,0,5.389,5.389
 mixed_no_macro_translation,2039,INC-4,0,0.612,0.612
 mixed_no_macro_translation,2039,INC-5,0,2.49,2.49
+mixed_no_macro_translation,2039,INC-1U,0,28.394,28.394
 mixed_no_macro_translation,2039,EDU-1,0,42.375,42.375
 mixed_no_macro_translation,2039,EDU-3,0,29.823,29.823
 mixed_no_macro_translation,2039,EDU-4,0,3.679,3.679
@@ -18242,6 +18357,7 @@ mixed_no_macro_translation,2040,INC-2B,0,16.177,16.177
 mixed_no_macro_translation,2040,INC-3,0,5.556,5.556
 mixed_no_macro_translation,2040,INC-4,0,0.627,0.627
 mixed_no_macro_translation,2040,INC-5,0,2.568,2.568
+mixed_no_macro_translation,2040,INC-1U,0,29.467,29.467
 mixed_no_macro_translation,2040,EDU-1,0,43.975,43.975
 mixed_no_macro_translation,2040,EDU-3,0,30.508,30.508
 mixed_no_macro_translation,2040,EDU-4,0,3.818,3.818
@@ -18374,6 +18490,7 @@ mixed_no_macro_translation,2041,INC-2B,0,16.549,16.549
 mixed_no_macro_translation,2041,INC-3,0,5.684,5.684
 mixed_no_macro_translation,2041,INC-4,0,0.641,0.641
 mixed_no_macro_translation,2041,INC-5,0,2.628,2.628
+mixed_no_macro_translation,2041,INC-1U,0,30.581,30.581
 mixed_no_macro_translation,2041,EDU-1,0,45.639,45.639
 mixed_no_macro_translation,2041,EDU-3,0,31.21,31.21
 mixed_no_macro_translation,2041,EDU-4,0,3.962,3.962
@@ -18506,6 +18623,7 @@ mixed_no_macro_translation,2042,INC-2B,0,16.93,16.93
 mixed_no_macro_translation,2042,INC-3,0,5.815,5.815
 mixed_no_macro_translation,2042,INC-4,0,0.656,0.656
 mixed_no_macro_translation,2042,INC-5,0,2.688,2.688
+mixed_no_macro_translation,2042,INC-1U,0,31.728,31.728
 mixed_no_macro_translation,2042,EDU-1,0,47.351,47.351
 mixed_no_macro_translation,2042,EDU-3,0,31.928,31.928
 mixed_no_macro_translation,2042,EDU-4,0,4.111,4.111
@@ -18637,6 +18755,7 @@ mixed_no_macro_translation,2043,INC-2B,0,17.32,17.32
 mixed_no_macro_translation,2043,INC-3,0,5.948,5.948
 mixed_no_macro_translation,2043,INC-4,0,0.671,0.671
 mixed_no_macro_translation,2043,INC-5,0,2.75,2.75
+mixed_no_macro_translation,2043,INC-1U,0,32.917,32.917
 mixed_no_macro_translation,2043,EDU-1,0,49.124,49.124
 mixed_no_macro_translation,2043,EDU-3,0,32.662,32.662
 mixed_no_macro_translation,2043,EDU-4,0,4.265,4.265
@@ -18768,6 +18887,7 @@ mixed_no_macro_translation,2044,INC-2B,0,17.718,17.718
 mixed_no_macro_translation,2044,INC-3,0,6.085,6.085
 mixed_no_macro_translation,2044,INC-4,0,0.687,0.687
 mixed_no_macro_translation,2044,INC-5,0,2.813,2.813
+mixed_no_macro_translation,2044,INC-1U,0,34.145,34.145
 mixed_no_macro_translation,2044,EDU-1,0,50.957,50.957
 mixed_no_macro_translation,2044,EDU-3,0,33.414,33.414
 mixed_no_macro_translation,2044,EDU-4,0,4.424,4.424
@@ -18899,6 +19019,7 @@ mixed_no_macro_translation,2045,INC-2B,0,18.125,18.125
 mixed_no_macro_translation,2045,INC-3,0,6.225,6.225
 mixed_no_macro_translation,2045,INC-4,0,0.702,0.702
 mixed_no_macro_translation,2045,INC-5,0,2.878,2.878
+mixed_no_macro_translation,2045,INC-1U,0,35.406,35.406
 mixed_no_macro_translation,2045,EDU-1,0,52.84,52.84
 mixed_no_macro_translation,2045,EDU-3,0,34.182,34.182
 mixed_no_macro_translation,2045,EDU-4,0,4.587,4.587
@@ -19030,6 +19151,7 @@ mixed_no_macro_translation,2046,INC-2B,0,18.542,18.542
 mixed_no_macro_translation,2046,INC-3,0,6.368,6.368
 mixed_no_macro_translation,2046,INC-4,0,0.719,0.719
 mixed_no_macro_translation,2046,INC-5,0,2.944,2.944
+mixed_no_macro_translation,2046,INC-1U,0,36.697,36.697
 mixed_no_macro_translation,2046,EDU-1,0,54.767,54.767
 mixed_no_macro_translation,2046,EDU-3,0,34.968,34.968
 mixed_no_macro_translation,2046,EDU-4,0,4.755,4.755
@@ -19161,6 +19283,7 @@ mixed_no_macro_translation,2047,INC-2B,0,18.969,18.969
 mixed_no_macro_translation,2047,INC-3,0,6.515,6.515
 mixed_no_macro_translation,2047,INC-4,0,0.735,0.735
 mixed_no_macro_translation,2047,INC-5,0,3.012,3.012
+mixed_no_macro_translation,2047,INC-1U,0,38.029,38.029
 mixed_no_macro_translation,2047,EDU-1,0,56.754,56.754
 mixed_no_macro_translation,2047,EDU-3,0,35.772,35.772
 mixed_no_macro_translation,2047,EDU-4,0,4.927,4.927
@@ -19291,6 +19414,7 @@ mixed_no_macro_translation,2048,INC-2B,0,19.405,19.405
 mixed_no_macro_translation,2048,INC-3,0,6.665,6.665
 mixed_no_macro_translation,2048,INC-4,0,0.752,0.752
 mixed_no_macro_translation,2048,INC-5,0,3.081,3.081
+mixed_no_macro_translation,2048,INC-1U,0,39.401,39.401
 mixed_no_macro_translation,2048,EDU-1,0,58.802,58.802
 mixed_no_macro_translation,2048,EDU-3,0,36.595,36.595
 mixed_no_macro_translation,2048,EDU-4,0,5.105,5.105
@@ -19421,6 +19545,7 @@ mixed_no_macro_translation,2049,INC-2B,0,19.851,19.851
 mixed_no_macro_translation,2049,INC-3,0,6.818,6.818
 mixed_no_macro_translation,2049,INC-4,0,0.769,0.769
 mixed_no_macro_translation,2049,INC-5,0,3.152,3.152
+mixed_no_macro_translation,2049,INC-1U,0,40.817,40.817
 mixed_no_macro_translation,2049,EDU-1,0,60.916,60.916
 mixed_no_macro_translation,2049,EDU-3,0,37.437,37.437
 mixed_no_macro_translation,2049,EDU-4,0,5.288,5.288
@@ -19551,6 +19676,7 @@ mixed_no_macro_translation,2050,INC-2B,0,20.308,20.308
 mixed_no_macro_translation,2050,INC-3,0,6.975,6.975
 mixed_no_macro_translation,2050,INC-4,0,0.787,0.787
 mixed_no_macro_translation,2050,INC-5,0,3.224,3.224
+mixed_no_macro_translation,2050,INC-1U,0,42.274,42.274
 mixed_no_macro_translation,2050,EDU-1,0,63.09,63.09
 mixed_no_macro_translation,2050,EDU-3,0,38.298,38.298
 mixed_no_macro_translation,2050,EDU-4,0,5.477,5.477
@@ -19680,6 +19806,7 @@ mixed_no_macro_translation,2051,INC-2B,0,20.775,20.775
 mixed_no_macro_translation,2051,INC-3,0,7.135,7.135
 mixed_no_macro_translation,2051,INC-4,0,0.805,0.805
 mixed_no_macro_translation,2051,INC-5,0,3.298,3.298
+mixed_no_macro_translation,2051,INC-1U,0,43.775,43.775
 mixed_no_macro_translation,2051,EDU-1,0,65.329,65.329
 mixed_no_macro_translation,2051,EDU-3,0,39.179,39.179
 mixed_no_macro_translation,2051,EDU-4,0,5.672,5.672
@@ -19809,6 +19936,7 @@ mixed_no_macro_translation,2052,INC-2B,0,21.253,21.253
 mixed_no_macro_translation,2052,INC-3,0,7.299,7.299
 mixed_no_macro_translation,2052,INC-4,0,0.824,0.824
 mixed_no_macro_translation,2052,INC-5,0,3.374,3.374
+mixed_no_macro_translation,2052,INC-1U,0,45.322,45.322
 mixed_no_macro_translation,2052,EDU-1,0,67.638,67.638
 mixed_no_macro_translation,2052,EDU-3,0,40.08,40.08
 mixed_no_macro_translation,2052,EDU-4,0,5.872,5.872
@@ -19938,6 +20066,7 @@ mixed_no_macro_translation,2053,INC-2B,0,21.742,21.742
 mixed_no_macro_translation,2053,INC-3,0,7.467,7.467
 mixed_no_macro_translation,2053,INC-4,0,0.843,0.843
 mixed_no_macro_translation,2053,INC-5,0,3.452,3.452
+mixed_no_macro_translation,2053,INC-1U,0,46.922,46.922
 mixed_no_macro_translation,2053,EDU-1,0,70.025,70.025
 mixed_no_macro_translation,2053,EDU-3,0,41.002,41.002
 mixed_no_macro_translation,2053,EDU-4,0,6.079,6.079
@@ -20067,6 +20196,7 @@ mixed_no_macro_translation,2054,INC-2B,0,22.242,22.242
 mixed_no_macro_translation,2054,INC-3,0,7.639,7.639
 mixed_no_macro_translation,2054,INC-4,0,0.862,0.862
 mixed_no_macro_translation,2054,INC-5,0,3.531,3.531
+mixed_no_macro_translation,2054,INC-1U,0,48.574,48.574
 mixed_no_macro_translation,2054,EDU-1,0,72.492,72.492
 mixed_no_macro_translation,2054,EDU-3,0,41.945,41.945
 mixed_no_macro_translation,2054,EDU-4,0,6.293,6.293
@@ -20196,6 +20326,7 @@ mixed_no_macro_translation,2055,INC-2B,0,22.753,22.753
 mixed_no_macro_translation,2055,INC-3,0,7.815,7.815
 mixed_no_macro_translation,2055,INC-4,0,0.882,0.882
 mixed_no_macro_translation,2055,INC-5,0,3.612,3.612
+mixed_no_macro_translation,2055,INC-1U,0,50.284,50.284
 mixed_no_macro_translation,2055,EDU-1,0,75.043,75.043
 mixed_no_macro_translation,2055,EDU-3,0,42.91,42.91
 mixed_no_macro_translation,2055,EDU-4,0,6.515,6.515
@@ -20325,6 +20456,7 @@ mixed_no_macro_translation,2056,INC-2B,0,23.277,23.277
 mixed_no_macro_translation,2056,INC-3,0,7.994,7.994
 mixed_no_macro_translation,2056,INC-4,0,0.902,0.902
 mixed_no_macro_translation,2056,INC-5,0,3.696,3.696
+mixed_no_macro_translation,2056,INC-1U,0,52.055,52.055
 mixed_no_macro_translation,2056,EDU-1,0,77.686,77.686
 mixed_no_macro_translation,2056,EDU-3,0,43.897,43.897
 mixed_no_macro_translation,2056,EDU-4,0,6.744,6.744
@@ -21043,6 +21175,7 @@ mixed_leave_admin_high,2035,INC-2B,0,13.953,13.953
 mixed_leave_admin_high,2035,INC-3,0,4.716,4.716
 mixed_leave_admin_high,2035,INC-4,0,0.552,0.552
 mixed_leave_admin_high,2035,INC-5,0,2.215,2.215
+mixed_leave_admin_high,2035,INC-1U,0,24.484,24.484
 mixed_leave_admin_high,2035,EDU-1,0,36.543,36.543
 mixed_leave_admin_high,2035,EDU-3,0,27.24,27.24
 mixed_leave_admin_high,2035,EDU-4,0,3.172,3.172
@@ -21177,6 +21310,7 @@ mixed_leave_admin_high,2036,INC-2B,0,14.375,14.375
 mixed_leave_admin_high,2036,INC-3,0,4.887,4.887
 mixed_leave_admin_high,2036,INC-4,0,0.572,0.572
 mixed_leave_admin_high,2036,INC-5,0,2.283,2.283
+mixed_leave_admin_high,2036,INC-1U,0,25.404,25.404
 mixed_leave_admin_high,2036,EDU-1,0,37.923,37.923
 mixed_leave_admin_high,2036,EDU-3,0,27.856,27.856
 mixed_leave_admin_high,2036,EDU-4,0,3.292,3.292
@@ -21309,6 +21443,7 @@ mixed_leave_admin_high,2037,INC-2B,0,14.806,14.806
 mixed_leave_admin_high,2037,INC-3,0,5.048,5.048
 mixed_leave_admin_high,2037,INC-4,0,0.582,0.582
 mixed_leave_admin_high,2037,INC-5,0,2.352,2.352
+mixed_leave_admin_high,2037,INC-1U,0,26.364,26.364
 mixed_leave_admin_high,2037,EDU-1,0,39.353,39.353
 mixed_leave_admin_high,2037,EDU-3,0,28.497,28.497
 mixed_leave_admin_high,2037,EDU-4,0,3.416,3.416
@@ -21446,6 +21581,7 @@ mixed_leave_admin_high,2038,INC-2B,0,15.248,15.248
 mixed_leave_admin_high,2038,INC-3,0,5.218,5.218
 mixed_leave_admin_high,2038,INC-4,0,0.592,0.592
 mixed_leave_admin_high,2038,INC-5,0,2.421,2.421
+mixed_leave_admin_high,2038,INC-1U,0,27.354,27.354
 mixed_leave_admin_high,2038,EDU-1,0,40.838,40.838
 mixed_leave_admin_high,2038,EDU-3,0,29.152,29.152
 mixed_leave_admin_high,2038,EDU-4,0,3.545,3.545
@@ -21584,6 +21720,7 @@ mixed_leave_admin_high,2039,INC-2B,0,15.709,15.709
 mixed_leave_admin_high,2039,INC-3,0,5.389,5.389
 mixed_leave_admin_high,2039,INC-4,0,0.612,0.612
 mixed_leave_admin_high,2039,INC-5,0,2.49,2.49
+mixed_leave_admin_high,2039,INC-1U,0,28.394,28.394
 mixed_leave_admin_high,2039,EDU-1,0,42.375,42.375
 mixed_leave_admin_high,2039,EDU-3,0,29.823,29.823
 mixed_leave_admin_high,2039,EDU-4,0,3.679,3.679
@@ -21721,6 +21858,7 @@ mixed_leave_admin_high,2040,INC-2B,0,16.177,16.177
 mixed_leave_admin_high,2040,INC-3,0,5.556,5.556
 mixed_leave_admin_high,2040,INC-4,0,0.627,0.627
 mixed_leave_admin_high,2040,INC-5,0,2.568,2.568
+mixed_leave_admin_high,2040,INC-1U,0,29.467,29.467
 mixed_leave_admin_high,2040,EDU-1,0,43.975,43.975
 mixed_leave_admin_high,2040,EDU-3,0,30.508,30.508
 mixed_leave_admin_high,2040,EDU-4,0,3.818,3.818
@@ -21853,6 +21991,7 @@ mixed_leave_admin_high,2041,INC-2B,0,16.549,16.549
 mixed_leave_admin_high,2041,INC-3,0,5.684,5.684
 mixed_leave_admin_high,2041,INC-4,0,0.641,0.641
 mixed_leave_admin_high,2041,INC-5,0,2.628,2.628
+mixed_leave_admin_high,2041,INC-1U,0,30.581,30.581
 mixed_leave_admin_high,2041,EDU-1,0,45.639,45.639
 mixed_leave_admin_high,2041,EDU-3,0,31.21,31.21
 mixed_leave_admin_high,2041,EDU-4,0,3.962,3.962
@@ -21985,6 +22124,7 @@ mixed_leave_admin_high,2042,INC-2B,0,16.93,16.93
 mixed_leave_admin_high,2042,INC-3,0,5.815,5.815
 mixed_leave_admin_high,2042,INC-4,0,0.656,0.656
 mixed_leave_admin_high,2042,INC-5,0,2.688,2.688
+mixed_leave_admin_high,2042,INC-1U,0,31.728,31.728
 mixed_leave_admin_high,2042,EDU-1,0,47.351,47.351
 mixed_leave_admin_high,2042,EDU-3,0,31.928,31.928
 mixed_leave_admin_high,2042,EDU-4,0,4.111,4.111
@@ -22116,6 +22256,7 @@ mixed_leave_admin_high,2043,INC-2B,0,17.32,17.32
 mixed_leave_admin_high,2043,INC-3,0,5.948,5.948
 mixed_leave_admin_high,2043,INC-4,0,0.671,0.671
 mixed_leave_admin_high,2043,INC-5,0,2.75,2.75
+mixed_leave_admin_high,2043,INC-1U,0,32.917,32.917
 mixed_leave_admin_high,2043,EDU-1,0,49.124,49.124
 mixed_leave_admin_high,2043,EDU-3,0,32.662,32.662
 mixed_leave_admin_high,2043,EDU-4,0,4.265,4.265
@@ -22247,6 +22388,7 @@ mixed_leave_admin_high,2044,INC-2B,0,17.718,17.718
 mixed_leave_admin_high,2044,INC-3,0,6.085,6.085
 mixed_leave_admin_high,2044,INC-4,0,0.687,0.687
 mixed_leave_admin_high,2044,INC-5,0,2.813,2.813
+mixed_leave_admin_high,2044,INC-1U,0,34.145,34.145
 mixed_leave_admin_high,2044,EDU-1,0,50.957,50.957
 mixed_leave_admin_high,2044,EDU-3,0,33.414,33.414
 mixed_leave_admin_high,2044,EDU-4,0,4.424,4.424
@@ -22378,6 +22520,7 @@ mixed_leave_admin_high,2045,INC-2B,0,18.125,18.125
 mixed_leave_admin_high,2045,INC-3,0,6.225,6.225
 mixed_leave_admin_high,2045,INC-4,0,0.702,0.702
 mixed_leave_admin_high,2045,INC-5,0,2.878,2.878
+mixed_leave_admin_high,2045,INC-1U,0,35.406,35.406
 mixed_leave_admin_high,2045,EDU-1,0,52.84,52.84
 mixed_leave_admin_high,2045,EDU-3,0,34.182,34.182
 mixed_leave_admin_high,2045,EDU-4,0,4.587,4.587
@@ -22509,6 +22652,7 @@ mixed_leave_admin_high,2046,INC-2B,0,18.542,18.542
 mixed_leave_admin_high,2046,INC-3,0,6.368,6.368
 mixed_leave_admin_high,2046,INC-4,0,0.719,0.719
 mixed_leave_admin_high,2046,INC-5,0,2.944,2.944
+mixed_leave_admin_high,2046,INC-1U,0,36.697,36.697
 mixed_leave_admin_high,2046,EDU-1,0,54.767,54.767
 mixed_leave_admin_high,2046,EDU-3,0,34.968,34.968
 mixed_leave_admin_high,2046,EDU-4,0,4.755,4.755
@@ -22640,6 +22784,7 @@ mixed_leave_admin_high,2047,INC-2B,0,18.969,18.969
 mixed_leave_admin_high,2047,INC-3,0,6.515,6.515
 mixed_leave_admin_high,2047,INC-4,0,0.735,0.735
 mixed_leave_admin_high,2047,INC-5,0,3.012,3.012
+mixed_leave_admin_high,2047,INC-1U,0,38.029,38.029
 mixed_leave_admin_high,2047,EDU-1,0,56.754,56.754
 mixed_leave_admin_high,2047,EDU-3,0,35.772,35.772
 mixed_leave_admin_high,2047,EDU-4,0,4.927,4.927
@@ -22770,6 +22915,7 @@ mixed_leave_admin_high,2048,INC-2B,0,19.405,19.405
 mixed_leave_admin_high,2048,INC-3,0,6.665,6.665
 mixed_leave_admin_high,2048,INC-4,0,0.752,0.752
 mixed_leave_admin_high,2048,INC-5,0,3.081,3.081
+mixed_leave_admin_high,2048,INC-1U,0,39.401,39.401
 mixed_leave_admin_high,2048,EDU-1,0,58.802,58.802
 mixed_leave_admin_high,2048,EDU-3,0,36.595,36.595
 mixed_leave_admin_high,2048,EDU-4,0,5.105,5.105
@@ -22900,6 +23046,7 @@ mixed_leave_admin_high,2049,INC-2B,0,19.851,19.851
 mixed_leave_admin_high,2049,INC-3,0,6.818,6.818
 mixed_leave_admin_high,2049,INC-4,0,0.769,0.769
 mixed_leave_admin_high,2049,INC-5,0,3.152,3.152
+mixed_leave_admin_high,2049,INC-1U,0,40.817,40.817
 mixed_leave_admin_high,2049,EDU-1,0,60.916,60.916
 mixed_leave_admin_high,2049,EDU-3,0,37.437,37.437
 mixed_leave_admin_high,2049,EDU-4,0,5.288,5.288
@@ -23030,6 +23177,7 @@ mixed_leave_admin_high,2050,INC-2B,0,20.308,20.308
 mixed_leave_admin_high,2050,INC-3,0,6.975,6.975
 mixed_leave_admin_high,2050,INC-4,0,0.787,0.787
 mixed_leave_admin_high,2050,INC-5,0,3.224,3.224
+mixed_leave_admin_high,2050,INC-1U,0,42.274,42.274
 mixed_leave_admin_high,2050,EDU-1,0,63.09,63.09
 mixed_leave_admin_high,2050,EDU-3,0,38.298,38.298
 mixed_leave_admin_high,2050,EDU-4,0,5.477,5.477
@@ -23159,6 +23307,7 @@ mixed_leave_admin_high,2051,INC-2B,0,20.775,20.775
 mixed_leave_admin_high,2051,INC-3,0,7.135,7.135
 mixed_leave_admin_high,2051,INC-4,0,0.805,0.805
 mixed_leave_admin_high,2051,INC-5,0,3.298,3.298
+mixed_leave_admin_high,2051,INC-1U,0,43.775,43.775
 mixed_leave_admin_high,2051,EDU-1,0,65.329,65.329
 mixed_leave_admin_high,2051,EDU-3,0,39.179,39.179
 mixed_leave_admin_high,2051,EDU-4,0,5.672,5.672
@@ -23288,6 +23437,7 @@ mixed_leave_admin_high,2052,INC-2B,0,21.253,21.253
 mixed_leave_admin_high,2052,INC-3,0,7.299,7.299
 mixed_leave_admin_high,2052,INC-4,0,0.824,0.824
 mixed_leave_admin_high,2052,INC-5,0,3.374,3.374
+mixed_leave_admin_high,2052,INC-1U,0,45.322,45.322
 mixed_leave_admin_high,2052,EDU-1,0,67.638,67.638
 mixed_leave_admin_high,2052,EDU-3,0,40.08,40.08
 mixed_leave_admin_high,2052,EDU-4,0,5.872,5.872
@@ -23417,6 +23567,7 @@ mixed_leave_admin_high,2053,INC-2B,0,21.742,21.742
 mixed_leave_admin_high,2053,INC-3,0,7.467,7.467
 mixed_leave_admin_high,2053,INC-4,0,0.843,0.843
 mixed_leave_admin_high,2053,INC-5,0,3.452,3.452
+mixed_leave_admin_high,2053,INC-1U,0,46.922,46.922
 mixed_leave_admin_high,2053,EDU-1,0,70.025,70.025
 mixed_leave_admin_high,2053,EDU-3,0,41.002,41.002
 mixed_leave_admin_high,2053,EDU-4,0,6.079,6.079
@@ -23546,6 +23697,7 @@ mixed_leave_admin_high,2054,INC-2B,0,22.242,22.242
 mixed_leave_admin_high,2054,INC-3,0,7.639,7.639
 mixed_leave_admin_high,2054,INC-4,0,0.862,0.862
 mixed_leave_admin_high,2054,INC-5,0,3.531,3.531
+mixed_leave_admin_high,2054,INC-1U,0,48.574,48.574
 mixed_leave_admin_high,2054,EDU-1,0,72.492,72.492
 mixed_leave_admin_high,2054,EDU-3,0,41.945,41.945
 mixed_leave_admin_high,2054,EDU-4,0,6.293,6.293
@@ -23675,6 +23827,7 @@ mixed_leave_admin_high,2055,INC-2B,0,22.753,22.753
 mixed_leave_admin_high,2055,INC-3,0,7.815,7.815
 mixed_leave_admin_high,2055,INC-4,0,0.882,0.882
 mixed_leave_admin_high,2055,INC-5,0,3.612,3.612
+mixed_leave_admin_high,2055,INC-1U,0,50.284,50.284
 mixed_leave_admin_high,2055,EDU-1,0,75.043,75.043
 mixed_leave_admin_high,2055,EDU-3,0,42.91,42.91
 mixed_leave_admin_high,2055,EDU-4,0,6.515,6.515
@@ -23804,6 +23957,7 @@ mixed_leave_admin_high,2056,INC-2B,0,23.277,23.277
 mixed_leave_admin_high,2056,INC-3,0,7.994,7.994
 mixed_leave_admin_high,2056,INC-4,0,0.902,0.902
 mixed_leave_admin_high,2056,INC-5,0,3.696,3.696
+mixed_leave_admin_high,2056,INC-1U,0,52.055,52.055
 mixed_leave_admin_high,2056,EDU-1,0,77.686,77.686
 mixed_leave_admin_high,2056,EDU-3,0,43.897,43.897
 mixed_leave_admin_high,2056,EDU-4,0,6.744,6.744
@@ -24521,6 +24675,7 @@ mixed_ssa_medicare_all_hi,2035,INC-2B,0,13.953,13.953
 mixed_ssa_medicare_all_hi,2035,INC-3,0,4.716,4.716
 mixed_ssa_medicare_all_hi,2035,INC-4,0,0.552,0.552
 mixed_ssa_medicare_all_hi,2035,INC-5,0,2.215,2.215
+mixed_ssa_medicare_all_hi,2035,INC-1U,0,24.484,24.484
 mixed_ssa_medicare_all_hi,2035,EDU-1,0,36.543,36.543
 mixed_ssa_medicare_all_hi,2035,EDU-3,0,27.24,27.24
 mixed_ssa_medicare_all_hi,2035,EDU-4,0,3.172,3.172
@@ -24655,6 +24810,7 @@ mixed_ssa_medicare_all_hi,2036,INC-2B,0,14.375,14.375
 mixed_ssa_medicare_all_hi,2036,INC-3,0,4.887,4.887
 mixed_ssa_medicare_all_hi,2036,INC-4,0,0.572,0.572
 mixed_ssa_medicare_all_hi,2036,INC-5,0,2.283,2.283
+mixed_ssa_medicare_all_hi,2036,INC-1U,0,25.404,25.404
 mixed_ssa_medicare_all_hi,2036,EDU-1,0,37.923,37.923
 mixed_ssa_medicare_all_hi,2036,EDU-3,0,27.856,27.856
 mixed_ssa_medicare_all_hi,2036,EDU-4,0,3.292,3.292
@@ -24787,6 +24943,7 @@ mixed_ssa_medicare_all_hi,2037,INC-2B,0,14.806,14.806
 mixed_ssa_medicare_all_hi,2037,INC-3,0,5.048,5.048
 mixed_ssa_medicare_all_hi,2037,INC-4,0,0.582,0.582
 mixed_ssa_medicare_all_hi,2037,INC-5,0,2.352,2.352
+mixed_ssa_medicare_all_hi,2037,INC-1U,0,26.364,26.364
 mixed_ssa_medicare_all_hi,2037,EDU-1,0,39.353,39.353
 mixed_ssa_medicare_all_hi,2037,EDU-3,0,28.497,28.497
 mixed_ssa_medicare_all_hi,2037,EDU-4,0,3.416,3.416
@@ -24924,6 +25081,7 @@ mixed_ssa_medicare_all_hi,2038,INC-2B,0,15.248,15.248
 mixed_ssa_medicare_all_hi,2038,INC-3,0,5.218,5.218
 mixed_ssa_medicare_all_hi,2038,INC-4,0,0.592,0.592
 mixed_ssa_medicare_all_hi,2038,INC-5,0,2.421,2.421
+mixed_ssa_medicare_all_hi,2038,INC-1U,0,27.354,27.354
 mixed_ssa_medicare_all_hi,2038,EDU-1,0,40.838,40.838
 mixed_ssa_medicare_all_hi,2038,EDU-3,0,29.152,29.152
 mixed_ssa_medicare_all_hi,2038,EDU-4,0,3.545,3.545
@@ -25062,6 +25220,7 @@ mixed_ssa_medicare_all_hi,2039,INC-2B,0,15.709,15.709
 mixed_ssa_medicare_all_hi,2039,INC-3,0,5.389,5.389
 mixed_ssa_medicare_all_hi,2039,INC-4,0,0.612,0.612
 mixed_ssa_medicare_all_hi,2039,INC-5,0,2.49,2.49
+mixed_ssa_medicare_all_hi,2039,INC-1U,0,28.394,28.394
 mixed_ssa_medicare_all_hi,2039,EDU-1,0,42.375,42.375
 mixed_ssa_medicare_all_hi,2039,EDU-3,0,29.823,29.823
 mixed_ssa_medicare_all_hi,2039,EDU-4,0,3.679,3.679
@@ -25199,6 +25358,7 @@ mixed_ssa_medicare_all_hi,2040,INC-2B,0,16.177,16.177
 mixed_ssa_medicare_all_hi,2040,INC-3,0,5.556,5.556
 mixed_ssa_medicare_all_hi,2040,INC-4,0,0.627,0.627
 mixed_ssa_medicare_all_hi,2040,INC-5,0,2.568,2.568
+mixed_ssa_medicare_all_hi,2040,INC-1U,0,29.467,29.467
 mixed_ssa_medicare_all_hi,2040,EDU-1,0,43.975,43.975
 mixed_ssa_medicare_all_hi,2040,EDU-3,0,30.508,30.508
 mixed_ssa_medicare_all_hi,2040,EDU-4,0,3.818,3.818
@@ -25331,6 +25491,7 @@ mixed_ssa_medicare_all_hi,2041,INC-2B,0,16.549,16.549
 mixed_ssa_medicare_all_hi,2041,INC-3,0,5.684,5.684
 mixed_ssa_medicare_all_hi,2041,INC-4,0,0.641,0.641
 mixed_ssa_medicare_all_hi,2041,INC-5,0,2.628,2.628
+mixed_ssa_medicare_all_hi,2041,INC-1U,0,30.581,30.581
 mixed_ssa_medicare_all_hi,2041,EDU-1,0,45.639,45.639
 mixed_ssa_medicare_all_hi,2041,EDU-3,0,31.21,31.21
 mixed_ssa_medicare_all_hi,2041,EDU-4,0,3.962,3.962
@@ -25463,6 +25624,7 @@ mixed_ssa_medicare_all_hi,2042,INC-2B,0,16.93,16.93
 mixed_ssa_medicare_all_hi,2042,INC-3,0,5.815,5.815
 mixed_ssa_medicare_all_hi,2042,INC-4,0,0.656,0.656
 mixed_ssa_medicare_all_hi,2042,INC-5,0,2.688,2.688
+mixed_ssa_medicare_all_hi,2042,INC-1U,0,31.728,31.728
 mixed_ssa_medicare_all_hi,2042,EDU-1,0,47.351,47.351
 mixed_ssa_medicare_all_hi,2042,EDU-3,0,31.928,31.928
 mixed_ssa_medicare_all_hi,2042,EDU-4,0,4.111,4.111
@@ -25594,6 +25756,7 @@ mixed_ssa_medicare_all_hi,2043,INC-2B,0,17.32,17.32
 mixed_ssa_medicare_all_hi,2043,INC-3,0,5.948,5.948
 mixed_ssa_medicare_all_hi,2043,INC-4,0,0.671,0.671
 mixed_ssa_medicare_all_hi,2043,INC-5,0,2.75,2.75
+mixed_ssa_medicare_all_hi,2043,INC-1U,0,32.917,32.917
 mixed_ssa_medicare_all_hi,2043,EDU-1,0,49.124,49.124
 mixed_ssa_medicare_all_hi,2043,EDU-3,0,32.662,32.662
 mixed_ssa_medicare_all_hi,2043,EDU-4,0,4.265,4.265
@@ -25725,6 +25888,7 @@ mixed_ssa_medicare_all_hi,2044,INC-2B,0,17.718,17.718
 mixed_ssa_medicare_all_hi,2044,INC-3,0,6.085,6.085
 mixed_ssa_medicare_all_hi,2044,INC-4,0,0.687,0.687
 mixed_ssa_medicare_all_hi,2044,INC-5,0,2.813,2.813
+mixed_ssa_medicare_all_hi,2044,INC-1U,0,34.145,34.145
 mixed_ssa_medicare_all_hi,2044,EDU-1,0,50.957,50.957
 mixed_ssa_medicare_all_hi,2044,EDU-3,0,33.414,33.414
 mixed_ssa_medicare_all_hi,2044,EDU-4,0,4.424,4.424
@@ -25856,6 +26020,7 @@ mixed_ssa_medicare_all_hi,2045,INC-2B,0,18.125,18.125
 mixed_ssa_medicare_all_hi,2045,INC-3,0,6.225,6.225
 mixed_ssa_medicare_all_hi,2045,INC-4,0,0.702,0.702
 mixed_ssa_medicare_all_hi,2045,INC-5,0,2.878,2.878
+mixed_ssa_medicare_all_hi,2045,INC-1U,0,35.406,35.406
 mixed_ssa_medicare_all_hi,2045,EDU-1,0,52.84,52.84
 mixed_ssa_medicare_all_hi,2045,EDU-3,0,34.182,34.182
 mixed_ssa_medicare_all_hi,2045,EDU-4,0,4.587,4.587
@@ -25987,6 +26152,7 @@ mixed_ssa_medicare_all_hi,2046,INC-2B,0,18.542,18.542
 mixed_ssa_medicare_all_hi,2046,INC-3,0,6.368,6.368
 mixed_ssa_medicare_all_hi,2046,INC-4,0,0.719,0.719
 mixed_ssa_medicare_all_hi,2046,INC-5,0,2.944,2.944
+mixed_ssa_medicare_all_hi,2046,INC-1U,0,36.697,36.697
 mixed_ssa_medicare_all_hi,2046,EDU-1,0,54.767,54.767
 mixed_ssa_medicare_all_hi,2046,EDU-3,0,34.968,34.968
 mixed_ssa_medicare_all_hi,2046,EDU-4,0,4.755,4.755
@@ -26118,6 +26284,7 @@ mixed_ssa_medicare_all_hi,2047,INC-2B,0,18.969,18.969
 mixed_ssa_medicare_all_hi,2047,INC-3,0,6.515,6.515
 mixed_ssa_medicare_all_hi,2047,INC-4,0,0.735,0.735
 mixed_ssa_medicare_all_hi,2047,INC-5,0,3.012,3.012
+mixed_ssa_medicare_all_hi,2047,INC-1U,0,38.029,38.029
 mixed_ssa_medicare_all_hi,2047,EDU-1,0,56.754,56.754
 mixed_ssa_medicare_all_hi,2047,EDU-3,0,35.772,35.772
 mixed_ssa_medicare_all_hi,2047,EDU-4,0,4.927,4.927
@@ -26248,6 +26415,7 @@ mixed_ssa_medicare_all_hi,2048,INC-2B,0,19.405,19.405
 mixed_ssa_medicare_all_hi,2048,INC-3,0,6.665,6.665
 mixed_ssa_medicare_all_hi,2048,INC-4,0,0.752,0.752
 mixed_ssa_medicare_all_hi,2048,INC-5,0,3.081,3.081
+mixed_ssa_medicare_all_hi,2048,INC-1U,0,39.401,39.401
 mixed_ssa_medicare_all_hi,2048,EDU-1,0,58.802,58.802
 mixed_ssa_medicare_all_hi,2048,EDU-3,0,36.595,36.595
 mixed_ssa_medicare_all_hi,2048,EDU-4,0,5.105,5.105
@@ -26378,6 +26546,7 @@ mixed_ssa_medicare_all_hi,2049,INC-2B,0,19.851,19.851
 mixed_ssa_medicare_all_hi,2049,INC-3,0,6.818,6.818
 mixed_ssa_medicare_all_hi,2049,INC-4,0,0.769,0.769
 mixed_ssa_medicare_all_hi,2049,INC-5,0,3.152,3.152
+mixed_ssa_medicare_all_hi,2049,INC-1U,0,40.817,40.817
 mixed_ssa_medicare_all_hi,2049,EDU-1,0,60.916,60.916
 mixed_ssa_medicare_all_hi,2049,EDU-3,0,37.437,37.437
 mixed_ssa_medicare_all_hi,2049,EDU-4,0,5.288,5.288
@@ -26508,6 +26677,7 @@ mixed_ssa_medicare_all_hi,2050,INC-2B,0,20.308,20.308
 mixed_ssa_medicare_all_hi,2050,INC-3,0,6.975,6.975
 mixed_ssa_medicare_all_hi,2050,INC-4,0,0.787,0.787
 mixed_ssa_medicare_all_hi,2050,INC-5,0,3.224,3.224
+mixed_ssa_medicare_all_hi,2050,INC-1U,0,42.274,42.274
 mixed_ssa_medicare_all_hi,2050,EDU-1,0,63.09,63.09
 mixed_ssa_medicare_all_hi,2050,EDU-3,0,38.298,38.298
 mixed_ssa_medicare_all_hi,2050,EDU-4,0,5.477,5.477
@@ -26637,6 +26807,7 @@ mixed_ssa_medicare_all_hi,2051,INC-2B,0,20.775,20.775
 mixed_ssa_medicare_all_hi,2051,INC-3,0,7.135,7.135
 mixed_ssa_medicare_all_hi,2051,INC-4,0,0.805,0.805
 mixed_ssa_medicare_all_hi,2051,INC-5,0,3.298,3.298
+mixed_ssa_medicare_all_hi,2051,INC-1U,0,43.775,43.775
 mixed_ssa_medicare_all_hi,2051,EDU-1,0,65.329,65.329
 mixed_ssa_medicare_all_hi,2051,EDU-3,0,39.179,39.179
 mixed_ssa_medicare_all_hi,2051,EDU-4,0,5.672,5.672
@@ -26766,6 +26937,7 @@ mixed_ssa_medicare_all_hi,2052,INC-2B,0,21.253,21.253
 mixed_ssa_medicare_all_hi,2052,INC-3,0,7.299,7.299
 mixed_ssa_medicare_all_hi,2052,INC-4,0,0.824,0.824
 mixed_ssa_medicare_all_hi,2052,INC-5,0,3.374,3.374
+mixed_ssa_medicare_all_hi,2052,INC-1U,0,45.322,45.322
 mixed_ssa_medicare_all_hi,2052,EDU-1,0,67.638,67.638
 mixed_ssa_medicare_all_hi,2052,EDU-3,0,40.08,40.08
 mixed_ssa_medicare_all_hi,2052,EDU-4,0,5.872,5.872
@@ -26895,6 +27067,7 @@ mixed_ssa_medicare_all_hi,2053,INC-2B,0,21.742,21.742
 mixed_ssa_medicare_all_hi,2053,INC-3,0,7.467,7.467
 mixed_ssa_medicare_all_hi,2053,INC-4,0,0.843,0.843
 mixed_ssa_medicare_all_hi,2053,INC-5,0,3.452,3.452
+mixed_ssa_medicare_all_hi,2053,INC-1U,0,46.922,46.922
 mixed_ssa_medicare_all_hi,2053,EDU-1,0,70.025,70.025
 mixed_ssa_medicare_all_hi,2053,EDU-3,0,41.002,41.002
 mixed_ssa_medicare_all_hi,2053,EDU-4,0,6.079,6.079
@@ -27024,6 +27197,7 @@ mixed_ssa_medicare_all_hi,2054,INC-2B,0,22.242,22.242
 mixed_ssa_medicare_all_hi,2054,INC-3,0,7.639,7.639
 mixed_ssa_medicare_all_hi,2054,INC-4,0,0.862,0.862
 mixed_ssa_medicare_all_hi,2054,INC-5,0,3.531,3.531
+mixed_ssa_medicare_all_hi,2054,INC-1U,0,48.574,48.574
 mixed_ssa_medicare_all_hi,2054,EDU-1,0,72.492,72.492
 mixed_ssa_medicare_all_hi,2054,EDU-3,0,41.945,41.945
 mixed_ssa_medicare_all_hi,2054,EDU-4,0,6.293,6.293
@@ -27153,6 +27327,7 @@ mixed_ssa_medicare_all_hi,2055,INC-2B,0,22.753,22.753
 mixed_ssa_medicare_all_hi,2055,INC-3,0,7.815,7.815
 mixed_ssa_medicare_all_hi,2055,INC-4,0,0.882,0.882
 mixed_ssa_medicare_all_hi,2055,INC-5,0,3.612,3.612
+mixed_ssa_medicare_all_hi,2055,INC-1U,0,50.284,50.284
 mixed_ssa_medicare_all_hi,2055,EDU-1,0,75.043,75.043
 mixed_ssa_medicare_all_hi,2055,EDU-3,0,42.91,42.91
 mixed_ssa_medicare_all_hi,2055,EDU-4,0,6.515,6.515
@@ -27282,6 +27457,7 @@ mixed_ssa_medicare_all_hi,2056,INC-2B,0,23.277,23.277
 mixed_ssa_medicare_all_hi,2056,INC-3,0,7.994,7.994
 mixed_ssa_medicare_all_hi,2056,INC-4,0,0.902,0.902
 mixed_ssa_medicare_all_hi,2056,INC-5,0,3.696,3.696
+mixed_ssa_medicare_all_hi,2056,INC-1U,0,52.055,52.055
 mixed_ssa_medicare_all_hi,2056,EDU-1,0,77.686,77.686
 mixed_ssa_medicare_all_hi,2056,EDU-3,0,43.897,43.897
 mixed_ssa_medicare_all_hi,2056,EDU-4,0,6.744,6.744
@@ -28000,6 +28176,7 @@ mixed_ssa_medicare_all_smi,2035,INC-2B,0,13.953,13.953
 mixed_ssa_medicare_all_smi,2035,INC-3,0,4.716,4.716
 mixed_ssa_medicare_all_smi,2035,INC-4,0,0.552,0.552
 mixed_ssa_medicare_all_smi,2035,INC-5,0,2.215,2.215
+mixed_ssa_medicare_all_smi,2035,INC-1U,0,24.484,24.484
 mixed_ssa_medicare_all_smi,2035,EDU-1,0,36.543,36.543
 mixed_ssa_medicare_all_smi,2035,EDU-3,0,27.24,27.24
 mixed_ssa_medicare_all_smi,2035,EDU-4,0,3.172,3.172
@@ -28134,6 +28311,7 @@ mixed_ssa_medicare_all_smi,2036,INC-2B,0,14.375,14.375
 mixed_ssa_medicare_all_smi,2036,INC-3,0,4.887,4.887
 mixed_ssa_medicare_all_smi,2036,INC-4,0,0.572,0.572
 mixed_ssa_medicare_all_smi,2036,INC-5,0,2.283,2.283
+mixed_ssa_medicare_all_smi,2036,INC-1U,0,25.404,25.404
 mixed_ssa_medicare_all_smi,2036,EDU-1,0,37.923,37.923
 mixed_ssa_medicare_all_smi,2036,EDU-3,0,27.856,27.856
 mixed_ssa_medicare_all_smi,2036,EDU-4,0,3.292,3.292
@@ -28266,6 +28444,7 @@ mixed_ssa_medicare_all_smi,2037,INC-2B,0,14.806,14.806
 mixed_ssa_medicare_all_smi,2037,INC-3,0,5.048,5.048
 mixed_ssa_medicare_all_smi,2037,INC-4,0,0.582,0.582
 mixed_ssa_medicare_all_smi,2037,INC-5,0,2.352,2.352
+mixed_ssa_medicare_all_smi,2037,INC-1U,0,26.364,26.364
 mixed_ssa_medicare_all_smi,2037,EDU-1,0,39.353,39.353
 mixed_ssa_medicare_all_smi,2037,EDU-3,0,28.497,28.497
 mixed_ssa_medicare_all_smi,2037,EDU-4,0,3.416,3.416
@@ -28403,6 +28582,7 @@ mixed_ssa_medicare_all_smi,2038,INC-2B,0,15.248,15.248
 mixed_ssa_medicare_all_smi,2038,INC-3,0,5.218,5.218
 mixed_ssa_medicare_all_smi,2038,INC-4,0,0.592,0.592
 mixed_ssa_medicare_all_smi,2038,INC-5,0,2.421,2.421
+mixed_ssa_medicare_all_smi,2038,INC-1U,0,27.354,27.354
 mixed_ssa_medicare_all_smi,2038,EDU-1,0,40.838,40.838
 mixed_ssa_medicare_all_smi,2038,EDU-3,0,29.152,29.152
 mixed_ssa_medicare_all_smi,2038,EDU-4,0,3.545,3.545
@@ -28541,6 +28721,7 @@ mixed_ssa_medicare_all_smi,2039,INC-2B,0,15.709,15.709
 mixed_ssa_medicare_all_smi,2039,INC-3,0,5.389,5.389
 mixed_ssa_medicare_all_smi,2039,INC-4,0,0.612,0.612
 mixed_ssa_medicare_all_smi,2039,INC-5,0,2.49,2.49
+mixed_ssa_medicare_all_smi,2039,INC-1U,0,28.394,28.394
 mixed_ssa_medicare_all_smi,2039,EDU-1,0,42.375,42.375
 mixed_ssa_medicare_all_smi,2039,EDU-3,0,29.823,29.823
 mixed_ssa_medicare_all_smi,2039,EDU-4,0,3.679,3.679
@@ -28678,6 +28859,7 @@ mixed_ssa_medicare_all_smi,2040,INC-2B,0,16.177,16.177
 mixed_ssa_medicare_all_smi,2040,INC-3,0,5.556,5.556
 mixed_ssa_medicare_all_smi,2040,INC-4,0,0.627,0.627
 mixed_ssa_medicare_all_smi,2040,INC-5,0,2.568,2.568
+mixed_ssa_medicare_all_smi,2040,INC-1U,0,29.467,29.467
 mixed_ssa_medicare_all_smi,2040,EDU-1,0,43.975,43.975
 mixed_ssa_medicare_all_smi,2040,EDU-3,0,30.508,30.508
 mixed_ssa_medicare_all_smi,2040,EDU-4,0,3.818,3.818
@@ -28810,6 +28992,7 @@ mixed_ssa_medicare_all_smi,2041,INC-2B,0,16.549,16.549
 mixed_ssa_medicare_all_smi,2041,INC-3,0,5.684,5.684
 mixed_ssa_medicare_all_smi,2041,INC-4,0,0.641,0.641
 mixed_ssa_medicare_all_smi,2041,INC-5,0,2.628,2.628
+mixed_ssa_medicare_all_smi,2041,INC-1U,0,30.581,30.581
 mixed_ssa_medicare_all_smi,2041,EDU-1,0,45.639,45.639
 mixed_ssa_medicare_all_smi,2041,EDU-3,0,31.21,31.21
 mixed_ssa_medicare_all_smi,2041,EDU-4,0,3.962,3.962
@@ -28942,6 +29125,7 @@ mixed_ssa_medicare_all_smi,2042,INC-2B,0,16.93,16.93
 mixed_ssa_medicare_all_smi,2042,INC-3,0,5.815,5.815
 mixed_ssa_medicare_all_smi,2042,INC-4,0,0.656,0.656
 mixed_ssa_medicare_all_smi,2042,INC-5,0,2.688,2.688
+mixed_ssa_medicare_all_smi,2042,INC-1U,0,31.728,31.728
 mixed_ssa_medicare_all_smi,2042,EDU-1,0,47.351,47.351
 mixed_ssa_medicare_all_smi,2042,EDU-3,0,31.928,31.928
 mixed_ssa_medicare_all_smi,2042,EDU-4,0,4.111,4.111
@@ -29073,6 +29257,7 @@ mixed_ssa_medicare_all_smi,2043,INC-2B,0,17.32,17.32
 mixed_ssa_medicare_all_smi,2043,INC-3,0,5.948,5.948
 mixed_ssa_medicare_all_smi,2043,INC-4,0,0.671,0.671
 mixed_ssa_medicare_all_smi,2043,INC-5,0,2.75,2.75
+mixed_ssa_medicare_all_smi,2043,INC-1U,0,32.917,32.917
 mixed_ssa_medicare_all_smi,2043,EDU-1,0,49.124,49.124
 mixed_ssa_medicare_all_smi,2043,EDU-3,0,32.662,32.662
 mixed_ssa_medicare_all_smi,2043,EDU-4,0,4.265,4.265
@@ -29204,6 +29389,7 @@ mixed_ssa_medicare_all_smi,2044,INC-2B,0,17.718,17.718
 mixed_ssa_medicare_all_smi,2044,INC-3,0,6.085,6.085
 mixed_ssa_medicare_all_smi,2044,INC-4,0,0.687,0.687
 mixed_ssa_medicare_all_smi,2044,INC-5,0,2.813,2.813
+mixed_ssa_medicare_all_smi,2044,INC-1U,0,34.145,34.145
 mixed_ssa_medicare_all_smi,2044,EDU-1,0,50.957,50.957
 mixed_ssa_medicare_all_smi,2044,EDU-3,0,33.414,33.414
 mixed_ssa_medicare_all_smi,2044,EDU-4,0,4.424,4.424
@@ -29335,6 +29521,7 @@ mixed_ssa_medicare_all_smi,2045,INC-2B,0,18.125,18.125
 mixed_ssa_medicare_all_smi,2045,INC-3,0,6.225,6.225
 mixed_ssa_medicare_all_smi,2045,INC-4,0,0.702,0.702
 mixed_ssa_medicare_all_smi,2045,INC-5,0,2.878,2.878
+mixed_ssa_medicare_all_smi,2045,INC-1U,0,35.406,35.406
 mixed_ssa_medicare_all_smi,2045,EDU-1,0,52.84,52.84
 mixed_ssa_medicare_all_smi,2045,EDU-3,0,34.182,34.182
 mixed_ssa_medicare_all_smi,2045,EDU-4,0,4.587,4.587
@@ -29466,6 +29653,7 @@ mixed_ssa_medicare_all_smi,2046,INC-2B,0,18.542,18.542
 mixed_ssa_medicare_all_smi,2046,INC-3,0,6.368,6.368
 mixed_ssa_medicare_all_smi,2046,INC-4,0,0.719,0.719
 mixed_ssa_medicare_all_smi,2046,INC-5,0,2.944,2.944
+mixed_ssa_medicare_all_smi,2046,INC-1U,0,36.697,36.697
 mixed_ssa_medicare_all_smi,2046,EDU-1,0,54.767,54.767
 mixed_ssa_medicare_all_smi,2046,EDU-3,0,34.968,34.968
 mixed_ssa_medicare_all_smi,2046,EDU-4,0,4.755,4.755
@@ -29597,6 +29785,7 @@ mixed_ssa_medicare_all_smi,2047,INC-2B,0,18.969,18.969
 mixed_ssa_medicare_all_smi,2047,INC-3,0,6.515,6.515
 mixed_ssa_medicare_all_smi,2047,INC-4,0,0.735,0.735
 mixed_ssa_medicare_all_smi,2047,INC-5,0,3.012,3.012
+mixed_ssa_medicare_all_smi,2047,INC-1U,0,38.029,38.029
 mixed_ssa_medicare_all_smi,2047,EDU-1,0,56.754,56.754
 mixed_ssa_medicare_all_smi,2047,EDU-3,0,35.772,35.772
 mixed_ssa_medicare_all_smi,2047,EDU-4,0,4.927,4.927
@@ -29727,6 +29916,7 @@ mixed_ssa_medicare_all_smi,2048,INC-2B,0,19.405,19.405
 mixed_ssa_medicare_all_smi,2048,INC-3,0,6.665,6.665
 mixed_ssa_medicare_all_smi,2048,INC-4,0,0.752,0.752
 mixed_ssa_medicare_all_smi,2048,INC-5,0,3.081,3.081
+mixed_ssa_medicare_all_smi,2048,INC-1U,0,39.401,39.401
 mixed_ssa_medicare_all_smi,2048,EDU-1,0,58.802,58.802
 mixed_ssa_medicare_all_smi,2048,EDU-3,0,36.595,36.595
 mixed_ssa_medicare_all_smi,2048,EDU-4,0,5.105,5.105
@@ -29857,6 +30047,7 @@ mixed_ssa_medicare_all_smi,2049,INC-2B,0,19.851,19.851
 mixed_ssa_medicare_all_smi,2049,INC-3,0,6.818,6.818
 mixed_ssa_medicare_all_smi,2049,INC-4,0,0.769,0.769
 mixed_ssa_medicare_all_smi,2049,INC-5,0,3.152,3.152
+mixed_ssa_medicare_all_smi,2049,INC-1U,0,40.817,40.817
 mixed_ssa_medicare_all_smi,2049,EDU-1,0,60.916,60.916
 mixed_ssa_medicare_all_smi,2049,EDU-3,0,37.437,37.437
 mixed_ssa_medicare_all_smi,2049,EDU-4,0,5.288,5.288
@@ -29987,6 +30178,7 @@ mixed_ssa_medicare_all_smi,2050,INC-2B,0,20.308,20.308
 mixed_ssa_medicare_all_smi,2050,INC-3,0,6.975,6.975
 mixed_ssa_medicare_all_smi,2050,INC-4,0,0.787,0.787
 mixed_ssa_medicare_all_smi,2050,INC-5,0,3.224,3.224
+mixed_ssa_medicare_all_smi,2050,INC-1U,0,42.274,42.274
 mixed_ssa_medicare_all_smi,2050,EDU-1,0,63.09,63.09
 mixed_ssa_medicare_all_smi,2050,EDU-3,0,38.298,38.298
 mixed_ssa_medicare_all_smi,2050,EDU-4,0,5.477,5.477
@@ -30116,6 +30308,7 @@ mixed_ssa_medicare_all_smi,2051,INC-2B,0,20.775,20.775
 mixed_ssa_medicare_all_smi,2051,INC-3,0,7.135,7.135
 mixed_ssa_medicare_all_smi,2051,INC-4,0,0.805,0.805
 mixed_ssa_medicare_all_smi,2051,INC-5,0,3.298,3.298
+mixed_ssa_medicare_all_smi,2051,INC-1U,0,43.775,43.775
 mixed_ssa_medicare_all_smi,2051,EDU-1,0,65.329,65.329
 mixed_ssa_medicare_all_smi,2051,EDU-3,0,39.179,39.179
 mixed_ssa_medicare_all_smi,2051,EDU-4,0,5.672,5.672
@@ -30245,6 +30438,7 @@ mixed_ssa_medicare_all_smi,2052,INC-2B,0,21.253,21.253
 mixed_ssa_medicare_all_smi,2052,INC-3,0,7.299,7.299
 mixed_ssa_medicare_all_smi,2052,INC-4,0,0.824,0.824
 mixed_ssa_medicare_all_smi,2052,INC-5,0,3.374,3.374
+mixed_ssa_medicare_all_smi,2052,INC-1U,0,45.322,45.322
 mixed_ssa_medicare_all_smi,2052,EDU-1,0,67.638,67.638
 mixed_ssa_medicare_all_smi,2052,EDU-3,0,40.08,40.08
 mixed_ssa_medicare_all_smi,2052,EDU-4,0,5.872,5.872
@@ -30374,6 +30568,7 @@ mixed_ssa_medicare_all_smi,2053,INC-2B,0,21.742,21.742
 mixed_ssa_medicare_all_smi,2053,INC-3,0,7.467,7.467
 mixed_ssa_medicare_all_smi,2053,INC-4,0,0.843,0.843
 mixed_ssa_medicare_all_smi,2053,INC-5,0,3.452,3.452
+mixed_ssa_medicare_all_smi,2053,INC-1U,0,46.922,46.922
 mixed_ssa_medicare_all_smi,2053,EDU-1,0,70.025,70.025
 mixed_ssa_medicare_all_smi,2053,EDU-3,0,41.002,41.002
 mixed_ssa_medicare_all_smi,2053,EDU-4,0,6.079,6.079
@@ -30503,6 +30698,7 @@ mixed_ssa_medicare_all_smi,2054,INC-2B,0,22.242,22.242
 mixed_ssa_medicare_all_smi,2054,INC-3,0,7.639,7.639
 mixed_ssa_medicare_all_smi,2054,INC-4,0,0.862,0.862
 mixed_ssa_medicare_all_smi,2054,INC-5,0,3.531,3.531
+mixed_ssa_medicare_all_smi,2054,INC-1U,0,48.574,48.574
 mixed_ssa_medicare_all_smi,2054,EDU-1,0,72.492,72.492
 mixed_ssa_medicare_all_smi,2054,EDU-3,0,41.945,41.945
 mixed_ssa_medicare_all_smi,2054,EDU-4,0,6.293,6.293
@@ -30632,6 +30828,7 @@ mixed_ssa_medicare_all_smi,2055,INC-2B,0,22.753,22.753
 mixed_ssa_medicare_all_smi,2055,INC-3,0,7.815,7.815
 mixed_ssa_medicare_all_smi,2055,INC-4,0,0.882,0.882
 mixed_ssa_medicare_all_smi,2055,INC-5,0,3.612,3.612
+mixed_ssa_medicare_all_smi,2055,INC-1U,0,50.284,50.284
 mixed_ssa_medicare_all_smi,2055,EDU-1,0,75.043,75.043
 mixed_ssa_medicare_all_smi,2055,EDU-3,0,42.91,42.91
 mixed_ssa_medicare_all_smi,2055,EDU-4,0,6.515,6.515
@@ -30761,6 +30958,7 @@ mixed_ssa_medicare_all_smi,2056,INC-2B,0,23.277,23.277
 mixed_ssa_medicare_all_smi,2056,INC-3,0,7.994,7.994
 mixed_ssa_medicare_all_smi,2056,INC-4,0,0.902,0.902
 mixed_ssa_medicare_all_smi,2056,INC-5,0,3.696,3.696
+mixed_ssa_medicare_all_smi,2056,INC-1U,0,52.055,52.055
 mixed_ssa_medicare_all_smi,2056,EDU-1,0,77.686,77.686
 mixed_ssa_medicare_all_smi,2056,EDU-3,0,43.897,43.897
 mixed_ssa_medicare_all_smi,2056,EDU-4,0,6.744,6.744
@@ -31479,6 +31677,7 @@ mixed_reserve_corridor,2035,INC-2B,0,13.953,13.953
 mixed_reserve_corridor,2035,INC-3,0,4.716,4.716
 mixed_reserve_corridor,2035,INC-4,0,0.552,0.552
 mixed_reserve_corridor,2035,INC-5,0,2.215,2.215
+mixed_reserve_corridor,2035,INC-1U,0,24.484,24.484
 mixed_reserve_corridor,2035,EDU-1,0,36.543,36.543
 mixed_reserve_corridor,2035,EDU-3,0,27.24,27.24
 mixed_reserve_corridor,2035,EDU-4,0,3.172,3.172
@@ -31613,6 +31812,7 @@ mixed_reserve_corridor,2036,INC-2B,0,14.375,14.375
 mixed_reserve_corridor,2036,INC-3,0,4.887,4.887
 mixed_reserve_corridor,2036,INC-4,0,0.572,0.572
 mixed_reserve_corridor,2036,INC-5,0,2.283,2.283
+mixed_reserve_corridor,2036,INC-1U,0,25.404,25.404
 mixed_reserve_corridor,2036,EDU-1,0,37.923,37.923
 mixed_reserve_corridor,2036,EDU-3,0,27.856,27.856
 mixed_reserve_corridor,2036,EDU-4,0,3.292,3.292
@@ -31745,6 +31945,7 @@ mixed_reserve_corridor,2037,INC-2B,0,14.806,14.806
 mixed_reserve_corridor,2037,INC-3,0,5.048,5.048
 mixed_reserve_corridor,2037,INC-4,0,0.582,0.582
 mixed_reserve_corridor,2037,INC-5,0,2.352,2.352
+mixed_reserve_corridor,2037,INC-1U,0,26.364,26.364
 mixed_reserve_corridor,2037,EDU-1,0,39.353,39.353
 mixed_reserve_corridor,2037,EDU-3,0,28.497,28.497
 mixed_reserve_corridor,2037,EDU-4,0,3.416,3.416
@@ -31882,6 +32083,7 @@ mixed_reserve_corridor,2038,INC-2B,0,15.248,15.248
 mixed_reserve_corridor,2038,INC-3,0,5.218,5.218
 mixed_reserve_corridor,2038,INC-4,0,0.592,0.592
 mixed_reserve_corridor,2038,INC-5,0,2.421,2.421
+mixed_reserve_corridor,2038,INC-1U,0,27.354,27.354
 mixed_reserve_corridor,2038,EDU-1,0,40.838,40.838
 mixed_reserve_corridor,2038,EDU-3,0,29.152,29.152
 mixed_reserve_corridor,2038,EDU-4,0,3.545,3.545
@@ -32020,6 +32222,7 @@ mixed_reserve_corridor,2039,INC-2B,0,15.709,15.709
 mixed_reserve_corridor,2039,INC-3,0,5.389,5.389
 mixed_reserve_corridor,2039,INC-4,0,0.612,0.612
 mixed_reserve_corridor,2039,INC-5,0,2.49,2.49
+mixed_reserve_corridor,2039,INC-1U,0,28.394,28.394
 mixed_reserve_corridor,2039,EDU-1,0,42.375,42.375
 mixed_reserve_corridor,2039,EDU-3,0,29.823,29.823
 mixed_reserve_corridor,2039,EDU-4,0,3.679,3.679
@@ -32157,6 +32360,7 @@ mixed_reserve_corridor,2040,INC-2B,0,16.177,16.177
 mixed_reserve_corridor,2040,INC-3,0,5.556,5.556
 mixed_reserve_corridor,2040,INC-4,0,0.627,0.627
 mixed_reserve_corridor,2040,INC-5,0,2.568,2.568
+mixed_reserve_corridor,2040,INC-1U,0,29.467,29.467
 mixed_reserve_corridor,2040,EDU-1,0,43.975,43.975
 mixed_reserve_corridor,2040,EDU-3,0,30.508,30.508
 mixed_reserve_corridor,2040,EDU-4,0,3.818,3.818
@@ -32289,6 +32493,7 @@ mixed_reserve_corridor,2041,INC-2B,0,16.549,16.549
 mixed_reserve_corridor,2041,INC-3,0,5.684,5.684
 mixed_reserve_corridor,2041,INC-4,0,0.641,0.641
 mixed_reserve_corridor,2041,INC-5,0,2.628,2.628
+mixed_reserve_corridor,2041,INC-1U,0,30.581,30.581
 mixed_reserve_corridor,2041,EDU-1,0,45.639,45.639
 mixed_reserve_corridor,2041,EDU-3,0,31.21,31.21
 mixed_reserve_corridor,2041,EDU-4,0,3.962,3.962
@@ -32421,6 +32626,7 @@ mixed_reserve_corridor,2042,INC-2B,0,16.93,16.93
 mixed_reserve_corridor,2042,INC-3,0,5.815,5.815
 mixed_reserve_corridor,2042,INC-4,0,0.656,0.656
 mixed_reserve_corridor,2042,INC-5,0,2.688,2.688
+mixed_reserve_corridor,2042,INC-1U,0,31.728,31.728
 mixed_reserve_corridor,2042,EDU-1,0,47.351,47.351
 mixed_reserve_corridor,2042,EDU-3,0,31.928,31.928
 mixed_reserve_corridor,2042,EDU-4,0,4.111,4.111
@@ -32552,6 +32758,7 @@ mixed_reserve_corridor,2043,INC-2B,0,17.32,17.32
 mixed_reserve_corridor,2043,INC-3,0,5.948,5.948
 mixed_reserve_corridor,2043,INC-4,0,0.671,0.671
 mixed_reserve_corridor,2043,INC-5,0,2.75,2.75
+mixed_reserve_corridor,2043,INC-1U,0,32.917,32.917
 mixed_reserve_corridor,2043,EDU-1,0,49.124,49.124
 mixed_reserve_corridor,2043,EDU-3,0,32.662,32.662
 mixed_reserve_corridor,2043,EDU-4,0,4.265,4.265
@@ -32683,6 +32890,7 @@ mixed_reserve_corridor,2044,INC-2B,0,17.718,17.718
 mixed_reserve_corridor,2044,INC-3,0,6.085,6.085
 mixed_reserve_corridor,2044,INC-4,0,0.687,0.687
 mixed_reserve_corridor,2044,INC-5,0,2.813,2.813
+mixed_reserve_corridor,2044,INC-1U,0,34.145,34.145
 mixed_reserve_corridor,2044,EDU-1,0,50.957,50.957
 mixed_reserve_corridor,2044,EDU-3,0,33.414,33.414
 mixed_reserve_corridor,2044,EDU-4,0,4.424,4.424
@@ -32814,6 +33022,7 @@ mixed_reserve_corridor,2045,INC-2B,0,18.125,18.125
 mixed_reserve_corridor,2045,INC-3,0,6.225,6.225
 mixed_reserve_corridor,2045,INC-4,0,0.702,0.702
 mixed_reserve_corridor,2045,INC-5,0,2.878,2.878
+mixed_reserve_corridor,2045,INC-1U,0,35.406,35.406
 mixed_reserve_corridor,2045,EDU-1,0,52.84,52.84
 mixed_reserve_corridor,2045,EDU-3,0,34.182,34.182
 mixed_reserve_corridor,2045,EDU-4,0,4.587,4.587
@@ -32945,6 +33154,7 @@ mixed_reserve_corridor,2046,INC-2B,0,18.542,18.542
 mixed_reserve_corridor,2046,INC-3,0,6.368,6.368
 mixed_reserve_corridor,2046,INC-4,0,0.719,0.719
 mixed_reserve_corridor,2046,INC-5,0,2.944,2.944
+mixed_reserve_corridor,2046,INC-1U,0,36.697,36.697
 mixed_reserve_corridor,2046,EDU-1,0,54.767,54.767
 mixed_reserve_corridor,2046,EDU-3,0,34.968,34.968
 mixed_reserve_corridor,2046,EDU-4,0,4.755,4.755
@@ -33076,6 +33286,7 @@ mixed_reserve_corridor,2047,INC-2B,0,18.969,18.969
 mixed_reserve_corridor,2047,INC-3,0,6.515,6.515
 mixed_reserve_corridor,2047,INC-4,0,0.735,0.735
 mixed_reserve_corridor,2047,INC-5,0,3.012,3.012
+mixed_reserve_corridor,2047,INC-1U,0,38.029,38.029
 mixed_reserve_corridor,2047,EDU-1,0,56.754,56.754
 mixed_reserve_corridor,2047,EDU-3,0,35.772,35.772
 mixed_reserve_corridor,2047,EDU-4,0,4.927,4.927
@@ -33206,6 +33417,7 @@ mixed_reserve_corridor,2048,INC-2B,0,19.405,19.405
 mixed_reserve_corridor,2048,INC-3,0,6.665,6.665
 mixed_reserve_corridor,2048,INC-4,0,0.752,0.752
 mixed_reserve_corridor,2048,INC-5,0,3.081,3.081
+mixed_reserve_corridor,2048,INC-1U,0,39.401,39.401
 mixed_reserve_corridor,2048,EDU-1,0,58.802,58.802
 mixed_reserve_corridor,2048,EDU-3,0,36.595,36.595
 mixed_reserve_corridor,2048,EDU-4,0,5.105,5.105
@@ -33336,6 +33548,7 @@ mixed_reserve_corridor,2049,INC-2B,0,19.851,19.851
 mixed_reserve_corridor,2049,INC-3,0,6.818,6.818
 mixed_reserve_corridor,2049,INC-4,0,0.769,0.769
 mixed_reserve_corridor,2049,INC-5,0,3.152,3.152
+mixed_reserve_corridor,2049,INC-1U,0,40.817,40.817
 mixed_reserve_corridor,2049,EDU-1,0,60.916,60.916
 mixed_reserve_corridor,2049,EDU-3,0,37.437,37.437
 mixed_reserve_corridor,2049,EDU-4,0,5.288,5.288
@@ -33466,6 +33679,7 @@ mixed_reserve_corridor,2050,INC-2B,0,20.308,20.308
 mixed_reserve_corridor,2050,INC-3,0,6.975,6.975
 mixed_reserve_corridor,2050,INC-4,0,0.787,0.787
 mixed_reserve_corridor,2050,INC-5,0,3.224,3.224
+mixed_reserve_corridor,2050,INC-1U,0,42.274,42.274
 mixed_reserve_corridor,2050,EDU-1,0,63.09,63.09
 mixed_reserve_corridor,2050,EDU-3,0,38.298,38.298
 mixed_reserve_corridor,2050,EDU-4,0,5.477,5.477
@@ -33595,6 +33809,7 @@ mixed_reserve_corridor,2051,INC-2B,0,20.775,20.775
 mixed_reserve_corridor,2051,INC-3,0,7.135,7.135
 mixed_reserve_corridor,2051,INC-4,0,0.805,0.805
 mixed_reserve_corridor,2051,INC-5,0,3.298,3.298
+mixed_reserve_corridor,2051,INC-1U,0,43.775,43.775
 mixed_reserve_corridor,2051,EDU-1,0,65.329,65.329
 mixed_reserve_corridor,2051,EDU-3,0,39.179,39.179
 mixed_reserve_corridor,2051,EDU-4,0,5.672,5.672
@@ -33724,6 +33939,7 @@ mixed_reserve_corridor,2052,INC-2B,0,21.253,21.253
 mixed_reserve_corridor,2052,INC-3,0,7.299,7.299
 mixed_reserve_corridor,2052,INC-4,0,0.824,0.824
 mixed_reserve_corridor,2052,INC-5,0,3.374,3.374
+mixed_reserve_corridor,2052,INC-1U,0,45.322,45.322
 mixed_reserve_corridor,2052,EDU-1,0,67.638,67.638
 mixed_reserve_corridor,2052,EDU-3,0,40.08,40.08
 mixed_reserve_corridor,2052,EDU-4,0,5.872,5.872
@@ -33853,6 +34069,7 @@ mixed_reserve_corridor,2053,INC-2B,0,21.742,21.742
 mixed_reserve_corridor,2053,INC-3,0,7.467,7.467
 mixed_reserve_corridor,2053,INC-4,0,0.843,0.843
 mixed_reserve_corridor,2053,INC-5,0,3.452,3.452
+mixed_reserve_corridor,2053,INC-1U,0,46.922,46.922
 mixed_reserve_corridor,2053,EDU-1,0,70.025,70.025
 mixed_reserve_corridor,2053,EDU-3,0,41.002,41.002
 mixed_reserve_corridor,2053,EDU-4,0,6.079,6.079
@@ -33982,6 +34199,7 @@ mixed_reserve_corridor,2054,INC-2B,0,22.242,22.242
 mixed_reserve_corridor,2054,INC-3,0,7.639,7.639
 mixed_reserve_corridor,2054,INC-4,0,0.862,0.862
 mixed_reserve_corridor,2054,INC-5,0,3.531,3.531
+mixed_reserve_corridor,2054,INC-1U,0,48.574,48.574
 mixed_reserve_corridor,2054,EDU-1,0,72.492,72.492
 mixed_reserve_corridor,2054,EDU-3,0,41.945,41.945
 mixed_reserve_corridor,2054,EDU-4,0,6.293,6.293
@@ -34111,6 +34329,7 @@ mixed_reserve_corridor,2055,INC-2B,0,22.753,22.753
 mixed_reserve_corridor,2055,INC-3,0,7.815,7.815
 mixed_reserve_corridor,2055,INC-4,0,0.882,0.882
 mixed_reserve_corridor,2055,INC-5,0,3.612,3.612
+mixed_reserve_corridor,2055,INC-1U,0,50.284,50.284
 mixed_reserve_corridor,2055,EDU-1,0,75.043,75.043
 mixed_reserve_corridor,2055,EDU-3,0,42.91,42.91
 mixed_reserve_corridor,2055,EDU-4,0,6.515,6.515
@@ -34240,6 +34459,7 @@ mixed_reserve_corridor,2056,INC-2B,0,23.277,23.277
 mixed_reserve_corridor,2056,INC-3,0,7.994,7.994
 mixed_reserve_corridor,2056,INC-4,0,0.902,0.902
 mixed_reserve_corridor,2056,INC-5,0,3.696,3.696
+mixed_reserve_corridor,2056,INC-1U,0,52.055,52.055
 mixed_reserve_corridor,2056,EDU-1,0,77.686,77.686
 mixed_reserve_corridor,2056,EDU-3,0,43.897,43.897
 mixed_reserve_corridor,2056,EDU-4,0,6.744,6.744
@@ -34963,6 +35183,7 @@ mixed_corridor_downside,2035,INC-2B,0,13.953,13.953
 mixed_corridor_downside,2035,INC-3,0,4.716,4.716
 mixed_corridor_downside,2035,INC-4,0,0.552,0.552
 mixed_corridor_downside,2035,INC-5,0,2.215,2.215
+mixed_corridor_downside,2035,INC-1U,0,24.484,24.484
 mixed_corridor_downside,2035,EDU-1,0,36.543,36.543
 mixed_corridor_downside,2035,EDU-3,0,27.24,27.24
 mixed_corridor_downside,2035,EDU-4,0,3.172,3.172
@@ -35098,6 +35319,7 @@ mixed_corridor_downside,2036,INC-2B,0,14.375,14.375
 mixed_corridor_downside,2036,INC-3,0,4.887,4.887
 mixed_corridor_downside,2036,INC-4,0,0.572,0.572
 mixed_corridor_downside,2036,INC-5,0,2.283,2.283
+mixed_corridor_downside,2036,INC-1U,0,25.404,25.404
 mixed_corridor_downside,2036,EDU-1,0,37.923,37.923
 mixed_corridor_downside,2036,EDU-3,0,27.856,27.856
 mixed_corridor_downside,2036,EDU-4,0,3.292,3.292
@@ -35231,6 +35453,7 @@ mixed_corridor_downside,2037,INC-2B,0,14.806,14.806
 mixed_corridor_downside,2037,INC-3,0,5.048,5.048
 mixed_corridor_downside,2037,INC-4,0,0.582,0.582
 mixed_corridor_downside,2037,INC-5,0,2.352,2.352
+mixed_corridor_downside,2037,INC-1U,0,26.364,26.364
 mixed_corridor_downside,2037,EDU-1,0,39.353,39.353
 mixed_corridor_downside,2037,EDU-3,0,28.497,28.497
 mixed_corridor_downside,2037,EDU-4,0,3.416,3.416
@@ -35369,6 +35592,7 @@ mixed_corridor_downside,2038,INC-2B,0,15.248,15.248
 mixed_corridor_downside,2038,INC-3,0,5.218,5.218
 mixed_corridor_downside,2038,INC-4,0,0.592,0.592
 mixed_corridor_downside,2038,INC-5,0,2.421,2.421
+mixed_corridor_downside,2038,INC-1U,0,27.354,27.354
 mixed_corridor_downside,2038,EDU-1,0,40.838,40.838
 mixed_corridor_downside,2038,EDU-3,0,29.152,29.152
 mixed_corridor_downside,2038,EDU-4,0,3.545,3.545
@@ -35508,6 +35732,7 @@ mixed_corridor_downside,2039,INC-2B,0,15.709,15.709
 mixed_corridor_downside,2039,INC-3,0,5.389,5.389
 mixed_corridor_downside,2039,INC-4,0,0.612,0.612
 mixed_corridor_downside,2039,INC-5,0,2.49,2.49
+mixed_corridor_downside,2039,INC-1U,0,28.394,28.394
 mixed_corridor_downside,2039,EDU-1,0,42.375,42.375
 mixed_corridor_downside,2039,EDU-3,0,29.823,29.823
 mixed_corridor_downside,2039,EDU-4,0,3.679,3.679
@@ -35646,6 +35871,7 @@ mixed_corridor_downside,2040,INC-2B,0,16.177,16.177
 mixed_corridor_downside,2040,INC-3,0,5.556,5.556
 mixed_corridor_downside,2040,INC-4,0,0.627,0.627
 mixed_corridor_downside,2040,INC-5,0,2.568,2.568
+mixed_corridor_downside,2040,INC-1U,0,29.467,29.467
 mixed_corridor_downside,2040,EDU-1,0,43.975,43.975
 mixed_corridor_downside,2040,EDU-3,0,30.508,30.508
 mixed_corridor_downside,2040,EDU-4,0,3.818,3.818
@@ -35779,6 +36005,7 @@ mixed_corridor_downside,2041,INC-2B,0,16.549,16.549
 mixed_corridor_downside,2041,INC-3,0,5.684,5.684
 mixed_corridor_downside,2041,INC-4,0,0.641,0.641
 mixed_corridor_downside,2041,INC-5,0,2.628,2.628
+mixed_corridor_downside,2041,INC-1U,0,30.581,30.581
 mixed_corridor_downside,2041,EDU-1,0,45.639,45.639
 mixed_corridor_downside,2041,EDU-3,0,31.21,31.21
 mixed_corridor_downside,2041,EDU-4,0,3.962,3.962
@@ -35912,6 +36139,7 @@ mixed_corridor_downside,2042,INC-2B,0,16.93,16.93
 mixed_corridor_downside,2042,INC-3,0,5.815,5.815
 mixed_corridor_downside,2042,INC-4,0,0.656,0.656
 mixed_corridor_downside,2042,INC-5,0,2.688,2.688
+mixed_corridor_downside,2042,INC-1U,0,31.728,31.728
 mixed_corridor_downside,2042,EDU-1,0,47.351,47.351
 mixed_corridor_downside,2042,EDU-3,0,31.928,31.928
 mixed_corridor_downside,2042,EDU-4,0,4.111,4.111
@@ -36044,6 +36272,7 @@ mixed_corridor_downside,2043,INC-2B,0,17.32,17.32
 mixed_corridor_downside,2043,INC-3,0,5.948,5.948
 mixed_corridor_downside,2043,INC-4,0,0.671,0.671
 mixed_corridor_downside,2043,INC-5,0,2.75,2.75
+mixed_corridor_downside,2043,INC-1U,0,32.917,32.917
 mixed_corridor_downside,2043,EDU-1,0,49.124,49.124
 mixed_corridor_downside,2043,EDU-3,0,32.662,32.662
 mixed_corridor_downside,2043,EDU-4,0,4.265,4.265
@@ -36176,6 +36405,7 @@ mixed_corridor_downside,2044,INC-2B,0,17.718,17.718
 mixed_corridor_downside,2044,INC-3,0,6.085,6.085
 mixed_corridor_downside,2044,INC-4,0,0.687,0.687
 mixed_corridor_downside,2044,INC-5,0,2.813,2.813
+mixed_corridor_downside,2044,INC-1U,0,34.145,34.145
 mixed_corridor_downside,2044,EDU-1,0,50.957,50.957
 mixed_corridor_downside,2044,EDU-3,0,33.414,33.414
 mixed_corridor_downside,2044,EDU-4,0,4.424,4.424
@@ -36308,6 +36538,7 @@ mixed_corridor_downside,2045,INC-2B,0,18.125,18.125
 mixed_corridor_downside,2045,INC-3,0,6.225,6.225
 mixed_corridor_downside,2045,INC-4,0,0.702,0.702
 mixed_corridor_downside,2045,INC-5,0,2.878,2.878
+mixed_corridor_downside,2045,INC-1U,0,35.406,35.406
 mixed_corridor_downside,2045,EDU-1,0,52.84,52.84
 mixed_corridor_downside,2045,EDU-3,0,34.182,34.182
 mixed_corridor_downside,2045,EDU-4,0,4.587,4.587
@@ -36440,6 +36671,7 @@ mixed_corridor_downside,2046,INC-2B,0,18.542,18.542
 mixed_corridor_downside,2046,INC-3,0,6.368,6.368
 mixed_corridor_downside,2046,INC-4,0,0.719,0.719
 mixed_corridor_downside,2046,INC-5,0,2.944,2.944
+mixed_corridor_downside,2046,INC-1U,0,36.697,36.697
 mixed_corridor_downside,2046,EDU-1,0,54.767,54.767
 mixed_corridor_downside,2046,EDU-3,0,34.968,34.968
 mixed_corridor_downside,2046,EDU-4,0,4.755,4.755
@@ -36572,6 +36804,7 @@ mixed_corridor_downside,2047,INC-2B,0,18.969,18.969
 mixed_corridor_downside,2047,INC-3,0,6.515,6.515
 mixed_corridor_downside,2047,INC-4,0,0.735,0.735
 mixed_corridor_downside,2047,INC-5,0,3.012,3.012
+mixed_corridor_downside,2047,INC-1U,0,38.029,38.029
 mixed_corridor_downside,2047,EDU-1,0,56.754,56.754
 mixed_corridor_downside,2047,EDU-3,0,35.772,35.772
 mixed_corridor_downside,2047,EDU-4,0,4.927,4.927
@@ -36703,6 +36936,7 @@ mixed_corridor_downside,2048,INC-2B,0,19.405,19.405
 mixed_corridor_downside,2048,INC-3,0,6.665,6.665
 mixed_corridor_downside,2048,INC-4,0,0.752,0.752
 mixed_corridor_downside,2048,INC-5,0,3.081,3.081
+mixed_corridor_downside,2048,INC-1U,0,39.401,39.401
 mixed_corridor_downside,2048,EDU-1,0,58.802,58.802
 mixed_corridor_downside,2048,EDU-3,0,36.595,36.595
 mixed_corridor_downside,2048,EDU-4,0,5.105,5.105
@@ -36834,6 +37068,7 @@ mixed_corridor_downside,2049,INC-2B,0,19.851,19.851
 mixed_corridor_downside,2049,INC-3,0,6.818,6.818
 mixed_corridor_downside,2049,INC-4,0,0.769,0.769
 mixed_corridor_downside,2049,INC-5,0,3.152,3.152
+mixed_corridor_downside,2049,INC-1U,0,40.817,40.817
 mixed_corridor_downside,2049,EDU-1,0,60.916,60.916
 mixed_corridor_downside,2049,EDU-3,0,37.437,37.437
 mixed_corridor_downside,2049,EDU-4,0,5.288,5.288
@@ -36965,6 +37200,7 @@ mixed_corridor_downside,2050,INC-2B,0,20.308,20.308
 mixed_corridor_downside,2050,INC-3,0,6.975,6.975
 mixed_corridor_downside,2050,INC-4,0,0.787,0.787
 mixed_corridor_downside,2050,INC-5,0,3.224,3.224
+mixed_corridor_downside,2050,INC-1U,0,42.274,42.274
 mixed_corridor_downside,2050,EDU-1,0,63.09,63.09
 mixed_corridor_downside,2050,EDU-3,0,38.298,38.298
 mixed_corridor_downside,2050,EDU-4,0,5.477,5.477
@@ -37095,6 +37331,7 @@ mixed_corridor_downside,2051,INC-2B,0,20.775,20.775
 mixed_corridor_downside,2051,INC-3,0,7.135,7.135
 mixed_corridor_downside,2051,INC-4,0,0.805,0.805
 mixed_corridor_downside,2051,INC-5,0,3.298,3.298
+mixed_corridor_downside,2051,INC-1U,0,43.775,43.775
 mixed_corridor_downside,2051,EDU-1,0,65.329,65.329
 mixed_corridor_downside,2051,EDU-3,0,39.179,39.179
 mixed_corridor_downside,2051,EDU-4,0,5.672,5.672
@@ -37225,6 +37462,7 @@ mixed_corridor_downside,2052,INC-2B,0,21.253,21.253
 mixed_corridor_downside,2052,INC-3,0,7.299,7.299
 mixed_corridor_downside,2052,INC-4,0,0.824,0.824
 mixed_corridor_downside,2052,INC-5,0,3.374,3.374
+mixed_corridor_downside,2052,INC-1U,0,45.322,45.322
 mixed_corridor_downside,2052,EDU-1,0,67.638,67.638
 mixed_corridor_downside,2052,EDU-3,0,40.08,40.08
 mixed_corridor_downside,2052,EDU-4,0,5.872,5.872
@@ -37355,6 +37593,7 @@ mixed_corridor_downside,2053,INC-2B,0,21.742,21.742
 mixed_corridor_downside,2053,INC-3,0,7.467,7.467
 mixed_corridor_downside,2053,INC-4,0,0.843,0.843
 mixed_corridor_downside,2053,INC-5,0,3.452,3.452
+mixed_corridor_downside,2053,INC-1U,0,46.922,46.922
 mixed_corridor_downside,2053,EDU-1,0,70.025,70.025
 mixed_corridor_downside,2053,EDU-3,0,41.002,41.002
 mixed_corridor_downside,2053,EDU-4,0,6.079,6.079
@@ -37485,6 +37724,7 @@ mixed_corridor_downside,2054,INC-2B,0,22.242,22.242
 mixed_corridor_downside,2054,INC-3,0,7.639,7.639
 mixed_corridor_downside,2054,INC-4,0,0.862,0.862
 mixed_corridor_downside,2054,INC-5,0,3.531,3.531
+mixed_corridor_downside,2054,INC-1U,0,48.574,48.574
 mixed_corridor_downside,2054,EDU-1,0,72.492,72.492
 mixed_corridor_downside,2054,EDU-3,0,41.945,41.945
 mixed_corridor_downside,2054,EDU-4,0,6.293,6.293
@@ -37615,6 +37855,7 @@ mixed_corridor_downside,2055,INC-2B,0,22.753,22.753
 mixed_corridor_downside,2055,INC-3,0,7.815,7.815
 mixed_corridor_downside,2055,INC-4,0,0.882,0.882
 mixed_corridor_downside,2055,INC-5,0,3.612,3.612
+mixed_corridor_downside,2055,INC-1U,0,50.284,50.284
 mixed_corridor_downside,2055,EDU-1,0,75.043,75.043
 mixed_corridor_downside,2055,EDU-3,0,42.91,42.91
 mixed_corridor_downside,2055,EDU-4,0,6.515,6.515
@@ -37745,6 +37986,7 @@ mixed_corridor_downside,2056,INC-2B,0,23.277,23.277
 mixed_corridor_downside,2056,INC-3,0,7.994,7.994
 mixed_corridor_downside,2056,INC-4,0,0.902,0.902
 mixed_corridor_downside,2056,INC-5,0,3.696,3.696
+mixed_corridor_downside,2056,INC-1U,0,52.055,52.055
 mixed_corridor_downside,2056,EDU-1,0,77.686,77.686
 mixed_corridor_downside,2056,EDU-3,0,43.897,43.897
 mixed_corridor_downside,2056,EDU-4,0,6.744,6.744
@@ -38464,6 +38706,7 @@ mixed_legacy_education_floor,2035,INC-2B,0,13.953,13.953
 mixed_legacy_education_floor,2035,INC-3,0,4.716,4.716
 mixed_legacy_education_floor,2035,INC-4,0,0.552,0.552
 mixed_legacy_education_floor,2035,INC-5,0,2.215,2.215
+mixed_legacy_education_floor,2035,INC-1U,0,24.484,24.484
 mixed_legacy_education_floor,2035,EDU-1,0,36.543,36.543
 mixed_legacy_education_floor,2035,EDU-3,0,27.24,27.24
 mixed_legacy_education_floor,2035,EDU-4,0,3.172,3.172
@@ -38598,6 +38841,7 @@ mixed_legacy_education_floor,2036,INC-2B,0,14.375,14.375
 mixed_legacy_education_floor,2036,INC-3,0,4.887,4.887
 mixed_legacy_education_floor,2036,INC-4,0,0.572,0.572
 mixed_legacy_education_floor,2036,INC-5,0,2.283,2.283
+mixed_legacy_education_floor,2036,INC-1U,0,25.404,25.404
 mixed_legacy_education_floor,2036,EDU-1,0,37.923,37.923
 mixed_legacy_education_floor,2036,EDU-3,0,27.856,27.856
 mixed_legacy_education_floor,2036,EDU-4,0,3.292,3.292
@@ -38730,6 +38974,7 @@ mixed_legacy_education_floor,2037,INC-2B,0,14.806,14.806
 mixed_legacy_education_floor,2037,INC-3,0,5.048,5.048
 mixed_legacy_education_floor,2037,INC-4,0,0.582,0.582
 mixed_legacy_education_floor,2037,INC-5,0,2.352,2.352
+mixed_legacy_education_floor,2037,INC-1U,0,26.364,26.364
 mixed_legacy_education_floor,2037,EDU-1,0,39.353,39.353
 mixed_legacy_education_floor,2037,EDU-3,0,28.497,28.497
 mixed_legacy_education_floor,2037,EDU-4,0,3.416,3.416
@@ -38867,6 +39112,7 @@ mixed_legacy_education_floor,2038,INC-2B,0,15.248,15.248
 mixed_legacy_education_floor,2038,INC-3,0,5.218,5.218
 mixed_legacy_education_floor,2038,INC-4,0,0.592,0.592
 mixed_legacy_education_floor,2038,INC-5,0,2.421,2.421
+mixed_legacy_education_floor,2038,INC-1U,0,27.354,27.354
 mixed_legacy_education_floor,2038,EDU-1,0,40.838,40.838
 mixed_legacy_education_floor,2038,EDU-3,0,29.152,29.152
 mixed_legacy_education_floor,2038,EDU-4,0,3.545,3.545
@@ -39005,6 +39251,7 @@ mixed_legacy_education_floor,2039,INC-2B,0,15.709,15.709
 mixed_legacy_education_floor,2039,INC-3,0,5.389,5.389
 mixed_legacy_education_floor,2039,INC-4,0,0.612,0.612
 mixed_legacy_education_floor,2039,INC-5,0,2.49,2.49
+mixed_legacy_education_floor,2039,INC-1U,0,28.394,28.394
 mixed_legacy_education_floor,2039,EDU-1,0,42.375,42.375
 mixed_legacy_education_floor,2039,EDU-3,0,29.823,29.823
 mixed_legacy_education_floor,2039,EDU-4,0,3.679,3.679
@@ -39142,6 +39389,7 @@ mixed_legacy_education_floor,2040,INC-2B,0,16.177,16.177
 mixed_legacy_education_floor,2040,INC-3,0,5.556,5.556
 mixed_legacy_education_floor,2040,INC-4,0,0.627,0.627
 mixed_legacy_education_floor,2040,INC-5,0,2.568,2.568
+mixed_legacy_education_floor,2040,INC-1U,0,29.467,29.467
 mixed_legacy_education_floor,2040,EDU-1,0,43.975,43.975
 mixed_legacy_education_floor,2040,EDU-3,0,30.508,30.508
 mixed_legacy_education_floor,2040,EDU-4,0,3.818,3.818
@@ -39274,6 +39522,7 @@ mixed_legacy_education_floor,2041,INC-2B,0,16.549,16.549
 mixed_legacy_education_floor,2041,INC-3,0,5.684,5.684
 mixed_legacy_education_floor,2041,INC-4,0,0.641,0.641
 mixed_legacy_education_floor,2041,INC-5,0,2.628,2.628
+mixed_legacy_education_floor,2041,INC-1U,0,30.581,30.581
 mixed_legacy_education_floor,2041,EDU-1,0,45.639,45.639
 mixed_legacy_education_floor,2041,EDU-3,0,31.21,31.21
 mixed_legacy_education_floor,2041,EDU-4,0,3.962,3.962
@@ -39406,6 +39655,7 @@ mixed_legacy_education_floor,2042,INC-2B,0,16.93,16.93
 mixed_legacy_education_floor,2042,INC-3,0,5.815,5.815
 mixed_legacy_education_floor,2042,INC-4,0,0.656,0.656
 mixed_legacy_education_floor,2042,INC-5,0,2.688,2.688
+mixed_legacy_education_floor,2042,INC-1U,0,31.728,31.728
 mixed_legacy_education_floor,2042,EDU-1,0,47.351,47.351
 mixed_legacy_education_floor,2042,EDU-3,0,31.928,31.928
 mixed_legacy_education_floor,2042,EDU-4,0,4.111,4.111
@@ -39537,6 +39787,7 @@ mixed_legacy_education_floor,2043,INC-2B,0,17.32,17.32
 mixed_legacy_education_floor,2043,INC-3,0,5.948,5.948
 mixed_legacy_education_floor,2043,INC-4,0,0.671,0.671
 mixed_legacy_education_floor,2043,INC-5,0,2.75,2.75
+mixed_legacy_education_floor,2043,INC-1U,0,32.917,32.917
 mixed_legacy_education_floor,2043,EDU-1,0,49.124,49.124
 mixed_legacy_education_floor,2043,EDU-3,0,32.662,32.662
 mixed_legacy_education_floor,2043,EDU-4,0,4.265,4.265
@@ -39668,6 +39919,7 @@ mixed_legacy_education_floor,2044,INC-2B,0,17.718,17.718
 mixed_legacy_education_floor,2044,INC-3,0,6.085,6.085
 mixed_legacy_education_floor,2044,INC-4,0,0.687,0.687
 mixed_legacy_education_floor,2044,INC-5,0,2.813,2.813
+mixed_legacy_education_floor,2044,INC-1U,0,34.145,34.145
 mixed_legacy_education_floor,2044,EDU-1,0,50.957,50.957
 mixed_legacy_education_floor,2044,EDU-3,0,33.414,33.414
 mixed_legacy_education_floor,2044,EDU-4,0,4.424,4.424
@@ -39799,6 +40051,7 @@ mixed_legacy_education_floor,2045,INC-2B,0,18.125,18.125
 mixed_legacy_education_floor,2045,INC-3,0,6.225,6.225
 mixed_legacy_education_floor,2045,INC-4,0,0.702,0.702
 mixed_legacy_education_floor,2045,INC-5,0,2.878,2.878
+mixed_legacy_education_floor,2045,INC-1U,0,35.406,35.406
 mixed_legacy_education_floor,2045,EDU-1,0,52.84,52.84
 mixed_legacy_education_floor,2045,EDU-3,0,34.182,34.182
 mixed_legacy_education_floor,2045,EDU-4,0,4.587,4.587
@@ -39930,6 +40183,7 @@ mixed_legacy_education_floor,2046,INC-2B,0,18.542,18.542
 mixed_legacy_education_floor,2046,INC-3,0,6.368,6.368
 mixed_legacy_education_floor,2046,INC-4,0,0.719,0.719
 mixed_legacy_education_floor,2046,INC-5,0,2.944,2.944
+mixed_legacy_education_floor,2046,INC-1U,0,36.697,36.697
 mixed_legacy_education_floor,2046,EDU-1,0,54.767,54.767
 mixed_legacy_education_floor,2046,EDU-3,0,34.968,34.968
 mixed_legacy_education_floor,2046,EDU-4,0,4.755,4.755
@@ -40061,6 +40315,7 @@ mixed_legacy_education_floor,2047,INC-2B,0,18.969,18.969
 mixed_legacy_education_floor,2047,INC-3,0,6.515,6.515
 mixed_legacy_education_floor,2047,INC-4,0,0.735,0.735
 mixed_legacy_education_floor,2047,INC-5,0,3.012,3.012
+mixed_legacy_education_floor,2047,INC-1U,0,38.029,38.029
 mixed_legacy_education_floor,2047,EDU-1,0,56.754,56.754
 mixed_legacy_education_floor,2047,EDU-3,0,35.772,35.772
 mixed_legacy_education_floor,2047,EDU-4,0,4.927,4.927
@@ -40191,6 +40446,7 @@ mixed_legacy_education_floor,2048,INC-2B,0,19.405,19.405
 mixed_legacy_education_floor,2048,INC-3,0,6.665,6.665
 mixed_legacy_education_floor,2048,INC-4,0,0.752,0.752
 mixed_legacy_education_floor,2048,INC-5,0,3.081,3.081
+mixed_legacy_education_floor,2048,INC-1U,0,39.401,39.401
 mixed_legacy_education_floor,2048,EDU-1,0,58.802,58.802
 mixed_legacy_education_floor,2048,EDU-3,0,36.595,36.595
 mixed_legacy_education_floor,2048,EDU-4,0,5.105,5.105
@@ -40321,6 +40577,7 @@ mixed_legacy_education_floor,2049,INC-2B,0,19.851,19.851
 mixed_legacy_education_floor,2049,INC-3,0,6.818,6.818
 mixed_legacy_education_floor,2049,INC-4,0,0.769,0.769
 mixed_legacy_education_floor,2049,INC-5,0,3.152,3.152
+mixed_legacy_education_floor,2049,INC-1U,0,40.817,40.817
 mixed_legacy_education_floor,2049,EDU-1,0,60.916,60.916
 mixed_legacy_education_floor,2049,EDU-3,0,37.437,37.437
 mixed_legacy_education_floor,2049,EDU-4,0,5.288,5.288
@@ -40451,6 +40708,7 @@ mixed_legacy_education_floor,2050,INC-2B,0,20.308,20.308
 mixed_legacy_education_floor,2050,INC-3,0,6.975,6.975
 mixed_legacy_education_floor,2050,INC-4,0,0.787,0.787
 mixed_legacy_education_floor,2050,INC-5,0,3.224,3.224
+mixed_legacy_education_floor,2050,INC-1U,0,42.274,42.274
 mixed_legacy_education_floor,2050,EDU-1,0,63.09,63.09
 mixed_legacy_education_floor,2050,EDU-3,0,38.298,38.298
 mixed_legacy_education_floor,2050,EDU-4,0,5.477,5.477
@@ -40580,6 +40838,7 @@ mixed_legacy_education_floor,2051,INC-2B,0,20.775,20.775
 mixed_legacy_education_floor,2051,INC-3,0,7.135,7.135
 mixed_legacy_education_floor,2051,INC-4,0,0.805,0.805
 mixed_legacy_education_floor,2051,INC-5,0,3.298,3.298
+mixed_legacy_education_floor,2051,INC-1U,0,43.775,43.775
 mixed_legacy_education_floor,2051,EDU-1,0,65.329,65.329
 mixed_legacy_education_floor,2051,EDU-3,0,39.179,39.179
 mixed_legacy_education_floor,2051,EDU-4,0,5.672,5.672
@@ -40709,6 +40968,7 @@ mixed_legacy_education_floor,2052,INC-2B,0,21.253,21.253
 mixed_legacy_education_floor,2052,INC-3,0,7.299,7.299
 mixed_legacy_education_floor,2052,INC-4,0,0.824,0.824
 mixed_legacy_education_floor,2052,INC-5,0,3.374,3.374
+mixed_legacy_education_floor,2052,INC-1U,0,45.322,45.322
 mixed_legacy_education_floor,2052,EDU-1,0,67.638,67.638
 mixed_legacy_education_floor,2052,EDU-3,0,40.08,40.08
 mixed_legacy_education_floor,2052,EDU-4,0,5.872,5.872
@@ -40838,6 +41098,7 @@ mixed_legacy_education_floor,2053,INC-2B,0,21.742,21.742
 mixed_legacy_education_floor,2053,INC-3,0,7.467,7.467
 mixed_legacy_education_floor,2053,INC-4,0,0.843,0.843
 mixed_legacy_education_floor,2053,INC-5,0,3.452,3.452
+mixed_legacy_education_floor,2053,INC-1U,0,46.922,46.922
 mixed_legacy_education_floor,2053,EDU-1,0,70.025,70.025
 mixed_legacy_education_floor,2053,EDU-3,0,41.002,41.002
 mixed_legacy_education_floor,2053,EDU-4,0,6.079,6.079
@@ -40967,6 +41228,7 @@ mixed_legacy_education_floor,2054,INC-2B,0,22.242,22.242
 mixed_legacy_education_floor,2054,INC-3,0,7.639,7.639
 mixed_legacy_education_floor,2054,INC-4,0,0.862,0.862
 mixed_legacy_education_floor,2054,INC-5,0,3.531,3.531
+mixed_legacy_education_floor,2054,INC-1U,0,48.574,48.574
 mixed_legacy_education_floor,2054,EDU-1,0,72.492,72.492
 mixed_legacy_education_floor,2054,EDU-3,0,41.945,41.945
 mixed_legacy_education_floor,2054,EDU-4,0,6.293,6.293
@@ -41096,6 +41358,7 @@ mixed_legacy_education_floor,2055,INC-2B,0,22.753,22.753
 mixed_legacy_education_floor,2055,INC-3,0,7.815,7.815
 mixed_legacy_education_floor,2055,INC-4,0,0.882,0.882
 mixed_legacy_education_floor,2055,INC-5,0,3.612,3.612
+mixed_legacy_education_floor,2055,INC-1U,0,50.284,50.284
 mixed_legacy_education_floor,2055,EDU-1,0,75.043,75.043
 mixed_legacy_education_floor,2055,EDU-3,0,42.91,42.91
 mixed_legacy_education_floor,2055,EDU-4,0,6.515,6.515
@@ -41225,6 +41488,7 @@ mixed_legacy_education_floor,2056,INC-2B,0,23.277,23.277
 mixed_legacy_education_floor,2056,INC-3,0,7.994,7.994
 mixed_legacy_education_floor,2056,INC-4,0,0.902,0.902
 mixed_legacy_education_floor,2056,INC-5,0,3.696,3.696
+mixed_legacy_education_floor,2056,INC-1U,0,52.055,52.055
 mixed_legacy_education_floor,2056,EDU-1,0,77.686,77.686
 mixed_legacy_education_floor,2056,EDU-3,0,43.897,43.897
 mixed_legacy_education_floor,2056,EDU-4,0,6.744,6.744
@@ -41923,6 +42187,7 @@ mixed_larger_credit,2035,INC-2B,0,13.953,13.953
 mixed_larger_credit,2035,INC-3,0,4.716,4.716
 mixed_larger_credit,2035,INC-4,0,0.552,0.552
 mixed_larger_credit,2035,INC-5,0,2.215,2.215
+mixed_larger_credit,2035,INC-1U,0,24.484,24.484
 mixed_larger_credit,2035,EDU-1,0,36.543,36.543
 mixed_larger_credit,2035,EDU-3,0,27.24,27.24
 mixed_larger_credit,2035,EDU-4,0,3.172,3.172
@@ -42044,6 +42309,7 @@ mixed_larger_credit,2036,INC-2B,0,14.375,14.375
 mixed_larger_credit,2036,INC-3,0,4.887,4.887
 mixed_larger_credit,2036,INC-4,0,0.572,0.572
 mixed_larger_credit,2036,INC-5,0,2.283,2.283
+mixed_larger_credit,2036,INC-1U,0,25.404,25.404
 mixed_larger_credit,2036,EDU-1,0,37.923,37.923
 mixed_larger_credit,2036,EDU-3,0,27.856,27.856
 mixed_larger_credit,2036,EDU-4,0,3.292,3.292
@@ -42161,6 +42427,7 @@ mixed_larger_credit,2037,INC-2B,0,14.806,14.806
 mixed_larger_credit,2037,INC-3,0,5.048,5.048
 mixed_larger_credit,2037,INC-4,0,0.582,0.582
 mixed_larger_credit,2037,INC-5,0,2.352,2.352
+mixed_larger_credit,2037,INC-1U,0,26.364,26.364
 mixed_larger_credit,2037,EDU-1,0,39.353,39.353
 mixed_larger_credit,2037,EDU-3,0,28.497,28.497
 mixed_larger_credit,2037,EDU-4,0,3.416,3.416
@@ -42277,6 +42544,7 @@ mixed_larger_credit,2038,INC-2B,0,15.248,15.248
 mixed_larger_credit,2038,INC-3,0,5.218,5.218
 mixed_larger_credit,2038,INC-4,0,0.592,0.592
 mixed_larger_credit,2038,INC-5,0,2.421,2.421
+mixed_larger_credit,2038,INC-1U,0,27.354,27.354
 mixed_larger_credit,2038,EDU-1,0,40.838,40.838
 mixed_larger_credit,2038,EDU-3,0,29.152,29.152
 mixed_larger_credit,2038,EDU-4,0,3.545,3.545
@@ -42393,6 +42661,7 @@ mixed_larger_credit,2039,INC-2B,0,15.709,15.709
 mixed_larger_credit,2039,INC-3,0,5.389,5.389
 mixed_larger_credit,2039,INC-4,0,0.612,0.612
 mixed_larger_credit,2039,INC-5,0,2.49,2.49
+mixed_larger_credit,2039,INC-1U,0,28.394,28.394
 mixed_larger_credit,2039,EDU-1,0,42.375,42.375
 mixed_larger_credit,2039,EDU-3,0,29.823,29.823
 mixed_larger_credit,2039,EDU-4,0,3.679,3.679
@@ -42508,6 +42777,7 @@ mixed_larger_credit,2040,INC-2B,0,16.177,16.177
 mixed_larger_credit,2040,INC-3,0,5.556,5.556
 mixed_larger_credit,2040,INC-4,0,0.627,0.627
 mixed_larger_credit,2040,INC-5,0,2.568,2.568
+mixed_larger_credit,2040,INC-1U,0,29.467,29.467
 mixed_larger_credit,2040,EDU-1,0,43.975,43.975
 mixed_larger_credit,2040,EDU-3,0,30.508,30.508
 mixed_larger_credit,2040,EDU-4,0,3.818,3.818
@@ -42619,6 +42889,7 @@ mixed_larger_credit,2041,INC-2B,0,16.549,16.549
 mixed_larger_credit,2041,INC-3,0,5.684,5.684
 mixed_larger_credit,2041,INC-4,0,0.641,0.641
 mixed_larger_credit,2041,INC-5,0,2.628,2.628
+mixed_larger_credit,2041,INC-1U,0,30.581,30.581
 mixed_larger_credit,2041,EDU-1,0,45.639,45.639
 mixed_larger_credit,2041,EDU-3,0,31.21,31.21
 mixed_larger_credit,2041,EDU-4,0,3.962,3.962
@@ -42730,6 +43001,7 @@ mixed_larger_credit,2042,INC-2B,0,16.93,16.93
 mixed_larger_credit,2042,INC-3,0,5.815,5.815
 mixed_larger_credit,2042,INC-4,0,0.656,0.656
 mixed_larger_credit,2042,INC-5,0,2.688,2.688
+mixed_larger_credit,2042,INC-1U,0,31.728,31.728
 mixed_larger_credit,2042,EDU-1,0,47.351,47.351
 mixed_larger_credit,2042,EDU-3,0,31.928,31.928
 mixed_larger_credit,2042,EDU-4,0,4.111,4.111
@@ -42840,6 +43112,7 @@ mixed_larger_credit,2043,INC-2B,0,17.32,17.32
 mixed_larger_credit,2043,INC-3,0,5.948,5.948
 mixed_larger_credit,2043,INC-4,0,0.671,0.671
 mixed_larger_credit,2043,INC-5,0,2.75,2.75
+mixed_larger_credit,2043,INC-1U,0,32.917,32.917
 mixed_larger_credit,2043,EDU-1,0,49.124,49.124
 mixed_larger_credit,2043,EDU-3,0,32.662,32.662
 mixed_larger_credit,2043,EDU-4,0,4.265,4.265
@@ -42950,6 +43223,7 @@ mixed_larger_credit,2044,INC-2B,0,17.718,17.718
 mixed_larger_credit,2044,INC-3,0,6.085,6.085
 mixed_larger_credit,2044,INC-4,0,0.687,0.687
 mixed_larger_credit,2044,INC-5,0,2.813,2.813
+mixed_larger_credit,2044,INC-1U,0,34.145,34.145
 mixed_larger_credit,2044,EDU-1,0,50.957,50.957
 mixed_larger_credit,2044,EDU-3,0,33.414,33.414
 mixed_larger_credit,2044,EDU-4,0,4.424,4.424
@@ -43060,6 +43334,7 @@ mixed_larger_credit,2045,INC-2B,0,18.125,18.125
 mixed_larger_credit,2045,INC-3,0,6.225,6.225
 mixed_larger_credit,2045,INC-4,0,0.702,0.702
 mixed_larger_credit,2045,INC-5,0,2.878,2.878
+mixed_larger_credit,2045,INC-1U,0,35.406,35.406
 mixed_larger_credit,2045,EDU-1,0,52.84,52.84
 mixed_larger_credit,2045,EDU-3,0,34.182,34.182
 mixed_larger_credit,2045,EDU-4,0,4.587,4.587
@@ -43170,6 +43445,7 @@ mixed_larger_credit,2046,INC-2B,0,18.542,18.542
 mixed_larger_credit,2046,INC-3,0,6.368,6.368
 mixed_larger_credit,2046,INC-4,0,0.719,0.719
 mixed_larger_credit,2046,INC-5,0,2.944,2.944
+mixed_larger_credit,2046,INC-1U,0,36.697,36.697
 mixed_larger_credit,2046,EDU-1,0,54.767,54.767
 mixed_larger_credit,2046,EDU-3,0,34.968,34.968
 mixed_larger_credit,2046,EDU-4,0,4.755,4.755
@@ -43280,6 +43556,7 @@ mixed_larger_credit,2047,INC-2B,0,18.969,18.969
 mixed_larger_credit,2047,INC-3,0,6.515,6.515
 mixed_larger_credit,2047,INC-4,0,0.735,0.735
 mixed_larger_credit,2047,INC-5,0,3.012,3.012
+mixed_larger_credit,2047,INC-1U,0,38.029,38.029
 mixed_larger_credit,2047,EDU-1,0,56.754,56.754
 mixed_larger_credit,2047,EDU-3,0,35.772,35.772
 mixed_larger_credit,2047,EDU-4,0,4.927,4.927
@@ -43389,6 +43666,7 @@ mixed_larger_credit,2048,INC-2B,0,19.405,19.405
 mixed_larger_credit,2048,INC-3,0,6.665,6.665
 mixed_larger_credit,2048,INC-4,0,0.752,0.752
 mixed_larger_credit,2048,INC-5,0,3.081,3.081
+mixed_larger_credit,2048,INC-1U,0,39.401,39.401
 mixed_larger_credit,2048,EDU-1,0,58.802,58.802
 mixed_larger_credit,2048,EDU-3,0,36.595,36.595
 mixed_larger_credit,2048,EDU-4,0,5.105,5.105
@@ -43498,6 +43776,7 @@ mixed_larger_credit,2049,INC-2B,0,19.851,19.851
 mixed_larger_credit,2049,INC-3,0,6.818,6.818
 mixed_larger_credit,2049,INC-4,0,0.769,0.769
 mixed_larger_credit,2049,INC-5,0,3.152,3.152
+mixed_larger_credit,2049,INC-1U,0,40.817,40.817
 mixed_larger_credit,2049,EDU-1,0,60.916,60.916
 mixed_larger_credit,2049,EDU-3,0,37.437,37.437
 mixed_larger_credit,2049,EDU-4,0,5.288,5.288
@@ -43607,6 +43886,7 @@ mixed_larger_credit,2050,INC-2B,0,20.308,20.308
 mixed_larger_credit,2050,INC-3,0,6.975,6.975
 mixed_larger_credit,2050,INC-4,0,0.787,0.787
 mixed_larger_credit,2050,INC-5,0,3.224,3.224
+mixed_larger_credit,2050,INC-1U,0,42.274,42.274
 mixed_larger_credit,2050,EDU-1,0,63.09,63.09
 mixed_larger_credit,2050,EDU-3,0,38.298,38.298
 mixed_larger_credit,2050,EDU-4,0,5.477,5.477
@@ -43716,6 +43996,7 @@ mixed_larger_credit,2051,INC-2B,0,20.775,20.775
 mixed_larger_credit,2051,INC-3,0,7.135,7.135
 mixed_larger_credit,2051,INC-4,0,0.805,0.805
 mixed_larger_credit,2051,INC-5,0,3.298,3.298
+mixed_larger_credit,2051,INC-1U,0,43.775,43.775
 mixed_larger_credit,2051,EDU-1,0,65.329,65.329
 mixed_larger_credit,2051,EDU-3,0,39.179,39.179
 mixed_larger_credit,2051,EDU-4,0,5.672,5.672
@@ -43825,6 +44106,7 @@ mixed_larger_credit,2052,INC-2B,0,21.253,21.253
 mixed_larger_credit,2052,INC-3,0,7.299,7.299
 mixed_larger_credit,2052,INC-4,0,0.824,0.824
 mixed_larger_credit,2052,INC-5,0,3.374,3.374
+mixed_larger_credit,2052,INC-1U,0,45.322,45.322
 mixed_larger_credit,2052,EDU-1,0,67.638,67.638
 mixed_larger_credit,2052,EDU-3,0,40.08,40.08
 mixed_larger_credit,2052,EDU-4,0,5.872,5.872
@@ -43934,6 +44216,7 @@ mixed_larger_credit,2053,INC-2B,0,21.742,21.742
 mixed_larger_credit,2053,INC-3,0,7.467,7.467
 mixed_larger_credit,2053,INC-4,0,0.843,0.843
 mixed_larger_credit,2053,INC-5,0,3.452,3.452
+mixed_larger_credit,2053,INC-1U,0,46.922,46.922
 mixed_larger_credit,2053,EDU-1,0,70.025,70.025
 mixed_larger_credit,2053,EDU-3,0,41.002,41.002
 mixed_larger_credit,2053,EDU-4,0,6.079,6.079
@@ -44043,6 +44326,7 @@ mixed_larger_credit,2054,INC-2B,0,22.242,22.242
 mixed_larger_credit,2054,INC-3,0,7.639,7.639
 mixed_larger_credit,2054,INC-4,0,0.862,0.862
 mixed_larger_credit,2054,INC-5,0,3.531,3.531
+mixed_larger_credit,2054,INC-1U,0,48.574,48.574
 mixed_larger_credit,2054,EDU-1,0,72.492,72.492
 mixed_larger_credit,2054,EDU-3,0,41.945,41.945
 mixed_larger_credit,2054,EDU-4,0,6.293,6.293
@@ -44152,6 +44436,7 @@ mixed_larger_credit,2055,INC-2B,0,22.753,22.753
 mixed_larger_credit,2055,INC-3,0,7.815,7.815
 mixed_larger_credit,2055,INC-4,0,0.882,0.882
 mixed_larger_credit,2055,INC-5,0,3.612,3.612
+mixed_larger_credit,2055,INC-1U,0,50.284,50.284
 mixed_larger_credit,2055,EDU-1,0,75.043,75.043
 mixed_larger_credit,2055,EDU-3,0,42.91,42.91
 mixed_larger_credit,2055,EDU-4,0,6.515,6.515
@@ -44261,6 +44546,7 @@ mixed_larger_credit,2056,INC-2B,0,23.277,23.277
 mixed_larger_credit,2056,INC-3,0,7.994,7.994
 mixed_larger_credit,2056,INC-4,0,0.902,0.902
 mixed_larger_credit,2056,INC-5,0,3.696,3.696
+mixed_larger_credit,2056,INC-1U,0,52.055,52.055
 mixed_larger_credit,2056,EDU-1,0,77.686,77.686
 mixed_larger_credit,2056,EDU-3,0,43.897,43.897
 mixed_larger_credit,2056,EDU-4,0,6.744,6.744

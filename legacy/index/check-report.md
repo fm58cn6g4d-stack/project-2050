@@ -8,20 +8,20 @@
 
 ## 1. Headline numbers
 
-Current values from this run: general-fund claims $29.10T; top-end base $22.38T; ten-year gap $6.72T; gap after accepted options +2.21T; accepted revenue $3.21T; envelope borrowing $1.30T; legacy Senate floor days under F 172; legacy assumed floor-day budget 163; DEC ten-year general-fund deficit $2.83T; DEC total debt, 2056 179.1%; baseline debt, 2056 180.2%; incidence scenario Q, fourth quintile +$-45.
+Current values from this run: general-fund claims $29.23T; top-end base $22.38T; ten-year gap $6.85T; gap after accepted options +2.34T; accepted revenue $3.21T; envelope borrowing $1.30T; legacy Senate floor days under F 172; legacy assumed floor-day budget 163; DEC ten-year general-fund deficit $2.96T; DEC total debt, 2056 180.4%; baseline debt, 2056 180.2%; incidence scenario Q, fourth quintile +$262.
 
 | File | Line | Figure | Quoted | This run |
 | --- | --- | --- | --- | --- |
-| legacy/domains/domain-revenue.md | 12 | ten-year gap | gap of **$5.87T** | $6.72T |
-| legacy/domains/domain-revenue.md | 26 | general-fund claims | $11.72T claims | $29.10T |
-| legacy/domains/domain-revenue.md | 302 | incidence scenario Q, fourth quintile | fourth quintile nets about +$1,139 | +$-45 |
-| legacy/governing/project-2050-governing-decisions.md | 100 | incidence scenario Q, fourth quintile | fourth quintile nets about +$1,139 | +$-45 |
-| legacy/governing/project-2050-governing-decisions.md | 104 | ten-year gap | a $5.87T gap | $6.72T |
+| legacy/domains/domain-revenue.md | 12 | ten-year gap | gap of **$5.87T** | $6.85T |
+| legacy/domains/domain-revenue.md | 26 | general-fund claims | $11.72T claims | $29.23T |
+| legacy/domains/domain-revenue.md | 302 | incidence scenario Q, fourth quintile | fourth quintile nets about +$1,139 | +$262 |
+| legacy/governing/project-2050-governing-decisions.md | 100 | incidence scenario Q, fourth quintile | fourth quintile nets about +$1,139 | +$262 |
+| legacy/governing/project-2050-governing-decisions.md | 104 | ten-year gap | a $5.87T gap | $6.85T |
 | legacy/governing/project-2050-governing-decisions.md | 104 | top-end base | against a $5.85T top-end base | $22.38T |
-| legacy/index/revenue-assignment-audit.md | 72 | general-fund claims | $11.72T of claims | $29.10T |
-| legacy/index/revenue-assignment-audit.md | 118 | general-fund claims | $11.72T of claims | $29.10T |
-| legacy/index/revenue-assignment-audit.md | 176 | incidence scenario Q, fourth quintile | fourth quintile at about +$1,139 | +$-45 |
-| legacy/index/revenue-assignment-audit.md | 180 | ten-year gap | gap $5.87T | $6.72T |
+| legacy/index/revenue-assignment-audit.md | 72 | general-fund claims | $11.72T of claims | $29.23T |
+| legacy/index/revenue-assignment-audit.md | 118 | general-fund claims | $11.72T of claims | $29.23T |
+| legacy/index/revenue-assignment-audit.md | 176 | incidence scenario Q, fourth quintile | fourth quintile at about +$1,139 | +$262 |
+| legacy/index/revenue-assignment-audit.md | 180 | ten-year gap | gap $5.87T | $6.85T |
 | legacy/index/revenue-assignment-audit.md | 180 | top-end base | base $5.85T | $22.38T |
 
 In dated passages (an "after X" note or a saved state). Usually history to leave alone, sometimes a state line to refresh or mark as dated:
@@ -29,8 +29,8 @@ In dated passages (an "after X" note or a saved state). Usually history to leave
 | File | Line | Figure | Quoted | This run |
 | --- | --- | --- | --- | --- |
 | legacy/index/revenue-assignment-audit.md | 134 | envelope borrowing | $1.15T of borrowing | $1.30T |
-| legacy/index/revenue-assignment-audit.md | 134 | general-fund claims | claims of $11.10T | $29.10T |
-| legacy/index/revenue-assignment-audit.md | 134 | ten-year gap | gap of $5.12T | $6.72T |
+| legacy/index/revenue-assignment-audit.md | 134 | general-fund claims | claims of $11.10T | $29.23T |
+| legacy/index/revenue-assignment-audit.md | 134 | ten-year gap | gap of $5.12T | $6.85T |
 
 ## 2. IDs
 
@@ -38,18 +38,18 @@ IDs cited somewhere but never mentioned in their own domain file (a typo, a reti
 
 | ID | Cited at |
 | --- | --- |
-| CAP-7P | models/data/inputs/ledger-bills.csv:62, models/data/inputs/ledger-bills.csv:103 |
-| CLI-14P | models/data/inputs/ledger-bills.csv:101 |
+| CAP-7P | models/data/inputs/ledger-bills.csv:63, models/data/inputs/ledger-bills.csv:104 |
+| CLI-14P | models/data/inputs/ledger-bills.csv:102 |
 | COM-02 | legacy/governing/project-charter.md:1, legacy/governing/project-charter.md:304 |
 | COM-03 | legacy/governing/project-charter.md:1, legacy/governing/project-charter.md:304 |
 | FAM-1E | models/data/inputs/incidence-rows.csv:26, models/data/inputs/incidence-rows.csv:26, models/data/inputs/ledger-bills.csv:15 |
 | FAM-4B | legacy/domains/domain-education.md:284, legacy/index/options-register.md:64 |
-| HLT-1E | models/data/inputs/incidence-rows.csv:38, models/data/inputs/incidence-rows.csv:38, models/data/inputs/ledger-bills.csv:3 |
-| IMM-669 | models/data/inputs/ledger-bills.csv:45 |
+| HLT-1E | models/data/inputs/incidence-rows.csv:39, models/data/inputs/incidence-rows.csv:39, models/data/inputs/ledger-bills.csv:3 |
+| IMM-669 | models/data/inputs/ledger-bills.csv:46 |
 | LAB-04 | legacy/governing/project-charter.md:1, legacy/governing/project-charter.md:302 |
 | LAB-2P | models/data/inputs/ledger-revenue.csv:82 |
-| LAB-7P | models/data/inputs/ledger-bills.csv:99 |
-| LAB-8L | models/data/inputs/ledger-bills.csv:100 |
+| LAB-7P | models/data/inputs/ledger-bills.csv:100 |
+| LAB-8L | models/data/inputs/ledger-bills.csv:101 |
 | LAB-11T | models/data/inputs/ledger-revenue.csv:80 |
 | LAB-18T | models/data/inputs/ledger-revenue.csv:81 |
 
