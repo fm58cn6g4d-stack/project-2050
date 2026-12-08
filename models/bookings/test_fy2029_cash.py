@@ -128,7 +128,7 @@ class ScenarioResults(unittest.TestCase):
         self.assertGreater(plus[2056]['debt_bn'],april[2056]['debt_bn'])
         self.assertGreater(april[2029]['deficit_bn'],delay[2029]['deficit_bn'])
         self.assertGreater(april[2056]['debt_bn'],delay[2056]['debt_bn'])
-        self.assertGreater(april[2056]['debt_pct_gdp'],110)
+        self.assertGreater(april[2056]['debt_pct_gdp'],90)   # 110 before P4's trims (R07-R17 stage 2 batches 7-9): about 95.2% now
 
     def test_february_health_is_booked_once(self):
         # The February health path is booked as HLT-1E (health_booking.early_restoration, fiscal-fy2029.csv and
