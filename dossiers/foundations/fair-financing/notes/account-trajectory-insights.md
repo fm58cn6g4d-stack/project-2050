@@ -162,7 +162,7 @@ The mandatory programs inside those footprints, with the booked plan where its r
 | Medicaid | OUT-03 | 1.923 | 2.133 | 2.219 | 2.077 | 2.099 | 2.130 | 651.4 | 799.9 | +23% |
 | CHIP | OUT-01, OUT-03 | 0.083 | 0.067 | 0.079 | 0.065 | 0.033 |  | 20.5 | 12.5 | -39% |
 | Premium tax credit (refundable) | OUT-03 | 0.228 | 0.381 | 0.314 | 0.236 | 0.282 |  | 116.2 | 107.4 | -8% |
-| EITC (refundable part) | OUT-01, OUT-06 | 0.278 | 0.207 | 0.206 | 0.184 | 0.151 | 0.190 | 63.3 | 57.4 | -9% |
+| EITC (refundable part) | OUT-01, OUT-06 | 0.278 | 0.207 | 0.206 | 0.184 | 0.151 | 0.244 | 63.3 | 57.4 | -9% |
 | Child tax credit (refundable part) | OUT-01 | 0.136 | 0.091 | 0.093 | 0.082 | 0.066 | 0.325 | 27.7 | 25.2 | -9% |
 | TANF | OUT-01 | 0.073 | 0.061 | 0.053 | 0.045 | 0.036 | 0.046 | 18.6 | 13.7 | -27% |
 | SSI | OUT-01, OUT-02 | 0.263 | 0.198 | 0.209 | 0.201 | 0.195 | 0.211 | 60.6 | 74.3 | +23% |

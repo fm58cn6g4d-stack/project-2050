@@ -1,139 +1,115 @@
-# Memo R07-R17 stage 2, batch 10: the B3 guard, booked at zero
+# Memo R07-R17 stage 2, batch 10: the B3 guard, booked as option B
 
-Role: the booking memo for batch 10 of [the booking plan](R07-R17-stage2-booking-plan.md): the B3 guard as Espen chose it (`DEC-2026-12-06-13`, option A through the earned income credit), sized on the booked rows. Status: **booked, December 8, 2026: the tier is in the household model at a rate of 0; no figure moves.** The contingency sizing in part 4 is a scratch run, not a booking. [`R07-R17-stage2-b10-b3-guard-pricing.py`](R07-R17-stage2-b10-b3-guard-pricing.py), beside this memo, reproduces parts 1 and 4. Written by `session_01UQzgBt7rkeNyN2cU7cDEwN` on `claude/r07-r17-stage2-b3-guard` (batches 7-9 booked, head `d8c9902c`).
+Role: the booking memo for batch 10 of [the booking plan](R07-R17-stage2-booking-plan.md): the B3 guard as Espen chose and shaped it (`DEC-2026-12-06-13`, then `DEC-2026-12-08-02`, `-08-05` and `-08-06`), sized and booked. Status: **booked, December 8, 2026: INC-1's upper tier at 5.09% of pay between $70K and $100K, from tax year 2034; full model run.** Figures are from this branch's full rebuild and will be refreshed at the top rebuild of the combined batches 4-11 branch. [`R07-R17-stage2-b10-b3-guard-pricing.py`](R07-R17-stage2-b10-b3-guard-pricing.py) reproduces part 3's B3 readings; [`R07-R17-stage2-b10-sizing/`](R07-R17-stage2-b10-sizing/README.md) holds the sizing scripts and `options.json` behind part 2. Written by `session_01UQzgBt7rkeNyN2cU7cDEwN` on `claude/r07-r17-stage2-b3-guard`.
 
 ## The whole federal budget first
 
-With batches 2-9 booked, the federal government runs an overall deficit of **$1,874.2B in FY2040 (3.46% of GDP)**. Debt held by the public is **110.0% of GDP in FY2040 and 95.3% in FY2056**, under the goal of 100% (`DEC-2026-12-03-01`) and 0.3 points above the 95% aim (`DEC-2026-12-05-11`) (`python3 models/tools/goal_cost.py` on this branch). This batch moves none of it.
+With batches 2-10 booked, the federal government runs an overall deficit of **$1,910.2B in FY2040 (3.53% of GDP)**. Debt held by the public is **110.38% of GDP in FY2040, 101.71% in FY2050 and 96.64% in FY2056**, under the goal of 100% (`DEC-2026-12-03-01`) and 1.6 points above the 95% aim (`DEC-2026-12-05-11`) (`python3 models/tools/goal_cost.py` on this branch).
 
-| Item | FY2056 debt |
-| --- | ---: |
-| Booked through batch 9 | 95.34% |
-| The B3 guard as booked here (rate 0) | **+0.00** |
-| The guard at the b3-g11 memo's 0.5% rate, if it were ever switched on (part 4) | about +0.50 |
+| Item | FY2040 debt | FY2050 debt | FY2056 debt |
+| --- | ---: | ---: | ---: |
+| Booked through batch 9 | 110.04% | 100.79% | 95.34% |
+| The B3 guard, option B, as booked (full model) | **+0.34** | **+0.92** | **+1.29** |
+| After batch 10 | **110.377%** | **101.710%** | **96.635%** |
+| The same in batch 10's static sizing | 110.448% | 101.806% | 96.75% |
 
-## Plainly: the guard is decided and wired, and sized at zero
+`DEC-2026-12-08-06` resets the FY2040 and FY2050 checkpoints to this path, with no offset: **110.377% and 101.710%** on this rebuild (batch 11 holds the checkpoints).
 
-**The tier Espen chose is now in the household model, at a rate of 0.** It is sized at zero because **B3 reads 9.1% on the booked rows** (9.07% to two places), under its 10% line. That leaves **about 0.9 points of headroom.** Option A said "sized in batch 10 on the booked rows to bring B3 to 10%", and on the booked rows B3 is already there, so the size is zero. `DEC-2026-12-06-13` foresaw this ("after M1 A it may be small or zero").
+## Plainly
 
-**If B3 later reaches 10% or more, it has crossed a goal line, and that goes to Espen** (`DEC-2026-12-04-36`: "Crossing any goal line always comes to Espen"). Part 4 gives the rate that would then be needed. **No one turns the rate up without Espen's decision**, even though the change is one number.
+- **B3 now holds in nearly every year.** Read year by year, it is 10.5% or under in every year FY2030-39, and over 10% only in FY2034 and FY2037-39, each by 0.5 point or less. On the decade average it falls from 9.1% to 7.0%.
+- **What it costs.** About $29.4B in FY2040 (0.054% of GDP) and +1.29 points of FY2056 debt, a little under the sizing's $30.6B and +1.40, mostly because the model pays each tax year's credit in the next fiscal year.
+- **Who gets it.** About 22.6 million tax units, workers without children with pay over $70K. It is aimed at the households over B3's line, but it cannot pick them out: it reaches 90% of them, and 24% of its money lands on them.
+- **What it brings with it.** Refund holds and audit exposure of the EITC kind for those 22.6 million filers, and a phase-out that takes about 5 cents of each dollar of AGI between $100K and $130K (part 5).
 
-## 1. B3 on the booked rows
+## 1. The decision trail
 
-**The goal.** B3 (`DEC-2026-12-01-06`, kept at 10% by `-16`, its line at 3% of income by `DEC-2026-12-04-08`): no more than 10% of working-age households without children in the bottom four fifths lose more than 3% of their income on the household test, on the FY2030-39 average.
+1. **`DEC-2026-12-06-13`**: the B3 guard through the earned income credit (option A of memo R07-R17-stage2-b3-g11): an upper tier of INC-1's childless credit, about 0.5% of pay up to $20K, phased out at $90-130K, from 2035, sized on the booked rows. On the booked rows B3 read 9.07% on the decade average, so batch 10 first booked it at a rate of 0.
+2. **`DEC-2026-12-08-02`**: "hold it to every year if possible, or nearly every year". Read each year, B3 was over 10% in every year from FY2034 (13.7% in FY2034, 14.2% in FY2039), because the health contribution's waves peak in FY2034.
+3. **`DEC-2026-12-08-05`**: "Go with B for 10% line". The tier is reshaped to aim at the households over the line (part 2's option B).
+4. **`DEC-2026-12-08-06`**: "Reset the checkpoints to B's path". No offset is sought; the FY2040 and FY2050 checkpoints follow the path with B booked.
 
-**The reading.** The household tools on this branch (`models/bookings/household_distribution.py`, which `goal_cost.py` and `goals.csv` read): **9.1%, goal met**; 37.9% of the group lose something, and 16.8% lose more than 2%.
+## 2. The options Espen chose from
 
-**By year.** B3 is measured on the decade average, so a single year's figure is a different reading, not the goal. Read each year on its own (every household row weighted by its own year path, the 3% line drawn on that year's income), the group's losses come late in the decade:
+Batch 10's sizing (static: the household model's rule on the 2029 tax units at full take-up, each year's B3 read on that year's rows, the debt by `fiscal_path.py`'s roll-forward of the booked path; tax year counted as fiscal year). Figures from `options.json`; B'+timing from `t13.py`. Debt points are against the booked path through batch 9 (FY2056 95.34%).
 
-| FY | 2030 | 2031 | 2032 | 2033 | 2034 | 2035 | 2036 | 2037 | 2038 | 2039 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| B3 that year | 0.2% | 0.3% | 0.5% | 4.5% | 13.7% | 11.2% | 12.2% | 13.5% | 13.9% | 14.2% |
+| Option | Design | Rate (most a worker gets, 2026 $) | B3 FY2034-39 | Years over 10% | B3 average | Cost FY2040 | FY2040 / FY2050 / FY2056 debt | FY2056 change |
+| --- | --- | ---: | --- | --- | ---: | ---: | --- | ---: |
+| 1 | `-06-13`'s shape (pay to $20K, phase-out $90-130K), every year, from TY2034 | 4.52% ($904) | 8.3, 8.1, 8.9, 9.7, 9.9, 10.0 | none | 7.1% | $103.2B (0.19%) | 111.41 / 104.21 / 100.08 | +4.74 |
+| 1b | the same, each year 10.5% or under | 3.81% ($762) | 9.1, 8.6, 9.3, 10.2, 10.4, 10.5 | 2037-39 | 7.5% | $86.9B (0.16%) | 111.20 / 103.67 / 99.33 | +3.99 |
+| A | pay $70-100K, phase-out $100-130K, every year, from TY2034 | 6.52% ($1,956) | 10.0, 8.1, 8.3, 9.5, 9.6, 9.8 | none | 6.4% | $39.2B (0.072%) | 110.56 / 102.09 / 97.14 | +1.80 |
+| A-path | A's shape at each year's own rate | 0-6.52% by year | 10.0 in each year | none | 7.0% | $36.3B (0.067%) | 110.46 / 101.93 / 96.94 | +1.60 |
+| **B (chosen)** | **A's shape, each year 10.5% or under** | **5.09% ($1,527)** | **10.4, 8.6, 9.3, 10.3, 10.4, 10.5** | **2034, 2037-39** | **7.0%** | **$30.6B (0.056%)** | **110.45 / 101.81 / 96.75** | **+1.40** |
+| B' | A's shape from TY2035, every year but FY2034 | 6.04% ($1,812) | 13.7, 8.2, 8.6, 9.8, 10.0, 10.0 | 2034 | 7.0% | $36.3B (0.067%) | 110.46 / 101.92 / 96.93 | +1.59 |
+| B'+timing | B' with the health contribution's FY2034 wave ($253B) collected in FY2031-33 instead | 6.04% ($1,812) | 10.0, 8.2, 8.6, 9.8, 10.0, 10.0 | none | 7.0% | $36.3B (0.067%) | 110.41 / 101.87 / 96.88 | +1.54 |
 
-- On FY2035-39 alone B3 reads **13.2%**, over the line. The goal is read on FY2030-39 (`DEC-2026-12-04-07`), where the light early years pull the figure down. So the 0.9-point headroom is a property of the decade average, not of the mature years.
-- **The losses start before FY2035, not at it.** The health contribution's waves (row HCUwg, before the January 2035 endpoint) reach the group in FY2033-34 and peak in FY2034, the year before the full contribution and the VAT begin. The b3-g11 memo said the losses come from FY2035; this reading moves that to FY2033.
-- These year readings do not average to 9.1% (their mean is 8.4%): a household's average loss over the decade can cross 3% of its income even where most single years do not, and the reverse. Five rows added outside D3's scenario have no year path of their own and are held flat.
+FY2030-33 read 0.2, 0.3, 0.5 and 4.5% under every option except B'+timing, where the earlier collection raises FY2031-33 to 0.5, 0.8 and 6.6%.
 
-## 2. Why the guard sizes to zero: from 10.18% to 9.1%
+- **Why the shape matters.** `-06-13`'s shape pays 71 million tax units, mostly below the households that lose; it needs $100B a year and takes FY2056 debt to 100.08%. Aiming the tier at pay of $70-100K and phasing it out at $100-130K reaches the losers for about a third of the cost.
+- **Not chosen:** A (every year, +1.80); A-path (every year, but the rate changes each year, which the credit cannot do cleanly); B' and B'+timing (the timing alternative, below); `-06-13`'s shape (every year, FY2056 at 100.08%); and leaving B3 on the decade average.
+- **The timing alternative, recorded as not chosen.** The FY2034 peak is the health contribution's wave (row HCUwg) landing a year before the full contribution and the VAT. Collecting 57% of FY2034's wave in FY2031-33 instead brings FY2034 to 10% with no credit in that year and lowers FY2056 debt by about 0.05 points; deferring it to FY2035 pushes FY2035 to 15.1%, and waiving it costs +0.65 points (`t10.py`). It changes the health contribution's path (`DEC-2026-12-06-03`), so it stays Espen's call. `-08-05` records the every-year version with this timing ("B+") at about +1.42 points; this branch's rerun gives +1.54 with B' at a uniform rate and +1.46 with B' at each year's rate (`t13.py`).
 
-The b3-g11 memo priced the guard on P4 as a quick estimate: B3 booked at 9.65%, 9.86% with P4's surtax, **10.18% with the trims too**. It sized the guard to close that 0.18-point crossing. Since then each batch has been booked and rerun. The household-distribution note, as each batch left it, gives the path (one decimal, so each step is within ±0.05 points):
+## 3. Option B as booked, and what the full model gives
 
-| Step | B3 after it | Move | In the b3-g11 memo's 10.18%? |
-| --- | ---: | ---: | --- |
-| Booked before stage 2 (the memo's starting point) | 9.6% (9.65%) | | yes |
-| Batch 2, M1 A: G1 and G5 at JCT's scores; less corporate tax reaches wages | 9.0% | **−0.6** | **no** (the memo said it "should fall a little") |
-| Batch 3, the audit's C7: the child benefit at the outside score | 8.9% | −0.1 | no |
-| Batch 3b, the child care and long-term care delays | 8.8% | −0.1 | no |
-| Batch 4, the states' payment | 8.7% | −0.1 | no |
-| Batch 5, the other decided items | 8.7% | 0.0 | no |
-| Batch 6, P4's top-end measures (the surtax from FY2037, a third point, G11's band and tier) | 8.8% | +0.1 | yes: the memo had +0.21 |
-| Batches 7-9, P4's trims | **9.1%** | +0.3 | yes: the memo had +0.32 |
+**Where it is booked.**
 
-**What this shows.** The P4 steps the memo counted came in about as it priced them (+0.4 booked against +0.53). The difference is the starting point: **the corrections and decided items booked in batches 2-5 lowered B3 by about 0.9-1.0 points**, most of it M1 A, and the memo's 10.18% did not include them. Batch-by-batch attribution is an estimate at the note's one-decimal precision; the household tools were not rerun commit by commit for this memo.
+| Piece | File | As booked |
+| --- | --- | --- |
+| The rule | `models/tools/household/rules.py`, `INC1_UPPER`, `inc1_upper_tier` (MOD-household 0.16.0) | `rate` 0.0509 of each worker's pay (head and spouse each) between `pay_floor` $70,000 and `pay_cap` $100,000; phase-out `po_start` $100,000 to `po_end` $130,000 of AGI, doubled on a joint return; `first_tax_year` 2034; 2026 dollars indexed as the EITC's (chained CPI-U, $10 steps); working-age units (no head or spouse 65 or over) with no qualifying child; refundable, on the EITC's line and Schedule EIC, with W-2 matching |
+| The budget line | INC-1U in `ledger-bills.csv` (rail R1, general fund), `fiscal-years.csv`, `fiscal-profiles.csv` (GDP after FY2039, all continuing), `provisions.csv`; outlay on the EITC's account (`policy-accounts.csv`) | Each tax year's credit paid in the next fiscal year, as INC-1's credit is: $24.5B in FY2035 (tax year 2034) rising to $28.4B in FY2039 and **$29.4B in FY2040**; $0.132T over FY2030-39 (range $0.112-0.145T) |
+| The household row | INC1U in `incidence-rows.csv` with its profile in `incidence-phase-in.csv`; key `inc1_upper` (`keys.csv`, measured on the rule; typed shares in `incidence-keys.csv`) | Tax years 2034-39 in D3's years FY2034-39 ($0.160T), each year grown as the B3 test grows income |
+| The derivation | `models/bookings/b3_guard_booking.py` (`--write`, `--check`; `run-all.sh` runs the check) | The ledger row, the household row, its profile and the key from the rule |
+| The debt account | `#9910`, kind booking | +1.29 points of FY2056 debt; Espen's OK `DEC-2026-12-08-05`; no offset (`DEC-2026-12-08-06`) |
 
-## 3. The tier as booked, and how to switch it on
+**The full model against the sizing.**
 
-**What is booked** (`models/tools/household/rules.py`, `inc1_upper_tier`, parameters in `INC1_UPPER`; MOD-household 0.16.0):
+| | Static sizing | Full model (this branch) |
+| --- | ---: | ---: |
+| Cost FY2040 | $30.6B (0.056% of GDP) | $29.4B (0.054%) |
+| FY2040 debt | 110.448 (+0.41) | 110.377 (+0.34) |
+| FY2050 debt | 101.806 | 101.710 |
+| FY2056 debt | 96.75 (+1.40) | 96.635 (+1.29) |
+| Tax units paid | 22.6M | 22.6M |
+| Over-line households reached (FY2039) | 90%, 24% of the cost on them | 90%, 24% of the cost on them |
+| B3, decade average | 7.0% | 7.0% (6.99%) |
 
-| Part of the design (`DEC-2026-12-06-13`) | As booked |
-| --- | --- |
-| Who | Working-age tax units (no head or spouse 65 or older) with no qualifying child (the earned income credit's own test: under 19, or a student under 24) |
-| From | Tax year 2035 (`first_tax_year`), when the health contribution and the VAT start; carried by the row's year profile, as the model's other 2035 items are |
-| Amount | **`rate` = 0.0** (booked) of each worker's pay, head and spouse each, up to **$20,000** (`pay_cap`) |
-| Phase-out | Straight line from **$90,000 to $130,000** of AGI (`po_start`, `po_end`), **$180,000-260,000 joint** |
-| Indexing | 2026 dollars, indexed as the earned income credit's amounts are (chained CPI-U, sec. 32(j), $10 steps): in the model's 2029 terms $21,420, $96,430 and $139,290 |
-| Channel | Refundable, claimed on the earned income credit's line and Schedule EIC, with W-2 matching; no new form |
-| Relation to INC-1.01 | A separate tier beside the 2021 childless credit's phase-in. It does not change `inc1_childless_eitc` (memo B3-levers: a bigger childless credit misses the losers, who earn too much) |
+The difference is the credit's timing. The sizing counted tax year 2034's credit in FY2034; the model pays it in the filing season after, so FY2040 carries tax year 2039 ($29.4B, not tax year 2040's $30.6B), and every year's payment is a year later. That lowers the debt effect by about 0.1 point. The household side counts the tax year, so B3 by year is unaffected.
 
-**Proof that it moves nothing.** At rate 0 the rule returns 0 for every unit, and no incidence key, row or budget line reads it. The household results rerun at 0.16.0 differ from 0.15.0 only in the header (version and code hash), and `run-all.sh --write` changed no generated figure. A test (`test_household.py`, `test_inc1_upper_tier`) checks the booked rate is 0 and checks the tier's shape at 0.5%: the pay cap per worker, the joint phase-out, the age and child tests.
+**B3 by year, before and after** (each row reweighted by its own year path, the 3% line drawn on that year's income; the pricer beside this memo):
 
-**What switching it on takes.**
-1. **Espen's decision first** (`DEC-2026-12-04-36`), with the rate from part 4.
-2. Set `INC1_UPPER["rate"]` in `rules.py`. In the household model that is one number.
-3. For B3 and the budget to see it, the same PR adds what the tier cannot carry at zero (a key on an all-zero base would divide by zero, and a zero row would change D3's row count): a key in `keys.csv` (`rule:inc1_upper_tier`), a row in `incidence-rows.csv` with a profile from FY2035 in `incidence-phase-in.csv`, and the budget line for its cost with its debt-account row. A tier paid on the tax-year-2035 return reaches households in early 2036; part 4 counts it from FY2035, as the b3-g11 memo did, which slightly overstates its FY2035 cost.
+| FY | 2030 | 2031 | 2032 | 2033 | 2034 | 2035 | 2036 | 2037 | 2038 | 2039 | Average |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Before (tier at 0) | 0.2% | 0.3% | 0.5% | 4.5% | 13.7% | 11.2% | 12.2% | 13.5% | 13.9% | 14.2% | 9.1% |
+| **After (option B)** | 0.2% | 0.3% | 0.5% | 4.5% | **10.4%** | **8.6%** | **9.3%** | **10.3%** | **10.4%** | **10.5%** | **7.0%** |
+| Sizing | 0.2% | 0.3% | 0.5% | 4.5% | 10.4% | 8.6% | 9.3% | 10.3% | 10.4% | 10.5% | 7.0% |
 
-## 4. If B3 crosses: the contingency rate and its cost
+The full model matches the sizing to a tenth in every year. Read on FY2035-39 alone, B3 is 10.1% (13.2% before).
 
-Not booked; for the decision if it ever comes. The tier is switched on in the scratch run through the model's own rule, from FY2035, and its cost grows with GDP. It reaches **95% of the B3 group's households** in Q1-Q4.
+## 4. Who loses, and why the EITC cannot aim better
 
-**The tier at a few rates, on the booked rows:**
+The households over the line in FY2034-39 are mostly working-age people without children in the third and fourth fifths, with middle pay, who have **thin or no employer coverage today**. The single plan's health contribution (rows HCUwg and HCUg) takes a share of their pay, but they gain little from the end of employee premiums (row H7w), because they pay few premiums now. Households with the same pay and employer coverage come out ahead.
 
-| Rate (most a worker gets, 2026 $) | B3 | Cost FY2035 | Cost FY2040 | % of GDP (VAT points) | Debt FY2040 | Debt FY2056 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 0 (booked) | 9.07% | | | | | |
-| 0.25% ($50) | 8.94% | $4.7B | $5.7B | 0.011% (0.09) | +0.06 | +0.25 |
-| **0.5% ($100), the memo's** | **8.85%** | $9.5B | **$11.4B** | 0.021% (0.18) | +0.13 | **+0.50** |
-| 1% ($200) | 8.65% | $19.0B | $22.8B | 0.042% (0.35) | +0.26 | +1.00 |
-| 2% ($400) | 8.28% | $37.9B | $45.6B | 0.084% (0.71) | +0.52 | +2.00 |
+The EITC sees pay and AGI on the return. It does not see whether a worker had employer coverage. So a tier aimed by pay and income reaches the losers only by reaching everyone in their pay band: 90% of the over-line households get it, but 76% of its money goes to households that were not over the line, and 46% to households outside the B3 group (mostly in the top fifth). A credit keyed to prior coverage would aim better, but it needs a record the IRS does not hold and a new test on the return. That is the opposite of the design lens (`DEC-2026-11-09-13`), and it was not among the options.
 
-The 0.5% row reproduces the b3-g11 memo's $11.3B and +0.50 points.
+## 5. What this route costs in burden
 
-**Near the line, each 0.1 point of B3 costs about $5.1B in FY2040 (0.0095% of GDP) and about +0.23 points of FY2056 debt.** The effect thins as the rate rises: the first 0.25% of rate buys 0.13 points of B3, while the step from 1% to 2% buys 0.37 points, about 0.09 per 0.25%.
+Running the guard through the earned income credit uses machinery that exists (`DEC-2026-11-13-08`): the same return line, Schedule EIC, W-2 matching and no new form. It also brings that machinery's review to filers it has never reached.
 
-**The rate needed if B3 crossed.** Nobody knows today what would push B3 over, so as a stand-in every loss in the group is scaled up until B3 reads just over the line, then the tier's rate is found that brings it back to 10%:
-
-| If B3 read | Rate back to 10% | Most a worker gets (2026 $) | Cost FY2040 | Debt FY2040 | Debt FY2056 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 10.1% | 0.24% | $48 | $5.5B (0.010% of GDP) | +0.06 | +0.24 |
-| 10.2% | 0.50% | $100 | $11.4B (0.021%) | +0.13 | +0.50 |
-| 10.5% | 1.13% | $225 | $25.7B (0.047%) | +0.29 | +1.13 |
-
-All are far below the fallback's trigger of about 2 VAT points (`DEC-2026-12-05-12` (a)). A real crossing would come from particular rows, not from every loss at once, so the rate it needs could differ from these.
-
-## 5. The margin, and what could use it up
-
-The 0.9-point headroom is not large against what has moved B3 so far: M1 A alone moved it 0.6 points, and the trims 0.3.
-
-**Batch 11 books nothing new** (the booking plan: its debt-account row is "none, or approval"). Its reconciliation can still move B3 a little either way. As far as can be told from the plan, these are the movements that touch the household rows:
-- **The health contribution's rate path.** Booking plan question 1 (`DEC-2026-12-06-03`): the plan books the held path; if Espen chose the rule run on the re-founded share instead, the contribution's household row (HCUg) would change. **That row carries most of the group's losses: B3 reaches 10% if HCUg is about 11% larger** ($5.16T over FY2030-39 booked).
-- **The trims' household rows.** Batches 7-9 mapped each trim to a household row (AI-4 held out, LAB-10 at its run rate, LAB-9 halved). If the final reconciliation against 98.6% changes a trim's size, its row moves too; the trims together moved B3 +0.3.
-- **The board's figures and the snapshot ledger** follow the final booked ledger; with no new booking they should not move B3.
-- Outside batch 11: **the VAT.** B3 reaches 10% if the VAT row is about 32% larger, roughly the booked 2.88% rate rising to 3.8%.
-
-RF-015's FY2035-39 general-fund gap is reported in batch 11, not booked, so it does not move B3.
-
-## 6. What this route costs: EITC-level compliance review for middle-income filers
-
-`DEC-2026-12-06-13` asks this memo to state it. Running the guard through the earned income credit uses machinery that exists (`DEC-2026-11-13-08`): the same return line, Schedule EIC, W-2 matching and no new form. It also brings that machinery's review to filers it has never reached.
-
-**The earned income credit's record.** Treasury estimates that **27.3% of EITC payments in FY2024 were improper, $15.9B of $58.4B**, after 32.0% in FY2022 and 34.3% in FY2023 (Treasury, Agency Financial Report FY2024, https://home.treasury.gov/system/files/266/Treasury-FY-2024-AFR-111524.pdf). The Treasury Inspector General for Tax Administration restates the figures and notes that the rate "has been consistently above 22 percent despite the IRS's efforts" (TIGTA, OIG-25-027, June 2025, https://oig.treasury.gov/system/files/2025-06/OIG-25-027-%28Web-copy%2C-508%29.pdf). The estimate is Biden-era executive-branch analysis, checked as usual (`DEC-2026-10-30-01`), and the independent inspector general supports it. An "improper" payment includes claims that could not be documented, not only overpayments.
-
-**What the tier would bring to middle-income filers:**
-- **Review at the credit's line.** A tier claimed on the earned income credit's line falls inside the IRS's EITC screens. Those screens include the pre-refund hold: the PATH Act of 2015 requires the IRS to hold refunds on returns claiming the credit until mid-February. Under the tier, filers up to $130,000 ($260,000 joint) would see their whole refund held for a credit of at most about $100 at the memo's rate.
-- **Audit exposure.** EITC claims are among the IRS's most-examined, mostly by correspondence audit of low-income filers. The tier would add millions of returns in the third and fourth fifths to that pool (it reaches 95% of the B3 group).
-- **What limits it.** The tier has no qualifying-child test. That test is the credit's main documentation problem, and the tier does not inherit it: its amount rests on pay the IRS already sees on W-2s, and on AGI. The risk that remains is self-employment earnings, which no W-2 confirms, and the phase-out band, where misreported AGI moves the amount.
-- **The design lens** (`DEC-2026-11-09-13`: guide, don't police; accept imperfect targeting, correct through monitoring). A small credit that draws the EITC's policing is a poor trade under that lens. If the tier is ever switched on, it should be paired with an instruction that it does not trigger the PATH Act hold or EITC-specific examination on its own, or else be counted on W-2 wages only. Either is a design choice for that later decision. Neither is booked here.
+- **Refund holds and audit exposure for about 22.6 million tax units with pay over $70K.** A tier claimed on the EITC's line falls inside the IRS's EITC screens, including the PATH Act's pre-refund hold: refunds on returns claiming the credit are held until mid-February. EITC claims are among the IRS's most-examined, mostly by correspondence audit. Under option B, filers up to $130,000 ($260,000 joint) would see their whole refund held for a credit of at most about $1,527 a worker.
+- **A phase-out marginal rate of about 5 cents per dollar of AGI between $100K and $130K** ($1,527 withdrawn over $30,000 for one worker; $3,054 over $60,000 for a couple who both earn $100K or more). Option A's 6.52% rate would have made it 6.5 cents.
+- **The EITC's record.** Treasury estimates that **27.3% of EITC payments in FY2024 were improper, $15.9B of $58.4B**, after 32.0% in FY2022 and 34.3% in FY2023 (Treasury, Agency Financial Report FY2024, https://home.treasury.gov/system/files/266/Treasury-FY-2024-AFR-111524.pdf). The Treasury Inspector General for Tax Administration restates the figures and notes that the rate "has been consistently above 22 percent despite the IRS's efforts" (TIGTA, OIG-25-027, June 2025, https://oig.treasury.gov/system/files/2025-06/OIG-25-027-%28Web-copy%2C-508%29.pdf). The estimate is Biden-era executive-branch analysis, checked as usual (`DEC-2026-10-30-01`), and the independent inspector general supports it. An "improper" payment includes claims that could not be documented, not only overpayments.
+- **What limits it.** The tier has no qualifying-child test, the credit's main documentation problem. Its amount rests on pay the IRS already sees on W-2s, and on AGI. The risk that remains is self-employment earnings, which no W-2 confirms, and the phase-out band, where misreported AGI moves the amount.
+- **The design lens** (`DEC-2026-11-09-13`: guide, don't police). A credit for middle-income workers that draws the EITC's policing is a poor trade under that lens. **The tier should not trigger the PATH Act hold or EITC-specific examination on its own**, or else be counted on W-2 wages only. Either is a design choice for the bill's drafting; neither changes the booked cost, and neither is booked here.
 
 ## What would change this
 
-- **B3 crossing 10%** for any reason (part 5's movements, a later booking, a new survey year): the tier is ready, the rate is in part 4, and the decision goes to Espen (`DEC-2026-12-04-36`).
-- **Reading B3 on FY2035-39** instead of the decade average (13.2% today, `DEC-2026-12-04-07` settled it on FY2030-39). On that reading the guard would be needed now: about 3.2 points to close, well past the rates in part 4.
-- **Sampling.** B3 counts survey households across a line; no sampling interval is computed for it, and 0.9 points may be within the survey's noise for this group.
-- **Timing.** Counting the tier from FY2036 (when tax-year-2035 refunds are paid) instead of FY2035 would lower its debt cost and weaken its effect on the decade average.
+- **B3 moving again.** Batch 11's reconciliation, or a later booking that touches the health contribution's rows, the VAT or the trims, moves each year's reading. The tier's rate was set on FY2039, the binding year; a change there would change the rate needed.
+- **Take-up.** The booking is static at full take-up. The ledger's range runs from about 85% take-up to pay growing 10% faster than the price-indexed band.
+- **Timing.** The FY2034 reading depends on the health contribution's FY2034 wave; part 2's timing alternative would remove it.
+- **Sampling.** B3 counts survey households across a line; no sampling interval is computed, and a few tenths of a point may be within the survey's noise for this group.
 
 ## How it was measured, and its limits
 
-- **Part 1** reads B3 exactly as `household_distribution.py` does, on this branch after `run-all.sh --write` (9.068%). The by-year readings reweight each row by its own year path, as `B3-levers-pricing.py` read FY2035-39.
-- **Part 2** reads the B3 line of `notes/household-distribution.md` at each batch's commit (one decimal).
-- **Part 4** switches the booked rule on in a scratch run (2029 units at full effect, from FY2035, cost grown with GDP). The debt effects are `goal_cost.py --estimate`'s arithmetic on each year's cost (a quick estimate, not a model run). Static, at full take-up.
-- No adopted input or booked figure changes. The debt account carries batch 10's row at 0.00 (`#9910`, a placeholder for the PR number).
+- **The full model**: the common rebuild on this branch (`run-all.sh --write`, the settlement booking rerun to a fixed point, the notes), read with `goal_cost.py`. B3 by year and the reach figures: the pricer beside this memo, after the rebuild.
+- **The sizing**: `R07-R17-stage2-b10-sizing/`, run on commit `fab5a62d` (the booked rows with the tier at 0). Its README says how to rerun it; it reproduced `options.json` byte for byte.
+- The budget line is booked as an outlay in full, as INC-1 is; for workers with pay of $70-100K much of the credit would offset tax liability (a receipt effect). The split moves no total.

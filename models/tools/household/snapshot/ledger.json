@@ -90,6 +90,10 @@
    "id": "INC-5"
   },
   {
+   "cost_mid": 0.132,
+   "id": "INC-1U"
+  },
+  {
    "cost_mid": 0.33,
    "id": "EDU-1"
   },
@@ -859,7 +863,7 @@
   "dynamic_lo": -1.32,
   "dynamic_mid": -0.37,
   "dynamic_optimistic": 0.94,
-  "gap_after_accepted": 2.21,
-  "gap_mid": 6.72
+  "gap_after_accepted": 2.34,
+  "gap_mid": 6.85
  }
 }
