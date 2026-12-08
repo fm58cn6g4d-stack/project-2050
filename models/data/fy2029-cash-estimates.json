@@ -6590,7 +6590,7 @@
     "models/tools/household/budget.py": "2762ce96ba61be742c27ae5ec4940a66f00c3dbec19f66abd24f1784319a4adc",
     "models/tools/household/data.py": "2a52942d667512c5c2bc1f142d9859218ace5db1c9fdcf1ad55e56d64f241d23",
     "models/tools/household/params.py": "9f8afead06f23880ae00615abddfc5a6e7bb2ee7bd61b7542297442b46be6042",
-    "models/tools/household/rules.py": "c95b16191692060b383d21add447f153f49c44a085e6c38dd312b4cf5aa855bb",
+    "models/tools/household/rules.py": "07355342c0ff21c7bb02bb938fca7a34646907886a0cf3ba0065800fad61c4cf",
     "models/tools/household/snap2025.py": "b019dbd9dc9b541ff8ea56e230396455985813bf9a7cdf44062c48edfeb51a38",
     "models/tools/household/tax.py": "3e2ed576da4f6a12af63ae0854b3bbb86e5f0e3a79570a8f9918234b8354fbae"
   },
