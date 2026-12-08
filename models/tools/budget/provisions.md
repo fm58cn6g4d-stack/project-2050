@@ -14,8 +14,8 @@ Ten-year amounts are FY2030-39 deficit effects in trillions on the unified basis
 
 | Kind | Rows | Scored | Bills and base revenue | FY2030-39, $T |
 | --- | --- | --- | --- | --- |
-| Discretionary appropriation | 35 | 35 | 33 | 1.46 |
-| Mandatory (direct) spending | 60 | 60 | 56 | 24.52 |
+| Discretionary appropriation | 35 | 35 | 33 | 1.28 |
+| Mandatory (direct) spending | 60 | 60 | 56 | 23.37 |
 | Revenue | 102 | 56 | 37 | -22.38 |
 | Interest-neutral transfer (self-funded) | 2 | 2 | 2 | 0 |
 | No direct budget effect | 22 | 15 | 15 | 0 |
@@ -53,9 +53,9 @@ No row is modeled as a supplemental, emergency or advance appropriation: nothing
 | Provided in full on enactment; amount not priced | 15 |
 | None (revenue, or no budget effect) | 6 |
 
-**What the discretionary spend-out shows.** For the 30 rows with discretionary budget authority, the library estimates that budget authority (the appropriations) behind the model's outlays: each year's appropriation is the outlays it pays for over B2's spend-out (`spendout-discretionary-cbo.csv`). Defense uses CBO's own rates, the average of its spend-out of three regular defense acts (five years, not fitted or scaled). Nondefense takes its four-year timing from OMB's history, with ground transportation taken out because its outlays run on contract authority (see below), and one scale makes CBO's projected budget authority give CBO's projected outlays. Rebuilt that way, CBO's discretionary outlays come back within 1.7% for defense (FY2030-36, a test, since nothing was fitted to them) and 1.4% for nondefense (FY2029-36, partly fitted), once the nondefense accounts with no discretionary budget authority are carried on their own. The 7 rows that are new nondefense programs needing new rules or delivery infrastructure (EDU-8, DEM-1, DEM-11, DEM-16, DEM-17, SAF-10, C34) use a slower placeholder instead, 10% in the first year and spent out over five, from CBO's estimates for ARRA and IIJA (`spendout-new-programs.csv`, `ASM-SPENDOUT-NEW`, DEC-2026-11-12-11). Over FY2030-39 that is $1.35 trillion of budget authority for $1.31 trillion of outlays. Another $0.11 trillion would have to be appropriated before FY2030, from FY2026 ($0.02 trillion of it for the new programs): at these rates only 25% of new nondefense budget authority (10% for a new program) is spent in its first year, so outlays that start at full speed in FY2030, as most profiles have them, need money enacted earlier. Budget authority before FY2029 cannot happen, so it reads as a sign that those profiles start faster than the money could be spent, not as money to enact; the outlays stay canonical. The scoring window does not count it (CONVENTIONS.md, choice 3).
+**What the discretionary spend-out shows.** For the 25 rows with discretionary budget authority, the library estimates that budget authority (the appropriations) behind the model's outlays: each year's appropriation is the outlays it pays for over B2's spend-out (`spendout-discretionary-cbo.csv`). Defense uses CBO's own rates, the average of its spend-out of three regular defense acts (five years, not fitted or scaled). Nondefense takes its four-year timing from OMB's history, with ground transportation taken out because its outlays run on contract authority (see below), and one scale makes CBO's projected budget authority give CBO's projected outlays. Rebuilt that way, CBO's discretionary outlays come back within 1.7% for defense (FY2030-36, a test, since nothing was fitted to them) and 1.4% for nondefense (FY2029-36, partly fitted), once the nondefense accounts with no discretionary budget authority are carried on their own. The 5 rows that are new nondefense programs needing new rules or delivery infrastructure (DEM-1, DEM-11, DEM-16, DEM-17, C34) use a slower placeholder instead, 10% in the first year and spent out over five, from CBO's estimates for ARRA and IIJA (`spendout-new-programs.csv`, `ASM-SPENDOUT-NEW`, DEC-2026-11-12-11). Over FY2030-39 that is $1.15 trillion of budget authority for $1.12 trillion of outlays. Another $0.10 trillion would have to be appropriated before FY2030, from FY2026 ($0.01 trillion of it for the new programs): at these rates only 25% of new nondefense budget authority (10% for a new program) is spent in its first year, so outlays that start at full speed in FY2030, as most profiles have them, need money enacted earlier. Budget authority before FY2029 cannot happen, so it reads as a sign that those profiles start faster than the money could be spent, not as money to enact; the outlays stay canonical. The scoring window does not count it (CONVENTIONS.md, choice 3).
 
-Spending that budget authority out at the same rates does not give back the model's outlays exactly, because the model's profiles start and stop faster than B2's rates allow. The largest FY2030-39 gaps, in billions: MOV-30 -25.5 in FY2036; MOV-29 -17.3 in FY2032; MOV-31 -12.0 in FY2037; CAP-7 -7.3 in FY2032; CAP-7P +2.7 in FY2032. The model's outlays stay canonical. The budget-authority figures are a diagnostic reading, not validated for spending-cap or official scoring use (Codex's review of #108); they are rough, because the shares' timing is OMB history's, not CBO's account-by-account rates (B2 README, "Spend-out set by CBO's projections").
+Spending that budget authority out at the same rates does not give back the model's outlays exactly, because the model's profiles start and stop faster than B2's rates allow. The largest FY2030-39 gaps, in billions: MOV-30 -25.5 in FY2036; MOV-29 -17.3 in FY2032; MOV-31 -10.8 in FY2037; CAP-7 -7.3 in FY2032; CAP-7P +2.7 in FY2032. The model's outlays stay canonical. The budget-authority figures are a diagnostic reading, not validated for spending-cap or official scoring use (Codex's review of #108); they are rough, because the shares' timing is OMB history's, not CBO's account-by-account rates (B2 README, "Spend-out set by CBO's projections").
 
 **Contract authority.** Highway and transit programs paid from the Highway Trust Fund get mandatory budget authority (contract authority) from their authorizing law, while annual appropriations acts cap how much may be obligated each year, so their outlays count as discretionary. CBO records them that way: in its February 2026 baseline, FY2026-2036, the trust fund's highway and transit accounts carry about $80 billion a year of mandatory contract authority (the FY2026 level, which CBO's baseline extends) and $78-89 billion a year of discretionary nondefense outlays (`models/data/budget/cbo-contract-authority.csv`). Those outlays have no discretionary budget authority to spend out, so the rebuild of CBO's outlays above carries them on their own. No ledger row is contract authority. Moving America's renewal top-ups (MOV-29, MOV-30) are general-fund appropriations to programs, made in addition to the trust fund's contract authority, which the bill keeps within each account's receipts (Draft 2 sec. 110; decision A-14). So they are scored as discretionary appropriations like the rest of those rows, with the conflict between their reconciliation rail and their discretionary category listed below.
 
@@ -94,10 +94,10 @@ Budget choice 3 (DEC-2026-11-08-05, `ASM-BILL-WINDOW`): plan totals and the D4 t
 | Vehicle | Bills | Window | Over its window ($B) | Ten years after it ($B) | FY2029 unpriced |
 | --- | --- | --- | --- | --- | --- |
 | R1 | 14 | FY2029-2038 | 3435 | 3059 | MOV-29 |
-| R2 | 36 | FY2030-2039 | 4714 | 5856 | none |
-| R3 | 5 | FY2031-2040 | 626 | 483 | none |
-| FLOOR | 30 | FY2029-2038, FY2030-2039 | 16325 | 44832 | none |
-| APPROPS | 18 | FY2029-2038, FY2030-2039, FY2031-2040 | 559 | 857 | none |
+| R2 | 36 | FY2030-2039 | 4479 | 5552 | none |
+| R3 | 5 | FY2031-2040 | 591 | 431 | none |
+| FLOOR | 30 | FY2029-2038, FY2030-2039 | 15319 | 42026 | none |
+| APPROPS | 18 | FY2029-2038, FY2030-2039, FY2031-2040 | 524 | 804 | none |
 
 The reconciliation bills, row by row. The Byrd rule bars a reconciliation bill from adding to the deficit in any single year after its window; the test is year by year, so the last column, the sum of the ten years after the window, only shows where to look. It counts the bill's spending rows alone (its revenue is not assigned to it in the ledger, so a bill's net effect in those years is not yet known):
 
@@ -117,7 +117,7 @@ The reconciliation bills, row by row. The Byrd rule bars a reconciliation bill f
 | INC-4 | R1 | FY2029-2038 | 4.4 | 6.8 |
 | INC-5 | R1 | FY2029-2038 | 17.5 | 27.9 |
 | MOV-29 | R1 | FY2029-2038 | 258.0 | 0.0 (FY2029 unpriced) |
-| AI-9 | R2 | FY2030-2039 | 20.0 | 28.9 |
+| AI-9 | R2 | FY2030-2039 | 0.0 | 0.0 |
 | CLI-1 | R2 | FY2030-2039 | 756.5 | 157.6 |
 | CLI-10 | R2 | FY2030-2039 | 60.0 | 0.0 |
 | CLI-10G | R2 | FY2030-2039 | 39.4 | 0.0 |
@@ -138,7 +138,7 @@ The reconciliation bills, row by row. The Byrd rule bars a reconciliation bill f
 | EDU-1 | R2 | FY2030-2039 | 330.0 | 521.1 |
 | EDU-3 | R2 | FY2030-2039 | 270.0 | 338.7 |
 | EDU-4 | R2 | FY2030-2039 | 30.0 | 45.2 |
-| EDU-5 | R2 | FY2030-2039 | 320.0 | 401.4 |
+| EDU-5 | R2 | FY2030-2039 | 200.0 | 275.9 |
 | EDU-7 | R2 | FY2030-2039 | -40.0 | -57.8 |
 | FAM-2 | R2 | FY2030-2039 | 1255.0 | 2877.8 |
 | FAM-3 | R2 | FY2030-2039 | 0.0 | 0.0 |
@@ -149,17 +149,17 @@ The reconciliation bills, row by row. The Byrd rule bars a reconciliation bill f
 | LAB-4.09 | R2 | FY2030-2039 | 2.0 | 0.0 |
 | LAB-5 | R2 | FY2030-2039 | 2.0 | 0.0 |
 | LAB-8 | R2 | FY2030-2039 | 34.0 | 58.2 |
-| LAB-9 | R2 | FY2030-2039 | 49.0 | 79.6 |
-| NSC-10 | R2 | FY2030-2039 | 70.0 | 110.5 |
+| LAB-9 | R2 | FY2030-2039 | 24.5 | 39.8 |
+| NSC-10 | R2 | FY2030-2039 | 0.0 | 0.0 |
 | RST-SSBG | R2 | FY2030-2039 | 3.4 | 8.2 |
 | RST-TANF | R2 | FY2030-2039 | 43.6 | 95.7 |
 | AI-4 | R3 | FY2031-2040 | 229.5 | 362.0 |
 | CLI-5 | R3 | FY2031-2040 | 260.9 | 69.0 |
 | DEM-17 | R3 | FY2031-2040 | 26.2 | 0.0 |
 | MOV-30 | R3 | FY2031-2040 | 74.4 | 0.0 |
-| SAF-10 | R3 | FY2031-2040 | 35.3 | 52.4 |
+| SAF-10 | R3 | FY2031-2040 | 0.0 | 0.0 |
 
-Not assigned to a bill, in the decided program (scenario DEC): 49 rows (base revenue, the decided options and later-Congress bills: DEM-3, DEM-4, MOV-31, G1, H1a, H1b, HX, IMM-EV, IF1T, G3, G11, G5, G6, G7, G8, G9, G10, GX, CX, MR6, CXP, C18, C19b, C38, C20, C35, C39, C40, C41, C43, C1T, C3A, CXA, HCU, HCW, HCA, HCP, HCH, HEC, HEX, HS1, HS2, HS3, HS4, LAB-11T, LAB-18T, LAB-2P, G8P, G31P), a deficit effect of -21.49 trillion dollars over FY2029-38 and -25.33 trillion over FY2030-39 (negative: revenue and savings). The declined options are left out.
+Not assigned to a bill, in the decided program (scenario DEC): 49 rows (base revenue, the decided options and later-Congress bills: DEM-3, DEM-4, MOV-31, G1, H1a, H1b, HX, IMM-EV, IF1T, G3, G11, G5, G6, G7, G8, G9, G10, GX, CX, MR6, CXP, C18, C19b, C38, C20, C35, C39, C40, C41, C43, C1T, C3A, CXA, HCU, HCW, HCA, HCP, HCH, HEC, HEX, HS1, HS2, HS3, HS4, LAB-11T, LAB-18T, LAB-2P, G8P, G31P), a deficit effect of -21.52 trillion dollars over FY2029-38 and -25.35 trillion over FY2030-39 (negative: revenue and savings). The declined options are left out.
 
 ## Where the files disagree
 

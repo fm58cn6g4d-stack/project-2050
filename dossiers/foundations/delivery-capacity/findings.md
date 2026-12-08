@@ -46,9 +46,9 @@ Central case, by year. Care and building workers are calendar years; agency staf
 | Major changes landing on federal offices | 12 | 32 | 19 | 3 | 3 | 2 | 3 | 2 | 0 | 1 | 0 | 0 |
 | Kinds of office with three or more major changes | 2 | 6 | 3 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | Wind and solar to connect, GW (record 36) |  | 68 | 71 | 75 | 77 | 77 | 79 | 81 | 83 | 82 | 81 | 81 |
-| New claim on workers and materials (% of potential output) | 0.1 | 0.8 | 1.0 | 1.2 | 1.3 | 1.4 | 1.4 | 1.6 | 1.7 | 1.7 | 1.7 | 1.6 |
-| Push on demand (% of potential output) | 0.8 | 1.9 | 1.4 | 1.9 | 2.0 | 1.8 | 2.1 | 2.9 | 2.7 | 2.7 | 2.6 | 2.2 |
-| Economy-wide flag | raised | raised | low | low | low | low | low | low | low | low | low | low |
+| New claim on workers and materials (% of potential output) | 0.1 | 0.8 | 0.9 | 1.1 | 1.2 | 1.3 | 1.3 | 1.5 | 1.6 | 1.6 | 1.6 | 1.5 |
+| Push on demand (% of potential output) | 0.8 | 1.8 | 1.2 | 1.6 | 1.7 | 1.5 | 1.7 | 2.4 | 2.1 | 2.1 | 2.0 | 1.6 |
+| Economy-wide flag | raised | low | low | low | low | low | low | low | low | low | low | low |
 <!-- generated:calendar:end -->
 
 - **The busiest year for government offices is 2030,** five years before the busiest year for workers (2036-37). The two peaks need different fixes.

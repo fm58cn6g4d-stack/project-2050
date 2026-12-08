@@ -30,7 +30,7 @@
    "id": "HLT-6"
   },
   {
-   "cost_mid": 19.187,
+   "cost_mid": 18.259,
    "id": "HLT-7"
   },
   {
@@ -38,7 +38,7 @@
    "id": "HLT-8"
   },
   {
-   "cost_mid": 1.362,
+   "cost_mid": 1.304,
    "id": "HLT-9"
   },
   {
@@ -102,7 +102,7 @@
    "id": "EDU-4"
   },
   {
-   "cost_mid": 0.32,
+   "cost_mid": 0.2,
    "id": "EDU-5"
   },
   {
@@ -110,7 +110,7 @@
    "id": "EDU-7"
   },
   {
-   "cost_mid": 0.015,
+   "cost_mid": 0,
    "id": "EDU-8"
   },
   {
@@ -162,7 +162,7 @@
    "id": "LAB-8"
   },
   {
-   "cost_mid": 0.049,
+   "cost_mid": 0.0245,
    "id": "LAB-9"
   },
   {
@@ -178,7 +178,7 @@
    "id": "IMM-1"
   },
   {
-   "cost_mid": 0.02,
+   "cost_mid": 0,
    "id": "AI-1"
   },
   {
@@ -186,7 +186,7 @@
    "id": "AI-4"
   },
   {
-   "cost_mid": 0.02,
+   "cost_mid": 0,
    "id": "AI-9"
   },
   {
@@ -258,11 +258,11 @@
    "id": "NSC-1"
   },
   {
-   "cost_mid": 0.02,
+   "cost_mid": 0,
    "id": "NSC-8"
   },
   {
-   "cost_mid": 0.07,
+   "cost_mid": 0,
    "id": "NSC-10"
   },
   {
@@ -278,7 +278,7 @@
    "id": "SAF-1"
   },
   {
-   "cost_mid": 0.122,
+   "cost_mid": 0.09,
    "id": "SAF-10"
   },
   {
@@ -290,7 +290,7 @@
    "id": "MOV-30"
   },
   {
-   "cost_mid": 0.24993,
+   "cost_mid": 0.22494,
    "id": "MOV-31"
   },
   {
@@ -859,7 +859,7 @@
   "dynamic_lo": -1.3,
   "dynamic_mid": -0.34,
   "dynamic_optimistic": 1.0,
-  "gap_after_accepted": 3.63,
-  "gap_mid": 8.14
+  "gap_after_accepted": 2.32,
+  "gap_mid": 6.83
  }
 }
