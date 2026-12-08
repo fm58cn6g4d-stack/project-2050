@@ -55,7 +55,8 @@ for ch, ids in {
               'ICH', 'GXg', 'OUTg', 'DEDg', 'SSF', 'LVc', 'IRSa', 'HXMg',
               'SURg', 'SUR3g', 'G11Tg'],   # P4's top-end measures (R07-R17 stage 2 batch 6)
     'cash': ['F1', 'INC1', 'INC3', 'INC4', 'F3', 'F5', 'E2d', 'VATRg', 'LAB9', 'LAB11', 'LAB18', 'E12',
-             'H7c', 'LVb', 'LAB10', 'CLI11', 'E1h', 'AI4a', 'PH3', 'H7cm'],
+             'H7c', 'LVb', 'LAB10', 'CLI11', 'E1h', 'AI4a', 'PH3', 'H7cm',
+             'INC1U'],   # INC-1's upper tier, the B3 guard (DEC-2026-12-08-05; R07-R17 stage 2 batch 10)
     'health': ['H7h', 'PB', 'MA'],
     'prices': ['C1', 'C2', 'C3', 'C1P', 'CB1', 'MR', 'MRc', 'PS1', 'VATg', 'CES', 'MR3'],
     'services': ['INC2', 'INC2D', 'F2', 'EDU', 'EDU3', 'EDU4', 'LAB8', 'EDUB', 'H9', 'LTCs', 'H1', 'H2', 'H3', 'H4', 'H5p', 'HOU', 'INC5',

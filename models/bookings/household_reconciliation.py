@@ -85,6 +85,9 @@ D3_GROUPS = [
     ('Child care and pre-K (FAM-2)', 'benefit', ['FAM-2'], ['F2']),
     ('Secure floor (INC-1 to INC-5)', 'benefit', ['INC-1', 'INC-2', 'INC-2B', 'INC-3', 'INC-4', 'INC-5'],
      ['INC1', 'INC2', 'INC2D', 'INC3', 'INC4', 'INC5']),
+    # The B3 guard (DEC-2026-12-08-05; R07-R17 stage 2 batch 10): booked by fiscal year (FY2035-39 pay tax years
+    # 2034-38), D3 by tax year (2034-39), so D3 runs a year ahead of the booked line (b3_guard_booking.py)
+    ('INC-1\'s upper tier, the B3 guard (INC-1U)', 'benefit', ['INC-1U'], ['INC1U']),
     ('Education (EDU-1, -3, -4, -5)', 'benefit', ['EDU-1', 'EDU-3', 'EDU-4', 'EDU-5'], ['EDU', 'EDU3', 'EDU4']),
     ('Scholarship credit repealed (EDU-7)', 'cost', ['EDU-7'], ['EDU7'], -1.0, 'out'),
     ('Housing (HOU-1)', 'benefit', ['HOU-1'], ['HOU']),

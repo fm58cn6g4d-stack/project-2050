@@ -100,6 +100,7 @@ echo "== 8c. debt account and the cost-to-the-goals line (DEC-2026-12-03-02: a P
 P2050_BUDGET_CSV="$BUILD/whole-federal-budget.csv" python3 "$TOOLS"/test_goal_cost.py 2>&1 | tail -1
 python3 "$TOOLS"/goal_cost.py --check --budget "$BUILD/whole-federal-budget.csv"
 echo "== 8c. secure floor booking check (review step 7: FAM-1, INC-1 to 5, the leave step, Social Security as decided)"; BUILD="$BUILD" python3 -W ignore::ResourceWarning "$BOOKINGS"/test_fiscal_secure_floor.py 2>&1 | tail -1
+echo "== 8c. B3 guard booking check (R07-R17 stage 2 batch 10, DEC-2026-12-08-05: INC-1U and INC1U equal the household rule)"; python3 -W ignore::ResourceWarning "$BOOKINGS"/b3_guard_booking.py --check 2>&1 | tail -1
 echo "== 8c. immigration booking check (review step 5: IMM-1 as components, E-Verify revenue and the H-1B offset apart, USCIS shares out)"; BUILD="$BUILD" python3 -W ignore::ResourceWarning "$BOOKINGS"/test_fiscal_immigration.py 2>&1 | tail -1
 echo "== 8c. clean power booking check (memo 1 B, CLI-10, CLI-5H, CLI-11, the standard's payments, the transition share from FY2040)"; BUILD="$BUILD" python3 -W ignore::ResourceWarning "$BOOKINGS"/test_fiscal_clean_power.py 2>&1 | tail -1
 

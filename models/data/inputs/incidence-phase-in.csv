@@ -79,3 +79,4 @@ MWc,norm,,0.04445,0.1336,0.2571,0.4175,0.6087,0.8277,0.9032,0.9335,0.9662,1,LAB-
 SURg,norm,,0,0,0,0,0,0,0,0.9287,0.9637,1,stage G step 12: the source's booked FY2030-39 path (settlement_booking.py write_d3)
 SUR3g,norm,,0,0,0,0,0,0,0,0.9287,0.9637,1,stage G step 12: the source's booked FY2030-39 path (settlement_booking.py write_d3)
 G11Tg,norm,,0,0.7436,0.7716,0.8007,0.831,0.8624,0.8949,0.9287,0.9637,1,stage G step 12: the source's booked FY2030-39 path (settlement_booking.py write_d3)
+INC1U,norm,,0,0,0,0,0.1536,0.1586,0.1638,0.1691,0.1746,0.1803,"INC-1's upper tier, the B3 guard (DEC-2026-12-08-05): from tax year 2034, each year as the B3 test grows income (b3_guard_booking.py)"

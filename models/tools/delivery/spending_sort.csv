@@ -123,6 +123,7 @@ FAM-2,outlay,0,0.7,0,0,0,0.3,0,0,0,0,0,judgment: child care and pre-K are mostly
 INC-1,outlay,1,0,0,0,0,0,0,0,0,0,0,cash or near-cash benefits paid to households
 INC-4,outlay,1,0,0,0,0,0,0,0,0,0,0,cash or near-cash benefits paid to households
 INC-5,outlay,1,0,0,0,0,0,0,0,0,0,0,cash or near-cash benefits paid to households
+INC-1U,outlay,1,0,0,0,0,0,0,0,0,0,0,cash or near-cash benefits paid to households
 AI-4,outlay,1,0,0,0,0,0,0,0,0,0,0,payments to workers and households
 CLI-7C,outlay,0,0,0,0,1,0,0,0,0,0,0,payments or credits to firms and farms
 CLI-5W,outlay,0,0,0,1,0,0,0,0,0,0,0,building and equipment
