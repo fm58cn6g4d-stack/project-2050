@@ -86,7 +86,7 @@ class Counting(unittest.TestCase):
         p = self.path("MOV-31")
         self.assertAlmostEqual(sum(p[y] for y in W), self.bills["MOV-31"]["gf_mid"] * 1000, places=6)
         self.assertAlmostEqual(p[2040], 29.26, delta=0.05)   # 29.0 before R07-R17 stage 2 batch 5 (the per-mile charges a year later)
-        self.assertAlmostEqual(p[2044], 14.0, delta=0.06)
+        self.assertAlmostEqual(p[2044], 14.26, delta=0.06)   # 14.0 before R07-R17 stage 2 batch 5 (the per-mile charges a year later)
         g = fiscal.growth_index(self.B, "gdp")
         self.assertAlmostEqual(p[2056], p[2046] * g[2056] / g[2046], places=9)
 

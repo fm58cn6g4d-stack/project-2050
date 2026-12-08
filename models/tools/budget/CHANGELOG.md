@@ -2,6 +2,13 @@
 
 Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"), newest first. Status: current.
 
+## 0.21.0 (2026-12-08)
+
+The other decided items (R07-R17 stage 2, batch 5: unbooked rows 3, 4, 7-12, 15, 16 and 19; `DEC-2026-12-05-19` to `-24` and `-28`).
+- **Code:** the leave fund's mature cost is calibrated on `leave_calibration_ramp` (0.5/0.8, the ramp the ledger's reading of FAM-3 was made on) when it is set, in the engine's `run_leave` and the recovery budget's `leave_fund`, so the staged roll-out (`leave_ramp` 0.25/0.8, `DEC-2026-12-05-19`) lowers 2031's benefits instead of raising the mature cost. `ledger-build.py` keeps the new small rows LAB-7P, LAB-8L, CLI-14P and HOU-ADM to $0.1 billion (`EXACT_ROWS`).
+- **Inputs:** IMM-1 gains two components on MOD-immigration 0.3.0, the care visa at 75,000 and the early-educator stream (`care-streams`, $30.0B over FY2030-39, $8.3B in FY2040) and USCIS's filing-window load shared four ways (`filing-window`, $2.7B over FY2030-33); care's training money from calendar 2029 (FY2029 $1.5B, HLT-4) and the facilities fund's $25B in FY2030-32; Moving America's per-mile charges a year later (`moving_america.py`, the MR6 and MOV shapes rederived); wage insurance from January 2033 (`work_path.py`); new rows LAB-7P (state enforcement partners, $0.2B a year FY2031-38), LAB-8L (line-worker training, $1.4B over FY2030-35 and $0.15B in FY2029), CLI-14P (permitting staff, 0.00083% of GDP from FY2029) and HOU-ADM (HUD and Rural Development capacity, $1.6B over FY2030-34); HOU-1's down payment help from FY2031 and its revolving funds' first year at half; FY2029 lines for DEM-11 ($0.9B) and CAP-7S's shift at $5.35B (CAP-13's records build, $0.35B, with `early_admin_bn`); the clean-heat standard at 45% in 2032 stepping 7.5 points a year (`models/tools/energy/assumptions.csv`; the energy model rerun moves C3A, CXA, CLI-4R and CLI-1's tail).
+- **Results:** the booked plan's FY2040 deficit $2,530.6B (was $2,519.9B); debt held by the public 117.7% of GDP in FY2040 (was 117.6%) and 120.2% in FY2056 (was 119.8%). A results change, so a minor version.
+
 ## 0.20.0 (2026-12-07)
 
 The child care and long-term care delays (`DEC-2026-12-04-15`, `-16`, `-50`; booked in R07-R17 stage 2, batch 3b; `dossiers/foundations/fair-financing/notes/b3b-care-delays.md`), with two re-estimates of the restorations deferred from batch 3 (RF-493, RF-496).

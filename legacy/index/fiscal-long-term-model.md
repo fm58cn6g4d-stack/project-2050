@@ -79,7 +79,7 @@ All program scenarios include every program row (with MOV-31 and DEM-3, which th
 | DEC-R1 | Decided, with interest rates 1 point higher from 2030, phased in as debt rolls over | 4.47 | -1.25 | 114.7 | 136.0 | 164.2 | 231.5 | 11.2 | 3.70 |
 | BASE-R1 | Baseline with interest rates 1 point higher from 2030, phased in as debt rolls over | — | — | 121.4 | 138.4 | 162.0 | 217.4 | 10.6 | 3.28 |
 | DEC+TRIMS | Decided plus the five trims declined in Decision Brief 2 (reference only) | 3.78 | -1.86 | 111.2 | 126.7 | 146.2 | 190.7 | 7.5 | 2.84 |
-| DEC-CAUT | Decided, at the cautious end: every bill at its ledger high cost and every base revenue row at its low yield (disclosure, not a test) | 19.53 | 16.46 | 122.7 | 161.8 | 212.5 | 320.8 | 12.6 | 7.27 |
+| DEC-CAUT | Decided, at the cautious end: every bill at its ledger high cost and every base revenue row at its low yield (disclosure, not a test) | 19.53 | 16.46 | 122.7 | 161.8 | 212.6 | 320.8 | 12.6 | 7.27 |
 | DEC+FY29 | Decided, with the priced FY2029 line on the debt path (disclosure; FY2029 rows still unpriced are listed) | 4.47 | -1.00 | 112.2 | 128.5 | 148.6 | 194.3 | 7.7 | 2.95 |
 
 "GF" is the general fund (what D4's pay-for rule governs). "Unified" adds the dedicated channels, mainly SS-1's surplus; it is what moves debt held by the public. Negative numbers reduce deficits.
@@ -99,12 +99,12 @@ All program scenarios include every program row (with MOV-31 and DEM-3, which th
 | 2038 | 1,131 | 2.25 | 6.91 | 588 | -72 | -3.08 | 8.1 | 124.7 | 127.8 |
 | 2039 | 1,133 | 2.17 | 9.14 | 570 | -51 | -1.98 | 8.1 | 128.3 | 130.3 |
 | 2040 | 983 | 1.81 | 11.02 | 407 | -34 | -1.22 | 7.9 | 131.5 | 132.7 |
-| 2042 | 1,037 | 1.78 | 14.74 | 435 | -2 | 0.30 | 8.2 | 138.1 | 137.8 |
+| 2042 | 1,037 | 1.78 | 14.74 | 436 | -2 | 0.31 | 8.2 | 138.1 | 137.8 |
 | 2045 | 1,139 | 1.75 | 20.31 | 498 | 58 | 2.63 | 8.7 | 148.4 | 145.8 |
 | 2048 | 1,263 | 1.74 | 25.98 | 581 | 135 | 5.08 | 9.2 | 159.5 | 154.4 |
-| 2050 | 1,390 | 1.79 | 29.89 | 680 | 200 | 6.88 | 9.6 | 167.4 | 160.5 |
+| 2050 | 1,390 | 1.79 | 29.90 | 680 | 200 | 6.88 | 9.6 | 167.4 | 160.5 |
 | 2053 | 1,655 | 1.92 | 36.23 | 902 | 329 | 10.06 | 10.4 | 180.2 | 170.1 |
-| 2056 | 1,942 | 2.03 | 43.05 | 1,143 | 506 | 13.78 | 11.1 | 194.0 | 180.2 |
+| 2056 | 1,942 | 2.03 | 43.06 | 1,143 | 506 | 13.78 | 11.1 | 194.0 | 180.2 |
 
 The general fund's 2030-35 deficits are mostly CAP-7S's rebuild surge and Moving America's capital lines, which the envelope holds; from 2040 the general fund runs a surplus. "GF-attributable debt" is reported for information: under the decided rule it is not a guardrail.
 

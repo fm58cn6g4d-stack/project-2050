@@ -28,3 +28,6 @@ LAB-1,outlay,a net effect across programs: CBO's net indirect effect of the wage
 CLI-2O,outlay,a net effect: carbon receipts less the dividend booked as one net line
 LINE-EDU-REPLACEMENT-NET-OF-EXISTING-LAW-AND-,outlay,a net effect: the education fund net of the transfers it replaces
 LINE-DEV-P-PERMANENT-DEVELOPMENT-PROGRAMS,outlay,sized against accounts but not saved by account (legacy capacity comparison)
+CLI-14P,outlay,several agencies with no sourced split
+LINE-FY2029-LINE-CLI-14P-FISCAL-FY2029-CSV,outlay,several agencies with no sourced split
+LINE-FY2029-LINE-HLT-4-FISCAL-FY2029-CSV,outlay,several agencies with no sourced split

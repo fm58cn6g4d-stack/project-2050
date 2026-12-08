@@ -39,7 +39,7 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | C41 | D3 | 60.0 | 0.0 | 7.3 | 0.0 |
 | C43 | D3 | 180.0 | 0.0 | 22.6 | 0.0 |
 | CB1 | D3 | −141.5 | 0.0 | — | 0.0 |
-| CLI-1 | D3 | 0.0 | 756.5 | 0.0 | 45.8 |
+| CLI-1 | D3 | 0.0 | 756.5 | 0.0 | 46.1 |
 | CLI-11 | D3 | 0.0 | 14.0 | 0.0 | 0.7 |
 | CLI-5L | D3 | 0.0 | 7.2 | 0.0 | 1.9 |
 | CLI-5W | D3 | 0.0 | 84.0 | 0.0 | 0.0 |
@@ -214,7 +214,7 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | Social Security: SS-1 and the high-base package (taxes) | cost | 5,308.9 | 5,102.1 | 0.96 | O1, O2, SSF |
 | Social Security: benefit changes (SS-3, SS-4) | benefit | 191.5 | 190.0 | 0.99 | F5 |
 | Paid leave contributions (FAM-3) | cost | 1,441.5 | 1,441.5 | 1.00 | P1, LVc |
-| Paid leave benefits (FAM-3) | benefit | 1,310.7 | 1,346.0 | 1.03 | F3, LVb |
+| Paid leave benefits (FAM-3) | benefit | 1,310.7 | 1,310.7 | 1.00 | F3, LVb |
 | Education fund contribution (EDU-9B; booked net of its 12.5% offset, D3 gross) | cost | 1,906.6 | 1,906.6 | 1.00 | EDUPg |
 | Education fund benefits beyond the chosen rows | benefit | 302.3 | 302.0 | 1.00 | EDUB |
 | New indexed income contribution above $100K/$200K | cost | 1,410.4 | 1,410.0 | 1.00 | ICH |
@@ -289,10 +289,10 @@ Bounded, not keyed:
 
 | | Q1 | Q2 | Q3 | Q4 | Q5 | Top 1% |
 | --- | --- | --- | --- | --- | --- | --- |
-| Q-G without them | +$14,081 | +$12,315 | +$10,540 | +$4,847 | −$66,278 | −$922,891 |
+| Q-G without them | +$14,074 | +$12,297 | +$10,515 | +$4,818 | −$66,300 | −$922,903 |
 | The E rows | +$508 | +$297 | −$15 | −$426 | −$1,141 | +$2,009 |
 | The minimum wage (MW less MWc) | +$419 | +$168 | −$29 | −$217 | −$811 | −$5,895 |
-| **Q-G as booked now** | **+$15,007** | **+$12,780** | **+$10,496** | **+$4,204** | **−$68,230** | **−$926,777** |
+| **Q-G as booked now** | **+$15,000** | **+$12,762** | **+$10,471** | **+$4,175** | **−$68,252** | **−$926,789** |
 
 | E row, $ a household a year (FY2030-39) | Q1 | Q2 | Q3 | Q4 | Q5 | Top 1% |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -363,7 +363,7 @@ Who gains and who pays for LAB-4.01's steps ($9.50 in January 2030 to $17.00 in 
 
 ## 4. What it means
 
-- **Every fifth below the top comes out ahead over FY2030-39** with every booked line counted: Q1 +$15,007, Q2 +$12,780, Q3 +$10,496, Q4 +$4,204 a household a year (without the E rows and the minimum wage: +$14,081, +$12,315, +$10,540, +$4,847).
+- **Every fifth below the top comes out ahead over FY2030-39** with every booked line counted: Q1 +$15,000, Q2 +$12,762, Q3 +$10,471, Q4 +$4,175 a household a year (without the E rows and the minimum wage: +$14,074, +$12,297, +$10,515, +$4,818).
 - **The SS-7.01 fallback is the E row reaching the middle most broadly**, a payroll rate booked from 2037: $112B over FY2030-39 and $79B in FY2040 (−$720 a Q4 household), rising to a full point of payroll, about $247B, in FY2046. D3 and the take-home test now count it.
 - **The states' long-term care payment (S05) is the largest E row.** Care does not change: S05 changes who pays. But D3's H9 is HLT-9's federal net cost, which nets the states' payment at 50%, so it implies relief to state budgets on the other half; S05 returns that to the Treasury. Keyed on state income taxes paid (the reading D3 now takes: the states raise the payment from their own taxpayers): −$5 a Q1 household and −$243 a Q4 household a year over FY2030-39 (−$16 and −$713 in FY2040). Read as a change of payer only, with no household effect at all, the row would be zero and the fifths that much higher.
 - **Housing stage 2, the latest housing change, nets to +$236 a Q1 household a year over FY2030-39** (+$646 in FY2040) after the S11 cap; D3 now carries it (HOU2, HOU2c).

@@ -51,7 +51,7 @@ Each mix enacts its fixed sources on their dates and closes the goal with one pl
 | Goal | Mix | Plug | Plug's rate | Fixed sources FY2040 ($B) | Plug FY2040 / FY2050 ($B) | Debt FY2050 / FY2056 | Reaches the middle class |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | A | 1. G19 B as decided (re-scored), the health contribution last | R from FY2040 | 1.39 points (R 5.19%) | 328 | 311 / 447 | 116.3 / 115.7 | FY2037 |
-| A | 2. G19 B's deduction limits and surtax, then a rebated VAT from FY2035 | VAT from FY2035 | 4.95% | 313 | 320 / 459 | 113.7 / 113.0 | FY2035 |
+| A | 2. G19 B's deduction limits and surtax, then a rebated VAT from FY2035 | VAT from FY2035 | 4.96% | 313 | 321 / 460 | 113.7 / 113.0 | FY2035 |
 | A | 3. A rebated VAT from FY2035 alone (with the outside fix) | VAT from FY2035 | 9.31% | 28 | 602 / 864 | 111.8 / 111.1 | FY2035 |
 | A | 4. As 2, the VAT from FY2037 | VAT from FY2037 | 4.99% | 313 | 323 / 463 | 114.9 / 114.2 | FY2037 |
 | A | 5. As 2, the VAT from FY2033 | VAT from FY2033 | 4.92% | 313 | 318 / 457 | 112.5 / 111.8 | FY2033 |
@@ -59,10 +59,10 @@ Each mix enacts its fixed sources on their dates and closes the goal with one pl
 | A | 7. As 2, but the health contribution in the VAT's place from FY2035 (like for like with 2) | R from FY2035 | 1.43 points (R 5.23%) | 313 | 320 / 460 | 113.4 / 112.7 | FY2035 |
 | B | 1. G19 B as decided (re-scored), the health contribution last | R from FY2040 | 2.15 points (R 5.95%) | 328 | 482 / 691 | 112.7 / 110.0 | FY2037 |
 | B | 2. G19 B's deduction limits and surtax, then a rebated VAT from FY2035 | VAT from FY2035 | 6.04% | 313 | 391 / 561 | 111.6 / 110.0 | FY2035 |
-| B | 3. A rebated VAT from FY2035 alone (with the outside fix) | VAT from FY2035 | 9.70% | 28 | 628 / 900 | 111.1 / 110.0 | FY2035 |
+| B | 3. A rebated VAT from FY2035 alone (with the outside fix) | VAT from FY2035 | 9.71% | 28 | 628 / 901 | 111.0 / 110.0 | FY2035 |
 | B | 4. As 2, the VAT from FY2037 | VAT from FY2037 | 6.69% | 313 | 433 / 621 | 112.0 / 110.0 | FY2037 |
 | B | 5. As 2, the VAT from FY2033 | VAT from FY2033 | 5.51% | 313 | 356 / 511 | 111.2 / 110.0 | FY2033 |
-| B | 6. As 2, with the health contribution half a point higher from FY2040 (4.30%) | VAT from FY2035 | 4.68% | 425 | 303 / 434 | 111.9 / 110.0 | FY2035 |
+| B | 6. As 2, with the health contribution half a point higher from FY2040 (4.30%) | VAT from FY2035 | 4.69% | 425 | 303 / 435 | 111.8 / 110.0 | FY2035 |
 | B | 7. As 2, but the health contribution in the VAT's place from FY2035 (like for like with 2) | R from FY2035 | 1.71 points (R 5.51%) | 313 | 383 / 550 | 111.5 / 110.0 | FY2035 |
 | C | 1. G19 B as decided (re-scored), the health contribution last | R from FY2040 | 3.48 points (R 7.28%) | 328 | 780 / 1,118 | 106.4 / 100.0 | FY2037 |
 | C | 2. G19 B's deduction limits and surtax, then a rebated VAT from FY2035 | VAT from FY2035 | 9.65% | 313 | 624 / 896 | 104.5 / 100.0 | FY2035 |
@@ -74,77 +74,77 @@ Each mix enacts its fixed sources on their dates and closes the goal with one pl
 | D | 1. G19 B as decided (re-scored), the health contribution last | R from FY2040 | 4.83 points (R 8.63%) | 328 | 1,082 / 1,552 | 100.0 / 89.8 | FY2037 |
 | D | 2. G19 B's deduction limits and surtax, then a rebated VAT from FY2035 | VAT from FY2035 | 11.98% | 313 | 775 / 1,112 | 100.0 / 93.5 | FY2035 |
 | D | 3. A rebated VAT from FY2035 alone (with the outside fix) | VAT from FY2035 | 15.37% | 28 | 994 / 1,427 | 100.0 / 94.3 | FY2035 |
-| D | 4. As 2, the VAT from FY2037 | VAT from FY2037 | 13.79% | 313 | 892 / 1,280 | 100.0 / 92.2 | FY2037 |
+| D | 4. As 2, the VAT from FY2037 | VAT from FY2037 | 13.80% | 313 | 893 / 1,281 | 100.0 / 92.2 | FY2037 |
 | D | 5. As 2, the VAT from FY2033 | VAT from FY2033 | 10.58% | 313 | 684 / 982 | 100.0 / 94.6 | FY2033 |
 | D | 6. As 2, with the health contribution half a point higher from FY2040 (4.30%) | VAT from FY2035 | 10.76% | 425 | 696 / 999 | 100.0 / 93.2 | FY2035 |
 | D | 7. As 2, but the health contribution in the VAT's place from FY2035 (like for like with 2) | R from FY2035 | 3.37 points (R 7.17%) | 313 | 755 / 1,083 | 100.0 / 93.7 | FY2035 |
 
-**Goal B, mix 2, at the sources' low and high re-scores:** a VAT of 7.26% and 4.63% (central 6.04%).
+**Goal B, mix 2, at the sources' low and high re-scores:** a VAT of 7.27% and 4.64% (central 6.04%).
 
 ## 4. D3 in FY2040 and FY2050 ($ a household a year, nominal)
 
-The booked FY2039 position (scenario Q-G: Q1 23,731 / Q2 22,868 / Q3 20,253 / Q4 10,990 / Q5 −82,926) carried forward with income per household, less each mix's new sources that year. Approximate (the model's header).
+The booked FY2039 position (scenario Q-G: Q1 23,734 / Q2 22,872 / Q3 20,259 / Q4 10,997 / Q5 −82,916) carried forward with income per household, less each mix's new sources that year. Approximate (the model's header).
 
 | Goal, mix | Year | Q1 | Q2 | Q3 | Q4 | Q5 | Every fifth below the top ahead? |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| The base, no new source | FY2040 | 24,529 | 23,637 | 20,934 | 11,360 | −85,715 | yes |
-| The base, no new source | FY2050 | 33,814 | 32,584 | 28,858 | 15,659 | −118,159 | yes |
-| A, mix 1 | FY2040 | 24,444 | 23,133 | 19,532 | 8,214 | −102,578 | yes |
-| A, mix 1 | FY2050 | 33,696 | 31,889 | 26,926 | 11,322 | −141,405 | yes |
-| A, mix 2 | FY2040 | 23,883 | 22,169 | 18,269 | 6,571 | −102,218 | yes |
-| A, mix 2 | FY2050 | 32,923 | 30,560 | 25,184 | 9,059 | −140,909 | yes |
-| A, mix 3 | FY2040 | 23,314 | 20,877 | 15,970 | 3,257 | −99,021 | yes |
-| A, mix 3 | FY2050 | 32,139 | 28,779 | 22,015 | 4,490 | −136,501 | yes |
-| A, mix 4 | FY2040 | 23,878 | 22,157 | 18,248 | 6,537 | −102,271 | yes |
-| A, mix 4 | FY2050 | 32,916 | 30,544 | 25,154 | 9,011 | −140,982 | yes |
-| A, mix 5 | FY2040 | 23,887 | 22,178 | 18,285 | 6,597 | −102,178 | yes |
-| A, mix 5 | FY2050 | 32,929 | 30,572 | 25,206 | 9,094 | −140,854 | yes |
-| A, mix 6 | FY2040 | 24,089 | 22,531 | 18,761 | 7,210 | −102,278 | yes |
-| A, mix 6 | FY2050 | 33,208 | 31,059 | 25,862 | 9,938 | −140,992 | yes |
-| A, mix 7 | FY2040 | 24,485 | 23,229 | 19,724 | 8,473 | −102,273 | yes |
-| A, mix 7 | FY2050 | 33,752 | 32,022 | 27,189 | 11,680 | −140,984 | yes |
-| B, mix 1 | FY2040 | 24,420 | 22,917 | 18,904 | 6,947 | −106,117 | yes |
-| B, mix 1 | FY2050 | 33,664 | 31,591 | 26,059 | 9,577 | −146,283 | yes |
-| B, mix 2 | FY2040 | 23,741 | 21,846 | 17,688 | 5,628 | −103,672 | yes |
-| B, mix 2 | FY2050 | 32,727 | 30,115 | 24,383 | 7,758 | −142,913 | yes |
-| B, mix 3 | FY2040 | 23,263 | 20,761 | 15,762 | 2,920 | −99,541 | yes |
-| B, mix 3 | FY2050 | 32,069 | 28,619 | 21,729 | 4,025 | −137,219 | yes |
-| B, mix 4 | FY2040 | 23,656 | 21,653 | 17,342 | 5,065 | −104,539 | yes |
-| B, mix 4 | FY2050 | 32,610 | 29,849 | 23,906 | 6,983 | −144,109 | yes |
-| B, mix 5 | FY2040 | 23,810 | 22,003 | 17,970 | 6,087 | −102,965 | yes |
-| B, mix 5 | FY2050 | 32,822 | 30,331 | 24,772 | 8,391 | −141,939 | yes |
-| B, mix 6 | FY2040 | 23,903 | 22,107 | 17,999 | 5,972 | −104,186 | yes |
-| B, mix 6 | FY2050 | 32,950 | 30,474 | 24,812 | 8,233 | −143,622 | yes |
-| B, mix 7 | FY2040 | 24,476 | 23,150 | 19,492 | 8,006 | −103,577 | yes |
-| B, mix 7 | FY2050 | 33,740 | 31,912 | 26,870 | 11,037 | −142,782 | yes |
-| C, mix 1 | FY2040 | 24,379 | 22,538 | 17,803 | 4,732 | −112,310 | yes |
-| C, mix 1 | FY2050 | 33,607 | 31,069 | 24,542 | 6,523 | −154,820 | yes |
-| C, mix 2 | FY2040 | 23,270 | 20,775 | 15,764 | 2,504 | −108,488 | yes |
-| C, mix 2 | FY2050 | 32,078 | 28,639 | 21,731 | 3,452 | −149,553 | yes |
-| C, mix 3 | FY2040 | 22,791 | 19,688 | 13,833 | −213 | −104,371 | **no** |
-| C, mix 3 | FY2050 | 31,418 | 27,140 | 19,069 | −294 | −143,876 | **no** |
-| C, mix 4 | FY2040 | 23,135 | 20,470 | 15,215 | 1,612 | −109,863 | yes |
-| C, mix 4 | FY2050 | 31,893 | 28,218 | 20,975 | 2,223 | −151,447 | yes |
-| C, mix 5 | FY2040 | 23,381 | 21,027 | 16,217 | 3,239 | −107,354 | yes |
-| C, mix 5 | FY2050 | 32,231 | 28,987 | 22,356 | 4,466 | −147,989 | yes |
-| C, mix 6 | FY2040 | 23,430 | 21,033 | 16,070 | 2,839 | −109,016 | yes |
-| C, mix 6 | FY2050 | 32,299 | 28,995 | 22,153 | 3,914 | −150,279 | yes |
-| C, mix 7 | FY2040 | 24,444 | 22,856 | 18,640 | 6,291 | −108,373 | yes |
-| C, mix 7 | FY2050 | 33,696 | 31,508 | 25,695 | 8,672 | −149,393 | yes |
-| D, mix 1 | FY2040 | 24,337 | 22,154 | 16,686 | 2,483 | −118,596 | yes |
-| D, mix 1 | FY2050 | 33,549 | 30,539 | 23,002 | 3,423 | −163,486 | yes |
-| D, mix 2 | FY2040 | 22,966 | 20,085 | 14,523 | 487 | −111,597 | yes |
-| D, mix 2 | FY2050 | 31,659 | 27,687 | 20,020 | 672 | −153,838 | yes |
-| D, mix 3 | FY2040 | 22,524 | 19,080 | 12,741 | −1,987 | −107,106 | **no** |
-| D, mix 3 | FY2050 | 31,049 | 26,302 | 17,563 | −2,739 | −147,646 | **no** |
-| D, mix 4 | FY2040 | 22,730 | 19,548 | 13,558 | −1,079 | −114,012 | **no** |
-| D, mix 4 | FY2050 | 31,333 | 26,947 | 18,690 | −1,487 | −157,167 | **no** |
-| D, mix 5 | FY2040 | 23,149 | 20,500 | 15,269 | 1,699 | −109,729 | yes |
-| D, mix 5 | FY2050 | 31,911 | 28,259 | 21,048 | 2,342 | −151,263 | yes |
-| D, mix 6 | FY2040 | 23,110 | 20,304 | 14,759 | 710 | −112,298 | yes |
-| D, mix 6 | FY2050 | 31,857 | 27,989 | 20,345 | 979 | −154,804 | yes |
-| D, mix 7 | FY2040 | 24,424 | 22,677 | 18,118 | 5,241 | −111,306 | yes |
-| D, mix 7 | FY2050 | 33,669 | 31,260 | 24,976 | 7,225 | −153,437 | yes |
+| The base, no new source | FY2040 | 24,532 | 23,641 | 20,940 | 11,367 | −85,704 | yes |
+| The base, no new source | FY2050 | 33,818 | 32,590 | 28,866 | 15,669 | −118,144 | yes |
+| A, mix 1 | FY2040 | 24,447 | 23,137 | 19,539 | 8,221 | −102,568 | yes |
+| A, mix 1 | FY2050 | 33,700 | 31,895 | 26,934 | 11,332 | −141,391 | yes |
+| A, mix 2 | FY2040 | 23,885 | 22,170 | 18,270 | 6,570 | −102,221 | yes |
+| A, mix 2 | FY2050 | 32,926 | 30,562 | 25,185 | 9,057 | −140,913 | yes |
+| A, mix 3 | FY2040 | 23,317 | 20,881 | 15,976 | 3,265 | −99,011 | yes |
+| A, mix 3 | FY2050 | 32,143 | 28,785 | 22,024 | 4,500 | −136,487 | yes |
+| A, mix 4 | FY2040 | 23,881 | 22,161 | 18,254 | 6,544 | −102,261 | yes |
+| A, mix 4 | FY2050 | 32,920 | 30,549 | 25,163 | 9,021 | −140,968 | yes |
+| A, mix 5 | FY2040 | 23,890 | 22,182 | 18,291 | 6,604 | −102,168 | yes |
+| A, mix 5 | FY2050 | 32,933 | 30,578 | 25,214 | 9,104 | −140,839 | yes |
+| A, mix 6 | FY2040 | 24,093 | 22,535 | 18,767 | 7,217 | −102,268 | yes |
+| A, mix 6 | FY2050 | 33,212 | 31,064 | 25,871 | 9,948 | −140,978 | yes |
+| A, mix 7 | FY2040 | 24,488 | 23,233 | 19,730 | 8,480 | −102,262 | yes |
+| A, mix 7 | FY2050 | 33,757 | 32,028 | 27,198 | 11,690 | −140,970 | yes |
+| B, mix 1 | FY2040 | 24,423 | 22,921 | 18,910 | 6,955 | −106,106 | yes |
+| B, mix 1 | FY2050 | 33,668 | 31,597 | 26,067 | 9,587 | −146,269 | yes |
+| B, mix 2 | FY2040 | 23,744 | 21,850 | 17,694 | 5,635 | −103,662 | yes |
+| B, mix 2 | FY2050 | 32,731 | 30,120 | 24,392 | 7,768 | −142,899 | yes |
+| B, mix 3 | FY2040 | 23,265 | 20,762 | 15,763 | 2,918 | −99,544 | yes |
+| B, mix 3 | FY2050 | 32,071 | 28,621 | 21,730 | 4,023 | −137,223 | yes |
+| B, mix 4 | FY2040 | 23,659 | 21,657 | 17,348 | 5,073 | −104,529 | yes |
+| B, mix 4 | FY2050 | 32,614 | 29,855 | 23,914 | 6,993 | −144,095 | yes |
+| B, mix 5 | FY2040 | 23,813 | 22,007 | 17,977 | 6,094 | −102,955 | yes |
+| B, mix 5 | FY2050 | 32,827 | 30,337 | 24,781 | 8,401 | −141,924 | yes |
+| B, mix 6 | FY2040 | 23,905 | 22,108 | 18,000 | 5,971 | −104,189 | yes |
+| B, mix 6 | FY2050 | 32,953 | 30,476 | 24,813 | 8,231 | −143,626 | yes |
+| B, mix 7 | FY2040 | 24,479 | 23,154 | 19,498 | 8,014 | −103,566 | yes |
+| B, mix 7 | FY2050 | 33,745 | 31,918 | 26,878 | 11,047 | −142,767 | yes |
+| C, mix 1 | FY2040 | 24,382 | 22,542 | 17,809 | 4,739 | −112,300 | yes |
+| C, mix 1 | FY2050 | 33,611 | 31,075 | 24,550 | 6,533 | −154,806 | yes |
+| C, mix 2 | FY2040 | 23,273 | 20,780 | 15,770 | 2,511 | −108,478 | yes |
+| C, mix 2 | FY2050 | 32,082 | 28,645 | 21,740 | 3,462 | −149,538 | yes |
+| C, mix 3 | FY2040 | 22,794 | 19,692 | 13,839 | −206 | −104,360 | **no** |
+| C, mix 3 | FY2050 | 31,422 | 27,146 | 19,078 | −284 | −143,862 | **no** |
+| C, mix 4 | FY2040 | 23,139 | 20,474 | 15,222 | 1,620 | −109,852 | yes |
+| C, mix 4 | FY2050 | 31,897 | 28,224 | 20,983 | 2,233 | −151,433 | yes |
+| C, mix 5 | FY2040 | 23,384 | 21,032 | 16,223 | 3,247 | −107,344 | yes |
+| C, mix 5 | FY2050 | 32,235 | 28,992 | 22,364 | 4,476 | −147,975 | yes |
+| C, mix 6 | FY2040 | 23,434 | 21,037 | 16,076 | 2,846 | −109,005 | yes |
+| C, mix 6 | FY2050 | 32,303 | 29,000 | 22,161 | 3,924 | −150,265 | yes |
+| C, mix 7 | FY2040 | 24,447 | 22,860 | 18,646 | 6,298 | −108,362 | yes |
+| C, mix 7 | FY2050 | 33,701 | 31,513 | 25,703 | 8,682 | −149,379 | yes |
+| D, mix 1 | FY2040 | 24,340 | 22,158 | 16,692 | 2,490 | −118,586 | yes |
+| D, mix 1 | FY2050 | 33,553 | 30,545 | 23,010 | 3,433 | −163,472 | yes |
+| D, mix 2 | FY2040 | 22,969 | 20,089 | 14,529 | 495 | −111,587 | yes |
+| D, mix 2 | FY2050 | 31,663 | 27,693 | 20,028 | 682 | −153,823 | yes |
+| D, mix 3 | FY2040 | 22,527 | 19,084 | 12,747 | −1,980 | −107,095 | **no** |
+| D, mix 3 | FY2050 | 31,053 | 26,308 | 17,572 | −2,729 | −147,632 | **no** |
+| D, mix 4 | FY2040 | 22,731 | 19,549 | 13,559 | −1,080 | −114,015 | **no** |
+| D, mix 4 | FY2050 | 31,336 | 26,949 | 18,691 | −1,489 | −157,171 | **no** |
+| D, mix 5 | FY2040 | 23,152 | 20,504 | 15,275 | 1,706 | −109,719 | yes |
+| D, mix 5 | FY2050 | 31,915 | 28,265 | 21,057 | 2,352 | −151,249 | yes |
+| D, mix 6 | FY2040 | 23,113 | 20,308 | 14,765 | 718 | −112,287 | yes |
+| D, mix 6 | FY2050 | 31,861 | 27,995 | 20,354 | 989 | −154,789 | yes |
+| D, mix 7 | FY2040 | 24,427 | 22,681 | 18,124 | 5,248 | −111,296 | yes |
+| D, mix 7 | FY2050 | 33,674 | 31,266 | 24,985 | 7,235 | −153,423 | yes |
 
 ## 5. The take-home test, FY2040, everything counted (target 85-90%)
 
@@ -154,7 +154,7 @@ Workers whose visible health costs plus the new sources they pay fall under the 
 | --- | --- | --- | --- | --- |
 | The base (R 3.80%, nothing new) | 3.80% | 0.00% | 70.1% | 100.0% |
 | A, mix 1 | 5.19% | 0.00% | 53.8% | 100.0% |
-| A, mix 2 | 3.80% | 4.95% | 51.3% | 95.0% |
+| A, mix 2 | 3.80% | 4.96% | 51.2% | 95.0% |
 | A, mix 3 | 3.80% | 9.31% | 42.0% | 87.0% |
 | A, mix 4 | 3.80% | 4.99% | 51.2% | 95.0% |
 | A, mix 5 | 3.80% | 4.92% | 51.4% | 95.0% |
@@ -162,10 +162,10 @@ Workers whose visible health costs plus the new sources they pay fall under the 
 | A, mix 7 | 5.23% | 0.00% | 54.6% | 100.0% |
 | B, mix 1 | 5.95% | 0.00% | 48.9% | 100.0% |
 | B, mix 2 | 3.80% | 6.04% | 48.5% | 93.7% |
-| B, mix 3 | 3.80% | 9.70% | 41.2% | 86.5% |
+| B, mix 3 | 3.80% | 9.71% | 41.2% | 86.5% |
 | B, mix 4 | 3.80% | 6.69% | 46.9% | 92.3% |
 | B, mix 5 | 3.80% | 5.51% | 49.8% | 94.3% |
-| B, mix 6 | 4.30% | 4.68% | 48.7% | 95.5% |
+| B, mix 6 | 4.30% | 4.69% | 48.7% | 95.4% |
 | B, mix 7 | 5.51% | 0.00% | 52.5% | 100.0% |
 | C, mix 1 | 7.28% | 0.00% | 42.2% | 100.0% |
 | C, mix 2 | 3.80% | 9.65% | 40.8% | 86.5% |
