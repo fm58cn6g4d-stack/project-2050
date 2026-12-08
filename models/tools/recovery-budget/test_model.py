@@ -15,7 +15,7 @@ class BudgetTests(unittest.TestCase):
         housing=[r for r in c['audit'] if r['line']=='HOU-4A PHA administration correction' and r['year'] in M.W]
         self.assertAlmostEqual(sum(r['primary_outlay_change_bn'] for r in housing),M.ADOPTION['spending']['housing_base_admin_tn']*1000)
         self.assertAlmostEqual(sum(r['revenue_change_bn'] for r in c['audit'] if r['line']=='IRS yield allowance with smaller capacity budget' and r['year'] in M.W),-250)
-        self.assertEqual(M.ADOPTION['spending']['cap_sustained_tn'],.3)
+        self.assertEqual(M.ADOPTION['spending']['cap_sustained_tn'],.25)   # .3 before R07-R17 stage 2 batch 7 (P4 row 24, CAP-7 at 0.10% of GDP)
 
     def test_added_allocation_profile_defaults_and_override(self):
         self.assertEqual(M.extra_profile({},'housing_extra'),dict(ramp=4,grow='gdp'))
@@ -172,7 +172,7 @@ class BudgetTests(unittest.TestCase):
         self.assertIn('trim',self.m)
         for y in M.W:
             self.assertAlmostEqual(self.m['trim'][str(y)],line[y],delta=.005,msg=y)   # its rows are rounded to $1M
-        self.assertAlmostEqual(-sum(line[y] for y in M.W),718.8,delta=.1)
+        self.assertAlmostEqual(-sum(line[y] for y in M.W),923.5,delta=.1)   # 718.8 before R07-R17 stage 2 batch 7 (P4 rows 1, 24, 7)
 
     def test_d3_rows_are_what_mixed_books(self):
         """Scenario Q-H7 runs D3 on the package case mixed books (financing audit part D, item 2): its education-fund

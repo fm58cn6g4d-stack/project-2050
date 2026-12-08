@@ -186,9 +186,9 @@ def summary():
 def check():
     s = summary()
     b = s["booked"]
-    assert abs(b["CAP-7S"]["fy2030_39"] - 98.0) < 0.05, b["CAP-7S"]
-    assert abs(b["CAP-7"]["fy2030_39"] - 279.2) < 0.05, b["CAP-7"]
-    assert abs(b["CAP-7"]["fy2040"] - 37.2) < 0.05, b["CAP-7"]
+    assert abs(b["CAP-7S"]["fy2030_39"] - 59.8) < 0.05, b["CAP-7S"]   # 98.0 before R07-R17 stage 2 batch 7 (P4 row 7)
+    assert abs(b["CAP-7"]["fy2030_39"] - 232.7) < 0.05, b["CAP-7"]   # 279.2 before R07-R17 stage 2 batch 7 (P4 row 24)
+    assert abs(b["CAP-7"]["fy2040"] - 31.0) < 0.05, b["CAP-7"]   # 37.2 before R07-R17 stage 2 batch 7
     assert abs(b["DEM-11"]["fy2030_39"] - 20.0) < 0.05 and abs(b["DEM-11"]["fy2040"] - 2.26) < 0.01
     assert abs(s["gap_2040"] - 735.1) < 0.1, s["gap_2040"]        # 724.7 before R07-R17 stage 2 batch 5 (the decided items); 678.2 before R07-R17 stage 2 batch 4 (the states keep 10%, DEC-2026-12-04-09, and the holdout states' gap, -12); 708.1 before R07-R17 stage 2 batch 3 (C7: the child benefit at the outside score, -$29.9B in FY2040); 615.3 before M1 A put G1 and G5 at JCT's scores (DEC-2026-12-05-15, -$94B of receipts in FY2040); 606.7 before the queued bookings restored Head Start, LIHEAP, TANF and the block grant to FY2024 real funding (DEC-2026-12-01-18, +$8.6B in FY2040); 606.5 before the model sync of December 2 rebooked C3A, CXA, CLI-4R, CLI-1's tail and the climate export on the carbon fee from 2031; before the settlement; 604.5 before I1 A rebooked IMM-1; 614.6 before CLI-1's step-down (memo G25); 615.6 before G14 C took out the duty to house's HOU-1 component, 614.0 before this booking
     t = s["later_tier3"]["CRT-5.06, the judges' split, against IMM-1"]

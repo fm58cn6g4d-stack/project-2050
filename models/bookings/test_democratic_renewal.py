@@ -62,7 +62,7 @@ class CostTool(unittest.TestCase):
         b = self.s["booked"]
         for row, (w, f) in {"DEM-1": (10.0, 1.22), "DEM-11": (20.0, 2.26), "DEM-16": (10.0, 1.22),
                             "DEM-17": (30.0, 0.0), "DEM-3": (10.0, 1.65), "CRT-P1": (10.0, 1.33),
-                            "CAP-8": (40.0, 5.09), "CAP-7S": (98.0, 0.0), "CAP-7": (279.2, 37.20),
+                            "CAP-8": (40.0, 5.09), "CAP-7S": (59.8, 0.0), "CAP-7": (232.7, 31.00),   # 98.0; 279.2, 37.20 before R07-R17 stage 2 batch 7 (P4 rows 7, 24)
                             "DEM-17.02": (8.0, 0.91), "CRT-20.01": (5.0, 0.66), "CAP-7P": (-17.0, 0.0)}.items():
             with self.subTest(row=row):
                 self.assertAlmostEqual(b[row]["fy2030_39"], w, delta=0.05)

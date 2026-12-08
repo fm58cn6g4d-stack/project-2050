@@ -270,8 +270,8 @@ ADDED = [
      'E1h is 30% of CLI-1 before the hold'),
     ('IRSa', 'IRS enforcement as booked: the yield allowance and the hiring lag', 'cost', 'enforcement', None,
      ['IRS yield allowance with smaller capacity budget', 'G8P'], 'D3\'s G8 is the ledger\'s $0.4T before them'),
-    ('AI4a', 'AI-4 as booked after the capacity trim (60% kept)', 'benefit', 'workers_ai', None, None,
-     'D3\'s E12 is the ledger\'s $0.2T; the adopted trim keeps $0.12T'),
+    ('AI4a', 'AI-4 as booked after the capacity trim (held out, P4 row 1; 60% kept before R07-R17 stage 2 batch 7)', 'benefit', 'workers_ai', None, None,
+     'D3\'s E12 is the ledger\'s $0.2T; held out until designed (DEC-2026-12-06-02 row 1), so nothing is kept ($0.12T before batch 7)'),
     ('CES', 'Clean electricity standard\'s capped payments (C3A), passed to electricity users', 'cost', 'energy', None,
      'C3A', 'Gross; its income-tax offset (CXA) is a scoring convention'),
     ('MR3', 'Zero-emission truck excise at 4%, with the EV fee ended after FY2030 (MR3, matched; net a cut)', 'cost',
@@ -482,8 +482,10 @@ def build():
             dec, y40 = 0.3 * B[lines_[0]]['out'], 0.3 * B[lines_[0]]['out40']
         else:
             sgn = 1.0
-            dec = sum((B[ln]['rev'] if side == 'cost' else B[ln]['out']) for ln in lines_)
-            y40v = [(B[ln]['rev40'] if side == 'cost' else B[ln]['out40']) for ln in lines_]
+            # a line held to zero (R07-R17 stage 2 batch 7: NSC-10, P4 row 2) has no booked amount: its row is zero
+            Z = dict(rev=0.0, out=0.0, rev40=0.0, out40=0.0)
+            dec = sum((B.get(ln, Z)['rev'] if side == 'cost' else B.get(ln, Z)['out']) for ln in lines_)
+            y40v = [(B.get(ln, Z)['rev40'] if side == 'cost' else B.get(ln, Z)['out40']) for ln in lines_]
             y40 = None if any(v is None for v in y40v) else sum(y40v)
             if aid in ('CROP',):          # a cut in outlays is a cost to the farm operators
                 dec, y40 = -sum(B[ln]['out'] for ln in lines_), -sum(B[ln]['out40'] for ln in lines_)
