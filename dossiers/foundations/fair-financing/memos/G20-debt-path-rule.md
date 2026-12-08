@@ -4,6 +4,16 @@ Role: decision memo for Espen, stage G step 8c, the fiscal path review ([`../5-b
 
 **After G28 A** (`DEC-2026-11-25-32`, November 25, 2026): B's return order drops its health-contribution step. The order is: half the lead lowers the path, then defer a tax step not yet started, then suspend a step already in force. The health contribution moves only by the health fund's own rule (G27 A, `-31`).
 
+**After `DEC-2026-12-05-14`** (December 5, 2026; set at R07-R17 stage 2's close, batch 11, memo [R07-R17-stage2-close](R07-R17-stage2-close.md)): the path for Congress moves to the chosen package's line, the same line as the debt account's checkpoints. It is P4 as booked, not the 117% flat path below or G23 B's fall to 110%:
+
+| FY | 2040 | 2041 | 2042 | 2043 | 2044 | 2045 | 2046 | 2047 | 2048 | 2049 | 2050 | 2051 on |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| The path, % of GDP | **110.0** | 109.4 | 108.7 | 107.9 | 107.0 | 106.0 | 105.1 | 104.0 | 102.9 | 101.8 | **100.8** | 100.0 |
+
+- **The checkpoints** are FY2040 (110.04%) and FY2050 (100.79%); the years between are the booked plan's own values at the close (`models/data/whole-federal-budget.csv`, the booked plan). The figures are fixed as of the close: later bookings move the booked path, not this one.
+- **From FY2051 the path is 100%,** because the rule's ratchet stops there (`../5-budget-process.md` part 3.1, point 3, unchanged). The booked plan goes on to 95.3% in FY2056, so on the booked figures the rule would return what runs below 100% under the split. Whether the path should instead follow the booked line toward the 95% aim (`DEC-2026-12-05-11`) is left for Espen; nothing here changes the ratchet.
+- **The mechanics do not change:** the measure, the one-point band, the split, the return order, the escape clause and the restart are as below. Before FY2040 the trustees' dry run compares debt with the booked plan's path, as before.
+
 ## The question
 
 Memo G15 B would hold debt flat at about 117% of GDP from FY2040 and step it toward 100% "as results allow". Memo G19 B would enact later broad revenue in the first Congress, with steps that can be cancelled if they aren't needed. G16 B and G18 D′ would lower the health contribution only on a surplus beyond the debt goal's path. All four depend on one rule: what counts as "results", who decides, what happens when debt runs high, and what happens in a recession. What form should that rule take?

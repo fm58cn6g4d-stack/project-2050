@@ -383,6 +383,20 @@ $B; − lowers the gap. Together $499.3B in FY2040: the three steps $313.0B, the
 
 **The guard.** `models/data/inputs/decided-revenue.csv` names, for each stage G decision on revenue, where it is booked; `models/bookings/decided-revenue-not-a-source.csv` lists the decisions that mention revenue but book nothing, each with the reason (it is not a model input, so adding a row changes no results file). `models/bookings/test_decided_revenue.py` (in `run-all.sh`) fails if a revenue decision is in neither file, or a booked one has no settlement line.
 
+## Part 10. The checkpoints and G20 B's path (R07-R17 stage 2's close)
+
+Set by stage 2 batch 11 under `DEC-2026-12-05-14` (memo [R07-R17-stage2-close](memos/R07-R17-stage2-close.md)). Today's figures are in [`notes/whole-federal-budget.md`](notes/whole-federal-budget.md) and `models/data/goals.csv`; this part records the line the plan now steers to.
+
+| Debt held by the public, % of GDP | FY2040 | FY2045 | FY2050 | FY2056 |
+| --- | ---: | ---: | ---: | ---: |
+| P4 as booked at the close (the debt account's row #9911) | **110.04** | 106.03 | **100.79** | 95.34 |
+| The debt account's checkpoints (`models/tools/goal_cost.py`, `CHECKPOINTS`) | **110.04** | | **100.79** | |
+| G20 B's path for Congress ([memo G20](memos/G20-debt-path-rule.md)) | 110.0 | 106.0 | 100.8 | 100.0 (the ratchet stops at 100%) |
+
+- **One line for the books and the law.** The checkpoints and the path for Congress are the same figures in FY2040 and FY2050, as the decision asks. They replace G23 B's path, which fell to 110% by FY2056 (`DEC-2026-11-25-13`) and was drawn before the goal became under 100% (`DEC-2026-12-03-01`).
+- **What the checkpoints do.** The cost line reports them beside FY2056. While booked debt runs 0.05 point or more above either, a new booking needs Espen's OK by its decision ID, even with an offset named, because an offset that lands later does not bring the path back to the checkpoint. Re-estimates and offsets are reported, not stopped.
+- **What they do not do.** They are not the contingent steps for the risks without a backup (`DEC-2026-12-05-11`): no unbooked ladder step is left to name, and the choice is with Espen (the close memo, part 4).
+
 ## Method and sources
 
 - **Gap and debt:** `models/tools/recovery-budget/model.py` `build_case`, case `mixed`, with the settlement booked from `models/data/inputs/settlement.json` and `settlement-paths.csv` ("Settlement Snn: ..." audit lines; revenue items as revenue, the rest as outlays). `settlement=False` and the case `mixed_before_settlement` give the plan before it.
