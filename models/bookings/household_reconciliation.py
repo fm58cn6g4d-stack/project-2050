@@ -44,6 +44,13 @@ D3_GROUPS = [
     ('Top-end income, estate and wealth taxes', 'cost',
      ['G3', 'G9', 'G11', 'G6', 'H1b', 'GX', 'G10', 'C18', 'C35', 'C38', 'C39', 'C41', 'C43', 'Settlement S01: GX narrowed: no second haircut on H1b\'s folded half'],
      ['G3', 'G9', 'G11', 'G6', 'H1b', 'GX', 'G10', 'C18', 'C35', 'C38', 'C39', 'C41', 'C43', 'GXg']),
+    # P4's top-end measures (DEC-2026-12-06-01, -05-13, -06-14; R07-R17 stage 2 batch 6): the surtax from FY2037, its
+    # third point and G11's band and tier, each with its own D3 row (settlement_booking.py write_d3)
+    ('P4\'s top-end measures: the surtax from FY2037, its third point, G11\'s band and tier', 'cost',
+     ['Settlement S14: An AGI surtax of 2 points above $100K/$200K (G19 B\'s step, kept in G24 B), from FY2037',
+      'Settlement S23: A third point of the AGI surtax above $100K/$200K, from FY2037',
+      'Settlement S24: G11 mark-to-market extended to the $10-50M band and the $50M-$1B tier, from FY2031'],
+     ['SURg', 'SUR3g', 'G11Tg']),
     ('IRS enforcement (G8)', 'cost', ['G8', 'IRS yield allowance with smaller capacity budget', 'G8P'], ['G8', 'IRSa']),
     ('Health streams and investment-income taxes', 'cost',
      ['HS1', 'HS2', 'HS3', 'HS4', 'H1a', 'HI H1a and Part A HLT-6 share',
@@ -329,7 +336,6 @@ TIMING = ['2029 delivery advance from 2030 surge', 'FY2029 line: HLT-1E (fiscal-
           # R07-R17 stage 2 batch 5: FY2029 cash outside the window
           'FY2029 line: HLT-4 (fiscal-fy2029.csv)', 'FY2029 line: DEM-11 (fiscal-fy2029.csv)',
           'FY2029 line: LAB-8L (fiscal-fy2029.csv)', 'FY2029 line: CLI-14P (fiscal-fy2029.csv)',
-          'Settlement S14: An AGI surtax of 2 points above $100K/$200K (G19 B\'s step, kept in G24 B), from FY2040',
           'Settlement S12: The SALT-workaround fix (outside screen; G19 B\'s step, kept in G24 B), from FY2037',
           'Settlement S13: Limits on itemized deductions beyond C39 (G19 B\'s step, kept in G24 B), from FY2037',
           'Settlement S15: A broad VAT at 2.88% from FY2035 (two-year phase-in), net of the income and payroll offset',

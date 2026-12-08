@@ -432,6 +432,8 @@ SETTLEMENT-S10,receipt,,,REC-REV_INDIVIDUAL,1,Settlement receipt line: like-kind
 SETTLEMENT-S12,receipt,,,REC-REV_INDIVIDUAL,1,Settlement receipt line: the SALT-workaround (pass-through entity tax) fix: individual income tax
 SETTLEMENT-S13,receipt,,,REC-REV_INDIVIDUAL,1,Settlement receipt line: limits on itemized deductions: individual income tax
 SETTLEMENT-S14,receipt,,,REC-REV_INDIVIDUAL,1,Settlement receipt line: an AGI surtax: individual income tax
+SETTLEMENT-S23,receipt,,,REC-REV_INDIVIDUAL,1,"Settlement receipt line: a third point of the AGI surtax, from FY2037 (DEC-2026-12-06-01): individual income tax"
+SETTLEMENT-S24,receipt,,,REC-REV_INDIVIDUAL,1,"Settlement receipt line: G11 mark-to-market extended to the $10-50M band and the $50M-$1B tier (DEC-2026-12-05-13, -14): individual income tax, as G11 (fiscal-profiles.csv)"
 SETTLEMENT-S15,receipt,,,REC-REV_OTHER,1,"A broad VAT at 2.88% (memo G24 B): a new consumption tax, which the five categories hold in 'other' with excises; the line is net of the income and payroll offset, which in a full split would be lower individual and payroll receipts"
 SETTLEMENT-S20,outlay,,,CBO-028-8006-0-7-651-M-SSC,0.687565,"Settlement S20 (C5, the VAT's price step; R07-R17 stage 2 batch 3): Social Security's cost-of-living adjustment, its share of the indexed base ($3,144B of $4,170B in FY2040), split OASI-DI as LINE-SS-ACTUAL-2031-START-HIGH-BASE-PACKAGE-A is"
 SETTLEMENT-S20,outlay,,,CBO-028-8007-0-7-651-M-SSC,0.066487,"Settlement S20: Social Security's cost-of-living adjustment, the DI part (as above)"

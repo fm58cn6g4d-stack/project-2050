@@ -139,16 +139,44 @@ def opt_avoidance_by_tier(ctx, base_allowance=0.10):
                 d3=[('scale', 'HCU', 1 + k), ('scale', 'HCUw', 1 + k)])
 
 
-def opt_stack_cap(ctx, design='C1', end='central'):
+def opt_stack_cap(ctx, design='C1', end='central', surtax_netting=None):
     """Part C item 11 (DEC-2026-11-15-16: stage G caps the wealth and accrual taxes together): a design from the stack
-    note's menu, its FY2040 cost scaled on HS2's path."""
+    note's menu, its FY2040 cost scaled on HS2's path.
+
+    `surtax_netting` (R07-R17 stage 2 batch 6, DEC-2026-12-06-01): the cap nets P4's added surtax points. C1 caps the
+    wealth tax plus the federal income taxes on a 6% imputed return; where it binds (the billionaires, memo
+    R07-R17-packages part 5; memo G4), each added point of AGI surtax on that return cuts the wealth tax by as much.
+    {'per_point_2040': $B a point in FY2040, 'points': {first year: points}}, a step path scaled on HS2's path. The
+    working figure: about $6.7T of billionaire wealth (the stack note, part 4; Forbes) grown with GDP to about $12.5T in
+    FY2040, at 6% and one point: about $7.5B, some 8% of a point's $95B. The G11 tiers are not netted: the ceiling counts
+    income taxes on the imputed return, not on what is marked, and the $10-50M band is below the wealth tax's line."""
     label, central, lo, hi = CAP_MENU[design]
     cost = dict(central=central, low=lo, high=hi)[end]
     hs2 = ctx.line('HS2')
     k = cost / -hs2[2040]
-    return dict(label='Stack cap %s: %s ($%dB in FY2040)' % (design, label, cost),
-                adjust={'Stack cap ' + design: scaled(hs2, -k)} if cost else {},
-                d3=[('scale', 'HS2', 1 - k)] if cost else [])
+    lab = 'Stack cap %s: %s ($%dB in FY2040)' % (design, label, cost)
+    if not surtax_netting:
+        return dict(label=lab, adjust={'Stack cap ' + design: scaled(hs2, -k)} if cost else {},
+                    d3=[('scale', 'HS2', 1 - k)] if cost else [])
+    steps = sorted((int(y), v) for y, v in surtax_netting['points'].items())
+    pts = lambda y: next((v for y0, v in reversed(steps) if y >= y0), 0.0)   # noqa: E731
+    per = surtax_netting['per_point_2040']
+    p = {y: -k * hs2[y] + per * pts(y) * hs2[y] / hs2[2040] for y in YEARS}
+    return dict(label=lab, adjust={'Stack cap ' + design: p}, d3=[('scale', 'HS2', 1 + decade(p) / decade(hs2))])
+
+
+def opt_g11_tiers(ctx, band_gdp=0.04, tier_gdp=0.065, start=2031):
+    """G11's mark-to-market below the billionaire line (R07-R17 stage 2 batch 6): the $10-50M band (DEC-2026-12-05-13,
+    a project assumption, 0.04% of GDP, range 0.02-0.07%, memo R07-R17-packages part 5) and the $50M-$1B tier
+    (DEC-2026-12-06-14: 0.065% of GDP, range 0.04-0.09%, anchored on Treasury's Billionaire Minimum Income Tax, not an
+    official score; memo R07-R17-stage2-b3-g11 part 2), both net of G11's 15% overlap haircut, from the December 31, 2030
+    deemed realization (tax year 2030), so from FY2031, as shares of GDP. Realization risk: *Moore v. United States*
+    (2024) left the question open; medium-high, as for G11, with G11's deferral-charge fallback. Not netted by the stack
+    cap (opt_stack_cap). Revenue: negative. D3: the top fifth, on the billionaires key (a proxy for the top 1%)."""
+    p = {y: -(band_gdp + tier_gdp) / 100 * ctx.gdp[y] * m.phase(y, start, 1) for y in YEARS}
+    return dict(label="G11's $10-50M band and $50M-$1B tier", adjust={"G11's band and tier": p},
+                d3=[('add', 'G11Tg', 'cost', -decade(p) / 1000, 'billionaires',
+                     "G11 mark-to-market extended to the $10-50M band and the $50M-$1B tier, from FY2031 (DEC-2026-12-05-13, -14)")])
 
 
 def opt_drop_broad_points(ctx):

@@ -45,7 +45,7 @@ class SettlementBooking(unittest.TestCase):
             self.assertAlmostEqual(float(rows[rid]['amount']), amt, delta=0.0006, msg=rid)
         q = next(s for s in json.loads((INPUTS / 'scenarios.json').read_text())['incidence'] if s['id'] == 'Q-G')
         self.assertNotIn('ICB', q['options'])
-        self.assertEqual(set(q['replace'].values()) | {'GXg', 'OUTg', 'DEDg', 'VATg', 'VATRg', 'HXMg', 'H7cm'}, set(SB.D3_ROWS))
+        self.assertEqual(set(q['replace'].values()) | {'GXg', 'OUTg', 'DEDg', 'VATg', 'VATRg', 'HXMg', 'H7cm', 'SURg', 'SUR3g', 'G11Tg'}, set(SB.D3_ROWS))
         # G24 B's rows (DEC-2026-11-28-01): in Q-G, each on its own booked FY2030-39 profile, the rebate on G30's key
         rev = SB.revision_d3(self.der)
         # and the December 1 rows: D3's exemption (S18, HXMg) and the narrow C2 credit (S19, H7cm), each on its own key

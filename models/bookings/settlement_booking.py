@@ -63,10 +63,13 @@ REVISION_D3 = {   # source: (D3 row, side, key, label)
     'DED': ('DEDg', 'cost', 'surtax', 'Limits on itemized deductions beyond C39 (G24 B), from FY2037; the surtax key, a proxy'),
     'VAT': ('VATg', 'cost', 'consumption', 'A broad VAT at 2.88% from FY2035 (G24 B), gross: what households bear'),
     'VATR': ('VATRg', 'benefit', 'vat_rebate', "The VAT's rebate, $150 an adult a point, phased out over $60-80K / $120-160K of AGI (G30)"),
+    # P4's top-end measures (DEC-2026-12-06-01; R07-R17 stage 2 batch 6): the surtax's FY2037-39 years enter the window
+    'SUR': ('SURg', 'cost', 'surtax', 'The AGI surtax, 2 points above $100K/$200K (G24 B), from FY2037 (DEC-2026-12-06-01)'),
+    'SUR3': ('SUR3g', 'cost', 'surtax', 'A third point of the AGI surtax above $100K/$200K, from FY2037 (DEC-2026-12-06-01)'),
 }
 
 
-assert tuple(v[0] for v in REVISION_D3.values()) == ('OUTg', 'DEDg', 'VATg', 'VATRg')   # fiscal_revision.REVISION_D3_ROWS
+assert tuple(v[0] for v in REVISION_D3.values()) == ('OUTg', 'DEDg', 'VATg', 'VATRg', 'SURg', 'SUR3g')   # fiscal_revision.REVISION_D3_ROWS
 
 
 def revision_source(ctx, key):
@@ -381,7 +384,12 @@ def write_rule(rule):
 D3_ROWS = {   # new row id: (Q-H7 row it replaces, or None for a row added beside the package's rows)
     'HCUg': 'HCU', 'HCUwg': 'HCUw', 'HCAg': 'HCA', 'HS2g': 'HS2', 'EDUPg': 'EDUP', 'GXg': None,
     'OUTg': None, 'DEDg': None, 'VATg': None, 'VATRg': None,   # G24 B's sources in FY2030-39 (DEC-2026-11-28-01)
-    'HXMg': None, 'H7cm': None}   # D3's exemption (S18) and the narrow C2 credit (S19), December 1
+    'HXMg': None, 'H7cm': None,   # D3's exemption (S18) and the narrow C2 credit (S19), December 1
+    'SURg': None, 'SUR3g': None, 'G11Tg': None}   # P4's top-end measures (S14, S23, S24; R07-R17 stage 2 batch 6)
+
+
+BATCH6_D3 = {'SURg': 'DEC-2026-12-06-01 (S14 from FY2037)', 'SUR3g': 'DEC-2026-12-06-01 (S23)',
+             'G11Tg': 'DEC-2026-12-05-13 and DEC-2026-12-06-14 (S24)'}
 
 
 def revision_d3(derived):
@@ -459,6 +467,9 @@ def write_d3(derived):
     for rid, (side, amt, key, label, path, src) in rev.items():
         basis = ('stage G step 12, DEC-2026-11-28-01: settlement_booking.py revision_d3(), fiscal_revision.booking()\'s %s '
                  'over FY2030-39%s; scenario Q-G' % (src, ', gross of the income and payroll offset (what households bear)' if rid == 'VATg' else ''))
+        if rid in BATCH6_D3:
+            basis = ('R07-R17 stage 2 batch 6, %s: settlement_booking.py revision_d3(), the item\'s booked path over '
+                     'FY2030-39; scenario Q-G' % BATCH6_D3[rid])
         if rid in NEW_KEYS:
             k, fn, note = NEW_KEYS[rid]
             sh, t1 = fn()
