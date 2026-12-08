@@ -4,10 +4,10 @@ Role: the decisions that govern the project now, one line each, by topic. A new 
 
 ## Goals and tests
 
-- Debt held by the public is under 100% of GDP by FY2056, and the plan aims for under 95% (a 5-point margin, with contingent steps for each sized risk without a backup); 110% by FY2056 is a milestone on the way. `DEC-2026-12-03-01`, `DEC-2026-12-05-11`
+- Debt held by the public is under 100% of GDP by FY2056, and the plan aims for under 95% (a 5-point margin; the reserve trims are the return plan's first backups for sized risks); 110% by FY2056 is a milestone on the way. `DEC-2026-12-03-01`, `DEC-2026-12-05-11`, `DEC-2026-12-08-03`
 - Social Security keeps the 75-year actuarial test, with no dedicated-fund cushions; its surplus counts in the debt path as it works in law, invested in Treasury bonds. `DEC-2026-12-04-01`
 - The take-home headline is A2: the share of workers in the bottom four fifths who come out ahead, employer side counted. The all-workers reading is shown beside it, labeled secondary. `DEC-2026-12-01-05`, `DEC-2026-12-03-06`
-- B3: by FY2035, no more than 10% of working-age households without children in the bottom four fifths lose more than 3% of income, measured on the FY2030-39 average. `DEC-2026-12-01-06`, `DEC-2026-12-04-08`, `DEC-2026-12-04-07`
+- B3: by FY2035, no more than 10% of working-age households without children in the bottom four fifths lose more than 3% of income, in every year or nearly every year. `DEC-2026-12-01-06`, `DEC-2026-12-04-08`, `DEC-2026-12-04-07`, `DEC-2026-12-08-02`
 - F2: every fifth below the top comes out ahead in every year from FY2030. `DEC-2026-12-01-10`
 - Every booked household charge and benefit is counted in the household test and the take-home test. `DEC-2026-12-01-09`
 - A goal change comes to Espen when A2 moves 1 point or more, B3 moves 0.5 point or more, any F2 fifth goes from ahead to behind, the 75-year balance moves 0.1% of payroll or more or changes sign, FY2040 or FY2056 debt moves 0.05 point or more, or any goal line is crossed. `DEC-2026-12-04-36`, `DEC-2026-12-04-06`
@@ -53,10 +53,11 @@ Role: the decisions that govern the project now, one line each, by topic. A new 
 | `DEC-2026-12-03-03` | superseded | `DEC-2026-12-04-01` | Espen withdrew the trust-fund cushion idea; DEC-2026-12-04-01 replaces it in full: no cushion, and Social Security keeps the 75-year test |
 | `DEC-2026-12-03-07` | changed | `DEC-2026-12-04-09` | The payment is about $771B, not $614B, and is redesigned as an opt-in condition with hook (d) |
 | `DEC-2026-12-03-08` | changed | `DEC-2026-12-04-07` | The targets are set, as review triggers, not gates |
-| `DEC-2026-12-04-16` | changed | `DEC-2026-12-08-01` | The long-term care benefit starts in January 2036 with the states' transfer, for now, not January 2035; everyone served by January 2039 and the 75,000 care visa stand |
+| `DEC-2026-12-04-08` | changed | `DEC-2026-12-08-02` | B3 holds in every year or nearly every year, not only on the average |
+| `DEC-2026-12-04-16` | changed | `DEC-2026-12-08-01` | Long-term care starts January 2036, for now, not January 2035 |
 | `DEC-2026-12-04-23` | changed | `DEC-2026-12-05-22` | The clean-heat standard steps to 45% of sales in 2032, not 40%, with the supporting levers; 60% in 2034 stands |
 | `DEC-2026-12-04-42` | changed | `DEC-2026-12-04-46` | Clean power in 2035: plan on 70% with a 75% goal, in place of the energy model's 73% or lower; the standard stays 80% |
 | `DEC-2026-12-05-01` | changed | `DEC-2026-12-05-03` | The line-worker goal is about 45,000 above trend by 2036, not 30,000 |
-| `DEC-2026-12-05-11` | changed | `DEC-2026-12-08-03` | The contingent steps are named as the first items a return plan must consider (the seven reserve trims), not automatic switches; the 95% aim stands |
+| `DEC-2026-12-05-11` | changed | `DEC-2026-12-08-03` | The contingent steps are the reserve trims, as return-plan items, not switches |
 
 When a decision replaces or changes an earlier one, the PR that records it adds a row to `charter/decision-status.csv` and, if the rule above changes, edits `charter/rules-in-force.csv`.
