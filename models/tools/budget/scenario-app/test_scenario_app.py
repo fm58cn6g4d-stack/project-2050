@@ -45,15 +45,15 @@ class TestScenarioApp(unittest.TestCase):
         for i, y in enumerate(A.YB):
             for k in ("revenue", "interest", "deficit", "debt_public"):
                 self.assertAlmostEqual(t[k][i], wfb[y][k + "_bn"], places=2, msg="FY%d %s" % (y, k))
-        self.assertAlmostEqual(100 * t["debt_public"][-1] / t["gdp"][-1], 120.2, places=1)   # 119.8 before batch 5 (the other decided items); 115.6 before batch 4 (the states keep 10%, the holdout states' gap); 115.5 before the restorations' re-estimates (RF-493, RF-496); 116.6 before batch 3b (the child care and long-term care delays); 118.6 before batch 3 (the audit's C3-C5, C7); 113.5 before M1 A (DEC-2026-12-05-15)
+        self.assertAlmostEqual(100 * t["debt_public"][-1] / t["gdp"][-1], 112.7, places=1)   # 120.2 before batch 6 (P4's top-end measures: the surtax from FY2037, its third point, G11's band and tier); 119.8 before batch 5 (the other decided items); 115.6 before batch 4 (the states keep 10%, the holdout states' gap); 115.5 before the restorations' re-estimates (RF-493, RF-496); 116.6 before batch 3b (the child care and long-term care delays); 118.6 before batch 3 (the audit's C3-C5, C7); 113.5 before M1 A (DEC-2026-12-05-15)
 
     def test_what_ifs_reproduce_their_sources(self):
         # PR #571's re-check: joint case 151.0% in FY2056; debt-gap-results.md part 5: +100 bp from FY2035, 136.1%
         js = "var o={};%s.forEach(function(id){var t=Core.totals([], [id]);o[id]=[Core.pct(t,'debt_public',2056),Core.pct(t,'deficit',2040)];});console.log(JSON.stringify(o));"
         o = node(js % json.dumps([c["id"] for c in DATA["whatifs"]]))
         # The what-if adds its fixed increment to the booked path: 151.0 on the path before M1 A (DEC-2026-12-05-15, +5.1 points)
-        self.assertAlmostEqual(o["states"][0], 152.5, places=1)   # 152.1 before batch 5 (the other decided items); unchanged by batch 4: struck, the whole payment is lost whatever share the states keep; 152.0 before the restorations' re-estimates; 153.6 before batch 3b; 156.1 before batch 3
-        self.assertAlmostEqual(o["rates"][0], 143.4, places=1)   # debt-gap-results.md part 5 as regenerated; 143.0 before batch 5; 138.4 before batch 4; 138.3 before the restorations' re-estimates; 139.6 before batch 3b; 141.8 before batch 3; 136.1 before M1 A (DEC-2026-12-05-15)
+        self.assertAlmostEqual(o["states"][0], 145.0, places=1)   # 152.5 before batch 6 (P4's top-end measures); 152.1 before batch 5 (the other decided items); unchanged by batch 4: struck, the whole payment is lost whatever share the states keep; 152.0 before the restorations' re-estimates; 153.6 before batch 3b; 156.1 before batch 3
+        self.assertAlmostEqual(o["rates"][0], 135.0, places=1)   # debt-gap-results.md part 5 as regenerated; 143.4 before batch 6; 143.0 before batch 5; 138.4 before batch 4; 138.3 before the restorations' re-estimates; 139.6 before batch 3b; 141.8 before batch 3; 136.1 before M1 A (DEC-2026-12-05-15)
         for c in DATA["whatifs"]:   # the page and the Python check agree
             self.assertAlmostEqual(o[c["id"]][0], c["check"]["debt_pct_2056"], places=1, msg=c["id"])
         vat = next(c for c in DATA["whatifs"] if c["id"] == "vat")
@@ -254,9 +254,9 @@ console.log(JSON.stringify({same:T.debt_public.every(function(v,i){return Math.a
         # the lead, December 6: Espen's set is 98.6% with row 30 (uncertain) off; the recommended way on is about 94.65%.
         # Since M1 A (DEC-2026-12-05-15) the booked path carries C1 and C2 from the full model (+5.12 points, the quick
         # estimate's +4.6), so the sets start from it: 99.1% and about 95.2%.
-        self.assertAlmostEqual(esp["check"], 97.93, places=1)   # 97.72 before batch 5 (rows 3, 4, 7-12, 15, 16 booked: full model +0.37 points, their quick arguments out of the starting point); 97.65 before the restorations' re-estimates; 97.45 before batch 3b booked the unbooked list's rows 1 and 2 (full model -1.09 points, quick -1.2); 99.1 before batch 3 booked C3, C4, C5 and C7 (full model -2.00 points, quick -0.3)
+        self.assertAlmostEqual(esp["check"], 96.48, places=1)   # 97.93 before batch 6 (P4's top-end measures booked from the full model, their quick arguments out of the starting point; G11's $50M-$1B tier, -14, was never in the set); 97.72 before batch 5 (rows 3, 4, 7-12, 15, 16 booked: full model +0.37 points, their quick arguments out of the starting point); 97.65 before the restorations' re-estimates; 97.45 before batch 3b booked the unbooked list's rows 1 and 2 (full model -1.09 points, quick -1.2); 99.1 before batch 3 booked C3, C4, C5 and C7 (full model -2.00 points, quick -0.3)
         self.assertNotIn("30", esp["trims"])
-        self.assertAlmostEqual(next(s for s in sets if s["id"] == "p4-recommended")["check"], 93.98, places=1)   # 93.77 before batch 5; 93.69 before the restorations' re-estimates; 93.53 before batch 3b; 95.16 before batch 3
+        self.assertAlmostEqual(next(s for s in sets if s["id"] == "p4-recommended")["check"], 92.52, places=1)   # 93.98 before batch 6; 93.77 before batch 5; 93.69 before the restorations' re-estimates; 93.53 before batch 3b; 95.16 before batch 3
         self.assertTrue(next(t for t in DATA["p4"]["trims"] if t["id"] == "30")["uncertain"])
         self.assertIn('id="pkgRow30"', PAGE)
         # a fund line nets: the health-fund row counts less when the fund's rate is not held

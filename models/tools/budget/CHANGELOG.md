@@ -2,6 +2,13 @@
 
 Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"), newest first. Status: current.
 
+## 0.22.0 (2026-12-08)
+
+P4's top-end measures (R07-R17 stage 2, batch 6: `DEC-2026-12-06-01`, `DEC-2026-12-05-13`, `DEC-2026-12-06-14`).
+- **Code:** `fiscal_revision.booking()` books the AGI surtax (S14) from FY2037, not FY2040, and a third point of it from FY2037 (`SUR3`, settlement S23); `packages.py` gains `opt_g11_tiers` (G11's $10-50M band at 0.04% of GDP and $50M-$1B tier at 0.065% from FY2031, settlement S24) and `opt_stack_cap`'s `surtax_netting` (S04 nets the added surtax points where the ceiling binds, about $7.5B a point in FY2040); D3 rows `SURg`, `SUR3g` and `G11Tg`; the joint yield risk (RSK-04) counts S14, S23 and S24 among the pre-2025-law scores.
+- **Inputs:** `settlement.json` S04, S14, S23, S24; `decided-revenue.csv` registers `-06-01`, `-05-13` and `-06-14` as booked (and `-11-26-02`, `-11-26-03`, which `test_decided_revenue.py`'s cut at the attribution now catches).
+- **Results:** the booked plan's FY2040 deficit $2,331.0B (was $2,530.6B); debt held by the public 114.9% of GDP in FY2040 (was 117.7%) and 112.7% in FY2056 (was 120.2%). A results change, so a minor version.
+
 ## 0.21.0 (2026-12-08)
 
 The other decided items (R07-R17 stage 2, batch 5: unbooked rows 3, 4, 7-12, 15, 16 and 19; `DEC-2026-12-05-19` to `-24` and `-28`).

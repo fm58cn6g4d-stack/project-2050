@@ -19,13 +19,13 @@ Role: every risk to the plan in one table, sized against the debt goal, with its
 | --- | --- | ---: | ---: | ---: | --- | --- | --- |
 | RSK-03 | The states' payment into the health plan and long-term care is struck down | +683 | +8.1 | +32.3 | the scenario app | None decided: the general fund pays by default (G27 A); the fallbacks (the base rate, a smaller plan, long-term care back in Medicaid, cuts to other grants) are named in states-payment-recheck.md part 4, and the opt-in redesign (DEC-2026-12-04-09) lowers the chance of a ruling | named only |
 | RSK-07 | Interest rates run one point above CBO's path from FY2035 | +529 | +3.7 | +22.4 | the scenario app | The rate-shock watch: a projection, then a plan to Congress (5-budget-process.md 3.5) | named only |
+| RSK-04 | Revenue yields fall short together: the wage stack at the working elasticity and pre-2025 scores 10% low | +279 | +5.3 | +14.7 | the source's figures | None | none |
 | RSK-13 | Long-term care use runs at Urban's estimate, above the booked cost (DEC-2026-12-05-18) | +330 | +3.8 | +14.5 | the source's figures | A contingent step on G20 B's revenue ladder, named in the financing act and off unless measured debt runs above the checkpoints (DEC-2026-12-05-11, -14); which step is chosen in stage 2 (DEC-2026-12-05-18) | named only |
-| RSK-04 | Revenue yields fall short together: the wage stack at the working elasticity and pre-2025 scores 10% low | +254 | +4.8 | +13.5 | the source's figures | None | none |
 | RSK-01 | Health's budget cap (D2) misses: the national health budget's savings never arrive | +249 | +1.2 | +9.8 | the scenario app | The base rate steps up, by about 1.1 points to cover FY2040 (G13) | in the law |
 | RSK-05 | Employers pass on only half of their health savings as pay | +127 | +1.6 | +6.8 | the scenario app | None | none |
 | RSK-06 | The VAT (S15), its rebate (S16) and its price step (S20, S21) are never enacted | +153 | +1.6 | +6.5 | the scenario app | The base rate rises to about 4.5% (memo G23) | named only |
 | RSK-08 | Defense grows with the economy after FY2036 instead of keeping pace with prices (the decided path, on which what defense buys shrinks about 1% a year: DEC-2026-12-05-17) | +42 | +0.2 | +6.2 | booked lines | A contingent step on G20 B's revenue ladder, named in the financing act and off unless measured debt runs above the checkpoints (DEC-2026-12-05-11, -14); which step is chosen in stage 2 (DEC-2026-12-05-17) | named only |
-| RSK-02 | The wealth tax (HS2) is struck down | +110 | +2.3 | +6.1 | the source's figures | A deferral charge, then a surcharge, then the base rate (G13) | in the law |
+| RSK-02 | The wealth tax (HS2) is struck down | +102 | +2.1 | +5.6 | the source's figures | A deferral charge, then a surcharge, then the base rate (G13) | in the law |
 | RSK-09 | Too few care, health and construction workers in 2029-36 | not sized | not sized | not sized | not sized | Later starts | not yet written |
 | RSK-10 | The plan's own demand for workers and goods pushes up wages and prices in 2029-36 | not sized | not sized | not sized | not sized | A deferral list: starts that can slip a year with the least harm, ranked ahead of time | not yet written |
 | RSK-11 | Fixed-dollar promises lose value, or fixed tax thresholds reach more people than intended | not sized | not sized | not sized | not sized | Index what should be indexed; state the rest | not yet written |
@@ -41,11 +41,11 @@ A risk with no backup is listed under "nowhere: no backup", with where its cost 
 
 | Lands on | Risks | Their FY2056 debt, points, before any backup |
 | --- | --- | --- |
-| base rate | RSK-01 (+9.8), RSK-02 (+6.1), RSK-06 (+6.5) | +22.4 for the sized rows |
+| base rate | RSK-01 (+9.8), RSK-02 (+5.6), RSK-06 (+6.5) | +21.9 for the sized rows |
 | G20 B's revenue ladder | RSK-08 (+6.2), RSK-13 (+14.5) | +20.6 for the sized rows |
 | general fund | RSK-03 (+32.3), RSK-12 (not sized) | +32.3 for the sized rows |
 | later starts | RSK-09 (not sized), RSK-10 (not sized) | not sized |
-| nowhere: no backup | RSK-04 (+13.5), RSK-05 (+6.8; cost falls on general fund, Social Security and A2 at once) | +20.3 for the sized rows |
+| nowhere: no backup | RSK-04 (+14.7), RSK-05 (+6.8; cost falls on general fund, Social Security and A2 at once) | +21.5 for the sized rows |
 | a later Congress | RSK-07 (+22.4) | +22.4 for the sized rows |
 | households or revenue, row by row | RSK-11 (not sized) | not sized |
 
@@ -56,7 +56,7 @@ Rows that share a cause. The sum is the sized rows added up; it leaves out any i
 | Group | The risks | FY2056 debt, points | Not yet sized |
 | --- | --- | ---: | --- |
 | RSK-07, RSK-09, RSK-10, RSK-12 | Interest rates run one point above CBO's path from FY2035<br>Too few care, health and construction workers in 2029-36<br>The plan's own demand for workers and goods pushes up wages and prices in 2029-36<br>The VAT and the carbon fee raise the price level when they start, which raises indexed benefits | +22.4 | RSK-09, RSK-10, RSK-12 |
-| RSK-01, RSK-02 | Health's budget cap (D2) misses: the national health budget's savings never arrive<br>The wealth tax (HS2) is struck down | +15.9 | — |
+| RSK-01, RSK-02 | Health's budget cap (D2) misses: the national health budget's savings never arrive<br>The wealth tax (HS2) is struck down | +15.3 | — |
 
 ## Each risk in full
 
@@ -76,7 +76,7 @@ Rows that share a cause. The sum is the sized rows added up; it leaves out any i
 
 - **Kind:** legal.
 - **What rests on it:** HS2; the health fund; the debt goal.
-- **Size on the whole budget:** +$110B in FY2040; debt +2.3 points in FY2040 and +6.1 points in FY2056 (to about 118.8% of GDP). Source: dossiers/foundations/fair-financing/2-settlement.md part 5, the change: its gap with the risk (104.0, 109.3, 5.2) less the settlement's own gap (−6.0, −26.4, −205.4, part 3) (net of the stack cap; stage G step 7 figures).
+- **Size on the whole budget:** +$102B in FY2040; debt +2.1 points in FY2040 and +5.6 points in FY2056 (to about 118.2% of GDP). Source: re-run on P4's stack in R07-R17 stage 2 batch 6 (DEC-2026-12-04-30): dossiers/foundations/fair-financing/notes/booking-results.md, the gap without HS2 (−201.6, −428.1, −784.0) less the booked gap (−304.0, −551.2, −964.9), net of the stack cap, which from FY2037 also nets the added surtax points (stage G step 7: 110.0, 135.7, 210.6).
 - **For households:** The last step of its backup is the base rate (+0.46 point), which cuts A2's largest item.
 - **Fails together with:** RSK-01.
 - **Early sign:** A federal court ruling on whether the tax must be apportioned among the states.
@@ -99,7 +99,7 @@ Rows that share a cause. The sum is the sized rows added up; it leaves out any i
 
 - **Kind:** revenue yield.
 - **What rests on it:** The settlement's revenue lines; the debt goal.
-- **Size on the whole budget:** +$254B in FY2040; debt +4.8 points in FY2040 and +13.5 points in FY2056 (to about 126.2% of GDP). Source: dossiers/foundations/fair-financing/2-settlement.md part 5, the change: its gap with the risk (248.2, 285.3, 271.0) less the settlement's own gap (−6.0, −26.4, −205.4, part 3) (review F-2; stage G step 7 figures).
+- **Size on the whole budget:** +$279B in FY2040; debt +5.3 points in FY2040 and +14.7 points in FY2056 (to about 127.4% of GDP). Source: re-run on P4's stack in R07-R17 stage 2 batch 6 (DEC-2026-12-04-30): dossiers/foundations/fair-financing/notes/booking-results.md, the joint yield risk's gap (−25.0, −211.2, −451.8) less the booked gap (−304.0, −551.2, −964.9), with the surtax (S14, S23) and G11's band and tier (S24) among the pre-2025-law scores (review F-2; stage G step 7: 254.2, 311.7, 476.4).
 - **For households:** None unless a replacement source is chosen.
 - **Fails together with:** none named.
 - **Early sign:** Receipts by source against the scores, in the Monthly Treasury Statement.

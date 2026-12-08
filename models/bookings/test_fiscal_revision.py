@@ -69,12 +69,13 @@ class Revision(unittest.TestCase):
         # plug is priced without its own price step: S20 and S21 are on the booked 2.88%), and the child care and long-term
         # care delays (batch 3b, DEC-2026-12-04-15, -16, -50) to 4.37%, and the restorations' re-estimates (RF-493, RF-496)
         # to 4.39%, and the states' payment at 90% with the holdout states' gap (batch 4, DEC-2026-12-04-09, -12) to 5.91%, and the other
-        # decided items (batch 5) to 6.04%.
+        # decided items (batch 5) to 6.04%, and G11's band and tier (batch 6, S24, which stays in the plan without G24 B;
+        # the surtax's earlier start and third point leave with G24 B's sources) to 5.11%: 6.04 before R07-R17 stage 2 batch 6.
         # Information only:
         # preserve the decided 2.88% VAT and the unchanged
         # 110% debt goal, reporting its miss.
         bk, pp = D['bk'], D['pp']
-        self.assertEqual(R.plug_rate(bk, D['B']['ph3'], D['G']['B']['goal'], R.BOOKED_MIX, 'VAT', R.VAT_START, pp), 6.04)
+        self.assertEqual(R.plug_rate(bk, D['B']['ph3'], D['G']['B']['goal'], R.BOOKED_MIX, 'VAT', R.VAT_START, pp), 5.11)
         self.assertEqual(R.VAT_RATE, 2.88)
         b = R.booking()
         mix = D['M'][('B', '2')]

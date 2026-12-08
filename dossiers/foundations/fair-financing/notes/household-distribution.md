@@ -10,7 +10,7 @@ Fiscal context first: the booked plan still runs an overall federal deficit of a
 | --- | --- | --- |
 | B3 guardrail (`DEC-2026-12-01-06`; line at 3% since `DEC-2026-12-04-08`) | Working-age households without children in Q1-Q4 losing more than 3% of income, FY2030-39 average (goal: no more than 10% by FY2035; met on the 3% line, R12 priced on the old 2% line) | **8.8%** (goal met; 37.0% lose at all; 15.7% lose more than 2%) |
 | F2 (`DEC-2026-12-01-10`) | Every fifth below the top ahead in every year from FY2030 | **met: the thinnest is Q4 in FY2030 (+$316)** |
-| Each fifth, FY2030-39 average | $ a household a year | Q1 +$15,000, Q2 +$12,762, Q3 +$10,464, Q4 +$4,044, Q5 −$72,268 |
+| Each fifth, FY2030-39 average | $ a household a year | Q1 +$15,000, Q2 +$12,762, Q3 +$10,464, Q4 +$4,044, Q5 −$72,055 |
 
 **Data and denominators.** CPS ASEC 2026 households (survey data, income year 2025), aged to 2029 and grown to the middle of FY2030-39 (FY2034-35) with nominal GDP per household (×1.186). Fifths are D3's: equal numbers of households ranked by size-adjusted expanded cash income. Every figure is per household per year, FY2030-39 average, nominal dollars, unless a table says otherwise. Shares are of the survey's household totals, which under-cover top incomes: they are not shares of national income. Static: no change in work, prices or behaviour beyond D3's conventions.
 
@@ -22,12 +22,12 @@ Each row of the plan goes to one channel. Corporate taxes are split: 25% lowers 
 | --- | --- | --- | --- | --- | --- |
 | Earnings (pay) | +$2,041 | +$3,494 | +$3,856 | +$1,393 | −$6,801 |
 | Capital income | −$88 | −$176 | −$352 | −$703 | −$7,471 |
-| Direct taxes and contributions | −$281 | −$2,298 | −$5,817 | −$9,318 | −$68,225 |
+| Direct taxes and contributions | −$281 | −$2,298 | −$5,817 | −$9,318 | −$68,012 |
 | Cash benefits | +$4,021 | +$4,445 | +$4,676 | +$3,886 | +$2,335 |
 | Health premiums and out-of-pocket costs | +$1,844 | +$3,990 | +$6,966 | +$9,696 | +$11,293 |
 | Consumption taxes and fees | −$1,297 | −$1,935 | −$2,596 | −$3,198 | −$4,252 |
 | Noncash benefits (SNAP) and services in kind | +$8,761 | +$5,241 | +$3,730 | +$2,290 | +$853 |
-| **Net (D3, scenario Q-G)** | **+$15,000** | **+$12,762** | **+$10,464** | **+$4,044** | **−$72,268** |
+| **Net (D3, scenario Q-G)** | **+$15,000** | **+$12,762** | **+$10,464** | **+$4,044** | **−$72,055** |
 
 ### Levels before and after (FY2034-35 dollars a household)
 
@@ -40,11 +40,11 @@ Each row of the plan goes to one channel. Corporate taxes are split: 25% lowers 
 | | after | $15,311 | $55,709 | $108,614 | $180,423 | $421,237 |
 | | change | +14.6% | +6.3% | +3.3% | +0.4% | -3.3% |
 | Disposable cash income | before | $28,016 | $68,103 | $107,228 | $157,593 | $324,481 |
-| | after | $33,708 | $73,569 | $109,592 | $152,851 | $244,319 |
-| | change | +20.3% | +8.0% | +2.2% | -3.0% | -24.7% |
+| | after | $33,708 | $73,569 | $109,592 | $152,851 | $244,532 |
+| | change | +20.3% | +8.0% | +2.2% | -3.0% | -24.6% |
 | Spendable cash (after health costs and consumption taxes) | before | $24,911 | $61,807 | $98,816 | $146,974 | $310,917 |
-| | after | $31,150 | $69,328 | $105,551 | $148,729 | $237,796 |
-| | change | +25.0% | +12.2% | +6.8% | +1.2% | -23.5% |
+| | after | $31,150 | $69,328 | $105,551 | $148,729 | $238,009 |
+| | change | +25.0% | +12.2% | +6.8% | +1.2% | -23.4% |
 | Noncash benefits and services (new, at cost) | change | +$8,761 | +$5,241 | +$3,730 | +$2,290 | +$853 |
 | Persons a household | | 2.08 | 2.39 | 2.51 | 2.52 | 2.52 |
 
@@ -61,7 +61,7 @@ Each row of the plan goes to one channel. Corporate taxes are split: 25% lowers 
 | Disposable cash income | before | 4.1 | 9.9 | 15.6 | 23.0 | 47.3 |
 | | after | 5.5 | 12.0 | 17.8 | 24.9 | 39.8 |
 | Spendable cash (after health costs and consumption taxes) | before | 3.9 | 9.6 | 15.4 | 22.8 | 48.3 |
-| | after | 5.3 | 11.7 | 17.8 | 25.1 | 40.1 |
+| | after | 5.3 | 11.7 | 17.8 | 25.1 | 40.2 |
 
 - **Earnings move little.** The plan's largest pay effect is the single plan's exchange: employer premiums that become pay against the employer contribution that comes out of pay. For the fifths, these nearly offset; for a given worker they do not (see the take-home views).
 - **The gains are in cash benefits, health costs and services; the costs are in direct taxes and contributions.** "Disposable cash" alone counts the new health contribution but not the premiums it replaces, so it understates the middle; "spendable cash" puts both in.
@@ -72,27 +72,27 @@ Each row's fifth amount is spread over the fifth's households in proportion to t
 
 | Kind of household | Scope | Share of households | Average change | Share losing | Losing over 2% of income | Losing over 3% of income |
 | --- | --- | --- | --- | --- | --- | --- |
-| All households | all | 100.0% | −$6,001 | 31.4% | 24.5% | 22.4% |
+| All households | all | 100.0% | −$5,958 | 31.4% | 24.5% | 22.3% |
 | All households | Q1-Q4 | 100.0% | +$10,568 | 14.4% | 5.9% | 3.3% |
-| Working-age, no children (workers without children) | all | 35.8% | −$16,715 | 54.9% | 39.6% | 34.7% |
+| Working-age, no children (workers without children) | all | 35.8% | −$16,660 | 54.9% | 39.6% | 34.7% |
 | Working-age, no children (workers without children) | Q1-Q4 | 32.0% | +$2,881 | 37.0% | 15.7% | 8.8% |
-| Families with children | all | 27.1% | +$676 | 21.6% | 20.0% | 19.6% |
+| Families with children | all | 27.1% | +$732 | 21.6% | 20.0% | 19.6% |
 | Families with children | Q1-Q4 | 27.2% | +$24,093 | 2.6% | 0.6% | 0.3% |
-| Retirees (65+, no pay) | all | 20.4% | +$4,470 | 7.9% | 6.3% | 5.8% |
+| Retirees (65+, no pay) | all | 20.4% | +$4,478 | 7.9% | 6.3% | 5.8% |
 | Retirees (65+, no pay) | Q1-Q4 | 24.0% | +$7,585 | 2.2% | 0.8% | 0.4% |
-| Older households with pay (65+, working) | all | 14.7% | −$7,445 | 29.7% | 25.8% | 24.4% |
+| Older households with pay (65+, working) | all | 14.7% | −$7,395 | 29.7% | 25.8% | 24.4% |
 | Older households with pay (65+, working) | Q1-Q4 | 14.0% | +$11,141 | 7.3% | 2.6% | 1.2% |
-| Renters | all | 33.5% | +$2,923 | 26.4% | 17.8% | 15.2% |
+| Renters | all | 33.5% | +$2,945 | 26.4% | 17.8% | 15.2% |
 | Renters | Q1-Q4 | 36.9% | +$11,638 | 16.5% | 6.8% | 3.8% |
-| Homeowners | all | 65.4% | −$10,755 | 34.2% | 28.2% | 26.2% |
+| Homeowners | all | 65.4% | −$10,701 | 34.2% | 28.2% | 26.2% |
 | Homeowners | Q1-Q4 | 61.9% | +$9,937 | 13.2% | 5.4% | 2.9% |
-| Rural (outside metro areas) | all | 14.2% | +$970 | 22.5% | 16.4% | 14.6% |
+| Rural (outside metro areas) | all | 14.2% | +$996 | 22.5% | 16.4% | 14.6% |
 | Rural (outside metro areas) | Q1-Q4 | 15.4% | +$10,866 | 11.1% | 4.3% | 2.4% |
-| Metro | all | 85.0% | −$7,259 | 33.0% | 26.0% | 23.7% |
+| Metro | all | 85.0% | −$7,213 | 33.0% | 26.0% | 23.7% |
 | Metro | Q1-Q4 | 83.7% | +$10,492 | 15.1% | 6.2% | 3.5% |
-| Employer coverage in the household | all | 56.3% | −$13,068 | 43.2% | 34.9% | 32.2% |
+| Employer coverage in the household | all | 56.3% | −$13,004 | 43.2% | 34.9% | 32.2% |
 | Employer coverage in the household | Q1-Q4 | 49.8% | +$11,523 | 19.8% | 8.2% | 4.6% |
-| Individual-market coverage, no employer coverage | all | 4.0% | +$1,620 | 19.7% | 14.4% | 13.1% |
+| Individual-market coverage, no employer coverage | all | 4.0% | +$1,644 | 19.7% | 14.4% | 13.1% |
 | Individual-market coverage, no employer coverage | Q1-Q4 | 4.4% | +$11,390 | 9.8% | 3.8% | 2.3% |
 
 ### Where it comes from, Q1-Q4 households ($ a year, by channel)
@@ -115,8 +115,8 @@ Each row's fifth amount is spread over the fifth's households in proportion to t
 
 | | Q1 | Q2 | Q3 | Q4 | Q5 |
 | --- | --- | --- | --- | --- | --- |
-| Rural | +$13,681 | +$12,656 | +$10,734 | +$4,444 | −$66,685 |
-| Metro | +$15,312 | +$12,755 | +$10,395 | +$3,967 | −$72,896 |
+| Rural | +$13,681 | +$12,656 | +$10,734 | +$4,444 | −$66,485 |
+| Metro | +$15,312 | +$12,755 | +$10,395 | +$3,967 | −$72,681 |
 
 - **Rural is measured by income mix, not by driving.** Fuel and energy charges are spread by income within a fifth; the CPS has no fuel spending. Even at twice their fifth's average fuel and per-mile charge (part 3 of the reconciliation: $139-$390 a household a year by fifth), a rural household in the bottom four fifths would pay at most a few hundred dollars more a year, small against the averages above, but enough to matter to a low-income household with a long commute.
 
@@ -126,16 +126,16 @@ D3's own year paths (`incidence-phase-in.csv` profiles; every E row and the mini
 
 | Year | Q1 | Q2 | Q3 | Q4 | Q5 |
 | --- | --- | --- | --- | --- | --- |
-| 2030 | +$7,888 | +$4,186 | +$2,491 | +$316 | −$42,315 |
-| 2031 | +$8,340 | +$4,949 | +$3,243 | +$405 | −$50,954 |
-| 2032 | +$9,326 | +$5,929 | +$4,063 | +$726 | −$54,675 |
-| 2033 | +$11,195 | +$8,169 | +$6,157 | +$1,800 | −$61,011 |
-| 2034 | +$13,095 | +$10,577 | +$8,451 | +$2,860 | −$68,826 |
-| 2035 | +$15,315 | +$14,049 | +$12,326 | +$5,483 | −$74,322 |
-| 2036 | +$18,684 | +$17,515 | +$15,069 | +$6,763 | −$78,349 |
-| 2037 | +$20,717 | +$19,457 | +$16,522 | +$6,850 | −$93,597 |
-| 2038 | +$22,074 | +$20,760 | +$17,606 | +$7,341 | −$97,388 |
-| 2039 | +$23,365 | +$22,032 | +$18,716 | +$7,901 | −$101,243 |
+| 2030 | +$7,888 | +$4,186 | +$2,491 | +$316 | −$42,135 |
+| 2031 | +$8,340 | +$4,949 | +$3,243 | +$405 | −$50,768 |
+| 2032 | +$9,326 | +$5,929 | +$4,063 | +$726 | −$54,482 |
+| 2033 | +$11,195 | +$8,169 | +$6,157 | +$1,800 | −$60,810 |
+| 2034 | +$13,095 | +$10,577 | +$8,451 | +$2,860 | −$68,618 |
+| 2035 | +$15,315 | +$14,049 | +$12,326 | +$5,483 | −$74,106 |
+| 2036 | +$18,684 | +$17,515 | +$15,069 | +$6,763 | −$78,125 |
+| 2037 | +$20,717 | +$19,457 | +$16,522 | +$6,850 | −$93,364 |
+| 2038 | +$22,074 | +$20,760 | +$17,606 | +$7,341 | −$97,147 |
+| 2039 | +$23,365 | +$22,032 | +$18,716 | +$7,901 | −$100,992 |
 
 - The fourth fifth's thinnest year is FY2030 (+$316). Every fifth below the top is ahead in every year.
 - After FY2039 the SS-7.01 fallback keeps rising ($79B in FY2040 alone, to a full point of payroll in FY2046), the VAT is fully in, and the AGI surtax starts; D3's window does not see these years. `revision-results.md` part 4 gives D3 in FY2040 and FY2050 for the booked mix without the fallback.

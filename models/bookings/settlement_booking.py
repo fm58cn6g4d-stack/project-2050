@@ -519,6 +519,11 @@ def risk_rows(ctx, d, booked):
     k_stack = 140.0 / -wage[2040]
     old = {y: sum(L(r)[y] for r in ('G1', 'G3', 'G5', 'G6', 'G7', 'G10', 'G11', 'H1a', 'H1b', 'C18', 'C38',
                                      'New indexed income contributions')) for y in YEARS}
+    # RSK-04 re-run on P4's stack (DEC-2026-12-04-30; R07-R17 stage 2 batch 6): the surtax (CBO's December 2024 option,
+    # S14 and its third point S23) and G11's band and tier (S24, anchored on Treasury's FY2025 estimate) are pre-2025-law
+    # scores too
+    p4_top = [k for k in lines if k.startswith(('Settlement S14:', 'Settlement S23:', 'Settlement S24:'))]
+    old = {y: old[y] + sum(L(k)[y] for k in p4_top) for y in YEARS}
     item = {it['option']: p for it, o, p in derive(ctx, d)}
     hs2 = ctx.line('HS2')
     hcu = ctx.line('HCU')

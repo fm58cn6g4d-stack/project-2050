@@ -62,8 +62,8 @@ Without the wealth tax, the loss is HS2 net of the stack cap.
 | Risk | Basis | FY2040 | FY2045 | FY2056 | Base-rate points to cover FY2040 |
 | --- | --- | --- | --- | --- | --- |
 | The wage stack yields at the working elasticity (0.25) | stack note part 3: about $140B in FY2040 (rough, unverified) | -164.0 | -379.4 | -702.0 | +0.00 |
-| Pre-2025-law scores come in 10% low | 1-audit.md item 22 | -199.1 | -424.1 | -775.1 | +0.00 |
-| Joint yield risk: both of the above | review F-2, without the VAT row | -59.1 | -252.3 | -512.2 | +0.00 |
+| Pre-2025-law scores come in 10% low | 1-audit.md item 22 | -165.0 | -383.0 | -714.7 | +0.00 |
+| Joint yield risk: both of the above | review F-2, without the VAT row | -25.0 | -211.2 | -451.8 | +0.00 |
 | The avoidance allowance stays at 20% on the base rate | 1-audit.md item 9: the range is 10-25% | -241.0 | -475.5 | -853.7 | +0.00 |
 | The stack cap at its high end ($55B) | stack note part 4 | -289.0 | -533.1 | -938.4 | +0.00 |
 | C3A, the clean electricity compliance payments, vanish | 1-audit.md item 43 | -263.4 | -502.4 | -893.2 | +0.00 |
@@ -74,10 +74,10 @@ Without the wealth tax, the loss is HS2 net of the stack cap.
 | | Q1 | Q2 | Q3 | Q4 | Q5 | Top 1% |
 | --- | --- | --- | --- | --- | --- | --- |
 | Q-H7 (before the settlement) | +14222 | +12702 | +11757 | +7056 | -60668 | -880848 |
-| **Q-G (booked)** | **+15000** | **+12762** | **+10464** | **+4044** | **-72268** | **-985556** |
+| **Q-G (booked)** | **+15000** | **+12762** | **+10464** | **+4044** | **-72055** | **-981293** |
 
 - Revenue-mix test (top 1% and corporations; health's contributions out), FY2030-39: 59%.
-- By year (Q1 / Q2 / Q3 / Q4 / Q5): FY2033 +11195 / +8169 / +6157 / +1800 / -61011; FY2035 +15315 / +14049 / +12326 / +5483 / -74322; FY2037 +20717 / +19457 / +16522 / +6850 / -93597; FY2039 +23365 / +22032 / +18716 / +7901 / -101243.
+- By year (Q1 / Q2 / Q3 / Q4 / Q5): FY2033 +11195 / +8169 / +6157 / +1800 / -60810; FY2035 +15315 / +14049 / +12326 / +5483 / -74106; FY2037 +20717 / +19457 / +16522 / +6850 / -93364; FY2039 +23365 / +22032 / +18716 / +7901 / -100992.
 
 ## The take-home test with G24 B counted (FY2040)
 
