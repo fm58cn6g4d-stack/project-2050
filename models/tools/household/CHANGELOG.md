@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-household`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.16.0 (2026-12-08)
+
+The B3 guard (R07-R17 stage 2, batch 10; `DEC-2026-12-06-13`): INC-1's upper tier as a new rule, `rules.inc1_upper_tier`, with its parameters in `rules.INC1_UPPER`. A refundable credit for working-age units (no head or spouse 65 or older) with no qualifying child, from tax year 2035: a rate of each worker's pay up to $20,000, phased out over $90,000-130,000 of AGI ($180,000-260,000 joint), in 2026 dollars indexed as the earned income credit's amounts are. A separate tier beside INC-1.01's phase-in. **Booked at a rate of 0**: B3 reads 9.1% on the booked rows, under its 10% line, so the guard sizes to zero (memo `R07-R17-stage2-b10-b3-guard`). The rule is in `RULES` but no key or row uses it yet; a test checks it is zero at the booked rate and its shape when switched on. A new parameter that leaves results unchanged, so a minor version.
+- **Results:** no figure moved. D3 (Q-G, FY2030-39 average), F2 and B3 (9.1%) are unchanged; only the results header (version and code hash) differs.
+
 ## 0.15.0 (2026-12-07)
 
 The child care and long-term care delays (R07-R17 stage 2, batch 3b; `DEC-2026-12-04-15`, `-16`, `-50`): the snapshot ledger and the phase-in shapes follow the care path's new dates. FAM-2's places grow to every child under 3 in 2037-38 (F2's shape), HLT-4's bridge runs a year longer (H4) and HLT-9 starts in 2036 (H9); the E standard's rows follow (LTCs, the states' long-term care payment from 2036, and HLT10, the floor in the plan's rates). No code, key or interface change.
