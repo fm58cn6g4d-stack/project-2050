@@ -140,7 +140,7 @@ class Reproduction(unittest.TestCase):
         row = next(line for line in text.splitlines() if line.startswith('| **Immigration on the general fund, all**'))
         self.assertIn(f'**{window:.1f}**', row)
         self.assertIn(f'**{y2040:.1f}**', row)
-        self.assertEqual((round(window, 1), round(y2040, 1)), (192.0, 32.9))   # 6-cost.md part 1, as booked; (159.2, 24.6) before R07-R17 stage 2 batch 5 (the care streams and the filing window)
+        self.assertEqual((round(window, 1), round(y2040, 1)), (188.7, 32.0))   # 6-cost.md part 1, as booked; (192.0, 32.9) before R07-R17 stage 2 batches 8-9 (the care trims need fewer care workers); (159.2, 24.6) before R07-R17 stage 2 batch 5 (the care streams and the filing window)
 
     def test_committed_results_are_what_the_code_builds(self):
         with open(os.path.join(HERE, 'results.json'), encoding='utf-8') as f:

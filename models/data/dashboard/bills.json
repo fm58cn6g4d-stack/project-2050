@@ -428,11 +428,11 @@
   "rail": "R2",
   "rail_name": "Reconciliation II (FY2030 resolution, summer 2029)",
   "channel": "General fund",
-  "cost_lo": 0.793,
-  "cost_mid": 1.255,
-  "cost_hi": 1.838,
+  "cost_lo": 0.727,
+  "cost_mid": 1.149,
+  "cost_hi": 1.682,
   "own_revenue": 0,
-  "net_mid": 1.255,
+  "net_mid": 1.149,
   "basis": "estimate",
   "basis_note": "Care parts B-D booking (dossiers/care/6bcd-cost.md part 5 item 5; DEC-2026-11-11-03, -04, -06): child care at 90% then 80% (FAM-2.01, 2.08), labor grown with wages, pre-K at 90% then 75% (FAM-2.02), the facilities fund (FAM-2.05), CCDF kept for school-age children (FAM-2.04, M-2), the territories (FAM-2.07, M-1) and early educators' pay to parity in 2034-35 (FAM-2G.01), with places growing to every 3-year-old in 2036-37 and every child under 3 in 2037-38 (DEC-2026-12-04-15), on fiscal years; FY2040 $243B. Range from the path's low and high readings. Was the legacy $0.6T six-year ramp (CRFB). In case mixed the EDU-9B fund carries it (its care component reads this path), so part C is counted once; on the general fund instead is the financing settlement's choice. States' shares are paid directly; a declining state's share (FAM-2.08) is collected by offset on HLT-7.17's instrument and is in the joint-failure risk (review F-1). FAM-2D (option) carries the Bonamici pre-K standards",
   "floor_days": 0,
@@ -445,9 +445,9 @@
   "own_rev_hi": 0,
   "own_rev_channel": "",
   "gf_rule": "all",
-  "gf_lo": 0.793,
-  "gf_mid": 1.255,
-  "gf_hi": 1.838
+  "gf_lo": 0.727,
+  "gf_mid": 1.149,
+  "gf_hi": 1.682
  },
  {
   "id": "FAM-3",

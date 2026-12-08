@@ -8,20 +8,20 @@
 
 ## 1. Headline numbers
 
-Current values from this run: general-fund claims $29.21T; top-end base $22.38T; ten-year gap $6.83T; gap after accepted options +2.32T; accepted revenue $3.21T; envelope borrowing $1.30T; legacy Senate floor days under F 172; legacy assumed floor-day budget 163; DEC ten-year general-fund deficit $2.94T; DEC total debt, 2056 180.2%; baseline debt, 2056 180.2%; incidence scenario Q, fourth quintile +$5.
+Current values from this run: general-fund claims $29.11T; top-end base $22.38T; ten-year gap $6.73T; gap after accepted options +2.22T; accepted revenue $3.21T; envelope borrowing $1.30T; legacy Senate floor days under F 172; legacy assumed floor-day budget 163; DEC ten-year general-fund deficit $2.83T; DEC total debt, 2056 179.1%; baseline debt, 2056 180.2%; incidence scenario Q, fourth quintile +$-45.
 
 | File | Line | Figure | Quoted | This run |
 | --- | --- | --- | --- | --- |
-| legacy/domains/domain-revenue.md | 12 | ten-year gap | gap of **$5.87T** | $6.83T |
-| legacy/domains/domain-revenue.md | 26 | general-fund claims | $11.72T claims | $29.21T |
-| legacy/domains/domain-revenue.md | 302 | incidence scenario Q, fourth quintile | fourth quintile nets about +$1,139 | +$5 |
-| legacy/governing/project-2050-governing-decisions.md | 100 | incidence scenario Q, fourth quintile | fourth quintile nets about +$1,139 | +$5 |
-| legacy/governing/project-2050-governing-decisions.md | 104 | ten-year gap | a $5.87T gap | $6.83T |
+| legacy/domains/domain-revenue.md | 12 | ten-year gap | gap of **$5.87T** | $6.73T |
+| legacy/domains/domain-revenue.md | 26 | general-fund claims | $11.72T claims | $29.11T |
+| legacy/domains/domain-revenue.md | 302 | incidence scenario Q, fourth quintile | fourth quintile nets about +$1,139 | +$-45 |
+| legacy/governing/project-2050-governing-decisions.md | 100 | incidence scenario Q, fourth quintile | fourth quintile nets about +$1,139 | +$-45 |
+| legacy/governing/project-2050-governing-decisions.md | 104 | ten-year gap | a $5.87T gap | $6.73T |
 | legacy/governing/project-2050-governing-decisions.md | 104 | top-end base | against a $5.85T top-end base | $22.38T |
-| legacy/index/revenue-assignment-audit.md | 72 | general-fund claims | $11.72T of claims | $29.21T |
-| legacy/index/revenue-assignment-audit.md | 118 | general-fund claims | $11.72T of claims | $29.21T |
-| legacy/index/revenue-assignment-audit.md | 176 | incidence scenario Q, fourth quintile | fourth quintile at about +$1,139 | +$5 |
-| legacy/index/revenue-assignment-audit.md | 180 | ten-year gap | gap $5.87T | $6.83T |
+| legacy/index/revenue-assignment-audit.md | 72 | general-fund claims | $11.72T of claims | $29.11T |
+| legacy/index/revenue-assignment-audit.md | 118 | general-fund claims | $11.72T of claims | $29.11T |
+| legacy/index/revenue-assignment-audit.md | 176 | incidence scenario Q, fourth quintile | fourth quintile at about +$1,139 | +$-45 |
+| legacy/index/revenue-assignment-audit.md | 180 | ten-year gap | gap $5.87T | $6.73T |
 | legacy/index/revenue-assignment-audit.md | 180 | top-end base | base $5.85T | $22.38T |
 
 In dated passages (an "after X" note or a saved state). Usually history to leave alone, sometimes a state line to refresh or mark as dated:
@@ -29,8 +29,8 @@ In dated passages (an "after X" note or a saved state). Usually history to leave
 | File | Line | Figure | Quoted | This run |
 | --- | --- | --- | --- | --- |
 | legacy/index/revenue-assignment-audit.md | 134 | envelope borrowing | $1.15T of borrowing | $1.30T |
-| legacy/index/revenue-assignment-audit.md | 134 | general-fund claims | claims of $11.10T | $29.21T |
-| legacy/index/revenue-assignment-audit.md | 134 | ten-year gap | gap of $5.12T | $6.83T |
+| legacy/index/revenue-assignment-audit.md | 134 | general-fund claims | claims of $11.10T | $29.11T |
+| legacy/index/revenue-assignment-audit.md | 134 | ten-year gap | gap of $5.12T | $6.73T |
 
 ## 2. IDs
 
@@ -113,7 +113,7 @@ For each ledger row with a cost, the domain file's lines that name the ID are se
 | HLT-10 | 0.168 | legacy/domains/domain-health.md | no dollar figure next to the ID | — | Care parts B-D booking (dossiers/care/6bcd-cost.md part 5 item 3; DEC-2026-11-11-04): HLT-10.01 in the plan's rates from 2036 on part B's three-activity base, net of option 4's delay on new users' hours; FY2040 $54B. The 2030-35 floor in Medicaid ($80B) rides the 2029 reconciliation act and is booked in HLT-4, so no split row is needed. Answers HLT-4's old note that LAB-3's home-care wage floor adds an unscored Medicaid rate cost. Range from the path's low and high readings |
 | HLT-11 | 0.036 | legacy/domains/domain-health.md | no dollar figure next to the ID | — | Care parts B-D booking (dossiers/care/6bcd-cost.md part 5 item 3; DEC-2026-11-11-04): memo 16 C funded in rates, $1-2B a year in 2031-34 and $5-7B from 2035, all federal under memo 8 C; FY2040 $7B |
 | FAM-1E | 0.0135 | legacy/domains/domain-family.md | no dollar figure next to the ID | — | R22 booking (DEC-2026-11-28-03; DEC-2026-12-01-01, memo 8 A): the benefit from R1's February 2029 passage, the old credit prorated for January on the 2029 return (11/12 displaced at filing in FY2030), and the delivery lines from passage. FY2029's $201.4B ($196.2B of monthly benefits, $5.2B of delivery) is fiscal-fy2029.csv's row, outside this window; FY2030's $13.5B is January's undisplaced old credit ($11.0B) and the delivery lines' October-December 2029 and first-year administration ($2.5B). models/bookings/fy2029_cash.py child_flows and child_delivery (February), the $1.85T envelope kept |
-| FAM-2 | 1.255 | legacy/domains/domain-family.md | ledger middle not among the figures given for this ID | 0.9, 0.6, 0.4 | Care parts B-D booking (dossiers/care/6bcd-cost.md part 5 item 5; DEC-2026-11-11-03, -04, -06): child care at 90% then 80% (FAM-2.01, 2.08), labor grown with wages, pre-K at 90% then 75% (FAM-2.02), the facilities fund (FAM-2.05), CCDF kept for school-age children (FAM-2.04, M-2), the territories (FAM-2.07, M-1) and early educators' pay to parity in 2034-35 (FAM-2G.01), with places growing to every 3-year-old in 2036-37 and every child under 3 in 2037-38 (DEC-2026-12-04-15), on fiscal years; FY2040 $243B. Range from the path's low and high readings. Was the legacy $0.6T six-year ramp (CRFB). In case mixed the EDU-9B fund carries it (its care component reads this path), so part C is counted once; on the general fund instead is the financing settlement's choice. States' shares are paid directly; a declining state's share (FAM-2.08) is collected by offset on HLT-7.17's instrument and is in the joint-failure risk (review F-1). FAM-2D (option) carries the Bonamici pre-K standards |
+| FAM-2 | 1.149 | legacy/domains/domain-family.md | ledger middle not among the figures given for this ID | 0.9, 0.6, 0.4 | Care parts B-D booking (dossiers/care/6bcd-cost.md part 5 item 5; DEC-2026-11-11-03, -04, -06): child care at 90% then 80% (FAM-2.01, 2.08), labor grown with wages, pre-K at 90% then 75% (FAM-2.02), the facilities fund (FAM-2.05), CCDF kept for school-age children (FAM-2.04, M-2), the territories (FAM-2.07, M-1) and early educators' pay to parity in 2034-35 (FAM-2G.01), with places growing to every 3-year-old in 2036-37 and every child under 3 in 2037-38 (DEC-2026-12-04-15), on fiscal years; FY2040 $243B. Range from the path's low and high readings. Was the legacy $0.6T six-year ramp (CRFB). In case mixed the EDU-9B fund carries it (its care component reads this path), so part C is counted once; on the general fund instead is the financing settlement's choice. States' shares are paid directly; a declining state's share (FAM-2.08) is collected by offset on HLT-7.17's instrument and is in the joint-failure risk (review F-1). FAM-2D (option) carries the Bonamici pre-K standards |
 | FAM-3 | 0.9 | legacy/domains/domain-family.md | no dollar figure next to the ID | — | CBO $547B (BBB-era design); JCT break-even 0.85%; 0.6% raises ~$0.9T; ceiling 1.10% (Espen, Oct 26) |
 | CLI-2 | 0.9362 | legacy/domains/domain-climate.md | ledger middle not among the figures given for this ID | 1.08, 1.35, 0.38, 1.52 | Fee $1.65-2.10T on the revised D7 path ($25 in 2030, D7's steps to 2032, then $150 by 2037; Espen Oct 26), road fuels exempt, on the decided climate package (index/climate-carbon-model.md); outlay shown is the 80% dividend; the full 20% transition share (~$0.38T) is credited to CLI-5 (ledger-build.py: 0.2 x C1 + C2 + C3), lowering its general-fund residual; none of it is available again for other uses Includes O5 incremental dividend after process waterfall; combustion retains 80/20. |
 | HOU-1 | 0.688 | legacy/domains/domain-housing.md | ledger middle not among the figures given for this ID | 0.733, 0.56, 0.47, 0.4 | Booked provision by provision from dossiers/home/6-cost.md section 1.2 (central; low and high from its ranges less HOU-4D's), as section 5 proposes (housing fix step 7, O-6): one component per line in fiscal-components.csv, the legacy fee allowance folded into HOU-4A, the option D credits (HOU-2D) booked in the title. HOU-4D's stage 2 stays in recovery-adoption.json (housing_extra), a capped program under DEC-2026-11-24-09 (G14 C; settlement.json S11); the duty to house's component (0.003; low 0.001, high 0.005) is removed with it. FY2029's R1 readiness tranche ($0.75B) is outside the window (ASM-WINDOW). No expansion borrowing or pay-for adopted; C21 and C31 unchanged. |

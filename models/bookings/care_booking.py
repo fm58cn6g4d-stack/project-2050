@@ -143,6 +143,11 @@ def moe(P):
 def lines_for(P, i):
     """Each row component's fiscal-year path for reading i (0 low, 1 central, 2 high)."""
     d, x, _ = P.fy_lines(i)
+    # P4 row 12 (R07-R17 stage 2 batch 9): child care and pre-K 10% leaner from FY2034, on every line FAM-2 books, so the
+    # decided and all-in totals carry it too
+    for kind, key in {(k, s) for _, _, srcs, _ in ROWS["FAM-2"] for k, s in srcs}:
+        src = d if kind == "D" else x
+        src[key] = {y: v * (1 - FAM2_LEANER) if y >= FAM2_LEANER_FROM else v for y, v in src[key].items()}
     m = moe(P)
     out = {}
     for owner, comps in ROWS.items():
@@ -156,8 +161,6 @@ def lines_for(P, i):
                     src = (d if kind == "D" else x)[key]
                 for y in FY:
                     s[y] += src.get(y, 0.0)
-            if owner == "FAM-2":   # P4 row 12: child care and pre-K 10% leaner from FY2034, on the whole line
-                s = {y: v * (1 - FAM2_LEANER) if y >= FAM2_LEANER_FROM else v for y, v in s.items()}
             out[(owner, name)] = s
     used = {k for comps in ROWS.values() for _, _, srcs, _ in comps for kind, k in srcs if kind in ("D", "X")}
     missing = (set(d) | set(x)) - used

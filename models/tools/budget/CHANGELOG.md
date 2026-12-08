@@ -2,6 +2,12 @@
 
 Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"), newest first. Status: current.
 
+## 0.23.0 (2026-12-08)
+
+P4's trims (R07-R17 stage 2, batches 7, 8 and 9: `DEC-2026-12-06-02`; the health rate held on path (a), `DEC-2026-12-06-03`, `-15`, `DEC-2026-12-07-03`; the education rate held at 1.65, `-06-04`).
+- **Code:** `recovery-budget/model.py` `education_components()` reads `held_from` (the staffing grants held from FY2033, row 10) and `old_agenda_from` (IDEA and Title I at the agenda's original increase from FY2033, row 9); `ledger-build.py` `MOV31_GF_KEEP` 0.9 (row 34) and `EXACT_ROWS` gains EDU-5 and LAB-9; `settlement_booking.py` pins the health contribution's rate path (`PINNED_PATH`, `pinned_rule()`; `rate_rule(fixed=...)` reports the reserve on it).
+- **Inputs:** `recovery-adoption.json` (AI-4 held out, CAP-7 at five sixths, CAP-7S's surge at $59.8B, LAB-10 at its run rate) and `policy-accounts.csv`'s trim factors to match; `ledger-bills.csv` (NSC-10 and row 8's lines held, SAF-10 to its own sources, EDU-5 at the low end and phased in); the work, care and health bookings rewritten (LAB-9 halved; hospitals 1.10, physicians 1.025; long-term care tiers 20% below the top; FAM-2 10% leaner from FY2034); `assumptions.json` education components.
+
 ## 0.22.0 (2026-12-08)
 
 P4's top-end measures (R07-R17 stage 2, batch 6: `DEC-2026-12-06-01`, `DEC-2026-12-05-13`, `DEC-2026-12-06-14`).

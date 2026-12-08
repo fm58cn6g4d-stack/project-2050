@@ -31,13 +31,13 @@ Role: section 6 of the immigration dossier. It prices the provisions of `4-speci
 | E-Verify operations and error correction (memo 5, part 2 A) | IMM-4.12-4.15 | 0.1 | 0.3 | 0.3 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.5 | **3.8** | **0.5** | 3.0 to 6.5 | 0.3 to 0.7 |
 | The one eligibility table (memo 6, amended for health; IMM-1.15's returnees) | IMM-1.15, 1.20-1.36 | 0.0 | 3.5 | 5.8 | 7.0 | 8.1 | 9.3 | 10.7 | 12.2 | 13.8 | 15.7 | **86.1** | **16.9** | 43.2 to 158.4 | 8.0 to 31.9 |
 | USCIS beyond memos 2 and 4; naturalization fees (memo 7) | IMM-6.01, IMM-5.04 | 1.5 | 1.5 | 1.5 | 1.2 | 1.2 | 0.8 | 0.5 | 0.5 | 0.5 | 0.5 | **9.8** | **0.6** | 5.6 to 17.6 | 0.3 to 1.0 |
-| The care visa at 75,000 and the early-educator stream of 25,000 (`DEC-2026-12-04-16`, `DEC-2026-12-05-23`; batch 5) | IMM-2.09 | 0.0 | 0.4 | 1.0 | 1.6 | 2.3 | 3.1 | 3.9 | 4.8 | 5.9 | 7.0 | **30.0** | **8.3** | 13.0 to 57.0 | 3.7 to 15.7 |
+| The care visa at 75,000 and the early-educator stream of 25,000 (`DEC-2026-12-04-16`, `DEC-2026-12-05-23`; batch 5) | IMM-2.09 | 0.0 | 0.4 | 1.0 | 1.6 | 2.2 | 2.9 | 3.7 | 4.6 | 5.6 | 6.7 | **28.6** | **7.9** | 12.3 to 54.5 | 3.5 to 14.9 |
 | The filing window's load shared, A1-A4 (memo 8, `DEC-2026-12-05-28`; batch 5) | IMM-6.04 | 0.6 | 1.3 | 0.7 | 0.2 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | **2.8** | **0.0** | 2.5 to 5.0 | 0.0 to 0.0 |
 | Wall money redirected (point 7) | IMM-3.07 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | **0.0** | **0.0** | 0.0 to 0.0 | 0.0 to 0.0 |
-| **Spending lines** | | **4.9** | **13.9** | **16.5** | **18.0** | **20.4** | **22.0** | **23.7** | **27.5** | **30.8** | **33.9** | **211.5** | **36.5** | **−20.7 to 487.4** | **0.9 to 75.4** |
+| **Spending lines** | | **4.9** | **13.9** | **16.5** | **17.9** | **20.1** | **21.6** | **23.3** | **26.9** | **30.1** | **33.0** | **208.2** | **35.6** | **−22.2 to 480.9** | **0.5 to 73.6** |
 | *Revenue effect:* income-tax offset on the retained H-1B fee (25%) | IMM-2.07 (IF1) | 0.0 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.5 | **3.7** | **0.5** | 2.3 to 4.5 | 0.3 to 0.5 |
 | *Revenue effect:* E-Verify's on-budget revenue, JCT's convention (part 2) | IMM-4.12 | 0 | −0.1 | −0.8 | −1.6 | −2.5 | −3.4 | −3.5 | −3.6 | −3.8 | −3.9 | **−23.3** | **−4.1** | −34.9 to 0.0 | −6.1 to 0.0 |
-| **Immigration on the general fund, all** | | **4.9** | **14.2** | **16.1** | **16.8** | **18.3** | **19.0** | **20.6** | **24.2** | **27.5** | **30.4** | **192.0** | **32.9** | **−53.3 to 491.9** | **−4.9 to 75.9** |
+| **Immigration on the general fund, all** | | **4.9** | **14.1** | **16.1** | **16.6** | **18.0** | **18.7** | **20.2** | **23.7** | **26.8** | **29.6** | **188.7** | **32.0** | **−54.8 to 485.4** | **−5.3 to 74.1** |
 
 (Rows are rounded; the totals are the tool's unrounded sums.)
 

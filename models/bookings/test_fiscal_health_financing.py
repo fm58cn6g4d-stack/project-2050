@@ -107,7 +107,7 @@ class HealthFinancingBooking(unittest.TestCase):
 
     def test_seam_and_corrections(self):
         f40 = self.b["fy2040"]
-        self.assertAlmostEqual(f40["seam"], -300, delta=5)                        # DEC-2026-11-15-28
+        self.assertAlmostEqual(f40["seam"], -288.6, delta=5)   # -300 before R07-R17 stage 2 batch 8 (hospitals 1.10);                      # DEC-2026-11-15-28
         self.assertAlmostEqual(self.b["totals"]["seam_window"], -1.28, delta=0.005)
         # the rebased model with no correction is health_financing's rebased path (rebuild() reproduces groups())
         sm = HF.seam()
@@ -119,7 +119,7 @@ class HealthFinancingBooking(unittest.TestCase):
 
     def test_design_memos(self):
         f40 = self.b["fy2040"]
-        self.assertAlmostEqual(f40["admin-4pct"], -85.1, delta=1.0)       # D1, DEC-2026-11-15-07
+        self.assertAlmostEqual(f40["admin-4pct"], -82.8, delta=1.0)   # -85.1 before R07-R17 stage 2 batch 8;     # D1, DEC-2026-11-15-07
         self.assertAlmostEqual(f40["drug-prices"], -115.3, delta=2.0)     # D5, DEC-2026-11-15-06
         self.assertAlmostEqual(f40["national-budget"], -249.5, delta=2.0)  # D2, DEC-2026-11-15-08
         d2 = self.b["hlt7_fy"]["national-budget"]
@@ -157,7 +157,7 @@ class HealthFinancingBooking(unittest.TestCase):
         u = self.fin["spec"]
         self.assertEqual((u["R"], u["lo"], u["hi"], u["form"]), (2.25, 1.38, 2.5, "linear"))
         self.assertAlmostEqual(u["S"], 5.96, delta=0.005)
-        self.assertAlmostEqual(o["reassigned"], 515.7, delta=0.5)
+        self.assertAlmostEqual(o["reassigned"], 653.2, delta=0.5)   # 515.7 before R07-R17 stage 2 batches 7-9 (P4's trims)
 
     def test_timing(self):
         """DEC-2026-11-16-01 to -03: the fold-in starts with the January 2035 endpoint; the household contribution steps
@@ -258,7 +258,7 @@ class HealthFinancingBooking(unittest.TestCase):
         calls, need, own = HB.first_call(self.b)
         # DEC-2026-11-15-20's about $516B, plus the status rule priced on the corrected base (about $15B in FY2040)
         # and the states at 90% (R07-R17 stage 2 batch 4, DEC-2026-12-04-09): about $47B more; 532.1 before it
-        self.assertAlmostEqual(calls[2040], 578.7, delta=3)
+        self.assertAlmostEqual(calls[2040], 376.1, delta=3)   # 578.7 before R07-R17 stage 2 batches 7-9 (P4's trims)
         paths = {int(r["year"]): float(r["agenda_gf_primary_bn"]) for r in csv.DictReader(open(BUILD / "recovery-budget-paths.csv"))
                  if r["case"] == "mixed_before_settlement"}   # stage G's settlement (step 7) closes FY2040 on; this is the plan before it
         self.assertAlmostEqual(paths[2040], CR.GAP_BEFORE_REASSIGN + calls[2040] + WORK_BOOKING_FY2040 + CLI1_STEPDOWN_FY2040
