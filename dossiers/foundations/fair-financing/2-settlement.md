@@ -391,11 +391,11 @@ Set by stage 2 batch 11 under `DEC-2026-12-05-14` (memo [R07-R17-stage2-close](m
 | --- | ---: | ---: | ---: | ---: |
 | P4 as booked at the close (the debt account's row #9911) | **110.04** | 106.03 | **100.79** | 95.34 |
 | The debt account's checkpoints (`models/tools/goal_cost.py`, `CHECKPOINTS`) | **110.04** | | **100.79** | |
-| G20 B's path for Congress ([memo G20](memos/G20-debt-path-rule.md)) | 110.0 | 106.0 | 100.8 | 100.0 (the ratchet stops at 100%) |
+| G20 B's path for Congress ([memo G20](memos/G20-debt-path-rule.md)) | 110.0 | 106.0 | 100.8 | 95.3 |
 
-- **One line for the books and the law.** The checkpoints and the path for Congress are the same figures in FY2040 and FY2050, as the decision asks. They replace G23 B's path, which fell to 110% by FY2056 (`DEC-2026-11-25-13`) and was drawn before the goal became under 100% (`DEC-2026-12-03-01`).
+- **One line for the books and the law.** The checkpoints and the path for Congress are the same figures in FY2040 and FY2050, as the decision asks. After FY2050 the path keeps falling with the booked line, below 100% toward 95% (`DEC-2026-12-08-04`): 99.8% in FY2051, 98.9%, 98.0%, 97.1%, 96.2%, and 95.3% in FY2056 (95.34%). It no longer stops at 100%. They replace G23 B's path, which fell to 110% by FY2056 (`DEC-2026-11-25-13`) and was drawn before the goal became under 100% (`DEC-2026-12-03-01`).
 - **What the checkpoints do.** The cost line reports them beside FY2056. While booked debt runs 0.05 point or more above either, a new booking needs Espen's OK by its decision ID, even with an offset named, because an offset that lands later does not bring the path back to the checkpoint. Re-estimates and offsets are reported, not stopped.
-- **What they do not do.** They are not the contingent steps for the risks without a backup (`DEC-2026-12-05-11`): no unbooked ladder step is left to name, and the choice is with Espen (the close memo, part 4).
+- **What they do not do.** They are not the contingent steps for the sized risks without a working backup (`DEC-2026-12-05-11`): no unbooked ladder step is left to name. For those seven risks the reserve trims (`DEC-2026-12-06-05`, about −2.2 points of FY2056 debt on a quick estimate) are named as the first items a President's return plan under G20 B must consider, not an automatic switch (`DEC-2026-12-08-03`; the close memo, part 4).
 
 ## Method and sources
 
