@@ -45,7 +45,11 @@ FY = list(range(2030, 2041))
 LTC_GROW = "out_medicare_net"     # part B grows 5.5% a year (3b); CBO's Medicare category is the nearest, as HLT-7's
 OTHER_GROW = "out_health_other"   # small Medicaid items, staffing and training
 CARE_GROW = "gdp"                 # child care and pre-K track wages after 2040, as FAM-2's legacy profile did
-LEGACY_FAM2_TN = 0.6              # FAM-2's legacy ledger midpoint (DY6 was sized against it)
+# R07-R17 stage 2 batch 9 (DEC-2026-12-06-02, P4 row 12): child care and pre-K 10% leaner from FY2034, a lower federal
+# share or a higher copay line (the mechanism is not yet priced), booked on every FAM-2 part as the memo priced it
+# ($24.3B of $242.8B in FY2040); 0.0 before batch 9
+FAM2_LEANER, FAM2_LEANER_FROM = 0.10, 2034
+LEGACY_FAM2_TN = 0.6             # FAM-2's legacy ledger midpoint (DY6 was sized against it)
 
 
 def _load(name, path):
@@ -152,6 +156,8 @@ def lines_for(P, i):
                     src = (d if kind == "D" else x)[key]
                 for y in FY:
                     s[y] += src.get(y, 0.0)
+            if owner == "FAM-2":   # P4 row 12: child care and pre-K 10% leaner from FY2034, on the whole line
+                s = {y: v * (1 - FAM2_LEANER) if y >= FAM2_LEANER_FROM else v for y, v in s.items()}
             out[(owner, name)] = s
     used = {k for comps in ROWS.values() for _, _, srcs, _ in comps for kind, k in srcs if kind in ("D", "X")}
     missing = (set(d) | set(x)) - used

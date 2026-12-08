@@ -97,6 +97,11 @@ def education_components(m,growth=None,consolidated=False,multiplier=1,post_grow
                 gross=(geometric(pts,y) if y<=2049 else pts[2049]*(1+cg)**(y-2049))*multiplier
             current=c['current_law_bn']*(1+g)**(y-c['base_year'])
             legacy=sum(old[r]['gf'][str(y)]*w for r,w in weights.get(k,{}).items())
+            # R07-R17 stage 2 batch 9 (DEC-2026-12-06-02): P4 row 10, the new staffing grants held until designed from
+            # held_from; row 9, IDEA and Title I held to the agenda's original increase (current law plus the old EDU-1
+            # share) from old_agenda_from. Without the keys the full scope's anchors are booked, as before batch 9.
+            if y>=c.get('held_from',9999): gross=0.0
+            elif y>=c.get('old_agenda_from',9999): gross=current+legacy
             if consolidated and k=='care':
                 extra=A['childcare_current_law_2026_bn']*(1+g)**(y-2026)
                 gross+=extra; current+=extra
