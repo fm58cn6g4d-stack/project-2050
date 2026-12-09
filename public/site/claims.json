@@ -1,0 +1,2940 @@
+{
+ "title": "A day in 2050",
+ "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+ "entries": [
+  {
+   "n": 1,
+   "kind": "claim",
+   "id": "plan-start",
+   "basis": "decision",
+   "figures": [
+    "2029"
+   ],
+   "statement": "The plan begins in January 2029 (DEC-2026-10-29-01)",
+   "sources": [
+    {
+     "path": "dossiers/care/4-specification.md",
+     "line": 9,
+     "passage": "The plan begins in January 2029 (`DEC-2026-10-29-01`)"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "intro"
+   ]
+  },
+  {
+   "n": 2,
+   "kind": "claim",
+   "id": "wage-steps",
+   "basis": "decision",
+   "figures": [
+    "$17.00",
+    "$9.50",
+    "2030",
+    "2035",
+    "January 1"
+   ],
+   "statement": "Minimum wage $9.50 on January 1, 2030 rising in steps to $17.00 on January 1, 2035, then indexed to the median wage, never falls",
+   "sources": [
+    {
+     "path": "dossiers/work/4-specification.md",
+     "line": 56,
+     "passage": "$9.50 an hour on January 1, 2030, then $11.00 (2031), $12.50 (2032), $14.00 (2033), $15.50 (2034) and $17.00 (January 1, 2035), Raise the Wage's schedule"
+    },
+    {
+     "path": "dossiers/work/4-specification.md",
+     "line": 56,
+     "passage": "the floor never falls."
+    },
+    {
+     "path": "dossiers/work/4-specification.md",
+     "line": 57,
+     "passage": "From January 1, 2036 (the year after the last step), the floor rises each January 1 by the percentage growth of the national media"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "jordan-work",
+    "maya-sam-work",
+    "scene-work"
+   ]
+  },
+  {
+   "n": 3,
+   "kind": "claim",
+   "id": "labor-act",
+   "basis": "decision",
+   "figures": [
+    "60",
+    "June 30, 2029"
+   ],
+   "statement": "Labor act needs 60 Senate votes or the rules reform; if signed after June 30, 2029, wage steps move later",
+   "sources": [
+    {
+     "path": "dossiers/work/4-specification.md",
+     "line": 38,
+     "passage": "Regular order: 60 votes, or the Senate rules reform (D2)"
+    },
+    {
+     "path": "dossiers/work/4-specification.md",
+     "line": 56,
+     "passage": "If the act is signed after June 30, 2029, the first step is the first January 1 at least six months after signature and each later step moves with it"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "jordan-work",
+    "maya-sam-work",
+    "scene-work"
+   ]
+  },
+  {
+   "n": 4,
+   "kind": "claim",
+   "id": "hlt-dates",
+   "basis": "decision",
+   "figures": [
+    "2029",
+    "2025",
+    "2031",
+    "$5,000",
+    "2033",
+    "2035",
+    "January 1"
+   ],
+   "statement": "2029: undo 2025 Medicaid/marketplace cuts; Jan 1 2031 uninsured, individual market and children enrolled, Medicare $5,000 yearly out-of-pocket cap; 2033-2035 Medicaid and job-based move in; everyone else by Jan 1 2035; Medicaid and CHIP enrollees move only if their state joins under HLT-7.17 (DEC-2026-12-04-09)",
+   "sources": [
+    {
+     "path": "dossiers/care/4-specification.md",
+     "line": 10,
+     "passage": "The 2029 law creates the single plan (called \"the plan\" below) as an expansion of Medicare. People join it in waves: everyone uninsured or in the individual market and every child in 2031; Medicaid enrollees and employer groups in thirds over 2033-35; everyone else on January 1, 2035."
+    },
+    {
+     "path": "dossiers/care/4-specification.md",
+     "line": 33,
+     "passage": "Repeal the 2025 law's Medicaid eligibility cuts"
+    },
+    {
+     "path": "dossiers/care/4-specification.md",
+     "line": 125,
+     "passage": "A $5,000 yearly out-of-pocket cap in traditional Medicare and hearing and vision coverage from January 1, 2031"
+    },
+    {
+     "path": "dossiers/care/4-specification.md",
+     "line": 51,
+     "passage": "Medicaid and CHIP enrollees, children in wave 1 included, move only if their state has joined under HLT-7.17's election"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "jordan-clinic",
+    "maya-sam-clinic",
+    "carol-dev-clinic",
+    "scene-clinic"
+   ]
+  },
+  {
+   "n": 5,
+   "kind": "claim",
+   "id": "carbon-price",
+   "basis": "decision",
+   "figures": [
+    "2031",
+    "$36",
+    "$150",
+    "2037"
+   ],
+   "statement": "Carbon price on power plants and large emitters first charged January 1, 2031 (DEC-2026-12-02-05) at D7's 2031 price of about $36 a ton, reaching $150 by 2037; dividend paid before price begins",
+   "sources": [
+    {
+     "path": "dossiers/clean-power/5-delivery.md",
+     "line": 72,
+     "passage": "| January 1, 2031 | The price begins (`DEC-2026-12-02-05`), at D7's 2031 price of about $36"
+    },
+    {
+     "path": "dossiers/clean-power/4-specification.md",
+     "line": 40,
+     "passage": "$25 a ton of CO2 in 2030; D7's equal steps to about $46 in 2032; equal steps to $150 in 2037"
+    },
+    {
+     "path": "dossiers/clean-power/4-specification.md",
+     "line": 30,
+     "passage": "The price and the dividend ride the same act, so the first dividend can go out before the price reaches bills (CLI-2A.03)"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "jordan-power",
+    "maya-sam-power",
+    "carol-dev-power",
+    "scene-power"
+   ]
+  },
+  {
+   "n": 6,
+   "kind": "claim",
+   "id": "bills",
+   "basis": "estimate",
+   "figures": [
+    "2040"
+   ],
+   "statement": "Average retail electricity price about a tenth higher than current law by 2040; the bottom two-fifths come out ahead on average nationally on the carbon channel (2035)",
+   "sources": [
+    {
+     "path": "dossiers/clean-power/7-validation.md",
+     "line": 26,
+     "passage": "against 14.3 and 14.7 under current law, about a tenth higher by 2040"
+    },
+    {
+     "path": "dossiers/clean-power/7-validation.md",
+     "line": 58,
+     "passage": "The bottom two-fifths come out ahead on average, nationally"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "jordan-power",
+    "maya-sam-power",
+    "carol-dev-power",
+    "scene-power"
+   ]
+  },
+  {
+   "n": 7,
+   "kind": "claim",
+   "id": "imm-dates",
+   "basis": "decision",
+   "figures": [
+    "2030"
+   ],
+   "statement": "Filing for legal status from late 2030",
+   "sources": [
+    {
+     "path": "dossiers/immigration/4-specification.md",
+     "line": 270,
+     "passage": "Filing opens | No later than 270 days after signature (about October 1, 2030)"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "jordan-immigration",
+    "maya-sam-immigration",
+    "scene-immigration"
+   ]
+  },
+  {
+   "n": 8,
+   "kind": "claim",
+   "id": "awards",
+   "basis": "decision",
+   "figures": [
+    "2030",
+    "250,000",
+    "2033"
+   ],
+   "statement": "A million new rent awards 2030-33, 250,000 a year, mandatory spending, first to people with no home of their own",
+   "sources": [
+    {
+     "path": "dossiers/home/4-specification.md",
+     "line": 318,
+     "passage": "250,000 new awards each year from 2030 to 2033, with continuing help for each household after that, as mandatory spending"
+    },
+    {
+     "path": "dossiers/home/4-specification.md",
+     "line": 153,
+     "passage": "Stage 1, 2030-33 (HOU-4A.01).** People without a home, families with children first among them."
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "jordan-home",
+    "carol-dev-home",
+    "scene-home"
+   ]
+  },
+  {
+   "n": 9,
+   "kind": "claim",
+   "id": "not-reached",
+   "basis": "decision",
+   "figures": [
+    "2030"
+   ],
+   "statement": "Single adults with severe problems who are not homeless, not disabled and not in a family with children have no funded route in the 2030s",
+   "sources": [
+    {
+     "path": "dossiers/home/7-validation.md",
+     "line": 251,
+     "passage": "single adults and other households with severe problems who are not homeless, not disabled and not in a family with children have no funded route in the 2030s"
+    },
+    {
+     "path": "dossiers/home/7-validation.md",
+     "line": 421,
+     "passage": "Single adults, older renters and families just above the line wait indefinitely."
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "jordan-home",
+    "carol-dev-home",
+    "scene-home"
+   ]
+  },
+  {
+   "n": 10,
+   "kind": "claim",
+   "id": "match",
+   "basis": "decision",
+   "figures": [
+    "$25",
+    "$175",
+    "$200",
+    "2032"
+   ],
+   "statement": "INT-5.01: for House and Senate candidates who opt in, in-state gifts up to $200 matched six to one; to qualify a candidate raises a set number of small in-state gifts and accepts a lower contribution limit; a $25 gift brings $175; first matched cycle 2032",
+   "sources": [
+    {
+     "path": "dossiers/foundations/democratic-renewal/4-specification.md",
+     "line": 197,
+     "passage": "each in-state contribution up to $200 is matched six to one"
+    },
+    {
+     "path": "dossiers/foundations/democratic-renewal/4-specification.md",
+     "line": 439,
+     "passage": "| A teacher who gives $25 to a House candidate | The candidate receives $175 more"
+    },
+    {
+     "path": "dossiers/foundations/democratic-renewal/6-cost.md",
+     "line": 109,
+     "passage": "2032 stays the working first cycle"
+    },
+    {
+     "path": "dossiers/foundations/democratic-renewal/4-specification.md",
+     "line": 197,
+     "passage": "For House and Senate candidates who opt in"
+    },
+    {
+     "path": "dossiers/foundations/democratic-renewal/4-specification.md",
+     "line": 197,
+     "passage": "To qualify, a candidate raises a set number of small in-state gifts and accepts a lower contribution limit"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "jordan-democracy",
+    "scene-democracy"
+   ]
+  },
+  {
+   "n": 11,
+   "kind": "claim",
+   "id": "dem-start",
+   "basis": "decision",
+   "figures": [
+    "180",
+    "November 5, 2030",
+    "May 9, 2030",
+    "2029"
+   ],
+   "statement": "Voting floor from the first federal general election at least 180 days after enactment: November 5, 2030 if law by May 9, 2030; the act's working date is 2029 (DEC-2026-12-04-45), giving election offices most of a year",
+   "sources": [
+    {
+     "path": "dossiers/foundations/democratic-renewal/5-delivery.md",
+     "line": 226,
+     "passage": "**November 5, 2030** | First federal general election under the whole floor (D3, confirmed), if the act is law by about May 9, 2030, 180 days before"
+    },
+    {
+     "path": "dossiers/foundations/democratic-renewal/5-delivery.md",
+     "line": 238,
+     "passage": "every rule of the floor applies from the first regularly scheduled federal general election held at least 180 days after enactment"
+    },
+    {
+     "path": "dossiers/foundations/democratic-renewal/4-specification.md",
+     "line": 56,
+     "passage": "Enactment as soon as the votes allow, **in 2029** (working date"
+    },
+    {
+     "path": "dossiers/foundations/democratic-renewal/4-specification.md",
+     "line": 56,
+     "passage": "so election offices have most of a year to build the floor's systems before November 5, 2030"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "jordan-democracy",
+    "carol-dev-democracy",
+    "scene-democracy"
+   ]
+  },
+  {
+   "n": 12,
+   "kind": "claim",
+   "id": "dem-votes",
+   "basis": "design",
+   "figures": [
+    "60"
+   ],
+   "statement": "Most bills need 60 Senate votes or a rules change",
+   "sources": [
+    {
+     "path": "dossiers/foundations/democratic-renewal/4-specification.md",
+     "line": 23,
+     "passage": "Regular order: 60 votes, or the Senate rules reform the plan assumes (legacy D2)"
+    },
+    {
+     "path": "dossiers/foundations/democratic-renewal/7-validation.md",
+     "line": 281,
+     "passage": "the ethics, courts and civil service bills need 60 votes"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "jordan-democracy",
+    "carol-dev-democracy",
+    "scene-democracy"
+   ]
+  },
+  {
+   "n": 13,
+   "kind": "claim",
+   "id": "mov-dates",
+   "basis": "decision",
+   "figures": [
+    "2031",
+    "October 1, 2031"
+   ],
+   "statement": "The 2031 bill (MOV-31), effective October 1, 2031: the bar on collecting location data, three-year deletion; fix-it-first as published reports and a review",
+   "sources": [
+    {
+     "path": "dossiers/agenda/transportation/5-delivery.md",
+     "line": 81,
+     "passage": "the bar on collecting location data, the three-year deletion and the private right of action are in the 2031 bill and apply from October 1, 2031 (sec. 111, MOV-31.11)"
+    },
+    {
+     "path": "dossiers/agenda/transportation/4-specification.md",
+     "line": 22,
+     "passage": "Moving America Act of 2031 (MOV-31) | 60 | effective Oct 1, 2031"
+    },
+    {
+     "path": "dossiers/agenda/transportation/4-specification.md",
+     "line": 96,
+     "passage": "Division B sec. 1106: fix-it-first as published reports and a review"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "jordan-transit",
+    "maya-sam-transit",
+    "scene-transit"
+   ]
+  },
+  {
+   "n": 14,
+   "kind": "output",
+   "id": "deficit-2040",
+   "figure": "3.5%",
+   "statement": "The whole federal deficit in FY2040, % of GDP, the plan as booked (budget model)",
+   "source": {
+    "file": "models/data/whole-federal-budget.csv",
+    "where": {
+     "scenario": "booked_plan",
+     "year": "2040"
+    },
+    "column": "deficit_pct_gdp",
+    "value": "3.5265391790943617"
+   },
+   "used_in": [
+    "jordan-money",
+    "maya-sam-money",
+    "carol-dev-money",
+    "scene-money"
+   ]
+  },
+  {
+   "n": 15,
+   "kind": "claim",
+   "id": "floor-start",
+   "basis": "decision",
+   "figures": [
+    "2029",
+    "2030"
+   ],
+   "statement": "The child benefit (FAM-1) starts on R1's passage in 2029 (DEC-2026-11-28-03); the childless workers' EITC (INC-1) from tax year 2030",
+   "sources": [
+    {
+     "path": "dossiers/secure-floor/4-specification.md",
+     "line": 36,
+     "passage": "Effective immediately upon R1 passage in 2029, paid monthly (FAM-1.07; DEC-2026-11-28-03)"
+    },
+    {
+     "path": "dossiers/secure-floor/4-specification.md",
+     "line": 58,
+     "passage": "For workers without a qualifying child, from tax year 2030"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "maya-sam-floor",
+    "carol-dev-floor",
+    "scene-floor"
+   ]
+  },
+  {
+   "n": 16,
+   "kind": "claim",
+   "id": "onramps",
+   "basis": "decision",
+   "figures": [
+    "2030",
+    "$9,000"
+   ],
+   "statement": "LAB-10.01-10.04: paid on-ramps in the plan's sectors, $100B over FY2030-39; a stipend up to $9,000 a year (2030 dollars, indexed); an offer, never a condition",
+   "sources": [
+    {
+     "path": "dossiers/secure-floor/4-specification.md",
+     "line": 78,
+     "passage": "Sector partnerships of employers, unions and training providers in care, construction and repair, rail and transit, housing production and clean power"
+    },
+    {
+     "path": "dossiers/secure-floor/4-specification.md",
+     "line": 78,
+     "passage": "$100 billion over FY2030-39, mandatory"
+    },
+    {
+     "path": "dossiers/secure-floor/4-specification.md",
+     "line": 79,
+     "passage": "Up to $9,000 a year in 2030 dollars, indexed, paid monthly for the weeks in training"
+    },
+    {
+     "path": "dossiers/secure-floor/4-specification.md",
+     "line": 81,
+     "passage": "No benefit in the plan depends on taking part; declining keeps every benefit"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "maya-sam-floor",
+    "carol-dev-floor",
+    "scene-floor"
+   ]
+  },
+  {
+   "n": 17,
+   "kind": "claim",
+   "id": "child-poverty",
+   "basis": "estimate",
+   "figures": [
+    "9%",
+    "8",
+    "12%",
+    "13.5-14.5%",
+    "2029"
+   ],
+   "statement": "On our estimates child poverty falls to about 9% (8-12%), about a third lower",
+   "sources": [
+    {
+     "path": "dossiers/secure-floor/6-cost.md",
+     "line": 103,
+     "passage": "child SPM poverty under the decided design on the 2029 baseline is **about 9% (range 8-12%)**, against a 2029 baseline of about 13.5-14.5%"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "maya-sam-floor",
+    "carol-dev-floor",
+    "scene-floor"
+   ]
+  },
+  {
+   "n": 18,
+   "kind": "claim",
+   "id": "cc-cap",
+   "basis": "decision",
+   "figures": [
+    "7%"
+   ],
+   "statement": "No family pays more than 7% of income for child care, with no income limit",
+   "sources": [
+    {
+     "path": "dossiers/care/4bcd-specification.md",
+     "line": 71,
+     "passage": "Above that, the family's payment rises on a published sliding scale to at most 7% of income, reached at 150% of state median income"
+    },
+    {
+     "path": "dossiers/care/4bcd-specification.md",
+     "line": 71,
+     "passage": "No upper income limit."
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "maya-sam-childcare",
+    "scene-childcare"
+   ]
+  },
+  {
+   "n": 19,
+   "kind": "claim",
+   "id": "cc-dates",
+   "basis": "decision",
+   "figures": [
+    "85%",
+    "2030-31",
+    "4",
+    "7%",
+    "2032",
+    "3",
+    "2036-37",
+    "2037-38"
+   ],
+   "statement": "Free care at/below 85% SMI and free pre-K for 4s from the 2030-31 school year; 7% cap from July 2032; pre-K for every 3-year-old in 2036-37 and a child care place for every child under 3 whose family wants one in 2037-38 (FAM-2.03, DEC-2026-12-04-15)",
+   "sources": [
+    {
+     "path": "dossiers/care/4bcd-specification.md",
+     "line": 71,
+     "passage": "Free at or below 85% of state (or territory) median income."
+    },
+    {
+     "path": "dossiers/care/4bcd-specification.md",
+     "line": 71,
+     "passage": "In force in two steps: the free tier from the 2030-31 school year, the 7% cap from July 1, 2032 (FAM-2.03)"
+    },
+    {
+     "path": "dossiers/care/4bcd-specification.md",
+     "line": 73,
+     "passage": "2030-31: FAM-2.01's free tier; FAM-2.02 for 4s, and 3s where ready"
+    },
+    {
+     "path": "dossiers/care/4bcd-specification.md",
+     "line": 73,
+     "passage": "2036-37: 3-year-olds everywhere; 2037-38: every child under 3 whose family wants a place is offered one"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "maya-sam-childcare",
+    "scene-childcare"
+   ]
+  },
+  {
+   "n": 20,
+   "kind": "claim",
+   "id": "cc-half",
+   "basis": "estimate",
+   "figures": [],
+   "statement": "About half of families with young children are at or below 85% of state median income (project estimate)",
+   "sources": [
+    {
+     "path": "dossiers/care/7bcd-validation.md",
+     "line": 47,
+     "passage": "free for families at or below 85% of state median income, about half of families with young children (memo 12's judgment)"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "maya-sam-childcare",
+    "scene-childcare"
+   ]
+  },
+  {
+   "n": 21,
+   "kind": "claim",
+   "id": "ltc-bridge",
+   "basis": "decision",
+   "figures": [
+    "2030",
+    "2035",
+    "$10,000"
+   ],
+   "statement": "Bridge from FY2030 to December 31, 2035 (more HCBS money tied to shorter waits; one more year with the transfer, DEC-2026-12-04-50); estate recovery ends and Medicaid savings limit rises to $10,000 for a single person from 2030",
+   "sources": [
+    {
+     "path": "dossiers/care/4bcd-specification.md",
+     "line": 38,
+     "passage": "The bridge: up to 10 more points of federal match for Medicaid home care, FY2030-35"
+    },
+    {
+     "path": "dossiers/care/4bcd-specification.md",
+     "line": 173,
+     "passage": "6 points FY2030, up to 4 more from FY2032, to December 31, 2035"
+    },
+    {
+     "path": "dossiers/care/4bcd-specification.md",
+     "line": 40,
+     "passage": "No estate recovery for correctly paid Medicaid, from January 1, 2030"
+    },
+    {
+     "path": "dossiers/care/4bcd-specification.md",
+     "line": 41,
+     "passage": "$10,000 for an individual and $20,000 for a couple, indexed to prices, for Medicaid long-term care eligibility"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "maya-sam-longterm",
+    "carol-dev-longterm",
+    "scene-longterm"
+   ]
+  },
+  {
+   "n": 22,
+   "kind": "claim",
+   "id": "relatives",
+   "basis": "decision",
+   "figures": [],
+   "statement": "Paying relatives follows each state's current rules; a national evaluation reports (by 2034) before any national decision",
+   "sources": [
+    {
+     "path": "dossiers/care/4bcd-specification.md",
+     "line": 55,
+     "passage": "a person may hire a relative on the terms their state allowed on December 31, 2035"
+    },
+    {
+     "path": "dossiers/care/4bcd-specification.md",
+     "line": 43,
+     "passage": "HHS runs an evaluation of paying spouses and parents of minor children, randomized where states agree, reporting by June 30, 2034 (working date). The national decision point is HLT-9.05"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "maya-sam-longterm",
+    "carol-dev-longterm",
+    "scene-longterm"
+   ]
+  },
+  {
+   "n": 23,
+   "kind": "claim",
+   "id": "ss-act",
+   "basis": "decision",
+   "figures": [
+    "2030",
+    "12.4%",
+    "January 2031"
+   ],
+   "statement": "The Social Security Solvency and Protection Act of 2030: SS-11.01 full benefits on time (the general fund lends any shortfall, repaid with interest); SS-1.01 12.4% on all earnings above the current-law taxable maximum from January 2031, no gap below $250,000 (DEC-2026-11-27-01); minimum benefit (SS-3.01) and caregiver credit (SS-B4.01)",
+   "sources": [
+    {
+     "path": "dossiers/secure-floor/4-specification.md",
+     "line": 19,
+     "passage": "**The Social Security Solvency and Protection Act of 2030**"
+    },
+    {
+     "path": "dossiers/secure-floor/4-specification.md",
+     "line": 113,
+     "passage": "**Full benefits on time if depletion comes first**"
+    },
+    {
+     "path": "dossiers/secure-floor/4-specification.md",
+     "line": 113,
+     "passage": "the general fund lends it the shortfall, so SSA pays full benefits on time; repaid with interest from the act's revenue"
+    },
+    {
+     "path": "dossiers/secure-floor/4-specification.md",
+     "line": 105,
+     "passage": "**12.4% on all earnings above the current-law taxable maximum, with no gap below $250,000**"
+    },
+    {
+     "path": "dossiers/secure-floor/4-specification.md",
+     "line": 105,
+     "passage": "From January 2031; earnings between the taxable maximum"
+    },
+    {
+     "path": "dossiers/secure-floor/4-specification.md",
+     "line": 108,
+     "passage": "**A minimum benefit at 125% of poverty for 30-year workers**"
+    },
+    {
+     "path": "dossiers/secure-floor/4-specification.md",
+     "line": 110,
+     "passage": "**A caregiver earnings credit**"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "carol-dev-floor",
+    "scene-floor"
+   ]
+  },
+  {
+   "n": 24,
+   "kind": "claim",
+   "id": "afa-amounts",
+   "basis": "decision",
+   "figures": [
+    "$300",
+    "6",
+    "17",
+    "$360",
+    "2025"
+   ],
+   "statement": "Child benefit: $300 a month per child aged 6 to 17, $360 under 6, in 2025 dollars, indexed to prices",
+   "sources": [
+    {
+     "path": "dossiers/secure-floor/4-specification.md",
+     "line": 36,
+     "passage": "$300 a month at ages 6 to 17 and $360 under 6 (120%), with $2,400 in a newborn's first month (800%), in 2025 dollars, indexed to prices from 2024"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-floor"
+   ]
+  },
+  {
+   "n": 25,
+   "kind": "claim",
+   "id": "afa-phaseout",
+   "basis": "decision",
+   "figures": [
+    "$150,000",
+    "$112,500"
+   ],
+   "statement": "Full benefit for couples below about $150,000 ($112,500 single parents), phasing out gradually above",
+   "sources": [
+    {
+     "path": "dossiers/secure-floor/4-specification.md",
+     "line": 37,
+     "passage": "The extra amount falls by 5% of modified AGI above $150,000 for joint returns and $112,500 for others"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-floor"
+   ]
+  },
+  {
+   "n": 26,
+   "kind": "claim",
+   "id": "leave",
+   "basis": "decision",
+   "figures": [
+    "85%"
+   ],
+   "statement": "Paid leave: twelve weeks, run by Social Security, paying 85% of the first band of wages, job protection",
+   "sources": [
+    {
+     "path": "dossiers/secure-floor/4-specification.md",
+     "line": 90,
+     "passage": "Up to twelve weeks a year (twelve times the worker's usual weekly hours) for a new child, a family member's serious health condition or one's own"
+    },
+    {
+     "path": "dossiers/secure-floor/4-specification.md",
+     "line": 91,
+     "passage": "85% of average monthly earnings up to the first band, 69% up to the second and 50% up to the third"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-floor"
+   ]
+  },
+  {
+   "n": 27,
+   "kind": "claim",
+   "id": "leave-start",
+   "basis": "decision",
+   "figures": [
+    "2031",
+    "2030",
+    "2032"
+   ],
+   "statement": "Paid leave contributions from 2030; benefits from January 2031 for birth and bonding, from January 2032 for family care and one's own illness (DEC-2026-12-05-19)",
+   "sources": [
+    {
+     "path": "dossiers/secure-floor/4-specification.md",
+     "line": 222,
+     "passage": "12 weeks; 85/69/50 bands; 0.6% to 1.10%; contributions 2030, benefits 2031; job back after 90 days"
+    },
+    {
+     "path": "dossiers/secure-floor/6-cost.md",
+     "line": 143,
+     "passage": "Benefits keep their January 2031 start: birth and bonding leave first, family care and one's own illness from January 2032"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-floor"
+   ]
+  },
+  {
+   "n": 28,
+   "kind": "claim",
+   "id": "leave-job",
+   "basis": "decision",
+   "figures": [
+    "90"
+   ],
+   "statement": "FAM-3.07: an employer must restore a worker who took the benefit, after 90 days on the job, in the 2030 act",
+   "sources": [
+    {
+     "path": "dossiers/secure-floor/4-specification.md",
+     "line": 96,
+     "passage": "An employer must restore a worker who took the benefit, after 90 days on the job, to the same or an equivalent position"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-floor"
+   ]
+  },
+  {
+   "n": 29,
+   "kind": "claim",
+   "id": "eitc",
+   "basis": "decision",
+   "figures": [
+    "2030",
+    "2021",
+    "$1,502"
+   ],
+   "statement": "INC-1.01: the 2021 childless earned income credit made permanent from tax year 2030, maximum $1,502 indexed from 2021",
+   "sources": [
+    {
+     "path": "dossiers/secure-floor/4-specification.md",
+     "line": 58,
+     "passage": "For workers without a qualifying child, from tax year 2030: the 2021 maximum of $1,502"
+    },
+    {
+     "path": "dossiers/secure-floor/4-specification.md",
+     "line": 58,
+     "passage": "all indexed to prices from 2021"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-floor"
+   ]
+  },
+  {
+   "n": 30,
+   "kind": "claim",
+   "id": "floor-other",
+   "basis": "decision",
+   "figures": [
+    "2025"
+   ],
+   "statement": "Food help (SNAP) cut by the 2025 law is restored",
+   "sources": [
+    {
+     "path": "dossiers/secure-floor/4-specification.md",
+     "line": 60,
+     "passage": "**SNAP: the 2025 law's cuts repealed**"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-floor"
+   ]
+  },
+  {
+   "n": 31,
+   "kind": "claim",
+   "id": "floor-cost",
+   "basis": "estimate",
+   "figures": [
+    "$1.85 trillion",
+    "2030-39",
+    "$298 billion",
+    "2040"
+   ],
+   "statement": "Child benefit about $1.85T over FY2030-39; the whole floor about $298B in FY2040, all-in on the general fund with INC-4 rescoped (project estimate)",
+   "sources": [
+    {
+     "path": "dossiers/secure-floor/6-cost.md",
+     "line": 61,
+     "passage": "about **$1.85 trillion over FY2030-39 (range $1.65-2.05 trillion) and $209 billion in FY2040**"
+    },
+    {
+     "path": "dossiers/secure-floor/6-cost.md",
+     "line": 82,
+     "passage": "about **$2.59 trillion over FY2030-39 and $298 billion in FY2040** with INC-2.02 and INC-4 rescoped"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-floor"
+   ]
+  },
+  {
+   "n": 32,
+   "kind": "claim",
+   "id": "leave-cost",
+   "basis": "estimate",
+   "figures": [
+    "$60,000",
+    "$180"
+   ],
+   "statement": "A worker earning $60,000 pays $180 a year to start for paid leave",
+   "sources": [
+    {
+     "path": "dossiers/secure-floor/7-validation.md",
+     "line": 75,
+     "passage": "$180 a year at $60,000 at the start [EV-SEC-676]"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-floor"
+   ]
+  },
+  {
+   "n": 33,
+   "kind": "claim",
+   "id": "afa-top",
+   "basis": "estimate",
+   "figures": [
+    "$210,000"
+   ],
+   "statement": "Couples above about $210,000 get somewhat less than today's credit",
+   "sources": [
+    {
+     "path": "dossiers/secure-floor/4-specification.md",
+     "line": 37,
+     "passage": "about 8.8 million children in about 5.4 million families, all above about $210,000 (couples) or $165,000 (others) in 2030, get less than the 2029 law's $2,200 indexed credit would pay them"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-floor"
+   ]
+  },
+  {
+   "n": 34,
+   "kind": "claim",
+   "id": "work-effect",
+   "basis": "research",
+   "figures": [
+    "2021"
+   ],
+   "statement": "Studies of the 2021 monthly CTC payments found little or no effect on work; others expecting some work reduction still find poverty falls",
+   "sources": [
+    {
+     "path": "dossiers/secure-floor/7-validation.md",
+     "line": 69,
+     "passage": "Studies of the 2021 payments find no employment effect (Ananat and others) [EV-SEC-212]; simulations predict 367,000 to 1.5 million parents leaving work (Bastian; Corinth and others) [EV-SEC-219] [EV-SEC-218]. Even the largest leaves child poverty about a fifth lower."
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-floor"
+   ]
+  },
+  {
+   "n": 35,
+   "kind": "claim",
+   "id": "ss-funds",
+   "basis": "decision",
+   "figures": [],
+   "statement": "G29 A (DEC-2026-11-26-03): no law in the plan diverts Social Security payroll tax away from the trust funds",
+   "sources": [
+    {
+     "path": "dossiers/foundations/fair-financing/2-settlement.md",
+     "line": 302,
+     "passage": "no law in the plan diverts Social Security payroll tax away from the trust funds"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-floor"
+   ]
+  },
+  {
+   "n": 36,
+   "kind": "claim",
+   "id": "cc-free",
+   "basis": "decision",
+   "figures": [
+    "85%"
+   ],
+   "statement": "Child care free for families at or below 85% of state median income",
+   "sources": [
+    {
+     "path": "dossiers/care/4bcd-specification.md",
+     "line": 71,
+     "passage": "Free at or below 85% of state (or territory) median income."
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-childcare"
+   ]
+  },
+  {
+   "n": 37,
+   "kind": "claim",
+   "id": "prek",
+   "basis": "decision",
+   "figures": [
+    "3",
+    "4"
+   ],
+   "statement": "Free pre-K for 3- and 4-year-olds, in all settings",
+   "sources": [
+    {
+     "path": "dossiers/care/4bcd-specification.md",
+     "line": 72,
+     "passage": "Free school-day pre-K for 3- and 4-year-olds, in every setting, at one rate"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-childcare"
+   ]
+  },
+  {
+   "n": 38,
+   "kind": "claim",
+   "id": "care-wage",
+   "basis": "decision",
+   "figures": [
+    "$20",
+    "2026",
+    "2030",
+    "2030-31"
+   ],
+   "statement": "$20/hour floor in 2026 dollars, rising with wages: home care and nursing home workers paid by Medicaid from January 2030 (by the plan from January 2036); child care and pre-K staff from the 2030-31 school year",
+   "sources": [
+    {
+     "path": "dossiers/care/4bcd-specification.md",
+     "line": 93,
+     "passage": "Every worker giving home care or nursing home care paid by Medicaid (from January 1, 2030) or by the plan (from January 1, 2036) is paid at least $20 an hour in 2026 dollars"
+    },
+    {
+     "path": "dossiers/care/4bcd-specification.md",
+     "line": 105,
+     "passage": "From the 2030-31 school year every child care and pre-K staff member paid from FAM-2 is paid at least HLT-10.01's floor."
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-childcare",
+    "scene-longterm"
+   ]
+  },
+  {
+   "n": 39,
+   "kind": "claim",
+   "id": "cc-parity",
+   "basis": "decision",
+   "figures": [
+    "2034-35"
+   ],
+   "statement": "Early educators reach pay parity with elementary teachers by the 2034-35 school year (working date; pulled forward from 2036-37, DEC-2026-12-04-15)",
+   "sources": [
+    {
+     "path": "dossiers/care/5bcd-delivery.md",
+     "line": 62,
+     "passage": "2034-35 school year | Early educators at parity with elementary teachers (pulled forward from 2036-37"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-childcare"
+   ]
+  },
+  {
+   "n": 40,
+   "kind": "claim",
+   "id": "care-cost",
+   "basis": "estimate",
+   "figures": [
+    "$750 billion",
+    "2040",
+    "1.4%"
+   ],
+   "statement": "Care parts B-D federal cost about $750 billion in FY2040 as booked, 1.4% of GDP (project estimate; $729 billion for the decided pieces before corrections)",
+   "sources": [
+    {
+     "path": "dossiers/care/6bcd-cost.md",
+     "line": 165,
+     "passage": "| Parts B-D, federal cost (the rows above) | **$750.0 billion** (1.4% of GDP) |"
+    },
+    {
+     "path": "dossiers/care/4bcd-specification.md",
+     "line": 183,
+     "passage": "About $3.54 trillion over FY2030-39 and $729 billion in FY2040 (decided pieces)"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-childcare",
+    "scene-longterm"
+   ]
+  },
+  {
+   "n": 41,
+   "kind": "claim",
+   "id": "school-age",
+   "basis": "decision",
+   "figures": [
+    "5",
+    "12"
+   ],
+   "statement": "Children 5 to 12 keep today's child care block grant (CCDBG); school-age care not made free",
+   "sources": [
+    {
+     "path": "dossiers/care/4bcd-specification.md",
+     "line": 74,
+     "passage": "**School-age children keep the block grant:** CCDF continues as a block grant for children aged 5 to 12"
+    },
+    {
+     "path": "dossiers/care/4bcd-specification.md",
+     "line": 74,
+     "passage": "Whether to expand school-age care is left open"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-childcare"
+   ]
+  },
+  {
+   "n": 42,
+   "kind": "claim",
+   "id": "hlt-benefits",
+   "basis": "decision",
+   "figures": [],
+   "statement": "HLT-7.05: comprehensive benefits, including mental health and addiction treatment",
+   "sources": [
+    {
+     "path": "dossiers/care/4-specification.md",
+     "line": 59,
+     "passage": "mental health and addiction treatment, maternity and newborn care"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-clinic"
+   ]
+  },
+  {
+   "n": 43,
+   "kind": "claim",
+   "id": "copay-cap",
+   "basis": "decision",
+   "figures": [
+    "$1,000"
+   ],
+   "statement": "Copays above twice the poverty line capped at about $1,000 a year (working figure)",
+   "sources": [
+    {
+     "path": "dossiers/care/7bcd-validation.md",
+     "line": 67,
+     "passage": "the plan's copays only above 200% of poverty, capped at $1,000 a year (HLT-7.06)"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-clinic"
+   ]
+  },
+  {
+   "n": 44,
+   "kind": "claim",
+   "id": "hospital-rates",
+   "basis": "research",
+   "figures": [
+    "1.15",
+    "254%",
+    "2022"
+   ],
+   "statement": "Hospitals paid about 1.15 times Medicare after a glide; employer plans pay 254% of Medicare (RAND)",
+   "sources": [
+    {
+     "path": "dossiers/care/4-specification.md",
+     "line": 74,
+     "passage": "Hospital rates on a five-year glide path to about 1.15 times Medicare"
+    },
+    {
+     "path": "dossiers/care/1-problem.md",
+     "line": 50,
+     "passage": "Employers and private insurers paid on average 254% of what Medicare would have paid for the same hospital services in 2022 [EV-CAR-131] (RAND)"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-clinic"
+   ]
+  },
+  {
+   "n": 45,
+   "kind": "claim",
+   "id": "medicare-end",
+   "basis": "decision",
+   "figures": [
+    "January 1, 2035"
+   ],
+   "statement": "HLT-7.25: today's Medicare moves into the plan at the endpoint; Parts A, B, D, Advantage and Medigap end for covered services on January 1, 2035, and Part B and D premiums end",
+   "sources": [
+    {
+     "path": "dossiers/care/4-specification.md",
+     "line": 106,
+     "passage": "Parts A, B and D, Advantage and Medigap end for covered services on January 1, 2035"
+    },
+    {
+     "path": "dossiers/care/4-specification.md",
+     "line": 106,
+     "passage": "Part B and D premiums end then"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-clinic"
+   ]
+  },
+  {
+   "n": 46,
+   "kind": "claim",
+   "id": "hlt-national",
+   "basis": "estimate",
+   "figures": [
+    "$491 billion",
+    "$1.55 trillion"
+   ],
+   "statement": "National health spending about $491B a year lower than current law at full scale; households stop paying about $1.55T of premiums and out-of-pocket costs, net of copays",
+   "sources": [
+    {
+     "path": "dossiers/care/6-cost.md",
+     "line": 29,
+     "passage": "National health spending: about $491 billion lower than current law."
+    },
+    {
+     "path": "dossiers/care/6-cost.md",
+     "line": 30,
+     "passage": "Households stop paying about $1.55 trillion of premiums and out-of-pocket costs, net of the plan's copays"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-clinic"
+   ]
+  },
+  {
+   "n": 47,
+   "kind": "claim",
+   "id": "hc-rate",
+   "basis": "decision",
+   "figures": [
+    "3.80%",
+    "2035",
+    "138%",
+    "250%"
+   ],
+   "statement": "Health contribution base rate 3.80% of AGI from the January 2035 endpoint; nothing at or below 138% of poverty, phasing up to full rate at 250%",
+   "sources": [
+    {
+     "path": "dossiers/foundations/fair-financing/2-settlement.md",
+     "line": 275,
+     "passage": "From the January 2035 endpoint the base rate is 3.80% of AGI, with the exemption as decided (nothing at or below 138% of poverty, phasing up to the full rate at 250%)"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-clinic",
+    "scene-money"
+   ]
+  },
+  {
+   "n": 48,
+   "kind": "claim",
+   "id": "hc-rule",
+   "basis": "decision",
+   "figures": [],
+   "statement": "G27 A (DEC-2026-11-25-31) with G27.1a (DEC-2026-11-26-01): the health contribution's rate steps a quarter point at most once a year when the fund's reserve leaves its band",
+   "sources": [
+    {
+     "path": "dossiers/foundations/fair-financing/2-settlement.md",
+     "line": 296,
+     "passage": "The rate steps a quarter point at most once a year when the reserve leaves the 15-25% band."
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-clinic"
+   ]
+  },
+  {
+   "n": 49,
+   "kind": "claim",
+   "id": "health-fund",
+   "basis": "decision",
+   "figures": [],
+   "statement": "DEC-2026-11-25-12 (G26-G28, -30 to -32): the health contribution replaces the Medicare HI payroll tax and behaves like it, a trust fund; it pays only the health system's expenses; the general fund covers the fund's shortfall (HLT-7.22)",
+   "sources": [
+    {
+     "path": "dossiers/foundations/fair-financing/8-health-trust-fund.md",
+     "line": 5,
+     "passage": "The health contribution may only be used to pay for the health system's expenses."
+    },
+    {
+     "path": "dossiers/foundations/fair-financing/8-health-trust-fund.md",
+     "line": 5,
+     "passage": "It is the replacement for the Medicare HI payroll tax and it should behave like it (essentially a trust fund)"
+    },
+    {
+     "path": "dossiers/foundations/fair-financing/8-health-trust-fund.md",
+     "line": 16,
+     "passage": "and the general fund covers any shortfall"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-clinic",
+    "scene-money"
+   ]
+  },
+  {
+   "n": 50,
+   "kind": "claim",
+   "id": "d3",
+   "basis": "estimate",
+   "figures": [
+    "2030-39",
+    "$4,609",
+    "2040",
+    "2050"
+   ],
+   "statement": "D3: every fifth below the top comes out ahead, FY2030-39 average, with G24 B booked (the fourth fifth by $4,609 a household a year), and in FY2040 and FY2050 in every G24 mix",
+   "sources": [
+    {
+     "path": "dossiers/foundations/fair-financing/2-settlement.md",
+     "line": 380,
+     "passage": "**Q4 +4,609**"
+    },
+    {
+     "path": "dossiers/foundations/fair-financing/2-settlement.md",
+     "line": 380,
+     "passage": "Every fifth below the top stays ahead. The new rows"
+    },
+    {
+     "path": "dossiers/foundations/fair-financing/7-batch3-revision.md",
+     "line": 81,
+     "passage": "**D3 holds in every mix:** every fifth below the top stays ahead in FY2040 and FY2050"
+    },
+    {
+     "path": "dossiers/foundations/fair-financing/2-settlement.md",
+     "line": 380,
+     "passage": "(scenario Q-G, FY2030-39 average, $ a household a year; the VAT reaches FY2035-39"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-clinic"
+   ]
+  },
+  {
+   "n": 51,
+   "kind": "claim",
+   "id": "ltc",
+   "basis": "decision",
+   "figures": [
+    "2036",
+    "2036-38",
+    "2039"
+   ],
+   "statement": "From January 2036 (DEC-2026-12-04-50, DEC-2026-12-08-01, 'for now') long-term care (home care and the care part of nursing home care) is in the single plan for anyone needing help with three ADLs or the equivalent; no asset test, no estate recovery; new users phased in over 2036-38, heaviest needs first; everyone meeting the line served by January 2039",
+   "sources": [
+    {
+     "path": "dossiers/care/4bcd-specification.md",
+     "line": 51,
+     "passage": "Every person entitled to the plan (HLT-7.01) who needs help with **three or more of six daily activities**"
+    },
+    {
+     "path": "dossiers/care/4bcd-specification.md",
+     "line": 58,
+     "passage": "From January 1, 2036 the plan pays nursing homes and intermediate care facilities for people with intellectual disabilities for nursing, personal care, therapy and supervision, for every resident meeting HLT-9.01's test (or HLT-9.02's), with no asset test."
+    },
+    {
+     "path": "dossiers/care/4bcd-specification.md",
+     "line": 51,
+     "passage": "No income or asset test; no estate recovery"
+    },
+    {
+     "path": "dossiers/care/4bcd-specification.md",
+     "line": 57,
+     "passage": "New users phased in over 2036-38, heaviest needs first"
+    },
+    {
+     "path": "dossiers/care/4bcd-specification.md",
+     "line": 57,
+     "passage": "everyone served by January 1, 2039"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-longterm"
+   ]
+  },
+  {
+   "n": 52,
+   "kind": "claim",
+   "id": "states-ltc",
+   "basis": "decision",
+   "figures": [
+    "90%"
+   ],
+   "statement": "HLT-9.09 (DEC-2026-12-04-09): a state that joins in health's one election pays 90% of its current long-term care spending; a state that has not joined keeps long-term care for its Medicaid population in Medicaid until it joins, and owes nothing for it",
+   "sources": [
+    {
+     "path": "dossiers/care/4bcd-specification.md",
+     "line": 59,
+     "passage": "States that join pay 90% of current long-term care spending, in health's one election"
+    },
+    {
+     "path": "dossiers/care/4bcd-specification.md",
+     "line": 59,
+     "passage": "keeps long-term care for its Medicaid population in its Medicaid program, with its existing federal match, until it joins"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-longterm"
+   ]
+  },
+  {
+   "n": 53,
+   "kind": "claim",
+   "id": "card-check",
+   "basis": "decision",
+   "figures": [
+    "20",
+    "10"
+   ],
+   "statement": "Card check certification; election within 20 days if the union asks; bargaining within 10 days",
+   "sources": [
+    {
+     "path": "dossiers/work/4-specification.md",
+     "line": 87,
+     "passage": "when a union shows the Board valid authorization cards signed by a majority of the employees in an appropriate unit, the Board certifies it as the bargaining representative without an election"
+    },
+    {
+     "path": "dossiers/work/4-specification.md",
+     "line": 88,
+     "passage": "the Board holds it within 20 days of the petition unless the union agrees to a later date"
+    },
+    {
+     "path": "dossiers/work/4-specification.md",
+     "line": 91,
+     "passage": "bargaining begins within 10 days of a written request"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-work"
+   ]
+  },
+  {
+   "n": 54,
+   "kind": "claim",
+   "id": "penalties",
+   "basis": "decision",
+   "figures": [
+    "$50,000"
+   ],
+   "statement": "Civil penalties up to $50,000 per violation, in federal court",
+   "sources": [
+    {
+     "path": "dossiers/work/4-specification.md",
+     "line": 96,
+     "passage": "An employer that commits an unfair labor practice is liable for a civil penalty of up to $50,000 per violation"
+    },
+    {
+     "path": "dossiers/work/4-specification.md",
+     "line": 96,
+     "passage": "The General Counsel sues in federal district court, where either side may demand a jury"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-work"
+   ]
+  },
+  {
+   "n": 55,
+   "kind": "claim",
+   "id": "wage-ins",
+   "basis": "decision",
+   "figures": [
+    "$24",
+    "$32",
+    "$4",
+    "$10,000"
+   ],
+   "statement": "Wage insurance: half the hourly drop up to $10,000 a year for two years; the machinist laid off at $32 who takes a $24 job gets $4 an hour",
+   "sources": [
+    {
+     "path": "dossiers/work/7-validation.md",
+     "line": 147,
+     "passage": "A machinist laid off at $32 who takes a $24 job:* $4 for every hour worked, up to $10,000 a year for two years (LAB-18.02)."
+    },
+    {
+     "path": "dossiers/work/4-specification.md",
+     "line": 186,
+     "passage": "**Half the hourly drop, for the hours worked, up to $10,000 a year for two years**"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-work"
+   ]
+  },
+  {
+   "n": 56,
+   "kind": "claim",
+   "id": "apprentice",
+   "basis": "decision",
+   "figures": [
+    "600,000",
+    "2034"
+   ],
+   "statement": "LAB-8.01, 8.03, 8.04: one apprenticeship line paid per apprentice started and completed; at least 15% of each grant for supports; a published target of 600,000 new apprentices a year by FY2034, which no evidence in the register yet shows can be met",
+   "sources": [
+    {
+     "path": "dossiers/work/4-specification.md",
+     "line": 229,
+     "passage": "**One apprenticeship line built with employers, paid per apprentice started and completed**"
+    },
+    {
+     "path": "dossiers/work/4-specification.md",
+     "line": 231,
+     "passage": "pays for apprentices' child care, tools, transport and mentors"
+    },
+    {
+     "path": "dossiers/work/4-specification.md",
+     "line": 232,
+     "passage": "The act sets a target of 600,000 new registered apprentices a year by FY2034"
+    },
+    {
+     "path": "dossiers/work/4-specification.md",
+     "line": 232,
+     "passage": "no evidence in the register shows it can be met"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-work"
+   ]
+  },
+  {
+   "n": 57,
+   "kind": "claim",
+   "id": "ui-dates",
+   "basis": "decision",
+   "figures": [
+    "2031",
+    "January 1"
+   ],
+   "statement": "Wage insurance and UI standards from January 1, 2031",
+   "sources": [
+    {
+     "path": "dossiers/work/7-validation.md",
+     "line": 130,
+     "passage": "Wage insurance: half the hourly drop for two years, up to $10,000 a year (LAB-18) | Separations from January 1, 2031"
+    },
+    {
+     "path": "dossiers/work/4-specification.md",
+     "line": 401,
+     "passage": "26 weeks; 75% of high-quarter weekly pay to at least two-thirds of the state average weekly wage; $1,000 / $1,500; from January 1, 2031"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-work"
+   ]
+  },
+  {
+   "n": 58,
+   "kind": "claim",
+   "id": "work-cost",
+   "basis": "estimate",
+   "figures": [
+    "$0.22 trillion",
+    "2030-39",
+    "$31 billion",
+    "2040"
+   ],
+   "statement": "About $0.22T over FY2030-39 and about $31B a year from FY2040, no recession assumed",
+   "sources": [
+    {
+     "path": "dossiers/work/6-cost.md",
+     "line": 46,
+     "passage": "about **+$0.22 trillion over FY2030-39 (range about +$0.10 to +$0.44 trillion) and about +$31 billion in FY2040"
+    },
+    {
+     "path": "dossiers/work/6-cost.md",
+     "line": 17,
+     "passage": "**No recession in the projection.** CBO's projection, and so the budget model's, has no recession."
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-work"
+   ]
+  },
+  {
+   "n": 59,
+   "kind": "claim",
+   "id": "line-cook",
+   "basis": "estimate",
+   "figures": [
+    "39%",
+    "$12.50",
+    "2032",
+    "59%",
+    "2035",
+    "52",
+    "2029"
+   ],
+   "statement": "Single adult on marketplace in non-expansion state keeps about 39% of a raise to $12.50 in 2032 vs 59% under 2029 law; from 2035 52-59%",
+   "sources": [
+    {
+     "path": "dossiers/work/7-validation.md",
+     "line": 54,
+     "passage": "a full-time single adult moving from $7.25 to the third step ($12.50 in 2032) keeps about **39% under the plan, against 59% at 2029 law**"
+    },
+    {
+     "path": "dossiers/work/7-validation.md",
+     "line": 54,
+     "passage": "From 2035 the single plan removes the premium, and the single adult keeps 52-59% at full time."
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-work"
+   ]
+  },
+  {
+   "n": 60,
+   "kind": "claim",
+   "id": "jobs",
+   "basis": "research",
+   "figures": [
+    "$15",
+    "2025",
+    "1.3 million",
+    "1.4 million"
+   ],
+   "statement": "CBO: $15 by 2025 would cost 1.3-1.4 million jobs",
+   "sources": [
+    {
+     "path": "dossiers/work/1-problem.md",
+     "line": 27,
+     "passage": "CBO's central estimate for $15 was 1.3 million to 1.4 million fewer jobs"
+    },
+    {
+     "path": "dossiers/work/7-validation.md",
+     "line": 166,
+     "passage": "CBO put $15 by 2025, a floor at about 61% of that year's median, at 1.3-1.4 million fewer jobs"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-work"
+   ]
+  },
+  {
+   "n": 61,
+   "kind": "claim",
+   "id": "wage-bite",
+   "basis": "estimate",
+   "figures": [
+    "$17",
+    "2035"
+   ],
+   "statement": "$17 in 2035 is about half the median wage, on our estimates",
+   "sources": [
+    {
+     "path": "dossiers/work/7-validation.md",
+     "line": 94,
+     "passage": "$17 in 2035 is about half the national median"
+    },
+    {
+     "path": "dossiers/work/3-design.md",
+     "line": 99,
+     "passage": "memo 1 B's floor is about half the median in 2035 on 3.5% a year nominal median growth (range 3-4%)"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-work"
+   ]
+  },
+  {
+   "n": 62,
+   "kind": "claim",
+   "id": "stage1-test",
+   "basis": "decision",
+   "figures": [
+    "12"
+   ],
+   "statement": "HOU-4.03: stage 1 counts people with no home of their own: the literally homeless and doubled-up families with children; anyone leaving an institution (prison, jail, a hospital, treatment, foster care) with no home to go to; doubled-up after leaving counts only for prison, jail or foster care, for 12 months (DEC-2026-11-10-06). A doubled-up adult without children who left treatment is not counted (the H7 housing model's finding, #508)",
+   "sources": [
+    {
+     "path": "dossiers/home/4-specification.md",
+     "line": 161,
+     "passage": "One plain test, \"no home of your own\": people literally homeless, and families with children who are doubled up."
+    },
+    {
+     "path": "dossiers/home/4-specification.md",
+     "line": 162,
+     "passage": "Anyone leaving with no home to go to has no home of their own, so the plain test already counts them"
+    },
+    {
+     "path": "dossiers/home/4-specification.md",
+     "line": 163,
+     "passage": "someone leaving prison, jail or foster care for a relative's or friend's home, doubled up, also counts for the first 12 months after leaving"
+    },
+    {
+     "path": "dossiers/home/4-specification.md",
+     "line": 163,
+     "passage": "admits doubled-up households to stage 1 only when they have children"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-home"
+   ]
+  },
+  {
+   "n": 63,
+   "kind": "claim",
+   "id": "emergency",
+   "basis": "decision",
+   "figures": [
+    "2030",
+    "$15 billion"
+   ],
+   "statement": "Emergency fund: up to four months of area rent a year; $15 billion in 2030-31 then about $5 billion a year",
+   "sources": [
+    {
+     "path": "dossiers/home/4-specification.md",
+     "line": 373,
+     "passage": "An annual cap per household of four months of the area's Fair Market Rent in any 12 months"
+    },
+    {
+     "path": "dossiers/home/4-specification.md",
+     "line": 420,
+     "passage": "About $15 billion over 2030-31 (`DEC-2026-11-10-03`; `6-cost.md`, 2.2)."
+    },
+    {
+     "path": "dossiers/home/4-specification.md",
+     "line": 379,
+     "passage": "A capped yearly amount of about $5 billion from FY2031, set in the statute and indexed to prices"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-home"
+   ]
+  },
+  {
+   "n": 64,
+   "kind": "claim",
+   "id": "stage2",
+   "basis": "decision",
+   "figures": [
+    "300,000",
+    "2034",
+    "2041",
+    "2040"
+   ],
+   "statement": "Stage 2 (HOU-4D.01): capped program enrolling up to 300,000 families a year from 2034; the right named as a 2040s target with a review in 2041; no duty to house (narrowed by DEC-2026-11-24-09)",
+   "sources": [
+    {
+     "path": "dossiers/home/4-specification.md",
+     "line": 338,
+     "passage": "**Enrollment** opens in 2034 at up to 300,000 families a year, in HOU-4.03's order"
+    },
+    {
+     "path": "dossiers/home/4-specification.md",
+     "line": 340,
+     "passage": "**No duty to house** (item 5 does not take effect)."
+    },
+    {
+     "path": "dossiers/home/4-specification.md",
+     "line": 341,
+     "passage": "**The 2040s goal, in law:** the statute names the target, a right for the full group, and a review in 2041 on the program's own data"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-home"
+   ]
+  },
+  {
+   "n": 65,
+   "kind": "claim",
+   "id": "later-stages",
+   "basis": "decision",
+   "figures": [
+    "2038",
+    "2042",
+    "400,000",
+    "2040"
+   ],
+   "statement": "HOU-4.03: stage 3 from 2038 (ELI renters with long-term disabilities); the 2040s route opens in 2042 at up to 400,000 households a year for ELI renters with worst case needs outside stages 1-3, single adults among them; the regular bill states it, R2 does not fund it, and its money is enacted only with its financing",
+   "sources": [
+    {
+     "path": "dossiers/home/4-specification.md",
+     "line": 155,
+     "passage": "**Stage 3 (HOU-4.08, from 2038).** Extremely low-income renters with long-term disabilities, of any age"
+    },
+    {
+     "path": "dossiers/home/4-specification.md",
+     "line": 156,
+     "passage": "extremely low-income renters with worst case needs outside stages 1-3 (single adults and other households who are not disabled, and older renters who are not disabled)"
+    },
+    {
+     "path": "dossiers/home/4-specification.md",
+     "line": 156,
+     "passage": "Enrollment opens in 2042 at up to 400,000 households a year"
+    },
+    {
+     "path": "dossiers/home/4-specification.md",
+     "line": 156,
+     "passage": "The regular bill states the stage and its date; R2 does not fund it."
+    },
+    {
+     "path": "dossiers/home/4-specification.md",
+     "line": 156,
+     "passage": "the money is enacted only with its financing, as D4 requires"
+    },
+    {
+     "path": "dossiers/home/4-specification.md",
+     "line": 156,
+     "passage": "**A stated route for the 2040s**"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-home"
+   ]
+  },
+  {
+   "n": 66,
+   "kind": "claim",
+   "id": "home-cost",
+   "basis": "estimate",
+   "figures": [
+    "$0.81 trillion",
+    "2030-39",
+    "$110 billion",
+    "2040",
+    "$18.6 billion"
+   ],
+   "statement": "Housing about $0.81T over FY2030-39 and about $110B a year in FY2040 as first priced (section 6, before the settlement); the settlement's cap on stage 2 lowers FY2040 by about $18.6B",
+   "sources": [
+    {
+     "path": "dossiers/home/6-cost.md",
+     "line": 14,
+     "passage": "**The housing plan costs about $0.81 trillion over FY2030-39** (central; range about $0.60-1.14 trillion) and about $110 billion a year of permanent cost in FY2040"
+    },
+    {
+     "path": "dossiers/home/4-specification.md",
+     "line": 342,
+     "passage": "about $18.6 billion lower in FY2040 and $32.8 billion in FY2056"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-home"
+   ]
+  },
+  {
+   "n": 67,
+   "kind": "claim",
+   "id": "leaseup",
+   "basis": "estimate",
+   "figures": [
+    "90%",
+    "67%"
+   ],
+   "statement": "Plan assumes 90% of awards leased; closest recent program (EHV) reached 67% after about two years",
+   "sources": [
+    {
+     "path": "dossiers/home/6-cost.md",
+     "line": 23,
+     "passage": "The central 90% leased is the cautious case for the fiscal rule."
+    },
+    {
+     "path": "dossiers/home/6-cost.md",
+     "line": 108,
+     "passage": "Emergency Housing Vouchers reached 67% after about two years [EV-HOU-345]."
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-home"
+   ]
+  },
+  {
+   "n": 68,
+   "kind": "claim",
+   "id": "ces",
+   "basis": "decision",
+   "figures": [
+    "80%",
+    "2035",
+    "100%",
+    "2040"
+   ],
+   "statement": "Clean electricity standard 80% by 2035, 100% by 2040",
+   "sources": [
+    {
+     "path": "dossiers/clean-power/4-specification.md",
+     "line": 71,
+     "passage": "**The clean electricity standard: 80% by 2035, 100% by 2040**"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-power"
+   ]
+  },
+  {
+   "n": 69,
+   "kind": "claim",
+   "id": "guarantee",
+   "basis": "decision",
+   "figures": [
+    "90%",
+    "2030"
+   ],
+   "statement": "Worker guarantee for closures from 2030: up to 90% of old pay for two years; tax base replaced over ten years",
+   "sources": [
+    {
+     "path": "dossiers/clean-power/4-specification.md",
+     "line": 128,
+     "passage": "**The income guarantee: 90% for two years**"
+    },
+    {
+     "path": "dossiers/clean-power/4-specification.md",
+     "line": 127,
+     "passage": "on or after January 1, 2030: coal mines; coal- and gas-fired power plants"
+    },
+    {
+     "path": "dossiers/clean-power/4-specification.md",
+     "line": 132,
+     "passage": "falling by 10 points a year to zero after ten years"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-power"
+   ]
+  },
+  {
+   "n": 70,
+   "kind": "claim",
+   "id": "bill-credit",
+   "basis": "decision",
+   "figures": [
+    "2030-31"
+   ],
+   "statement": "Bill credit for SNAP/SSI/LIHEAP households from winter 2030-31",
+   "sources": [
+    {
+     "path": "dossiers/clean-power/5-delivery.md",
+     "line": 71,
+     "passage": "| Winter 2030-31 | The first automatic bill credits, matched from FY2030 rolls"
+    },
+    {
+     "path": "dossiers/clean-power/4-specification.md",
+     "line": 103,
+     "passage": "A household enrolled in SNAP, SSI, LIHEAP or the Food Distribution Program on Indian Reservations"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-power"
+   ]
+  },
+  {
+   "n": 71,
+   "kind": "claim",
+   "id": "power-cost",
+   "basis": "estimate",
+   "figures": [
+    "$1.73 trillion",
+    "2030-39"
+   ],
+   "statement": "About $1.73T over 2030-39, a little below what the budget already carried ($1.81T). The $84B in FY2040 in 6-cost.md predates #493's CLI-1 correction, so the page no longer shows it",
+   "sources": [
+    {
+     "path": "dossiers/clean-power/6-cost.md",
+     "line": 109,
+     "passage": "about **$1.73 trillion over FY2030-39 and $84 billion in FY2040**"
+    },
+    {
+     "path": "dossiers/clean-power/6-cost.md",
+     "line": 39,
+     "passage": "against $1.81 trillion and $165 billion booked before"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-power"
+   ]
+  },
+  {
+   "n": 72,
+   "kind": "claim",
+   "id": "credits-end",
+   "basis": "estimate",
+   "figures": [
+    "2047"
+   ],
+   "statement": "CLI-1 corrected (#493, G25.1): on the decided statute the clean-energy credits' cost falls from about $46B in FY2040 to zero by FY2047",
+   "sources": [
+    {
+     "path": "dossiers/foundations/fair-financing/7-batch3-revision.md",
+     "line": 9,
+     "passage": "On the decided statute the cost falls from about $46B in FY2040 to zero by FY2047"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-power"
+   ]
+  },
+  {
+   "n": 73,
+   "kind": "claim",
+   "id": "dividend",
+   "basis": "estimate",
+   "figures": [
+    "$405",
+    "2035"
+   ],
+   "statement": "Climate Dividend about $405 an adult in 2035 (CLI-2A.01; on the energy model)",
+   "sources": [
+    {
+     "path": "dossiers/clean-power/4-specification.md",
+     "line": 44,
+     "passage": "on the energy model (MOD-energy) about $120 an adult in 2030, $405 in 2035 and $486 in 2040"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-power"
+   ]
+  },
+  {
+   "n": 74,
+   "kind": "claim",
+   "id": "ces-model",
+   "basis": "model",
+   "figures": [
+    "73%",
+    "2035",
+    "87%",
+    "2040"
+   ],
+   "statement": "The energy model reaches 73% clean power in 2035 and 87% in 2040; grid access, not price, is the limit; suppliers short of credits pay the capped payment (CLI-3A.02)",
+   "sources": [
+    {
+     "path": "dossiers/clean-power/7-validation.md",
+     "line": 13,
+     "passage": "The energy model (MOD-energy) reaches 73% in 2035, 87% in 2040 and 92% in 2045, because grid access, not price, is the limit"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-power"
+   ]
+  },
+  {
+   "n": 75,
+   "kind": "claim",
+   "id": "emissions",
+   "basis": "estimate",
+   "figures": [
+    "2035",
+    "41%",
+    "2005",
+    "61-66%"
+   ],
+   "statement": "Energy emissions about 41% below 2005 by 2035 against a 61-66% goal",
+   "sources": [
+    {
+     "path": "dossiers/clean-power/7-validation.md",
+     "line": 77,
+     "passage": "the decided set reaches about 41% below 2005 in energy CO2 in 2035"
+    },
+    {
+     "path": "dossiers/clean-power/4-specification.md",
+     "line": 79,
+     "passage": "61-66% below 2005 by 2035"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-power"
+   ]
+  },
+  {
+   "n": 76,
+   "kind": "claim",
+   "id": "earned",
+   "basis": "decision",
+   "figures": [],
+   "statement": "Ten years' residence -> green card after fingerprints and criminal check; Dreamers, TPS/DACA holders too; everyone else here on signing day can register and work legally",
+   "sources": [
+    {
+     "path": "dossiers/immigration/4-specification.md",
+     "line": 55,
+     "passage": "Ten years' continuous residence before the day of application, through the registry's rolling date (IMM-1.05), with a clean record (IMM-1.08). Permanent residence on approval"
+    },
+    {
+     "path": "dossiers/immigration/4-specification.md",
+     "line": 61,
+     "passage": "Biometrics and a criminal and security check for everyone."
+    },
+    {
+     "path": "dossiers/immigration/4-specification.md",
+     "line": 54,
+     "passage": "(2) anyone who has held TPS, DACA or humanitarian parole at any time"
+    },
+    {
+     "path": "dossiers/immigration/4-specification.md",
+     "line": 54,
+     "passage": "**Tier A: a green card on approval** (decided, memo 1 A, parts 1 and 3)"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-immigration"
+   ]
+  },
+  {
+   "n": 77,
+   "kind": "claim",
+   "id": "asylum",
+   "basis": "decision",
+   "figures": [
+    "180",
+    "90"
+   ],
+   "statement": "Asylum officers decide within 180 days of filing (IMM-3.01); a 90-day track in a surge (IMM-3.02)",
+   "sources": [
+    {
+     "path": "dossiers/immigration/4-specification.md",
+     "line": 121,
+     "passage": "A decision within 180 days of filing."
+    },
+    {
+     "path": "dossiers/immigration/4-specification.md",
+     "line": 122,
+     "passage": "decide claims there in a 90-day track on the EU's model"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-immigration"
+   ]
+  },
+  {
+   "n": 78,
+   "kind": "claim",
+   "id": "detention",
+   "basis": "decision",
+   "figures": [
+    "30,000"
+   ],
+   "statement": "No more than 30,000 detained on average",
+   "sources": [
+    {
+     "path": "dossiers/immigration/4-specification.md",
+     "line": 146,
+     "passage": "Average daily detention over a fiscal year may not exceed 30,000"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-immigration"
+   ]
+  },
+  {
+   "n": 79,
+   "kind": "claim",
+   "id": "everify",
+   "basis": "decision",
+   "figures": [],
+   "statement": "E-Verify no earlier than October of the year after the law passes, and only once an independent inspector confirms status is running",
+   "sources": [
+    {
+     "path": "dossiers/immigration/4-specification.md",
+     "line": 159,
+     "passage": "the first tranche (IMM-4.12) starts no earlier than October 1 of the calendar year after the year of enactment"
+    },
+    {
+     "path": "dossiers/immigration/4-specification.md",
+     "line": 159,
+     "passage": "the DHS Inspector General confirms whether all of these hold: (a) filing for the registry, tier A and registration (IMM-1.05) is open nationwide"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-immigration"
+   ]
+  },
+  {
+   "n": 80,
+   "kind": "claim",
+   "id": "imm-cost",
+   "basis": "estimate",
+   "figures": [
+    "2030-39",
+    "$32.0 billion",
+    "2040"
+   ],
+   "statement": "Immigration on the general fund, all (section 6 part 1's table, with the care visa at 75,000 and the early-educator stream booked in R07-R17 stage 2 batch 5): $188.7B over FY2030-39 and $32.0B in FY2040. Part 1's prose (+$0.16T and +$24.6B) predates batch 5",
+   "sources": [
+    {
+     "path": "dossiers/immigration/6-cost.md",
+     "line": 21,
+     "passage": "| **FY2030-39** | **2040** | Range FY2030-39 | Range 2040 |"
+    },
+    {
+     "path": "dossiers/immigration/6-cost.md",
+     "line": 40,
+     "passage": "| **Immigration on the general fund, all** | | **4.9** | **14.1** | **16.1** | **16.6** | **18.0** | **18.7** | **20.2** | **23.7** | **26.8** | **29.6** | **188.7** | **32.0** |"
+    },
+    {
+     "path": "dossiers/immigration/6-cost.md",
+     "line": 34,
+     "passage": "| The care visa at 75,000 and the early-educator stream of 25,000"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-immigration"
+   ]
+  },
+  {
+   "n": 81,
+   "kind": "claim",
+   "id": "takeup",
+   "basis": "estimate",
+   "figures": [
+    "70%"
+   ],
+   "statement": "We assume about 70% of eligible people apply",
+   "sources": [
+    {
+     "path": "dossiers/immigration/6-cost.md",
+     "line": 89,
+     "passage": "About 30% of eligible people may not take up status (take-up about 70% [EV-IMM-609])"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-immigration"
+   ]
+  },
+  {
+   "n": 82,
+   "kind": "claim",
+   "id": "registry",
+   "basis": "decision",
+   "figures": [
+    "1972",
+    "1986"
+   ],
+   "statement": "The registry date has been stuck at 1972 since 1986",
+   "sources": [
+    {
+     "path": "dossiers/immigration/1-problem.md",
+     "line": 92,
+     "passage": "covers only people who entered before January 1, 1972 [EV-IMM-590]. Its date was last moved in 1986 [EV-IMM-591]."
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-immigration"
+   ]
+  },
+  {
+   "n": 83,
+   "kind": "claim",
+   "id": "rebuild",
+   "basis": "decision",
+   "figures": [
+    "54,000",
+    "2029"
+   ],
+   "statement": "Agency rebuild: about 54,000 added staff across the six largest agencies, in the first (2029) reconciliation act (R1)",
+   "sources": [
+    {
+     "path": "dossiers/foundations/democratic-renewal/3-design.md",
+     "line": 148,
+     "passage": "about 54,000 added staff across the six agencies sized"
+    },
+    {
+     "path": "dossiers/foundations/democratic-renewal/4-specification.md",
+     "line": 24,
+     "passage": "**2029 reconciliation act (R1)** | 51 | By about mid-2029 | CAP-7S and CAP-7 as multi-year direct appropriations, available on enactment"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-democracy"
+   ]
+  },
+  {
+   "n": 84,
+   "kind": "claim",
+   "id": "dem-cost",
+   "basis": "estimate",
+   "figures": [
+    "2030-39",
+    "$418.5 billion",
+    "2040"
+   ],
+   "statement": "The twelve booked rows: $418.5B over FY2030-39 and $45.35B in FY2040 (after R07-R17 stage 2 batch 7 trimmed CAP-7S and CAP-7, DEC-2026-12-06-02); CAP-7S and CAP-7, the agency rebuild, are $59.8B and $232.7B of it, most of the decade's total",
+   "sources": [
+    {
+     "path": "dossiers/foundations/democratic-renewal/6-cost.md",
+     "line": 22,
+     "passage": "| 2039 | **FY2030-39** | **FY2040** |"
+    },
+    {
+     "path": "dossiers/foundations/democratic-renewal/6-cost.md",
+     "line": 36,
+     "passage": "| **All twelve** | | **20.6** | **34.7** | **43.2** | **49.2** | **51.0** | **48.6** | **44.2** | **40.8** | **42.3** | **43.8** | **418.5** | **45.35** |"
+    },
+    {
+     "path": "dossiers/foundations/democratic-renewal/6-cost.md",
+     "line": 31,
+     "passage": "| CAP-7S | The surge (CAP-7S.01, 7S.02), plus $5 billion advanced into FY2029 | 7.0 | 12.0 | 13.0 | 12.0 | 10.0 | 6.0 |"
+    },
+    {
+     "path": "dossiers/foundations/democratic-renewal/6-cost.md",
+     "line": 32,
+     "passage": "| CAP-7 | The sustained increase (CAP-7.01) | 7.1 | 14.8 | 23.1 | 23.9 | 24.8 | 25.8 | 26.7 | 27.7 | 28.8 | 29.9 | **232.7** | **31.00** |"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-democracy"
+   ]
+  },
+  {
+   "n": 85,
+   "kind": "claim",
+   "id": "fuel-steps",
+   "basis": "decision",
+   "figures": [
+    "2040-44"
+   ],
+   "statement": "MOV-29.02: after the ten steps, five more steps of 2 cents (2029 dollars) in FY2040-44, with the same pause",
+   "sources": [
+    {
+     "path": "dossiers/agenda/transportation/4-specification.md",
+     "line": 41,
+     "passage": "After the ten steps: five more steps of 2 cents (2029 dollars), FY2040-44, same pause"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-transit"
+   ]
+  },
+  {
+   "n": 86,
+   "kind": "claim",
+   "id": "trucks",
+   "basis": "decision",
+   "figures": [
+    "$550",
+    "1984"
+   ],
+   "statement": "Heavy trucks pay by weight and miles instead of the flat $550 heavy vehicle use tax unchanged since 1984",
+   "sources": [
+    {
+     "path": "dossiers/agenda/transportation/4-specification.md",
+     "line": 53,
+     "passage": "The weight-distance charge replaces a use tax that has been flat at $550 and unindexed since 1984"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-transit"
+   ]
+  },
+  {
+   "n": 87,
+   "kind": "claim",
+   "id": "fuel-cost",
+   "basis": "estimate",
+   "figures": [
+    "$88",
+    "$225",
+    "2036",
+    "$141"
+   ],
+   "statement": "Typical gas car fuel tax $88 a year today to $225 in 2036; EV pays $141 in 2036",
+   "sources": [
+    {
+     "path": "dossiers/agenda/transportation/3-design.md",
+     "line": 88,
+     "passage": "For a 25-mpg car, the federal fuel tax goes from $88 a year to $225 in FY2036"
+    },
+    {
+     "path": "dossiers/agenda/transportation/3-design.md",
+     "line": 88,
+     "passage": "An electric car pays $77 a year in FY2031 and $141 in FY2036"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-transit"
+   ]
+  },
+  {
+   "n": 88,
+   "kind": "claim",
+   "id": "top-rows",
+   "basis": "decision",
+   "figures": [
+    "28%",
+    "39.6%",
+    "45%",
+    "2025"
+   ],
+   "statement": "Health's share from the top-end and corporate rows: corporate rate to 28%, top rate 39.6% above $400K, a 45% bracket above $5M, the 2025 law's cuts reversed above $450K",
+   "sources": [
+    {
+     "path": "dossiers/foundations/fair-financing/2-settlement.md",
+     "line": 42,
+     "passage": "| G1 | Corporate rate to 28%"
+    },
+    {
+     "path": "dossiers/foundations/fair-financing/2-settlement.md",
+     "line": 46,
+     "passage": "| G3 | Top rate to 39.6% above $400K"
+    },
+    {
+     "path": "dossiers/foundations/fair-financing/2-settlement.md",
+     "line": 47,
+     "passage": "| C43 | A 45% bracket above $5M"
+    },
+    {
+     "path": "dossiers/foundations/fair-financing/2-settlement.md",
+     "line": 43,
+     "passage": "| G9 | The 2025 law's cuts reversed above $450K"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-money"
+   ]
+  },
+  {
+   "n": 89,
+   "kind": "claim",
+   "id": "edu",
+   "basis": "decision",
+   "figures": [
+    "1.65"
+   ],
+   "statement": "The education fund at 1.65 points (G7 B, DEC-2026-11-20-11)",
+   "sources": [
+    {
+     "path": "dossiers/foundations/fair-financing/2-settlement.md",
+     "line": 22,
+     "passage": "the education fund at 1.65 points (G7)"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-money"
+   ]
+  },
+  {
+   "n": 90,
+   "kind": "claim",
+   "id": "cuts",
+   "basis": "decision",
+   "figures": [
+    "2036"
+   ],
+   "statement": "Settlement: defense held flat in real terms after FY2036 and restructured (G10); crop insurance reformed (G11.2); like-kind exchanges ended (G12.2)",
+   "sources": [
+    {
+     "path": "dossiers/foundations/fair-financing/2-settlement.md",
+     "line": 24,
+     "passage": "**defense held flat in real terms after FY2036 and restructured about 5%** (G10)"
+    },
+    {
+     "path": "dossiers/foundations/fair-financing/2-settlement.md",
+     "line": 25,
+     "passage": "**crop insurance reformed** (G11.2), **like-kind exchanges ended** (G12.2)"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-money"
+   ]
+  },
+  {
+   "n": 91,
+   "kind": "claim",
+   "id": "later-steps",
+   "basis": "decision",
+   "figures": [
+    "2",
+    "$100K",
+    "$200K"
+   ],
+   "statement": "G24 B (DEC-2026-11-25-14): G19 B's deduction limits and AGI surtax (2 points above $100K/$200K) stay, then a rebated VAT; the sources' re-scores are the agent's rough arithmetic, not CBO's or JCT's",
+   "sources": [
+    {
+     "path": "dossiers/foundations/fair-financing/7-batch3-revision.md",
+     "line": 12,
+     "passage": "G19 B's deduction limits and AGI surtax, then a VAT of about 4.9% from FY2035"
+    },
+    {
+     "path": "dossiers/foundations/fair-financing/7-batch3-revision.md",
+     "line": 68,
+     "passage": "| An AGI surtax, 2 points above $100K/$200K |"
+    },
+    {
+     "path": "dossiers/foundations/fair-financing/7-batch3-revision.md",
+     "line": 62,
+     "passage": "The re-score is the agent's own rough arithmetic, not CBO's or JCT's"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-money"
+   ]
+  },
+  {
+   "n": 92,
+   "kind": "claim",
+   "id": "vat",
+   "basis": "decision",
+   "figures": [
+    "2.88%",
+    "2035",
+    "2033-34",
+    "$150",
+    "$60-80K",
+    "$120-160K"
+   ],
+   "statement": "G24 B, G24.2 and G30 (DEC-2026-11-25-14, -16; DEC-2026-11-26-04): a broad VAT of 2.88% from FY2035, enacted in the 2033-34 Congress, with a rebate of $150 an adult a point phased out over $60-80K of AGI for a single filer and $120-160K for a couple; booked (DEC-2026-11-28-01)",
+   "sources": [
+    {
+     "path": "dossiers/foundations/fair-financing/2-settlement.md",
+     "line": 359,
+     "passage": "| S15 | A broad VAT at 2.88% from FY2035 (two-year phase-in)"
+    },
+    {
+     "path": "dossiers/foundations/fair-financing/2-settlement.md",
+     "line": 360,
+     "passage": "| S16 | The VAT's rebate, $150 an adult a point, phased out over $60-80K / $120-160K of AGI"
+    },
+    {
+     "path": "dossiers/foundations/fair-financing/7-batch3-revision.md",
+     "line": 132,
+     "passage": "point 2: enact the VAT in the 2033-34 Congress"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-money"
+   ]
+  },
+  {
+   "n": 93,
+   "kind": "claim",
+   "id": "populist",
+   "basis": "design",
+   "figures": [
+    "2035"
+   ],
+   "statement": "The populist start holds under G24 B: nothing new reaches the middle class before FY2035",
+   "sources": [
+    {
+     "path": "dossiers/foundations/fair-financing/7-batch3-revision.md",
+     "line": 13,
+     "passage": "**The populist start holds:** nothing new reaches the middle class before FY2035, seven years in."
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-money"
+   ]
+  },
+  {
+   "n": 94,
+   "kind": "output",
+   "id": "debt-2040",
+   "figure": "110.4%",
+   "statement": "Debt held by the public in FY2040, % of GDP, the whole federal budget with the plan as booked (budget model)",
+   "source": {
+    "file": "models/data/whole-federal-budget.csv",
+    "where": {
+     "scenario": "booked_plan",
+     "year": "2040"
+    },
+    "column": "debt_public_pct_gdp",
+    "value": "110.37728200286475"
+   },
+   "used_in": [
+    "scene-money"
+   ]
+  },
+  {
+   "n": 95,
+   "kind": "output",
+   "id": "debt-2050",
+   "figure": "101.7%",
+   "statement": "Debt held by the public in FY2050, % of GDP, the whole federal budget with the plan as booked (budget model)",
+   "source": {
+    "file": "models/data/whole-federal-budget.csv",
+    "where": {
+     "scenario": "booked_plan",
+     "year": "2050"
+    },
+    "column": "debt_public_pct_gdp",
+    "value": "101.7098255223662"
+   },
+   "used_in": [
+    "scene-money"
+   ]
+  },
+  {
+   "n": 96,
+   "kind": "output",
+   "id": "debt-2056",
+   "figure": "96.6%",
+   "statement": "Debt held by the public in FY2056, % of GDP, the whole federal budget with the plan as booked (budget model)",
+   "source": {
+    "file": "models/data/whole-federal-budget.csv",
+    "where": {
+     "scenario": "booked_plan",
+     "year": "2056"
+    },
+    "column": "debt_public_pct_gdp",
+    "value": "96.63522312817724"
+   },
+   "used_in": [
+    "scene-money"
+   ]
+  },
+  {
+   "n": 97,
+   "kind": "output",
+   "id": "goal-100",
+   "figure": "100%",
+   "statement": "The debt goal: under 100% of GDP by FY2056 (DEC-2026-12-03-01)",
+   "source": {
+    "file": "charter/rules-in-force.md",
+    "line": 7,
+    "passage": "Debt held by the public is under 100% of GDP by FY2056, and the plan aims for under 95%"
+   },
+   "used_in": [
+    "scene-money"
+   ]
+  },
+  {
+   "n": 98,
+   "kind": "claim",
+   "id": "debt-limit",
+   "basis": "decision",
+   "figures": [
+    "2029"
+   ],
+   "statement": "Repeal the debt limit in 2029 (G21 A, decided by Espen, DEC-2026-11-25-07)",
+   "sources": [
+    {
+     "path": "dossiers/foundations/fair-financing/5-budget-process.md",
+     "line": 16,
+     "passage": "The recommendation (G21 A) is to repeal it in 2029, by regular order under the Senate's decided graduated-cloture rule"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-money"
+   ]
+  },
+  {
+   "n": 99,
+   "kind": "output",
+   "id": "f2",
+   "figure": "$181",
+   "statement": "F2: the thinnest average gain of any fifth of households below the top, in any year from FY2030; every fifth below the top comes out ahead in every year from 2030 (household model; DEC-2026-12-01-10)",
+   "source": {
+    "file": "models/data/goals.csv",
+    "where": {
+     "goal": "f2"
+    },
+    "column": "value",
+    "value": "181"
+   },
+   "used_in": [
+    "scene-money"
+   ]
+  },
+  {
+   "n": 100,
+   "kind": "output",
+   "id": "a2",
+   "figure": "81.7%",
+   "statement": "A2: the share of workers in the bottom four fifths who come out ahead, employer side counted (household model; DEC-2026-12-01-05)",
+   "source": {
+    "file": "models/data/goals.csv",
+    "where": {
+     "goal": "a2"
+    },
+    "column": "value",
+    "value": "81.7"
+   },
+   "used_in": [
+    "scene-money"
+   ]
+  },
+  {
+   "n": 101,
+   "kind": "output",
+   "id": "b3",
+   "figure": "7.0%",
+   "statement": "B3: working-age households without children in the bottom four fifths losing more than 3% of income, FY2030-39 average, 2030-39 (household model; DEC-2026-12-04-08)",
+   "source": {
+    "file": "models/data/goals.csv",
+    "where": {
+     "goal": "b3"
+    },
+    "column": "value",
+    "value": "7.0"
+   },
+   "used_in": [
+    "scene-money"
+   ]
+  },
+  {
+   "n": 102,
+   "kind": "output",
+   "id": "b3-max",
+   "figure": "10.5%",
+   "statement": "B3 in its worst single year, FY2030-39, from the booking record of R07-R17 stage 2's close (DEC-2026-12-08-02: every year or nearly)",
+   "source": {
+    "file": "dossiers/foundations/fair-financing/memos/R07-R17-stage2-close.md",
+    "line": 22,
+    "passage": "B3 7.0% on the decade average, and 10.5% or under in every year"
+   },
+   "used_in": [
+    "scene-money"
+   ]
+  },
+  {
+   "n": 103,
+   "kind": "output",
+   "id": "ss75",
+   "figure": "+0.24%",
+   "statement": "Social Security's 75-year actuarial balance, % of taxable payroll; the test is zero or better (DEC-2026-12-04-01)",
+   "source": {
+    "file": "models/data/goals.csv",
+    "where": {
+     "goal": "ss75"
+    },
+    "column": "value",
+    "value": "0.241"
+   },
+   "used_in": [
+    "scene-money"
+   ]
+  },
+  {
+   "n": 104,
+   "kind": "claim",
+   "id": "ss",
+   "basis": "decision",
+   "figures": [],
+   "statement": "The settlement leaves Social Security unchanged",
+   "sources": [
+    {
+     "path": "dossiers/foundations/fair-financing/2-settlement.md",
+     "line": 33,
+     "passage": "**Social Security** is unchanged."
+    },
+    {
+     "path": "dossiers/foundations/fair-financing/2-settlement.md",
+     "line": 177,
+     "passage": "nothing in the settlement touches either"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-money"
+   ]
+  },
+  {
+   "n": 105,
+   "kind": "output",
+   "id": "aim-95",
+   "figure": "95%",
+   "statement": "The aim: under 95% of GDP by FY2056, a 5-point margin (DEC-2026-12-05-11)",
+   "source": {
+    "file": "charter/rules-in-force.md",
+    "line": 7,
+    "passage": "Debt held by the public is under 100% of GDP by FY2056, and the plan aims for under 95%"
+   },
+   "used_in": [
+    "scene-money"
+   ]
+  },
+  {
+   "n": 106,
+   "kind": "claim",
+   "id": "backstop",
+   "basis": "decision",
+   "figures": [],
+   "statement": "G13 backstop: if D2 misses, or the wealth tax is struck, the health contribution's base rate rises in quarter-point steps (kept as the fund's upward side by G27 A, DEC-2026-11-25-31)",
+   "sources": [
+    {
+     "path": "dossiers/foundations/fair-financing/2-settlement.md",
+     "line": 244,
+     "passage": "If D2 misses.** If spending runs more than 0.25% of GDP above the path for two years running, the health contribution's base rate rises by 0.25 points the next January"
+    },
+    {
+     "path": "dossiers/foundations/fair-financing/2-settlement.md",
+     "line": 245,
+     "passage": "On a final ruling against HS2, three steps apply in order"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-money"
+   ]
+  },
+  {
+   "n": 107,
+   "kind": "claim",
+   "id": "vat-vs-r",
+   "basis": "estimate",
+   "figures": [],
+   "statement": "Step 9, part 4.3: like for like (both from FY2035), raising the health contribution beats a rebated VAT on both household tests (55.4% against 50.7% of workers ahead; 98.0% against 91.8% of low-income workers); the VAT was recommended because R was spoken for",
+   "sources": [
+    {
+     "path": "dossiers/foundations/fair-financing/7-batch3-revision.md",
+     "line": 98,
+     "passage": "**Like for like, R beats a rebated VAT on both household tests.**"
+    },
+    {
+     "path": "dossiers/foundations/fair-financing/7-batch3-revision.md",
+     "line": 99,
+     "passage": "**But R is spoken for.**"
+    }
+   ],
+   "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
+   "used_in": [
+    "scene-money"
+   ]
+  }
+ ]
+}

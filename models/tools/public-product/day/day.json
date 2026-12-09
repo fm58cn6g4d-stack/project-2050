@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "source_commit": "bb5add3e53666fa168779fd2c96fbd900e2a1a91",
+  "source_commit": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
   "source_label": "main after PR #508, November 26, 2026",
   "edition_label": "Draft for review, November 26, 2026 (three families)",
   "title": "A day in 2050",
@@ -128,12 +128,12 @@
           "Twelve weeks of paid leave for a new child, a family member's serious illness or your own, run by Social Security, paying 85% of the first part of your wages, with your job back if you have been on it at least 90 days, once the 2030 Social Security act passes.{c:leave}{c:leave-start}{c:leave-job}",
           "Workers without children get a real earned income credit from 2030: the 2021 maximum of $1,502, rising with prices since.{c:eitc} Food help cut by the 2025 law is restored.{c:floor-other}",
           "Paid on-ramps into the plan's jobs, in care, construction and repair, rail and transit, housing production and clean power, with a training stipend of up to $9,000 a year in 2030 dollars, rising with prices. It is an offer, never a condition: no benefit depends on taking part.{c:onramps}",
-          "A Social Security act in 2030 promises full benefits on time: if a trust fund would run short before the act's new revenue is enough, the general fund lends it the shortfall, repaid with interest. The revenue starts with the 12.4% Social Security tax on earnings above $250,000, from January 2031, and the act adds a stronger minimum benefit and credit for caregiving years.{c:ss-act}"
+          "A Social Security act in 2030 promises full benefits on time: if a trust fund would run short before the act's new revenue is enough, the general fund lends it the shortfall, repaid with interest. The revenue starts with the 12.4% Social Security tax on all earnings above the current wage cap, from January 2031, and the act adds a stronger minimum benefit and credit for caregiving years.{c:ss-act}"
         ],
         "begins": [
-          "The child benefit, the workers' credit and the paid on-ramps from 2030.{c:floor-start}{c:onramps}",
-          "Paid leave from 2031; the contributions that pay for it start in 2030.{c:leave-start}",
-          "The Social Security act in 2030; its tax on earnings above $250,000 from January 2031.{c:ss-act}"
+          "The child benefit as soon as the plan's first budget law passes in 2029; the workers' credit and the paid on-ramps from 2030.{c:floor-start}{c:onramps}",
+          "Paid leave for a new child from January 2031, and for a family member's illness or your own from January 2032; the contributions that pay for it start in 2030.{c:leave-start}",
+          "The Social Security act in 2030; its tax on all earnings above the wage cap from January 2031.{c:ss-act}"
         ],
         "cost": [
           "On our estimates the child benefit costs about $1.85 trillion over 2030-39, and the whole floor about $298 billion in 2040 on the general fund, before the plan's financing.{c:floor-cost}",
@@ -160,7 +160,7 @@
           {
             "q": "Is Social Security safe?",
             "a": [
-              "The act raises new money for it, and promises full benefits on time: if a trust fund would run short before that money is enough, the general fund lends it the shortfall, repaid with interest.{c:ss-act} The plan's other taxes don't touch Social Security, which keeps its own financing.{c:ss}"
+              "The act raises new money for it, and promises full benefits on time: if a trust fund would run short before that money is enough, the general fund lends it the shortfall, repaid with interest.{c:ss-act} No other part of the plan takes Social Security's payroll tax away from its trust funds.{c:ss-funds}"
             ]
           }
         ],
@@ -181,8 +181,8 @@
           "Child care and pre-K staff earn at least $20 an hour in 2026 dollars, rising with wages, and early educators reach pay parity with elementary teachers.{c:care-wage}{c:cc-parity}"
         ],
         "begins": [
-          "Free care at or below 85% of median income, and free pre-K for 4-year-olds, from the 2030-31 school year; the 7% cap from July 2032; free pre-K for 3-year-olds by 2033-34.{c:cc-dates}",
-          "The $20 floor for child care staff from the 2030-31 school year, and pay parity by the 2036-37 school year.{c:care-wage}{c:cc-parity}"
+          "Free care at or below 85% of median income, and free pre-K for 4-year-olds, from the 2030-31 school year; the 7% cap from July 2032; free pre-K for every 3-year-old by 2036-37, and a child care place for every child under 3 whose family wants one by 2037-38.{c:cc-dates}",
+          "The $20 floor for child care staff from the 2030-31 school year, and pay parity by the 2034-35 school year, on the plan's working date.{c:care-wage}{c:cc-parity}"
         ],
         "cost": [
           "Child care, pre-K, long-term care and the care workforce together cost about $750 billion in 2040 on our estimates, about 1.4% of the economy, as priced before the financing settlement moved more of long-term care onto the states. Most of it replaces what families now pay themselves or give in unpaid care.{c:care-cost}"
@@ -225,16 +225,17 @@
         ],
         "begins": [
           "From 2029 the 2025 law's Medicaid cuts are undone. From January 1, 2031, everyone uninsured, everyone who buys their own insurance and every child is enrolled, and people in traditional Medicare get a $5,000 yearly cap on what they pay.{c:hlt-dates}",
-          "People on Medicaid and with job-based coverage move in over 2033 to 2035, and everyone is in by January 1, 2035.{c:hlt-dates}"
+          "People on Medicaid and with job-based coverage move in over 2033 to 2035, and everyone else by January 1, 2035.{c:hlt-dates}"
         ],
         "cost": [
           "On our estimates the country spends about $491 billion a year less on health care at full scale, while households stop paying about $1.55 trillion a year in premiums and out-of-pocket costs.{c:hlt-national}",
-          "Premiums give way to a health contribution on income: 3.80% from 2035, with nothing owed at or below 138% of poverty, rising to the full rate at 250%.{c:hc-rate} In later years the rate can move a quarter point at a time under the health fund's own rule (pending). It goes into the health fund and can pay only for health care, like the Medicare payroll tax it replaces.{c:health-fund}",
+          "Premiums give way to a health contribution on income: 3.80% from 2035, with nothing owed at or below 138% of poverty, rising to the full rate at 250%.{c:hc-rate} In later years the rate can move a quarter point, at most once a year, under the health fund's own rule.{c:hc-rule} It goes into the health fund and can pay only for health care, like the Medicare payroll tax it replaces.{c:health-fund}",
           "The federal budget's cost rises by far more than the country saves, because the government now pays what premiums used to. The health contribution pays part of that, and the general fund pays the rest, from the taxes in the money scene at the end of the day.{c:health-fund}"
         ],
         "limits": [
           "People with no immigration status get emergency care, not the plan, so we don't say every person in the country is covered.",
-          "Taxes go up for most people, even as premiums and deductibles go away."
+          "Taxes go up for most people, even as premiums and deductibles go away.",
+          "Each state chooses whether the plan takes over its Medicaid. In a state that doesn't, people on Medicaid stay on Medicaid until it does.{c:hlt-dates}"
         ],
         "questions": [
           {
@@ -267,15 +268,16 @@
           "Home care and nursing home workers paid with public money earn at least $20 an hour in 2026 dollars, rising with wages.{c:care-wage}"
         ],
         "begins": [
-          "A five-year bridge from 2030: more money for home care, with waiting lists reported; estate recovery ends, and Medicaid's savings limit rises to $10,000 for a single person.{c:ltc-bridge}",
+          "A bridge from 2030 to the end of 2035: more money for home care, with waiting lists reported; estate recovery ends, and Medicaid's savings limit rises to $10,000 for a single person.{c:ltc-bridge}",
           "The $20 floor for home care and nursing home workers from January 2030.{c:care-wage}",
-          "The benefit from January 2035, with new users phased in over its first two years, the heaviest needs first.{c:ltc}"
+          "The benefit from January 2036, with new users phased in over 2036-38, the heaviest needs first, and everyone who qualifies served by January 2039.{c:ltc}"
         ],
         "cost": [
-          "Part of the care package's cost of about $750 billion in 2040, on our estimates.{c:care-cost} The states keep paying what they spend on long-term care today.{c:states-ltc}"
+          "Part of the care package's cost of about $750 billion in 2040, on our estimates.{c:care-cost} States that join the plan pay 90% of what they spend on long-term care today.{c:states-ltc}"
         ],
         "limits": [
           "Whether a family member can be paid to give care depends on the rules in their state today, until a national study reports.{c:relatives}",
+          "In a state that has not joined the plan, people on Medicaid keep getting long-term care through Medicaid until the state joins.{c:states-ltc}",
           "It is not free long-term care: there are capped copays above twice the poverty line, and nursing-home residents pay a capped share of the care and room and board from their income."
         ],
         "questions": [
@@ -404,7 +406,7 @@
           "A guarantee for workers when a mine, power plant or refinery closes: up to 90% of their old pay for two years, in a new job or in training, and lost local tax revenue replaced in full at first, then a little less each year for ten years.{c:guarantee}"
         ],
         "begins": [
-          "The carbon price from 2030, at $25 a ton, reaching $150 by 2037.{c:carbon-price}",
+          "The carbon price from January 2031, at about $36 a ton, reaching $150 by 2037.{c:carbon-price}",
           "The bill credit from the winter of 2030-31.{c:bill-credit}",
           "The worker guarantee for closures from 2030.{c:guarantee}"
         ],
@@ -454,7 +456,7 @@
           "Workplace checks with E-Verify no earlier than October of the year after the law passes, and only once an independent inspector confirms legal status is up and running.{c:everify}"
         ],
         "cost": [
-          "About $0.16 trillion over 2030-39 and about $24.6 billion in 2040, on our estimates.{c:imm-cost}"
+          "About $0.19 trillion over 2030-39 and about $32.0 billion in 2040, on our estimates, counting the added care-worker visas.{c:imm-cost}"
         ],
         "limits": [
           "Surges will still happen. The plan meets them with more officers and a faster track, not a promise that they stop.",
@@ -493,12 +495,12 @@
           "The agencies every other promise runs through are rebuilt, about 54,000 added staff across six of them, with money released as each agency hires.{c:rebuild}"
         ],
         "begins": [
-          "The voting floor from the first federal general election at least 180 days after the democracy act: November 5, 2030, if it is law by May 9, 2030.{c:dem-start}",
+          "The voting floor from the first federal general election at least 180 days after the democracy act: November 5, 2030, if it is law by May 9, 2030. The plan aims to pass the act in 2029, so election offices have most of a year to prepare.{c:dem-start}",
           "Matched small gifts from the 2032 elections on the plan's working timeline.{c:match}",
           "The agency rebuild in the first budget act of 2029.{c:rebuild}"
         ],
         "cost": [
-          "About $503 billion over 2030-39 and $51.6 billion in 2040, on our estimates, about three-quarters of it the agency rebuild.{c:dem-cost}"
+          "About $418.5 billion over 2030-39 and about $45.4 billion in 2040, on our estimates, most of it the agency rebuild.{c:dem-cost}"
         ],
         "limits": [
           "Most of this needs 60 Senate votes or a change to the Senate's rules.{c:dem-votes}",
@@ -568,47 +570,46 @@
       "detail": {
         "what_changed": [
           "The top end and corporations pay first: the corporate rate rises to 28%, the top income tax rate returns to 39.6% for the highest earners, a new 45% bracket applies to incomes in the millions, and the 2025 law's tax cuts are reversed at the top.{c:top-rows}",
-          "On our estimates the top 1% and corporations bear 61% of the plan's new general revenue over 2030-39, leaving out the health contribution that replaces premiums, with the later steps below counted.{c:mix}",
-          "Premiums give way to a health contribution on income: 3.80% from 2035, with nothing owed at or below 138% of poverty, rising to the full rate at 250%.{c:hc-rate} In later years the rate can move a quarter point at a time under the health fund's own rule (pending). It replaces the Medicare payroll tax and works like it: it goes into the health fund, pays only for the health system, and is never spent on anything else in the budget. The general fund pays the rest of health's cost.{c:health-fund} A separate payroll contribution of 1.65 points funds the education fund.{c:edu}",
-          "Spending gives way too, across the whole federal budget: the plan drops its own $300 adult credit, the states keep paying their full current share of long-term care, defense is held flat after inflation after 2036 and restructured, crop insurance is reformed for the insurers and the largest farms, and a tax break for real-estate investors ends.{c:cuts}",
-          "On our estimates, with the later steps below counted, the plan's new spending is covered by its taxes, its savings elsewhere in the budget and the states' payments in 2035 and every year from 2039 to 2056; 2036-38 run short while the value-added tax phases in. That is not the same as a balanced federal budget.{c:closes}",
-          "The debt: the plan's chosen path has the national debt falling to 110% of the economy by 2056. With the later steps below counted, it is about 114.5% in 2040 and 110% in 2056.{c:debt-path}",
-          "The later steps that pay for that path: limits on itemized deductions and a surtax of 2 points on income above $100K for a single filer and $200K for a couple; and a value-added tax on what people buy of 2.88%, enacted in the 2033-34 Congress to start in 2035. Its rebate, $150 an adult for each point, goes in full to people under $60K of income ($120K for a couple) and phases out by $80K ($160K).{c:later-steps}{c:vat}",
+          "Premiums give way to a health contribution on income: 3.80% from 2035, with nothing owed at or below 138% of poverty, rising to the full rate at 250%.{c:hc-rate} It replaces the Medicare payroll tax and works like it: it goes into the health fund, pays only for the health system, and is never spent on anything else in the budget. The general fund pays the rest of health's cost.{c:health-fund} A separate payroll contribution of 1.65 points funds the education fund.{c:edu}",
+          "Spending gives way too, across the whole federal budget: programs are trimmed, the health system's own costs among them, defense is held flat after inflation after 2036 and restructured, crop insurance is reformed and a tax break for real-estate investors ends.{c:cuts}",
+          "Later steps: limits on itemized deductions and a surtax of 2 points on income above $100K for a single filer and $200K for a couple; and a value-added tax on what people buy of 2.88%, enacted in the 2033-34 Congress to start in 2035. Its rebate, $150 an adult for each point, goes in full to people under $60K of income ($120K for a couple) and phases out by $80K ($160K).{c:later-steps}{c:vat}",
           "Nothing new in those steps reaches the middle class before 2035, so the plan's first years are paid for by the top end, corporations and savings.{c:populist}",
+          "The debt: on our estimates, with everything the plan has decided booked, debt held by the public is {o:debt-2040} of the economy in 2040, {o:debt-2050} in 2050 and {o:debt-2056} in 2056, under the plan's goal of {o:goal-100}.",
           "The plan would repeal the debt limit in 2029, so it no longer stands in the way of paying bills Congress has already run up.{c:debt-limit}"
         ],
         "begins": [],
         "cost": [
-          "Who comes out ahead: on our estimates every fifth of households below the top comes out ahead on average over 2030-39, with the later steps counted, and in 2040 and 2050. These are averages: many households within each fifth differ.{c:d3}",
-          "Take-home pay: on our estimates about 69% of workers would take home more in 2040 once the health contribution replaces premiums. The later steps, the value-added tax among them, lower that to about 55%.{c:take-home}",
-          "The financing doesn't touch Social Security, which has its own act and its own financing.{c:ss}"
+          "Who comes out ahead: on our estimates every fifth of households below the top comes out ahead on average in every year from 2030; the thinnest gain, for any fifth in any year, is about {o:f2} a household. These are averages: many households within each fifth differ.",
+          "Take-home pay: on our estimates about {o:a2} of workers in the bottom four fifths take home more, counting what their employers stop paying in premiums.",
+          "Who could lose: on our estimates about {o:b3} of working-age households without children, below the top fifth, lose more than 3% of their income on average over 2030-39, and no more than {o:b3-max} in any year.",
+          "Social Security keeps its own financing. On our estimates its 75-year test passes, at {o:ss75} of taxable payroll.{c:ss}"
         ],
         "limits": [
-          "On our estimates 2036-38 run short while the value-added tax phases in, and the plan's first decade runs a little short overall.{c:thin}",
+          "The federal government still borrows every year: on our estimates the deficit is about {o:deficit-2040} of the economy in 2040. Paying for the plan's new promises is not the same as a balanced budget.",
+          "The plan aims for debt under {o:aim-95} in 2056, to leave room for things going wrong, and on our estimates does not yet reach that aim.",
           "If health spending runs above its path, or the wealth tax is struck down, a backstop written into law raises the health contribution a quarter point at a time to cover it, inside the health fund.{c:backstop}",
           "Some of the money rests on working assumptions about how much the new taxes raise; if they raise less, a later Congress has to find the difference. The later steps' figures are the project's own rough re-scoring, not the official scorekeepers'.{c:later-steps}",
-          "How the health fund's accounts are kept is still being settled, so we don't yet show how the health contribution's rate moves in later years (pending).",
           "These are our analysis on the project's own models, not official scores."
         ],
         "placeholders": [
           {
-            "id": "fund-rate",
-            "title": "The health contribution's later rate",
-            "text": "To come: how the health contribution's rate moves in later years, once two working assumptions about the health fund's accounts are settled.",
-            "waits_on": "Espen's answers on G27.1a (the reserve band's base) and I2 (the Social Security part of HX), both in PR #507"
+            "id": "state-of-plan",
+            "title": "The state of the plan",
+            "text": "To come: a plain brief on where the plan stands, what it costs, who pays and what is still open, written as its own step.",
+            "waits_on": "The plain public \"state of the plan\" brief (DEC-2026-12-04-27, item 24), a separate later step"
           }
         ],
         "questions": [
           {
             "q": "Is it paid for?",
             "a": [
-              "On our central estimates the plan as booked, its later steps counted, covers its new spending in 2035 and every year from 2039 on, with its own taxes, savings and state payments, and the top end and corporations paying first; 2036-38 run short.{c:closes} The same steps, a value-added tax among them, bring the debt down to 110% of the economy by 2056.{c:debt-path}"
+              "The plan says how it pays for each new promise: its own taxes, savings elsewhere in the budget and the states' payments, with the top end and corporations paying first. But the federal budget as a whole still runs a deficit, as it does today. What the plan promises is that the debt comes down: on our estimates to {o:debt-2056} of the economy in 2056, under its goal of {o:goal-100}."
             ]
           },
           {
             "q": "Who pays?",
             "a": [
-              "Corporations and the highest earners first. Then a health contribution on income, which replaces premiums and deductibles, exempts people at or below 138% of poverty, and pays only for health care.{c:hc-rate}{c:health-fund} Then savings across the rest of the federal budget, defense included. From 2035, a value-added tax of 2.88% with a rebate for people below an income line.{c:vat}"
+              "Corporations and the highest earners first.{c:top-rows} Then a health contribution on income, which replaces premiums and deductibles, exempts people at or below 138% of poverty, and pays only for health care.{c:hc-rate}{c:health-fund} Then savings across the rest of the federal budget, defense included.{c:cuts} From 2035, a value-added tax of 2.88% with a rebate for people below an income line.{c:vat}"
             ]
           },
           {
@@ -779,14 +780,18 @@
     },
     "carbon-price": {
       "basis": "decision",
-      "statement": "Carbon price on power plants and large emitters from 2030 at $25 a ton, reaching $150 by 2037; dividend paid before price begins",
+      "statement": "Carbon price on power plants and large emitters first charged January 1, 2031 (DEC-2026-12-02-05) at D7's 2031 price of about $36 a ton, reaching $150 by 2037; dividend paid before price begins",
       "figures": [
-        "2030",
-        "$25",
+        "2031",
+        "$36",
         "$150",
         "2037"
       ],
       "sources": [
+        {
+          "path": "dossiers/clean-power/5-delivery.md",
+          "anchor": "| January 1, 2031 | The price begins (`DEC-2026-12-02-05`), at D7's 2031 price of about $36"
+        },
         {
           "path": "dossiers/clean-power/4-specification.md",
           "anchor": "$25 a ton of CO2 in 2030; D7's equal steps to about $46 in 2032; equal steps to $150 in 2037"
@@ -848,7 +853,7 @@
     },
     "care-wage": {
       "basis": "decision",
-      "statement": "$20/hour floor in 2026 dollars, rising with wages: home care and nursing home workers paid with public money from January 2030; child care and pre-K staff from the 2030-31 school year",
+      "statement": "$20/hour floor in 2026 dollars, rising with wages: home care and nursing home workers paid by Medicaid from January 2030 (by the plan from January 2036); child care and pre-K staff from the 2030-31 school year",
       "figures": [
         "$20",
         "2026",
@@ -858,7 +863,7 @@
       "sources": [
         {
           "path": "dossiers/care/4bcd-specification.md",
-          "anchor": "Every worker giving home care or nursing home care paid by Medicaid (from January 1, 2030) or by the plan (from January 1, 2035) is paid at least $20 an hour in 2026 dollars"
+          "anchor": "Every worker giving home care or nursing home care paid by Medicaid (from January 1, 2030) or by the plan (from January 1, 2036) is paid at least $20 an hour in 2026 dollars"
         },
         {
           "path": "dossiers/care/4bcd-specification.md",
@@ -885,7 +890,7 @@
     },
     "cc-dates": {
       "basis": "decision",
-      "statement": "Free care at/below 85% SMI and free pre-K for 4s from the 2030-31 school year; 7% cap from July 2032; pre-K for 3s by 2033-34",
+      "statement": "Free care at/below 85% SMI and free pre-K for 4s from the 2030-31 school year; 7% cap from July 2032; pre-K for every 3-year-old in 2036-37 and a child care place for every child under 3 whose family wants one in 2037-38 (FAM-2.03, DEC-2026-12-04-15)",
       "figures": [
         "85%",
         "2030-31",
@@ -893,7 +898,8 @@
         "7%",
         "2032",
         "3",
-        "2033-34"
+        "2036-37",
+        "2037-38"
       ],
       "sources": [
         {
@@ -906,7 +912,11 @@
         },
         {
           "path": "dossiers/care/4bcd-specification.md",
-          "anchor": "4-year-olds from 2030-31 and 3-year-olds where states are ready; all 3-year-olds by 2033-34"
+          "anchor": "2030-31: FAM-2.01's free tier; FAM-2.02 for 4s, and 3s where ready"
+        },
+        {
+          "path": "dossiers/care/4bcd-specification.md",
+          "anchor": "2036-37: 3-year-olds everywhere; 2037-38: every child under 3 whose family wants a place is offered one"
         }
       ]
     },
@@ -936,14 +946,14 @@
     },
     "cc-parity": {
       "basis": "decision",
-      "statement": "Early educators reach pay parity with elementary teachers by the 2036-37 school year",
+      "statement": "Early educators reach pay parity with elementary teachers by the 2034-35 school year (working date; pulled forward from 2036-37, DEC-2026-12-04-15)",
       "figures": [
-        "2036-37"
+        "2034-35"
       ],
       "sources": [
         {
           "path": "dossiers/care/5bcd-delivery.md",
-          "anchor": "2036-37 school year | Early educators at parity with elementary teachers"
+          "anchor": "2034-35 school year | Early educators at parity with elementary teachers (pulled forward from 2036-37"
         }
       ]
     },
@@ -996,30 +1006,6 @@
         }
       ]
     },
-    "closes": {
-      "basis": "estimate",
-      "statement": "With G24 B's decided sources booked (DEC-2026-11-28-01), the general fund closes in FY2035 and every year from FY2039 to FY2056 (taxes, cuts and the states' payment together); FY2036-38 stay short while the VAT phases in",
-      "figures": [
-        "2035",
-        "2039",
-        "2056",
-        "2036-38"
-      ],
-      "sources": [
-        {
-          "path": "dossiers/foundations/fair-financing/2-settlement.md",
-          "anchor": "**The general fund closes in FY2035 and every year from FY2039.**"
-        },
-        {
-          "path": "dossiers/foundations/fair-financing/2-settlement.md",
-          "anchor": "FY2036-38 stay short ($200.4B, $83.9B, $41.6B)"
-        },
-        {
-          "path": "dossiers/foundations/fair-financing/2-settlement.md",
-          "anchor": "From FY2040 the general fund runs a surplus ($413.1B in FY2040, $1,071.5B in FY2056)"
-        }
-      ]
-    },
     "copay-cap": {
       "basis": "decision",
       "statement": "Copays above twice the poverty line capped at about $1,000 a year (working figure)",
@@ -1035,10 +1021,9 @@
     },
     "cuts": {
       "basis": "decision",
-      "statement": "Settlement: defense flat in real terms and restructured; crop insurance reform; like-kind exchanges ended",
+      "statement": "Settlement: defense held flat in real terms after FY2036 and restructured (G10); crop insurance reformed (G11.2); like-kind exchanges ended (G12.2)",
       "figures": [
-        "2036",
-        "$300"
+        "2036"
       ],
       "sources": [
         {
@@ -1048,26 +1033,22 @@
         {
           "path": "dossiers/foundations/fair-financing/2-settlement.md",
           "anchor": "**crop insurance reformed** (G11.2), **like-kind exchanges ended** (G12.2)"
-        },
-        {
-          "path": "dossiers/foundations/fair-financing/2-settlement.md",
-          "anchor": "the $300 adult credit ends, and the states pay their full current share of long-term care, as they do for health (G1);"
         }
       ]
     },
     "d3": {
       "basis": "estimate",
-      "statement": "D3: every fifth below the top comes out ahead, FY2030-39 average, with G24 B booked (the fourth fifth by $4,435 a household a year), and in FY2040 and FY2050 in every G24 mix",
+      "statement": "D3: every fifth below the top comes out ahead, FY2030-39 average, with G24 B booked (the fourth fifth by $4,609 a household a year), and in FY2040 and FY2050 in every G24 mix",
       "figures": [
         "2030-39",
-        "$4,435",
+        "$4,609",
         "2040",
         "2050"
       ],
       "sources": [
         {
           "path": "dossiers/foundations/fair-financing/2-settlement.md",
-          "anchor": "**Q4 +4,435**"
+          "anchor": "**Q4 +4,609**"
         },
         {
           "path": "dossiers/foundations/fair-financing/2-settlement.md",
@@ -1098,38 +1079,47 @@
     },
     "dem-cost": {
       "basis": "estimate",
-      "statement": "Budget model carries $503.2B over 2030-39 and $51.6B in 2040; about 75% is the agency rebuild.",
+      "statement": "The twelve booked rows: $418.5B over FY2030-39 and $45.35B in FY2040 (after R07-R17 stage 2 batch 7 trimmed CAP-7S and CAP-7, DEC-2026-12-06-02); CAP-7S and CAP-7, the agency rebuild, are $59.8B and $232.7B of it, most of the decade's total",
       "figures": [
         "2030-39",
-        "$51.6 billion",
+        "$418.5 billion",
         "2040"
       ],
       "sources": [
         {
-          "path": "dossiers/foundations/democratic-renewal/7-validation.md",
-          "anchor": "$503.2 billion over FY2030-39 and $51.6 billion in FY2040"
+          "path": "dossiers/foundations/democratic-renewal/6-cost.md",
+          "anchor": "| 2039 | **FY2030-39** | **FY2040** |"
         },
         {
           "path": "dossiers/foundations/democratic-renewal/6-cost.md",
-          "anchor": "about 72-75% of the decade's money ($377.2 billion of the twelve rows' $503.2 billion over FY2030-39 is CAP-7S and CAP-7"
+          "anchor": "| **All twelve** | | **20.6** | **34.7** | **43.2** | **49.2** | **51.0** | **48.6** | **44.2** | **40.8** | **42.3** | **43.8** | **418.5** | **45.35** |"
+        },
+        {
+          "path": "dossiers/foundations/democratic-renewal/6-cost.md",
+          "anchor": "| CAP-7S | The surge (CAP-7S.01, 7S.02), plus $5 billion advanced into FY2029 | 7.0 | 12.0 | 13.0 | 12.0 | 10.0 | 6.0 |"
+        },
+        {
+          "path": "dossiers/foundations/democratic-renewal/6-cost.md",
+          "anchor": "| CAP-7 | The sustained increase (CAP-7.01) | 7.1 | 14.8 | 23.1 | 23.9 | 24.8 | 25.8 | 26.7 | 27.7 | 28.8 | 29.9 | **232.7** | **31.00** |"
         }
       ],
       "rounded": [
         {
-          "figure": "$503 billion",
-          "value": "503.2",
+          "figure": "$45.4 billion",
+          "value": "45.35",
           "scale": 1,
-          "places": 0
+          "places": 1
         }
       ]
     },
     "dem-start": {
       "basis": "decision",
-      "statement": "Voting floor from the first federal general election at least 180 days after enactment: November 5, 2030 if law by May 9, 2030",
+      "statement": "Voting floor from the first federal general election at least 180 days after enactment: November 5, 2030 if law by May 9, 2030; the act's working date is 2029 (DEC-2026-12-04-45), giving election offices most of a year",
       "figures": [
         "180",
         "November 5, 2030",
-        "May 9, 2030"
+        "May 9, 2030",
+        "2029"
       ],
       "sources": [
         {
@@ -1139,6 +1129,14 @@
         {
           "path": "dossiers/foundations/democratic-renewal/5-delivery.md",
           "anchor": "every rule of the floor applies from the first regularly scheduled federal general election held at least 180 days after enactment"
+        },
+        {
+          "path": "dossiers/foundations/democratic-renewal/4-specification.md",
+          "anchor": "Enactment as soon as the votes allow, **in 2029** (working date"
+        },
+        {
+          "path": "dossiers/foundations/democratic-renewal/4-specification.md",
+          "anchor": "so election offices have most of a year to build the floor's systems before November 5, 2030"
         }
       ]
     },
@@ -1314,14 +1312,15 @@
     },
     "floor-start": {
       "basis": "decision",
-      "statement": "The child benefit (FAM-1) and the childless workers' EITC (INC-1) start in 2030",
+      "statement": "The child benefit (FAM-1) starts on R1's passage in 2029 (DEC-2026-11-28-03); the childless workers' EITC (INC-1) from tax year 2030",
       "figures": [
+        "2029",
         "2030"
       ],
       "sources": [
         {
           "path": "dossiers/secure-floor/4-specification.md",
-          "anchor": "Effective for tax year 2030, paid monthly (FAM-1.07)"
+          "anchor": "Effective immediately upon R1 passage in 2029, paid monthly (FAM-1.07; DEC-2026-11-28-03)"
         },
         {
           "path": "dossiers/secure-floor/4-specification.md",
@@ -1402,7 +1401,7 @@
     },
     "hlt-dates": {
       "basis": "decision",
-      "statement": "2029: undo 2025 Medicaid/marketplace cuts; Jan 1 2031 uninsured, individual market and children enrolled, Medicare $5,000 yearly out-of-pocket cap; 2033-2035 Medicaid and job-based move in; everyone by Jan 1 2035",
+      "statement": "2029: undo 2025 Medicaid/marketplace cuts; Jan 1 2031 uninsured, individual market and children enrolled, Medicare $5,000 yearly out-of-pocket cap; 2033-2035 Medicaid and job-based move in; everyone else by Jan 1 2035; Medicaid and CHIP enrollees move only if their state joins under HLT-7.17 (DEC-2026-12-04-09)",
       "figures": [
         "2029",
         "2025",
@@ -1424,6 +1423,10 @@
         {
           "path": "dossiers/care/4-specification.md",
           "anchor": "A $5,000 yearly out-of-pocket cap in traditional Medicare and hearing and vision coverage from January 1, 2031"
+        },
+        {
+          "path": "dossiers/care/4-specification.md",
+          "anchor": "Medicaid and CHIP enrollees, children in wave 1 included, move only if their state has joined under HLT-7.17's election"
         }
       ]
     },
@@ -1487,17 +1490,32 @@
     },
     "imm-cost": {
       "basis": "estimate",
-      "statement": "The decided set: about +$0.16T over FY2030-39 and about +$24.6B in FY2040, with memo 6's health line at two-thirds of care's average use (DEC-2026-11-13-05) and IMM-1's status line on CBO's on-budget figure (DEC-2026-11-25-27)",
+      "statement": "Immigration on the general fund, all (section 6 part 1's table, with the care visa at 75,000 and the early-educator stream booked in R07-R17 stage 2 batch 5): $188.7B over FY2030-39 and $32.0B in FY2040. Part 1's prose (+$0.16T and +$24.6B) predates batch 5",
       "figures": [
-        "$0.16 trillion",
         "2030-39",
-        "$24.6 billion",
+        "$32.0 billion",
         "2040"
       ],
       "sources": [
         {
           "path": "dossiers/immigration/6-cost.md",
-          "anchor": "about **+$0.16 trillion over FY2030-39 (range about −$0.07 to +$0.43 trillion) and about +$24.6 billion in FY2040"
+          "anchor": "| **FY2030-39** | **2040** | Range FY2030-39 | Range 2040 |"
+        },
+        {
+          "path": "dossiers/immigration/6-cost.md",
+          "anchor": "| **Immigration on the general fund, all** | | **4.9** | **14.1** | **16.1** | **16.6** | **18.0** | **18.7** | **20.2** | **23.7** | **26.8** | **29.6** | **188.7** | **32.0** |"
+        },
+        {
+          "path": "dossiers/immigration/6-cost.md",
+          "anchor": "| The care visa at 75,000 and the early-educator stream of 25,000"
+        }
+      ],
+      "rounded": [
+        {
+          "figure": "$0.19 trillion",
+          "value": "188.7",
+          "scale": 0.001,
+          "places": 2
         }
       ]
     },
@@ -1616,15 +1634,20 @@
     },
     "leave-start": {
       "basis": "decision",
-      "statement": "Paid leave benefits start in 2031; contributions in 2030",
+      "statement": "Paid leave contributions from 2030; benefits from January 2031 for birth and bonding, from January 2032 for family care and one's own illness (DEC-2026-12-05-19)",
       "figures": [
         "2031",
-        "2030"
+        "2030",
+        "2032"
       ],
       "sources": [
         {
           "path": "dossiers/secure-floor/4-specification.md",
           "anchor": "12 weeks; 85/69/50 bands; 0.6% to 1.10%; contributions 2030, benefits 2031; job back after 90 days"
+        },
+        {
+          "path": "dossiers/secure-floor/6-cost.md",
+          "anchor": "Benefits keep their January 2031 start: birth and bonding leave first, family care and one's own illness from January 2032"
         }
       ]
     },
@@ -1653,9 +1676,11 @@
     },
     "ltc": {
       "basis": "decision",
-      "statement": "From January 2035 long-term care (home care and nursing home care part) is in the single plan for anyone needing help with three ADLs or serious cognitive impairment; no asset test, no estate recovery",
+      "statement": "From January 2036 (DEC-2026-12-04-50, DEC-2026-12-08-01, 'for now') long-term care (home care and the care part of nursing home care) is in the single plan for anyone needing help with three ADLs or the equivalent; no asset test, no estate recovery; new users phased in over 2036-38, heaviest needs first; everyone meeting the line served by January 2039",
       "figures": [
-        "2035"
+        "2036",
+        "2036-38",
+        "2039"
       ],
       "sources": [
         {
@@ -1664,25 +1689,38 @@
         },
         {
           "path": "dossiers/care/4bcd-specification.md",
-          "anchor": "From January 1, 2035 the plan pays nursing homes and intermediate care facilities for people with intellectual disabilities for nursing, personal care, therapy and supervision, for every resident meeting HLT-9.01's test (or HLT-9.02's), with no asset test."
+          "anchor": "From January 1, 2036 the plan pays nursing homes and intermediate care facilities for people with intellectual disabilities for nursing, personal care, therapy and supervision, for every resident meeting HLT-9.01's test (or HLT-9.02's), with no asset test."
         },
         {
           "path": "dossiers/care/4bcd-specification.md",
           "anchor": "No income or asset test; no estate recovery"
+        },
+        {
+          "path": "dossiers/care/4bcd-specification.md",
+          "anchor": "New users phased in over 2036-38, heaviest needs first"
+        },
+        {
+          "path": "dossiers/care/4bcd-specification.md",
+          "anchor": "everyone served by January 1, 2039"
         }
       ]
     },
     "ltc-bridge": {
       "basis": "decision",
-      "statement": "Five-year bridge from 2030 (more HCBS money tied to shorter waits); estate recovery ends and Medicaid savings limit rises to $10,000 for a single person from 2030",
+      "statement": "Bridge from FY2030 to December 31, 2035 (more HCBS money tied to shorter waits; one more year with the transfer, DEC-2026-12-04-50); estate recovery ends and Medicaid savings limit rises to $10,000 for a single person from 2030",
       "figures": [
         "2030",
+        "2035",
         "$10,000"
       ],
       "sources": [
         {
           "path": "dossiers/care/4bcd-specification.md",
-          "anchor": "The bridge: up to 10 more points of federal match for Medicaid home care, FY2030-34"
+          "anchor": "The bridge: up to 10 more points of federal match for Medicaid home care, FY2030-35"
+        },
+        {
+          "path": "dossiers/care/4bcd-specification.md",
+          "anchor": "6 points FY2030, up to 4 more from FY2032, to December 31, 2035"
         },
         {
           "path": "dossiers/care/4bcd-specification.md",
@@ -1714,7 +1752,7 @@
         },
         {
           "path": "dossiers/foundations/democratic-renewal/6-cost.md",
-          "anchor": "*First matched cycle 2032:* the act is enacted by spring 2030 at the latest"
+          "anchor": "2032 stays the working first cycle"
         },
         {
           "path": "dossiers/foundations/democratic-renewal/4-specification.md",
@@ -1723,25 +1761,6 @@
         {
           "path": "dossiers/foundations/democratic-renewal/4-specification.md",
           "anchor": "To qualify, a candidate raises a set number of small in-state gifts and accepts a lower contribution limit"
-        }
-      ]
-    },
-    "mix": {
-      "basis": "estimate",
-      "statement": "Top 1% and corporations bear 61% of new general-fund revenue over FY2030-39, health contributions left out, with G24 B's VAT and deduction limits booked (the rule asks more than half)",
-      "figures": [
-        "1%",
-        "61%",
-        "2030-39"
-      ],
-      "sources": [
-        {
-          "path": "dossiers/foundations/fair-financing/2-settlement.md",
-          "anchor": "**The revenue-mix test passes at 61%** over FY2030-39"
-        },
-        {
-          "path": "dossiers/foundations/fair-financing/2-settlement.md",
-          "anchor": "the top 1% (by incidence) and corporations (statutory) bear more than half of new general-fund revenue, with health's contributions left out"
         }
       ]
     },
@@ -1886,7 +1905,7 @@
       "sources": [
         {
           "path": "dossiers/care/4bcd-specification.md",
-          "anchor": "a person may hire a relative on the terms their state allowed on December 31, 2034"
+          "anchor": "a person may hire a relative on the terms their state allowed on December 31, 2035"
         },
         {
           "path": "dossiers/care/4bcd-specification.md",
@@ -1953,12 +1972,18 @@
     },
     "states-ltc": {
       "basis": "decision",
-      "statement": "The states pay 100% of their current long-term care spending (settlement S05, HLT-9.09)",
-      "figures": [],
+      "statement": "HLT-9.09 (DEC-2026-12-04-09): a state that joins in health's one election pays 90% of its current long-term care spending; a state that has not joined keeps long-term care for its Medicaid population in Medicaid until it joins, and owes nothing for it",
+      "figures": [
+        "90%"
+      ],
       "sources": [
         {
-          "path": "dossiers/foundations/fair-financing/2-settlement.md",
-          "anchor": "| S05 | The states pay 100% of their current long-term care spending (HLT-9.09)"
+          "path": "dossiers/care/4bcd-specification.md",
+          "anchor": "States that join pay 90% of current long-term care spending, in health's one election"
+        },
+        {
+          "path": "dossiers/care/4bcd-specification.md",
+          "anchor": "keeps long-term care for its Medicaid population in its Medicaid program, with its existing federal match, until it joins"
         }
       ]
     },
@@ -1972,23 +1997,6 @@
         {
           "path": "dossiers/immigration/6-cost.md",
           "anchor": "About 30% of eligible people may not take up status (take-up about 70% [EV-IMM-609])"
-        }
-      ]
-    },
-    "thin": {
-      "basis": "estimate",
-      "statement": "With G24 B booked, FY2036-38 run short ($200.4B, $83.9B, $41.6B) while the VAT phases in and the deduction limits start; the decade (FY2030-39) is $78.5B short",
-      "figures": [
-        "2036-38"
-      ],
-      "sources": [
-        {
-          "path": "dossiers/foundations/fair-financing/2-settlement.md",
-          "anchor": "FY2036-38 stay short ($200.4B, $83.9B, $41.6B)"
-        },
-        {
-          "path": "dossiers/foundations/fair-financing/2-settlement.md",
-          "anchor": "The decade (FY2030-39) is $78.5B short"
         }
       ]
     },
@@ -2150,11 +2158,10 @@
     },
     "ss-act": {
       "basis": "decision",
-      "statement": "The Social Security Solvency and Protection Act of 2030: SS-11.01 full benefits on time (the general fund lends any shortfall, repaid with interest); SS-1.01 12.4% on earnings above $250,000 from January 2031; minimum benefit (SS-3.01) and caregiver credit (SS-B4.01)",
+      "statement": "The Social Security Solvency and Protection Act of 2030: SS-11.01 full benefits on time (the general fund lends any shortfall, repaid with interest); SS-1.01 12.4% on all earnings above the current-law taxable maximum from January 2031, no gap below $250,000 (DEC-2026-11-27-01); minimum benefit (SS-3.01) and caregiver credit (SS-B4.01)",
       "figures": [
         "2030",
         "12.4%",
-        "$250,000",
         "January 2031"
       ],
       "sources": [
@@ -2172,11 +2179,11 @@
         },
         {
           "path": "dossiers/secure-floor/4-specification.md",
-          "anchor": "**12.4% on earnings above $250,000**"
+          "anchor": "**12.4% on all earnings above the current-law taxable maximum, with no gap below $250,000**"
         },
         {
           "path": "dossiers/secure-floor/4-specification.md",
-          "anchor": "From January 2031; the $250,000 line not indexed"
+          "anchor": "From January 2031; earnings between the taxable maximum"
         },
         {
           "path": "dossiers/secure-floor/4-specification.md",
@@ -2380,27 +2387,6 @@
         }
       ]
     },
-    "debt-path": {
-      "basis": "estimate",
-      "statement": "G23 B (DEC-2026-11-25-13): debt falling to 110% of GDP by FY2056; with G24 B booked (DEC-2026-11-28-01), debt is 114.5% of GDP in FY2040 and 110.0% in FY2056",
-      "figures": [
-        "110%",
-        "2056",
-        "114.5%",
-        "2040",
-        "110.0%"
-      ],
-      "sources": [
-        {
-          "path": "dossiers/foundations/fair-financing/7-batch3-revision.md",
-          "anchor": "debt falling to 110% of GDP by FY2056,** about 1.0% of GDP of new deficit reduction phased in over FY2035-39"
-        },
-        {
-          "path": "dossiers/foundations/fair-financing/2-settlement.md",
-          "anchor": "**Debt** is 114.5% of GDP in FY2040, 113.3% in FY2045, 111.4% in FY2050 and **110.0% in FY2056**, the decided goal"
-        }
-      ]
-    },
     "later-steps": {
       "basis": "decision",
       "statement": "G24 B (DEC-2026-11-25-14): G19 B's deduction limits and AGI surtax (2 points above $100K/$200K) stay, then a rebated VAT; the sources' re-scores are the agent's rough arithmetic, not CBO's or JCT's",
@@ -2463,38 +2449,6 @@
         }
       ]
     },
-    "take-home": {
-      "basis": "model",
-      "statement": "Take-home test, FY2040, everything counted: 69.0% of workers ahead before G24 B; 54.6% with G24 B booked (the VAT at 2.88% with G30's rebate, the deduction limits, the surtax and the outside fix), 95.4% below 200% of poverty",
-      "figures": [
-        "2040",
-        "54.6%"
-      ],
-      "rounded": [
-        {
-          "figure": "69%",
-          "value": "69.0",
-          "scale": 1,
-          "places": 0
-        },
-        {
-          "figure": "55%",
-          "value": "54.6",
-          "scale": 1,
-          "places": 0
-        }
-      ],
-      "sources": [
-        {
-          "path": "dossiers/foundations/fair-financing/7-batch3-revision.md",
-          "anchor": "The booked base: Q4 +12,998 in FY2040; 69.0% of workers ahead, 99.5% below 200% of poverty."
-        },
-        {
-          "path": "dossiers/foundations/fair-financing/2-settlement.md",
-          "anchor": "**54.6% of workers come out ahead**, 95.4% below 200% of poverty"
-        }
-      ]
-    },
     "vat-vs-r": {
       "basis": "estimate",
       "statement": "Step 9, part 4.3: like for like (both from FY2035), raising the health contribution beats a rebated VAT on both household tests (55.4% against 50.7% of workers ahead; 98.0% against 91.8% of low-income workers); the VAT was recommended because R was spoken for",
@@ -2510,6 +2464,28 @@
         }
       ],
       "recheck": "The comparison predates G26-G28 (the health fund, DEC-2026-11-25-30 to -32) and G24.1's limited rebate; reread when G24 B is re-scored"
+    },
+    "hc-rule": {
+      "basis": "decision",
+      "statement": "G27 A (DEC-2026-11-25-31) with G27.1a (DEC-2026-11-26-01): the health contribution's rate steps a quarter point at most once a year when the fund's reserve leaves its band",
+      "figures": [],
+      "sources": [
+        {
+          "path": "dossiers/foundations/fair-financing/2-settlement.md",
+          "anchor": "The rate steps a quarter point at most once a year when the reserve leaves the 15-25% band."
+        }
+      ]
+    },
+    "ss-funds": {
+      "basis": "decision",
+      "statement": "G29 A (DEC-2026-11-26-03): no law in the plan diverts Social Security payroll tax away from the trust funds",
+      "figures": [],
+      "sources": [
+        {
+          "path": "dossiers/foundations/fair-financing/2-settlement.md",
+          "anchor": "no law in the plan diverts Social Security payroll tax away from the trust funds"
+        }
+      ]
     }
   },
   "families": [
@@ -2770,7 +2746,7 @@
           "beats": [
             {
               "person": "maya",
-              "text": "After the children are asleep, Maya and Sam go over the month: no premiums, no deductibles, child care capped, the child benefit in. Their taxes are higher than their parents' were. On our estimates every fifth of households below the top comes out ahead on average, but an average isn't a promise for any one family.{c:d3}"
+              "text": "After the children are asleep, Maya and Sam go over the month: no premiums, no deductibles, child care capped, the child benefit in. Their taxes are higher than their parents' were. On our estimates every fifth of households below the top comes out ahead on average, but an average isn't a promise for any one family."
             }
           ]
         }
@@ -2886,5 +2862,139 @@
         }
       ]
     }
-  ]
+  ],
+  "outputs": {
+    "debt-2040": {
+      "kind": "cell",
+      "file": "models/data/whole-federal-budget.csv",
+      "where": {
+        "scenario": "booked_plan",
+        "year": "2040"
+      },
+      "column": "debt_public_pct_gdp",
+      "format": "{:.1f}%",
+      "statement": "Debt held by the public in FY2040, % of GDP, the whole federal budget with the plan as booked (budget model)",
+      "figures": [
+        "2040"
+      ]
+    },
+    "debt-2050": {
+      "kind": "cell",
+      "file": "models/data/whole-federal-budget.csv",
+      "where": {
+        "scenario": "booked_plan",
+        "year": "2050"
+      },
+      "column": "debt_public_pct_gdp",
+      "format": "{:.1f}%",
+      "statement": "Debt held by the public in FY2050, % of GDP, the whole federal budget with the plan as booked (budget model)"
+    },
+    "debt-2056": {
+      "kind": "cell",
+      "file": "models/data/whole-federal-budget.csv",
+      "where": {
+        "scenario": "booked_plan",
+        "year": "2056"
+      },
+      "column": "debt_public_pct_gdp",
+      "format": "{:.1f}%",
+      "statement": "Debt held by the public in FY2056, % of GDP, the whole federal budget with the plan as booked (budget model)",
+      "figures": [
+        "2056"
+      ]
+    },
+    "deficit-2040": {
+      "kind": "cell",
+      "file": "models/data/whole-federal-budget.csv",
+      "where": {
+        "scenario": "booked_plan",
+        "year": "2040"
+      },
+      "column": "deficit_pct_gdp",
+      "format": "{:.1f}%",
+      "statement": "The whole federal deficit in FY2040, % of GDP, the plan as booked (budget model)",
+      "figures": [
+        "2040"
+      ]
+    },
+    "a2": {
+      "kind": "cell",
+      "file": "models/data/goals.csv",
+      "where": {
+        "goal": "a2"
+      },
+      "column": "value",
+      "format": "{:.1f}%",
+      "statement": "A2: the share of workers in the bottom four fifths who come out ahead, employer side counted (household model; DEC-2026-12-01-05)"
+    },
+    "b3": {
+      "kind": "cell",
+      "file": "models/data/goals.csv",
+      "where": {
+        "goal": "b3"
+      },
+      "column": "value",
+      "format": "{:.1f}%",
+      "statement": "B3: working-age households without children in the bottom four fifths losing more than 3% of income, FY2030-39 average, 2030-39 (household model; DEC-2026-12-04-08)",
+      "figures": [
+        "2030",
+        "3",
+        "39"
+      ]
+    },
+    "f2": {
+      "kind": "cell",
+      "file": "models/data/goals.csv",
+      "where": {
+        "goal": "f2"
+      },
+      "column": "value",
+      "format": "${:,.0f}",
+      "statement": "F2: the thinnest average gain of any fifth of households below the top, in any year from FY2030; every fifth below the top comes out ahead in every year from 2030 (household model; DEC-2026-12-01-10)",
+      "figures": [
+        "2030"
+      ]
+    },
+    "ss75": {
+      "kind": "cell",
+      "file": "models/data/goals.csv",
+      "where": {
+        "goal": "ss75"
+      },
+      "column": "value",
+      "format": "{:.2f}%",
+      "sign": true,
+      "statement": "Social Security's 75-year actuarial balance, % of taxable payroll; the test is zero or better (DEC-2026-12-04-01)",
+      "figures": [
+        "75"
+      ]
+    },
+    "b3-max": {
+      "kind": "passage",
+      "file": "dossiers/foundations/fair-financing/memos/R07-R17-stage2-close.md",
+      "anchor": "B3 7.0% on the decade average, and 10.5% or under in every year",
+      "value": "10.5%",
+      "statement": "B3 in its worst single year, FY2030-39, from the booking record of R07-R17 stage 2's close (DEC-2026-12-08-02: every year or nearly)"
+    },
+    "goal-100": {
+      "kind": "passage",
+      "file": "charter/rules-in-force.md",
+      "anchor": "Debt held by the public is under 100% of GDP by FY2056, and the plan aims for under 95%",
+      "value": "100%",
+      "statement": "The debt goal: under 100% of GDP by FY2056 (DEC-2026-12-03-01)",
+      "figures": [
+        "2056"
+      ]
+    },
+    "aim-95": {
+      "kind": "passage",
+      "file": "charter/rules-in-force.md",
+      "anchor": "Debt held by the public is under 100% of GDP by FY2056, and the plan aims for under 95%",
+      "value": "95%",
+      "statement": "The aim: under 95% of GDP by FY2056, a 5-point margin (DEC-2026-12-05-11)",
+      "figures": [
+        "2056"
+      ]
+    }
+  }
 }

@@ -41,6 +41,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 sys.path.insert(0, str(ROOT / 'models' / 'registry'))
 import claims as claim_rules  # noqa: E402  (the shared claim-tracing rules, models/registry/claims.py)
+sys.path.insert(0, str(HERE))
+import outputs as model_outputs  # noqa: E402  (model-output figures, {o:id}; H10)
 
 CONTENT = HERE / 'day.json'
 LOCK = HERE / 'anchors.lock.json'
@@ -51,6 +53,7 @@ REPO = 'https://github.com/fm58cn6g4d-stack/project-2050/blob/'
 TOOLKIT = ROOT / 'models' / 'toolkit.csv'
 
 MARK = re.compile(r'\{c:([a-z0-9-]+)\}')
+OMARK = re.compile(r'\{o:([a-z0-9-]+)\}')  # a model-output figure, read when the page is built (outputs.py)
 MARK_RUN = re.compile(r'(?:\{c:[a-z0-9-]+\})+')
 numbers = claim_rules.numbers
 FREE_NUMBERS = {'2050'}  # the project's name, not a claim
@@ -88,7 +91,12 @@ def load(path=CONTENT):
 
 
 def strip_marks(text):
-    return MARK.sub('', text)
+    return OMARK.sub('', MARK.sub('', text))
+
+
+def fill_outputs(text, outs):
+    """Put each {o:id}'s figure in its place (the preview shows the figure; the site also links its source)."""
+    return OMARK.sub(lambda m: outs[m.group(1)]['text'] if m.group(1) in outs else m.group(0), text)
 
 
 def scene_blocks(scene):
@@ -267,8 +275,14 @@ def validate(content, root=ROOT):
                 p.append(f'claim {cid}: a passage must be one line of at least 12 characters')
         p += [f'claim {cid}: {x}' for x in claim_rules.figure_problems(
             [s['anchor'] for s in c.get('sources', [])], c.get('figures', []), c.get('rounded', []), (), FREE_NUMBERS)]
+    # Model-output figures: each resolves from its file now (outputs.py).
+    try:
+        outs = model_outputs.resolve(content, root)
+    except model_outputs.OutputError as e:
+        p.append(f'model outputs: {e}')
+        outs = {}
     # Reading text: every figure belongs to a claim the same block cites; estimates are worded as estimates.
-    used = set()
+    used, used_out = set(), set()
 
     def check_block(where, text):
         cited = MARK.findall(text)
@@ -282,10 +296,20 @@ def validate(content, root=ROOT):
                 allowed |= numbers(f)
             for r in claims[cid].get('rounded', []):
                 allowed |= numbers(r['figure'])
+        for oid in OMARK.findall(text):
+            if oid not in content.get('outputs', {}):
+                p.append(f'{where}: unknown output {oid}')
+                continue
+            used_out.add(oid)
+            if oid in outs:
+                allowed |= numbers(outs[oid]['text'])
+            for f in content['outputs'][oid].get('figures', []):
+                allowed |= numbers(f)
         loose = numbers(strip_marks(text)) - allowed
         if loose:
             p.append(f'{where}: figures without a cited claim: {sorted(loose)}')
-        if any(claims.get(c, {}).get('basis') in ('estimate', 'model') for c in cited):
+        if (any(claims.get(c, {}).get('basis') in ('estimate', 'model') for c in cited)
+                or any(content.get('outputs', {}).get(o, {}).get('kind') == 'cell' for o in OMARK.findall(text))):
             if not any(w in strip_marks(text).lower() for w in ESTIMATE_WORDS):
                 p.append(f'{where}: cites an estimate but does not say "on our estimates" or "about"')
 
@@ -294,7 +318,7 @@ def validate(content, root=ROOT):
     for where, t in plain_texts(content):
         if numbers(t) - FREE_NUMBERS:
             p.append(f'{where}: a title, framing line or placeholder may not carry a figure: {t[:60]!r}')
-        if MARK.search(t):
+        if MARK.search(t) or OMARK.search(t):
             p.append(f'{where}: no claim marks here')
     for where, t in public_texts(content):
         for hit in banned_hits(t):
@@ -366,6 +390,9 @@ def validate(content, root=ROOT):
     unused = sorted(set(claims) - used)
     if unused:
         p.append(f'claims not used on the page: {unused}')
+    unused_out = sorted(set(content.get('outputs', {})) - used_out)
+    if unused_out:
+        p.append(f'model outputs not used on the page: {unused_out}')
     return p
 
 
@@ -398,6 +425,7 @@ def render(content, lock, family=None, money=None, optional=None):
     days, money, flags = arrange(content, family, money, optional)
     by_id = {s['id']: s for s in content['scenes']}
     people = content['people']
+    outs = model_outputs.resolve(content, ROOT)
 
     def src_url(path, line=None):
         return f'{REPO}{ref}/{esc(path, quote=True)}' + (f'#L{line}' if line else '')
@@ -427,7 +455,7 @@ def render(content, lock, family=None, money=None, optional=None):
                     f'<a href="#{uid}-n{k}" aria-label="Evidence note {k}">{k}</a>' for k in ks) + '</sup>'
 
             def para(text):
-                return MARK_RUN.sub(cite, esc(re.sub(r'\s+(?=\{c:)', '', text)))
+                return MARK_RUN.sub(cite, esc(re.sub(r'\s+(?=\{c:)', '', fill_outputs(text, outs))))
 
             d = s['detail']
             tag = ' <span class="tag">Optional scene</span>' if s.get('optional') else ''
