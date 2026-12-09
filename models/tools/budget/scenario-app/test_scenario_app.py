@@ -470,6 +470,15 @@ console.log(JSON.stringify({all:all,one:one,rev:rev,r:r,fwd:Core.totals(r,[]).de
             self.assertAlmostEqual(o["rev"][i], want[i], places=6)
         self.assertTrue(o["one"] < 0)   # more receipts than the NIH edit costs and S14's half
 
+    def test_every_plan_line_has_a_plain_name(self):
+        # v5 (diagnosis N1): 40 of the plan's 70 tax lines showed only a code (HEC, G1, C38); every line now has a name
+        for p in DATA["taxes"]["plan"] + DATA["plan_lines"]:
+            name = p["label"][len(p["id"]) + 2:] if p["label"].startswith(p["id"] + ": ") else p["label"]
+            self.assertNotEqual(name, p["id"], p["id"])
+            self.assertFalse(re.fullmatch(r"[A-Z0-9-]+", name), p["id"])
+        g1 = next(p for p in DATA["taxes"]["plan"] if p["id"] == "G1")
+        self.assertEqual(g1["label"], "G1: Corporate rate 21% to 28%")
+
     def test_plan_tax_lines(self):
         s15 = next(p for p in self.T["plan"] if p["id"] == "SETTLEMENT-S15")
         self.assertEqual(s15["cat"], "rev_other")

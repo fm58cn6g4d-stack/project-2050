@@ -1,4 +1,4 @@
-# Scenario app (R24.4a, version 4)
+# Scenario app (R24.4a, version 5)
 
 Role: the scenario app's source and build: a single page where Espen edits federal spending by program group, account or plan line and receipts by tax line (version 3, R24.6), switches on what-if cases, and compares scenarios on the whole federal budget. Status: **first version, an Opus draft** (R24.4a, December 3, 2026) for Fable 2b's critique (`DEC-2026-12-03-11`), with the full-recompute path (R24.4b, December 5) under the model-ledger contract ([`../accounts/CONTRACT.md`](../accounts/CONTRACT.md)). It changes no adopted input, baseline or booked figure, and books nothing. What it does and approximates is in [`scenario-app-v1.md`](../../../../dossiers/foundations/fair-financing/notes/scenario-app-v1.md). **Version 2** (December 6) is described in [`scenario-app-v2.md`](../../../../dossiers/foundations/fair-financing/notes/scenario-app-v2.md). It builds Espen's answers to Fable's review:
 - packages (P4, draft, not decided) as levers and ready-made scenarios;
@@ -26,6 +26,13 @@ Its second step (0.4.1) adds the trust funds and the offset (diagnosis F1, F6, U
 Its third step (0.4.2) counts the fund-paid lines (diagnosis F2). The thirteen plan lines a dedicated fund pays for (the health fund's HLT lines and S19; the education fund's EDU-1, EDU-3 and FAM-2), and account or group edits reaching their proposed accounts, are no longer "needs the full model". By default they count in full, because Espen holds both funds' rates (`DEC-2026-12-06-03`: the health contribution on its booked path; `DEC-2026-12-06-04`: the education fund at 1.65 points), so a trim lowers debt in full. As a labeled alternative the reader can let the fund's rule answer, as package P4's memo nets its trims (`p4_data()["net"]`): from the rule's first year the fund's rate answers its share in receipts (29.6% for the health fund from FY2040, G27 A; 61.25% for the education fund from FY2036), carried in the reform as its own revenue row (`kind:id:fund`). S05 and S16, whose payment answers to another booked line, and the health contribution's own tax lines stay locked.
 
 Its fourth step (0.4.3) shows the budget by category (diagnosis F3), in a fold under the whole-budget table: mandatory, discretionary and net interest outlays, and receipts by CBO's five categories, for current law (CBO's categories in `fiscal-baseline.csv`), the booked plan (its lines placed by the accounts and tax lines they reach) and the scenario, for a chosen year. What is not yet placed on an account or a tax line has its own row, so each column adds up exactly to the whole budget (tested).
+
+**Version 5** (December 9, evening) works down round 2 of the same diagnosis (its last section). Its first step (0.5.0) changes no figure:
+- every plan line named: the plan's tax lines took names only from the bills' rows of `provisions.csv`, so 40 of 70 showed a bare code (HEC, G1, C38); names now come from every row;
+- on a phone, a "Start here" question goes to the filled-in form and a pick goes to the line; the result strip is two lines; the cards sit two to a row; the whole-budget table shows three years;
+- every chart is drawn at the width it is shown at, so its text stays legible on a phone; "Zoom to the plan" (on by default) bounds the debt charts by the booked plan, the scenarios and the goal lines, and names current law's FY2056 level where it leaves the chart;
+- after "Apply", a line under the form says what the edit did to FY2056 debt;
+- the order: result, editor, your changes (the change list, then saving and comparing), then packages and what-ifs; the glossary brought up to date.
 
 ## Files
 
