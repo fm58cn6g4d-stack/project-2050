@@ -843,9 +843,9 @@ Role: every workstream and recommendation the project adopted or proposed from a
 
 | Status | Rows |
 | --- | ---: |
-| done | 53 |
-| owed, work item | 33 |
-| owed, small | 30 |
+| done | 57 |
+| owed, work item | 31 |
+| owed, small | 28 |
 | deferred on purpose | 18 |
 | owed, needs a booking | 15 |
 | owed, needs Espen | 10 |
@@ -903,7 +903,7 @@ Role: every workstream and recommendation the project adopted or proposed from a
 | WS-031 | R24.4b | The full-recompute path: `run.py` reads an app scenario and the app shows the results | done | Done in #631: the scenario app's recompute path | None |
 | WS-032 | R24.4c | Publish the app as a private Claude artifact | owed, small | No artifact link for the app is recorded in the repository (the note says "republished to the same artifact" after each rebuild) | Confirm with the lead whether it was published; if not, publish and record the link in the app's README |
 | WS-033 | R24.5 | The baseline computed from the account ledger (option B's "ledger as base later") | owed, work item | Decided (`DEC-2026-12-01-22`); not started | Unblocked by #631. First job: route the Social Security, Medicare and plan-line edits through the funds model and the recovery budget's case; 2-3 Most capable sessions |
-| WS-034 | R24.6 | Receipts by source and a tax-expenditure layer; item 7's tax candidates priced | owed, needs a booking | Item 7's candidates (`DEC-2026-12-01-21`) are for R07-R17; the receipts layer is not built; tax lines stay in what-ifs until then (`DEC-2026-12-04-11`) | After R24.3a |
+| WS-034 | R24.6 | Receipts by source and a tax-expenditure layer; item 7's tax candidates priced | owed, needs a booking | Data layer built (R24.6: `models/data/budget/receipts/`, the lines add up exactly to the five categories; JCT's tax expenditures beside them, never in totals); item 7's tax candidates priced or closed (WS-054 to WS-057); the scenario app's editing by tax source is R24.6's second PR. Pricing item 7 in the packages stays with R07-R17 | The app PR; then the packages |
 | WS-035 | R24.7 | Review, coverage audit and release assessment | owed, work item | Not started | After the steps above |
 | WS-036 | `DEC-2026-12-01-25` | The explorer shows the single plan gross | owed, needs a booking | Waits on the health booking exporting the replaced amounts by account (RF-069) | With the next health booking |
 | WS-037 | Board, R24 (Espen, November 30) | Account- and program-level funding over time, including before FY2025 | done | #544, #546 (history from FY2010; USASpending from FY2017) | — |
@@ -928,10 +928,10 @@ Role: every workstream and recommendation the project adopted or proposed from a
 | WS-051 | Insights, §6 cand. C3 | Unobligated FY2025 Homeland Security balances (about $108B of outlays in FY2029-35) | owed, work item | In the `-12-01-21` list (unobligated only); not priced in #605; only IMM-3.07's wall money is booked (at zero) | Estimate the mid-2029 unobligated share; price in stage 2 |
 | WS-052 | Insights, §6 cand. C4 | FY2025 defense "Reconciliation" balances | owed, needs Espen | Not in the `-12-01-21` list and never put to Espen; S07/S08 start FY2036 | Fork: price unobligated defense balances like C3, or drop (about $37B in FY2029-35) |
 | WS-053 | Insights, §6 cand. C5 | Discretionary defense, whole category (listed for scale) | done | S07/S08 booked (`DEC-2026-11-24-01`, `2-settlement.md`) | — |
-| WS-054 | Insights, §6 cand. C6 | Stepped-up basis at death | owed, work item | In the `-12-01-21` list, not priced. `3-budget-scan.md`: row G6 already taxes gains at death above an exemption | Price only what lies beyond G6 (the exemption) |
-| WS-055 | Insights, §6 cand. C7 | Preferential rate on carried interest | owed, small | `3-budget-scan.md` and `memos/G12-tax-breaks.md`: carried interest is already taxed as ordinary income in C38 | Confirm C38 covers it, then close as already booked |
-| WS-056 | Insights, §6 cand. C8 | Like-kind exchanges beyond S10 | owed, small | S10 ends exchanges beyond the $500K REV-TS9 cap (`DEC-2026-11-24-06`); the residual looks nil | Confirm the residual, then close |
-| WS-057 | Insights, §6 cand. C9 | Pass-through deduction (199A) | owed, work item | Above $450K "probably through row G9 (… unconfirmed)" (`3-budget-scan.md`); not priced | Confirm G9's reach; price below $450K in R24.6 |
+| WS-054 | Insights, §6 cand. C6 | Stepped-up basis at death | done | `models/data/budget/receipts/item7-tax-candidates.csv` (R24.6): G6 books $91.6B in FY2040; what lies beyond it (the exemption) is at most $41.6B, an upper bound from JCT's tax expenditure; closed, no booking proposed | — |
+| WS-055 | Insights, §6 cand. C7 | Preferential rate on carried interest | done | `models/data/budget/receipts/item7-tax-candidates.csv` (R24.6): booked inside C38 (and HS3 above $1M); JCT has no separate item; closed | — |
+| WS-056 | Insights, §6 cand. C8 | Like-kind exchanges beyond S10 | done | `models/data/budget/receipts/item7-tax-candidates.csv` (R24.6): what is left is the deferral kept under the $500K cap (at most $12.2B in FY2040), kept by design (G12.2); closed | — |
+| WS-057 | Insights, §6 cand. C9 | Pass-through deduction (199A) | done | `models/data/budget/receipts/item7-tax-candidates.csv` (R24.6): G9 reverses the 2025 law's permanent 199A above $450K; below it, $49.6B in FY2040 (low $42.2B; JCT's distribution), priced, not recommended (`DEC-2026-11-15-03`) | Only if the packages fall short |
 | WS-058 | Insights, §5 later work L1 | Check CHIP's halving after FY2029 (CBO convention?) before citing | owed, small | No check found on main | Check CBO's CHIP funding convention; note it in §5 |
 | WS-059 | Insights, §5 later work L2 | Allocate FAM-1's replacement of the credits so OUT-01's net shows by account | done | `DEC-2026-12-02-03`; FAM-1 split in `policy-accounts.csv` (#562, fad6689c) | — |
 | WS-060 | Insights, §4 later work L3 | Tie state UI administration and DOL training to their accounts | done | #550 (R24.3): LAB-8 → 016-0174; LAB-11/LAB-18 → 016-0179/016-8042 | — |

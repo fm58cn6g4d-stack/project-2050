@@ -1,0 +1,374 @@
+                                                           Table 1.--Tax Expenditure Estimates By Budget Function, Fiscal Years 2025 - 2029 [1]
+
+                                                                                                                  [Billions of Dollars]
+
+                                                                                                                               Corporations                                Individuals                   Total
+                                               Function                                                             2025     2026    2027        2028    2029    2025    2026    2027    2028    2029    2025-29
+
+     National Defense
+      Deduction for overnight-travel expenses of national guard
+       and reserve members...........................................................................                  ---     ---         ---     ---     ---    0.3     0.3     0.3     0.3     0.3        1.5
+      Exclusion of military disability benefits................................................                        ---     ---         ---     ---     ---    0.4     0.4     0.4     0.4     0.4        1.9
+      Exclusion of combat pay.......................................................................                   ---     ---         ---     ---     ---    0.9     0.9     1.0     1.0     1.1        4.9
+      Exclusion of benefits and allowances to armed forces personnel.........                                          ---     ---         ---     ---     ---    7.3     7.6     7.8     8.0     8.3       39.0
+     International Affairs
+      Election to deduct foreign taxes instead of a credit...............................                             1.6      1.6        1.8     1.8     1.9      ---     ---     ---     ---     ---       8.7
+      Deduction for foreign-derived intangible deduction eligible
+       income derived from trade or business within the United States........                                        14.6     14.9    14.3       15.0    15.7      ---     ---     ---     ---     ---      74.5
+34
+
+
+
+
+      Reduced tax rate on active income of controlled foreign
+       corporations.........................................................................................         47.6     39.9    37.9       39.5    41.0      ---    ---      ---     ---    ---      205.8
+      Exclusion of foreign earned income:
+          Salary...............................................................................................        ---     ---         ---     ---     ---    4.5     5.3     5.6     6.0     6.4       27.9
+          Housing............................................................................................          ---     ---         ---     ---     ---    0.7     0.8     0.8     0.8     0.8        3.9
+      Exclusion of certain allowances for Federal employees
+       abroad..................................................................................................       ---      ---        ---     ---     ---     1.7     1.8     1.8     1.9     2.0        9.2
+      Exclusion of certain income of CFCs under 951 and 951A…................                                         4.9      3.9        3.4     3.8     4.0      ---     ---     ---     ---     ---      20.0
+      Special rules for interest-charge domestic international sales
+       corporations.........................................................................................          2.5      2.6        2.8     2.9     3.0      ---     ---     ---     ---    ---       13.8
+      Election to be taxed on notional shipping income based on
+       tonnage................................................................................................        0.1     0.1         0.1     0.1     0.1      ---     ---    ---     ---     ---        0.5
+     General Science, Space, and Technology
+      Credit for increasing research activities ...............................................                      32.1     34.3    36.6       38.9    41.3     1.0     1.1     1.1     1.2     1.3      188.9
+      Expensing of research and experimental expenditures..........................                                  41.4     34.0    18.3        6.5     0.9     1.3     1.1     0.6     0.2     [2]      104.1
+     Energy
+      Residential clean energy credit..............................................................                    ---     ---         ---     ---     ---   12.4     3.3      ---     ---     ---      15.7
+      Energy efficient home improvement credit...........................................                              ---     ---         ---     ---     ---    2.4     0.6      ---     ---     ---       3.0
+                                                                                                                           Corporations                             Individuals                   Total
+                                              Function                                                            2025    2026    2027    2028    2029    2025    2026    2027    2028    2029    2025-29
+
+     Credits for alternative technology vehicles:
+        Clean vehicle credit [3]....................................................................               ---     ---     ---     ---     ---     3.5      ---     ---     ---     ---       3.5
+        Credit for qualified commercial clean vehicles….............................                               2.1     1.0     0.6     0.5     0.5      ---     ---     ---     ---     ---       4.8
+        Credit for previously owned plug-in electric vehicles [3]...............                                    ---     ---     ---     ---     ---    0.6      ---     ---     ---     ---       0.6
+     Credit for production of clean hydrogen [3]..........................................                         [2]     [2]     0.1     0.1     0.1     [2]     [2]     [2]     [2]     [2]        0.4
+     Clean fuel production [3].......................................................................              2.1     5.1     6.6     8.6    10.6      ---    [2]     [2]     [2]     [2]       33.1
+     Credits for electricity production from renewable resources................                                   4.0     5.1     6.5     7.6     7.7     0.2     0.3     0.3     0.4     0.4       32.6
+     Clean electricity production credit .......................................................                   ---     ---     [2]     0.2     0.5     ---     0.8     [2]     [2]     [2]        0.8
+     Credit for carbon oxide sequestration....................................................                     0.7     1.1     1.7     2.4     3.2      ---     ---     ---     ---     ---       9.2
+     Energy credit ........................................................................................       18.9    25.0    10.0     5.2     1.2     3.6     4.8     1.9     1.0     0.2       71.7
+     Clean electricity ITC.............................................................................            ---     0.8     7.3     5.7     1.4     ---     0.1     0.8     0.6     0.2       16.8
+     Credit for alternative fuel vehicle refueling property............................                            0.1     0.1     [2]     [2]     [2]     0.1     [2]     [2]      ---     ---       0.3
+     Credit for construction of energy-efficient new homes.........................                                0.4     0.4     0.2     0.2     0.1     0.3     0.2     [2]      ---     ---       1.9
+     Advanced manufacturing production credit..........................................                            4.6     1.7     1.5     4.2     6.4     0.5     0.2     0.1     0.4     0.6       20.1
+35
+
+
+
+
+     Advanced manufacturing investment credit..........................................                            5.8     9.6    10.9     9.9     5.3     0.6     1.1     1.2     1.1     0.6       46.2
+     Zero emission nuclear power production credit....................................                             2.7     2.8     2.9     2.9     3.0     [2]     [2]     [2]     [2]     [2]       14.3
+     Amortization of geological and geophysical expenditures
+      associated with oil and gas exploration...............................................                       [2]     [2]     [2]     [2]     [2]     [2]     [2]     [2]     [2]     [2]        0.3
+     Depreciation recovery periods for energy-specific items [4]:
+        Five-year MACRS for certain energy property (solar, wind,
+          etc.)................................................................................................    0.1     0.1     0.1     0.1     0.1     [2]     [2]     [2]     [2]     [2]        0.5
+        10-year MACRS for smart electric distribution property................                                     0.1     0.1     0.1     0.1     0.1      ---     ---     ---     ---     ---       0.3
+        15-year MACRS for certain electric transmission property............                                       0.1     0.1     0.1     0.1     0.1      ---     ---     ---     ---     ---       0.3
+        15-year MACRS for natural gas distribution line............................                                0.1     0.1     0.1     0.1     0.1      ---     ---     ---     ---     ---       0.3
+     Excess of percentage over cost depletion:
+        Oil and gas.......................................................................................         0.7     0.7     0.7     0.7     0.7     [2]     [2]     [2]     [2]     [2]        3.4
+        Other fuels........................................................................................        0.1     0.1     0.1     0.1     0.1     [2]     [2]     [2]     [2]     [2]        0.6
+     Expensing of exploration and development costs:
+        Oil and gas.......................................................................................         0.5     0.5     0.5     0.4     0.4     [2]     [2]     [2]     [2]     [2]        2.3
+     Exceptions for publicly-traded partnership with qualified income
+      derived from certain energy-related activities.....................................                           ---     ---     ---    ---     ---     0.4     0.7     0.9     1.1     1.2        4.4
+                                                                                                                            Corporations                                  Individuals                   Total
+                                               Function                                                          2025     2026     2027     2028     2029     2025     2026     2027    2028    2029    2025-29
+
+     Natural Resources and Environment
+      Expensing of timber-growing costs.......................................................                     0.3      0.3      0.3      0.3      0.3      [2]      [2]      [2]     [2]     [2]       1.5
+      Amortization and expensing of reforestation expenditures...................                                  [2]      [2]      [2]      [2]      [2]      0.1      0.1      0.1     0.1     0.1       0.7
+      Treatment of income from exploration and mining of natural
+       resources as qualifying income under the publicly-traded
+       partnership rules..................................................................................         ---      ---      ---      ---      ---      ---      0.1      0.1     0.1     0.1       0.3
+     Agriculture
+      Two-year carryback period for net operating losses attributable
+       to farming............................................................................................      0.3      0.3      0.3      0.3      0.3      0.1      0.1      0.1     0.1     0.1       1.8
+      Expensing of soil and water conservation expenditures........................                                [2]      [2]      [2]      [2]      [2]      0.1      0.1      0.1     0.1     0.1       0.5
+      Expensing by farmers for fertilizer and soil conditioner costs..............                                 [2]      [2]      [2]      [2]      [2]      0.1      0.0      0.1     0.1     0.1       0.4
+      Income averaging for farmers and fishermen........................................                            ---      ---      ---      ---      ---     0.3      0.3      0.3     0.3     0.3       1.5
+     Commerce and Housing
+      Reduced rates of tax on dividends and long-term capital gains............                                    ---      ---      ---      ---      ---    253.5    252.3    247.4   247.6   252.1   1,253.0
+36
+
+
+
+
+      Credit for low-income housing .............................................................                13.9     14.8     15.8     16.9     18.0       0.2      0.2      0.2     0.2     0.2      80.3
+      Credit for employer-paid FICA taxes on tips........................................                         0.8      0.9      0.9      1.0      1.0       1.8      1.9      2.0     2.2     2.3      14.9
+      Credit for rehabilitation of historic structures.......................................                     1.0      1.1      1.1      1.2      1.3       0.4      0.4      0.5     0.5     0.5       7.9
+      Deduction for tips..................................................................................         ---     ---      ---      ---      ---       5.0      6.9      7.2     7.6     1.9      28.6
+      Deduction for overtime pay...................................................................                ---     ---      ---      ---      ---      16.4     21.9     22.4    23.0     5.8      89.6
+      Exclusion of capital gains on sales of principal residences...................                               ---      ---      ---      ---      ---     50.0     57.0     64.7    69.0    72.3     313.1
+      Exclusion of interest on State and local government qualified
+       private activity bonds for rental housing.............................................                      0.3      0.3      0.3      0.4      0.4      1.3      1.4      1.5     1.5     1.6       9.0
+      Exclusion of interest on State and local government qualified
+       private activity bonds for owner-occupied housing [5].......................                                0.2      0.2      0.2      0.2      0.2      0.8      0.9      0.9     0.9     1.0       5.5
+      Exclusion of interest on State and local government
+       small-issue qualified private activity bonds........................................                        [2]      [2]      [2]      [2]      [2]      0.1      0.1      0.1     0.1     0.1       0.5
+      Limitation on deduction for FDIC premiums*......................................                            -1.8     -1.8     -1.9     -1.9     -1.9       ---      ---     ---     ---     ---      -9.3
+      Deduction for mortgage interest on owner-occupied
+       residences.............................................................................................     ---      ---      ---      ---      ---     45.5     53.0     53.5    54.1    54.9     261.1
+      Limitation on net interest deduction to 30 percent of adjusted
+       taxable income*...................................................................................        -10.3    -12.5    -13.6    -13.5    -13.6     -1.0     -1.2     -1.3    -1.3    -1.3     -69.8
+      Depreciation of equipment in excess of the alternative
+       depreciation system [4]........................................................................           34.2     35.0     34.9     35.4     35.4      24.3     24.5     24.1    24.4    24.3     296.4
+                                                                                                                          Corporations                           Individuals                   Total
+                                              Function                                                           2025    2026   2027     2028   2029   2025    2026    2027    2028    2029    2025-29
+
+     Depreciation of rental housing in excess of alternative
+      depreciation system.............................................................................            0.6     0.6    0.5      0.5    0.4    6.2     5.5     4.9     4.3     3.6       27.1
+     Depreciation of buildings other than rental housing in
+      excess of alternative depreciation system............................................                       1.7     6.7   10.6     10.5   10.4    1.7     6.9    10.7    10.6    10.5       80.2
+     Limit net operating loss deduction*......................................................                   -1.3    -0.7   -0.7     -0.8   -0.9   -0.4    -0.2    -0.2    -0.2    -0.3       -5.7
+     Insurance companies (other than life insurance companies)
+      two-year net operating loss carryback.................................................                      3.9     4.2    4.3      4.4    4.6     ---     ---     ---     ---    ---       21.4
+     Expensing under section 179 of depreciable business
+      property................................................................................................    1.0     0.9    0.8      0.7    0.7    7.7     6.5     5.9     5.4     5.0       34.6
+     Expensing of magazine circulation expenditures..................................                             0.1     0.1    0.1      0.1    0.1    0.1     0.1     0.1     0.1     0.1        0.7
+     Amortization of business startup costs..................................................                     [2]     [2]    [2]      [2]    [2]    0.2     0.2     0.2     0.2     0.2        1.2
+     Expensing of costs to remove architectural and transportation
+      barriers to the handicapped and elderly...............................................                      [2]     [2]    [2]      [2]    [2]    [2]     [2]     [2]     [2]     [2]        0.3
+     Deduction for qualified business income..............................................                        ---     ---    ---      ---    ---   75.5    76.4    77.8    79.4    80.8      389.9
+37
+
+
+
+
+     Distributions in redemption of stock to pay various taxes
+      imposed at death..................................................................................          ---     ---    ---      ---    ---    0.1     0.1     0.1     0.1     0.1        0.5
+     Cash accounting, other than agriculture................................................                      0.6     0.6    0.6      0.6    0.6    2.6     2.7     2.8     2.9     3.0       17.1
+     Deferral of certain advance payments...................................................                      1.5     1.5    1.6      1.6    1.7    0.5     0.5     0.5     0.5     0.5       10.3
+     Deferral of gain on non-dealer installment sales...................................                          5.0     5.3    5.6      5.9    6.3    1.4     1.5     1.6     1.6     1.7       35.9
+     Completed contract rules.......................................................................              0.8     1.2    1.1      1.1    1.1    0.1     0.6     0.5     0.4     0.3        7.3
+     Limitation on active passthrough losses in excess of
+      $500,000/$250,000*............................................................................               ---    ---    ---      ---    ---   -2.0    -1.8    -1.7    -1.3    -2.6       -9.4
+     Inventory methods and valuation:
+        Last in first out.................................................................................        1.6     1.6    1.6      1.6    1.6    0.4     0.4     0.4     0.4     0.4        9.9
+        Lower of cost or market...................................................................                0.1     0.1    0.1      0.1    0.1    [2]     [2]     [2]     [2]     [2]        0.3
+     Exemption of credit union income........................................................                     7.0     2.8    3.0      3.3    3.5     ---     ---     ---     ---     ---      19.6
+     Special treatment of life insurance company reserves...........................                              2.4     2.5    2.6      2.8    2.9     ---     ---     ---     ---     ---      13.1
+     Tax-exempt status and election to be taxed only on investment
+      income for certain small property and casualty insurance
+      companies............................................................................................       2.0     2.1    2.2      2.4    2.5    0.2     0.2     0.2     0.2     0.2       12.2
+     Proration for property and casualty insurance
+      companies............................................................................................       0.3     0.3    0.3      0.3    0.4     ---     ---     ---     ---     ---       1.6
+                                                                                                                           Corporations                               Individuals                   Total
+                                                Function                                                          2025    2026    2027    2028    2029    2025     2026    2027     2028    2029    2025-29
+
+      Special deduction for Blue Cross and Blue Shield companies..............                                     0.1     0.1     0.1     0.1     0.1      ---      ---     ---      ---     ---       0.6
+      Interest rate and discounting period assumptions for
+       reserves of property and casualty insurance companies......................                                 1.7     1.7     1.9     2.1     2.4      ---      ---     ---      ---     ---       9.8
+      Exclusion of capital gains at death........................................................                   ---    ---     ---     ---     ---    66.3     72.5    76.4     79.9    84.2      379.3
+      Carryover basis of appreciated property transferred by gift..................                                 ---     ---     ---     ---     ---   16.5     15.1    13.3     12.0    11.2       68.1
+      Deferral of gain on like-kind exchanges................................................                      2.5     2.5     2.5     2.6     2.7     8.3      8.3     8.1      8.0     8.1       53.6
+      Exclusion of gain from certain small business stock.............................                              ---     ---     ---     ---    ---     4.4      4.9     5.1      5.3     5.9       25.7
+      Deduction for premiums for qualified mortgage insurance...................                                    ---     ---     ---     ---     ---     ---     0.9     1.3      1.3     1.4        4.9
+      Deduction for interest on personal vehicle loans...................................                           ---     ---     ---    ---     ---     2.9      6.2     8.6     10.3     2.7       30.7
+      Exclusion for agricultural loan interest.................................................                     ---     ---     ---    ---     ---     [2]      0.1     0.1      0.1     0.2        0.5
+      Income recognition rule for gain or loss from section 1256
+       contracts...............................................................................................    0.1     0.1     0.1     0.1     0.1      3.5      3.3     3.3      3.3     3.3      17.5
+      Exemptions from imputed interest rules................................................                       [2]     [2]     [2]     [2]     [2]      1.2      1.3     1.4      1.4     1.5       6.9
+      Surtax on net investment income*.........................................................                     ---     ---    ---     ---     ---    -60.5    -61.4   -61.4    -62.4   -64.2    -309.8
+38
+
+
+
+
+      Minimum rate of interest for certain determinations related to life
+       insurance contracts..............................................................................           0.1     0.2     0.2     0.3     0.4      0.1      0.2     0.2      0.3     0.4       2.4
+      Limitation on deductibility of wagering losses                                                                                                         ---    -0.1    -0.1     -0.1    -0.1      -0.5
+     Transportation
+      Treatment of employer-paid transportation benefits (parking,
+       van pools, and transit passes, black car services)................................                         -3.4    -3.5    -3.6    -3.7    -3.9      8.9      9.2     9.6      9.9   10.3       30.0
+      Exclusion of interest on State and local government qualified
+        private activity bonds for private airports, spaceports, docks, and
+        mass-commuting facilities..................................................................                0.2     0.2     0.2     0.3     0.3     0.9      1.0     1.0      1.1     1.1        6.2
+      Exclusion of interest on State and local government qualified
+        private activity bonds for highway projects and rail-truck
+        transfer facilities.................................................................................       [2]     [2]     [2]     [2]     [2]     0.2      0.2     0.2      0.2     0.2        1.2
+      Deferral of tax on capital construction funds of shipping
+        companies...........................................................................................       0.1     0.1     0.1     0.1     0.1      ---      ---     ---      ---     ---       0.3
+      Railroad track maintenance credit …..............................................                            0.2     0.2     0.2     0.2     0.2      ---      ---     ---      ---     ---       1.3
+     Community and Regional Development
+      New markets tax credit..........................................................................             1.4     1.5     1.7     1.8     2.0      [2]      [2]     [2]      [2]     [2]       8.5
+                                                                                                                  Corporations                                            Individuals                             Total
+                                          Function                                                   2025      2026       2027       2028      2029        2025       2026      2027       2028       2029       2025-29
+
+      Exclusion of interest on State and local government qualified
+       private activity bonds for sewage, water, and hazardous waste
+       facilities............................................................................................... 0.1        0.1        0.1       0.1     0.1      0.3     0.3     0.3       0.3        0.3              1.9
+      Qualified opportunity zones..................................................................              1.0        0.2       -3.6       2.0     1.8      4.7     0.9 -17.9       10.1         8.8              7.8
+      National disaster relief........................................................................... - - - - - - - - - - - - - - - - - - - Estimate Contained in Other Provisions - - - - - - - - - - - - - - - - - - -
+      Trump accounts.....................................................................................         ---        ---        ---        ---     ---    0.7     6.5     3.6       3.6         [2]           14.4
+     Education, Training, Employment, and Social Services
+      Education and training:
+      Credits for tuition for post-secondary education [3].............................                           ---        ---        ---        ---     ---   13.9    13.3    13.0     12.8        12.9            65.9
+      Credit for holders of qualified zone academy bonds
+       (new issues repealed by TCJA) [6][3][7]............................................                       [2]        [2]        [2]        [2]     [2]     0.1     0.1     0.1       0.1        0.1              0.7
+      Qualified school construction bonds [6][3][7]......................................                         ---        ---        ---        ---     ---    0.6     0.6     0.6       0.5        0.5              2.8
+      Exclusion of income attributable to the discharge of certain
+        student loan debt and certain Federal and State education loan
+39
+
+
+
+
+        repayment programs...........................................................................             ---        ---        ---        ---     ---    4.2     3.6     4.1       4.0        4.4            20.3
+      Exclusion of scholarship and fellowship income..................................                            ---        ---        ---        ---     ---    5.2     5.4     5.6       5.7        5.9            27.8
+      Exclusion of employer-provided tuition reduction benefits..................                                 ---        ---        ---        ---     ---    0.3     0.4     0.4       0.4        0.4              1.9
+      Exclusion of employer-provided education assistance
+        benefits................................................................................................  ---        ---        ---        ---     ---    1.7     1.8     1.9       1.9        2.0              9.3
+      Exclusion of interest on State and local government qualified
+        private activity bonds for private nonprofit and qualified public
+        educational facilities...........................................................................        0.6        0.6        0.6       0.7     0.7      2.5     2.7     2.8       2.8        2.9            17.0
+      Exclusion of interest on State and local government qualified
+        private activity bonds for student loans..............................................                   0.1        0.1        0.1       0.1     0.1      0.2     0.2     0.2       0.2        0.3              1.5
+      Deduction for charitable contributions to educational
+       institutions...........................................................................................   1.5        1.2        1.0       1.0     1.0      9.1    10.3    10.9     11.4        12.0            59.4
+      Exclusion from UBTI of certain payments to controlling
+       exempt organizations...........................................................................           [2]        [2]        [2]        [2]     [2]      ---     ---     ---       ---        ---             0.1
+      Deduction for interest on student loans.................................................                    ---        ---        ---        ---     ---    2.6     2.5     2.6       2.6        2.7            12.9
+      Exclusion of tax on earnings of qualified tuition programs:
+          Prepaid tuition programs..................................................................              ---        ---        ---        ---     ---    0.2     0.2     0.2       0.2        0.2              1.1
+          Savings account programs...............................................................                 ---        ---        ---        ---     ---    5.3     5.3     5.5       5.8        6.0            27.9
+                                                                                                                           Corporations                                 Individuals                   Total
+                                               Function                                                           2025    2026    2027    2028    2029     2025     2026     2027     2028    2029    2025-29
+
+     Exclusion of earnings of Coverdell education savings accounts...........                                       ---     ---     ---     ---      ---     0.3      0.3      0.2      0.2     0.2       1.3
+     Tax credit for contributions to scholarship granting organizations ......                                      ---     ---     ---     ---      ---      ---      ---     1.9      2.9     3.3       8.0
+     Employment:
+     Credit for family and medical leave......................................................                     0.3     0.3     0.4     0.5      0.6      [2]      [2]      [2]      [2]     [2]       2.2
+     Work opportunity tax credit..................................................................                 0.9     0.5     0.2     0.1      0.1      0.4      0.2      0.1      [2]     [2]       2.5
+     Exclusion of employee awards..............................................................                    ---     ---     ---     ---      ---      0.5      0.5      0.5      0.5     0.6       2.6
+     Exclusion of housing allowances for ministers.....................................                             ---     ---     ---     ---      ---     1.0      1.1      1.1      1.2     1.2       5.7
+     Treatment of meals and lodging (other than military)...........................                              -1.8    -3.3    -2.9    -3.0     -3.1     11.5     11.6     11.7     11.8    12.0      44.5
+     Exclusion of miscellaneous fringe benefits...........................................                          ---     ---     ---     ---     ---     10.2     10.6     11.0     11.4    11.8      54.9
+     Treatment of employee moving expenses*...........................................                              ---     ---     ---    ---      ---     -1.0     -1.1     -1.1     -1.1    -1.1      -5.3
+     Exclusion of employer-provided (on-site) gyms...................................                               ---    ---     ---     ---      ---      2.0      2.0      2.1      2.2     2.3      10.7
+     Limits on deductible compensation [8]*...............................................                        -5.3    -5.5    -6.5    -7.3    -11.1       ---      ---      ---     ---     ---     -35.8
+     Treatment of meals and entertainment*................................................                        -5.6    -5.8    -6.0    -6.3     -6.5      1.4      1.5      1.6      1.6     1.7     -22.3
+     Disallowance of deduction for excess parachute payments
+40
+
+
+
+
+       (applicable if payments to a disqualified individual are
+       contingent on a change of control of a corporation and are
+       equal to or greater than three times the individual’s annualized
+       includible compensation) [8]*............................................................                  -0.1    -0.1    -0.1    -0.1     -0.1     -0.1     -0.1     -0.1     -0.1    -0.1      -1.0
+     Special tax provisions for employee stock ownership plans
+        (ESOPs) [9]........................................................................................        1.9     2.0     2.0     2.1      2.2      6.1      7.0      8.0      9.2    10.6      51.1
+     Deferral of taxation on spread on acquisition of stock under
+      incentive stock option plans*..............................................................                 -0.8    -0.8    -0.8    -0.9     -0.9      1.0      1.2      1.3      1.3     1.4       2.1
+     Deferral of taxation on spread on employee stock purchase
+       plans*..................................................................................................   -0.4    -0.4    -0.5    -0.5     -0.5      0.2      0.2      0.2      0.2     0.2      -1.2
+     Exclusion of income in voluntary employees' beneficiary
+       associations [10].................................................................................           ---     ---     ---    ---       ---    31.0     31.3     31.6     31.9    32.2     158.0
+     Social services:
+     Credit for employer-provided dependent care                                                                   [2]     0.1     0.1     0.1      0.1      [2]      [2]      [2]      [2]     [2]       0.4
+     Credit for child and dependent care and exclusion of
+       employer-provided child care [3][11].................................................                        ---     ---     ---    ---       ---     5.0      6.5      7.0      7.1     7.2      32.8
+     Adoption credit and employee adoption benefits exclusion..................                                     ---     ---     ---    ---       ---     0.6      0.8      0.7      0.7     0.6       3.5
+     Credit for children and other dependents [3].........................................                          ---     ---     ---    ---       ---   128.4    128.4    127.9    130.5   131.5     646.7
+     Exclusion of certain foster care payments.............................................                         ---     ---     ---    ---       ---     0.5      0.6      0.6      0.6     0.6       2.9
+                                                                                                                           Corporations                                Individuals                   Total
+                                                Function                                                          2025    2026    2027    2028    2029    2025     2026     2027     2028    2029    2025-29
+
+      Deduction for charitable contributions, other than for
+        education and health [12]....................................................................              3.3     2.7     2.2     2.1     2.3     49.2     55.9     59.2     61.5    64.8     303.2
+     Health
+      Subsidies for insurance purchased through health benefit
+        exchanges [3]......................................................................................        ---     ---     ---     ---     ---    135.1    105.0     88.3     82.3    81.5     492.3
+      Credit for orphan drug research.............................................................                 1.6     1.7     1.8     1.9     2.0       ---      ---     ---      ---     ---       9.2
+      Exclusion of workers' compensation benefits (medical
+       benefits)...............................................................................................     ---    ---     ---     ---     ---      4.4      4.5      4.9      5.1     5.5      24.3
+      Exclusion of employer contributions for health care, health
+       insurance premiums, and long-term care insurance
+       premiums [13]......................................................................................          ---    ---     ---     ---     ---    226.2    240.4    254.4    266.1   281.1   1,268.2
+      Exclusion of medical care and TRICARE medical insurance
+        for military dependents, retirees, and retiree dependents not
+        enrolled in Medicare...........................................................................             ---     ---     ---    ---     ---      7.0      7.8      8.4      8.8     9.2      41.2
+41
+
+
+
+
+      Exclusion of health insurance benefits for military
+        retirees and retiree dependents enrolled in Medicare.........................                               ---     ---     ---     ---     ---     2.3      2.6      2.8      3.0     3.4      14.1
+      Exclusion of interest on State and local government qualified
+        private activity bonds for private nonprofit hospital facilities............                               0.3     0.4     0.4     0.4     0.4      1.5      1.6      1.6      1.7     1.7      10.0
+      Deduction for health insurance premiums and long-term
+        care insurance premiums by the self-employed .................................                              ---     ---     ---     ---     ---     9.5     10.5     11.2     11.5    11.8      54.5
+      Deduction for charitable contributions to health
+        organizations.......................................................................................       1.7     1.4     1.2     1.1     1.2      5.9      6.7      7.1      7.3     7.7      41.3
+      Deduction for medical expenses and long-term care
+        expenses..............................................................................................      ---    ---     ---     ---     ---     12.8     13.8     14.7     15.6    17.1      73.9
+      Health savings accounts [14].................................................................                 ---    ---     ---     ---     ---     13.1     15.3     16.8     17.9    19.1      82.3
+     Income Security
+      Credit for certain individuals for elective deferrals and IRA
+        contributions.......................................................................................        ---    ---     ---     ---     ---      1.5      1.4      0.3      ---     ---       3.2
+      Earned income credit [3].......................................................................               ---    ---     ---     ---     ---     66.9     67.2     67.4     67.6    67.8     336.9
+      Disallowance of the standard deduction against the
+        alternative minimum tax*...................................................................                 ---    ---     ---     ---     ---     -0.5     -0.6     -0.7     -0.7    -0.7      -3.2
+      Additional standard deduction for the blind and the elderly.................                                  ---    ---     ---     ---     ---      7.3      7.5      7.9      8.4     9.5      40.5
+      Enhanced deduction for seniors.............................................................                   ---    ---     ---     ---     ---     16.8     22.4     22.7     23.0     5.8      90.8
+                                                                                                                            Corporations                              Individuals                   Total
+                                                Function                                                           2025    2026    2027    2028    2029    2025    2026    2027     2028    2029    2025-29
+
+      Exclusion of other employee benefits:
+          Premiums on group term life insurance...........................................                           ---     ---     ---     ---    ---      5.0     5.3     5.6      5.9     6.3      28.1
+          Premiums on accident and disability insurance...............................                               ---     ---     ---     ---    ---      6.6     6.7     6.9      7.0     7.2      34.4
+      Exclusion of amounts received under life insurance
+       contracts...............................................................................................     1.8     1.9     1.9     2.0     2.0     17.1    17.7    18.5     19.2    20.0     102.1
+      Exclusion of workers' compensation benefits (disability and
+        survivors payments)............................................................................              ---     ---     ---    ---     ---      5.7     5.9     6.0      6.2     6.4      30.1
+      Exclusion of damages on account of personal physical
+        injuries or physical sickness...............................................................                 ---     ---    ---     ---     ---      2.1     2.1     2.1      2.2     2.2      10.6
+      Exclusion of disaster mitigation payments............................................                          ---     ---    ---     ---     ---      0.1     0.1     0.1      0.1     0.1       0.5
+      Deduction for casualty and theft losses.................................................                       ---     ---    ---     ---     ---      0.1     0.2     0.3      0.3     0.3       1.2
+      Net exclusion of pension contributions and earnings:
+          Plans covering partners and sole proprietors (sometimes
+            referred to as "Keogh plans")........................................................                    ---     ---    ---     ---     ---     16.2    17.2    18.3     19.3    20.2      91.1
+42
+
+
+
+
+          Defined benefit plans.......................................................................               ---     ---    ---     ---     ---    134.7   141.4   150.1    160.9   171.1     758.2
+          Defined contribution plans...............................................................                  ---     ---    ---     ---     ---    197.3   213.3   238.7    269.1   301.9   1,220.3
+      Individual retirement arrangements:
+          Traditional IRAs..............................................................................             ---     ---    ---     ---     ---     19.1    20.5    21.3     21.8    22.8     105.4
+          Roth IRAs........................................................................................          ---     ---    ---     ---     ---     15.5    16.9    17.4     18.0    18.7      86.2
+     Social Security and Railroad Retirement
+      Exclusion of untaxed Social Security and railroad retirement
+        benefits................................................................................................     ---     ---     ---     ---    ---     44.9    44.5    47.7     51.2    64.2     252.5
+     Veterans' Benefits and Services
+      Exclusion of veterans' disability compensation.....................................                            ---     ---     ---     ---     ---    19.2    20.2    21.0     21.9    22.5     104.7
+      Exclusion of veterans' pensions.............................................................                   ---     ---     ---     ---     ---     0.1     0.1     0.1      0.1     0.1       0.3
+      Exclusion of veterans' readjustment benefits.........................................                          ---     ---     ---     ---     ---     1.5     1.5     1.6      1.6     1.7       7.9
+      Exclusion of interest on State and local government private
+       activity bonds for veterans' housing....................................................                     [2]     [2]     [2]     [2]     [2]      [2]     [2]     [2]      [2]     [2]       0.3
+     General Government
+      Build America bonds (bonds were required to be issued before
+       January 1, 2011) [6][3][8]...................................................................                 ---    ---     ---     ---     ---      1.6     1.4     1.4      1.4     1.4       7.2
+                                                                                                                             Corporations                                Individuals                             Total
+                                                 Function                                                           2025    2026    2027    2028    2029   2025      2026      2027       2028      2029       2025-29
+
+      Exclusion of interest on public purpose State and local
+        government bonds...............................................................................              5.1     5.2     5.4     5.5     5.7   21.9      22.6       23.2       23.9      24.5          143.1
+      Deduction of nonbusiness State and local government
+        taxes....................................................................................................     ---     ---     ---     ---    ---   49.1      59.5       61.2       63.1      65.5          298.4
+      Eliminate requirement that financial institutions allocate interest
+        expense attributable to tax-exempt interest .......................................                          0.5     0.5     0.5     0.5     0.5     ---        ---       ---        ---        ---           2.7
+     Interest
+      Deferral of interest on savings bonds....................................................                       ---     ---     ---    ---     ---    0.6        0.6        0.6       0.6        0.6            3.0
+
+Joint Committee on Taxation
+--------------------------------------------

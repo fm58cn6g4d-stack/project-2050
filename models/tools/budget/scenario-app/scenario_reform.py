@@ -13,7 +13,8 @@ library only. It changes no adopted input and books nothing: a reform is analysi
 The arithmetic is the page's own (`scenario-template.html`, Core `fullDelta` and `reform`), so the rows are exactly
 what the page summed: every edit is stored by account in $M; an account or group edit's FY2029-2036 changes are
 kept, and after FY2036 it holds its FY2036 share of GDP (`DEC-2026-12-01-24`); a plan-line edit carries every year to
-FY2056. Each edit becomes one outlay row ($B); a plan-line edit on a line that carries its own receipts also scales them
+FY2056. Each edit becomes one outlay row ($B); a tax edit (R24.6: a tax line by source, or one of the plan's own tax
+lines scaled) becomes one revenue row; a plan-line edit on a line that carries its own receipts also scales them
 (a revenue row), and an edit the page locks (a line paid by a dedicated fund) is left out and listed under
 `not_recomputed` (Espen's answer B, v2). A what-if case becomes its receipt and outlay rows; the rate case adds
 interest directly, which a `rows` reform cannot express, so it is listed under `not_recomputed` and left out.
@@ -24,7 +25,8 @@ made on other inputs carries changes measured on another baseline (flagged, not 
 import argparse, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-KIND = {"group": "Program group", "account": "Account", "plan": "Plan line"}
+KIND = {"group": "Program group", "account": "Account", "plan": "Plan line", "tax": "Tax line", "plantax": "The plan's tax line"}
+TAX_KINDS = ("tax", "plantax")   # R24.6: edits by tax source: a receipts change only, stored as `rev` ($M)
 # The booked lines each what-if case takes out (build_scenario_app.what_ifs): an edit to the same line counts twice
 WHATIF_LINES = {"vat": ("SETTLEMENT-S15", "SETTLEMENT-S16"), "states": ("HLT-7", "HLT-9", "SETTLEMENT-S05"), "healthcap": ("HLT-7",)}
 TRUST_FUNCTIONS = ("650", "570")   # Social Security, Medicare: their trust funds are outside the recompute's rows
@@ -112,6 +114,11 @@ def locked(r, data):
     if r["kind"] == "plan":
         pl = {p["id"]: p for p in data["plan_lines"]}.get(r["id"])
         return pl.get("locked") if pl else None
+    if r["kind"] == "plantax":
+        pt = {p["id"]: p for p in (data.get("taxes") or {}).get("plan", [])}.get(r["id"])
+        return pt.get("locked") if pt else None
+    if r["kind"] == "tax":
+        return None
     L = set(data.get("locked_accounts") or [])
     return "reaches a proposed account the plan pays from a dedicated fund" if any(pt["a"] in L for pt in r.get("parts") or []) else None
 
@@ -128,6 +135,22 @@ def flags(sc, data):
         rid, lk = "%s:%s" % (r["kind"], r["id"]), locked(r, data)
         if lk:
             out.append(rid + ": locked until the full model recomputes it (" + lk + "); not added to the page's figures or the reform")
+        if r["kind"] == "tax":
+            out.append(rid + ": a tax-line change is static: people and the economy are assumed not to respond, so a real rate change would raise (or lose) less than shown")
+            if ({l["id"]: l for l in (d_taxes(data)["lines"])}.get(r["id"]) or {}).get("trust"):
+                out.append(rid + ": changes receipts credited to Social Security's or Medicare's trust funds; the recompute moves unified deficits and debt, not the trust fund's balance or its tests")
+            continue
+        if r["kind"] == "plantax":
+            out.append(rid + ": scales the booked line's receipts; what the line pays for, or pays back, stays as booked")
+            if not lk:
+                lines = {c["id"]: c.get("lines") or [] for c in data["whatifs"]}
+                for cid in sc.get("whatifs") or []:
+                    if r["id"] in tuple(WHATIF_LINES.get(cid, ())) + tuple(lines.get(cid, ())):
+                        out.append(rid + " and the what-if " + cid + " both change " + r["id"] + ": counted twice")
+                if (pls.get(r["id"]) or {}).get("rec") and any(x["kind"] == "plan" and x["id"] == r["id"] and not locked(x, data)
+                                                                for x in sc.get("records") or []):
+                    out.append(rid + " and the plan-line edit plan:" + r["id"] + " both change " + r["id"] + "'s receipts: counted twice")
+            continue
         if r["kind"] == "plan":
             if not (pls.get(r["id"]) or {}).get("rec"):
                 out.append(rid + ": a plan-line edit scales the line's outlays; the line carries no receipts of its own, so whatever pays for it stays as booked")
@@ -143,6 +166,10 @@ def flags(sc, data):
         out.append("made on other inputs (%s, now %s): its changes were measured on another baseline; reopen and remake its edits"
                    % (sc["inputs_sha256"], data["meta"]["inputs_sha256"]))
     return out
+
+
+def d_taxes(data):
+    return data.get("taxes") or {"lines": [], "plan": []}
 
 
 def reform_from_scenario(sc, data=None):
@@ -164,7 +191,10 @@ def reform_from_scenario(sc, data=None):
             rows.append({"id": "%s:%s" % (r["kind"], r["id"]), "label": "%s: %s" % (KIND.get(r["kind"], r["kind"]), r.get("label") or r["id"]),
                          "side": "outlays", "fy": fy})
         fr = {str(y): round(float(v) / 1000, 6) for y, v in zip(BY, r.get("rev") or []) if abs(float(v)) >= 5e-4}
-        if fr:
+        if fr and r["kind"] in TAX_KINDS:
+            rows.append({"id": "%s:%s" % (r["kind"], r["id"]), "label": "%s: %s" % (KIND[r["kind"]], r.get("label") or r["id"]),
+                         "side": "revenue", "fy": fr})
+        elif fr:
             rows.append({"id": "%s:%s:receipts" % (r["kind"], r["id"]),
                          "label": "%s: %s (its own receipts)" % (KIND.get(r["kind"], r["kind"]), r.get("label") or r["id"]),
                          "side": "revenue", "fy": fr})

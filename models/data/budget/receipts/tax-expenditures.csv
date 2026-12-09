@@ -1,0 +1,182 @@
+id,function,label,category,never_in_totals,corp_fy2025,corp_fy2026,corp_fy2027,corp_fy2028,corp_fy2029,ind_fy2025,ind_fy2026,ind_fy2027,ind_fy2028,ind_fy2029,total_fy2025_29,jct_notes,flags
+JCT-001,National Defense,Deduction for overnight-travel expenses of national guard and reserve members,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,0.3,0.3,0.3,0.3,0.3,1.5,,
+JCT-002,National Defense,Exclusion of military disability benefits,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,0.4,0.4,0.4,0.4,0.4,1.9,,
+JCT-003,National Defense,Exclusion of combat pay,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,0.9,0.9,1.0,1.0,1.1,4.9,,
+JCT-004,National Defense,Exclusion of benefits and allowances to armed forces personnel,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,7.3,7.6,7.8,8.0,8.3,39.0,,
+JCT-005,International Affairs,Election to deduct foreign taxes instead of a credit,rev_corporate,yes,1.6,1.6,1.8,1.8,1.9,0.0,0.0,0.0,0.0,0.0,8.7,,
+JCT-006,International Affairs,Deduction for foreign-derived intangible deduction eligible income derived from trade or business within the United States,rev_corporate,yes,14.6,14.9,14.3,15.0,15.7,0.0,0.0,0.0,0.0,0.0,74.5,,
+JCT-007,International Affairs,Reduced tax rate on active income of controlled foreign corporations,rev_corporate,yes,47.6,39.9,37.9,39.5,41.0,0.0,0.0,0.0,0.0,0.0,205.8,,
+JCT-008,International Affairs,Exclusion of foreign earned income: Salary,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,4.5,5.3,5.6,6.0,6.4,27.9,,
+JCT-009,International Affairs,Exclusion of foreign earned income: Housing,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,0.7,0.8,0.8,0.8,0.8,3.9,,
+JCT-010,International Affairs,Exclusion of certain allowances for Federal employees abroad,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,1.7,1.8,1.8,1.9,2.0,9.2,,
+JCT-011,International Affairs,Exclusion of certain income of CFCs under 951 and 951A,rev_corporate,yes,4.9,3.9,3.4,3.8,4.0,0.0,0.0,0.0,0.0,0.0,20.0,,
+JCT-012,International Affairs,Special rules for interest-charge domestic international sales corporations,rev_corporate,yes,2.5,2.6,2.8,2.9,3.0,0.0,0.0,0.0,0.0,0.0,13.8,,
+JCT-013,International Affairs,Election to be taxed on notional shipping income based on tonnage,rev_corporate,yes,0.1,0.1,0.1,0.1,0.1,0.0,0.0,0.0,0.0,0.0,0.5,,
+JCT-014,"General Science, Space, and Technology",Credit for increasing research activities,rev_corporate+rev_individual,yes,32.1,34.3,36.6,38.9,41.3,1.0,1.1,1.1,1.2,1.3,188.9,,
+JCT-015,"General Science, Space, and Technology",Expensing of research and experimental expenditures,rev_corporate+rev_individual,yes,41.4,34.0,18.3,6.5,0.9,1.3,1.1,0.6,0.2,0.0,104.1,,under_0.05
+JCT-016,Energy,Residential clean energy credit,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,12.4,3.3,0.0,0.0,0.0,15.7,,
+JCT-017,Energy,Energy efficient home improvement credit,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,2.4,0.6,0.0,0.0,0.0,3.0,,
+JCT-018,Energy,Credits for alternative technology vehicles: Clean vehicle credit,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,3.5,0.0,0.0,0.0,0.0,3.5,3,
+JCT-019,Energy,Credits for alternative technology vehicles: Credit for qualified commercial clean vehicles,rev_corporate,yes,2.1,1.0,0.6,0.5,0.5,0.0,0.0,0.0,0.0,0.0,4.8,,
+JCT-020,Energy,Credits for alternative technology vehicles: Credit for previously owned plug-in electric vehicles,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,0.6,0.0,0.0,0.0,0.0,0.6,3,
+JCT-021,Energy,Credit for production of clean hydrogen,rev_corporate,yes,0.0,0.0,0.1,0.1,0.1,0.0,0.0,0.0,0.0,0.0,0.4,3,under_0.05
+JCT-022,Energy,Clean fuel production,rev_corporate,yes,2.1,5.1,6.6,8.6,10.6,0.0,0.0,0.0,0.0,0.0,33.1,3,under_0.05
+JCT-023,Energy,Credits for electricity production from renewable resources,rev_corporate+rev_individual,yes,4.0,5.1,6.5,7.6,7.7,0.2,0.3,0.3,0.4,0.4,32.6,,
+JCT-024,Energy,Clean electricity production credit,rev_corporate+rev_individual,yes,0.0,0.0,0.0,0.2,0.5,0.0,0.8,0.0,0.0,0.0,0.8,,under_0.05
+JCT-025,Energy,Credit for carbon oxide sequestration,rev_corporate,yes,0.7,1.1,1.7,2.4,3.2,0.0,0.0,0.0,0.0,0.0,9.2,,
+JCT-026,Energy,Energy credit,rev_corporate+rev_individual,yes,18.9,25.0,10.0,5.2,1.2,3.6,4.8,1.9,1.0,0.2,71.7,,
+JCT-027,Energy,Clean electricity ITC,rev_corporate+rev_individual,yes,0.0,0.8,7.3,5.7,1.4,0.0,0.1,0.8,0.6,0.2,16.8,,
+JCT-028,Energy,Credit for alternative fuel vehicle refueling property,rev_corporate+rev_individual,yes,0.1,0.1,0.0,0.0,0.0,0.1,0.0,0.0,0.0,0.0,0.3,,under_0.05
+JCT-029,Energy,Credit for construction of energy-efficient new homes,rev_corporate+rev_individual,yes,0.4,0.4,0.2,0.2,0.1,0.3,0.2,0.0,0.0,0.0,1.9,,under_0.05
+JCT-030,Energy,Advanced manufacturing production credit,rev_corporate+rev_individual,yes,4.6,1.7,1.5,4.2,6.4,0.5,0.2,0.1,0.4,0.6,20.1,,
+JCT-031,Energy,Advanced manufacturing investment credit,rev_corporate+rev_individual,yes,5.8,9.6,10.9,9.9,5.3,0.6,1.1,1.2,1.1,0.6,46.2,,
+JCT-032,Energy,Zero emission nuclear power production credit,rev_corporate,yes,2.7,2.8,2.9,2.9,3.0,0.0,0.0,0.0,0.0,0.0,14.3,,under_0.05
+JCT-033,Energy,Amortization of geological and geophysical expenditures associated with oil and gas exploration,none,yes,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.3,,under_0.05
+JCT-034,Energy,"Depreciation recovery periods for energy-specific items: Five-year MACRS for certain energy property (solar, wind, etc.)",rev_corporate,yes,0.1,0.1,0.1,0.1,0.1,0.0,0.0,0.0,0.0,0.0,0.5,,under_0.05
+JCT-035,Energy,Depreciation recovery periods for energy-specific items: 10-year MACRS for smart electric distribution property,rev_corporate,yes,0.1,0.1,0.1,0.1,0.1,0.0,0.0,0.0,0.0,0.0,0.3,,
+JCT-036,Energy,Depreciation recovery periods for energy-specific items: 15-year MACRS for certain electric transmission property,rev_corporate,yes,0.1,0.1,0.1,0.1,0.1,0.0,0.0,0.0,0.0,0.0,0.3,,
+JCT-037,Energy,Depreciation recovery periods for energy-specific items: 15-year MACRS for natural gas distribution line,rev_corporate,yes,0.1,0.1,0.1,0.1,0.1,0.0,0.0,0.0,0.0,0.0,0.3,,
+JCT-038,Energy,Excess of percentage over cost depletion: Oil and gas,rev_corporate,yes,0.7,0.7,0.7,0.7,0.7,0.0,0.0,0.0,0.0,0.0,3.4,,under_0.05
+JCT-039,Energy,Excess of percentage over cost depletion: Other fuels,rev_corporate,yes,0.1,0.1,0.1,0.1,0.1,0.0,0.0,0.0,0.0,0.0,0.6,,under_0.05
+JCT-040,Energy,Expensing of exploration and development costs: Oil and gas,rev_corporate,yes,0.5,0.5,0.5,0.4,0.4,0.0,0.0,0.0,0.0,0.0,2.3,,under_0.05
+JCT-041,Energy,Exceptions for publicly-traded partnership with qualified income derived from certain energy-related activities,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,0.4,0.7,0.9,1.1,1.2,4.4,,
+JCT-042,Natural Resources and Environment,Expensing of timber-growing costs,rev_corporate,yes,0.3,0.3,0.3,0.3,0.3,0.0,0.0,0.0,0.0,0.0,1.5,,under_0.05
+JCT-043,Natural Resources and Environment,Amortization and expensing of reforestation expenditures,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,0.1,0.1,0.1,0.1,0.1,0.7,,under_0.05
+JCT-044,Natural Resources and Environment,Treatment of income from exploration and mining of natural resources as qualifying income under the publicly-traded partnership rules,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,0.0,0.1,0.1,0.1,0.1,0.3,,
+JCT-045,Agriculture,Two-year carryback period for net operating losses attributable to farming,rev_corporate+rev_individual,yes,0.3,0.3,0.3,0.3,0.3,0.1,0.1,0.1,0.1,0.1,1.8,,
+JCT-046,Agriculture,Expensing of soil and water conservation expenditures,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,0.1,0.1,0.1,0.1,0.1,0.5,,under_0.05
+JCT-047,Agriculture,Expensing by farmers for fertilizer and soil conditioner costs,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,0.1,0.0,0.1,0.1,0.1,0.4,,under_0.05
+JCT-048,Agriculture,Income averaging for farmers and fishermen,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,0.3,0.3,0.3,0.3,0.3,1.5,,
+JCT-049,Commerce and Housing,Reduced rates of tax on dividends and long-term capital gains,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,253.5,252.3,247.4,247.6,252.1,1253.0,,
+JCT-050,Commerce and Housing,Credit for low-income housing,rev_corporate+rev_individual,yes,13.9,14.8,15.8,16.9,18.0,0.2,0.2,0.2,0.2,0.2,80.3,,
+JCT-051,Commerce and Housing,Credit for employer-paid FICA taxes on tips,rev_corporate+rev_individual,yes,0.8,0.9,0.9,1.0,1.0,1.8,1.9,2.0,2.2,2.3,14.9,,
+JCT-052,Commerce and Housing,Credit for rehabilitation of historic structures,rev_corporate+rev_individual,yes,1.0,1.1,1.1,1.2,1.3,0.4,0.4,0.5,0.5,0.5,7.9,,
+JCT-053,Commerce and Housing,Deduction for tips,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,5.0,6.9,7.2,7.6,1.9,28.6,,
+JCT-054,Commerce and Housing,Deduction for overtime pay,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,16.4,21.9,22.4,23.0,5.8,89.6,,
+JCT-055,Commerce and Housing,Exclusion of capital gains on sales of principal residences,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,50.0,57.0,64.7,69.0,72.3,313.1,,
+JCT-056,Commerce and Housing,Exclusion of interest on State and local government qualified private activity bonds for rental housing,rev_corporate+rev_individual,yes,0.3,0.3,0.3,0.4,0.4,1.3,1.4,1.5,1.5,1.6,9.0,,
+JCT-057,Commerce and Housing,Exclusion of interest on State and local government qualified private activity bonds for owner-occupied housing,rev_corporate+rev_individual,yes,0.2,0.2,0.2,0.2,0.2,0.8,0.9,0.9,0.9,1.0,5.5,5,
+JCT-058,Commerce and Housing,Exclusion of interest on State and local government small-issue qualified private activity bonds,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,0.1,0.1,0.1,0.1,0.1,0.5,,under_0.05
+JCT-059,Commerce and Housing,Limitation on deduction for FDIC premiums,rev_corporate,yes,-1.8,-1.8,-1.9,-1.9,-1.9,0.0,0.0,0.0,0.0,0.0,-9.3,,negative_2025_29
+JCT-060,Commerce and Housing,Deduction for mortgage interest on owner-occupied residences,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,45.5,53.0,53.5,54.1,54.9,261.1,,
+JCT-061,Commerce and Housing,Limitation on net interest deduction to 30 percent of adjusted taxable income,rev_corporate+rev_individual,yes,-10.3,-12.5,-13.6,-13.5,-13.6,-1.0,-1.2,-1.3,-1.3,-1.3,-69.8,,negative_2025_29
+JCT-062,Commerce and Housing,Depreciation of equipment in excess of the alternative depreciation system,rev_corporate+rev_individual,yes,34.2,35.0,34.9,35.4,35.4,24.3,24.5,24.1,24.4,24.3,296.4,4,
+JCT-063,Commerce and Housing,Depreciation of rental housing in excess of alternative depreciation system,rev_corporate+rev_individual,yes,0.6,0.6,0.5,0.5,0.4,6.2,5.5,4.9,4.3,3.6,27.1,,
+JCT-064,Commerce and Housing,Depreciation of buildings other than rental housing in excess of alternative depreciation system,rev_corporate+rev_individual,yes,1.7,6.7,10.6,10.5,10.4,1.7,6.9,10.7,10.6,10.5,80.2,,
+JCT-065,Commerce and Housing,Limit net operating loss deduction,rev_corporate+rev_individual,yes,-1.3,-0.7,-0.7,-0.8,-0.9,-0.4,-0.2,-0.2,-0.2,-0.3,-5.7,,negative_2025_29
+JCT-066,Commerce and Housing,Insurance companies (other than life insurance companies) two-year net operating loss carryback,rev_corporate,yes,3.9,4.2,4.3,4.4,4.6,0.0,0.0,0.0,0.0,0.0,21.4,,
+JCT-067,Commerce and Housing,Expensing under section 179 of depreciable business property,rev_corporate+rev_individual,yes,1.0,0.9,0.8,0.7,0.7,7.7,6.5,5.9,5.4,5.0,34.6,,
+JCT-068,Commerce and Housing,Expensing of magazine circulation expenditures,rev_corporate+rev_individual,yes,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.7,,
+JCT-069,Commerce and Housing,Amortization of business startup costs,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,0.2,0.2,0.2,0.2,0.2,1.2,,under_0.05
+JCT-070,Commerce and Housing,Expensing of costs to remove architectural and transportation barriers to the handicapped and elderly,none,yes,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.3,,under_0.05
+JCT-071,Commerce and Housing,Deduction for qualified business income,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,75.5,76.4,77.8,79.4,80.8,389.9,,
+JCT-072,Commerce and Housing,Distributions in redemption of stock to pay various taxes imposed at death,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,0.1,0.1,0.1,0.1,0.1,0.5,,
+JCT-073,Commerce and Housing,"Cash accounting, other than agriculture",rev_corporate+rev_individual,yes,0.6,0.6,0.6,0.6,0.6,2.6,2.7,2.8,2.9,3.0,17.1,,
+JCT-074,Commerce and Housing,Deferral of certain advance payments,rev_corporate+rev_individual,yes,1.5,1.5,1.6,1.6,1.7,0.5,0.5,0.5,0.5,0.5,10.3,,
+JCT-075,Commerce and Housing,Deferral of gain on non-dealer installment sales,rev_corporate+rev_individual,yes,5.0,5.3,5.6,5.9,6.3,1.4,1.5,1.6,1.6,1.7,35.9,,
+JCT-076,Commerce and Housing,Completed contract rules,rev_corporate+rev_individual,yes,0.8,1.2,1.1,1.1,1.1,0.1,0.6,0.5,0.4,0.3,7.3,,
+JCT-077,Commerce and Housing,"Limitation on active passthrough losses in excess of $500,000/$250,000",rev_individual,yes,0.0,0.0,0.0,0.0,0.0,-2.0,-1.8,-1.7,-1.3,-2.6,-9.4,,negative_2025_29
+JCT-078,Commerce and Housing,Inventory methods and valuation: Last in first out,rev_corporate+rev_individual,yes,1.6,1.6,1.6,1.6,1.6,0.4,0.4,0.4,0.4,0.4,9.9,,
+JCT-079,Commerce and Housing,Inventory methods and valuation: Lower of cost or market,rev_corporate,yes,0.1,0.1,0.1,0.1,0.1,0.0,0.0,0.0,0.0,0.0,0.3,,under_0.05
+JCT-080,Commerce and Housing,Exemption of credit union income,rev_corporate,yes,7.0,2.8,3.0,3.3,3.5,0.0,0.0,0.0,0.0,0.0,19.6,,
+JCT-081,Commerce and Housing,Special treatment of life insurance company reserves,rev_corporate,yes,2.4,2.5,2.6,2.8,2.9,0.0,0.0,0.0,0.0,0.0,13.1,,
+JCT-082,Commerce and Housing,Tax-exempt status and election to be taxed only on investment income for certain small property and casualty insurance companies,rev_corporate+rev_individual,yes,2.0,2.1,2.2,2.4,2.5,0.2,0.2,0.2,0.2,0.2,12.2,,
+JCT-083,Commerce and Housing,Proration for property and casualty insurance companies,rev_corporate,yes,0.3,0.3,0.3,0.3,0.4,0.0,0.0,0.0,0.0,0.0,1.6,,
+JCT-084,Commerce and Housing,Special deduction for Blue Cross and Blue Shield companies,rev_corporate,yes,0.1,0.1,0.1,0.1,0.1,0.0,0.0,0.0,0.0,0.0,0.6,,
+JCT-085,Commerce and Housing,Interest rate and discounting period assumptions for reserves of property and casualty insurance companies,rev_corporate,yes,1.7,1.7,1.9,2.1,2.4,0.0,0.0,0.0,0.0,0.0,9.8,,
+JCT-086,Commerce and Housing,Exclusion of capital gains at death,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,66.3,72.5,76.4,79.9,84.2,379.3,,
+JCT-087,Commerce and Housing,Carryover basis of appreciated property transferred by gift,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,16.5,15.1,13.3,12.0,11.2,68.1,,
+JCT-088,Commerce and Housing,Deferral of gain on like-kind exchanges,rev_corporate+rev_individual,yes,2.5,2.5,2.5,2.6,2.7,8.3,8.3,8.1,8.0,8.1,53.6,,
+JCT-089,Commerce and Housing,Exclusion of gain from certain small business stock,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,4.4,4.9,5.1,5.3,5.9,25.7,,
+JCT-090,Commerce and Housing,Deduction for premiums for qualified mortgage insurance,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,0.0,0.9,1.3,1.3,1.4,4.9,,
+JCT-091,Commerce and Housing,Deduction for interest on personal vehicle loans,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,2.9,6.2,8.6,10.3,2.7,30.7,,
+JCT-092,Commerce and Housing,Exclusion for agricultural loan interest,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,0.0,0.1,0.1,0.1,0.2,0.5,,under_0.05
+JCT-093,Commerce and Housing,Income recognition rule for gain or loss from section 1256 contracts,rev_corporate+rev_individual,yes,0.1,0.1,0.1,0.1,0.1,3.5,3.3,3.3,3.3,3.3,17.5,,
+JCT-094,Commerce and Housing,Exemptions from imputed interest rules,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,1.2,1.3,1.4,1.4,1.5,6.9,,under_0.05
+JCT-095,Commerce and Housing,Surtax on net investment income,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,-60.5,-61.4,-61.4,-62.4,-64.2,-309.8,,negative_2025_29
+JCT-096,Commerce and Housing,Minimum rate of interest for certain determinations related to life insurance contracts,rev_corporate+rev_individual,yes,0.1,0.2,0.2,0.3,0.4,0.1,0.2,0.2,0.3,0.4,2.4,,
+JCT-097,Transportation,"Treatment of employer-paid transportation benefits (parking, van pools, and transit passes, black car services)",rev_corporate+rev_individual,yes,-3.4,-3.5,-3.6,-3.7,-3.9,8.9,9.2,9.6,9.9,10.3,30.0,,
+JCT-098,Transportation,"Exclusion of interest on State and local government qualified private activity bonds for private airports, spaceports, docks, and mass-commuting facilities",rev_corporate+rev_individual,yes,0.2,0.2,0.2,0.3,0.3,0.9,1.0,1.0,1.1,1.1,6.2,,
+JCT-099,Transportation,Exclusion of interest on State and local government qualified private activity bonds for highway projects and rail-truck transfer facilities,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,0.2,0.2,0.2,0.2,0.2,1.2,,under_0.05
+JCT-100,Transportation,Deferral of tax on capital construction funds of shipping companies,rev_corporate,yes,0.1,0.1,0.1,0.1,0.1,0.0,0.0,0.0,0.0,0.0,0.3,,
+JCT-101,Transportation,Railroad track maintenance credit,rev_corporate,yes,0.2,0.2,0.2,0.2,0.2,0.0,0.0,0.0,0.0,0.0,1.3,,
+JCT-102,Community and Regional Development,New markets tax credit,rev_corporate,yes,1.4,1.5,1.7,1.8,2.0,0.0,0.0,0.0,0.0,0.0,8.5,,under_0.05
+JCT-103,Community and Regional Development,"Exclusion of interest on State and local government qualified private activity bonds for sewage, water, and hazardous waste facilities",rev_corporate+rev_individual,yes,0.1,0.1,0.1,0.1,0.1,0.3,0.3,0.3,0.3,0.3,1.9,,
+JCT-104,Community and Regional Development,Qualified opportunity zones,rev_corporate+rev_individual,yes,1.0,0.2,-3.6,2.0,1.8,4.7,0.9,-17.9,10.1,8.8,7.8,,
+JCT-105,Community and Regional Development,National disaster relief,none,yes,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,in_other_provisions
+JCT-106,Community and Regional Development,Trump accounts,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,0.7,6.5,3.6,3.6,0.0,14.4,,under_0.05
+JCT-107,"Education, Training, Employment, and Social Services",Credits for tuition for post-secondary education,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,13.9,13.3,13.0,12.8,12.9,65.9,3,
+JCT-108,"Education, Training, Employment, and Social Services",Credit for holders of qualified zone academy bonds (new issues repealed by TCJA),rev_individual,yes,0.0,0.0,0.0,0.0,0.0,0.1,0.1,0.1,0.1,0.1,0.7,6 3 7,under_0.05
+JCT-109,"Education, Training, Employment, and Social Services",Qualified school construction bonds,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,0.6,0.6,0.6,0.5,0.5,2.8,6 3 7,
+JCT-110,"Education, Training, Employment, and Social Services",Exclusion of income attributable to the discharge of certain student loan debt and certain Federal and State education loan repayment programs,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,4.2,3.6,4.1,4.0,4.4,20.3,,
+JCT-111,"Education, Training, Employment, and Social Services",Exclusion of scholarship and fellowship income,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,5.2,5.4,5.6,5.7,5.9,27.8,,
+JCT-112,"Education, Training, Employment, and Social Services",Exclusion of employer-provided tuition reduction benefits,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,0.3,0.4,0.4,0.4,0.4,1.9,,
+JCT-113,"Education, Training, Employment, and Social Services",Exclusion of employer-provided education assistance benefits,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,1.7,1.8,1.9,1.9,2.0,9.3,,
+JCT-114,"Education, Training, Employment, and Social Services",Exclusion of interest on State and local government qualified private activity bonds for private nonprofit and qualified public educational facilities,rev_corporate+rev_individual,yes,0.6,0.6,0.6,0.7,0.7,2.5,2.7,2.8,2.8,2.9,17.0,,
+JCT-115,"Education, Training, Employment, and Social Services",Exclusion of interest on State and local government qualified private activity bonds for student loans,rev_corporate+rev_individual,yes,0.1,0.1,0.1,0.1,0.1,0.2,0.2,0.2,0.2,0.3,1.5,,
+JCT-116,"Education, Training, Employment, and Social Services",Deduction for charitable contributions to educational institutions,rev_corporate+rev_individual,yes,1.5,1.2,1.0,1.0,1.0,9.1,10.3,10.9,11.4,12.0,59.4,,
+JCT-117,"Education, Training, Employment, and Social Services",Exclusion from UBTI of certain payments to controlling exempt organizations,none,yes,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.1,,under_0.05
+JCT-118,"Education, Training, Employment, and Social Services",Deduction for interest on student loans,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,2.6,2.5,2.6,2.6,2.7,12.9,,
+JCT-119,"Education, Training, Employment, and Social Services",Exclusion of tax on earnings of qualified tuition programs: Prepaid tuition programs,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,0.2,0.2,0.2,0.2,0.2,1.1,,
+JCT-120,"Education, Training, Employment, and Social Services",Exclusion of tax on earnings of qualified tuition programs: Savings account programs,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,5.3,5.3,5.5,5.8,6.0,27.9,,
+JCT-121,"Education, Training, Employment, and Social Services",Exclusion of earnings of Coverdell education savings accounts,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,0.3,0.3,0.2,0.2,0.2,1.3,,
+JCT-122,"Education, Training, Employment, and Social Services",Tax credit for contributions to scholarship granting organizations,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.9,2.9,3.3,8.0,,
+JCT-123,"Education, Training, Employment, and Social Services",Credit for family and medical leave,rev_corporate,yes,0.3,0.3,0.4,0.5,0.6,0.0,0.0,0.0,0.0,0.0,2.2,,under_0.05
+JCT-124,"Education, Training, Employment, and Social Services",Work opportunity tax credit,rev_corporate+rev_individual,yes,0.9,0.5,0.2,0.1,0.1,0.4,0.2,0.1,0.0,0.0,2.5,,under_0.05
+JCT-125,"Education, Training, Employment, and Social Services",Exclusion of employee awards,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,0.5,0.5,0.5,0.5,0.6,2.6,,
+JCT-126,"Education, Training, Employment, and Social Services",Exclusion of housing allowances for ministers,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,1.0,1.1,1.1,1.2,1.2,5.7,,
+JCT-127,"Education, Training, Employment, and Social Services",Treatment of meals and lodging (other than military),rev_corporate+rev_individual,yes,-1.8,-3.3,-2.9,-3.0,-3.1,11.5,11.6,11.7,11.8,12.0,44.5,,
+JCT-128,"Education, Training, Employment, and Social Services",Exclusion of miscellaneous fringe benefits,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,10.2,10.6,11.0,11.4,11.8,54.9,,
+JCT-129,"Education, Training, Employment, and Social Services",Treatment of employee moving expenses,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,-1.0,-1.1,-1.1,-1.1,-1.1,-5.3,,negative_2025_29
+JCT-130,"Education, Training, Employment, and Social Services",Exclusion of employer-provided (on-site) gyms,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,2.0,2.0,2.1,2.2,2.3,10.7,,
+JCT-131,"Education, Training, Employment, and Social Services",Limits on deductible compensation,rev_corporate,yes,-5.3,-5.5,-6.5,-7.3,-11.1,0.0,0.0,0.0,0.0,0.0,-35.8,8,negative_2025_29
+JCT-132,"Education, Training, Employment, and Social Services",Treatment of meals and entertainment,rev_corporate+rev_individual,yes,-5.6,-5.8,-6.0,-6.3,-6.5,1.4,1.5,1.6,1.6,1.7,-22.3,,negative_2025_29
+JCT-133,"Education, Training, Employment, and Social Services",Disallowance of deduction for excess parachute payments (applicable if payments to a disqualified individual are contingent on a change of control of a corporation and are equal to or greater than three times the individual’s annualized includible compensation),rev_corporate+rev_individual,yes,-0.1,-0.1,-0.1,-0.1,-0.1,-0.1,-0.1,-0.1,-0.1,-0.1,-1.0,8,negative_2025_29
+JCT-134,"Education, Training, Employment, and Social Services",Special tax provisions for employee stock ownership plans (ESOPs),rev_corporate+rev_individual,yes,1.9,2.0,2.0,2.1,2.2,6.1,7.0,8.0,9.2,10.6,51.1,9,
+JCT-135,"Education, Training, Employment, and Social Services",Deferral of taxation on spread on acquisition of stock under incentive stock option plans,rev_corporate+rev_individual,yes,-0.8,-0.8,-0.8,-0.9,-0.9,1.0,1.2,1.3,1.3,1.4,2.1,,negative_2025_29
+JCT-136,"Education, Training, Employment, and Social Services",Deferral of taxation on spread on employee stock purchase plans,rev_corporate+rev_individual,yes,-0.4,-0.4,-0.5,-0.5,-0.5,0.2,0.2,0.2,0.2,0.2,-1.2,,negative_2025_29
+JCT-137,"Education, Training, Employment, and Social Services",Exclusion of income in voluntary employees' beneficiary associations,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,31.0,31.3,31.6,31.9,32.2,158.0,10,
+JCT-138,"Education, Training, Employment, and Social Services",Credit for employer-provided dependent care,rev_corporate,yes,0.0,0.1,0.1,0.1,0.1,0.0,0.0,0.0,0.0,0.0,0.4,,under_0.05
+JCT-139,"Education, Training, Employment, and Social Services",Credit for child and dependent care and exclusion of employer-provided child care,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,5.0,6.5,7.0,7.1,7.2,32.8,3 11,
+JCT-140,"Education, Training, Employment, and Social Services",Adoption credit and employee adoption benefits exclusion,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,0.6,0.8,0.7,0.7,0.6,3.5,,
+JCT-141,"Education, Training, Employment, and Social Services",Credit for children and other dependents,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,128.4,128.4,127.9,130.5,131.5,646.7,3,
+JCT-142,"Education, Training, Employment, and Social Services",Exclusion of certain foster care payments,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,0.5,0.6,0.6,0.6,0.6,2.9,,
+JCT-143,"Education, Training, Employment, and Social Services","Deduction for charitable contributions, other than for education and health",rev_corporate+rev_individual,yes,3.3,2.7,2.2,2.1,2.3,49.2,55.9,59.2,61.5,64.8,303.2,12,
+JCT-144,Health,Subsidies for insurance purchased through health benefit exchanges,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,135.1,105.0,88.3,82.3,81.5,492.3,3,
+JCT-145,Health,Credit for orphan drug research,rev_corporate,yes,1.6,1.7,1.8,1.9,2.0,0.0,0.0,0.0,0.0,0.0,9.2,,
+JCT-146,Health,Exclusion of workers' compensation benefits (medical benefits),rev_individual,yes,0.0,0.0,0.0,0.0,0.0,4.4,4.5,4.9,5.1,5.5,24.3,,
+JCT-147,Health,"Exclusion of employer contributions for health care, health insurance premiums, and long-term care insurance premiums",rev_individual,yes,0.0,0.0,0.0,0.0,0.0,226.2,240.4,254.4,266.1,281.1,1268.2,13,
+JCT-148,Health,"Exclusion of medical care and TRICARE medical insurance for military dependents, retirees, and retiree dependents not enrolled in Medicare",rev_individual,yes,0.0,0.0,0.0,0.0,0.0,7.0,7.8,8.4,8.8,9.2,41.2,,
+JCT-149,Health,Exclusion of health insurance benefits for military retirees and retiree dependents enrolled in Medicare,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,2.3,2.6,2.8,3.0,3.4,14.1,,
+JCT-150,Health,Exclusion of interest on State and local government qualified private activity bonds for private nonprofit hospital facilities,rev_corporate+rev_individual,yes,0.3,0.4,0.4,0.4,0.4,1.5,1.6,1.6,1.7,1.7,10.0,,
+JCT-151,Health,Deduction for health insurance premiums and long-term care insurance premiums by the self-employed,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,9.5,10.5,11.2,11.5,11.8,54.5,,
+JCT-152,Health,Deduction for charitable contributions to health organizations,rev_corporate+rev_individual,yes,1.7,1.4,1.2,1.1,1.2,5.9,6.7,7.1,7.3,7.7,41.3,,
+JCT-153,Health,Deduction for medical expenses and long-term care expenses,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,12.8,13.8,14.7,15.6,17.1,73.9,,
+JCT-154,Health,Health savings accounts,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,13.1,15.3,16.8,17.9,19.1,82.3,14,
+JCT-155,Income Security,Credit for certain individuals for elective deferrals and IRA contributions,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,1.5,1.4,0.3,0.0,0.0,3.2,,
+JCT-156,Income Security,Earned income credit,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,66.9,67.2,67.4,67.6,67.8,336.9,3,
+JCT-157,Income Security,Disallowance of the standard deduction against the alternative minimum tax,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,-0.5,-0.6,-0.7,-0.7,-0.7,-3.2,,negative_2025_29
+JCT-158,Income Security,Additional standard deduction for the blind and the elderly,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,7.3,7.5,7.9,8.4,9.5,40.5,,
+JCT-159,Income Security,Enhanced deduction for seniors,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,16.8,22.4,22.7,23.0,5.8,90.8,,
+JCT-160,Income Security,Exclusion of other employee benefits: Premiums on group term life insurance,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,5.0,5.3,5.6,5.9,6.3,28.1,,
+JCT-161,Income Security,Exclusion of other employee benefits: Premiums on accident and disability insurance,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,6.6,6.7,6.9,7.0,7.2,34.4,,
+JCT-162,Income Security,Exclusion of amounts received under life insurance contracts,rev_corporate+rev_individual,yes,1.8,1.9,1.9,2.0,2.0,17.1,17.7,18.5,19.2,20.0,102.1,,
+JCT-163,Income Security,Exclusion of workers' compensation benefits (disability and survivors payments),rev_individual,yes,0.0,0.0,0.0,0.0,0.0,5.7,5.9,6.0,6.2,6.4,30.1,,
+JCT-164,Income Security,Exclusion of damages on account of personal physical injuries or physical sickness,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,2.1,2.1,2.1,2.2,2.2,10.6,,
+JCT-165,Income Security,Exclusion of disaster mitigation payments,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,0.1,0.1,0.1,0.1,0.1,0.5,,
+JCT-166,Income Security,Deduction for casualty and theft losses,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,0.1,0.2,0.3,0.3,0.3,1.2,,
+JCT-167,Income Security,"Net exclusion of pension contributions and earnings: Plans covering partners and sole proprietors (sometimes referred to as ""Keogh plans"")",rev_individual,yes,0.0,0.0,0.0,0.0,0.0,16.2,17.2,18.3,19.3,20.2,91.1,,
+JCT-168,Income Security,Net exclusion of pension contributions and earnings: Defined benefit plans,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,134.7,141.4,150.1,160.9,171.1,758.2,,
+JCT-169,Income Security,Net exclusion of pension contributions and earnings: Defined contribution plans,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,197.3,213.3,238.7,269.1,301.9,1220.3,,
+JCT-170,Income Security,Individual retirement arrangements: Traditional IRAs,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,19.1,20.5,21.3,21.8,22.8,105.4,,
+JCT-171,Income Security,Individual retirement arrangements: Roth IRAs,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,15.5,16.9,17.4,18.0,18.7,86.2,,
+JCT-172,Social Security and Railroad Retirement,Exclusion of untaxed Social Security and railroad retirement benefits,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,44.9,44.5,47.7,51.2,64.2,252.5,,
+JCT-173,Veterans' Benefits and Services,Exclusion of veterans' disability compensation,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,19.2,20.2,21.0,21.9,22.5,104.7,,
+JCT-174,Veterans' Benefits and Services,Exclusion of veterans' pensions,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,0.1,0.1,0.1,0.1,0.1,0.3,,
+JCT-175,Veterans' Benefits and Services,Exclusion of veterans' readjustment benefits,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,1.5,1.5,1.6,1.6,1.7,7.9,,
+JCT-176,Veterans' Benefits and Services,Exclusion of interest on State and local government private activity bonds for veterans' housing,none,yes,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.3,,under_0.05
+JCT-177,General Government,"Build America bonds (bonds were required to be issued before January 1, 2011)",rev_individual,yes,0.0,0.0,0.0,0.0,0.0,1.6,1.4,1.4,1.4,1.4,7.2,6 3 8,
+JCT-178,General Government,Exclusion of interest on public purpose State and local government bonds,rev_corporate+rev_individual,yes,5.1,5.2,5.4,5.5,5.7,21.9,22.6,23.2,23.9,24.5,143.1,,
+JCT-179,General Government,Deduction of nonbusiness State and local government taxes,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,49.1,59.5,61.2,63.1,65.5,298.4,,
+JCT-180,General Government,Eliminate requirement that financial institutions allocate interest expense attributable to tax-exempt interest,rev_corporate,yes,0.5,0.5,0.5,0.5,0.5,0.0,0.0,0.0,0.0,0.0,2.7,,
+JCT-181,Interest,Deferral of interest on savings bonds,rev_individual,yes,0.0,0.0,0.0,0.0,0.0,0.6,0.6,0.6,0.6,0.6,3.0,,

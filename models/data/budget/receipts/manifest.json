@@ -1,0 +1,34 @@
+{
+ "role": "receipts by source and the tax expenditure layer (R24.6); reporting only, never in totals",
+ "cbo_revenue": {
+  "file": "models/data/budget/receipts/cbo_budget_revenue_detail_annual_fy_2026-02.csv",
+  "sha256": "86b5f5ec7142533875b2d69b69dfa5b259cb2b477c37c403a3414012fd04b241",
+  "source": "https://raw.githubusercontent.com/US-CBO/cbo-data/284a956/data/budget/revenue_detail/annual_fy_2026-02.csv",
+  "publication": "CBO 51138, Revenue Projections, by Category (February 2026; reposted February 26, 2026)",
+  "upload": "library/intake/2026-11-08/cbo/51138-2026-02-Revenue.xlsx",
+  "upload_sha256": "8f5bf6db9b40b4d997ea3932a340515f92b08e035f69e5e603e15791f3ce258c"
+ },
+ "jct": {
+  "file": "models/data/budget/receipts/jcx-45-25-table1.txt",
+  "sha256": "e57dee18e2f2e0ba4ece9fb9f15f6aac2ec2dbfcdfe7b59a3127070f3188bc4d",
+  "pdf": "https://www.jct.gov/getattachment/8c830c45-1680-4f7e-a649-2a0106f6b6e3/x-45-25.pdf",
+  "pdf_sha256": "d1532ca4ee461292f206344f790a6869cf60b990d45c635e180a6a3c858c20ab",
+  "extracted_with": "pdftotext -layout (poppler 24.02.0), Table 1 pages",
+  "publication": "JCT, Estimates of Federal Tax Expenditures for Fiscal Years 2025-2029 (JCX-45-25, December 3, 2025)",
+  "source_id": "SRC-1266"
+ },
+ "baseline": {
+  "file": "models/data/fiscal-baseline.csv",
+  "sha256": "94660448f9e78071a3647351e2467dc28abd2aea9c8923284a82593403b704e7"
+ },
+ "audit": {
+  "file": "legacy/sources/recovery-budget-audit.csv",
+  "used_for": "item7-tax-candidates.csv only"
+ },
+ "lines": 17,
+ "tax_expenditures": 181,
+ "years": [
+  2026,
+  2056
+ ]
+}

@@ -295,5 +295,108 @@ console.log(JSON.stringify(o));""" % json.dumps(bk))
         self.assertTrue(r8["out"][A.YB.index(2050)] > 0 and r8["lines"] == ["SETTLEMENT-S07"])
 
 
+class TestTaxEditing(unittest.TestCase):
+    """R24.6: editing by tax source (DEC-2026-12-04-11, DEC-2026-12-06-08): tax lines change over time by rule, edits add
+    together with every other edit and what-if, the plan's own tax lines can be scaled, tax expenditures stay out of
+    every total, and the run.py reform carries each tax edit as one revenue row."""
+    T = DATA["taxes"]
+    I = {y: i for i, y in enumerate(A.YB)}
+
+    def test_current_law_by_source_is_the_whole_budgets(self):
+        """The 17 lines (customs after the tariff ruling) add up to the report's current-law receipts, every year."""
+        wfb = A.whole_budget()["current_law"]
+        ty = self.T["years"]
+        for y in A.YB:
+            s = sum(l["law"][ty.index(y)] for l in self.T["lines"]) / 1000
+            self.assertAlmostEqual(s, wfb[y]["revenue_bn"], delta=0.0025, msg="FY%d" % y)
+        self.assertEqual(len(self.T["lines"]), 17)
+
+    def test_rules(self):
+        o = node("""
+var g=function(y){return Core.gdpM(y);}, L=Core.taxLaw('iit'), TY=Core.taxYears(), BY=%s;
+var a=Core.makeRecord('tax','iit',{type:'pct',pct:10,from:2030});
+var b=Core.makeRecord('tax','corp',{type:'gdppts',pct:0.5,from:2035});
+var c=Core.makeRecord('tax','estate_gift',{type:'gdp',from:2031});
+var d=Core.makeRecord('tax','customs',{type:'values',values:{2036:100},after:false});
+var e=Core.makeRecord('tax','customs',{type:'values',values:{2036:100},after:true});
+var f=Core.makeRecord('tax','exc_tobacco',{type:'real',from:2030});
+console.log(JSON.stringify({a:a,b:b,c:c,d:d,e:e,f:f,L:L,TY:TY,g:BY.map(g),
+  C:Core.taxLaw('customs'),E:Core.taxLaw('estate_gift'),T:Core.taxLaw('exc_tobacco'),defl:%s}));""" % (json.dumps(A.YB), json.dumps(self.T["defl"])))
+        TY, I = o["TY"], self.I
+        law = lambda key, y: o[key][TY.index(y)]
+        for y in A.YB:
+            i = I[y]
+            self.assertAlmostEqual(o["a"]["rev"][i], 0.1 * law("L", y) if y >= 2030 else 0, delta=0.002)
+            self.assertAlmostEqual(o["b"]["rev"][i], 0.005 * o["g"][i] if y >= 2035 else 0, delta=0.002)
+            if y >= 2031:
+                self.assertAlmostEqual(o["c"]["rev"][i], law("E", 2030) * o["g"][i] / (DATA["meta"]["gdp_m"][DATA["meta"]["years"].index(2030)]) - law("E", y), delta=0.01)
+            d = o["defl"]
+            if y >= 2030:
+                self.assertAlmostEqual(o["f"]["rev"][i], law("T", 2029) * d[TY.index(y)] / d[TY.index(2029)] - law("T", y), delta=0.002)
+        # a typed FY2036 value: stops after FY2036 when asked, else keeps its FY2036 change as a share of GDP
+        c36 = 100000 - law("C", 2036)
+        self.assertAlmostEqual(o["d"]["rev"][I[2036]], c36, delta=0.002)
+        self.assertEqual(o["d"]["rev"][I[2040]], 0)
+        self.assertAlmostEqual(o["e"]["rev"][I[2040]], c36 / o["g"][I[2036]] * o["g"][I[2040]], delta=0.01)
+        for k in "abcdef":
+            self.assertEqual(o[k]["parts"], [])   # a tax edit reaches no account: receipts only
+
+    def test_edits_add_together(self):
+        """A tax line, one of the plan's tax lines, a spending edit and a what-if: the change in debt is the sum of each
+        one's alone (the debt rule is linear), so the result does not depend on the order (DEC-2026-12-04-11)."""
+        o = node("""
+var r=[Core.makeRecord('tax','iit',{type:'pct',pct:5,from:2030}), Core.makeRecord('plantax','SETTLEMENT-S14',{type:'pct',pct:-50,from:2037}),
+       Core.makeRecord('group','PRG-NIH',{type:'pct',pct:10,from:2030}), Core.makeRecord('tax','iit',{type:'gdppts',pct:0.2,from:2033})];
+r[3].id='iit'; var B=Core.pct(Core.totals([],[]),'debt_public',2056), d=function(x,w){return Core.pct(Core.totals(x,w||[]),'debt_public',2056)-B;};
+var all=d(r,['healthcap']), one=d([r[0]])+d([r[1]])+d([r[2]])+d([r[3]])+d([],['healthcap']);
+var rev=Core.totals(r,[]).revenue.map(function(v,i){return v-Core.totals([],[]).revenue[i];});
+console.log(JSON.stringify({all:all,one:one,rev:rev,r:r,fwd:Core.totals(r,[]).debt_public,rev2:Core.totals(r.slice().reverse(),[]).debt_public}));""")
+        self.assertAlmostEqual(o["all"], o["one"], places=9)
+        for a, b in zip(o["fwd"], o["rev2"]):   # the order the edits were made in does not matter
+            self.assertAlmostEqual(a, b, places=6)
+        want = [sum(x.get("rev", [0] * len(A.YB))[i] for x in o["r"]) / 1000 for i in range(len(A.YB))]
+        for i in range(len(A.YB)):
+            self.assertAlmostEqual(o["rev"][i], want[i], places=6)
+        self.assertTrue(o["one"] < 0)   # more receipts than the NIH edit costs and S14's half
+
+    def test_plan_tax_lines(self):
+        s15 = next(p for p in self.T["plan"] if p["id"] == "SETTLEMENT-S15")
+        self.assertEqual(s15["cat"], "rev_other")
+        self.assertAlmostEqual(s15["rec"][self.I[2040]] / 1000, 260.064, places=0)   # the VAT as booked
+        o = node("""
+var v=Core.makeRecord('plantax','SETTLEMENT-S15',{type:'pct',pct:-100,from:2029}), h=Core.makeRecord('plantax','HCU',{type:'pct',pct:-10,from:2030});
+var B=Core.totals([],[]);
+console.log(JSON.stringify({v:v,lk:Core.locked(h),fl:Core.flags({records:[v,h],whatifs:['vat']}),hv:Core.totals([h],[]).revenue[11]-B.revenue[11],
+  vv:Core.totals([v],[]).revenue[11]-B.revenue[11]}));""")
+        self.assertAlmostEqual(o["vv"], -260.064, places=0)                      # the VAT's receipts gone
+        self.assertTrue(o["lk"] and "health" in o["lk"])                          # the health contribution: the fund's rule sets it
+        self.assertEqual(o["hv"], 0)                                               # a locked edit is not counted
+        self.assertTrue(any("counted twice" in f and "SETTLEMENT-S15" in f for f in o["fl"]))
+
+    def test_reform_carries_each_tax_edit_as_a_revenue_row(self):
+        import scenario_reform as SR
+        o = node("""
+var sc={name:'Tax',records:[Core.makeRecord('tax','pay_ss',{type:'gdppts',pct:0.3,from:2031}), Core.makeRecord('plantax','G11',{type:'pct',pct:20,from:2030}),
+  Core.makeRecord('plantax','HCU',{type:'pct',pct:-10,from:2030})],whatifs:[],pkg:{on:false}};
+console.log(JSON.stringify({rf:Core.reform(sc), j:Core.exportJSON(sc)}));""")
+        rows = o["rf"]["rows"]
+        self.assertEqual([(r["id"], r["side"]) for r in rows], [("tax:pay_ss", "revenue"), ("plantax:G11", "revenue")])
+        self.assertIn("locked:plantax:HCU", o["rf"]["scenario"]["not_recomputed"])
+        self.assertTrue(any("trust fund" in f for f in o["rf"]["scenario"]["flags"]))
+        py = SR.reform_from_scenario(o["j"], DATA)
+        self.assertEqual(py["rows"], rows)                                         # the page and run.py's hand-off agree
+        self.assertEqual(py["scenario"]["flags"], o["rf"]["scenario"]["flags"])
+        self.assertEqual(py["scenario"]["not_recomputed"], o["rf"]["scenario"]["not_recomputed"])
+
+    def test_tax_expenditures_are_never_in_totals(self):
+        self.assertEqual(len(self.T["te"]), 181)
+        o = node("console.log(JSON.stringify(Core.totals([],[]).revenue));")
+        wfb = A.whole_budget()["booked_plan"]
+        for i, y in enumerate(A.YB):
+            self.assertAlmostEqual(o[i], wfb[y]["revenue_bn"], places=2)
+        self.assertIn("never in them", PAGE)
+        self.assertNotIn("\"te\"", re.sub(r"function teTable[\s\S]*?function renderTaxDetail", "", core_js()))   # Core never reads them
+
+
 if __name__ == "__main__":
     unittest.main()
