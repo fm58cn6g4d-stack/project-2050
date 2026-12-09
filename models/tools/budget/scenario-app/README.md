@@ -1,4 +1,4 @@
-# Scenario app (R24.4a, version 3)
+# Scenario app (R24.4a, version 4)
 
 Role: the scenario app's source and build: a single page where Espen edits federal spending by program group, account or plan line and receipts by tax line (version 3, R24.6), switches on what-if cases, and compares scenarios on the whole federal budget. Status: **first version, an Opus draft** (R24.4a, December 3, 2026) for Fable 2b's critique (`DEC-2026-12-03-11`), with the full-recompute path (R24.4b, December 5) under the model-ledger contract ([`../accounts/CONTRACT.md`](../accounts/CONTRACT.md)). It changes no adopted input, baseline or booked figure, and books nothing. What it does and approximates is in [`scenario-app-v1.md`](../../../../dossiers/foundations/fair-financing/notes/scenario-app-v1.md). **Version 2** (December 6) is described in [`scenario-app-v2.md`](../../../../dossiers/foundations/fair-financing/notes/scenario-app-v2.md). It builds Espen's answers to Fable's review:
 - packages (P4, draft, not decided) as levers and ready-made scenarios;
@@ -10,6 +10,13 @@ Role: the scenario app's source and build: a single page where Espen edits feder
 - the review's small fixes.
 
 **Version 3** (December 9, R24.6) adds editing by tax source: a "Tax lines" tab (current-law receipts by source, from `models/data/budget/receipts/`) and "The plan's taxes" (the booked plan's own tax lines, scaled), on the same additive rules as spending (`DEC-2026-12-04-11`, `DEC-2026-12-06-08`), with JCT's tax expenditures beside receipts and never in totals. It is described in [`scenario-app-v3.md`](../../../../dossiers/foundations/fair-financing/notes/scenario-app-v3.md).
+
+**Version 4** (from December 9; Espen's direction, recorded in #671) works down the ranked list in [`scenario-app-v4-diagnosis.md`](../../../../dossiers/foundations/fair-financing/notes/scenario-app-v4-diagnosis.md). Its first step changes no figure:
+- a "Start here" box of plain questions that open the right line with the change filled in, a "Words on this page" fold and jump links;
+- the editor moved up, right under the whole budget; the what-if cases shown one line each, details folded;
+- "compared with" the booked plan or current law for the cards and the whole-budget table;
+- "change the rate by points" on the corporate (21%, a point as CBO's option 64 scores it; the plan's G1 already sets 28%), Social Security (12.4%) and Medicare (2.9%) payroll tax lines;
+- plan-line names without their ID in front; the full recompute folded below the saved scenarios; nothing picked when the page opens.
 
 ## Files
 

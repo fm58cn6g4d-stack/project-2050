@@ -43,7 +43,7 @@ import build_ledger as BL     # noqa: E402
 
 TEMPLATE = os.path.join(HERE, "scenario-template.html")
 OUT = os.path.join(HERE, "scenario-app.html")
-APP_VERSION = "0.3.0"   # v3 (R24.6): edits by tax source and the plan's tax lines; tax expenditures beside receipts
+APP_VERSION = "0.4.0"   # v4: plain-language start, rate points on tax lines, compare with current law (v3, R24.6: edits by tax source)
 YB = list(range(2029, 2057))          # the whole-budget years the page shows
 EDIT = list(range(2029, 2037))        # years an edit sets by account; after FY2036 it holds its FY2036 share of GDP
 HIST_SHOWN = 2015                     # the page's charts start here (FY2015-2024 gives the pre-2025 reference)
@@ -460,6 +460,34 @@ TAX_LOCKED = {"HCU": "the health contribution, whose rate the health fund's rule
 # Receipt lines whose money is credited to Social Security's or Medicare's trust funds: an edit moves unified deficits
 # and debt, not the trust fund's balance (the same flag as a Social Security or Medicare spending edit)
 TAX_TRUST = ("pay_ss", "pay_medicare", "pay_railroad")
+# Version 4 (diagnosis U2): the lines with one main statutory rate can be changed "by points of the rate". `share` is the
+# fraction of the line's current-law receipts one point of the rate brings in; `cbo` calibrates it to a published score
+# in its own year (CBO's FY2034 value, $B), otherwise receipts move in proportion to the rate.
+CBO_CORP_POINT_FY2034 = 15.7   # CBO, Options for Reducing the Deficit 2025-2034, option 64 (budget-options/60956)
+TAX_RATES = {
+    "corp": {"rate": 21.0, "plan_rate": 28.0, "cbo": CBO_CORP_POINT_FY2034, "basis":
+             "the 21% corporate rate. CBO scores a 1-point rise at $15.7B in FY2034 (Options for Reducing the Deficit 2025-2034, "
+             "option 64); that is a conventional score, so it already counts how companies respond. The page uses the same share "
+             "of the line's receipts every year. The plan's own line G1 already takes the rate to 28% (under \u201cThe plan's taxes\u201d), "
+             "so a change here is on top of 28%"},
+    "pay_ss": {"rate": 12.4, "basis":
+               "the 12.4% Social Security tax (6.2% each from workers and employers) on earnings up to the taxable maximum. Receipts "
+               "move in proportion to the rate (static). CBO and JCT count about a quarter of a payroll-tax rise as coming back in "
+               "lower income taxes; the page does not take that off"},
+    "pay_medicare": {"rate": 2.9, "basis":
+                     "the 2.9% Medicare tax (1.45% each from workers and employers) on all earnings. Receipts move in proportion to "
+                     "the rate (static); the line also holds the 0.9% additional tax on high earners. CBO and JCT count about a quarter "
+                     "of a payroll-tax rise as coming back in lower income taxes; the page does not take that off"},
+}
+
+
+def tax_rate(line_id, law):
+    """The rate-points rule's data for one line, or None: its rate, the share of receipts a point brings in, its basis."""
+    t = TAX_RATES.get(line_id)
+    if not t:
+        return None
+    share = t["cbo"] * 1000 / law[TAX_YEARS.index(2034)] if t.get("cbo") else 1 / t["rate"]
+    return {"rate": t["rate"], "plan_rate": t.get("plan_rate"), "share": round(share, 6), "basis": t["basis"]}
 
 
 def tax_data(audit_csv=None):
@@ -486,6 +514,8 @@ def tax_data(audit_csv=None):
               "trust": r["line_id"] in TAX_TRUST,
               "law": [int(round((float(r["FY%d" % y]) - (adj.get(y, 0.0) if r["line_id"] == "customs" else 0.0)) * 1000)) for y in TAX_YEARS]}
              for r in src]
+    for l in lines:
+        l["rate"] = tax_rate(l["id"], l["law"])
     labels = {BL._policy_id(l): l for l in audit(audit_csv)}
     titles = provision_titles()
     outlay_ids = {p["policy_id"] for p in L.plan_lines("policy_outlay")}
