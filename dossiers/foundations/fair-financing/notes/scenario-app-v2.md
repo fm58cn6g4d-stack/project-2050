@@ -27,7 +27,7 @@ A new panel, **"Packages to close the gap"**, carries package P4 as booked on ma
 
 - **Row 30 is uncertain.** Espen chose the booked 2.88% VAT with both rates held (the lead, December 6). Row 30, the DHS rescission, is Espen's choice but marked uncertain ("if there's any left"), so it has its own switch, tagged uncertain, and is off in the ready-made sets. Switched on, it brings Espen's set to 98.44%. Espen is still choosing how to close the gap to 95%.
 - **Households.** The household table (memo part 1) sits beside the packages, because the page cannot compute it.
-- **Room for R24.6.** The levers are shaped as receipt and outlay series, so R24.6's editing by tax source can replace the VAT and top-end switches with real tax lines.
+- **Room for R24.6.** The levers are shaped as receipt and outlay series, so R24.6's editing by tax source can replace the VAT and top-end switches with real tax lines. Built in version 3 ([`scenario-app-v3.md`](scenario-app-v3.md)): the tax tabs express the same changes as tax lines; the package keeps the memo's priced series.
 - **In a recompute,** a package goes to `run.py` as rows: the starting point and each netted trim as outlays, and the top-end and VAT steps as receipts.
 
 ## B. A program that pays for itself

@@ -2,7 +2,7 @@
 """build_scenario_app.py: the scenario app, first version (R24.4a, an Opus draft for Fable 2b's critique).
 
 Role: writes `scenario-app.html`, one self-contained page where Espen edits federal spending by program group,
-account or plan line over FY2029-2036, switches on what-if cases, and compares scenarios on the whole federal budget
+account or plan line over FY2029-2036, and receipts by tax line or the plan's own tax lines (version 3, R24.6), switches on what-if cases, and compares scenarios on the whole federal budget
 (outlays, receipts, the deficit and debt held by the public). Status: R24.4a draft, December 3, 2026. Generated;
 never edit the page by hand. It changes no adopted input, baseline or booked figure, and books nothing.
 
@@ -21,7 +21,9 @@ What it reads (all committed files; nothing is fetched):
     cases take out, and the plan lines' labels;
   * the fiscal engine (`../engine/fiscal-model.py`): its marginal interest rate, its component paths (`row_path`)
     and its rate-shift rule (`rate_shift_interest`), read from `models/data/fiscal-baseline.csv`;
-  * `models/bookings/health_booking.py`: the half pass-through ratio (review F-3).
+  * `models/bookings/health_booking.py`: the half pass-through ratio (review F-3);
+  * `models/data/budget/receipts/` (R24.6): receipts by source (`by-source.csv`) and JCT's tax expenditures, which the
+    page shows beside receipts and never adds to a total.
 
 Debt arithmetic in the page is illustrative: an edit's primary change is rolled into debt at the engine's marginal
 rate with half a year of interest on the year's own flow (`fiscal-model.py` `debt_roll`), on top of the booked path.
@@ -41,7 +43,7 @@ import build_ledger as BL     # noqa: E402
 
 TEMPLATE = os.path.join(HERE, "scenario-template.html")
 OUT = os.path.join(HERE, "scenario-app.html")
-APP_VERSION = "0.2.0"   # v2: packages, locked lines, restore from current law, register risks, JSON export
+APP_VERSION = "0.3.0"   # v3 (R24.6): edits by tax source and the plan's tax lines; tax expenditures beside receipts
 YB = list(range(2029, 2057))          # the whole-budget years the page shows
 EDIT = list(range(2029, 2037))        # years an edit sets by account; after FY2036 it holds its FY2036 share of GDP
 HIST_SHOWN = 2015                     # the page's charts start here (FY2015-2024 gives the pre-2025 reference)
@@ -444,6 +446,89 @@ def plan_lines(audit_csv=None):
     return out
 
 
+RECEIPTS = os.path.join(ROOT, "models", "data", "budget", "receipts")
+TAX_YEARS = list(range(2026, 2057))   # the receipts layer's years: a tax line's path, current law
+CAT_LABEL = {"rev_individual": "Individual income taxes", "rev_payroll": "Payroll taxes", "rev_corporate": "Corporate income taxes",
+             "rev_customs": "Customs duties", "rev_other": "Excise, estate and gift, Federal Reserve and other receipts"}
+# The health contribution's rate is set by the health fund's rule (G27 A, DEC-2026-11-25-31: from FY2040 it pays a fixed
+# share of the fund's spending), so an edit to its lines would be undone by the rule: locked like the fund's spending
+# (Espen's answer B), until the full model takes fund lines (R24.5)
+TAX_LOCKED = {"HCU": "the health contribution, whose rate the health fund's rule sets",
+              "SETTLEMENT-S06": "the health contribution's base rate, which the health fund's rule sets",
+              "SETTLEMENT-S03": "the health contribution's avoidance allowance, part of the rate the fund's rule sets",
+              "SETTLEMENT-S18": "the health contribution's exemption, part of the rate the fund's rule sets"}
+# Receipt lines whose money is credited to Social Security's or Medicare's trust funds: an edit moves unified deficits
+# and debt, not the trust fund's balance (the same flag as a Social Security or Medicare spending edit)
+TAX_TRUST = ("pay_ss", "pay_medicare", "pay_railroad")
+
+
+def tax_data(audit_csv=None):
+    """R24.6: what the page needs to edit receipts by tax source (DEC-2026-12-04-11, DEC-2026-12-06-08).
+
+    `lines`: the receipts layer's 17 lines (`models/data/budget/receipts/by-source.csv`), current law, $M over
+    TAX_YEARS; they add up exactly to the five categories. `plan`: the booked plan's receipt lines by policy
+    (`policy-layer.csv`, policy_receipt), $M over the budget years, with the category each one books to. `te`: JCT's tax
+    expenditures (FY2029, $B), shown beside receipts and never added to any total. `cats`: each category's label, its
+    current law and the booked plan's change, $M over the budget years."""
+    with open(os.path.join(RECEIPTS, "by-source.csv"), newline="") as f:
+        src = list(csv.DictReader(f))
+    # The tariff adjustments ADJ-T1 and ADJ-T2 (post-february.csv) sit beside the baseline's categories, in its
+    # adj_deficit column, and are all customs: the whole-budget report counts them as lower receipts, so the page's
+    # customs line takes them off and current law by source adds up to the report's current-law receipts
+    with open(os.path.join(ROOT, "models", "data", "budget", "post-february.csv"), newline="") as f:
+        adj_cats = {r["category"] for r in csv.DictReader(f) if r["kind"] == "adjustment"}
+    if adj_cats != {"rev_customs"}:
+        raise SystemExit("post-february.csv: an adjustment outside customs (%s); the page's tax lines need its rule" % sorted(adj_cats))
+    with open(os.path.join(ROOT, "models", "data", "fiscal-baseline.csv"), newline="") as f:
+        adj = {int(r["year"]): float(r["adj_deficit"] or 0) for r in csv.DictReader(f)}
+    lines = [{"id": r["line_id"], "cat": r["category"], "group": r["cbo_group"],
+              "label": r["label"] + (" (after the tariff ruling: ADJ-T1, ADJ-T2)" if r["line_id"] == "customs" else ""),
+              "trust": r["line_id"] in TAX_TRUST,
+              "law": [int(round((float(r["FY%d" % y]) - (adj.get(y, 0.0) if r["line_id"] == "customs" else 0.0)) * 1000)) for y in TAX_YEARS]}
+             for r in src]
+    labels = {BL._policy_id(l): l for l in audit(audit_csv)}
+    titles = provision_titles()
+    outlay_ids = {p["policy_id"] for p in L.plan_lines("policy_outlay")}
+    by, cat_amt, plan_cat = {}, {}, {}
+    for p in L.plan_lines("policy_receipt"):
+        e = by.setdefault(p["policy_id"], [0.0] * len(YB))
+        c = p.get("mod_category") or ""
+        for i, y in enumerate(YB):
+            v = p["values"].get(y, 0.0)
+            e[i] += v
+            if c:
+                cat_amt.setdefault((p["policy_id"], c), 0.0)
+                cat_amt[(p["policy_id"], c)] += abs(v)
+                plan_cat.setdefault(c, [0.0] * len(YB))[i] += v
+    plan = []
+    for pid, vals in by.items():
+        if not any(abs(v) >= 500 for v in vals):
+            continue
+        cats = sorted((c for (q, c) in cat_amt if q == pid), key=lambda c: -cat_amt[(pid, c)])
+        plan.append({"id": pid, "label": plain_name(pid, labels.get(pid, pid), titles), "cat": cats[0] if cats else "",
+                     "cats": cats, "rec": [round(v) for v in vals], "locked": TAX_LOCKED.get(pid),
+                     "outlays": pid in outlay_ids})
+    plan.sort(key=lambda e: -abs(e["rec"][YB.index(2040)]))
+    with open(os.path.join(RECEIPTS, "tax-expenditures.csv"), newline="") as f:
+        te = [[r["id"], r["label"], r["function"], r["category"],
+               round(float(r["corp_fy2029"]) + float(r["ind_fy2029"]), 1), float(r["total_fy2025_29"]), r["flags"]]
+              for r in csv.DictReader(f)]
+    te.sort(key=lambda t: -t[4])
+    law = {c: [sum(l["law"][TAX_YEARS.index(y)] for l in lines if l["cat"] == c) for y in YB] for c in CAT_LABEL}
+    d = data_module()
+    defl = d.deflator("gdp_price_index")
+    return {"years": TAX_YEARS, "lines": lines, "plan": plan, "te": te, "edit_from": EDIT[0],
+            "defl": [defl[y] for y in TAX_YEARS],
+            "cats": [{"id": c, "label": CAT_LABEL[c], "law": law[c], "plan": [round(v) for v in plan_cat.get(c, [0.0] * len(YB))]}
+                     for c in CAT_LABEL]}
+
+
+def data_module():
+    """The budget data layer (`models/tools/budget/data.py`), imported by path: other folders on sys.path could hold a
+    module of the same name."""
+    return _module("sa_budget_data", os.path.join(BUDGET, "data.py"))
+
+
 def page_data(budget=None, audit_csv=None):
     ex = BE.explorer_data()
     years = ex["meta"]["years"]
@@ -494,7 +579,9 @@ def page_data(budget=None, audit_csv=None):
         "models/data/budget/accounts/policy-layer.csv",
         "models/data/budget/accounts/groups.csv", "models/data/budget/accounts/manifest.json", "models/data/fiscal-baseline.csv")] + [
         P4_MEMO, P4_PRICING, P4_PRICING.replace("P4-trims-pricing", "packages-pricing"), RISKS_CSV, RISK_REGISTER, PROVISIONS_CSV,
-        os.path.join(ROOT, "models", "data", "inputs", "settlement-paths.csv"), os.path.join(ROOT, "models", "data", "debt-rules-of-thumb.csv")]
+        os.path.join(ROOT, "models", "data", "inputs", "settlement-paths.csv"), os.path.join(ROOT, "models", "data", "debt-rules-of-thumb.csv"),
+        os.path.join(RECEIPTS, "by-source.csv"), os.path.join(RECEIPTS, "tax-expenditures.csv"),
+        os.path.join(ROOT, "models", "data", "budget", "post-february.csv")]
     h = hashlib.sha256()
     for s in srcs:
         with open(s, "rb") as f:
@@ -509,6 +596,7 @@ def page_data(budget=None, audit_csv=None):
                  "coverage": m.get("coverage", {})},
         "accounts": accounts, "groups": groups, "plan_lines": pl, "totals": totals, "whatifs": cases,
         "outcomes": ex["outcomes"], "replaced": replaced, "locked_accounts": locked_accounts, "p4": p4_data(),
+        "taxes": tax_data(audit_csv),
     }
 
 
