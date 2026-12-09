@@ -574,14 +574,14 @@
           "Spending gives way too, across the whole federal budget: programs are trimmed, the health system's own costs among them, defense is held flat after inflation after 2036 and restructured, crop insurance is reformed and a tax break for real-estate investors ends.{c:cuts}",
           "Later steps: limits on itemized deductions and a surtax of 2 points on income above $100K for a single filer and $200K for a couple; and a value-added tax on what people buy of 2.88%, enacted in the 2033-34 Congress to start in 2035. Its rebate, $150 an adult for each point, goes in full to people under $60K of income ($120K for a couple) and phases out by $80K ($160K).{c:later-steps}{c:vat}",
           "Nothing new in those steps reaches the middle class before 2035, so the plan's first years are paid for by the top end, corporations and savings.{c:populist}",
-          "The debt: on our estimates, with everything the plan has decided booked, debt held by the public is {o:debt-2040} of the economy in 2040, {o:debt-2050} in 2050 and {o:debt-2056} in 2056, under the plan's goal of {o:goal-100}.",
+          "The debt: on our estimates, with everything the plan has decided booked, debt held by the public is {o:debt-2040} of the economy in 2040 and {o:debt-2050} in 2050, and falls to {o:debt-2056} in 2056, the goal's year: under the plan's goal of {o:goal-100} by then.",
           "The plan would repeal the debt limit in 2029, so it no longer stands in the way of paying bills Congress has already run up.{c:debt-limit}"
         ],
         "begins": [],
         "cost": [
           "Who comes out ahead: on our estimates every fifth of households below the top comes out ahead on average in every year from 2030; the thinnest gain, for any fifth in any year, is about {o:f2} a household. These are averages: many households within each fifth differ.",
           "Take-home pay: on our estimates about {o:a2} of workers in the bottom four fifths take home more, counting what their employers stop paying in premiums.",
-          "Who could lose: on our estimates about {o:b3} of working-age households without children, below the top fifth, lose more than 3% of their income on average over 2030-39, and no more than {o:b3-max} in any year.",
+          "Who could lose: on our estimates about {o:b3} of working-age households without children, below the top fifth, lose more than 3% of their income in a year, averaged over 2030-39, and no more than {o:b3-max} in any one year.",
           "Social Security keeps its own financing. On our estimates its 75-year test passes, at {o:ss75} of taxable payroll.{c:ss}"
         ],
         "limits": [
