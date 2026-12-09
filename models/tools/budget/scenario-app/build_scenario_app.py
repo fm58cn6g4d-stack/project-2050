@@ -43,7 +43,7 @@ import build_ledger as BL     # noqa: E402
 
 TEMPLATE = os.path.join(HERE, "scenario-template.html")
 OUT = os.path.join(HERE, "scenario-app.html")
-APP_VERSION = "0.4.1"   # v4 step 2: the trust funds (Social Security's reserves and 75-year balance), the payroll and excise offset, interest per edit
+APP_VERSION = "0.4.2"   # v4 step 3: fund-paid lines counted with the fund's rule; step 2: the trust funds (Social Security's reserves and 75-year balance), the payroll and excise offset, interest per edit
 YB = list(range(2029, 2057))          # the whole-budget years the page shows
 EDIT = list(range(2029, 2037))        # years an edit sets by account; after FY2036 it holds its FY2036 share of GDP
 HIST_SHOWN = 2015                     # the page's charts start here (FY2015-2024 gives the pre-2025 reference)
@@ -363,6 +363,13 @@ LOCK_OTHER = {"SETTLEMENT-S16": "the VAT rebate, paid by the VAT (S15)",
               "SETTLEMENT-S05": "the states' payment toward long-term care, which the plan's line nets"}
 
 
+# Version 4 (diagnosis F2): a line a dedicated fund pays for is counted with the fund's own rule, as package P4's memo
+# nets its trims (`p4_data()["net"]`): from the rule's first year the fund's rate answers part of a change and only the
+# rest reaches the general fund, unless the reader holds the fund's rate. Lines whose payment answers to another booked
+# line (LOCK_OTHER) stay locked until the full model takes them.
+FUND_OF = {"paid by the health fund": "HF", "paid by the education fund": "EF"}
+
+
 def locked_lines():
     """{plan line id: why it is locked}: the health fund's spending (settlement.json), the education fund's lines,
     and the lines whose payment answers to another booked line."""
@@ -441,7 +448,8 @@ def plan_lines(audit_csv=None):
             r = rec.get(e["id"])
             out.append({"id": e["id"], "label": plain_name(e["id"], e["label"], titles), "parts": parts,
                         "rec": [round(v) for v in r] if r and any(abs(v) >= 500 for v in r) else None,
-                        "locked": lock.get(e["id"])})
+                        "locked": None if lock.get(e["id"]) in FUND_OF else lock.get(e["id"]),
+                        "fund": FUND_OF.get(lock.get(e["id"]))})
     out.sort(key=lambda e: -abs(sum(v[YB.index(2040)] for _, v in e["parts"])))
     return out
 
@@ -646,7 +654,10 @@ def page_data(budget=None, audit_csv=None):
     groups += function_groups(accounts)
     pl = plan_lines(audit_csv)
     lock = {p["id"] for p in pl if p["locked"]}
+    fund_line = {p["id"]: p["fund"] for p in pl if p["fund"]}
     locked_accounts = sorted(a[0] for a in accounts if a[0].startswith("NEW-") and set(a[7] or []) & lock)
+    fund_accounts = {a[0]: sorted(fund_line[x] for x in (a[7] or []) if x in fund_line)[0] for a in accounts
+                     if a[0].startswith("NEW-") and a[0] not in locked_accounts and set(a[7] or []) & set(fund_line)}
     replaced = sorted({m[0] for g in groups if g["id"] in REPLACED_GROUPS for m in g["members"]})
     totals = {s: {k: [round(wfb[s][y][k + "_bn"], 3) for y in YB] for k in
                   ("gdp", "revenue", "primary_spending", "interest", "deficit", "debt_public")} for s in wfb}
@@ -684,7 +695,7 @@ def page_data(budget=None, audit_csv=None):
                  "rate": [round(F.marginal_rate(B, y), 6) for y in YB],
                  "coverage": m.get("coverage", {})},
         "accounts": accounts, "groups": groups, "plan_lines": pl, "totals": totals, "whatifs": cases,
-        "outcomes": ex["outcomes"], "replaced": replaced, "locked_accounts": locked_accounts, "p4": p4_data(),
+        "outcomes": ex["outcomes"], "replaced": replaced, "locked_accounts": locked_accounts, "fund_accounts": fund_accounts, "p4": p4_data(),
         "taxes": tax_data(audit_csv),
         "funds": trust_funds(),
     }

@@ -226,17 +226,36 @@ console.log(JSON.stringify({rev:r.rev[i]/p.rec[i], dRev:T.revenue[i]-B.revenue[i
         self.assertAlmostEqual(o["dOut"], o["wantOut"], places=6)
         self.assertEqual(o["rows"], ["outlays", "revenue"])
 
-    def test_fund_paid_lines_are_locked_until_recomputed(self):
-        # Espen's answer B (v2): a line a dedicated fund pays for, or an edit reaching one, stays out of the figures
+    def test_fund_paid_lines_count_in_full_with_the_rule_as_an_alternative(self):
+        """Espen's answer B (v2) locked the lines a dedicated fund pays for; version 4 (diagnosis F2) counts them. Both funds'
+        rates are held (DEC-2026-12-06-03, -04), so by default the whole change reaches the general fund with no response;
+        the alternative lets the fund's rule answer as package P4's memo nets its trims: from the rule's first year its
+        rate answers its share in receipts. Lines whose payment answers to another booked line (S16, S05) stay locked."""
+        nt = DATA["p4"]["net"]
         o = node("""
-var a=Core.makeRecord('plan','HLT-7',{type:'pct',pct:-20,from:2030}), k=%s, b=Core.makeRecord('account',k,{type:'pct',pct:-20,from:2030});
-var B=Core.totals([],[]), T=Core.totals([a,b],[]), R=Core.reform({records:[a,b],whatifs:[]});
-console.log(JSON.stringify({same:T.debt_public.every(function(v,i){return Math.abs(v-B.debt_public[i])<1e-9;}), lockA:!!Core.locked(a), lockB:!!Core.locked(b),
-  rows:R.rows.length, skipped:R.scenario.not_recomputed}));""" % json.dumps(DATA["locked_accounts"][0]))
-        self.assertTrue(o["same"] and o["lockA"] and o["lockB"])
-        self.assertEqual(o["rows"], 0)
-        self.assertEqual(o["skipped"], ["locked:plan:HLT-7", "locked:account:" + DATA["locked_accounts"][0]])
-        self.assertTrue({"HLT-7", "SETTLEMENT-S16", "EDU-1"} <= {p["id"] for p in DATA["plan_lines"] if p["locked"]})
+var a=Core.makeRecord('plan','HLT-7',{type:'pct',pct:-20,from:2030}), h=Core.makeRecord('plan','HLT-7',{type:'pct',pct:-20,from:2030,hold:false});
+var e=Core.makeRecord('plan','EDU-1',{type:'pct',pct:-10,from:2030,hold:false}), k=%s, s16=Core.makeRecord('account',k,{type:'pct',pct:-20,from:2030});
+var v=Core.makeRecord('plan','SETTLEMENT-S16',{type:'pct',pct:-20,from:2030});
+var B=Core.totals([],[]), T=Core.totals([s16,v],[]), R=Core.reform({records:[a,s16,v],whatifs:[]}), R2=Core.reform({records:[h],whatifs:[]});
+var d=function(x){return Core.pct(Core.totals(x,[]),'debt_public',2056)-Core.pct(B,'debt_public',2056);};
+console.log(JSON.stringify({a:a,h:h,e:e,ta:Core.recordTotal(h),te:Core.recordTotal(e),lockA:Core.locked(a),lockS:!!Core.locked(s16),lockV:!!Core.locked(v),
+  same:T.debt_public.every(function(x,i){return Math.abs(x-B.debt_public[i])<1e-9;}), rows:R.rows.map(function(r){return r.id+'|'+r.side;}),
+  rows2:R2.rows.map(function(r){return r.id+'|'+r.side;}), skipped:R.scenario.not_recomputed, flags:R.scenario.flags, dA:d([a]), dH:d([h])}));""" % json.dumps(DATA["locked_accounts"][0]))
+        self.assertIsNone(o["lockA"])
+        self.assertEqual(o["a"]["fund"], "health fund")
+        self.assertTrue(all(v == 0 for v in o["a"]["fundrev"]))   # held, as decided: no response, the whole change counts
+        for i, y in enumerate(A.YB):
+            self.assertAlmostEqual(o["h"]["fundrev"][i], (1 - nt["HF"][1]) * o["ta"][i] if y >= nt["HF"][0] else 0, delta=0.01)
+            self.assertAlmostEqual(o["e"]["fundrev"][i], (1 - nt["EF"][1]) * o["te"][i] if y >= nt["EF"][0] else 0, delta=0.01)
+        self.assertLess(o["dA"], o["dH"])   # a cut lowers debt more with the rate held than with the rule answering
+        self.assertAlmostEqual(nt["HF"][1], 0.704456, places=6)   # 1 - the contribution's share (settlement.json, G27 A)
+        self.assertTrue(o["lockS"] and o["lockV"] and o["same"])
+        self.assertEqual(o["rows"], ["plan:HLT-7|outlays"])
+        self.assertEqual(o["rows2"], ["plan:HLT-7|outlays", "plan:HLT-7:fund|revenue"])
+        self.assertTrue(any("held, as decided (DEC-2026-12-06-03, -04)" in f for f in o["flags"]))
+        self.assertEqual(o["skipped"], ["locked:account:" + DATA["locked_accounts"][0], "locked:plan:SETTLEMENT-S16"])
+        self.assertTrue({"SETTLEMENT-S16", "SETTLEMENT-S05"} == {p["id"] for p in DATA["plan_lines"] if p["locked"]})
+        self.assertTrue({"HLT-7", "EDU-1", "FAM-2"} <= {p["id"] for p in DATA["plan_lines"] if p["fund"]})
 
     def test_p4_sets_reproduce_the_memo(self):
         # scenario app v2 (Espen's answer A): each ready-made P4 set gives the FY2056 debt that the memo's own pricing

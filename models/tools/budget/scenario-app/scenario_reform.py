@@ -151,8 +151,11 @@ def flags(sc, data):
                                                                 for x in sc.get("records") or []):
                     out.append(rid + " and the plan-line edit plan:" + r["id"] + " both change " + r["id"] + "'s receipts: counted twice")
             continue
+        if r.get("fund"):
+            out.append(rid + ": paid by the " + r["fund"] + ("; the fund's rate is held, as decided (DEC-2026-12-06-03, -04), so the whole change reaches the general fund" if (r.get("rule") or {}).get("hold") is not False
+                       else "; with the fund's rule answering part of it, as package P4's memo nets it, not the decided hold") + "; the recompute adds it as rows, not through the fund")
         if r["kind"] == "plan":
-            if not (pls.get(r["id"]) or {}).get("rec"):
+            if not (pls.get(r["id"]) or {}).get("rec") and not r.get("fund"):
                 out.append(rid + ": a plan-line edit scales the line's outlays; the line carries no receipts of its own, so whatever pays for it stays as booked")
             lines = {c["id"]: c.get("lines") or [] for c in data["whatifs"]}
             for cid in ([] if lk else sc.get("whatifs") or []):   # a locked edit is not counted, so not twice
@@ -198,6 +201,12 @@ def reform_from_scenario(sc, data=None):
             rows.append({"id": "%s:%s:receipts" % (r["kind"], r["id"]),
                          "label": "%s: %s (its own receipts)" % (KIND.get(r["kind"], r["kind"]), r.get("label") or r["id"]),
                          "side": "revenue", "fy": fr})
+        # v4 (diagnosis F2): a fund-paid edit's rate response (Core.fundResponse), as package P4's memo nets it
+        ff = {str(y): round(float(v) / 1000, 6) for y, v in zip(BY, r.get("fundrev") or []) if abs(float(v)) >= 5e-4}
+        if ff:
+            rows.append({"id": "%s:%s:fund" % (r["kind"], r["id"]),
+                         "label": "%s: %s (the %s's rate response, as package P4 nets it)" % (KIND.get(r["kind"], r["kind"]), r.get("label") or r["id"], r.get("fund")),
+                         "side": "revenue", "fy": ff})
     cases = {c["id"]: c for c in d["whatifs"]}
     for cid in sc.get("whatifs") or []:
         c = cases.get(cid)

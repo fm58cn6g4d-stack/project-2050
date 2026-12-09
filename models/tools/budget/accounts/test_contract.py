@@ -52,10 +52,10 @@ TOL_DECADE_BN = 0.05          # $B over FY2030-2039
 REFERENCE = [
     {'name': 'Contract reference 1: NIH up 10% from FY2030', 'description': 'a program-group edit',
      'edits': [('group', 'PRG-NIH', {'type': 'pct', 'pct': 10, 'from': 2030})], 'whatifs': []},
-    {'name': 'Contract reference 2: paid leave halved, HLT-9 halved (locked), Head Start at its FY2019 real level',
+    {'name': 'Contract reference 2: paid leave halved, HLT-9 halved (the health fund rate held, as decided), Head Start at its FY2019 real level',
      'description': 'a plan-line edit that scales its own receipts, a locked plan-line edit and a restore rule',
      'edits': [('plan', 'LINE-PAID-LEAVE-ACTUAL-CONTRIBUTIONS-AND-BENE', {'type': 'pct', 'pct': -50, 'from': 2030}),
-               ('plan', 'HLT-9', {'type': 'pct', 'pct': -50, 'from': 2030}),   # v2: paid by the health fund, so left out
+               ('plan', 'HLT-9', {'type': 'pct', 'pct': -50, 'from': 2030}),   # v4: paid by the health fund, counted in full (its rate held)
                ('group', 'PRG-HEAD-START', {'type': 'restore', 'ref': 2019, 'mode': 'real', 'from': 2031})], 'whatifs': []},
     {'name': 'Contract reference 3: the VAT fails, WIC held flat', 'description': 'what-if cases and an account edit',
      'edits': [('account', '012-3510:discretionary', {'type': 'flat', 'from': 2032})], 'whatifs': ['vat', 'rates'],
@@ -201,15 +201,19 @@ class RoundTrip(unittest.TestCase):
         # Fable's review, points for the recompute worker 4 and 7: a plan-line edit scales outlays only; a scenario
         # made on other inputs is flagged, not silently recomputed
         f = RUNS[1]['results']['reform']['scenario']['flags']
-        self.assertTrue(any(x.startswith('plan:HLT-9: locked until the full model recomputes it') for x in f), f)   # v2, Espen's answer B
-        self.assertIn('locked:plan:HLT-9', RUNS[1]['results']['reform']['scenario']['not_recomputed'])
+        # v2 (Espen's answer B) locked HLT-9; v4 (diagnosis F2) counts it in full, the health fund's rate held as decided
+        # (DEC-2026-12-06-03), flagged; with the rate held there is no fund-response row
+        self.assertTrue(any(x.startswith('plan:HLT-9: paid by the health fund; the fund\'s rate is held') for x in f), f)
+        self.assertNotIn('locked:plan:HLT-9', RUNS[1]['results']['reform']['scenario']['not_recomputed'])
+        self.assertTrue(any(r['id'] == 'plan:HLT-9' and r['side'] == 'outlays' for r in RUNS[1]['reform']['rows']))
+        self.assertFalse(any(r['id'] == 'plan:HLT-9:fund' for r in RUNS[1]['reform']['rows']))
         self.assertTrue(any(r['id'] == 'plan:LINE-PAID-LEAVE-ACTUAL-CONTRIBUTIONS-AND-BENE:receipts' and r['side'] == 'revenue'
                             for r in RUNS[1]['reform']['rows']))
         self.assertEqual(RUNS[0]['results']['reform']['scenario']['flags'], [])
         old = dict(RUNS[0]['sc'], inputs_sha256='0' * 16)
         self.assertIn('made on other inputs', SR.reform_from_scenario(old, DATA)['scenario']['flags'][-1])
-        both = dict(RUNS[1]['sc'], whatifs=['states'])   # v2: HLT-9 is locked, so it is not counted at all, let alone twice
-        self.assertFalse(any('counted twice' in f for f in SR.reform_from_scenario(both, DATA)['scenario']['flags']))
+        both = dict(RUNS[1]['sc'], whatifs=['states'])   # v4: HLT-9 counts, so an edit and the what-if on it count twice
+        self.assertTrue(any('plan:HLT-9 and the what-if states both change HLT-9: counted twice' in f for f in SR.reform_from_scenario(both, DATA)['scenario']['flags']))
         s07 = {'records': [{'kind': 'plan', 'id': 'SETTLEMENT-S07', 'rule': {'type': 'pct', 'pct': -10, 'from': 2030}, 'parts': []}],
                'whatifs': ['risk-rsk-08']}   # a register risk names its booked lines too
         self.assertIn('plan:SETTLEMENT-S07 and the what-if risk-rsk-08 both change SETTLEMENT-S07: counted twice',
