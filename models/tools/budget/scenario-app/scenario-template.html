@@ -438,7 +438,26 @@ var Core = (function () {
       // Espen's answer B: a line that carries its own receipts has them scaled with its spending ($M, + raises receipts)
       if (pl.rec) rec.rev = BY.map(function (y, i) { return y >= from ? round3(pl.rec[i] * k2) : 0; });
     }
+    var fr = fundResponse(rec); if (fr) { rec.fundrev = fr.s; rec.fund = fr.fund; }
     return rec;
+  }
+  // v4 (diagnosis F2): the fund that pays for a part of an edit (a fund-paid plan line, or a proposed account such a line
+  // reaches), and the fund's rule as package P4's memo nets its trims (D.p4.net: from the rule's first year only a share
+  // reaches the general fund). The rest is the fund's rate answering: its receipts move with the spending ($M, + raises
+  // them). None when the reader holds the fund's rate (rule.hold), so the whole change reaches the general fund.
+  var FUND_NAME = { HF: "health fund", EF: "education fund", LF: "paid-leave fund" };
+  function partFund(rec, pt) { return rec.kind === "plan" ? (PLN[rec.id] && PLN[rec.id].fund) : (D.fund_accounts || {})[pt.a]; }
+  function fundResponse(rec) {
+    var NT = D.p4 && D.p4.net, out = zeros(BY.length), funds = {};
+    if (!NT || isTax(rec.kind)) return null;
+    rec.parts.forEach(function (pt) {
+      var fd = partFund(rec, pt); if (!fd || !NT[fd]) return; funds[fd] = 1;
+      if (rec.rule && rec.rule.hold) return;
+      var f = fullDelta(pt, rec);
+      for (var i = 0; i < BY.length; i++) if (BY[i] >= NT[fd][0]) out[i] += (1 - NT[fd][1]) * f[i];
+    });
+    var ks = Object.keys(funds); if (!ks.length) return null;
+    return { fund: ks.sort().map(function (k) { return FUND_NAME[k]; }).join(" and "), s: out.map(round3) };
   }
   // How much of an account edit a group sees: all of it when the edit is about the group's own part of the account
   // (p <= s), a share s/p when the edit is about a larger part of the account (an account-wide edit seen by a group
@@ -472,7 +491,7 @@ var Core = (function () {
     var L = D.locked_accounts || [];
     return (r.parts || []).some(function (pt) { return L.indexOf(pt.a) >= 0; }) ? "reaches a proposed account the plan pays from a dedicated fund" : null;
   }
-  function recordRev(r) { return r.rev ? r.rev.slice() : zeros(BY.length); }
+  function recordRev(r) { var o = r.rev ? r.rev.slice() : zeros(BY.length); if (r.fundrev) for (var i = 0; i < o.length; i++) o[i] += r.fundrev[i]; return o; }
   // ---- v4 (diagnosis F1): Social Security's trust funds (OASDI). A scenario's change in the funds' income and cost
   // ($B by fiscal year, taken as the calendar year), from the edits the page counts: a Social Security payroll-tax edit
   // (its gross: the offset falls on income taxes, not on the fund), spending edits reaching OASI or DI, and the receipts
@@ -617,8 +636,9 @@ var Core = (function () {
           out.push(rid + " and the plan-line edit plan:" + r.id + " both change " + r.id + "'s receipts: counted twice");
         return;
       }
+      if (r.fund) out.push(rid + ": paid by the " + r.fund + (r.rule && r.rule.hold ? "; the fund's rate is held, so the whole change reaches the general fund" : "; counted with the fund's rule as package P4's memo nets it (its rate answers part of the change)") + "; the recompute adds it as rows, not through the fund");
       if (r.kind === "plan") {
-        if (!PLN[r.id] || !PLN[r.id].rec) out.push(rid + ": a plan-line edit scales the line's outlays; the line carries no receipts of its own, so whatever pays for it stays as booked");
+        if ((!PLN[r.id] || !PLN[r.id].rec) && !r.fund) out.push(rid + ": a plan-line edit scales the line's outlays; the line carries no receipts of its own, so whatever pays for it stays as booked");
         if (!lk) (sc.whatifs || []).forEach(function (c) { if (caseLines(c).indexOf(r.id) >= 0) out.push(rid + " and the what-if " + c + " both change " + r.id + ": counted twice"); });
       } else if ((r.parts || []).some(function (pt) { return R.indexOf(pt.a) >= 0; })) {
         out.push(rid + ": edits an account the national health plan replaces; a cut after the switch counts the saving twice");
@@ -668,10 +688,13 @@ var Core = (function () {
       var t = recordTotal(r), fy = {}, any = false;
       BY.forEach(function (y, i) { if (Math.abs(t[i]) >= 5e-4) { fy[y] = r6(t[i] / 1000); any = true; } });
       if (any) rows.push({ id: r.kind + ":" + r.id, label: (KIND[r.kind] || r.kind) + ": " + (r.label || r.id), side: "outlays", fy: fy });
-      var v = recordRev(r), fr = {}, anr = false;
+      var v = r.rev ? r.rev : zeros(BY.length), fr = {}, anr = false;
       BY.forEach(function (y, i) { if (Math.abs(v[i]) >= 5e-4) { fr[y] = r6(v[i] / 1000); anr = true; } });
       if (anr) rows.push(isTax(r.kind) ? { id: r.kind + ":" + r.id, label: KIND[r.kind] + ": " + (r.label || r.id), side: "revenue", fy: fr } :
                          { id: r.kind + ":" + r.id + ":receipts", label: (KIND[r.kind] || r.kind) + ": " + (r.label || r.id) + " (its own receipts)", side: "revenue", fy: fr });
+      var ff = {}, anf = false;
+      if (r.fundrev) BY.forEach(function (y, i) { if (Math.abs(r.fundrev[i]) >= 5e-4) { ff[y] = r6(r.fundrev[i] / 1000); anf = true; } });
+      if (anf) rows.push({ id: r.kind + ":" + r.id + ":fund", label: (KIND[r.kind] || r.kind) + ": " + (r.label || r.id) + " (the " + r.fund + "'s rate response, as package P4 nets it)", side: "revenue", fy: ff });
     });
     (sc.whatifs || []).forEach(function (id) {
       var c = D.whatifs.filter(function (x) { return x.id === id; })[0]; if (!c || !caseOn(c, sc.whatifs)) return;
@@ -723,7 +746,7 @@ var Core = (function () {
     yrs.forEach(function (y) { rec.years[y] = { debt_gdp: rr[y].debt_gdp, deficit_gdp: rr[y].deficit_gdp, booked_debt_gdp: bp[y].debt_gdp, change_debt_gdp: ch[y].debt_gdp, change_deficit_bn: ch[y].deficit_bn }; });
     return { ok: true, rec: rec };
   }
-  return { init: init, socialSecurity: socialSecurity, ssDelta: ssDelta, caseLines: caseLines, taxTarget: taxTarget, taxLaw: taxLaw, ptxBase: ptxBase, isTax: isTax, KIND: KIND,
+  return { init: init, fundResponse: fundResponse, FUND_NAME: FUND_NAME, socialSecurity: socialSecurity, ssDelta: ssDelta, caseLines: caseLines, taxTarget: taxTarget, taxLaw: taxLaw, ptxBase: ptxBase, isTax: isTax, KIND: KIND,
            tax: function (k) { return TAXL[k]; }, ptx: function (k) { return PTX[k]; }, taxYears: function () { return TY; }, gdpM: gdpM, exportJSON: exportJSON, caseOn: caseOn, locked: locked, defaultMode: defaultMode, recordRev: recordRev, pkgParts: pkgParts, pkgTrim: pkgTrim, reform: reform, recomputed: recomputed, recomputeKey: recomputeKey, flags: flags, acctBase: acctBase, acctLaw: acctLaw, groupBase: groupBase, planBase: planBase, target: target,
            makeRecord: makeRecord, accountDelta: accountDelta, groupDelta: groupDelta, planDelta: planDelta,
            recordTotal: recordTotal, fullDelta: fullDelta, totals: totals, pct: pct, law: law, gdpM: gdpM,
@@ -1017,6 +1040,14 @@ if (typeof module !== "undefined") module.exports = Core;
     var lkw = Core.locked({ kind: kind, id: id, parts: kind === "plan" ? [] : (members || [[id]]).map(function (m) { return { a: m[0] }; }) });
     if (lkw) box.appendChild(el("p", { class: "costline bad" }, "Needs the full model: " + lkw + ". An edit here is kept in the scenario and in its export, but this page does not add it to its figures: " +
       "the fund that pays for it moves with it, and only a recompute can follow that. It goes to the model when the full model takes fund lines (R24.5)."));
+    // v4 (diagnosis F2): a line a dedicated fund pays for is counted with the fund's rule, or with its rate held
+    var fds = kind === "plan" ? [Core.pln(id).fund] : (members || [[id]]).map(function (m) { return (D.fund_accounts || {})[m[0]]; });
+    fds = fds.filter(function (x, i, a) { return x && a.indexOf(x) === i; });
+    if (fds.length) box.appendChild(el("p", { class: "note" }, fds.map(function (fd) {
+      var nt = D.p4.net[fd], nm = Core.FUND_NAME[fd];
+      return "Paid by the " + nm + ". Counted with the fund's rule, as package P4's memo prices its trims: from FY" + nt[0] + " the fund's own rate answers " + (100 * (1 - nt[1])).toFixed(1) +
+        "% of a change" + (fd === "HF" ? " (the health contribution pays that share of the fund's spending, G27 A)" : "") + ", so " + (100 * nt[1]).toFixed(1) + "% reaches the general fund; before FY" + nt[0] + " all of it does.";
+    }).join(" ") + " Or hold the fund's rate (below): then the whole change reaches the general fund."));
     var ov = Core.overlapping(S.records, kind, id);
     if (ov.length) box.appendChild(el("p", { class: "note" }, "Other edits also reach this line and add to its own: " +
       ov.map(function (r) { return (r.kind === "group" ? "group " : r.kind === "account" ? "account " : "plan line ") + r.label + " (" + ruleText(r.rule, r.kind, r.kind === "tax" ? Core.tax(r.id) : null) + ")"; }).join("; ") +
@@ -1075,6 +1106,9 @@ if (typeof module !== "undefined") module.exports = Core;
     var afterLab = el("label", { class: "status" }), afterCb = el("input", { type: "checkbox", id: "ruleAfter" }); afterCb.checked = r.after !== false;
     afterLab.appendChild(afterCb); afterLab.appendChild(document.createTextNode(" Continue the FY2036 change after FY2036 (it holds its FY2036 share of GDP to FY2056)"));
     form.appendChild(afterLab); var afterTouched = !!rec; afterCb.addEventListener("change", function () { afterTouched = true; });
+    var holdLab = el("label", { class: "status" }), holdCb = el("input", { type: "checkbox", id: "ruleHold" }); holdCb.checked = !!r.hold;
+    holdLab.appendChild(holdCb); holdLab.appendChild(document.createTextNode(" Hold the fund's rate: the whole change reaches the general fund"));
+    if (fds.length) form.appendChild(holdLab);
     var formMsg = el("p", { class: "status", role: "status" }); form.appendChild(formMsg);
     function sync() { var t = typ.value; afterLab.hidden = t !== "values"; pctIn.hidden = pctLab.hidden = t !== "pct"; refSel.hidden = modeSel.hidden = t !== "restore"; fromSel.hidden = t === "values"; vals.hidden = t !== "values"; }
     typ.addEventListener("change", sync); sync();
@@ -1093,6 +1127,7 @@ if (typeof module !== "undefined") module.exports = Core;
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var rule = { type: typ.value, pct: +pctIn.value || 0, from: +fromSel.value, ref: +refSel.value, mode: modeSel.value, values: {} };
+      if (fds.length && holdCb.checked) rule.hold = true;
       if (rule.type === "values") {
         rule.from = EY[0]; EY.forEach(function (y) { var v = $("val-" + y).value; if (v !== "") rule.values[y] = +v; });
         var typed = Object.keys(rule.values), last = EY[EY.length - 1];
@@ -1318,7 +1353,8 @@ if (typeof module !== "undefined") module.exports = Core;
         (r.gross ? " · net of the income-tax offset: the tax itself brings in " + moneyD(at(r.gross, 2040)) + " in FY2040, and about a quarter of that comes back as lower income taxes (CBO's and JCT's convention)" : "") + (lk ? " · not counted: " + lk : "")));
       else d.appendChild(el("span", { class: "d" }, ruleText(r.rule, r.kind) + " · FY2030 " + moneyD(at(t, 2030)) + ", FY2036 " + moneyD(at(t, 2036)) + ", FY2040 " + moneyD(at(t, 2040)) +
         " · " + r.parts.length + " account" + (r.parts.length > 1 ? "s" : "") + (r.kind === "plan" ? "" : " · after FY2036 holds its FY2036 share of GDP") +
-        (r.rev ? " · its own receipts FY2040 " + moneyD(at(r.rev, 2040)) : "") + (lk ? " · not counted: " + lk : "")));
+        (r.rev ? " · its own receipts FY2040 " + moneyD(at(r.rev, 2040)) : "") +
+        (r.fund ? " · paid by the " + r.fund + (r.rule && r.rule.hold ? ", its rate held" : ": its rate answers " + moneyD(at(r.fundrev, 2040)) + " of receipts in FY2040") : "") + (lk ? " · not counted: " + lk : "")));
       var rm = el("button", { class: "btn ghost", type: "button", style: "justify-self:end" }, "Remove");
       rm.addEventListener("click", function () { S.records = S.records.filter(function (x) { return x !== r; }); changed(); });
       d.appendChild(rm); box.appendChild(d);
@@ -1445,14 +1481,14 @@ if (typeof module !== "undefined") module.exports = Core;
   function load(sc) {
     var c = JSON.parse(JSON.stringify({ r: sc.records || [], w: sc.whatifs || [], p: sc.pkg || PKG0 })), msg = "Loaded “" + (sc.name || "") + "”.";
     // Fable review small fix 8: a scenario made on other inputs is flagged on opening and its edits remade from their rules
-    if (sc.inputs_sha256 && sc.inputs_sha256 !== M.inputs_sha256) {
+    if ((sc.inputs_sha256 && sc.inputs_sha256 !== M.inputs_sha256) || (sc.app_version && sc.app_version !== M.app_version)) {
       var kept = [];
       c.r = c.r.map(function (r) {
         var exists = r.kind === "plan" ? Core.pln(r.id) : r.kind === "group" ? Core.grp(r.id) : r.kind === "tax" ? Core.tax(r.id) : r.kind === "plantax" ? Core.ptx(r.id) : Core.acc(r.id);
         if (!exists || !r.rule) { kept.push(r.id); return r; }
         return Core.makeRecord(r.kind, r.id, r.rule);
       });
-      msg += " It was made on other inputs (" + sc.inputs_sha256 + ", now " + M.inputs_sha256 + "): its edits are remade from their rules on today's baseline" +
+      msg += " It was made on other inputs or another version of the app (" + sc.inputs_sha256 + " v" + (sc.app_version || "?") + ", now " + M.inputs_sha256 + " v" + M.app_version + "): its edits are remade from their rules on today's baseline" +
         (kept.length ? ", except " + kept.join(", ") + ", whose lines are gone (kept as stored)" : "") + ". Save it to keep the remade edits." + (sc.recomputed ? " Its recompute was on the old inputs; run it again." : "");
     }
     S.records = c.r; S.whatifs = c.w.filter(function (id) { return D.whatifs.some(function (x) { return x.id === id; }); }); S.pkg = c.p; S.name = sc.name || ""; S.desc = sc.description || ""; S.savedId = sc.id;
@@ -1538,6 +1574,7 @@ if (typeof module !== "undefined") module.exports = Core;
       def && { q: "Cut defense 5% from 2030", h: "Every defense account, in proportion", kind: "group", id: def.id, rule: { type: "pct", pct: -5, from: 2030, values: {} } },
       { q: "Restore NIH to its 2024 level", h: "In real terms, from 2030", kind: "group", id: "PRG-NIH", rule: { type: "restore", pct: 0, from: 2030, ref: 2024, mode: "real", values: {} } },
       { q: "Raise the Social Security payroll tax 1 point", h: "12.4% to 13.4% from 2030", kind: "tax", id: "pay_ss", rule: { type: "ratepts", pct: 1, from: 2030, values: {} } },
+      { q: "Scale the national health plan's line down 5%", h: "HLT-7 as booked; the health fund's rule answers part from 2040", kind: "plan", id: "HLT-7", rule: { type: "pct", pct: -5, from: 2030, values: {} } },
       { q: "Make the plan's child benefit 10% smaller", h: "Scales the plan's line FAM-1 from 2030", kind: "plan", id: "FAM-1", rule: { type: "pct", pct: -10, from: 2030, values: {} } },
       { q: "Compare the plan with current law", h: "Switches the tables to current law", base: "law" }
     ].filter(Boolean);
