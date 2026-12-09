@@ -142,7 +142,7 @@ async function brief(browser, base) {
   await p.keyboard.press('Tab');
   if ((await p.evaluate(() => document.activeElement.className)) !== 'skip') fail(where + ' keyboard', 'the first Tab does not reach the skip link');
   let reached = false;
-  for (let i = 0; i < 20 && !reached; i++) {
+  for (let i = 0; i < 40 && !reached; i++) {
     await p.keyboard.press('Tab');
     reached = await p.evaluate(() => document.activeElement.getAttribute('href') === '#open');
   }

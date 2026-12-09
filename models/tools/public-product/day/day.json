@@ -14,7 +14,7 @@
   },
   "intro": [
     "Picture an ordinary day in 2050, seen through three households. Jordan is a single man in his mid-twenties, learning a trade. Maya and Sam are raising two young children, with Sam's parents a few blocks away. Carol and Dev are getting ready to retire, and their grown son Eli lives with them. Choose whose day you read: each family meets the same laws in its own way.",
-    "Every scene below is imagined: the people are composites, not real people, and nothing here is a forecast. But each scene shows something that would be different because of a law Project 2050 would pass, starting in January 2029,{c:plan-start} and each says when that law begins, what it costs, and where it still falls short. Open any scene to see the details, the hard questions and the evidence behind every figure. Each family's day ends with the money: what it all costs and who pays."
+    "Every scene below is imagined: the people are composites, not real people, and nothing here is a forecast. But each scene shows something that would be different because of a law Project 2050 would pass, starting in January 2029,{c:plan-start} and each says when that law begins, what it costs, and where it still falls short. Open any scene to see the details, the hard questions and the evidence behind every figure. Each family's day ends with the money: what it all buys and how it is paid for."
   ],
   "reading_key": [
     [
@@ -568,25 +568,29 @@
       "id": "money",
       "flagship": "Fair financing",
       "detail": {
+        "lead": [
+          "Under this plan, we have identified a path to rein in long-term debt and deficits while finally making good on promises the government should have kept to the American people decades ago: health care with no premiums or deductibles, child care and long-term care families can count on, help to keep a home, work that pays, Social Security paid in full, and a government that works.",
+          "Households below the top gain: on our estimates every fifth of households below the top comes out ahead on average in every year from 2030, with corporations and the highest earners paying first; the thinnest average gain, for any fifth in any year, is about {o:f2} a household. Within each fifth, households differ.{c:top-rows}",
+          "The debt comes down: after rising a little at first, debt held by the public is, on our estimates, {o:debt-2040} of the economy in 2040, {o:debt-2050} in 2050 and {o:debt-2056} in 2056, under the plan's goal of {o:goal-100}. Under today's law it would climb to {o:debt-2056-law}.",
+          "The deficit shrinks: on our estimates the government borrows about {o:deficit-2029} of the economy in 2029, {o:deficit-2040} in 2040 and {o:deficit-2056} in 2056, against {o:deficit-2056-law} under today's law. It still borrows every year: this is not a balanced budget."
+        ],
         "what_changed": [
           "The top end and corporations pay first: the corporate rate rises to 28%, the top income tax rate returns to 39.6% for the highest earners, a new 45% bracket applies to incomes in the millions, and the 2025 law's tax cuts are reversed at the top.{c:top-rows}",
           "Premiums give way to a health contribution on income: 3.80% from 2035, with nothing owed at or below 138% of poverty, rising to the full rate at 250%.{c:hc-rate} It replaces the Medicare payroll tax and works like it: it goes into the health fund, pays only for the health system, and is never spent on anything else in the budget. The general fund pays the rest of health's cost.{c:health-fund} A separate payroll contribution of 1.65 points funds the education fund.{c:edu}",
           "Spending gives way too, across the whole federal budget: programs are trimmed, the health system's own costs among them, defense is held flat after inflation after 2036 and restructured, crop insurance is reformed and a tax break for real-estate investors ends.{c:cuts}",
           "Later steps: limits on itemized deductions and a surtax on income above $100K for a single filer and $200K for a couple; and a value-added tax on what people buy of 2.88%, enacted in the 2033-34 Congress to start in 2035. Its rebate, $150 an adult for each point, goes in full to people under $60K of income ($120K for a couple) and phases out by $80K ($160K).{c:later-steps}{c:vat}",
           "Nothing new in those steps reaches the middle class before 2035, so the plan's first years are paid for by the top end, corporations and savings.{c:populist}",
-          "The debt: on our estimates, with everything the plan has decided booked, debt held by the public is {o:debt-2040} of the economy in 2040 and {o:debt-2050} in 2050, and falls to {o:debt-2056} in 2056, the goal's year: under the plan's goal of {o:goal-100} by then.",
           "The plan would repeal the debt limit in 2029, so it no longer stands in the way of paying bills Congress has already run up.{c:debt-limit}"
         ],
         "begins": [],
         "cost": [
-          "Who comes out ahead: on our estimates every fifth of households below the top comes out ahead on average in every year from 2030; the thinnest gain, for any fifth in any year, is about {o:f2} a household. These are averages: many households within each fifth differ.",
           "Take-home pay: on our estimates about {o:a2} of workers in the bottom four fifths take home more, counting what their employers stop paying in premiums.",
           "Who could lose: on our estimates about {o:b3} of working-age households without children, below the top fifth, lose more than 3% of their income in a year, averaged over 2030-39, and no more than {o:b3-max} in any one year.",
           "Social Security keeps its own financing. On our estimates its 75-year test passes, at {o:ss75} of taxable payroll.{c:ss}"
         ],
         "limits": [
-          "The federal government still borrows every year: on our estimates the deficit is about {o:deficit-2040} of the economy in 2040. Paying for the plan's new promises is not the same as a balanced budget.",
-          "The plan aims for debt under {o:aim-95} in 2056, to leave room for things going wrong, and on our estimates does not yet reach that aim.",
+          "The plan does not balance the budget: the government still borrows every year, though less as a share of the economy as the years go on.",
+          "The plan sets itself a tighter target for long-term debt than where it lands today, under {o:aim-95} in 2056, to leave room for things going wrong. On our estimates it is not there yet, and work on it continues.",
           "If health spending runs above its path, or the wealth tax is struck down, a backstop written into law raises the health contribution a quarter point at a time to cover it, inside the health fund.{c:backstop}",
           "Some of the money rests on working assumptions about how much the new taxes raise; if they raise less, a later Congress has to find the difference. The later steps' figures are the project's own rough re-scoring, not the official scorekeepers'.{c:later-steps}",
           "These are our analysis on the project's own models, not official scores."
@@ -595,7 +599,7 @@
           {
             "id": "state-of-plan",
             "title": "The state of the plan",
-            "text": "The plain brief on where the plan stands: what it promises, what households gain and pay, the whole budget, and what is still open, with the debt aim it does not yet meet.",
+            "text": "The plain brief on where the plan stands: what it promises, what households gain and pay, the whole budget, and what is still being worked out.",
             "waits_on": "The plain public \"state of the plan\" brief (DEC-2026-12-04-27, item 24), built by brief/build_brief.py",
             "link": "plan.html",
             "link_text": "Read the state of the plan"
@@ -605,7 +609,7 @@
           {
             "q": "Is it paid for?",
             "a": [
-              "The plan says how it pays for each new promise: its own taxes, savings elsewhere in the budget and the states' payments, with the top end and corporations paying first. But the federal budget as a whole still runs a deficit, as it does today. What the plan promises is that the debt comes down: on our estimates to {o:debt-2056} of the economy in 2056, under its goal of {o:goal-100}."
+              "Each new promise comes with a way to pay for it: its own taxes, savings elsewhere in the budget and the states' payments, with the top end and corporations paying first. The federal budget as a whole still borrows each year, as it does today, but less: on our estimates the deficit falls to about {o:deficit-2056} of the economy by 2056, and the debt to {o:debt-2056}, under the plan's goal of {o:goal-100}."
             ]
           },
           {
@@ -2603,7 +2607,7 @@
           "scene": "money",
           "time": "Night",
           "place": "Home",
-          "title": "What it costs, and who pays",
+          "title": "What it buys, and how it is paid for",
           "illustration": "A phone screen in a dark room, showing a pay stub. The city lights beyond the window.",
           "beats": [
             {
@@ -2743,7 +2747,7 @@
           "scene": "money",
           "time": "Night",
           "place": "The kitchen table",
-          "title": "What it costs, and who pays",
+          "title": "What it buys, and how it is paid for",
           "illustration": "A kitchen table after the children are asleep: a laptop, a stack of bills, two mugs, a baby monitor.",
           "beats": [
             {
@@ -2853,7 +2857,7 @@
           "scene": "money",
           "time": "Night",
           "place": "The living room",
-          "title": "What it costs, and who pays",
+          "title": "What it buys, and how it is paid for",
           "illustration": "A living room lit by one lamp. An older couple on a couch with a notebook of figures; a third mug on the table for their son.",
           "beats": [
             {
@@ -2996,6 +3000,62 @@
       "statement": "The aim: under 95% of GDP by FY2056, a 5-point margin (DEC-2026-12-05-11)",
       "figures": [
         "2056"
+      ]
+    },
+    "debt-2056-law": {
+      "kind": "cell",
+      "file": "models/data/whole-federal-budget.csv",
+      "where": {
+        "scenario": "current_law",
+        "year": "2056"
+      },
+      "column": "debt_public_pct_gdp",
+      "format": "{:.1f}%",
+      "statement": "Debt held by the public in FY2056, % of GDP, under current law (budget model)",
+      "figures": [
+        "2056"
+      ]
+    },
+    "deficit-2056": {
+      "kind": "cell",
+      "file": "models/data/whole-federal-budget.csv",
+      "where": {
+        "scenario": "booked_plan",
+        "year": "2056"
+      },
+      "column": "deficit_pct_gdp",
+      "format": "{:.1f}%",
+      "statement": "The federal deficit in FY2056, % of GDP, the plan as booked (budget model)",
+      "figures": [
+        "2056"
+      ]
+    },
+    "deficit-2056-law": {
+      "kind": "cell",
+      "file": "models/data/whole-federal-budget.csv",
+      "where": {
+        "scenario": "current_law",
+        "year": "2056"
+      },
+      "column": "deficit_pct_gdp",
+      "format": "{:.1f}%",
+      "statement": "The federal deficit in FY2056, % of GDP, under current law (budget model)",
+      "figures": [
+        "2056"
+      ]
+    },
+    "deficit-2029": {
+      "kind": "cell",
+      "file": "models/data/whole-federal-budget.csv",
+      "where": {
+        "scenario": "booked_plan",
+        "year": "2029"
+      },
+      "column": "deficit_pct_gdp",
+      "format": "{:.1f}%",
+      "statement": "The whole federal deficit in FY2029, % of GDP, the plan as booked (budget model)",
+      "figures": [
+        "2029"
       ]
     }
   }

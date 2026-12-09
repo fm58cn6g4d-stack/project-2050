@@ -241,7 +241,7 @@ def chart(spec, outs, T):
     refs = ''.join(f'<line class="ref" x1="{L}" x2="{W - R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}"/>'
                    f'<text class="ref-l" x="{L + 6}" y="{Y(v) + dy:.1f}">{esc(lbl)}</text>'
                    for v, lbl, dy in ((goal, f'Goal: under {outs["goal-100"]["text"]}', -5),
-                                      (aim, f'Aim: under {outs["aim-95"]["text"]}', 14)))
+                                      (aim, f'Tighter target: under {outs["aim-95"]["text"]}', 14)))
     end_p, end_l = plan[-1][1], law[-1][1]
     labels = (f'<text class="lab plan-l" x="{W - R + 6}" y="{Y(end_p) - 4:.1f}">The plan,</text>'
               f'<text class="lab plan-l" x="{W - R + 6}" y="{Y(end_p) + 14:.1f}">{end_p:.1f}%</text>'
@@ -255,7 +255,7 @@ def chart(spec, outs, T):
            f'{grid}{refs}{xt}<path class="law" d="{path(law)}"/><path class="plan" d="{path(plan)}"/>{labels}{hits}</svg>')
     rows = ''.join(f'<tr><th scope="row">{a}</th><td>{b:.1f}%</td><td>{c:.1f}%</td></tr>' for (a, b), (_, c) in zip(plan, law))
     legend = ('<ul class="legend" aria-hidden="true"><li><span class="key plan"></span>The plan, as booked</li>'
-              '<li><span class="key law"></span>Today\'s law</li><li><span class="key ref"></span>The goal and the aim</li></ul>')
+              '<li><span class="key law"></span>Today\'s law</li><li><span class="key ref"></span>The goal and the tighter target</li></ul>')
     return (f'<figure class="chart-fig"><figcaption>{cite_only(T(spec["caption"]))}</figcaption>{legend}{svg}'
             '<details class="data"><summary>The figures behind the chart</summary>'
             '<div class="table-scroll" tabindex="0" role="region" aria-label="Debt held by the public, by year">'

@@ -111,6 +111,18 @@ class Content(unittest.TestCase):
         scene(c, 'power')['detail']['limits'] = []
         self.assertTrue(any('scene power: needs at least one item under limits' in p for p in self.problems(c)))
 
+    def test_money_scene_leads_with_aims_not_benchmarks(self):
+        # Espen, December 9, lead session: lead with positive aims and outcomes, not internal benchmark language.
+        d = next(x for x in self.content['scenes'] if x['id'] == 'money')['detail']
+        self.assertEqual(list(d)[0], 'lead')
+        lead = ' '.join(d['lead'])
+        self.assertIn('rein in long-term debt and deficits', lead)
+        for word in ('A2', 'B3', 'F2', 'aim-95', 'goal test', '95%'):
+            self.assertNotIn(word, lead)
+        self.assertIn('not a balanced budget', lead)
+        # The family moments' honest-limit box (the first limit) carries no benchmark figure.
+        self.assertNotIn('{o:', d['limits'][0])
+
     def test_unused_claim_fails(self):
         c = copy.deepcopy(self.content)
         c['claims']['spare'] = dict(c['claims']['leave-cost'])

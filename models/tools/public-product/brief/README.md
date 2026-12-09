@@ -2,7 +2,7 @@
 
 Role: the content, checks and tests of "The state of the plan" (`public/site/plan.html`), the plain public brief on where Project 2050 stands (`DEC-2026-12-04-27`, item 24; review-findings ledger RF-048; design note `dossiers/foundations/notes/fable-open-review.md`, section 6). Status: **draft for Espen's review, December 9, 2026. Not published or deployed**; any public release needs Espen's own review (`DEC-2026-11-25-19`, step H11).
 
-A newcomer reads it in about ten minutes: what each flagship and foundation commits to, what households gain and pay, the whole federal budget against current law, and a box on what is unsettled (the 95% aim missed, the sized risks with no automatic backup and the return-plan trims named for them, long-term care's start date, what is at L1, L2 and L3, and the smaller open items).
+A newcomer reads it in about ten minutes. It opens with the plan's aims and outcomes (Espen, December 9, lead session: lead with positive aims and suggested outcomes, not internal benchmark technicalities): the promises kept, households below the top ahead on average, the debt falling to under the goal by 2056 against current law's rise, and the deficit shrinking, while still borrowing every year. Then what each flagship and foundation commits to, what households gain and pay, the whole federal budget against current law, and a box on what is still being worked out, in plain words (the plan's own tighter debt target not yet reached, the sized risks with no automatic backup and the return-plan trims named for them, long-term care's start date, what is at L1, L2 and L3, and the smaller open items).
 
 ## Files
 
