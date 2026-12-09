@@ -331,8 +331,9 @@ def candidates(items, base):
         "priced, not recommended: below $450K it falls on small business, which Espen asked the plan to spare "
         "(DEC-2026-11-15-03); a candidate only if the packages fall short",
         "JCT's tax expenditure (individuals) grown with individual income tax receipts, times the share of the benefit "
-        "below $500,000 of income in JCT's distribution (JCX-32-18, Table 3, 2024: 38.8%); low end 33% (JCT's 2022 "
-        "count of claims, June 20, 2025, puts more above $1M). The deduction has little behavioral response, so a "
+        "below $500,000 of income in JCT's distribution (JCX-32-18, Table 3, 2024: 38.8%), an upper bound for the part "
+        "below $450K, since filers between $450K and $500K count in it; low end 33% (JCT's 2022 count of claims, June 20, "
+        "2025, puts more above $1M). The deduction has little behavioral response, so a "
         "repeal's score would be close to its tax expenditure; not a JCT score")
     cols = ["id", "candidate", "jct_item", "jct_fy2029", "te_fy2030_39", "te_fy2040", "booked_lines", "booked_fy2030_39",
             "booked_fy2040", "residual_fy2030_39", "residual_fy2040", "residual_fy2040_low", "residual_fy2040_pct_gdp",

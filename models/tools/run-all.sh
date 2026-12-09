@@ -76,10 +76,13 @@ BUILD="$BUILD" python3 -W ignore::ResourceWarning "$TOOLS"/household/test_househ
 python3 "$TOOLS"/household/run.py --ledger "$BUILD/ledger.json" --out "$BUILD/household" >/dev/null
 @ fiscal-baseline ~1
 if [[ $FETCH == 1 ]]; then
-  echo "== 5a. fetch CBO data";  python3 fiscal-data.py --fetch --cache "$DATA/cbo" --out "$BUILD/fiscal-baseline.csv"
+  echo "== 5a. fetch CBO data";  python3 fiscal-data.py --fetch --cache "$DATA/cbo" --ledger "$DATA/budget/accounts/ledger.csv" --out "$BUILD/fiscal-baseline.csv"
 else
-  echo "== 5. fiscal baseline";  python3 fiscal-data.py --cache "$DATA/cbo" --out "$BUILD/fiscal-baseline.csv"
+  echo "== 5. fiscal baseline (outlays FY2010-2036 from the account ledger, R24.5)"; python3 fiscal-data.py --cache "$DATA/cbo" --ledger "$DATA/budget/accounts/ledger.csv" --out "$BUILD/fiscal-baseline.csv"
 fi
+@ ledger-baseline after transportation ledger fiscal-baseline ~1
+echo "== 5c. zero-difference gate (R24.5): the baseline from the account ledger against CBO's category files, and the engine on both"
+P2050_BUILD="$BUILD" python3 -W ignore::ResourceWarning "$ENGINE"/test_ledger_baseline.py 2>&1 | tail -1
 @ budget-data ~2
 echo "== 5b. budget data layer"; python3 -W ignore::ResourceWarning "$TOOLS"/budget/test_data.py 2>&1 | tail -1
 @ fiscal-model after ledger fiscal-baseline ~1

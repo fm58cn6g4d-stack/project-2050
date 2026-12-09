@@ -37,7 +37,7 @@ A new panel, **"Packages to close the gap"**, carries package P4 as booked on ma
   - every line a dedicated fund pays for: the health fund's lines, the education fund's EDU-1, EDU-3 and FAM-2, the VAT rebate S16 and the states' long-term care payment S05;
   - any account or group edit that reaches one of those lines' proposed accounts.
 
-  They are listed under `not_recomputed` and shown as **"needs the full model"** until the funds are modeled (R24.5).
+  They are listed under `not_recomputed` and shown as **"needs the full model"** until the funds are modeled (planned with R24.5; R24.5 built the ledger base layer, and routing these lines through the funds is the next step).
 
 ## C. What "restore" restores
 

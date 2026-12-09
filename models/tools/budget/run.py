@@ -43,7 +43,7 @@ DATA = ROOT / 'models' / 'data'
 sys.path.insert(0, str(ROOT / 'models'))
 import runlog  # noqa: E402
 
-MODEL_ID, VERSION, STATUS = 'MOD-budget', '0.26.0', 'working'
+MODEL_ID, VERSION, STATUS = 'MOD-budget', '0.27.0', 'working'
 Y0, Y1 = 2026, 2056
 ENGINE_OUT = ('moving-america.json', 'ledger.json', 'fiscal-baseline.csv', 'fiscal-model.json', 'fiscal-paths.csv', 'funds.json')
 CURRENT_LAW = {'id': 'current-law', 'label': 'Current law (CBO\'s February 2026 baseline with the documented adjustments)',
@@ -170,6 +170,7 @@ def code_files(kind):
 
 def input_files(kind, reform_path):
     files = sorted((DATA / 'inputs').glob('*')) + sorted((DATA / 'cbo').glob('*')) + sorted((DATA / 'budget').glob('*.csv'))
+    files += [DATA / 'budget' / 'accounts' / 'ledger.csv']   # the baseline's outlays FY2010-2036 (R24.5)
     files += [ROOT / 'legacy' / 'sources' / 'climate-portfolio-pricing.json']
     if kind == 'plan':
         files += [TOOLS / 'recovery-budget' / 'assumptions.json']
