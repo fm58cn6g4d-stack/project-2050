@@ -26,8 +26,9 @@ Updated December 9, 2026, about 19:30 UTC, by the Claude lead `session_01UQzgBsh
 
 **Next, in order:**
 1. This PR.
-2. Espen's answers: the outcomes sheet (11 questions), then a tier-3 PR recording them and the `charter/outcomes.md` changes; the site questions (0m).
-3. H11 (release) after Espen's review of the site and brief; then stage I.
+2. Espen's answers to the outcomes sheet (11 questions), then a tier-3 PR recording them and the `charter/outcomes.md` changes.
+3. The scenario app's next improvements (`DEC-2026-12-09-07`): a worker diagnoses and builds, as capacity allows.
+4. H11 (release) after Espen's review of the site and brief; then stage I.
 
 **Active sessions (cap 4 at once through December 13, `DEC-2026-12-07-04`):** the reviewer `session_01UQzgBwsWQ5JYhVbkEkgPBT` (about 375,000 tokens at 18:30 UTC). No workers. Every finished Project 2050 session was archived December 9 at Espen's request, except "Project 2050: queued bookings (Dec 1-2 decisions)", which Espen asked to leave.
 
@@ -35,7 +36,7 @@ Updated December 9, 2026, about 19:30 UTC, by the Claude lead `session_01UQzgBsh
 
 **Scheduled:** the lead's safety net (one-shot, re-armed every three hours); the reviewer's task `trig_01Cv1SsBqBHM2GB14WkBxvCa`. Disabled, not deleted: the former reviewers' `trig_01EVwmErxjdoEciDcUyogBNx`, `trig_01WgbahuYMpDyErBZ35M4NGo` and `trig_014AEiNW13ypTaRfYyVMFy5q`, and the former lead's `trig_01KBipAneq1ZPMHEQpGwsToL`.
 
-**Waiting on Espen:** the label on this PR; the outcomes sheet; 0m.
+**Waiting on Espen:** the label on this PR; the outcomes sheet.
 
 **Owed (each with its owner):**
 - Stale text the #658 review found (the next PR that touches each file): `dossiers/foundations/democratic-renewal/6-cost.md` lines 8, 38, 199-213 and 233 (pre-trim CAP-7/7S sizes); `dossiers/immigration/6-cost.md` lines 165, 173 and 197 (86.1/16.9); the close memo's line 145, which credits the 75-year transfer to #655 instead of #654.
@@ -220,6 +221,6 @@ Moved here from older board notes so they are not lost; each is also acted on in
 
 0l. Answered: the route back to the stages is confirmed (`DEC-2026-12-05-26`), with R24 as its step 2.
 
-0m. **Stage H review (not blocking; before H11):** (1) are the original flat pictures good enough for a first public edition, or redraw final art; (2) confirm direction C (`DEC-2026-11-25-34`) or say what to change; (3) is the opening sentence close enough to Espen's wording (#667). The framing questions are answered (`DEC-2026-12-09-04`).
+0m. Answered: stage H's site questions (`DEC-2026-12-09-04`, `-05`).
 
 Optional: HUD's *2025 Annual Homelessness Assessment Report*, Part 1 (May 2026), would raise housing's 2025 homelessness figures from grade C to A.
