@@ -1,4 +1,5 @@
 <title>2050 Budget Scenarios</title>
+<meta name="claude:search" content="An interactive federal budget scenario tool: change spending by program or account and taxes by source or rate, switch on what-if risks, and watch the deficit and debt held by the public move to 2056 against current law and a booked plan. Like a budget simulator or a deficit calculator, with line charts, tables and saved scenarios to compare.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -111,16 +112,56 @@ footer { color: var(--muted); font-size: .78rem; display: grid; gap: 4px }
 .trimrow { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 8px; align-items: start; padding: 4px 0; border-bottom: 1px solid var(--rule); font-size: .86rem }
 .trimrow .who { grid-column: 2 / 4; color: var(--muted); font-size: .8rem }
 .warnTag { background: var(--soft); color: var(--warn) }
+/* v4 (diagnosis U1-U9): start box, jump links, compact what-ifs, the recompute folded away */
+h2[id], h3[id] { scroll-margin-top: 52px }
+.jump { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .9rem }
+.jump a { color: var(--accent); font-weight: 600; text-decoration: none; padding: 6px 0 }
+.jump a:hover { text-decoration: underline }
+.qs { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px }
+.qs button { font: inherit; text-align: left; background: var(--soft); color: var(--ink); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; cursor: pointer; display: grid; gap: 2px; min-height: 44px }
+.qs button:hover { border-color: var(--accent) }
+.qs button b { font-weight: 600 }
+.qs button span { font-size: .8rem; color: var(--muted) }
+dl.gloss { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr); gap: 6px 14px; margin: 10px 0 0; font-size: .88rem }
+dl.gloss dt { font-weight: 600 } dl.gloss dd { margin: 0; color: var(--muted) }
+@media (max-width: 600px) { dl.gloss { grid-template-columns: minmax(0, 1fr) } dl.gloss dd { margin-bottom: 6px } }
+details > summary { cursor: pointer; font-weight: 600; font-size: .9rem; padding: 4px 0 }
+.wi .more p { margin: 6px 0 0 }
+.wi { align-content: start }
+.wi p, .wi span, .wi summary, .note, .costline { overflow-wrap: anywhere }
+.wi input[type="checkbox"], .pkgctl input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; flex: none }
+.wi .eff { color: var(--ink) }
+.basesel { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important } }
 </style>
 
 <div class="wrap">
 <header class="top">
-  <div class="eyebrow">Project 2050 · scenario app v2 · draft for review</div>
   <h1>2050 Budget Scenarios</h1>
-  <p class="lede">Change federal spending by program, by account or by one of the plan's lines, switch on what-if cases, and see the whole federal budget move: outlays, receipts, the deficit and debt held by the public. Scenarios are working alternatives, never the adopted plan. The debt arithmetic here is illustrative, not an official score.</p>
+  <p class="lede">Try a change to federal spending or taxes and see what it does to the deficit and the national debt, year by year to 2056. Everything starts from the plan as booked; nothing you do here changes the plan. The figures use the budget model's own rule for interest and debt, but they are a quick estimate, not an official score.</p>
   <div class="row"><span class="tag" id="scenTag">Working scenario</span><span class="status" id="scenNameShow"></span></div>
+  <nav class="jump" aria-label="Sections of the page"><a href="#h-start">Start here</a><a href="#h-whole">The result</a><a href="#h-edit">Change spending or taxes</a><a href="#h-pkg">Packages</a><a href="#h-wi">What-ifs</a><a href="#h-chg">Save and compare</a></nav>
 </header>
+
+<section class="panel" aria-labelledby="h-start">
+  <h2 id="h-start">Start here</h2>
+  <p class="note">Pick a question. It opens the right line with the change filled in; check it, then press “Apply to the scenario”. Or pick any line yourself under “Change spending or taxes”.</p>
+  <div class="qs" id="quick"></div>
+  <details><summary>Words on this page</summary>
+    <dl class="gloss">
+      <dt>Current law</dt><dd>What happens if Congress changes nothing: CBO's projection, with laws already passed.</dd>
+      <dt>The booked plan</dt><dd>Project 2050's plan as it stands in the budget model today. Your scenario starts here.</dd>
+      <dt>Debt held by the public</dt><dd>What the government owes to lenders outside itself, as a share of the economy (GDP). The goal is under 100% by FY2056.</dd>
+      <dt>Deficit</dt><dd>How much more the government spends than it collects in a year, interest included.</dd>
+      <dt>Program group, account</dt><dd>An account is one line of the federal budget (OMB's list). A program group gathers the accounts of one program, like NIH or SNAP.</dd>
+      <dt>The plan's lines</dt><dd>Each of the plan's own changes (a new benefit, a cut, a tax), as booked. Scaling one makes it smaller or larger.</dd>
+      <dt>What-if</dt><dd>A risk switched on to see its cost, like a court striking down a tax. Never part of the plan.</dd>
+      <dt>Needs the full model</dt><dd>A change to a line a dedicated fund pays for. The fund's own rules answer it, so the page keeps it in your scenario but does not count it.</dd>
+      <dt>Static</dt><dd>A tax change that assumes people and the economy do not respond. Real changes raise or lose somewhat less.</dd>
+      <dt>FY</dt><dd>The federal fiscal year, October to September: FY2030 starts in October 2029.</dd>
+    </dl>
+  </details>
+</section>
 
 <div class="strip" id="strip" role="status" aria-live="polite"></div>
 
@@ -128,7 +169,9 @@ footer { color: var(--muted); font-size: .78rem; display: grid; gap: 4px }
   <div class="row" style="justify-content:space-between">
     <h2 id="h-whole">The whole federal budget</h2>
     <div class="row"><label for="unit" class="status">Show</label>
-      <select id="unit"><option value="pct">% of GDP</option><option value="bn">$ billions</option></select></div>
+      <select id="unit"><option value="pct">% of GDP</option><option value="bn">$ billions</option></select>
+      <label for="base" class="status">compared with</label>
+      <select id="base"><option value="booked">the booked plan</option><option value="law">current law</option></select></div>
   </div>
   <div class="kpis" id="kpis"></div>
   <div class="costline" id="costline"></div>
@@ -138,6 +181,28 @@ footer { color: var(--muted); font-size: .78rem; display: grid; gap: 4px }
   </div>
   <div class="tablewrap"><table id="totTable"></table></div>
   <p class="note" id="totNote"></p>
+</section>
+
+<section class="panel" aria-labelledby="h-edit">
+  <div class="row" style="justify-content:space-between"><h2 id="h-edit">Edit spending and taxes</h2>
+    <span class="note">Every spending edit is stored by account: program groups, accounts and plan lines are three views of the same scenario. Tax edits change receipts by source. Edits add together.</span></div>
+  <div class="tabs" role="tablist" id="tabs">
+    <button role="tab" id="tab-group" aria-selected="true" data-view="group">Program groups</button>
+    <button role="tab" id="tab-account" aria-selected="false" data-view="account">Accounts</button>
+    <button role="tab" id="tab-plan" aria-selected="false" data-view="plan">The plan's lines</button>
+    <button role="tab" id="tab-tax" aria-selected="false" data-view="tax">Tax lines</button>
+    <button role="tab" id="tab-plantax" aria-selected="false" data-view="plantax">The plan's taxes</button>
+  </div>
+  <div class="editor">
+    <div style="display:grid;gap:8px;align-content:start;min-width:0">
+      <input type="search" id="search" placeholder="Search" aria-label="Search the list">
+      <div class="row" id="groupFilter"><label for="outcome" class="status">Outcome</label><select id="outcome"><option value="">All outcomes</option></select>
+        <label class="status"><input type="checkbox" id="showFoot"> footprints</label></div>
+      <div class="list" id="list" role="listbox" aria-label="Lines"></div>
+      <p class="note" id="listNote"></p>
+    </div>
+    <div class="detail" id="detail"></div>
+  </div>
 </section>
 
 <section class="panel" aria-labelledby="h-pkg">
@@ -164,27 +229,6 @@ footer { color: var(--muted); font-size: .78rem; display: grid; gap: 4px }
   <div class="whatifs" id="whatifs"></div>
 </section>
 
-<section class="panel" aria-labelledby="h-edit">
-  <div class="row" style="justify-content:space-between"><h2 id="h-edit">Edit spending and taxes</h2>
-    <span class="note">Every spending edit is stored by account: program groups, accounts and plan lines are three views of the same scenario. Tax edits change receipts by source. Edits add together.</span></div>
-  <div class="tabs" role="tablist" id="tabs">
-    <button role="tab" id="tab-group" aria-selected="true" data-view="group">Program groups</button>
-    <button role="tab" id="tab-account" aria-selected="false" data-view="account">Accounts</button>
-    <button role="tab" id="tab-plan" aria-selected="false" data-view="plan">The plan's lines</button>
-    <button role="tab" id="tab-tax" aria-selected="false" data-view="tax">Tax lines</button>
-    <button role="tab" id="tab-plantax" aria-selected="false" data-view="plantax">The plan's taxes</button>
-  </div>
-  <div class="editor">
-    <div style="display:grid;gap:8px;align-content:start;min-width:0">
-      <input type="search" id="search" placeholder="Search" aria-label="Search the list">
-      <div class="row" id="groupFilter"><label for="outcome" class="status">Outcome</label><select id="outcome"><option value="">All outcomes</option></select>
-        <label class="status"><input type="checkbox" id="showFoot"> footprints</label></div>
-      <div class="list" id="list" role="listbox" aria-label="Lines"></div>
-      <p class="note" id="listNote"></p>
-    </div>
-    <div class="detail" id="detail"></div>
-  </div>
-</section>
 
 <section class="panel" aria-labelledby="h-chg">
   <h2 id="h-chg">This scenario</h2>
@@ -202,12 +246,6 @@ footer { color: var(--muted); font-size: .78rem; display: grid; gap: 4px }
   <div id="newConfirm" class="row" hidden><span class="status">Clear every edit and what-if from the working scenario?</span>
     <button class="btn danger" id="newYes">Clear</button><button class="btn ghost" id="newNo">Keep</button></div>
   <pre class="export" id="exportBox" hidden></pre>
-  <h3>Full recompute</h3>
-  <p class="note">This page's interest and debt are illustrative. <b>A recompute covers spending and receipt changes only:</b> it does not move the trust funds' balances (Social Security, Medicare) or the settlement's responses, which stay as booked. The full recompute runs the scenario through the budget model itself: copy it as a reform, commit it as <code>models/data/scenarios/NAME.json</code> and run <code>python3 models/tools/budget/run.py --reform FILE --out DIR</code> (or ask Claude to). Paste the run's <code>results.json</code> below to mark this scenario recomputed. Recomputed figures are shown apart and never added to this page's.</p>
-  <div class="row"><button class="btn ghost" id="reformBtn">Copy as a run.py reform</button></div>
-  <textarea id="resultsIn" placeholder="Paste a recompute's results.json here" aria-label="A recompute's results.json"></textarea>
-  <div class="row"><button class="btn ghost" id="resultsBtn">Load the recompute</button><span class="status" id="recStatus"></span></div>
-  <div id="recBox" style="min-width:0"></div>
   <h3>Changes, by line</h3>
   <div class="changes" id="changes"></div>
   <h3>Saved scenarios</h3>
@@ -218,6 +256,14 @@ footer { color: var(--muted); font-size: .78rem; display: grid; gap: 4px }
   <div class="legend" id="cmpLegend"></div>
   <svg class="chart" id="cmpChart" viewBox="0 0 720 260" role="img" aria-label="Debt held by the public by scenario, % of GDP"></svg>
   <div class="tablewrap"><table id="cmpTable"></table></div>
+  <details id="recFold"><summary>For Claude: the full recompute (checks this scenario with the budget model itself)</summary>
+  <div style="display:grid;gap:10px;margin-top:8px;min-width:0">
+  <p class="note">This page's interest and debt are illustrative. <b>A recompute covers spending and receipt changes only:</b> it does not move the trust funds' balances (Social Security, Medicare) or the settlement's responses, which stay as booked. The full recompute runs the scenario through the budget model itself: copy it as a reform, commit it as <code>models/data/scenarios/NAME.json</code> and run <code>python3 models/tools/budget/run.py --reform FILE --out DIR</code> (or ask Claude to). Paste the run's <code>results.json</code> below to mark this scenario recomputed. Recomputed figures are shown apart and never added to this page's.</p>
+  <div class="row"><button class="btn ghost" id="reformBtn">Copy as a run.py reform</button></div>
+  <textarea id="resultsIn" placeholder="Paste a recompute's results.json here" aria-label="A recompute's results.json"></textarea>
+  <div class="row"><button class="btn ghost" id="resultsBtn">Load the recompute</button><span class="status" id="recStatus"></span></div>
+  <div id="recBox" style="min-width:0"></div>
+  </div></details>
 </section>
 
 <footer>
@@ -305,7 +351,9 @@ var Core = (function () {
   // runs every year from its start: a percent change, a change by a share of GDP, held flat, grown with inflation,
   // held at its share of GDP, or typed for FY2029-2036 (after FY2036 the typed change keeps its FY2036 share of GDP
   // unless the reader stops it, as for accounts).
-  function taxTarget(rule, base) {
+  // Version 4: "ratepts" changes a line with one main statutory rate by points of that rate; `share` is the fraction of
+  // the line's receipts a point brings in (from the builder: CBO's score for the corporate rate, the rate itself for payroll).
+  function taxTarget(rule, base, share) {
     var from = +rule.from, p = iT[from - 1], defl = TX.defl, last = EY[EY.length - 1];
     var bad = rule.type !== "values" && (!(from in iT) || p === undefined || BY.indexOf(from) < 0);
     var tLast = null;
@@ -314,6 +362,7 @@ var Core = (function () {
       var b = base[iT[y]], t = b;
       if (bad || (rule.type !== "values" && y < from)) return b;
       if (rule.type === "pct") t = b * (1 + (+rule.pct || 0) / 100);
+      else if (rule.type === "ratepts") t = b * (1 + (+rule.pct || 0) * (+share || 0));
       else if (rule.type === "gdppts") t = b + (+rule.pct || 0) / 100 * gdpM(y);
       else if (rule.type === "flat") t = base[p];
       else if (rule.type === "real") t = base[p] * defl[iT[y]] / defl[p];
@@ -343,7 +392,7 @@ var Core = (function () {
     var rec = { kind: kind, id: id, rule: rule, parts: [] }, law = rule.type === "restore";
     // R24.6: a tax edit is a receipts change only ($M over the budget years, + raises receipts); it reaches no account
     if (kind === "tax") {
-      var tb = taxLaw(id), tt = taxTarget(rule, tb);
+      var tb = taxLaw(id), tt = taxTarget(rule, tb, TAXL[id].rate ? TAXL[id].rate.share : 0);
       rec.label = TAXL[id].label;
       rec.rev = BY.map(function (y, i) { return round3(tt[i] - tb[iT[y]]); });
       return rec;
@@ -638,8 +687,9 @@ if (typeof module !== "undefined") module.exports = Core;
   Core.init(D);
   var M = D.meta, BY = M.budget_years, EY = M.edit_years, YRS = M.years;
   var PKG0 = { on: false, footing: true, top: true, vat: 0, hold: [], trims: [] };
-  var S = { records: [], whatifs: [], name: "", desc: "", view: "group", sel: null, unit: "pct", lunit: "nom", savedId: null, recomputed: null, pkg: JSON.parse(JSON.stringify(PKG0)) };
+  var S = { records: [], whatifs: [], name: "", desc: "", view: "group", sel: null, unit: "pct", base: "booked", lunit: "nom", savedId: null, recomputed: null, pkg: JSON.parse(JSON.stringify(PKG0)) };
   var saved = [], compare = [], store = null, storeKind = "none";
+  var pending = null;   // v4: a "Start here" question fills the rule form of the line it opens, without applying it
   var $ = function (id) { return document.getElementById(id); };
   function el(tag, attrs, text) { var e = document.createElement(tag); if (attrs) for (var k in attrs) { if (k === "class") e.className = attrs[k]; else e.setAttribute(k, attrs[k]); } if (text != null) e.textContent = text; return e; }
   function f1(v) { return (Math.round(v * 10) / 10).toFixed(1); }
@@ -694,19 +744,22 @@ if (typeof module !== "undefined") module.exports = Core;
   function renderTotals() {
     var T = Core.totals(S.records, S.whatifs, S.pkg);
     var d56 = Core.pct(T, "debt_public", 2056), b56 = Core.pct(BOOK, "debt_public", 2056), cost = d56 - b56;
+    // v4 (diagnosis U4): the cards and the table compare with the booked plan or with current law
+    var REF = S.base === "law" ? LAW : BOOK, refName = S.base === "law" ? "current law" : "booked";
     // the result kept in view (Fable review small fix 3): FY2056 debt and what the last change did
     if (lastD56 != null && Math.abs(d56 - lastD56) >= 0.005) lastStep = d56 - lastD56;
     lastD56 = d56;
     var st = $("strip"); st.textContent = "";
     st.appendChild(el("span", null, "FY2056 debt (illustrative): ")); st.appendChild(el("b", null, f1(d56) + "%"));
-    st.appendChild(el("span", { class: "chg" }, "booked " + f1(b56) + "% · goal under 100%" + (lastStep ? " · last change " + sgn(lastStep) + " pts" : "")));
+    st.appendChild(el("span", { class: "chg" }, "booked plan " + f1(b56) + "% · current law " + f1(Core.pct(LAW, "debt_public", 2056)) + "% · goal under 100%" + (lastStep ? " · last change " + sgn(lastStep) + " pts" : "")));
+    var jr = el("a", { href: "#h-whole", class: "chg" }, "see the result"); st.appendChild(jr);
     var k = $("kpis"); k.textContent = "";
     function kpi(label, val, sub, lead) { var d = el("div", { class: "kpi" + (lead ? " lead" : "") }); d.appendChild(el("small", null, label)); d.appendChild(el("b", null, val)); d.appendChild(el("small", null, sub)); k.appendChild(d); }
-    kpi("Debt held by the public, FY2056 (illustrative)", f1(d56) + "%", "Goal: under 100% · booked " + f1(b56) + "%", true);
-    kpi("Deficit, FY2040 (illustrative)", f2(Core.pct(T, "deficit", 2040)) + "% of GDP", "$" + (at(T.deficit, 2040) / 1000).toFixed(2) + "T · booked " + f2(Core.pct(BOOK, "deficit", 2040)) + "%");
-    kpi("Outlays, FY2040", f1(Core.pct(T, "outlays", 2040)) + "% of GDP", "booked " + f1(Core.pct(BOOK, "outlays", 2040)) + "% · interest included");
-    kpi("Receipts, FY2040", f1(Core.pct(T, "revenue", 2040)) + "% of GDP", "booked " + f1(Core.pct(BOOK, "revenue", 2040)) + "%");
-    kpi("Debt, FY2040", f1(Core.pct(T, "debt_public", 2040)) + "%", "booked " + f1(Core.pct(BOOK, "debt_public", 2040)) + "%");
+    kpi("Debt held by the public, FY2056 (illustrative)", f1(d56) + "%", "Goal: under 100% · " + refName + " " + f1(Core.pct(REF, "debt_public", 2056)) + "%", true);
+    kpi("Deficit, FY2040 (illustrative)", f2(Core.pct(T, "deficit", 2040)) + "% of GDP", "$" + (at(T.deficit, 2040) / 1000).toFixed(2) + "T · " + refName + " " + f2(Core.pct(REF, "deficit", 2040)) + "%");
+    kpi("Outlays, FY2040", f1(Core.pct(T, "outlays", 2040)) + "% of GDP", refName + " " + f1(Core.pct(REF, "outlays", 2040)) + "% · interest included");
+    kpi("Receipts, FY2040", f1(Core.pct(T, "revenue", 2040)) + "% of GDP", refName + " " + f1(Core.pct(REF, "revenue", 2040)) + "%");
+    kpi("Debt, FY2040", f1(Core.pct(T, "debt_public", 2040)) + "%", refName + " " + f1(Core.pct(REF, "debt_public", 2040)) + "%");
     var c = $("costline"), gap = d56 - M.goal_fy2056;
     c.className = "costline " + (gap < 0 ? "ok" : cost > 0.05 ? "bad" : "");
     c.textContent = "Cost to the goals: " + (Math.abs(cost) < 0.05 ? "no change" : sgn(cost) + " points") + " of FY2056 debt against the booked plan. " +
@@ -721,11 +774,11 @@ if (typeof module !== "undefined") module.exports = Core;
       marks: [{ y: M.goal_fy2056, label: "goal 100%", c: "--goal" }, { y: M.milestone_fy2056, label: "milestone 110%", c: "--warn" }] });
     var tab = $("totTable"); tab.textContent = "";
     var yrs = [2029, 2030, 2035, 2036, 2040, 2045, 2050, 2056], pctU = S.unit === "pct";
-    var hr = el("tr"); hr.appendChild(el("th", null, pctU ? "% of GDP (change from booked)" : "$ billions (change from booked)")); yrs.forEach(function (y) { hr.appendChild(el("th", { class: "n" }, "FY" + y)); }); tab.appendChild(hr);
+    var hr = el("tr"); hr.appendChild(el("th", null, (pctU ? "% of GDP" : "$ billions") + " (change from " + (S.base === "law" ? "current law" : "the booked plan") + ")")); yrs.forEach(function (y) { hr.appendChild(el("th", { class: "n" }, "FY" + y)); }); tab.appendChild(hr);
     [["Outlays (interest included)", "outlays"], ["Receipts", "revenue"], ["Net interest", "interest"], ["Deficit (+ borrowing)", "deficit"], ["Debt held by the public", "debt_public"]].forEach(function (row) {
       var tr = el("tr"); tr.appendChild(el("td", null, row[0]));
       yrs.forEach(function (y) {
-        var v = pctU ? Core.pct(T, row[1], y) : at(T[row[1]], y), b = pctU ? Core.pct(BOOK, row[1], y) : at(BOOK[row[1]], y);
+        var v = pctU ? Core.pct(T, row[1], y) : at(T[row[1]], y), b = pctU ? Core.pct(REF, row[1], y) : at(REF[row[1]], y);
         var td = el("td", { class: "n" }, pctU ? (row[1] === "debt_public" ? f1(v) : f2(v)) : Math.round(v).toLocaleString("en-US"));
         var dlt = v - b; var ch = el("span", { class: "chg" + (row[1] === "revenue" ? (dlt < -1e-6 ? " up" : dlt > 1e-6 ? " down" : "") : (dlt > 1e-6 ? " up" : dlt < -1e-6 ? " down" : "")) }, Math.abs(dlt) < (pctU ? 0.005 : 0.05) ? "·" : (pctU ? sgn(dlt, 2) : sgn(dlt)));
         td.appendChild(ch); tr.appendChild(td);
@@ -737,6 +790,8 @@ if (typeof module !== "undefined") module.exports = Core;
   }
 
   // ---------------------------------------------------------------- what-if cases
+  // v4 (diagnosis U1): each case is one switch, its name and its effect alone; what it is, its source, its risk-register
+  // entry and backup are in a fold, and the backup's switch shows once the case is on
   function renderWhatifs() {
     var box = $("whatifs"); box.textContent = "";
     D.whatifs.forEach(function (c) {
@@ -750,21 +805,24 @@ if (typeof module !== "undefined") module.exports = Core;
         changed();
       });
       lab.appendChild(cb); lab.appendChild(el("span", null, c.label)); d.appendChild(lab);
-      d.appendChild(el("p", null, c.what));
-      var row = el("div", { class: "row" }); row.appendChild(el("span", { class: "tag" }, "What-if, not a booking"));
-      row.appendChild(el("span", { class: "eff num" }, "Alone: debt FY2056 " + f1(c.check.debt_pct_2056) + "% (" + sgn(c.check.debt_pct_2056 - M.booked_debt_fy2056) + " pts); deficit FY2040 " + f2(c.check.deficit_pct_2040) + "%"));
-      d.appendChild(row);
-      d.appendChild(el("p", null, "Source: " + c.basis + "."));
+      var er = el("div", { class: "row" }); er.appendChild(el("span", { class: "tag" }, "What-if, not a booking")); d.appendChild(er);
+      er.appendChild(el("span", { class: "eff num" }, "Alone: FY2056 debt " + f1(c.check.debt_pct_2056) + "% (" + sgn(c.check.debt_pct_2056 - M.booked_debt_fy2056) + " pts)"));
       var both = S.records.filter(function (r) { return r.kind === "plan" && !Core.locked(r) && Core.caseLines(c.id).indexOf(r.id) >= 0; });
       if (both.length) d.appendChild(el("p", { class: "costline bad" }, "Your edit to " + both.map(function (r) { return r.id; }).join(", ") + " changes a line this case also takes out: with both on, it counts twice."));
-      if (c.risk) d.appendChild(el("p", null, "Risk register " + c.risk + ". Backup: " + (c.backup || "none") + (c.backup_standing ? " (" + c.backup_standing + ")" : "") + "."));
-      if (bk) {
+      if (bk && on) {
         var bon = S.whatifs.indexOf(bk.id) >= 0, bl = el("label", { class: "bk" }), bc = el("input", { type: "checkbox", id: "wi-" + bk.id });
-        bc.checked = bon; bc.disabled = !on;
+        bc.checked = bon;
         bc.addEventListener("change", function () { if (bc.checked) S.whatifs.push(bk.id); else S.whatifs = S.whatifs.filter(function (x) { return x !== bk.id; }); changed(); });
         bl.appendChild(bc); bl.appendChild(el("span", null, "Switch on its backup: " + (c.backup || "").split(" (")[0]));
-        d.appendChild(bl); d.appendChild(el("p", null, bk.what + (on ? "" : " Switch the risk on first.")));
+        d.appendChild(bl);
       }
+      var more = el("details", { class: "more" }); more.appendChild(el("summary", null, "Details and source"));
+      more.appendChild(el("p", { class: "note" }, c.what));
+      more.appendChild(el("p", { class: "note" }, "Deficit in FY2040 with this case alone: " + f2(c.check.deficit_pct_2040) + "% of GDP."));
+      more.appendChild(el("p", { class: "note" }, "Source: " + c.basis + "."));
+      if (c.risk) more.appendChild(el("p", { class: "note" }, "Risk register " + c.risk + ". Backup: " + (c.backup || "none") + (c.backup_standing ? " (" + c.backup_standing + ")" : "") + "."));
+      if (bk) more.appendChild(el("p", { class: "note" }, "The backup: " + bk.what + (on ? "" : " Switch the risk on to use it.")));
+      d.appendChild(more);
       box.appendChild(d);
     });
   }
@@ -800,12 +858,14 @@ if (typeof module !== "undefined") module.exports = Core;
     } else if (S.view === "plantax") {
       (D.taxes ? D.taxes.plan : []).forEach(function (p) {
         if (q && (p.label + " " + p.id).toLowerCase().indexOf(q) < 0) return;
-        out.push({ id: p.id, t: p.label, s: p.id + " · " + (catName(p.cat) || "no receipt category") + (p.locked ? " · needs the full model" : ""), v: at(p.rec, 2040), d: at(taxDelta(S.records, "plantax", p.id), 2040) });
+        out.push({ id: p.id, t: p.label.indexOf(p.id + ": ") === 0 ? p.label.slice(p.id.length + 2) : p.label, s: p.id + " · " + (catName(p.cat) || "no receipt category") + (p.locked ? " · needs the full model" : ""), v: at(p.rec, 2040), d: at(taxDelta(S.records, "plantax", p.id), 2040) });
       });
     } else {
       D.plan_lines.forEach(function (p) {
         if (q && (p.label + " " + p.id).toLowerCase().indexOf(q) < 0) return;
-        out.push({ id: p.id, t: p.label, s: p.id + " · " + p.parts.length + " part" + (p.parts.length > 1 ? "s" : ""), v: at(Core.planBase(p), 2040), d: at(Core.planDelta(S.records, p), 2040) });
+        // v4 (diagnosis U7): the plain name first, the ID as a small label; a presentation line's long internal ID is left out
+        var nm = p.label.indexOf(p.id + ": ") === 0 ? p.label.slice(p.id.length + 2) : p.label;
+        out.push({ id: p.id, t: nm, s: (p.id.indexOf("LINE-") === 0 ? "presentation line" : p.id) + " · " + p.parts.length + " part" + (p.parts.length > 1 ? "s" : "") + (p.locked ? " · needs the full model" : ""), v: at(Core.planBase(p), 2040), d: at(Core.planDelta(S.records, p), 2040) });
       });
     }
     return out;
@@ -839,7 +899,14 @@ if (typeof module !== "undefined") module.exports = Core;
       "The plan's outlay lines as booked, largest first. Figures: FY2040 change from current law. Its tax lines are under \u201cThe plan's taxes\u201d.";
   }
   function findRec(kind, id) { for (var i = 0; i < S.records.length; i++) if (S.records[i].kind === kind && S.records[i].id === id) return S.records[i]; return null; }
-  function ruleText(r, kind) {
+  // "21% becomes 24%", or where the plan already sets the rate, "the plan's 28% becomes 31%"
+  function rateFromTo(rt, pts) {
+    var nf = function (v) { return (+v.toFixed(2)) + "%"; }, b = rt.plan_rate || rt.rate;
+    return (rt.plan_rate ? "the plan's " : "") + nf(b) + " becomes " + nf(b + pts);
+  }
+  function ruleText(r, kind, l) {
+    if (kind === "tax" && r.type === "ratepts") { var tl = l || Core.tax(r.id) || {}; var rt = tl.rate ? tl.rate.rate : null;
+      return (r.pct >= 0 ? "+" : "") + r.pct + " point" + (Math.abs(r.pct) === 1 ? "" : "s") + " on the rate" + (rt ? " (" + rateFromTo(tl.rate, +r.pct) + ")" : "") + " from FY" + r.from; }
     if (kind === "plan") return (r.pct >= 0 ? "+" : "") + r.pct + "% of the line's booked change from FY" + r.from;
     if (kind === "plantax") return (r.pct >= 0 ? "+" : "") + r.pct + "% of the line's booked receipts from FY" + r.from;
     if (kind === "tax" && r.type === "gdppts") return (r.pct >= 0 ? "+" : "") + r.pct + "% of GDP from FY" + r.from;
@@ -856,7 +923,7 @@ if (typeof module !== "undefined") module.exports = Core;
   }
   function renderDetail() {
     var box = $("detail"); box.textContent = "";
-    if (!S.sel) { box.appendChild(el("p", { class: "note" }, "Pick a line on the left to see its path and change it.")); if (S.view === "tax") teTable(box, null); return; }
+    if (!S.sel) { box.appendChild(el("p", { class: "note" }, "Pick a line on the left to see its path over time and change it, or pick a question under \u201cStart here\u201d.")); if (S.view === "tax") teTable(box, null); return; }
     if (Core.isTax(S.view)) return renderTaxDetail(box, S.view, S.sel);
     var kind = S.view, id = S.sel, title, sub, xs, base, law, scen, shade = null, members = null;
     if (kind === "group") {
@@ -882,7 +949,7 @@ if (typeof module !== "undefined") module.exports = Core;
       "the fund that pays for it moves with it, and only a recompute can follow that. It goes to the model when the full model takes fund lines (R24.5)."));
     var ov = Core.overlapping(S.records, kind, id);
     if (ov.length) box.appendChild(el("p", { class: "note" }, "Other edits also reach this line and add to its own: " +
-      ov.map(function (r) { return (r.kind === "group" ? "group " : r.kind === "account" ? "account " : "plan line ") + r.label + " (" + ruleText(r.rule, r.kind) + ")"; }).join("; ") +
+      ov.map(function (r) { return (r.kind === "group" ? "group " : r.kind === "account" ? "account " : "plan line ") + r.label + " (" + ruleText(r.rule, r.kind, r.kind === "tax" ? Core.tax(r.id) : null) + ")"; }).join("; ") +
       ". Edits add up, so the result does not depend on the order they were made in; check that two of them don't change the same money twice."));
     // the unit switch (Fable review small fix 4): nominal dollars, FY2026 dollars (the ledger's years only), share of GDP
     var units = [["nom", "$ billions"], ["gdp", "% of GDP"]]; if (kind !== "plan") units.splice(1, 0, ["real", "FY2026 $ billions"]);
@@ -907,7 +974,9 @@ if (typeof module !== "undefined") module.exports = Core;
     if (kind === "account" && Core.acc(id)[9]) box.appendChild(el("p", { class: "note" }, "Budget authority is what Congress provides each year; outlays are what is spent, which can lag it by years (construction, grants). Edits change outlays; budget authority is shown for reference at current law."));
     if (shade) box.appendChild(el("p", { class: "note" }, "Shaded: recorded years (OMB, FY2015-" + M.hist_last + "), so the level before 2025 is beside today's. Accounts end at FY2036; after that an edit holds its FY2036 share of GDP in the totals (labeled assumption, DEC-2026-12-01-24)."));
     // the rule form
-    var rec = findRec(kind, id), r = rec ? rec.rule : { type: "pct", pct: kind === "plan" ? -10 : 5, from: 2030, ref: 2024, mode: Core.defaultMode(kind, id), values: {} };
+    var rec = findRec(kind, id), r = rec ? rec.rule : (pending && pending.kind === kind && pending.id === id ? pending.rule : null) ||
+      { type: "pct", pct: kind === "plan" ? -10 : 5, from: 2030, ref: 2024, mode: Core.defaultMode(kind, id), values: {} };
+    pending = null;
     var form = el("form", { class: "rule" }); box.appendChild(form);
     form.appendChild(el("h3", null, rec ? "Edit: " + ruleText(r, kind) : "Change this line"));
     var row = el("div", { class: "row" }); form.appendChild(row);
@@ -1033,13 +1102,15 @@ if (typeof module !== "undefined") module.exports = Core;
     lineChart(svg, { xs: BY, series: [{ ys: conv(law), c: kind === "tax" ? "--law" : "--booked", dash: kind === "tax" }, { ys: conv(scen), c: "--scen", w: 2.5, dot: true }], zero: true, marks: [],
       fmt: S.lunit === "gdp" ? function (v) { return (Math.abs(v) >= 1 ? v.toFixed(1) : v.toFixed(2)) + "%"; } : function (v) { return "$" + (Math.abs(v) >= 100 ? v.toFixed(0) : v.toFixed(1)) + "B"; } });
     // the rule form
-    var rec = findRec(kind, id), r = rec ? rec.rule : { type: "pct", pct: kind === "plantax" ? -10 : 5, from: 2030, values: {} };
+    var rec = findRec(kind, id), r = rec ? rec.rule : (pending && pending.kind === kind && pending.id === id ? pending.rule : null) ||
+      (kind === "tax" && l.rate ? { type: "ratepts", pct: 1, from: 2030, values: {} } : { type: "pct", pct: kind === "plantax" ? -10 : 5, from: 2030, values: {} });
+    pending = null;
     var form = el("form", { class: "rule" }); box.appendChild(form);
-    form.appendChild(el("h3", null, rec ? "Edit: " + ruleText(r, kind) : "Change this tax"));
+    form.appendChild(el("h3", null, rec ? "Edit: " + ruleText(r, kind, l) : "Change this tax"));
     var row = el("div", { class: "row" }); form.appendChild(row);
     var typ = el("select", { id: "ruleType", "aria-label": "Kind of change" });
     var opts = kind === "plantax" ? [["pct", "Scale the booked receipts by a percent"]] :
-      [["pct", "Change by a percent"], ["gdppts", "Change by a share of GDP"], ["flat", "Hold flat in dollars"], ["real", "Grow with inflation only"], ["gdp", "Hold its share of GDP"], ["values", "Type the yearly amounts"]];
+      (l.rate ? [["ratepts", "Change the " + l.rate.rate + "% rate by points"]] : []).concat([["pct", "Change by a percent"], ["gdppts", "Change by a share of GDP"], ["flat", "Hold flat in dollars"], ["real", "Grow with inflation only"], ["gdp", "Hold its share of GDP"], ["values", "Type the yearly amounts"]]);
     opts.forEach(function (o) { var op = el("option", { value: o[0] }, o[1]); if (o[0] === r.type) op.selected = true; typ.appendChild(op); });
     row.appendChild(typ);
     var pctIn = el("input", { type: "number", id: "rulePct", step: "any", value: r.pct, "aria-label": "Amount" });
@@ -1057,10 +1128,14 @@ if (typeof module !== "undefined") module.exports = Core;
     var afterLab = el("label", { class: "status" }), afterCb = el("input", { type: "checkbox", id: "ruleAfter" }); afterCb.checked = r.after !== false;
     afterLab.appendChild(afterCb); afterLab.appendChild(document.createTextNode(" Continue the FY2036 change after FY2036 (it keeps its FY2036 share of GDP to FY2056)"));
     form.appendChild(afterLab);
-    function sync() { var t = typ.value; afterLab.hidden = vals.hidden = t !== "values"; pctIn.hidden = pctLab.hidden = !(t === "pct" || t === "gdppts"); pctLab.textContent = t === "gdppts" ? "% of GDP" : "%"; fromSel.hidden = t === "values"; }
-    typ.addEventListener("change", sync); sync();
+    var rateNote = el("p", { class: "note" }, l.rate ? "A point of " + l.rate.basis + ". One point brings in about " + (100 * l.rate.share).toFixed(1) + "% of the line's receipts: " +
+      money(at(law, 2040) * l.rate.share) + " in FY2040." : "");
+    function sync() { var t = typ.value; afterLab.hidden = vals.hidden = t !== "values"; pctIn.hidden = pctLab.hidden = !(t === "pct" || t === "gdppts" || t === "ratepts");
+      pctLab.textContent = t === "gdppts" ? "% of GDP" : t === "ratepts" ? "points (" + rateFromTo(l.rate, +pctIn.value || 0) + ")" : "%";
+      fromSel.hidden = t === "values"; rateNote.hidden = t !== "ratepts"; }
+    typ.addEventListener("change", sync); pctIn.addEventListener("input", sync); form.appendChild(rateNote); sync();
     form.appendChild(el("p", { class: "note" }, kind === "plantax" ? "Scales the line's booked receipts every year from the start year to FY2056. The booked figure already allows for how people respond; a scaled version assumes the same response in proportion." :
-      "Changes this tax's receipts from current law, every year from the start year to FY2056. Static: people and the economy are assumed not to respond, so a higher rate would raise less than shown and a cut would lose less. Edits add up: this one adds to the plan's own tax lines and to any what-if."));
+      "Changes this tax's receipts from current law, every year from the start year to FY2056. Unless the rule's note says otherwise, static: people and the economy are assumed not to respond, so a higher rate would raise less than shown and a cut would lose less. Edits add up: this one adds to the plan's own tax lines and to any what-if."));
     var btns = el("div", { class: "row" }); form.appendChild(btns);
     btns.appendChild(el("button", { class: "btn", type: "submit" }, rec ? "Update this edit" : "Apply to the scenario"));
     if (rec) { var rm = el("button", { class: "btn danger", type: "button" }, "Remove this edit"); btns.appendChild(rm);
@@ -1081,6 +1156,7 @@ if (typeof module !== "undefined") module.exports = Core;
   Array.prototype.forEach.call($("tabs").children, function (b) { b.addEventListener("click", function () { setView(b.dataset.view); $("search").value = ""; renderList(); renderDetail(); }); });
   $("search").addEventListener("input", renderList); outSel.addEventListener("change", renderList); $("showFoot").addEventListener("change", renderList);
   $("unit").addEventListener("change", function () { S.unit = $("unit").value; renderTotals(); });
+  $("base").addEventListener("change", function () { S.base = $("base").value; renderTotals(); });
 
   // ---------------------------------------------------------------- packages (memo R07-R17-P4-trims; draft, not decided)
   var P4 = D.p4, GRPNAME = { fewer: "Fewer things well", providers: "Provider pay (health fund)", services: "Benefits and the number served", cash: "Cash benefits", other: "Current-law lines, timing, and rows the memo does not recommend" };
@@ -1163,7 +1239,7 @@ if (typeof module !== "undefined") module.exports = Core;
       var d = el("div", { class: "chgitem" }), t = Core.recordTotal(r), lk = Core.locked(r);
       d.appendChild(el("span", null, (Core.KIND[r.kind] || r.kind) + ": " + r.label));
       d.appendChild(el("span", { class: "num" + (lk ? " warnTag" : "") }, lk ? "needs the full model" : sgn(debtCost([r], [])) + " pts FY2056 debt"));
-      if (Core.isTax(r.kind)) d.appendChild(el("span", { class: "d" }, ruleText(r.rule, r.kind) + " · receipts FY2030 " + moneyD(at(r.rev, 2030)) + ", FY2036 " + moneyD(at(r.rev, 2036)) + ", FY2040 " + moneyD(at(r.rev, 2040)) + ", FY2056 " + moneyD(at(r.rev, 2056)) + (lk ? " · not counted: " + lk : "")));
+      if (Core.isTax(r.kind)) d.appendChild(el("span", { class: "d" }, ruleText(r.rule, r.kind, Core.tax(r.id)) + " · receipts FY2030 " + moneyD(at(r.rev, 2030)) + ", FY2036 " + moneyD(at(r.rev, 2036)) + ", FY2040 " + moneyD(at(r.rev, 2040)) + ", FY2056 " + moneyD(at(r.rev, 2056)) + (lk ? " · not counted: " + lk : "")));
       else d.appendChild(el("span", { class: "d" }, ruleText(r.rule, r.kind) + " · FY2030 " + moneyD(at(t, 2030)) + ", FY2036 " + moneyD(at(t, 2036)) + ", FY2040 " + moneyD(at(t, 2040)) +
         " · " + r.parts.length + " account" + (r.parts.length > 1 ? "s" : "") + (r.kind === "plan" ? "" : " · after FY2036 holds its FY2036 share of GDP") +
         (r.rev ? " · its own receipts FY2040 " + moneyD(at(r.rev, 2040)) : "") + (lk ? " · not counted: " + lk : "")));
@@ -1378,7 +1454,30 @@ if (typeof module !== "undefined") module.exports = Core;
   var CY = Object.keys(M.coverage || {}).sort();
   $("foot").textContent = "App v" + M.app_version + " · account ledger v" + M.ledger_version + " · inputs " + M.inputs_sha256 + " · " + D.accounts.length + " accounts, " + D.groups.length + " program groups, " + D.plan_lines.length + " plan lines." +
     (CY.length ? " The booked plan's outlays placed by account: " + CY.map(function (y) { return (100 * M.coverage[y].outlays).toFixed(1) + "% in " + y; }).join(", ") + "; the rest reaches the page only through its plan line." : "");
-  if (!S.sel && S.view === "group") S.sel = "PRG-NIH";
+  // v4 (diagnosis U3, U8): the page opens with nothing picked and plain questions that open the right line, filled in
+  function quick() {
+    var def = D.groups.filter(function (g) { return /^Defense/.test(g.label); })[0];
+    var Q = [
+      { q: "Raise the corporate tax rate 3 points from 2030", h: "The plan already takes it from 21% to 28%; this adds 3 more", kind: "tax", id: "corp", rule: { type: "ratepts", pct: 3, from: 2030, values: {} } },
+      def && { q: "Cut defense 5% from 2030", h: "Every defense account, in proportion", kind: "group", id: def.id, rule: { type: "pct", pct: -5, from: 2030, values: {} } },
+      { q: "Restore NIH to its 2024 level", h: "In real terms, from 2030", kind: "group", id: "PRG-NIH", rule: { type: "restore", pct: 0, from: 2030, ref: 2024, mode: "real", values: {} } },
+      { q: "Raise the Social Security payroll tax 1 point", h: "12.4% to 13.4% from 2030", kind: "tax", id: "pay_ss", rule: { type: "ratepts", pct: 1, from: 2030, values: {} } },
+      { q: "Make the plan's child benefit 10% smaller", h: "Scales the plan's line FAM-1 from 2030", kind: "plan", id: "FAM-1", rule: { type: "pct", pct: -10, from: 2030, values: {} } },
+      { q: "Compare the plan with current law", h: "Switches the tables to current law", base: "law" }
+    ].filter(Boolean);
+    var box = $("quick"); box.textContent = "";
+    Q.forEach(function (x) {
+      if (x.kind && !(x.kind === "tax" ? Core.tax(x.id) : x.kind === "plan" ? Core.pln(x.id) : Core.grp(x.id))) return;
+      var b = el("button", { type: "button" }); b.appendChild(el("b", null, x.q)); b.appendChild(el("span", null, x.h));
+      b.addEventListener("click", function () {
+        if (x.base) { S.base = "law"; $("base").value = "law"; renderTotals(); $("h-whole").scrollIntoView(); return; }
+        setView(x.kind); $("search").value = ""; S.sel = x.id; pending = { kind: x.kind, id: x.id, rule: x.rule };
+        renderList(); renderDetail(); $("h-edit").scrollIntoView();
+      });
+      box.appendChild(b);
+    });
+  }
+  quick();
   changed();
   startStore();
 })();

@@ -341,6 +341,29 @@ console.log(JSON.stringify({a:a,b:b,c:c,d:d,e:e,f:f,L:L,TY:TY,g:BY.map(g),
         for k in "abcdef":
             self.assertEqual(o[k]["parts"], [])   # a tax edit reaches no account: receipts only
 
+    def test_rate_points(self):
+        """Version 4 (diagnosis U2): a tax line with one main rate changes by points of it. The corporate rate's point is
+        CBO's option 64 score ($15.7B in FY2034) as a share of that year's receipts, every year; payroll points move
+        receipts in proportion to the rate (12.4% for Social Security, 2.9% for Medicare); other lines have no rate rule."""
+        lines = {l["id"]: l for l in self.T["lines"]}
+        TY = self.T["years"]
+        corp = lines["corp"]["rate"]
+        self.assertAlmostEqual(corp["share"] * lines["corp"]["law"][TY.index(2034)] / 1000, 15.7, delta=0.001)
+        self.assertEqual((corp["rate"], lines["pay_ss"]["rate"]["rate"], lines["pay_medicare"]["rate"]["rate"]), (21.0, 12.4, 2.9))
+        self.assertAlmostEqual(lines["pay_ss"]["rate"]["share"], 1 / 12.4, places=6)
+        self.assertIsNone(lines["iit"]["rate"])
+        o = node("""
+var a=Core.makeRecord('tax','corp',{type:'ratepts',pct:3,from:2030}), b=Core.makeRecord('tax','pay_ss',{type:'ratepts',pct:1,from:2031});
+var c=Core.makeRecord('tax','iit',{type:'ratepts',pct:3,from:2030});
+console.log(JSON.stringify({a:a.rev,b:b.rev,c:c.rev,C:Core.taxLaw('corp'),S:Core.taxLaw('pay_ss')}));""")
+        for y in A.YB:
+            i = self.I[y]
+            self.assertAlmostEqual(o["a"][i], 3 * corp["share"] * o["C"][TY.index(y)] if y >= 2030 else 0, delta=0.002)
+            self.assertAlmostEqual(o["b"][i], o["S"][TY.index(y)] * lines["pay_ss"]["rate"]["share"] if y >= 2031 else 0, delta=0.002)
+            self.assertEqual(o["c"][i], 0)   # no rate rule on a line without one rate: unchanged
+        # 3 points on the corporate rate is about 8.7% of receipts, not the 14.3% a proportional rule would give
+        self.assertAlmostEqual(o["a"][self.I[2034]] / 1000, 3 * 15.7, delta=0.01)
+
     def test_edits_add_together(self):
         """A tax line, one of the plan's tax lines, a spending edit and a what-if: the change in debt is the sum of each
         one's alone (the debt rule is linear), so the result does not depend on the order (DEC-2026-12-04-11)."""
