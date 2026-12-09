@@ -103,13 +103,13 @@
   "baseline_vintage": "CBO, The Budget and Economic Outlook: 2026 to 2036 and the long-term budget outlook (February 2026), with the FY2026 actuals and post-February adjustments in fiscal-data.py",
   "code": {
    "models/tools/budget/engine/climate-integration.py": "e31f6a28636a79a662a90caaf41b007a73255588744e2eb29eea32f0cef18ea2",
-   "models/tools/budget/engine/fiscal-data.py": "709142a030cdecc0f7520a2ba566342a3c067bfcd17e1721f9e57a09f56a8fb3",
+   "models/tools/budget/engine/fiscal-data.py": "5de68f42589e081083e6d6966062f02be80f9f2c0c11f32b5b013e7f80d7c7dd",
    "models/tools/budget/engine/fiscal-model.py": "ece50a0612dd44c9629e6738af823b09528b0989905cbd678955735b3f201b20",
    "models/tools/budget/engine/fiscal-profiles.py": "fc33a46ecb2ddeeb6e4d5ec74089ea7f9526e5da21702518f0eebd0959a9343d",
    "models/tools/budget/engine/funds-model.py": "b76d1a7583626c5c23a0b14e031e1dd318d9d5a58efbe37e6d7a1f02394c8fef",
    "models/tools/budget/engine/ledger-build.py": "aec7843c86e9f04ec8e30b978a3a2bb78e8c8dbe21ea49b2ccd628424efcf6b5",
    "models/tools/budget/engine/window.py": "9b831c5d8c20c7ea3a972260413597a096cf56da3b3abb0ff916c5a22b451cf2",
-   "models/tools/budget/run.py": "56852c2174d18532c566ed7bf164cc414b170239bd5989f85d2afac1e90d0ab7",
+   "models/tools/budget/run.py": "7ddf9e14e0d560dfd9c1db6a2c5eb8bfd36fb889581a10306dce0ec3a1dc47e4",
    "models/tools/inputs.py": "b3729bfe51f592a0b9540e0bd9fd2ab42081e439a470ed13ed6e97aa706df96b",
    "models/tools/scenarios.py": "0d174308e273072ca379ffe74b4195b21272e384438c1afa6624c4cf5f96a709",
    "models/tools/transportation/moving_america.py": "43e08ecc0523aaaf48e016788473cbf2c1f1f758905bfbcf831b30537fc4b6cd",
@@ -122,6 +122,7 @@
   "disclaimer": "Project 2050 analysis of the evidence: not an official score or a benefit determination. It never stands in for a CBO or JCT estimate or for an agency's decision on an individual case.",
   "inputs": {
    "legacy/sources/climate-portfolio-pricing.json": "54d0bc8a5e27e31cb81929b0c0c5c8c38fa00c72cb3400f23c5641644463dd8b",
+   "models/data/budget/accounts/ledger.csv": "10a97e0b4a5f754bac30b17ba094c2205626d67fc3660c4c0fe8fd06831e9046",
    "models/data/budget/assumptions.csv": "51b958e5053789e9a176f333b790df185eb865e44cf80425bc7c0aa822803707",
    "models/data/budget/categories.csv": "12dc878b784a96fd287c2638bc8e299e0b6b2dcfd31c87e7528cccf4517ef82e",
    "models/data/budget/cbo-contract-authority.csv": "6e10396107c2bde98aa3f432ddecac1127c2e471dd07c7f5439308f63e053358",
@@ -192,7 +193,7 @@
    "models/tools/budget/reforms/current-law.json": "81095e57d652df66108f8e2333cb632feecc70b26397f1486fa2790a49576530"
   },
   "model_id": "MOD-budget",
-  "model_version": "0.26.0",
+  "model_version": "0.27.0",
   "price_basis": "nominal dollars",
   "scenarios": [
    "current-law"
