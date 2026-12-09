@@ -131,6 +131,9 @@ details > summary { cursor: pointer; font-weight: 600; font-size: .9rem; padding
 .wi p, .wi span, .wi summary, .note, .costline { overflow-wrap: anywhere }
 .wi input[type="checkbox"], .pkgctl input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; flex: none }
 .wi .eff { color: var(--ink) }
+.funds { display: grid; gap: 4px; font-size: .9rem; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 8px }
+.funds b { font-variant-numeric: tabular-nums }
+.funds .note { margin: 0 }
 .basesel { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important } }
 </style>
@@ -175,6 +178,7 @@ details > summary { cursor: pointer; font-weight: 600; font-size: .9rem; padding
   </div>
   <div class="kpis" id="kpis"></div>
   <div class="costline" id="costline"></div>
+  <div class="funds" id="funds"></div>
   <div>
     <div class="legend" id="debtLegend"></div>
     <svg class="chart" id="debtChart" viewBox="0 0 720 280" role="img" aria-label="Debt held by the public, % of GDP, FY2029-2056"></svg>
@@ -395,6 +399,9 @@ var Core = (function () {
       var tb = taxLaw(id), tt = taxTarget(rule, tb, TAXL[id].rate ? TAXL[id].rate.share : 0);
       rec.label = TAXL[id].label;
       rec.rev = BY.map(function (y, i) { return round3(tt[i] - tb[iT[y]]); });
+      // v4 (diagnosis F6): a payroll, excise or customs change moves income taxes the other way (CBO's and JCT's offset,
+      // about a quarter), so receipts change by the net; `gross` is what the tax itself brings in (and what a trust fund keeps)
+      if (TAXL[id].offset && D.funds) { rec.gross = rec.rev; rec.rev = rec.gross.map(function (v) { return round3(v * (1 - D.funds.offset)); }); }
       return rec;
     }
     if (kind === "plantax") {
@@ -466,6 +473,49 @@ var Core = (function () {
     return (r.parts || []).some(function (pt) { return L.indexOf(pt.a) >= 0; }) ? "reaches a proposed account the plan pays from a dedicated fund" : null;
   }
   function recordRev(r) { return r.rev ? r.rev.slice() : zeros(BY.length); }
+  // ---- v4 (diagnosis F1): Social Security's trust funds (OASDI). A scenario's change in the funds' income and cost
+  // ($B by fiscal year, taken as the calendar year), from the edits the page counts: a Social Security payroll-tax edit
+  // (its gross: the offset falls on income taxes, not on the fund), spending edits reaching OASI or DI, and the receipts
+  // of a plan line that is all OASDI (the Social Security package). What-if cases are left out.
+  function isOasdi(key) { return D.funds && D.funds.accounts.some(function (p) { return key.indexOf(p) === 0; }); }
+  function ssDelta(records) {
+    var n = BY.length, inc = zeros(n), cost = zeros(n);
+    records.forEach(function (r) {
+      if (locked(r)) return;
+      if (r.kind === "tax") { if (r.id === "pay_ss") { var g = r.gross || r.rev; for (var i = 0; i < n; i++) inc[i] += g[i] / 1000; } return; }
+      if (r.kind === "plantax") return;
+      var all = r.parts.length > 0;
+      r.parts.forEach(function (pt) {
+        if (!isOasdi(pt.a)) { all = false; return; }
+        var f = fullDelta(pt, r); for (var i = 0; i < n; i++) cost[i] += f[i] / 1000;
+      });
+      if (r.kind === "plan" && all && r.rev) for (var j = 0; j < n; j++) inc[j] += r.rev[j] / 1000;
+    });
+    return { inc: inc, cost: cost };
+  }
+  // The funds model's arithmetic (engine/funds-model.py run_ss) on the booked plan's rows plus the scenario's change:
+  // reserves roll at the trust-fund rate with half a year's interest on the year's flow; the 75-year balance is the
+  // present value of income less cost over 2026-2100, with the ending-fund target, over the present value of payroll.
+  // After FY2056 a change holds its FY2056 share of taxable payroll (a labeled assumption, like the page's FY2036 rule).
+  function socialSecurity(records) {
+    var F = D.funds; if (!F) return null;
+    var d = ssDelta(records), n = F.years.length, R = F.reserve_2025, depl = null, payable = null, pv = 0, pvpay = 0, dcLast = 0, r56 = null, any = false;
+    var k56 = F.years.indexOf(2056), b56 = BY.indexOf(2056);
+    var tail = { inc: d.inc[b56] / F.pay[k56] * 100, cost: d.cost[b56] / F.pay[k56] * 100 };
+    for (var k = 0; k < n; k++) {
+      var t = F.years[k], bi = BY.indexOf(t), di = 0, dc = 0;
+      if (bi >= 0) { di = d.inc[bi] / F.pay[k] * 100; dc = d.cost[bi] / F.pay[k] * 100; } else if (t > 2056) { di = tail.inc; dc = tail.cost; }
+      if (Math.abs(di) > 1e-12 || Math.abs(dc) > 1e-12) any = true;
+      var inc = F.income[k] + di, cost = F.cost[k] + dc, rt = F.rate[k];
+      R = R * (1 + rt) + (inc - cost) / 100 * F.pay[k] * (1 + rt / 2);
+      if (R < 0 && depl === null) { depl = t; payable = 100 * inc / cost; }
+      if (t === 2056) r56 = R;
+      pv += (di - dc) / 100 * F.pay[k] * F.pv[k]; pvpay += F.pay[k] * F.pv[k]; dcLast = dc;
+    }
+    var bal = F.balance + (pv - dcLast / 100 * F.pay_2101 * F.pv[n - 1]) / pvpay * 100;
+    return { touched: any, balance: bal, balance_booked: F.balance, depletion: depl, depletion_booked: F.depletion, payable: payable,
+             reserve_2056: r56, reserve_2056_booked: F.reserve[k56], inc: d.inc, cost: d.cost };
+  }
   function recordTotal(r) {
     var out = zeros(BY.length);
     r.parts.forEach(function (pt) { var f = fullDelta(pt, r); for (var i = 0; i < out.length; i++) out[i] += f[i]; });
@@ -597,6 +647,8 @@ var Core = (function () {
       totals: BY.map(function (y, i) { return { fy: y, revenue: r6(T.revenue[i]), outlays: r6(T.outlays[i]), deficit: r6(T.deficit[i]), debt_public: r6(T.debt_public[i]), gdp: r6(T.gdp[i]),
                                                 debt_pct_gdp: r6(pct(T, "debt_public", y)), booked_debt_pct_gdp: r6(100 * B.debt_public[i] / B.gdp[i]) }; }),
       flags: flags(sc), recomputed: sc.recomputed || null,
+      social_security: (function () { var q = socialSecurity(sc.records || []); return q ? { actuarial_balance_pct_payroll: r6(q.balance), booked: r6(q.balance_booked), depletion_year: q.depletion,
+        reserve_fy2056_bn: r6(q.reserve_2056), note: "the page's redo of the funds model's arithmetic on the booked plan's trust-fund rows; what-if cases are left out" } : null; })(),
       records: sc.records || [], whatifs: (sc.whatifs || []).slice(), pkg: sc.pkg || null
     };
   }
@@ -671,7 +723,7 @@ var Core = (function () {
     yrs.forEach(function (y) { rec.years[y] = { debt_gdp: rr[y].debt_gdp, deficit_gdp: rr[y].deficit_gdp, booked_debt_gdp: bp[y].debt_gdp, change_debt_gdp: ch[y].debt_gdp, change_deficit_bn: ch[y].deficit_bn }; });
     return { ok: true, rec: rec };
   }
-  return { init: init, caseLines: caseLines, taxTarget: taxTarget, taxLaw: taxLaw, ptxBase: ptxBase, isTax: isTax, KIND: KIND,
+  return { init: init, socialSecurity: socialSecurity, ssDelta: ssDelta, caseLines: caseLines, taxTarget: taxTarget, taxLaw: taxLaw, ptxBase: ptxBase, isTax: isTax, KIND: KIND,
            tax: function (k) { return TAXL[k]; }, ptx: function (k) { return PTX[k]; }, taxYears: function () { return TY; }, gdpM: gdpM, exportJSON: exportJSON, caseOn: caseOn, locked: locked, defaultMode: defaultMode, recordRev: recordRev, pkgParts: pkgParts, pkgTrim: pkgTrim, reform: reform, recomputed: recomputed, recomputeKey: recomputeKey, flags: flags, acctBase: acctBase, acctLaw: acctLaw, groupBase: groupBase, planBase: planBase, target: target,
            makeRecord: makeRecord, accountDelta: accountDelta, groupDelta: groupDelta, planDelta: planDelta,
            recordTotal: recordTotal, fullDelta: fullDelta, totals: totals, pct: pct, law: law, gdpM: gdpM,
@@ -765,6 +817,7 @@ if (typeof module !== "undefined") module.exports = Core;
     c.textContent = "Cost to the goals: " + (Math.abs(cost) < 0.05 ? "no change" : sgn(cost) + " points") + " of FY2056 debt against the booked plan. " +
       (gap < 0 ? "It ends at " + f1(d56) + "% of GDP in FY2056, " + f1(-gap) + " points under the goal of under 100% on this page's arithmetic; not yet recomputed" + (S.recomputed ? " in this form: see the recompute below." : ".") :
        "It ends at " + f1(d56) + "% of GDP, " + f1(gap) + " points above the goal of under 100% (" + (d56 <= M.milestone_fy2056 ? "under" : "above") + " the 110% milestone).");
+    renderFunds();
     var sc = { name: "This scenario", c: "--scen", w: 2.5, dot: true };
     legend($("debtLegend"), [{ name: "Current law", c: "--law", dash: true }, { name: "Booked plan", c: "--booked" }, sc, { name: "Goal: under 100% by FY2056", c: "--goal", dash: true }]);
     lineChart($("debtChart"), { xs: BY, fmt: function (v) { return v.toFixed(0) + "%"; },
@@ -785,8 +838,25 @@ if (typeof module !== "undefined") module.exports = Core;
       });
       tab.appendChild(tr);
     });
-    $("totNote").textContent = "The booked plan is " + f1(b56) + "% of GDP in FY2056 (" + "models/data/whole-federal-budget.csv). Your edits and what-ifs change it with the engine's interest rule; the full recompute (\u201cFull recompute\u201d below) moves deficits and debt through the budget model itself, but trust-fund balances, the settlement's responses and economic feedback stay as booked in both. After FY2036 an edited line holds its FY2036 share of GDP. The deficit is the whole budget's; a general-fund margin is a separate measure and is never shown here as a surplus.";
+    $("totNote").textContent = "The booked plan is " + f1(b56) + "% of GDP in FY2056 (" + "models/data/whole-federal-budget.csv). Your edits and what-ifs change it with the engine's interest rule; the full recompute (\u201cFull recompute\u201d below) moves deficits and debt through the budget model itself. This page also redoes Social Security's trust funds (the box above); the recompute does not yet, and the settlement's responses and economic feedback stay as booked in both. Payroll, excise and customs changes count net of the income-tax offset. After FY2036 an edited line holds its FY2036 share of GDP. The deficit is the whole budget's; a general-fund margin is a separate measure and is never shown here as a surplus.";
     return T;
+  }
+
+  // ---------------------------------------------------------------- v4 (diagnosis F1): the trust funds
+  function renderFunds() {
+    var box = $("funds"); box.textContent = ""; var q = Core.socialSecurity(S.records); if (!q) return;
+    var fmtT = function (v) { return "$" + (v / 1000).toFixed(1) + "T"; }, pass = q.balance >= 0;
+    var h = el("div"); h.appendChild(el("span", null, "Social Security's trust funds: 75-year balance ")); h.appendChild(el("b", null, (q.balance >= 0 ? "+" : "−") + Math.abs(q.balance).toFixed(2) + "% of taxable payroll"));
+    h.appendChild(el("span", null, (q.touched ? " (booked " + (q.balance_booked >= 0 ? "+" : "−") + Math.abs(q.balance_booked).toFixed(2) + "%)" : "") + ". The test is zero or better: " + (pass ? "passes." : "fails.")));
+    box.appendChild(h);
+    var r = el("div"); r.appendChild(el("span", null, "Reserves at the end of 2056: ")); r.appendChild(el("b", null, fmtT(q.reserve_2056)));
+    r.appendChild(el("span", null, (q.touched ? " (booked " + fmtT(q.reserve_2056_booked) + ")" : "") + ". " + (q.depletion ? "They run out in " + q.depletion + ": the law then pays only what comes in, about " + Math.round(q.payable) + "% of scheduled benefits. This page, like CBO, keeps counting full benefits." : "They do not run out before 2100.")));
+    box.appendChild(r);
+    box.appendChild(el("p", { class: "note" }, q.touched ?
+      "Your edits change what the funds collect or pay. The funds lend their reserves to the Treasury, so what they save is already in the lower debt held by the public above. The funds model's own arithmetic on the booked plan's rows; after FY2056 a change keeps its FY2056 share of taxable payroll; what-if cases are left out." :
+      "Changes to Social Security payroll taxes or benefits move these figures. Medicare's hospital fund folds into the plan's health fund in January " + D.funds.hi_fold_in + ", whose shortfall the general fund then pays."));
+    if (S.records.some(function (x) { return x.kind === "tax" && x.id === "pay_medicare"; }))
+      box.appendChild(el("p", { class: "note" }, "Medicare payroll taxes go to Medicare's hospital fund (HI) until it folds into the plan's health fund in January " + D.funds.hi_fold_in + "; after that the general fund pays the health fund's shortfall, so a change reaches the debt in full, as counted above."));
   }
 
   // ---------------------------------------------------------------- what-if cases
@@ -1231,6 +1301,8 @@ if (typeof module !== "undefined") module.exports = Core;
     var h = (S.pkg.hold || []).filter(function (x) { return x !== f; }); if ($("pkgHold" + f).checked) h.push(f); pkgToggle("hold", h); }); });
 
   // ---------------------------------------------------------------- the change list and export
+  // the part of an edit's FY2056 debt effect that is its own spending and receipts, before interest, in points of FY2056 GDP
+  function ownCost(r) { var t = Core.recordTotal(r), v = Core.recordRev(r), sum = 0; for (var i = 0; i < BY.length; i++) sum += (t[i] - v[i]) / 1000; return 100 * sum / at(BOOK.gdp, 2056); }
   function debtCost(records, whatifs) { return Core.pct(Core.totals(records, whatifs), "debt_public", 2056) - Core.pct(BOOK, "debt_public", 2056); }
   function renderChanges() {
     var box = $("changes"); box.textContent = "";
@@ -1239,7 +1311,11 @@ if (typeof module !== "undefined") module.exports = Core;
       var d = el("div", { class: "chgitem" }), t = Core.recordTotal(r), lk = Core.locked(r);
       d.appendChild(el("span", null, (Core.KIND[r.kind] || r.kind) + ": " + r.label));
       d.appendChild(el("span", { class: "num" + (lk ? " warnTag" : "") }, lk ? "needs the full model" : sgn(debtCost([r], [])) + " pts FY2056 debt"));
-      if (Core.isTax(r.kind)) d.appendChild(el("span", { class: "d" }, ruleText(r.rule, r.kind, Core.tax(r.id)) + " · receipts FY2030 " + moneyD(at(r.rev, 2030)) + ", FY2036 " + moneyD(at(r.rev, 2036)) + ", FY2040 " + moneyD(at(r.rev, 2040)) + ", FY2056 " + moneyD(at(r.rev, 2056)) + (lk ? " · not counted: " + lk : "")));
+      // v4 (diagnosis U6, F4): how much of the effect is the change itself and how much the interest that follows from it
+      if (!lk) { var own = ownCost(r), all = debtCost([r], []);
+        if (Math.abs(all) >= 0.05) d.appendChild(el("span", { class: "d" }, "Of which: the change itself " + sgn(own) + " pts, interest on the borrowing it changes " + sgn(all - own) + " pts")); }
+      if (Core.isTax(r.kind)) d.appendChild(el("span", { class: "d" }, ruleText(r.rule, r.kind, Core.tax(r.id)) + " · receipts FY2030 " + moneyD(at(r.rev, 2030)) + ", FY2036 " + moneyD(at(r.rev, 2036)) + ", FY2040 " + moneyD(at(r.rev, 2040)) + ", FY2056 " + moneyD(at(r.rev, 2056)) +
+        (r.gross ? " · net of the income-tax offset: the tax itself brings in " + moneyD(at(r.gross, 2040)) + " in FY2040, and about a quarter of that comes back as lower income taxes (CBO's and JCT's convention)" : "") + (lk ? " · not counted: " + lk : "")));
       else d.appendChild(el("span", { class: "d" }, ruleText(r.rule, r.kind) + " · FY2030 " + moneyD(at(t, 2030)) + ", FY2036 " + moneyD(at(t, 2036)) + ", FY2040 " + moneyD(at(t, 2040)) +
         " · " + r.parts.length + " account" + (r.parts.length > 1 ? "s" : "") + (r.kind === "plan" ? "" : " · after FY2036 holds its FY2036 share of GDP") +
         (r.rev ? " · its own receipts FY2040 " + moneyD(at(r.rev, 2040)) : "") + (lk ? " · not counted: " + lk : "")));

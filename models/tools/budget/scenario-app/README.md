@@ -18,6 +18,11 @@ Role: the scenario app's source and build: a single page where Espen edits feder
 - "change the rate by points" on the corporate (21%, a point as CBO's option 64 scores it; the plan's G1 already sets 28%), Social Security (12.4%) and Medicare (2.9%) payroll tax lines;
 - plan-line names without their ID in front; the full recompute folded below the saved scenarios; nothing picked when the page opens.
 
+Its second step (0.4.1) adds the trust funds and the offset (diagnosis F1, F6, U6):
+- **Social Security's trust funds** under the whole budget: the 75-year balance (one of the five goals; +0.24% of taxable payroll as booked), reserves at the end of 2056 and the year they would run out. The page redoes the funds model's own arithmetic (`engine/funds-model.py`, `run_ss`) on the booked plan's rows (`models/data/recovery-budget.json`, case `mixed`, on `funds-ss-economics.csv`), adding the scenario's change in OASDI income (a Social Security payroll-tax edit, gross) and cost (edits reaching the OASI and DI accounts; the Social Security package line's receipts). After FY2056 a change keeps its FY2056 share of taxable payroll; what-if cases are left out. With no edits it reproduces the booked balance exactly (tested).
+- **The income and payroll tax offset**: a payroll, excise or customs edit counts in receipts net of CBO's and JCT's offset (25%); the trust fund keeps the gross.
+- **Interest per edit**: the change list splits each edit's FY2056 effect into the change itself and the interest that follows.
+
 ## Files
 
 | File | What it is |
