@@ -168,12 +168,16 @@ class HonestBox(unittest.TestCase):
         for word in ('A2', 'B3', 'F2', 'aim-95', 'aim-miss', 'goal test', '95%'):
             self.assertNotIn(word, top)
         self.assertIn('rein in long-term debt and deficits', top)
-        # "rein in long-term debt and deficits": debt falls from 2040 to 2056 and the deficit shrinks from 2029.
+        # "rein in long-term debt and deficits": debt falls from 2040 to 2056 and the deficit shrinks from 2030 (FY2029 is not fully priced).
         self.assertLess(self.outs['debt-2056']['value'], self.outs['debt-2040']['value'])
-        self.assertLess(self.outs['deficit-2056']['value'], self.outs['deficit-2029']['value'])
+        self.assertLess(self.outs['deficit-2056']['value'], self.outs['deficit-2030']['value'])
         self.assertLess(self.outs['debt-2056']['value'], self.outs['debt-2056-law']['value'])
-        # "still borrows every year": never claim a balanced budget.
-        self.assertGreater(self.outs['deficit-2056']['value'], 0)
+        # "still borrows every year": never claim a balanced budget; checked in every year of the booked path.
+        rows = [r for r in csv.DictReader((brief.ROOT / 'models/data/whole-federal-budget.csv').read_text().splitlines())
+                if r['scenario'] == 'booked_plan' and 2029 <= int(r['year']) <= 2056]
+        self.assertTrue(rows)
+        for r in rows:
+            self.assertGreater(float(r['deficit_pct_gdp']), 0, r['year'])
 
     def test_every_figure_is_in_the_register(self):
         import json

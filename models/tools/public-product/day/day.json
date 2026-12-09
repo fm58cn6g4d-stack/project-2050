@@ -572,7 +572,7 @@
           "Under this plan, we have identified a path to rein in long-term debt and deficits while finally making good on promises the government should have kept to the American people decades ago: health care with no premiums or deductibles, child care and long-term care families can count on, help to keep a home, work that pays, Social Security paid in full, and a government that works.",
           "Households below the top gain: on our estimates every fifth of households below the top comes out ahead on average in every year from 2030, with corporations and the highest earners paying first; the thinnest average gain, for any fifth in any year, is about {o:f2} a household. Within each fifth, households differ.{c:top-rows}",
           "The debt comes down: after rising a little at first, debt held by the public is, on our estimates, {o:debt-2040} of the economy in 2040, {o:debt-2050} in 2050 and {o:debt-2056} in 2056, under the plan's goal of {o:goal-100}. Under today's law it would climb to {o:debt-2056-law}.",
-          "The deficit shrinks: on our estimates the government borrows about {o:deficit-2029} of the economy in 2029, {o:deficit-2040} in 2040 and {o:deficit-2056} in 2056, against {o:deficit-2056-law} under today's law. It still borrows every year: this is not a balanced budget."
+          "The deficit shrinks: on our estimates the government borrows about {o:deficit-2030} of the economy in 2030, {o:deficit-2040} in 2040 and {o:deficit-2056} in 2056, against {o:deficit-2056-law} under today's law. It still borrows every year: this is not a balanced budget."
         ],
         "what_changed": [
           "The top end and corporations pay first: the corporate rate rises to 28%, the top income tax rate returns to 39.6% for the highest earners, a new 45% bracket applies to incomes in the millions, and the 2025 law's tax cuts are reversed at the top.{c:top-rows}",
@@ -3044,18 +3044,18 @@
         "2056"
       ]
     },
-    "deficit-2029": {
+    "deficit-2030": {
       "kind": "cell",
       "file": "models/data/whole-federal-budget.csv",
       "where": {
         "scenario": "booked_plan",
-        "year": "2029"
+        "year": "2030"
       },
       "column": "deficit_pct_gdp",
       "format": "{:.1f}%",
-      "statement": "The whole federal deficit in FY2029, % of GDP, the plan as booked (budget model)",
+      "statement": "The whole federal deficit in FY2030, % of GDP, the plan as booked (budget model)",
       "figures": [
-        "2029"
+        "2030"
       ]
     }
   }

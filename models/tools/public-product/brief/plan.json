@@ -7,7 +7,7 @@
   "description": "Where Project 2050 stands: what it promises, what households gain and pay, the whole federal budget, and what is still being worked out.",
   "lead": [
     "Under this plan, we have identified a path to rein in long-term debt and deficits while finally making good on promises the government should have kept to the American people decades ago: health care with no premiums or deductibles, child care and long-term care families can count on, help to keep a home, fair pay and a voice at work, Social Security paid in full, and a government that works. It is a plan for a country where people have security, time and real power, carried out by a government that would begin in January 2029.{c:purpose}{c:plan-start}",
-    "The short version. On our estimates every fifth of households below the top comes out ahead on average, though not every household does. Each new promise says how it is paid for: corporations and the highest earners first, a health contribution on income in place of premiums, savings across the federal budget, and from 2035 a value-added tax with a rebate; nothing new reaches the middle class before 2035.{c:top-rows}{c:hc-rate}{c:cuts}{c:vat}{c:populist} After rising a little at first, to about {o:debt-peak}, the debt falls to {o:debt-2056} of the economy by 2056, where under today's law it would climb to {o:debt-2056-law}, and the yearly deficit shrinks from about {o:deficit-2029} of the economy in 2029 to {o:deficit-2056} in 2056. The government still borrows every year; this is not a balanced budget.",
+    "The short version. On our estimates every fifth of households below the top comes out ahead on average, though not every household does. Each new promise says how it is paid for: corporations and the highest earners first, a health contribution on income in place of premiums, savings across the federal budget, and from 2035 a value-added tax with a rebate; nothing new reaches the middle class before 2035.{c:top-rows}{c:hc-rate}{c:cuts}{c:vat}{c:populist} After rising a little at first, to about {o:debt-peak}, the debt falls to {o:debt-2056} of the economy by 2056, where under today's law it would climb to {o:debt-2056-law}, and the yearly deficit shrinks from about {o:deficit-2030} of the economy in 2030 to {o:deficit-2056} in 2056. The government still borrows every year; this is not a balanced budget.",
     "This page says, in about ten minutes, what the plan promises, what it would mean for households, what it costs the country, and what is still being worked out."
   ],
   "glance": {
@@ -15,7 +15,7 @@
     "intro": "On our estimates, with everything decided so far booked:",
     "tiles": [
       "{o:debt-2056}|debt held by the public in 2056, as a share of the economy, down from {o:debt-2040} in 2040; under today's law it would reach {o:debt-2056-law}",
-      "{o:deficit-2056}|the yearly deficit in 2056, as a share of the economy, down from {o:deficit-2029} in 2029; under today's law it would be {o:deficit-2056-law}",
+      "{o:deficit-2056}|the yearly deficit in 2056, as a share of the economy, down from {o:deficit-2030} in 2030; under today's law it would be {o:deficit-2056-law}",
       "{o:f2}|the smallest average gain of any fifth of households below the top, in any year from 2030",
       "{o:a2}|of workers in the bottom four fifths take home more, counting what their employers stop paying in premiums"
     ]

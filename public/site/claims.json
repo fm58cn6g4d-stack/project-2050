@@ -2679,17 +2679,17 @@
   {
    "n": 94,
    "kind": "output",
-   "id": "deficit-2029",
-   "figure": "6.0%",
-   "statement": "The whole federal deficit in FY2029, % of GDP, the plan as booked (budget model)",
+   "id": "deficit-2030",
+   "figure": "5.8%",
+   "statement": "The whole federal deficit in FY2030, % of GDP, the plan as booked (budget model)",
    "source": {
     "file": "models/data/whole-federal-budget.csv",
     "where": {
      "scenario": "booked_plan",
-     "year": "2029"
+     "year": "2030"
     },
     "column": "deficit_pct_gdp",
-    "value": "6.048245791352719"
+    "value": "5.795386559673814"
    },
    "used_in": [
     "scene-money",
