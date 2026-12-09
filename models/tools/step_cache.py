@@ -6,8 +6,9 @@ Standard library only. The cache lives in a gitignored folder (run-all.sh: `.run
 **What is recorded.** While a cached step runs, every Python process in it loads `step_trace/sitecustomize.py`, which
 notes each file it opens (imports included), each folder it lists, each path it checks and whether it existed, and
 anything it cannot see into. When the step succeeds, its record keeps:
-  * the step's own commands, the environment (less a few names that change with every shell), the Python version
-    and today's date (UTC): any difference is a miss;
+  * the step's own commands, the environment (less a few names that change with every shell), the Python version,
+    today's date (UTC) and a fingerprint of every code file in the repository: any difference is a miss, so any
+    code edit anywhere reruns every cached step (a wrong hit costs far more than a slow run);
   * the sha256 of every file read or checked, imported modules' sources included even when Python read only their
     compiled .pyc (the standard library aside: the Python version stands for it; installed packages are hashed), the
     names in every folder listed, and every checked path that did not exist;
@@ -23,6 +24,7 @@ import hashlib
 import json
 import os
 import shutil
+import subprocess
 import sys
 import sysconfig
 import tempfile
@@ -38,7 +40,8 @@ SKIP_PREFIXES = tuple(p.rstrip("/") + "/" for p in {sysconfig.get_paths()["stdli
 PACKAGES = tuple(p.rstrip("/") + "/" for p in {sysconfig.get_paths()["purelib"], sysconfig.get_paths()["platlib"]}) \
     + ("/site-packages/", "/dist-packages/")
 KEEP = 3              # records kept per step
-VERSION = "2"         # bump to drop every record (a change in what a record means)
+CODE_EXT = (".py", ".js", ".mjs", ".cjs", ".sh")
+VERSION = "3"         # bump to drop every record (a change in what a record means)
 
 
 def _sha(path):
@@ -60,12 +63,30 @@ class Cache:
         self.build = os.path.abspath(os.environ["BUILD"])
         self.tmp = os.path.realpath(tempfile.gettempdir()).rstrip("/") + "/"
         self._hashes = {}
+        self.code = self._code_digest()
+
+    def _code_digest(self, where=None):
+        """One fingerprint of every code file in the repository (.py, .js, .mjs, .cjs, .sh, tracked or new): part of
+        every key, so any code edit anywhere reruns every cached step, whatever the trace saw it read. The lead's rule
+        (#660): a wrong hit costs far more than a slow run. Outside a git checkout, no step is cached."""
+        try:
+            root = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=where or os.path.dirname(TRACE_SITE),
+                                  capture_output=True, text=True, check=True).stdout.strip()
+            files = subprocess.run(["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--",
+                                    *[f"*{e}" for e in CODE_EXT]], cwd=root, capture_output=True, check=True).stdout
+        except (OSError, subprocess.CalledProcessError):
+            return None
+        h = hashlib.sha256()
+        for rel in sorted(set(files.decode().split("\0")) - {""}):
+            path = os.path.join(root, rel)
+            h.update(rel.encode() + b"\0" + (self._file_hash(path) or "absent").encode() + b"\n")
+        return h.hexdigest()
 
     # ---- the key that does not depend on files
     def _key(self, step, env):
         e = {k: v for k, v in env.items() if k not in VOLATILE_ENV}
         blob = json.dumps({"v": VERSION, "script": step["script"], "env": e, "python": sys.version,
-                           "date": time.strftime("%Y-%m-%d", time.gmtime())}, sort_keys=True)
+                           "date": time.strftime("%Y-%m-%d", time.gmtime()), "code": self.code}, sort_keys=True)
         return hashlib.sha256(blob.encode()).hexdigest()
 
     def _file_hash(self, path):
@@ -102,7 +123,7 @@ class Cache:
 
     # ---- lookup
     def lookup(self, step):
-        if not step["cache"]:
+        if not step["cache"] or self.code is None:
             return None
         key = self._key(step, os.environ)
         folder = os.path.join(self.dir, "steps", step["name"])
@@ -218,6 +239,8 @@ class Cache:
         try:
             why, got = self._why_not(rec)
             name = rec["step"]["name"]
+            if self.code is None:
+                why = "no git checkout to fingerprint the code"
             if why:
                 self._note(name, why)
                 return

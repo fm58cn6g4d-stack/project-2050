@@ -151,6 +151,32 @@ class Cache(unittest.TestCase):
         self.assertIn("1 ran, 0 from the cache", r.stderr)   # it started a program the cache cannot see into
 
 
+class CodeFingerprint(unittest.TestCase):
+    """Any code file in the checkout, read by the step or not, is in every key; data files are not."""
+
+    def test_code_edits_change_it_and_data_edits_do_not(self):
+        import step_cache
+        with tempfile.TemporaryDirectory() as repo, tempfile.TemporaryDirectory() as build:
+            subprocess.run(["git", "init", "-q", repo], check=True)
+            for name, text in (("a.py", "x = 1\n"), ("data.csv", "1\n")):
+                with open(os.path.join(repo, name), "w") as f:
+                    f.write(text)
+            subprocess.run(["git", "-C", repo, "add", "."], check=True)
+            os.environ["BUILD"] = build
+            c = step_cache.Cache(os.path.join(build, "cache"))
+            first = c._code_digest(repo)
+            with open(os.path.join(repo, "data.csv"), "w") as f:
+                f.write("2\n")
+            self.assertEqual(c._code_digest(repo), first)
+            with open(os.path.join(repo, "a.py"), "w") as f:
+                f.write("x = 2\n")
+            second = c._code_digest(repo)
+            self.assertNotEqual(second, first)
+            with open(os.path.join(repo, "new_helper.sh"), "w") as f:     # a new, untracked script counts too
+                f.write("true\n")
+            self.assertNotEqual(c._code_digest(repo), second)
+
+
 class CacheImportsAndRefusals(unittest.TestCase):
     """An edited imported module is a miss even when Python read only its compiled .pyc; each refusal rule holds."""
 
