@@ -572,7 +572,7 @@
           "The top end and corporations pay first: the corporate rate rises to 28%, the top income tax rate returns to 39.6% for the highest earners, a new 45% bracket applies to incomes in the millions, and the 2025 law's tax cuts are reversed at the top.{c:top-rows}",
           "Premiums give way to a health contribution on income: 3.80% from 2035, with nothing owed at or below 138% of poverty, rising to the full rate at 250%.{c:hc-rate} It replaces the Medicare payroll tax and works like it: it goes into the health fund, pays only for the health system, and is never spent on anything else in the budget. The general fund pays the rest of health's cost.{c:health-fund} A separate payroll contribution of 1.65 points funds the education fund.{c:edu}",
           "Spending gives way too, across the whole federal budget: programs are trimmed, the health system's own costs among them, defense is held flat after inflation after 2036 and restructured, crop insurance is reformed and a tax break for real-estate investors ends.{c:cuts}",
-          "Later steps: limits on itemized deductions and a surtax of 2 points on income above $100K for a single filer and $200K for a couple; and a value-added tax on what people buy of 2.88%, enacted in the 2033-34 Congress to start in 2035. Its rebate, $150 an adult for each point, goes in full to people under $60K of income ($120K for a couple) and phases out by $80K ($160K).{c:later-steps}{c:vat}",
+          "Later steps: limits on itemized deductions and a surtax on income above $100K for a single filer and $200K for a couple; and a value-added tax on what people buy of 2.88%, enacted in the 2033-34 Congress to start in 2035. Its rebate, $150 an adult for each point, goes in full to people under $60K of income ($120K for a couple) and phases out by $80K ($160K).{c:later-steps}{c:vat}",
           "Nothing new in those steps reaches the middle class before 2035, so the plan's first years are paid for by the top end, corporations and savings.{c:populist}",
           "The debt: on our estimates, with everything the plan has decided booked, debt held by the public is {o:debt-2040} of the economy in 2040 and {o:debt-2050} in 2050, and falls to {o:debt-2056} in 2056, the goal's year: under the plan's goal of {o:goal-100} by then.",
           "The plan would repeal the debt limit in 2029, so it no longer stands in the way of paying bills Congress has already run up.{c:debt-limit}"
@@ -1870,7 +1870,7 @@
     },
     "rebuild": {
       "basis": "decision",
-      "statement": "Agency rebuild: about 54,000 added staff across the six largest agencies, in the first (2029) reconciliation act (R1)",
+      "statement": "Agency rebuild: about 54,000 added staff across the six agencies sized, in the first (2029) reconciliation act (R1)",
       "figures": [
         "54,000",
         "2029"
@@ -2391,7 +2391,7 @@
     },
     "later-steps": {
       "basis": "decision",
-      "statement": "G24 B (DEC-2026-11-25-14): G19 B's deduction limits and AGI surtax (2 points above $100K/$200K) stay, then a rebated VAT; the sources' re-scores are the agent's rough arithmetic, not CBO's or JCT's",
+      "statement": "G24 B (DEC-2026-11-25-14): G19 B's deduction limits and AGI surtax (2 points above $100K/$200K) stay, then a rebated VAT; the sources' re-scores are the agent's rough arithmetic, not CBO's or JCT's. P4 later moved the surtax to FY2037 with a third point (DEC-2026-12-06-01), which sections 1-8 do not yet record, so the page gives no rate",
       "figures": [
         "2",
         "$100K",

@@ -1613,7 +1613,7 @@
     "$100K",
     "$200K"
    ],
-   "statement": "G24 B (DEC-2026-11-25-14): G19 B's deduction limits and AGI surtax (2 points above $100K/$200K) stay, then a rebated VAT; the sources' re-scores are the agent's rough arithmetic, not CBO's or JCT's",
+   "statement": "G24 B (DEC-2026-11-25-14): G19 B's deduction limits and AGI surtax (2 points above $100K/$200K) stay, then a rebated VAT; the sources' re-scores are the agent's rough arithmetic, not CBO's or JCT's. P4 later moved the surtax to FY2037 with a third point (DEC-2026-12-06-01), which sections 1-8 do not yet record, so the page gives no rate",
    "recheck": "",
    "scenes": [
     "jordan-money",
@@ -2171,7 +2171,7 @@
     "54,000",
     "2029"
    ],
-   "statement": "Agency rebuild: about 54,000 added staff across the six largest agencies, in the first (2029) reconciliation act (R1)",
+   "statement": "Agency rebuild: about 54,000 added staff across the six agencies sized, in the first (2029) reconciliation act (R1)",
    "recheck": "",
    "scenes": [
     "jordan-democracy",
