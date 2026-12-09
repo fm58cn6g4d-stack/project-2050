@@ -260,6 +260,10 @@ python3 -W ignore::ResourceWarning "$TOOLS"/budget/scenario-app/test_scenario_ap
 @ contract after transportation ledger fiscal-baseline fiscal-model funds recovery-budget whole-federal accounts scenario-app ~4
 echo "== 8h3a. model-ledger contract (R24.3a, accounts/CONTRACT.md): manifest pins, the app-to-run.py round trip, decade sums"
 P2050_BUILD="$BUILD" P2050_LEDGER_DIR="$BUILD/accounts" P2050_BUDGET_CSV="$BUILD/whole-federal-budget.csv" P2050_AUDIT_CSV="$BUILD/recovery-budget-audit.csv" python3 -W ignore::ResourceWarning "$TOOLS"/budget/accounts/test_contract.py 2>&1 | tail -1
+@ receipts ~1
+echo "== 8h5. receipts by source and the tax expenditure layer (R24.6): the committed files are current, then the checks"
+python3 "$TOOLS"/budget/receipts/build_receipts.py --check
+python3 -W ignore::ResourceWarning "$TOOLS"/budget/receipts/test_receipts.py 2>&1 | tail -1
 @ indexation ~1
 echo "== 8h3b. indexation list (every dollar amount in the provisions and whether its text ties it to prices; sizes RSK-11)"
 python3 "$TOOLS"/test_indexation_list.py 2>&1 | tail -1
