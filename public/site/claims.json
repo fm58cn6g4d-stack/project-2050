@@ -20,7 +20,8 @@
    ],
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
-    "intro"
+    "intro",
+    "plan lead"
    ]
   },
   {
@@ -57,7 +58,8 @@
    "used_in": [
     "jordan-work",
     "maya-sam-work",
-    "scene-work"
+    "scene-work",
+    "plan promise-work"
    ]
   },
   {
@@ -131,7 +133,8 @@
     "jordan-clinic",
     "maya-sam-clinic",
     "carol-dev-clinic",
-    "scene-clinic"
+    "scene-clinic",
+    "plan promise-care"
    ]
   },
   {
@@ -168,7 +171,8 @@
     "jordan-power",
     "maya-sam-power",
     "carol-dev-power",
-    "scene-power"
+    "scene-power",
+    "plan promise-power"
    ]
   },
   {
@@ -250,7 +254,8 @@
    "used_in": [
     "jordan-home",
     "carol-dev-home",
-    "scene-home"
+    "scene-home",
+    "plan promise-home"
    ]
   },
   {
@@ -323,7 +328,8 @@
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
     "jordan-democracy",
-    "scene-democracy"
+    "scene-democracy",
+    "plan promise-democracy"
    ]
   },
   {
@@ -364,7 +370,8 @@
    "used_in": [
     "jordan-democracy",
     "carol-dev-democracy",
-    "scene-democracy"
+    "scene-democracy",
+    "plan promise-democracy"
    ]
   },
   {
@@ -426,7 +433,8 @@
    "used_in": [
     "jordan-transit",
     "maya-sam-transit",
-    "scene-transit"
+    "scene-transit",
+    "plan promise-transport"
    ]
   },
   {
@@ -448,7 +456,9 @@
     "jordan-money",
     "maya-sam-money",
     "carol-dev-money",
-    "scene-money"
+    "scene-money",
+    "plan glance",
+    "plan budget"
    ]
   },
   {
@@ -477,7 +487,8 @@
    "used_in": [
     "maya-sam-floor",
     "carol-dev-floor",
-    "scene-floor"
+    "scene-floor",
+    "plan promise-floor"
    ]
   },
   {
@@ -570,7 +581,8 @@
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
     "maya-sam-childcare",
-    "scene-childcare"
+    "scene-childcare",
+    "plan promise-care"
    ]
   },
   {
@@ -754,7 +766,8 @@
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
     "carol-dev-floor",
-    "scene-floor"
+    "scene-floor",
+    "plan promise-floor"
    ]
   },
   {
@@ -779,7 +792,8 @@
    ],
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
-    "scene-floor"
+    "scene-floor",
+    "plan promise-floor"
    ]
   },
   {
@@ -827,7 +841,8 @@
    ],
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
-    "scene-floor"
+    "scene-floor",
+    "plan promise-floor"
    ]
   },
   {
@@ -904,7 +919,8 @@
    ],
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
-    "scene-floor"
+    "scene-floor",
+    "plan promise-floor"
    ]
   },
   {
@@ -925,7 +941,8 @@
    ],
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
-    "scene-floor"
+    "scene-floor",
+    "plan promise-floor"
    ]
   },
   {
@@ -1037,7 +1054,8 @@
    ],
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
-    "scene-floor"
+    "scene-floor",
+    "plan promise-financing"
    ]
   },
   {
@@ -1058,7 +1076,8 @@
    ],
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
-    "scene-childcare"
+    "scene-childcare",
+    "plan promise-care"
    ]
   },
   {
@@ -1080,7 +1099,8 @@
    ],
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
-    "scene-childcare"
+    "scene-childcare",
+    "plan promise-care"
    ]
   },
   {
@@ -1110,7 +1130,8 @@
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
     "scene-childcare",
-    "scene-longterm"
+    "scene-longterm",
+    "plan promise-care"
    ]
   },
   {
@@ -1206,7 +1227,8 @@
    ],
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
-    "scene-clinic"
+    "scene-clinic",
+    "plan promise-care"
    ]
   },
   {
@@ -1308,7 +1330,8 @@
    ],
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
-    "scene-clinic"
+    "scene-clinic",
+    "plan budget"
    ]
   },
   {
@@ -1333,7 +1356,10 @@
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
     "scene-clinic",
-    "scene-money"
+    "scene-money",
+    "plan lead",
+    "plan promise-financing",
+    "plan budget"
    ]
   },
   {
@@ -1382,7 +1408,8 @@
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
     "scene-clinic",
-    "scene-money"
+    "scene-money",
+    "plan promise-financing"
    ]
   },
   {
@@ -1464,7 +1491,8 @@
    ],
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
-    "scene-longterm"
+    "scene-longterm",
+    "plan promise-care"
    ]
   },
   {
@@ -1522,7 +1550,8 @@
    ],
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
-    "scene-work"
+    "scene-work",
+    "plan promise-work"
    ]
   },
   {
@@ -1577,7 +1606,8 @@
    ],
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
-    "scene-work"
+    "scene-work",
+    "plan promise-work"
    ]
   },
   {
@@ -1826,7 +1856,8 @@
    ],
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
-    "scene-home"
+    "scene-home",
+    "plan promise-home"
    ]
   },
   {
@@ -1860,7 +1891,8 @@
    ],
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
-    "scene-home"
+    "scene-home",
+    "plan promise-home"
    ]
   },
   {
@@ -1990,7 +2022,8 @@
    ],
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
-    "scene-power"
+    "scene-power",
+    "plan promise-power"
    ]
   },
   {
@@ -2118,7 +2151,8 @@
    ],
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
-    "scene-power"
+    "scene-power",
+    "plan promise-power"
    ]
   },
   {
@@ -2142,7 +2176,8 @@
    ],
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
-    "scene-power"
+    "scene-power",
+    "plan promise-power"
    ]
   },
   {
@@ -2205,7 +2240,8 @@
    ],
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
-    "scene-immigration"
+    "scene-immigration",
+    "plan promise-immigration"
    ]
   },
   {
@@ -2232,7 +2268,8 @@
    ],
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
-    "scene-immigration"
+    "scene-immigration",
+    "plan promise-immigration"
    ]
   },
   {
@@ -2253,7 +2290,8 @@
    ],
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
-    "scene-immigration"
+    "scene-immigration",
+    "plan promise-immigration"
    ]
   },
   {
@@ -2277,7 +2315,8 @@
    ],
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
-    "scene-immigration"
+    "scene-immigration",
+    "plan promise-immigration"
    ]
   },
   {
@@ -2380,7 +2419,8 @@
    ],
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
-    "scene-democracy"
+    "scene-democracy",
+    "plan promise-democracy"
    ]
   },
   {
@@ -2439,7 +2479,8 @@
    ],
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
-    "scene-transit"
+    "scene-transit",
+    "plan promise-transport"
    ]
   },
   {
@@ -2529,7 +2570,9 @@
    ],
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
-    "scene-money"
+    "scene-money",
+    "plan lead",
+    "plan promise-financing"
    ]
   },
   {
@@ -2576,7 +2619,8 @@
    ],
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
-    "scene-money"
+    "scene-money",
+    "plan lead"
    ]
   },
   {
@@ -2645,7 +2689,9 @@
    ],
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
-    "scene-money"
+    "scene-money",
+    "plan lead",
+    "plan promise-financing"
    ]
   },
   {
@@ -2666,7 +2712,8 @@
    ],
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
-    "scene-money"
+    "scene-money",
+    "plan promise-financing"
    ]
   },
   {
@@ -2685,7 +2732,8 @@
     "value": "110.37728200286475"
    },
    "used_in": [
-    "scene-money"
+    "scene-money",
+    "plan budget"
    ]
   },
   {
@@ -2704,7 +2752,8 @@
     "value": "101.7098255223662"
    },
    "used_in": [
-    "scene-money"
+    "scene-money",
+    "plan budget"
    ]
   },
   {
@@ -2723,7 +2772,11 @@
     "value": "96.63522312817724"
    },
    "used_in": [
-    "scene-money"
+    "scene-money",
+    "plan glance",
+    "plan lead",
+    "plan budget",
+    "plan open-aim"
    ]
   },
   {
@@ -2738,7 +2791,10 @@
     "passage": "Debt held by the public is under 100% of GDP by FY2056, and the plan aims for under 95%"
    },
    "used_in": [
-    "scene-money"
+    "scene-money",
+    "plan glance",
+    "plan budget",
+    "plan open-aim"
    ]
   },
   {
@@ -2759,7 +2815,8 @@
    ],
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
-    "scene-money"
+    "scene-money",
+    "plan budget"
    ]
   },
   {
@@ -2777,7 +2834,9 @@
     "value": "181"
    },
    "used_in": [
-    "scene-money"
+    "scene-money",
+    "plan glance",
+    "plan households"
    ]
   },
   {
@@ -2795,7 +2854,8 @@
     "value": "81.7"
    },
    "used_in": [
-    "scene-money"
+    "scene-money",
+    "plan households"
    ]
   },
   {
@@ -2813,7 +2873,8 @@
     "value": "7.0"
    },
    "used_in": [
-    "scene-money"
+    "scene-money",
+    "plan households"
    ]
   },
   {
@@ -2828,7 +2889,8 @@
     "passage": "B3 7.0% on the decade average, and 10.5% or under in every year"
    },
    "used_in": [
-    "scene-money"
+    "scene-money",
+    "plan households"
    ]
   },
   {
@@ -2846,7 +2908,8 @@
     "value": "0.241"
    },
    "used_in": [
-    "scene-money"
+    "scene-money",
+    "plan budget"
    ]
   },
   {
@@ -2870,7 +2933,8 @@
    ],
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
-    "scene-money"
+    "scene-money",
+    "plan budget"
    ]
   },
   {
@@ -2885,7 +2949,9 @@
     "passage": "Debt held by the public is under 100% of GDP by FY2056, and the plan aims for under 95%"
    },
    "used_in": [
-    "scene-money"
+    "scene-money",
+    "plan glance",
+    "plan open-aim"
    ]
   },
   {
@@ -2909,7 +2975,8 @@
    ],
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
-    "scene-money"
+    "scene-money",
+    "plan open-risks"
    ]
   },
   {
@@ -2934,6 +3001,1072 @@
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
     "scene-money"
+   ]
+  },
+  {
+   "n": 108,
+   "kind": "output",
+   "id": "debt-2056-law",
+   "figure": "180.2%",
+   "statement": "Debt held by the public in FY2056, % of GDP, under current law (budget model)",
+   "source": {
+    "file": "models/data/whole-federal-budget.csv",
+    "where": {
+     "scenario": "current_law",
+     "year": "2056"
+    },
+    "column": "debt_public_pct_gdp",
+    "value": "180.2495617202377"
+   },
+   "used_in": [
+    "plan glance",
+    "plan lead",
+    "plan budget"
+   ]
+  },
+  {
+   "n": 109,
+   "kind": "output",
+   "id": "deficit-2040-law",
+   "figure": "7.2%",
+   "statement": "The federal deficit in FY2040, % of GDP, under current law (budget model)",
+   "source": {
+    "file": "models/data/whole-federal-budget.csv",
+    "where": {
+     "scenario": "current_law",
+     "year": "2040"
+    },
+    "column": "deficit_pct_gdp",
+    "value": "7.200827264565088"
+   },
+   "used_in": [
+    "plan glance",
+    "plan budget"
+   ]
+  },
+  {
+   "n": 110,
+   "kind": "output",
+   "id": "aim-miss",
+   "figure": "1.6",
+   "statement": "How far booked FY2056 debt is above the 95% aim (DEC-2026-12-05-11), in points of GDP: booked debt less 95",
+   "source": {
+    "derived": [
+     "debt-2056",
+     "aim-95"
+    ],
+    "op": "sub",
+    "value": "96.6% less 95%"
+   },
+   "used_in": [
+    "plan glance",
+    "plan open-aim"
+   ]
+  },
+  {
+   "n": 111,
+   "kind": "claim",
+   "id": "purpose",
+   "basis": "decision",
+   "figures": [],
+   "statement": "The project's purpose: a vision of a country where people have security, time and real power (PLAN section 1, DEC-2026-10-28-01)",
+   "sources": [
+    {
+     "path": "charter/PLAN.md",
+     "line": 7,
+     "passage": "Project 2050 sets out a vision of a country where people have security, time and real power."
+    }
+   ],
+   "pinned_to": "a863748bca130feafa91efe233495441d995c6c0",
+   "used_in": [
+    "plan lead"
+   ]
+  },
+  {
+   "n": 112,
+   "kind": "output",
+   "id": "levels",
+   "figure": "342 items",
+   "statement": "Adopted items (status decided or chosen) in the agenda register, counted by home dossier and level",
+   "source": {
+    "file": "agenda/agenda.csv",
+    "kind": "levels",
+    "detail": "status in ['decided', 'chosen'], by home dossier and level: 342 adopted items in 17 homes"
+   },
+   "used_in": [
+    "plan promise-floor",
+    "plan promise-care",
+    "plan promise-home",
+    "plan promise-power",
+    "plan promise-work",
+    "plan promise-immigration",
+    "plan promise-democracy",
+    "plan promise-financing",
+    "plan promise-transport"
+   ]
+  },
+  {
+   "n": 113,
+   "kind": "output",
+   "id": "items-later",
+   "figure": "94",
+   "statement": "Adopted items homed in the later-wave topics (education and wave three), agenda register",
+   "source": {
+    "file": "agenda/agenda.csv",
+    "kind": "count",
+    "detail": "rows where {'status': ['decided', 'chosen'], 'home_dossier': ['agenda/ai', 'agenda/amendments', 'agenda/competition', 'agenda/education', 'agenda/executive-power', 'agenda/national-security', 'agenda/public-safety', 'agenda/rights', 'agenda/social-security']}: 94"
+   },
+   "used_in": [
+    "plan promises"
+   ]
+  },
+  {
+   "n": 114,
+   "kind": "output",
+   "id": "hh-q3-health",
+   "figure": "+$7,003",
+   "statement": "The middle fifth, health premiums and out-of-pocket costs no longer paid: change a household a year, FY2030-39 average (household model)",
+   "source": {
+    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md",
+    "kind": "table",
+    "detail": "section \"1. R05: earnings, disposable cash and resources, kept apart\", row Health premiums and out-of-pocket costs, column Q3 = +$7,003"
+   },
+   "used_in": [
+    "plan households"
+   ]
+  },
+  {
+   "n": 115,
+   "kind": "output",
+   "id": "hh-q3-cash",
+   "figure": "+$4,936",
+   "statement": "The middle fifth, cash benefits: change a household a year, FY2030-39 average (household model)",
+   "source": {
+    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md",
+    "kind": "table",
+    "detail": "section \"1. R05: earnings, disposable cash and resources, kept apart\", row Cash benefits, column Q3 = +$4,936"
+   },
+   "used_in": [
+    "plan households"
+   ]
+  },
+  {
+   "n": 116,
+   "kind": "output",
+   "id": "hh-q3-pay",
+   "figure": "+$3,856",
+   "statement": "The middle fifth, earnings (pay): change a household a year, FY2030-39 average (household model)",
+   "source": {
+    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md",
+    "kind": "table",
+    "detail": "section \"1. R05: earnings, disposable cash and resources, kept apart\", row Earnings (pay), column Q3 = +$3,856"
+   },
+   "used_in": [
+    "plan households"
+   ]
+  },
+  {
+   "n": 117,
+   "kind": "output",
+   "id": "hh-q3-services",
+   "figure": "+$3,277",
+   "statement": "The middle fifth, noncash benefits (SNAP) and services in kind, at cost: change a household a year, FY2030-39 average (household model)",
+   "source": {
+    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md",
+    "kind": "table",
+    "detail": "section \"1. R05: earnings, disposable cash and resources, kept apart\", row Noncash benefits (SNAP) and services in kind, column Q3 = +$3,277"
+   },
+   "used_in": [
+    "plan households"
+   ]
+  },
+  {
+   "n": 118,
+   "kind": "output",
+   "id": "hh-q3-tax",
+   "figure": "−$5,817",
+   "statement": "The middle fifth, direct taxes and contributions (payroll and health contributions counted): change a household a year, FY2030-39 average (household model)",
+   "source": {
+    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md",
+    "kind": "table",
+    "detail": "section \"1. R05: earnings, disposable cash and resources, kept apart\", row Direct taxes and contributions, column Q3 = −$5,817"
+   },
+   "used_in": [
+    "plan households"
+   ]
+  },
+  {
+   "n": 119,
+   "kind": "output",
+   "id": "hh-q3-consumption",
+   "figure": "−$2,596",
+   "statement": "The middle fifth, consumption taxes and fees: change a household a year, FY2030-39 average (household model)",
+   "source": {
+    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md",
+    "kind": "table",
+    "detail": "section \"1. R05: earnings, disposable cash and resources, kept apart\", row Consumption taxes and fees, column Q3 = −$2,596"
+   },
+   "used_in": [
+    "plan households"
+   ]
+  },
+  {
+   "n": 120,
+   "kind": "output",
+   "id": "hh-q3-capital",
+   "figure": "−$352",
+   "statement": "The middle fifth, capital income: change a household a year, FY2030-39 average (household model)",
+   "source": {
+    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md",
+    "kind": "table",
+    "detail": "section \"1. R05: earnings, disposable cash and resources, kept apart\", row Capital income, column Q3 = −$352"
+   },
+   "used_in": [
+    "plan households"
+   ]
+  },
+  {
+   "n": 121,
+   "kind": "output",
+   "id": "hh-q3",
+   "figure": "+$10,307",
+   "statement": "The middle fifth: net change a household a year, FY2030-39 average (household model, D3 scenario Q-G)",
+   "source": {
+    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md",
+    "kind": "table",
+    "detail": "section \"1. R05: earnings, disposable cash and resources, kept apart\", row Net (D3, scenario Q-G), column Q3 = +$10,307"
+   },
+   "used_in": [
+    "plan households"
+   ]
+  },
+  {
+   "n": 122,
+   "kind": "claim",
+   "id": "hh-basis",
+   "basis": "estimate",
+   "figures": [
+    "2030",
+    "39"
+   ],
+   "statement": "The household distribution's basis: per household per year, FY2030-39 average, nominal dollars grown to FY2034-35; static, with no change in work",
+   "sources": [
+    {
+     "path": "dossiers/foundations/fair-financing/notes/household-distribution.md",
+     "line": 15,
+     "passage": "Every figure is per household per year, FY2030-39 average, nominal dollars"
+    },
+    {
+     "path": "dossiers/foundations/fair-financing/notes/household-distribution.md",
+     "line": 15,
+     "passage": "grown to the middle of FY2030-39 (FY2034-35) with nominal GDP per household"
+    },
+    {
+     "path": "dossiers/foundations/fair-financing/notes/household-distribution.md",
+     "line": 15,
+     "passage": "Static: no change in work, prices or behaviour beyond D3's conventions."
+    }
+   ],
+   "pinned_to": "a863748bca130feafa91efe233495441d995c6c0",
+   "used_in": [
+    "plan households"
+   ]
+  },
+  {
+   "n": 123,
+   "kind": "output",
+   "id": "hh-q1",
+   "figure": "+$14,714",
+   "statement": "The lowest fifth: net change a household a year, FY2030-39 average (household model, D3 scenario Q-G)",
+   "source": {
+    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md",
+    "kind": "table",
+    "detail": "section \"1. R05: earnings, disposable cash and resources, kept apart\", row Net (D3, scenario Q-G), column Q1 = +$14,714"
+   },
+   "used_in": [
+    "plan households"
+   ]
+  },
+  {
+   "n": 124,
+   "kind": "output",
+   "id": "hh-q2",
+   "figure": "+$12,536",
+   "statement": "The second fifth: net change a household a year, FY2030-39 average (household model, D3 scenario Q-G)",
+   "source": {
+    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md",
+    "kind": "table",
+    "detail": "section \"1. R05: earnings, disposable cash and resources, kept apart\", row Net (D3, scenario Q-G), column Q2 = +$12,536"
+   },
+   "used_in": [
+    "plan households"
+   ]
+  },
+  {
+   "n": 125,
+   "kind": "output",
+   "id": "hh-q4",
+   "figure": "+$4,224",
+   "statement": "The fourth fifth: net change a household a year, FY2030-39 average (household model, D3 scenario Q-G)",
+   "source": {
+    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md",
+    "kind": "table",
+    "detail": "section \"1. R05: earnings, disposable cash and resources, kept apart\", row Net (D3, scenario Q-G), column Q4 = +$4,224"
+   },
+   "used_in": [
+    "plan households"
+   ]
+  },
+  {
+   "n": 126,
+   "kind": "output",
+   "id": "hh-q5",
+   "figure": "−$71,797",
+   "statement": "The top fifth: net change a household a year, FY2030-39 average (household model, D3 scenario Q-G)",
+   "source": {
+    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md",
+    "kind": "table",
+    "detail": "section \"1. R05: earnings, disposable cash and resources, kept apart\", row Net (D3, scenario Q-G), column Q5 = −$71,797"
+   },
+   "used_in": [
+    "plan households"
+   ]
+  },
+  {
+   "n": 127,
+   "kind": "output",
+   "id": "debt-2030",
+   "figure": "109.3%",
+   "statement": "Debt held by the public in FY2030, % of GDP, the plan as booked (budget model)",
+   "source": {
+    "file": "models/data/whole-federal-budget.csv",
+    "where": {
+     "scenario": "booked_plan",
+     "year": "2030"
+    },
+    "column": "debt_public_pct_gdp",
+    "value": "109.34960627165262"
+   },
+   "used_in": [
+    "plan budget"
+   ]
+  },
+  {
+   "n": 128,
+   "kind": "output",
+   "id": "path-plan",
+   "figure": "2029-2056",
+   "statement": "Debt held by the public, % of GDP, FY2029-2056, the plan as booked (budget model)",
+   "source": {
+    "file": "models/data/whole-federal-budget.csv",
+    "kind": "series",
+    "detail": "{'scenario': 'booked_plan'}, column debt_public_pct_gdp, 2029-2056"
+   },
+   "used_in": [
+    "plan budget"
+   ]
+  },
+  {
+   "n": 129,
+   "kind": "output",
+   "id": "path-law",
+   "figure": "2029-2056",
+   "statement": "Debt held by the public, % of GDP, FY2029-2056, under current law (budget model)",
+   "source": {
+    "file": "models/data/whole-federal-budget.csv",
+    "kind": "series",
+    "detail": "{'scenario': 'current_law'}, column debt_public_pct_gdp, 2029-2056"
+   },
+   "used_in": [
+    "plan budget"
+   ]
+  },
+  {
+   "n": 130,
+   "kind": "output",
+   "id": "rev-2040-law",
+   "figure": "17.9%",
+   "statement": "Federal revenue in FY2040, % of GDP, under current law (budget model)",
+   "source": {
+    "file": "models/data/whole-federal-budget.csv",
+    "where": {
+     "scenario": "current_law",
+     "year": "2040"
+    },
+    "column": "revenue_pct_gdp",
+    "value": "17.86713866376207"
+   },
+   "used_in": [
+    "plan budget"
+   ]
+  },
+  {
+   "n": 131,
+   "kind": "output",
+   "id": "rev-2040",
+   "figure": "30.6%",
+   "statement": "Federal revenue in FY2040, % of GDP, the plan as booked (budget model)",
+   "source": {
+    "file": "models/data/whole-federal-budget.csv",
+    "where": {
+     "scenario": "booked_plan",
+     "year": "2040"
+    },
+    "column": "revenue_pct_gdp",
+    "value": "30.608941183344047"
+   },
+   "used_in": [
+    "plan budget"
+   ]
+  },
+  {
+   "n": 132,
+   "kind": "output",
+   "id": "spend-2040-law",
+   "figure": "19.9%",
+   "statement": "Federal spending before interest (primary spending) in FY2040, % of GDP, under current law (budget model)",
+   "source": {
+    "file": "models/data/whole-federal-budget.csv",
+    "where": {
+     "scenario": "current_law",
+     "year": "2040"
+    },
+    "column": "primary_spending_pct_gdp",
+    "value": "19.94999907692876"
+   },
+   "used_in": [
+    "plan budget"
+   ]
+  },
+  {
+   "n": 133,
+   "kind": "output",
+   "id": "spend-2040",
+   "figure": "29.8%",
+   "statement": "Federal spending before interest (primary spending) in FY2040, % of GDP, the plan as booked (budget model)",
+   "source": {
+    "file": "models/data/whole-federal-budget.csv",
+    "where": {
+     "scenario": "booked_plan",
+     "year": "2040"
+    },
+    "column": "primary_spending_pct_gdp",
+    "value": "29.837317279440423"
+   },
+   "used_in": [
+    "plan budget"
+   ]
+  },
+  {
+   "n": 134,
+   "kind": "output",
+   "id": "int-2040-law",
+   "figure": "5.1%",
+   "statement": "Net interest in FY2040, % of GDP, under current law (budget model)",
+   "source": {
+    "file": "models/data/whole-federal-budget.csv",
+    "where": {
+     "scenario": "current_law",
+     "year": "2040"
+    },
+    "column": "interest_pct_gdp",
+    "value": "5.117966851398399"
+   },
+   "used_in": [
+    "plan budget"
+   ]
+  },
+  {
+   "n": 135,
+   "kind": "output",
+   "id": "int-2040",
+   "figure": "4.3%",
+   "statement": "Net interest in FY2040, % of GDP, the plan as booked (budget model)",
+   "source": {
+    "file": "models/data/whole-federal-budget.csv",
+    "where": {
+     "scenario": "booked_plan",
+     "year": "2040"
+    },
+    "column": "interest_pct_gdp",
+    "value": "4.298163082997991"
+   },
+   "used_in": [
+    "plan budget"
+   ]
+  },
+  {
+   "n": 136,
+   "kind": "output",
+   "id": "deficit-2056-law",
+   "figure": "9.4%",
+   "statement": "The federal deficit in FY2056, % of GDP, under current law (budget model)",
+   "source": {
+    "file": "models/data/whole-federal-budget.csv",
+    "where": {
+     "scenario": "current_law",
+     "year": "2056"
+    },
+    "column": "deficit_pct_gdp",
+    "value": "9.421537683983866"
+   },
+   "used_in": [
+    "plan budget"
+   ]
+  },
+  {
+   "n": 137,
+   "kind": "output",
+   "id": "deficit-2056",
+   "figure": "2.5%",
+   "statement": "The federal deficit in FY2056, % of GDP, the plan as booked (budget model)",
+   "source": {
+    "file": "models/data/whole-federal-budget.csv",
+    "where": {
+     "scenario": "booked_plan",
+     "year": "2056"
+    },
+    "column": "deficit_pct_gdp",
+    "value": "2.473128463553387"
+   },
+   "used_in": [
+    "plan budget"
+   ]
+  },
+  {
+   "n": 138,
+   "kind": "output",
+   "id": "debt-2040-law",
+   "figure": "132.7%",
+   "statement": "Debt held by the public in FY2040, % of GDP, under current law (budget model)",
+   "source": {
+    "file": "models/data/whole-federal-budget.csv",
+    "where": {
+     "scenario": "current_law",
+     "year": "2040"
+    },
+    "column": "debt_public_pct_gdp",
+    "value": "132.7422118169269"
+   },
+   "used_in": [
+    "plan budget"
+   ]
+  },
+  {
+   "n": 139,
+   "kind": "output",
+   "id": "deficit-2040-bn",
+   "figure": "$1,910 billion",
+   "statement": "The federal deficit in FY2040, nominal $B, the plan as booked (budget model)",
+   "source": {
+    "file": "models/data/whole-federal-budget.csv",
+    "where": {
+     "scenario": "booked_plan",
+     "year": "2040"
+    },
+    "column": "deficit_bn",
+    "value": "1910.220477140043"
+   },
+   "used_in": [
+    "plan budget"
+   ]
+  },
+  {
+   "n": 140,
+   "kind": "claim",
+   "id": "goal-count",
+   "basis": "decision",
+   "figures": [],
+   "statement": "DEC-2026-12-03-01, -02: the debt goal counts Social Security's surplus, invested in Treasury bonds, as lowering what the government borrows from others",
+   "sources": [
+    {
+     "path": "charter/STANDARDS.md",
+     "line": 128,
+     "passage": "Social Security's surplus is invested in Treasury bonds and lowers what the government borrows from others"
+    }
+   ],
+   "pinned_to": "a863748bca130feafa91efe233495441d995c6c0",
+   "used_in": [
+    "plan budget"
+   ]
+  },
+  {
+   "n": 141,
+   "kind": "output",
+   "id": "debt-2056-funds",
+   "figure": "112.9%",
+   "statement": "Debt held by the public in FY2056, % of GDP, the plan as booked, if the Social Security and health fund surpluses did not lower borrowing (the funds-break-even view)",
+   "source": {
+    "file": "models/data/whole-federal-debt-two-ways.csv",
+    "where": {
+     "year": "2056"
+    },
+    "column": "funds_break_even_debt_pct_gdp",
+    "value": "112.94372760838078"
+   },
+   "used_in": [
+    "plan budget"
+   ]
+  },
+  {
+   "n": 142,
+   "kind": "output",
+   "id": "goal-room",
+   "figure": "3.4",
+   "statement": "How far booked FY2056 debt is under the 100% goal (DEC-2026-12-03-01), in points of GDP: 100 less booked debt",
+   "source": {
+    "derived": [
+     "goal-100",
+     "debt-2056"
+    ],
+    "op": "sub",
+    "value": "100% less 96.6%"
+   },
+   "used_in": [
+    "plan open-aim"
+   ]
+  },
+  {
+   "n": 143,
+   "kind": "claim",
+   "id": "b3-guard",
+   "basis": "estimate",
+   "figures": [
+    "$70K",
+    "$100K",
+    "$1,527",
+    "2056"
+   ],
+   "statement": "DEC-2026-12-08-05 and DEC-2026-12-09-01: the EITC upper tier (the B3 guard, option B), 5.09% of pay between $70K and $100K, at most $1,527 per worker, holds B3 at 10.5% at most in any year; it adds 1.29 points of FY2056 debt as booked in #658, and without it FY2056 debt would be 95.34% (stage 2 close memo)",
+   "sources": [
+    {
+     "path": "charter/decisions.md",
+     "line": 508,
+     "passage": "The tier is 5.09% of pay between $70K and $100K, at most $1,527 per worker"
+    },
+    {
+     "path": "charter/decisions.md",
+     "line": 508,
+     "passage": "Booked in #658 on the full model: FY2056 debt +1.29 points, to 96.64%"
+    },
+    {
+     "path": "charter/decisions.md",
+     "line": 506,
+     "passage": "B3 is 10.5% at most, in FY2034 and FY2037-39, and 10% or under in the other years"
+    },
+    {
+     "path": "dossiers/foundations/fair-financing/memos/R07-R17-stage2-close.md",
+     "line": 63,
+     "passage": "Without option B it would be 95.34%, 0.34 above the aim"
+    }
+   ],
+   "pinned_to": "a863748bca130feafa91efe233495441d995c6c0",
+   "used_in": [
+    "plan open-aim"
+   ]
+  },
+  {
+   "n": 144,
+   "kind": "claim",
+   "id": "aim-for-now",
+   "basis": "decision",
+   "figures": [],
+   "statement": "DEC-2026-12-06-01: the debt package P4 is accepted short of the 95% aim for now; the aim stands",
+   "sources": [
+    {
+     "path": "charter/decisions.md",
+     "line": 481,
+     "passage": "The 95% aim stands. Quick estimates, booked in stage 2"
+    },
+    {
+     "path": "charter/decisions.md",
+     "line": 481,
+     "passage": "Let's keep the p4 choices at about 98.6% for now"
+    }
+   ],
+   "pinned_to": "a863748bca130feafa91efe233495441d995c6c0",
+   "used_in": [
+    "plan open-aim"
+   ]
+  },
+  {
+   "n": 145,
+   "kind": "output",
+   "id": "risk-03",
+   "figure": "+32.3",
+   "statement": "RSK-03, the states' payment into the health plan and long-term care struck down: FY2056 debt, points, if it happens and nothing replaces it (risk register)",
+   "source": {
+    "file": "dossiers/foundations/risk/risk-register.md",
+    "kind": "table",
+    "detail": "section \"By size against the debt goal\", row RSK-03, column FY2056 debt, points = +32.3"
+   },
+   "used_in": [
+    "plan open-risks"
+   ]
+  },
+  {
+   "n": 146,
+   "kind": "output",
+   "id": "risk-07",
+   "figure": "+20.6",
+   "statement": "RSK-07, interest rates one point above CBO's path from FY2035: FY2056 debt, points (risk register)",
+   "source": {
+    "file": "dossiers/foundations/risk/risk-register.md",
+    "kind": "table",
+    "detail": "section \"By size against the debt goal\", row RSK-07, column FY2056 debt, points = +20.6"
+   },
+   "used_in": [
+    "plan open-risks"
+   ]
+  },
+  {
+   "n": 147,
+   "kind": "output",
+   "id": "risk-04",
+   "figure": "+14.7",
+   "statement": "RSK-04, revenue yields fall short together: FY2056 debt, points (risk register)",
+   "source": {
+    "file": "dossiers/foundations/risk/risk-register.md",
+    "kind": "table",
+    "detail": "section \"By size against the debt goal\", row RSK-04, column FY2056 debt, points = +14.7"
+   },
+   "used_in": [
+    "plan open-risks"
+   ]
+  },
+  {
+   "n": 148,
+   "kind": "output",
+   "id": "risk-13",
+   "figure": "+14.5",
+   "statement": "RSK-13, long-term care use at Urban's estimate, above the booked cost: FY2056 debt, points (risk register)",
+   "source": {
+    "file": "dossiers/foundations/risk/risk-register.md",
+    "kind": "table",
+    "detail": "section \"By size against the debt goal\", row RSK-13, column FY2056 debt, points = +14.5"
+   },
+   "used_in": [
+    "plan open-risks"
+   ]
+  },
+  {
+   "n": 149,
+   "kind": "output",
+   "id": "risk-05",
+   "figure": "+6.8",
+   "statement": "RSK-05, employers pass on only half of their health savings as pay: FY2056 debt, points (risk register)",
+   "source": {
+    "file": "dossiers/foundations/risk/risk-register.md",
+    "kind": "table",
+    "detail": "section \"By size against the debt goal\", row RSK-05, column FY2056 debt, points = +6.8"
+   },
+   "used_in": [
+    "plan open-risks"
+   ]
+  },
+  {
+   "n": 150,
+   "kind": "output",
+   "id": "risk-06",
+   "figure": "+6.5",
+   "statement": "RSK-06, the VAT, its rebate and its price step never enacted: FY2056 debt, points (risk register)",
+   "source": {
+    "file": "dossiers/foundations/risk/risk-register.md",
+    "kind": "table",
+    "detail": "section \"By size against the debt goal\", row RSK-06, column FY2056 debt, points = +6.5"
+   },
+   "used_in": [
+    "plan open-risks"
+   ]
+  },
+  {
+   "n": 151,
+   "kind": "output",
+   "id": "risk-08",
+   "figure": "+6.2",
+   "statement": "RSK-08, defense grows with the economy after FY2036 instead of with prices: FY2056 debt, points (risk register)",
+   "source": {
+    "file": "dossiers/foundations/risk/risk-register.md",
+    "kind": "table",
+    "detail": "section \"By size against the debt goal\", row RSK-08, column FY2056 debt, points = +6.2"
+   },
+   "used_in": [
+    "plan open-risks"
+   ]
+  },
+  {
+   "n": 152,
+   "kind": "output",
+   "id": "risks-total",
+   "figure": "13",
+   "statement": "Risks in the whole-plan risk register (rows of risks.csv)",
+   "source": {
+    "file": "dossiers/foundations/risk/risks.csv",
+    "kind": "count",
+    "detail": "rows where any: 13"
+   },
+   "used_in": [
+    "plan open-risks"
+   ]
+  },
+  {
+   "n": 153,
+   "kind": "output",
+   "id": "risks-law",
+   "figure": "2",
+   "statement": "Risks whose backup is in the law (works without a new decision)",
+   "source": {
+    "file": "dossiers/foundations/risk/risks.csv",
+    "kind": "count",
+    "detail": "rows where {'standing': 'in the law'}: 2"
+   },
+   "used_in": [
+    "plan open-risks"
+   ]
+  },
+  {
+   "n": 154,
+   "kind": "output",
+   "id": "risks-unsized",
+   "figure": "4",
+   "statement": "Risks not yet sized",
+   "source": {
+    "file": "dossiers/foundations/risk/risks.csv",
+    "kind": "count",
+    "detail": "rows where {'size': 'not_sized'}: 4"
+   },
+   "used_in": [
+    "plan open-risks"
+   ]
+  },
+  {
+   "n": 155,
+   "kind": "output",
+   "id": "risks-named",
+   "figure": "7",
+   "statement": "Sized risks whose backup is named only (return-plan items, DEC-2026-12-08-03), not automatic",
+   "source": {
+    "file": "dossiers/foundations/risk/risks.csv",
+    "kind": "count",
+    "detail": "rows where {'standing': 'named only'}: 7"
+   },
+   "used_in": [
+    "plan open-risks"
+   ]
+  },
+  {
+   "n": 156,
+   "kind": "claim",
+   "id": "reserve-trims",
+   "basis": "decision",
+   "figures": [
+    "2.2",
+    "10%",
+    "2056"
+   ],
+   "statement": "DEC-2026-12-08-03 and DEC-2026-12-06-05: for the seven sized risks without a backup, the seven reserve trims (about -2.2 points of FY2056 debt, a quick estimate) are the first items a President's return plan under G20 B must consider, a plan Congress votes on, not an automatic switch; the trims include housing stage 2 at half and paid leave 10% lower",
+   "sources": [
+    {
+     "path": "dossiers/foundations/fair-financing/memos/R07-R17-stage2-close.md",
+     "line": 134,
+     "passage": "are named as the first items a President's return plan under G20 B must consider. They are not an automatic switch: the return plan is a plan Congress votes on, as G20 B requires."
+    },
+    {
+     "path": "dossiers/foundations/fair-financing/memos/R07-R17-stage2-close.md",
+     "line": 130,
+     "passage": "Together they are worth about **−2.2 points** of FY2056 debt"
+    },
+    {
+     "path": "charter/decisions.md",
+     "line": 485,
+     "passage": "housing stage 2 at half (row 21), the state option (15), nursing-home residents' share (14), down-payment awards (22), housing stage 3 two years later (23), SNAP's earned-income deduction (31) and paid leave 10% lower (20)"
+    }
+   ],
+   "pinned_to": "a863748bca130feafa91efe233495441d995c6c0",
+   "used_in": [
+    "plan open-risks"
+   ]
+  },
+  {
+   "n": 157,
+   "kind": "claim",
+   "id": "ltc-later",
+   "basis": "decision",
+   "figures": [
+    "2036",
+    "$449 billion",
+    "2030",
+    "39",
+    "1.1",
+    "2056"
+   ],
+   "statement": "DEC-2026-12-08-01: long-term care's benefit starts in January 2036 for now, which saves about $449B over FY2030-39 and about 1.1 points of FY2056 debt against a January 2035 start; Espen returns to its timing once everything else open is through",
+   "sources": [
+    {
+     "path": "charter/decisions.md",
+     "line": 502,
+     "passage": "Long-term care's benefit starts in January 2036, together with the states' transfer, for now"
+    },
+    {
+     "path": "charter/decisions.md",
+     "line": 502,
+     "passage": "the January 2036 start saves about $449B over FY2030-39 and about 1.1 points of FY2056 debt"
+    },
+    {
+     "path": "charter/decisions.md",
+     "line": 502,
+     "passage": "Espen returns to long-term care timing once everything else open is through (`DEC-2026-12-04-50`)"
+    }
+   ],
+   "pinned_to": "a863748bca130feafa91efe233495441d995c6c0",
+   "used_in": [
+    "plan open-ltc"
+   ]
+  },
+  {
+   "n": 158,
+   "kind": "claim",
+   "id": "levels",
+   "basis": "decision",
+   "figures": [
+    "L1",
+    "L2",
+    "L3"
+   ],
+   "statement": "The specification ladder (PLAN 3.2): L1 direction, L2 design, L3 specified",
+   "sources": [
+    {
+     "path": "charter/PLAN.md",
+     "line": 73,
+     "passage": "| L1 | Direction | A goal and a general approach |"
+    },
+    {
+     "path": "charter/PLAN.md",
+     "line": 74,
+     "passage": "| L2 | Design | Key parameters chosen (who, what, how much, who administers)"
+    },
+    {
+     "path": "charter/PLAN.md",
+     "line": 75,
+     "passage": "| L3 | Specified | Provisions section by section"
+    }
+   ],
+   "pinned_to": "a863748bca130feafa91efe233495441d995c6c0",
+   "used_in": [
+    "plan open-levels"
+   ]
+  },
+  {
+   "n": 159,
+   "kind": "output",
+   "id": "items-adopted",
+   "figure": "342",
+   "statement": "Adopted items in the agenda register (status decided or chosen)",
+   "source": {
+    "file": "agenda/agenda.csv",
+    "kind": "count",
+    "detail": "rows where {'status': ['decided', 'chosen']}: 342"
+   },
+   "used_in": [
+    "plan open-levels"
+   ]
+  },
+  {
+   "n": 160,
+   "kind": "output",
+   "id": "items-l3",
+   "figure": "66",
+   "statement": "Adopted items at L3, specified (agenda register)",
+   "source": {
+    "file": "agenda/agenda.csv",
+    "kind": "count",
+    "detail": "rows where {'status': ['decided', 'chosen'], 'level': 'L3'}: 66"
+   },
+   "used_in": [
+    "plan open-levels"
+   ]
+  },
+  {
+   "n": 161,
+   "kind": "output",
+   "id": "items-l2",
+   "figure": "141",
+   "statement": "Adopted items at L2, designed (agenda register)",
+   "source": {
+    "file": "agenda/agenda.csv",
+    "kind": "count",
+    "detail": "rows where {'status': ['decided', 'chosen'], 'level': 'L2'}: 141"
+   },
+   "used_in": [
+    "plan open-levels"
+   ]
+  },
+  {
+   "n": 162,
+   "kind": "output",
+   "id": "items-l1",
+   "figure": "135",
+   "statement": "Adopted items at L1, a direction (agenda register)",
+   "source": {
+    "file": "agenda/agenda.csv",
+    "kind": "count",
+    "detail": "rows where {'status': ['decided', 'chosen'], 'level': 'L1'}: 135"
+   },
+   "used_in": [
+    "plan open-levels"
+   ]
+  },
+  {
+   "n": 163,
+   "kind": "claim",
+   "id": "fy2029",
+   "basis": "estimate",
+   "figures": [
+    "2029"
+   ],
+   "statement": "The whole-federal-budget report: FY2029's coverage is incomplete; the omissions are unpriced, not zero",
+   "sources": [
+    {
+     "path": "dossiers/foundations/fair-financing/notes/whole-federal-budget.md",
+     "line": 9,
+     "passage": "**First-year coverage is incomplete.** FY2029 currently adds only"
+    },
+    {
+     "path": "dossiers/foundations/fair-financing/notes/whole-federal-budget.md",
+     "line": 9,
+     "passage": "These omissions are unpriced, not zero"
+    }
+   ],
+   "pinned_to": "a863748bca130feafa91efe233495441d995c6c0",
+   "used_in": [
+    "plan open-smaller"
+   ]
+  },
+  {
+   "n": 164,
+   "kind": "claim",
+   "id": "gf-2036",
+   "basis": "estimate",
+   "figures": [
+    "2036",
+    "$66.6 billion"
+   ],
+   "statement": "RF-015: on the agenda's incremental general-fund primary balance, FY2036 is still short by $66.6B; whether it needs a booked fix is a decision (stage 2 close memo, part 6)",
+   "sources": [
+    {
+     "path": "dossiers/foundations/fair-financing/memos/R07-R17-stage2-close.md",
+     "line": 159,
+     "passage": "One year is still short: **FY2036, by $66.6B**"
+    },
+    {
+     "path": "dossiers/foundations/fair-financing/memos/R07-R17-stage2-close.md",
+     "line": 161,
+     "passage": "Whether the one short year needs a booked fix"
+    }
+   ],
+   "pinned_to": "a863748bca130feafa91efe233495441d995c6c0",
+   "used_in": [
+    "plan open-smaller"
    ]
   }
  ]

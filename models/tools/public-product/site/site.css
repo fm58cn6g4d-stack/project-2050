@@ -170,6 +170,86 @@ sup.cite a{text-decoration:none;padding:0 2px;border-bottom:1px solid currentCol
   .moment h3{font-size:64px;line-height:68px}
   .models .wrap{grid-template-columns:repeat(2,1fr)}
 }
+/* the state of the plan (the brief) */
+.plan-hero .tag{margin-bottom:12px}
+.toc ol{display:flex;flex-wrap:wrap;gap:8px 12px;list-style:none;padding:0;margin:16px 0 0;counter-reset:toc}
+.toc li{counter-increment:toc}
+.toc a{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border:2px solid var(--line);font:700 15px/20px var(--display);text-decoration:none;background:var(--bg)}
+.toc a::before{content:counter(toc) ".";margin-right:6px}
+.glance{background:var(--surface);border-top:2px solid var(--line);border-bottom:2px solid var(--line);padding:24px 0}
+.glance h2{font-size:16px;line-height:22px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.tiles{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:12px;grid-template-columns:1fr}
+.tiles li{background:var(--bg);border:2px solid var(--line);box-shadow:4px 4px 0 var(--line);padding:12px 16px}
+.tiles .big{display:block;font:700 40px/44px var(--display);letter-spacing:-.02em}
+.tiles .big .fig{background:none;padding:0}
+.tiles .lbl{display:block;font-size:16px;line-height:24px}
+.promises,.households,.budget{padding:40px 0;scroll-margin-top:8px}
+.promises>.wrap>p,.households>.wrap>p,.budget>.wrap>p,.open p{max-width:44em}
+.promise-list{list-style:none;padding:0;display:grid;gap:16px;grid-template-columns:1fr}
+.promise{border-top:6px solid var(--line);padding-top:12px;scroll-margin-top:8px}
+.promise h3{margin-bottom:.4em}
+.promise p{margin-bottom:.6em}
+.level{font-size:16px;line-height:24px;color:var(--muted)}
+.level strong{color:var(--text)}
+.households{background:var(--surface);border-top:6px solid var(--line)}
+.figs{border-collapse:collapse;font-size:16px;line-height:24px;width:100%}
+.figs caption{text-align:left;font:700 16px/24px var(--display);padding:8px}
+.figs th,.figs td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.figs td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.figs thead th{font-family:var(--display);font-size:15px}
+.figs thead th:not(:first-child){text-align:right}
+.figs .fig{background:none;padding:0}
+.households .table-scroll,.budget .table-scroll,.open .table-scroll{max-width:44em;background:var(--bg);margin:8px 0 24px}
+.ledger{margin:0 0 24px;max-width:44em;border:2px solid var(--line);background:var(--bg);padding:12px 16px}
+.ledger figcaption{font:700 16px/24px var(--display);margin-bottom:8px}
+.sides{display:grid;gap:8px 24px;grid-template-columns:1fr}
+.sides h3{font-size:15px;line-height:22px;text-transform:uppercase;letter-spacing:.06em;margin:.4em 0}
+.sides ul{list-style:none;padding:0;margin:0 0 8px}
+.sides li{font-size:16px;line-height:24px;margin-bottom:6px}
+.amt{font-weight:700;font-variant-numeric:tabular-nums}
+.amt .fig{background:none;padding:0}
+.net{border-top:2px solid var(--line);padding-top:8px;margin:4px 0 0;font:700 18px/26px var(--display)}
+.chart-fig{margin:24px 0;max-width:640px}
+.chart-fig figcaption{font:700 16px/24px var(--display);margin-bottom:4px}
+.legend li{display:flex;align-items:center}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0;margin:0 0 4px;font-size:15px;line-height:22px}
+.legend .key{display:inline-block;width:24px;height:0;border-top:3px solid var(--text);vertical-align:middle;margin-right:6px}
+.legend .key.law{border-top:3px dashed var(--accent-2)}
+.legend .key.ref{border-top:1px dashed var(--muted)}
+.chart{display:block;width:100%;height:auto;font-family:var(--display);overflow:visible}
+.chart .grid{stroke:var(--line);stroke-opacity:.15;stroke-width:1}
+.chart .tick{fill:var(--muted);font-size:15px}
+.chart .ref{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4}
+.chart .ref-l{fill:var(--muted);font-size:14px}
+.chart .plan{fill:none;stroke:var(--text);stroke-width:3;stroke-linejoin:round}
+.chart .law{fill:none;stroke:var(--accent-2);stroke-width:3;stroke-dasharray:8 5;stroke-linejoin:round}
+.chart .lab{font-size:16px;font-weight:700}
+.chart .plan-l{fill:var(--text)}
+.chart .law-l{fill:var(--accent-2)}
+.chart .hit{fill:transparent}
+.chart .hit:hover{fill:var(--text);fill-opacity:.25}
+.data summary{cursor:pointer;font:700 15px/22px var(--display);padding:10px 0;min-height:44px}
+.data .table-scroll{max-height:24em;overflow-y:auto}
+.open{padding:40px 0;scroll-margin-top:8px}
+.open-box{border:4px solid var(--line);box-shadow:8px 8px 0 var(--accent-2);padding:16px}
+.open-list{padding-left:24px}
+.open-list>li{margin-bottom:24px}
+.open-list>li::marker{font:700 21px var(--display)}
+.risks th[scope="row"]{font-weight:400}
+.promise .links{margin-top:0}
+.plan-close{padding:40px 0;border-top:6px solid var(--line)}
+.plan-close p{max-width:44em}
+@media (min-width:600px){
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .sides{grid-template-columns:1fr 1fr}
+  .promise-list{grid-template-columns:repeat(2,1fr);gap:24px 32px}
+  .open-box{padding:24px 32px}
+}
+@media (min-width:1024px){
+  .tiles{grid-template-columns:repeat(4,1fr)}
+  .tiles .big{font-size:48px;line-height:52px}
+  .promise-list{grid-template-columns:repeat(3,1fr)}
+}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media print{.bar,.chooser,.skip,.strip{display:none}.family[hidden]{display:block}.moment{break-inside:avoid}}

@@ -6,24 +6,25 @@ Role: builds `public/site/` from H8's content (`../day/`) and H9's design (`../d
 
 | File | Role |
 | --- | --- |
-| `build_site.py` | Writes `index.html`, `toolkit.html`, `claims.html`, `claims.json`, `site.css`, `site.js`, `art/`, `fonts/` and `manifest.json` into `public/site/`; `--check` fails if they are not what it would write, `--report` only warns |
+| `build_site.py` | Writes `index.html`, `plan.html` (the state of the plan, from `../brief/`), `toolkit.html`, `claims.html`, `claims.json`, `site.css`, `site.js`, `art/`, `fonts/` and `manifest.json` into `public/site/`; `--check` fails if they are not what it would write, `--report` only warns |
 | `site.css` | Direction C's layout and type; the build puts `tokens.json`'s light and dark colors in front of it as CSS variables |
 | `site.js` | The one enhancement: choose whose day to follow, and mark the hour in view. Without it every family's day shows, one after another |
 | `art/build_art.js` | Draws the 24 illustrations, one per family moment, to `design/briefs.md`, with the people from `design/people/people.js`. Original flat SVG: no words, flags, emblems, real places or likenesses; walls swap for dark mode inside the SVG |
 | `art/*.svg` | The pictures it writes (committed, so the build needs no Node) |
 | `fonts/` | Space Grotesk and Atkinson Hyperlegible, Latin subsets as WOFF2, from the Fontsource packages, with their SIL Open Font License texts |
-| `browser_check.cjs` | Playwright: every page at 320, 390, 768, 1024 and 1440 px (no horizontal scroll, body text at least 18 px, one `h1`, alt text, 44 px touch targets, every link and anchor resolves); the keyboard path (skip link first, visible focus, Enter and Space choose a family, Enter opens a scene, a deep link picks its family); JavaScript off (all three days show, scenes open, links jump); reduced motion (no smooth scroll, no animation); dark mode; and no request leaves the local server. `--shots` writes the review screenshots and `review-sha256.txt` |
+| `browser_check.cjs` | Playwright: every page (the brief included) at 320, 390, 768, 1024 and 1440 px (no horizontal scroll, body text at least 18 px, one `h1`, alt text, 44 px touch targets, every link and anchor resolves); the keyboard path (skip link first, visible focus, Enter and Space choose a family, Enter opens a scene, a deep link picks its family); JavaScript off (all three days show, scenes open, links jump); reduced motion (no smooth scroll, no animation); dark mode; and no request leaves the local server. `--shots` writes the review screenshots and `review-sha256.txt` |
 | `test_site.py` | The builder's tests: the committed site is current, the money figures are the model outputs and move with them, every figure is in the register, every moment has its picture, the toolkit lists every model with its stage and the never-official-scores line, nothing outside the repository is loaded |
 
 ## How the figures stay current
 
 - **Dossier figures** carry `{c:id}` and trace to a passage in a dossier's sections 1-8, pinned in `../day/anchors.lock.json` (now `b8daf57`, main after #660). `build_day.py --report` lists the claims to reread when a cited file changes.
 - **The money scene's headline figures** carry `{o:id}` (`../day/outputs.py`, the `outputs` block in `day.json`): the debt path (FY2040, FY2050, FY2056) and the FY2040 deficit from `models/data/whole-federal-budget.csv`; A2, B3, F2 and the 75-year Social Security balance from `models/data/goals.csv`; B3's highest year from the stage 2 close memo's passage. The build reads them each time it runs, so a booking that moves them makes `build_site.py --check` fail until the site is rebuilt.
+- **The state of the plan** (`plan.html`, `../brief/README.md`) reads its figures the same way, from more outputs (the whole budget against current law, the household note's and the risk register's generated tables, the agenda's levels), and shares the evidence register: its entries follow the day page's.
 - **The toolkit page** reads `models/toolkit.csv`, `models/release-criteria.csv` and each model card ("What it answers", "What it cannot answer", the lead of each "Limits" and "Known issues" bullet). A model is a **research preview** when every one of the eleven criteria passes, and **released** only once its status says so after Espen's review; anything short of that is **in development**, with how many criteria it meets.
 
 ## Not wired into the checks yet
 
-`build_site.py --check`, `test_site.py`, `build_day.py --report` and `test_day.py` are not in `.github/scripts/run-checks.sh` or `models/tools/run-all.sh`. Adding them is a tier-3 change (`.github/`) or a run-all change; the right home is `run-all.sh` with `--report`, so a booking that moves a money figure is reported rather than failing someone else's PR. The browser check needs Playwright and stays a manual step before a release.
+`build_site.py --check`, `test_site.py`, `build_day.py --report`, `test_day.py`, `build_brief.py --check` and `test_brief.py` are not in `.github/scripts/run-checks.sh` or `models/tools/run-all.sh`. Adding them is a tier-3 change (`.github/`) or a run-all change; the right home is `run-all.sh` with `--report`, so a booking that moves a money figure is reported rather than failing someone else's PR. The browser check needs Playwright and stays a manual step before a release.
 
 ## Validation record (December 9, 2026)
 
