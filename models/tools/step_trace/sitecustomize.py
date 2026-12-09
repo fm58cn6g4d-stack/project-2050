@@ -4,7 +4,8 @@ Role: loaded by every Python process of a cached step, through PYTHONPATH, only 
 otherwise it does nothing. The cache copies this file into a temporary folder for each step and points PYTHONPATH
 there, so no model sees a module of the repository it did not import (the results headers list those). Status: current. It changes no behavior: it only watches (audit hooks, and a wrapper on
 os.stat and os.lstat that calls the original) and appends to <RUN_ALL_TRACE>/<pid>.jsonl, one event per line:
-  ["r", path]   a file opened for reading (imports included)       ["w", path]   a file opened for writing
+  ["r", path]   a file opened for reading; for imports, the module's source even when only its .pyc was read,
+                and at exit the source of every module loaded       ["w", path]   a file opened for writing
   ["ls", path]  a folder listed                                     ["rm", path]  a file removed or renamed away
   ["st", path]  a path checked that exists                          ["no", path]  a path checked that does not exist
   ["nocache", why]  something the cache cannot see into: a non-Python program, the network, a database
@@ -44,7 +45,30 @@ if _DIR:
 
     _PY = {os.path.basename(sys.executable), "python", "python3"}
 
-    def _spawn(exe, args):
+    _TAG = "." + (sys.implementation.cache_tag or "")
+
+    def _source(pyc):
+        """importlib.util.source_from_cache without importing anything (this runs inside the audit hook)."""
+        folder, name = os.path.split(pyc)
+        if os.path.basename(folder) == "__pycache__" and _TAG in name and sys.implementation.cache_tag:
+            _w("r", os.path.join(os.path.dirname(folder), name[:name.index(_TAG)] + ".py"))
+        else:
+            _w("nocache", "a compiled module with no source: " + pyc)
+
+    def _modules():
+        """Every loaded module's source file (and its compiled file's source), at exit."""
+        for m in list(sys.modules.values()):
+            spec = getattr(m, "__spec__", None)
+            for f in (getattr(spec, "origin", None), getattr(m, "__file__", None), getattr(spec, "cached", None)):
+                if isinstance(f, str) and os.path.isabs(f):
+                    if f.endswith(".pyc"):
+                        _source(f)
+                    elif os.path.exists(f):
+                        _w("r", f)
+
+    def _spawn(exe, args, env=None):
+        if env is not None and "RUN_ALL_TRACE" not in {(_fsdecode(k) if isinstance(k, bytes) else k) for k in env}:
+            _w("nocache", "starts a process with an environment that drops the watcher")
         argv = [_fsdecode(a) for a in (args or [])] if isinstance(args, (list, tuple)) else [_fsdecode(args or "")]
         prog = os.path.basename(_fsdecode(exe)) if exe else (os.path.basename(argv[0].split()[0]) if argv and argv[0] else "")
         if not (prog in _PY or prog.startswith("python3")):
@@ -68,6 +92,8 @@ if _DIR:
                     read = "r" in mode or "+" in mode
                 if read:
                     _w("r", p)
+                    if p.endswith(".pyc") and "__pycache__" in p:   # a warm import reads only the .pyc: record its source
+                        _source(p)
                 if write:
                     _w("w", p)
             elif event in ("os.listdir", "os.scandir"):
@@ -85,9 +111,9 @@ if _DIR:
                 if p:
                     _w("rm" if event != "os.truncate" else "w", p)
             elif event == "subprocess.Popen":
-                _spawn(args[0], args[1])
+                _spawn(args[0], args[1], args[3] if len(args) > 3 else None)
             elif event in ("os.posix_spawn", "os.exec"):
-                _spawn(args[0], args[1])
+                _spawn(args[0], args[1], args[2] if len(args) > 2 else None)
             elif event == "urllib.Request" and str(args[0]).startswith("file:"):
                 from urllib.parse import unquote, urlparse
                 _w("r", _norm(unquote(urlparse(str(args[0])).path)))
@@ -122,4 +148,11 @@ if _DIR:
 
     os.stat, os.lstat = _watched(_stat), _watched(_lstat)
     sys.addaudithook(_hook)
-    atexit.register(lambda: _w("end", ""))
+    def _exit():
+        try:
+            _modules()
+        except Exception as e:
+            _w("nocache", f"watcher error listing modules: {e!r}")
+        _w("end", "")
+
+    atexit.register(_exit)

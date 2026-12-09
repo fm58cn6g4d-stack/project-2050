@@ -17,7 +17,8 @@ On the first failure no new step starts, the running ones are stopped, and the r
 
 A step marked `cache` may be skipped: see `step_cache.py` for what is recorded and when a recorded run is reused.
 Options:
-  --jobs N      steps at once (default: the cores, at most one per 3 GB of available memory; RUN_ALL_JOBS overrides)
+  --jobs N      steps at once (default: the cores, at most one per 3 GB of available memory; RUN_ALL_JOBS overrides);
+                a new step also waits while less than 3 GB is free, so other work on the machine cannot starve it
   --no-cache    run every step (CI always does; see run-all.sh)
   --times FILE  write each step's seconds, peak memory and whether it ran or came from the cache, as CSV
 """
@@ -80,10 +81,23 @@ def default_jobs():
     try:
         with open("/proc/meminfo") as f:
             avail_kb = next(int(l.split()[1]) for l in f if l.startswith("MemAvailable:"))
-        by_memory = max(1, avail_kb // (3 * 1024 * 1024))     # the largest steps peak near 3 GB
+        by_memory = max(1, avail_kb // STEP_MEMORY_KB)
     except (OSError, StopIteration, ValueError):
         by_memory = cores
     return max(1, min(cores, by_memory))
+
+
+STEP_MEMORY_KB = 3 * 1024 * 1024     # the largest steps peak near 3 GB (run-all-profile.md)
+
+
+def memory_for_one_more():
+    """Whether another step fits in the memory free right now (checked before each start, since other work on the
+    machine can take memory during the run). With no reading, assume it fits."""
+    try:
+        with open("/proc/meminfo") as f:
+            return next(int(l.split()[1]) for l in f if l.startswith("MemAvailable:")) >= STEP_MEMORY_KB
+    except (OSError, StopIteration, ValueError):
+        return True
 
 
 def critical_path(steps, seconds):
@@ -108,6 +122,8 @@ def main():
     ap.add_argument("--times", default=None)
     a = ap.parse_args()
     steps = parse(sys.stdin.read())
+    if a.jobs is not None and a.jobs < 1:
+        ap.error("--jobs must be 1 or more")
     jobs = a.jobs or default_jobs()
     cache = None if (a.no_cache or not a.cache_dir) else step_cache.Cache(a.cache_dir)
     order = {s["name"]: i for i, s in enumerate(steps)}
@@ -139,13 +155,26 @@ def main():
                              stderr=subprocess.STDOUT, env=env, start_new_session=True)
         running[p.pid] = (s["name"], time.time(), log, record, p)   # keep p: a dropped Popen is reaped by subprocess
 
+    def stop(signum, _frame):             # Ctrl-C or a closed pipe: stop the steps too, not only the runner
+        for p2 in list(running):
+            try:
+                os.killpg(p2, signal.SIGTERM)
+            except ProcessLookupError:
+                pass
+        print(f"run-all: stopped by signal {signum}; the running steps were stopped.", file=sys.stderr, flush=True)
+        os._exit(128 + signum)
+
+    for sig in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP, signal.SIGPIPE):
+        signal.signal(sig, stop)
+
     while True:
         if failed is None:
             ready = [s for s in pending if all(done.get(d, {}).get("status") == 0 for d in s["after"])]
-            ready.sort(key=lambda s: (-prio[s["name"]], order[s["name"]]))
+            # one at a time: exactly the list's order (as the old script ran); else the longest chain first
+            ready.sort(key=(lambda s: order[s["name"]]) if jobs == 1 else (lambda s: (-prio[s["name"]], order[s["name"]])))
             served = False
             for s in ready:
-                if len(running) >= jobs:
+                if len(running) >= jobs or (running and not memory_for_one_more()):
                     break
                 pending.remove(s)
                 start(s)

@@ -8,7 +8,8 @@ notes each file it opens (imports included), each folder it lists, each path it 
 anything it cannot see into. When the step succeeds, its record keeps:
   * the step's own commands, the environment (less a few names that change with every shell), the Python version
     and today's date (UTC): any difference is a miss;
-  * the sha256 of every file read or checked (the standard library aside: the Python version stands for it), the
+  * the sha256 of every file read or checked, imported modules' sources included even when Python read only their
+    compiled .pyc (the standard library aside: the Python version stands for it; installed packages are hashed), the
     names in every folder listed, and every checked path that did not exist;
   * the step's output text, and a copy of every file it left in $BUILD.
 **When it is reused.** Only when all of the above match now. Then the output is replayed and the files are put back.
@@ -33,8 +34,11 @@ VOLATILE_ENV = {"_", "PWD", "OLDPWD", "SHLVL", "RUN_ALL_TRACE", "PYTHONPATH", "T
                 "RUN_ALL_JOBS", "RUN_ALL_EXTRA_STEPS"}
 SKIP_PREFIXES = tuple(p.rstrip("/") + "/" for p in {sysconfig.get_paths()["stdlib"], sysconfig.get_paths()["platstdlib"],
                                                     "/dev", "/proc", "/sys"})
+# Installed packages sit under the standard library's folder but change on their own: never skipped.
+PACKAGES = tuple(p.rstrip("/") + "/" for p in {sysconfig.get_paths()["purelib"], sysconfig.get_paths()["platlib"]}) \
+    + ("/site-packages/", "/dist-packages/")
 KEEP = 3              # records kept per step
-VERSION = "1"         # bump to drop every record (a change in what a record means)
+VERSION = "2"         # bump to drop every record (a change in what a record means)
 
 
 def _sha(path):
@@ -78,7 +82,11 @@ class Cache:
         return h
 
     def _skip(self, p):
-        return p.startswith(SKIP_PREFIXES) or p.startswith(self.dir + "/") or "/__pycache__/" in p or p.endswith(".pyc")
+        if "/__pycache__/" in p or p.endswith(".pyc") or p.startswith(self.dir + "/"):
+            return True                       # compiled files: the tracer records their sources instead
+        if p.startswith(PACKAGES[:-2]) or any(x in p for x in PACKAGES[-2:]):
+            return False
+        return p.startswith(SKIP_PREFIXES)
 
     def _holds(self, dep):
         kind, path, val = dep

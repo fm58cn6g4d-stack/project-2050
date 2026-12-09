@@ -4,15 +4,17 @@
 #                               bash models/tools/run-all.sh --write  # rebuild and copy outputs into place
 #                               bash models/tools/run-all.sh --fetch  # also re-download CBO's data first
 # Speed options (models/tools/run-all-profile.md has the measurements):
-#   --jobs N    run up to N steps at once (default: the cores, at most one per 3 GB of free memory;
-#               RUN_ALL_JOBS=N does the same). --jobs 1 runs the steps one at a time in the order below.
+#   --jobs N    run up to N steps at once (default: the cores, at most one per 3 GB of free memory, checked again
+#               before each step starts; RUN_ALL_JOBS=N does the same). --jobs 1 runs the steps one at a time in the
+#               order below, as the script did before; --fetch always does.
 #   --no-cache  run every step. Without it, a step marked `cache` below is skipped when every file it read last
 #               time is byte-for-byte the same (models/tools/step_cache.py; the cache is .run-all-cache/, gitignored).
 #               CI never uses the cache (GITHUB_ACTIONS set), and RUN_ALL_NO_CACHE=1 does the same as the flag.
 #   --times F   write each step's seconds, peak memory and whether it ran or came from the cache to F (CSV).
 # The steps are listed in STEP_LIST below, each with the steps whose files it reads (`after`), a rough time from the
 # profile (`~seconds`, used to start the longest chains first) and `cache` where it may be skipped. A new step that
-# reads a file another step writes in $BUILD must name that step after `after`. Outputs and the logs are the same
+# reads a file another step writes in $BUILD must name that step after `after`: otherwise it may start too early and
+# fail on a missing file or, worse, read a half-written one. `--jobs 1` sidesteps that while you check. Outputs and the logs are the same
 # at any --jobs: each step's output is printed whole, in this order.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -33,6 +35,8 @@ while [[ $# -gt 0 ]]; do
   shift
 done
 if [[ -n "${GITHUB_ACTIONS:-}" || -n "${RUN_ALL_NO_CACHE:-}" || $FETCH == 1 ]]; then RUNNER+=(--no-cache); fi
+# --fetch rewrites models/data/cbo/ in place, which other steps read: run the list one step at a time, in order.
+if [[ $FETCH == 1 ]]; then RUNNER+=(--jobs 1); fi
 export ROOT TOOLS DATA BUILD ENGINE BOOKINGS FETCH
 export RUN_ALL_CACHE="${RUN_ALL_CACHE:-$ROOT/.run-all-cache}"
 

@@ -143,5 +143,81 @@ class Cache(unittest.TestCase):
         self.assertIn("1 ran, 0 from the cache", r.stderr)   # it started a program the cache cannot see into
 
 
+class CacheImportsAndRefusals(unittest.TestCase):
+    """An edited imported module is a miss even when Python read only its compiled .pyc; each refusal rule holds."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        root = self.tmp.name
+        self.build, self.cache, self.src = (os.path.join(root, d) for d in ("build", "cache", "src"))
+        for d in (self.build, self.src):
+            os.makedirs(d)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def write(self, name, text):
+        with open(os.path.join(self.src, name), "w") as f:
+            f.write(textwrap.dedent(text))
+
+    def go(self, steps, *args):
+        tmpdir = os.path.join(self.tmp.name, "tmp")      # the runner's own temp folder, apart from src/
+        os.makedirs(tmpdir, exist_ok=True)
+        r = run(steps, self.build, "--cache-dir", self.cache, *args, env={"TMPDIR": tmpdir})
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        return r
+
+    def test_warm_pyc_import_is_a_dependency(self):
+        self.write("helper.py", "VALUE = 1\n")
+        self.write("step.py", "import sys; sys.path.insert(0, %r)\nimport helper\nprint('value', helper.VALUE)\n" % self.src)
+        steps = f"@ s cache\npython3 {os.path.join(self.src, 'step.py')}\n"
+        self.go(steps, "--no-cache")                      # compiles helper's .pyc
+        self.assertTrue(os.listdir(os.path.join(self.src, "__pycache__")))
+        self.assertIn("1 ran", self.go(steps).stderr)      # runs with the .pyc warm, and is recorded
+        self.assertIn("0 ran, 1 from the cache", self.go(steps).stderr)
+        self.write("helper.py", "VALUE = 22\n")            # the imported module changes: must run again
+        r = self.go(steps)
+        self.assertIn("1 ran, 0 from the cache", r.stderr)
+        self.assertIn("value 22", r.stdout)
+
+    def refused(self, body, setup=None):
+        self.write("step.py", body)
+        steps = f"@ s cache\npython3 {os.path.join(self.src, 'step.py')}\n"
+        if setup:
+            setup()
+        self.go(steps)
+        if setup:
+            setup()
+        r = self.go(steps)
+        self.assertIn("1 ran, 0 from the cache", r.stderr)
+        import json
+        with open(os.path.join(self.cache, "notes.json")) as f:
+            return json.load(f)["s"]
+
+    def test_write_outside_build(self):
+        why = self.refused("open(%r, 'w').write('x')\n" % os.path.join(self.src, "out.txt"))
+        self.assertIn("outside $BUILD", why)
+
+    def test_in_place_edit(self):
+        f = os.path.join(self.build, "data.txt")
+        def setup():
+            with open(f, "w") as h:
+                h.write("1")
+        why = self.refused("t = open(%r).read()\nopen(%r, 'w').write(t + '1')\n" % (f, f), setup)
+        self.assertIn("in place", why)
+
+    def test_crash_without_exit_handlers(self):
+        why = self.refused("import os\nprint('x', flush=True)\nos._exit(0)\n")
+        self.assertIn("without its record", why)
+
+    def test_network(self):
+        why = self.refused("import socket\ntry:\n    socket.getaddrinfo('localhost', 80)\nexcept OSError:\n    pass\n")
+        self.assertIn("socket", why)
+
+    def test_child_without_the_watcher(self):
+        why = self.refused("import subprocess, sys\nsubprocess.run([sys.executable, '-c', 'pass'], env={'PATH': '/usr/bin'})\n")
+        self.assertIn("drops the watcher", why)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)
