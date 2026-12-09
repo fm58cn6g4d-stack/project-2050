@@ -34,6 +34,10 @@ Its fourth step (0.4.3) shows the budget by category (diagnosis F3), in a fold u
 - after "Apply", a line under the form says what the edit did to FY2056 debt;
 - the order: result, editor, your changes (the change list, then saving and comparing), then packages and what-ifs; the glossary brought up to date.
 
+Its second step (0.5.1) adds two fidelity items (diagnosis F7, F5), neither of which moves a figure:
+- **budget authority for program groups**: a group's chart shows its budget authority (what appropriations provide) beside its outlays, from the discretionary accounts that carry it in the ledger, with those same accounts' outlays where only some members carry it;
+- **how people and the economy might respond**, in a box under the result once anything changes, as labeled ranges never added to the figures: people's response to a static payroll or individual income tax edit, about e × τ/(1 − τ) of the change (τ 28%, CBO's effective marginal tax rate on labor income in 2030, SRC-1151; e the earnings elasticity 0.1-0.3, CBO working paper 2012-12, SRC-6169, or the elasticity of taxable income 0.12-0.40, the stack note's range around the project's working 0.25); the corporate rate in points and the plan's own lines already count it, other taxes are left unsized and say so; and the economy's feedback on the scenario's own debt change, the symmetric half of the pre-registered dynamic layer (`models/bookings/fiscal_dynamic.py`, reading A), which the page reproduces year by year (tested).
+
 ## Files
 
 | File | What it is |

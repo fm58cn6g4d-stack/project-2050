@@ -43,7 +43,7 @@ import build_ledger as BL     # noqa: E402
 
 TEMPLATE = os.path.join(HERE, "scenario-template.html")
 OUT = os.path.join(HERE, "scenario-app.html")
-APP_VERSION = "0.5.0"   # v5: every plan line named, the page reordered, charts that fit the screen and zoom; v4 step 4: the budget by category; step 3: fund-paid lines counted with the fund's rule; step 2: the trust funds (Social Security's reserves and 75-year balance), the payroll and excise offset, interest per edit
+APP_VERSION = "0.5.1"   # v5 step 2: budget authority for groups, the economy's feedback and people's response as labeled ranges; step 1: every plan line named, the page reordered, charts that fit the screen and zoom; v4 step 4: the budget by category; step 3: fund-paid lines counted with the fund's rule; step 2: the trust funds (Social Security's reserves and 75-year balance), the payroll and excise offset, interest per edit
 YB = list(range(2029, 2057))          # the whole-budget years the page shows
 EDIT = list(range(2029, 2037))        # years an edit sets by account; after FY2036 it holds its FY2036 share of GDP
 HIST_SHOWN = 2015                     # the page's charts start here (FY2015-2024 gives the pre-2025 reference)
@@ -406,6 +406,51 @@ def function_groups(accounts):
 PROVISIONS_CSV = os.path.join(ROOT, "models", "data", "budget", "provisions.csv")
 
 
+DYN_PARAMS = os.path.join(ROOT, "models", "bookings", "fiscal_dynamic_params.json")
+DYN_AMEND = os.path.join(ROOT, "models", "bookings", "fiscal_dynamic_amendments.json")
+
+
+def dynamic_feedback():
+    """Version 5 (diagnosis F5): the economy's feedback on debt, the symmetric half of the pre-registered dynamic layer
+    (`models/bookings/fiscal_dynamic.py`, `run`, reading A; `dynamic-preregistration.md`): the rate and output
+    coefficients at their low, central and high ends. The page applies them to the booked plan and to the scenario
+    alike and shows the difference beside the conventional figure, never in it. The plan's own channels are not used:
+    they belong to the booked plan, not to an edit. No amendment touches this half (checked)."""
+    with open(DYN_PARAMS) as f:
+        reg = json.load(f)
+    with open(DYN_AMEND) as f:
+        for a in json.load(f)["amendments"]:
+            if any(k.startswith("symmetric") for k in a.get("set", {})):
+                raise SystemExit("fiscal_dynamic_amendments.json amends the symmetric feedback (%s); the page reads the registration" % a["id"])
+    sym = reg["symmetric"]
+    return {"rate_bp": {e: sym["rate_bp_per_point"][e] for e in ("low", "central", "high")},
+            "crowd_pct": {e: sym["crowd_gdp_pct_per_point"][e] for e in ("low", "central", "high")},
+            "adjust_years": sym["rate_bp_per_point"]["adjust_years"], "adjust_share": sym["crowd_gdp_pct_per_point"]["adjust_share_per_year"],
+            "budget_share": sym["budget_share_of_gdp_change"], "start": 2030, "ref_year": 2029, "registered": reg["registered"]}
+
+
+# Version 5 (diagnosis F5): people's response to a static tax edit, as a labeled range beside the figures, never in them.
+# A tax rise shrinks its base by e x (the rise) / (1 - tau), and every tax on that base loses with it, so the share of the
+# static change that the response takes back is about e x tau / (1 - tau).
+#  * tau: CBO's effective marginal tax rate on labor income, individual income and payroll taxes combined, 28.0% in tax
+#    year 2030 (CBO, supplemental data to The Budget and Economic Outlook: 2026 to 2036, publication 61882, table 2;
+#    SRC-1151, library/intake/2026-11-08/cbo/53724-2026-02-Tax-Parameters.xlsx: 27.996).
+#  * payroll taxes: the earnings elasticity, about 0.1 to 0.3 (CBO working paper 2012-12, SRC-6169), the range the
+#    dynamic layer's registration uses for N-CONTRIB (dynamic-preregistration.md); the midpoint as the central.
+#  * individual income taxes: the elasticity of taxable income, 0.12 to 0.40 (Saez, Slemrod and Giertz 2012), 0.25 the
+#    project's working figure (Diamond and Saez; TOP1_ELASTICITY), as dossiers/foundations/notes/stack-2026-11-16.md,
+#    part 3.1, sets them out. A rise that falls only at the top meets a far larger response (that note: the stack's top
+#    tier yields 60-64% of its statutory change at 0.25, 19-26% at Gruber and Saez's 0.57, EV-CAR-720).
+#  * corporate taxes: a rate-points edit already counts companies' response (CBO's conventional score, option 64);
+#    a percent edit is left unsized and the page points to the rate. Other taxes and the plan's own lines: no range
+#    (the plan's lines are booked on scores that already count the response).
+RESPONSE = {"tau": 0.280, "tau_source": "CBO's effective marginal tax rate on labor income, 2030 (publication 61882, SRC-1151)",
+            "payroll": {"low": 0.1, "central": 0.2, "high": 0.3,
+                        "source": "the earnings elasticity, 0.1 to 0.3 (CBO working paper 2012-12, SRC-6169)"},
+            "individual": {"low": 0.12, "central": 0.25, "high": 0.40,
+                           "source": "the elasticity of taxable income, 0.12 to 0.40, 0.25 the project's working figure (stack note, part 3.1; EV-CAR-720)"}}
+
+
 def provision_titles():
     """{policy id: its title} from the model's provisions (Fable review small fix 2: a plain name beside every ID).
     Every table, not only the bills: the base revenue rows, options and revenue options (G1, HEC, C38 ...) were shown
@@ -709,7 +754,7 @@ def page_data(budget=None, audit_csv=None):
         P4_MEMO, P4_PRICING, P4_PRICING.replace("P4-trims-pricing", "packages-pricing"), RISKS_CSV, RISK_REGISTER, PROVISIONS_CSV,
         os.path.join(ROOT, "models", "data", "inputs", "settlement-paths.csv"), os.path.join(ROOT, "models", "data", "debt-rules-of-thumb.csv"),
         os.path.join(RECEIPTS, "by-source.csv"), os.path.join(RECEIPTS, "tax-expenditures.csv"),
-        os.path.join(ROOT, "models", "data", "budget", "post-february.csv"), RECOVERY_JSON, FUNDS_ECON, FUNDS_PARAMS, SETTLEMENT_JSON]
+        os.path.join(ROOT, "models", "data", "budget", "post-february.csv"), RECOVERY_JSON, FUNDS_ECON, FUNDS_PARAMS, SETTLEMENT_JSON, DYN_PARAMS, DYN_AMEND]
     h = hashlib.sha256()
     for s in srcs:
         with open(s, "rb") as f:
@@ -727,6 +772,8 @@ def page_data(budget=None, audit_csv=None):
         "taxes": tax_data(audit_csv),
         "funds": trust_funds(),
         "categories": budget_categories(pl, totals),
+        "dyn": dynamic_feedback(),
+        "response": RESPONSE,
     }
 
 

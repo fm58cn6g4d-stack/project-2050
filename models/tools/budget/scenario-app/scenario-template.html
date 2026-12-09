@@ -136,6 +136,8 @@ details > summary { cursor: pointer; font-weight: 600; font-size: .9rem; padding
 .funds .note { margin: 0 }
 .basesel { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
 /* v5 (diagnosis N3-N6): the strip, tabs, saved list and fields on a phone; the chart zoom */
+.resp { font-size: .9rem; padding: 10px 12px; border: 1px dashed var(--rule); border-radius: 8px; display: grid; gap: 4px }
+.resp .resp-h { margin: 0; font-weight: 600 } .resp ul { margin: 0; padding-left: 20px; display: grid; gap: 4px } .resp .note { margin: 0 }
 .zoom { display: inline-flex; gap: 6px; align-items: center }
 .zoom input { width: 18px; height: 18px }
 textarea, input[type="text"] { box-sizing: border-box }
@@ -178,7 +180,8 @@ textarea, input[type="text"] { box-sizing: border-box }
       <dt>Needs the full model</dt><dd>A change the page cannot count yet: two plan lines whose payment answers to another booked line (S05, S16) and the health contribution's own tax lines. It stays in your scenario and its export but not in the figures.</dd>
       <dt>Trust funds</dt><dd>Social Security's two funds, paid by the payroll tax. If their reserves run out, the law pays only what comes in.</dd>
       <dt>Interest that follows</dt><dd>A change in borrowing changes the interest paid on the debt, year after year; the change list shows it apart from the change itself.</dd>
-      <dt>Static</dt><dd>A tax change that assumes people and the economy do not respond. Real changes raise or lose somewhat less.</dd>
+      <dt>Static</dt><dd>A tax change that assumes people and the economy do not respond. Real changes raise or lose somewhat less; once you make a change, a box under the result shows how people and the economy might respond, as labeled ranges outside the figures.</dd>
+      <dt>Budget authority</dt><dd>What Congress provides in appropriations each year. Outlays, what is actually spent, can follow it by years. The page edits outlays and shows budget authority beside them.</dd>
       <dt>FY</dt><dd>The federal fiscal year, October to September: FY2030 starts in October 2029.</dd>
     </dl>
   </details>
@@ -196,6 +199,7 @@ textarea, input[type="text"] { box-sizing: border-box }
   </div>
   <div class="kpis" id="kpis"></div>
   <div class="costline" id="costline"></div>
+  <div class="resp" id="resp" hidden></div>
   <div class="funds" id="funds"></div>
   <div>
     <div class="row" style="justify-content:space-between"><div class="legend" id="debtLegend"></div>
@@ -609,6 +613,63 @@ var Core = (function () {
     }
     return res;
   }
+  // v5 (diagnosis F7): a group's budget authority ($M, current law, over meta.years) from its members that carry it (the
+  // ledger keeps it for discretionary accounts), with the same members' current-law outlays to compare; null if none
+  function groupBA(members) {
+    var ba = zeros(YRS.length), out = zeros(YRS.length), n = 0;
+    members.forEach(function (m) { var a = ACC[m[0]]; if (!a || !a[9]) return; n++;
+      var lw = acctLaw(m[0]); for (var i = 0; i < YRS.length; i++) { ba[i] += m[1] * (a[9][i] || 0); out[i] += m[1] * lw[i]; } });
+    return n ? { ba: ba, out: out, n: n } : null;
+  }
+  // v5 (diagnosis F5): the economy's feedback on debt, the symmetric half of the pre-registered dynamic layer
+  // (models/bookings/fiscal_dynamic.py, run(), reading A, no channels): the debt ratio above its FY2029 level raises the
+  // rate on the debt (reached over adjust_years) and lowers output (10% of the distance a year); output moves the budget
+  // by budget_share. Applied to any path T from totals(); the page shows only a scenario's difference from the booked
+  // plan's own dynamic path, beside the conventional figure and never in it.
+  function feedback(T, end) {
+    var P = D.dyn; if (!P) return null;
+    var beta = P.rate_bp[end] / 10000, c = P.crowd_pct[end] / 100, tau = P.budget_share, iR = BY.indexOf(P.ref_year);
+    var dref = 100 * T.debt_public[iR] / T.gdp[iR], prev = dref, E = 0, dr = 0, crowd = 0, out = [];
+    for (var i = 0; i < BY.length; i++) {
+      if (BY[i] < P.start) { out.push(100 * T.debt_public[i] / T.gdp[i]); continue; }
+      dr += (beta * (prev - dref) - dr) / P.adjust_years;
+      crowd += P.adjust_share * (-c * (prev - dref) - crowd);
+      var extra = dr * (T.debt_public[i - 1] + E) + D.meta.rate[i] * E;
+      E += extra - tau * crowd * T.gdp[i];
+      prev = 100 * (T.debt_public[i] + E) / (T.gdp[i] * (1 + crowd)); out.push(prev);
+    }
+    return out;
+  }
+  // FY2056 debt's change from the booked plan, conventional and with the feedback at each end (points of GDP)
+  function feedbackRange(T) {
+    var n = BY.length - 1, B = totals([], []), conv = pct(T, "debt_public", 2056) - pct(B, "debt_public", 2056), out = { conv: conv };
+    ["low", "central", "high"].forEach(function (e) { var a = feedback(T, e), b = feedback(B, e); out[e] = a ? a[n] - b[n] : null; });
+    return out;
+  }
+  // v5 (diagnosis F5): people's response to a static tax edit (D.response; the builder gives each figure's source): the
+  // share of the static change it would take back, about e x tau / (1 - tau), at the low, central and high elasticity
+  function response(r) {
+    var R = D.response; if (!R || !isTax(r.kind)) return null;
+    if (r.kind === "plantax") return { kind: "included", why: "the plan's own tax lines are booked on scores that already count it" };
+    var l = TAXL[r.id]; if (!l) return null;
+    if (l.id === "corp") return r.rule && r.rule.type === "ratepts" ? { kind: "included", why: "CBO's conventional score of a rate point already counts how companies respond" } :
+      { kind: "unsized", why: "for corporate taxes, \u201cChange the rate by points\u201d counts companies' response as CBO scores it; a percent change of receipts is left static" };
+    var e = l.cat === "rev_payroll" ? R.payroll : l.cat === "rev_individual" ? R.individual : null;
+    if (!e) return { kind: "unsized", why: "no response range is sourced for this tax yet; the figure is static" };
+    var k = R.tau / (1 - R.tau), out = { kind: "range", source: e.source };
+    ["low", "central", "high"].forEach(function (x) { out[x] = e[x] * k; });
+    return out;
+  }
+  // FY2056 debt, in points, that people's response to the scenario's tax edits would add back (+ when the edits raise taxes)
+  function peopleRange(records) {
+    var out = { low: 0, central: 0, high: 0, any: false }, B = pct(totals([], []), "debt_public", 2056);
+    records.forEach(function (r) {
+      if (locked(r)) return; var q = response(r); if (!q || q.kind !== "range") return; out.any = true;
+      var d = pct(totals([r], []), "debt_public", 2056) - B;
+      ["low", "central", "high"].forEach(function (x) { out[x] -= q[x] * d; });
+    });
+    return out;
+  }
   // The accounts the national health plan replaces (Medicare, Medicaid, CHIP, ACA premium credits). The plan is booked
   // net of that money, so these accounts show current law after people move; a cut to them would count a saving twice.
   function lineAccounts(kind, id) {
@@ -809,7 +870,7 @@ var Core = (function () {
     }
     return { law: L, booked: K, scen: S, gdp: B.gdp };
   }
-  return { init: init, byCategory: byCategory, CATS: CATS, fundResponse: fundResponse, FUND_NAME: FUND_NAME, socialSecurity: socialSecurity, ssDelta: ssDelta, caseLines: caseLines, taxTarget: taxTarget, taxLaw: taxLaw, ptxBase: ptxBase, isTax: isTax, KIND: KIND,
+  return { init: init, groupBA: groupBA, feedback: feedback, feedbackRange: feedbackRange, response: response, peopleRange: peopleRange, byCategory: byCategory, CATS: CATS, fundResponse: fundResponse, FUND_NAME: FUND_NAME, socialSecurity: socialSecurity, ssDelta: ssDelta, caseLines: caseLines, taxTarget: taxTarget, taxLaw: taxLaw, ptxBase: ptxBase, isTax: isTax, KIND: KIND,
            tax: function (k) { return TAXL[k]; }, ptx: function (k) { return PTX[k]; }, taxYears: function () { return TY; }, gdpM: gdpM, exportJSON: exportJSON, caseOn: caseOn, locked: locked, defaultMode: defaultMode, recordRev: recordRev, pkgParts: pkgParts, pkgTrim: pkgTrim, reform: reform, recomputed: recomputed, recomputeKey: recomputeKey, flags: flags, acctBase: acctBase, acctLaw: acctLaw, groupBase: groupBase, planBase: planBase, target: target,
            makeRecord: makeRecord, accountDelta: accountDelta, groupDelta: groupDelta, planDelta: planDelta,
            recordTotal: recordTotal, fullDelta: fullDelta, totals: totals, pct: pct, law: law, gdpM: gdpM,
@@ -928,7 +989,7 @@ if (typeof module !== "undefined") module.exports = Core;
     c.textContent = "Cost to the goals: " + (Math.abs(cost) < 0.05 ? "no change" : sgn(cost) + " points") + " of FY2056 debt against the booked plan. " +
       (gap < 0 ? "It ends at " + f1(d56) + "% of GDP in FY2056, " + f1(-gap) + " points under the goal of under 100% on this page's arithmetic; not yet recomputed" + (S.recomputed ? " in this form: see the recompute below." : ".") :
        "It ends at " + f1(d56) + "% of GDP, " + f1(gap) + " points above the goal of under 100% (" + (d56 <= M.milestone_fy2056 ? "under" : "above") + " the 110% milestone).");
-    renderFunds(); renderCats();
+    renderFunds(); renderCats(); renderResponse(T);
     var sc = { name: "This scenario", c: "--scen", w: 2.5, dot: true };
     legend($("debtLegend"), [{ name: "Current law", c: "--law", dash: true }, { name: "Booked plan", c: "--booked" }, sc, { name: "Goal: under 100% by FY2056", c: "--goal", dash: true }]);
     var dser = [{ name: "Current law", ys: BY.map(function (y) { return Core.pct(LAW, "debt_public", y); }), c: "--law", dash: true },
@@ -952,6 +1013,34 @@ if (typeof module !== "undefined") module.exports = Core;
     });
     $("totNote").textContent = (narrow() ? "On a narrow screen the table shows three years; a wider screen shows eight. " : "") + "The booked plan is " + f1(b56) + "% of GDP in FY2056 (" + "models/data/whole-federal-budget.csv). Your edits and what-ifs change it with the engine's interest rule; the full recompute (\u201cFor Claude: the full recompute\u201d, under the saved scenarios) moves deficits and debt through the budget model itself. This page also redoes Social Security's trust funds (the box above); the recompute does not yet, and the settlement's responses and economic feedback stay as booked in both. Payroll, excise and customs changes count net of the income-tax offset. After FY2036 an edited line holds its FY2036 share of GDP. The deficit is the whole budget's; a general-fund margin is a separate measure and is never shown here as a surplus.";
     return T;
+  }
+
+  // ---------------------------------------------------------------- v5 (diagnosis F5): how people and the economy respond
+  function renderResponse(T) {
+    var box = $("resp"), fb = Core.feedbackRange(T), pr = Core.peopleRange(S.records); box.textContent = "";
+    if (Math.abs(fb.conv) < 0.05) { box.hidden = true; return; }
+    box.hidden = false;
+    var rng = function (o) { var a = Math.min(o.low, o.high), b = Math.max(o.low, o.high); return sgn(a) + " to " + sgn(b) + " points (central " + sgn(o.central) + ")"; };
+    var econ = { low: fb.low - fb.conv, central: fb.central - fb.conv, high: fb.high - fb.conv };
+    box.appendChild(el("p", { class: "resp-h" }, "How people and the economy might respond: labeled ranges, never added to the figures above"));
+    var ul = el("ul"); box.appendChild(ul);
+    ul.appendChild(el("li", null, "Your changes move FY2056 debt " + sgn(fb.conv) + " points as counted (static: people and the economy hold still)."));
+    if (pr.any) ul.appendChild(el("li", null, "People's response to your tax changes: " + rng(pr) + " of FY2056 debt. " +
+      (pr.central > 0 ? "A tax rise shrinks what it taxes a little: people work, report or pay themselves somewhat less, so it raises less than the static figure." : "A tax cut grows what it taxes a little, so it loses less than the static figure.")));
+    var why = S.records.map(function (r) { var q = Core.response(r); return q && q.kind !== "range" ? r.label + ": " + q.why : null; }).filter(Boolean);
+    if (why.length) ul.appendChild(el("li", null, "Not sized here: " + why.join("; ") + "."));
+    ul.appendChild(el("li", null, "The economy's feedback: " + rng(econ) + " of FY2056 debt. " + (fb.conv < 0 ? "Lower debt brings lower interest rates and more private investment, so debt falls further, and the effect compounds over the years." : "Higher debt brings higher interest rates and less private investment, so debt rises further, and the effect compounds over the years.") +
+      ""));
+    if (pr.any) { var tot = { low: pr.low + econ.low, central: pr.central + econ.central, high: pr.high + econ.high };
+      ul.appendChild(el("li", null, "Both together, central: about " + sgn(fb.conv + tot.central) + " points instead of " + sgn(fb.conv) + ".")); }
+    var how = el("details"); how.appendChild(el("summary", null, "How these are sized")); box.appendChild(how);
+    if (pr.any) how.appendChild(el("p", { class: "note" }, "People's response: a tax rise shrinks its base by about e \u00d7 the rise \u00f7 (100% \u2212 the tax rate), and every tax on that base loses with it, so the response takes back about e \u00d7 " +
+      Math.round(100 * D.response.tau) + "% \u00f7 " + Math.round(100 * (1 - D.response.tau)) + "% of each change. " + Math.round(100 * D.response.tau) + "% is " + D.response.tau_source + "; e is " +
+      S.records.filter(function (r) { var q = Core.response(r); return q && q.kind === "range"; }).map(function (r) { return Core.response(r).source; }).filter(function (x, i, a) { return a.indexOf(x) === i; }).join("; or ") +
+      ". A rise that falls only on the highest incomes meets a far larger response (the project's stack note: the top tier yields 60-64% of its statutory change at the working elasticity). The trust funds above use the static figures."));
+    how.appendChild(el("p", { class: "note" }, "The economy's feedback: the symmetric half of the project's pre-registered dynamic layer (registered " + D.dyn.registered + "; models/bookings/fiscal_dynamic.py, reading A): each point of debt above its FY2029 level raises the rate on the debt by " +
+      D.dyn.rate_bp.low + "-" + D.dyn.rate_bp.high + " basis points (reached over about " + D.dyn.adjust_years + " years) and lowers output by " + D.dyn.crowd_pct.low + "-" + D.dyn.crowd_pct.high + "% of GDP over time. It is applied to the booked plan and to this scenario alike, and the range is the difference."));
+    box.appendChild(el("p", { class: "note" }, "Shown to give a sense of size, as CBO and JCT show dynamic estimates beside their conventional scores. Nothing here is booked or counted toward a goal (the dynamic layer's hard rule)."));
   }
 
   // ---------------------------------------------------------------- v4 (diagnosis F3): the budget by category
@@ -1180,12 +1269,26 @@ if (typeof module !== "undefined") module.exports = Core;
     var ser = [], li = [];
     if (law) { ser.push({ ys: conv(law), c: "--law", dash: true }); li.push({ name: "Current law (recorded to FY" + M.hist_last + ", CBO after)", c: "--law", dash: true }); }
     if (kind === "account" && Core.acc(id)[9]) { ser.push({ ys: conv(Core.acc(id)[9]), c: "--warn", dash: true }); li.push({ name: "Budget authority (current law)", c: "--warn", dash: true }); }
+    // v5 (diagnosis F7): a group's budget authority, from its discretionary accounts that carry it in the ledger
+    var gba = null, gout = null, gbaN = 0;
+    if (kind === "group") {
+      var gq = Core.groupBA(members); if (gq) { gba = gq.ba; gout = gq.out; gbaN = gq.n; }
+      if (gba) {
+        ser.push({ ys: conv(gba), c: "--warn", dash: true }); li.push({ name: "Budget authority (current law" + (gbaN < members.length ? ", " + gbaN + " of its " + members.length + " accounts" : "") + ")", c: "--warn", dash: true });
+        if (gbaN < members.length) { ser.push({ ys: conv(gout), c: "--cmp2", dash: true }); li.push({ name: "Outlays of the same " + gbaN + " accounts (current law)", c: "--cmp2", dash: true }); }
+      }
+    }
     ser.push({ ys: conv(base), c: "--booked" }); li.push({ name: kind === "plan" ? "Booked change" : "Booked plan", c: "--booked" });
     ser.push({ ys: conv(scen), c: "--scen", w: 2.5, dot: true }); li.push({ name: "This scenario", c: "--scen" });
     legend(lg, li);
     var fmtU = S.lunit === "gdp" ? function (v) { return (Math.abs(v) >= 1 ? v.toFixed(1) : v.toFixed(2)) + "%"; } : function (v) { return "$" + (Math.abs(v) >= 100 ? v.toFixed(0) : v.toFixed(1)) + "B"; };
     var marks = kind === "plan" ? [] : [2019, 2024].map(function (y) { return { y: cv(base[YRS.indexOf(y)], y), c: "--muted", label: "FY" + y + " level" }; });
     lineChart(svg, { xs: xs, series: ser, shadeTo: shade, zero: true, marks: marks, fmt: fmtU });
+    if (gba) { var i26 = YRS.indexOf(2026), i36b = YRS.indexOf(2036);
+      box.appendChild(el("p", { class: "note" }, "Budget authority is what Congress provides each year in appropriations; outlays are what is spent, which can lag it by years (construction, grants, weapons). " +
+        (gbaN < members.length ? gbaN + " of this group's " + members.length + " accounts are discretionary with budget authority in the ledger; the others (mandatory spending, set by law, and accounts without it) are left out of that line, and the teal line shows the same " + gbaN + " accounts' outlays to compare. " : "") +
+        "FY2026: budget authority " + money(gba[i26]) + ", outlays " + money(gout[i26]) + "; FY2036: " + money(gba[i36b]) + " and " + money(gout[i36b]) + ". Edits change outlays; budget authority is shown for reference at current law, from the account ledger."));
+    }
     if (kind === "account" && Core.acc(id)[9]) box.appendChild(el("p", { class: "note" }, "Budget authority is what Congress provides each year; outlays are what is spent, which can lag it by years (construction, grants). Edits change outlays; budget authority is shown for reference at current law."));
     if (shade) box.appendChild(el("p", { class: "note" }, "Shaded: recorded years (OMB, FY2015-" + M.hist_last + "), so the level before 2025 is beside today's. Accounts end at FY2036; after that an edit holds its FY2036 share of GDP in the totals (labeled assumption, DEC-2026-12-01-24)."));
     // the rule form
