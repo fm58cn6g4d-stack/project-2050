@@ -2,7 +2,7 @@
 
 Role: the live status of the plan (`charter/PLAN.md`, section 6): who is working, what is in motion, where each dossier stands, what comes next, known gaps and open questions for Espen. Only the lead edits it, folding in the "For the board" notes from workers' PRs (`DEC-2026-11-12-03`). Status: current. It holds no history: finished work is in Git and the PRs, decisions are in `charter/decisions.md`, and rules are in `charter/STANDARDS.md`.
 
-Updated December 9, 2026, about 15:45 UTC, by the Claude lead `session_01UQzgBshiSAzZZfvtH3WeaC`. The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
+Updated December 9, 2026, about 19:30 UTC, by the Claude lead `session_01UQzgBshiSAzZZfvtH3WeaC`. The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
 
 ## Standing sessions
 
@@ -12,7 +12,7 @@ Updated December 9, 2026, about 15:45 UTC, by the Claude lead `session_01UQzgBsh
 | Reviewer | `session_01UQzgBwsWQ5JYhVbkEkgPBT` | Project 2050: reviewer | December 9, about 09:30 UTC; task `trig_01Cv1SsBqBHM2GB14WkBxvCa` (minute 32, every three hours) |
 | Strategy | none live (`session_01UQzgBuA3EdnR7Dx4kUq1un` is archived) | | |
 
-### Lead picture: December 9, about 15:45 UTC
+### Lead picture: December 9, about 19:30 UTC
 
 **Whole budget, as booked on main (after #658):** FY2056 debt held by the public **96.64% of GDP**, FY2040 110.38%, FY2050 101.71%. The goal, under 100% (`DEC-2026-12-03-01`), passes with 3.4 points of room; the 95% aim (`DEC-2026-12-05-11`) is missed by 1.6 points. B3 is 7.0% on the FY2030-39 average and 10.5% at most in any year (`DEC-2026-12-08-02`, `-05`); A2 81.7%; F2 passes (thinnest +$181); Social Security's 75-year test passes (+0.24% of payroll, #654). The checkpoints are 110.377% (FY2040) and 101.710% (FY2050) (`DEC-2026-12-08-06`), and G20 B's path follows the booked line down to 96.64% in FY2056 (`DEC-2026-12-08-04`).
 
@@ -22,20 +22,21 @@ Updated December 9, 2026, about 15:45 UTC, by the Claude lead `session_01UQzgBsh
 
 **December 9, after stage 2.** #660 (the speed-up, `DEC-2026-12-09-03`) merged at 12:08 UTC: the full checks take about 2 minutes instead of 7, with no output changed. Stage H resumed: #661 (H10, the site built from H8's content and H9's direction C: the day through three families, the toolkit page, the evidence page, 24 original pictures, every figure read from model outputs, the October edition retired) merged at about 12:35; #662 (two wording fixes) at 12:44; #663 (the plain "state of the plan" brief, `public/site/plan.html`, built from model outputs, closes RF-048) and #664 (the day page's surtax and "largest" fixes) after. Nothing is published; private review copies are under "Espen's pages".
 
+**December 9, afternoon.** #665 (board) merged. #666, the outcomes refresh (`dossiers/foundations/notes/outcomes-refresh-2026-12.md`): no target missed on its central figure; uninsured, renters and care jobs at risk; child poverty in 2035 can't be scored yet (WS-137); 11 questions for Espen on https://claude.ai/artifact/4Cndx4xoqg3kscM5hu3AFK. #667 reframed the public money scene and brief per Espen (`DEC-2026-12-09-04`). R24.5 (#668: the baseline's FY2010-2036 outlay categories from the account ledger behind a zero-difference gate, MOD-budget 0.27.0) and R24.6 (#669: receipts by source, the tax-expenditure layer beside the totals, item 7's tax candidates; #670: scenario app v3 edits receipts by tax source) merged; no booked figure moved. The scenario app was republished (version 12).
+
 **Next, in order:**
-1. This board PR.
-2. Espen reviews the site and the brief (six questions below, 0m); H11's tier-3 PR follows: the reviewer's milestone review, the publishing workflow, `CONTRIBUTING.md`, and wiring `build_site.py --report`, `test_site.py`, `build_day.py --report`, `test_day.py`, `build_brief.py --report` and `test_brief.py` into `run-all.sh`/`run-checks.sh` (none are wired yet), dropping the two retired story lines.
-3. The outcomes refresh, while H11 waits on Espen.
+1. This PR.
+2. Espen's answers to the outcomes sheet (11 questions), then a tier-3 PR recording them and the `charter/outcomes.md` changes.
+3. The scenario app's next improvements (`DEC-2026-12-09-07`): a worker diagnoses and builds, as capacity allows.
+4. H11 (release) after Espen's review of the site and brief; then stage I.
 
-**Active sessions (cap 4 at once through December 13, `DEC-2026-12-07-04`):**
-- Reviewer `session_01UQzgBwsWQ5JYhVbkEkgPBT` (about 226,000 tokens at 15:30 UTC).
-- Done, nothing open; Espen may archive: the H10 worker `session_01UQzgBuAfSjbTbktgN4ZYv7` (#661, #662); the brief worker `session_01UQzgBtYVq8S9ZZxGWnQ6Gu` (#663, #664); the speed-up worker `session_01UQzgBsZWa4ZEeo2DKmrFv9` (#660); the former reviewer `session_01UQzgBxMAogj6KWADAb1GRs`; and those listed in this file's December 9, 03:30 version.
+**Active sessions (cap 4 at once through December 13, `DEC-2026-12-07-04`):** the reviewer `session_01UQzgBwsWQ5JYhVbkEkgPBT` (about 375,000 tokens at 18:30 UTC). No workers. Every finished Project 2050 session was archived December 9 at Espen's request, except "Project 2050: queued bookings (Dec 1-2 decisions)", which Espen asked to leave.
 
-**Merge line:** this board PR.
+**Merge line:** this PR.
 
 **Scheduled:** the lead's safety net (one-shot, re-armed every three hours); the reviewer's task `trig_01Cv1SsBqBHM2GB14WkBxvCa`. Disabled, not deleted: the former reviewers' `trig_01EVwmErxjdoEciDcUyogBNx`, `trig_01WgbahuYMpDyErBZ35M4NGo` and `trig_014AEiNW13ypTaRfYyVMFy5q`, and the former lead's `trig_01KBipAneq1ZPMHEQpGwsToL`.
 
-**Waiting on Espen:** the label on this board PR; the review of the site and the brief (0m).
+**Waiting on Espen:** the label on this PR; the outcomes sheet.
 
 **Owed (each with its owner):**
 - Stale text the #658 review found (the next PR that touches each file): `dossiers/foundations/democratic-renewal/6-cost.md` lines 8, 38, 199-213 and 233 (pre-trim CAP-7/7S sizes); `dossiers/immigration/6-cost.md` lines 165, 173 and 197 (86.1/16.9); the close memo's line 145, which credits the 75-year transfer to #655 instead of #654.
@@ -47,6 +48,8 @@ Updated December 9, 2026, about 15:45 UTC, by the Claude lead `session_01UQzgBsh
   - G20 B's path after FY2056 has no target;
   - RF-070/071, RF-072, RF-094 and RF-100.
 - Stale lines found in stage H's reread (owners at their next PR): `dossiers/immigration/6-cost.md` line 44; `care/4bcd-specification.md` FAM-2.02 and `care/4-specification.md` HLT-7.17; `clean-power/4-specification.md` REV-C1A.01; `democratic-renewal/7-validation.md` and its `6-cost.md` line 214; `care/6bcd-cost.md` part 3; fair financing's `2-settlement.md` surtax timing (FY2037 with the third point, P4; the day page then gives the rate again); `agenda/agenda.csv` lists fair financing's adopted revenue items at L1, behind the settlement's G memos.
+- From R24.5/R24.6 (#668-#670): route payroll-tax edits and the app's "needs the full model" lines through the trust funds; read the health contribution's locks from `settlement.json`; the zero-difference gate sums by category, so equal and opposite moves within one category pass unseen. Item 7's C9 (199A below $450K) is at most $49.6B in FY2040 and not recommended.
+- The stage 2 close memo's line 142 gives FY2036's B3 as 9.2%, where memo b10 has 9.3% (the static sizing); check against the booked run and fix one or the other.
 - Optional: a one-pass rewrite of the booking checks' shared sums (`take_home_vat.build`, `health_cost_review.unified_package`) could bring the full checks to about 1 minute (#660's author).
 - Every priced row maps to the account record (`DEC-2026-12-06-17`): every booking.
 - The F2 escalation gap (RF-543): the lead reports F2 changes to Espen by hand until `goal_cost.py` exports each crossing.
@@ -218,6 +221,6 @@ Moved here from older board notes so they are not lost; each is also acted on in
 
 0l. Answered: the route back to the stages is confirmed (`DEC-2026-12-05-26`), with R24 as its step 2.
 
-0m. **Stage H review (not blocking; before H11):** on the site (#661): (1) are the original flat pictures good enough for a first public edition, or redraw final art; (2) confirm direction C (`DEC-2026-11-25-34`) or say what to change; (3) is the money scene's plain framing (deficit, 95% aim missed) right. On the brief (#663), each recommended "keep": (4) state the 1.6-point miss on the 95% aim up front; (5) say each of the seven unbacked risks alone would push FY2056 debt above the goal (largest +32.3 points); (6) show the top fifth's loss (about −$71,800 a household a year) beside the gains.
+0m. Answered: stage H's site questions (`DEC-2026-12-09-04`, `-05`).
 
 Optional: HUD's *2025 Annual Homelessness Assessment Report*, Part 1 (May 2026), would raise housing's 2025 homelessness figures from grade C to A.
