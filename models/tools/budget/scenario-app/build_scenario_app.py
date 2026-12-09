@@ -43,7 +43,7 @@ import build_ledger as BL     # noqa: E402
 
 TEMPLATE = os.path.join(HERE, "scenario-template.html")
 OUT = os.path.join(HERE, "scenario-app.html")
-APP_VERSION = "0.4.2"   # v4 step 3: fund-paid lines counted with the fund's rule; step 2: the trust funds (Social Security's reserves and 75-year balance), the payroll and excise offset, interest per edit
+APP_VERSION = "0.4.3"   # v4 step 4: the budget by category; step 3: fund-paid lines counted with the fund's rule; step 2: the trust funds (Social Security's reserves and 75-year balance), the payroll and excise offset, interest per edit
 YB = list(range(2029, 2057))          # the whole-budget years the page shows
 EDIT = list(range(2029, 2037))        # years an edit sets by account; after FY2036 it holds its FY2036 share of GDP
 HIST_SHOWN = 2015                     # the page's charts start here (FY2015-2024 gives the pre-2025 reference)
@@ -521,6 +521,32 @@ TAX_OFFSET_LINES = ("pay_ss", "pay_medicare", "pay_ui", "pay_railroad", "customs
                     "exc_alcohol", "exc_tobacco", "exc_buybacks", "exc_other")
 
 
+def budget_categories(pl, totals):
+    """Version 4 (diagnosis F3): the budget by the categories CBO and OMB report, over the budget years ($B).
+    Outlays under current law: mandatory (Social Security, Medicare net of premiums, other health, other mandatory) and
+    discretionary (defense, nondefense), from CBO's projections in `fiscal-baseline.csv` (they add up exactly to the
+    whole-budget report's current-law primary spending). The plan's change in outlays by mandatory and discretionary,
+    from its lines' accounts; what is not yet placed on an account (unallocated parts and booked rows outside the
+    lines) is its own row, never guessed. Receipts by category are `tax_data()["cats"]`."""
+    with open(os.path.join(ROOT, "models", "data", "fiscal-baseline.csv"), newline="") as f:
+        fb = {int(r["year"]): r for r in csv.DictReader(f)}
+    v = lambda y, k: float(fb[y][k] or 0)
+    law = {k: [round(v(y, c), 3) for y in YB] for k, c in (("ss", "out_social_security"), ("medicare", "out_medicare_net"),
+           ("health", "out_health_other"), ("other_mand", "out_other_mandatory"), ("defense", "out_disc_defense"), ("nondefense", "out_disc_nondefense"))}
+    for i, y in enumerate(YB):
+        s_ = sum(law[k][i] for k in law)
+        if abs(s_ - totals["current_law"]["primary_spending"][i]) > 0.5:
+            raise SystemExit("fiscal-baseline.csv: FY%d categories %.1f do not add up to current-law primary spending %.1f" % (y, s_, totals["current_law"]["primary_spending"][i]))
+    m, d = [0.0] * len(YB), [0.0] * len(YB)
+    for p in pl:
+        for k, vals in p["parts"]:
+            tgt = m if k.endswith(":mandatory") and not k.startswith("UNALLOC:") else d if k.endswith(":discretionary") else None
+            if tgt is not None:
+                for i, x in enumerate(vals):
+                    tgt[i] += x / 1000
+    return {"law": law, "plan_mand": [round(x, 3) for x in m], "plan_disc": [round(x, 3) for x in d]}
+
+
 def trust_funds():
     """The booked plan's Social Security trust funds by calendar year, 2026-2100, and what the page needs to redo the
     funds model's arithmetic (engine/funds-model.py run_ss): income and cost rates (% of taxable payroll), reserves ($B),
@@ -698,6 +724,7 @@ def page_data(budget=None, audit_csv=None):
         "outcomes": ex["outcomes"], "replaced": replaced, "locked_accounts": locked_accounts, "fund_accounts": fund_accounts, "p4": p4_data(),
         "taxes": tax_data(audit_csv),
         "funds": trust_funds(),
+        "categories": budget_categories(pl, totals),
     }
 
 

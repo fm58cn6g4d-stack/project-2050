@@ -25,6 +25,8 @@ Its second step (0.4.1) adds the trust funds and the offset (diagnosis F1, F6, U
 
 Its third step (0.4.2) counts the fund-paid lines (diagnosis F2). The thirteen plan lines a dedicated fund pays for (the health fund's HLT lines and S19; the education fund's EDU-1, EDU-3 and FAM-2), and account or group edits reaching their proposed accounts, are no longer "needs the full model". By default they count in full, because Espen holds both funds' rates (`DEC-2026-12-06-03`: the health contribution on its booked path; `DEC-2026-12-06-04`: the education fund at 1.65 points), so a trim lowers debt in full. As a labeled alternative the reader can let the fund's rule answer, as package P4's memo nets its trims (`p4_data()["net"]`): from the rule's first year the fund's rate answers its share in receipts (29.6% for the health fund from FY2040, G27 A; 61.25% for the education fund from FY2036), carried in the reform as its own revenue row (`kind:id:fund`). S05 and S16, whose payment answers to another booked line, and the health contribution's own tax lines stay locked.
 
+Its fourth step (0.4.3) shows the budget by category (diagnosis F3), in a fold under the whole-budget table: mandatory, discretionary and net interest outlays, and receipts by CBO's five categories, for current law (CBO's categories in `fiscal-baseline.csv`), the booked plan (its lines placed by the accounts and tax lines they reach) and the scenario, for a chosen year. What is not yet placed on an account or a tax line has its own row, so each column adds up exactly to the whole budget (tested).
+
 ## Files
 
 | File | What it is |
