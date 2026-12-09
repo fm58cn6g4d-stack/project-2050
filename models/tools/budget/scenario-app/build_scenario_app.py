@@ -463,21 +463,24 @@ TAX_TRUST = ("pay_ss", "pay_medicare", "pay_railroad")
 # Version 4 (diagnosis U2): the lines with one main statutory rate can be changed "by points of the rate". `share` is the
 # fraction of the line's current-law receipts one point of the rate brings in; `cbo` calibrates it to a published score
 # in its own year (CBO's FY2034 value, $B), otherwise receipts move in proportion to the rate.
-CBO_CORP_POINT_FY2034 = 15.7   # CBO, Options for Reducing the Deficit 2025-2034, option 64 (budget-options/60956)
+# CBO, Options for Reducing the Deficit 2025-2034, option 64 (https://www.cbo.gov/budget-options/60956): $136B over
+# 2025-34, $15.7B in FY2034, as the repository already records it (dossiers/foundations/fair-financing/notes/
+# outside-proposals.md, the "CBO opt 64" row, read from the fetched source per fy2029-receipt-timing.md line 71)
+CBO_CORP_POINT_FY2034 = 15.7
 TAX_RATES = {
     "corp": {"rate": 21.0, "plan_rate": 28.0, "cbo": CBO_CORP_POINT_FY2034, "basis":
              "the 21% corporate rate. CBO scores a 1-point rise at $15.7B in FY2034 (Options for Reducing the Deficit 2025-2034, "
              "option 64); that is a conventional score, so it already counts how companies respond. The page uses the same share "
              "of the line's receipts every year. The plan's own line G1 already takes the rate to 28% (under \u201cThe plan's taxes\u201d), "
-             "so a change here is on top of 28%"},
+             "so a change here is on top of 28%; a point measured at 21% and applied above 28% is an approximation, so the result is about"},
     "pay_ss": {"rate": 12.4, "basis":
                "the 12.4% Social Security tax (6.2% each from workers and employers) on earnings up to the taxable maximum. Receipts "
                "move in proportion to the rate (static). CBO and JCT count about a quarter of a payroll-tax rise as coming back in "
-               "lower income taxes; the page does not take that off"},
+               "lower income taxes; the page counts receipts net of that offset, and the trust fund keeps the gross"},
     "pay_medicare": {"rate": 2.9, "basis":
                      "the 2.9% Medicare tax (1.45% each from workers and employers) on all earnings. Receipts move in proportion to "
                      "the rate (static); the line also holds the 0.9% additional tax on high earners. CBO and JCT count about a quarter "
-                     "of a payroll-tax rise as coming back in lower income taxes; the page does not take that off"},
+                     "of a payroll-tax rise as coming back in lower income taxes; the page counts receipts net of that offset, and the trust fund keeps the gross"},
 }
 
 
