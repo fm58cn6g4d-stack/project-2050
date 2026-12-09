@@ -10,7 +10,7 @@ const http = require('http'), fs = require('fs'), path = require('path'), crypto
 const { chromium } = require('playwright');
 
 const SITE = path.resolve(__dirname, '../../../../public/site');
-const PAGES = ['index.html', 'toolkit.html', 'claims.html'];
+const PAGES = ['index.html', 'plan.html', 'toolkit.html', 'claims.html'];
 const WIDTHS = [320, 390, 768, 1024, 1440];
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml',
   '.woff2': 'font/woff2', '.json': 'application/json', '.png': 'image/png', '.txt': 'text/plain' };
@@ -66,6 +66,15 @@ async function layout(browser, base) {
       const small = await p.evaluate(() => [...document.querySelectorAll('.chip, .button, .strip a')]
         .filter(a => a.offsetParent && a.getBoundingClientRect().height < 44).length);
       if (small) fail(where, `${small} touch targets under 44px tall`);
+    }
+    if (page === 'plan.html') {
+      const small = await p.evaluate(() => [...document.querySelectorAll('.toc a, .data summary')]
+        .filter(a => a.offsetParent && a.getBoundingClientRect().height < 44).length);
+      if (small) fail(where, `${small} touch targets under 44px tall`);
+      const chart = await p.evaluate(() => { const s = document.querySelector('svg.chart'); const r = s.getBoundingClientRect();
+        return { w: r.width, label: !!s.getAttribute('aria-labelledby'), rows: document.querySelectorAll('.data tbody tr').length }; });
+      if (!chart.label || chart.rows < 20) fail(where, 'the debt chart lacks its label or its table view');
+      if (chart.w > (await p.evaluate(() => window.innerWidth))) fail(where, 'the debt chart is wider than the screen');
     }
     // Links: every same-page and cross-page fragment points at an element that exists.
     const links = await p.evaluate(() => [...document.querySelectorAll('a[href]')].map(a => a.getAttribute('href')));
@@ -127,6 +136,36 @@ async function noScript(browser, base) {
   }
 }
 
+async function brief(browser, base) {
+  // The brief: the skip link and the contents are reached by keyboard, and it reads in full without JavaScript.
+  let { p, ctx, where } = await open(browser, base, 'plan.html', { width: 1440, reduced: true });
+  await p.keyboard.press('Tab');
+  if ((await p.evaluate(() => document.activeElement.className)) !== 'skip') fail(where + ' keyboard', 'the first Tab does not reach the skip link');
+  let reached = false;
+  for (let i = 0; i < 20 && !reached; i++) {
+    await p.keyboard.press('Tab');
+    reached = await p.evaluate(() => document.activeElement.getAttribute('href') === '#open');
+  }
+  if (!reached) fail(where + ' keyboard', 'Tab never reaches the contents link to the open questions');
+  else {
+    await p.keyboard.press('Enter');
+    const y = await p.evaluate(() => document.getElementById('open').getBoundingClientRect().top);
+    if (Math.abs(y) > 12) fail(where + ' keyboard', 'Enter on a contents link does not jump to its section');
+  }
+  await p.focus('.data summary');
+  await p.keyboard.press('Enter');
+  if (!(await p.evaluate(() => document.querySelector('.data').open))) fail(where + ' keyboard', 'Enter does not open the chart\'s table');
+  await ctx.close();
+  ({ p, ctx, where } = await open(browser, base, 'plan.html', { width: 390, js: false }));
+  const n = await p.evaluate(() => ['promises', 'households', 'budget', 'open'].filter(id => document.getElementById(id) && document.getElementById(id).offsetParent).length);
+  if (n !== 4) fail(where, `${n} of 4 sections visible without JavaScript`);
+  await ctx.close();
+  ({ p, ctx, where } = await open(browser, base, 'plan.html', { dark: true }));
+  const stroke = await p.evaluate(() => getComputedStyle(document.querySelector('.chart .plan')).stroke);
+  if (stroke !== 'rgb(255, 248, 230)') fail(where, 'the plan line is not light on the dark background: ' + stroke);
+  await ctx.close();
+}
+
 async function motionAndDark(browser, base) {
   let { p, ctx, where } = await open(browser, base, 'index.html', { reduced: true });
   const sb = await p.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior);
@@ -157,6 +196,11 @@ async function shots(browser, base) {
   await shot('mobile', 'index.html', { width: 390, height: 844, hash: '#maya-sam-childcare' }, to('#maya-sam-childcare'));
   await shot('money', 'index.html', { width: 1440, height: 1100 }, to('#scene-money'));
   await shot('dark', 'index.html', { width: 1440, height: 900, dark: true, hash: '#jordan-clinic' }, to('#jordan-clinic'));
+  await shot('plan', 'plan.html', { width: 1440, height: 1100 });
+  await shot('plan-open', 'plan.html', { width: 1440, height: 1100, hash: '#open' }, to('#open'));
+  await shot('plan-budget', 'plan.html', { width: 1440, height: 1100, hash: '#budget' }, to('#budget'));
+  await shot('plan-mobile', 'plan.html', { width: 390, height: 844, hash: '#households' }, to('#households'));
+  await shot('plan-dark', 'plan.html', { width: 1440, height: 900, dark: true, hash: '#budget' }, to('.chart-fig'));
   await shot('toolkit', 'toolkit.html', { width: 1440, height: 1100 }, to('#MOD-budget'));
   await shot('toolkit-mobile', 'toolkit.html', { width: 390, height: 844 });
   await shot('claims', 'claims.html', { width: 1440, height: 900 });
@@ -173,6 +217,7 @@ async function shots(browser, base) {
     await layout(browser, base);
     await keyboard(browser, base);
     await noScript(browser, base);
+    await brief(browser, base);
     await motionAndDark(browser, base);
     if (SHOTS && !failures.length) console.log('Review screenshots: ' + (await shots(browser, base)).join(', '));
   } finally {

@@ -40,7 +40,8 @@ class Built(unittest.TestCase):
 
     def test_every_figure_in_the_register(self):
         register = json.loads(self.files['claims.json'])
-        cited = {int(n) for n in re.findall(r'href="claims\.html#e(\d+)"', self.index)}
+        cited = {int(n) for page in (self.index, self.files['plan.html'].decode())
+                 for n in re.findall(r'href="claims\.html#e(\d+)"', page)}
         self.assertEqual(cited, {e['n'] for e in register['entries']})
         self.assertTrue(any(e['kind'] == 'output' and e['source']['file'] == 'models/data/goals.csv'
                             for e in register['entries']))
@@ -61,6 +62,13 @@ class Built(unittest.TestCase):
         self.assertIn('Research preview', self.toolkit)
         self.assertIn('Released', self.toolkit)
 
+    def test_the_brief_is_linked_both_ways(self):
+        plan = self.files['plan.html'].decode()
+        for name in ('index.html', 'toolkit.html', 'claims.html'):
+            self.assertIn('href="plan.html"', self.files[name].decode(), name)
+        self.assertIn('href="index.html#scene-money"', plan)
+        self.assertIn('href="toolkit.html"', plan)
+
     def test_release_stage_follows_the_checklist(self):
         criteria = site.read_csv(site.CRITERIA)
         row = {c['id']: 'pass' for c in criteria}
@@ -69,13 +77,13 @@ class Built(unittest.TestCase):
         self.assertEqual(site.release_stage(dict(row, status='working', rc_review='fail'), criteria)[1], 'dev')
 
     def test_no_outside_resources(self):
-        for name in ('index.html', 'toolkit.html', 'claims.html', 'site.css'):
+        for name in ('index.html', 'plan.html', 'toolkit.html', 'claims.html', 'site.css'):
             text = self.files[name].decode()
             self.assertNotRegex(text, r'(src|href)="(https?:)?//(?!github\.com/fm58cn6g4d-stack/project-2050/)', name)
             self.assertNotRegex(text, r'url\((https?:)?//', name)
 
     def test_draft_and_noindex(self):
-        for name in ('index.html', 'toolkit.html', 'claims.html'):
+        for name in ('index.html', 'plan.html', 'toolkit.html', 'claims.html'):
             text = self.files[name].decode()
             self.assertIn('Not published', text)
             self.assertIn('name="robots" content="noindex"', text)

@@ -12,7 +12,8 @@ any public release needs Espen's own review; that is step H11). Standard library
   python3 models/tools/public-product/site/build_site.py --report   # as --check, but stale pages and source drift only warn
   python3 models/tools/public-product/site/build_site.py --out DIR  # write elsewhere
 
-What it writes (all generated; never edit by hand): `index.html` (the day), `toolkit.html` (the toolkit page for
+What it writes (all generated; never edit by hand): `index.html` (the day), `plan.html` (the state of the plan,
+the plain public brief, from `../brief/plan.json`), `toolkit.html` (the toolkit page for
 professionals, from `models/toolkit.csv` and the model cards), `claims.html` and `claims.json` (the claim
 register), `site.css`, `site.js`, `art/*.svg`, `fonts/*` and `manifest.json` (hashes of every file).
 
@@ -38,6 +39,8 @@ ROOT = HERE.parents[3]
 sys.path.insert(0, str(PRODUCT / 'day'))
 import build_day as day  # noqa: E402
 import outputs as model_outputs  # noqa: E402
+sys.path.insert(0, str(PRODUCT / 'brief'))
+import build_brief as brief  # noqa: E402  (the state of the plan: its content checks and its page body)
 
 OUT = ROOT / 'public' / 'site'
 TOKENS = PRODUCT / 'design' / 'tokens.json'
@@ -46,7 +49,7 @@ CRITERIA = ROOT / 'models' / 'release-criteria.csv'
 REPO = 'https://github.com/fm58cn6g4d-stack/project-2050/blob/'
 ART = HERE / 'art'
 FONTS = HERE / 'fonts'
-GENERATED = ('index.html', 'toolkit.html', 'claims.html', 'claims.json', 'site.css', 'site.js', 'manifest.json')
+GENERATED = ('index.html', 'plan.html', 'toolkit.html', 'claims.html', 'claims.json', 'site.css', 'site.js', 'manifest.json')
 NEVER = ('This toolkit never produces official scores or individual benefit determinations. Its results are the '
          "project's own analysis of the evidence.")
 esc = html.escape
@@ -155,7 +158,8 @@ def css(tok):
 
 def page(title, description, body, active, extra_head=''):
     nav = [('index.html#day', 'The day', 'day'), ('index.html#money', 'The money', 'money'),
-           ('toolkit.html', 'The toolkit', 'toolkit'), ('claims.html', 'The evidence', 'claims')]
+           ('plan.html', 'The state of the plan', 'plan'), ('toolkit.html', 'The toolkit', 'toolkit'),
+           ('claims.html', 'The evidence', 'claims')]
     links = ''.join(f'<li><a href="{h}"{" aria-current=\"page\"" if k == active else ""}>{t}</a></li>' for h, t, k in nav)
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
@@ -172,7 +176,7 @@ def page(title, description, body, active, extra_head=''):
             '<p>Project 2050 is a plan for a government that would begin in January 2029. The scenes are imagined; the people '
             'are composites. Policy descriptions are proposals, not law, and no benefit is available through this site.</p>'
             f'<p>{esc(NEVER)}</p>'
-            '<p><a href="index.html">The day</a> · <a href="toolkit.html">The toolkit</a> · <a href="claims.html">The evidence</a> · '
+            '<p><a href="index.html">The day</a> · <a href="plan.html">The state of the plan</a> · <a href="toolkit.html">The toolkit</a> · <a href="claims.html">The evidence</a> · '
             f'<a href="{REPO}main/public/README.md">About this site</a></p></div></footer>'
             '<script src="site.js" defer></script></body></html>\n')
 
@@ -380,8 +384,9 @@ def toolkit_page(rows, criteria):
         'files with <code>models/tools/public-product/docs/build_docs.py</code>.</p></div></section>'
         f'<section class="models"><div class="wrap">{"".join(cards)}</div></section>'
         '<section class="movement"><div class="wrap"><h2>Still to come</h2><ul class="later">'
-        '<li><strong>The state of the plan.</strong> A plain public brief on where the plan stands: what it costs, who pays, '
-        'and what is still open. It is a separate later step and will be linked here.</li>'
+        '<li><strong><a href="plan.html">The state of the plan</a>.</strong> The plain public brief on where the plan stands: '
+        'what it promises, what households gain and pay, the whole budget, and what is still open. Its figures are read '
+        'from the same model outputs this page lists.</li>'
         '<li><strong>Running a model yourself.</strong> Each card has a "How to run" section; one command runs it from a '
         'fresh copy of the repository.</li></ul></div></section>')
     return page('The toolkit: A day in 2050', 'The models behind Project 2050: what each answers, its limits and its status.',
@@ -390,20 +395,25 @@ def toolkit_page(rows, criteria):
 
 # ---------------------------------------------------------------- the claim register
 
-def register(content, outs, lock, cites):
+def register(content, outs, lock, cites, plan=None, plan_lock=None):
     claims, ref, lines = content['claims'], content['source_commit'], lock['lines']
+    pins = {k: (ref, lines) for k in claims}
+    if plan:
+        claims = dict(claims, **plan['claims'])
+        pins.update({k: (plan['source_commit'], plan_lock['lines']) for k in plan['claims']})
     rows, data = [], []
     for n, (kind, key) in enumerate(cites.order, start=1):
         used = ', '.join(cites.used_in.get((kind, key), []))
         if kind == 'c':
             c = claims[key]
-            srcs = [{'path': s['path'], 'line': lines[day.anchor_key(s['path'], s['anchor'])], 'passage': s['anchor']}
+            cref, clines = pins[key]
+            srcs = [{'path': s['path'], 'line': clines[day.anchor_key(s['path'], s['anchor'])], 'passage': s['anchor']}
                     for s in c['sources']]
-            src_html = ''.join(f'<li><a href="{REPO}{ref}/{esc(s["path"], quote=True)}#L{s["line"]}">{esc(s["path"])}, line '
+            src_html = ''.join(f'<li><a href="{REPO}{cref}/{esc(s["path"], quote=True)}#L{s["line"]}">{esc(s["path"])}, line '
                                f'{s["line"]}</a>: <q>{esc(s["passage"])}</q></li>' for s in srcs)
             basis, figs, statement = day.BASES[c['basis']], ', '.join(c.get('figures', [])), c['statement']
             data.append({'n': n, 'kind': 'claim', 'id': key, 'basis': c['basis'], 'figures': c.get('figures', []),
-                         'statement': statement, 'sources': srcs, 'pinned_to': ref, 'used_in': cites.used_in[(kind, key)]})
+                         'statement': statement, 'sources': srcs, 'pinned_to': cref, 'used_in': cites.used_in[(kind, key)]})
         else:
             o = outs[key]
             spec = o['spec']
@@ -412,10 +422,24 @@ def register(content, outs, lock, cites):
                 src_html = (f'<li><a href="{REPO}main/{esc(spec["file"], quote=True)}">{esc(spec["file"])}</a>: '
                             f'{esc(where)}, column <code>{esc(spec["column"])}</code> = <code>{esc(o["raw"])}</code></li>')
                 src = {'file': spec['file'], 'where': spec['where'], 'column': spec['column'], 'value': o['raw']}
-            else:
+            elif spec['kind'] == 'passage':
                 src_html = (f'<li><a href="{REPO}main/{esc(spec["file"], quote=True)}#L{o["line"]}">{esc(spec["file"])}, line '
                             f'{o["line"]}</a>: <q>{esc(spec["anchor"])}</q></li>')
                 src = {'file': spec['file'], 'line': o['line'], 'passage': spec['anchor']}
+            elif spec['kind'] == 'derived':
+                src_html = f'<li>Worked from the entries above: {esc(o["raw"])}</li>'
+                src = {'derived': spec['of'], 'op': spec['op'], 'value': o['raw']}
+            else:
+                link = f'{REPO}main/{esc(spec["file"], quote=True)}' + (f'#L{o["line"]}' if o.get('line') else '')
+                detail = {'table': lambda: (f'section "{spec["section"]}", row {spec["row"]}'
+                                            + ''.join(f' ({k} {v})' for k, v in spec.get('match', {}).items())
+                                            + f', column {spec["column"]} = {o["raw"]}'),
+                          'peak': lambda: f'{spec["where"]}, column {spec["y"]}, highest in {spec["from"]}-{spec["to"]}: {o["raw"]}',
+                          'count': lambda: f'rows where {spec["where"] or "any"}: {o["raw"]}',
+                          'series': lambda: f'{spec["where"]}, column {spec["y"]}, {spec["from"]}-{spec["to"]}',
+                          'levels': lambda: f'status in {spec["statuses"]}, by home dossier and level: {o["raw"]}'}[spec['kind']]()
+                src_html = f'<li><a href="{link}">{esc(spec["file"])}</a>: {esc(detail)}</li>'
+                src = {'file': spec['file'], 'kind': spec['kind'], 'detail': detail}
             basis, figs, statement = 'Model output, read when the page is built', o['text'], spec['statement']
             data.append({'n': n, 'kind': 'output', 'id': key, 'figure': o['text'], 'statement': statement, 'source': src,
                          'used_in': cites.used_in[(kind, key)]})
@@ -423,10 +447,12 @@ def register(content, outs, lock, cites):
                     f'<td>{esc(statement)}<ul>{src_html}</ul></td><td class="used">{esc(used)}</td></tr>')
     body = (
         '<section class="hero"><div class="wrap"><h1>The evidence</h1>'
-        '<p>Every figure on the day page, numbered as it is there, with the passage it comes from. Most come from a '
-        'passage in a dossier\'s sections 1 to 8, pinned to the commit below, and the build fails if a figure is not in '
-        'its passage. The money scene\'s headline figures are model outputs: the build reads them from the committed '
-        'output files each time it runs, so they are always the plan as booked.</p>'
+        '<p>Every figure on the day page and on <a href="plan.html">the state of the plan</a>, numbered as it is there, '
+        'with the passage it comes from. The day page\'s claims come from a passage in a dossier\'s sections 1 to 8; the '
+        'brief\'s may also cite a dossier\'s notes and memos, the risk register and the decision log. Each passage is '
+        'pinned to a commit, and the build fails if a figure is not in its passage. The headline figures are model '
+        'outputs: the build reads them from the committed output files each time it runs, so they are always the plan '
+        'as booked.</p>'
         f'<p>Passages pinned to <a href="{REPO}{ref}"><code>{ref[:12]}</code></a> ({esc(content["source_label"])}). '
         f'{len(data)} entries.</p></div></section>'
         '<section><div class="wrap"><div class="table-scroll" tabindex="0" role="region" aria-label="The evidence table">'
@@ -434,7 +460,7 @@ def register(content, outs, lock, cites):
         '<thead><tr><th scope="col">No.</th><th scope="col">Basis</th><th scope="col">Figures</th>'
         '<th scope="col">What it says, and where it comes from</th><th scope="col">On the page</th></tr></thead>'
         f'<tbody>{"".join(rows)}</tbody></table></div></div></section>')
-    return (page('The evidence: A day in 2050', 'Every figure on the day page and the passage or model output it comes from.', body, 'claims'),
+    return (page('The evidence: A day in 2050', 'Every figure on the day page and the state of the plan, and the passage or model output it comes from.', body, 'claims'),
             json.dumps({'title': content['title'], 'pinned_to': ref, 'entries': data}, indent=1, ensure_ascii=False) + '\n')
 
 
@@ -469,9 +495,20 @@ def build(strict=True):
                if f'art/{f["id"]}-{m["scene"]}.svg' not in files]
     if missing:
         raise SiteError(f'pictures missing (run node site/art/build_art.js): {", ".join(missing)}')
+    plan, plan_lock = brief.load(), brief.read_lock()
+    problems = brief.validate(plan, content) + brief.lock_problems(plan, plan_lock)
+    if problems:
+        raise SiteError('The state of the plan:\n  ' + '\n  '.join(problems))
+    plan_gone, plan_changed = day.drift(plan, plan_lock)
+    if plan_gone and strict:
+        raise SiteError('Source drift in the brief (reread these claims, then build_brief.py --pin):\n  ' + '\n  '.join(plan_gone))
+    gone, changed = gone + plan_gone, sorted(set(changed) | set(plan_changed))
+    outs = brief.resolve(plan, content, ROOT)
     cites = Cites(content, outs)
     text = {'index.html': day_page(content, outs, cites)}
-    text['claims.html'], text['claims.json'] = register(content, outs, lock, cites)
+    text['plan.html'] = page(plan['title'] + ': A day in 2050', plan['description'],
+                             brief.render(plan, outs, lambda raw, where='plan': safe_text(cites, raw, 'plan ' + where), REPO), 'plan')
+    text['claims.html'], text['claims.json'] = register(content, outs, lock, cites, plan, plan_lock)
     criteria = read_csv(CRITERIA)
     text['toolkit.html'] = toolkit_page(read_csv(TOOLKIT), criteria)
     text['site.css'] = css(tokens())
@@ -480,7 +517,8 @@ def build(strict=True):
         files[k] = v.encode('utf-8')
     manifest = {'role': 'Generated by models/tools/public-product/site/build_site.py; never edit by hand. Not published.',
                 'evidence_pinned_to': content['source_commit'],
-                'model_outputs': {k: {'figure': v['text'], 'file': v['spec']['file']} for k, v in sorted(outs.items())},
+                'brief_pinned_to': plan['source_commit'],
+                'model_outputs': {k: {'figure': v['text'], 'file': v['spec'].get('file', 'derived')} for k, v in sorted(outs.items())},
                 'files': {k: hashlib.sha256(v).hexdigest() for k, v in sorted(files.items())}}
     files['manifest.json'] = (json.dumps(manifest, indent=1) + '\n').encode('utf-8')
     return files, gone, changed
@@ -513,7 +551,7 @@ def main(argv=None):
             print('  ' + g)
         if changed:
             print(f'  cited files changed since the pin: {len(changed)}; claims citing them: '
-                  f'{", ".join(day.claims_citing(day.load(), set(changed)))}')
+                  f'{", ".join(day.claims_citing(day.load(), set(changed)) + day.claims_citing(brief.load(), set(changed)))}')
     if a.check or a.report:
         stale, extra = compare(files, a.out)
         if stale or extra:

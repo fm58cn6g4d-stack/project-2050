@@ -1,0 +1,1312 @@
+{
+  "schema_version": 1,
+  "source_commit": "10954d26593b07bf03a20500e715346533cf35c2",
+  "source_label": "Built from the plan as booked on main. Passages pinned to main after PR #661 (December 9, 2026); model outputs read when the page is built.",
+  "edition_label": "Working draft · stage H",
+  "title": "The state of the plan",
+  "description": "Where Project 2050 stands: what it promises, what households gain and pay, the whole federal budget, and what is still unsettled.",
+  "lead": [
+    "Project 2050 sets out a plan for a country where people have security, time and real power, carried out by a government that would begin in January 2029.{c:purpose}{c:plan-start} This page says, in about ten minutes, what the plan promises, what it would mean for households, what it costs the country, and what is still unsettled.",
+    "The short version. The plan says how it pays for each new promise: from corporations and the highest earners, a health contribution on income in place of premiums, savings across the federal budget, and from 2035 a value-added tax with a rebate; nothing new reaches the middle class before 2035.{c:top-rows}{c:hc-rate}{c:cuts}{c:vat}{c:populist} On our estimates every fifth of households below the top comes out ahead on average, though not every household does. Debt keeps rising at first, to about {o:debt-peak}, then falls to {o:debt-2056} of the economy by 2056, where under today's law it would climb to {o:debt-2056-law}. The plan does not yet meet its own stricter aim for the debt, and its largest risks have no automatic backup. Both are set out plainly below."
+  ],
+  "glance": {
+    "title": "At a glance",
+    "intro": "On our estimates, with everything decided so far booked:",
+    "tiles": [
+      "{o:debt-2056}|debt held by the public in 2056, against {o:debt-2056-law} under today's law; the goal is under {o:goal-100}",
+      "{o:deficit-2040}|the deficit in 2040, as a share of the economy, against {o:deficit-2040-law} under today's law",
+      "{o:f2}|the smallest average gain of any fifth of households below the top, in any year from 2030",
+      "{o:aim-miss} points|above the plan's own aim of debt under {o:aim-95}: not yet met"
+    ]
+  },
+  "promises": {
+    "title": "What the plan promises",
+    "intro": [
+      "Six flagships people would feel in their lives, and two foundations every flagship depends on. Each is written up in a dossier: the problem, the evidence, the design, the provisions, the cost and how it would be delivered."
+    ],
+    "items": [
+      {
+        "id": "floor",
+        "name": "A secure floor for every household",
+        "scene": "floor",
+        "home": "secure-floor",
+        "dossier": "dossiers/secure-floor/README.md",
+        "text": "A monthly child benefit of $300 for each child aged 6 to 17 and $360 under 6, in 2025 dollars and rising with prices{c:afa-amounts}, starting in 2029.{c:floor-start} Twelve weeks of paid leave, run by Social Security{c:leave}; the 2021 credit for workers without children made permanent{c:eitc}; and food help cut by the 2025 law restored.{c:floor-other} Social Security pays full benefits on time, with the general fund lending any shortfall, and from January 2031 its 12.4% tax also applies to earnings above today's cap.{c:ss-act}"
+      },
+      {
+        "id": "care",
+        "name": "Care you can count on",
+        "scene": "clinic",
+        "home": "care",
+        "dossier": "dossiers/care/README.md",
+        "text": "Health coverage for everyone in one public plan, with comprehensive benefits, mental health and addiction treatment included{c:hlt-benefits}: people without insurance and every child first, from January 1, 2031, and everyone else by January 1, 2035; people on Medicaid move once their state has joined.{c:hlt-dates} Child care free for families at or below 85% of state median income and free pre-K for 4-year-olds from the 2030-31 school year; from July 2032 no family pays more than 7% of its income; pre-K for every 3-year-old in 2036-37.{c:cc-dates} Children 5 to 12 keep today's child care grant.{c:school-age} Long-term care, at home or the care part of a nursing home stay, from January 2036 for now, phased in with the heaviest needs first until everyone eligible is served by January 2039{c:ltc}; and a pay floor of $20 an hour, in 2026 dollars, for care workers.{c:care-wage}"
+      },
+      {
+        "id": "home",
+        "name": "A home you can keep",
+        "scene": "home",
+        "home": "home",
+        "dossier": "dossiers/home/README.md",
+        "text": "A million new rent awards from 2030 to 2033, 250,000 a year, first to people with no home of their own{c:awards}; an emergency fund that covers up to four months of rent a year for people about to lose their home{c:emergency}; and from 2034 a capped second stage of up to 300,000 families a year, with the right to rental help named as a goal for the 2040s and reviewed in 2041, not yet a guarantee.{c:stage2}"
+      },
+      {
+        "id": "power",
+        "name": "Clean, affordable power",
+        "scene": "power",
+        "home": "clean-power",
+        "dossier": "dossiers/clean-power/README.md",
+        "text": "A clean electricity standard of 80% by 2035 and 100% by 2040{c:ces}, and a price on carbon from power plants and large emitters from January 2031, with a dividend that can go out before the price reaches bills{c:carbon-price}: about $405 an adult in 2035, on our estimates.{c:dividend} Honestly, on our model the grid reaches about 73% clean power in 2035, short of the standard: connecting new power to the grid, not its price, is the limit.{c:ces-model} Electricity prices run about a tenth higher than under today's law by 2040, on our estimates{c:bills}, and energy emissions fall about 41% below 2005 by 2035, short of the 61-66% goal.{c:emissions}"
+      },
+      {
+        "id": "work",
+        "name": "Fair pay and real power at work",
+        "scene": "work",
+        "home": "work",
+        "dossier": "dossiers/work/README.md",
+        "text": "If the law is signed by June 30, 2029, the minimum wage rises from $9.50 on January 1, 2030 to $17.00 in 2035, then follows the median wage and never falls{c:labor-act}{c:wage-steps}; workers who sign up a majority on union cards win recognition, and an election, if the union asks for one, comes within 20 days{c:card-check}; and a worker who loses a job and takes a lower-paid one gets half the drop in hourly pay, up to $10,000 a year for two years.{c:wage-ins}"
+      },
+      {
+        "id": "immigration",
+        "name": "A new consensus on immigration",
+        "scene": "immigration",
+        "home": "immigration",
+        "dossier": "dossiers/immigration/README.md",
+        "text": "People who have lived here ten years get a green card after a background check, as do Dreamers and people with temporary protected status, and everyone else here on signing day can register and work legally{c:earned}; asylum officers decide claims within 180 days{c:asylum}; no more than 30,000 people are held in detention on average{c:detention}; and E-Verify starts only once the Homeland Security Inspector General confirms that the new status system is running.{c:everify}"
+      },
+      {
+        "id": "democracy",
+        "name": "Democratic renewal: a democracy and a government that work",
+        "scene": "democracy",
+        "home": "foundations/democratic-renewal",
+        "dossier": "dossiers/foundations/democratic-renewal/README.md",
+        "text": "A national floor for voting from the first federal general election at least 180 days after the law passes{c:dem-start}; small in-state gifts to candidates who opt in matched six to one{c:match}; and about 54,000 added staff across six agencies, to deliver the programs above.{c:rebuild}"
+      },
+      {
+        "id": "financing",
+        "name": "Fair financing",
+        "scene": "money",
+        "home": "foundations/fair-financing",
+        "dossier": "dossiers/foundations/fair-financing/README.md",
+        "text": "The corporate rate rises to 28% and the top income tax rate returns to 39.6%.{c:top-rows} Premiums give way to a health contribution on income, 3.80% from 2035 with nothing owed at or below 138% of poverty{c:hc-rate}, which pays only for the health system.{c:health-fund} Later steps: limits on itemized deductions and a surtax of 2 points on income above $100K for a single filer and $200K for a couple{c:later-steps}, starting in 2037 with a third point added then{c:surtax}; and from 2035 a value-added tax, a tax on what people buy, of 2.88%, with a rebate for people below an income line.{c:vat} Nothing new reaches the middle class before 2035.{c:populist}",
+        "level_note": "Its rates and steps are set by the financing settlement's decisions; the item register still lists its older revenue items as directions."
+      },
+      {
+        "id": "transport",
+        "name": "Also specified: transportation",
+        "scene": "transit",
+        "home": "agenda/transportation",
+        "dossier": "dossiers/agenda/transportation/README.md",
+        "text": "The law requires published reports on repair needs and a review, so repair comes first. The gas tax rises with prices, plus small steps that pause when gas prices spike{c:fuel-steps}; electric cars pay by the mile, read from the odometer, and the law bans collecting location data.{c:mov-dates}"
+      }
+    ],
+    "after": [
+      "The rest of the agenda, from education and Social Security beyond the floor to rights, public safety, national security, competition, AI, executive power and amendments, holds {o:items-later} more adopted items. They will be worked to the same standard in later waves."
+    ]
+  },
+  "households": {
+    "title": "What it means for a household",
+    "intro": [
+      "On our estimates, averaged over 2030-39, every fifth of households below the top comes out ahead, and the top fifth pays more. These are averages per household, in dollars of the mid-2030s, with no change assumed in work, prices or behaviour.{c:hh-basis} Within each fifth, households differ."
+    ],
+    "table": {
+      "caption": "Average change for a household, a year, 2030-39, on our estimates",
+      "columns": [
+        "Households ranked by income",
+        "Change a year"
+      ],
+      "rows": [
+        {
+          "label": "The lowest fifth",
+          "cells": [
+            "{o:hh-q1}"
+          ]
+        },
+        {
+          "label": "The second fifth",
+          "cells": [
+            "{o:hh-q2}"
+          ]
+        },
+        {
+          "label": "The middle fifth",
+          "cells": [
+            "{o:hh-q3}"
+          ]
+        },
+        {
+          "label": "The fourth fifth",
+          "cells": [
+            "{o:hh-q4}"
+          ]
+        },
+        {
+          "label": "The top fifth",
+          "cells": [
+            "{o:hh-q5}"
+          ]
+        }
+      ]
+    },
+    "middle": {
+      "caption": "Where the middle fifth's gain comes from: a household a year, 2030-39, on our estimates",
+      "gains_title": "What it gains",
+      "pays_title": "What it pays",
+      "gains": [
+        {
+          "cell": "{o:hh-q3-health}",
+          "label": "less spent on premiums and out-of-pocket health costs"
+        },
+        {
+          "cell": "{o:hh-q3-cash}",
+          "label": "in cash benefits, such as the child benefit"
+        },
+        {
+          "cell": "{o:hh-q3-pay}",
+          "label": "in pay"
+        },
+        {
+          "cell": "{o:hh-q3-services}",
+          "label": "in food help and public services such as child care, valued at what they cost"
+        }
+      ],
+      "pays": [
+        {
+          "cell": "{o:hh-q3-tax}",
+          "label": "in taxes and contributions, the health contribution among them"
+        },
+        {
+          "cell": "{o:hh-q3-consumption}",
+          "label": "in taxes and fees on what it buys"
+        },
+        {
+          "cell": "{o:hh-q3-capital}",
+          "label": "in income from savings and investments"
+        }
+      ],
+      "net": {
+        "label": "On balance, about",
+        "cell": "{o:hh-q3}"
+      }
+    },
+    "after": [
+      "In every year from 2030, on our estimates, every fifth below the top comes out ahead on average; the smallest gain, for any fifth in any year, is about {o:f2} a household.",
+      "About {o:a2} of workers in the bottom four fifths take home more, on our estimates, counting what their employers stop paying in premiums.",
+      "Not everyone gains. On our estimates about {o:lose-any} of households below the top fifth lose something, and {o:lose-any-wa} of working-age households without children below the top fifth. About {o:b3} of those households lose more than 3% of their income in a year, averaged over 2030-39, and no more than {o:b3-max} in any one year.",
+      "To see it household by household, follow three families through one day in 2050 on the day page. They are composites, not real people."
+    ]
+  },
+  "budget": {
+    "title": "The whole federal budget",
+    "intro": [
+      "The plan is judged on the whole federal budget, not only on its own programs. On our estimates debt held by the public is {o:debt-2030} of the economy in 2030, {o:debt-2040} in 2040, {o:debt-2050} in 2050 and {o:debt-2056} in 2056. Under today's law it would keep climbing, to {o:debt-2056-law} by 2056. The plan's goal is under {o:goal-100} by 2056."
+    ],
+    "chart": {
+      "title": "Debt held by the public, % of GDP, the plan as booked against today's law",
+      "desc": "Two lines over the fiscal years shown. Under today's law debt keeps rising; with the plan it levels off, then falls below the plan's goal before the end of the period, ending just above its stricter aim.",
+      "caption": "Debt held by the public, as a share of the economy, fiscal years 2029-2056, on our estimates{o:path-plan}{o:path-law}"
+    },
+    "table": {
+      "caption": "The federal budget in 2040 and 2056, as a share of the economy, on our estimates",
+      "columns": [
+        "",
+        "Today's law",
+        "The plan"
+      ],
+      "rows": [
+        {
+          "label": "Revenue, 2040",
+          "cells": [
+            "{o:rev-2040-law}",
+            "{o:rev-2040}"
+          ]
+        },
+        {
+          "label": "Spending before interest, 2040",
+          "cells": [
+            "{o:spend-2040-law}",
+            "{o:spend-2040}"
+          ]
+        },
+        {
+          "label": "Interest on the debt, 2040",
+          "cells": [
+            "{o:int-2040-law}",
+            "{o:int-2040}"
+          ]
+        },
+        {
+          "label": "Deficit, 2040",
+          "cells": [
+            "{o:deficit-2040-law}",
+            "{o:deficit-2040}"
+          ]
+        },
+        {
+          "label": "Deficit, 2056",
+          "cells": [
+            "{o:deficit-2056-law}",
+            "{o:deficit-2056}"
+          ]
+        },
+        {
+          "label": "Debt held by the public, 2040",
+          "cells": [
+            "{o:debt-2040-law}",
+            "{o:debt-2040}"
+          ]
+        },
+        {
+          "label": "Debt held by the public, 2056",
+          "cells": [
+            "{o:debt-2056-law}",
+            "{o:debt-2056}"
+          ]
+        }
+      ]
+    },
+    "after": [
+      "The government still borrows every year: on our estimates about {o:deficit-2040-bn} in 2040. What the plan promises is not a balanced budget. It is that each new promise says how it is paid for, and that after rising at first the debt comes down.",
+      "Both sides of the budget are larger. Part of the reason is health care: premiums give way to a health contribution on income{c:hc-rate}, national health spending is about $491 billion a year lower than under today's law at full scale, and households stop paying about $1.55 trillion of premiums and out-of-pocket costs.{c:hlt-national}",
+      "These debt figures count Social Security's surplus as lowering what the government borrows from others, as the plan's goal does.{c:goal-count} Counted without the Social Security and health fund surpluses, debt in 2056 would be about {o:debt-2056-funds}, above the goal.",
+      "Social Security is paid for by its own payroll tax, which the plan extends to earnings above today's cap; the general fund lends it any shortfall.{c:ss-act} On our estimates its 75-year test passes, at {o:ss75} of taxable payroll{c:ss}: over the next 75 years its income covers its promises. The plan would also repeal the debt limit in 2029, so it no longer stands in the way of paying bills Congress has already run up.{c:debt-limit}"
+    ]
+  },
+  "open": {
+    "title": "What is not settled yet",
+    "intro": [
+      "A plan worth trusting says plainly where it falls short. Five things are still open."
+    ],
+    "items": [
+      {
+        "id": "aim",
+        "title": "The debt aim is missed by about {o:aim-miss} points",
+        "text": [
+          "The plan's goal is debt under {o:goal-100} of the economy by 2056, and on our estimates it meets that goal with about {o:goal-room} points to spare. It also aims for under {o:aim-95}, to leave room for things going wrong. As booked it lands at {o:debt-2056}: about {o:aim-miss} points above that aim.",
+          "Most of the miss is one choice made with its cost in view: a tax credit for working adults without children who earn between $70K and $100K, worth up to $1,527 a year (up to $3,054 for a couple who both work), so that the share of those households losing more than 3% of their income stays at about 10% or under in every year. It adds about 1.3 points to the debt in 2056; without it, debt would be about 95.3%.{c:b3-guard} The project accepted the package short of its aim for now. The aim stands.{c:aim-for-now}"
+        ]
+      },
+      {
+        "id": "risks",
+        "title": "Large risks with no automatic backup",
+        "text": [
+          "The plan keeps a register of {o:risks-total} risks. Of these, {o:risks-law} have a backup written into law: if health spending runs over its budget, or the wealth tax on the largest fortunes is struck down, the health contribution that households pay steps up to cover it, to about 5.4% if both happen; for the wealth tax, two other charges come first.{c:backups-law} A further {o:risks-unsized} are not sized and have no backup written yet, among them whether there will be enough care, health and construction workers. The other {o:risks-named} are sized and have no automatic backup:"
+        ],
+        "table": {
+          "caption": "What each would add to debt in 2056, in points of GDP, on our estimates, if it happened and nothing replaced what was lost",
+          "columns": [
+            "The risk",
+            "Added to debt in 2056"
+          ],
+          "rows": [
+            {
+              "label": "The courts strike down the states' payment into the health plan and long-term care",
+              "cells": [
+                "{o:risk-03}"
+              ]
+            },
+            {
+              "label": "Interest rates run one point above the Congressional Budget Office's path from 2035",
+              "cells": [
+                "{o:risk-07}"
+              ]
+            },
+            {
+              "label": "Several of the plan's revenue sources raise less than expected at once",
+              "cells": [
+                "{o:risk-04}"
+              ]
+            },
+            {
+              "label": "More people use long-term care than the plan books, at the Urban Institute's higher estimate",
+              "cells": [
+                "{o:risk-13}"
+              ]
+            },
+            {
+              "label": "Employers pass on only half of their health savings as pay",
+              "cells": [
+                "{o:risk-05}"
+              ]
+            },
+            {
+              "label": "The value-added tax is never enacted",
+              "cells": [
+                "{o:risk-06}"
+              ]
+            },
+            {
+              "label": "Defense spending grows with the economy after 2036 instead of with prices",
+              "cells": [
+                "{o:risk-08}"
+              ]
+            }
+          ]
+        },
+        "after": [
+          "Any one of these, on its own, would push debt in 2056 above the goal. If one happens, nothing switches on by itself: the plan's debt rule has the President send Congress a plan to get back on path, and Congress votes on it. Seven trims held in reserve, worth about 2.2 points of 2056 debt, are named as the first things that plan must consider. They would mean doing less, such as a smaller second stage of rental help and paid leave 10% lower.{c:reserve-trims}"
+        ]
+      },
+      {
+        "id": "ltc",
+        "title": "When long-term care starts",
+        "text": [
+          "Long-term care starts in January 2036, for now. Starting then rather than a year earlier saves about $449 billion over 2030-39 and about 1.1 points of 2056 debt, and the project will come back to the start date once everything else open is settled.{c:ltc-later}"
+        ]
+      },
+      {
+        "id": "levels",
+        "title": "How much is fully specified",
+        "text": [
+          "Every item in the plan carries a level. L1 is a direction: a goal and a general approach. L2 is a design, with the key parameters chosen. L3 is specified: provisions section by section, with evidence, a cost range and a delivery plan.{c:levels}",
+          "Of the {o:items-adopted} items the plan has adopted so far, {o:items-l3} are at L3, {o:items-l2} at L2 and {o:items-l1} at L1.{c:levels} Each promise above says how far along it is."
+        ]
+      },
+      {
+        "id": "smaller",
+        "title": "Smaller things still open",
+        "text": [
+          "The first year's costs are not all counted yet: on our estimates so far, some of what would start in 2029 is still unpriced, which is not the same as free.{c:fy2029}",
+          "On the plan's own measure of the general fund, the main federal account, one year, 2036, is still about $66.6 billion short, and 2029 and 2030 are short too, by about $78.0 billion and $62.7 billion; whether 2036 needs a fix is still to be decided.{c:gf-2036}",
+          "Every figure on this page is the project's own analysis on its own models, not an official score."
+        ]
+      }
+    ]
+  },
+  "closing": {
+    "title": "How this page stays honest",
+    "text": [
+      "This page is built from the project's model outputs and dossiers, not typed by hand. When a decision moves a figure, the page is rebuilt, and a check fails until it is. Each small number beside a figure links to its source on the evidence page.",
+      "The plan is a proposal, not law, and nothing on this page is a benefit determination for anyone. It will be rebuilt at each stage of the project, so it can be read to see whether the plan still says what it means to."
+    ]
+  },
+  "claims": {
+    "purpose": {
+      "basis": "decision",
+      "statement": "The project's purpose: a vision of a country where people have security, time and real power (PLAN section 1, DEC-2026-10-28-01)",
+      "figures": [],
+      "sources": [
+        {
+          "path": "charter/PLAN.md",
+          "anchor": "Project 2050 sets out a vision of a country where people have security, time and real power."
+        }
+      ]
+    },
+    "aim-for-now": {
+      "basis": "decision",
+      "statement": "DEC-2026-12-06-01: the debt package P4 is accepted short of the 95% aim for now; the aim stands",
+      "figures": [],
+      "sources": [
+        {
+          "path": "charter/decisions.md",
+          "anchor": "The 95% aim stands. Quick estimates, booked in stage 2"
+        },
+        {
+          "path": "charter/decisions.md",
+          "anchor": "Let's keep the p4 choices at about 98.6% for now"
+        }
+      ]
+    },
+    "b3-guard": {
+      "basis": "estimate",
+      "statement": "DEC-2026-12-08-05 and DEC-2026-12-09-01: the EITC upper tier (the B3 guard, option B), 5.09% of pay between $70K and $100K, at most $1,527 per worker, holds B3 at 10.5% at most in any year; it adds 1.29 points of FY2056 debt as booked in #658, and without it FY2056 debt would be 95.34% (stage 2 close memo)",
+      "figures": [
+        "$70K",
+        "$100K",
+        "$1,527",
+        "2056",
+        "$3,054",
+        "3%",
+        "10%"
+      ],
+      "rounded": [
+        {
+          "figure": "1.3",
+          "value": "1.29",
+          "scale": 1,
+          "places": 1
+        },
+        {
+          "figure": "95.3%",
+          "value": "95.34",
+          "scale": 1,
+          "places": 1
+        }
+      ],
+      "sources": [
+        {
+          "path": "charter/decisions.md",
+          "anchor": "The tier is 5.09% of pay between $70K and $100K, at most $1,527 per worker"
+        },
+        {
+          "path": "charter/decisions.md",
+          "anchor": "Booked in #658 on the full model: FY2056 debt +1.29 points, to 96.64%"
+        },
+        {
+          "path": "charter/decisions.md",
+          "anchor": "B3 is 10.5% at most, in FY2034 and FY2037-39, and 10% or under in the other years"
+        },
+        {
+          "path": "dossiers/foundations/fair-financing/memos/R07-R17-stage2-close.md",
+          "anchor": "Without option B it would be 95.34%, 0.34 above the aim"
+        },
+        {
+          "path": "charter/decisions.md",
+          "anchor": "(up to $3,054 for a two-earner couple)"
+        },
+        {
+          "path": "dossiers/foundations/fair-financing/notes/household-distribution.md",
+          "anchor": "Working-age households without children in Q1-Q4 losing more than 3% of income"
+        }
+      ]
+    },
+    "reserve-trims": {
+      "basis": "decision",
+      "statement": "DEC-2026-12-08-03 and DEC-2026-12-06-05: for the seven sized risks without a backup, the seven reserve trims (about -2.2 points of FY2056 debt, a quick estimate) are the first items a President's return plan under G20 B must consider, a plan Congress votes on, not an automatic switch; the trims include housing stage 2 at half and paid leave 10% lower",
+      "figures": [
+        "2.2",
+        "10%",
+        "2056"
+      ],
+      "sources": [
+        {
+          "path": "dossiers/foundations/fair-financing/memos/R07-R17-stage2-close.md",
+          "anchor": "are named as the first items a President's return plan under G20 B must consider. They are not an automatic switch: the return plan is a plan Congress votes on, as G20 B requires."
+        },
+        {
+          "path": "dossiers/foundations/fair-financing/memos/R07-R17-stage2-close.md",
+          "anchor": "Together they are worth about **−2.2 points** of FY2056 debt"
+        },
+        {
+          "path": "charter/decisions.md",
+          "anchor": "housing stage 2 at half (row 21), the state option (15), nursing-home residents' share (14), down-payment awards (22), housing stage 3 two years later (23), SNAP's earned-income deduction (31) and paid leave 10% lower (20)"
+        }
+      ]
+    },
+    "ltc-later": {
+      "basis": "decision",
+      "statement": "DEC-2026-12-08-01: long-term care's benefit starts in January 2036 for now, which saves about $449B over FY2030-39 and about 1.1 points of FY2056 debt against a January 2035 start; Espen returns to its timing once everything else open is through",
+      "figures": [
+        "2036",
+        "$449 billion",
+        "2030",
+        "39",
+        "1.1",
+        "2056"
+      ],
+      "sources": [
+        {
+          "path": "charter/decisions.md",
+          "anchor": "Long-term care's benefit starts in January 2036, together with the states' transfer, for now"
+        },
+        {
+          "path": "charter/decisions.md",
+          "anchor": "the January 2036 start saves about $449B over FY2030-39 and about 1.1 points of FY2056 debt"
+        },
+        {
+          "path": "charter/decisions.md",
+          "anchor": "Espen returns to long-term care timing once everything else open is through (`DEC-2026-12-04-50`)"
+        }
+      ]
+    },
+    "levels": {
+      "basis": "decision",
+      "statement": "The specification ladder (PLAN 3.2): L1 direction, L2 design, L3 specified",
+      "figures": [
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "sources": [
+        {
+          "path": "charter/PLAN.md",
+          "anchor": "| L1 | Direction | A goal and a general approach |"
+        },
+        {
+          "path": "charter/PLAN.md",
+          "anchor": "| L2 | Design | Key parameters chosen (who, what, how much, who administers)"
+        },
+        {
+          "path": "charter/PLAN.md",
+          "anchor": "| L3 | Specified | Provisions section by section"
+        }
+      ]
+    },
+    "hh-basis": {
+      "basis": "estimate",
+      "statement": "The household distribution's basis: per household per year, FY2030-39 average, nominal dollars grown to FY2034-35; static, with no change in work",
+      "figures": [
+        "2030",
+        "39"
+      ],
+      "sources": [
+        {
+          "path": "dossiers/foundations/fair-financing/notes/household-distribution.md",
+          "anchor": "Every figure is per household per year, FY2030-39 average, nominal dollars"
+        },
+        {
+          "path": "dossiers/foundations/fair-financing/notes/household-distribution.md",
+          "anchor": "grown to the middle of FY2030-39 (FY2034-35) with nominal GDP per household"
+        },
+        {
+          "path": "dossiers/foundations/fair-financing/notes/household-distribution.md",
+          "anchor": "Static: no change in work, prices or behaviour beyond D3's conventions."
+        }
+      ]
+    },
+    "goal-count": {
+      "basis": "decision",
+      "statement": "DEC-2026-12-03-01, -02: the debt goal counts Social Security's surplus, invested in Treasury bonds, as lowering what the government borrows from others",
+      "figures": [],
+      "sources": [
+        {
+          "path": "charter/STANDARDS.md",
+          "anchor": "Social Security's surplus is invested in Treasury bonds and lowers what the government borrows from others"
+        }
+      ]
+    },
+    "fy2029": {
+      "basis": "estimate",
+      "statement": "The whole-federal-budget report: FY2029's coverage is incomplete; the omissions are unpriced, not zero",
+      "figures": [
+        "2029"
+      ],
+      "sources": [
+        {
+          "path": "dossiers/foundations/fair-financing/notes/whole-federal-budget.md",
+          "anchor": "**First-year coverage is incomplete.** FY2029 currently adds only"
+        },
+        {
+          "path": "dossiers/foundations/fair-financing/notes/whole-federal-budget.md",
+          "anchor": "These omissions are unpriced, not zero"
+        }
+      ]
+    },
+    "gf-2036": {
+      "basis": "estimate",
+      "statement": "RF-015: on the agenda's incremental general-fund primary balance, FY2036 is still short by $66.6B; whether it needs a booked fix is a decision (stage 2 close memo, part 6); FY2029 and FY2030 are short ($78.0B and $62.7B), outside RF-015's window",
+      "figures": [
+        "2036",
+        "$66.6 billion",
+        "2029",
+        "2030",
+        "$78.0 billion",
+        "$62.7 billion"
+      ],
+      "sources": [
+        {
+          "path": "dossiers/foundations/fair-financing/memos/R07-R17-stage2-close.md",
+          "anchor": "One year is still short: **FY2036, by $66.6B**"
+        },
+        {
+          "path": "dossiers/foundations/fair-financing/memos/R07-R17-stage2-close.md",
+          "anchor": "Whether the one short year needs a booked fix"
+        },
+        {
+          "path": "dossiers/foundations/fair-financing/memos/R07-R17-stage2-close.md",
+          "anchor": "**FY2029 and FY2030 are short** ($78.0B and $62.7B), outside RF-015's window"
+        }
+      ]
+    },
+    "surtax": {
+      "basis": "decision",
+      "statement": "DEC-2026-12-06-01 (P4): the AGI surtax starts in FY2037 rather than FY2040, with a third surtax point from FY2037",
+      "figures": [
+        "2037"
+      ],
+      "sources": [
+        {
+          "path": "charter/decisions.md",
+          "anchor": "the AGI surtax from FY2037 rather than FY2040, a third surtax point from FY2037"
+        }
+      ]
+    },
+    "backups-law": {
+      "basis": "decision",
+      "statement": "The risk register: RSK-01 (health's budget cap misses) and RSK-02 (the wealth tax struck down) have backups in the law (G13): the health contribution's base rate steps up, to 5.4% against 3.80% with both triggers; for the wealth tax, a deferral charge, then a surcharge, then the base rate",
+      "figures": [
+        "5.4%"
+      ],
+      "sources": [
+        {
+          "path": "dossiers/foundations/risk/risks.csv",
+          "anchor": "with both G13 triggers the rate is 5.4% against 3.80%"
+        },
+        {
+          "path": "dossiers/foundations/risk/risks.csv",
+          "anchor": "A deferral charge, then a surcharge, then the base rate (G13)"
+        }
+      ]
+    }
+  },
+  "outputs": {
+    "debt-2030": {
+      "kind": "cell",
+      "file": "models/data/whole-federal-budget.csv",
+      "where": {
+        "scenario": "booked_plan",
+        "year": "2030"
+      },
+      "column": "debt_public_pct_gdp",
+      "format": "{:.1f}%",
+      "statement": "Debt held by the public in FY2030, % of GDP, the plan as booked (budget model)",
+      "figures": [
+        "2030"
+      ]
+    },
+    "debt-2040-law": {
+      "kind": "cell",
+      "file": "models/data/whole-federal-budget.csv",
+      "where": {
+        "scenario": "current_law",
+        "year": "2040"
+      },
+      "column": "debt_public_pct_gdp",
+      "format": "{:.1f}%",
+      "statement": "Debt held by the public in FY2040, % of GDP, under current law (budget model)",
+      "figures": [
+        "2040"
+      ]
+    },
+    "debt-2056-law": {
+      "kind": "cell",
+      "file": "models/data/whole-federal-budget.csv",
+      "where": {
+        "scenario": "current_law",
+        "year": "2056"
+      },
+      "column": "debt_public_pct_gdp",
+      "format": "{:.1f}%",
+      "statement": "Debt held by the public in FY2056, % of GDP, under current law (budget model)",
+      "figures": [
+        "2056"
+      ]
+    },
+    "deficit-2040-law": {
+      "kind": "cell",
+      "file": "models/data/whole-federal-budget.csv",
+      "where": {
+        "scenario": "current_law",
+        "year": "2040"
+      },
+      "column": "deficit_pct_gdp",
+      "format": "{:.1f}%",
+      "statement": "The federal deficit in FY2040, % of GDP, under current law (budget model)",
+      "figures": [
+        "2040"
+      ]
+    },
+    "deficit-2040-bn": {
+      "kind": "cell",
+      "file": "models/data/whole-federal-budget.csv",
+      "where": {
+        "scenario": "booked_plan",
+        "year": "2040"
+      },
+      "column": "deficit_bn",
+      "format": "${:,.0f} billion",
+      "statement": "The federal deficit in FY2040, nominal $B, the plan as booked (budget model)",
+      "figures": [
+        "2040"
+      ]
+    },
+    "deficit-2056": {
+      "kind": "cell",
+      "file": "models/data/whole-federal-budget.csv",
+      "where": {
+        "scenario": "booked_plan",
+        "year": "2056"
+      },
+      "column": "deficit_pct_gdp",
+      "format": "{:.1f}%",
+      "statement": "The federal deficit in FY2056, % of GDP, the plan as booked (budget model)",
+      "figures": [
+        "2056"
+      ]
+    },
+    "deficit-2056-law": {
+      "kind": "cell",
+      "file": "models/data/whole-federal-budget.csv",
+      "where": {
+        "scenario": "current_law",
+        "year": "2056"
+      },
+      "column": "deficit_pct_gdp",
+      "format": "{:.1f}%",
+      "statement": "The federal deficit in FY2056, % of GDP, under current law (budget model)",
+      "figures": [
+        "2056"
+      ]
+    },
+    "rev-2040": {
+      "kind": "cell",
+      "file": "models/data/whole-federal-budget.csv",
+      "where": {
+        "scenario": "booked_plan",
+        "year": "2040"
+      },
+      "column": "revenue_pct_gdp",
+      "format": "{:.1f}%",
+      "statement": "Federal revenue in FY2040, % of GDP, the plan as booked (budget model)",
+      "figures": [
+        "2040"
+      ]
+    },
+    "rev-2040-law": {
+      "kind": "cell",
+      "file": "models/data/whole-federal-budget.csv",
+      "where": {
+        "scenario": "current_law",
+        "year": "2040"
+      },
+      "column": "revenue_pct_gdp",
+      "format": "{:.1f}%",
+      "statement": "Federal revenue in FY2040, % of GDP, under current law (budget model)",
+      "figures": [
+        "2040"
+      ]
+    },
+    "spend-2040": {
+      "kind": "cell",
+      "file": "models/data/whole-federal-budget.csv",
+      "where": {
+        "scenario": "booked_plan",
+        "year": "2040"
+      },
+      "column": "primary_spending_pct_gdp",
+      "format": "{:.1f}%",
+      "statement": "Federal spending before interest (primary spending) in FY2040, % of GDP, the plan as booked (budget model)",
+      "figures": [
+        "2040"
+      ]
+    },
+    "spend-2040-law": {
+      "kind": "cell",
+      "file": "models/data/whole-federal-budget.csv",
+      "where": {
+        "scenario": "current_law",
+        "year": "2040"
+      },
+      "column": "primary_spending_pct_gdp",
+      "format": "{:.1f}%",
+      "statement": "Federal spending before interest (primary spending) in FY2040, % of GDP, under current law (budget model)",
+      "figures": [
+        "2040"
+      ]
+    },
+    "int-2040": {
+      "kind": "cell",
+      "file": "models/data/whole-federal-budget.csv",
+      "where": {
+        "scenario": "booked_plan",
+        "year": "2040"
+      },
+      "column": "interest_pct_gdp",
+      "format": "{:.1f}%",
+      "statement": "Net interest in FY2040, % of GDP, the plan as booked (budget model)",
+      "figures": [
+        "2040"
+      ]
+    },
+    "int-2040-law": {
+      "kind": "cell",
+      "file": "models/data/whole-federal-budget.csv",
+      "where": {
+        "scenario": "current_law",
+        "year": "2040"
+      },
+      "column": "interest_pct_gdp",
+      "format": "{:.1f}%",
+      "statement": "Net interest in FY2040, % of GDP, under current law (budget model)",
+      "figures": [
+        "2040"
+      ]
+    },
+    "debt-2056-funds": {
+      "kind": "cell",
+      "file": "models/data/whole-federal-debt-two-ways.csv",
+      "where": {
+        "year": "2056"
+      },
+      "column": "funds_break_even_debt_pct_gdp",
+      "format": "{:.1f}%",
+      "statement": "Debt held by the public in FY2056, % of GDP, the plan as booked, if the Social Security and health fund surpluses did not lower borrowing (the funds-break-even view)",
+      "figures": [
+        "2056"
+      ]
+    },
+    "path-plan": {
+      "kind": "series",
+      "file": "models/data/whole-federal-budget.csv",
+      "where": {
+        "scenario": "booked_plan"
+      },
+      "x": "year",
+      "y": "debt_public_pct_gdp",
+      "from": 2029,
+      "to": 2056,
+      "statement": "Debt held by the public, % of GDP, FY2029-2056, the plan as booked (budget model)",
+      "figures": [
+        "2029",
+        "2056"
+      ]
+    },
+    "path-law": {
+      "kind": "series",
+      "file": "models/data/whole-federal-budget.csv",
+      "where": {
+        "scenario": "current_law"
+      },
+      "x": "year",
+      "y": "debt_public_pct_gdp",
+      "from": 2029,
+      "to": 2056,
+      "statement": "Debt held by the public, % of GDP, FY2029-2056, under current law (budget model)",
+      "figures": [
+        "2029",
+        "2056"
+      ]
+    },
+    "hh-q1": {
+      "kind": "table",
+      "file": "dossiers/foundations/fair-financing/notes/household-distribution.md",
+      "section": "1. R05: earnings, disposable cash and resources, kept apart",
+      "row": "Net (D3, scenario Q-G)",
+      "column": "Q1",
+      "format": "${:,.0f}",
+      "sign": true,
+      "statement": "The lowest fifth: net change a household a year, FY2030-39 average (household model, D3 scenario Q-G)",
+      "figures": [
+        "2030",
+        "39"
+      ]
+    },
+    "hh-q2": {
+      "kind": "table",
+      "file": "dossiers/foundations/fair-financing/notes/household-distribution.md",
+      "section": "1. R05: earnings, disposable cash and resources, kept apart",
+      "row": "Net (D3, scenario Q-G)",
+      "column": "Q2",
+      "format": "${:,.0f}",
+      "sign": true,
+      "statement": "The second fifth: net change a household a year, FY2030-39 average (household model, D3 scenario Q-G)",
+      "figures": [
+        "2030",
+        "39"
+      ]
+    },
+    "hh-q3": {
+      "kind": "table",
+      "file": "dossiers/foundations/fair-financing/notes/household-distribution.md",
+      "section": "1. R05: earnings, disposable cash and resources, kept apart",
+      "row": "Net (D3, scenario Q-G)",
+      "column": "Q3",
+      "format": "${:,.0f}",
+      "sign": true,
+      "statement": "The middle fifth: net change a household a year, FY2030-39 average (household model, D3 scenario Q-G)",
+      "figures": [
+        "2030",
+        "39"
+      ]
+    },
+    "hh-q4": {
+      "kind": "table",
+      "file": "dossiers/foundations/fair-financing/notes/household-distribution.md",
+      "section": "1. R05: earnings, disposable cash and resources, kept apart",
+      "row": "Net (D3, scenario Q-G)",
+      "column": "Q4",
+      "format": "${:,.0f}",
+      "sign": true,
+      "statement": "The fourth fifth: net change a household a year, FY2030-39 average (household model, D3 scenario Q-G)",
+      "figures": [
+        "2030",
+        "39"
+      ]
+    },
+    "hh-q5": {
+      "kind": "table",
+      "file": "dossiers/foundations/fair-financing/notes/household-distribution.md",
+      "section": "1. R05: earnings, disposable cash and resources, kept apart",
+      "row": "Net (D3, scenario Q-G)",
+      "column": "Q5",
+      "format": "${:,.0f}",
+      "sign": true,
+      "statement": "The top fifth: net change a household a year, FY2030-39 average (household model, D3 scenario Q-G)",
+      "figures": [
+        "2030",
+        "39"
+      ]
+    },
+    "hh-q3-pay": {
+      "kind": "table",
+      "file": "dossiers/foundations/fair-financing/notes/household-distribution.md",
+      "section": "1. R05: earnings, disposable cash and resources, kept apart",
+      "row": "Earnings (pay)",
+      "column": "Q3",
+      "format": "${:,.0f}",
+      "sign": true,
+      "statement": "The middle fifth, earnings (pay): change a household a year, FY2030-39 average (household model)",
+      "figures": [
+        "2030",
+        "39"
+      ]
+    },
+    "hh-q3-capital": {
+      "kind": "table",
+      "file": "dossiers/foundations/fair-financing/notes/household-distribution.md",
+      "section": "1. R05: earnings, disposable cash and resources, kept apart",
+      "row": "Capital income",
+      "column": "Q3",
+      "format": "${:,.0f}",
+      "sign": true,
+      "statement": "The middle fifth, capital income: change a household a year, FY2030-39 average (household model)",
+      "figures": [
+        "2030",
+        "39"
+      ]
+    },
+    "hh-q3-tax": {
+      "kind": "table",
+      "file": "dossiers/foundations/fair-financing/notes/household-distribution.md",
+      "section": "1. R05: earnings, disposable cash and resources, kept apart",
+      "row": "Direct taxes and contributions",
+      "column": "Q3",
+      "format": "${:,.0f}",
+      "sign": true,
+      "statement": "The middle fifth, direct taxes and contributions (payroll and health contributions counted): change a household a year, FY2030-39 average (household model)",
+      "figures": [
+        "2030",
+        "39"
+      ]
+    },
+    "hh-q3-cash": {
+      "kind": "table",
+      "file": "dossiers/foundations/fair-financing/notes/household-distribution.md",
+      "section": "1. R05: earnings, disposable cash and resources, kept apart",
+      "row": "Cash benefits",
+      "column": "Q3",
+      "format": "${:,.0f}",
+      "sign": true,
+      "statement": "The middle fifth, cash benefits: change a household a year, FY2030-39 average (household model)",
+      "figures": [
+        "2030",
+        "39"
+      ]
+    },
+    "hh-q3-health": {
+      "kind": "table",
+      "file": "dossiers/foundations/fair-financing/notes/household-distribution.md",
+      "section": "1. R05: earnings, disposable cash and resources, kept apart",
+      "row": "Health premiums and out-of-pocket costs",
+      "column": "Q3",
+      "format": "${:,.0f}",
+      "sign": true,
+      "statement": "The middle fifth, health premiums and out-of-pocket costs no longer paid: change a household a year, FY2030-39 average (household model)",
+      "figures": [
+        "2030",
+        "39"
+      ]
+    },
+    "hh-q3-consumption": {
+      "kind": "table",
+      "file": "dossiers/foundations/fair-financing/notes/household-distribution.md",
+      "section": "1. R05: earnings, disposable cash and resources, kept apart",
+      "row": "Consumption taxes and fees",
+      "column": "Q3",
+      "format": "${:,.0f}",
+      "sign": true,
+      "statement": "The middle fifth, consumption taxes and fees: change a household a year, FY2030-39 average (household model)",
+      "figures": [
+        "2030",
+        "39"
+      ]
+    },
+    "hh-q3-services": {
+      "kind": "table",
+      "file": "dossiers/foundations/fair-financing/notes/household-distribution.md",
+      "section": "1. R05: earnings, disposable cash and resources, kept apart",
+      "row": "Noncash benefits (SNAP) and services in kind",
+      "column": "Q3",
+      "format": "${:,.0f}",
+      "sign": true,
+      "statement": "The middle fifth, noncash benefits (SNAP) and services in kind, at cost: change a household a year, FY2030-39 average (household model)",
+      "figures": [
+        "2030",
+        "39"
+      ]
+    },
+    "risk-03": {
+      "kind": "table",
+      "file": "dossiers/foundations/risk/risk-register.md",
+      "section": "By size against the debt goal",
+      "row": "RSK-03",
+      "column": "FY2056 debt, points",
+      "format": "{:.1f}",
+      "sign": true,
+      "statement": "RSK-03, the states' payment into the health plan and long-term care struck down: FY2056 debt, points, if it happens and nothing replaces it (risk register)",
+      "figures": [
+        "2056"
+      ]
+    },
+    "risk-07": {
+      "kind": "table",
+      "file": "dossiers/foundations/risk/risk-register.md",
+      "section": "By size against the debt goal",
+      "row": "RSK-07",
+      "column": "FY2056 debt, points",
+      "format": "{:.1f}",
+      "sign": true,
+      "statement": "RSK-07, interest rates one point above CBO's path from FY2035: FY2056 debt, points (risk register)",
+      "figures": [
+        "2056",
+        "2035"
+      ]
+    },
+    "risk-04": {
+      "kind": "table",
+      "file": "dossiers/foundations/risk/risk-register.md",
+      "section": "By size against the debt goal",
+      "row": "RSK-04",
+      "column": "FY2056 debt, points",
+      "format": "{:.1f}",
+      "sign": true,
+      "statement": "RSK-04, revenue yields fall short together: FY2056 debt, points (risk register)",
+      "figures": [
+        "2056"
+      ]
+    },
+    "risk-13": {
+      "kind": "table",
+      "file": "dossiers/foundations/risk/risk-register.md",
+      "section": "By size against the debt goal",
+      "row": "RSK-13",
+      "column": "FY2056 debt, points",
+      "format": "{:.1f}",
+      "sign": true,
+      "statement": "RSK-13, long-term care use at Urban's estimate, above the booked cost: FY2056 debt, points (risk register)",
+      "figures": [
+        "2056"
+      ]
+    },
+    "risk-05": {
+      "kind": "table",
+      "file": "dossiers/foundations/risk/risk-register.md",
+      "section": "By size against the debt goal",
+      "row": "RSK-05",
+      "column": "FY2056 debt, points",
+      "format": "{:.1f}",
+      "sign": true,
+      "statement": "RSK-05, employers pass on only half of their health savings as pay: FY2056 debt, points (risk register)",
+      "figures": [
+        "2056"
+      ]
+    },
+    "risk-06": {
+      "kind": "table",
+      "file": "dossiers/foundations/risk/risk-register.md",
+      "section": "By size against the debt goal",
+      "row": "RSK-06",
+      "column": "FY2056 debt, points",
+      "format": "{:.1f}",
+      "sign": true,
+      "statement": "RSK-06, the VAT, its rebate and its price step never enacted: FY2056 debt, points (risk register)",
+      "figures": [
+        "2056"
+      ]
+    },
+    "risk-08": {
+      "kind": "table",
+      "file": "dossiers/foundations/risk/risk-register.md",
+      "section": "By size against the debt goal",
+      "row": "RSK-08",
+      "column": "FY2056 debt, points",
+      "format": "{:.1f}",
+      "sign": true,
+      "statement": "RSK-08, defense grows with the economy after FY2036 instead of with prices: FY2056 debt, points (risk register)",
+      "figures": [
+        "2056",
+        "2036"
+      ]
+    },
+    "risks-total": {
+      "kind": "count",
+      "file": "dossiers/foundations/risk/risks.csv",
+      "where": {},
+      "format": "{}",
+      "statement": "Risks in the whole-plan risk register (rows of risks.csv)"
+    },
+    "risks-law": {
+      "kind": "count",
+      "file": "dossiers/foundations/risk/risks.csv",
+      "where": {
+        "standing": "in the law"
+      },
+      "format": "{}",
+      "statement": "Risks whose backup is in the law (works without a new decision)"
+    },
+    "risks-named": {
+      "kind": "count",
+      "file": "dossiers/foundations/risk/risks.csv",
+      "where": {
+        "standing": "named only"
+      },
+      "format": "{}",
+      "statement": "Sized risks whose backup is named only (return-plan items, DEC-2026-12-08-03), not automatic"
+    },
+    "risks-unsized": {
+      "kind": "count",
+      "file": "dossiers/foundations/risk/risks.csv",
+      "where": {
+        "size": "not_sized",
+        "standing": "not yet written"
+      },
+      "format": "{}",
+      "statement": "Risks not yet sized, whose backup is not yet written"
+    },
+    "levels": {
+      "kind": "levels",
+      "file": "agenda/agenda.csv",
+      "statuses": [
+        "decided",
+        "chosen"
+      ],
+      "statement": "Adopted items (status decided or chosen) in the agenda register, counted by home dossier and level"
+    },
+    "items-adopted": {
+      "kind": "count",
+      "file": "agenda/agenda.csv",
+      "where": {
+        "status": [
+          "decided",
+          "chosen"
+        ]
+      },
+      "format": "{:,}",
+      "statement": "Adopted items in the agenda register (status decided or chosen)"
+    },
+    "items-l3": {
+      "kind": "count",
+      "file": "agenda/agenda.csv",
+      "where": {
+        "status": [
+          "decided",
+          "chosen"
+        ],
+        "level": "L3"
+      },
+      "format": "{:,}",
+      "statement": "Adopted items at L3, specified (agenda register)"
+    },
+    "items-l2": {
+      "kind": "count",
+      "file": "agenda/agenda.csv",
+      "where": {
+        "status": [
+          "decided",
+          "chosen"
+        ],
+        "level": "L2"
+      },
+      "format": "{:,}",
+      "statement": "Adopted items at L2, designed (agenda register)"
+    },
+    "items-l1": {
+      "kind": "count",
+      "file": "agenda/agenda.csv",
+      "where": {
+        "status": [
+          "decided",
+          "chosen"
+        ],
+        "level": "L1"
+      },
+      "format": "{:,}",
+      "statement": "Adopted items at L1, a direction (agenda register)"
+    },
+    "items-later": {
+      "kind": "count",
+      "file": "agenda/agenda.csv",
+      "where": {
+        "status": [
+          "decided",
+          "chosen"
+        ],
+        "home_dossier": [
+          "agenda/ai",
+          "agenda/amendments",
+          "agenda/competition",
+          "agenda/education",
+          "agenda/executive-power",
+          "agenda/national-security",
+          "agenda/public-safety",
+          "agenda/rights",
+          "agenda/social-security"
+        ]
+      },
+      "format": "{:,}",
+      "statement": "Adopted items homed in the later-wave topics (education and wave three), agenda register"
+    },
+    "aim-miss": {
+      "kind": "derived",
+      "op": "sub",
+      "of": [
+        "debt-2056",
+        "aim-95"
+      ],
+      "format": "{:.1f}",
+      "statement": "How far booked FY2056 debt is above the 95% aim (DEC-2026-12-05-11), in points of GDP: booked debt less 95"
+    },
+    "goal-room": {
+      "kind": "derived",
+      "op": "sub",
+      "of": [
+        "goal-100",
+        "debt-2056"
+      ],
+      "format": "{:.1f}",
+      "statement": "How far booked FY2056 debt is under the 100% goal (DEC-2026-12-03-01), in points of GDP: 100 less booked debt"
+    },
+    "debt-peak": {
+      "kind": "peak",
+      "file": "models/data/whole-federal-budget.csv",
+      "where": {
+        "scenario": "booked_plan"
+      },
+      "x": "year",
+      "y": "debt_public_pct_gdp",
+      "from": 2029,
+      "to": 2056,
+      "format": "{value:.0f}% of GDP in {year}",
+      "statement": "The highest debt held by the public reaches on the booked path, FY2029-2056, % of GDP, and its year (budget model)"
+    },
+    "lose-any": {
+      "kind": "table",
+      "file": "dossiers/foundations/fair-financing/notes/household-distribution.md",
+      "section": "2. R06: winners and losers by kind of household",
+      "row": "All households",
+      "match": {
+        "Scope": "Q1-Q4"
+      },
+      "column": "Share losing",
+      "format": "{:.0f}%",
+      "statement": "Households in the bottom four fifths that lose anything, FY2030-39 average (household model, R06)"
+    },
+    "lose-any-wa": {
+      "kind": "table",
+      "file": "dossiers/foundations/fair-financing/notes/household-distribution.md",
+      "section": "2. R06: winners and losers by kind of household",
+      "row": "Working-age, no children (workers without children)",
+      "match": {
+        "Scope": "Q1-Q4"
+      },
+      "column": "Share losing",
+      "format": "{:.0f}%",
+      "statement": "Working-age households without children in the bottom four fifths that lose anything, FY2030-39 average (household model, R06)"
+    }
+  },
+  "reading_key": [
+    "Debt held by the public is what the federal government owes to lenders outside itself. It is shown as a share of the economy (GDP), so a change of one point means one percent of GDP.",
+    "\"As booked\" means with every decision so far entered in the project's budget model. \"Today's law\" means the law as it will stand when the plan would begin, if nothing changes.",
+    "Fifths rank households by income into five equal groups. Figures are averages; households within a fifth differ.",
+    "Every figure is the project's own estimate on its own models, not an official score. The small number beside each one opens its source."
+  ]
+}
