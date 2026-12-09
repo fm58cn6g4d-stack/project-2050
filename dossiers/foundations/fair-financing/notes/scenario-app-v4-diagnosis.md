@@ -95,7 +95,13 @@ Re-run on main at `a375421` (app version 0.4.3, after #672-#675), the same way: 
 
 ### The order of work (round 2)
 
-1. **Version 5.0 (this note's PR): N1-N7 and U10, U11.** No figure moves.
-2. **Then F7** (budget authority for groups) **and F5** (labeled response ranges), each in its own PR, as context allows.
+1. **Version 5.0 (#676): N1-N7 and U10, U11.** No figure moves.
+2. **Version 5.1: F7 and F5** (budget authority for groups; how people and the economy respond, as labeled ranges). How F5 is sized, all from the repository:
+   - **The economy's feedback:** the symmetric half of the pre-registered dynamic layer (`fiscal_dynamic_params.json`, registered November 24; no amendment touches it). It is applied to the booked plan and to the scenario alike, and the page shows the difference. The page reproduces `fiscal_dynamic.run` (reading A) year by year: the booked plan 96.94% and current law 208.47% in FY2056 at the central end (tested).
+   - **People's response to a static payroll or individual income tax edit:** about e × τ/(1 − τ) of the change.
+     - τ: 28.0%, CBO's effective marginal tax rate on labor income in 2030 (publication 61882, table 2; SRC-1151).
+     - e for payroll edits: 0.1-0.3, the earnings elasticity (CBO working paper 2012-12, SRC-6169), as the registration uses it for N-CONTRIB.
+     - e for income tax edits: 0.12-0.40, the elasticity of taxable income, around the project's working 0.25 (`stack-2026-11-16.md` part 3.1; EV-CAR-720 for the top-end view).
+   - **Not sized:** the corporate rate in points already counts companies' response (CBO's conventional score), and so do the plan's own lines. A corporate percent edit, customs and excises are left unsized, and the page says so.
 
 Each PR keeps the booked plan exactly (tested) and books nothing.

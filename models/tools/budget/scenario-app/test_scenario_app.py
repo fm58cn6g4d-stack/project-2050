@@ -479,6 +479,65 @@ console.log(JSON.stringify({all:all,one:one,rev:rev,r:r,fwd:Core.totals(r,[]).de
         g1 = next(p for p in DATA["taxes"]["plan"] if p["id"] == "G1")
         self.assertEqual(g1["label"], "G1: Corporate rate 21% to 28%")
 
+    def test_economy_feedback_reproduces_the_dynamic_layer(self):
+        # v5 (diagnosis F5): the page's feedback is fiscal_dynamic.run (reading A, no channels), year by year, on the
+        # booked plan and on current law, at each end (to 0.0001 point: the page carries totals to $0.001B); with no
+        # edits the scenario's range is zero
+        sys.path.insert(0, os.path.join(A.ROOT, "models", "bookings")); sys.path.insert(0, os.path.join(A.ROOT, "models", "tools"))
+        import fiscal_dynamic as FD
+        bk = FD.FP.Booked()
+        law = {y: bk.rows[y]["baseline_debt_bn"] for y in FD.YEARS}
+        o = node("var o={};['low','central','high'].forEach(function(e){o[e]=[Core.feedback(Core.totals([],[]),e),Core.feedback(Core.law(),e)];});"
+                 "o.none=Core.feedbackRange(Core.totals([],[]));console.log(JSON.stringify(o));")
+        for e in ("low", "central", "high"):
+            p, b = FD.run(bk, bk.debt, bk.gdp, None, fb_end=e, reference="A"), FD.run(bk, law, bk.gdp, None, fb_end=e, reference="A")
+            for i, y in enumerate(A.YB):
+                self.assertAlmostEqual(o[e][0][i], p[y]["debt_gdp"], places=4, msg="plan %s FY%d" % (e, y))
+                self.assertAlmostEqual(o[e][1][i], b[y]["debt_gdp"], places=4, msg="law %s FY%d" % (e, y))
+        for e in ("conv", "low", "central", "high"):
+            self.assertAlmostEqual(o["none"][e], 0, places=9)
+        # a scenario that lowers debt gets lower debt still from the feedback, more at the high end
+        r = node("var t=Core.totals([Core.makeRecord('tax','iit',{type:'pct',pct:5,from:2030,values:{}})],[]);console.log(JSON.stringify(Core.feedbackRange(t)));")
+        self.assertTrue(r["conv"] < 0 and r["high"] < r["central"] < r["low"] < r["conv"], r)
+
+    def test_people_response_is_a_labeled_range_by_tax(self):
+        R = DATA["response"]
+        k = R["tau"] / (1 - R["tau"])
+        o = node("var mk=function(id,t,p){return Core.makeRecord('tax',id,{type:t,pct:p,from:2030,values:{}});};"
+                 "var ss=mk('pay_ss','ratepts',1), iit=mk('iit','pct',5), cr=mk('corp','ratepts',3), cp=mk('corp','pct',5), cu=mk('customs','pct',5);"
+                 "var B=Core.pct(Core.totals([],[]),'debt_public',2056), d=function(r){return Core.pct(Core.totals([r],[]),'debt_public',2056)-B;};"
+                 "console.log(JSON.stringify({ss:Core.response(ss),iit:Core.response(iit),cr:Core.response(cr),cp:Core.response(cp),cu:Core.response(cu),"
+                 "pr:Core.peopleRange([ss,iit,cr]),dss:d(ss),diit:d(iit),tot:Core.pct(Core.totals([ss,iit,cr],[]),'debt_public',2056)-B,"
+                 "pl:Core.response(Core.makeRecord('plantax','G1',{type:'pct',pct:-10,from:2030,values:{}}))}));")
+        for e in ("low", "central", "high"):
+            self.assertAlmostEqual(o["ss"][e], R["payroll"][e] * k, places=9)
+            self.assertAlmostEqual(o["iit"][e], R["individual"][e] * k, places=9)
+            # the response adds back its share of each sized edit's own FY2056 effect; the corporate rate is already conventional
+            self.assertAlmostEqual(o["pr"][e], -(o["ss"][e] * o["dss"] + o["iit"][e] * o["diit"]), places=9)
+        self.assertTrue(0 < o["pr"]["low"] < o["pr"]["central"] < o["pr"]["high"] < -o["tot"])
+        self.assertEqual(o["cr"]["kind"], "included")
+        self.assertEqual(o["pl"]["kind"], "included")
+        self.assertEqual(o["cp"]["kind"], "unsized")
+        self.assertEqual(o["cu"]["kind"], "unsized")
+        self.assertAlmostEqual(R["tau"], 0.280)   # CBO publication 61882, table 2, 2030: 27.996 (SRC-1151)
+        # the totals never include it: the same edits' totals are the static ones
+        t = node("console.log(JSON.stringify(Core.pct(Core.totals([Core.makeRecord('tax','pay_ss',{type:'ratepts',pct:1,from:2030,values:{}})],[]),'debt_public',2056)));")
+        self.assertAlmostEqual(t, o["dss"] + node("console.log(JSON.stringify(Core.pct(Core.totals([],[]),'debt_public',2056)));"), places=9)
+
+    def test_group_budget_authority(self):
+        # v5 (diagnosis F7): a group's budget authority is the share-weighted sum of its members' that carry it
+        acc = {a[0]: a for a in DATA["accounts"]}
+        g = next(g for g in DATA["groups"] if g["label"].startswith("Defense"))
+        o = node("console.log(JSON.stringify(Core.groupBA(%s)));" % json.dumps(g["members"]))
+        have = [m for m in g["members"] if acc[m[0]][9]]
+        self.assertEqual(o["n"], len(have))
+        self.assertTrue(0 < len(have) < len(g["members"]))
+        i = DATA["meta"]["years"].index(2026)
+        self.assertAlmostEqual(o["ba"][i], sum(m[1] * (acc[m[0]][9][i] or 0) for m in have), places=3)
+        self.assertAlmostEqual(o["out"][i], sum(m[1] * (acc[m[0]][5][i] or 0) for m in have), places=3)
+        mand = next(g for g in DATA["groups"] if all(not acc[m[0]][9] for m in g["members"]))
+        self.assertIsNone(node("console.log(JSON.stringify(Core.groupBA(%s)));" % json.dumps(mand["members"])))
+
     def test_plan_tax_lines(self):
         s15 = next(p for p in self.T["plan"] if p["id"] == "SETTLEMENT-S15")
         self.assertEqual(s15["cat"], "rev_other")
