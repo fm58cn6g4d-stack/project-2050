@@ -63,6 +63,14 @@ class Runner(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(r.stdout.splitlines(), ["1 slow", "2 fast", "slow", "3 reader"])
 
+    def test_one_job_runs_in_list_order(self):
+        steps = "@ first ~1\necho first >> order.txt\n@ long ~500\necho long >> order.txt\n"
+        r = run(steps, self.build, "--jobs", "1", "--no-cache")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        with open(os.path.join(self.build, "order.txt")) as f:
+            self.assertEqual(f.read().split(), ["first", "long"])
+        self.assertNotEqual(run("@ a\necho a\n", self.build, "--jobs", "0").returncode, 0)
+
     def test_failure_stops_and_returns_the_status(self):
         steps = """\
         @ bad
