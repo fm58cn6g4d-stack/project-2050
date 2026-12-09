@@ -11,7 +11,7 @@ Role: the scenario app's source and build: a single page where Espen edits feder
 
 **Version 3** (December 9, R24.6) adds editing by tax source: a "Tax lines" tab (current-law receipts by source, from `models/data/budget/receipts/`) and "The plan's taxes" (the booked plan's own tax lines, scaled), on the same additive rules as spending (`DEC-2026-12-04-11`, `DEC-2026-12-06-08`), with JCT's tax expenditures beside receipts and never in totals. It is described in [`scenario-app-v3.md`](../../../../dossiers/foundations/fair-financing/notes/scenario-app-v3.md).
 
-**Version 4** (from December 9, `DEC-2026-12-09-07`) works down the ranked list in [`scenario-app-v4-diagnosis.md`](../../../../dossiers/foundations/fair-financing/notes/scenario-app-v4-diagnosis.md). Its first step changes no figure:
+**Version 4** (from December 9; Espen's direction, recorded in #671) works down the ranked list in [`scenario-app-v4-diagnosis.md`](../../../../dossiers/foundations/fair-financing/notes/scenario-app-v4-diagnosis.md). Its first step changes no figure:
 - a "Start here" box of plain questions that open the right line with the change filled in, a "Words on this page" fold and jump links;
 - the editor moved up, right under the whole budget; the what-if cases shown one line each, details folded;
 - "compared with" the booked plan or current law for the cards and the whole-budget table;

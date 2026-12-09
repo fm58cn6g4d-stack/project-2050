@@ -1,6 +1,6 @@
 # The scenario app: what to improve next (version 4 diagnosis)
 
-Role: a ranked list of what makes the scenario app confusing, slow or misleading for Espen, and where it departs from how the real federal budget works, with what to change and why. It is the work list for version 4 (`DEC-2026-12-09-07`, recorded in #671). Status: **diagnosis, December 9, 2026**, on main at `86503d5` (app version 3, after #670). It books nothing and changes no code, input or figure. Earlier notes: [`scenario-app-v1.md`](scenario-app-v1.md), [`scenario-app-v2.md`](scenario-app-v2.md), [`scenario-app-v3.md`](scenario-app-v3.md); Fable's review: [`../../notes/fable-scenario-app-review.md`](../../notes/fable-scenario-app-review.md).
+Role: a ranked list of what makes the scenario app confusing, slow or misleading for Espen, and where it departs from how the real federal budget works, with what to change and why. It is the work list for version 4 (Espen's direction of December 9, whose decision entry is in #671). Status: **diagnosis, December 9, 2026**, on main at `86503d5` (app version 3, after #670). It books nothing and changes no code, input or figure. Earlier notes: [`scenario-app-v1.md`](scenario-app-v1.md), [`scenario-app-v2.md`](scenario-app-v2.md), [`scenario-app-v3.md`](scenario-app-v3.md); Fable's review: [`../../notes/fable-scenario-app-review.md`](../../notes/fable-scenario-app-review.md).
 
 Espen, December 9: "Make the scenario app more intuitive and user friendly while continuing to improve fidelity to real U.S. financial and federal budget systems."
 
