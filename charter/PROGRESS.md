@@ -2,40 +2,40 @@
 
 Role: the live status of the plan (`charter/PLAN.md`, section 6): who is working, what is in motion, where each dossier stands, what comes next, known gaps and open questions for Espen. Only the lead edits it, folding in the "For the board" notes from workers' PRs (`DEC-2026-11-12-03`). Status: current. It holds no history: finished work is in Git and the PRs, decisions are in `charter/decisions.md`, and rules are in `charter/STANDARDS.md`.
 
-Updated December 9, 2026, about 03:30 UTC, by the Claude lead `session_01UQzgBshiSAzZZfvtH3WeaC`. The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
+Updated December 9, 2026, about 15:45 UTC, by the Claude lead `session_01UQzgBshiSAzZZfvtH3WeaC`. The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
 
 ## Standing sessions
 
 | Role | Session | Title | Since |
 | --- | --- | --- | --- |
 | Lead | `session_01UQzgBshiSAzZZfvtH3WeaC` | Project 2050: lead | December 7, about 16:20 UTC (handover from `session_01UQzgBw6nLUUC84Vch71h1T`, #650) |
-| Reviewer | `session_01UQzgBxMAogj6KWADAb1GRs` | Project 2050: reviewer | December 8, about 07:30 UTC; task `trig_01EVwmErxjdoEciDcUyogBNx` (minute 32, every three hours) |
+| Reviewer | `session_01UQzgBwsWQ5JYhVbkEkgPBT` | Project 2050: reviewer | December 9, about 09:30 UTC; task `trig_01Cv1SsBqBHM2GB14WkBxvCa` (minute 32, every three hours) |
 | Strategy | none live (`session_01UQzgBuA3EdnR7Dx4kUq1un` is archived) | | |
 
-### Lead picture: December 9, about 03:30 UTC
+### Lead picture: December 9, about 15:45 UTC
 
 **Whole budget, as booked on main (after #658):** FY2056 debt held by the public **96.64% of GDP**, FY2040 110.38%, FY2050 101.71%. The goal, under 100% (`DEC-2026-12-03-01`), passes with 3.4 points of room; the 95% aim (`DEC-2026-12-05-11`) is missed by 1.6 points. B3 is 7.0% on the FY2030-39 average and 10.5% at most in any year (`DEC-2026-12-08-02`, `-05`); A2 81.7%; F2 passes (thinnest +$181); Social Security's 75-year test passes (+0.24% of payroll, #654). The checkpoints are 110.377% (FY2040) and 101.710% (FY2050) (`DEC-2026-12-08-06`), and G20 B's path follows the booked line down to 96.64% in FY2056 (`DEC-2026-12-08-04`).
 
-**Where we are in the plan.** On the route back (`DEC-2026-12-05-26`): 1. the merge line is clear; 2. R24 through scenario app v2 is merged, R24.5 and R24.6 not started; **3. stage 2, booking P4: done** (#646, #647, #649, #654, #655, #658; the close memo is `dossiers/foundations/fair-financing/memos/R07-R17-stage2-close.md`); 4. stage H resumes next; 5. the outcomes refresh; 6. stage I.
+**Where we are in the plan.** On the route back (`DEC-2026-12-05-26`): 1. the merge line is clear; 2. R24 through scenario app v2 is merged, R24.5 and R24.6 not started; **3. stage 2, booking P4: done** (#646, #647, #649, #654, #655, #658; the close memo is `dossiers/foundations/fair-financing/memos/R07-R17-stage2-close.md`); **4. stage H: H10 and the "state of the plan" brief merged December 9** (#661, #662, #663, #664); H11, the release, waits on Espen's review (`DEC-2026-11-25-19`); 5. the outcomes refresh, next; R24.5 and R24.6 after stage H unless Espen says otherwise; 6. stage I.
 
 **Stage 2 closed, December 8-9.** #655 (batch 3b, the care delays) merged December 8 at 17:19 UTC; #657 recorded Espen's December 8 decisions (`DEC-2026-12-08-01` to `-06`); #658 (batches 4-11 in one PR, `DEC-2026-12-09-03`) merged December 9 at 03:01 UTC. The scenario app was republished after each (version 11 now).
 
+**December 9, after stage 2.** #660 (the speed-up, `DEC-2026-12-09-03`) merged at 12:08 UTC: the full checks take about 2 minutes instead of 7, with no output changed. Stage H resumed: #661 (H10, the site built from H8's content and H9's direction C: the day through three families, the toolkit page, the evidence page, 24 original pictures, every figure read from model outputs, the October edition retired) merged at about 12:35; #662 (two wording fixes) at 12:44; #663 (the plain "state of the plan" brief, `public/site/plan.html`, built from model outputs, closes RF-048) and #664 (the day page's surtax and "largest" fixes) after. Nothing is published; private review copies are under "Espen's pages".
+
 **Next, in order:**
 1. This board PR.
-2. Speeding up the full model run and checks (`DEC-2026-12-09-03`), started December 9 at Espen's word ("start the speed-up worker tonight"): a worker profiles `models/tools/run-all.sh`, runs independent steps in parallel, rebuilds only what a change touches and keeps unchanged household results.
-3. Stage H (the public site) resumes, then the outcomes refresh.
+2. Espen reviews the site and the brief (six questions below, 0m); H11's tier-3 PR follows: the reviewer's milestone review, the publishing workflow, `CONTRIBUTING.md`, and wiring `build_site.py --report`, `test_site.py`, `build_day.py --report`, `test_day.py`, `build_brief.py --report` and `test_brief.py` into `run-all.sh`/`run-checks.sh` (none are wired yet), dropping the two retired story lines.
+3. The outcomes refresh, while H11 waits on Espen.
 
 **Active sessions (cap 4 at once through December 13, `DEC-2026-12-07-04`):**
-- Reviewer `session_01UQzgBxMAogj6KWADAb1GRs` (about 470,000 tokens December 8 evening; hand over near 550,000).
-- Speed-up worker `session_01UQzgBsZWa4ZEeo2DKmrFv9` (started December 9, about 03:09 UTC): profiles and speeds up `models/tools/run-all.sh` and the full checks with no change to any output; branch `claude/run-all-speedup`.
-- Done, nothing open; Espen may archive: the stage 2 worker `session_01UQzgBt7rkeNyN2cU7cDEwN` (#655, #658); #654's author `session_01UQzgBxMvCSJatduiihkULC`; the former reviewer `session_01UQzgBuG5d4DcHLfXQUY9Ca`; and the idle sessions listed in this file's December 7 version.
-- The stage 2 branches (`claude/r07-r17-stage2-*`) are merged history and may be deleted.
+- Reviewer `session_01UQzgBwsWQ5JYhVbkEkgPBT` (about 226,000 tokens at 15:30 UTC).
+- Done, nothing open; Espen may archive: the H10 worker `session_01UQzgBuAfSjbTbktgN4ZYv7` (#661, #662); the brief worker `session_01UQzgBtYVq8S9ZZxGWnQ6Gu` (#663, #664); the speed-up worker `session_01UQzgBsZWa4ZEeo2DKmrFv9` (#660); the former reviewer `session_01UQzgBxMAogj6KWADAb1GRs`; and those listed in this file's December 9, 03:30 version.
 
-**Merge line:** this board PR, then the speed-up PR when it is ready.
+**Merge line:** this board PR.
 
-**Scheduled:** the lead's safety net (one-shot, re-armed every three hours); the reviewer's task `trig_01EVwmErxjdoEciDcUyogBNx`. Disabled, not deleted: the former reviewers' `trig_01WgbahuYMpDyErBZ35M4NGo` and `trig_014AEiNW13ypTaRfYyVMFy5q`, and the former lead's `trig_01KBipAneq1ZPMHEQpGwsToL`.
+**Scheduled:** the lead's safety net (one-shot, re-armed every three hours); the reviewer's task `trig_01Cv1SsBqBHM2GB14WkBxvCa`. Disabled, not deleted: the former reviewers' `trig_01EVwmErxjdoEciDcUyogBNx`, `trig_01WgbahuYMpDyErBZ35M4NGo` and `trig_014AEiNW13ypTaRfYyVMFy5q`, and the former lead's `trig_01KBipAneq1ZPMHEQpGwsToL`.
 
-**Waiting on Espen:** the label on this board PR.
+**Waiting on Espen:** the label on this board PR; the review of the site and the brief (0m).
 
 **Owed (each with its owner):**
 - Stale text the #658 review found (the next PR that touches each file): `dossiers/foundations/democratic-renewal/6-cost.md` lines 8, 38, 199-213 and 233 (pre-trim CAP-7/7S sizes); `dossiers/immigration/6-cost.md` lines 165, 173 and 197 (86.1/16.9); the close memo's line 145, which credits the 75-year transfer to #655 instead of #654.
@@ -44,9 +44,10 @@ Updated December 9, 2026, about 03:30 UTC, by the Claude lead `session_01UQzgBsh
   - RF-560: the stack cap does not net G24 B's two surtax points (about +0.4-0.5 point of FY2056 debt);
   - RF-015: FY2036 is still short in the general fund ($66.6B on main);
   - C6 and row 13's builder half wait for the demand-responsive energy model (`DEC-2026-12-04-48`);
-  - an editor's reread of the essays behind the `test_story` claim anchors (failing since late October, outside the checks);
   - G20 B's path after FY2056 has no target;
   - RF-070/071, RF-072, RF-094 and RF-100.
+- Stale lines found in stage H's reread (owners at their next PR): `dossiers/immigration/6-cost.md` line 44; `care/4bcd-specification.md` FAM-2.02 and `care/4-specification.md` HLT-7.17; `clean-power/4-specification.md` REV-C1A.01; `democratic-renewal/7-validation.md` and its `6-cost.md` line 214; `care/6bcd-cost.md` part 3; fair financing's `2-settlement.md` surtax timing (FY2037 with the third point, P4; the day page then gives the rate again); `agenda/agenda.csv` lists fair financing's adopted revenue items at L1, behind the settlement's G memos.
+- Optional: a one-pass rewrite of the booking checks' shared sums (`take_home_vat.build`, `health_cost_review.unified_package`) could bring the full checks to about 1 minute (#660's author).
 - Every priced row maps to the account record (`DEC-2026-12-06-17`): every booking.
 - The F2 escalation gap (RF-543): the lead reports F2 changes to Espen by hand until `goal_cost.py` exports each crossing.
 - December 4 items:
@@ -61,6 +62,8 @@ Updated December 9, 2026, about 03:30 UTC, by the Claude lead `session_01UQzgBsh
 - P4: https://claude.ai/artifact/7wXMpJYa2hHyo5Jf5sbHfu
 - B3 guard sketch: https://claude.ai/artifact/GCZaXjxLXQGLs5KfQ1ZH5u
 - The scenario app: https://claude.ai/artifact/WeraJcj2PJZSpvWSz3qgva
+- The site, private review copy (H10): https://claude.ai/artifact/H2UimF76kxBXwU9nEC4rPQ
+- The "state of the plan" brief, private review copy: https://claude.ai/artifact/TjFNrynFx7n1Vbxi3YRbWo
 
 The page artifacts are owned by Espen's account; a new lead can republish them.
 
@@ -73,6 +76,7 @@ The page artifacts are owned by Espen's account; a new lead can republish them.
 - `charter/rules-in-force.md` has a 1,200-word limit; keep decision-status notes short.
 
 **Former standing sessions** (the most recent; earlier ones are in this file's Git history):
+- Reviewer `session_01UQzgBxMAogj6KWADAb1GRs`: PRs #657 to #660, December 8-9 (handed over December 9 at about 09:30 UTC, at about 634,000 tokens; its task `trig_01EVwmErxjdoEciDcUyogBNx` is disabled; no outstanding change requests).
 - Reviewer `session_01UQzgBuG5d4DcHLfXQUY9Ca`: PRs #653 to #655 and the December 7-8 reviews, December 7-8 (handed over December 8 at about 07:30 UTC, at about 547,000 tokens; its task `trig_01WgbahuYMpDyErBZ35M4NGo` is disabled; no outstanding change requests).
 - Reviewer `session_01UQzgBtNKtpn6mZv5V184EU`: PRs #602 to #652, December 5-7 (handed over at about 471,000 tokens; its task `trig_014AEiNW13ypTaRfYyVMFy5q` is disabled; no outstanding change requests).
 - Lead `session_01UQzgBw6nLUUC84Vch71h1T`: December 5-7. It covered:
@@ -192,7 +196,7 @@ Moved here from older board notes so they are not lost; each is also acted on in
   - Reserved source blocks live in `library/reserved-blocks.csv`; a new dossier adds its row there (#312).
   - `catalog-facts.csv` dates depend on the clone's history depth, so the file is refreshed, never checked.
 - **Out-of-date status lines in dossier files:** fixed by #326 except the secure floor's (after #330) and clean power's (after its memo answers).
-- **Public pages:** two story claims (`q4`, `downside`) cite figures that PR #45 changed; the page stays pinned to its evidence commit until an editor rereads it. `public/site/index.html` is pinned to an older commit and is rebuilt in stage H.
+- **Public pages:** the October edition, with its stale `q4` and `downside` claims, was retired in H10 (#661); the site's and the brief's `--check` builders are not yet in the checks (H11).
 - **Legacy outputs:** the legacy suite still writes reports into `legacy/index/` and `legacy/sources/` until each core model is rebuilt (`models/README.md`).
 
 ## Directions for later stages
@@ -213,5 +217,7 @@ Moved here from older board notes so they are not lost; each is also acted on in
 0k. **From the Fable review (December 3), as each lands:** approve Fable 2a's workforce model design; approve or change the proposed outcome-target numbers; choose among the B3 lever options; later, decide Social Security's sizing from the analysis (`DEC-2026-12-03-03`) and the states' payment fallback (`-07`).
 
 0l. Answered: the route back to the stages is confirmed (`DEC-2026-12-05-26`), with R24 as its step 2.
+
+0m. **Stage H review (not blocking; before H11):** on the site (#661): (1) are the original flat pictures good enough for a first public edition, or redraw final art; (2) confirm direction C (`DEC-2026-11-25-34`) or say what to change; (3) is the money scene's plain framing (deficit, 95% aim missed) right. On the brief (#663), each recommended "keep": (4) state the 1.6-point miss on the 95% aim up front; (5) say each of the seven unbacked risks alone would push FY2056 debt above the goal (largest +32.3 points); (6) show the top fifth's loss (about −$71,800 a household a year) beside the gains.
 
 Optional: HUD's *2025 Annual Homelessness Assessment Report*, Part 1 (May 2026), would raise housing's 2025 homelessness figures from grade C to A.
