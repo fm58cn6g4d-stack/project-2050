@@ -83,7 +83,7 @@ class Content(unittest.TestCase):
     def test_titles_and_placeholders_carry_no_figures(self):
         c = copy.deepcopy(self.content)
         scene(c, 'money')['detail']['placeholders'][0]['text'] += ' About 117% of GDP.'
-        self.assertTrue(any('placeholder fund-rate' in p for p in self.problems(c)))
+        self.assertTrue(any('placeholder state-of-plan' in p for p in self.problems(c)))
         c = copy.deepcopy(self.content)
         moment(c, 'jordan', 'clinic')['title'] = 'Covered since 2031'
         self.assertTrue(any('jordan clinic title' in p for p in self.problems(c)))

@@ -4,6 +4,8 @@ Role: the front door's visual design (stage H step H9; `models/stage-h/1-audit.m
 
 **Figma file:** "Project 2050: A day in 2050", https://www.figma.com/design/rOpzyCw7TQAz9a6B1As5AS (in Espen's drafts). **C redraw pending Espen's Figma approval:** the Figma file still shows the first placeholder people, the earlier cast names and the earlier labels. The current people are in `people/` and `screens/` here, and a later small push syncs the Figma file and its screenshots once Espen approves the write.
 
+**Built in H10 (December 9):** the site in `public/site/` follows direction C, built by `../site/build_site.py` from these tokens, with 24 illustrations drawn to `briefs.md` by `../site/art/build_art.js` from the people here. Figma is dropped (`DEC-2026-12-04-35`); the frames below are a record, not a source to sync.
+
 ## Working direction: C, flat graphic
 
 Espen, on the three directions: "I like the figma mockups a lot. Initially I was drawn to the A style, but C has really grown on me, and I think bright and bold might be the way to go. I know the pictures are placeholders but I do want the people to look better eventually. We're definitely going for stylized not anything like realistic but the shapes with the elongated half circle for their body makes them all look like they're wearing strange long robes hahaha" (Espen, chat, November 25, 18:31 UTC).
