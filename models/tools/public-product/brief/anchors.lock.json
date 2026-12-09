@@ -1,12 +1,13 @@
 {
- "source_commit": "a863748bca130feafa91efe233495441d995c6c0",
+ "source_commit": "10954d26593b07bf03a20500e715346533cf35c2",
  "blobs": {
   "charter/PLAN.md": "262dfa89cea53ebdd9c6565a945e1b7b08b84bfd",
   "charter/STANDARDS.md": "aac08b72c064a033010eb1806dcb6b28dba3f310",
   "charter/decisions.md": "884e701a70765b7e7db1380a8042d45b2ae6089d",
   "dossiers/foundations/fair-financing/memos/R07-R17-stage2-close.md": "425d2191cab1aa9af5127f5112a35feeaece746d",
   "dossiers/foundations/fair-financing/notes/household-distribution.md": "0c147d310b5fb467128e98b4f76dd6c07511b1f4",
-  "dossiers/foundations/fair-financing/notes/whole-federal-budget.md": "3627bc322de171c35823caef5a4cca72bdacfdf0"
+  "dossiers/foundations/fair-financing/notes/whole-federal-budget.md": "3627bc322de171c35823caef5a4cca72bdacfdf0",
+  "dossiers/foundations/risk/risks.csv": "d9e89de6374026a9b7f99072ecd46919d090e4f1"
  },
  "lines": {
   "charter/PLAN.md#1a3c3dcad402c1c4": 75,
@@ -17,21 +18,27 @@
   "charter/decisions.md#24a3db6de8d2a2b9": 508,
   "charter/decisions.md#5c9b987a004eda97": 508,
   "charter/decisions.md#62313fe098c23f2c": 502,
+  "charter/decisions.md#9b90038ee7d70e5e": 481,
   "charter/decisions.md#a8b184a21b2ca84a": 481,
   "charter/decisions.md#aa880d717e05e765": 502,
   "charter/decisions.md#bae881a05f73070e": 485,
   "charter/decisions.md#c76fe41806297e30": 481,
   "charter/decisions.md#c9da1a2d84522a9b": 506,
+  "charter/decisions.md#ca47234f31e8395a": 508,
   "charter/decisions.md#f6afb01a12d118aa": 502,
   "dossiers/foundations/fair-financing/memos/R07-R17-stage2-close.md#4209bc7fcfeeccbc": 159,
   "dossiers/foundations/fair-financing/memos/R07-R17-stage2-close.md#7c59c795353acbbd": 130,
   "dossiers/foundations/fair-financing/memos/R07-R17-stage2-close.md#839958c23bd9078d": 134,
   "dossiers/foundations/fair-financing/memos/R07-R17-stage2-close.md#83fde3b701705e69": 63,
+  "dossiers/foundations/fair-financing/memos/R07-R17-stage2-close.md#8a038c88afc5e60f": 160,
   "dossiers/foundations/fair-financing/memos/R07-R17-stage2-close.md#d5a9c09548e951ee": 161,
+  "dossiers/foundations/fair-financing/notes/household-distribution.md#28b8cce9549ee431": 11,
   "dossiers/foundations/fair-financing/notes/household-distribution.md#4f9afed75ae0d744": 15,
   "dossiers/foundations/fair-financing/notes/household-distribution.md#cbf64d93ec9a19fb": 15,
   "dossiers/foundations/fair-financing/notes/household-distribution.md#dc72854ee048f7e6": 15,
   "dossiers/foundations/fair-financing/notes/whole-federal-budget.md#29d4b53d0dba4dfb": 9,
-  "dossiers/foundations/fair-financing/notes/whole-federal-budget.md#c94780d2934e7c86": 9
+  "dossiers/foundations/fair-financing/notes/whole-federal-budget.md#c94780d2934e7c86": 9,
+  "dossiers/foundations/risk/risks.csv#1898964653b29ed9": 3,
+  "dossiers/foundations/risk/risks.csv#c1e816a5fec5227f": 2
  }
 }

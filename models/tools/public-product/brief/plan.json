@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "source_commit": "a863748bca130feafa91efe233495441d995c6c0",
+  "source_commit": "10954d26593b07bf03a20500e715346533cf35c2",
   "source_label": "Built from the plan as booked on main. Passages pinned to main after PR #661 (December 9, 2026); model outputs read when the page is built.",
   "edition_label": "Working draft · stage H",
   "title": "The state of the plan",
   "description": "Where Project 2050 stands: what it promises, what households gain and pay, the whole federal budget, and what is still unsettled.",
   "lead": [
     "Project 2050 sets out a plan for a country where people have security, time and real power, carried out by a government that would begin in January 2029.{c:purpose}{c:plan-start} This page says, in about ten minutes, what the plan promises, what it would mean for households, what it costs the country, and what is still unsettled.",
-    "The short version. The plan says how it pays for each new promise: corporations and the highest earners first, then a health contribution on income in place of premiums, savings across the federal budget, and from 2035 a value-added tax with a rebate.{c:top-rows}{c:hc-rate}{c:cuts}{c:vat} On our estimates every fifth of households below the top comes out ahead, and the debt falls to {o:debt-2056} of the economy by 2056 instead of climbing to {o:debt-2056-law} under today's law. The plan does not yet meet its own stricter aim for the debt, and several large risks have no automatic backup. Both are set out plainly below."
+    "The short version. The plan says how it pays for each new promise: from corporations and the highest earners, a health contribution on income in place of premiums, savings across the federal budget, and from 2035 a value-added tax with a rebate; nothing new reaches the middle class before 2035.{c:top-rows}{c:hc-rate}{c:cuts}{c:vat}{c:populist} On our estimates every fifth of households below the top comes out ahead on average, though not every household does. Debt keeps rising at first, to about {o:debt-peak}, then falls to {o:debt-2056} of the economy by 2056, where under today's law it would climb to {o:debt-2056-law}. The plan does not yet meet its own stricter aim for the debt, and its largest risks have no automatic backup. Both are set out plainly below."
   ],
   "glance": {
     "title": "At a glance",
@@ -31,7 +31,7 @@
         "scene": "floor",
         "home": "secure-floor",
         "dossier": "dossiers/secure-floor/README.md",
-        "text": "A monthly child benefit of $300 for each child aged 6 to 17 and $360 under 6, in 2025 dollars and rising with prices{c:afa-amounts}, starting in 2029.{c:floor-start} Twelve weeks of paid leave, run by Social Security{c:leave}; the 2021 credit for workers without children made permanent{c:eitc}; food help cut by the 2025 law restored{c:floor-other}; and Social Security paying full benefits on time.{c:ss-act}"
+        "text": "A monthly child benefit of $300 for each child aged 6 to 17 and $360 under 6, in 2025 dollars and rising with prices{c:afa-amounts}, starting in 2029.{c:floor-start} Twelve weeks of paid leave, run by Social Security{c:leave}; the 2021 credit for workers without children made permanent{c:eitc}; and food help cut by the 2025 law restored.{c:floor-other} Social Security pays full benefits on time, with the general fund lending any shortfall, and from January 2031 its 12.4% tax also applies to earnings above today's cap.{c:ss-act}"
       },
       {
         "id": "care",
@@ -39,7 +39,7 @@
         "scene": "clinic",
         "home": "care",
         "dossier": "dossiers/care/README.md",
-        "text": "Health coverage for everyone in one public plan, with comprehensive benefits, mental health and addiction treatment included{c:hlt-benefits}: people without insurance and children first, in 2031, and everyone by January 1, 2035.{c:hlt-dates} Child care free for families at or below 85% of state median income, no family paying more than 7% of its income, and free pre-K for 3- and 4-year-olds.{c:cc-free}{c:cc-cap}{c:prek} Long-term care at home or in a nursing home from January 2036{c:ltc}, and a pay floor of $20 an hour, in 2026 dollars, for care workers.{c:care-wage}"
+        "text": "Health coverage for everyone in one public plan, with comprehensive benefits, mental health and addiction treatment included{c:hlt-benefits}: people without insurance and every child first, from January 1, 2031, and everyone else by January 1, 2035; people on Medicaid move once their state has joined.{c:hlt-dates} Child care free for families at or below 85% of state median income and free pre-K for 4-year-olds from the 2030-31 school year; from July 2032 no family pays more than 7% of its income; pre-K for every 3-year-old in 2036-37.{c:cc-dates} Children 5 to 12 keep today's child care grant.{c:school-age} Long-term care, at home or the care part of a nursing home stay, from January 2036 for now, phased in with the heaviest needs first until everyone eligible is served by January 2039{c:ltc}; and a pay floor of $20 an hour, in 2026 dollars, for care workers.{c:care-wage}"
       },
       {
         "id": "home",
@@ -47,7 +47,7 @@
         "scene": "home",
         "home": "home",
         "dossier": "dossiers/home/README.md",
-        "text": "A million new rent awards from 2030 to 2033, 250,000 a year, first to people with no home of their own{c:awards}; an emergency fund that covers rent for people about to lose their home{c:emergency}; and from 2034 a capped second stage of up to 300,000 families a year, with the right to rental help named as a goal for the 2040s and reviewed in 2041, not yet a guarantee.{c:stage2}"
+        "text": "A million new rent awards from 2030 to 2033, 250,000 a year, first to people with no home of their own{c:awards}; an emergency fund that covers up to four months of rent a year for people about to lose their home{c:emergency}; and from 2034 a capped second stage of up to 300,000 families a year, with the right to rental help named as a goal for the 2040s and reviewed in 2041, not yet a guarantee.{c:stage2}"
       },
       {
         "id": "power",
@@ -55,7 +55,7 @@
         "scene": "power",
         "home": "clean-power",
         "dossier": "dossiers/clean-power/README.md",
-        "text": "A clean electricity standard of 80% by 2035 and 100% by 2040{c:ces}, and a price on carbon from power plants and large emitters from January 2031, with a dividend paid to people before the price begins{c:carbon-price}: about $405 an adult in 2035, on our estimates.{c:dividend} Honestly, on our model the grid reaches about 73% clean power in 2035, short of the standard: connecting new power to the grid, not its price, is the limit.{c:ces-model}"
+        "text": "A clean electricity standard of 80% by 2035 and 100% by 2040{c:ces}, and a price on carbon from power plants and large emitters from January 2031, with a dividend that can go out before the price reaches bills{c:carbon-price}: about $405 an adult in 2035, on our estimates.{c:dividend} Honestly, on our model the grid reaches about 73% clean power in 2035, short of the standard: connecting new power to the grid, not its price, is the limit.{c:ces-model} Electricity prices run about a tenth higher than under today's law by 2040, on our estimates{c:bills}, and energy emissions fall about 41% below 2005 by 2035, short of the 61-66% goal.{c:emissions}"
       },
       {
         "id": "work",
@@ -63,7 +63,7 @@
         "scene": "work",
         "home": "work",
         "dossier": "dossiers/work/README.md",
-        "text": "The minimum wage rises from $9.50 on January 1, 2030 to $17.00 in 2035, then follows the median wage and never falls{c:wage-steps}; workers can form a union by card check{c:card-check}; and a worker who loses a job and takes a lower-paid one gets half the drop in hourly pay, up to $10,000 a year for two years.{c:wage-ins}"
+        "text": "If the law is signed by June 30, 2029, the minimum wage rises from $9.50 on January 1, 2030 to $17.00 in 2035, then follows the median wage and never falls{c:labor-act}{c:wage-steps}; workers who sign up a majority on union cards win recognition, and an election, if the union asks for one, comes within 20 days{c:card-check}; and a worker who loses a job and takes a lower-paid one gets half the drop in hourly pay, up to $10,000 a year for two years.{c:wage-ins}"
       },
       {
         "id": "immigration",
@@ -71,7 +71,7 @@
         "scene": "immigration",
         "home": "immigration",
         "dossier": "dossiers/immigration/README.md",
-        "text": "People who have lived here ten years get a green card after a background check, as do Dreamers and people with temporary protected status, and everyone else here on signing day can register and work legally{c:earned}; asylum officers decide claims within 180 days{c:asylum}; no more than 30,000 people are held in detention on average{c:detention}; and E-Verify starts only once an independent inspector confirms that the new status system is running.{c:everify}"
+        "text": "People who have lived here ten years get a green card after a background check, as do Dreamers and people with temporary protected status, and everyone else here on signing day can register and work legally{c:earned}; asylum officers decide claims within 180 days{c:asylum}; no more than 30,000 people are held in detention on average{c:detention}; and E-Verify starts only once the Homeland Security Inspector General confirms that the new status system is running.{c:everify}"
       },
       {
         "id": "democracy",
@@ -79,7 +79,7 @@
         "scene": "democracy",
         "home": "foundations/democratic-renewal",
         "dossier": "dossiers/foundations/democratic-renewal/README.md",
-        "text": "A national floor for voting from the first federal general election at least 180 days after the law passes{c:dem-start}; small in-state gifts to candidates who opt in matched six to one{c:match}; and about 54,000 added staff across the six largest agencies, so that the promises above are actually delivered.{c:rebuild}"
+        "text": "A national floor for voting from the first federal general election at least 180 days after the law passes{c:dem-start}; small in-state gifts to candidates who opt in matched six to one{c:match}; and about 54,000 added staff across six agencies, to deliver the programs above.{c:rebuild}"
       },
       {
         "id": "financing",
@@ -87,7 +87,7 @@
         "scene": "money",
         "home": "foundations/fair-financing",
         "dossier": "dossiers/foundations/fair-financing/README.md",
-        "text": "Corporations and the highest earners pay first: the corporate rate rises to 28% and the top income tax rate returns to 39.6%.{c:top-rows} Premiums give way to a health contribution on income, 3.80% from 2035 with nothing owed at or below 138% of poverty{c:hc-rate}, which pays only for the health system.{c:health-fund} From 2035 a value-added tax of 2.88% with a rebate for people below an income line{c:vat}, and nothing new reaches the middle class before 2035.{c:populist} No law in the plan moves Social Security's payroll tax away from Social Security.{c:ss-funds}",
+        "text": "The corporate rate rises to 28% and the top income tax rate returns to 39.6%.{c:top-rows} Premiums give way to a health contribution on income, 3.80% from 2035 with nothing owed at or below 138% of poverty{c:hc-rate}, which pays only for the health system.{c:health-fund} Later steps: limits on itemized deductions and a surtax of 2 points on income above $100K for a single filer and $200K for a couple{c:later-steps}, starting in 2037 with a third point added then{c:surtax}; and from 2035 a value-added tax, a tax on what people buy, of 2.88%, with a rebate for people below an income line.{c:vat} Nothing new reaches the middle class before 2035.{c:populist}",
         "level_note": "Its rates and steps are set by the financing settlement's decisions; the item register still lists its older revenue items as directions."
       },
       {
@@ -96,7 +96,7 @@
         "scene": "transit",
         "home": "agenda/transportation",
         "dossier": "dossiers/agenda/transportation/README.md",
-        "text": "Repair comes first. The gas tax rises with prices, plus small steps that pause when gas prices spike{c:fuel-steps}; electric cars pay by the mile, read from the odometer, and the law bans collecting location data.{c:mov-dates}"
+        "text": "The law requires published reports on repair needs and a review, so repair comes first. The gas tax rises with prices, plus small steps that pause when gas prices spike{c:fuel-steps}; electric cars pay by the mile, read from the odometer, and the law bans collecting location data.{c:mov-dates}"
       }
     ],
     "after": [
@@ -106,7 +106,7 @@
   "households": {
     "title": "What it means for a household",
     "intro": [
-      "On our estimates, averaged over 2030-39, every fifth of households below the top comes out ahead, and the top fifth pays more. These are averages per household, in dollars of the mid-2030s, with no change assumed in how much people work.{c:hh-basis} Within each fifth, households differ."
+      "On our estimates, averaged over 2030-39, every fifth of households below the top comes out ahead, and the top fifth pays more. These are averages per household, in dollars of the mid-2030s, with no change assumed in work, prices or behaviour.{c:hh-basis} Within each fifth, households differ."
     ],
     "table": {
       "caption": "Average change for a household, a year, 2030-39, on our estimates",
@@ -191,7 +191,7 @@
     "after": [
       "In every year from 2030, on our estimates, every fifth below the top comes out ahead on average; the smallest gain, for any fifth in any year, is about {o:f2} a household.",
       "About {o:a2} of workers in the bottom four fifths take home more, on our estimates, counting what their employers stop paying in premiums.",
-      "Not everyone gains. On our estimates about {o:b3} of working-age households without children, below the top fifth, lose more than 3% of their income in a year, averaged over 2030-39, and no more than {o:b3-max} in any one year.",
+      "Not everyone gains. On our estimates about {o:lose-any} of households below the top fifth lose something, and {o:lose-any-wa} of working-age households without children below the top fifth. About {o:b3} of those households lose more than 3% of their income in a year, averaged over 2030-39, and no more than {o:b3-max} in any one year.",
       "To see it household by household, follow three families through one day in 2050 on the day page. They are composites, not real people."
     ]
   },
@@ -265,10 +265,10 @@
       ]
     },
     "after": [
-      "The government still borrows every year: on our estimates about {o:deficit-2040-bn} in 2040. What the plan promises is not a balanced budget. It is that each new promise says how it is paid for, and that the debt comes down.",
+      "The government still borrows every year: on our estimates about {o:deficit-2040-bn} in 2040. What the plan promises is not a balanced budget. It is that each new promise says how it is paid for, and that after rising at first the debt comes down.",
       "Both sides of the budget are larger. Part of the reason is health care: premiums give way to a health contribution on income{c:hc-rate}, national health spending is about $491 billion a year lower than under today's law at full scale, and households stop paying about $1.55 trillion of premiums and out-of-pocket costs.{c:hlt-national}",
-      "These debt figures count Social Security's surplus as lowering what the government borrows from others, as the plan's goal does.{c:goal-count} Counted without the Social Security and health fund surpluses, debt in 2056 would be about {o:debt-2056-funds}.",
-      "Social Security keeps its own financing. On our estimates its 75-year test passes, at {o:ss75} of taxable payroll.{c:ss} The plan would also repeal the debt limit in 2029, so it no longer stands in the way of paying bills Congress has already run up.{c:debt-limit}"
+      "These debt figures count Social Security's surplus as lowering what the government borrows from others, as the plan's goal does.{c:goal-count} Counted without the Social Security and health fund surpluses, debt in 2056 would be about {o:debt-2056-funds}, above the goal.",
+      "Social Security is paid for by its own payroll tax, which the plan extends to earnings above today's cap; the general fund lends it any shortfall.{c:ss-act} On our estimates its 75-year test passes, at {o:ss75} of taxable payroll{c:ss}: over the next 75 years its income covers its promises. The plan would also repeal the debt limit in 2029, so it no longer stands in the way of paying bills Congress has already run up.{c:debt-limit}"
     ]
   },
   "open": {
@@ -282,14 +282,14 @@
         "title": "The debt aim is missed by about {o:aim-miss} points",
         "text": [
           "The plan's goal is debt under {o:goal-100} of the economy by 2056, and on our estimates it meets that goal with about {o:goal-room} points to spare. It also aims for under {o:aim-95}, to leave room for things going wrong. As booked it lands at {o:debt-2056}: about {o:aim-miss} points above that aim.",
-          "Most of the miss is one choice made with its cost in view: a tax credit for working adults without children who earn between $70K and $100K, worth up to $1,527 a year, so that few households in that group lose out badly in any one year. It adds about 1.3 points to the debt in 2056; without it, debt would be about 95.3%.{c:b3-guard} The project accepted the package short of its aim for now. The aim stands.{c:aim-for-now}"
+          "Most of the miss is one choice made with its cost in view: a tax credit for working adults without children who earn between $70K and $100K, worth up to $1,527 a year (up to $3,054 for a couple who both work), so that the share of those households losing more than 3% of their income stays at about 10% or under in every year. It adds about 1.3 points to the debt in 2056; without it, debt would be about 95.3%.{c:b3-guard} The project accepted the package short of its aim for now. The aim stands.{c:aim-for-now}"
         ]
       },
       {
         "id": "risks",
         "title": "Large risks with no automatic backup",
         "text": [
-          "The plan keeps a register of {o:risks-total} risks. Of these, {o:risks-law} have a backup written into law: if health spending runs over its budget, or the wealth tax is struck down, the health contribution rises a quarter point at a time to cover it, inside the health fund.{c:backstop} A further {o:risks-unsized} are not sized yet, among them whether there will be enough care, health and construction workers. The other {o:risks-named} are sized and have no automatic backup:"
+          "The plan keeps a register of {o:risks-total} risks. Of these, {o:risks-law} have a backup written into law: if health spending runs over its budget, or the wealth tax on the largest fortunes is struck down, the health contribution that households pay steps up to cover it, to about 5.4% if both happen; for the wealth tax, two other charges come first.{c:backups-law} A further {o:risks-unsized} are not sized and have no backup written yet, among them whether there will be enough care, health and construction workers. The other {o:risks-named} are sized and have no automatic backup:"
         ],
         "table": {
           "caption": "What each would add to debt in 2056, in points of GDP, on our estimates, if it happened and nothing replaced what was lost",
@@ -317,7 +317,7 @@
               ]
             },
             {
-              "label": "More people use long-term care than the plan books, at the Urban Institute's estimate",
+              "label": "More people use long-term care than the plan books, at the Urban Institute's higher estimate",
               "cells": [
                 "{o:risk-13}"
               ]
@@ -343,7 +343,7 @@
           ]
         },
         "after": [
-          "Some of these are large next to the plan's room under its goal. If one happens, nothing switches on by itself: the plan's debt rule has the President send Congress a plan to get back on path, and Congress votes on it. Seven trims held in reserve, worth about 2.2 points of 2056 debt, are named as the first things that plan must consider. They would mean doing less, such as a smaller second stage of rental help and paid leave 10% lower.{c:reserve-trims}"
+          "Any one of these, on its own, would push debt in 2056 above the goal. If one happens, nothing switches on by itself: the plan's debt rule has the President send Congress a plan to get back on path, and Congress votes on it. Seven trims held in reserve, worth about 2.2 points of 2056 debt, are named as the first things that plan must consider. They would mean doing less, such as a smaller second stage of rental help and paid leave 10% lower.{c:reserve-trims}"
         ]
       },
       {
@@ -366,7 +366,7 @@
         "title": "Smaller things still open",
         "text": [
           "The first year's costs are not all counted yet: on our estimates so far, some of what would start in 2029 is still unpriced, which is not the same as free.{c:fy2029}",
-          "On the plan's own general-fund measure, one year, 2036, is still about $66.6 billion short; whether it needs a fix is still to be decided.{c:gf-2036}",
+          "On the plan's own measure of the general fund, the main federal account, one year, 2036, is still about $66.6 billion short, and 2029 and 2030 are short too, by about $78.0 billion and $62.7 billion; whether 2036 needs a fix is still to be decided.{c:gf-2036}",
           "Every figure on this page is the project's own analysis on its own models, not an official score."
         ]
       }
@@ -413,7 +413,10 @@
         "$70K",
         "$100K",
         "$1,527",
-        "2056"
+        "2056",
+        "$3,054",
+        "3%",
+        "10%"
       ],
       "rounded": [
         {
@@ -445,6 +448,14 @@
         {
           "path": "dossiers/foundations/fair-financing/memos/R07-R17-stage2-close.md",
           "anchor": "Without option B it would be 95.34%, 0.34 above the aim"
+        },
+        {
+          "path": "charter/decisions.md",
+          "anchor": "(up to $3,054 for a two-earner couple)"
+        },
+        {
+          "path": "dossiers/foundations/fair-financing/notes/household-distribution.md",
+          "anchor": "Working-age households without children in Q1-Q4 losing more than 3% of income"
         }
       ]
     },
@@ -572,10 +583,14 @@
     },
     "gf-2036": {
       "basis": "estimate",
-      "statement": "RF-015: on the agenda's incremental general-fund primary balance, FY2036 is still short by $66.6B; whether it needs a booked fix is a decision (stage 2 close memo, part 6)",
+      "statement": "RF-015: on the agenda's incremental general-fund primary balance, FY2036 is still short by $66.6B; whether it needs a booked fix is a decision (stage 2 close memo, part 6); FY2029 and FY2030 are short ($78.0B and $62.7B), outside RF-015's window",
       "figures": [
         "2036",
-        "$66.6 billion"
+        "$66.6 billion",
+        "2029",
+        "2030",
+        "$78.0 billion",
+        "$62.7 billion"
       ],
       "sources": [
         {
@@ -585,6 +600,40 @@
         {
           "path": "dossiers/foundations/fair-financing/memos/R07-R17-stage2-close.md",
           "anchor": "Whether the one short year needs a booked fix"
+        },
+        {
+          "path": "dossiers/foundations/fair-financing/memos/R07-R17-stage2-close.md",
+          "anchor": "**FY2029 and FY2030 are short** ($78.0B and $62.7B), outside RF-015's window"
+        }
+      ]
+    },
+    "surtax": {
+      "basis": "decision",
+      "statement": "DEC-2026-12-06-01 (P4): the AGI surtax starts in FY2037 rather than FY2040, with a third surtax point from FY2037",
+      "figures": [
+        "2037"
+      ],
+      "sources": [
+        {
+          "path": "charter/decisions.md",
+          "anchor": "the AGI surtax from FY2037 rather than FY2040, a third surtax point from FY2037"
+        }
+      ]
+    },
+    "backups-law": {
+      "basis": "decision",
+      "statement": "The risk register: RSK-01 (health's budget cap misses) and RSK-02 (the wealth tax struck down) have backups in the law (G13): the health contribution's base rate steps up, to 5.4% against 3.80% with both triggers; for the wealth tax, a deferral charge, then a surcharge, then the base rate",
+      "figures": [
+        "5.4%"
+      ],
+      "sources": [
+        {
+          "path": "dossiers/foundations/risk/risks.csv",
+          "anchor": "with both G13 triggers the rate is 5.4% against 3.80%"
+        },
+        {
+          "path": "dossiers/foundations/risk/risks.csv",
+          "anchor": "A deferral charge, then a surcharge, then the base rate (G13)"
         }
       ]
     }
@@ -1107,10 +1156,11 @@
       "kind": "count",
       "file": "dossiers/foundations/risk/risks.csv",
       "where": {
-        "size": "not_sized"
+        "size": "not_sized",
+        "standing": "not yet written"
       },
       "format": "{}",
-      "statement": "Risks not yet sized"
+      "statement": "Risks not yet sized, whose backup is not yet written"
     },
     "levels": {
       "kind": "levels",
@@ -1214,6 +1264,49 @@
       ],
       "format": "{:.1f}",
       "statement": "How far booked FY2056 debt is under the 100% goal (DEC-2026-12-03-01), in points of GDP: 100 less booked debt"
+    },
+    "debt-peak": {
+      "kind": "peak",
+      "file": "models/data/whole-federal-budget.csv",
+      "where": {
+        "scenario": "booked_plan"
+      },
+      "x": "year",
+      "y": "debt_public_pct_gdp",
+      "from": 2029,
+      "to": 2056,
+      "format": "{value:.0f}% of GDP in {year}",
+      "statement": "The highest debt held by the public reaches on the booked path, FY2029-2056, % of GDP, and its year (budget model)"
+    },
+    "lose-any": {
+      "kind": "table",
+      "file": "dossiers/foundations/fair-financing/notes/household-distribution.md",
+      "section": "2. R06: winners and losers by kind of household",
+      "row": "All households",
+      "match": {
+        "Scope": "Q1-Q4"
+      },
+      "column": "Share losing",
+      "format": "{:.0f}%",
+      "statement": "Households in the bottom four fifths that lose anything, FY2030-39 average (household model, R06)"
+    },
+    "lose-any-wa": {
+      "kind": "table",
+      "file": "dossiers/foundations/fair-financing/notes/household-distribution.md",
+      "section": "2. R06: winners and losers by kind of household",
+      "row": "Working-age, no children (workers without children)",
+      "match": {
+        "Scope": "Q1-Q4"
+      },
+      "column": "Share losing",
+      "format": "{:.0f}%",
+      "statement": "Working-age households without children in the bottom four fifths that lose anything, FY2030-39 average (household model, R06)"
     }
-  }
+  },
+  "reading_key": [
+    "Debt held by the public is what the federal government owes to lenders outside itself. It is shown as a share of the economy (GDP), so a change of one point means one percent of GDP.",
+    "\"As booked\" means with every decision so far entered in the project's budget model. \"Today's law\" means the law as it will stand when the plan would begin, if nothing changes.",
+    "Fifths rank households by income into five equal groups. Figures are averages; households within a fifth differ.",
+    "Every figure is the project's own estimate on its own models, not an official score. The small number beside each one opens its source."
+  ]
 }

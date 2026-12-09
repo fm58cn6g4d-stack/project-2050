@@ -213,9 +213,9 @@ sup.cite a{text-decoration:none;padding:0 2px;border-bottom:1px solid currentCol
 .chart-fig figcaption{font:700 16px/24px var(--display);margin-bottom:4px}
 .legend li{display:flex;align-items:center}
 .legend{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0;margin:0 0 4px;font-size:15px;line-height:22px}
-.legend .key{display:inline-block;width:24px;height:0;border-top:3px solid var(--text);vertical-align:middle;margin-right:6px}
-.legend .key.law{border-top:3px dashed var(--accent-2)}
-.legend .key.ref{border-top:1px dashed var(--muted)}
+.legend .key{display:inline-block;flex:none;width:26px;height:3px;background:var(--text);margin-right:8px}
+.legend .key.law{background:repeating-linear-gradient(90deg,var(--accent-2) 0 8px,transparent 8px 13px)}
+.legend .key.ref{height:1px;background:repeating-linear-gradient(90deg,var(--muted) 0 4px,transparent 4px 8px)}
 .chart{display:block;width:100%;height:auto;font-family:var(--display);overflow:visible}
 .chart .grid{stroke:var(--line);stroke-opacity:.15;stroke-width:1}
 .chart .tick{fill:var(--muted);font-size:15px}

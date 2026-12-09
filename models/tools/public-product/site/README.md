@@ -28,6 +28,6 @@ Role: builds `public/site/` from H8's content (`../day/`) and H9's design (`../d
 
 ## Validation record (December 9, 2026)
 
-- `build_site.py --check` passes; `test_site.py` 14 tests pass; `build_day.py --check` passes (96 claims, 208 passages in 37 files, pinned to `b8daf57`); `test_day.py` 25 tests pass.
+- `build_site.py --check` passes; `test_site.py` 14 tests pass (15 since the brief, December 9); `build_day.py --check` passes (96 claims, 208 passages in 37 files, pinned to `b8daf57`); `test_day.py` 25 tests pass.
 - `browser_check.cjs` passes in Chromium on all three pages at all five widths, with the keyboard, no-JavaScript, reduced-motion and dark-mode checks; no outside request.
 - Not claimed: a screen-reader session, Safari or Firefox, a human comprehension test, or WCAG certification. Text over pictures is avoided by design; `design/check_tokens.py` covers the color pairs.

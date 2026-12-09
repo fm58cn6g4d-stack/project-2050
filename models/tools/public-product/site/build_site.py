@@ -431,7 +431,10 @@ def register(content, outs, lock, cites, plan=None, plan_lock=None):
                 src = {'derived': spec['of'], 'op': spec['op'], 'value': o['raw']}
             else:
                 link = f'{REPO}main/{esc(spec["file"], quote=True)}' + (f'#L{o["line"]}' if o.get('line') else '')
-                detail = {'table': lambda: f'section "{spec["section"]}", row {spec["row"]}, column {spec["column"]} = {o["raw"]}',
+                detail = {'table': lambda: (f'section "{spec["section"]}", row {spec["row"]}'
+                                            + ''.join(f' ({k} {v})' for k, v in spec.get('match', {}).items())
+                                            + f', column {spec["column"]} = {o["raw"]}'),
+                          'peak': lambda: f'{spec["where"]}, column {spec["y"]}, highest in {spec["from"]}-{spec["to"]}: {o["raw"]}',
                           'count': lambda: f'rows where {spec["where"] or "any"}: {o["raw"]}',
                           'series': lambda: f'{spec["where"]}, column {spec["y"]}, {spec["from"]}-{spec["to"]}',
                           'levels': lambda: f'status in {spec["statuses"]}, by home dossier and level: {o["raw"]}'}[spec['kind']]()

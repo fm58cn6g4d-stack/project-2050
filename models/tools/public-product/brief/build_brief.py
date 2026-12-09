@@ -46,7 +46,7 @@ LOCK = HERE / 'anchors.lock.json'
 PAGE = 'plan.html'
 # The brief may cite any dossier file (sections, notes, memos, the risk register) and the charter's record.
 SOURCE = re.compile(r'^(dossiers/[A-Za-z0-9/._-]+\.(md|csv)|charter/(decisions|PLAN|STANDARDS|rules-in-force)\.md)$')
-ESTIMATE_KINDS = ('cell', 'table', 'derived', 'series')
+ESTIMATE_KINDS = ('cell', 'table', 'derived', 'series', 'peak')
 GROUPS = ('glance', 'table', 'middle', 'chart')   # read as one block: a figure may sit in one cell, its year in another
 SKIP = ('id', 'scene', 'home', 'dossier', 'href', 'kind', 'series')
 esc = html.escape
@@ -65,7 +65,7 @@ def read_lock():
 
 
 def page_keys(content):
-    return [k for k in ('lead', 'glance', 'promises', 'households', 'budget', 'open', 'closing') if k in content]
+    return [k for k in ('lead', 'reading_key', 'glance', 'promises', 'households', 'budget', 'open', 'closing') if k in content]
 
 
 def blocks(content):
@@ -284,7 +284,10 @@ def render(content, outs, T, repo):
             + ''.join(f'<li><a href="#{k}">{esc(content[k]["title"])}</a></li>' for k in ('promises', 'households', 'budget', 'open'))
             + '</ol></nav></div></section>'
             f'<section class="glance" aria-labelledby="glance-h"><div class="wrap"><h2 id="glance-h">{esc(g["title"])}</h2>'
-            f'<p>{T(g["intro"], "glance")}</p><ul class="tiles">{tiles}</ul></div></section>')
+            f'<p>{T(g["intro"], "glance")}</p><ul class="tiles">{tiles}</ul>'
+            '<details class="key"><summary>How to read the numbers</summary><ul>'
+            + ''.join(f'<li>{T(x, "reading key")}</li>' for x in content.get('reading_key', []))
+            + '</ul></details></div></section>')
 
     pr = content['promises']
     lv = outs['levels']

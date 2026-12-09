@@ -88,7 +88,8 @@
    "used_in": [
     "jordan-work",
     "maya-sam-work",
-    "scene-work"
+    "scene-work",
+    "plan promise-work"
    ]
   },
   {
@@ -201,7 +202,8 @@
     "jordan-power",
     "maya-sam-power",
     "carol-dev-power",
-    "scene-power"
+    "scene-power",
+    "plan promise-power"
    ]
   },
   {
@@ -581,8 +583,7 @@
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
     "maya-sam-childcare",
-    "scene-childcare",
-    "plan promise-care"
+    "scene-childcare"
    ]
   },
   {
@@ -626,7 +627,8 @@
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
     "maya-sam-childcare",
-    "scene-childcare"
+    "scene-childcare",
+    "plan promise-care"
    ]
   },
   {
@@ -767,7 +769,8 @@
    "used_in": [
     "carol-dev-floor",
     "scene-floor",
-    "plan promise-floor"
+    "plan promise-floor",
+    "plan budget"
    ]
   },
   {
@@ -1054,8 +1057,7 @@
    ],
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
-    "scene-floor",
-    "plan promise-financing"
+    "scene-floor"
    ]
   },
   {
@@ -1076,8 +1078,7 @@
    ],
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
-    "scene-childcare",
-    "plan promise-care"
+    "scene-childcare"
    ]
   },
   {
@@ -1099,8 +1100,7 @@
    ],
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
-    "scene-childcare",
-    "plan promise-care"
+    "scene-childcare"
    ]
   },
   {
@@ -1208,7 +1208,8 @@
    ],
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
-    "scene-childcare"
+    "scene-childcare",
+    "plan promise-care"
    ]
   },
   {
@@ -2206,7 +2207,8 @@
    ],
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
-    "scene-power"
+    "scene-power",
+    "plan promise-power"
    ]
   },
   {
@@ -2653,7 +2655,8 @@
    ],
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
-    "scene-money"
+    "scene-money",
+    "plan promise-financing"
    ]
   },
   {
@@ -2713,6 +2716,7 @@
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
     "scene-money",
+    "plan lead",
     "plan promise-financing"
    ]
   },
@@ -2975,8 +2979,7 @@
    ],
    "pinned_to": "b8daf5733318474b9226b1fa5a1ec4b0a1189860",
    "used_in": [
-    "scene-money",
-    "plan open-risks"
+    "scene-money"
    ]
   },
   {
@@ -3077,13 +3080,28 @@
      "passage": "Project 2050 sets out a vision of a country where people have security, time and real power."
     }
    ],
-   "pinned_to": "a863748bca130feafa91efe233495441d995c6c0",
+   "pinned_to": "10954d26593b07bf03a20500e715346533cf35c2",
    "used_in": [
     "plan lead"
    ]
   },
   {
    "n": 112,
+   "kind": "output",
+   "id": "debt-peak",
+   "figure": "111% of GDP in 2038",
+   "statement": "The highest debt held by the public reaches on the booked path, FY2029-2056, % of GDP, and its year (budget model)",
+   "source": {
+    "file": "models/data/whole-federal-budget.csv",
+    "kind": "peak",
+    "detail": "{'scenario': 'booked_plan'}, column debt_public_pct_gdp, highest in 2029-2056: 110.96203911143151 in 2038"
+   },
+   "used_in": [
+    "plan lead"
+   ]
+  },
+  {
+   "n": 113,
    "kind": "output",
    "id": "levels",
    "figure": "342 items",
@@ -3106,7 +3124,28 @@
    ]
   },
   {
-   "n": 113,
+   "n": 114,
+   "kind": "claim",
+   "id": "surtax",
+   "basis": "decision",
+   "figures": [
+    "2037"
+   ],
+   "statement": "DEC-2026-12-06-01 (P4): the AGI surtax starts in FY2037 rather than FY2040, with a third surtax point from FY2037",
+   "sources": [
+    {
+     "path": "charter/decisions.md",
+     "line": 481,
+     "passage": "the AGI surtax from FY2037 rather than FY2040, a third surtax point from FY2037"
+    }
+   ],
+   "pinned_to": "10954d26593b07bf03a20500e715346533cf35c2",
+   "used_in": [
+    "plan promise-financing"
+   ]
+  },
+  {
+   "n": 115,
    "kind": "output",
    "id": "items-later",
    "figure": "94",
@@ -3121,7 +3160,7 @@
    ]
   },
   {
-   "n": 114,
+   "n": 116,
    "kind": "output",
    "id": "hh-q3-health",
    "figure": "+$7,003",
@@ -3136,7 +3175,7 @@
    ]
   },
   {
-   "n": 115,
+   "n": 117,
    "kind": "output",
    "id": "hh-q3-cash",
    "figure": "+$4,936",
@@ -3151,7 +3190,7 @@
    ]
   },
   {
-   "n": 116,
+   "n": 118,
    "kind": "output",
    "id": "hh-q3-pay",
    "figure": "+$3,856",
@@ -3166,7 +3205,7 @@
    ]
   },
   {
-   "n": 117,
+   "n": 119,
    "kind": "output",
    "id": "hh-q3-services",
    "figure": "+$3,277",
@@ -3181,7 +3220,7 @@
    ]
   },
   {
-   "n": 118,
+   "n": 120,
    "kind": "output",
    "id": "hh-q3-tax",
    "figure": "−$5,817",
@@ -3196,7 +3235,7 @@
    ]
   },
   {
-   "n": 119,
+   "n": 121,
    "kind": "output",
    "id": "hh-q3-consumption",
    "figure": "−$2,596",
@@ -3211,7 +3250,7 @@
    ]
   },
   {
-   "n": 120,
+   "n": 122,
    "kind": "output",
    "id": "hh-q3-capital",
    "figure": "−$352",
@@ -3226,7 +3265,7 @@
    ]
   },
   {
-   "n": 121,
+   "n": 123,
    "kind": "output",
    "id": "hh-q3",
    "figure": "+$10,307",
@@ -3241,7 +3280,7 @@
    ]
   },
   {
-   "n": 122,
+   "n": 124,
    "kind": "claim",
    "id": "hh-basis",
    "basis": "estimate",
@@ -3267,13 +3306,13 @@
      "passage": "Static: no change in work, prices or behaviour beyond D3's conventions."
     }
    ],
-   "pinned_to": "a863748bca130feafa91efe233495441d995c6c0",
+   "pinned_to": "10954d26593b07bf03a20500e715346533cf35c2",
    "used_in": [
     "plan households"
    ]
   },
   {
-   "n": 123,
+   "n": 125,
    "kind": "output",
    "id": "hh-q1",
    "figure": "+$14,714",
@@ -3288,7 +3327,7 @@
    ]
   },
   {
-   "n": 124,
+   "n": 126,
    "kind": "output",
    "id": "hh-q2",
    "figure": "+$12,536",
@@ -3303,7 +3342,7 @@
    ]
   },
   {
-   "n": 125,
+   "n": 127,
    "kind": "output",
    "id": "hh-q4",
    "figure": "+$4,224",
@@ -3318,7 +3357,7 @@
    ]
   },
   {
-   "n": 126,
+   "n": 128,
    "kind": "output",
    "id": "hh-q5",
    "figure": "−$71,797",
@@ -3333,7 +3372,37 @@
    ]
   },
   {
-   "n": 127,
+   "n": 129,
+   "kind": "output",
+   "id": "lose-any",
+   "figure": "14%",
+   "statement": "Households in the bottom four fifths that lose anything, FY2030-39 average (household model, R06)",
+   "source": {
+    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md",
+    "kind": "table",
+    "detail": "section \"2. R06: winners and losers by kind of household\", row All households (Scope Q1-Q4), column Share losing = 14.2%"
+   },
+   "used_in": [
+    "plan households"
+   ]
+  },
+  {
+   "n": 130,
+   "kind": "output",
+   "id": "lose-any-wa",
+   "figure": "37%",
+   "statement": "Working-age households without children in the bottom four fifths that lose anything, FY2030-39 average (household model, R06)",
+   "source": {
+    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md",
+    "kind": "table",
+    "detail": "section \"2. R06: winners and losers by kind of household\", row Working-age, no children (workers without children) (Scope Q1-Q4), column Share losing = 36.8%"
+   },
+   "used_in": [
+    "plan households"
+   ]
+  },
+  {
+   "n": 131,
    "kind": "output",
    "id": "debt-2030",
    "figure": "109.3%",
@@ -3352,7 +3421,7 @@
    ]
   },
   {
-   "n": 128,
+   "n": 132,
    "kind": "output",
    "id": "path-plan",
    "figure": "2029-2056",
@@ -3367,7 +3436,7 @@
    ]
   },
   {
-   "n": 129,
+   "n": 133,
    "kind": "output",
    "id": "path-law",
    "figure": "2029-2056",
@@ -3382,7 +3451,7 @@
    ]
   },
   {
-   "n": 130,
+   "n": 134,
    "kind": "output",
    "id": "rev-2040-law",
    "figure": "17.9%",
@@ -3401,7 +3470,7 @@
    ]
   },
   {
-   "n": 131,
+   "n": 135,
    "kind": "output",
    "id": "rev-2040",
    "figure": "30.6%",
@@ -3420,7 +3489,7 @@
    ]
   },
   {
-   "n": 132,
+   "n": 136,
    "kind": "output",
    "id": "spend-2040-law",
    "figure": "19.9%",
@@ -3439,7 +3508,7 @@
    ]
   },
   {
-   "n": 133,
+   "n": 137,
    "kind": "output",
    "id": "spend-2040",
    "figure": "29.8%",
@@ -3458,7 +3527,7 @@
    ]
   },
   {
-   "n": 134,
+   "n": 138,
    "kind": "output",
    "id": "int-2040-law",
    "figure": "5.1%",
@@ -3477,7 +3546,7 @@
    ]
   },
   {
-   "n": 135,
+   "n": 139,
    "kind": "output",
    "id": "int-2040",
    "figure": "4.3%",
@@ -3496,7 +3565,7 @@
    ]
   },
   {
-   "n": 136,
+   "n": 140,
    "kind": "output",
    "id": "deficit-2056-law",
    "figure": "9.4%",
@@ -3515,7 +3584,7 @@
    ]
   },
   {
-   "n": 137,
+   "n": 141,
    "kind": "output",
    "id": "deficit-2056",
    "figure": "2.5%",
@@ -3534,7 +3603,7 @@
    ]
   },
   {
-   "n": 138,
+   "n": 142,
    "kind": "output",
    "id": "debt-2040-law",
    "figure": "132.7%",
@@ -3553,7 +3622,7 @@
    ]
   },
   {
-   "n": 139,
+   "n": 143,
    "kind": "output",
    "id": "deficit-2040-bn",
    "figure": "$1,910 billion",
@@ -3572,7 +3641,7 @@
    ]
   },
   {
-   "n": 140,
+   "n": 144,
    "kind": "claim",
    "id": "goal-count",
    "basis": "decision",
@@ -3585,13 +3654,13 @@
      "passage": "Social Security's surplus is invested in Treasury bonds and lowers what the government borrows from others"
     }
    ],
-   "pinned_to": "a863748bca130feafa91efe233495441d995c6c0",
+   "pinned_to": "10954d26593b07bf03a20500e715346533cf35c2",
    "used_in": [
     "plan budget"
    ]
   },
   {
-   "n": 141,
+   "n": 145,
    "kind": "output",
    "id": "debt-2056-funds",
    "figure": "112.9%",
@@ -3609,7 +3678,7 @@
    ]
   },
   {
-   "n": 142,
+   "n": 146,
    "kind": "output",
    "id": "goal-room",
    "figure": "3.4",
@@ -3627,7 +3696,7 @@
    ]
   },
   {
-   "n": 143,
+   "n": 147,
    "kind": "claim",
    "id": "b3-guard",
    "basis": "estimate",
@@ -3635,7 +3704,10 @@
     "$70K",
     "$100K",
     "$1,527",
-    "2056"
+    "2056",
+    "$3,054",
+    "3%",
+    "10%"
    ],
    "statement": "DEC-2026-12-08-05 and DEC-2026-12-09-01: the EITC upper tier (the B3 guard, option B), 5.09% of pay between $70K and $100K, at most $1,527 per worker, holds B3 at 10.5% at most in any year; it adds 1.29 points of FY2056 debt as booked in #658, and without it FY2056 debt would be 95.34% (stage 2 close memo)",
    "sources": [
@@ -3658,15 +3730,25 @@
      "path": "dossiers/foundations/fair-financing/memos/R07-R17-stage2-close.md",
      "line": 63,
      "passage": "Without option B it would be 95.34%, 0.34 above the aim"
+    },
+    {
+     "path": "charter/decisions.md",
+     "line": 508,
+     "passage": "(up to $3,054 for a two-earner couple)"
+    },
+    {
+     "path": "dossiers/foundations/fair-financing/notes/household-distribution.md",
+     "line": 11,
+     "passage": "Working-age households without children in Q1-Q4 losing more than 3% of income"
     }
    ],
-   "pinned_to": "a863748bca130feafa91efe233495441d995c6c0",
+   "pinned_to": "10954d26593b07bf03a20500e715346533cf35c2",
    "used_in": [
     "plan open-aim"
    ]
   },
   {
-   "n": 144,
+   "n": 148,
    "kind": "claim",
    "id": "aim-for-now",
    "basis": "decision",
@@ -3684,13 +3766,13 @@
      "passage": "Let's keep the p4 choices at about 98.6% for now"
     }
    ],
-   "pinned_to": "a863748bca130feafa91efe233495441d995c6c0",
+   "pinned_to": "10954d26593b07bf03a20500e715346533cf35c2",
    "used_in": [
     "plan open-aim"
    ]
   },
   {
-   "n": 145,
+   "n": 149,
    "kind": "output",
    "id": "risk-03",
    "figure": "+32.3",
@@ -3705,7 +3787,7 @@
    ]
   },
   {
-   "n": 146,
+   "n": 150,
    "kind": "output",
    "id": "risk-07",
    "figure": "+20.6",
@@ -3720,7 +3802,7 @@
    ]
   },
   {
-   "n": 147,
+   "n": 151,
    "kind": "output",
    "id": "risk-04",
    "figure": "+14.7",
@@ -3735,7 +3817,7 @@
    ]
   },
   {
-   "n": 148,
+   "n": 152,
    "kind": "output",
    "id": "risk-13",
    "figure": "+14.5",
@@ -3750,7 +3832,7 @@
    ]
   },
   {
-   "n": 149,
+   "n": 153,
    "kind": "output",
    "id": "risk-05",
    "figure": "+6.8",
@@ -3765,7 +3847,7 @@
    ]
   },
   {
-   "n": 150,
+   "n": 154,
    "kind": "output",
    "id": "risk-06",
    "figure": "+6.5",
@@ -3780,7 +3862,7 @@
    ]
   },
   {
-   "n": 151,
+   "n": 155,
    "kind": "output",
    "id": "risk-08",
    "figure": "+6.2",
@@ -3795,7 +3877,7 @@
    ]
   },
   {
-   "n": 152,
+   "n": 156,
    "kind": "output",
    "id": "risks-total",
    "figure": "13",
@@ -3810,7 +3892,7 @@
    ]
   },
   {
-   "n": 153,
+   "n": 157,
    "kind": "output",
    "id": "risks-law",
    "figure": "2",
@@ -3825,22 +3907,48 @@
    ]
   },
   {
-   "n": 154,
+   "n": 158,
+   "kind": "claim",
+   "id": "backups-law",
+   "basis": "decision",
+   "figures": [
+    "5.4%"
+   ],
+   "statement": "The risk register: RSK-01 (health's budget cap misses) and RSK-02 (the wealth tax struck down) have backups in the law (G13): the health contribution's base rate steps up, to 5.4% against 3.80% with both triggers; for the wealth tax, a deferral charge, then a surcharge, then the base rate",
+   "sources": [
+    {
+     "path": "dossiers/foundations/risk/risks.csv",
+     "line": 2,
+     "passage": "with both G13 triggers the rate is 5.4% against 3.80%"
+    },
+    {
+     "path": "dossiers/foundations/risk/risks.csv",
+     "line": 3,
+     "passage": "A deferral charge, then a surcharge, then the base rate (G13)"
+    }
+   ],
+   "pinned_to": "10954d26593b07bf03a20500e715346533cf35c2",
+   "used_in": [
+    "plan open-risks"
+   ]
+  },
+  {
+   "n": 159,
    "kind": "output",
    "id": "risks-unsized",
    "figure": "4",
-   "statement": "Risks not yet sized",
+   "statement": "Risks not yet sized, whose backup is not yet written",
    "source": {
     "file": "dossiers/foundations/risk/risks.csv",
     "kind": "count",
-    "detail": "rows where {'size': 'not_sized'}: 4"
+    "detail": "rows where {'size': 'not_sized', 'standing': 'not yet written'}: 4"
    },
    "used_in": [
     "plan open-risks"
    ]
   },
   {
-   "n": 155,
+   "n": 160,
    "kind": "output",
    "id": "risks-named",
    "figure": "7",
@@ -3855,7 +3963,7 @@
    ]
   },
   {
-   "n": 156,
+   "n": 161,
    "kind": "claim",
    "id": "reserve-trims",
    "basis": "decision",
@@ -3882,13 +3990,13 @@
      "passage": "housing stage 2 at half (row 21), the state option (15), nursing-home residents' share (14), down-payment awards (22), housing stage 3 two years later (23), SNAP's earned-income deduction (31) and paid leave 10% lower (20)"
     }
    ],
-   "pinned_to": "a863748bca130feafa91efe233495441d995c6c0",
+   "pinned_to": "10954d26593b07bf03a20500e715346533cf35c2",
    "used_in": [
     "plan open-risks"
    ]
   },
   {
-   "n": 157,
+   "n": 162,
    "kind": "claim",
    "id": "ltc-later",
    "basis": "decision",
@@ -3918,13 +4026,13 @@
      "passage": "Espen returns to long-term care timing once everything else open is through (`DEC-2026-12-04-50`)"
     }
    ],
-   "pinned_to": "a863748bca130feafa91efe233495441d995c6c0",
+   "pinned_to": "10954d26593b07bf03a20500e715346533cf35c2",
    "used_in": [
     "plan open-ltc"
    ]
   },
   {
-   "n": 158,
+   "n": 163,
    "kind": "claim",
    "id": "levels",
    "basis": "decision",
@@ -3951,13 +4059,13 @@
      "passage": "| L3 | Specified | Provisions section by section"
     }
    ],
-   "pinned_to": "a863748bca130feafa91efe233495441d995c6c0",
+   "pinned_to": "10954d26593b07bf03a20500e715346533cf35c2",
    "used_in": [
     "plan open-levels"
    ]
   },
   {
-   "n": 159,
+   "n": 164,
    "kind": "output",
    "id": "items-adopted",
    "figure": "342",
@@ -3972,7 +4080,7 @@
    ]
   },
   {
-   "n": 160,
+   "n": 165,
    "kind": "output",
    "id": "items-l3",
    "figure": "66",
@@ -3987,7 +4095,7 @@
    ]
   },
   {
-   "n": 161,
+   "n": 166,
    "kind": "output",
    "id": "items-l2",
    "figure": "141",
@@ -4002,7 +4110,7 @@
    ]
   },
   {
-   "n": 162,
+   "n": 167,
    "kind": "output",
    "id": "items-l1",
    "figure": "135",
@@ -4017,7 +4125,7 @@
    ]
   },
   {
-   "n": 163,
+   "n": 168,
    "kind": "claim",
    "id": "fy2029",
    "basis": "estimate",
@@ -4037,21 +4145,25 @@
      "passage": "These omissions are unpriced, not zero"
     }
    ],
-   "pinned_to": "a863748bca130feafa91efe233495441d995c6c0",
+   "pinned_to": "10954d26593b07bf03a20500e715346533cf35c2",
    "used_in": [
     "plan open-smaller"
    ]
   },
   {
-   "n": 164,
+   "n": 169,
    "kind": "claim",
    "id": "gf-2036",
    "basis": "estimate",
    "figures": [
     "2036",
-    "$66.6 billion"
+    "$66.6 billion",
+    "2029",
+    "2030",
+    "$78.0 billion",
+    "$62.7 billion"
    ],
-   "statement": "RF-015: on the agenda's incremental general-fund primary balance, FY2036 is still short by $66.6B; whether it needs a booked fix is a decision (stage 2 close memo, part 6)",
+   "statement": "RF-015: on the agenda's incremental general-fund primary balance, FY2036 is still short by $66.6B; whether it needs a booked fix is a decision (stage 2 close memo, part 6); FY2029 and FY2030 are short ($78.0B and $62.7B), outside RF-015's window",
    "sources": [
     {
      "path": "dossiers/foundations/fair-financing/memos/R07-R17-stage2-close.md",
@@ -4062,9 +4174,14 @@
      "path": "dossiers/foundations/fair-financing/memos/R07-R17-stage2-close.md",
      "line": 161,
      "passage": "Whether the one short year needs a booked fix"
+    },
+    {
+     "path": "dossiers/foundations/fair-financing/memos/R07-R17-stage2-close.md",
+     "line": 160,
+     "passage": "**FY2029 and FY2030 are short** ($78.0B and $62.7B), outside RF-015's window"
     }
    ],
-   "pinned_to": "a863748bca130feafa91efe233495441d995c6c0",
+   "pinned_to": "10954d26593b07bf03a20500e715346533cf35c2",
    "used_in": [
     "plan open-smaller"
    ]

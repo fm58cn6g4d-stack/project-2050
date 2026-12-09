@@ -137,6 +137,24 @@ class HonestBox(unittest.TestCase):
         listed = {'RSK-' + o.split('-')[1] for r in risks['table']['rows'] for o in day.OMARK.findall(' '.join(r['cells']))}
         self.assertEqual(listed, named)
 
+    def test_the_sentences_that_rest_on_a_comparison_still_hold(self):
+        # "Any one of these, on its own, would push debt in 2056 above the goal."
+        room = self.outs['goal-room']['value']
+        for k in ('risk-03', 'risk-07', 'risk-04', 'risk-13', 'risk-05', 'risk-06', 'risk-08'):
+            self.assertGreater(self.outs[k]['value'], room, k)
+        # "Counted without the ... surpluses, debt in 2056 would be about ..., above the goal."
+        self.assertGreater(self.outs['debt-2056-funds']['value'], self.outs['goal-100']['value'])
+        # "Debt keeps rising at first ... then falls"; "the top fifth pays more"; "every fifth below the top comes out ahead".
+        self.assertGreater(self.outs['debt-peak']['value'], self.outs['path-plan']['points'][0][1])
+        self.assertGreater(self.outs['debt-peak']['value'], self.outs['debt-2056']['value'])
+        self.assertLess(self.outs['hh-q5']['value'], 0)
+        for q in ('hh-q1', 'hh-q2', 'hh-q3', 'hh-q4', 'f2'):
+            self.assertGreater(self.outs[q]['value'], 0, q)
+        # "The debt aim is missed": rewrite the box when the aim is met.
+        self.assertGreater(self.outs["aim-miss"]["value"], 0)
+        # "Most of the miss is one choice": the guard's 1.29 points against the miss.
+        self.assertGreater(1.29, self.outs['aim-miss']['value'] / 2)
+
     def test_the_aim_and_its_miss_are_on_the_page(self):
         aim = self.outs['debt-2056']['value'] - 95
         self.assertIn(f'<span class="fig">{aim:.1f}</span>', self.plan)
