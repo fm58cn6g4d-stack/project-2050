@@ -421,6 +421,32 @@ console.log(JSON.stringify({q0:q0,q1:q1,q2:q2,q3:q3,q12:q12,big:big,j:Core.expor
         self.assertLess(o["big"]["payable"], 100)
         self.assertAlmostEqual(o["j"]["actuarial_balance_pct_payroll"], o["q1"]["balance"], places=5)
 
+    def test_budget_by_category_adds_up(self):
+        """Version 4 (diagnosis F3): current law, the booked plan and a scenario by category each add up exactly to the
+        whole budget's primary spending, interest and receipts; an edit lands in its own category (a corporate edit in
+        corporate taxes, a payroll edit's gross in payroll and its offset in individual income taxes, a discretionary
+        account in discretionary)."""
+        o = node("""
+var acc=Core.acc('075-0849:discretionary') ? '075-0849:discretionary' : null;
+var r=[Core.makeRecord('tax','corp',{type:'ratepts',pct:2,from:2030}), Core.makeRecord('tax','pay_ss',{type:'pct',pct:5,from:2030}),
+       Core.makeRecord('account',acc,{type:'pct',pct:10,from:2030}), Core.makeRecord('plan','HLT-7',{type:'pct',pct:-5,from:2030})];
+var Q=Core.byCategory(r,['vat'],{on:false}), Q0=Core.byCategory([],[],{on:false}), T=Core.totals(r,['vat']), B=Core.totals([],[]), L=Core.law();
+console.log(JSON.stringify({Q:Q,Q0:Q0,T:T,B:B,L:L,r:r.map(function(x){return {rev:x.rev,gross:x.gross||null,t:Core.recordTotal(x)};})}));""")
+        Q, T, B, L = o["Q"], o["T"], o["B"], o["L"]
+        cats = ["rev_individual", "rev_payroll", "rev_corporate", "rev_customs", "rev_other", "unpl_rev"]
+        for i, y in enumerate(A.YB):
+            for col, tot in (("law", L), ("booked", B), ("scen", T)):
+                c = Q[col]
+                self.assertAlmostEqual(c["mand"][i] + c["disc"][i] + c["unpl_out"][i], tot["primary_spending"][i], delta=0.01, msg="%s FY%d" % (col, y))
+                self.assertAlmostEqual(sum(c[k][i] for k in cats), tot["revenue"][i], delta=0.01, msg="%s FY%d" % (col, y))
+                self.assertAlmostEqual(c["interest"][i], tot["interest"][i], delta=1e-6)
+            self.assertAlmostEqual(Q["law"]["unpl_out"][i], 0, delta=1e-9)
+            d = lambda k: Q["scen"][k][i] - Q["booked"][k][i]
+            self.assertAlmostEqual(d("rev_corporate"), o["r"][0]["rev"][i] / 1000, delta=1e-6)
+            self.assertAlmostEqual(d("rev_payroll"), o["r"][1]["gross"][i] / 1000, delta=1e-6)
+            self.assertAlmostEqual(d("rev_individual"), (o["r"][1]["rev"][i] - o["r"][1]["gross"][i]) / 1000, delta=1e-6)
+            self.assertAlmostEqual(d("disc"), o["r"][2]["t"][i] / 1000, delta=1e-6)
+
     def test_edits_add_together(self):
         """A tax line, one of the plan's tax lines, a spending edit and a what-if: the change in debt is the sum of each
         one's alone (the debt rule is linear), so the result does not depend on the order (DEC-2026-12-04-11)."""

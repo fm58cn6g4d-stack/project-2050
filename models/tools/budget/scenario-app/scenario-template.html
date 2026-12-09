@@ -184,6 +184,11 @@ details > summary { cursor: pointer; font-weight: 600; font-size: .9rem; padding
     <svg class="chart" id="debtChart" viewBox="0 0 720 280" role="img" aria-label="Debt held by the public, % of GDP, FY2029-2056"></svg>
   </div>
   <div class="tablewrap"><table id="totTable"></table></div>
+  <details id="catBox"><summary>The budget by category: mandatory, discretionary and interest; receipts by source</summary>
+    <div class="row" style="margin-top:8px"><label for="catYear" class="status">Year</label><select id="catYear"></select></div>
+    <div class="tablewrap"><table id="catTable"></table></div>
+    <p class="note" id="catNote"></p>
+  </details>
   <p class="note" id="totNote"></p>
 </section>
 
@@ -746,7 +751,43 @@ var Core = (function () {
     yrs.forEach(function (y) { rec.years[y] = { debt_gdp: rr[y].debt_gdp, deficit_gdp: rr[y].deficit_gdp, booked_debt_gdp: bp[y].debt_gdp, change_debt_gdp: ch[y].debt_gdp, change_deficit_bn: ch[y].deficit_bn }; });
     return { ok: true, rec: rec };
   }
-  return { init: init, fundResponse: fundResponse, FUND_NAME: FUND_NAME, socialSecurity: socialSecurity, ssDelta: ssDelta, caseLines: caseLines, taxTarget: taxTarget, taxLaw: taxLaw, ptxBase: ptxBase, isTax: isTax, KIND: KIND,
+  // ---- v4 (diagnosis F3): the budget by category ($B over the budget years) for current law, the booked plan and a
+  // scenario: mandatory, discretionary and net interest outlays; receipts by CBO's five categories. Anything not placed on
+  // an account or a tax line (the plan's unallocated parts, a line's own receipts, a fund's rate response, what-ifs and
+  // packages) goes to a "not placed" row, so each column adds up exactly to the whole budget's totals.
+  var CATS = ["rev_individual", "rev_payroll", "rev_corporate", "rev_customs", "rev_other"];
+  function byCategory(records, whatifs, pk) {
+    var C = D.categories, n = BY.length, LW = law(), B = D.totals.booked_plan, T = totals(records, whatifs, pk);
+    var col = function () { var o = { mand: zeros(n), disc: zeros(n), unpl_out: zeros(n), interest: zeros(n), unpl_rev: zeros(n) }; CATS.forEach(function (c) { o[c] = zeros(n); }); return o; };
+    var L = col(), K = col(), S = col(), catLaw = {}, catPlan = {};
+    (TX.cats || []).forEach(function (c) { catLaw[c.id] = c.law; catPlan[c.id] = c.plan; });
+    for (var i = 0; i < n; i++) {
+      L.mand[i] = C.law.ss[i] + C.law.medicare[i] + C.law.health[i] + C.law.other_mand[i]; L.disc[i] = C.law.defense[i] + C.law.nondefense[i];
+      L.interest[i] = LW.interest[i]; K.interest[i] = B.interest[i];
+      K.mand[i] = L.mand[i] + C.plan_mand[i]; K.disc[i] = L.disc[i] + C.plan_disc[i];
+      K.unpl_out[i] = B.primary_spending[i] - LW.primary_spending[i] - C.plan_mand[i] - C.plan_disc[i];
+      var pr = 0; CATS.forEach(function (c) { L[c][i] = (catLaw[c] || zeros(n))[i] / 1000; K[c][i] = L[c][i] + (catPlan[c] || zeros(n))[i] / 1000; pr += (catPlan[c] || zeros(n))[i] / 1000; });
+      K.unpl_rev[i] = B.revenue[i] - LW.revenue[i] - pr;
+    }
+    Object.keys(K).forEach(function (k) { S[k] = K[k].slice(); });
+    var add = function (key, arr, k) { for (var i = 0; i < n; i++) S[key][i] += (k || 1) * arr[i] / 1000; };
+    records.forEach(function (r) {
+      if (locked(r)) return;
+      r.parts.forEach(function (pt) { add(/:mandatory$/.test(pt.a) && pt.a.indexOf("UNALLOC:") !== 0 ? "mand" : /:discretionary$/.test(pt.a) ? "disc" : "unpl_out", fullDelta(pt, r)); });
+      if (r.kind === "tax" && TAXL[r.id]) {
+        if (r.gross) { add(TAXL[r.id].cat, r.gross); add("rev_individual", r.gross.map(function (g, i) { return r.rev[i] - g; })); }   // the offset falls on income taxes
+        else add(TAXL[r.id].cat, r.rev);
+      } else if (r.kind === "plantax") add(PTX[r.id] && CATS.indexOf(PTX[r.id].cat) >= 0 ? PTX[r.id].cat : "unpl_rev", r.rev);
+      else { if (r.rev) add("unpl_rev", r.rev); if (r.fundrev) add("unpl_rev", r.fundrev); }
+    });
+    // what-ifs and a package: the rest of the scenario's change, so each column adds up to the totals
+    for (var j = 0; j < n; j++) {
+      var so = S.mand[j] + S.disc[j] + S.unpl_out[j], sr = S.unpl_rev[j]; CATS.forEach(function (c) { sr += S[c][j]; });
+      S.unpl_out[j] += T.primary_spending[j] - so; S.unpl_rev[j] += T.revenue[j] - sr; S.interest[j] = T.interest[j];
+    }
+    return { law: L, booked: K, scen: S, gdp: B.gdp };
+  }
+  return { init: init, byCategory: byCategory, CATS: CATS, fundResponse: fundResponse, FUND_NAME: FUND_NAME, socialSecurity: socialSecurity, ssDelta: ssDelta, caseLines: caseLines, taxTarget: taxTarget, taxLaw: taxLaw, ptxBase: ptxBase, isTax: isTax, KIND: KIND,
            tax: function (k) { return TAXL[k]; }, ptx: function (k) { return PTX[k]; }, taxYears: function () { return TY; }, gdpM: gdpM, exportJSON: exportJSON, caseOn: caseOn, locked: locked, defaultMode: defaultMode, recordRev: recordRev, pkgParts: pkgParts, pkgTrim: pkgTrim, reform: reform, recomputed: recomputed, recomputeKey: recomputeKey, flags: flags, acctBase: acctBase, acctLaw: acctLaw, groupBase: groupBase, planBase: planBase, target: target,
            makeRecord: makeRecord, accountDelta: accountDelta, groupDelta: groupDelta, planDelta: planDelta,
            recordTotal: recordTotal, fullDelta: fullDelta, totals: totals, pct: pct, law: law, gdpM: gdpM,
@@ -840,7 +881,7 @@ if (typeof module !== "undefined") module.exports = Core;
     c.textContent = "Cost to the goals: " + (Math.abs(cost) < 0.05 ? "no change" : sgn(cost) + " points") + " of FY2056 debt against the booked plan. " +
       (gap < 0 ? "It ends at " + f1(d56) + "% of GDP in FY2056, " + f1(-gap) + " points under the goal of under 100% on this page's arithmetic; not yet recomputed" + (S.recomputed ? " in this form: see the recompute below." : ".") :
        "It ends at " + f1(d56) + "% of GDP, " + f1(gap) + " points above the goal of under 100% (" + (d56 <= M.milestone_fy2056 ? "under" : "above") + " the 110% milestone).");
-    renderFunds();
+    renderFunds(); renderCats();
     var sc = { name: "This scenario", c: "--scen", w: 2.5, dot: true };
     legend($("debtLegend"), [{ name: "Current law", c: "--law", dash: true }, { name: "Booked plan", c: "--booked" }, sc, { name: "Goal: under 100% by FY2056", c: "--goal", dash: true }]);
     lineChart($("debtChart"), { xs: BY, fmt: function (v) { return v.toFixed(0) + "%"; },
@@ -864,6 +905,30 @@ if (typeof module !== "undefined") module.exports = Core;
     $("totNote").textContent = "The booked plan is " + f1(b56) + "% of GDP in FY2056 (" + "models/data/whole-federal-budget.csv). Your edits and what-ifs change it with the engine's interest rule; the full recompute (\u201cFull recompute\u201d below) moves deficits and debt through the budget model itself. This page also redoes Social Security's trust funds (the box above); the recompute does not yet, and the settlement's responses and economic feedback stay as booked in both. Payroll, excise and customs changes count net of the income-tax offset. After FY2036 an edited line holds its FY2036 share of GDP. The deficit is the whole budget's; a general-fund margin is a separate measure and is never shown here as a surplus.";
     return T;
   }
+
+  // ---------------------------------------------------------------- v4 (diagnosis F3): the budget by category
+  var CATNAME = { rev_individual: "Individual income taxes", rev_payroll: "Payroll taxes", rev_corporate: "Corporate income taxes", rev_customs: "Customs duties", rev_other: "Excise, estate and gift, Federal Reserve and other" };
+  (function () { var ys = $("catYear"); [2030, 2036, 2040, 2050, 2056].forEach(function (y) { var o = el("option", { value: y }, "FY" + y); if (y === 2040) o.selected = true; ys.appendChild(o); }); ys.addEventListener("change", renderCats); })();
+  function renderCats() {
+    if (!$("catBox").open) return;
+    var Q = Core.byCategory(S.records, S.whatifs, S.pkg), y = +$("catYear").value, i = BY.indexOf(y), pctU = S.unit === "pct", g = Q.gdp[i];
+    var fv = function (v) { return pctU ? f2(100 * v / g) : Math.round(v).toLocaleString("en-US"); };
+    var tb = $("catTable"); tb.textContent = "";
+    var hr = el("tr"); [(pctU ? "% of GDP" : "$ billions") + ", FY" + y, "Current law", "Booked plan", "This scenario", "Scenario less booked"].forEach(function (h, k) { hr.appendChild(el("th", { class: k ? "n" : "" }, h)); }); tb.appendChild(hr);
+    var row = function (label, key, strong) {
+      var tr = el("tr"), td = el("td", null, label); if (strong) td.style.fontWeight = "600"; tr.appendChild(td);
+      var sum = function (c) { return [].concat(key).reduce(function (a, k) { return a + Q[c][k][i]; }, 0); };
+      var l = sum("law"), b = sum("booked"), sc = sum("scen");
+      [l, b, sc].forEach(function (v) { tr.appendChild(el("td", { class: "n" }, fv(v))); });
+      tr.appendChild(el("td", { class: "n" }, Math.abs(sc - b) < 0.05 ? "·" : (pctU ? sgn(100 * (sc - b) / g, 2) : sgn(sc - b)))); tb.appendChild(tr);
+    };
+    var O = ["mand", "disc", "unpl_out", "interest"], RV = Core.CATS.concat(["unpl_rev"]);
+    row("Outlays", O, true); row("Mandatory (benefits and other spending set by law)", "mand"); row("Discretionary (set each year in appropriations)", "disc");
+    row("The plan's changes not yet placed on an account", "unpl_out"); row("Net interest", "interest");
+    row("Receipts", RV, true); Core.CATS.forEach(function (c) { row(CATNAME[c], c); }); row("Receipts not placed in a category", "unpl_rev");
+    $("catNote").textContent = "Current law by CBO's categories (to FY2036 its ten-year projection, after that its long-term one). The plan's changes are placed by the accounts and tax lines they reach; what is not yet placed (the plan's unallocated parts, a line's own receipts, a fund's rate response, what-ifs and packages) has its own row, so each column adds up to the whole budget. A payroll, excise or customs edit shows its gross on its own line and the income-tax offset under individual income taxes.";
+  }
+  $("catBox").addEventListener("toggle", renderCats);
 
   // ---------------------------------------------------------------- v4 (diagnosis F1): the trust funds
   function renderFunds() {
