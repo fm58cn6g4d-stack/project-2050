@@ -152,8 +152,8 @@ def flags(sc, data):
                     out.append(rid + " and the plan-line edit plan:" + r["id"] + " both change " + r["id"] + "'s receipts: counted twice")
             continue
         if r.get("fund"):
-            out.append(rid + ": paid by the " + r["fund"] + ("; the fund's rate is held, so the whole change reaches the general fund" if (r.get("rule") or {}).get("hold")
-                       else "; counted with the fund's rule as package P4's memo nets it (its rate answers part of the change)") + "; the recompute adds it as rows, not through the fund")
+            out.append(rid + ": paid by the " + r["fund"] + ("; the fund's rate is held, as decided (DEC-2026-12-06-03, -04), so the whole change reaches the general fund" if (r.get("rule") or {}).get("hold") is not False
+                       else "; with the fund's rule answering part of it, as package P4's memo nets it, not the decided hold") + "; the recompute adds it as rows, not through the fund")
         if r["kind"] == "plan":
             if not (pls.get(r["id"]) or {}).get("rec") and not r.get("fund"):
                 out.append(rid + ": a plan-line edit scales the line's outlays; the line carries no receipts of its own, so whatever pays for it stays as booked")
