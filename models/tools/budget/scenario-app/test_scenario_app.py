@@ -320,6 +320,7 @@ var c=Core.makeRecord('tax','estate_gift',{type:'gdp',from:2031});
 var d=Core.makeRecord('tax','customs',{type:'values',values:{2036:100},after:false});
 var e=Core.makeRecord('tax','customs',{type:'values',values:{2036:100},after:true});
 var f=Core.makeRecord('tax','exc_tobacco',{type:'real',from:2030});
+[d,e,f].forEach(function(x){x.net=x.rev; x.rev=x.gross;});   // the rule's own change (an offset line's gross; tested apart)
 console.log(JSON.stringify({a:a,b:b,c:c,d:d,e:e,f:f,L:L,TY:TY,g:BY.map(g),
   C:Core.taxLaw('customs'),E:Core.taxLaw('estate_gift'),T:Core.taxLaw('exc_tobacco'),defl:%s}));""" % (json.dumps(A.YB), json.dumps(self.T["defl"])))
         TY, I = o["TY"], self.I
@@ -355,7 +356,7 @@ console.log(JSON.stringify({a:a,b:b,c:c,d:d,e:e,f:f,L:L,TY:TY,g:BY.map(g),
         o = node("""
 var a=Core.makeRecord('tax','corp',{type:'ratepts',pct:3,from:2030}), b=Core.makeRecord('tax','pay_ss',{type:'ratepts',pct:1,from:2031});
 var c=Core.makeRecord('tax','iit',{type:'ratepts',pct:3,from:2030});
-console.log(JSON.stringify({a:a.rev,b:b.rev,c:c.rev,C:Core.taxLaw('corp'),S:Core.taxLaw('pay_ss')}));""")
+console.log(JSON.stringify({a:a.rev,b:b.gross,c:c.rev,C:Core.taxLaw('corp'),S:Core.taxLaw('pay_ss')}));""")
         for y in A.YB:
             i = self.I[y]
             self.assertAlmostEqual(o["a"][i], 3 * corp["share"] * o["C"][TY.index(y)] if y >= 2030 else 0, delta=0.002)
@@ -363,6 +364,48 @@ console.log(JSON.stringify({a:a.rev,b:b.rev,c:c.rev,C:Core.taxLaw('corp'),S:Core
             self.assertEqual(o["c"][i], 0)   # no rate rule on a line without one rate: unchanged
         # 3 points on the corporate rate is about 8.7% of receipts, not the 14.3% a proportional rule would give
         self.assertAlmostEqual(o["a"][self.I[2034]] / 1000, 3 * 15.7, delta=0.01)
+
+    def test_income_tax_offset(self):
+        """Version 4 (diagnosis F6): a payroll, excise or customs edit counts in receipts net of CBO's and JCT's income
+        and payroll tax offset (25%); the corporate and individual income taxes have none."""
+        o = node("""
+var a=Core.makeRecord('tax','pay_ss',{type:'pct',pct:10,from:2030}), b=Core.makeRecord('tax','exc_alcohol',{type:'pct',pct:50,from:2030}),
+    c=Core.makeRecord('tax','corp',{type:'pct',pct:10,from:2030});
+console.log(JSON.stringify({a:a,b:b,c:c}));""")
+        self.assertEqual(DATA["funds"]["offset"], 0.25)
+        for k in "ab":
+            for g, n in zip(o[k]["gross"], o[k]["rev"]):
+                self.assertAlmostEqual(n, 0.75 * g, delta=0.002)
+        self.assertNotIn("gross", o["c"])
+
+    def test_social_security_trust_funds(self):
+        """Version 4 (diagnosis F1): with no edits the page's redo of the funds model gives the booked plan's 75-year
+        balance (+0.24% of taxable payroll), its reserves and no depletion; a Social Security payroll-tax point raises the
+        balance by its gross (the offset falls on income taxes); a benefit cut on OASI raises it; a non-Social Security
+        edit leaves it alone; and the change in balance is linear (edits add)."""
+        import json as _j
+        with open(A.RECOVERY_JSON) as f:
+            ss = _j.load(f)["cases"]["mixed"]["ss"]
+        o = node("""
+var q0=Core.socialSecurity([]), pt=Core.makeRecord('tax','pay_ss',{type:'ratepts',pct:1,from:2030}),
+    cut=Core.makeRecord('account','028-8006:mandatory',{type:'pct',pct:-5,from:2030}), nih=Core.makeRecord('group','PRG-NIH',{type:'pct',pct:10,from:2030});
+var q1=Core.socialSecurity([pt]), q2=Core.socialSecurity([cut]), q3=Core.socialSecurity([nih]), q12=Core.socialSecurity([pt,cut]);
+var big=Core.socialSecurity([Core.makeRecord('tax','pay_ss',{type:'ratepts',pct:-4,from:2030})]);
+console.log(JSON.stringify({q0:q0,q1:q1,q2:q2,q3:q3,q12:q12,big:big,j:Core.exportJSON({records:[pt],whatifs:[],pkg:{on:false}}).social_security}));""")
+        self.assertAlmostEqual(o["q0"]["balance"], ss["balance"], places=6)
+        self.assertAlmostEqual(o["q0"]["balance"], 0.241, places=3)
+        self.assertIsNone(o["q0"]["depletion"])
+        self.assertFalse(o["q0"]["touched"])
+        self.assertAlmostEqual(o["q0"]["reserve_2056"], ss["rows"][2056 - 2026]["reserve"], delta=0.01)
+        self.assertGreater(o["q1"]["balance"], o["q0"]["balance"] + 0.5)   # about a point of payroll on capped earnings
+        self.assertGreater(o["q2"]["balance"], o["q0"]["balance"])
+        self.assertAlmostEqual(o["q3"]["balance"], o["q0"]["balance"], places=9)
+        self.assertFalse(o["q3"]["touched"])
+        self.assertAlmostEqual(o["q12"]["balance"] - o["q0"]["balance"], (o["q1"]["balance"] - o["q0"]["balance"]) + (o["q2"]["balance"] - o["q0"]["balance"]), places=9)
+        self.assertLess(o["big"]["balance"], 0)          # a 4-point cut fails the test and empties the funds
+        self.assertIsNotNone(o["big"]["depletion"])
+        self.assertLess(o["big"]["payable"], 100)
+        self.assertAlmostEqual(o["j"]["actuarial_balance_pct_payroll"], o["q1"]["balance"], places=5)
 
     def test_edits_add_together(self):
         """A tax line, one of the plan's tax lines, a spending edit and a what-if: the change in debt is the sum of each

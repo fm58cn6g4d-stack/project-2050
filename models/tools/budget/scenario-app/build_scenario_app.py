@@ -43,7 +43,7 @@ import build_ledger as BL     # noqa: E402
 
 TEMPLATE = os.path.join(HERE, "scenario-template.html")
 OUT = os.path.join(HERE, "scenario-app.html")
-APP_VERSION = "0.4.0"   # v4: plain-language start, rate points on tax lines, compare with current law (v3, R24.6: edits by tax source)
+APP_VERSION = "0.4.1"   # v4 step 2: the trust funds (Social Security's reserves and 75-year balance), the payroll and excise offset, interest per edit
 YB = list(range(2029, 2057))          # the whole-budget years the page shows
 EDIT = list(range(2029, 2037))        # years an edit sets by account; after FY2036 it holds its FY2036 share of GDP
 HIST_SHOWN = 2015                     # the page's charts start here (FY2015-2024 gives the pre-2025 reference)
@@ -463,21 +463,24 @@ TAX_TRUST = ("pay_ss", "pay_medicare", "pay_railroad")
 # Version 4 (diagnosis U2): the lines with one main statutory rate can be changed "by points of the rate". `share` is the
 # fraction of the line's current-law receipts one point of the rate brings in; `cbo` calibrates it to a published score
 # in its own year (CBO's FY2034 value, $B), otherwise receipts move in proportion to the rate.
-CBO_CORP_POINT_FY2034 = 15.7   # CBO, Options for Reducing the Deficit 2025-2034, option 64 (budget-options/60956)
+# CBO, Options for Reducing the Deficit 2025-2034, option 64 (https://www.cbo.gov/budget-options/60956): $136B over
+# 2025-34, $15.7B in FY2034, as the repository already records it (dossiers/foundations/fair-financing/notes/
+# outside-proposals.md, the "CBO opt 64" row, read from the fetched source per fy2029-receipt-timing.md line 71)
+CBO_CORP_POINT_FY2034 = 15.7
 TAX_RATES = {
     "corp": {"rate": 21.0, "plan_rate": 28.0, "cbo": CBO_CORP_POINT_FY2034, "basis":
              "the 21% corporate rate. CBO scores a 1-point rise at $15.7B in FY2034 (Options for Reducing the Deficit 2025-2034, "
              "option 64); that is a conventional score, so it already counts how companies respond. The page uses the same share "
              "of the line's receipts every year. The plan's own line G1 already takes the rate to 28% (under \u201cThe plan's taxes\u201d), "
-             "so a change here is on top of 28%"},
+             "so a change here is on top of 28%; a point measured at 21% and applied above 28% is an approximation, so the result is about"},
     "pay_ss": {"rate": 12.4, "basis":
                "the 12.4% Social Security tax (6.2% each from workers and employers) on earnings up to the taxable maximum. Receipts "
                "move in proportion to the rate (static). CBO and JCT count about a quarter of a payroll-tax rise as coming back in "
-               "lower income taxes; the page does not take that off"},
+               "lower income taxes; the page counts receipts net of that offset, and the trust fund keeps the gross"},
     "pay_medicare": {"rate": 2.9, "basis":
                      "the 2.9% Medicare tax (1.45% each from workers and employers) on all earnings. Receipts move in proportion to "
                      "the rate (static); the line also holds the 0.9% additional tax on high earners. CBO and JCT count about a quarter "
-                     "of a payroll-tax rise as coming back in lower income taxes; the page does not take that off"},
+                     "of a payroll-tax rise as coming back in lower income taxes; the page counts receipts net of that offset, and the trust fund keeps the gross"},
 }
 
 
@@ -488,6 +491,61 @@ def tax_rate(line_id, law):
         return None
     share = t["cbo"] * 1000 / law[TAX_YEARS.index(2034)] if t.get("cbo") else 1 / t["rate"]
     return {"rate": t["rate"], "plan_rate": t.get("plan_rate"), "share": round(share, 6), "basis": t["basis"]}
+
+
+# Version 4 (diagnosis F1, F6): the trust funds. The booked plan's Social Security (OASDI) path is the recovery budget's
+# case `mixed` (the booked plan; models/data/recovery-budget.json, written by the full rebuild from the funds model's own
+# arithmetic), on the 2026 Trustees economics the funds model reads (funds-ss-economics.csv); the page adds a scenario's
+# change in OASDI income and cost to it and redoes the funds model's reserve roll and 75-year balance.
+RECOVERY_JSON = os.path.join(ROOT, "models", "data", "recovery-budget.json")
+FUNDS_ECON = os.path.join(ROOT, "models", "data", "inputs", "funds-ss-economics.csv")
+FUNDS_PARAMS = os.path.join(ROOT, "models", "data", "inputs", "funds-parameters.csv")
+SETTLEMENT_JSON = os.path.join(ROOT, "models", "data", "inputs", "settlement.json")
+# The accounts that are Social Security's two trust funds (OASI and DI, benefits and administration): a spending edit
+# reaching them changes the funds' cost. Other function-650 accounts are transfers into the funds or receipts.
+OASDI_ACCOUNTS = ("028-8006:", "028-8007:")
+# CBO's and JCT's income and payroll tax offset: a change in an indirect tax (excise, customs) or a payroll tax changes
+# income-tax receipts the other way, so the net change is about three quarters of the gross (CBO, "CBO's Use of the
+# Income and Payroll Tax Offset in Its Budget Projections and Cost Estimates", 2022, publication 58549: 21-25% in
+# recent years; the long-standing constant was 25%, CBO publication 20110, 2009). The trust fund keeps the gross.
+TAX_OFFSET = 0.25
+TAX_OFFSET_LINES = ("pay_ss", "pay_medicare", "pay_ui", "pay_railroad", "customs", "exc_highway", "exc_aviation",
+                    "exc_alcohol", "exc_tobacco", "exc_buybacks", "exc_other")
+
+
+def trust_funds():
+    """The booked plan's Social Security trust funds by calendar year, 2026-2100, and what the page needs to redo the
+    funds model's arithmetic (engine/funds-model.py run_ss): income and cost rates (% of taxable payroll), reserves ($B),
+    taxable payroll ($B), the trust-fund interest rate and the discount factor, and the Medicare HI fund's fold-in year."""
+    with open(RECOVERY_JSON) as f:
+        case = json.load(f)["cases"]["mixed"]
+    ss = case["ss"]
+    with open(FUNDS_ECON, newline="") as f:
+        econ = {int(r["year"]): (float(r["taxable_payroll_bn"]), float(r["interest_factor"])) for r in csv.DictReader(f)}
+    with open(FUNDS_PARAMS, newline="") as f:
+        prm = {r["key"]: r["value"] for r in csv.DictReader(f)}
+    econ[2025] = (econ[2026][0] / (econ[2027][0] / econ[2026][0]), 1.0)
+
+    def geo(t, k):   # the funds model's geometric interpolation (funds-model.py _geo)
+        ys = sorted(econ)
+        if t in econ:
+            return econ[t][k]
+        if t > ys[-1]:
+            a, b = ys[-2], ys[-1]
+            return econ[b][k] * (econ[b][k] / econ[a][k]) ** ((t - b) / (b - a))
+        a = max(y for y in ys if y < t)
+        b = min(y for y in ys if y > t)
+        return econ[a][k] * (econ[b][k] / econ[a][k]) ** ((t - a) / (b - a))
+    rows = ss["rows"]
+    years = [r["year"] for r in rows]
+    with open(SETTLEMENT_JSON) as f:
+        fold = json.load(f)["health_fund"]["fold_in_year"]
+    return {"years": years, "income": [round(r["income"], 6) for r in rows], "cost": [round(r["cost"], 6) for r in rows],
+            "reserve": [round(r["reserve"], 3) for r in rows], "pay": [round(geo(t, 0), 4) for t in years],
+            "pay_2101": round(geo(2101, 0), 4), "rate": [round(geo(t, 1) / geo(t - 1, 1) - 1, 8) for t in years],
+            "pv": [round(1 / geo(t, 1), 8) for t in years], "reserve_2025": float(prm["ss_reserve_2025"]),
+            "balance": round(ss["balance"], 6), "depletion": ss["depletion"], "accounts": list(OASDI_ACCOUNTS),
+            "hi_fold_in": fold, "offset": TAX_OFFSET}
 
 
 def tax_data(audit_csv=None):
@@ -516,6 +574,7 @@ def tax_data(audit_csv=None):
              for r in src]
     for l in lines:
         l["rate"] = tax_rate(l["id"], l["law"])
+        l["offset"] = l["id"] in TAX_OFFSET_LINES
     labels = {BL._policy_id(l): l for l in audit(audit_csv)}
     titles = provision_titles()
     outlay_ids = {p["policy_id"] for p in L.plan_lines("policy_outlay")}
@@ -611,7 +670,7 @@ def page_data(budget=None, audit_csv=None):
         P4_MEMO, P4_PRICING, P4_PRICING.replace("P4-trims-pricing", "packages-pricing"), RISKS_CSV, RISK_REGISTER, PROVISIONS_CSV,
         os.path.join(ROOT, "models", "data", "inputs", "settlement-paths.csv"), os.path.join(ROOT, "models", "data", "debt-rules-of-thumb.csv"),
         os.path.join(RECEIPTS, "by-source.csv"), os.path.join(RECEIPTS, "tax-expenditures.csv"),
-        os.path.join(ROOT, "models", "data", "budget", "post-february.csv")]
+        os.path.join(ROOT, "models", "data", "budget", "post-february.csv"), RECOVERY_JSON, FUNDS_ECON, FUNDS_PARAMS, SETTLEMENT_JSON]
     h = hashlib.sha256()
     for s in srcs:
         with open(s, "rb") as f:
@@ -627,6 +686,7 @@ def page_data(budget=None, audit_csv=None):
         "accounts": accounts, "groups": groups, "plan_lines": pl, "totals": totals, "whatifs": cases,
         "outcomes": ex["outcomes"], "replaced": replaced, "locked_accounts": locked_accounts, "p4": p4_data(),
         "taxes": tax_data(audit_csv),
+        "funds": trust_funds(),
     }
 
 
