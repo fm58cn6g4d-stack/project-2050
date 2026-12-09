@@ -7,7 +7,7 @@ assume (dossiers/foundations/democratic-renewal/7-validation.md, part 1.3), and 
 item D4 (7-validation.md, part 10, question 4; 6-cost.md, part 7). Status: draft (stage F, milestone fix step 1:
 rebased on one basis, review finding F-1). It books nothing and writes nothing: it reads the booked CAP-7 path and
 the booked IRS enforcement lines through democratic_renewal_cost.py (the budget model's audit lines, case `mixed`,
-at the October 26 scaling) and the legacy capacity review's midpoint path through capacity-review/review.py.
+at the booked sizes in recovery-adoption.json) and the legacy capacity review's midpoint path through capacity-review/review.py.
 
     python3 models/bookings/democratic_renewal_pace.py            # the tables
     python3 models/bookings/democratic_renewal_pace.py --json     # the same as JSON
@@ -243,7 +243,7 @@ def summary():
 
 def check():
     s = summary()
-    assert abs(s["booked_window"] - 279.2) < 0.1, s["booked_window"]
+    assert abs(s["booked_window"] - 232.7) < 0.1, s["booked_window"]   # 279.2 before R07-R17 stage 2 batch 7 (P4 row 24)
     assert abs(s["g8_net_booked_window"] - 150.0) < 0.1, s["g8_net_booked_window"]
     assert abs(ramp_mean(0.25, 0) - 0.125) < 1e-9 and abs(ramp_mean(0.25, 4) - 1.0) < 1e-9
     # One basis: the allocation on the booked ramp is below part G's stated figure and below the no-ramp path.

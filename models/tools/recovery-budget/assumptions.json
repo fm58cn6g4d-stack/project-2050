@@ -30,7 +30,9 @@
       "current_law_bn": 14.233714,
       "base_year": 2026,
       "legacy_ids": [],
-      "basis": "Gross section 611 target; recurring FY2026 CRS Part B less section 619 and one-time supplements; Parts C/D and preschool remain outside"
+      "basis": "Gross section 611 target; recurring FY2026 CRS Part B less section 619 and one-time supplements; Parts C/D and preschool remain outside",
+      "old_agenda_from": 2033,
+      "trim_basis": "R07-R17 stage 2 batch 9 (DEC-2026-12-06-02, P4 row 9): from FY2033 held to the agenda's original increase, current law plus the old EDU-1 share (old_agenda_transfer_bn), dropping the fund's added amount (about $23.2B for IDEA and $5.5B for Title I in FY2040); the anchors are the full scope before batch 9"
     },
     "care": {
       "ledger_row": "FAM-2",
@@ -55,7 +57,9 @@
       "legacy_ids": [
         "EDU-1"
       ],
-      "basis": "Gross Title I-A floor; old EDU-1 combines 0.08T Title I and 0.25T IDEA, allocated proportionally to its common annual path"
+      "basis": "Gross Title I-A floor; old EDU-1 combines 0.08T Title I and 0.25T IDEA, allocated proportionally to its common annual path",
+      "old_agenda_from": 2033,
+      "trim_basis": "R07-R17 stage 2 batch 9 (DEC-2026-12-06-02, P4 row 9): from FY2033 held to the agenda's original increase, current law plus the old EDU-1 share (old_agenda_transfer_bn), dropping the fund's added amount (about $23.2B for IDEA and $5.5B for Title I in FY2040); the anchors are the full scope before batch 9"
     },
     "teacher": {
       "anchors": [
@@ -69,7 +73,9 @@
       "current_law_bn": 0,
       "base_year": 2026,
       "legacy_ids": [],
-      "basis": "New grants/credit; do not subtract all existing teacher programs"
+      "basis": "New grants/credit; do not subtract all existing teacher programs",
+      "held_from": 2033,
+      "trim_basis": "R07-R17 stage 2 batch 9 (DEC-2026-12-06-02, P4 row 10): the new staffing grants held until designed from FY2033 (the memo's pricing year); the anchors are the full scope before batch 9"
     },
     "para_mental": {
       "anchors": [
@@ -83,7 +89,9 @@
       "current_law_bn": 0,
       "base_year": 2026,
       "legacy_ids": [],
-      "basis": "New staffing grants; overlap remains a score risk"
+      "basis": "New staffing grants; overlap remains a score risk",
+      "held_from": 2033,
+      "trim_basis": "R07-R17 stage 2 batch 9 (DEC-2026-12-06-02, P4 row 10): the new staffing grants held until designed from FY2033 (the memo's pricing year); the anchors are the full scope before batch 9"
     },
     "pipeline": {
       "anchors": [

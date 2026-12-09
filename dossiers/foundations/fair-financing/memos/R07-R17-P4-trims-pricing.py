@@ -78,6 +78,16 @@ C = [
 ("34 MOV-31 -10%",[y(2032,2.9)]),
 ]
 C = dict((n.split()[0], a) for n, a in C)
+# P4's trims as stage 2 books them (DEC-2026-12-06-02): the general fund's "fewer things well" rows in batch 7. Their
+# quick-estimate arguments leave the menu as the booked levers' do (BOOKED_LEVERS below); the booked path carries them
+# from the full model, so a set that names them prices them at nothing more. Before booking, each was (FY2056 points,
+# held): 1 -0.92, 2 -0.50, 3 -0.54, 5 -0.14, 24 -0.54, 7 -0.11, 8 -0.74, 32 -0.18, 34 -0.15, 33 -0.09; -3.91 together.
+# The health fund's in batch 8, the rate held on its pinned path (DEC-2026-12-07-03): 17 -5.10, 17h -3.48, 13 -0.92;
+# -9.51 together (-13.41 with batch 7's).
+# The education fund's in batch 9, the rate held at 1.65 (DEC-2026-12-06-04): 9 -1.37, 10 -0.77, 12 -1.12; -3.25
+# together (-16.67 with batches 7 and 8).
+BOOKED_TRIMS = ('1', '2', '3', '5', '24', '7', '8', '32', '34', '33', '17', '17h', '13', '9', '10', '12')
+C = {k: ([] if k in BOOKED_TRIMS else v) for k, v in C.items()}
 
 # ---- the funds' own financing
 SET = json.loads((ROOT / 'models/data/inputs/settlement.json').read_text())
@@ -119,15 +129,39 @@ def trims(ids, hold=()):
 BOOKED_CORRECTIONS = ('C1', 'C2', 'C3', 'C4', 'C5', 'C7')
 CORRECTIONS = {k: v for k, v in CORRECTIONS.items() if k not in BOOKED_CORRECTIONS}
 # The same for the unbooked list's rows as stage 2 books them (notes/r07-r17-unbooked.md): rows 1 and 2, the child care
-# and long-term care delays (DEC-2026-12-04-15, -16, -50), in batch 3b. Their quick-estimate arguments leave the starting
+# and long-term care delays (DEC-2026-12-04-15, -16, -50), in batch 3b; rows 5 and 6, the states keeping 10% and the
+# holdout states' long-term care (DEC-2026-12-04-09, -12), in batch 4; rows 3, 4, 7-12, 15 and 16, the other decided
+# items, in batch 5. Their quick-estimate arguments leave the starting
 # point; the booked path carries them from the full model. The scenario app reads UNBOOKED from here.
 BOOKED_UNBOOKED_ROWS = {
     1: ['once:2032:-27.8', 'once:2033:-49.6', 'once:2034:-52.8', 'once:2035:-41.6', 'once:2036:-28.5', 'once:2037:-13.3'],
     2: ['once:2035:-95.7', 'once:2036:-81.9', 'once:2037:-75.3', 'once:2038:-50.5', 'once:2039:-10.3'],
+    5: ['yearly:2031:0.016', 'yearly:2032:0.010', 'yearly:2033:0.010', 'yearly:2034:0.039', 'yearly:2035:0.039',
+        'yearly:2037:0.014', 'yearly:2040:0.014', 'yearly:2045:0.012', 'yearly:2050:0.009'],
+    6: ['yearly:2036:0.025'],
+    # batch 5, the other decided items (rows 3, 4, 7-12, 15, 16; DEC-2026-12-05-19, -20 replace rows 8's and 11's
+    # placeholders; -23 and -28 were never on the list)
+    3: ['yearly:2032:0.002'],
+    4: ['once:2029:1.5', 'once:2030:5', 'once:2031:5', 'once:2032:5', 'once:2033:-5', 'once:2034:-5', 'once:2035:-5'],
+    7: ['once:2031:3.25'],
+    8: ['once:2031:-16', 'once:2032:3.9', 'once:2033:9.4', 'once:2034:9.4', 'once:2035:9.4'],
+    9: ['once:2031:-0.1', 'once:2032:-0.9', 'once:2033:-1.7', 'once:2034:-1.2', 'once:2035:-0.2'],
+    10: ['once:%d:0.2' % y for y in range(2031, 2039)],
+    11: ['once:2030:-3', 'once:2031:-2', 'once:2033:2.5', 'once:2034:2.5'] + ['once:%d:0.15' % y for y in range(2030, 2040)],
+    12: ['once:2029:0.15', 'once:2030:0.25', 'once:2031:0.3', 'once:2032:0.3', 'once:2033:0.25', 'once:2034:0.15',
+         'once:2035:0.1'],
+    15: ['yearly:2029:0.00083'],
+    16: ['once:2029:1.25', 'once:2030:-0.35'],
 }
 for _row in BOOKED_UNBOOKED_ROWS.values():
     for _arg in _row:
         UNBOOKED.remove(_arg)         # each argument once; a missing one fails here rather than counting a row twice
+# P4's own top-end measures, as stage 2 books them (DEC-2026-12-06-01): the surtax from FY2037 (S14), its third point
+# (S23) and G11's $10-50M band (S24, with the $50M-$1B tier, DEC-2026-12-05-13, -06-14), in batch 6. Their
+# quick-estimate arguments leave the starting point as the booked corrections' do; the booked path carries them from the
+# full model (the tier was never in it: it lowers every package by what the full model books for it).
+BOOKED_LEVERS = ('SURMOVE', 'SUR3', 'G11L')
+LEVERS = {k: ([] if k in BOOKED_LEVERS else v) for k, v in LEVERS.items()}
 CORR = scaled(sum(CORRECTIONS.values(), []), SCALE)
 C4_NET = net(scaled(CORRECTIONS.get('C4', []), SCALE), 'HF')   # C4 is a health-fund line
 CORR_NET = scaled(sum((v for k, v in CORRECTIONS.items() if k != 'C4'), []), SCALE) + C4_NET

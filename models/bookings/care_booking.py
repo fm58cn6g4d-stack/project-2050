@@ -45,7 +45,11 @@ FY = list(range(2030, 2041))
 LTC_GROW = "out_medicare_net"     # part B grows 5.5% a year (3b); CBO's Medicare category is the nearest, as HLT-7's
 OTHER_GROW = "out_health_other"   # small Medicaid items, staffing and training
 CARE_GROW = "gdp"                 # child care and pre-K track wages after 2040, as FAM-2's legacy profile did
-LEGACY_FAM2_TN = 0.6              # FAM-2's legacy ledger midpoint (DY6 was sized against it)
+# R07-R17 stage 2 batch 9 (DEC-2026-12-06-02, P4 row 12): child care and pre-K 10% leaner from FY2034, a lower federal
+# share or a higher copay line (the mechanism is not yet priced), booked on every FAM-2 part as the memo priced it
+# ($24.3B of $242.8B in FY2040); 0.0 before batch 9
+FAM2_LEANER, FAM2_LEANER_FROM = 0.10, 2034
+LEGACY_FAM2_TN = 0.6             # FAM-2's legacy ledger midpoint (DY6 was sized against it)
 
 
 def _load(name, path):
@@ -68,7 +72,7 @@ ROWS = {
         ("care-floor-in-medicaid", OTHER_GROW, [("D", "D floor, bridge (memo 14)")],
          "HLT-10.01's Medicaid part: the $20 care wage floor in Medicaid home care, 2030-35, at each state's bridge rate"),
         ("training-and-supply", OTHER_GROW, [("D", "D points 5 and 7")],
-         "HLT-10.06 and 10.07: training money and health supply, about $2B a year"),
+         "HLT-10.06 and 10.07: training money and health supply, about $2B a year from calendar 2029 (DEC-2026-12-04-39; FY2029 in fiscal-fy2029.csv)"),
         ("small-items", OTHER_GROW, [("X", "B small items (points 2-4, 6)")],
          "HLT-4.02-4.04 and 4.07: Money Follows the Person, the resource limits, no estate recovery, CAPABLE"),
         ("territories-bridge-floor", OTHER_GROW, [("X", "Territories: bridge and floor outside the cap (M-1)")],
@@ -110,7 +114,7 @@ ROWS = {
          [("D", "C child_care"), ("D", "C state_share_cut"), ("X", "C wage growth in labor (3d)")],
          "FAM-2.01, 2.08: the capped-cost guarantee at 90%, 80% from 2033-34, labor grown with wages (3d)"),
         ("pre-k", CARE_GROW, [("D", "C pre_k")], "FAM-2.02: pre-K, 90% then 75% of the cost above states' spending"),
-        ("facilities", CARE_GROW, [("D", "C facilities")], "FAM-2.05: the facilities fund, $5B a year for five years"),
+        ("facilities", CARE_GROW, [("D", "C facilities")], "FAM-2.05: the facilities fund, $25B front-loaded over FY2030-32 (DEC-2026-12-04-39)"),
         ("ccdf-school-age", CARE_GROW, [("X", "C CCDF kept for school-age children (M-2)")],
          "FAM-2.04 (M-2): CCDF kept as a block grant for children 5 to 12, indexed to prices"),
         ("territories", CARE_GROW, [("X", "Territories: child care and pre-K (M-1)")],
@@ -139,6 +143,11 @@ def moe(P):
 def lines_for(P, i):
     """Each row component's fiscal-year path for reading i (0 low, 1 central, 2 high)."""
     d, x, _ = P.fy_lines(i)
+    # P4 row 12 (R07-R17 stage 2 batch 9): child care and pre-K 10% leaner from FY2034, on every line FAM-2 books, so the
+    # decided and all-in totals carry it too
+    for kind, key in {(k, s) for _, _, srcs, _ in ROWS["FAM-2"] for k, s in srcs}:
+        src = d if kind == "D" else x
+        src[key] = {y: v * (1 - FAM2_LEANER) if y >= FAM2_LEANER_FROM else v for y, v in src[key].items()}
     m = moe(P)
     out = {}
     for owner, comps in ROWS.items():

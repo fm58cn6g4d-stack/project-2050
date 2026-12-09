@@ -206,6 +206,35 @@ class SecureFloorRules(unittest.TestCase):
         kid = self.taxed(age_h=40, wage_h=10000, filestat=4, n_dep=1, n_dep_6_16=1)
         self.assertEqual(inc1_childless_eitc(kid, self.L), 0)                # families with children: unchanged
 
+    def test_inc1_upper_tier(self):
+        """INC-1's upper tier as booked (DEC-2026-12-08-05, option B): 5.09% of each working-age childless worker's pay
+        between $70K and $100K (2026 dollars, indexed), phased out over AGI $100-130K ($200-260K joint), from tax year 2034."""
+        from rules import INC1_UPPER, RULES, inc1_upper_amounts, inc1_upper_floor, inc1_upper_tier
+        P = INC1_UPPER
+        self.assertEqual((P["rate"], P["pay_floor"], P["pay_cap"], P["po_start"], P["po_end"], P["first_tax_year"]),
+                         (0.0509, 70000, 100000, 100000, 130000, 2034))
+        self.assertIs(RULES["inc1_upper_tier"], inc1_upper_tier)
+        cap, lo, hi = inc1_upper_amounts(self.L)
+        fl = inc1_upper_floor(self.L)
+        self.assertTrue(70000 < fl < 77000 and 100000 < cap < 110000 and lo == cap and lo < hi < 140000)   # indexed to 2029
+        self.assertAlmostEqual(0.0509 * 30000, 1527.0)                                   # the most a worker gets, 2026 $
+        self.assertEqual(inc1_upper_tier(self.taxed(age_h=40, wage_h=fl - 1000), self.L), 0.0)          # under the floor
+        u = self.taxed(age_h=40, wage_h=fl + 10000)
+        self.assertLess(u["t_agi"], lo)
+        self.assertAlmostEqual(inc1_upper_tier(u, self.L), 0.0509 * 10000)              # pay above the floor
+        j = self.taxed(age_h=40, age_s=40, wage_h=cap + 5000, wage_s=fl + 2000, filestat=1)
+        self.assertEqual(j["t_fs"], "joint")
+        self.assertLess(j["t_agi"], 2 * lo)
+        self.assertAlmostEqual(inc1_upper_tier(j, self.L), 0.0509 * ((cap - fl) + 2000))  # each worker, floor to cap
+        mid = self.taxed(age_h=40, wage_h=(lo + hi) / 2)
+        self.assertAlmostEqual(inc1_upper_tier(mid, self.L), 0.0509 * (min(mid["wage_h"], cap) - fl) * (hi - mid["t_agi"]) / (hi - lo))
+        self.assertEqual(inc1_upper_tier(self.taxed(age_h=40, wage_h=hi + 1), self.L), 0.0)
+        self.assertEqual(inc1_upper_tier(self.taxed(age_h=66, wage_h=fl + 10000), self.L), 0.0)          # 65 or older
+        self.assertEqual(inc1_upper_tier(self.taxed(age_h=40, age_s=65, wage_h=fl + 10000, filestat=1), self.L), 0.0)
+        kid = self.taxed(age_h=40, wage_h=fl + 10000, filestat=4, n_dep=1, n_dep_6_16=1)
+        self.assertEqual(inc1_upper_tier(kid, self.L), 0.0)              # a qualifying child: not this tier
+        self.assertEqual(inc1_upper_tier(u, self.L, dict(P, rate=0.0)), 0.0)
+
     def test_care_credit_rate(self):
         self.assertEqual(cdctc_rate(15000, "single"), 0.50)
         self.assertEqual(cdctc_rate(15001, "single"), 0.49)                  # each $2,000 or fraction

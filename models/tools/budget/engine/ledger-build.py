@@ -49,7 +49,9 @@ RAILS = {
 
 # Rows the ledger keeps to $0.1 billion, not $1 billion: the restorations, each a few billion over the window, which
 # rounding moved by up to 14% (RF-496, Codex on #562; R07-R17 stage 2 batch 3b).
-EXACT_ROWS = {"RST-HS", "RST-LIHEAP", "RST-TANF", "RST-SSBG"}
+EXACT_ROWS = {"RST-HS", "RST-LIHEAP", "RST-TANF", "RST-SSBG",
+              "LAB-7P", "LAB-8L", "CLI-14P", "HOU-ADM",   # R07-R17 stage 2 batch 5: small new rows kept to $0.1B
+              "EDU-5", "LAB-9"}   # batch 7: the phased Pell line (P4 row 33) and the halved service year (row 32)
 
 def _moving_america():
     """Draft 2's figures from the transportation model (models/tools/transportation/), at the precision Draft 2 prints:
@@ -78,7 +80,10 @@ MOV30 = round((MA["act30_package"] + MA["act30_topups"]) / 1000, 5)
 DIV_E = 1.0   # $B, division E's general-fund items, FY2032-36 (Draft 2; estimate)
 # MOV-31: the 2031 bill's FY2032-36 expansion and division E, then its successor line, the transportation
 # model's general-fund draw in FY2037-39 (DEC-2026-11-12-10); the draw from FY2040 is fiscal-after.csv's
-MOV31 = round((MA["expansion_authority"] + DIV_E + MA["gf_draw_fy37_39"]) / 1000, 5)
+# R07-R17 stage 2 batch 7 (DEC-2026-12-06-02, P4 row 34): the general fund's draw on the surface program 10% lower
+# from FY2032, every year of MOV-31 (fiscal-years.csv and fiscal-after.csv carry the same factor); 1.0 before batch 7
+MOV31_GF_KEEP = 0.9
+MOV31 = round(MOV31_GF_KEEP * (MA["expansion_authority"] + DIV_E + MA["gf_draw_fy37_39"]) / 1000, 5)
 MR = {k: round(MA[k] / 1000, 4) for k in ("score_fuel_steps", "score_clean_vehicle", "score_truck_excise_ev_fee",
                                           "score_weight_distance", "score_rail_aviation", "score_offset")}
 

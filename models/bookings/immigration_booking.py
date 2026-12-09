@@ -46,6 +46,8 @@ COMPONENTS = {
     "asylum-courts": ["IMM-3.01-3.04, 3.12:", "IMM-3.08:", "IMM-3.06:"],
     "enforcement": ["IMM-4.05-4.06:", "IMM-4.01-4.02, 4.09:", "IMM-4.12-4.15:"],
     "uscis": ["IMM-6.01, IMM-5.04:"],
+    "care-streams": ["IMM-2.09:"],          # DEC-2026-12-04-16 (75,000) and -12-05-23 (the early-educator stream)
+    "filing-window": ["IMM-6.04, memo 8"],  # DEC-2026-12-05-28 (A1-A4), FY2030-33 only
     None: ["IMM-3.07:"],   # wall money redirected: zero against CBO's baseline, not booked
 }
 REVENUE = {"IMM-EV": "IMM-4.12: E-Verify mandate, on-budget revenue", "IF1T": "IF1: income-tax offset"}

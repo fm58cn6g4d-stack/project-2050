@@ -79,6 +79,19 @@ B3C_FY2040 = -29.9
 # case before the settlement: child care's places to 2037-38 (FAM-2; from FY2035 the general fund carries 30% of it in case
 # mixed, the education fund the rest) and long-term care a year later, net of the bridge's extra year. FY2040 is unchanged
 B3B = {2032: -33.0, 2033: -49.2, 2034: -60.5, 2035: -219.6, 2036: -84.7, 2037: -43.3, 2038: -25.2, 2039: -3.6}
+# R07-R17 stage 2 batch 5 (the decided items: the care streams and filing window in IMM-1, care training from 2029 and
+# the facilities fund front-loaded, the per-mile charges a year later, wage insurance from 2033, LAB-7P, LAB-8L, CLI-14P,
+# HOU-ADM and HUD's staggered launches), read from the rebuilt case before the settlement as the rest of the gap
+B5 = {2030: 3.6, 2031: 4.8, 2032: 7.8, 2033: -3.0, 2034: -1.7, 2035: 0.0, 2036: 6.0, 2037: 7.1, 2038: 8.0, 2039: 8.9}
+B5_FY2040 = 11.2
+# R07-R17 stage 2 batches 7 and 9 (P4's general-fund and education trims, DEC-2026-12-06-02) on the plan before the
+# settlement in FY2040 ($B); the health trims (batch 8) are in first_call()
+B79 = {2030: -36.3, 2031: -46.2, 2032: -53.7, 2033: -89.3, 2034: -101.5, 2035: -82.4, 2036: -84.5, 2037: -95.1, 2038: -100.4, 2039: -105.2}
+B79_FY2040 = -108.8
+# R07-R17 stage 2 batch 10 (the B3 guard, option B, DEC-2026-12-08-05): INC-1U on the general fund, tax years 2034-39
+# paid in FY2035-40 (fiscal-years.csv, b3_guard_booking.py)
+B10 = {2035: 24.48, 2036: 25.4, 2037: 26.36, 2038: 27.35, 2039: 28.39}
+B10_FY2040 = 29.4
 IMM1_ONBUDGET_FY2040 = 2.1      # I1 A: IMM-1's status line on CBO's on-budget figure, FY2040 (DEC-2026-11-25-27; immigration_booking.py)
 
 
@@ -102,21 +115,21 @@ class HealthFinancingBooking(unittest.TestCase):
 
     def test_seam_and_corrections(self):
         f40 = self.b["fy2040"]
-        self.assertAlmostEqual(f40["seam"], -300, delta=5)                        # DEC-2026-11-15-28
-        self.assertAlmostEqual(self.b["totals"]["seam_window"], -1.28, delta=0.005)
+        self.assertAlmostEqual(f40["seam"], -288.6, delta=5)   # -300 before R07-R17 stage 2 batch 8 (hospitals 1.10);                      # DEC-2026-11-15-28
+        self.assertAlmostEqual(self.b["totals"]["seam_window"], -1.235, delta=0.005)   # -1.28 before R07-R17 stage 2 batch 8 (hospitals 1.10)
         # the rebased model with no correction is health_financing's rebased path (rebuild() reproduces groups())
         sm = HF.seam()
         for y in W:
             self.assertAlmostEqual(self.cor["model"][y], sm["rebased"][y], delta=1e-6, msg=y)
         self.assertTrue(all(abs(v) < 1e-6 for v in CR.check_reproduces().values()))
         # the nine corrections: the cost review's errors-only net federal change, about -$650B in FY2040
-        self.assertAlmostEqual(f40["corrections"], -650, delta=10)
+        self.assertAlmostEqual(f40["corrections"], -520.3, delta=10)   # -650 before R07-R17 stage 2 batch 8 (the corrections priced from 1.10 and 1.025)
 
     def test_design_memos(self):
         f40 = self.b["fy2040"]
-        self.assertAlmostEqual(f40["admin-4pct"], -85.1, delta=1.0)       # D1, DEC-2026-11-15-07
+        self.assertAlmostEqual(f40["admin-4pct"], -82.8, delta=1.0)   # -85.1 before R07-R17 stage 2 batch 8;     # D1, DEC-2026-11-15-07
         self.assertAlmostEqual(f40["drug-prices"], -115.3, delta=2.0)     # D5, DEC-2026-11-15-06
-        self.assertAlmostEqual(f40["national-budget"], -249.5, delta=2.0)  # D2, DEC-2026-11-15-08
+        self.assertAlmostEqual(f40["national-budget"], -242.6, delta=2.0)  # D2, DEC-2026-11-15-08; -249.5 before R07-R17 stage 2 batch 8 (D2 on the lower gross, hold fraction unchanged)
         d2 = self.b["hlt7_fy"]["national-budget"]
         self.assertTrue(all(d2[y] == 0 for y in range(2030, 2037)))
         self.assertTrue(all(d2[y] < d2[y - 1] for y in range(2038, 2041)))
@@ -124,11 +137,14 @@ class HealthFinancingBooking(unittest.TestCase):
         lo, mid, hi = self.b["ledger"]["HLT-7"]
         self.assertGreater(hi - mid, -sum(d2[y] for y in W) / 1000)
 
-    def test_states_at_100_percent(self):
+    def test_states_at_90_percent(self):
+        # DEC-2026-12-04-09: the states keep 10%, so they pay 90% of health_cost_review's $465.6B in FY2040 (100% before
+        # R07-R17 stage 2 batch 4)
+        self.assertEqual(HB.STATES_SHARE, 0.9)
         st = self.b["hlt7_fy"]["states-payment"]
-        g40 = st[2040] / -(self.cor["state_former_full"] - self.cor["states_netted_full"])
+        g40 = st[2040] / -(HB.STATES_SHARE * self.cor["state_former_full"] - self.cor["states_netted_full"])
         total = -st[2040] + self.cor["states_netted_full"] * g40
-        self.assertAlmostEqual(total, 465.6, delta=2)                     # health_cost_review's states, FY2040
+        self.assertAlmostEqual(total, 0.9 * 465.6, delta=2)               # 90% of health_cost_review's states, FY2040
         self.assertEqual(st[2030], 0)
         self.assertTrue(all(st[y] < 0 for y in range(2031, 2041)))
 
@@ -149,7 +165,7 @@ class HealthFinancingBooking(unittest.TestCase):
         u = self.fin["spec"]
         self.assertEqual((u["R"], u["lo"], u["hi"], u["form"]), (2.25, 1.38, 2.5, "linear"))
         self.assertAlmostEqual(u["S"], 5.96, delta=0.005)
-        self.assertAlmostEqual(o["reassigned"], 515.7, delta=0.5)
+        self.assertAlmostEqual(o["reassigned"], 653.2, delta=0.5)   # 515.7 before R07-R17 stage 2 batches 7-9 (P4's trims)
 
     def test_timing(self):
         """DEC-2026-11-16-01 to -03: the fold-in starts with the January 2035 endpoint; the household contribution steps
@@ -249,16 +265,17 @@ class HealthFinancingBooking(unittest.TestCase):
     def test_first_call_and_the_plan_wide_gap(self):
         calls, need, own = HB.first_call(self.b)
         # DEC-2026-11-15-20's about $516B, plus the status rule priced on the corrected base (about $15B in FY2040)
-        self.assertAlmostEqual(calls[2040], 532.1, delta=3)
+        # and the states at 90% (R07-R17 stage 2 batch 4, DEC-2026-12-04-09): about $47B more; 532.1 before it
+        self.assertAlmostEqual(calls[2040], 376.1, delta=3)   # 578.7 before R07-R17 stage 2 batches 7-9 (P4's trims)
         paths = {int(r["year"]): float(r["agenda_gf_primary_bn"]) for r in csv.DictReader(open(BUILD / "recovery-budget-paths.csv"))
                  if r["case"] == "mixed_before_settlement"}   # stage G's settlement (step 7) closes FY2040 on; this is the plan before it
         self.assertAlmostEqual(paths[2040], CR.GAP_BEFORE_REASSIGN + calls[2040] + WORK_BOOKING_FY2040 + CLI1_STEPDOWN_FY2040
-                               + IMM1_ONBUDGET_FY2040 + RESTORATIONS_FY2040 + M1A_FY2040 + B3C_FY2040, delta=3)
-        self.assertAlmostEqual(paths[2040], 678.2, delta=5)        # 708.1 before batch 3's C7 (R07-R17 stage 2); 615.3 before M1 A (DEC-2026-12-05-15); 606.7 before the queued bookings' restorations (DEC-2026-12-01-18); DEC-2026-11-15-11's $586B, plus the status rule, plus work's booking (602.7 before it), less CLI-1's step-down (614.0 before it), plus I1 A (604.5 before it)
+                               + IMM1_ONBUDGET_FY2040 + RESTORATIONS_FY2040 + M1A_FY2040 + B3C_FY2040 + B5_FY2040 + B79_FY2040 + B10_FY2040, delta=3)
+        self.assertAlmostEqual(paths[2040], 452.8, delta=5)        # 423.3 before batch 10 (the B3 guard, option B, DEC-2026-12-08-05); 734.7 before R07-R17 stage 2 batches 7-9 (P4's trims); 724.7 before batch 5 (the decided items); 678.2 before batch 4 (the states at 90%, DEC-2026-12-04-09); 708.1 before batch 3's C7 (R07-R17 stage 2); 615.3 before M1 A (DEC-2026-12-05-15); 606.7 before the queued bookings' restorations (DEC-2026-12-01-18); DEC-2026-11-15-11's $586B, plus the status rule, plus work's booking (602.7 before it), less CLI-1's step-down (614.0 before it), plus I1 A (604.5 before it)
         before = HF.paths()
         for y in W:     # the rest of the plan's gap before the booking, plus health's first call
             rest = float(before[y]["agenda_gf_primary_bn"]) - HF.need_path(HF.seam())[y]["booked"]
-            self.assertAlmostEqual(paths[y], rest + calls[y] + WORK_BOOKING[y] + IMM1_ONBUDGET[y] + SS1_DONUT.get(y, 0.0) + HLT1E.get(y, 0.0) + R22.get(y, 0.0) + A3[y] + RESTORATIONS[y] + M1A[y] + B3C[y] + B3B.get(y, 0.0), delta=6, msg=y)
+            self.assertAlmostEqual(paths[y], rest + calls[y] + WORK_BOOKING[y] + IMM1_ONBUDGET[y] + SS1_DONUT.get(y, 0.0) + HLT1E.get(y, 0.0) + R22.get(y, 0.0) + A3[y] + RESTORATIONS[y] + M1A[y] + B3C[y] + B3B.get(y, 0.0) + B5[y] + B79[y] + B10.get(y, 0.0), delta=6, msg=y)
         # with the streams from FY2030 and the steps from 2031, health's own sources exceed its need before 2035
         self.assertTrue(all(calls[y] < 0 for y in range(2030, 2035)))
 

@@ -4,6 +4,10 @@ FY2029 line: HLT-1E (fiscal-fy2029.csv),outlay,0.5,0.5,0,0,0,0,0,0,0,0,0,"judgme
 FY2029 line: FAM-1E (fiscal-fy2029.csv),outlay,1,0,0,0,0,0,0,0,0,0,0,cash or near-cash benefits paid to households
 "FY2029 line: G31P (fiscal-fy2029.csv, receipts)",revenue,0,0,0,0,0,0,0,0,1,0,0,paid by high-income and high-wealth households
 FY2029 line: APP-29 (fiscal-fy2029.csv),outlay,0,0.5,0.5,0,0,0,0,0,0,0,0,"judgment: increases to existing programs, half staff and half purchases"
+FY2029 line: HLT-4 (fiscal-fy2029.csv),outlay,0,1,0,0,0,0,0,0,0,0,0,services bought from providers or grantees (care-workforce training)
+FY2029 line: DEM-11 (fiscal-fy2029.csv),outlay,0,0.5,0.5,0,0,0,0,0,0,0,0,"judgment: election administration grants, half staff and half purchases"
+FY2029 line: LAB-8L (fiscal-fy2029.csv),outlay,0,1,0,0,0,0,0,0,0,0,0,services bought from providers or grantees (apprenticeship and line training)
+FY2029 line: CLI-14P (fiscal-fy2029.csv),outlay,0,0,1,0,0,0,0,0,0,0,0,public and publicly paid staff
 HLT-1,outlay,0.5,0.5,0,0,0,0,0,0,0,0,0,"judgment: coverage subsidies; half buys care that would not otherwise be used, half lowers what households already pay"
 HLT-1E,outlay,0.5,0.5,0,0,0,0,0,0,0,0,0,"judgment: coverage subsidies; half buys care that would not otherwise be used, half lowers what households already pay"
 HLT-4,outlay,0,1,0,0,0,0,0,0,0,0,0,Medicaid and safety-net services bought for people
@@ -59,6 +63,10 @@ LAB-11,outlay,0.8,0,0.2,0,0,0,0,0,0,0,0,"unemployment benefits, with state admin
 LAB-18,outlay,1,0,0,0,0,0,0,0,0,0,0,payments to workers and households
 DEM-17.02,outlay,0,0,1,0,0,0,0,0,0,0,0,public and publicly paid staff
 CRT-20.01,outlay,0,0,1,0,0,0,0,0,0,0,0,public and publicly paid staff
+LAB-7P,outlay,0,1,0,0,0,0,0,0,0,0,0,services bought from providers or grantees (state enforcement partners)
+LAB-8L,outlay,0,1,0,0,0,0,0,0,0,0,0,services bought from providers or grantees (apprenticeship and line training)
+CLI-14P,outlay,0,0,1,0,0,0,0,0,0,0,0,public and publicly paid staff
+HOU-ADM,outlay,0,0.5,0.5,0,0,0,0,0,0,0,0,"judgment: about half contracts and details, half federal staff and retention pay (housing memo 14, B)"
 CAP-7P,outlay,0,0.3,0.7,0,0,0,0,0,0,0,0,"judgment: agency staff, with about three tenths for systems and contracts"
 RST-HS,outlay,0,1,0,0,0,0,0,0,0,0,0,services bought from providers or grantees
 RST-LIHEAP,outlay,1,0,0,0,0,0,0,0,0,0,0,payments to workers and households
@@ -115,6 +123,7 @@ FAM-2,outlay,0,0.7,0,0,0,0.3,0,0,0,0,0,judgment: child care and pre-K are mostly
 INC-1,outlay,1,0,0,0,0,0,0,0,0,0,0,cash or near-cash benefits paid to households
 INC-4,outlay,1,0,0,0,0,0,0,0,0,0,0,cash or near-cash benefits paid to households
 INC-5,outlay,1,0,0,0,0,0,0,0,0,0,0,cash or near-cash benefits paid to households
+INC-1U,outlay,1,0,0,0,0,0,0,0,0,0,0,cash or near-cash benefits paid to households
 AI-4,outlay,1,0,0,0,0,0,0,0,0,0,0,payments to workers and households
 CLI-7C,outlay,0,0,0,0,1,0,0,0,0,0,0,payments or credits to firms and farms
 CLI-5W,outlay,0,0,0,1,0,0,0,0,0,0,0,building and equipment
@@ -149,7 +158,8 @@ HCP,revenue,0,0,0,0,0,0,0,0,0,0,1,the health contributions and the taxes folded 
 HCH,revenue,0,0,0,0,0,0,0,0,0,0,1,the health contributions and the taxes folded into them: they take the place of premiums households and employers pay today
 Settlement S01: GX narrowed: no second haircut on H1b's folded half,revenue,0,0,0,0,0,0,0,0,0,0,1,the health contributions and the taxes folded into them: they take the place of premiums households and employers pay today
 Settlement S02: HCA re-derived at $70B in FY2040,revenue,0,0,0,0,0,0,0,0,0,0,1,the health contributions and the taxes folded into them: they take the place of premiums households and employers pay today
-Settlement S05: The states' long-term care payment at 100% (HLT-9.09),outlay,0,0,0,0,0,1,0,0,0,0,0,states pay the federal plan what they spend on long-term care today: it replaces state spending
+Settlement S05: The states' long-term care payment at 90% (HLT-9.09),outlay,0,0,0,0,0,1,0,0,0,0,0,states pay the federal plan what they spend on long-term care today: it replaces state spending
+"Settlement S22: Holdout states: federal long-term care for residents outside Medicaid, with no state payment (5% of the payment at 90%)",outlay,0,0,0,0,0,1,0,0,0,0,0,a state payment not collected: the mirror of S05
 Settlement S06: The health contribution's base rate R raised from 2.25% from 2035,revenue,0,0,0,0,0,0,0,0,0,0,1,the health contributions and the taxes folded into them: they take the place of premiums households and employers pay today
 "Settlement S15: A broad VAT at 2.88% from FY2035 (two-year phase-in), net of the income and payroll offset",revenue,0,0,0,0,0,0,0,0,0,1,0,a broad consumption tax
 "Settlement S16: The VAT rebate, $150 an adult a point (2040 dollars), phased out over $60-80K / $120-160K of AGI (G30)",outlay,1,0,0,0,0,0,0,0,0,0,0,payments to households
@@ -165,4 +175,6 @@ CLI-4R,outlay,0,0,0,0,1,0,0,0,0,0,0,payments or credits to firms and farms
 Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,outlay,0,0,0,0.6,0.4,0,0,0,0,0,0,"a cut to the clean-energy credits (CLI-1) in FY2038-39, split as the credits it reduces (Codex's review of #577)"
 CLI-5H,outlay,1,0,0,0,0,0,0,0,0,0,0,payments to workers and households
 C1T,revenue,0,0,0,0,0,0,0,0,0,1,0,broad-based receipts and the income and payroll tax offsets on them
-"Settlement S14: An AGI surtax of 2 points above $100K/$200K (G19 B's step, kept in G24 B), from FY2040",revenue,0,0,0,0,0,0,0,0,0.7,0.3,0,"judgment: a surtax above $100,000 single and $200,000 joint; mostly high incomes"
+"Settlement S14: An AGI surtax of 2 points above $100K/$200K (G19 B's step, kept in G24 B), from FY2037",revenue,0,0,0,0,0,0,0,0,0.7,0.3,0,"judgment: a surtax above $100,000 single and $200,000 joint; mostly high incomes"
+"Settlement S23: A third point of the AGI surtax above $100K/$200K, from FY2037",revenue,0,0,0,0,0,0,0,0,0.7,0.3,0,"judgment: a surtax above $100,000 single and $200,000 joint; mostly high incomes (as S14)"
+"Settlement S24: G11 mark-to-market extended to the $10-50M band and the $50M-$1B tier, from FY2031",revenue,0,0,0,0,0,0,0,0,1,0,0,paid by high-wealth households (as G11)

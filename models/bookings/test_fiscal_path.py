@@ -43,8 +43,12 @@ class FiscalPath(unittest.TestCase):
         # And the audit's C3, C4, C5 and C7 (R07-R17 stage 2 batch 3, re-estimates): 118.0 and 118.6 before them.
         # And the child care and long-term care delays (batch 3b, DEC-2026-12-04-15, -16, -50): 117.6 and 116.6 before them;
         # with the restorations' re-estimates (RF-493, RF-496) 115.6 in FY2056.
-        self.assertEqual(round(sim[2040]['debt_gdp'], 1), 116.6)
-        self.assertEqual(round(sim[2056]["debt_gdp"], 1), 115.6)  # VAT remains 2.88%; the 110% goal is not met.
+        # And the states' payment at 90% with the holdout states' gap (batch 4, DEC-2026-12-04-09, -12): 116.6 and 115.6
+        # before it.
+        # And the other decided items (batch 5: DEC-2026-12-05-19 to -28 and the unbooked rows): 117.6 and 119.8 before them.
+        # And P4's top-end measures (batch 6: DEC-2026-12-06-01, -05-13, -06-14): 117.7 and 120.2 before them.
+        self.assertEqual(round(sim[2040]['debt_gdp'], 1), 110.4)   # 110.0 before batch 10 (the B3 guard, option B: INC-1U, DEC-2026-12-08-05); P4's trims (batches 7-9, DEC-2026-12-06-02): 114.9 and 112.7 before them
+        self.assertEqual(round(sim[2056]["debt_gdp"], 1), 96.6)  # 95.3 before batch 10 (the B3 guard, option B, DEC-2026-12-08-05); VAT remains 2.88%; the 110% goal is met with P4's trims (not before them).
 
     def test_r_minus_g_readings(self):
         for t in (-0.5, 1.5):
@@ -56,7 +60,8 @@ class FiscalPath(unittest.TestCase):
         for g, _ in FP.GOALS:
             s = FP.solve_share(BK, g, 0.0)
             self.assertTrue(FP.met(g, FP.simulate(BK, FP.shape(BK, s))), g)
-            self.assertFalse(FP.met(g, FP.simulate(BK, FP.shape(BK, s - 0.01))), g)
+            if s > 0:   # a goal the booked path already meets (G3 with P4's trims, R07-R17 stage 2) needs no share
+                self.assertFalse(FP.met(g, FP.simulate(BK, FP.shape(BK, s - 0.01))), g)
 
     def test_debt_identity(self):
         X = FP.shape(BK, 1.0)

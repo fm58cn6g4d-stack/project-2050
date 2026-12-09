@@ -51,9 +51,10 @@ YEARS = range(2026, 2057)
 # The energy model's credit cost on the decided set (case `decided`; `models/tools/energy/model.py` accounts()
 # ['credits'], nominal $B, calendar year y read as fiscal year y, the clean-power booking's convention). Re-run with
 # --engine; it agrees with results.json's FY2040 (62.77) and FY2030-39 total (1,037.56); rerun December 2 with the fee from
-# January 2031 (DEC-2026-12-02-05).
-ENERGY_DECIDED = {2030: 86.4, 2031: 99.0, 2032: 126.6, 2033: 130.1, 2034: 128.1, 2035: 97.9, 2036: 103.1,
-                  2037: 98.0, 2038: 81.7, 2039: 86.8, 2040: 62.8, 2041: 56.4, 2042: 47.5, 2043: 24.7, 2044: 11.8,
+# January 2031 (DEC-2026-12-02-05); rerun December 8 with the clean-heat standard at 45% in 2032 (DEC-2026-12-05-22, R07-R17
+# stage 2 batch 5): FY2032-39 a little lower (126.6, 130.1, 128.1, 97.9, 103.1, 98.0, 81.7, 86.8 before), FY2030-39 1,030.0.
+ENERGY_DECIDED = {2030: 86.4, 2031: 99.0, 2032: 124.4, 2033: 128.2, 2034: 126.6, 2035: 97.0, 2036: 102.7,
+                  2037: 97.4, 2038: 81.6, 2039: 86.7, 2040: 62.8, 2041: 56.5, 2042: 47.6, 2043: 24.7, 2044: 11.8,
                   2045: 7.5, 2046: 3.7, 2047: 0.0, 2048: 0.0, 2049: 0.0, 2050: 0.0}
 AFTER_YEARS = range(2040, 2051)   # fiscal-after.csv's columns; the row grows with its index after FY2050 (from zero)
 

@@ -15,7 +15,7 @@ class BudgetTests(unittest.TestCase):
         housing=[r for r in c['audit'] if r['line']=='HOU-4A PHA administration correction' and r['year'] in M.W]
         self.assertAlmostEqual(sum(r['primary_outlay_change_bn'] for r in housing),M.ADOPTION['spending']['housing_base_admin_tn']*1000)
         self.assertAlmostEqual(sum(r['revenue_change_bn'] for r in c['audit'] if r['line']=='IRS yield allowance with smaller capacity budget' and r['year'] in M.W),-250)
-        self.assertEqual(M.ADOPTION['spending']['cap_sustained_tn'],.3)
+        self.assertEqual(M.ADOPTION['spending']['cap_sustained_tn'],.25)   # .3 before R07-R17 stage 2 batch 7 (P4 row 24, CAP-7 at 0.10% of GDP)
 
     def test_added_allocation_profile_defaults_and_override(self):
         self.assertEqual(M.extra_profile({},'housing_extra'),dict(ramp=4,grow='gdp'))
@@ -48,7 +48,7 @@ class BudgetTests(unittest.TestCase):
         w=[r for r in self.d['education_components'] if r['year'] in M.W]
         # 1.23 until care parts B-D were booked: FAM-2 on the decided path is $1.484T, not the legacy $0.6T;
         # 2.114 until stage 2 batch 3b's dates (FAM-2 $1.255T)
-        self.assertAlmostEqual(sum(r['old_agenda_transfer_bn'] for r in w)/1000,1.885,places=5)
+        self.assertAlmostEqual(sum(r['old_agenda_transfer_bn'] for r in w)/1000,1.779001,places=5)   # 1.885 before R07-R17 stage 2 batch 9 (FAM-2 10% leaner from FY2034, P4 row 12)
         self.assertGreater(sum(r['current_law_transfer_bn'] for r in w)/1000,.85)
         self.assertLess(sum(r['change_over_old_agenda_bn'] for r in w)/1000,.50)
 
@@ -62,7 +62,7 @@ class BudgetTests(unittest.TestCase):
     def test_source_rounding_and_early_policy_tension_not_hidden(self):
         # 441 with the legacy care anchor (143); care is now FAM-2's booked path (care parts B-D booking), so the source
         # rounding check reads the other components (441 - 143)
-        self.assertAlmostEqual(sum(r['full_fund_outlays_bn'] for r in self.d['education_components'] if r['year']==2049 and r['component']!='care'),298)
+        self.assertAlmostEqual(sum(r['full_fund_outlays_bn'] for r in self.d['education_components'] if r['year']==2049 and r['component']!='care'),229.37435,places=4)   # 298 before R07-R17 stage 2 batch 9 (P4 rows 9 and 10 hold the added IDEA, Title I and staffing money)
         early=next(r for r in self.d['education_components'] if r['year']==2032 and r['component']=='idea')
         self.assertTrue(early['lower_than_old_component'])
         self.assertLess(early['change_over_old_agenda_bn'],0)
@@ -121,13 +121,15 @@ class BudgetTests(unittest.TestCase):
         advances=[r['primary_outlay_change_bn'] for r in ar if r['line'].startswith('2029 delivery')]
         self.assertAlmostEqual(sum(advances),0)
         row=next(r for r in self.d['cases']['mixed']['rows'] if r['year']==2029)
-        # the settlement ends the $300 adult credit (DEC-2026-11-20-05), so FY2029 carries the $5B advance and the
+        # the settlement ends the $300 adult credit (DEC-2026-11-20-05), so FY2029 carries the $5.35B advance ($5B before
+        # R07-R17 stage 2 batch 5 fronted CAP-13's records build, DEC-2026-12-04-45) and the
         # priced rows fiscal-fy2029.csv adds (R22: HLT-1E, FAM-1E, APP-29 as outlays; G31P's tax-year-2029 receipts as revenue), each once
         added=[r['primary_outlay_change_bn'] for r in ar if r['line'].startswith('FY2029 line: ') and r['year']==2029]
-        self.assertEqual(len(added),4)
+        # 8 since R07-R17 stage 2 batch 5 added HLT-4, DEM-11, LAB-8L and CLI-14P's FY2029 lines (4 before it)
+        self.assertEqual(len(added),8)
         g31=[r for r in ar if r['line'].startswith('FY2029 line: G31P') and r['year']==2029]
         self.assertEqual(len(g31),1); self.assertEqual(g31[0]['primary_outlay_change_bn'],0); self.assertGreater(g31[0]['revenue_change_bn'],200)
-        self.assertAlmostEqual(row['program_primary_bn'],M.credit(2029)*M.SETTLEMENT['switches']['recovery_credit_multiple']+5+sum(added)-g31[0]['revenue_change_bn'])
+        self.assertAlmostEqual(row['program_primary_bn'],M.credit(2029)*M.SETTLEMENT['switches']['recovery_credit_multiple']+5.35+sum(added)-g31[0]['revenue_change_bn'])
         self.assertTrue(all(r['year']==2029 for r in ar if r['line'].startswith('FY2029 line: ')))
 
     def test_fund_grant_is_not_consolidated_revenue(self):
@@ -151,9 +153,10 @@ class BudgetTests(unittest.TestCase):
         c=self.d['cases']
         # +28.7 points with G24 B booked (DEC-2026-11-28-01: less debt for the shock to compound on); more than 30 before
         self.assertGreater(c['mixed_all_debt_rate_plus1']['summary']['debt_gdp_2056'],c['mixed']['summary']['debt_gdp_2056']+25)
-        self.assertFalse(c['mixed_downside']['summary']['debt_ratio_nonincreasing_2045_56'])
+        # R07-R17 stage 2 batches 7-9 (P4's trims): the downside's debt ratio no longer rises over FY2045-56 (it did before)
+        self.assertTrue(c['mixed_downside']['summary']['debt_ratio_nonincreasing_2045_56'])
         # 2036, not 2035, since G31.2 B (DEC-2026-12-01-03) runs the bridge grant through FY2035
-        self.assertEqual(c['mixed_downside']['summary']['education_depletion'],2036)
+        self.assertEqual(c['mixed_downside']['summary']['education_depletion'],2075)   # 2036 before R07-R17 stage 2 batch 9 (P4 rows 9, 10 and 12 lower the fund's outlays)
         self.assertIsNone(c['mixed_corridor_downside']['summary']['education_depletion'])
 
     def test_income_tax_solution_actually_stabilizes_not_just_endpoint(self):
@@ -170,7 +173,7 @@ class BudgetTests(unittest.TestCase):
         self.assertIn('trim',self.m)
         for y in M.W:
             self.assertAlmostEqual(self.m['trim'][str(y)],line[y],delta=.005,msg=y)   # its rows are rounded to $1M
-        self.assertAlmostEqual(-sum(line[y] for y in M.W),718.8,delta=.1)
+        self.assertAlmostEqual(-sum(line[y] for y in M.W),923.5,delta=.1)   # 718.8 before R07-R17 stage 2 batch 7 (P4 rows 1, 24, 7)
 
     def test_d3_rows_are_what_mixed_books(self):
         """Scenario Q-H7 runs D3 on the package case mixed books (financing audit part D, item 2): its education-fund

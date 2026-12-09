@@ -116,6 +116,9 @@ class Page(unittest.TestCase):
         text = self.page(rows, self.a2('Health', 'VAT'))
         self.assertIn('overall federal deficit is $2,303.8B (4.25% of GDP) in FY2040', text)
         self.assertIn('13.5 points above the goal of under 100%', text)
+        under = R.page(rows, self.a2('Health', 'VAT'), R.sizes(rows, RULES, 'id,y2040\nS07,-41.9\n', {}),
+                       dict(self.NOW, debt_2056=96.6), {'a2': 81.6}, self.NOTE)   # a path that passes the goal
+        self.assertIn('3.4 points under the goal of under 100%', under)
         table = text.split('## By size against the debt goal')[1].split('## By where')[0]
         self.assertLess(table.index('RSK-03'), table.index('RSK-02'))
         self.assertLess(table.index('RSK-02'), table.index('RSK-01'))           # the unsized row comes last

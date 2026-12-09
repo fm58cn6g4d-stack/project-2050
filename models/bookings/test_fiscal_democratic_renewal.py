@@ -9,8 +9,9 @@ democratic_renewal_booking.py. Checks that:
   inside CAP-8) are named, not booked twice;
 - D4's timing rows net to section 7's figures (outlays about $16.6B lower, the IRS yield about $16.1B lower over
   FY2030-39) and are zero in FY2040, so they move no permanent cost;
-- no adopted row's amount moved: CAP-7 and CAP-7S still book $279.2B and $98.0B in the model, and memo 10's
-  contingency is inside them, not added;
+- no adopted row's amount moved: CAP-7 and CAP-7S book $232.7B and $59.8B in the model (after R07-R17 stage 2 batch 7;
+  $279.2B and $98.0B before), and memo 10's contingency is inside them, not added (since batch 7 booked CAP-7 is below
+  part G's allocation, so no sustained contingency is left);
 - the model books each new row's amount, with the right signs, and the rows are not subject to the capacity rows'
   October 26 scaling.
 """
@@ -120,10 +121,10 @@ class DemocraticRenewalBooking(unittest.TestCase):
         self.assertAlmostEqual(t["net_fy2040"], 1.58, delta=0.02)                       # 0.91 + 0.66, nothing from D4
 
     def test_the_booked_capacity_rows_are_unchanged(self):
-        booked, _ = DB.DRC.booked()                      # the audit lines at the October 26 scaling
-        self.assertAlmostEqual(sum(booked["CAP-7S"][y] for y in W), 98.0, delta=0.05)
-        self.assertAlmostEqual(sum(booked["CAP-7"][y] for y in W), 279.2, delta=0.05)
-        self.assertAlmostEqual(booked["CAP-7"][2040], 37.2, delta=0.05)
+        booked, _ = DB.DRC.booked()                      # the audit lines at the booked sizes (recovery-adoption.json)
+        self.assertAlmostEqual(sum(booked["CAP-7S"][y] for y in W), 59.8, delta=0.05)   # 98.0 before R07-R17 stage 2 batch 7 (P4 row 7)
+        self.assertAlmostEqual(sum(booked["CAP-7"][y] for y in W), 232.7, delta=0.05)   # 279.2 before R07-R17 stage 2 batch 7 (P4 row 24)
+        self.assertAlmostEqual(booked["CAP-7"][2040], 31.0, delta=0.05)   # 37.2 before R07-R17 stage 2 batch 7
         bills = {r["id"]: r for r in rows("ledger-bills.csv")}
         self.assertAlmostEqual(float(bills["CAP-7"]["cost_mid"]), 0.4557, places=4)
         self.assertAlmostEqual(float(bills["CRT-P1"]["cost_mid"]), 0.01, places=4)      # CRT-5.09 fits inside; no amount moves

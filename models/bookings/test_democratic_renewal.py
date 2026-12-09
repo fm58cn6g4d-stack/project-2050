@@ -46,8 +46,8 @@ class CostTool(unittest.TestCase):
             "DEM-3": [0, 0, 0, 1.3, 1.3, 1.4, 1.4, 1.5, 1.5, 1.6],
             "CRT-P1": [0.3, 0.6, 1.0, 1.0, 1.1, 1.1, 1.1, 1.2, 1.2, 1.3],
             "CAP-8": [1.8, 3.6, 3.8, 3.9, 4.1, 4.2, 4.4, 4.6, 4.7, 4.9],
-            "CAP-7S": [11.4, 19.6, 21.2, 19.6, 16.3, 9.8, 0, 0, 0, 0],
-            "CAP-7": [8.6, 17.8, 27.7, 28.7, 29.8, 30.9, 32.1, 33.3, 34.5, 35.8],
+            "CAP-7S": [7.0, 12.0, 13.0, 12.0, 10.0, 6.0, 0, 0, 0, 0],   # 11.4, 19.6, 21.2, 19.6, 16.3, 9.8 before R07-R17 stage 2 batch 7 (P4 row 7)
+            "CAP-7": [7.1, 14.8, 23.1, 23.9, 24.8, 25.8, 26.7, 27.7, 28.8, 29.9],   # 8.6, 17.8, 27.7, 28.7, 29.8, 30.9, 32.1, 33.3, 34.5, 35.8 before R07-R17 stage 2 batch 7 (P4 row 24)
             # The booking's rows (democratic_renewal_booking.py), at the ledger's $1B rounding (two decimals here).
             "DEM-17.02": [0.38, 0.78, 0.80, 0.81, 0.83, 0.84, 0.86, 0.88, 0.90, 0.92],
             "CRT-20.01": [0.11, 0.22, 0.33, 0.43, 0.54, 0.65, 0.66, 0.68, 0.69, 0.70],
@@ -62,33 +62,33 @@ class CostTool(unittest.TestCase):
         b = self.s["booked"]
         for row, (w, f) in {"DEM-1": (10.0, 1.22), "DEM-11": (20.0, 2.26), "DEM-16": (10.0, 1.22),
                             "DEM-17": (30.0, 0.0), "DEM-3": (10.0, 1.65), "CRT-P1": (10.0, 1.33),
-                            "CAP-8": (40.0, 5.09), "CAP-7S": (98.0, 0.0), "CAP-7": (279.2, 37.20),
+                            "CAP-8": (40.0, 5.09), "CAP-7S": (59.8, 0.0), "CAP-7": (232.7, 31.00),   # 98.0; 279.2, 37.20 before R07-R17 stage 2 batch 7 (P4 rows 7, 24)
                             "DEM-17.02": (8.0, 0.91), "CRT-20.01": (5.0, 0.66), "CAP-7P": (-17.0, 0.0)}.items():
             with self.subTest(row=row):
                 self.assertAlmostEqual(b[row]["fy2030_39"], w, delta=0.05)
                 self.assertAlmostEqual(b[row]["fy2040"], f, delta=0.005)
         # 507.2 and 49.98 for the nine rows before the booking; +8.0 +5.0 -17.0 and +0.91 +0.66 with it
-        self.assertAlmostEqual(self.s["booked_all"]["fy2030_39"], 503.2, delta=0.05)
-        self.assertAlmostEqual(self.s["booked_all"]["fy2040"], 51.55, delta=0.005)
+        self.assertAlmostEqual(self.s["booked_all"]["fy2030_39"], 418.5, delta=0.05)   # 503.2 before R07-R17 stage 2 batch 7 (CAP-7S and CAP-7 at their trimmed sizes)
+        self.assertAlmostEqual(self.s["booked_all"]["fy2040"], 45.35, delta=0.005)   # 51.55 before R07-R17 stage 2 batch 7
 
     def test_booked_all_by_year(self):
         # the nine rows were 29.4, 49.2, 61.5, 62.6, 60.9, 56.1, 48.0, 44.8, 46.5, 48.2; with the booking's three rows:
-        all_rows = [26.5, 45.3, 56.1, 61.6, 62.3, 57.6, 49.5, 46.4, 48.1, 49.8]
+        all_rows = [20.6, 34.7, 43.2, 49.2, 51.0, 48.6, 44.2, 40.8, 42.3, 43.8]   # 26.5, 45.3, 56.1, 61.6, 62.3, 57.6, 49.5, 46.4, 48.1, 49.8 before R07-R17 stage 2 batch 7 (P4 rows 7 and 24)
         for y, v in zip(YEARS, all_rows):
             with self.subTest(year=y):
                 self.assertAlmostEqual(sum(r[y] for r in self.rows.values()), v, delta=0.05 + 1e-9)
 
     def test_contingency_and_gap(self):
         c = self.s["contingency"]
-        self.assertAlmostEqual(c["surge"], 43.2, delta=0.05)
-        self.assertAlmostEqual(c["sustained"], 29.7, delta=0.05)
-        self.assertAlmostEqual(c["fy2040"], 4.7, delta=0.05)
-        self.assertAlmostEqual(self.s["gap_2040"], 678.2, delta=0.05)   # 708.1 before R07-R17 stage 2 batch 3 (C7, the child benefit at the outside score, -$29.9B in FY2040; DEC-2026-12-05-05); 615.3 before M1 A put G1 and G5 at JCT's scores (DEC-2026-12-05-15); 606.7 before the queued bookings (DEC-2026-12-01-18: the FY2024 restorations, +$8.6B in FY2040); 606.6 before the model sync of December 2 (the carbon and energy models on the fee from 2031, its rows rebooked); before stage G's settlement; 606.5 before A3 moved the carbon fee to 2031 (DEC-2026-12-02-05: CLI-5 loses FY2030's transition share); 604.5 before I1 A rebooked IMM-1 (DEC-2026-11-25-27); 614.6 before CLI-1's step-down (memo G25); 615.6 before G14 C's duty-to-house removal, 602.7 before the work booking, 614.0 before this one
+        self.assertAlmostEqual(c["surge"], 5.0, delta=0.05)   # 43.2 before R07-R17 stage 2 batch 7 (P4 row 7)
+        self.assertAlmostEqual(c["sustained"], -16.8, delta=0.05)   # 29.7 before R07-R17 stage 2 batch 7 (P4 row 24): booked CAP-7 is now below part G's allocation
+        self.assertAlmostEqual(c["fy2040"], -1.5, delta=0.05)   # 4.7 before R07-R17 stage 2 batch 7 ($31.0B booked against part G's $32.5B)
+        self.assertAlmostEqual(self.s["gap_2040"], 452.8, delta=0.05)   # 423.3 before R07-R17 stage 2 batch 10 (the B3 guard, option B: INC-1U, DEC-2026-12-08-05); 735.1 before R07-R17 stage 2 batches 7-9 (P4's trims); 724.7 before R07-R17 stage 2 batch 5 (the decided items); 678.2 before R07-R17 stage 2 batch 4 (the states keep 10%, DEC-2026-12-04-09); 708.1 before R07-R17 stage 2 batch 3 (C7, the child benefit at the outside score, -$29.9B in FY2040; DEC-2026-12-05-05); 615.3 before M1 A put G1 and G5 at JCT's scores (DEC-2026-12-05-15); 606.7 before the queued bookings (DEC-2026-12-01-18: the FY2024 restorations, +$8.6B in FY2040); 606.6 before the model sync of December 2 (the carbon and energy models on the fee from 2031, its rows rebooked); before stage G's settlement; 606.5 before A3 moved the carbon fee to 2031 (DEC-2026-12-02-05: CLI-5 loses FY2030's transition share); 604.5 before I1 A rebooked IMM-1 (DEC-2026-11-25-27); 614.6 before CLI-1's step-down (memo G25); 615.6 before G14 C's duty-to-house removal, 602.7 before the work booking, 614.0 before this one
         sh = self.s["share_of_gap_2040"]
-        self.assertAlmostEqual(100 * sh["booked"], 7.60, delta=0.005)   # 7.28 on 708.1 (before batch 3's C7); 8.38 on 615.3 (before M1 A); 8.50 on 606.7 (before the queued bookings' restorations); 8.53 on 604.5 (before I1 A); 8.39 on 614.6 (before CLI-1's step-down); 8.37 on 615.6; 8.29 on the 602.7 gap and nine rows; 8.14 on 614.0
-        self.assertAlmostEqual(100 * sh["unbooked"], 0.14, delta=0.005)  # 0.16 before M1 A; the court's structure and statute tracking
-        self.assertAlmostEqual(100 * sh["unbooked_hi"], 0.20, delta=0.005)  # 0.19 before batch 3's C7; 0.22 before M1 A (DEC-2026-12-05-15)
-        self.assertAlmostEqual(100 * sh["priced"], 0.37, delta=0.005)    # 0.36 before batch 3's C7; 0.41 before M1 A (DEC-2026-12-05-15); all four lines section 6 priced (0.42 before the queued bookings' restorations; 0.41 before CLI-1's step-down)
+        self.assertAlmostEqual(100 * sh["booked"], 10.02, delta=0.005)   # 11.39 with CAP-7S and CAP-7 at the October 26 sizes (before this tool read the batch 7 trims, review of #658 item 2); 12.18 on 423.3 (before batch 10, the B3 guard); 7.01 on 735.1 (before batches 7-9); 7.11 on 724.7 (before batch 5); 7.60 on 678.2 (before batch 4); 7.28 on 708.1 (before batch 3's C7); 8.38 on 615.3 (before M1 A); 8.50 on 606.7 (before the queued bookings' restorations); 8.53 on 604.5 (before I1 A); 8.39 on 614.6 (before CLI-1's step-down); 8.37 on 615.6; 8.29 on the 602.7 gap and nine rows; 8.14 on 614.0
+        self.assertAlmostEqual(100 * sh["unbooked"], 0.21, delta=0.005)  # 0.23 before batch 10 (the B3 guard); 0.13 before batches 7-9 (the smaller gap); 0.14 before batch 4; 0.16 before M1 A; the court's structure and statute tracking
+        self.assertAlmostEqual(100 * sh["unbooked_hi"], 0.30, delta=0.005)  # 0.32 before batch 10; 0.18 before batches 7-9; 0.19 before batch 5; 0.20 before batch 4; 0.19 before batch 3's C7; 0.22 before M1 A (DEC-2026-12-05-15)
+        self.assertAlmostEqual(100 * sh["priced"], 0.56, delta=0.005)    # 0.60 before batch 10; 0.35 before batches 7-9; 0.37 before batch 4; 0.36 before batch 3's C7; 0.41 before M1 A (DEC-2026-12-05-15); all four lines section 6 priced (0.42 before the queued bookings' restorations; 0.41 before CLI-1's step-down)
 
     def test_other_lines(self):
         o = self.s["other"]
@@ -173,16 +173,16 @@ class PaceTool(unittest.TestCase):
         self.assertEqual(pace.full_staff_year(1 / 3), 2033)
 
     def test_booked_path(self):
-        for y, v in zip(range(2030, 2034), (8.56, 17.77, 27.66, 28.71)):
+        for y, v in zip(range(2030, 2034), (7.13, 14.81, 23.05, 23.92)):   # 8.56, 17.77, 27.66, 28.71 before R07-R17 stage 2 batch 7 (P4 row 24)
             self.assertAlmostEqual(self.s["booked"][y], v, delta=0.005)
-        self.assertAlmostEqual(self.s["booked_window"], 279.2, delta=0.05)
+        self.assertAlmostEqual(self.s["booked_window"], 232.7, delta=0.05)   # 279.2 before R07-R17 stage 2 batch 7 (P4 row 24)
         for y, v in zip(range(2030, 2033), (0.33, 0.67, 1.00)):
             self.assertAlmostEqual(self.s["booked_share_of_full"][y], v, delta=0.005)
         self.assertAlmostEqual(self.s["booked_implied_rate"], 0.50, delta=0.005)
 
     def test_the_three_bases(self):
         self.assertAlmostEqual(self.s["allocation_on_booked_ramp_window"], 243.9, delta=0.05)
-        self.assertAlmostEqual(self.s["contingency_on_booked_ramp_window"], 35.3, delta=0.05)
+        self.assertAlmostEqual(self.s["contingency_on_booked_ramp_window"], -11.2, delta=0.05)   # 35.3 before R07-R17 stage 2 batch 7 (P4 row 24): booked CAP-7 is now below the allocation
         self.assertAlmostEqual(self.s["full_allocation_window"], 266.6, delta=0.05)
         self.assertAlmostEqual(self.s["part_g_own_path_window"], 250.7, delta=0.05)
         # Laid on the booked ramp, the allocation and the contingency add back to the booking.
@@ -193,7 +193,7 @@ class PaceTool(unittest.TestCase):
         w = self.s["runs"][pace.WORKING]
         self.assertAlmostEqual(w["window"], 227.3, delta=0.05)
         self.assertAlmostEqual(w["fy2030_33"], 55.7, delta=0.05)
-        self.assertAlmostEqual(w["short_of_booked"], 51.9, delta=0.05)
+        self.assertAlmostEqual(w["short_of_booked"], 5.4, delta=0.05)   # 51.9 before R07-R17 stage 2 batch 7 (P4 row 24)
         self.assertAlmostEqual(w["outlay_effect"], 16.6, delta=0.05)
         self.assertAlmostEqual(w["outlay_effect_part_g_own_path"], 19.6, delta=0.05)
         self.assertAlmostEqual(w["outlay_effect_no_ramp"], 39.3, delta=0.05)
@@ -216,7 +216,7 @@ class PaceTool(unittest.TestCase):
         early = [v["fy2030_33"] for v in self.s["runs"].values()]
         self.assertEqual((min(early), max(early)), (38.9, 65.2))
         short = [v["short_of_booked"] for v in self.s["runs"].values()]
-        self.assertEqual((min(short), max(short)), (42.3, 71.3))
+        self.assertEqual((min(short), max(short)), (-4.2, 24.8))   # (42.3, 71.3) before R07-R17 stage 2 batch 7 (P4 row 24)
 
     def test_one_basis_identity(self):
         # On the booking's basis the paced allocation plus the pace effect is the allocation on the booked ramp,

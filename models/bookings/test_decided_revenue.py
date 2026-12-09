@@ -33,6 +33,11 @@ FROM = '2026-11-20'
 KEYWORDS = re.compile(r'\b(VAT|surtax|tax|taxes|fee|fees|revenue|contribution|levy|deductions?|credits?|exclusions?)\b', re.I)
 NOT_A_SOURCE = ROOT / 'models/bookings/decided-revenue-not-a-source.csv'
 STATUSES = {'booked', 'contingent', 'superseded'}
+# The decision text ends at its attribution ("Espen, December 5, ..." or "Espen, in chat, ..."); what follows quotes
+# Espen's words or names the page. The text before it can name Espen too ("P4 as Espen chose it"), so the cut is at the
+# attribution, not at the first "Espen" (R07-R17 stage 2 batch 6: that cut missed DEC-2026-12-06-01 and -05-13).
+ATTRIBUTION = re.compile(r'\bEspen,? (?:in chat\b|(?:January|February|March|April|May|June|July|August|September|October|'
+                         r'November|December) \d)')
 
 
 def decisions():
@@ -40,7 +45,7 @@ def decisions():
     for line in (ROOT / 'charter/decisions.md').read_text().splitlines():
         if line.startswith('| DEC-'):
             c = line.split('|')
-            out[c[1].strip()] = (c[2].strip(), c[3].split('Espen')[0])
+            out[c[1].strip()] = (c[2].strip(), ATTRIBUTION.split(c[3])[0])
     return out
 
 
@@ -95,6 +100,12 @@ class DecidedRevenue(unittest.TestCase):
                 else:
                     self.assertIn(b, self.paths, (d, b))
                     self.assertGreater(self.paths[b], 0.05, (d, b))   # it books money in some year
+
+    def test_the_cut_is_at_the_attribution(self):
+        # the headline may name Espen before the attribution; the cut keeps it
+        head = ATTRIBUTION.split('**The debt package is P4 as Espen chose it: the AGI surtax.** Espen, December 5, page')[0]
+        self.assertIn('surtax', head)
+        self.assertNotIn('page', ATTRIBUTION.split('A rule. Espen, in chat, December 6: "page"')[0])
 
     def test_wider_net(self):
         # stage G step 13: headlines that name only a deduction, credit or exclusion are caught too

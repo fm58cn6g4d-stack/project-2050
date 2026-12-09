@@ -4,6 +4,20 @@ Role: decision memo for Espen, stage G step 8c, the fiscal path review ([`../5-b
 
 **After G28 A** (`DEC-2026-11-25-32`, November 25, 2026): B's return order drops its health-contribution step. The order is: half the lead lowers the path, then defer a tax step not yet started, then suspend a step already in force. The health contribution moves only by the health fund's own rule (G27 A, `-31`).
 
+**After `DEC-2026-12-05-14`** (December 5, 2026; set at R07-R17 stage 2's close, batch 11, memo [R07-R17-stage2-close](R07-R17-stage2-close.md)): the path for Congress moves to the chosen package's line, the same line as the debt account's checkpoints. It is P4 as booked with the B3 guard's option B (the checkpoints reset to B's path, `DEC-2026-12-08-06`), not the 117% flat path below or G23 B's fall to 110%:
+
+| FY | 2040 | 2041 | 2042 | 2043 | 2044 | 2045 | 2046 | 2047 | 2048 | 2049 | 2050 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| The path, % of GDP | **110.4** | 109.8 | 109.2 | 108.4 | 107.5 | 106.7 | 105.8 | 104.7 | 103.7 | 102.7 | **101.7** |
+
+| FY | 2051 | 2052 | 2053 | 2054 | 2055 | 2056 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| The path, % of GDP | 100.8 | 99.9 | 99.1 | 98.3 | 97.5 | 96.6 |
+
+- **The checkpoints** are FY2040 (110.38%) and FY2050 (101.71%), reset to B's path by `DEC-2026-12-08-06` (110.04% and 100.79% before it); the years between are the booked plan's own values at the close (`models/data/whole-federal-budget.csv`, the booked plan). The figures are fixed as of the close: later bookings move the booked path, not this one.
+- **After FY2050 the path keeps falling with the booked line, below 100% and toward 95%** (`DEC-2026-12-08-04`, December 8, 2026; Espen: "target should be to reduce debt as much as possible while still delivering on plan's goals and government responsibilities, so keep path lowering"). FY2051-56 are the booked plan's values at the close, as the years before (under 100% from FY2052): 100.79%, 99.93%, 99.08%, 98.26%, 97.48% and 96.64% in FY2056 (with option B; 99.81% to 95.34% before it) (`models/data/whole-federal-budget.csv`, the booked plan). The ratchet no longer stops at 100% (`../5-budget-process.md` part 3.1, point 3): what runs below the path is split as before, but the path itself does not hold at 100%. The checkpoints stay FY2040 and FY2050; FY2051-56 are the path for Congress, not checkpoints on the debt account.
+- **The mechanics do not change:** the measure, the one-point band, the split, the return order, the escape clause and the restart are as below. Before FY2040 the trustees' dry run compares debt with the booked plan's path, as before.
+
 ## The question
 
 Memo G15 B would hold debt flat at about 117% of GDP from FY2040 and step it toward 100% "as results allow". Memo G19 B would enact later broad revenue in the first Congress, with steps that can be cancelled if they aren't needed. G16 B and G18 D′ would lower the health contribution only on a surplus beyond the debt goal's path. All four depend on one rule: what counts as "results", who decides, what happens when debt runs high, and what happens in a recession. What form should that rule take?

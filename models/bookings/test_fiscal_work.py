@@ -80,8 +80,8 @@ class WorkBooking(unittest.TestCase):
 
     def test_totals_are_section_6s(self):
         t = self.b["totals"]
-        self.assertAlmostEqual(t["net_window"] * 1000, 226.9, delta=1.5)   # 222.4 firm + 4.5 decided apart, plus the ledger's $1B rounding
-        self.assertAlmostEqual(t["net_fy2040"], 31.94, delta=0.05)         # 31.26 firm + 0.68 decided apart
+        self.assertAlmostEqual(t["net_window"] * 1000, 197.9, delta=1.5)   # LAB-9 halved (R07-R17 stage 2 batch 7, P4 row 32); 222.4 before; wage insurance from 2033 (R07-R17 stage 2 batch 5); 226.9 before it (222.4 firm + 4.5 decided apart, plus the ledger's $1B rounding)
+        self.assertAlmostEqual(t["net_fy2040"], 28.58, delta=0.05)         # 31.94 before R07-R17 stage 2 batch 7 (LAB-9 halved); 31.26 firm + 0.68 decided apart
         self.assertAlmostEqual(t["ss_window"] * 1000, 43.3, delta=0.1)
         self.assertAlmostEqual(t["ss_fy2040"], 5.96, delta=0.01)
 

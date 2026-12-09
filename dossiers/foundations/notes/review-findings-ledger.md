@@ -8,12 +8,12 @@ Role: one list of every finding the project's reviews have raised, with its stat
 | --- | ---: |
 | done | 452 |
 | owed, small | 19 |
-| owed, needs a booking | 19 |
+| owed, needs a booking | 20 |
 | owed, needs Espen | 6 |
 | owed, work item | 37 |
 | deferred on purpose | 20 |
 | rejected | 6 |
-| **Total** | **559** |
+| **Total** | **560** |
 
 **The statuses.**
 - **done**: fixed, checked in the current file on main (not taken on a PR's word); the row cites the PR or commit.
@@ -52,7 +52,7 @@ Role: one list of every finding the project's reviews have raised, with its stat
 - RF-056, work item: The energy model's results of record carry no version header
 - RF-086, work item: Inherited small fixes: stale clean-power, financing, housing and care summaries; the immigration contribution-rate and income-share issue; agenda…
 
-**Fair financing** (8)
+**Fair financing** (9)
 - RF-067, work item: Verify the budget resolution and reconciliation instructions that make the 2028 slot usable, and the cross-Congress procedure
 - RF-068, needs a booking: MOV-29's FY2029 cash and CAP-7S's FY2029 outlays are unpriced
 - RF-069, needs a booking: The accounts do not show the single plan gross (Medicare falling, the plan's account carrying the gross)
@@ -61,6 +61,7 @@ Role: one list of every finding the project's reviews have raised, with its stat
 - RF-072, needs a booking: Unpriced or unbooked: MOV-29 and CAP-7S FY2029 cash, the employer transitional contribution (HLT-7.18), SS-8, the caregiver credit, CLI-7C's…
 - RF-073, work item: The models compute but do not save the matched gross-up, the education fund's grants by program, Moving America's packages and HLT-7's status-rule…
 - RF-076, work item: AI-4 on the trade-adjustment account, the asylum-and-courts half split and HLT-2's upgrades on Part B are agency assumptions
+- RF-560, needs a booking: The stack cap does not net the 2 surtax points G24 B booked from FY2040: about $15B in FY2040, about $26B by FY2056 (+0.4-0.5 points of FY2056 debt)
 
 **The board and the decision log (the lead's)** (14)
 - RF-080, small: Fable 2b's small fix 10 (board trim) and the "value → missing" note
@@ -834,6 +835,7 @@ Role: one list of every finding the project's reviews have raised, with its stat
 | RF-557 | #632, [review](https://github.com/fm58cn6g4d-stack/project-2050/pull/632#issuecomment-7441342397) (reviewer) | Thresholds of $1 million and up written in full now count as totals (HLT-4.04's $1,000,000 home-equity limit and three MOV project-size thresholds), though RSK-11 is about thresholds | defect | done | Done on `claude/risk-dec5-and-nits`: threshold words ("above", "exceeding", "... of", "or more", "home equity"; the weaker "over", "under", "more than" and the like only for amounts written in full) keep thresholds with per-person amounts at any size; 9 amounts move, HLT-4.04 and MOV-31 among them |
 | RF-558 | #630, [review](https://github.com/fm58cn6g4d-stack/project-2050/pull/630#issuecomment-7440827770) (reviewer) | The board's merged list ("#596-#604, #606-#617") leaves out #605, which has merged | nit | done | Done in the board update of December 6: "#596 to #640, every one" |
 | RF-559 | #624, [review](https://github.com/fm58cn6g4d-stack/project-2050/pull/624#issuecomment-7441725489) (reviewer) | Table 1's figures did not come through in the saved CBO 60814 text (#624): only the "$469B lower" passage is there, so the audit's $881B cannot be read from the saved text alone | nit | done | Done here: SRC-6213's catalog row says the tables came through as titles and notes only and points to CBO's supplemental data (www.cbo.gov/publication/60438#data) |
+| RF-560 | #658, review of `f857b58` (reviewer, `session_01UQzgBxMAogj6KWADAb1GRs`) | The stack cap (S04, batch 6) nets P4's added surtax points against the wealth tax (about $7.5B a point in FY2040) but not the 2 points G24 B already booked from FY2040: about $15B in FY2040, rising to about $26B by FY2056, about +0.4-0.5 points of FY2056 debt booked as revenue the cap would take back | defect | owed, needs a booking | Recorded in memo `R07-R17-stage2-close` (owed list) on #658; not booked |
 
 ## Part 2. Workstreams and recommendations
 

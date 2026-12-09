@@ -2,6 +2,16 @@
 
 Role: the version history of `MOD-household`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.18.0 (2026-12-08)
+
+The B3 guard (R07-R17 stage 2, batch 10; `DEC-2026-12-06-13`, shaped and sized by `DEC-2026-12-08-05`, option B): INC-1's upper tier as a new rule, `rules.inc1_upper_tier`, with its parameters in `rules.INC1_UPPER`. A refundable credit for working-age units (no head or spouse 65 or older) with no qualifying child, from tax year 2034: 5.09% of each worker's pay between $70,000 and $100,000 (at most about $1,527 a worker), phased out over $100,000-130,000 of AGI ($200,000-260,000 joint), in 2026 dollars indexed as the earned income credit's amounts are. A separate tier beside INC-1.01's phase-in. Sized so that B3 reads 10.5% or under in every year FY2030-39 (`DEC-2026-12-08-02`; memo `R07-R17-stage2-b10-b3-guard`). New key `inc1_upper` (`keys.csv`, measured on the rule) and D3 row INC1U (from FY2034); `models/bookings/b3_guard_booking.py` derives the row and the budget line INC-1U from the rule. A new rule, key and row, so a minor version. (Its first commit booked the tier at a rate of 0, `-06-13`'s shape; no figure moved then.)
+- **Results:** on #658's branch (batches 4-11 with main), against 0.17.0: D3 (Q-G, FY2030-39 average, model keys) Q1 +$14,714 (was +$15,348), Q2 +$12,536 (+$13,235), Q3 +$10,307 (+$10,867), Q4 +$4,224 (+$4,470), Q5 −$71,797 (−$67,990). Every fifth below the top stays ahead; the snapshot ledger follows batches 5-9 (the decided items, P4's top-end measures and trims), and the tier itself moves Q2-Q5 (on the stack before main: Q4 +$3,670 → +$3,962, Q3 +$9,895 → +$9,939). B3 7.0% on the decade average (9.1% before the tier), 10.5% or under in every year FY2030-39; F2's thinnest +$181. A results change, so a minor version.
+
+## 0.17.0 (2026-12-08)
+
+The states' payment at 90% (R07-R17 stage 2, batch 4; `DEC-2026-12-04-09`, `-12`): the snapshot ledger follows the booked plan, and D3's LTCs row (the state relief returned, on state income taxes paid) is the states' long-term care payment at 90% less the holdout states' part (S22), which is not returned.
+- **Results:** D3 (Q-G, FY2030-39 average) rises slightly in every fifth below the top, because less state relief is returned: Q1 +$15,348 (was +$15,346), Q2 +$13,235 (+$13,219), Q3 +$10,867 (+$10,821), Q4 +$4,470 (+$4,371); B3 8.6% (was 8.8%). A results change, so a minor version.
+
 ## 0.16.0 (2026-12-08)
 
 The child care and long-term care delays (R07-R17 stage 2, batch 3b; `DEC-2026-12-04-15`, `-16`, `-50`): the snapshot ledger and the phase-in shapes follow the care path's new dates. FAM-2's places grow to every child under 3 in 2037-38 (F2's shape), HLT-4's bridge runs a year longer (H4) and HLT-9 starts in 2036 (H9); the E standard's rows follow (LTCs, the states' long-term care payment from 2036, and HLT10, the floor in the plan's rates). No code, key or interface change.

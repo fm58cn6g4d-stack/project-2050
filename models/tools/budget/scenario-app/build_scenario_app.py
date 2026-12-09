@@ -117,8 +117,14 @@ def what_ifs(wfb, audit_csv=None):
     s20, s21 = line("Settlement S20:"), line("Settlement S21:")   # C5, the VAT's price step: it goes with the VAT
     hx, hex_ = A["HX"], A["HEX"]
     k = half_passthrough_ratio()
-    health = {y: -2 * component("HLT-7", "states-payment").get(y, 0.0) for y in YB}          # receipts, positive
-    ltc = {y: -component("HLT-9", "states-payment").get(y, 0.0) - s05[y][1] for y in YB}
+    s22 = line("Settlement S22:")   # the holdout states' gap (DEC-2026-12-04-12): a payment the plan already goes without
+    # HLT-7/states-payment is the states' share beyond the 50% plan spending nets: at share S (0.9 since the states keep
+    # 10%, DEC-2026-12-04-09; S05's share, the same rate for health and long-term care) the whole payment is S / (S - 0.5)
+    # times it (2 at 100%)
+    share = next(it for it in json.load(open(os.path.join(ROOT, "models", "data", "inputs", "settlement.json")))["items"]
+                 if it["id"] == "S05")["params"]["share"]
+    health = {y: -share / (share - 0.5) * component("HLT-7", "states-payment").get(y, 0.0) for y in YB}   # receipts, positive
+    ltc = {y: -component("HLT-9", "states-payment").get(y, 0.0) - s05[y][1] - s22[y][1] for y in YB}
     cap = {y: -component("HLT-7", "national-budget").get(y, 0.0) for y in YB}                # the savings, positive
     debt = {y: wfb["booked_plan"][y]["debt_public_bn"] for y in YB}
     rate = F.rate_shift_interest(B, lambda y: debt[y], 1.0, 2035, F.read_rollover())
@@ -137,9 +143,10 @@ def what_ifs(wfb, audit_csv=None):
              rev=r1({y: -k * (hx[y][0] + hex_[y][0]) for y in YB}), out=r1({})),
         dict(id="states", label="The states' payment is struck",
              what="A court bars the states' payments into the plan (health from FY2031, long-term care from FY2035) "
-                  "and nothing replaces them. About $771B in FY2040.",
-             basis="DEC-2026-12-03-05, -07; the engine's components HLT-7/states-payment (doubled: the other half is "
-                   "netted in plan spending), HLT-9/states-payment and Settlement S05, as in PR #571's re-check",
+                  "and nothing replaces them. About $680B in FY2040 at the states' 90% (about $771B at 100%).",
+             basis="DEC-2026-12-03-05, -07, DEC-2026-12-04-09; the engine's components HLT-7/states-payment (scaled to "
+                   "the whole payment: the rest is netted in plan spending), HLT-9/states-payment and Settlement S05, less "
+                   "the holdout states' gap already booked (S22), as in PR #571's re-check",
              rev=r1({}), out=r1({y: health[y] + ltc[y] for y in YB})),
         dict(id="healthcap", label="Health's budget cap is missed",
              what="The national health budget's savings (D2) never arrive: the plan spends what the cap was to save.",

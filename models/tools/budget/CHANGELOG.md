@@ -2,6 +2,39 @@
 
 Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"), newest first. Status: current.
 
+## 0.26.0 (2026-12-08)
+
+The B3 guard, option B (R07-R17 stage 2, batch 10: `DEC-2026-12-06-13`, `DEC-2026-12-08-02`, `-05`; the checkpoints reset to its path, `-06`, batch 11).
+- **Inputs:** a new ledger line, INC-1U (INC-1's upper tier: 5.09% of each working-age childless worker's pay between $70K and $100K, phased out over AGI $100-130K, $200-260K joint, from tax year 2034), on the general fund in `ledger-bills.csv`, `fiscal-years.csv`, `fiscal-profiles.csv` and `provisions.csv`, outlay on the EITC's account (`policy-accounts.csv`); derived from the household model's rule by `models/bookings/b3_guard_booking.py`. Each tax year is paid the fiscal year after: $24.5B in FY2035 to $29.4B in FY2040.
+- **Results:** the booked plan's FY2040 deficit $1,910.2B (3.53% of GDP; was $1,874.2B, 3.46%); debt held by the public 110.4% of GDP in FY2040 (was 110.0%), 101.7% in FY2050 (was 100.8%) and 96.6% in FY2056 (was 95.3%); the 75-year balance +0.24% of taxable payroll, a pass. Figures from the top rebuild of #658's branch (batches 4-11 with main at `920ac3b4`). A results change, so a minor version.
+
+## 0.25.0 (2026-12-08)
+
+P4's trims (R07-R17 stage 2, batches 7, 8 and 9: `DEC-2026-12-06-02`; the health rate held on path (a), `DEC-2026-12-06-03`, `-15`, `DEC-2026-12-07-03`; the education rate held at 1.65, `-06-04`).
+- **Code:** `recovery-budget/model.py` `education_components()` reads `held_from` (the staffing grants held from FY2033, row 10) and `old_agenda_from` (IDEA and Title I at the agenda's original increase from FY2033, row 9); `ledger-build.py` `MOV31_GF_KEEP` 0.9 (row 34) and `EXACT_ROWS` gains EDU-5 and LAB-9; `settlement_booking.py` pins the health contribution's rate path (`PINNED_PATH`, `pinned_rule()`; `rate_rule(fixed=...)` reports the reserve on it).
+- **Inputs:** `recovery-adoption.json` (AI-4 held out, CAP-7 at five sixths, CAP-7S's surge at $59.8B, LAB-10 at its run rate) and `policy-accounts.csv`'s trim factors to match; `ledger-bills.csv` (NSC-10 and row 8's lines held, SAF-10 to its own sources, EDU-5 at the low end and phased in); the work, care and health bookings rewritten (LAB-9 halved; hospitals 1.10, physicians 1.025; long-term care tiers 20% below the top; FAM-2 10% leaner from FY2034); `assumptions.json` education components.
+- **Results:** the booked plan's FY2040 deficit $1,874.2B (was $2,331.0B); debt held by the public 110.0% of GDP in FY2040 (was 114.9%) and 95.3% in FY2056 (was 112.7%). A results change, so a minor version.
+
+## 0.24.0 (2026-12-08)
+
+P4's top-end measures (R07-R17 stage 2, batch 6: `DEC-2026-12-06-01`, `DEC-2026-12-05-13`, `DEC-2026-12-06-14`).
+- **Code:** `fiscal_revision.booking()` books the AGI surtax (S14) from FY2037, not FY2040, and a third point of it from FY2037 (`SUR3`, settlement S23); `packages.py` gains `opt_g11_tiers` (G11's $10-50M band at 0.04% of GDP and $50M-$1B tier at 0.065% from FY2031, settlement S24) and `opt_stack_cap`'s `surtax_netting` (S04 nets the added surtax points where the ceiling binds, about $7.5B a point in FY2040); D3 rows `SURg`, `SUR3g` and `G11Tg`; the joint yield risk (RSK-04) counts S14, S23 and S24 among the pre-2025-law scores.
+- **Inputs:** `settlement.json` S04, S14, S23, S24; `decided-revenue.csv` registers `-06-01`, `-05-13` and `-06-14` as booked (and `-11-26-02`, `-11-26-03`, which `test_decided_revenue.py`'s cut at the attribution now catches).
+- **Results:** the booked plan's FY2040 deficit $2,331.0B (was $2,530.6B); debt held by the public 114.9% of GDP in FY2040 (was 117.7%) and 112.7% in FY2056 (was 120.2%). A results change, so a minor version.
+
+## 0.23.0 (2026-12-08)
+
+The other decided items (R07-R17 stage 2, batch 5: unbooked rows 3, 4, 7-12, 15, 16 and 19; `DEC-2026-12-05-19` to `-24` and `-28`).
+- **Code:** the leave fund's mature cost is calibrated on `leave_calibration_ramp` (0.5/0.8, the ramp the ledger's reading of FAM-3 was made on) when it is set, in the engine's `run_leave` and the recovery budget's `leave_fund`, so the staged roll-out (`leave_ramp` 0.25/0.8, `DEC-2026-12-05-19`) lowers 2031's benefits instead of raising the mature cost. `ledger-build.py` keeps the new small rows LAB-7P, LAB-8L, CLI-14P and HOU-ADM to $0.1 billion (`EXACT_ROWS`).
+- **Inputs:** IMM-1 gains two components on MOD-immigration 0.3.0, the care visa at 75,000 and the early-educator stream (`care-streams`, $30.0B over FY2030-39, $8.3B in FY2040) and USCIS's filing-window load shared four ways (`filing-window`, $2.7B over FY2030-33); care's training money from calendar 2029 (FY2029 $1.5B, HLT-4) and the facilities fund's $25B in FY2030-32; Moving America's per-mile charges a year later (`moving_america.py`, the MR6 and MOV shapes rederived); wage insurance from January 2033 (`work_path.py`); new rows LAB-7P (state enforcement partners, $0.2B a year FY2031-38), LAB-8L (line-worker training, $1.4B over FY2030-35 and $0.15B in FY2029), CLI-14P (permitting staff, 0.00083% of GDP from FY2029) and HOU-ADM (HUD and Rural Development capacity, $1.6B over FY2030-34); HOU-1's down payment help from FY2031 and its revolving funds' first year at half; FY2029 lines for DEM-11 ($0.9B) and CAP-7S's shift at $5.35B (CAP-13's records build, $0.35B, with `early_admin_bn`); the clean-heat standard at 45% in 2032 stepping 7.5 points a year (`models/tools/energy/assumptions.csv`; the energy model rerun moves C3A, CXA, CLI-4R and CLI-1's tail).
+- **Results:** the booked plan's FY2040 deficit $2,530.6B (was $2,519.9B); debt held by the public 117.7% of GDP in FY2040 (was 117.6%) and 120.2% in FY2056 (was 119.8%). A results change, so a minor version.
+
+## 0.22.0 (2026-12-08)
+
+The states' payment under hook (d) (`DEC-2026-12-04-09`, `-12`; booked in R07-R17 stage 2, batch 4; unbooked rows 5 and 6).
+- **Inputs:** the states keep 10% of their health and long-term care payment: HLT-7.17's states-payment component (`health_booking.STATES_SHARE` 0.9; `fiscal-years.csv`, `fiscal-components.csv`, HLT-7's ledger line) and settlement item S05 are paid at 90% of the states' former spending. A new settlement item, S22, books the holdout states' long-term care gap at the central case: 5% of the payment at 90% goes unpaid from the transfer (FY2036), growing with HLT-9.09's line ($13.3B in FY2040). The health fund's contribution share re-founds at 0.2796 (was 0.2828); the rate path is unchanged.
+- **Results:** the booked plan's FY2040 deficit $2,519.9B (4.65% of GDP; was $2,410.8B, 4.45%); debt held by the public 117.6% of GDP in FY2040 (was 116.6%) and 119.8% in FY2056 (was 115.6%); the 75-year balance +0.24% of taxable payroll, unchanged. A results change, so a minor version.
+
 ## 0.21.0 (2026-12-08)
 
 The child care and long-term care delays (`DEC-2026-12-04-15`, `-16`, `-50`; booked in R07-R17 stage 2, batch 3b; `dossiers/foundations/fair-financing/notes/b3b-care-delays.md`), with two re-estimates of the restorations deferred from batch 3 (RF-493, RF-496).

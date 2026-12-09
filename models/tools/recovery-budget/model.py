@@ -97,6 +97,11 @@ def education_components(m,growth=None,consolidated=False,multiplier=1,post_grow
                 gross=(geometric(pts,y) if y<=2049 else pts[2049]*(1+cg)**(y-2049))*multiplier
             current=c['current_law_bn']*(1+g)**(y-c['base_year'])
             legacy=sum(old[r]['gf'][str(y)]*w for r,w in weights.get(k,{}).items())
+            # R07-R17 stage 2 batch 9 (DEC-2026-12-06-02): P4 row 10, the new staffing grants held until designed from
+            # held_from; row 9, IDEA and Title I held to the agenda's original increase (current law plus the old EDU-1
+            # share) from old_agenda_from. Without the keys the full scope's anchors are booked, as before batch 9.
+            if y>=c.get('held_from',9999): gross=0.0
+            elif y>=c.get('old_agenda_from',9999): gross=current+legacy
             if consolidated and k=='care':
                 extra=A['childcare_current_law_2026_bn']*(1+g)**(y-2026)
                 gross+=extra; current+=extra
@@ -145,7 +150,11 @@ def leave_fund(u,cap=1.1,take_up='high',admin_fraction=None):
     # September of t, so FY2031 = 9 months at 0.5, FY2032 = 3 at 0.5 and 9 at 0.8, FY2033 = 3 at 0.8 and 9 at 1.0.
     # The mature cost stays calibrated on the ledger's reading (the ramp on fiscal years), since timing does not change it.
     ph=(lambda t: 0.25*cal(t-1)+0.75*cal(t)) if p.get('leave_ramp_timing','fiscal')=='calendar' else cal
-    mature=target/sum(cal(y)*u.payroll(y) for y in W)
+    # Held on the ramp the ledger was read on (leave_calibration_ramp; DEC-2026-12-05-19's staged roll-out lowers 2031's
+    # benefits without raising the mature cost, as the engine's run_leave does)
+    cr=[float(x) for x in p.get('leave_calibration_ramp',p['leave_ramp']).split('/')]
+    ccal=lambda t: 0 if t<2031 else cr[t-2031] if t-2031<len(cr) else 1
+    mature=target/sum(ccal(y)*u.payroll(y) for y in W)
     rt=p['leave_rate']; reserve=loan=0; rows=[]
     for y in range(2030,2101):
         benefit=ph(y)*mature*u.payroll(y)

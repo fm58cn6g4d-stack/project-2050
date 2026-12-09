@@ -172,6 +172,51 @@ class DebtAccount(unittest.TestCase):
         self.assertAlmostEqual(G.balance(ROWS[:upto + 1]), 3.253, places=3)
 
 
+class Checkpoints(unittest.TestCase):
+    """DEC-2026-12-05-14: P4's booked FY2040 and FY2050 debt are checkpoints on the debt account."""
+    def test_the_committed_figures_meet_the_checkpoints(self):
+        self.assertEqual(G.check_checkpoints(ROWS, NOW, ROWS), [])
+        self.assertEqual([y for y, _ in G.CHECKPOINTS], [2040, 2050])
+        for y, cp, v, d in G.checkpoints(NOW):
+            self.assertLess(d, G.SMALL, f'booked FY{y} debt {v:.3f}% runs above its checkpoint {cp:.3f}%')
+
+    def above(self, kind, **kw):
+        rows, _ = with_row(kind, 0.30, **kw)
+        now = dict(BASE_NOW, debt_2040=G.CHECKPOINTS[0][1] + 0.10, debt_2050=G.CHECKPOINTS[1][1])
+        return G.check_checkpoints(rows, now, BASE)
+
+    def test_a_booking_above_a_checkpoint_needs_espens_ok_even_with_an_offset(self):
+        self.assertTrue(any('FY2040' in e and 'checkpoint' in e for e in self.above('booking')))
+        self.assertTrue(self.above('booking', offset='#9998'))
+        self.assertEqual(self.above('booking', espen_ok='DEC-2026-12-03-02'), [])
+
+    def test_without_mains_account_every_row_of_the_last_pr_is_checked(self):
+        # A booking that sits before its own PR's offset row (as #658's do) is still checked when main is not to hand.
+        rows, _ = with_row('booking', 0.30)
+        rows.append(dict(rows[-1], kind='offset', fy2056_debt_pct=rows[-1]['fy2056_debt_pct'] - 0.50))
+        now = dict(BASE_NOW, debt_2040=G.CHECKPOINTS[0][1] + 0.10, debt_2050=G.CHECKPOINTS[1][1])
+        self.assertTrue(any(e.startswith('#9999:') for e in G.check_checkpoints(rows, now)))
+        rows[-2]['espen_ok'] = 'DEC-2026-12-03-02'
+        self.assertEqual(G.check_checkpoints(rows, now), [])
+
+    def test_re_estimates_and_offsets_are_reported_not_stopped(self):
+        self.assertEqual(self.above('re-estimate'), [])
+        self.assertEqual(self.above('offset'), [])
+
+    def test_under_the_small_line_or_below_the_checkpoint_passes(self):
+        rows, _ = with_row('booking', 0.30)
+        for d in (0.04, -2.0):
+            now = dict(BASE_NOW, debt_2040=G.CHECKPOINTS[0][1] + d, debt_2050=G.CHECKPOINTS[1][1] + d)
+            self.assertEqual(G.check_checkpoints(rows, now, BASE), [])
+
+    def test_the_line_reports_them(self):
+        s = G.line(NOW, NOW, G.tests(), G.tests(), ROWS, ROWS, 'main `abc1234`')
+        self.assertIn('Checkpoints (DEC-2026-12-05-14): FY2040 110.38%', s)   # 110.04% before DEC-2026-12-08-06 reset them to B's path
+        s = G.line(BASE_NOW, BASE_NOW, G.tests(), G.tests(), BASE, BASE, 'main')    # no FY2050 figure: FY2040 only
+        self.assertIn('FY2040 110.38% (booked 115.85%, +5.47 points)', s)   # 110.04%, +5.81 points before the reset (DEC-2026-12-08-06)
+        self.assertNotIn('FY2050', s)
+
+
 class TheLine(unittest.TestCase):
     def test_every_goal_is_read_from_the_committed_files(self):
         t = G.tests()

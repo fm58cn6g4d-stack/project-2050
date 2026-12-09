@@ -1,6 +1,7 @@
 {
   "status": "Adopted by Espen: full EDU-9B benefit package and separate payroll-funded education institution. Exact rate, phasing, GF share, transition finance and household credit remain for decision.",
   "cost_validation_status": "The cost_assumptions below preserve the first aggregate experiment, not a verified current-law reconciliation. Use index/tools/recovery-budget/assumptions.json and sources/education-component-reconciliation.csv for the successor component calculation; its care boundary and future current-law projections remain conditional. This annotation changes no adopted benefit or historical numeric input.",
+  "p4_trims": "R07-R17 stage 2 batch 9 (DEC-2026-12-06-02, P4 rows 9, 10 and 12; the rate held at 1.65, DEC-2026-12-06-04): IDEA and Title I held to the agenda's original increase and the new teacher and staffing grants held until designed, both from FY2033 (recovery-budget/assumptions.json education_components, old_agenda_from and held_from); child care and pre-K 10% leaner from FY2034 (FAM-2, care_booking.py FAM2_LEANER). The scope below is the adopted full scope; cost_assumptions is the first aggregate experiment, not the booked path.",
   "scope": [
     "Universal school meals, CACFP and Summer EBT",
     "IDEA 40% federal share",

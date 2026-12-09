@@ -63,10 +63,13 @@ REVISION_D3 = {   # source: (D3 row, side, key, label)
     'DED': ('DEDg', 'cost', 'surtax', 'Limits on itemized deductions beyond C39 (G24 B), from FY2037; the surtax key, a proxy'),
     'VAT': ('VATg', 'cost', 'consumption', 'A broad VAT at 2.88% from FY2035 (G24 B), gross: what households bear'),
     'VATR': ('VATRg', 'benefit', 'vat_rebate', "The VAT's rebate, $150 an adult a point, phased out over $60-80K / $120-160K of AGI (G30)"),
+    # P4's top-end measures (DEC-2026-12-06-01; R07-R17 stage 2 batch 6): the surtax's FY2037-39 years enter the window
+    'SUR': ('SURg', 'cost', 'surtax', 'The AGI surtax, 2 points above $100K/$200K (G24 B), from FY2037 (DEC-2026-12-06-01)'),
+    'SUR3': ('SUR3g', 'cost', 'surtax', 'A third point of the AGI surtax above $100K/$200K, from FY2037 (DEC-2026-12-06-01)'),
 }
 
 
-assert tuple(v[0] for v in REVISION_D3.values()) == ('OUTg', 'DEDg', 'VATg', 'VATRg')   # fiscal_revision.REVISION_D3_ROWS
+assert tuple(v[0] for v in REVISION_D3.values()) == ('OUTg', 'DEDg', 'VATg', 'VATRg', 'SURg', 'SUR3g')   # fiscal_revision.REVISION_D3_ROWS
 # C5's price step (S20) on its recipients' keys (Codex on #649): D3 counts the VAT gross on consumption (VATg), so the
 # indexed benefits that rise with its prices are counted beside it, as take_home_vat.py's reading (a) does for Social
 # Security and SSI. Shares are S20's account placement (policy-accounts.csv); federal and military retirement and
@@ -326,7 +329,7 @@ def solve(ctx, d):
 
 
 # ---------------------------------------------------------------- the health fund's rate rule (G27 A)
-def rate_rule(ctx, d=None):
+def rate_rule(ctx, d=None, fixed=None):
     """The base rate from FY2041 under the health fund's own rule (G27 A, DEC-2026-11-25-31), on the booked case.
 
     The contribution pays a fixed share s of the fund's cost from FY2040: its FY2040 yield at 3.80% over the fund's
@@ -336,7 +339,9 @@ def rate_rule(ctx, d=None):
     if it would leave the band (15-25%) the rate steps a quarter point, at most once a year, never below 3.25%. No
     yearly reset. Decided (G27.1a A, DEC-2026-11-26-01): the band is read on the contribution's own share of the
     fund's cost and tested one year ahead (part 8 of 2-settlement.md shows the other readings). The reserve starts at FY2039's (the $250B standing reserve). Interest on the reserve is not modeled.
-    Returns dict(share, path {year: rate}, reserve {year: $B}, needed {year: the smooth share's rate})."""
+    Returns dict(share, path {year: rate}, reserve {year: $B}, ratio {year: reserve / the contribution's part of the
+    cost}, needed {year: the smooth share's rate}). With `fixed` ({year: rate}) the rate follows that path instead of
+    the rule's steps (the pinned path, PINNED_PATH), so the reserve is the one the booked path leaves."""
     d = d or doc()
     hf, hr = d['health_fund'], d['health_contribution_base_rate']
     case = booked_case(ctx)
@@ -351,20 +356,23 @@ def rate_rule(ctx, d=None):
     share = c0[y0] / fund[y0]['spending']
     lo, hi = hf['band']
     rate, res = hr['rate'], fund[y0 - 1]['reserve']
-    path, reserve, needed = {}, {}, {}
+    path, reserve, needed, ratio = {}, {}, {}, {}
     for y in range(y0, 2057):
         target = share * fund[y]['spending']
         if y > y0:
             proj = res + c0[y] + (rate - hr['rate']) * pp[y] - target
-            if proj < lo * target:
+            if fixed is not None:
+                rate = fixed[y]
+            elif proj < lo * target:
                 rate = rate + hf['step']
             elif proj > hi * target and rate - hf['step'] >= hf['floor'] - 1e-9:
                 rate = rate - hf['step']
             path[y] = round(rate, 2)
         res += c0[y] + (rate - hr['rate']) * pp[y] - target
         reserve[y] = res
+        ratio[y] = res / target
         needed[y] = hr['rate'] + (target - c0[y]) / pp[y]
-    return dict(share=share, path=path, reserve=reserve, needed=needed)
+    return dict(share=share, path=path, reserve=reserve, ratio=ratio, needed=needed)
 
 
 def write_ss_part(ctx):
@@ -380,8 +388,22 @@ def write_ss_part(ctx):
     (INPUTS / 'funds-ss-hx.csv').write_text('\n'.join(rows) + '\n')
 
 
+# The health contribution's rate path is pinned (R07-R17 stage 2 batch 7): DEC-2026-12-06-03 holds the rate on its booked
+# path, DEC-2026-12-06-15 lets that path govern over the fund's rule, and DEC-2026-12-07-03 names it, path (a), the path
+# as booked after stage 2 batch 3. --write keeps it and re-founds only the share; rate_rule() still derives the path
+# the rule would choose on the booked (trimmed) case, which --write prints beside it as a check.
+PINNED_PATH = {2041: 3.8, 2042: 3.8, **{y: 4.05 for y in range(2043, 2047)}, **{y: 4.3 for y in range(2047, 2056)},
+               2056: 4.55}
+
+
+def pinned_rule(rule):
+    """The rule as --write books it: the share re-founded on the booked case, the rate path the pinned one."""
+    return dict(rule, path=dict(PINNED_PATH))
+
+
 def write_rule(rule):
-    """settlement.json's health fund share and the rate path, written in place (the file's other text unchanged)."""
+    """settlement.json's health fund share and the rate path, written in place (the file's other text unchanged).
+    main() passes pinned_rule(), so the path written is PINNED_PATH, never the rule's own."""
     import re
     fn = INPUTS / 'settlement.json'
     t = fn.read_text()
@@ -397,7 +419,12 @@ D3_ROWS = {   # new row id: (Q-H7 row it replaces, or None for a row added besid
     'HCUg': 'HCU', 'HCUwg': 'HCUw', 'HCAg': 'HCA', 'HS2g': 'HS2', 'EDUPg': 'EDUP', 'GXg': None,
     'OUTg': None, 'DEDg': None, 'VATg': None, 'VATRg': None,   # G24 B's sources in FY2030-39 (DEC-2026-11-28-01)
     'HXMg': None, 'H7cm': None,   # D3's exemption (S18) and the narrow C2 credit (S19), December 1
-    'VATPs': None, 'VATPi': None, 'VATPn': None, 'VATPc': None}   # C5's price step on indexed benefits (S20)
+    'VATPs': None, 'VATPi': None, 'VATPn': None, 'VATPc': None,   # C5's price step on indexed benefits (S20)
+    'SURg': None, 'SUR3g': None, 'G11Tg': None}   # P4's top-end measures (S14, S23, S24; R07-R17 stage 2 batch 6)
+
+
+BATCH6_D3 = {'SURg': 'DEC-2026-12-06-01 (S14 from FY2037)', 'SUR3g': 'DEC-2026-12-06-01 (S23)',
+             'G11Tg': 'DEC-2026-12-05-13 and DEC-2026-12-06-14 (S24)'}
 
 
 def revision_d3(derived):
@@ -478,6 +505,9 @@ def write_d3(derived):
         if rid.startswith('VATP'):
             basis = ('R07-R17 stage 2 batch 3 (C5, DEC-2026-12-05-05): settlement_booking.py VATP_D3, item S20\'s booked '
                      'FY2030-39 path times its account share; scenario Q-G')
+        if rid in BATCH6_D3:
+            basis = ('R07-R17 stage 2 batch 6, %s: settlement_booking.py revision_d3(), the item\'s booked path over '
+                     'FY2030-39; scenario Q-G' % BATCH6_D3[rid])
         if rid in NEW_KEYS:
             k, fn, note = NEW_KEYS[rid]
             sh, t1 = fn()
@@ -527,6 +557,11 @@ def risk_rows(ctx, d, booked):
     k_stack = 140.0 / -wage[2040]
     old = {y: sum(L(r)[y] for r in ('G1', 'G3', 'G5', 'G6', 'G7', 'G10', 'G11', 'H1a', 'H1b', 'C18', 'C38',
                                      'New indexed income contributions')) for y in YEARS}
+    # RSK-04 re-run on P4's stack (DEC-2026-12-04-30; R07-R17 stage 2 batch 6): the surtax (CBO's December 2024 option,
+    # S14 and its third point S23) and G11's band and tier (S24, anchored on Treasury's FY2025 estimate) are pre-2025-law
+    # scores too
+    p4_top = [k for k in lines if k.startswith(('Settlement S14:', 'Settlement S23:', 'Settlement S24:'))]
+    old = {y: old[y] + sum(L(k)[y] for k in p4_top) for y in YEARS}
     item = {it['option']: p for it, o, p in derive(ctx, d)}
     hs2 = ctx.line('HS2')
     hcu = ctx.line('HCU')
@@ -708,9 +743,13 @@ def main():
             it['id'], it['line'][:80], p[2040], p[2056], sum(p[y] for y in K.m.W)))
     print('D3:', d3_amounts(der))
     rule = rate_rule(ctx, d)
-    print('health fund: contribution share %.4f; rate path %s' % (rule['share'], rule['path']))
+    print('health fund: contribution share %.4f; rate path pinned (DEC-2026-12-07-03) %s' % (rule['share'], PINNED_PATH))
+    print('  the path the fund\'s rule would choose on the booked case (a check, not booked): %s' % rule['path'])
+    held = rate_rule(ctx, d, fixed=PINNED_PATH)
+    print('  the reserve on the pinned path, as a share of the contribution\'s part of the cost (band 15-25%%): %s' % {
+        y: round(held['ratio'][y], 3) for y in (2041, 2046, 2051, 2056)})
     if a.write:
-        write_rule(rule)
+        write_rule(pinned_rule(rule))
         write_ss_part(ctx)
         d = doc()
         der = derive(ctx, d)

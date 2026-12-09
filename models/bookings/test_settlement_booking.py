@@ -45,12 +45,14 @@ class SettlementBooking(unittest.TestCase):
             self.assertAlmostEqual(float(rows[rid]['amount']), amt, delta=0.0006, msg=rid)
         q = next(s for s in json.loads((INPUTS / 'scenarios.json').read_text())['incidence'] if s['id'] == 'Q-G')
         self.assertNotIn('ICB', q['options'])
-        self.assertEqual(set(q['replace'].values()) | {'GXg', 'OUTg', 'DEDg', 'VATg', 'VATRg', 'HXMg', 'H7cm', 'VATPs', 'VATPi', 'VATPn', 'VATPc'}, set(SB.D3_ROWS))
+        self.assertEqual(set(q['replace'].values()) | {'GXg', 'OUTg', 'DEDg', 'VATg', 'VATRg', 'HXMg', 'H7cm', 'VATPs', 'VATPi', 'VATPn', 'VATPc', 'SURg', 'SUR3g', 'G11Tg'}, set(SB.D3_ROWS))
         # G24 B's rows (DEC-2026-11-28-01): in Q-G, each on its own booked FY2030-39 profile, the rebate on G30's key
         rev = SB.revision_d3(self.der)
         # and the December 1 rows: D3's exemption (S18, HXMg) and the narrow C2 credit (S19, H7cm), each on its own key
         # and C5's price step on its recipients' keys (S20; batch 3's follow-up): the four rows sum to S20's FY2030-39 cost
-        self.assertEqual(set(rev), {'OUTg', 'DEDg', 'VATg', 'VATRg', 'HXMg', 'H7cm', 'VATPs', 'VATPi', 'VATPn', 'VATPc'})
+        # and P4's top-end measures (R07-R17 stage 2 batch 6): the surtax's FY2037-39 (SURg), its third point (SUR3g) and
+        # G11's band and tier (G11Tg)
+        self.assertEqual(set(rev), {'OUTg', 'DEDg', 'VATg', 'VATRg', 'HXMg', 'H7cm', 'VATPs', 'VATPi', 'VATPn', 'VATPc', 'SURg', 'SUR3g', 'G11Tg'})
         self.assertAlmostEqual(sum(rev[r][1] for r in ('VATPs', 'VATPi', 'VATPn', 'VATPc')), 0.4882, delta=0.0005)
         self.assertTrue(set(rev) <= set(q['options']))
         prof = {r['id']: r for r in csv.DictReader((INPUTS / 'incidence-phase-in.csv').open(newline=''))}
@@ -89,7 +91,19 @@ class SettlementBooking(unittest.TestCase):
         hr, hf = self.doc['health_contribution_base_rate'], self.doc['health_fund']
         rule = SB.rate_rule(self.ctx, self.doc)
         self.assertAlmostEqual(hf['contribution_share'], rule['share'], places=6)
-        self.assertEqual({int(k): v for k, v in hr['path'].items()}, rule['path'])
+        # R07-R17 stage 2 batch 7: the path is pinned at path (a) (DEC-2026-12-07-03; DEC-2026-12-06-03, -15), not the
+        # rule's on the trimmed fund (before batch 7 this test read the rule's path): the committed path is the pin, and
+        # what --write books keeps it whatever path the rule would choose
+        path_a = {2041: 3.8, 2042: 3.8, 2043: 4.05, 2044: 4.05, 2045: 4.05, 2046: 4.05, 2047: 4.3, 2048: 4.3, 2049: 4.3,
+                  2050: 4.3, 2051: 4.3, 2052: 4.3, 2053: 4.3, 2054: 4.3, 2055: 4.3, 2056: 4.55}
+        self.assertEqual(SB.PINNED_PATH, path_a)
+        self.assertEqual({int(k): v for k, v in hr['path'].items()}, path_a)
+        other = dict(rule, path={y: 3.25 for y in range(2041, 2057)})
+        self.assertEqual(SB.pinned_rule(other)['path'], path_a)
+        self.assertEqual(SB.pinned_rule(other)['share'], rule['share'])
+        held = SB.rate_rule(self.ctx, self.doc, fixed=SB.PINNED_PATH)
+        self.assertEqual(held['path'], path_a)
+        self.assertAlmostEqual(held['share'], rule['share'], places=12)
         prev = hr['rate']
         for y in range(2041, 2057):
             r = hr['path'][str(y)]
@@ -97,11 +111,15 @@ class SettlementBooking(unittest.TestCase):
             self.assertGreaterEqual(r, hf['floor'])
             prev = r
         fund = SB.booked_case(self.ctx)['health_fund']
-        self.assertEqual([fund[y]['transfer'] for y in range(2030, 2035)], [0.0] * 5)
-        built = sum(fund[y]['balance'] for y in range(2030, 2035))
+        # R07-R17 stage 2 batch 4 (the states keep 10%, DEC-2026-12-04-09): the fund runs short in FY2033-34, so its
+        # FY2030-34 balances add to about $242B, under the $250B standing reserve; the general fund's FY2034 transfer
+        # (about $8B) tops the reserve up. Before batch 4 no transfer was needed before FY2035.
+        self.assertEqual([fund[y]['transfer'] for y in range(2030, 2034)], [0.0] * 4)
+        self.assertLess(fund[2034]['transfer'], 10)
+        built = sum(fund[y]['balance'] + fund[y]['transfer'] for y in range(2030, 2035))
         keep = built if hf['standing_reserve_bn'] is None else hf['standing_reserve_bn']   # None: as built
         self.assertEqual(hf['standing_reserve_bn'], 250)   # G29 R2 (DEC-2026-11-26-03): $250B standing, the rest drawn in FY2035
-        self.assertGreater(built, keep)
+        self.assertGreaterEqual(built + 1e-6, keep)
         self.assertAlmostEqual(fund[2039]['reserve'], keep, places=6)
         # G29: OASDI's part is 0.28 of HX and of HEX alike (sourced, EV-FIN-094, -095), out of the fund's sources
         self.assertEqual(hf['source_shares'], {'HX': 0.72, 'HEX': 0.72})
@@ -120,22 +138,36 @@ class SettlementBooking(unittest.TestCase):
         # closes every year from FY2040 with G24 B's room.
         # R07-R17 stage 2 batch 3b (DEC-2026-12-04-15, -16, -50): with long-term care a year later and child care's places
         # growing to 2037-38, FY2035 closes again (about -$6B); FY2036-39 stay short.
+        # R07-R17 stage 2 batch 4 (the states keep 10%, DEC-2026-12-04-09, and the holdout states' gap, -12): FY2035 is
+        # short again (about $73B); FY2040 on still closes. P4's offsets (batches 6-9) are booked after.
+        # R07-R17 stage 2 batch 6 (P4's top-end measures, DEC-2026-12-06-01, -05-13, -06-14): with the surtax and its
+        # third point from FY2037 and G11's band and tier, FY2037-39 close (about -$31B, -$54B, -$105B); FY2035-36 stay
+        # short (about $29B and $289B). FY2037-39 were short before batch 6.
         ssp = SB.K.m.social_security_part(SB.booked_case(self.ctx)['audit'], self.doc['health_fund'])
-        self.assertLessEqual(self.booked[2035], 0.05)
-        self.assertTrue(all(self.booked[y] > 0.05 for y in range(2036, 2040)))
-        self.assertTrue(all(self.booked[y] <= 0.05 for y in range(2040, 2057)))
+        # R07-R17 stage 2 batches 7-9 (P4's trims, DEC-2026-12-06-02): FY2035 closes (about -$248B); only FY2036 stays short
+        # (about $41B). FY2035-36 were short before them.
+        self.assertTrue(self.booked[2036] > 0.05)
+        self.assertTrue(all(self.booked[y] <= 0.05 for y in [2035] + list(range(2037, 2057))))
         with SB.K.m.without_items(SB.K.m.revision_items()):
             alone = SB.gap(SB.booked_case(self.ctx))
         # S20 and S21, the VAT's price step (C5, R07-R17 stage 2 batch 3), go with the VAT: without it there is no price step
-        self.assertEqual(sorted(SB.K.m.revision_items()), ['S12', 'S13', 'S14', 'S15', 'S16', 'S17', 'S20', 'S21'])
+        # S23, the surtax's third point (batch 6), is booked from fiscal_revision too
+        self.assertEqual(sorted(SB.K.m.revision_items()), ['S12', 'S13', 'S14', 'S15', 'S16', 'S17', 'S20', 'S21', 'S23'])
         # without G24 B and PH-3 (and C5's price step, which goes with the VAT) it is short through FY2046 and closes from
         # FY2047 since R07-R17 stage 2 batch 3 (C4 holds the health line to its own cap after FY2040; with M1 A alone,
         # DEC-2026-12-05-15, it was short in every year through FY2056; before M1 A short through FY2046, FY2044 before
         # December 1). Net of HX's Social Security part it closes from FY2043 (FY2046 with M1 A alone, FY2042 before it).
-        self.assertTrue(all(alone[y] > 0 for y in range(2040, 2047)))
-        self.assertTrue(all(alone[y] <= 0.05 for y in range(2047, 2057)))
-        self.assertTrue(all(alone[y] - ssp[y] > 0 for y in range(2040, 2043)))
-        self.assertTrue(all(alone[y] - ssp[y] <= 0.05 for y in range(2043, 2057)))
+        # R07-R17 stage 2 batch 4 (the states keep 10%, DEC-2026-12-04-09; the holdout states' gap, -12): without G24 B
+        # and PH-3 it is short in every year through FY2056 (about $100B in FY2056); net of HX's Social Security part it
+        # closes from FY2046 (from FY2047 and FY2043 before batch 4).
+        # R07-R17 stage 2 batch 5 (the decided items, about +$10B in FY2040): net of HX's Social Security part it closes
+        # from FY2047 (about $3.5B short in FY2046; from FY2046 before batch 5).
+        # R07-R17 stage 2 batch 6: G11's band and tier (S24) stay in this case (not a fiscal_revision item), the surtax
+        # points (S14, S23) leave it: net of HX's Social Security part it closes from FY2045 (from FY2047 before batch 6).
+        # R07-R17 stage 2 batches 7-9 (P4's trims): without G24 B and PH-3 it closes every year from FY2040 (about -$55B in
+        # FY2040, -$580B in FY2056), net of HX's Social Security part too; before them it was short through FY2056.
+        self.assertTrue(all(alone[y] <= 0.05 for y in range(2040, 2057)))
+        self.assertTrue(all(alone[y] - ssp[y] <= 0.05 for y in range(2040, 2057)))
         # The rate's own check, on the settlement before G24 B and PH-3 (step 7's package). Step 7 booked 3.80% as the
         # lowest closing rate and G16 B (DEC-2026-11-25-02) held it to FY2040; since December 1's S18 and S19 the step 7
         # package at 3.80% is about $35B short in FY2040 (about 4.0% would close it), which G24 B's room covers in the booked
@@ -146,8 +178,13 @@ class SettlementBooking(unittest.TestCase):
         # Since M1 A (DEC-2026-12-05-15: G1 and G5 at JCT's scores) the step 7 package at 3.80% is short at its worst
         # (FY2040) by about $106B since R07-R17 stage 2 batch 3 (C7's child benefit at the outside score, about $30B less
         # in FY2040), $136B with M1 A alone, not about $35B; the R07-R17 package (P4, DEC-2026-12-06-01) is what closes
-        # it, not the rate.
-        self.assertTrue(95 < max(at[y] for y in range(2040, 2057)) < 120)
+        # it, not the rate. Batch 4 (the states keep 10%, DEC-2026-12-04-09; the holdout states' gap, -12) adds about $90B:
+        # about $196B short in FY2040. Batch 6 (G11's band and tier, S24, about -$57B in FY2040, stay in this package; the
+        # stack cap's netting of the surtax points, S04, adds about $7.5B): about $157B short in FY2040 (180-210 before
+        # batch 6).
+        # P4's trims (batches 7-9, DEC-2026-12-06-02): the step 7 package at 3.80% closes every year from FY2040 (about
+        # -$155B in FY2040, its tightest year); 140-170 short before them.
+        self.assertTrue(max(at[y] for y in range(2040, 2057)) < 0)
 
     def test_duty_to_house_removed(self):
         comps = list(csv.DictReader((INPUTS / 'fiscal-components.csv').open(newline='')))

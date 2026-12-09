@@ -15,6 +15,7 @@ Three jobs:
          python3 models/tools/goal_cost.py --estimate yearly:2035:0.38  # 0.38% of GDP every year from FY2035
   3. The debt account's check (`models/data/debt-account.csv`), run by the common rebuild through test_goal_cost.py:
          python3 models/tools/goal_cost.py --check
+     with the checkpoints (`DEC-2026-12-05-14`): the chosen package's booked FY2040 and FY2050 debt (CHECKPOINTS);
      and the rules of thumb themselves, rebuilt after the common rebuild's fiscal-model step:
          python3 models/tools/goal_cost.py --rules-out build/debt-rules-of-thumb.csv
 
@@ -33,6 +34,13 @@ The debt account's rules (the design's part 2.3, with Espen's answers 1 to 3):
     until Espen has seen them: an `approval` row, which moves no figure and carries the decision ID, starts the
     count again;
   * an offset pays once: the bookings that name an offset row cannot add up to more than it saved.
+
+The checkpoints (`DEC-2026-12-05-14`; fable-2b-design.md part 2.5): P4's booked FY2040 and FY2050 debt, set when R07-R17
+stage 2 closed (batch 11), with the B3 guard's option B booked: 110.38% and 101.71% of GDP (`DEC-2026-12-08-06`; 110.04%
+and 100.79% before it). G20 B's path for Congress steers to the same line (memo G20). The line reports them beside
+FY2056. While booked debt runs 0.05 point or more above a checkpoint, a new booking row needs Espen's OK (its own
+decision ID), even if it names an offset: an offset that lands after the checkpoint year does not bring the path back
+to it. Re-estimates and offsets are reported against the checkpoints but not stopped, as the account's rules say.
 """
 import argparse
 import csv
@@ -57,6 +65,8 @@ SMALL = 0.05            # a booking under this many points of FY2056 debt needs 
 SMALL_SUM = 0.25        # ... until those without one sum past this
 TOLERANCE = 0.005       # the last row against the booked figure, points. The test is on the level, not on each
                         # PR's change, so movement with no row can never sum past this, however many PRs it takes.
+CHECKPOINTS = ((2040, 110.377), (2050, 101.710))   # % of GDP: P4 as booked at R07-R17 stage 2's close, with the B3 guard's option B (DEC-2026-12-08-06: "Reset the checkpoints to B's path"); 110.042 and 100.791 before it
+CHECKPOINT_DEC = 'DEC-2026-12-05-14'
 KINDS = ('opening', 'booking', 're-estimate', 'offset', 'approval')
 COLUMNS = ['pr', 'date', 'kind', 'decisions', 'what', 'fy2040_deficit_bn', 'fy2040_debt_pct', 'fy2056_debt_pct',
            'offset', 'espen_ok', 'note']
@@ -76,10 +86,12 @@ def read(path, rev=None):
 
 
 def booked(text):
-    """{'deficit_2040', 'deficit_pct_2040', 'debt_2040', 'debt_2056'} of the booked plan from whole-federal-budget.csv."""
+    """{'deficit_2040', 'deficit_pct_2040', 'debt_2040', 'debt_2050', 'debt_2056'} of the booked plan from
+    whole-federal-budget.csv."""
     by = {int(r['year']): r for r in csv.DictReader(io.StringIO(text)) if r['scenario'] == 'booked_plan'}
     return {'deficit_2040': float(by[2040]['deficit_bn']), 'deficit_pct_2040': float(by[2040]['deficit_pct_gdp']),
-            'debt_2040': float(by[2040]['debt_public_pct_gdp']), 'debt_2056': float(by[2056]['debt_public_pct_gdp'])}
+            'debt_2040': float(by[2040]['debt_public_pct_gdp']), 'debt_2050': float(by[2050]['debt_public_pct_gdp']),
+            'debt_2056': float(by[2056]['debt_public_pct_gdp'])}
 
 
 def f2_worst(cell):
@@ -248,6 +260,35 @@ def check_account(rows, now, decisions=None, base_rows=None):
     return errs
 
 
+def checkpoints(now):
+    """[(year, checkpoint, booked, points above it)] for the checkpoint years `now` carries."""
+    return [(y, cp, now[f'debt_{y}'], round(now[f'debt_{y}'] - cp, 3)) for y, cp in CHECKPOINTS if f'debt_{y}' in now]
+
+
+def check_checkpoints(rows, now, base_rows=None):
+    """Problems with the checkpoints; an empty list passes. While booked debt runs SMALL or more above a checkpoint,
+    every new booking row (one not on main; when main's account is not to hand, every row of the last row's PR, so a
+    booking that sits before its PR's offset row is still checked) needs Espen's OK."""
+    above = [(y, cp, v, d) for y, cp, v, d in checkpoints(now) if d >= SMALL]
+    if not above or not rows:
+        return []
+    had = {(x['pr'], x['kind']) for x in base_rows} if base_rows is not None else None
+    if had is not None:
+        new = [r for r in rows if (r['pr'], r['kind']) not in had]
+    else:
+        new = [r for r in rows if r['pr'] == rows[-1]['pr']]
+    where = '; '.join(f'FY{y} {v:.2f}%, {d:.2f} points above its checkpoint of {cp:.2f}%' for y, cp, v, d in above)
+    return [f'{r["pr"]}: a booking while booked debt runs above the checkpoints ({where}; {CHECKPOINT_DEC}) needs '
+            f'Espen\'s OK: record the decision ID in its espen_ok cell'
+            for r in new if r['kind'] == 'booking' and not r['espen_ok']]
+
+
+def checkpoints_text(now):
+    """'FY2040 110.38% (booked 110.38%), FY2050 101.71% (booked 101.71%)', or '' when `now` carries neither year."""
+    return ', '.join(f'FY{y} {cp:.2f}% (booked {v:.2f}%' + (f', {signed(d, ".2f")} points)' if abs(d) >= 0.005 else ')')
+                     for y, cp, v, d in checkpoints(now))
+
+
 def account_on_main():
     """The debt account where this branch left main (the merge base with origin/main; in CI, main itself), or None
     when that cannot be read: a clone without origin/main, or a main from before the account existed."""
@@ -326,6 +367,8 @@ def line(base, head, base_tests, head_tests, rows, base_rows, base_name):
                 parts.append('A re-estimate: it goes on the balance and needs no offset of its own.')
         if abs(d56) >= 0.0005 and not new and base_rows is not None:
             parts.append(f'**No row in the debt account yet: add one to {ACCOUNT}.**')
+    if checkpoints_text(head):
+        parts.append(f'Checkpoints ({CHECKPOINT_DEC}): {checkpoints_text(head)}.')
     s = head_tests.get('ss75')
     parts.append('75-year test: ' + ('not read.' if s is None else
                                      f'{"passes" if s >= 0 else "fails"} ({signed(s, ".2f")}% of taxable payroll).'))
@@ -434,11 +477,11 @@ def main():
     rows = account(read(ACCOUNT))
     if a.check:
         on_main = account_on_main()
-        errs = check_account(rows, now, decision_ids(), on_main)
+        errs = check_account(rows, now, decision_ids(), on_main) + check_checkpoints(rows, now, on_main)
         for e in errs:
             print('error:', e)
         print(f'Debt account: {len(rows) - 1} rows since the opening figure; {balance(rows):.2f} points of FY2056 debt '
-              f'to offset; {len(errs)} problem(s)'
+              f'to offset; checkpoints {checkpoints_text(now)}; {len(errs)} problem(s)'
               + ('' if on_main is not None else '; rows on main not compared (no account at the merge base with origin/main)'))
         return 1 if errs else 0
     base_text = read(BUDGET, a.base)

@@ -322,7 +322,8 @@ def page(rows, a2rows, sz, now, tests, a2note):
     w('')
     w(f'**The whole federal budget first.** As booked, the overall federal deficit is ${now["deficit_2040"]:,.1f}B '
       f'({now["deficit_pct_2040"]:.2f}% of GDP) in FY2040. Debt held by the public is {now["debt_2040"]:.1f}% of GDP '
-      f'in FY2040 and {now["debt_2056"]:.1f}% in FY2056, {gap:.1f} points above the goal of under {G.GOAL:.0f}%. '
+      f'in FY2040 and {now["debt_2056"]:.1f}% in FY2056, {abs(gap):.1f} points {"above" if gap >= 0 else "under"} the goal '
+      f'of under {G.GOAL:.0f}%. '
       f'Every size below is a change to those figures if the risk happens and nothing replaces what is lost.')
     w('')
     w('## How to read it')

@@ -317,6 +317,30 @@ def table(case='central'):
     return {y: cover[y] + wait[y] + returns[y] for y in YEARS}
 
 
+def care_streams(case='central'):
+    """The care visa's rise from 50,000 to 75,000 a year (DEC-2026-12-04-16) and the early-educator stream of
+    25,000 a year (DEC-2026-12-05-23; memo 9, option B), both from 2030, $ billion by FY.
+
+    The added workers arrive evenly from calendar 2030, so FY y holds (y - 2030) years of cohorts (FY2031 is 0.75
+    of a year, as care's path counts it); none leaves within the window (green cards after three years). Each
+    brings `stream_people_per_worker` people into the single plan, lawful residents above care's base, priced as
+    memo 6's coverage line is (care's path at `lawful_added_cost_factor`), less the worker's on-budget taxes. It
+    leaves out memo 3's CBO-based per-person saving for added immigrants (which would lower it); the wages are
+    care's and child care's decided cost, paid whether the workers come from here or abroad.
+    """
+    v = lambda n: val(n, case)
+    pp = per_person_on_care_path()
+    k = (v('care_visa_added_k') + v('early_educator_k')) / 1000           # million workers a year
+    out = {}
+    for y in YEARS:
+        workers = k * max(0, y - 2030)
+        part = 0.75 if y == 2031 else 1.0
+        cover = workers * v('stream_people_per_worker') * pp[y] * v('lawful_added_cost_factor')
+        tax = workers * v('stream_worker_tax_usd') / 1000 * prices(y, case) * part
+        out[y] = cover - tax
+    return out
+
+
 def care_base_correction(case='central'):
     """For care's booking (not counted here): people care's base covered who have no status under memo 6 as amended.
     Booked by dossiers/care/tools/status_rule.py, which reads this function (HLT-7's status-rule component).
@@ -404,7 +428,8 @@ def lines(case='central'):
     u, e, a = uscis(case), eoir(case), asylum_refugees(case)
     memo4 = {y: a['corps'][y] + a['refugees'][y] + a['regional'][y] + e['counsel'][y] for y in YEARS}
     return {'memo1': status_fiscal(case), 'memo2': u['memo2'], 'memo4': memo4, 'judges': e['judges_cost'],
-            'detention': detention(case), 'memo7': u['memo7'], 'memo6': table(case)}
+            'detention': detention(case), 'memo7': u['memo7'], 'memo6': table(case),
+            'streams': care_streams(case)}
 
 
 def report():

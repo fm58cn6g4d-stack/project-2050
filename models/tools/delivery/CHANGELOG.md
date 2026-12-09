@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-delivery`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.15.0 (2026-12-08)
+
+The states' payment at 90% (R07-R17 stage 2, batch 4; `DEC-2026-12-04-09`, `-12`): the model reads the budget model's re-booked rows. The spending sort labels S05 at 90% and adds S22 (the holdout states' long-term care gap, a state payment not collected, sorted as S05). No code or interface change.
+- **Results:** the economy-wide lines read the booked spending, so the push on demand is higher from FY2031, most from FY2036 when the long-term care transfer starts (central case FY2036 2.9% of potential output, was 2.8%; FY2040 2.3%, was 2.15%). The clinical price table's exposed outlays rise to $3,042B (was $3,003B). No workforce or agency-hiring figure moves. A results change, so a minor version.
+
 ## 0.14.0 (2026-12-07)
 
 The care dates Espen moved on December 4 (`DEC-2026-12-04-15`, `-16`, `-50`; R07-R17 stage 2, batch 3b): `change_events.csv` follows the care dossier's new timeline (`dossiers/care/5bcd-delivery.md`, part 3). The long-term care transfer, the states' payment, the assessors and the fiscal agents move to January 1, 2036; new users' later tiers to 2036-38 and everyone served to January 1, 2039; pre-K for every 3-year-old to 2036-37 (now its own event; the federal shares still step in 2033-34); early educators' parity to 2034-35. The workforce lines' ramps (`ramp_home_care`, `ramp_under3`, `ramp_prek`) keep the dates the findings note assessed. No code or interface change.

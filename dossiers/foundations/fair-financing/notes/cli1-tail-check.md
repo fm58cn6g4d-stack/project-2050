@@ -11,8 +11,8 @@ CLI-1 in the budget model is a baseline row (the legacy credit set, $0.90T over 
 | Baseline row (legacy credit set, its profile) | 98.2 | 101.9 | 105.7 | 84.3 | 83.9 | 83.6 | 83.3 | 82.9 | 82.6 | 82.1 | 81.7 | 80.4 | 77.5 |
 | Redesign delta (the export, to CLI-1) | −49.6 | −30.4 | −32.9 | −28.4 | −22.5 | −9.0 | −8.2 | −8.1 | −5.4 | −2.7 | 0.0 | 0.0 | 0.0 |
 | **CLI-1 on the old profile (booked before the correction)** | **48.6** | **71.5** | **72.8** | **55.8** | **61.5** | **74.7** | **75.1** | **74.8** | **77.1** | **79.4** | **81.7** | **80.4** | **77.5** |
-| Energy model, decided step-down (CLI-1A.02) | 98.0 | 81.7 | 86.8 | 62.8 | 56.4 | 47.5 | 24.7 | 11.8 | 7.5 | 3.7 | 0.0 | 0.0 | 0.0 |
-| **CLI-1 corrected** (the energy model's path at the booking's FY2030-39 level, ×0.73) | **48.6** | **71.5** | **72.8** | **45.8** | **41.1** | **34.6** | **18.0** | **8.6** | **5.5** | **2.7** | **0.0** | **0.0** | **0.0** |
+| Energy model, decided step-down (CLI-1A.02) | 97.4 | 81.6 | 86.7 | 62.8 | 56.5 | 47.6 | 24.7 | 11.8 | 7.5 | 3.7 | 0.0 | 0.0 | 0.0 |
+| **CLI-1 corrected** (the energy model's path at the booking's FY2030-39 level, ×0.73) | **48.6** | **71.5** | **72.8** | **46.1** | **41.5** | **35.0** | **18.1** | **8.7** | **5.5** | **2.7** | **0.0** | **0.0** | **0.0** |
 
 The energy model's level differs from the booking's (it counts the standby builder's credited generation and prices take-up on its own build: $1,038B over FY2030-39 against the booked $757B, `dossiers/clean-power/6-cost.md` part 5). Its path after FY2039 is scaled to the booking's level by the ten-year ratio.
 
@@ -20,13 +20,13 @@ The energy model's level differs from the booking's (it counts the standby build
 
 | | FY2040 | FY2041 | FY2042 | FY2043 | FY2045 | FY2047 | FY2050 | FY2056 | FY2040-56 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| CLI-1 saving | 10.0 | 20.4 | 40.0 | 57.1 | 71.7 | 81.7 | 80.4 | 77.5 | 1,138.4 |
-| General-fund gap, old profile (− is a margin) | −249.4 | −286.5 | −317.1 | −354.2 | −432.4 | −526.8 | −655.6 | −830.4 | |
-| General-fund gap, corrected | −259.4 | −306.9 | −357.1 | −411.2 | −504.1 | −608.5 | −736.0 | −907.9 | |
-| Debt, % of GDP, old profile | 116.7 | 116.8 | 117.0 | 117.0 | 117.1 | 116.9 | 116.7 | 117.2 | |
-| Debt, % of GDP, corrected | 116.6 | 116.8 | 116.9 | 116.8 | 116.6 | 116.3 | 115.6 | 115.6 | |
+| CLI-1 saving | 9.7 | 20.0 | 39.7 | 56.9 | 71.6 | 81.7 | 80.4 | 77.5 | 1,137.0 |
+| General-fund gap, old profile (− is a margin) | −576.6 | −626.8 | −671.3 | −722.4 | −830.7 | −957.1 | −1,138.8 | −1,441.7 | |
+| General-fund gap, corrected | −586.3 | −646.8 | −711.0 | −779.4 | −902.3 | −1,038.8 | −1,219.2 | −1,519.2 | |
+| Debt, % of GDP, old profile | 110.4 | 109.8 | 109.3 | 108.6 | 107.1 | 105.4 | 102.7 | 98.3 | |
+| Debt, % of GDP, corrected | 110.4 | 109.8 | 109.2 | 108.4 | 106.7 | 104.7 | 101.7 | 96.6 | |
 
-- The tightest year FY2040-56: FY2040 at −249.4 on the old profile; FY2040 at −259.4 corrected.
+- The tightest year FY2040-56: FY2040 at −576.6 on the old profile; FY2040 at −586.3 corrected.
 - Interest is included in the debt figures (the model's own marginal rate).
 
 ## 3. The tier-3 row
@@ -35,5 +35,5 @@ In `models/data/inputs/fiscal-after.csv`, CLI-1's baseline row after the window 
 
 | FY2040 | FY2041 | FY2042 | FY2043 | FY2044 | FY2045 | FY2046 | FY2047 | FY2048 | FY2049 | FY2050 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 74.22 | 63.57 | 43.59 | 26.22 | 16.71 | 10.88 | 5.41 | 0.00 | 0.00 | 0.00 | 0.00 |
+| 74.56 | 63.95 | 43.92 | 26.36 | 16.78 | 10.93 | 5.43 | 0.00 | 0.00 | 0.00 | 0.00 |
 

@@ -30,7 +30,7 @@
    "id": "HLT-6"
   },
   {
-   "cost_mid": 18.938,
+   "cost_mid": 18.259,
    "id": "HLT-7"
   },
   {
@@ -38,7 +38,7 @@
    "id": "HLT-8"
   },
   {
-   "cost_mid": 1.362,
+   "cost_mid": 1.304,
    "id": "HLT-9"
   },
   {
@@ -58,7 +58,7 @@
    "id": "FAM-1E"
   },
   {
-   "cost_mid": 1.255,
+   "cost_mid": 1.149,
    "id": "FAM-2"
   },
   {
@@ -90,6 +90,10 @@
    "id": "INC-5"
   },
   {
+   "cost_mid": 0.132,
+   "id": "INC-1U"
+  },
+  {
    "cost_mid": 0.33,
    "id": "EDU-1"
   },
@@ -102,7 +106,7 @@
    "id": "EDU-4"
   },
   {
-   "cost_mid": 0.32,
+   "cost_mid": 0.2,
    "id": "EDU-5"
   },
   {
@@ -110,7 +114,7 @@
    "id": "EDU-7"
   },
   {
-   "cost_mid": 0.015,
+   "cost_mid": 0,
    "id": "EDU-8"
   },
   {
@@ -162,7 +166,7 @@
    "id": "LAB-8"
   },
   {
-   "cost_mid": 0.049,
+   "cost_mid": 0.0245,
    "id": "LAB-9"
   },
   {
@@ -174,11 +178,11 @@
    "id": "COM-1"
   },
   {
-   "cost_mid": 0.179,
+   "cost_mid": 0.208,
    "id": "IMM-1"
   },
   {
-   "cost_mid": 0.02,
+   "cost_mid": 0,
    "id": "AI-1"
   },
   {
@@ -186,7 +190,7 @@
    "id": "AI-4"
   },
   {
-   "cost_mid": 0.02,
+   "cost_mid": 0,
    "id": "AI-9"
   },
   {
@@ -258,11 +262,11 @@
    "id": "NSC-1"
   },
   {
-   "cost_mid": 0.02,
+   "cost_mid": 0,
    "id": "NSC-8"
   },
   {
-   "cost_mid": 0.07,
+   "cost_mid": 0,
    "id": "NSC-10"
   },
   {
@@ -278,19 +282,19 @@
    "id": "SAF-1"
   },
   {
-   "cost_mid": 0.122,
+   "cost_mid": 0.09,
    "id": "SAF-10"
   },
   {
-   "cost_mid": 0.25674,
+   "cost_mid": 0.25752,
    "id": "MOV-29"
   },
   {
-   "cost_mid": 0.09083,
+   "cost_mid": 0.09105,
    "id": "MOV-30"
   },
   {
-   "cost_mid": 0.2492,
+   "cost_mid": 0.22494,
    "id": "MOV-31"
   },
   {
@@ -362,7 +366,7 @@
    "id": "CLI-3A"
   },
   {
-   "cost_mid": 0.003,
+   "cost_mid": 0.002,
    "id": "CLI-4R"
   },
   {
@@ -378,7 +382,7 @@
    "id": "LAB-11"
   },
   {
-   "cost_mid": 0.022,
+   "cost_mid": 0.017,
    "id": "LAB-18"
   },
   {
@@ -388,6 +392,22 @@
   {
    "cost_mid": 0.005,
    "id": "CRT-20.01"
+  },
+  {
+   "cost_mid": 0.0016,
+   "id": "LAB-7P"
+  },
+  {
+   "cost_mid": 0.0014,
+   "id": "LAB-8L"
+  },
+  {
+   "cost_mid": 0.0037,
+   "id": "CLI-14P"
+  },
+  {
+   "cost_mid": 0.0016,
+   "id": "HOU-ADM"
   },
   {
    "cost_mid": -0.017,
@@ -723,7 +743,7 @@
   },
   {
    "id": "MR2",
-   "mid": 0.0294
+   "mid": 0.0286
   },
   {
    "id": "MR3",
@@ -739,7 +759,7 @@
   },
   {
    "id": "MR6",
-   "mid": -0.1253
+   "mid": -0.1251
   },
   {
    "id": "C1P",
@@ -767,11 +787,11 @@
   },
   {
    "id": "C3A",
-   "mid": 0.163
+   "mid": 0.157
   },
   {
    "id": "CXA",
-   "mid": -0.0398
+   "mid": -0.0383
   },
   {
    "id": "HCU",
@@ -823,7 +843,7 @@
   },
   {
    "id": "LAB-18T",
-   "mid": 0.0016
+   "mid": 0.0012
   },
   {
    "id": "LAB-2P",
@@ -839,11 +859,11 @@
   }
  ],
  "summary": {
-  "dynamic_hi": 0.56,
-  "dynamic_lo": -1.3,
-  "dynamic_mid": -0.34,
-  "dynamic_optimistic": 1.0,
-  "gap_after_accepted": 3.34,
-  "gap_mid": 7.85
+  "dynamic_hi": 0.52,
+  "dynamic_lo": -1.32,
+  "dynamic_mid": -0.37,
+  "dynamic_optimistic": 0.94,
+  "gap_after_accepted": 2.34,
+  "gap_mid": 6.85
  }
 }

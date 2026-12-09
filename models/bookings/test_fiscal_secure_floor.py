@@ -95,7 +95,7 @@ class SecureFloorBooking(unittest.TestCase):
         booked = sum(sum(self.path(r)[y] for y in W) for r in ("FAM-1", "INC-1", "INC-2", "INC-2B", "INC-3", "INC-4", "INC-5"))
         self.assertAlmostEqual(booked, 1000 * sum(self.b["ledger"][k][1] for k in self.b["ledger"]), places=6)
         adoption = json.load(open(INPUTS / "recovery-adoption.json"))
-        self.assertEqual(adoption["spending"]["participation_tn"], 0.1)   # LAB-10's envelope, unchanged
+        self.assertEqual(adoption["spending"]["participation_tn"], 0.0821)   # LAB-10 at its run rate (R07-R17 stage 2 batch 7, P4 row 5); 0.1, the envelope, before
         for rid, v in self.b["fy2040"].items():
             if "/" not in rid:
                 self.assertAlmostEqual(self.path(rid)[2040], v, delta=0.05 * v, msg=rid)

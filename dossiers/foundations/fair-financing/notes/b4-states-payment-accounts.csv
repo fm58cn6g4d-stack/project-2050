@@ -1,0 +1,4 @@
+policy_id,kind,component,years,account_line,share,basis,group_id,outcome_id
+HLT-7,outlay,states-payment,FY2031-40,NEW-HHS-PLAN-STATE-PAYMENTS,1,"Booked component already placed (policy-accounts.csv: offsetting receipts on HLT-7.17's instrument); batch 4 lowers it to 90% of the states' former Medicaid spending (DEC-2026-12-04-09)",PRG-NATIONAL-HEALTH-PLAN,OUT-03
+SETTLEMENT-S05,outlay,,FY2036-40,NEW-HHS-PLAN-STATE-PAYMENTS,1,"Settlement item already placed; the states' long-term care payment at 90%, not 100% (DEC-2026-12-04-09)",PRG-NATIONAL-HEALTH-PLAN,OUT-03
+SETTLEMENT-S22,outlay,,FY2036-40,NEW-HHS-PLAN-STATE-PAYMENTS,1,"New settlement item, placed in policy-accounts.csv: the holdout states' long-term care gap (DEC-2026-12-04-12), fewer offsetting receipts on HLT-9.09's instrument, 5% of the payment at 90%",PRG-NATIONAL-HEALTH-PLAN,OUT-03

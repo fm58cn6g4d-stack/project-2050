@@ -15,7 +15,7 @@ All three rest on survey households (CPS 2026) projected forward, not tax record
 
 | Option | Decision | What it does now |
 | --- | --- | --- |
-| A | **A2** (`DEC-2026-12-01-05`) | The take-home headline is Q1-Q4 workers with the employer side and the plan's cash items: **81.6% ahead** in FY2040. The old all-workers reading (57.2%) stays as a secondary line. |
+| A | **A2** (`DEC-2026-12-01-05`) | The take-home headline is Q1-Q4 workers with the employer side and the plan's cash items: **81.7% ahead** in FY2040. The old all-workers reading (57.5%) stays as a secondary line. |
 | B | **B3, as a goal** (`-06`) | Proposed threshold: no more than 10% of working-age households without children in Q1-Q4 lose more than 2% of income by FY2035. Today 18.1% do. R12 (earlier help for childless workers) prices it; later dossiers are expected to close part of the gap. **Since December 4 the line is 3% of income** (`DEC-2026-12-04-08`: "move B3's line to 3%"): on it 9.0% lose more (9.6% before M1 A), so the 10% goal is met on the FY2030-39 average. |
 | C | **C1 with a narrow C2, booked** (`-07`) | The transition credit extends to working Medicare enrollees: $10.0B in FY2035, $21.9B in FY2040, none in FY2030. Their A2 average moves from −$278 to +$1,380. |
 | D | **D3, booked** (`-08`) | No health contribution to 200% of poverty, the full rate from 300%: $26.7B in FY2040. Of the 200-250% Medicaid/CHIP workers, 75.8% are ahead on the booked test (26.7% before). |
@@ -27,15 +27,15 @@ Two other December 1 answers are booked with these: paid leave's benefit ramp by
 
 ## What we learned
 
-1. **The plan does what D3 asks, on average and for most households.** With every booked line and the minimum wage counted, every fifth below the top comes out ahead over FY2030-39: Q1 +$15,346, Q2 +$13,219, Q3 +$10,821 and Q4 +$4,371 a household a year. In Q1-Q4, 85.9% of households come out ahead, and 5.8% lose more than 2% of their income.
+1. **The plan does what D3 asks, on average and for most households.** With every booked line and the minimum wage counted, every fifth below the top comes out ahead over FY2030-39: Q1 +$14,714, Q2 +$12,536, Q3 +$10,307 and Q4 +$4,224 a household a year (Q1 +$15,348, Q2 +$13,235, Q3 +$10,867 and Q4 +$4,470 before R07-R17 stage 2 batches 5-10: the other decided items, among them paid leave staged in 2031 and care's and housing's later launches; P4's top-end measures, the surtax from FY2037 with its third point reaching Q4's upper incomes in FY2037-39; P4's trims, fewer services and benefits and lower provider prices; and the B3 guard, INC-1's upper tier for workers without children with pay of $70-100K; Q1 +$15,346, Q2 +$13,219, Q3 +$10,821 and Q4 +$4,371 before R07-R17 stage 2 batch 4: the states keep 10% of their long-term care payment, so less state relief is returned). In Q1-Q4, 85.8% of households come out ahead, and 5.0% lose more than 2% of their income.
 
 2. **Two lenses tell different stories, and both are true.**
-   - The take-home test's old reading counts only visible health costs and the new taxes: 57.2% of all workers are ahead in FY2040.
-   - The A2 reading adds the employer side (employer premiums become pay, and the employer contribution comes out of pay) and the plan's cash items: 81.6% of Q1-Q4 workers are ahead.
+   - The take-home test's old reading counts only visible health costs and the new taxes: 57.5% of all workers are ahead in FY2040.
+   - The A2 reading adds the employer side (employer premiums become pay, and the employer contribution comes out of pay) and the plan's cash items: 81.7% of Q1-Q4 workers are ahead.
    - The household test counts every benefit as well (child care, services). On that test, most households are well ahead.
 
 3. **Working-age households without children are the group most likely to come out behind.**
-   - In Q1-Q4, 37.0% of them lose and 16.0% lose more than 2% of income; 8.8% lose more than 3%, B3's line since `DEC-2026-12-04-08` (8.9% before the child care and long-term care delays in R07-R17 stage 2 batch 3b; 9.0% before the audit's corrections in R07-R17 stage 2 batch 3; 9.6% before M1 A booked less corporate tax, `DEC-2026-12-05-15`).
+   - In Q1-Q4, 36.8% of them lose and 13.2% lose more than 2% of income; 7.0% lose more than 3%, B3's line since `DEC-2026-12-04-08` (37.9%, 16.8% and 9.1% before the B3 guard, option B, in R07-R17 stage 2 batch 10, which holds B3 to 10.5% or under in every year FY2030-39; 37.0%, 15.7% and 8.8% before batches 7-9, P4's trims; 36.9%, 15.6% and 8.7% before batch 6, the surtax from FY2037; 36.7% and 15.4% before batch 5; 8.8% before the states kept 10% of their long-term care payment in R07-R17 stage 2 batch 4; 8.9% before the child care and long-term care delays in R07-R17 stage 2 batch 3b; 9.0% before the audit's corrections in R07-R17 stage 2 batch 3; 9.6% before M1 A booked less corporate tax, `DEC-2026-12-05-15`).
    - For families with children the figures are 2.4% and 0.6%; for retirees, 2.7% and 1.1%.
    - The reason: these households pay the contributions and the VAT but get few of the benefits aimed at children, care and old age. B3's goal is set on this group.
 
@@ -49,7 +49,7 @@ Two other December 1 answers are booked with these: paid leave's benefit ramp by
 
 6. **The minimum wage helps the bottom two fifths most, and its cost falls mostly on the top.** As an estimate on imputed hours, the floor's raise is about $76B in FY2035, of which workers keep about 76% after taxes and benefit phase-outs. In D3 it adds +$419 a Q1 household and costs a Q5 household −$811 a year over FY2030-39, with prices (75%, a working assumption leaning toward prices) and profits paying the gross raise.
 
-7. **The early years are the thin ones.** Q4 was behind in FY2030 (−$570), the first year: contributions started before the benefits they pay for. With the carbon fee and paid-leave contributions from January 2031 (`DEC-2026-12-02-05`), every fifth below the top is ahead in every year FY2030-39; the thinnest is Q4 in FY2030 (+$296), +$390 before the child benefit was booked at the outside score in R07-R17 stage 2 batch 3 and +$133 before M1 A (`DEC-2026-12-05-15`); then Q4 in FY2031 (+$636) and FY2032 (+$927), when the leave fund's rule steps its rate up a year sooner.
+7. **The early years are the thin ones.** Q4 was behind in FY2030 (−$570), the first year: contributions started before the benefits they pay for. With the carbon fee and paid-leave contributions from January 2031 (`DEC-2026-12-02-05`), every fifth below the top is ahead in every year FY2030-39; the thinnest is Q4 in FY2030 (+$181), +$316 before R07-R17 stage 2 batches 7-9 (P4's trims, among them AI-4, NSC-10 and the small L1 lines held from FY2030), +$296 before R07-R17 stage 2 batch 5, +$390 before the child benefit was booked at the outside score in R07-R17 stage 2 batch 3 and +$133 before M1 A (`DEC-2026-12-05-15`); then Q4 in FY2031 (+$234; +$405 before batches 7-9; +$636 before batch 5 staged paid leave's first year) and FY2032 (+$726; +$927 before batch 5), when the leave fund's rule steps its rate up a year sooner.
 
 8. **How a figure is framed changes how it reads.** Q4's disposable cash falls, because the new health contribution is a tax while the premiums it replaces are not income. Its spendable cash, after health costs and the plan's new consumption taxes, rises, before any services are counted. A public case built on one measure will be read as the other.
 

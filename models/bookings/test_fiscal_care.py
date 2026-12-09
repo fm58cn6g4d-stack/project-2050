@@ -81,10 +81,10 @@ class CareBooking(unittest.TestCase):
 
     def test_totals_are_section_6s(self):
         t = self.b["totals"]
-        self.assertEqual(round(t["decided_window"] * 1000), 2988)   # 3,537 before batch 3b's dates
-        self.assertEqual(round(t["decided_fy2040"]), 729)
-        self.assertEqual(round(t["allin_window"] * 1000), 3108)     # 3,662 before batch 3b's dates
-        self.assertEqual(round(t["allin_fy2040"]), 750)
+        self.assertEqual(round(t["decided_window"] * 1000), 2831)   # 2,989 before R07-R17 stage 2 batches 8-9 (long-term care tiers, FAM-2 10% leaner); 2,988 before R07-R17 stage 2 batch 5 (training money from calendar 2029); 3,537 before batch 3b's dates
+        self.assertEqual(round(t["decided_fy2040"]), 686)   # 729 before R07-R17 stage 2 batches 8-9
+        self.assertEqual(round(t["allin_window"] * 1000), 2945)     # 3,109 before R07-R17 stage 2 batches 8-9; 3,108 before R07-R17 stage 2 batch 5 (training money from calendar 2029); 3,662 before batch 3b's dates
+        self.assertEqual(round(t["allin_fy2040"]), 705)   # 750 before R07-R17 stage 2 batches 8-9
         self.assertAlmostEqual(t["booked_window"], t["allin_window"], places=9)   # every line booked once
         # the fiscal model's paths: the ledger keeps $1 billion per row, so the window is within $3 billion
         win = sum(sum(self.path(r)[y] for y in W) for r in OWNERS[1:]) + sum(
