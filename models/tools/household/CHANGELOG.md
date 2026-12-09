@@ -4,7 +4,7 @@ Role: the version history of `MOD-household`, newest first, one entry per versio
 
 ## 0.18.1 (2026-12-09)
 
-Speed only (the run-all speed-up): `provisions.weighted_group_sums` takes a key's quintile, top 1% and total sums in one pass over the households instead of seven, for `micro_shares` and the CBO-convention check's `_net_q`; each sum still adds the same products in the same order, so every figure is identical to the bit. `run.py` takes about 22 seconds instead of 47, and the CBO-convention test about a third of its time.
+Speed only (the run-all speed-up): `provisions.weighted_group_sums` takes a key's quintile, top 1% and total sums in one pass over the households instead of seven, for `micro_shares` and the CBO-convention check's `_net_q`; each sum still adds the same products in the same order, so every figure is identical to the bit. Back to back on a quiet machine, `run.py` takes 23 seconds instead of 31 and the test suite 34 instead of 49.
 - **Results:** no figure moved; only the code hashes in the results header changed (a patch version).
 
 ## 0.18.0 (2026-12-08)
