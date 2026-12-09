@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-household`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.18.1 (2026-12-09)
+
+Speed only (the run-all speed-up): `provisions.weighted_group_sums` takes a key's quintile, top 1% and total sums in one pass over the households instead of seven, for `micro_shares` and the CBO-convention check's `_net_q`; each sum still adds the same products in the same order, so every figure is identical to the bit. `run.py` takes about 22 seconds instead of 47, and the CBO-convention test about a third of its time.
+- **Results:** no figure moved; only the code hashes in the results header changed (a patch version).
+
 ## 0.18.0 (2026-12-08)
 
 The B3 guard (R07-R17 stage 2, batch 10; `DEC-2026-12-06-13`, shaped and sized by `DEC-2026-12-08-05`, option B): INC-1's upper tier as a new rule, `rules.inc1_upper_tier`, with its parameters in `rules.INC1_UPPER`. A refundable credit for working-age units (no head or spouse 65 or older) with no qualifying child, from tax year 2034: 5.09% of each worker's pay between $70,000 and $100,000 (at most about $1,527 a worker), phased out over $100,000-130,000 of AGI ($200,000-260,000 joint), in 2026 dollars indexed as the earned income credit's amounts are. A separate tier beside INC-1.01's phase-in. Sized so that B3 reads 10.5% or under in every year FY2030-39 (`DEC-2026-12-08-02`; memo `R07-R17-stage2-b10-b3-guard`). New key `inc1_upper` (`keys.csv`, measured on the rule) and D3 row INC1U (from FY2034); `models/bookings/b3_guard_booking.py` derives the row and the budget line INC-1U from the rule. A new rule, key and row, so a minor version. (Its first commit booked the tier at a rate of 0, `-06-13`'s shape; no figure moved then.)

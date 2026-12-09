@@ -113,9 +113,28 @@ def household_base(B, base):
         for u in B["units"]:
             vals[u["hh"]] += fn(u, B["law"])
     else:
+        fields = base.split("+")
         for k, h in hh.items():
-            vals[k] = sum(h[f] for f in base.split("+"))
+            vals[k] = sum(h[f] for f in fields)
     return vals
+
+
+def weighted_group_sums(H, vals, group, top, n=5, grouped_total=False):
+    """Weighted sums of `vals` (by household id) over H: the total (over every household, or with grouped_total
+    only those in a group, h[group] truthy), each group 1..n (h[group] == g) and the top 1% (h[top] true).
+    One pass over H, but each sum adds the same products in the same order as a separate filtered `sum()` would,
+    so the results are identical to the bit (a performance helper; it changes no figure)."""
+    total, by_group, top1 = [], [[] for _ in range(n + 1)], []
+    for h in H:
+        x = h["weight"] * vals[h["hh"]]
+        g = h[group]
+        if g or not grouped_total:
+            total.append(x)
+        if 1 <= g <= n:
+            by_group[g].append(x)
+        if h[top]:
+            top1.append(x)
+    return sum(total), [sum(by_group[g]) for g in range(1, n + 1)], sum(top1)
 
 
 def micro_shares(B, base):
@@ -124,9 +143,9 @@ def micro_shares(B, base):
     if "g5" not in H[0]:
         assign(H, "size_adjusted")
     vals = household_base(B, base)
-    tot = sum(h["weight"] * vals[h["hh"]] for h in H)
-    sh = [100 * sum(h["weight"] * vals[h["hh"]] for h in H if h["g5"] == g) / tot for g in range(1, 6)]
-    t1 = 100 * sum(h["weight"] * vals[h["hh"]] for h in H if h["top1"]) / tot
+    tot, by_group, top = weighted_group_sums(H, vals, "g5", "top1")
+    sh = [100 * v / tot for v in by_group]
+    t1 = 100 * top / tot
     return sh, t1
 
 

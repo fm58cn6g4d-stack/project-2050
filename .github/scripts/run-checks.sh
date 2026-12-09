@@ -3,18 +3,25 @@
 # that run-all.sh does not already include. Standard-library Python 3.10+ and Node.js only.
 # Usage (from the repo root): bash .github/scripts/run-checks.sh          # full: rebuild, drift check, every test
 #                             bash .github/scripts/run-checks.sh --fast   # quick checks only, under a minute
+# The full run passes --no-cache and --jobs N to models/tools/run-all.sh (see its header): its steps and the focused
+# tests below share one pool of parallel steps, and outside CI a step whose inputs did not change since its last run
+# comes from the cache (.run-all-cache/). CI never uses the cache. --no-cache runs everything.
 # --fast first asks .github/scripts/check_path.py whether the change (against origin/main locally, against main
 # in CI) may take the fast path, and stops when it may not: a change to model code or data, a generated output,
 # .github/ or a document the full checks read needs the full run.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$ROOT"
 LOG="${RUNNER_TEMP:-/tmp}/run-all.log"
-FAST=0
-for a in "$@"; do
-  case "$a" in
+FAST=0; ALL=()
+while [[ $# -gt 0 ]]; do
+  case "$1" in
     --fast) FAST=1 ;;
-    *) echo "usage: bash .github/scripts/run-checks.sh [--fast]" >&2; exit 2 ;;
+    --no-cache) ALL+=(--no-cache) ;;
+    --jobs) ALL+=(--jobs "$2"); shift ;;
+    --jobs=*) ALL+=(--jobs "${1#--jobs=}") ;;
+    *) echo "usage: bash .github/scripts/run-checks.sh [--fast | --no-cache] [--jobs N]" >&2; exit 2 ;;
   esac
+  shift
 done
 
 # The toolkit's frame (stage H step H2a, wired in by H2b): the card, parameter, results-header, run-log and
@@ -92,8 +99,39 @@ if [[ $FAST == 1 ]]; then
   exit 0
 fi
 
-echo "::group::common rebuild (models/tools/run-all.sh, dry run)"
-bash models/tools/run-all.sh | tee "$LOG"
+# The focused tests run-all.sh does not include, as extra steps in its pool (models/tools/run-all.sh, STEP_LIST's
+# format): each runs from the repository root, after the run-all steps whose files in build/ it reads.
+FOCUSED="${RUNNER_TEMP:-/tmp}/run-checks-focused-$$.steps"
+cat > "$FOCUSED" <<'STEPS'
+@ focused-tests-header
+echo "== focused tests not run by run-all.sh"
+@ focused-fy2029-cash ~5
+cd "$ROOT"; python3 -W ignore::ResourceWarning models/bookings/test_fy2029_cash.py
+@ focused-family-financing after ledger fiscal-model ~1
+cd "$ROOT"; python3 -W ignore::ResourceWarning models/tools/test_family_financing.py
+@ focused-health-decision-analysis ~1
+cd "$ROOT"; python3 -W ignore::ResourceWarning models/tools/health/test_decision_analysis.py
+@ focused-strategic-analysis after ledger fiscal-model ~1
+cd "$ROOT"; python3 -W ignore::ResourceWarning models/tools/strategic-review/test_analysis.py
+@ focused-strategic-redesign after ledger fiscal-model carbon ~2
+cd "$ROOT"; python3 -W ignore::ResourceWarning models/tools/strategic-review/test_redesign.py
+@ focused-child-poverty ~1
+cd "$ROOT"; python3 models/tools/child-poverty/run_validation.py --out "${RUNNER_TEMP:-/tmp}/child-poverty-validation"
+@ focused-climate-portfolio after carbon ~70
+cd "$ROOT"; python3 models/tools/climate-portfolio/test_packages.py
+@ focused-immigration-dossier ~1
+cd "$ROOT"; python3 dossiers/immigration/tools/test_immigration_model.py
+@ focused-decisions-cited ~1
+cd "$ROOT"; python3 -W ignore::ResourceWarning models/bookings/test_decisions_cited.py   # split from test_settlement_booking.py
+@ focused-agent-gate ~7
+cd "$ROOT"; python3 .github/scripts/test_agent_gate.py
+@ focused-check-path ~3
+cd "$ROOT"; python3 .github/scripts/test_check_path.py
+STEPS
+
+echo "::group::common rebuild (models/tools/run-all.sh, dry run) and the focused tests"
+trap 'rm -f "$FOCUSED"' EXIT
+RUN_ALL_EXTRA_STEPS="$FOCUSED" bash models/tools/run-all.sh ${ALL[@]+"${ALL[@]}"} | tee "$LOG"
 echo "::endgroup::"
 
 # run-all.sh compares every generated file with the committed copy. Any CHANGED or NEW line means the
@@ -103,20 +141,6 @@ if grep -E '^  (CHANGED|NEW) ' "$LOG"; then
   exit 1
 fi
 echo "Drift check: every generated file matches its inputs."
-
-echo "::group::focused tests not run by run-all.sh"
-python3 -W ignore::ResourceWarning models/bookings/test_fy2029_cash.py
-python3 -W ignore::ResourceWarning models/tools/test_family_financing.py
-python3 -W ignore::ResourceWarning models/tools/health/test_decision_analysis.py
-python3 -W ignore::ResourceWarning models/tools/strategic-review/test_analysis.py
-python3 -W ignore::ResourceWarning models/tools/strategic-review/test_redesign.py
-python3 models/tools/child-poverty/run_validation.py --out "${RUNNER_TEMP:-/tmp}/child-poverty-validation"
-python3 models/tools/climate-portfolio/test_packages.py
-python3 dossiers/immigration/tools/test_immigration_model.py
-python3 -W ignore::ResourceWarning models/bookings/test_decisions_cited.py   # split from test_settlement_booking.py
-python3 .github/scripts/test_agent_gate.py
-python3 .github/scripts/test_check_path.py
-echo "::endgroup::"
 
 toolkit_checks
 # Not run: models/tools/public-product/test_build.py stops by design when a pinned source changes

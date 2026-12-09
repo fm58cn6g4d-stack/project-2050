@@ -89,10 +89,9 @@ def _net_q(B, pkg, opts, scen, KL, specs, bases):
     hs = B["households"]
     K = dict(KL)
     for k, vals in bases.items():
-        tot = sum(h["weight"] * vals[h["hh"]] for h in hs if h["cg"])
-        sh = [100 * sum(h["weight"] * vals[h["hh"]] for h in hs if h["cg"] == q) / tot for q in range(1, 6)]
-        t1 = KL[k][1] if specs[k].get("top1") == "legacy" else \
-            100 * sum(h["weight"] * vals[h["hh"]] for h in hs if h["ct1"]) / tot
+        tot, by_group, top = P.weighted_group_sums(hs, vals, "cg", "ct1", grouped_total=True)
+        sh = [100 * v / tot for v in by_group]
+        t1 = KL[k][1] if specs[k].get("top1") == "legacy" else 100 * top / tot
         K[k] = (sh, t1)
     o, drop = scen
     _, lines = P.run(pkg, opts, o, drop, K)
