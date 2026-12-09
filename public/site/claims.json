@@ -2406,7 +2406,7 @@
     "54,000",
     "2029"
    ],
-   "statement": "Agency rebuild: about 54,000 added staff across the six largest agencies, in the first (2029) reconciliation act (R1)",
+   "statement": "Agency rebuild: about 54,000 added staff across the six agencies sized, in the first (2029) reconciliation act (R1)",
    "sources": [
     {
      "path": "dossiers/foundations/democratic-renewal/3-design.md",
@@ -2635,7 +2635,7 @@
     "$100K",
     "$200K"
    ],
-   "statement": "G24 B (DEC-2026-11-25-14): G19 B's deduction limits and AGI surtax (2 points above $100K/$200K) stay, then a rebated VAT; the sources' re-scores are the agent's rough arithmetic, not CBO's or JCT's",
+   "statement": "G24 B (DEC-2026-11-25-14): G19 B's deduction limits and AGI surtax (2 points above $100K/$200K) stay, then a rebated VAT; the sources' re-scores are the agent's rough arithmetic, not CBO's or JCT's. P4 later moved the surtax to FY2037 with a third point (DEC-2026-12-06-01), which sections 1-8 do not yet record, so the page gives no rate",
    "sources": [
     {
      "path": "dossiers/foundations/fair-financing/7-batch3-revision.md",
@@ -3707,7 +3707,8 @@
     "2056",
     "$3,054",
     "3%",
-    "10%"
+    "10%",
+    "10.5%"
    ],
    "statement": "DEC-2026-12-08-05 and DEC-2026-12-09-01: the EITC upper tier (the B3 guard, option B), 5.09% of pay between $70K and $100K, at most $1,527 per worker, holds B3 at 10.5% at most in any year; it adds 1.29 points of FY2056 debt as booked in #658, and without it FY2056 debt would be 95.34% (stage 2 close memo)",
    "sources": [

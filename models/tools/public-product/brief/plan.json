@@ -282,7 +282,7 @@
         "title": "The debt aim is missed by about {o:aim-miss} points",
         "text": [
           "The plan's goal is debt under {o:goal-100} of the economy by 2056, and on our estimates it meets that goal with about {o:goal-room} points to spare. It also aims for under {o:aim-95}, to leave room for things going wrong. As booked it lands at {o:debt-2056}: about {o:aim-miss} points above that aim.",
-          "Most of the miss is one choice made with its cost in view: a tax credit for working adults without children who earn between $70K and $100K, worth up to $1,527 a year (up to $3,054 for a couple who both work), so that the share of those households losing more than 3% of their income stays at about 10% or under in every year. It adds about 1.3 points to the debt in 2056; without it, debt would be about 95.3%.{c:b3-guard} The project accepted the package short of its aim for now. The aim stands.{c:aim-for-now}"
+          "Most of the miss is one choice made with its cost in view: a tax credit for working adults without children who earn between $70K and $100K, worth up to $1,527 a year (up to $3,054 for a couple who both work), so that the share of those households losing more than 3% of their income stays at 10.5% or under in every year. It adds about 1.3 points to the debt in 2056; without it, debt would be about 95.3%.{c:b3-guard} The project accepted the package short of its aim for now. The aim stands.{c:aim-for-now}"
         ]
       },
       {
@@ -416,7 +416,8 @@
         "2056",
         "$3,054",
         "3%",
-        "10%"
+        "10%",
+        "10.5%"
       ],
       "rounded": [
         {
