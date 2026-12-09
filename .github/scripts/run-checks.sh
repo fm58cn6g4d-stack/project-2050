@@ -127,6 +127,8 @@ cd "$ROOT"; python3 -W ignore::ResourceWarning models/bookings/test_decisions_ci
 cd "$ROOT"; python3 .github/scripts/test_agent_gate.py
 @ focused-check-path ~3
 cd "$ROOT"; python3 .github/scripts/test_check_path.py
+@ focused-run-steps ~2
+cd "$ROOT"; python3 -W ignore::ResourceWarning models/tools/test_run_steps.py 2>&1 | tail -1
 STEPS
 
 echo "::group::common rebuild (models/tools/run-all.sh, dry run) and the focused tests"

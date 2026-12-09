@@ -30,7 +30,7 @@ import time
 TRACE_SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "step_trace")
 VOLATILE_ENV = {"_", "PWD", "OLDPWD", "SHLVL", "RUN_ALL_TRACE", "PYTHONPATH", "TERM", "COLUMNS", "LINES", "TMUX",
                 "TMUX_PANE", "PROF_LOG", "SSH_CLIENT", "SSH_CONNECTION", "SSH_TTY", "WINDOWID", "STY",
-                "RUN_ALL_JOBS"}
+                "RUN_ALL_JOBS", "RUN_ALL_EXTRA_STEPS"}
 SKIP_PREFIXES = tuple(p.rstrip("/") + "/" for p in {sysconfig.get_paths()["stdlib"], sysconfig.get_paths()["platstdlib"],
                                                     "/dev", "/proc", "/sys"})
 KEEP = 3              # records kept per step
