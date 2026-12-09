@@ -43,7 +43,7 @@ import build_ledger as BL     # noqa: E402
 
 TEMPLATE = os.path.join(HERE, "scenario-template.html")
 OUT = os.path.join(HERE, "scenario-app.html")
-APP_VERSION = "0.4.3"   # v4 step 4: the budget by category; step 3: fund-paid lines counted with the fund's rule; step 2: the trust funds (Social Security's reserves and 75-year balance), the payroll and excise offset, interest per edit
+APP_VERSION = "0.5.0"   # v5: every plan line named, the page reordered, charts that fit the screen and zoom; v4 step 4: the budget by category; step 3: fund-paid lines counted with the fund's rule; step 2: the trust funds (Social Security's reserves and 75-year balance), the payroll and excise offset, interest per edit
 YB = list(range(2029, 2057))          # the whole-budget years the page shows
 EDIT = list(range(2029, 2037))        # years an edit sets by account; after FY2036 it holds its FY2036 share of GDP
 HIST_SHOWN = 2015                     # the page's charts start here (FY2015-2024 gives the pre-2025 reference)
@@ -407,9 +407,11 @@ PROVISIONS_CSV = os.path.join(ROOT, "models", "data", "budget", "provisions.csv"
 
 
 def provision_titles():
-    """{policy id: its title} from the model's provisions (Fable review small fix 2: a plain name beside every ID)."""
+    """{policy id: its title} from the model's provisions (Fable review small fix 2: a plain name beside every ID).
+    Every table, not only the bills: the base revenue rows, options and revenue options (G1, HEC, C38 ...) were shown
+    as bare codes until version 5 (diagnosis N1)."""
     with open(PROVISIONS_CSV, newline="", encoding="utf-8") as f:
-        return {r["id"]: r["label"] for r in csv.DictReader(f) if r["table"] == "bill"}
+        return {r["id"]: r["label"] for r in csv.DictReader(f) if r["label"].strip()}
 
 
 def plain_name(pid, label, titles):

@@ -1,6 +1,6 @@
 # The scenario app: what to improve next (version 4 diagnosis)
 
-Role: a ranked list of what makes the scenario app confusing, slow or misleading for Espen, and where it departs from how the real federal budget works, with what to change and why. It is the work list for version 4 (Espen's direction of December 9, whose decision entry is in #671). Status: **diagnosis, December 9, 2026**, on main at `86503d5` (app version 3, after #670). It books nothing and changes no code, input or figure. Earlier notes: [`scenario-app-v1.md`](scenario-app-v1.md), [`scenario-app-v2.md`](scenario-app-v2.md), [`scenario-app-v3.md`](scenario-app-v3.md); Fable's review: [`../../notes/fable-scenario-app-review.md`](../../notes/fable-scenario-app-review.md).
+Role: a ranked list of what makes the scenario app confusing, slow or misleading for Espen, and where it departs from how the real federal budget works, with what to change and why. It is the work list for versions 4 and 5 (Espen's direction of December 9, whose decision entry is in #671; `DEC-2026-12-09-07`). Status: **diagnosis, December 9, 2026**, on main at `86503d5` (app version 3, after #670); **round 2 re-run the same evening on main at `a375421` (app version 0.4.3, after #672-#675)**, in its own section at the end. It books nothing and changes no code, input or figure. Earlier notes: [`scenario-app-v1.md`](scenario-app-v1.md), [`scenario-app-v2.md`](scenario-app-v2.md), [`scenario-app-v3.md`](scenario-app-v3.md); Fable's review: [`../../notes/fable-scenario-app-review.md`](../../notes/fable-scenario-app-review.md).
 
 Espen, December 9: "Make the scenario app more intuitive and user friendly while continuing to improve fidelity to real U.S. financial and federal budget systems."
 
@@ -69,3 +69,33 @@ Espen, December 9: "Make the scenario app more intuitive and user friendly while
 4. **Fourth PR: F3, the budget by category,** then U10, U11 and F5 as there is room.
 
 Each PR keeps the booked plan exactly: with no edits the page shows FY2056 debt 96.64%, FY2040 110.38% and FY2050 101.71% (tested). Nothing here is booked, and none of it changes an adopted input.
+
+## Round 2: version 5 (December 9, evening)
+
+Re-run on main at `a375421` (app version 0.4.3, after #672-#675), the same way: Chromium at 1280 pixels and on an iPhone 13 (390 pixels), from the file wrapped in the page skeleton the artifact host adds (without its viewport line a phone lays the page out 980 pixels wide, which hid most of what follows from round 1).
+
+**What round 1 fixed holds.** No console errors; nothing scrolls sideways; every edit redraws well within a second; with no edits the page is the booked plan (96.64%, 110.38%, 101.71%; Social Security +0.24% of payroll). The four round 1 tasks now take one click each from "Start here" on a desktop: the corporate rate 3 points (−3.3 points of FY2056 debt: −2.0 the change itself, −1.3 interest), defense 5% (−3.8: −2.3 and −1.5), current law (one switch), saving and reopening.
+
+**New tasks tried:** "what is the plan's biggest tax, and what if it raised 10% less?" (the plan's taxes); "do it all on my phone" (a Start here question, apply, find the change, save); "compare two saved scenarios".
+
+### What round 2 found
+
+| # | Problem | Change | Impact | Effort |
+| --- | --- | --- | --- | --- |
+| N1 | **40 of the plan's 70 tax lines show only a code.** The largest is "HEC" ($1.95T in FY2040), then "HX", "HCU", "HEX", "HCW"; "G1" is the corporate rate. The builder took names only from the bills' rows of `provisions.csv`, not its base revenue rows and options. | Names from every row of `provisions.csv` ("Employer health contribution: 19.3% of pay…", "G1: Corporate rate 21% to 28%"), the code as a small tag. | High | Low |
+| N2 | **On a phone a Start here question lands on the list, not the change.** The list sits above the detail, so the filled-in form was about 800 pixels below the screen; picking a line in the list changed nothing the reader could see. | On a narrow screen, go to the filled-in form (a question) or the line's detail (a pick). | High | Low |
+| N3 | **The debt chart can't be read on a phone.** Drawn 720 units wide and shrunk to fit, it was 118 pixels tall with text about 5 pixels high; the whole-budget table had eight year columns. On a desktop the chart was 444 pixels tall and, scaled to current law's 180%, drew a 3-point scenario as a hair (U10). | Draw each chart at the width it is shown at (text stays 11 pixels; shorter on a phone); "Zoom to the plan" (on by default) bounds it by the booked plan, the scenarios and the goal lines, naming current law's FY2056 level where it leaves the chart; three year columns on a phone. | High | Low |
+| N4 | **The result strip takes an eighth of a phone screen** (105 pixels, four lines). | On a phone: FY2056 debt, the booked plan and the last change only. | Medium | Low |
+| N5 | **Stale words.** The glossary still says a fund-paid line is "not counted" (true before #674); the notes point to a "Full recompute" button that now sits in a fold. | The glossary says what the page does now and adds "fund-paid line", "trust funds" and "interest that follows"; the notes name the fold. | Medium | Low |
+| N6 | **Small layout faults**: a saved scenario's name runs into its summary ("Corp+defenseDebt FY2056 89.6%"); the description box spills past its panel; the change list squeezes its text beside the figure on a phone; five cards stack one per screen. | Spacing, box sizing, one column for the change list and two for the cards on a phone. | Low | Low |
+| N7 | **After "Apply" nothing near the form says what happened**; only the strip changes. | A line under the form: "Applied. FY2056 debt 96.6% → 93.4% (−3.3 points). It is listed under 'Your changes'…". | Medium | Low |
+| U11 | (from round 1) **Saving sits below packages and what-ifs.** | Order: result, editor, your changes (save and compare), then packages and what-ifs; the change list before the save box. | Medium | Low |
+| F7 | (from round 1) **Budget authority is shown for single accounts only.** Agency budgets are set in budget authority; 459 of the 908 group members carry it in the ledger. | A group's budget authority beside its outlays, from its discretionary accounts, labeled where some members have none. | Low-medium | Low |
+| F5 | (from round 1) **How people and the economy respond is not shown.** A tax edit is static, and a scenario's debt is not fed back into interest rates or growth. The repository already holds the sources: the pre-registered dynamic layer (`models/bookings/fiscal_dynamic_params.json`, `dynamic-preregistration.md`: 1-3 basis points on interest rates and 0.01-0.035% of GDP per point of debt), labor-supply elasticities (CBO working paper 2012-12, SRC-6169) and the elasticity of taxable income (Gruber and Saez, EV-CAR-720). | A labeled range beside the static result, never added to the totals: the economy's feedback on the scenario's own debt change (the registered coefficients), and for a tax edit, people's response by tax kind. | Medium | Medium |
+
+### The order of work (round 2)
+
+1. **Version 5.0 (this note's PR): N1-N7 and U10, U11.** No figure moves.
+2. **Then F7** (budget authority for groups) **and F5** (labeled response ranges), each in its own PR, as context allows.
+
+Each PR keeps the booked plan exactly (tested) and books nothing.
