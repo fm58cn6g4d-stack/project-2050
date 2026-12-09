@@ -2782,7 +2782,7 @@
   {
    "id": "state-of-plan",
    "title": "The state of the plan",
-   "text": "The plain brief on where the plan stands: what it promises, what households gain and pay, the whole budget, and what is still open, with the debt aim it does not yet meet.",
+   "text": "The plain brief on where the plan stands: what it promises, what households gain and pay, the whole budget, and what is still being worked out.",
    "waits_on": "The plain public \"state of the plan\" brief (DEC-2026-12-04-27, item 24), built by brief/build_brief.py",
    "link": "plan.html",
    "link_text": "Read the state of the plan",

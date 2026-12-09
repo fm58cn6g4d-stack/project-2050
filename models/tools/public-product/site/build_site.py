@@ -319,7 +319,7 @@ def day_page(content, outs, cites):
         f'<div class="days">{"".join(articles)}</div>'
         f'<section class="scenes" aria-labelledby="scenes-h"><div class="wrap">{money_anchor}<h2 id="scenes-h">The laws behind the day</h2>'
         '<p>Each scene opens to what changed, when it begins, what it costs, where it falls short, and the hard questions. '
-        'The money comes last: what it all costs and who pays.</p>'
+        'The money comes last: what it all buys and how it is paid for.</p>'
         f'{"".join(scene_html)}</div></section>'
         f'<section class="movement"><div class="wrap"><h2>How it happens</h2><ul>{movement}</ul>'
         + (f'<h2>Still to come</h2><ul class="later">{later_html}</ul>' if later_html else '')

@@ -158,9 +158,26 @@ class HonestBox(unittest.TestCase):
     def test_the_aim_and_its_miss_are_on_the_page(self):
         aim = self.outs['debt-2056']['value'] - 95
         self.assertIn(f'<span class="fig">{aim:.1f}</span>', self.plan)
-        self.assertIn('What is not settled yet', self.plan)
+        self.assertIn('still being worked out', self.plan)
         self.assertIn('id="open-ltc"', self.plan)
         self.assertIn('id="open-levels"', self.plan)
+
+    def test_the_lead_leads_with_aims_and_holds(self):
+        # Espen, December 9, lead session: the public pages lead with aims and outcomes, not benchmark jargon.
+        top = ' '.join(self.content['lead'] + self.content['glance']['tiles'])
+        for word in ('A2', 'B3', 'F2', 'aim-95', 'aim-miss', 'goal test', '95%'):
+            self.assertNotIn(word, top)
+        self.assertIn('rein in long-term debt and deficits', top)
+        # "rein in long-term debt and deficits": debt falls from 2040 to 2056 and the deficit shrinks from 2030 (FY2029 is not fully priced).
+        self.assertLess(self.outs['debt-2056']['value'], self.outs['debt-2040']['value'])
+        self.assertLess(self.outs['deficit-2056']['value'], self.outs['deficit-2030']['value'])
+        self.assertLess(self.outs['debt-2056']['value'], self.outs['debt-2056-law']['value'])
+        # "still borrows every year": never claim a balanced budget; checked in every year of the booked path.
+        rows = [r for r in csv.DictReader((brief.ROOT / 'models/data/whole-federal-budget.csv').read_text().splitlines())
+                if r['scenario'] == 'booked_plan' and 2029 <= int(r['year']) <= 2056]
+        self.assertTrue(rows)
+        for r in rows:
+            self.assertGreater(float(r['deficit_pct_gdp']), 0, r['year'])
 
     def test_every_figure_is_in_the_register(self):
         import json

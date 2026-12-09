@@ -75,7 +75,7 @@ BANNED = ('official score', 'scored by', 'pays for itself', 'paid for itself', '
           'no new taxes', 'every person in the country is covered', 'meets the 2035 goal', 'a right from 2037',
           'duty to house', 'zero uninsured', 'families come out ahead')
 NEGATIONS = ('not ', 'no ', 'never ', "don't say ", "we don't say ", 'not an ', 'is not ')
-SECTIONS = (('what_changed', 'What changed'), ('begins', 'When it begins'), ('cost', 'What it costs'),
+SECTIONS = (('lead', 'In short'), ('what_changed', 'What changed'), ('begins', 'When it begins'), ('cost', 'What it costs'),
             ('limits', 'The honest limit'))
 esc = html.escape
 
