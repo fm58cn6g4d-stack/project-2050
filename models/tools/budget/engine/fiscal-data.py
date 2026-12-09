@@ -24,8 +24,20 @@ out_medicare_net is the rest of CBO's net "major health care" line.
 
 Post-February adjustments (the "adjusted" baseline the model uses by default) are in
 ADJUSTMENTS below, each with a basis. The unadjusted CBO baseline stays in the file.
+
+The account ledger as the base layer (R24.5, option B of the unification note,
+DEC-2026-12-01-22): for FY2010-2036 the seven outlay categories are computed from the account
+ledger (models/data/budget/accounts/ledger.csv: OMB's accounts FY2010-2025, CBO's accounts
+FY2026-2036, and the named bridges, each line's mod_category saying where it adds), not read
+from CBO's category files. build() is the category-file build; from_ledger() replaces the
+outlay categories with the ledger's sums and is the zero-difference gate: it stops the build if
+any category in any year differs from the category-file value by more than half the written
+precision ($0.5 million), so the switch can never move a baseline figure. Receipts stay at
+CBO's five categories; FY1962-2009 and FY2037-2056 are unchanged (the ledger covers FY2010-2036).
+--no-ledger writes the category-file build alone (the gate's reference).
 """
 import csv, os, sys, urllib.request, collections, argparse
+from decimal import Decimal
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GH = "https://raw.githubusercontent.com/US-CBO/cbo-data/main/data/"
@@ -199,6 +211,55 @@ def build(cache):
     return rows
 
 
+LEDGER_YEARS = (2010, 2036)
+LEDGER_DEFAULT = os.path.join(HERE, "..", "..", "..", "data", "budget", "accounts", "ledger.csv")
+GATE_TOL = 0.0005   # billions: half the written precision of fiscal-baseline.csv
+
+
+def ledger_categories(path):
+    """{(category, year): billions}: every outlay line of the account ledger (accounts and bridges) summed by
+    its mod_category, FY2010-2036. The ledger's values are millions to the $1,000; they are summed exactly."""
+    s = collections.defaultdict(Decimal)
+    with open(path, newline="") as f:
+        for r in csv.DictReader(f):
+            if r["kind"] != "outlay":
+                continue
+            if r["mod_category"] not in CATS_OUT:
+                raise SystemExit("ledger line %s has outlay category %r, not one of the baseline's" % (r["line_id"], r["mod_category"]))
+            for y in range(LEDGER_YEARS[0], LEDGER_YEARS[1] + 1):
+                v = r.get("FY%d" % y, "")
+                if v != "":
+                    s[(r["mod_category"], y)] += Decimal(v)
+    return {k: float(v / 1000) for k, v in s.items()}
+
+
+def from_ledger(rows, path):
+    """The outlay categories FY2010-2036 from the account ledger, with the zero-difference gate against the
+    category-file build `rows` (changed in place and returned). Totals and deficits follow. implied_rate stays
+    build()'s: a descriptor of CBO's rates on the debt as CBO's files state it (FY2026 and FY2027 on February's
+    values), whose net interest the gate holds equal to the ledger's."""
+    led = ledger_categories(path)
+    bad = []
+    for y in range(LEDGER_YEARS[0], LEDGER_YEARS[1] + 1):
+        r = rows[y]
+        for c in CATS_OUT:
+            if (c, y) not in led:
+                bad.append("FY%d %s: no ledger lines" % (y, c))
+                continue
+            if abs(led[(c, y)] - r[c]) > GATE_TOL:
+                bad.append("FY%d %s: ledger %.6f, CBO's categories %.6f" % (y, c, led[(c, y)], r[c]))
+            r[c] = led[(c, y)]
+        r["out_total"] = sum(r[c] for c in CATS_OUT)
+        r["out_primary"] = r["out_total"] - r["out_net_interest"]
+        r["deficit"] = r["out_total"] - r["rev_total"]
+        r["primary_deficit"] = r["out_primary"] - r["rev_total"]
+    if bad:
+        raise SystemExit("zero-difference gate (R24.5): the account ledger no longer adds to the baseline's categories "
+                         "(rebuild it with models/tools/budget/accounts/build_ledger.py, or explain the change):\n  "
+                         + "\n  ".join(bad[:20]) + ("\n  ... %d more" % (len(bad) - 20) if len(bad) > 20 else ""))
+    return rows
+
+
 def write(rows, out):
     cols = ["year", "source", "gdp"] + CATS_REV + ["rev_total"] + CATS_OUT + [
         "out_primary", "out_total", "deficit", "primary_deficit", "debt_public", "implied_rate",
@@ -218,6 +279,13 @@ if __name__ == "__main__":
     ap.add_argument("--cache", default=os.path.join(HERE, "..", "..", "..", "data", "cbo"))
     ap.add_argument("--out", default=os.path.join(HERE, "..", "..", "..", "data", "fiscal-baseline.csv"))
     ap.add_argument("--fetch", action="store_true")
+    ap.add_argument("--ledger", default=LEDGER_DEFAULT, help="the account ledger the FY2010-2036 outlay categories come from")
+    ap.add_argument("--no-ledger", action="store_true", help="CBO's category files alone (the zero-difference gate's reference)")
     a = ap.parse_args()
     if a.fetch: fetch(a.cache)
-    write(build(a.cache), a.out)
+    rows = build(a.cache)
+    if not a.no_ledger:
+        if not os.path.exists(a.ledger):
+            raise SystemExit("fiscal-data.py: no account ledger at %s (pass --ledger, or --no-ledger for CBO's categories alone)" % a.ledger)
+        rows = from_ledger(rows, a.ledger)
+    write(rows, a.out)

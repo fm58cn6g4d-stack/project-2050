@@ -2,6 +2,13 @@
 
 Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"), newest first. Status: current.
 
+## 0.27.0 (2026-12-09)
+
+The account ledger as the baseline's base layer (R24.5; option B of `dossiers/foundations/fair-financing/notes/budget-model-unification.md`, `DEC-2026-12-01-22`).
+- **Code:** `engine/fiscal-data.py` computes the baseline's seven outlay categories for FY2010-2036 from the account ledger (`models/data/budget/accounts/ledger.csv`: accounts plus named bridges, summed by `mod_category`) instead of CBO's category files (`ledger_categories()`, `from_ledger()`; `--ledger`, and `--no-ledger` for the category files alone). Its zero-difference gate stops the build when any category in any year differs from CBO's category files by more than $0.5 million. A new test, `engine/test_ledger_baseline.py` (run-all step 5c), holds the switch to zero difference: the identity inside the engine's tests, the baseline written both ways cell for cell, the committed baseline, the gate on a moved line, and the engine's results on both baselines. `run.py` hashes `ledger.csv` among its inputs, so a change to the ledger is now a version event (the unification note's last gap). Receipts, FY1962-2009 and FY2037-2056 are unchanged in method.
+- **Interface:** `fiscal-data.py` reads a new input, the account ledger; run-all.sh passes it. An interface change, so a minor version.
+- **Results:** no figure moved. `models/data/fiscal-baseline.csv` is byte for byte the same, and so is every result: debt held by the public 96.6% of GDP in FY2056, 110.4% in FY2040 and 101.7% in FY2050; the 75-year balance +0.24% of taxable payroll.
+
 ## 0.26.0 (2026-12-08)
 
 The B3 guard, option B (R07-R17 stage 2, batch 10: `DEC-2026-12-06-13`, `DEC-2026-12-08-02`, `-05`; the checkpoints reset to its path, `-06`, batch 11).
