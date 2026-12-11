@@ -94,7 +94,14 @@ For spending edits the recompute and the page agree to rounding (the same rule o
 - **Not modeled, said so:** account and group edits (defense, agency budgets), lines no D3 row keys (the single plan's federal cost HLT-7, most climate, capacity and democracy bills), a fund's rate answering, what-if cases and the package.
 - **What one year's dollars hide:** each keyed change over every year it moves, so a delay shows the benefits not paid and the contributions not collected (paid leave two years later: benefits from FY2030), not only the FY2040 change.
 - **A phone fix to step 6's balancer** (the lead's ask on #692): its aim drop-down, whose options are long, no longer widens the page past a 390-pixel screen (`.bal select { max-width: 100% }`).
-- **0.6.5, the follow-up to #692** (Codex's last finding, after #692 merged): paid leave's contributions are grossed up at 1/0.875 (`household_reconciliation.py` `leave_split()`), and the VAT's S15 at 1/0.75 with S21 a scoring convention that reaches no household, as D3's map counts them. The VAT lever's spread is unchanged (it moves S15 and S21 together); a change to S15 alone or to paid leave now spreads what households pay.
+- **0.6.5, the follow-up to #692** (Codex's last finding and one complete pass after #692 merged): every page line is now checked against D3's own classification, `models/bookings/household_reconciliation.py` (its D3 groups and their factors, the added rows, `leave_split()`, and the CONVENTION, TIMING, PUBLIC and BOUNDED lists), which the builder reads as data and a test holds the map to. It fixed:
+  - paid leave: contributions at 1/0.875 and benefits without the fund's administration (96.9% of the line, from the reconciliation note);
+  - the VAT's S15 at 1/0.75, with S21 a scoring convention;
+  - CLI-11, G8P and HI's H1a share keyed (CLI11, IRSa, H1a);
+  - a row scenario Q-G replaces read through its replacement (HCU, HCUw, HCA, HS2 and EDUP as HCUg, HCUwg, HCAg, HS2g, EDUPg: the same keys, the rows D3 counts);
+  - scoring-convention lines keyed at nothing rather than "not modeled";
+  - unkeyed lines say D3's own reason (public goods and agency capacity, bounded, outside the window).
+  The VAT lever's spread is unchanged (it moves S15 and S21 together); no booked figure moves.
 - `TestGoalsAndFifths`: no edits are the booked plan's goals and fifths exactly; every lever at the plan's values shows zero; the fifths add up to the change they distribute, line by line and in dollars a household; the child benefit on the measured `ctc` key; signs and keys (the corporate rate, the surtax, the VAT's four lines); what the year hides; unkeyed spending and what-ifs leave A2 to a full run; A2 as an estimate where every change is keyed; the calls move no total; a missing key fails the build.
 
 ## Commands

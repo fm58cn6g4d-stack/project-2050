@@ -1276,11 +1276,11 @@ var Core = (function () {
         var s = p.side === "out" ? 1 : -1, g = s * p.d[iy] / 1000, k = keyOf(p), moved = p.d.some(function (v) { return Math.abs(v) > 1e-6; });
         if (!moved) return;
         res.any = true;
-        if (!k) { res.none.push({ label: name(p, r), b: g, why: p.none === "fund" ? "a fund's rate answering: no household key in the page" : p.none ? "spending with no household key (an agency budget, defense)" : "no D3 row keys this line" }); return; }
+        if (!k) { res.none.push({ label: name(p, r), b: g, why: p.none === "fund" ? "a fund's rate answering: no household key in the page" : p.none ? "spending with no household key (an agency budget, defense)" : (FF.why || {})[p.line] || "no D3 row keys this line" }); return; }
         var qs = k.v.map(function (v) { return g * v; }), w = k.w == null ? 1 : k.w;
         for (var q = 0; q < 5; q++) res.q[q] += qs[q];
         res.dist += g * w; res.gain += g;
-        res.lines.push({ label: name(p, r), side: p.side, b: g, q: qs, w: w, rows: k.rows || [], key: k.key || null, split: !!k.split });
+        res.lines.push({ label: name(p, r), side: p.side, b: g, q: qs, w: w, rows: k.rows || [], key: k.key || null, split: !!k.split, conv: !!k.conv });
         var tot = 0, first = null, last = null;
         p.d.forEach(function (v, i) { tot += s * v; if (Math.abs(v) > 1e-6) { if (first === null) first = BYS[i]; last = BYS[i]; } });
         // what reaches households: D3's share of the line (w), as in the fifths (Codex on #692: CLI-1 gives households 30%)
@@ -1581,7 +1581,7 @@ if (typeof module !== "undefined") module.exports = Core;
       var dd = el("details"), ul = el("ul"); dd.appendChild(el("summary", null, "By line: what each change gives the fifths")); dd.appendChild(ul); box.appendChild(dd);
       F.lines.forEach(function (l) {
         ul.appendChild(el("li", null, l.label + " (" + (l.side === "out" ? "outlays" : "receipts") + "): " + bil(l.b) + " to households, spread " + l.q.map(bil).join(" / ") + " (Q1 to Q5) by " +
-          (l.key ? "the key " + l.key : (l.rows.length > 1 ? "the rows " : "the row ") + l.rows.join(", ") + (l.split ? ", split by their D3 amounts (an estimate)" : "")) + (Math.abs(l.w - 1) > 1e-6 ? "; D3 gives households " + Math.round(100 * l.w) + "% of it" : "") + "."));
+          (l.conv ? "nothing: a scoring convention in D3, which counts what households pay on other lines" : (l.key ? "the key " + l.key : (l.rows.length > 1 ? "the rows " : "the row ") + l.rows.join(", ") + (l.split ? ", split by their D3 amounts (an estimate)" : "")) + (Math.abs(l.w - 1) > 1e-6 ? "; D3 gives households " + Math.round(100 * l.w) + "% of it" : "")) + "."));
       });
     }
     if (F.none.length || F.cases.length) {

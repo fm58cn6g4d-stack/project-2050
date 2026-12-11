@@ -907,6 +907,8 @@ HH_RESULTS = os.path.join(ROOT, "models", "tools", "household", "results.json")
 HH_LEDGER = os.path.join(ROOT, "models", "tools", "household", "snapshot", "ledger.json")
 GOALS_CSV = os.path.join(ROOT, "models", "data", "goals.csv")
 FIFTHS_YEAR = 2040
+RECONCILIATION = os.path.join(ROOT, "models", "bookings", "household_reconciliation.py")
+RECONCILIATION_NOTE = os.path.join(ROOT, "dossiers", "foundations", "fair-financing", "notes", "household-reconciliation.md")
 # {booked line: {side: [[D3 row, weight], ...]}}: a household's gain on a side is the line's outlays (out) or minus its
 # receipts (rec); the weight is the share of that gain the row keys. A row list with weight None splits the gain over the
 # rows in proportion to their D3 amounts (an estimate, said on the page).
@@ -928,11 +930,10 @@ INCIDENCE_LINES = {
     "SETTLEMENT-S18": {"rec": [["HXMg", 1]]},
     "SETTLEMENT-S19": {"out": [["H7cm", 1]]},
     "SETTLEMENT-S20": {"out": [["VATPs", None], ["VATPi", None], ["VATPn", None], ["VATPc", None]]},
-    "SETTLEMENT-S21": {"rec": [["VATg", 0]]},                 # the offset S15 is net of, gone with the price step: a scoring convention in D3, nothing to households
     "SETTLEMENT-S22": {"out": [["LTCs", 1]]},                 # LTCs' basis: the holdout states' part, relief they keep
     "SETTLEMENT-S23": {"rec": [["SUR3g", 1]]},
     "SETTLEMENT-S24": {"rec": [["G11Tg", 1]]},
-    "LINE-PAID-LEAVE-ACTUAL-CONTRIBUTIONS-AND-BENE": {"out": [["LVb", 1]], "rec": [["LVc", round(1 / 0.875, 6)]]},   # contributions gross of their 12.5% offset (leave_split())
+    "LINE-PAID-LEAVE-ACTUAL-CONTRIBUTIONS-AND-BENE": {"out": [["LVb", "benefits"]], "rec": [["LVc", round(1 / 0.875, 6)]]},   # contributions gross of their 12.5% offset; benefits without the fund's administration (leave_split(); the share from the note)
     "LINE-EDU-REPLACEMENT-NET-OF-EXISTING-LAW-AND-": {"out": [["EDUB", 1]], "rec": [["EDUPg", round(1 / 0.875, 6)]]},   # booked net of its 12.5% offset; D3 counts it gross (household_reconciliation.py)
     "LINE-NEW-INDEXED-INCOME-CONTRIBUTIONS": {"rec": [["ICH", 1]]},   # the high part only, as household_reconciliation.py keys the line
     "LINE-SS-ACTUAL-2031-START-HIGH-BASE-PACKAGE-A": {"out": [["F5", 1]], "rec": [["O1", None], ["O2", None], ["SSF", None]]},
@@ -942,6 +943,9 @@ INCIDENCE_LINES = {
     "LINE-PARTICIPATION-LAB-10-PAID-ON-RAMPS": {"out": [["LAB10", 1]]},
     "LINE-IRS-YIELD-ALLOWANCE-WITH-SMALLER-CAPACIT": {"rec": [["IRSa", 1]]},
     "HLT-10": {"out": [["HLT10", 1]]},
+    "CLI-11": {"out": [["CLI11", 1]]},
+    "G8P": {"rec": [["IRSa", 1]]},
+    "LINE-HI-H1A-AND-PART-A-HLT-6-SHARE": {"rec": [["H1a", 1]]},   # HI's share of H1a, which H1a's row counts (+0.2358)
     "INC-1U": {"out": [["INC1U", 1]]},
     "C3A": {"rec": [["CES", 1]]},
 }
@@ -963,6 +967,53 @@ def _key_parts(spec):
     if abs(s) < 1e-12:
         raise SystemExit("incidence-rows.csv: key mix %r adds to zero" % spec)
     return [(k, c / s) for k, c in out]
+
+
+def reconciliation_classes():
+    """D3's own classification of every booked line (`household_reconciliation.py`, read as data: its module constants, no
+    model run): {line name: [(class, rows, factor)]}, a line named by its audit label or its ID. Classes: D3 (a group of D3
+    rows, with the group's factor), ADDED (an added analysis row), G24 (S12, S13, S15 gross, S16, in D3 as a group),
+    BOUNDED, PUBLIC, CONVENTION, TIMING."""
+    R = _module("sa_reconciliation", RECONCILIATION)
+    out = {}
+    add = lambda ln, c: out.setdefault(ln, []).append(c)   # noqa: E731
+    for g in R.D3_GROUPS:
+        for ln in g[2]:
+            add(ln, ("D3", [r.lstrip("-") for r in g[3]], g[4] if len(g) > 4 else 1.0))
+    for a in R.ADDED:
+        for ln in (a[5] if isinstance(a[5], list) else ([a[5]] if a[5] else [])):
+            add(ln, ("ADDED", [a[0]], None))
+    for ln in R.TIMING:
+        if any(ln.startswith(x) for x in ("Settlement S12:", "Settlement S13:", "Settlement S15:", "Settlement S16:")):
+            add(ln, ("G24", list(R.G24_GROUP[1]), None))
+        else:
+            add(ln, ("TIMING", [], None))
+    for b in R.BOUNDED:
+        add(b[0], ("BOUNDED", [], None))
+    for ln in R.PUBLIC:
+        add(ln, ("PUBLIC", [], None))
+    for ln in R.CONVENTION:
+        add(ln, ("CONVENTION", [], None))
+    return out
+
+
+def line_class_key(pid, label):
+    """How household_reconciliation.py names a page line: its audit label for a settlement item or presentation line, its ID
+    otherwise; the reconciliation cuts a few long labels, so a label matches the start of the page's."""
+    return label if pid.startswith(("LINE-", "SETTLEMENT-")) else pid
+
+
+def leave_benefit_share():
+    """Paid leave's benefits without the fund's administration, as a share of the line's outlays over FY2030-39, from the
+    reconciliation note (`leave_split()`): its "Paid leave benefits (FAM-3)" row over the line's booked outlays."""
+    with open(RECONCILIATION_NOTE) as f:
+        t = f.read()
+    num = lambda x: float(x.replace(",", ""))   # noqa: E731
+    m1 = re.search(r"^\| Paid leave benefits \(FAM-3\) \| benefit \| ([\d,.]+) \|", t, re.M)
+    m2 = re.search(r"^\| Paid leave actual contributions and benefits \| D3 \| [\d,.]+ \| ([\d,.]+) \|", t, re.M)
+    if not (m1 and m2):
+        raise SystemExit("fifths: household-reconciliation.md no longer has paid leave's benefits and the line's outlays")
+    return num(m1.group(1)) / num(m2.group(1))
 
 
 def fifths_data(pl, tx, levers):
@@ -1008,8 +1059,14 @@ def fifths_data(pl, tx, levers):
     page_out = {p["id"] for p in pl}
     page_rec = {p["id"] for p in pl if p["rec"]} | {p["id"] for p in tx["plan"]} | {"SETTLEMENT-S04-SURTAX-NETTING"}
     spec = {}
-    # a line a D3 row's amount names: the coefficient on [ID], signed so it multiplies the household's gain
+    # a row scenario Q-G replaces ("replaces HCU in Q-G") keys a line through its replacement, the row D3 counts
+    repl = {}
     for rid, r in rows.items():
+        for old in re.findall(r"replaces (\w+) in Q-G", r["basis"]):
+            repl[old] = rid
+    # a line a D3 row's amount names: the coefficient on [ID], signed so it multiplies the household's gain
+    for rid0, r in rows.items():
+        rid = repl.get(rid0, rid0)
         for lid in sorted(set(re.findall(r"\[([^\]]+)\]", r["amount"]))):
             if lid not in page_out and lid not in page_rec:
                 continue
@@ -1020,7 +1077,20 @@ def fifths_data(pl, tx, levers):
             for side in ("out", "rec"):
                 if (side == "out" and lid in page_out) or (side == "rec" and lid in page_rec):
                     spec.setdefault(lid, {}).setdefault(side, []).append([rid, round(c * nat, 6)])
+    leave = leave_benefit_share()
+    classes = reconciliation_classes()
+    names = {p["id"]: line_class_key(p["id"], p["label"]) for p in pl}
+    for p in tx["plan"]:
+        names.setdefault(p["id"], line_class_key(p["id"], p["label"]))
+
+    def class_of(lid):
+        n = names.get(lid, lid)
+        for k, v in classes.items():
+            if n == k or (len(k) > 40 and n.startswith(k)):
+                return v
+        return None
     for lid, sides in INCIDENCE_LINES.items():
+        sides = {sd: [[r, round(leave, 6) if w == "benefits" else w] for r, w in lst] for sd, lst in sides.items()}
         if lid in spec:
             raise SystemExit("fifths: %s is keyed both by a row's formula and by INCIDENCE_LINES" % lid)
         for side, lst in sides.items():
@@ -1033,6 +1103,17 @@ def fifths_data(pl, tx, levers):
                 t = sum(amt.values())
                 lst = [[rid, round(amt[rid] / t, 6), True] for rid, _ in lst]
             spec.setdefault(lid, {})[side] = [list(x) for x in lst]
+    # a scoring convention (CONVENTION in the reconciliation: offsets, matched gross-ups) reaches no household beyond what
+    # D3 counts elsewhere: keyed at nothing, so it is not "not modeled"; the other unkeyed lines carry D3's reason
+    why = {}
+    for lid in names:
+        c = class_of(lid)
+        kinds = {x[0] for x in (c or [])}
+        if "CONVENTION" in kinds and lid not in spec:
+            spec[lid] = {sd: [] for sd in ("out", "rec") if (sd == "out" and lid in page_out) or (sd == "rec" and lid in page_rec)}
+        elif lid not in spec and kinds & {"PUBLIC", "BOUNDED", "TIMING"}:
+            why[lid] = ("public goods, agency capacity or payments to firms and governments, which D3 leaves out" if "PUBLIC" in kinds else
+                        "D3 bounds it without a key" if "BOUNDED" in kinds else "outside D3's FY2030-39 window")
     lines = {}
     for lid, sides in spec.items():
         e = {}
@@ -1043,7 +1124,7 @@ def fifths_data(pl, tx, levers):
                 for q in range(5):
                     v[q] += x[1] * rv[q]
             e[side] = {"v": [round(a, 8) for a in v], "w": round(sum(x[1] for x in lst), 6), "rows": [x[0] for x in lst],
-                       "split": any(len(x) > 2 for x in lst)}
+                       "split": any(len(x) > 2 for x in lst), "conv": not lst}
         lines[lid] = e
     tax = {}
     for tid, k in INCIDENCE_TAX.items():
@@ -1071,7 +1152,7 @@ def fifths_data(pl, tx, levers):
     labels = {rid: rows[rid]["label"] for e in lines.values() for s in e.values() for rid in s["rows"]}
     return {"year": FIFTHS_YEAR, "households_m": hk["households_mid_window_m"],
             "keys_note": "the household model's keys (models/tools/household/results.json): measured on the 2029 CPS where keys.csv says so, the typed legacy key otherwise",
-            "rows": labels, "lines": lines, "tax": tax, "goals": goals}
+            "rows": labels, "lines": lines, "tax": tax, "goals": goals, "why": why}
 
 
 def data_module():
@@ -1141,7 +1222,7 @@ def page_data(budget=None, audit_csv=None):
         os.path.join(ROOT, "models", "data", "inputs", "settlement-paths.csv"), os.path.join(ROOT, "models", "data", "debt-rules-of-thumb.csv"), LEVERS_CSV,
         os.path.join(RECEIPTS, "by-source.csv"), os.path.join(RECEIPTS, "tax-expenditures.csv"),
         os.path.join(ROOT, "models", "data", "budget", "post-february.csv"), RECOVERY_JSON, FUNDS_ECON, FUNDS_PARAMS, SETTLEMENT_JSON, DYN_PARAMS, DYN_AMEND,
-        INCIDENCE_ROWS, HH_RESULTS, HH_LEDGER, GOALS_CSV]
+        INCIDENCE_ROWS, HH_RESULTS, HH_LEDGER, GOALS_CSV, RECONCILIATION, RECONCILIATION_NOTE]
     h = hashlib.sha256()
     for s in srcs:
         with open(s, "rb") as f:
