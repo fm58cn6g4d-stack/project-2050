@@ -1062,6 +1062,13 @@ console.log(JSON.stringify({r:r,vat:opts.filter(function(x){return x.lever==='VA
         self.assertFalse(o["r"]["ok"])
         self.assertEqual((o["vat"], o["child"]), ([True, True], 0))   # not live: not offered
 
+    def test_the_pages_main_script_parses(self):
+        """The Core tests above run only the CORE block; this catches a syntax slip in the page's own script (the balancer's panel)."""
+        i = PAGE.index('<script>\n(function () {\n  "use strict";')
+        j = PAGE.index("</script>", i)
+        r = subprocess.run(["node", "--check", "-"], input=PAGE[i + len("<script>"):j], capture_output=True, text=True, timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr)
+
     def test_the_page_has_the_balancer(self):
         for s in ('id="balancer"', "What else must give?", "Fill the card", "Accept the higher debt", "Package P4's trims", "Nothing is applied yet"):
             self.assertIn(s, PAGE)

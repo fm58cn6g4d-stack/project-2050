@@ -1970,6 +1970,7 @@ if (typeof module !== "undefined") module.exports = Core;
     return el("p", { class: "costline" + (r.edge ? " bad" : " ok") }, "Filled in by “What else must give?”: " + p.plain + " at " + Core.leverFmt(r.value, p.unit) + " " +
       (r.edge ? "is the " + (r.edge === "min" ? "lowest" : "highest") + " the card allows, and with your other changes FY2056 debt would still be " + f1(r.landed) + "% (" + f1(r.short) + " points above " + aim + "). "
         : "would bring FY2056 debt, with your other changes, to " + f1(r.landed) + "% (" + aim + "). ") + "Nothing is applied yet: change the number, press “Apply to the scenario”, or leave it.");
+  }
   function balFillCard(lid, pid, r) {
     var vals = {}; vals[pid] = r.value;
     balFill = { id: lid, param: pid, r: r, aim: balAim, target: r.target };
