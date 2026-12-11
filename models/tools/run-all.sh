@@ -264,6 +264,9 @@ python3 -W ignore::ResourceWarning "$TOOLS"/budget/scenario-app/test_scenario_ap
 echo "== 8h3c. lever registry (scenario app round 3, step 1): levers.csv from this run's ledger and the booked sources, every rule checked, then its tests"
 P2050_LEDGER_DIR="$BUILD/accounts" python3 "$TOOLS"/budget/scenario-app/levers.py --out "$BUILD/levers.csv"
 P2050_LEDGER_DIR="$BUILD/accounts" python3 -W ignore::ResourceWarning "$TOOLS"/budget/scenario-app/test_levers.py 2>&1 | tail -1
+echo "== 8h3d. top-income thresholds (round 3, step 8): top-income.csv from IRS Statistics of Income is current, the check against the booked lines, then its tests"
+P2050_LEDGER_DIR="$BUILD/accounts" python3 "$TOOLS"/budget/scenario-app/top_income.py --check
+P2050_LEDGER_DIR="$BUILD/accounts" python3 -W ignore::ResourceWarning "$TOOLS"/budget/scenario-app/test_top_income.py 2>&1 | tail -1
 @ contract after transportation ledger fiscal-baseline fiscal-model funds recovery-budget whole-federal accounts scenario-app ~4
 echo "== 8h3a. model-ledger contract (R24.3a, accounts/CONTRACT.md): manifest pins, the app-to-run.py round trip, decade sums"
 P2050_BUILD="$BUILD" P2050_LEDGER_DIR="$BUILD/accounts" P2050_BUDGET_CSV="$BUILD/whole-federal-budget.csv" P2050_AUDIT_CSV="$BUILD/recovery-budget-audit.csv" python3 -W ignore::ResourceWarning "$TOOLS"/budget/accounts/test_contract.py 2>&1 | tail -1

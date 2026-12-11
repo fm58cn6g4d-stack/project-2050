@@ -29,7 +29,9 @@ What the check holds (`check()`, run by `--check` and the tests):
      leaves at current law, or S04's surtax-netting part (`netting_rows`, inside S04's booked path, checked to be);
   2. every plan value equals the value its booked source holds now (`plan_source` names it; `_SOURCE` reads it);
   3. every range holds the plan value (min <= plan <= max) and its step is positive;
-  4. every booked bill line has a start and a ramp parameter, once; the registry has exactly 25 levers; IDs are unique;
+  4. every booked bill line has a start and a ramp parameter, once; the registry has exactly 27 levers (the first 25,
+     and step 8's two top-end lines); IDs are unique; a threshold parameter has a line in `top_income.py` whose table
+     holds its booked line and its range;
   5. every incidence key is a row of `incidence-rows.csv`;
   6. at the plan's values every parameter's change is zero in every year (`delta()`, the registry's reference rule):
      "no edits = the booked plan" holds exactly.
@@ -38,7 +40,7 @@ What the check holds (`check()`, run by `--check` and the tests):
 `makeLever` in the template's Core) is held equal to it by `test_scenario_app.py`. Units: billions of nominal dollars by fiscal year; per-unit figures are FY2040, + adds to the deficit.
 Standard library only.
 """
-import argparse, ast, csv, io, json, os, re, sys
+import argparse, ast, csv, io, json, math, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BUDGET = os.path.dirname(HERE)
@@ -59,12 +61,18 @@ RULES = P("models", "tools", "household", "rules.py")
 REVISION = P("models", "bookings", "fiscal_revision.py")
 PACKAGES = P("models", "tools", "financing-protection", "packages.py")
 APP_BUILDER = P("models", "tools", "budget", "scenario-app", "build_scenario_app.py")
+TOP_INCOME = P("models", "data", "budget", "scenario-app", "top-income.csv")
 YEARS = list(range(2029, 2057))
-LEVER_COUNT = 25   # DEC-2026-12-11-15: the design's first 25 levers, no additions
+# DEC-2026-12-11-15: the design's first 25 levers; DEC-2026-12-11-17 (step 8): two more, C43's and HS3's lines, priced on
+# IRS income data (`top_income.py`), with the surtax's line a parameter of the surtax's lever
+LEVER_COUNT = 27
 COLUMNS = ["lever_id", "param_id", "name", "plain", "synonyms", "area", "unit", "plan_value", "current_law_value",
            "min", "max", "step", "indexed", "moves", "response", "per_unit_fy2040", "per_unit_basis", "badge",
            "incidence_key", "source", "plan_source"]
-RESPONSES = ("shift", "stretch", "per_unit", "scale_booked", "runs", "none")
+RESPONSES = ("shift", "stretch", "per_unit", "scale_booked", "threshold", "runs", "none")
+# Step 8: a `threshold` parameter scales its moved rows by the income above the new line over the income above the
+# booked line (`top_income.py`'s table, `top-income.csv`), year by year; the lever and parameter -> the model's line
+THRESHOLD_LINE = {("SURTAX", "line_irs"): "surtax", ("C43-BRACKET", "line"): "c43", ("HS3-GAINS", "line"): "hs3"}
 BADGES = ("live-exact", "live-estimate", "full-run", "not-modeled")
 TAX_OFFSET = 0.25   # CBO's and JCT's income and payroll tax offset, as the app counts it (build_scenario_app.TAX_OFFSET)
 STRETCH_MAX = 10
@@ -152,6 +160,10 @@ _SOURCE = {
     "ledger-bills.csv INC-2B (deduction to)": lambda: float(re.search(r"from (\d+)% to (\d+)%", _bill_text("INC-2B")).group(2)),
     "rules.INC1_UPPER[rate]": lambda: round(100 * _const(RULES, "INC1_UPPER")["rate"], 6),
     "funds-ss-provisions.csv SS-1 start": lambda: float(_csv(SS_PROVISIONS)["SS-1"]["start"]),
+    # step 8: the top-end lines as booked (the surtax's household key reads its lines; C43 and HS3 name theirs)
+    "fiscal_revision.SUR_THRESH[joint]": lambda: _const(REVISION, "SUR_THRESH")["joint"],
+    "provisions.csv C43 (above $nM)": lambda: 1e6 * float(re.search(r"above \$(\d+)M", _csv(PROVISIONS)["C43"]["label"]).group(1)),
+    "provisions.csv HS3 (above $nM)": lambda: 1e6 * float(re.search(r"above \$(\d+)M", _csv(PROVISIONS)["HS3"]["label"]).group(1)),
 }
 
 
@@ -277,6 +289,13 @@ TIMING = {  # timing lever: (name, area, synonyms, source)
                           "Social Security; payroll cap; minimum benefit; CPI-E; solvency",
                           "the secure floor dossier (D8, memo 6 A); funds-ss-provisions.csv"),
 }
+
+
+TH_INDEXED = "prices (CPI-U), as the booked lines' household keys read them"
+TH_BASIS = ("the booked path times the income above the new line over the income above the booked line, year by year "
+            "(top_income.py: IRS Statistics of Income, tax year 2023, SRC-6214 to SRC-6216, grown with GDP), so the "
+            "booking's own yield per dollar of that income is kept; people's response at the plan's rates is a "
+            "labeled range, never in the totals")
 
 
 def _lever(lid, name, area, synonyms, source, params):
@@ -410,6 +429,11 @@ def levers(rows=None):
                incidence="SURg;SUR3g"),
             _p("start", "First year of the surtax", "FY", "fiscal_revision.SUR_START", "", 2030, 2040, 1, sur_mv, "shift",
                "live-exact"),
+            _p("line_irs", "The surtax's line, joint (single, head of household and separate at half)",
+               "$ of AGI (2026 dollars)", "fiscal_revision.SUR_THRESH[joint]", "", 200_000, 10_000_000, 50_000,
+               "SETTLEMENT-S14:rec:1;SETTLEMENT-S23:rec:1", "threshold", "live-estimate", indexed=TH_INDEXED,
+               per_unit_basis=TH_BASIS + "; S04's netting of surtax points is left as booked (the stack cap's households are "
+                                         "above any line the card reaches)", incidence="SURg;SUR3g"),
         ]),
         _lever("CORP-RATE", "The corporate tax rate", "taxes on top incomes",
                "corporate tax; corporations; business tax; G1",
@@ -512,6 +536,23 @@ def levers(rows=None):
                per_unit_basis="the rule's cost is in proportion to the rate (static, full take-up), so the booked line "
                               "scales exactly"),
         ] + own["INC1-UPPER"]),
+        # step 8 (DEC-2026-12-11-17): two top-end lines whose line the card moves, priced on IRS income data
+        _lever("C43-BRACKET", "The 45% bracket on the highest incomes (C43)", "taxes on top incomes",
+               "45% bracket; top bracket; top rate; millionaire; top earners; high income; REV-SC1; C43",
+               "C43 (provisions.csv; REV-SC1, legacy/domains/domain-revenue.md, accepted October 21); top_income.py", [
+            _p("line", "Taxable income above which the 45% rate applies", "$ (2026 dollars)",
+               "provisions.csv C43 (above $nM)", "", 1_000_000, 20_000_000, 250_000, "C43:rec:1", "threshold",
+               "live-estimate", indexed=TH_INDEXED, per_unit_basis=TH_BASIS, incidence="C43"),
+        ]),
+        _lever("HS3-GAINS", "Capital gains and dividends taxed as ordinary income (HS3)", "taxes on top incomes",
+               "capital gains; dividends; investment income; gains; carried interest; millionaire; HS3",
+               "HS3 (provisions.csv; health stream c, dossiers/foundations/health-cost-review.md); top_income.py", [
+            _p("line", "Income above which gains and dividends are taxed as ordinary income", "$ of AGI (2026 dollars)",
+               "provisions.csv HS3 (above $nM)", "", 400_000, 10_000_000, 50_000, "HS3:rec:1", "threshold",
+               "live-estimate", indexed=TH_INDEXED,
+               per_unit_basis=TH_BASIS + "; gains respond more than wages (the stack note's part 3.2), so this line's "
+                                         "range is the widest", incidence="HS3"),
+        ]),
     ]
     for lid, (name, area, syn, src) in TIMING.items():
         L_.append(_lever(lid, name, area, syn, src, timing[lid]))
@@ -586,6 +627,10 @@ def delta(row, value, booked):
                 f *= (1 - TAX_OFFSET)
             for y in YEARS:
                 out[y] += sign * share * f * path[y]
+        elif row["response"] == "threshold":
+            sh = threshold_share(row, v)
+            for y in YEARS:
+                out[y] += sign * share * (sh[y] - 1.0) * path[y]
         elif row["response"] == "shift":
             k = int(round(v - pv))
             for y in YEARS:
@@ -604,6 +649,32 @@ def delta(row, value, booked):
                 if a > 0:
                     out[y] += sign * share * path[y] * (b / a - 1.0)
     return out
+
+
+_CURVES = {}
+
+
+def threshold_curves():
+    """{model line: (thresholds, {year: [share of the booked line's base at each threshold]})} from top-income.csv."""
+    if not _CURVES:
+        with open(TOP_INCOME, newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                ts, sh = _CURVES.setdefault(r["line"], ([], {}))
+                t = float(r["threshold"])
+                if t not in ts:
+                    ts.append(t)
+                sh.setdefault(int(r["year"]), []).append(float(r["share_of_booked_line"]))
+    return _CURVES
+
+
+def threshold_share(row, value):
+    """{year: the base at the line `value` over the base at the booked line}: top-income.csv's grid, interpolated
+    linearly in the logarithm of the line (the page does the same)."""
+    ts, sh = threshold_curves()[THRESHOLD_LINE[(row["lever_id"], row["param_id"])]]
+    v = min(max(float(value), ts[0]), ts[-1])
+    i = max(0, min(len(ts) - 2, next((j for j in range(len(ts) - 1) if ts[j + 1] >= v), len(ts) - 2)))
+    w = (math.log(v) - math.log(ts[i])) / (math.log(ts[i + 1]) - math.log(ts[i]))
+    return {y: sh[y][i] + (sh[y][i + 1] - sh[y][i]) * w for y in YEARS}
 
 
 # ------------------------------------------------------------------ the check
@@ -644,7 +715,19 @@ def check(reg=None, booked=None):
             probs.append("%s: unknown response %r" % (tag, r["response"]))
         if r["badge"] not in BADGES:
             probs.append("%s: unknown badge %r" % (tag, r["badge"]))
-        if r["response"] in ("shift", "stretch", "per_unit", "scale_booked") and all((m[0], m[1]) in booked for m in mv):
+        if r["response"] == "threshold":
+            key = (r["lever_id"], r["param_id"])
+            if key not in THRESHOLD_LINE:
+                probs.append("%s: a threshold parameter with no line in top_income.py" % tag)
+            else:
+                ts = threshold_curves().get(THRESHOLD_LINE[key], ([], {}))[0]
+                if not ts or not ts[0] <= float(r["plan_value"]) <= ts[-1] or float(r["plan_value"]) not in ts:
+                    probs.append("%s: top-income.csv has no row at the booked line %s" % (tag, r["plan_value"]))
+                elif not (ts[0] <= float(r["min"]) and float(r["max"]) <= ts[-1]):
+                    probs.append("%s: its range reaches past top-income.csv's lines" % tag)
+        computable = r["response"] != "threshold" or (r["lever_id"], r["param_id"]) in THRESHOLD_LINE
+        if r["response"] in ("shift", "stretch", "per_unit", "scale_booked", "threshold") and computable \
+                and all((m[0], m[1]) in booked for m in mv):
             d = delta(r, r["plan_value"], booked)
             if any(abs(x) > 1e-9 for x in d.values()):
                 probs.append("%s: at the plan's value it still changes the budget" % tag)
@@ -653,7 +736,7 @@ def check(reg=None, booked=None):
             if abs(booked[(NETTING, "rec")][y]) > abs(booked[("SETTLEMENT-S04", "rec")][y]) + 1e-9:
                 probs.append("FY%d: S04's surtax netting is larger than S04 itself" % y)
     if len(lever_ids) != LEVER_COUNT:
-        probs.append("%d levers, not %d (DEC-2026-12-11-15)" % (len(lever_ids), LEVER_COUNT))
+        probs.append("%d levers, not %d (DEC-2026-12-11-15, -17)" % (len(lever_ids), LEVER_COUNT))
     for b in booked_bills(booked):
         n = [(r["lever_id"], r["param_id"]) for r in reg if r["param_id"] in (b + ".start", b + ".ramp")]
         if sorted(p for _, p in n) != [b + ".ramp", b + ".start"]:

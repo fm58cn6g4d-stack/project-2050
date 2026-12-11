@@ -823,8 +823,31 @@ console.log(JSON.stringify(out));""" % I40)
                 step = x["one"] - float(r["plan_value"])
                 self.assertAlmostEqual(x["d1"], x["pu"] * step, delta=max(0.01, 0.002 * abs(x["pu"] * step)), msg="%s.%s per unit" % (r["lever_id"], r["param_id"]))
             checked += 1
-        self.assertEqual(set(kinds), {"shift", "stretch", "per_unit", "scale_booked"})   # every live kind is in the registry and was run
+        self.assertEqual(set(kinds), {"shift", "stretch", "per_unit", "scale_booked", "threshold"})   # every live kind is in the registry and was run
         self.assertGreater(checked, 170)
+
+    def test_a_threshold_card_moves_its_line_by_the_income_above_it(self):
+        """Step 8: the surtax's line, C43's and HS3's are live estimates; the surtax's moves S14 and S23 only (not the stack
+        cap's netting); the page's share is the reference's; people's response is a range beside, never in the totals."""
+        o = node("""
+var lv=Core.lever('SURTAX'), p=lv.params.filter(function(x){return x.id==='line_irs';})[0];
+var r=Core.makeLever('SURTAX',{line_irs:2000000}), back=Core.makeLever('SURTAX',{line_irs:200000});
+var q=Core.thresholdResponse(p,2000000), q0=Core.thresholdResponse(p,200000), sh=Core.thresholdShare(p,2000000);
+var c=Core.lever('C43-BRACKET').params[0], h=Core.lever('HS3-GAINS').params[0];
+console.log(JSON.stringify({live:[Core.leverLive(p),Core.leverLive(c),Core.leverLive(h)], badge:[p.badge,c.badge,h.badge],
+  rows:r.rows.map(function(x){return x[0];}), n:Object.keys(back.rule.values).length, adj:q.adj, k:q.k, q0:q0, sh:sh[%d],
+  text:Core.leverText(r.rule), pts:Core.pct(Core.totals([r],[]),'debt_public',2056)-Core.pct(Core.totals([],[]),'debt_public',2056)}));""" % I40)
+        self.assertEqual(o["live"], [True, True, True])
+        self.assertEqual(o["badge"], ["live-estimate"] * 3)
+        self.assertEqual(o["rows"], ["SETTLEMENT-S14", "SETTLEMENT-S23"])
+        self.assertEqual(o["n"], 0)                       # back at the booked line: no edit
+        self.assertIsNone(o["q0"])
+        self.assertAlmostEqual(o["sh"], LV.threshold_share(next(r for r in REG if r["param_id"] == "line_irs"), 2_000_000)[2040], places=6)
+        self.assertGreater(o["pts"], 1.0)                 # raising the line to $2M costs debt
+        lo, mid, hi = o["adj"]                            # e 0.12, 0.25, 0.40: more response, less lost
+        self.assertTrue(lo > mid > hi, o["adj"])
+        self.assertIn("The surtax's line, joint", o["text"])
+        self.assertIn("$2,000,000", o["text"])
 
     def test_linked_lines_move_together(self):
         o = node("""

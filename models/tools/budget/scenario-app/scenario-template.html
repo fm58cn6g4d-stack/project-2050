@@ -925,7 +925,29 @@ var Core = (function () {
   // A parameter whose response the page cannot compute (runs, none, or a per_unit with no per-unit figure yet) shows its badge
   // and changes nothing. With every parameter at the plan's value a lever changes nothing (the registry's own check).
   var SURTAX_NETTING = "SETTLEMENT-S04-SURTAX-NETTING";
-  function leverLive(p) { return p.response === "shift" || p.response === "stretch" || p.response === "scale_booked" || (p.response === "per_unit" && p.per_unit != null); }
+  function leverLive(p) { return p.response === "shift" || p.response === "stretch" || p.response === "scale_booked" || (p.response === "per_unit" && p.per_unit != null) || (p.response === "threshold" && !!p.curve); }
+  // Step 8: a threshold (a tax's line) scales its rows by the income above the new line over the income above the booked
+  // line, year by year (top_income.py on IRS data; p.curve: the grid of lines t and each line's share s by page year),
+  // interpolated linearly in the logarithm of the line, as levers.threshold_share does
+  function thresholdAt(p, v) {
+    var c = p.curve, t = c.t, x = Math.min(Math.max(v, t[0]), t[t.length - 1]), i = 0;
+    while (i < t.length - 2 && t[i + 1] < x) i++;
+    return { i: i, w: (Math.log(x) - Math.log(t[i])) / (Math.log(t[i + 1]) - Math.log(t[i])) };
+  }
+  function thresholdShare(p, v) {
+    var a = thresholdAt(p, v), lo = p.curve.s[a.i], hi = p.curve.s[a.i + 1];
+    return lo.map(function (x, j) { return x + (hi[j] - x) * a.w; });
+  }
+  // People's response to a threshold change, FY2040 (a labeled range, never in the totals): the returns between the two
+  // lines respond (their top rate moves by the line's points), those above both do not. The page counts the change at
+  // the booking's own yield k on all of it; at the plan's combined rates the band keeps the share ret[e] instead, so the
+  // FY2040 deficit change would be the counted one plus points x band x (ret[e] - k) when the line rises (the band's lost
+  // tax is ret[e] of the static figure, not k), and minus that when it falls (the band's new tax likewise). $M.
+  function thresholdResponse(p, v) {
+    if (!p.curve || Math.abs(v - p.plan) < 1e-9) return null;
+    var a = thresholdAt(p, v), c = p.curve, band = 1000 * (c.band40[a.i] + (c.band40[a.i + 1] - c.band40[a.i]) * a.w), up = v > p.plan ? 1 : -1;   // $M, as the page's paths
+    return { band: band, k: c.k, ret: c.ret, adj: c.ret.map(function (r) { return up * c.points / 100 * band * (r - c.k); }) };
+  }
   function leverVal(p, values) { var v = values ? values[p.id] : undefined; return v === undefined || v === null || v === "" || isNaN(+v) ? p.plan : +v; }
   // a booked row as the page holds it: outlays by account (the plan line's parts), or one receipts path
   function leverRows(rid, side) {
@@ -952,6 +974,11 @@ var Core = (function () {
       });
       out = out.map(function (v, i) { return v * m[i]; });
     }
+    ps.forEach(function (s) {
+      if (s.p.response !== "threshold" || !s.p.curve) return;
+      var f = thresholdShare(s.p, vals(s.p));
+      out = out.map(function (v, i) { return v * (1 + s.share * (f[i] - 1)); });
+    });
     ps.forEach(function (s) {
       if (s.p.response !== "stretch") return;
       var n0 = Math.round(s.p.plan), n1 = Math.round(vals(s.p)), f0 = first, i;   // the row's own first year: every part of a line phases in together
@@ -1080,7 +1107,7 @@ var Core = (function () {
     var mine = (r.rows || []).map(function (x) { return x[0]; });
     (sc.whatifs || []).forEach(function (c) { caseLines(c).forEach(function (l) { if (mine.indexOf(l) >= 0) out.push(rid + " and the what-if " + c + " both change " + l + ": counted twice"); }); });
   }
-  return { lever: function (k) { return LEV[k]; }, levers: function () { return LV.levers; }, makeLever: makeLever, leverLive: leverLive, leverVal: leverVal, leverRows: leverRows, leverLines: leverLines, leverFor: leverFor, leverText: leverText, leverConflicts: leverConflicts, leverFmt: leverFmt, leverLineName: leverLineName,
+  return { lever: function (k) { return LEV[k]; }, levers: function () { return LV.levers; }, makeLever: makeLever, leverLive: leverLive, thresholdShare: thresholdShare, thresholdResponse: thresholdResponse, leverVal: leverVal, leverRows: leverRows, leverLines: leverLines, leverFor: leverFor, leverText: leverText, leverConflicts: leverConflicts, leverFmt: leverFmt, leverLineName: leverLineName,
            init: init, groupBA: groupBA, feedback: feedback, feedbackRange: feedbackRange, response: response, peopleRange: peopleRange, byCategory: byCategory, CATS: CATS, fundResponse: fundResponse, FUND_NAME: FUND_NAME, socialSecurity: socialSecurity, ssDelta: ssDelta, caseLines: caseLines, taxTarget: taxTarget, taxLaw: taxLaw, ptxBase: ptxBase, isTax: isTax, KIND: KIND,
            tax: function (k) { return TAXL[k]; }, ptx: function (k) { return PTX[k]; }, taxYears: function () { return TY; }, gdpM: gdpM, exportJSON: exportJSON, caseOn: caseOn, locked: locked, defaultMode: defaultMode, recordRev: recordRev, pkgParts: pkgParts, pkgTrim: pkgTrim, reform: reform, recomputed: recomputed, recomputeKey: recomputeKey, flags: flags, acctBase: acctBase, acctLaw: acctLaw, groupBase: groupBase, planBase: planBase, target: target,
            makeRecord: makeRecord, accountDelta: accountDelta, groupDelta: groupDelta, planDelta: planDelta,
@@ -1924,6 +1951,7 @@ if (typeof module !== "undefined") module.exports = Core;
     var tw = el("div", { class: "tablewrap" }); tw.appendChild(tbl); card.appendChild(tw);
     card.appendChild(el("p", { class: "note" }, "A plan line is the booked change from current law, so its outlays and receipts are the plan's own, not the whole program."));
     var line = el("p", { class: "costline" }); card.appendChild(line);
+    var resp = el("p", { class: "note" }); card.appendChild(resp);   // step 8: people's response to a threshold change
     function preview() {
       var v = values(), pr = Core.makeLever(id, v), t = Core.recordTotal(pr), rv = Core.recordRev(pr), own = Object.keys(pr.rule.values).length;
       Object.keys(cells).forEach(function (rid) {
@@ -1937,6 +1965,15 @@ if (typeof module !== "undefined") module.exports = Core;
       line.className = "costline" + (!own ? "" : cost > 0.05 ? " bad" : cost < -0.05 ? " ok" : "");
       line.textContent = own ? "At these numbers, on its own: FY2056 debt " + sgn(cost) + " points against the booked plan (the deficit in FY2040 " + moneyD(at(t, 2040) - at(rv, 2040)) + "). Press the button to add it to your scenario."
         : "At the plan's numbers: no change. This is the booked plan.";
+      resp.textContent = "";
+      lv.params.forEach(function (p) {
+        var q = Core.thresholdResponse(p, v[p.id]); if (!q) return;
+        var d40 = at(t, 2040) - at(rv, 2040), f = function (k) { return moneyD(d40 + q.adj[k]); };
+        resp.textContent = "People's response (a range, never in the totals): the returns between the two lines (" + money(q.band) + " of income above the lower line in FY2040) " +
+          (v[p.id] > p.plan ? "face a lower top rate and report more income" : "face a higher top rate and report less") + ". The page counts the change at the booked line's own yield, " +
+          Math.round(100 * q.k) + "% of the static figure. Measured instead at the plan's combined rates, with people's response at an elasticity of 0.40 to 0.12 (the stack note's range), their part of the tax is worth " +
+          Math.round(100 * q.ret[2]) + "-" + Math.round(100 * q.ret[0]) + "% of the static figure, so the FY2040 deficit change would be " + f(2) + " to " + f(0) + " (" + f(1) + " at the working 0.25).";
+      });
     }
     var fds = rec && rec.fund;
     if (fds) card.appendChild(el("p", { class: "note" }, "Paid by the " + rec.fund + ". Its rate is held, as Espen decided (DEC-2026-12-06-03, -04), so the whole change reaches the general fund."));

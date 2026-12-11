@@ -3,7 +3,8 @@
 
 Role: checks `models/data/budget/scenario-app/levers.csv` and its builder `levers.py`: the committed registry is current and passes
 every rule (moves are booked rows, plan values are their booked sources', ranges hold them, every bill line's start and
-ramp once, 25 levers, no edits = the booked plan), and each rule fails when broken. Status: current. Standard library.
+ramp once, 27 levers, no edits = the booked plan), and each rule fails when broken; step 8's threshold parameters scale
+their rows by the income above the line. Status: current. Standard library.
 
     python3 models/tools/budget/scenario-app/test_levers.py
 """
@@ -29,14 +30,14 @@ class Registry(unittest.TestCase):
     def test_every_rule_holds(self):
         self.assertEqual(LV.check(REG, BOOKED), [])
 
-    def test_twenty_five_levers(self):
+    def test_twenty_seven_levers(self):
         ids = []
         for r in REG:
             if r["lever_id"] not in ids:
                 ids.append(r["lever_id"])
-        self.assertEqual(len(ids), 25)
+        self.assertEqual(len(ids), 27)   # the first 25 (DEC-2026-12-11-15) and step 8's two (DEC-2026-12-11-17)
         for named in ("VAT", "SURTAX", "CORP-RATE", "SS-PAYROLL", "MEDICARE-PAYROLL", "G11-TIERS", "EDU-FUND-RATE",
-                      "CHILD-BENEFIT", "PELL", "SNAP-DEDUCTION", "PAID-LEAVE", "INC1-UPPER"):
+                      "CHILD-BENEFIT", "PELL", "SNAP-DEDUCTION", "PAID-LEAVE", "INC1-UPPER", "C43-BRACKET", "HS3-GAINS"):
             self.assertIn(named, ids)
 
     def test_plan_values_are_the_booked_ones(self):
@@ -49,7 +50,8 @@ class Registry(unittest.TestCase):
                            ("CHILD-BENEFIT", "amount_under_6"): 360, ("PELL", "maximum"): 9500,
                            ("SNAP-DEDUCTION", "deduction"): 45, ("PAID-LEAVE", "FAM-3.start"): 2030,
                            ("INC1-UPPER", "rate"): 5.09, ("INC1-UPPER", "INC-1U.start"): 2035,
-                           ("T-HEALTH", "HLT-7.start"): 2031}.items():
+                           ("T-HEALTH", "HLT-7.start"): 2031, ("SURTAX", "line_irs"): 200000,
+                           ("C43-BRACKET", "line"): 5000000, ("HS3-GAINS", "line"): 1000000}.items():
             self.assertAlmostEqual(float(row(lv, p)["plan_value"]), v, msg="%s.%s" % (lv, p))
 
     def test_every_booked_bill_line_once(self):
@@ -105,11 +107,22 @@ class RulesFail(unittest.TestCase):
 
     def test_a_lever_missing(self):
         probs = self.broken(lambda reg: [reg.remove(r) for r in [r for r in reg if r["lever_id"] == "PELL"]])
-        self.assertTrue(any("24 levers" in p for p in probs), probs)
+        self.assertTrue(any("26 levers" in p for p in probs), probs)
 
     def test_an_unknown_incidence_key(self):
         probs = self.broken(lambda reg: row("VAT", "rebate", reg).update(incidence_key="NOPE"))
         self.assertTrue(any("incidence key NOPE" in p for p in probs), probs)
+
+
+    def test_a_threshold_off_the_models_table(self):
+        probs = self.broken(lambda reg: row("C43-BRACKET", "line", reg).update(plan_value="5100000"))
+        self.assertTrue(any("C43-BRACKET.line" in p for p in probs), probs)
+
+    def test_a_threshold_with_no_model_line(self):
+        def bad(reg):
+            r = dict(row("C43-BRACKET", "line", reg)); r["param_id"] = "line2"; reg.append(r)
+        probs = self.broken(bad)
+        self.assertTrue(any("C43-BRACKET.line2: a threshold parameter with no line" in p for p in probs), probs)
 
 
 class NoEditsIsTheBookedPlan(unittest.TestCase):
@@ -150,6 +163,33 @@ class NoEditsIsTheBookedPlan(unittest.TestCase):
         first = next(y for y in LV.YEARS if abs(BOOKED[("HLT-7", "out")][y]) > 1e-9)
         self.assertLess(d[first], 0)
         self.assertEqual(d[first + 3], 0.0)
+
+
+class Thresholds(unittest.TestCase):
+    """Step 8: a threshold scales its rows by the income above the new line over the income above the booked line."""
+
+    def test_the_surtax_line_scales_s14_and_s23_only(self):
+        import top_income as TI
+        r = row("SURTAX", "line_irs")
+        d = LV.delta(r, 2_000_000, BOOKED)
+        for y in (2037, 2040, 2056):
+            share = TI.base("surtax", 2_000_000, y) / TI.base("surtax", 200_000, y)   # the model itself, not the table
+            gross = BOOKED[("SETTLEMENT-S14", "rec")][y] + BOOKED[("SETTLEMENT-S23", "rec")][y]
+            self.assertAlmostEqual(d[y], gross * (1 - share), delta=0.002 * gross)   # receipts fall: + to the deficit
+        self.assertTrue(all(d[y] == 0.0 for y in LV.YEARS if y < 2037))           # nothing before the surtax starts
+        self.assertNotIn(LV.NETTING, r["moves"])                                    # the stack cap's netting stays booked
+
+    def test_a_higher_line_raises_less_and_a_lower_line_more(self):
+        for lv in ("C43-BRACKET", "HS3-GAINS"):
+            r = row(lv, "line")
+            pv = float(r["plan_value"])
+            up, down = LV.delta(r, 2 * pv, BOOKED)[2040], LV.delta(r, pv / 2, BOOKED)[2040]
+            self.assertGreater(up, 0, lv)     # less revenue: the deficit rises
+            self.assertLess(down, 0, lv)
+
+    def test_the_page_and_the_reference_interpolate_alike(self):
+        sh = LV.threshold_share(row("HS3-GAINS", "line"), 1_000_000)
+        self.assertTrue(all(abs(v - 1) < 1e-12 for v in sh.values()))
 
 
 if __name__ == "__main__":
