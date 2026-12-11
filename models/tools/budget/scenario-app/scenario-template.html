@@ -1276,11 +1276,11 @@ var Core = (function () {
         var s = p.side === "out" ? 1 : -1, g = s * p.d[iy] / 1000, k = keyOf(p), moved = p.d.some(function (v) { return Math.abs(v) > 1e-6; });
         if (!moved) return;
         res.any = true;
-        if (!k) { res.none.push({ label: name(p, r), b: g, why: p.none === "fund" ? "a fund's rate answering: no household key in the page" : p.none ? "spending with no household key (an agency budget, defense)" : "no D3 row keys this line" }); return; }
+        if (!k) { res.none.push({ label: name(p, r), b: g, why: p.none === "fund" ? "a fund's rate answering: no household key in the page" : p.none ? "spending with no household key (an agency budget, defense)" : (FF.why || {})[p.line] || "no D3 row keys this line" }); return; }
         var qs = k.v.map(function (v) { return g * v; }), w = k.w == null ? 1 : k.w;
         for (var q = 0; q < 5; q++) res.q[q] += qs[q];
         res.dist += g * w; res.gain += g;
-        res.lines.push({ label: name(p, r), side: p.side, b: g, q: qs, w: w, rows: k.rows || [], key: k.key || null, split: !!k.split });
+        res.lines.push({ label: name(p, r), side: p.side, b: g, q: qs, w: w, rows: k.rows || [], key: k.key || null, split: !!k.split, conv: !!k.conv });
         var tot = 0, first = null, last = null;
         p.d.forEach(function (v, i) { tot += s * v; if (Math.abs(v) > 1e-6) { if (first === null) first = BYS[i]; last = BYS[i]; } });
         // what reaches households: D3's share of the line (w), as in the fifths (Codex on #692: CLI-1 gives households 30%)
@@ -1574,14 +1574,14 @@ if (typeof module !== "undefined") module.exports = Core;
     var gap = F.gain - F.dist;
     box.appendChild(el("p", { class: "note" }, "+ means households gain (more paid to them, or less collected from them); − means they pay. The fifths add up to " + bil(F.dist) +
       ", the change the keys spread" + (Math.abs(gap) >= 0.005 ? " (of " + bil(F.gain) + " in the keyed lines: D3 gives households only part of some lines, such as 30% of the clean-energy credits)" : "") +
-      ". Each line is spread by the D3 rows that key it (models/data/inputs/incidence-rows.csv), on " + D.fifths.keys_note + "; " + D.fifths.households_m + " million households, a fifth each. A payroll, excise or customs change is spread gross, as D3 counts what households pay (the budget's figures above count it net of the 25% income-tax offset); a booked line net of its own offset is grossed up where D3's map says so (the education fund, 1/0.875). A labeled estimate: no behavior, and the keys are D3's averages over FY2030-39."));
+      ". Each line is spread by the D3 rows that key it (models/data/inputs/incidence-rows.csv), on " + D.fifths.keys_note + "; " + D.fifths.households_m + " million households, a fifth each. A payroll, excise or customs change is spread gross, as D3 counts what households pay (the budget's figures above count it net of the 25% income-tax offset); a booked line net of its own offset is grossed up where D3's map says so (the education fund and paid leave, 1/0.875; the VAT, 1/0.75). A labeled estimate: no behavior, and the keys are D3's averages over FY2030-39."));
     var below = F.per_hh.slice(0, 4).filter(function (v) { return v < -D.fifths.goals.f2.value; }).length;
     if (below) box.appendChild(el("p", { class: "note" }, "A fifth below the top loses more than F2's booked margin ($" + D.fifths.goals.f2.value + ") in FY" + F.year + ": F2 could fail; a full run of the household model tells."));
     if (F.lines.length) {
       var dd = el("details"), ul = el("ul"); dd.appendChild(el("summary", null, "By line: what each change gives the fifths")); dd.appendChild(ul); box.appendChild(dd);
       F.lines.forEach(function (l) {
         ul.appendChild(el("li", null, l.label + " (" + (l.side === "out" ? "outlays" : "receipts") + "): " + bil(l.b) + " to households, spread " + l.q.map(bil).join(" / ") + " (Q1 to Q5) by " +
-          (l.key ? "the key " + l.key : (l.rows.length > 1 ? "the rows " : "the row ") + l.rows.join(", ") + (l.split ? ", split by their D3 amounts (an estimate)" : "")) + (Math.abs(l.w - 1) > 1e-6 ? "; D3 gives households " + Math.round(100 * l.w) + "% of it" : "") + "."));
+          (l.conv ? "nothing: a scoring convention in D3, which counts what households pay on other lines" : (l.key ? "the key " + l.key : (l.rows.length > 1 ? "the rows " : "the row ") + l.rows.join(", ") + (l.split ? ", split by their D3 amounts (an estimate)" : "")) + (Math.abs(l.w - 1) > 1e-6 ? "; D3 gives households " + Math.round(100 * l.w) + "% of it" : "")) + "."));
       });
     }
     if (F.none.length || F.cases.length) {

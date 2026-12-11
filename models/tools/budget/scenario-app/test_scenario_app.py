@@ -1146,14 +1146,14 @@ class TestGoalsAndFifths(unittest.TestCase):
         hh = DATA["fifths"]["households_m"] * 1e6 / 5
         for k, f in self.F.items():
             self.assertTrue(f["any"], k)
-            self.assertAlmostEqual(sum(f["q"]), f["dist"], places=9, msg=k)
+            self.assertAlmostEqual(sum(f["q"]), f["dist"], places=6, msg=k)   # the shares are stored to 8 places
             self.assertAlmostEqual(f["dist"], sum(l["b"] * l["w"] for l in f["lines"]), places=9, msg=k)
             for q in range(5):
                 self.assertAlmostEqual(f["per_hh"][q], f["q"][q] * 1e9 / hh, places=6, msg=k)
                 self.assertAlmostEqual(f["q"][q], sum(l["q"][q] for l in f["lines"]), places=9, msg=k)
             self.assertEqual(f["none"], [], k)
         # a line D3 keys whole spreads the whole change; HLT-2's two rows (1.28 of benefit, 0.28 of premium) net to one
-        for k in ("vat", "child", "leave", "surtax", "g1", "corp", "hlt2"):
+        for k in ("child", "surtax", "g1", "corp", "hlt2"):
             self.assertAlmostEqual(self.F[k]["dist"], self.F[k]["gain"], places=9, msg=k)
 
     def test_the_child_benefit_is_spread_on_the_measured_ctc_key(self):
@@ -1214,6 +1214,52 @@ class TestGoalsAndFifths(unittest.TestCase):
         self.assertEqual(o["f"]["lines"][0]["key"], "wages_cap")
         L = DATA["fifths"]["lines"]["LINE-EDU-REPLACEMENT-NET-OF-EXISTING-LAW-AND-"]["rec"]
         self.assertAlmostEqual(L["w"], 1 / 0.875, places=5)   # the education fund's contribution, grossed up as D3's map does
+
+    def test_every_keyed_line_agrees_with_d3s_own_classification(self):
+        # The reviewer and the lead on #692: every page line against models/bookings/household_reconciliation.py's whole
+        # classification (D3_GROUPS with their factors, the added rows, leave_split(), CONVENTION, TIMING, PUBLIC, BOUNDED)
+        F = DATA["fifths"]
+        L, classes = F["lines"], A.reconciliation_classes()
+        i40 = A.YB.index(2040)
+        page = {p["id"]: p["label"] for p in DATA["plan_lines"]}
+        for p in DATA["taxes"]["plan"]:
+            page.setdefault(p["id"], p["label"])
+        locked = {p["id"] for p in DATA["plan_lines"] if p["locked"]} | {p["id"] for p in DATA["taxes"]["plan"] if p["locked"]}
+
+        def cls(pid):
+            n = A.line_class_key(pid, page[pid])
+            return next((v for k, v in classes.items() if n == k or (len(k) > 40 and n.startswith(k))), None)
+        unclassified = [pid for pid in page if cls(pid) is None]
+        self.assertEqual(unclassified, [], "page lines household_reconciliation.py does not classify")
+        for pid in page:
+            c, kinds = cls(pid), {x[0] for x in cls(pid)}
+            sides = L.get(pid, {})
+            rows = {r for sd in sides.values() for r in sd["rows"]}
+            if kinds & {"D3", "ADDED", "G24"}:
+                allowed = {r for x in c for r in x[1]}
+                if not sides:   # only HLT-7 (its group has no booked comparison) and lines the page locks may stay unkeyed
+                    self.assertTrue(pid in locked or any(x[0] == "D3" and x[2] is None for x in c), pid)
+                self.assertTrue(rows <= allowed, "%s: %s not among %s" % (pid, sorted(rows - allowed), sorted(allowed)))
+            elif "CONVENTION" in kinds:
+                self.assertTrue(sides and all(sd["w"] == 0 for sd in sides.values()), pid)
+            else:   # PUBLIC, BOUNDED, TIMING: not keyed, with D3's reason
+                self.assertEqual(sides, {}, pid)
+                self.assertIn(pid, F["why"])
+            for x in c:   # a D3 group's own factor, as a household-gain weight
+                if x[0] == "D3" and x[2] not in (None, 1.0) and len(x[1]) == 1:
+                    sd = next(v for v in sides.values() if x[1][0] in v["rows"])
+                    self.assertAlmostEqual(abs(sd["w"]), abs(x[2]), places=5, msg=pid)
+        # the factors the reconciliation applies outside D3_GROUPS: leave_split() and S15 gross (G24_GROUP)
+        pl = L["LINE-PAID-LEAVE-ACTUAL-CONTRIBUTIONS-AND-BENE"]
+        self.assertAlmostEqual(pl["rec"]["w"], 1 / 0.875, places=5)
+        self.assertAlmostEqual(pl["out"]["w"], 1310.7 / 1353.1, places=3)   # benefits without administration, FY2030-39
+        self.assertAlmostEqual(L["SETTLEMENT-S15"]["rec"]["w"], 1 / 0.75, places=5)
+        self.assertEqual(L["SETTLEMENT-S21"]["rec"]["w"], 0)
+        self.assertAlmostEqual(L["SETTLEMENT-S17"]["out"]["w"], 0.3, places=6)
+        # the VAT lever moves S15 and S21 together: S15 gross is S15 plus S21 to rounding, so its whole spreads either way
+        v = next(l for l in self.F["vat"]["lines"] if l["label"].startswith("Settlement S15"))
+        s21 = next(l for l in self.F["vat"]["lines"] if l["label"].startswith("Settlement S21"))
+        self.assertAlmostEqual(v["b"] / 0.75, v["b"] + s21["b"], delta=0.05 * abs(v["b"]))
 
     def test_spending_with_no_household_key_is_not_modeled_and_a2_waits_for_a_full_run(self):
         o = node("var r=[Core.makeRecord('group','TT-DOD-PROC',{type:'pct',pct:-10,from:2030})];var g=Core.goals(r,[]);console.log(JSON.stringify({f:Core.fifths(r,[]),a2:g[3],d:g[0]}));") \
