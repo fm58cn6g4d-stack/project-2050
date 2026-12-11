@@ -1227,7 +1227,8 @@ var Core = (function () {
         res.lines.push({ label: name(p, r), side: p.side, b: g, q: qs, w: w, rows: k.rows || [], key: k.key || null, split: !!k.split });
         var tot = 0, first = null, last = null;
         p.d.forEach(function (v, i) { tot += s * v; if (Math.abs(v) > 1e-6) { if (first === null) first = BYS[i]; last = BYS[i]; } });
-        res.over.push({ label: name(p, r), side: p.side, b: tot / 1000, from: first, to: last, b40: g });
+        // what reaches households: D3's share of the line (w), as in the fifths (Codex on #692: CLI-1 gives households 30%)
+        res.over.push({ label: name(p, r), side: p.side, b: tot * w / 1000, line: tot / 1000, w: w, from: first, to: last, b40: g * w });
       });
     });
     (whatifs || []).forEach(function (id) { res.cases.push(id); res.any = true; });
@@ -1541,7 +1542,7 @@ if (typeof module !== "undefined") module.exports = Core;
         var yrs = o.from === o.to ? "in FY" + o.from : "over FY" + o.from + "-" + String(o.to).slice(2), a = "$" + Math.abs(o.b).toFixed(1) + "B";
         var what = o.side === "out" ? (o.b < 0 ? a + " less paid to people " + yrs + " (benefits and payments not made)" : a + " more paid to people " + yrs)
                                     : (o.b < 0 ? a + " more collected from people " + yrs : a + " less collected from people " + yrs + " (taxes or contributions not paid)");
-        ul3.appendChild(el("li", null, o.label + ": " + what + (Math.abs(o.b40) < 0.005 ? "; nothing in FY" + F.year + ", so the table above does not show it" : "") + "."));
+        ul3.appendChild(el("li", null, o.label + ": " + what + (Math.abs(o.w - 1) > 1e-6 ? " (D3 gives households " + Math.round(100 * o.w) + "% of the line's $" + Math.abs(o.line).toFixed(1) + "B)" : "") + (Math.abs(o.b40) < 0.005 ? "; nothing in FY" + F.year + ", so the table above does not show it" : "") + "."));
       });
     }
   }

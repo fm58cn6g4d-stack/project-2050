@@ -1079,6 +1079,14 @@ class TestGoalsAndFifths(unittest.TestCase):
         self.assertLess(out["b"], 0)
         self.assertLess(out["b"], 10 * out["b40"])   # far more than one year's
 
+    def test_what_the_year_hides_counts_only_what_reaches_households(self):
+        # Codex on #692: CLI-1 reaches households 30% (E1h), so its cumulative amounts are 30% of the line's
+        o = node("var f=Core.fifths([Core.makeRecord('plan','CLI-1',{from:2030,pct:-10})],[]);console.log(JSON.stringify(f.over));")
+        self.assertEqual(len(o), 2)
+        for x in o:
+            self.assertAlmostEqual(x["w"], 0.3, places=6)
+            self.assertAlmostEqual(x["b"], 0.3 * x["line"], places=9)
+
     def test_spending_with_no_household_key_is_not_modeled_and_a2_waits_for_a_full_run(self):
         o = node("var r=[Core.makeRecord('group','TT-DOD-PROC',{type:'pct',pct:-10,from:2030})];var g=Core.goals(r,[]);console.log(JSON.stringify({f:Core.fifths(r,[]),a2:g[3],d:g[0]}));") \
             if any(g["id"] == "TT-DOD-PROC" for g in DATA["groups"]) else None
