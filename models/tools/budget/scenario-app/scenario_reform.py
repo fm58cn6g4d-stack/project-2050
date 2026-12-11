@@ -18,6 +18,8 @@ lines scaled) becomes one revenue row; a plan-line edit on a line that carries i
 (a revenue row), and an edit the page locks (a line paid by a dedicated fund) is left out and listed under
 `not_recomputed` (Espen's answer B, v2). A what-if case becomes its receipt and outlay rows; the rate case adds
 interest directly, which a `rows` reform cannot express, so it is listed under `not_recomputed` and left out.
+A policy lever (round 3, step 2) is stored like a plan-line edit, every year to FY2056 by account with its own receipts, and
+becomes the same rows; it is never locked, and its conflicts (a lever and a percent edit on one line, or two levers) are flagged.
 `scenario.flags` names what the recompute cannot fix: a plan-line edit scales outlays only, an edit and a what-if on the
 same booked line count twice, a cut to an account the national health plan replaces counts twice, and a scenario
 made on other inputs carries changes measured on another baseline (flagged, not refused).
@@ -25,7 +27,7 @@ made on other inputs carries changes measured on another baseline (flagged, not 
 import argparse, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-KIND = {"group": "Program group", "account": "Account", "plan": "Plan line", "tax": "Tax line", "plantax": "The plan's tax line"}
+KIND = {"group": "Program group", "account": "Account", "plan": "Plan line", "tax": "Tax line", "plantax": "The plan's tax line", "lever": "Policy lever"}
 TAX_KINDS = ("tax", "plantax")   # R24.6: edits by tax source: a receipts change only, stored as `rev` ($M)
 # The booked lines each what-if case takes out (build_scenario_app.what_ifs): an edit to the same line counts twice
 WHATIF_LINES = {"vat": ("SETTLEMENT-S15", "SETTLEMENT-S16"), "states": ("HLT-7", "HLT-9", "SETTLEMENT-S05"), "healthcap": ("HLT-7",)}
@@ -49,7 +51,7 @@ def _data(budget=None):
 def full_delta(part, rec, meta, gdp_plan):
     """Core.fullDelta: an edit part's change ($M) over the budget years."""
     BY, EY, YRS = meta["budget_years"], meta["edit_years"], meta["years"]
-    if rec["kind"] == "plan":
+    if rec["kind"] in ("plan", "lever"):   # a lever stores every year to FY2056, like a plan line
         return [float(v) for v in part["d"]]
     gdp = lambda y: meta["gdp_m"][YRS.index(y)] if y in YRS else gdp_plan[BY.index(y)] * 1000
     last = EY[-1]
@@ -111,6 +113,8 @@ def package_rows(pk, data):
 def locked(r, data):
     """Core.locked: why an edit waits for the full model (Espen's answer B), or None. A locked edit is left out of the
     page's figures and of the reform, and listed under `not_recomputed`."""
+    if r["kind"] == "lever":   # round 3, step 2: a lever moves its linked lines together; the builder checks none is locked on its own
+        return None
     if r["kind"] == "plan":
         pl = {p["id"]: p for p in data["plan_lines"]}.get(r["id"])
         return pl.get("locked") if pl else None
@@ -133,6 +137,9 @@ def flags(sc, data):
     pls = {p["id"]: p for p in data["plan_lines"]}
     for r in sc.get("records") or []:
         rid, lk = "%s:%s" % (r["kind"], r["id"]), locked(r, data)
+        if r["kind"] == "lever":
+            lever_flags(r, sc, data, out)
+            continue
         if lk:
             out.append(rid + ": locked until the full model recomputes it (" + lk + "); not added to the page's figures or the reform")
         if r["kind"] == "tax":
@@ -165,9 +172,73 @@ def flags(sc, data):
             out.append(rid + ": edits an account the national health plan replaces; a cut after the switch counts the saving twice")
         if r["kind"] != "plan" and any(pt["a"] in funds for pt in r.get("parts") or []):
             out.append(rid + ": edits Social Security or Medicare spending; the recompute moves unified deficits and debt, not the trust fund's balance or its tests")
+    out.extend(lever_conflicts(sc.get("records") or [], data))
     if sc.get("inputs_sha256") and sc["inputs_sha256"] != data["meta"]["inputs_sha256"]:
         out.append("made on other inputs (%s, now %s): its changes were measured on another baseline; reopen and remake its edits"
                    % (sc["inputs_sha256"], data["meta"]["inputs_sha256"]))
+    return out
+
+
+EDIT_NAME = {"plan": "plan-line", "plantax": "plan-tax-line", "tax": "tax-line", "group": "program-group", "account": "account"}
+
+
+def lever_flags(r, sc, data, out):
+    """Core.leverFlags: what the recompute cannot fix for a policy lever (round 3, step 2)."""
+    rid = "lever:" + r["id"]
+    lv = next((l for l in (data.get("levers") or {}).get("levers", []) if l["id"] == r["id"]), None) or {"params": []}
+    values = (r.get("rule") or {}).get("values") or {}
+    trust = {l["id"]: l.get("trust") for l in d_taxes(data)["lines"]}
+    if r.get("taxline"):
+        out.append(rid + ": a payroll-tax rate change is static: people and the economy are assumed not to respond, so a real rate change would raise (or lose) less than shown")
+        if trust.get(r["taxline"]):
+            out.append(rid + ": changes receipts credited to Social Security's or Medicare's trust funds; the recompute moves unified deficits and debt, not the trust fund's balance or its tests")
+    if r.get("fund"):
+        out.append(rid + ": paid by the " + r["fund"] + "; the fund's rate is held, as decided (DEC-2026-12-06-03, -04), so the whole change reaches the general fund; the recompute adds it as rows, not through the fund")
+    if any(p["id"] in values and p["badge"] != "live-exact" for p in lv["params"]):
+        out.append(rid + ": a labeled estimate: the booked path scaled or moved in time, not a new run of the budget or household model")
+    mine = [x[0] for x in r.get("rows") or []]
+    lines = {c["id"]: c.get("lines") or [] for c in data["whatifs"]}
+    for cid in sc.get("whatifs") or []:
+        for l in tuple(WHATIF_LINES.get(cid, ())) + tuple(lines.get(cid, ())):
+            if l in mine:
+                out.append(rid + " and the what-if " + cid + " both change " + l + ": counted twice")
+
+
+def lever_keys(r):
+    """Core.leverKeys: the edits on the same booked line that a lever's rows would meet."""
+    k = {}
+    for rid, side, src in r.get("rows") or []:
+        if src == "tax":
+            k["tax:" + rid[4:]] = rid
+        elif src == "net":
+            k["plantax:SETTLEMENT-S04"] = k["plan:SETTLEMENT-S04"] = "SETTLEMENT-S04"
+        else:
+            k["plan:" + rid] = rid
+            if side == "rec":
+                k["plantax:" + rid] = rid
+    return k
+
+
+def lever_conflicts(records, data):
+    """Core.leverConflicts: one lever per line. A lever and a plan-line, plan-tax or tax-line edit on one line, or two levers
+    on one line, count it twice; both are named."""
+    out = []
+    ls = [r for r in records if r["kind"] == "lever" and r.get("rows")]
+    for lr in ls:
+        keys = lever_keys(lr)
+        for r in records:
+            if r["kind"] == "lever" or "%s:%s" % (r["kind"], r["id"]) not in keys or locked(r, data):
+                continue
+            out.append("Conflict: the lever \u201c" + lr["label"] + "\u201d and the " + EDIT_NAME[r["kind"]] + " edit " + r["kind"] + ":" + r["id"] +
+                       " both change " + keys["%s:%s" % (r["kind"], r["id"])] + ": counted twice; keep one of them")
+    for i in range(len(ls)):
+        for j in range(i + 1, len(ls)):
+            a = [x[0] for x in ls[i]["rows"]]
+            b = [x[0] for x in ls[j]["rows"]]
+            shared = [x for q, x in enumerate(b) if x in a and b.index(x) == q]
+            if shared:
+                out.append("Conflict: the levers \u201c" + ls[i]["label"] + "\u201d and \u201c" + ls[j]["label"] + "\u201d both change " +
+                           ", ".join(shared) + ": counted twice; keep one lever per line")
     return out
 
 

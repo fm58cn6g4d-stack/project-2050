@@ -24,9 +24,9 @@ def core_js():
     return t[t.index("/*CORE-START*/"):t.index("/*CORE-END*/")]
 
 
-def node(script):
-    """Run `script` with Core initialized on the page's data; it must print one JSON value."""
-    js = core_js() + "\nCore.init(" + json.dumps(DATA) + ");\n" + script
+def node(script, data=None):
+    """Run `script` with Core initialized on the page's data (or on `data`); it must print one JSON value."""
+    js = core_js() + "\nCore.init(" + json.dumps(DATA if data is None else data) + ");\n" + script
     r = subprocess.run(["node", "-"], input=js, capture_output=True, text=True, timeout=120)
     if r.returncode:
         raise AssertionError(r.stderr)
@@ -575,6 +575,236 @@ console.log(JSON.stringify({rf:Core.reform(sc), j:Core.exportJSON(sc)}));""")
             self.assertAlmostEqual(o[i], wfb[y]["revenue_bn"], places=2)
         self.assertIn("never in them", PAGE)
         self.assertNotIn("\"te\"", re.sub(r"function teTable[\s\S]*?function renderTaxDetail", "", core_js()))   # Core never reads them
+
+
+# ---------------------------------------------------------------- round 3, step 2: the lever card
+LV = A._module("sa_levers_test", A.LEVERS_PY)
+REG = LV.read(A.LEVERS_CSV)
+BOOKED = LV.booked_rows()
+I40 = A.YB.index(2040)
+
+
+def with_lever_copy(src_id, new_id):
+    """The page's data with one lever copied under a new ID: it moves the same lines, so two levers share them."""
+    d = json.loads(json.dumps(DATA))
+    lv = next(l for l in d["levers"]["levers"] if l["id"] == src_id)
+    d["levers"]["levers"].append(dict(json.loads(json.dumps(lv)), id=new_id, name=lv["name"] + " (copy)"))
+    return d
+
+
+class TestLeverCard(unittest.TestCase):
+    def test_the_page_reads_the_registry(self):
+        lv = DATA["levers"]["levers"]
+        self.assertEqual(len(lv), LV.LEVER_COUNT)
+        self.assertEqual(sum(len(l["params"]) for l in lv), len(REG))
+        for l in lv:   # one plain sentence each, and every parameter carries its badge, range and the plan's value
+            self.assertTrue(l["sentence"].endswith("."), l["id"])
+            for p in l["params"]:
+                self.assertIn(p["badge"], LV.BADGES)
+                self.assertTrue(p["min"] <= p["plan"] <= p["max"], (l["id"], p["id"]))
+        self.assertIn("2.88%", next(l for l in lv if l["id"] == "VAT")["sentence"])   # the sentence is built from the registry's plan value
+
+    def test_every_moved_row_is_the_registrys_booked_row(self):
+        """The page's own paths for the rows a lever moves are the registry's booked rows (to the page's $M rounding)."""
+        rows = sorted({(m[0], m[1]) for l in DATA["levers"]["levers"] for p in l["params"] for m in p["moves"]})
+        o = node("var out={};%s.forEach(function(k){var r=Core.leverRows(k[0],k[1]); out[k.join('|')]=!r?null:r.kind==='out'?r.parts.reduce(function(a,pt){return a.map(function(v,i){return v+pt.path[i];});},pt0()):r.path;});console.log(JSON.stringify(out));function pt0(){var z=[];for(var i=0;i<%d;i++)z.push(0);return z;}" % (json.dumps(rows), len(A.YB)))
+        for (rid, side) in rows:
+            got = o["%s|%s" % (rid, side)]
+            self.assertIsNotNone(got, "%s:%s" % (rid, side))
+            want = BOOKED[(rid, side)]
+            for i, y in enumerate(A.YB):
+                self.assertAlmostEqual(got[i], want[y] * 1000, delta=max(25.0, 0.002 * abs(want[y]) * 1000), msg="%s:%s FY%d" % (rid, side, y))   # a line of many accounts, each rounded to $M
+
+    def test_no_edits_is_the_booked_plan_and_a_lever_at_the_plans_numbers_changes_nothing(self):
+        o = node("""
+var T0=Core.totals([],[]), out={};
+Core.levers().forEach(function(l){ var v={}; l.params.forEach(function(p){v[p.id]=p.plan;});
+  var r=Core.makeLever(l.id,v), T=Core.totals([r],[]);
+  out[l.id]={values:Object.keys(r.rule.values).length, parts:r.parts.length, rev:!!r.rev, same:JSON.stringify(T)===JSON.stringify(T0), none:JSON.stringify(Core.totals([Core.makeLever(l.id,{})],[]))===JSON.stringify(T0)};});
+console.log(JSON.stringify(out));""")
+        self.assertEqual(len(o), LV.LEVER_COUNT)
+        for lid, x in o.items():
+            self.assertEqual((x["values"], x["parts"], x["rev"], x["same"], x["none"]), (0, 0, False, True, True), lid)
+
+    def test_a_lever_set_back_to_the_plans_numbers_leaves_no_change(self):
+        o = node("""
+var T0=Core.totals([],[]), r=Core.makeLever('VAT',{rate:2.5}), T1=Core.totals([r],[]);
+var back=Core.makeLever('VAT',{rate:2.88}), T2=Core.totals([back],[]);
+console.log(JSON.stringify({moved:Core.pct(T1,'debt_public',2056)-Core.pct(T0,'debt_public',2056), n:Object.keys(back.rule.values).length, same:JSON.stringify(T2)===JSON.stringify(T0)}));""")
+        self.assertGreater(o["moved"], 0.5)   # 2.5% raises FY2056 debt by about 0.9 points (the blunt percent cut of S15 alone gave 1.5)
+        self.assertLess(o["moved"], 1.3)
+        self.assertEqual((o["n"], o["same"]), (0, True))
+
+    def test_each_live_response_kind_reproduces_its_registry_figure(self):
+        """per_unit and scale_booked: one step more of a parameter moves FY2040's deficit by the registry's per-unit figure
+        times the step; shift, stretch and a larger step of every parameter equal the registry's reference rule `delta()`
+        in every year (the page rounds paths to $M)."""
+        kinds = {}
+        o = node("""
+var out={};
+Core.levers().forEach(function(l){ l.params.forEach(function(p){
+  var live=Core.leverLive(p), up=p.plan+(p.response==='shift'||p.response==='stretch'?2:3*(p.step||1)); if(up>p.max) up=p.plan-(up-p.plan);
+  var one=p.plan+(p.step||1); if(one>p.max) one=p.plan-(p.step||1);
+  var a=Core.makeLever(l.id,(function(){var v={};v[p.id]=up;return v;})()), b=Core.makeLever(l.id,(function(){var v={};v[p.id]=one;return v;})());
+  var q=function(r){var t=Core.recordTotal(r), v=Core.recordRev(r); return t.map(function(x,i){return (x-v[i])/1000;});};
+  out[l.id+'|'+p.id]={live:live, up:up, one:one, d:q(a), d1:q(b)[%d], pu:p.per_unit, step:p.step, resp:p.response};});});
+console.log(JSON.stringify(out));""" % I40)
+        checked = 0
+        for r in REG:
+            x = o["%s|%s" % (r["lever_id"], r["param_id"])]
+            kinds[r["response"]] = kinds.get(r["response"], 0) + 1
+            if not x["live"]:
+                continue
+            ref = LV.delta(r, x["up"], BOOKED)
+            for i, y in enumerate(A.YB):
+                self.assertAlmostEqual(x["d"][i], ref[y], delta=max(0.04, 0.002 * abs(ref[y])), msg="%s.%s FY%d" % (r["lever_id"], r["param_id"], y))
+            if x["resp"] in ("per_unit", "scale_booked") and x["pu"] is not None:
+                step = x["one"] - float(r["plan_value"])
+                self.assertAlmostEqual(x["d1"], x["pu"] * step, delta=max(0.01, 0.002 * abs(x["pu"] * step)), msg="%s.%s per unit" % (r["lever_id"], r["param_id"]))
+            checked += 1
+        self.assertEqual(set(kinds), {"shift", "stretch", "per_unit", "scale_booked"})   # every live kind is in the registry and was run
+        self.assertGreater(checked, 170)
+
+    def test_linked_lines_move_together(self):
+        o = node("""
+var r=Core.makeLever('VAT',{rate:2.5}), s=Core.makeLever('VAT',{start:2037});
+var lines=function(x){var m={};x.parts.forEach(function(p){m[p.line]=1;});x.revparts.forEach(function(p){m[p.rid]=1;});return Object.keys(m).sort();};
+console.log(JSON.stringify({rate:lines(r), start:lines(s), rows:r.rows.map(function(x){return x[0]+':'+x[1];}).sort()}));""")
+        four = ["SETTLEMENT-S15", "SETTLEMENT-S16", "SETTLEMENT-S20", "SETTLEMENT-S21"]
+        self.assertEqual(o["rate"], four)    # the VAT card moves S15, S16, S20 and S21 together
+        self.assertEqual(o["start"], four)
+        # the rebate's own number moves only the rebate; the surtax lever moves its two lines and S04's netting of it
+        o = node("var r=Core.makeLever('VAT',{rebate:100}); var s=Core.makeLever('SURTAX',{points:2}); console.log(JSON.stringify({a:r.rows, b:s.rows.map(function(x){return x[0];})}));")
+        self.assertEqual([x[0] for x in o["a"]], ["SETTLEMENT-S16"])
+        self.assertEqual(o["b"], ["SETTLEMENT-S14", "SETTLEMENT-S23", "SETTLEMENT-S04-SURTAX-NETTING"])
+
+    def test_the_vat_card_corrects_the_blunt_edit(self):
+        """The design's task 3: the VAT at 2.5%. Receipts fall about $34B and the rebate about $9.7B in FY2040 (the design's
+        per-point arithmetic), and the price step follows; a percent cut of S15 alone overstates the cost."""
+        o = node("""
+var r=Core.makeLever('VAT',{rate:2.5}), b=Core.makeRecord('plantax','SETTLEMENT-S15',{type:'pct',pct:-13.2,from:2035,values:{}});
+var line=function(rid){var o=0;r.parts.forEach(function(p){if(p.line===rid)o+=p.d[%d];});var v=0;r.revparts.forEach(function(p){if(p.rid===rid)v+=p.d[%d];});return [o,v];};
+var T0=Core.totals([],[]), d=function(x){return Core.pct(Core.totals(x,[]),'debt_public',2056)-Core.pct(T0,'debt_public',2056);};
+console.log(JSON.stringify({s15:line('SETTLEMENT-S15'),s16:line('SETTLEMENT-S16'),s20:line('SETTLEMENT-S20'),s21:line('SETTLEMENT-S21'),lever:d([r]),blunt:d([b])}));""" % (I40, I40))
+        self.assertAlmostEqual(o["s15"][1], -34.3e3, delta=0.2e3)
+        self.assertAlmostEqual(o["s16"][0], -9.7e3, delta=0.2e3)
+        self.assertLess(o["s20"][0], 0)
+        self.assertLess(o["s21"][1], 0)
+        self.assertLess(o["lever"], o["blunt"])
+
+    def test_the_unsettled_and_the_unmodeled_change_nothing(self):
+        # the child benefit's two amounts have no per-unit figure (the registry says so): the badge shows, nothing changes
+        o = node("""
+var p=Core.lever('CHILD-BENEFIT').params.filter(function(x){return x.id==='amount_6_17';})[0];
+var r=Core.makeLever('CHILD-BENEFIT',{amount_6_17:340,amount_under_6:400}), T0=Core.totals([],[]);
+console.log(JSON.stringify({live:Core.leverLive(p), n:Object.keys(r.rule.values).length, same:JSON.stringify(Core.totals([r],[]))===JSON.stringify(T0)}));""")
+        self.assertEqual((o["live"], o["n"], o["same"]), (False, 0, True))
+        # a runs and a none response (none are in the registry yet) show their badge and change nothing
+        d = json.loads(json.dumps(DATA))
+        vat = next(l for l in d["levers"]["levers"] if l["id"] == "VAT")
+        for p in vat["params"]:
+            p["response"] = "runs" if p["id"] == "rate" else "none"
+        o = node("var r=Core.makeLever('VAT',{rate:2.5,rebate:100,start:2037}); console.log(JSON.stringify({n:Object.keys(r.rule.values).length, live:Core.lever('VAT').params.map(Core.leverLive)}));", d)
+        self.assertEqual((o["n"], o["live"]), (0, [False, False, False]))
+        # the child benefit's start and phase-in are live
+        o = node("var r=Core.makeLever('CHILD-BENEFIT',{'FAM-1.start':2032}); console.log(JSON.stringify({n:r.parts.length, v:r.rule.values}));")
+        self.assertGreater(o["n"], 0)
+
+    def test_stretch_and_shift_compose_in_a_fixed_order(self):
+        o = node("""
+var a=Core.makeLever('PAID-LEAVE',{'FAM-3.start':2032}), b=Core.makeLever('PAID-LEAVE',{'FAM-3.start':2032,'FAM-3.ramp':3});
+var t=function(r){return Core.recordTotal(r);}, p=Core.pln('LINE-PAID-LEAVE-ACTUAL-CONTRIBUTIONS-AND-BENE'), base=Core.planBase(p);
+console.log(JSON.stringify({a:t(a), b:t(b), base:base}));""")
+        base = o["base"]
+        self.assertEqual(o["a"][1], -base[1])   # FY2030: starting in FY2032 takes away the FY2030 benefits
+        self.assertAlmostEqual(o["a"][3], base[1] - base[3], delta=1.0)   # FY2032 pays what FY2030 paid
+        self.assertNotEqual(o["a"][3], o["b"][3])   # a longer phase-in is a different path (FY2032: the first year of the later start)
+
+    def test_conflicts_are_named_in_your_changes(self):
+        import scenario_reform as SR
+        d = with_lever_copy("VAT", "VAT2")
+        o = node("""
+var sc=function(rs){return {name:'c',records:rs,whatifs:[],pkg:{on:false}};};
+var lev=Core.makeLever('VAT',{rate:2.5}), pt=Core.makeRecord('plantax','SETTLEMENT-S15',{type:'pct',pct:-10,from:2030,values:{}}),
+    pl=Core.makeRecord('plan','FAM-1',{type:'pct',pct:-10,from:2030,values:{}}), lev2=Core.makeLever('VAT2',{rate:2.0}),
+    ch=Core.makeLever('CHILD-BENEFIT',{'FAM-1.start':2032}), pt2=Core.makeRecord('plantax','G11',{type:'pct',pct:10,from:2030,values:{}});
+var out={};
+out.lever_and_percent=Core.flags(sc([lev,pt]));
+out.child_and_plan=Core.flags(sc([ch,pl]));
+out.two_levers=Core.flags(sc([lev,lev2]));
+out.clean=Core.flags(sc([lev,pt2,pl]));
+out.whatif=Core.flags({name:'w',records:[lev],whatifs:['vat'],pkg:{on:false}});
+out.json=[Core.exportJSON(sc([lev,pt])),Core.exportJSON(sc([ch,pl])),Core.exportJSON(sc([lev,lev2])),Core.exportJSON(sc([lev,pt2,pl])),Core.exportJSON({name:'w',records:[lev],whatifs:['vat'],pkg:{on:false}})];
+console.log(JSON.stringify(out));""", d)
+        has = lambda flags, *words: [f for f in flags if f.startswith("Conflict") and all(w in f for w in words)]
+        self.assertEqual(len(has(o["lever_and_percent"], "The VAT and its rebate", "plantax:SETTLEMENT-S15", "counted twice")), 1)
+        self.assertEqual(len(has(o["child_and_plan"], "The child benefit (FAM-1)", "plan:FAM-1", "counted twice")), 1)
+        self.assertEqual(len(has(o["two_levers"], "(copy)", "SETTLEMENT-S15", "SETTLEMENT-S21", "keep one lever per line")), 1)
+        self.assertEqual([f for f in o["clean"] if f.startswith("Conflict")], [])   # other lines: no conflict
+        self.assertTrue(any("what-if vat both change SETTLEMENT-S15" in f for f in o["whatif"]))
+        for fl, js in zip((o["lever_and_percent"], o["child_and_plan"], o["two_levers"], o["clean"], o["whatif"]), o["json"]):
+            self.assertEqual(fl, js["flags"])   # the page's flags are the export's
+            sc = dict(js, whatifs=js["whatifs"])
+            self.assertEqual(SR.flags(sc, d), fl, "scenario_reform.py's flags are the page's")
+
+    def test_the_change_list_reads_a_lever_as_a_plain_sentence(self):
+        o = node("""
+var r=Core.makeLever('VAT',{rate:2.5,start:2037}), c=Core.makeLever('CHILD-BENEFIT',{'FAM-1.start':2032,'FAM-1.ramp':3}), g=Core.makeLever('SURTAX',{points:4});
+console.log(JSON.stringify([Core.leverText(r.rule),Core.leverText(c.rule),Core.leverText(g.rule),Core.leverFmt(9500,'$ a year'),Core.leverFmt(300,'$ a month'),Core.leverFmt(1,'years')]));""")
+        self.assertEqual(o[0], "VAT rate: 2.5% (the plan's 2.88%); First year of the VAT (two-year phase-in): FY2037 (the plan's FY2035)")
+        self.assertEqual(o[1], "FAM-1: first year: FY2032 (the plan's FY2030); FAM-1: years to phase in: 3 years (the plan's 1 year)")
+        self.assertEqual(o[2], "Surtax points above $100K single, $200K joint: 4 points (the plan's 3 points)")
+        self.assertEqual(o[3:], ["$9,500 a year", "$300 a month", "1 year"])
+
+    def test_a_lever_counts_in_the_trust_funds_and_the_categories(self):
+        """The Social Security payroll lever is the same change as the tax-line edit by points: the same totals, the same trust
+        fund balance, and a response range; the budget by category still adds up with a lever in it."""
+        o = node("""
+var lev=Core.makeLever('SS-PAYROLL',{rate:13.4}), tax=Core.makeRecord('tax','pay_ss',{type:'ratepts',pct:1,from:2029,values:{}});
+var Tl=Core.totals([lev],[]), Tt=Core.totals([tax],[]);
+var Q=Core.byCategory([lev,Core.makeLever('VAT',{rate:2.5}),Core.makeLever('CHILD-BENEFIT',{'FAM-1.start':2032})],[],{on:false}), T=Core.totals([lev,Core.makeLever('VAT',{rate:2.5}),Core.makeLever('CHILD-BENEFIT',{'FAM-1.start':2032})],[]);
+console.log(JSON.stringify({debt:[Tl.debt_public,Tt.debt_public], rev:[lev.rev,tax.rev], gross:[lev.ssgross,tax.gross], ss:[Core.socialSecurity([lev]).balance, Core.socialSecurity([tax]).balance, Core.socialSecurity([]).balance],
+  resp:[Core.response(lev), Core.response(tax)], Q:Q, T:T}));""")
+        for a, b in zip(*o["debt"]):
+            self.assertAlmostEqual(a, b, delta=0.05)
+        for a, b in zip(*o["rev"]):
+            self.assertAlmostEqual(a, b, delta=max(0.5, 1e-5 * abs(a)))   # the tax edit's point share is rounded to six places
+        for a, b in zip(*o["gross"]):
+            self.assertAlmostEqual(a, b, delta=max(0.5, 1e-5 * abs(a)))
+        self.assertAlmostEqual(o["ss"][0], o["ss"][1], places=4)
+        self.assertGreater(o["ss"][0], o["ss"][2])
+        self.assertEqual(o["resp"][0], o["resp"][1])
+        Q, T = o["Q"], o["T"]
+        cats = ["rev_individual", "rev_payroll", "rev_corporate", "rev_customs", "rev_other", "unpl_rev"]
+        for i in range(len(A.YB)):
+            c = Q["scen"]
+            self.assertAlmostEqual(c["mand"][i] + c["disc"][i] + c["unpl_out"][i], T["primary_spending"][i], delta=0.01)
+            self.assertAlmostEqual(sum(c[k][i] for k in cats), T["revenue"][i], delta=0.01)
+
+    def test_a_lever_is_remade_from_its_rule_and_exported(self):
+        import scenario_reform as SR
+        o = node("""
+var r=Core.makeLever('PELL',{maximum:10500,'EDU-5.start':2031}), again=Core.makeRecord('lever','PELL',r.rule);
+var sc={name:'L',records:[r],whatifs:[],pkg:{on:false}}, j=Core.exportJSON(sc);
+console.log(JSON.stringify({same:JSON.stringify(r)===JSON.stringify(again), rule:r.rule, j:j, rf:Core.reform(sc)}));""")
+        self.assertTrue(o["same"])
+        self.assertEqual(o["rule"], {"lever": "PELL", "values": {"maximum": 10500, "EDU-5.start": 2031}})
+        self.assertEqual(o["j"]["edits"][0]["kind"], "lever")
+        py = SR.reform_from_scenario(o["j"], DATA)
+        self.assertEqual(py["rows"], o["rf"]["rows"])   # the page and run.py's hand-off agree on a lever
+        self.assertEqual(py["scenario"]["flags"], o["rf"]["scenario"]["flags"])
+
+    def test_the_fund_paid_lines_count_in_full_and_say_so(self):
+        o = node("var r=Core.makeLever('T-HEALTH',{'HLT-7.start':2032}); console.log(JSON.stringify({fund:r.fund||null, locked:Core.locked(r), n:r.parts.length, fundrev:r.fundrev?r.fundrev.every(function(v){return v===0;}):null}));")
+        self.assertEqual(o["fund"], "health fund")
+        self.assertIsNone(o["locked"])
+        self.assertGreater(o["n"], 0)
+        self.assertTrue(o["fundrev"])   # the fund's rate is held, as decided: no response row
+
+    def test_the_form_under_a_line_says_change_the_money_directly(self):
+        self.assertIn("Change the money directly", PAGE)
+        self.assertIn("Back to the plan's numbers", PAGE)
+        self.assertNotIn("Change this line\"", PAGE)
 
 
 if __name__ == "__main__":
