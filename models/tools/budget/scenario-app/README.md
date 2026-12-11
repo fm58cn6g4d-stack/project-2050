@@ -46,6 +46,8 @@ Its second step (0.5.1) adds two fidelity items (diagnosis F7, F5), neither of w
 | `scenario_reform.py` | A saved scenario as a `rows` reform on the booked plan for `run.py` (R24.4b): the page's own arithmetic in Python, one outlay row per edit (and a revenue row where a plan line carries its own receipts), the what-ifs' rows and a package's rows. The rate case and locked edits are listed as not recomputed. `run.py --reform` calls it on a scenario file itself |
 | `scenario-template.html` | The page's template (no figures). Its `CORE` script block holds all the arithmetic, so the tests run it under Node |
 | `scenario-app.html` | The generated page. Never edit it by hand. Published as a private Claude artifact (link in the note) |
+| `levers.py` | Round 3, step 1 (design: [`scenario-app-round3-design.md`](../../../../dossiers/foundations/fair-financing/notes/scenario-app-round3-design.md), part 3): builds and checks the lever registry, `models/data/budget/levers.csv`, the design's first 25 levers (`DEC-2026-12-11-15`): twelve policy levers (the VAT's rate and rebate, the surtax's points, the corporate and payroll rates, G11's band and tier, the education fund's rate, the child benefit's amounts, Pell's maximum, SNAP's deduction, paid leave's start, INC-1's upper tier) and thirteen timing levers by plan area that hold every other bill line's first year and ramp. Plan values are read from the files that book them. `--check` fails if the registry is stale, a move is not a booked row, a plan value is off its source, a range misses it, a bill line's start or ramp is missing or doubled, or a change at the plan's values moves anything. `delta()` is a plain reference rule for each response; the page's own arithmetic is step 2. The page does not read the registry yet |
+| `test_levers.py` | The registry's tests: it is current and every rule holds; each rule fails when broken; no edits = the booked plan |
 | `test_scenario_app.py` | The checks: no edits equal the booked whole budget; the what-if cases reproduce their sources (151.0% and 136.1% in FY2056); the debt rule matches PR #573's rule of thumb; a group edit is stored by account, spread by baseline and the same in both views; shares below 1 count dollars once; edits hold their FY2036 share of GDP; the page is current |
 
 ## Decisions it follows
@@ -72,6 +74,7 @@ For spending edits the recompute and the page agree to rounding (the same rule o
 python3 models/tools/budget/scenario-app/build_scenario_app.py          # rebuild the page after the ledger changes
 python3 models/tools/budget/scenario-app/test_scenario_app.py           # the checks (needs Node.js)
 python3 models/tools/budget/scenario-app/scenario_reform.py SCENARIO.json # a saved scenario as a run.py reform
+python3 models/tools/budget/scenario-app/levers.py --check             # the lever registry (round 3, step 1)
 ```
 
 After a rebuild, republish the page to the same artifact so its link and saved scenarios stay.

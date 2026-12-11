@@ -260,6 +260,10 @@ python3 -W ignore::ResourceWarning "$TOOLS"/budget/accounts/test_insights.py 2>&
 echo "== 8h3. scenario app (R24.4a): the page from this run's ledger and whole budget, then its tests (the page's arithmetic under Node)"
 P2050_LEDGER_DIR="$BUILD/accounts" python3 "$TOOLS"/budget/scenario-app/build_scenario_app.py --out "$BUILD/scenario-app.html" --budget "$BUILD/whole-federal-budget.csv" --audit "$BUILD/recovery-budget-audit.csv"
 python3 -W ignore::ResourceWarning "$TOOLS"/budget/scenario-app/test_scenario_app.py 2>&1 | tail -1
+@ levers after accounts ~2
+echo "== 8h3c. lever registry (scenario app round 3, step 1): levers.csv from this run's ledger and the booked sources, every rule checked, then its tests"
+P2050_LEDGER_DIR="$BUILD/accounts" python3 "$TOOLS"/budget/scenario-app/levers.py --out "$BUILD/levers.csv"
+P2050_LEDGER_DIR="$BUILD/accounts" python3 -W ignore::ResourceWarning "$TOOLS"/budget/scenario-app/test_levers.py 2>&1 | tail -1
 @ contract after transportation ledger fiscal-baseline fiscal-model funds recovery-budget whole-federal accounts scenario-app ~4
 echo "== 8h3a. model-ledger contract (R24.3a, accounts/CONTRACT.md): manifest pins, the app-to-run.py round trip, decade sums"
 P2050_BUILD="$BUILD" P2050_LEDGER_DIR="$BUILD/accounts" P2050_BUDGET_CSV="$BUILD/whole-federal-budget.csv" P2050_AUDIT_CSV="$BUILD/recovery-budget-audit.csv" python3 -W ignore::ResourceWarning "$TOOLS"/budget/accounts/test_contract.py 2>&1 | tail -1
@@ -296,6 +300,7 @@ OUT=(
   'accounts/crosswalk-unmatched.csv|models/data/budget/accounts/crosswalk-unmatched.csv'
   'account-explorer.html|models/tools/budget/accounts/account-explorer.html'
   'scenario-app.html|models/tools/budget/scenario-app/scenario-app.html'
+  'levers.csv|models/data/budget/levers.csv'
   'budget-provisions.md|models/tools/budget/provisions.md'
   'budget-benchmarks.md|models/tools/budget/benchmarks.md'
   'budget-benchmarks.json|models/tools/budget/benchmarks.json'
