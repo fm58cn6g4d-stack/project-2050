@@ -981,6 +981,117 @@ console.log(JSON.stringify({same:JSON.stringify(r)===JSON.stringify(again), rule
         self.assertNotIn("Change this line\"", PAGE)
 
 
+class TestBalancer(unittest.TestCase):
+    """Round 3, step 6: "What else must give?": the size of another lever that holds FY2056 debt at the booked figure
+    or under the goal. It solves on the page's own arithmetic, checks itself by running it, stops at a parameter's edge,
+    and adds nothing to the scenario."""
+
+    SOLVE = """
+var B=Core.balanceDebt([],[],null), vat=Core.makeLever('VAT',{rate:2.5}), recs=[vat], out=[];
+Core.balanceOptions(recs).forEach(function(o){ if(o.edited) return;
+  var r=Core.balance(recs,[],null,o.lever,o.param,%s), p=Core.lever(o.lever).params.filter(function(q){return q.id===o.param;})[0];
+  var vv={}; vv[o.param]=r.value; var ran=Core.balanceDebt([Core.makeLever(o.lever,vv)].concat([vat]),[],null);   // applying the result by hand
+  out.push({lever:o.lever,param:o.param,resp:p.response,min:p.min,max:p.max,plan:p.plan,r:r,ran:ran});});
+console.log(JSON.stringify({B:B,start:Core.balanceDebt(recs,[],null),out:out}));"""
+
+    def test_every_live_lever_kind_lands_on_the_booked_figure(self):
+        o = node(self.SOLVE % "B")
+        self.assertGreater(o["start"], o["B"] + 0.5)   # the VAT cut worsens FY2056 debt
+        kinds, landed, edged = set(), 0, 0
+        for x in o["out"]:
+            r = x["r"]
+            self.assertTrue(r["ok"], x["lever"])
+            kinds.add(x["resp"])
+            self.assertAlmostEqual(x["ran"], r["landed"], places=6, msg=x["lever"])   # the page's own number is what applying it gives
+            self.assertGreaterEqual(r["value"], x["min"]); self.assertLessEqual(r["value"], x["max"])
+            if r.get("edge"):
+                edged += 1
+                self.assertGreater(r["short"], 0.005, x["lever"])
+            else:
+                landed += 1
+                self.assertAlmostEqual(r["landed"], o["B"], delta=0.005, msg="%s.%s lands on the booked figure" % (x["lever"], x["param"]))
+        self.assertEqual(kinds, {"per_unit", "scale_booked"})   # both live kinds that can be sized are run
+        self.assertGreaterEqual(landed, 8)
+        self.assertGreaterEqual(edged, 1)   # Pell's maximum cannot make up a point: it ends at its floor
+
+    def test_the_goal_aim_lands_just_under_100(self):
+        o = node(self.SOLVE.replace("rate:2.5", "rate:0") % "99.9")   # the VAT gone: debt well over the goal
+        self.assertGreater(o["start"], 100)
+        done = [x for x in o["out"] if not x["r"].get("edge")]
+        self.assertGreater(len(done), 3)
+        for x in done:
+            self.assertAlmostEqual(x["r"]["landed"], 99.9, delta=0.005, msg=x["lever"])
+            self.assertLess(x["r"]["landed"], 100)
+        for x in o["out"]:
+            if x["r"].get("edge"):
+                self.assertIn(x["r"]["value"], (x["min"], x["max"]))   # stopped at the edge of its range
+                self.assertGreater(x["r"]["landed"], 99.9)
+
+    def test_the_95_aim_lands_on_95(self):
+        o = node(self.SOLVE.replace("rate:2.5", "rate:0") % "95")
+        done = [x for x in o["out"] if not x["r"].get("edge")]
+        self.assertGreater(len(done), 3)
+        for x in done:
+            self.assertAlmostEqual(x["r"]["landed"], 95, delta=0.005, msg=x["lever"])
+        self.assertIn("Reach the 95% target", PAGE)
+
+    def test_a_lever_on_a_line_an_active_what_if_changes_is_blocked(self):
+        o = node("""
+var out={vat:Core.balanceClash(['vat'],'VAT','rate'), none:Core.balanceClash([],'VAT','rate'), other:Core.balanceClash(['vat'],'PELL','maximum'), all:{}};
+Core.balanceOptions([]).forEach(function(x){ var c=Core.balanceClash(['vat','states','rates'],x.lever,x.param); if(c.length) out.all[x.lever+'.'+x.param]=c; });
+console.log(JSON.stringify(out));""")
+        self.assertEqual((o["vat"], o["none"], o["other"]), (["vat"], [], []))   # the VAT what-if and the VAT card change the same lines
+        self.assertIn("VAT.rate", o["all"])
+        self.assertIn("the what-if", PAGE)
+
+    def test_a_size_out_of_range_stops_at_the_edge_and_says_how_far_short(self):
+        o = node("""
+var vat=Core.makeLever('VAT',{rate:0}), B=Core.balanceDebt([],[],null);
+var r=Core.balance([vat],[],null,'PELL','maximum',B), p=Core.lever('PELL').params[0], at=Core.balanceDebt([vat,Core.makeLever('PELL',{maximum:p.min})],[],null);
+console.log(JSON.stringify({r:r,min:p.min,at:at,B:B}));""")
+        r = o["r"]
+        self.assertEqual((r["ok"], r["edge"], r["value"]), (True, "min", o["min"]))
+        self.assertAlmostEqual(r["landed"], o["at"], places=6)
+        self.assertAlmostEqual(r["short"], o["at"] - o["B"], places=6)
+        self.assertGreater(r["short"], 1)
+
+    def test_the_solve_is_a_straight_line_in_the_size(self):
+        o = node("""
+var vat=Core.makeLever('VAT',{rate:2.5}), f=function(v){return Core.balanceDebt([vat,Core.makeLever('SURTAX',{points:v})],[],null);};
+console.log(JSON.stringify([f(3.5),f(4),f(4.5),f(5.5)]));""")
+        a, b, c, d = o
+        self.assertAlmostEqual(b - a, c - b, delta=2e-4)
+        self.assertAlmostEqual((d - c) / 1.0, (c - b) / 0.5, delta=2e-4)
+
+    def test_no_edits_is_the_booked_plan_and_nothing_is_booked(self):
+        o = node("""
+var B=Core.balanceDebt([],[],null), r=Core.balance([],[],null,'SURTAX','points',B), edits=[Core.makeLever('VAT',{rate:2.5})], snap=JSON.stringify(edits), T0=JSON.stringify(Core.totals(edits,[]));
+Core.balanceOptions(edits).forEach(function(o){ if(!o.edited) Core.balance(edits,[],null,o.lever,o.param,B); });
+console.log(JSON.stringify({r:r,B:B,none:Core.makeLever('SURTAX',{points:r.value}).rule.values,edits:JSON.stringify(edits)===snap,T:JSON.stringify(Core.totals(edits,[]))===T0,n:edits.length,opts:Core.balanceOptions([]).filter(function(x){return x.edited;}).length}));""")
+        self.assertEqual((o["r"]["already"], o["r"]["value"], o["none"], o["opts"]), (True, 3, {}, 0))   # at the booked plan nothing must give, and the plan's own size is no edit
+        self.assertAlmostEqual(o["B"], 96.6, places=1)
+        self.assertEqual((o["edits"], o["T"], o["n"]), (True, True, 1))   # solving adds and changes nothing
+
+    def test_a_lever_with_no_figure_is_refused_and_edited_levers_are_marked(self):
+        o = node("""
+var r=Core.balance([],[],null,'CHILD-BENEFIT','amount_6_17',90), opts=Core.balanceOptions([Core.makeLever('VAT',{rate:2.5})]);
+console.log(JSON.stringify({r:r,vat:opts.filter(function(x){return x.lever==='VAT';}).map(function(x){return x.edited;}),child:opts.filter(function(x){return x.lever==='CHILD-BENEFIT';}).length}));""")
+        self.assertFalse(o["r"]["ok"])
+        self.assertEqual((o["vat"], o["child"]), ([True, True], 0))   # not live: not offered
+
+    def test_the_pages_main_script_parses(self):
+        """The Core tests above run only the CORE block; this catches a syntax slip in the page's own script (the balancer's panel)."""
+        i = PAGE.index('<script>\n(function () {\n  "use strict";')
+        j = PAGE.index("</script>", i)
+        r = subprocess.run(["node", "--check", "-"], input=PAGE[i + len("<script>"):j], capture_output=True, text=True, timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+    def test_the_page_has_the_balancer(self):
+        for s in ('id="balancer"', "What else must give?", "Fill the card", "Accept the higher debt", "Package P4's trims", "Nothing is applied yet"):
+            self.assertIn(s, PAGE)
+        self.assertEqual(DATA["meta"]["app_version"], A.APP_VERSION)
+
+
 class TestGoalsAndFifths(unittest.TestCase):
     """Round 3, step 5 (design part 2, screen C): the six goals in one table, badged, and who gains and who pays by income
     fifth in FY2040 from the D3 keys of the lines changed. Display only: no booked figure moves."""
