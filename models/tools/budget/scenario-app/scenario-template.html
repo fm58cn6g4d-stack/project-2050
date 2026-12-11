@@ -136,6 +136,8 @@ details > summary { cursor: pointer; font-weight: 600; font-size: .9rem; padding
 .funds .note { margin: 0 }
 .basesel { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
 /* v5 (diagnosis N3-N6): the strip, tabs, saved list and fields on a phone; the chart zoom */
+.bal { display: grid; gap: 8px; font-size: .92rem; padding: 12px 14px; border: 1px solid var(--rule); border-radius: 8px }
+.bal h3, .bal p { margin: 0 } .bal table { width: 100% } .bal td.n, .bal th.n { text-align: right } .bal .edge { color: var(--warn) } .bal .row label { font-weight: 600 }
 .resp { font-size: .9rem; padding: 10px 12px; border: 1px dashed var(--rule); border-radius: 8px; display: grid; gap: 4px }
 .resp .resp-h { margin: 0; font-weight: 600 } .resp ul { margin: 0; padding-left: 20px; display: grid; gap: 4px } .resp .note { margin: 0 }
 .zoom { display: inline-flex; gap: 6px; align-items: center }
@@ -223,6 +225,7 @@ textarea, input[type="text"] { box-sizing: border-box }
   </div>
   <div class="kpis" id="kpis"></div>
   <div class="costline" id="costline"></div>
+  <div class="bal" id="balancer" hidden></div>
   <div class="resp" id="resp" hidden></div>
   <div class="funds" id="funds"></div>
   <div>
@@ -1170,6 +1173,58 @@ var Core = (function () {
   function browse() { return AREAS.map(function (a) { return { area: a, levers: LV.filter(function (lv) { return lv.area === a; }).map(function (lv) { return leverRow(lv, 0); }) }; }); }
   Core.find = find; Core.browse = browse; Core.words = words; Core.wordRank = rank;
 })();
+// The balancer (round 3, step 6; design part 2, screen D): "what else must give?". Given the scenario, one parameter of a
+// lever and a FY2056 debt to hit, it finds the size of that parameter that lands there, and returns it for the lever's card
+// to show. It reads the page's own arithmetic (Core.makeLever and Core.totals) and writes nothing: no edit is added, no
+// figure moves. A per_unit or scale_booked parameter moves the lever's rows in proportion to (value - plan), and the page's
+// debt rule is linear in a path, so FY2056 debt is a straight line in the parameter and one secant step lands on it; a
+// few more steps are taken, and the result is checked by running it, in case two parameters of a lever share a row (their
+// factors then multiply). The value is rounded to four decimals and the figure it lands on is the rounded value's own.
+// A size outside the parameter's allowed range stops at the edge and says how far it got.
+(function () {
+  var TOL = 0.005;   // points of FY2056 debt: what "lands on the target" means (the page shows one decimal)
+  function solvable(p) { return Core.leverLive(p) && (p.response === "per_unit" || p.response === "scale_booked"); }
+  function debt56(recs, wi, pk) { return Core.pct(Core.totals(recs, wi, pk), "debt_public", 2056); }
+  // every parameter the balancer can size, with whether its lever already has an edit in the scenario
+  function balanceOptions(records) {
+    var edited = {}, out = [];
+    (records || []).forEach(function (r) { if (r.kind === "lever") edited[r.id] = true; });
+    Core.levers().forEach(function (lv) { lv.params.forEach(function (p) { if (solvable(p)) out.push({ lever: lv.id, param: p.id, edited: !!edited[lv.id] }); }); });
+    return out;
+  }
+  // The size of lever `lid`'s parameter `pid` that puts FY2056 debt at `target` (% of GDP), the scenario's other edits as they are.
+  // Returns { ok, why } or { ok, from, value, landed, before, target, short, edge, already, flat }.
+  function balance(records, whatifs, pkg, lid, pid, target) {
+    var lv = Core.lever(lid), p = lv && lv.params.filter(function (q) { return q.id === pid; })[0];
+    if (!p || !solvable(p)) return { ok: false, why: "the page cannot size this one yet: it has no per-unit figure" };
+    var rest = (records || []).filter(function (r) { return !(r.kind === "lever" && r.id === lid); }), old = (records || []).filter(function (r) { return r.kind === "lever" && r.id === lid; })[0], base = {};
+    if (old) Object.keys(old.rule.values).forEach(function (k) { base[k] = old.rule.values[k]; });
+    var clamp = function (x) { return Math.min(p.max, Math.max(p.min, x)); };
+    var run = function (v) { var vv = {}; Object.keys(base).forEach(function (k) { vv[k] = base[k]; }); vv[pid] = v; return debt56(rest.concat([Core.makeLever(lid, vv)]), whatifs, pkg); };
+    var v0 = base[pid] !== undefined ? base[pid] : p.plan, f0 = run(v0), out = { ok: true, lever: lid, param: pid, from: v0, before: f0, target: target, min: p.min, max: p.max };
+    if (Math.abs(f0 - target) <= TOL) { out.already = true; out.value = v0; out.landed = f0; return out; }
+    var span = p.max - p.min, h = span / 10, v1 = v0 + h <= p.max ? v0 + h : v0 - h, f1 = run(v1);
+    if (Math.abs(f1 - f0) < 1e-9) { out.ok = false; out.flat = true; out.why = "it moves FY2056 debt too little to size"; return out; }
+    var x = v0, fx = f0;
+    for (var it = 0; it < 8; it++) {
+      var s = (f1 - f0) / (v1 - v0); if (Math.abs(s) < 1e-12) break;
+      x = clamp(v1 - (f1 - target) / s);
+      if (Math.abs(x - v1) < 1e-12) { fx = f1; break; }   // already there, or stuck on an edge
+      fx = run(x); v0 = v1; f0 = f1; v1 = x; f1 = fx;
+      if (Math.abs(fx - target) < 1e-7) break;
+    }
+    x = Math.round(clamp(x) * 10000) / 10000; if (x < p.min) x = p.min; if (x > p.max) x = p.max;
+    out.value = x; out.landed = run(x);
+    if (Math.abs(out.landed - target) > TOL && (x <= p.min + 1e-9 || x >= p.max - 1e-9)) { out.edge = x <= p.min + 1e-9 ? "min" : "max"; out.short = out.landed - target; }   // the range ends first
+    return out;
+  }
+  // the what-ifs switched on that already change a line this parameter moves (leverFlags calls that counted twice)
+  function balanceClash(whatifs, lid, pid) {
+    var lv = Core.lever(lid), p = lv && lv.params.filter(function (q) { return q.id === pid; })[0], mine = p ? p.moves.map(function (m) { return m[0]; }) : [];
+    return (whatifs || []).filter(function (c) { return Core.caseLines(c).some(function (l) { return mine.indexOf(l) >= 0; }); });
+  }
+  Core.balanceClash = balanceClash; Core.balance = balance; Core.balanceOptions = balanceOptions; Core.balanceDebt = debt56;
+})();
 if (typeof module !== "undefined") module.exports = Core;
 /*CORE-END*/
 </script>
@@ -1813,9 +1868,11 @@ if (typeof module !== "undefined") module.exports = Core;
     var lv = Core.lever(id); if (!lv) { S.sel = null; return renderDetail(); }
     var rec = findRec("lever", id), cur = {}, inputs = {}, i40 = BY.indexOf(2040);
     var start = !rec && pending && pending.kind === "lever" && pending.id === id ? pending.rule.values : null; pending = null;   // a "Start here" question fills the card without applying it
+    var bf = start && balFill && balFill.id === id ? balFill : null; balFill = null;   // the balancer fills it the same way (step 6)
     lv.params.forEach(function (p) { cur[p.id] = rec && rec.rule.values[p.id] !== undefined ? rec.rule.values[p.id] : start && start[p.id] !== undefined ? start[p.id] : p.plan; });
     box.appendChild(el("h3", null, lv.name));
     box.appendChild(el("p", { class: "note" }, lv.sentence));
+    if (bf) box.appendChild(balNote(bf));
     box.appendChild(el("p", { class: "note" }, "Where it lives: " + lv.source + ". Booked in the plan at the numbers beside each box; “no edits” is exactly the booked plan."));
     var card = el("form", { class: "card" }); box.appendChild(card);
     var msg = el("p", { class: "status", role: "status" });
@@ -1907,6 +1964,77 @@ if (typeof module !== "undefined") module.exports = Core;
   $("search").addEventListener("input", renderList); outSel.addEventListener("change", renderList); $("showFoot").addEventListener("change", renderList);
   $("unit").addEventListener("change", function () { S.unit = $("unit").value; renderTotals(); });
   $("base").addEventListener("change", function () { S.base = $("base").value; renderTotals(); });
+
+  // ---------------------------------------------------------------- "What else must give?" (round 3, step 6; design part 2, screen D)
+  // When the scenario puts FY2056 debt above the booked plan's, pick another lever and the page sizes it so debt comes back
+  // (Core.balance), then fills that lever's card for you to change. Nothing is applied or booked here: the filled card is an
+  // ordinary unapplied edit, and "Apply to the scenario" is still the only thing that adds it.
+  var balAim = "booked", balFill = null, BAL_FIRST = ["SURTAX", "CORP-RATE", "VAT"];
+  function balNote(bf) {
+    var r = bf.r, lv = Core.lever(bf.id), p = lv.params.filter(function (q) { return q.id === bf.param; })[0], aim = bf.aim === "goal" ? "the goal's 99.9%" : bf.aim === "margin" ? "the 95% target" : "the booked " + f1(bf.target) + "%";
+    return el("p", { class: "costline" + (r.edge ? " bad" : " ok") }, "Filled in by “What else must give?”: " + p.plain + " at " + Core.leverFmt(r.value, p.unit) + " " +
+      (r.edge ? "is the " + (r.edge === "min" ? "lowest" : "highest") + " the card allows, and with your other changes FY2056 debt would still be " + f1(r.landed) + "% (" + f1(r.short) + " points above " + aim + "). "
+        : "would bring FY2056 debt, with your other changes, to " + f1(r.landed) + "% (" + aim + "). ") + "Nothing is applied yet: change the number, press “Apply to the scenario”, or leave it.");
+  }
+  function balFillCard(lid, pid, r) {
+    var vals = {}; vals[pid] = r.value;
+    balFill = { id: lid, param: pid, r: r, aim: balAim, target: r.target };
+    setView("lever"); $("search").value = ""; S.sel = lid; pending = { kind: "lever", id: lid, rule: { values: vals } };
+    renderList(); renderDetail();
+    if (window.matchMedia && window.matchMedia("(max-width: 820px)").matches) { var fm = document.querySelector("#detail form"); (fm || $("detail")).scrollIntoView(); } else $("h-edit").scrollIntoView();
+  }
+  function renderBalancer() {
+    var box = $("balancer"); box.textContent = "";
+    var d56 = Core.pct(Core.totals(S.records, S.whatifs, S.pkg), "debt_public", 2056), b56 = Core.pct(BOOK, "debt_public", 2056), over = d56 - b56;
+    if (over <= 0.05) { box.hidden = true; return; }
+    box.hidden = false;
+    var target = balAim === "goal" ? M.goal_fy2056 - 0.1 : balAim === "margin" ? 95 : b56;
+    box.appendChild(el("h3", null, "What else must give?"));
+    box.appendChild(el("p", { class: "note" }, "Your changes put FY2056 debt " + f1(over) + " points above the booked plan (" + f1(d56) + "% against " + f1(b56) + "%). Pick another lever and this works out how big it would have to be to " +
+      (balAim === "goal" ? "bring debt just under the goal of 100%" : balAim === "margin" ? "bring debt to 95%, the target with a 5-point margin (DEC-2026-12-05-11)" : "hold debt at the booked figure") + ", then fills that lever's card for you to adjust. It never adds anything to your scenario."));
+    var aim = el("div", { class: "row" }), sel = el("select", { id: "balAim", "aria-label": "What to aim for" });
+    [["booked", "Hold FY2056 debt at the booked " + f1(b56) + "%"], ["goal", "Meet the goal: under 100% (aim 99.9%)"], ["margin", "Reach the 95% target (a 5-point margin under the goal)"]].forEach(function (o) { var op = el("option", { value: o[0] }, o[1]); if (o[0] === balAim) op.selected = true; sel.appendChild(op); });
+    sel.addEventListener("change", function () { balAim = sel.value; renderBalancer(); });
+    aim.appendChild(el("label", { for: "balAim" }, "Aim")); aim.appendChild(sel); box.appendChild(aim);
+    if (d56 <= target + 0.005) { box.appendChild(el("p", { class: "costline ok" }, "Already there: FY2056 debt is " + f1(d56) + "%, at or under " + f1(target) + "%. Nothing else must give for this aim.")); return; }
+    var opts = Core.balanceOptions(S.records), skipped = {}, rows = [];
+    opts.forEach(function (o) {
+      if (o.edited) { skipped[o.lever] = true; return; }
+      var lv = Core.lever(o.lever), p = lv.params.filter(function (q) { return q.id === o.param; })[0], r = Core.balance(S.records, S.whatifs, S.pkg, o.lever, o.param, target), vv = {};
+      var cf = Core.balanceClash(S.whatifs, o.lever, o.param).map(function (c) { return "the what-if " + c; });
+      if (r.ok) { vv[o.param] = r.value; cf = cf.concat(Core.leverConflicts(S.records.concat([Core.makeLever(o.lever, vv)])).filter(function (c) { return c.indexOf("“" + lv.name + "”") >= 0; })); }
+      rows.push({ lv: lv, p: p, r: r, cf: cf });
+    });
+    var first = rows.filter(function (x) { return BAL_FIRST.indexOf(x.lv.id) >= 0; }).sort(function (a, b) { return BAL_FIRST.indexOf(a.lv.id) - BAL_FIRST.indexOf(b.lv.id); }), more = rows.filter(function (x) { return BAL_FIRST.indexOf(x.lv.id) < 0; });
+    function table(list, extra) {
+      var tbl = el("table"), hr = el("tr");
+      ["Lever", "Plan → needed", "What it does", ""].forEach(function (h, k) { hr.appendChild(el("th", { class: k === 1 ? "n" : "" }, h)); }); tbl.appendChild(hr);
+      list.forEach(function (x) {
+        var tr = el("tr"), r = x.r, name = x.lv.name + (x.lv.params.length > 1 ? ": " + x.p.plain : "");
+        tr.appendChild(el("td", null, name));
+        if (!r.ok) { tr.appendChild(el("td", { class: "n" }, "")); tr.appendChild(el("td", null, r.why)); tr.appendChild(el("td")); tbl.appendChild(tr); return; }
+        tr.appendChild(el("td", { class: "n" }, Core.leverFmt(x.p.plan, x.p.unit) + " → " + Core.leverFmt(r.value, x.p.unit)));
+        tr.appendChild(el("td", { class: r.edge ? "edge" : "" }, x.cf.length ? "Can't be used with your edits: it shares a line with one of your edits or an active what-if, so it would count twice" :
+          r.edge ? "Stops at the edge of its range (" + Core.leverFmt(r.value, x.p.unit) + "): FY2056 debt " + f1(r.landed) + "%, still " + f1(r.short) + " points above" :
+          "FY2056 debt " + f1(r.landed) + "%"));
+        var td = el("td"), b = el("button", { type: "button", class: "btn ghost" }, "Fill the card");
+        if (x.cf.length) b.disabled = true; else b.addEventListener("click", function () { balFillCard(x.lv.id, x.p.id, r); });
+        td.appendChild(b); tr.appendChild(td); tbl.appendChild(tr);
+      });
+      if (extra) extra(tbl);
+      var w = el("div", { class: "tablewrap" }); w.appendChild(tbl); return w;
+    }
+    box.appendChild(table(first, function (tbl) {
+      var tr = el("tr"); tr.appendChild(el("td", null, "Package P4's trims (draft, not decided)")); tr.appendChild(el("td", { class: "n" }, "from the menu"));
+      tr.appendChild(el("td", null, "Each trim shows its own points in the package panel; pick rows there."));
+      var td = el("td"), b = el("button", { type: "button", class: "btn ghost" }, "Go to the packages"); b.addEventListener("click", function () { $("h-pkg").scrollIntoView(); }); td.appendChild(b); tr.appendChild(td); tbl.appendChild(tr);
+      var t2 = el("tr"); t2.appendChild(el("td", null, "Accept the higher debt")); t2.appendChild(el("td", { class: "n" }, "no change")); t2.appendChild(el("td", null, "FY2056 debt " + f1(d56) + "%, " + f1(over) + " points above the booked plan")); t2.appendChild(el("td")); tbl.appendChild(t2);
+    }));
+    if (more.length) { var dt = el("details"); dt.appendChild(el("summary", null, "More levers (" + more.length + ")")); dt.appendChild(table(more)); box.appendChild(dt); }
+    var left = Object.keys(skipped).map(function (k) { return Core.lever(k).name; });
+    if (left.length) box.appendChild(el("p", { class: "note" }, "Left out because you already edit them: " + left.join("; ") + "."));
+    box.appendChild(el("p", { class: "note" }, "Each size is a straight-line solve on this page's own arithmetic (static, illustrative), checked by running it: a size at the edge of what the card allows says so. A lever marked estimate is a scaled booked path, not a new model run."));
+  }
 
   // ---------------------------------------------------------------- packages (memo R07-R17-P4-trims; draft, not decided)
   var P4 = D.p4, GRPNAME = { fewer: "Fewer things well", providers: "Provider pay (health fund)", services: "Benefits and the number served", cash: "Cash benefits", other: "Current-law lines, timing, and rows the memo does not recommend" };
@@ -2212,7 +2340,7 @@ if (typeof module !== "undefined") module.exports = Core;
     saveDraft();
     $("scenNameShow").textContent = S.name;
     $("scenTag").textContent = S.records.length || S.whatifs.length || S.pkg.on ? (S.pkg.on ? "Package (draft) · " : "") + S.records.length + " edit" + (S.records.length === 1 ? "" : "s") + (S.whatifs.length ? " · " + S.whatifs.length + " what-if" + (S.whatifs.length > 1 ? "s" : "") : "") : "Booked plan, no changes";
-    renderTotals(); renderPkg(); renderWhatifs(); renderList(); renderDetail(); renderChanges(); renderCompare(); renderRecomputed();
+    renderTotals(); renderBalancer(); renderPkg(); renderWhatifs(); renderList(); renderDetail(); renderChanges(); renderCompare(); renderRecomputed();
   }
   var CY = Object.keys(M.coverage || {}).sort();
   $("foot").textContent = "App v" + M.app_version + " · account ledger v" + M.ledger_version + " · inputs " + M.inputs_sha256 + " · " + D.accounts.length + " accounts, " + D.groups.length + " program groups, " + D.plan_lines.length + " plan lines." +
