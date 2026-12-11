@@ -610,6 +610,133 @@ console.log(JSON.stringify({rf:Core.reform(sc), j:Core.exportJSON(sc)}));""")
         self.assertIn("never in them", PAGE)
         self.assertNotIn("\"te\"", re.sub(r"function teTable[\s\S]*?function renderTaxDetail", "", core_js()))   # Core never reads them
 
+class TestOneSearch(unittest.TestCase):
+    """Round 3, step 3: one search across everything (word edges, the registry's synonyms, levers first, each once)."""
+
+    @classmethod
+    def setUpClass(cls):
+        import levers as LV
+        cls.LEVERS = {}
+        for r in LV.read():
+            cls.LEVERS.setdefault(r["lever_id"], {"area": r["area"], "syn": [x.strip() for x in r["synonyms"].split(";") if x.strip()], "name": r["name"]})
+
+    @staticmethod
+    def find(q):
+        return node("console.log(JSON.stringify(Core.find(%s)));" % json.dumps(q))
+
+    def test_matches_on_word_edges_not_letters_inside_words(self):
+        r = self.find("VAT")
+        self.assertEqual([x["id"] for x in r["levers"]], ["VAT"])
+        for x in r["programs"] + r["accounts"]:   # no "Innovation", "Private Lands", "Conservation"
+            self.assertTrue(re.search(r"\bvat", x["title"].lower() + " " + x["id"].lower() + " " + x["sub"].lower()), x)
+        self.assertFalse([x for x in r["accounts"] if "innovation" in x["title"].lower()])
+        # a typed word begins a word: "child" finds "children", "ildren" finds nothing
+        self.assertTrue(self.find("child")["levers"])
+        self.assertEqual(self.find("ildren")["levers"], [])
+        # a punctuated word is its words: "value-added" and "value added" are the same search
+        self.assertEqual([x["id"] for x in self.find("value-added")["levers"]], [x["id"] for x in self.find("value added")["levers"]])
+        self.assertEqual(node("console.log(JSON.stringify([Core.wordRank(['vat'],Core.words('Innovation')),Core.wordRank(['vat'],Core.words('The VAT and its rebate')),Core.wordRank(['sales','tax'],Core.words('sales tax'))]));"), [None, 2, 0])
+
+    def test_the_synonyms_find_their_lever(self):
+        for q, lid in (("VAT", "VAT"), ("value-added tax", "VAT"), ("sales tax", "VAT"), ("child tax credit", "CHILD-BENEFIT"),
+                       ("CTC", "CHILD-BENEFIT"), ("AFA", "CHILD-BENEFIT"), ("surtax", "SURTAX"), ("millionaire", "SURTAX"), ("food stamps", "SNAP-DEDUCTION")):
+            ids = [x["id"] for x in self.find(q)["levers"]]
+            self.assertIn(lid, ids, q)
+            if q in ("VAT", "value-added tax", "sales tax", "CTC", "AFA", "child tax credit"):
+                self.assertEqual(ids[0], lid, q)   # its own synonym puts it first
+        # every synonym of every lever finds that lever, one query per synonym
+        qs = [(lid, syn) for lid, v in self.LEVERS.items() for syn in v["syn"]]
+        got = node("var o=%s.map(function(x){return Core.find(x[1]).levers.map(function(l){return l.id;});});console.log(JSON.stringify(o));" % json.dumps(qs))
+        for (lid, syn), ids in zip(qs, got):
+            self.assertIn(lid, ids, syn)
+
+    def test_results_are_grouped_levers_programs_accounts(self):
+        r = self.find("child")
+        self.assertEqual([k for k in r if k in ("levers", "programs", "accounts")], ["levers", "programs", "accounts"])
+        self.assertTrue(r["levers"] and r["programs"] and r["accounts"])
+        self.assertEqual({x["kind"] for x in r["levers"]}, {"lever"})
+        self.assertTrue({x["kind"] for x in r["programs"]} <= {"plan", "plantax", "group", "tax"})
+        self.assertEqual({x["kind"] for x in r["accounts"]}, {"account"})
+        self.assertLessEqual(len(r["programs"]), 25)
+        self.assertLessEqual(len(r["accounts"]), 25)
+        self.assertEqual(self.find("")["levers"] + self.find("  ")["programs"] + self.find("!!")["accounts"], [])   # nothing typed, nothing found
+        self.assertEqual(self.find("zzzqx"), dict(self.find("zzzqx"), levers=[], programs=[], accounts=[]))
+
+    def test_nothing_is_listed_twice_and_a_lever_is_listed_once(self):
+        qs = ["VAT", "tax", "child", "paid leave", "health", "FAM-1E", "Medicare", "education", "SNAP", "defense", "S15", "a"]
+        got = node("var o=%s.map(function(q){return Core.find(q);});console.log(JSON.stringify(o));" % json.dumps(qs))
+        for q, r in zip(qs, got):
+            for key, name in (("levers", "id"), ("programs", None), ("accounts", "id")):
+                ks = [x["id"] if name else x["kind"] + ":" + x["id"] for x in r[key]]
+                self.assertEqual(len(ks), len(set(ks)), (q, key))
+        vat = next(x for x in self.find("VAT")["levers"] if x["id"] == "VAT")
+        self.assertGreaterEqual(vat["reaches"], 4)   # S15, S16, S20, S21: four lines, one result
+        self.assertEqual(len([x for x in self.find("VAT")["levers"] if x["id"] == "VAT"]), 1)
+
+    def test_presentation_lines_and_timing_rows_sit_behind_their_policy(self):
+        S = DATA["search"]
+        self.assertEqual(S["fold"]["FAM-1E"], "plan:FAM-1")
+        self.assertEqual(S["fold"]["HLT-1E"], "plan:HLT-1")
+        self.assertEqual(S["fold"]["LINE-FY2029-LINE-FAM-1E-FISCAL-FY2029-CSV"], "plan:FAM-1")
+        self.assertEqual(S["fold"]["LINE-PAID-LEAVE-ACTUAL-CONTRIBUTIONS-AND-BENE"], "lever:PAID-LEAVE")
+        self.assertEqual(S["fold"]["LINE-SS-ACTUAL-2031-START-HIGH-BASE-PACKAGE-A"], "lever:T-SOCIAL-SECURITY")
+        for q in ("FAM-1E", "child benefit", "paid leave", "actual contributions", "2029"):
+            r = self.find(q)
+            ids = [x["id"] for x in r["programs"]]
+            self.assertNotIn("FAM-1E", ids, q)
+            self.assertFalse([i for i in ids if i.startswith("LINE-")], q)
+        r = self.find("FAM-1E")
+        fam = [x for x in r["programs"] if x["id"] == "FAM-1"]   # the row that matched shows its policy, with the timing row folded in
+        self.assertEqual(len(fam), 1)
+        self.assertIn("FAM-1E", fam[0]["folded"])
+        self.assertIn("PAID-LEAVE", [x["id"] for x in self.find("actual contributions")["levers"]])
+        # a presentation line with no bill of its own is left out and counted
+        r = self.find("housing extra")
+        self.assertEqual((r["programs"], r["hidden"]), ([], 1))
+
+    def test_every_lever_opens_a_line_the_page_has(self):
+        S = DATA["search"]
+        have = {"plan": {p["id"] for p in DATA["plan_lines"]}, "plantax": {p["id"] for p in DATA["taxes"]["plan"]}, "tax": {t["id"] for t in DATA["taxes"]["lines"]}}
+        self.assertEqual({lv["id"] for lv in S["levers"]}, set(self.LEVERS))
+        for lv in S["levers"]:
+            self.assertTrue(lv["lines"], lv["id"])
+            for kind, lid in lv["lines"]:
+                self.assertIn(lid, have[kind], (lv["id"], lid))
+            self.assertEqual(len(lv["lines"]), len({tuple(x) for x in lv["lines"]}), lv["id"])
+        plan = {p["id"] for p in DATA["plan_lines"]}
+        for k, v in S["fold"].items():
+            kind, tid = v.split(":")
+            self.assertTrue(tid in plan if kind == "plan" else tid in {lv["id"] for lv in S["levers"]}, (k, v))
+
+    def test_browse_lists_every_lever_once_under_its_plan_area(self):
+        b = node("console.log(JSON.stringify(Core.browse()));")
+        areas = [a["area"] for a in b]
+        self.assertEqual(len(areas), len(set(areas)))
+        self.assertEqual(set(areas), {v["area"] for v in self.LEVERS.values()})
+        ids = [l["id"] for a in b for l in a["levers"]]
+        self.assertEqual(sorted(ids), sorted(self.LEVERS))
+        for a in b:
+            for l in a["levers"]:
+                self.assertEqual(self.LEVERS[l["id"]]["area"], a["area"])
+        order = [a for a in A.SEARCH_AREAS if a in areas]   # the design's order first
+        self.assertEqual(areas[:len(order)], order)
+
+    def test_search_changes_no_figure(self):
+        o = node("""
+var before = JSON.stringify([Core.totals([], []), Core.totals([], []).debt_public, Core.law(), Core.totals([Core.makeRecord('plan','FAM-1',{type:'pct',pct:10,from:2030,values:{}})], [])]);
+var qs = ['VAT','sales tax','child','CTC','paid leave','a','tax','health','FAM-1E','defense','S15','x y z','','Pell'];
+qs.forEach(function (q) { Core.find(q); }); Core.browse();
+var after = JSON.stringify([Core.totals([], []), Core.totals([], []).debt_public, Core.law(), Core.totals([Core.makeRecord('plan','FAM-1',{type:'pct',pct:10,from:2030,values:{}})], [])]);
+console.log(JSON.stringify({same: before === after, n: before.length}));""")
+        self.assertTrue(o["same"])
+        # no edits is still the booked plan, with the search loaded
+        t = node("console.log(JSON.stringify(Core.totals([], [])));")
+        wfb = A.whole_budget()["booked_plan"]
+        for i, y in enumerate(A.YB):
+            self.assertAlmostEqual(t["debt_public"][i], wfb[y]["debt_public_bn"], places=2)
+        # and the page's search reaches no function that edits: it calls find and browse, then opens a line
+        self.assertNotRegex(re.search(r"// One search across everything[\s\S]*?Core\.find = find;[^\n]*", core_js()).group(0), r"makeRecord|S\.records|records\.push")
+
 
 if __name__ == "__main__":
     unittest.main()
