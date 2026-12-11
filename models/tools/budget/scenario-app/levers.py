@@ -25,8 +25,8 @@ The 25 levers (`LEVERS`), each a card in the app, in two kinds:
 
 What the check holds (`check()`, run by `--check` and the tests):
   1. every `moves` entry names a row of the booked plan: a policy line of `policy-layer.csv` (outlays or receipts,
-     nonzero in some year FY2029-2056), or a current-law tax line of `receipts/by-source.csv` for a rate the plan
-     leaves at current law;
+     nonzero in some year FY2029-2056), a current-law tax line of `receipts/by-source.csv` for a rate the plan
+     leaves at current law, or S04's surtax-netting part (`netting_rows`, inside S04's booked path, checked to be);
   2. every plan value equals the value its booked source holds now (`plan_source` names it; `_SOURCE` reads it);
   3. every range holds the plan value (min <= plan <= max) and its step is positive;
   4. every booked bill line has a start and a ramp parameter, once; the registry has exactly 25 levers; IDs are unique;
@@ -183,8 +183,27 @@ def tax_rows():
         return {("tax:" + r["line_id"], "rec"): {y: float(r["FY%d" % y]) for y in YEARS} for r in csv.DictReader(f)}
 
 
+NETTING = "SETTLEMENT-S04-SURTAX-NETTING"   # S04's surtax-netting part, a derived row (netting_rows)
+
+
+def surtax_netting_points(y):
+    """The added surtax points the stack cap nets in year y (settlement.json S04 surtax_netting: a step path)."""
+    steps = sorted((int(k), v) for k, v in _item("S04")["params"]["surtax_netting"]["points"].items())
+    return next((v for y0, v in reversed(steps) if y >= y0), 0.0)
+
+
+def netting_rows(plan):
+    """The part of S04 (the stack cap) that nets P4's added surtax points, $B of receipts by year (negative): the per-point
+    figure on HS2's path times the netted points, exactly as packages.opt_stack_cap builds it. It is inside S04's booked
+    path; it is split out so that a surtax lever moves only this part, never the cap's own cost (Codex's review of #685)."""
+    per = _item("S04")["params"]["surtax_netting"]["per_point_2040"]
+    hs2 = plan[("HS2", "rec")]
+    return {(NETTING, "rec"): {y: -per * surtax_netting_points(y) * hs2[y] / hs2[2040] for y in YEARS}}
+
+
 def booked_rows():
-    return {**plan_rows(), **tax_rows()}
+    plan = plan_rows()
+    return {**plan, **tax_rows(), **netting_rows(plan)}
 
 
 def parse_moves(s):
@@ -320,9 +339,7 @@ def levers(rows=None):
     vat_rate = source_value("fiscal_revision.VAT_RATE")
     reb = source_value("fiscal_revision.REBATE_PER_POINT_2040")
     sur_pts = source_value("fiscal_revision.SOURCES[SUR] points + SUR3_POINTS")
-    netting = _item("S04")["params"]["surtax_netting"]
-    s04_share = netting["per_point_2040"] * netting["points"]["2040"] / abs(_fy40(rows, "SETTLEMENT-S04", "rec"))
-    sur_mv = "SETTLEMENT-S14:rec:1;SETTLEMENT-S23:rec:1;SETTLEMENT-S04:rec:%.4f" % s04_share
+    sur_mv = "SETTLEMENT-S14:rec:1;SETTLEMENT-S23:rec:1;%s:rec:1" % NETTING
     g11 = [source_value("settlement.json items[S24].params.%s" % k) for k in ("band_gdp", "tier_gdp")]
     edu = source_value("settlement.json switches.education_rate_points")
     edu_mv = "LINE-EDU-REPLACEMENT-NET-OF-EXISTING-LAW-AND-:rec:1"
@@ -360,9 +377,12 @@ def levers(rows=None):
                "S04's netting", [
             _p("points", "Surtax points above $100K single, $200K joint", "points",
                "fiscal_revision.SOURCES[SUR] points + SUR3_POINTS", 0, 0, 6, 0.25, sur_mv, "per_unit", "live-exact",
-               per_unit=_deficit40(rows, sur_mv) / sur_pts,
+               per_unit=_deficit40(rows, "SETTLEMENT-S14:rec:1;SETTLEMENT-S23:rec:1") / sur_pts
+               - _fy40(rows, NETTING, "rec") / surtax_netting_points(2040),
                per_unit_basis="S14 and S23 per point (S23's booked point, about $95B in FY2040), less the stack cap's "
-                              "netting (S04, $7.5B a point where the ceiling binds)", incidence="SURg;SUR3g"),
+                              "netting of each added point (S04's surtax part, $7.5B a point in FY2040 on HS2's path, in "
+                              "the years the cap nets surtax points; the cap's own cost does not move)",
+               incidence="SURg;SUR3g"),
             _p("start", "First year of the surtax", "FY", "fiscal_revision.SUR_START", "", 2030, 2040, 1, sur_mv, "shift",
                "live-exact"),
         ]),
@@ -527,6 +547,13 @@ def delta(row, value, booked):
     for rid, side, share in parse_moves(row["moves"]):
         path = booked[(rid, side)]
         sign = 1.0 if side == "out" else -1.0
+        if rid == NETTING and row["response"] == "per_unit":
+            # the cap nets each added point at the same figure: a change of points moves it a point at a time, only in
+            # the years the cap nets surtax points (never before the surtax starts)
+            for y in YEARS:
+                n = surtax_netting_points(y)
+                out[y] += sign * (v - pv) * (path[y] / n if n else 0.0)
+            continue
         if row["response"] in ("per_unit", "scale_booked"):
             zero = 0.0 if rid.startswith("tax:") else cl   # a plan line is the change from current law
             f = (v - pv) / pv if rid.startswith("tax:") else (v - zero) / (pv - zero) - 1.0
@@ -596,6 +623,10 @@ def check(reg=None, booked=None):
             d = delta(r, r["plan_value"], booked)
             if any(abs(x) > 1e-9 for x in d.values()):
                 probs.append("%s: at the plan's value it still changes the budget" % tag)
+    if (NETTING, "rec") in booked and ("SETTLEMENT-S04", "rec") in booked:
+        for y in YEARS:   # the netting is a part of S04's booked path, never more than all of it
+            if abs(booked[(NETTING, "rec")][y]) > abs(booked[("SETTLEMENT-S04", "rec")][y]) + 1e-9:
+                probs.append("FY%d: S04's surtax netting is larger than S04 itself" % y)
     if len(lever_ids) != LEVER_COUNT:
         probs.append("%d levers, not %d (DEC-2026-12-11-15)" % (len(lever_ids), LEVER_COUNT))
     for b in booked_bills(booked):

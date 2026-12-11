@@ -115,6 +115,16 @@ class NoEditsIsTheBookedPlan(unittest.TestCase):
             self.assertAlmostEqual(d[2040], float(r["per_unit_fy2040"]) * (v - float(r["plan_value"])), delta=0.01,
                                    msg="%s.%s" % (lv, p))
 
+    def test_surtax_points_move_nothing_before_the_surtax(self):
+        # Codex's review of #685: a change of points must not move S04's own cap cost, or any year before FY2037
+        d = LV.delta(row("SURTAX", "points"), 4, BOOKED)
+        self.assertTrue(all(d[y] == 0.0 for y in LV.YEARS if y < 2037))
+        hs2 = BOOKED[("HS2", "rec")]
+        net = lambda y: 7.5 * hs2[y] / hs2[2040]   # noqa: E731  one added point netted, on HS2's path
+        gross = lambda y: BOOKED[("SETTLEMENT-S14", "rec")][y] + BOOKED[("SETTLEMENT-S23", "rec")][y]   # noqa: E731
+        for y in (2037, 2040, 2050):
+            self.assertAlmostEqual(d[y], -gross(y) / 3 + net(y), places=9)
+
     def test_a_later_start_shifts_the_path(self):
         r = row("CHILD-BENEFIT", "FAM-1.start")
         d = LV.delta(r, 2032, BOOKED)
