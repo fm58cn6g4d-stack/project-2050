@@ -43,7 +43,7 @@ import build_ledger as BL     # noqa: E402
 
 TEMPLATE = os.path.join(HERE, "scenario-template.html")
 OUT = os.path.join(HERE, "scenario-app.html")
-APP_VERSION = "0.6.3"   # round 3 step 6: the balancer, "What else must give?" (pick another lever and the page sizes it to hold FY2056 debt at the booked figure or under the goal, then fills its card; nothing is applied); step 2: the lever card (the registry's policies as cards of their own numbers, linked lines moving together, one lever per line); step 4 (round 3): program groups by appropriation title for defense and the VA, built from the ledger's account names, with the share of the agency's outlays they cover; v6 (round 3) step 3: one search across everything, levers first, a browse list by plan area; v5 step 2: budget authority for groups, the economy's feedback and people's response as labeled ranges; step 1: every plan line named, the page reordered, charts that fit the screen and zoom; v4 step 4: the budget by category; step 3: fund-paid lines counted with the fund's rule; step 2: the trust funds (Social Security's reserves and 75-year balance), the payroll and excise offset, interest per edit
+APP_VERSION = "0.6.4"   # round 3 step 5: the six goals in one table, badged, and who gains and who pays by income fifth in FY2040 from the D3 keys, with what the year hides; step 6 (0.6.3): the balancer, "What else must give?" (pick another lever and the page sizes it to hold FY2056 debt at the booked figure or under the goal, then fills its card; nothing is applied); step 2: the lever card (the registry's policies as cards of their own numbers, linked lines moving together, one lever per line); step 4 (round 3): program groups by appropriation title for defense and the VA, built from the ledger's account names, with the share of the agency's outlays they cover; v6 (round 3) step 3: one search across everything, levers first, a browse list by plan area; v5 step 2: budget authority for groups, the economy's feedback and people's response as labeled ranges; step 1: every plan line named, the page reordered, charts that fit the screen and zoom; v4 step 4: the budget by category; step 3: fund-paid lines counted with the fund's rule; step 2: the trust funds (Social Security's reserves and 75-year balance), the payroll and excise offset, interest per edit
 YB = list(range(2029, 2057))          # the whole-budget years the page shows
 EDIT = list(range(2029, 2037))        # years an edit sets by account; after FY2036 it holds its FY2036 share of GDP
 HIST_SHOWN = 2015                     # the page's charts start here (FY2015-2024 gives the pre-2025 reference)
@@ -894,6 +894,186 @@ def search_data(pl, tax):
     return {"areas": areas, "levers": levers, "fold": fold}
 
 
+# ------------------------------------------------------------------ who gains and who pays, and the goals (round 3, step 5)
+# The result's goals table and the change by income fifth (design part 2, screen C). Display only: nothing here reaches a
+# figure. Each booked line the page can edit is keyed to the D3 rows (`incidence-rows.csv`) that carry it: a row whose
+# amount names the line's ledger ID ([FAM-1], 0.28*[HLT-2]) keys it with that coefficient, and the settlement's items and
+# the presentation lines, which no row names, are keyed by INCIDENCE_LINES below, from the rows' own basis text and D3's own map of lines to rows
+# (`models/bookings/household_reconciliation.py`, D3_GROUPS and the added rows). A row's
+# key mix (`wages 0.25*x; capital 0.75*x`) is read on the household model's keys as `results.json` holds them: measured on
+# the 2029 CPS where `keys.csv` says `micro`, the typed legacy key otherwise (`provisions.model_keys`).
+INCIDENCE_ROWS = os.path.join(ROOT, "models", "data", "inputs", "incidence-rows.csv")
+HH_RESULTS = os.path.join(ROOT, "models", "tools", "household", "results.json")
+HH_LEDGER = os.path.join(ROOT, "models", "tools", "household", "snapshot", "ledger.json")
+GOALS_CSV = os.path.join(ROOT, "models", "data", "goals.csv")
+FIFTHS_YEAR = 2040
+# {booked line: {side: [[D3 row, weight], ...]}}: a household's gain on a side is the line's outlays (out) or minus its
+# receipts (rec); the weight is the share of that gain the row keys. A row list with weight None splits the gain over the
+# rows in proportion to their D3 amounts (an estimate, said on the page).
+INCIDENCE_LINES = {
+    "SETTLEMENT-S01": {"rec": [["GXg", 1]]},
+    "SETTLEMENT-S02": {"rec": [["HCAg", 1]]},
+    "SETTLEMENT-S04": {"rec": [["HS2g", 1]]},                 # the stack cap nets the wealth tax: HS2g's key
+    "SETTLEMENT-S04-SURTAX-NETTING": {"rec": [["HS2g", 1]]},  # its netting of added surtax points: the same payers
+    "SETTLEMENT-S05": {"out": [["LTCs", 1]]},
+    "SETTLEMENT-S09": {"out": [["CROP", 1]]},
+    "SETTLEMENT-S10": {"rec": [["LKE", 1]]},
+    "SETTLEMENT-S11": {"out": [["HOU2c", 1]]},
+    "SETTLEMENT-S12": {"rec": [["OUTg", 1]]},
+    "SETTLEMENT-S13": {"rec": [["DEDg", 1]]},
+    "SETTLEMENT-S14": {"rec": [["SURg", 1]]},
+    "SETTLEMENT-S15": {"rec": [["VATg", 1]]},
+    "SETTLEMENT-S16": {"out": [["VATRg", 1]]},
+    "SETTLEMENT-S17": {"out": [["PH3", 0.3]]},               # PH3 is the household 30% of the credits held (household_reconciliation.py)
+    "SETTLEMENT-S18": {"rec": [["HXMg", 1]]},
+    "SETTLEMENT-S19": {"out": [["H7cm", 1]]},
+    "SETTLEMENT-S20": {"out": [["VATPs", None], ["VATPi", None], ["VATPn", None], ["VATPc", None]]},
+    "SETTLEMENT-S21": {"rec": [["VATg", 1]]},                 # the offset S15 is net of, gone with the price step: the VAT's own payers
+    "SETTLEMENT-S22": {"out": [["LTCs", 1]]},                 # LTCs' basis: the holdout states' part, relief they keep
+    "SETTLEMENT-S23": {"rec": [["SUR3g", 1]]},
+    "SETTLEMENT-S24": {"rec": [["G11Tg", 1]]},
+    "LINE-PAID-LEAVE-ACTUAL-CONTRIBUTIONS-AND-BENE": {"out": [["LVb", 1]], "rec": [["LVc", 1]]},
+    "LINE-EDU-REPLACEMENT-NET-OF-EXISTING-LAW-AND-": {"out": [["EDUB", 1]], "rec": [["EDUPg", round(1 / 0.875, 6)]]},   # booked net of its 12.5% offset; D3 counts it gross (household_reconciliation.py)
+    "LINE-NEW-INDEXED-INCOME-CONTRIBUTIONS": {"rec": [["ICH", 1]]},   # the high part only, as household_reconciliation.py keys the line
+    "LINE-SS-ACTUAL-2031-START-HIGH-BASE-PACKAGE-A": {"out": [["F5", 1]], "rec": [["O1", None], ["O2", None], ["SSF", None]]},
+    "LINE-H1A": {"rec": [["H1a", 1]]},
+    "LINE-H1B": {"rec": [["H1b", 1]]},
+    "LINE-HOUSING-EXTRA": {"out": [["HOU2", 1]]},
+    "LINE-PARTICIPATION-LAB-10-PAID-ON-RAMPS": {"out": [["LAB10", 1]]},
+    "LINE-IRS-YIELD-ALLOWANCE-WITH-SMALLER-CAPACIT": {"rec": [["IRSa", 1]]},
+    "HLT-10": {"out": [["HLT10", 1]]},
+    "INC-1U": {"out": [["INC1U", 1]]},
+    "C3A": {"rec": [["CES", 1]]},
+}
+# Current-law tax lines with a D3 key of their own (the keys' conventions: incidence-keys.csv); the rest are not modeled
+INCIDENCE_TAX = {"pay_ss": "wages_cap", "pay_medicare": "wages", "corp": "wages 0.25*x; capital 0.75*x",
+                 "customs": "consumption", "exc_highway": "gasoline", "exc_alcohol": "alcohol", "estate_gift": "estate"}
+
+
+def _key_parts(spec):
+    """'wages 0.25*x; capital 0.75*x' or 'alcohol 0.07; consumption 0.021' or 'ctc' -> [(key, fraction)], fractions summing to 1."""
+    out = []
+    for item in spec.split(";"):
+        bits = item.strip().split(None, 1)
+        if not bits:
+            continue
+        c = 1.0 if len(bits) == 1 else float(eval(bits[1].replace("*x", "").replace("x", "1"), {"__builtins__": {}}))
+        out.append((bits[0], c))
+    s = sum(c for _, c in out)
+    if abs(s) < 1e-12:
+        raise SystemExit("incidence-rows.csv: key mix %r adds to zero" % spec)
+    return [(k, c / s) for k, c in out]
+
+
+def fifths_data(pl, tx, levers):
+    """{year, households_m, keys, rows, lines, tax, goals}: what the page needs to show who gains and who pays by income
+    fifth in FY2040 and the six goals, booked. `lines`: {line id: {out|rec: {v: [5 shares], w: the weight's sum, rows:
+    [D3 ids], split: true where the gain is split over rows by their D3 amounts}}}; a household's gain on a side times v[q]
+    is fifth q's share. The builder fails if a keyed line or row is missing, or if a lever's registry incidence key is not
+    among the rows of the lines it moves."""
+    with open(HH_RESULTS) as f:
+        hk = json.load(f)["provisions"]
+    keys = {}
+    for k, r in hk["keys"].items():
+        s = [float(x) for x in r["shares"]]
+        t = sum(s)
+        keys[k] = {"v": [x / t for x in s], "src": r["source"]}
+    with open(INCIDENCE_ROWS, newline="") as f:
+        rows = {r["id"]: r for r in csv.DictReader(f)}
+    with open(HH_LEDGER) as f:
+        L = json.load(f)
+    led, kind = {}, {}
+    for sec, fld in (("bills", "cost_mid"), ("revenue", "mid"), ("cuts", "saves_tn")):
+        for b in L[sec]:
+            led[b["id"]] = b[fld]
+            kind[b["id"]] = sec
+
+    def amount(formula, at=None):
+        def val(m):
+            if at is not None and m.group(1) == at[0]:
+                return repr(at[1])
+            return repr(led[m.group(1)])
+        return float(eval(re.sub(r"\[([^\]]+)\]", val, formula), {"__builtins__": {}}))
+
+    def row_v(rid):
+        if rid not in rows:
+            raise SystemExit("fifths: D3 row %s is not in incidence-rows.csv" % rid)
+        v = [0.0] * 5
+        for k, c in _key_parts(rows[rid]["parts"]):
+            if k not in keys:
+                raise SystemExit("fifths: key %s (row %s) is not among the household model's keys" % (k, rid))
+            for q in range(5):
+                v[q] += c * keys[k]["v"][q]
+        return v
+    page_out = {p["id"] for p in pl}
+    page_rec = {p["id"] for p in pl if p["rec"]} | {p["id"] for p in tx["plan"]} | {"SETTLEMENT-S04-SURTAX-NETTING"}
+    spec = {}
+    # a line a D3 row's amount names: the coefficient on [ID], signed so it multiplies the household's gain
+    for rid, r in rows.items():
+        for lid in sorted(set(re.findall(r"\[([^\]]+)\]", r["amount"]))):
+            if lid not in page_out and lid not in page_rec:
+                continue
+            c = amount(r["amount"], (lid, 1.0)) - amount(r["amount"], (lid, 0.0))
+            if abs(c) < 1e-12:
+                continue
+            nat = 1 if (kind.get(lid) == "bills") == (r["side"] == "benefit") else -1   # a bill's cost is a benefit; a revenue row's yield a cost
+            for side in ("out", "rec"):
+                if (side == "out" and lid in page_out) or (side == "rec" and lid in page_rec):
+                    spec.setdefault(lid, {}).setdefault(side, []).append([rid, round(c * nat, 6)])
+    for lid, sides in INCIDENCE_LINES.items():
+        if lid in spec:
+            raise SystemExit("fifths: %s is keyed both by a row's formula and by INCIDENCE_LINES" % lid)
+        for side, lst in sides.items():
+            if (side == "out" and lid not in page_out) or (side == "rec" and lid not in page_rec):
+                raise SystemExit("fifths: INCIDENCE_LINES keys %s:%s, which is not a line of the page's data" % (lid, side))
+            if any(w is None for _, w in lst):
+                amt = {rid: amount(rows[rid]["amount"]) if rid in rows else None for rid, _ in lst}
+                if any(a is None for a in amt.values()):
+                    raise SystemExit("fifths: %s names a row not in incidence-rows.csv" % lid)
+                t = sum(amt.values())
+                lst = [[rid, round(amt[rid] / t, 6), True] for rid, _ in lst]
+            spec.setdefault(lid, {})[side] = [list(x) for x in lst]
+    lines = {}
+    for lid, sides in spec.items():
+        e = {}
+        for side, lst in sides.items():
+            v = [0.0] * 5
+            for x in lst:
+                rv = row_v(x[0])
+                for q in range(5):
+                    v[q] += x[1] * rv[q]
+            e[side] = {"v": [round(a, 8) for a in v], "w": round(sum(x[1] for x in lst), 6), "rows": [x[0] for x in lst],
+                       "split": any(len(x) > 2 for x in lst)}
+        lines[lid] = e
+    tax = {}
+    for tid, k in INCIDENCE_TAX.items():
+        if tid not in {l["id"] for l in tx["lines"]}:
+            raise SystemExit("fifths: INCIDENCE_TAX keys %s, which is not a tax line" % tid)
+        v = [0.0] * 5
+        for kk, c in _key_parts(k):
+            for q in range(5):
+                v[q] += c * keys[kk]["v"][q]
+        tax[tid] = {"v": [round(a, 8) for a in v], "key": k}
+    # a lever's registry incidence key must be among the rows that key the lines it moves
+    for lv in levers["levers"]:
+        for p in lv["params"]:
+            want = {k.strip() for k in (p["key"] or "").split(";") if k.strip()}
+            have = set()
+            for rid, side, _ in p["moves"]:
+                for s in lines.get(rid, {}).values():
+                    have |= set(s["rows"])
+            if want - have:
+                raise SystemExit("fifths: lever %s.%s's incidence key %s is not among the rows keying its lines (%s)" % (
+                    lv["id"], p["id"], sorted(want - have), sorted(have)))
+    with open(GOALS_CSV, newline="") as f:
+        goals = {r["goal"]: {"value": float(r["value"]), "unit": r["unit"], "passes": r["passes"], "what": r["what"], "source": r["source"]}
+                 for r in csv.DictReader(f)}
+    labels = {rid: rows[rid]["label"] for e in lines.values() for s in e.values() for rid in s["rows"]}
+    return {"year": FIFTHS_YEAR, "households_m": hk["households_mid_window_m"],
+            "keys_note": "the household model's keys (models/tools/household/results.json): measured on the 2029 CPS where keys.csv says so, the typed legacy key otherwise",
+            "rows": labels, "lines": lines, "tax": tax, "goals": goals}
+
+
 def data_module():
     """The budget data layer (`models/tools/budget/data.py`), imported by path: other folders on sys.path could hold a
     module of the same name."""
@@ -947,6 +1127,7 @@ def page_data(budget=None, audit_csv=None):
         else:
             p = case_path(wfb, c)
         c["check"] = {"deficit_pct_2040": round(p[2040]["deficit_pct"], 2), "debt_pct_2056": round(p[2056]["debt_pct"], 1)}
+    levers = lever_data(pl, tx)
     m = ex["meta"]
     gdp_all = {y: m["gdp"][i] for i, y in enumerate(years)}
     defl = {y: m["deflator"][i] for i, y in enumerate(years)}
@@ -959,7 +1140,8 @@ def page_data(budget=None, audit_csv=None):
         P4_MEMO, P4_PRICING, P4_PRICING.replace("P4-trims-pricing", "packages-pricing"), RISKS_CSV, RISK_REGISTER, PROVISIONS_CSV,
         os.path.join(ROOT, "models", "data", "inputs", "settlement-paths.csv"), os.path.join(ROOT, "models", "data", "debt-rules-of-thumb.csv"), LEVERS_CSV,
         os.path.join(RECEIPTS, "by-source.csv"), os.path.join(RECEIPTS, "tax-expenditures.csv"),
-        os.path.join(ROOT, "models", "data", "budget", "post-february.csv"), RECOVERY_JSON, FUNDS_ECON, FUNDS_PARAMS, SETTLEMENT_JSON, DYN_PARAMS, DYN_AMEND]
+        os.path.join(ROOT, "models", "data", "budget", "post-february.csv"), RECOVERY_JSON, FUNDS_ECON, FUNDS_PARAMS, SETTLEMENT_JSON, DYN_PARAMS, DYN_AMEND,
+        INCIDENCE_ROWS, HH_RESULTS, HH_LEDGER, GOALS_CSV]
     h = hashlib.sha256()
     for s in srcs:
         with open(s, "rb") as f:
@@ -980,7 +1162,8 @@ def page_data(budget=None, audit_csv=None):
         "categories": budget_categories(pl, totals),
         "dyn": dynamic_feedback(),
         "response": RESPONSE,
-        "levers": lever_data(pl, tx),
+        "levers": levers,
+        "fifths": fifths_data(pl, tx, levers),
     }
 
 
