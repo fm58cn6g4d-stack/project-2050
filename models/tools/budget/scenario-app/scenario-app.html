@@ -1218,7 +1218,12 @@ var Core = (function () {
     if (Math.abs(out.landed - target) > TOL && (x <= p.min + 1e-9 || x >= p.max - 1e-9)) { out.edge = x <= p.min + 1e-9 ? "min" : "max"; out.short = out.landed - target; }   // the range ends first
     return out;
   }
-  Core.balance = balance; Core.balanceOptions = balanceOptions; Core.balanceDebt = debt56;
+  // the what-ifs switched on that already change a line this parameter moves (leverFlags calls that counted twice)
+  function balanceClash(whatifs, lid, pid) {
+    var lv = Core.lever(lid), p = lv && lv.params.filter(function (q) { return q.id === pid; })[0], mine = p ? p.moves.map(function (m) { return m[0]; }) : [];
+    return (whatifs || []).filter(function (c) { return Core.caseLines(c).some(function (l) { return mine.indexOf(l) >= 0; }); });
+  }
+  Core.balanceClash = balanceClash; Core.balance = balance; Core.balanceOptions = balanceOptions; Core.balanceDebt = debt56;
 })();
 if (typeof module !== "undefined") module.exports = Core;
 /*CORE-END*/
@@ -1996,8 +2001,8 @@ if (typeof module !== "undefined") module.exports = Core;
     opts.forEach(function (o) {
       if (o.edited) { skipped[o.lever] = true; return; }
       var lv = Core.lever(o.lever), p = lv.params.filter(function (q) { return q.id === o.param; })[0], r = Core.balance(S.records, S.whatifs, S.pkg, o.lever, o.param, target), vv = {};
-      var cf = [];
-      if (r.ok) { vv[o.param] = r.value; cf = Core.leverConflicts(S.records.concat([Core.makeLever(o.lever, vv)])).filter(function (c) { return c.indexOf("“" + lv.name + "”") >= 0; }); }
+      var cf = Core.balanceClash(S.whatifs, o.lever, o.param).map(function (c) { return "the what-if " + c; });
+      if (r.ok) { vv[o.param] = r.value; cf = cf.concat(Core.leverConflicts(S.records.concat([Core.makeLever(o.lever, vv)])).filter(function (c) { return c.indexOf("“" + lv.name + "”") >= 0; })); }
       rows.push({ lv: lv, p: p, r: r, cf: cf });
     });
     var first = rows.filter(function (x) { return BAL_FIRST.indexOf(x.lv.id) >= 0; }).sort(function (a, b) { return BAL_FIRST.indexOf(a.lv.id) - BAL_FIRST.indexOf(b.lv.id); }), more = rows.filter(function (x) { return BAL_FIRST.indexOf(x.lv.id) < 0; });
@@ -2009,7 +2014,7 @@ if (typeof module !== "undefined") module.exports = Core;
         tr.appendChild(el("td", null, name));
         if (!r.ok) { tr.appendChild(el("td", { class: "n" }, "")); tr.appendChild(el("td", null, r.why)); tr.appendChild(el("td")); tbl.appendChild(tr); return; }
         tr.appendChild(el("td", { class: "n" }, Core.leverFmt(x.p.plan, x.p.unit) + " → " + Core.leverFmt(r.value, x.p.unit)));
-        tr.appendChild(el("td", { class: r.edge ? "edge" : "" }, x.cf.length ? "Can't be used with your edits: it shares a line with one of them, so it would count twice" :
+        tr.appendChild(el("td", { class: r.edge ? "edge" : "" }, x.cf.length ? "Can't be used with your edits: it shares a line with one of your edits or an active what-if, so it would count twice" :
           r.edge ? "Stops at the edge of its range (" + Core.leverFmt(r.value, x.p.unit) + "): FY2056 debt " + f1(r.landed) + "%, still " + f1(r.short) + " points above" :
           "FY2056 debt " + f1(r.landed) + "%"));
         var td = el("td"), b = el("button", { type: "button", class: "btn ghost" }, "Fill the card");

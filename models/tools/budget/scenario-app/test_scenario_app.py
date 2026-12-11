@@ -1035,6 +1035,15 @@ console.log(JSON.stringify({B:B,start:Core.balanceDebt(recs,[],null),out:out}));
             self.assertAlmostEqual(x["r"]["landed"], 95, delta=0.005, msg=x["lever"])
         self.assertIn("Reach the 95% target", PAGE)
 
+    def test_a_lever_on_a_line_an_active_what_if_changes_is_blocked(self):
+        o = node("""
+var out={vat:Core.balanceClash(['vat'],'VAT','rate'), none:Core.balanceClash([],'VAT','rate'), other:Core.balanceClash(['vat'],'PELL','maximum'), all:{}};
+Core.balanceOptions([]).forEach(function(x){ var c=Core.balanceClash(['vat','states','rates'],x.lever,x.param); if(c.length) out.all[x.lever+'.'+x.param]=c; });
+console.log(JSON.stringify(out));""")
+        self.assertEqual((o["vat"], o["none"], o["other"]), (["vat"], [], []))   # the VAT what-if and the VAT card change the same lines
+        self.assertIn("VAT.rate", o["all"])
+        self.assertIn("the what-if", PAGE)
+
     def test_a_size_out_of_range_stops_at_the_edge_and_says_how_far_short(self):
         o = node("""
 var vat=Core.makeLever('VAT',{rate:0}), B=Core.balanceDebt([],[],null);
