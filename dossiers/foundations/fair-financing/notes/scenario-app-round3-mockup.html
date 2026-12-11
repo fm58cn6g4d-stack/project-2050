@@ -112,7 +112,7 @@ const YEARS=[];for(let y=2029;y<=2056;y++)YEARS.push(y);
 const BOOKED=[107.6,109.3,109.2,109.5,110.2,110.2,110.0,110.8,110.9,111.0,110.9,110.4,109.8,109.2,108.4,107.5,106.7,105.8,104.7,103.7,102.7,101.7,100.8,99.9,99.1,98.3,97.5,96.6];
 // Mockup rule: about 0.053 points of FY2056 debt per $1B a year (FY2040 dollars) from FY2030, less for later starts.
 // Calibrated on the current app's own results (FAM-1 +17%: +1.7; S15 -13.2% from FY2035: +1.5). Rough, labeled.
-// A start-year shift moves a line by about 0.003 points per $1B of its FY2040 size a year: base is positive for spending (a later start lowers debt), negative for revenue (a later start raises it).
+// A tax lever's effect is its booked path's effect less the edited path's (rate x per-point figure x K(start)), so a zero rate is the same at any start and a later start of a live tax raises debt. A spending lever's start-year shift moves it by about 0.003 points per $1B of its FY2040 size a year.
 const K=start=>Math.max(0,0.053-0.0018*(start-2030));
 const fmt=(x,d=1)=>(x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(d);
 const money=x=>(x<0?'−':'')+'$'+Math.abs(x).toFixed(Math.abs(x)<10?1:0)+'B';
@@ -142,7 +142,7 @@ const L={
    {id:'rate',label:'VAT rate',unit:'%',cl:'0%',plan:2.88,min:0,max:6,step:0.01,badge:'live',meta:'About $90B a point in FY2040, net of the income and payroll offset, base without health care.'},
    {id:'reb',label:'Rebate per adult per point',unit:'$',cl:'',plan:150,min:0,max:250,step:10,badge:'est',meta:'Today\'s app leaves the rebate as booked when the VAT is scaled; here it follows the rate.'},
    {id:'start',label:'First year',unit:'FY',cl:'',plan:2035,min:2031,max:2040,step:1,badge:'live',meta:'Two-year phase-in.'}],
-  cost(v){return {fy2040:(2.88-v.rate)*90.3+(v.rate*v.reb/150*25.6-73.7),start:v.start,shift:v.start-2035,base:-186}},
+  cost(v){const net=(r,reb)=>r*90.3-r*reb/150*25.6;return {fy2040:net(2.88,150)-net(v.rate,v.reb),pts:net(2.88,150)*K(2035)-net(v.rate,v.reb)*K(v.start),start:Math.min(v.start,2035)}},
   who:[0.10,0.15,0.19,0.23,0.33],whoNote:'A lower VAT helps every fifth; the rebate makes the low fifths whole first. A2, B3 and F2 move: they need the household model run.',
   balance:true},
  defense:{title:'Defense, by appropriation title',where:'Defense and security · budget function 050 · 257 accounts grouped by title',
@@ -161,7 +161,7 @@ const L={
    {id:'pts',label:'Surtax points above the threshold',unit:'pts',cl:'0',plan:3,min:0,max:6,step:0.25,badge:'live',meta:'About $95B a point in FY2040 at today\'s threshold (S23\'s booking).'},
    {id:'thr',label:'Threshold (joint)',unit:'$',cl:'',plan:200000,min:200000,max:2000000,step:50000,badge:'no',disabled:true,meta:'Not modeled yet. The CPS tops out well below $2M; it needs IRS income-by-size tables (SOI 1.1, 1.4), a new data step.'},
    {id:'start',label:'First year',unit:'FY',cl:'',plan:2037,min:2030,max:2040,step:1,badge:'live',meta:''}],
-  cost(v){return {fy2040:-(v.pts-3)*95,start:Math.max(2030,v.start),shift:v.start-2037,base:-285}},
+  cost(v){return {fy2040:-(v.pts-3)*95,pts:3*95*K(2037)-v.pts*95*K(v.start),start:Math.min(v.start,2037)}},
   who:[0.0,0.01,0.06,0.20,0.73],whoNote:'Shares from the surtax\'s incidence key. Above a $2M threshold almost all of it would fall on the top 1%: not shown until modeled.'},
  bill:{title:'Your scenario, as a bill',where:'Every change in one place',intro:'',params:[],cost(){return {fy2040:0,start:2030,shift:0,base:0}},who:null,whoNote:''}
 };
@@ -172,7 +172,7 @@ const SYN={vat:'value added consumption sales',child:'kid ctc credit afa family'
 
 let cur='child';const state={};
 for(const k in L){state[k]={};L[k].params.forEach(p=>state[k][p.id]=p.plan)}
-const totals=()=>{let pts=0;const parts=[];for(const k in L){if(k==='bill')continue;const c=L[k].cost(state[k]);const kk=K(c.start);let p=c.fy2040*kk;if(c.shift)p+=-c.shift*c.base*0.003;if(Math.abs(p)>0.005){pts+=p;parts.push([k,p,c])}}return {pts,parts}};
+const totals=()=>{let pts=0;const parts=[];for(const k in L){if(k==='bill')continue;const c=L[k].cost(state[k]);let p;if(c.pts!=null)p=c.pts;else{p=c.fy2040*K(c.start);if(c.shift)p+=-c.shift*c.base*0.003}if(Math.abs(p)>0.005){pts+=p;parts.push([k,p,c])}}return {pts,parts}};
 
 function card(){
  const l=L[cur],el=document.getElementById('card');
