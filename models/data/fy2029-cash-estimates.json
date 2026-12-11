@@ -6565,7 +6565,7 @@
   },
   "source_sha256": {
     "dossiers/secure-floor/tools/secure_floor_path.py": "21c11399682d5e996a39a530e6d316166483fc8fd5da199a2d32434d8b85406b",
-    "models/bookings/fy2029_cash.py": "6f33b349caea3f0f3647ec7095a5b04139c905fd0042b52b1f5a596817dcd2cf",
+    "models/bookings/fy2029_cash.py": "57969a129e23acf46b6876d62ff37cef4ceef03a7e54601bb3859718725d062b",
     "models/bookings/health_booking.py": "3fcae886771666c3d66820d8ebcf1ad86b1f11568f797e4c57eea40938bcb652",
     "models/bookings/secure_floor_booking.py": "c8cfb59c3c604c5e5b75778f28f6327089e9d298c3f41c091ce16726b3044f26",
     "models/data/budget/spendout-discretionary-cbo.csv": "d6a6bdd8b75b9327a2be1d35a8b03b4d596e9cc91d072566d993244f9406a507",
@@ -6590,7 +6590,8 @@
     "models/tools/household/budget.py": "2762ce96ba61be742c27ae5ec4940a66f00c3dbec19f66abd24f1784319a4adc",
     "models/tools/household/data.py": "2a52942d667512c5c2bc1f142d9859218ace5db1c9fdcf1ad55e56d64f241d23",
     "models/tools/household/params.py": "9f8afead06f23880ae00615abddfc5a6e7bb2ee7bd61b7542297442b46be6042",
-    "models/tools/household/rules.py": "3677568eb68015d8d99799690d3527319fcc893ab1937dc84462dea9b9cb7217",
+    "models/tools/household/plan-parameters.csv": "4032eb59f7d312be01c16f495ce92b0e7023a06d79df4b7b59cd651a80cd9d56",
+    "models/tools/household/rules.py": "b2c201617d82918e6d132dcb0ab121d28e79f1ad66c25e97444f3efe5814b397",
     "models/tools/household/snap2025.py": "b019dbd9dc9b541ff8ea56e230396455985813bf9a7cdf44062c48edfeb51a38",
     "models/tools/household/tax.py": "3e2ed576da4f6a12af63ae0854b3bbb86e5f0e3a79570a8f9918234b8354fbae"
   },

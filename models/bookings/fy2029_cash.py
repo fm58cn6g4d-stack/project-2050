@@ -307,7 +307,7 @@ def main():
                'models/data/budget/spendout-discretionary-cbo.csv',
                'models/bookings/health_booking.py', 'models/data/inputs/fiscal-fy2029.csv',
                'models/data/cbo/economic_economic_projections_fiscal_2026-02.csv']
-    sources += ['models/tools/household/' + p for p in ('rules.py','tax.py','params.py','data.py','budget.py','snap2025.py')]
+    sources += ['models/tools/household/' + p for p in ('rules.py','plan-parameters.csv','tax.py','params.py','data.py','budget.py','snap2025.py')]
     sources += ['models/data/household/' + p for p in ('households.csv.gz','spm.csv.gz','units.csv.gz')]
     d['source_sha256'] = {p: hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p in sources}
     out = args.out_dir or ROOT/'dossiers/foundations/fair-financing/notes'
