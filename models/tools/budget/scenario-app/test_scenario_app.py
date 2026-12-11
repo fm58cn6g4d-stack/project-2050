@@ -1198,6 +1198,14 @@ class TestGoalsAndFifths(unittest.TestCase):
             self.assertAlmostEqual(x["w"], 0.3, places=6)
             self.assertAlmostEqual(x["b"], 0.3 * x["line"], places=9)
 
+    def test_the_keys_follow_d3s_reconciliation(self):
+        # Codex on #692: PH3 is the household 30% of S17's held credits; the indexed income contribution line is ICH alone
+        L = DATA["fifths"]["lines"]
+        self.assertEqual(L["SETTLEMENT-S17"]["out"]["rows"], ["PH3"])
+        self.assertAlmostEqual(L["SETTLEMENT-S17"]["out"]["w"], 0.3, places=6)
+        self.assertEqual(L["LINE-NEW-INDEXED-INCOME-CONTRIBUTIONS"]["rec"]["rows"], ["ICH"])
+        self.assertAlmostEqual(L["LINE-NEW-INDEXED-INCOME-CONTRIBUTIONS"]["rec"]["w"], 1.0, places=6)
+
     def test_spending_with_no_household_key_is_not_modeled_and_a2_waits_for_a_full_run(self):
         o = node("var r=[Core.makeRecord('group','TT-DOD-PROC',{type:'pct',pct:-10,from:2030})];var g=Core.goals(r,[]);console.log(JSON.stringify({f:Core.fifths(r,[]),a2:g[3],d:g[0]}));") \
             if any(g["id"] == "TT-DOD-PROC" for g in DATA["groups"]) else None

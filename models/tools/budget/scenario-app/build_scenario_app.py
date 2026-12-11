@@ -898,7 +898,8 @@ def search_data(pl, tax):
 # The result's goals table and the change by income fifth (design part 2, screen C). Display only: nothing here reaches a
 # figure. Each booked line the page can edit is keyed to the D3 rows (`incidence-rows.csv`) that carry it: a row whose
 # amount names the line's ledger ID ([FAM-1], 0.28*[HLT-2]) keys it with that coefficient, and the settlement's items and
-# the presentation lines, which no row names, are keyed by INCIDENCE_LINES below, from the rows' own basis text. A row's
+# the presentation lines, which no row names, are keyed by INCIDENCE_LINES below, from the rows' own basis text and D3's own map of lines to rows
+# (`models/bookings/household_reconciliation.py`, D3_GROUPS and the added rows). A row's
 # key mix (`wages 0.25*x; capital 0.75*x`) is read on the household model's keys as `results.json` holds them: measured on
 # the 2029 CPS where `keys.csv` says `micro`, the typed legacy key otherwise (`provisions.model_keys`).
 INCIDENCE_ROWS = os.path.join(ROOT, "models", "data", "inputs", "incidence-rows.csv")
@@ -923,7 +924,7 @@ INCIDENCE_LINES = {
     "SETTLEMENT-S14": {"rec": [["SURg", 1]]},
     "SETTLEMENT-S15": {"rec": [["VATg", 1]]},
     "SETTLEMENT-S16": {"out": [["VATRg", 1]]},
-    "SETTLEMENT-S17": {"out": [["PH3", 1]]},
+    "SETTLEMENT-S17": {"out": [["PH3", 0.3]]},               # PH3 is the household 30% of the credits held (household_reconciliation.py)
     "SETTLEMENT-S18": {"rec": [["HXMg", 1]]},
     "SETTLEMENT-S19": {"out": [["H7cm", 1]]},
     "SETTLEMENT-S20": {"out": [["VATPs", None], ["VATPi", None], ["VATPn", None], ["VATPc", None]]},
@@ -933,7 +934,7 @@ INCIDENCE_LINES = {
     "SETTLEMENT-S24": {"rec": [["G11Tg", 1]]},
     "LINE-PAID-LEAVE-ACTUAL-CONTRIBUTIONS-AND-BENE": {"out": [["LVb", 1]], "rec": [["LVc", 1]]},
     "LINE-EDU-REPLACEMENT-NET-OF-EXISTING-LAW-AND-": {"out": [["EDUB", 1]], "rec": [["EDUPg", 1]]},
-    "LINE-NEW-INDEXED-INCOME-CONTRIBUTIONS": {"rec": [["ICH", None], ["ICB", None]]},
+    "LINE-NEW-INDEXED-INCOME-CONTRIBUTIONS": {"rec": [["ICH", 1]]},   # the high part only, as household_reconciliation.py keys the line
     "LINE-SS-ACTUAL-2031-START-HIGH-BASE-PACKAGE-A": {"out": [["F5", 1]], "rec": [["O1", None], ["O2", None], ["SSF", None]]},
     "LINE-H1A": {"rec": [["H1a", 1]]},
     "LINE-H1B": {"rec": [["H1b", 1]]},
