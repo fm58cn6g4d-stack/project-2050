@@ -91,6 +91,40 @@ console.log(JSON.stringify({n:r.parts.length,members:g.members.length,group:gd[b
         self.assertAlmostEqual(o["prop"], o["share"], places=4)         # spread in proportion to baseline
         self.assertEqual(o["before"], 0)                                 # nothing before the start year
 
+    def test_title_groups_by_appropriation_title(self):
+        # round 3, step 4: defense and VA groups by appropriation title, built from the ledger's account names
+        tg = [g for g in DATA["groups"] if g["id"].startswith("TT-")]
+        self.assertEqual({g["id"] for g in tg if g["id"].startswith("TT-DOD-")},
+                         {"TT-DOD-MILPERS", "TT-DOD-OM", "TT-DOD-PROC", "TT-DOD-RDTE", "TT-DOD-MILCON"})
+        self.assertTrue(all(g["basis"] and "appropriation title" in g["basis"][0] for g in tg))
+        acc = {a[0]: a for a in DATA["accounts"]}
+        for code, agency, _, _ in A.TITLE_AGENCIES:
+            seen = {}
+            for g in (g for g in tg if g["id"].startswith("TT-%s-" % code)):
+                for k, share in g["members"]:
+                    self.assertNotIn(k, seen, "%s is in %s and %s" % (k, seen.get(k), g["id"]))   # titles never overlap
+                    seen[k] = g["id"]
+                    self.assertEqual(share, 1)
+                    self.assertEqual(acc[k][2], agency)
+                    self.assertEqual(acc[k][8], 0)                                               # no offsetting receipt or interest
+                    self.assertFalse(A.is_offset_or_interest(k, acc[k][4]))
+        cov = {c["agency"]: c for c in DATA["meta"]["title_coverage"]}
+        d = cov["Department of Defense--Military Programs"]
+        self.assertGreater(d["covered_share"], 0.8)
+        self.assertAlmostEqual(d["covered_bn"] + d["left_over_bn"], d["outlays_bn"], delta=0.02)
+        proc = next(g for g in tg if g["id"] == "TT-DOD-PROC")
+        self.assertTrue(all("procurement" in acc[k][1].lower() or "shipbuilding" in acc[k][1].lower() for k, _ in proc["members"]))
+        # "cut defense procurement 10%" is one edit in the percent-of-path editor, and it moves only those accounts
+        o = node("""
+var g=Core.grp('TT-DOD-PROC'), r=Core.makeRecord('group','TT-DOD-PROC',{type:'pct',pct:-10,from:2030});
+var gb=Core.groupBase(g), gd=Core.groupDelta([r],g), i=%d;
+console.log(JSON.stringify({edits:1,group:gd[%d],want:-0.1*gb[i],n:r.parts.length,members:g.members.length}));""" % (DATA["meta"]["years"].index(2036), A.YB.index(2036)))
+        self.assertTrue(1 < o["n"] <= o["members"])   # accounts with no spending in the path are skipped
+        self.assertAlmostEqual(o["group"], o["want"], delta=1.0)
+        # no edits is the booked plan exactly: the new groups add no change, and the whole budget is the booked one (above)
+        z = node("var T=Core.totals([],[]), g=Core.grp('TT-DOD-PROC'); console.log(JSON.stringify({d:Core.groupDelta([],g).reduce(function(a,b){return a+Math.abs(b);},0)}));")
+        self.assertEqual(z["d"], 0)
+
     def test_partial_share_group_counts_dollars_once(self):
         # Head Start is 83% of its account: a +$1B group edit adds $1B to the account and $1B to the group, and the
         # account-wide view of that edit is the same $1B (never 1/0.83)

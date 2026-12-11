@@ -76,6 +76,8 @@ Its second step (0.5.1) adds two fidelity items (diagnosis F7, F5), neither of w
 
 For spending edits the recompute and the page agree to rounding (the same rule on the same booked path; `test_contract.py` holds them within $0.01B a year). The recompute does not yet move the trust funds or the settlement's responses, and it leaves out the rate what-if (`CONTRACT.md`, part 3).
 
+**Version 6, step 4 of round 3** (0.6.1, December 11) adds program groups by appropriation title, built from the ledger's own account names (`TITLE_AGENCIES` in `build_scenario_app.py`; ids `TT-...`). For defense (the Department of Defense--Military Programs): military personnel, operation and maintenance, procurement, research, development, test and evaluation, and military construction and family housing. For the VA: medical care, construction, and compensation, pensions and readjustment benefits. Each group's `basis` says how it was built; its members are spending accounts only (offsetting receipts and interest left out, as the function groups do); within an agency the first matching title wins, so titles never overlap. `meta.title_coverage` gives the share of each agency's FY2026 outlays the titles cover (defense about 89%, the VA about 85%) and what is left over (for example defense health, retiree-health contributions and the Guard and Reserve equipment account). HHS discretionary is not built: its accounts are institute and program names (NIH, CDC, HRSA), not appropriation titles, so they do not sort cleanly. "Cut defense procurement 10%" is one percent-of-path edit on the group; no booked figure moves.
+
 ## Commands
 
 ```bash
