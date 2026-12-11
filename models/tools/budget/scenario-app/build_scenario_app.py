@@ -43,7 +43,7 @@ import build_ledger as BL     # noqa: E402
 
 TEMPLATE = os.path.join(HERE, "scenario-template.html")
 OUT = os.path.join(HERE, "scenario-app.html")
-APP_VERSION = "0.6.1"   # step 4 (round 3): program groups by appropriation title for defense and the VA, built from the ledger's account names, with the share of the agency's outlays they cover; v6 (round 3) step 3: one search across everything, levers first, a browse list by plan area; v5 step 2: budget authority for groups, the economy's feedback and people's response as labeled ranges; step 1: every plan line named, the page reordered, charts that fit the screen and zoom; v4 step 4: the budget by category; step 3: fund-paid lines counted with the fund's rule; step 2: the trust funds (Social Security's reserves and 75-year balance), the payroll and excise offset, interest per edit
+APP_VERSION = "0.6.2"   # round 3 step 2: the lever card (the registry's policies as cards of their own numbers, linked lines moving together, one lever per line); step 4 (round 3): program groups by appropriation title for defense and the VA, built from the ledger's account names, with the share of the agency's outlays they cover; v6 (round 3) step 3: one search across everything, levers first, a browse list by plan area; v5 step 2: budget authority for groups, the economy's feedback and people's response as labeled ranges; step 1: every plan line named, the page reordered, charts that fit the screen and zoom; v4 step 4: the budget by category; step 3: fund-paid lines counted with the fund's rule; step 2: the trust funds (Social Security's reserves and 75-year balance), the payroll and excise offset, interest per edit
 YB = list(range(2029, 2057))          # the whole-budget years the page shows
 EDIT = list(range(2029, 2037))        # years an edit sets by account; after FY2036 it holds its FY2036 share of GDP
 HIST_SHOWN = 2015                     # the page's charts start here (FY2015-2024 gives the pre-2025 reference)
@@ -742,6 +742,93 @@ def tax_data(audit_csv=None):
                      for c in CAT_LABEL]}
 
 
+# ---------------------------------------------------------------- round 3, step 2: the lever card
+# The page reads the lever registry (`levers.py`, `models/data/budget/scenario-app/levers.csv`) and opens a lever as a
+# card of its own numbers. Here: the registry as page data, with one plain sentence per lever (built from the registry's
+# own plan values, so it cannot drift) and the one booked row the page's own data does not carry, S04's surtax-netting
+# part. The page's arithmetic for each response kind is in the template's Core (`makeLever`).
+LEVERS_PY = os.path.join(HERE, "levers.py")
+LEVERS_CSV = os.path.join(ROOT, "models", "data", "budget", "scenario-app", "levers.csv")
+LIVE_RESPONSES = ("shift", "stretch", "per_unit", "scale_booked")   # what the page computes now; `runs` and `none` only show their badge
+LOCK_PAID_WITH = {"SETTLEMENT-S16": "SETTLEMENT-S15"}                # a locked line a lever may move: it moves together with the line that pays it
+
+
+def _fmt(v):
+    v = float(v)
+    return ("%d" % v) if v == int(v) else ("%g" % v)
+
+
+def lever_sentences(by_id):
+    """One plain sentence per policy lever, from the registry's plan values: what the policy is, as the plan books it."""
+    g = lambda lid, pid: _fmt(by_id[lid][pid]["plan_value"])
+    return {
+        "VAT": "The plan's VAT: %s%% from FY%s (phased in over two years), a rebate of $%s an adult for each point of rate, and the price step on indexed outlays that goes with it." % (g("VAT", "rate"), g("VAT", "start"), g("VAT", "rebate")),
+        "SURTAX": "A surtax of %s points on adjusted gross income above $100,000 (single) or $200,000 (joint), from FY%s, with the stack cap's netting of it." % (g("SURTAX", "points"), g("SURTAX", "start")),
+        "CORP-RATE": "The corporate income tax rate: %s%% in the plan (current law's is %s%%)." % (g("CORP-RATE", "rate"), _fmt(by_id["CORP-RATE"]["rate"]["current_law_value"])),
+        "SS-PAYROLL": "The Social Security payroll tax on earnings up to the taxable maximum, workers and employers together: %s%%, which the plan leaves at current law." % g("SS-PAYROLL", "rate"),
+        "MEDICARE-PAYROLL": "The Medicare payroll tax on all earnings, workers and employers together: %s%%, which the plan leaves at current law." % g("MEDICARE-PAYROLL", "rate"),
+        "G11-TIERS": "G11's mark-to-market tax on unrealized gains below the billionaires: %s%% of GDP a year from the $10-50M band and %s%% from the $50M-$1B tier, from FY%s." % (g("G11-TIERS", "band"), g("G11-TIERS", "tier"), g("G11-TIERS", "start")),
+        "EDU-FUND-RATE": "The education fund's contribution: %s points of uncapped payroll, which pays the education fund's lines." % g("EDU-FUND-RATE", "rate"),
+        "CHILD-BENEFIT": "The child benefit (FAM-1): $%s a month for each child 6-17 and $%s under 6, in place of the child tax credit (about $%s a month), from FY%s." % (g("CHILD-BENEFIT", "amount_6_17"), g("CHILD-BENEFIT", "amount_under_6"), _fmt(by_id["CHILD-BENEFIT"]["amount_6_17"]["current_law_value"]), g("CHILD-BENEFIT", "FAM-1.start")),
+        "PELL": "The maximum Pell grant: $%s a year (today's is $%s), from FY%s." % (g("PELL", "maximum"), _fmt(by_id["PELL"]["maximum"]["current_law_value"]), g("PELL", "EDU-5.start")),
+        "SNAP-DEDUCTION": "SNAP's earned income deduction: the share of earnings SNAP does not count is %s%% (today %s%%), from FY%s." % (g("SNAP-DEDUCTION", "deduction"), _fmt(by_id["SNAP-DEDUCTION"]["deduction"]["current_law_value"]), g("SNAP-DEDUCTION", "INC-2B.start")),
+        "PAID-LEAVE": "Paid family and medical leave (FAM-3) starts paying in FY%s; its booked line pays for itself with its own contribution." % g("PAID-LEAVE", "FAM-3.start"),
+        "INC1-UPPER": "INC-1's upper tier, the B3 guard: a credit of %s%% of each worker's pay between $70,000 and $100,000, from FY%s." % (g("INC1-UPPER", "rate"), g("INC1-UPPER", "INC-1U.start")),
+    }
+
+
+def lever_data(pl, tx):
+    """The lever registry as page data: {levers: [{id, name, area, synonyms, source, sentence, params: [...]}], netting}.
+    Each parameter keeps the registry's columns the card shows or computes with; `moves` are [booked row, side, share].
+    The builder fails if a move does not resolve against the page's own plan lines, plan taxes or tax lines, or if a
+    lever would move a line the page locks on its own (S16, the rebate, may move with the VAT that pays it)."""
+    LV = _module("sa_levers", LEVERS_PY)
+    reg = LV.read(LEVERS_CSV)
+    by_id, order, meta = {}, [], {}
+    for r in reg:
+        by_id.setdefault(r["lever_id"], {})[r["param_id"]] = r
+        if r["lever_id"] not in meta:
+            meta[r["lever_id"]] = r
+            order.append(r["lever_id"])
+    sent = lever_sentences(by_id)
+    plan = {p["id"]: p for p in pl}
+    ptx = {p["id"]: p for p in tx["plan"]}
+    taxl = {l["id"] for l in tx["lines"]}
+    num = lambda v: None if v == "" else float(v)
+    out = []
+    for lid in order:
+        first = meta[lid]
+        lever_rows = {m[0] for r in by_id[lid].values() for m in LV.parse_moves(r["moves"])}   # a lever's linked lines move together
+        params = []
+        for r in by_id[lid].values():
+            moves = LV.parse_moves(r["moves"])
+            for rid, side, share in moves:
+                if rid.startswith("tax:"):
+                    ok = rid[4:] in taxl
+                elif rid == LV.NETTING:
+                    ok = True
+                elif side == "out":
+                    ok = rid in plan
+                else:
+                    ok = bool((plan.get(rid) or {}).get("rec")) or rid in ptx
+                if not ok:
+                    raise SystemExit("lever %s.%s moves %s:%s, which is not a line of the page's data" % (lid, r["param_id"], rid, side))
+                lk = (plan.get(rid) or {}).get("locked") if side == "out" else (ptx.get(rid) or {}).get("locked")
+                if lk and LOCK_PAID_WITH.get(rid) not in lever_rows:
+                    raise SystemExit("lever %s.%s moves %s, which the page locks (%s), and the lever does not move the line that pays it" % (lid, r["param_id"], rid, lk))
+            params.append({"id": r["param_id"], "plain": r["plain"], "unit": r["unit"], "plan": num(r["plan_value"]), "law": num(r["current_law_value"]),
+                           "min": num(r["min"]), "max": num(r["max"]), "step": num(r["step"]), "indexed": r["indexed"],
+                           "moves": [[a, b, c] for a, b, c in moves], "response": r["response"], "per_unit": num(r["per_unit_fy2040"]),
+                           "basis": r["per_unit_basis"], "badge": r["badge"], "key": r["incidence_key"]})
+        timing = first["lever_id"].startswith("T-")
+        sentence = sent.get(lid) or "Holds the first year and the years to phase in of %d bill line%s in %s: when they start paying." % (
+            len(params) // 2, "" if len(params) == 2 else "s", first["area"])
+        out.append({"id": lid, "name": first["name"], "area": first["area"], "synonyms": first["synonyms"], "source": first["source"],
+                    "sentence": sentence, "timing": timing, "params": params})
+    book = LV.booked_rows()
+    net = book[(LV.NETTING, "rec")]
+    return {"levers": out, "netting": {"path": [round(net[y] * 1000, 3) for y in YB], "points": [LV.surtax_netting_points(y) for y in YB]}}
+
 # ------------------------------------------------------------------ one search across everything (round 3, step 3)
 # The plan areas in the design's order (screen A); an area the registry has no lever for yet is left out of the browse
 # list, and an area the registry adds shows after these.
@@ -842,6 +929,7 @@ def page_data(budget=None, audit_csv=None):
     tgroups, title_cov = title_groups(accounts, keep)
     groups += tgroups
     pl = plan_lines(audit_csv)
+    tx = tax_data(audit_csv)
     lock = {p["id"] for p in pl if p["locked"]}
     fund_line = {p["id"]: p["fund"] for p in pl if p["fund"]}
     locked_accounts = sorted(a[0] for a in accounts if a[0].startswith("NEW-") and set(a[7] or []) & lock)
@@ -869,7 +957,7 @@ def page_data(budget=None, audit_csv=None):
         "models/data/budget/accounts/policy-layer.csv",
         "models/data/budget/accounts/groups.csv", "models/data/budget/accounts/manifest.json", "models/data/fiscal-baseline.csv")] + [
         P4_MEMO, P4_PRICING, P4_PRICING.replace("P4-trims-pricing", "packages-pricing"), RISKS_CSV, RISK_REGISTER, PROVISIONS_CSV,
-        os.path.join(ROOT, "models", "data", "inputs", "settlement-paths.csv"), os.path.join(ROOT, "models", "data", "debt-rules-of-thumb.csv"),
+        os.path.join(ROOT, "models", "data", "inputs", "settlement-paths.csv"), os.path.join(ROOT, "models", "data", "debt-rules-of-thumb.csv"), LEVERS_CSV,
         os.path.join(RECEIPTS, "by-source.csv"), os.path.join(RECEIPTS, "tax-expenditures.csv"),
         os.path.join(ROOT, "models", "data", "budget", "post-february.csv"), RECOVERY_JSON, FUNDS_ECON, FUNDS_PARAMS, SETTLEMENT_JSON, DYN_PARAMS, DYN_AMEND]
     h = hashlib.sha256()
@@ -892,6 +980,7 @@ def page_data(budget=None, audit_csv=None):
         "categories": budget_categories(pl, totals),
         "dyn": dynamic_feedback(),
         "response": RESPONSE,
+        "levers": lever_data(pl, tx),
     }
 
 

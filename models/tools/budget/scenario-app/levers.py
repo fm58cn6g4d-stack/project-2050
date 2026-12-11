@@ -5,8 +5,8 @@ Role: builds and checks `models/data/budget/scenario-app/levers.csv`, one row pe
 app: what it is called, its unit, the booked plan's value and current law's, the range the app allows, the booked rows
 a change moves and how a change becomes a path. Status: step 1 of the round 3 design
 (`dossiers/foundations/fair-financing/notes/scenario-app-round3-design.md`, part 3, "The lever registry"), the first
-25 levers of `DEC-2026-12-11-15` and nothing else. Nothing reads the registry yet (the app's builder will, in step 2),
-so it changes nothing visible and moves no booked figure: every plan value is read here from the file that books it,
+25 levers of `DEC-2026-12-11-15` and nothing else. The app's builder reads the registry into the page (step 2,
+version 6); it moves no booked figure: every plan value is read here from the file that books it,
 and the check fails if the two ever differ.
 
     python3 models/tools/budget/scenario-app/levers.py            # rewrite levers.csv
@@ -34,8 +34,8 @@ What the check holds (`check()`, run by `--check` and the tests):
   6. at the plan's values every parameter's change is zero in every year (`delta()`, the registry's reference rule):
      "no edits = the booked plan" holds exactly.
 
-`delta()` is a reference for how a change becomes a path, in Python for the tests; the page's own arithmetic comes in
-step 2. Units: billions of nominal dollars by fiscal year; per-unit figures are FY2040, + adds to the deficit.
+`delta()` is a reference for how a change becomes a path, in Python for the tests; the page's own arithmetic (step 2,
+`makeLever` in the template's Core) is held equal to it by `test_scenario_app.py`. Units: billions of nominal dollars by fiscal year; per-unit figures are FY2040, + adds to the deficit.
 Standard library only.
 """
 import argparse, ast, csv, io, json, os, re, sys
