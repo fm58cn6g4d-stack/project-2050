@@ -24,12 +24,12 @@ Updated December 11, 2026, about 16:00 UTC, by the Claude lead `session_01UQzgBw
 
 **December 9, afternoon and evening.** #665 (board) merged. #666, the outcomes refresh (`dossiers/foundations/notes/outcomes-refresh-2026-12.md`): no target missed on its central figure; uninsured, renters and care jobs at risk; child poverty in 2035 can't be scored yet (WS-137); 11 questions for Espen on https://claude.ai/artifact/4Cndx4xoqg3kscM5hu3AFK. #667 reframed the public money scene and brief per Espen (`DEC-2026-12-09-04`). R24.5 (#668: the baseline's FY2010-2036 outlay categories from the account ledger behind a zero-difference gate, MOD-budget 0.27.0) and R24.6 (#669: receipts by source, the tax-expenditure layer beside the totals, item 7's tax candidates; #670: scenario app v3 edits receipts by tax source) merged; no booked figure moved. The scenario app was republished (version 12). #671 recorded `DEC-2026-12-09-04` to `-07` (public framing; the site's pictures, look and opening sentence settled for now; Espen's chat wording is direction, not text to match; keep improving the scenario app). Scenario app rounds 1-2 merged (#672-#677: plainer start, compare with current law, tax rates in points, trust funds that move with payroll-tax and benefit edits, fund-paid lines in full, the budget by category, named tax lines, phone fixes, budget authority for program groups, labeled response ranges never in totals); no booked figure moved; Espen's app republished (version 15).
 
-**December 10-11.** #678 (lead handoff) merged December 10 at 00:35 UTC; the new lead `session_01UQzgBwGp6VBQKSNVz8X3f7` took over. The outcomes sheet became a fill-in page at Espen's request. The reviewer was handed over on December 11 at about 03:35 UTC (the old one had grown to about 562,000 tokens on empty passes). Main unchanged; main checks green. #679 (lead handoff) merged at 06:39 UTC; the new lead `session_01UQzgBwyMduHyy4DTtv4xbZ` took over. Espen answered the outcomes sheet at 15:38 UTC: A on all eight questions, no consent item struck, "Both A and B" on the income-shock goal, and "Work toward each of these in time" on the items shown for information (`DEC-2026-12-11-01` to `-11`). The tier-3 PR recording them is open.
+**December 10-11.** #678 (lead handoff) merged December 10 at 00:35 UTC; the new lead `session_01UQzgBwGp6VBQKSNVz8X3f7` took over. The outcomes sheet became a fill-in page at Espen's request. The reviewer was handed over on December 11 at about 03:35 UTC (the old one had grown to about 562,000 tokens on empty passes). Main unchanged; main checks green. #679 (lead handoff) merged at 06:39 UTC; the new lead `session_01UQzgBwyMduHyy4DTtv4xbZ` took over. Espen answered the outcomes sheet at 15:38 UTC: A on all eight questions, no consent item struck, "Both A and B" on the income-shock goal, and "Work toward each of these in time" on the items shown for information (`DEC-2026-12-11-01` to `-11`); on the scenario app: fine as it is, and the next round starts from an analysis and an ideal design (`DEC-2026-12-11-12`). The tier-3 PR recording them is open.
 
 **Next, in order:**
 1. The outcomes refresh PR (tier 3, needs `espen-approved`): OUT-13, OUT-14, goals by kind of household, the record fixes.
 2. The outcomes follow-ups as work items: the program-stance row type in the account record's schema (WS-044, `DEC-2026-12-11-07`); the measurements WS-137, WS-138, WS-139, WS-142 (`DEC-2026-12-11-11`); the renter and rural lines printed by year.
-3. Scenario app round 3 when Espen has tried the app (`DEC-2026-12-09-07`).
+3. Scenario app round 3 (`DEC-2026-12-11-12`): first a critical analysis and the ideal interface, designed around finding and adjusting specific policy levers; then the app changes that make it possible.
 4. H11 (release) after Espen's review of the site and brief; then stage I.
 
 **Active sessions (cap 4 at once through December 13, `DEC-2026-12-07-04`):** the reviewer `session_01UQzgBwqNudwKivK4PoUM3X`. No workers. Finished Project 2050 sessions are archived at Espen's request (December 9), except "Project 2050: queued bookings (Dec 1-2 decisions)", which Espen asked to leave; Espen also asked that non-Project-2050 sessions (including the Ramseyer ones) be left alone.
@@ -38,7 +38,7 @@ Updated December 11, 2026, about 16:00 UTC, by the Claude lead `session_01UQzgBw
 
 **Scheduled:** the lead's safety net `trig_01KYhCKjQpYCECKP6SyrfEXp`; the reviewer's task `trig_01Trweia16EDtfWrZxPPvBXu`. Disabled, not deleted: the former reviewers' `trig_01QT3Rya6NdogJtn8yh9xoER`, `trig_01Cv1SsBqBHM2GB14WkBxvCa`, `trig_01EVwmErxjdoEciDcUyogBNx`, `trig_01WgbahuYMpDyErBZ35M4NGo` and `trig_014AEiNW13ypTaRfYyVMFy5q`, and the former leads' `trig_017uaK8GbFArdSdJiPdvVeU6`, `trig_01KBipAneq1ZPMHEQpGwsToL` and `trig_01G7BKCG7o6VuSAkxKj5yTVi`.
 
-**Waiting on Espen:** the `espen-approved` label on the outcomes refresh PR; feedback on the scenario app; review of the site and brief before H11.
+**Waiting on Espen:** the `espen-approved` label on the outcomes refresh PR; review of the site and brief before H11.
 
 **Owed (each with its owner):**
 - Stale text the #658 review found (the next PR that touches each file): `dossiers/foundations/democratic-renewal/6-cost.md` lines 8, 38, 199-213 and 233 (pre-trim CAP-7/7S sizes); `dossiers/immigration/6-cost.md` lines 165, 173 and 197 (86.1/16.9); the close memo's line 145, which credits the 75-year transfer to #655 instead of #654.
@@ -229,6 +229,6 @@ Moved here from older board notes so they are not lost; each is also acted on in
 
 0m. Answered: stage H's site questions (`DEC-2026-12-09-04`, `-05`).
 
-0n. Answered: the outcomes refresh (`DEC-2026-12-11-01` to `-11`).
+0n. Answered: the outcomes refresh (`DEC-2026-12-11-01` to `-11`) and the scenario app's next round (`DEC-2026-12-11-12`).
 
 Optional: HUD's *2025 Annual Homelessness Assessment Report*, Part 1 (May 2026), would raise housing's 2025 homelessness figures from grade C to A.
