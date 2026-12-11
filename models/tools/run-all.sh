@@ -300,7 +300,7 @@ OUT=(
   'accounts/crosswalk-unmatched.csv|models/data/budget/accounts/crosswalk-unmatched.csv'
   'account-explorer.html|models/tools/budget/accounts/account-explorer.html'
   'scenario-app.html|models/tools/budget/scenario-app/scenario-app.html'
-  'levers.csv|models/data/budget/levers.csv'
+  'levers.csv|models/data/budget/scenario-app/levers.csv'
   'budget-provisions.md|models/tools/budget/provisions.md'
   'budget-benchmarks.md|models/tools/budget/benchmarks.md'
   'budget-benchmarks.json|models/tools/budget/benchmarks.json'

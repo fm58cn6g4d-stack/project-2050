@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """levers.py: the scenario app's lever registry (round 3, phase 2, step 1).
 
-Role: builds and checks `models/data/budget/levers.csv`, one row per policy parameter Espen can change in the scenario
+Role: builds and checks `models/data/budget/scenario-app/levers.csv`, one row per policy parameter Espen can change in the scenario
 app: what it is called, its unit, the booked plan's value and current law's, the range the app allows, the booked rows
 a change moves and how a change becomes a path. Status: step 1 of the round 3 design
 (`dossiers/foundations/fair-financing/notes/scenario-app-round3-design.md`, part 3, "The lever registry"), the first
@@ -46,7 +46,7 @@ ROOT = os.path.normpath(os.path.join(BUDGET, "..", "..", ".."))
 sys.path.insert(0, os.path.join(BUDGET, "accounts"))
 import ledger as L   # noqa: E402  (P2050_LEDGER_DIR: run-all.sh points it at the freshly built ledger)
 
-OUT = os.path.join(ROOT, "models", "data", "budget", "levers.csv")
+OUT = os.path.join(ROOT, "models", "data", "budget", "scenario-app", "levers.csv")
 P = lambda *a: os.path.join(ROOT, *a)   # noqa: E731
 PROVISIONS = P("models", "data", "budget", "provisions.csv")
 BY_SOURCE = P("models", "data", "budget", "receipts", "by-source.csv")

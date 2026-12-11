@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """test_levers.py: the lever registry's tests (scenario app round 3, step 1).
 
-Role: checks `models/data/budget/levers.csv` and its builder `levers.py`: the committed registry is current and passes
+Role: checks `models/data/budget/scenario-app/levers.csv` and its builder `levers.py`: the committed registry is current and passes
 every rule (moves are booked rows, plan values are their booked sources', ranges hold them, every bill line's start and
 ramp once, 25 levers, no edits = the booked plan), and each rule fails when broken. Status: current. Standard library.
 
