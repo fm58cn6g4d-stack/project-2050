@@ -1249,10 +1249,10 @@ var Core = (function () {
       if (r.kind === "plan" && r.rev) addTo(put("rec|" + r.id, { line: r.id, side: "rec", d: zs(BYS.length) }).d, r.rev);
       (r.revparts || []).forEach(function (q) {
         var p = q.rid.indexOf("tax:") === 0 ? put("tax|" + q.rid, { tax: q.rid.slice(4), side: "rec", d: zs(BYS.length) }) : put("rec|" + q.rid, { line: q.rid, side: "rec", d: zs(BYS.length) });
-        addTo(p.d, q.d);
+        addTo(p.d, q.gross || q.d);   // households pay a payroll or excise tax gross, as D3 counts it; the 25% offset is lower income tax the budget scores
       });
     } else if (r.kind === "plantax") out.push({ line: r.id, side: "rec", d: r.rev.slice() });
-    else if (r.kind === "tax") out.push({ tax: r.id, side: "rec", d: r.rev.slice() });
+    else if (r.kind === "tax") out.push({ tax: r.id, side: "rec", d: (r.gross || r.rev).slice() });   // gross, as above
     else out.push({ none: r.kind, side: "out", d: Core.recordTotal(r) });
     if (r.fundrev && r.fundrev.some(function (v) { return Math.abs(v) > 1e-9; })) out.push({ none: "fund", side: "rec", d: r.fundrev.slice(), fund: r.fund });
     return out;
@@ -1574,7 +1574,7 @@ if (typeof module !== "undefined") module.exports = Core;
     var gap = F.gain - F.dist;
     box.appendChild(el("p", { class: "note" }, "+ means households gain (more paid to them, or less collected from them); − means they pay. The fifths add up to " + bil(F.dist) +
       ", the change the keys spread" + (Math.abs(gap) >= 0.005 ? " (of " + bil(F.gain) + " in the keyed lines: D3 gives households only part of some lines, such as 30% of the clean-energy credits)" : "") +
-      ". Each line is spread by the D3 rows that key it (models/data/inputs/incidence-rows.csv), on " + D.fifths.keys_note + "; " + D.fifths.households_m + " million households, a fifth each. Receipts count as the budget counts them, net of the income-tax offset where the page applies it (that offset is lower income tax for the same households). A labeled estimate: no behavior, and the keys are D3's averages over FY2030-39."));
+      ". Each line is spread by the D3 rows that key it (models/data/inputs/incidence-rows.csv), on " + D.fifths.keys_note + "; " + D.fifths.households_m + " million households, a fifth each. A payroll, excise or customs change is spread gross, as D3 counts what households pay (the budget's figures above count it net of the 25% income-tax offset); a booked line net of its own offset is grossed up where D3's map says so (the education fund, 1/0.875). A labeled estimate: no behavior, and the keys are D3's averages over FY2030-39."));
     var below = F.per_hh.slice(0, 4).filter(function (v) { return v < -D.fifths.goals.f2.value; }).length;
     if (below) box.appendChild(el("p", { class: "note" }, "A fifth below the top loses more than F2's booked margin ($" + D.fifths.goals.f2.value + ") in FY" + F.year + ": F2 could fail; a full run of the household model tells."));
     if (F.lines.length) {

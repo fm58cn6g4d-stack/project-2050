@@ -1206,6 +1206,15 @@ class TestGoalsAndFifths(unittest.TestCase):
         self.assertEqual(L["LINE-NEW-INDEXED-INCOME-CONTRIBUTIONS"]["rec"]["rows"], ["ICH"])
         self.assertAlmostEqual(L["LINE-NEW-INDEXED-INCOME-CONTRIBUTIONS"]["rec"]["w"], 1.0, places=6)
 
+    def test_payroll_and_excise_changes_are_spread_gross(self):
+        # the reviewer on #692: households pay a payroll tax gross, as D3 counts it (the VAT is gross through S15 and S21)
+        o = node("var r=Core.makeRecord('tax','pay_ss',{type:'pct',pct:5,from:2030});var f=Core.fifths([r],[]);var i=Core.taxYears().indexOf(2040);console.log(JSON.stringify({f:f,g:r.gross[%d],n:r.rev[%d]}));" % (A.YB.index(2040), A.YB.index(2040)))
+        self.assertAlmostEqual(o["f"]["dist"], -o["g"] / 1000, places=6)
+        self.assertAlmostEqual(o["n"], 0.75 * o["g"], places=2)
+        self.assertEqual(o["f"]["lines"][0]["key"], "wages_cap")
+        L = DATA["fifths"]["lines"]["LINE-EDU-REPLACEMENT-NET-OF-EXISTING-LAW-AND-"]["rec"]
+        self.assertAlmostEqual(L["w"], 1 / 0.875, places=5)   # the education fund's contribution, grossed up as D3's map does
+
     def test_spending_with_no_household_key_is_not_modeled_and_a2_waits_for_a_full_run(self):
         o = node("var r=[Core.makeRecord('group','TT-DOD-PROC',{type:'pct',pct:-10,from:2030})];var g=Core.goals(r,[]);console.log(JSON.stringify({f:Core.fifths(r,[]),a2:g[3],d:g[0]}));") \
             if any(g["id"] == "TT-DOD-PROC" for g in DATA["groups"]) else None

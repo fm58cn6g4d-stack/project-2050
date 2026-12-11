@@ -933,7 +933,7 @@ INCIDENCE_LINES = {
     "SETTLEMENT-S23": {"rec": [["SUR3g", 1]]},
     "SETTLEMENT-S24": {"rec": [["G11Tg", 1]]},
     "LINE-PAID-LEAVE-ACTUAL-CONTRIBUTIONS-AND-BENE": {"out": [["LVb", 1]], "rec": [["LVc", 1]]},
-    "LINE-EDU-REPLACEMENT-NET-OF-EXISTING-LAW-AND-": {"out": [["EDUB", 1]], "rec": [["EDUPg", 1]]},
+    "LINE-EDU-REPLACEMENT-NET-OF-EXISTING-LAW-AND-": {"out": [["EDUB", 1]], "rec": [["EDUPg", round(1 / 0.875, 6)]]},   # booked net of its 12.5% offset; D3 counts it gross (household_reconciliation.py)
     "LINE-NEW-INDEXED-INCOME-CONTRIBUTIONS": {"rec": [["ICH", 1]]},   # the high part only, as household_reconciliation.py keys the line
     "LINE-SS-ACTUAL-2031-START-HIGH-BASE-PACKAGE-A": {"out": [["F5", 1]], "rec": [["O1", None], ["O2", None], ["SSF", None]]},
     "LINE-H1A": {"rec": [["H1a", 1]]},
