@@ -139,6 +139,7 @@ details > summary { cursor: pointer; font-weight: 600; font-size: .9rem; padding
 /* v5 (diagnosis N3-N6): the strip, tabs, saved list and fields on a phone; the chart zoom */
 .bal { display: grid; gap: 8px; font-size: .92rem; padding: 12px 14px; border: 1px solid var(--rule); border-radius: 8px }
 .bal h3, .bal p { margin: 0 } .bal table { width: 100% } .bal td.n, .bal th.n { text-align: right } .bal .edge { color: var(--warn) } .bal .row label { font-weight: 600 }
+.bal select { max-width: 100% } .bal > * { min-width: 0 }   /* a phone: the aim's long options and the table stay inside the panel */
 .resp { font-size: .9rem; padding: 10px 12px; border: 1px dashed var(--rule); border-radius: 8px; display: grid; gap: 4px }
 .resp .resp-h { margin: 0; font-weight: 600 } .resp ul { margin: 0; padding-left: 20px; display: grid; gap: 4px } .resp .note { margin: 0 }
 .zoom { display: inline-flex; gap: 6px; align-items: center }
