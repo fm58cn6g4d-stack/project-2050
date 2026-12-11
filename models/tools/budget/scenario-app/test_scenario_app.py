@@ -801,6 +801,12 @@ console.log(JSON.stringify({same:JSON.stringify(r)===JSON.stringify(again), rule
         self.assertGreater(o["n"], 0)
         self.assertTrue(o["fundrev"])   # the fund's rate is held, as decided: no response row
 
+    def test_the_card_accepts_the_plans_own_value_and_a_lever_shows_on_its_tax_lines(self):
+        # Codex on #689: the number box's step must not be anchored to the minimum (Pell: min 7395, step 50, booked 9500), and
+        # a lever's receipts must reach the tax-line views like the totals
+        self.assertIn('id: "lv-" + p.id, step: "any"', PAGE)
+        self.assertIn('q.rid === (kind === "tax" ? "tax:" + id : id)', PAGE)
+
     def test_the_form_under_a_line_says_change_the_money_directly(self):
         self.assertIn("Change the money directly", PAGE)
         self.assertIn("Back to the plan's numbers", PAGE)

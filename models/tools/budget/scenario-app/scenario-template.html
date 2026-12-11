@@ -1375,6 +1375,8 @@ if (typeof module !== "undefined") module.exports = Core;
   function taxDelta(records, kind, id) {
     var out = BY.map(function () { return 0; });
     records.forEach(function (r) { if (r.kind === kind && r.id === id && r.rev) for (var i = 0; i < out.length; i++) out[i] += r.rev[i]; });
+    // a policy lever's receipts on this line (a tax line is "tax:ID" in the registry)
+    records.forEach(function (r) { if (r.kind === "lever") r.revparts.forEach(function (q) { if (q.rid === (kind === "tax" ? "tax:" + id : id)) for (var i = 0; i < out.length; i++) out[i] += q.d[i]; }); });
     return out;
   }
   function renderList() {
@@ -1734,7 +1736,7 @@ if (typeof module !== "undefined") module.exports = Core;
     lv.params.forEach(function (p) {
       var live = Core.leverLive(p), d = el("div", { class: "lpar" }), head = el("div", { class: "lhead" });
       head.appendChild(el("b", null, p.plain)); head.appendChild(badge(live ? p.badge : "not-modeled")); d.appendChild(head);
-      var row = el("div", { class: "lrow" }), num = el("input", { type: "number", id: "lv-" + p.id, step: p.step, min: p.min, max: p.max, "aria-label": p.plain });
+      var row = el("div", { class: "lrow" }), num = el("input", { type: "number", id: "lv-" + p.id, step: "any", min: p.min, max: p.max, "aria-label": p.plain });
       num.value = cur[p.id];
       var rng = el("input", { type: "range", step: p.step, min: p.min, max: p.max, "aria-label": p.plain + ", slider" }); rng.value = cur[p.id];
       if (!live) { num.disabled = true; rng.disabled = true; }
