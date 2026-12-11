@@ -922,17 +922,17 @@ INCIDENCE_LINES = {
     "SETTLEMENT-S12": {"rec": [["OUTg", 1]]},
     "SETTLEMENT-S13": {"rec": [["DEDg", 1]]},
     "SETTLEMENT-S14": {"rec": [["SURg", 1]]},
-    "SETTLEMENT-S15": {"rec": [["VATg", 1]]},
+    "SETTLEMENT-S15": {"rec": [["VATg", round(1 / 0.75, 6)]]},   # booked net of the 25% offset; D3 counts the VAT gross (S15 gross)
     "SETTLEMENT-S16": {"out": [["VATRg", 1]]},
     "SETTLEMENT-S17": {"out": [["PH3", 0.3]]},               # PH3 is the household 30% of the credits held (household_reconciliation.py)
     "SETTLEMENT-S18": {"rec": [["HXMg", 1]]},
     "SETTLEMENT-S19": {"out": [["H7cm", 1]]},
     "SETTLEMENT-S20": {"out": [["VATPs", None], ["VATPi", None], ["VATPn", None], ["VATPc", None]]},
-    "SETTLEMENT-S21": {"rec": [["VATg", 1]]},                 # the offset S15 is net of, gone with the price step: the VAT's own payers
+    "SETTLEMENT-S21": {"rec": [["VATg", 0]]},                 # the offset S15 is net of, gone with the price step: a scoring convention in D3, nothing to households
     "SETTLEMENT-S22": {"out": [["LTCs", 1]]},                 # LTCs' basis: the holdout states' part, relief they keep
     "SETTLEMENT-S23": {"rec": [["SUR3g", 1]]},
     "SETTLEMENT-S24": {"rec": [["G11Tg", 1]]},
-    "LINE-PAID-LEAVE-ACTUAL-CONTRIBUTIONS-AND-BENE": {"out": [["LVb", 1]], "rec": [["LVc", 1]]},
+    "LINE-PAID-LEAVE-ACTUAL-CONTRIBUTIONS-AND-BENE": {"out": [["LVb", 1]], "rec": [["LVc", round(1 / 0.875, 6)]]},   # contributions gross of their 12.5% offset (leave_split())
     "LINE-EDU-REPLACEMENT-NET-OF-EXISTING-LAW-AND-": {"out": [["EDUB", 1]], "rec": [["EDUPg", round(1 / 0.875, 6)]]},   # booked net of its 12.5% offset; D3 counts it gross (household_reconciliation.py)
     "LINE-NEW-INDEXED-INCOME-CONTRIBUTIONS": {"rec": [["ICH", 1]]},   # the high part only, as household_reconciliation.py keys the line
     "LINE-SS-ACTUAL-2031-START-HIGH-BASE-PACKAGE-A": {"out": [["F5", 1]], "rec": [["O1", None], ["O2", None], ["SSF", None]]},

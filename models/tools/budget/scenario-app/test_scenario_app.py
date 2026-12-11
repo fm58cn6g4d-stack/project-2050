@@ -1146,14 +1146,14 @@ class TestGoalsAndFifths(unittest.TestCase):
         hh = DATA["fifths"]["households_m"] * 1e6 / 5
         for k, f in self.F.items():
             self.assertTrue(f["any"], k)
-            self.assertAlmostEqual(sum(f["q"]), f["dist"], places=9, msg=k)
+            self.assertAlmostEqual(sum(f["q"]), f["dist"], places=6, msg=k)   # the shares are stored to 8 places
             self.assertAlmostEqual(f["dist"], sum(l["b"] * l["w"] for l in f["lines"]), places=9, msg=k)
             for q in range(5):
                 self.assertAlmostEqual(f["per_hh"][q], f["q"][q] * 1e9 / hh, places=6, msg=k)
                 self.assertAlmostEqual(f["q"][q], sum(l["q"][q] for l in f["lines"]), places=9, msg=k)
             self.assertEqual(f["none"], [], k)
         # a line D3 keys whole spreads the whole change; HLT-2's two rows (1.28 of benefit, 0.28 of premium) net to one
-        for k in ("vat", "child", "leave", "surtax", "g1", "corp", "hlt2"):
+        for k in ("child", "surtax", "g1", "corp", "hlt2"):
             self.assertAlmostEqual(self.F[k]["dist"], self.F[k]["gain"], places=9, msg=k)
 
     def test_the_child_benefit_is_spread_on_the_measured_ctc_key(self):
@@ -1214,6 +1214,18 @@ class TestGoalsAndFifths(unittest.TestCase):
         self.assertEqual(o["f"]["lines"][0]["key"], "wages_cap")
         L = DATA["fifths"]["lines"]["LINE-EDU-REPLACEMENT-NET-OF-EXISTING-LAW-AND-"]["rec"]
         self.assertAlmostEqual(L["w"], 1 / 0.875, places=5)   # the education fund's contribution, grossed up as D3's map does
+
+    def test_lines_booked_net_are_spread_gross_as_d3_counts_them(self):
+        # Codex on #692 and household_reconciliation.py: paid leave's contributions (leave_split(), 1/0.875), the VAT
+        # (S15 gross, 1/0.75; S21, the offset going away, a scoring convention that reaches no household)
+        L = DATA["fifths"]["lines"]
+        self.assertAlmostEqual(L["LINE-PAID-LEAVE-ACTUAL-CONTRIBUTIONS-AND-BENE"]["rec"]["w"], 1 / 0.875, places=5)
+        self.assertAlmostEqual(L["SETTLEMENT-S15"]["rec"]["w"], 1 / 0.75, places=5)
+        self.assertEqual(L["SETTLEMENT-S21"]["rec"]["w"], 0)
+        # the VAT lever moves S15 and S21 together: S15 gross is S15 plus S21 to rounding, so the whole spreads either way
+        v = next(l for l in self.F["vat"]["lines"] if l["label"].startswith("Settlement S15"))
+        s21 = next(l for l in self.F["vat"]["lines"] if l["label"].startswith("Settlement S21"))
+        self.assertAlmostEqual(v["b"] / 0.75, v["b"] + s21["b"], delta=0.05 * abs(v["b"]))
 
     def test_spending_with_no_household_key_is_not_modeled_and_a2_waits_for_a_full_run(self):
         o = node("var r=[Core.makeRecord('group','TT-DOD-PROC',{type:'pct',pct:-10,from:2030})];var g=Core.goals(r,[]);console.log(JSON.stringify({f:Core.fifths(r,[]),a2:g[3],d:g[0]}));") \
