@@ -43,7 +43,7 @@ import build_ledger as BL     # noqa: E402
 
 TEMPLATE = os.path.join(HERE, "scenario-template.html")
 OUT = os.path.join(HERE, "scenario-app.html")
-APP_VERSION = "0.5.1"   # v5 step 2: budget authority for groups, the economy's feedback and people's response as labeled ranges; step 1: every plan line named, the page reordered, charts that fit the screen and zoom; v4 step 4: the budget by category; step 3: fund-paid lines counted with the fund's rule; step 2: the trust funds (Social Security's reserves and 75-year balance), the payroll and excise offset, interest per edit
+APP_VERSION = "0.6.0"   # v6 (round 3) step 3: one search across everything, levers first, a browse list by plan area; v5 step 2: budget authority for groups, the economy's feedback and people's response as labeled ranges; step 1: every plan line named, the page reordered, charts that fit the screen and zoom; v4 step 4: the budget by category; step 3: fund-paid lines counted with the fund's rule; step 2: the trust funds (Social Security's reserves and 75-year balance), the payroll and excise offset, interest per edit
 YB = list(range(2029, 2057))          # the whole-budget years the page shows
 EDIT = list(range(2029, 2037))        # years an edit sets by account; after FY2036 it holds its FY2036 share of GDP
 HIST_SHOWN = 2015                     # the page's charts start here (FY2015-2024 gives the pre-2025 reference)
@@ -693,6 +693,71 @@ def tax_data(audit_csv=None):
                      for c in CAT_LABEL]}
 
 
+# ------------------------------------------------------------------ one search across everything (round 3, step 3)
+# The plan areas in the design's order (screen A); an area the registry has no lever for yet is left out of the browse
+# list, and an area the registry adds shows after these.
+SEARCH_AREAS = ["health", "families and children", "work and pay", "housing", "education", "climate and energy",
+                "defense and security", "taxes on top incomes", "taxes on everyone", "Social Security",
+                "the financing settlement"]
+
+
+def search_data(pl, tax):
+    """What the page's one search reads besides the lists it already has (DEC-2026-12-11-13; design part 2, screen A):
+    {areas, levers, fold}. `levers`: the registry's levers, one entry each however many lines they reach: [{id, name, area,
+    syn (the synonyms), plains (its parameters' plain names), lines: [[view, id]] the editor lines it moves, in the
+    registry's order, each once}]. `fold`: a row that is shown behind another and never on its own: a timing row (FAM-1E,
+    HLT-1E, the "FY2029 line: X" rows) behind its policy, a presentation line behind the lever that moves it, as
+    {row id: "plan:ID" or "lever:ID"}. Display only: nothing here reaches a figure."""
+    LV = _module("sa_levers", os.path.join(HERE, "levers.py"))
+    plan_ids = {p["id"] for p in pl}
+    ptax_ids = {p["id"] for p in tax["plan"]}
+    tax_ids = {t["id"] for t in tax["lines"]}
+
+    def line_of(rid, side):
+        if rid.startswith("tax:"):
+            return ["tax", rid[4:]] if rid[4:] in tax_ids else None
+        if rid in plan_ids:
+            return ["plan", rid]
+        if rid in ptax_ids:
+            return ["plantax", rid]
+        return None
+    rows = {}
+    for r in LV.read():
+        lv = rows.setdefault(r["lever_id"], {"id": r["lever_id"], "name": r["name"], "area": r["area"],
+                                              "syn": [s.strip() for s in r["synonyms"].split(";") if s.strip()],
+                                              "plains": [], "lines": []})
+        if r["plain"] not in lv["plains"]:
+            lv["plains"].append(r["plain"])
+        for rid, side, _ in LV.parse_moves(r["moves"]):
+            ln = line_of(rid, side)
+            if ln and ln not in lv["lines"]:
+                lv["lines"].append(ln)
+    levers = list(rows.values())
+    by_line = {}
+    for lv in levers:
+        for ln in lv["lines"]:
+            by_line.setdefault(tuple(ln), lv["id"])
+    fold = {}
+    for p in pl:
+        pid = p["id"]
+        m = re.match(r"FY2029 line: (\S+) ", p["label"]) if pid.startswith("LINE-FY2029-LINE-") else None
+        base = m.group(1) if m else pid
+        if base.endswith("E") and base[:-1] in plan_ids:   # FAM-1E, HLT-1E: the February 2029 start of FAM-1, HLT-1
+            base = base[:-1]
+        if base != pid and base in plan_ids:
+            fold[pid] = "plan:" + base
+        elif pid.startswith("LINE-") and ("plan", pid) in by_line:   # a presentation line: behind the lever that moves it
+            fold[pid] = "lever:" + by_line[("plan", pid)]
+        elif base != pid and ("plan", base) in by_line:
+            fold[pid] = "lever:" + by_line[("plan", base)]
+    for p in tax["plan"]:   # the same line in the plan's taxes
+        if p["id"].startswith("LINE-") and p["id"] not in fold and ("plantax", p["id"]) in by_line:
+            fold[p["id"]] = "lever:" + by_line[("plantax", p["id"])]
+    have = {lv["area"] for lv in levers}
+    areas = [a for a in SEARCH_AREAS if a in have] + sorted(have - set(SEARCH_AREAS))
+    return {"areas": areas, "levers": levers, "fold": fold}
+
+
 def data_module():
     """The budget data layer (`models/tools/budget/data.py`), imported by path: other folders on sys.path could hold a
     module of the same name."""
@@ -734,6 +799,7 @@ def page_data(budget=None, audit_csv=None):
     replaced = sorted({m[0] for g in groups if g["id"] in REPLACED_GROUPS for m in g["members"]})
     totals = {s: {k: [round(wfb[s][y][k + "_bn"], 3) for y in YB] for k in
                   ("gdp", "revenue", "primary_spending", "interest", "deficit", "debt_public")} for s in wfb}
+    tx = tax_data(audit_csv)
     cases = risk_cases(what_ifs(wfb, audit_csv))
     for c in cases:
         if c.get("backup_of"):   # its effect with its risk on
@@ -769,7 +835,8 @@ def page_data(budget=None, audit_csv=None):
                  "coverage": m.get("coverage", {})},
         "accounts": accounts, "groups": groups, "plan_lines": pl, "totals": totals, "whatifs": cases,
         "outcomes": ex["outcomes"], "replaced": replaced, "locked_accounts": locked_accounts, "fund_accounts": fund_accounts, "p4": p4_data(),
-        "taxes": tax_data(audit_csv),
+        "taxes": tx,
+        "search": search_data(pl, tx),
         "funds": trust_funds(),
         "categories": budget_categories(pl, totals),
         "dyn": dynamic_feedback(),
