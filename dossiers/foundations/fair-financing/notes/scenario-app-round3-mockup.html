@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Policy lever mockup</title>
+<meta name="claude:search" content="A static, clickable mockup of a redesigned federal budget scenario tool. You search for a policy by name, open a lever card with its real parameters (amounts, rates, thresholds, start years), and see the debt path, the goals and who gains or loses. Six worked examples, from the child benefit to defense procurement. Figures are rough mockup arithmetic, not model output.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a money tool for one owner, read like a newspaper graphics desk
+   IDEA a bill's markup sheet: each lever is a named provision with its numbers struck and rewritten
+   PICTURE the debt path to FY2056, booked plan against the edited scenario, live as levers move
+   COLOUR plum-black ground, white ink, rose for the scenario, dusk for the booked plan
+   TYPE Inter Tight 300/600 display + Inter text
+   LAYOUT laptop: finder left, lever card middle, result right; phone: result bar, finder, card, result */
+:root{color-scheme:dark;--bg:#1a0f1f;--panel:#24172b;--line:#3b2a44;--ink:#fff;--soft:#cdbfd6;--rose:#ff8fa3;--dusk:#8f7aa8;--ok:#7fd1a8;--warn:#ffc46b;--no:#ff7a7a}
+:root[data-theme=light]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+header{padding-block:22px 10px}
+h1{font:600 clamp(26px,3.6vw,40px)/1.05 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+.lede{color:var(--soft);max-width:70ch;margin:0}
+.mock{display:inline-block;margin-top:10px;padding:4px 10px;border:1px solid var(--warn);color:var(--warn);border-radius:6px;font-size:13px}
+.strip{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,black);border-bottom:1px solid var(--line);padding-block:8px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+.strip b{font:600 22px "Inter Tight",sans-serif}
+.chip{font-size:13px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.chip.ok{border-color:var(--ok);color:var(--ok)}.chip.est{border-color:var(--warn);color:var(--warn)}.chip.re{border-color:var(--dusk);color:var(--soft)}
+.tasks{display:flex;flex-wrap:wrap;gap:8px;padding-block:14px}
+.tasks button,.btn{font:inherit;font-size:14px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 12px;cursor:pointer;min-height:40px}
+.tasks button[aria-pressed=true]{border-color:var(--rose);color:var(--rose)}
+.btn:hover,.tasks button:hover{border-color:var(--soft)}
+.grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.25fr) minmax(0,1.2fr);gap:16px;padding-bottom:40px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+h2{font:600 18px/1.2 "Inter Tight",sans-serif;margin:0 0 10px}
+h3{font:600 15px/1.3 Inter,sans-serif;margin:14px 0 6px}
+.search{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:8px;border:1px solid var(--soft);background:var(--bg);color:var(--ink)}
+.res{list-style:none;margin:8px 0 0;padding:0}
+.res li{padding:8px 6px;border-bottom:1px solid var(--line);cursor:pointer}
+.res li:hover{background:color-mix(in srgb,var(--panel) 60%,var(--line))}
+.res small{display:block;color:var(--soft);font-size:13px}
+.kind{font-size:12px;color:var(--bg);background:var(--dusk);border-radius:4px;padding:1px 6px;margin-right:6px}
+.kind.lever{background:var(--rose)}
+.note{color:var(--soft);font-size:13px}
+.param{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.param label{font-weight:500}
+.param .meta{grid-column:1/-1;font-size:13px;color:var(--soft)}
+.param input[type=number],.param select{font:inherit;font-size:16px;width:8.5em;padding:6px 8px;border-radius:6px;border:1px solid var(--soft);background:var(--bg);color:var(--ink)}
+.param input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--rose)}
+.param input:disabled{opacity:.45}
+.badge{font-size:12px;border-radius:4px;padding:1px 6px;margin-left:6px;white-space:nowrap;border:1px solid}
+.b-live{color:var(--ok);border-color:var(--ok)}.b-est{color:var(--warn);border-color:var(--warn)}.b-re{color:var(--soft);border-color:var(--dusk)}.b-no{color:var(--no);border-color:var(--no)}
+.fig{position:relative;height:250px;margin-top:6px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:12px Inter,sans-serif;fill:var(--soft);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:6px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar{height:10px;border-radius:2px;background:var(--rose)}.bar.neg{background:var(--dusk)}
+.big{font:300 clamp(34px,5vw,52px)/1 "Inter Tight",sans-serif;letter-spacing:-.02em}
+.delta{color:var(--rose);font-weight:600}
+.callout{border-left:3px solid var(--warn);padding:6px 10px;margin:10px 0;background:color-mix(in srgb,var(--panel) 70%,var(--bg));font-size:14px}
+.callout.no{border-color:var(--no)}
+.bill li{margin-bottom:6px}
+footer{padding-block:20px 40px;color:var(--soft);font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:1100px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.finder{grid-column:1/-1}}
+@media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}.strip b{font-size:18px}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>Find a policy, change its numbers, see what follows</h1>
+  <p class="lede">A mockup of the scenario app's round 3 design. Pick one of Espen's six example tasks, or search. Each policy opens as a card with its own numbers (amounts, rates, thresholds, start years); every number says whether the app can compute it live, only estimate it, needs a full model run, or cannot yet model it.</p>
+  <span class="mock">Mockup only. Booked-plan figures are real (FY2056 debt 96.6%); every changed figure is rough mockup arithmetic, not model output.</span>
+</header>
+
+<div class="strip wrap" id="strip" aria-live="polite"></div>
+
+<nav class="tasks wrap" id="tasks" aria-label="Example tasks"></nav>
+
+<main class="grid wrap">
+  <section class="panel finder">
+    <h2>What do you want to change?</h2>
+    <input class="search" id="q" type="search" placeholder="child benefit, VAT, procurement, surtax…" autocomplete="off">
+    <ul class="res" id="res"></ul>
+    <h3>Or browse the plan</h3>
+    <p class="note">Health · Families and children · Work and pay · Housing · Education · Climate and energy · Defense and security · Taxes on top incomes · Taxes on everyone · Social Security · The financing settlement</p>
+  </section>
+
+  <section class="panel" id="card"></section>
+
+  <section class="panel">
+    <h2 id="rh">The result</h2>
+    <div><span class="big" id="bigdebt">96.6%</span> <span class="note">debt held by the public, FY2056</span></div>
+    <div class="note" id="bigdelta">The booked plan, no changes.</div>
+    <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Debt as a share of GDP, FY2029 to FY2056"></svg></div>
+    <h3>The goals</h3>
+    <div class="scroll"><table id="goals"></table></div>
+    <h3>Who gains and who pays, by income fifth</h3>
+    <div id="who"></div>
+    <div id="extra"></div>
+  </section>
+</main>
+
+<footer class="wrap">Badges: <span class="badge b-live">live, exact</span> the page's own arithmetic, the engine's rule · <span class="badge b-est">live, estimate</span> a per-unit figure or a scaled path, labeled · <span class="badge b-re">full run</span> needs the budget or household model (seconds to a minute on a computer; not inside the page) · <span class="badge b-no">not modeled yet</span> no model in the project can answer it. Source of the design: scenario-app-round3-design.md, beside this file.</footer>
+
+<script>
+{
+const YEARS=[];for(let y=2029;y<=2056;y++)YEARS.push(y);
+const BOOKED=[107.6,109.3,109.2,109.5,110.2,110.2,110.0,110.8,110.9,111.0,110.9,110.4,109.8,109.2,108.4,107.5,106.7,105.8,104.7,103.7,102.7,101.7,100.8,99.9,99.1,98.3,97.5,96.6];
+// Mockup rule: about 0.053 points of FY2056 debt per $1B a year (FY2040 dollars) from FY2030, less for later starts.
+// Calibrated on the current app's own results (FAM-1 +17%: +1.7; S15 -13.2% from FY2035: +1.5). Rough, labeled.
+const K=start=>Math.max(0,0.053-0.0018*(start-2030));
+const fmt=(x,d=1)=>(x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(d);
+const money=x=>(x<0?'−':'')+'$'+Math.abs(x).toFixed(Math.abs(x)<10?1:0)+'B';
+
+const L={
+ child:{title:'Child benefit (FAM-1)',where:'Families and children · plan line FAM-1 · household rule afa_child_benefit',
+  intro:'The plan replaces the child tax credit with the American Family Act benefit, paid monthly, no earnings test.',
+  params:[
+   {id:'amt617',label:'A month per child aged 6-17',unit:'$',cl:'$183 (credit, yearly ÷ 12)',plan:300,min:200,max:450,step:10,badge:'est',meta:'Indexed to prices from 2024. Each $10 a month is about $5.6B a year (about 46 million children aged 6-17).'},
+   {id:'amtu6',label:'A month per child under 6',unit:'$',cl:'$183',plan:360,min:250,max:500,step:10,badge:'est',meta:'About 22 million children under 6.'},
+   {id:'po',label:'Phase-out starts (joint)',unit:'$',cl:'$400,000',plan:150000,min:100000,max:400000,step:10000,badge:'re',meta:'Moving a threshold needs the household model run (about 30 seconds); the page shows the last run.'},
+   {id:'start',label:'First year',unit:'FY',cl:'',plan:2030,min:2029,max:2036,step:1,badge:'live',meta:'Shifts the booked path; exact for the page, the engine agrees.'}],
+  cost(v){const kids=(v.amt617-300)*12*46e6/1e9+(v.amtu6-360)*12*22e6/1e9;return {fy2040:kids*1.18,start:v.start,shift:v.start-2030,base:190}},
+  who:[0.38,0.27,0.18,0.12,0.05],whoNote:'Shares from FAM-1\'s incidence key (D3). Live estimate: a change in the amount lands like the booked benefit.'},
+ leave:{title:'Paid family and medical leave (FAM-3)',where:'Work and pay · plan line FAM-3 · funded by its own contribution',
+  intro:'Twelve weeks of paid leave as social insurance, paid for by a contribution on pay. It pays for itself, so timing moves families more than the debt.',
+  params:[
+   {id:'start',label:'First year benefits are paid',unit:'FY',cl:'none',plan:2030,min:2030,max:2036,step:1,badge:'live',meta:'Contributions and benefits move together.'},
+   {id:'ramp',label:'Years to phase in',unit:'yrs',cl:'',plan:6,min:1,max:8,step:1,badge:'est',meta:'The booked line reaches full size in FY2036.'},
+   {id:'weeks',label:'Weeks of leave',unit:'wks',cl:'0',plan:12,min:6,max:16,step:1,badge:'re',meta:'Changes cost and the contribution rate together: the funds model.'},
+   {id:'rate',label:'Contribution, % of pay',unit:'%',cl:'0',plan:0.6,min:0.3,max:1.2,step:0.05,badge:'re',meta:'Steps up automatically to keep the fund whole.'}],
+  cost(v){const lost=Math.max(0,v.start-2030)+Math.max(0,v.ramp-6)*0.5;return {fy2040:-lost*1.0,start:2030,shift:0,base:203,families:lost*190}},
+  who:null,whoNote:'A later start is benefits not paid and contributions not collected: about $190B of benefits a year at full size go unpaid for each year of delay.'},
+ vat:{title:'The VAT (settlement S15, with its rebate S16)',where:'Taxes on everyone · settlement S15, S16, S20, S21 · packages.opt_vat',
+  intro:'A broad value-added tax from FY2035 with a rebate of $150 an adult for each point. The rate, the rebate and the price step move together.',
+  params:[
+   {id:'rate',label:'VAT rate',unit:'%',cl:'0%',plan:2.88,min:0,max:6,step:0.01,badge:'live',meta:'About $90B a point in FY2040, net of the income and payroll offset, base without health care.'},
+   {id:'reb',label:'Rebate per adult per point',unit:'$',cl:'',plan:150,min:0,max:250,step:10,badge:'est',meta:'Today\'s app leaves the rebate as booked when the VAT is scaled; here it follows the rate.'},
+   {id:'start',label:'First year',unit:'FY',cl:'',plan:2035,min:2031,max:2040,step:1,badge:'live',meta:'Two-year phase-in.'}],
+  cost(v){return {fy2040:(2.88-v.rate)*90.3+(v.rate*v.reb/150*25.6-73.7),start:v.start,shift:v.start-2035,base:186}},
+  who:[0.10,0.15,0.19,0.23,0.33],whoNote:'A lower VAT helps every fifth; the rebate makes the low fifths whole first. A2, B3 and F2 move: they need the household model run.',
+  balance:true},
+ defense:{title:'Defense, by appropriation title',where:'Defense and security · budget function 050 · 257 accounts grouped by title',
+  intro:'Change defense by the five titles Congress appropriates. Figures are current law, FY2030, from the account ledger; the plan\'s S07 and S08 apply on top.',
+  params:[
+   {id:'pers',label:'Military personnel ($187B, 33 accounts)',unit:'%',cl:'',plan:0,min:-20,max:20,step:1,badge:'live',meta:'Pay and benefits for people in uniform.'},
+   {id:'om',label:'Operation and maintenance ($308B, 36)',unit:'%',cl:'',plan:0,min:-20,max:20,step:1,badge:'live',meta:'Readiness, fuel, civilians, depots.'},
+   {id:'proc',label:'Procurement ($187B, 61)',unit:'%',cl:'',plan:0,min:-30,max:20,step:1,badge:'live',meta:'Ships, aircraft, missiles, vehicles.'},
+   {id:'rdte',label:'Research and development ($150B, 19)',unit:'%',cl:'',plan:0,min:-30,max:20,step:1,badge:'live',meta:''},
+   {id:'milcon',label:'Construction and housing ($18B, 39)',unit:'%',cl:'',plan:0,min:-30,max:20,step:1,badge:'live',meta:''}],
+  cost(v){const s=187.2*v.pers+308.4*v.om+187.3*v.proc+150.1*v.rdte+18.4*v.milcon;return {fy2040:s/100*1.25,start:2030,shift:0,base:0}},
+  who:null,whoNote:'Spending on defense has no household incidence key in the project. The app says so instead of guessing.'},
+ surtax:{title:'Top-income surtax',where:'Taxes on top incomes · S14, S23 (above $100K/$200K), C43 (45% above $5M)',
+  intro:'The plan\'s surtax is 3 points on AGI above $100K single, $200K joint, from FY2037. Its points can move live; its threshold cannot yet.',
+  params:[
+   {id:'pts',label:'Surtax points above the threshold',unit:'pts',cl:'0',plan:3,min:0,max:6,step:0.25,badge:'live',meta:'About $95B a point in FY2040 at today\'s threshold (S23\'s booking).'},
+   {id:'thr',label:'Threshold (joint)',unit:'$',cl:'',plan:200000,min:200000,max:2000000,step:50000,badge:'no',disabled:true,meta:'Not modeled yet. The CPS tops out well below $2M; it needs IRS income-by-size tables (SOI 1.1, 1.4), a new data step.'},
+   {id:'start',label:'First year',unit:'FY',cl:'',plan:2037,min:2030,max:2040,step:1,badge:'live',meta:''}],
+  cost(v){return {fy2040:-(v.pts-3)*95,start:Math.max(2030,v.start),shift:v.start-2037,base:285}},
+  who:[0.0,0.01,0.06,0.20,0.73],whoNote:'Shares from the surtax\'s incidence key. Above a $2M threshold almost all of it would fall on the top 1%: not shown until modeled.'},
+ bill:{title:'Your scenario, as a bill',where:'Every change in one place',intro:'',params:[],cost(){return {fy2040:0,start:2030,shift:0,base:0}},who:null,whoNote:''}
+};
+const TASKS=[['child','Raise the child benefit by $500 a year'],['leave','Start paid leave two years later'],['vat','VAT to 2.5%: what else must give?'],['defense','Cut procurement, not personnel'],['surtax','Top surtax from $2M'],['bill','See the whole scenario']];
+const PRESET={child:{amt617:340,amtu6:400},leave:{start:2032},vat:{rate:2.5},defense:{proc:-10},surtax:{thr:2000000}};
+const SEARCH=[['lever','Child benefit amount (FAM-1)','child'],['lever','Child benefit phase-out threshold','child'],['program','Child care and pre-K (FAM-2)','child'],['account','Payment where child tax credit exceeds liability','child'],['lever','Paid leave start year and weeks (FAM-3)','leave'],['lever','VAT rate and rebate (S15, S16)','vat'],['lever','Defense procurement (61 accounts)','defense'],['lever','Military personnel (33 accounts)','defense'],['lever','Surtax points and threshold (S14, S23)','surtax'],['lever','45% bracket above $5M (C43)','surtax'],['lever','Corporate rate (G1, now 28%)','vat']];
+const SYN={vat:'value added consumption sales',child:'kid ctc credit afa family',leave:'pfml family medical',defense:'military pentagon weapons',surtax:'millionaire rich top high income'};
+
+let cur='child';const state={};
+for(const k in L){state[k]={};L[k].params.forEach(p=>state[k][p.id]=p.plan)}
+const totals=()=>{let pts=0;const parts=[];for(const k in L){if(k==='bill')continue;const c=L[k].cost(state[k]);const kk=K(c.start);let p=c.fy2040*kk;if(c.shift)p+=-c.shift*c.base*0.003;if(Math.abs(p)>0.005){pts+=p;parts.push([k,p,c])}}return {pts,parts}};
+
+function card(){
+ const l=L[cur],el=document.getElementById('card');
+ if(cur==='bill'){const t=totals();el.innerHTML='<h2>Your scenario, as a bill</h2><p class="note">Each change in plain words, with its own effect on FY2056 debt (mockup arithmetic). Conflicts are named, not hidden.</p><ol class="bill">'+(t.parts.length?t.parts.map(([k,p])=>'<li><b>'+L[k].title+'</b>: '+describe(k)+' <span class="delta">'+fmt(p)+' pts</span></li>').join(''):'<li>No changes yet. Pick a task above.</li>')+'</ol><div class="callout">Next step: <b>Ask for a full run</b> saves this scenario with a request; the budget and household models run it (about a minute on a computer) and the page shows their figures beside its own, marked as recomputed.</div><button class="btn" type="button">Ask for a full run (mockup)</button> <button class="btn" type="button" id="reset">Clear every change</button>';const r=document.getElementById('reset');r.onclick=()=>{for(const k in L)L[k].params.forEach(p=>state[k][p.id]=p.plan);render()};return}
+ el.innerHTML='<h2>'+l.title+'</h2><p class="note">'+l.where+'</p><p>'+l.intro+'</p>'+l.params.map(p=>{const v=state[cur][p.id];return '<div class="param"><label for="p-'+p.id+'">'+p.label+'<span class="badge b-'+p.badge+'">'+({live:'live, exact',est:'live, estimate',re:'full run',no:'not modeled yet'})[p.badge]+'</span></label><input type="number" id="p-'+p.id+'" value="'+v+'" min="'+p.min+'" max="'+p.max+'" step="'+p.step+'"'+(p.disabled?' disabled':'')+'><input type="range" aria-label="'+p.label+'" data-for="'+p.id+'" value="'+v+'" min="'+p.min+'" max="'+p.max+'" step="'+p.step+'"'+(p.disabled?' disabled':'')+'><div class="meta">Plan: '+(p.unit==='$'?'$'+p.plan.toLocaleString():p.plan+(p.unit==='%'?'%':' '+p.unit))+(p.cl?' · current law: '+p.cl:'')+(p.meta?' · '+p.meta:'')+'</div></div>'}).join('')+'<p><button class="btn" type="button" id="back">Back to the plan\'s numbers</button></p>';
+ el.querySelectorAll('input').forEach(i=>i.addEventListener('input',e=>{const id=e.target.id?e.target.id.slice(2):e.target.dataset.for;state[cur][id]=+e.target.value;el.querySelectorAll('#p-'+id+',[data-for="'+id+'"]').forEach(x=>{if(x!==e.target)x.value=e.target.value});result()}));
+ document.getElementById('back').onclick=()=>{l.params.forEach(p=>state[cur][p.id]=p.plan);render()};
+}
+function describe(k){const s=state[k],p=L[k].params;return p.filter(x=>s[x.id]!==x.plan).map(x=>x.label.replace(/ \(.*\)/,'')+' '+(x.unit==='$'?'$'+s[x.id].toLocaleString():s[x.id]+(x.unit==='%'?'%':' '+x.unit))).join('; ')||'as booked'}
+
+function result(){
+ const t=totals(),d=96.6+t.pts,own=t.parts.find(x=>x[0]===cur);
+ document.getElementById('bigdebt').textContent=d.toFixed(1)+'%';
+ document.getElementById('bigdelta').innerHTML=t.parts.length?'<span class="delta">'+fmt(t.pts)+' points</span> against the booked plan (96.6%), all changes together'+(own&&cur!=='bill'?'; this card '+fmt(own[1])+'.':'.'):'The booked plan, no changes.';
+ document.getElementById('strip').innerHTML='<span>FY2056 debt <b>'+d.toFixed(1)+'%</b></span><span class="note">booked 96.6% · goal under 100%</span><span class="chip '+(d<100?'ok':'est')+'">'+(d<100?'meets the debt goal':'misses the debt goal')+'</span><span class="chip ok">Social Security 75-year: unchanged</span><span class="chip re">A2, B3, F2: run to update</span>';
+ const g=[['Debt, FY2056, under 100%','96.6%',d.toFixed(1)+'%','live',d<100],['Debt, FY2040','110.4%',(110.4+t.pts*0.45).toFixed(1)+'%','live',null],['Social Security 75-year balance','+0.24%','+0.24%','live',true],['A2: Q1-Q4 workers ahead','81.7%',cur==='vat'||cur==='child'?'about '+(81.7+(cur==='vat'?(2.88-state.vat.rate)*1.5:(state.child.amt617-300)*0.01)).toFixed(1)+'%':'81.7%','est',null],['B3: losing over 3%, at most 10%','7.0%','run to update','re',null],['F2: thinnest gain of a fifth','+$181','run to update','re',null]];
+ document.getElementById('goals').innerHTML='<thead><tr><th>Goal</th><th class="n">Booked</th><th class="n">Scenario</th></tr></thead><tbody>'+g.map(r=>'<tr><td>'+r[0]+'<span class="badge b-'+r[3]+'">'+({live:'live',est:'estimate',re:'full run'})[r[3]]+'</span></td><td class="n">'+r[1]+'</td><td class="n">'+r[2]+'</td></tr>').join('')+'</tbody>';
+ const l=L[cur],who=document.getElementById('who');
+ if(l.who&&own){const c=own[2];const tot=c.fy2040;who.innerHTML='<p class="note">'+l.whoNote+'</p>'+l.who.map((s,i)=>{const v=tot*s;return '<div style="display:grid;grid-template-columns:3em minmax(0,1fr) 5em;gap:8px;align-items:center;margin:4px 0"><span>Q'+(i+1)+'</span><div><div class="bar'+(v<0?' neg':'')+'" style="width:'+Math.min(100,Math.abs(s)*130)+'%"></div></div><span class="n" style="text-align:right">'+money(v)+'</span></div>'}).join('')+'<p class="note">FY2040, households\' gain (+) or cost (−), rough.</p>'}
+ else who.innerHTML='<p class="note">'+(l.whoNote||'Make a change to see who it reaches.')+'</p>';
+ const ex=document.getElementById('extra');
+ if(l.balance&&own){const gap=own[1];const opts=[['Surtax points above $100K/$200K',95,'pts',2037],['Corporate rate points (now 28%)',18,'pts',2030],['P4 trims, from the menu',null,'',0],['Accept the higher debt',0,'',0]];ex.innerHTML='<h3>What else must give?</h3><p class="note">To hold FY2056 debt at 96.6%, one of these would need to raise about '+money(gap/K(2035))+' a year in FY2040:</p><div class="scroll"><table><tbody>'+opts.map(o=>'<tr><td>'+o[0]+'</td><td class="n">'+(o[1]?(gap/K(o[3])/o[1]).toFixed(2)+' '+o[2]:o[1]===0?'debt '+d.toFixed(1)+'%':'pick rows')+'</td></tr>').join('')+'</tbody></table></div><div class="callout">The solver works for any lever with a per-unit figure. It never books anything; it fills in a lever you can then adjust.</div>'}
+ else if(cur==='surtax')ex.innerHTML='<div class="callout no"><b>Not modeled yet.</b> Moving the threshold from $200K to $2M needs how much income sits above each line, by year. The project holds no such table. Build step 7 adds it from IRS Statistics of Income; until then the page offers the points and the 45% bracket above $5M (C43), which it can price.</div>';
+ else if(cur==='leave')ex.innerHTML='<div class="callout">Paid leave pays for itself, so a two-year delay barely moves the debt. What it moves: about $190B a year of benefits not paid to workers on leave, and the contributions not collected. The card shows both, so a small debt figure is not read as "costs nothing".</div>';
+ else if(cur==='defense')ex.innerHTML='<div class="callout">Today this takes 61 separate account edits. Groups by title come from the account names in the ledger, a small build step.</div>';
+ else ex.innerHTML='';
+ draw(t.parts);
+}
+function draw(parts){
+ const s=document.getElementById('chart'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+ const m={l:36,r:58,t:12,b:24},x=i=>m.l+(W-m.l-m.r)*i/(YEARS.length-1);
+ const scen=YEARS.map((y,i)=>BOOKED[i]+parts.reduce((a,[k,p,c])=>{const st=Math.min(2055,c.start);return a+(y<st?0:p*Math.pow((y-st+1)/(2057-st),1.3))},0));
+ const lo=Math.floor(Math.min(90,...scen)/5)*5,hi=Math.ceil(Math.max(115,...scen)/5)*5,yy=v=>m.t+(H-m.t-m.b)*(hi-v)/(hi-lo);
+ let g='';for(let v=lo;v<=hi;v+=5)g+='<line x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+yy(v)+'" y2="'+yy(v)+'" stroke="var(--line)"/><text x="'+(m.l-6)+'" y="'+(yy(v)+4)+'" text-anchor="end">'+v+'</text>';
+ [2030,2040,2050,2056].forEach(y=>{const i=y-2029;if(W>420||y!==2050)g+='<text x="'+x(i)+'" y="'+(H-6)+'" text-anchor="middle">FY'+String(y).slice(2)+'</text>'});
+ g+='<line x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+yy(100)+'" y2="'+yy(100)+'" stroke="var(--ok)" stroke-dasharray="4 4"/><text x="'+(W-m.r+4)+'" y="'+(yy(100)+4)+'" style="fill:var(--ok)">goal</text>';
+ const path=a=>a.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+','+yy(v).toFixed(1)).join('');
+ g+='<path d="'+path(BOOKED)+'" fill="none" stroke="var(--dusk)" stroke-width="2"/><text x="'+(W-m.r+4)+'" y="'+(yy(96.6)+(scen[27]>96.6?14:-4))+'">plan</text>';
+ if(parts.length)g+='<path d="'+path(scen)+'" fill="none" stroke="var(--rose)" stroke-width="3"/><text x="'+(W-m.r+4)+'" y="'+(yy(scen[27])+(scen[27]>96.6?-4:14))+'" style="fill:var(--rose)">yours</text>';
+ s.innerHTML=g;
+}
+function finder(){const q=document.getElementById('q').value.toLowerCase().trim();const hits=SEARCH.filter(r=>!q||(' '+r[1]+' '+(SYN[r[2]]||'')).toLowerCase().split(/[^a-z0-9$%]+/).some(w=>w.startsWith(q)||q.split(' ').every(t=>(' '+r[1]+' '+(SYN[r[2]]||'')).toLowerCase().includes(' '+t))));
+ document.getElementById('res').innerHTML=(hits.length?hits:[]).map(r=>'<li data-k="'+r[2]+'"><span class="kind '+(r[0]==='lever'?'lever':'')+'">'+r[0]+'</span>'+r[1]+'<small>'+(r[0]==='lever'?'Opens its card with the plan\'s numbers':'Opens the program or account view')+'</small></li>').join('')||'<li class="note">Nothing by that name. Try a plain word: "children", "tax on sales".</li>';
+ document.querySelectorAll('#res li[data-k]').forEach(li=>li.onclick=()=>{cur=li.dataset.k;render()});}
+function render(){document.getElementById('tasks').innerHTML=TASKS.map(([k,t])=>'<button type="button" data-k="'+k+'" aria-pressed="'+(k===cur)+'">'+t+'</button>').join('');
+ document.querySelectorAll('#tasks button').forEach(b=>b.onclick=()=>{cur=b.dataset.k;const p=PRESET[cur];if(p)Object.assign(state[cur],p);render()});
+ card();result();}
+document.getElementById('q').addEventListener('input',finder);
+const ro=new ResizeObserver(()=>result());ro.observe(document.getElementById('fig'));
+Object.assign(state.child,PRESET.child);finder();render();
+}
+</script>
+</body>
+</html>
