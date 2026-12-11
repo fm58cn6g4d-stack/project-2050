@@ -834,8 +834,9 @@ var lv=Core.lever('SURTAX'), p=lv.params.filter(function(x){return x.id==='line_
 var r=Core.makeLever('SURTAX',{line_irs:2000000}), back=Core.makeLever('SURTAX',{line_irs:200000});
 var q=Core.thresholdResponse(p,2000000), q0=Core.thresholdResponse(p,200000), sh=Core.thresholdShare(p,2000000);
 var c=Core.lever('C43-BRACKET').params[0], h=Core.lever('HS3-GAINS').params[0];
+var z=Core.thresholdResponse(p,2000000,0), q3=Core.thresholdResponse(p,2000000,3), q2=Core.thresholdResponse(p,2000000,2);
 console.log(JSON.stringify({live:[Core.leverLive(p),Core.leverLive(c),Core.leverLive(h)], badge:[p.badge,c.badge,h.badge],
-  rows:r.rows.map(function(x){return x[0];}), n:Object.keys(back.rule.values).length, adj:q.adj, k:q.k, q0:q0, sh:sh[%d],
+  z:z, same3:JSON.stringify(q3)===JSON.stringify(q), q2:q2.adj, rows:r.rows.map(function(x){return x[0];}), n:Object.keys(back.rule.values).length, adj:q.adj, k:q.k, q0:q0, sh:sh[%d],
   text:Core.leverText(r.rule), pts:Core.pct(Core.totals([r],[]),'debt_public',2056)-Core.pct(Core.totals([],[]),'debt_public',2056)}));""" % I40)
         self.assertEqual(o["live"], [True, True, True])
         self.assertEqual(o["badge"], ["live-estimate"] * 3)
@@ -846,6 +847,10 @@ console.log(JSON.stringify({live:[Core.leverLive(p),Core.leverLive(c),Core.lever
         self.assertGreater(o["pts"], 1.0)                 # raising the line to $2M costs debt
         lo, mid, hi = o["adj"]                            # e 0.12, 0.25, 0.40: more response, less lost
         self.assertTrue(lo > mid > hi, o["adj"])
+        # Codex on #695: the range follows the card's points; at zero points there is no surtax, so no response
+        self.assertIsNone(o["z"])
+        self.assertTrue(o["same3"])
+        self.assertTrue(all(abs(a) < abs(b) for a, b in zip(o["q2"], o["adj"])), (o["q2"], o["adj"]))
         self.assertIn("The surtax's line, joint", o["text"])
         self.assertIn("$2,000,000", o["text"])
 

@@ -943,10 +943,14 @@ var Core = (function () {
   // the booking's own yield k on all of it; at the plan's combined rates the band keeps the share ret[e] instead, so the
   // FY2040 deficit change would be the counted one plus points x band x (ret[e] - k) when the line rises (the band's lost
   // tax is ret[e] of the static figure, not k), and minus that when it falls (the band's new tax likewise). $M.
-  function thresholdResponse(p, v) {
+  // `pts`: the line's rate in points as the card has it (the surtax's own points parameter; the booked rate otherwise). At
+  // another rate the response's shares are redone on the stack note's rule; at zero there is no tax, so no response.
+  function thresholdResponse(p, v, pts) {
     if (!p.curve || Math.abs(v - p.plan) < 1e-9) return null;
-    var a = thresholdAt(p, v), c = p.curve, band = 1000 * (c.band40[a.i] + (c.band40[a.i + 1] - c.band40[a.i]) * a.w), up = v > p.plan ? 1 : -1;   // $M, as the page's paths
-    return { band: band, k: c.k, ret: c.ret, adj: c.ret.map(function (r) { return up * c.points / 100 * band * (r - c.k); }) };
+    var c = p.curve, r = pts == null ? c.points : pts; if (!(r > 1e-9)) return null;
+    var a = thresholdAt(p, v), band = 1000 * (c.band40[a.i] + (c.band40[a.i + 1] - c.band40[a.i]) * a.w), up = v > p.plan ? 1 : -1;   // $M, as the page's paths
+    var ret = Math.abs(r - c.points) < 1e-9 ? c.ret : c.e.map(function (e) { var t1 = c.t0 + r / 100; return (t1 * Math.pow((1 - t1) / (1 - c.t0), e) - c.t0) / (t1 - c.t0); });
+    return { band: band, k: c.k, ret: ret, adj: ret.map(function (x) { return up * r / 100 * band * (x - c.k); }) };
   }
   function leverVal(p, values) { var v = values ? values[p.id] : undefined; return v === undefined || v === null || v === "" || isNaN(+v) ? p.plan : +v; }
   // a booked row as the page holds it: outlays by account (the plan line's parts), or one receipts path
@@ -1967,7 +1971,7 @@ if (typeof module !== "undefined") module.exports = Core;
         : "At the plan's numbers: no change. This is the booked plan.";
       resp.textContent = "";
       lv.params.forEach(function (p) {
-        var q = Core.thresholdResponse(p, v[p.id]); if (!q) return;
+        var q = Core.thresholdResponse(p, v[p.id], v.points); if (!q) return;   // the surtax's card passes its points
         var d40 = at(t, 2040) - at(rv, 2040), f = function (k) { return moneyD(d40 + q.adj[k]); };
         resp.textContent = "People's response (a range, never in the totals): the returns between the two lines (" + money(q.band) + " of income above the lower line in FY2040) " +
           (v[p.id] > p.plan ? "face a lower top rate and report more income" : "face a higher top rate and report less") + ". The page counts the change at the booked line's own yield, " +

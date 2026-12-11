@@ -786,7 +786,8 @@ def threshold_data(LV):
     and for each line the base's share of the booked line's base in every page year (`s`, 1 before FY2029, where the
     table starts); FY2040's band and slab ($B, `top_income.split`) for the response range; and the line's FY2040 figures
     (`top_income.card_figures`): `k`, the booked revenue per dollar of static revenue at the booked line, `ret`, the
-    share kept after people's response at the plan's own rates at e 0.12 / 0.25 / 0.40, and `points`, the rate."""
+    share kept after people's response at the plan's own rates at e 0.12 / 0.25 / 0.40, `points`, the booked rate, and
+    `t0` and `e`, so the page can redo `ret` for another rate (the surtax's points card, Codex on #695)."""
     TI = _module("sa_top_income", TOP_INCOME_PY)
     rows = {}
     with open(TOP_INCOME_CSV, newline="", encoding="utf-8") as f:
@@ -799,7 +800,8 @@ def threshold_data(LV):
         ts = sorted(g)
         out[key] = {"t": ts, "s": [[round(float(g[t][y]["share_of_booked_line"]), 6) if y in g[t] else 1.0 for y in YB] for t in ts],
                     "band40": [round(float(g[t][2040]["band_bn"]), 3) for t in ts], "slab40": [round(float(g[t][2040]["slab_bn"]), 3) for t in ts],
-                    "k": round(cf[line]["k"], 4), "ret": [round(x, 4) for x in cf[line]["ret"]], "points": TI.LINES[line]["points"]}
+                    "k": round(cf[line]["k"], 4), "ret": [round(x, 4) for x in cf[line]["ret"]], "points": TI.LINES[line]["points"],
+                    "t0": TI.LINES[line]["t0_plan"], "e": [TI.E_LOW, TI.E_CENTRAL, TI.E_HIGH]}
     return out
 
 
