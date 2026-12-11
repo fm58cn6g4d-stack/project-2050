@@ -211,31 +211,31 @@ BILL_AREA = [  # (prefix, timing lever)
 ]
 TIMING = {  # timing lever: (name, area, synonyms, source)
     "T-HEALTH": ("When the health bills start", "health", "health plan; Medicare; Medicaid; ACA; national health",
-                 "dossiers/care/; settlement.json health_fund (the fund-paid lines)"),
+                 "the care dossier; settlement.json health_fund (the fund-paid lines)"),
     "T-CHILD-CARE": ("When child care and pre-K start", "families and children", "child care; pre-K; preschool; care",
-                     "dossiers/care/"),
+                     "the care dossier"),
     "T-INCOME-SUPPORT": ("When the secure floor's income support starts", "families and children",
-                         "EITC; earned income credit; SNAP; SSI; secure floor; food stamps", "dossiers/secure-floor/"),
+                         "EITC; earned income credit; SNAP; SSI; secure floor; food stamps", "the secure floor dossier"),
     "T-RESTORATIONS": ("When the 2025 cuts' restorations start", "families and children",
                        "Head Start; TANF; LIHEAP; block grant; restore", "DEC-2026-12-01-18"),
     "T-EDUCATION": ("When the education bills start", "education", "schools; K-12; Title I; IDEA; school meals",
-                    "dossiers/ (education topic); provisions.csv"),
+                    "the education topic; provisions.csv"),
     "T-CLIMATE": ("When the climate and energy bills start", "climate and energy",
-                  "clean energy; climate; grid; heat pumps; EV", "dossiers/clean-power/"),
-    "T-HOUSING": ("When the housing bills start", "housing", "rent; vouchers; homes; housing guarantee", "dossiers/home/"),
+                  "clean energy; climate; grid; heat pumps; EV", "the clean power dossier"),
+    "T-HOUSING": ("When the housing bills start", "housing", "rent; vouchers; homes; housing guarantee", "the home dossier"),
     "T-WORK": ("When the work bills start", "work and pay", "jobs; unemployment insurance; wage insurance; AI; national service",
-               "dossiers/work/"),
+               "the work dossier"),
     "T-IMMIGRATION": ("When the immigration bill starts", "immigration", "immigration; visas; asylum; citizenship",
-                      "dossiers/immigration/"),
+                      "the immigration dossier"),
     "T-DEMOCRACY": ("When the democracy and courts bills start", "democracy and courts", "elections; voting; courts; democracy",
-                    "dossiers/foundations/democratic-renewal/"),
+                    "the democratic renewal foundation"),
     "T-CAPACITY": ("When the agency rebuild starts", "government capacity", "agencies; staffing; IRS; capacity; appropriations",
-                   "dossiers/foundations/ (capacity); DEC-2026-11-18-14"),
+                   "the capacity foundation; DEC-2026-11-18-14"),
     "T-TRANSPORT": ("When the transportation bills start", "transportation", "transit; rail; roads; transportation",
-                    "models/tools/transportation/"),
+                    "the transportation model"),
     "T-SOCIAL-SECURITY": ("When the Social Security package starts", "Social Security",
                           "Social Security; payroll cap; minimum benefit; CPI-E; solvency",
-                          "dossiers/secure-floor/ (D8, memo 6 A); funds-ss-provisions.csv"),
+                          "the secure floor dossier (D8, memo 6 A); funds-ss-provisions.csv"),
 }
 
 
@@ -326,7 +326,7 @@ def levers(rows=None):
     g11 = [source_value("settlement.json items[S24].params.%s" % k) for k in ("band_gdp", "tier_gdp")]
     edu = source_value("settlement.json switches.education_rate_points")
     edu_mv = "LINE-EDU-REPLACEMENT-NET-OF-EXISTING-LAW-AND-:rec:1"
-    pell_cl = 7395.0   # the maximum Pell grant the January 2029 law holds flat (dossiers/work/6-cost.md part 2 [EV-WRK-399])
+    pell_cl = 7395.0   # the maximum Pell grant the January 2029 law holds flat (the work dossier's cost section, part 2 [EV-WRK-399])
     pell = source_value("ledger-bills.csv EDU-5 (Pell maximum)")
     pell_share = 0.5   # Pell's $0.10T of EDU-5's $0.20T after batch 7 (ledger-bills.csv EDU-5: repayment at its low end, $0.10T)
     snap_cl = float(re.search(r"from (\d+)% to", _bill_text("INC-2B")).group(1))
@@ -424,7 +424,7 @@ def levers(rows=None):
         ]),
         _lever("CHILD-BENEFIT", "The child benefit (FAM-1)", "families and children",
                "child benefit; child tax credit; CTC; AFA; American Family Act; kids",
-               "DEC-2026-11-12-06 (FAM-1D); dossiers/secure-floor/; rules.afa_child_benefit", [
+               "DEC-2026-11-12-06 (FAM-1D); the secure floor dossier; rules.afa_child_benefit", [
             _p("amount_6_17", "A month per child aged 6-17", "$ a month", "rules.afa_child_benefit monthly (6-17)",
                ctc_month, 200, 450, 10, "FAM-1:out:1;FAM-1:rec:1;FAM-1E:out:1", "per_unit", "live-estimate",
                indexed="CPI-U from 2024, $10 steps",
@@ -439,7 +439,7 @@ def levers(rows=None):
         ] + own["CHILD-BENEFIT"]),
         _lever("PELL", "The maximum Pell grant (EDU-5)", "education",
                "Pell; college; student aid; tuition; higher education",
-               "EDU-5 (ledger-bills.csv; DEC-2026-12-06-02, batch 7); dossiers/work/6-cost.md part 2 (today's maximum)", [
+               "EDU-5 (ledger-bills.csv; DEC-2026-12-06-02, batch 7); the work dossier's cost section, part 2 (today's maximum)", [
             _p("maximum", "Maximum Pell grant a year", "$ a year", "ledger-bills.csv EDU-5 (Pell maximum)", pell_cl,
                pell_cl, 12000, 50, "EDU-5:out:%g" % pell_share, "scale_booked", "live-estimate", indexed="prices",
                per_unit=pell_share * _fy40(rows, "EDU-5", "out") / (pell - pell_cl),
@@ -448,7 +448,7 @@ def levers(rows=None):
         ] + own["PELL"]),
         _lever("SNAP-DEDUCTION", "SNAP's earned income deduction (INC-2B)", "families and children",
                "SNAP; food stamps; earned income deduction; nutrition",
-               "INC-2.02 (DEC-2026-11-13-03); ledger-bills.csv INC-2B; dossiers/secure-floor/6-cost.md part 6 item 8", [
+               "INC-2.02 (DEC-2026-11-13-03); ledger-bills.csv INC-2B; the secure floor dossier's cost section, part 6 item 8", [
             _p("deduction", "Share of earnings SNAP does not count", "%", "ledger-bills.csv INC-2B (deduction to)",
                snap_cl, snap_cl, 60, 5, "INC-2B:out:1", "scale_booked", "live-estimate",
                per_unit=_fy40(rows, "INC-2B", "out") / (snap - snap_cl),
