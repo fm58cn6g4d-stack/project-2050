@@ -104,8 +104,8 @@ A line with no registered parameters keeps today's percent-of-path form, under t
 | Start year, phase-in years | Paid leave from FY2032; the surtax from FY2035; FAM-1 a year later | **Live, exact** to the engine's profile rule for single-path lines; **estimate** for lines built from components | Shift and stretch the booked path, re-scaled to that year's GDP or prices (`fiscal-profiles.csv` holds `start`, `ramp`, `grow`) |
 | Tax rate with a per-point figure | VAT ($90.3B a point in FY2040, `packages.VAT_POINT_2040`); surtax ($95B a point, S23); corporate rate (CBO option 64); payroll rates | **Live, exact** to the models' own per-point figures (themselves working assumptions, labeled) | Per point × the line's path shape; linked lines follow (the VAT rebate, the price step, the stack cap's netting) |
 | Benefit amount | Child benefit per child; Pell maximum; SSI exclusions | **Live, estimate** (amount × recipients from the household model, priced on the line's path); **full run** for exact cost and the phase-out's interaction | Build-time per-unit figure from one household-model run per lever |
-| Threshold, eligibility, phase-out | Child benefit phase-out; surtax line at $100K/$200K; INC-1's upper tier band | **Full run** (household model, about 30 seconds); the page shows the last run's figure and badges it | The household model's rules take the parameter (step 6); the page stores runs at a few points and shows the nearest |
-| Threshold above about $1M | Surtax from $2M; 45% bracket from $5M; HS3 above $1M | **Not modeled yet** | Needs IRS income-by-size data (step 7) |
+| Threshold, eligibility, phase-out | Child benefit phase-out; surtax line at $100K/$200K; INC-1's upper tier band | **Full run** (household model, about 30 seconds); the page shows the last run's figure and badges it | The household model's rules take the parameter (step 7); the page stores runs at a few points and shows the nearest |
+| Threshold above about $1M | Surtax from $2M; 45% bracket from $5M; HS3 above $1M | **Not modeled yet** | Needs IRS income-by-size data (step 8) |
 | Spending by title or account | Defense procurement; NIH; housing vouchers | **Live, exact** (today's arithmetic) | Titles as program groups built from account names |
 | Fund-paid and locked lines | HLT-7, the health contribution (HCU, S06) | As now: the fund's rule, or locked | No change in this round |
 | Household effects of spending | Defense, agency budgets | **Not modeled**; the page says so | No incidence key exists |
@@ -134,7 +134,7 @@ One new table, `models/data/budget/levers.csv` (with a builder and a check), rea
 Where the numbers come from, all already in the repository:
 - **Start and ramp:** `models/data/budget/provisions.csv` and `models/data/inputs/fiscal-profiles.csv` for every bill.
 - **Per-point taxes and linked lines:** `models/tools/financing-protection/packages.py` (`opt_vat`, `opt_g11_tiers`, `opt_fold_broad_points`, `opt_education_rate`, `opt_stack_cap`, the VAT's and HCU's per-point constants); `settlement.json` params; S23's booked $95B a point; CBO's option 64 for the corporate rate (already in the app).
-- **Benefit amounts, thresholds and phase-outs:** the household model's `rules.py` (FAM-1's $300/$360 and $150K/$400K lines, INC-1's tiers, INC-3's exclusions, INC-4's credit) and `parameters.csv` for current law. These are written as constants inside functions today; step 6 lifts them into parameters.
+- **Benefit amounts, thresholds and phase-outs:** the household model's `rules.py` (FAM-1's $300/$360 and $150K/$400K lines, INC-1's tiers, INC-3's exclusions, INC-4's credit) and `parameters.csv` for current law. These are written as constants inside functions today; step 7 lifts them into parameters.
 - **Incidence keys:** `models/data/inputs/incidence-rows.csv` and `incidence-keys.csv`, with the household model's measured keys (`keys.csv`).
 
 ### The ranked build plan
@@ -166,7 +166,7 @@ Order of value: steps 1-3 turn the app from a path editor into a policy editor a
 2. **Is it all right for some numbers to be estimates, as long as each is labeled** (a yellow "estimate" badge), rather than showing only what the page can compute exactly? *Recommended: yes; the alternative leaves most benefit amounts out.*
 3. **Which levers first?** The first 25 cover the plan's biggest taxes, every program's start year, the child benefit, Pell, SNAP and paid leave. *Recommended: start there; tell us any lever you most want added.*
 4. **Should "Ask for a full run" send scenarios to a Claude session automatically** (a scheduled check every few hours), so A2, B3 and F2 update without you pasting files? *Recommended: yes, checked by the lead's existing safety-net task, no new session.*
-5. **Is bringing in IRS income-by-size data worth a week (step 8)** so top-income thresholds like "$2M" can be tried? *Recommended: yes, but last, after steps 1-6.*
+5. **Is bringing in IRS income-by-size data worth a week (step 8)** so top-income thresholds like "$2M" can be tried? *Recommended: yes, but last.*
 
 ## What this PR changes
 
