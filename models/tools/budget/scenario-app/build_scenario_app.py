@@ -43,7 +43,7 @@ import build_ledger as BL     # noqa: E402
 
 TEMPLATE = os.path.join(HERE, "scenario-template.html")
 OUT = os.path.join(HERE, "scenario-app.html")
-APP_VERSION = "0.5.1"   # v5 step 2: budget authority for groups, the economy's feedback and people's response as labeled ranges; step 1: every plan line named, the page reordered, charts that fit the screen and zoom; v4 step 4: the budget by category; step 3: fund-paid lines counted with the fund's rule; step 2: the trust funds (Social Security's reserves and 75-year balance), the payroll and excise offset, interest per edit
+APP_VERSION = "0.5.2"   # v5 step 4 (round 3): program groups by appropriation title for defense and the VA, built from the ledger's account names, with the share of the agency's outlays they cover; v5 step 2: budget authority for groups, the economy's feedback and people's response as labeled ranges; step 1: every plan line named, the page reordered, charts that fit the screen and zoom; v4 step 4: the budget by category; step 3: fund-paid lines counted with the fund's rule; step 2: the trust funds (Social Security's reserves and 75-year balance), the payroll and excise offset, interest per edit
 YB = list(range(2029, 2057))          # the whole-budget years the page shows
 EDIT = list(range(2029, 2037))        # years an edit sets by account; after FY2036 it holds its FY2036 share of GDP
 HIST_SHOWN = 2015                     # the page's charts start here (FY2015-2024 gives the pre-2025 reference)
@@ -403,6 +403,55 @@ def function_groups(accounts):
     return out
 
 
+# Version 5.2 (round 3, step 4): program groups by appropriation title, built from the ledger's own account names.
+# A title group is every spending account of one agency (in the ledger's agency name) whose title matches a pattern;
+# the first matching title wins, so titles in one agency never overlap. Offsetting receipts and interest are left out,
+# as in the function groups. HHS discretionary is not built: its titles are institute and program names (NIH's
+# institutes, CDC, HRSA), not appropriation titles, so they do not sort cleanly.
+TITLE_BASIS_YEAR = 2026
+TITLE_AGENCIES = (
+    ("DOD", "Department of Defense--Military Programs", "defense (budget function 050)", (
+        ("MILCON", "Defense military construction and family housing",
+         r"^(military construction|family housing|department of defense family housing)"),
+        ("RDTE", "Defense research, development, test and evaluation (RDT&E)",
+         r"^(research, development, test|operational test and evaluation)"),
+        ("MILPERS", "Defense military personnel", r"^(military personnel|reserve personnel|national guard personnel)"),
+        ("PROC", "Defense procurement", r"procurement|^shipbuilding and conversion"),
+        ("OM", "Defense operation and maintenance", r"^(operation and maintenance|operation & maintenance|dod operation & maintenance)"),
+    )),
+    ("VA", "Department of Veterans Affairs", "the Department of Veterans Affairs", (
+        ("MED", "VA medical care", r"^(medical services|medical community care|medical support and compliance|medical facilities)"),
+        ("CONSTR", "VA construction", r"^construction, (major|minor) projects"),
+        ("BENEFITS", "VA compensation, pensions and readjustment benefits", r"^(compensation and pensions|readjustment benefits)"),
+    )),
+)
+
+
+def title_groups(accounts, years):
+    """Title groups by agency (see above). Each group's basis says how it was built and the share of the agency's
+    FY2026 outlays that its titles cover; `title_coverage` reports the share and what is left over."""
+    i = years.index(TITLE_BASIS_YEAR)
+    groups, coverage = [], []
+    for code, agency, nm, titles in TITLE_AGENCIES:
+        pool = [a for a in accounts if a[2] == agency and not is_offset_or_interest(a[0], a[4])]
+        total = sum(a[5][i] or 0 for a in pool)
+        taken, covered = set(), 0.0
+        for tid, label, pat in titles:
+            rx = re.compile(pat, re.I)
+            mem = [a for a in pool if a[0] not in taken and rx.search(a[1])]
+            taken |= {a[0] for a in mem}
+            out = sum(a[5][i] or 0 for a in mem)
+            covered += out
+            if mem:
+                groups.append({"id": "TT-%s-%s" % (code, tid), "label": label, "outcomes": [], "members": [[a[0], 1] for a in mem],
+                               "basis": ["every spending account of %s whose ledger account name is an appropriation title of this kind (rule: TITLE_AGENCIES in build_scenario_app.py), "
+                                         "offsetting receipts and interest left out; FY%d outlays $%.1fB, %.1f%% of the agency's spending accounts" % (agency, TITLE_BASIS_YEAR, out / 1000, 100 * out / total if total else 0)]})
+        coverage.append({"agency": agency, "year": TITLE_BASIS_YEAR, "outlays_bn": round(total / 1000, 2), "covered_bn": round(covered / 1000, 2),
+                         "covered_share": round(covered / total, 4) if total else 0, "left_over_bn": round((total - covered) / 1000, 2),
+                         "left_over": "spending accounts of %s whose names are none of these titles" % nm})
+    return groups, coverage
+
+
 PROVISIONS_CSV = os.path.join(ROOT, "models", "data", "budget", "provisions.csv")
 
 
@@ -725,6 +774,8 @@ def page_data(budget=None, audit_csv=None):
             groups.append({"id": g["id"], "label": g["label"], "outcomes": g["outcomes"], "members": members,
                            "basis": sorted(set(g["basis"]))[:3]})
     groups += function_groups(accounts)
+    tgroups, title_cov = title_groups(accounts, keep)
+    groups += tgroups
     pl = plan_lines(audit_csv)
     lock = {p["id"] for p in pl if p["locked"]}
     fund_line = {p["id"]: p["fund"] for p in pl if p["fund"]}
@@ -766,7 +817,7 @@ def page_data(budget=None, audit_csv=None):
                  "goal_fy2056": GOAL_FY2056, "milestone_fy2056": MILESTONE_FY2056,
                  "booked_debt_fy2056": round(wfb["booked_plan"][2056]["debt_public_bn"] / wfb["booked_plan"][2056]["gdp_bn"] * 100, 2),
                  "rate": [round(F.marginal_rate(B, y), 6) for y in YB],
-                 "coverage": m.get("coverage", {})},
+                 "coverage": m.get("coverage", {}), "title_coverage": title_cov},
         "accounts": accounts, "groups": groups, "plan_lines": pl, "totals": totals, "whatifs": cases,
         "outcomes": ex["outcomes"], "replaced": replaced, "locked_accounts": locked_accounts, "fund_accounts": fund_accounts, "p4": p4_data(),
         "taxes": tax_data(audit_csv),
