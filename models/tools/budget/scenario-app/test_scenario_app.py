@@ -91,6 +91,40 @@ console.log(JSON.stringify({n:r.parts.length,members:g.members.length,group:gd[b
         self.assertAlmostEqual(o["prop"], o["share"], places=4)         # spread in proportion to baseline
         self.assertEqual(o["before"], 0)                                 # nothing before the start year
 
+    def test_title_groups_by_appropriation_title(self):
+        # round 3, step 4: defense and VA groups by appropriation title, built from the ledger's account names
+        tg = [g for g in DATA["groups"] if g["id"].startswith("TT-")]
+        self.assertEqual({g["id"] for g in tg if g["id"].startswith("TT-DOD-")},
+                         {"TT-DOD-MILPERS", "TT-DOD-OM", "TT-DOD-PROC", "TT-DOD-RDTE", "TT-DOD-MILCON"})
+        self.assertTrue(all(g["basis"] and "appropriation title" in g["basis"][0] for g in tg))
+        acc = {a[0]: a for a in DATA["accounts"]}
+        for code, agency, _, _ in A.TITLE_AGENCIES:
+            seen = {}
+            for g in (g for g in tg if g["id"].startswith("TT-%s-" % code)):
+                for k, share in g["members"]:
+                    self.assertNotIn(k, seen, "%s is in %s and %s" % (k, seen.get(k), g["id"]))   # titles never overlap
+                    seen[k] = g["id"]
+                    self.assertEqual(share, 1)
+                    self.assertEqual(acc[k][2], agency)
+                    self.assertEqual(acc[k][8], 0)                                               # no offsetting receipt or interest
+                    self.assertFalse(A.is_offset_or_interest(k, acc[k][4]))
+        cov = {c["agency"]: c for c in DATA["meta"]["title_coverage"]}
+        d = cov["Department of Defense--Military Programs"]
+        self.assertGreater(d["covered_share"], 0.8)
+        self.assertAlmostEqual(d["covered_bn"] + d["left_over_bn"], d["outlays_bn"], delta=0.02)
+        proc = next(g for g in tg if g["id"] == "TT-DOD-PROC")
+        self.assertTrue(all("procurement" in acc[k][1].lower() or "shipbuilding" in acc[k][1].lower() for k, _ in proc["members"]))
+        # "cut defense procurement 10%" is one edit in the percent-of-path editor, and it moves only those accounts
+        o = node("""
+var g=Core.grp('TT-DOD-PROC'), r=Core.makeRecord('group','TT-DOD-PROC',{type:'pct',pct:-10,from:2030});
+var gb=Core.groupBase(g), gd=Core.groupDelta([r],g), i=%d;
+console.log(JSON.stringify({edits:1,group:gd[%d],want:-0.1*gb[i],n:r.parts.length,members:g.members.length}));""" % (DATA["meta"]["years"].index(2036), A.YB.index(2036)))
+        self.assertTrue(1 < o["n"] <= o["members"])   # accounts with no spending in the path are skipped
+        self.assertAlmostEqual(o["group"], o["want"], delta=1.0)
+        # no edits is the booked plan exactly: the new groups add no change, and the whole budget is the booked one (above)
+        z = node("var T=Core.totals([],[]), g=Core.grp('TT-DOD-PROC'); console.log(JSON.stringify({d:Core.groupDelta([],g).reduce(function(a,b){return a+Math.abs(b);},0)}));")
+        self.assertEqual(z["d"], 0)
+
     def test_partial_share_group_counts_dollars_once(self):
         # Head Start is 83% of its account: a +$1B group edit adds $1B to the account and $1B to the group, and the
         # account-wide view of that edit is the same $1B (never 1/0.83)
@@ -576,6 +610,133 @@ console.log(JSON.stringify({rf:Core.reform(sc), j:Core.exportJSON(sc)}));""")
         self.assertIn("never in them", PAGE)
         self.assertNotIn("\"te\"", re.sub(r"function teTable[\s\S]*?function renderTaxDetail", "", core_js()))   # Core never reads them
 
+class TestOneSearch(unittest.TestCase):
+    """Round 3, step 3: one search across everything (word edges, the registry's synonyms, levers first, each once)."""
+
+    @classmethod
+    def setUpClass(cls):
+        import levers as LV
+        cls.LEVERS = {}
+        for r in LV.read():
+            cls.LEVERS.setdefault(r["lever_id"], {"area": r["area"], "syn": [x.strip() for x in r["synonyms"].split(";") if x.strip()], "name": r["name"]})
+
+    @staticmethod
+    def find(q):
+        return node("console.log(JSON.stringify(Core.find(%s)));" % json.dumps(q))
+
+    def test_matches_on_word_edges_not_letters_inside_words(self):
+        r = self.find("VAT")
+        self.assertEqual([x["id"] for x in r["levers"]], ["VAT"])
+        for x in r["programs"] + r["accounts"]:   # no "Innovation", "Private Lands", "Conservation"
+            self.assertTrue(re.search(r"\bvat", x["title"].lower() + " " + x["id"].lower() + " " + x["sub"].lower()), x)
+        self.assertFalse([x for x in r["accounts"] if "innovation" in x["title"].lower()])
+        # a typed word begins a word: "child" finds "children", "ildren" finds nothing
+        self.assertTrue(self.find("child")["levers"])
+        self.assertEqual(self.find("ildren")["levers"], [])
+        # a punctuated word is its words: "value-added" and "value added" are the same search
+        self.assertEqual([x["id"] for x in self.find("value-added")["levers"]], [x["id"] for x in self.find("value added")["levers"]])
+        self.assertEqual(node("console.log(JSON.stringify([Core.wordRank(['vat'],Core.words('Innovation')),Core.wordRank(['vat'],Core.words('The VAT and its rebate')),Core.wordRank(['sales','tax'],Core.words('sales tax'))]));"), [None, 2, 0])
+
+    def test_the_synonyms_find_their_lever(self):
+        for q, lid in (("VAT", "VAT"), ("value-added tax", "VAT"), ("sales tax", "VAT"), ("child tax credit", "CHILD-BENEFIT"),
+                       ("CTC", "CHILD-BENEFIT"), ("AFA", "CHILD-BENEFIT"), ("surtax", "SURTAX"), ("millionaire", "SURTAX"), ("food stamps", "SNAP-DEDUCTION")):
+            ids = [x["id"] for x in self.find(q)["levers"]]
+            self.assertIn(lid, ids, q)
+            if q in ("VAT", "value-added tax", "sales tax", "CTC", "AFA", "child tax credit"):
+                self.assertEqual(ids[0], lid, q)   # its own synonym puts it first
+        # every synonym of every lever finds that lever, one query per synonym
+        qs = [(lid, syn) for lid, v in self.LEVERS.items() for syn in v["syn"]]
+        got = node("var o=%s.map(function(x){return Core.find(x[1]).levers.map(function(l){return l.id;});});console.log(JSON.stringify(o));" % json.dumps(qs))
+        for (lid, syn), ids in zip(qs, got):
+            self.assertIn(lid, ids, syn)
+
+    def test_results_are_grouped_levers_programs_accounts(self):
+        r = self.find("child")
+        self.assertEqual([k for k in r if k in ("levers", "programs", "accounts")], ["levers", "programs", "accounts"])
+        self.assertTrue(r["levers"] and r["programs"] and r["accounts"])
+        self.assertEqual({x["kind"] for x in r["levers"]}, {"lever"})
+        self.assertTrue({x["kind"] for x in r["programs"]} <= {"plan", "plantax", "group", "tax"})
+        self.assertEqual({x["kind"] for x in r["accounts"]}, {"account"})
+        self.assertLessEqual(len(r["programs"]), 25)
+        self.assertLessEqual(len(r["accounts"]), 25)
+        self.assertEqual(self.find("")["levers"] + self.find("  ")["programs"] + self.find("!!")["accounts"], [])   # nothing typed, nothing found
+        self.assertEqual(self.find("zzzqx"), dict(self.find("zzzqx"), levers=[], programs=[], accounts=[]))
+
+    def test_nothing_is_listed_twice_and_a_lever_is_listed_once(self):
+        qs = ["VAT", "tax", "child", "paid leave", "health", "FAM-1E", "Medicare", "education", "SNAP", "defense", "S15", "a"]
+        got = node("var o=%s.map(function(q){return Core.find(q);});console.log(JSON.stringify(o));" % json.dumps(qs))
+        for q, r in zip(qs, got):
+            for key, name in (("levers", "id"), ("programs", None), ("accounts", "id")):
+                ks = [x["id"] if name else x["kind"] + ":" + x["id"] for x in r[key]]
+                self.assertEqual(len(ks), len(set(ks)), (q, key))
+        vat = next(x for x in self.find("VAT")["levers"] if x["id"] == "VAT")
+        self.assertGreaterEqual(vat["reaches"], 4)   # S15, S16, S20, S21: four lines, one result
+        self.assertEqual(len([x for x in self.find("VAT")["levers"] if x["id"] == "VAT"]), 1)
+
+    def test_presentation_lines_and_timing_rows_sit_behind_their_policy(self):
+        S = DATA["search"]
+        self.assertEqual(S["fold"]["FAM-1E"], "plan:FAM-1")
+        self.assertEqual(S["fold"]["HLT-1E"], "plan:HLT-1")
+        self.assertEqual(S["fold"]["LINE-FY2029-LINE-FAM-1E-FISCAL-FY2029-CSV"], "plan:FAM-1")
+        self.assertEqual(S["fold"]["LINE-PAID-LEAVE-ACTUAL-CONTRIBUTIONS-AND-BENE"], "lever:PAID-LEAVE")
+        self.assertEqual(S["fold"]["LINE-SS-ACTUAL-2031-START-HIGH-BASE-PACKAGE-A"], "lever:T-SOCIAL-SECURITY")
+        for q in ("FAM-1E", "child benefit", "paid leave", "actual contributions", "2029"):
+            r = self.find(q)
+            ids = [x["id"] for x in r["programs"]]
+            self.assertNotIn("FAM-1E", ids, q)
+            self.assertFalse([i for i in ids if i.startswith("LINE-")], q)
+        r = self.find("FAM-1E")
+        fam = [x for x in r["programs"] if x["id"] == "FAM-1"]   # the row that matched shows its policy, with the timing row folded in
+        self.assertEqual(len(fam), 1)
+        self.assertIn("FAM-1E", fam[0]["folded"])
+        self.assertIn("PAID-LEAVE", [x["id"] for x in self.find("actual contributions")["levers"]])
+        # a presentation line with no bill of its own is left out and counted
+        r = self.find("housing extra")
+        self.assertEqual((r["programs"], r["hidden"]), ([], 1))
+
+    def test_every_lever_opens_a_line_the_page_has(self):
+        S = DATA["search"]
+        have = {"plan": {p["id"] for p in DATA["plan_lines"]}, "plantax": {p["id"] for p in DATA["taxes"]["plan"]}, "tax": {t["id"] for t in DATA["taxes"]["lines"]}}
+        self.assertEqual({lv["id"] for lv in S["levers"]}, set(self.LEVERS))
+        for lv in S["levers"]:
+            self.assertTrue(lv["lines"], lv["id"])
+            for kind, lid in lv["lines"]:
+                self.assertIn(lid, have[kind], (lv["id"], lid))
+            self.assertEqual(len(lv["lines"]), len({tuple(x) for x in lv["lines"]}), lv["id"])
+        plan = {p["id"] for p in DATA["plan_lines"]}
+        for k, v in S["fold"].items():
+            kind, tid = v.split(":")
+            self.assertTrue(tid in plan if kind == "plan" else tid in {lv["id"] for lv in S["levers"]}, (k, v))
+
+    def test_browse_lists_every_lever_once_under_its_plan_area(self):
+        b = node("console.log(JSON.stringify(Core.browse()));")
+        areas = [a["area"] for a in b]
+        self.assertEqual(len(areas), len(set(areas)))
+        self.assertEqual(set(areas), {v["area"] for v in self.LEVERS.values()})
+        ids = [l["id"] for a in b for l in a["levers"]]
+        self.assertEqual(sorted(ids), sorted(self.LEVERS))
+        for a in b:
+            for l in a["levers"]:
+                self.assertEqual(self.LEVERS[l["id"]]["area"], a["area"])
+        order = [a for a in A.SEARCH_AREAS if a in areas]   # the design's order first
+        self.assertEqual(areas[:len(order)], order)
+
+    def test_search_changes_no_figure(self):
+        o = node("""
+var before = JSON.stringify([Core.totals([], []), Core.totals([], []).debt_public, Core.law(), Core.totals([Core.makeRecord('plan','FAM-1',{type:'pct',pct:10,from:2030,values:{}})], [])]);
+var qs = ['VAT','sales tax','child','CTC','paid leave','a','tax','health','FAM-1E','defense','S15','x y z','','Pell'];
+qs.forEach(function (q) { Core.find(q); }); Core.browse();
+var after = JSON.stringify([Core.totals([], []), Core.totals([], []).debt_public, Core.law(), Core.totals([Core.makeRecord('plan','FAM-1',{type:'pct',pct:10,from:2030,values:{}})], [])]);
+console.log(JSON.stringify({same: before === after, n: before.length}));""")
+        self.assertTrue(o["same"])
+        # no edits is still the booked plan, with the search loaded
+        t = node("console.log(JSON.stringify(Core.totals([], [])));")
+        wfb = A.whole_budget()["booked_plan"]
+        for i, y in enumerate(A.YB):
+            self.assertAlmostEqual(t["debt_public"][i], wfb[y]["debt_public_bn"], places=2)
+        # and the page's search reaches no function that edits: it calls find and browse, then opens a line
+        self.assertNotRegex(re.search(r"// One search across everything[\s\S]*?Core\.find = find;[^\n]*", core_js()).group(0), r"makeRecord|S\.records|records\.push")
+
 
 # ---------------------------------------------------------------- round 3, step 2: the lever card
 LV = A._module("sa_levers_test", A.LEVERS_PY)
@@ -752,7 +913,8 @@ console.log(JSON.stringify(out));""", d)
 var r=Core.makeLever('VAT',{rate:2.5,start:2037}), c=Core.makeLever('CHILD-BENEFIT',{'FAM-1.start':2032,'FAM-1.ramp':3}), g=Core.makeLever('SURTAX',{points:4});
 console.log(JSON.stringify([Core.leverText(r.rule),Core.leverText(c.rule),Core.leverText(g.rule),Core.leverFmt(9500,'$ a year'),Core.leverFmt(300,'$ a month'),Core.leverFmt(1,'years')]));""")
         self.assertEqual(o[0], "VAT rate: 2.5% (the plan's 2.88%); First year of the VAT (two-year phase-in): FY2037 (the plan's FY2035)")
-        self.assertEqual(o[1], "FAM-1: first year: FY2032 (the plan's FY2030); FAM-1: years to phase in: 3 years (the plan's 1 year)")
+        plain = {r["param_id"]: r["plain"] for r in REG}
+        self.assertEqual(o[1], "%s: FY2032 (the plan's FY2030); %s: 3 years (the plan's 1 year)" % (plain["FAM-1.start"], plain["FAM-1.ramp"]))
         self.assertEqual(o[2], "Surtax points above $100K single, $200K joint: 4 points (the plan's 3 points)")
         self.assertEqual(o[3:], ["$9,500 a year", "$300 a month", "1 year"])
 
@@ -806,6 +968,12 @@ console.log(JSON.stringify({same:JSON.stringify(r)===JSON.stringify(again), rule
         # a lever's receipts must reach the tax-line views like the totals
         self.assertIn('id: "lv-" + p.id, step: "any"', PAGE)
         self.assertIn('q.rid === (kind === "tax" ? "tax:" + id : id)', PAGE)
+
+    def test_a_start_with_a_later_nominal_year_says_so_on_the_card(self):
+        # the reviewer's note on #686: SS-1 and LAB-5 carry a little money a year before their nominal start; the card shows both
+        self.assertIn("the bill's nominal start FY", PAGE)
+        p = next(p for l in DATA["levers"]["levers"] for p in l["params"] if p["id"] == "SS-1.start")
+        self.assertIn("nominal start in provisions.csv is FY2031", p["basis"])
 
     def test_the_form_under_a_line_says_change_the_money_directly(self):
         self.assertIn("Change the money directly", PAGE)

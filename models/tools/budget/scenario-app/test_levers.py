@@ -48,7 +48,8 @@ class Registry(unittest.TestCase):
                            ("EDU-FUND-RATE", "rate"): 1.65, ("CHILD-BENEFIT", "amount_6_17"): 300,
                            ("CHILD-BENEFIT", "amount_under_6"): 360, ("PELL", "maximum"): 9500,
                            ("SNAP-DEDUCTION", "deduction"): 45, ("PAID-LEAVE", "FAM-3.start"): 2030,
-                           ("INC1-UPPER", "rate"): 5.09, ("T-SOCIAL-SECURITY", "SS-1.start"): 2031}.items():
+                           ("INC1-UPPER", "rate"): 5.09, ("INC1-UPPER", "INC-1U.start"): 2035,
+                           ("T-HEALTH", "HLT-7.start"): 2031}.items():
             self.assertAlmostEqual(float(row(lv, p)["plan_value"]), v, msg="%s.%s" % (lv, p))
 
     def test_every_booked_bill_line_once(self):
@@ -58,6 +59,16 @@ class Registry(unittest.TestCase):
             hits = [r for r in REG if r["param_id"] in (b + ".start", b + ".ramp")]
             self.assertEqual(len(hits), 2, b)
             self.assertEqual(len({r["lever_id"] for r in hits}), 1, b)
+
+    def test_every_first_year_is_where_the_booked_path_starts(self):
+        # Codex's review of #685: a start year must be the booked line's own first year, so a shift keeps its shape
+        for r in REG:
+            if r["param_id"].endswith(".start"):
+                first = min(y for rid, side, _ in LV.parse_moves(r["moves"]) for y in LV.YEARS
+                            if abs(BOOKED[(rid, side)][y]) > 1e-6)
+                self.assertEqual(int(r["plan_value"]), first, r["param_id"])
+        d = LV.delta(row("INC1-UPPER", "INC-1U.start"), 2035, BOOKED)   # its own first year: no change
+        self.assertTrue(all(x == 0.0 for x in d.values()))
 
     def test_vat_moves_its_linked_lines_together(self):
         mv = {m[0] for m in LV.parse_moves(row("VAT", "rate")["moves"])}

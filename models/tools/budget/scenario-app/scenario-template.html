@@ -166,6 +166,8 @@ textarea, input[type="text"] { box-sizing: border-box }
 .lpar .vals { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: .8rem; color: var(--muted) }
 .lpar .vals b { color: var(--ink); font-weight: 600 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+/* round 3, step 3: one search across everything */
+#findOut .list { max-height: 420px } #findOut h3 { margin: 4px 0 0 } #browse details { border-bottom: 1px solid var(--rule); padding: 4px 0 } #browse summary { cursor: pointer; font-weight: 600 }
 </style>
 
 <div class="wrap">
@@ -175,6 +177,13 @@ textarea, input[type="text"] { box-sizing: border-box }
   <div class="row"><span class="tag" id="scenTag">Working scenario</span><span class="status" id="scenNameShow"></span></div>
   <nav class="jump" aria-label="Sections of the page"><a href="#h-start">Start here</a><a href="#h-whole">The result</a><a href="#h-edit">Change spending or taxes</a><a href="#h-chg">Your changes, save and compare</a><a href="#h-pkg">Packages</a><a href="#h-wi">What-ifs</a></nav>
 </header>
+
+<section class="panel" aria-labelledby="h-find">
+  <h2 id="h-find">What do you want to change?</h2>
+  <input type="search" id="find" placeholder="Try VAT, child tax credit, Pell, paid leave, defense, SNAP" aria-label="Search every policy, program and account" autocomplete="off">
+  <div id="findOut" aria-live="polite"></div>
+  <div id="browse"></div>
+</section>
 
 <section class="panel" aria-labelledby="h-start">
   <h2 id="h-start">Start here</h2>
@@ -1075,6 +1084,92 @@ var Core = (function () {
            recordTotal: recordTotal, fullDelta: fullDelta, totals: totals, pct: pct, law: law, gdpM: gdpM,
            replaced: replaced, overlapping: overlapping, acc: function (k) { return ACC[k]; }, grp: function (k) { return GRP[k]; }, pln: function (k) { return PLN[k]; } };
 })();
+// One search across everything (round 3, step 3; design part 2, screen A). Display only: it reads the page's lists and the
+// registry's levers and writes nothing, so no figure can move. Matching is on word edges: each typed word must begin a
+// word of the text ("vat" finds "VAT" but not "Innovation"; "child" finds "children"). A lever is found by its name, its
+// parameters' plain names and its synonyms (levers.csv), and is listed once however many lines it reaches.
+(function () {
+  var SD = null, DATA = null, AREAS = [], LV = [], FOLD = {}, LV_BY = {}, COVER = {}, KIDS = {};
+  var CAP = { programs: 25, accounts: 25 };
+  var baseInit = Core.init;
+  function words(s) { return String(s == null ? "" : s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean); }
+  // how well the typed words fit one text: 0 the whole text, 1 its opening words, 2 a run of its words, 3 words
+  // that each begin some word of it; null if any typed word begins no word of it
+  function rank(terms, toks) {
+    if (!terms.length || !toks.length) return null;
+    var i, j, run;
+    for (i = 0; i < terms.length; i++) { var ok = false; for (j = 0; j < toks.length && !ok; j++) ok = toks[j].indexOf(terms[i]) === 0; if (!ok) return null; }
+    if (terms.length === toks.length && terms.every(function (t, k) { return toks[k] === t; })) return 0;
+    for (i = 0; i + terms.length <= toks.length; i++) {
+      run = true; for (j = 0; j < terms.length && run; j++) run = toks[i + j].indexOf(terms[j]) === 0;
+      if (run) return i === 0 ? 1 : 2;
+    }
+    return 3;
+  }
+  function lineKey(l) { return l[0] + ":" + l[1]; }
+  Core.init = function (d) {
+    baseInit(d); DATA = d;
+    SD = d.search || { areas: [], levers: [], fold: {} };
+    AREAS = SD.areas; LV = SD.levers; FOLD = SD.fold; LV_BY = {}; COVER = {}; KIDS = {};
+    LV.forEach(function (lv) {
+      LV_BY[lv.id] = lv;
+      lv.f = [[words(lv.name), 1]].concat(lv.syn.map(function (s) { return [words(s), 0]; }), lv.plains.map(function (s) { return [words(s), 2]; }), [[words(lv.area), 5], [words(lv.id), 6]]);
+      lv.lines.forEach(function (l) { if (!COVER[lineKey(l)]) COVER[lineKey(l)] = lv.id; });
+    });
+    Object.keys(FOLD).forEach(function (k) { (KIDS[FOLD[k]] = KIDS[FOLD[k]] || []).push(k); });
+  };
+  function leverRank(terms, lv) {
+    var best = null;
+    lv.f.forEach(function (f) { var r = rank(terms, f[0]); if (r !== null && (best === null || r * 10 + f[1] < best)) best = r * 10 + f[1]; });
+    return best;
+  }
+  function firstLine(lv) { return lv.lines[0] || null; }
+  function leverRow(lv, r) {
+    return { kind: "lever", id: lv.id, title: lv.name, area: lv.area, params: lv.plains.slice(), reaches: lv.lines.length, line: firstLine(lv), r: r };
+  }
+  // what the search shows for a typed text: {levers, programs, accounts, more: {programs, accounts}, hidden}
+  function find(q) {
+    var terms = words(q), out = { terms: terms, levers: [], programs: [], accounts: [], more: { programs: 0, accounts: 0 }, hidden: 0 };
+    if (!terms.length) return out;
+    var seenL = {}, seenP = {}, cand = [];
+    function addLever(lv, r) { if (seenL[lv.id] === undefined) { seenL[lv.id] = out.levers.length; out.levers.push(leverRow(lv, r)); } else if (r < out.levers[seenL[lv.id]].r) out.levers[seenL[lv.id]].r = r; }
+    LV.forEach(function (lv) { var r = leverRank(terms, lv); if (r !== null) addLever(lv, r); });
+    function addProgram(kind, id, title, sub, r, fold) {
+      var f = FOLD[id];
+      if (kind === "plan" || kind === "plantax") {
+        if (f) {   // a timing row or a presentation line: shown behind what it belongs to, never on its own
+          var to = f.split(":");
+          if (to[0] === "lever" && LV_BY[to[1]]) addLever(LV_BY[to[1]], 20 + r);
+          else if (to[0] === "plan" && Core.pln(to[1])) { var p = Core.pln(to[1]); addProgram("plan", p.id, planName(p), planSub(p), r, true); }
+          else out.hidden++;
+          return;
+        }
+        if (id.indexOf("LINE-") === 0) { out.hidden++; return; }   // a presentation line with no bill of its own
+        if (kind === "plantax" && Core.pln(id)) return;   // the same line is shown once, as a plan line
+      }
+      var key = kind + ":" + id; if (seenP[key]) { if (r < cand[seenP[key] - 1].r) cand[seenP[key] - 1].r = r; return; }
+      cand.push({ kind: kind, id: id, title: title, sub: sub, r: r, order: cand.length, cover: COVER[key] || null, folded: (KIDS["plan:" + id] || []).slice() });
+      seenP[key] = cand.length;
+    }
+    function planName(p) { return p.label.indexOf(p.id + ": ") === 0 ? p.label.slice(p.id.length + 2) : p.label; }
+    function planSub(p) { return p.id + " · the plan's line"; }
+    DATA.plan_lines.forEach(function (p) { var r = rank(terms, words(p.label + " " + p.id)); if (r !== null) addProgram("plan", p.id, planName(p), planSub(p), r); });
+    (DATA.taxes ? DATA.taxes.plan : []).forEach(function (p) { var r = rank(terms, words(p.label + " " + p.id)); if (r !== null) addProgram("plantax", p.id, p.label.indexOf(p.id + ": ") === 0 ? p.label.slice(p.id.length + 2) : p.label, p.id + " · the plan's tax", r); });
+    DATA.groups.forEach(function (g) { var r = rank(terms, words(g.label)); if (r !== null && g.id.indexOf("FOOTPRINT") < 0) addProgram("group", g.id, g.label, g.members.length + " account" + (g.members.length > 1 ? "s" : "") + " · program group", r); });
+    (DATA.taxes ? DATA.taxes.lines : []).forEach(function (l) { var r = rank(terms, words(l.label + " " + l.group)); if (r !== null) addProgram("tax", l.id, l.label, "tax line · current law", r); });
+    cand.sort(function (a, b) { return a.r - b.r || a.order - b.order; });
+    out.programs = cand.slice(0, CAP.programs); out.more.programs = Math.max(0, cand.length - CAP.programs);
+    var acc = [];
+    DATA.accounts.forEach(function (a, i) { var r = rank(terms, words(a[1] + " " + a[2] + " " + a[0])); if (r !== null) acc.push({ kind: "account", id: a[0], title: a[1], sub: a[2] + " · " + a[0].replace(":", " · "), r: r, order: i }); });
+    acc.sort(function (a, b) { return a.r - b.r || a.order - b.order; });
+    out.accounts = acc.slice(0, CAP.accounts); out.more.accounts = Math.max(0, acc.length - CAP.accounts);
+    out.levers.forEach(function (x, i) { x.order = i; }); out.levers.sort(function (a, b) { return a.r - b.r || a.order - b.order; });   // ties in the registry's order
+    return out;
+  }
+  // the browse list: each plan area with its levers, in the registry's order
+  function browse() { return AREAS.map(function (a) { return { area: a, levers: LV.filter(function (lv) { return lv.area === a; }).map(function (lv) { return leverRow(lv, 0); }) }; }); }
+  Core.find = find; Core.browse = browse; Core.words = words; Core.wordRank = rank;
+})();
 if (typeof module !== "undefined") module.exports = Core;
 /*CORE-END*/
 </script>
@@ -1748,6 +1843,7 @@ if (typeof module !== "undefined") module.exports = Core;
       [["the plan", p.plan], ["current law", p.law]].forEach(function (x) { if (x[1] != null) { var s = el("span", null, x[0] + " "); s.appendChild(el("b", null, Core.leverFmt(x[1], p.unit))); vals.appendChild(s); } });
       vals.appendChild(el("span", null, "allowed " + Core.leverFmt(p.min, p.unit) + " to " + Core.leverFmt(p.max, p.unit)));
       if (p.indexed) vals.appendChild(el("span", null, "indexed: " + p.indexed));
+      var nom = p.response === "shift" && /nominal start[^;]*FY(\d{4})/.exec(p.basis || ""); if (nom) vals.appendChild(el("span", null, "the bill's nominal start FY" + nom[1] + " (the card moves the first year the booked line carries money)"));
       d.appendChild(vals);
       if (!live) d.appendChild(el("p", { class: "note" }, "Not modeled yet: " + (p.basis || "no model in the project answers it yet") + ". It shows here and changes nothing."));
       else if (p.basis) { var dt = el("details"); dt.appendChild(el("summary", null, "How it is priced")); dt.appendChild(el("p", { class: "note" }, p.basis)); d.appendChild(dt); }
@@ -2149,6 +2245,60 @@ if (typeof module !== "undefined") module.exports = Core;
       box.appendChild(b);
     });
   }
+  // ---------------------------------------------------------------- one search across everything (round 3, step 3)
+  // The box above everything: levers first (named policies, each once), then programs (the plan's lines, program groups,
+  // tax lines), then accounts; with nothing typed, the levers by plan area. Matching is Core.find's (word edges, the
+  // registry's synonyms). It opens a line in the editor below and changes no figure.
+  function openLine(kind, id) {
+    setView(kind); $("search").value = kind === "account" ? id : ""; S.sel = id; renderList(); renderDetail();
+    var cur = document.querySelector('#list [aria-current="true"]'), lst = $("list");
+    if (cur) lst.scrollTop += cur.getBoundingClientRect().top - lst.getBoundingClientRect().top - 40;
+    if (window.matchMedia && window.matchMedia("(max-width: 820px)").matches) { var fm = document.querySelector("#detail form"); (fm || $("detail")).scrollIntoView(); } else $("h-edit").scrollIntoView();
+  }
+  // Picking a lever opens its card (round 3, step 2) in the editor below.
+  function openLever(row) { openLine("lever", row.id); }
+  function findRow(it) {
+    var b = el("button", { type: "button", role: "option" });
+    b.appendChild(el("span", { class: "t" }, it.title));
+    if (it.kind === "lever") {
+      b.appendChild(el("span", { class: "v" }, it.reaches + (it.reaches === 1 ? " line" : " lines")));
+      b.appendChild(el("span", { class: "s" }, it.area + " \u00b7 " + it.params.slice(0, 3).join("; ") + (it.params.length > 3 ? "; \u2026" : "")));
+      b.addEventListener("click", function () { openLever(it); });
+    } else {
+      var s = it.sub;
+      if (it.cover && LEVER_NAME[it.cover]) s += " \u00b7 moved by the \u201c" + LEVER_NAME[it.cover] + "\u201d lever";
+      if (it.folded && it.folded.length) s += " \u00b7 includes " + it.folded.join(", ");
+      b.appendChild(el("span", { class: "s" }, s));
+      b.addEventListener("click", function () { openLine(it.kind, it.id); });
+    }
+    return b;
+  }
+  var LEVER_NAME = {}; ((D.search || {}).levers || []).forEach(function (lv) { LEVER_NAME[lv.id] = lv.name; });
+  function findGroup(box, head, items, more, moreText) {
+    if (!items.length) return;
+    box.appendChild(el("h3", null, head + " (" + (items.length + more) + ")"));
+    var l = el("div", { class: "list", role: "listbox", "aria-label": head }); items.forEach(function (it) { l.appendChild(findRow(it)); }); box.appendChild(l);
+    if (more) box.appendChild(el("p", { class: "note" }, "Showing the first " + items.length + " of " + (items.length + more) + ": add a word to narrow " + moreText + "."));
+  }
+  function renderFind() {
+    var q = $("find").value, box = $("findOut"), br = $("browse"); box.textContent = ""; br.textContent = "";
+    var r = Core.find(q);
+    if (!r.terms.length) {
+      br.appendChild(el("p", { class: "note" }, "Or browse the policies you can change by plan area. Each opens in the editor below."));
+      Core.browse().forEach(function (a) {
+        var d = el("details"); d.appendChild(el("summary", null, a.area + " (" + a.levers.length + ")"));
+        var l = el("div", { class: "list", role: "listbox", "aria-label": a.area }); a.levers.forEach(function (it) { l.appendChild(findRow(it)); }); d.appendChild(l); br.appendChild(d);
+      });
+      return;
+    }
+    findGroup(box, "Levers", r.levers, 0, "");
+    findGroup(box, "Programs", r.programs, r.more.programs, "the programs");
+    findGroup(box, "Accounts", r.accounts, r.more.accounts, "the accounts");
+    if (r.hidden) box.appendChild(el("p", { class: "note" }, r.hidden + " matching bookkeeping line" + (r.hidden === 1 ? "" : "s") + " with no bill of their own " + (r.hidden === 1 ? "is" : "are") + " left out; they are under \u201cThe plan's lines\u201d below."));
+    if (!r.levers.length && !r.programs.length && !r.accounts.length) box.appendChild(el("p", { class: "note" }, "Nothing matches \u201c" + q.trim() + "\u201d. Try a plain word such as VAT, child benefit, Pell, paid leave or defense, or clear the box to browse by plan area."));
+  }
+  $("find").addEventListener("input", renderFind);
+  renderFind();
   quick();
   $("zoom").addEventListener("change", renderTotals); $("zoom2").addEventListener("change", renderCompare);
   var rsz = null, lastW = window.innerWidth;

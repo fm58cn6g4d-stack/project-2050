@@ -160,6 +160,9 @@ def source_value(locator):
     m = re.fullmatch(r"provisions\.csv (\S+) (start|ramp)", locator)
     if m:
         return _provision(m.group(1), m.group(2))
+    m = re.fullmatch(r"policy-layer\.csv (\S+) first year", locator)
+    if m:
+        return first_year(_plan_cache(), m.group(1))
     if locator not in _SOURCE:
         raise KeyError("unknown plan_source %r" % locator)
     return float(_SOURCE[locator]())
@@ -175,6 +178,24 @@ def plan_rows():
             for y in YEARS:
                 d[y] += p["values"].get(y, 0.0) / 1000
     return {k: v for k, v in out.items() if any(abs(x) > 1e-9 for x in v.values())}
+
+
+_PLAN = {}
+
+
+def _plan_cache():
+    if not _PLAN:
+        _PLAN.update(plan_rows())
+    return _PLAN
+
+
+def first_year(rows, rid):
+    """The first fiscal year a booked line carries money (outlays or receipts): where its path starts, which a start
+    year in provisions.csv need not be (a year-by-year shape can begin later; Codex's review of #685)."""
+    ys = [y for s in ("out", "rec") if (rid, s) in rows for y in YEARS if abs(rows[(rid, s)][y]) > 1e-6]
+    if not ys:
+        raise KeyError("policy-layer.csv: %s carries no money" % rid)
+    return float(min(ys))
 
 
 def tax_rows():
@@ -294,14 +315,18 @@ def _timing_params(rows, bid):
     # the engine's own profile rule takes start and ramp as its inputs; a bill on a presentation line (BILL_LINE) is
     # priced by another model (the funds model, the leave fund), so a shift of its line is an estimate
     exact = _csv(PROVISIONS)[bid]["method"] == "profile" and bid not in BILL_LINE
-    start_src = "funds-ss-provisions.csv SS-1 start" if bid == "SS-1" else "provisions.csv %s start" % bid
-    start = source_value(start_src)
+    # the first year is where the booked path starts (policy-layer.csv), so the shift's reference year and the year
+    # shown agree; provisions.csv's start (or the funds model's, for SS-1) is the bill's nominal start, often earlier
+    start_src = "policy-layer.csv %s first year" % rid
+    start = first_year(rows, rid)
     ramp = source_value("provisions.csv %s ramp" % bid)
     basis = ("the engine's profile rule takes the start and ramp directly" if exact else
              "the booked path is a year-by-year or component shape; shifting or stretching it is an estimate")
     return [
-        _p(bid + ".start", "%s: first year" % bid, "FY", start_src, "", min(2029, start), max(2040, start + 5), 1, mv,
-           "shift", "live-exact" if exact else "live-estimate", per_unit_basis=basis),
+        _p(bid + ".start", "%s: first year the booked line carries money" % bid, "FY", start_src, "", min(2029, start),
+           max(2040, start + 5), 1, mv, "shift", "live-exact" if exact else "live-estimate",
+           per_unit_basis=basis + "; the bill's nominal start in provisions.csv is FY%d" % (
+               source_value("funds-ss-provisions.csv SS-1 start") if bid == "SS-1" else _provision(bid, "start"))),
         _p(bid + ".ramp", "%s: years to phase in" % bid, "years", "provisions.csv %s ramp" % bid, "", 1,
            max(STRETCH_MAX, ramp), 1, mv, "stretch", "live-exact" if exact else "live-estimate", per_unit_basis=basis),
     ]
