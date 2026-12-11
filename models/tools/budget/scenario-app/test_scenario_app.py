@@ -9,7 +9,7 @@ after FY2036; and the committed page is current. Status: R24.4a draft. Standard 
 
     python3 models/tools/budget/scenario-app/test_scenario_app.py
 """
-import json, os, re, subprocess, sys, unittest
+import csv, json, os, re, subprocess, sys, unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -853,13 +853,31 @@ console.log(JSON.stringify({s15:line('SETTLEMENT-S15'),s16:line('SETTLEMENT-S16'
         self.assertLess(o["s21"][1], 0)
         self.assertLess(o["lever"], o["blunt"])
 
-    def test_the_unsettled_and_the_unmodeled_change_nothing(self):
-        # the child benefit's two amounts have no per-unit figure (the registry says so): the badge shows, nothing changes
+    def test_the_child_benefit_amounts_are_priced_by_the_household_run(self):
+        """Round 3 step 7: the child benefit's two amounts carry the per-unit figures one household-model run measured
+        (household-runs.csv), badged live-estimate; each moves FAM-1's rows by the run's share of them per $1 a month, and
+        the two add (each was measured on the whole benefit), so $340 and $400 cost the sum of the two alone."""
         o = node("""
-var p=Core.lever('CHILD-BENEFIT').params.filter(function(x){return x.id==='amount_6_17';})[0];
-var r=Core.makeLever('CHILD-BENEFIT',{amount_6_17:340,amount_under_6:400}), T0=Core.totals([],[]);
-console.log(JSON.stringify({live:Core.leverLive(p), n:Object.keys(r.rule.values).length, same:JSON.stringify(Core.totals([r],[]))===JSON.stringify(T0)}));""")
-        self.assertEqual((o["live"], o["n"], o["same"]), (False, 0, True))
+var ps=Core.lever('CHILD-BENEFIT').params, p=ps.filter(function(x){return x.id==='amount_6_17';})[0], q=ps.filter(function(x){return x.id==='amount_under_6';})[0];
+var T0=Core.totals([],[]), d40=function(r){var t=Core.recordTotal(r), v=Core.recordRev(r); return (t[%d]-v[%d])/1000;};
+var a=Core.makeLever('CHILD-BENEFIT',{amount_6_17:340}), b=Core.makeLever('CHILD-BENEFIT',{amount_under_6:400}), ab=Core.makeLever('CHILD-BENEFIT',{amount_6_17:340,amount_under_6:400});
+console.log(JSON.stringify({live:[Core.leverLive(p),Core.leverLive(q)], badge:[p.badge,q.badge], pu:[p.per_unit,q.per_unit], sh:[p.pu_share,q.pu_share], a:d40(a), b:d40(b), ab:d40(ab), lines:ab.rows.map(function(x){return x[0]+':'+x[1];}).sort(),
+  back:JSON.stringify(Core.totals([Core.makeLever('CHILD-BENEFIT',{amount_6_17:300,amount_under_6:360})],[]))===JSON.stringify(T0), text:Core.leverText(ab.rule)}));""" % (I40, I40))
+        self.assertEqual(o["live"], [True, True])
+        self.assertEqual(o["badge"], ["live-estimate", "live-estimate"])
+        run = {r["param_id"]: r for r in csv.DictReader(open(os.path.join(A.ROOT, "models", "data", "budget", "scenario-app", "household-runs.csv")))}
+        for i, pid in enumerate(("amount_6_17", "amount_under_6")):
+            self.assertAlmostEqual(o["sh"][i], float(run[pid]["change_share"]) / float(run[pid]["per"]), places=7)
+        self.assertAlmostEqual(o["a"], 40 * o["pu"][0], delta=0.05)          # $40 a month more for each child 6-17
+        self.assertAlmostEqual(o["b"], 40 * o["pu"][1], delta=0.05)          # $40 a month more for each child under 6
+        self.assertAlmostEqual(o["ab"], o["a"] + o["b"], delta=0.02)         # the two add
+        self.assertGreater(o["a"], 25)                                       # about $7.3B per $10 a month in FY2040
+        self.assertLess(o["a"], 35)
+        self.assertEqual(o["lines"], ["FAM-1:out", "FAM-1:rec", "FAM-1E:out"])  # FAM-1 and its FY2029 start row together
+        self.assertTrue(o["back"])
+        self.assertIn("A month per child aged 6-17: $340 a month (the plan's $300 a month)", o["text"])
+
+    def test_the_unsettled_and_the_unmodeled_change_nothing(self):
         # a runs and a none response (none are in the registry yet) show their badge and change nothing
         d = json.loads(json.dumps(DATA))
         vat = next(l for l in d["levers"]["levers"] if l["id"] == "VAT")

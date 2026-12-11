@@ -916,7 +916,9 @@ var Core = (function () {
   //   per_unit, scale_booked: the row scales by the parameter's change from its plan value, measured from current law's value
   //     (a plan line is the change from current law); a current-law tax line moves in proportion to the rate, net of the
   //     income and payroll offset; S04's surtax netting moves a point at a time, in the years the cap nets surtax points.
-  //     Parameters that split a row between them (shares adding to 1) add; parameters that each move all of it multiply;
+  //     A per-unit figure measured by a household-model run (pu_share, round 3 step 7: the child benefit's amounts) moves
+  //     the row by that share of it for each unit of change, and such parameters add (each was measured on the whole provision).
+  //     Other parameters that split a row between them (shares adding to 1) add; parameters that each move all of it multiply;
   //   stretch: the years from the line's first booked year phase in linearly over the new number of years;
   //   shift: the whole path moves a year earlier or later (the last year held past FY2056).
   // A parameter whose response the page cannot compute (runs, none, or a per_unit with no per-unit figure yet) shows its badge
@@ -934,15 +936,18 @@ var Core = (function () {
     return PTX[rid] ? { kind: "rec", src: "ptx", id: rid, path: PTX[rid].rec.slice(), cat: PTX[rid].cat } : null;
   }
   function leverFactor(p, v, tl) {
+    if (!tl && p.pu_share != null) return (v - p.plan) * p.pu_share;   // a measured per-unit figure: a share of the row per unit
     if (tl) return (v - p.plan) / p.plan * (tl.offset && D.funds ? 1 - D.funds.offset : 1);
     var z = p.law == null ? 0 : p.law, den = p.plan - z;
     return Math.abs(den) < 1e-12 ? 0 : (v - z) / den - 1;
   }
   function leverPath(path, ps, vals, tl, pts, first) {
-    var out = path.slice(), sc = ps.filter(function (s) { return s.p.response === "per_unit" || s.p.response === "scale_booked"; }), tot = 0;
+    var out = path.slice(), all = ps.filter(function (s) { return s.p.response === "per_unit" || s.p.response === "scale_booked"; }), tot = 0;
+    var meas = tl ? [] : all.filter(function (s) { return s.p.pu_share != null; }), sc = all.filter(function (s) { return meas.indexOf(s) < 0; });
     sc.forEach(function (s) { tot += s.share; });
-    if (sc.length) {
+    if (all.length) {
       var add = tot <= 1 + 1e-9, m = path.map(function () { return 1; });
+      meas.forEach(function (s) { var f = leverFactor(s.p, vals(s.p), null); for (var i = 0; i < m.length; i++) m[i] += s.share * f; });
       sc.forEach(function (s) {
         var v = vals(s.p), f = leverFactor(s.p, v, tl);
         for (var i = 0; i < m.length; i++) { var fi = pts ? (pts[i] > 0 ? (v - s.p.plan) / pts[i] : 0) : f; m[i] = add ? m[i] + s.share * fi : m[i] * (1 + s.share * fi); }

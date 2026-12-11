@@ -29,6 +29,24 @@ class Registry(unittest.TestCase):
     def test_every_rule_holds(self):
         self.assertEqual(LV.check(REG, BOOKED), [])
 
+    def test_the_child_benefit_amounts_carry_the_household_run(self):
+        """Step 7: the two amounts are priced by one household-model run each (household-runs.csv): the share per $1 a
+        month is the run's, the FY2040 figure that share of FAM-1's booked FY2040 amount; delta() moves FAM-1 by it."""
+        mv = "FAM-1:out:1;FAM-1:rec:1;FAM-1E:out:1"
+        for pid in ("amount_6_17", "amount_under_6"):
+            r, run = row("CHILD-BENEFIT", pid), LV.household_run("CHILD-BENEFIT", pid)
+            share = float(run["change_share"]) / float(run["per"])
+            self.assertAlmostEqual(float(r["per_unit_share"]), share, places=7)
+            self.assertAlmostEqual(float(r["per_unit_fy2040"]), share * LV._deficit40(BOOKED, mv), places=4)
+            self.assertEqual((r["badge"], r["response"]), ("live-estimate", "per_unit"))
+            self.assertIn("household-model run", r["per_unit_basis"])
+            d = LV.delta(r, float(r["plan_value"]) + 10, BOOKED)
+            self.assertAlmostEqual(d[2040], 10 * float(r["per_unit_fy2040"]), places=4)   # the CSV keeps six figures
+        self.assertEqual(LV.source_value("plan-parameters.csv fam1.amount_under_6"), 360.0)
+        self.assertEqual(LV.source_value("plan-parameters.csv inc1u.rate x 100"), 5.09)
+        others = [r for r in REG if r["per_unit_share"] and r["lever_id"] != "CHILD-BENEFIT"]
+        self.assertEqual(others, [])   # every other per-unit figure still comes from a booked row
+
     def test_twenty_five_levers(self):
         ids = []
         for r in REG:
