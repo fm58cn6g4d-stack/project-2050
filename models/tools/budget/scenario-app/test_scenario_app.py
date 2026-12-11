@@ -1027,6 +1027,14 @@ console.log(JSON.stringify({B:B,start:Core.balanceDebt(recs,[],null),out:out}));
                 self.assertIn(x["r"]["value"], (x["min"], x["max"]))   # stopped at the edge of its range
                 self.assertGreater(x["r"]["landed"], 99.9)
 
+    def test_the_95_aim_lands_on_95(self):
+        o = node(self.SOLVE.replace("rate:2.5", "rate:0") % "95")
+        done = [x for x in o["out"] if not x["r"].get("edge")]
+        self.assertGreater(len(done), 3)
+        for x in done:
+            self.assertAlmostEqual(x["r"]["landed"], 95, delta=0.005, msg=x["lever"])
+        self.assertIn("Reach the 95% target", PAGE)
+
     def test_a_size_out_of_range_stops_at_the_edge_and_says_how_far_short(self):
         o = node("""
 var vat=Core.makeLever('VAT',{rate:0}), B=Core.balanceDebt([],[],null);

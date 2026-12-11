@@ -1966,7 +1966,7 @@ if (typeof module !== "undefined") module.exports = Core;
   // ordinary unapplied edit, and "Apply to the scenario" is still the only thing that adds it.
   var balAim = "booked", balFill = null, BAL_FIRST = ["SURTAX", "CORP-RATE", "VAT"];
   function balNote(bf) {
-    var r = bf.r, lv = Core.lever(bf.id), p = lv.params.filter(function (q) { return q.id === bf.param; })[0], aim = bf.aim === "goal" ? "the goal's 99.9%" : "the booked " + f1(bf.target) + "%";
+    var r = bf.r, lv = Core.lever(bf.id), p = lv.params.filter(function (q) { return q.id === bf.param; })[0], aim = bf.aim === "goal" ? "the goal's 99.9%" : bf.aim === "margin" ? "the 95% target" : "the booked " + f1(bf.target) + "%";
     return el("p", { class: "costline" + (r.edge ? " bad" : " ok") }, "Filled in by “What else must give?”: " + p.plain + " at " + Core.leverFmt(r.value, p.unit) + " " +
       (r.edge ? "is the " + (r.edge === "min" ? "lowest" : "highest") + " the card allows, and with your other changes FY2056 debt would still be " + f1(r.landed) + "% (" + f1(r.short) + " points above " + aim + "). "
         : "would bring FY2056 debt, with your other changes, to " + f1(r.landed) + "% (" + aim + "). ") + "Nothing is applied yet: change the number, press “Apply to the scenario”, or leave it.");
@@ -1983,12 +1983,12 @@ if (typeof module !== "undefined") module.exports = Core;
     var d56 = Core.pct(Core.totals(S.records, S.whatifs, S.pkg), "debt_public", 2056), b56 = Core.pct(BOOK, "debt_public", 2056), over = d56 - b56;
     if (over <= 0.05) { box.hidden = true; return; }
     box.hidden = false;
-    var target = balAim === "goal" ? M.goal_fy2056 - 0.1 : b56;
+    var target = balAim === "goal" ? M.goal_fy2056 - 0.1 : balAim === "margin" ? 95 : b56;
     box.appendChild(el("h3", null, "What else must give?"));
     box.appendChild(el("p", { class: "note" }, "Your changes put FY2056 debt " + f1(over) + " points above the booked plan (" + f1(d56) + "% against " + f1(b56) + "%). Pick another lever and this works out how big it would have to be to " +
-      (balAim === "goal" ? "bring debt just under the goal of 100%" : "hold debt at the booked figure") + ", then fills that lever's card for you to adjust. It never adds anything to your scenario."));
+      (balAim === "goal" ? "bring debt just under the goal of 100%" : balAim === "margin" ? "bring debt to 95%, the target with a 5-point margin (DEC-2026-12-05-11)" : "hold debt at the booked figure") + ", then fills that lever's card for you to adjust. It never adds anything to your scenario."));
     var aim = el("div", { class: "row" }), sel = el("select", { id: "balAim", "aria-label": "What to aim for" });
-    [["booked", "Hold FY2056 debt at the booked " + f1(b56) + "%"], ["goal", "Meet the goal: under 100% (aim 99.9%)"]].forEach(function (o) { var op = el("option", { value: o[0] }, o[1]); if (o[0] === balAim) op.selected = true; sel.appendChild(op); });
+    [["booked", "Hold FY2056 debt at the booked " + f1(b56) + "%"], ["goal", "Meet the goal: under 100% (aim 99.9%)"], ["margin", "Reach the 95% target (a 5-point margin under the goal)"]].forEach(function (o) { var op = el("option", { value: o[0] }, o[1]); if (o[0] === balAim) op.selected = true; sel.appendChild(op); });
     sel.addEventListener("change", function () { balAim = sel.value; renderBalancer(); });
     aim.appendChild(el("label", { for: "balAim" }, "Aim")); aim.appendChild(sel); box.appendChild(aim);
     if (d56 <= target + 0.005) { box.appendChild(el("p", { class: "costline ok" }, "Already there: FY2056 debt is " + f1(d56) + "%, at or under " + f1(target) + "%. Nothing else must give for this aim.")); return; }
