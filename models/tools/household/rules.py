@@ -8,31 +8,68 @@ Each rule takes a baseline tax unit (with its `t_` tax fields) and the baseline 
 resources from the provision, in dollars a year (positive is a gain). They are static: no behavior, full take-up of
 new benefits.
 """
+import csv
+import os
+
 from params import econ
 
+# ---- the plan's provision parameters (round 3 step 7: lifted out of the functions into plan-parameters.csv) -------
+# The plan's values are a reform's, not current law's, so they live beside the rules, not in parameters.csv (whose
+# `policy` rows are current law: models/schema/README.md, "Parameter files"). Each rule takes them as a dictionary `P`
+# (its own ids without the prefix); left out, it uses the plan's. The indexing method (base years, rounding steps, the
+# BLS CPI-U figures) stays in the code: it is how the statute indexes, not a number a scenario changes.
+PLAN_PARAMETERS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "plan-parameters.csv")
 
-def afa_child_benefit(u, L):
+
+def _number(s):
+    x = float(s)
+    return int(x) if x == int(x) and "." not in s and "e" not in s.lower() else x
+
+
+def _read_plan():
+    with open(PLAN_PARAMETERS, newline="", encoding="utf-8") as f:
+        return {r["id"]: _number(r["value"]) for r in csv.DictReader(f)}
+
+
+PLAN = _read_plan()
+
+
+def plan(prefix):
+    """The plan's parameters of one rule, by their ids without `prefix.`: plan("fam1")["amount_6_17"] is 300."""
+    return {k[len(prefix) + 1:]: v for k, v in PLAN.items() if k.startswith(prefix + ".")}
+
+
+FAM1 = plan("fam1")      # FAM-1's child benefit (afa_child_benefit)
+INC1 = plan("inc1")      # INC-1.01's childless credit (childless_eitc_2021)
+C20 = plan("c20")        # C20's surtax key (surtax_100k)
+
+
+def afa_child_benefit(u, L, P=None):
     """FAM-1 (the decided child benefit, FAM-1D, `DEC-2026-11-12-06`): the American Family Act's credit (H.R. 2763
     sec. 24A) in place of section 24, at annual exposure, as `dossiers/secure-floor/tools/afa_floor.py` prices it:
     $300 a month (6-17) and $360 (under 6), indexed from 2024 in $10 steps; 5% phase-outs above $150,000 joint or
     $112,500 other (indexed from 2022 in $5,000 steps) down to $166.67 a month a child, and again above $400,000 joint or
     $300,000 other. No earnings requirement; the newborn month is left out. The credit for other dependents ends with
-    section 24 (`DEC-2026-11-12-09`)."""
+    section 24 (`DEC-2026-11-12-09`). The numbers are `P` (default the plan's, `FAM1`, from plan-parameters.csv); the
+    under-6 amount is the indexed 6-17 amount times the under-6 amount over the 6-17 amount (1.2 in the plan)."""
+    P = P or FAM1
     kids_u6 = u["n_dep_u6"]
     kids = kids_u6 + u["n_dep_6_16"] + u["n_dep_17"]
     y = L["year"]
     i24 = econ("cpiu", y - 1) / econ("cpiu", 2024)
     i22 = econ("cpiu", y - 1) / econ("cpiu", 2024) * 313.689 / 292.655   # BLS CPI-U annual 2024 over 2022
-    monthly = 300 + round(300 * (i24 - 1) / 10) * 10
-    gross = 12 * monthly * (kids - kids_u6) + 12 * monthly * 1.2 * kids_u6
+    base = P["amount_6_17"]
+    monthly = base + round(base * (i24 - 1) / 10) * 10
+    gross = 12 * monthly * (kids - kids_u6) + 12 * monthly * (P["amount_under_6"] / base) * kids_u6
     joint = u["t_fs"] == "joint"
-    first = 150000 if joint else 112500
+    first = P["po_first_joint"] if joint else P["po_first_other"]
     first += round(first * (i22 - 1) / 5000) * 5000
-    second = 400000 if joint else 300000
+    second = P["po_second_joint"] if joint else P["po_second_other"]
     agi = u["t_agi"]
-    floor = 12 * 166.67 * kids
-    cut = min(max(gross - floor, 0), 0.05 * max(second - first, 0), 0.05 * max(agi - first, 0))
-    afa = max(gross - cut - 0.05 * max(agi - second, 0), 0)
+    floor = 12 * P["po_floor_monthly"] * kids
+    rate = P["po_rate"]
+    cut = min(max(gross - floor, 0), rate * max(second - first, 0), rate * max(agi - first, 0))
+    afa = max(gross - cut - rate * max(agi - second, 0), 0)
     return afa - u["t_ctc_total"]
 
 
@@ -47,10 +84,12 @@ def ss_above_cap(u, L):
                    - L['ss_wage_base'], 0) for p in ('h', 's'))
 
 
-def surtax_100k(u, L):
-    """C20, the 1-point surtax on income above $100,000 ($200,000 joint), on AGI (a loss, so negative)."""
-    line = 200000 if u["t_fs"] == "joint" else 100000
-    return -0.01 * max(u["t_agi"] - line, 0)
+def surtax_100k(u, L, P=None):
+    """C20, the 1-point surtax on income above $100,000 ($200,000 joint), on AGI (a loss, so negative). The rate and
+    lines are `P` (default the plan's, `C20`)."""
+    P = P or C20
+    line = P["line_joint"] if u["t_fs"] == "joint" else P["line_other"]
+    return -P["rate"] * max(u["t_agi"] - line, 0)
 
 
 def broad_20k(u, L):
@@ -60,16 +99,18 @@ def broad_20k(u, L):
     return -0.02 * max(u["t_agi"] - line, 0)
 
 
-def childless_eitc_2021(L, earned, agi, fs, ages, invest=0.0):
+def childless_eitc_2021(L, earned, agi, fs, ages, invest=0.0, P=None):
     """INC-1.01: the 2021 childless credit (ARPA sec. 9621), indexed to prices from 2021: $1,502 maximum, 15.3% in and
     out, phase-in to $9,820, phase-out from $11,610 ($17,550 joint), from age 19 with no upper limit (the rule for
     full-time students under 24 is not applied: the CPS's head-of-unit enrollment is not in the extract). The
-    investment income limit is the 2029 law's."""
+    investment income limit is the 2029 law's. The numbers are `P` (default the plan's, `INC1`)."""
+    P = P or INC1
     f = econ("cpiu", L["year"] - 1) / 270.970                      # BLS CPI-U annual 2021 = 270.970
-    if not any(a >= 19 for a in ages) or invest > L["eitc_invest_limit"]:
+    if not any(a >= P["min_age"] for a in ages) or invest > L["eitc_invest_limit"]:
         return 0.0
-    earn_end, po = 9820 * f, (17550 if fs == "joint" else 11610) * f
-    c = min(0.153 * earned, 0.153 * earn_end) - 0.153 * max(max(agi, earned) - po, 0)
+    rate = P["rate"]
+    earn_end, po = P["earn_end"] * f, (P["po_start_joint"] if fs == "joint" else P["po_start_other"]) * f
+    c = min(rate * earned, rate * earn_end) - rate * max(max(agi, earned) - po, 0)
     return max(c, 0.0)
 
 
@@ -86,7 +127,7 @@ def eitc_kids(u):
     return u["n_dep_u6"] + u["n_dep_6_16"] + u["n_dep_17"] + u["n_dep_18"] + u["n_dep_19_23_student"]
 
 
-def inc1_childless_eitc(u, L):
+def inc1_childless_eitc(u, L, P=None):
     """INC-1 (`DEC-2026-11-12-06`, memo 3 part 1 B): INC-1.01's credit in place of today's for units with no
     qualifying child, at full take-up (a new benefit, `MODEL-CARD.md`), less the 2029 law's credit as the baseline paid
     it. INC-1.02, one qualifying-child definition, moves no money on the CPS under the reading this rule takes: the
@@ -94,7 +135,7 @@ def inc1_childless_eitc(u, L):
     the other reading)."""
     if eitc_kids(u):
         return 0.0
-    new = childless_eitc_2021(L, _earned(u), u["t_agi"], u["t_fs"], [u["age_h"], u["age_s"]], _invest(u))
+    new = childless_eitc_2021(L, _earned(u), u["t_agi"], u["t_fs"], [u["age_h"], u["age_s"]], _invest(u), P)
     return new - u["t_eitc"]
 
 
@@ -106,15 +147,10 @@ def inc1_childless_eitc(u, L):
 # The row, key and budget line that carry its cost: memo R07-R17-stage2-b10-b3-guard. Dollar amounts are 2026 dollars,
 # indexed as the earned income credit's are (chained CPI-U, sec. 32(j), $10 steps); the phase-out points double on a
 # joint return.
-INC1_UPPER = {
-    "rate": 0.0509,              # share of each worker's pay between `pay_floor` and `pay_cap` (DEC-2026-12-08-05; 0.0 before)
-    "pay_floor": 70000,          # pay below this counts for nothing, per worker (head and spouse), 2026 dollars (none before)
-    "pay_cap": 100000,           # pay counted up to this, per worker, 2026 dollars ($20,000 before)
-    "po_start": 100000,          # phase-out starts, AGI, 2026 dollars ($200,000 joint; $90,000 before)
-    "po_end": 130000,            # phase-out ends, AGI, 2026 dollars ($260,000 joint)
-    "first_tax_year": 2034,      # from tax year 2034, the health contribution's FY2034 wave (the row's profile; 2035 before)
-    "base_year": 2026,
-}
+# The settings, in plan-parameters.csv (inc1u.*): rate 5.09% (0.0 before -08-05); pay floor $70,000 (none before); pay
+# cap $100,000 ($20,000 before); phase-out $100,000-130,000 ($90,000 start before); from tax year 2034 (2035 before);
+# 2026 dollars.
+INC1_UPPER = plan("inc1u")
 
 
 def _inc1_upper_index(L, P):

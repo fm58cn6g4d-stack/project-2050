@@ -1,0 +1,24 @@
+id,value,unit,rule,indexed,source,note
+fam1.amount_6_17,300,$ a month,afa_child_benefit,"CPI-U from 2024, $10 steps",DEC-2026-11-12-06 (FAM-1D); H.R. 2763 sec. 24A; dossiers/secure-floor/tools/afa_floor.py,The child benefit a month for each child 6-17
+fam1.amount_under_6,360,$ a month,afa_child_benefit,"as the 6-17 amount, times this amount over it",DEC-2026-11-12-06 (FAM-1D); H.R. 2763 sec. 24A; dossiers/secure-floor/tools/afa_floor.py,"The child benefit a month for each child under 6 (1.2 times the 6-17 amount in the plan); after indexing it is the indexed 6-17 amount times this amount over the 6-17 amount, as afa_floor.py prices it"
+fam1.po_first_joint,150000,$ of AGI,afa_child_benefit,"CPI-U from 2022, $5,000 steps",DEC-2026-11-12-06 (FAM-1D); H.R. 2763 sec. 24A,"First phase-out starts, joint return"
+fam1.po_first_other,112500,$ of AGI,afa_child_benefit,"CPI-U from 2022, $5,000 steps",DEC-2026-11-12-06 (FAM-1D); H.R. 2763 sec. 24A,"First phase-out starts, other returns"
+fam1.po_floor_monthly,166.67,$ a month,afa_child_benefit,none,DEC-2026-11-12-06 (FAM-1D); H.R. 2763 sec. 24A,"The first phase-out stops at this amount a month a child (today's $2,000 credit / 12)"
+fam1.po_rate,0.05,share,afa_child_benefit,none,DEC-2026-11-12-06 (FAM-1D); H.R. 2763 sec. 24A,Each phase-out takes this share of AGI above its line
+fam1.po_second_joint,400000,$ of AGI,afa_child_benefit,none,DEC-2026-11-12-06 (FAM-1D); H.R. 2763 sec. 24A,"Second phase-out starts, joint return (not indexed)"
+fam1.po_second_other,300000,$ of AGI,afa_child_benefit,none,DEC-2026-11-12-06 (FAM-1D); H.R. 2763 sec. 24A,"Second phase-out starts, other returns (not indexed)"
+inc1.rate,0.153,share,childless_eitc_2021,none,DEC-2026-11-12-06 (INC-1.01); ARPA sec. 9621,"The childless credit's phase-in and phase-out rate (15.3%, a $1,502 maximum at 2021 amounts)"
+inc1.earn_end,9820,$ of earnings,childless_eitc_2021,"CPI-U from 2021, not rounded",DEC-2026-11-12-06 (INC-1.01); ARPA sec. 9621,The childless credit's phase-in ends (2021 dollars)
+inc1.po_start_other,11610,$ of AGI or earnings,childless_eitc_2021,"CPI-U from 2021, not rounded",DEC-2026-11-12-06 (INC-1.01); ARPA sec. 9621,"The childless credit's phase-out starts, other returns (2021 dollars)"
+inc1.po_start_joint,17550,$ of AGI or earnings,childless_eitc_2021,"CPI-U from 2021, not rounded",DEC-2026-11-12-06 (INC-1.01); ARPA sec. 9621,"The childless credit's phase-out starts, joint return (2021 dollars)"
+inc1.min_age,19,years,childless_eitc_2021,none,DEC-2026-11-12-06 (INC-1.01); ARPA sec. 9621,"The childless credit's lowest age (head or spouse), with no upper limit"
+inc1u.rate,0.0509,share,inc1_upper_tier,none,DEC-2026-12-08-05 (option B); memo R07-R17-stage2-b10-b3-guard,"INC-1's upper tier: share of each worker's pay between the pay floor and the pay cap (0 before -08-05)"
+inc1u.pay_floor,70000,$ of pay a worker,inc1_upper_tier,"chained CPI-U from 2026, $10 steps down",DEC-2026-12-08-05 (option B),"Pay below this counts for nothing, per worker (head and spouse), 2026 dollars"
+inc1u.pay_cap,100000,$ of pay a worker,inc1_upper_tier,"chained CPI-U from 2026, $10 steps down",DEC-2026-12-08-05 (option B),"Pay counted up to this, per worker, 2026 dollars"
+inc1u.po_start,100000,$ of AGI,inc1_upper_tier,"chained CPI-U from 2026, $10 steps down",DEC-2026-12-08-05 (option B),"Phase-out starts, 2026 dollars (doubled on a joint return)"
+inc1u.po_end,130000,$ of AGI,inc1_upper_tier,"chained CPI-U from 2026, $10 steps down",DEC-2026-12-08-05 (option B),"Phase-out ends, 2026 dollars (doubled on a joint return)"
+inc1u.first_tax_year,2034,year,inc1_upper_tier,none,DEC-2026-12-08-05 (option B),"First tax year (the row's year profile carries it, not the rule)"
+inc1u.base_year,2026,year,inc1_upper_tier,none,DEC-2026-12-08-05 (option B),The dollars the amounts are in
+c20.rate,0.01,share,surtax_100k,none,C20 (the AGI surtax's key); fiscal_revision.SOURCES['SUR'],"The surtax's rate for the key; a key's shares are the same at any rate"
+c20.line_other,100000,$ of AGI,surtax_100k,none,C20; fiscal_revision.SOURCES['SUR'] ($100K/$200K),"The surtax's line, other returns (not indexed)"
+c20.line_joint,200000,$ of AGI,surtax_100k,none,C20; fiscal_revision.SOURCES['SUR'] ($100K/$200K),"The surtax's line, joint return (not indexed)"

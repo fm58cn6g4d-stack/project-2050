@@ -34,6 +34,10 @@ What the check holds (`check()`, run by `--check` and the tests):
   6. at the plan's values every parameter's change is zero in every year (`delta()`, the registry's reference rule):
      "no edits = the booked plan" holds exactly.
 
+Per-unit figures come from the booked rows, except where no booked source has one: a benefit amount's figure is
+measured by one household-model run (`household_runs.py`, `household-runs.csv`; step 7), as the change's share of the
+provision's cost per unit (`per_unit_share`), priced on the moved rows' FY2040 amount (`per_unit_fy2040`).
+
 `delta()` is a reference for how a change becomes a path, in Python for the tests; the page's own arithmetic (step 2,
 `makeLever` in the template's Core) is held equal to it by `test_scenario_app.py`. Units: billions of nominal dollars by fiscal year; per-unit figures are FY2040, + adds to the deficit.
 Standard library only.
@@ -55,14 +59,15 @@ LEDGER_BILLS = P("models", "data", "inputs", "ledger-bills.csv")
 SS_PROVISIONS = P("models", "data", "inputs", "funds-ss-provisions.csv")
 INCIDENCE_ROWS = P("models", "data", "inputs", "incidence-rows.csv")
 HH_PARAMS = P("models", "tools", "household", "parameters.csv")
-RULES = P("models", "tools", "household", "rules.py")
+HH_PLAN = P("models", "tools", "household", "plan-parameters.csv")   # the plan's provision parameters (step 7)
+HH_RUNS = P("models", "data", "budget", "scenario-app", "household-runs.csv")   # household-model runs (household_runs.py)
 REVISION = P("models", "bookings", "fiscal_revision.py")
 PACKAGES = P("models", "tools", "financing-protection", "packages.py")
 APP_BUILDER = P("models", "tools", "budget", "scenario-app", "build_scenario_app.py")
 YEARS = list(range(2029, 2057))
 LEVER_COUNT = 25   # DEC-2026-12-11-15: the design's first 25 levers, no additions
 COLUMNS = ["lever_id", "param_id", "name", "plain", "synonyms", "area", "unit", "plan_value", "current_law_value",
-           "min", "max", "step", "indexed", "moves", "response", "per_unit_fy2040", "per_unit_basis", "badge",
+           "min", "max", "step", "indexed", "moves", "response", "per_unit_fy2040", "per_unit_share", "per_unit_basis", "badge",
            "incidence_key", "source", "plan_source"]
 RESPONSES = ("shift", "stretch", "per_unit", "scale_booked", "runs", "none")
 BADGES = ("live-exact", "live-estimate", "full-run", "not-modeled")
@@ -144,13 +149,12 @@ _SOURCE = {
     "settlement.json items[S24].params.tier_gdp": lambda: _item("S24")["params"]["tier_gdp"],
     "settlement.json items[S24].params.start": lambda: _item("S24")["params"]["start"],
     "settlement.json switches.education_rate_points": lambda: _settlement()["switches"]["education_rate_points"],
-    # FAM-1's amounts are constants inside rules.afa_child_benefit (step 7 lifts them into parameters)
-    "rules.afa_child_benefit monthly (6-17)": lambda: float(_search(RULES, r"monthly = (\d+) \+")),
-    "rules.afa_child_benefit monthly x 1.2 (under 6)": lambda: (
-        float(_search(RULES, r"monthly = (\d+) \+")) * float(_search(RULES, r"12 \* monthly \* ([\d.]+) \* kids_u6"))),
+    # FAM-1's amounts and INC-1's upper tier: the household model's plan parameters (step 7 lifted them out of rules.py)
+    "plan-parameters.csv fam1.amount_6_17": lambda: float(_csv(HH_PLAN)["fam1.amount_6_17"]["value"]),
+    "plan-parameters.csv fam1.amount_under_6": lambda: float(_csv(HH_PLAN)["fam1.amount_under_6"]["value"]),
     "ledger-bills.csv EDU-5 (Pell maximum)": lambda: float(re.search(r"Pell maximum to \$([\d,]+)", _bill_text("EDU-5")).group(1).replace(",", "")),
     "ledger-bills.csv INC-2B (deduction to)": lambda: float(re.search(r"from (\d+)% to (\d+)%", _bill_text("INC-2B")).group(2)),
-    "rules.INC1_UPPER[rate]": lambda: round(100 * _const(RULES, "INC1_UPPER")["rate"], 6),
+    "plan-parameters.csv inc1u.rate x 100": lambda: round(100 * float(_csv(HH_PLAN)["inc1u.rate"]["value"]), 6),
     "funds-ss-provisions.csv SS-1 start": lambda: float(_csv(SS_PROVISIONS)["SS-1"]["start"]),
 }
 
@@ -284,10 +288,34 @@ def _lever(lid, name, area, synonyms, source, params):
 
 
 def _p(param_id, plain, unit, plan_source, cl, lo, hi, step, moves, response, badge, indexed="", per_unit=None,
-       per_unit_basis="", incidence=""):
+       per_unit_basis="", incidence="", per_unit_share=None):
     return {"param_id": param_id, "plain": plain, "unit": unit, "plan_source": plan_source, "current_law_value": cl,
             "min": lo, "max": hi, "step": step, "moves": moves, "response": response, "badge": badge, "indexed": indexed,
-            "per_unit": per_unit, "per_unit_basis": per_unit_basis, "incidence_key": incidence}
+            "per_unit": per_unit, "per_unit_basis": per_unit_basis, "incidence_key": incidence,
+            "per_unit_share": per_unit_share}
+
+
+def household_run(lid, pid, kind="per_unit"):
+    """The household-model run behind a lever's parameter (household-runs.csv, written by household_runs.py)."""
+    with open(HH_RUNS, newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if (r["lever_id"], r["param_id"], r["kind"]) == (lid, pid, kind):
+                return r
+    raise KeyError("household-runs.csv: no %s run for %s.%s (run household_runs.py)" % (kind, lid, pid))
+
+
+def measured_per_unit(rows, lid, pid, moves):
+    """A per-unit figure measured by one household-model run (design part 2: amount x recipients, priced on the line's
+    path): the run's change as a share of the provision's cost at the plan's values, per unit of the parameter, and
+    that share of the moved rows' FY2040 deficit effect. Returns (FY2040 $B per unit, share per unit, basis)."""
+    r = household_run(lid, pid)
+    share = float(r["change_share"]) / float(r["per"])
+    basis = ("one household-model run (household_runs.py, run %s, MOD-household %s): %s. Priced on the booked line: "
+             "%.4f%% of FAM-1's FY2040 amount ($%.1fB) per $1 a month, about $%.2fB per $10 a month in FY2040; a labeled "
+             "estimate, linear around the plan's value (the phase-outs make it less so far from it)") % (
+                 r["run_date"], r["model_version"], r["measured"], 100 * share, _deficit40(rows, moves),
+                 10 * share * _deficit40(rows, moves))
+    return share * _deficit40(rows, moves), share, basis
 
 
 def _fy40(rows, rid, side):
@@ -373,7 +401,10 @@ def levers(rows=None):
     pell_share = 0.5   # Pell's $0.10T of EDU-5's $0.20T after batch 7 (ledger-bills.csv EDU-5: repayment at its low end, $0.10T)
     snap_cl = float(re.search(r"from (\d+)% to", _bill_text("INC-2B")).group(1))
     snap = source_value("ledger-bills.csv INC-2B (deduction to)")
-    inc1u = source_value("rules.INC1_UPPER[rate]")
+    inc1u = source_value("plan-parameters.csv inc1u.rate x 100")
+    fam1_mv = "FAM-1:out:1;FAM-1:rec:1;FAM-1E:out:1"
+    pu617, sh617, basis617 = measured_per_unit(rows, "CHILD-BENEFIT", "amount_6_17", fam1_mv)
+    pu6, sh6, basis6 = measured_per_unit(rows, "CHILD-BENEFIT", "amount_under_6", fam1_mv)
     ctc_month = round(float(_csv(HH_PARAMS)["ctc"]["value"]) / 12)
 
     L_ = [
@@ -469,18 +500,17 @@ def levers(rows=None):
         ]),
         _lever("CHILD-BENEFIT", "The child benefit (FAM-1)", "families and children",
                "child benefit; child tax credit; CTC; AFA; American Family Act; kids",
-               "DEC-2026-11-12-06 (FAM-1D); the secure floor dossier; rules.afa_child_benefit", [
-            _p("amount_6_17", "A month per child aged 6-17", "$ a month", "rules.afa_child_benefit monthly (6-17)",
-               ctc_month, 200, 450, 10, "FAM-1:out:1;FAM-1:rec:1;FAM-1E:out:1", "per_unit", "live-estimate",
-               indexed="CPI-U from 2024, $10 steps",
-               per_unit_basis="needs one household-model run per amount (design step 2); the repository holds no "
-                              "per-child figure yet. Current law: the $2,200 credit a year (household parameters.csv "
-                              "ctc) / 12", incidence="F1"),
-            _p("amount_under_6", "A month per child under 6", "$ a month",
-               "rules.afa_child_benefit monthly x 1.2 (under 6)", ctc_month, 250, 540, 10,
-               "FAM-1:out:1;FAM-1:rec:1;FAM-1E:out:1", "per_unit", "live-estimate", indexed="CPI-U from 2024, $10 steps",
-               per_unit_basis="1.2 times the 6-17 amount in the rule; per-unit figure as for the 6-17 amount",
+               "DEC-2026-11-12-06 (FAM-1D); the secure floor dossier; rules.afa_child_benefit with "
+               "models/tools/household/plan-parameters.csv (fam1.*)", [
+            _p("amount_6_17", "A month per child aged 6-17", "$ a month", "plan-parameters.csv fam1.amount_6_17",
+               ctc_month, 200, 450, 10, fam1_mv, "per_unit", "live-estimate",
+               indexed="CPI-U from 2024, $10 steps", per_unit=pu617, per_unit_share=sh617,
+               per_unit_basis=basis617 + ". Current law: the $2,200 credit a year (household parameters.csv ctc) / 12",
                incidence="F1"),
+            _p("amount_under_6", "A month per child under 6", "$ a month",
+               "plan-parameters.csv fam1.amount_under_6", ctc_month, 250, 540, 10,
+               fam1_mv, "per_unit", "live-estimate", indexed="as the 6-17 amount, times this amount over it",
+               per_unit=pu6, per_unit_share=sh6, per_unit_basis=basis6, incidence="F1"),
         ] + own["CHILD-BENEFIT"]),
         _lever("PELL", "The maximum Pell grant (EDU-5)", "education",
                "Pell; college; student aid; tuition; higher education",
@@ -505,9 +535,9 @@ def levers(rows=None):
                own["PAID-LEAVE"]),
         _lever("INC1-UPPER", "INC-1's upper tier, the B3 guard (INC-1U)", "work and pay",
                "worker credit; EITC; earned income credit; B3 guard; middle-income workers",
-               "DEC-2026-12-06-13; DEC-2026-12-08-05 (option B); rules.INC1_UPPER", [
+               "DEC-2026-12-06-13; DEC-2026-12-08-05 (option B); rules.INC1_UPPER (plan-parameters.csv inc1u.*)", [
             _p("rate", "Credit, % of each worker's pay between $70,000 and $100,000 (at most about $1,527)", "%",
-               "rules.INC1_UPPER[rate]", 0, 0, 10, 0.01, "INC-1U:out:1", "scale_booked", "live-exact",
+               "plan-parameters.csv inc1u.rate x 100", 0, 0, 10, 0.01, "INC-1U:out:1", "scale_booked", "live-exact",
                indexed="chained CPI-U from 2026, $10 steps", per_unit=_fy40(rows, "INC-1U", "out") / inc1u,
                per_unit_basis="the rule's cost is in proportion to the rate (static, full take-up), so the booked line "
                               "scales exactly"),
@@ -529,6 +559,7 @@ def rows_out(rows=None):
                 "current_law_value": _num(p["current_law_value"]), "min": _num(p["min"]), "max": _num(p["max"]),
                 "step": _num(p["step"]), "indexed": p["indexed"], "moves": p["moves"], "response": p["response"],
                 "per_unit_fy2040": "" if p["per_unit"] is None else "%.6g" % p["per_unit"],
+                "per_unit_share": "" if p.get("per_unit_share") is None else "%.6g" % p["per_unit_share"],
                 "per_unit_basis": p["per_unit_basis"], "badge": p["badge"], "incidence_key": p["incidence_key"],
                 "source": lv["source"], "plan_source": p["plan_source"]})
     return out
@@ -582,6 +613,8 @@ def delta(row, value, booked):
         if row["response"] in ("per_unit", "scale_booked"):
             zero = 0.0 if rid.startswith("tax:") else cl   # a plan line is the change from current law
             f = (v - pv) / pv if rid.startswith("tax:") else (v - zero) / (pv - zero) - 1.0
+            if row.get("per_unit_share") and not rid.startswith("tax:"):
+                f = (v - pv) * float(row["per_unit_share"])   # a measured per-unit figure: a share of the rows per unit
             if rid.startswith("tax:"):
                 f *= (1 - TAX_OFFSET)
             for y in YEARS:

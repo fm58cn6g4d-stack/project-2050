@@ -182,6 +182,63 @@ class Rules(unittest.TestCase):
         self.assertGreater(gain, 12 * 300 * 2.2)                            # at least the 2024 amounts
 
 
+class PlanParameters(unittest.TestCase):
+    """Round 3 step 7: FAM-1's, INC-1's and C20's numbers are named parameters (plan-parameters.csv), not constants
+    inside the functions. The plan's values are the ones the functions used before (the refactor moved no result:
+    every rule gave the same number, to the bit, on every 2025 and 2029 tax unit, and run.py's results are unchanged
+    outside the header's hashes); a scenario passes its own `P`."""
+    L = law(2029)
+
+    def taxed(self, **kw):
+        u = unit(**kw)
+        u.update({"t_" + k: v for k, v in unit_tax(u, self.L).items()})
+        return u
+
+    def test_the_plan_values(self):
+        import rules
+        self.assertEqual(rules.FAM1, {"amount_6_17": 300, "amount_under_6": 360, "po_first_joint": 150000,
+                                      "po_first_other": 112500, "po_floor_monthly": 166.67, "po_rate": 0.05,
+                                      "po_second_joint": 400000, "po_second_other": 300000})
+        self.assertEqual(rules.FAM1["amount_under_6"] / rules.FAM1["amount_6_17"], 1.2)   # the rule's 1.2, to the bit
+        self.assertEqual(rules.INC1, {"rate": 0.153, "earn_end": 9820, "po_start_other": 11610, "po_start_joint": 17550,
+                                      "min_age": 19})
+        self.assertEqual(rules.C20, {"rate": 0.01, "line_other": 100000, "line_joint": 200000})
+        self.assertEqual(rules.INC1_UPPER, {"rate": 0.0509, "pay_floor": 70000, "pay_cap": 100000, "po_start": 100000,
+                                            "po_end": 130000, "first_tax_year": 2034, "base_year": 2026})
+        self.assertIsInstance(rules.INC1_UPPER["pay_cap"], int)
+        with open(rules.PLAN_PARAMETERS, newline="") as f:
+            ids = [r["id"] for r in __import__("csv").DictReader(f)]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertEqual(sorted(ids), sorted(rules.PLAN))
+
+    def test_no_number_left_in_the_lifted_rules(self):
+        import inspect
+        import rules
+        for fn in (rules.afa_child_benefit, rules.surtax_100k, rules.childless_eitc_2021):
+            body = inspect.getsource(fn).split('"""')[2]
+            for n in ("300", "360", "1.2", "150000", "112500", "166.67", "0.05", "400000", "0.153", "9820", "11610",
+                      "17550", "100000", "200000", "0.01"):
+                self.assertNotRegex(body, r"(?<![\d.])%s(?![\d])" % n.replace(".", r"\."), fn.__name__)
+
+    def test_a_scenario_passes_its_own_numbers(self):
+        import rules
+        kids = self.taxed(filestat=2, n_dep=3, n_dep_u6=1, n_dep_6_16=2, wage_h=60000)
+        base = afa_child_benefit(kids, self.L)
+        more = afa_child_benefit(kids, self.L, dict(rules.FAM1, amount_6_17=310))
+        self.assertGreater(more, base)
+        u6 = afa_child_benefit(kids, self.L, dict(rules.FAM1, amount_under_6=400))
+        self.assertGreater(u6, base)
+        rich = self.taxed(filestat=2, n_dep=2, n_dep_6_16=2, wage_h=200000)
+        lower = afa_child_benefit(rich, self.L, dict(rules.FAM1, po_first_joint=100000))
+        self.assertLess(lower, afa_child_benefit(rich, self.L))
+        top = self.taxed(filestat=4, wage_h=150000)
+        self.assertNotEqual(top["t_fs"], "joint")
+        self.assertAlmostEqual(rules.surtax_100k(top, self.L), -0.01 * (top["t_agi"] - 100000))
+        self.assertAlmostEqual(rules.surtax_100k(top, self.L, dict(rules.C20, line_other=120000)), -0.01 * (top["t_agi"] - 120000))
+        self.assertEqual(childless_eitc_2021(self.L, 8000, 8000, "single", [18], P=dict(rules.INC1, min_age=18)) > 0, True)
+        self.assertIs(rules.RULES["afa_child_benefit"], afa_child_benefit)
+
+
 class SecureFloorRules(unittest.TestCase):
     """INC-1 to INC-4's rules (`rules.py`); INC-2 and INC-5 use household fields."""
     L = dict(law(2029), smi4=150000)

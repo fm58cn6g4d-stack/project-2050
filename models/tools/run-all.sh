@@ -260,8 +260,9 @@ python3 -W ignore::ResourceWarning "$TOOLS"/budget/accounts/test_insights.py 2>&
 echo "== 8h3. scenario app (R24.4a): the page from this run's ledger and whole budget, then its tests (the page's arithmetic under Node)"
 P2050_LEDGER_DIR="$BUILD/accounts" python3 "$TOOLS"/budget/scenario-app/build_scenario_app.py --out "$BUILD/scenario-app.html" --budget "$BUILD/whole-federal-budget.csv" --audit "$BUILD/recovery-budget-audit.csv"
 python3 -W ignore::ResourceWarning "$TOOLS"/budget/scenario-app/test_scenario_app.py 2>&1 | tail -1
-@ levers after accounts ~2
+@ levers after accounts ~7
 echo "== 8h3c. lever registry (scenario app round 3, step 1): levers.csv from this run's ledger and the booked sources, every rule checked, then its tests"
+python3 -W ignore::ResourceWarning "$TOOLS"/budget/scenario-app/household_runs.py --check   # step 7: the household-model runs behind the per-unit figures
 P2050_LEDGER_DIR="$BUILD/accounts" python3 "$TOOLS"/budget/scenario-app/levers.py --out "$BUILD/levers.csv"
 P2050_LEDGER_DIR="$BUILD/accounts" python3 -W ignore::ResourceWarning "$TOOLS"/budget/scenario-app/test_levers.py 2>&1 | tail -1
 @ contract after transportation ledger fiscal-baseline fiscal-model funds recovery-budget whole-federal accounts scenario-app ~4
