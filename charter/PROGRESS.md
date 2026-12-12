@@ -29,7 +29,7 @@ The outgoing lead `session_01UQzgBtFWsCBdhgKuVQ3JJH` hands over at about 570,000
 
 **Whole budget, as booked on main (after #658):** FY2056 debt held by the public **96.64% of GDP**, FY2040 110.38%, FY2050 101.71%. The goal, under 100% (`DEC-2026-12-03-01`), passes with 3.4 points of room; the 95% aim (`DEC-2026-12-05-11`) is missed by 1.6 points. B3 is 7.0% on the FY2030-39 average and 10.5% at most in any year (`DEC-2026-12-08-02`, `-05`); A2 81.7%; F2 passes (thinnest +$181); Social Security's 75-year test passes (+0.24% of payroll, #654). The checkpoints are 110.377% (FY2040) and 101.710% (FY2050) (`DEC-2026-12-08-06`), and G20 B's path follows the booked line down to 96.64% in FY2056 (`DEC-2026-12-08-04`).
 
-**Where we are in the plan.** On the route back (`DEC-2026-12-05-26`): 1. the merge line is clear; 2. R24 through scenario app v2 is merged, R24.5 and R24.6 not started; **3. stage 2, booking P4: done** (#646, #647, #649, #654, #655, #658; the close memo is `dossiers/foundations/fair-financing/memos/R07-R17-stage2-close.md`); **4. stage H: H10 and the "state of the plan" brief merged December 9** (#661, #662, #663, #664); H11, the release, waits on Espen's review (`DEC-2026-11-25-19`); 5. the outcomes refresh, next; R24.5 and R24.6 after stage H unless Espen says otherwise; 6. stage I.
+**Where we are in the plan.** On the route back (`DEC-2026-12-05-26`): 1. the merge line is clear; 2. R24 through scenario app v2 is merged, R24.5 and R24.6 not started; **3. stage 2, booking P4: done** (#646, #647, #649, #654, #655, #658; the close memo is `dossiers/foundations/fair-financing/memos/R07-R17-stage2-close.md`); **4. stage H: H10 and the "state of the plan" brief merged December 9** (#661, #662, #663, #664); H11: Espen reviewed the site and brief (`DEC-2026-12-12-01`) and is willing to release them as a research preview once ready (`-02`); a full release waits; 5. the outcomes refresh, next; R24.5 and R24.6 after stage H unless Espen says otherwise; 6. stage I.
 
 **Stage 2 closed, December 8-9.** #655 (batch 3b, the care delays) merged December 8 at 17:19 UTC; #657 recorded Espen's December 8 decisions (`DEC-2026-12-08-01` to `-06`); #658 (batches 4-11 in one PR, `DEC-2026-12-09-03`) merged December 9 at 03:01 UTC. The scenario app was republished after each (version 11 now).
 
@@ -42,7 +42,8 @@ The outgoing lead `session_01UQzgBtFWsCBdhgKuVQ3JJH` hands over at about 570,000
 **Next, in order:**
 1. Scenario app round 3, phase 2, steps 5-7 (running in parallel, merged one at a time in the order their PRs are ready): step 5, who gains and who pays and the goals table; step 6, the balancer; step 7, thresholds through the household model, the child benefit's per-child figures and "ask for a full run". Then step 8 (IRS income-by-size data, last, `DEC-2026-12-11-17`).
 2. The outcomes follow-ups as work items: the program-stance row type in the account record's schema (WS-044, `DEC-2026-12-11-07`); the measurements WS-137, WS-138, WS-139, WS-142 (`DEC-2026-12-11-11`); the renter and rural lines printed by year; rows for the new targets in `charter/outcome-targets-proposed.md` (the #680 review's note).
-3. H11 (release) after Espen's review of the site and brief; then stage I.
+3. H11 as a research preview (`DEC-2026-12-12-02`): one preparation PR (site and brief checks in the project's checks, a "research preview" label and the never-official-scores line on every page, a GitHub Pages workflow, a reviewer pass); it goes live only on Espen's label. A full public release stays deferred (`DEC-2026-12-12-01`).
+4. Stage I (wave two: education and transportation to L3, `charter/PLAN.md` section 6) after scenario app round 3.
 
 **Active sessions (cap 4 at once through December 13, `DEC-2026-12-07-04`):** the reviewer `session_01UQzgBwQzDuU188TZdsQwkb`; worker `session_01UQzgBvyiwBgWpJypZce5w3` (H11 research preview, #698). Finished Project 2050 sessions are archived at Espen's request (December 9), except "Project 2050: queued bookings (Dec 1-2 decisions)", which Espen asked to leave; Espen also asked that non-Project-2050 sessions (including the Ramseyer ones) be left alone.
 
@@ -50,7 +51,7 @@ The outgoing lead `session_01UQzgBtFWsCBdhgKuVQ3JJH` hands over at about 570,000
 
 **Scheduled:** the lead's safety net `trig_0146UxcNKz12GPwu59H2BDoA`; the reviewer's task `trig_01TTAEFyfR2WfMdD1HntqSLN`. Disabled, not deleted: the former reviewers' `trig_01EwbhdmFRfjoX4pQM2X9K61`, `trig_01Trweia16EDtfWrZxPPvBXu`, `trig_01QT3Rya6NdogJtn8yh9xoER`, `trig_01Cv1SsBqBHM2GB14WkBxvCa`, `trig_01EVwmErxjdoEciDcUyogBNx`, `trig_01WgbahuYMpDyErBZ35M4NGo` and `trig_014AEiNW13ypTaRfYyVMFy5q`, and the former leads' `trig_01KYhCKjQpYCECKP6SyrfEXp`, `trig_017uaK8GbFArdSdJiPdvVeU6`, `trig_01KBipAneq1ZPMHEQpGwsToL` and `trig_01G7BKCG7o6VuSAkxKj5yTVi`.
 
-**Waiting on Espen:** review of the site and brief before H11.
+**Waiting on Espen:** this PR's label (`DEC-2026-12-12-01`). Nothing else.
 
 **Owed (each with its owner):**
 - Stale text the #658 review found (the next PR that touches each file): `dossiers/foundations/democratic-renewal/6-cost.md` lines 8, 38, 199-213 and 233 (pre-trim CAP-7/7S sizes); `dossiers/immigration/6-cost.md` lines 165, 173 and 197 (86.1/16.9); the close memo's line 145, which credits the 75-year transfer to #655 instead of #654.
