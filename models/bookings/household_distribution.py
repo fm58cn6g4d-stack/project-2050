@@ -28,6 +28,7 @@ Writes `dossiers/foundations/fair-financing/notes/household-distribution.md` wit
 import argparse
 import csv
 import gzip
+import json
 import sys
 from pathlib import Path
 
@@ -204,8 +205,17 @@ def wmean(pairs):
     return sum(a * b for a, b in pairs) / w if w else None
 
 
-def build():
+def build(extra=None):
+    """Everything the note reports. `extra` (scenario app round 3 step 7, a full run of a scenario; never for the note)
+    adds a scenario's keyed changes as rows of their own beside Q-G's: {row id: {side, parts, label, channel, fracs, path}},
+    `parts` the ten-year amounts by key as D3's rows have them ($T, FY2030-39), `path` the gain by year ($B), `fracs` the key
+    mix. Left out, nothing changes."""
     D, opts, drop, rows, R, hh, HF, P = setup()
+    for rid, r in (extra or {}).items():
+        if rid in rows:
+            raise SystemExit('household_distribution: an added scenario row %s is already a row' % rid)
+        rows[rid] = r
+        ROW_CHANNEL.setdefault(rid, r['channel'])
     B = hh.B
     H = B['households']
     grow = (P.per_household('gdp', 2034, 2029) + P.per_household('gdp', 2035, 2029)) / 2
@@ -281,8 +291,18 @@ def build():
     for y in YEARS:
         for g in FIFTHS:
             yearly[y][g] += add_y[y][g]
+    for rid, r in (extra or {}).items():       # a scenario's keyed changes, by year, as added_by_year spreads a row
+        sh = D.dist(r['fracs'])
+        for y in YEARS:
+            for g in FIFTHS:
+                yearly[y][g] += r['path'].get(y, 0.0) * 1e9 * sh[g] / (D.HH * 0.2)
     shocks = income_shocks()
-    return dict(lev=lev, ch=ch, pf=pf, sub=sub, rural_q=rural_q, yearly=yearly, series=series, add_y=add_y, shocks=shocks,
+    hh2040 = None
+    if extra:   # A2's input from a scenario (step 7): each household's FY2040 change in cash, as spread above
+        r40 = {rid: dict(r, parts=[(k, c * r.get('y2040', 0.0) * 10 / 1000) for k, c in r['fracs']])
+               for rid, r in extra.items() if ROW_CHANNEL[rid] in A2_CHANNELS and r.get('y2040')}
+        hh2040 = spread(D, r40, H, base)[0] if r40 else {h['hh']: 0.0 for h in H}
+    return dict(hh2040=hh2040, lev=lev, ch=ch, pf=pf, sub=sub, rural_q=rural_q, yearly=yearly, series=series, add_y=add_y, shocks=shocks,
                 pub={g: R['pub'][g] for g in FIFTHS}, delta={g: R['delta'][g] for g in FIFTHS}, grow=grow,
                 fb40=R['fallback'][2040], n_rows=len(rows), e2d=(amt, e2d_path))
 
@@ -367,6 +387,9 @@ B3_GOAL = 'no more than 10% by FY2035; met on the 3% line, R12 priced on the old
 # income. 2% until December 4, 2026; Espen moved it to 3% (DEC-2026-12-04-08: "move B3's line to 3%"). The 2% reading
 # stays in the tables beside it, as a measure, not the goal.
 B3_LINE = 0.03
+# The channels a full run carries into A2 (scenario app step 7, the lead's option (a)): what reaches a worker in cash,
+# pay, direct taxes and cash benefits; not prices, services in kind, health costs or capital income.
+A2_CHANNELS = ('earnings', 'taxes', 'cash')
 B3_GOAL_PCT = 10.0     # DEC-2026-12-01-06, kept at 10% by -16
 
 
@@ -378,6 +401,16 @@ def f2_text(d):
                                                        min(((g, yr) for yr in YEARS for g in FIFTHS[:4]), key=lambda t: y[t[1]][t[0]])[1],
                                                        money(min(y[yr][g] for yr in YEARS for g in FIFTHS[:4])))
     return 'not met: ' + '; '.join('%s in FY%d (%s)' % (g, yr, money(y[yr][g])) for yr, g in bad)
+
+
+def goals(d):
+    """B3 and F2 as the note and goals.csv read them: B3, the share of working-age households without children in Q1-Q4
+    losing more than B3's line of income (FY2030-39 average); F2, the thinnest yearly change of any fifth below the top,
+    FY2030-39 ($ a household; negative means a fifth falls behind)."""
+    y = d['yearly']
+    return {'b3': d['sub'][(B3_GROUP, 'Q1-Q4')]['lose3'],
+            'f2': min(y[yr][g] for yr in YEARS for g in FIFTHS[:4]),
+            'f2_where': min(((g, yr) for yr in YEARS for g in FIFTHS[:4]), key=lambda t: y[t[1]][t[0]])}
 
 
 def pct(v):
@@ -537,10 +570,51 @@ def markdown(d):
     return '\n'.join(L)
 
 
+# The keys of the current-law indirect taxes a full run may change (customs, the highway and alcohol excises): prices,
+# which A2 leaves out, as D3's own consumption-tax rows are (C1, C2, C3, CB1 in 'prices')
+INDIRECT_KEYS = {'consumption': 'prices', 'gasoline': 'prices', 'alcohol': 'prices'}
+
+
+def scenario_rows(extra):
+    """A full run's rows (JSON from full_run.py) as build() takes them. A row on a split base (the corporate rows in
+    SPLIT, or a tax line whose key mixes pay and capital) becomes one row per key part, each on that part's channel, as
+    the booked rows are classed (Codex on #697): the workers' 25% is earnings, the owners' 75% capital income, which
+    A2 leaves out."""
+    out = {}
+    for rid, r in extra.items():
+        fracs = [tuple(x) for x in r['fracs']]
+        path = {int(y): v for y, v in r['path'].items()}
+        base = r.get('base') or ''
+        split = base in SPLIT or (base.startswith('tax:') and len(fracs) > 1 and any(k in PART_CHANNEL for k, _ in fracs))
+        if base.startswith('tax:') and not split:   # a current-law tax line on one key: an indirect tax is a price (Codex on #697)
+            r = dict(r, channel=INDIRECT_KEYS.get(fracs[0][0], 'taxes') if len(fracs) == 1 else 'taxes')
+        if split:
+            for k, c in fracs:
+                out['%s|%s' % (rid, k)] = dict(r, parts=[(k, c * sum(path.values()) / 1000)], fracs=[(k, 1.0)],
+                                               path={y: v * c for y, v in path.items()}, y2040=r.get('y2040', 0.0) * c,
+                                               channel=PART_CHANNEL.get(k, 'taxes'))
+        else:
+            out[rid] = dict(r, parts=[tuple(x) for x in r['parts']], fracs=fracs, path=path,
+                            channel=r.get('channel') or ROW_CHANNEL.get(base, 'taxes' if r.get('rec') else 'cash'))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--write', action='store_true')
+    ap.add_argument('--hh-out', help='with --scenario-rows: write each household\'s FY2040 cash change here (JSON), for A2')
+    ap.add_argument('--scenario-rows', help="a scenario's keyed changes as rows (JSON; the scenario app's full_run.py): "
+                                            'print B3 and F2 with them added, as JSON, and write nothing')
     a = ap.parse_args()
+    if a.scenario_rows:
+        with open(a.scenario_rows) as f:
+            extra = json.load(f)
+        d = build(scenario_rows(extra))
+        if a.hh_out:
+            with open(a.hh_out, 'w') as f:
+                json.dump({str(k): v for k, v in (d['hh2040'] or {}).items()}, f)
+        print(json.dumps(goals(d)))
+        return
     md = markdown(build())
     if a.write:
         OUT.write_text(md)
