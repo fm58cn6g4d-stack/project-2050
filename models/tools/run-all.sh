@@ -210,6 +210,9 @@ echo "== 8c5b. household distribution (R05/R06: earnings, cash and resources by 
 @ goals after recovery-budget whole-federal booking-household-reconciliation booking-household-distribution ~1
 echo "== 8c5c. the goals in one table (the merge gate's headline list reads the committed copy; after the household notes' own checks, so it never reads a stale note)"
 python3 "$TOOLS"/goal_cost.py --goals-out "$BUILD/goals.csv" --budget "$BUILD/whole-federal-budget.csv" --recovery "$BUILD/recovery-budget.json"
+@ full-run after booking-household-distribution goals ~75
+echo "== 8c5d. the scenario app's full run (round 3 step 7): full_run.py end to end; no edits gives the booked goals"
+BUILD="$BUILD" python3 -W ignore::ResourceWarning "$TOOLS"/budget/scenario-app/test_full_run.py 2>&1 | tail -1
 
 @ booking-health-financing after ledger recovery-budget ~15 cache
 echo "== 8c. health financing booking check (package E, unified contribution: DEC-2026-11-15-05 to -29)"; BUILD="$BUILD" python3 -W ignore::ResourceWarning "$BOOKINGS"/test_fiscal_health_financing.py 2>&1 | tail -1
@@ -265,6 +268,9 @@ echo "== 8h3c. lever registry (scenario app round 3, step 1): levers.csv from th
 python3 -W ignore::ResourceWarning "$TOOLS"/budget/scenario-app/household_runs.py --check   # step 7: the household-model runs behind the per-unit figures
 P2050_LEDGER_DIR="$BUILD/accounts" python3 "$TOOLS"/budget/scenario-app/levers.py --out "$BUILD/levers.csv"
 P2050_LEDGER_DIR="$BUILD/accounts" python3 -W ignore::ResourceWarning "$TOOLS"/budget/scenario-app/test_levers.py 2>&1 | tail -1
+echo "== 8h3d. top-income thresholds (round 3, step 8): top-income.csv from IRS Statistics of Income is current, the check against the booked lines, then its tests"
+P2050_LEDGER_DIR="$BUILD/accounts" python3 "$TOOLS"/budget/scenario-app/top_income.py --check
+P2050_LEDGER_DIR="$BUILD/accounts" python3 -W ignore::ResourceWarning "$TOOLS"/budget/scenario-app/test_top_income.py 2>&1 | tail -1
 @ contract after transportation ledger fiscal-baseline fiscal-model funds recovery-budget whole-federal accounts scenario-app ~4
 echo "== 8h3a. model-ledger contract (R24.3a, accounts/CONTRACT.md): manifest pins, the app-to-run.py round trip, decade sums"
 P2050_BUILD="$BUILD" P2050_LEDGER_DIR="$BUILD/accounts" P2050_BUDGET_CSV="$BUILD/whole-federal-budget.csv" P2050_AUDIT_CSV="$BUILD/recovery-budget-audit.csv" python3 -W ignore::ResourceWarning "$TOOLS"/budget/accounts/test_contract.py 2>&1 | tail -1

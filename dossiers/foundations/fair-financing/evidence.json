@@ -2388,5 +2388,186 @@
   ],
   "checked": "2026-11-26",
   "locator": "Table, Scheduled Changes in Spending on Major Federal Health Insurance Programs and Tax Subsidies"
+ },
+ {
+  "id": "EV-FIN-096",
+  "statement": "In tax year 2023 individuals filed 160.6 million returns reporting $15.29 trillion of adjusted gross income; the 799.1 thousand returns with AGI of $1,000,000 or more reported $2.54 trillion of it, and the 30.4 thousand returns with AGI of $10,000,000 or more reported $0.91 trillion.",
+  "claim": "data",
+  "figures": [],
+  "rounded": [
+   {
+    "figure": "160.6 million",
+    "value": "160602107",
+    "scale": 1e-06,
+    "places": 1
+   },
+   {
+    "figure": "799.1 thousand",
+    "value": "799094",
+    "scale": 0.001,
+    "places": 1
+   },
+   {
+    "figure": "30.4 thousand",
+    "value": "30382",
+    "scale": 0.001,
+    "places": 1
+   },
+   {
+    "figure": "$15.29 trillion",
+    "value": "15286017359",
+    "scale": 1e-09,
+    "places": 2
+   },
+   {
+    "figure": "$2.54 trillion",
+    "value": "2543450590",
+    "scale": 1e-09,
+    "places": 2
+   },
+   {
+    "figure": "$0.91 trillion",
+    "value": "907900917",
+    "scale": 1e-09,
+    "places": 2
+   }
+  ],
+  "source": "SRC-6214",
+  "anchor": [
+   "Table 1.1. All Returns: Selected Income and Tax Items, by Size and Accumulated Size of Adjusted Gross Income, Tax Year 2023 (Filing Year 2024)",
+   "Size of adjusted gross income > All returns | All returns / Number of returns = 160602107",
+   "Size of adjusted gross income > All returns | All returns / Adjusted gross income less deficit / Amount = 15286017359",
+   "Accumulated from largest size of adjusted gross income > $1,000,000 or more | All returns / Number of returns = 799094",
+   "Accumulated from largest size of adjusted gross income > $1,000,000 or more | All returns / Adjusted gross income less deficit / Amount = 2543450590",
+   "Accumulated from largest size of adjusted gross income > $10,000,000 or more | All returns / Number of returns = 30382",
+   "Accumulated from largest size of adjusted gross income > $10,000,000 or more | All returns / Adjusted gross income less deficit / Amount = 907900917"
+  ],
+  "locator": "Table 1.1, all returns, columns 1 and 3 (money in thousands of dollars); size and accumulated size of AGI",
+  "grade": "A",
+  "fact_date": "2023",
+  "checked": "2026-12-11",
+  "recheck": "2027-12-31",
+  "context": "IRS Statistics of Income, Publication 1304 (March 2026): estimates from a stratified sample of individual returns, nearly all returns sampled at the top; administrative data, not a model. Tax year 2023 is the latest year published in full. The model of income above a line (top_income.py) holds its brackets to these totals exactly.",
+  "supports": [
+   "dossiers/foundations/fair-financing/notes/top-income-thresholds.md"
+  ]
+ },
+ {
+  "id": "EV-FIN-097",
+  "statement": "In tax year 2023 the 79.6 thousand returns with AGI of $5,000,000 or more reported $1.24 trillion of adjusted gross income.",
+  "claim": "data",
+  "figures": [],
+  "rounded": [
+   {
+    "figure": "79.6 thousand",
+    "value": "79644",
+    "scale": 0.001,
+    "places": 1
+   },
+   {
+    "figure": "$1.24 trillion",
+    "value": "1244235677",
+    "scale": 1e-09,
+    "places": 2
+   }
+  ],
+  "source": "SRC-6214",
+  "anchor": [
+   "Accumulated from largest size of adjusted gross income > $5,000,000 or more | All returns / Number of returns = 79644",
+   "Accumulated from largest size of adjusted gross income > $5,000,000 or more | All returns / Adjusted gross income less deficit / Amount = 1244235677"
+  ],
+  "locator": "Table 1.1, accumulated from the largest size of AGI, columns 1 and 3 (thousands of dollars)",
+  "grade": "A",
+  "fact_date": "2023",
+  "checked": "2026-12-11",
+  "recheck": "2027-12-31",
+  "context": "IRS Statistics of Income, Publication 1304 (March 2026): estimates from a stratified sample of individual returns, nearly all returns sampled at the top; administrative data, not a model. Tax year 2023 is the latest year published in full. C43's 45% bracket starts at $5 million.",
+  "supports": [
+   "dossiers/foundations/fair-financing/notes/top-income-thresholds.md"
+  ]
+ },
+ {
+  "id": "EV-FIN-098",
+  "statement": "Of the 30.4 thousand returns with AGI of $10,000,000 or more in tax year 2023, 24.1 thousand were joint returns (married filing jointly or surviving spouses), with $693.3 billion of AGI.",
+  "claim": "data",
+  "figures": [],
+  "rounded": [
+   {
+    "figure": "30.4 thousand",
+    "value": "30382",
+    "scale": 0.001,
+    "places": 1
+   },
+   {
+    "figure": "24.1 thousand",
+    "value": "24120",
+    "scale": 0.001,
+    "places": 1
+   },
+   {
+    "figure": "$693.3 billion",
+    "value": "693269282",
+    "scale": 1e-06,
+    "places": 1
+   }
+  ],
+  "source": "SRC-6215",
+  "anchor": [
+   "Table 1.2. All Returns: Adjusted Gross Income, Deductions, and Tax Items, by Size of Adjusted Gross Income and by Filing Status, Tax Year 2023 (Filing Year 2024)",
+   "$10,000,000 or more | All returns / Number of returns = 30382",
+   "$10,000,000 or more | Returns of married persons filing jointly and returns of surviving spouses / Number of returns = 24120",
+   "$10,000,000 or more | Returns of married persons filing jointly and returns of surviving spouses / Adjusted gross income less deficit = 693269282"
+  ],
+  "locator": "Table 1.2, all returns, by filing status (thousands of dollars)",
+  "grade": "A",
+  "fact_date": "2023",
+  "checked": "2026-12-11",
+  "recheck": "2027-12-31",
+  "context": "IRS Statistics of Income, Publication 1304 (March 2026): estimates from a stratified sample of individual returns, nearly all returns sampled at the top; administrative data, not a model. Tax year 2023 is the latest year published in full. The surtax's line differs by filing status ($100,000 single, $200,000 joint), so the model fits each status's brackets.",
+  "supports": [
+   "dossiers/foundations/fair-financing/notes/top-income-thresholds.md"
+  ]
+ },
+ {
+  "id": "EV-FIN-099",
+  "statement": "In tax year 2023 the returns with AGI of $10,000,000 or more reported $907.9 billion of AGI, of which $66.8 billion was qualified dividends and $358.4 billion taxable net capital gains on Schedule D.",
+  "claim": "data",
+  "figures": [],
+  "rounded": [
+   {
+    "figure": "$907.9 billion",
+    "value": "907900917",
+    "scale": 1e-06,
+    "places": 1
+   },
+   {
+    "figure": "$66.8 billion",
+    "value": "66845704",
+    "scale": 1e-06,
+    "places": 1
+   },
+   {
+    "figure": "$358.4 billion",
+    "value": "358365027",
+    "scale": 1e-06,
+    "places": 1
+   }
+  ],
+  "source": "SRC-6216",
+  "anchor": [
+   "Table 1.4. All Returns: Sources of Income, Adjustments, and Tax Items, by Size of Adjusted Gross Income, Tax Year 2023 (Filing Year 2024)",
+   "$10,000,000 or more | Adjusted gross income less deficit = 907900917",
+   "$10,000,000 or more | Qualified dividends [2] / Amount = 66845704",
+   "$10,000,000 or more | Sales of capital assets reported on Form 1040, Schedule D [3] / Taxable net gain / Amount = 358365027"
+  ],
+  "locator": "Table 1.4, all returns, by size of AGI (thousands of dollars)",
+  "grade": "A",
+  "fact_date": "2023",
+  "checked": "2026-12-11",
+  "recheck": "2027-12-31",
+  "context": "IRS Statistics of Income, Publication 1304 (March 2026): estimates from a stratified sample of individual returns, nearly all returns sampled at the top; administrative data, not a model. Tax year 2023 is the latest year published in full. Schedule D's net gain includes short-term gains, already taxed as ordinary income; the table does not split them out. HS3's base is the gains and dividends above its line.",
+  "supports": [
+   "dossiers/foundations/fair-financing/notes/top-income-thresholds.md"
+  ]
  }
 ]

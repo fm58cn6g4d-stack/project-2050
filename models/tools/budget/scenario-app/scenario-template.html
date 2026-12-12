@@ -282,8 +282,10 @@ textarea, input[type="text"] { box-sizing: border-box }
     <button class="btn ghost" id="copyBtn">Copy as structured text</button>
     <button class="btn ghost" id="jsonBtn">Copy as JSON</button>
     <button class="btn ghost" id="newBtn">Start a new scenario</button>
+    <button class="btn ghost" id="fullRunBtn" title="Saves the scenario and asks Claude to run it through the budget and household models">Ask for a full run</button>
     <span class="status" id="saveStatus"></span>
   </div>
+  <div id="fullRunBox" style="min-width:0"></div>
   <div id="newConfirm" class="row" hidden><span class="status">Clear every edit and what-if from the working scenario?</span>
     <button class="btn danger" id="newYes">Clear</button><button class="btn ghost" id="newNo">Keep</button></div>
   <pre class="export" id="exportBox" hidden></pre>
@@ -927,10 +929,44 @@ var Core = (function () {
   //     Other parameters that split a row between them (shares adding to 1) add; parameters that each move all of it multiply;
   //   stretch: the years from the line's first booked year phase in linearly over the new number of years;
   //   shift: the whole path moves a year earlier or later (the last year held past FY2056).
-  // A parameter whose response the page cannot compute (runs, none, or a per_unit with no per-unit figure yet) shows its badge
+  //   runs (round 3 step 7, a threshold): the household model was run at a few points and stored (household-runs.csv); a value
+  //     is priced at the nearest stored point, whose share of the rule's total moves the rows, and such parameters add.
+  // A parameter whose response the page cannot compute (none, runs with no stored run, or a per_unit with no per-unit figure yet) shows its badge
   // and changes nothing. With every parameter at the plan's value a lever changes nothing (the registry's own check).
   var SURTAX_NETTING = "SETTLEMENT-S04-SURTAX-NETTING";
-  function leverLive(p) { return p.response === "shift" || p.response === "stretch" || p.response === "scale_booked" || (p.response === "per_unit" && p.per_unit != null); }
+  function leverLive(p) { return p.response === "shift" || p.response === "stretch" || p.response === "scale_booked" || (p.response === "per_unit" && p.per_unit != null) || (p.response === "runs" && !!(p.runs && p.runs.length)) || (p.response === "threshold" && !!p.curve); }
+  // Step 8: a threshold (a tax's line) scales its rows by the income above the new line over the income above the booked
+  // line, year by year (top_income.py on IRS data; p.curve: the grid of lines t and each line's share s by page year),
+  // interpolated linearly in the logarithm of the line, as levers.threshold_share does
+  function thresholdAt(p, v) {
+    var c = p.curve, t = c.t, x = Math.min(Math.max(v, t[0]), t[t.length - 1]), i = 0;
+    while (i < t.length - 2 && t[i + 1] < x) i++;
+    return { i: i, w: (Math.log(x) - Math.log(t[i])) / (Math.log(t[i + 1]) - Math.log(t[i])) };
+  }
+  function thresholdShare(p, v) {
+    var a = thresholdAt(p, v), lo = p.curve.s[a.i], hi = p.curve.s[a.i + 1];
+    return lo.map(function (x, j) { return x + (hi[j] - x) * a.w; });
+  }
+  // People's response to a threshold change, FY2040 (a labeled range, never in the totals): the returns between the two
+  // lines respond (their top rate moves by the line's points), those above both do not. The page counts the change at
+  // the booking's own yield k on all of it; at the plan's combined rates the band keeps the share ret[e] instead, so the
+  // FY2040 deficit change would be the counted one plus points x band x (ret[e] - k) when the line rises (the band's lost
+  // tax is ret[e] of the static figure, not k), and minus that when it falls (the band's new tax likewise). $M.
+  // `pts`: the line's rate in points as the card has it (the surtax's own points parameter; the booked rate otherwise). At
+  // another rate the response's shares are redone on the stack note's rule; at zero there is no tax, so no response.
+  function thresholdResponse(p, v, pts) {
+    if (!p.curve || Math.abs(v - p.plan) < 1e-9) return null;
+    var c = p.curve, r = pts == null ? c.points : pts; if (!(r > 1e-9)) return null;
+    var a = thresholdAt(p, v), band = 1000 * (c.band40[a.i] + (c.band40[a.i + 1] - c.band40[a.i]) * a.w), up = v > p.plan ? 1 : -1;   // $M, as the page's paths
+    var ret = Math.abs(r - c.points) < 1e-9 ? c.ret : c.e.map(function (e) { var t1 = c.t0 + r / 100; return (t1 * Math.pow((1 - t1) / (1 - c.t0), e) - c.t0) / (t1 - c.t0); });
+    return { band: band, k: c.k, ret: ret, adj: ret.map(function (x) { return up * r / 100 * band * (x - c.k); }) };
+  }
+  // a threshold's nearest stored run: {point, share}; ties go to the point nearer the plan's value (levers.py nearest_run)
+  function leverRun(p, v) {
+    var best = null;
+    (p.runs || []).forEach(function (r) { var k = [Math.abs(r[0] - v), Math.abs(r[0] - p.plan)]; if (!best || k[0] < best.k[0] - 1e-9 || (Math.abs(k[0] - best.k[0]) <= 1e-9 && k[1] < best.k[1])) best = { k: k, point: r[0], share: r[1] }; });
+    return best ? { point: best.point, share: best.share } : null;
+  }
   function leverVal(p, values) { var v = values ? values[p.id] : undefined; return v === undefined || v === null || v === "" || isNaN(+v) ? p.plan : +v; }
   // a booked row as the page holds it: outlays by account (the plan line's parts), or one receipts path
   function leverRows(rid, side) {
@@ -943,23 +979,32 @@ var Core = (function () {
   }
   function leverFactor(p, v, tl) {
     if (!tl && p.pu_share != null) return (v - p.plan) * p.pu_share;   // a measured per-unit figure: a share of the row per unit
+    if (!tl && p.response === "runs") { var nr = leverRun(p, v); return nr ? nr.share : 0; }   // a threshold: the nearest stored run
     if (tl) return (v - p.plan) / p.plan * (tl.offset && D.funds ? 1 - D.funds.offset : 1);
     var z = p.law == null ? 0 : p.law, den = p.plan - z;
     return Math.abs(den) < 1e-12 ? 0 : (v - z) / den - 1;
   }
   function leverPath(path, ps, vals, tl, pts, first) {
-    var out = path.slice(), all = ps.filter(function (s) { return s.p.response === "per_unit" || s.p.response === "scale_booked"; }), tot = 0;
-    var meas = tl ? [] : all.filter(function (s) { return s.p.pu_share != null; }), sc = all.filter(function (s) { return meas.indexOf(s) < 0; });
+    var out = path.slice(), all = ps.filter(function (s) { return s.p.response === "per_unit" || s.p.response === "scale_booked" || s.p.response === "runs"; }), tot = 0;
+    var meas = tl ? [] : all.filter(function (s) { return s.p.pu_share != null || s.p.response === "runs"; }), sc = all.filter(function (s) { return meas.indexOf(s) < 0; });
     sc.forEach(function (s) { tot += s.share; });
     if (all.length) {
-      var add = tot <= 1 + 1e-9, m = path.map(function () { return 1; });
-      meas.forEach(function (s) { var f = leverFactor(s.p, vals(s.p), null); for (var i = 0; i < m.length; i++) m[i] += s.share * f; });
+      // measured parameters (an amount's per-unit share, a threshold's stored run) add among themselves, each measured on the
+      // whole provision; the result then multiplies with the other scale parameters (a rate scales the threshold-adjusted
+      // cost: INC-1U at a 0% rate costs nothing whatever its pay floor; Codex on #697)
+      var add = tot <= 1 + 1e-9, m = path.map(function () { return 1; }), mm = path.map(function () { return 1; });
+      meas.forEach(function (s) { var f = leverFactor(s.p, vals(s.p), null); for (var i = 0; i < mm.length; i++) mm[i] += s.share * f; });
       sc.forEach(function (s) {
         var v = vals(s.p), f = leverFactor(s.p, v, tl);
         for (var i = 0; i < m.length; i++) { var fi = pts ? (pts[i] > 0 ? (v - s.p.plan) / pts[i] : 0) : f; m[i] = add ? m[i] + s.share * fi : m[i] * (1 + s.share * fi); }
       });
-      out = out.map(function (v, i) { return v * m[i]; });
+      out = out.map(function (v, i) { return v * m[i] * mm[i]; });
     }
+    ps.forEach(function (s) {
+      if (s.p.response !== "threshold" || !s.p.curve) return;
+      var f = thresholdShare(s.p, vals(s.p));
+      out = out.map(function (v, i) { return v * (1 + s.share * (f[i] - 1)); });
+    });
     ps.forEach(function (s) {
       if (s.p.response !== "stretch") return;
       var n0 = Math.round(s.p.plan), n1 = Math.round(vals(s.p)), f0 = first, i;   // the row's own first year: every part of a line phases in together
@@ -1048,7 +1093,9 @@ var Core = (function () {
     var bits = [];
     lv.params.forEach(function (p) {
       var v = rule.values ? rule.values[p.id] : undefined; if (v === undefined || !leverLive(p)) return;
-      bits.push(p.plain + ": " + leverFmt(v, p.unit) + " (the plan's " + leverFmt(p.plan, p.unit) + ")");
+      var nr = p.response === "runs" ? leverRun(p, v) : null;
+      bits.push(p.plain + ": " + leverFmt(v, p.unit) + " (the plan's " + leverFmt(p.plan, p.unit) + ")" +
+                (nr ? (nr.point !== +v ? ", priced at the nearest stored household-model run, " + leverFmt(nr.point, p.unit) : ", a stored household-model run") + (p.run_date ? " of " + p.run_date : "") : ""));
     });
     return bits.join("; ") || "at the plan's numbers";
   }
@@ -1073,6 +1120,12 @@ var Core = (function () {
         out.push("Conflict: the lever “" + lr.label + "” and the " + EDIT_NAME[r.kind] + " edit " + r.kind + ":" + r.id + " both change " + keys[r.kind + ":" + r.id] + ": counted twice; keep one of them");
       });
     });
+    // two parameters of one lever that price the same line from different models (the surtax's household and IRS lines)
+    ls.forEach(function (lr) {
+      var sl = LEV[lr.id] && LEV[lr.id].same_line, v = (lr.rule && lr.rule.values) || {};
+      if (sl && v[sl[0]] !== undefined && v[sl[1]] !== undefined)
+        out.push("Conflict: the lever “" + lr.label + "” sets both " + sl.join(" and ") + ", two prices of the same line from different models: counted twice; keep one of them");
+    });
     for (var i = 0; i < ls.length; i++) for (var j = i + 1; j < ls.length; j++) {
       var a = ls[i].rows.map(function (x) { return x[0]; }), shared = ls[j].rows.map(function (x) { return x[0]; }).filter(function (x, q, arr) { return a.indexOf(x) >= 0 && arr.indexOf(x) === q; });
       if (shared.length) out.push("Conflict: the levers “" + ls[i].label + "” and “" + ls[j].label + "” both change " + shared.join(", ") + ": counted twice; keep one lever per line");
@@ -1088,7 +1141,7 @@ var Core = (function () {
     var mine = (r.rows || []).map(function (x) { return x[0]; });
     (sc.whatifs || []).forEach(function (c) { caseLines(c).forEach(function (l) { if (mine.indexOf(l) >= 0) out.push(rid + " and the what-if " + c + " both change " + l + ": counted twice"); }); });
   }
-  return { lever: function (k) { return LEV[k]; }, levers: function () { return LV.levers; }, makeLever: makeLever, leverLive: leverLive, leverVal: leverVal, leverRows: leverRows, leverLines: leverLines, leverFor: leverFor, leverText: leverText, leverConflicts: leverConflicts, leverFmt: leverFmt, leverLineName: leverLineName,
+  return { lever: function (k) { return LEV[k]; }, levers: function () { return LV.levers; }, makeLever: makeLever, leverLive: leverLive, leverRun: leverRun, thresholdShare: thresholdShare, thresholdResponse: thresholdResponse, leverVal: leverVal, leverRows: leverRows, leverLines: leverLines, leverFor: leverFor, leverText: leverText, leverConflicts: leverConflicts, leverFmt: leverFmt, leverLineName: leverLineName,
            init: init, groupBA: groupBA, feedback: feedback, feedbackRange: feedbackRange, response: response, peopleRange: peopleRange, byCategory: byCategory, CATS: CATS, fundResponse: fundResponse, FUND_NAME: FUND_NAME, socialSecurity: socialSecurity, ssDelta: ssDelta, caseLines: caseLines, taxTarget: taxTarget, taxLaw: taxLaw, ptxBase: ptxBase, isTax: isTax, KIND: KIND,
            tax: function (k) { return TAXL[k]; }, ptx: function (k) { return PTX[k]; }, taxYears: function () { return TY; }, gdpM: gdpM, exportJSON: exportJSON, caseOn: caseOn, locked: locked, defaultMode: defaultMode, recordRev: recordRev, pkgParts: pkgParts, pkgTrim: pkgTrim, reform: reform, recomputed: recomputed, recomputeKey: recomputeKey, flags: flags, acctBase: acctBase, acctLaw: acctLaw, groupBase: groupBase, planBase: planBase, target: target,
            makeRecord: makeRecord, accountDelta: accountDelta, groupDelta: groupDelta, planDelta: planDelta,
@@ -1324,7 +1377,46 @@ var Core = (function () {
       { id: "f2", short: "F2: thinnest gain below the top", label: "F2: the thinnest gain of any fifth below the top, any year from FY2030", booked: G.f2.value, value: G.f2.value, unit: G.f2.unit, badge: "full-run", state: changed ? "full-run" : "booked", passes: G.f2.passes === "yes", source: G.f2.source }
     ];
   }
-  Core.fifths = fifths; Core.goals = goals; Core.fifthPieces = pieces;
+  Core.fifths = fifths; Core.goals = goals; Core.fifthPieces = pieces; Core.fifthKey = keyOf;   // fifthKey: step 7's full run
+})();
+// ---- round 3, step 7: "Ask for a full run" (design part 2, screen E; DEC-2026-12-11-16). The page saves the scenario with
+// full_run.status "requested" in its store; the lead's scheduled check runs full_run.py (run.py --reform and the household
+// and take-home models' B3, F2 and A2) and writes the result into the same field. Display only: a full run's figures are shown beside the
+// page's own, never added to them.
+(function () {
+  // a short fingerprint of what a run would see (the page's recompute key): a stored result is for these edits only if it matches
+  function fullRunKey(sc) {
+    // the rows a run would see, and each lever's own numbers: two thresholds the page prices at one stored run give the same
+    // rows but run differently (Codex on #697)
+    var vals = (sc.records || []).filter(function (r) { return r.kind === "lever"; }).map(function (r) { return [r.id, (r.rule && r.rule.values) || {}]; });
+    var s = Core.recomputeKey(sc) + JSON.stringify(vals), h = 2166136261;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    return ("00000000" + h.toString(16)).slice(-8) + "-" + s.length;
+  }
+  function fullRunRequest(sc, now) { return { status: "requested", requested_at: now, key: fullRunKey(sc) }; }
+  // what the page shows for a stored full_run: {state: none|requested|done|failed, current, rows: [[label, page, run, booked]], notes}
+  function fullRunView(fr, sc) {
+    if (!fr || !fr.status) return { state: "none" };
+    var cur = !!fr.key && fr.key === fullRunKey(sc), out = { state: fr.status, current: cur, requested_at: fr.requested_at || null, run_date: fr.run_date || null, notes: [] };
+    if (fr.status !== "done") { if (fr.error) out.notes.push(fr.error); return out; }
+    var T = Core.totals(sc.records || [], sc.whatifs || [], sc.pkg), b = fr.budget || {}, h = fr.household || {};
+    out.rows = [
+      ["Debt, FY2056 (% of GDP)", Core.pct(T, "debt_public", 2056), b.debt_2056, null],
+      ["Debt, FY2040 (% of GDP)", Core.pct(T, "debt_public", 2040), b.debt_2040, null],
+      ["B3: households losing over 3% (%)", null, h.b3, h.b3_booked],
+      ["F2: thinnest gain below the top ($)", null, h.f2, h.f2_booked],
+      ["A2: Q1-Q4 workers ahead (%, an estimate)", null, fr.a2 == null ? null : fr.a2, h.a2_booked == null ? null : h.a2_booked]
+    ];
+    out.models = [b.model ? b.model + " v" + b.model_version : null, h.model ? h.model + " v" + h.model_version : null].filter(Boolean);
+    if (h.f2_where) out.notes.push("F2's thinnest: " + h.f2_where + ".");
+    if ((h.not_in_household_run || []).length) out.notes.push("Not in the household run (no household key): " + h.not_in_household_run.join("; ") + ".");
+    if (fr.a2_note) out.notes.push(fr.a2_note);
+    if ((b.not_recomputed || []).length) out.notes.push("Not in the budget run: " + b.not_recomputed.join(", ") + ".");
+    if (fr.inputs_match === false) out.notes.push("The scenario was saved on other inputs; the run used its stored changes.");
+    (fr.exact || []).forEach(function (n) { out.notes.push("Threshold " + n + "."); });
+    return out;
+  }
+  Core.fullRunKey = fullRunKey; Core.fullRunRequest = fullRunRequest; Core.fullRunView = fullRunView;
 })();
 if (typeof module !== "undefined") module.exports = Core;
 /*CORE-END*/
@@ -2079,6 +2171,7 @@ if (typeof module !== "undefined") module.exports = Core;
       d.appendChild(vals);
       if (!live) d.appendChild(el("p", { class: "note" }, "Not modeled yet: " + (p.basis || "no model in the project answers it yet") + ". It shows here and changes nothing."));
       else if (p.basis) { var dt = el("details"); dt.appendChild(el("summary", null, "How it is priced")); dt.appendChild(el("p", { class: "note" }, p.basis)); d.appendChild(dt); }
+      if (live && p.response === "runs") { inputs[p.id].run = el("p", { class: "note", role: "status" }); d.appendChild(inputs[p.id].run); }
       card.appendChild(d);
     });
     // the lines it moves, with what the numbers above do to each in FY2040
@@ -2099,8 +2192,14 @@ if (typeof module !== "undefined") module.exports = Core;
     var tw = el("div", { class: "tablewrap" }); tw.appendChild(tbl); card.appendChild(tw);
     card.appendChild(el("p", { class: "note" }, "A plan line is the booked change from current law, so its outlays and receipts are the plan's own, not the whole program."));
     var line = el("p", { class: "costline" }); card.appendChild(line);
+    var resp = el("p", { class: "note" }); card.appendChild(resp);   // step 8: people's response to a threshold change
     function preview() {
       var v = values(), pr = Core.makeLever(id, v), t = Core.recordTotal(pr), rv = Core.recordRev(pr), own = Object.keys(pr.rule.values).length;
+      lv.params.forEach(function (p) {   // a threshold: the stored run it is priced at (step 7)
+        var nt = inputs[p.id] && inputs[p.id].run, nr = nt ? Core.leverRun(p, v[p.id]) : null; if (!nr) return;
+        nt.textContent = "Full run, stored: the household model was run at " + p.runs.map(function (r) { return "$" + (+r[0]).toLocaleString("en-US"); }).join(", ") + (p.run_date ? " (run " + p.run_date + ")" : "") +
+          ". Priced at the nearest stored point, " + Core.leverFmt(nr.point, p.unit) + (nr.point !== v[p.id] ? " (not " + Core.leverFmt(v[p.id], p.unit) + ")" : "") + ": the lines it moves change by " + (nr.share > 0 ? "+" : "") + (100 * nr.share).toFixed(1) + "% of their booked amounts. For the exact value, ask for a full run.";
+      });
       Object.keys(cells).forEach(function (rid) {
         var o = 0, r2 = 0;
         pr.parts.forEach(function (pt) { if (pt.line === rid) o += pt.d[i40]; });
@@ -2112,6 +2211,15 @@ if (typeof module !== "undefined") module.exports = Core;
       line.className = "costline" + (!own ? "" : cost > 0.05 ? " bad" : cost < -0.05 ? " ok" : "");
       line.textContent = own ? "At these numbers, on its own: FY2056 debt " + sgn(cost) + " points against the booked plan (the deficit in FY2040 " + moneyD(at(t, 2040) - at(rv, 2040)) + "). Press the button to add it to your scenario."
         : "At the plan's numbers: no change. This is the booked plan.";
+      resp.textContent = "";
+      lv.params.forEach(function (p) {
+        var q = Core.thresholdResponse(p, v[p.id], v.points); if (!q) return;   // the surtax's card passes its points
+        var d40 = at(t, 2040) - at(rv, 2040), f = function (k) { return moneyD(d40 + q.adj[k]); };
+        resp.textContent = "People's response (a range, never in the totals): the returns between the two lines (" + money(q.band) + " of income above the lower line in FY2040) " +
+          (v[p.id] > p.plan ? "face a lower top rate and report more income" : "face a higher top rate and report less") + ". The page counts the change at the booked line's own yield, " +
+          Math.round(100 * q.k) + "% of the static figure. Measured instead at the plan's combined rates, with people's response at an elasticity of 0.40 to 0.12 (the stack note's range), their part of the tax is worth " +
+          Math.round(100 * q.ret[2]) + "-" + Math.round(100 * q.ret[0]) + "% of the static figure, so the FY2040 deficit change would be " + f(2) + " to " + f(0) + " (" + f(1) + " at the working 0.25).";
+      });
     }
     var fds = rec && rec.fund;
     if (fds) card.appendChild(el("p", { class: "note" }, "Paid by the " + rec.fund + ". Its rate is held, as Espen decided (DEC-2026-12-06-03, -04), so the whole change reaches the general fund."));
@@ -2413,13 +2521,15 @@ if (typeof module !== "undefined") module.exports = Core;
   function summary(sc) { var T = Core.totals(sc.records, sc.whatifs, sc.pkg); return { debt_2056: +f2(Core.pct(T, "debt_public", 2056)), deficit_2040: +f2(Core.pct(T, "deficit", 2040)) }; }
   function localList() { try { return JSON.parse(localStorage.getItem("p2050-scenarios") || "[]"); } catch (e) { return []; } }
   function localPut(list) { try { localStorage.setItem("p2050-scenarios", JSON.stringify(list)); return true; } catch (e) { return false; } }
-  function setSaved(list) { saved = list.sort(function (a, b) { return (b.updated || "").localeCompare(a.updated || ""); }); compare = compare.filter(function (id) { return saved.some(function (s) { return s.id === id; }); }); renderSaved(); renderCompare(); }
+  function setSaved(list) { saved = list.sort(function (a, b) { return (b.updated || "").localeCompare(a.updated || ""); }); compare = compare.filter(function (id) { return saved.some(function (s) { return s.id === id; }); }); renderSaved(); renderCompare(); renderFullRun(); }
   $("saveBtn").addEventListener("click", function () {
     var name = S.name.trim() || "Untitled scenario", now = new Date().toISOString();
     var id = S.savedId || (slug(name) + "-" + now.slice(0, 19).replace(/[^0-9]/g, ""));
     var snap = JSON.parse(JSON.stringify({ r: S.records, w: S.whatifs, p: S.pkg }));   // a saved scenario never shares arrays with the working one
     var doc = { name: name, description: S.desc, records: snap.r, whatifs: snap.w, pkg: snap.p, app_version: M.app_version, ledger_version: M.ledger_version,
                 inputs_sha256: M.inputs_sha256, updated: now, summary: summary(S), recomputed: S.recomputed, export_text: exportText({ name: name, desc: S.desc, records: S.records, whatifs: S.whatifs, pkg: S.pkg, recomputed: S.recomputed }) };
+    var prevRun = savedRun(); if (prevRun) doc.full_run = prevRun;   // step 7: a stored full run stays with its scenario (shown as for earlier edits if they changed)
+    if (fullRunAsk) { doc.full_run = Core.fullRunRequest({ records: S.records, whatifs: S.whatifs, pkg: S.pkg }, now); fullRunAsk = false; }
     $("saveStatus").textContent = "Saving…";
     if (store) {
       store.collection("scenarios").doc(id).set(doc).then(function () { S.savedId = id; saveDraft(); $("saveStatus").textContent = "Saved in the app as “" + name + "”."; },
@@ -2430,6 +2540,29 @@ if (typeof module !== "undefined") module.exports = Core;
       else $("saveStatus").textContent = "Not saved: this browser blocks storage. Copy the scenario as text instead.";
     }
   });
+  // ---- step 7: "Ask for a full run": save with the request flag; the stored result shows here when Claude writes it back
+  var fullRunAsk = false;
+  function savedRun() { var s = S.savedId && saved.filter(function (x) { return x.id === S.savedId; })[0]; return s && s.full_run ? s.full_run : null; }
+  $("fullRunBtn").addEventListener("click", function () {
+    if (storeKind !== "db") { $("saveStatus").textContent = "A full run needs the app's store, where Claude can read the request: open the app in Claude. You can still copy the scenario as a run.py reform."; return; }
+    fullRunAsk = true; $("saveBtn").click();
+  });
+  function renderFullRun() {
+    var box = $("fullRunBox"); box.textContent = "";
+    var v = Core.fullRunView(savedRun(), { records: S.records, whatifs: S.whatifs, pkg: S.pkg });
+    if (v.state === "none") return;
+    if (v.state === "requested") { box.appendChild(el("p", { class: "note" }, "Full run asked for " + (v.requested_at || "").slice(0, 16).replace("T", " ") + " UTC. Claude's scheduled check runs the budget and household models on it and writes the result here, usually within a few hours." + (v.current ? "" : " The edits changed since you asked; ask again to run these."))); return; }
+    if (v.state === "failed") { box.appendChild(el("p", { class: "note" }, "The full run of " + (v.run_date || "?") + " failed: " + v.notes.join(" ") + " Ask again, or ask Claude.")); return; }
+    box.appendChild(el("h3", null, "Full run of " + v.run_date + (v.models.length ? " (" + v.models.join(", ") + ")" : "")));
+    if (!v.current) box.appendChild(el("p", { class: "note" }, "This run is for an earlier version of this scenario's edits: ask again for a run of these."));
+    var tb = el("table"), hr = el("tr");
+    ["Goal", "This page", "Full run", "Booked plan"].forEach(function (h, k) { hr.appendChild(el("th", { class: k ? "n" : "" }, h)); }); tb.appendChild(hr);
+    var fmt = function (x, i) { return x == null ? "—" : i === 3 ? "$" + Math.round(x).toLocaleString("en-US") : f1(x); };
+    v.rows.forEach(function (r, i) { var tr = el("tr"); tr.appendChild(el("td", null, r[0])); [r[1], r[2], r[3]].forEach(function (x) { tr.appendChild(el("td", { class: "n" }, fmt(x, i))); }); tb.appendChild(tr); });
+    var w = el("div", { class: "tablewrap" }); w.appendChild(tb); box.appendChild(w);
+    if (v.notes.length) { var ul = el("ul", { class: "note" }); v.notes.forEach(function (n) { ul.appendChild(el("li", null, n)); }); box.appendChild(ul); }
+    box.appendChild(el("p", { class: "note" }, "The models' figures, beside the page's own; they are never added to this page's totals."));
+  }
   function load(sc) {
     var c = JSON.parse(JSON.stringify({ r: sc.records || [], w: sc.whatifs || [], p: sc.pkg || PKG0 })), msg = "Loaded “" + (sc.name || "") + "”.";
     // Fable review small fix 8: a scenario made on other inputs is flagged on opening and its edits remade from their rules
@@ -2455,7 +2588,7 @@ if (typeof module !== "undefined") module.exports = Core;
       var cb = el("input", { type: "checkbox", id: "cmp-" + sc.id, "aria-label": "Compare " + sc.name }); cb.checked = compare.indexOf(sc.id) >= 0;
       cb.addEventListener("change", function () { if (cb.checked) { if (compare.length >= 4) { cb.checked = false; return; } compare.push(sc.id); } else compare = compare.filter(function (x) { return x !== sc.id; }); renderCompare(); });
       d.appendChild(cb);
-      var nm = el("span", { class: "nm" }); nm.appendChild(el("b", null, sc.name || "Untitled")); nm.appendChild(el("span", { class: "chg" }, (sc.summary ? "Debt FY2056 " + f1(sc.summary.debt_2056) + "% · " : "") + (sc.recomputed ? "recomputed (" + sc.recomputed.model_id + " v" + sc.recomputed.model_version + ") · " : "") + (sc.updated || "").slice(0, 10) + (sc.ledger_version !== M.ledger_version ? " · made on ledger " + sc.ledger_version : ""))); d.appendChild(nm);
+      var nm = el("span", { class: "nm" }); nm.appendChild(el("b", null, sc.name || "Untitled")); nm.appendChild(el("span", { class: "chg" }, (sc.summary ? "Debt FY2056 " + f1(sc.summary.debt_2056) + "% · " : "") + (sc.recomputed ? "recomputed (" + sc.recomputed.model_id + " v" + sc.recomputed.model_version + ") · " : "") + (sc.full_run ? (sc.full_run.status === "done" ? "full run " + sc.full_run.run_date : "full run " + sc.full_run.status) + " · " : "") + (sc.updated || "").slice(0, 10) + (sc.ledger_version !== M.ledger_version ? " · made on ledger " + sc.ledger_version : ""))); d.appendChild(nm);
       var ld = el("button", { class: "btn ghost", type: "button" }, "Open"); ld.addEventListener("click", function () { load(sc); }); d.appendChild(ld);
       var del = el("button", { class: "btn danger", type: "button" }, "Delete"); d.appendChild(del);
       del.addEventListener("click", function () {
@@ -2515,7 +2648,7 @@ if (typeof module !== "undefined") module.exports = Core;
     saveDraft();
     $("scenNameShow").textContent = S.name;
     $("scenTag").textContent = S.records.length || S.whatifs.length || S.pkg.on ? (S.pkg.on ? "Package (draft) · " : "") + S.records.length + " edit" + (S.records.length === 1 ? "" : "s") + (S.whatifs.length ? " · " + S.whatifs.length + " what-if" + (S.whatifs.length > 1 ? "s" : "") : "") : "Booked plan, no changes";
-    renderTotals(); renderBalancer(); renderPkg(); renderWhatifs(); renderList(); renderDetail(); renderChanges(); renderCompare(); renderRecomputed();
+    renderTotals(); renderBalancer(); renderPkg(); renderWhatifs(); renderList(); renderDetail(); renderChanges(); renderCompare(); renderRecomputed(); renderFullRun();
   }
   var CY = Object.keys(M.coverage || {}).sort();
   $("foot").textContent = "App v" + M.app_version + " · account ledger v" + M.ledger_version + " · inputs " + M.inputs_sha256 + " · " + D.accounts.length + " accounts, " + D.groups.length + " program groups, " + D.plan_lines.length + " plan lines." +
