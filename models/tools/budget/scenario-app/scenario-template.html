@@ -1386,7 +1386,10 @@ var Core = (function () {
 (function () {
   // a short fingerprint of what a run would see (the page's recompute key): a stored result is for these edits only if it matches
   function fullRunKey(sc) {
-    var s = Core.recomputeKey(sc), h = 2166136261;
+    // the rows a run would see, and each lever's own numbers: two thresholds the page prices at one stored run give the same
+    // rows but run differently (Codex on #697)
+    var vals = (sc.records || []).filter(function (r) { return r.kind === "lever"; }).map(function (r) { return [r.id, (r.rule && r.rule.values) || {}]; });
+    var s = Core.recomputeKey(sc) + JSON.stringify(vals), h = 2166136261;
     for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
     return ("00000000" + h.toString(16)).slice(-8) + "-" + s.length;
   }

@@ -970,6 +970,8 @@ console.log(JSON.stringify({rq:rq, v:v, stale:Core.fullRunView(done,sc2).current
         self.assertRegex(o["rq"]["key"], r"^[0-9a-f]{8}-\d+$")
         self.assertEqual((o["v"]["state"], o["v"]["current"], o["stale"], o["none"]), ("done", True, False, "none"))
         self.assertEqual((o["req"]["state"], o["req"]["current"]), ("requested", True))
+        o2 = node("var a=Core.fullRunKey({records:[Core.makeLever('SURTAX',{line_single:190000})],whatifs:[]}), b=Core.fullRunKey({records:[Core.makeLever('SURTAX',{line_single:200000})],whatifs:[]}); console.log(JSON.stringify(a!==b));")
+        self.assertTrue(o2)   # one stored run, two values: different requests (Codex on #697)
         rows = {r[0]: r for r in o["v"]["rows"]}
         self.assertEqual(rows["B3: households losing over 3% (%)"][2:], [6.4, 7.0])
         self.assertEqual(rows["Debt, FY2056 (% of GDP)"][2], 98.0)
