@@ -1,0 +1,90 @@
+# Publish the public site (public/site/) to GitHub Pages as a research preview (stage H step H11; DEC-2026-11-25-20,
+# DEC-2026-12-12-02). Called by main-checks.yml once the full checks pass on main, so only a main commit whose pages
+# match their builder is published; it can also be started by hand (Actions, "Publish the site", Run workflow).
+# It publishes the site files only: the review screenshots (review-*.png) and review-sha256.txt stay in the
+# repository. The repository's Pages source must be "GitHub Actions" (Settings > Pages > Build and deployment >
+# Source); until it is, the job says so and publishes nothing, without failing. Address:
+# https://fm58cn6g4d-stack.github.io/project-2050/ (every link on the site is relative, so the subpath works).
+name: Publish the site
+on:
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    name: site-build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      publish: ${{ steps.when.outputs.publish }}
+    steps:
+      - id: when
+        name: Publish only main's newest commit, and only once Pages is set to GitHub Actions
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+          REF: ${{ github.ref }}
+        run: |
+          main=$(gh api "repos/$REPO/branches/main" --jq .commit.sha)
+          if [ "$REF" != refs/heads/main ]; then
+            echo "::error::The site is published from main only (this run is on $REF)."; exit 1
+          fi
+          if [ "$SHA" != "$main" ]; then
+            echo "::notice::main has moved on (${main:0:7}); its own run publishes it. Nothing published for ${SHA:0:7}."
+            echo "publish=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          src=$(gh api "repos/$REPO/pages" --jq '.build_type // ""' 2>/dev/null || true)
+          if [ "$src" != workflow ]; then
+            echo "::notice::GitHub Pages is not set to publish from GitHub Actions yet (Settings > Pages > Build and deployment > Source: GitHub Actions). Nothing published."
+            echo "publish=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          echo "publish=true" >> "$GITHUB_OUTPUT"
+      - if: steps.when.outputs.publish == 'true'
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
+      - if: steps.when.outputs.publish == 'true'
+        name: The pages are what their builder writes
+        run: python3 models/tools/public-product/site/build_site.py --check
+      - if: steps.when.outputs.publish == 'true'
+        name: Stage the site files (tracked files only; no review screenshots)
+        run: |
+          OUT="$RUNNER_TEMP/site"; mkdir -p "$OUT"
+          git ls-files -z public/site | while IFS= read -r -d '' f; do
+            rel="${f#public/site/}"
+            case "$(basename "$rel")" in review-*) continue ;; esac
+            if [ -L "$f" ]; then echo "::error::$f is a link; Pages takes files only."; exit 1; fi
+            mkdir -p "$OUT/$(dirname "$rel")"; cp "$f" "$OUT/$rel"
+          done
+          test -f "$OUT/index.html"
+          if find "$OUT" -name 'review-*' | grep -q .; then echo "::error::review files staged"; exit 1; fi
+          echo "Staged $(find "$OUT" -type f | wc -l) files, $(du -sh "$OUT" | cut -f1)."
+      - if: steps.when.outputs.publish == 'true'
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4.0.0
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    name: site-deploy
+    needs: build
+    if: needs.build.outputs.publish == 'true'
+    concurrency:
+      # One publish at a time; a waiting one is replaced by a newer one, a running one finishes.
+      group: pages
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5

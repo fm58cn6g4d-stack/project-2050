@@ -7,6 +7,7 @@
 # labelled main-checks, so a red main is seen without anyone reading the Actions tab: the daily digest lists it
 # (agent_gate.py digest). When they pass again it closes the issue. A cancelled run (a newer merge superseded it)
 # says nothing.
+# After the checks pass, publish-site publishes public/site/ to GitHub Pages (pages.yml).
 name: Main checks
 on:
   push:
@@ -34,6 +35,19 @@ jobs:
         run: python3 --version && node --version
       - name: Rebuild (dry run), drift check and tests
         run: bash .github/scripts/run-checks.sh
+
+  publish-site:
+    # The site goes to GitHub Pages as a research preview only after the full checks pass on main
+    # (pages.yml; stage H step H11, DEC-2026-12-12-02). It publishes nothing until the repository's Pages source
+    # is GitHub Actions, and its result does not touch the "Main checks failing" issue.
+    name: publish-site
+    needs: full-checks
+    if: github.ref == 'refs/heads/main' && needs.full-checks.result == 'success'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
 
   alert:
     name: main-checks-alert

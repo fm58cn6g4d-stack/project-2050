@@ -1,7 +1,7 @@
 // Role: the site's browser checks (stage H step H10): every page at 320, 390, 768, 1024 and 1440 px, the keyboard
 // path, JavaScript off, reduced motion and dark mode, with the review screenshots. Serves public/site/ on a local
 // port only and refuses every other request, so it also proves the pages make no outside request.
-// Status: draft for review, December 9, 2026. Not published.
+// Status: current (a manual step before each release; it needs Playwright, so the project's checks do not run it).
 // Usage: node models/tools/public-product/site/browser_check.cjs            # check only
 //        node models/tools/public-product/site/browser_check.cjs --shots    # also write public/site/review-*.png and review-sha256.txt
 // Needs Playwright with Chromium (pre-installed in the project's cloud sessions; PLAYWRIGHT_CHROMIUM for another).

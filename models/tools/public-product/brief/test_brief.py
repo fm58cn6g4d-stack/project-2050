@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tests for "The state of the plan" (stage H, the plain public brief): every figure traces to a passage or a model
 output, a booking that moves an output moves the page and fails the check until it is rebuilt, the honest box
-lists what the risk register says, and the page links both ways. Status: draft for review. Standard library."""
+lists what the risk register says, and the page links both ways. Status: current; run by .github/scripts/run-checks.sh (step H11). Standard library."""
 import copy
 import csv
 import re

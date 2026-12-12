@@ -2,7 +2,7 @@
   "schema_version": 1,
   "source_commit": "10954d26593b07bf03a20500e715346533cf35c2",
   "source_label": "Built from the plan as booked on main. Passages pinned to main after PR #661 (December 9, 2026); model outputs read when the page is built.",
-  "edition_label": "Working draft · stage H",
+  "edition_label": "Research preview",
   "title": "The state of the plan",
   "description": "Where Project 2050 stands: what it promises, what households gain and pay, the whole federal budget, and what is still being worked out.",
   "lead": [
