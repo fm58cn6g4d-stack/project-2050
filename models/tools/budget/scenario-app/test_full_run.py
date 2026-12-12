@@ -99,6 +99,13 @@ class Fixes(unittest.TestCase):
         for b in ("S", "G"):
             self.assertEqual(o[b + "|wages"], ["earnings", -2.5, -25.0])
             self.assertEqual(o[b + "|capital"], ["capital", -7.5, -75.0])   # capital income: not in A2
+        code2 = ("import sys, json; sys.path.insert(0, %r); import household_distribution as HD; "
+                 "mk = lambda b, k: {'side': 'benefit', 'base': b, 'rec': True, 'parts': [[k, -1.0]], 'fracs': [[k, 1.0]], 'path': {'2030': -1.0}, 'y2040': -1.0}; "
+                 "r = HD.scenario_rows({'C': mk('tax:customs', 'consumption'), 'H': mk('tax:exc_highway', 'gasoline'), 'P': mk('tax:pay_ss', 'wages_cap')}); "
+                 "print(json.dumps({k: v['channel'] for k, v in r.items()}))") % FR.BOOKINGS
+        r = subprocess.run([sys.executable, "-W", "ignore", "-c", code2], capture_output=True, text=True, cwd=ROOT, timeout=600)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(json.loads(r.stdout.strip().splitlines()[-1]), {"C": "prices", "H": "prices", "P": "taxes"})   # indirect taxes: not in A2
 
     def test_a_threshold_between_stored_points_runs_at_its_value(self):
         A = FR._app()
