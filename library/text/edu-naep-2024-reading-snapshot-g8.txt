@@ -1,0 +1,428 @@
+Source: https://nces.ed.gov/nationsreportcard/subject/publications/stt2024/pdf/2024220NP8.pdf
+Publisher: National Center for Education Statistics
+Retrieved: 2026-12-12
+Original SHA-256: 17a831c763b5f0ff4cf91d5d1241b01049182b879ac80e28f1514698c2fac7b8
+Rights: public domain (U.S. government work)
+Text version made by library/fetch_public.py; passages are verbatim.
+---
+2024 READING STATE SNAPSHOT REPORT
+
+NATION  GRADE 8  PUBLIC SCHOOLS
+
+OVERALL RESULTS
+
+NAEP ACHIEVEMENT-LEVEL PERCENTAGES AND AVERAGE SCORE
+RESULTS
+
+• The average score for students in the nation in 2024 (257) was lower than their
+average score in 2022 (259) and in 1998 (261).
+• The percentage of students in the nation who performed at or above the NAEP
+Proficient level was 29 percent in 2024. This percentage was not significantly different
+from that in 2022 (29 percent) and in 1998 (30 percent).
+• The percentage of students in the nation who performed at or above the NAEP Basic
+level was 66 percent in 2024. This percentage was smaller than that in 2022 (68
+percent) and in 1998 (71 percent).
+
+Nation (public)
+
+Average Score
+
+1998
+
+29*
+
+42*
+
+27*
+
+2*
+
+261*
+
+2022
+
+32*
+
+39*
+
+26
+
+3
+
+259*
+
+2024
+
+34
+
+37
+
+25
+
+Percent below NAEP Basic
+or at NAEP Basic level
+Below NAEP Basic
+NAEP Advanced
+
+257
+
+4
+
+Percent at NAEP Proficient
+or NAEP Advanced level
+
+NAEP Basic
+
+NAEP Proficient
+
+Graph
+259,
+257.
+score
+Average
+3
+4.
+Advanced
+26
+25.
+Proficient
+39,
+37.
+at
+2024.
+results
+state's
+from
+different
+significantly
+32,
+1998
+In
+34.
+=
+2024
+level
+Basic
+NAEP
+below
+scoring
+Nation
+the
+in
+students
+of
+Percent
+details:
+* Significantly different (p < .05) from the state's results in 2024. Significance tests were performed
+using unrounded numbers.
+NOTE: NAEP achievement levels are to be used on a trial basis and should be interpreted and used
+with caution. Detail may not sum to totals because of rounding.
+
+COMPARE THE AVERAGE SCORE IN 2024 TO OTHER STATES/
+JURISDICTIONS
+
+AVERAGE SCORES FOR STATE/JURISDICTION AND THE NATION (PUBLIC)
+Score
+500
+
+AK
+
+ME
+VT
+WA
+
+MT
+ID
+
+OR
+CA
+
+ND
+
+WY
+NV
+AZ
+
+MN
+SD
+
+CO
+
+MI
+
+IA
+NE
+
+IL
+MO
+
+UT
+NM
+
+WI
+
+KS
+OK
+
+KY
+
+AR
+LA
+
+IN
+
+NY
+
+OH
+WV
+
+TN
+MS
+
+PA
+MD
+
+VA
+AL
+
+TX
+
+NH
+MA
+
+NJ
+DE
+
+270
+
+RI
+
+CT
+DC
+
+260
+
+DoDEA
+
+NC
+
+261*
+
+259*
+
+SC
+250
+
+GA
+
+HI
+
+257
+
+FL
+0
+'98
+
+In 2024, the average score in Nation (257) was
+lower than those in 16 states/jurisdictions
+higher than those in 12 states/jurisdictions
+not significantly different from those in 24 states/jurisdictions
+
+'02'03
+
+'05
+
+'07
+
+'09
+
+'11
+
+'13
+
+'15
+
+'17
+
+'19
+
+'22
+
+'24 Year
+
+Nation (public)
+
+Graph
+24
+from
+different
+significantly
+not
+12
+higher
+jurisdictions
+states/
+16
+those
+than
+lower
+was
+(257)
+Nation
+in
+score
+average
+the
+2024,
+In
+details:
+DoDEA = Department of Defense Education Activity (overseas and domestic schools).
+
+Graph
+261
+1998,
+2024.
+from
+different
+significantly
+are
+scores
+Nation
+Nation;
+259
+2022,
+Nation.
+for
+257
+=
+score
+average
+the
+2024,
+In
+details:
+* Significantly different (p < .05) from 2024. Significance tests were performed using unrounded
+numbers.
+
+RESULTS FOR STUDENT GROUPS IN 2024
+
+SCORE GAPS FOR STUDENT GROUPS
+
+PERCENTAGE AT PERCENTAGE
+AT NAEP
+PERCENTAGE AVG. OR ABOVE NAEP
+ADVANCED
+OF STUDENTS SCORE BASIC PROFICIENT
+
+REPORTING GROUPS
+Race/ethnicity
+American Indian/Alaska Native
+Asian
+Black
+Hispanic
+Native Hawaiian/Pacific Islander
+Two or More Races
+White
+Gender
+Male
+Female
+Economically disadvantaged status
+Economically disadvantaged
+Not economically disadvantaged
+
+1
+6
+15
+29
+#
+5
+44
+
+245
+281
+243
+245
+250
+261
+266
+
+55
+84
+52
+55
+58
+70
+75
+
+17
+54
+16
+18
+23
+34
+36
+
+1
+13
+1
+1
+3
+4
+5
+
+51
+49
+
+252
+261
+
+62
+70
+
+25
+32
+
+3
+4
+
+51
+48
+
+245
+270
+
+54
+78
+
+18
+41
+
+1
+6
+
+# Rounds to zero.
+NOTE: Detail may not sum to totals because of rounding, and because the "Information not
+available" category for the Economically Disadvantaged Status is not displayed. Black includes
+African American and Hispanic includes Latino. Race categories exclude Hispanic origin.
+
+• In 2024, Black students had an average score that was 23 points lower than that for
+White students. This performance gap was not significantly different from that in 1998
+(26 points).
+• In 2024, Hispanic students had an average score that was 21 points lower than that
+for White students. This performance gap was narrower than that in 1998 (27 points).
+• In 2024, male students in the nation had an average score that was lower than that for
+female students by 9 points. This performance gap was narrower than that in 1998 (15
+points).
+• In 2024, students who were identified as economically disadvantaged had an average
+score that was 25 points lower than that for students who were identified as not
+economically disadvantaged. This performance gap was not significantly different from
+that in 1998 (23 points).
+
+NOTE: The NAEP reading scale ranges from 0 to 500. Results presented in this report are based on public school students only. Statistical comparisons are
+calculated on the basis of unrounded scale scores or percentages. Score gap results for "Black," "Hispanic," and "White" presented in this report are based on the
+6-category race/ethnicity variable with data available starting in early 1990s. Read more about how to interpret NAEP results from the reading assessment at
+interpret results. For more information and additional comparisons please visit the Nation's Report Card and NAEP Data Explorer.
+SOURCE: U.S. Department of Education, Institute of Education Sciences, National Center for Education Statistics, National Assessment of Educational Progress
+(NAEP), 1998–2024 Reading Assessments.
+
+
