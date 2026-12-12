@@ -298,6 +298,16 @@ TH_BASIS = ("the booked path times the income above the new line over the income
             "labeled range, never in the totals")
 
 
+def level_gap(rows, line):
+    """The sentence a threshold card carries when the model and the booking disagree on the line's level (the reviewer
+    on #695): top_income.check() at the booked line, FY2040, read live so it cannot go stale."""
+    sys.path.insert(0, HERE)
+    import top_income as TI   # noqa: E402
+    r = next(x for x in TI.check(bk=TI.booked(rows)) if x["line"] == line)
+    return ("the IRS data put this line at about $%.0fB in FY2040 (e 0.25) against the booked $%.1fB (%+.0f%%); the "
+            "card keeps the booked level, so its changes are uncertain by that gap" % (r["model"][1], r["booked"], 100 * r["off"]))
+
+
 def _lever(lid, name, area, synonyms, source, params):
     return {"lever_id": lid, "name": name, "area": area, "synonyms": synonyms, "source": source, "params": params}
 
@@ -542,7 +552,7 @@ def levers(rows=None):
                "C43 (provisions.csv; REV-SC1, legacy/domains/domain-revenue.md, accepted October 21); top_income.py", [
             _p("line", "Taxable income above which the 45% rate applies", "$ (2026 dollars)",
                "provisions.csv C43 (above $nM)", "", 1_000_000, 20_000_000, 250_000, "C43:rec:1", "threshold",
-               "live-estimate", indexed=TH_INDEXED, per_unit_basis=TH_BASIS, incidence="C43"),
+               "live-estimate", indexed=TH_INDEXED, per_unit_basis=TH_BASIS + "; " + level_gap(rows, "c43"), incidence="C43"),
         ]),
         _lever("HS3-GAINS", "Capital gains and dividends taxed as ordinary income (HS3)", "taxes on top incomes",
                "capital gains; dividends; investment income; gains; carried interest; millionaire; HS3",
@@ -550,8 +560,11 @@ def levers(rows=None):
             _p("line", "Income above which gains and dividends are taxed as ordinary income", "$ of AGI (2026 dollars)",
                "provisions.csv HS3 (above $nM)", "", 400_000, 10_000_000, 50_000, "HS3:rec:1", "threshold",
                "live-estimate", indexed=TH_INDEXED,
-               per_unit_basis=TH_BASIS + "; gains respond more than wages (the stack note's part 3.2), so this line's "
-                                         "range is the widest", incidence="HS3"),
+               per_unit_basis=TH_BASIS + "; " + level_gap(rows, "hs3") + ". A lower line likely raises more than shown: "
+                              "the booking's low yield reflects the gains the wealth and mark-to-market taxes (G11, G6) reach "
+                              "first, at the very top, so base added below $1M would keep more. The response range uses the "
+                              "taxable-income elasticity (0.12-0.40), which understates gains' realization response (the "
+                              "stack note's part 3.2: about 0.3-1.0)", incidence="HS3"),
         ]),
     ]
     for lid, (name, area, syn, src) in TIMING.items():

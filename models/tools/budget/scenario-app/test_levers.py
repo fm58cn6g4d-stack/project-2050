@@ -187,6 +187,19 @@ class Thresholds(unittest.TestCase):
             self.assertGreater(up, 0, lv)     # less revenue: the deficit rises
             self.assertLess(down, 0, lv)
 
+    def test_c43_and_hs3_say_the_model_and_the_booking_disagree(self):
+        # the reviewer on #695: the cards carry the check's own figures, so they can't go stale
+        import top_income as TI
+        res = {r["line"]: r for r in TI.check(bk=TI.booked(BOOKED))}
+        for lv, line in (("C43-BRACKET", "c43"), ("HS3-GAINS", "hs3")):
+            b = row(lv, "line")["per_unit_basis"]
+            r = res[line]
+            self.assertIn("about $%.0fB in FY2040" % r["model"][1], b, lv)
+            self.assertIn("booked $%.1fB (%+.0f%%)" % (r["booked"], 100 * r["off"]), b, lv)
+        self.assertIn("A lower line likely raises more than shown", row("HS3-GAINS", "line")["per_unit_basis"])
+        self.assertIn("understates gains' realization response", row("HS3-GAINS", "line")["per_unit_basis"])
+        self.assertNotIn("IRS data put this line", row("SURTAX", "line_irs")["per_unit_basis"])   # the surtax reproduces
+
     def test_the_page_and_the_reference_interpolate_alike(self):
         sh = LV.threshold_share(row("HS3-GAINS", "line"), 1_000_000)
         self.assertTrue(all(abs(v - 1) < 1e-12 for v in sh.values()))
