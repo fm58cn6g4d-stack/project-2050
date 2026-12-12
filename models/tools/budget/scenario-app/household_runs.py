@@ -6,7 +6,8 @@ Role: runs the household model's rules (`models/tools/household/rules.py`, with 
 measured to `models/data/budget/scenario-app/household-runs.csv`. The lever registry (`levers.py`) reads the file for
 the per-unit figures it could not take from a booked source: the design's "build-time per-unit figure from one
 household-model run per lever" (`dossiers/foundations/fair-financing/notes/scenario-app-round3-design.md`, part 2,
-"What each kind of lever can do"). Status: step 7, part 1: the child benefit's two amounts. Books nothing and moves no
+"What each kind of lever can do"). Status: step 7: the child benefit's two amounts (per-unit figures, part 1) and three threshold levers stored at a
+few points each (part 2): the child benefit's phase-out line, the surtax's line and INC-1's upper tier's pay floor. Books nothing and moves no
 booked figure: the runs price changes from the plan, and at the plan's values every change is zero.
 
     python3 models/tools/budget/scenario-app/household_runs.py           # run and rewrite household-runs.csv
@@ -33,6 +34,25 @@ FIGURES = COLUMNS[:-2]   # what --check compares: the figures, not the model ver
 PER_UNIT = [
     ("CHILD-BENEFIT", "amount_6_17", "afa_child_benefit", "fam1.amount_6_17", 10),
     ("CHILD-BENEFIT", "amount_under_6", "afa_child_benefit", "fam1.amount_under_6", 10),
+]
+
+
+# Threshold levers (the design's "full run" kind): the household model run at a few points of the line, stored; the page
+# prices a value at the nearest stored point. Each: (lever, parameter, rule, plan-parameters prefix, the parameter's plan
+# id, how the rule's numbers follow it, the points, what the line is). Lines above about $1M are not modeled (step 8).
+THRESHOLDS = [
+    ("CHILD-BENEFIT", "phaseout_joint", "afa_child_benefit", "fam1", "po_first_joint",
+     lambda P, v: dict(P, po_first_joint=v, po_first_other=v * P["po_first_other"] / P["po_first_joint"]),
+     (75000, 100000, 125000, 150000, 200000, 250000, 300000),
+     "the first phase-out line (joint; other returns at the plan's 75% of it)"),
+    ("SURTAX", "line_single", "surtax_100k", "c20", "line_other",
+     lambda P, v: dict(P, line_other=v, line_joint=v * P["line_joint"] / P["line_other"]),
+     (50000, 75000, 100000, 150000, 200000, 250000, 300000, 400000, 500000),
+     "the surtax line (single; joint at the plan's twice it), on AGI"),
+    ("INC1-UPPER", "pay_floor", "inc1_upper_tier", "inc1u", "pay_floor",
+     lambda P, v: dict(P, pay_floor=v),
+     (40000, 50000, 60000, 70000, 80000, 90000),
+     "the pay floor (2026 dollars, per worker; the cap stays at $100,000)"),
 ]
 
 
@@ -77,6 +97,21 @@ def runs():
                          "year at 2029 law, %.2f%% of FAM-1's $%.1fB net cost (the benefit less today's child and "
                          "other-dependent credits)") % (u6, k617, step, band, c1 - c0, 100 * (c1 - c0) / c0, c0),
             "model_version": run.VERSION})
+    for lid, pid, rule, prefix, name, follow, points, what in THRESHOLDS:
+        P0 = rules.plan(prefix)
+        fn = rules.RULES[rule]
+        pv = P0[name]
+        c0 = sum(u["weight"] * fn(u, L, P0) for u in units) / 1e9
+        for v in points:
+            c1 = c0 if v == pv else sum(u["weight"] * fn(u, L, follow(P0, v)) for u in units) / 1e9
+            out.append({
+                "lever_id": lid, "param_id": pid, "kind": "runs", "rule": "rules." + rule, "plan_value": "%g" % pv,
+                "point": "%g" % v, "plan_cost_bn_2029": _bn(c0), "point_cost_bn_2029": _bn(c1), "change_bn_2029": _bn(c1 - c0),
+                "change_share": "%.6f" % ((c1 - c0) / c0 + 0.0), "per": "",
+                "measured": ("%s at $%s: the rule's total at 2029 law is $%.2fB a year against $%.2fB at the plan's $%s "
+                             "(%+.1f%%; static, full take-up, CPS ASEC 2026 aged to 2029)") % (
+                                 what, format(v, ",.0f"), c1, c0, format(pv, ",.0f"), 100 * (c1 - c0) / c0 + 0.0),
+                "model_version": run.VERSION})
     return out
 
 

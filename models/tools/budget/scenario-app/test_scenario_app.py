@@ -823,7 +823,7 @@ console.log(JSON.stringify(out));""" % I40)
                 step = x["one"] - float(r["plan_value"])
                 self.assertAlmostEqual(x["d1"], x["pu"] * step, delta=max(0.01, 0.002 * abs(x["pu"] * step)), msg="%s.%s per unit" % (r["lever_id"], r["param_id"]))
             checked += 1
-        self.assertEqual(set(kinds), {"shift", "stretch", "per_unit", "scale_booked"})   # every live kind is in the registry and was run
+        self.assertEqual(set(kinds), {"shift", "stretch", "per_unit", "scale_booked", "runs"})   # every live kind is in the registry and was run
         self.assertGreater(checked, 170)
 
     def test_linked_lines_move_together(self):
@@ -876,6 +876,40 @@ console.log(JSON.stringify({live:[Core.leverLive(p),Core.leverLive(q)], badge:[p
         self.assertEqual(o["lines"], ["FAM-1:out", "FAM-1:rec", "FAM-1E:out"])  # FAM-1 and its FY2029 start row together
         self.assertTrue(o["back"])
         self.assertIn("A month per child aged 6-17: $340 a month (the plan's $300 a month)", o["text"])
+
+    def test_thresholds_are_priced_at_the_nearest_stored_run(self):
+        """Round 3 step 7, part 2: the child benefit's phase-out line, the surtax's line and INC-1's upper tier's pay floor
+        are `runs` parameters (badged full-run): the household model was run at a few points (household-runs.csv), and a
+        value is priced at the nearest stored point, whose share moves the lever's lines; the change list says so."""
+        runs = {}
+        for r in csv.DictReader(open(os.path.join(A.ROOT, "models", "data", "budget", "scenario-app", "household-runs.csv"))):
+            if r["kind"] == "runs":
+                runs.setdefault((r["lever_id"], r["param_id"]), {})[float(r["point"])] = float(r["change_share"])
+        self.assertEqual(sorted(runs), [("CHILD-BENEFIT", "phaseout_joint"), ("INC1-UPPER", "pay_floor"), ("SURTAX", "line_single")])
+        o = node("""
+var d40=function(r,rid){var o=0,v=0;r.parts.forEach(function(p){if(p.line===rid)o+=p.d[%d];});r.revparts.forEach(function(p){if(p.rid===rid)v+=p.d[%d];});return [o,v];};
+var b=function(l,rid,side){var rw=Core.leverRows(rid,side);return side==='out'?rw.parts.reduce(function(s,p){return s+p.path[%d];},0):rw.path[%d];};
+var p=Core.lever('SURTAX').params.filter(function(x){return x.id==='line_single';})[0];
+var s=Core.makeLever('SURTAX',{line_single:190000}), s2=Core.makeLever('SURTAX',{line_single:200000}), k=Core.makeLever('CHILD-BENEFIT',{phaseout_joint:100000}), ka=Core.makeLever('CHILD-BENEFIT',{phaseout_joint:100000,amount_6_17:340}), ka1=Core.makeLever('CHILD-BENEFIT',{amount_6_17:340});
+var T0=Core.totals([],[]);
+console.log(JSON.stringify({live:Core.leverLive(p), badge:p.badge, run:Core.leverRun(p,190000), tie:Core.leverRun(p,125000), same:JSON.stringify(s.revparts)===JSON.stringify(s2.revparts),
+  s14:d40(s,'SETTLEMENT-S14')[1], s14b:b('SURTAX','SETTLEMENT-S14','rec'), lines:s.rows.map(function(x){return x[0];}), k:d40(k,'FAM-1')[0], kb:b('CHILD-BENEFIT','FAM-1','out'),
+  add:[d40(ka,'FAM-1')[0], d40(k,'FAM-1')[0]+d40(ka1,'FAM-1')[0]], text:Core.leverText(s.rule), plan:JSON.stringify(Core.totals([Core.makeLever('SURTAX',{line_single:100000})],[]))===JSON.stringify(T0),
+  date:p.run_date}));""" % (I40, I40, I40, I40))
+        sl = runs[("SURTAX", "line_single")]
+        self.assertEqual((o["live"], o["badge"]), (True, "full-run"))
+        self.assertEqual(o["run"], {"point": 200000, "share": sl[200000]})          # $190,000 is priced at the $200,000 run
+        self.assertEqual(o["tie"]["point"], 100000)                                  # halfway: the point nearer the plan's
+        self.assertTrue(o["same"])
+        self.assertAlmostEqual(o["s14"], sl[200000] * o["s14b"], delta=1)           # S14's receipts move by the run's share
+        self.assertEqual(o["lines"], ["SETTLEMENT-S14", "SETTLEMENT-S23"])           # the stack cap's netting stays as booked
+        self.assertLess(o["s14"], 0)
+        self.assertAlmostEqual(o["k"], runs[("CHILD-BENEFIT", "phaseout_joint")][100000] * o["kb"], delta=1)
+        self.assertLess(o["k"], 0)                                                   # an earlier phase-out costs less
+        self.assertAlmostEqual(o["add"][0], o["add"][1], delta=1)                    # with an amount: the two add
+        self.assertIn("priced at the nearest stored household-model run, $200,000 of AGI", o["text"])
+        self.assertTrue(o["plan"])
+        self.assertRegex(o["date"], r"^\d{4}-\d{2}-\d{2}$")
 
     def test_the_unsettled_and_the_unmodeled_change_nothing(self):
         # a runs and a none response (none are in the registry yet) show their badge and change nothing

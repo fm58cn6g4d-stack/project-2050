@@ -749,7 +749,7 @@ def tax_data(audit_csv=None):
 # part. The page's arithmetic for each response kind is in the template's Core (`makeLever`).
 LEVERS_PY = os.path.join(HERE, "levers.py")
 LEVERS_CSV = os.path.join(ROOT, "models", "data", "budget", "scenario-app", "levers.csv")
-LIVE_RESPONSES = ("shift", "stretch", "per_unit", "scale_booked")   # what the page computes now; `runs` and `none` only show their badge
+LIVE_RESPONSES = ("shift", "stretch", "per_unit", "scale_booked", "runs")   # what the page computes now (`runs` at the nearest stored household-model run, step 7); `none` only shows its badge
 LOCK_PAID_WITH = {"SETTLEMENT-S16": "SETTLEMENT-S15"}                # a locked line a lever may move: it moves together with the line that pays it
 
 
@@ -819,7 +819,9 @@ def lever_data(pl, tx):
             params.append({"id": r["param_id"], "plain": r["plain"], "unit": r["unit"], "plan": num(r["plan_value"]), "law": num(r["current_law_value"]),
                            "min": num(r["min"]), "max": num(r["max"]), "step": num(r["step"]), "indexed": r["indexed"],
                            "moves": [[a, b, c] for a, b, c in moves], "response": r["response"], "per_unit": num(r["per_unit_fy2040"]),
-                           "pu_share": num(r["per_unit_share"]), "basis": r["per_unit_basis"], "badge": r["badge"], "key": r["incidence_key"]})
+                           "pu_share": num(r["per_unit_share"]), "basis": r["per_unit_basis"],
+                           "runs": [[a, b] for a, b in LV.parse_runs(r["runs"])] if r.get("runs") else None,
+                           "run_date": (re.search(r"run (\d{4}-\d{2}-\d{2})", r["per_unit_basis"]) or [None, None])[1] if r.get("runs") else None, "badge": r["badge"], "key": r["incidence_key"]})
         timing = first["lever_id"].startswith("T-")
         sentence = sent.get(lid) or "Holds the first year and the years to phase in of %d bill line%s in %s: when they start paying." % (
             len(params) // 2, "" if len(params) == 2 else "s", first["area"])

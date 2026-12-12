@@ -927,10 +927,18 @@ var Core = (function () {
   //     Other parameters that split a row between them (shares adding to 1) add; parameters that each move all of it multiply;
   //   stretch: the years from the line's first booked year phase in linearly over the new number of years;
   //   shift: the whole path moves a year earlier or later (the last year held past FY2056).
-  // A parameter whose response the page cannot compute (runs, none, or a per_unit with no per-unit figure yet) shows its badge
+  //   runs (round 3 step 7, a threshold): the household model was run at a few points and stored (household-runs.csv); a value
+  //     is priced at the nearest stored point, whose share of the rule's total moves the rows, and such parameters add.
+  // A parameter whose response the page cannot compute (none, runs with no stored run, or a per_unit with no per-unit figure yet) shows its badge
   // and changes nothing. With every parameter at the plan's value a lever changes nothing (the registry's own check).
   var SURTAX_NETTING = "SETTLEMENT-S04-SURTAX-NETTING";
-  function leverLive(p) { return p.response === "shift" || p.response === "stretch" || p.response === "scale_booked" || (p.response === "per_unit" && p.per_unit != null); }
+  function leverLive(p) { return p.response === "shift" || p.response === "stretch" || p.response === "scale_booked" || (p.response === "per_unit" && p.per_unit != null) || (p.response === "runs" && !!(p.runs && p.runs.length)); }
+  // a threshold's nearest stored run: {point, share}; ties go to the point nearer the plan's value (levers.py nearest_run)
+  function leverRun(p, v) {
+    var best = null;
+    (p.runs || []).forEach(function (r) { var k = [Math.abs(r[0] - v), Math.abs(r[0] - p.plan)]; if (!best || k[0] < best.k[0] - 1e-9 || (Math.abs(k[0] - best.k[0]) <= 1e-9 && k[1] < best.k[1])) best = { k: k, point: r[0], share: r[1] }; });
+    return best ? { point: best.point, share: best.share } : null;
+  }
   function leverVal(p, values) { var v = values ? values[p.id] : undefined; return v === undefined || v === null || v === "" || isNaN(+v) ? p.plan : +v; }
   // a booked row as the page holds it: outlays by account (the plan line's parts), or one receipts path
   function leverRows(rid, side) {
@@ -943,13 +951,14 @@ var Core = (function () {
   }
   function leverFactor(p, v, tl) {
     if (!tl && p.pu_share != null) return (v - p.plan) * p.pu_share;   // a measured per-unit figure: a share of the row per unit
+    if (!tl && p.response === "runs") { var nr = leverRun(p, v); return nr ? nr.share : 0; }   // a threshold: the nearest stored run
     if (tl) return (v - p.plan) / p.plan * (tl.offset && D.funds ? 1 - D.funds.offset : 1);
     var z = p.law == null ? 0 : p.law, den = p.plan - z;
     return Math.abs(den) < 1e-12 ? 0 : (v - z) / den - 1;
   }
   function leverPath(path, ps, vals, tl, pts, first) {
-    var out = path.slice(), all = ps.filter(function (s) { return s.p.response === "per_unit" || s.p.response === "scale_booked"; }), tot = 0;
-    var meas = tl ? [] : all.filter(function (s) { return s.p.pu_share != null; }), sc = all.filter(function (s) { return meas.indexOf(s) < 0; });
+    var out = path.slice(), all = ps.filter(function (s) { return s.p.response === "per_unit" || s.p.response === "scale_booked" || s.p.response === "runs"; }), tot = 0;
+    var meas = tl ? [] : all.filter(function (s) { return s.p.pu_share != null || s.p.response === "runs"; }), sc = all.filter(function (s) { return meas.indexOf(s) < 0; });
     sc.forEach(function (s) { tot += s.share; });
     if (all.length) {
       var add = tot <= 1 + 1e-9, m = path.map(function () { return 1; });
@@ -1048,7 +1057,9 @@ var Core = (function () {
     var bits = [];
     lv.params.forEach(function (p) {
       var v = rule.values ? rule.values[p.id] : undefined; if (v === undefined || !leverLive(p)) return;
-      bits.push(p.plain + ": " + leverFmt(v, p.unit) + " (the plan's " + leverFmt(p.plan, p.unit) + ")");
+      var nr = p.response === "runs" ? leverRun(p, v) : null;
+      bits.push(p.plain + ": " + leverFmt(v, p.unit) + " (the plan's " + leverFmt(p.plan, p.unit) + ")" +
+                (nr ? (nr.point !== +v ? ", priced at the nearest stored household-model run, " + leverFmt(nr.point, p.unit) : ", a stored household-model run") + (p.run_date ? " of " + p.run_date : "") : ""));
     });
     return bits.join("; ") || "at the plan's numbers";
   }
@@ -1088,7 +1099,7 @@ var Core = (function () {
     var mine = (r.rows || []).map(function (x) { return x[0]; });
     (sc.whatifs || []).forEach(function (c) { caseLines(c).forEach(function (l) { if (mine.indexOf(l) >= 0) out.push(rid + " and the what-if " + c + " both change " + l + ": counted twice"); }); });
   }
-  return { lever: function (k) { return LEV[k]; }, levers: function () { return LV.levers; }, makeLever: makeLever, leverLive: leverLive, leverVal: leverVal, leverRows: leverRows, leverLines: leverLines, leverFor: leverFor, leverText: leverText, leverConflicts: leverConflicts, leverFmt: leverFmt, leverLineName: leverLineName,
+  return { lever: function (k) { return LEV[k]; }, levers: function () { return LV.levers; }, makeLever: makeLever, leverLive: leverLive, leverRun: leverRun, leverVal: leverVal, leverRows: leverRows, leverLines: leverLines, leverFor: leverFor, leverText: leverText, leverConflicts: leverConflicts, leverFmt: leverFmt, leverLineName: leverLineName,
            init: init, groupBA: groupBA, feedback: feedback, feedbackRange: feedbackRange, response: response, peopleRange: peopleRange, byCategory: byCategory, CATS: CATS, fundResponse: fundResponse, FUND_NAME: FUND_NAME, socialSecurity: socialSecurity, ssDelta: ssDelta, caseLines: caseLines, taxTarget: taxTarget, taxLaw: taxLaw, ptxBase: ptxBase, isTax: isTax, KIND: KIND,
            tax: function (k) { return TAXL[k]; }, ptx: function (k) { return PTX[k]; }, taxYears: function () { return TY; }, gdpM: gdpM, exportJSON: exportJSON, caseOn: caseOn, locked: locked, defaultMode: defaultMode, recordRev: recordRev, pkgParts: pkgParts, pkgTrim: pkgTrim, reform: reform, recomputed: recomputed, recomputeKey: recomputeKey, flags: flags, acctBase: acctBase, acctLaw: acctLaw, groupBase: groupBase, planBase: planBase, target: target,
            makeRecord: makeRecord, accountDelta: accountDelta, groupDelta: groupDelta, planDelta: planDelta,
@@ -2079,6 +2090,7 @@ if (typeof module !== "undefined") module.exports = Core;
       d.appendChild(vals);
       if (!live) d.appendChild(el("p", { class: "note" }, "Not modeled yet: " + (p.basis || "no model in the project answers it yet") + ". It shows here and changes nothing."));
       else if (p.basis) { var dt = el("details"); dt.appendChild(el("summary", null, "How it is priced")); dt.appendChild(el("p", { class: "note" }, p.basis)); d.appendChild(dt); }
+      if (live && p.response === "runs") { inputs[p.id].run = el("p", { class: "note", role: "status" }); d.appendChild(inputs[p.id].run); }
       card.appendChild(d);
     });
     // the lines it moves, with what the numbers above do to each in FY2040
@@ -2101,6 +2113,11 @@ if (typeof module !== "undefined") module.exports = Core;
     var line = el("p", { class: "costline" }); card.appendChild(line);
     function preview() {
       var v = values(), pr = Core.makeLever(id, v), t = Core.recordTotal(pr), rv = Core.recordRev(pr), own = Object.keys(pr.rule.values).length;
+      lv.params.forEach(function (p) {   // a threshold: the stored run it is priced at (step 7)
+        var nt = inputs[p.id] && inputs[p.id].run, nr = nt ? Core.leverRun(p, v[p.id]) : null; if (!nr) return;
+        nt.textContent = "Full run, stored: the household model was run at " + p.runs.map(function (r) { return Core.leverFmt(r[0], p.unit); }).join(", ") + (p.run_date ? " (run " + p.run_date + ")" : "") +
+          ". Priced at the nearest stored point, " + Core.leverFmt(nr.point, p.unit) + (nr.point !== v[p.id] ? " (not " + Core.leverFmt(v[p.id], p.unit) + ")" : "") + ": the lines move by " + (100 * nr.share).toFixed(1) + "% of the plan's. For the exact value, ask for a full run.";
+      });
       Object.keys(cells).forEach(function (rid) {
         var o = 0, r2 = 0;
         pr.parts.forEach(function (pt) { if (pt.line === rid) o += pt.d[i40]; });
