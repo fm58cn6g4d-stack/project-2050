@@ -297,7 +297,12 @@ def build(extra=None):
             for g in FIFTHS:
                 yearly[y][g] += r['path'].get(y, 0.0) * 1e9 * sh[g] / (D.HH * 0.2)
     shocks = income_shocks()
-    return dict(lev=lev, ch=ch, pf=pf, sub=sub, rural_q=rural_q, yearly=yearly, series=series, add_y=add_y, shocks=shocks,
+    hh2040 = None
+    if extra:   # A2's input from a scenario (step 7): each household's FY2040 change in cash, as spread above
+        r40 = {rid: dict(r, parts=[(k, c * r.get('y2040', 0.0) * 10 / 1000) for k, c in r['fracs']])
+               for rid, r in extra.items() if ROW_CHANNEL[rid] in A2_CHANNELS and r.get('y2040')}
+        hh2040 = spread(D, r40, H, base)[0] if r40 else {h['hh']: 0.0 for h in H}
+    return dict(hh2040=hh2040, lev=lev, ch=ch, pf=pf, sub=sub, rural_q=rural_q, yearly=yearly, series=series, add_y=add_y, shocks=shocks,
                 pub={g: R['pub'][g] for g in FIFTHS}, delta={g: R['delta'][g] for g in FIFTHS}, grow=grow,
                 fb40=R['fallback'][2040], n_rows=len(rows), e2d=(amt, e2d_path))
 
@@ -382,6 +387,9 @@ B3_GOAL = 'no more than 10% by FY2035; met on the 3% line, R12 priced on the old
 # income. 2% until December 4, 2026; Espen moved it to 3% (DEC-2026-12-04-08: "move B3's line to 3%"). The 2% reading
 # stays in the tables beside it, as a measure, not the goal.
 B3_LINE = 0.03
+# The channels a full run carries into A2 (scenario app step 7, the lead's option (a)): what reaches a worker in cash,
+# pay, direct taxes and cash benefits; not prices, services in kind, health costs or capital income.
+A2_CHANNELS = ('earnings', 'taxes', 'cash')
 B3_GOAL_PCT = 10.0     # DEC-2026-12-01-06, kept at 10% by -16
 
 
@@ -565,6 +573,7 @@ def markdown(d):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--write', action='store_true')
+    ap.add_argument('--hh-out', help='with --scenario-rows: write each household\'s FY2040 cash change here (JSON), for A2')
     ap.add_argument('--scenario-rows', help="a scenario's keyed changes as rows (JSON; the scenario app's full_run.py): "
                                             'print B3 and F2 with them added, as JSON, and write nothing')
     a = ap.parse_args()
@@ -576,7 +585,11 @@ def main():
             r['fracs'] = [tuple(x) for x in r['fracs']]
             r['path'] = {int(y): v for y, v in r['path'].items()}
             r.setdefault('channel', ROW_CHANNEL.get(r.get('base'), 'taxes' if r.get('rec') else 'cash'))
-        print(json.dumps(goals(build(extra))))
+        d = build(extra)
+        if a.hh_out:
+            with open(a.hh_out, 'w') as f:
+                json.dump({str(k): v for k, v in (d['hh2040'] or {}).items()}, f)
+        print(json.dumps(goals(d)))
         return
     md = markdown(build())
     if a.write:

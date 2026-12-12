@@ -929,7 +929,7 @@ console.log(JSON.stringify({rq:rq, v:v, stale:Core.fullRunView(done,sc2).current
         rows = {r[0]: r for r in o["v"]["rows"]}
         self.assertEqual(rows["B3: households losing over 3% (%)"][2:], [6.4, 7.0])
         self.assertEqual(rows["Debt, FY2056 (% of GDP)"][2], 98.0)
-        self.assertIsNone(rows["A2: Q1-Q4 workers ahead (%)"][2])
+        self.assertIsNone(rows["A2: Q1-Q4 workers ahead (%, an estimate)"][2])   # a run without A2 shows a dash
         self.assertTrue(any("an account edit" in n for n in o["v"]["notes"]))
         self.assertTrue(o["same"])
         # full_run.py: which documents it runs, and the shapes ArtifactData lists them in

@@ -1341,7 +1341,7 @@ var Core = (function () {
 })();
 // ---- round 3, step 7: "Ask for a full run" (design part 2, screen E; DEC-2026-12-11-16). The page saves the scenario with
 // full_run.status "requested" in its store; the lead's scheduled check runs full_run.py (run.py --reform and the household
-// model's B3 and F2) and writes the result into the same field. Display only: a full run's figures are shown beside the
+// and take-home models' B3, F2 and A2) and writes the result into the same field. Display only: a full run's figures are shown beside the
 // page's own, never added to them.
 (function () {
   // a short fingerprint of what a run would see (the page's recompute key): a stored result is for these edits only if it matches
@@ -1362,7 +1362,7 @@ var Core = (function () {
       ["Debt, FY2040 (% of GDP)", Core.pct(T, "debt_public", 2040), b.debt_2040, null],
       ["B3: households losing over 3% (%)", null, h.b3, h.b3_booked],
       ["F2: thinnest gain below the top ($)", null, h.f2, h.f2_booked],
-      ["A2: Q1-Q4 workers ahead (%)", null, fr.a2 == null ? null : fr.a2, null]
+      ["A2: Q1-Q4 workers ahead (%, an estimate)", null, fr.a2 == null ? null : fr.a2, h.a2_booked == null ? null : h.a2_booked]
     ];
     out.models = [b.model ? b.model + " v" + b.model_version : null, h.model ? h.model + " v" + h.model_version : null].filter(Boolean);
     if (h.f2_where) out.notes.push("F2's thinnest: " + h.f2_where + ".");

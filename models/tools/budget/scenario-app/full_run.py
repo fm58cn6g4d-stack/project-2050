@@ -24,8 +24,10 @@ What a full run gives, for each scenario:
     that key it (the page's own map, `Core.fifthPieces` and `Core.fifthKey`, step 5), each on its row's key, FY2030-39;
     a current-law tax line on its key. Changes no D3 row keys (an agency budget, defense, a fund's rate answering), the
     what-if cases and the package are listed as not in the household run;
-  * **A2** is not in this run: the take-home model (`models/bookings/take_home_views.py`) takes no reform yet, and how a
-    scenario reaches its worker units is a method the design does not settle (put to the lead; `A2_NOTE`).
+  * **A2**, an estimate (the lead's choice, option (a)): each household's FY2040 change in cash channels (pay, direct
+    taxes, cash benefits), spread over households as for B3, is split equally over the household's worker units in the
+    take-home model (`models/bookings/take_home_views.py --scenario-hh`) and the share of Q1-Q4 worker units ahead is
+    recounted; with no edits it is the booked A2 exactly. It leaves out noncash items and every year but FY2040 (`A2_NOTE`).
 A request made on other inputs than the page's now is run on its stored changes and flagged, as the reform hand-off does.
 Standard library only, plus Node.js for the page's Core (as the app's tests use it).
 """
@@ -38,9 +40,10 @@ BOOKINGS = os.path.join(ROOT, "models", "bookings")
 INCIDENCE_ROWS = os.path.join(ROOT, "models", "data", "inputs", "incidence-rows.csv")
 GOALS_CSV = os.path.join(ROOT, "models", "data", "goals.csv")
 WINDOW = range(2030, 2040)   # D3's window: B3 and F2 are FY2030-39 tests
-A2_NOTE = ("A2 is not in this run: the take-home model takes no reform yet, and how a scenario's changes reach its worker "
-           "units is a method still to be settled. The page's estimate (the average change for households in the bottom "
-           "four fifths) stays the guide.")
+A2_NOTE = ("A2 here is an estimate (the lead's method for a full run): each household's FY2040 change in cash (pay, direct "
+           "taxes and cash benefits, spread as for B3) is split equally over its worker units and the share of Q1-Q4 "
+           "workers ahead recounted on the take-home model. It leaves out noncash items (prices, services in kind, health "
+           "costs), capital income, and every year but FY2040.")
 
 
 def _app():
@@ -103,7 +106,8 @@ def extra_rows(A, data, sc):
             continue
         sgn = 1.0 if p["side"] == "out" else -1.0
         gain = {y: sgn * float(v) / 1000 for y, v in zip(BY, p["d"]) if y in WINDOW}   # $B a year, + = households gain
-        if not any(abs(v) > 1e-9 for v in gain.values()):
+        g40 = sgn * float(p["d"][BY.index(2040)]) / 1000 if 2040 in BY else 0.0      # FY2040, for A2
+        if not any(abs(v) > 1e-9 for v in gain.values()) and abs(g40) <= 1e-9:
             continue
         k = p.get("key")
         if not k:
@@ -120,7 +124,7 @@ def extra_rows(A, data, sc):
             path = {y: v * w for y, v in gain.items()}
             tn = sum(path.values()) / 1000
             rows["SCN%d-%s" % (n, rid)] = {"side": "benefit", "parts": [(kk, c * tn) for kk, c in fracs], "fracs": fracs,
-                                           "path": path, "base": rid, "rec": p["side"] == "rec",
+                                           "path": path, "y2040": g40 * w, "base": rid, "rec": p["side"] == "rec",
                                            "label": "Scenario: %s (%s)" % (p["label"], rid)}
     for c in sc.get("whatifs") or []:
         left_out.append("the what-if case %s (not a booked change; no household key)" % c)
@@ -142,16 +146,23 @@ def household(A, data, sc, out):
     path = os.path.join(out, "household-rows.json")
     with open(path, "w", encoding="utf-8") as f:
         json.dump(rows, f)
-    r = subprocess.run([sys.executable, "-W", "ignore", os.path.join(BOOKINGS, "household_distribution.py"), "--scenario-rows", path],
-                       capture_output=True, text=True, cwd=ROOT, timeout=1800)
+    hh = os.path.join(out, "household-2040.json")
+    r = subprocess.run([sys.executable, "-W", "ignore", os.path.join(BOOKINGS, "household_distribution.py"), "--scenario-rows", path,
+                        "--hh-out", hh], capture_output=True, text=True, cwd=ROOT, timeout=1800)
     if r.returncode:
         raise RuntimeError("household_distribution.py: " + (r.stderr or r.stdout).strip()[-2000:])
     g = json.loads(r.stdout.strip().splitlines()[-1])
+    r = subprocess.run([sys.executable, "-W", "ignore", os.path.join(BOOKINGS, "take_home_views.py"), "--scenario-hh", hh],
+                       capture_output=True, text=True, cwd=ROOT, timeout=1800)
+    if r.returncode:
+        raise RuntimeError("take_home_views.py: " + (r.stderr or r.stdout).strip()[-2000:])
+    a2 = json.loads(r.stdout.strip().splitlines()[-1])
     with open(os.path.join(ROOT, "models", "tools", "household", "run.py")) as f:
         ver = __import__("re").search(r'^VERSION = "([^"]+)"', f.read(), __import__("re").M).group(1)
     b = booked_goals()
     return {"model": "MOD-household", "model_version": ver, "b3": round(g["b3"], 1), "b3_booked": b["b3"],
             "b3_passes": g["b3"] <= 10.0, "f2": round(g["f2"]), "f2_booked": b["f2"], "f2_passes": g["f2"] >= 0,
+            "a2": round(a2["a2"], 1), "a2_booked": b["a2"], "a2_model": round(a2["a2_booked"], 1),
             "f2_where": "%s in FY%d" % tuple(g["f2_where"]), "rows_added": len(rows), "not_in_household_run": left_out,
             "basis": "household_distribution.py (B3, F2) with the scenario's keyed changes as rows of their own, FY2030-39"}
 
@@ -184,7 +195,7 @@ def run_one(A, data, sc, out, today):
     try:
         res["budget"] = budget(sc, out)
         res["household"] = household(A, data, sc, out)
-        res["a2"] = None
+        res["a2"] = res["household"]["a2"]
         res["a2_note"] = A2_NOTE
     except Exception as e:   # a failed run is written back as failed, with the reason, and the next check tries again
         res = dict(res, status="failed", error=str(e)[-1500:])

@@ -559,10 +559,38 @@ def markdown(d):
     return '\n'.join(L)
 
 
+def a2_with(rows, hh_change, price):
+    """A2 with a scenario's change added (scenario app round 3 step 7, a full run; the lead's option (a)): each household's
+    FY2040 change in cash (`hh_change`, nominal $ a household, from household_distribution.py) in 2026 dollars, split
+    equally over the household's worker units in these rows, added to each unit's A2 view; the share of Q1-Q4 worker
+    units ahead, recounted. With no change it is the booked A2 exactly."""
+    n = {}
+    for x in rows:
+        n[x['u']['hh']] = n.get(x['u']['hh'], 0) + 1
+    tot = ahead = 0.0
+    for x in rows:
+        if x['q'] == 'Q5':
+            continue
+        v = x['views']['a2'] + hh_change.get(x['u']['hh'], 0.0) / price / n[x['u']['hh']]
+        tot += x['w']
+        ahead += x['w'] * (v >= 0)
+    return 100 * ahead / tot
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--write', action='store_true')
+    ap.add_argument('--scenario-hh', help="each household's FY2040 cash change from a scenario (JSON; the scenario app's "
+                                          'full_run.py): print A2 with it and the booked A2, as JSON, and write nothing')
     a = ap.parse_args()
+    if a.scenario_hh:
+        import json
+        with open(a.scenario_hh) as f:
+            ch = {int(k): v for k, v in json.load(f).items()}
+        d = build()
+        price = FR.TakeHome(FR.Mature()).hctx['price_2040']
+        print(json.dumps({'a2': a2_with(d['rows'], ch, price), 'a2_booked': a2_with(d['rows'], {}, price)}))
+        return
     md = markdown(build())
     if a.write:
         OUT.write_text(md)
