@@ -48,7 +48,7 @@ The hold took effect from FY2033, the P4 memo's pricing year, so the booked path
 **Cost to the goals** (quick estimates against the booking; marked as estimates until booked):
 - A: $11B saving once in FY2030; $14B in FY2031; $18B in FY2032. About −0.1 points of FY2056 debt (96.6% → about 96.5%); FY2040 debt about −0.1 points.
 - B: $11B, $8B and $12B saved once in FY2030-32; 0.016% of GDP every year from FY2033 (about $7B that year). About +0.3 points of FY2056 debt (96.6% → about 97.0%); gap to under 100%: about −3.0 points. FY2040 debt about +0.0 points.
-- C: 0.03% of GDP every year from FY2033 (about $13B that year), plus $14B, $9B and $5B once in FY2033-35. About +0.8 points of FY2056 debt (96.6% → about 97.5%); gap to under 100%: about −2.5 points. FY2040 debt about +0.3 points.
+- C: 0.03% of GDP every year from FY2033 (about $13B that year), plus $14B, $9B and $5B once in FY2033-35. About +0.9 points of FY2056 debt (96.6% → about 97.5%); gap to under 100%: about −2.5 points. FY2040 debt about +0.3 points.
 - D: 0.04% of GDP every year from FY2033 (about $17B that year). About +1.0 points of FY2056 debt (96.6% → about 97.7%); gap to under 100%: about −2.3 points. FY2040 debt about +0.3 points.
 
 Household tests: not estimated here; the pay goes to school staff as wages, which the household model does not yet carry for this line.

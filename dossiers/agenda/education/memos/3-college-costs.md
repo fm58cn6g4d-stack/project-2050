@@ -23,7 +23,7 @@ So restoring "SAVE-style" repayment now means a new statute, and it is expensive
 ## Part 1: Pell and repayment
 
 **A. The legacy design: Pell to $9,500, indexed, and a SAVE-style plan in statute.**
-- *Cost:* the booked Pell money plus a SAVE-type plan at roughly $27 billion a year (project arithmetic: CBO's $271 billion over ten years, read through Brookings's caution that it is inflated), about $17 billion a year more than booked.
+- *Cost:* the booked Pell money plus a SAVE-type plan at up to roughly $27 billion a year, about $17 billion a year more than booked. That is project arithmetic on CBO's $271 billion over ten years, undiscounted: it covers every repayment change in the 2025 law's section 82001, not only SAVE's end, and Brookings cautions it is inflated, so it is an upper reading.
 - *For people:* lower payments for most borrowers, most in dollars for graduate borrowers with large balances.
 
 **B. Pell first, and fix repayment at the bottom (recommended; as booked).**
@@ -57,7 +57,7 @@ From 2029 the secure floor's American Family Act ends the $500 credit for depend
 - Part 1 B: as booked (no change).
 - Part 1 C: 0.01% of GDP every year from FY2031 (about $4B that year). About +0.3 points of FY2056 debt (96.6% → about 96.9%); FY2040 debt about +0.1 points.
 - Part 1 D: 0.09% of GDP every year from FY2031 (about $35B that year). About +2.5 points of FY2056 debt (96.6% → about 99.2%); gap to under 100%: about −0.8 points. FY2040 debt about +0.9 points.
-- Part 2 (b), at $2B a year: 0.005% of GDP every year from FY2030. About +0.1 points of FY2056 debt (96.6% → about 96.8%); FY2040 debt about +0.1 points. At the $6B upper bound it would be about +0.4 points.
+- Part 2 (b), at $2B a year: 0.005% of GDP every year from FY2030. About +0.1 points of FY2056 debt (96.6% → about 96.8%); FY2040 debt about +0.1 points. At the $7B upper bound (0.019% of GDP) it would be about +0.6 points.
 - Keeping the maximum whole (point 9), at about $12B a year: 0.032% of GDP every year from FY2030. About +0.9 points of FY2056 debt (96.6% → about 97.6%); FY2040 debt about +0.4 points.
 
 Household tests: Pell and the student credit are cash to families; the household model does not yet carry EDU-5 by fifth, so A2, B3 and F2 effects are not estimated here. The student credit lands mostly on middle-income families (Q3-Q4), where F2 is thinnest.

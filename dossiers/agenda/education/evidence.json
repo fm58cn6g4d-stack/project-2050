@@ -465,14 +465,15 @@
    "(USDA lowered the eligibility threshold from 40% to 25% as of school year 2023-2024."
   ],
   "locator": "Special Options, Community Eligibility Provision (CEP)",
-  "grade": "A",
+  "grade": "C",
   "fact_date": "2026-11",
   "checked": "2026-12-12",
   "recheck": "2027-11-20",
   "note": "CRS cites FRAC, an advocacy group, for the school count; USDA administrative data back the CEP share chart (not reproduced). A CEP school still gets the free rate only for 1.6 times its identified-student share of meals.",
   "supports": [
    "dossiers/agenda/education/1-problem.md"
-  ]
+  ],
+  "context": " The count is FRAC's database (an anti-hunger advocacy group), as cited by CRS; graded C by the evidence, not the citing report."
  },
  {
   "id": "EV-EDU-019",
@@ -815,7 +816,7 @@
    "In 2025, the teacher pay penalty stood at an estimated 25.2%—meaning teachers earned about a quarter less than comparable college graduates in other professions. That’s a slight improvement from 2024’s record high of 26.9%, but still more than four times the 6.1% penalty recorded in 1996.",
    "after accounting for the difference in benefits, teachers’ total compensation penalty was 14.5% in 2025."
   ],
-  "locator": "Key findings (first and second bullets)",
+  "locator": "Key findings (first and third bullets)",
   "grade": "C",
   "fact_date": "2025",
   "checked": "2026-12-12",
@@ -951,19 +952,17 @@
  },
  {
   "id": "EV-EDU-036",
-  "statement": "BLS counted about 1.5 million teacher assistants in 2025, with a median annual wage of $36,780 in May 2025, and projects little or no change in employment from 2025 to 2035.",
+  "statement": "BLS counted about 1.5 million teacher assistants in 2025, with a median annual wage of $36,780 in May 2025.",
   "claim": "data",
   "figures": [
    "1.5 million",
    "$36,780",
-   "2025",
-   "2035"
+   "2025"
   ],
   "source": "SRC-6430",
   "anchor": [
    "The median annual wage for teacher assistants was $36,780 in May 2025.",
-   "Teacher assistants held about 1.5 million jobs in 2025.",
-   "Employment of teacher assistants is projected to show little or no change from 2025 to 2035."
+   "Teacher assistants held about 1.5 million jobs in 2025."
   ],
   "locator": "Occupational Outlook Handbook, Teacher Assistants: Summary, Pay and Work Environment",
   "grade": "A",
@@ -1234,6 +1233,28 @@
   "supports": [
    "dossiers/agenda/education/1-problem.md"
   ]
+ },
+ {
+  "id": "EV-EDU-047",
+  "statement": "BLS projects little or no change in employment of teacher assistants from 2025 to 2035.",
+  "claim": "analysis",
+  "figures": [
+   "2025",
+   "2035"
+  ],
+  "source": "SRC-6430",
+  "anchor": [
+   "Employment of teacher assistants is projected to show little or no change from 2025 to 2035."
+  ],
+  "locator": "Occupational Outlook Handbook, Teacher Assistants: Summary, Pay and Work Environment",
+  "grade": "C",
+  "fact_date": "2025-05",
+  "checked": "2026-12-12",
+  "recheck": "2027-04-30",
+  "supports": [
+   "dossiers/agenda/education/1-problem.md"
+  ],
+  "context": "Bureau of Labor Statistics employment projection (Occupational Outlook Handbook, 2026), second Trump administration; a model projection, not a count."
  },
  {
   "id": "EV-EDU-100",
@@ -3440,7 +3461,7 @@
     "stance": "qualifies"
    }
   ],
-  "note": "Corroborates automatic withholding as a working collection channel while showing that income-contingent design leaves a large share of debt uncollected; the figure is a 2016 projection, and Australian thresholds, rates and indexation have changed since. England was not sourced in this pass.",
+  "note": "Corroborates automatic withholding as a working collection channel while showing that income-contingent design leaves a large share of debt uncollected; the figure is a 2016 projection, and Australian thresholds, rates and indexation have changed since. England was not sourced in this pass. The same audit's paragraph 21 gives Education's own estimate as almost thirty per cent of the debt not expected to be repaid (reviewer's reading of #701); both readings put it near a third.",
   "supports": [
    "dossiers/agenda/education/2-what-works.md"
   ]
@@ -3665,31 +3686,6 @@
   ]
  },
  {
-  "id": "EV-EDU-237",
-  "statement": "The American Statistical Association reports that all but 3 of the 102 National Center for Education Statistics employees in January 2025 were terminated in March 2025, and that NCES's staffing level was 4 as of September 2025.",
-  "claim": "data",
-  "figures": [
-   "3",
-   "102",
-   "4",
-   "2025"
-  ],
-  "source": "SRC-6537",
-  "anchor": [
-   "All but 3 of the 102 NCES employees in January were terminated in March 2025. As of September 2025, its staffing level was 4."
-  ],
-  "locator": "NCES section, Staffing",
-  "grade": "C",
-  "fact_date": "2025-09",
-  "checked": "2026-12-12",
-  "recheck": "2027-12-12",
-  "context": "Professional association of statisticians (The Nation's Data at Risk 2025); it advocates for protecting federal statistical agencies. The facts concern staffing actions at the Education Department under the second Trump administration; the counts are reported by the association, not by the department.",
-  "note": "NCES staffing reports differ by date and source: Education Week (March 2025) reported three employees and Inside Higher Ed five. Recheck against the department's staff directory.",
-  "supports": [
-   "dossiers/agenda/education/1-problem.md"
-  ]
- },
- {
   "id": "EV-EDU-238",
   "statement": "Inside Higher Ed reported in February 2025 that the Trump administration canceled nearly $900 million in Institute of Education Sciences contracts, with a department official saying 89 contracts were canceled while other organizations put the total at closer to 170.",
   "claim": "data",
@@ -3709,7 +3705,7 @@
   "checked": "2026-12-12",
   "recheck": "2027-12-12",
   "context": "Trade news outlet (Inside Higher Ed), reporting on a February 2025 action by the second Trump administration's Department of Government Efficiency effort; the department described the contracts as waste, fraud and abuse and did not release a list. The number of contracts is disputed in the report itself.",
-  "note": "Some contracts were later restored according to the American Statistical Association (EV-EDU-237); the extent is not public.",
+  "note": "Some contracts were later restored according to the American Statistical Association (EV-EDU-045); the extent is not public.",
   "supports": [
    "dossiers/agenda/education/1-problem.md"
   ]
@@ -3726,7 +3722,7 @@
   "anchor": [
    "IDEA's $14.2B state grant appropriation in FY2024 covered about 10.9% of average per-pupil spending."
   ],
-  "grade": "C",
+  "grade": "D",
   "fact_date": "2026-10",
   "checked": "2026-12-12",
   "recheck": "2027-06-30",
@@ -3734,7 +3730,8 @@
   "supports": [
    "dossiers/agenda/education/1-problem.md",
    "dossiers/agenda/education/3-design.md"
-  ]
+  ],
+  "note": "Restates the legacy session's figure; the CRS source itself is EV-EDU-010 (grade A), which the dossier cites for the figure."
  },
  {
   "id": "EV-EDU-301",
@@ -4064,7 +4061,7 @@
   "anchor": [
    "**Education Department structure.** As of June 2026, ED had signed 14 interagency agreements with six agencies moving at least 148 programs; on 16 June it announced special education would move to HHS and civil rights enforcement to DOJ."
   ],
-  "grade": "C",
+  "grade": "D",
   "fact_date": "2026-06",
   "checked": "2026-12-12",
   "recheck": "2027-06-30",

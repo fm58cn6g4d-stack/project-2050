@@ -61,7 +61,7 @@ Role: section 2 of the education dossier: the research on each fork in section 3
 ## 10. Research and data
 
 - The National Academies found in 2022 that the Institute of Education Sciences was held back by a modest budget compared with other federal science agencies and asked Congress to re-examine it (National Academies, 2022) [EV-EDU-236].
-- In 2025 about $900 million of the Institute's contracts were cancelled (Inside Higher Ed, 2025) [EV-EDU-238], and all but 3 of the 102 staff of the National Center for Education Statistics were let go, leaving 4 by September 2025 (American Statistical Association, 2025) [EV-EDU-237]. Other reports give 3 or 5.
+- In 2025 about $900 million of the Institute's contracts were cancelled (Inside Higher Ed, 2025) [EV-EDU-238], and all but 3 of the 102 staff of the National Center for Education Statistics were let go, leaving 4 by September 2025 (American Statistical Association, 2025) [EV-EDU-045]. Other reports give 3 or 5.
 - **What it means for the design:** memo 6's rebuilt research system is a precondition for knowing whether the rest of the dossier works.
 
 ## Failures to avoid

@@ -6,7 +6,7 @@ Role: section 3 of the education dossier: the baseline in 2029, what is already 
 
 - **One batch.** Six memos and twelve yes-or-no points, so Espen can answer once. Each memo and point is decided on its own (`charter/STANDARDS.md`, "Decision memos").
 - **Legacy designs are options** (`DEC-2026-10-30-02`, `DEC-2026-11-13-15`): the October 2026 education file's choices (EDU-1B's $30 billion Title I floor, EDU-2A's 40% IDEA path, EDU-4B's $60,000 teacher floor, EDU-5A's Pell and "SAVE-style" repayment, EDU-6A, EDU-7's repeal, EDU-8 and EDU-10) appear as options, kept, changed or dropped on the evidence.
-- **Report, don't gate** (`DEC-2026-11-10-05`): every option's cost is reported, with its quick "cost to the goals" estimate (`models/tools/goal_cost.py --estimate`), marked as an estimate until booked. Three memos (1, 2 and 3) offer options that change booked debt by 0.05 points or more, so those options sit on the Commitments shelf of Espen's sheet.
+- **Report, don't gate** (`DEC-2026-11-10-05`): every option's cost is reported, with its quick "cost to the goals" estimate (`models/tools/goal_cost.py --estimate`), marked as an estimate until booked. Five memos (1, 2, 3, 5 and 6) offer options that change booked debt by 0.05 points or more, and memos 2 B, 3 part 2 (b) and 6 B are recommendations that do; memo 4 changes a structural commitment. All six memos sit on the Commitments shelf of Espen's sheet (`memos/README.md`).
 - **Guide, don't police** (`DEC-2026-11-09-13`, `DEC-2026-11-13-08`): each recommendation says what burden it adds; the recommended designs use existing formulas, rosters and tax records, with no new application for families, students or teachers.
 - **Time frame** (`DEC-2026-10-29-01`): the baseline is the law as it will stand in 2029; recommendations are dated from 2029.
 
@@ -33,7 +33,7 @@ Section 1, part 9. In short: Title I and IDEA at appropriated levels with IDEA n
 
 | Fork | Memo | Options | Recommended | Cost to the goals of the recommendation |
 | --- | --- | --- | --- | --- |
-| 1. Title I and special education | `memos/1-title-i-and-idea.md` | A the booked amounts as a mandatory promise; B IDEA to 40%; C the fund's full scope; D the same money moved toward IDEA | **A** | About +0.0 points of FY2056 debt ($2B once) |
+| 1. Title I and special education | `memos/1-title-i-and-idea.md` | A the booked amounts as a mandatory promise; B IDEA to 40%; C the fund's full scope; D the same money moved toward IDEA | **A** | About +0.0 points of FY2056 debt ($2B and $1B once) |
 | 2. Teachers and school staff | `memos/2-teachers-and-staff.md` | A pipeline only; B pay where it is hardest to staff, plus mental-health staff; C the legacy $60,000 floor through declining grants; D a permanent federal floor | **B** | About +0.3 points |
 | 3. Paying for college | `memos/3-college-costs.md` | Part 1: A legacy with a SAVE-style plan; B Pell first, repayment fixed at the bottom; C free community college in place of the repayment piece; D double Pell. Part 2: (a) no credit; (b) the $500 credit for dependent students; (c) a Pell living allowance | **B; (b)** | B as booked; (b) about +0.1 points |
 | 4. The Education Department | `memos/4-education-department.md` | A restore in law with protected core offices; B A plus an independent civil-rights commission; C a new successor department; D accept the moves with guarantees | **A** | None beyond CAP-7's booked line |

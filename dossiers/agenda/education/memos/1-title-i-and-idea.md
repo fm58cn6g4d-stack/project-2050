@@ -51,9 +51,9 @@ So the question: **keep the booked amounts and decide how they are delivered, or
 - *Why not:* it gives up the part of the money aimed at poverty, where sustained school spending does most (Jackson, Johnson and Persico, Quarterly Journal of Economics, 2016) [EV-EDU-200].
 
 **Cost to the goals** (quick estimates, `models/tools/goal_cost.py --estimate`; marked as estimates until booked):
-- A: $2B cost once in FY2033. About +0.0 points of FY2056 debt (96.6% → about 96.6%). FY2040 debt about +0.0 points.
-- B: 0.04% of GDP every year from FY2034 (about $17B that year). About +1.0 points of FY2056 debt (96.6% → about 97.6%); gap to under 100%: about −2.4 points. FY2040 debt about +0.3 points.
-- C: 0.05% of GDP every year from FY2033 (about $21B that year). About +1.3 points of FY2056 debt (96.6% → about 97.9%); gap to under 100%: about −2.1 points. FY2040 debt about +0.4 points.
+- A: $2B cost once in FY2033 and $1B in FY2034 (the $1.7B and $0.7B that remove the dip). About +0.0 points of FY2056 debt (96.6% → about 96.6%). FY2040 debt about +0.0 points.
+- B: a rising cost, the fund's full-scope IDEA path (`models/tools/recovery-budget/assumptions.json`) less the booked path: about 0.011% of GDP in FY2034 ($5B), 0.039% in FY2036, 0.043% in FY2040 and 0.052% by FY2056, entered as stacked yearly terms. About +1.1 points of FY2056 debt (96.6% → about 97.7%); gap to under 100%: about −2.3 points. FY2040 debt about +0.2 points.
+- C: rising the same way, about 0.007% of GDP in FY2033 ($3B), 0.048% in FY2036, 0.053% in FY2040 and 0.071% by FY2056. About +1.4 points of FY2056 debt (96.6% → about 98.0%); gap to under 100%: about −2.0 points. FY2040 debt about +0.3 points.
 - D: none (same money).
 Household tests: not estimated here; school money is a service, which A2 does not count.
 
@@ -65,4 +65,4 @@ Household tests: not estimated here; school money is a service, which A2 does no
 
 ## Question for you
 
-**Memo 1.** For Title I and special education: A, the booked amounts as a mandatory promise (recommended); B, IDEA to 40% (about +1.0 point of FY2056 debt); C, the full scope (about +1.3 points); or D, the same money moved toward IDEA?
+**Memo 1.** For Title I and special education: A, the booked amounts as a mandatory promise (recommended); B, IDEA to 40% (about +1.1 points of FY2056 debt); C, the full scope (about +1.4 points); or D, the same money moved toward IDEA?

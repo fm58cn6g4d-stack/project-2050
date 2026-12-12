@@ -12,7 +12,7 @@ Role: decision memo for Espen, fork 4 of the education design (`../3-design.md`)
 - **Research and data:** the Institute of Education Sciences lost about 90% of its staff (GAO, via Government Executive, 2026) [EV-EDU-043] and most of its contracts (memo 6).
 - **The law:** the Department's programs are still assigned to it in statute; the moves rest on agreements, and the FY2026 spending law neither undoes nor bars them (legacy education session, 2026) [EV-EDU-312].
 
-Everything else in this dossier (the formulas, the fund's grants, Pell and loans) is delivered by these offices. Democratic renewal's capacity line already holds money for the Department's rebuilding (CAP-7's "other entities" line, `dossiers/foundations/democratic-renewal/3-design.md`) and CAP-8 bars political conversion of career posts (`DEC-2026-11-17-61`).
+Everything else in this dossier (the formulas, the fund's grants, Pell and loans) is delivered by these offices. Democratic renewal's specification puts CAP-10's money in this dossier's lines (`dossiers/foundations/democratic-renewal/4-specification.md`, CAP-10); in the booking, the Department's staffing sits in CAP-7's pooled "other entities" line (`dossiers/foundations/democratic-renewal/3-design.md`), so option A needs no new line here. Which file names the money is a wording mismatch for democratic renewal's next touch, not a cost and CAP-8 bars political conversion of career posts (`DEC-2026-11-17-61`).
 
 ## The options
 
@@ -38,7 +38,7 @@ Everything else in this dossier (the formulas, the fund's grants, Pell and loans
 - *Cost:* none.
 - *Why not:* it ratifies a split no Congress voted for and spreads one set of school programs across six agencies with six sets of procedures, against the lens.
 
-**Cost to the goals:** none for A, C or D beyond CAP-7's booked line; B adds a small overhead inside it. Under 0.05 points of FY2056 debt for every option.
+**Cost to the goals:** none for A or D beyond CAP-7's booked line; B adds a small overhead inside it (under 0.05 points of FY2056 debt). C's transition cost is not estimated.
 
 ## Recommendation
 

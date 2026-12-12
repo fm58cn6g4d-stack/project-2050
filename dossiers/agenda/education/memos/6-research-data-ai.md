@@ -7,7 +7,7 @@ Role: decision memo for Espen, fork 6 of the education design (`../3-design.md`)
 ## Why it matters more than its cost
 
 - The plan's education money arrives a decade before its slower results can be measured; the legacy work warned of a "$2 trillion later, NAEP is flat" headline in 2036 (legacy education session, 2026) [EV-EDU-313]. Pre-registered, independent evaluation is the defense.
-- The 2025 cuts removed most of that capacity: about $900 million of the Institute of Education Sciences' contracts were cancelled (Inside Higher Ed, 2025) [EV-EDU-238] and about 90% of its staff cut (GAO, via Government Executive, 2026) [EV-EDU-043]; the National Center for Education Statistics, which runs NAEP and the national data, fell from 102 staff to 4 (American Statistical Association, 2025) [EV-EDU-237]. Some contracts have been reinstated [EV-EDU-046]. The National Academies had already found the Institute under-funded in 2022 [EV-EDU-236].
+- The 2025 cuts removed most of that capacity: about $900 million of the Institute of Education Sciences' contracts were cancelled (Inside Higher Ed, 2025) [EV-EDU-238] and about 90% of its staff cut (GAO, via Government Executive, 2026) [EV-EDU-043]; the National Center for Education Statistics, which runs NAEP and the national data, fell from 102 staff to 4 (American Statistical Association, 2025) [EV-EDU-045]. Some contracts have been reinstated [EV-EDU-046]. The National Academies had already found the Institute under-funded in 2022 [EV-EDU-236].
 - AI tools are spreading in classrooms faster than any rule on student data or on vendors' control of what is taught.
 
 ## The options
@@ -28,7 +28,7 @@ Role: decision memo for Espen, fork 6 of the education design (`../3-design.md`)
 **Cost to the goals** (quick estimates against the booking; marked as estimates until booked):
 - A: none.
 - B: 0.002% of GDP every year from FY2030 (about $1B that year). About +0.1 points of FY2056 debt (96.6% → about 96.7%); FY2040 debt about +0.0 points.
-- C: 0.004% of GDP every year from FY2030 (about $1B that year, rising). About +0.1 points of FY2056 debt (96.6% → about 96.8%); FY2040 debt about +0.0 points.
+- C: 0.0045% of GDP every year from FY2030 (about $2B that year: the $1.7B above). About +0.1 points of FY2056 debt (96.6% → about 96.8%); FY2040 debt about +0.1 points.
 
 ## Recommendation
 
