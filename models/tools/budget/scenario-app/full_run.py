@@ -31,7 +31,7 @@ What a full run gives, for each scenario:
 A request made on other inputs than the page's now is run on its stored changes and flagged, as the reform hand-off does.
 Standard library only, plus Node.js for the page's Core (as the app's tests use it).
 """
-import argparse, csv, datetime, json, os, subprocess, sys
+import argparse, csv, datetime, json, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", "..", "..", ".."))
@@ -187,12 +187,58 @@ def budget(sc, out):
             "flags": res["reform"].get("scenario", {}).get("flags", [])}
 
 
+def exact_thresholds(A, data, sc):
+    """The page prices a threshold at its nearest stored household-model run; a full run prices it at the value asked for
+    (Codex on #697). For each lever edit with a threshold (`runs`) at a value between stored points, run the household
+    rule at that value (household_runs.py --share) and remake the edit with it, so the budget run and the household run
+    both see the exact change. Returns (scenario, notes)."""
+    import copy
+    recs, notes, over = list(sc.get("records") or []), [], {}
+    levers = {lv["id"]: lv for lv in data["levers"]["levers"]}
+    for r in recs:
+        if r.get("kind") != "lever" or r.get("id") not in levers:
+            continue
+        for p in levers[r["id"]]["params"]:
+            v = ((r.get("rule") or {}).get("values") or {}).get(p["id"])
+            if p.get("response") != "runs" or v is None or any(abs(pt - float(v)) < 1e-9 for pt, _ in p["runs"] or []):
+                continue
+            q = subprocess.run([sys.executable, "-W", "ignore", os.path.join(HERE, "household_runs.py"), "--share", r["id"], p["id"], str(v)],
+                               capture_output=True, text=True, cwd=ROOT, timeout=900)
+            if q.returncode:
+                raise RuntimeError("household_runs.py --share: " + (q.stderr or q.stdout).strip()[-1000:])
+            share = float(q.stdout.strip().splitlines()[-1])
+            over.setdefault(r["id"], {})[p["id"]] = [[float(p["plan"]), 0.0], [float(v), share]]
+            notes.append("%s at %s: run at that value (%+.1f%% of the rule's total), not the nearest stored point" % (
+                p["plain"], format(float(v), ",.0f"), 100 * share))
+    if not over:
+        return sc, notes
+    d2 = copy.deepcopy(data)
+    for lv in d2["levers"]["levers"]:
+        for p in lv["params"]:
+            if p["id"] in over.get(lv["id"], {}):
+                p["runs"] = over[lv["id"]][p["id"]]
+    new = node(A, d2, "var rs=%s; console.log(JSON.stringify(rs.map(function(r){ return r.kind==='lever' && %s.indexOf(r.id)>=0 ? Core.makeLever(r.id, r.rule.values) : r; })));" % (
+        json.dumps(recs), json.dumps(sorted(over))))
+    return dict(sc, records=new), notes
+
+
+def run_dir(out, n, doc_id):
+    """Each run's folder under `out`: its place in the listing and the document id reduced to safe characters, so a store
+    document id ("../../models/data/x", "/tmp/x") can never name a path outside `out` (the reviewer on #697)."""
+    safe = re.sub(r"[^A-Za-z0-9_-]+", "_", str(doc_id))[:60].strip("_") or "doc"
+    path = os.path.abspath(os.path.join(out, "%03d-%s" % (n, safe)))
+    if os.path.commonpath([path, os.path.abspath(out)]) != os.path.abspath(out):
+        raise SystemExit("full_run: a run folder %r would leave %s" % (path, out))
+    return path
+
+
 def run_one(A, data, sc, out, today):
     fr = dict(sc.get("full_run") or {})
     res = {"status": "done", "requested_at": fr.get("requested_at"), "key": fr.get("key"), "run_date": today,
            "inputs_sha256": data["meta"]["inputs_sha256"], "app_version": data["meta"]["app_version"],
            "inputs_match": sc.get("inputs_sha256", data["meta"]["inputs_sha256"]) == data["meta"]["inputs_sha256"]}
     try:
+        sc, res["exact"] = exact_thresholds(A, data, sc)
         res["budget"] = budget(sc, out)
         res["household"] = household(A, data, sc, out)
         res["a2"] = res["household"]["a2"]
@@ -219,8 +265,8 @@ def main(argv=None):
         A = _app()
         _, data = A.render()
         today = datetime.date.today().isoformat()
-        for i, d in want:
-            r = run_one(A, data, d, os.path.join(a.out, str(i)), today)
+        for n, (i, d) in enumerate(want):
+            r = run_one(A, data, d, run_dir(a.out, n, i), today)
             updates[i] = {"full_run": r}
             if r["status"] == "done":
                 b, h = r["budget"], r["household"]

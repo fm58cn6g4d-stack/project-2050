@@ -74,5 +74,48 @@ class FullRun(unittest.TestCase):
         self.assertEqual(h["not_in_household_run"], [])
 
 
+class Fixes(unittest.TestCase):
+    """Codex and the reviewer on #697: a split base keeps its parts' channels; a threshold between stored points runs at
+    its value; a store document id cannot name a folder outside the run folder."""
+
+    def test_a_document_id_stays_inside_the_run_folder(self):
+        out = os.path.join(ROOT, "build", "full-run")
+        for n, i in enumerate(["../../models/data/x", "/tmp/x", "..", "", "a/b\\c", "ok-id_1", None]):
+            p = FR.run_dir(out, n, i)
+            self.assertEqual(os.path.dirname(p), os.path.abspath(out), i)
+            self.assertNotIn("..", os.path.basename(p))
+        self.assertTrue(FR.run_dir(out, 5, "ok-id_1").endswith("005-ok-id_1"))
+
+    def test_a_split_base_keeps_its_parts_channels(self):
+        code = ("import sys, json; sys.path.insert(0, %r); import household_distribution as HD; "
+                "r = HD.scenario_rows({'S': {'side': 'benefit', 'base': 'tax:corp', 'rec': True, 'parts': [['wages', -0.25], ['capital', -0.75]], "
+                "'fracs': [['wages', 0.25], ['capital', 0.75]], 'path': {'2030': -100.0}, 'y2040': -10.0}, "
+                "'G': {'side': 'benefit', 'base': 'G1', 'rec': True, 'parts': [['wages', -0.25], ['capital', -0.75]], "
+                "'fracs': [['wages', 0.25], ['capital', 0.75]], 'path': {'2030': -100.0}, 'y2040': -10.0}}); "
+                "print(json.dumps({k: [v['channel'], v['y2040'], v['path'][2030]] for k, v in r.items()}))") % FR.BOOKINGS
+        r = subprocess.run([sys.executable, "-W", "ignore", "-c", code], capture_output=True, text=True, cwd=ROOT, timeout=600)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        o = json.loads(r.stdout.strip().splitlines()[-1])
+        for b in ("S", "G"):
+            self.assertEqual(o[b + "|wages"], ["earnings", -2.5, -25.0])
+            self.assertEqual(o[b + "|capital"], ["capital", -7.5, -75.0])   # capital income: not in A2
+
+    def test_a_threshold_between_stored_points_runs_at_its_value(self):
+        A = FR._app()
+        _, data = A.render()
+        recs = FR.node(A, data, "console.log(JSON.stringify([Core.makeLever('SURTAX',{line_single:190000}), Core.makeLever('SURTAX',{line_single:200000})]));")
+        sc, notes = FR.exact_thresholds(A, data, {"records": [recs[0]]})
+        same, notes2 = FR.exact_thresholds(A, data, {"records": [recs[1]]})
+        self.assertEqual(notes2, [])                               # a stored point needs no new run
+        self.assertEqual(same["records"], [recs[1]])
+        self.assertEqual(len(notes), 1)
+        self.assertIn("190,000", notes[0])
+        rv = lambda r: sum(sum(q["d"]) for q in r["revparts"])   # noqa: E731
+        a, b, page = rv(sc["records"][0]), rv(recs[1]), rv(recs[0])
+        self.assertEqual(page, b)                                  # the page priced $190,000 at the $200,000 run
+        self.assertLess(abs(a), abs(b))                            # the exact run loses less at the lower line
+        self.assertGreater(abs(a), 0)
+
+
 if __name__ == "__main__":
     unittest.main()

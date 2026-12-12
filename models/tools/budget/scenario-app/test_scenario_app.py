@@ -910,6 +910,13 @@ console.log(JSON.stringify({live:Core.leverLive(p), badge:p.badge, run:Core.leve
         self.assertIn("priced at the nearest stored household-model run, $200,000 of AGI", o["text"])
         self.assertTrue(o["plan"])
         self.assertRegex(o["date"], r"^\d{4}-\d{2}-\d{2}$")
+        # a rate scales the threshold-adjusted cost (Codex on #697): INC-1U at 0% costs nothing whatever its pay floor
+        o = node("var a=Core.recordTotal(Core.makeLever('INC1-UPPER',{rate:0,pay_floor:40000})), b=Core.recordTotal(Core.makeLever('INC1-UPPER',{rate:0})), c=Core.recordTotal(Core.makeLever('INC1-UPPER',{rate:2.545,pay_floor:40000})), d=Core.recordTotal(Core.makeLever('INC1-UPPER',{pay_floor:40000})), e=Core.recordTotal(Core.makeLever('INC1-UPPER',{rate:2.545})); console.log(JSON.stringify({a:a,b:b,c:c,d:d,e:e}));")
+        for x, y in zip(o["a"], o["b"]):
+            self.assertAlmostEqual(x, y, delta=1e-6)
+        i = A.YB.index(2040)
+        booked = o["e"][i] * -2   # half the rate removes half the booked line: the booked line is twice that saving
+        self.assertAlmostEqual(o["c"][i], (booked + o["d"][i]) / 2 - booked, delta=2)   # half the rate of the threshold-adjusted cost
 
     def test_ask_for_a_full_run(self):
         """Round 3 step 7, part 2: the request a saved scenario carries, and the stored result shown beside the page's own

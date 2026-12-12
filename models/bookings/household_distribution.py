@@ -570,6 +570,28 @@ def markdown(d):
     return '\n'.join(L)
 
 
+def scenario_rows(extra):
+    """A full run's rows (JSON from full_run.py) as build() takes them. A row on a split base (the corporate rows in
+    SPLIT, or a tax line whose key mixes pay and capital) becomes one row per key part, each on that part's channel, as
+    the booked rows are classed (Codex on #697): the workers' 25% is earnings, the owners' 75% capital income, which
+    A2 leaves out."""
+    out = {}
+    for rid, r in extra.items():
+        fracs = [tuple(x) for x in r['fracs']]
+        path = {int(y): v for y, v in r['path'].items()}
+        base = r.get('base') or ''
+        split = base in SPLIT or (base.startswith('tax:') and len(fracs) > 1 and any(k in PART_CHANNEL for k, _ in fracs))
+        if split:
+            for k, c in fracs:
+                out['%s|%s' % (rid, k)] = dict(r, parts=[(k, c * sum(path.values()) / 1000)], fracs=[(k, 1.0)],
+                                               path={y: v * c for y, v in path.items()}, y2040=r.get('y2040', 0.0) * c,
+                                               channel=PART_CHANNEL.get(k, 'taxes'))
+        else:
+            out[rid] = dict(r, parts=[tuple(x) for x in r['parts']], fracs=fracs, path=path,
+                            channel=r.get('channel') or ROW_CHANNEL.get(base, 'taxes' if r.get('rec') else 'cash'))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--write', action='store_true')
@@ -580,12 +602,7 @@ def main():
     if a.scenario_rows:
         with open(a.scenario_rows) as f:
             extra = json.load(f)
-        for r in extra.values():
-            r['parts'] = [tuple(x) for x in r['parts']]
-            r['fracs'] = [tuple(x) for x in r['fracs']]
-            r['path'] = {int(y): v for y, v in r['path'].items()}
-            r.setdefault('channel', ROW_CHANNEL.get(r.get('base'), 'taxes' if r.get('rec') else 'cash'))
-        d = build(extra)
+        d = build(scenario_rows(extra))
         if a.hh_out:
             with open(a.hh_out, 'w') as f:
                 json.dump({str(k): v for k, v in (d['hh2040'] or {}).items()}, f)

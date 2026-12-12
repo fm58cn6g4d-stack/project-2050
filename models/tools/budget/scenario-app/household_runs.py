@@ -20,7 +20,7 @@ plan's values; `levers.py` prices it on the booked line's FY2040 amount ("priced
 The file keeps each row's run date when a new run gives the same figures, so `--check` compares figures, not dates.
 Standard library only (the household model's own modules).
 """
-import argparse, csv, datetime, io, os, sys
+import argparse, csv, datetime, io, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", "..", "..", ".."))
@@ -115,6 +115,20 @@ def runs():
     return out
 
 
+def share_at(lid, pid, value):
+    """A threshold's change in its rule's total at `value`, as a share of the total at the plan's value: the same run
+    as a stored point, at any value (a full run prices a threshold exactly with it; full_run.py)."""
+    budget, rules, run = _household()
+    spec = next(t for t in THRESHOLDS if t[0] == lid and t[1] == pid)
+    _, _, rule, prefix, name, follow, _, _ = spec
+    B = budget.baseline(2029)
+    L, units = B["law"], B["units"]
+    P0, fn = rules.plan(prefix), rules.RULES[rule]
+    c0 = sum(u["weight"] * fn(u, L, P0) for u in units)
+    c1 = sum(u["weight"] * fn(u, L, follow(P0, float(value))) for u in units)
+    return (c1 - c0) / c0 + 0.0
+
+
 def render(rows, old=None):
     """The CSV text; a row keeps its old run date and model version when its figures are unchanged, else today's."""
     today = datetime.date.today().isoformat()
@@ -139,7 +153,12 @@ def read(path=OUT):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--check", action="store_true", help="fail if household-runs.csv is not what a run gives")
+    ap.add_argument("--share", nargs=3, metavar=("LEVER", "PARAM", "VALUE"),
+                    help="print a threshold's share at VALUE as JSON (a full run's exact price) and write nothing")
     a = ap.parse_args()
+    if a.share:
+        print(json.dumps(share_at(a.share[0], a.share[1], a.share[2])))
+        return
     rows, old = runs(), read()
     if a.check:
         if [{k: r[k] for k in FIGURES} for r in old] != [{k: r[k] for k in FIGURES} for r in rows]:

@@ -963,13 +963,16 @@ var Core = (function () {
     var meas = tl ? [] : all.filter(function (s) { return s.p.pu_share != null || s.p.response === "runs"; }), sc = all.filter(function (s) { return meas.indexOf(s) < 0; });
     sc.forEach(function (s) { tot += s.share; });
     if (all.length) {
-      var add = tot <= 1 + 1e-9, m = path.map(function () { return 1; });
-      meas.forEach(function (s) { var f = leverFactor(s.p, vals(s.p), null); for (var i = 0; i < m.length; i++) m[i] += s.share * f; });
+      // measured parameters (an amount's per-unit share, a threshold's stored run) add among themselves, each measured on the
+      // whole provision; the result then multiplies with the other scale parameters (a rate scales the threshold-adjusted
+      // cost: INC-1U at a 0% rate costs nothing whatever its pay floor; Codex on #697)
+      var add = tot <= 1 + 1e-9, m = path.map(function () { return 1; }), mm = path.map(function () { return 1; });
+      meas.forEach(function (s) { var f = leverFactor(s.p, vals(s.p), null); for (var i = 0; i < mm.length; i++) mm[i] += s.share * f; });
       sc.forEach(function (s) {
         var v = vals(s.p), f = leverFactor(s.p, v, tl);
         for (var i = 0; i < m.length; i++) { var fi = pts ? (pts[i] > 0 ? (v - s.p.plan) / pts[i] : 0) : f; m[i] = add ? m[i] + s.share * fi : m[i] * (1 + s.share * fi); }
       });
-      out = out.map(function (v, i) { return v * m[i]; });
+      out = out.map(function (v, i) { return v * m[i] * mm[i]; });
     }
     ps.forEach(function (s) {
       if (s.p.response !== "stretch") return;
@@ -1370,6 +1373,7 @@ var Core = (function () {
     if (fr.a2_note) out.notes.push(fr.a2_note);
     if ((b.not_recomputed || []).length) out.notes.push("Not in the budget run: " + b.not_recomputed.join(", ") + ".");
     if (fr.inputs_match === false) out.notes.push("The scenario was saved on other inputs; the run used its stored changes.");
+    (fr.exact || []).forEach(function (n) { out.notes.push("Threshold " + n + "."); });
     return out;
   }
   Core.fullRunKey = fullRunKey; Core.fullRunRequest = fullRunRequest; Core.fullRunView = fullRunView;
