@@ -67,9 +67,12 @@ APP_BUILDER = P("models", "tools", "budget", "scenario-app", "build_scenario_app
 YEARS = list(range(2029, 2057))
 LEVER_COUNT = 25   # DEC-2026-12-11-15: the design's first 25 levers, no additions
 COLUMNS = ["lever_id", "param_id", "name", "plain", "synonyms", "area", "unit", "plan_value", "current_law_value",
-           "min", "max", "step", "indexed", "moves", "response", "per_unit_fy2040", "per_unit_share", "per_unit_basis", "badge",
+           "min", "max", "step", "indexed", "moves", "response", "per_unit_fy2040", "per_unit_share", "runs", "per_unit_basis", "badge",
            "incidence_key", "source", "plan_source"]
 RESPONSES = ("shift", "stretch", "per_unit", "scale_booked", "runs", "none")
+# `runs` (step 7): the household model run at a few points of a threshold, stored in household-runs.csv; the `runs`
+# column holds them as "point:share;..." (the share of the moved rows each point changes them by) and the value is
+# priced at the nearest stored point (ties to the plan's side)
 BADGES = ("live-exact", "live-estimate", "full-run", "not-modeled")
 TAX_OFFSET = 0.25   # CBO's and JCT's income and payroll tax offset, as the app counts it (build_scenario_app.TAX_OFFSET)
 STRETCH_MAX = 10
@@ -152,6 +155,9 @@ _SOURCE = {
     # FAM-1's amounts and INC-1's upper tier: the household model's plan parameters (step 7 lifted them out of rules.py)
     "plan-parameters.csv fam1.amount_6_17": lambda: float(_csv(HH_PLAN)["fam1.amount_6_17"]["value"]),
     "plan-parameters.csv fam1.amount_under_6": lambda: float(_csv(HH_PLAN)["fam1.amount_under_6"]["value"]),
+    "plan-parameters.csv fam1.po_first_joint": lambda: float(_csv(HH_PLAN)["fam1.po_first_joint"]["value"]),
+    "plan-parameters.csv c20.line_other": lambda: float(_csv(HH_PLAN)["c20.line_other"]["value"]),
+    "plan-parameters.csv inc1u.pay_floor": lambda: float(_csv(HH_PLAN)["inc1u.pay_floor"]["value"]),
     "ledger-bills.csv EDU-5 (Pell maximum)": lambda: float(re.search(r"Pell maximum to \$([\d,]+)", _bill_text("EDU-5")).group(1).replace(",", "")),
     "ledger-bills.csv INC-2B (deduction to)": lambda: float(re.search(r"from (\d+)% to (\d+)%", _bill_text("INC-2B")).group(2)),
     "plan-parameters.csv inc1u.rate x 100": lambda: round(100 * float(_csv(HH_PLAN)["inc1u.rate"]["value"]), 6),
@@ -288,11 +294,39 @@ def _lever(lid, name, area, synonyms, source, params):
 
 
 def _p(param_id, plain, unit, plan_source, cl, lo, hi, step, moves, response, badge, indexed="", per_unit=None,
-       per_unit_basis="", incidence="", per_unit_share=None):
+       per_unit_basis="", incidence="", per_unit_share=None, runs=None):
     return {"param_id": param_id, "plain": plain, "unit": unit, "plan_source": plan_source, "current_law_value": cl,
             "min": lo, "max": hi, "step": step, "moves": moves, "response": response, "badge": badge, "indexed": indexed,
             "per_unit": per_unit, "per_unit_basis": per_unit_basis, "incidence_key": incidence,
-            "per_unit_share": per_unit_share}
+            "per_unit_share": per_unit_share, "runs": runs}
+
+
+def stored_runs(lid, pid):
+    """A threshold lever's stored household-model runs: ("point:share;...", basis text). The share is the run's change
+    in the rule's total as a share of it at the plan's value, applied to the lever's moved rows."""
+    with open(HH_RUNS, newline="", encoding="utf-8") as f:
+        rs = [r for r in csv.DictReader(f) if (r["lever_id"], r["param_id"], r["kind"]) == (lid, pid, "runs")]
+    if not rs:
+        raise KeyError("household-runs.csv: no stored runs for %s.%s (run household_runs.py)" % (lid, pid))
+    pts = ";".join("%s:%s" % (r["point"], r["change_share"]) for r in rs)
+    dates = sorted({r["run_date"] for r in rs})
+    basis = ("stored household-model runs (household_runs.py, MOD-household %s, run %s) at %s; the page prices a value "
+             "at the nearest stored point, said on the card, and moves the lever's lines by that point's share of the "
+             "rule's total (static, full take-up, 2029 law, priced on the booked path). Rule total at the plan's value: "
+             "$%.2fB a year in 2029") % (rs[0]["model_version"], " and ".join(dates),
+                                         ", ".join("$" + format(float(r["point"]), ",.0f") for r in rs),
+                                         abs(float(rs[0]["plan_cost_bn_2029"])))
+    return pts, basis
+
+
+def parse_runs(s):
+    """'75000:-0.25;150000:0' -> [(point, share)], sorted by point."""
+    return sorted((float(a), float(b)) for a, b in (x.split(":") for x in filter(None, s.split(";"))))
+
+
+def nearest_run(runs, value, plan):
+    """The stored point nearest `value` (ties go to the one nearer the plan's value): (point, share)."""
+    return min(runs, key=lambda r: (abs(r[0] - value), abs(r[0] - plan)))
 
 
 def household_run(lid, pid, kind="per_unit"):
@@ -403,6 +437,9 @@ def levers(rows=None):
     snap = source_value("ledger-bills.csv INC-2B (deduction to)")
     inc1u = source_value("plan-parameters.csv inc1u.rate x 100")
     fam1_mv = "FAM-1:out:1;FAM-1:rec:1;FAM-1E:out:1"
+    po_runs, po_basis = stored_runs("CHILD-BENEFIT", "phaseout_joint")
+    sl_runs, sl_basis = stored_runs("SURTAX", "line_single")
+    pf_runs, pf_basis = stored_runs("INC1-UPPER", "pay_floor")
     pu617, sh617, basis617 = measured_per_unit(rows, "CHILD-BENEFIT", "amount_6_17", fam1_mv)
     pu6, sh6, basis6 = measured_per_unit(rows, "CHILD-BENEFIT", "amount_under_6", fam1_mv)
     ctc_month = round(float(_csv(HH_PARAMS)["ctc"]["value"]) / 12)
@@ -441,6 +478,12 @@ def levers(rows=None):
                incidence="SURg;SUR3g"),
             _p("start", "First year of the surtax", "FY", "fiscal_revision.SUR_START", "", 2030, 2040, 1, sur_mv, "shift",
                "live-exact"),
+            _p("line_single", "Surtax line, single (joint at twice it)", "$ of AGI", "plan-parameters.csv c20.line_other",
+               "", 50000, 500000, 5000, "SETTLEMENT-S14:rec:1;SETTLEMENT-S23:rec:1", "runs", "full-run", runs=sl_runs,
+               per_unit_basis=sl_basis + ". The stack cap's netting stays as booked (it nets the surtax at the very top, "
+                              "whom a line under $500,000 barely moves); the CPS top-codes high incomes, so the base "
+                              "above a high line is understated and a higher line's loss overstated. Lines above about "
+                              "$1M are not modeled (design step 8)", incidence="SURg;SUR3g"),
         ]),
         _lever("CORP-RATE", "The corporate tax rate", "taxes on top incomes",
                "corporate tax; corporations; business tax; G1",
@@ -511,6 +554,9 @@ def levers(rows=None):
                "plan-parameters.csv fam1.amount_under_6", ctc_month, 250, 540, 10,
                fam1_mv, "per_unit", "live-estimate", indexed="as the 6-17 amount, times this amount over it",
                per_unit=pu6, per_unit_share=sh6, per_unit_basis=basis6, incidence="F1"),
+            _p("phaseout_joint", "Phase-out starts, joint return (other returns at 75% of it)", "$ of AGI",
+               "plan-parameters.csv fam1.po_first_joint", "", 75000, 300000, 5000, fam1_mv, "runs", "full-run",
+               indexed="CPI-U from 2022, $5,000 steps", runs=po_runs, per_unit_basis=po_basis, incidence="F1"),
         ] + own["CHILD-BENEFIT"]),
         _lever("PELL", "The maximum Pell grant (EDU-5)", "education",
                "Pell; college; student aid; tuition; higher education",
@@ -541,6 +587,10 @@ def levers(rows=None):
                indexed="chained CPI-U from 2026, $10 steps", per_unit=_fy40(rows, "INC-1U", "out") / inc1u,
                per_unit_basis="the rule's cost is in proportion to the rate (static, full take-up), so the booked line "
                               "scales exactly"),
+            _p("pay_floor", "Pay floor: pay below this counts for nothing (per worker, 2026 dollars)", "$ of pay",
+               "plan-parameters.csv inc1u.pay_floor", "", 40000, 90000, 1000, "INC-1U:out:1", "runs", "full-run",
+               indexed="chained CPI-U from 2026, $10 steps", runs=pf_runs,
+               per_unit_basis=pf_basis + ". The cap stays at $100,000; the rate stays the plan's (it multiplies)"),
         ] + own["INC1-UPPER"]),
     ]
     for lid, (name, area, syn, src) in TIMING.items():
@@ -560,6 +610,7 @@ def rows_out(rows=None):
                 "step": _num(p["step"]), "indexed": p["indexed"], "moves": p["moves"], "response": p["response"],
                 "per_unit_fy2040": "" if p["per_unit"] is None else "%.6g" % p["per_unit"],
                 "per_unit_share": "" if p.get("per_unit_share") is None else "%.6g" % p["per_unit_share"],
+                "runs": p.get("runs") or "",
                 "per_unit_basis": p["per_unit_basis"], "badge": p["badge"], "incidence_key": p["incidence_key"],
                 "source": lv["source"], "plan_source": p["plan_source"]})
     return out
@@ -609,6 +660,12 @@ def delta(row, value, booked):
             for y in YEARS:
                 n = surtax_netting_points(y)
                 out[y] += sign * (v - pv) * (path[y] / n if n else 0.0)
+            continue
+        if row["response"] == "runs":
+            # a threshold: the nearest stored household-model run's share of the moved rows (zero at the plan's point)
+            pt, f = nearest_run(parse_runs(row["runs"]), v, pv)
+            for y in YEARS:
+                out[y] += sign * share * f * path[y]
             continue
         if row["response"] in ("per_unit", "scale_booked"):
             zero = 0.0 if rid.startswith("tax:") else cl   # a plan line is the change from current law
@@ -677,7 +734,15 @@ def check(reg=None, booked=None):
             probs.append("%s: unknown response %r" % (tag, r["response"]))
         if r["badge"] not in BADGES:
             probs.append("%s: unknown badge %r" % (tag, r["badge"]))
-        if r["response"] in ("shift", "stretch", "per_unit", "scale_booked") and all((m[0], m[1]) in booked for m in mv):
+        if r["response"] == "runs":
+            rs = parse_runs(r.get("runs", ""))
+            if not rs:
+                probs.append("%s: a runs parameter with no stored runs" % tag)
+            elif dict(rs).get(pv) != 0.0:
+                probs.append("%s: the stored runs have no plan point (%s) at a zero change" % (tag, r["plan_value"]))
+            elif min(p for p, _ in rs) > lo or max(p for p, _ in rs) < hi:
+                probs.append("%s: the stored runs do not span its range %s-%s" % (tag, r["min"], r["max"]))
+        if r["response"] in ("shift", "stretch", "per_unit", "scale_booked", "runs") and all((m[0], m[1]) in booked for m in mv):
             d = delta(r, r["plan_value"], booked)
             if any(abs(x) > 1e-9 for x in d.values()):
                 probs.append("%s: at the plan's value it still changes the budget" % tag)

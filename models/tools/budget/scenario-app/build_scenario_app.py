@@ -43,7 +43,7 @@ import build_ledger as BL     # noqa: E402
 
 TEMPLATE = os.path.join(HERE, "scenario-template.html")
 OUT = os.path.join(HERE, "scenario-app.html")
-APP_VERSION = "0.6.6"   # 0.6.6: round 3 step 7 (part 1), the child benefit's amounts priced by one household-model run each; 0.6.5: step 5's follow-up, paid leave's contributions and the VAT spread gross as D3 counts them (Codex on #692); round 3 step 5: the six goals in one table, badged, and who gains and who pays by income fifth in FY2040 from the D3 keys, with what the year hides; step 6 (0.6.3): the balancer, "What else must give?" (pick another lever and the page sizes it to hold FY2056 debt at the booked figure or under the goal, then fills its card; nothing is applied); step 2: the lever card (the registry's policies as cards of their own numbers, linked lines moving together, one lever per line); step 4 (round 3): program groups by appropriation title for defense and the VA, built from the ledger's account names, with the share of the agency's outlays they cover; v6 (round 3) step 3: one search across everything, levers first, a browse list by plan area; v5 step 2: budget authority for groups, the economy's feedback and people's response as labeled ranges; step 1: every plan line named, the page reordered, charts that fit the screen and zoom; v4 step 4: the budget by category; step 3: fund-paid lines counted with the fund's rule; step 2: the trust funds (Social Security's reserves and 75-year balance), the payroll and excise offset, interest per edit
+APP_VERSION = "0.6.7"   # 0.6.7: round 3 step 7 (part 2), threshold levers priced at stored household-model runs and "Ask for a full run"; 0.6.6: round 3 step 7 (part 1), the child benefit's amounts priced by one household-model run each; 0.6.5: step 5's follow-up, paid leave's contributions and the VAT spread gross as D3 counts them (Codex on #692); round 3 step 5: the six goals in one table, badged, and who gains and who pays by income fifth in FY2040 from the D3 keys, with what the year hides; step 6 (0.6.3): the balancer, "What else must give?" (pick another lever and the page sizes it to hold FY2056 debt at the booked figure or under the goal, then fills its card; nothing is applied); step 2: the lever card (the registry's policies as cards of their own numbers, linked lines moving together, one lever per line); step 4 (round 3): program groups by appropriation title for defense and the VA, built from the ledger's account names, with the share of the agency's outlays they cover; v6 (round 3) step 3: one search across everything, levers first, a browse list by plan area; v5 step 2: budget authority for groups, the economy's feedback and people's response as labeled ranges; step 1: every plan line named, the page reordered, charts that fit the screen and zoom; v4 step 4: the budget by category; step 3: fund-paid lines counted with the fund's rule; step 2: the trust funds (Social Security's reserves and 75-year balance), the payroll and excise offset, interest per edit
 YB = list(range(2029, 2057))          # the whole-budget years the page shows
 EDIT = list(range(2029, 2037))        # years an edit sets by account; after FY2036 it holds its FY2036 share of GDP
 HIST_SHOWN = 2015                     # the page's charts start here (FY2015-2024 gives the pre-2025 reference)
@@ -749,7 +749,7 @@ def tax_data(audit_csv=None):
 # part. The page's arithmetic for each response kind is in the template's Core (`makeLever`).
 LEVERS_PY = os.path.join(HERE, "levers.py")
 LEVERS_CSV = os.path.join(ROOT, "models", "data", "budget", "scenario-app", "levers.csv")
-LIVE_RESPONSES = ("shift", "stretch", "per_unit", "scale_booked")   # what the page computes now; `runs` and `none` only show their badge
+LIVE_RESPONSES = ("shift", "stretch", "per_unit", "scale_booked", "runs")   # what the page computes now (`runs` at the nearest stored household-model run, step 7); `none` only shows its badge
 LOCK_PAID_WITH = {"SETTLEMENT-S16": "SETTLEMENT-S15"}                # a locked line a lever may move: it moves together with the line that pays it
 
 
@@ -819,7 +819,9 @@ def lever_data(pl, tx):
             params.append({"id": r["param_id"], "plain": r["plain"], "unit": r["unit"], "plan": num(r["plan_value"]), "law": num(r["current_law_value"]),
                            "min": num(r["min"]), "max": num(r["max"]), "step": num(r["step"]), "indexed": r["indexed"],
                            "moves": [[a, b, c] for a, b, c in moves], "response": r["response"], "per_unit": num(r["per_unit_fy2040"]),
-                           "pu_share": num(r["per_unit_share"]), "basis": r["per_unit_basis"], "badge": r["badge"], "key": r["incidence_key"]})
+                           "pu_share": num(r["per_unit_share"]), "basis": r["per_unit_basis"],
+                           "runs": [[a, b] for a, b in LV.parse_runs(r["runs"])] if r.get("runs") else None,
+                           "run_date": (re.search(r"run (\d{4}-\d{2}-\d{2})", r["per_unit_basis"]) or [None, None])[1] if r.get("runs") else None, "badge": r["badge"], "key": r["incidence_key"]})
         timing = first["lever_id"].startswith("T-")
         sentence = sent.get(lid) or "Holds the first year and the years to phase in of %d bill line%s in %s: when they start paying." % (
             len(params) // 2, "" if len(params) == 2 else "s", first["area"])
@@ -1124,6 +1126,7 @@ def fifths_data(pl, tx, levers):
                 for q in range(5):
                     v[q] += x[1] * rv[q]
             e[side] = {"v": [round(a, 8) for a in v], "w": round(sum(x[1] for x in lst), 6), "rows": [x[0] for x in lst],
+                       "rw": [[x[0], x[1]] for x in lst],   # each row's weight (step 7's full run spreads each row on its own key)
                        "split": any(len(x) > 2 for x in lst), "conv": not lst}
         lines[lid] = e
     tax = {}

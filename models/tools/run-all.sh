@@ -210,6 +210,9 @@ echo "== 8c5b. household distribution (R05/R06: earnings, cash and resources by 
 @ goals after recovery-budget whole-federal booking-household-reconciliation booking-household-distribution ~1
 echo "== 8c5c. the goals in one table (the merge gate's headline list reads the committed copy; after the household notes' own checks, so it never reads a stale note)"
 python3 "$TOOLS"/goal_cost.py --goals-out "$BUILD/goals.csv" --budget "$BUILD/whole-federal-budget.csv" --recovery "$BUILD/recovery-budget.json"
+@ full-run after booking-household-distribution goals ~75
+echo "== 8c5d. the scenario app's full run (round 3 step 7): full_run.py end to end; no edits gives the booked goals"
+BUILD="$BUILD" python3 -W ignore::ResourceWarning "$TOOLS"/budget/scenario-app/test_full_run.py 2>&1 | tail -1
 
 @ booking-health-financing after ledger recovery-budget ~15 cache
 echo "== 8c. health financing booking check (package E, unified contribution: DEC-2026-11-15-05 to -29)"; BUILD="$BUILD" python3 -W ignore::ResourceWarning "$BOOKINGS"/test_fiscal_health_financing.py 2>&1 | tail -1

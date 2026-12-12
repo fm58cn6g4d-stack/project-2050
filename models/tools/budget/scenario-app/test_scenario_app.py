@@ -823,7 +823,7 @@ console.log(JSON.stringify(out));""" % I40)
                 step = x["one"] - float(r["plan_value"])
                 self.assertAlmostEqual(x["d1"], x["pu"] * step, delta=max(0.01, 0.002 * abs(x["pu"] * step)), msg="%s.%s per unit" % (r["lever_id"], r["param_id"]))
             checked += 1
-        self.assertEqual(set(kinds), {"shift", "stretch", "per_unit", "scale_booked"})   # every live kind is in the registry and was run
+        self.assertEqual(set(kinds), {"shift", "stretch", "per_unit", "scale_booked", "runs"})   # every live kind is in the registry and was run
         self.assertGreater(checked, 170)
 
     def test_linked_lines_move_together(self):
@@ -876,6 +876,82 @@ console.log(JSON.stringify({live:[Core.leverLive(p),Core.leverLive(q)], badge:[p
         self.assertEqual(o["lines"], ["FAM-1:out", "FAM-1:rec", "FAM-1E:out"])  # FAM-1 and its FY2029 start row together
         self.assertTrue(o["back"])
         self.assertIn("A month per child aged 6-17: $340 a month (the plan's $300 a month)", o["text"])
+
+    def test_thresholds_are_priced_at_the_nearest_stored_run(self):
+        """Round 3 step 7, part 2: the child benefit's phase-out line, the surtax's line and INC-1's upper tier's pay floor
+        are `runs` parameters (badged full-run): the household model was run at a few points (household-runs.csv), and a
+        value is priced at the nearest stored point, whose share moves the lever's lines; the change list says so."""
+        runs = {}
+        for r in csv.DictReader(open(os.path.join(A.ROOT, "models", "data", "budget", "scenario-app", "household-runs.csv"))):
+            if r["kind"] == "runs":
+                runs.setdefault((r["lever_id"], r["param_id"]), {})[float(r["point"])] = float(r["change_share"])
+        self.assertEqual(sorted(runs), [("CHILD-BENEFIT", "phaseout_joint"), ("INC1-UPPER", "pay_floor"), ("SURTAX", "line_single")])
+        o = node("""
+var d40=function(r,rid){var o=0,v=0;r.parts.forEach(function(p){if(p.line===rid)o+=p.d[%d];});r.revparts.forEach(function(p){if(p.rid===rid)v+=p.d[%d];});return [o,v];};
+var b=function(l,rid,side){var rw=Core.leverRows(rid,side);return side==='out'?rw.parts.reduce(function(s,p){return s+p.path[%d];},0):rw.path[%d];};
+var p=Core.lever('SURTAX').params.filter(function(x){return x.id==='line_single';})[0];
+var s=Core.makeLever('SURTAX',{line_single:190000}), s2=Core.makeLever('SURTAX',{line_single:200000}), k=Core.makeLever('CHILD-BENEFIT',{phaseout_joint:100000}), ka=Core.makeLever('CHILD-BENEFIT',{phaseout_joint:100000,amount_6_17:340}), ka1=Core.makeLever('CHILD-BENEFIT',{amount_6_17:340});
+var T0=Core.totals([],[]);
+console.log(JSON.stringify({live:Core.leverLive(p), badge:p.badge, run:Core.leverRun(p,190000), tie:Core.leverRun(p,125000), same:JSON.stringify(s.revparts)===JSON.stringify(s2.revparts),
+  s14:d40(s,'SETTLEMENT-S14')[1], s14b:b('SURTAX','SETTLEMENT-S14','rec'), lines:s.rows.map(function(x){return x[0];}), k:d40(k,'FAM-1')[0], kb:b('CHILD-BENEFIT','FAM-1','out'),
+  add:[d40(ka,'FAM-1')[0], d40(k,'FAM-1')[0]+d40(ka1,'FAM-1')[0]], text:Core.leverText(s.rule), plan:JSON.stringify(Core.totals([Core.makeLever('SURTAX',{line_single:100000})],[]))===JSON.stringify(T0),
+  date:p.run_date}));""" % (I40, I40, I40, I40))
+        sl = runs[("SURTAX", "line_single")]
+        self.assertEqual((o["live"], o["badge"]), (True, "full-run"))
+        self.assertEqual(o["run"], {"point": 200000, "share": sl[200000]})          # $190,000 is priced at the $200,000 run
+        self.assertEqual(o["tie"]["point"], 100000)                                  # halfway: the point nearer the plan's
+        self.assertTrue(o["same"])
+        self.assertAlmostEqual(o["s14"], sl[200000] * o["s14b"], delta=1)           # S14's receipts move by the run's share
+        self.assertEqual(o["lines"], ["SETTLEMENT-S14", "SETTLEMENT-S23"])           # the stack cap's netting stays as booked
+        self.assertLess(o["s14"], 0)
+        self.assertAlmostEqual(o["k"], runs[("CHILD-BENEFIT", "phaseout_joint")][100000] * o["kb"], delta=1)
+        self.assertLess(o["k"], 0)                                                   # an earlier phase-out costs less
+        self.assertAlmostEqual(o["add"][0], o["add"][1], delta=1)                    # with an amount: the two add
+        self.assertIn("priced at the nearest stored household-model run, $200,000 of AGI", o["text"])
+        self.assertTrue(o["plan"])
+        self.assertRegex(o["date"], r"^\d{4}-\d{2}-\d{2}$")
+        # a rate scales the threshold-adjusted cost (Codex on #697): INC-1U at 0% costs nothing whatever its pay floor
+        o = node("var a=Core.recordTotal(Core.makeLever('INC1-UPPER',{rate:0,pay_floor:40000})), b=Core.recordTotal(Core.makeLever('INC1-UPPER',{rate:0})), c=Core.recordTotal(Core.makeLever('INC1-UPPER',{rate:2.545,pay_floor:40000})), d=Core.recordTotal(Core.makeLever('INC1-UPPER',{pay_floor:40000})), e=Core.recordTotal(Core.makeLever('INC1-UPPER',{rate:2.545})); console.log(JSON.stringify({a:a,b:b,c:c,d:d,e:e}));")
+        for x, y in zip(o["a"], o["b"]):
+            self.assertAlmostEqual(x, y, delta=1e-6)
+        i = A.YB.index(2040)
+        booked = o["e"][i] * -2   # half the rate removes half the booked line: the booked line is twice that saving
+        self.assertAlmostEqual(o["c"][i], (booked + o["d"][i]) / 2 - booked, delta=2)   # half the rate of the threshold-adjusted cost
+
+    def test_ask_for_a_full_run(self):
+        """Round 3 step 7, part 2: the request a saved scenario carries, and the stored result shown beside the page's own
+        figures (never added to them), marked as for earlier edits when the edits change. full_run.py writes the result."""
+        sys.path.insert(0, HERE)
+        import full_run as FR
+        o = node("""
+var sc={records:[Core.makeLever('INC1-UPPER',{rate:7})],whatifs:[],pkg:null}, rq=Core.fullRunRequest(sc,'2026-12-12T01:00:00Z');
+var done={status:'done',key:rq.key,run_date:'2026-12-12',requested_at:rq.requested_at,budget:{model:'MOD-budget',model_version:'0.27.0',debt_2056:98.0,debt_2040:111.0,not_recomputed:[]},
+  household:{model:'MOD-household',model_version:'0.19.0',b3:6.4,b3_booked:7.0,f2:287,f2_booked:181,f2_where:'Q4 in FY2030',not_in_household_run:['an account edit']},a2:null,a2_note:'A2 is not in this run.'};
+var T0=JSON.stringify(Core.totals(sc.records,[])), v=Core.fullRunView(done,sc), sc2={records:[Core.makeLever('INC1-UPPER',{rate:8})],whatifs:[],pkg:null};
+console.log(JSON.stringify({rq:rq, v:v, stale:Core.fullRunView(done,sc2).current, none:Core.fullRunView(null,sc).state, req:Core.fullRunView(rq,sc), same:JSON.stringify(Core.totals(sc.records,[]))===T0}));""")
+        self.assertEqual(o["rq"]["status"], "requested")
+        self.assertRegex(o["rq"]["key"], r"^[0-9a-f]{8}-\d+$")
+        self.assertEqual((o["v"]["state"], o["v"]["current"], o["stale"], o["none"]), ("done", True, False, "none"))
+        self.assertEqual((o["req"]["state"], o["req"]["current"]), ("requested", True))
+        rows = {r[0]: r for r in o["v"]["rows"]}
+        self.assertEqual(rows["B3: households losing over 3% (%)"][2:], [6.4, 7.0])
+        self.assertEqual(rows["Debt, FY2056 (% of GDP)"][2], 98.0)
+        self.assertIsNone(rows["A2: Q1-Q4 workers ahead (%, an estimate)"][2])   # a run without A2 shows a dash
+        self.assertTrue(any("an account edit" in n for n in o["v"]["notes"]))
+        self.assertTrue(o["same"])
+        # full_run.py: which documents it runs, and the shapes ArtifactData lists them in
+        docs = [{"id": "a", "records": [], "full_run": {"status": "requested"}}, {"id": "b", "data": {"records": [], "full_run": {"status": "done"}}},
+                {"id": "c", "data": {"records": []}}]
+        self.assertEqual([i for i, _ in FR.documents(docs)], ["a", "b", "c"])
+        self.assertEqual([i for i, _ in FR.documents({"docs": docs})], ["a", "b", "c"])
+        self.assertEqual(FR.documents(docs)[1][1]["full_run"]["status"], "done")
+        # the page's keyed pieces: a lever on INC-1U becomes the INC1U row on its key; an account edit has no key
+        rows_, out = FR.extra_rows(A, DATA, {"records": node("console.log(JSON.stringify([Core.makeLever('INC1-UPPER',{rate:7}), Core.makeRecord('account', %s, {type:'pct',pct:10,from:2030})]));" % json.dumps(DATA["accounts"][0][0])), "whatifs": ["vat"]})
+        self.assertEqual([r["base"] for r in rows_.values()], ["INC1U"])
+        r = next(iter(rows_.values()))
+        self.assertAlmostEqual(sum(r["path"].values()) / 1000, sum(c for _, c in r["parts"]), places=9)
+        self.assertEqual(sorted(r["path"]), list(range(2030, 2040)))
+        self.assertTrue(any("vat" in x for x in out))
 
     def test_the_unsettled_and_the_unmodeled_change_nothing(self):
         # a runs and a none response (none are in the registry yet) show their badge and change nothing
