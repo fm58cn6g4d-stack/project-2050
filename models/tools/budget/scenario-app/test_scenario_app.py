@@ -911,6 +911,41 @@ console.log(JSON.stringify({live:Core.leverLive(p), badge:p.badge, run:Core.leve
         self.assertTrue(o["plan"])
         self.assertRegex(o["date"], r"^\d{4}-\d{2}-\d{2}$")
 
+    def test_ask_for_a_full_run(self):
+        """Round 3 step 7, part 2: the request a saved scenario carries, and the stored result shown beside the page's own
+        figures (never added to them), marked as for earlier edits when the edits change. full_run.py writes the result."""
+        sys.path.insert(0, HERE)
+        import full_run as FR
+        o = node("""
+var sc={records:[Core.makeLever('INC1-UPPER',{rate:7})],whatifs:[],pkg:null}, rq=Core.fullRunRequest(sc,'2026-12-12T01:00:00Z');
+var done={status:'done',key:rq.key,run_date:'2026-12-12',requested_at:rq.requested_at,budget:{model:'MOD-budget',model_version:'0.27.0',debt_2056:98.0,debt_2040:111.0,not_recomputed:[]},
+  household:{model:'MOD-household',model_version:'0.19.0',b3:6.4,b3_booked:7.0,f2:287,f2_booked:181,f2_where:'Q4 in FY2030',not_in_household_run:['an account edit']},a2:null,a2_note:'A2 is not in this run.'};
+var T0=JSON.stringify(Core.totals(sc.records,[])), v=Core.fullRunView(done,sc), sc2={records:[Core.makeLever('INC1-UPPER',{rate:8})],whatifs:[],pkg:null};
+console.log(JSON.stringify({rq:rq, v:v, stale:Core.fullRunView(done,sc2).current, none:Core.fullRunView(null,sc).state, req:Core.fullRunView(rq,sc), same:JSON.stringify(Core.totals(sc.records,[]))===T0}));""")
+        self.assertEqual(o["rq"]["status"], "requested")
+        self.assertRegex(o["rq"]["key"], r"^[0-9a-f]{8}-\d+$")
+        self.assertEqual((o["v"]["state"], o["v"]["current"], o["stale"], o["none"]), ("done", True, False, "none"))
+        self.assertEqual((o["req"]["state"], o["req"]["current"]), ("requested", True))
+        rows = {r[0]: r for r in o["v"]["rows"]}
+        self.assertEqual(rows["B3: households losing over 3% (%)"][2:], [6.4, 7.0])
+        self.assertEqual(rows["Debt, FY2056 (% of GDP)"][2], 98.0)
+        self.assertIsNone(rows["A2: Q1-Q4 workers ahead (%)"][2])
+        self.assertTrue(any("an account edit" in n for n in o["v"]["notes"]))
+        self.assertTrue(o["same"])
+        # full_run.py: which documents it runs, and the shapes ArtifactData lists them in
+        docs = [{"id": "a", "records": [], "full_run": {"status": "requested"}}, {"id": "b", "data": {"records": [], "full_run": {"status": "done"}}},
+                {"id": "c", "data": {"records": []}}]
+        self.assertEqual([i for i, _ in FR.documents(docs)], ["a", "b", "c"])
+        self.assertEqual([i for i, _ in FR.documents({"docs": docs})], ["a", "b", "c"])
+        self.assertEqual(FR.documents(docs)[1][1]["full_run"]["status"], "done")
+        # the page's keyed pieces: a lever on INC-1U becomes the INC1U row on its key; an account edit has no key
+        rows_, out = FR.extra_rows(A, DATA, {"records": node("console.log(JSON.stringify([Core.makeLever('INC1-UPPER',{rate:7}), Core.makeRecord('account', %s, {type:'pct',pct:10,from:2030})]));" % json.dumps(DATA["accounts"][0][0])), "whatifs": ["vat"]})
+        self.assertEqual([r["base"] for r in rows_.values()], ["INC1U"])
+        r = next(iter(rows_.values()))
+        self.assertAlmostEqual(sum(r["path"].values()) / 1000, sum(c for _, c in r["parts"]), places=9)
+        self.assertEqual(sorted(r["path"]), list(range(2030, 2040)))
+        self.assertTrue(any("vat" in x for x in out))
+
     def test_the_unsettled_and_the_unmodeled_change_nothing(self):
         # a runs and a none response (none are in the registry yet) show their badge and change nothing
         d = json.loads(json.dumps(DATA))

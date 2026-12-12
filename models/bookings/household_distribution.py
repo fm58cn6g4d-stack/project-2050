@@ -28,6 +28,7 @@ Writes `dossiers/foundations/fair-financing/notes/household-distribution.md` wit
 import argparse
 import csv
 import gzip
+import json
 import sys
 from pathlib import Path
 
@@ -204,8 +205,17 @@ def wmean(pairs):
     return sum(a * b for a, b in pairs) / w if w else None
 
 
-def build():
+def build(extra=None):
+    """Everything the note reports. `extra` (scenario app round 3 step 7, a full run of a scenario; never for the note)
+    adds a scenario's keyed changes as rows of their own beside Q-G's: {row id: {side, parts, label, channel, fracs, path}},
+    `parts` the ten-year amounts by key as D3's rows have them ($T, FY2030-39), `path` the gain by year ($B), `fracs` the key
+    mix. Left out, nothing changes."""
     D, opts, drop, rows, R, hh, HF, P = setup()
+    for rid, r in (extra or {}).items():
+        if rid in rows:
+            raise SystemExit('household_distribution: an added scenario row %s is already a row' % rid)
+        rows[rid] = r
+        ROW_CHANNEL.setdefault(rid, r['channel'])
     B = hh.B
     H = B['households']
     grow = (P.per_household('gdp', 2034, 2029) + P.per_household('gdp', 2035, 2029)) / 2
@@ -281,6 +291,11 @@ def build():
     for y in YEARS:
         for g in FIFTHS:
             yearly[y][g] += add_y[y][g]
+    for rid, r in (extra or {}).items():       # a scenario's keyed changes, by year, as added_by_year spreads a row
+        sh = D.dist(r['fracs'])
+        for y in YEARS:
+            for g in FIFTHS:
+                yearly[y][g] += r['path'].get(y, 0.0) * 1e9 * sh[g] / (D.HH * 0.2)
     shocks = income_shocks()
     return dict(lev=lev, ch=ch, pf=pf, sub=sub, rural_q=rural_q, yearly=yearly, series=series, add_y=add_y, shocks=shocks,
                 pub={g: R['pub'][g] for g in FIFTHS}, delta={g: R['delta'][g] for g in FIFTHS}, grow=grow,
@@ -378,6 +393,16 @@ def f2_text(d):
                                                        min(((g, yr) for yr in YEARS for g in FIFTHS[:4]), key=lambda t: y[t[1]][t[0]])[1],
                                                        money(min(y[yr][g] for yr in YEARS for g in FIFTHS[:4])))
     return 'not met: ' + '; '.join('%s in FY%d (%s)' % (g, yr, money(y[yr][g])) for yr, g in bad)
+
+
+def goals(d):
+    """B3 and F2 as the note and goals.csv read them: B3, the share of working-age households without children in Q1-Q4
+    losing more than B3's line of income (FY2030-39 average); F2, the thinnest yearly change of any fifth below the top,
+    FY2030-39 ($ a household; negative means a fifth falls behind)."""
+    y = d['yearly']
+    return {'b3': d['sub'][(B3_GROUP, 'Q1-Q4')]['lose3'],
+            'f2': min(y[yr][g] for yr in YEARS for g in FIFTHS[:4]),
+            'f2_where': min(((g, yr) for yr in YEARS for g in FIFTHS[:4]), key=lambda t: y[t[1]][t[0]])}
 
 
 def pct(v):
@@ -540,7 +565,19 @@ def markdown(d):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--write', action='store_true')
+    ap.add_argument('--scenario-rows', help="a scenario's keyed changes as rows (JSON; the scenario app's full_run.py): "
+                                            'print B3 and F2 with them added, as JSON, and write nothing')
     a = ap.parse_args()
+    if a.scenario_rows:
+        with open(a.scenario_rows) as f:
+            extra = json.load(f)
+        for r in extra.values():
+            r['parts'] = [tuple(x) for x in r['parts']]
+            r['fracs'] = [tuple(x) for x in r['fracs']]
+            r['path'] = {int(y): v for y, v in r['path'].items()}
+            r.setdefault('channel', ROW_CHANNEL.get(r.get('base'), 'taxes' if r.get('rec') else 'cash'))
+        print(json.dumps(goals(build(extra))))
+        return
     md = markdown(build())
     if a.write:
         OUT.write_text(md)
