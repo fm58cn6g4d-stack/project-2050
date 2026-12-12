@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Tests for the public site's builder (stage H step H10): the committed pages are current, model-output figures
 are read from their files and move with them, the toolkit page carries every model with its stage and the
-never-official-scores line, and nothing reaches outside the repository. Status: draft for review. Standard library."""
+never-official-scores line, and nothing reaches outside the repository; every page carries the research-preview label and every link resolves under
+the Pages base path. Status: current; run by .github/scripts/run-checks.sh (step H11). Standard library."""
 import copy
 import json
 import re
@@ -82,11 +83,40 @@ class Built(unittest.TestCase):
             self.assertNotRegex(text, r'(src|href)="(https?:)?//(?!github\.com/fm58cn6g4d-stack/project-2050/)', name)
             self.assertNotRegex(text, r'url\((https?:)?//', name)
 
-    def test_draft_and_noindex(self):
+    def test_research_preview_label(self):
+        """H11 (DEC-2026-12-12-02): every page carries the research-preview label at the top, before the content,
+        saying what it is, that the plan is still being built, and that its figures are estimates, never official
+        scores; no page still calls itself an unpublished draft. noindex stays until a full public release."""
         for name in ('index.html', 'plan.html', 'toolkit.html', 'claims.html'):
             text = self.files[name].decode()
-            self.assertIn('Not published', text)
+            label = f'<p class="preview" role="note"><span class="wrap">{site.PREVIEW}</span></p>'
+            self.assertEqual(text.count(label), 1, name)
+            self.assertLess(text.index(label), text.index('<main id="main">'), name)
+            self.assertGreater(text.index(label), text.index('</header>'), name)
+            for words in ('Research preview', 'still being built', 'estimate', 'never an official score'):
+                self.assertIn(words, site.PREVIEW)
+            low = text.lower()
+            for stale in ('working draft', 'not published', 'not yet reviewed by espen', 'draft for review'):
+                self.assertNotIn(stale, low, f'{name}: {stale}')
             self.assertIn('name="robots" content="noindex"', text)
+
+    def test_links_resolve_under_the_pages_base_path(self):
+        """The site is served from a subpath (https://<owner>.github.io/project-2050/): every link and file the
+        pages load inside the site is relative, and names a file the build writes (or an anchor on a page)."""
+        written = set(self.files)
+        attr = re.compile(r'(?:src|href)="([^"]*)"')
+        for name in ('index.html', 'plan.html', 'toolkit.html', 'claims.html'):
+            for ref in attr.findall(self.files[name].decode()):
+                if ref.startswith('https://github.com/fm58cn6g4d-stack/project-2050/'):
+                    continue
+                self.assertFalse(ref.startswith(('/', 'http:', 'https:', '//')), f'{name}: {ref}')
+                path = ref.split('#')[0]
+                if path:
+                    self.assertIn(path, written, f'{name}: {ref}')
+        css = self.files['site.css'].decode()
+        for ref in re.findall(r'url\(([^)]*)\)', css):
+            self.assertFalse(ref.strip('"\'').startswith('/'), ref)
+            self.assertIn(ref.strip('"\''), written, ref)
 
     def test_the_october_edition_is_gone(self):
         for old in ('analysis.html', 'directions.html', 'story.html', 'story-claims.json', 'public-map.json'):

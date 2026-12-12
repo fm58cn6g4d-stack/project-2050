@@ -3,8 +3,9 @@
 
 Role: stage H, the plain public "state of the plan" brief (`DEC-2026-12-04-27`, item 24; review-findings ledger
 RF-048; design note `dossiers/foundations/notes/fable-open-review.md`, section 6): what each flagship and foundation
-commits to, what households gain and pay, the whole budget, and an honest box on what is unsettled. Status: draft
-for Espen's review; nothing is published or deployed (`DEC-2026-11-25-19`).
+commits to, what households gain and pay, the whole budget, and an honest box on what is unsettled. Status: a
+research preview (step H11, `DEC-2026-12-12-02`), published with the site; a full public release still waits on
+Espen's own review (`DEC-2026-11-25-19`). `--check` runs in the project's checks.
 
   python3 models/tools/public-product/brief/build_brief.py --check   # the brief traces and public/site/plan.html is current
   python3 models/tools/public-product/brief/build_brief.py --report  # as --check, but a stale page or drift only warns
