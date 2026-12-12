@@ -570,6 +570,11 @@ def markdown(d):
     return '\n'.join(L)
 
 
+# The keys of the current-law indirect taxes a full run may change (customs, the highway and alcohol excises): prices,
+# which A2 leaves out, as D3's own consumption-tax rows are (C1, C2, C3, CB1 in 'prices')
+INDIRECT_KEYS = {'consumption': 'prices', 'gasoline': 'prices', 'alcohol': 'prices'}
+
+
 def scenario_rows(extra):
     """A full run's rows (JSON from full_run.py) as build() takes them. A row on a split base (the corporate rows in
     SPLIT, or a tax line whose key mixes pay and capital) becomes one row per key part, each on that part's channel, as
@@ -581,6 +586,8 @@ def scenario_rows(extra):
         path = {int(y): v for y, v in r['path'].items()}
         base = r.get('base') or ''
         split = base in SPLIT or (base.startswith('tax:') and len(fracs) > 1 and any(k in PART_CHANNEL for k, _ in fracs))
+        if base.startswith('tax:') and not split:   # a current-law tax line on one key: an indirect tax is a price (Codex on #697)
+            r = dict(r, channel=INDIRECT_KEYS.get(fracs[0][0], 'taxes') if len(fracs) == 1 else 'taxes')
         if split:
             for k, c in fracs:
                 out['%s|%s' % (rid, k)] = dict(r, parts=[(k, c * sum(path.values()) / 1000)], fracs=[(k, 1.0)],
