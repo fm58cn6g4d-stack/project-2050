@@ -13,7 +13,7 @@ Role: section 1 of the education dossier: what is wrong, for whom and how large,
 ## 2. Title I reaches poor districts only loosely
 
 - Title I-A runs through four formulas. In FY2026, $6.459 billion went through Basic Grants and $1.362 billion through Concentration Grants, with the rest split evenly between the two more targeted formulas, Targeted Grants and Education Finance Incentive Grants [EV-EDU-006].
-- On CRS's analysis of FY2016 allocations, the highest-poverty two fifths of districts received 45.26% of Title I-A funds and the lowest-poverty two fifths 35.92%; Basic Grants alone were not targeted at all [EV-EDU-007]. That is CRS's view on older data; no independent study was found to confirm or dispute it.
+- On CRS's analysis of FY2016 allocations, districts were ranked by their share of poor children and grouped so each group held about a fifth of the children the formulas count; the highest-poverty two fifths of those children were in districts that received 45.26% of Title I-A funds, the lowest-poverty two fifths in districts that received 35.92%; Basic Grants alone were not targeted at all [EV-EDU-007]. That is CRS's view on older data; no independent study was found to confirm or dispute it.
 - **The meal-count problem.** Many states, and parts of Title I, count poor children by applications for free and reduced-price meals. Universal meals (part 5) end those applications, so the plan must carry a new poverty count (section 3, point 2).
 
 ## 3. Special education: a promise never kept
