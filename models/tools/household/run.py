@@ -35,14 +35,14 @@ SOI_2023 = {"eitc_bn": 66.27, "ctc_odc_nonref_bn": 84.42, "actc_bn": 34.53}     
 
 
 MODEL_ID = "MOD-household"
-VERSION = "0.18.1"   # CHANGELOG.md; the rule is in models/schema/README.md, "Versions"
+VERSION = "0.19.0"   # CHANGELOG.md; the rule is in models/schema/README.md, "Versions"
 STATUS = "working"
 CODE = [os.path.join(HERE, f) for f in (
     "budget.py", "conventions.py", "d3.py", "data.py", "distribution.py", "families.py", "params.py", "poverty.py",
     "provisions.py", "rules.py", "run.py", "snap2025.py", "tax.py")] + [
     os.path.join(HERE, "..", "inputs.py"), os.path.join(HERE, "..", "scenarios.py")]
 DATA = os.path.join(HERE, "..", "..", "data")
-INPUTS = [os.path.join(HERE, "parameters.csv"), os.path.join(HERE, "keys.csv"), os.path.join(HERE, "intervals.json"),
+INPUTS = [os.path.join(HERE, "parameters.csv"), os.path.join(HERE, "plan-parameters.csv"), os.path.join(HERE, "keys.csv"), os.path.join(HERE, "intervals.json"),
           os.path.join(HERE, "take-home-flags.csv.gz")] + [
     os.path.join(DATA, "household", f) for f in ("households.csv.gz", "spm.csv.gz", "units.csv.gz")] + [
     os.path.join(DATA, "cbo", "economic_economic_projections_fiscal_2026-02.csv")] + [

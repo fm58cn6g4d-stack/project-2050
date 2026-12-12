@@ -9,7 +9,7 @@ after FY2036; and the committed page is current. Status: R24.4a draft. Standard 
 
     python3 models/tools/budget/scenario-app/test_scenario_app.py
 """
-import json, os, re, subprocess, sys, unittest
+import csv, json, os, re, subprocess, sys, unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -823,7 +823,7 @@ console.log(JSON.stringify(out));""" % I40)
                 step = x["one"] - float(r["plan_value"])
                 self.assertAlmostEqual(x["d1"], x["pu"] * step, delta=max(0.01, 0.002 * abs(x["pu"] * step)), msg="%s.%s per unit" % (r["lever_id"], r["param_id"]))
             checked += 1
-        self.assertEqual(set(kinds), {"shift", "stretch", "per_unit", "scale_booked", "threshold"})   # every live kind is in the registry and was run
+        self.assertEqual(set(kinds), {"shift", "stretch", "per_unit", "scale_booked", "runs", "threshold"})   # every live kind is in the registry and was run
         self.assertGreater(checked, 170)
 
     def test_a_threshold_card_moves_its_line_by_the_income_above_it(self):
@@ -852,6 +852,15 @@ console.log(JSON.stringify({live:[Core.leverLive(p),Core.leverLive(c),Core.lever
         self.assertTrue(o["same3"])
         self.assertTrue(all(abs(a) < abs(b) for a, b in zip(o["q2"], o["adj"])), (o["q2"], o["adj"]))
         self.assertIn("The surtax's line, joint", o["text"])
+        # step 7's household line and step 8's IRS line price the same line: setting both is named (page and Python alike)
+        o2 = node("""
+var both=Core.makeLever('SURTAX',{line_single:150000,line_irs:2000000}), one=Core.makeLever('SURTAX',{line_irs:2000000});
+console.log(JSON.stringify({both:Core.leverConflicts([both]), one:Core.leverConflicts([one]), rec:both}));""")
+        self.assertEqual(len(o2["both"]), 1)
+        self.assertIn("sets both line_single and line_irs", o2["both"][0])
+        self.assertEqual(o2["one"], [])
+        import scenario_reform as SR
+        self.assertEqual(SR.lever_conflicts([o2["rec"]], DATA), o2["both"])
         self.assertIn("$2,000,000", o["text"])
 
     def test_linked_lines_move_together(self):
@@ -881,13 +890,107 @@ console.log(JSON.stringify({s15:line('SETTLEMENT-S15'),s16:line('SETTLEMENT-S16'
         self.assertLess(o["s21"][1], 0)
         self.assertLess(o["lever"], o["blunt"])
 
-    def test_the_unsettled_and_the_unmodeled_change_nothing(self):
-        # the child benefit's two amounts have no per-unit figure (the registry says so): the badge shows, nothing changes
+    def test_the_child_benefit_amounts_are_priced_by_the_household_run(self):
+        """Round 3 step 7: the child benefit's two amounts carry the per-unit figures one household-model run measured
+        (household-runs.csv), badged live-estimate; each moves FAM-1's rows by the run's share of them per $1 a month, and
+        the two add (each was measured on the whole benefit), so $340 and $400 cost the sum of the two alone."""
         o = node("""
-var p=Core.lever('CHILD-BENEFIT').params.filter(function(x){return x.id==='amount_6_17';})[0];
-var r=Core.makeLever('CHILD-BENEFIT',{amount_6_17:340,amount_under_6:400}), T0=Core.totals([],[]);
-console.log(JSON.stringify({live:Core.leverLive(p), n:Object.keys(r.rule.values).length, same:JSON.stringify(Core.totals([r],[]))===JSON.stringify(T0)}));""")
-        self.assertEqual((o["live"], o["n"], o["same"]), (False, 0, True))
+var ps=Core.lever('CHILD-BENEFIT').params, p=ps.filter(function(x){return x.id==='amount_6_17';})[0], q=ps.filter(function(x){return x.id==='amount_under_6';})[0];
+var T0=Core.totals([],[]), d40=function(r){var t=Core.recordTotal(r), v=Core.recordRev(r); return (t[%d]-v[%d])/1000;};
+var a=Core.makeLever('CHILD-BENEFIT',{amount_6_17:340}), b=Core.makeLever('CHILD-BENEFIT',{amount_under_6:400}), ab=Core.makeLever('CHILD-BENEFIT',{amount_6_17:340,amount_under_6:400});
+console.log(JSON.stringify({live:[Core.leverLive(p),Core.leverLive(q)], badge:[p.badge,q.badge], pu:[p.per_unit,q.per_unit], sh:[p.pu_share,q.pu_share], a:d40(a), b:d40(b), ab:d40(ab), lines:ab.rows.map(function(x){return x[0]+':'+x[1];}).sort(),
+  back:JSON.stringify(Core.totals([Core.makeLever('CHILD-BENEFIT',{amount_6_17:300,amount_under_6:360})],[]))===JSON.stringify(T0), text:Core.leverText(ab.rule)}));""" % (I40, I40))
+        self.assertEqual(o["live"], [True, True])
+        self.assertEqual(o["badge"], ["live-estimate", "live-estimate"])
+        run = {r["param_id"]: r for r in csv.DictReader(open(os.path.join(A.ROOT, "models", "data", "budget", "scenario-app", "household-runs.csv")))}
+        for i, pid in enumerate(("amount_6_17", "amount_under_6")):
+            self.assertAlmostEqual(o["sh"][i], float(run[pid]["change_share"]) / float(run[pid]["per"]), places=7)
+        self.assertAlmostEqual(o["a"], 40 * o["pu"][0], delta=0.05)          # $40 a month more for each child 6-17
+        self.assertAlmostEqual(o["b"], 40 * o["pu"][1], delta=0.05)          # $40 a month more for each child under 6
+        self.assertAlmostEqual(o["ab"], o["a"] + o["b"], delta=0.02)         # the two add
+        self.assertGreater(o["a"], 25)                                       # about $7.3B per $10 a month in FY2040
+        self.assertLess(o["a"], 35)
+        self.assertEqual(o["lines"], ["FAM-1:out", "FAM-1:rec", "FAM-1E:out"])  # FAM-1 and its FY2029 start row together
+        self.assertTrue(o["back"])
+        self.assertIn("A month per child aged 6-17: $340 a month (the plan's $300 a month)", o["text"])
+
+    def test_thresholds_are_priced_at_the_nearest_stored_run(self):
+        """Round 3 step 7, part 2: the child benefit's phase-out line, the surtax's line and INC-1's upper tier's pay floor
+        are `runs` parameters (badged full-run): the household model was run at a few points (household-runs.csv), and a
+        value is priced at the nearest stored point, whose share moves the lever's lines; the change list says so."""
+        runs = {}
+        for r in csv.DictReader(open(os.path.join(A.ROOT, "models", "data", "budget", "scenario-app", "household-runs.csv"))):
+            if r["kind"] == "runs":
+                runs.setdefault((r["lever_id"], r["param_id"]), {})[float(r["point"])] = float(r["change_share"])
+        self.assertEqual(sorted(runs), [("CHILD-BENEFIT", "phaseout_joint"), ("INC1-UPPER", "pay_floor"), ("SURTAX", "line_single")])
+        o = node("""
+var d40=function(r,rid){var o=0,v=0;r.parts.forEach(function(p){if(p.line===rid)o+=p.d[%d];});r.revparts.forEach(function(p){if(p.rid===rid)v+=p.d[%d];});return [o,v];};
+var b=function(l,rid,side){var rw=Core.leverRows(rid,side);return side==='out'?rw.parts.reduce(function(s,p){return s+p.path[%d];},0):rw.path[%d];};
+var p=Core.lever('SURTAX').params.filter(function(x){return x.id==='line_single';})[0];
+var s=Core.makeLever('SURTAX',{line_single:190000}), s2=Core.makeLever('SURTAX',{line_single:200000}), k=Core.makeLever('CHILD-BENEFIT',{phaseout_joint:100000}), ka=Core.makeLever('CHILD-BENEFIT',{phaseout_joint:100000,amount_6_17:340}), ka1=Core.makeLever('CHILD-BENEFIT',{amount_6_17:340});
+var T0=Core.totals([],[]);
+console.log(JSON.stringify({live:Core.leverLive(p), badge:p.badge, run:Core.leverRun(p,190000), tie:Core.leverRun(p,125000), same:JSON.stringify(s.revparts)===JSON.stringify(s2.revparts),
+  s14:d40(s,'SETTLEMENT-S14')[1], s14b:b('SURTAX','SETTLEMENT-S14','rec'), lines:s.rows.map(function(x){return x[0];}), k:d40(k,'FAM-1')[0], kb:b('CHILD-BENEFIT','FAM-1','out'),
+  add:[d40(ka,'FAM-1')[0], d40(k,'FAM-1')[0]+d40(ka1,'FAM-1')[0]], text:Core.leverText(s.rule), plan:JSON.stringify(Core.totals([Core.makeLever('SURTAX',{line_single:100000})],[]))===JSON.stringify(T0),
+  date:p.run_date}));""" % (I40, I40, I40, I40))
+        sl = runs[("SURTAX", "line_single")]
+        self.assertEqual((o["live"], o["badge"]), (True, "full-run"))
+        self.assertEqual(o["run"], {"point": 200000, "share": sl[200000]})          # $190,000 is priced at the $200,000 run
+        self.assertEqual(o["tie"]["point"], 100000)                                  # halfway: the point nearer the plan's
+        self.assertTrue(o["same"])
+        self.assertAlmostEqual(o["s14"], sl[200000] * o["s14b"], delta=1)           # S14's receipts move by the run's share
+        self.assertEqual(o["lines"], ["SETTLEMENT-S14", "SETTLEMENT-S23"])           # the stack cap's netting stays as booked
+        self.assertLess(o["s14"], 0)
+        self.assertAlmostEqual(o["k"], runs[("CHILD-BENEFIT", "phaseout_joint")][100000] * o["kb"], delta=1)
+        self.assertLess(o["k"], 0)                                                   # an earlier phase-out costs less
+        self.assertAlmostEqual(o["add"][0], o["add"][1], delta=1)                    # with an amount: the two add
+        self.assertIn("priced at the nearest stored household-model run, $200,000 of AGI", o["text"])
+        self.assertTrue(o["plan"])
+        self.assertRegex(o["date"], r"^\d{4}-\d{2}-\d{2}$")
+        # a rate scales the threshold-adjusted cost (Codex on #697): INC-1U at 0% costs nothing whatever its pay floor
+        o = node("var a=Core.recordTotal(Core.makeLever('INC1-UPPER',{rate:0,pay_floor:40000})), b=Core.recordTotal(Core.makeLever('INC1-UPPER',{rate:0})), c=Core.recordTotal(Core.makeLever('INC1-UPPER',{rate:2.545,pay_floor:40000})), d=Core.recordTotal(Core.makeLever('INC1-UPPER',{pay_floor:40000})), e=Core.recordTotal(Core.makeLever('INC1-UPPER',{rate:2.545})); console.log(JSON.stringify({a:a,b:b,c:c,d:d,e:e}));")
+        for x, y in zip(o["a"], o["b"]):
+            self.assertAlmostEqual(x, y, delta=1e-6)
+        i = A.YB.index(2040)
+        booked = o["e"][i] * -2   # half the rate removes half the booked line: the booked line is twice that saving
+        self.assertAlmostEqual(o["c"][i], (booked + o["d"][i]) / 2 - booked, delta=2)   # half the rate of the threshold-adjusted cost
+
+    def test_ask_for_a_full_run(self):
+        """Round 3 step 7, part 2: the request a saved scenario carries, and the stored result shown beside the page's own
+        figures (never added to them), marked as for earlier edits when the edits change. full_run.py writes the result."""
+        sys.path.insert(0, HERE)
+        import full_run as FR
+        o = node("""
+var sc={records:[Core.makeLever('INC1-UPPER',{rate:7})],whatifs:[],pkg:null}, rq=Core.fullRunRequest(sc,'2026-12-12T01:00:00Z');
+var done={status:'done',key:rq.key,run_date:'2026-12-12',requested_at:rq.requested_at,budget:{model:'MOD-budget',model_version:'0.27.0',debt_2056:98.0,debt_2040:111.0,not_recomputed:[]},
+  household:{model:'MOD-household',model_version:'0.19.0',b3:6.4,b3_booked:7.0,f2:287,f2_booked:181,f2_where:'Q4 in FY2030',not_in_household_run:['an account edit']},a2:null,a2_note:'A2 is not in this run.'};
+var T0=JSON.stringify(Core.totals(sc.records,[])), v=Core.fullRunView(done,sc), sc2={records:[Core.makeLever('INC1-UPPER',{rate:8})],whatifs:[],pkg:null};
+console.log(JSON.stringify({rq:rq, v:v, stale:Core.fullRunView(done,sc2).current, none:Core.fullRunView(null,sc).state, req:Core.fullRunView(rq,sc), same:JSON.stringify(Core.totals(sc.records,[]))===T0}));""")
+        self.assertEqual(o["rq"]["status"], "requested")
+        self.assertRegex(o["rq"]["key"], r"^[0-9a-f]{8}-\d+$")
+        self.assertEqual((o["v"]["state"], o["v"]["current"], o["stale"], o["none"]), ("done", True, False, "none"))
+        self.assertEqual((o["req"]["state"], o["req"]["current"]), ("requested", True))
+        rows = {r[0]: r for r in o["v"]["rows"]}
+        self.assertEqual(rows["B3: households losing over 3% (%)"][2:], [6.4, 7.0])
+        self.assertEqual(rows["Debt, FY2056 (% of GDP)"][2], 98.0)
+        self.assertIsNone(rows["A2: Q1-Q4 workers ahead (%, an estimate)"][2])   # a run without A2 shows a dash
+        self.assertTrue(any("an account edit" in n for n in o["v"]["notes"]))
+        self.assertTrue(o["same"])
+        # full_run.py: which documents it runs, and the shapes ArtifactData lists them in
+        docs = [{"id": "a", "records": [], "full_run": {"status": "requested"}}, {"id": "b", "data": {"records": [], "full_run": {"status": "done"}}},
+                {"id": "c", "data": {"records": []}}]
+        self.assertEqual([i for i, _ in FR.documents(docs)], ["a", "b", "c"])
+        self.assertEqual([i for i, _ in FR.documents({"docs": docs})], ["a", "b", "c"])
+        self.assertEqual(FR.documents(docs)[1][1]["full_run"]["status"], "done")
+        # the page's keyed pieces: a lever on INC-1U becomes the INC1U row on its key; an account edit has no key
+        rows_, out = FR.extra_rows(A, DATA, {"records": node("console.log(JSON.stringify([Core.makeLever('INC1-UPPER',{rate:7}), Core.makeRecord('account', %s, {type:'pct',pct:10,from:2030})]));" % json.dumps(DATA["accounts"][0][0])), "whatifs": ["vat"]})
+        self.assertEqual([r["base"] for r in rows_.values()], ["INC1U"])
+        r = next(iter(rows_.values()))
+        self.assertAlmostEqual(sum(r["path"].values()) / 1000, sum(c for _, c in r["parts"]), places=9)
+        self.assertEqual(sorted(r["path"]), list(range(2030, 2040)))
+        self.assertTrue(any("vat" in x for x in out))
+
+    def test_the_unsettled_and_the_unmodeled_change_nothing(self):
         # a runs and a none response (none are in the registry yet) show their badge and change nothing
         d = json.loads(json.dumps(DATA))
         vat = next(l for l in d["levers"]["levers"] if l["id"] == "VAT")
@@ -1101,11 +1204,23 @@ console.log(JSON.stringify({r:r,B:B,none:Core.makeLever('SURTAX',{points:r.value
         self.assertEqual((o["edits"], o["T"], o["n"]), (True, True, 1))   # solving adds and changes nothing
 
     def test_a_lever_with_no_figure_is_refused_and_edited_levers_are_marked(self):
+        # step 7 gave the child benefit's amounts a measured per-unit figure, so they are offered and solvable; a lever with
+        # no figure (here the VAT's rate made a `runs` parameter in a copy of the data) is refused and not offered
         o = node("""
 var r=Core.balance([],[],null,'CHILD-BENEFIT','amount_6_17',90), opts=Core.balanceOptions([Core.makeLever('VAT',{rate:2.5})]);
-console.log(JSON.stringify({r:r,vat:opts.filter(function(x){return x.lever==='VAT';}).map(function(x){return x.edited;}),child:opts.filter(function(x){return x.lever==='CHILD-BENEFIT';}).length}));""")
+console.log(JSON.stringify({r:r,vat:opts.filter(function(x){return x.lever==='VAT';}).map(function(x){return x.edited;}),child:opts.filter(function(x){return x.lever==='CHILD-BENEFIT';}).map(function(x){return x.param;}).sort()}));""")
+        self.assertTrue(o["r"]["ok"])
+        self.assertEqual((o["vat"], o["child"]), ([True, True], ["amount_6_17", "amount_under_6"]))
+        d = json.loads(json.dumps(DATA))
+        vat = next(l for l in d["levers"]["levers"] if l["id"] == "VAT")
+        for p in vat["params"]:
+            if p["id"] == "rate":
+                p["response"] = "runs"
+        o = node("""
+var r=Core.balance([],[],null,'VAT','rate',90), opts=Core.balanceOptions([]);
+console.log(JSON.stringify({r:r,vat:opts.filter(function(x){return x.lever==='VAT';}).map(function(x){return x.param;})}));""", d)
         self.assertFalse(o["r"]["ok"])
-        self.assertEqual((o["vat"], o["child"]), ([True, True], 0))   # not live: not offered
+        self.assertNotIn("rate", o["vat"])   # not live: not offered
 
     def test_the_pages_main_script_parses(self):
         """The Core tests above run only the CORE block; this catches a syntax slip in the page's own script (the balancer's panel)."""
@@ -1118,6 +1233,234 @@ console.log(JSON.stringify({r:r,vat:opts.filter(function(x){return x.lever==='VA
         for s in ('id="balancer"', "What else must give?", "Fill the card", "Accept the higher debt", "Package P4's trims", "Nothing is applied yet"):
             self.assertIn(s, PAGE)
         self.assertEqual(DATA["meta"]["app_version"], A.APP_VERSION)
+
+
+class TestGoalsAndFifths(unittest.TestCase):
+    """Round 3, step 5 (design part 2, screen C): the six goals in one table, badged, and who gains and who pays by income
+    fifth in FY2040 from the D3 keys of the lines changed. Display only: no booked figure moves."""
+
+    SCEN = {   # name: JS that makes the records
+        "vat": "[Core.makeLever('VAT',{rate:2.5})]",
+        "child": "[Core.makeRecord('plan','FAM-1',{from:2030,pct:10})]",
+        "leave": "[Core.makeLever('PAID-LEAVE',{'FAM-3.start':2032})]",
+        "surtax": "[Core.makeLever('SURTAX',{points:4})]",
+        "g1": "[Core.makeRecord('plantax','G1',{from:2030,pct:-20})]",
+        "corp": "[Core.makeRecord('tax','corp',{type:'gdppts',pct:0.5,from:2035})]",
+        "hlt2": "[Core.makeRecord('plan','HLT-2',{from:2030,pct:-10})]",
+        "mixed": "[Core.makeLever('VAT',{rate:2.5}),Core.makeRecord('plan','FAM-1',{from:2030,pct:10})]",
+    }
+
+    @classmethod
+    def setUpClass(cls):
+        js = "var o={};" + "".join("o[%s]=Core.fifths(%s,[]);" % (json.dumps(k), v) for k, v in cls.SCEN.items()) + "console.log(JSON.stringify(o));"
+        cls.F = node(js)
+
+    def test_no_edits_are_the_booked_plans_goals_and_fifths(self):
+        o = node("console.log(JSON.stringify({g:Core.goals([],[]),f:Core.fifths([],[])}));")
+        g = {r["id"]: r for r in o["g"]}
+        with open(A.GOALS_CSV) as f:
+            booked = {r["goal"]: r for r in __import__("csv").DictReader(f)}
+        self.assertEqual(list(g), ["debt_fy2056", "debt_fy2040", "ss75", "a2", "b3", "f2"])
+        for k in g:
+            self.assertEqual(g[k]["booked"], float(booked[k]["value"]), k)
+        # the page's own arithmetic on no edits gives goals.csv's figures to its three decimals
+        for k in ("debt_fy2056", "debt_fy2040", "ss75"):
+            self.assertAlmostEqual(g[k]["value"], float(booked[k]["value"]), delta=0.0005, msg=k)
+            self.assertEqual(g[k]["badge"], "live-exact")
+        self.assertTrue(g["debt_fy2056"]["passes"])
+        self.assertTrue(g["ss75"]["passes"])
+        for k in ("a2", "b3", "f2"):
+            self.assertEqual(g[k]["badge"], "full-run")
+            self.assertEqual(g[k]["state"], "booked")
+            self.assertEqual(g[k]["value"], float(booked[k]["value"]))
+        self.assertEqual(o["f"]["q"], [0, 0, 0, 0, 0])
+        self.assertEqual(o["f"]["dist"], 0)
+        self.assertFalse(o["f"]["any"])
+
+    def test_every_lever_at_the_plans_values_shows_zero(self):
+        o = node("var o={};Core.levers().forEach(function(lv){var v={};lv.params.forEach(function(p){v[p.id]=p.plan;});var f=Core.fifths([Core.makeLever(lv.id,v)],[]);o[lv.id]=[f.q,f.any,f.dist];});console.log(JSON.stringify(o));")
+        self.assertEqual(len(o), len(DATA["levers"]["levers"]))
+        for lid, (q, anyc, dist) in o.items():
+            self.assertEqual(q, [0, 0, 0, 0, 0], lid)
+            self.assertFalse(anyc, lid)
+            self.assertEqual(dist, 0, lid)
+
+    def test_the_fifths_add_up_to_the_change_they_distribute(self):
+        hh = DATA["fifths"]["households_m"] * 1e6 / 5
+        for k, f in self.F.items():
+            self.assertTrue(f["any"], k)
+            self.assertAlmostEqual(sum(f["q"]), f["dist"], places=6, msg=k)   # the shares are stored to 8 places
+            self.assertAlmostEqual(f["dist"], sum(l["b"] * l["w"] for l in f["lines"]), places=9, msg=k)
+            for q in range(5):
+                self.assertAlmostEqual(f["per_hh"][q], f["q"][q] * 1e9 / hh, places=6, msg=k)
+                self.assertAlmostEqual(f["q"][q], sum(l["q"][q] for l in f["lines"]), places=9, msg=k)
+            self.assertEqual(f["none"], [], k)
+        # a line D3 keys whole spreads the whole change; HLT-2's two rows (1.28 of benefit, 0.28 of premium) net to one
+        for k in ("child", "surtax", "g1", "corp", "hlt2"):
+            self.assertAlmostEqual(self.F[k]["dist"], self.F[k]["gain"], places=9, msg=k)
+
+    def test_the_child_benefit_is_spread_on_the_measured_ctc_key(self):
+        # FAM-1 +10% from FY2030: households gain 10% of its FY2040 outlays less its receipts, on the household model's
+        # measured ctc key (results.json), renormalized
+        with open(A.HH_RESULTS) as f:
+            s = json.load(f)["provisions"]["keys"]["ctc"]["shares"]
+        p = next(p for p in DATA["plan_lines"] if p["id"] == "FAM-1")
+        i = A.YB.index(2040)
+        gain = 0.1 * (sum(v[i] for _, v in p["parts"]) - p["rec"][i]) / 1000
+        f = self.F["child"]
+        for q in range(5):
+            self.assertAlmostEqual(f["q"][q], gain * s[q] / sum(s), places=2)
+        self.assertGreater(f["q"][0], f["q"][3])   # the child benefit reaches the bottom fifths most
+
+    def test_signs_and_keys(self):
+        f = self.F["g1"]   # the corporate rate below the plan's: receipts fall, households gain, 25/75 wages and capital
+        self.assertTrue(all(x > 0 for x in f["q"]))
+        self.assertGreater(f["q"][4], sum(f["q"][:4]))
+        self.assertEqual(self.F["surtax"]["lines"][0]["rows"], ["SURg"])   # S14 on the surtax row
+        s = self.F["surtax"]   # a fourth point: the top fifth pays nearly all of it
+        self.assertLess(s["q"][4], 0)
+        self.assertLess(s["q"][4], 10 * min(s["q"][:4]))
+        self.assertEqual(self.F["corp"]["lines"][0]["key"], "wages 0.25*x; capital 0.75*x")
+        v = self.F["vat"]   # the VAT cut moves the rebate and the price step too: four lines, the rebate and price step losses
+        self.assertEqual(sorted(l["label"][:14] for l in v["lines"]), ["Settlement S15", "Settlement S16", "Settlement S20", "Settlement S21"])
+        self.assertTrue(any(l["split"] for l in v["lines"]))   # S20 split over its four D3 rows by their amounts
+
+    def test_what_the_year_hides(self):
+        # paid leave two years later: the benefits not paid from FY2030 show, besides FY2040's change
+        f = self.F["leave"]
+        out = next(o for o in f["over"] if o["side"] == "out")
+        self.assertEqual(out["from"], 2030)
+        self.assertLess(out["b"], 0)
+        self.assertLess(out["b"], 10 * out["b40"])   # far more than one year's
+
+    def test_what_the_year_hides_counts_only_what_reaches_households(self):
+        # Codex on #692: CLI-1 reaches households 30% (E1h), so its cumulative amounts are 30% of the line's
+        o = node("var f=Core.fifths([Core.makeRecord('plan','CLI-1',{from:2030,pct:-10})],[]);console.log(JSON.stringify(f.over));")
+        self.assertEqual(len(o), 2)
+        for x in o:
+            self.assertAlmostEqual(x["w"], 0.3, places=6)
+            self.assertAlmostEqual(x["b"], 0.3 * x["line"], places=9)
+
+    def test_the_keys_follow_d3s_reconciliation(self):
+        # Codex on #692: PH3 is the household 30% of S17's held credits; the indexed income contribution line is ICH alone
+        L = DATA["fifths"]["lines"]
+        self.assertEqual(L["SETTLEMENT-S17"]["out"]["rows"], ["PH3"])
+        self.assertAlmostEqual(L["SETTLEMENT-S17"]["out"]["w"], 0.3, places=6)
+        self.assertEqual(L["LINE-NEW-INDEXED-INCOME-CONTRIBUTIONS"]["rec"]["rows"], ["ICH"])
+        self.assertAlmostEqual(L["LINE-NEW-INDEXED-INCOME-CONTRIBUTIONS"]["rec"]["w"], 1.0, places=6)
+
+    def test_payroll_and_excise_changes_are_spread_gross(self):
+        # the reviewer on #692: households pay a payroll tax gross, as D3 counts it (the VAT is gross through S15 and S21)
+        o = node("var r=Core.makeRecord('tax','pay_ss',{type:'pct',pct:5,from:2030});var f=Core.fifths([r],[]);var i=Core.taxYears().indexOf(2040);console.log(JSON.stringify({f:f,g:r.gross[%d],n:r.rev[%d]}));" % (A.YB.index(2040), A.YB.index(2040)))
+        self.assertAlmostEqual(o["f"]["dist"], -o["g"] / 1000, places=6)
+        self.assertAlmostEqual(o["n"], 0.75 * o["g"], places=2)
+        self.assertEqual(o["f"]["lines"][0]["key"], "wages_cap")
+        L = DATA["fifths"]["lines"]["LINE-EDU-REPLACEMENT-NET-OF-EXISTING-LAW-AND-"]["rec"]
+        self.assertAlmostEqual(L["w"], 1 / 0.875, places=5)   # the education fund's contribution, grossed up as D3's map does
+
+    def test_every_keyed_line_agrees_with_d3s_own_classification(self):
+        # The reviewer and the lead on #692: every page line against models/bookings/household_reconciliation.py's whole
+        # classification (D3_GROUPS with their factors, the added rows, leave_split(), CONVENTION, TIMING, PUBLIC, BOUNDED)
+        F = DATA["fifths"]
+        L, classes = F["lines"], A.reconciliation_classes()
+        i40 = A.YB.index(2040)
+        page = {p["id"]: p["label"] for p in DATA["plan_lines"]}
+        for p in DATA["taxes"]["plan"]:
+            page.setdefault(p["id"], p["label"])
+        locked = {p["id"] for p in DATA["plan_lines"] if p["locked"]} | {p["id"] for p in DATA["taxes"]["plan"] if p["locked"]}
+
+        def cls(pid):
+            n = A.line_class_key(pid, page[pid])
+            return next((v for k, v in classes.items() if n == k or (len(k) > 40 and n.startswith(k))), None)
+        unclassified = [pid for pid in page if cls(pid) is None]
+        self.assertEqual(unclassified, [], "page lines household_reconciliation.py does not classify")
+        for pid in page:
+            c, kinds = cls(pid), {x[0] for x in cls(pid)}
+            sides = L.get(pid, {})
+            rows = {r for sd in sides.values() for r in sd["rows"]}
+            if kinds & {"D3", "ADDED", "G24"}:
+                allowed = {r for x in c for r in x[1]}
+                if not sides:   # only HLT-7 (its group has no booked comparison) and lines the page locks may stay unkeyed
+                    self.assertTrue(pid in locked or any(x[0] == "D3" and x[2] is None for x in c), pid)
+                self.assertTrue(rows <= allowed, "%s: %s not among %s" % (pid, sorted(rows - allowed), sorted(allowed)))
+            elif "CONVENTION" in kinds:
+                self.assertTrue(sides and all(sd["w"] == 0 for sd in sides.values()), pid)
+            else:   # PUBLIC, BOUNDED, TIMING: not keyed, with D3's reason
+                self.assertEqual(sides, {}, pid)
+                self.assertIn(pid, F["why"])
+            for x in c:   # a D3 group's own factor, as a household-gain weight
+                if x[0] == "D3" and x[2] not in (None, 1.0) and len(x[1]) == 1:
+                    sd = next(v for v in sides.values() if x[1][0] in v["rows"])
+                    self.assertAlmostEqual(abs(sd["w"]), abs(x[2]), places=5, msg=pid)
+        # the factors the reconciliation applies outside D3_GROUPS: leave_split() and S15 gross (G24_GROUP)
+        pl = L["LINE-PAID-LEAVE-ACTUAL-CONTRIBUTIONS-AND-BENE"]
+        self.assertAlmostEqual(pl["rec"]["w"], 1 / 0.875, places=5)
+        self.assertAlmostEqual(pl["out"]["w"], 1310.7 / 1353.1, places=3)   # benefits without administration, FY2030-39
+        self.assertAlmostEqual(L["SETTLEMENT-S15"]["rec"]["w"], 1 / 0.75, places=5)
+        self.assertEqual(L["SETTLEMENT-S21"]["rec"]["w"], 0)
+        self.assertAlmostEqual(L["SETTLEMENT-S17"]["out"]["w"], 0.3, places=6)
+        # the VAT lever moves S15 and S21 together: S15 gross is S15 plus S21 to rounding, so its whole spreads either way
+        v = next(l for l in self.F["vat"]["lines"] if l["label"].startswith("Settlement S15"))
+        s21 = next(l for l in self.F["vat"]["lines"] if l["label"].startswith("Settlement S21"))
+        self.assertAlmostEqual(v["b"] / 0.75, v["b"] + s21["b"], delta=0.05 * abs(v["b"]))
+
+    def test_spending_with_no_household_key_is_not_modeled_and_a2_waits_for_a_full_run(self):
+        o = node("var r=[Core.makeRecord('group','TT-DOD-PROC',{type:'pct',pct:-10,from:2030})];var g=Core.goals(r,[]);console.log(JSON.stringify({f:Core.fifths(r,[]),a2:g[3],d:g[0]}));") \
+            if any(g["id"] == "TT-DOD-PROC" for g in DATA["groups"]) else None
+        if o is None:
+            gid = next(g["id"] for g in DATA["groups"] if g["id"].startswith("TT-DOD"))
+            o = node("var r=[Core.makeRecord('group','%s',{type:'pct',pct:-10,from:2030})];var g=Core.goals(r,[]);console.log(JSON.stringify({f:Core.fifths(r,[]),a2:g[3],d:g[0]}));" % gid)
+        self.assertEqual(o["f"]["q"], [0, 0, 0, 0, 0])
+        self.assertEqual(len(o["f"]["none"]), 1)
+        self.assertLess(o["f"]["none"][0]["b"], 0)
+        self.assertEqual(o["a2"]["badge"], "full-run")
+        self.assertEqual(o["a2"]["state"], "full-run")
+        self.assertLess(o["d"]["value"], o["d"]["booked"])   # the debt still moves, live
+        o2 = node("var g=Core.goals([],['vat']);console.log(JSON.stringify({a2:g[3],f:Core.fifths([],['vat'])}));")
+        self.assertEqual(o2["a2"]["state"], "full-run")
+        self.assertEqual(o2["f"]["cases"], ["vat"])
+
+    def test_a2_is_an_estimate_where_every_change_has_a_key(self):
+        o = node("var r=%s;var g=Core.goals(r,[]);var f=Core.fifths(r,[]);console.log(JSON.stringify({a2:g[3],d:g[0],ph:f.per_hh}));" % self.SCEN["mixed"])
+        self.assertEqual(o["a2"]["badge"], "live-estimate")
+        self.assertEqual(o["a2"]["state"], "estimate")
+        self.assertAlmostEqual(o["a2"]["q14"], sum(o["ph"][:4]) / 4, places=6)
+        self.assertEqual(o["a2"]["value"], o["a2"]["booked"])   # the share itself needs the take-home model
+        self.assertEqual(o["d"]["badge"], "live-exact")         # the VAT's rate is live-exact, and a plan-line percent is the page's own rule
+        o = node("var g=Core.goals(%s,[]);console.log(JSON.stringify(g[0]));" % self.SCEN["leave"])
+        self.assertEqual(o["badge"], "live-estimate")           # paid leave's start is a labeled estimate, so the debt it moves is too
+
+    def test_the_fifths_and_goals_read_only(self):
+        o = node("var r=%s;var a=JSON.stringify(Core.totals(r,[]));Core.fifths(r,[]);Core.goals(r,[]);console.log(JSON.stringify([a===JSON.stringify(Core.totals(r,[])),JSON.stringify(Core.totals([],[]))===JSON.stringify(Core.totals([],[]))]));" % self.SCEN["mixed"])
+        self.assertEqual(o, [True, True])
+
+    def test_every_keyed_line_resolves_and_each_levers_key_is_among_its_lines_rows(self):
+        F = DATA["fifths"]
+        rows = set(F["rows"])
+        for lid, sides in F["lines"].items():
+            for side, s in sides.items():
+                self.assertTrue(set(s["rows"]) <= rows, lid)
+                self.assertAlmostEqual(sum(s["v"]), s["w"], places=6, msg=lid)
+        for lv in DATA["levers"]["levers"]:
+            for p in lv["params"]:
+                want = {k.strip() for k in (p["key"] or "").split(";") if k.strip()}
+                have = {r for m in p["moves"] for s in F["lines"].get(m[0], {}).values() for r in s["rows"]}
+                self.assertTrue(want <= have, "%s.%s" % (lv["id"], p["id"]))
+        # and the build fails on a key that is not there
+        saved = dict(A.INCIDENCE_LINES)
+        try:
+            A.INCIDENCE_LINES["SETTLEMENT-S14"] = {"rec": [["NO-SUCH-ROW", 1]]}
+            with self.assertRaises(SystemExit):
+                A.page_data()
+        finally:
+            A.INCIDENCE_LINES.clear()
+            A.INCIDENCE_LINES.update(saved)
+
+    def test_the_page_shows_the_goals_and_the_fifths(self):
+        self.assertIn('id="goalsBox"', PAGE)
+        self.assertIn("renderGoals();", PAGE)
+        self.assertIn("Who gains and who pays, FY", PAGE)
+        self.assertIn("What one year's dollars hide", PAGE)
 
 
 if __name__ == "__main__":

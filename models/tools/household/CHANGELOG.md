@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-household`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.19.0 (2026-12-11)
+
+The plan's provision parameters as named parameters (scenario app round 3, step 7, part 1; `dossiers/foundations/fair-financing/notes/scenario-app-round3-design.md`, part 3): FAM-1's child benefit amounts ($300 and $360 a month), phase-out lines ($150,000/$112,500 and $400,000/$300,000), rate (5%) and floor ($166.67 a month); INC-1.01's childless credit rate (15.3%), phase-in end and phase-out starts and lowest age; INC-1's upper tier (`INC1_UPPER`); and C20's surtax rate and lines move out of the functions in `rules.py` into a new input, `plan-parameters.csv` (a reform's values, so not in `parameters.csv`, whose `policy` rows are current law). Each of `afa_child_benefit`, `surtax_100k`, `childless_eitc_2021` and `inc1_childless_eitc` takes the numbers as `P`, the plan's when left out, so a scenario can run the rule at other values (the scenario app's `household_runs.py`). A new input and parameter interface that leaves every result unchanged, so a minor version.
+- **Results:** no figure moved. Every rule gives the same number, to the bit and of the same type, on every 2025 and 2029 tax unit and on law years 2026-2036 (1.4 million rule evaluations against the old `rules.py`), and `run.py`'s `results.json` and `results.md` are byte for byte the same outside the header's hashes (the new input and the code).
+
 ## 0.18.1 (2026-12-09)
 
 Speed only (the run-all speed-up): `provisions.weighted_group_sums` takes a key's quintile, top 1% and total sums in one pass over the households instead of seven, for `micro_shares` and the CBO-convention check's `_net_q`; each sum still adds the same products in the same order, so every figure is identical to the bit. Back to back on a quiet machine, `run.py` takes 23 seconds instead of 31 and the test suite 34 instead of 49.
