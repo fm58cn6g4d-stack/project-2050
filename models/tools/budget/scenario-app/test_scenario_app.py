@@ -823,8 +823,45 @@ console.log(JSON.stringify(out));""" % I40)
                 step = x["one"] - float(r["plan_value"])
                 self.assertAlmostEqual(x["d1"], x["pu"] * step, delta=max(0.01, 0.002 * abs(x["pu"] * step)), msg="%s.%s per unit" % (r["lever_id"], r["param_id"]))
             checked += 1
-        self.assertEqual(set(kinds), {"shift", "stretch", "per_unit", "scale_booked", "runs"})   # every live kind is in the registry and was run
+        self.assertEqual(set(kinds), {"shift", "stretch", "per_unit", "scale_booked", "runs", "threshold"})   # every live kind is in the registry and was run
         self.assertGreater(checked, 170)
+
+    def test_a_threshold_card_moves_its_line_by_the_income_above_it(self):
+        """Step 8: the surtax's line, C43's and HS3's are live estimates; the surtax's moves S14 and S23 only (not the stack
+        cap's netting); the page's share is the reference's; people's response is a range beside, never in the totals."""
+        o = node("""
+var lv=Core.lever('SURTAX'), p=lv.params.filter(function(x){return x.id==='line_irs';})[0];
+var r=Core.makeLever('SURTAX',{line_irs:2000000}), back=Core.makeLever('SURTAX',{line_irs:200000});
+var q=Core.thresholdResponse(p,2000000), q0=Core.thresholdResponse(p,200000), sh=Core.thresholdShare(p,2000000);
+var c=Core.lever('C43-BRACKET').params[0], h=Core.lever('HS3-GAINS').params[0];
+var z=Core.thresholdResponse(p,2000000,0), q3=Core.thresholdResponse(p,2000000,3), q2=Core.thresholdResponse(p,2000000,2);
+console.log(JSON.stringify({live:[Core.leverLive(p),Core.leverLive(c),Core.leverLive(h)], badge:[p.badge,c.badge,h.badge],
+  z:z, same3:JSON.stringify(q3)===JSON.stringify(q), q2:q2.adj, rows:r.rows.map(function(x){return x[0];}), n:Object.keys(back.rule.values).length, adj:q.adj, k:q.k, q0:q0, sh:sh[%d],
+  text:Core.leverText(r.rule), pts:Core.pct(Core.totals([r],[]),'debt_public',2056)-Core.pct(Core.totals([],[]),'debt_public',2056)}));""" % I40)
+        self.assertEqual(o["live"], [True, True, True])
+        self.assertEqual(o["badge"], ["live-estimate"] * 3)
+        self.assertEqual(o["rows"], ["SETTLEMENT-S14", "SETTLEMENT-S23"])
+        self.assertEqual(o["n"], 0)                       # back at the booked line: no edit
+        self.assertIsNone(o["q0"])
+        self.assertAlmostEqual(o["sh"], LV.threshold_share(next(r for r in REG if r["param_id"] == "line_irs"), 2_000_000)[2040], places=6)
+        self.assertGreater(o["pts"], 1.0)                 # raising the line to $2M costs debt
+        lo, mid, hi = o["adj"]                            # e 0.12, 0.25, 0.40: more response, less lost
+        self.assertTrue(lo > mid > hi, o["adj"])
+        # Codex on #695: the range follows the card's points; at zero points there is no surtax, so no response
+        self.assertIsNone(o["z"])
+        self.assertTrue(o["same3"])
+        self.assertTrue(all(abs(a) < abs(b) for a, b in zip(o["q2"], o["adj"])), (o["q2"], o["adj"]))
+        self.assertIn("The surtax's line, joint", o["text"])
+        # step 7's household line and step 8's IRS line price the same line: setting both is named (page and Python alike)
+        o2 = node("""
+var both=Core.makeLever('SURTAX',{line_single:150000,line_irs:2000000}), one=Core.makeLever('SURTAX',{line_irs:2000000});
+console.log(JSON.stringify({both:Core.leverConflicts([both]), one:Core.leverConflicts([one]), rec:both}));""")
+        self.assertEqual(len(o2["both"]), 1)
+        self.assertIn("sets both line_single and line_irs", o2["both"][0])
+        self.assertEqual(o2["one"], [])
+        import scenario_reform as SR
+        self.assertEqual(SR.lever_conflicts([o2["rec"]], DATA), o2["both"])
+        self.assertIn("$2,000,000", o["text"])
 
     def test_linked_lines_move_together(self):
         o = node("""

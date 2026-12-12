@@ -43,7 +43,7 @@ import build_ledger as BL     # noqa: E402
 
 TEMPLATE = os.path.join(HERE, "scenario-template.html")
 OUT = os.path.join(HERE, "scenario-app.html")
-APP_VERSION = "0.6.7"   # 0.6.7: round 3 step 7 (part 2), threshold levers priced at stored household-model runs and "Ask for a full run"; 0.6.6: round 3 step 7 (part 1), the child benefit's amounts priced by one household-model run each; 0.6.5: step 5's follow-up, paid leave's contributions and the VAT spread gross as D3 counts them (Codex on #692); round 3 step 5: the six goals in one table, badged, and who gains and who pays by income fifth in FY2040 from the D3 keys, with what the year hides; step 6 (0.6.3): the balancer, "What else must give?" (pick another lever and the page sizes it to hold FY2056 debt at the booked figure or under the goal, then fills its card; nothing is applied); step 2: the lever card (the registry's policies as cards of their own numbers, linked lines moving together, one lever per line); step 4 (round 3): program groups by appropriation title for defense and the VA, built from the ledger's account names, with the share of the agency's outlays they cover; v6 (round 3) step 3: one search across everything, levers first, a browse list by plan area; v5 step 2: budget authority for groups, the economy's feedback and people's response as labeled ranges; step 1: every plan line named, the page reordered, charts that fit the screen and zoom; v4 step 4: the budget by category; step 3: fund-paid lines counted with the fund's rule; step 2: the trust funds (Social Security's reserves and 75-year balance), the payroll and excise offset, interest per edit
+APP_VERSION = "0.6.8"   # 0.6.8: round 3 step 8, top-income thresholds (the surtax's line, C43's and HS3's, priced on IRS Statistics of Income data by top_income.py; people's response at the plan's rates a labeled range); 0.6.7: round 3 step 7 (part 2), threshold levers priced at stored household-model runs and "Ask for a full run"; 0.6.6: round 3 step 7 (part 1), the child benefit's amounts priced by one household-model run each; 0.6.5: step 5's follow-up, paid leave's contributions and the VAT spread gross as D3 counts them (Codex on #692); round 3 step 5: the six goals in one table, badged, and who gains and who pays by income fifth in FY2040 from the D3 keys, with what the year hides; step 6 (0.6.3): the balancer, "What else must give?" (pick another lever and the page sizes it to hold FY2056 debt at the booked figure or under the goal, then fills its card; nothing is applied); step 2: the lever card (the registry's policies as cards of their own numbers, linked lines moving together, one lever per line); step 4 (round 3): program groups by appropriation title for defense and the VA, built from the ledger's account names, with the share of the agency's outlays they cover; v6 (round 3) step 3: one search across everything, levers first, a browse list by plan area; v5 step 2: budget authority for groups, the economy's feedback and people's response as labeled ranges; step 1: every plan line named, the page reordered, charts that fit the screen and zoom; v4 step 4: the budget by category; step 3: fund-paid lines counted with the fund's rule; step 2: the trust funds (Social Security's reserves and 75-year balance), the payroll and excise offset, interest per edit
 YB = list(range(2029, 2057))          # the whole-budget years the page shows
 EDIT = list(range(2029, 2037))        # years an edit sets by account; after FY2036 it holds its FY2036 share of GDP
 HIST_SHOWN = 2015                     # the page's charts start here (FY2015-2024 gives the pre-2025 reference)
@@ -749,7 +749,9 @@ def tax_data(audit_csv=None):
 # part. The page's arithmetic for each response kind is in the template's Core (`makeLever`).
 LEVERS_PY = os.path.join(HERE, "levers.py")
 LEVERS_CSV = os.path.join(ROOT, "models", "data", "budget", "scenario-app", "levers.csv")
-LIVE_RESPONSES = ("shift", "stretch", "per_unit", "scale_booked", "runs")   # what the page computes now (`runs` at the nearest stored household-model run, step 7); `none` only shows its badge
+LIVE_RESPONSES = ("shift", "stretch", "per_unit", "scale_booked", "runs", "threshold")   # what the page computes now (`runs` at the nearest stored household-model run, step 7; `threshold` on IRS data, step 8); `none` only shows its badge
+TOP_INCOME_PY = os.path.join(HERE, "top_income.py")                  # step 8: income above a line, IRS Statistics of Income
+TOP_INCOME_CSV = os.path.join(ROOT, "models", "data", "budget", "scenario-app", "top-income.csv")
 LOCK_PAID_WITH = {"SETTLEMENT-S16": "SETTLEMENT-S15"}                # a locked line a lever may move: it moves together with the line that pays it
 
 
@@ -774,7 +776,33 @@ def lever_sentences(by_id):
         "SNAP-DEDUCTION": "SNAP's earned income deduction: the share of earnings SNAP does not count is %s%% (today %s%%), from FY%s." % (g("SNAP-DEDUCTION", "deduction"), _fmt(by_id["SNAP-DEDUCTION"]["deduction"]["current_law_value"]), g("SNAP-DEDUCTION", "INC-2B.start")),
         "PAID-LEAVE": "Paid family and medical leave (FAM-3) starts paying in FY%s; its booked line pays for itself with its own contribution." % g("PAID-LEAVE", "FAM-3.start"),
         "INC1-UPPER": "INC-1's upper tier, the B3 guard: a credit of %s%% of each worker's pay between $70,000 and $100,000, from FY%s." % (g("INC1-UPPER", "rate"), g("INC1-UPPER", "INC-1U.start")),
+        "C43-BRACKET": "C43: a 45%% income tax rate on taxable income above $%s (in 2026 dollars, kept level with prices), on top of the plan's 40.6%% top rate." % format(int(float(by_id["C43-BRACKET"]["line"]["plan_value"])), ","),
+        "HS3-GAINS": "HS3: capital gains and dividends taxed at ordinary income rates on the part of income above $%s (in 2026 dollars, kept level with prices), in place of the 20%% rate and C18's 2 points." % format(int(float(by_id["HS3-GAINS"]["line"]["plan_value"])), ","),
     }
+
+
+def threshold_data(LV):
+    """Step 8: for each threshold parameter, the model's table (`top-income.csv`) as page data: the grid of lines `t`,
+    and for each line the base's share of the booked line's base in every page year (`s`, 1 before FY2029, where the
+    table starts); FY2040's band and slab ($B, `top_income.split`) for the response range; and the line's FY2040 figures
+    (`top_income.card_figures`): `k`, the booked revenue per dollar of static revenue at the booked line, `ret`, the
+    share kept after people's response at the plan's own rates at e 0.12 / 0.25 / 0.40, `points`, the booked rate, and
+    `t0` and `e`, so the page can redo `ret` for another rate (the surtax's points card, Codex on #695)."""
+    TI = _module("sa_top_income", TOP_INCOME_PY)
+    rows = {}
+    with open(TOP_INCOME_CSV, newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            rows.setdefault(r["line"], {}).setdefault(float(r["threshold"]), {})[int(r["year"])] = r
+    cf = TI.card_figures()
+    out = {}
+    for key, line in LV.THRESHOLD_LINE.items():
+        g = rows[line]
+        ts = sorted(g)
+        out[key] = {"t": ts, "s": [[round(float(g[t][y]["share_of_booked_line"]), 6) if y in g[t] else 1.0 for y in YB] for t in ts],
+                    "band40": [round(float(g[t][2040]["band_bn"]), 3) for t in ts], "slab40": [round(float(g[t][2040]["slab_bn"]), 3) for t in ts],
+                    "k": round(cf[line]["k"], 4), "ret": [round(x, 4) for x in cf[line]["ret"]], "points": TI.LINES[line]["points"],
+                    "t0": TI.LINES[line]["t0_plan"], "e": [TI.E_LOW, TI.E_CENTRAL, TI.E_HIGH]}
+    return out
 
 
 def lever_data(pl, tx):
@@ -791,6 +819,7 @@ def lever_data(pl, tx):
             meta[r["lever_id"]] = r
             order.append(r["lever_id"])
     sent = lever_sentences(by_id)
+    th = threshold_data(LV)
     plan = {p["id"]: p for p in pl}
     ptx = {p["id"]: p for p in tx["plan"]}
     taxl = {l["id"] for l in tx["lines"]}
@@ -822,11 +851,14 @@ def lever_data(pl, tx):
                            "pu_share": num(r["per_unit_share"]), "basis": r["per_unit_basis"],
                            "runs": [[a, b] for a, b in LV.parse_runs(r["runs"])] if r.get("runs") else None,
                            "run_date": (re.search(r"run (\d{4}-\d{2}-\d{2})", r["per_unit_basis"]) or [None, None])[1] if r.get("runs") else None, "badge": r["badge"], "key": r["incidence_key"]})
+            if r["response"] == "threshold":
+                params[-1]["curve"] = th[(lid, r["param_id"])]
         timing = first["lever_id"].startswith("T-")
         sentence = sent.get(lid) or "Holds the first year and the years to phase in of %d bill line%s in %s: when they start paying." % (
             len(params) // 2, "" if len(params) == 2 else "s", first["area"])
         out.append({"id": lid, "name": first["name"], "area": first["area"], "synonyms": first["synonyms"], "source": first["source"],
-                    "sentence": sentence, "timing": timing, "params": params})
+                    "sentence": sentence, "timing": timing, "params": params,
+                    "same_line": list(LV.SAME_LINE[lid]) if lid in LV.SAME_LINE else None})
     book = LV.booked_rows()
     net = book[(LV.NETTING, "rec")]
     return {"levers": out, "netting": {"path": [round(net[y] * 1000, 3) for y in YB], "points": [LV.surtax_netting_points(y) for y in YB]}}
@@ -1222,7 +1254,7 @@ def page_data(budget=None, audit_csv=None):
         "models/data/budget/accounts/policy-layer.csv",
         "models/data/budget/accounts/groups.csv", "models/data/budget/accounts/manifest.json", "models/data/fiscal-baseline.csv")] + [
         P4_MEMO, P4_PRICING, P4_PRICING.replace("P4-trims-pricing", "packages-pricing"), RISKS_CSV, RISK_REGISTER, PROVISIONS_CSV,
-        os.path.join(ROOT, "models", "data", "inputs", "settlement-paths.csv"), os.path.join(ROOT, "models", "data", "debt-rules-of-thumb.csv"), LEVERS_CSV,
+        os.path.join(ROOT, "models", "data", "inputs", "settlement-paths.csv"), os.path.join(ROOT, "models", "data", "debt-rules-of-thumb.csv"), LEVERS_CSV, TOP_INCOME_CSV, TOP_INCOME_PY,
         os.path.join(RECEIPTS, "by-source.csv"), os.path.join(RECEIPTS, "tax-expenditures.csv"),
         os.path.join(ROOT, "models", "data", "budget", "post-february.csv"), RECOVERY_JSON, FUNDS_ECON, FUNDS_PARAMS, SETTLEMENT_JSON, DYN_PARAMS, DYN_AMEND,
         INCIDENCE_ROWS, HH_RESULTS, HH_LEDGER, GOALS_CSV, RECONCILIATION, RECONCILIATION_NOTE]

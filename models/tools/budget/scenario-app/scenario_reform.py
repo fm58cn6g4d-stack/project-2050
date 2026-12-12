@@ -231,6 +231,12 @@ def lever_conflicts(records, data):
                 continue
             out.append("Conflict: the lever \u201c" + lr["label"] + "\u201d and the " + EDIT_NAME[r["kind"]] + " edit " + r["kind"] + ":" + r["id"] +
                        " both change " + keys["%s:%s" % (r["kind"], r["id"])] + ": counted twice; keep one of them")
+    lev = {lv["id"]: lv for lv in (data.get("levers") or {}).get("levers", [])}
+    for lr in ls:   # two parameters of one lever that price the same line from different models
+        sl, v = (lev.get(lr["id"]) or {}).get("same_line"), (lr.get("rule") or {}).get("values") or {}
+        if sl and sl[0] in v and sl[1] in v:
+            out.append("Conflict: the lever \u201c" + lr["label"] + "\u201d sets both " + " and ".join(sl) +
+                       ", two prices of the same line from different models: counted twice; keep one of them")
     for i in range(len(ls)):
         for j in range(i + 1, len(ls)):
             a = [x[0] for x in ls[i]["rows"]]
