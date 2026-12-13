@@ -1,0 +1,255 @@
+Source: https://www.govinfo.gov/content/pkg/FR-2026-07-16/html/2026-14252.htm
+Publisher: Food and Nutrition Administration
+Retrieved: 2026-12-12
+Original SHA-256: 224b39dfd5f4fafd8079b962a010614904d343ac0f90a25dc2f77a96f969b8f7
+Rights: public domain (U.S. government work)
+Text version made by library/fetch_public.py; passages are verbatim.
+---
+Federal Register, Volume 91 Issue 135 (Thursday, July 16, 2026)
+[Federal Register Volume 91, Number 135 (Thursday, July 16, 2026)]
+[Notices]
+[Pages 43597-43600]
+From the Federal Register Online via the Government Publishing Office [ www.gpo.gov ]
+[FR Doc No: 2026-14252]
+[[Page 43597]]
+-----------------------------------------------------------------------
+DEPARTMENT OF AGRICULTURE
+Food and Nutrition Administration
+National School Lunch, Special Milk, and School Breakfast
+Programs, National Average Payments/Maximum Reimbursement Rate
+AGENCY: Food and Nutrition Administration (FNA), USDA
+ACTION: Notice.
+-----------------------------------------------------------------------
+SUMMARY: This Notice announces the annual adjustments to the national
+average payments, the amount of money the Federal Government provides
+States for lunches, afterschool snacks, and breakfasts served to
+children participating in the National School Lunch and School
+Breakfast Programs; to the maximum reimbursement rates, the maximum per
+lunch rate from Federal funds that a State can provide a school food
+authority for lunches served to children participating in the National
+School Lunch Program; and to the rate of reimbursement for a half-pint
+of milk served to non-needy children in a school or institution that
+participates in the Special Milk Program for Children. The annual
+payments and rates adjustments for the National School Lunch and School
+Breakfast Programs reflect changes in the Food Away From Home series of
+the Consumer Price Index for All Urban Consumers. The annual rate
+adjustment for the Special Milk Program reflects changes in the
+Producer Price Index for Fluid Milk Products. Further adjustments are
+made to these rates to reflect higher costs of providing meals in
+Alaska, Guam, Hawaii, Puerto Rico, and Virgin Islands. The payments and
+rates are prescribed on an annual basis each July.
+DATES: These rates are in effect from July 1, 2026, through June 30,
+2027.
+FOR FURTHER INFORMATION CONTACT: Penny Burke, Branch Chief, Program
+Monitoring and Operational Support Division, Child Nutrition Programs,
+FNA USDA, 1400 Independence Avenue SW, Washington, DC 20250, 720-822-
+8597.
+SUPPLEMENTARY INFORMATION:
+Background
+Special Milk Program for Children--Pursuant to section 3 of the
+Child Nutrition Act of 1966, as amended (42 U.S.C. 1772), the
+Department announces the rate of reimbursement for a half pint of milk
+served to non-needy children in a school or institution that
+participates in the Special Milk Program for Children. This rate is
+adjusted annually to reflect changes in the Producer Price Index for
+Fluid Milk Products, published by the Bureau of Labor Statistics of the
+Department of Labor.
+National School Lunch and School Breakfast Programs--Pursuant to
+sections 11 and 17A of the Richard B. Russell National School Lunch
+Act, (42 U.S.C. 1759a and 1766a), and section 4 of the Child Nutrition
+Act of 1966 (42 U.S.C. 1773), the Department annually announces the
+adjustments to the National Average Payment Factors and to the maximum
+Federal reimbursement rates for lunches and afterschool snacks served
+to children participating in the National School Lunch Program and
+breakfasts served to children participating in the School Breakfast
+Program. Adjustments are prescribed each July 1, based on changes in
+the Food Away From Home series of the Consumer Price Index for All
+Urban Consumers, published by the Bureau of Labor Statistics of the
+Department of Labor.
+Lunch Payment Levels--Section 4 of the Richard B. Russell National
+School Lunch Act (42 U.S.C. 1753) provides general cash for food
+assistance payments to States to assist schools in purchasing food. The
+Richard B. Russell National School Lunch Act provides two different
+section 4 payment levels for lunches served under the National School
+Lunch Program. The lower payment level applies to lunches served by
+school food authorities in which less than 60 percent of the lunches
+served in the school lunch program during the second preceding school
+year were served free or at a reduced price. The higher payment level
+applies to lunches served by school food authorities in which 60
+percent or more of the lunches served during the second preceding
+school year were served free or at a reduced price.
+To supplement these section 4 payments, section 11 of the Richard
+B. Russell National School Lunch Act (42 U.S.C. 1759a) provides special
+cash assistance payments to aid schools in providing free and reduced-
+price lunches. The section 11 National Average Payment Factor for each
+reduced-price lunch served is set at 40 cents less than the factor for
+each free lunch.
+As authorized under sections 8 and 11 of the Richard B. Russell
+National School Lunch Act (42 U.S.C. 1757 and 1759a), maximum
+reimbursement rates for each type of lunch are prescribed by the
+Department in this Notice. These maximum rates are to ensure equitable
+disbursement of Federal funds to school food authorities.
+Performance-based Reimbursement--In addition to the funding
+mentioned above, school food authorities certified as meeting the meal
+pattern and nutrition standard requirements set forth in 7 CFR parts
+210 and 220 are eligible to receive performance-based cash assistance
+for each reimbursable lunch served.
+Afterschool Snack Payments in Afterschool Care Programs--Section
+17A of the Richard B. Russell National School Lunch Act (42 U.S.C.
+1766a) establishes National Average Payments for free, reduced-price,
+and paid afterschool snacks as part of the National School Lunch
+Program.
+Breakfast Payment Factors--Section 4 of the Child Nutrition Act of
+1966 (42 U.S.C. 1773) establishes National Average Payment Factors for
+free, reduced-price, and paid breakfasts served under the School
+Breakfast Program and additional payments for free and reduced-price
+breakfasts served in schools determined to be in ``severe need''
+because they serve a high percentage of free and reduced eligible
+children.
+Adjusted Payments
+The following specific section 4, section 11, and section 17A
+National Average Payment Factors and maximum reimbursement rates for
+lunch, the afterschool snack rates, and the breakfast rates are in
+effect from July 1, 2026, through June 30, 2027. Due to a higher cost
+of living, the average payments and maximum reimbursements for Alaska,
+Guam, Hawaii, Puerto Rico, and Virgin Islands are higher than those for
+all other States. The District of Columbia uses figures specified for
+the contiguous States. These rates do not include the value of USDA
+Foods or cash-in-lieu of USDA Foods, which schools receive as
+additional assistance for each meal served to participants under the
+Program. A notice announcing the value of USDA Foods and cash-in-lieu
+of USDA Foods is published separately in the Federal Register.
+Adjustments to the national average payment rates for all lunches
+served under the National School Lunch Program, breakfasts served under
+the School Breakfast Program, and afterschool snacks served under the
+National School Lunch Program are rounded down to the nearest whole
+cent.
+Special Milk Program Payments
+For the period July 1, 2026, through June 30, 2027, the rate of
+reimbursement for a half pint of milk served to a non-needy child in a
+school or institution that participates in the Special Milk Program is
+28.00 cents. This change is
+[[Page 43598]]
+based on the 4.18 percent increase in the Producer Price Index for
+Fluid Milk Products from May 2025 to May 2026.
+As a reminder, schools or institutions with pricing programs that
+elect to serve milk free to eligible children continue to receive the
+average cost of a half pint of milk (the total cost of all milk
+purchased during the claim period divided by the total number of
+purchased half pints) for each half pint served to an eligible child.
+National School Lunch Program Payments
+Overall, payments for the National School Lunch Program and the
+Afterschool Snack Program reflect 3.54 percent increase in the national
+average payment rates for schools and residential child care
+institutions for the period July 1, 2026, through June 30, 2027 in the
+Consumer Price Index for All Urban Consumers for the Food Away From
+Home series during the 12-month period May 2025 to May 2026 (from a
+level of 381.228 in May 2025, as previously published in the Federal
+Register to 394.728 in May 2026)
+These changes are reflected below.
+Section 4 National Average Payment Factors- In school food
+authorities that served less than 60 percent free and reduced-price
+lunches in School Year (SY) 2024-2025, the payments for meals served
+are: Contiguous States--paid rate--45 cents (1 cent increase from the
+2025-2026 rate); free and reduced-price rate--45 cents (1 cent
+increase); maximum rate--53 cents (1 cent increase); Alaska--paid
+rate--74 cents (3 cent increase); free and reduced-price rate--74 cents
+(3 cent increase); maximum rate--84 cents (1 cent increase); Guam,
+Hawaii, Puerto Rico, and Virgin Islands--paid rate--59 cents (2 cents
+increase); free and reduced-price rate--59 cents (2 cent increase);
+maximum rate 68 cents (1 cent increase).
+In school food authorities that served 60 percent or more free and
+reduced-price lunches in SY 2024-2025, payments are: Contiguous
+States--paid rate--47 cents (1 cent increase); free and reduced-price
+rate--47 cents (1 cent increase); maximum rate--53 cents (1 cent
+increase); Alaska--paid rate--76 cents (3 cents increase, free and
+reduced-price rate--76 cents (3 cent increase), maximum rate--84 cents
+(1 cent increase); Guam, Hawaii, Puerto Rico, and Virgin Islands--paid
+rate--61 cents (2 cents increase); free and reduced-price rate--61
+cents (2 cent increase); maximum rate 68 cents (1 cent increase).
+School food authorities certified to receive the performance-based
+cash assistance will receive an additional 9 cents (adjusted annually)
+added to the above amounts as part of their section 4 payments.
+Section 11 National Average Payment Factors--Contiguous States-
+free lunch--4 dollars and 31 cents (15 cents increase from the SY 2025-
+2026 rate); reduced-price lunch--3 dollars and 91 cents (15 cents
+increase); Alaska--free lunch--6 dollars and 98 cents (24 cents
+increase), reduced-price lunch--6 dollars and 58 cents (24 cents
+increase); Guam, Hawaii, Puerto Rico, and Virgin Islands--free lunch--5
+dollars and 60 cents (19 cents increase), reduced-price lunch--5
+dollars and 20 cent (19 cents increase).
+Afterschool Snacks in Afterschool Care Programs--The payments are:
+Contiguous States--free snack--1 dollar and 30 cents (4 cents increase
+from the SY 2025-2026), reduced-price snack--65 cents (2 cents
+increase), paid snack--12 cents (1 cents increase); Alaska--free
+snack--2 dollars and 12 cents (8 cents increase), reduced-price snack--
+1 dollar and 6 cents (4 cents increase), paid snack--19 cents (1 cent
+increase); Guam, Hawaii, Puerto Rico, and Virgin Islands--free snack--1
+dollar and 70 cents (6 cents increase), reduced-price snack--85 cents
+(3 cents increase), paid snack--15 cents (no change).
+School Breakfast Program Payments
+Overall, payments for the School Breakfast Program reflect a 3.54
+percent increase in the national average payment rates for schools and
+residential child care institutions for the period July 1, 2026,
+through June 30, 2027 in the Consumer Price Index for All Urban
+Consumers in the Food Away From Home series during the 12-month period
+May 2025 to May 2026 (from a level of 381.228 in May 2025, as
+previously published in the Federal Register to 394.728 in May 2026).
+These changes are reflected below.
+For schools ``not in severe need'' the payments are: Contiguous
+States--free breakfast--2 dollars and 54 cents (8 cents increase from
+the SY 2025-2026 rate), reduced-price breakfast--2 dollars and 24 cents
+(8 cents increase), paid breakfast--42 cents (2 cent increase); Alaska
+free breakfast--4 dollars and 9 cents (14 cents increase), reduced-
+price breakfast--3 dollars and 79 cents (14 cents increase), paid
+breakfast--64 cents (2 cents increase); Guam, Hawaii, Puerto Rico, and
+Virgin Islands--free breakfast--3 dollars and 29 cents (11 cents
+increase), reduced-price breakfast--2 dollars and 99 cents (11 cents
+increase), paid breakfast--52 cents (1 cent increase).
+For schools in ``severe need'' the payments are: Contiguous
+States--free breakfast--3 dollars and 5 cents (11 cents increase from
+the SY 2025-2026), reduced-price breakfast--2 dollars and 75 cents (11
+cents increase), paid breakfast--42 cents (2 cent increase); Alaska--
+free breakfast--4 dollars and 90 cents (17 cents increase), reduced-
+price breakfast--4 dollars and 60 cents (17 cents increase), paid
+breakfast--64 cents (2 cents increase); Guam, Hawaii, Puerto Rico, and
+Virgin Islands--free breakfast--3 dollars and 94 cents (13 cents
+increase), reduced-price breakfast--3 dollars and 64 cents (13 cents
+increase), paid breakfast--52 cents (1 cent increase).
+Payment Chart
+The following chart illustrates the lunch National Average Payment
+Factors with the sections 4 and 11 already combined to indicate the per
+lunch amount; the maximum lunch reimbursement rates; the reimbursement
+rates for afterschool snacks served in afterschool care programs; the
+breakfast National Average Payment Factors including severe need
+schools; and the milk reimbursement rate. All amounts are expressed in
+dollars or fractions thereof. The payment factors and reimbursement
+rates used for the District of Columbia are those specified for the
+contiguous States.
+BILLING CODE 3410-02-P
+[[Page 43599]]
+[GRAPHIC] [TIFF OMITTED] TN16JY26.000
+BILLING CODE 3410-02-C
+This action is not a rule as defined by the Regulatory Flexibility
+Act (5 U.S.C. 601-612) and thus is exempt from the provisions of that
+Act. This notice has
+[[Page 43600]]
+been determined to be exempt under Executive Order 12866.
+In accordance with the Paperwork Reduction Act of 1995 (44 U.S.C.
+3507), no new recordkeeping or reporting requirements have been
+included that are subject to approval from the Office of Management and
+Budget.
+National School Lunch, School Breakfast, and Special Milk Programs
+are listed in the Catalog of Federal Domestic Assistance under No.
+10.555, No. 10.553, and No. 10.556, respectively, and are subject to
+the provisions of Executive Order 12372, which requires
+intergovernmental consultation with State and local officials (See 2
+CFR 415.3-415.6).
+Authority: Sections 4, 8, 11, and 17A of the Richard B. Russell
+National School Lunch Act, as amended, (42 U.S.C. 1753, 1757, 1759a,
+1766a) and sections 3 and 4(b) of the Child Nutrition Act, as amended,
+(42 U.S.C. 1772 and 42 U.S.C. 1773b).
+Shiela Corley,
+Acting Administrator, Food and Nutrition Administration, USDA.
+[FR Doc. 2026-14252 Filed 7-15-26; 8:45 am]
+BILLING CODE 3410-30-P
