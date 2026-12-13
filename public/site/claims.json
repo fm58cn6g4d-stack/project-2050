@@ -4120,12 +4120,12 @@
    "n": 167,
    "kind": "output",
    "id": "items-l2",
-   "figure": "141",
+   "figure": "143",
    "statement": "Adopted items at L2, designed (agenda register)",
    "source": {
     "file": "agenda/agenda.csv",
     "kind": "count",
-    "detail": "rows where {'status': ['decided', 'chosen'], 'level': 'L2'}: 141"
+    "detail": "rows where {'status': ['decided', 'chosen'], 'level': 'L2'}: 143"
    },
    "used_in": [
     "plan open-levels"
@@ -4135,12 +4135,12 @@
    "n": 168,
    "kind": "output",
    "id": "items-l1",
-   "figure": "135",
+   "figure": "133",
    "statement": "Adopted items at L1, a direction (agenda register)",
    "source": {
     "file": "agenda/agenda.csv",
     "kind": "count",
-    "detail": "rows where {'status': ['decided', 'chosen'], 'level': 'L1'}: 135"
+    "detail": "rows where {'status': ['decided', 'chosen'], 'level': 'L1'}: 133"
    },
    "used_in": [
     "plan open-levels"
