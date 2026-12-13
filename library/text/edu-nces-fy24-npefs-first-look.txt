@@ -1,0 +1,8320 @@
+Source: https://nces.ed.gov/sites/default/files/nces/document/2026/05/2026008_FY24NPEFS_FirstLook.pdf
+Publisher: National Center for Education Statistics
+Retrieved: 2026-12-12
+Original SHA-256: f2b9c2b54bbc51d9bd5295d15cb57d638fc08cf411b3b0f10cdeacfaeccae773
+Rights: public domain (U.S. government work)
+Text version made by library/fetch_public.py; passages are verbatim.
+---
+Common Core
+of Data
+
+Revenues and Expenditures for
+Public Elementary and Secondary Education:
+School Year 2023–24 (Fiscal Year 2024)
+First Look Report
+A Publication of the National Center for Education Statistics
+
+2026-008
+U.S. DEPARTMENT OF EDUCATION
+
+Revenues and Expenditures for
+Public Elementary and Secondary
+Education: School Year 2023–24
+(Fiscal Year 2024)
+First Look
+April 2026
+
+Clara Moore
+Malia Nelson
+U.S. Census Bureau
+
+U.S. Department of Education
+Linda McMahon
+Secretary
+Institute of Education Sciences
+Matthew Soldner
+Acting Director
+The National Center for Education Statistics (NCES) is the primary federal entity for collecting, analyzing, and reporting data related
+to education in the United States and other nations. It fulfills a congressional mandate to collect, collate, analyze, and report full and
+complete statistics on the condition of education in the United States; conduct and publish reports and specialized analyses of the
+meaning and significance of such statistics; assist state and local education agencies in improving their statistical systems; and review
+and report on education activities in foreign countries.
+NCES activities are designed to address high-priority education data needs; provide consistent, reliable, complete, and accurate
+indicators of education status and trends; and report timely, useful, and high-quality data to the U.S. Department of Education, the
+Congress, the states, other education policymakers, practitioners, data users, and the general public. Unless specifically noted, all
+information contained herein is in the public domain.
+We strive to make our products available in a variety of formats and in language that is appropriate to a variety of audiences. You, as
+our customer, are the best judge of our success in communicating information effectively. If you have any comments or suggestions
+about this or any other NCES product or report, we would like to hear from you. Please direct your comments to
+National Center for Education Statistics
+U.S. Department of Education
+400 Maryland Avenue, SW
+Washington, DC 20202
+
+April 2026
+The NCES Home Page address is https://nces.ed.gov.
+The IES Publications and Products address is https://ies.ed.gov/use-work/resource-library.
+
+The CCD data files can be found with the CCD Data File Tool at https://nces.ed.gov/ccd/files.asp.
+This publication is only available online. To download, view, and print the report as a PDF file, go to the NCES Publications and
+Products address shown above.
+This documentation was prepared in part under an Interagency Agreement (IAA) with the United States Census Bureau. Mention of
+trade names, commercial products, or organizations does not imply endorsement by the U.S. Government.
+Suggested Citation
+Moore, C. and Nelson, M. (2026). Revenues and Expenditures for Public Elementary and Secondary Education: School Year 2023–
+24 (Fiscal Year 2024): First Look (NCES 2026-008). U.S. Department of Education. Washington, DC: National Center for Education
+Statistics. Retrieved [date] from https://ies.ed.gov/use-work/resource-library/reports.
+
+Content Contact
+Chris Greene
+National Center for Education Statistics
+chris.greene@ed.gov
+U.S. Census Bureau
+ewd.npefs.list@census.gov
+
+Acknowledgments
+The data collection, preparation, and table production of this report were supported through an
+interagency agreement with the U.S. Census Bureau. The Economic Reimbursable Surveys Division of
+the Census Bureau and a network of state education agency coordinators shared responsibility for data
+collection and processing, nonresponse follow-up, and resolution of data inconsistencies. While the
+professionals who supported this work are too numerous to list here, their time, effort, and commitment
+toward providing accurate school finance data are gratefully appreciated. Particular thanks are owed to the
+state fiscal coordinators, whose efforts make the Common Core of Data program possible.
+
+iii
+
+Contents
+Page
+Acknowledgments ...................................................................................................................................... iii
+List of Tables ................................................................................................................................................v
+List of Figures ............................................................................................................................................ vi
+Introduction ..................................................................................................................................................1
+Selected Findings: Fiscal Year 2024 ............................................................................................................2
+References and Related Data Files .............................................................................................................26
+Appendix A: Methodology and Technical Notes.................................................................................... A-1
+Appendix B: Glossary ..............................................................................................................................B-1
+
+iv
+
+List of Tables
+Table
+
+Page
+
+1.
+
+Source of revenues and type of expenditures for public elementary and secondary education,
+by state or jurisdiction: FY 2024........................................................................................................4
+
+2.
+
+Amounts and percentage changes of inflation-adjusted total revenues per pupil, by year and
+state or jurisdiction: FY 2022 through FY 2024 ................................................................................6
+
+3.
+
+Current expenditures for public elementary and secondary education, by function, subfunction,
+and state or jurisdiction: FY 2024 ......................................................................................................8
+
+4.
+
+Student membership and current expenditures per pupil for public elementary and secondary
+education, by function, subfunction, and state or jurisdiction: FY 2024 ........................................10
+
+5.
+
+Amounts and percentage changes of inflation-adjusted current expenditures per pupil, by year
+and state or jurisdiction: FY 2022 through FY 2024 .......................................................................12
+
+6.
+
+Total current expenditures and current expenditures for salaries and wages and employee
+benefits for public elementary and secondary education, by function and state or jurisdiction:
+FY 2024............................................................................................................................................14
+
+7.
+
+Total expenditures for public elementary and secondary education, by type of expenditure
+and state or jurisdiction: FY 2024 ...................................................................................................16
+
+8.
+
+Title I allocations and Title I expenditures per pupil for public elementary and secondary
+education, by state or jurisdiction: FY 2024 ....................................................................................18
+
+9.
+
+Revenues and select expenditures for public elementary and secondary education in the
+United States, by source of revenues and type, function, and subfunction of expenditures:
+FY 2023 and FY 2024 ......................................................................................................................20
+
+10.
+
+Revenues from COVID-19 Federal Assistance Funds for public elementary and secondary
+education, by source and state or jurisdiction: FY 2024 ..................................................................21
+
+11.
+
+Expenditures paid from COVID-19 Federal Assistance Funds for public elementary and
+secondary education, by type and state or jurisdiction: FY 2024 ....................................................23
+
+v
+
+List of Figures
+Figure
+
+1.
+
+Page
+
+Current expenditures per pupil for public elementary and secondary education,
+by state: Fiscal year 2024 ............................................................................................................. 25
+
+vi
+
+Introduction
+This First Look report introduces new data for national and state-level public elementary and secondary
+revenues and expenditures for fiscal year (FY) 2024. Specifically, this report includes the following
+school finance data:
+• revenue and expenditure totals;
+• revenues by source;
+• expenditures by function, subfunction, and object;
+• current expenditures;
+• revenues and current expenditures per pupil; 1
+• expenditures from Title I funds; and
+• revenues and expenditures from COVID-19 Federal Assistance Funds.
+The expenditure functions include instruction, support services, food services, and enterprise operations.
+The support services function is further broken down into seven subfunctions: instructional staff support
+services, pupil support services, general administration, school administration, operations and maintenance,
+student transportation, other support services (such as business services). 2 Objects reported within a
+function or subfunction include salaries and wages, employee benefits, purchased services, supplies, and
+equipment.
+The finance data used in this report are from the National Public Education Financial Survey (NPEFS), a
+component of the Common Core of Data (CCD). The CCD is one of NCES’s key sources of information
+on public elementary and secondary education in the United States. State education agencies (SEAs) in
+each of the 50 states, the District of Columbia, and the five other jurisdictions of American Samoa, Guam,
+the Commonwealth of the Northern Mariana Islands, Puerto Rico, and the U.S. Virgin Islands report these
+data annually to NCES. The NPEFS instructions ask SEAs to report revenues and expenditures covering
+prekindergarten through high school public education in regular, special, and vocational schools; charter
+schools; and state-run education programs (such as special education schools or education programs for
+incarcerated youth).
+The data and findings included in this report are from the FY 24 NPEFS provisional (version 1a) data file
+and the FY 23 NPEFS final (version 2a) data file. 3 The student membership data used in this report come
+from the State Nonfiscal Public Elementary/Secondary Education Survey, school years 2021–22 through
+2023–24. 4 The Title I allocation amounts used in this report are derived from the U.S. Department of
+Education state budget tables. 5
+The purpose of a First Look report is to introduce new data through the presentation of tables containing
+descriptive information. The selected findings chosen for this report demonstrate the range of information
+available when using NPEFS. They do not represent all of the data and are not meant to emphasize any
+particular issue. While the tables in this report include data for all NPEFS respondents, the selected findings
+are limited to the 50 states and the District of Columbia.
+Appendix A describes the survey content and methodology. Appendix B is a glossary of key terms used in
+this report. More information about NPEFS and other CCD products is available at http://nces.ed.gov/ccd.
+1
+Revenues and current expenditures per pupil are calculated by dividing total revenues or current expenditures by student membership. The student
+membership variable is derived from the State Nonfiscal Survey of Public Elementary/Secondary Education. See the “Student membership” information in
+appendix A for further detail.
+2
+Finance terms are defined in appendix B, Glossary.
+3
+The FY 24 NPEFS provisional version 1a data file and documentation will be published following the publication of this report. Updated FY 23 version 2a
+tables will be published with the FY 23 NPEFS final version 2a file following the publication of this report. After publication, the files will be available at
+https://ies.ed.gov/use-work/resource-library/data.
+4
+U.S. Department of Education, National Center for Education Statistics, Common Core of Data (CCD), “State Nonfiscal Public Elementary/Secondary
+Education Survey,” school years 2021–22 through 2023–24, Provisional Version 1a.
+5
+U.S. Department of Education, Budget Service. Retrieved December 23, 2025, from
+https://www.ed.gov/sites/ed/files/about/overview/budget/history/sthistbypr23.xlsx.
+
+1
+
+Selected Findings: Fiscal Year 2024
+•
+
+The 50 states and the District of Columbia 6 reported $1.04 trillion in revenues collected for public
+elementary and secondary education in FY 24 (table 1). State and local governments provided $917.0
+billion, or 88.3 percent of all revenues (derived from table 1). The federal government contributed
+$121.2 billion, or 11.7 percent of all revenues. Total revenues increased by 2.3 percent from FY 23 to
+FY 24, after adjusting for inflation 7 (from $1.02 trillion to $1.04 trillion), local revenues increased by
+3.6 percent (from $425.8 to $441.3 billion), state revenues increased by 3.8 percent (from $458.3 to
+$475.7 billion), and federal revenues decreased by 7.5 percent (from $131.0 to $121.2 billion) (tables
+1 and 9).
+
+•
+
+Total revenues per pupil averaged $21,065 on a national basis in FY 24 (table 2). This reflects an
+increase of 2.5 percent between FY 23 and FY 24, after adjusting for inflation, and follows an increase
+of 1.4 percent from FY 22 to FY 23. Total revenues per pupil increased in 41 states between FY 23
+and FY 24. Total revenues per pupil decreased in 9 states and the District of Columbia between FY 23
+and FY 24.
+
+•
+
+Current expenditures for public elementary and secondary education across the nation increased by
+2.9 percent between FY 23 and FY 24, after adjusting for inflation (from $845.1 to $869.6 billion)
+(tables 3 and 9). Within that increase, expenditures for instruction increased by 2.4 percent (from
+$497.1 to $509.1 billion), and student support services expenditures increased by 5.4 percent between
+FY 23 and FY 24, after adjusting for inflation (from $56.8 to $59.9 billion) (table 9).
+
+•
+
+Current expenditures per pupil on a national basis increased by 3.1 percent between FY 23 and FY 24,
+after adjusting for inflation (from $17,107 to $17,644), following a decrease of 0.1 percent between FY
+22 and FY 23 (tables 4, 5, and 9).
+
+•
+
+In FY 24, current expenditures per pupil ranged from $11,167 in Idaho to $31,887 in the District of
+Columbia (table 5 and figure 1). The states with the largest increases in current expenditures per pupil
+from FY 23 to FY 24, after adjusting for inflation, were Nevada (15.4 percent), Hawaii (15.3 percent),
+and New Mexico (9.3 percent). The states with the largest decreases in current expenditures per pupil
+from FY 23 and FY 24, after adjusting for inflation, were Kentucky (-3.5 percent), Washington (-1.1
+percent), and District of Columbia (-0.5 percent).
+
+•
+
+In FY 24, salaries and wages ($466.0 billion) in conjunction with employee benefits ($201.7 billion)
+accounted for 76.8 percent ($667.7 billion) of current expenditures for public elementary and
+secondary education (derived from table 6). Expenditures for instruction and instructional staff
+support services comprised 63.7 percent ($554.4 billion) of total current expenditures.
+
+•
+
+Total expenditures increased by 3.9 percent after adjusting for inflation (from $976.5 billion to $1.01
+trillion) between FY 23 and FY 24 (tables 7 and 9). Of the $1.01 trillion in total expenditures,
+85.7 percent are current expenditures, 10.7 percent are capital outlay expenditures, 2.4 percent are
+interest on debt, and 1.1 percent are expenditures for other programs (derived from table 7).
+
+•
+
+In FY 24, current expenditures from federal Title I grants for economically disadvantaged students 8
+
+Totals and percentages in the selected findings are calculated with data from the 50 states and the District of Columbia.
+Whenever comparisons were made between FY 23 and FY 24 data, the FY 23 data were adjusted to FY 24 dollars. Inflation adjustments utilize the Consumer
+Price Index (CPI) for all items in the U.S. city average, all urban consumers, not seasonally adjusted published by the U.S. Department of Labor, Bureau of
+Labor Statistics (BLS series ID CUUR0000SA0). For comparability to fiscal education data, NCES adjusts the CPI from a calendar year to a school fiscal year
+basis (July through June). CPI values are available from the U.S. Department of Labor, Bureau of Labor Statistics. Retrieved December 22, 2025, from
+https://data.bls.gov/dataViewer/view/timeseries/CUUR0000SA0. The FY 23 amount adjusted to FY 24 dollars is equal to the FY 23 amount multiplied by the
+2023–24 CPI (309.570) and then divided by the 2022–23 CPI (299.685). From FY 23 to FY 24, the CPI increased by 3.3 percent.
+8
+FY 23 U.S. Department of Education funds are available for spending by school districts beginning with the 2023–24 school year. Title I grants data are from
+U.S. Department of Education, Budget Service. Retrieved December 23, 2025, from
+6
+7
+
+2
+
+(including carryover expenditures) accounted for $17.5 billion, or 2.0 percent of current expenditures
+for public elementary and secondary education (derived from table 8). Current expenditures from Title
+I funds were $355 per pupil 9 on a national level and ranged from $115 in Utah to $706 in Alaska.
+•
+
+Revenues from COVID-19 Federal Assistance Funds for public elementary and secondary education
+totaled $42.0 billion, or 34.6 percent of all federal revenues and 4.0 percent of total revenue in FY 24
+(derived from tables 9 and 10). 10 Revenues from ARP ESSER 11 accounted for $35.7 billion, or 85.1
+percent of total revenues from COVID-19 Federal Assistance Funds. Revenues from ESSER II 12
+accounted for $3.7 billion, or 8.8 percent of total revenues from COVID-19 Federal Assistance Funds.
+Revenues from ESSER I 13 accounted for $1.8 billion, or 4.4 percent of total revenues from COVID-19
+Federal Assistance Funds.
+
+•
+
+In FY 24, current expenditures paid from COVID-19 Federal Assistance Funds for public elementary
+and secondary education totaled $32.0 billion (table 11), or 3.7 percent of all current expenditures
+(derived from tables 9 and 11). 14 In FY 24, instructional expenditures accounted for $16.3 billion, or
+51.1 percent of current expenditures paid from COVID-19 Federal Assistance Funds, and support
+services expenditures accounted for $12.1 billion, or 38.0 percent of current expenditures paid from
+COVID-19 Federal Assistance Funds.
+
+https://www.ed.gov/sites/ed/files/about/overview/budget/history/sthistbypr23.xlsx. See the Title I grants and expenditures information in appendix A for
+further detail.
+9
+Title I expenditures per pupil are calculated as current and carry-over expenditures divided by total membership, which includes both Title I eligible students
+and noneligible students. See Title I grants and expenditures information in appendix A for further detail.
+10
+Nevada, New York, and North Dakota received but did not report revenues from COVID-19 Federal Assistance Funds. The proportion of federal revenues
+from COVID-19 Federal Assistance Funds is likely to be higher than 34.6 percent.
+11
+ARP ESSER refers to federal revenues received from the U.S. Department of Education-administered Elementary and Secondary School Emergency Relief
+Fund authorized by the American Rescue Plan (ARP) Act of 2021.
+12
+ESSER II refers to federal revenues received from the U.S. Department of Education-administered Elementary and Secondary School Emergency Relief
+Fund authorized by the Coronavirus Response and Relief Supplemental Appropriations (CRRSA) Act of 2021.
+13
+ESSER I refers to federal revenues received from the U.S. Department of Education-administered Elementary and Secondary School Emergency Relief Fund
+authorized by the Coronavirus Aid, Relief, and Economic Security (CARES) Act of 2020.
+14
+Nevada, New York, North Dakota, and Pennsylvania expended but did not report expenditures from COVID-19 Federal Assistance Funds. The proportion of
+total current expenditures paid from COVID-19 Federal Assistance Funds is likely to be higher than 3.7 percent.
+
+3
+
+National Center for Education Statistics
+Table 1.
+
+Source of revenues and type of expenditures for public elementary and secondary education, by state or jurisdiction: FY 2024
+Revenues [in thousands of dollars]
+
+State or jurisdiction
+United States
+
+6
+
+Total
+$1,038,226,203
+
+Local
+7
+
+$441,329,942
+
+Expenditures [in thousands of dollars]
+
+State
+
+Federal
+
+7
+
+$475,652,201
+
+$121,244,060
+
+$1,014,384,966
+
+1
+
+2
+
+Total
+
+Total current3
+7, 8, 9
+
+$869,620,176
+
+Capital outlay4
+7, 8
+
+$109,015,607
+
+Other5
+7, 8
+
+$35,749,182 7, 9
+
+Alabama
+Alaska
+Arizona
+Arkansas
+California
+
+13,032,714
+2,877,770
+16,683,572
+7,543,757
+147,479,955 7
+
+4,035,876
+684,158
+5,016,454
+2,810,723
+49,546,313 7
+
+6,845,424
+1,585,483
+8,874,550
+3,592,784
+81,518,553
+
+2,151,415
+608,129
+2,792,568
+1,140,251
+16,415,089
+
+12,079,924
+3,031,171
+16,147,183
+7,858,573
+139,688,364 7
+
+10,229,476
+2,756,606
+13,366,112
+6,700,100
+119,279,741 7
+
+1,507,108
+250,203
+2,129,132
+967,393
+14,682,943 7
+
+343,340
+24,361
+651,939
+191,080
+5,725,680 7
+
+Colorado
+Connecticut
+Delaware
+District of Columbia
+Florida
+
+17,049,185
+14,392,807
+3,149,946
+3,390,957
+47,832,386
+
+9,239,499
+8,111,764
+942,061
+2,976,066
+24,493,313
+
+6,392,279
+5,111,624
+1,860,631
+†
+16,459,364
+
+1,417,407
+1,169,420
+347,253
+414,891
+6,879,709
+
+16,776,770
+14,705,074 8, 9
+3,335,936
+3,552,463
+46,810,336
+
+13,782,834
+13,347,034
+3,053,380
+2,946,448
+39,411,002
+
+2,200,841
+1,043,788 8
+245,188
+398,779
+5,655,348
+
+793,095
+314,252 9
+37,368
+207,236
+1,743,986
+
+Georgia
+Hawaii
+Idaho
+Illinois
+Indiana
+
+32,364,241
+4,424,927
+4,200,884
+48,063,415
+17,672,530
+
+15,396,604
+62,583
+807,150
+26,205,280
+5,512,983
+
+13,024,733
+3,820,784
+2,909,667
+16,948,612
+10,029,078
+
+3,942,903
+541,560
+484,067
+4,909,523
+2,130,469
+
+31,658,298
+4,410,985
+4,019,254
+46,468,015
+16,494,050
+
+27,587,953
+4,042,767
+3,522,162
+40,331,770
+14,017,813
+
+3,756,600
+342,755
+362,724
+4,656,191
+1,897,758
+
+313,744
+25,463
+134,368
+1,480,053
+578,479
+
+Iowa
+Kansas
+Kentucky
+Louisiana
+Maine
+
+8,817,237
+8,944,629
+11,161,982
+13,373,438
+3,891,846
+
+3,487,662
+2,404,628
+4,107,201
+5,931,191
+1,908,725
+
+4,495,126
+5,504,112
+5,098,025
+4,770,246
+1,620,773
+
+834,449
+1,035,889
+1,956,756
+2,672,001
+362,348
+
+9,080,216
+7,938,144
+11,585,117
+12,519,865
+3,877,210
+
+7,327,634
+7,179,324
+9,582,455
+11,145,867
+3,641,279
+
+1,540,360
+510,478
+1,654,144
+1,196,325
+147,226
+
+212,222
+248,342
+348,518
+177,672
+88,705
+
+Maryland
+Massachusetts
+Michigan
+Minnesota
+Mississippi
+
+21,313,346
+25,557,970
+30,397,642
+18,396,155
+6,659,406
+
+9,917,490
+12,755,197
+9,183,418
+5,198,724
+2,147,622
+
+9,397,338
+10,791,502
+17,775,309
+11,694,580
+2,994,894
+
+1,998,518
+2,011,271
+3,438,915
+1,502,851
+1,516,891
+
+20,640,446
+26,009,979
+29,563,273
+18,290,085
+6,487,910
+
+18,455,664
+24,710,821
+24,398,203
+14,773,881
+5,517,075
+
+1,921,368
+856,951
+3,863,579
+2,318,526
+865,511
+
+263,414
+442,207
+1,301,490
+1,197,678
+105,325
+
+Missouri
+Montana
+Nebraska
+Nevada
+New Hampshire
+
+15,841,460
+2,509,989
+6,102,983
+8,929,253
+4,036,108
+
+9,488,120
+1,068,142
+3,391,362
+1,948,500
+2,555,320
+
+4,503,504
+989,494
+2,053,834
+5,856,509
+1,144,996
+
+1,849,835
+452,353
+657,787
+1,124,244
+335,792
+
+15,632,882
+2,399,212
+6,068,266
+7,195,708
+4,019,053
+
+12,982,649
+2,120,269
+5,265,219
+6,832,609
+3,686,841
+
+2,060,562
+213,698
+656,799
+253,466
+281,765
+
+589,671
+65,244
+146,247
+109,633
+50,447
+
+New Jersey
+New Mexico
+New York
+North Carolina
+North Dakota
+See notes at end of table.
+
+43,052,189
+7,256,963
+92,169,007
+20,426,659
+2,473,000
+
+19,753,232
+1,153,920
+46,935,231
+5,234,227
+927,011
+
+20,412,674
+4,683,703
+37,135,903
+11,574,146
+1,153,401
+
+2,886,283
+1,419,340
+8,097,874
+3,618,286
+392,589
+
+42,069,085
+6,652,331
+84,226,061
+22,371,295
+2,497,325
+
+38,739,092
+5,549,346
+76,070,675
+19,898,566
+2,040,568
+
+2,551,874
+1,030,348
+4,007,517
+2,367,829
+385,127
+
+778,119
+72,638
+4,147,868
+104,900
+71,630
+
+4
+
+National Center for Education Statistics
+Table 1.
+
+Source of revenues and type of expenditures for public elementary and secondary education, by state or jurisdiction: FY 2024—Continued
+Revenues [in thousands of dollars]
+Local1
+State
+16,917,831
+12,314,268
+3,918,819
+4,612,224
+4,615,252
+6,261,634
+21,871,055
+15,664,903
+1,469,266
+1,446,596
+
+State or jurisdiction
+Ohio
+Oklahoma
+Oregon
+Pennsylvania
+Rhode Island
+
+Total
+33,389,415
+9,952,853
+12,096,847
+42,291,266
+3,363,888
+
+South Carolina
+South Dakota
+Tennessee
+Texas
+Utah
+
+15,080,444
+2,330,863
+15,511,089
+89,400,375
+9,723,710
+
+6,412,665
+1,154,643
+5,924,232
+42,600,503
+3,654,067
+
+Vermont
+Virginia
+Washington
+West Virginia
+Wisconsin
+Wyoming
+
+2,667,064
+24,337,649
+24,000,705
+4,834,633
+15,680,578
+2,094,515
+
+70,051
+11,882,128
+6,228,861
+1,684,595
+6,789,399
+798,829
+
+Expenditures [in thousands of dollars]
+Total current3
+Capital outlay4
+28,674,358
+3,075,928
+8,484,207
+1,092,306
+9,882,032
+1,473,667
+35,826,497
+3,686,065
+3,103,890
+223,502
+
+Federal2
+4,157,317
+1,421,810
+1,219,962
+4,755,308
+448,026
+
+Total
+32,831,713
+9,784,786
+11,901,294
+41,197,062
+3,456,688
+
+Other5
+1,081,428
+208,273
+545,595
+1,684,501
+129,296
+
+6,719,666
+719,614
+7,092,094
+34,516,726
+5,301,948
+
+1,948,113
+456,606
+2,494,763
+12,283,145
+767,695
+
+14,164,355
+2,477,841
+15,257,297
+94,225,062
+9,623,497
+
+11,593,991
+1,837,339
+13,230,054
+71,352,626
+7,795,183
+
+2,116,139
+573,376
+1,667,356
+17,271,509
+1,517,314
+
+454,226
+67,126
+359,888
+5,600,927
+311,000
+
+2,320,420
+10,059,444
+15,758,048
+2,263,378
+7,012,663
+964,939
+
+276,593
+2,396,078
+2,013,796
+886,660
+1,878,517
+330,746
+
+2,680,601
+24,012,742
+23,587,137 8
+4,578,017
+16,343,945
+2,103,071
+
+2,484,906
+21,562,771
+20,386,141 8
+3,942,148
+13,300,706
+1,870,092
+
+167,313
+2,269,261
+2,376,574
+551,415
+1,953,412
+220,264
+
+28,382
+180,711
+824,423
+84,454
+1,089,827
+12,715
+
+Other jurisdictions
+American Samoa
+184,425
+0
+23,548 10
+160,877
+155,005
+107,005
+38,928
+9,073
+Guam
+404,971
+276,171
+†
+128,800
+389,972
+343,974
+45,998
+0
+Commonwealth of the
+Northern Mariana Islands
+137,630
+0
+12,329 10
+125,301
+162,110
+141,700
+7,962
+12,448
+4,433,663
+11
+1,675,213 10
+2,758,439
+4,149,318
+3,770,892
+292,026
+86,401
+Puerto Rico
+273,355
+172,301
+†
+101,054
+318,198
+205,546
+112,652
+0
+U.S. Virgin Islands
+† Not applicable.
+1
+Local revenues include intermediate revenues from education agencies with fundraising capabilities that operate between the state and local government levels.
+2
+Revenues from federal sources include amounts received from funds authorized by the Coronavirus Aid, Relief, and Economic Security (CARES) Act of 2020, the Coronavirus Response and Relief
+Supplemental Appropriations (CRRSA) Act of 2021, and the American Rescue Plan (ARP) Act of 2021. Local education agencies (LEAs) do not begin receiving federal funds that flow through the state until
+after allocations are made by the federal government, assurances and certifications are signed and awards are made by the state, and reimbursement for expenditures is requested by the LEA. Because of
+this process, there is a lag between the time when the funds are appropriated and when LEAs record the amounts as revenues.
+3
+Current expenditures include instruction, instruction-related, support services, and other elementary/secondary current expenditures, but exclude expenditures on capital outlay, other programs, and interest
+on long-term debt.
+4
+Capital outlay includes expenditures on property and construction of facilities.
+5
+Other program expenditures include expenditures for community services, adult education, community colleges, private schools, interest on debt, and other programs that are not part of preK–12 public
+education.
+6
+United States totals include the 50 states and the District of Columbia.
+7
+California did not report prekindergarten membership in the State Nonfiscal Public Elementary/Secondary Education Survey. California reported prekindergarten expenditures and certain local revenues
+separately, and these overall expenditures and local revenues were excluded from the amounts reported in this table. This table does include expenditures and local revenues for special education preschool
+programs along with K–12 expenditures in California.
+8
+Value affected by redistribution of reported values to correct for missing data items and/or to distribute state direct support expenditures.
+9
+Value contains imputation for missing data.
+10
+Reported state revenue data are revenues received from the central government of the jurisdiction.
+NOTE: Detail may not sum to totals because of rounding. Total revenues do not include proceeds from bond sales or the sale of property or equipment, nor do they include the use of existing assets or
+securities. Expenditures made from these funds are included. Therefore, in some instances, total expenditures may exceed total revenues.
+SOURCE: U.S. Department of Education, National Center for Education Statistics, Common Core of Data (CCD), “National Public Education Financial Survey (NPEFS),” FY 24, Provisional Version 1a.
+
+5
+
+National Center for Education Statistics
+Table 2.
+
+Amounts and percentage changes of inflation-adjusted total revenues per pupil, by year and state or jurisdiction:
+FY 2022 through FY 2024
+Total revenues per pupil1, 2
+FY 22
+(inflationadjusted to
+FY 24 dollars)
+
+FY 23
+(inflationadjusted to
+FY 24 dollars)
+
+Percentage
+change
+FY 22–
+FY 23
+
+FY 24
+
+Percentage
+change
+FY 23–
+FY 24
+
+$20,273
+
+$20,548 4
+
+1.4
+
+$21,065 4
+
+2.5
+
+Alabama
+Alaska
+Arizona
+Arkansas
+California
+
+15,831
+23,430
+14,423
+14,914
+22,608
+
+16,259
+22,485
+14,755
+14,495
+25,484 4
+
+2.7
+-4.0
+2.3
+-2.8
+12.7 7
+
+17,408
+21,927
+15,211
+15,555
+25,265 4
+
+7.1 5
+-2.5
+3.1
+7.3 6
+-0.9
+
+Colorado
+Connecticut
+Delaware
+District of Columbia
+Florida
+
+17,975
+28,509
+22,475
+36,174
+15,216
+
+18,616
+27,782
+22,260
+37,807
+15,641
+
+3.6
+-2.6
+-1.0
+4.5
+2.8
+
+19,695
+28,075
+22,207
+36,698
+16,653
+
+5.8
+1.1
+-0.2
+-2.9
+6.5
+
+Georgia
+Hawaii
+Idaho
+Illinois
+Indiana
+
+17,894
+22,594
+12,664
+25,384
+16,630
+
+17,552
+26,326
+12,459
+25,602
+16,690
+
+-1.9
+16.5 8
+-1.6
+0.9
+0.4
+
+18,497
+26,135
+13,319
+26,107
+17,113
+
+5.4
+-0.7
+6.9
+2.0
+2.5
+
+Iowa
+Kansas
+Kentucky
+Louisiana
+Maine
+
+17,892
+17,576
+17,591
+18,603
+22,637
+
+17,482
+18,187
+18,261
+17,858
+21,863
+
+-2.3
+3.5
+3.8
+-4.0
+-3.4
+
+17,353
+18,500
+16,976
+18,884
+22,556
+
+-0.7
+1.7
+-7.0 9
+5.7
+3.2
+
+Maryland
+Massachusetts
+Michigan
+Minnesota
+Mississippi
+
+23,438
+26,180
+19,676
+20,430
+14,399
+
+23,178
+25,806
+20,829
+19,929
+14,962
+
+-1.1
+-1.4
+5.9 11
+-2.5
+3.9
+
+23,944
+27,933
+21,318
+21,146
+15,256
+
+3.3
+8.2 10
+2.3
+6.1
+2.0
+
+Missouri
+Montana
+Nebraska
+Nevada
+New Hampshire
+
+17,406
+17,267
+17,952
+15,194
+24,246
+
+17,619
+16,604
+17,761
+14,451
+24,292
+
+1.2
+-3.8
+-1.1
+-4.9
+0.2
+
+17,774
+16,813
+18,541
+18,619
+25,270
+
+0.9
+1.3
+4.4
+28.8 12
+4.0
+
+New Jersey
+New Mexico
+New York
+North Carolina
+North Dakota
+
+31,629
+18,544
+37,288
+14,238
+20,747
+
+30,988
+20,105
+35,984
+13,635
+20,303
+
+-2.0
+8.4 13
+-3.5
+-4.2
+-2.1
+
+30,916
+23,280
+37,469
+13,227
+20,776
+
+-0.2
+15.8 13
+4.1
+-3.0
+2.3
+
+Ohio
+Oklahoma
+Oregon
+Pennsylvania
+Rhode Island
+
+19,557
+14,004
+21,253
+24,746
+24,379
+
+19,378
+13,478
+21,729
+24,698
+25,827
+
+-0.9
+-3.8
+2.2
+-0.2
+5.9 14
+
+19,930
+14,244
+22,098
+25,025
+24,706
+
+2.9
+5.7
+1.7
+1.3
+-4.3
+
+South Carolina
+South Dakota
+Tennessee
+Texas
+Utah
+See notes at end of table.
+
+18,941
+15,626
+14,663
+16,087
+12,735
+
+19,027
+15,813
+14,742
+15,972
+13,138
+
+0.5
+1.2
+0.5
+-0.7
+3.2
+
+19,163
+16,476
+15,440
+16,159
+14,095
+
+0.7
+4.2
+4.7
+1.2
+7.3 15
+
+State or jurisdiction
+United States3
+
+6
+
+National Center for Education Statistics
+Table 2.
+
+Amounts and percentage changes of inflation-adjusted total revenues per pupil, by year and state or jurisdiction:
+FY 2022 through FY 2024—Continued
+
+State or jurisdiction
+Vermont
+Virginia
+Washington
+West Virginia
+Wisconsin
+Wyoming
+
+FY 22
+(inflationadjusted to
+FY 24 dollars)
+27,029
+18,457
+22,226
+17,872
+18,611
+24,221
+
+Total revenues per pupil1, 2
+FY 23
+Percentage
+(inflationchange
+adjusted to
+FY 22–
+FY 24 dollars)
+FY 23
+30,348
+12.3
+18,718
+1.4
+21,914
+-1.4
+17,692
+-1.0
+18,876
+1.4
+22,773
+-6.0 17
+
+FY 24
+32,346
+19,333
+21,944
+19,583
+19,259
+23,008
+
+Percentage
+change
+FY 23–
+FY 24
+6.6
+3.3
+0.1
+10.7 16
+2.0
+1.0
+
+Other jurisdictions
+American Samoa
+—
+—
+—
+—
+—
+Guam
+15,043
+—
+—
+—
+—
+Commonwealth of
+the Northern
+Mariana Islands
+15,681
+15,116
+-3.6
+14,932
+-1.2
+Puerto Rico
+11,504
+15,783
+37.2 18
+18,404
+16.6 18
+U.S. Virgin Islands
+41,834
+26,613
+-36.4
+26,508
+-0.4
+— Not available. For FY 22 through FY 24, data are missing for American Samoa because the jurisdiction did not report student membership. For FY
+23 and FY 24, data are missing for Guam because the jurisdiction did not report student membership.
+1
+Revenues from federal sources include amounts received from funds authorized by the Coronavirus Aid, Relief, and Economic Security (CARES)
+Act of 2020, the Coronavirus Response and Relief Supplemental Appropriations (CRRSA) Act of 2021, and the American Rescue Plan (ARP) Act of
+2021. The revenue from these acts may be contributing to year over year fluctuations in total revenues in several states.
+2
+Revenues per pupil are calculated by dividing total revenues by student membership. The student membership variable is derived from the State
+Nonfiscal Public Elementary/Secondary Education Survey. In FY 22, FY 23, and FY 24, Arizona, New York, and Oregon indicated that the state fiscal
+data reported in the National Public Education Financial Survey (NPEFS) did not include finance data for prekindergarten programs. In these states,
+the NPEFS total student membership variable excludes prekindergarten membership. Illinois and New Hampshire indicated that the state fiscal data
+reported in NPEFS did not include independent charter school districts, and students in those independent charter school districts are excluded from
+the NPEFS total student membership. District of Columbia, Idaho, Michigan, New Hampshire, Pennsylvania, and South Carolina indicated that one or
+more LEAs did not report fiscal data. Membership for these LEAs are excluded from the NPEFS total student membership. California did not report
+prekindergarten membership in the State Nonfiscal Public Elementary/Secondary Education Survey. The NPEFS total student membership variable
+excludes all prekindergarten membership for California in FY 22, FY 23, and FY 24.
+3
+United States totals include the 50 states and the District of Columbia.
+4
+California reported certain local revenues for prekindergarten programs separately, and these local revenues were excluded from the amounts
+reported in this table.
+5
+In Alabama for FY 24, the increase in revenue can be attributed to an increase in the state allocation for reading and math programs.
+6
+In Arkansas for FY 24, the increase in total revenues per pupil is primarily attributable to substantial growth in bond refinancing and state expansion
+of public school services.
+7
+In California for FY 23, revenue from state sources increased due to the increase in state apportionment to school districts and three new state
+funding programs for education.
+8
+In Hawaii for FY 23, the increase in total revenues per pupil is primarily attributable to an increase in state appropriations for teacher salaries and
+one-time construction and repair and maintenance costs to department facilities.
+9
+In Kentucky for FY 24, revenue from ARPA, CRRSA, and CARES COVID-19 federal assistance funds decreased.
+10
+In Massachusetts for FY 24, the increase is primarily attributable to a state-wide expansion of the school meals program.
+11
+In Michigan for FY 23, the increase is primarily attributable to a one-time $1 billion state appropriation to offset a portion of the contributions owed
+by the district to the Michigan Public School Employee Retirement System.
+12
+In FY 24, Nevada reported an additional investment of approximately $1 billion per fiscal year toward the state's foundation formula model (PupilCentered Funding Plan) beginning with FY 24, thereby significantly increasing the revenues per pupil.
+13
+In New Mexico for FY 23, this increase is due to an increase in both property tax revenue and State Equalization Guarantee appropriation. In FY
+24, New Mexico saw an increase in COVID-19 Federal Assistance Funds, an increase in property tax revenue, and increased sales of bonds.
+14
+In Rhode Island for FY 23, the increase is due to increased revenue from property taxes and state appropriations.
+15
+In Utah for FY 24, the revenue increase is due to an increase in the state' weighted pupil unit (WPU) value used in the state's foundation formula.
+16
+In West Virginia for FY 24, revenue increased due to Interstate Registration Plan Fees collected by the WV Department of Motor Vehicles.
+17
+In Wyoming for FY 23, revenue decreased due to a decrease in revenue from state sources.
+18
+In Puerto Rico for FY 23 and FY 24, federal revenues from COVID-19 Federal Assistance Funds increased at the same time as membership
+decreased, resulting in an overall increase in revenues per pupil. For FY 24, Puerto Rico submitted estimated/unaudited data, which will be revised
+and will be included in the FY 24 Final Version 2a data file.
+NOTE: Data have been adjusted to FY 24 dollars to account for inflation using the Consumer Price Index (CPI), which is published by the U.S. Labor
+Department, Bureau of Labor Statistics. This price index measures the average change in inflation of a fixed market basket of goods and services
+purchased by consumers. For comparability with the time period covered by fiscal education data, NCES adjusts the CPI from a calendar year to a
+school fiscal year basis (July through June). The FY 22 amount adjusted to FY 24 dollars is equal to the FY 22 amount multiplied by the 2023–24 CPI
+(309.570) and then divided by the 2021–22 CPI (282.025). The FY 23 amount adjusted to FY 24 dollars is equal to the FY 23 amount multiplied by
+the 2023–24 CPI (309.570) and then divided by the 2022–23 CPI (299.685). From FY 23 to FY 24, the CPI increased by 3.3 percent.
+SOURCE: U.S. Department of Education, National Center for Education Statistics, Common Core of Data (CCD), “National Public Education
+Financial Survey (NPEFS),” FY 22, Final Version 2a; FY 23, Final Version 2a; and FY 24, Provisional Version 1a; “State Nonfiscal Public
+Elementary/Secondary Education Survey,” school years 2021–22 through 2023–24, Provisional Version 1a; and U.S. Department of Labor, Bureau
+of Labor Statistics, Consumer Price Index for All Urban Consumers (CUUR0000SA0). Retrieved December 21, 2025, from
+https://data.bls.gov/dataViewer/view/timeseries/CUUR0000SA0.
+
+7
+
+National Center for Education Statistics
+Table 3.
+
+Current expenditures for public elementary and secondary education, by function, subfunction, and state or jurisdiction: FY 2024
+Current expenditures1 [in thousands of dollars]
+Support services2
+
+State or jurisdiction
+United States5
+
+Total
+
+Instruction
+
+Total
+support
+services
+
+Student
+support
+services4
+
+General
+administration
+
+Instructional
+staff support
+
+School
+administration
+
+Operations
+and
+maintenance
+
+Student
+transportation
+
+Other
+support
+services
+
+Food
+services
+
+Enterprise
+operations3
+
+$869,620,1766, 7 $509,079,2486, 7 $326,418,0586, 7 $59,892,7906, 7 $45,278,0866, 7 $18,040,8556, 7 $48,005,3436, 7 $83,222,7296, 7 $35,877,4386, 7 $36,100,8176, 7 $32,659,5236, 7 $1,463,347
+
+Alabama
+Alaska
+Arizona
+Arkansas
+California
+
+10,229,476
+2,756,606
+13,366,112
+6,700,100
+119,279,7417
+
+5,584,726
+1,409,864
+7,028,0606
+3,637,7526
+67,932,8836, 7
+
+4,005,080
+1,247,346
+5,740,8046
+2,702,2216
+46,857,0596, 7
+
+827,419
+213,736
+1,229,5936
+381,6416
+9,262,0216, 7
+
+473,688
+290,893
+740,4016
+540,4976
+8,041,7026, 7
+
+312,507
+38,371
+245,4286
+177,8236
+2,081,0436, 7
+
+Colorado
+Connecticut
+Delaware
+District of Columbia
+Florida
+
+13,782,834
+13,347,034
+3,053,380
+2,946,448
+39,411,002
+
+7,336,053
+7,973,5466
+1,653,206
+1,460,318
+23,632,1086
+
+5,892,171
+4,945,7576
+1,301,115
+1,396,076
+13,980,9036
+
+1,035,364
+1,090,4456
+361,461
+300,716
+2,023,6026
+
+793,741
+495,0176
+120,760
+195,234
+2,542,6866
+
+Georgia
+Hawaii
+Idaho
+Illinois
+Indiana
+
+27,587,953
+4,042,767
+3,522,162
+40,331,770
+14,017,813
+
+16,376,9856
+2,348,702
+2,101,1686
+24,241,4146
+7,755,356
+
+9,823,3766
+1,516,980
+1,282,1646
+15,082,3146
+5,584,064
+
+1,794,6096
+368,360
+206,5366
+3,237,6306
+887,806
+
+Iowa
+Kansas
+Kentucky
+Louisiana
+Maine
+
+7,327,634
+7,179,324
+9,582,455
+11,145,867
+3,641,279
+
+4,224,221
+4,135,416
+5,482,605
+6,049,203
+2,076,487
+
+2,753,177
+2,712,721
+3,513,962
+4,513,732
+1,433,318
+
+Maryland
+Massachusetts
+Michigan
+Minnesota
+Mississippi
+
+18,455,664
+24,710,821
+24,398,203
+14,773,881
+5,517,075
+
+11,539,5566
+15,318,161
+13,169,972
+9,368,5366
+3,103,107
+
+Missouri
+Montana
+Nebraska
+Nevada
+New Hampshire
+
+12,982,649
+2,120,269
+5,265,219
+6,832,609
+3,686,841
+
+New Jersey
+38,739,092
+New Mexico
+5,549,346
+New York
+76,070,675
+North Carolina
+19,898,566
+North Dakota
+2,040,568
+See notes at end of table.
+
+7
+
+582,441
+1,074,172
+158,026
+332,275
+708,0306
+1,564,1056
+325,4236
+820,0486
+6, 7
+7,750,944
+11,179,3836, 7
+
+475,782
+88,872
+521,8876
+238,3476
+2,465,5456, 7
+
+259,071
+125,173
+731,3616
+218,4436
+6,076,4216, 7
+
+639,670
+88,184
+580,268
+356,3026
+4,238,2897
+
+0
+11,212
+16,980
+3,826
+251,5107
+
+232,958
+318,2456
+28,609
+142,116
+450,0636
+
+1,004,026
+764,7686
+141,654
+211,519
+2,008,6616
+
+1,288,957
+1,142,0946
+382,565
+239,960
+4,544,4226
+
+407,519
+718,1666
+165,650
+136,133
+1,384,9996
+
+1,129,607
+417,0216
+100,415
+170,398
+1,026,4716
+
+478,601
+319,1856
+99,017
+89,675
+1,797,991
+
+76,009
+108,546
+42
+379
+0
+
+1,572,5946
+119,199
+189,5356
+1,649,3306
+654,568
+
+411,5696
+11,122
+89,0656
+1,154,7596
+291,567
+
+1,658,9866
+250,406
+197,5946
+2,000,4806
+914,642
+
+2,183,6576
+536,930
+342,2216
+3,540,9306
+1,631,305
+
+1,242,1996
+92,400
+154,1606
+1,917,4916
+745,915
+
+959,7626
+138,564
+103,0536
+1,581,6936
+458,261
+
+1,302,333
+177,086
+137,1866
+1,008,041
+678,393
+
+85,259
+0
+1,644
+0
+0
+
+459,970
+527,150
+531,153
+680,471
+278,003
+
+473,320
+311,291
+492,082
+637,276
+166,401
+
+190,309
+206,681
+229,276
+300,059
+140,291
+
+421,921
+393,689
+540,151
+708,928
+185,911
+
+693,910
+754,302
+880,185
+1,224,578
+426,949
+
+279,082
+303,932
+527,402
+606,994
+178,061
+
+234,665
+215,676
+313,714
+355,426
+57,701
+
+340,999
+331,186
+549,068
+582,560
+130,871
+
+9,238
+0
+36,821
+372
+603
+
+6,414,3166
+8,622,333
+10,267,679
+4,732,0116
+2,107,434
+
+998,9266
+2,141,135
+2,272,687
+552,3786
+325,880
+
+915,3386
+1,188,604
+1,428,113
+752,5286
+261,659
+
+139,3056
+478,186
+549,742
+577,2286
+182,336
+
+1,156,8856
+1,072,549
+1,279,761
+558,4096
+298,314
+
+1,574,4496
+2,089,409
+2,228,578
+951,0236
+610,240
+
+1,011,2846
+1,176,949
+953,663
+954,8466
+252,825
+
+618,1286
+475,500
+1,555,136
+385,6006
+176,180
+
+501,792
+770,327
+960,552
+665,550
+306,323
+
+0
+0
+0
+7,784
+210
+
+7,100,934
+1,218,479
+3,234,196
+4,127,9096
+2,265,805
+
+5,311,332
+799,206
+1,794,554
+2,544,3706
+1,335,144
+
+923,643
+140,632
+290,517
+488,6086
+306,681
+
+521,450
+66,206
+154,094
+336,8336
+123,943
+
+791,694
+73,234
+137,575
+81,3196
+132,680
+
+715,444
+119,513
+259,577
+563,2086
+201,820
+
+1,371,427
+218,952
+494,544
+540,4536
+316,068
+
+675,969
+106,667
+148,517
+252,0866
+190,526
+
+311,706
+74,002
+309,729
+281,8636
+63,427
+
+570,383
+99,410
+230,090
+160,139
+85,892
+
+0
+3,175
+6,379
+191
+0
+
+22,533,567
+3,108,599
+50,145,069
+12,120,1306
+1,206,266
+
+15,106,983
+2,200,559
+24,250,006
+6,815,2196
+670,251
+
+4,080,123
+619,623
+2,313,978
+1,182,9546
+92,165
+
+1,867,843
+173,710
+2,272,306
+660,2746
+71,889
+
+809,717
+187,870
+1,341,742
+466,5626
+81,420
+
+1,819,975
+288,237
+3,420,074
+1,205,4566
+101,896
+
+3,710,975
+588,271
+6,860,693
+1,765,5276
+169,402
+
+1,874,195
+143,493
+4,231,967
+808,6206
+81,416
+
+944,155
+199,354
+3,809,247
+725,8266
+72,064
+
+815,959
+240,189
+1,590,537
+963,2176
+101,597
+
+282,583
+0
+85,063
+0
+62,454
+
+8
+
+National Center for Education Statistics
+Table 3.
+
+Current expenditures for public elementary and secondary education, by function, subfunction, and state or jurisdiction: FY 2024—Continued
+Current expenditures1 [in thousands of dollars]
+Support services2
+Total
+
+Instruction
+
+Total
+support
+services
+
+Ohio
+Oklahoma
+Oregon
+Pennsylvania
+Rhode Island
+
+28,674,358
+8,484,207
+9,882,032
+35,826,497
+3,103,890
+
+16,582,526
+4,557,779
+5,455,505
+21,588,485
+1,786,178
+
+11,186,893
+3,415,224
+4,121,342
+12,934,243
+1,229,936
+
+2,275,147
+663,557
+931,096
+2,352,195
+371,332
+
+1,163,830
+365,856
+450,265
+1,380,896
+141,118
+
+980,298
+254,947
+151,137
+958,141
+53,103
+
+1,454,775
+464,863
+626,694
+1,607,954
+142,949
+
+2,514,203
+1,105,764
+781,190
+3,347,733
+232,430
+
+1,325,046
+243,207
+457,557
+1,796,958
+149,445
+
+1,473,593
+317,031
+723,403
+1,490,366
+139,559
+
+904,032
+459,497
+302,827
+1,115,838
+86,901
+
+907
+51,707
+2,359
+187,930
+873
+
+South Carolina
+South Dakota
+Tennessee
+Texas
+Utah
+
+11,593,991
+1,837,339
+13,230,054
+71,352,626
+7,795,183
+
+6,272,354
+1,065,755
+7,662,839
+40,518,860
+4,881,008
+
+4,738,917
+663,339
+4,902,136
+27,008,524
+2,595,744
+
+950,282
+113,825
+909,068
+3,979,052
+479,076
+
+713,179
+66,251
+919,593
+4,095,922
+385,118
+
+114,009
+63,987
+269,028
+1,004,436
+89,445
+
+784,170
+89,549
+783,352
+4,017,261
+521,646
+
+1,167,062
+188,716
+1,063,063
+8,148,767
+653,624
+
+481,848
+70,757
+509,287
+2,135,709
+216,354
+
+528,366
+70,254
+448,745
+3,627,378
+250,482
+
+554,156
+98,899
+665,079
+3,825,242
+317,830
+
+28,564
+9,345
+0
+0
+601
+
+State or jurisdiction
+
+Student
+support
+services4
+
+Instructional
+staff support
+
+General
+administration
+
+School
+administration
+
+Operations
+and
+maintenance
+
+Student
+transportation
+
+Other
+support
+services
+
+Food
+services
+
+Enterprise
+operations3
+
+Vermont
+2,484,906
+1,413,0936
+992,5606
+256,0236
+128,7076
+45,4166
+164,5186
+211,7846
+82,9276
+103,1846
+78,1616
+1,092
+Virginia
+21,562,771
+12,595,890
+8,118,036
+1,237,806
+1,721,955
+371,867
+1,233,309
+2,005,798
+1,102,021
+445,279
+841,139
+7,707
+Washington
+20,386,1416
+11,765,6916
+7,891,527
+1,742,033
+1,353,501
+203,338
+1,162,896
+1,661,945
+834,966
+932,848
+607,799
+121,124
+West Virginia
+3,942,148
+2,230,168
+1,465,391
+243,461
+151,898
+56,520
+201,650
+425,643
+300,387
+85,830
+246,590
+0
+Wisconsin
+13,300,706
+7,611,6696
+5,177,5756
+829,3486
+855,6236
+303,7816
+666,5146
+1,258,1326
+563,3736
+700,8036
+511,462
+0
+Wyoming
+1,870,092
+1,091,090
+720,936
+131,873
+89,370
+38,931
+93,927
+183,915
+94,039
+88,881
+57,209
+858
+Other jurisdictions
+American Samoa
+107,005
+35,879
+48,721
+4,504
+8,885
+1,736
+14,177
+13,552
+1,235
+4,632
+22,404
+0
+Guam
+343,974
+163,553
+160,492
+40,545
+34,366
+13,694
+24,187
+29,641
+9,797
+8,264
+19,928
+0
+Commonwealth of
+the Northern
+Mariana Islands
+141,700
+53,093
+70,001
+21,545
+17,038
+14,845
+5,721
+6,350
+1,770
+2,732
+18,606
+0
+Puerto Rico
+3,770,892
+1,457,004
+1,901,088
+629,426
+90,656
+120,696
+142,049
+598,994
+152,125
+167,141
+412,799
+0
+U.S. Virgin Islands
+205,546
+132,437
+57,501
+15,772
+5,524
+6,812
+12,537
+3,505
+2,380
+10,970
+15,608
+0
+1
+Current expenditures include instruction, instruction-related, support services, and other elementary/secondary current expenditures, but exclude expenditures on capital outlay, other programs, and interest on
+long-term debt.
+2
+Support services is an expenditure function divided into seven subfunctions: student support services, instructional staff support, general administration, school administration, operations and maintenance,
+student transportation, and other support services.
+3
+Enterprise operations include operations that are operated as a business, and receipts from the operation are expected to fund the enterprise (e.g., school bookstores and certain afterschool activities).
+4
+Student support services include attendance and social work, guidance, health, psychological services, speech pathology, audiology, and other student support services.
+5
+United States totals include the 50 states and the District of Columbia.
+6
+Value affected by redistribution of reported values to correct for missing data items and/or to distribute state direct support expenditures.
+7
+California did not report prekindergarten membership in the State Nonfiscal Public Elementary/Secondary Education Survey. California reported prekindergarten expenditures separately, and these expenditures
+were excluded from the amounts reported in this table. This table does include expenditures for special education preschool programs along with K–12 expenditures in California.
+NOTE: Detail may not sum to totals because of rounding.
+SOURCE: U.S. Department of Education, National Center for Education Statistics, Common Core of Data (CCD), “National Public Education Financial Survey (NPEFS),” FY 24, Provisional Version 1a.
+
+9
+
+National Center for Education Statistics
+Table 4.
+
+Student membership and current expenditures per pupil for public elementary and secondary education, by function, subfunction, and state or jurisdiction:
+FY 2024
+Current expenditures per pupil2
+
+State or jurisdiction
+
+School year
+2023–24
+student
+membership1
+
+Total
+
+United States6
+
+49,286,224
+
+$17,644 7, 8
+
+$10,329 7, 8
+
+$6,623 7, 8
+
+$1,215 7, 8
+
+$919 7, 8
+
+$366 7, 8
+
+$974 7, 8
+
+$1,689 7, 8
+
+$728 7, 8
+
+$732 7, 8
+
+$663 7, 8
+
+$30 8
+
+Alabama
+Alaska
+Arizona
+Arkansas
+California
+
+748,650
+131,243
+1,096,820
+484,978
+5,837,338
+
+13,664
+21,004
+12,186
+13,815
+20,434 8
+
+7,460
+10,742
+6,408 7
+7,501 7
+11,638 7, 8
+
+5,350
+9,504
+5,234 7
+5,572 7
+8,027 7, 8
+
+1,105
+1,629
+1,121 7
+787 7
+1,587 7, 8
+
+633
+2,216
+675 7
+1,114 7
+1,378 7, 8
+
+417
+292
+224 7
+367 7
+357 7, 8
+
+778
+1,204
+646 7
+671 7
+1,328 7, 8
+
+1,435
+2,532
+1,426 7
+1,691 7
+1,915 7, 8
+
+636
+677
+476 7
+491 7
+422 7, 8
+
+346
+954
+667 7
+450 7
+1,041 7, 8
+
+854
+672
+529
+735 7
+726 8
+
+0
+85
+15
+8
+43 8
+
+Colorado
+Connecticut
+Delaware
+District of Columbia
+Florida
+
+865,661
+512,652
+141,842
+92,402
+2,872,335
+
+15,922
+26,035
+21,527
+31,887
+13,721
+
+8,475
+15,554 7
+11,655
+15,804
+8,227 7
+
+6,807
+9,647 7
+9,173
+15,109
+4,867 7
+
+1,196
+2,127 7
+2,548
+3,254
+705 7
+
+917
+966 7
+851
+2,113
+885 7
+
+269
+621 7
+202
+1,538
+157 7
+
+1,160
+1,492 7
+999
+2,289
+699 7
+
+1,489
+2,228 7
+2,697
+2,597
+1,582 7
+
+471
+1,401 7
+1,168
+1,473
+482 7
+
+1,305
+813 7
+708
+1,844
+357 7
+
+553
+623 7
+698
+970
+626
+
+88
+212
+#
+4
+0
+
+Georgia
+Hawaii
+Idaho
+Illinois
+Indiana
+
+1,749,701
+169,308
+315,412
+1,841,039
+1,032,723
+
+15,767
+23,878
+11,167
+21,907
+13,574
+
+9,360 7
+13,872
+6,662 7
+13,167 7
+7,510
+
+5,614 7
+8,960
+4,065 7
+8,192 7
+5,407
+
+1,026 7
+2,176
+655 7
+1,759 7
+860
+
+899 7
+704
+601 7
+896 7
+634
+
+235 7
+66
+282 7
+627 7
+282
+
+948 7
+1,479
+626 7
+1,087 7
+886
+
+1,248 7
+3,171
+1,085 7
+1,923 7
+1,580
+
+710 7
+546
+489 7
+1,042 7
+722
+
+549 7
+818
+327 7
+859 7
+444
+
+744
+1,046
+435 7
+548
+657
+
+49
+0
+5
+0
+0
+
+Iowa
+Kansas
+Kentucky
+Louisiana
+Maine
+
+508,112
+483,505
+657,520
+708,190
+172,545
+
+14,421
+14,848
+14,574
+15,739
+21,103
+
+8,314
+8,553
+8,338
+8,542
+12,034
+
+5,418
+5,611
+5,344
+6,374
+8,307
+
+905
+1,090
+808
+961
+1,611
+
+932
+644
+748
+900
+964
+
+375
+427
+349
+424
+813
+
+830
+814
+821
+1,001
+1,077
+
+1,366
+1,560
+1,339
+1,729
+2,474
+
+549
+629
+802
+857
+1,032
+
+462
+446
+477
+502
+334
+
+671
+685
+835
+823
+758
+
+18
+0
+56
+1
+3
+
+Maryland
+Massachusetts
+Michigan
+Minnesota
+Mississippi
+
+890,122
+914,958
+1,425,934
+869,967
+436,523
+
+20,734
+27,008
+17,110
+16,982
+12,639
+
+12,964 7
+16,742
+9,236
+10,769 7
+7,109
+
+7,206 7
+9,424
+7,201
+5,439 7
+4,828
+
+1,122 7
+2,340
+1,594
+635 7
+747
+
+1,028 7
+1,299
+1,002
+865 7
+599
+
+157 7
+523
+386
+664 7
+418
+
+1,300 7
+1,172
+897
+642 7
+683
+
+1,769 7
+2,284
+1,563
+1,093 7
+1,398
+
+1,136 7
+1,286
+669
+1,098 7
+579
+
+694 7
+520
+1,091
+443 7
+404
+
+564
+842
+674
+765
+702
+
+0
+0
+0
+9
+#
+
+Missouri
+Montana
+Nebraska
+Nevada
+New Hampshire
+
+891,248
+149,291
+329,162
+479,574
+159,721
+
+14,567
+14,202
+15,996
+14,247
+23,083
+
+7,967
+8,162
+9,826
+8,607 7
+14,186
+
+5,959
+5,353
+5,452
+5,305 7
+8,359
+
+1,036
+942
+883
+1,019 7
+1,920
+
+585
+443
+468
+702 7
+776
+
+888
+491
+418
+170 7
+831
+
+803
+801
+789
+1,174 7
+1,264
+
+1,539
+1,467
+1,502
+1,127 7
+1,979
+
+758
+714
+451
+526 7
+1,193
+
+350
+496
+941
+588 7
+397
+
+640
+666
+699
+334
+538
+
+0
+21
+19
+#
+0
+
+New Jersey
+1,392,567
+New Mexico
+311,719
+New York
+2,459,899
+North Carolina
+1,544,289
+North Dakota
+119,033
+See notes at end of table.
+
+27,818
+17,802
+30,924
+12,885
+17,143
+
+16,181
+9,972
+20,385
+7,848 7
+10,134
+
+10,848
+7,059
+9,858
+4,413 7
+5,631
+
+2,930
+1,988
+941
+766 7
+774
+
+1,341
+557
+924
+428 7
+604
+
+581
+603
+545
+302 7
+684
+
+1,307
+925
+1,390
+781 7
+856
+
+2,665
+1,887
+2,789
+1,143 7
+1,423
+
+1,346
+460
+1,720
+524 7
+684
+
+678
+640
+1,549
+470 7
+605
+
+586
+771
+647
+624 7
+854
+
+203
+0
+35
+0
+525
+
+Instruction
+
+Total
+support
+services
+
+Student
+support
+services5
+
+Instructional staff
+support
+
+10
+
+Support services3
+General
+School
+adminisadministration
+tration
+
+Operations
+and
+maintenance
+
+Student
+transportation
+
+Other
+support
+services
+
+Food
+services
+
+Enterprise
+operations4
+
+National Center for Education Statistics
+Table 4.
+
+Student membership and current expenditures per pupil for public elementary and secondary education, by function, subfunction, and state or jurisdiction:
+FY 2024—Continued
+Current expenditures per pupil2
+School year
+2023–24
+student
+membership1
+1,675,300
+698,761
+547,424
+1,689,986
+136,154
+
+Total
+17,116
+12,142
+18,052
+21,199
+22,797
+
+Instruction
+9,898
+6,523
+9,966
+12,774
+13,119
+
+South Carolina
+South Dakota
+Tennessee
+Texas
+Utah
+
+786,950
+141,467
+1,004,625
+5,532,518
+689,883
+
+14,733
+12,988
+13,169
+12,897
+11,299
+
+7,970
+7,534
+7,628
+7,324
+7,075
+
+6,022
+4,689
+4,880
+4,882
+3,763
+
+1,208
+805
+905
+719
+694
+
+906
+468
+915
+740
+558
+
+145
+452
+268
+182
+130
+
+996
+633
+780
+726
+756
+
+1,483
+1,334
+1,058
+1,473
+947
+
+612
+500
+507
+386
+314
+
+671
+497
+447
+656
+363
+
+704
+699
+662
+691
+461
+
+36
+66
+0
+0
+1
+
+Vermont
+Virginia
+Washington
+West Virginia
+Wisconsin
+Wyoming
+
+82,455
+1,258,852
+1,093,745
+246,883
+814,202
+91,036
+
+30,137
+17,129
+18,639 7
+15,968
+16,336
+20,542
+
+17,138 7
+10,006
+10,757 7
+9,033
+9,349 7
+11,985
+
+12,038 7
+6,449
+7,215
+5,936
+6,359 7
+7,919
+
+3,105 7
+983
+1,593
+986
+1,019 7
+1,449
+
+1,561 7
+1,368
+1,237
+615
+1,051 7
+982
+
+551 7
+295
+186
+229
+373 7
+428
+
+1,995 7
+980
+1,063
+817
+819 7
+1,032
+
+2,568 7
+1,593
+1,519
+1,724
+1,545 7
+2,020
+
+1,006 7
+875
+763
+1,217
+692 7
+1,033
+
+1,251 7
+354
+853
+348
+861 7
+976
+
+948 7
+668
+556
+999
+628
+628
+
+13
+6
+111
+0
+0
+9
+
+State or jurisdiction
+Ohio
+Oklahoma
+Oregon
+Pennsylvania
+Rhode Island
+
+Student
+support
+services5
+1,358
+950
+1,701
+1,392
+2,727
+
+Instructional staff
+support
+695
+524
+823
+817
+1,036
+
+Support services3
+General
+School
+adminisadministration
+tration
+585
+868
+365
+665
+276
+1,145
+567
+951
+390
+1,050
+
+Total
+support
+services
+6,678
+4,888
+7,529
+7,653
+9,033
+
+Operations
+and
+maintenance
+1,501
+1,582
+1,427
+1,981
+1,707
+
+Student
+transportation
+791
+348
+836
+1,063
+1,098
+
+Other
+support
+services
+880
+454
+1,321
+882
+1,025
+
+Food
+services
+540
+658
+553
+660
+638
+
+Enterprise
+operations4
+1
+74
+4
+111
+6
+
+Other jurisdictions
+American Samoa
+—
+—
+—
+—
+—
+—
+—
+—
+—
+—
+—
+—
+—
+Guam
+—
+—
+—
+—
+—
+—
+—
+—
+—
+—
+—
+—
+—
+Commonwealth of
+the Northern
+Mariana Islands
+9,217
+15,374
+5,760
+7,595
+2,337
+1,849
+1,611
+621
+689
+192
+296
+2,019
+0
+Puerto Rico
+240,910
+15,653
+6,048
+7,891
+2,613
+376
+501
+590
+2,486
+631
+694
+1,713
+0
+U.S. Virgin Islands
+10,312
+19,933
+12,843
+5,576
+1,530
+536
+661
+1,216
+340
+231
+1,064
+1,514
+0
+— Not available. Data are missing for American Samoa and Guam because the jurisdiction did not report student membership.
+# Rounds to zero.
+1
+The student membership variable is derived from the State Nonfiscal Public Elementary/Secondary Education Survey. Arizona, New York, and Oregon indicated that the state fiscal data reported in the National
+Public Education Financial Survey (NPEFS) did not include finance data for prekindergarten programs. In these states, the NPEFS total student membership variable excludes prekindergarten membership.
+Illinois and New Hampshire indicated that the state fiscal data reported in NPEFS did not include independent charter school districts, and students in those independent charter school districts are excluded from
+the NPEFS total student membership. District of Columbia, Idaho, Michigan, New Hampshire, Pennsylvania, and South Carolina indicated that one or more LEAs did not report fiscal data. Membership for these
+LEAs are excluded from the NPEFS total student membership. California did not report prekindergarten membership in the State Nonfiscal Public Elementary/Secondary Education Survey. The NPEFS total
+student membership variable excludes all prekindergarten membership for California.
+2
+Current expenditures include instruction, instruction-related, support services, and other elementary/secondary current expenditures, but exclude expenditures on capital outlay, other programs, and interest on
+long-term debt. Current expenditures per pupil are calculated by dividing current expenditures by student membership.
+3
+Support services is an expenditure function divided into seven subfunctions: student support services, instructional staff support, general administration, school administration, operations and maintenance,
+student transportation, and other support services.
+4
+Enterprise operations include operations that are operated as a business, and receipts from the operation are expected to fund the enterprise (e.g., school bookstores and certain afterschool activities).
+5
+Student support services include attendance and social work, guidance, health, psychological services, speech pathology, audiology, and other student support services.
+6
+United States totals include the 50 states and the District of Columbia.
+7
+Value affected by redistribution of reported expenditure values to correct for missing data items and/or to distribute state direct support expenditures.
+8
+California did not report prekindergarten membership in the State Nonfiscal Public Elementary/Secondary Education Survey. California reported prekindergarten expenditures separately, and these expenditures
+were excluded from the amounts reported in this table. This table does include expenditures for special education preschool programs along with K–12 expenditures in California.
+NOTE: Detail may not sum to totals because of rounding.
+SOURCE: U.S. Department of Education, National Center for Education Statistics, Common Core of Data (CCD), “National Public Education Financial Survey (NPEFS),” FY 24, Provisional Version 1a; and
+“State Nonfiscal Public Elementary/Secondary Education Survey,” school year 2023–24, Provisional Version 1a.
+
+11
+
+National Center for Education Statistics
+Table 5.
+
+Amounts and percentage changes of inflation-adjusted current expenditures per pupil, by year and state or
+jurisdiction: FY 2022 through FY 2024
+Current expenditures per pupil1, 2
+FY 22
+(inflationadjusted to
+FY 24 dollars)
+
+FY 23
+(inflationadjusted to
+FY 24 dollars)
+
+Percentage
+change
+FY 22–
+FY 23
+
+FY 24
+
+Percentage
+change
+FY 23–
+FY 24
+
+$17,116 4
+
+$17,107 4
+
+-0.1
+
+$17,644 4
+
+3.1
+
+Alabama
+Alaska
+Arizona
+Arkansas
+California
+
+13,020
+22,158
+11,416
+13,355
+18,374 4
+
+13,231
+21,011
+11,808
+13,185
+19,180 4
+
+1.6
+-5.2 5
+3.4
+-1.3
+4.4
+
+13,664
+21,004
+12,186
+13,815
+20,434 4
+
+3.3
+#
+3.2
+4.8
+6.5
+
+Colorado
+Connecticut
+Delaware
+District of Columbia
+Florida
+
+14,761
+26,199
+20,629
+30,875
+12,822
+
+15,374
+25,656
+21,255
+32,061
+13,018
+
+4.2
+-2.1
+3.0
+3.8
+1.5
+
+15,922
+26,035
+21,527
+31,887
+13,721
+
+3.6
+1.5
+1.3
+-0.5
+5.4
+
+Georgia
+Hawaii
+Idaho
+Illinois
+Indiana
+
+14,894
+19,122
+10,605
+21,062
+13,477
+
+14,835
+20,717
+10,725
+21,250
+13,545
+
+-0.4
+8.3 6
+1.1
+0.9
+0.5
+
+15,767
+23,878
+11,167
+21,907
+13,574
+
+6.3
+15.3 6
+4.1
+3.1
+0.2
+
+Iowa
+Kansas
+Kentucky
+Louisiana
+Maine
+
+14,609
+15,056
+14,740
+16,494
+20,649
+
+14,307
+14,664
+15,106
+15,319
+20,382
+
+-2.1
+-2.6
+2.5
+-7.1 7
+-1.3
+
+14,421
+14,848
+14,574
+15,739
+21,103
+
+0.8
+1.3
+-3.5
+2.7
+3.5
+
+Maryland
+Massachusetts
+Michigan
+Minnesota
+Mississippi
+
+19,969
+25,003
+16,246
+16,824
+12,168
+
+19,987
+25,670
+16,919
+16,529
+12,642
+
+0.1
+2.7
+4.1
+-1.8
+3.9
+
+20,734
+27,008
+17,110
+16,982
+12,639
+
+3.7
+5.2
+1.1
+2.7
+#
+
+Missouri
+Montana
+Nebraska
+Nevada
+New Hampshire
+
+14,154
+14,865
+15,580
+12,324
+22,419
+
+14,164
+14,258
+15,607
+12,351
+22,383
+
+0.1
+-4.1
+0.2
+0.2
+-0.2
+
+14,567
+14,202
+15,996
+14,247
+23,083
+
+2.8
+-0.4
+2.5
+15.4 8
+3.1
+
+New Jersey
+New Mexico
+New York
+North Carolina
+North Dakota
+
+28,045
+14,737
+32,144
+13,304
+17,408
+
+27,830
+16,287
+30,564
+12,788
+16,685
+
+-0.8
+10.5 9
+-4.9
+-3.9
+-4.2
+
+27,818
+17,802
+30,924
+12,885
+17,143
+
+#
+9.3 9
+1.2
+0.8
+2.7
+
+Ohio
+Oklahoma
+Oregon
+Pennsylvania
+Rhode Island
+
+16,810
+11,766
+17,271
+20,994
+22,500
+
+16,879
+11,416
+17,656
+20,773
+22,460
+
+0.4
+-3.0
+2.2
+-1.1
+-0.2
+
+17,116
+12,142
+18,052
+21,199
+22,797
+
+1.4
+6.4
+2.2
+2.1
+1.5
+
+South Carolina
+South Dakota
+Tennessee
+Texas
+Utah
+See notes at the end of table.
+
+14,143
+12,804
+12,379
+13,050
+10,424
+
+14,068
+12,550
+12,336
+12,790
+10,627
+
+-0.5
+-2.0
+-0.4
+-2.0
+1.9
+
+14,733
+12,988
+13,169
+12,897
+11,299
+
+4.7
+3.5
+6.8
+0.8
+6.3
+
+State or jurisdiction
+United States3
+
+12
+
+National Center for Education Statistics
+Table 5.
+
+Amounts and percentage changes of inflation-adjusted current expenditures per pupil, by year and state or
+jurisdiction: FY 2022 through FY 2024—Continued
+
+State or jurisdiction
+Vermont
+Virginia
+Washington
+West Virginia
+Wisconsin
+Wyoming
+
+FY 22
+(inflationadjusted to
+FY 24 dollars)
+28,398
+16,566
+18,740
+15,504
+15,990
+20,290
+
+Current expenditures per pupil1, 2
+FY 23
+Percentage
+(inflationchange
+adjusted to
+FY 22–
+FY 24 dollars)
+FY 23
+28,375
+-0.1
+16,654
+0.5
+18,845
+0.6
+15,401
+-0.7
+15,387
+-3.8
+19,970
+-1.6
+
+FY 24
+30,137
+17,129
+18,639
+15,968
+16,336
+20,542
+
+Percentage
+change
+FY 23–
+FY 24
+6.2
+2.9
+-1.1
+3.7
+6.2
+2.9
+
+Other jurisdictions
+American Samoa
+—
+—
+—
+—
+—
+Guam
+13,380
+—
+—
+—
+—
+Commonwealth of
+the Northern
+Mariana Islands
+14,802
+15,092
+2.0
+15,374
+1.9
+Puerto Rico
+11,347
+14,544
+28.2 10
+15,653
+7.6 10
+U.S. Virgin Islands
+20,543
+20,750
+1.0
+19,933
+-3.9
+— Not available. For FY 22 through FY 24, data are missing for American Samoa because the jurisdiction did not report student membership. For FY 23
+and FY 24, data are missing for Guam because the jurisdiction did not report student membership.
+1
+Current expenditures include instruction, instruction-related, support services, and other elementary/secondary current expenditures, but exclude
+expenditures on capital outlay, other programs, and interest on long-term debt. Current expenditures per pupil are calculated by dividing current
+expenditures by membership. The student membership variable is derived from the State Nonfiscal Public Elementary/Secondary Education Survey. In
+FY 22, FY 23, and FY 24, Arizona, New York, and Oregon indicated that the state fiscal data reported in the National Public Education Financial Survey
+(NPEFS) did not include finance data for prekindergarten programs. In these states, the NPEFS total student membership variable excludes
+prekindergarten membership. Illinois and New Hampshire indicated that the state fiscal data reported in NPEFS did not include independent charter
+school districts, and students in those independent charter school districts are excluded from the NPEFS total student membership. District of Columbia,
+Idaho, Michigan, New Hampshire, Pennsylvania, and South Carolina indicated that one or more LEAs did not report fiscal data. Membership for these
+LEAs are excluded from the NPEFS total student membership. California did not report prekindergarten membership in the State Nonfiscal Public
+Elementary/Secondary Education Survey. The NPEFS total student membership variable excludes all prekindergarten membership for California in FY
+22, FY 23, and FY 24.
+2
+Includes current expenditures from funds authorized by the Coronavirus Aid, Relief, and Economic Security (CARES) Act of 2020, the Coronavirus
+Response and Relief Supplemental Appropriations (CRRSA) Act of 2021, and the American Rescue Plan (ARP) Act of 2021. The expenditures from
+these funds may be contributing to year over year fluctuations in current expenditures in several states.
+3
+United States totals include the 50 states and the District of Columbia.
+4
+California did not report prekindergarten membership in the State Nonfiscal Public Elementary/Secondary Education Survey. For FY 22 through FY 24,
+California reported prekindergarten expenditures separately, and these expenditures were excluded from the amounts reported in this table. This table
+does include expenditures for special education preschool programs along with K–12 expenditures in California.
+5
+In FY 23, Alaska decreased state payments on behalf of LEAs for employee benefits for public school employees by 41.4 percent without accounting
+for inflation.
+6
+In FY 23, Hawaii’s increased expenditures were primarily attributable to collective bargaining increases and pay-differential increases, an increased
+use of sabbatical leave for employees, software as a service investments, and special education payroll and employee differentials to incentivize
+teachers to return to the special education field. Hawaii also made significant investments in equipment and facility repairs and maintenance. For FY 24,
+current expenditures per pupil increased primarily due to normal annual salary increases and a rise in the state fringe benefit rate from 53 percent to 64
+percent.
+7
+In FY 23, Louisiana's decrease can be attributed to a 5.4 percent increase in student membership.
+8
+In FY 24, Nevada reported an additional investment of approximately $1 billion per fiscal year toward the state's foundation formula model (PupilCentered Funding Plan) beginning with FY 24, thereby significantly increasing the current expenditures per pupil.
+9
+In FY 23, New Mexico's increase in current expenditures per pupil from the prior year is due to an increase in the State Equalization Guarantee. For FY
+24, the increased expenditures were primarily attributable to increased revenues and an increase in the State Equalization Guarantee.
+10
+In Puerto Rico for FY 23 and FY 24, expenditures from COVID-19 Federal Assistance Funds increased at the same time as membership decreased,
+resulting in an overall increase in current expenditures per pupil. For FY 24, Puerto Rico submitted estimated/unaudited data, which will be revised and
+will be included in the FY 24 Final Version 2a data file.
+NOTE: Data have been adjusted to FY 24 dollars to account for inflation using the Consumer Price Index (CPI), which is published by the U.S. Labor
+Department, Bureau of Labor Statistics. This price index measures the average change in inflation of a fixed market basket of goods and services
+purchased by consumers. For comparability with the time period covered by fiscal education data, NCES adjusts the CPI from a calendar year to a
+school fiscal year basis (July through June). The FY 22 amount adjusted to FY 24 dollars is equal to the FY 22 amount multiplied by the 2023–24 CPI
+(309.570) and then divided by the 2021–22 CPI (282.025). The FY 23 amount adjusted to FY 24 dollars is equal to the FY 23 amount multiplied by the
+2023–24 CPI (309.570) and then divided by the 2022–23 CPI (299.685). From FY 23 to FY 24, the CPI increased by 3.3 percent.
+SOURCE: U.S. Department of Education, National Center for Education Statistics, Common Core of Data (CCD), “National Public Education Financial
+Survey (NPEFS),” FY 22, Final Version 2a; FY 23, Final Version 2a; and FY 24, Provisional Version 1a; “State Nonfiscal Public Elementary/Secondary
+Education Survey,” school years 2021–22 through 2023–24, Provisional Version 1a; and U.S. Department of Labor, Bureau of Labor Statistics,
+Consumer Price Index for All Urban Consumers (CUUR0000SA0). Retrieved December 21, 2025, from
+https://data.bls.gov/dataViewer/view/timeseries/CUUR0000SA0.
+
+13
+
+National Center for Education Statistics
+Table 6.
+
+Total current expenditures and current expenditures for salaries and wages and employee benefits for public elementary and secondary education, by function and
+state or jurisdiction: FY 2024
+Current expenditures1 [in thousands of dollars]
+All functions
+
+Instruction and instruction-related2
+
+Salaries and
+wages
+
+Employee
+benefits
+
+$869,620,176 8, 9
+
+$465,989,116 8, 9
+
+$201,717,222 8, 9
+
+Alabama
+Alaska
+Arizona
+Arkansas
+California
+
+10,229,476
+2,756,606
+13,366,112
+6,700,100
+119,279,741 9
+
+5,468,562
+1,242,504
+7,498,586 8
+3,739,976 8
+62,997,339 8, 9
+
+Colorado
+Connecticut
+Delaware
+District of Columbia
+Florida
+
+13,782,834
+13,347,034
+3,053,380
+2,946,448
+39,411,002
+
+Georgia
+Hawaii
+Idaho
+Illinois
+Indiana
+
+Non-instruction-related support services3
+
+Salaries and
+wages
+
+Employee
+benefits
+
+$554,357,334 8, 9
+
+$329,165,021 8, 9
+
+$142,268,686 8, 9
+
+1,958,475
+674,986
+2,267,940 8
+1,160,633 8
+29,883,093 8, 9
+
+6,058,414
+1,700,757
+7,768,461 8
+4,178,249 8
+75,974,584 8, 9
+
+3,728,463
+850,887
+5,059,542 8
+2,689,203 8
+42,869,226 8, 9
+
+1,294,514
+443,876
+1,476,010 8
+827,522 8
+19,840,676 8, 9
+
+3,531,393
+956,453
+5,000,403 8
+2,161,724 8
+38,815,358 8, 9
+
+8,108,201
+6,919,627 8
+1,513,468
+1,831,592
+19,428,500 8
+
+2,523,446
+3,611,870 8
+818,109
+367,116
+7,242,686 8
+
+8,129,793
+8,468,563 8
+1,773,966
+1,655,552
+26,174,794 8
+
+5,376,354
+4,910,224 8
+1,026,638
+1,160,498
+13,550,415 8
+
+1,665,351
+2,534,717 8
+573,964
+233,943
+4,904,059 8
+
+27,587,953
+4,042,767
+3,522,162
+40,331,770
+14,017,813
+
+15,304,431 8
+1,860,867
+1,982,570 8
+19,430,413 8
+7,434,540
+
+6,863,721 8
+1,055,013
+750,208 8
+12,441,573 8
+3,500,377
+
+17,949,579 8
+2,467,900
+2,290,703 8
+25,890,745 8
+8,409,924
+
+10,838,343 8
+1,357,918
+1,435,591 8
+13,794,110 8
+5,069,179
+
+Iowa
+Kansas
+Kentucky
+Louisiana
+Maine
+
+7,327,634
+7,179,324
+9,582,455
+11,145,867
+3,641,279
+
+4,470,761
+4,257,644
+5,070,503
+5,477,606
+1,970,887
+
+1,511,645
+1,417,435
+2,646,380
+2,452,947
+828,613
+
+4,697,541
+4,446,707
+5,974,687
+6,686,479
+2,242,888
+
+Maryland
+Massachusetts
+Michigan
+Minnesota
+Mississippi
+
+18,455,664
+24,710,821
+24,398,203
+14,773,881
+5,517,075
+
+10,671,549 8
+13,536,697
+10,083,624
+8,458,225 8
+3,069,186
+
+4,271,043 8
+5,935,078
+7,552,807
+2,913,829 8
+1,085,144
+
+Missouri
+Montana
+Nebraska
+Nevada
+New Hampshire
+
+12,982,649
+2,120,269
+5,265,219
+6,832,609
+3,686,841
+
+7,572,441
+1,214,768
+2,924,118
+4,289,664 8
+1,776,700
+
+New Jersey
+38,739,092
+New Mexico
+5,549,346
+New York
+76,070,675
+North Carolina
+19,898,566
+North Dakota
+2,040,568
+See notes at end of table.
+
+17,881,670
+3,011,110
+37,350,769
+11,234,320
+1,157,863
+
+State or jurisdiction
+United States7
+
+Total5, 6
+
+Employee
+benefits
+
+All other
+functions4
+
+$55,285,342 8, 9
+
+$34,122,870 8, 9
+
+1,553,091
+367,430
+2,273,236 8
+967,890 8
+18,648,705 8, 9
+
+565,655
+215,907
+739,621 8
+304,544 8
+9,265,410 8, 9
+
+639,670
+99,396
+597,248
+360,127 8
+4,489,799 9
+
+5,098,431
+4,450,740 8
+1,180,355
+1,200,842
+11,438,217 8
+
+2,523,723
+1,858,823 8
+447,902
+665,286
+5,385,250 8
+
+786,798
+998,981 8
+235,926
+132,036
+2,100,192 8
+
+554,610
+427,731 8
+99,059
+90,054
+1,797,991
+
+5,179,957 8
+742,504
+534,762 8
+8,816,473 8
+2,398,766
+
+8,250,782 8
+1,397,781
+1,092,629 8
+13,432,984 8
+4,929,496
+
+4,093,957 8
+452,834
+499,385
+5,370,167 8
+2,167,753
+
+1,512,499 8
+281,982
+192,408 8
+3,509,842 8
+1,045,286
+
+1,387,592
+177,086
+138,830 8
+1,008,041
+678,393
+
+3,194,582
+2,973,969
+3,484,432
+3,839,723
+1,359,767
+
+1,071,153
+978,675
+1,819,895
+1,679,128
+588,213
+
+2,279,857
+2,401,430
+3,021,880
+3,876,456
+1,266,917
+
+1,163,248
+1,185,227
+1,399,256
+1,462,911
+562,905
+
+405,005
+399,246
+746,674
+683,649
+221,900
+
+350,237
+331,186
+585,889
+582,932
+131,474
+
+12,454,894 8
+16,506,766
+14,598,085
+10,121,063 8
+3,364,766
+
+7,814,845 8
+9,646,506
+6,913,855
+6,570,872 8
+2,150,056
+
+3,083,577 8
+4,659,655
+5,227,508
+2,293,535 8
+748,728
+
+5,498,977 8
+7,433,729
+8,839,566
+3,979,484 8
+1,845,776
+
+2,675,825 8
+3,536,858
+3,005,052
+1,701,951 8
+840,175
+
+1,126,889 8
+1,187,990
+2,216,023
+558,001 8
+296,988
+
+501,792
+770,327
+960,552
+673,334
+306,533
+
+2,366,206
+377,631
+1,155,048
+1,898,065 8
+908,852
+
+7,622,383
+1,284,685
+3,388,290
+4,464,742 8
+2,389,748
+
+5,051,740
+844,315
+2,132,023
+2,962,477 8
+1,299,212
+
+1,556,006
+258,844
+849,210
+1,263,550 8
+665,898
+
+4,789,882
+733,000
+1,640,460
+2,207,537 8
+1,211,201
+
+2,388,299
+339,218
+729,002
+1,270,356 8
+453,164
+
+761,291
+108,112
+281,272
+584,520 8
+234,862
+
+570,383
+102,585
+236,469
+160,330
+85,892
+
+12,002,896
+1,151,340
+18,470,934
+4,642,368 8
+442,295
+
+24,401,410
+3,282,309
+52,417,376
+12,780,405 8
+1,278,154
+
+12,145,366
+2,010,638
+29,041,476
+8,133,826
+825,313
+
+8,487,643
+755,473
+14,500,954
+3,319,766 8
+320,520
+
+13,239,140
+2,026,848
+21,977,700
+6,154,945 8
+598,362
+
+5,411,764
+936,549
+7,747,073
+2,795,056
+289,572
+
+3,445,428
+370,397
+3,861,343
+1,190,544 8
+108,553
+
+1,098,542
+240,189
+1,675,600
+963,217 8
+164,051
+
+Total6
+
+14
+
+Total6
+
+Salaries and
+wages
+
+$281,139,972 8, 9 $126,746,103 8, 9
+
+National Center for Education Statistics
+Table 6.
+
+Total current expenditures and current expenditures for salaries and wages and employee benefits for public elementary and secondary education, by function and
+state or jurisdiction: FY 2024—Continued
+Current expenditures1 [in thousands of dollars]
+All functions
+
+Instruction and instruction-related2
+
+Non-instruction-related support services3
+
+State or jurisdiction
+Ohio
+Oklahoma
+Oregon
+Pennsylvania
+Rhode Island
+
+Total5, 6
+28,674,358
+8,484,207
+9,882,032
+35,826,497
+3,103,890
+
+Salaries and
+wages
+15,294,010
+4,705,595
+5,048,153
+16,638,723
+1,655,874
+
+Employee
+benefits
+6,061,114
+1,549,831
+2,849,338
+10,575,052
+764,567
+
+Total6
+17,746,356
+4,923,635
+5,905,769
+22,969,381
+1,927,296
+
+Salaries and
+wages
+10,654,611
+3,294,029
+3,318,153
+12,109,367
+1,151,985
+
+Employee
+benefits
+4,048,075
+1,070,768
+1,864,833
+7,664,628
+562,120
+
+Total6
+10,023,063
+3,049,368
+3,671,077
+11,553,347
+1,088,819
+
+Salaries and
+wages
+4,373,269
+1,296,658
+1,648,061
+4,234,346
+500,201
+
+Employee
+benefits
+1,881,812
+431,296
+931,317
+2,744,404
+201,631
+
+All other
+functions4
+904,939
+511,204
+305,186
+1,303,768
+87,775
+
+South Carolina
+South Dakota
+Tennessee
+Texas
+Utah
+
+11,593,991
+1,837,339
+13,230,054
+71,352,626
+7,795,183
+
+6,261,643
+1,084,226
+7,575,542
+46,177,962
+4,543,859
+
+2,774,448
+310,601
+2,430,366
+8,727,067
+1,842,859
+
+6,985,534
+1,132,006
+8,582,432
+44,614,782
+5,266,125
+
+4,299,185
+763,355
+5,546,642
+32,640,469
+3,270,214
+
+1,902,324
+215,442
+1,795,290
+6,045,847
+1,314,229
+
+4,025,737
+597,087
+3,982,543
+22,912,602
+2,210,626
+
+1,830,179
+284,008
+1,809,125
+12,374,166
+1,164,521
+
+802,615
+83,163
+567,134
+2,311,831
+490,058
+
+582,720
+108,245
+665,079
+3,825,242
+318,431
+
+Vermont
+Virginia
+Washington
+West Virginia
+Wisconsin
+Wyoming
+
+2,484,906
+21,562,771
+20,386,141 8
+3,942,148
+13,300,706
+1,870,092
+
+1,195,874
+12,923,760
+12,474,041
+2,128,546
+7,016,886 8
+1,023,141
+
+703,250 8
+5,241,465
+4,263,634
+959,223
+3,027,259 8
+487,348
+
+1,541,800 8
+14,317,845
+13,119,192 8
+2,382,066
+8,467,292 8
+1,180,460
+
+804,219
+9,227,901
+8,732,293
+1,426,630
+5,112,484 8
+701,902
+
+471,915 8
+3,729,758
+2,890,111
+622,611
+2,145,857 8
+329,851
+
+863,853 8
+6,396,080
+6,538,026
+1,313,493
+4,321,952 8
+631,566
+
+371,948
+3,423,115
+3,555,314
+626,032
+1,783,151 8
+303,118
+
+218,614 8
+1,403,190
+1,265,909
+298,726
+831,298 8
+146,570
+
+79,253 8
+848,845
+728,923
+246,590
+511,462
+58,067
+
+Other jurisdictions
+American Samoa
+107,005
+54,881
+11,503
+44,764
+27,440
+6,024
+39,837
+20,134
+3,966
+22,404
+Guam
+343,974
+190,735
+76,671
+197,919
+130,188
+51,297
+126,127
+59,101
+24,712
+19,928
+Commonwealth of
+the Northern
+Mariana Islands
+141,700
+53,438
+18,493
+70,131
+41,700
+10,121
+52,963
+11,274
+8,270
+18,606
+Puerto Rico
+3,770,892
+1,511,556
+612,254
+1,547,660
+1,020,434
+413,326
+1,810,432
+409,994
+166,068
+412,799
+U.S. Virgin Islands
+205,546
+125,018
+64,561
+137,962
+89,252
+46,142
+51,976
+30,124
+15,059
+15,608
+1
+Current expenditures include instruction, instruction-related, support services, and other elementary/secondary current expenditures, but exclude expenditures on capital outlay, other programs, and interest on
+long-term debt.
+2
+Includes instruction and instructional staff support services current expenditures. Expenditures for instruction and instructional staff support services include expenditures that are directly related to providing
+instruction and for activities that assist with classroom instruction. The instruction and instruction-related expenditures category is more expansive than only instruction expenditures. Specifically, the instruction
+and instruction-related expenditures category includes salaries and benefits for teachers, teaching assistants, librarians and library aides, in-service teacher trainers, curriculum development, student assessment,
+technology (for students, but outside the classroom), and supplies and purchased services related to those activities.
+3
+Includes student support services, operation and maintenance of plant, student transportation, general administration, school administration, and other support services.
+4
+Includes food services and enterprise operations current expenditures.
+5
+Total current expenditures for all functions is the sum of total instruction and instruction-related current expenditures, total support services current expenditures, and total current expenditures for all other
+functions. Detail may not sum to totals because of rounding.
+6
+The total column includes expenditures other than salaries and wages and employee benefits (e.g., purchased services and supplies, etc.). These details are not presented in this table.
+7
+United States totals include the 50 states and the District of Columbia.
+8
+Value affected by redistribution of reported values to correct for missing data items and/or to distribute state direct support expenditures.
+9
+California did not report prekindergarten membership in the State Nonfiscal Public Elementary/Secondary Education Survey. California reported prekindergarten expenditures separately, and these expenditures
+were excluded from the amounts reported in this table. This table does include expenditures for special education preschool programs along with K–12 expenditures in California.
+SOURCE: U.S. Department of Education, National Center for Education Statistics, Common Core of Data (CCD), “National Public Education Financial Survey (NPEFS),” FY 24, Provisional Version 1a.
+
+15
+
+National Center for Education Statistics
+Table 7.
+
+Total expenditures for public elementary and secondary education, by type of expenditure and state or jurisdiction:
+FY 2024
+
+State or jurisdiction
+
+Total
+expenditures
+
+Current
+expenditures
+for public
+elementary/
+secondary
+education1
+
+United States4
+
+$1,014,384,966 5, 6, 7
+
+Alabama
+Alaska
+Arizona
+Arkansas
+California
+
+Expenditures [in thousands of dollars]
+Capital outlay
+
+Construction
+
+Land
+and existing
+structures
+
+Equipment3
+
+$869,620,176 5, 6
+
+$81,575,866 5, 6
+
+$7,840,570 5, 6
+
+$19,599,172 5, 6, 7
+
+$11,550,193 5, 7
+
+$24,198,989 5
+
+12,079,924
+3,031,171
+16,147,183
+7,858,573
+139,688,364 5
+
+10,229,476
+2,756,606
+13,366,112
+6,700,100
+119,279,741 5
+
+1,151,147
+128,239
+1,265,502
+713,483
+12,581,142 5
+
+167,388
+52,485
+162,088
+93,137
+428,346 5
+
+188,574
+69,479
+701,542
+160,772
+1,673,454 5
+
+161,655
+8,734
+214,047
+39,449
+1,683,216 5
+
+181,685
+15,627
+437,892
+151,631
+4,042,463 5
+
+Colorado
+Connecticut
+Delaware
+District of Columbia
+Florida
+
+16,776,770
+14,705,074 6, 7
+3,335,936
+3,552,463
+46,810,336
+
+13,782,834
+13,347,034
+3,053,380
+2,946,448
+39,411,002
+
+1,478,934
+701,310 6
+199,550
+324,203 6
+4,267,064
+
+392,355
+103,767 6
+0
+16,986
+330,628
+
+329,552
+238,711 6, 7
+45,638
+57,590 6
+1,057,656
+
+117,605
+176,248 7
+13,634
+35,195
+891,046
+
+675,490
+138,004
+23,733
+172,041
+852,940
+
+Georgia
+Hawaii
+Idaho
+Illinois
+Indiana
+
+31,658,298
+4,410,985
+4,019,254
+46,468,015
+16,494,050
+
+27,587,953
+4,042,767
+3,522,162
+40,331,770
+14,017,813
+
+3,054,100
+299,197
+203,869
+2,968,603 6
+1,299,614
+
+127,222
+0
+26,785
+439,241 6
+375,905
+
+575,278
+43,558
+132,070
+1,248,347
+222,238
+
+51,030
+25,463
+64,586
+331,375
+116,902
+
+262,714
+0
+69,782
+1,148,679
+461,577
+
+Iowa
+Kansas
+Kentucky
+Louisiana
+Maine
+
+9,080,216
+7,938,144
+11,585,117
+12,519,865
+3,877,210
+
+7,327,634
+7,179,324
+9,582,455
+11,145,867
+3,641,279
+
+1,242,230
+212,308
+1,304,907
+897,331
+80,384
+
+27,025
+37,633
+36,739
+104,839
+3,366
+
+271,105
+260,536
+312,498
+194,155
+63,476
+
+45,109
+6,504
+110,756
+17,407
+35,566
+
+167,113
+241,838
+237,762
+160,265
+53,139
+
+Maryland
+Massachusetts
+Michigan
+Minnesota
+Mississippi
+
+20,640,446
+26,009,979
+29,563,273
+18,290,085
+6,487,910
+
+18,455,664
+24,710,821
+24,398,203
+14,773,881
+5,517,075
+
+1,709,626
+468,254
+2,681,109
+1,761,791 6
+130,330
+
+24,852
+252,137
+278,814
+260,679 6
+408,612 6
+
+186,890
+136,561
+903,656
+296,057
+326,568 6
+
+63,664
+73,736
+401,015
+674,534
+35,839
+
+199,750
+368,471
+900,475
+523,144
+69,486
+
+Missouri
+Montana
+Nebraska
+Nevada
+New Hampshire
+
+15,632,882
+2,399,212
+6,068,266
+7,195,708
+4,019,053
+
+12,982,649
+2,120,269
+5,265,219
+6,832,609
+3,686,841
+
+1,499,522 6
+136,944
+307,530
+205,305
+178,619
+
+11,389
+13,605
+170,031
+18,441
+19,025 6
+
+549,651 6
+63,149
+179,238
+29,719
+84,122 6
+
+217,071
+12,028
+5,669
+19,957
+7,432
+
+372,601
+53,217
+140,578
+89,676
+43,015
+
+New Jersey
+New Mexico
+New York
+North Carolina
+North Dakota
+
+42,069,085
+6,652,331
+84,226,061
+22,371,295
+2,497,325
+
+38,739,092
+5,549,346
+76,070,675
+19,898,566
+2,040,568
+
+1,936,909
+817,341
+3,057,159
+2,008,887
+292,184
+
+245,189
+104,693
+60,832
+43,719
+8,389
+
+369,777
+108,314
+889,527
+315,223
+84,554
+
+331,640
+6,669
+2,124,735
+71,836
+18,842
+
+446,478
+65,968
+2,023,133
+33,064
+52,788
+
+Ohio
+Oklahoma
+Oregon
+Pennsylvania
+Rhode Island
+
+32,831,713
+9,784,786
+11,901,294
+41,197,062
+3,456,688
+
+28,674,358
+8,484,207
+9,882,032
+35,826,497
+3,103,890
+
+2,000,086
+555,246
+1,332,816
+2,503,068
+63,785
+
+18,771
+322,412
+2,370
+204,475
+7,272
+
+1,057,071
+214,649
+138,481
+978,522
+152,445
+
+558,463
+39,730
+56,885
+657,964
+75,090
+
+522,964
+168,543
+488,709
+1,026,536
+54,206
+
+South Carolina
+14,164,355
+South Dakota
+2,477,841
+Tennessee
+15,257,297
+Texas
+94,225,062
+Utah
+9,623,497
+See notes at end of table.
+
+11,593,991
+1,837,339
+13,230,054
+71,352,626
+7,795,183
+
+1,209,224
+432,283 6
+888,943
+14,510,851
+979,964
+
+375,187
+63,962 6
+335,749
+592,416
+347,731
+
+531,728
+77,132
+442,664
+2,168,242
+189,619
+
+95,755
+12,520
+102,165
+556,713
+71,334
+
+358,471
+54,607
+257,723
+5,044,214
+239,666
+
+16
+
+Other
+programs2
+
+Interest
+on debt
+
+National Center for Education Statistics
+Table 7.
+
+Total expenditures for public elementary and secondary education, by type of expenditure and state or jurisdiction:
+FY 2024—Continued
+
+State or jurisdiction
+Vermont
+Virginia
+Washington
+West Virginia
+Wisconsin
+Wyoming
+
+Total
+expenditures
+
+Current
+expenditures
+for public
+elementary/
+secondary
+education1
+
+2,680,601
+24,012,742
+23,587,137 6
+4,578,017
+16,343,945
+2,103,071
+
+2,484,906
+21,562,771
+20,386,141 6
+3,942,148
+13,300,706
+1,870,092
+
+Expenditures [in thousands of dollars]
+Capital outlay
+
+Construction
+129,699
+1,363,505
+1,855,487
+397,993
+1,728,832
+59,459
+
+Land
+and existing
+structures
+4,043
+297,636 6
+190,581
+82,024
+32,266
+117,332
+
+Equipment3
+33,571
+608,120 6
+330,506
+71,398
+192,314
+43,473
+
+Other
+programs2
+
+Interest
+on debt
+
+14,076
+78,467
+167,440
+66,003
+775,368
+12,026
+
+14,305
+102,244
+656,982
+18,451
+314,458
+689
+
+Other jurisdictions
+American Samoa
+155,005
+107,005
+19,006
+16,854
+3,068
+9,073
+0
+Guam
+389,972
+343,974
+0
+0
+45,998
+0
+0
+Commonwealth of
+the Northern
+Mariana Islands
+162,110
+141,700
+7,962
+0
+0
+12,448
+0
+Puerto Rico
+4,149,318
+3,770,892
+140,283
+0
+151,743
+86,401
+0
+U.S. Virgin Islands
+318,198
+205,546
+94,402
+18,250
+0
+0
+0
+1
+Current expenditures include instruction, instruction-related, support services, and other elementary/secondary current expenditures, but exclude
+expenditures on capital outlay, other programs, and interest on long-term debt.
+2
+Other program expenditures include expenditures for community services, adult education, community colleges, private schools, and other programs that
+are not part of public elementary and secondary education.
+3
+Equipment includes expenditures for initial, additional, and replacement items of equipment, such as machinery, furniture and fixtures, and vehicles.
+Equipment may be purchased for instruction, support services, food services, enterprise operations, facilities acquisition and construction, or other programs.
+4
+United States totals include the 50 states and the District of Columbia.
+5
+California did not report prekindergarten membership in the State Nonfiscal Public Elementary/Secondary Education Survey. California reported
+prekindergarten expenditures separately, and these expenditures were excluded from the amounts reported in this table. This table does include
+expenditures for special education preschool programs along with K–12 expenditures in California.
+6
+Value affected by redistribution of reported values to correct for missing data items and/or to distribute state direct support expenditures.
+7
+Value contains imputation for missing data.
+NOTE: Detail may not sum to totals because of rounding.
+SOURCE: U.S. Department of Education, National Center for Education Statistics, Common Core of Data (CCD), “National Public Education Financial
+Survey (NPEFS),” FY 24, Provisional Version 1a.
+
+17
+
+National Center for Education Statistics
+Table 8.
+
+Title I allocations and Title I expenditures per pupil for public elementary and secondary education, by state or
+jurisdiction: FY 2024
+Title I grants for the
+disadvantaged,
+FY 231
+[in thousands
+of dollars]
+
+School year
+2023–24
+student
+membership2
+
+$18,145,438
+
+49,286,224
+
+Alabama
+Alaska
+Arizona
+Arkansas
+California
+
+305,900
+74,254
+366,761
+183,109
+2,221,619
+
+Colorado
+Connecticut
+Delaware
+District of Columbia
+Florida
+
+Current expenditures3
+[in thousands of dollars]
+Title I
+expenditures7
+
+Title I
+carryover
+expenditures8
+
+$869,620,176 10,11
+
+$14,400,357
+
+$3,076,603
+
+$17,644 10
+
+$355
+
+748,650
+131,243
+1,096,820
+484,978
+5,837,338
+
+10,229,476
+2,756,606
+13,366,112
+6,700,100
+119,279,741 10
+
+271,394
+92,698
+306,452
+177,955
+1,562,548
+
+28,077
+0
+0
+0
+519,229
+
+13,664
+21,004
+12,186
+13,815
+20,434 10
+
+400
+706
+279
+367
+357
+
+195,908
+157,465
+59,160
+61,605
+1,058,183
+
+865,661
+512,652
+141,842
+92,402
+2,872,335
+
+13,782,834
+13,347,034
+3,053,380
+2,946,448
+39,411,002
+
+168,694
+119,758
+31,338
+45,787
+944,119
+
+476
+39,717
+27,885
+8,893
+111,929
+
+15,922
+26,035
+21,527
+31,887
+13,721
+
+195
+311
+418
+592
+368
+
+Georgia
+Hawaii
+Idaho
+Illinois
+Indiana
+
+687,498
+76,802
+69,936
+768,998
+289,996
+
+1,749,701
+169,308
+315,412
+1,841,039
+1,032,723
+
+27,587,953
+4,042,767
+3,522,162
+40,331,770
+14,017,813
+
+545,916
+54,971
+67,391
+476,335
+268,354
+
+122,688
+11,121
+0
+219,394
+0
+
+15,767
+23,878
+11,167
+21,907
+13,574
+
+382
+390
+214
+378
+260
+
+Iowa
+Kansas
+Kentucky
+Louisiana
+Maine
+
+118,344
+128,041
+285,586
+408,810
+63,154
+
+508,112
+483,505
+657,520
+708,190
+172,545
+
+7,327,634
+7,179,324
+9,582,455
+11,145,867
+3,641,279
+
+99,010
+106,715
+203,583
+224,506
+28,753
+
+27,658
+11,536
+93,509
+145,225
+34,612
+
+14,421
+14,848
+14,574
+15,739
+21,103
+
+249
+245
+452
+522
+367
+
+Maryland
+Massachusetts
+Michigan
+Minnesota
+Mississippi
+
+356,112
+292,721
+537,205
+191,060
+234,723
+
+890,122
+914,958
+1,425,934
+869,967
+436,523
+
+18,455,664
+24,710,821
+24,398,203
+14,773,881
+5,517,075
+
+207,910
+142,665
+488,475
+185,622
+254,051
+
+57,751
+107,871
+0
+0
+0
+
+20,734
+27,008
+17,110
+16,982
+12,639
+
+298
+274
+343
+213
+582
+
+Missouri
+Montana
+Nebraska
+Nevada
+New Hampshire
+
+276,672
+59,899
+87,724
+174,090
+53,018
+
+891,248
+149,291
+329,162
+479,574
+159,721
+
+12,982,649
+2,120,269
+5,265,219
+6,832,609
+3,686,841
+
+196,538
+68,989
+83,396
+143,568
+44,950
+
+66,698
+4,562
+0
+18,917
+0
+
+14,567
+14,202
+15,996
+14,247
+23,083
+
+295
+493
+253
+339
+281
+
+New Jersey
+New Mexico
+New York
+North Carolina
+North Dakota
+
+468,633
+141,910
+1,467,758
+529,684
+50,071
+
+1,392,567
+311,719
+2,459,899
+1,544,289
+119,033
+
+38,739,092
+5,549,346
+76,070,675
+19,898,566
+2,040,568
+
+462,201
+150,672
+1,117,199
+532,313
+55,393
+
+0
+0
+225,068
+0
+0
+
+27,818
+17,802
+30,924
+12,885
+17,143
+
+332
+483
+546
+345
+465
+
+Ohio
+Oklahoma
+Oregon
+Pennsylvania
+Rhode Island
+
+657,892
+225,419
+191,248
+774,012
+61,883
+
+1,675,300
+698,761
+547,424
+1,689,986
+136,154
+
+28,674,358
+8,484,207
+9,882,032
+35,826,497
+3,103,890
+
+654,962
+222,499
+132,983
+611,760
+62,057
+
+24,189
+46,595
+10,349
+59,018
+8,454
+
+17,116
+12,142
+18,052
+21,199
+22,797
+
+405
+385
+262
+397
+518
+
+288,041
+58,121
+347,941
+1,838,603
+80,356
+
+786,950
+141,467
+1,004,625
+5,532,518
+689,883
+
+11,593,991
+1,837,339
+13,230,054
+71,352,626
+7,795,183
+
+302,139
+32,923
+303,826
+1,254,383
+16,439
+
+0
+28,998
+66,914
+671,945
+63,189
+
+14,733
+12,988
+13,169
+12,897
+11,299
+
+384
+438
+369
+348
+115
+
+State or jurisdiction
+United States
+
+9
+
+South Carolina
+South Dakota
+Tennessee
+Texas
+Utah
+See notes at end of table.
+
+Total6
+
+18
+
+Current
+expenditures
+per pupil4
+
+Title I
+expenditures
+per pupil5
+
+National Center for Education Statistics
+Table 8.
+
+Title I allocations and Title I expenditures per pupil for public elementary and secondary education, by state or
+jurisdiction: FY 2024—Continued
+
+State or jurisdiction
+Vermont
+Virginia
+Washington
+West Virginia
+Wisconsin
+Wyoming
+
+Title I grants for the
+disadvantaged,
+FY 231
+[in thousands
+of dollars]
+43,432
+334,223
+345,222
+106,890
+243,630
+46,118
+
+School year
+2023–24
+student
+membership2
+82,455
+1,258,852
+1,093,745
+246,883
+814,202
+91,036
+
+Current expenditures3
+[in thousands of dollars]
+
+Total
+2,484,906
+21,562,771
+20,386,141 11
+3,942,148
+13,300,706
+1,870,092
+6
+
+Title I
+expenditures7
+35,299
+312,143
+184,358
+79,658
+224,402
+40,307
+
+Title I
+carryover
+expenditures8
+6,851
+0
+137,825
+25,915
+39,469
+4,077
+
+Current
+expenditures
+per pupil4
+30,137
+17,129
+18,639
+15,968
+16,336
+20,542
+
+Title I
+expenditures
+per pupil5
+511
+248
+295
+428
+324
+488
+
+Other jurisdictions
+American Samoa
+23,489
+—
+107,005
+30,443
+0
+—
+—
+Guam
+24,502
+—
+343,974
+0
+0
+—
+—
+Commonwealth of
+the Northern
+Mariana Islands
+13,686
+9,217
+141,700
+0
+0
+15,374
+0
+Puerto Rico
+447,798
+240,910
+3,770,892
+376,728
+48,268
+15,653
+1,764
+U.S. Virgin Islands
+10,849
+10,312
+205,546
+8,899
+0
+19,933
+863
+— Not available. Data are missing for American Samoa and Guam because these jurisdictions did not report student membership.
+1
+FY 23 U.S. Department of Education funds are available for spending by school districts beginning with the 2023-24 school year. Title I grants for the
+disadvantaged include allocations for Grants to Local Education Agencies (Basic, Concentration, Targeted, and Education Finance Incentive Grants);
+Migrant Education Grants; and Neglected and Delinquent Children Grants.
+2
+The student membership variable is derived from the State Nonfiscal Public Elementary/Secondary Education Survey. In FY 24, Arizona, New York, and
+Oregon indicated that the state fiscal data reported in the National Public Education Financial Survey (NPEFS) did not include finance data for
+prekindergarten programs. In these states, the NPEFS total student membership variable excludes prekindergarten membership. Illinois and New
+Hampshire indicated that the state fiscal data reported in NPEFS did not include independent charter school districts, and students in those independent
+charter school districts are excluded from the NPEFS total student membership. District of Columbia, Idaho, Michigan, New Hampshire, Pennsylvania, and
+South Carolina indicated that one or more LEAs did not report fiscal data. Membership for these LEAs are excluded from the NPEFS total student
+membership. California did not report prekindergarten membership in the State Nonfiscal Public Elementary/Secondary Education Survey. The NPEFS total
+student membership variable excludes all prekindergarten membership for California in FY 24.
+3
+Current expenditures include instruction, instruction-related, support services, and other elementary/secondary current expenditures, but exclude
+expenditures on capital outlay, other programs, and interest on long-term debt.
+4
+Current expenditures per pupil are calculated by dividing current expenditures by student membership.
+5
+Title I expenditures per pupil are calculated as current and carry-over expenditures divided by total membership, which includes both Title I eligible
+students and noneligible students. Title I expenditures per pupil are included in current expenditures per pupil.
+6
+Total current expenditures include expenditures from funds received from Title I programs, including expenditures from carryover funds in prior year.
+7
+Title I expenditures include expenditures against Title I funds, all parts, that were appropriated for the school year in operation during FY 22.
+8
+Title I carryover expenditures include expenditures against Title I funds made against funds appropriated for the prior fiscal year which remained available
+for obligation in the reporting period.
+9
+United States totals include the 50 states and the District of Columbia.
+10
+California did not report prekindergarten membership in the State Nonfiscal Public Elementary/Secondary Education Survey. California reported
+prekindergarten expenditures separately, and these expenditures were excluded from the amounts reported in this table. This table does include
+expenditures for special education preschool programs along with K–12 expenditures in California.
+11
+Value affected by redistribution of reported values to correct for missing data items and/or to distribute state direct support expenditures.
+SOURCE: U.S. Department of Education, National Center for Education Statistics, Common Core of Data (CCD), “National Public Education Financial
+Survey (NPEFS),” FY 24, Provisional Version 1a; “State Nonfiscal Public Elementary/Secondary Education Survey,” school year 2023–24, Provisional
+Version 1a; and U.S. Department of Education, Budget Service. Retrieved December 21, 2025, from
+https://www.ed.gov/sites/ed/files/about/overview/budget/history/sthistbypr23.xlsx.
+
+19
+
+National Center for Education Statistics
+Table 9.
+
+Revenues and select expenditures for public elementary and secondary education in the United States, by source of
+revenues and type, function, and subfunction of expenditures: FY 2023 and FY 2024
+[in thousands of dollars]2
+
+Revenue or expenditure
+(United States total1)
+Total revenues
+
+FY 23
+(in FY 23
+dollars)
+
+FY 23
+(inflation-adjusted3
+to FY 24 dollars)
+
+Percentage
+change
+FY 23 inflationadjusted3 and
+FY 24
+
+FY 24
+(in FY 24
+dollars)
+
+$982,704,120 4, 5
+
+$1,015,118,256 4, 5
+
+$1,038,226,203 4, 5
+
+2.3
+
+Local revenues
+
+412,203,966
+
+425,800,363
+
+441,329,942
+
+4
+
+3.6
+
+State revenues
+
+443,675,209
+
+458,309,673
+
+475,652,201
+
+3.8
+
+Federal revenues
+
+126,824,945 5
+
+131,008,220 5
+
+121,244,060 5
+
+-7.5
+
+Total expenditures6
+
+945,312,729 4
+
+976,493,523 4
+
+1,014,384,966 4
+
+3.9
+
+818,125,915
+
+845,111,498
+
+869,620,176
+
+4
+
+2.9
+
+Current expenditures
+
+7
+
+4
+
+4
+
+4
+
+4
+
+Expenditures for instruction
+
+481,226,396 4
+
+497,099,472 4
+
+509,079,248 4
+
+2.4
+
+Total support services expenditures
+
+305,572,588 4
+
+315,651,788 4
+
+326,418,058 4
+
+3.4
+
+55,002,749 4
+
+56,816,994 4
+
+59,892,790 4
+
+5.4
+
+16,560 4
+
+17,107 4
+
+17,644 4
+
+3.1
+
+Expenditures for construction
+
+68,354,336
+
+70,608,979
+
+81,575,866
+
+4
+
+15.5
+
+Expenditures for land and existing structures
+
+7,349,196 4
+
+7,591,607 4
+
+7,840,570 4
+
+3.3
+
+Expenditures for equipment
+
+18,085,293 4
+
+18,681,830 4
+
+19,599,172 4
+
+4.9
+
+Student support services expenditures
+Current expenditures per pupil8
+
+4
+
+4
+
+Expenditures for interest on debt
+22,345,392 4
+23,082,447 4
+24,198,989 4
+4.8
+1
+United States totals include the 50 states and the District of Columbia.
+2
+Except current expenditures per pupil, which are presented in dollars.
+3
+Data have been adjusted to FY 24 dollars to account for inflation using the Consumer Price Index (CPI), which is published by the U.S. Labor
+Department, Bureau of Labor Statistics. This price index measures the average change in inflation of a fixed market basket of goods and services
+purchased by consumers. For comparability with the time period covered by fiscal education data, NCES adjusts the CPI from a calendar year to a school
+fiscal year basis (July through June). The FY 23 amount adjusted to FY 24 dollars is equal to the FY 23 amount multiplied by the 2023–24 CPI (309.570)
+and then divided by the 2022–23 CPI (299.685). From FY 23 to FY 24, the CPI increased by 3.3 percent.
+4
+California did not report prekindergarten membership in the State Nonfiscal Public Elementary/Secondary Education Survey. California reported
+prekindergarten expenditures and certain local revenues separately, and these expenditures and local revenues were excluded from the amounts
+reported in this table. This table does include expenditures and local revenues for special education preschool programs along with K–12 expenditures in
+California.
+5
+Revenues include funds authorized by the Coronavirus Aid, Relief, and Economic Security (CARES) Act of 2020, the Coronavirus Response and Relief
+Supplemental Appropriations (CRRSA) Act of 2021, and the American Rescue Plan (ARP) Act of 2021. The decline in revenue from these acts may be
+contributing to the national decline in federal revenues.
+6
+The subcategories of total expenditures do not include expenditures for other programs (e.g., community services, adult education, community colleges,
+private schools, interest on debt, and other programs that are not part of public elementary and secondary education).
+7
+The subcategories of current expenditures do not include food services and enterprise operations.
+8
+Current expenditures per pupil are calculated by dividing current expenditures by student membership.
+SOURCE: U.S. Department of Education, National Center for Education Statistics, Common Core of Data (CCD), “National Public Education Financial
+Survey (NPEFS),” FY 23, Final Version 2a; FY 22, Final Version 2a; and FY 24, Provisional Version 1a; “State Nonfiscal Public Elementary/Secondary
+Education Survey,” school years 2022–23 through 2023–24, Provisional Version 1a; and U.S. Department of Labor, Bureau of Labor Statistics, Consumer
+Price Index for All Urban Consumers (CUUR0000SA0). Retrieved December 21, 2025, from
+https://data.bls.gov/dataViewer/view/timeseries/CUUR0000SA0.
+
+20
+
+National Center for Education Statistics
+Table 10. Revenues from COVID-19 Federal Assistance Funds for public elementary and secondary education, by source and
+state or jurisdiction: FY 2024
+Revenues from COVID-19 Federal Assistance Funds1
+[in thousands of dollars]
+
+State or jurisdiction
+
+Elementary and
+Secondary School
+Emergency Relief
+(ESSER I) Fund2
+
+United States9
+
+Elementary and
+Elementary and
+Governor’s
+Secondary School Secondary School
+Emergency
+Emergency Relief
+Emergency Relief Education Relief
+(ESSER II) Fund3 (ARP ESSER) Fund4 (GEER I) Fund5
+
+Governor’s
+Coronavirus
+Emergency Coronavirus State and Local
+Education Relief Relief Fund Fiscal Recovery
+(GEER II) Fund6
+(CRF)7 Funds (SLFRF)8
+
+$1,843,069
+
+$3,699,092
+
+$35,734,819
+
+$44,597
+
+$90,391
+
+$90,509
+
+$464,822
+
+0
+0
+0
+0
+—
+
+665
+3,393
+29,123
+17,277
+241,791
+
+960,716
+104,269
+860,476
+271,209
+5,907,804
+
+0
+0
+4,473
+0
+9
+
+0
+74
+†
+†
+8,776
+
+0
+0
+0
+0
+0
+
+†
+7
+44,738
+0
+—
+
+Colorado
+Connecticut
+Delaware
+District of Columbia
+Florida
+
+0
+1,914
+25,645
+0
+273
+
+12,068
+90,717
+0
+1,659
+252,684
+
+422,962
+399,368
+120,834
+174,787
+2,323,265
+
+1,181
+200
+0
+14,795
+†
+
+4,599
+1,392
+0
+0
+†
+
+77
+†
+0
+†
+†
+
+7,930
+152,309
+0
+1,178
+†
+
+Georgia
+Hawaii
+Idaho
+Illinois
+Indiana
+
+156
+—
+368
+0
+2,445
+
+90,087
+1,809
+9,038
+186,268
+149,576
+
+1,313,096
+171,750
+132,661
+1,811,654
+612,747
+
+0
+0
+†
+0
+256
+
+396
+0
+†
+10,634
+563
+
+0
+0
+†
+†
+57
+
+284
+13,178
+†
+3,054
+0
+
+Iowa
+Kansas
+Kentucky
+Louisiana
+Maine
+
+285
+60
+1
+462
+23
+
+560
+21,952
+62,836
+150,025
+25,787
+
+160,750
+316,754
+604,421
+944,009
+115,316
+
+0
+†
+0
+0
+951
+
+2,674
+†
+2,952
+†
+0
+
+27
+†
+1,101
+†
+0
+
+2,498
+†
+43
+†
+22,119
+
+Maryland
+Massachusetts
+Michigan
+Minnesota
+Mississippi
+
+0
+0
+2,107
+0
+1,925
+
+122,537
+128,454
+41,713
+13,088
+140,469
+
+0
+789,876
+1,094,519
+439,710
+553,291
+
+0
+0
+326
+0
+0
+
+1,705
+2,665
+164
+9,655
+†
+
+0
+0
+1,213
+3,740
+0
+
+51,941
+0
+1,528
+32,442
+†
+
+Missouri
+Montana
+Nebraska
+Nevada
+New Hampshire
+
+0
+0
+1,546
+0
+0
+
+33,923
+23,181
+46,086
+—
+13,821
+
+622,912
+113,279
+159,858
+—
+135,731
+
+0
+0
+†
+0
+0
+
+5,274
+0
+†
+0
+0
+
+0
+0
+†
+0
+0
+
+0
+113
+†
+—
+3,644
+
+New Jersey
+New Mexico
+New York
+North Carolina
+North Dakota
+
+3,155
+0
+—
+0
+—
+
+55,977
+98,139
+—
+142,445
+—
+
+1,079,903
+467,351
+—
+1,407,814
+—
+
+0
+0
+—
+986
+—
+
+0
+†
+—
+†
+—
+
+1,700
+0
+—
+0
+—
+
+47,473
+0
+—
+185
+—
+
+Ohio
+Oklahoma
+Oregon
+Pennsylvania
+Rhode Island
+
+1,779,452
+395
+0
+17,641
+0
+
+†
+6,287
+44,430
+114,755
+6,247
+
+†
+343,150
+456,641
+1,797,733
+191,084
+
+7,400
+4
+0
+13,402
+0
+
+†
+3
+6,756
+26,149
+0
+
+251
+0
+†
+0
+1
+
+†
+†
+†
+0
+0
+
+0
+0
+2,335
+47
+143
+
+122,490
+13,956
+59,496
+661,026
+2,914
+
+775,909
+151,322
+986,414
+3,969,415
+188,752
+
+0
+0
+†
+0
+13
+
+†
+†
+†
+2,305
+236
+
+0
+0
+71,007
+0
+193
+
+†
+†
+†
+†
+†
+
+Alabama
+Alaska
+Arizona
+Arkansas
+California
+
+South Carolina
+South Dakota
+Tennessee
+Texas
+Utah
+See notes at end of table.
+
+21
+
+National Center for Education Statistics
+Table 10. Revenues from COVID-19 Federal Assistance Funds for public elementary and secondary education, by source and
+state or jurisdiction: FY 2024—Continued
+Revenues from COVID-19 Federal Assistance Funds1
+[in thousands of dollars]
+
+State or jurisdiction
+Vermont
+Virginia
+Washington
+West Virginia
+Wisconsin
+Wyoming
+
+Elementary and
+Secondary School
+Emergency Relief
+(ESSER I) Fund2
+0
+0
+886
+94
+0
+1,712
+
+Elementary and
+Elementary and
+Governor’s
+Secondary School Secondary School
+Emergency
+Emergency Relief
+Emergency Relief Education Relief
+(ESSER II) Fund3 (ARP ESSER) Fund4 (GEER I) Fund5
+7,889
+201,700
+1,529
+57,021
+179,246
+12,957
+
+111,629
+702,149
+449,651
+324,646
+572,402
+120,828
+
+327
+253
+†
+0
+0
+22
+
+Governor’s
+Coronavirus
+Emergency Coronavirus State and Local
+Education Relief Relief Fund Fiscal Recovery
+(GEER II) Fund6
+(CRF)7 Funds (SLFRF)8
+474
+0
+†
+2,119
+†
+826
+
+65
+†
+10,585
+0
+†
+492
+
+684
+78,399
+1,075
+†
+†
+0
+
+Other jurisdictions
+American Samoa
+67,728 10
+†
+†
+0 11
+†
+†
+†
+10
+Guam
+54,236
+†
+†
+0 11
+†
+†
+†
+Commonwealth of
+the Northern
+Mariana Islands
+66,698 10
+†
+†
+0 11
+†
+†
+†
+Puerto Rico
+659,311
+†
+1,073,956
+†
+†
+†
+†
+U.S. Virgin Islands
+0 10
+†
+28,047
+0 11
+†
+†
+†
+— Not available.
+† Not applicable. State education agencies were instructed to report data as not applicable when the funds were not awarded to local education agencies
+(LEAs) for use during that school year or LEAs were otherwise not able to receive these funds.
+1
+Revenues include funds authorized by the Coronavirus Aid, Relief, and Economic Security (CARES) Act of 2020, the Coronavirus Response and Relief
+Supplemental Appropriations (CRRSA) Act of 2021, and the American Rescue Plan (ARP) Act of 2021. Local education agencies (LEAs) do not begin
+receiving federal funds that flow through the state until after allocations are made by the federal government, assurances and certifications are signed and
+awards are made by the state, and reimbursement for expenditures is requested by the LEA. Because of this process, there is a lag between the time when
+the funds are appropriated and when LEAs record the amounts as revenues.
+2
+Federal revenues received from the U.S. Department of Education-administered Elementary and Secondary School Emergency Relief (ESSER I) Fund
+authorized by the CARES Act. These amounts do not include ESSER Fund revenues authorized under the CRRSA Act or the ARP.
+3
+Federal revenues received from the U.S. Department of Education-administered Elementary and Secondary School Emergency Relief (ESSER II) Fund
+authorized by the CRRSA Act. These amounts do not include ESSER Fund revenues authorized under the CARES Act or the ARP.
+4
+Federal revenues received from the U.S. Department of Education-administered Elementary and Secondary School Emergency Relief (ARP ESSER) Fund
+authorized by the ARP. These amounts do not include ESSER Fund revenues authorized under the CARES Act or the CRRSA Act.
+5
+Federal revenues received from the U.S. Department of Education-administered Governor’s Emergency Education Relief (GEER I) Fund authorized by the
+CARES Act. These amounts do not include GEER Fund revenues authorized under the CRRSA Act.
+6
+Federal revenues received from the U.S. Department of Education-administered Governor’s Emergency Education Relief (GEER II) Fund authorized by
+the CRRSA Act. These amounts do not include GEER Fund revenues authorized under the CARES Act.
+7
+Federal revenues received from the U.S. Department of Treasury-administered Coronavirus Relief Fund (CRF) authorized by the CARES Act and
+extended under the CRRSA Act.
+8
+Federal revenues received from the U.S. Department of Treasury-administered Coronavirus State and Local Fiscal Recovery Funds (SLFRF) authorized
+by the ARP Act.
+9
+United States totals include the 50 states and the District of Columbia.
+10
+Amounts reported were awarded under the Education Stabilization Fund and American Rescue Plan to the Outlying Areas to the State Educational
+Agency. These amounts include funds authorized under the CARES Act, CRRSA Act, and ARP.
+11
+Amounts reported were awarded under the Education Stabilization Fund and American Rescue Plan to the Outlying Areas to the Governor’s office. These
+amounts include funds authorized under the CARES Act, CRRSA Act, and ARP.
+NOTE: The U.S. Department of Education publishes data on Education Stabilization Fund (ESF) grant funds that have been awarded to and expended by
+states or outlying areas and local education agencies. The data are available at https://covid-relief-data.ed.gov/. The data contained on the ESF
+Transparency Portal are reported by states on the Annual Performance Report (APR) for ESSER and GEER grants. The ESF Transparency Portal does not
+include revenues, as is displayed in this table. The data available in the ESF Transparency Portal may differ from data in this table due to these differences
+in data item definitions, data sources, and reporting requirements.
+SOURCE: U.S. Department of Education, National Center for Education Statistics, Common Core of Data (CCD), “National Public Education Financial
+Survey (NPEFS),” FY 24, Provisional Version 1a.
+
+22
+
+National Center for Education Statistics
+Table 11. Expenditures paid from COVID-19 Federal Assistance Funds for public elementary and secondary education, by type
+and state or jurisdiction: FY 2024
+Expenditures paid from COVID-19 Federal Assistance Funds1
+[in thousands of dollars]
+Technologyrelated supplies
+and purchased
+Capital outlay
+services
+4
+expenditures
+expenditures
+
+Technologyrelated
+equipment
+expenditures
+
+Support
+services,
+operation and
+maintenance
+expenditures5
+
+Food services
+operations
+expenditures
+
+State or jurisdiction
+
+Current
+expenditures2
+
+Support
+Instructional
+services
+expenditures expenditures3
+
+United States6
+
+$31,978,369
+
+$16,339,286
+
+$12,144,133
+
+$7,370,170
+
+‡
+
+‡
+
+$2,397,528
+
+$167,620
+
+California
+
+644,659
+94,735
+608,761
+223,335
+4,977,356
+
+351,105
+71,519
+355,918
+69,382
+2,749,788
+
+293,146
+22,021
+246,513
+98,280
+2,210,242
+
+197,059
+12,892
+201,189
+116,944
+1,173,460
+
+119,629
+—
+16,547
+30,355
+—
+
+906
+—
+44,562
+6,999
+—
+
+40,545
+3,027
+41,661
+21,631
+341,808
+
+408
+1,196
+6,091
+4,598
+16,307
+
+Colorado
+Connecticut
+Delaware
+District of Columbia
+Florida
+
+373,845
+470,888
+113,185
+188,615
+2,403,063
+
+170,665
+†
+47,300
+43,120
+1,509,912
+
+196,451
+†
+65,521
+140,337
+887,275
+
+64,542
+63,386
+105,128
+2,083
+198,126
+
+30,823
+0
+17,396
+19,505
+243,636
+
+1,383
+†
+5,282
+242
+91,441
+
+8,286
+†
+35,927
+1,968
+214,185
+
+6,636
+34,263
+364
+38
+5,876
+
+Georgia
+Hawaii
+Idaho
+Illinois
+Indiana
+
+1,162,247
+188,054
+101,926
+1,591,364
+511,423
+
+628,479
+165,489
+46,987
+853,262
+304,406
+
+524,145
+22,561
+51,770
+722,758
+206,530
+
+207,045
+8,892
+37,256
+746,201
+178,641
+
+154,233
+6,762
+2,999
+37,773
+52,375
+
+15,279
+2,516
+1,994
+43,125
+3,670
+
+91,459
+10,050
+32,089
+113,766
+28,836
+
+9,608
+0
+114
+15,344
+487
+
+Iowa
+Kansas
+Kentucky
+Louisiana
+Maine
+
+117,489
+274,587
+430,569
+629,093
+152,271
+
+80,670
+168,762
+252,931
+397,712
+60,187
+
+36,043
+61,224
+148,314
+228,593
+80,677
+
+50,835
+123,663
+62,531
+235,225
+16,687
+
+6,266
+14,559
+46,836
+90,454
+5,639
+
+5,713
+6,276
+17,283
+4,737
+2,589
+
+6,835
+10,376
+24,241
+32,642
+50,777
+
+767
+1,158
+292
+2,576
+904
+
+Maryland
+Massachusetts
+Michigan
+Minnesota
+Mississippi
+
+687,017
+288,693
+961,956
+443,400
+303,269
+
+451,118
+49,201
+630,509
+257,247
+182,385
+
+235,900
+170,386
+317,372
+184,734
+120,316
+
+38,455
+2,632
+184,224
+44,994
+335,228
+
+†
+0
+—
+13,365
+1,716
+
+†
+464
+—
+2,443
+2,049
+
+97,041
+133,395
+73,504
+11,343
+17,924
+
+0
+1,839
+145
+1,419
+568
+
+Missouri
+Montana
+Nebraska
+Nevada7
+New Hampshire
+
+946,816
+71,100
+208,815
+—
+102,690
+
+278,776
+49,385
+†
+—
+44,231
+
+194,630
+21,582
+—
+—
+58,245
+
+35,664
+53,886
+51,200
+—
+49,183
+
+1,460
+0
+13,162
+—
+2,015
+
+10,729
+0
+422
+—
+4,444
+
+75,213
+5,450
+—
+—
+32,609
+
+2,137
+133
+2
+—
+214
+
+New Jersey
+New Mexico
+New York8
+North Carolina
+North Dakota9
+
+1,173,326
+350,972
+—
+1,175,052
+—
+
+367,221
+191,139
+—
+703,204
+—
+
+479,606
+155,789
+—
+466,422
+—
+
+326,500
+96,619
+—
+286,866
+—
+
+†
+35,653
+—
+135,468
+—
+
+—
+0
+—
+2,712
+—
+
+—
+79,737
+—
+129,016
+—
+
+†
+1,429
+—
+5,399
+—
+
+Ohio
+Oklahoma
+Oregon
+Pennsylvania10
+Rhode Island
+
+1,211,165
+336,413
+361,814
+—
+162,793
+
+675,348
+143,557
+162,906
+—
+63,686
+
+534,248
+191,259
+189,460
+—
+98,585
+
+412,855
+91,260
+124,080
+—
+32,077
+
+69,610
+55,217
+8,888
+—
+9,859
+
+15,704
+1,657
+696
+—
+8,268
+
+93,711
+83,924
+48,173
+—
+6,029
+
+1,570
+1,545
+922
+—
+106
+
+South Carolina
+1,449,372
+South Dakota
+49,723
+Tennessee
+932,284
+Texas
+3,095,185
+Utah
+121,204
+See notes at end of table.
+
+341,047
+33,328
+375,480
+1,939,019
+82,779
+
+382,600
+16,176
+198,108
+1,132,691
+38,340
+
+216,380
+79,585
+293,103
+244,493
+49,273
+
+—
+—
+168,788
+†
+17,117
+
+—
+—
+29,418
+†
+2,316
+
+30
+3,384
+16,813
+254,130
+3,778
+
+—
+219
+1,486
+23,475
+85
+
+Alabama
+Alaska
+Arizona
+Arkansas
+
+23
+
+National Center for Education Statistics
+Table 11. Expenditures paid from COVID-19 Federal Assistance Funds for public elementary and secondary education, by type
+and state or jurisdiction: FY 2024—Continued
+Expenditures paid from COVID-19 Federal Assistance Funds1
+[in thousands of dollars]
+
+State or jurisdiction
+Vermont
+Virginia
+Washington
+West Virginia
+Wisconsin
+Wyoming
+
+Current
+expenditures2
+90,731
+727,917
+373,865
+215,713
+751,648
+127,968
+
+Support
+Instructional
+services
+expenditures expenditures3
+38,389
+307,860
+171,572
+152,845
+239,004
+80,458
+
+Technologyrelated supplies
+and purchased
+Capital outlay
+services
+expenditures4
+expenditures
+
+51,486
+147,408
+199,338
+61,792
+208,854
+46,406
+
+31,505
+257,815
+26,524
+112,634
+76,001
+15,349
+
+3,063
+59,551
+13,194
+23,382
+18,201
+13,221
+
+Technologyrelated
+equipment
+expenditures
+
+Support
+services,
+operation and
+maintenance
+expenditures5
+
+Food services
+operations
+expenditures
+
+1,053
+10,783
+479
+4,752
+4,961
+827
+
+9,238
+30,471
+23,621
+15,976
+38,112
+4,798
+
+850
+3,702
+2,380
+1,077
+9,893
+0
+
+Other jurisdictions
+American Samoa
+38,094
+12,014
+16,765
+25,026
+132
+2,342
+10,475
+9
+Guam
+†
+†
+†
+†
+†
+†
+†
+†
+Commonwealth of
+the Northern
+Mariana Islands
+61,455
+26,111
+35,344
+7,962
+46
+†
+†
+†
+Puerto Rico
+1,610,982
+443,107
+711,324
+117,170
+13,374
+30,948
+236,855
+58,204
+U.S. Virgin Islands
+40,825
+10,653
+23,259
+†
+6,913
+†
+†
+†
+— Not available.
+† Not applicable. State education agencies were instructed to report data as not applicable when the funds were not awarded to local education agencies
+(LEAs) for use during that school year or LEAs were otherwise not able to receive these funds.
+‡ Reporting standards not met. Data were missing for more than 15 percent of state education agencies in the 50 states and the District of Columbia at
+the national level.
+1
+Includes expenditures paid from funds authorized by the Coronavirus Aid, Relief, and Economic Security (CARES) Act of 2020, the Coronavirus
+Response and Relief Supplemental Appropriations (CRRSA) Act of 2021, and the American Rescue Plan (ARP) of 2021.
+2
+Current expenditures include instruction, instruction-related, support services, and other elementary/secondary current expenditures, but exclude
+expenditures on capital outlay, other programs, and interest on long-term debt.
+3
+Support services is an expenditure function divided into seven subfunctions: student support services, instructional staff support, general administration,
+school administration, operations and maintenance, student transportation, and other support services.
+4
+Capital outlay includes expenditures on property and construction of facilities.
+5
+Expenditures reported in this column are also included in the support services expenditures.
+6
+United States totals include the 50 states and the District of Columbia.
+7
+Nevada was not able to provide this information by the time of this report. The state will revise their FY 24 submission and these data will be published in
+the NPEFS FY 24 final version 2a file.
+8
+New York collects school district data using accounting codes established by the New York State Office of the State Comptroller (OSC). OSC has not
+established a framework for collecting expenditure data by federal funding source. New York has reported that it is not feasible to break expenditures out
+by federal funding source.
+9
+North Dakota did not have sufficient resources available to collect data on expenditures paid from COVID-19 Federal Assistance Funds by function and
+object. The state will impute current expenditures paid from COVID-19 Federal Assistance Funds based on the national percentage of current
+expenditures. This data will be reported in the FY 24 NPEFS Final Version 2a data file.
+10
+Pennsylvania’s Annual Financial Report (AFR) data collection system does not allow for the identification of expenditure funding sources. The data
+reported in this table is an extract from LEA budgeted figures obtained from subrecipient grant reports for awards received through the COVID-19 Public
+Health Workforce Supplemental Funding Grant (CFDA 93.354).
+NOTE: The U.S. Department of Education publishes data on Education Stabilization Fund (ESF) grant funds that have been awarded to and expended by
+states or outlying areas and local education agencies. The data are available at https://covid-relief-data.ed.gov/. The data contained on the ESF
+Transparency Portal are reported by states on the Annual Performance Report (APR) for ESSER and GEER grants. The ESF Transparency Portal reports
+all expenditures for grants from the ESF. On the National Public Education Financial Survey (NPEFS), SEAs report current expenditures and capital
+outlay, which are subsets of all expenditures. NPEFS expenditure variables include expenditures from all grants authorized by the CARES Act, CRRSA,
+and ARP. The funding sources that are included are specific to each state and are noted in the FY 24 NPEFS documentation available at
+https://nces.ed.gov/ccd/files.asp. The data available in the ESF Transparency Portal may differ from data in this table due to differences in data item
+definitions, data sources, and reporting requirements.
+SOURCE: U.S. Department of Education, National Center for Education Statistics, Common Core of Data (CCD), “National Public Education Financial
+Survey (NPEFS),” FY 24, Provisional Version 1a.
+
+24
+
+Figure 1.
+
+Current expenditures per pupil for public elementary and secondary education, by state: Fiscal year 2024
+
+NOTE: Current expenditures include instruction, instruction-related, support services, and other elementary/secondary current expenditures, but exclude expenditures on capital outlay, other programs, and interest
+on long-term debt. Current expenditures per pupil are calculated by dividing current expenditures by student membership. The student membership variable is derived from the State Nonfiscal Public
+Elementary/Secondary Education Survey. In FY 24, Arizona, New York, and Oregon indicated that the state fiscal data reported in the National Public Education Financial Survey (NPEFS) did not include finance
+data for prekindergarten programs. In these states, the NPEFS total student membership variable excludes prekindergarten membership. Illinois and New Hampshire indicated that the state fiscal data reported in
+NPEFS did not include independent charter school districts, and students in those independent charter school districts are excluded from the NPEFS total student membership. District of Columbia, Idaho, Michigan,
+New Hampshire, Pennsylvania, and South Carolina indicated that one or more LEAs did not report fiscal data. Membership for these LEAs are excluded from the NPEFS total student membership. California did not
+report prekindergarten membership in the State Nonfiscal Public Elementary/Secondary Education Survey. The NPEFS total student membership variable excludes all prekindergarten membership for California in
+FY 24. California reported prekindergarten expenditures separately, and these expenditures were excluded from the amounts reported in this table. This table does include expenditures for special education
+preschool programs along with K–12 expenditures in California. States are grouped by pupil-weighted quarter. Quartiles are calculated from current expenditures per pupil weighted by enrollment, meaning that
+each quarter contains approximately the same number of students. This figure does not account for geographic cost differences.
+SOURCE: U.S. Department of Education, National Center for Education Statistics, Common Core of Data (CCD), “National Public Education Financial Survey (NPEFS),” FY 24, Provisional Version 1a and “State
+Nonfiscal Survey of Public Elementary/Secondary Education,” school year 2023–24, Provisional Version 1a.
+
+25
+
+References and Related Data Files
+References
+Allison, G.S. (2015). Financial Accounting for Local and State School Systems: 2014 Edition (NCES
+2015-347). U.S. Department of Education, National Center for Education Statistics. Washington, DC:
+U.S. Government Printing Office. Retrieved November 24, 2023, from
+https://nces.ed.gov/pubs2015/2015347.pdf.
+U.S. Department of Education, Budget Service. Retrieved December 21, 2025, from
+https://www.ed.gov/sites/ed/files/about/overview/budget/history/sthistbypr23.xlsx.
+U.S. Department of Labor, Bureau of Labor Statistics, Consumer Price Index for All Urban Consumers
+(CUUR0000SA0). Retrieved December 21, 2025, from
+https://data.bls.gov/dataViewer/view/timeseries/CUUR0000SA0.
+U.S. Department of Education, National Center for Education Statistics. (2014). NCES Statistical
+Standards (NCES 2014-097). Washington, DC: U.S. Government Printing Office. Retrieved May 22,
+2014, from http://nces.ed.gov/statprog/2012/.
+
+Related Data Files
+Data files for all surveys used in this report may be found on the data page of the CCD website at
+https://nces.ed.gov/ccd/files.asp.
+Electronic versions of fiscal data tables may be found on the data tables page of the CCD website at
+https://nces.ed.gov/ccd/data_tables.asp#Fiscal:1,Page:1.
+
+26
+
+Appendix A: Methodology and Technical Notes
+Common Core of Data survey system. The Common Core of Data (CCD) is one of NCES’s primary
+survey programs on public elementary and secondary education in the United States. The CCD is an
+annual comprehensive national statistical collection that includes all public elementary and secondary
+schools and local education agencies (also referred to as school districts). The CCD contains both
+nonfiscal and fiscal components. The State Nonfiscal Survey of Public Elementary/Secondary Education,
+the Local Education Agency Universe Survey, and the Public Elementary/Secondary School Universe
+Survey are the nonfiscal components, while the National Public Education Financial Survey (NPEFS), the
+School District Finance Survey (F-33), and the School-Level Finance Survey (SLFS) are the fiscal
+components.
+State education agencies (SEAs) report data for these CCD surveys annually to NCES. The U.S. Census
+Bureau conducts the data collection for the CCD fiscal surveys on behalf of NCES. NCES collects data
+for the CCD nonfiscal surveys through the EDFacts submission system. The membership data used in this
+report come from the State Nonfiscal Survey of Public Elementary/Secondary Education. SEAs
+participate in CCD voluntarily, following standard definitions for the data items they report.
+NPEFS data collection. Each year SEAs enter the NPEFS data online through a web application during
+the NPEFS collection period. SEAs enter new data for the current fiscal year and have the opportunity to
+make revisions to the prior fiscal year data. 1 The NPEFS data are certified by an authorizing official from
+each SEA after submission of data via the NPEFS web form. NPEFS survey analysts then process, edit,
+and verify the data before publication. The fiscal year (FY) 2024 NPEFS collection opened on January 31,
+2025. SEAs were urged to submit accurate and complete FY 24 data by March 28, 2025. The deadline for
+the final submission of FY 24 data, including any revisions to previously submitted data, was August 15,
+2025. All states, the District of Columbia, and the five U.S. Outlying Areas reported data in the FY 24
+NPEFS collection. For item non-response rates, please see Documentation for the NCES Common Core of
+Data National Public Education Financial Survey (NPEFS) School Year 2023–24 (Fiscal Year 2024)
+(NCES 2026-008). 2
+Editing data to ensure data quality. NCES Statistical Standards require that all NCES data be edited to
+ensure data quality. Data editing is an iterative and interactive process that includes procedures for
+detecting and correcting errors in the data (U.S. Department of Education 2014). When SEA coordinators
+enter data into the NPEFS collection system, the system applies a set of automated procedures (sometimes
+referred to as business rules) to detect potential errors or inconsistencies in the reported data. CCD survey
+analysts review the data submitted from state coordinators and work with state fiscal coordinators to
+correct or confirm any numbers that appear out of range when compared with other states’ data or with
+the state’s reports in previous years. If an SEA does not provide a correction or reasonable explanation for
+anomalous data, NCES will edit the data based on a set of defined business rules.
+Imputation for missing data. Imputation is a procedure that uses available information and some
+plausible assumptions to derive substitute values for missing values in a data file (U.S. Department of
+Education 2014). Imputations modify values for cases or records where data are missing (i.e., not reported
+or suppressed because they did not meet NCES data quality standards). In the case of missing data, an
+imputation assigns a value to the missing item using a modified ratio methodology. First, the value of the
+variable with a missing value is subtracted from the total for each responding state. Then, the procedure
+Prior year revisions are released with the version 2a data file and may be found at https://ies.ed.gov/use-work/resourcelibrary/data.
+2
+Documentation for CCD Fiscal surveys is released following the publication of this report. Data files and documentation may
+be found at https://ies.ed.gov/use-work/resource-library/data.
+A-1
+1
+
+computes the ratio of the value to the reduced total for each responding state, the average of these ratios
+across all responding states, and the product of the average ratio and the total for the state missing data.
+All imputed values in the tables in this report are noted. Imputed values are not used in the imputation of
+other values. In some instances, the missing data is included in a subtotal reported elsewhere on the
+survey. For these cases, reported values are redistributed by ratio of each subcategory to the grant total.
+Raking is used to reduce rounding error. Totals and subtotals in tables are noted if the value in the table
+differs from the value reported by the state in the survey. For further detail on imputations, please see
+Documentation for the NCES Common Core of Data National Public Education Financial Survey
+(NPEFS) School Year 2023–24 (Fiscal Year 2024) (NCES 2026-008). 3
+Student membership. Each school year, SEAs report student membership counts by grade on the State
+Nonfiscal Public Elementary/Secondary Education Survey. The FY 24 NPEFS data file includes total
+student membership reported on the school year 2023–24 State Nonfiscal Public Elementary/Secondary
+Education Survey that includes grades prekindergarten through grade 12 (plus ungraded). If the reported
+fiscal data exclude prekindergarten programs, total membership on the NPEFS data file also excludes
+prekindergarten membership. As part of the FY 24 NPEFS collection process, NCES asked SEAs to
+review student membership data from the State Nonfiscal Public Elementary/Secondary Education Survey
+and verify that the membership data are consistent with the programs covered in the revenues and
+expenditures data reported in NPEFS.
+Arizona, New York, and Oregon indicated that the state fiscal data reported in NPEFS excluded
+prekindergarten programs. In these states, the NPEFS total student membership variable excludes
+prekindergarten membership. California did not report prekindergarten membership in the State Nonfiscal
+Public Elementary/Secondary Education Survey. The NPEFS total student membership variable excludes all
+prekindergarten membership counts reported in the State Nonfiscal Public Elementary/Secondary Education
+Survey for California in FY 22, FY 23, and FY 24. For these years, California reported expenditures for the
+California State Preschool Program separately, and these expenditures were excluded from the amounts in
+this report. Expenditures for special education preschool programs are included along with K–12
+expenditures. In FY 24, California also reported certain local revenues for prekindergarten programs
+separately, and these local revenues were excluded from the amounts in this report.
+Illinois and New Hampshire indicated that the state fiscal data reported in NPEFS did not include
+independent charter school districts, and students in those independent charter school districts are excluded
+from the NPEFS total student membership variable. District of Columbia, Idaho, Michigan, New
+Hampshire, Pennsylvania, and South Carolina indicated that one or more LEAs did not report fiscal data.
+Membership for these LEAs are excluded from the NPEFS total student membership. An explanation of the
+exclusions for each state are included in the State Notes of the FY 24 NPEFS documentation that will
+available at https://ies.ed.gov/use-work/resource-library/data following publication of this report.
+Totals. National totals reported in the tables are limited to the 50 states and the District of Columbia and
+do not include data from the five other jurisdictions of American Samoa, Guam, the Commonwealth of
+the Northern Mariana Islands, Puerto Rico, or the U.S. Virgin Islands.
+Current expenditures. Researchers generally use current expenditures instead of total expenditures when
+comparing education spending between states or across time because current expenditures exclude
+expenditures for capital outlay, which tend to have dramatic increases and decreases from year to year.
+Also, the current expenditures commonly reported are for public elementary and secondary education only.
+Many school districts also support community services, adult education, private education, and other
+Documentation for CCD Fiscal surveys is released following the publication of this report. Data files and documentation may
+be found at https://ies.ed.gov/use-work/resource-library/data.
+A-2
+
+3
+
+programs, which are included in total expenditures. These programs and the extent to which they are funded
+by school districts vary greatly, both across and within states.
+Comparing the NCES School District Finance Survey (F-33) and NPEFS. NPEFS reports many of the
+same data items as the School District Finance Survey (F-33), but there are differences between the two
+collections. The survey coverage is different as NPEFS includes special federally operated school districts
+that are not included in the F-33. Expenditures on federally run schools are included in NPEFS but are
+excluded from the F-33. The data availability also varies because some data might be available at the state
+but not the district level. As a result, totals from the F-33 aggregated from the district to the state level
+could differ from the state totals in NPEFS. The data may also vary because of different “crosswalk”
+procedures that are utilized when certain states submitted NPEFS and F-33 data in their own format
+instead of the NCES-requested format. 4 If a state submits NPEFS and F-33 data in its own format, the
+state is designated by NCES and the Census Bureau as an “SEA format” state. In these instances, Census
+Bureau analysts crosswalk the state-formatted data to NCES-formatted data. Differences in expenditures
+for similar data items between the two surveys can occur based on the methodology that the Census
+Bureau uses to crosswalk data submitted in the SEA format to F-33 variables, or due to how the state
+respondents crosswalk their NPEFS or F-33 data. Finally, the imputation and editing processes and
+procedures between the two surveys can vary. For further detail on imputations and editing data please
+see Documentation for the NCES Common Core of Data National Public Education Financial Survey
+(NPEFS) School Year 2023–24 (Fiscal Year 2024) (NCES 2026-009) and Documentation for the NCES
+Common Core of Data School District Finance Survey (F-33), School Year 2022–23 (Fiscal Year 2023)
+(NCES 2025-306). 5
+Inflation-adjusted data. When comparing dollar amounts between two or more fiscal years, NCES
+adjusts the older data for inflation to the most recent fiscal year using the Consumer Price Index (CPI) for
+all items in the U.S. city average for all urban consumers, not seasonally adjusted, that has been converted
+from a calendar year basis to a fiscal year basis (July through June). 6 The CPI is published by the U.S.
+Labor Department, Bureau of Labor Statistics (BLS series ID CUUR0000SA0). This price index
+measures the average change in inflation of a fixed market basket of goods and services purchased by
+consumers. FY 23 data used for comparisons in the selected findings and FY 22 and FY 23 data in tables
+2, 5, and 9 were adjusted to FY 24 dollars. The FY 22 amount adjusted to FY 24 dollars is equal to the FY
+22 amount multiplied by the 2023–24 CPI (309.570) and then divided by the 2021–22 CPI (282.025). The
+FY 23 amount adjusted to FY 24 dollars is equal to the FY 23 amount multiplied by the 2023–24 CPI
+(309.570) and then divided by the 2022–23 CPI (299.685). The CPI for FY 24 is 3.3 percent greater than
+the CPI for FY 23 and 9.8 percent greater than the CPI for FY 22.
+Fiscal years. The fiscal year used by most SEAs begins on July 1 and ends on June 30. The fiscal year for
+Alabama and Washington, DC runs from October 1 through September 30, the fiscal year for New York
+runs from April 1 through March 31, and the fiscal year for Nebraska, Texas, and Washington runs from
+September 1 through August 31. NCES does not adjust NPEFS data to conform to a uniform fiscal year
+across states. A fiscal year corresponds to the school year as the latter year of the school year range. For
+example, FY 24 corresponds to school year 2023–24.
+
+The “crosswalk” translates the amounts states report in state agency format to NPEFS and F-33 survey variables.
+Documentation for CCD Fiscal surveys is released following the publication of this report. Data files and documentation may
+be found at https://ies.ed.gov/use-work/resource-library/data.
+6
+Inflation adjustments utilize the Consumer Price Index (CPI) for all items in the U.S. city average, all urban consumers, not
+seasonally adjusted published by the U.S. Department of Labor, Bureau of Labor Statistics (BLS series ID CUUR0000SA0).
+For comparability to fiscal education data, NCES adjusts the CPI from a calendar year to a school fiscal year basis (July
+through June). CPI values are available from the U.S. Department of Labor, Bureau of Labor Statistics. Retrieved December
+22, 2025, from https://data.bls.gov/dataViewer/view/timeseries/CUUR0000SA0.
+A-3
+4
+5
+
+Title I allocations and expenditures. Title I, Part A of the Elementary and Secondary Education Act of
+1965, as amended, is the U.S. government’s largest formula grant program for elementary and secondary
+education. The purpose of Title I is to provide all children significant opportunity to receive a fair,
+equitable, and high-quality education, and to close educational achievement gaps. Title I, Part A provides
+financial assistance to LEAs and schools with high numbers or high percentages of children from lowincome families to help ensure that all children meet challenging academic standards. Title I, Part B
+provides funds for the development of the additional state assessments and standards required by ESEA
+section 1111(b) to support the administration of those assessments or other activities related to ensuring
+that the state’s schools and LEAs are held accountable for results. Title I, Part C provides funds to support
+high quality education programs for migratory children to ensure that all migratory children reach
+challenging academic standards and graduate with a high school diploma (or complete a high school
+equivalency diploma) that prepares them for responsible citizenship, further learning, and productive
+employment. Title I, Part D, Subpart 1 allocates funds to State educational agencies (SEAs) for
+supplementary education services. These services help provide education continuity for children and
+youth in state-run neglected and delinquent institutions for juveniles, community day programs, and adult
+correctional institutions, so that these children and youth can make successful transitions to school or
+employment after they are released.
+Table 8 of this report presents the calculated allocation amounts for Title I grants under the Elementary
+and Secondary Education Act for the following formula grant programs: Improving Basic Programs
+Operated by Local Educational Agencies (Basic, Concentration, Targeted, and Education Finance
+Incentive Grants), Education of Migratory Children, and Prevention and Intervention Programs for
+Children and Youths Who are Neglected, Delinquent or At-Risk: SEA Programs. Title I allocations data
+are from U.S. Department of Education, Budget Service. Retrieved December 22, 2025, from
+https://www.ed.gov/sites/ed/files/about/overview/budget/history/sthistbypr23.xlsx. Allocations made in
+FY 23 first became available for use in the 2023–24 school year. Actual amounts received by LEAs may be
+smaller than those presented due to state-level adjustments to Federal Title I allocations and permitted state
+reservations for administration and school improvement activities.
+States report Title I expenditures on NPEFS as either current year or carryover expenditures. Federal law
+permits states to retain Title I allocations for up to 27 months in order to allow entities to spend the money
+at a later date. States report current expenditures against Title I funds which were made against funds that
+were appropriated for the prior fiscal year but remained available for obligation under the carryover
+provision in the Title I statute. Some states did not separate carryover expenditures from current year
+expenditures in their NPEFS reporting. As a result, current year expenditures may exceed the total
+allocation amount for a particular state.
+Title I expenditures reported on NPEFS include all current expenditures for Title I programs, including
+both formula and competitive grants. While these programs account for a small proportion of total Title I
+funds, the inclusion of these programs may cause expenditures to exceed the total allocation amount for a
+particular state.
+In Table 8, Title I expenditures per pupil are calculated by dividing the total of Title I current year and
+carryover expenditures by student membership, which includes both Title I eligible students and
+noneligible students. For more information on the distribution of Title I funds, see https://nces.ed.gov/usework/resource-library/report/statistical-analysis-report/study-title-i-part-grant-program-mathematicalformulas.
+COVID-19 Federal Assistance Funds. NCES added data items to the NPEFS survey to capture revenues
+and expenditures from three pieces of legislation which provide funding to school districts to aid in
+responding to the Coronavirus pandemic. The allocations arising from these laws are referred to in this
+A-4
+
+report as “COVID-19 Federal Assistance Funds” and include: Coronavirus Aid, Relief, and Economic
+Security (CARES) Act of 2020 (Public Law 116-136), the Coronavirus Response and Relief
+Supplemental Appropriations (CRRSA) Act of 2021 (Public Law 116-260), and the American Rescue
+Plan (ARP) Act of 2021 (Public Law 117-2).
+For a more comprehensive explanation of the methodology utilized by NPEFS, please see Documentation
+for the NCES Common Core of Data National Public Education Financial Survey (NPEFS), School Year
+2023–24 (Fiscal Year 2024) (NCES 2026-008).
+The NPEFS data files can be accessed at https://ies.ed.gov/use-work/resource-library/data.
+
+A-5
+
+Appendix B: Glossary
+This glossary applies to the Common Core of Data National Public Education Financial Survey. For
+additional detail, it is suggested that the data user consult the NCES accounting handbook, Financial
+Accounting for Local and State School Systems: 2014 Edition (Allison 2015).
+administration expenditures—Expenditures for school administration (the school principal’s office),
+general administration (the superintendent and board of education and their immediate staff), and other
+support services expenditures (local education agency [LEA] planners/ researchers, personnel, fiscal
+services, warehousing, and other activities of an LEA).
+capital outlay—Direct expenditures for construction of buildings, roads, and other improvements and for
+purchases of equipment, land, and existing structures. Includes amounts for additions, replacements, and
+major alterations to fixed works and structures. However, expenditures for repairs to fixed works and
+structures are classified as current expenditures for operations.
+charter school—A school providing free public elementary and/or secondary education to eligible
+students under a specific charter granted by the state legislature or other recognized public chartering
+agency, and designated by such authority to be a charter school.
+COVID-19 expenditures—Expenditures paid from all COVID-19 Federal Assistance Funds
+authorized by the Coronavirus Aid, Relief, and Economic Security (CARES) Act of 2020, the
+Coronavirus Response and Relief Supplemental Appropriations (CRRSA) Act of 2021, and the
+American Rescue Plan (ARP) Act of 2021.
+COVID-19 revenues—Revenues from all COVID-19 Federal Assistance Funds authorized by the
+Coronavirus Aid, Relief, and Economic Security (CARES) Act of 2020, the Coronavirus Response
+and Relief Supplemental Appropriations (CRRSA) Act of 2021, and the American Rescue Plan (ARP)
+Act of 2021.
+current expenditures—Current expenditures comprise expenditures for the day-to- day operation of
+schools and school districts for public elementary and secondary education, including expenditures for
+staff salaries and benefits, supplies, and purchased services. General administration expenditures and
+school administration expenditures are also included in current expenditures.
+Expenditures associated with repaying debts and capital outlays (e.g., purchases of land, school
+construction and equipment) are excluded from current expenditures. Programs outside the scope of public
+prekindergarten through grade 12 education, such as community services and adult education, are not
+included in current expenditures. Payments to private schools and payments to charter schools outside of
+the school district are also excluded from current expenditures.
+current expenditures per pupil—Current expenditures per pupil are calculated by dividing total current
+expenditures by student membership. The student membership data are derived from the State Nonfiscal
+Public Elementary/Secondary Education Survey.
+debt—Long-term credit obligations of the school system or its parent government and all interest-bearing
+short-term (repayable within 1 year) credit obligations. It excludes non-interest-bearing short-term
+obligations, interfund obligations, amounts owed in a trust agency capacity, advances and contingent
+loans from other governments, and obligations to individuals from school system employee-retirement
+funds.
+direct support for and on behalf of school districts—Expenditures for public education that are spent
+directly by the state government. State expenditure for staff retirement programs is the most common
+form of direct support. States often report these expenditures as lump sums to NCES, which distributes
+the amounts to specific functions and objects for reporting purposes.
+B-1
+
+elementary/secondary education—Programs providing instruction, or assisting in providing instruction,
+for students in prekindergarten, kindergarten, grades 1 through 12, and ungraded programs.
+employee benefits expenditures—Expenditures made in addition to gross salary that are not paid
+directly to employees. Employee benefits include amounts paid by, or on behalf of, an LEA for retirement
+contributions, health insurance, social security contributions, unemployment compensation, worker’s
+compensation, tuition reimbursements, and other employee benefits.
+enterprise operations—Activities that are financed, at least in part, by user charges, similar to a private
+business. Enterprise operations include operations that are operated as a business, and receipts from the
+operation are expected to fund the enterprise (e.g., school bookstores and certain afterschool activities).
+expenditures—All amounts of money paid out by a school system, net of recoveries and other correcting
+transactions, other than for retirement of debt, purchase of securities, extension of loans, and agency
+transactions. Expenditures include only external transactions of a school system and exclude noncash
+transactions such as the provision of perquisites or other in-kind payments.
+facilities acquisition and construction services—An expenditure function that includes the acquisition
+of land and buildings; building construction, remodeling, and additions; the initial installation or
+extension of service systems and other built-in equipment; and site improvement.
+federal revenues—Revenues from the federal government, including direct grants-in-aid to schools or
+agencies, funds distributed through a state or intermediate agency, and revenues in lieu of taxes to
+compensate a school district for nontaxable federal institutions within the district’s boundaries.
+fiscal year—The 12-month period to which the annual operating budget applies. At the end of the fiscal
+year, the agency determines its financial condition and the results of its operations.
+food services—Activities that provide food to students and staff in a school or LEA. These services
+include preparing and serving regular and incidental meals or snacks in connection with school activities
+as well as delivery of food to schools.
+function—A category of expenditure defining the activity supported by the service or commodity bought.
+general administration expenditures—Expenditures for the board of education and superintendent’s
+office for the administration of LEAs, including salaries and benefits for the superintendent, the school
+board, and their staff.
+instruction and instruction-related expenditures—Expenditures for instruction and instructional staff
+support services. These are expenditures that are directly related to providing instruction and for activities
+that assist with classroom instruction. The instruction and instruction-related expenditures category is
+more expansive than only instruction expenditures. Specifically, the instruction and instruction-related
+expenditures category includes salaries and benefits for teachers, teaching assistants, librarians and library
+aides, in-service teacher trainers, curriculum development, student assessment, technology (for students,
+but outside the classroom), and supplies and purchased services related to those activities.
+instruction expenditures—Expenditures for activities related to the interaction between teachers and
+students. Current instruction expenditures include expenditures for activities related to the interaction
+between teachers and students, including salaries and benefits for teachers and teacher aides, textbooks,
+supplies, and purchased services. These expenditures also include expenditures relating to extracurricular
+and cocurricular activities.
+instructional staff support services—Activities that include instructional staff training, educational
+media (library and audiovisual), and other instructional staff support services.
+interest on debt expenditures—Interest expenditures on long-term debt.
+intermediate sources of revenues—Education agencies with fundraising capabilities that operate
+B-2
+
+between the state and local government levels. Intermediate revenues are included in local revenue totals.
+local education agency (LEA)—The government agency at the local level whose primary responsibility
+is to operate public schools or to contract for public school services. This term may be used
+interchangeably with the term “school district.”
+local revenues—Revenues from such sources as local property and nonproperty taxes, investments, and
+student activities such as textbook sales, transportation and tuition fees, and food service revenues. Local
+revenues include revenues from intermediate sources.
+long-term debt—Debt payable more than 1 year after the date of issue.
+object—A category of expenditure defining the service or commodity bought.
+operation and maintenance expenditures—Expenditures for the operation of buildings, the care and
+upkeep of grounds and equipment, vehicle operations (other than student transportation) and
+maintenance, and security.
+operations expenditures—Expenditures for operations and maintenance, student transportation, food
+services, and enterprise operations.
+other program expenditures—Expenditures for community services, adult education, community
+colleges, private schools, and other programs that are not part of public elementary and secondary
+education.
+other support services expenditures—Expenditures for business support services (activities concerned
+with the fiscal operation of the LEA), central support services (activities, other than general
+administration, which support each of the other instructional and support services programs, including
+planning, research, development, evaluation, information, and data processing services), and other
+support services expenditures not reported elsewhere.
+purchased services expenditures—Expenditures for professional and technical services and the renting
+of equipment.
+replacement equipment expenditures—Expenditures for equipment for schools that are not new or
+recently renovated. Equipment is generally defined as items that last more than 1 year, are repaired rather
+than replaced, and have a cost over a level set by the state or LEAs.
+revenues—Additions to assets that do not incur an obligation that must be met at some future date, do not
+represent exchanges of fixed assets, and are available for expenditure by the LEAs in the state. Revenues
+include funds from local, intermediate, state, and federal sources.
+revenues per pupil—Revenues per pupil are calculated by dividing total revenues by student membership.
+The student membership data are derived from the State Nonfiscal Public Elementary/Secondary
+Education Survey.
+salaries—Salaries include the gross salaries of permanent and temporary staff on the payroll of LEAs,
+including temporary staff substituting for permanent employees. Salaries for full- and part-time staff are
+included along with overtime and salaries for staff on sabbatical leave. Also included are supplemental
+amounts for additional duties such as coaching or supervising extracurricular activities, bus supervision,
+and summer school teaching. Salaries for teachers and staff that are contracted out by an LEA are not
+included.
+school administration expenditures—Expenditures for the office of the principal, full-time department
+chairpersons, and graduation expenses.
+state revenues—Revenues received by LEAs from the state, including unrestricted grants-in-aid,
+restricted grants-in-aid, revenue in lieu of taxes, and payments for, or on behalf of, LEAs.
+B-3
+
+student membership—The official unduplicated student enrollment in the state, including students both
+present and absent within the state on October 1 or the school day closest to that date.
+student support services—Student support services include attendance and social work, guidance,
+health, psychological services, speech pathology, audiology, and other student support services.
+student transportation services—Expenditures for vehicle operation, monitoring, and vehicle servicing
+and maintenance associated with transportation services. Expenditures for purchasing buses are reported
+under equipment.
+support services—An expenditure function divided into seven subfunctions: student support services,
+instructional staff support, general administration, school administration, operations and maintenance,
+student transportation, and other support services.
+technology-related equipment expenditures—Expenditures for purchases of network equipment,
+servers, personal computers, printers, scanners, and other electronic devices.
+technology-related supplies and purchased services expenditures—Expenditures for data processing,
+coding, and other technical services; repairs and maintenance services for technology equipment that are
+not directly provided by school district personnel; rentals or leases of computers and related equipment;
+and purchased communications services, such as software and information technology arrangements.
+total expenditures—The sum of current expenditures, other program expenditures, capital outlay, and
+interest payments on debts.
+total revenues—The sum of revenue contributions emerging from local, state, and federal sources.
+Revenue received from bond sales or the sale of property or equipment is not included.
+
+B-4
+
+
