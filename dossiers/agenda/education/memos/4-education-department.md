@@ -1,6 +1,6 @@
 # Memo 4: The Education Department and students' civil rights
 
-Role: decision memo for Espen, fork 4 of the education design (`../3-design.md`). Status: **open, recommended A; sent with memos 1-3, 5 and 6 as one batch** (`README.md`). Sources are named in plain text; bracketed tags point to the evidence register (`../evidence.json`).
+Role: decision memo for Espen, fork 4 of the education design (`../3-design.md`). Status: **decided December 14, 2026: C, a successor department meeting A's and B's aims** (`DEC-2026-12-14-05`); provisions EDU-6.01 to 6.05; transition cost in `../6-cost.md`, part 4. **Text below as sent** (`README.md`). Sources are named in plain text; bracketed tags point to the evidence register (`../evidence.json`).
 
 **This memo decides the education half of CAP-10, the successor architecture Espen approved as a direction** (`DEC-2026-11-17-91`): democratic renewal left it to this dossier, "with its money in their lines" (`dossiers/foundations/democratic-renewal/4-specification.md`). It also decides EDU-6, the Education Department and students' rights.
 
@@ -12,7 +12,7 @@ Role: decision memo for Espen, fork 4 of the education design (`../3-design.md`)
 - **Research and data:** the Institute of Education Sciences lost about 90% of its staff (GAO, via Government Executive, 2026) [EV-EDU-043] and most of its contracts (memo 6).
 - **The law:** the Department's programs are still assigned to it in statute; the moves rest on agreements, and the FY2026 spending law neither undoes nor bars them (legacy education session, 2026) [EV-EDU-312].
 
-Everything else in this dossier (the formulas, the fund's grants, Pell and loans) is delivered by these offices. Democratic renewal's specification puts CAP-10's money in this dossier's lines (`dossiers/foundations/democratic-renewal/4-specification.md`, CAP-10); in the booking, the Department's staffing sits in CAP-7's pooled "other entities" line (`dossiers/foundations/democratic-renewal/3-design.md`), so option A needs no new line here. Which file names the money is a wording mismatch for democratic renewal's next touch, not a cost and CAP-8 bars political conversion of career posts (`DEC-2026-11-17-61`).
+Everything else in this dossier (the formulas, the fund's grants, Pell and loans) is delivered by these offices. Democratic renewal's specification puts CAP-10's money in this dossier's lines (`dossiers/foundations/democratic-renewal/4-specification.md`, CAP-10); in the booking, the Department's staffing sits in CAP-7's pooled "other entities" line (`dossiers/foundations/democratic-renewal/3-design.md`), so option A needs no new line here. Which file names the money is a wording mismatch for democratic renewal's next touch, not a cost. CAP-8 bars political conversion of career posts (`DEC-2026-11-17-61`).
 
 ## The options
 

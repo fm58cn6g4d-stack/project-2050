@@ -6,13 +6,14 @@ Role: every dollar amount in the specified provisions and whether its text ties 
 
 | | Indexed | Not indexed | Not stated | All |
 | --- | ---: | ---: | ---: | ---: |
-| Amounts per person, and thresholds | 57 | 9 | 136 | 202 |
-| Appropriations and totals (millions and up) | 32 | 0 | 689 | 721 |
+| Amounts per person, and thresholds | 63 | 11 | 139 | 213 |
+| Appropriations and totals (millions and up) | 33 | 0 | 714 | 747 |
 
 ## By dossier: amounts per person, and thresholds
 
 | Dossier | Indexed | Not indexed | Not stated |
 | --- | ---: | ---: | ---: |
+| agenda/education | 6 | 2 | 3 |
 | agenda/transportation | 4 | 0 | 25 |
 | care | 4 | 0 | 4 |
 | clean-power | 1 | 3 | 11 |
@@ -28,6 +29,8 @@ Amounts per person and thresholds whose text says they are not indexed. Each one
 
 | Provision | Amount | The sentence |
 | --- | --- | --- |
+| `EDU-5.05` | $500 | From tax year 2029, when the American Family Act ends the $500 credit for other dependents: a $500 credit (not indexed, as the old credit was not) for each dependent aged 19-23 enrolled at least half time, on the same terms as the old credit (in the child credit's phase-out), claimed on the retur... |
+| `EDU-5.05` | $500 | From tax year 2029, when the American Family Act ends the $500 credit for other dependents: a $500 credit (not indexed, as the old credit was not) for each dependent aged 19-23 enrolled at least half time, on the same terms as the old credit (in the child credit's phase-out), claimed on the retur... |
 | `REV-C3.01` | $1,200 | The Inflation Reduction Act's waste emissions charge (Clean Air Act sec. 136) applies from 2030, undoing the delay to 2034: $1,200 a ton of methane in 2030, $1,350 in 2031, $1,500 from 2032, not indexed, on all methane at oil and gas facilities above 25,000 tons of CO2-equivalent, with no intensi... |
 | `REV-C3.01` | $1,350 | The Inflation Reduction Act's waste emissions charge (Clean Air Act sec. 136) applies from 2030, undoing the delay to 2034: $1,200 a ton of methane in 2030, $1,350 in 2031, $1,500 from 2032, not indexed, on all methane at oil and gas facilities above 25,000 tons of CO2-equivalent, with no intensi... |
 | `REV-C3.01` | $1,500 | The Inflation Reduction Act's waste emissions charge (Clean Air Act sec. 136) applies from 2030, undoing the delay to 2034: $1,200 a ton of methane in 2030, $1,350 in 2031, $1,500 from 2032, not indexed, on all methane at oil and gas facilities above 25,000 tons of CO2-equivalent, with no intensi... |
@@ -40,7 +43,7 @@ Amounts per person and thresholds whose text says they are not indexed. Each one
 
 ## Not stated: the list to review
 
-59 provisions carry an amount per person or a threshold with no word on indexing in its sentence. Some are indexed elsewhere in the provision or by the law they amend; the review settles each.
+61 provisions carry an amount per person or a threshold with no word on indexing in its sentence. Some are indexed elsewhere in the provision or by the law they amend; the review settles each.
 
 | Provision | Amounts |
 | --- | --- |
@@ -49,6 +52,8 @@ Amounts per person and thresholds whose text says they are not indexed. Each one
 | `CLI-11.03` | $20,000 |
 | `CLI-2A.01` | $120, $405, $486, $133,, $439, $492 |
 | `DEM-1.07` | $0.85-1.50, $0.30-0.70, $0.55-0.82, $5.50 |
+| `EDU-5.02` | $7,395 |
+| `EDU-5.03` | $10, $10B |
 | `FAM-1.01` | $2,200 |
 | `FAM-1.03` | $2,500 |
 | `FAM-1.06` | $1,000 |

@@ -1,0 +1,146 @@
+# Education: cost
+
+Role: section 6 of the education dossier: what each decided row costs, from the models, against what is booked; its fiscal-rule figures (yearly cost, permanent cost from FY2040, share of the plan-wide room); the items the model leaves out; the comparison Espen asked for between the student credit and a Pell living allowance; and how much of the debt goal's room the dossier uses. Status: draft (stage I step I-2), not yet reviewed. **Nothing here is booked.** Booking (moving the debt account) is a later step, after the L2 milestone review (`charter/STANDARDS.md`, "Milestone review").
+
+## How to read this section
+
+- **Basis.** Booked figures are the budget model's: the education fund in `models/data/recovery-budget.json` (case `mixed`, nominal $B by federal fiscal year), EDU-5 and EDU-7 in the ledger (`models/data/inputs/ledger-bills.csv`, `fiscal-years.csv`). Every new cost is a **quick estimate** from `models/tools/goal_cost.py --estimate`, the rules of thumb in `models/data/debt-rules-of-thumb.csv`, against FY2056 debt as booked on main: **96.6% of GDP, 3.4 points of room** under the 100% goal (`DEC-2026-12-03-01`). Each is marked as an estimate until booked. GDP is the budget model's (FY2033 $41.8T, FY2040 $54.2T).
+- **Spending and revenue stay apart.** EDU-5.05 (the student credit) and EDU-7.01 (the scholarship-credit repeal) are revenue lines; everything else is spending.
+- **What each input is** (`dossiers/TEMPLATE.md`): *commitment* (decided), *working assumption* (with basis and range), *open question* or *study in implementation*.
+- **The fund and debt.** The education fund's rate is held at 1.65 points (`DEC-2026-12-06-04`), so a change in what the fund pays moves its reserve, and booked debt counts the fund's reserve as lowering what the Treasury borrows (`dossiers/foundations/fair-financing/memos/R07-R17-stage2-close.md`, batch 9). So every row below moves debt in full, whichever account pays it.
+
+## 1. The answer in one table
+
+| Row | Provision | What changes against the booking | Quick estimate | FY2056 debt | FY2040 debt | Input |
+| --- | --- | --- | --- | --- | --- | --- |
+| Title I and IDEA as booked, mandatory | EDU-1.01, 2.01 | Nothing, except the hold-harmless | $2B once FY2033, $1B once FY2034 | +0.0 | +0.0 | Commitment |
+| Staff: hard-to-staff pay and mental-health grants | EDU-4.01, 4.02 | Replaces the FY2030-32 grants ($42.8B) with a permanent line | $11B, $3B, $7B saved once FY2030-32; 0.027% of GDP a year from FY2033 (about $11B) | **+0.6** | +0.2 | Commitment; size a working assumption (part 3) |
+| Pell to $9,500 and repayment at the bottom | EDU-5.01, 5.03 | None: as booked | 0 | 0 | 0 | Commitment |
+| Pell's maximum kept whole | EDU-5.02 | New | 0.032% of GDP a year from FY2030 (about $12B) | +0.9 | +0.4 | Commitment; size CBO's baseline via CRFB |
+| Free community college | EDU-5.04 | New | 0.035% of GDP a year from FY2031 (about $14B) | +1.0 | +0.4 | Commitment; size a working assumption |
+| The $500 credit for dependent students | EDU-5.05 | New (revenue) | 0.005% of GDP a year from FY2030 (about $2B) | +0.1 | +0.1 | Commitment; size a working assumption ($1-7B) |
+| Workforce Pell's looser test | EDU-5.06 | New | 0.001% of GDP a year from FY2031 (under $0.5B) | +0.0 | +0.0 | Working assumption |
+| Successor department, transition | EDU-6.01 to 6.05 | New, one-time | $0.5B FY2030, $0.5B FY2031 (about $1B) | +0.0 | +0.0 | Working assumption (part 4) |
+| Scholarship-credit repeal | EDU-7.01 | None: as booked (about $4B a year saved) | 0 | 0 | 0 | Commitment |
+| AI rules, AI grants, research center, data systems | EDU-8.01, 8.02, 10.01-10.03 | Replaces the held zero | 0.0045% of GDP a year from FY2030 (about $2B) | +0.1 | +0.1 | Commitment; size the legacy estimate |
+| Universal meals, Summer EBT at $60 | EDU-3.01, 3.02 | None: as booked | 0 | 0 | 0 | Commitment |
+| **All decided rows together** | | | the terms above, run together | **+2.9** | **+1.0** | |
+
+The run for all rows together:
+
+```
+python3 models/tools/goal_cost.py --estimate once:2033:2 --estimate once:2034:1 \
+  --estimate once:2030:-11 --estimate once:2031:-3 --estimate once:2032:-7 --estimate yearly:2033:0.027 \
+  --estimate yearly:2031:0.035 --estimate yearly:2030:0.005 --estimate yearly:2030:0.0045 \
+  --estimate yearly:2030:0.032 --estimate yearly:2031:0.001 \
+  --estimate once:2030:0.5 --estimate once:2031:0.5
+```
+
+**Cost to the goals** (quick estimate, not a model run): about +2.9 points of FY2056 debt (96.6% → about 99.5%); gap to under 100%: about −0.5 points. FY2040 debt about +1.0 points. Household tests: not estimated here.
+
+**The plain answer: the decided rows use about 2.9 of the 3.4 points of room, about 85% of it, and leave about 0.5 (99.5% of GDP in FY2056).** Espen's sheet carried about +2.5 points (96.6% to about 99.2%) on the memos' figures; the difference is memo 2 B's size (part 3), about +0.3, and the department's transition (part 4), under 0.05 point. Adding a Pell living allowance on top (part 5) would take another 0.3, to about 99.8%. FY2040 debt rises about 1.0 point, above the FY2040 checkpoint (110.38%), so each booking will need Espen's OK by decision ID, which the decisions themselves supply (`models/tools/goal_cost.py`, checkpoints). The 95% aim (`DEC-2026-12-05-11`), missed today by 1.6 points, would be missed by about 4.5 (99.5% against 95%).
+
+## 2. The fiscal-rule figures
+
+On the same basis as the booking: the new yearly costs, in shares of GDP, are permanent from FY2040.
+
+| Figure | Value | Note |
+| --- | --- | --- |
+| Yearly cost, FY2033 | about $44B | Staff $11B, Pell kept whole $13B, community college $15B, the rest about $4B (the FY2030-32 savings are over by then) |
+| Permanent cost from FY2040 | about 0.104% of GDP, about $56B in FY2040 | Staff 0.027%, community college 0.035%, Pell kept whole 0.032%, credit 0.005%, research and AI 0.0045%, Workforce Pell 0.001% |
+| Share of the plan-wide room | about 2.9 of 3.4 points of FY2056 debt (about 85%) | Quick estimate; the room is shared with every dossier not yet booked |
+| Booked beside it | Education fund outlays $394.9B in FY2040 (Title I $38.5B, IDEA $54.8B, meals $81.0B, pipeline $2B, care's share $218.5B); EDU-5 $24.3B in FY2039; EDU-7 about −$4B a year | The fund's outlays and EDU-5 already count in the 96.6% |
+
+**Title I and the staffing cliff, fixed.** The P4 hold left two booking artifacts (`3-design.md`, "For the board"). Both are fixed by Espen's answers:
+
+| $B | FY2030 | FY2031 | FY2032 | FY2033 | FY2034 | FY2035 | FY2040 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Title I, booked | 30.0 | 31.3 | 32.6 | **30.9** | 31.9 | 32.9 | 38.5 |
+| Title I, with point 6 (EDU-1.01) | 30.0 | 31.3 | 32.6 | 32.6 | 32.6 | 32.9 | 38.5 |
+| Staffing grants, booked (teacher pay, para and mental health) | 11.0 | 13.6 | 18.2 | **0** | 0 | 0 | 0 |
+| Staff, decided (EDU-4.01, 4.02; working size) | 0 | about 10.5 | about 11 | about 11 | about 12 | about 12 | about 15 |
+| Pipeline (EDU-4.03), booked and kept | 5.0 | 5.0 | 5.0 | 5.0 | 3.7 | 2.7 | 2.0 |
+
+The supplement starts in school year 2030-31, so FY2030 pays nothing and saves the booked $11B; from FY2033 the line continues at about 0.027% of GDP rather than stopping.
+
+## 3. Memo 2 B's size: about twice the memo's figure
+
+Memo 2 priced the supplement at about $5B a year for "about 1 million" teachers, a judgment it flagged as evidence still needed. NCES's counts put the eligible group near 2.25 million:
+- There are 3.76 million public-school teachers [EV-EDU-051] (3.8 million [EV-EDU-050]; 3.23 million full-time equivalents [EV-EDU-052]).
+- 24.9% of students are in schools above 75% low-income [EV-EDU-053], 20.4% in rural schools, and only 17.2% of rural students are in high-poverty schools [EV-EDU-054] [EV-EDU-055]. Using students for teachers, (a) or (b) covers about 41.8%.
+- 31.0% of teachers have a main assignment in special education (14.4%), English as a second language (2.0%), mathematics (7.9%) or natural sciences (6.7%) [EV-EDU-056] [EV-EDU-058], spread about evenly across school types (special education is 14.8% in high-poverty schools, 13.5% in rural, 13.4% in the lowest-poverty) [EV-EDU-057].
+- Treating field as independent of place: 1 − (1 − 0.418) × (1 − 0.310) = about 60%, about 2.25 million people by headcount, 1.9 million in full-time equivalents (project arithmetic; bounds 42-73%).
+
+*Working assumption:* about 1.9 million full-time equivalents (the supplement is paid per full-time teacher, pro rata for part-time) at $5,000, about $9.5B, plus $1B of mental-health grants: about $10.5B in FY2031 (0.027% of GDP from FY2033), range $9-13B. *Cost of being wrong:* each 0.1% of GDP is about 2.7 points of FY2056 debt, so the range is about ±0.1 point. The design is Espen's, so this section does not narrow it; part 7 gives the sizing choices. Memo 2's "+0.3 points" becomes about +0.6.
+
+## 4. The successor department's transition cost
+
+Espen's decision asked for the transition cost (`DEC-2026-12-14-05`).
+
+- **What a new department has cost.** CBO estimated that setting up the Department of Homeland Security, 170,000 people from 22 agencies, would cost about $3 billion over 2003-2007 as introduced [EV-EDU-060] and about $4.5 billion as reported, with a new headquarters [EV-EDU-061]; most of it was continuing administration, with about $150 million of one-time costs in the first year. The Education Department itself opened in 1980 with 8,002 positions and about 160 programs, and said its transition was paid from existing administrative money, with no added appropriation [EV-EDU-063] (the Department's own account).
+- **The size of this one.** The successor gathers the Department (3,544 staff used in FY2025 [EV-EDU-069], which the floors rebuild to its 2025 level), Labor's training programs ($10.4B in FY2026 for all of the Employment and Training Administration, of which WIOA's adult, youth and dislocated-worker grants and Job Corps about $4.7B [EV-EDU-064]) and HHS's early-learning offices (Head Start $12.4B, the child care block grant $8.8B [EV-EDU-064]). It moves perhaps a few thousand federal staff, a few percent of DHS's.
+- **Working assumption:** about $1B once over FY2030-31 (range $0.5-2B): systems for grants and payments joined, the re-designation's legal and signage work, office space for the returned programs, and the IT that the 2025 moves broke. It keeps the old department's identity (EDU-6.01) precisely so as not to pay DHS's price of new legal plumbing. The staff themselves are CAP-7's (booked). *Cost of being wrong:* at $2B, still under 0.05 point.
+- **Cost to the goals** (quick estimate): `--estimate once:2030:0.5 --estimate once:2031:0.5`: about +0.0 points of FY2056 debt.
+- **The larger cost is time, not money.** GAO found that productivity falls right after a merger and that a full transformation often takes at least 5 to 7 years [EV-EDU-062]. That is why the transfers wait until each program's own launch is past (EDU-6.05) and why the money rows run through offices that keep their formulas (`5-delivery.md`, part 2).
+
+## 5. The student credit against a Pell living allowance (Espen's comparison)
+
+Espen chose (b), the $500 credit for dependent students aged 19-23, and asked for (c), a Pell living allowance, to be estimated and compared (`DEC-2026-12-14-04`). Both are drafted in `4-specification.md` (EDU-5.05; the box under EDU-5).
+
+| | (b) The $500 credit for dependent students (decided) | (c) A $1,000 Pell living allowance (for comparison) |
+| --- | --- | --- |
+| Who gets it | Families claiming a dependent aged 19-23 enrolled at least half time, through the child credit's income range (middle and upper-middle incomes; the credit phases out with the child credit) | Students who qualify for the maximum Pell Grant: an SAI of 0 or below or family income within 175-225% of poverty [EV-EDU-159]; nearly 60% of recipients had incomes of $30,000 or less in 2023-24, nearly all eligible for the maximum [EV-EDU-152] |
+| How many | Not measured: IRS reports the $500 credit only with the child credit [EV-EDU-135] | About 3-4.5 million a year (project arithmetic on 7.3-7.6 million recipients [EV-EDU-150] and the 60% share); half independent adults [EV-EDU-151] |
+| Amount | $500 a year | $1,000 a year, prorated by enrollment |
+| What it covers | Anything; paid once a year at tax time | Housing, food and transport, where the gap is: after grants, community college students still need about $9,700 for housing and food [EV-EDU-154]; budgets show $11,260-$14,430 for housing and food [EV-EDU-153] |
+| Cost | About $1-3B a year (judgment; at most the whole credit's $5-7B) | About $3-4.5B a year: CBO's figures put the $1,060 add-on at $5.3B a year [EV-EDU-155], about $500M for each $100 on the whole maximum [EV-EDU-156] [EV-EDU-157]; the allowance goes to about half the recipients |
+| Cost to the goals | 0.005% of GDP from FY2030, about +0.1 points of FY2056 debt | 0.0097% of GDP from FY2031 (about $4B), about +0.3 points of FY2056 debt (96.6% → about 96.9%); FY2040 debt about +0.1 points |
+| Paperwork | None new: the return families file, enrollment from Form 1098-T | None new: paid with the Pell disbursement |
+| Evidence it works | None specific; a small cash credit to middle-income families | Grant aid raises persistence 1.5-2 points per $1,000 [EV-EDU-220]; Pell's extra aid raised completion and earnings in Texas [EV-EDU-219]; 23% of students were food insecure in 2020 [EV-EDU-130] |
+| Overlap | Little: dependent students 19-23 in families above Pell's reach | With part 1: Pell recipients already gain from $9,500, and community college students from free tuition (first-dollar, so Pell is left for living costs) |
+
+**What the comparison shows.** They help different people. (b) restores what Espen's direction named, the credit families above Pell's reach lost (`DEC-2026-11-12-09`). (c) costs about twice as much and goes to the students with the least money and the strongest evidence of benefit, at the point where they drop out. They are not substitutes: (b) cannot reach independent students, and (c) cannot reach families above Pell. **The choice is Espen's** (open item 2 in `4-specification.md`): (c) as well (about +0.3 more, total about 99.8%), (c) instead of (b) (about +0.2 net), or (b) alone as decided.
+
+## 6. Toward IDEA's 40% share (the direction, not a cost)
+
+Espen asked for cost-effective ways to keep IDEA's promise (`DEC-2026-12-14-01`). The gap is large: Part B grants to states paid about 10.2% of average per-pupil spending in FY2025, a quarter of the way to 40% [EV-EDU-070] (memo 1's "about 14%" in FY2030 is the fund's booked path for that year, on the project's own APPE growth, not a measured figure); the IDEA Full Funding Act would authorize $69.6B by FY2035 [EV-EDU-071]; no CBO score of it was found. As booked, the fund reaches about 28% by FY2040 (EDU-2.01). Memo 1 B, 40% by FY2036, stays the first claim on freed room: about +1.1 points of FY2056 debt, more than the 0.4 left.
+
+What EDU-2.03 does now, at little or no cost:
+
+| Route | What it buys | Cost | Evidence |
+| --- | --- | --- | --- |
+| 1. Close the local offset on the new money (sec. 613(a)(2)(C)) | After the 2009 Recovery Act's $11.3B IDEA increase, districts used this rule to cut almost $1.5B of their own spending in 2010; GAO found nearly a quarter of districts cut local special-education spending. Barring it on the fund's increase keeps every federal dollar additional | None to the rows | EV-EDU-074, EV-EDU-075, EV-EDU-076 |
+| 2. Keep health coverage paying schools | Medicaid paid schools more than $5.98B for health services in 2021, against $14.1B of federal IDEA money; CMS's 2023 rules let schools bill for covered services even when free to others. The single health plan must keep paying schools for IEP services, or districts lose about two fifths of a federal share they now have | None to education; a health-flagship seam | EV-EDU-077 |
+| 3. A high-cost pool first, when the share steps up | The 5% of students with the most significant needs cost states more than three times the average [EV-EDU-073]; IDEA already lets states reserve 10-10.5% of state-level money for a risk pool [EV-EDU-072]. Paying the first part of any step through such a pool puts the federal share where district budgets break. A student with a disability costs about 1.9 times a general student on average [EV-EDU-079] | Nothing until a step is taken; inside the step's cost | EV-EDU-072, EV-EDU-073, EV-EDU-079 |
+| 4. The step itself (memo 1 B) | 40% by FY2036 | About +1.1 points | Memo 1 |
+
+What is *not* a route: lowering identification. Federal funding is already counted by census, not by diagnosis, and the evidence that money raises identification is one study's view (Cullen, Texas) [EV-EDU-078].
+
+## 7. If the total crossed 100%: sizing and phasing choices for Espen
+
+The decided rows come to about 99.5% on quick estimates, under the goal by about 0.5 point. That margin is thin: other dossiers' bookings, a faster rise in per-pupil spending (EDU-2.01 states a share, not dollars) or the living allowance would take it. This section trims nothing Espen decided; these are the choices, should Espen want room back. Each is a quick estimate against the full package.
+
+| Choice | Saves (FY2056 debt) | What it gives up |
+| --- | --- | --- |
+| Memo 2 B sized to the memo's figure: $5,000 for teachers in the highest-poverty schools only (about 0.94 million by headcount, 0.8 million full-time), mental-health grants kept | about −0.3 | Rural and shortage-field teachers outside high-poverty schools |
+| Memo 2 B at $2,500 for the full group | about −0.3 | Half the pay; Clotfelter's $1,800 bonus still cut turnover 12% [EV-EDU-210] |
+| Community college phased in: 1/3, 2/3, full over FY2031-33 | under −0.1 | Two years of slower access |
+| Community college limited to students with family income under $125,000 | about −0.3 (judgment: a third of the cost) | Universality, and the simple promise that moved enrollment [EV-EDU-221] |
+| Pell kept whole through a 2027-28 appropriation (if one passes) | up to −0.9 | Nothing; it falls away by itself (EDU-5.02) |
+
+## Items the model total leaves out
+
+- **The ESEA reauthorization** (EDU-1.04): authorizations for appropriators; not booked, no estimate. The held mandates have small costs (the desegregation program).
+- **Appropriations above the floors:** Title I above the fund's amount and IES's base are discretionary and not counted.
+- **The step to 40%** (EDU-2.03 item 3, memo 1 B): about +1.1 points if taken; not counted.
+- **CAP-7's staffing** for the department, booked under democratic renewal; the floors (EDU-6.03) bind how it is spent, not its size.
+- **States' 25% share** of community college and their effort under EDU-1.03: state money, not federal.
+- **Workforce Pell's base cost**, already in current law.
+
+## Evidence still needed
+
+- A CBO score of free community college and of EDU-5.03's repayment changes.
+- The IRS count of student dependents claimed for the $500 credit (sizes (b)).
+- A count of Pell recipients with an SAI of 0 or below for 2024-25 (sizes (c); now inferred from 2023-24).
+- An NCES teacher count by school poverty and locale (memo 2 B now uses students as a stand-in).
+- How many states use IDEA's risk-pool reserve, and the share of special-education spending in the highest-cost cases.

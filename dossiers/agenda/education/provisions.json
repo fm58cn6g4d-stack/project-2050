@@ -1,0 +1,574 @@
+[
+ {
+  "id": "EDU-1.01",
+  "title": "Title I as a mandatory amount from the education fund",
+  "agenda": "EDU-1",
+  "status": "Decided (memo 1 A, `DEC-2026-12-14-01`; point 6, `DEC-2026-12-14-08`; the P4 hold, `DEC-2026-12-06-02` row 9)",
+  "decisions": [
+   "DEC-2026-12-06-02",
+   "DEC-2026-12-14-01",
+   "DEC-2026-12-14-08"
+  ],
+  "parameters": "Paid from the fund, \"hereby appropriated\": $30.0B FY2030, $31.3B FY2031, $32.6B FY2032, then never less than the prior year: $32.6B FY2033 and FY2034 (booked $30.9B and $31.9B), $32.9B FY2035, $34.0B FY2036, $38.5B FY2040, growing after with the booked path. The fund pays the current-law grant ($20.7B in FY2030, $27.9B in FY2040, CBO-baseline growth) and the increase above it. The increase goes out through Targeted Grants and Education Finance Incentive Grants only, the two formulas that target poverty most; Basic and Concentration Grants keep their current-law amounts. Each district's Title I and IDEA allocation is held harmless in dollars against the year before the fund takes over (point 6; working choice: FY2029's allocation, for five years). Appropriations may add above the fund's amount",
+  "vehicle": "R2",
+  "agency": "Education (the successor department); states",
+  "evidence": [
+   "EV-EDU-004",
+   "EV-EDU-006",
+   "EV-EDU-007",
+   "EV-EDU-200",
+   "EV-EDU-304"
+  ],
+  "spec": "dossiers/agenda/education/4-specification.md"
+ },
+ {
+  "id": "EDU-1.02",
+  "title": "A new poverty count",
+  "agenda": "EDU-1",
+  "status": "Decided (point 2)",
+  "decisions": [],
+  "parameters": "From school year 2030-31, when universal meals end the free and reduced-price applications: Title I's within-district school ranking, comparability and the state's poverty measures use the identified-student count (children directly certified from SNAP, Medicaid, TANF, foster care, homelessness and migrant records), the count community eligibility already uses; Census small-area estimates keep allocating to districts as now. A school's identified share times 1.6 (community eligibility's multiplier) stands in for its old free-and-reduced share wherever a statute or state formula names one",
+  "vehicle": "R2 (as a condition on the fund's money); ESEA rewrite (the permanent text)",
+  "agency": "Education (the successor department); states",
+  "evidence": [
+   "EV-EDU-018",
+   "EV-EDU-019"
+  ],
+  "spec": "dossiers/agenda/education/4-specification.md"
+ },
+ {
+  "id": "EDU-1.03",
+  "title": "Maintenance of effort and of equity on the new K-12 money",
+  "agenda": "EDU-1",
+  "status": "Decided (point 5)",
+  "decisions": [],
+  "parameters": "A state receiving the fund's increase above current law keeps its own per-pupil support for schools at least at the prior year's level (waiver for a fall in state revenue, as ESEA allows), and may not cut per-pupil state and local money in its highest-poverty districts by more than its average cut. Checked once a year from the per-pupil spending data states already report to NCES; a state that fails loses that year's increase, not its base grant. The same rule, with IDEA's own effort test, covers IDEA's increase; and IDEA's local \"50% of the increase\" adjustment (sec. 613(a)(2)(C)) does not apply to the fund's increase (EDU-2.03)",
+  "vehicle": "R2",
+  "agency": "Education (the successor department); states",
+  "evidence": [
+   "EV-EDU-204",
+   "EV-EDU-205",
+   "EV-EDU-001",
+   "EV-EDU-002"
+  ],
+  "spec": "dossiers/agenda/education/4-specification.md"
+ },
+ {
+  "id": "EDU-1.04",
+  "title": "An ESEA reauthorization in the first term",
+  "agenda": "EDU-1",
+  "status": "Decided (point 7, `DEC-2026-12-14-08`: EDU-6C taken in this form)",
+  "decisions": [
+   "DEC-2026-12-14-08"
+  ],
+  "parameters": "A regular bill the plan aims to enact by 2032, carrying the held mandates: EDU-1D's accountability changes (subgroup size 10, improvement set-aside to 10%); the ban on for-profit charter management in the ESEA and IDEA definitions; the bullying and harassment part; limits on testing time; maintenance of equity beyond EDU-1.03; the desegregation program; and EDU-1.02's count as permanent law. Authorizations above the fund's amounts are for appropriators; nothing in it is booked",
+  "vehicle": "Regular bill",
+  "agency": "Education (the successor department); states",
+  "evidence": [
+   "EV-EDU-304"
+  ],
+  "spec": "dossiers/agenda/education/4-specification.md"
+ },
+ {
+  "id": "EDU-2.01",
+  "title": "IDEA Part B \"hereby appropriated\" on a stated share path",
+  "agenda": "EDU-2",
+  "status": "Decided (memo 1 A; the P4 hold, `DEC-2026-12-06-02` row 9)",
+  "decisions": [
+   "DEC-2026-12-06-02"
+  ],
+  "parameters": "The statute states the federal share of average per-pupil spending (APPE) times the number of children served: about 14% in FY2030, 21% in FY2032, 27% from FY2033 and 28% by FY2040 (the booked path: $21.0B, $33.9B, $43.2B and $54.8B, assuming APPE grows 2.5% a year). Paid from the fund. The share, not the dollar amount, is the promise, so the money follows actual costs. No state's grant falls in dollars from one year to the next (point 6)",
+  "vehicle": "R2",
+  "agency": "Education (the successor department); states",
+  "evidence": [
+   "EV-EDU-008",
+   "EV-EDU-009",
+   "EV-EDU-010",
+   "EV-EDU-300",
+   "EV-EDU-301"
+  ],
+  "spec": "dossiers/agenda/education/4-specification.md"
+ },
+ {
+  "id": "EDU-2.02",
+  "title": "Restraint and seclusion rules on the new IDEA money",
+  "agenda": "EDU-2",
+  "status": "Decided (point 3)",
+  "decisions": [],
+  "parameters": "As a condition on the increase above FY2029's grant: no prone, supine, mechanical or chemical restraint; seclusion only in imminent danger of serious physical harm, with time limits, continuous monitoring and documentation; parents told the same day and in writing within 24 hours; every incident reported to the Civil Rights Data Collection, with the data checked by the Office for Civil Rights (EDU-6.04); funded training in schoolwide positive behavior support, a use of the new money. No private right of action. A state that declines loses the increase, not its base grant",
+  "vehicle": "R2; fallback a regular bill or IDEA's reauthorization if struck",
+  "agency": "Education (the successor department); states",
+  "evidence": [
+   "EV-EDU-011",
+   "EV-EDU-012",
+   "EV-EDU-234",
+   "EV-EDU-235"
+  ],
+  "spec": "dossiers/agenda/education/4-specification.md"
+ },
+ {
+  "id": "EDU-2.03",
+  "title": "Toward IDEA's 40% share, cost-effectively",
+  "agenda": "EDU-2",
+  "status": "Direction",
+  "decisions": [
+   "DEC-2026-12-14-01"
+  ],
+  "parameters": "Espen's direction (`DEC-2026-12-14-01`). Not booked. The statute (1) restates 40% as the federal goal and names the next step: the share rises to 40% by FY2036 (memo 1 B) as the first claim on any room the plan frees; (2) closes the leak that lets districts cut their own spending by up to half of a federal increase (sec. 613(a)(2)(C)) for the fund's increase, so the federal share bought is real; (3) when the share steps up, pays the first part of each step through a federal high-cost pool (costs above three times APPE for a child, reimbursed at the federal share), building on the state risk pools IDEA already allows, so the money first reaches the children whose costs break district budgets; (4) keeps school-based health services for children with IEPs paid by health coverage: the plan's single health plan pays schools for covered services to students as Medicaid now does under CMS's 2023 rules (a seam with the health flagship, `5-delivery.md`). Items 2 and 4 cost the education rows nothing; item 3 costs nothing until the step is taken. Priced in `6-cost.md`, part 6",
+  "vehicle": "R2 (items 2 and 4); the step to 40% in a later bill when room frees",
+  "agency": "Education (the successor department); states",
+  "evidence": [
+   "EV-EDU-070",
+   "EV-EDU-071",
+   "EV-EDU-072",
+   "EV-EDU-073",
+   "EV-EDU-074",
+   "EV-EDU-075",
+   "EV-EDU-076",
+   "EV-EDU-077",
+   "EV-EDU-079"
+  ],
+  "spec": "dossiers/agenda/education/4-specification.md"
+ },
+ {
+  "id": "EDU-3.01",
+  "title": "Universal free school meals",
+  "agenda": "EDU-3",
+  "status": "Decided (`DEC-2026-12-06-06`; point 1, `DEC-2026-12-14-08`)",
+  "decisions": [
+   "DEC-2026-12-06-06",
+   "DEC-2026-12-14-08"
+  ],
+  "parameters": "From the school year after enactment (working date: 2030-31), free breakfast and lunch for every child enrolled in a school in the lunch program; the reduced-price and paid tiers and their applications end. Every meal is reimbursed at the free rate in force in 2029 (for 2026-27, $4.31 a lunch in the contiguous states, plus the section 4 payment), indexed each July as now. Unpaid meal debt at enactment is reimbursed once. Paid from the fund",
+  "vehicle": "R2",
+  "agency": "USDA Food and Nutrition Service; states; schools",
+  "evidence": [
+   "EV-EDU-016",
+   "EV-EDU-017",
+   "EV-EDU-206",
+   "EV-EDU-207",
+   "EV-EDU-303"
+  ],
+  "spec": "dossiers/agenda/education/4-specification.md"
+ },
+ {
+  "id": "EDU-3.02",
+  "title": "Summer EBT at $60 a month",
+  "agenda": "EDU-3",
+  "status": "Decided (point 1)",
+  "decisions": [],
+  "parameters": "From summer 2030, $60 a child for each summer month (about $180 a summer, against $120 today), indexed; still run by the states that elect it, with the federal share of administration unchanged",
+  "vehicle": "R2",
+  "agency": "USDA Food and Nutrition Service; states; schools",
+  "evidence": [
+   "EV-EDU-020",
+   "EV-EDU-021",
+   "EV-EDU-209"
+  ],
+  "spec": "dossiers/agenda/education/4-specification.md"
+ },
+ {
+  "id": "EDU-4.01",
+  "title": "A hard-to-staff pay supplement",
+  "agenda": "EDU-4",
+  "status": "Decided (memo 2 B, `DEC-2026-12-14-02`)",
+  "decisions": [
+   "DEC-2026-12-14-02"
+  ],
+  "parameters": "From school year 2030-31, about $5,000 a year (indexed to the employment cost index for state and local education workers) for each full-time teacher and certified instructional specialist (pro rata for part-time) who works in (a) a school whose identified-student share times 1.6 is 75% or more (EDU-1.02), (b) a rural district (NCES locales 41-43), or (c) a shortage field the state names from its yearly shortage-area list, among special education, bilingual and English-learner education, science and mathematics. One supplement a person. Paid through the district on its staff roster, which it already reports; no application by the teacher. Paid on top of the salary schedule: a district that lowers its schedule loses the supplement (EDU-1.03). **Sizing:** about 2.25 million teachers qualify by headcount, about 1.9 million full-time equivalents (project arithmetic on NCES shares: 24.9% of students in schools above 75% low-income, 20.4% in rural schools, 31.0% of teachers in the four shortage fields, of 3.76 million teachers and 3.23 million full-time equivalents), not the 1 million memo 2 assumed, so about $9.5B a year, not $5B (`6-cost.md`, part 3; the sizing choice is Espen's, part 7)",
+  "vehicle": "R2",
+  "agency": "Education; states; districts",
+  "evidence": [
+   "EV-EDU-028",
+   "EV-EDU-030",
+   "EV-EDU-034",
+   "EV-EDU-035",
+   "EV-EDU-210",
+   "EV-EDU-211",
+   "EV-EDU-213",
+   "EV-EDU-051",
+   "EV-EDU-053",
+   "EV-EDU-054",
+   "EV-EDU-056",
+   "EV-EDU-057",
+   "EV-EDU-058"
+  ],
+  "spec": "dossiers/agenda/education/4-specification.md"
+ },
+ {
+  "id": "EDU-4.02",
+  "title": "School mental-health staff grants",
+  "agenda": "EDU-4",
+  "status": "Decided (memo 2 B)",
+  "decisions": [],
+  "parameters": "About $1B a year from FY2031, indexed, by formula to districts in proportion to Title I money, for school counselors, psychologists and social workers and their training; supplement, not supplant",
+  "vehicle": "R2",
+  "agency": "Education; states; districts",
+  "evidence": [
+   "EV-EDU-037",
+   "EV-EDU-059",
+   "EV-EDU-216",
+   "EV-EDU-217",
+   "EV-EDU-218"
+  ],
+  "spec": "dossiers/agenda/education/4-specification.md"
+ },
+ {
+  "id": "EDU-4.03",
+  "title": "The teacher pipeline",
+  "agenda": "EDU-4",
+  "status": "Decided (memo 2 B keeps it; EDU-4A as booked)",
+  "decisions": [],
+  "parameters": "As booked: about $5B a year FY2030-33, tapering to $2B from FY2036, for teacher residencies, registered teaching apprenticeships (through LAB-8's employer-built line, `dossiers/work/4-specification.md`) and Grow Your Own programs, aimed at special education, bilingual and early-childhood teaching",
+  "vehicle": "R2",
+  "agency": "Education; states; districts",
+  "evidence": [
+   "EV-EDU-215",
+   "EV-EDU-306"
+  ],
+  "spec": "dossiers/agenda/education/4-specification.md"
+ },
+ {
+  "id": "EDU-5.01",
+  "title": "Pell to $9,500, indexed, mandatory increment",
+  "agenda": "EDU-5",
+  "status": "Decided (memo 3 part 1 B, `DEC-2026-12-14-03`)",
+  "decisions": [
+   "DEC-2026-12-06-02",
+   "DEC-2026-12-14-03"
+  ],
+  "parameters": "The maximum award is $9,500 in award year 2030-31, indexed to CPI-U from 2031-32; the amount above the discretionary maximum is mandatory. Phased in as booked (a third of EDU-5's money in FY2030, two thirds in FY2031, `DEC-2026-12-06-02` row 33)",
+  "vehicle": "R2",
+  "agency": "Education (Federal Student Aid); IRS; states; colleges",
+  "evidence": [
+   "EV-EDU-106",
+   "EV-EDU-125",
+   "EV-EDU-126",
+   "EV-EDU-219",
+   "EV-EDU-220",
+   "EV-EDU-224"
+  ],
+  "spec": "dossiers/agenda/education/4-specification.md"
+ },
+ {
+  "id": "EDU-5.02",
+  "title": "Pell's maximum kept whole",
+  "agenda": "EDU-5",
+  "status": "Decided (point 9)",
+  "decisions": [],
+  "parameters": "Mandatory money enough to pay the $7,395 maximum in full from award year 2029-30 until EDU-5.01 starts, and to keep the discretionary base whole after: about $10-13B a year (CBO's baseline, read by CRFB). Falls away to the extent a 2027-28 appropriation closes the shortfall first",
+  "vehicle": "R1",
+  "agency": "Education (Federal Student Aid); IRS; states; colleges",
+  "evidence": [
+   "EV-EDU-108",
+   "EV-EDU-128",
+   "EV-EDU-129"
+  ],
+  "spec": "dossiers/agenda/education/4-specification.md"
+ },
+ {
+  "id": "EDU-5.03",
+  "title": "Repayment fixed at the bottom",
+  "agenda": "EDU-5",
+  "status": "Decided (memo 3 part 1 B; repayment at the low end, `DEC-2026-12-06-02` row 3)",
+  "decisions": [
+   "DEC-2026-12-06-02"
+  ],
+  "parameters": "Inside the booked $10B a year: no payment for a borrower with income below 150% of the poverty line (replacing the Repayment Assistance Plan's $10 minimum and its 1% band); remaining balance cancelled after 20 years of payments for borrowers with only undergraduate loans (240 payments, not 360); borrowers enrolled automatically in income-driven repayment, and recertified each year, from tax records under the FUTURE Act's data sharing, with no form where the records suffice; the 2025 rule excluding some employers from Public Service Loan Forgiveness written out of the law. If a CBO score puts this above $10B a year, the 150% line narrows first",
+  "vehicle": "R2",
+  "agency": "Education (Federal Student Aid); IRS; states; colleges",
+  "evidence": [
+   "EV-EDU-100",
+   "EV-EDU-101",
+   "EV-EDU-104",
+   "EV-EDU-115",
+   "EV-EDU-120",
+   "EV-EDU-124",
+   "EV-EDU-225",
+   "EV-EDU-226"
+  ],
+  "spec": "dossiers/agenda/education/4-specification.md"
+ },
+ {
+  "id": "EDU-5.04",
+  "title": "Free community college",
+  "agenda": "EDU-5",
+  "status": "Decided (memo 3 part 1, \"Free community college too\", `DEC-2026-12-14-03`; EDU-5C on top of B)",
+  "decisions": [
+   "DEC-2026-12-14-03"
+  ],
+  "parameters": "A federal-state match from award year 2030-31: for each state that joins, the federal government pays 75% of the national average community college tuition and fees for each full-time-equivalent student, the state 25%, and in-district tuition and fees are zero for first-time students and adults returning to retrain, for up to three years (four where circumstances warrant). First-dollar: Pell and other grants are not reduced, so they go to living costs. A state that does not join keeps its students' Pell as now; the federal offer stays open. Tribal colleges are paid in full by the federal government",
+  "vehicle": "R2",
+  "agency": "Education (Federal Student Aid); IRS; states; colleges",
+  "evidence": [
+   "EV-EDU-127",
+   "EV-EDU-136",
+   "EV-EDU-137",
+   "EV-EDU-138",
+   "EV-EDU-139",
+   "EV-EDU-221",
+   "EV-EDU-222",
+   "EV-EDU-308"
+  ],
+  "spec": "dossiers/agenda/education/4-specification.md"
+ },
+ {
+  "id": "EDU-5.05",
+  "title": "The $500 credit for dependent students",
+  "agenda": "EDU-5",
+  "status": "Decided (memo 3 part 2 (b), `DEC-2026-12-14-04`)",
+  "decisions": [
+   "DEC-2026-12-14-04"
+  ],
+  "parameters": "From tax year 2029, when the American Family Act ends the $500 credit for other dependents: a $500 credit (not indexed, as the old credit was not) for each dependent aged 19-23 enrolled at least half time, on the same terms as the old credit (in the child credit's phase-out), claimed on the return the family already files; enrollment confirmed from the Form 1098-T colleges already send",
+  "vehicle": "R2 (revenue title)",
+  "agency": "Education (Federal Student Aid); IRS; states; colleges",
+  "evidence": [
+   "EV-EDU-132",
+   "EV-EDU-134",
+   "EV-EDU-135"
+  ],
+  "spec": "dossiers/agenda/education/4-specification.md"
+ },
+ {
+  "id": "EDU-5.06",
+  "title": "Workforce Pell kept, with a fairer \"earning enough\" test",
+  "agenda": "EDU-5",
+  "status": "Decided (point 8, `DEC-2026-12-14-09`)",
+  "decisions": [
+   "DEC-2026-12-14-09"
+  ],
+  "parameters": "Workforce Pell stays as enacted (programs of 150 to under 600 clock hours, 8 to under 15 weeks, certified by the Governor as aligned with in-demand jobs) and keeps the 70% completion and 70% placement tests. The value-added earnings test (tuition and fees no higher than completers' median earnings three years on, adjusted for regional prices, minus 150% of the national poverty line) is loosened in four ways, from award year 2030-31, when it is first computed: (1) **a second way to pass:** a program also passes if its completers' median earnings rose, against their own earnings in the year before they enrolled (state wage records), by at least its tuition and fees over three years, so programs serving people with low prior earnings or in low-wage regions are judged on what they add; (2) **the benchmark follows place:** the 150%-of-poverty deduction is adjusted by the same regional price parity the earnings already use; (3) **no data is not a fail:** a program with fewer than 30 completers after pooling four years, which the 2026 rule leaves unmeasured, stays eligible, and the state may pool the same credential across its colleges; (4) **critical low-wage occupations:** a credential the state names for a job whose pay is set or raised by public payment (child care and pre-K under care part C's pay floor, direct care, emergency medical services) passes the earnings test while it meets the 70/70 tests. Continued enrollment in a further program counts as a placement. Cost: under $0.5B a year (working assumption: more programs eligible, at prorated short-program awards; `6-cost.md`)",
+  "vehicle": "R2",
+  "agency": "Education (Federal Student Aid); IRS; states; colleges",
+  "evidence": [
+   "EV-EDU-107",
+   "EV-EDU-160",
+   "EV-EDU-161",
+   "EV-EDU-162",
+   "EV-EDU-163",
+   "EV-EDU-164",
+   "EV-EDU-165",
+   "EV-EDU-166",
+   "EV-EDU-167",
+   "EV-EDU-168",
+   "EV-EDU-169"
+  ],
+  "spec": "dossiers/agenda/education/4-specification.md"
+ },
+ {
+  "id": "EDU-6.01",
+  "title": "The Department of Education and Opportunity",
+  "agenda": "EDU-6",
+  "status": "Decided (memo 4 C)",
+  "decisions": [],
+  "parameters": "The Department of Education is re-designated the Department of Education and Opportunity on October 1, 2030 (FY2031); every reference to the Department or the Secretary of Education in law means the new department. Its functions are listed in its organic act, office by office: elementary and secondary education, special education and rehabilitative services, postsecondary education, Federal Student Aid, career and adult education, the Institute of Education Sciences, the Office for Civil Rights, and, by transfer (EDU-6.05), workforce training and early learning. The programs moved out since 2025 return to it by October 1, 2029 (EDU-6.02)",
+  "vehicle": "Regular bill",
+  "agency": "Education (the successor department); Labor; HHS; OPM; OMB",
+  "evidence": [
+   "EV-EDU-040",
+   "EV-EDU-041",
+   "EV-EDU-042",
+   "EV-EDU-063"
+  ],
+  "spec": "dossiers/agenda/education/4-specification.md"
+ },
+ {
+  "id": "EDU-6.02",
+  "title": "No moves by agreement",
+  "agenda": "EDU-6",
+  "status": "Decided (memo 4 C, A's aims)",
+  "decisions": [],
+  "parameters": "The interagency agreements signed since 2025 that move the administration of the Department's statutory programs are void on enactment; programs, staff, records and unspent money return by October 1, 2029. No statutory function of the Department may be delegated to or performed by another agency by interagency agreement, the Economy Act or otherwise, except purchased support services (payroll, buildings, computing) that leave decisions with the Department; the bar covers civil-rights enforcement, which the 2026 omnibus's sec. 30113 model missed",
+  "vehicle": "Regular bill",
+  "agency": "Education (the successor department); Labor; HHS; OPM; OMB",
+  "evidence": [
+   "EV-EDU-040",
+   "EV-EDU-041",
+   "EV-EDU-042",
+   "EV-EDU-312"
+  ],
+  "spec": "dossiers/agenda/education/4-specification.md"
+ },
+ {
+  "id": "EDU-6.03",
+  "title": "Staffing floors",
+  "agenda": "EDU-6",
+  "status": "Decided (memo 4 C, A's aims)",
+  "decisions": [],
+  "parameters": "Statutory minimum full-time staff from FY2032 (working choice: the March 2025 levels the Department held before the cuts, then rising with its programs): the department as a whole not below 4,133 plus the transferred offices' staff; the Office for Civil Rights not below 575 and its 12 regional offices kept open; NCES not below 102 and IES at its January 2025 level (EDU-10.04); Federal Student Aid and the program offices at their January 2025 levels. Paid from CAP-7's booked line; a floor binds the Department's apportionment, so the Office of Management and Budget may not withhold the money that pays it",
+  "vehicle": "Regular bill",
+  "agency": "Education (the successor department); Labor; HHS; OPM; OMB",
+  "evidence": [
+   "EV-DEM-097",
+   "EV-EDU-039",
+   "EV-EDU-043",
+   "EV-EDU-045"
+  ],
+  "spec": "dossiers/agenda/education/4-specification.md"
+ },
+ {
+  "id": "EDU-6.04",
+  "title": "Civil-rights enforcement that survives a hostile Secretary",
+  "agenda": "EDU-6",
+  "status": "Decided (memo 4 C, B's aim)",
+  "decisions": [],
+  "parameters": "The Office for Civil Rights becomes an independent establishment within the department: (1) its head, the Commissioner for Civil Rights in Education, is appointed by the President with the Senate's consent for a fixed five-year term, and the President must give Congress the reasons for removing the Commissioner 30 days ahead (the inspectors general's rule); the statute does not rely on for-cause protection, which the Supreme Court has held does not survive for an officer who enforces the law (*Trump v. Slaughter*, 2026); (2) Title VI, Title IX, section 504, the age act and Title II of the ADA vest enforcement for education in the Commissioner by statute, not by delegation from the Secretary, including the power to start fund termination under 42 U.S.C. 2000d-1; the Secretary may not overrule or withdraw a finding; (3) its own budget line, sent to Congress as the Commissioner requests it alongside the President's figure (the inspectors general's model); (4) a public docket: every complaint, its stage and its days open; (5) **a right to sue**: a complainant whose complaint under those civil-rights statutes (Title VI, Title IX, section 504, the age act and Title II of the ADA) OCR has not resolved within 180 days may take it to federal court, with fees, as a person can after the EEOC's 180 days. It creates no action on the fund's conditions (EDU-1.03's effort and equity rules, EDU-2.02, EDU-6.06), which points 3 and 4 decided carry no private right of action; and it is a design choice beyond memo 4's text, listed for the L2 review and Espen (\"Open for Espen\", item 4). Item (5) works even if items (1)-(3) are weakened by a court or an administration",
+  "vehicle": "Regular bill",
+  "agency": "Education (the successor department); Labor; HHS; OPM; OMB",
+  "evidence": [
+   "EV-EDU-039",
+   "EV-EDU-065",
+   "EV-EDU-066",
+   "EV-EDU-067",
+   "EV-EDU-068"
+  ],
+  "spec": "dossiers/agenda/education/4-specification.md"
+ },
+ {
+  "id": "EDU-6.05",
+  "title": "The transfers",
+  "agenda": "EDU-6",
+  "status": "Decided (memo 4 C); dates a working choice",
+  "decisions": [],
+  "parameters": "Workforce training: on October 1, 2031 (FY2032), Labor's Workforce Innovation and Opportunity Act title I programs (adult, dislocated worker, youth), Job Corps and the Office of Apprenticeship with LAB-8's grants move to the department, with their staff, rules, grant agreements and money unchanged, joining WIOA's titles II and IV the Department already runs; unemployment insurance, wage insurance, the Employment Service, labor standards and BLS stay at Labor. Early learning: on October 1, 2034 (FY2035), after care part C's 2033-34 share step, HHS's Office of Child Care and Office of Head Start move, with every grant, rate and state plan unchanged and no gap in payment. Working choices on dates: each transfer waits until the program's own launch is past, so the move never lands in the year a program starts",
+  "vehicle": "Regular bill",
+  "agency": "Education (the successor department); Labor; HHS; OPM; OMB",
+  "evidence": [
+   "EV-EDU-064",
+   "EV-EDU-062"
+  ],
+  "spec": "dossiers/agenda/education/4-specification.md"
+ },
+ {
+  "id": "EDU-6.06",
+  "title": "No corporal punishment in schools that take the fund's new money",
+  "agenda": "EDU-6",
+  "status": "Decided (point 4)",
+  "decisions": [],
+  "parameters": "A state or district receiving the fund's increase above current law (EDU-1.01, 2.01, 4.01, 4.02) ensures no school it funds uses corporal punishment; enforced by the Office for Civil Rights through the increase; no private right of action",
+  "vehicle": "R2; fallback the organic act or ESEA rewrite",
+  "agency": "Education (the successor department); Labor; HHS; OPM; OMB",
+  "evidence": [
+   "EV-EDU-013",
+   "EV-EDU-014",
+   "EV-EDU-015"
+  ],
+  "spec": "dossiers/agenda/education/4-specification.md"
+ },
+ {
+  "id": "EDU-7.01",
+  "title": "Repeal prospectively",
+  "agenda": "EDU-7",
+  "status": "Decided (memo 5 A, `DEC-2026-12-14-06`)",
+  "decisions": [
+   "DEC-2026-12-14-06"
+  ],
+  "parameters": "Section 25F is repealed for contributions made after the date of enactment; credits earned before stand; scholarship organizations may pay promised scholarships to the end of the school year from their own funds. States keep their own programs",
+  "vehicle": "R2 (revenue title)",
+  "agency": "Treasury (IRS)",
+  "evidence": [
+   "EV-EDU-110",
+   "EV-EDU-111",
+   "EV-EDU-140",
+   "EV-EDU-142",
+   "EV-EDU-230",
+   "EV-EDU-231",
+   "EV-EDU-232",
+   "EV-EDU-233",
+   "EV-EDU-309"
+  ],
+  "spec": "dossiers/agenda/education/4-specification.md"
+ },
+ {
+  "id": "EDU-8.01",
+  "title": "Student-data and AI rules",
+  "agenda": "EDU-8",
+  "status": "Decided (memo 6 C, `DEC-2026-12-14-07`)",
+  "decisions": [
+   "DEC-2026-12-14-07"
+  ],
+  "parameters": "In programs paid by federal education money: no firm may control curricula or require exclusive platforms; no commercial use or sale of student data; a federal student data-breach portal run by the department; a risk framework for education technology, written by IES with NIST; a human reviews any automated decision about a student's placement, discipline, services or aid. Enforced through the funding agreements; no new state filing",
+  "vehicle": "AI-1's education title",
+  "agency": "Education (IES); NIST",
+  "evidence": [
+   "EV-EDU-310"
+  ],
+  "spec": "dossiers/agenda/education/4-specification.md"
+ },
+ {
+  "id": "EDU-8.02",
+  "title": "AI literacy and educator grants",
+  "agenda": "EDU-8",
+  "status": "Decided (memo 6 C)",
+  "decisions": [],
+  "parameters": "About $0.9B a year from FY2030: AI-literacy career-pathway consortia, school-leader training, multilingual AI literacy and capacity grants for minority-serving institutions (the AI bill's education titles)",
+  "vehicle": "R2 if scored as mandatory; else appropriations",
+  "agency": "Education (IES); NIST",
+  "evidence": [
+   "EV-EDU-310"
+  ],
+  "spec": "dossiers/agenda/education/4-specification.md"
+ },
+ {
+  "id": "EDU-10.01",
+  "title": "A National Center for Advanced Development in Education",
+  "agenda": "EDU-10",
+  "status": "Decided (memo 6 C)",
+  "decisions": [],
+  "parameters": "Inside IES, about $0.5B a year from FY2030, the NEED Act design: applied research and development on tools, including testing AI tools before they spread",
+  "vehicle": "R2 or appropriations",
+  "agency": "Education (IES, NCES)",
+  "evidence": [
+   "EV-EDU-236",
+   "EV-EDU-310"
+  ],
+  "spec": "dossiers/agenda/education/4-specification.md"
+ },
+ {
+  "id": "EDU-10.02",
+  "title": "State longitudinal data systems",
+  "agenda": "EDU-10",
+  "status": "Decided (memo 6 C)",
+  "decisions": [],
+  "parameters": "About $0.3B a year from FY2030 to restore and extend the state systems linking school, college and earnings records, under EDU-8.01's data rules",
+  "vehicle": "R2 or appropriations",
+  "agency": "Education (IES, NCES)",
+  "evidence": [
+   "EV-EDU-236"
+  ],
+  "spec": "dossiers/agenda/education/4-specification.md"
+ },
+ {
+  "id": "EDU-10.03",
+  "title": "Pre-registered independent evaluation",
+  "agenda": "EDU-10",
+  "status": "Decided (memo 6 C)",
+  "decisions": [],
+  "parameters": "0.5% of each major row (EDU-1.01, 2.01, 3.01, 4.01, 5.01, 5.04) reserved for an independent, pre-registered evaluation run by IES, its design published before the money flows; results published whatever they show",
+  "vehicle": "R2",
+  "agency": "Education (IES, NCES)",
+  "evidence": [
+   "EV-EDU-313",
+   "EV-EDU-043",
+   "EV-EDU-044",
+   "EV-EDU-046"
+  ],
+  "spec": "dossiers/agenda/education/4-specification.md"
+ },
+ {
+  "id": "EDU-10.04",
+  "title": "IES and NCES staffing floors",
+  "agenda": "EDU-10",
+  "status": "Decided (memo 6 C; memo 4 C)",
+  "decisions": [],
+  "parameters": "Part of EDU-6.03: NCES not below 102 staff and IES at its January 2025 level from FY2032",
+  "vehicle": "Regular bill",
+  "agency": "Education (IES, NCES)",
+  "evidence": [
+   "EV-EDU-043",
+   "EV-EDU-045"
+  ],
+  "spec": "dossiers/agenda/education/4-specification.md"
+ }
+]

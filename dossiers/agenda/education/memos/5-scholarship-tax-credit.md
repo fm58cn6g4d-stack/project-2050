@@ -1,6 +1,6 @@
 # Memo 5: The federal scholarship tax credit
 
-Role: decision memo for Espen, fork 5 of the education design (`../3-design.md`). Status: **open, recommended A; sent with memos 1-4 and 6 as one batch** (`README.md`). Sources are named in plain text; bracketed tags point to the evidence register (`../evidence.json`). The booked figure is the ledger's EDU-7 row (`models/data/inputs/ledger-bills.csv`), a project estimate, not a JCT score.
+Role: decision memo for Espen, fork 5 of the education design (`../3-design.md`). Status: **decided December 14, 2026: A** (`DEC-2026-12-14-06`); provision EDU-7.01. **Text below as sent** (`README.md`). Sources are named in plain text; bracketed tags point to the evidence register (`../evidence.json`). The booked figure is the ledger's EDU-7 row (`models/data/inputs/ledger-bills.csv`), a project estimate, not a JCT score.
 
 **This memo decides what the plan does with the private-school scholarship credit the 2025 reconciliation law created** (EDU-7).
 

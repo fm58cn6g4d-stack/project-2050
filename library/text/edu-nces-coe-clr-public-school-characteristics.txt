@@ -1,0 +1,640 @@
+Source: https://nces.ed.gov/programs/coe/indicator/clr
+Publisher: National Center for Education Statistics
+Retrieved: 2026-12-14
+Original SHA-256: 7e851c56fac714619246c316aa1ac66d58d838b32e9125fa9c7fcad4d963613a
+Rights: public domain (U.S. government work)
+Text version made by library/fetch_public.py; passages are verbatim.
+---
+COE - Characteristics of Public School Teachers
+Annual Reports and Information Staff (Annual Reports)
+Contact NCES
+EdNCES X
+EdNCES Facebook
+EdNCES LinkedIn
+EdNCES YouTube
+Collapse
+COE Indicators
+Family Characteristics
+Characteristics of Children’s Families
+Family Involvement in Education-Related Activities Outside of School
+Children in Rural Areas and Their Family Characteristics
+Educational Expectations and Involvement of Parents in Rural Areas
+Preprimary, Elementary, and Secondary Education
+Preprimary Education
+(4)
+Early Childhood Care Arrangements: Choices and Costs
+Home Literacy Activities With Young Children
+School Enrollment Rates of Young Children
+Early Childhood Care and Education Programs in Rural Areas
+Elementary and Secondary Enrollment
+(9)
+Public School Enrollment
+Public Charter School Enrollment
+English Learners in Public Schools
+Racial/Ethnic Enrollment in Public Schools
+Private School Enrollment
+Homeschooled Children and Reasons for Homeschooling
+Students With Disabilities
+Enrollment and School Choice in Rural Areas
+English Learners and Students with Disabilities in Rural Public Schools
+Schools and Districts
+(2)
+Characteristics of Elementary and Secondary Schools
+Concentration of Public School Students Eligible for Free or Reduced-Price Lunch
+School Crime and Safety
+Violent Deaths
+(1)
+Violent Deaths at School and Away From School, and Active Shooter Incidents
+Nonfatal Student and Teacher Victimization
+(4)
+Incidence of Nonfatal Victimization at School and Away From School
+Prevalence of Criminal Victimization at School
+Threats and Injuries With Weapons on School Property
+Teachers Threatened With Injury or Physically Attacked by Students
+School Environment
+(6)
+Criminal Incidents Recorded by Public Schools and Those Reported to Sworn Law Enforcement
+Discipline Problems Reported by Public Schools
+Students’ Reports of Gangs at School
+Students’ Reports of Hate-Related Words and Hate-Related Graffiti
+Student Bullying
+Teachers’ Reports of Disruptive Student Behaviors and Staff Rule Enforcement
+Fights, Weapons, and Illegal Substances
+(4)
+Physical Fights on School Property and Anywhere
+Students Carrying Weapons and Students’ Access to Firearms
+Students’ Use of Alcohol
+Marijuana Use and Illegal Drug Availability
+Fear and Avoidance
+(2)
+Students’ Perceptions of Personal Safety at School and Away From School
+Students’ Reports of Avoiding School Activities or Classes or Specific Places in School
+Discipline, Safety, and Health Practices
+(4)
+Serious Disciplinary Actions Taken by Public Schools
+Safety and Security Practices at Public Schools
+Students’ Reports of Safety and Security Measures Observed at School
+Prevalence of Mental Health Services Provided by Public Schools and Limitations in Schools’ Efforts to Provide Mental Health Services
+Technology
+(3)
+Impact of the Coronavirus Pandemic on the Elementary and Secondary Education System
+Children’s Internet Access at Home
+Rural Students’ Access to the Internet
+Teachers and Staff
+(10)
+Characteristics of Public School Teachers
+Characteristics of Traditional Public, Public Charter, and Private School Teachers
+Characteristics of Public School Teachers Who Completed Alternative Route to Certification Programs
+Teacher Openings in Elementary and Secondary Schools
+Characteristics of Public and Private School Principals
+Teacher Turnover: Stayers, Movers, and Leavers
+Principal Turnover: Stayers, Movers, and Leavers
+Staff in Rural Public Elementary and Secondary School Systems
+Characteristics, Attitudes, and Behaviors of Principals in Rural Schools
+Characteristics, Credentials, and Experiences of Teachers in Rural Schools
+Student Learning
+Assessments
+(8)
+Reading Performance
+Mathematics Performance
+Science Performance
+Technology and Engineering Literacy
+Reading and Mathematics Score Trends
+International Comparisons: Reading Literacy at Grade 4
+International Comparisons: Mathematics and Science Achievement at Grades 4 and 8
+International Comparisons: Reading, Mathematics, and Science Literacy of 15-Year-Old Students
+Courses and School Supports
+(4)
+Recovery From the Coronavirus Pandemic in K–12 Education
+High School Mathematics and Science Course Completion
+Career and Technical Education in the United States
+Career and Technical Education Programs in Rural High Schools
+High School Persistence and Completion
+(3)
+Status Dropout Rates
+High School Graduation Rates
+Public High School Graduation Rates in Rural Areas
+Finances and Governance
+(2)
+Public School Revenue Sources
+Public School Expenditures
+Postsecondary Education
+Postsecondary Students
+(8)
+Immediate College Enrollment Rate
+College Enrollment Rates
+Impact of the Coronavirus Pandemic on Fall Plans for Postsecondary Education
+Undergraduate Enrollment
+Postbaccalaureate Enrollment
+Characteristics of Postsecondary Students
+College Student Employment
+Postsecondary Enrollment Status of Youth From Rural Areas
+Institutions
+(1)
+Characteristics of Degree-Granting Postsecondary Institutions
+Campus Crime and Safety
+(2)
+Criminal Incidents at Postsecondary Institutions
+Hate Crime Incidents at Postsecondary Institutions
+Faculty and Staff
+(1)
+Characteristics of Postsecondary Faculty
+Completions and Graduation Rates
+(6)
+Postsecondary Certificates and Degrees Conferred
+Undergraduate Degree Fields
+Graduate Degree Fields
+Undergraduate Retention and Graduation Rates
+Postsecondary Outcomes for Nontraditional and Traditional Undergraduate Students
+Career and Technical Education in the United States
+Finances and Resources
+(6)
+Price of Attending an Undergraduate Institution
+Loans for Undergraduate Students and Debt for Bachelor’s Degree Recipients
+Sources of Financial Aid
+Trends in Student Loan Debt for Graduate School Completers
+Postsecondary Institution Revenues
+Postsecondary Institution Expenses
+Population Characteristics and Economic Outcomes
+Population Characteristics
+(3)
+Educational Attainment of Young Adults
+Nondegree Work Credentials and Work Experience Programs
+Educational Attainment in Rural Areas
+Economic Outcomes
+(5)
+Employment and Unemployment Rates by Educational Attainment
+Employment Outcomes of Bachelor’s Degree Holders
+Annual Earnings by Educational Attainment
+Young Adult Educational and Employment Outcomes by Family Socioeconomic Status
+Young Adults Neither Enrolled in School nor Working
+International Comparisons
+Assessments
+(3)
+International Comparisons: Reading Literacy at Grade 4
+International Comparisons: Mathematics and Science Achievement at Grades 4 and 8
+International Comparisons: Reading, Mathematics, and Science Literacy of 15-Year-Old Students
+Enrollment and Attainment
+(2)
+Enrollment Rates by Country
+International Educational Attainment
+Finances
+(1)
+Education Expenditures by Country
+School Crime and Safety
+Violent Deaths
+(1)
+Violent Deaths at School and Away From School, and Active Shooter Incidents
+Nonfatal Student and Teacher Victimization
+(4)
+Incidence of Nonfatal Victimization at School and Away From School
+Prevalence of Criminal Victimization at School
+Threats and Injuries With Weapons on School Property
+Teachers Threatened With Injury or Physically Attacked by Students
+School Environment
+(6)
+Criminal Incidents Recorded by Public Schools and Those Reported to Sworn Law Enforcement
+Discipline Problems Reported by Public Schools
+Students’ Reports of Gangs at School
+Students’ Reports of Hate-Related Words and Hate-Related Graffiti
+Student Bullying
+Teachers’ Reports of Disruptive Student Behaviors and Staff Rule Enforcement
+Fights, Weapons, and Illegal Substances
+(4)
+Physical Fights on School Property and Anywhere
+Students Carrying Weapons and Students’ Access to Firearms
+Students’ Use of Alcohol
+Marijuana Use and Illegal Drug Availability
+Fear and Avoidance
+(2)
+Students’ Perceptions of Personal Safety at School and Away From School
+Students’ Reports of Avoiding School Activities or Classes or Specific Places in School
+Discipline, Safety, and Health Practices
+(4)
+Serious Disciplinary Actions Taken by Public Schools
+Safety and Security Practices at Public Schools
+Students’ Reports of Safety and Security Measures Observed at School
+Prevalence of Mental Health Services Provided by Public Schools and Limitations in Schools’ Efforts to Provide Mental Health Services
+Campus Crime and Safety
+(2)
+Criminal Incidents at Postsecondary Institutions
+Hate Crime Incidents at Postsecondary Institutions
+Education Across America
+Family Characteristics
+(3)
+Rural Students’ Access to the Internet
+Educational Expectations and Involvement of Parents in Rural Areas
+Children in Rural Areas and Their Family Characteristics
+Educational Experiences
+(5)
+Early Childhood Care and Education Programs in Rural Areas
+English Learners and Students with Disabilities in Rural Public Schools
+Enrollment and School Choice in Rural Areas
+Career and Technical Education Programs in Rural High Schools
+College Preparatory Coursework in Rural High Schools
+School Resources and Staffing
+(6)
+Staff in Rural Public Elementary and Secondary School Systems
+Characteristics, Attitudes, and Behaviors of Principals in Rural Schools
+Characteristics, Credentials, and Experiences of Teachers in Rural Schools
+Teachers of English Learners in Rural Public and Private Schools
+Teachers of Students With Disabilities in Rural Public and Private Schools
+Difficulty Hiring Teachers in Rural Areas
+Educational Outcomes
+(3)
+Postsecondary Enrollment Status of Youth From Rural Areas
+Educational Attainment in Rural Areas
+Public High School Graduation Rates in Rural Areas
+Spotlight
+2023 Spotlights
+(2)
+Teacher Openings in Elementary and Secondary Schools
+Recovery From the Coronavirus Pandemic in K–12 Education
+2024 Spotlights
+(1)
+Career and Technical Education in the United States
+Spotlight Archive
+Related sites
+Condition of Education At a Glance
+Reader’s Guide
+Guide to Sources
+Glossary
+Go to
+the National Teacher and Principal Survey (NTPS) Website
+Digest Tables
+Annual Reports Publications & Products
+Fast Facts
+Family
+Characteristics
+Preprimary, Elementary,
+and Secondary Education
+Postsecondary
+Education
+Population Characteristics
+and Economic Outcomes
+International
+Comparisons
+School Crime
+and Safety
+Education Across
+America
+Spotlight
+Related
+sites
+Preprimary, Elementary, and Secondary Education
+Characteristics of Public School Teachers
+Last Updated: May 2023
+|
+Suggested citation
+Download PDF
+Download PDF
+Overall, public school teachers had higher educational attainment in 2020–21 than in 2011–12. Specifically, higher percentages of public school teachers in 2020–21 than in 2011–12 held a master’s degree (51 vs. 48 percent), an education specialist degree or certificate (8.4 vs. 7.6 percent), or a doctor’s degree (1.4 vs. 1.1 percent) as their highest degree. After adjusting for inflation, the average base salary for full-time public school teachers in 2020–21 ($61,600) was not measurably different than in 2011–12.
+In the 2020–21 school year, there were 3.8 million full- and part-time public school teachers, including 1.9 million elementary teachers and 1.9 million secondary teachers. 1 Overall, the number of public school teachers in 2020–21 was 11 percent higher than in 2011–12 (3.4 million). Specifically, at the elementary instructional level, the number of teachers was 9 percent higher in 2020–21 than in 2011–12 (1.7 million), and at the secondary instructional level, the number of teachers was 13 percent higher in 2020–21 than in 2011–12 (1.7 million). 2 Over the same period, public school enrollment in kindergarten through 12th grade increased 2 percent from 48.2 million students in fall 2011 to 49.2 million students in fall 2019, before dropping 2 percent to 48.1 million students in fall 2020, during the first full school year of the coronavirus pandemic.
+Select a subgroup characteristic from the drop-down menu below to view relevant text and figures.
+Educational attainment
+All available findings
+Educational attainment
+Grade level/Student level
+Race/ethnicity
+Sex or gender
+Time series
+Years of school experience
+Teacher Demographics
+Previous Finding
+Next Finding
+Select Another Subgroup Characteristic
+Figure 1. Percentage distribution of teachers in public elementary and secondary schools, by instructional level and sex: School year 2020–21
+Hover, click, and tap to see more for all figures on this page.
+Users can select any combination of available years and categories in any figure format (i.e., bar or table). The initial selection of years and categories may not be optimal in different views.
+CLOSE
+Modify figure
+Stacked Bar
+|
+Table
+A confidence interval is a range of values that describes the uncertainty surrounding an estimate. Throughout the Condition of Education , confidence intervals are calculated as the estimate +/- the margin of error, based on a 95 percent level of confidence. This means that there is 95 percent certainty that the range includes the true or actual value of the statistic.
+Confidence Interval
+Bar
+|
+Table
+Users can select years at irregular intervals. However, as a result, the distance between the data points will not be proportional to the number of years between them.
+X
+Embed this figure
+Copy
+NOTE:
+To estimate the margin of error, the standard error is scaled based on the desired level of confidence in the estimate.
+Throughout the Condition of Education , margins of error are produced based on a 95 percent level of confidence.
+Margin of error is calculated as 1.96*standard error.
+Excludes teachers who teach only prekindergarten. Data are based on a head count of full-time and part-time teachers rather than on the number of full-time-equivalent teachers. Teachers were classified as elementary or secondary on the basis of the grades they taught, rather than on the level of the school in which they taught. In general, elementary teachers include those teaching any of grades prekindergarten through grade 6 and those teaching multiple grades, with a preponderance of grades taught being kindergarten through grade 6. In general, secondary teachers include those teaching any of grades 7 through 12 and those teaching multiple grades, with a preponderance of grades taught being grades 7 through 12 and usually with no grade taught being lower than grade 5. Teachers were asked whether they were male or female. Although this variable is labeled “sex,” the questionnaire did not use either the term “gender” or the term “sex.”
+SOURCE: U.S. Department of Education, National Center for Education Statistics, National Teacher and Principal Survey (NTPS), “Public School Teacher Data File,” 2020–21. See Digest of Education Statistics 2022 , table 209.22 .
+Seventy-seven percent of public school teachers were female and 23 percent were male in 2020–21. The percentage of male teachers at the elementary instructional level (11 percent) was lower than the percentage at the secondary instructional level (36 percent). Overall, the distribution of public school teachers by sex was not measurably different in 2020–21 compared with 2011–12. 3
+[Time series
+]
+[Sex or gender]
+[Grade level/Student level]
+Previous Finding
+Next Finding
+Select Another Subgroup Characteristic
+Figure 2. Percentage distribution of teachers in public elementary and secondary schools and percentage distribution of kindergarten through 12th-grade students enrolled in public schools, by race/ethnicity: School year 2020–21
+Hover, click, and tap to see more for all figures on this page.
+Users can select any combination of available years and categories in any figure format (i.e., bar or table). The initial selection of years and categories may not be optimal in different views.
+CLOSE
+Modify figure
+Bar
+|
+Table
+A confidence interval is a range of values that describes the uncertainty surrounding an estimate. Throughout the Condition of Education , confidence intervals are calculated as the estimate +/- the margin of error, based on a 95 percent level of confidence. This means that there is 95 percent certainty that the range includes the true or actual value of the statistic.
+Confidence Interval
+Bar
+|
+Table
+Users can select years at irregular intervals. However, as a result, the distance between the data points will not be proportional to the number of years between them.
+X
+Embed this figure
+Copy
+† Not applicable.
+# Rounds to zero.
+1 Excludes teachers who teach only prekindergarten. Data are based on a head count of full-time and part-time teachers rather than on the number of full-time-equivalent teachers.
+2 Data are for fall 2020 and exclude prekindergarten students. Data represent the 50 states and the District of Columbia. Enrollment data for students not reported by race/ethnicity were prorated based on the known racial/ethnic composition of a state by grade to match state totals.
+NOTE:
+To estimate the margin of error, the standard error is scaled based on the desired level of confidence in the estimate.
+Throughout the Condition of Education , margins of error are produced based on a 95 percent level of confidence.
+Margin of error is calculated as 1.96*standard error.
+Race categories exclude persons of Hispanic ethnicity. Although rounded numbers are displayed, the figures are based on unrounded data. Detail may not sum to totals because of rounding.
+SOURCE: U.S. Department of Education, National Center for Education Statistics, National Teacher and Principal Survey (NTPS), “Public School Teacher Data File,” 2020–21; and Common Core of Data (CCD), “State Nonfiscal Survey of Public Elementary and Secondary Education,” 2020–21. See Digest of Education Statistics 2022 , tables 203.65 and 209.22 .
+In 2020–21, of all public school teachers,
+80 percent were White;
+9 percent were Hispanic;
+6 percent were Black;
+2 percent were Asian;
+2 percent were of Two or more races;
+Less than 1 percent were American Indian/Alaska Native; and
+Less than one-half of 1 percent were Pacific Islander.
+From 2011–12 to 2020–21, the share of public school teachers in each of the racial/ethnic groups changed by 2 percentage points or less. Specifically, lower percentages of public school teachers in 2020–21 than in 2011–12 were White (80 vs. 82 percent) or Black (6 vs. 7 percent). In contrast, higher percentages of public school teachers in 2020–21 than in 2011–12 were Hispanic (9 vs. 8 percent), Asian (2.4 vs. 1.8 percent), or of Two or more races (2 vs. 1 percent).
+[Time series
+]
+[Race/ethnicity
+]
+Previous Finding
+Next Finding
+Select Another Subgroup Characteristic
+In 2020–21, the proportion of K–12 public school teachers who were White (80 percent) was higher than the proportion of K–12 public school students who were White (46 percent), whereas the proportion of teachers of other racial/ethnic groups was lower than the proportion of students in those groups. For instance, 9 percent of public school teachers were Hispanic, compared with 28 percent of public school students.
+[Race/ethnicity
+]
+Previous Finding
+Next Finding
+Select Another Subgroup Characteristic
+Teacher Training and Experience
+Previous Finding
+Next Finding
+Select Another Subgroup Characteristic
+Figure 3. Percentage distribution of teachers in public elementary and secondary schools, by highest degree earned, certification type, and instructional level: School year 2020–21
+Hover, click, and tap to see more for all figures on this page.
+Users can select any combination of available years and categories in any figure format (i.e., bar or table). The initial selection of years and categories may not be optimal in different views.
+CLOSE
+Modify figure
+Bar
+|
+Table
+A confidence interval is a range of values that describes the uncertainty surrounding an estimate. Throughout the Condition of Education , confidence intervals are calculated as the estimate +/- the margin of error, based on a 95 percent level of confidence. This means that there is 95 percent certainty that the range includes the true or actual value of the statistic.
+Confidence Interval
+Bar
+|
+Table
+Users can select years at irregular intervals. However, as a result, the distance between the data points will not be proportional to the number of years between them.
+X
+Embed this figure
+Copy
+† Not applicable.
+# Rounds to zero.
+1 Education specialist degrees or certificates are generally awarded for 1 year’s work beyond the master’s level. Includes certificate of advanced graduate studies.
+2 Refers to certification of teachers to teach in the state where they are currently teaching. A teaching certificate is probationary if all requirements have been satisfied except completion of a probationary period. It is provisional or temporary if additional coursework, student teaching, or passage of a test is required to obtain regular certification. It is a waiver or emergency certificate if a certification program must be completed to continue teaching.
+NOTE:
+To estimate the margin of error, the standard error is scaled based on the desired level of confidence in the estimate.
+Throughout the Condition of Education , margins of error are produced based on a 95 percent level of confidence.
+Margin of error is calculated as 1.96*standard error.
+Excludes teachers who teach only prekindergarten. Data are based on a head count of full-time and part-time teachers rather than on the number of full-time-equivalent teachers. Teachers were classified as elementary or secondary on the basis of the grades they taught, rather than on the level of the school in which they taught. In general, elementary teachers include those teaching any of grades prekindergarten through grade 6 and those teaching multiple grades, with a preponderance of grades taught being kindergarten through grade 6. In general, secondary teachers include those teaching any of grades 7 through 12 and those teaching multiple grades, with a preponderance of grades taught being grades 7 through 12 and usually with no grade taught being lower than grade 5. Although rounded numbers are displayed, the figures are based on unrounded data. Detail may not sum to totals because of rounding.
+SOURCE: U.S. Department of Education, National Center for Education Statistics, National Teacher and Principal Survey (NTPS), “Public School Teacher Data File,” 2020–21. See Digest of Education Statistics 2022 , table 209.22 .
+Overall, public school teachers had higher educational attainment in 2020–21 than in 2011–12. 4 Specifically, higher percentages of public school teachers in 2020–21 than in 2011–12 held a postbaccalaureate degree as their highest degree, including,
+a master’s degree (51 vs. 48 percent);
+an education specialist degree or certificate 5 (8.4 vs. 7.6 percent); and
+a doctor’s degree (1.4 vs. 1.1 percent).
+Conversely, a lower percentage of public school teachers in 2020–21 than in 2011–12 held a bachelor’s degree as their highest degree (38 vs. 40 percent).
+[Time series
+]
+[Educational attainment]
+Previous Finding
+Next Finding
+Select Another Subgroup Characteristic
+In 2020–21, higher percentages of secondary teachers than of elementary teachers held a postbaccalaureate degree as their highest degree, including,
+a master’s degree (53 vs. 49 percent); and
+a doctor’s degree (2 vs. 1 percent).
+However, there was no measurable difference in the percentages of elementary and secondary teachers who held an education specialist degree or certificate.
+[Grade level/Student level]
+[Educational attainment]
+Previous Finding
+Next Finding
+Select Another Subgroup Characteristic
+In 2020–21, of all public school teachers,
+90 percent held a regular or standard state teaching certificate or advanced
+professional certificate;
+4 percent held a provisional or temporary certificate; 6
+3 percent held a probationary certificate; 7
+2 percent held no certification; and
+1 percent held a waiver or emergency certificate. 8
+A higher percentage of elementary than of secondary teachers held a regular certificate in 2020–21 (91 vs. 89 percent), while lower percentages of elementary than of secondary teachers held other types of certificates.
+[Grade level/Student level]
+[Educational attainment]
+Previous Finding
+Next Finding
+Select Another Subgroup Characteristic
+Figure 4. Percentage distribution of teachers in public elementary and secondary schools, by years of teaching experience: School years 2011–12 and 2020–21
+Hover, click, and tap to see more for all figures on this page.
+Users can select any combination of available years and categories in any figure format (i.e., bar or table). The initial selection of years and categories may not be optimal in different views.
+CLOSE
+Modify figure
+Bar
+|
+Table
+A confidence interval is a range of values that describes the uncertainty surrounding an estimate. Throughout the Condition of Education , confidence intervals are calculated as the estimate +/- the margin of error, based on a 95 percent level of confidence. This means that there is 95 percent certainty that the range includes the true or actual value of the statistic.
+Confidence Interval
+Bar
+|
+Table
+Users can select years at irregular intervals. However, as a result, the distance between the data points will not be proportional to the number of years between them.
+X
+Embed this figure
+Copy
+NOTE:
+To estimate the margin of error, the standard error is scaled based on the desired level of confidence in the estimate.
+Throughout the Condition of Education , margins of error are produced based on a 95 percent level of confidence.
+Margin of error is calculated as 1.96*standard error.
+Excludes teachers who teach only prekindergarten. Data are based on a head count of full-time and part-time teachers rather than on the number of full-time-equivalent teachers. Although rounded numbers are displayed, the figures are based on unrounded data. Detail may not sum to totals because of rounding.
+SOURCE: U.S. Department of Education, National Center for Education Statistics, Schools and Staffing Survey (SASS), “Public School Teacher Data File,” 2011–12; and National Teacher and Principal Survey (NTPS), “Public School Teacher Data File,” 2020–21. See Digest of Education Statistics 2020 , table 209.10 ; Digest of Education Statistics 2022 , table 209.22
+In 2020–21, of all public school teachers,
+7 percent had less than 3 years of teaching experience;
+29 percent had 3 to 9 years of experience;
+37 percent had 10 to 20 years of experience; and
+26 percent had more than 20 years of experience.
+A lower percentage of teachers in 2020–21 than in 2011–12 had 3 to 9 years of experience (29 vs. 33 percent), while the percentage who had more than 20 years of experience was higher in 2020–21 than in 2011–12 (26 vs. 23 percent). There were no measurable differences between 2011–12 and 2020–21 in the percentages of teachers with less than 3 years or 10 to 20 years of experience.
+[Time series
+]
+[Years of school experience]
+Previous Finding
+Next Finding
+Select Another Subgroup Characteristic
+Teacher Salaries
+Previous Finding
+Next Finding
+Select Another Subgroup Characteristic
+Figure 5. Average base salary for full-time teachers in public elementary and secondary schools, by years of full- and part-time teaching experience: School year 2020–21
+Hover, click, and tap to see more for all figures on this page.
+Users can select any combination of available years and categories in any figure format (i.e., bar or table). The initial selection of years and categories may not be optimal in different views.
+CLOSE
+Modify figure
+Bar
+|
+Table
+A confidence interval is a range of values that describes the uncertainty surrounding an estimate. Throughout the Condition of Education , confidence intervals are calculated as the estimate +/- the margin of error, based on a 95 percent level of confidence. This means that there is 95 percent certainty that the range includes the true or actual value of the statistic.
+Confidence Interval
+Bar
+|
+Table
+Users can select years at irregular intervals. However, as a result, the distance between the data points will not be proportional to the number of years between them.
+X
+Embed this figure
+Copy
+NOTE:
+To estimate the margin of error, the standard error is scaled based on the desired level of confidence in the estimate.
+Throughout the Condition of Education , margins of error are produced based on a 95 percent level of confidence.
+Margin of error is calculated as 1.96*standard error.
+Amounts presented in current 2020–21 dollars. Estimates are for regular full-time teachers only; they exclude other staff even when they have full-time teaching duties (regular part-time teachers, itinerant teachers, long-term substitutes, administrators, library media specialists, other professional staff, and support staff). Excludes teachers who teach only prekindergarten. Average base salary is for the school year; summer earnings are not included. Teachers who reported a base salary of zero are excluded.
+SOURCE: U.S. Department of Education, National Center for Education Statistics, National Teacher and Principal Survey (NTPS), “Public School Teacher Data File,” 2020–21. See Digest of Education Statistics 2022 , table 211.10 .
+The previous sections of this indicator explored characteristics of all full-time and part-time public school teachers. In this section, teacher salary information is presented only for regular full-time teachers in public schools. 9 In 2020–21, the average base salary (in current 2020–21 dollars) for full-time public school teachers was $61,600. 10 While salaries differ across the country, salary levels for teachers within states or school districts are often set based on teachers’ years of experience and education credentials (commonly referred to as “steps and lanes”). 11 , 12 These two factors are explored below.
+Previous Finding
+Next Finding
+Select Another Subgroup Characteristic
+Average base salaries for full-time public school teachers in 2020–21 were generally higher for those with more years of full- and part-time teaching experience, except for teachers with the most experience (average salaries for teachers with 20 to 24 years, 25 to 29 years, and 30 or more years of experience were not measurably different). Average base salaries, in current 2020–21 dollars, ranged from $45,900 for teachers with 1 year or less of experience to $72,700 for teachers with 25 to 29 years of experience.
+[Years of school experience]
+Previous Finding
+Next Finding
+Select Another Subgroup Characteristic
+Figure 6. Average base salary for full-time teachers in public elementary and secondary schools, by highest degree earned: School year 2020–21
+Hover, click, and tap to see more for all figures on this page.
+Users can select any combination of available years and categories in any figure format (i.e., bar or table). The initial selection of years and categories may not be optimal in different views.
+CLOSE
+Modify figure
+Bar
+|
+Table
+A confidence interval is a range of values that describes the uncertainty surrounding an estimate. Throughout the Condition of Education , confidence intervals are calculated as the estimate +/- the margin of error, based on a 95 percent level of confidence. This means that there is 95 percent certainty that the range includes the true or actual value of the statistic.
+Confidence Interval
+Bar
+|
+Table
+Users can select years at irregular intervals. However, as a result, the distance between the data points will not be proportional to the number of years between them.
+X
+Embed this figure
+Copy
+1 Education specialist degrees or certificates are generally awarded for 1 year’s work beyond the master’s level. Includes certificate of advanced graduate studies.
+NOTE:
+To estimate the margin of error, the standard error is scaled based on the desired level of confidence in the estimate.
+Throughout the Condition of Education , margins of error are produced based on a 95 percent level of confidence.
+Margin of error is calculated as 1.96*standard error.
+Amounts presented in current 2020–21 dollars. Estimates are for regular full-time teachers only; they exclude other staff even when they have full-time teaching duties (regular part-time teachers, itinerant teachers, long-term substitutes, administrators, library media specialists, other professional staff, and support staff). Excludes teachers who teach only prekindergarten. Average base salary is for the school year; summer earnings are not included. Teachers who reported a base salary of zero are excluded.
+SOURCE: U.S. Department of Education, National Center for Education Statistics, National Teacher and Principal Survey (NTPS), “Public School Teacher Data File,” 2020–21. See Digest of Education Statistics 2022 , table 211.10 .
+Average base salaries for full-time public school teachers in 2020–21 were generally higher for those with higher levels of educational attainment. For example, in 2020–21 the average base salary (in current 2020–21 dollars) for teachers with a doctor’s degree ($71,300) was
+36 percent higher than the salary of teachers with a bachelor’s degree ($52,500);
+6 percent higher than the salary of teachers with a master’s degree ($67,000);
+and
+1 percent higher than the salary of teachers with an education specialist degree
+or certificate ($70,500).
+[Educational attainment]
+Previous Finding
+Next Finding
+Select Another Subgroup Characteristic
+In 2020–21, the average base salary (in current 2020–21 dollars) for full-time public school teachers was lower for elementary teachers ($60,500) than for secondary teachers ($62,700). Female teachers had a lower average base salary than male teachers ($61,100 vs. $63,100). By race/ethnicity, the average base salary was highest for Asian teachers ($70,200) and lowest for American Indian/Alaska Native teachers ($52,100). In addition, the average salaries for Hispanic ($62,100) and White ($61,600) teachers were higher than the average salary for Black teachers ($59,000).
+[Race/ethnicity
+]
+[Sex or gender]
+[Grade level/Student level]
+Previous Finding
+Next Finding
+Select Another Subgroup Characteristic
+The average base salary for full-time public school teachers in 2020–21 can be compared with average base salaries in previous years using a constant dollar adjustment. 13 In terms of constant 2020–21 dollars, the average base salary for full-time public school teachers was not measurably different in 2020–21 than in 2011–12.
+[Time series
+]
+Previous Finding
+Next Finding
+Select Another Subgroup Characteristic
+1
+Excludes teachers who teach only prekindergarten. Data are based on a head count of full-time and part-time teachers rather than on the number of full-time-equivalent teachers. Teachers were classified as elementary or secondary on the basis of the grades they taught, rather than on the level of the school in which they taught. In general, elementary teachers include those teaching any of grades prekindergarten through grade 6 and those teaching multiple grades, with a preponderance of grades taught being kindergarten through grade 6. In general, secondary teachers include those teaching any of grades 7 through 12 and those teaching multiple grades, with a preponderance of grades taught being grades 7 through 12 and usually with no grade taught being lower than grade 5.
+2
+Percent changes are calculated using unrounded counts.
+3
+Teachers were asked whether they were male or female. Although the text refers to “sex,” the questionnaire did not use either the term “gender” or the term “sex.”
+4
+Level of educational attainment refers to the highest degree earned.
+5
+Education specialist degrees or certificates are generally awarded for 1 year’s work beyond the master’s level. Includes certificate of advanced graduate studies.
+6
+A teaching certificate is provisional or temporary if additional coursework, student teaching, or passage of a test is required to obtain regular certification.
+7
+A teaching certificate is probationary if all requirements have been satisfied except completion of a probationary period.
+8
+A teaching certificate is a waiver or emergency certificate if a certification program must be completed to continue teaching.
+9
+Salary data are presented for regular, full-time public school teachers only; the data exclude other staff even when they have full-time teaching duties (regular part-time teachers, itinerant teachers, long-term substitutes, administrators, library media specialists, other professional staff, and support staff).
+10
+Average base salary is for the school year; summer earnings are not included. Teachers who reported a base salary of zero are excluded.
+11
+Tran, H., and Buckman, D.G. (2020). The Relationship Between Districts’ Teacher Salary Schedule Structures and the Qualifications of Their Teacher Staffing Profile. Journal of School Administration Research and Development, 5 (1), 6–15.
+12
+Griffith, M. (2016). Policy Analysis: State Teacher Salary Schedules . Denver, CO: Education Commission of the States. Retrieved November 7, 2022, from https://www.ecs.org/wp-content/uploads/State-Teacher-Salary-Schedules-1.pdf .
+13
+Constant dollar estimates are based on the Consumer Price Index, prepared by the Bureau of Labor Statistics, U.S. Department of Labor, adjusted to a school-year basis.
+Supplemental Information
+Related Indicators and Resources
+Characteristics of Elementary and Secondary Schools
+Characteristics of Public School Principals
+Characteristics of Public School Teachers Who Completed Alternative Route to Certification Programs [The Condition of Education 2018 Spotlight]
+Public School Enrollment
+Spotlight A: Characteristics of Public School Teachers by Race/Ethnicity [Status and Trends in the Education of Racial and Ethnic Groups]
+Teacher Turnover: Stayers, Movers, and Leavers [web-only]
+CLOSE
+Data Sources
+Common Core of Data (CCD) ,
+Schools and Staffing Survey (SASS) ,
+National Teacher and Principal Survey (NTPS)
+CLOSE
+Reference Tables
+Table 203.65 (Digest 2022) : Enrollment in public elementary and secondary schools, by level, grade, and race/ethnicity: Selected years, fall 1999 through fall 2021;
+Table 209.22 (Digest 2022) : Number and percentage distribution of teachers in public elementary and secondary schools, by instructional level and selected teacher and school characteristics: 1999-2000, 2017-18, and 2020-21;
+Table 211.10 (Digest 2022) : Average total income, base salary, and other sources of school and nonschool income for full-time teachers in public and private elementary and secondary schools, by selected characteristics: 2020-21;
+Table 211.20 (Digest 2022) : Average base salary for full-time teachers in public elementary and secondary schools, by highest degree earned and years of teaching experience: Selected years, 1990-91 through 2020-21;
+Table 209.10 (Digest 2020) : Number and percentage distribution of teachers in public and private elementary and secondary schools, by selected teacher characteristics: Selected years, 1987-88 through 2017-18
+CLOSE
+Glossary Terms
+Doctor's degree
+Educational attainment
+Education specialist/professional diploma
+Master's degree
+Public school
+CLOSE
+Previous Versions of This Indicator
+Characteristics of Public School Teachers – May 2021
+Characteristics of Public School Teachers – May 2020
+Characteristics of Public School Teachers – May 2019
+Characteristics of Public School Teachers – May 2018
+Teachers and Pupil/Teacher Ratios – May 2017
+Teachers and Pupil/Teacher Ratios – May 2016
+Teachers and Pupil/Teacher Ratios – May 2015
+Teachers and Pupil/Teacher Ratios – April 2014
+Teachers and Pupil/Teacher Ratios – January 2013
+CLOSE
+Suggested Citation
+National Center for Education Statistics. (2023).
+Characteristics of Public School Teachers. Condition of Education . U.S. Department of Education, Institute of Education Sciences.
+Retrieved [date], from https://nces.ed.gov/programs/coe/indicator/clr .
+Explore another topic
+Explore by subgroup
+Back to Top
