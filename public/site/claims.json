@@ -3126,12 +3126,12 @@
    "n": 114,
    "kind": "output",
    "id": "levels",
-   "figure": "342 items",
+   "figure": "350 items",
    "statement": "Adopted items (status decided or chosen) in the agenda register, counted by home dossier and level",
    "source": {
     "file": "agenda/agenda.csv",
     "kind": "levels",
-    "detail": "status in ['decided', 'chosen'], by home dossier and level: 342 adopted items in 17 homes"
+    "detail": "status in ['decided', 'chosen'], by home dossier and level: 350 adopted items in 17 homes"
    },
    "used_in": [
     "plan promise-floor",
@@ -3170,12 +3170,12 @@
    "n": 116,
    "kind": "output",
    "id": "items-later",
-   "figure": "94",
+   "figure": "102",
    "statement": "Adopted items homed in the later-wave topics (education and wave three), agenda register",
    "source": {
     "file": "agenda/agenda.csv",
     "kind": "count",
-    "detail": "rows where {'status': ['decided', 'chosen'], 'home_dossier': ['agenda/ai', 'agenda/amendments', 'agenda/competition', 'agenda/education', 'agenda/executive-power', 'agenda/national-security', 'agenda/public-safety', 'agenda/rights', 'agenda/social-security']}: 94"
+    "detail": "rows where {'status': ['decided', 'chosen'], 'home_dossier': ['agenda/ai', 'agenda/amendments', 'agenda/competition', 'agenda/education', 'agenda/executive-power', 'agenda/national-security', 'agenda/public-safety', 'agenda/rights', 'agenda/social-security']}: 102"
    },
    "used_in": [
     "plan promises"
@@ -4090,12 +4090,12 @@
    "n": 165,
    "kind": "output",
    "id": "items-adopted",
-   "figure": "342",
+   "figure": "350",
    "statement": "Adopted items in the agenda register (status decided or chosen)",
    "source": {
     "file": "agenda/agenda.csv",
     "kind": "count",
-    "detail": "rows where {'status': ['decided', 'chosen']}: 342"
+    "detail": "rows where {'status': ['decided', 'chosen']}: 350"
    },
    "used_in": [
     "plan open-levels"
@@ -4120,12 +4120,12 @@
    "n": 167,
    "kind": "output",
    "id": "items-l2",
-   "figure": "143",
+   "figure": "168",
    "statement": "Adopted items at L2, designed (agenda register)",
    "source": {
     "file": "agenda/agenda.csv",
     "kind": "count",
-    "detail": "rows where {'status': ['decided', 'chosen'], 'level': 'L2'}: 143"
+    "detail": "rows where {'status': ['decided', 'chosen'], 'level': 'L2'}: 168"
    },
    "used_in": [
     "plan open-levels"
@@ -4135,12 +4135,12 @@
    "n": 168,
    "kind": "output",
    "id": "items-l1",
-   "figure": "133",
+   "figure": "116",
    "statement": "Adopted items at L1, a direction (agenda register)",
    "source": {
     "file": "agenda/agenda.csv",
     "kind": "count",
-    "detail": "rows where {'status': ['decided', 'chosen'], 'level': 'L1'}: 133"
+    "detail": "rows where {'status': ['decided', 'chosen'], 'level': 'L1'}: 116"
    },
    "used_in": [
     "plan open-levels"
