@@ -9,7 +9,7 @@ Role: section 8 of the education dossier: for each decided row, the finding that
 | Toward 40% (EDU-2.03) | Evidence that the local offset rule was not the leak (ED's 2010 data had reporting errors [EV-EDU-075]) | Drop item 2; the rest stands | No |
 | Meals (EDU-3.01) | Participation falls or costs exceed the booked path by more than 10% | Review reimbursement indexing, not universality (`DEC-2026-12-06-06`) | No |
 | Hard-to-staff pay (EDU-4.01) | The evaluation (EDU-10.03) finds no fall in turnover in eligible schools after three years; or the eligible group is much larger than 1.9 million full-time equivalents | Narrow to the fields and schools where it works; Espen decides the size (`6-cost.md` part 7) | **Proposed:** size runs above estimate; backup: narrow eligibility |
-| Pell $9,500 (EDU-5.01) | Tuition rising with Pell at public colleges, against the evidence that grants show the least capture [EV-EDU-224] | Point 8's open half, a price condition (EDU-5D), comes back to Espen | No |
+| Pell $9,500 (EDU-5.01) | Tuition rising with Pell at public colleges, against the evidence that grants show the least capture [EV-EDU-224] | A price condition (EDU-5D, not taken in `DEC-2026-12-14-12`) comes back to Espen | No |
 | Pell kept whole (EDU-5.02) | A 2027-28 appropriation closes the shortfall | It falls away: up to −0.9 points | No |
 | Repayment (EDU-5.03) | A CBO score above $10B a year | Narrow the 150% line first | No |
 | Free community college (EDU-5.04) | Few states join; or enrollment rises without completion (Tennessee's earnings result [EV-EDU-222]) | Raise the federal share for joining states; add completion supports from EDU-4's pipeline lessons | **Proposed:** take-up and cost; backup: an income limit (`6-cost.md` part 7) |

@@ -1,6 +1,6 @@
 # Education: design choices
 
-Role: section 3 of the education dossier: the baseline in 2029, what is already settled, the real forks with a decision memo for each in `memos/`, and the narrower points as a numbered yes-or-no list. Status: draft (stage I step I-1), **decided by Espen on December 14, 2026** (`DEC-2026-12-14-01` to `-09`; see "Decided" below each fork and point). Level: the rows Espen decided are at L2 (`agenda/agenda.csv`); sections 4-9 write them (stage I step I-2). Point 8's other half (no new price condition on Pell) was not answered and stays open; nothing here is adopted by silence.
+Role: section 3 of the education dossier: the baseline in 2029, what is already settled, the real forks with a decision memo for each in `memos/`, and the narrower points as a numbered yes-or-no list. Status: draft (stage I step I-1), **decided by Espen on December 14, 2026** (`DEC-2026-12-14-01` to `-09`, and `-12` for point 8's other half; see "Decided" below each fork and point). Level: the rows Espen decided are at L2 (`agenda/agenda.csv`); sections 4-9 write them (stage I step I-2). Point 8's other half (no new price condition on Pell) was answered yes after step I-2 (`DEC-2026-12-14-12`); nothing here is adopted by silence.
 
 ## How to read this section
 
