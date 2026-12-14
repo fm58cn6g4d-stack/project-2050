@@ -1,0 +1,93 @@
+Source: https://nces.ed.gov/surveys/ntps/estable/table/ntps/ntps2021_7181_t12n
+Publisher: National Center for Education Statistics
+Retrieved: 2026-12-14
+Original SHA-256: d8e2ed3d41f9d405c72b0ac1b97962008ade4f08b344a24c091e72241180a0f8
+Rights: public domain (U.S. government work)
+Text version made by library/fetch_public.py; passages are verbatim.
+---
+Percentage distribution of teachers' selected main teaching assignment, age, and sex and average age in years, by school type and selected main teaching assignment: 2020–21
+Back
+Excel
+SE Excel
+Percentage distribution of teachers' selected main teaching assignment, age, and sex and average age in years, by school type and selected main teaching assignment: 2020–21
+Age category (percent)
+Sex (percent) 1
+School type and selected main teaching assignment
+Percent of teachers
+Average age (years)
+Younger than 30 years
+30–39 years
+40–49 years
+50–59 years
+60 years or older
+Male
+Female
+All schools
+100.0 43.1 14.3 26.6 28.0 22.1 8.9 23.7 76.3
+Selected main teaching assignment
+General education 2
+47.9 42.5 15.6 27.2 28.1 21.3 7.8 10.6 89.4
+Humanities 3
+18.4 43.9 12.6 26.0 27.7 23.7 10.0 26.8 73.2
+Arts and music 4
+7.1 42.5 17.0 28.4 24.7 19.4 10.6 32.5 67.5
+Behavioral & social sciences 5
+2.7 42.7 15.5 25.9 28.0 22.6 8.0 52.9 47.1
+Career, technical, & vocational education 6
+3.9 45.9 7.9 24.0 28.4 27.1 12.7 45.2 54.8
+Mathematics & computer science 7
+8.1 43.0 15.2 26.0 27.5 22.6 8.7 36.2 63.8
+Natural sciences 8
+6.8 43.5 13.2 25.3 30.2 22.2 9.2 39.5 60.5
+Other 9
+5.2 44.4 10.1 26.0 30.3 23.7 10.0 50.3 49.7
+Public schools
+100.0 42.8 14.4 27.1 28.4 22.2 7.9 23.6 76.4
+Selected main teaching assignment
+General education 2
+48.6 42.3 15.5 27.7 28.4 21.5 6.9 10.7 89.3
+Humanities 3
+18.1 43.6 12.8 26.5 28.1 23.3 9.2 26.6 73.4
+Arts and music 4
+6.8 41.4 18.3 30.0 25.2 18.4 8.1 33.5 66.5
+Behavioral & social sciences 5
+2.7 42.7 15.8 24.9 28.4 23.6 7.4 52.9 47.1
+Career, technical, & vocational education 6
+4.3 46.0 7.8 24.0 28.3 27.2 12.7 45.0 55.0
+Mathematics & computer science 7
+7.9 42.7 15.1 26.6 28.2 23.0 7.2 35.7 64.3
+Natural sciences 8
+6.7 43.3 13.2 25.6 30.8 22.1 8.3 39.4 60.6
+Other 9
+4.8 44.6 9.4 25.3 31.0 24.7 9.5 51.1 48.9
+Private schools
+100.0 45.3 14.0 22.8 24.8 21.4 17.0 24.3 75.7
+Selected main teaching assignment
+General education 2
+41.7 44.6 16.6 22.2 25.6 19.1 16.4 9.0 91.0
+Humanities 3
+20.5 46.3 11.2 22.3 24.3 26.5 15.8 28.6 71.4
+Arts and music 4
+9.7 48.5 9.2 19.3 21.5 25.0 25.1 26.7 73.3
+Behavioral & social sciences 5
+2.4 42.7 13.0 ! 35.6 24.5 13.4 13.5 53.3 46.7
+Career, technical, & vocational education 6
+0.9 44.6 10.0 ! 20.9 34.0 22.5 12.6 ! 53.8 46.2
+Mathematics & computer science 7
+9.3 45.6 16.3 21.5 22.3 20.1 19.8 39.3 60.7
+Natural sciences 8
+7.3 45.2 13.0 22.7 25.6 22.6 16.1 39.9 60.1
+Other 9
+8.2 43.5 13.2 28.9 27.0 18.6 12.2 46.4 53.6
+! Interpret data with caution. The coefficient of variation (CV) for this estimate is between 30 percent and 50 percent (i.e., the standard error is at least 30 percent and less than 50 percent of the estimate).
+1 Teachers were asked whether they were male or female. Although this variable is labeled “sex,” the questionnaire did not use the terms either “gender” or “sex.”
+2 General education includes early childhood or pre-K, elementary grades, middle grades, and special education.
+3 Humanities includes art history, communications, composition, English, language arts, literature or literary criticism, reading, ESL or bilingual education, foreign languages, area or ethnic studies, government or civics, history, Native American studies, and philosophy.
+4 Arts and music includes art or arts and crafts, dance, drama or theatre, and music.
+5 Behavioral & social sciences includes social studies, anthropology, economics, geography, political science, psychology, sociology, and other social sciences.
+6 Career, technical, & vocational education includes agriculture and natural resources, business management, business support, marketing and distribution, healthcare occupations, construction trades, engineering, or science technologies, mechanics and repair, manufacturing or precision production, communications and related technologies, personal and public services, family and consumer sciences education, industrial arts or technology education, and other career or technical education.
+7 Mathematics & computer science includes algebra I, algebra II, algebra III, basic and general mathematics, business and applied math, calculus and pre-calculus, computer science, geometry, pre-algebra, statistics and probability, and trigonometry.
+8 Natural sciences includes sciences (general), biology or life sciences, chemistry, earth science, engineering, integrated science, physical sciences, physics, and other natural sciences.
+9 Other includes journalism, speech, health education, physical education, driver education, library or information science, military science or ROTC, religious studies, and "other."
+NOTE: Data are weighted estimates of the population. Teachers include regular full-time, part-time, itinerant, and long-term substitute teachers in both public and private schools. Administrators, library media specialists or librarians, other professional staff, and support staff who teach are not included. Detail may not sum to totals because of rounding.
+SOURCE: U.S. Department of Education, National Center for Education Statistics, National Teacher and Principal Survey (NTPS), "Public School Teacher and Private School Teacher Data Files," 2020–21.

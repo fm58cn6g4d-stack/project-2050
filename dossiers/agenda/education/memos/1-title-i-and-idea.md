@@ -1,6 +1,6 @@
 # Memo 1: Title I and special education: how much, and where
 
-Role: decision memo for Espen, fork 1 of the education design (`../3-design.md`). Status: **open, recommended A; sent with memos 2-6 as one batch** (`README.md`). Sources are named in plain text; bracketed tags point to the evidence register (`../evidence.json`). Booked figures come from the budget model's education fund (`models/data/recovery-budget.json`, `education_components`, case `mixed`), nominal dollars by federal fiscal year. Shares of special-education cost are this project's arithmetic, not an official estimate.
+Role: decision memo for Espen, fork 1 of the education design (`../3-design.md`). Status: **decided December 14, 2026: A, with a direction to seek cost-effective ways to IDEA's 40% share** (`DEC-2026-12-14-01`); written as provisions EDU-1.01 and EDU-2.01 to 2.03 (`../4-specification.md`). **Text below as sent** (`README.md`). Sources are named in plain text; bracketed tags point to the evidence register (`../evidence.json`). Booked figures come from the budget model's education fund (`models/data/recovery-budget.json`, `education_components`, case `mixed`), nominal dollars by federal fiscal year. Shares of special-education cost are this project's arithmetic, not an official estimate.
 
 **This memo decides the plan's promise to schools on the two big federal formulas:** Title I, which sends money to schools with many children from low-income families, and IDEA Part B, which helps pay for special education.
 

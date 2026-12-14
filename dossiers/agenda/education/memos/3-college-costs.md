@@ -1,6 +1,6 @@
 # Memo 3: Paying for college: Pell, loan repayment, and students' living costs
 
-Role: decision memo for Espen, fork 3 of the education design (`../3-design.md`). Status: **open, recommended B for part 1 and (b) for part 2; sent with memos 1, 2 and 4-6 as one batch** (`README.md`). Sources are named in plain text; bracketed tags point to the evidence register (`../evidence.json`). The booked figure is the ledger's EDU-5 row (`models/data/inputs/ledger-bills.csv`; by year in `models/data/inputs/fiscal-years.csv`), a project estimate. Option costs are this project's arithmetic, not official scores.
+Role: decision memo for Espen, fork 3 of the education design (`../3-design.md`). Status: **decided December 14, 2026: part 1 B with free community college as well; part 2 (b), with (c) estimated and compared** (`DEC-2026-12-14-03`, `-04`); provisions EDU-5.01 to 5.05; the comparison is `../6-cost.md`, part 5. **Text below as sent** (`README.md`). Sources are named in plain text; bracketed tags point to the evidence register (`../evidence.json`). The booked figure is the ledger's EDU-5 row (`models/data/inputs/ledger-bills.csv`; by year in `models/data/inputs/fiscal-years.csv`), a project estimate. Option costs are this project's arithmetic, not official scores.
 
 **This memo decides what EDU-5's money buys,** and answers Espen's direction that the education dossier address college students' costs, including those the dropped $500 credit for other dependents covered (`DEC-2026-11-12-09`).
 

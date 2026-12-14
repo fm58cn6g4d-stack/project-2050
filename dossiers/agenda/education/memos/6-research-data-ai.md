@@ -1,6 +1,6 @@
 # Memo 6: Research, data, and AI in schools
 
-Role: decision memo for Espen, fork 6 of the education design (`../3-design.md`). Status: **open, recommended B; sent with memos 1-5 as one batch** (`README.md`). Sources are named in plain text; bracketed tags point to the evidence register (`../evidence.json`). Costs are this project's estimates, not official scores.
+Role: decision memo for Espen, fork 6 of the education design (`../3-design.md`). Status: **decided December 14, 2026: C** (`DEC-2026-12-14-07`); provisions EDU-8.01, 8.02 and EDU-10.01 to 10.04. **Text below as sent** (`README.md`). Sources are named in plain text; bracketed tags point to the evidence register (`../evidence.json`). Costs are this project's estimates, not official scores.
 
 **This memo designs the two rows Espen held "until designed" in the P4 trims** (`DEC-2026-12-06-02`, row 8): EDU-8, AI in education and student data, and with it EDU-10, education research and evaluation. Both are booked at zero now; before the hold they were about $0.015 trillion over FY2030-39 together (legacy file, 2026) [EV-EDU-310].
 

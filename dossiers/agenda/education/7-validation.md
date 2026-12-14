@@ -1,0 +1,41 @@
+# Education: validation
+
+Role: section 7 of the education dossier: what the model runs show, how the figures compare with outside benchmarks, what the models miss, and the strongest objections answered. Status: draft (stage I step I-2), not yet reviewed. Outcomes checked: OUT-01 (child poverty: meals and Summer EBT), OUT-09 (a government that delivers: the department and its civil-rights office) and OUT-11 (the fiscal and fairness tests). The outcomes record has no education outcome of its own (attainment, learning or college completion); `README.md` puts that question to the board.
+
+## 1. Model runs
+
+- **The booked education fund** (`models/data/recovery-budget.json`, case `mixed`): solvent in every year to FY2056, with outlays of $394.9B in FY2040 and $677.1B in FY2056, and a reserve of $411.9B in FY2040 (1.04 years of outlays) and $2,802B in FY2056 (4.14 years). Espen's answers change what the fund pays by about $12B a year (EDU-4.01, 4.02) and $2.4B once (the hold-harmless), well inside the reserve's growth; at the held 1.65 rate the reserve keeps rising. Every change still moves debt in full, because the fund's reserve counts against borrowing (`6-cost.md`, "How to read this section").
+- **The fund's reserve against the settlement.** The settlement still describes the fund as "solvent at 1.65 points, with a reserve of $46B in FY2040, about five weeks of outlays" (`dossiers/foundations/fair-financing/2-settlement.md`, part 9, "Social Security, HI and the education fund"). That was memo G7's figure before the P4 trims (`DEC-2026-12-06-02` rows 8-10 and 12) cut the fund's outlays while its rate was held (`DEC-2026-12-06-04`). The booked reserve is now about nine times that in FY2040 and passes four years of outlays by FY2056. **Checked: no cost is hidden by it.** Stage 2's close found the reserve counts against borrowing, as expected (`R07-R17-stage2-close.md`, batch 9: −0.09 against a feared +2.0). The settlement's sentence is stale text, for fair financing to update (README, "For the board"). Whether a reserve of four years should lower the rate, the general fund's 30% share, or carry the step to IDEA's 40% is a financing question, not this dossier's; on the plan's accounting none of them is free, since each moves debt in full.
+- **Quick estimates** (`6-cost.md`): the decided rows add about +2.9 points of FY2056 debt (96.6% → about 99.6%) and about +1.0 point in FY2040. The goal passes, narrowly. A model run comes with booking.
+- **Household tests:** not estimated. The household model does not carry EDU-5 by fifth; school money is a service, which A2 does not count. The student credit lands mostly on middle-income families, where F2 is thinnest; the living allowance would land at the bottom.
+
+## 2. Benchmarks
+
+| Figure | This dossier | Outside | Verdict |
+| --- | --- | --- | --- |
+| Free community college | $13-15B a year (EDU-5.04) | The 2021 White House proposal: $109B for two years of free community college, about 5.5 million students if every state joined (a proposal price, not a score) [EV-EDU-138]; The Century Foundation read it as ten years [EV-EDU-139] | Ours is the proposal grown to 2031 prices and enrollment; no CBO score exists |
+| Pell kept whole | $10-13B a year | CRFB reading CBO: $104-132B over the decade [EV-EDU-128]; CRS on CBO's earlier figures [EV-EDU-129] | Consistent |
+| Living allowance, $1,000 to max-eligible students | $3-4.5B a year | CBO: the $1,060 add-on costs about $5.3B a year [EV-EDU-155]; about $500M per $100 on the maximum [EV-EDU-156] [EV-EDU-157] | Consistent: about half the recipients |
+| Hard-to-staff supplement | about $11B for about 2.2 million teachers | Memo 2's $5B for 1 million; legacy floor $12-20B [EV-EDU-302] | Memo 2 was low; corrected in `6-cost.md` part 3 |
+| Department transition | about $1B once | CBO for DHS: $3-4.5B over five years for 170,000 people [EV-EDU-060] [EV-EDU-061]; the 1980 department paid its own transition from administrative funds [EV-EDU-063] | Within the range scaled to size |
+| IDEA's share | about 28% by FY2040 | CRS: 10.2% of per-pupil spending in FY2025 [EV-EDU-070]; the Full Funding Act: $69.6B by FY2035 [EV-EDU-071] | The booked path is about two thirds of the way to 40% |
+| Scholarship-credit repeal | about $4B a year saved (booked) | JCT about $26B over FY2025-34 [EV-EDU-111]; Treasury: nearly $26B a year of gifts by 2030 [EV-EDU-142] | Booked at JCT's scale; Treasury's would make the saving larger |
+| Workforce Pell's test | under $0.5B a year to loosen | The Department's own analysis: at most 46% of certificate programs could pass the earnings test [EV-EDU-164]; North Carolina expects about 4% of its short programs to qualify, on the other screens [EV-EDU-167] | Few programs, small awards: small cost |
+
+## 3. What the models miss
+
+- **Per-pupil spending growth.** IDEA's promise is a share (EDU-2.01). If spending grows faster than the 2.5% a year the booking assumes, the cost rises with it: each half point a year faster adds about 5% to IDEA's money after a decade (project arithmetic).
+- **Take-up.** Free community college assumes most states join. A state that stays out costs nothing and helps no one; if few join, the cost is lower and the promise weaker.
+- **Behavior.** No row assumes savings from better outcomes (higher earnings, lower default), which the evidence supports for Pell [EV-EDU-219] but which the debt model does not score.
+- **Offset.** The models assume states keep their own effort; EDU-1.03 is the rule that makes that true, and the evidence that without it federal school money is offset is strong [EV-EDU-204] [EV-EDU-205].
+- **Transition drag.** GAO's finding that mergers lower productivity for years [EV-EDU-062] is not priced; it is managed by keeping the money rows away from the reorganization.
+
+## 4. Objections answered
+
+1. **"Federal money doesn't raise achievement."** Sustained money to low-income districts does: 10% more per pupil for twelve years raised attainment and adult earnings (Jackson, Johnson and Persico) [EV-EDU-200]; a meta-analysis finds gains in scores and college-going [EV-EDU-202]. The contesting view, that use matters more than amount [EV-EDU-203], is why the money is mandatory, targeted and evaluated (EDU-10.03).
+2. **"Free community college subsidizes those who'd go anyway."** Partly. Knox County's program raised associate's degrees but not earnings [EV-EDU-222]; a simple guarantee moved low-income students strongly [EV-EDU-221]. Part 7 of `6-cost.md` gives Espen an income limit if room is needed; the design is first-dollar, so Pell students gain most.
+3. **"A $5,000 supplement for 2 million teachers is a floor by another name."** It is targeted by place and field, where targeted pay has cut turnover [EV-EDU-210] [EV-EDU-211] [EV-EDU-213]; the evidence does not support a universal floor. The group is larger than memo 2 assumed (`6-cost.md` part 3), which is a sizing question for Espen, not a design flaw.
+4. **"Merging Labor's training into Education will slow both."** The risk is real [EV-EDU-062]. The design moves training only after the plan's first years and keeps every grant, rule and local board as it is; the gain is one department running WIOA's titles I, II and IV.
+5. **"An independent civil-rights office is unconstitutional after *Slaughter*."** The design does not depend on removal protection [EV-EDU-066] [EV-EDU-067]: a statutory vesting, a budget line, a docket and a private right to sue after 180 days survive any head.
+6. **"Loosening Workforce Pell's test invites low-value programs."** The 70/70 tests stay. The changes answer specific unfairness the analysts name: local wages [EV-EDU-165] [EV-EDU-166], small rural cohorts, low-paid caring jobs whose pay the plan itself raises [EV-EDU-168]. AEI's view is the opposite concern, that new programs have no earnings data until about 2030, and it proposes screening on state wage records [EV-EDU-169]; EDU-5.06's earnings-gain test uses exactly those records.
+7. **"Repealing the scholarship credit hurts low-income families who use it."** Recent voucher evidence shows losses in math [EV-EDU-230] [EV-EDU-231] and no gain in D.C. [EV-EDU-232]; Florida's credit shows higher college enrollment on a matched comparison [EV-EDU-233]. Both are presented; states keep their own programs.

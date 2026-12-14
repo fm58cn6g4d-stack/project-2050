@@ -1257,6 +1257,799 @@
   "context": "Bureau of Labor Statistics employment projection (Occupational Outlook Handbook, 2026), second Trump administration; a model projection, not a count."
  },
  {
+  "id": "EV-EDU-050",
+  "statement": "NCES reports 3.8 million full- and part-time public school teachers in 2020-21 (1.9 million elementary, 1.9 million secondary).",
+  "claim": "data",
+  "figures": [
+   "3.8 million",
+   "1.9 million"
+  ],
+  "source": "SRC-6550",
+  "anchor": [
+   "In the 2020–21 school year, there were 3.8 million full- and part-time public school teachers, including 1.9 million elementary teachers and 1.9 million secondary teachers."
+  ],
+  "locator": "Condition of Education, Characteristics of Public School Teachers, first paragraph",
+  "grade": "A",
+  "fact_date": "2021",
+  "checked": "2026-12-14",
+  "recheck": "2027-05-31",
+  "note": "Headcount from the National Teacher and Principal Survey (NTPS). Most recent NTPS teacher data file is 2020-21.",
+  "supports": [
+   "dossiers/agenda/education/1-problem.md"
+  ]
+ },
+ {
+  "id": "EV-EDU-051",
+  "statement": "NCES Digest reports 3,764 thousand public school teachers (headcount) in the latest NTPS year.",
+  "claim": "data",
+  "figures": [
+   "3,764"
+  ],
+  "source": "SRC-6554",
+  "anchor": [
+   "Public schools\nTotal\n2,323\n(13.2)\n2,559\n(20.7)\n3,002\n(19.4)\n3,251\n(29.2)\n3,405\n(44.0)\n3,385\n(41.4)\n3,349\n(28.7)\n3,545\n(23.5)\n3,764\n(44.5)"
+  ],
+  "locator": "Table 209.10, Public schools, Total, column 2020-21 (thousands)",
+  "grade": "A",
+  "fact_date": "2021",
+  "checked": "2026-12-14",
+  "recheck": "2027-05-31",
+  "note": "Headcount basis (NTPS). Headcount exceeds the full-time-equivalent count (next entry) because of part-time teachers.",
+  "supports": [
+   "dossiers/agenda/education/1-problem.md"
+  ]
+ },
+ {
+  "id": "EV-EDU-052",
+  "statement": "NCES Common Core of Data counts 3,228,895 full-time-equivalent public school teachers in fall 2022.",
+  "claim": "data",
+  "figures": [
+   "3,228,895"
+  ],
+  "source": "SRC-6555",
+  "anchor": [
+   "United States 2,941,461 3,109,101 3,169,750 3,169,762 3,198,170 3,195,800 3,214,242 1,785,899 1,274,473 153,870 3,228,895 1,792,861 1,277,739 158,295"
+  ],
+  "locator": "Table 208.30, United States row, fall 2022 total",
+  "grade": "A",
+  "fact_date": "2022",
+  "checked": "2026-12-14",
+  "recheck": "2027-05-31",
+  "note": "FTE basis; the 3,764 thousand in the prior entry is NTPS headcount for 2020-21. Use headcount for a per-teacher payment.",
+  "supports": [
+   "dossiers/agenda/education/1-problem.md"
+  ]
+ },
+ {
+  "id": "EV-EDU-053",
+  "statement": "In fall 2022, 12,179,051 public school students (24.9 percent of 48,860,517) were in schools where more than 75.0 percent of students are eligible for free or reduced-price lunch.",
+  "claim": "data",
+  "figures": [
+   "12,179,051",
+   "24.9 percent",
+   "48,860,517",
+   "75.0 percent"
+  ],
+  "source": "SRC-6551",
+  "anchor": [
+   "Total 48,860,517 8,972,189 13,598,417 13,111,255 12,179,051 999,605 100.0 18.4 27.8 26.8 24.9 2.0",
+   "Total 0 to 25.0 percent 25.1 to 50.0 percent 50.1 to 75.0 percent More than 75.0 percent Missing/school does not participate Total"
+  ],
+  "locator": "Table 216.60, Total row, 'More than 75.0 percent' column",
+  "grade": "A",
+  "fact_date": "2022",
+  "checked": "2026-12-14",
+  "recheck": "2027-06-30",
+  "note": "Students, not teachers: NCES publishes no teacher count by school poverty in the tables found. 18.4, 27.8 and 26.8 percent are in the lower bands; 2.0 percent missing or school does not participate. Schools using community eligibility may report higher FRPL shares.",
+  "supports": [
+   "dossiers/agenda/education/1-problem.md"
+  ]
+ },
+ {
+  "id": "EV-EDU-054",
+  "statement": "In fall 2022, 9,991,677 public school students attended rural schools; 1,716,117 of them (17.2 percent) were in schools above 75.0 percent FRPL, against 24.9 percent of all students.",
+  "claim": "data",
+  "figures": [
+   "9,991,677",
+   "1,716,117",
+   "17.2 percent",
+   "24.9 percent"
+  ],
+  "source": "SRC-6551",
+  "anchor": [
+   "Rural 9,991,677 1,860,508 3,409,857 2,841,366 1,716,117 163,829 100.0 18.6 34.1 28.4 17.2 1.6",
+   "Total 48,860,517 8,972,189 13,598,417 13,111,255 12,179,051 999,605 100.0 18.4 27.8 26.8 24.9 2.0",
+   "Total 0 to 25.0 percent 25.1 to 50.0 percent 50.1 to 75.0 percent More than 75.0 percent Missing/school does not participate Total"
+  ],
+  "locator": "Table 216.60, School locale, Rural and Total rows",
+  "grade": "A",
+  "fact_date": "2022",
+  "checked": "2026-12-14",
+  "recheck": "2027-06-30",
+  "note": "Rural students are about 20.4 percent of 48,860,517 (project arithmetic). Rural and high-poverty overlap is modest: 1,716,117 rural high-poverty students are 14.1 percent of the 12,179,051 high-poverty students (project arithmetic). City schools hold 5,732,782 of the high-poverty students (40.1 percent of city students).",
+  "supports": [
+   "dossiers/agenda/education/1-problem.md"
+  ]
+ },
+ {
+  "id": "EV-EDU-055",
+  "statement": "In fall 2022 the city locale held 14,301,111 public school students, suburban 19,090,879, town 5,304,805 and rural 9,991,677.",
+  "claim": "data",
+  "figures": [
+   "14,301,111",
+   "19,090,879",
+   "5,304,805",
+   "9,991,677"
+  ],
+  "source": "SRC-6551",
+  "anchor": [
+   "City 14,301,111 1,646,027 2,883,737 3,774,836 5,732,782 263,729 100.0 11.5 20.2 26.4 40.1 1.8",
+   "Suburban 19,090,879 4,943,859 5,550,549 4,634,476 3,476,186 485,809 100.0 25.9 29.1 24.3 18.2 2.5",
+   "Town 5,304,805 482,309 1,717,939 1,817,738 1,211,967 74,852 100.0 9.1 32.4 34.3 22.8 1.4",
+   "Rural 9,991,677 1,860,508 3,409,857 2,841,366 1,716,117 163,829 100.0 18.6 34.1 28.4 17.2 1.6"
+  ],
+  "locator": "Table 216.60, School locale rows",
+  "grade": "A",
+  "fact_date": "2022",
+  "checked": "2026-12-14",
+  "recheck": "2027-06-30",
+  "supports": [
+   "dossiers/agenda/education/1-problem.md"
+  ]
+ },
+ {
+  "id": "EV-EDU-056",
+  "statement": "In NTPS's latest round, 14.4 percent of public school teachers had special education as their main teaching assignment and 2.0 percent had English as a second language (ESL).",
+  "claim": "data",
+  "figures": [
+   "14.4 percent",
+   "2.0 percent"
+  ],
+  "source": "SRC-6552",
+  "anchor": [
+   "Public schools\nTotal\n2.0\n(0.10)\n84.7\n(1.85)\n67.3\n(0.46)\n10.1\n(0.27)\n47.9\n(0.38)\n14.4"
+  ],
+  "locator": "Table 209.42, Public schools, Total row, columns 1 and 6",
+  "grade": "A",
+  "fact_date": "2021",
+  "checked": "2026-12-14",
+  "recheck": "2027-05-31",
+  "note": "NTPS 2020-21. On 3,764 thousand public teachers (SRC-6554), 14.4 percent is about 542,000 special education and 2.0 percent about 75,000 ESL (project arithmetic). Of public ESL-main teachers, 84.7 percent had an ESL major, minor or certification; of special education teachers, 95.3 percent had one in special education.",
+  "supports": [
+   "dossiers/agenda/education/1-problem.md"
+  ]
+ },
+ {
+  "id": "EV-EDU-057",
+  "statement": "In NTPS's latest round, special education was the main assignment of 14.8 percent of teachers in public schools above 75.0 percent FRPL, 13.5 percent in rural schools and 13.4 percent in schools at 0 to 25.0 percent; ESL was 3.1, 0.8 and 1.3 percent.",
+  "claim": "data",
+  "figures": [
+   "14.8 percent",
+   "13.5 percent",
+   "13.4 percent",
+   "75.0 percent",
+   "3.1",
+   "0.8",
+   "1.3 percent",
+   "25.0 percent"
+  ],
+  "source": "SRC-6552",
+  "anchor": [
+   "Rural\n0.8\n(0.11)\n87.5\n(4.16)\n49.3\n(1.07)\n7.2\n(0.67)\n43.4\n(0.89)\n13.5",
+   "More than 75.0 percent\n3.1\n(0.21)\n83.5\n(2.79)\n73.3\n(0.68)\n12.7\n(0.50)\n49.6\n(0.74)\n14.8",
+   "0 to 25.0 percent\n1.3\n(0.14)\n79.5\n(5.13)\n61.1\n(0.95)\n7.0\n(0.44)\n45.5\n(1.01)\n13.4"
+  ],
+  "locator": "Table 209.42, public schools, locale and FRPL rows, columns 1 and 6",
+  "grade": "A",
+  "fact_date": "2021",
+  "checked": "2026-12-14",
+  "recheck": "2027-05-31",
+  "note": "Shortage-field teachers are spread almost evenly across school types, so overlap with poverty and rural groups is close to proportional; ESL is concentrated in high-poverty and city schools.",
+  "supports": [
+   "dossiers/agenda/education/1-problem.md"
+  ]
+ },
+ {
+  "id": "EV-EDU-058",
+  "statement": "In NTPS's latest round, mathematics and computer science was the main assignment of 7.9 percent of public school teachers and natural sciences of 6.7 percent.",
+  "claim": "data",
+  "figures": [
+   "7.9 percent",
+   "6.7 percent"
+  ],
+  "source": "SRC-6553",
+  "anchor": [
+   "Mathematics & computer science 7\n7.9 42.7 15.1 26.6 28.2 23.0 7.2 35.7 64.3",
+   "Natural sciences 8\n6.7 43.3 13.2 25.6 30.8 22.1 8.3 39.4 60.6"
+  ],
+  "locator": "NTPS table, 'Public schools' block, Percent of teachers column",
+  "grade": "A",
+  "fact_date": "2021",
+  "checked": "2026-12-14",
+  "recheck": "2027-05-31",
+  "note": "On 3,764 thousand public teachers (SRC-6554): about 297,000 math and computer science and about 252,000 natural sciences (project arithmetic). NCES's math group includes computer science; its natural sciences group includes engineering. In the same table special education sits inside 'General education' (48.6 percent) and ESL inside 'Humanities' (18.1 percent), so Table 209.42 is used for those two.",
+  "supports": [
+   "dossiers/agenda/education/1-problem.md"
+  ]
+ },
+ {
+  "id": "EV-EDU-059",
+  "statement": "NASP recommends one school psychologist per 500 students.",
+  "claim": "data",
+  "figures": [
+   "500"
+  ],
+  "source": "SRC-6556",
+  "anchor": [
+   "NASP recommends a ratio of one school psychologist per 500 students in order to provide comprehensive school psychological services."
+  ],
+  "locator": "Page text, first line",
+  "grade": "C",
+  "fact_date": "2026",
+  "checked": "2026-12-14",
+  "recheck": "2027-12-31",
+  "context": "National Association of School Psychologists, a professional association that advocates for the profession; the 1:500 ratio is its own recommended standard (2020 Professional Standards), not an official federal staffing norm.",
+  "note": "NASP's materials give a national average near 1:1,382 in older text (not verified here); no NCES count of school psychologists was retrieved.",
+  "supports": [
+   "dossiers/agenda/education/1-problem.md"
+  ]
+ },
+ {
+  "id": "EV-EDU-060",
+  "statement": "CBO estimated that setting up the Department of Homeland Security, a department of 170,000 people, would cost about $3 billion over 2003-2007 as the bill was introduced, with $150 million in 2003 and $225 million a year after.",
+  "claim": "analysis",
+  "figures": [
+   "$3 billion",
+   "2003-2007",
+   "$150 million",
+   "$225 million",
+   "170,000"
+  ],
+  "source": "SRC-6560",
+  "anchor": [
+   "CBO estimates that implementing H.R. 5005 would cost about $3 billion over the 2003-2007 period, assuming appropriation of the necessary amounts.",
+   "CBO estimates that establishing and administering the new department would cost about $150 million in fiscal year 2003 and about $225 million a year thereafter, adjusted annually for anticipated inflation.",
+   "Most of the estimated 2003 authorization level would be spent on one-time costs to hire, house, and equip key personnel to manage the new 170,000-person department."
+  ],
+  "locator": "Summary; Basis of estimate (Consolidate Affected Agencies and Administer the New Department)",
+  "grade": "C",
+  "fact_date": "2002-07",
+  "checked": "2026-12-14",
+  "recheck": "2027-12-14",
+  "context": "Congressional Budget Office, July 9, 2002, nonpartisan, for H.R. 5005 as introduced on June 24, 2002. A projection assuming enactment before January 1, 2003 and appropriation of the amounts; it counts only the cost of the new department and new activities, not the transferred agencies' ongoing budgets.",
+  "note": "The $3 billion is a total for 2003-2007, mostly recurring administration plus new programs (about $450 million a year), not a pure one-time cost: the one-time part is most of the $150 million for 2003. It leaves out a new human-resources system (section 730), fixes to existing IT, and any extra homeland-security spending. The reported bill's estimate was higher (EV-EDU-061). No post-enactment actual cost of standing up DHS was found.",
+  "corroboration": [
+   {
+    "evidence": "EV-EDU-061",
+    "stance": "qualifies"
+   },
+   {
+    "evidence": "EV-EDU-062",
+    "stance": "qualifies"
+   }
+  ],
+  "supports": [
+   "dossiers/agenda/education/3-design.md"
+  ]
+ },
+ {
+  "id": "EV-EDU-061",
+  "statement": "CBO's estimate for H.R. 5005 as reported to the House was about $4.5 billion over 2003-2007, including a new headquarters building, with reorganizing and administering the department at $150 million in the first year and $250 million in the second.",
+  "claim": "analysis",
+  "figures": [
+   "$4.5 billion",
+   "2003-2007",
+   "$150 million",
+   "$250 million"
+  ],
+  "source": "SRC-6561",
+  "anchor": [
+   "CBO estimates that implementing H.R. 5005 would cost about\n$4.5 billion over the 2003-2007 period, assuming appropriation\nof the necessary amounts.",
+   "including\nthe costs of building a new headquarters facility to house the\nDHS",
+   "Reorganize agencies and administer new\ndepartment:\nEstimated authorization level............... 0 150 250 255 260 265"
+  ],
+  "locator": "CBO cost estimate, Summary; Estimated cost to the Federal Government; Table 1",
+  "grade": "C",
+  "fact_date": "2002-07",
+  "checked": "2026-12-14",
+  "recheck": "2027-12-14",
+  "context": "CBO, July 23, 2002, reprinted in the House Select Committee on Homeland Security's report on H.R. 5005. Nonpartisan projection; the higher total than the $3 billion for the introduced bill (EV-EDU-060) reflects added items such as a new federal building, a research program and immigration-related costs.",
+  "note": "Use $3 billion to $4.5 billion over five years as CBO's range for the bill stages, not as the department's actual cost. Scale: affected agencies' baseline spending about $19 billion in 2002 under this estimate.",
+  "corroboration": [
+   {
+    "evidence": "EV-EDU-060",
+    "stance": "qualifies"
+   },
+   {
+    "evidence": "EV-EDU-062",
+    "stance": "qualifies"
+   }
+  ],
+  "supports": [
+   "dossiers/agenda/education/3-design.md"
+  ]
+ },
+ {
+  "id": "EV-EDU-062",
+  "statement": "GAO's merger forum found that productivity and effectiveness decline right after a merger and that a successful transformation takes years; prior GAO work says often at least 5 to 7 years to implement fully.",
+  "claim": "analysis",
+  "figures": [
+   "5 to 7 years"
+  ],
+  "source": "SRC-6562",
+  "anchor": [
+   "In the short term, the experience of major private sector mergers and acquisitions is that productivity and effectiveness actually decline in the period immediately following a merger and acquisition.",
+   "a successful merger, acquisition, and transformation process will take years and the pace cannot be forced.",
+   "suggest it can often take at least 5 to 7 years until such initiatives are fully implemented and the related cultures are transformed in a sustainable manner."
+  ],
+  "locator": "Highlights, Results in brief and Key practices (practice 4)",
+  "grade": "C",
+  "fact_date": "2002-11",
+  "checked": "2026-12-14",
+  "recheck": "2027-12-14",
+  "context": "GAO, November 2002, written as Congress debated creating DHS; reports the views of forum participants from the public and private sectors plus prior GAO work, not an audit or a cost study. Nonpartisan.",
+  "note": "Does not give a dollar cost. The 1980 Education Department transition (EV-EDU-063) was reported as complete in under a year and costless, which qualifies the multi-year claim for a smaller merger. GAO-18-427 (58 key questions for agency reorganizations) was found but not catalogued for lack of a source slot.",
+  "corroboration": [
+   {
+    "evidence": "EV-EDU-063",
+    "stance": "qualifies"
+   },
+   {
+    "evidence": "EV-EDU-060",
+    "stance": "qualifies"
+   }
+  ],
+  "supports": [
+   "dossiers/agenda/education/3-design.md"
+  ]
+ },
+ {
+  "id": "EV-EDU-063",
+  "statement": "The Education Department opened in 1980 with 8,002 positions, about 160 programs and a $14.2 billion FY1980 budget, and reported that transition costs were met from existing administrative funds with no additional appropriation.",
+  "claim": "data",
+  "figures": [
+   "8,002",
+   "160",
+   "$14.2 billion"
+  ],
+  "source": "SRC-6563",
+  "anchor": [
+   "the Department’s doors formally opened\non May 4, 1980 —a full month ahead\nof schedule and well below the esti¬\nmated cost. Transition costs were met\nentirely with monies already allocated\nfor ongoing administration. No addi¬\ntional funds were requested or appro¬\npriated to carry out the many transi¬\ntion responsibilities.",
+   "When the Department opened on\nMay 4, 1980, 8,002 employee posi¬\ntions and approximately 160 pro¬\ngrams",
+   "$14.2 Billion Total"
+  ],
+  "locator": "Report of the Secretary, Creating and Organizing the Department; Transition to the New Department; FY 1980 budget chart",
+  "grade": "C",
+  "fact_date": "1980",
+  "checked": "2026-12-14",
+  "recheck": "2027-12-14",
+  "context": "The Department's own first annual report, Carter administration, 1980, by a Secretary who had just built the agency; the claim that no extra money was needed is self-reported. P.L. 96-88 section 601(b) let funds of the transferring agencies pay transition and planning expenses with OMB approval.",
+  "note": "The oft-repeated 17,000 staff is not supported: this report says 8,002 positions; a GAO letter (FPCD-81-63, 1981) counts 6,403 permanent HEW positions moved; CRS RL31472 lists 7,364 on board and 7,700 FTE in 1980; GAO-17-669R gives 6,391 FTE in FY1981. Statute: P.L. 96-88, 93 Stat. 668, section 403(b) required a cut of 500 FTE positions within the first fiscal year.",
+  "supports": [
+   "dossiers/agenda/education/3-design.md"
+  ]
+ },
+ {
+  "id": "EV-EDU-064",
+  "statement": "The FY2026 omnibus gave Labor's Employment and Training Administration $10.4 billion, with WIOA adult grants $876 million, youth $948 million and Job Corps $1,760 million, and gave HHS $12.4 billion for Head Start and $8.8 billion for child care (CCDBG).",
+  "claim": "data",
+  "figures": [
+   "$10.4 billion",
+   "$876 million",
+   "948",
+   "1,760",
+   "$12.4 billion",
+   "$8.8 billion"
+  ],
+  "source": "SRC-6564",
+  "anchor": [
+   "The FY2026 LHHS omnibus provided $10.4 billion in discretionary budget authority for ETA.\nThis is $121 million more (+1.2%) than FY2025 ($10.2 billion).",
+   "WIOA Adult Activities State Grants ($876 million), $10 million (-1.1%) less than\nFY2025;",
+   "ETA Program Administration ($158 million), $14 million (-8.4%) less than\nFY2025.",
+   "Youth Activities Grants to\nStates\n\n948\n\n948\n\n0\n\n0\n\n948\n\n948",
+   "1,760\n\n1,760\n\n176\n\n880\n\n1,760\n\n1,760",
+   "$12.4 billion\nfor Head Start, $8.8 billion for the Child Care and Development Block Grant (CCDBG), and\n$315 million for Preschool Development Grants."
+  ],
+  "locator": "ETA section (narrative and table, columns FY2024 to FY2026 Enact.); ACF section",
+  "grade": "A",
+  "fact_date": "2026-01",
+  "checked": "2026-12-14",
+  "recheck": "2027-06-30",
+  "context": "CRS, May 28, 2026, nonpartisan, summarizing the FY2026 Labor-HHS-Education omnibus enacted in January 2026 (P.L. 119-75). The President's FY2026 request would have folded 11 workforce programs into a $2.9 billion block grant and cut Job Corps to $176 million; Congress rejected both.",
+  "note": "Other FY2026 enacted ETA lines from the table (millions): dislocated worker state grants 1,096; DWA national reserve 301; apprenticeship grants 285; ETA program administration 158. Head Start is $85 million above FY2025; CCDBG excludes $250 million of FY2025 emergency funds. Preschool Development Grants $315 million. Staffing at ETA, the Office of Child Care or the Office of Head Start was not found. Ready-to-add anchor for the Education Department: 'The FY2026 LHHS omnibus provided $607 million for departmental management, which included $400 million for salaries and expenses, $140 million for the Office of Civil Rights (OCR), and $68 million for the Office of the Inspector General.' (same source, p. 57).",
+  "supports": [
+   "dossiers/agenda/education/3-design.md"
+  ]
+ },
+ {
+  "id": "EV-EDU-065",
+  "statement": "Inspectors general have no for-cause protection: the President may remove one but must give Congress written reasons 30 days before; in January 2025 over a dozen were reportedly dismissed without that notice.",
+  "claim": "data",
+  "figures": [
+   "30 days",
+   "2025"
+  ],
+  "source": "SRC-6568",
+  "anchor": [
+   "An Inspector General may be removed from office by the President. If an Inspector General is removed from office or is transferred to another position or location within an establishment, the President shall communicate in writing the substantive rationale, including detailed and case-specific reasons for any such removal or transfer to both Houses of Congress (including the appropriate congressional committees), not later than 30 days before the removal or transfer.",
+   "On January 24, 2025, media outlets reported that the President Trump had \"terminated\" over a dozen confirmed and acting IGs without providing congressional notification."
+  ],
+  "locator": "Removal Procedure (quoting 5 U.S.C. 403(b)); Recent Presidential Removals",
+  "grade": "A",
+  "fact_date": "2025-01",
+  "checked": "2026-12-14",
+  "recheck": "2027-01-31",
+  "context": "CRS, January 27, 2025, nonpartisan, three days after the dismissals; the dismissals' legality was unresolved when written. The notice rule is procedural only; CRS notes the Administration may challenge even such procedures.",
+  "note": "Fixed terms are not part of the IG model: CRS says proposals for good-cause removal and term limits were only 'discussed'. Education has its own IG ($68 million FY2026, see EV-EDU-064 note).",
+  "supports": [
+   "dossiers/agenda/education/3-design.md"
+  ]
+ },
+ {
+  "id": "EV-EDU-066",
+  "statement": "In Trump v. Slaughter (2026) the Supreme Court overruled Humphrey's Executor to the extent anything remained, held the FTC's for-cause removal protection unconstitutional because the FTC wields executive power, and left the Federal Reserve and non-Article III courts for another day.",
+  "claim": "data",
+  "figures": [],
+  "source": "SRC-6565",
+  "anchor": [
+   "If anything more is left of Humphrey’s, we overrule it.",
+   "The FTC unquestionably exercises executive power, and\nmust therefore be controlled by the Chief Executive, in\nwhom such power is vested.",
+   "Our prior cases do\nnot necessarily implicate the constitutionality of such arrangements. Our opinion today should not be read to do so\neither.",
+   "We leave those questions for another day."
+  ],
+  "locator": "Opinion of the Court, Part III (Humphrey's overruled); Part IV (Federal Reserve and non-Article III courts); Syllabus (d)",
+  "grade": "A",
+  "fact_date": "2026-06",
+  "checked": "2026-12-14",
+  "recheck": "2027-06-30",
+  "context": "Supreme Court, decided June 29, 2026 (argued December 8, 2025), 6-3 per CRS LSB11448; Justice Sotomayor dissented with Justices Kagan and Jackson, warning of 'chaos' for lower courts. Binding law, but the opinion defines executive power by what the agency does (rules, enforcement, suits in federal court); how it reaches an agency that only investigates and recommends is untested.",
+  "note": "Design consequence: a statutory for-cause or fixed-term shield for the head of a civil-rights enforcement body that sues or issues rules is unlikely to hold; shields must come from structure (see EV-EDU-065, EV-EDU-068) not tenure. The same-day Trump v. Cook, which upheld Federal Reserve protections, is described in CRS LSB11448 but was not catalogued.",
+  "supports": [
+   "dossiers/agenda/education/3-design.md"
+  ]
+ },
+ {
+  "id": "EV-EDU-067",
+  "statement": "On May 22, 2025 the Supreme Court stayed orders reinstating NLRB and MSPB members, saying the President may remove executive officers without cause subject to narrow exceptions and that the Government was likely to show both boards exercise considerable executive power.",
+  "claim": "data",
+  "figures": [
+   "May 22, 2025"
+  ],
+  "source": "SRC-6566",
+  "anchor": [
+   "[May 22, 2025]",
+   "he may remove without cause executive officers who exercise that power on his behalf, subject to narrow exceptions recognized by our precedents",
+   "The stay reflects our judgment that\nthe Government is likely to show that both the NLRB and\nMSPB exercise considerable executive power."
+  ],
+  "locator": "Order granting stay, p. 1",
+  "grade": "A",
+  "fact_date": "2025-05",
+  "checked": "2026-12-14",
+  "recheck": "2027-06-30",
+  "context": "Supreme Court emergency-docket order, May 22, 2025 (with a dissent by Justice Kagan); an interim ruling that did not decide the merits, later followed by Trump v. Slaughter (EV-EDU-066).",
+  "note": "The order also distinguished the Federal Reserve as 'a uniquely structured, quasi-private entity' following the First and Second Banks of the United States.",
+  "supports": [
+   "dossiers/agenda/education/3-design.md"
+  ]
+ },
+ {
+  "id": "EV-EDU-068",
+  "statement": "The EEOC received $435 million in budget authority in FY2026 (down from $455 million in FY2025) and ended FY2026 with 1,722 FTEs, 305 or 15 percent fewer than a year earlier.",
+  "claim": "data",
+  "figures": [
+   "$435 million",
+   "$455 million",
+   "1,722",
+   "305",
+   "15 percent"
+  ],
+  "source": "SRC-6567",
+  "anchor": [
+   "In fiscal year 2026 and 2025, the EEOC received $435 million and $455 million, respectively, in budget authority.",
+   "The EEOC ended fiscal year 2026 with 1,722 FTEs, a net decrease of 305, or 15 percent, below FTE count at the end of fiscal year 2025"
+  ],
+  "locator": "Statement of Budgetary Resources discussion; Use of Resources",
+  "grade": "A",
+  "fact_date": "2026-11",
+  "checked": "2026-12-14",
+  "recheck": "2027-11-15",
+  "context": "EEOC, second Trump administration, Agency Financial Report dated November 16, 2026, issued under an Acting Chair/Chair appointed by the President. The five-member commission has five-year terms but 42 U.S.C. 2000e-4(a) states no removal limit, so its independence rests on structure, not tenure.",
+  "note": "The EEOC is the closest model for a standalone civil-rights enforcer: about $0.44 billion and about 1,700 staff, against roughly $140 million for Education's Office for Civil Rights (EV-EDU-064 note). U.S. Commission on Civil Rights (42 U.S.C. 1975): 8 members, 4 appointed by the President and 4 by Congress, 6-year terms, removable by the President 'only for neglect of duty or malfeasance in office'; no source slot was left to catalogue it, and its budget was not found.",
+  "supports": [
+   "dossiers/agenda/education/3-design.md"
+  ]
+ },
+ {
+  "id": "EV-EDU-069",
+  "statement": "The Education Department used 3,544 FTE in FY2025 and requests 1,909 for FY2027, with Program Administration falling from 1,327 to 231 and the Office for Civil Rights from 530 to 271.",
+  "claim": "data",
+  "figures": [
+   "3,544",
+   "1,909",
+   "1,327",
+   "231",
+   "530",
+   "271"
+  ],
+  "source": "SRC-6569",
+  "anchor": [
+   "In fiscal year 2027, the Request supports 1,909 Full-Time Equivalents (FTE) Employment, a net decrease of 1,635 FTE below the fiscal year 2025 level.",
+   "| Program Administration | 1,327 | 231 |",
+   "| Office for Civil Rights | 530 | 271 |",
+   "| Total3 | 3,544 | 1,909 |",
+   "Actual FTE usage in fiscal year 2025; target for fiscal year 2025 and fiscal year 2027."
+  ],
+  "locator": "Salaries and Expenses (S&E) Overview, Full-Time Equivalent Employment table and footnote 3",
+  "grade": "A",
+  "fact_date": "2026",
+  "checked": "2026-12-14",
+  "recheck": "2027-05-31",
+  "context": "Education Department, FY2027 President's budget summary, second Trump administration, 2026; the department's stated aim is to 'restructure, realign, consolidate, and, where appropriate, cease certain functions' and the FY2027 figures are a request, not enacted levels. FTE are staff-years, not headcount.",
+  "note": "Headcount: the Department said on March 11, 2025 that its workforce was 4,133 at the inauguration and would be roughly 2,183 after the reduction in force (ed.gov press release, public domain; not catalogued). No later official headcount was found; CRS R48970 reports staffing reversals in 2026. FY2026 enacted Departmental Management was $607 million (see EV-EDU-064 note). FY2026 Program Administration alone was not found separately; the FY2025 level was $419.9 million.",
+  "supports": [
+   "dossiers/agenda/education/3-design.md"
+  ]
+ },
+ {
+  "id": "EV-EDU-070",
+  "statement": "CRS reports that in FY2025 IDEA Part B grants to states were about 10.2% of the national average per-pupil expenditure, just over 25% of the 40% full-funding level; with Recovery Act money the share rose to almost 35% at its peak year.",
+  "claim": "data",
+  "figures": [
+   "10.2%",
+   "25%",
+   "40%",
+   "35%"
+  ],
+  "source": "SRC-6580",
+  "anchor": [
+   "40% of the national APPE came to be known as the \"full funding\" amount of IDEA Part B grants to states.",
+   "in FY2025 the amount appropriated for Part B 73 accounted for approximately 10.2% of the national APPE, just over 25% of the full funding level.",
+   "IDEA funding rose to almost 35% of the national APPE."
+  ],
+  "locator": "Full Funding section, CRS R44624",
+  "grade": "A",
+  "fact_date": "2026-02",
+  "recheck": "2027-02-28",
+  "note": "R41833 (SRC-6403) gives about 10.9% of APPE for FY2024 ($14.2 billion). Part B share is capped by statute at 40% of APPE per child served, so 40% is a ceiling, not an entitlement. Project arithmetic (not anchored): 10.2/40 = 25.5%, so reaching 40% needs about 3.9 times the FY2025 Part B appropriation, roughly $41 billion more a year on the FY2025 base.",
+  "supports": [
+   "dossiers/agenda/education/1-problem.md"
+  ],
+  "checked": "2026-12-14"
+ },
+ {
+  "id": "EV-EDU-071",
+  "statement": "H.R. 2598, the IDEA Full Funding Act, would authorize $16,661,928,000 for FY2026 rising in steps to $69,644,540,000, or 40.0 percent of the per-child amount, for FY2035 and each later year, and would also appropriate amounts as mandatory funding.",
+  "claim": "data",
+  "figures": [
+   "$16,661,928,000",
+   "$69,644,540,000",
+   "40.0 percent",
+   "FY2026",
+   "FY2035"
+  ],
+  "source": "SRC-6581",
+  "anchor": [
+   "``(A) $16,661,928,000 or 11.6 percent of the amount\ndetermined under paragraph (2), whichever is greater,\nfor fiscal year 2026",
+   "``(J) $69,644,540,000 or 40.0 percent of the amount\ndetermined under paragraph (2), whichever is greater,\nfor fiscal year 2035 and each subsequent fiscal year,",
+   "there are hereby appropriated $69,644,540,000",
+   "H.R. 2598 Introduced in House (IH)"
+  ],
+  "locator": "H.R. 2598 (119th Congress), sec. 2, new section 611(i)(1)(A) and (J)",
+  "grade": "A",
+  "fact_date": "2025-04",
+  "recheck": "2027-01-31",
+  "context": "Bill text as introduced April 2, 2025 in the 119th Congress; a bill's amounts are a proposal, not law. The dollar schedule is the sponsors' own, not a CBO score. I found no CBO cost estimate for this bill or for the earlier Harkin version.",
+  "note": "The bill text uses a FY2035 target of $69.6 billion at 40% of per-child APPE; compare Part B grants to states of about $14.2 billion in FY2025 (EV-EDU-070 source). The $16,661,928,000 is the authorization for FY2026 only, with the larger mandatory appropriation added on top of it in later years.",
+  "supports": [
+   "dossiers/agenda/education/1-problem.md"
+  ],
+  "checked": "2026-12-14"
+ },
+ {
+  "id": "EV-EDU-072",
+  "statement": "IDEA lets a state set up a risk pool (high-cost fund) using 10% or 10.5% of the funds it reserved for state-level activities; money not paid out for high-need children goes to districts by the substate formula.",
+  "claim": "data",
+  "figures": [
+   "10%",
+   "10.5%"
+  ],
+  "source": "SRC-6403",
+  "anchor": [
+   "If a state chooses to establish a risk pool, it may use either 10% or 10.5% of the funds it reserved for state-level activities, depending on how much it uses for state administration.",
+   "If some funds reserved for the risk pool are not distributed for services for high-need children, they are to be distributed to LEAs according to the substate formula."
+  ],
+  "locator": "State-Level Activities section (statute 20 U.S.C. 1411(e)(3))",
+  "grade": "A",
+  "fact_date": "2026-10",
+  "recheck": "2027-10-31",
+  "note": "Not found: how many states actually use the federal risk-pool reserve, and the dollars reserved. The CRS text only says a state 'may'. The state-funded high-cost programs are counted in EV-EDU-073.",
+  "supports": [
+   "dossiers/agenda/education/2-what-works.md",
+   "dossiers/agenda/education/3-design.md"
+  ],
+  "checked": "2026-12-14"
+ },
+ {
+  "id": "EV-EDU-073",
+  "statement": "Education Commission of the States counted 30 states with a pool of high-cost funds and said the 5% of special education students with the most significant needs cost states more than 3 times their average per-pupil amount.",
+  "claim": "data",
+  "figures": [
+   "30 states",
+   "5%",
+   "3 times"
+  ],
+  "source": "SRC-6586",
+  "anchor": [
+   "to provide an appropriate education for the 5% of special education students with the most significant needs, states will spend more than 3 times their average per-pupil amount.",
+   "In response, 30 states have established — through statute or administrative rule — a specific pool of “high-cost funds”"
+  ],
+  "locator": "ECS blog, 'How States Support Intensive Special Education Services', June 2, 2020, paragraph 3",
+  "grade": "C",
+  "fact_date": "2020-06",
+  "recheck": "2027-06-30",
+  "context": "Education Commission of the States is a nonpartisan interstate compact of state policymakers; a 2020 blog summary of state statutes, not a count of dollars. A September 2025 ECS request response lists 21 states with a high-cost student system, so the 2020 count of 30 uses a broader definition (that count and the AIR 2026 policy brief's list are in the findings; the AIR brief has no catalog row).",
+  "note": "Gives the concentration but not dollars: the passage says nothing about what share of total special education spending those students account for.",
+  "supports": [
+   "dossiers/agenda/education/2-what-works.md",
+   "dossiers/agenda/education/3-design.md"
+  ],
+  "checked": "2026-12-14"
+ },
+ {
+  "id": "EV-EDU-074",
+  "statement": "Under IDEA a district whose federal allocation rose may cut its required local special education spending by up to 50% of the increase; the freed funds must go to activities authorized under the ESEA.",
+  "claim": "data",
+  "figures": [
+   "50%"
+  ],
+  "source": "SRC-6403",
+  "anchor": [
+   "In addition, with some exceptions, in any year in which an LEA's federal allocation exceeds the amount it received the previous year, the LEA may reduce its required level of expenditures by not more than 50% of such excess amount.",
+   "These funds, which would have otherwise been used for special education and related services under Part B, must be used to carry out activities authorized under the ESEA."
+  ],
+  "locator": "Maintenance of Effort section (statute IDEA sec. 613(a)(2)(C))",
+  "grade": "A",
+  "fact_date": "2026-10",
+  "recheck": "2027-10-31",
+  "note": "Exceptions: no cut for a district the state is taking over or that is in need of intervention, and a district required to spend 15% on early intervening services for significant disproportionality cannot use it. A federal increase aimed at the 40% share would trigger this clause unless it is repealed or limited.",
+  "supports": [
+   "dossiers/agenda/education/2-what-works.md",
+   "dossiers/agenda/education/3-design.md"
+  ],
+  "checked": "2026-12-14"
+ },
+ {
+  "id": "EV-EDU-075",
+  "statement": "ED's Table 8 data show districts used the local-spending flexibility to cut almost $1.5 billion in 2010, the year after Recovery Act IDEA money, against about $40 million in 2011; ED's inspector general found reporting errors in the 2010 data.",
+  "claim": "data",
+  "figures": [
+   "$1.5 billion",
+   "$40 million",
+   "2010",
+   "2011"
+  ],
+  "source": "SRC-6583",
+  "anchor": [
+   "According to the\nDepartment’s Table 8 data, flexibility reductions totaled almost $1.5 billion nationwide in 2010 as\ncompared to about $40 million nationwide in 2011 (2010–2011).",
+   "In 2009, the Department awarded an additional $11.3 billion in Recovery Act IDEA funds to\nSEAs, which basically doubled the amount of IDEA funding available when combined with the\n$11.5 billion of regular IDEA funds that Congress had already appropriated for that year.",
+   "Reporting errors that we identified for 2010 included"
+  ],
+  "locator": "Management Information Report ED-OIG/X09N0006, July 18, 2014 (section on Table 8 data quality)",
+  "grade": "A",
+  "fact_date": "2014-07",
+  "recheck": "2027-12-31",
+  "context": "ED's Office of Inspector General, 2014 (Obama administration), an independent audit office. The $1.5 billion is ED's own reported figure and the OIG says 2010 states' reports contained errors (for example one state overstated reductions by more than $50 million), so treat it as an upper-leaning estimate.",
+  "note": "The $11.3 billion in extra Recovery Act IDEA money was added to $11.5 billion of regular funds in 2009, so the MOE cut was about 13% of the extra money (project arithmetic, not anchored).",
+  "supports": [
+   "dossiers/agenda/education/2-what-works.md",
+   "dossiers/agenda/education/3-design.md"
+  ],
+  "checked": "2026-12-14"
+ },
+ {
+  "id": "EV-EDU-076",
+  "statement": "GAO's 2011 survey found nearly a quarter of districts lowered local special education spending under the IDEA flexibility that allows a cut of up to half of any increase in federal IDEA funding.",
+  "claim": "data",
+  "figures": [],
+  "source": "SRC-6584",
+  "anchor": [
+   "nearly a quarter of LEAs reported lowering their local spending on special education, as allowed for under IDEA provisions that provide eligible LEAs the flexibility to reduce local spending on students with disabilities by up to half of the amount of any increase in federal IDEA funding from the prior year."
+  ],
+  "locator": "GAO-11-804 highlights and 'LEAs Reduced Support for Special Education' section",
+  "grade": "A",
+  "fact_date": "2011",
+  "recheck": "2028-12-31",
+  "context": "GAO, nonpartisan survey of a nationally representative sample of districts, 2011 (Obama administration, Recovery Act oversight). The report's body says 'over a quarter' in one place and 'nearly a quarter' in another; ED's own OIG summary reads it as more than 25 percent.",
+  "note": "GAO-16-2 (2015) said state data suggest the adjustment was rarely used after FY2009 because few districts saw big increases (not catalogued, quote seen in search results only). Together: the leak opens only when a large increase arrives, which is exactly what a move toward 40% would be.",
+  "supports": [
+   "dossiers/agenda/education/2-what-works.md",
+   "dossiers/agenda/education/3-design.md"
+  ],
+  "checked": "2026-12-14"
+ },
+ {
+  "id": "EV-EDU-077",
+  "statement": "CMS's 2023 school-based services guide reports more than $5.98 billion in 2021 total computable Medicaid payments for school-based health services (IEP and non-IEP), against $14.1 billion in federal IDEA funding in 2023, and says schools may bill Medicaid for covered services even if offered free to other students.",
+  "claim": "data",
+  "figures": [
+   "$5.98 billion",
+   "$14.1 billion",
+   "2021",
+   "2023"
+  ],
+  "source": "SRC-6582",
+  "anchor": [
+   "The Medicaid Budget and Expenditure System (MBES) expenditures reports for 2021 show\nmore than $5.98 billion in total computable payments for school-based health care services (both\nservices identified in an IEP and non-IEP services to Medicaid students). 20 Schools also received\n$14.1 billion in federal IDEA funding in 2023.",
+   "Schools may seek payment for all\nMedicaid-covered services provided to children enrolled in Medicaid, regardless of whether the\nservices are provided at no cost to other students."
+  ],
+  "locator": "CMS, Delivering Services in School-Based Settings (May 2023), introduction and 'Expanding Services beyond IEP Services (Free Care Policy)'",
+  "grade": "A",
+  "fact_date": "2023-05",
+  "recheck": "2027-07-31",
+  "context": "CMS guide issued May 18, 2023 (Biden administration) under sec. 11003 of the Bipartisan Safer Communities Act, developed with ED; it is agency guidance, not a rule. Total computable means federal plus state share, and in most states districts supply the non-federal share. Not found: how much of the $5.98 billion is for students with IEPs.",
+  "note": "MACPAC (March 2024, saved as SRC-6588) says 25 states had expanded coverage beyond IEP services by October 2023 and that 'little is known about how states direct those federal funds and the extent to which they are made available to schools.' MACPAC (2018, SRC-6589) put FY2016 Medicaid school-based services at $3.3 billion (0.5 percent of Medicaid) against $13 billion of FY2017 federal IDEA funds.",
+  "supports": [
+   "dossiers/agenda/education/2-what-works.md",
+   "dossiers/agenda/education/3-design.md"
+  ],
+  "checked": "2026-12-14"
+ },
+ {
+  "id": "EV-EDU-078",
+  "statement": "Cullen's study of Texas districts finds a 10 percent rise in the extra revenue from classifying a student as disabled raised the share classified as disabled by 1.4 percent, implying fiscal incentives explain over 35 percent of the six-year rise in Texas disability rates.",
+  "claim": "analysis",
+  "figures": [
+   "10 percent",
+   "1.4 percent",
+   "35 percent"
+  ],
+  "source": "SRC-6587",
+  "anchor": [
+   "I find that a 10 percent increase in the supplemental revenue generated by a disabled student leads to a 1.4 percent increase in the fraction of students classified as disabled.",
+   "The magnitude implies that over 35 percent of the six-year increase in student disability rates in Texas can be explained by the contemporaneous increase in fiscal incentives.",
+   "other factors have played a more important role over this period."
+  ],
+  "locator": "Abstract and Section 5 conclusion, NBER Working Paper 7173",
+  "grade": "C",
+  "fact_date": "1999",
+  "recheck": "2028-12-31",
+  "context": "National Bureau of Economic Research working paper (1999) by an economist then at Princeton, on 1991-97 Texas state funding; a working paper not peer reviewed in this form, and a state-formula result, not a test of IDEA's federal formula, which has been census-based since the 1997 amendments. The paper itself says socioeconomic factors mattered more than fiscal incentives.",
+  "note": "Counter-evidence exists but is not registered: Mahitivanichcha and Parrish (2005) found the funding-formula link inconsistent; Dhuey and Lipscomb (2011) found disability rates fell after states moved to capitation. Direction for the dossier: identification is a modest cost lever, and a 'savings' from cutting identification risks the under-identification documented for Black and ELL students in Texas after its 8.5% cap (Morgan and others, 2022, also not registered).",
+  "supports": [
+   "dossiers/agenda/education/2-what-works.md",
+   "dossiers/agenda/education/3-design.md"
+  ],
+  "checked": "2026-12-14"
+ },
+ {
+  "id": "EV-EDU-079",
+  "statement": "AIR's Special Education Expenditure Project estimated that educating the average student with a disability costs 1.90 times a regular education student, down from 2.28 in 1985, and that federal IDEA funds covered 10.2 percent of the extra cost (12 percent with Medicaid).",
+  "claim": "data",
+  "figures": [
+   "1.90 times",
+   "2.28",
+   "10.2 percent",
+   "12 percent"
+  ],
+  "source": "SRC-6585",
+  "anchor": [
+   "the total expenditure to educate the average student with disabilities is an estimated 1.90 times that expended to educate the typical regular education student with no special needs.",
+   "This ratio has actually declined since 1985, when it was estimated by Moore et al. (1988) to be 2.28.",
+   "If Medicaid funds are included, federal funding covers 12 percent of the total additional expenditure on special education students (i.e., 10.2 percent from IDEA and 1.8 percent from Medicaid)."
+  ],
+  "locator": "SEEP Report 1, What Are We Spending on Special Education Services in the United States, 1999-2000 (updated June 2004), Highlights",
+  "grade": "C",
+  "fact_date": "2004",
+  "recheck": "2028-12-31",
+  "context": "American Institutes for Research, for the Department of Education's special education office; last national study, with 1999-2000 school-year data, so old. No newer national estimate of the ratio was found.",
+  "note": "The 1.9 ratio is for the average student with a disability; CRS R44624 says the cost of students with high-cost needs ranges from 3 to over 13 times the general-education per-pupil amount (not registered separately).",
+  "supports": [
+   "dossiers/agenda/education/2-what-works.md",
+   "dossiers/agenda/education/3-design.md"
+  ],
+  "checked": "2026-12-14"
+ },
+ {
   "id": "EV-EDU-100",
   "statement": "Section 82001 of P.L. 119-21 creates the Repayment Assistance Plan (RAP): the annual base payment is $120 for adjusted gross income (AGI) of $10,000 or less and 1 percent of AGI above $10,000 up to $20,000, rising one percentage point for each further $10,000 band to 10 percent above $100,000. The monthly payment is the base payment divided by 12, minus $50 for each dependent, with a $10 minimum.",
   "claim": "data",
@@ -2450,6 +3243,578 @@
    {
     "evidence": "EV-EDU-111",
     "stance": "contests"
+   }
+  ],
+  "supports": [
+   "dossiers/agenda/education/1-problem.md"
+  ]
+ },
+ {
+  "id": "EV-EDU-150",
+  "statement": "ED's FY2027 budget request lists 7,282,000 Pell recipients in 2024-2025, 7,581,000 in 2025-2026 and an estimated 7,871,000 in 2026-2027, with a maximum award of $7,395 each year.",
+  "claim": "data",
+  "figures": [
+   "7,282,000",
+   "7,581,000",
+   "7,871,000",
+   "$7,395"
+  ],
+  "source": "SRC-6540",
+  "anchor": [
+   "| 2024–2025 | 7,395 | 38,904 | 7,282,000 |",
+   "| 2025–2026 | 7,395 | 39,721 | 7,581,000 |",
+   "| 2026–2027 | 7,395 | 39,609 | 7,871,000 |",
+   "Award years 2025–2026 through 2027–2028 are estimates."
+  ],
+  "locator": "Federal Pell Grants, Pell Maximum Award, Aid Available, and Recipients table",
+  "grade": "A",
+  "fact_date": "2026-06",
+  "recheck": "2027-06-30",
+  "context": "U.S. Department of Education, second Trump administration, FY2027 budget request, June 2026. Counts are the administration's own program data and projections; later years are estimates, and the request holds the maximum flat at $7,395.",
+  "note": "Average grant in the same document: $5,240 for 2025-2026 and $5,032 for 2026-2027. Aid available $38,904 million for 2024-2025. The document does not report a count of recipients with SAI of 0 or below, nor a full-time/part-time split.",
+  "supports": [
+   "dossiers/agenda/education/1-problem.md"
+  ],
+  "checked": "2026-12-14"
+ },
+ {
+  "id": "EV-EDU-151",
+  "statement": "In 2023-2024 ED counted 3,262,516 dependent and 3,117,484 independent Pell recipients, of 6,380,000 in all; the average award was $5,500 for dependents and $4,341 for independents.",
+  "claim": "data",
+  "figures": [
+   "3,262,516",
+   "3,117,484",
+   "6,380,000",
+   "$5,500",
+   "$4,341"
+  ],
+  "source": "SRC-6540",
+  "anchor": [
+   "Distribution of Pell Grants to Dependent Undergraduates in 2023–2024",
+   "Independent students make up nearly half of the students receiving assistance under the Pell Grant program.",
+   "| Total Dependent | 3,262,516 | $17,943,506,744 | $5,500 |",
+   "| Total Independent | 3,117,484 | $13,533,593,256 | $4,341 |",
+   "| All Undergraduates | 6,380,000 | $31,477,100,000 | $4,934 |"
+  ],
+  "locator": "Federal Pell Grants, Distribution of Pell Grants by Student Status and Income Level (2023-2024 tables)",
+  "grade": "A",
+  "fact_date": "2023",
+  "recheck": "2027-06-30",
+  "context": "U.S. Department of Education, second Trump administration, FY2027 budget request, June 2026. Counts are for award year 2023-2024, before FAFSA Simplification (first year of the Student Aid Index was 2024-2025).",
+  "note": "The split is by dependency status, not age: the document gives no count of dependent recipients aged 19-23. Dependent recipients under the old formula were about 51 percent of the total. Treat 19-23 overlap as not found.",
+  "supports": [
+   "dossiers/agenda/education/1-problem.md"
+  ],
+  "checked": "2026-12-14"
+ },
+ {
+  "id": "EV-EDU-152",
+  "statement": "ED reports that in 2023-2024 nearly 60 percent of Pell recipients had incomes of $30,000 or less, nearly all of whom are eligible for the maximum award; the average award is lower because of part-time enrollment and cost of attendance.",
+  "claim": "data",
+  "figures": [
+   "60 percent",
+   "$30,000"
+  ],
+  "source": "SRC-6540",
+  "anchor": [
+   "In 2023–2024, nearly 60 percent of all Pell Grant recipients had incomes less than or equal to $30,000. Nearly all students at those income levels are eligible for the maximum award, but the average award accounts for factors like part-time enrollment and cost of attendance that can reduce the award received."
+  ],
+  "locator": "Federal Pell Grants, Distribution of Pell Grants by Student Status and Income Level, opening paragraph",
+  "grade": "A",
+  "fact_date": "2023",
+  "recheck": "2027-06-30",
+  "context": "U.S. Department of Education, second Trump administration, FY2027 budget request, June 2026. Award year 2023-2024, under the old formula.",
+  "note": "Project arithmetic from the same tables: recipients with income of $30,000 or less were 1,476,672 dependents plus 2,332,820 independents, or 3,809,492 of 6,380,000 (59.7 percent). This is an income proxy for the zero-SAI group, not a count of SAI of 0 or below; ED's justification does not report that count.",
+  "supports": [
+   "dossiers/agenda/education/1-problem.md"
+  ],
+  "checked": "2026-12-14"
+ },
+ {
+  "id": "EV-EDU-153",
+  "statement": "College Board's latest average undergraduate budgets list housing and food of $14,430, books and supplies of $1,370, transportation of $1,430 and other expenses of $2,510 at public four-year in-state colleges, and $11,260, $1,620, $2,150 and $2,760 at public two-year in-district colleges.",
+  "claim": "data",
+  "figures": [
+   "$14,430",
+   "$1,370",
+   "$1,430",
+   "$2,510",
+   "$11,260",
+   "$1,620",
+   "$2,150",
+   "$2,760"
+  ],
+  "source": "SRC-6463",
+  "anchor": [
+   "| Public Two-Year In-District Commuter | $4,210 | $11,260 | $1,620 | $2,150 | $2,760 | $22,000 |",
+   "| Public Four-Year In-State On-Campus | $12,290 | $14,430 | $1,370 | $1,430 | $2,510 | $32,030 |"
+  ],
+  "locator": "Figure CP-1, Average Estimated Full-Time Undergraduate Budgets (Enrollment-Weighted) by Sector, 2026-27",
+  "grade": "C",
+  "fact_date": "2026-11",
+  "recheck": "2027-11-01",
+  "context": "College Board, a nonprofit, November 2026. Budgets come from institutional financial aid offices' cost-of-attendance allowances, which the report says do not necessarily reflect actual student spending. Graded C as a secondary compilation of survey data.",
+  "note": "Non-tuition budget per student (project arithmetic): public four-year in-state about $19,740, public two-year in-district about $17,790 (housing and food plus books, transportation and other).",
+  "supports": [
+   "dossiers/agenda/education/3-design.md"
+  ],
+  "checked": "2026-12-14"
+ },
+ {
+  "id": "EV-EDU-154",
+  "statement": "College Board estimates that in 2026-27 first-time full-time students need to cover $9,700 in housing and food after grant aid at public two-year colleges, plus $6,530 in allowances for books, transportation and other expenses, and $5,310 in those allowances at public four-year colleges.",
+  "claim": "data",
+  "figures": [
+   "$9,700",
+   "$6,530",
+   "$5,310"
+  ],
+  "source": "SRC-6463",
+  "anchor": [
+   "In 2026-27, first-time full-time in-district students at public two-year colleges need to cover an estimated $9,700 in housing and food after grant aid, in addition to $6,530 in allowances for books and supplies, transportation, and other personal expenses.",
+   "In 2026-27, first-time full-time in-state students at public four-year colleges need to cover an estimated average of $16,350 in tuition and fees and housing and food after grant aid, in addition to $5,310 in allowances for books and supplies, transportation, and other personal expenses."
+  ],
+  "locator": "College Pricing, Net Price highlights, public two-year and public four-year bullets",
+  "grade": "C",
+  "fact_date": "2026-11",
+  "recheck": "2027-11-01",
+  "context": "College Board, a nonprofit, November 2026. Net amounts are estimates for first-time full-time students averaged across all aid recipients, not specifically for Pell recipients.",
+  "note": "Shows that even after grants, the non-tuition budget remains. Not specific to students with SAI of 0 or below.",
+  "supports": [
+   "dossiers/agenda/education/3-design.md"
+  ],
+  "checked": "2026-12-14"
+ },
+ {
+  "id": "EV-EDU-155",
+  "statement": "CBO estimated that eliminating the $1,060 mandatory add-on to the maximum Pell award would cut mandatory outlays by about $5.3 billion a year and $44.4 billion over ten years.",
+  "claim": "analysis",
+  "figures": [
+   "$1,060",
+   "$5.3 billion",
+   "$44.4 billion"
+  ],
+  "source": "SRC-6543",
+  "anchor": [
+   "as add-on funding, which under current law increases the maximum award by $1,060.",
+   "Change in mandatory outlays 0 -1.4 -5.2 -5.3 -5.3 -5.4 -5.4 -5.4 -5.5 -5.5 -17.2 -44.4"
+  ],
+  "locator": "Mandatory Spending Option 3, text and table",
+  "grade": "C",
+  "fact_date": "2024-12",
+  "recheck": "2027-01-31",
+  "context": "CBO, nonpartisan, Options for Reducing the Deficit, December 2024 (estimates completed October 2024); a scoring model estimate relative to CBO's baseline, not a proposal. The same $1,060 add-on is paid on top of the discretionary award, so its cost is a direct measure of the cost of a flat increment to the maximum.",
+  "note": "Project arithmetic: $5.3 billion a year for $1,060 is about $5.0 billion a year per $1,000 of maximum award (about $500 million per $100), at 2024 baseline recipient counts. Recipients have risen since (EV-EDU-150), so a current figure is somewhat higher. Cost includes the small enrollment response CBO models.",
+  "corroboration": [
+   {
+    "evidence": "EV-EDU-156",
+    "stance": "qualifies"
+   },
+   {
+    "evidence": "EV-EDU-157",
+    "stance": "supports"
+   }
+  ],
+  "supports": [
+   "dossiers/agenda/education/3-design.md"
+  ],
+  "checked": "2026-12-14"
+ },
+ {
+  "id": "EV-EDU-156",
+  "statement": "CRS (2007), using Education Department's Pell model, estimated that every $100 increase in the maximum grant award would raise program costs by approximately $400 million.",
+  "claim": "analysis",
+  "figures": [
+   "$100",
+   "$400 million"
+  ],
+  "source": "SRC-6541",
+  "anchor": [
+   "Every $100 increase in the maximum grant award would increase the program costs by approximately $400 million.",
+   "This estimate is limited to increases that occur during the 2008-2009 Pell award year."
+  ],
+  "locator": "Summary and Maximum Grant Award section",
+  "grade": "C",
+  "fact_date": "2007",
+  "recheck": "2027-12-31",
+  "context": "Congressional Research Service, nonpartisan, July 2007; illustrative, for award year 2008-2009 with about 5.5 million recipients then. CRS says it does not make official cost estimates. Dated: recipient counts and the formula have changed.",
+  "note": "Equals about $4 billion per $1,000. Use only as a historical bracket for the CBO figure.",
+  "corroboration": [
+   {
+    "evidence": "EV-EDU-155",
+    "stance": "qualifies"
+   }
+  ],
+  "supports": [
+   "dossiers/agenda/education/3-design.md"
+  ],
+  "checked": "2026-12-14"
+ },
+ {
+  "id": "EV-EDU-157",
+  "statement": "CRS (2011) reported a CBO range of $500 million to $700 million per $100 increase in the discretionary base maximum Pell award for AY2011-2012.",
+  "claim": "analysis",
+  "figures": [
+   "$500 million",
+   "$700 million",
+   "$100"
+  ],
+  "source": "SRC-6542",
+  "anchor": [
+   "An increase to the discretionary base maximum award in AY2011-2012 is estimated to cost, in general,80 between $500 million and $700 million per $100 increase.",
+   "The range listed here is current for AY2011-2012 as of March 2010 and was provided by CBO."
+  ],
+  "locator": "Possible reasons for increased program costs, Large Increase in the Discretionary Base Maximum Award, and footnote 80",
+  "grade": "C",
+  "fact_date": "2011",
+  "recheck": "2027-12-31",
+  "context": "Congressional Research Service, nonpartisan, February 2011, quoting a CBO range from March 2010 when about 9 million students received Pell. The footnote says estimates vary by award year with eligibility parameters. Dated.",
+  "note": "Equals about $5 to $7 billion per $1,000 at the 2010-11 peak of recipients.",
+  "corroboration": [
+   {
+    "evidence": "EV-EDU-155",
+    "stance": "supports"
+   }
+  ],
+  "supports": [
+   "dossiers/agenda/education/3-design.md"
+  ],
+  "checked": "2026-12-14"
+ },
+ {
+  "id": "EV-EDU-158",
+  "statement": "GAO found 9.9 million students eligible for a Pell Grant in 2024-25, and about 1.9 million more eligible for the $7,395 maximum award than in the prior year, a 31% rise.",
+  "claim": "data",
+  "figures": [
+   "9.9 million",
+   "1.9 million",
+   "31%",
+   "$7,395"
+  ],
+  "source": "SRC-6544",
+  "anchor": [
+   "We found that 9.9 million students were eligible for a Pell Grant in 2024-25.",
+   "31% more students were eligible for the maximum award",
+   "In addition, about 1.9 million more students were eligible for the maximum Pell Grant award of $7,395 that year."
+  ],
+  "locator": "Fast Facts and What GAO Found",
+  "grade": "A",
+  "fact_date": "2026-04",
+  "recheck": "2027-04-30",
+  "context": "U.S. Government Accountability Office, nonpartisan, April 2026 (released May 2026). Counts students eligible from FAFSA data, not recipients; the 9.9 million eligible compares with about 7.3 million recipients (EV-EDU-150).",
+  "note": "GAO does not give the total number eligible for the maximum, only the increase and percentage; the base is roughly 6 million (1.9 million is 31 percent), a project inference not stated by GAO.",
+  "supports": [
+   "dossiers/agenda/education/1-problem.md"
+  ],
+  "checked": "2026-12-14"
+ },
+ {
+  "id": "EV-EDU-159",
+  "statement": "Federal Student Aid's handbook says a student qualifies for the Maximum Pell Grant if parents (or an independent student) need not file a tax return, or AGI is above zero and within 225% (single parent) or 175% of the poverty guideline; non-filers get an SAI of -1500.",
+  "claim": "data",
+  "figures": [
+   "225%",
+   "175%",
+   "-1500"
+  ],
+  "source": "SRC-6545",
+  "anchor": [
+   "A student is eligible for a Maximum Pell Grant if any of the following is true:",
+   "The student’s parent is a single parent and has an AGI greater than zero and less than or equal to 225% of the poverty guideline for the applicant’s family size and state of residence; or",
+   "The student’s parent is not a single parent and has an AGI greater than zero and less than or equal to 175% of the poverty guideline for the applicant’s family size and state of residence.",
+   "is assigned an SAI equal to -1500."
+  ],
+  "locator": "Maximum Pell Grant Eligibility Criteria; SAI for Maximum Pell Grant Recipients",
+  "grade": "A",
+  "fact_date": "2025",
+  "recheck": "2027-07-31",
+  "context": "Federal Student Aid, 2025-2026 Handbook, issued under the second Trump administration; the rules restate the FAFSA Simplification Act and are unchanged from 2024-25.",
+  "note": "Defines the target group: since 2024-25 maximum Pell is set by income and family size as well as SAI of 0 or below, so a rule keyed to SAI of 0 or below (negative SAI down to -1,500) is a narrower line than max-Pell eligibility.",
+  "supports": [
+   "dossiers/agenda/education/1-problem.md"
+  ],
+  "checked": "2026-12-14"
+ },
+ {
+  "id": "EV-EDU-160",
+  "statement": "The 2025 reconciliation law lets a workforce program qualify for Workforce Pell only if it has a verified completion rate of at least 70 percent, within 150 percent of normal time, and a verified job placement rate of at least 70 percent, measured 180 days after completion.",
+  "claim": "data",
+  "figures": [
+   "70 percent",
+   "150 percent",
+   "180 days"
+  ],
+  "source": "SRC-1374",
+  "anchor": [
+   "``(II) for each award year, the program has a\nverified completion rate of at least 70 percent,\nwithin 150 percent of the normal time for\ncompletion;",
+   "``(III) for each award year, the program has a\nverified job placement rate of at least 70\npercent, measured 180 days after completion; and"
+  ],
+  "locator": "Sec. 83002(b), new HEA sec. 481(b)(3)(A)(iv)(II)-(III)",
+  "grade": "A",
+  "fact_date": "2025-07",
+  "checked": "2026-12-14",
+  "recheck": "2027-12-14",
+  "supports": [
+   "dossiers/agenda/education/1-problem.md"
+  ]
+ },
+ {
+  "id": "EV-EDU-161",
+  "statement": "The statute's value-added earnings test: a program's published tuition and fees may not exceed the median earnings of aided completers 3 years earlier (adjusted by BEA regional price parities for the program's location) minus 150 percent of the poverty line for a single individual.",
+  "claim": "data",
+  "figures": [
+   "3 years",
+   "150 percent"
+  ],
+  "source": "SRC-1374",
+  "anchor": [
+   "``(IV) for each award year, the total amount\nof the published tuition and fees of the program\nfor such year is an amount that does not exceed\nthe value-added earnings of students who received\nFederal financial aid under this title and who\ncompleted the program 3 years prior to the award\nyear, as such earnings are determined by\ncalculating the difference between--\n``(aa) the median earnings of such\nstudents, as adjusted by the State and\nmetropolitan area regional price\nparities of the Bureau of Economic\nAnalysis based on the location of such\nprogram; and\n``(bb) 150 percent of the poverty\nline applicable to a single individual\nas determined under section 673(2) of\nthe Community Services Block Grant Act\n(42 U.S.C. 9902(2)) for such year."
+  ],
+  "locator": "Sec. 83002(b), new HEA sec. 481(b)(3)(A)(iv)(IV)",
+  "grade": "A",
+  "fact_date": "2025-07",
+  "checked": "2026-12-14",
+  "recheck": "2027-12-14",
+  "note": "The statute adjusts earnings by regional price parities but the poverty-line benchmark is the single national figure, the same in every place; critics' regional point (EV-EDU-165, EV-EDU-166) is about that benchmark and about small markets. The statute counts completers 'who received Federal financial aid under this title'; the final rule (EV-EDU-163) narrows the count to those who are working.",
+  "supports": [
+   "dossiers/agenda/education/1-problem.md"
+  ]
+ },
+ {
+  "id": "EV-EDU-162",
+  "statement": "The Governor of a State, after consulting the State board, must determine that a workforce program is aligned with high-skill, high-wage or in-demand sectors or occupations and meets employers' hiring requirements, before the Secretary tests the completion, placement and earnings rules; the program must be 150 to under 600 clock hours over 8 to under 15 weeks, and the law takes effect July 1, 2026.",
+  "claim": "data",
+  "figures": [
+   "150",
+   "600",
+   "15 weeks",
+   "July 1, 2026"
+  ],
+  "source": "SRC-1374",
+  "anchor": [
+   "``(i) it is a program of at least 150 clock hours of\ninstruction, but less than 600 clock hours of\ninstruction, or an equivalent number of credit hours,\noffered by an eligible institution during a minimum of 8\nweeks, but less than 15 weeks;",
+   "``(iii) <<NOTE: State and local\ngovernments. Determination.>> the Governor of a State,\nafter consultation with the State board, determines that\nthe program--\n``(I) provides an education aligned with the\nrequirements of high-skill, high-wage (as\nidentified by the State pursuant to section 122 of\nthe Carl D. Perkins Career and Technical Education\nAct (20 U.S.C. 2342)), or in-demand industry\nsectors or occupations;\n``(II) meets the hiring requirements of\npotential employers in the sectors or occupations\ndescribed in subclause (I);",
+   "``(iv) <<NOTE: State and local\ngovernments. Determination.>> after the Governor of\nsuch State makes the determination that the program\nmeets the requirements under clause (iii), the Secretary\ndetermines that--",
+   "The amendments made by this section shall take effect on July 1, 2026,"
+  ],
+  "locator": "Sec. 83002(b) (HEA 481(b)(3)(A)(i), (iii), (iv)) and 83002(c)",
+  "grade": "A",
+  "fact_date": "2025-07",
+  "checked": "2026-12-14",
+  "recheck": "2027-12-14",
+  "note": "'In-demand industry sector or occupation' and 'State board' take their WIOA sec. 3 meanings (sec. 481(b)(3)(B)(iii)).",
+  "supports": [
+   "dossiers/agenda/education/1-problem.md"
+  ]
+ },
+ {
+  "id": "EV-EDU-163",
+  "statement": "The final rule (May 2026) adopts the AHEAD committee's consensus text; it counts only completers who are working, excludes those enrolled elsewhere, pools small cohorts up to 30 completers over up to four award years, and first computes the earnings test for award year 2030-31.",
+  "claim": "data",
+  "figures": [
+   "30",
+   "2030-31"
+  ],
+  "source": "SRC-6571",
+  "anchor": [
+   "reached consensus agreement on the\nentirety of the regulatory text that was included in the\nNotice of Proposed Rulemaking (NPRM)1.",
+   "individual that is not employed is not included in the\nmedian earnings, as only individuals that are working are\nincluded in this metric.",
+   "if 30 title IV completers still has not been achieved,\npooling these completers with title IV completers from if\nthe prior two award years (to form a four-year pooled\ncohort). If the program still has not achieved at least 30\ntitle IV completers after this aggregation process, the\nprogram would not have a value-added earnings measure\ncalculated for this award year.",
+   "(which will first be computed for the 2030-31 award year)"
+  ],
+  "locator": "Final rule, Federal Register 2026-10013 (RIN 1840-AD99): Summary of consensus; value-added earnings comments; small-program discussion; Regulatory Impact Analysis",
+  "grade": "A",
+  "fact_date": "2026-05",
+  "checked": "2026-12-14",
+  "recheck": "2027-12-14",
+  "context": "U.S. Department of Education, second Trump administration, final rule published May 2026. The rule text is data about the rule; the Department's reasons are its own view.",
+  "note": "The final rule states a privacy floor of at least 16 completers with usable income records, and says the Department 'ultimately rejected' exempting small programs. The NPRM is SRC-6570 (Federal Register 2026-04520, March 9, 2026).",
+  "supports": [
+   "dossiers/agenda/education/1-problem.md"
+  ]
+ },
+ {
+  "id": "EV-EDU-164",
+  "statement": "The Education Department's own regulatory impact analysis estimates, as an upper bound, that 46 percent of existing undergraduate certificate programs could pass the value-added earnings test (84 percent at public institutions, 14 percent at for-profits) and fewer than 5 percent of those in Consumer and Public Services.",
+  "claim": "analysis",
+  "figures": [
+   "46 percent",
+   "84 percent",
+   "14 percent",
+   "5 percent"
+  ],
+  "source": "SRC-6571",
+  "anchor": [
+   "As an upper-bound estimate, we estimate that 46\npercent of existing undergraduate certificate programs\ncould pass the value-added earnings test. Pass rates are\nhighest at undergraduate certificate programs offered at\npublic institutions (84 percent), while pass rates are\nlowest at undergraduate certificate programs offered at\nfor-profit institutions (14 percent).",
+   "than 5 percent of undergraduate certificate programs in\nConsumer and Public Services are estimated to pass the\nvalue-added earnings test."
+  ],
+  "locator": "Regulatory Impact Analysis, Tables 3.4 and 3.5",
+  "grade": "C",
+  "fact_date": "2026-05",
+  "checked": "2026-12-14",
+  "recheck": "2027-12-14",
+  "context": "U.S. Department of Education, second Trump administration, May 2026. This is that administration's model on certificate programs as a proxy (College Scorecard earnings, IPEDS, published prices), not on actual Workforce Pell programs, and it says the results are likely upper bounds. Presented as the administration's view; the dossier rests on the independent sources beside it.",
+  "note": "Passing means published tuition at or below adjusted median earnings minus $22,590 (2024 poverty-line figure); the Department adds that about a quarter of Consumer and Public Services programs could pass if they cut tuition.",
+  "corroboration": [
+   {
+    "evidence": "EV-EDU-167",
+    "stance": "supports"
+   },
+   {
+    "evidence": "EV-EDU-166",
+    "stance": "supports"
+   }
+  ],
+  "supports": [
+   "dossiers/agenda/education/1-problem.md"
+  ]
+ },
+ {
+  "id": "EV-EDU-165",
+  "statement": "New America's Iris Palmer writes that the value-added earnings metric should reflect local economic conditions and that rural colleges have cohorts too small to run programs every year, and notes that proposed rules do not count continued enrollment as a positive placement outcome.",
+  "claim": "analysis",
+  "figures": [],
+  "source": "SRC-6572",
+  "anchor": [
+   "as well as the value-added earnings metric, should reflect local economic conditions.",
+   "With such small cohorts, the college may not be able to offer such a program every year.",
+   "But proposed regulations do not count continued enrollment as a positive outcome in job placement rates."
+  ],
+  "locator": "\"The Rural Advantage--and Challenge--with Workforce Pell\", policy recommendations",
+  "grade": "C",
+  "fact_date": "2026-04",
+  "checked": "2026-12-14",
+  "recheck": "2027-12-14",
+  "context": "New America, a center-left policy institute; Iris Palmer, April 27, 2026, written about the March 2026 NPRM. A recommendation piece with a rural-college focus; the lineman example concerns local employer preference for an associate degree, not the earnings test itself.",
+  "corroboration": [
+   {
+    "evidence": "EV-EDU-163",
+    "stance": "supports"
+   }
+  ],
+  "supports": [
+   "dossiers/agenda/education/1-problem.md"
+  ]
+ },
+ {
+  "id": "EV-EDU-166",
+  "statement": "Washington Monthly's Bruno Manno, relaying Iris Palmer, says the value-added earnings test is not adjusted for regional wage differences, so a well-designed rural Nebraska lineman program can fail on paper while placing every graduate locally, and that many rural programs enroll only four to twelve students per cohort; he also reports Virginia found only six of 250 workforce programs eligible.",
+  "claim": "analysis",
+  "figures": [
+   "250"
+  ],
+  "source": "SRC-6573",
+  "anchor": [
+   "Workforce Pell's value-added earnings test is not adjusted for regional wage differences.",
+   "a well-designed electrical-lineman program in rural Nebraska can fail the earnings threshold on paper even while placing every graduate in a good local job.",
+   "many rural programs enroll as few as four to twelve students per cohort.",
+   "when Virginia ran its full slate of 250 credit and noncredit workforce programs through Workforce Pell's length, completion, and earnings filters, only six were eligible."
+  ],
+  "locator": "\"Workforce Pell's Missing Rudder\", Aug. 20, 2026",
+  "grade": "C",
+  "fact_date": "2026-08",
+  "checked": "2026-12-14",
+  "recheck": "2027-12-14",
+  "context": "Washington Monthly, August 20, 2026, by Bruno V. Manno, an education-policy writer; the regional point is Iris Palmer's (New America), so the two entries are not independent on it. The Virginia count (attributed to a Virginia community college system official) applies Workforce Pell's length, completion and earnings filters together, so it does not isolate the earnings test.",
+  "note": "The statute does adjust earnings by regional price parities (EV-EDU-161); the critique is that the poverty-line benchmark and the small-market problem are not adjusted.",
+  "corroboration": [
+   {
+    "evidence": "EV-EDU-163",
+    "stance": "supports"
+   },
+   {
+    "evidence": "EV-EDU-164",
+    "stance": "qualifies"
+   }
+  ],
+  "supports": [
+   "dossiers/agenda/education/1-problem.md"
+  ]
+ },
+ {
+  "id": "EV-EDU-167",
+  "statement": "EdNC reports the North Carolina Community College System president said only about 4% or so of the state's short-term credential programs are expected to qualify for Workforce Pell, based on the hours, job placement and completion screens.",
+  "claim": "analysis",
+  "figures": [
+   "4%"
+  ],
+  "source": "SRC-6574",
+  "anchor": [
+   "I think only about 4% or so of our overall short-term credential programs are going to qualify"
+  ],
+  "locator": "Article body, Feb. 11, 2026 council meeting",
+  "grade": "C",
+  "fact_date": "2026-02",
+  "checked": "2026-12-14",
+  "recheck": "2027-12-14",
+  "context": "EdNC, a nonprofit North Carolina education news outlet, Feb. 11, 2026; a preliminary, unpublished estimate by a state official before the earnings test applies, and he names the hours, placement and completion screens, not the earnings test.",
+  "corroboration": [
+   {
+    "evidence": "EV-EDU-164",
+    "stance": "supports"
+   },
+   {
+    "evidence": "EV-EDU-166",
+    "stance": "supports"
+   }
+  ],
+  "supports": [
+   "dossiers/agenda/education/1-problem.md"
+  ]
+ },
+ {
+  "id": "EV-EDU-168",
+  "statement": "The Center for American Progress cautions that child care workers earned a median $32,050 a year in 2024, below the $35,500 of high school graduates, and urges governors to consider exceptions where wages are low despite the critical nature of the work.",
+  "claim": "analysis",
+  "figures": [
+   "$32,050",
+   "$35,500",
+   "2024"
+  ],
+  "source": "SRC-6575",
+  "anchor": [
+   "child care workers earned a median hourly wage of $15.41 in 2024 and a yearly median income of $32,050, which is considerably less than high school degree holders, who earn a median annual income of $35,500.",
+   "thoughtfully considering exceptions in specific occupations where wages may be low despite the critical nature of the work."
+  ],
+  "locator": "\"Making Workforce Pell Deliver\", options for governors",
+  "grade": "C",
+  "fact_date": "2026-07",
+  "checked": "2026-12-14",
+  "recheck": "2027-12-14",
+  "context": "Center for American Progress, a center-left think tank, July 6, 2026, by Madison Weiss. The median-wage figures are BLS data cited by CAP; the exceptions idea is a state-level design proposal, not evidence.",
+  "note": "The same piece asks governors to demand outcomes for underrepresented groups and across rural, suburban and urban regions.",
+  "corroboration": [
+   {
+    "evidence": "EV-EDU-164",
+    "stance": "qualifies"
+   }
+  ],
+  "supports": [
+   "dossiers/agenda/education/1-problem.md"
+  ]
+ },
+ {
+  "id": "EV-EDU-169",
+  "statement": "AEI's Preston Cooper says earnings can be measured only for Pell-aided completers, so programs new to Workforce Pell will have no usable earnings data until about 2030, and he proposes that governors screen programs using unemployment-insurance wage records before certifying them.",
+  "claim": "analysis",
+  "figures": [
+   "2030"
+  ],
+  "source": "SRC-6576",
+  "anchor": [
+   "The Education Department therefore expects that a program receiving Workforce Pell Grants in 2026 will not generate usable earnings data until 2030.",
+   "Ideally, before putting programs forward for Workforce Pell Grants, governors would examine the earnings outcomes for each program. If an institution offers a short-term program that is unlikely to pass the earnings test, the governor should either reject the program outright, or ask the institution to improve the program's outcomes before putting it forward."
+  ],
+  "locator": "AEIdeas post, April 6, 2026",
+  "grade": "C",
+  "fact_date": "2026-04",
+  "checked": "2026-12-14",
+  "recheck": "2027-12-14",
+  "context": "American Enterprise Institute, a center-right think tank, April 6, 2026, by Preston Cooper, who also submitted a comment to the Department on interim earnings measures. He argues for earlier and stricter screening, not looser tests.",
+  "corroboration": [
+   {
+    "evidence": "EV-EDU-163",
+    "stance": "supports"
    }
   ],
   "supports": [
