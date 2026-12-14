@@ -1,6 +1,6 @@
 # Public pages
 
-Role: the site, research briefs and organizing material, each built from a dossier and never ahead of it. Status: **research preview** (stage H step H11, `DEC-2026-12-12-02`): the site and the "state of the plan" brief are published from `main` to GitHub Pages at https://fm58cn6g4d-stack.github.io/project-2050/, each page labeled "Research preview" with the never-official-scores line. They go live with the merge of the H11 PR, which Espen approves, and once the repository's Pages source is set to GitHub Actions. **A full public release still waits on Espen's own review, and possibly others'** (`DEC-2026-11-25-19`); until then the pages keep `noindex`.
+Role: the site, research briefs and organizing material, each built from a dossier and never ahead of it. Status: **research preview, kept internal** (stage H step H11, `DEC-2026-12-12-02`, `-03`): each page of the site and the "state of the plan" brief is labeled "Research preview" with the never-official-scores line, but nothing is published. GitHub Pages stays off until Espen chooses to switch the repository's Pages source to GitHub Actions; the pages would then appear at https://fm58cn6g4d-stack.github.io/project-2050/. **A full public release still waits on Espen's own review, and possibly others'** (`DEC-2026-11-25-19`); until then the pages keep `noindex`.
 
 ## `site/`: "A day in 2050", the state of the plan and the toolkit page (stage H steps H10 and the brief)
 
