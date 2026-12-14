@@ -320,7 +320,7 @@
   "decisions": [
    "DEC-2026-12-14-04"
   ],
-  "parameters": "From tax year 2029, when the American Family Act ends the $500 credit for other dependents: a $500 credit for each dependent aged 19-23 enrolled at least half time, on the same terms as the old credit (in the child credit's phase-out), claimed on the return the family already files; enrollment confirmed from the Form 1098-T colleges already send",
+  "parameters": "From tax year 2029, when the American Family Act ends the $500 credit for other dependents: a $500 credit (not indexed, as the old credit was not) for each dependent aged 19-23 enrolled at least half time, on the same terms as the old credit (in the child credit's phase-out), claimed on the return the family already files; enrollment confirmed from the Form 1098-T colleges already send",
   "vehicle": "R2 (revenue title)",
   "agency": "Education (Federal Student Aid); IRS; states; colleges",
   "evidence": [
