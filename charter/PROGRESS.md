@@ -58,6 +58,7 @@ Updated December 14, 2026, about 15:00 UTC, by the Claude lead `session_01UQzgBv
 - From R24.5/R24.6 (#668-#670): route payroll-tax edits and the app's "needs the full model" lines through the trust funds; read the health contribution's locks from `settlement.json`; the zero-difference gate sums by category, so equal and opposite moves within one category pass unseen. Item 7's C9 (199A below $450K) is at most $49.6B in FY2040 and not recommended.
 - The stage 2 close memo's line 142 gives FY2036's B3 as 9.2%, where memo b10 has 9.3% (the static sizing); check against the booked run and fix one or the other.
 - Optional: a one-pass rewrite of the booking checks' shared sums (`take_home_vat.build`, `health_cost_review.unified_package`) could bring the full checks to about 1 minute (#660's author).
+- `dossiers/agenda/education/3-design.md` point 8 cites sec. 84001 (the Direct Loan test) as Workforce Pell's earnings test; Workforce Pell's own test is sec. 83002's value-added earnings standard (the #705 review). Owner: the step I-2 worker.
 - Every priced row maps to the account record (`DEC-2026-12-06-17`): every booking.
 - The F2 escalation gap (RF-543): the lead reports F2 changes to Espen by hand until `goal_cost.py` exports each crossing.
 - December 4 items:
