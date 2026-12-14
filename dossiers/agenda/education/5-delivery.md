@@ -62,7 +62,7 @@ Espen chose a new department that also meets memo 4 A's and B's aims (`DEC-2026-
 
 ## 4. Remedies
 
-- **Students and families, civil rights:** a complaint to the Office for Civil Rights, tracked on its public docket; after 180 days without resolution, a right to sue in federal court (EDU-6.04).
+- **Students and families, civil rights:** a complaint to the Office for Civil Rights, tracked on its public docket; after 180 days without resolution, a right to sue in federal court under those statutes (EDU-6.04), not on the fund's conditions, which carry no private right of action (points 3 and 4).
 - **Children with disabilities:** IDEA's due-process hearings and state complaints, as now; restraint and seclusion incidents reported and checked.
 - **Districts and states:** the hold-harmless (point 6) means no district's Title I or IDEA money falls when the fund takes over; a state found short on effort or equity (EDU-1.03) loses only that year's increase, after notice and a hearing under the existing General Education Provisions Act process.
 - **Teachers:** a teacher left off the roster appeals to the district, then the state; the supplement is paid back to the start of the year.

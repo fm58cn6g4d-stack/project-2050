@@ -25,7 +25,7 @@ Schools and colleges are where a country decides whether a child's start sets he
 
 ## What it costs, honestly
 
-On our estimates, the education commitments Espen decided add about 2.9 points to federal debt in 2056, from about 96.6% to about 99.6% of GDP, under the plan's 100% goal but with little room to spare. The largest pieces are free community college (about $14 billion a year from 2031), keeping Pell whole (about $12 billion a year) and teacher pay (about $12 billion a year). These are project estimates, not official scores, and will be checked when they are booked.
+On our estimates, the education commitments Espen decided add about 2.9 points to federal debt in 2056, from about 96.6% to about 99.5% of GDP, under the plan's 100% goal but with little room to spare. The largest pieces are free community college (about $14 billion a year from 2031), keeping Pell whole (about $12 billion a year) and teacher pay (about $11 billion a year). These are project estimates, not official scores, and will be checked when they are booked.
 
 ## Sources
 
@@ -44,4 +44,4 @@ On our estimates, the education commitments Espen decided add about 2.9 points t
 | 1.5-2 points per $1,000 | 2 part 6 | EV-EDU-220 |
 | 12% to 27% | 2 part 6 | EV-EDU-221 |
 | 22 points; 9.8 million in default | 2 part 7; 1 part 7 | EV-EDU-225, EV-EDU-120 |
-| About 2.9 points, 96.6% to 99.6%; $14B, $12B, $12B | 6 part 1 | Quick estimates, `models/tools/goal_cost.py --estimate` |
+| About 2.9 points, 96.6% to 99.5%; $14B, $12B, $11B | 6 part 1 | Quick estimates, `models/tools/goal_cost.py --estimate` |

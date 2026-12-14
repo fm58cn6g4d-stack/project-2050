@@ -14,7 +14,7 @@ Role: section 6 of the education dossier: what each decided row costs, from the 
 | Row | Provision | What changes against the booking | Quick estimate | FY2056 debt | FY2040 debt | Input |
 | --- | --- | --- | --- | --- | --- | --- |
 | Title I and IDEA as booked, mandatory | EDU-1.01, 2.01 | Nothing, except the hold-harmless | $2B once FY2033, $1B once FY2034 | +0.0 | +0.0 | Commitment |
-| Staff: hard-to-staff pay and mental-health grants | EDU-4.01, 4.02 | Replaces the FY2030-32 grants ($42.8B) with a permanent line | $11B, $2B, $6B saved once FY2030-32; 0.029% of GDP a year from FY2033 (about $12B) | **+0.7** | +0.2 | Commitment; size a working assumption (part 3) |
+| Staff: hard-to-staff pay and mental-health grants | EDU-4.01, 4.02 | Replaces the FY2030-32 grants ($42.8B) with a permanent line | $11B, $3B, $7B saved once FY2030-32; 0.027% of GDP a year from FY2033 (about $11B) | **+0.6** | +0.2 | Commitment; size a working assumption (part 3) |
 | Pell to $9,500 and repayment at the bottom | EDU-5.01, 5.03 | None: as booked | 0 | 0 | 0 | Commitment |
 | Pell's maximum kept whole | EDU-5.02 | New | 0.032% of GDP a year from FY2030 (about $12B) | +0.9 | +0.4 | Commitment; size CBO's baseline via CRFB |
 | Free community college | EDU-5.04 | New | 0.035% of GDP a year from FY2031 (about $14B) | +1.0 | +0.4 | Commitment; size a working assumption |
@@ -30,15 +30,15 @@ The run for all rows together:
 
 ```
 python3 models/tools/goal_cost.py --estimate once:2033:2 --estimate once:2034:1 \
-  --estimate once:2030:-11 --estimate once:2031:-2 --estimate once:2032:-6 --estimate yearly:2033:0.029 \
+  --estimate once:2030:-11 --estimate once:2031:-3 --estimate once:2032:-7 --estimate yearly:2033:0.027 \
   --estimate yearly:2031:0.035 --estimate yearly:2030:0.005 --estimate yearly:2030:0.0045 \
   --estimate yearly:2030:0.032 --estimate yearly:2031:0.001 \
   --estimate once:2030:0.5 --estimate once:2031:0.5
 ```
 
-**Cost to the goals** (quick estimate, not a model run): about +2.9 points of FY2056 debt (96.6% → about 99.6%); gap to under 100%: about −0.4 points. FY2040 debt about +1.0 points. Household tests: not estimated here.
+**Cost to the goals** (quick estimate, not a model run): about +2.9 points of FY2056 debt (96.6% → about 99.5%); gap to under 100%: about −0.5 points. FY2040 debt about +1.0 points. Household tests: not estimated here.
 
-**The plain answer: the decided rows use about 2.9 of the 3.4 points of room, about 85% of it, and leave about 0.4 (99.6% of GDP in FY2056).** Espen's sheet carried about +2.5 points (96.6% to about 99.2%) on the memos' figures; the difference is memo 2 B's size (part 3), about +0.4, and the department's transition (part 4), under 0.05 point. Adding a Pell living allowance on top (part 5) would take another 0.3, to about 99.9%. FY2040 debt rises about 1.0 point, above the FY2040 checkpoint (110.38%), so each booking will need Espen's OK by decision ID, which the decisions themselves supply (`models/tools/goal_cost.py`, checkpoints). The 95% aim (`DEC-2026-12-05-11`), missed today by 1.6 points, would be missed by about 4.6 (99.6% against 95%).
+**The plain answer: the decided rows use about 2.9 of the 3.4 points of room, about 85% of it, and leave about 0.5 (99.5% of GDP in FY2056).** Espen's sheet carried about +2.5 points (96.6% to about 99.2%) on the memos' figures; the difference is memo 2 B's size (part 3), about +0.3, and the department's transition (part 4), under 0.05 point. Adding a Pell living allowance on top (part 5) would take another 0.3, to about 99.8%. FY2040 debt rises about 1.0 point, above the FY2040 checkpoint (110.38%), so each booking will need Espen's OK by decision ID, which the decisions themselves supply (`models/tools/goal_cost.py`, checkpoints). The 95% aim (`DEC-2026-12-05-11`), missed today by 1.6 points, would be missed by about 4.5 (99.5% against 95%).
 
 ## 2. The fiscal-rule figures
 
@@ -46,8 +46,8 @@ On the same basis as the booking: the new yearly costs, in shares of GDP, are pe
 
 | Figure | Value | Note |
 | --- | --- | --- |
-| Yearly cost, FY2033 | about $45B | Staff $12B, Pell kept whole $13B, community college $15B, the rest about $4B (the FY2030-32 savings are over by then) |
-| Permanent cost from FY2040 | about 0.106% of GDP, about $57B in FY2040 | Staff 0.029%, community college 0.035%, Pell kept whole 0.032%, credit 0.005%, research and AI 0.0045%, Workforce Pell 0.001% |
+| Yearly cost, FY2033 | about $44B | Staff $11B, Pell kept whole $13B, community college $15B, the rest about $4B (the FY2030-32 savings are over by then) |
+| Permanent cost from FY2040 | about 0.104% of GDP, about $56B in FY2040 | Staff 0.027%, community college 0.035%, Pell kept whole 0.032%, credit 0.005%, research and AI 0.0045%, Workforce Pell 0.001% |
 | Share of the plan-wide room | about 2.9 of 3.4 points of FY2056 debt (about 85%) | Quick estimate; the room is shared with every dossier not yet booked |
 | Booked beside it | Education fund outlays $394.9B in FY2040 (Title I $38.5B, IDEA $54.8B, meals $81.0B, pipeline $2B, care's share $218.5B); EDU-5 $24.3B in FY2039; EDU-7 about −$4B a year | The fund's outlays and EDU-5 already count in the 96.6% |
 
@@ -58,10 +58,10 @@ On the same basis as the booking: the new yearly costs, in shares of GDP, are pe
 | Title I, booked | 30.0 | 31.3 | 32.6 | **30.9** | 31.9 | 32.9 | 38.5 |
 | Title I, with point 6 (EDU-1.01) | 30.0 | 31.3 | 32.6 | 32.6 | 32.6 | 32.9 | 38.5 |
 | Staffing grants, booked (teacher pay, para and mental health) | 11.0 | 13.6 | 18.2 | **0** | 0 | 0 | 0 |
-| Staff, decided (EDU-4.01, 4.02; working size) | 0 | about 12 | about 12 | about 12 | about 13 | about 13 | about 16 |
+| Staff, decided (EDU-4.01, 4.02; working size) | 0 | about 10.5 | about 11 | about 11 | about 12 | about 12 | about 15 |
 | Pipeline (EDU-4.03), booked and kept | 5.0 | 5.0 | 5.0 | 5.0 | 3.7 | 2.7 | 2.0 |
 
-The supplement starts in school year 2030-31, so FY2030 pays nothing and saves the booked $11B; from FY2033 the line continues at about 0.029% of GDP rather than stopping.
+The supplement starts in school year 2030-31, so FY2030 pays nothing and saves the booked $11B; from FY2033 the line continues at about 0.027% of GDP rather than stopping.
 
 ## 3. Memo 2 B's size: about twice the memo's figure
 
@@ -71,7 +71,7 @@ Memo 2 priced the supplement at about $5B a year for "about 1 million" teachers,
 - 31.0% of teachers have a main assignment in special education (14.4%), English as a second language (2.0%), mathematics (7.9%) or natural sciences (6.7%) [EV-EDU-056] [EV-EDU-058], spread about evenly across school types (special education is 14.8% in high-poverty schools, 13.5% in rural, 13.4% in the lowest-poverty) [EV-EDU-057].
 - Treating field as independent of place: 1 − (1 − 0.418) × (1 − 0.310) = about 60%, about 2.25 million people by headcount, 1.9 million in full-time equivalents (project arithmetic; bounds 42-73%).
 
-*Working assumption:* about 2.2 million full-time equivalents at $5,000 plus $1B of mental-health grants, about $12B in FY2031 (0.029% of GDP from FY2033), range $10-14B. *Cost of being wrong:* each 0.1% of GDP is about 2.7 points of FY2056 debt, so the range is about ±0.1 point. The design is Espen's, so this section does not narrow it; part 7 gives the sizing choices. Memo 2's "+0.3 points" becomes about +0.7.
+*Working assumption:* about 1.9 million full-time equivalents (the supplement is paid per full-time teacher, pro rata for part-time) at $5,000, about $9.5B, plus $1B of mental-health grants: about $10.5B in FY2031 (0.027% of GDP from FY2033), range $9-13B. *Cost of being wrong:* each 0.1% of GDP is about 2.7 points of FY2056 debt, so the range is about ±0.1 point. The design is Espen's, so this section does not narrow it; part 7 gives the sizing choices. Memo 2's "+0.3 points" becomes about +0.6.
 
 ## 4. The successor department's transition cost
 
@@ -99,11 +99,11 @@ Espen chose (b), the $500 credit for dependent students aged 19-23, and asked fo
 | Evidence it works | None specific; a small cash credit to middle-income families | Grant aid raises persistence 1.5-2 points per $1,000 [EV-EDU-220]; Pell's extra aid raised completion and earnings in Texas [EV-EDU-219]; 23% of students were food insecure in 2020 [EV-EDU-130] |
 | Overlap | Little: dependent students 19-23 in families above Pell's reach | With part 1: Pell recipients already gain from $9,500, and community college students from free tuition (first-dollar, so Pell is left for living costs) |
 
-**What the comparison shows.** They help different people. (b) restores what Espen's direction named, the credit families above Pell's reach lost (`DEC-2026-11-12-09`). (c) costs about twice as much and goes to the students with the least money and the strongest evidence of benefit, at the point where they drop out. They are not substitutes: (b) cannot reach independent students, and (c) cannot reach families above Pell. **The choice is Espen's** (open item 2 in `4-specification.md`): (c) as well (about +0.3 more, total about 99.9%), (c) instead of (b) (about +0.2 net), or (b) alone as decided.
+**What the comparison shows.** They help different people. (b) restores what Espen's direction named, the credit families above Pell's reach lost (`DEC-2026-11-12-09`). (c) costs about twice as much and goes to the students with the least money and the strongest evidence of benefit, at the point where they drop out. They are not substitutes: (b) cannot reach independent students, and (c) cannot reach families above Pell. **The choice is Espen's** (open item 2 in `4-specification.md`): (c) as well (about +0.3 more, total about 99.8%), (c) instead of (b) (about +0.2 net), or (b) alone as decided.
 
 ## 6. Toward IDEA's 40% share (the direction, not a cost)
 
-Espen asked for cost-effective ways to keep IDEA's promise (`DEC-2026-12-14-01`). The gap is large: Part B paid about 10.2% of average per-pupil spending in FY2025, a quarter of the way to 40% [EV-EDU-070]; the IDEA Full Funding Act would authorize $69.6B by FY2035 [EV-EDU-071]; no CBO score of it was found. As booked, the fund reaches about 28% by FY2040 (EDU-2.01). Memo 1 B, 40% by FY2036, stays the first claim on freed room: about +1.1 points of FY2056 debt, more than the 0.4 left.
+Espen asked for cost-effective ways to keep IDEA's promise (`DEC-2026-12-14-01`). The gap is large: Part B grants to states paid about 10.2% of average per-pupil spending in FY2025, a quarter of the way to 40% [EV-EDU-070] (memo 1's "about 14%" in FY2030 is the fund's booked path for that year, on the project's own APPE growth, not a measured figure); the IDEA Full Funding Act would authorize $69.6B by FY2035 [EV-EDU-071]; no CBO score of it was found. As booked, the fund reaches about 28% by FY2040 (EDU-2.01). Memo 1 B, 40% by FY2036, stays the first claim on freed room: about +1.1 points of FY2056 debt, more than the 0.4 left.
 
 What EDU-2.03 does now, at little or no cost:
 
@@ -118,11 +118,11 @@ What is *not* a route: lowering identification. Federal funding is already count
 
 ## 7. If the total crossed 100%: sizing and phasing choices for Espen
 
-The decided rows come to about 99.6% on quick estimates, under the goal by about 0.4 point. That margin is thin: other dossiers' bookings, a faster rise in per-pupil spending (EDU-2.01 states a share, not dollars) or the living allowance would take it. This section trims nothing Espen decided; these are the choices, should Espen want room back. Each is a quick estimate against the full package.
+The decided rows come to about 99.5% on quick estimates, under the goal by about 0.5 point. That margin is thin: other dossiers' bookings, a faster rise in per-pupil spending (EDU-2.01 states a share, not dollars) or the living allowance would take it. This section trims nothing Espen decided; these are the choices, should Espen want room back. Each is a quick estimate against the full package.
 
 | Choice | Saves (FY2056 debt) | What it gives up |
 | --- | --- | --- |
-| Memo 2 B sized to the memo's figure: $5,000 for teachers in the highest-poverty schools only (about 0.94 million), mental-health grants kept | about −0.4 | Rural and shortage-field teachers outside high-poverty schools |
+| Memo 2 B sized to the memo's figure: $5,000 for teachers in the highest-poverty schools only (about 0.94 million by headcount, 0.8 million full-time), mental-health grants kept | about −0.3 | Rural and shortage-field teachers outside high-poverty schools |
 | Memo 2 B at $2,500 for the full group | about −0.3 | Half the pay; Clotfelter's $1,800 bonus still cut turnover 12% [EV-EDU-210] |
 | Community college phased in: 1/3, 2/3, full over FY2031-33 | under −0.1 | Two years of slower access |
 | Community college limited to students with family income under $125,000 | about −0.3 (judgment: a third of the cost) | Universality, and the simple promise that moved enrollment [EV-EDU-221] |
