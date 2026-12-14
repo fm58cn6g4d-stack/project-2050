@@ -1,6 +1,6 @@
 # The state of the plan: the plain public brief
 
-Role: the content, checks and tests of "The state of the plan" (`public/site/plan.html`), the plain public brief on where Project 2050 stands (`DEC-2026-12-04-27`, item 24; review-findings ledger RF-048; design note `dossiers/foundations/notes/fable-open-review.md`, section 6). Status: **draft for Espen's review, December 9, 2026. Not published or deployed**; any public release needs Espen's own review (`DEC-2026-11-25-19`, step H11).
+Role: the content, checks and tests of "The state of the plan" (`public/site/plan.html`), the plain public brief on where Project 2050 stands (`DEC-2026-12-04-27`, item 24; review-findings ledger RF-048; design note `dossiers/foundations/notes/fable-open-review.md`, section 6). Status: **research preview** (step H11, `DEC-2026-12-12-02`), published with the site (`../site/README.md`); a full public release still waits on Espen's own review (`DEC-2026-11-25-19`).
 
 A newcomer reads it in about ten minutes. It opens with the plan's aims and outcomes (Espen, December 9, lead session: lead with positive aims and suggested outcomes, not internal benchmark technicalities): the promises kept, households below the top ahead on average, the debt falling to under the goal by 2056 against current law's rise, and the deficit shrinking, while still borrowing every year. Then what each flagship and foundation commits to, what households gain and pay, the whole federal budget against current law, and a box on what is still being worked out, in plain words (the plan's own tighter debt target not yet reached, the sized risks with no automatic backup and the return-plan trims named for them, long-term care's start date, what is at L1, L2 and L3, and the smaller open items).
 
@@ -32,9 +32,9 @@ python3 models/tools/public-product/site/build_site.py              # rebuild th
 node models/tools/public-product/site/browser_check.cjs --shots     # the browser checks and review screenshots
 ```
 
-## Not wired into the checks yet
+## In the project's checks
 
-As with the site (`../site/README.md`), these are not in `.github/scripts/run-checks.sh` or `models/tools/run-all.sh`; wiring them in is H11's tier-3 PR. The right home is `run-all.sh` with `--report`, so a booking that moves a figure is reported rather than failing someone else's PR.
+Since step H11, `.github/scripts/run-checks.sh` runs `build_brief.py --check` and `test_brief.py` (with the site's checks, `../site/README.md`) on both paths. A PR that moves a figure the brief shows rebuilds the site in the same PR.
 
 ## Validation record (December 9, 2026)
 

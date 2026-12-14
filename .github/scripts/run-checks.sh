@@ -39,6 +39,25 @@ toolkit_checks() {
   echo "::endgroup::"
 }
 
+# The public site and the "state of the plan" brief (stage H steps H10 and H11): every page is what its builder
+# writes from the committed model outputs and dossier passages, so a page cannot drift from the figures it reads.
+# Under two seconds and no rebuild needed, so both paths run them (the fast path too: a dossier or decision-log
+# edit that removes a cited passage fails here, not one merge later). A booking that moves a figure the pages
+# show fails until the site is rebuilt: python3 models/tools/public-product/site/build_site.py, then commit.
+# The browser check (site/browser_check.cjs) needs Playwright and stays a manual step before a release.
+public_site_checks() {
+  echo "::group::public site and brief (models/tools/public-product: build_site.py --check, build_brief.py --check and their tests)"
+  local P=models/tools/public-product
+  python3 $P/day/build_day.py --check
+  python3 $P/brief/build_brief.py --check
+  python3 $P/site/build_site.py --check || {
+    echo "::error::public/site/ is not what its builder writes from the committed model outputs. Run: python3 models/tools/public-product/site/build_site.py, read the diff and commit public/site/."; exit 1; }
+  python3 $P/day/test_day.py
+  python3 $P/brief/test_brief.py
+  python3 $P/site/test_site.py
+  echo "::endgroup::"
+}
+
 no_tracked_changes() {
   if ! git diff --quiet; then
     echo "::error::A check modified tracked files:"; git diff --stat; exit 1
@@ -94,6 +113,7 @@ if [[ $FAST == 1 ]]; then
   python3 .github/scripts/test_check_path.py
   echo "::endgroup::"
   toolkit_checks
+  public_site_checks
   no_tracked_changes
   echo "All fast checks passed in $((SECONDS - START))s. The full rebuild runs on main after the merge."
   exit 0
@@ -145,6 +165,7 @@ fi
 echo "Drift check: every generated file matches its inputs."
 
 toolkit_checks
+public_site_checks
 # Not run: models/tools/public-product/test_build.py stops by design when a pinned source changes
 # ("review ... before advancing source_commit"); the public edition is deliberately not refreshed.
 

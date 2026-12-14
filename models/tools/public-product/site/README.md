@@ -1,6 +1,6 @@
 # The site builder (stage H step H10)
 
-Role: builds `public/site/` from H8's content (`../day/`) and H9's design (`../design/`, direction C, the working direction, `DEC-2026-11-25-34`). Status: **draft for Espen's review, December 9, 2026. Not published or deployed**; publishing is H11 and needs Espen's own review (`DEC-2026-11-25-19`).
+Role: builds `public/site/` from H8's content (`../day/`) and H9's design (`../design/`, direction C, the working direction, `DEC-2026-11-25-34`). Status: **research preview** (step H11, `DEC-2026-12-12-02`): published from main to GitHub Pages by `.github/workflows/pages.yml` once Espen approves the H11 PR, with a "Research preview" label at the top of every page. A full public release still waits on Espen's own review (`DEC-2026-11-25-19`).
 
 ## Files
 
@@ -22,9 +22,14 @@ Role: builds `public/site/` from H8's content (`../day/`) and H9's design (`../d
 - **The state of the plan** (`plan.html`, `../brief/README.md`) reads its figures the same way, from more outputs (the whole budget against current law, the household note's and the risk register's generated tables, the agenda's levels), and shares the evidence register: its entries follow the day page's.
 - **The toolkit page** reads `models/toolkit.csv`, `models/release-criteria.csv` and each model card ("What it answers", "What it cannot answer", the lead of each "Limits" and "Known issues" bullet). A model is a **research preview** when every one of the eleven criteria passes, and **released** only once its status says so after Espen's review; anything short of that is **in development**, with how many criteria it meets.
 
-## Not wired into the checks yet
+## In the project's checks (step H11)
 
-`build_site.py --check`, `test_site.py`, `build_day.py --report`, `test_day.py`, `build_brief.py --check` and `test_brief.py` are not in `.github/scripts/run-checks.sh` or `models/tools/run-all.sh`. Adding them is a tier-3 change (`.github/`) or a run-all change; the right home is `run-all.sh` with `--report`, so a booking that moves a money figure is reported rather than failing someone else's PR. The browser check needs Playwright and stays a manual step before a release.
+`.github/scripts/run-checks.sh` runs `build_day.py --check`, `build_brief.py --check`, `build_site.py --check`, `test_day.py`, `test_brief.py` and `test_site.py` on both paths, full and fast (under two seconds together), so a page cannot drift from the model outputs and passages it reads. **A PR that moves a figure the pages show fails until the site is rebuilt:** run `python3 models/tools/public-product/site/build_site.py`, read the diff and commit `public/site/` in the same PR. A cited passage that changes only warns (`REVIEW ...`); one that disappears fails. The browser check needs Playwright and stays a manual step before each release.
+
+## The research-preview label and publishing
+
+- Every page carries the label under the top bar, written in `build_site.py` (`PREVIEW`): what the site is, that the plan is still being built, and that the figures are the project's estimates, never official scores (PLAN 3.4). `test_site.py` checks it is on every page, before the content, and that no page still calls itself an unpublished draft. Pages keep `noindex` until a full public release.
+- `.github/workflows/pages.yml` publishes `public/site/` (tracked files only, without the `review-*` screenshots) to https://fm58cn6g4d-stack.github.io/project-2050/. `main-checks.yml` calls it after the full checks pass on main; it publishes only main's newest commit, runs `build_site.py --check` again first, and publishes nothing, without failing, while the repository's Pages source is not "GitHub Actions". Every link is relative, so the subpath works (`test_site.py` checks it).
 
 ## Validation record (December 9, 2026)
 
