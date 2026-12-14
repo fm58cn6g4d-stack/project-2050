@@ -652,7 +652,7 @@
       "body": "Check the results, say what isn't working and change it. A plan that can't be questioned can't be trusted."
     }
   ],
-  "closing": "This is a working draft for review. It is not published. Every figure on this page comes from a passage in the project's dossiers, pinned to the commit named below, and the build fails if a figure has no source. When those passages change, the build lists the claims to reread.",
+  "closing": "This is a research preview: the plan is still being built, and the figures are the project's own estimates, never official scores. Every figure on this page comes from a passage in the project's dossiers, pinned to the commit named below, and the build fails if a figure has no source. When those passages change, the build lists the claims to reread.",
   "claims": {
     "afa-amounts": {
       "basis": "decision",
