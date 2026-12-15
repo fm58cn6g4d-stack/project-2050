@@ -1317,7 +1317,7 @@
   "fact_date": "2022",
   "checked": "2026-12-14",
   "recheck": "2027-05-31",
-  "note": "FTE basis; the 3,764 thousand in the prior entry is NTPS headcount for 2020-21. Use headcount for a per-teacher payment.",
+  "note": "FTE basis; the 3,764 thousand in the prior entry is NTPS headcount for 2020-21. EDU-4.01 pays per full-time teacher, pro rata for part-time, so FTE is its base (6-cost.md part 3).",
   "supports": [
    "dossiers/agenda/education/6-cost.md"
   ]

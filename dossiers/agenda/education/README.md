@@ -1,6 +1,6 @@
 # Dossier: education (wave two)
 
-Role: the education dossier: K-12 formula funding, special education, school meals, teachers and school staff, paying for college, the Education Department and students' rights, the federal scholarship tax credit, AI in schools and student data, and education research (`charter/PLAN.md` section 6, stage I). Status: **sections 1-9 drafted; Espen decided the memo batch on December 14, 2026 (`DEC-2026-12-14-01` to `-09`), and stage I step I-2 wrote sections 4-9 on those answers.** Level: **L2** for the EDU rows Espen decided (`agenda/agenda.csv`); the L2 milestone review comes next, then booking. Stage I takes the dossier to L3, with priority pieces at L4.
+Role: the education dossier: K-12 formula funding, special education, school meals, teachers and school staff, paying for college, the Education Department and students' rights, the federal scholarship tax credit, AI in schools and student data, and education research (`charter/PLAN.md` section 6, stage I). Status: **sections 1-9 drafted; Espen decided the memo batch on December 14, 2026 (`DEC-2026-12-14-01` to `-09`), and stage I step I-2 wrote sections 4-9 on those answers.** Level: **L2** for the EDU rows Espen decided (`agenda/agenda.csv`); the L2 milestone review is `review-milestone.md` (L2 passes; one finding blocks booking), then booking. Stage I takes the dossier to L3, with priority pieces at L4.
 
 **Not here:** child care and pre-K (care part C), Head Start (restored or folded in, `DEC-2026-12-01-18`), civic education (DEM-16), job training and apprenticeships (the work flagship).
 
@@ -19,6 +19,7 @@ Role: the education dossier: K-12 formula funding, special education, school mea
 | 7. Validation | Draft: `7-validation.md`. The fund's reserve checked against the settlement; benchmarks; objections |
 | 8. What would change our minds | Draft: `8-change-our-minds.md` |
 | 9. Public case | Draft: `9-public-case.md` |
+| L2 milestone review | `review-milestone.md`: verdicts, findings, the record fixes made, and what must happen before booking |
 
 **Evidence register:** `evidence.json`: EV-EDU-001 to 099 (K-12, staff, meals, the Department), 100 to 199 (higher education, loans, the scholarship credit), 200 to 299 (research on what works), 300 to 399 (project and legacy estimates). Source IDs SRC-6400 to 6599 are reserved for this dossier (`library/reserved-blocks.csv`).
 
