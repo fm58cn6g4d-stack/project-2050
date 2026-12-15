@@ -183,6 +183,9 @@ echo "== 8c. clean power booking check (memo 1 B, CLI-10, CLI-5H, CLI-11, the st
 @ booking-work after transportation ledger fiscal-model ~1
 echo "== 8c. work booking check (the floor, the credit, apprenticeship, service, UI, wage insurance, the measure; three revenue rows; Social Security's payroll offset)"; BUILD="$BUILD" python3 -W ignore::ResourceWarning "$BOOKINGS"/test_fiscal_work.py 2>&1 | tail -1
 
+@ booking-education after ledger recovery-budget ~1
+echo "== 8c. education booking check (stage I step I-4: the fund's IDEA, Title I and staff paths; EDU-5.02, 5.04, 5.05, 5.06, EDU-6, EDU-8, EDU-10.03)"; BUILD="$BUILD" python3 -W ignore::ResourceWarning "$BOOKINGS"/test_fiscal_education.py 2>&1 | tail -1
+
 @ booking-democratic-renewal after ledger recovery-budget ~4
 echo "== 8c. democratic renewal booking check (the library line, legal aid, D4 option B's two timing rows; CRT-P1, CAP-8, CAP-7 and CAP-7S labels)"; BUILD="$BUILD" python3 -W ignore::ResourceWarning "$BOOKINGS"/test_fiscal_democratic_renewal.py 2>&1 | tail -1
 @ booking-settlement after transportation ledger fiscal-model ~40 cache

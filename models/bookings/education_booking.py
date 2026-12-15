@@ -41,7 +41,7 @@ What is booked ($ billion by federal fiscal year, a cost positive):
   * EDU-10.03 (new): the evaluation set-aside where it cannot come out of the row (review L-3): 0.5% of IDEA (so the
     stated share is not cut), school meals (per-meal rates are set in law), Pell's mandatory increment (EDU-5.01, half
     of EDU-5's row; the award is set in law) and the community-college match, added on top. Title I and the staff
-    supplement reserve it inside their national amounts, as ESEA sec. 8601 already allows; no added cost.
+    supplement reserve it inside their national amounts (the mechanism of ESEA sec. 8601); no added cost.
 - Not booked here: LAB-9's higher education award (review D-1) is booked in the work dossier's own path
   (dossiers/work/tools/work_path.py, _civic_per), where LAB-9's cost reads it, so work_booking.py carries it.
 """
@@ -79,7 +79,7 @@ IDEA_FY2024_BN, IDEA_FY2024_SHARE, MEMO_GROWTH = 14.2, 0.109, 0.025
 SENSITIVITY = (0.025, 0.045)
 # Staff (EDU-4.01, 4.02; 6-cost.md part 3): 1.9 million FTE x $5,000 plus $1B, in school year 2030-31 (FY2031)
 STAFF_FTE_M, STAFF_PAY, MENTAL_BN, WAGE_G = 1.9, 5000, 1.0, 0.035
-# CBO, Pell Grant Program baseline projections, February 2026 (SRC-6720, EV-EDU-330), Table 4, $ million: program
+# CBO, Pell Grant Program baseline projections, February 2026 (SRC-6590, EV-EDU-314), Table 4, $ million: program
 # cost for the $6,335 discretionary maximum; 2026 budget authority inflated; available mandatory authority.
 CBO_COST = {2030: 36055, 2031: 36285, 2032: 36516, 2033: 36748, 2034: 36981, 2035: 37178, 2036: 37376}
 CBO_BA_INFL = {2030: 24498, 2031: 24992, 2032: 25487, 2033: 25981, 2034: 26498, 2035: 27015, 2036: 27554}

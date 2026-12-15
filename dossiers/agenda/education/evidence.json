@@ -5510,5 +5510,48 @@
     "stance": "qualifies"
    }
   ]
+ },
+ {
+  "id": "EV-EDU-314",
+  "statement": "CBO's February 2026 Pell baseline projects the program cost of the $6,335 discretionary maximum at $36.1 billion in FY2030 rising to $37.4 billion in FY2036 (7.86 to 8.10 million recipients), and the net shortfall each year, with 2026 budget authority inflated, at $10.3 billion in FY2030 falling to $8.6 billion in FY2036 ($104.1 billion cumulative over 2027-36); with budget authority held flat, $12.3 billion in FY2030 rising to $13.7 billion in FY2036 ($132.0 billion cumulative).",
+  "claim": "analysis",
+  "figures": [
+   "$6,335",
+   "$36,055 million",
+   "$37,376 million",
+   "-10,321",
+   "-8,586",
+   "-104,138",
+   "-12,344",
+   "-13,665",
+   "-131,984"
+  ],
+  "source": "SRC-6590",
+  "anchor": [
+   "Estimated Program Cost for $6,335 Maximum Award | 35,209 | 35,513 | 35,783 | 36,055",
+   "Net Shortfall for the Fiscal Year | -10,959 | -10,746 | -10,521 | -10,321 | -10,057 | -9,793 | -9,531 | -9,247 | -8,927 | -8,586",
+   "Net Shortfall for the Fiscal Year | -11,498 | -11,802 | -12,072 | -12,344 | -12,574 | -12,805 | -13,037 | -13,270 | -13,467 | -13,665"
+  ],
+  "locator": "Table 4, Federal Pell Grant Program: Projected Cumulative Shortfall; Table 3 for recipients",
+  "grade": "B",
+  "fact_date": "2026-02",
+  "checked": "2026-12-15",
+  "recheck": "2027-03-31",
+  "context": "CBO, nonpartisan, baseline projections for selected programs (February 2026); a projection under current law and CBO's scoring rule for Pell (sec. 406 of the 2006 budget resolution), not a proposal. The inflated-authority line follows CBO's baseline convention for discretionary appropriations.",
+  "note": "The source CRFB read for its $104-132 billion (EV-EDU-128), year by year. The education booking books EDU-5.02 as the inflated line's net shortfall FY2030-36 and carries the table's own growth rates (program cost about +0.6% a year, funding about +2.0%) on to FY2050 (6-cost.md part 8; education_booking.py).",
+  "corroboration": [
+   {
+    "evidence": "EV-EDU-128",
+    "stance": "supports"
+   },
+   {
+    "evidence": "EV-EDU-129",
+    "stance": "supports"
+   }
+  ],
+  "supports": [
+   "dossiers/agenda/education/6-cost.md",
+   "dossiers/agenda/education/4-specification.md"
+  ]
  }
 ]
