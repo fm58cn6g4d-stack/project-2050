@@ -32,7 +32,37 @@
       "legacy_ids": [],
       "basis": "Gross section 611 target; recurring FY2026 CRS Part B less section 619 and one-time supplements; Parts C/D and preschool remain outside",
       "old_agenda_from": 2033,
-      "trim_basis": "R07-R17 stage 2 batch 9 (DEC-2026-12-06-02, P4 row 9): from FY2033 held to the agenda's original increase, current law plus the old EDU-1 share (old_agenda_transfer_bn), dropping the fund's added amount (about $23.2B for IDEA and $5.5B for Title I in FY2040); the anchors are the full scope before batch 9"
+      "trim_basis": "R07-R17 stage 2 batch 9 (DEC-2026-12-06-02, P4 row 9): from FY2033 held to the agenda's original increase, current law plus the old EDU-1 share (old_agenda_transfer_bn), dropping the fund's added amount (about $23.2B for IDEA and $5.5B for Title I in FY2040); the anchors are the full scope before batch 9",
+      "path_bn": {
+        "2030": 23.3901,
+        "2031": 30.0794,
+        "2032": 38.6698,
+        "2033": 49.9589,
+        "2034": 52.3305,
+        "2035": 54.8176,
+        "2036": 57.424,
+        "2037": 60.1484,
+        "2038": 63.0061,
+        "2039": 65.9915,
+        "2040": 69.1314,
+        "2041": 71.7465,
+        "2042": 74.4381,
+        "2043": 77.2255,
+        "2044": 80.1073,
+        "2045": 83.0669,
+        "2046": 86.0955,
+        "2047": 89.2198,
+        "2048": 92.4398,
+        "2049": 95.7619,
+        "2050": 99.1798,
+        "2051": 102.6997,
+        "2052": 106.3307,
+        "2053": 110.0829,
+        "2054": 113.9602,
+        "2055": 117.9715,
+        "2056": 122.1257
+      },
+      "booking_basis": "Education booking (stage I step I-4, review B-1): the booked share of APPE (memo 1 A, DEC-2026-12-14-01) on a base of APPE x children served grown with nominal GDP from FY2024's $14.2B at 10.9% [EV-EDU-010], held harmless (point 6); written by education_booking.py, which reads the share path from the pre-booking paths (models/bookings/education_before_booking.json)"
     },
     "care": {
       "ledger_row": "FAM-2",
@@ -59,7 +89,37 @@
       ],
       "basis": "Gross Title I-A floor; old EDU-1 combines 0.08T Title I and 0.25T IDEA, allocated proportionally to its common annual path",
       "old_agenda_from": 2033,
-      "trim_basis": "R07-R17 stage 2 batch 9 (DEC-2026-12-06-02, P4 row 9): from FY2033 held to the agenda's original increase, current law plus the old EDU-1 share (old_agenda_transfer_bn), dropping the fund's added amount (about $23.2B for IDEA and $5.5B for Title I in FY2040); the anchors are the full scope before batch 9"
+      "trim_basis": "R07-R17 stage 2 batch 9 (DEC-2026-12-06-02, P4 row 9): from FY2033 held to the agenda's original increase, current law plus the old EDU-1 share (old_agenda_transfer_bn), dropping the fund's added amount (about $23.2B for IDEA and $5.5B for Title I in FY2040); the anchors are the full scope before batch 9",
+      "path_bn": {
+        "2030": 30.0,
+        "2031": 31.2781,
+        "2032": 32.6107,
+        "2033": 32.6107,
+        "2034": 32.6107,
+        "2035": 32.9017,
+        "2036": 33.9575,
+        "2037": 35.0471,
+        "2038": 36.1723,
+        "2039": 37.3331,
+        "2040": 38.5328,
+        "2041": 39.7724,
+        "2042": 41.0486,
+        "2043": 42.3655,
+        "2044": 43.7236,
+        "2045": 45.1212,
+        "2046": 46.5577,
+        "2047": 48.0378,
+        "2048": 49.5627,
+        "2049": 51.1344,
+        "2050": 52.7524,
+        "2051": 54.419,
+        "2052": 56.1362,
+        "2053": 57.907,
+        "2054": 59.733,
+        "2055": 61.6162,
+        "2056": 63.5597
+      },
+      "booking_basis": "Education booking (stage I step I-4): the booked path never below the prior year (EDU-1.01, point 6, DEC-2026-12-14-08), removing the FY2033-34 dip; written by education_booking.py"
     },
     "teacher": {
       "anchors": [
@@ -74,8 +134,9 @@
       "base_year": 2026,
       "legacy_ids": [],
       "basis": "New grants/credit; do not subtract all existing teacher programs",
-      "held_from": 2033,
-      "trim_basis": "R07-R17 stage 2 batch 9 (DEC-2026-12-06-02, P4 row 10): the new staffing grants held until designed from FY2033 (the memo's pricing year); the anchors are the full scope before batch 9"
+      "held_from": 2030,
+      "trim_basis": "R07-R17 stage 2 batch 9 (DEC-2026-12-06-02, P4 row 10): the new staffing grants held until designed from FY2033 (the memo's pricing year); the anchors are the full scope before batch 9",
+      "booking_basis": "Education booking (stage I step I-4): zero in every year, replaced by the staff component (EDU-4.01, 4.02; memo 2 B, DEC-2026-12-14-02)"
     },
     "para_mental": {
       "anchors": [
@@ -90,8 +151,44 @@
       "base_year": 2026,
       "legacy_ids": [],
       "basis": "New staffing grants; overlap remains a score risk",
-      "held_from": 2033,
-      "trim_basis": "R07-R17 stage 2 batch 9 (DEC-2026-12-06-02, P4 row 10): the new staffing grants held until designed from FY2033 (the memo's pricing year); the anchors are the full scope before batch 9"
+      "held_from": 2030,
+      "trim_basis": "R07-R17 stage 2 batch 9 (DEC-2026-12-06-02, P4 row 10): the new staffing grants held until designed from FY2033 (the memo's pricing year); the anchors are the full scope before batch 9",
+      "booking_basis": "Education booking (stage I step I-4): zero in every year, replaced by the staff component (EDU-4.01, 4.02; memo 2 B, DEC-2026-12-14-02)"
+    },
+    "staff": {
+      "path_bn": {
+        "2030": 0.0,
+        "2031": 10.5,
+        "2032": 10.8675,
+        "2033": 11.2479,
+        "2034": 11.6415,
+        "2035": 12.049,
+        "2036": 12.4707,
+        "2037": 12.9072,
+        "2038": 13.3589,
+        "2039": 13.8265,
+        "2040": 14.3104,
+        "2041": 14.8113,
+        "2042": 15.3297,
+        "2043": 15.8662,
+        "2044": 16.4215,
+        "2045": 16.9963,
+        "2046": 17.5912,
+        "2047": 18.2069,
+        "2048": 18.8441,
+        "2049": 19.5036,
+        "2050": 20.1863,
+        "2051": 20.8928,
+        "2052": 21.624,
+        "2053": 22.3809,
+        "2054": 23.1642,
+        "2055": 23.9749,
+        "2056": 24.8141
+      },
+      "current_law_bn": 0,
+      "base_year": 2026,
+      "legacy_ids": [],
+      "basis": "Education booking (stage I step I-4): EDU-4.01's supplement ($5,000 for 1.9 million FTE from school year 2030-31) and EDU-4.02's mental-health grants ($1B), grown 3.5% a year (the ECI proxy), permanent (memo 2 B, DEC-2026-12-14-02; 6-cost.md part 3); replaces the FY2030-32 teacher and para_mental grants; written by education_booking.py"
     },
     "pipeline": {
       "anchors": [

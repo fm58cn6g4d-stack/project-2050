@@ -314,6 +314,15 @@ BOUNDED = [
                    'the low_income_energy key would carry it; left out as the other restorations are.'),
     ('RST-SSBG', 'The Social Services Block Grant restored to its FY2024 real funding (DEC-2026-12-01-18): services through '
                  'states, $3.4B over FY2030-39; no key.'),
+    # The education booking (stage I step I-4): the student-aid rows reach households, but D3 has no student key yet
+    ('EDU-5.02', 'Pell\'s discretionary maximum kept whole (EDU-5.02): CBO\'s February 2026 baseline shortfall, $90.3B '
+                 'over FY2030-39, to Pell recipients (nearly 60% with incomes of $30,000 or less); no student key.'),
+    ('EDU-5.04', 'Free community college (EDU-5.04): the federal 75% of tuition, $142.4B over FY2030-39, to students at '
+                 'public two-year colleges and their families; no student key.'),
+    ('EDU-5.05', 'The $500 credit for dependent students aged 19-23 (EDU-5.05): about $2B a year to families in the '
+                 'child credit\'s income range, mostly Q3-Q5; no key for student dependents.'),
+    ('EDU-5.06', 'Workforce Pell\'s looser earnings test (EDU-5.06): $4.1B over FY2030-39 to short-program students; '
+                 'no student key.'),
     ('IMM-1', 'Immigration: status, the registry and legal routes. Agency and court spending; the legalized '
               'households\' gains in pay and benefits are not modeled (`results.md` section 8, Limits).'),
 ]
@@ -322,6 +331,8 @@ PUBLIC = ['HLT-8', 'HLT-11', 'EDU-8', 'CLI-3', 'CLI-7', 'CLI-7N', 'CLI-7K', 'CLI
           'DEM-11', 'DEM-16', 'DEM-17', 'DEM-17.02', 'CRT-P1', 'CRT-20.01', 'CAP-7', 'CAP-8', 'CAP-7S', 'CAP-7P', 'APP-29',
           # R07-R17 stage 2 batch 5: state enforcement partners, line-worker training, permitting staff, HUD and RD capacity
           'LAB-7P', 'LAB-8L', 'CLI-14P', 'HOU-ADM',
+          # the education booking (stage I step I-4): the department's transition and the evaluation set-aside
+          'EDU-6', 'EDU-10.03',
           'NSC-8', 'SAF-10', 'MOV-29', 'MOV-30', 'MOV-31', 'DEV-P permanent development programs',
           'Smaller capacity and AI authorizations', 'SSA OASDI capacity reclassification',
           'Settlement S08: Defense restructured, 5% below the flat-real path by FY2033',

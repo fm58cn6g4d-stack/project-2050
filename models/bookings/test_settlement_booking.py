@@ -166,8 +166,10 @@ class SettlementBooking(unittest.TestCase):
         # points (S14, S23) leave it: net of HX's Social Security part it closes from FY2045 (from FY2047 before batch 6).
         # R07-R17 stage 2 batches 7-9 (P4's trims): without G24 B and PH-3 it closes every year from FY2040 (about -$55B in
         # FY2040, -$580B in FY2056), net of HX's Social Security part too; before them it was short through FY2056.
-        self.assertTrue(all(alone[y] <= 0.05 for y in range(2040, 2057)))
-        self.assertTrue(all(alone[y] - ssp[y] <= 0.05 for y in range(2040, 2057)))
+        # The education booking (stage I step I-4, about +$83B in FY2040): without G24 B and PH-3 it is about $16B short in
+        # FY2040 and closes every year from FY2041 (about -$465B in FY2056)
+        self.assertTrue(all(alone[y] <= 0.05 for y in range(2041, 2057)))
+        self.assertTrue(all(alone[y] - ssp[y] <= 0.05 for y in range(2041, 2057)))
         # The rate's own check, on the settlement before G24 B and PH-3 (step 7's package). Step 7 booked 3.80% as the
         # lowest closing rate and G16 B (DEC-2026-11-25-02) held it to FY2040; since December 1's S18 and S19 the step 7
         # package at 3.80% is about $35B short in FY2040 (about 4.0% would close it), which G24 B's room covers in the booked
