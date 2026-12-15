@@ -24,13 +24,9 @@ Role: the education dossier: K-12 formula funding, special education, school mea
 
 Evidence IDs added in step I-2: EV-EDU-050 to 059 (teacher counts), 060 to 069 (the department), 070 to 079 (IDEA), 150 to 159 (Pell), 160 to 169 (Workforce Pell); sources SRC-6540 to 6589 inside the reserved block.
 
-## Open questions for Espen
+## Espen's answers to the step I-2 questions
 
-1. **Memo 2 B's size.** At NCES's counts the decided supplement reaches about 2.25 million teachers, not 1 million, so it costs about $10.5B a year (+0.6 points) rather than $6B (+0.3). Keep it as decided, or size it down (`6-cost.md`, parts 3 and 7)?
-2. **The Pell living allowance** (memo 3 part 2 (c)): as well as the $500 credit (about +0.3 more, to about 99.8%), instead of it, or not (`6-cost.md`, part 5)?
-3. **Point 8's other half:** no new price condition on Pell (EDU-5D not taken), not part of Espen's answer; open.
-4. **The 180-day right to sue** (EDU-6.04 item 5): a design choice beyond memo 4's text; keep, narrow or drop (`4-specification.md`, "Open for Espen").
-5. **The room.** The decided rows use about 2.9 of the 3.4 points; sizing and phasing choices if Espen wants room back are in `6-cost.md`, part 7.
+All five answered as the lead suggested (`DEC-2026-12-14-10` to `-14`): memo 2 B keeps its decided size (about $10.5B a year, +0.6 points); no Pell living allowance for now; no new price condition on Pell; the 180-day right to sue kept; no sizing or phasing choice taken, so the decided rows stand at about 99.5% of GDP in FY2056.
 
 ## For the board
 

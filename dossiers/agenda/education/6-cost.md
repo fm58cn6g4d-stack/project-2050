@@ -99,7 +99,7 @@ Espen chose (b), the $500 credit for dependent students aged 19-23, and asked fo
 | Evidence it works | None specific; a small cash credit to middle-income families | Grant aid raises persistence 1.5-2 points per $1,000 [EV-EDU-220]; Pell's extra aid raised completion and earnings in Texas [EV-EDU-219]; 23% of students were food insecure in 2020 [EV-EDU-130] |
 | Overlap | Little: dependent students 19-23 in families above Pell's reach | With part 1: Pell recipients already gain from $9,500, and community college students from free tuition (first-dollar, so Pell is left for living costs) |
 
-**What the comparison shows.** They help different people. (b) restores what Espen's direction named, the credit families above Pell's reach lost (`DEC-2026-11-12-09`). (c) costs about twice as much and goes to the students with the least money and the strongest evidence of benefit, at the point where they drop out. They are not substitutes: (b) cannot reach independent students, and (c) cannot reach families above Pell. **The choice is Espen's** (open item 2 in `4-specification.md`): (c) as well (about +0.3 more, total about 99.8%), (c) instead of (b) (about +0.2 net), or (b) alone as decided.
+**What the comparison shows.** They help different people. (b) restores what Espen's direction named, the credit families above Pell's reach lost (`DEC-2026-11-12-09`). (c) costs about twice as much and goes to the students with the least money and the strongest evidence of benefit, at the point where they drop out. They are not substitutes: (b) cannot reach independent students, and (c) cannot reach families above Pell. Espen chose (b) alone as decided (`DEC-2026-12-14-11`), over (c) as well (about +0.3 more, total about 99.8%) or (c) instead of (b) (about +0.2 net).
 
 ## 6. Toward IDEA's 40% share (the direction, not a cost)
 
@@ -118,7 +118,7 @@ What is *not* a route: lowering identification. Federal funding is already count
 
 ## 7. If the total crossed 100%: sizing and phasing choices for Espen
 
-The decided rows come to about 99.5% on quick estimates, under the goal by about 0.5 point. That margin is thin: other dossiers' bookings, a faster rise in per-pupil spending (EDU-2.01 states a share, not dollars) or the living allowance would take it. This section trims nothing Espen decided; these are the choices, should Espen want room back. Each is a quick estimate against the full package.
+The decided rows come to about 99.5% on quick estimates, under the goal by about 0.5 point. That margin is thin: other dossiers' bookings, a faster rise in per-pupil spending (EDU-2.01 states a share, not dollars) or the living allowance would take it. This section trims nothing Espen decided; these are the choices, should Espen want room back; Espen took none for now (`DEC-2026-12-14-14`). Each is a quick estimate against the full package.
 
 | Choice | Saves (FY2056 debt) | What it gives up |
 | --- | --- | --- |
