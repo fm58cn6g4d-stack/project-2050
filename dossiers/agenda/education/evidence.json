@@ -5513,12 +5513,12 @@
  },
  {
   "id": "EV-EDU-314",
-  "statement": "CBO's February 2026 Pell baseline projects the program cost of the $6,335 discretionary maximum at $36.1 billion in FY2030 rising to $37.4 billion in FY2036 (7.86 to 8.10 million recipients), and the net shortfall each year, with 2026 budget authority inflated, at $10.3 billion in FY2030 falling to $8.6 billion in FY2036 ($104.1 billion cumulative over 2027-36); with budget authority held flat, $12.3 billion in FY2030 rising to $13.7 billion in FY2036 ($132.0 billion cumulative).",
+  "statement": "CBO's February 2026 Pell baseline projects the program cost of the $6,335 discretionary maximum at $36,055 million in fiscal 2030 and $37,376 million in 2036, and the net shortfall for each fiscal year, with 2026 budget authority inflated, at $10,321 million in 2030 and $8,586 million in 2036 (cumulative $104,138 million by 2036); with 2026 budget authority held flat, $12,344 million in 2030 and $13,665 million in 2036 (cumulative $131,984 million).",
   "claim": "analysis",
   "figures": [
    "$6,335",
-   "$36,055 million",
-   "$37,376 million",
+   "36,055",
+   "37,376",
    "-10,321",
    "-8,586",
    "-104,138",
@@ -5528,9 +5528,16 @@
   ],
   "source": "SRC-6590",
   "anchor": [
+   "| 2030 | 2031 | 2032 | 2033 | 2034 | 2035 | 2036 |",
    "Estimated Program Cost for $6,335 Maximum Award | 35,209 | 35,513 | 35,783 | 36,055",
-   "Net Shortfall for the Fiscal Year | -10,959 | -10,746 | -10,521 | -10,321 | -10,057 | -9,793 | -9,531 | -9,247 | -8,927 | -8,586",
-   "Net Shortfall for the Fiscal Year | -11,498 | -11,802 | -12,072 | -12,344 | -12,574 | -12,805 | -13,037 | -13,270 | -13,467 | -13,665"
+   "| 36,981 | 37,178 | 37,376",
+   "Cumulative Shortfall With 2026 Budget Authority Inflated",
+   "Net Shortfall for the Fiscal Year | -10,959 | -10,746 | -10,521 | -10,321",
+   "| -8,927 | -8,586",
+   "| -95,552 | -104,138",
+   "| -12,072 | -12,344",
+   "| -13,467 | -13,665",
+   "| -118,319 | -131,984"
   ],
   "locator": "Table 4, Federal Pell Grant Program: Projected Cumulative Shortfall; Table 3 for recipients",
   "grade": "B",

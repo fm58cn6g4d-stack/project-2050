@@ -42,9 +42,10 @@ class LedgerPrecision(unittest.TestCase):
         # 23.15 after R22 booked G31P, the decided taxes' FY2030 first-year timing (DEC-2026-12-01-02), a base-revenue row of -0.0361;
         # 23.16 after the carbon fee moved to January 2031 (DEC-2026-12-02-05): CX loses FY2030's offset, -0.306 to -0.295;
         # 22.40 after M1 A (DEC-2026-12-05-15) put G1 at JCT's score on CBO's current-law corporate base (1.65 to 1.02)
-        # and G5's buyback half at JCT's (0.40 to 0.27): -0.76
-        self.assertEqual(money_sum(values), 22.40)
-        self.assertEqual(money_sum(reversed(values)), 22.40)
+        # and G5's buyback half at JCT's (0.40 to 0.27): -0.76;
+        # 22.38 after the education booking's revenue row, the $500 credit for dependent students (EDU-5.05, -0.02)
+        self.assertEqual(money_sum(values), 22.38)
+        self.assertEqual(money_sum(reversed(values)), 22.38)
 
 
 if __name__ == '__main__':
