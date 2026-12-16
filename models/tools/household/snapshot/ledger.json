@@ -434,7 +434,7 @@
    "id": "EDU-5.02"
   },
   {
-   "cost_mid": 0.1424,
+   "cost_mid": 0.0598,
    "id": "EDU-5.04"
   },
   {
@@ -446,7 +446,7 @@
    "id": "EDU-6"
   },
   {
-   "cost_mid": 0.0072,
+   "cost_mid": 0.0068,
    "id": "EDU-10.03"
   }
  ],
@@ -887,7 +887,7 @@
   "dynamic_lo": -1.32,
   "dynamic_mid": -0.37,
   "dynamic_optimistic": 0.94,
-  "gap_after_accepted": 2.63,
-  "gap_mid": 7.14
+  "gap_after_accepted": 2.55,
+  "gap_mid": 7.06
  }
 }
