@@ -12,7 +12,7 @@
    "file": "charter/rules-in-force.md"
   },
   "aim-miss": {
-   "figure": "1.6",
+   "figure": "4.1",
    "file": "derived"
   },
   "b3": {
@@ -24,11 +24,11 @@
    "file": "dossiers/foundations/fair-financing/memos/R07-R17-stage2-close.md"
   },
   "debt-2030": {
-   "figure": "109.3%",
+   "figure": "109.4%",
    "file": "models/data/whole-federal-budget.csv"
   },
   "debt-2040": {
-   "figure": "110.4%",
+   "figure": "111.3%",
    "file": "models/data/whole-federal-budget.csv"
   },
   "debt-2040-law": {
@@ -36,15 +36,15 @@
    "file": "models/data/whole-federal-budget.csv"
   },
   "debt-2050": {
-   "figure": "101.7%",
+   "figure": "103.5%",
    "file": "models/data/whole-federal-budget.csv"
   },
   "debt-2056": {
-   "figure": "96.6%",
+   "figure": "99.1%",
    "file": "models/data/whole-federal-budget.csv"
   },
   "debt-2056-funds": {
-   "figure": "112.9%",
+   "figure": "115.4%",
    "file": "models/data/whole-federal-debt-two-ways.csv"
   },
   "debt-2056-law": {
@@ -52,7 +52,7 @@
    "file": "models/data/whole-federal-budget.csv"
   },
   "debt-peak": {
-   "figure": "111% of GDP in 2038",
+   "figure": "112% of GDP in 2039",
    "file": "models/data/whole-federal-budget.csv"
   },
   "deficit-2030": {
@@ -60,11 +60,11 @@
    "file": "models/data/whole-federal-budget.csv"
   },
   "deficit-2040": {
-   "figure": "3.5%",
+   "figure": "3.7%",
    "file": "models/data/whole-federal-budget.csv"
   },
   "deficit-2040-bn": {
-   "figure": "$1,910 billion",
+   "figure": "$1,978 billion",
    "file": "models/data/whole-federal-budget.csv"
   },
   "deficit-2040-law": {
@@ -72,7 +72,7 @@
    "file": "models/data/whole-federal-budget.csv"
   },
   "deficit-2056": {
-   "figure": "2.5%",
+   "figure": "2.7%",
    "file": "models/data/whole-federal-budget.csv"
   },
   "deficit-2056-law": {
@@ -80,7 +80,7 @@
    "file": "models/data/whole-federal-budget.csv"
   },
   "f2": {
-   "figure": "$181",
+   "figure": "$237",
    "file": "models/data/goals.csv"
   },
   "goal-100": {
@@ -88,19 +88,19 @@
    "file": "charter/rules-in-force.md"
   },
   "goal-room": {
-   "figure": "3.4",
+   "figure": "0.9",
    "file": "derived"
   },
   "hh-q1": {
-   "figure": "+$14,714",
+   "figure": "+$14,836",
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q2": {
-   "figure": "+$12,536",
+   "figure": "+$12,668",
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q3": {
-   "figure": "+$10,307",
+   "figure": "+$10,419",
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q3-capital": {
@@ -108,7 +108,7 @@
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q3-cash": {
-   "figure": "+$4,936",
+   "figure": "+$4,937",
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q3-consumption": {
@@ -124,7 +124,7 @@
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q3-services": {
-   "figure": "+$3,277",
+   "figure": "+$3,387",
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q3-tax": {
@@ -132,11 +132,11 @@
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q4": {
-   "figure": "+$4,224",
+   "figure": "+$4,310",
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q5": {
-   "figure": "\u2212$71,797",
+   "figure": "\u2212$71,741",
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "int-2040": {
@@ -212,7 +212,7 @@
    "file": "dossiers/foundations/risk/risk-register.md"
   },
   "risk-07": {
-   "figure": "+20.6",
+   "figure": "+20.9",
    "file": "dossiers/foundations/risk/risk-register.md"
   },
   "risk-08": {
@@ -240,7 +240,7 @@
    "file": "dossiers/foundations/risk/risks.csv"
   },
   "spend-2040": {
-   "figure": "29.8%",
+   "figure": "29.9%",
    "file": "models/data/whole-federal-budget.csv"
   },
   "spend-2040-law": {
@@ -277,8 +277,8 @@
   "art/maya-sam-power.svg": "2a77ac79d23c5b631bbd59d2c09f8e1d2f74f9f619e2caf20add50ae89273377",
   "art/maya-sam-transit.svg": "2118b9d8e62d620e22829d450d57b79d552f99b3207c646e3a156dd8756477d7",
   "art/maya-sam-work.svg": "bfe0da8120053b6b34695120c5beb87d8b3442c2146f2bcd43b8c4814562c63a",
-  "claims.html": "76bfe35c9f004badfb4efe14bad1afea5163c053787e078c49be57f796fb9249",
-  "claims.json": "17a9bbbaf70975566cc870bb7df7f801b8392d5d9b8ada7a412ad66161af6772",
+  "claims.html": "bdd73ae3cacff1e16505686402c26b980fb31ff47dadd9d3fd958f61183c4950",
+  "claims.json": "c71ce2cea9d8595dc1f8683df24196165f5982d591a4b60d823fcdff930ede10",
   "fonts/OFL-atkinson-hyperlegible.txt": "e137caeef2ff7c04fbf87078ad09cf3dcba8a3a58a4aa4e2f399d42c50bc4b18",
   "fonts/OFL-space-grotesk.txt": "18a4de52385f6b988782639d5d0cc1326e5a8c2de9a7f01d7b20d9aedcc60943",
   "fonts/atkinson-hyperlegible-latin-400-italic.woff2": "bc8825fd435d4aa8e31449937826d583a7daaae15a83832c91b38375131ebf08",
@@ -286,10 +286,10 @@
   "fonts/atkinson-hyperlegible-latin-700-normal.woff2": "140e2bd25a7315c8a062508391426b0d8c3297400c947b8d847be28f73a199f0",
   "fonts/space-grotesk-latin-400-normal.woff2": "65fd17fcbd2e2f522940b5f67ead3d23329e02891aa5495e74d11a499c0b0673",
   "fonts/space-grotesk-latin-700-normal.woff2": "35f8aec56cfd5cbfdb03cc68733a54a0b05bb3617ffcd5fd332badc0b045ca55",
-  "index.html": "cef388e4ba8b298ba2bcf607c522aae106ab38bf23831b3d3a142c6f17c85258",
-  "plan.html": "cff93c71d5801dd43369d7d7a477b03d9399434d11775e4aa0895b1ef31e0686",
+  "index.html": "bc215ae098481ecbf9b80cb2c55c72b200c1989e48b1b84371e711bbd1e168cb",
+  "plan.html": "09d613eeecf546caec2d85161b82806ab15a6adda6e6389b3cf7433e74bfcfe5",
   "site.css": "7b8c6610291f1014697e4ace58ffc272b0b1c7da327ed49f3016e99e78025a26",
   "site.js": "edd18a7c304d674a0760ef1d4e5d372a91ddaee6cbd786dd920d9a89c76f8bfc",
-  "toolkit.html": "23193bc2579c274fc1fb6ab3cb511978922f65e7374f0b6ac459ba17e80c006c"
+  "toolkit.html": "5fafbe330ccda0d0f0f95944c889d9efb5fa0901edbca2b3594bf8e0feb283fc"
  }
 }
