@@ -32,8 +32,12 @@ What is booked ($ billion by federal fiscal year, a cost positive):
   * EDU-5.02 (new): Pell's discretionary base kept whole, CBO's February 2026 Pell baseline year by year, the net
     shortfall with 2026 budget authority inflated (CBO's discretionary convention), FY2030-36, carried on with the
     same table's growth rates (program cost +0.6% a year, funding +2.0%) to FY2050 (review D-3).
-  * EDU-5.04 (new): free community college, the federal 75% for every full-time-equivalent student at a
-    participating college (review M-3: per all FTE), $14B in FY2031, 0.035% of GDP, from FY2031.
+  * EDU-5.04 (new): free community college, last-dollar (DEC-2026-12-16-03): the federal 75% of the in-district
+    tuition and fees left after Pell and other grant aid. The first-dollar match (the federal 75% for every
+    full-time-equivalent student, $14B in FY2031, 0.035% of GDP) times LAST_DOLLAR, the share of community college
+    tuition grant aid does not already cover: 42% (Urban Institute, full-time community college students, 2015-16:
+    52% already have tuition covered, the rest pay $3,590 of $4,866 net of grants; EV-EDU-315), 48% for all public
+    colleges (Georgetown CEW, EV-EDU-316) at the high end. From FY2031.
   * EDU-5.05 (new, base revenue): the $500 credit for dependent students, $2B a year from FY2030, flat in dollars
     (not indexed, as the old credit was not) through FY2050.
   * EDU-5.06 (new): Workforce Pell's looser test, 0.001% of GDP from FY2031.
@@ -85,7 +89,8 @@ CBO_COST = {2030: 36055, 2031: 36285, 2032: 36516, 2033: 36748, 2034: 36981, 203
 CBO_BA_INFL = {2030: 24498, 2031: 24992, 2032: 25487, 2033: 25981, 2034: 26498, 2035: 27015, 2036: 27554}
 CBO_BA_FLAT = 22475
 CBO_MAND = 1236
-CC_SHARE, CC_START = 0.035, 2031          # % of GDP (6-cost.md part 1; review W-2's cross-check)
+CC_SHARE, CC_START = 0.035, 2031          # % of GDP, first-dollar (6-cost.md part 1; review W-2's cross-check)
+LAST_DOLLAR, LAST_DOLLAR_HI = 0.42, 0.48   # share left after grants (EV-EDU-315; EV-EDU-316 high), DEC-2026-12-16-03
 WP_SHARE, WP_START = 0.001, 2031
 CREDIT_BN = 2.0
 TRANSITION = [0.1, 0.25, 0.25, 0.1, 0.1, 0.2, 0, 0, 0, 0]   # FY2030-39: re-designation FY2031, training FY2032,
@@ -174,7 +179,7 @@ def booking():
     share = lambda s, start: {y: (s / 100 * gdp[y] if y >= start else 0.0) for y in FUND_YEARS}  # noqa: E731
     grow = lambda v0, start: {y: (v0 * gdp[y] / gdp[start] if y >= start else 0.0) for y in FUND_YEARS}  # noqa
     fund = fund_paths(gdp)
-    cc = share(CC_SHARE, CC_START)
+    cc = share(CC_SHARE * LAST_DOLLAR, CC_START)
     edu5 = edu5_path(cpi)
     meals = before()["meals"]
     evaluation = {y: EVAL * (fund["idea"][y] + meals[y] + 0.5 * edu5[y] + cc[y]) for y in FUND_YEARS}
@@ -199,7 +204,7 @@ def booking():
         mid = sum(years[rid]) / 1000
         lo, hi = {"EDU-5.02": (sum(pell_shortfall()[y] for y in W) * 0.85 / 1000,
                                sum(pell_shortfall(flat=True)[y] for y in W) / 1000),
-                  "EDU-5.04": (mid * 0.6, mid * 1.3),
+                  "EDU-5.04": (mid * 0.7, mid * LAST_DOLLAR_HI / LAST_DOLLAR * 1.2),
                   "EDU-5.05": (mid * 0.5, mid * 1.5),
                   "EDU-6": (mid * 0.5, mid * 2.0)}.get(rid, (mid * 0.8, mid * 1.2))
         ledger[rid] = (r(lo, 4), r(mid, 4), r(hi, 4))
@@ -222,7 +227,7 @@ NOTE_L = "Education booking (dossiers/agenda/education/6-cost.md part 8; educati
 ASM_YEARS = "ASM-WINDOW ASM-SIGN ASM-INCREMENT ASM-CALIB-MID ASM-PROF-YEARS ASM-GDP-PATH"
 NEW = {
     "EDU-5.02": ("Pell's discretionary maximum kept whole (EDU-5.02), CBO's February 2026 Pell baseline", "R2", "out_other_mandatory"),
-    "EDU-5.04": ("Free community college: the federal-state match, 75% federal, per full-time-equivalent student (EDU-5.04)", "R2", "out_other_mandatory"),
+    "EDU-5.04": ("Free community college, last-dollar: the federal-state match, 75% federal, of tuition left after grant aid (EDU-5.04)", "R2", "out_other_mandatory"),
     "EDU-5.06": ("Workforce Pell's looser earnings test (EDU-5.06)", "R2", "out_other_mandatory"),
     "EDU-6": ("The Department of Education and Opportunity: the transition, once (EDU-6.01 to 6.05)", "APPROPS", "out_disc_nondefense"),
     "EDU-10.03": ("Pre-registered independent evaluation added to IDEA, meals, Pell and the community-college match (EDU-10.03)", "R2", "out_other_mandatory"),

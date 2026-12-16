@@ -317,8 +317,9 @@ BOUNDED = [
     # The education booking (stage I step I-4): the student-aid rows reach households, but D3 has no student key yet
     ('EDU-5.02', 'Pell\'s discretionary maximum kept whole (EDU-5.02): CBO\'s February 2026 baseline shortfall, $90.3B '
                  'over FY2030-39, to Pell recipients (nearly 60% with incomes of $30,000 or less); no student key.'),
-    ('EDU-5.04', 'Free community college (EDU-5.04): the federal 75% of tuition, $142.4B over FY2030-39, to students at '
-                 'public two-year colleges and their families; no student key.'),
+    ('EDU-5.04', 'Free community college, last-dollar (EDU-5.04, DEC-2026-12-16-03): the federal 75% of the tuition left '
+                 'after grant aid, $59.8B over FY2030-39, to students at public two-year colleges whose grants do not cover '
+                 'tuition and their families; no student key.'),
     ('EDU-5.05', 'The $500 credit for dependent students aged 19-23 (EDU-5.05): about $2B a year to families in the '
                  'child credit\'s income range, mostly Q3-Q5; no key for student dependents.'),
     ('EDU-5.06', 'Workforce Pell\'s looser earnings test (EDU-5.06): $4.1B over FY2030-39 to short-program students; '
