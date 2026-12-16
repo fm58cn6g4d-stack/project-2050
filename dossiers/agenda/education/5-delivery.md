@@ -17,7 +17,7 @@ The rule (`DEC-2026-11-13-08`): existing machinery first. Every money row in thi
 | Pipeline (EDU-4.03) | The department; Labor's Office of Apprenticeship until FY2032, then the department (EDU-6.05) | Existing residency grants; the registered-apprenticeship system for teaching apprenticeships, paid from EDU-4.03, not LAB-8.01 (whose four sectors exclude teaching) |
 | Pell, Pell kept whole, Workforce Pell (EDU-5.01, 5.02, 5.06) | Federal Student Aid; colleges' aid offices; Governors for Workforce Pell certification | The FAFSA and Pell disbursement system; the 2026 Workforce Pell rule's machinery [EV-EDU-163]; states' wage records for EDU-5.06's earnings-gain test |
 | Repayment (EDU-5.03) | Federal Student Aid and its servicers; IRS for income data | FUTURE Act data sharing for automatic enrollment and recertification |
-| Free community college (EDU-5.04) | The department pays states; states pay colleges | The full-time-equivalent enrollment every college in the aid programs already reports to NCES (IPEDS), for all students, not only Pell recipients, checked against the state's own count; the states' own promise programs, in more than half the states [EV-EDU-137] |
+| Free community college (EDU-5.04) | The department pays states; states pay colleges | Last-dollar (`DEC-2026-12-16-03`): each covered student's tuition and fees left after Pell and other grants, from the aid records the college's financial aid office already keeps and reports to FSA, summed by college; no new application or count. The states' own promise programs run in more than half the states [EV-EDU-137] |
 | The student credit, the scholarship-credit repeal (EDU-5.05, 7.01) | IRS | The return and the Form 1098-T colleges already file |
 | Department, protections, transfers (EDU-6.01 to 6.05) | The department; OPM for staffing; OMB for apportionment under the floors | See part 2 |
 | Research, data, AI (EDU-8, EDU-10) | IES and NCES; NIST for the risk framework | IES's existing centers and grant system; the state longitudinal data systems [EV-EDU-236] |
@@ -81,7 +81,7 @@ Espen chose a new department that also meets memo 4 A's and B's aims (`DEC-2026-
 
 - **Teachers:** EDU-4.01 pays every teacher in a rural district, about one in five students' schools [EV-EDU-054], whatever the school's poverty rate.
 - **Workforce Pell:** EDU-5.06 answers the rural complaint directly: small cohorts are not failed for lack of data, and the benchmark follows local prices [EV-EDU-165] [EV-EDU-166].
-- **Community college:** rural students are disproportionately served by community colleges; EDU-5.04 pays by student, so rural colleges get the same per-student amount.
+- **Community college:** rural students are disproportionately served by community colleges; EDU-5.04 pays each student's remaining tuition, so rural colleges are paid on the same terms as any other.
 - **Civil rights:** EDU-6.03 keeps all 12 regional offices open [EV-EDU-039].
 - USDA's local channels (`dossiers/foundations/rural-delivery.md`) have no role here beyond the meals program they already run; schools and colleges are the delivery points everywhere.
 

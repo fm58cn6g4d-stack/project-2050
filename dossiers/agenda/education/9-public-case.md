@@ -11,7 +11,7 @@ Schools and colleges are where a country decides whether a child's start sets he
 - **School money you can count on (from October 2029).** Title I and special-education money paid automatically each year, not left to yearly fights; no district's grant falls when the new fund takes over. The federal grant per child served rises from about 10% of average per-pupil spending (CRS) to about 27% from 2033 and 28% by 2040, on our estimates, with the full 40% the next claim on any room the plan frees.
 - **Every child fed (from the 2030-31 school year).** Free breakfast and lunch for every student, with no forms; summer food money rises from $120 a summer to $60 a month (USDA's tested amount: it cut very low food security among children from 9.1% to 6.1% of households).
 - **Teachers where they are needed (from 2030-31).** About $5,000 a year more for teachers in high-poverty schools, rural districts and shortage fields like special education, science and math; paid through the payroll, no application. Targeted pay works: North Carolina's $1,800 bonus cut turnover 12% (Clotfelter and others, 2008). Plus counselors, psychologists and social workers in high-poverty districts.
-- **College you can afford (from 2030-31).** Pell rises from $7,395 to $9,500 and grows with prices, and the money to pay it in full is guaranteed from 2029. Community college is tuition-free in states that join, with Pell left for rent and food. Borrowers earning under 150% of the poverty line pay nothing; undergraduate loans are forgiven after 20 years of payments; and a $500 credit returns for families with college students aged 19-23 (from tax year 2029).
+- **College you can afford (from 2030-31).** Pell rises from $7,395 to $9,500 and grows with prices, and the money to pay it in full is guaranteed from 2029. Community college is tuition-free in states that join: the match pays whatever tuition Pell and other grants leave. Borrowers earning under 150% of the poverty line pay nothing; undergraduate loans are forgiven after 20 years of payments; and a $500 credit returns for families with college students aged 19-23 (from tax year 2029).
 - **Short job training that counts (from 2030-31).** Workforce Pell stays, and its "earning enough" test stops failing good programs in rural places and in low-paid caring jobs.
 - **Civil rights that hold (the office's protections from October 2030).** A rebuilt department, the Department of Education and Opportunity, with its programs back by law and its civil-rights office independent; if a complaint sits 180 days, the family can go to court.
 - **Public money for public schools (on enactment).** The new federal tax credit for private-school scholarships ends for future gifts.
@@ -25,7 +25,7 @@ Schools and colleges are where a country decides whether a child's start sets he
 
 ## What it costs, honestly
 
-On our estimates, the education commitments Espen decided add about 2.9 points to federal debt in 2056, from about 96.6% to about 99.5% of GDP, under the plan's 100% goal but with little room to spare. The largest pieces are free community college (about $14 billion a year from 2031), keeping Pell whole (about $12 billion a year) and teacher pay (about $11 billion a year). These are project estimates, not official scores, and will be checked when they are booked.
+As booked in the budget model, the education commitments Espen decided add about 2.4 points to federal debt in 2056, from about 96.6% to about 99.1% of GDP, under the plan's 100% goal by about 0.9 point. The largest pieces are keeping IDEA's promised share as per-pupil costs grow (about $69 billion in 2040, against $55 billion on the old path), teacher pay (about $11 billion a year), keeping Pell whole (about $10 billion a year at first, falling as funding catches up) and free community college (about $6 billion a year from 2031). These are project estimates, not official scores.
 
 ## Sources
 
@@ -44,4 +44,4 @@ On our estimates, the education commitments Espen decided add about 2.9 points t
 | 1.5-2 points per $1,000 | 2 part 6 | EV-EDU-220 |
 | 12% to 27% | 2 part 6 | EV-EDU-221 |
 | 22 points; 9.8 million in default | 2 part 7; 1 part 7 | EV-EDU-225, EV-EDU-120 |
-| About 2.9 points, 96.6% to 99.5%; $14B, $12B, $11B | 6 part 1 | Quick estimates, `models/tools/goal_cost.py --estimate` |
+| About 2.4 points, 96.6% to 99.1%; $69B against $55B, $11B, $10B, $6B | 6 part 8 | The budget model as booked (#710), `models/tools/goal_cost.py` |
