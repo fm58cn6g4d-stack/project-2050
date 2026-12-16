@@ -3718,6 +3718,43 @@
   },
   {
    "n": 148,
+   "kind": "output",
+   "id": "edu-debt",
+   "figure": "2.4",
+   "statement": "What the education booking (#710: the re-estimate of IDEA's share and the booking, DEC-2026-12-16-01) adds to FY2056 debt, in points of GDP: booked debt less the debt account's figure before it",
+   "source": {
+    "derived": [
+     "debt-2056",
+     "edu-debt-before"
+    ],
+    "op": "sub",
+    "value": "99.1% less 96.6%"
+   },
+   "used_in": [
+    "plan open-aim"
+   ]
+  },
+  {
+   "n": 149,
+   "kind": "output",
+   "id": "edu-debt-before",
+   "figure": "96.6%",
+   "statement": "Booked FY2056 debt before the education booking, % of GDP: the debt account's last row before it (#658)",
+   "source": {
+    "file": "models/data/debt-account.csv",
+    "where": {
+     "pr": "#658",
+     "kind": "offset"
+    },
+    "column": "fy2056_debt_pct",
+    "value": "96.635"
+   },
+   "used_in": [
+    "plan open-aim"
+   ]
+  },
+  {
+   "n": 150,
    "kind": "claim",
    "id": "b3-guard",
    "basis": "estimate",
@@ -3770,7 +3807,7 @@
    ]
   },
   {
-   "n": 149,
+   "n": 151,
    "kind": "claim",
    "id": "aim-for-now",
    "basis": "decision",
@@ -3794,7 +3831,7 @@
    ]
   },
   {
-   "n": 150,
+   "n": 152,
    "kind": "output",
    "id": "risk-03",
    "figure": "+32.3",
@@ -3809,7 +3846,7 @@
    ]
   },
   {
-   "n": 151,
+   "n": 153,
    "kind": "output",
    "id": "risk-07",
    "figure": "+20.9",
@@ -3824,7 +3861,7 @@
    ]
   },
   {
-   "n": 152,
+   "n": 154,
    "kind": "output",
    "id": "risk-04",
    "figure": "+14.7",
@@ -3839,7 +3876,7 @@
    ]
   },
   {
-   "n": 153,
+   "n": 155,
    "kind": "output",
    "id": "risk-13",
    "figure": "+14.5",
@@ -3854,7 +3891,7 @@
    ]
   },
   {
-   "n": 154,
+   "n": 156,
    "kind": "output",
    "id": "risk-05",
    "figure": "+6.8",
@@ -3869,7 +3906,7 @@
    ]
   },
   {
-   "n": 155,
+   "n": 157,
    "kind": "output",
    "id": "risk-06",
    "figure": "+6.5",
@@ -3884,7 +3921,7 @@
    ]
   },
   {
-   "n": 156,
+   "n": 158,
    "kind": "output",
    "id": "risk-08",
    "figure": "+6.2",
@@ -3899,7 +3936,7 @@
    ]
   },
   {
-   "n": 157,
+   "n": 159,
    "kind": "output",
    "id": "risks-total",
    "figure": "13",
@@ -3914,7 +3951,7 @@
    ]
   },
   {
-   "n": 158,
+   "n": 160,
    "kind": "output",
    "id": "risks-law",
    "figure": "2",
@@ -3929,7 +3966,7 @@
    ]
   },
   {
-   "n": 159,
+   "n": 161,
    "kind": "claim",
    "id": "backups-law",
    "basis": "decision",
@@ -3955,7 +3992,7 @@
    ]
   },
   {
-   "n": 160,
+   "n": 162,
    "kind": "output",
    "id": "risks-unsized",
    "figure": "4",
@@ -3970,7 +4007,7 @@
    ]
   },
   {
-   "n": 161,
+   "n": 163,
    "kind": "output",
    "id": "risks-named",
    "figure": "7",
@@ -3985,7 +4022,7 @@
    ]
   },
   {
-   "n": 162,
+   "n": 164,
    "kind": "claim",
    "id": "reserve-trims",
    "basis": "decision",
@@ -4018,7 +4055,7 @@
    ]
   },
   {
-   "n": 163,
+   "n": 165,
    "kind": "claim",
    "id": "ltc-later",
    "basis": "decision",
@@ -4054,7 +4091,7 @@
    ]
   },
   {
-   "n": 164,
+   "n": 166,
    "kind": "claim",
    "id": "levels",
    "basis": "decision",
@@ -4087,7 +4124,7 @@
    ]
   },
   {
-   "n": 165,
+   "n": 167,
    "kind": "output",
    "id": "items-adopted",
    "figure": "350",
@@ -4102,7 +4139,7 @@
    ]
   },
   {
-   "n": 166,
+   "n": 168,
    "kind": "output",
    "id": "items-l3",
    "figure": "66",
@@ -4117,7 +4154,7 @@
    ]
   },
   {
-   "n": 167,
+   "n": 169,
    "kind": "output",
    "id": "items-l2",
    "figure": "168",
@@ -4132,7 +4169,7 @@
    ]
   },
   {
-   "n": 168,
+   "n": 170,
    "kind": "output",
    "id": "items-l1",
    "figure": "116",
@@ -4147,7 +4184,7 @@
    ]
   },
   {
-   "n": 169,
+   "n": 171,
    "kind": "claim",
    "id": "fy2029",
    "basis": "estimate",
@@ -4173,7 +4210,7 @@
    ]
   },
   {
-   "n": 170,
+   "n": 172,
    "kind": "claim",
    "id": "gf-2036",
    "basis": "estimate",
