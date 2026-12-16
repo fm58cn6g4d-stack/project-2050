@@ -8,20 +8,20 @@
 
 ## 1. Headline numbers
 
-Current values from this run: general-fund claims $29.50T; top-end base $22.36T; ten-year gap $7.14T; gap after accepted options +2.63T; accepted revenue $3.21T; envelope borrowing $1.30T; legacy Senate floor days under F 172; legacy assumed floor-day budget 163; DEC ten-year general-fund deficit $3.24T; DEC total debt, 2056 182.1%; baseline debt, 2056 180.2%; incidence scenario Q, fourth quintile +$263.
+Current values from this run: general-fund claims $29.42T; top-end base $22.36T; ten-year gap $7.06T; gap after accepted options +2.55T; accepted revenue $3.21T; envelope borrowing $1.30T; legacy Senate floor days under F 172; legacy assumed floor-day budget 163; DEC ten-year general-fund deficit $3.16T; DEC total debt, 2056 181.5%; baseline debt, 2056 180.2%; incidence scenario Q, fourth quintile +$263.
 
 | File | Line | Figure | Quoted | This run |
 | --- | --- | --- | --- | --- |
-| legacy/domains/domain-revenue.md | 12 | ten-year gap | gap of **$5.87T** | $7.14T |
-| legacy/domains/domain-revenue.md | 26 | general-fund claims | $11.72T claims | $29.50T |
+| legacy/domains/domain-revenue.md | 12 | ten-year gap | gap of **$5.87T** | $7.06T |
+| legacy/domains/domain-revenue.md | 26 | general-fund claims | $11.72T claims | $29.42T |
 | legacy/domains/domain-revenue.md | 302 | incidence scenario Q, fourth quintile | fourth quintile nets about +$1,139 | +$263 |
 | legacy/governing/project-2050-governing-decisions.md | 100 | incidence scenario Q, fourth quintile | fourth quintile nets about +$1,139 | +$263 |
-| legacy/governing/project-2050-governing-decisions.md | 104 | ten-year gap | a $5.87T gap | $7.14T |
+| legacy/governing/project-2050-governing-decisions.md | 104 | ten-year gap | a $5.87T gap | $7.06T |
 | legacy/governing/project-2050-governing-decisions.md | 104 | top-end base | against a $5.85T top-end base | $22.36T |
-| legacy/index/revenue-assignment-audit.md | 72 | general-fund claims | $11.72T of claims | $29.50T |
-| legacy/index/revenue-assignment-audit.md | 118 | general-fund claims | $11.72T of claims | $29.50T |
+| legacy/index/revenue-assignment-audit.md | 72 | general-fund claims | $11.72T of claims | $29.42T |
+| legacy/index/revenue-assignment-audit.md | 118 | general-fund claims | $11.72T of claims | $29.42T |
 | legacy/index/revenue-assignment-audit.md | 176 | incidence scenario Q, fourth quintile | fourth quintile at about +$1,139 | +$263 |
-| legacy/index/revenue-assignment-audit.md | 180 | ten-year gap | gap $5.87T | $7.14T |
+| legacy/index/revenue-assignment-audit.md | 180 | ten-year gap | gap $5.87T | $7.06T |
 | legacy/index/revenue-assignment-audit.md | 180 | top-end base | base $5.85T | $22.36T |
 
 In dated passages (an "after X" note or a saved state). Usually history to leave alone, sometimes a state line to refresh or mark as dated:
@@ -29,8 +29,8 @@ In dated passages (an "after X" note or a saved state). Usually history to leave
 | File | Line | Figure | Quoted | This run |
 | --- | --- | --- | --- | --- |
 | legacy/index/revenue-assignment-audit.md | 134 | envelope borrowing | $1.15T of borrowing | $1.30T |
-| legacy/index/revenue-assignment-audit.md | 134 | general-fund claims | claims of $11.10T | $29.50T |
-| legacy/index/revenue-assignment-audit.md | 134 | ten-year gap | gap of $5.12T | $7.14T |
+| legacy/index/revenue-assignment-audit.md | 134 | general-fund claims | claims of $11.10T | $29.42T |
+| legacy/index/revenue-assignment-audit.md | 134 | ten-year gap | gap of $5.12T | $7.06T |
 
 ## 2. IDs
 
@@ -143,10 +143,10 @@ For each ledger row with a cost, the domain file's lines that name the ID are se
 | HOU-ADM | 0.0016 | legacy/domains/domain-housing.md | no dollar figure next to the ID | — | R07-R17 stage 2 batch 5 (unbooked row 11): about $0.25B a year to HUD and $0.08B to Rural Development for contracted and detailed help, hires and retention pay, available until spent; $1.6B over FY2030-34 (the memo's quick estimate), replacing the unbooked list's $0.15B a year. Shape in fiscal-years.csv |
 | CAP-7P | -0.017 | legacy/domains/domain-capacity.md | no dollar figure next to the ID | — | Democratic renewal's booking (dossiers/foundations/democratic-renewal/6-cost.md part 9; democratic_renewal_booking.py) |
 | EDU-5.02 | 0.0903 | legacy/domains/domain-education.md | no dollar figure next to the ID | — | Education booking (dossiers/agenda/education/6-cost.md part 8; education_booking.py) |
-| EDU-5.04 | 0.1424 | legacy/domains/domain-education.md | no dollar figure next to the ID | — | Education booking (dossiers/agenda/education/6-cost.md part 8; education_booking.py) |
+| EDU-5.04 | 0.0598 | legacy/domains/domain-education.md | no dollar figure next to the ID | — | Education booking (dossiers/agenda/education/6-cost.md part 8; education_booking.py) |
 | EDU-5.06 | 0.0041 | legacy/domains/domain-education.md | no dollar figure next to the ID | — | Education booking (dossiers/agenda/education/6-cost.md part 8; education_booking.py) |
 | EDU-6 | 0.001 | legacy/domains/domain-education.md | no dollar figure next to the ID | — | Education booking (dossiers/agenda/education/6-cost.md part 8; education_booking.py) |
-| EDU-10.03 | 0.0072 | legacy/domains/domain-education.md | no dollar figure next to the ID | — | Education booking (dossiers/agenda/education/6-cost.md part 8; education_booking.py) |
+| EDU-10.03 | 0.0068 | legacy/domains/domain-education.md | no dollar figure next to the ID | — | Education booking (dossiers/agenda/education/6-cost.md part 8; education_booking.py) |
 | G1 | 1.02 | legacy/domains/domain-revenue.md | ledger middle not among the figures given for this ID | 1.6, 1.65, 1.75, 0.136 |  |
 | H1a | 0.256 | legacy/domains/domain-revenue.md | ledger middle not among the figures given for this ID | 0.3, 0.1, 0.085, 0.44 | Not otherwise booked; SC2 (not in the base) overlaps it on the same pass-through base. FY2030-34 and FY2035's first quarter ($0.236T) go to Medicare's HI fund (DEC-2026-11-16-02) and are credited there only (funds-parameters.csv hi_h1a_bn), so this row books the rest once (financing audit part D, item 1) |
 | HX | 4.835 | legacy/domains/domain-revenue.md | no dollar figure next to the ID | — | Counted only on premiums that become taxable wages. Low: half of the employer-paid share passed into pay (Anand, 2017; care review F-3), about $370B less in FY2040. The employer contribution (net $1,061B in FY2040 at 65%) is not booked until the settlement sets its share and is never added to this full figure; FEHB's contribution would be intragovernmental. Includes the payroll-tax part that current law credits to OASDI and HI, booked here on the general fund (care review F-4) |

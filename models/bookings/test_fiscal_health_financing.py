@@ -92,10 +92,10 @@ B79_FY2040 = -108.8
 # paid in FY2035-40 (fiscal-years.csv, b3_guard_booking.py)
 B10 = {2035: 24.48, 2036: 25.4, 2037: 26.36, 2038: 27.35, 2039: 28.39}
 B10_FY2040 = 29.4
-# the education booking (stage I step I-4): the agenda's general-fund gap in FY2040 rises by about $41.1B (the fund's
+# the education booking (stage I step I-4, community college last-dollar): the agenda's general-fund gap in FY2040 rises by about $30.0B (the fund's
 # IDEA, Title I and staff money through its general-fund grant, and the new ledger rows)
-EDU_FY2040 = 41.1
-EDU = {2030: 5.96, 2031: 28.93, 2032: 26.61, 2033: 49.17, 2034: 49.88, 2035: 36.56, 2036: 37.18, 2037: 38.07, 2038: 39.01, 2039: 39.99}   # by year (the fund's bridge grant carries its increase through FY2035)
+EDU_FY2040 = 30.0
+EDU = {2030: 5.96, 2031: 21.01, 2032: 18.4, 2033: 40.64, 2034: 41.04, 2035: 27.38, 2036: 27.65, 2037: 28.19, 2038: 28.75, 2039: 29.35}   # by year (the fund's bridge grant carries its increase through FY2035)
 IMM1_ONBUDGET_FY2040 = 2.1      # I1 A: IMM-1's status line on CBO's on-budget figure, FY2040 (DEC-2026-11-25-27; immigration_booking.py)
 
 
@@ -275,7 +275,7 @@ class HealthFinancingBooking(unittest.TestCase):
                  if r["case"] == "mixed_before_settlement"}   # stage G's settlement (step 7) closes FY2040 on; this is the plan before it
         self.assertAlmostEqual(paths[2040], CR.GAP_BEFORE_REASSIGN + calls[2040] + WORK_BOOKING_FY2040 + CLI1_STEPDOWN_FY2040
                                + IMM1_ONBUDGET_FY2040 + RESTORATIONS_FY2040 + M1A_FY2040 + B3C_FY2040 + B5_FY2040 + B79_FY2040 + B10_FY2040 + EDU_FY2040, delta=3)
-        self.assertAlmostEqual(paths[2040], 493.8, delta=5)        # 452.8 before the education booking (stage I step I-4); 423.3 before batch 10 (the B3 guard, option B, DEC-2026-12-08-05); 734.7 before R07-R17 stage 2 batches 7-9 (P4's trims); 724.7 before batch 5 (the decided items); 678.2 before batch 4 (the states at 90%, DEC-2026-12-04-09); 708.1 before batch 3's C7 (R07-R17 stage 2); 615.3 before M1 A (DEC-2026-12-05-15); 606.7 before the queued bookings' restorations (DEC-2026-12-01-18); DEC-2026-11-15-11's $586B, plus the status rule, plus work's booking (602.7 before it), less CLI-1's step-down (614.0 before it), plus I1 A (604.5 before it)
+        self.assertAlmostEqual(paths[2040], 482.7, delta=5)        # 452.8 before the education booking (stage I step I-4); 423.3 before batch 10 (the B3 guard, option B, DEC-2026-12-08-05); 734.7 before R07-R17 stage 2 batches 7-9 (P4's trims); 724.7 before batch 5 (the decided items); 678.2 before batch 4 (the states at 90%, DEC-2026-12-04-09); 708.1 before batch 3's C7 (R07-R17 stage 2); 615.3 before M1 A (DEC-2026-12-05-15); 606.7 before the queued bookings' restorations (DEC-2026-12-01-18); DEC-2026-11-15-11's $586B, plus the status rule, plus work's booking (602.7 before it), less CLI-1's step-down (614.0 before it), plus I1 A (604.5 before it)
         before = HF.paths()
         for y in W:     # the rest of the plan's gap before the booking, plus health's first call
             rest = float(before[y]["agenda_gf_primary_bn"]) - HF.need_path(HF.seam())[y]["booked"]

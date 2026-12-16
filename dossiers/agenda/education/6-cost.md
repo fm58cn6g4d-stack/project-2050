@@ -1,6 +1,6 @@
 # Education: cost
 
-Role: section 6 of the education dossier: what each decided row costs, from the models, against what is booked; its fiscal-rule figures (yearly cost, permanent cost from FY2040, share of the plan-wide room); the items the model leaves out; the comparison Espen asked for between the student credit and a Pell living allowance; and how much of the debt goal's room the dossier uses. Status: draft (stage I step I-2), reviewed at L2 (`review-milestone.md`; its B-1 finds the IDEA share priced on a low growth rate, part 1 below). **Part 8 is the booking** (stage I step I-4, PR #710), run on the full model after the L2 milestone review's list; it waits for Espen's OK by its own decision ID (`review-milestone.md`, C-2). Parts 1-7 are the quick estimates the decisions were taken on.
+Role: section 6 of the education dossier: what each decided row costs, from the models, against what is booked; its fiscal-rule figures (yearly cost, permanent cost from FY2040, share of the plan-wide room); the items the model leaves out; the comparison Espen asked for between the student credit and a Pell living allowance; and how much of the debt goal's room the dossier uses. Status: draft (stage I step I-2), reviewed at L2 (`review-milestone.md`; its B-1 finds the IDEA share priced on a low growth rate, part 1 below). **Part 8 is the booking** (stage I step I-4, PR #710), run on the full model after the L2 milestone review's list, with Espen's OK (`DEC-2026-12-16-01`). Parts 1-7 are the quick estimates the decisions were taken on; part 7's community college choices are superseded by last-dollar (`DEC-2026-12-16-03`).
 
 ## How to read this section
 
@@ -132,11 +132,11 @@ The decided rows come to about 99.5% on quick estimates, under the goal by about
 
 ## 8. The booking (stage I step I-4)
 
-The decided rows booked on the full model, after the L2 milestone review's list ("What must happen before booking"). Written by `models/bookings/education_booking.py`, which the inputs must equal (`test_fiscal_education.py`); the debt account carries two rows for PR #710.
+The decided rows booked on the full model, after the L2 milestone review's list ("What must happen before booking"), with Espen's OK (`DEC-2026-12-16-01`), the checkpoints reset to this path (`DEC-2026-12-16-02`) and free community college last-dollar (`DEC-2026-12-16-03`). Written by `models/bookings/education_booking.py`, which the inputs must equal (`test_fiscal_education.py`); the debt account carries two rows for PR #710.
 
-**Cost to the goals** (the model, against main `2bcd1f7`): FY2056 debt **99.65%** of GDP (96.64% before, +3.01 points), **under 100% by 0.35 point**. FY2040 debt **111.47%** (+1.10 points), above its 110.38% checkpoint; FY2050 **103.98%** (+2.27), above its 101.71% checkpoint. FY2040 deficit +$83.1B. Social Security's 75-year test passes (+0.24% of payroll); A2 81.7% and B3 7.0% do not move; F2's thinnest year rises to +$237 (from +$181). The booking needs Espen's OK by its own decision ID because both checkpoints are crossed (`DEC-2026-12-05-14`), not because of FY2056.
+**Cost to the goals** (the model, against main): FY2056 debt **99.07%** of GDP (96.64% before, +2.43 points), **under 100% by 0.93 point**. FY2040 debt **111.26%** (+0.89 points) and FY2050 **103.55%** (+1.84), now the checkpoints (`DEC-2026-12-16-02`; 110.38% and 101.71% before). FY2040 deficit +$67.8B. Social Security's 75-year test passes (+0.24% of payroll); A2 81.7% and B3 7.0% do not move; F2's thinnest year rises to +$237 (from +$181).
 
-The quick estimate in part 1 was +2.9 points without IDEA's growth (B-1). The model's +3.01 has IDEA's re-estimate (+0.71) and the bookings (+2.31); the bookings come in under the quick estimates mainly because Pell's shortfall shrinks in dollars (item 4) where part 1 held it at a flat share of GDP.
+Espen was asked at the first-dollar figures (FY2040 111.47%, FY2050 103.98%, FY2056 99.65%, +3.01 points); last-dollar community college takes about 0.58 point off FY2056. The model's +2.43 is IDEA's re-estimate (+0.71) and the bookings (+1.73). The quick estimate in part 1 was +2.9 points without IDEA's growth (B-1); the bookings come in under it mainly because Pell's shortfall shrinks in dollars (item 4) and community college is last-dollar.
 
 ### What is booked
 
@@ -146,12 +146,12 @@ The quick estimate in part 1 was +2.9 points without IDEA's growth (B-1). The mo
 | Title I (EDU-1.01) | The booked path, never below the prior year: $32.6B in FY2033 and FY2034 (was $30.9B, $31.9B) | +$2.4B | $38.5B | The fund (title_i) |
 | Staff (EDU-4.01, 4.02) | $5,000 for 1.9 million FTE plus $1B, from FY2031, grown 3.5% a year; replaces the FY2030-32 grants ($11B, $13.6B, $18.2B) | $10.5B in FY2031 | $14.3B | The fund (staff; teacher and para_mental now zero) |
 | EDU-5.02 | Pell's discretionary maximum kept whole: CBO's net shortfall by year [EV-EDU-314] | $90.3B ($10.3B FY2030 → $7.6B FY2039) | $7.2B; $3.2B in FY2050 | New row |
-| EDU-5.04 | Free community college, 0.035% of GDP from FY2031 | $142.4B | $19.0B | New row |
+| EDU-5.04 | Free community college, last-dollar: 42% of the first-dollar match (0.035% of GDP) from FY2031 [EV-EDU-315] | $59.8B | $8.0B | New row |
 | EDU-5.05 | The $500 credit, $2B a year, flat in dollars | $20.0B | $2.0B | New revenue row |
 | EDU-5.06 | Workforce Pell's test, 0.001% of GDP from FY2031 | $4.1B | $0.5B | New row |
 | EDU-6 | The transition, $1B over FY2030-35 (0.1, 0.25, 0.25, 0.1, 0.1, 0.2) | $1.0B | 0 | New row |
 | EDU-8 | EDU-8.02 ($0.9B), 10.01 ($0.5B), 10.02 ($0.3B) from FY2030, grown with GDP | $20.2B | $2.5B | Its existing row (was held at zero) |
-| EDU-10.03 | The evaluation set-aside added on top for IDEA, meals, Pell's increment and the match | $7.2B | $0.9B | New row |
+| EDU-10.03 | The evaluation set-aside added on top for IDEA, meals, Pell's increment and the match | $6.8B | $0.9B | New row |
 | LAB-9 (work) | The service award at the Pell maximum ($9,500 from FY2031, indexed) | +$1.9B | +$0.3B | Work's path (`dossiers/work/tools/work_path.py`) |
 
 ### The review's list, item by item
@@ -160,14 +160,15 @@ The quick estimate in part 1 was +2.9 points without IDEA's growth (B-1). The mo
 
    | IDEA's base grows | FY2040 IDEA | FY2056 IDEA | FY2040 debt | FY2056 debt |
    | --- | --- | --- | --- | --- |
-   | 2.5% a year (memo 1's assumption) | $54.8B | $81.4B | 111.27% | 98.82% |
-   | **Nominal GDP (booked)** | **$69.1B** | **$122.1B** | **111.47%** | **99.65%** |
-   | 4.5% a year (spending plus the rise in children served) | $74.7B | $151.1B | 111.53% | **100.05%** |
+   | 2.5% a year (memo 1's assumption) | $54.8B | $81.4B | 111.06% | 98.25% |
+   | **Nominal GDP (booked)** | **$69.1B** | **$122.1B** | **111.26%** | **99.07%** |
+   | 4.5% a year (spending plus the rise in children served) | $74.7B | $151.1B | 111.32% | 99.48% |
 
-   On the booked growth FY2056 stays under 100%; at 4.5% it would cross by 0.05 point. The debt account records the change as a re-estimate of the decided share (+0.71 point), not a new booking.
-2. **Payment mechanics** (L-3, A-1, M-3), working choices inside decided designs:
-   - *Where EDU-10.03's 0.5% comes from.* For Title I and the staff supplement it is reserved inside the national amount, the mechanism ESEA's evaluation authority (sec. 8601) uses for its programs (whether it reaches Title I today is checked at L3; EDU-10.03 gives the authority either way): no added cost, and a district's formula share barely moves. For IDEA, meals, Pell's mandatory increment and the community-college match it is **added on top**: IDEA's statute states a share, meals' per-meal rates and Pell's award are set in law, and the match is set per student, so a reservation would cut a promise Espen decided. Cost about $0.9B in FY2040 (A-2's cap remains a cheaper choice if Espen wants one).
-   - *Who the match pays for.* **Per full-time-equivalent student at a participating college, all of them**, not per eligible student. Colleges already report FTE; no college reports first-time and returning students separately, so paying per eligible student would need a new count (the design lens, `DEC-2026-11-09-13`). The $14B in FY2031 is already about all public two-year FTE (review W-2), so the choice costs nothing against the working figure; zero tuition stays the promise for first-time and returning students, and a state may use the rest to lower tuition for others. First-dollar stays the working choice; last-dollar (A-1) is the cheaper alternative below.
+   FY2056 stays under 100% on all three. The debt account records the change as a re-estimate of the decided share (+0.71 point), not a new booking.
+2. **Payment mechanics** (L-3, A-1, M-3):
+   - *Where EDU-10.03's 0.5% comes from* (working choice). For Title I and the staff supplement it is reserved inside the national amount, the mechanism ESEA's evaluation authority (sec. 8601) uses for its programs (whether it reaches Title I today is checked at L3; EDU-10.03 gives the authority either way): no added cost, and a district's formula share barely moves. For IDEA, meals, Pell's mandatory increment and the community-college match it is **added on top**: IDEA's statute states a share, meals' per-meal rates and Pell's award are set in law, and the match is set per student, so a reservation would cut a promise Espen decided. Cost about $0.9B in FY2040 (A-2's cap remains a cheaper choice if Espen wants one).
+   - *First- or last-dollar* (A-1): **last-dollar, Espen's choice** (`DEC-2026-12-16-03`). The match pays 75% of the in-district tuition and fees each covered student still owes after Pell and other grant aid. Urban Institute analysts found that 52% of full-time community college students already had tuition covered by grants and that the rest paid $3,590 of $4,866 net, so grants leave about 42% of community college tuition unpaid [EV-EDU-315]; Georgetown CEW's figures for all public colleges give 48% [EV-EDU-316], the high end. The booking prices EDU-5.04 at 42% of the first-dollar working figure. EDU-5.01's $9,500 Pell would cover more tuition than in 2015-16, so the share is if anything lower.
+   - *Who the match pays for* (M-3): last-dollar settles it. The match is worked out per student from the aid records the college already keeps, for the first-time and returning students the promise covers; no new count.
 3. **The ledger without double counting** (D-2). EDU-8.02, 10.01 and 10.02 fill EDU-8's existing row ($1.7B a year); AI-1 keeps the rules and no money. New rows for EDU-5.02, 5.04, 5.05 (revenue) and 5.06; EDU-5's description now names the decided repayment design (no "SAVE-style"). EDU-4.01, 4.02 and the hold-harmless are in the fund's components.
 4. **What the quick estimates flattened** (D-3, C-1). EDU-5.02 follows CBO's Pell baseline year by year [EV-EDU-314]: the net shortfall with 2026 funding grown with prices, CBO's convention, $10.3B in FY2030 to $8.6B in FY2036, then the table's own growth rates (cost +0.6% a year, funding +2.0%) to $3.2B in FY2050, after which the row grows with GDP. The flat-funding line, $12.3B to $13.7B, is the high end ($133.5B over FY2030-39). The transition is spread over FY2030-35 with the transfers.
 5. **LAB-9's award** (D-1). Booked where work's cost reads it: `work_path.py`'s civic position cost now uses the Pell maximum (FY2030 $7,395, $9,500 from FY2031, indexed), so `work_booking.py` carries it in LAB-9's row: about +$1.9B over FY2030-39 and +$0.3B in FY2040, about +0.03 point. Work's `6-cost.md` text still says $7,395 flat; that is for work's owner.
@@ -175,18 +176,17 @@ The quick estimate in part 1 was +2.9 points without IDEA's growth (B-1). The mo
 ### Other results that move
 
 - The education fund's stress case (`mixed_downside`) now runs out of reserve in FY2037 (FY2075 before), and its debt ratio rises again over FY2045-56: the fund pays more at the same 1.65-point rate. The central case keeps a positive reserve.
-- Without G24 B and PH-3 the general fund would be about $16B short in FY2040 (it closed every year from FY2040 before); the booked settlement still closes every test year (`booking-results.md`).
+- Without G24 B and PH-3 the general fund would be about $5B short in FY2040 (it closed every year from FY2040 before); the booked settlement still closes every test year (`booking-results.md`).
 - D3 rises slightly in every fifth below the top: Q4 +$4,310 a household a year (from +$4,224), through the fund's larger benefits.
 
 ### If Espen wants room back
 
-FY2056 stays under 100%, so no choice is needed for the goal. The choices that take room back, each against the booked line (quick estimates except the IDEA row, which is the model):
+FY2056 is under 100% by 0.93 point, so no choice is needed for the goal. Two choices remain on the shelf, each against the booked line:
 
 | Choice | FY2056 debt | FY2040 debt | What it gives up |
 | --- | --- | --- | --- |
-| IDEA's promise in dollars on the old booked path, the share a published target | −0.71 (to 98.94%) | −0.20 | The statute stating the share (`DEC-2026-12-14-01`); districts carry cost growth above the dollars |
-| Last-dollar community college (A-1) | −0.3 to −0.5 | −0.1 to −0.2 | The living-cost money first-dollar leaves Pell students |
-| The supplement's rural leg narrowed to distant and remote districts (A-3) | about −0.1 (−0.13 with the rural-only leg out) | about 0 | Rural fringe teachers outside high-poverty schools and shortage fields |
+| IDEA's promise in dollars on the old booked path, the share a published target | −0.71 (to 98.36%, model) | −0.20 | The statute stating the share (`DEC-2026-12-14-01`); districts carry cost growth above the dollars |
+| The supplement's rural leg narrowed to distant and remote districts (A-3) | about −0.1 (−0.13 with the rural-only leg out; quick estimate) | about 0 | Rural fringe teachers outside high-poverty schools and shortage fields |
 
 ## Items the model total leaves out
 

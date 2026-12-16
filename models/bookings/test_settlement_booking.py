@@ -166,7 +166,7 @@ class SettlementBooking(unittest.TestCase):
         # points (S14, S23) leave it: net of HX's Social Security part it closes from FY2045 (from FY2047 before batch 6).
         # R07-R17 stage 2 batches 7-9 (P4's trims): without G24 B and PH-3 it closes every year from FY2040 (about -$55B in
         # FY2040, -$580B in FY2056), net of HX's Social Security part too; before them it was short through FY2056.
-        # The education booking (stage I step I-4, about +$83B in FY2040): without G24 B and PH-3 it is about $16B short in
+        # The education booking (stage I step I-4, about +$68B in FY2040): without G24 B and PH-3 it is about $5B short in
         # FY2040 and closes every year from FY2041 (about -$465B in FY2056)
         self.assertTrue(all(alone[y] <= 0.05 for y in range(2041, 2057)))
         self.assertTrue(all(alone[y] - ssp[y] <= 0.05 for y in range(2041, 2057)))

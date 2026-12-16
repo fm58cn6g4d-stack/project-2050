@@ -1,6 +1,6 @@
 # Education: specification
 
-Role: section 4 of the education dossier. It writes Espen's education decisions as provisions: what each does, its parameters, who pays and who receives, the vehicle, the agency and the evidence it rests on. Provision IDs and their fields are in `provisions.json` (31 provisions). Status: draft (stage I step I-2); reviewed at L2 (`review-milestone.md`); booked on PR #710's branch (`6-cost.md` part 8), waiting for Espen's OK. Decisions: `DEC-2026-12-14-01` to `-09` (memo 1 A, 2 B, 3 B with free community college and (b), 4 C, 5 A, 6 C; section 3's points 1-6, 9, 11, 12 yes, 7 no with an ESEA rewrite in the first term, 8 with a looser earnings test, 10 yes), on top of the settled rows in `3-design.md`.
+Role: section 4 of the education dossier. It writes Espen's education decisions as provisions: what each does, its parameters, who pays and who receives, the vehicle, the agency and the evidence it rests on. Provision IDs and their fields are in `provisions.json` (31 provisions). Status: draft (stage I step I-2); reviewed at L2 (`review-milestone.md`); booked in PR #710 (`6-cost.md` part 8) with Espen's OK (`DEC-2026-12-16-01`); community college last-dollar (`DEC-2026-12-16-03`). Decisions: `DEC-2026-12-14-01` to `-09` (memo 1 A, 2 B, 3 B with free community college and (b), 4 C, 5 A, 6 C; section 3's points 1-6, 9, 11, 12 yes, 7 no with an ESEA rewrite in the first term, 8 with a looser earnings test, 10 yes), on top of the settled rows in `3-design.md`.
 
 ## How to read this section
 

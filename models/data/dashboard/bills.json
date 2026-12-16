@@ -3242,17 +3242,17 @@
  {
   "id": "EDU-5.04",
   "legacy": "—",
-  "bill": "Free community college: the federal-state match, 75% federal, per full-time-equivalent student (EDU-5.04)",
+  "bill": "Free community college, last-dollar: the federal-state match, 75% federal, of tuition left after grant aid (EDU-5.04)",
   "domain": "Education",
   "source": "dossiers/agenda/education/6-cost.md",
   "rail": "R2",
   "rail_name": "Reconciliation II (FY2030 resolution, summer 2029)",
   "channel": "General fund",
-  "cost_lo": 0.0855,
-  "cost_mid": 0.1424,
-  "cost_hi": 0.1852,
+  "cost_lo": 0.0419,
+  "cost_mid": 0.0598,
+  "cost_hi": 0.082,
   "own_revenue": 0,
-  "net_mid": 0.1424,
+  "net_mid": 0.0598,
   "basis": "estimate",
   "basis_note": "Education booking (dossiers/agenda/education/6-cost.md part 8; education_booking.py)",
   "floor_days": 0,
@@ -3265,9 +3265,9 @@
   "own_rev_hi": 0,
   "own_rev_channel": "",
   "gf_rule": "all",
-  "gf_lo": 0.0855,
-  "gf_mid": 0.1424,
-  "gf_hi": 0.1852
+  "gf_lo": 0.0419,
+  "gf_mid": 0.0598,
+  "gf_hi": 0.082
  },
  {
   "id": "EDU-5.06",
@@ -3338,11 +3338,11 @@
   "rail": "R2",
   "rail_name": "Reconciliation II (FY2030 resolution, summer 2029)",
   "channel": "General fund",
-  "cost_lo": 0.0058,
-  "cost_mid": 0.0072,
-  "cost_hi": 0.0087,
+  "cost_lo": 0.0054,
+  "cost_mid": 0.0068,
+  "cost_hi": 0.0082,
   "own_revenue": 0,
-  "net_mid": 0.0072,
+  "net_mid": 0.0068,
   "basis": "estimate",
   "basis_note": "Education booking (dossiers/agenda/education/6-cost.md part 8; education_booking.py)",
   "floor_days": 0,
@@ -3355,8 +3355,8 @@
   "own_rev_hi": 0,
   "own_rev_channel": "",
   "gf_rule": "all",
-  "gf_lo": 0.0058,
-  "gf_mid": 0.0072,
-  "gf_hi": 0.0087
+  "gf_lo": 0.0054,
+  "gf_mid": 0.0068,
+  "gf_hi": 0.0082
  }
 ]
