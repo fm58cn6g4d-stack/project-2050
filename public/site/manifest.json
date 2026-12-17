@@ -36,7 +36,7 @@
    "file": "models/data/whole-federal-budget.csv"
   },
   "debt-2050": {
-   "figure": "103.5%",
+   "figure": "103.6%",
    "file": "models/data/whole-federal-budget.csv"
   },
   "debt-2056": {
@@ -64,7 +64,7 @@
    "file": "models/data/whole-federal-budget.csv"
   },
   "deficit-2040-bn": {
-   "figure": "$1,978 billion",
+   "figure": "$1,979 billion",
    "file": "models/data/whole-federal-budget.csv"
   },
   "deficit-2040-law": {
@@ -88,7 +88,7 @@
    "file": "models/data/debt-account.csv"
   },
   "f2": {
-   "figure": "$237",
+   "figure": "$241",
    "file": "models/data/goals.csv"
   },
   "goal-100": {
@@ -100,15 +100,15 @@
    "file": "derived"
   },
   "hh-q1": {
-   "figure": "+$14,836",
+   "figure": "+$14,842",
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q2": {
-   "figure": "+$12,668",
+   "figure": "+$12,678",
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q3": {
-   "figure": "+$10,419",
+   "figure": "+$10,432",
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q3-capital": {
@@ -120,7 +120,7 @@
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q3-consumption": {
-   "figure": "\u2212$2,596",
+   "figure": "\u2212$2,583",
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q3-health": {
@@ -140,11 +140,11 @@
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q4": {
-   "figure": "+$4,310",
+   "figure": "+$4,326",
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q5": {
-   "figure": "\u2212$71,741",
+   "figure": "\u2212$71,724",
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "int-2040": {
@@ -285,8 +285,8 @@
   "art/maya-sam-power.svg": "2a77ac79d23c5b631bbd59d2c09f8e1d2f74f9f619e2caf20add50ae89273377",
   "art/maya-sam-transit.svg": "2118b9d8e62d620e22829d450d57b79d552f99b3207c646e3a156dd8756477d7",
   "art/maya-sam-work.svg": "bfe0da8120053b6b34695120c5beb87d8b3442c2146f2bcd43b8c4814562c63a",
-  "claims.html": "ac27c326df09c88eee7591857c4f786d67b60562b10abf4c605c24afecd9cd8a",
-  "claims.json": "0b2f45dd0d58c477c7a4158777b95b563ca79d4d651b672cd76a6f6c0ca427db",
+  "claims.html": "559dfff105eef37e6c67e692c57b5ebeaa7aab6284d4a1d82329f1ddc4abc812",
+  "claims.json": "71e796960215f9159a8487b0d442bfc5d936453a28849d10cbe6f0d24c3460da",
   "fonts/OFL-atkinson-hyperlegible.txt": "e137caeef2ff7c04fbf87078ad09cf3dcba8a3a58a4aa4e2f399d42c50bc4b18",
   "fonts/OFL-space-grotesk.txt": "18a4de52385f6b988782639d5d0cc1326e5a8c2de9a7f01d7b20d9aedcc60943",
   "fonts/atkinson-hyperlegible-latin-400-italic.woff2": "bc8825fd435d4aa8e31449937826d583a7daaae15a83832c91b38375131ebf08",
@@ -294,10 +294,10 @@
   "fonts/atkinson-hyperlegible-latin-700-normal.woff2": "140e2bd25a7315c8a062508391426b0d8c3297400c947b8d847be28f73a199f0",
   "fonts/space-grotesk-latin-400-normal.woff2": "65fd17fcbd2e2f522940b5f67ead3d23329e02891aa5495e74d11a499c0b0673",
   "fonts/space-grotesk-latin-700-normal.woff2": "35f8aec56cfd5cbfdb03cc68733a54a0b05bb3617ffcd5fd332badc0b045ca55",
-  "index.html": "bc215ae098481ecbf9b80cb2c55c72b200c1989e48b1b84371e711bbd1e168cb",
-  "plan.html": "97cfcfeb7b127ca4b89463b5a9504de24b453a9b79cfcaf058226da57b551199",
+  "index.html": "d47cd9ceca0c4687a1f9ca5fc1c257b6a1a4e99c4e59c5525cd72e434ce9b51d",
+  "plan.html": "76c6654aea1432d7fe02213a85c6ff6fdcb6367542994f2a94eb8301972d744e",
   "site.css": "7b8c6610291f1014697e4ace58ffc272b0b1c7da327ed49f3016e99e78025a26",
   "site.js": "edd18a7c304d674a0760ef1d4e5d372a91ddaee6cbd786dd920d9a89c76f8bfc",
-  "toolkit.html": "9ab34e62d1afc0f46154768c108bf988d4e111ad55a2c0a4dbfe64143a46d89a"
+  "toolkit.html": "e3d927f286c4a698ae388a2ed1e90b7b3d4926d64aebd7478c9faaace5c5139d"
  }
 }
