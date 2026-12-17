@@ -130,7 +130,7 @@ All four keep the clean-vehicle charge, the truck, rail and aviation charges, an
 **B. Delay three years.**
 - *What it is:* indexing from FY2030 as decided; the ten steps run FY2033-42 and the premium FY2043-47.
 - *For drivers:* $95 in FY2032 (against $142), $173 in FY2036 (against $225), $267 in FY2040 (against $317).
-- *For households:* about Q1 +$57, Q2 +$92, Q3 +$121, Q4 +$144, Q5 +$161 a year less cost over FY2030-39, against A.
+- *For households:* about Q1 +$57, Q2 +$91, Q3 +$119, Q4 +$142, Q5 +$159 a year less cost over FY2030-39, against A.
 - *For the budget:* about $208 billion less fund revenue over FY2030-39; about $150 billion more debt over the window after the smaller offset.
 - *Why:* the first increases wait until the war's prices have passed and after the first midterm under the plan (2030).
 - *Risk:* the steps then land in FY2033, a month before the 2032 presidential election, unless A's January dates are added.
@@ -139,14 +139,14 @@ All four keep the clean-vehicle charge, the truck, rail and aviation charges, an
 **C. Index only; the general fund pays the rest.**
 - *What it is:* fuel taxes made permanent and indexed, with no steps and no premium.
 - *For drivers:* $105 in FY2036, $116 in FY2040, rising only with prices.
-- *For households:* about Q1 +$121, Q2 +$193, Q3 +$254, Q4 +$302, Q5 +$338 a year against A over FY2030-39.
+- *For households:* about Q1 +$119, Q2 +$190, Q3 +$250, Q4 +$298, Q5 +$333 a year against A over FY2030-39.
 - *For the budget:* about $437 billion less fund revenue over FY2030-39 and about $308 billion more debt over the window. The draw stays near 0.2% of GDP a year instead of falling to about 0.02%.
 - *Risk:* it breaks the debt goal unless offset, and highway repair stays dependent on yearly general-fund transfers.
 
 **D. Drop the increase: extend today's rates only.**
 - *What it is:* the 2028 extension made permanent at 18.4 and 24.4 cents, with no indexing, steps or premium.
 - *For drivers:* $88 a year for a 25-mpg car, falling in real terms.
-- *For households:* about Q1 +$139, Q2 +$222, Q3 +$292, Q4 +$348, Q5 +$389 a year against A over FY2030-39 (the whole MR row).
+- *For households:* about Q1 +$137, Q2 +$219, Q3 +$287, Q4 +$343, Q5 +$383 a year against A over FY2030-39: nearly the whole MR row, less the clean-vehicle charge D keeps.
 - *For the budget:* about $503 billion less fund revenue over FY2030-39 and about $354 billion more debt over the window.
 - *Risk:* as C, larger. CBO scores today's rates, extended, as no change (its baseline assumes them) [EV-MOV-033], so D also gives up the plan's main user-paid repair source.
 
@@ -204,4 +204,4 @@ The debt effect in each year is:
 - plus 24.4% of the change in new receipts (`P1(t) − legacy(t)`), the offset;
 - carried as % of GDP after FY2046, the model's last year, as `fiscal-after.csv` carries MOV-31.
 
-Household figures scale the MR row by each option's share of D's lost receipts over FY2030-39. Driver figures are `Revenue.gr(t)` × 480 gallons.
+Household figures scale the MR row (the fuel steps and the clean-vehicle charge) by the share of its receipts each option removes over FY2030-39, on the model: the new gasoline and diesel receipts above current rates plus the clean-vehicle charge (`Revenue.cp(t)`), about $501 billion as decided. D keeps about $8 billion of clean-vehicle charges, so it removes about 98% of the row, not all of it. Driver figures are `Revenue.gr(t)` × 480 gallons.
