@@ -2569,5 +2569,101 @@
   "supports": [
    "dossiers/foundations/fair-financing/notes/top-income-thresholds.md"
   ]
+ },
+ {
+  "id": "EV-FIN-100",
+  "statement": "CBO and JCT staff (December 2024): including accrued capital gains in the last income tax return of decedents would raise revenues by 536.1 billion dollars over 2025-2034, 77.3 billion of it in 2034. The tax on gains realized at death would be deductible from estate taxes. Carryover basis instead would raise 196.9 billion.",
+  "claim": "analysis",
+  "figures": [
+   "536.1",
+   "77.3",
+   "196.9"
+  ],
+  "source": "SRC-6603",
+  "anchor": [
+   "| Billions of dollars | | 2025 | 2026 | 2027 | 2028 | 2029 | 2030 | 2031 | 2032 | 2033 | 2034 | 2025– 2029 | 2025– 2034 |",
+   "| | Include accrued capital gains in the last income tax return of decedents | -9.1 | -48.7 | -46.8 | -48.8 | -51.9 | -55.8 | -60.5 | -65.8 | -71.4 | -77.3 | -205.3 | -536.1 |",
+   "| | Enact carryover basis for assets held until death | -1.0 | -7.5 | -11.5 | -15.1 | -18.6 | -21.9 | -25.1 | -28.5 | -32.0 | -35.6 | -53.7 | -196.9 |",
+   "Under the second alternative, capital gains would be taxed as if the decedent had sold the asset at death.",
+   "Under this alternative, the capital gains taxed at death would be deductible from estate taxes to avoid taxing the same appreciation under both taxes."
+  ],
+  "grade": "C",
+  "fact_date": "2024-12-12",
+  "recheck": "2027-12-31",
+  "checked": "2026-12-17",
+  "context": "Congressional Budget Office with estimates by the staff of the Joint Committee on Taxation, nonpartisan; scored before the 2025 tax law, against a baseline whose estate exemption fell to about $7M in 2026. The option's description names no exemption for either alternative (the whole option page is in the text version). This is G6's price: CRFB restated it for 2026-35 as $570B (EV-FIN-101), which the ledger scaled to $0.70T for 2030-39.",
+  "corroboration": [
+   {
+    "evidence": "EV-FIN-102",
+    "stance": "supports"
+   }
+  ],
+  "supports": [
+   "dossiers/foundations/fair-financing/notes/hs3-g6-joint.md"
+  ],
+  "locator": "Option 51 table and text"
+ },
+ {
+  "id": "EV-FIN-101",
+  "statement": "CRFB (February 2025), restating CBO's options on the 2026-2035 window: realizing capital gains on assets at death would raise 570 billion dollars, and carryover basis for assets held at death 230 billion.",
+  "claim": "analysis",
+  "figures": [
+   "570",
+   "230"
+  ],
+  "source": "SRC-6604",
+  "anchor": [
+   "Note: these options are based on the FY 2026-2035 budget window",
+   "Ending stepped-up basis would raise $230 billion if instead gains were “carried over” to the heirs for when the asset is sold, or $570 billion if the gains were taxed at death."
+  ],
+  "grade": "C",
+  "fact_date": "2025-02-10",
+  "recheck": "2027-12-31",
+  "checked": "2026-12-17",
+  "context": "Committee for a Responsible Federal Budget, a fiscal-restraint nonprofit, restating CBO's December 2024 option 51 (EV-FIN-100) on a later window; not an independent estimate. Its page now says the options predate the 2025 law and are no longer current. It is the legacy ledger's source for G6 ('$570B, 2026-35 (CBO)', legacy/sources/revenue-channels-and-full-menu.md).",
+  "corroboration": [
+   {
+    "evidence": "EV-FIN-100",
+    "stance": "supports"
+   }
+  ],
+  "supports": [
+   "dossiers/foundations/fair-financing/notes/hs3-g6-joint.md"
+  ],
+  "locator": "Capital Taxation rows and the note under the heading"
+ },
+ {
+  "id": "EV-FIN-102",
+  "statement": "Gale, Hall and Sabelhaus (Brookings, 2025): a tax at death on unrealized capital gains at 23.8% would have raised as much as 59 billion dollars in 2021 with no exempt amount, about 27 billion with an exemption of 1 million dollars, and 19 billion with an exempt amount of 2.22 million.",
+  "claim": "analysis",
+  "figures": [
+   "59",
+   "27",
+   "19",
+   "23.8",
+   "2.22"
+  ],
+  "source": "SRC-6605",
+  "anchor": [
+   "We model the revenue and distributional effects of a tax at death on unrealized capital gains at a flat rate of 23.8% (the top long-term capital gains rate).",
+   "An unrealized gains tax with an exempt amount of $2.22 million would have also raised $19 billion in revenue.",
+   "With an exemption of $1 million, taxing unrealized gains at death would have raised about $27 billion in revenues in 2021",
+   "With the elimination of any exempt amount, the tax could raise as much as $59 billion."
+  ],
+  "grade": "C",
+  "fact_date": "2025-01-23",
+  "recheck": "2027-12-31",
+  "checked": "2026-12-17",
+  "context": "Brookings Institution summary of the authors' 2024 report, Survey of Consumer Finances data; static estimates with no behavioral response. The authors favor taxing gains at death. The only public curve of revenue by exemption, so every exemption row of the HS3 and G6 note rests on it. Its no-exemption level is consistent with JCT's score (EV-FIN-100), which keeps about two thirds of a static figure grown to 2026. The same piece states that carryover basis 'was enacted in 1976 but then repealed in 1980 before it ever went into effect' and that 'Canada ... treats death as a realization event'.",
+  "corroboration": [
+   {
+    "evidence": "EV-FIN-100",
+    "stance": "supports"
+   }
+  ],
+  "supports": [
+   "dossiers/foundations/fair-financing/notes/hs3-g6-joint.md"
+  ],
+  "locator": "Methodology and Results, Figure 1 discussion; Background"
  }
 ]

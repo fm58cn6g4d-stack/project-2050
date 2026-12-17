@@ -43,18 +43,18 @@ Role: the follow-up the C43/HS3 check handed to the estimation-bias work (#717, 
 
 ## 3. The sources and their grades
 
-All are analysis (scores and models), not data, except the IRS base. Grades follow `dossiers/TEMPLATE.md`. None of the new ones is in the library or register yet (part 7).
+All are analysis (scores and models), not data, except the IRS base. Grades follow `dossiers/TEMPLATE.md`. The three the memo's figures rest on are registered: CBO's option 51 (SRC-6603, EV-FIN-100), CRFB's restatement (SRC-6604, EV-FIN-101) and Gale, Hall and Sabelhaus (SRC-6605, EV-FIN-102). The Penn Wharton analyses feed only HS3's small lifetime part and the timing note; they are cited, not yet registered (part 7).
 
 | Source | What it gives | Grade and context | Corroboration |
 | --- | --- | --- | --- |
-| CBO, *Options for Reducing the Deficit: 2025 to 2034*, option 51 (December 2024; estimates by JCT staff) | Gains at death on the last return, no exemption named: $536.1B 2025-34, $77.3B in FY2034. Carryover basis: $196.9B | C, analysis. Legislative-branch, nonpartisan; before the 2025 law (which did not change gains rates; its higher estate exemption would raise the score slightly) | Supported by CRFB's restatement and by Gale, Hall and Sabelhaus's static estimate (below); the JCT tax expenditure for step-up (`item7-tax-candidates.csv`, JCT-086) bounds it from above |
-| CRFB, "CBO's Revenue Savings Options" (February 2025) | The same option for 2026-35: $570B (the ledger's source) | C, analysis. Fiscal-restraint nonprofit, restating CBO | Restates CBO; not independent |
+| CBO, *Options for Reducing the Deficit: 2025 to 2034*, option 51 (December 2024; estimates by JCT staff; SRC-6603, EV-FIN-100) | Gains at death on the last return, no exemption named: $536.1B 2025-34, $77.3B in FY2034. Carryover basis: $196.9B | C, analysis. Legislative-branch, nonpartisan; before the 2025 law (which did not change gains rates; its higher estate exemption would raise the score slightly) | Supported by CRFB's restatement and by Gale, Hall and Sabelhaus's static estimate (below); the JCT tax expenditure for step-up (`item7-tax-candidates.csv`, JCT-086) bounds it from above |
+| CRFB, "CBO's Revenue Savings Options" (February 2025; SRC-6604, EV-FIN-101) | The same option for 2026-35: $570B (the ledger's source) | C, analysis. Fiscal-restraint nonprofit, restating CBO | Restates CBO; not independent |
 | Treasury, FY2025 Green Book (SRC-6601 table; SRC-1802 pp. 79-80) | Ordinary rates on gains above $1M **plus** realization at death and gift above $5M a person: $288.6B 2025-34; $33.8B in FY2033 | C, analysis. Biden-era executive branch, checked as usual (`DEC-2026-10-30-01`). It scores its own proposal, stacked on its 39.6% and investment-tax proposals | Penn Wharton's score of the same package is lower: $239B |
 | Penn Wharton Budget Model, *President Biden's FY2025 Budget Proposal* (May 2024) | The same package: $239B 2025-34; $25-29B a year in FY2032-34 | C, analysis. University model, no stake | Qualifies Treasury, below it |
 | Penn Wharton, *Revenue Effects of President Biden's Capital Gains Tax Increase* (April 2021) | Rates to 39.6% above $1M: **−$33B** over 2022-31 with step-up kept; **+$113B** with step-up ended ($16B in FY2031) | C, analysis | The independent finding #717 cited; consistent with CRS and the realization literature (stack note, part 3.2) |
 | Penn Wharton, *The Biden Tax Plan* (January 2020) | Stacked: step-up ended $204B, then ordinary rates above $1M $173B (2021-30); $30B and $18B in 2030 | C, analysis | Gives the lifetime share of a package with both: about 0.4 |
 | Penn Wharton, *Capital Gains Taxation and Deferral* (March 2022) | Realization at death above $1M with a top gains rate of 40.8-43.4%: $400B over 2022-31; $941B over 2032-41 | C, analysis | Shows a broad death base at high rates is large; a broader rate than HS3's |
-| Gale, Hall and Sabelhaus, Brookings (2024 report; January 2025 summary) | Static revenue in 2021 of taxing gains at death at 23.8%: $59B with no exemption, $27B at $1M, $19B at $2.22M | C, analysis. Working paper on Survey of Consumer Finances data; authors favor the reform | Its no-exemption level fits JCT's (JCT keeps about two thirds of a static figure grown to 2026). Its exemption curve is the only public one, so the exemption rows rest on one source |
+| Gale, Hall and Sabelhaus, Brookings (2024 report; January 2025 summary; SRC-6605, EV-FIN-102) | Static revenue in 2021 of taxing gains at death at 23.8%: $59B with no exemption, $27B at $1M, $19B at $2.22M | C, analysis. Working paper on Survey of Consumer Finances data; authors favor the reform | Its no-exemption level fits JCT's (JCT keeps about two thirds of a static figure grown to 2026). Its exemption curve is the only public one, so the exemption rows rest on one source |
 | #717's IRS base and calibration (SRC-6214 to -6216; EV-FIN-096 to -099) | Lifetime gains above $1M and the stacked-rate ratios | A, data (IRS); the calibration is D, a project estimate | Built and reviewed in #717; not redone |
 
 ## 4. The re-estimate (FY2040, $B, net of GX)
@@ -94,12 +94,14 @@ Every row crosses the gate's 0.05-point line in both test years, so any re-estim
 
 ## 6. Memo for Espen: what G6 taxes, and what the plan does about the gap
 
+This part is the decision memo. When the question goes to Espen, it should go by link to this part, not paraphrased.
+
 **The fork.** G6, the tax on gains at death, was priced as if almost every estate pays it, but its exemption was never decided. That is a choice about who pays, so it is Espen's. The answer sets how much of the pair's $123B in FY2040 is real.
 
 **Option 1. Keep G6 as it was priced, and let the plan's rates reach gains taxed at death (recommended).**
 - What it means: no exemption beyond today's exclusions (the $250,000/$500,000 home exclusion and gifts to charity), with tax on family farms and closely held businesses deferred while the family keeps them, not forgiven. Gains on the last return are taxed like any other income, so above $1M they meet HS3's rate. JCT's option names no rule for spouses; deferring the tax to the second death, as Treasury's design does, would lower the early years and is not priced here.
 - Cost to the goals: re-estimate −$12.8B in FY2040; FY2040 debt about +0.3 point; FY2056 debt about +0.7 point, to about 99.8% (range 98.0-100.8%). No offset is needed at the central figure; the goal holds with about 0.2 point to spare.
-- Burden: many more estates file, and heirs of ordinary savers with large gains pay something. Basis records are the main cost; a default-basis rule (Gale, Hall and Sabelhaus suggest 10% of value) keeps it simple. Canada has taxed gains at death this way since 1972. The United States enacted a milder cousin, carryover basis, in 1976 and repealed it in 1980 before it took effect.
+- Burden: many more estates file, and heirs of ordinary savers with large gains pay something. Basis records are the main cost; a default-basis rule (Gale, Hall and Sabelhaus suggest 10% of value) keeps it simple. Canada treats death as a realization event; the United States enacted a milder cousin, carryover basis, in 1976 and repealed it in 1980 before it took effect (both EV-FIN-102). **Not yet measured:** how much heirs below the top fifth would pay. A household run comes before this design is booked (part 2, item 9), so Option 1's effect on A2, B3 and F2 is unknown, though likely small.
 - Variant 1b, a $250,000 per person floor to spare small estates the filing: about −$28B, FY2056 about 100.6%, so it needs about $16B more in FY2040 from elsewhere.
 
 **Option 2. Choose a Treasury-style exemption and offset the loss.**
@@ -121,7 +123,7 @@ Every row crosses the gate's 0.05-point line in both test years, so any re-estim
 ## 7. Follow-ups (not done here)
 
 1. **Booking,** after Espen's answer: a re-estimate pair in the debt account (HS3 on life gains, and the rates at death under its own label), with G6 restated to its design, HS3's first years shaped to the scorers' timing, and a household run if the priced design is kept.
-2. **Register the sources** above (library rows and evidence entries) with #717's owed SRC-6600 to -6602, Agersnap and Zidar and CRS R48562.
+2. **Register the remaining sources**: the four Penn Wharton analyses, with #717's owed evidence entries for SRC-6600 to -6602, Agersnap and Zidar and CRS R48562.
 3. **Decide whether SS-2 and the income and health contributions reach deemed gains at death.** It is revenue and a rate question at once (the stack cap, G4 C1).
 4. **The scenario app's G6 card,** if one is built, should name the exemption the price assumes.
 5. **A joint score** of HS3, G6, G11, SS-2, HS2 and the estate tax still settles all of this better than any calibration (#717 part 6, item 3).
