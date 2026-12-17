@@ -23,7 +23,7 @@
    "models/tools/immigration/immigration_labor.py": "7cc17f9848baec8c0792f0db551e4be753d83bbf82477a93a0e5799debff2f2a",
    "models/tools/immigration/immigration_model.py": "90aa37c48a98cb9092823fb34fd680d370d278717b2042e4b6ce222b8df9cd57",
    "models/tools/immigration/immigration_path.py": "dc635672b43d1635b072dbfa8a44b01aa57941a66a7a03b87fdbba30021e4969",
-   "models/tools/immigration/immigration_run.py": "bf858cee900fdf76405ca0fd5e35b6595ab465519e5ebab2090813288e935d22"
+   "models/tools/immigration/immigration_run.py": "11cdc057adc178e59eab99a205984bd8e5a2eaf7afcb7b6c2666d554f8e05e21"
   },
   "commit": null,
   "disclaimer": "Project 2050 analysis of the evidence: not an official score or a benefit determination. It never stands in for a CBO or JCT estimate or for an agency's decision on an individual case.",
@@ -36,7 +36,7 @@
    "models/tools/immigration/plan.csv": "b947f9c77ef082a04d82bfc5dc0422c6773c0cd1f5cb688df890c23a4526e222"
   },
   "model_id": "MOD-immigration",
-  "model_version": "0.3.0",
+  "model_version": "0.3.1",
   "price_basis": "nominal dollars (unit costs grown at price_growth from their price year)",
   "scenarios": [
    "central",
