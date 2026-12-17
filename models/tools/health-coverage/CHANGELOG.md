@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-health-coverage`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.4.0 (2026-12-17)
+
+OUT-03-T1 tracked (ledger WS-138, `DEC-2026-12-11-11`): `uninsured_tracked()` adds `uninsured_tracked` to the results and a section to `results.md`: the uninsured share at the single plan's endpoint and on the staged path in 2032, with the range over the uncertainty corners, labeled 2032 terms; and a case for states that stay out of the opt-in (`DEC-2026-12-04-09`, hook (d)), whose Medicaid and CHIP enrollees stay on Medicaid and are uninsured at a time at today's rate for the eligible (7.9%: CBO's 6.1 million eligible uninsured in 2036 against 70.7 million enrolled, EV-CAR-058, EV-CAR-051), at 10%, 25% and 50% of enrollees. Two rows join `inputs.csv`: `cbo_unins_eligible_mcd` (evidence) and `holdout_mcd_share` (assumption, 0, swept 0-0.5; it enters no scenario).
+- **Results:** a new output only; no scenario's figure moves. Endpoint 1.0% (0.0-3.0%); staged path 2032 3.9% (2.6-5.9%); with states holding 10%, 25% or 50% of enrollees out, 1.2%, 1.4% or 1.9% at the central residual, and 3.2-3.9% at the range's top. A results change, so a minor version.
+
 ## 0.3.0 (2026-11-25)
 
 - **Interface:** `inputs.csv` is on the toolkit's parameter schema (`models/schema/parameters.py`): the column `evidence_id_or_basis` is now `source`, there is a new `year` column (the year each value is for: `2032`, `FY2025-FY2034`, `none` for a ratio), and the year or span that was written into some units (`$ billion, 2024`) moved from `unit` to `year`. No row, value, range or kind changed. The card's evidence table is generated from the file.
