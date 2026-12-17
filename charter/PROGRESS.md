@@ -26,7 +26,8 @@ Updated December 17, 2026, about 15:30 UTC, by the Claude lead `session_01UQzgBv
   3. Pricing the child-poverty levers on file (`DEC-2026-12-17-05`): row 12's lower federal share, full records-based delivery, housing's vouchers in the household model. A check, nothing booked.
   4. Small items: restore "with the supporting levers" to `DEC-2026-12-04-23`'s status note (the word limit allows it); transportation memo 7's wording note (line 155).
   5. The L4 priority pieces for education and transportation: a short list for Espen.
-  6. After each booking, republish Espen's scenario app (https://claude.ai/artifact/WeraJcj2PJZSpvWSz3qgva; read the live version first; it was version 26 at 05:33 UTC December 17).
+  6. **At the next natural stopping point in the stages** (Espen, December 17, about 15:40 UTC; no rush): a climate policy review and a rearrangement of the schedule, starting from an analysis Espen had a separate session run, which Espen wants to discuss. The lead confirms which session it is (likely "Project 2050 climate policy analysis", `session_01UQzgBt2tbuQNVWrXeVfNgW`, December 14: 43 climate elements mapped to six bills, plus four repository inconsistencies). Its write-up sits in that session's temporary folder, so it should be saved somewhere lasting before it is lost.
+  7. After each booking, republish Espen's scenario app (https://claude.ai/artifact/WeraJcj2PJZSpvWSz3qgva; read the live version first; it was version 26 at 05:33 UTC December 17).
 - **Espen** is on Pacific time until about January 9: the bedtime rule applies from 12:30 am PT.
 - **Not in the repository:** nothing.
 
@@ -294,5 +295,7 @@ Moved here from older board notes so they are not lost; each is also acted on in
 0o. Answered: H11's review and the research preview (`DEC-2026-12-12-01` to `-03`: kept internal, Pages off) and stage I's start (`-04`).
 
 0p. Answered: #716's three outcome questions (`DEC-2026-12-17-05` to `-07`).
+
+0q. **Climate policy review and schedule rearrangement** (Espen, December 17): discuss Espen's separate climate analysis at the next natural stopping point in the stages; see the lead picture's owed item 6.
 
 Optional: HUD's *2025 Annual Homelessness Assessment Report*, Part 1 (May 2026), would raise housing's 2025 homelessness figures from grade C to A.
