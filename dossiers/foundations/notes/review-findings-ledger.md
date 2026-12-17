@@ -6,11 +6,11 @@ Role: one list of every finding the project's reviews have raised, with its stat
 
 | Status | Rows |
 | --- | ---: |
-| done | 452 |
-| owed, small | 19 |
+| done | 456 |
+| owed, small | 17 |
 | owed, needs a booking | 20 |
 | owed, needs Espen | 6 |
-| owed, work item | 37 |
+| owed, work item | 35 |
 | deferred on purpose | 20 |
 | rejected | 6 |
 | **Total** | **560** |
@@ -918,7 +918,7 @@ Role: every workstream and recommendation the project adopted or proposed from a
 | WS-041 | Insights, Q4 | Which item 7 candidates to price beside G11 | done | `DEC-2026-12-01-21` ("all of the above"); pricing is tracked in rows C1-C9 | — |
 | WS-042 | Insights, Q5 | TANF once FAM-1 starts: keep, cut or redirect | done | `DEC-2026-12-02-01` (keep and refocus); RST-TANF booked #562; option C `DEC-2026-12-04-51`, `-12-05-02` (#589, #590). Dossier write-in is in flight in #604 | — |
 | WS-043 | Insights, Schema 1 | `outcome_id` column on `policy-accounts.csv` | owed, small | Not done: the header is `policy_id,kind,component,years,account_line,share,basis`; only `groups.csv` has `outcome_id` (#552) | Add the column and its test in an R24.3c follow-up |
-| WS-044 | Insights, Schema 2 | "Existing program stance" row type for every outcome program the plan doesn't replace | owed, work item | Decided: option A (`DEC-2026-12-11-07`). Done in substance for the six Q1 programs (RST rows, #562); the general row type is not built yet; FEMA DRF, Corps, CDC, NIH, NSF, CPB, USF and EOIR have no stance | Add the row type to the account record's schema; bring the eight stances to Espen on one sheet in stage I, each with its cost |
+| WS-044 | Insights, Schema 2 | "Existing program stance" row type for every outcome program the plan doesn't replace | owed, work item | Decided: option A (`DEC-2026-12-11-07`). The row type is built (#716): `models/data/budget/accounts/program-stances.csv` and `models/tools/budget/accounts/stances.py`, which prices each stance from the ledger; the six Q1 programs carry their decided stances (five restores, the child care entitlement folded into FAM-2); FEMA DRF, Corps, CDC, NIH, NSF, CPB, USF and EOIR are rows marked unstated | Bring the eight stances to Espen on one sheet in stage I, each with its cost (`stances.py --options`). On budget authority, restoring CDC and EOIR to FY2024 costs nothing (their authority stays above FY2024 in real terms while outlays fall) |
 | WS-045 | Insights, Schema 3 | Program groups for the footprints and named programs | done | R24.3b, #552 (`groups.csv`, `PRG-FOOTPRINT-*`) | — |
 | WS-046 | Insights, Schema 4 | Tax expenditure layer beside receipts, never in totals | owed, work item | R24.6 in `budget-model-unification.md` part 5; board route step 2 lists it as still to do, with no worker named | Scope R24.6 after R24.3a/R24.4b; it also prices C6-C9 |
 | WS-047 | Insights, Schema 5a | OMB-to-CBO account crosswalk | done | R24.3b, #552 (`crosswalk.csv`, `crosswalk-unmatched.csv`) | — |
@@ -1026,12 +1026,12 @@ Role: every workstream and recommendation the project adopted or proposed from a
 
 | ID | Source | Workstream | Status | Where handled | Next step |
 | --- | --- | --- | --- | --- | --- |
-| WS-137 | Targets 1 (OUT-01-T1) | Child SPM poverty ≤8% in 2035 (milestone 10% by 2031) | owed, work item | Adopted. Not measured: no model projects 2035 (household and child-poverty models on 2029 only) | Run MOD-household on the booked plan in a 2035 year |
-| WS-138 | Targets 2 (OUT-03-T1) | Uninsured ≤2% in 2036 (milestone 5% by 2032) | owed, small | Adopted. Proxy only: `health-coverage/results.md` 3.6M (~1.0%) at endpoint, 2032 terms; not tracked | Record the endpoint share as a tracked figure, labeled 2032 terms |
-| WS-139 | Targets 3 (OUT-04-T1) | 40% of very low-income renters assisted in 2040 (35% in 2036) | owed, work item | Adopted. 42% is hand arithmetic on housing `results.json`; no eligible-pool projection | Add pool and share outputs to MOD-housing |
+| WS-137 | Targets 1 (OUT-01-T1) | Child SPM poverty ≤8% in 2035 (milestone 10% by 2031) | done | #716: `models/tools/household/poverty-2035.md`, MOD-household on 2035's households: 8.8% of children with every piece the model applies (9.8% if the child benefit reaches only today's filers), against 14.2% under current law; misses 8% by 0.8 point before housing's vouchers and the other pieces it lists | A review trigger, not a gate (`DEC-2026-12-04-07`): for the board. The 2031 milestone is not run |
+| WS-138 | Targets 2 (OUT-03-T1) | Uninsured ≤2% in 2036 (milestone 5% by 2032) | done | #716: MOD-health-coverage 0.4.0 tracks it (`results.md`, "The uninsured share, tracked"; 2032 terms): endpoint 1.0% (0.0-3.0%), staged path 3.9% in 2032; with states holding 10-50% of Medicaid enrollees out of the opt-in, 1.2-1.9% (3.2-3.9% at the range's top) |  |
+| WS-139 | Targets 3 (OUT-04-T1) | 40% of very low-income renters assisted in 2040 (35% in 2036) | done | #716: MOD-housing 0.2.0 `pool_share`: with the pool flat (its 2021-23 pace), 36.2% in 2036 and 41.8% in 2040 (34.9% and 40.2% at 75% lease-up); with the pool growing with households, 32.9% and 36.9%. Stage 2 capped at 810,000 in this output | `reach` still prints stage 2 uncapped (the model's owner) |
 | WS-140 | Targets 4 (OUT-05-T1) | Emissions goals with the plan's path (29/43/67%) as review floor | done | Adopted. Measured: `models/tools/energy/results.md`, rebuilt by `run-all.sh` |  |
 | WS-141 | Targets 5 (OUT-11-T1) | B3 ≤10% (3% line, FY2030-39) | done | Adopted. Tracked: `goals.csv` b3 9.6; gate watches it |  |
-| WS-142 | Targets 6 (OUT-03-T2) | Care jobs: 80% of 2.8M filled by 2040, all by 2045 | owed, small | Adopted. MOD-delivery gives need and shortfall by year (`findings.md` part 2) but no "share filled" figure | Derive the 2040/2045 filled share from `delivery/results.json` |
+| WS-142 | Targets 6 (OUT-03-T2) | Care jobs: 80% of 2.8M filled by 2040, all by 2045 | done | #716: MOD-delivery 0.17.0 `outcome_care_jobs`: central 66% in 2036, 90% in 2038, all in 2040 (met); stress, against an 8.8M need, 23% in 2040 and 39% in 2045. The 2040 and 2045 readings are the same on today's dates |  |
 | WS-143 | Targets 6 milestone | Child-care workers ≥2.1M by 2033 | owed, needs Espen | Proposed, not carried into `outcomes.md`; DEC-12-04-15 moved the child-care date to 2037-38 | Fork: drop the milestone, or restate it for 2037-38 |
 | WS-144 | "How used" 1 | Bookings and R07-R17 options report their effect on the six | owed, small | #605 reports B3, D3, A2, F2 only; `goal_cost.py` has no outcome lines | Add the six (or "no model yet") to #605 stage 2 |
 | WS-145 | "How used" 3 | Missing models named as a board step | owed, work item | Not on the board's owed list | Add child poverty 2035 and renter share to the WS list |
