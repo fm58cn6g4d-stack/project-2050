@@ -494,6 +494,557 @@
   ]
  },
  {
+  "id": "EV-MOV-019",
+  "statement": "No federal gas-tax suspension has ever been enacted; in May 2026 taxes were 12% of the average retail price of regular gasoline, and the federal gas tax had lost about 74% of its purchasing power between FY1993 and FY2025.",
+  "claim": "data",
+  "figures": [
+   "12%",
+   "74%"
+  ],
+  "source": "SRC-3549",
+  "anchor": [
+   "While some Members of Congress have previously proposed suspending the federal gas tax, no such law has ever been enacted.",
+   "Federal, state, and local taxes comprised 12% of the total average price.",
+   "The gas tax lost approximately 74% of its purchasing power to inflation between FY1993 and FY2025."
+  ],
+  "locator": "Summary and \"Gasoline Prices and Taxes\"",
+  "grade": "C",
+  "fact_date": "2026-10",
+  "checked": "2026-12-17",
+  "recheck": "2027-04-15",
+  "context": "Congressional Research Service, nonpartisan; facts restated from EIA and Treasury data.",
+  "supports": [
+   "dossiers/agenda/transportation/memos/7-fuel-tax-revisit.md"
+  ]
+ },
+ {
+  "id": "EV-MOV-020",
+  "statement": "By late September 2026 about one-third of states had enacted some form of fuel tax relief; Ohio suspended its 38.5-cent gasoline tax for the rest of the year, tapping $725 million of its general fund for roads, and Georgia suspended its fuel taxes in March.",
+  "claim": "data",
+  "figures": [
+   "38.5",
+   "$725 million"
+  ],
+  "source": "SRC-3550",
+  "anchor": [
+   "Including Ohio, about one-third of U.S. states have implemented some form of fuel tax relief, with many taking action within the past week, according to an Associated Press review.",
+   "suspend the 38.5-cent-per-gallon gasoline tax and 47-cent-per-gallon diesel tax through the remainder of this year. The plan taps $725 million from the state's general fund",
+   "In March, Georgia became the first state to suspend its fuel taxes"
+  ],
+  "locator": "Article text",
+  "grade": "C",
+  "fact_date": "2026-09",
+  "checked": "2026-12-17",
+  "recheck": "2027-06-30",
+  "context": "Associated Press, a nonpartisan wire service; its own review of state actions.",
+  "supports": [
+   "dossiers/agenda/transportation/memos/7-fuel-tax-revisit.md"
+  ]
+ },
+ {
+  "id": "EV-MOV-021",
+  "statement": "In May 2026 the president proposed a moratorium on the 18.4-cent federal gasoline tax; the war with Iran began on Feb. 28, and AAA's national average reached $4.51 a gallon, up from $3.16 a year earlier. Several Democrats introduced their own suspension bills while House Democratic leaders opposed one.",
+  "claim": "data",
+  "figures": [
+   "18.4",
+   "$4.51",
+   "$3.16"
+  ],
+  "source": "SRC-3551",
+  "anchor": [
+   "The president this week proposed a moratorium on the federal tax, currently 18.4 cents per gallon",
+   "the U.S.-Israel war with Iran, which was launched on Feb. 28. On Wednesday, the nationwide average hit $4.51 per gallon, according to AAA, up from $4.13 a month ago and $3.16 a year ago.",
+   "Not all Democrats oppose the idea of pausing the gas tax. In fact, several have introduced legislation of their own to do just that."
+  ],
+  "locator": "Article text",
+  "grade": "C",
+  "fact_date": "2026-05",
+  "checked": "2026-12-17",
+  "recheck": "2027-06-30",
+  "context": "The Hill, congressional news; reports positions and AAA prices.",
+  "supports": [
+   "dossiers/agenda/transportation/memos/7-fuel-tax-revisit.md"
+  ]
+ },
+ {
+  "id": "EV-MOV-022",
+  "statement": "In the ABC News Voter Poll, 59% of House voters in the 2026 midterms were very concerned with gasoline or diesel prices; on Election Day gasoline averaged $4.14 a gallon, 38% above its level when the Iran war began (AAA).",
+  "claim": "data",
+  "figures": [
+   "59%",
+   "$4.14",
+   "38%"
+  ],
+  "source": "SRC-3552",
+  "anchor": [
+   "About 6 in 10 House voters said they were very concerned with gasoline or diesel prices, according to the ABC News Voter Poll (59%).",
+   "On Election Day, the national average price of a gallon of gas stood at $4.14 a gallon, which marked a rise of 1.16, or 38%, since the outbreak of the Iran war, AAA data showed."
+  ],
+  "locator": "Article text",
+  "grade": "C",
+  "fact_date": "2026-11",
+  "checked": "2026-12-17",
+  "recheck": "2028-11-15",
+  "context": "ABC News reporting the network consortium's Voter Poll (SSRS) and AAA prices.",
+  "supports": [
+   "dossiers/agenda/transportation/memos/7-fuel-tax-revisit.md"
+  ]
+ },
+ {
+  "id": "EV-MOV-023",
+  "statement": "In the AP Voter Poll, voters blamed the president for his tariffs, the war in Iran and unmet promises on prices; about two-thirds said his policies had made the economy worse, and about 8 in 10 of them backed the Democratic candidate.",
+  "claim": "data",
+  "figures": [],
+  "source": "SRC-3553",
+  "anchor": [
+   "Voters nationwide pinned the blame on Trump for his tariffs, his war in Iran and his unfulfilled campaign promise two years ago to bring down prices.",
+   "about two-thirds of voters nationwide said they had made the economy worse. And out of this group, about 8 in 10 said they backed the Democratic candidate."
+  ],
+  "locator": "Article text",
+  "grade": "C",
+  "fact_date": "2026-11",
+  "checked": "2026-12-17",
+  "recheck": "2028-11-15",
+  "context": "Associated Press; AP Voter Poll by SSRS. The same piece calls Democrats' edge on the economy relatively slim.",
+  "supports": [
+   "dossiers/agenda/transportation/memos/7-fuel-tax-revisit.md"
+  ]
+ },
+ {
+  "id": "EV-MOV-024",
+  "statement": "EIA's weekly U.S. average retail price of regular gasoline was $3.393 a gallon in mid-December 2026, $0.498 above a year earlier.",
+  "claim": "data",
+  "figures": [
+   "3.393",
+   "0.498"
+  ],
+  "source": "SRC-3554",
+  "anchor": [
+   "U.S. | 3.505 | 3.464 | 3.393 | 0.377 | 0.498 | -0.071"
+  ],
+  "locator": "Regular gasoline table, U.S. row (columns 11/30/26, 12/07/26, 12/14/26, then change from two years ago, a year ago and a week ago)",
+  "grade": "A",
+  "fact_date": "2026-12",
+  "checked": "2026-12-17",
+  "recheck": "2027-01-05",
+  "supports": [
+   "dossiers/agenda/transportation/memos/7-fuel-tax-revisit.md"
+  ]
+ },
+ {
+  "id": "EV-MOV-025",
+  "statement": "EIA forecasts the U.S. average retail gasoline price at $3.52 a gallon in 2027, after $3.84 in 2026 and $3.10 in 2025, and above the 2021-2025 average until late 2027.",
+  "claim": "analysis",
+  "figures": [
+   "$3.52",
+   "3.84",
+   "3.10"
+  ],
+  "source": "SRC-3555",
+  "anchor": [
+   "The U.S. average retail gasoline price in our forecast declines through February 2027 and averages $3.52 per gallon in 2027. However, we forecast it to remain above the 2021–2025 average until late 2027.",
+   "Gasoline retail price | 3.10 | 3.84 | 3.52"
+  ],
+  "locator": "Overview text and the overview table, gasoline row (2025, 2026, 2027)",
+  "grade": "C",
+  "fact_date": "2026-12",
+  "checked": "2026-12-17",
+  "recheck": "2027-01-13",
+  "context": "EIA, Department of Energy, second Trump administration: an official forecast, graded as analysis. Its July 2026 edition, during the June truce, had 2027 at $3.09; the forecast rose after the truce collapsed.",
+  "corroboration": [
+   {
+    "evidence": "EV-MOV-024",
+    "stance": "qualifies"
+   }
+  ],
+  "note": "EV-MOV-024 is the same publisher's measured prices; no independent forecast was found, so the memo presents this as EIA's view.",
+  "supports": [
+   "dossiers/agenda/transportation/memos/7-fuel-tax-revisit.md"
+  ]
+ },
+ {
+  "id": "EV-MOV-026",
+  "statement": "Brent crude futures began the third quarter of 2026 at $72 a barrel, passed $100 after strikes resumed on July 7, and peaked at $109 on September 15, with spot prices as high as $132.",
+  "claim": "data",
+  "figures": [
+   "$72",
+   "$100",
+   "$109",
+   "$132"
+  ],
+  "source": "SRC-3556",
+  "anchor": [
+   "The front-month futures price of a barrel of Brent crude oil began the quarter at $72 per barrel (b) on July 1, the lowest since February 26, two days before the start of the war.",
+   "Following the resumption of military strikes on July 7, crude oil prices increased, with the futures price passing $100/b on July 23",
+   "The futures price for Brent crude oil peaked on September 15 at $109/b while spot prices reached as high as $132/b"
+  ],
+  "locator": "Article text",
+  "grade": "A",
+  "fact_date": "2026-10",
+  "checked": "2026-12-17",
+  "recheck": "2027-01-13",
+  "supports": [
+   "dossiers/agenda/transportation/memos/7-fuel-tax-revisit.md"
+  ]
+ },
+ {
+  "id": "EV-MOV-027",
+  "statement": "In 2025 households spent on average $1,169 on gasoline in the lowest income fifth and $3,167 in the highest ($2,262 overall), against average pre-tax incomes of $18,125 and $286,188.",
+  "claim": "data",
+  "figures": [
+   "$1,169",
+   "$3,167",
+   "$2,262",
+   "$18,125",
+   "$286,188"
+  ],
+  "source": "SRC-3557",
+  "anchor": [
+   "Gasoline | Mean | 2,262 | 1,169 | 1,781 | 2,310 | 2,893 | 3,167",
+   "Income before taxes | Mean | $110,847 | $18,125 | $46,080 | $78,584 | $126,349 | $286,188"
+  ],
+  "locator": "Table 1101, rows \"Gasoline\" and \"Income before taxes\", Mean (all, then lowest to highest fifth)",
+  "grade": "A",
+  "fact_date": "2025",
+  "checked": "2026-12-17",
+  "recheck": "2027-09-30",
+  "note": "Gasoline as a share of pre-tax income: about 6.4% in the lowest fifth and 1.1% in the highest (this register's arithmetic).",
+  "supports": [
+   "dossiers/agenda/transportation/memos/7-fuel-tax-revisit.md"
+  ]
+ },
+ {
+  "id": "EV-MOV-028",
+  "statement": "In 2025 rural households spent on average $2,686 on gasoline and urban households $2,158, on average pre-tax incomes of $103,470 and $112,648.",
+  "claim": "data",
+  "figures": [
+   "$2,686",
+   "$2,158",
+   "$103,470",
+   "$112,648"
+  ],
+  "source": "SRC-3558",
+  "anchor": [
+   "Gasoline | Mean | 2,262 | 2,158 | 1,902 | 2,378 | 2,686",
+   "Income before taxes | Mean | $110,847 | $112,648 | $102,946 | $120,972 | $103,470"
+  ],
+  "locator": "Table 1721, rows \"Gasoline\" and \"Income before taxes\", Mean (all, total urban, central city, other urban, rural)",
+  "grade": "A",
+  "fact_date": "2025",
+  "checked": "2026-12-17",
+  "recheck": "2027-09-30",
+  "note": "Rural households spend about 24% more on gasoline on about 8% less income (this register's arithmetic).",
+  "supports": [
+   "dossiers/agenda/transportation/memos/7-fuel-tax-revisit.md"
+  ]
+ },
+ {
+  "id": "EV-MOV-029",
+  "statement": "The Budget Lab at Yale estimates that the federal gas tax costs households about $148 a year on average: about $72 in the bottom income fifth (0.43% of income) and $214 in the top (0.08%), and from about $43 a household in the District of Columbia to $219 in Alabama.",
+  "claim": "analysis",
+  "figures": [
+   "$148",
+   "$72",
+   "$214",
+   "0.43%",
+   "0.08%",
+   "$43",
+   "$219"
+  ],
+  "source": "SRC-3559",
+  "anchor": [
+   "Annualized savings rise from about $72 in the bottom income quintile to about $214 in the top; as a share of income, they fall from about 0.43% to 0.08%.",
+   "a federal gas tax holiday would save the average household about $148 over a full year",
+   "At 80% pass-through, average relief ranges from about $43 per household in the District of Columbia to about $219 in Alabama."
+  ],
+  "locator": "Key takeaways and \"Results by state\"",
+  "grade": "C",
+  "fact_date": "2026-06",
+  "checked": "2026-12-17",
+  "recheck": "2027-06-30",
+  "context": "The Budget Lab at Yale, a nonpartisan university policy center, June 2026; a holiday's savings equal the tax's cost, at 80% pass-through.",
+  "corroboration": [
+   {
+    "evidence": "EV-MOV-027",
+    "stance": "supports"
+   }
+  ],
+  "note": "BLS's spending by fifth (EV-MOV-027) gives a similar slope: gasoline spending is about 2.7 times higher in the top fifth than the bottom, against about 3 times in this estimate.",
+  "supports": [
+   "dossiers/agenda/transportation/memos/7-fuel-tax-revisit.md"
+  ]
+ },
+ {
+  "id": "EV-MOV-030",
+  "statement": "A gas-to-mileage tax swap is modestly progressive, and rural areas and tracts in the center of the country generally gain while urban and coastal areas pay more (MIT CEEPR working paper).",
+  "claim": "analysis",
+  "figures": [],
+  "source": "SRC-3560",
+  "anchor": [
+   "We find, as have previous researchers, that this tax swap is modestly progressive.",
+   "We find that rural areas and census tracts in the center of the country generally benefit from this tax swap, while urban and bicoastal areas generally experience higher taxation."
+  ],
+  "locator": "Abstract",
+  "grade": "C",
+  "fact_date": "2025-05",
+  "checked": "2026-12-17",
+  "recheck": "2027-05-31",
+  "context": "MIT Center for Energy and Environmental Policy Research working paper (Knittel, Metcalf, Saraf), May 2025, not peer-reviewed. A 2026 University of California paper finds rural households bear higher burdens under a per-mile fee, so the rural finding is contested.",
+  "corroboration": [],
+  "note": "No independent corroborating entry yet; the memo presents it as one study's view.",
+  "supports": [
+   "dossiers/agenda/transportation/memos/7-fuel-tax-revisit.md"
+  ]
+ },
+ {
+  "id": "EV-MOV-031",
+  "statement": "The Surface Transportation Extension Act of 2026 (division C of the September 2026 continuing appropriations law) extended the highway programs to December 11, 2026 and the trust fund's spending authority to December 12, 2026; it does not change fuel-tax rates or their scheduled step-down.",
+  "claim": "data",
+  "figures": [],
+  "source": "SRC-3561",
+  "anchor": [
+   "The term ``extension end date'' means December 11, 2026.",
+   "by striking ``October 1, 2026'' in subsections (b)(6)(B), (c)(1), and (e)(3) and inserting ``December 12, 2026''"
+  ],
+  "locator": "Division C, secs. 2 and the amendment to 26 U.S.C. 9503",
+  "grade": "A",
+  "fact_date": "2026-09",
+  "checked": "2026-12-17",
+  "recheck": "2027-03-19",
+  "note": "The division does not amend 26 U.S.C. 4081, so the step-down to 4.3 cents after September 30, 2028 (EV-MOV-016) stands.",
+  "supports": [
+   "dossiers/agenda/transportation/memos/7-fuel-tax-revisit.md"
+  ]
+ },
+ {
+  "id": "EV-MOV-032",
+  "statement": "A continuing resolution passed by the House 344 to 74 on December 9 and the Senate 82 to 14 on December 11, 2026 continues Highway Trust Fund contract authority through March 19, 2027.",
+  "claim": "data",
+  "figures": [
+   "344",
+   "74",
+   "82",
+   "14"
+  ],
+  "source": "SRC-3562",
+  "anchor": [
+   "The Senate voted 82 to14 late on December 11 to pass a short-term continuing resolution or CR approved by the House of Representative on December 9 by a vote of 344 to 74 that would fund most of the federal government through March 19, 2027.",
+   "the bill would continue Highway Trust Fund contract authority and associated obligation limitation through March 19."
+  ],
+  "locator": "Article text",
+  "grade": "C",
+  "fact_date": "2026-12",
+  "checked": "2026-12-17",
+  "recheck": "2027-03-19",
+  "context": "AASHTO, the state transportation departments' association, with a stake in more funding; reporting votes.",
+  "supports": [
+   "dossiers/agenda/transportation/memos/7-fuel-tax-revisit.md"
+  ]
+ },
+ {
+  "id": "EV-MOV-033",
+  "statement": "CBO and JCT estimate that raising the federal gasoline tax by 15 cents and diesel by 20 cents, indexed to chained CPI from January 2027, would cut deficits by $283.7 billion over ten years, and 30 and 40 cents by $534.4 billion, net of the income and payroll tax offset and with lower fuel use reflected.",
+  "claim": "analysis",
+  "figures": [
+   "15 cents",
+   "20 cents",
+   "$283.7",
+   "30",
+   "40",
+   "$534.4"
+  ],
+  "source": "SRC-3563",
+  "anchor": [
+   "Increase the tax rate on gasoline by 15 cents per gallon and on diesel fuel by 20 cents per gallon | -16.9 | -24.6 | -25.8 | -27.1 | -28.3 | -29.6 | -30.9 | -32.2 | -33.5 | -34.8 | -122.7 | -283.7 |",
+   "Increase the tax rate on gasoline by 30 cents per gallon and on diesel fuel by 40 cents per gallon",
+   "-237.9 | -534.4 |",
+   "This option would take effect in January 2027."
+  ],
+  "locator": "Option table and text",
+  "grade": "C",
+  "fact_date": "2026-12",
+  "checked": "2026-12-17",
+  "recheck": "2028-12-31",
+  "context": "Congressional Budget Office with the Joint Committee on Taxation's staff, nonpartisan, December 2026; against CBO's February 2026 baseline, which assumes the 2028 expirations are extended.",
+  "corroboration": [
+   {
+    "evidence": "EV-MOV-200",
+    "stance": "qualifies"
+   }
+  ],
+  "note": "The plan's own model (EV-MOV-200) has no demand response; CBO's option, an independent estimate, reflects lower fuel use, so it bounds the plan's receipts from below.",
+  "supports": [
+   "dossiers/agenda/transportation/memos/7-fuel-tax-revisit.md"
+  ]
+ },
+ {
+  "id": "EV-MOV-034",
+  "statement": "A $250 federal fee on electric vehicles and $100 on hybrids was dropped from the One Big Beautiful Bill Act over implementation concerns, and Senate Finance's top Democrat called the House bill's EV fees 'off the table'.",
+  "claim": "data",
+  "figures": [
+   "$250",
+   "$100"
+  ],
+  "source": "SRC-3564",
+  "anchor": [
+   "Republicans included a $250 fee for EVs and a $100 fee for hybrids in an early version of what became the One Big Beautiful Bill Act. The provision was later removed due to concerns about implementation.",
+   "\"As far as I'm concerned,\" Wyden said, \"this is off the table.\""
+  ],
+  "locator": "Article text",
+  "grade": "C",
+  "fact_date": "2026-05",
+  "checked": "2026-12-17",
+  "recheck": "2027-06-30",
+  "context": "E&E News (POLITICO), energy trade press.",
+  "supports": [
+   "dossiers/agenda/transportation/memos/7-fuel-tax-revisit.md"
+  ]
+ },
+ {
+  "id": "EV-MOV-035",
+  "statement": "CRS reports that the highway account would approach zero in FY2028; the House committee's surface bill, as ordered reported, would set annual registration fees of $130 for EVs (rising to $150) and $35 for plug-in hybrids (rising to $50).",
+  "claim": "data",
+  "figures": [
+   "$130",
+   "$150",
+   "$35",
+   "$50",
+   "2028"
+  ],
+  "source": "SRC-3565",
+  "anchor": [
+   "If current revenue and expenditure trends were to continue, the highway account balance would approach zero in FY2028.",
+   "$130 for EVs, which would increase to $150 by FY2032; $35 for PHEVs, which would increase to $50 by FY2031; and no fee for other vehicles."
+  ],
+  "locator": "Summary and \"Revenue provisions\"",
+  "grade": "C",
+  "fact_date": "2026-09",
+  "checked": "2026-12-17",
+  "recheck": "2027-03-19",
+  "context": "Congressional Research Service, nonpartisan; restates CBO's projection and the committee bill.",
+  "supports": [
+   "dossiers/agenda/transportation/memos/7-fuel-tax-revisit.md"
+  ]
+ },
+ {
+  "id": "EV-MOV-036",
+  "statement": "CRS found that the administrative and enforcement costs of collecting per-mile user fees would likely be 5% to 13% of collections, against less than one cent per dollar for the federal fuel tax.",
+  "claim": "analysis",
+  "figures": [
+   "5%",
+   "13%"
+  ],
+  "source": "SRC-3566",
+  "anchor": [
+   "experience in the United States and other countries suggests that the administrative and enforcement costs of collecting user fees would be in the range of 5% to 13% of collections.",
+   "less than one cent per dollar of revenue"
+  ],
+  "locator": "Section on mileage-based user fees",
+  "grade": "C",
+  "fact_date": "2016",
+  "checked": "2026-12-17",
+  "recheck": "2027-12-31",
+  "context": "Congressional Research Service, nonpartisan, 2016; dated, but consistent with the state programs' later experience.",
+  "corroboration": [
+   {
+    "evidence": "EV-MOV-120",
+    "stance": "supports"
+   }
+  ],
+  "note": "Utah DOT's own projection (EV-MOV-120, 14.2% of revenue) is at the top of this range.",
+  "supports": [
+   "dossiers/agenda/transportation/memos/7-fuel-tax-revisit.md"
+  ]
+ },
+ {
+  "id": "EV-MOV-037",
+  "statement": "In an April 2026 Quinnipiac poll, 65 percent of voters blamed the president a lot or some for the rise in gasoline prices.",
+  "claim": "data",
+  "figures": [
+   "65",
+   "51",
+   "14"
+  ],
+  "source": "SRC-3567",
+  "anchor": [
+   "65 percent of voters blame President Donald Trump either a lot (51 percent) or some (14 percent) for the recent rise in gasoline prices"
+  ],
+  "locator": "Release text",
+  "grade": "C",
+  "fact_date": "2026-04",
+  "checked": "2026-12-17",
+  "recheck": "2027-06-30",
+  "context": "Quinnipiac University poll of registered voters.",
+  "supports": [
+   "dossiers/agenda/transportation/memos/7-fuel-tax-revisit.md"
+  ]
+ },
+ {
+  "id": "EV-MOV-038",
+  "statement": "In a May 2026 RMG Research poll, 68% of voters favored suspending the federal gas tax, and 58% still did after being told the taxes raise about $36 billion a year.",
+  "claim": "data",
+  "figures": [
+   "68%",
+   "58%",
+   "$36 billion"
+  ],
+  "source": "SRC-3568",
+  "anchor": [
+   "Sixty-eight percent (68%) of voters favor a proposal to suspend the federal gas tax in order to reduce gas prices.",
+   "58% still favor the suspension of the gas tax even after learning that federal taxes on gasoline and diesel raise around $36 billion each year."
+  ],
+  "locator": "Release text",
+  "grade": "C",
+  "fact_date": "2026-05",
+  "checked": "2026-12-17",
+  "recheck": "2027-06-30",
+  "context": "RMG Research (Scott Rasmussen), a right-leaning online pollster; one poll, fielded at the May price peak.",
+  "supports": [
+   "dossiers/agenda/transportation/memos/7-fuel-tax-revisit.md"
+  ]
+ },
+ {
+  "id": "EV-MOV-039",
+  "statement": "In April 2026, 69% of Americans were concerned about higher gas and fuel prices as a result of the military action against Iran, 45% extremely concerned.",
+  "claim": "data",
+  "figures": [
+   "69%",
+   "45%"
+  ],
+  "source": "SRC-3569",
+  "anchor": [
+   "About seven-in-ten Americans (69%) are concerned about higher gas and fuel prices as a result of the U.S. military action against Iran, including 45% who are extremely concerned."
+  ],
+  "locator": "Summary",
+  "grade": "C",
+  "fact_date": "2026-04",
+  "checked": "2026-12-17",
+  "recheck": "2027-06-30",
+  "context": "Pew Research Center, nonpartisan; probability-based panel.",
+  "supports": [
+   "dossiers/agenda/transportation/memos/7-fuel-tax-revisit.md"
+  ]
+ },
+ {
+  "id": "EV-MOV-040",
+  "statement": "The Associated Press declared that Democrats won control of both the House and the Senate in the 2026 midterm elections.",
+  "claim": "data",
+  "figures": [],
+  "source": "SRC-3570",
+  "anchor": [
+   "The Associated Press declared that Democrats had won control of Congress in the 2026 midterms, calling the Senate on election night and the House early Wednesday morning."
+  ],
+  "locator": "Article text",
+  "grade": "C",
+  "fact_date": "2026-11",
+  "checked": "2026-12-17",
+  "recheck": "2027-01-03",
+  "context": "Associated Press race calls.",
+  "supports": [
+   "dossiers/agenda/transportation/memos/7-fuel-tax-revisit.md"
+  ]
+ },
+ {
   "id": "EV-MOV-200",
   "statement": "As chosen, the Moving America Act of 2031 authorizes $936.57B over FY2032-36; dedicated receipts cover $545.84B and the general fund pays $390.73B, or 0.180% of GDP a year, falling to 0.026% by FY2042-46. User fees then cover 95% of highway renewal and all of transit's and rail's.",
   "claim": "analysis",
