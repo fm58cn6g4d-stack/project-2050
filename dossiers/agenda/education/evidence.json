@@ -5510,5 +5510,125 @@
     "stance": "qualifies"
    }
   ]
+ },
+ {
+  "id": "EV-EDU-314",
+  "statement": "CBO's February 2026 Pell baseline projects the program cost of the $6,335 discretionary maximum at $36,055 million in fiscal 2030 and $37,376 million in 2036, and the net shortfall for each fiscal year, with 2026 budget authority inflated, at $10,321 million in 2030 and $8,586 million in 2036 (cumulative $104,138 million by 2036); with 2026 budget authority held flat, $12,344 million in 2030 and $13,665 million in 2036 (cumulative $131,984 million).",
+  "claim": "analysis",
+  "figures": [
+   "$6,335",
+   "36,055",
+   "37,376",
+   "-10,321",
+   "-8,586",
+   "-104,138",
+   "-12,344",
+   "-13,665",
+   "-131,984"
+  ],
+  "source": "SRC-6590",
+  "anchor": [
+   "| 2030 | 2031 | 2032 | 2033 | 2034 | 2035 | 2036 |",
+   "Estimated Program Cost for $6,335 Maximum Award | 35,209 | 35,513 | 35,783 | 36,055",
+   "| 36,981 | 37,178 | 37,376",
+   "Cumulative Shortfall With 2026 Budget Authority Inflated",
+   "Net Shortfall for the Fiscal Year | -10,959 | -10,746 | -10,521 | -10,321",
+   "| -8,927 | -8,586",
+   "| -95,552 | -104,138",
+   "| -12,072 | -12,344",
+   "| -13,467 | -13,665",
+   "| -118,319 | -131,984"
+  ],
+  "locator": "Table 4, Federal Pell Grant Program: Projected Cumulative Shortfall; Table 3 for recipients",
+  "grade": "B",
+  "fact_date": "2026-02",
+  "checked": "2026-12-15",
+  "recheck": "2027-03-31",
+  "context": "CBO, nonpartisan, baseline projections for selected programs (February 2026); a projection under current law and CBO's scoring rule for Pell (sec. 406 of the 2006 budget resolution), not a proposal. The inflated-authority line follows CBO's baseline convention for discretionary appropriations.",
+  "note": "The source CRFB read for its $104-132 billion (EV-EDU-128), year by year. The education booking books EDU-5.02 as the inflated line's net shortfall FY2030-36 and carries the table's own growth rates (program cost about +0.6% a year, funding about +2.0%) on to FY2050 (6-cost.md part 8; education_booking.py).",
+  "corroboration": [
+   {
+    "evidence": "EV-EDU-128",
+    "stance": "supports"
+   },
+   {
+    "evidence": "EV-EDU-129",
+    "stance": "supports"
+   }
+  ],
+  "supports": [
+   "dossiers/agenda/education/6-cost.md",
+   "dossiers/agenda/education/4-specification.md"
+  ]
+ },
+ {
+  "id": "EV-EDU-315",
+  "statement": "Urban Institute analysts, using 2015-16 national data, found that 52 percent of full-time community college students already had effectively free tuition through financial aid, and that the others paid on average $4,866 in tuition, received $1,275 in grant aid and paid $3,590 net; across all students a first-dollar program would cut tuition by $1,735 of a $4,143 total cut in out-of-pocket costs.",
+  "claim": "analysis",
+  "figures": [
+   "52 percent",
+   "$4,866",
+   "$1,275",
+   "$3,590",
+   "$1,735",
+   "$4,143"
+  ],
+  "source": "SRC-6591",
+  "anchor": [
+   "in the 2015–16 academic year",
+   "(and 52 percent attending full time) received what is effectively free tuition",
+   "pay, on average, $4,866 in annual tuition, but they also receive some grant aid ($1,275), making the tuition they must pay out of pocket (or with loans) $3,590",
+   "drop by $4,143 for a full year of enrollment",
+   "Only $1,735 of that amount would be from reduced tuition"
+  ],
+  "locator": "Body text, full-time students, 2015-16",
+  "grade": "C",
+  "fact_date": "2021-09",
+  "checked": "2026-12-16",
+  "recheck": "2027-12-31",
+  "context": "Urban Institute (Delisle and Cohn), nonprofit research; an analysis of NPSAS 2015-16 data written while the 2021 first-dollar federal proposal was before Congress. Dated: Pell's maximum and tuition have changed since, and EDU-5.01's $9,500 Pell would cover more tuition, so the share left after grants is if anything lower now.",
+  "note": "Project arithmetic: average tuition is about 0.52 x $3,468 + 0.48 x $4,866 = $4,140, of which grants leave $1,735 (0.48 x $3,590 = $1,723 on the same figures) unpaid, about 42%: a last-dollar match pays about 42% of what a first-dollar match pays. The education booking uses 42% (6-cost.md part 8; education_booking.py LAST_DOLLAR).",
+  "corroboration": [
+   {
+    "evidence": "EV-EDU-316",
+    "stance": "supports"
+   }
+  ],
+  "supports": [
+   "dossiers/agenda/education/6-cost.md",
+   "dossiers/agenda/education/4-specification.md"
+  ]
+ },
+ {
+  "id": "EV-EDU-316",
+  "statement": "Georgetown's Center on Education and the Workforce estimated that first-dollar free college at public two-year and four-year institutions would cost $58.2 billion in its first year and last-dollar free college $27.8 billion, and that covering tuition for all students at community colleges would cost $14.3 billion.",
+  "claim": "analysis",
+  "figures": [
+   "$58.2 billion",
+   "$27.8 billion",
+   "$14.3 billion"
+  ],
+  "source": "SRC-6592",
+  "anchor": [
+   "This type of program would cost $58.2 billion in the first year of implementation",
+   "Overall, a last-dollar program would cost $27.8 billion in the first year of implementation",
+   "Covering tuition for all students at community colleges would cost $14.3 billion"
+  ],
+  "locator": "First-dollar and last-dollar sections; community college paragraph",
+  "grade": "C",
+  "fact_date": "2021",
+  "checked": "2026-12-16",
+  "recheck": "2027-12-31",
+  "context": "Georgetown University Center on Education and the Workforce, university research center; estimates for all potentially eligible in-state students at public institutions, any age and enrollment intensity, before behavioral response.",
+  "note": "Project arithmetic: $27.8B / $58.2B is about 48%, the share for all public colleges, where tuition is higher and grants cover less of it than at community colleges; the booking uses it as the high end. Its $14.3B for community college tuition is close to the dossier's $14B working figure (EV-EDU-308).",
+  "corroboration": [
+   {
+    "evidence": "EV-EDU-315",
+    "stance": "supports"
+   }
+  ],
+  "supports": [
+   "dossiers/agenda/education/6-cost.md"
+  ]
  }
 ]

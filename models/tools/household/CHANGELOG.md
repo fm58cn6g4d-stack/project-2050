@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-household`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.20.0 (2026-12-15)
+
+The education booking (stage I step I-4; `dossiers/agenda/education/6-cost.md` part 8): the snapshot ledger follows the booked plan (EDU-8 at $1.7B a year; the new rows EDU-5.02, 5.04, 5.06, EDU-6, EDU-10.03 and the revenue row EDU-5.05; LAB-9's award at the $9,500 Pell maximum), and D3's EDUB row (the education fund's benefits beyond the chosen rows, scenario Q-H7) carries the fund's larger outlays (IDEA's share on a GDP-grown base, Title I held harmless, the staff line): $0.1963T, was $0.0494T. No code changed besides the version.
+- **Results:** D3 (Q-G, FY2030-39 average, model keys) Q1 +$14,836 (was +$14,714), Q2 +$12,668 (+$12,536), Q3 +$10,419 (+$10,307), Q4 +$4,310 (+$4,224), Q5 −$71,741 (−$71,797). Every fifth below the top stays ahead. A results change, so a minor version.
+
 ## 0.19.0 (2026-12-11)
 
 The plan's provision parameters as named parameters (scenario app round 3, step 7, part 1; `dossiers/foundations/fair-financing/notes/scenario-app-round3-design.md`, part 3): FAM-1's child benefit amounts ($300 and $360 a month), phase-out lines ($150,000/$112,500 and $400,000/$300,000), rate (5%) and floor ($166.67 a month); INC-1.01's childless credit rate (15.3%), phase-in end and phase-out starts and lowest age; INC-1's upper tier (`INC1_UPPER`); and C20's surtax rate and lines move out of the functions in `rules.py` into a new input, `plan-parameters.csv` (a reform's values, so not in `parameters.csv`, whose `policy` rows are current law). Each of `afa_child_benefit`, `surtax_100k`, `childless_eitc_2021` and `inc1_childless_eitc` takes the numbers as `P`, the plan's when left out, so a scenario can run the rule at other values (the scenario app's `household_runs.py`). A new input and parameter interface that leaves every result unchanged, so a minor version.

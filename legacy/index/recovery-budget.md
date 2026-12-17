@@ -6,55 +6,56 @@
 
 | Case | Debt/GDP 2039 | Debt/GDP 2056 | Deficit/GDP 2056 | Stable debt ratio 2045–56? | Broad-income rate needed, total points |
 | --- | ---: | ---: | ---: | --- | ---: |
-| mixed | 110.9% | 96.6% | 2.47% | True | 0.00 |
-| mixed_before_settlement | 122.2% | 149.6% | 7.14% | False | — |
-| larger_payroll | 112.1% | 101.9% | 2.89% | True | 0.00 |
-| mixed_downside | 115.6% | 111.5% | 3.62% | True | 0.00 |
-| mixed_all_debt_rate_plus1 | 118.1% | 123.8% | 4.67% | False | 1.19 |
-| mixed_no_macro_translation | 110.7% | 95.6% | 2.36% | True | — |
-| mixed_leave_admin_high | 111.0% | 96.9% | 2.46% | True | — |
-| mixed_ssa_medicare_all_hi | 110.9% | 96.6% | 2.47% | True | — |
-| mixed_ssa_medicare_all_smi | 110.9% | 96.6% | 2.47% | True | — |
-| mixed_reserve_corridor | 110.9% | 96.6% | 2.47% | True | — |
-| mixed_corridor_downside | 115.6% | 111.5% | 3.62% | True | — |
-| mixed_legacy_education_floor | 110.9% | 96.8% | 2.48% | True | — |
-| mixed_larger_credit | 126.6% | 154.1% | 7.26% | False | — |
+| mixed | 111.7% | 99.1% | 2.65% | True | 0.00 |
+| mixed_before_settlement | 123.0% | 152.0% | 7.32% | False | — |
+| larger_payroll | 112.9% | 104.3% | 3.07% | True | 0.00 |
+| mixed_downside | 116.6% | 114.8% | 3.87% | False | 0.05 |
+| mixed_all_debt_rate_plus1 | 119.0% | 126.5% | 4.89% | False | 1.48 |
+| mixed_no_macro_translation | 111.5% | 98.0% | 2.54% | True | — |
+| mixed_leave_admin_high | 111.8% | 99.3% | 2.64% | True | — |
+| mixed_ssa_medicare_all_hi | 111.7% | 99.1% | 2.65% | True | — |
+| mixed_ssa_medicare_all_smi | 111.7% | 99.1% | 2.65% | True | — |
+| mixed_reserve_corridor | 111.7% | 99.1% | 2.65% | True | — |
+| mixed_corridor_downside | 116.6% | 114.8% | 3.87% | False | — |
+| mixed_legacy_education_floor | 111.7% | 99.2% | 2.66% | True | — |
+| mixed_larger_credit | 127.4% | 156.5% | 7.44% | False | — |
 
 The last column is the total broad-tier rate required under this static tax-yield proxy, replacing the proposed two-point broad tier, with the high tier unchanged. It is not a tax score.
 
 | Education component | Full fund $T | Current law moved $T | Increment vs current law $T | Old agenda moved $T | Change vs old agenda $T |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | meals | 0.707 | 0.432 | 0.274 | 0.270 | 0.004 |
-| idea | 0.417 | 0.184 | 0.234 | 0.250 | -0.016 |
+| idea | 0.496 | 0.184 | 0.312 | 0.250 | 0.062 |
 | care | 1.149 | 0.000 | 1.149 | 1.149 | 0.000 |
-| title_i | 0.332 | 0.238 | 0.094 | 0.080 | 0.014 |
-| teacher | 0.018 | 0.000 | 0.018 | 0.000 | 0.018 |
-| para_mental | 0.025 | 0.000 | 0.025 | 0.000 | 0.025 |
+| title_i | 0.335 | 0.238 | 0.097 | 0.080 | 0.017 |
+| teacher | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |
+| para_mental | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |
+| staff | 0.109 | 0.000 | 0.109 | 0.000 | 0.109 |
 | pipeline | 0.034 | 0.000 | 0.034 | 0.030 | 0.004 |
-| TOTAL | 2.682 | 0.854 | 1.828 | 1.779 | 0.049 |
+| TOTAL | 2.829 | 0.854 | 1.975 | 1.779 | 0.196 |
 
 | Fixed-grant comparison, FY | Current-law revenue | Current-law primary spending | Total revenue | Total spending | Net interest | Deficit | Debt/GDP |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2029 | 6261 | 7015 | 6462 | 8640 | 1346 | 2178 | 107.6% |
-| 2030 | 6534 | 7364 | 7381 | 9548 | 1456 | 2167 | 109.3% |
-| 2035 | 7898 | 8732 | 12758 | 14574 | 1900 | 1816 | 110.0% |
-| 2039 | 9294 | 10409 | 15832 | 17911 | 2245 | 2079 | 110.9% |
-| 2045 | 11831 | 13205 | 20437 | 22360 | 2749 | 1923 | 106.7% |
-| 2056 | 17910 | 20097 | 30933 | 33299 | 3691 | 2367 | 96.6% |
+| 2030 | 6534 | 7364 | 7379 | 9552 | 1456 | 2173 | 109.4% |
+| 2035 | 7898 | 8732 | 12756 | 14620 | 1906 | 1864 | 110.4% |
+| 2039 | 9294 | 10409 | 15830 | 17972 | 2260 | 2143 | 111.7% |
+| 2045 | 11831 | 13205 | 20435 | 22449 | 2783 | 2014 | 108.0% |
+| 2056 | 17910 | 20097 | 30930 | 33470 | 3783 | 2540 | 99.1% |
 
 Totals above are $B, not $T. The audit CSV exposes every increment and matched gross-up. Internal fund grants do not appear as new external resources.
 
 | Household diagnostic, FY2039 annual net $/household | Q1 | Q2 | Q3 | Q4 | Q5 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| mixed | 10,120 | 6,451 | 1,908 | -4,044 | -73,218 |
-| larger_payroll | 10,048 | 6,235 | 1,523 | -4,286 | -68,334 |
-| mixed_larger_credit | 12,978 | 9,716 | 5,392 | -1,998 | -84,780 |
+| mixed | 10,352 | 6,703 | 2,121 | -3,880 | -73,112 |
+| larger_payroll | 10,280 | 6,487 | 1,736 | -4,122 | -68,228 |
+| mixed_larger_credit | 13,211 | 9,968 | 5,605 | -1,834 | -84,673 |
 
 These are approximate quintile averages including modeled benefits, not a D3 certification or guarantees for individual households. See the assumptions and limits in the assessment.
 
 | Fund, mixed case | Result |
 | --- | --- |
-| Education | Depletion: None; terminal reserve/outlays 19.06; rising: True |
+| Education | Depletion: None; terminal reserve/outlays 13.67; rising: True |
 | Combined OASDI | Depletion: None; conservative model solvency: False; actuarial balance +0.24% payroll |
 | HI | Depletion: 2037; terminal reserve/cost -11.32; rising: False |
 | Leave, high take-up | Loan repaid 2031; peak loan $3.1B; terminal loan $0.0B |

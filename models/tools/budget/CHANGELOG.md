@@ -2,6 +2,13 @@
 
 Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"), newest first. Status: current.
 
+## 0.28.0 (2026-12-15)
+
+The education booking (stage I step I-4; `dossiers/agenda/education/6-cost.md` part 8; `models/bookings/education_booking.py`), with Espen's OK (`DEC-2026-12-16-01`), free community college last-dollar (`-03`) and the checkpoints reset to this path (`-02`).
+- **Code:** the recovery budget's education fund reads a component's booked path by year (`path_bn` in `recovery-budget/assumptions.json`); `engine/ledger-build.py` keeps the new education rows to $0.1B.
+- **Inputs:** the fund's IDEA (the booked share on a GDP-grown base), Title I (held harmless) and staff (EDU-4.01, 4.02) paths, the FY2030-32 grants at zero; EDU-8 filled ($1.7B a year); new rows EDU-5.02, 5.04 (last-dollar), 5.06, EDU-6, EDU-10.03 and the revenue row EDU-5.05; LAB-9's award at the Pell maximum (work's path).
+- **Results:** the booked plan's FY2040 deficit $1,978.1B (3.65% of GDP; was $1,910.2B, 3.53%); debt held by the public 111.3% of GDP in FY2040 (was 110.4%), 103.5% in FY2050 (was 101.7%) and 99.1% in FY2056 (was 96.6%); the 75-year balance +0.24% of taxable payroll, a pass. A results change, so a minor version.
+
 ## 0.27.0 (2026-12-09)
 
 The account ledger as the baseline's base layer (R24.5; option B of `dossiers/foundations/fair-financing/notes/budget-model-unification.md`, `DEC-2026-12-01-22`).

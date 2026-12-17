@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-delivery`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.16.0 (2026-12-16)
+
+The education booking (stage I step I-4, PR #710; `DEC-2026-12-16-01`, `-03`): the model reads the budget model's re-booked education rows. The spending sort adds EDU-5.02, 5.04 and 5.06 (grants to students), EDU-6 (agency staff and systems), EDU-10.03 (services bought) and the revenue row EDU-5.05 (with the broad-based income tax lines). No code or interface change.
+- **Results:** the economy-wide lines read the booked spending, so the push on demand is higher from FY2030 (central case FY2031 1.26% of potential output, was 1.20%; FY2036 2.38%, was 2.25%; FY2040 1.65%, was 1.52%). A results change, so a minor version.
+
 ## 0.15.0 (2026-12-08)
 
 The states' payment at 90% (R07-R17 stage 2, batch 4; `DEC-2026-12-04-09`, `-12`): the model reads the budget model's re-booked rows. The spending sort labels S05 at 90% and adds S22 (the holdout states' long-term care gap, a state payment not collected, sorted as S05). No code or interface change.

@@ -62,7 +62,7 @@ class BudgetTests(unittest.TestCase):
     def test_source_rounding_and_early_policy_tension_not_hidden(self):
         # 441 with the legacy care anchor (143); care is now FAM-2's booked path (care parts B-D booking), so the source
         # rounding check reads the other components (441 - 143)
-        self.assertAlmostEqual(sum(r['full_fund_outlays_bn'] for r in self.d['education_components'] if r['year']==2049 and r['component']!='care'),229.37435,places=4)   # 298 before R07-R17 stage 2 batch 9 (P4 rows 9 and 10 hold the added IDEA, Title I and staffing money)
+        self.assertAlmostEqual(sum(r['full_fund_outlays_bn'] for r in self.d['education_components'] if r['year']==2049 and r['component']!='care'),270.3999,places=4)   # 229.37435 before the education booking (stage I step I-4: IDEA's share on a GDP-grown base, Title I held harmless, the staff line); 298 before R07-R17 stage 2 batch 9 (P4 rows 9 and 10 hold the added IDEA, Title I and staffing money)
         early=next(r for r in self.d['education_components'] if r['year']==2032 and r['component']=='idea')
         self.assertTrue(early['lower_than_old_component'])
         self.assertLess(early['change_over_old_agenda_bn'],0)
@@ -153,10 +153,11 @@ class BudgetTests(unittest.TestCase):
         c=self.d['cases']
         # +28.7 points with G24 B booked (DEC-2026-11-28-01: less debt for the shock to compound on); more than 30 before
         self.assertGreater(c['mixed_all_debt_rate_plus1']['summary']['debt_gdp_2056'],c['mixed']['summary']['debt_gdp_2056']+25)
-        # R07-R17 stage 2 batches 7-9 (P4's trims): the downside's debt ratio no longer rises over FY2045-56 (it did before)
-        self.assertTrue(c['mixed_downside']['summary']['debt_ratio_nonincreasing_2045_56'])
+        # R07-R17 stage 2 batches 7-9 (P4's trims) stopped the downside's debt ratio rising over FY2045-56; the education
+        # booking (stage I step I-4) makes it rise again, and the test keeps that visible rather than hiding it
+        self.assertFalse(c['mixed_downside']['summary']['debt_ratio_nonincreasing_2045_56'])
         # 2036, not 2035, since G31.2 B (DEC-2026-12-01-03) runs the bridge grant through FY2035
-        self.assertEqual(c['mixed_downside']['summary']['education_depletion'],2075)   # 2036 before R07-R17 stage 2 batch 9 (P4 rows 9, 10 and 12 lower the fund's outlays)
+        self.assertEqual(c['mixed_downside']['summary']['education_depletion'],2037)   # 2075 before the education booking (stage I step I-4: the fund pays more, so under stress its reserve runs out in FY2037); 2036 before R07-R17 stage 2 batch 9 (P4 rows 9, 10 and 12 lower the fund's outlays)
         self.assertIsNone(c['mixed_corridor_downside']['summary']['education_depletion'])
 
     def test_income_tax_solution_actually_stabilizes_not_just_endpoint(self):

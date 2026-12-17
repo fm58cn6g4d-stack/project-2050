@@ -256,13 +256,14 @@
   "agenda": "EDU-5",
   "status": "Decided (point 9)",
   "decisions": [],
-  "parameters": "Mandatory money enough to pay the $7,395 maximum in full from award year 2029-30 until EDU-5.01 starts, and to keep the discretionary base whole after: about $10-13B a year (CBO's baseline, read by CRFB). Falls away to the extent a 2027-28 appropriation closes the shortfall first",
+  "parameters": "Mandatory money enough to pay the $7,395 maximum in full from award year 2029-30 until EDU-5.01 starts, and to keep the discretionary base whole after: about $10-13B a year (CBO's baseline, read by CRFB); booked by year from CBO's February 2026 Pell baseline, $10.3B in FY2030 falling to $8.6B in FY2036 (`6-cost.md` part 8). Falls away to the extent a 2027-28 appropriation closes the shortfall first",
   "vehicle": "R1",
   "agency": "Education (Federal Student Aid); IRS; states; colleges",
   "evidence": [
    "EV-EDU-108",
    "EV-EDU-128",
-   "EV-EDU-129"
+   "EV-EDU-129",
+   "EV-EDU-314"
   ],
   "spec": "dossiers/agenda/education/4-specification.md"
  },
@@ -293,11 +294,12 @@
   "id": "EDU-5.04",
   "title": "Free community college",
   "agenda": "EDU-5",
-  "status": "Decided (memo 3 part 1, \"Free community college too\", `DEC-2026-12-14-03`; EDU-5C on top of B)",
+  "status": "Decided (memo 3 part 1, \"Free community college too\", `DEC-2026-12-14-03`; last-dollar, `DEC-2026-12-16-03`; EDU-5C on top of B)",
   "decisions": [
-   "DEC-2026-12-14-03"
+   "DEC-2026-12-14-03",
+   "DEC-2026-12-16-03"
   ],
-  "parameters": "A federal-state match from award year 2030-31: for each state that joins, the federal government pays 75% of the national average community college tuition and fees for each full-time-equivalent student, the state 25%, and in-district tuition and fees are zero for first-time students and adults returning to retrain, for up to three years (four where circumstances warrant). First-dollar (a working choice of step I-2, following the 2021 proposal the cost is scaled from; last-dollar is the cheaper alternative, `review-milestone.md` A-1): Pell and other grants are not reduced, so they go to living costs. A state that does not join keeps its students' Pell as now; the federal offer stays open. Tribal colleges are paid in full by the federal government",
+  "parameters": "A federal-state match from award year 2030-31, last-dollar (`DEC-2026-12-16-03`): for each state that joins, in-district tuition and fees are zero for first-time students and adults returning to retrain, for up to three years (four where circumstances warrant), and the federal government pays 75%, the state 25%, of the tuition and fees each such student still owes after Pell and other grant aid, worked out from the aid records the college already keeps (no new application or count). Pell and other grants go to tuition first, as in Tennessee Promise, so students whose grants already cover tuition get no added money from the match; it gives up the living-cost money first-dollar would have left Pell students (`DEC-2026-12-14-11`). Booked at about 42% of the first-dollar cost, the share of community college tuition grants do not already cover (EV-EDU-315; 48% at the high end, EV-EDU-316; `6-cost.md` part 8). A state that does not join keeps its students' Pell as now; the federal offer stays open. Tribal colleges are paid in full by the federal government",
   "vehicle": "R2",
   "agency": "Education (Federal Student Aid); IRS; states; colleges",
   "evidence": [
@@ -308,7 +310,9 @@
    "EV-EDU-139",
    "EV-EDU-221",
    "EV-EDU-222",
-   "EV-EDU-308"
+   "EV-EDU-308",
+   "EV-EDU-315",
+   "EV-EDU-316"
   ],
   "spec": "dossiers/agenda/education/4-specification.md"
  },
@@ -545,7 +549,7 @@
   "agenda": "EDU-10",
   "status": "Decided (memo 6 C)",
   "decisions": [],
-  "parameters": "0.5% of each major row (EDU-1.01, 2.01, 3.01, 4.01, 5.01, 5.04) reserved for an independent, pre-registered evaluation run by IES, its design published before the money flows; results published whatever they show",
+  "parameters": "0.5% of each major row (EDU-1.01, 2.01, 3.01, 4.01, 5.01, 5.04) for an independent, pre-registered evaluation run by IES: reserved from the national amount for Title I and the staff supplement, and added on top for IDEA, meals, Pell and the match, whose per-person amounts the law sets (working choice of the booking, `6-cost.md` part 8, review L-3), its design published before the money flows; results published whatever they show",
   "vehicle": "R2",
   "agency": "Education (IES, NCES)",
   "evidence": [

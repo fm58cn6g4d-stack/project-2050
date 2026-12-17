@@ -414,8 +414,15 @@ line("apprenticeship", "Apprenticeship grants: instalments, completion, instruct
 # member service year (FY2026, indexed) [EV-WRK-398], plus the education award at the
 # maximum Pell grant, $7,395, flat in nominal terms as the baseline holds it
 # [EV-WRK-399], plus about 5% for child care and the agency (judgment).
+# The education booking (stage I step I-4; education's L2 review, D-1): the award follows the maximum Pell grant
+# (LAB-9.02), and EDU-5.01 raises it to $9,500 in award year 2030-31 (FY2031), indexed to prices after; FY2030 keeps
+# $7,395 (EDU-5.02 keeps it whole). Added by the education booking; work's owner keeps the rest of this file.
+def _pell_max(y):
+    return 7.395 if y < 2031 else 9.5 * (1 + PRICE_G) ** (y - 2031)
+
+
 def _civic_per(y):
-    return (25.2 * (1 + PRICE_G) ** (y - 2026)) * 1.05 + 7.395
+    return (25.2 * (1 + PRICE_G) ** (y - 2026)) * 1.05 + _pell_max(y)
 
 
 # R07-R17 stage 2 batch 7 (DEC-2026-12-06-02, P4 row 32): the service year halved, 15,000 more a year to 75,000 in

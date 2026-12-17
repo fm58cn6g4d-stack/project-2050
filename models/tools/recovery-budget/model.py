@@ -88,7 +88,11 @@ def education_components(m,growth=None,consolidated=False,multiplier=1,post_grow
     for y in range(2030,2057):
         for k,c in A['education_components'].items():
             cg=A['education']['cost_growth_after2049'] if post_growth is None else post_growth
-            if 'ledger_row' in c:
+            if 'path_bn' in c:
+                # The component's booked path by year (education booking, stage I step I-4; education_booking.py
+                # writes it): IDEA's stated share on a GDP-grown base, Title I held harmless, the staff line
+                gross=c['path_bn'][str(y)]*multiplier
+            elif 'ledger_row' in c:
                 # The component is a booked ledger row's general-fund path (care: FAM-2, care parts B-D booking),
                 # so the fund and the ledger carry one path and part C is counted in one place.
                 gross=old[c['ledger_row']]['gf'][str(y)]*multiplier
@@ -100,7 +104,8 @@ def education_components(m,growth=None,consolidated=False,multiplier=1,post_grow
             # R07-R17 stage 2 batch 9 (DEC-2026-12-06-02): P4 row 10, the new staffing grants held until designed from
             # held_from; row 9, IDEA and Title I held to the agenda's original increase (current law plus the old EDU-1
             # share) from old_agenda_from. Without the keys the full scope's anchors are booked, as before batch 9.
-            if y>=c.get('held_from',9999): gross=0.0
+            if 'path_bn' in c: pass
+            elif y>=c.get('held_from',9999): gross=0.0
             elif y>=c.get('old_agenda_from',9999): gross=current+legacy
             if consolidated and k=='care':
                 extra=A['childcare_current_law_2026_bn']*(1+g)**(y-2026)

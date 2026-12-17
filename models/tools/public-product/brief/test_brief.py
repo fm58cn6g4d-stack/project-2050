@@ -90,7 +90,7 @@ class Moves(unittest.TestCase):
             copy_outputs(self.content, self.day, root)
             note = root / 'dossiers/foundations/fair-financing/notes/household-distribution.md'
             text = note.read_text()
-            text = re.sub(r'(\| \*\*Net \(D3, scenario Q-G\)\*\* \| )\*\*\+\$14,714\*\*', r'\1**+$15,002**', text)
+            text = re.sub(r'(\| \*\*Net \(D3, scenario Q-G\)\*\* \| )\*\*\+\$14,836\*\*', r'\1**+$15,002**', text)
             note.write_text(text)
             self.assertEqual(brief.resolve(self.content, self.day, root)['hh-q1']['text'], '+$15,002')
 
@@ -115,7 +115,7 @@ class Moves(unittest.TestCase):
                 (out / k).write_bytes(v)
             self.assertEqual(site.compare(files, out), ([], []))
             page = (out / 'plan.html').read_text()
-            (out / 'plan.html').write_text(page.replace('96.6%', '95.9%', 1))
+            (out / 'plan.html').write_text(page.replace('99.1%', '95.9%', 1))
             self.assertEqual(site.compare(files, out)[0], ['plan.html'])
 
     def test_the_committed_page_is_current(self):
@@ -152,8 +152,8 @@ class HonestBox(unittest.TestCase):
             self.assertGreater(self.outs[q]['value'], 0, q)
         # "The debt aim is missed": rewrite the box when the aim is met.
         self.assertGreater(self.outs["aim-miss"]["value"], 0)
-        # "Most of the miss is one choice": the guard's 1.29 points against the miss.
-        self.assertGreater(1.29, self.outs['aim-miss']['value'] / 2)
+        # "Most of the gap is two choices": education's booking and the guard's 1.29 points against the miss.
+        self.assertGreater(self.outs['edu-debt']['value'] + 1.29, self.outs['aim-miss']['value'] / 2)
 
     def test_the_aim_and_its_miss_are_on_the_page(self):
         aim = self.outs['debt-2056']['value'] - 95

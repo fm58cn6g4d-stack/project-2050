@@ -283,7 +283,7 @@
         "title": "The plan's own target for long-term debt",
         "text": [
           "The plan's own target for long-term debt is tighter than where it lands today; work continues. Its goal is debt under {o:goal-100} of the economy by 2056, and on our estimates it meets that goal with about {o:goal-room} points to spare. It also sets itself a tighter target, under {o:aim-95}, to leave room for things going wrong. As things stand it lands at {o:debt-2056}, about {o:aim-miss} points above that tighter target.",
-          "Most of the gap is one choice, made with its cost in view: a tax credit for working adults without children who earn between $70K and $100K, worth up to $1,527 a year (up to $3,054 for a couple who both work), so that fewer of those households lose much of their income to the plan's taxes. It adds about 1.3 points to the debt in 2056; without it, debt would be about 95.3%.{c:b3-guard} The project accepted that for now, and the tighter target stands.{c:aim-for-now}"
+          "Most of the gap is two choices, each made with its cost in view. The education plan, now booked, adds about {o:edu-debt} points to the debt in 2056 (it was {o:edu-debt-before} before it). A tax credit for working adults without children who earn between $70K and $100K, worth up to $1,527 a year (up to $3,054 for a couple who both work), so that fewer of those households lose much of their income to the plan's taxes, adds about 1.3 points.{c:b3-guard} The project accepted the gap for now, and the tighter target stands.{c:aim-for-now}"
         ]
       },
       {
@@ -1261,6 +1261,27 @@
       "column": "Share losing",
       "format": "{:.0f}%",
       "statement": "Working-age households without children in the bottom four fifths that lose anything, FY2030-39 average (household model, R06)"
+    },
+    "edu-debt-before": {
+      "kind": "cell",
+      "file": "models/data/debt-account.csv",
+      "where": {
+        "pr": "#658",
+        "kind": "offset"
+      },
+      "column": "fy2056_debt_pct",
+      "format": "{:.1f}%",
+      "statement": "Booked FY2056 debt before the education booking, % of GDP: the debt account's last row before it (#658)"
+    },
+    "edu-debt": {
+      "kind": "derived",
+      "op": "sub",
+      "of": [
+        "debt-2056",
+        "edu-debt-before"
+      ],
+      "format": "{:.1f}",
+      "statement": "What the education booking (#710: the re-estimate of IDEA's share and the booking, DEC-2026-12-16-01) adds to FY2056 debt, in points of GDP: booked debt less the debt account's figure before it"
     }
   },
   "reading_key": [

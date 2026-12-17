@@ -91,6 +91,10 @@ The optimistic implication is plausible as a research direction: early benefits,
 | LAB-18 | R2 | 12 | 2030-07 | 2030-10 | No date verified; Initial effect under unvalidated legacy lag; not full implementation | Effective dates; agency capacity; rules; state/private participation; reach and measurement remain to be specified |
 | RST-TANF | R2 | 12 | 2030-07 | 2030-10 | No date verified; Initial effect under unvalidated legacy lag; not full implementation | Effective dates; agency capacity; rules; state/private participation; reach and measurement remain to be specified |
 | RST-SSBG | R2 | 12 | 2030-07 | 2030-10 | No date verified; Initial effect under unvalidated legacy lag; not full implementation | Effective dates; agency capacity; rules; state/private participation; reach and measurement remain to be specified |
+| EDU-5.02 | R2 | 12 | 2030-07 | 2030-10 | No date verified; Initial effect under unvalidated legacy lag; not full implementation | Effective dates; agency capacity; rules; state/private participation; reach and measurement remain to be specified |
+| EDU-5.04 | R2 | 12 | 2030-07 | 2030-10 | No date verified; Initial effect under unvalidated legacy lag; not full implementation | Effective dates; agency capacity; rules; state/private participation; reach and measurement remain to be specified |
+| EDU-5.06 | R2 | 12 | 2030-07 | 2030-10 | No date verified; Initial effect under unvalidated legacy lag; not full implementation | Effective dates; agency capacity; rules; state/private participation; reach and measurement remain to be specified |
+| EDU-10.03 | R2 | 12 | 2030-07 | 2030-10 | No date verified; Initial effect under unvalidated legacy lag; not full implementation | Effective dates; agency capacity; rules; state/private participation; reach and measurement remain to be specified |
 
 ## Focused evidence and health acceleration
 
