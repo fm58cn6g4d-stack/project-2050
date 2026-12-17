@@ -474,3 +474,5 @@ EDU-5.05,receipt,,,REC-REV_INDIVIDUAL,1,"The booked row's receipt category (mode
 EDU-5.06,outlay,,,CBO-091-0200-0-1-502-M-OTH,1,"Workforce Pell's looser earnings test (EDU-5.06): more short programs eligible for Pell, Student financial assistance, mandatory part (education booking)"
 EDU-6,outlay,,,CBO-091-0800-0-1-503-D-NDF,1,"The successor department's one-time transition (EDU-6.01 to 6.05): Department of Education program administration (education booking)"
 EDU-10.03,outlay,,,CBO-091-1100-0-1-503-M-OTH,1,"Pre-registered independent evaluation (EDU-10.03): run by the Institute of Education Sciences (education booking)"
+G6D,receipt,,,REC-REV_INDIVIDUAL,1,"The booked row's receipt category (models/data/inputs/fiscal-profiles.csv, G6D: rev_individual)"
+HS3L,receipt,,,REC-REV_INDIVIDUAL,1,"The booked row's receipt category (models/data/inputs/fiscal-profiles.csv, HS3L: rev_individual)"

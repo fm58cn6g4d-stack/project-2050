@@ -73,7 +73,7 @@ REV_NAMES = {
     'HS1': 'Financial transactions tax to 0.1%', 'HS2': 'Annual wealth tax', 'HS3': 'Capital gains as ordinary income above $1M',
     'HS4': 'Corporate rate 30%, expensing repealed', 'H1a': 'Investment-income tax on pass-through income (GF share)',
     'H1b': 'Medicare/investment-income rates 5% above $400K', 'G1': 'Corporate rate 28%', 'G3': 'Top rate 39.6%',
-    'G5': 'Buyback tax, corporate minimum', 'G6': 'Capital gains at death', 'G7': 'Foreign income at full corporate rate',
+    'G5': 'Buyback tax, corporate minimum', 'G6': 'Capital gains at death', 'G6D': 'The plan\'s rates on gains taxed at death', 'HS3L': 'HS3 re-estimated on gains realized in life', 'G7': 'Foreign income at full corporate rate',
     'G8': 'IRS enforcement yield', 'G9': 'Reverse 2025 tax cuts above $450K', 'G10': 'Financial transactions tax 0.01%',
     'G11': 'Billionaire mark-to-market', 'GX': 'Overlap and avoidance adjustment (high-income)', 'CX': 'Income/payroll offset on carbon fees',
     'MR6': 'Income/payroll offset on new excises', 'C18': 'Legacy revenue row C18', 'C35': 'Legacy revenue row C35',
@@ -301,7 +301,7 @@ def hump(D):
         g = group_of(l) if not (l in D['rev'] and max(abs(v) for v in o.get(l, {0: 0}).values()) == 0 and not l.startswith('Settlement')) else 'Small revenue lines (under $20B in FY2040)'
         if l in HEALTH_FIN or l.startswith('Settlement S03') or l.startswith('Settlement S06'): g = 'Health financing (HX, HCU, HEC, HEX, HCW, HCA, HCH, HS1-4, H1a, H1b, S03, S06)'
         elif l.startswith('HLT-'): g = 'Health spending (HLT-1 to HLT-11, gross)'
-        elif l in ('G1', 'G3', 'G5', 'G6', 'G7', 'G8', 'G9', 'G10', 'G11', 'GX', 'CX', 'MR6', 'C18', 'C35', 'C38', 'C39', 'C43', 'C3A', 'C1T') or l.startswith(('New indexed', 'IRS yield', 'Settlement S04')): g = 'Other revenue lines (taxes, carbon offsets, IRS)'
+        elif l in ('G1', 'G3', 'G5', 'G6', 'G6D', 'HS3L', 'G7', 'G8', 'G9', 'G10', 'G11', 'GX', 'CX', 'MR6', 'C18', 'C35', 'C38', 'C39', 'C43', 'C3A', 'C1T') or l.startswith(('New indexed', 'IRS yield', 'Settlement S04')): g = 'Other revenue lines (taxes, carbon offsets, IRS)'
         for t, v in y.items(): gsum[g][t] += v
     tot = collections.defaultdict(float)
     for g in gsum:

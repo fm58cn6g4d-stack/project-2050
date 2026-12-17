@@ -1,6 +1,6 @@
 # HS3 and G6 together: a joint re-estimate
 
-Role: the follow-up the C43/HS3 check handed to the estimation-bias work (#717, [`c43-hs3-check.md`](c43-hs3-check.md) part 4; `DEC-2026-12-03-09`; the audit is [`../../notes/estimation-bias-audit.md`](../../notes/estimation-bias-audit.md), #623). It re-estimates HS3 (gains and dividends taxed as ordinary income above $1M) and G6 (gains taxed at death) as one package, says what that would move, and sets out the plan's options. Status: **working estimate, December 17, 2026. It books nothing** and changes no model, input, account record or agenda row. Figures: [`hs3-g6-joint.py`](hs3-g6-joint.py). Debt figures are `python3 models/tools/goal_cost.py --estimate` (a rule of thumb, not a model run) against booked FY2056 debt of 99.07% of GDP. Dollar figures are nominal billions in FY2040 unless stated.
+Role: the follow-up the C43/HS3 check handed to the estimation-bias work (#717, [`c43-hs3-check.md`](c43-hs3-check.md) part 4; `DEC-2026-12-03-09`; the audit is [`../../notes/estimation-bias-audit.md`](../../notes/estimation-bias-audit.md), #623). It re-estimates HS3 (gains and dividends taxed as ordinary income above $1M) and G6 (gains taxed at death) as one package, says what that would move, and sets out the plan's options. Status: **decided and booked.** Espen chose option 1 with option 3's risk entry (`DEC-2026-12-17-04`, "Keep it broad"). The December 17 bookings PR (#723) books part 4's central figures (`models/bookings/hs3_g6_booking.py`, which reads this note's script) and names the low end and the heirs' share as RSK-14 in the risk register; part 8 is the run for heirs below the top fifth. Parts 1-7 are the estimate as it went to Espen. Figures: [`hs3-g6-joint.py`](hs3-g6-joint.py). Debt figures are `python3 models/tools/goal_cost.py --estimate` (a rule of thumb, not a model run) against booked FY2056 debt of 99.07% of GDP. Dollar figures are nominal billions in FY2040 unless stated.
 
 ## The answer in brief
 
@@ -122,11 +122,36 @@ This part is the decision memo. When the question goes to Espen, it should go by
 
 ## 7. Follow-ups (not done here)
 
-1. **Booking,** after Espen's answer: a re-estimate pair in the debt account (HS3 on life gains, and the rates at death under its own label), with G6 restated to its design, HS3's first years shaped to the scorers' timing, and a household run if the priced design is kept.
+1. **Booking: done (#723).** After Espen's answer: a re-estimate pair in the debt account (HS3 on life gains, and the rates at death under its own label), with G6 restated to its design, HS3's first years shaped to the scorers' timing, and a household run if the priced design is kept.
 2. **Register the remaining sources**: the four Penn Wharton analyses, with #717's owed evidence entries for SRC-6600 to -6602, Agersnap and Zidar and CRS R48562.
 3. **Decide whether SS-2 and the income and health contributions reach deemed gains at death.** It is revenue and a rate question at once (the stack cap, G4 C1).
 4. **The scenario app's G6 card,** if one is built, should name the exemption the price assumes.
 5. **A joint score** of HS3, G6, G11, SS-2, HS2 and the estate tax still settles all of this better than any calibration (#717 part 6, item 3).
+
+## 8. The run for heirs below the top fifth (December 17, before booking)
+
+Part 2, item 9 asked for this run before the priced design was booked. Option 1's tax on gains at death was moved off `death_gains` (all of it in the top fifth, 85% in the top 1%) and onto the capital-income key, so heirs below the top fifth pay a share of it. The tax moved was G6 restated, net of GX, plus the 3.2 points of C18 and H1b that reach every deemed gain: $86.2B in FY2040. HS3's 18.6 points reach only gains above $1M and stay with the top.
+
+The share on the key is 15% (1, 2, 4 and 8% in Q1-Q4). No source estimates it with no exemption (part 2, item 9), so the key is a proxy (grade D, a project estimate). Twice that share is the bracket.
+
+| Run | A2 | B3, FY2030-39 average | B3, worst year | F2, thinnest |
+| --- | --- | --- | --- | --- |
+| As booked, no share below the top fifth | 81.7% | 7.0% | 10.4% (FY2039) | +$241 (Q4, FY2030) |
+| Heirs pay 15%, in D3 itself (`household_distribution.py`) | not rerun | 7.4% | 10.8% (FY2039); over 10.5% in FY2034 and FY2037-39 | +$31 (Q4, FY2030) |
+| Heirs pay 15%, as scenario rows (the full run's method, which also gives A2) | 81.4% | 7.3% | not given | +$124 (Q4, FY2031) |
+| Heirs pay 30%, as scenario rows | 81.1% | 7.5% | not given | −$36 (Q4, FY2031): **F2 fails** |
+
+The D3 run is the exact one. The scenario rows add the change outside D3's year shapes, which is why they read F2 in another year.
+
+**What it means.**
+- At the central share, no average test crosses its line: A2 falls about 0.3 point, B3 rises about 0.4 point, and F2 stays positive.
+- But B3 by year goes past 10.5% in four years. That is past the B3 guard's sizing ("10.5% at most", `DEC-2026-12-08-05`, on `DEC-2026-12-08-02`).
+- F2's margin all but goes.
+- At twice the share, F2 fails.
+
+So the share is **not booked**. D3 keeps G6, and the new rates-at-death row G6D, on `death_gains`, so no household test moves. The share is carried with the yield risk in RSK-14, for Espen. Two things would shrink it, and weighing them is Espen's, not this note's:
+- the spousal rule, deferral to the second death, which is not settled;
+- part 6's variant 1b, a $250,000 floor.
 
 ## Method and limits
 
