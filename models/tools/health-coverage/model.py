@@ -656,9 +656,10 @@ def uninsured_tracked(I, results, unc):
     the uninsured share at the single plan's endpoint and on the staged path in 2032, with the model's range, all in
     2032 terms (the model's representative year; it does not run 2036). And a case for states that stay out of the
     opt-in (`DEC-2026-12-04-09`, hook (d)): their Medicaid and CHIP enrollees stay on Medicaid, which keeps its take-up
-    and renewals, so they are uninsured at a time at today's rate for the eligible (CBO: 6.1 million uninsured eligible
-    for Medicaid or CHIP in 2036 against 70.7 million enrolled, EV-CAR-058 and EV-CAR-051), where the plan's automatic
-    enrollment would have covered them. Added on top of the endpoint's residual."""
+    and renewals, so they are uninsured at a time at today's rate for the eligible, where the plan's automatic enrollment
+    would have covered them. The rate mixes years: CBO's 6.1 million uninsured eligible for Medicaid or CHIP is for 2036
+    (EV-CAR-058), the 70.7 million enrolled for 2032 (EV-CAR-051); CBO's 2036 enrollment is not among the inputs, and
+    enrollment grows little between them, so the rate is read as about 8%. Added on top of the endpoint's residual."""
     pop = I['cbo_pop']
     rate = I['cbo_unins_eligible_mcd'] / (I['cbo_medicaid'] + I['cbo_unins_eligible_mcd'])
     eligible = I['cbo_medicaid'] / (1 - rate)            # enrollees and the eligible uninsured, 2032 terms
@@ -934,7 +935,7 @@ def md_results(out, rows):
         e = t[k]
         w(f"| {lab} | {e['uninsured_m']:.1f} | {e['share_pct']:.1f}% | {e['range_pct'][0]:.1f}-{e['range_pct'][1]:.1f}% | {t['target_pct'][tg]:.0f}% or lower |")
     w('')
-    w(f"**States that stay out of the opt-in** (`DEC-2026-12-04-09`, hook (d)): their Medicaid and CHIP enrollees stay on Medicaid instead of the plan's automatic enrollment, so they are uninsured at a time at today's rate for the eligible, {100 * t['eligible_uninsured_rate']:.1f}% (CBO, EV-CAR-058 and EV-CAR-051). The booked plan assumes every state joins; which would stay out is unknown.")
+    w(f"**States that stay out of the opt-in** (`DEC-2026-12-04-09`, hook (d)): their Medicaid and CHIP enrollees stay on Medicaid instead of the plan's automatic enrollment, so they are uninsured at a time at today's rate for the eligible, {100 * t['eligible_uninsured_rate']:.1f}% (CBO's 6.1 million eligible uninsured in 2036, EV-CAR-058, over its 70.7 million enrolled in 2032 plus them, EV-CAR-051: two years, since CBO's 2036 enrollment is not among the inputs). The booked plan assumes every state joins; which would stay out is unknown.")
     w('')
     w('| Enrollees in states that stay out | Added uninsured (M) | Endpoint share | At the range\'s top |')
     w('| --- | --- | --- | --- |')

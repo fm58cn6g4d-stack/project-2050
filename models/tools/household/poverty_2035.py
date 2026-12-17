@@ -93,7 +93,19 @@ def run():
     record("cash", "+ INC-1, INC-1's upper tier, INC-3.02 and INC-4", "r2")
     add("r3", gain_spm=lambda s: s["snap_prior_law"] - s["snap"], src="r2")
     record("snap", "+ INC-2, SNAP's 2025 cuts repealed", "r3")
-    add("r4", lambda u: childcare_saving(u, L), src="r3")
+    def deduction_change(s):
+        """The SPM unit's capped work and child care deduction falls by less than the spending saved where the
+        earnings cap binds (Codex on #716). The extract holds the capped deduction (`work_childcare`) and the raw
+        spending (`childcare`) but not work expenses, so work expenses are taken at the least the two allow
+        (the deduction above child care spending): the fall is then the most the data allow, never above the
+        deduction itself, as `models/tools/child-poverty/model.py` recomputes it."""
+        saving = sum(childcare_saving(u, L) for u in by_spm.get(s["spm"], []))
+        if saving <= 0:
+            return 0.0
+        before = s["work_childcare"]
+        uncapped = max(before - s["childcare"], 0.0) + s["childcare"]
+        return before - min(before, uncapped - saving)
+    add("r4", gain_spm=deduction_change, src="r3")
     record("childcare", "+ FAM-2.01, the child care guarantee's charge for children under 5", "r4")
 
     def line200(s):
@@ -119,8 +131,9 @@ def markdown(R):
          "## Plainly", "",
          "- **Children in SPM poverty in 2035: %.1f%% with every step the model can apply (%.1f%% if the child benefit "
          "reaches only families that file today), against %.1f%% under current law.** The target is 8%% or lower." % (cen, low, cl),
-         "- **%s** The steps below say how much each piece does; the pieces not modeled are listed after them, with the "
-         "way each would move the rate." % (
+         "- **%s** The steps below say how much each piece does; two of them (child care and the single plan) are upper "
+         "bounds, so the modeled rate leans low; the pieces not modeled are listed after them, with the way each would "
+         "move the rate." % (
              "On these steps the target is met." if cen <= TARGET + 1e-9 and low <= TARGET + 1e-9 else
              "On these steps the target is met only with full delivery of the child benefit." if cen <= TARGET + 1e-9 else
              "On these steps the target is missed by %.1f point%s." % (cen - TARGET, "" if abs(cen - TARGET - 1) < 0.05 else "s")),
@@ -154,6 +167,11 @@ def markdown(R):
           "grown by type with CBO's February 2026 projections, SPM thresholds with consumer spending per household, "
           "the model's own federal taxes under 2035 current law (P.L. 119-21 in force), SNAP under the 2025 law (A-8). "
           "State median income for the child care charge is the CPS's four-person SPM median, $%s (A-10)." % format(round(R["smi4"]), ","),
+          "- **Two steps are upper bounds.** The child care step lowers the SPM's capped work and child care deduction "
+          "by the spending the charge saves, recomputed under the earnings cap with work expenses at the least the extract "
+          "allows. The single plan's step removes all SPM medical spending, premiums included, for units at or below "
+          "200%% of the guideline, though some would still pay for care the plan does not cover (long-term care before "
+          "2036, some dental and vision)." % (),
           "- Each rule is the model's own (`rules.py`) at 2035 amounts; INC-3.02's exclusions are indexed from 2029. "
           "Static, full take-up, survey-reported benefits (the CPS records under half of SNAP; `MODEL-CARD.md`, A-8), so "
           "SNAP's step is understated.",

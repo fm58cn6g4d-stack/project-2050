@@ -126,8 +126,8 @@ def report(res):
     lt = res['reach']['leased_total']
     out.append('households leased: ' + ', '.join(f'FY{y} {v / 1e6:.2f}M' for y, v in lt.items() if y in ('2034', '2040', '2042')))
     ps = res['pool_share']['target']
-    out.append('OUT-04-T1, share of very low-income renters assisted (pool flat / growing with households): ' + ', '.join(
-        f"FY{y} {v['share_pct']['central']:.1f}% / {v['share_pct']['high']:.1f}% (goal {v['goal_pct']:.0f}%)" for y, v in ps.items()))
+    out.append('OUT-04-T1, share of very low-income renters assisted (pool flat / central / growing with households): ' + ', '.join(
+        f"FY{y} {v['share_pct']['flat']:.1f}% / {v['share_pct']['central']:.1f}% / {v['share_pct']['high']:.1f}% (goal {v['goal_pct']:.0f}%)" for y, v in ps.items()))
     rc = res['rents']['readings']['central']['fy2040']
     out.append(f"rents (FY2040, central): landlord capture ${rc['landlord_capture_tight'] + rc['landlord_capture_other']:.1f}B "
                f"of ${res['rents']['added_rent_subsidy']['fy2040']:.1f}B added subsidy; never added to the cost")

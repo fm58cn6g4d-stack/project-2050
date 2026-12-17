@@ -4,7 +4,7 @@
 > **Project 2050 analysis of the evidence: not an official score or a benefit determination. It never stands in for a CBO or JCT estimate or for an agency's decision on an individual case.**
 >
 > Model `MOD-health-coverage` 0.4.0 (working). Commit: none (a committed reference output: the hashes identify the run).
-> Code: `models/tools/health-coverage/model.py` `0cb45ead5796`. Inputs: `models/tools/health-coverage/inputs.csv` `f350438f88a2`, `models/tools/health-coverage/scenarios.csv` `92cf583c7b79`.
+> Code: `models/tools/health-coverage/model.py` `c91ec3bab565`. Inputs: `models/tools/health-coverage/inputs.csv` `f350438f88a2`, `models/tools/health-coverage/scenarios.csv` `92cf583c7b79`.
 > Units: people in millions; money in $ billion (per-person amounts in dollars); 2032 unless noted. Prices: nominal dollars. Years: calendar 2032 for the representative year; fiscal years for the FY2030-39 window. Baseline: CBO's February 2026 coverage baseline for 2032 (P.L. 119-21 in force, enhanced credits expired); CMS national health expenditure projections, 2024 base. Scoring: conventional cell model: coverage flows set from CBO estimates, no labor-market or macroeconomic feedback.
 > Scenarios: baseline_2029, restore, public_option, staged, staged_full, staged_full_kids, single_payer_cbo_like, single_payer_cbo_like_high, single_payer_cbo_like_low, single_payer_project_central, bench_law_only, bench_credits_only, bench_medicare60_only. Uncertainty: ranges from running each labeled assumption at its low and high value (the 'uncertainty' block); no sampling error (a cell model, not a survey sample)
 <!-- results-header:end -->
@@ -171,7 +171,7 @@ Percent of CBO's 2032 population (355.2 million), 2032 terms: the model's repres
 | Single plan complete (the endpoint; 2036 is its first full year) | 3.6 | 1.0% | 0.0-3.0% | 2% or lower |
 | Staged path, 2032 | 14.0 | 3.9% | 2.6-5.9% | 5% or lower |
 
-**States that stay out of the opt-in** (`DEC-2026-12-04-09`, hook (d)): their Medicaid and CHIP enrollees stay on Medicaid instead of the plan's automatic enrollment, so they are uninsured at a time at today's rate for the eligible, 7.9% (CBO, EV-CAR-058 and EV-CAR-051). The booked plan assumes every state joins; which would stay out is unknown.
+**States that stay out of the opt-in** (`DEC-2026-12-04-09`, hook (d)): their Medicaid and CHIP enrollees stay on Medicaid instead of the plan's automatic enrollment, so they are uninsured at a time at today's rate for the eligible, 7.9% (CBO's 6.1 million eligible uninsured in 2036, EV-CAR-058, over its 70.7 million enrolled in 2032 plus them, EV-CAR-051: two years, since CBO's 2036 enrollment is not among the inputs). The booked plan assumes every state joins; which would stay out is unknown.
 
 | Enrollees in states that stay out | Added uninsured (M) | Endpoint share | At the range's top |
 | --- | --- | --- | --- |

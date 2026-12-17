@@ -654,7 +654,7 @@
  "header": {
   "baseline_vintage": "CBO's February 2026 coverage baseline for 2032 (P.L. 119-21 in force, enhanced credits expired); CMS national health expenditure projections, 2024 base",
   "code": {
-   "models/tools/health-coverage/model.py": "0cb45ead5796ee7ffda5e97c1ba0b2a5a16af499b6e45177855ec65da844c605"
+   "models/tools/health-coverage/model.py": "c91ec3bab56510740bac4554b77ea5e38ca9befee1c86b4f6ac47ba270d1ecf7"
   },
   "commit": null,
   "disclaimer": "Project 2050 analysis of the evidence: not an official score or a benefit determination. It never stands in for a CBO or JCT estimate or for an agency's decision on an individual case.",
