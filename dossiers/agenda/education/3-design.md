@@ -2,6 +2,8 @@
 
 Role: section 3 of the education dossier: the baseline in 2029, what is already settled, the real forks with a decision memo for each in `memos/`, and the narrower points as a numbered yes-or-no list. Status: draft (stage I step I-1), **decided by Espen on December 14, 2026** (`DEC-2026-12-14-01` to `-09`, and `-12` for point 8's other half; see "Decided" below each fork and point). Level: the rows Espen decided are at L2 (`agenda/agenda.csv`); sections 4-9 write them (stage I step I-2). Point 8's other half (no new price condition on Pell) was answered yes after step I-2 (`DEC-2026-12-14-12`); nothing here is adopted by silence.
 
+**Two later forks, open** (the L3 close-out, stage I step I-5): memo 7, the evaluation set-aside as a share or a fixed amount (review A-2), and memo 8, whether the repayment fix reaches borrowers already in default (review M-2). Both are in `memos/` with a recommendation; neither is adopted until Espen answers.
+
 ## How to read this section
 
 - **One batch.** Six memos and twelve yes-or-no points, so Espen can answer once. Each memo and point is decided on its own (`charter/STANDARDS.md`, "Decision memos").
