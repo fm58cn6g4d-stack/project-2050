@@ -21,7 +21,7 @@ Every case below is the decided clean power set built up one layer at a time aga
 | + the methane fee (point 3; REV-C3): **the decided set** | 29% / 41% / 52% / 66% | 43% / 67% | 73% / 96% |
 | Option: memo 1 A, the economy-wide fee (buildings and non-road fuel priced; industry in full) | 30% / 41% / 53% / 67% | 43% / 69% | 73% / 96% |
 | Option: memo 1 C, no carbon price (credits, standards and the methane fee only) | 24% / 36% / 47% / 60% | 38% / 61% | 67% / 92% |
-| Option: memo 1 D, the economy-wide fee from 2032 | 30% / 41% / 53% / 67% | 43% / 69% | 73% / 96% |
+| Option: memo 1 D, the economy-wide fee from 2032 | 29% / 41% / 53% / 67% | 43% / 69% | 73% / 96% |
 | Durability: the decided set with the price repealed from 2033 | 25% / 36% / 47% / 60% | 39% / 61% | 68% / 93% |
 | Sensitivity: industry coverage 70% | 29% / 41% / 51% / 65% | 43% / 67% | 74% / 96% |
 | Sensitivity: industry coverage 90% | 30% / 41% / 52% / 66% | 43% / 68% | 73% / 96% |
@@ -46,7 +46,7 @@ Every case below is the decided clean power set built up one layer at a time aga
 
 | Year | Power | Transport | Industry | Buildings | Process CO2 and N2O | Methane |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2030 | 914 (-336) | 1,786 (-10) | 965 (-15) | 566 (-3) | 307 (-2) | 268 (-101) |
+| 2030 | 914 (-336) | 1,787 (-9) | 965 (-15) | 566 (-3) | 307 (-2) | 268 (-101) |
 | 2035 | 549 (-539) | 1,622 (-91) | 903 (-99) | 481 (-71) | 274 (-19) | 218 (-142) |
 | 2040 | 277 (-691) | 1,403 (-219) | 855 (-175) | 364 (-173) | 246 (-59) | 218 (-133) |
 | 2050 | 105 (-573) | 954 (-518) | 814 (-272) | 196 (-312) | 208 (-104) | 219 (-121) |
@@ -115,7 +115,7 @@ Per household, 2025 dollars, by income fifth (BLS Consumer Expenditure Survey 20
 | Fifth | Adults | Dividend | Heating | Electricity | Other goods | Net |
 | --- | --- | --- | --- | --- | --- | --- |
 | All consumer units | 1.8 | +730 | 0 | -66 | -878 | -214 |
-| Lowest 20 percent | 1.3 | +527 | 0 | -46 | -384 | +97 |
+| Lowest 20 percent | 1.3 | +527 | 0 | -46 | -385 | +97 |
 | Second 20 percent | 1.7 | +690 | 0 | -60 | -548 | +82 |
 | Third 20 percent | 2.0 | +811 | 0 | -65 | -740 | +6 |
 | Fourth 20 percent | 2.2 | +893 | 0 | -73 | -1,003 | -183 |
@@ -137,7 +137,7 @@ The engine's retail price is its 2025 average (EIA, 17.3 cents) plus the change 
 
 ## Avoided emissions, valued, and warming
 
-Against 2029 current law, the decided set avoids about 27,978 Mt CO2e over 2030-2050, 25.14 Gt of it CO2. **Valuation (a labeled side table, not booked):** at EPA's 2023 social cost of carbon (2% near-term discount rate, $230 a ton in 2030 rising to $310 in 2050, 2020 dollars; SRC-5006), that is about $7,774 billion of avoided damages, summed without discounting and valuing every gas at the CO2 rate. The second Trump administration's OMB directs agencies not to monetize greenhouse gas effects (M-25-27, SRC-5007) and withdrew the interagency estimates (EO 14154, SRC-4732); this table is Project 2050's labeled valuation on EPA's peer-reviewed 2023 estimates, not federal guidance. **Warming:** at IPCC's 0.45°C per 1,000 Gt CO2 (likely 0.27-0.63; SRC-5037), the avoided CO2 is about 0.0113°C (0.0068-0.0158); methane's shorter-lived warming is not converted.
+Against 2029 current law, the decided set avoids about 27,971 Mt CO2e over 2030-2050, 25.13 Gt of it CO2. **Valuation (a labeled side table, not booked):** at EPA's 2023 social cost of carbon (2% near-term discount rate, $230 a ton in 2030 rising to $310 in 2050, 2020 dollars; SRC-5006), that is about $7,772 billion of avoided damages, summed without discounting and valuing every gas at the CO2 rate. The second Trump administration's OMB directs agencies not to monetize greenhouse gas effects (M-25-27, SRC-5007) and withdrew the interagency estimates (EO 14154, SRC-4732); this table is Project 2050's labeled valuation on EPA's peer-reviewed 2023 estimates, not federal guidance. **Warming:** at IPCC's 0.45°C per 1,000 Gt CO2 (likely 0.27-0.63; SRC-5037), the avoided CO2 is about 0.0113°C (0.0068-0.0158); methane's shorter-lived warming is not converted.
 
 **Weather in the starting year.** NOAA's degree days (SRC-5047, SRC-5048) put 2025 at 97% of the 2015-2024 heating average and 106% of the cooling average, so the engine's 2025 calibration needs no weather adjustment beyond a few percent of buildings CO2 (EIA's "colder winter" was colder than 2024's, not than normal).
 
@@ -275,4 +275,4 @@ Offset rate 0.244, inflation 0.022; calendar year y booked as fiscal year y; nom
 - `models/tools/energy/history.py`: `6d5db6f13804cfdb`
 - `models/tools/energy/model.py`: `d4d7a218b99b6b77`
 - `models/tools/energy/run.py`: `0ff387ce370ef8b7`
-- `models/tools/transportation/moving_america.py`: `43e08ecc0523aaaf`
+- `models/tools/transportation/moving_america.py`: `fa5151542eac8b80`

@@ -64,7 +64,8 @@ class Distribution(unittest.TestCase):
 
     def test_goals_by_year(self):
         # B3's own path by year is the B3 guard memo's (part 3, after option B), to a tenth of a point
-        memo = {2030: 0.2, 2031: 0.3, 2032: 0.5, 2033: 4.5, 2034: 10.4, 2035: 8.6, 2036: 9.3, 2037: 10.3, 2038: 10.4, 2039: 10.5}
+        # Less from FY2036, a tenth or so, with the fuel-tax steps on January 1 (DEC-2026-12-17-03): 9.3 and 10.3 in FY2036-37 before
+        memo = {2030: 0.2, 2031: 0.3, 2032: 0.5, 2033: 4.5, 2034: 10.4, 2035: 8.6, 2036: 9.2, 2037: 10.2, 2038: 10.4, 2039: 10.5}
         by = D['by_year']['years']
         for y, v in memo.items():
             self.assertAlmostEqual(by[y]['b3'], v, delta=0.11, msg=y)

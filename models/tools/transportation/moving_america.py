@@ -14,7 +14,7 @@ Tags: (S) sourced, (R) from the ARCA architecture doc, (A) assumption. The decis
 What is NOT here (it stays in legacy/transit_fiscal_model.py, which still runs): the ARCA validation runs,
 the old architectures A and B, the per-mile all-vehicle design and the FY2031-35 calendar.
 """
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 # ---------------------------------------------------------------------------------------------
 # 1. Macro
@@ -245,13 +245,19 @@ class Design:
     ld_factor: float = 1 - 0.20 * 0.70   # PHEVs (20% of plug-ins) pay 30% [A-11]
     shares: tuple = ({"hwy": .35, "tra": .50, "rail": .15}, {"hwy": .45, "tra": .40, "rail": .15}, 2037)  # [A-7, A-8]
     scenario: str = B
+    # The share of its first fiscal year in which each fuel step and fossil-premium step is in force: 0.75, each step
+    # taking effect on January 1 (transportation memo 7 A, DEC-2026-12-17-03, which changes DEC-2026-11-10-08's dates);
+    # 1.0 is the October 1 dates booked before. Indexing still starts October 1, FY2030. The price pause is unchanged.
+    step_share: float = 0.75
 
 class Revenue:
     """Fund receipts by fiscal year for one design. premium=False gives the receipts without the fossil premium."""
     def __init__(self, d: Design, premium=True):
         self.d, self.premium = d, premium
-    def cum(self, t): return sum(v for y, v in self.d.steps.items() if y <= t)
-    def pc(self, t): return sum(v for y, v in self.d.prem_steps.items() if y <= t) if self.premium else 0
+    def _in_force(self, steps, t):     # cents in force on average in FY t: a step in its first year counts step_share
+        return sum(v * (self.d.step_share if y == t else 1.0) for y, v in steps.items() if y <= t)
+    def cum(self, t): return self._in_force(self.d.steps, t)
+    def pc(self, t): return self._in_force(self.d.prem_steps, t) if self.premium else 0
     def idx(self, t): return 1.0 if t < self.d.index_from else 1.025 ** (t - self.d.index_from + 1)
     def rg(self, t): return (18.4 + self.cum(t)) * self.idx(t)                 # gasoline road-use rate, cents
     def rd(self, t): return (24.4 + self.cum(t)) * self.idx(t)                 # diesel road-use rate
@@ -278,7 +284,8 @@ def components(t, d: Design = None):
     """Dedicated revenue by source (Draft 2's table). The clean-car column comes from the design; the other
     columns use the legacy funding_stack convention (EV fee shown from FY2030; FY2029 is current law)."""
     d = d or Design()
-    r25 = Revenue(Design(steps=d.steps, prem_steps={}, wd=3.0, mpg=25.0, ld_factor=1.0), premium=False)
+    r25 = Revenue(Design(steps=d.steps, prem_steps={}, wd=3.0, mpg=25.0, ld_factor=1.0, step_share=d.step_share),
+                  premium=False)
     L = legacy(t) * 0.85
     gas = L * 0.65 * r25.rg(t) / 18.4 if t >= 2029 else L * 0.65
     dsl = L * 0.35 * r25.rd(t) / 24.4 * (1 - heavy_clean(t)) if t >= 2029 else L * 0.35
@@ -433,7 +440,7 @@ def ledger_rows(m: Model = None):
                 # expansion, before FY2040: booked on MOV-31's successor line (DEC-2026-11-12-10)
                 gf_draw_fy37_39=sum(m.allocate(t)["gf_total"] for t in (2037, 2038, 2039)),
                 act29_gross=s29["gross"], act29_net=s29["net"], act30_gross=s30["gross"], act30_net=s30["net"],
-                score_fuel_steps=SCORE_2029["fuel_steps"], score_clean_vehicle=s29["clean_vehicle"],
+                score_fuel_steps=fuel_steps_score(m.d), score_clean_vehicle=s29["clean_vehicle"],
                 score_truck_excise_ev_fee=SCORE_2029["zev_truck_excise"] + SCORE_2029["ev_fee_end"],
                 score_weight_distance=SCORE_2030["weight_distance"], score_rail_aviation=SCORE_2030["rail_aviation"],
                 score_offset=-EXCISE_OFFSET * (s29["gross"] + s30["gross"]))
@@ -445,12 +452,32 @@ def expansion_authority(sc=B):
 # Reconciliation scores, $B over each act's ten-year window (Draft 2, "Scoring"). Only the clean-car charge is
 # computed here; the other lines were scored in the legacy funding_stack run and are carried as typed.
 SCORE_2029 = {"fuel_steps": 380.4, "zev_truck_excise": -8.4, "ev_fee_end": -14.7, "clean_truck": 12.9}  # FY2029-38
+# The typed fuel-step score is for steps on October 1. With each step on January 1 (memo 7 A, DEC-2026-12-17-03) it is
+# scaled by the model's own fuel-step receipts over the act's window, January dates over October dates.
+
+
+def fuel_step_receipts(d: Design, years=range(2029, 2039)):
+    """The gasoline and diesel steps' receipts over `years` ($B, with the premium): the design's fund receipts less the
+    same design with no steps, net of the clean-vehicle charges, which follow the fuel rates but are scored apart."""
+    none = replace(d, steps={}, prem_steps={})
+    a, b = Revenue(d), Revenue(none)
+    return sum((a(t) - b(t)) - (a.cp(t) - b.cp(t)) - (clean_truck(a, t) - clean_truck(b, t)) for t in years)
+
+
+def clean_truck(r, t):
+    d = r.d
+    return 0 if t < d.clean_from else HEAVY_VMT(t) * heavy_clean(t) * r.rd(t) / d.hmpg / 100 * 0.9
+
+
+def fuel_steps_score(d: Design = None):
+    d = d or Design()
+    return SCORE_2029["fuel_steps"] * fuel_step_receipts(d) / fuel_step_receipts(replace(d, step_share=1.0))
 SCORE_2030 = {"weight_distance": 53.4, "rail_aviation": 73.3}                                           # FY2030-39
 
 def score_2029(m: Model = None):
     m = m or Model(); S = SCORE_2029
     cp = sum(m.P0.cp(t) for t in range(2029, 2039))
-    gross = S["fuel_steps"] + S["zev_truck_excise"] + S["ev_fee_end"] + cp + S["clean_truck"]
+    gross = fuel_steps_score(m.d) + S["zev_truck_excise"] + S["ev_fee_end"] + cp + S["clean_truck"]
     return dict(clean_car=cp, clean_vehicle=cp + S["clean_truck"], gross=gross, net=gross * (1 - EXCISE_OFFSET))
 
 def score_2030():

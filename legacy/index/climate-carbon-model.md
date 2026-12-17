@@ -38,7 +38,7 @@ Energy CO2 below 2005 (EIA's 2005 level, 5,999 Mt), net greenhouse gases below 2
 | Package with the carbon fee extended to industrial process CO2 and N2O (an option) | 30% / 42% / 54% / 66% | 44% / 68% | 75% / 98% |
 | Package with road fuels priced at the fee too (REV-C1D-style convergence from 2030) | 30% / 43% / 54% / 66% | 44% / 68% | 75% / 97% |
 | Package without the CES (to show what CLI-3 does on top of the rest) | 30% / 42% / 53% / 66% | 44% / 67% | 75% / 97% |
-| Package with the fee repealed from 2033 (the durability test: credits, CES and standards carry on) | 26% / 38% / 48% / 56% | 40% / 58% | 72% / 93% |
+| Package with the fee repealed from 2033 (the durability test: credits, CES and standards carry on) | 25% / 38% / 48% / 56% | 40% / 58% | 72% / 93% |
 | The model's own design ($40 a ton in 2030 + $8 a year real, ratchet, wider coverage, 90% dividend; no companion measures) | 29% / 38% / 47% / 60% | 40% / 62% | 69% / 96% |
 
 **Uncertainty** (120 draws over the model's uncertain inputs; 10th-90th percentile): the decided package gives 40%-43% below 2005 in 2035 and 64%-67% in 2050 (the fee alone: 37%-40% and 53%-57%). These bands vary the model's inputs only; the disagreement between published models is wider, so treat them as a floor on the uncertainty.
@@ -48,13 +48,13 @@ Energy CO2 below 2005 (EIA's 2005 level, 5,999 Mt), net greenhouse gases below 2
 | Year | Power | Transport | Industry | Buildings |
 | --- | --- | --- | --- | --- |
 | 2030 | 904 (-322) | 1,786 (-10) | 953 (-27) | 557 (-12) |
-| 2035 | 526 (-484) | 1,606 (-107) | 863 (-139) | 491 (-61) |
-| 2040 | 202 (-597) | 1,373 (-249) | 777 (-253) | 432 (-105) |
+| 2035 | 526 (-484) | 1,607 (-106) | 863 (-139) | 491 (-61) |
+| 2040 | 202 (-597) | 1,374 (-248) | 777 (-253) | 432 (-105) |
 | 2050 | 58 (-293) | 925 (-548) | 702 (-385) | 364 (-144) |
 
 **The Clean Energy Standard (CLI-3).** With everything else in the package the clean share reaches 75% in 2035 against the 80% target, and first meets it in 2037. The credit price sits at the payment cap in 2032-2037, so suppliers pay the alternative compliance payment instead: about $0.05T in 2030-39 (CLI-3 sends it to CLI-5's low-income energy lines). The limit is grid access, not price: wind and solar can be connected only as fast as transmission allows (the model's sourced pipeline), which matches the durability session's warning that 80% by 2035 needs about 150 GW a year of clean builds. On top of everything else the CES changes power CO2 by +7 Mt in 2035 and -16 Mt in 2040: the fee and credits already push clean building to the grid limit, so with the fee in place the standard mostly sets a floor. Its value is durability: if the fee were repealed in 2033, the credits, standard and rules alone would still give 72% clean electricity in 2035 and 89% in 2040, and energy CO2 48% below 2005 in 2040 against the package's 54% (row above).
 
-**The road-fuel exemption.** Pricing gasoline and diesel at the fee from 2030, on top of the package, would cut energy CO2 by a further 42 Mt in 2035 and 26 Mt in 2050: 0.8 Gt over 2030-50 against the package's 21.6 Gt below current law, about 3% more. With the vehicle standards in place the pump price adds little, as the durability session found. Moving America's fuel steps reach about $23 a ton (2025 dollars) by 2035 and $52 by 2046, against the fee's $87 and $147. The exemption gives up about $1.17T of receipts in 2030-39 (all on-road and most other diesel and gasoline; the revenue file's $0.27T was for the narrower REV-C1E).
+**The road-fuel exemption.** Pricing gasoline and diesel at the fee from 2030, on top of the package, would cut energy CO2 by a further 42 Mt in 2035 and 26 Mt in 2050: 0.8 Gt over 2030-50 against the package's 21.6 Gt below current law, about 3% more. With the vehicle standards in place the pump price adds little, as the durability session found. Moving America's fuel steps reach about $22 a ton (2025 dollars) by 2035 and $52 by 2046, against the fee's $87 and $147. The exemption gives up about $1.17T of receipts in 2030-39 (all on-road and most other diesel and gasoline; the revenue file's $0.27T was for the narrower REV-C1E).
 
 ## Receipts and the dividend
 
@@ -62,18 +62,18 @@ Energy CO2 below 2005 (EIA's 2005 level, 5,999 Mt), net greenhouse gases below 2
 
 | Year | Fee ($/t, nominal) | Receipts ($B, nominal) | Energy CO2 (Mt) | Clean electricity | Dividend per adult ($, nominal) | Couple |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2030 | 0 | 0 | 4,199 | 56% | 0 | 0 |
-| 2031 | 36 | 91 | 4,037 | 59% | 269 | 538 |
-| 2032 | 46 | 114 | 3,907 | 63% | 335 | 671 |
-| 2033 | 67 | 158 | 3,769 | 67% | 464 | 927 |
+| 2030 | 0 | 0 | 4,200 | 56% | 0 | 0 |
+| 2031 | 36 | 91 | 4,038 | 59% | 269 | 538 |
+| 2032 | 46 | 114 | 3,908 | 63% | 335 | 671 |
+| 2033 | 67 | 158 | 3,770 | 67% | 464 | 927 |
 | 2034 | 88 | 198 | 3,630 | 71% | 579 | 1,159 |
-| 2035 | 109 | 234 | 3,486 | 75% | 682 | 1,364 |
+| 2035 | 109 | 234 | 3,487 | 75% | 682 | 1,364 |
 | 2036 | 129 | 265 | 3,335 | 79% | 770 | 1,540 |
-| 2037 | 150 | 291 | 3,182 | 82% | 846 | 1,692 |
-| 2038 | 158 | 290 | 3,039 | 86% | 843 | 1,686 |
+| 2037 | 150 | 291 | 3,183 | 82% | 846 | 1,692 |
+| 2038 | 158 | 290 | 3,040 | 86% | 843 | 1,687 |
 | 2039 | 165 | 291 | 2,908 | 88% | 844 | 1,689 |
-| 2040 | 174 | 293 | 2,784 | 91% | 848 | 1,696 |
-| 2045 | 222 | 341 | 2,403 | 94% | 983 | 1,967 |
+| 2040 | 174 | 293 | 2,785 | 91% | 848 | 1,696 |
+| 2045 | 222 | 341 | 2,404 | 94% | 983 | 1,967 |
 | 2050 | 283 | 396 | 2,049 | 98% | 1,137 | 2,275 |
 
 By source, 2030-39: industry $0.80T, buildings $0.45T, power $0.42T, non-road transport $0.26T. Industry is the largest base because its abatement (efficiency, capture, electric heat) comes slowly; power is smaller because coal leaves quickly. Receipts keep rising after 2039 because the price (5% a year) rises faster than emissions fall. The per-adult dividend uses CBO's population path (the model's), with adults 77% of it.
