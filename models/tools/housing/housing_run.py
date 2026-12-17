@@ -28,7 +28,7 @@ sys.path.insert(0, os.path.join(ROOT, 'models'))
 import runlog  # noqa: E402  (models/runlog.py)
 import housing_model as M  # noqa: E402
 
-MODEL_ID, VERSION, STATUS = 'MOD-housing', '0.1.0', 'exploratory'
+MODEL_ID, VERSION, STATUS = 'MOD-housing', '0.2.0', 'exploratory'
 UNITS = ('$ billion, nominal, a cost positive (the tax credits\' revenue loss positive), by federal fiscal year; '
          'households and homes as counts')
 BASELINE = ('current law as it will stand in January 2029, against the adopted baseline (CBO, February 2026) that '
@@ -93,6 +93,7 @@ def build(cases, leased=None):
         out['lease_up'] = rr(M.lease_up())
     out['reach'] = rr(M.reach('central', leased), 0 if False else 4)
     out['rents'] = rr(M.rents(leased))
+    out['pool_share'] = rr(M.pool_share(leased), 4)
     out['leased_share'] = leased if leased is not None else 'as in parameters.csv (0.9 central)'
     return out
 
@@ -124,6 +125,9 @@ def report(res):
             out.append(f"  {row['label'][:52]:52s} {p['central']:>7} {m['central']:>9.2f}  ({row['method']})")
     lt = res['reach']['leased_total']
     out.append('households leased: ' + ', '.join(f'FY{y} {v / 1e6:.2f}M' for y, v in lt.items() if y in ('2034', '2040', '2042')))
+    ps = res['pool_share']['target']
+    out.append('OUT-04-T1, share of very low-income renters assisted (pool flat / central / growing with households): ' + ', '.join(
+        f"FY{y} {v['share_pct']['flat']:.1f}% / {v['share_pct']['central']:.1f}% / {v['share_pct']['high']:.1f}% (goal {v['goal_pct']:.0f}%)" for y, v in ps.items()))
     rc = res['rents']['readings']['central']['fy2040']
     out.append(f"rents (FY2040, central): landlord capture ${rc['landlord_capture_tight'] + rc['landlord_capture_other']:.1f}B "
                f"of ${res['rents']['added_rent_subsidy']['fy2040']:.1f}B added subsidy; never added to the cost")

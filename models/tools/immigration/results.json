@@ -19,24 +19,24 @@
   "baseline_vintage": "current law as it will stand in January 2029 (dossiers/immigration/6-cost.md); the status line scales CBO's 2021 on-budget score of H.R. 6 (February 2021 baseline, EV-IMM-669), its off-budget part kept apart; the courts start from EOIR's FY2026 counts (EV-IMM-100, -102, -103); E-Verify's lines scale CBO and JCT's 2013 score (EV-IMM-394, -395)",
   "code": {
    "dossiers/care/tools/health_path.py": "06c23678f1d3c12ada7ea481102a9d92f3fb542d6d1f2374ede912bd46061b5e",
-   "models/tools/health-coverage/model.py": "f8a2a86023c0f3a38be1f84874564a2ed3dde53a89f24bf331fc7d2198effa5b",
+   "models/tools/health-coverage/model.py": "c91ec3bab56510740bac4554b77ea5e38ca9befee1c86b4f6ac47ba270d1ecf7",
    "models/tools/immigration/immigration_labor.py": "7cc17f9848baec8c0792f0db551e4be753d83bbf82477a93a0e5799debff2f2a",
    "models/tools/immigration/immigration_model.py": "90aa37c48a98cb9092823fb34fd680d370d278717b2042e4b6ce222b8df9cd57",
    "models/tools/immigration/immigration_path.py": "dc635672b43d1635b072dbfa8a44b01aa57941a66a7a03b87fdbba30021e4969",
-   "models/tools/immigration/immigration_run.py": "bf858cee900fdf76405ca0fd5e35b6595ab465519e5ebab2090813288e935d22"
+   "models/tools/immigration/immigration_run.py": "11cdc057adc178e59eab99a205984bd8e5a2eaf7afcb7b6c2666d554f8e05e21"
   },
   "commit": null,
   "disclaimer": "Project 2050 analysis of the evidence: not an official score or a benefit determination. It never stands in for a CBO or JCT estimate or for an agency's decision on an individual case.",
   "inputs": {
-   "models/tools/health-coverage/inputs.csv": "a394a7a04284c18ae3d452b2f7829ec245eb33de3cdf472092ad420f46855b5f",
-   "models/tools/health-coverage/results.json": "d0a31903368e07c5363bb931bb16f7c3f4e8478a90509fceb0d67fe3ccabecc3",
+   "models/tools/health-coverage/inputs.csv": "f350438f88a2fffa6becf104bc55e048e7cf1a54e8c35f0539ebe0b7e3d12192",
+   "models/tools/health-coverage/results.json": "e6c1486666b879a712f976c175a190a9cfc4c6d638736a8f9f183c2cab2b6a75",
    "models/tools/health-coverage/scenarios.csv": "92cf583c7b79d89eb1b023b7ecdfd21f05d43ea04226cb7348a3cbc2992af37a",
    "models/tools/immigration/labor.csv": "5437412b5692378c297d0366af2b168899185587e3ea1890484694c1dc51c907",
    "models/tools/immigration/parameters.csv": "981b58b76c2c48c725ad906d938d280f492a28bb7e9d721e037f534889783505",
    "models/tools/immigration/plan.csv": "b947f9c77ef082a04d82bfc5dc0422c6773c0cd1f5cb688df890c23a4526e222"
   },
   "model_id": "MOD-immigration",
-  "model_version": "0.3.0",
+  "model_version": "0.3.1",
   "price_basis": "nominal dollars (unit costs grown at price_growth from their price year)",
   "scenarios": [
    "central",

@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-immigration`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.3.1 (2026-12-17)
+
+No code change here: the results header records new hashes for the health coverage model it reads (`MOD-health-coverage` 0.4.0, which adds outputs and two input rows the immigration model does not use; PR #716).
+- **Results:** no figure moved.
+
 ## 0.3.0 (2026-12-08)
 
 - **New (R07-R17 stage 2, batch 5):** `care_streams()`, the care visa's rise from 50,000 to 75,000 a year (`DEC-2026-12-04-16`) and the early-educator stream of 25,000 a year (`DEC-2026-12-05-23`), both from 2030: the added workers' families in the single plan, priced as memo 6's coverage line on care's path at `lawful_added_cost_factor`, less the workers' on-budget taxes. New parameters `stream_people_per_worker` (1.5, range 1.2-1.8) and `stream_worker_tax_usd` ($3,000 in 2026 dollars, range $2,000-4,000), and the plan's `care_visa_added_k` and `early_educator_k` (25 each). `lines()` adds `streams` (an interface addition); `immigration_path.lines()` adds it and memo 8's filing-window line (A1-A4, `DEC-2026-12-05-28`; judgment, $2.75 billion over FY2030-33).

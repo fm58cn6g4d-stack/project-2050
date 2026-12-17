@@ -22,7 +22,7 @@ sys.path.insert(0, os.path.join(HERE, '..', '..'))
 import runlog  # noqa: E402  (models/runlog.py)
 
 MODEL_ID = 'MOD-health-coverage'
-VERSION = '0.3.0'  # CHANGELOG.md; the rule is in models/schema/README.md, "Versions"
+VERSION = '0.4.0'  # CHANGELOG.md; the rule is in models/schema/README.md, "Versions"
 STATUS = 'working'
 CODE = [os.path.join(HERE, 'model.py')]
 INPUTS = [os.path.join(HERE, 'inputs.csv'), os.path.join(HERE, 'scenarios.csv')]
@@ -637,13 +637,47 @@ def build_all(rows=None, scn=None, order=None):
                      'nhe_bn': (1 - w) * st[t]['nhe_bn'] + w * sp['nhe'] * gn[t]})
     unc = {n: uncertainty(rows, scn, n) for n in order if not n.startswith('_') and n != 'baseline_2029' and not scn[n].get('_hidden')}
     bench = benchmarks(rows, scn, results, m, I0)
+    tracked = uninsured_tracked(I0, results, unc)
     out = {'as_of': AS_OF, 'year': YEAR,
            'evidence_register': EVIDENCE_REGISTER, 'scenario_titles': {n: scn[n].get('_title', n) for n in order if not n.startswith('_')},
            'hidden': [n for n in order if scn[n].get('_hidden')],
            'baseline_checks': baseline_checks(I0, results['baseline_2029']),
            'growth': {'net_subsidy_cagr_2032_36': cagr}, 'results': results, 'fy2030_39': fy,
-           'staged_path_to_single_payer': path, 'uncertainty': unc, 'benchmarks': bench}
+           'staged_path_to_single_payer': path, 'uncertainty': unc, 'benchmarks': bench,
+           'uninsured_tracked': tracked}
     return out
+
+
+HOLDOUT_SHARES = (0.1, 0.25, 0.5)
+
+
+def uninsured_tracked(I, results, unc):
+    """OUT-03-T1 (uninsured 2% or lower in 2036; 5% in 2032) as a tracked figure (ledger WS-138, `DEC-2026-12-11-11`):
+    the uninsured share at the single plan's endpoint and on the staged path in 2032, with the model's range, all in
+    2032 terms (the model's representative year; it does not run 2036). And a case for states that stay out of the
+    opt-in (`DEC-2026-12-04-09`, hook (d)): their Medicaid and CHIP enrollees stay on Medicaid, which keeps its take-up
+    and renewals, so they are uninsured at a time at today's rate for the eligible, where the plan's automatic enrollment
+    would have covered them. The rate mixes years: CBO's 6.1 million uninsured eligible for Medicaid or CHIP is for 2036
+    (EV-CAR-058), the 70.7 million enrolled for 2032 (EV-CAR-051); CBO's 2036 enrollment is not among the inputs, and
+    enrollment grows little between them, so the rate is read as about 8%. Added on top of the endpoint's residual."""
+    pop = I['cbo_pop']
+    rate = I['cbo_unins_eligible_mcd'] / (I['cbo_medicaid'] + I['cbo_unins_eligible_mcd'])
+    eligible = I['cbo_medicaid'] / (1 - rate)            # enrollees and the eligible uninsured, 2032 terms
+
+    def point(n):
+        c = unc[n]['corners']
+        lo, hi = min(c[k]['unins'] for k in c), max(c[k]['unins'] for k in c)
+        u = results[n]['uninsured']
+        return {'uninsured_m': u, 'share_pct': 100 * u / pop, 'range_m': [lo, hi], 'range_pct': [100 * lo / pop, 100 * hi / pop]}
+    end = point('single_payer_project_central')
+    holdout = []
+    for sh in HOLDOUT_SHARES:
+        add = sh * eligible * rate
+        holdout.append({'holdout_share': sh, 'added_m': add, 'share_pct': end['share_pct'] + 100 * add / pop,
+                        'share_pct_at_range_top': end['range_pct'][1] + 100 * add / pop})
+    return {'terms': '2032 terms: the model\'s representative year; OUT-03-T1 reads 2036, the first full year after the endpoint',
+            'target_pct': {'2032': 5.0, '2036': 2.0}, 'endpoint': end, 'staged_2032': point('staged'),
+            'eligible_uninsured_rate': rate, 'holdout': holdout}
 
 
 def baseline_checks(I, base):
@@ -890,6 +924,24 @@ def md_results(out, rows):
     for n, u in out['uncertainty'].items():
         w(f"**{T[n]}**: " + '; '.join(f"`{t['input']}` {t['low_value']:g} to {t['high_value']:g} moves net federal change {t['fed_at_low']:+,.0f} to {t['fed_at_high']:+,.0f}" for t in u['tornado']) + '.')
         w('')
+    t = out['uninsured_tracked']
+    w('## The uninsured share, tracked (OUT-03-T1, ledger WS-138)')
+    w('')
+    w(f"Percent of CBO's 2032 population (355.2 million), {t['terms']}. Range: the lowest and highest uninsured count over the uncertainty corners.")
+    w('')
+    w('| Reading | Uninsured (M) | Share | Range | Target |')
+    w('| --- | --- | --- | --- | --- |')
+    for lab, k, tg in (('Single plan complete (the endpoint; 2036 is its first full year)', 'endpoint', '2036'), ('Staged path, 2032', 'staged_2032', '2032')):
+        e = t[k]
+        w(f"| {lab} | {e['uninsured_m']:.1f} | {e['share_pct']:.1f}% | {e['range_pct'][0]:.1f}-{e['range_pct'][1]:.1f}% | {t['target_pct'][tg]:.0f}% or lower |")
+    w('')
+    w(f"**States that stay out of the opt-in** (`DEC-2026-12-04-09`, hook (d)): their Medicaid and CHIP enrollees stay on Medicaid instead of the plan's automatic enrollment, so they are uninsured at a time at today's rate for the eligible, {100 * t['eligible_uninsured_rate']:.1f}% (CBO's 6.1 million eligible uninsured in 2036, EV-CAR-058, over its 70.7 million enrolled in 2032 plus them, EV-CAR-051: two years, since CBO's 2036 enrollment is not among the inputs). The booked plan assumes every state joins; which would stay out is unknown.")
+    w('')
+    w('| Enrollees in states that stay out | Added uninsured (M) | Endpoint share | At the range\'s top |')
+    w('| --- | --- | --- | --- |')
+    for h in t['holdout']:
+        w(f"| {h['holdout_share']:.0%} | {h['added_m']:.1f} | {h['share_pct']:.1f}% | {h['share_pct_at_range_top']:.1f}% |")
+    w('')
     w('## Benchmarks')
     w('')
     w(benchmark_table(out['benchmarks']))

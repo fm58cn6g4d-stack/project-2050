@@ -654,16 +654,16 @@
  "header": {
   "baseline_vintage": "CBO's February 2026 coverage baseline for 2032 (P.L. 119-21 in force, enhanced credits expired); CMS national health expenditure projections, 2024 base",
   "code": {
-   "models/tools/health-coverage/model.py": "f8a2a86023c0f3a38be1f84874564a2ed3dde53a89f24bf331fc7d2198effa5b"
+   "models/tools/health-coverage/model.py": "c91ec3bab56510740bac4554b77ea5e38ca9befee1c86b4f6ac47ba270d1ecf7"
   },
   "commit": null,
   "disclaimer": "Project 2050 analysis of the evidence: not an official score or a benefit determination. It never stands in for a CBO or JCT estimate or for an agency's decision on an individual case.",
   "inputs": {
-   "models/tools/health-coverage/inputs.csv": "a394a7a04284c18ae3d452b2f7829ec245eb33de3cdf472092ad420f46855b5f",
+   "models/tools/health-coverage/inputs.csv": "f350438f88a2fffa6becf104bc55e048e7cf1a54e8c35f0539ebe0b7e3d12192",
    "models/tools/health-coverage/scenarios.csv": "92cf583c7b79d89eb1b023b7ecdfd21f05d43ea04226cb7348a3cbc2992af37a"
   },
   "model_id": "MOD-health-coverage",
-  "model_version": "0.3.0",
+  "model_version": "0.4.0",
   "price_basis": "nominal dollars",
   "scenarios": [
    "baseline_2029",
@@ -5023,7 +5023,7 @@
      "unins": 21.36
     }
    },
-   "n_ranged_inputs": 89,
+   "n_ranged_inputs": 90,
    "tornado": [
     {
      "fed_at_high": 285.727,
@@ -5115,7 +5115,7 @@
      "unins": 26.7
     }
    },
-   "n_ranged_inputs": 89,
+   "n_ranged_inputs": 90,
    "tornado": [
     {
      "fed_at_high": 249.943,
@@ -5207,7 +5207,7 @@
      "unins": 10.656
     }
    },
-   "n_ranged_inputs": 86,
+   "n_ranged_inputs": 87,
    "tornado": [
     {
      "fed_at_high": 3619.235,
@@ -5299,7 +5299,7 @@
      "unins": 10.656
     }
    },
-   "n_ranged_inputs": 89,
+   "n_ranged_inputs": 90,
    "tornado": [
     {
      "fed_at_high": 4892.871,
@@ -5391,7 +5391,7 @@
      "unins": 20.933
     }
    },
-   "n_ranged_inputs": 89,
+   "n_ranged_inputs": 90,
    "tornado": [
     {
      "fed_at_high": 293.393,
@@ -5483,7 +5483,7 @@
      "unins": 20.506
     }
    },
-   "n_ranged_inputs": 89,
+   "n_ranged_inputs": 90,
    "tornado": [
     {
      "fed_at_high": 295.651,
@@ -5575,7 +5575,7 @@
      "unins": 18.898
     }
    },
-   "n_ranged_inputs": 89,
+   "n_ranged_inputs": 90,
    "tornado": [
     {
      "fed_at_high": 289.386,
@@ -5639,6 +5639,58 @@
     }
    ]
   }
+ },
+ "uninsured_tracked": {
+  "eligible_uninsured_rate": 0.079,
+  "endpoint": {
+   "range_m": [
+    0.0,
+    10.656
+   ],
+   "range_pct": [
+    0.0,
+    3.0
+   ],
+   "share_pct": 1.0,
+   "uninsured_m": 3.552
+  },
+  "holdout": [
+   {
+    "added_m": 0.61,
+    "holdout_share": 0.1,
+    "share_pct": 1.172,
+    "share_pct_at_range_top": 3.172
+   },
+   {
+    "added_m": 1.525,
+    "holdout_share": 0.25,
+    "share_pct": 1.429,
+    "share_pct_at_range_top": 3.429
+   },
+   {
+    "added_m": 3.05,
+    "holdout_share": 0.5,
+    "share_pct": 1.859,
+    "share_pct_at_range_top": 3.859
+   }
+  ],
+  "staged_2032": {
+   "range_m": [
+    9.265,
+    20.933
+   ],
+   "range_pct": [
+    2.608,
+    5.893
+   ],
+   "share_pct": 3.943,
+   "uninsured_m": 14.006
+  },
+  "target_pct": {
+   "2032": 5.0,
+   "2036": 2.0
+  },
+  "terms": "2032 terms: the model's representative year; OUT-03-T1 reads 2036, the first full year after the endpoint"
  },
  "year": 2032
 }

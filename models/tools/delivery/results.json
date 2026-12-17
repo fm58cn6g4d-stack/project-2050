@@ -10928,8 +10928,8 @@
    "dossiers/care/tools/workforce_demand.py": "7d89888bfb8187509670564bbb0d3773b801577b59c469e1e69843ece584f9a2",
    "models/tools/delivery/baaja.py": "702bed26e861d51974a1f22ca5f29e8515a6a8c536f83b4821175e8ca5fbd285",
    "models/tools/delivery/build_paths.py": "d88befe2e97aca2cba98da5eb2d75c1121408bdb05a3b6668f9f78c98eb3a3cd",
-   "models/tools/delivery/delivery_model.py": "d68618c81ec8abadbb0a018735b54de85a154ace44d8022d044269ecb488e8d5",
-   "models/tools/delivery/delivery_run.py": "9c22db50dad6fb26da96511d5d318505b73eee5cd09c6edb057bfe520cf35e62",
+   "models/tools/delivery/delivery_model.py": "4914754b653166f65e6e2813b979686fd08e4b513efec349ca1a0db4ddbca1f2",
+   "models/tools/delivery/delivery_run.py": "6d34e40bbe810c3bb3a69d3f6099f6b6fe02be99cd2653458d7f3005ebd0c628",
    "models/tools/delivery/demand_world.py": "7f0c27f66cb4d5fae424a6c5f9b3e633c6e5a802091951272c73879966e973d0",
    "models/tools/delivery/economy.py": "e8923fcd7f16f356077c662554c2743cc077ca53e804d73f4d304b2d35f1a447",
    "models/tools/delivery/institutions.py": "70247fbebe10af0ac5524a313c9a2e244958efb25eec88a715da611c00dd536d"
@@ -10950,10 +10950,10 @@
    "models/tools/delivery/parameters.csv": "73b65f7a73b86e0ca385170354438f3e4a1f90f2da01e75ffe21dedb09d3d2cb",
    "models/tools/delivery/physical_limits.csv": "ade42fbc4b226599b606361b5fcef8e8d91d30fa5b94d8abc43f6f2b8dfdc99f",
    "models/tools/delivery/spending_sort.csv": "b7893cdb344bb7646b28b8c5ff76e9c29f23c1df900511b84c629d7682a25801",
-   "models/tools/immigration/results.json": "ebd414db8cf4d698cdc25c434fefacc828ae367e505afc95565cabebfbdfa5e5"
+   "models/tools/immigration/results.json": "29c42787a7f87fdcba6f73e2e5b82fa6e45779c024baca68bf87ef73b74ceebb"
   },
   "model_id": "MOD-delivery",
-  "model_version": "0.16.0",
+  "model_version": "0.17.0",
   "price_basis": "not applicable (counts of workers)",
   "scenarios": [
    "central",
@@ -16732,6 +16732,463 @@
    ],
    "note": "staff on board at the end of each fiscal year; the record pace is the agency's own best sustained net growth (central, stress) or its best single year held every year (favourable). `status` reads the record as a percentage of the agency's size; `status_by_number` reads the same record as staff added a year"
   }
+ },
+ "outcome_care_jobs": {
+  "cases": {
+   "central": {
+    "first_year_80pct": 2038,
+    "first_year_all": 2040,
+    "meets_2040": true,
+    "meets_2045": true,
+    "need_k": 2835.6,
+    "years": {
+     "2036": {
+      "by_group": {
+       "early_ed": {
+        "filled_k": 367.739,
+        "need_k": 570.0
+       },
+       "home_care": {
+        "filled_k": 1501.547,
+        "need_k": 2265.6
+       }
+      },
+      "filled_k": 1869.286,
+      "share_pct": 65.922
+     },
+     "2037": {
+      "by_group": {
+       "early_ed": {
+        "filled_k": 426.929,
+        "need_k": 570.0
+       },
+       "home_care": {
+        "filled_k": 1775.911,
+        "need_k": 2265.6
+       }
+      },
+      "filled_k": 2202.84,
+      "share_pct": 77.685
+     },
+     "2038": {
+      "by_group": {
+       "early_ed": {
+        "filled_k": 487.938,
+        "need_k": 570.0
+       },
+       "home_care": {
+        "filled_k": 2067.784,
+        "need_k": 2265.6
+       }
+      },
+      "filled_k": 2555.722,
+      "share_pct": 90.13
+     },
+     "2039": {
+      "by_group": {
+       "early_ed": {
+        "filled_k": 550.819,
+        "need_k": 570.0
+       },
+       "home_care": {
+        "filled_k": 2265.6,
+        "need_k": 2265.6
+       }
+      },
+      "filled_k": 2816.419,
+      "share_pct": 99.324
+     },
+     "2040": {
+      "by_group": {
+       "early_ed": {
+        "filled_k": 570.0,
+        "need_k": 570.0
+       },
+       "home_care": {
+        "filled_k": 2265.6,
+        "need_k": 2265.6
+       }
+      },
+      "filled_k": 2835.6,
+      "share_pct": 100.0
+     },
+     "2041": {
+      "by_group": {
+       "early_ed": {
+        "filled_k": 570.0,
+        "need_k": 570.0
+       },
+       "home_care": {
+        "filled_k": 2265.6,
+        "need_k": 2265.6
+       }
+      },
+      "filled_k": 2835.6,
+      "share_pct": 100.0
+     },
+     "2042": {
+      "by_group": {
+       "early_ed": {
+        "filled_k": 570.0,
+        "need_k": 570.0
+       },
+       "home_care": {
+        "filled_k": 2265.6,
+        "need_k": 2265.6
+       }
+      },
+      "filled_k": 2835.6,
+      "share_pct": 100.0
+     },
+     "2043": {
+      "by_group": {
+       "early_ed": {
+        "filled_k": 570.0,
+        "need_k": 570.0
+       },
+       "home_care": {
+        "filled_k": 2265.6,
+        "need_k": 2265.6
+       }
+      },
+      "filled_k": 2835.6,
+      "share_pct": 100.0
+     },
+     "2044": {
+      "by_group": {
+       "early_ed": {
+        "filled_k": 570.0,
+        "need_k": 570.0
+       },
+       "home_care": {
+        "filled_k": 2265.6,
+        "need_k": 2265.6
+       }
+      },
+      "filled_k": 2835.6,
+      "share_pct": 100.0
+     },
+     "2045": {
+      "by_group": {
+       "early_ed": {
+        "filled_k": 570.0,
+        "need_k": 570.0
+       },
+       "home_care": {
+        "filled_k": 2265.6,
+        "need_k": 2265.6
+       }
+      },
+      "filled_k": 2835.6,
+      "share_pct": 100.0
+     }
+    }
+   },
+   "favourable": {
+    "first_year_80pct": 2036,
+    "first_year_all": 2036,
+    "meets_2040": true,
+    "meets_2045": true,
+    "need_k": 875.529,
+    "years": {
+     "2036": {
+      "by_group": {
+       "early_ed": {
+        "filled_k": 280.0,
+        "need_k": 280.0
+       },
+       "home_care": {
+        "filled_k": 595.529,
+        "need_k": 595.529
+       }
+      },
+      "filled_k": 875.529,
+      "share_pct": 100.0
+     },
+     "2037": {
+      "by_group": {
+       "early_ed": {
+        "filled_k": 280.0,
+        "need_k": 280.0
+       },
+       "home_care": {
+        "filled_k": 595.529,
+        "need_k": 595.529
+       }
+      },
+      "filled_k": 875.529,
+      "share_pct": 100.0
+     },
+     "2038": {
+      "by_group": {
+       "early_ed": {
+        "filled_k": 280.0,
+        "need_k": 280.0
+       },
+       "home_care": {
+        "filled_k": 595.529,
+        "need_k": 595.529
+       }
+      },
+      "filled_k": 875.529,
+      "share_pct": 100.0
+     },
+     "2039": {
+      "by_group": {
+       "early_ed": {
+        "filled_k": 280.0,
+        "need_k": 280.0
+       },
+       "home_care": {
+        "filled_k": 595.529,
+        "need_k": 595.529
+       }
+      },
+      "filled_k": 875.529,
+      "share_pct": 100.0
+     },
+     "2040": {
+      "by_group": {
+       "early_ed": {
+        "filled_k": 280.0,
+        "need_k": 280.0
+       },
+       "home_care": {
+        "filled_k": 595.529,
+        "need_k": 595.529
+       }
+      },
+      "filled_k": 875.529,
+      "share_pct": 100.0
+     },
+     "2041": {
+      "by_group": {
+       "early_ed": {
+        "filled_k": 280.0,
+        "need_k": 280.0
+       },
+       "home_care": {
+        "filled_k": 595.529,
+        "need_k": 595.529
+       }
+      },
+      "filled_k": 875.529,
+      "share_pct": 100.0
+     },
+     "2042": {
+      "by_group": {
+       "early_ed": {
+        "filled_k": 280.0,
+        "need_k": 280.0
+       },
+       "home_care": {
+        "filled_k": 595.529,
+        "need_k": 595.529
+       }
+      },
+      "filled_k": 875.529,
+      "share_pct": 100.0
+     },
+     "2043": {
+      "by_group": {
+       "early_ed": {
+        "filled_k": 280.0,
+        "need_k": 280.0
+       },
+       "home_care": {
+        "filled_k": 595.529,
+        "need_k": 595.529
+       }
+      },
+      "filled_k": 875.529,
+      "share_pct": 100.0
+     },
+     "2044": {
+      "by_group": {
+       "early_ed": {
+        "filled_k": 280.0,
+        "need_k": 280.0
+       },
+       "home_care": {
+        "filled_k": 595.529,
+        "need_k": 595.529
+       }
+      },
+      "filled_k": 875.529,
+      "share_pct": 100.0
+     },
+     "2045": {
+      "by_group": {
+       "early_ed": {
+        "filled_k": 280.0,
+        "need_k": 280.0
+       },
+       "home_care": {
+        "filled_k": 595.529,
+        "need_k": 595.529
+       }
+      },
+      "filled_k": 875.529,
+      "share_pct": 100.0
+     }
+    }
+   },
+   "stress": {
+    "first_year_80pct": null,
+    "first_year_all": null,
+    "meets_2040": false,
+    "meets_2045": false,
+    "need_k": 8837.132,
+    "years": {
+     "2036": {
+      "by_group": {
+       "early_ed": {
+        "filled_k": 237.862,
+        "need_k": 976.667
+       },
+       "home_care": {
+        "filled_k": 952.113,
+        "need_k": 7860.465
+       }
+      },
+      "filled_k": 1189.975,
+      "share_pct": 13.466
+     },
+     "2037": {
+      "by_group": {
+       "early_ed": {
+        "filled_k": 274.721,
+        "need_k": 976.667
+       },
+       "home_care": {
+        "filled_k": 1119.191,
+        "need_k": 7860.465
+       }
+      },
+      "filled_k": 1393.913,
+      "share_pct": 15.773
+     },
+     "2038": {
+      "by_group": {
+       "early_ed": {
+        "filled_k": 312.346,
+        "need_k": 976.667
+       },
+       "home_care": {
+        "filled_k": 1295.086,
+        "need_k": 7860.465
+       }
+      },
+      "filled_k": 1607.432,
+      "share_pct": 18.19
+     },
+     "2039": {
+      "by_group": {
+       "early_ed": {
+        "filled_k": 350.75,
+        "need_k": 976.667
+       },
+       "home_care": {
+        "filled_k": 1480.186,
+        "need_k": 7860.465
+       }
+      },
+      "filled_k": 1830.935,
+      "share_pct": 20.719
+     },
+     "2040": {
+      "by_group": {
+       "early_ed": {
+        "filled_k": 389.95,
+        "need_k": 976.667
+       },
+       "home_care": {
+        "filled_k": 1674.892,
+        "need_k": 7860.465
+       }
+      },
+      "filled_k": 2064.842,
+      "share_pct": 23.366
+     },
+     "2041": {
+      "by_group": {
+       "early_ed": {
+        "filled_k": 429.962,
+        "need_k": 976.667
+       },
+       "home_care": {
+        "filled_k": 1879.626,
+        "need_k": 7860.465
+       }
+      },
+      "filled_k": 2309.588,
+      "share_pct": 26.135
+     },
+     "2042": {
+      "by_group": {
+       "early_ed": {
+        "filled_k": 470.802,
+        "need_k": 976.667
+       },
+       "home_care": {
+        "filled_k": 2094.824,
+        "need_k": 7860.465
+       }
+      },
+      "filled_k": 2565.627,
+      "share_pct": 29.032
+     },
+     "2043": {
+      "by_group": {
+       "early_ed": {
+        "filled_k": 512.489,
+        "need_k": 976.667
+       },
+       "home_care": {
+        "filled_k": 2320.943,
+        "need_k": 7860.465
+       }
+      },
+      "filled_k": 2833.432,
+      "share_pct": 32.063
+     },
+     "2044": {
+      "by_group": {
+       "early_ed": {
+        "filled_k": 555.038,
+        "need_k": 976.667
+       },
+       "home_care": {
+        "filled_k": 2558.455,
+        "need_k": 7860.465
+       }
+      },
+      "filled_k": 3113.493,
+      "share_pct": 35.232
+     },
+     "2045": {
+      "by_group": {
+       "early_ed": {
+        "filled_k": 598.468,
+        "need_k": 976.667
+       },
+       "home_care": {
+        "filled_k": 2807.855,
+        "need_k": 7860.465
+       }
+      },
+      "filled_k": 3406.322,
+      "share_pct": 38.546
+     }
+    }
+   }
+  },
+  "lines": [
+   "HLT-9",
+   "FAM-2 under 3",
+   "FAM-2 pre-K"
+  ],
+  "target": "OUT-03-T2: about 80% of the 2.8 million added paid care workers filled by 2040; all by 2045"
  },
  "physical_limits": {
   "heat_pumps": {

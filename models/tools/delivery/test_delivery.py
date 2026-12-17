@@ -655,6 +655,35 @@ class DemandWorld(unittest.TestCase):
                     self.assertLessEqual(L[name][g]['peak_shortfall_k'], L['as_planned'][g]['peak_shortfall_k'] + 1e-9, (rd, g, name))
 
 
+class OutcomeCareJobs(unittest.TestCase):
+    """OUT-03-T2's reading (ledger WS-142): the share of the three care lines' need filled, 2036-2045."""
+    def test_need_is_the_care_lines_and_shares_are_bounded(self):
+        o = m.outcome_care_jobs()
+        for case, v in o['cases'].items():
+            need = sum(m.MATURE[l[3]][m.DEMAND_INDEX[case]] for l in m.LINES if l[0] in m.OUTCOME_CARE_LINES)
+            self.assertAlmostEqual(v['need_k'], need)
+            prev = -1
+            for y in m.OUTCOME_CARE_YEARS:
+                s = v['years'][y]['share_pct']
+                self.assertTrue(0 <= s <= 100 + 1e-9)
+                self.assertGreaterEqual(s, prev - 1e-9)      # supply only grows
+                prev = s
+
+    def test_2040_matches_the_group_balance(self):
+        # in 2040 every care line wants its full need, so the group balance's filled count is the same reading
+        o = m.outcome_care_jobs()
+        for case in m.CASES:
+            gb = {g: m.group_balance(g, case) for g in ('home_care', 'early_ed')}
+            filled = sum(sum(gb[l[2]]['years'][2040]['by_line'][l[0]]['filled'] for l in m.LINES if l[0] == lid)
+                         for lid in m.OUTCOME_CARE_LINES)
+            self.assertAlmostEqual(o['cases'][case]['years'][2040]['filled_k'], filled, places=6)
+
+    def test_central_case_meets_the_target(self):
+        c = m.outcome_care_jobs()['cases']['central']
+        self.assertTrue(c['meets_2040'])
+        self.assertTrue(c['meets_2045'])
+
+
 class Validation(unittest.TestCase):
     def test_table_has_no_problems(self):
         self.assertEqual(V.problems(validation_rows()), [])

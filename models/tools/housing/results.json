@@ -2203,19 +2203,19 @@
  "header": {
   "baseline_vintage": "current law as it will stand in January 2029, against the adopted baseline (CBO, February 2026) that dossiers/home/6-cost.md prices each provision over (ASM-INCREMENT); the subsidy starts from HUD's 2023 spending per voucher unit (EV-HOU-370); the pools from HUD's Worst Case Housing Needs 2025 (2023 data)",
   "code": {
-   "models/tools/housing/housing_model.py": "be78e044c50d200c966c6bfc8bf11ecf5057a0bffedba6134b7eb9882dbf9f31",
-   "models/tools/housing/housing_run.py": "936eab9be12cfdc308498168a24a7947b4a3974ab672e1eaf12bd68f9f90a435"
+   "models/tools/housing/housing_model.py": "3f200f64efdacf98fb38c88d2c547ca443fd8764758cf2675ba4e4374a89fa51",
+   "models/tools/housing/housing_run.py": "799b3f6210a587b69c1fee7133bdb8374b4649bf2f0e49ce9d40b6c3040d518d"
   },
   "commit": null,
   "disclaimer": "Project 2050 analysis of the evidence: not an official score or a benefit determination. It never stands in for a CBO or JCT estimate or for an agency's decision on an individual case.",
   "inputs": {
-   "models/tools/housing/market.csv": "aeb737f321388cb1ddd1a8fa9d038e8d3a966527b427841d6a86948299e2c8f1",
+   "models/tools/housing/market.csv": "3d0f63062e91e473b42ed1ce6fce9b07cde80419bd1d539405ef67501651f5e3",
    "models/tools/housing/parameters.csv": "c4a7e697ff5a7068d9149d4ebb042bc3ab4eb8d565066aa5dbd059f3ada2979d",
    "models/tools/housing/plan.csv": "1b7f2b8f9f7e457f828e055ed42d5c962e044539852cb819f60044761fbe94e7",
    "models/tools/housing/published.csv": "36f978237572d2644fee655d0b22b123901db530396a910b2300dc69f6d71de7"
   },
   "model_id": "MOD-housing",
-  "model_version": "0.1.0",
+  "model_version": "0.2.0",
   "price_basis": "nominal dollars",
   "scenarios": [
    "central",
@@ -2262,6 +2262,236 @@
   }
  },
  "leased_share": "as in parameters.csv (0.9 central)",
+ "pool_share": {
+  "assisted_2023": 5359200.0,
+  "growth_a_year": {
+   "central": 0.0037,
+   "flat": 0.0,
+   "high": 0.0074,
+   "low": -0.0052
+  },
+  "leased": {
+   "0.75": {
+    "2030": {
+     "assisted": 5359200.0,
+     "plan_leased": 0.0,
+     "pool": {
+      "central": 19641262.6169,
+      "flat": 19140000.0,
+      "high": 20153735.7117,
+      "low": 18454078.7526
+     },
+     "share_pct": {
+      "central": 27.2854,
+      "flat": 28.0,
+      "high": 26.5916,
+      "low": 29.0407
+     }
+    },
+    "2032": {
+     "assisted": 5827950.0,
+     "plan_leased": 468750.0,
+     "pool": {
+      "central": 19786876.8491,
+      "flat": 19140000.0,
+      "high": 20453114.6188,
+      "low": 18262655.3318
+     },
+     "share_pct": {
+      "central": 29.4536,
+      "flat": 30.4491,
+      "high": 28.4942,
+      "low": 31.9118
+     }
+    },
+    "2034": {
+     "assisted": 6221700.0,
+     "plan_leased": 862500.0,
+     "pool": {
+      "central": 19933570.6202,
+      "flat": 19140000.0,
+      "high": 20756940.7277,
+      "low": 18073217.5386
+     },
+     "share_pct": {
+      "central": 31.2122,
+      "flat": 32.5063,
+      "high": 29.9741,
+      "low": 34.425
+     }
+    },
+    "2036": {
+     "assisted": 6671700.0,
+     "plan_leased": 1312500.0,
+     "pool": {
+      "central": 20081351.9333,
+      "flat": 19140000.0,
+      "high": 21065280.1006,
+      "low": 17885744.776
+     },
+     "share_pct": {
+      "central": 33.2234,
+      "flat": 34.8574,
+      "high": 31.6715,
+      "low": 37.3018
+     }
+    },
+    "2038": {
+     "assisted": 7076012.5,
+     "plan_leased": 1716812.5,
+     "pool": {
+      "central": 20230228.8513,
+      "flat": 19140000.0,
+      "high": 21378199.7808,
+      "low": 17700216.6609
+     },
+     "share_pct": {
+      "central": 34.9774,
+      "flat": 36.9698,
+      "high": 33.0992,
+      "low": 39.977
+     }
+    },
+    "2040": {
+     "assisted": 7703262.5,
+     "plan_leased": 2344062.5,
+     "pool": {
+      "central": 20380209.4967,
+      "flat": 19140000.0,
+      "high": 21695767.8078,
+      "low": 17516613.0214
+     },
+     "share_pct": {
+      "central": 37.7978,
+      "flat": 40.2469,
+      "high": 35.5058,
+      "low": 43.9769
+     }
+    }
+   },
+   "central": {
+    "2030": {
+     "assisted": 5359200.0,
+     "plan_leased": 0.0,
+     "pool": {
+      "central": 19641262.6169,
+      "flat": 19140000.0,
+      "high": 20153735.7117,
+      "low": 18454078.7526
+     },
+     "share_pct": {
+      "central": 27.2854,
+      "flat": 28.0,
+      "high": 26.5916,
+      "low": 29.0407
+     }
+    },
+    "2032": {
+     "assisted": 5921700.0,
+     "plan_leased": 562500.0,
+     "pool": {
+      "central": 19786876.8491,
+      "flat": 19140000.0,
+      "high": 20453114.6188,
+      "low": 18262655.3318
+     },
+     "share_pct": {
+      "central": 29.9274,
+      "flat": 30.9389,
+      "high": 28.9526,
+      "low": 32.4252
+     }
+    },
+    "2034": {
+     "assisted": 6394200.0,
+     "plan_leased": 1035000.0,
+     "pool": {
+      "central": 19933570.6202,
+      "flat": 19140000.0,
+      "high": 20756940.7277,
+      "low": 18073217.5386
+     },
+     "share_pct": {
+      "central": 32.0775,
+      "flat": 33.4075,
+      "high": 30.8051,
+      "low": 35.3794
+     }
+    },
+    "2036": {
+     "assisted": 6934200.0,
+     "plan_leased": 1575000.0,
+     "pool": {
+      "central": 20081351.9333,
+      "flat": 19140000.0,
+      "high": 21065280.1006,
+      "low": 17885744.776
+     },
+     "share_pct": {
+      "central": 34.5305,
+      "flat": 36.2288,
+      "high": 32.9177,
+      "low": 38.7694
+     }
+    },
+    "2038": {
+     "assisted": 7257375.0,
+     "plan_leased": 1898175.0,
+     "pool": {
+      "central": 20230228.8513,
+      "flat": 19140000.0,
+      "high": 21378199.7808,
+      "low": 17700216.6609
+     },
+     "share_pct": {
+      "central": 35.8739,
+      "flat": 37.9173,
+      "high": 33.9475,
+      "low": 41.0016
+     }
+    },
+    "2040": {
+     "assisted": 8010075.0,
+     "plan_leased": 2650875.0,
+     "pool": {
+      "central": 20380209.4967,
+      "flat": 19140000.0,
+      "high": 21695767.8078,
+      "low": 17516613.0214
+     },
+     "share_pct": {
+      "central": 39.3032,
+      "flat": 41.8499,
+      "high": 36.92,
+      "low": 45.7284
+     }
+    }
+   }
+  },
+  "pool_2023": 19140000.0,
+  "run_leased_share": "as in parameters.csv (0.9 central)",
+  "stage2_cap": 810000.0,
+  "target": {
+   "2036": {
+    "goal_pct": 35.0,
+    "share_pct": {
+     "central": 34.5305,
+     "flat": 36.2288,
+     "high": 32.9177,
+     "low": 38.7694
+    }
+   },
+   "2040": {
+    "goal_pct": 40.0,
+    "share_pct": {
+     "central": 39.3032,
+     "flat": 41.8499,
+     "high": 36.92,
+     "low": 45.7284
+    }
+   }
+  }
+ },
  "reach": {
   "by_income_band": [
    {
