@@ -59,10 +59,9 @@ JCT_NET = {'lo': 0.82, 'mid': 0.79, 'hi': 0.76}
 
 
 def above_line_share(exemption_m):
-    """Share of the taxed death gains above the $1M income line."""
-    if exemption_m >= 1:
-        return 1.0
-    return kept(1) / kept(exemption_m) if exemption_m else kept(1)
+    """Share of the taxed death gains above the $1M income line: exempt gains do not fill the band, so on this
+    gains-only reading the line falls at exemption + $1M of gains (Codex review of #719, finding 3)."""
+    return kept(exemption_m + 1) / kept(exemption_m)
 
 
 def rates_at_death(exemption_m, case, pts=None):
@@ -81,7 +80,7 @@ def rates_at_death(exemption_m, case, pts=None):
 RATE_PART = {'lo': 38 * 0.40, 'mid': 39 * 0.475, 'hi': 40 * 0.55}
 STACK = {'lo': 9 / 40, 'mid': 20 / 40, 'hi': 30 / 40}
 _OTHER = {'lo': 'hi', 'mid': 'mid', 'hi': 'lo'}
-HS3_OWN = {c: max(0.0, RATE_PART[c] - rates_at_death(5, _OTHER[c], pts=0.208)) for c in RATE_PART}
+HS3_OWN = {c: max(0.0, RATE_PART[c] - rates_at_death(5, _OTHER[c], pts=0.208 * above_line_share(5))) for c in RATE_PART}
 HS3_LIFE = {c: HS3_OWN[c] * STACK[c] for c in RATE_PART}
 
 
