@@ -24,9 +24,8 @@ Updated December 17, 2026, about 06:35 UTC, by the Claude lead `session_01UQzgBx
 - **The C43/HS3 check** (#717) and **the HS3-G6 joint re-estimate** (#719) merged. C43 is booked about right. The HS3-G6 gap is mostly design: G6 was priced with no exemption. **Espen answered at about 07:20 UTC: "Keep it broad"** (`DEC-2026-12-17-04`, this PR). The re-estimate books about −$12.8B in FY2040, taking FY2056 debt to about 99.8% (range 98.0-100.8%). It comes after a household run for heirs below the top fifth, and the low end is carried as a named yield risk.
 - Owed from #717: HS3's yield risk in the settlement's part 5 and the risk register; a scenario-app step to fix the C43 and HS3 cards' "under-booked" text and `top_income.py`'s check. Owed from #718's review: restore "with the supporting levers" to `DEC-2026-12-04-23`'s status note if the word count allows.
 - **Two follow-ups book these** after this PR merges: EDU-10.03's fixed amount, and the January 1 dates in the transportation model and MR1's note. Both are small, the two netting to about +0.02 point; each counts toward the 0.25-point sum of small bookings.
-- **Workers, both report-back the lead:**
+- **Worker, report-back the lead:**
   - the outcomes follow-ups (board Next item 2): `session_01UQzgBuPy9Fv3sdPfCmg8ob`, started 06:13 UTC;
-  - the C43/HS3 under-booking check (item 3): `session_01UQzgBw2Pfetyv2egJYThoY`, started 06:22 UTC.
 - **Next when the cap allows:** the two follow-ups above, then a proposed short list of education and transportation priority pieces for L4, for Espen.
 
 ### Lead picture: December 14, about 19:15 UTC
