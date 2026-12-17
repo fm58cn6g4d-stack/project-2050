@@ -488,6 +488,40 @@ def reach(case='central', leased=None):
             'existing_voucher_households_2023': M['voucher_households_m'] * 1e6}
 
 
+# ------------------------------------------------------------------ OUT-04-T1: the pool and the share assisted
+POOL_YEARS = (2030, 2032, 2034, 2036, 2038, 2040)
+
+
+def pool_share(leased=None):
+    """OUT-04-T1 (40% of very low-income renter households assisted in 2040; 35% in 2036), ledger WS-139: the eligible
+    pool by year (2023's count grown at `vli_pool_growth`, its low, central and high, and held flat) and the share assisted, today's
+    programs held at their 2023 count plus the plan's households leased (stage 2's three counts capped at the financing
+    settlement's 810,000, `DEC-2026-11-24-09`, which `reach` does not apply). At the leased share given (default the
+    parameters', 0.90 central) and at the dossier's 0.75 case."""
+    M = {r['id']: r for r in _read(MARKET)}
+    v = lambda k: float(M[k]['value'])   # noqa: E731
+    pool23, base = v('vli_renters_2023_m') * 1e6, v('vli_renters_2023_m') * 1e6 * v('vli_assisted_share_2023')
+    g = {'low': float(M['vli_pool_growth']['low']), 'flat': 0.0, 'central': v('vli_pool_growth'),
+         'high': float(M['vli_pool_growth']['high'])}
+    cap = v('stage2_cap_fy2040')
+    out = {'pool_2023': pool23, 'assisted_2023': base, 'stage2_cap': cap, 'growth_a_year': g, 'leased': {}}
+    out['run_leased_share'] = 'as in parameters.csv (0.9 central)' if leased is None else leased
+    for key, s in (('central', leased), ('0.75', 0.75)):   # 'central': the run's own leased share
+        _, pr = rental(load('central'), s)
+        rows = {}
+        for y in POOL_YEARS:
+            s2 = min(sum(pr[k]['leased_end'][y] for k in ('stage2', 'wider', 'restated')), cap)
+            plan = pr['4a']['leased_end'][y] + s2 + sum(pr[k]['leased_end'][y] for k in ('stage3', 'stage3_older'))
+            pools = {c: pool23 * (1 + r) ** (y - 2023) for c, r in g.items()}
+            rows[str(y)] = {'plan_leased': plan, 'assisted': base + plan, 'pool': pools,
+                            'share_pct': {c: 100 * (base + plan) / p for c, p in pools.items()}}
+        out['leased'][key] = rows
+    t = out['leased']['central']
+    out['target'] = {'2036': {'goal_pct': 35.0, 'share_pct': t['2036']['share_pct']},
+                     '2040': {'goal_pct': 40.0, 'share_pct': t['2040']['share_pct']}}
+    return out
+
+
 # ------------------------------------------------------------------ rents where supply is short
 def rents(leased=None):
     """Landlord capture and spillover ranges on the added rent subsidy in tight markets: reported beside the cost,

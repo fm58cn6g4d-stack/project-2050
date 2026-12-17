@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-delivery`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.17.0 (2026-12-17)
+
+OUT-03-T2's reading (ledger WS-142, `DEC-2026-12-11-11`): `outcome_care_jobs()` adds `outcome_care_jobs` to the results, the share of the three care lines' need (home care, under-3 care, pre-K: 2.84 million in the central case) filled in each year 2036-2045 by case, with the first year each case reaches 80% and all of it. Filled is the smaller of a group's need and what it can add by the year (`feasible`, extended past 2040 at the same growth). The decided dates (`DEC-2026-12-04-15`, `DEC-2026-12-08-01`) all fall by 2039, so the 2040 and 2045 readings are the same on the old and the new schedule; the workforce ramps still carry the dates the findings note assessed (0.14.0).
+- **Results:** a new output only; no existing figure moves. Central: 66% in 2036, 90% in 2038, all of it in 2040 (the target: 80% by 2040, all by 2045, met). Favourable: all of it from 2036. Stress (an 8.8 million need at the low ceilings): 23% in 2040 and 39% in 2045. A results change, so a minor version.
+
 ## 0.16.0 (2026-12-16)
 
 The education booking (stage I step I-4, PR #710; `DEC-2026-12-16-01`, `-03`): the model reads the budget model's re-booked education rows. The spending sort adds EDU-5.02, 5.04 and 5.06 (grants to students), EDU-6 (agency staff and systems), EDU-10.03 (services bought) and the revenue row EDU-5.05 (with the broad-based income tax lines). No code or interface change.

@@ -400,6 +400,40 @@ def care_pool():
     return dict(groups=list(POOL), employment_2025_k=tot, cases=out)
 
 
+# OUT-03-T2 (charter/outcomes.md): about 80% of the 2.8 million added paid care workers filled by 2040, all of them by
+# 2045. The need is the three care lines' mature need (home care, under-3 care, pre-K); nurses and physicians are
+# counted apart, as the target does. Ledger WS-142 (`DEC-2026-12-11-11`).
+OUTCOME_CARE_LINES = ('HLT-9', 'FAM-2 under 3', 'FAM-2 pre-K')
+OUTCOME_CARE_YEARS = tuple(range(2036, 2046))
+
+
+def outcome_care_jobs():
+    """The share of the care need filled, by case and year, 2036-2045: in each worker group, filled is the smaller of the
+    group's need at maturity and what it can add by that year (`feasible`, extended past 2040 at the same growth). The
+    decided dates (long-term care from January 2036, everyone served by January 2039, `DEC-2026-12-08-01`; pre-K for every
+    3-year-old in 2036-37 and the under-3 place in 2037-38, `DEC-2026-12-04-15`) all fall by 2039, so every line wants its
+    full need from 2039 on; before that the share is read against the full need, not the year's ramp, so it says how
+    much of the target is staffed, not whether the year's schedule is met."""
+    lines = [l for l in LINES if l[0] in OUTCOME_CARE_LINES]
+    out = {}
+    for case in CASES:
+        need = {}
+        for l in lines:
+            need[l[2]] = need.get(l[2], 0.0) + MATURE[l[3]][DEMAND_INDEX[case]]
+        total = sum(need.values())
+        years = {}
+        for y in OUTCOME_CARE_YEARS:
+            filled = {g: max(0.0, min(n, feasible(g, y, case))) for g, n in need.items()}
+            years[y] = dict(filled_k=sum(filled.values()), share_pct=100 * sum(filled.values()) / total,
+                            by_group={g: dict(need_k=need[g], filled_k=filled[g]) for g in need})
+        first_80 = next((y for y in OUTCOME_CARE_YEARS if years[y]['share_pct'] >= 80 - 1e-9), None)
+        first_all = next((y for y in OUTCOME_CARE_YEARS if years[y]['share_pct'] >= 100 - 1e-9), None)
+        out[case] = dict(need_k=total, years=years, first_year_80pct=first_80, first_year_all=first_all,
+                         meets_2040=years[2040]['share_pct'] >= 80 - 1e-9, meets_2045=years[2045]['share_pct'] >= 100 - 1e-9)
+    return dict(target='OUT-03-T2: about 80% of the 2.8 million added paid care workers filled by 2040; all by 2045',
+                lines=list(OUTCOME_CARE_LINES), cases=out)
+
+
 def remedies():
     """What would make each worker group fit (central demand): how many years later its lines' schedules would have to
     run to fit the central and the high growth ceiling, and the largest shortfall on the plan's own schedule."""
@@ -450,6 +484,7 @@ def run():
                      central_building_demand_2036_k=sum(res['central']['groups'][g]['years'][2036]['demand'] for g in BUILD_GROUPS),
                      immigration_added_2036_k=imm['central'][2036] * 1e3),
         care_pool=care_pool(),
+        outcome_care_jobs=outcome_care_jobs(),
         remedies=remedies(),
         institutions=dict(hiring=INST.hiring_calendar(share=p('hiring_pace_share'), tight_share=p('tight_share')),
                           change_load=INST.change_load(raised=int(p('change_load_raised')), high=int(p('change_load_high')))),

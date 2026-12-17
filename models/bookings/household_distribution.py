@@ -297,14 +297,62 @@ def build(extra=None):
             for g in FIFTHS:
                 yearly[y][g] += r['path'].get(y, 0.0) * 1e9 * sh[g] / (D.HH * 0.2)
     shocks = income_shocks()
+    # ---- the household-type goals by year (OUT-04-T2, OUT-11-T2 and B3's own path), only for the note: a full run of a
+    # scenario reads B3 and F2 on the window as before
+    by_year = None if extra else goals_by_year(D, rows, H, base, HF, P, old, metro)
     hh2040 = None
     if extra:   # A2's input from a scenario (step 7): each household's FY2040 change in cash, as spread above
         r40 = {rid: dict(r, parts=[(k, c * r.get('y2040', 0.0) * 10 / 1000) for k, c in r['fracs']])
                for rid, r in extra.items() if ROW_CHANNEL[rid] in A2_CHANNELS and r.get('y2040')}
         hh2040 = spread(D, r40, H, base)[0] if r40 else {h['hh']: 0.0 for h in H}
-    return dict(hh2040=hh2040, lev=lev, ch=ch, pf=pf, sub=sub, rural_q=rural_q, yearly=yearly, series=series, add_y=add_y, shocks=shocks,
+    return dict(by_year=by_year, hh2040=hh2040, lev=lev, ch=ch, pf=pf, sub=sub, rural_q=rural_q, yearly=yearly, series=series, add_y=add_y, shocks=shocks,
                 pub={g: R['pub'][g] for g in FIFTHS}, delta={g: R['delta'][g] for g in FIFTHS}, grow=grow,
                 fb40=R['fallback'][2040], n_rows=len(rows), e2d=(amt, e2d_path))
+
+
+def _row_amount(D, rid):
+    for r_, _, _, a, _, _ in D.ROWS:
+        if r_ == rid:
+            return a
+    return D.OPTIONS[rid][1] if rid in D.OPTIONS else None
+
+
+def goals_by_year(D, rows, H, base, HF, P, old, metro):
+    """The household-type goals read in each year FY2030-39, by the method of the B3 guard's memo
+    (`dossiers/foundations/fair-financing/memos/R07-R17-stage2-b10-b3-guard-pricing.py`, which printed B3 by year): every
+    Q-G row reweighted by its own year path (`d3.annual_fraction`, scaled so the ten years average to the window's
+    amount), each loss line drawn on that year's income (nominal GDP per household; past FY2036 on the path to FY2040's
+    growth); rows added outside Q-G stay flat. Returns, by year: B3 (`DEC-2026-12-08-02`); OUT-04-T2, renter households
+    in Q1-Q4 losing more than 3% of income (no more than 5%, `DEC-2026-12-11-04`); OUT-11-T2, the share of rural and of
+    metro households in Q1-Q4 losing anything and coming out ahead (rural at least as likely to come out ahead,
+    `DEC-2026-12-11-05`)."""
+    ig40 = HF.keys()[4]['grow']
+    gph = {y: P.per_household('gdp', y, 2029) for y in range(2030, 2037)}
+    for y in range(2037, 2041):
+        gph[y] = gph[2036] * (ig40 / gph[2036]) ** ((y - 2036) / 4)
+    af = {}
+    for rid in rows:
+        amt = _row_amount(D, rid)
+        a = {y: D.annual_fraction(rid, amt, y) for y in YEARS} if amt else None
+        tot = sum(a.values()) if a else 0
+        af[rid] = {y: (a[y] / (tot / 10) if tot else 1.0) for y in YEARS}
+    q14 = [h for h in H if h['g5'] <= 4]
+    sel = {'b3': [h for h in q14 if h['children'] == 0 and h['wages'] > 0 and not old.get(h['hh'])],
+           'renters': [h for h in q14 if h['tenure'] == 2],
+           'rural': [h for h in q14 if metro.get(h['hh']) == 2],
+           'metro': [h for h in q14 if metro.get(h['hh']) == 1]}
+    wt = {k: sum(h['weight'] for h in S) for k, S in sel.items()}
+    out = {}
+    for y in YEARS:
+        ry = {rid: dict(r, parts=[(k, tn * af[rid][y]) for k, tn in r['parts']]) for rid, r in rows.items()}
+        net, _ = spread(D, ry, H, base)
+        over3 = lambda S: 100 * sum(h['weight'] for h in S if net[h['hh']] < -B3_LINE * max(h['expanded'] * gph[y], 1.0))  # noqa: E731
+        lose = lambda S: 100 * sum(h['weight'] for h in S if net[h['hh']] < 0)  # noqa: E731
+        ahead = lambda S: 100 * sum(h['weight'] for h in S if net[h['hh']] > 0)  # noqa: E731
+        out[y] = dict(b3=over3(sel['b3']) / wt['b3'], renters_over3=over3(sel['renters']) / wt['renters'],
+                      rural_lose=lose(sel['rural']) / wt['rural'], metro_lose=lose(sel['metro']) / wt['metro'],
+                      rural_ahead=ahead(sel['rural']) / wt['rural'], metro_ahead=ahead(sel['metro']) / wt['metro'])
+    return dict(years=out, flat=sorted(rid for rid in rows if all(v == 1.0 for v in af[rid].values())))
 
 
 SHOCKS = (('Single worker', 'single', 1, 0, 55_000, 25_000), ('Couple, two children', 'joint', 4, 2, 110_000, 60_000),
@@ -518,6 +566,32 @@ def markdown(d):
           'the reconciliation: $139-$390 a household a year by fifth), a rural household in the bottom four fifths '
           'would pay at most a few hundred dollars more a year, small against the averages above, but enough to matter '
           'to a low-income household with a long commute.', '']
+
+    # the household-type goals by year
+    if d.get('by_year'):
+        by = d['by_year']['years']
+        L += ['### The household-type goals by year, Q1-Q4 households (FY2030-39)', '',
+              'Espen\'s December 11 goals for renters (OUT-04-T2, `DEC-2026-12-11-04`) and rural households (OUT-11-T2, '
+              '`-05`) are read on the decade average above and in each year here; B3 is shown beside them. Each row of '
+              'the plan is reweighted by its own year path and each loss line is drawn on that year\'s income, the method '
+              'of the B3 guard\'s memo (`../memos/R07-R17-stage2-b10-b3-guard-pricing.py`); %d rows added outside Q-G stay '
+              'flat. The decade average above spreads the window\'s amounts evenly, so it is not the mean of these years.' % len(d['by_year']['flat']), '',
+              '| FY | B3: working-age, no children, losing over 3% | Renters losing over 3% (goal: 5% or fewer) | Rural losing anything | Metro losing anything | Rural no less likely to come out ahead? |',
+              '| --- | ---: | ---: | ---: | ---: | --- |']
+        for yr in YEARS:
+            v = by[yr]
+            L.append('| %d | %.1f%% | %.1f%% | %.1f%% | %.1f%% | %s |' % (
+                yr, v['b3'], v['renters_over3'], v['rural_lose'], v['metro_lose'],
+                'yes' if v['rural_ahead'] >= v['metro_ahead'] - 1e-9 else 'no (%.1f%% ahead against %.1f%%)' % (v['rural_ahead'], v['metro_ahead'])))
+        rmax = max(YEARS, key=lambda yr: by[yr]['renters_over3'])
+        miss_r = [yr for yr in YEARS if by[yr]['renters_over3'] > 5.0 + 1e-9]
+        miss_u = [yr for yr in YEARS if by[yr]['rural_ahead'] < by[yr]['metro_ahead'] - 1e-9]
+        L += ['', '- **Renters (OUT-04-T2):** %s; the highest year is FY%d (%.1f%%). A few tenths of a point may be survey '
+                  'noise (part 5).' % ('met in every year' if not miss_r else 'over 5% in FY' + ', FY'.join(str(yr) for yr in miss_r),
+                                       rmax, by[rmax]['renters_over3']),
+              '- **Rural households (OUT-11-T2):** %s. "Ahead" is a net gain above zero; a household with no change is '
+              'neither ahead nor losing.' % ('rural households in Q1-Q4 are at least as likely as metro ones to come out ahead in every year'
+                                             if not miss_u else 'rural households are less likely to come out ahead in FY' + ', FY'.join(str(yr) for yr in miss_u)), '']
 
     # cash flow by year
     y = d['yearly']
