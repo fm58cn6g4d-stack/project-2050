@@ -24,7 +24,10 @@ import math
 FY40_GDP = 20.0 / 0.000369          # $B; #717: $20B = 0.0369% of FY2040 GDP (about $54.2T)
 
 BOOKED = {'HS3': 45.0, 'G6': 91.6}
-BOOKED['pair'] = BOOKED['HS3'] + BOOKED['G6']
+# GX takes 15% of G6 (with G11, G9 and H1b) for overlap and avoidance (ASM-LEDGER-GX). It is kept at 15% of whatever
+# the death-gains revenue is, on both sides, so the gaps below are net of it.
+GX = 0.15
+BOOKED['pair'] = BOOKED['HS3'] + BOOKED['G6'] * (1 - GX)
 
 # 1. G6 at JCT's score, carried from FY2034 to FY2040: central on the booked row's own growth (4.4% a year); low 3.1% a
 #    year (below nominal GDP); high 6.5% a year (between GDP and JCT's own 8.3% a year over FY2029-34).
@@ -68,18 +71,20 @@ def joint(exemption_m, case):
     g6 = base * (1 - ESTATE_TRIM[case])
     pts = 0.186 * above_line_share(exemption_m) + 0.032
     extra = base * pts / 0.238 * EXTRA_KEPT[case] * (1 - EXTRA_DEDUCT[case])
-    return g6, extra, HS3_LIFE[case]
+    return g6 * (1 - GX), extra * (1 - GX), HS3_LIFE[case]
 
 
 DESIGNS = [('L: no exemption beyond current exclusions (as priced)', 0),
+           ('L2: $250,000 a person (power law, low confidence)', 0.25),
            ('M: $1M a person', 1),
            ('T: $5M a person, portable (Treasury)', 5),
            ('T2: $10M a couple, read as one', 10)]
 
 
 def main():
-    print('FY2040 GDP about $%.0fB. Booked: HS3 $%.1fB + G6 $%.1fB = $%.1fB (G6 before GX)' % (
-        FY40_GDP, BOOKED['HS3'], BOOKED['G6'], BOOKED['pair']))
+    print('FY2040 GDP about $%.0fB. Booked: HS3 $%.1fB + G6 $%.1fB less GX 15%% = $%.1fB (before GX $%.1fB)' % (
+        FY40_GDP, BOOKED['HS3'], BOOKED['G6'], BOOKED['pair'], BOOKED['HS3'] + BOOKED['G6']))
+    print('All figures below are net of GX\'s 15% on the death-gains parts.')
     print('JCT alternative 2 carried to FY2040: lo %.1f, mid %.1f, hi %.1f' % (JCT40['lo'], JCT40['mid'], JCT40['hi']))
     print('Exemption kept shares: ' + ', '.join('$%sM %.2f' % (x, kept(x)) for x in (0, 1, 2.22, 5, 10)))
     print('\n%-52s %21s %21s %21s %21s %10s' % ('G6 design', 'G6 at JCT rates', 'rates at death', 'HS3 lifetime',
