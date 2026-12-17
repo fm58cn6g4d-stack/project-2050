@@ -28,4 +28,4 @@ Evidence register: `evidence.json` (EV-MOV-001 to 099 section 1; 100 to 199 tran
 
 ## Open questions for Espen
 
-None open. Espen decided the memo set and the eight points as recommended on November 10, 2026 (`DEC-2026-11-10-08`). The open items left are for the settlement, not decisions: the 2028 extension's transfer size (`6-cost.md`) and the household fuel-tax burden for the fairness test (`7-validation.md`). The FY2040 booking is settled (`DEC-2026-11-12-08`, `-10`). Fuel taxes may be revisited when the dossier is next opened (`DEC-2026-11-10-14`).
+None open. Espen decided the memo set and the eight points as recommended on November 10, 2026 (`DEC-2026-11-10-08`). The open items left are for the settlement, not decisions: the 2028 extension's transfer size (`6-cost.md`) and the household fuel-tax burden for the fairness test (`7-validation.md`). The FY2040 booking is settled (`DEC-2026-11-12-08`, `-10`). The fuel-tax revisit (`DEC-2026-11-10-14`) is [memo 7](memos/7-fuel-tax-revisit.md), for Espen: keep, delay three years, index only, or extend today's rates; recommended: keep, with each step dated January 1. Until Espen answers, memo 1 A stands as booked.

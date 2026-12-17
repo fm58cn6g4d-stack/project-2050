@@ -11,4 +11,10 @@ Role: the one set of transportation decisions for Espen, sent together so they c
 | [5](5-conditions-on-states.md) | How hard to push states toward repair | B: a lower federal share for new lanes; condition trends and lifecycle analyses published, with a review |
 | [6](6-passenger-rail.md) | How much passenger rail, and how money waits for readiness | A: $254.03B with the gates and caps (as chosen) |
 
+**A later memo, for Espen (not decided).** Memo 7 revisits memo 1's fuel-tax steps, as Espen asked when stage C closed (`DEC-2026-11-10-14`); until Espen answers, memo 1 A stands as booked.
+
+| Memo | Question | Recommended |
+| --- | --- | --- |
+| [7](7-fuel-tax-revisit.md) | Keep, delay, shrink or drop the fuel-tax steps after the 2026 war and midterms | A: keep them, each step dated January 1 instead of October 1 |
+
 Also in `../3-design.md`, "Recommended without a memo": eight yes-or-no points, including what to do if no multi-year highway law passes by the end of 2028 (point 1) and whether the charter gets a transportation outcome (point 7, a charter change in its own PR).
