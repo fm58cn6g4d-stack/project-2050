@@ -2203,7 +2203,7 @@
  "header": {
   "baseline_vintage": "current law as it will stand in January 2029, against the adopted baseline (CBO, February 2026) that dossiers/home/6-cost.md prices each provision over (ASM-INCREMENT); the subsidy starts from HUD's 2023 spending per voucher unit (EV-HOU-370); the pools from HUD's Worst Case Housing Needs 2025 (2023 data)",
   "code": {
-   "models/tools/housing/housing_model.py": "f311b698ead344de049fafe94ebe2556fa393ee2f6759676daba651a65e2f4fd",
+   "models/tools/housing/housing_model.py": "fe4ded72c61d4250b6f2895e8df43cc7b1b8af5e630cad301e75dd79b19d3cfe",
    "models/tools/housing/housing_run.py": "12a60855322cad6588ee2d3ed769e942894dda5ec2fa7466f3545c231ed0032e"
   },
   "commit": null,
@@ -2444,6 +2444,7 @@
    }
   },
   "pool_2023": 19140000.0,
+  "run_leased_share": "as in parameters.csv (0.9 central)",
   "stage2_cap": 810000.0,
   "target": {
    "2036": {

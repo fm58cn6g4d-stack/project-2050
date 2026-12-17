@@ -504,9 +504,9 @@ def pool_share(leased=None):
     g = {'low': float(M['vli_pool_growth']['low']), 'central': v('vli_pool_growth'), 'high': float(M['vli_pool_growth']['high'])}
     cap = v('stage2_cap_fy2040')
     out = {'pool_2023': pool23, 'assisted_2023': base, 'stage2_cap': cap, 'growth_a_year': g, 'leased': {}}
-    for s in (leased, 0.75):
+    out['run_leased_share'] = 'as in parameters.csv (0.9 central)' if leased is None else leased
+    for key, s in (('central', leased), ('0.75', 0.75)):   # 'central': the run's own leased share
         _, pr = rental(load('central'), s)
-        key = 'central' if s is None else f'{s:.2f}'
         rows = {}
         for y in POOL_YEARS:
             s2 = min(sum(pr[k]['leased_end'][y] for k in ('stage2', 'wider', 'restated')), cap)

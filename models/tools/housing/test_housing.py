@@ -294,6 +294,12 @@ class PoolShare(unittest.TestCase):
             s13 = pr['4a']['leased_end'][2040] + pr['stage3']['leased_end'][2040] + pr['stage3_older']['leased_end'][2040]
             self.assertLessEqual(rows['2040']['plan_leased'], s13 + 810000 + 1e-6)
 
+    def test_a_leased_override_runs(self):
+        # housing_run.py --leased passes its share here: the run's own case stays under 'central' (Codex on #716)
+        o = m.pool_share(0.75)
+        self.assertEqual(o['run_leased_share'], 0.75)
+        self.assertAlmostEqual(o['leased']['central']['2040']['share_pct']['central'], o['leased']['0.75']['2040']['share_pct']['central'])
+
     def test_flat_pool_reproduces_the_targets_page(self):
         # charter/outcome-targets-proposed.md part 3: about 42% in 2040 and 36% in 2036 with the pool at 2023's
         t = m.pool_share()['target']
