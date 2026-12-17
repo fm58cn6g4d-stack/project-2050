@@ -7,10 +7,10 @@ Espen, closing stage C: "no changes for now, though i suspect we'll revisit gas 
 ## In short
 
 - **Espen is right that the politics got harder.** The war with Iran pushed gasoline to about $4.50 a gallon in May. The president proposed a federal gas-tax holiday, and several Democrats filed their own. Voters blamed Republicans for prices, and Democrats won both chambers.
-- **The money did not get easier.** The plan has 0.93 points of room under the debt goal (99.07% of GDP in FY2056). Dropping the increases costs about 2.9 to 3.4 points, which breaks the goal. A three-year delay costs about 0.6 points.
+- **The money did not get easier.** The plan has 0.93 points of room under the debt goal (99.07% of GDP in FY2056). Dropping the increases costs about 2.9 to 3.4 points, which breaks the goal. A three-year delay costs about 0.5 points.
 - **The plan already contains the holiday campaigners' main ask, automatically.** A step waits in any year when gas averages over $4.00 or rose more than 20%. On EIA's figures, 2026 rose about 24% over 2025, so a step due this year would have waited.
 - **Recommendation: A, keep the steps, with one small change.** Each step takes effect on January 1 instead of October 1. That puts each step after the November elections and in the cheapest-gas months, for about $18 billion over 15 years (too small to move FY2056 debt at one decimal).
-- **If the steps are not politically possible,** B (a three-year delay) is the least costly retreat, and it still needs an offset of about 0.6 points from somewhere else.
+- **If the steps are not politically possible,** B (a three-year delay) is the least costly retreat, and it still needs an offset of about 0.5 points from somewhere else.
 
 ## What the plan books now
 
@@ -152,7 +152,7 @@ All four keep the clean-vehicle charge, the truck, rail and aviation charges, an
 
 **Cost to the goals** (quick estimates against the booking, `goal_cost.py --estimate`; marked as estimates until booked):
 - **A** (January dates): about $1.2-1.5B a year in FY2030-39 and $0.9B a year in FY2040-44. About +0.0 points of FY2056 debt (99.1% stays about 99.1%); gap to under 100%: about −0.9 points. FY2040 debt about +0.0 points.
-- **B:** $5B in FY2030, $10B in FY2031, $16-18B a year in FY2032-39, then falling: $15B in FY2040 to $4B in FY2046. Then 0.0054% of GDP a year from FY2047. About +0.6 points of FY2056 debt (99.1% → about 99.6%); gap to under 100%: about −0.4 points. FY2040 debt about +0.4 points.
+- **B:** $5B in FY2030, $10B in FY2031, $16-18B a year in FY2032-39, then falling: $15B in FY2040 to $4B in FY2046. B catches up with the decided path in FY2047, so nothing a year after that. About +0.5 points of FY2056 debt (99.1% → about 99.6%); gap to under 100%: about −0.4 points. FY2040 debt about +0.4 points.
 - **C:** $5B in FY2030 rising to $56B in FY2039 and $85B in FY2046; 0.1209% of GDP a year from FY2047. About +2.9 points of FY2056 debt (99.1% → about 102.0%); gap to under 100%: about +2.0 points, **the goal fails**. FY2040 debt about +0.8 points.
 - **D:** $6B in FY2030 rising to $64B in FY2039 and $100B in FY2046; 0.1423% of GDP a year from FY2047. About +3.4 points of FY2056 debt (99.1% → about 102.5%); gap to under 100%: about +2.5 points, **the goal fails**. FY2040 debt about +0.9 points.
 - **Two notes on these figures:**
@@ -170,7 +170,7 @@ Household tests (A2, B3, F2): not run here. Each of B to D lowers what every fif
 - **The January dates** put each step after the November elections and in winter, when gas is cheapest. They cost almost nothing.
 - **What is judgment.** The politics are judgment, not evidence. No poll since the war tests a dedicated, paused increase. The holiday polls test a cut at the price peak [EV-MOV-038].
 
-**If Espen judges the steps unwinnable in 2029,** B is the reasonable retreat. It keeps indexing and the long-run design, costs about 0.6 points, and should take the January dates too.
+**If Espen judges the steps unwinnable in 2029,** B is the reasonable retreat. It keeps indexing and the long-run design, costs about 0.5 points, and should take the January dates too.
 
 **For 2027-28 (a labeled exception, not a 2029 recommendation).** The new Congress writes the next highway law before March 19, 2027 or extends it again [EV-MOV-032]:
 - The plan's ask stays MOV-28: extend today's rates past 2028, with no increase and no holiday. Extension scores as no change against CBO's baseline [EV-MOV-033].
@@ -185,7 +185,7 @@ Household tests (A2, B3, F2): not run here. Each of B to D lowers what every fif
 
 **Memo 7.** For the federal fuel-tax steps:
 - **A:** keep them as decided, each step moved to January 1 (recommended; about no cost).
-- **B:** delay them three years (about +0.6 points of FY2056 debt, needs an offset).
+- **B:** delay them three years (about +0.5 points of FY2056 debt, needs an offset).
 - **C:** index only, with the general fund paying the rest (about +2.9 points; breaks the debt goal unless offset).
 - **D:** extend today's rates only (about +3.4 points; breaks the goal unless offset).
 
@@ -193,6 +193,7 @@ Household tests (A2, B3, F2): not run here. Each of B to D lowers what every fif
 
 The transportation model's `Model(Design(...))`, against `Design()` as decided, run December 17, 2026:
 - **B:** `steps={y: 3 for y in range(2033, 2043)}, prem_steps={y: 2 for y in range(2043, 2048)}`.
+- **B** adds no yearly cost after FY2046: its last premium step, in FY2047, brings it level with the decided path.
 - **B's variant:** `steps={y: 2 for y in range(2030, 2040)}`.
 - **C:** `steps={}, prem_steps={}`.
 - **D:** `steps={}, prem_steps={}, index_from=9999`.
