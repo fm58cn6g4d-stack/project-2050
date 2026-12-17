@@ -471,7 +471,10 @@ def clean_truck(r, t):
 
 def fuel_steps_score(d: Design = None):
     d = d or Design()
-    return SCORE_2029["fuel_steps"] * fuel_step_receipts(d) / fuel_step_receipts(replace(d, step_share=1.0))
+    october = fuel_step_receipts(replace(d, step_share=1.0))
+    if abs(october) < 1e-9:      # a design with no fuel steps (SENSITIVITIES["index only"], memo 7's C and D): no step score
+        return 0.0
+    return SCORE_2029["fuel_steps"] * fuel_step_receipts(d) / october
 SCORE_2030 = {"weight_distance": 53.4, "rail_aviation": 73.3}                                           # FY2030-39
 
 def score_2029(m: Model = None):

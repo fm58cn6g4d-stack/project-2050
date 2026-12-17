@@ -151,7 +151,7 @@ Espen was asked at the first-dollar figures (FY2040 111.47%, FY2050 103.98%, FY2
 | EDU-5.06 | Workforce Pell's test, 0.001% of GDP from FY2031 | $4.1B | $0.5B | New row |
 | EDU-6 | The transition, $1B over FY2030-35 (0.1, 0.25, 0.25, 0.1, 0.1, 0.2) | $1.0B | 0 | New row |
 | EDU-8 | EDU-8.02 ($0.9B), 10.01 ($0.5B), 10.02 ($0.3B) from FY2030, grown with GDP | $20.2B | $2.5B | Its existing row (was held at zero) |
-| EDU-10.03 | The evaluation set-aside, a fixed $300M a year from FY2031 grown with GDP, added on top of every row (memo 7 B, `DEC-2026-12-17-01`; was 0.5% of IDEA, meals, Pell's increment and the match, $6.8B and $0.9B) | $3.2B | $0.4B | New row |
+| EDU-10.03 | The evaluation set-aside, a fixed $300M a year from FY2031 grown with GDP, added on top of every row (memo 7 B, `DEC-2026-12-17-01`; was 0.5% of IDEA, meals, Pell's increment and the match, $6.8B and $0.9B) | $3.1B | $0.4B | New row |
 | LAB-9 (work) | The service award at the Pell maximum ($9,500 from FY2031, indexed) | +$1.9B | +$0.3B | Work's path (`dossiers/work/tools/work_path.py`) |
 
 The staff row books memo 2 B at the size Espen kept, about 1.9 million full-time equivalents at $5,000 plus $1B (`DEC-2026-12-14-10`). The debt account's #710 booking row cites memo 2's `DEC-2026-12-14-02` but not `-14-10`; rows on main are history and are never edited (`charter/STANDARDS.md`, "The debt goal"), and a correction row is for a figure, not a citation, so the link is recorded here (the #710 review's second note).
