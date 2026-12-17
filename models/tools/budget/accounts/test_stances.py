@@ -2,7 +2,7 @@
 """test_stances.py: checks for the "existing program stance" row type (stances.py, ledger WS-044).
 
 Role: every row of `program-stances.csv` is well formed and names real things (a program group or account on the
-explorer, outcomes in the record, decisions in the log, plan rows on the ledger); a decided restore that a plan row
+explorer, outcomes in the record, decision IDs in form, plan rows on the ledger); a decided restore that a plan row
 books costs what `models/bookings/restorations.py` books, year by year; the eight programs of `DEC-2026-12-11-07` are
 listed and unstated until Espen answers. Status: R24 analysis aid. Standard library only.
 
@@ -51,14 +51,15 @@ class Rows(unittest.TestCase):
             else:
                 self.assertIn(sel, X.by_key, r)
 
-    def test_outcomes_and_decisions_exist(self):
-        outcomes, log = _read("charter", "outcomes.md"), _read("charter", "decisions.md")
+    def test_outcomes_exist_and_decisions_are_ids(self):
+        # the decision log is not read here: it stays on the fast checks' path (.github/scripts/check_path.py)
+        outcomes = _read("charter", "outcomes.md")
         for r in R:
             for o in r["outcome_id"].split(";"):
                 self.assertRegex(o, r"^OUT-\d\d$")
                 self.assertIn("| %s |" % o, outcomes, r)
             for d in r["decision"].split(";"):
-                self.assertIn("| %s |" % d, log, r)
+                self.assertRegex(d, r"^DEC-\d{4}-\d\d-\d\d-\d\d$", r)
 
     def test_plan_rows_are_booked(self):
         bills = _read("models", "data", "inputs", "ledger-bills.csv")
