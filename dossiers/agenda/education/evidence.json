@@ -2696,7 +2696,8 @@
   "recheck": "2027-03-15",
   "context": "Education Department, second Trump administration, own counts; see EV-EDU-120 for the caution on comparability.",
   "supports": [
-   "dossiers/agenda/education/1-problem.md"
+   "dossiers/agenda/education/1-problem.md",
+   "dossiers/agenda/education/memos/8-borrowers-in-default.md"
   ]
  },
  {
@@ -5629,6 +5630,33 @@
   ],
   "supports": [
    "dossiers/agenda/education/6-cost.md"
+  ]
+ },
+ {
+  "id": "EV-EDU-317",
+  "statement": "Under the Fresh Start initiative announced April 6, 2022, the Education Department removed the effects of default for about 7.5 million borrowers with defaulted federal student loans: no collections (including wage garnishment and offset of tax refunds and Social Security) for a year after payments resumed, restored aid eligibility, the loans reported as current, and access to income-driven plans with payments as low as $0; most borrowers still had to make long-term payment arrangements to leave default for good.",
+  "claim": "data",
+  "figures": [
+   "April 6, 2022",
+   "7.5 million",
+   "$0"
+  ],
+  "source": "SRC-6593",
+  "anchor": [
+   "enable approximately 7.5 million borrowers with defaulted federal student loans to return to repayment",
+   "federal student loans will not be subject to any collection efforts, including involuntary collection tools like",
+   "Restores access to repayment options—that could offer monthly payments as low as $0 through",
+   "Fresh Start-eligible loans must make long-term payment arrangements with ED or their guaranty agency."
+  ],
+  "locator": "Federal Student Aid fact sheet, \"Background\", \"Benefits of Fresh Start Initiative for Eligible Loans\", \"No Collections Activity\" and \"Steps Borrowers Must Take\"",
+  "grade": "A",
+  "fact_date": "2022-08",
+  "checked": "2026-12-17",
+  "recheck": "2027-06-17",
+  "context": "Education Department (Biden administration) describing its own initiative: the terms and the eligible count are administrative facts, not an estimate of effects. Fresh Start was temporary (it ran for a year after the payment pause ended) and not fully automatic: the loans left default for good only when a borrower made arrangements.",
+  "supports": [
+   "dossiers/agenda/education/memos/8-borrowers-in-default.md",
+   "dossiers/agenda/education/4-specification.md"
   ]
  }
 ]
