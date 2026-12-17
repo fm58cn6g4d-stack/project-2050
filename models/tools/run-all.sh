@@ -74,6 +74,8 @@ echo "== 4a. household model (tests, then results: the D3 report is models/tools
 BUILD="$BUILD" python3 -W ignore::ResourceWarning "$TOOLS"/household/test_household.py 2>&1 | tail -1
 @ household-results after ledger ~25 cache
 python3 "$TOOLS"/household/run.py --ledger "$BUILD/ledger.json" --out "$BUILD/household" >/dev/null
+echo "== 4b. child poverty in 2035 on the booked plan (OUT-01-T1, ledger WS-137): the committed note against the model"
+python3 "$TOOLS"/household/poverty_2035.py --check
 @ fiscal-baseline ~1
 if [[ $FETCH == 1 ]]; then
   echo "== 5a. fetch CBO data";  python3 fiscal-data.py --fetch --cache "$DATA/cbo" --ledger "$DATA/budget/accounts/ledger.csv" --out "$BUILD/fiscal-baseline.csv"
