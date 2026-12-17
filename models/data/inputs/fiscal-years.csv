@@ -118,3 +118,4 @@ EDU-5.05,2,2,2,2,2,2,2,2,2,2,"education_booking.py: the education booking (dossi
 EDU-5.06,0,0.3881,0.4028,0.418,0.4337,0.4501,0.4671,0.4847,0.503,0.522,"education_booking.py: the education booking (dossiers/agenda/education/6-cost.md part 8), $B by federal fiscal year"
 EDU-6,0.1,0.25,0.25,0.1,0.1,0.2,0,0,0,0,"education_booking.py: the education booking (dossiers/agenda/education/6-cost.md part 8), $B by federal fiscal year"
 EDU-10.03,0,0.3,0.3113,0.3231,0.3352,0.3479,0.3611,0.3747,0.3888,0.4034,"education_booking.py: the education booking (dossiers/agenda/education/6-cost.md part 8), $B by federal fiscal year"
+HS3L,-31.78,-31.16,-31.23,-32.4,-33.62,-34.89,-36.22,-37.58,-39,-40.46,"HS3L, HS3 re-estimated on gains realized in life (DEC-2026-12-17-04): the lifetime yield, about $3B in FY2040 on HS3's own shape, with FY2030 a quarter of the tenth year's yield, negative, and FY2031 half (the scorers' timing), less HS3's booked path; hs3_g6_booking.py; $B"
