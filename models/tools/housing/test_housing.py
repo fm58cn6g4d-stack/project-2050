@@ -278,6 +278,29 @@ class Benchmarks(unittest.TestCase):
 
 
 # ---------------------------------------------------------------- 4. rents and supply
+class PoolShare(unittest.TestCase):
+    """OUT-04-T1's pool and share (ledger WS-139)."""
+    def test_share_is_assisted_over_pool_and_cap_holds(self):
+        o = m.pool_share()
+        self.assertAlmostEqual(o['assisted_2023'], 19.14e6 * 0.28)
+        for case, rows in o['leased'].items():
+            for y, r in rows.items():
+                for c in ('low', 'central', 'high'):
+                    self.assertAlmostEqual(r['share_pct'][c], 100 * r['assisted'] / r['pool'][c])
+                self.assertLessEqual(r['pool']['low'], r['pool']['central'])
+                self.assertLessEqual(r['pool']['central'], r['pool']['high'])
+            # the settlement's cap: FY2040's plan count is stage 1, stage 3 and at most 810,000 from stage 2
+            _, pr = m.rental(m.load('central'), None if case == 'central' else float(case))
+            s13 = pr['4a']['leased_end'][2040] + pr['stage3']['leased_end'][2040] + pr['stage3_older']['leased_end'][2040]
+            self.assertLessEqual(rows['2040']['plan_leased'], s13 + 810000 + 1e-6)
+
+    def test_flat_pool_reproduces_the_targets_page(self):
+        # charter/outcome-targets-proposed.md part 3: about 42% in 2040 and 36% in 2036 with the pool at 2023's
+        t = m.pool_share()['target']
+        self.assertAlmostEqual(t['2040']['share_pct']['central'], 42, delta=0.5)
+        self.assertAlmostEqual(t['2036']['share_pct']['central'], 36, delta=0.5)
+
+
 class Rents(unittest.TestCase):
     def test_rent_readings_are_not_in_the_cost(self):
         r = m.rents()

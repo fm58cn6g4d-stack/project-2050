@@ -158,7 +158,7 @@ Generated from the parameter files by `python3 models/tools/housing/test_housing
 | `trial_credits` HOU-2D.02-.03 trial credits (revenue loss) | 22 | $ billion | FY2030-FY2039 | assumption | 6-cost.md 4: the middle-income credit about $7 billion and the neighborhood homes credit about $15 billion (EV-HOU-269, EV-HOU-270); not a JCT score | 20 to 23 |
 | `trial_credits` HOU-2D.02-.03, FY2040 | 1 | $ billion | FY2040 | assumption | 6-cost.md 4: about $1 billion, and small | 0.8 to 1.8 |
 
-**`market.csv`** (the reach, rent and supply evidence). 25 inputs: 17 traced to evidence, 2 policy parameters, 0 calibrated to a benchmark, 6 labeled assumptions with a tested range.
+**`market.csv`** (the reach, rent and supply evidence). 30 inputs: 20 traced to evidence, 3 policy parameters, 0 calibrated to a benchmark, 7 labeled assumptions with a tested range.
 
 | ID | Value | Unit | Year | Kind | Source or basis | Range |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -187,6 +187,11 @@ Generated from the parameter files by `python3 models/tools/housing/test_housing
 | `emergency_cost_per_household` Emergency fund: cost per household helped | 3500 | $ per household | none | assumption | 6-cost.md 2.2: judgment, between the Santa Clara trial's about $2,000 (EV-HOU-109) and four months' Fair Market Rent | 2000 to 5000 |
 | `repair_cost_per_home` Repair fund: cost per home | 15000 | $ per home | none | assumption | 6-cost.md 2.9: $12,000-18,000 each with administration, from Philadelphia's and Detroit's costs (EV-HOU-647, EV-HOU-660) | 12000 to 18000 |
 | `buyer_help_average` Down payment help: average per buyer | 25000 | $ per buyer | none | assumption | 6-cost.md 2.12: an average of about $24,000-26,000 under the cap (DEC-2026-11-10-03) | 24000 to 26000 |
+| `vli_renters_2023_m` Very low-income renter households (at or below 50% of area median income), 2023: OUT-04-T1's pool | 19.14 | million households | 2023 | evidence | EV-HOU-020 |  |
+| `vli_renters_2021_m` Very low-income renter households, 2021 (HUD's count as CRS cites it): with 2023's, the pool's recent pace | 19.34 | million households | 2021 | evidence | EV-HOU-011 |  |
+| `vli_assisted_share_2023` Share of very low-income renter households assisted in 2023 (today's programs) | 0.28 | share | 2023 | evidence | EV-HOU-022 |  |
+| `vli_pool_growth` Growth of the very low-income renter pool a year from 2023 | 0 | share a year | none | assumption | judgment (ledger WS-139): flat at 2023, the pool's recent pace (19.34 million in 2021, 19.14 million in 2023: EV-HOU-011, EV-HOU-020); low, that pace (-0.52% a year); high, CBO's household count, 2023-36 (129.93 million to 143.03 million, 0.74% a year; models/data/cbo/economic_economic_projections_fiscal_2026-02.csv) | -0.0052 to 0.0074 |
+| `stage2_cap_fy2040` HOU-4D.01: the financing settlement's cap on stage 2 (all three counts) | 810000 | families | FY2040 | policy | DEC-2026-11-24-09 (memo G14 C: stage 2 stays a capped program, about 810,000 families housed in FY2040) |  |
 <!-- generated:parameters:end -->
 
 Evidence still needed (each now an assumption with a range): take-up of a housing right (no U.S. precedent in the register; France's allowance, EV-HOU-156, is not a take-up estimate); CBO's credit subsidy rate for HOU-3C.02's loans and a CBO score of FHA's premium cut; a JCT score of option D's credits; CBO's spend-out rates for HUD capital grants; HUD's fee rates in dollars; the share of voucher spending in supply-constrained markets (`tight_share`); rent pass-through from a recent large voucher expansion, such as Emergency Housing Vouchers by market (7-validation.md, "Evidence still needed").
@@ -302,7 +307,7 @@ python3 models/tools/housing/test_housing.py
 python3 models/tools/housing/test_housing.py --write-card      # regenerate the card's two blocks
 ```
 
-The results file (`results.json`, on the toolkit's results schema) holds `cost` (each case's lines and totals), `reproduction` (6-cost.md 1.2 against the model), `lease_up` (section 1.4), `reach` and `rents` (with `supply_range`). `--leased` reruns every rental line at another steady-state leased share; `--record` stamps the commit and appends a `RUN-housing-` row to `models/runs.csv`.
+The results file (`results.json`, on the toolkit's results schema) holds `cost` (each case's lines and totals), `reproduction` (6-cost.md 1.2 against the model), `lease_up` (section 1.4), `reach`, `rents` (with `supply_range`) and `pool_share` (OUT-04-T1's very low-income renter pool and share assisted, with stage 2 capped at the settlement's 810,000; ledger WS-139). `--leased` reruns every rental line at another steady-state leased share; `--record` stamps the commit and appends a `RUN-housing-` row to `models/runs.csv`.
 
 ## Run log
 
