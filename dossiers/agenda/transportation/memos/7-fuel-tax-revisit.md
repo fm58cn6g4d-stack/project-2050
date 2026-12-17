@@ -9,7 +9,7 @@ Espen, closing stage C: "no changes for now, though i suspect we'll revisit gas 
 - **Espen is right that the politics got harder.** The war with Iran pushed gasoline to about $4.50 a gallon in May. The president proposed a federal gas-tax holiday, and several Democrats filed their own. Voters blamed Republicans for prices, and Democrats won both chambers.
 - **The money did not get easier.** The plan has 0.93 points of room under the debt goal (99.07% of GDP in FY2056). Dropping the increases costs about 2.9 to 3.4 points, which breaks the goal. A three-year delay costs about 0.5 points.
 - **The plan already contains the holiday campaigners' main ask, automatically.** A step waits in any year when gas averages over $4.00 or rose more than 20%. On EIA's figures, 2026 rose about 24% over 2025, so a step due this year would have waited.
-- **Recommendation: A, keep the steps, with one small change.** Each step takes effect on January 1 instead of October 1. That puts each step after the November elections and in the cheapest-gas months, for about $18 billion over 15 years (too small to move FY2056 debt at one decimal).
+- **Recommendation: A, keep the steps, with one small change.** Each step takes effect on January 1 instead of October 1. That puts each step after the November elections and in the cheapest-gas months, for about $18 billion over 15 years (about +0.04 points of FY2056 debt).
 - **If the steps are not politically possible,** B (a three-year delay) is the least costly retreat, and it still needs an offset of about 0.5 points from somewhere else.
 
 ## What the plan books now
@@ -110,7 +110,7 @@ Every fifth below the top still comes out ahead with it counted (Q1 +$14,836 to 
   - It weakens the "users pay for repair" link, and in this plan the general fund is already at the debt goal's edge.
 - **A per-mile charge for every car.**
   - Costs: collecting per-mile fees has cost 5% to 13% of collections, against under a cent per dollar for the fuel tax (Congressional Research Service, 2016) [EV-MOV-036]; Utah projects 14.2% (Utah DOT) [EV-MOV-120].
-  - Incidence: one study finds a gas-to-mileage swap modestly progressive and helpful to rural areas (MIT working paper, 2025) [EV-MOV-030]; a 2026 University of California paper finds the reverse for rural households, so this is contested.
+  - Incidence: one study finds a gas-to-mileage swap modestly progressive and helpful to rural areas (MIT working paper, 2025) [EV-MOV-030]; a 2026 University of California paper finds the reverse for rural households (named in EV-MOV-030's context, not yet an entry of its own), so this is contested.
   - Readiness: no federal system exists, and memo 1 rejected an all-vehicle charge for collection and timing.
   - It can grow from the plan's clean-vehicle charge later, not replace the steps by 2030.
 - **Trucks carrying more.** Raising the weight-distance charge from 3 to 4 cents a mile changes little: it covers about a twentieth of what dropping the steps loses (on the model, about $20 billion over FY2030-39 against about $437 billion).
@@ -151,7 +151,7 @@ All four keep the clean-vehicle charge, the truck, rail and aviation charges, an
 - *Risk:* as C, larger. CBO scores today's rates, extended, as no change (its baseline assumes them) [EV-MOV-033], so D also gives up the plan's main user-paid repair source.
 
 **Cost to the goals** (quick estimates against the booking, `goal_cost.py --estimate`; marked as estimates until booked):
-- **A** (January dates): about $1.2-1.5B a year in FY2030-39 and $0.9B a year in FY2040-44. About +0.0 points of FY2056 debt (99.1% stays about 99.1%); gap to under 100%: about −0.9 points. FY2040 debt about +0.0 points.
+- **A** (January dates): about $1.2-1.5B a year in FY2030-39 and $0.9B a year in FY2040-44. About +0.0 points of FY2056 debt at the tool's one decimal, about +0.04 points unrounded (99.07% → about 99.11%); gap to under 100%: about −0.9 points. FY2040 debt about +0.03 points unrounded. Under the 0.05-point line, so it needs no separate OK, but it counts toward the 0.25-point sum of small bookings (`charter/STANDARDS.md`, "The debt goal").
 - **B:** $5B in FY2030, $10B in FY2031, $16-18B a year in FY2032-39, then falling: $15B in FY2040 to $4B in FY2046. B catches up with the decided path in FY2047, so nothing a year after that. About +0.5 points of FY2056 debt (99.1% → about 99.6%); gap to under 100%: about −0.4 points. FY2040 debt about +0.4 points.
 - **C:** $5B in FY2030 rising to $56B in FY2039 and $85B in FY2046; 0.1209% of GDP a year from FY2047. About +2.9 points of FY2056 debt (99.1% → about 102.0%); gap to under 100%: about +2.0 points, **the goal fails**. FY2040 debt about +0.8 points.
 - **D:** $6B in FY2030 rising to $64B in FY2039 and $100B in FY2046; 0.1423% of GDP a year from FY2047. About +3.4 points of FY2056 debt (99.1% → about 102.5%); gap to under 100%: about +2.5 points, **the goal fails**. FY2040 debt about +0.9 points.
