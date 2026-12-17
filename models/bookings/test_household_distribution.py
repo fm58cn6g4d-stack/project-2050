@@ -62,6 +62,17 @@ class Distribution(unittest.TestCase):
         self.assertIn('**%.1f%%**' % v['lose3'], line)
         self.assertIn('goal met' if v['lose3'] <= 10 else 'goal not met', line)
 
+    def test_goals_by_year(self):
+        # B3's own path by year is the B3 guard memo's (part 3, after option B), to a tenth of a point
+        memo = {2030: 0.2, 2031: 0.3, 2032: 0.5, 2033: 4.5, 2034: 10.4, 2035: 8.6, 2036: 9.3, 2037: 10.3, 2038: 10.4, 2039: 10.5}
+        by = D['by_year']['years']
+        for y, v in memo.items():
+            self.assertAlmostEqual(by[y]['b3'], v, delta=0.11, msg=y)
+        for y in H.YEARS:
+            for k in ('renters_over3', 'rural_lose', 'metro_lose', 'rural_ahead', 'metro_ahead'):
+                self.assertTrue(0 <= by[y][k] <= 100, (y, k))
+            self.assertLessEqual(by[y]['rural_ahead'] + by[y]['rural_lose'], 100 + 1e-9)
+
     def test_note_is_current(self):
         self.assertEqual(H.OUT.read_text(), H.markdown(D))
 

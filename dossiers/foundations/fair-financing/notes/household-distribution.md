@@ -120,6 +120,26 @@ Each row's fifth amount is spread over the fifth's households in proportion to t
 
 - **Rural is measured by income mix, not by driving.** Fuel and energy charges are spread by income within a fifth; the CPS has no fuel spending. Even at twice their fifth's average fuel and per-mile charge (part 3 of the reconciliation: $139-$390 a household a year by fifth), a rural household in the bottom four fifths would pay at most a few hundred dollars more a year, small against the averages above, but enough to matter to a low-income household with a long commute.
 
+### The household-type goals by year, Q1-Q4 households (FY2030-39)
+
+Espen's December 11 goals for renters (OUT-04-T2, `DEC-2026-12-11-04`) and rural households (OUT-11-T2, `-05`) are read on the decade average above and in each year here; B3 is shown beside them. Each row of the plan is reweighted by its own year path and each loss line is drawn on that year's income, the method of the B3 guard's memo (`../memos/R07-R17-stage2-b10-b3-guard-pricing.py`); 5 rows added outside Q-G stay flat. The decade average above spreads the window's amounts evenly, so it is not the mean of these years.
+
+| FY | B3: working-age, no children, losing over 3% | Renters losing over 3% (goal: 5% or fewer) | Rural losing anything | Metro losing anything | Rural no less likely to come out ahead? |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 2030 | 0.2% | 0.8% | 48.0% | 49.5% | yes |
+| 2031 | 0.3% | 0.3% | 22.3% | 27.5% | yes |
+| 2032 | 0.5% | 0.3% | 19.3% | 24.7% | yes |
+| 2033 | 4.5% | 2.2% | 14.7% | 19.4% | yes |
+| 2034 | 10.4% | 5.1% | 13.2% | 17.4% | yes |
+| 2035 | 8.6% | 3.9% | 10.4% | 14.2% | yes |
+| 2036 | 9.2% | 4.0% | 9.3% | 13.3% | yes |
+| 2037 | 10.2% | 4.6% | 9.6% | 13.6% | yes |
+| 2038 | 10.4% | 4.6% | 9.6% | 13.5% | yes |
+| 2039 | 10.5% | 4.6% | 9.6% | 13.4% | yes |
+
+- **Renters (OUT-04-T2):** over 5% in FY2034; the highest year is FY2034 (5.1%). A few tenths of a point may be survey noise (part 5).
+- **Rural households (OUT-11-T2):** rural households in Q1-Q4 are at least as likely as metro ones to come out ahead in every year. "Ahead" is a net gain above zero; a household with no change is neither ahead nor losing.
+
 ## 3. Cash flow by year, FY2030-39 ($ a household, nominal)
 
 D3's own year paths (`incidence-phase-in.csv` profiles; every E row and the minimum wage on their booked years). The Climate Dividend (E2d) is on the climate account's annual shape scaled to the decided CLI-2, $0.94T over FY2030-39 (`DEC-2026-12-01-14`; the legacy $1.53T is gone), so years and window agree.
