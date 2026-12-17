@@ -2,29 +2,52 @@
 
 Role: the live status of the plan (`charter/PLAN.md`, section 6): who is working, what is in motion, where each dossier stands, what comes next, known gaps and open questions for Espen. Only the lead edits it, folding in the "For the board" notes from workers' PRs (`DEC-2026-11-12-03`). Status: current. It holds no history: finished work is in Git and the PRs, decisions are in `charter/decisions.md`, and rules are in `charter/STANDARDS.md`.
 
-Updated December 17, 2026, about 05:40 UTC, by the Claude lead `session_01UQzgBxM8KSDcqki3AqdpJS`. The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
+Updated December 17, 2026, about 08:00 UTC, by the Claude lead `session_01UQzgBxM8KSDcqki3AqdpJS`, at its handoff. The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
 
 ## Standing sessions
 
 | Role | Session | Title | Since |
 | --- | --- | --- | --- |
-| Lead | `session_01UQzgBxM8KSDcqki3AqdpJS`; safety net a one-shot `send_later`, re-armed about every three hours (first `trig_01NvS5Dja8RbqdA9F4V4jXdK`, 07:47 UTC Dec 16) | Project 2050: lead | December 16, about 04:50 UTC (handover from `session_01UQzgBuuJFwmaGUSck2crmW`, #711) |
+| Lead | `session_01UQzgBxM8KSDcqki3AqdpJS`, handing over in this PR (see "Lead handoff" below); safety net `trig_014SM3MCYq9iV1qGRaSiPDLz` (one-shot; the new lead recreates its own and disables it) | Project 2050: lead | December 16, about 04:50 UTC (handover from `session_01UQzgBuuJFwmaGUSck2crmW`, #711) |
 | Reviewer | `session_01UQzgBvFEZSK2J6zhQ536Sf` | Project 2050: reviewer | December 16, about 10:49 UTC; task `trig_01QPS1FJ9zVjRnkgoH34n3xg` (minute 32, every three hours) |
 | Strategy | none live (`session_01UQzgBuA3EdnR7Dx4kUq1un` is archived) | | |
 
-### Lead picture: December 17, about 05:40 UTC
+### Lead handoff: December 17, about 08:00 UTC
 
-**Where we are:** stage I (wave two), education.
-- Espen's answers on the booking ("Yes and yes. And cost the community college piece to cover the remainder after other aid is used up", `DEC-2026-12-16-01` to `-03`) merged as #712 on December 17 at 00:19 UTC.
-- Step I-4, the education booking, merged as #710 at about 05:30 UTC: FY2040 debt 111.26%, FY2050 103.55%, FY2056 **99.07%** (was 96.64%; 0.93 under 100%). The checkpoints are reset to this path. Last-dollar community college took 0.58 point off the first-dollar 99.65%. Social Security's 75-year test passes; A2 81.7%, B3 7.0%, F2 +$237.
-- Espen's scenario app was republished with the booked figures (version 26).
-- Step I-5, the L3 close-out, started at 05:33 UTC with worker `session_01UQzgBxLDG6UujEUDoVfWMd` (Most capable; report-back the lead). Its brief:
-  - #709's step 7: B-1 as booked; M-2, M-3, M-4, L-1, L-2, L-4; O-2's section 8 line; A-2.
-  - The reviewer's two #710 notes: the part-time gap sentence in `6-cost.md` part 8, item 2, and `DEC-2026-12-14-10` on the booking's debt-account row, unless the rule against editing rows forbids it.
-  - `agenda/agenda.csv`: EDU-1's note and EDU-8B's status.
-  - Then the EDU rows to L3.
+The outgoing lead `session_01UQzgBxM8KSDcqki3AqdpJS` reached about 612,000 tokens and hands over now. Its lineage depth is 2, so it starts the successor itself. The lead picture below is current. In short:
+- **Waiting on Espen:** the `espen-approved` label on this PR (tier 3: `DEC-2026-12-17-01` to `-04` and this handoff). Espen labeled it once at 07:18 UTC, but the push of `-17-04` dropped the label. After this PR merges, nothing waits on Espen until the next memo.
+- **Active sessions:**
+  - the reviewer `session_01UQzgBvFEZSK2J6zhQ536Sf` (task `trig_01QPS1FJ9zVjRnkgoH34n3xg`; about 140,000 tokens on December 16);
+  - the outcomes worker `session_01UQzgBuPy9Fv3sdPfCmg8ob`. Its #716 merged at about 07:55 UTC (child poverty in 2035 is 8.8% against 8%; renters assisted fall just short; the FY2034 renter test is 5.1% against 5%). Its next PR, tier 3, adds the OUT-02, OUT-04-T2 and OUT-11-T2 rows to `charter/outcome-targets-proposed.md`. #716's three questions for Espen are in its "For the board": put them to Espen.
+  - Done, for Espen to archive: `session_01UQzgBxLDG6UujEUDoVfWMd` (I-5), `session_01UQzgBw1uuDUM4M2zSha7Uq` (I-6), `session_01UQzgBw2Pfetyv2egJYThoY` (C43/HS3) and `session_01UQzgBwKGBKBwsWnQw7FpNJ` (HS3-G6).
+- **Owed, in order, once this PR merges:**
+  1. One booking worker:
+     - EDU-10.03 as a fixed $300M a year (`-17-01`, about -0.02);
+     - the January 1 fuel-tax dates and MR1's note (`-17-03`, about +0.04);
+     - the HS3-G6 re-estimate per `-17-04`, after a household run for heirs below the top fifth (about +0.7; FY2056 about 99.8%; the low end, about +1.0 more, as a named yield risk with the first reserve trims as backstop; #719's note, part 6).
+  2. #717's items: HS3's yield risk in the settlement's part 5 and the risk register; a scenario-app step to fix the C43 and HS3 cards' "under-booked" text and `top_income.py`'s check.
+  3. Small items: restore "with the supporting levers" to `DEC-2026-12-04-23`'s status note (the word limit allows it); transportation memo 7's wording note (line 155).
+  4. The L4 priority pieces for education and transportation: a short list for Espen.
+  5. After each booking, republish Espen's scenario app (https://claude.ai/artifact/WeraJcj2PJZSpvWSz3qgva; read the live version first; it was version 26 at 05:33 UTC December 17).
+- **Espen** is on Pacific time until about January 9: the bedtime rule applies from 12:30 am PT.
+- **Scheduled:** this lead's safety net `trig_014SM3MCYq9iV1qGRaSiPDLz`; the reviewer's `trig_01QPS1FJ9zVjRnkgoH34n3xg`.
+- **Not in the repository:** nothing.
 
-The reviewer was handed over on December 16 at about 10:49 UTC (the old one had reached about 498,000 tokens).
+### Lead picture: December 17, about 06:35 UTC
+
+**Where we are:** stage I (wave two).
+- **Education is booked and at L3.** #710 booked it (FY2056 debt 99.07%). #715, the L3 close-out (I-5), merged at 06:12 UTC: 22 EDU rows are at L3, the L3 re-check passed and no booked figure moved.
+- **The transportation fuel-tax revisit** (I-6, memo 7) merged as #714.
+- **Espen answered the three open memos at about 06:25 UTC: "Yes to all three"** (`DEC-2026-12-17-01` to `-03`, this PR):
+  - education memo 7 B: the evaluation set-aside is a fixed $300M a year, about −0.02 point;
+  - education memo 8 A: an automatic way out of default below 150% of poverty, inside the booked $10B;
+  - transportation memo 7 A: the fuel-tax steps are kept, dated January 1, about +0.04 point.
+- **The C43/HS3 check** (#717) and **the HS3-G6 joint re-estimate** (#719) merged. C43 is booked about right. The HS3-G6 gap is mostly design: G6 was priced with no exemption. **Espen answered at about 07:20 UTC: "Keep it broad"** (`DEC-2026-12-17-04`, this PR). The re-estimate books about −$12.8B in FY2040, taking FY2056 debt to about 99.8% (range 98.0-100.8%). It comes after a household run for heirs below the top fifth, and the low end is carried as a named yield risk.
+- Owed from #717: HS3's yield risk in the settlement's part 5 and the risk register; a scenario-app step to fix the C43 and HS3 cards' "under-booked" text and `top_income.py`'s check. Owed from #718's review: restore "with the supporting levers" to `DEC-2026-12-04-23`'s status note if the word count allows.
+- **Two follow-ups book these** after this PR merges: EDU-10.03's fixed amount, and the January 1 dates in the transportation model and MR1's note. Both are small, the two netting to about +0.02 point; each counts toward the 0.25-point sum of small bookings.
+- **Worker, report-back the lead:**
+  - the outcomes follow-ups (board Next item 2): `session_01UQzgBuPy9Fv3sdPfCmg8ob`, started 06:13 UTC;
+- **Next when the cap allows:** the two follow-ups above, then a proposed short list of education and transportation priority pieces for L4, for Espen.
 
 ### Lead picture: December 14, about 19:15 UTC
 
@@ -53,17 +76,17 @@ The reviewer was handed over on December 16 at about 10:49 UTC (the old one had 
 **December 10-11.** #678 (lead handoff) merged December 10 at 00:35 UTC; the new lead `session_01UQzgBwGp6VBQKSNVz8X3f7` took over. The outcomes sheet became a fill-in page at Espen's request. The reviewer was handed over on December 11 at about 03:35 UTC (the old one had grown to about 562,000 tokens on empty passes). Main unchanged; main checks green. #679 (lead handoff) merged at 06:39 UTC; the new lead `session_01UQzgBwyMduHyy4DTtv4xbZ` took over. Espen answered the outcomes sheet at 15:38 UTC: A on all eight questions, no consent item struck, "Both A and B" on the income-shock goal, and "Work toward each of these in time" on the items shown for information (`DEC-2026-12-11-01` to `-11`); on the scenario app: fine as it is, and the next round starts from an analysis and an ideal design (`DEC-2026-12-11-12`). #680 recorded them and merged at 21:57 UTC; Espen's app was republished (version 16). #681 (scenario app round 3 design) merged at 22:04 UTC and its one-line mockup fix #683 at 22:10. Espen answered the design's five questions "all five questions as recommended" (`DEC-2026-12-11-13` to `-17`); #682 recorded them and merged at 22:12. Phase 2 step 1 (the lever registry) started: worker `session_01UQzgBv18V4aZgmDWHohySN`. #684 (lead handoff) merged at 22:15 UTC; the new lead `session_01UQzgBtFWsCBdhgKuVQ3JJH` took over. Round 3 phase 2: step 1, the lever registry (25 levers, 177 parameters, `models/data/budget/scenario-app/levers.csv`), merged as #685 (22:26) with its first-year fix #686 (22:33); step 3, one search across everything, #687 (22:45, app 0.6.0); step 4, defense and VA by appropriation title, #688 (22:53, 0.6.1; HHS left out, its names don't sort cleanly); step 2, the lever card, #689 (23:01, 0.6.2). No booked figure moved. Espen's app republished after each (version 19). The reviewer was handed over at about 22:50 UTC (the old one had reached about 530,000 tokens).
 
 **Next, in order:**
-1. Stage I: I-4, the education booking, merged (#710); I-5, the L3 close-out, is under way (see the lead picture). #709's items for other owners (work: LAB-9's award follows Pell; care: one payer for early-educator trainees; health: the single plan's cost base and school IEP services; democratic renewal: education's share of CAP-7 and CAP-10's text; immigration: EDU-5.04 and eligible noncitizens) wait for each dossier's next PR. Transportation is already L3; its priority pieces at L4 and the fuel-tax revisit (`DEC-2026-11-10-14`) follow education.
+1. Stage I: education booked (#710) and at L3 (#715); the fuel-tax revisit answered (`DEC-2026-12-17-03`). Next: the small bookings for `DEC-2026-12-17-01` and `-03`, and the HS3-G6 re-estimate booking with its household run (`-17-04`); then the priority pieces at L4 for education and transportation, short list for Espen. #709's items for other owners (work: LAB-9's award follows Pell; care: one payer for early-educator trainees; health: the single plan's cost base and school IEP services; democratic renewal: education's share of CAP-7 and CAP-10's text; immigration: EDU-5.04 and eligible noncitizens) wait for each dossier's next PR. Fold in transportation memo 7's wording note (line 155, "costs nothing a year from FY2047 on") at the dossier's next touch.
 2. The outcomes follow-ups as work items: the program-stance row type in the account record's schema (WS-044, `DEC-2026-12-11-07`); the measurements WS-137, WS-138, WS-139, WS-142 (`DEC-2026-12-11-11`); the renter and rural lines printed by year; rows for the new targets in `charter/outcome-targets-proposed.md` (the #680 review's note).
 3. C43 and HS3 look under-booked against IRS data (#695's "For the board": about $59B and $255B in FY2040 against $22.6B and $45B booked, before overlaps with G11 and G6); a check before any rebooking, not yet a question for Espen.
 
-**Active sessions (cap 3 at once, sessions skill):** the lead `session_01UQzgBxM8KSDcqki3AqdpJS`; the reviewer `session_01UQzgBvFEZSK2J6zhQ536Sf`; worker `session_01UQzgBxLDG6UujEUDoVfWMd` (I-5, report-back the lead). Done, for Espen to archive: `session_01UQzgBwHYVXrGwEXJfX7UN2` (I-4, #710), `session_01UQzgBvS3h8XXJKjzPMAYt5` (I-3, #709), `session_01UQzgBwCnFD3gq7XphhuE7m` (step I-2, #707), `session_01UQzgBtLyHg7nFR9HJ71EZY` (step I-1), `session_01UQzgBvyiwBgWpJypZce5w3` (H11), the former reviewers `session_01UQzgBurCDkViT25bcWZGoc` and `session_01UQzgBsfeQYyy34faevjrrU`, and the former leads `session_01UQzgBuuJFwmaGUSck2crmW`, `session_01UQzgBvtXPs1JHPMAMPsZjd` and `session_01UQzgBx3FXuPrgNCVuBmse3`. Finished Project 2050 sessions are archived at Espen's request (December 9), except "Project 2050: queued bookings (Dec 1-2 decisions)", which Espen asked to leave; Espen also asked that non-Project-2050 sessions (including the Ramseyer ones) be left alone.
+**Active sessions (cap 3 at once, sessions skill):** the lead `session_01UQzgBxM8KSDcqki3AqdpJS`; the reviewer `session_01UQzgBvFEZSK2J6zhQ536Sf`; worker `session_01UQzgBuPy9Fv3sdPfCmg8ob` (outcomes follow-ups), report-back the lead. Done, for Espen to archive: `session_01UQzgBw2Pfetyv2egJYThoY` (C43/HS3, #717), `session_01UQzgBwKGBKBwsWnQw7FpNJ` (HS3-G6, #719), `session_01UQzgBxLDG6UujEUDoVfWMd` (I-5, #715), `session_01UQzgBw1uuDUM4M2zSha7Uq` (I-6, #714), `session_01UQzgBvS3h8XXJKjzPMAYt5` (I-3, #709), `session_01UQzgBwCnFD3gq7XphhuE7m` (step I-2, #707), `session_01UQzgBtLyHg7nFR9HJ71EZY` (step I-1), `session_01UQzgBvyiwBgWpJypZce5w3` (H11), the former reviewers `session_01UQzgBurCDkViT25bcWZGoc` and `session_01UQzgBsfeQYyy34faevjrrU`, and the former leads `session_01UQzgBuuJFwmaGUSck2crmW`, `session_01UQzgBvtXPs1JHPMAMPsZjd` and `session_01UQzgBx3FXuPrgNCVuBmse3`. Finished Project 2050 sessions are archived at Espen's request (December 9), except "Project 2050: queued bookings (Dec 1-2 decisions)", which Espen asked to leave; Espen also asked that non-Project-2050 sessions (including the Ramseyer ones) be left alone.
 
-**Merge line:** this PR (tier 1, the board); then I-5's PR.
+**Merge line:** this PR (tier 3, `DEC-2026-12-17-01` to `-04`, the board and the lead handoff); then the workers' PRs in the order they are ready.
 
 **Scheduled:** the lead's safety net (one-shot, re-armed about every three hours; it includes the scenario app's "ask for a full run" job, `DEC-2026-12-11-16`); the reviewer's task `trig_01QPS1FJ9zVjRnkgoH34n3xg`. Disabled, not deleted: the former reviewers' `trig_01YMmagwvEsTGjNHsYonPLz2`, `trig_01C6ZnbHm4nA3rNteufevsMm`, `trig_01TTAEFyfR2WfMdD1HntqSLN`, `trig_01EwbhdmFRfjoX4pQM2X9K61`, `trig_01Trweia16EDtfWrZxPPvBXu`, `trig_01QT3Rya6NdogJtn8yh9xoER`, `trig_01Cv1SsBqBHM2GB14WkBxvCa`, `trig_01EVwmErxjdoEciDcUyogBNx`, `trig_01WgbahuYMpDyErBZ35M4NGo` and `trig_014AEiNW13ypTaRfYyVMFy5q`, and the former leads' `trig_01TyVpdj32NzThHbyq7daLmB`, `trig_01X8mUiSD6pAQZzYoG8mv4vu` and its one-shot successors (fired), `trig_011vNJMBu3uoMPMx19FS1cch`, `trig_01RdayKyfr5Wo5bfJqoFRN3H` (fired), `trig_01XoxX4PTWRxAPY26Y9pW7wT`, `trig_0146UxcNKz12GPwu59H2BDoA`, `trig_01KYhCKjQpYCECKP6SyrfEXp`, `trig_017uaK8GbFArdSdJiPdvVeU6`, `trig_01KBipAneq1ZPMHEQpGwsToL` and `trig_01G7BKCG7o6VuSAkxKj5yTVi`.
 
-**Waiting on Espen:** nothing.
+**Waiting on Espen:** the `espen-approved` label on this PR (tier 3).
 
 **Owed (each with its owner):**
 - Stale text the #658 review found (the next PR that touches each file): `dossiers/foundations/democratic-renewal/6-cost.md` lines 8, 38, 199-213 and 233 (pre-trim CAP-7/7S sizes); `dossiers/immigration/6-cost.md` lines 165, 173 and 197 (86.1/16.9); the close memo's line 145, which credits the 75-year transfer to #655 instead of #654.
@@ -108,6 +131,7 @@ The page artifacts are owned by Espen's account; a new lead can republish them.
 - `charter/rules-in-force.md` has a 1,200-word limit; keep decision-status notes short.
 
 **Former standing sessions** (the most recent; earlier ones are in this file's Git history):
+- Lead `session_01UQzgBxM8KSDcqki3AqdpJS`: December 16-17. It covered the #711 handover; Espen's answers (#712, #718); the education booking, close-out and memos (#710, #715); the fuel-tax revisit (#714); the C43/HS3 check and the HS3-G6 re-estimate (#717, #719); the outcomes follow-ups (#716); one reviewer handover; and this handoff. It handed over at about 612,000 tokens.
 - Reviewer `session_01UQzgBurCDkViT25bcWZGoc`: PRs #708 to #712, December 14-16 (handed over December 16 at about 10:49 UTC, at about 498,000 tokens; its task `trig_01YMmagwvEsTGjNHsYonPLz2` is disabled; no outstanding change requests).
 - Lead `session_01UQzgBuuJFwmaGUSck2crmW`: December 14-16. It covered the #706 handover, Espen's I-2 answers (#708), one reviewer handover, steps I-2 to I-4 (#707, #709, draft #710), and this handoff. It handed over at about 455,000 tokens.
 - Reviewer `session_01UQzgBsfeQYyy34faevjrrU`: PRs #703 to #707, December 13-14 (handed over December 14 at about 18:51 UTC, at about 553,000 tokens; its task `trig_01C6ZnbHm4nA3rNteufevsMm` is disabled; no outstanding change requests).

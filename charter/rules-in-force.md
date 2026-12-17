@@ -45,23 +45,25 @@ Role: the decisions that govern the project now, one line each, by topic. A new 
 
 | Decision | Status | Replaced or changed by | What changed |
 | --- | --- | --- | --- |
+| `DEC-2026-11-10-08` | changed | `DEC-2026-12-17-03` | Fuel-tax steps start January 1 |
 | `DEC-2026-11-15-02` | changed | `DEC-2026-12-01-05` | The take-home test's headline is now A2 |
 | `DEC-2026-11-25-13` | changed | `DEC-2026-12-03-01` | 110% by FY2056 is now a milestone on the way to under 100% |
 | `DEC-2026-11-25-31` | changed | `DEC-2026-12-06-03` | the contribution's fixed share is re-founded on the trimmed cost, so health-fund trims lower debt in full |
-| `DEC-2026-12-01-06` | changed | `DEC-2026-12-04-08` | B3's line is now losing more than 3% of income, not 2%. The entry's 18.3% at the 2% line was 18.1% on the model (PR #565) |
+| `DEC-2026-12-01-06` | changed | `DEC-2026-12-04-08` | B3's line is now 3% of income, not 2% |
 | `DEC-2026-12-01-16` | changed | `DEC-2026-12-04-08` | B3's goal stays at 10%, but it counts households losing more than 3% of income, not 2% |
 | `DEC-2026-12-03-03` | superseded | `DEC-2026-12-04-01` | Withdrawn in full: no cushion; Social Security keeps the 75-year test |
 | `DEC-2026-12-03-07` | changed | `DEC-2026-12-04-09` | The payment is about $771B, not $614B, and is redesigned as an opt-in condition with hook (d) |
 | `DEC-2026-12-03-08` | changed | `DEC-2026-12-04-07` | The targets are set, as review triggers, not gates |
 | `DEC-2026-12-04-08` | changed | `DEC-2026-12-08-02` | Every year or nearly |
 | `DEC-2026-12-04-16` | changed | `DEC-2026-12-08-01` | Long-term care starts January 2036, for now |
-| `DEC-2026-12-04-23` | changed | `DEC-2026-12-05-22` | The clean-heat standard steps to 45% of sales in 2032, not 40%, with the supporting levers; 60% in 2034 stands |
-| `DEC-2026-12-04-42` | changed | `DEC-2026-12-04-46` | Clean power in 2035: plan on 70% with a 75% goal, in place of the energy model's 73% or lower; the standard stays 80% |
+| `DEC-2026-12-04-23` | changed | `DEC-2026-12-05-22` | Clean heat 45% of sales in 2032, not 40% |
+| `DEC-2026-12-04-42` | changed | `DEC-2026-12-04-46` | Plan on 70% clean power in 2035, goal 75%; the standard stays 80% |
 | `DEC-2026-12-05-01` | changed | `DEC-2026-12-05-03` | The line-worker goal is about 45,000 above trend by 2036, not 30,000 |
 | `DEC-2026-12-05-11` | changed | `DEC-2026-12-08-03` | The reserve trims, as return-plan items |
 | `DEC-2026-12-05-14` | changed | `DEC-2026-12-08-06` | Reset to the B3 guard's path |
 | `DEC-2026-12-06-13` | changed | `DEC-2026-12-08-05` | Aimed at pay of $70-100K, from 2034 |
 | `DEC-2026-12-08-06` | changed | `DEC-2026-12-16-02` | Education booked |
 | `DEC-2026-12-12-02` | changed | `DEC-2026-12-12-03` | Labeling #698 no longer publishes |
+| `DEC-2026-12-14-07` | changed | `DEC-2026-12-17-01` | Evaluation is a fixed $300M a year |
 
 When a decision replaces or changes an earlier one, the PR that records it adds a row to `charter/decision-status.csv` and, if the rule above changes, edits `charter/rules-in-force.csv`.
