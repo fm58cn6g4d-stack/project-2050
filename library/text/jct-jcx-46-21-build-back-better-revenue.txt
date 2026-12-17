@@ -1,0 +1,3546 @@
+Source: https://www.govinfo.gov/content/pkg/GOVPUB-Y4_T19_4-PURL-gpo172711/pdf/GOVPUB-Y4_T19_4-PURL-gpo172711.pdf
+Publisher: Joint Committee on Taxation
+Retrieved: 2026-12-17
+Original SHA-256: d9e85182a3366ace56332d41dc63ea8d9fe80bdd4368139e4c038bc6d9c35119
+Rights: public domain (U.S. government work)
+Text version made by library/fetch_public.py; passages are verbatim.
+---
+JOINT COMMITTEE ON TAXATION
+November 19, 2021
+JCX-46-21
+ESTIMATED BUDGET EFFECTS OF THE REVENUE PROVISIONS OF TITLE XIII - COMMITTEE ON WAYS AND MEANS, OF
+H.R. 5376, THE "BUILD BACK BETTER ACT,"
+AS PASSED BY THE HOUSE OF REPRESENTATIVES
+Fiscal Years 2022 - 2031
+[Millions of Dollars]
+Provision
+SUBTITLE E - INFRASTRUCTURE FINANCING AND
+COMMUNITY DEVELOPMENT
+Part 1 - Low Income Housing Credit
+1. Increases in State allocations................................................
+2. Tax-exempt bond financing requirement (sunset 12/31/26)..
+3. Buildings designed to serve extremely low-income
+households............................................................................
+4. Repeal of qualified contract option.......................................
+5. Modification and clarification of rights relating to
+building purchase..................................................................
+
+Effective
+
+2022
+
+2023
+
+2024
+
+2025
+
+2026
+
+2027
+
+2028
+
+2029
+
+2030
+
+2031
+
+2022-26
+
+2022-31
+
+cyba 12/31/21
+[1]
+
+-3
+-57
+
+-20
+-200
+
+-73
+-424
+
+-252
+-736
+
+-345
+-1,010
+
+-359
+-1,062
+
+-326
+-1,226
+
+-264
+-1,291
+
+-228
+-1,305
+
+-213
+-1,307
+
+-693
+-2,426
+
+-2,083
+-8,617
+
+[2]
+DOE
+
+-7
+2
+
+-31
+7
+
+-75
+16
+
+-130
+27
+
+-183
+38
+
+-227
+49
+
+-275
+60
+
+-319
+72
+
+-362
+84
+
+-416
+101
+
+-426
+91
+
+-2,025
+457
+
+[3]
+
+2
+
+8
+
+18
+
+32
+
+45
+
+59
+
+74
+
+88
+
+103
+
+124
+
+105
+
+553
+
+-63
+
+-236
+
+-538
+
+-1,058
+
+-1,454
+
+-1,540
+
+-1,693
+
+-1,715
+
+-1,708
+
+-1,712
+
+-3,349
+
+-11,716
+
+Total of Part 1 - Low Income Housing Credit…................................................................
+Part 2 - Neighborhood Homes Investment Act…...........................
+
+tyba 12/31/21
+
+-192
+
+-481
+
+-1061
+
+-1170
+
+-1177
+
+-1086
+
+-494
+
+-198
+
+---
+
+---
+
+-4,082
+
+-5,859
+
+Part 3 - Investments in Tribal Infrastructure
+1. Treatment of Indian Tribes as States with respect to
+bond issuance........................................................................
+2. New markets tax credit for Tribal Statistical Areas..............
+3. Inclusion of Indian areas as difficult development
+areas for purposes of certain buildings.................................
+
+oii cyba DOE
+cya 12/31/21
+
+[4]
+---
+
+-1
+[4]
+
+-3
+-2
+
+-4
+-6
+
+-6
+-13
+
+-8
+-21
+
+-10
+-29
+
+-12
+-34
+
+-15
+-37
+
+-17
+-36
+
+-14
+-22
+
+-77
+-178
+
+bpisa 12/31/21
+
+[4]
+
+-2
+
+-4
+
+-8
+
+-11
+
+-13
+
+-16
+
+-18
+
+-21
+
+-24
+
+-25
+
+-117
+
+[4]
+
+-3
+
+-9
+
+-18
+
+-30
+
+-42
+
+-55
+
+-64
+
+-73
+
+-77
+
+-61
+
+-372
+
+Total of Part 3 - Investments in Tribal Infrastructure…..................................................
+Part 4 - Other Provisions
+1. Possessions economic activity credit....................................
+2. Tax treatment of certain assistance to farmers, etc................
+3. Exclusion of amounts received from State-based
+catastrophe loss mitigation programs....................................
+
+[5]
+[6]
+tyba 12/31/20
+
+-406
+-853
+-938
+-1,017
+-1,091
+-1,169
+-1,229
+-1,270
+-1,312
+-1,356
+-4,305
+-10,641
+- - - - - - - - - - - - - - - - - - - - - - - - - Estimate to be Provided by the Congressional Budget Office - - - - - - - - - - - - - - - - - - - - - - - - - -8
+
+-10
+
+-10
+
+-11
+
+-12
+
+-13
+
+-14
+
+-15
+
+-16
+
+-17
+
+-52
+
+-126
+
+Total of Part 4 - Other Provisions…...................................................................................
+
+-414
+
+-863
+
+-948
+
+-1,028
+
+-1,103
+
+-1,182
+
+-1,243
+
+-1,285
+
+-1,328
+
+-1,373
+
+-4,357
+
+-10,767
+
+TOTAL OF SUBTITLE E - INFRASTRUCTURE FINANCING AND
+COMMUNITY DEVELOPMENT…....................................................................................
+
+-668
+
+-1,583
+
+-2,556
+
+-3,274
+
+-3,764
+
+-3,850
+
+-3,485
+
+-3,262
+
+-3,109
+
+-3,162
+
+-11,848
+
+-28,715
+
+Page 2
+
+Provision
+
+Effective
+
+2022
+
+2023
+
+2024
+
+2025
+
+2026
+
+2027
+
+2028
+
+2029
+
+2030
+
+2031
+
+2022-26
+
+2022-31
+
+SUBTITLE F - GREEN ENERGY
+THE "GROWING RENEWABLE ENERGY AND EFFICIENCY
+NOW (GREEN') ACT OF 2021"
+Part 1 - Renewable Electricity and Reducing Carbon Emissions
+1. Extension and modification of credit for electricity
+produced from certain renewable resources (sunset
+fpisa 12/31/21 &
+12/31/26) [7]......................................................................... ftcowba 12/31/21
+-331
+-1,087
+-1,983
+-3,014
+-4,380
+-5,846
+-7,489
+-9,306 -10,470 -10,981
+-10,795
+-54,887
+2. Extension and modification of energy credit (sunset
+generally
+12/31/26) [7].........................................................................
+ppisa 12/31/21
+-769
+-1,380
+-1,565
+-2,655
+-5,946
+-7,557
+-7,587
+-7,795
+-8,194
+-8,633
+-12,315
+-52,081
+3. Increase in energy credit for solar facilities placed in service
+in connection with low-income communities (sunset
+12/31/26)..............................................................................
+1/1/22
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - Estimate Included in Item F.1.2. Above- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 4. Elective payment for energy property and electricity
+produced from certain renewable resources, etc...................
+tyba 12/31/21
+- - - - - - - - - - - - - - - - - - - - - - - - - - - Estimate Included in Items F.1.1. through F.1.3. Above - - - - - - - - - - - - - - - - - - - - - - - - - - 5. Investment credit for electric transmission property
+ppisa 12/31/21 &
+(sunset 12/31/31) [7]............................................................. ptcowba 12/31/21
+-------788
+-1,213
+-1,213
+-1,213
+-2,001
+-2,426
+-2,425
+-2,001
+-11,279
+6. Extension and modification of credit for carbon oxide
+sequestration (sunset 12/31/31)............................................ foetcowba 12/31/21
+-26
+-103
+-276
+-426
+-450
+-222
+-141
+-161
+-162
+-160
+-1,281
+-2,128
+7. Green energy publicly traded partnerships............................
+tyba 12/31/21
+-148
+-126
+-137
+-144
+-99
+-50
+-56
+-64
+-72
+-80
+-654
+-975
+8. Zero-emission nuclear power production credit
+epasa 12/31/21
+(sunset 12/31/27) [7].............................................................
+itybasd
+-4,383
+-2,909
+-3,253
+-3,524
+-3,710
+-3,838
+-1,357
+-------17,779
+-22,975
+Total of Part 1 - Renewable Electricity and Reducing Carbon Emissions…...................
+Part 2 - Renewable Fuels
+1. Extension of incentives for biodiesel, renewable diesel
+and alternative fuels (sunset 12/31/26).................................
+2. Extension of second generation biofuel incentives
+(sunset 12/31/26)..................................................................
+3. Sustainable aviation fuel credit (sunset 12/31/26)................
+4. Credit for production of clean hydrogen [7].........................
+
+-5,657
+
+-5,605
+
+-7,214
+
+-10,551
+
+-15,798
+
+-18,726
+
+-17,843
+
+-19,327
+
+-21,324
+
+-22,279
+
+-44,825
+
+-144,324
+
+fsoua 12/31/21
+
+-149
+
+-2,688
+
+-3,721
+
+-3,802
+
+-3,816
+
+-1,028
+
+---
+
+---
+
+---
+
+---
+
+-14,177
+
+-15,205
+
+qsgbpa 12/31/21
+fsoua 12/31/22
+[8]
+
+-10
+---70
+
+-19
+-7
+-195
+
+-20
+-16
+-347
+
+-22
+-24
+-550
+
+-24
+-29
+-785
+
+-11
+-13
+-1,027
+
+-----1,283
+
+-----1,565
+
+-----1,681
+
+-----1,690
+
+-95
+-76
+-1,947
+
+-106
+-90
+-9,193
+
+-229
+
+-2,909
+
+-4,104
+
+-4,398
+
+-4,654
+
+-2,079
+
+-1,283
+
+-1,565
+
+-1,681
+
+-1,690
+
+-16,295
+
+-24,594
+
+-259
+
+-1,681
+
+-1,427
+
+-1,402
+
+-1,424
+
+-1,405
+
+-1,352
+
+-1,377
+
+-1,391
+
+-1,405
+
+-6,193
+
+-13,123
+
+-46
+
+-514
+
+-1,216
+
+-3,012
+
+-3,098
+
+-3,188
+
+-3,283
+
+-3,378
+
+-3,459
+
+-3,563
+
+-7,886
+
+-24,756
+
+-18
+
+-72
+
+-70
+
+-68
+
+-67
+
+-66
+
+-65
+
+-66
+
+-67
+
+-69
+
+-295
+
+-626
+
+-132
+
+-233
+
+-258
+
+-271
+
+-289
+
+-307
+
+-321
+
+-320
+
+-305
+
+-289
+
+-1,182
+
+-2,724
+
+-6
+
+-2
+
+-2
+
+-3
+
+-4
+
+-5
+
+-6
+
+-6
+
+-7
+
+-7
+
+-17
+
+-48
+
+Total of Part 2 - Renewable Fuels…...................................................................................
+Part 3 - Green Energy and Efficiency Incentives for Individuals
+1. Extension, increase, and modifications of
+generally
+nonbusiness energy property credit (sunset
+ppisa 12/31/21 &
+12/31/31)..............................................................................
+apoia 12/31/21
+2. Extension and modification of residential energy efficient
+property credit (sunset 12/31/31)..........................................
+ema DOE
+3. Energy efficient commercial buildings deduction
+tyba 12/31/21 &
+(sunset 12/31/31).................................................................. ppisa 12/31/21 ityeasd
+4. Extension, increase, and modifications of new
+energy efficient home credit (sunset 12/31/31).....................
+duaa 12/31/21
+5. Modifications to income exclusion for conservation
+subsidies...............................................................................
+ara 12/31/18
+
+Page 3
+
+Provision
+
+Effective
+
+2022
+
+2023
+
+2024
+
+2025
+
+2026
+
+2027
+
+2028
+
+2029
+
+2030
+
+2031
+
+2022-26
+
+2022-31
+
+6. Credit for qualified wildfire mitigation expenditures............ epoia DOE ityeasd
+
+-12
+
+-28
+
+-31
+
+-36
+
+-42
+
+-44
+
+-46
+
+-48
+
+-49
+
+-50
+
+-149
+
+-387
+
+Total of Part 3 - Green Energy and Efficiency Incentives for Individuals…...................
+
+-473
+
+-2,530
+
+-3,004
+
+-4,792
+
+-4,924
+
+-5,015
+
+-5,073
+
+-5,195
+
+-5,278
+
+-5,383
+
+-15,722
+
+-41,664
+
+-96
+
+-494
+
+-576
+
+-709
+
+-832
+
+-1,001
+
+-1,171
+
+-1,304
+
+-1,447
+
+-1,559
+
+-2,709
+
+-9,192
+
+-33
+-79
+-4
+
+-104
+-171
+-7
+
+-119
+-235
+-8
+
+-150
+-303
+-9
+
+-166
+-396
+-11
+
+-183
+-516
+-4
+
+-202
+-624
+---
+
+-224
+-717
+---
+
+-247
+-808
+---
+
+-269
+-914
+---
+
+-572
+-1,184
+-40
+
+-1,696
+-4,762
+-44
+
+Part 4 - Greening the Fleet and Alternative Vehicles
+1. Refundable new qualified plug-in electric drive motor
+vaa 12/31/21 &
+vehicle credit for individuals (sunset 12/31/31) [7]..............
+vaa 12/31/22
+2. Credit for previously-owned qualified plug-in electric drive
+motor vehicles (sunset 12/31/31)..........................................
+vaa 12/31/21
+3. Qualified commercial electric vehicles (sunset 12/31/31).....
+vaa 12/31/21
+4. Qualified fuel cell motor vehicles (sunset 12/31/31)............
+ppisa 12/31/21
+5. Alternative fuel refueling property credit (sunset
+12/31/31)..............................................................................
+ppisa 12/31/21
+6. Reinstatement and expansion of employer-provided fringe
+benefits for bicycle commuting [9].......................................
+tyba 12/31/21
+7. Credit for certain new electric bicycles (sunset 12/31/25).... ppisa 12/21/21 ityeasd
+
+-93
+
+-404
+
+-461
+
+-523
+
+-591
+
+-666
+
+-749
+
+-837
+
+-932
+
+-1,027
+
+-2,072
+
+-6,283
+
+-20
+-254
+
+-21
+-683
+
+-23
+-889
+
+-24
+-1,157
+
+-16
+-1,126
+
+-16
+-8
+
+-18
+-7
+
+-18
+-6
+
+-19
+-6
+
+-19
+-4
+
+-103
+-4,108
+
+-194
+-4,139
+
+Total of Part 4 - Greening the Fleet and Alternative Vehicles…......................................
+
+-579
+
+-1,884
+
+-2,311
+
+-2,875
+
+-3,138
+
+-2,394
+
+-2,771
+
+-3,106
+
+-3,459
+
+-3,792
+
+-10,788
+
+-26,310
+
+-1,476
+
+-2,053
+
+-1,184
+
+-787
+
+-796
+
+-528
+
+-380
+
+-240
+
+-169
+
+-36
+
+-6,296
+
+-7,649
+
+-371
+
+-745
+
+-939
+
+-1,099
+
+-813
+
+-532
+
+-480
+
+-428
+
+-326
+
+-207
+
+-3,967
+
+-5,940
+
+-1,501
+
+-2,706
+
+-2,931
+
+-2,842
+
+-913
+
+115
+
+130
+
+145
+
+151
+
+157
+
+-10,895
+
+-10,197
+
+-214
+
+-336
+
+-348
+
+-372
+
+-401
+
+-353
+
+-256
+
+-151
+
+-40
+
+---
+
+-1,672
+
+-2,472
+
+-3,562
+
+-5,840
+
+-5,402
+
+-5,100
+
+-2,923
+
+-1,298
+
+-986
+
+-674
+
+-384
+
+-86
+
+-22,830
+
+-26,258
+
+Part 5 - Investment in the Green Workforce
+1. Extension of the advanced energy project credit [7][10]......
+1/1/22
+2. Labor costs of installing mechanical insulation property
+(sunset 12/31/25).................................................................. apoia 12/31/21 ityeasd
+3. Advanced manufacturing investment credit
+(sunset 12/31/25) [7].............................................................
+[11]
+4. Advanced manufacturing production credit
+(sunset 12/31/29) [7].............................................................
+cpasa 12/31/21
+Total of Part 5 - Investment in the Green Workforce…....................................................
+Part 6 - Qualified Environmental Justice Credit (sunset
+12/31/31) [7][10]….............................................................................
+
+1/1/22
+
+---
+
+-400
+
+-700
+
+-800
+
+-900
+
+-1,000
+
+-1,000
+
+-1,000
+
+-1,000
+
+-1,000
+
+-2,800
+
+-7,800
+
+Part 7 - Reinstatement of Superfund…...........................................
+
+7/1/22
+
+290
+
+1,229
+
+1,280
+
+1,323
+
+1,357
+
+1,390
+
+1,424
+
+1,459
+
+1,494
+
+1,530
+
+5,479
+
+12,776
+
+-----
+
+-----
+
+-----
+
+-----
+
+-----
+
+---723
+
+-19
+-1,082
+
+-546
+-8,774
+
+-1,878
+-13,127
+
+-3,558
+-13,519
+
+-----
+
+-6,002
+-37,225
+
+Part 8 - Incentives for Clean Electricity and Clean Transportation
+1. Clean electricity production credit [7]..................................
+[12]
+2. Clean electricity investment credit [7]..................................
+[12]
+3. Increase in clean electricity investment credit for facilities
+placed in service in connection with low-income
+communities.........................................................................
+1/1/27
+4. Cost recovery for qualified facilities, qualified property, and
+grid improvement property..................................................
+fappisa 12/31/26
+5. Clean fuel production credit [7]............................................
+tfpa 12/31/26
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - Estimate Included in Item F.8.2. Above - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -----
+
+-----
+
+-----
+
+-----
+
+-----
+
+-26
+-1,499
+
+-83
+-2,104
+
+-134
+-2,204
+
+-171
+-2,320
+
+-211
+-1,590
+
+-----
+
+-624
+-9,716
+
+Total of Part 8 - Incentives for Clean Electricity and Clean Transportation…..............
+
+---
+
+---
+
+---
+
+---
+
+---
+
+-2,248
+
+-3,288
+
+-11,659
+
+-17,496
+
+-18,878
+
+---
+
+-53,567
+
+TOTAL OF SUBTITLE F - GREEN ENERGY…...............................................................
+
+-10,210
+
+-17,940
+
+-21,456
+
+-27,193
+
+-30,980
+
+-31,369
+
+-30,819
+
+-41,067
+
+-49,128
+
+-51,578
+
+-107,782
+
+-311,741
+
+Page 4
+
+Provision
+
+Effective
+
+2022
+
+2023
+
+2024
+
+2025
+
+2026
+
+2027
+
+2028
+
+2029
+
+2030
+
+2031
+
+2022-26
+
+2022-31
+
+SUBTITLE G - SOCIAL SAFETY NET
+Part 1 - Child Tax Credit: Extend and modify ARP modifications
+to CTC, income lookback for phase out, expanded safe harbor,
+fully advanced credit with MAGI limit, no child SSN requirement
+(sunset 12/31/22); no child SSN requirement, full refundability of
+CTC (not the $500 credit) (taxable years beginning after
+12/31/22) [7]…....................................................................................
+
+tyba 12/31/21
+
+-101,390
+
+-28,936
+
+-12,236
+
+-11,714
+
+-12,669
+
+-3,604
+
+-3,527
+
+-3,503
+
+-3,515
+
+-3,551
+
+-166,945
+
+-184,646
+
+Part 2 - Earned Income Tax Credit
+1. Certain improvements to the earned income tax credit
+extended through 2022 [7]....................................................
+tyba 12/31/21
+2. Funds for administration of earned income tax credits in the
+territories [7]......................................................................... pmf cyba 12/31/21
+
+-578
+
+-12,693
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+-13,271
+
+-13,271
+
+---
+
+-5
+
+-5
+
+-5
+
+-5
+
+-5
+
+-5
+
+-5
+
+-5
+
+-5
+
+-20
+
+-45
+
+Total of Part 2 - Earned Income Tax Credit…..................................................................
+
+-578
+
+-12,698
+
+-5
+
+-5
+
+-5
+
+-5
+
+-5
+
+-5
+
+-5
+
+-5
+
+-13,291
+
+-13,316
+
+Part 3 - Expanding Access to Health Coverage and
+Lowering Costs
+1. Improve affordability and reduce premium costs of
+health insurance for consumers (sunset 12/31/25)................
+2. Modification of employer sponsored coverage affordability
+test in health insurance premium tax credit (sunset
+12/31/25)..............................................................................
+3. Treatment of lump-sum Social Security benefits in
+determining household income.............................................
+4. Temporary expansion of health insurance premium tax
+credits for certain low-income populations (sunset 12/31/25)
+[13].......................................................................................
+5. Special rule for individuals receiving unemployment
+compensation (sunset 12/31/22)...........................................
+6. Permanent credit for health insurance costs [7]....................
+7. Exclusion of certain dependent income for purposes of
+premium tax credit (sunset 12/31/26)...................................
+8. Requirements with respect to cost-sharing for certain insulin
+products................................................................................
+9. Oversight of pharmacy benefit manager services.................
+
+tyba 12/31/21
+
+- - - - - - - - - - - - - - - - - - - - - - - - - Estimate to be Provided by the Congressional Budget Office - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+tyba 12/31/21
+
+- - - - - - - - - - - - - - - - - - - - - - - - - Estimate to be Provided by the Congressional Budget Office - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+tyba 12/31/21
+
+- - - - - - - - - - - - - - - - - - - - - - - - - Estimate to be Provided by the Congressional Budget Office - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+tyba 12/31/21
+
+- - - - - - - - - - - - - - - - - - - - - - - - - Estimate to be Provided by the Congressional Budget Office - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+tyba 12/31/21
+cmba 12/31/21
+
+- - - - - - - - - - - - - - - - - - - - - - - - - Estimate to be Provided by the Congressional Budget Office - - - - - - - - - - - - - - - - - - - - - - - - - -8
+-18
+-19
+-20
+-31
+-44
+-47
+-49
+-52
+-56
+-96
+-344
+
+tyba 12/31/22
+
+- - - - - - - - - - - - - - - - - - - - - - - - - Estimate to be Provided by the Congressional Budget Office - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+pybo/a 1/1/23
+pybo/a 1/1/23
+
+- - - - - - - - - - - - - - - - - - - - - - - - - Estimate to be Provided by the Congressional Budget Office - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - Estimate to be Provided by the Congressional Budget Office - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+Total of Part 3 - Expanding Access to Health Coverage and
+Lowering Costs….................................................................................................................
+
+-8
+
+-18
+
+-19
+
+-20
+
+-31
+
+-44
+
+-47
+
+-49
+
+-52
+
+-56
+
+-96
+
+-344
+
+Part 4 - Pathway to Practice Training Programs Establishing rural and underserved pathway to practice training
+programs for post-baccalaureate students, medical students,
+and medical residents [7]…..............................................................
+
+---
+
+---
+
+-74
+
+-165
+
+-262
+
+-387
+
+-589
+
+-844
+
+-1,136
+
+-1,420
+
+-500
+
+-4,877
+
+tyba DOE
+
+Page 5
+
+Provision
+Part 5 - Higher Education
+1. Credit for public university research infrastructure...............
+2. Treatment of Federal Pell Grants for income tax purposes
+(sunset 12/31/25) [7].............................................................
+3. Repeal of denial of American Opportunity Tax Credit on
+basis of felony drug conviction [7].......................................
+
+Effective
+
+2022
+
+2023
+
+2024
+
+2025
+
+2026
+
+2027
+
+2028
+
+2029
+
+2030
+
+2031
+
+2022-26
+
+2022-31
+
+qccma 12/31/21
+
+-33
+
+-37
+
+-36
+
+-36
+
+-26
+
+-9
+
+---
+
+---
+
+---
+
+---
+
+-168
+
+-177
+
+tyba 12/31/21
+
+-6
+
+-229
+
+-225
+
+-215
+
+-205
+
+---
+
+---
+
+---
+
+---
+
+---
+
+-880
+
+-880
+
+tyba 12/31/21
+
+-3
+
+-21
+
+-21
+
+-20
+
+-20
+
+-20
+
+-20
+
+-19
+
+-18
+
+-18
+
+-85
+
+-180
+
+-42
+
+-287
+
+-282
+
+-271
+
+-251
+
+-29
+
+-20
+
+-19
+
+-18
+
+-18
+
+-1,133
+
+-1,237
+
+Total of Part 5- Higher Education…...................................................................................
+Part 6 - Limit Itemized Deductions for State and Local Taxes to
+$80,000……........................................................................................
+
+-52,133
+
+-51,827
+
+-54,028
+
+-56,277
+
+-15,733
+
+44,182
+
+40,129
+
+41,607
+
+43,198
+
+75,677
+
+-229,998
+
+14,795
+
+TOTAL OF SUBTITLE G - SOCIAL SAFETY NET…..................................................... -154,151
+
+tyba 12/31/20
+
+-93,766
+
+-66,644
+
+-68,452
+
+-28,951
+
+40,113
+
+35,941
+
+37,187
+
+38,472
+
+70,627
+
+-411,963
+
+-189,625
+
+SUBTITLE H - RESPONSIBLY FUNDING OUR PRIORITIES
+Part 1 - Corporate and International Tax Reforms
+A. Corporate Provisions
+1. Corporate alternative minimum tax......................................
+tyba 12/31/22
+4,481
+55,753
+49,165
+32,588
+24,695
+22,747
+25,789
+30,535
+34,969
+38,189
+166,682
+318,911
+2. Excise tax on repurchase of corporate stock.........................
+rosa 12/31/21
+57,497
+124,226
+8,212
+11,782
+12,011
+12,343
+13,149
+13,632
+13,569
+13,208
+13,051
+13,267
+B. Limitations on Deduction for Interest Expense.....................
+tyba 12/31/22
+--1,520
+3,123
+3,285
+3,254
+3,173
+3,279
+3,398
+3,435
+3,430
+11,182
+27,896
+C. Outbound International Provisions
+1. Modifications to deduction for foreign-derived
+intangible income and global intangible low-taxed income..
+[14]
+--12,597
+26,422
+28,687
+20,624
+11,481
+11,432
+11,109
+11,000
+10,926
+88,330
+144,278
+2. Repeal of election for 1-month deferral in determination
+of taxable year of specified foreign corporations.................. tyosfcba 11/30/22
+--3,353
+3,353
+[15]
+------------6,706
+6,706
+3. Modifications of foreign tax credit rules applicable to certain
+taxpayers receiving specific economic benefits....................
+apoaa 12/31/21
+217
+438
+469
+619
+802
+769
+903
+941
+772
+791
+2,545
+6,721
+4. Modifications to foreign tax credit limitations......................
+[16]
+-18
+698
+1,621
+2,010
+2,006
+1,597
+1,207
+966
+850
+1,064
+6,317
+12,000
+5. Foreign oil and gas extraction income and foreign oil
+related income to include oil shale and tar sands..................
+tyba 12/31/21
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - Estimate Included in Item H.1.C.6. Below - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 6. Modifications to inclusion of global intangible
+low-taxed income.................................................................
+[17]
+150
+1,273
+4,102
+6,175
+5,997
+5,896
+6,837
+8,022
+8,838
+9,691
+17,697
+56,980
+7. Modifications to determination of deemed paid credit
+for taxes properly attributable to tested income....................
+[18]
+---1,514
+-3,155
+-3,250
+-3,057
+-3,022
+-3,194
+-3,350
+-3,397
+-3,255
+-27,194
+-10,976
+8. Deduction for foreign source portion of dividends limited to
+controlled foreign corporations, etc......................................
+[19]
+21
+42
+44
+45
+46
+48
+49
+51
+52
+54
+451
+198
+9. Limitation on foreign base company sales and
+services income.....................................................................
+[20]
+9
+814
+1,754
+1,913
+1,534
+1,144
+1,162
+1,190
+1,232
+1,287
+12,041
+6,025
+D. Inbound International Provisions
+1. Modifications to base erosion and anti-abuse tax.................
+tyba 12/31/21
+-1,633
+-2,531
+1,529
+7,233
+9,260
+9,412
+10,191
+10,578
+11,144
+11,904
+67,088
+13,858
+E. Other Business Tax Provisions
+1. Credit for clinical testing of orphan drugs limited to first
+use or indication...................................................................
+tyba 12/31/21
+88
+186
+208
+234
+260
+286
+314
+346
+380
+418
+2,720
+975
+2. Modifications to treatment of certain
+lai tyba 12/31/21 &
+losses....................................................................................
+lo/a DOE
+25
+165
+172
+179
+186
+193
+201
+209
+217
+226
+1,773
+726
+3. Adjusted basis limitation for divisive reorganization............
+roo/a DOE
+689
+1,294
+1,769
+1,917
+1,944
+1,975
+2,006
+2,037
+2,069
+2,103
+17,803
+7,613
+
+Page 6
+
+Provision
+
+Effective
+
+2022
+
+2023
+
+2024
+
+2025
+
+2026
+
+2027
+
+2028
+
+2029
+
+2030
+
+2031
+
+2022-26
+
+2022-31
+
+4. Rents from prison facilities not treated as qualified
+income for purposes of REIT income tests...........................
+tyba 12/31/21
+5
+9
+10
+10
+6
+3
+3
+3
+3
+3
+55
+40
+5. Modifications to exemption for portfolio interest.................
+oia DOE
+576
+876
+405
+118
+25
+20
+16
+13
+10
+8
+2,067
+2,000
+6. Certain partnership interest derivatives.................................
+pma 12/31/22
+4
+9
+9
+9
+9
+10
+10
+10
+10
+10
+90
+41
+7. Adjustments to earnings and profits of controlled
+foreign corporations..............................................................
+[21]
+150
+325
+375
+425
+475
+525
+575
+625
+675
+725
+4,875
+1,750
+8. Certain dividends from controlled foreign corporations to
+United States shareholders treated as extraordinary
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - Estimate Included in Item H.1.C.4. Above - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - dividends..............................................................................
+[22]
+9. Limitation on certain special rules for section 1202
+generally
+gains.....................................................................................
+saeoa 9/13/21
+69
+470
+517
+572
+639
+698
+705
+710
+677
+661
+5,718
+2,267
+10. Constructive sales................................................................. generally csa DOE - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - Estimate Included in Item H.1.E.12. Below - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 11. Rules relating to common control.........................................
+tyba 12/31/21
+628
+1,267
+1,276
+1,313
+1,434
+1,601
+1,788
+2,011
+2,248
+2,457
+16,023
+5,919
+12. Modification of wash sale rules............................................
+sdata 12/31/21
+3,226
+4,946
+2,725
+1,626
+1,074
+804
+653
+587
+562
+559
+16,762
+13,597
+13. Research and experimental expenditures
+(sunset 12/31/25)..................................................................
+DOE
+-29,091 -39,856 -32,161 -24,133
+19,284
+38,009
+29,958
+19,853
+9,269
+4,851 -105,956
+-4,016
+-12,192
+
+53,916
+
+75,743
+
+73,918
+
+103,646
+
+111,001
+
+107,453
+
+103,052
+
+98,066
+
+99,369
+
+295,033
+
+813,974
+
+tyba 12/31/21
+
+12,742
+
+19,543
+
+21,734
+
+24,050
+
+25,861
+
+27,966
+
+28,997
+
+29,675
+
+30,439
+
+31,156
+
+103,930
+
+252,163
+
+tyba 12/31/20
+
+3,127
+
+2,046
+
+2,123
+
+2,204
+
+2,288
+
+21,665
+
+31,221
+
+30,130
+
+31,909
+
+33,563
+
+11,788
+
+160,276
+
+tyba 12/31/21
+
+40,035
+
+-18,667
+
+22,215
+
+23,436
+
+24,332
+
+24,223
+
+25,465
+
+27,540
+
+28,779
+
+30,413
+
+91,350
+
+227,771
+
+55,904
+
+2,922
+
+46,072
+
+49,690
+
+52,481
+
+73,854
+
+85,683
+
+87,345
+
+91,127
+
+95,132
+
+207,068
+
+640,210
+
+Total of Part 1 - Corporate and International Tax Reforms.............................................
+Part 2 - Tax Increases for High-Income Individuals
+1. Application of net investment income tax to trade or
+business income of certain high income individuals.............
+2. Limitations on excess business losses of noncorporate
+taxpayers made permanent, with carryforward
+modification..........................................................................
+3. Surcharge on high income individuals, estates, and trusts
+(initial surtax on AGI of 5% in excess of $10,000,000 and
+additional surtax of 3% on AGI in excess of $25,000,000)..
+
+Total of Part 2 - Tax Increases for High-Income Individuals….................................
+Part 3 - Modifications of Rules Relating to Retirement Plans
+A. Limitations on High-Income Taxpayers with Large
+Retirement Account Balances
+1. Contribution limit for individual retirement plans of
+high-income taxpayers with large account balances.............
+2. Increase in minimum required distributions for
+high-income taxpayers with large retirement account
+balances................................................................................
+B. Other Provisions Relating to Individual Retirement Plans
+1. Tax treatment of rollovers to Roth IRAs and
+accounts................................................................................
+2. Statute of limitations with respect to IRA noncompliance....
+3. IRA owners treated as disqualified persons for purposes of
+prohibited transaction rules...................................................
+
+tyba 12/31/28 &
+pyba 12/31/28
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - Estimate Included in Item H.3.A.2. Below - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+tyba 12/31/28 &
+pyba 12/31/28
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+3,269
+
+2,713
+
+1,362
+
+---
+
+7,344
+
+[23]
+[24]
+
+73
+[15]
+
+151
+1
+
+177
+1
+
+195
+1
+
+211
+1
+
+227
+1
+
+239
+1
+
+251
+1
+
+322
+1
+
+878
+1
+
+808
+3
+
+2,724
+7
+
+toa 12/31/21
+
+---
+
+1
+
+1
+
+1
+
+1
+
+1
+
+2
+
+2
+
+2
+
+2
+
+5
+
+13
+
+73
+
+153
+
+179
+
+196
+
+213
+
+229
+
+241
+
+3,522
+
+3,038
+
+2,242
+
+815
+
+10,087
+
+Total of Part 3 - Modifications of Rules Relating to Retirement Plans............................
+
+Page 7
+
+Provision
+Part 4 - Funding the Internal Revenue Service and Improving
+Taxpayer Compliance
+1. Enhancement of Internal Revenue Service resources...........
+2. Application of backup withholding with respect to third
+party network transactions....................................................
+3. Modification of procedural requirements relating to
+assessment of penalties.........................................................
+
+Effective
+
+DOE
+
+2022
+
+2023
+
+2024
+
+2025
+
+2026
+
+2027
+
+2028
+
+2029
+
+2030
+
+2031
+
+2022-26
+
+2022-31
+
+- - - - - - - - - - - - - - - - - - - - - - - - - Estimate to be Provided by the Congressional Budget Office - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+cyba 12/31/21
+
+-2
+
+-1
+
+[4]
+
+[4]
+
+[4]
+
+[4]
+
+[4]
+
+[4]
+
+[4]
+
+[4]
+
+-3
+
+-4
+
+[25]
+
+201
+
+221
+
+113
+
+116
+
+119
+
+122
+
+125
+
+128
+
+132
+
+135
+
+771
+
+1,414
+
+199
+
+220
+
+113
+
+116
+
+119
+
+122
+
+125
+
+128
+
+132
+
+135
+
+768
+
+1,410
+
+315
+
+639
+
+656
+
+674
+
+683
+
+692
+
+868
+
+881
+
+893
+
+905
+
+2,966
+
+7,205
+
+101
+
+137
+
+135
+
+131
+
+32
+
+---
+
+---
+
+---
+
+---
+
+---
+
+536
+
+536
+
+39
+
+95
+
+126
+
+157
+
+187
+
+217
+
+249
+
+277
+
+292
+
+301
+
+605
+
+1,940
+
+41
+
+86
+
+92
+
+95
+
+96
+
+97
+
+99
+
+101
+
+103
+
+106
+
+410
+
+915
+
+-310
+[4]
+
+-59
+[4]
+
+6
+[4]
+
+43
+[4]
+
+112
+[4]
+
+86
+[4]
+
+43
+[4]
+
+21
+[4]
+
+11
+[4]
+
+12
+[4]
+
+-208
+-2
+
+-35
+-4
+
+[4]
+
+-2
+
+-4
+
+-5
+
+-8
+
+-9
+
+-12
+
+-14
+
+-14
+
+-14
+
+-18
+
+-81
+
+-33
+
+-22
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+-55
+
+-55
+
+-66
+
+-442
+
+-442
+
+-443
+
+-377
+
+---
+
+---
+
+---
+
+---
+
+---
+
+-1,770
+
+-1,770
+
+-30
+
+-41
+
+-42
+
+-43
+
+-11
+
+---
+
+---
+
+---
+
+---
+
+---
+
+-166
+
+-166
+
+-207
+
+-366
+
+-310
+
+-308
+
+-320
+
+-162
+
+---
+
+---
+
+---
+
+---
+
+-1,511
+
+-1,674
+
+-111
+-172
+
+-742
+-659
+
+-756
+-532
+
+-650
+-390
+
+---231
+
+---101
+
+---105
+
+---101
+
+---95
+
+---66
+
+-2,259
+-1,985
+
+-2,259
+-2,453
+
+-51
+180
+
+-81
+1129
+
+-85
+1173
+
+-89
+1126
+
+-94
+1028
+
+-98
+940
+
+-102
+865
+
+-107
+792
+
+-111
+720
+
+-113
+654
+
+-401
+4,635
+
+-932
+8,606
+
+---
+
+---
+
+101
+
+219
+
+168
+
+77
+
+44
+
+26
+
+7
+
+---
+
+489
+
+642
+
+Total of Part 5 - Other Provisions…...................................................................................
+
+-304
+
+-328
+
+118
+
+517
+
+1,265
+
+1,740
+
+1,949
+
+1,876
+
+1,806
+
+1,785
+
+1,266
+
+10,415
+
+TOTAL OF SUBTITLE H - RESPONSIBLY FUNDING OUR PRIORITIES….............
+
+43,680
+
+56,883
+
+122,225
+
+124,437
+
+157,725
+
+186,945
+
+195,452
+
+195,923
+
+194,169
+
+198,663
+
+504,950
+
+1,476,096
+
+Total of Part 4 - Funding the Internal Revenue Service and
+Improving Taxpayer Compliance…...................................................................................
+Part 5 - Other Provisions
+1. Modifications to limitation on deduction of excessive
+employee remuneration.........................................................
+tyba 12/31/21
+2. Extension of tax to fund Black Lung Disability Trust
+Fund [26]..............................................................................
+sa 12/31/21
+3. Prohibited transactions relating to holding DISC or FSC in
+individual retirement account............................................... saoiaoho/a 12/31/21
+4. Clarification of treatment of DISC gain and distributions of
+certain foreign shareholders..................................................
+goda 12/31/21
+5. Treatment of certain qualified sound recording productions
+[27].......................................................................................
+pci tyea DOE
+6. Payment to certain individuals who dye fuel........................
+[28]
+7. Treatment of financial guaranty insurance companies as
+qualifying insurance corporations under passive foreign
+tyba 12/31/17 &
+investment company rules.....................................................
+rma DOE
+8. Extension of period of limitation for certain legally married
+couples..................................................................................
+DOE
+9. Allow an above-the-line deduction of up to $250 in union
+dues paid (sunset 12/31/25)..................................................
+tyba 12/31/21
+10. Temporary increase in employer-provided child care credit
+(sunset 12/31/25)..................................................................
+tyba 12/31/21
+11. Payroll credit for compensation of local news journalists
+(sunset 12/31/26)..................................................................
+cqba DOE
+12. Allow an above-the-line deduction of up to $250 for
+employee uniforms (sunset 12/31/24)...................................
+tyba 12/31/21
+13. Expenses in contingency fee cases........................................ apiori tyba DOE
+14. Increase in research credit against payroll tax for small
+businesses.............................................................................
+tyba 12/31/21
+15. Imposition of tax on nicotine................................................
+[29]
+16. Termination of employer credit for paid family and medical
+leave [30]..............................................................................
+tyba 12/31/23
+
+Page 8
+
+Provision
+
+Effective
+
+SUBTITLE I - DRUG PRICING: Selected Drug Manufacturer
+Excise Tax Imposed During Noncompliance Periods…....................
+
+sa DOE
+
+2022
+
+2023
+
+2024
+
+2025
+
+2026
+
+2027
+
+2028
+
+2029
+
+2030
+
+2031
+
+2022-26
+
+2022-31
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - No Revenue Effect - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+NET TOTAL ………………………………………………………………………………… -121,349
+
+-56,406
+
+31,569
+
+25,519
+
+94,030
+
+191,839
+
+197,088
+
+188,781
+
+180,404
+
+214,550
+
+-26,643
+
+946,015
+
+Joint Committee on Taxation
+-------------------------------------NOTE: Details may not add to totals due to rounding. The date of enactment is assumed to be December 1, 2021.
+Legend for "Effective" column:
+apiori = amounts paid, incurred, or received in
+apoia = amounts paid or incurred after
+apoaa = amounts paid or accrued after
+ara = amounts received after
+`
+bpisa = buildings placed in service after
+cpasa = components produced and sold after
+cqba = calendar quarters beginning after
+csa = constructive sales after
+cya = calendar years after
+cyba = calendar years beginning after
+da = days after
+DOE = date of enactment
+duaa = dwelling units acquired after
+ema = expenditures made after
+epasa = electricity produced and sold after
+epoia = expenditures paid or incurred after
+fappisa = facilities and property placed in service after
+foetcowba = facilities or equipment the construction of
+which begins after
+
+fpisa = facilities placed in service after
+fsoua = fuel sold or used after
+ftcowba = facilities the construction of which begins after
+goda = gains or distributions after
+itybasd = in taxable years beginning after such date
+ityeasd = in taxable years ending after such date
+lai = losses arising in
+lii = losses incurred in
+lo/a = liquidations on or after
+oia = obligations issued after
+oii = obligations issued in
+pa = periods after
+pci = productions commencing in
+pmf = payments made for
+pma = payments made after
+ppisa = property placed in service after
+ptcowba = property the construction of which
+begins after
+pybo/a = plan years beginning on or after
+
+roo/a = reorganizations occurring on or after
+rosa = repurchases of stock after
+rma = reports made after
+qccma = qualified cash contributions made after
+qsgbpa = qualified second generation biofuel
+production after
+sa = sales after
+saeoa = sales and exchanges only after
+saoiaoho/a = stock and other interests acquired or held
+on or after
+sdata = sales, dispositions, and terminations after
+tfpa = transportation fuel produced after
+toa = transactions occurring after
+too/a = transfers occurring on or after
+tyba = taxable years beginning after
+tyea = taxable years ending after
+tyosfcba = taxable years of specified foreign corporations
+beginning after
+vaa = vehicles acquired after
+
+[1] Effective for buildings some portion of which, or of the land on which the building is located, is financed by an obligation which is described in section 42(h)(4)(A) and which is part of an issue the issue date of
+which is after December 31, 2021.
+[2] Effective for allocations of housing credit dollar amount after December 31, 2021, and for buildings that are described in section 42(h)(4)(B) taking into account only obligations that are part of an issue the issue
+date of which is after December 31, 2021.
+[3] The amendments made by subsections (a) and (c) shall apply to agreements entered into or amended after the date of the enactment. The amendments made by subsection (b) shall apply to agreements among the
+owners of the project (including partners, members, and their affiliated organizations) and persons described in section 42(i)(7)(A) of the Internal Revenue Code of 1986 entered in of the Internal Revenue Code of
+1986 entered into before, on, or after the date of the enactment.
+[4] Loss of less than $500,000.
+[5] Applies to taxable years beginning after the date of the enactment of this Act, and in the case of a qualified corporation that is foreign corporation, to taxable years beginning after the date of enactment
+and to taxable years of United States shareholders in which or with which taxable years of foreign corporations end. The credit is not available for taxable years beginning after December 31, 2031.
+[6] Effective as if included in sec. 1005 of the American Rescue Plan Act of 2021 (Public Law 117-2).
+2023
+2024
+2025
+2026
+2027
+2028
+2029
+2030
+2031
+2022-26
+2022-31
+[7] Estimate contains the following outlay effects:
+2022
+Credit for electricity produced from certain renewable resources (sunset /12/31/26)……
+87
+281
+498
+825
+1,375
+2,008
+2,712
+3,489
+4,229
+5,064
+3,066
+20,568
+Extension and modification of energy credit (sunset 12/31/26)…....................................
+369
+663
+751
+1,274
+2,854
+3,627
+3,642
+3,741
+3,933
+4,144
+5,911
+24,999
+Investment credit for electric transmission property (sunset 12/31/31)….........................
+------328
+504
+504
+504
+832
+353
+--832
+3,024
+[Footnotes for JCX-46-21 continue on the following pages]
+
+Page 9
+
+Footnotes for JCX-46-21 continued:
+[7] Estimate contains the following outlay effects (continued):
+2022
+2023
+2024
+2025
+2026
+2027
+2028
+2029
+2030
+2031
+2022-26
+2022-31
+Zero-emission nuclear power production credit (sunset 12/31/27)…...............................
+2,104
+1,396
+1,562
+1,692
+1,781
+1,842
+651
+------8,534
+11,028
+Credit for production of clean hydrogen….....................................................................
+34
+87
+143
+220
+311
+409
+518
+640
+684
+677
+795
+3,723
+Refundable new qualified plug-in electric drive motor vehicle credit for individuals
+(sunset 12/31/31)…........................................................................................................
+55
+62
+70
+82
+98
+117
+130
+145
+159
+159
+367
+1,077
+Extension of the advanced energy project credit…...........................................................
+708
+986
+569
+378
+382
+253
+183
+115
+81
+17
+3,022
+3,672
+627
+1,130
+1,223
+1,186
+1,116
+349
+--------5,282
+5,632
+Advanced manufacturing investment credit (sunset 12/31/25)….....................................
+Advanced manufacturing production tax credit (sunset 12/31/29)…................................
+93
+147
+152
+162
+175
+154
+112
+66
+17
+--730
+1,079
+Qualified environmental justice credit (sunset 12/31/31)…..............................................
+--380
+665
+760
+855
+950
+950
+950
+950
+950
+2,660
+7,410
+Clean electricity production credit…................................................................................
+------------9
+262
+901
+1,708
+--2,881
+Clean electricity investment credit…................................................................................
+----------347
+519
+4,212
+6,301
+6,489
+--17,868
+Clean fuel production credit…..........................................................................................
+----------720
+1,010
+1,058
+1,113
+763
+--4,664
+136,621
+154,322
+Child tax credit….............................................................................................................
+78,647
+21,355
+12,236
+11,714
+12,669
+3,604
+3,527
+3,503
+3,515
+3,551
+Certain improvements to the earned income tax credit extended through 2022…............
+--10,381
+----------------10,381
+10,381
+--5
+5
+5
+5
+5
+5
+5
+5
+5
+20
+45
+Funds for administration of earned income tax credits in the territories….......................
+Permanent credit for health insurance costs…..................................................................
+5
+7
+8
+8
+15
+18
+19
+20
+21
+22
+43
+143
+Federal Pell Grants excluded from gross income…..........................................................
+--167
+159
+153
+150
+----------629
+629
+Repeal of denial of American Opportunity Tax Credit on basis of felony drug
+6
+--6
+6
+6
+6
+6
+5
+5
+5
+23
+50
+conviction…...................................................................................................................
+Establishing rural and underserved pathway to practice training programs for
+post-baccalaureate students, medical students, and medical residents [31]…................
+----37
+82
+131
+205
+370
+614
+899
+1,176
+250
+3,514
+[8] Effective for hydrogen produced after December 31, 2021, at facilities for which construction commenced on or before December 31, 2028; for facilities the construction of which begins after December 31, 2021,
+for electricity produced after December 31, 2021, for property placed in service after December 31, 2021, and, for any property the construction of which begins prior to January 1, 2022, only to the extent of the
+basis thereof attributable to the construction, reconstruction, or erection after December 31, 2026.
+2023
+2024
+2025
+2026
+2027
+2028
+2029
+2030
+2031
+2022-26
+2022-31
+[9] Estimate includes the following budget effects:
+2022
+Total Revenue Effect................................................................................................
+-20
+-21
+-23
+-24
+-16
+-16
+-18
+-18
+-19
+-19
+-103
+-194
+On-budget effects...................................................................................................
+-12
+-13
+-14
+-15
+-9
+-10
+-10
+-11
+-11
+-12
+-63
+-117
+-8
+-8
+-9
+-9
+-6
+-7
+-7
+-7
+-8
+-8
+-40
+-77
+Off-budget effects..................................................................................................
+[10] Annual base allocation amounts end 2031, unused amounts may be reallocated through 2036.
+[11] Effective for property placed in service after December 31, 2021, and, for any property the construction of which begins prior to January 1, 2022, only to the extent of the basis thereof attributable to the
+construction, reconstruction, or erection after December 31, 2021.
+[12] Effective for property placed in service after December 31, 2026, and, for any property the construction of which begins prior to January 1, 2027, only to the extent of the basis thereof attributable to the
+construction, reconstruction, or erection after December 31, 2026.
+[13] For purposes of this subsection, the term 'termination date' means the later of January 1, 2025, or the date on which the Secretary of Health and Human Services makes a written certification to the Secretary that
+the Secretary of Health and Human Services has fully implemented the program described in section 1948.
+[14] Generally applies to tyba 12/31/22, except that certain other modifications apply to taxable years beginning after the date of enactment.
+[15] Gain of less than $500,000.
+[16] Generally effective for taxable years beginning after December 31, 2022, with the following exceptions: changes with respect to foreign tax credit carryback or carryover are effective for taxes paid or
+accrued in taxable years beginning after December 31, 2022; changes to the treatment of certain asset dispositions are generally effective for transactions after the date of enactment; changes to elections
+of claims or deductions are effective for taxes paid or accrued for taxable years beginning after December 31, 2021; changes related to redeterminations of foreign taxes are effective for changes that
+occur 60 days or more after DOE; and changes to the special limitations period are effective for taxes paid, accrued or deemed paid in in taxable years beginning after December 31, 2021.
+
+[Footnotes for JCX-46-21 continue on the following page]
+
+Page 10
+
+Footnotes for JCX-46-21 continued:
+[17] Generally applies to taxable years of foreign corporations beginning after December 31, 2022, and to taxable years of United States shareholders in which or with which such taxable years of foreign corporations
+end, except that changes to regulatory authority and coordination with other provisions apply to taxable years of foreign corporations beginning after date of enactment, and to taxable years of United States
+shareholders in which or with which such taxable years of foreign corporations end.
+[18] Generally applies to taxable years of foreign corporations beginning after December 31, 2021 2022, and to taxable years of United States shareholders in which or with which such taxable years of foreign
+corporations end, except that changes to the application of the foreign tax credit limitation to amounts included under section 78 and the disallowance of foreign tax credit and deduction with respect to distributions
+of previously taxed global intangible low-taxed income apply to taxable years of foreign corporations beginning after date of enactment, and to taxable years of United States shareholders in which or with which such
+taxable years of foreign corporations end.
+[19] Generally applies to distributions made after date of enactment, exception that modifications related to the determination of status as controlled foreign corporation apply to taxable years of foreign corporations
+beginning after the date of the enactment, and taxable years of United States persons in which or with which such taxable years of foreign corporations end.
+[20] Applies to taxable years of foreign corporations beginning after December 31, 2021, and to taxable years of United States shareholders in which or with which such taxable years of foreign corporations end.
+[21] Applies to taxable years of foreign corporations ending after the date of enactment, and to taxable years of United States shareholders in which or with which such taxable years of foreign corporations end.
+[22] Applies to dividends paid (or amounts treated as dividends) after the date of enactment.
+[23] The amendments made by subsection (a) shall apply to distributions, transfers, and contributions made after December 31, 2021. The amendments made by subsection (b) shall apply to distributions, transfers,
+and contributions made in taxable years beginning after December 31, 2031.
+[24] Applicable for taxes with respect to which the 3-year period under section 6501(a) of the Internal Revenue Code of 1986 (without regard to the amendment made by this section) ends after December 31, 2021.
+[25] Repeal of Internal Revenue Code section 6751(b) is effective as if included in section 3306 of the Internal Revenue Service Restructuring and Reform Act of 1998. Quarterly certifications of compliance
+with procedural requirements apply to notices of penalty issued after date of enactment.
+[26] The temporary increase in the amount of tax on coal terminates for sales after December 31, 2025.
+[27] Sunsets 12/31/25 (section 181) and 12/31/26 (section 168(k)).
+[28] Effective for eligible indelibly dyed diesel fuel or kerosene removed on or after the date which is 180 days after the date of enactment.
+[29] The amendments made by this section shall apply to articles removed in calendar quarters beginning after the date which is 180 days after the date of enactment.
+2023
+2024
+2025
+2026
+2027
+2028
+2029
+2030
+2031
+2022-26
+2022-31
+[30] Estimate includes the following budget effects:
+2022
+Total Revenue Effect................................................................................................
+----101
+219
+168
+77
+44
+26
+7
+--489
+642
+On-budget effects...................................................................................................
+----107
+227
+171
+77
+44
+26
+7
+--505
+659
+-----6
+-8
+-2
+-----------17
+-17
+Off-budget effects..................................................................................................
+[31] Outlays arising from Medicare funding of residency positions are provided by the Congressional Budget Office.
+
+
