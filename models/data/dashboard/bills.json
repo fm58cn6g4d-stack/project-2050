@@ -3332,17 +3332,17 @@
  {
   "id": "EDU-10.03",
   "legacy": "—",
-  "bill": "Pre-registered independent evaluation added to IDEA, meals, Pell and the community-college match (EDU-10.03)",
+  "bill": "Pre-registered independent evaluation of the six major education rows, a fixed $300M a year from FY2031 grown with GDP (EDU-10.03)",
   "domain": "Education",
   "source": "dossiers/agenda/education/6-cost.md",
   "rail": "R2",
   "rail_name": "Reconciliation II (FY2030 resolution, summer 2029)",
   "channel": "General fund",
-  "cost_lo": 0.0054,
-  "cost_mid": 0.0068,
-  "cost_hi": 0.0082,
+  "cost_lo": 0.0025,
+  "cost_mid": 0.0031,
+  "cost_hi": 0.0038,
   "own_revenue": 0,
-  "net_mid": 0.0068,
+  "net_mid": 0.0031,
   "basis": "estimate",
   "basis_note": "Education booking (dossiers/agenda/education/6-cost.md part 8; education_booking.py)",
   "floor_days": 0,
@@ -3355,8 +3355,8 @@
   "own_rev_hi": 0,
   "own_rev_channel": "",
   "gf_rule": "all",
-  "gf_lo": 0.0054,
-  "gf_mid": 0.0068,
-  "gf_hi": 0.0082
+  "gf_lo": 0.0025,
+  "gf_mid": 0.0031,
+  "gf_hi": 0.0038
  }
 ]

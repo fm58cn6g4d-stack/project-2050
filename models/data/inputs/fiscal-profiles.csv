@@ -170,5 +170,5 @@ bill,EDU-5.02,,out_other_mandatory,,1,gdp,,0.919309,,,"The education booking's p
 bill,EDU-5.04,,out_other_mandatory,,1,gdp,,1.000002,,,The education booking's path (fiscal-years.csv); perm fitted so FY2040 is the path's
 bill,EDU-5.06,,out_other_mandatory,,1,gdp,,0.999923,,,The education booking's path (fiscal-years.csv); perm fitted so FY2040 is the path's
 bill,EDU-6,,out_disc_nondefense,,1,gdp,2035,0.000000,,,The education booking's path (fiscal-years.csv); perm fitted so FY2040 is the path's
-bill,EDU-10.03,,out_other_mandatory,,1,gdp,,0.997441,,,"The education booking's path (fiscal-years.csv, then fiscal-after.csv to FY2050)"
+bill,EDU-10.03,,out_other_mandatory,,1,gdp,,1.000110,,,"The education booking's path (fiscal-years.csv, then fiscal-after.csv to FY2050)"
 base revenue,EDU-5.05,,rev_individual,,1,gdp,,0.963613,,,"The education booking's path (fiscal-years.csv, then fiscal-after.csv to FY2050)"

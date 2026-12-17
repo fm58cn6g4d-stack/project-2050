@@ -6,11 +6,11 @@ Before: common outputs rebuilt at `ffe461d32dc0f50f58213bcb5347d49343e46611`, be
 
 | Measure | Before the climate package | Now (all changes) |
 | --- | ---: | ---: |
-| DEC FY2040 GF primary gap ($B) | 71.9 | 720.9 |
-| DEC FY2040 GF primary gap (% GDP) | 0.133 | 1.331 |
-| Recovery mature GF gap (% GDP; negative is headroom) | -0.0083 | -1.0270 |
+| DEC FY2040 GF primary gap ($B) | 71.9 | 720.4 |
+| DEC FY2040 GF primary gap (% GDP) | 0.133 | 1.330 |
+| Recovery mature GF gap (% GDP; negative is headroom) | -0.0083 | -1.0278 |
 | DEC 2056 debt (% GDP) | 155.7 | 181.5 |
-| Mixed reserve-corridor 2056 debt (% GDP) | 115.3 | 99.1 |
+| Mixed reserve-corridor 2056 debt (% GDP) | 115.3 | 99.0 |
 | Scenario Q, Q4 annual average ($) | 1,261 | 263 |
 | Mixed recovery Q4 FY2039 ($) | -2,906 | -3,880 |
 

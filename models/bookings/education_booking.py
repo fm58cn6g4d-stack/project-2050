@@ -42,10 +42,11 @@ What is booked ($ billion by federal fiscal year, a cost positive):
     (not indexed, as the old credit was not) through FY2050.
   * EDU-5.06 (new): Workforce Pell's looser test, 0.001% of GDP from FY2031.
   * EDU-6 (new): the successor department's transition, $1B once, spread over FY2030-35 (review C-1).
-  * EDU-10.03 (new): the evaluation set-aside where it cannot come out of the row (review L-3): 0.5% of IDEA (so the
-    stated share is not cut), school meals (per-meal rates are set in law), Pell's mandatory increment (EDU-5.01, half
-    of EDU-5's row; the award is set in law) and the community-college match, added on top. Title I and the staff
-    supplement reserve it inside their national amounts (the mechanism of ESEA sec. 8601); no added cost.
+  * EDU-10.03 (new): the evaluation set-aside, a fixed $300M a year from FY2031, grown with nominal GDP, added on top
+    of every row (education memo 7 B, DEC-2026-12-17-01, replacing memo 6 C's 0.5% of each of the six major rows,
+    DEC-2026-12-14-07). No row gives anything up: Title I and the staff supplement no longer reserve 0.5% inside their
+    national amounts, and IDEA, meals, Pell's increment and the community-college match are not cut. IES runs the same
+    pre-registered evaluation of each of the six rows.
 - Not booked here: LAB-9's higher education award (review D-1) is booked in the work dossier's own path
   (dossiers/work/tools/work_path.py, _civic_per), where LAB-9's cost reads it, so work_booking.py carries it.
 """
@@ -96,7 +97,7 @@ CREDIT_BN = 2.0
 TRANSITION = [0.1, 0.25, 0.25, 0.1, 0.1, 0.2, 0, 0, 0, 0]   # FY2030-39: re-designation FY2031, training FY2032,
                                                             # early learning FY2035 (EDU-6.01, 6.05); $1B in all
 AI_RESEARCH_BN = 0.9 + 0.5 + 0.3       # EDU-8.02, 10.01, 10.02 in FY2030 dollars
-EVAL = 0.005
+EVAL_BN, EVAL_START = 0.3, 2031     # EDU-10.03: $300M in FY2031, grown with GDP (memo 7 B, DEC-2026-12-17-01)
 
 
 def baseline():
@@ -180,9 +181,7 @@ def booking():
     grow = lambda v0, start: {y: (v0 * gdp[y] / gdp[start] if y >= start else 0.0) for y in FUND_YEARS}  # noqa
     fund = fund_paths(gdp)
     cc = share(CC_SHARE * LAST_DOLLAR, CC_START)
-    edu5 = edu5_path(cpi)
-    meals = before()["meals"]
-    evaluation = {y: EVAL * (fund["idea"][y] + meals[y] + 0.5 * edu5[y] + cc[y]) for y in FUND_YEARS}
+    evaluation = grow(EVAL_BN, EVAL_START)
     paths = {
         "EDU-8": grow(AI_RESEARCH_BN, 2030),
         "EDU-5.02": pell_shortfall(),
@@ -230,7 +229,7 @@ NEW = {
     "EDU-5.04": ("Free community college, last-dollar: the federal-state match, 75% federal, of tuition left after grant aid (EDU-5.04)", "R2", "out_other_mandatory"),
     "EDU-5.06": ("Workforce Pell's looser earnings test (EDU-5.06)", "R2", "out_other_mandatory"),
     "EDU-6": ("The Department of Education and Opportunity: the transition, once (EDU-6.01 to 6.05)", "APPROPS", "out_disc_nondefense"),
-    "EDU-10.03": ("Pre-registered independent evaluation added to IDEA, meals, Pell and the community-college match (EDU-10.03)", "R2", "out_other_mandatory"),
+    "EDU-10.03": ("Pre-registered independent evaluation of the six major education rows, a fixed $300M a year from FY2031 grown with GDP (EDU-10.03)", "R2", "out_other_mandatory"),
 }
 REVENUE = {"EDU-5.05": ("The $500 credit for dependent students aged 19-23 (EDU-5.05)", "rev_individual")}
 EDU5_LABEL = ("Higher education: Pell maximum to $9,500, indexed, increment mandatory; repayment fixed at the bottom "

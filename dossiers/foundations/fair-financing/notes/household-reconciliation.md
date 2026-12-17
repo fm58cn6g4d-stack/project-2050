@@ -187,7 +187,7 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | DEM-17.02 | PUBLIC | 0.0 | 8.0 | 0.0 | 0.9 |
 | DEM-3 | PUBLIC | 0.0 | 10.0 | 0.0 | 1.7 |
 | DEV-P permanent development programs | PUBLIC | 0.0 | 92.0 | 0.0 | 11.4 |
-| EDU-10.03 | PUBLIC | 0.0 | 6.8 | 0.0 | 0.9 |
+| EDU-10.03 | PUBLIC | 0.0 | 3.1 | 0.0 | 0.4 |
 | EDU-6 | PUBLIC | 0.0 | 1.0 | 0.0 | 0.0 |
 | EDU-8 | PUBLIC | 0.0 | 20.2 | 0.0 | 2.5 |
 | HLT-11 | PUBLIC | 0.0 | 36.0 | 0.0 | 6.9 |
