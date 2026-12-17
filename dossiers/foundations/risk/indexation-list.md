@@ -6,14 +6,14 @@ Role: every dollar amount in the specified provisions and whether its text ties 
 
 | | Indexed | Not indexed | Not stated | All |
 | --- | ---: | ---: | ---: | ---: |
-| Amounts per person, and thresholds | 63 | 11 | 139 | 213 |
-| Appropriations and totals (millions and up) | 33 | 0 | 716 | 749 |
+| Amounts per person, and thresholds | 63 | 11 | 140 | 214 |
+| Appropriations and totals (millions and up) | 33 | 0 | 722 | 755 |
 
 ## By dossier: amounts per person, and thresholds
 
 | Dossier | Indexed | Not indexed | Not stated |
 | --- | ---: | ---: | ---: |
-| agenda/education | 6 | 2 | 3 |
+| agenda/education | 6 | 2 | 4 |
 | agenda/transportation | 4 | 0 | 25 |
 | care | 4 | 0 | 4 |
 | clean-power | 1 | 3 | 11 |
@@ -53,7 +53,7 @@ Amounts per person and thresholds whose text says they are not indexed. Each one
 | `CLI-2A.01` | $120, $405, $486, $133,, $439, $492 |
 | `DEM-1.07` | $0.85-1.50, $0.30-0.70, $0.55-0.82, $5.50 |
 | `EDU-5.02` | $7,395 |
-| `EDU-5.03` | $10, $10B |
+| `EDU-5.03` | $10, $10B, $0 |
 | `FAM-1.01` | $2,200 |
 | `FAM-1.03` | $2,500 |
 | `FAM-1.06` | $1,000 |

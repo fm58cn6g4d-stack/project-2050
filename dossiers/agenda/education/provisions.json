@@ -42,7 +42,7 @@
   "agenda": "EDU-1",
   "status": "Decided (point 5)",
   "decisions": [],
-  "parameters": "A state receiving the fund's increase above current law keeps its own per-pupil support for schools at least at the prior year's level (waiver for a fall in state revenue, as ESEA allows), and may not cut per-pupil state and local money in its highest-poverty districts by more than its average cut. Checked once a year from the per-pupil spending data states already report to NCES; a state that fails loses that year's increase, not its base grant. The same rule, with IDEA's own effort test, covers IDEA's increase; and IDEA's local \"50% of the increase\" adjustment (sec. 613(a)(2)(C)) does not apply to the fund's increase (EDU-2.03)",
+  "parameters": "A state receiving the fund's increase above current law keeps its own per-pupil support for schools at least at the prior year's level (waiver for a fall in state revenue, as ESEA allows), and may not cut per-pupil state and local money in its highest-poverty districts by more than its average cut. Checked once a year from the per-pupil spending data states already report to NCES, which are final about two years after the school year they cover: each year's check uses the latest final year, compared with the year before it, and a state found to have failed loses the increase in the fiscal year after the finding, not its base grant, and repays nothing already spent (working choice, review L-1). A state may show it complies sooner from its own budget data. The same rule, with IDEA's own effort test, covers IDEA's increase; and IDEA's local \"50% of the increase\" adjustment (sec. 613(a)(2)(C)) does not apply to the fund's increase (EDU-2.03)",
   "vehicle": "R2",
   "agency": "Education (the successor department); states",
   "evidence": [
@@ -73,11 +73,11 @@
   "id": "EDU-2.01",
   "title": "IDEA Part B \"hereby appropriated\" on a stated share path",
   "agenda": "EDU-2",
-  "status": "Decided (memo 1 A; the P4 hold, `DEC-2026-12-06-02` row 9)",
+  "status": "Decided (memo 1 A; the P4 hold, `DEC-2026-12-06-02` row 9); booked on nominal GDP growth (#710)",
   "decisions": [
    "DEC-2026-12-06-02"
   ],
-  "parameters": "The statute states the federal share of average per-pupil spending (APPE) times the number of children served: about 14% in FY2030, 21% in FY2032, 27% from FY2033 and 28% by FY2040 (the booked path: $21.0B, $33.9B, $43.2B and $54.8B, assuming APPE grows 2.5% a year). Paid from the fund. The share, not the dollar amount, is the promise, so the money follows actual costs. No state's grant falls in dollars from one year to the next (point 6)",
+  "parameters": "The statute states the federal share of average per-pupil spending (APPE) times the number of children served: about 14% in FY2030, 21% in FY2032, 27% from FY2033 and 28% by FY2040 (booked on a base that grows with nominal GDP, review B-1: about $23.4B in FY2030, $38.7B in FY2032, $50.0B in FY2033 and $69.1B in FY2040; memo 1 priced the same shares on 2.5% a year, $21.0B, $33.9B, $43.2B and $54.8B). The share is held at about 28% after FY2040, where the stated path ends (`6-cost.md` part 8). Paid from the fund. The share, not the dollar amount, is the promise, so the money follows actual costs. No state's grant falls in dollars from one year to the next (point 6)",
   "vehicle": "R2",
   "agency": "Education (the successor department); states",
   "evidence": [
@@ -95,7 +95,7 @@
   "agenda": "EDU-2",
   "status": "Decided (point 3)",
   "decisions": [],
-  "parameters": "As a condition on the increase above FY2029's grant: no prone, supine, mechanical or chemical restraint; seclusion only in imminent danger of serious physical harm, with time limits, continuous monitoring and documentation; parents told the same day and in writing within 24 hours; every incident reported to the Civil Rights Data Collection, with the data checked by the Office for Civil Rights (EDU-6.04); funded training in schoolwide positive behavior support, a use of the new money. No private right of action. A state that declines loses the increase, not its base grant",
+  "parameters": "As a condition on the increase above FY2029's grant: no prone, supine, mechanical or chemical restraint; seclusion only in imminent danger of serious physical harm, with time limits, continuous monitoring and documentation; parents told the same day and in writing within 24 hours; every incident recorded by the school and kept for review; the counts reported in the Civil Rights Data Collection, which already counts restraint and seclusion by school, every year instead of every other year for a district taking the increase, and the Office for Civil Rights checks the records against the counts (EDU-6.04) (working choice, review L-2: no new incident filing); funded training in schoolwide positive behavior support, a use of the new money. No private right of action. A state that declines loses the increase, not its base grant",
   "vehicle": "R2; fallback a regular bill or IDEA's reauthorization if struck",
   "agency": "Education (the successor department); states",
   "evidence": [
@@ -175,7 +175,7 @@
   "decisions": [
    "DEC-2026-12-14-02"
   ],
-  "parameters": "From school year 2030-31, about $5,000 a year (indexed to the employment cost index for state and local education workers) for each full-time teacher and certified instructional specialist (pro rata for part-time) who works in (a) a school whose identified-student share times 1.6 is 75% or more (EDU-1.02), (b) a rural district (NCES locales 41-43), or (c) a shortage field the state names from its yearly shortage-area list, among special education, bilingual and English-learner education, science and mathematics. One supplement a person. Paid through the district on its staff roster, which it already reports; no application by the teacher. Paid on top of the salary schedule: a district that lowers its schedule loses the supplement (EDU-1.03). **Sizing:** about 2.25 million teachers qualify by headcount, about 1.9 million full-time equivalents (project arithmetic on NCES shares: 24.9% of students in schools above 75% low-income, 20.4% in rural schools, 31.0% of teachers in the four shortage fields, of 3.76 million teachers and 3.23 million full-time equivalents), not the 1 million memo 2 assumed, so about $9.5B a year, not $5B (`6-cost.md`, part 3; the sizing choice is Espen's, part 7)",
+  "parameters": "From school year 2030-31, about $5,000 a year (indexed to the employment cost index for state and local education workers) for each full-time teacher and certified instructional specialist (pro rata for part-time) who works in (a) a school whose identified-student share times 1.6 is 75% or more (EDU-1.02), (b) a rural district (NCES locales 41-43), or (c) a shortage field the state names from its yearly shortage-area list, among special education, bilingual and English-learner education, science and mathematics. One supplement a person. Paid through the district on its staff roster, which it already reports; no application by the teacher. Teachers in Bureau of Indian Education schools (operated by the Bureau or by a tribe), which are in no district, qualify on the same tests and are paid through Interior's Bureau of Indian Education from the national amount, as Title I and IDEA already reserve shares for those schools; EDU-4.02's grants reach them the same way (working choice, review M-4; a few thousand teachers, well inside the sizing's range). Paid on top of the salary schedule and never counted toward it. A district that lowers its schedule to offset the supplement does not take it from its teachers: the district loses its share of the fund's Title I increase (EDU-1.01) until the schedule is restored, as EDU-1.03 treats a state that offsets (working choice, review L-4). The penalty is uneven: that increase goes mostly to the highest-poverty districts, so a rural or shortage-field district that gets little of it faces almost no penalty, and in a poor district the loss falls on its students. The other choice is the earlier text, where the district loses the supplement itself, which falls on its teachers (the L3 re-check; listed for Espen to weigh). **Sizing:** about 2.25 million teachers qualify by headcount, about 1.9 million full-time equivalents (project arithmetic on NCES shares: 24.9% of students in schools above 75% low-income, 20.4% in rural schools, 31.0% of teachers in the four shortage fields, of 3.76 million teachers and 3.23 million full-time equivalents), not the 1 million memo 2 assumed, so about $9.5B a year, not $5B (`6-cost.md`, part 3; the sizing choice is Espen's, part 7)",
   "vehicle": "R2",
   "agency": "Education; states; districts",
   "evidence": [
@@ -275,7 +275,7 @@
   "decisions": [
    "DEC-2026-12-06-02"
   ],
-  "parameters": "Inside the booked $10B a year: no payment for a borrower with income below 150% of the poverty line (replacing the Repayment Assistance Plan's $10 minimum and its 1% band); remaining balance cancelled after 20 years of payments for borrowers with only undergraduate loans (240 payments, not 360); borrowers enrolled automatically in income-driven repayment, and recertified each year, from tax records under the FUTURE Act's data sharing, with no form where the records suffice; the 2025 rule excluding some employers from Public Service Loan Forgiveness written out of the law. If a CBO score puts this above $10B a year, the 150% line narrows first",
+  "parameters": "Inside the booked $10B a year: no payment for a borrower with income below 150% of the poverty line (replacing the Repayment Assistance Plan's $10 minimum and its 1% band); remaining balance cancelled after 20 years of payments for borrowers with only undergraduate loans (240 payments, not 360); borrowers enrolled automatically in income-driven repayment, and recertified each year, from tax records under the FUTURE Act's data sharing, with no form where the records suffice; the 2025 rule excluding some employers from Public Service Loan Forgiveness written out of the law. If a CBO score puts this above $10B a year, the 150% line narrows first. **Borrowers already in default** (about 9.8 million [EV-EDU-120]) must leave default before they can enter an income-driven plan; whether EDU-5.03 brings them out automatically is open, memo 8 (recommended: a borrower whose tax records put income below 150% of poverty is returned to good standing at a $0 payment, automatically, going a step beyond the 2022 Fresh Start [EV-EDU-317], inside the same $10B)",
   "vehicle": "R2",
   "agency": "Education (Federal Student Aid); IRS; states; colleges",
   "evidence": [
@@ -286,7 +286,8 @@
    "EV-EDU-120",
    "EV-EDU-124",
    "EV-EDU-225",
-   "EV-EDU-226"
+   "EV-EDU-226",
+   "EV-EDU-317"
   ],
   "spec": "dossiers/agenda/education/4-specification.md"
  },
@@ -299,7 +300,7 @@
    "DEC-2026-12-14-03",
    "DEC-2026-12-16-03"
   ],
-  "parameters": "A federal-state match from award year 2030-31, last-dollar (`DEC-2026-12-16-03`): for each state that joins, in-district tuition and fees are zero for first-time students and adults returning to retrain, for up to three years (four where circumstances warrant), and the federal government pays 75%, the state 25%, of the tuition and fees each such student still owes after Pell and other grant aid, worked out from the aid records the college already keeps (no new application or count). Pell and other grants go to tuition first, as in Tennessee Promise, so students whose grants already cover tuition get no added money from the match; it gives up the living-cost money first-dollar would have left Pell students (`DEC-2026-12-14-11`). Booked at about 42% of the first-dollar cost, the share of community college tuition grants do not already cover (EV-EDU-315; 48% at the high end, EV-EDU-316; `6-cost.md` part 8). A state that does not join keeps its students' Pell as now; the federal offer stays open. Tribal colleges are paid in full by the federal government",
+  "parameters": "A federal-state match from award year 2030-31, last-dollar (`DEC-2026-12-16-03`): for each state that joins, in-district tuition and fees are zero for first-time students and adults returning to retrain, for up to three years (four where circumstances warrant), and the federal government pays 75%, the state 25%, of the tuition and fees each such student still owes after Pell and other grant aid, worked out from the aid records the college already keeps (no new application or count). Pell and other grants go to tuition first, as in Tennessee Promise, so students whose grants already cover tuition get no added money from the match; it gives up the living-cost money first-dollar would have left Pell students (`DEC-2026-12-14-11`). Booked at about 42% of the first-dollar cost, the share of community college tuition grants do not already cover (EV-EDU-315; 48% at the high end, EV-EDU-316; `6-cost.md` part 8). Students already enrolled when a state joins are covered for what is left of their three years, counting the terms they have already attended, so no one in the middle of a program is left out (working choice, review M-3; inside the booked cost, which is priced on all public two-year enrollment, review W-2). A state that does not join keeps its students' Pell as now; the federal offer stays open. Tribal colleges are paid in full by the federal government",
   "vehicle": "R2",
   "agency": "Education (Federal Student Aid); IRS; states; colleges",
   "evidence": [
@@ -547,9 +548,9 @@
   "id": "EDU-10.03",
   "title": "Pre-registered independent evaluation",
   "agenda": "EDU-10",
-  "status": "Decided (memo 6 C)",
+  "status": "Decided (memo 6 C); a cap open (memo 7)",
   "decisions": [],
-  "parameters": "0.5% of each major row (EDU-1.01, 2.01, 3.01, 4.01, 5.01, 5.04) for an independent, pre-registered evaluation run by IES: reserved from the national amount for Title I and the staff supplement, and added on top for IDEA, meals, Pell and the match, whose per-person amounts the law sets (working choice of the booking, `6-cost.md` part 8, review L-3), its design published before the money flows; results published whatever they show",
+  "parameters": "0.5% of each major row (EDU-1.01, 2.01, 3.01, 4.01, 5.01, 5.04) for an independent, pre-registered evaluation run by IES: reserved from the national amount for Title I and the staff supplement, and added on top for IDEA, meals, Pell and the match, whose per-person amounts the law sets (working choice of the booking, `6-cost.md` part 8, review L-3), its design published before the money flows; results published whatever they show. Whether to replace the 0.5% with a fixed yearly amount is open, memo 7 (recommended: $300 million a year from FY2031, grown with GDP, added on top, no reservation from any row; review A-2)",
   "vehicle": "R2",
   "agency": "Education (IES, NCES)",
   "evidence": [
