@@ -262,6 +262,8 @@ python3 -W ignore::ResourceWarning "$TOOLS"/budget/accounts/test_ledger.py 2>&1 
 @ insights ~4
 echo "== 8h2. account trajectory insights (R24): the note's generated blocks against the committed ledger"
 python3 -W ignore::ResourceWarning "$TOOLS"/budget/accounts/test_insights.py 2>&1 | tail -1
+echo "== 8h2b. existing program stances (WS-044): program-stances.csv, priced from the committed ledger"
+python3 -W ignore::ResourceWarning "$TOOLS"/budget/accounts/test_stances.py 2>&1 | tail -1
 @ scenario-app after recovery-budget whole-federal accounts ~3
 echo "== 8h3. scenario app (R24.4a): the page from this run's ledger and whole budget, then its tests (the page's arithmetic under Node)"
 P2050_LEDGER_DIR="$BUILD/accounts" python3 "$TOOLS"/budget/scenario-app/build_scenario_app.py --out "$BUILD/scenario-app.html" --budget "$BUILD/whole-federal-budget.csv" --audit "$BUILD/recovery-budget-audit.csv"
