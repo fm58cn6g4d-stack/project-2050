@@ -43,7 +43,7 @@ Each option applies to the package's increment over the decided package (the $15
 | Option | General fund 2030-39 | FY2040 | FY2050 | Dividend change per unit, 2030-39 average | Dividend change per unit, 2050 |
 | --- | --- | --- | --- | --- | --- |
 | **O1**: D7 as is: every added dollar splits 80/20; the general fund pays CX and any channel shortfall | -152 / +77 / +165 / +376 | -49 / -17 / +0 / +18 | +9 / +19 / +19 / +33 | +0 / +0 / +0 / +0 / +0 | +0 / +0 / +0 / +0 / +0 |
-| **O2**: CX recapture: 24.4% of the added receipts go to the general fund; the dividend keeps 55.6% of the increment | -175 / +53 / +141 / +353 | -48 / -17 / +1 / +19 | +9 / +18 / +18 / +32 | -11 / -14 / -17 / -19 / -20 | -2 / -3 / -4 / -4 / -4 |
+| **O2**: CX recapture: 24.4% of the added receipts go to the general fund; the dividend keeps 55.6% of the increment | -175 / +54 / +141 / +353 | -48 / -17 / +1 / +19 | +9 / +18 / +18 / +32 | -11 / -14 / -17 / -19 / -20 | -2 / -3 / -4 / -4 / -4 |
 | **O3**: Process fee outside the dividend (like REV-C3): process receipts fund the carbon channel first, any surplus to the general fund | -342 / -113 / -25 / +187 | -80 / -49 / -31 / -13 | -35 / -26 / -26 / -11 | -90 / -117 / -138 / -152 / -166 | -208 / -272 / -321 / -353 / -385 |
 | **O5**: Process fee pays the package's net cost: each year process receipts cover the package's remaining general-fund cost (carbon-channel shortfall and general-fund items); the rest follows D7 | -204 / +25 / +100 / +239 | -49 / -17 / +0 / +0 | +0 / +0 / +0 / +0 | -25 / -32 / -38 / -42 / -46 | -87 / -114 / -134 / -147 / -160 |
 
@@ -139,7 +139,7 @@ Source hashes (SHA-256):
 - `models/tools/carbon/cfd-model.js`: `0d587d0bc954e060daf6be1b0b5cbf7f9a0a924d4ca9c0af25dc144fa0bcb5f6`
 - `models/tools/carbon/cfd-households.js`: `c376c045092a976e24e1e6a0634763bfcd53153f59a719a2bc4d3f447d1968d4`
 - `models/tools/carbon/cfd-cex-2024.json`: `11f4b296801bc20d596eb1893138e734352bae0ef9527e13c1d35b99fc635588`
-- `build/carbon-config.json`: `5406ab7bbaf2056e2fa9f732bc1881f7fb89b87d59b258f2e12f9c5a6d0c0cb9`
+- `build/carbon-config.json`: `780c68ce0b7ccc89b38abe7fcdf31e28142dc019a5865312e22fdecc6c1eb5a0`
 - `models/tools/climate-portfolio/packages.py`: `def50a0e88ec62caafe4a5499e63d469196076247bc8cd2140f10182524f6f06`
 - `models/tools/climate-portfolio/packages.json`: `3dba81388e5663010c2f685e549f9b03ff343c13d72ba13cedc00e03aa42957e`
 - `models/tools/climate-portfolio/pricing.py`: `1aa9a57abf65d6ffcad8a09e578c98adaf7f662cc6c431a20342fa9018113039`

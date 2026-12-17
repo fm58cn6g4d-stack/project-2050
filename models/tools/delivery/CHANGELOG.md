@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-delivery`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.18.0 (2026-12-17)
+
+The December 17 bookings (#723; `DEC-2026-12-17-01`, `-03`): the model reads the re-booked budget rows (EDU-10.03 smaller; the general fund's transportation draw a little larger with the fuel-tax steps on January 1). The 2029 act's change event says the first 3-cent step follows on January 1. No code or interface change.
+- **Results:** no flag, year or case reading changes. The largest figure moved is construction's booked outlays exposed in the stress case, $830.9B (was $815.9B), from the larger transportation draw; the change event's wording is the only text change. A results change, so a minor version.
+
 ## 0.17.0 (2026-12-17)
 
 OUT-03-T2's reading (ledger WS-142, `DEC-2026-12-11-11`): `outcome_care_jobs()` adds `outcome_care_jobs` to the results, the share of the three care lines' need (home care, under-3 care, pre-K: 2.84 million in the central case) filled in each year 2036-2045 by case, with the first year each case reaches 80% and all of it. Filled is the smaller of a group's need and what it can add by the year (`feasible`, extended past 2040 at the same growth). The decided dates (`DEC-2026-12-04-15`, `DEC-2026-12-08-01`) all fall by 2039, so the 2040 and 2045 readings are the same on the old and the new schedule; the workforce ramps still carry the dates the findings note assessed (0.14.0).

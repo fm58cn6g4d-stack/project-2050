@@ -115,7 +115,7 @@ class Moves(unittest.TestCase):
                 (out / k).write_bytes(v)
             self.assertEqual(site.compare(files, out), ([], []))
             page = (out / 'plan.html').read_text()
-            (out / 'plan.html').write_text(page.replace('99.0%', '95.9%', 1))
+            (out / 'plan.html').write_text(page.replace('99.1%', '95.9%', 1))
             self.assertEqual(site.compare(files, out)[0], ['plan.html'])
 
     def test_the_committed_page_is_current(self):

@@ -6,13 +6,13 @@ Before: common outputs rebuilt at `ffe461d32dc0f50f58213bcb5347d49343e46611`, be
 
 | Measure | Before the climate package | Now (all changes) |
 | --- | ---: | ---: |
-| DEC FY2040 GF primary gap ($B) | 71.9 | 720.4 |
-| DEC FY2040 GF primary gap (% GDP) | 0.133 | 1.330 |
-| Recovery mature GF gap (% GDP; negative is headroom) | -0.0083 | -1.0278 |
+| DEC FY2040 GF primary gap ($B) | 71.9 | 721.6 |
+| DEC FY2040 GF primary gap (% GDP) | 0.133 | 1.332 |
+| Recovery mature GF gap (% GDP; negative is headroom) | -0.0083 | -1.0257 |
 | DEC 2056 debt (% GDP) | 155.7 | 181.5 |
-| Mixed reserve-corridor 2056 debt (% GDP) | 115.3 | 99.0 |
-| Scenario Q, Q4 annual average ($) | 1,261 | 263 |
-| Mixed recovery Q4 FY2039 ($) | -2,906 | -3,880 |
+| Mixed reserve-corridor 2056 debt (% GDP) | 115.3 | 99.1 |
+| Scenario Q, Q4 annual average ($) | 1,261 | 280 |
+| Mixed recovery Q4 FY2039 ($) | -2,906 | -3,850 |
 
 The climate package's own mature-year delta is zero in the conservative case (second table), so it moves neither maturity measure; any change in them above comes from other parts of the plan. The climate package raises debt because early general-fund and capital costs are borrowed, with interest. D4 is not relaxed: DEC still fails maturity; the mixed recovery illustration retains only narrow GF headroom, and it does not certify all-fund solvency. The mixed recovery tax rates remain illustrative.
 
@@ -21,7 +21,7 @@ The climate package's own mature-year delta is zero in the conservative case (se
 | favorable | -204.4 | 108.0 | -49.0 | 0.0 |
 | central | 24.5 | 151.9 | -17.3 | 0.0 |
 | conservative | 100.1 | 151.9 | 0.0 | 0.0 |
-| unfavorable | 238.8 | 212.3 | 0.0 | 0.0 |
+| unfavorable | 238.9 | 212.3 | 0.0 | 0.0 |
 
 ## Accounting choices
 

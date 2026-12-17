@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"), newest first. Status: current.
 
+## 0.29.0 (2026-12-17)
+
+The December 17 bookings (#723; `DEC-2026-12-17-01`, `-03`): EDU-10.03 as a fixed $300M a year from FY2031, grown with GDP, and the fuel-tax and fossil-premium steps on January 1 (the transportation model's `Design.step_share`; MOV-29, MOV-30, MOV-31 and MR6 rebooked from it, MR6's perm 1.0205; the climate rows fed by the carbon model's export reconciled, at most $0.011B over FY2030-39). No code or interface change.
+- **Results:** the plan's FY2056 debt 99.08% of GDP (was 99.07%), FY2040 111.28% (111.26%), FY2040 deficit $1,979.1B (+$1.0B). A results change, so a minor version.
+
 ## 0.28.0 (2026-12-15)
 
 The education booking (stage I step I-4; `dossiers/agenda/education/6-cost.md` part 8; `models/bookings/education_booking.py`), with Espen's OK (`DEC-2026-12-16-01`), free community college last-dollar (`-03`) and the checkpoints reset to this path (`-02`).
