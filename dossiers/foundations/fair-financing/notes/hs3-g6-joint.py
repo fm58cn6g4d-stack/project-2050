@@ -52,6 +52,10 @@ ESTATE_TRIM = {'lo': 0.11, 'mid': 0.08, 'hi': 0.05}
 #    deduction on the added tax (45% on the ~80% of it in taxable estates).
 EXTRA_KEPT = {'lo': 0.70, 'mid': 0.85, 'hi': 0.95}
 EXTRA_DEDUCT = {'lo': 0.40, 'mid': 0.36, 'hi': 0.30}
+# JCT's score is already net of the estate-tax deduction in its own baseline (40% above about $7M; about half of the
+# death gains in taxable estates), so the gross gains-tax yield is the score over (1 - 0.40 x that share). Dividing by
+# this recovers the gross yield before the added rates are priced and deducted once (Codex review of #719, finding 1).
+JCT_NET = {'lo': 0.82, 'mid': 0.79, 'hi': 0.76}
 
 
 def above_line_share(exemption_m):
@@ -61,16 +65,30 @@ def above_line_share(exemption_m):
     return kept(1) / kept(exemption_m) if exemption_m else kept(1)
 
 
-# 5. HS3 on lifetime realizations with G6 in place: the lifetime part of Treasury's package (0.40-0.55 of it, Penn
-#    Wharton) on #717's own-column $40B, then #717's stacked-to-own ratio (realization elasticity 0.5 / 0.35 / 0.2).
-HS3_LIFE = {'lo': 38 * 0.40 * 9 / 40, 'mid': 39 * 0.475 * 20 / 40, 'hi': 40 * 0.55 * 30 / 40}
+def rates_at_death(exemption_m, case, pts=None):
+    """The added income-tax points on deemed gains at death, net of their own response and estate-tax deduction."""
+    gross = JCT40[case] * kept(exemption_m) / JCT_NET[case]
+    if pts is None:
+        pts = 0.186 * above_line_share(exemption_m) + 0.032
+    return gross * pts / 0.238 * EXTRA_KEPT[case] * (1 - EXTRA_DEDUCT[case])
+
+
+# 5. HS3 on lifetime realizations with G6 in place. The rate part of Treasury's package is 0.40-0.55 of it (Penn
+#    Wharton's 2020 and 2021 splits) on #717's own-column $38-40B. That part includes the ordinary rate on Treasury's
+#    own deemed gains at death (above $5M a person, 20.8 points: 44.6% against 23.8%), so that premium is taken out
+#    before the rest is called lifetime (Codex review of #719, finding 2). The low case pairs the small rate part with
+#    the large premium. Then #717's stacked-to-own ratio (realization elasticity 0.5 / 0.35 / 0.2).
+RATE_PART = {'lo': 38 * 0.40, 'mid': 39 * 0.475, 'hi': 40 * 0.55}
+STACK = {'lo': 9 / 40, 'mid': 20 / 40, 'hi': 30 / 40}
+_OTHER = {'lo': 'hi', 'mid': 'mid', 'hi': 'lo'}
+HS3_OWN = {c: max(0.0, RATE_PART[c] - rates_at_death(5, _OTHER[c], pts=0.208)) for c in RATE_PART}
+HS3_LIFE = {c: HS3_OWN[c] * STACK[c] for c in RATE_PART}
 
 
 def joint(exemption_m, case):
     base = JCT40[case] * kept(exemption_m)
     g6 = base * (1 - ESTATE_TRIM[case])
-    pts = 0.186 * above_line_share(exemption_m) + 0.032
-    extra = base * pts / 0.238 * EXTRA_KEPT[case] * (1 - EXTRA_DEDUCT[case])
+    extra = rates_at_death(exemption_m, case)
     return g6 * (1 - GX), extra * (1 - GX), HS3_LIFE[case]
 
 
@@ -86,6 +104,7 @@ def main():
         FY40_GDP, BOOKED['HS3'], BOOKED['G6'], BOOKED['pair'], BOOKED['HS3'] + BOOKED['G6']))
     print('All figures below are net of GX\'s 15% on the death-gains parts.')
     print('JCT alternative 2 carried to FY2040: lo %.1f, mid %.1f, hi %.1f' % (JCT40['lo'], JCT40['mid'], JCT40['hi']))
+    print('HS3 lifetime, own convention (before the stack ratio): ' + ', '.join('%s %.1f' % (c, HS3_OWN[c]) for c in HS3_OWN))
     print('Exemption kept shares: ' + ', '.join('$%sM %.2f' % (x, kept(x)) for x in (0, 1, 2.22, 5, 10)))
     print('\n%-52s %21s %21s %21s %21s %10s' % ('G6 design', 'G6 at JCT rates', 'rates at death', 'HS3 lifetime',
                                                'joint', 'vs booked'))

@@ -9,14 +9,14 @@ Role: the follow-up the C43/HS3 check handed to the estimation-bias work (#717, 
 
   | G6 design | Joint estimate (range) | Against booked | FY2056 debt (range) |
   | --- | --- | --- | --- |
-  | **As priced: no exemption beyond today's exclusions**, the plan's rates on gains at death | **$110B** (90-139) | **−$13B** | **99.8%** (98.2-100.9) |
-  | The same, but gains at death keep the preferential rate | $88B (74-108) | −$35B | 101.0% (99.9-101.7) |
-  | $250,000 a person | $97B (78-123) | −$26B | 100.5% (99.0-101.5) |
-  | $1M a person (Treasury's 2021 design) | $65B (49-85) | −$58B | 102.2% (101.1-103.0) |
-  | **$5M a person, portable (Treasury's design since 2022)** | **$36B** (26-50) | **−$86B** | **103.8%** (103.0-104.3) |
+  | **As priced: no exemption beyond today's exclusions**, the plan's rates on gains at death | **$110B** (90-142) | **−$13B** | **99.8%** (98.0-100.8) |
+  | The same, but gains at death keep the preferential rate | $81B (70-101) | −$42B | 101.4% (100.3-101.9) |
+  | $250,000 a person | $96B (78-126) | −$27B | 100.5% (98.9-101.5) |
+  | $1M a person (Treasury's 2021 design) | $63B (49-86) | −$60B | 102.3% (101.0-103.1) |
+  | **$5M a person, portable (Treasury's design since 2022)** | **$32B** (24-47) | **−$91B** | **104.0%** (103.2-104.4) |
 
-- **HS3 on its own is over-booked, as #717 found.** With G6 in place and the plan's stack counted, HS3 adds about **$9B** (3-17) on gains realized in life, against $45.0B booked. What keeps the pair near its booking in the first row is revenue no row books: **HS3's ordinary rates also reach the gains taxed on a decedent's last return**, about $23B (16-31). G6 was scored at today's 23.8% rate.
-- **Recommendation (for Espen; part 6):** specify G6 as it was priced, with no exemption beyond today's exclusions (the home exclusion, with deferral, not exemption, for family farms and businesses), and say that the plan's rates apply to gains taxed at death. Then book the central figure as a re-estimate: −$12.6B in FY2040, about +0.7 point in FY2056 (to about 99.8%). Carry the low end, about +1.8 points, as a named yield risk, with the reserve trims as its backstop. An exemption like Treasury's costs about 4.7 points of FY2056 debt that would have to be found elsewhere.
+- **HS3 on its own is over-booked, as #717 found.** With G6 in place and the plan's stack counted, HS3 adds about **$2.5B** (0-10) on gains realized in life, against $45.0B booked. What keeps the pair near its booking in the first row is revenue no row books: **HS3's ordinary rates also reach the gains taxed on a decedent's last return**, about $29B (20-41). G6 was scored at today's 23.8% rate.
+- **Recommendation (for Espen; part 6):** specify G6 as it was priced, with no exemption beyond today's exclusions (the home exclusion, with deferral, not exemption, for family farms and businesses), and say that the plan's rates apply to gains taxed at death. Then book the central figure as a re-estimate: −$13.3B in FY2040, about +0.7 point in FY2056 (to about 99.8%). Carry the low end, about +1.8 points, as a named yield risk, with the reserve trims as its backstop. An exemption like Treasury's costs about 4.9 points of FY2056 debt that would have to be found elsewhere.
 
 ## 1. What the two rows are and how they were scored
 
@@ -32,7 +32,7 @@ Role: the follow-up the C43/HS3 check handed to the estimation-bias work (#717, 
 ## 2. How the pair interacts with itself and the rest of the stack
 
 1. **Realization at death changes HS3's response.** Today a holder can wait until death and pay nothing, which is why measured realization responses are large (stack note, part 3.2). With G6, waiting only defers. That lowers HS3's response, and it is why #717 calibrated to Treasury's package, which has both. HS3 also raises the reward for waiting, so some gains shift from life to death. Under a design that taxes gains at death at the plan's rates, the shifted gains are caught later. Under a large exemption, most are not.
-2. **The plan's rates on gains at death are booked by neither row.** A large deemed sale on a last return puts the decedent above HS3's $1M line, so the gain above the line is taxed at 40.6%. C18's 2 points and H1b's 1.2 points of investment-income tax also reach deemed gains. G6 was scored at 23.8% and HS3 is net of G6, so this revenue appears nowhere. Counted with its own response and the estate-tax deduction, it is about **$23B** (16-31) net of GX under the priced design. SS-2's 12.4% and the income and health contributions would add much more if their bases reach deemed gains. That is a design question no decision answers, and none of it is counted here.
+2. **The plan's rates on gains at death are booked by neither row.** A large deemed sale on a last return puts the decedent above HS3's $1M line, so the gain above the line is taxed at 40.6%. C18's 2 points and H1b's 1.2 points of investment-income tax also reach deemed gains. G6 was scored at 23.8% and HS3 is net of G6, so this revenue appears nowhere. Counted with its own response and the estate-tax deduction, it is about **$29B** (20-41) net of GX under the priced design. SS-2's 12.4% and the income and health contributions would add much more if their bases reach deemed gains. That is a design question no decision answers, and none of it is counted here.
 3. **The estate tax.** G6's tax is deductible against the estate tax, as in JCT's option. The plan's estate tax (C35: 45% above a frozen $3.5M, beyond G9's return to about $7M) is larger than JCT's baseline (40% above about $7M, the pre-2025 law), so the deduction costs more: about 5-11% of G6. The added tax in item 2 is mostly in taxable estates, so about 30-40% of it is deducted back. Neither C35 nor E1 is booked net of this.
 4. **G11 and GX.** Billionaires' gains are taxed each year under G11, so they have none left at death. GX's 15% haircut on G6 covers that overlap. It is kept at 15% of the re-estimated figures, on both sides of the comparison. Under a large exemption billionaires are a larger share of what is left, so 15% may be too small there, which makes the large-exemption rows slightly favorable.
 5. **The stack cap (G4 C1, S04) and the wealth tax (HS2).** For holders above $50M the cap holds the wealth tax plus income taxes to 100% of a 6% imputed return. A deemed sale at death can exceed that in one year, so the cap would forgive at most that year's wealth tax for the decedent. Small. HS2 is booked net of G6.
@@ -62,19 +62,19 @@ All are analysis (scores and models), not data, except the IRS base. Grades foll
 Three parts, each with a range (`hs3-g6-joint.py`):
 
 - **G6 at today's rates.** JCT's FY2034 $77.3B, carried to FY2040 at 3.1-6.5% a year (central: the booked row's own 4.4%), times the share of the base above the exemption, less the larger estate-tax deduction. The exemption share comes from a curve through Gale, Hall and Sabelhaus's points: 46% of the base above $1M, 32% above $2.22M, so about 84% above $250,000, 23% above $5M and 17% above $10M.
-- **The plan's rates at death** (part 2, item 2): HS3's 18.6 points on the share above the $1M line, plus 3.2 points on all of it, kept at 70-95% of JCT's yield, less a 30-40% estate-tax deduction.
-- **HS3 on gains realized in life,** with G6 in place: the lifetime part of Treasury's package (0.40-0.55 of it, from Penn Wharton's 2020 and 2021 splits) of #717's $38-40B, times #717's stacked-rate ratio at realization elasticities 0.5 / 0.35 / 0.2 (0.23 / 0.5 / 0.75).
+- **The plan's rates at death** (part 2, item 2): HS3's 18.6 points on the share above the $1M line, plus 3.2 points on all of it, kept at 70-95% of JCT's yield, less a 30-40% estate-tax deduction. JCT's score is already net of the deduction in its own baseline, so it is first grossed up (divided by 0.76-0.82) and the deduction is taken once.
+- **HS3 on gains realized in life,** with G6 in place: the rate part of Treasury's package (0.40-0.55 of #717's $38-40B, from Penn Wharton's 2020 and 2021 splits), less the ordinary-rate premium on Treasury's own deemed gains above $5M (priced as in the line above, at 20.8 points), which that rate part already holds. That leaves about $5B (0-13) before the stack. Then #717's stacked-rate ratio at realization elasticities 0.5 / 0.35 / 0.2 (0.23 / 0.5 / 0.75). The small result fits Penn Wharton's finding that a higher rate on gains realized in life loses money while step-up stays (−$33B over 2022-31).
 
 | G6 design | G6 at today's rates | Rates at death | HS3 in life | **Joint** | Against $122.9B |
 | --- | --- | --- | --- | --- | --- |
-| As priced (no exemption) | 78.3 (70-91) | 22.8 (16-31) | 9.3 (3-17) | **110.3** (90-139) | −12.6 (−33 to +16) |
-| As priced, preferential rate at death | 78.3 (70-91) | 0 | 9.3 (3-17) | 87.5 (74-108) | −35.3 (−49 to −15) |
-| $250,000 a person | 66.0 (59-77) | 21.8 (16-30) | 9.3 (3-17) | 97.0 (78-123) | −25.8 (−45 to 0) |
-| $1M a person | 35.8 (32-42) | 19.4 (14-27) | 9.3 (3-17) | 64.5 (49-85) | −58.4 (−73 to −38) |
-| $5M a person, portable | 17.6 (16-21) | 9.5 (7-13) | 9.3 (3-17) | 36.4 (26-50) | −86.4 (−97 to −73) |
-| $10M a couple | 13.0 (12-15) | 7.0 (5-10) | 9.3 (3-17) | 29.3 (20-41) | −93.6 (−103 to −82) |
+| As priced (no exemption) | 78.3 (70-91) | 28.8 (20-41) | 2.5 (0-10) | **109.6** (90-142) | −13.3 (−33 to +19) |
+| As priced, preferential rate at death | 78.3 (70-91) | 0 | 2.5 (0-10) | 80.7 (70-101) | −42.1 (−53 to −22) |
+| $250,000 a person | 66.0 (59-77) | 27.6 (19-40) | 2.5 (0-10) | 96.0 (78-126) | −26.8 (−45 to +3) |
+| $1M a person | 35.8 (32-42) | 24.6 (17-35) | 2.5 (0-10) | 62.9 (49-86) | −60.0 (−74 to −37) |
+| $5M a person, portable | 17.6 (16-21) | 12.1 (8-17) | 2.5 (0-10) | 32.2 (24-47) | −90.7 (−99 to −76) |
+| $10M a couple | 13.0 (12-15) | 8.9 (6-13) | 2.5 (0-10) | 24.4 (18-37) | −98.5 (−105 to −86) |
 
-**Cross-check.** The $5M row, about $36B net of GX (about $41B before it), matches #717's calibration of Treasury's whole package to the model's base, about $40B. The two routes start from different scores (JCT's option and Treasury's package), so the match is a real check.
+**Cross-check.** The death parts of the $5M row come from JCT's score alone: about $35B before GX. Treasury's whole package on the model's base is about $40B (#717). The two routes start from different scores, and they leave only about $5B for gains realized in life at today's rates. That fits Penn Wharton: a higher rate on gains realized in life raises little once deaths are taxed, and loses money while they are not. (The lifetime part above is derived from the same difference, so it is not a second, independent check.)
 
 **What this confirms, qualifies and overturns.** It confirms #717 on HS3 alone (over-booked; its central $25-30B was an upper bound that still held G6's help). It qualifies #717's pair comparison: "about a third" held only for Treasury's exemption. It overturns nothing in the audit; it adds G6's unstated exemption as the largest single uncertainty in the unscored-revenue group of part 3.2.
 
@@ -84,11 +84,11 @@ Three parts, each with a range (`hs3-g6-joint.py`):
 
 | If re-estimated to | FY2040 revenue | FY2040 debt | FY2056 debt | Goal |
 | --- | --- | --- | --- | --- |
-| As priced, central (low / high) | −$12.6B (−33.0 / +16.1) | +0.3 (+0.7 / −0.3) | **99.8%** (100.9% / 98.2%) | Passes at the central figure; fails at the low end |
-| As priced, preferential rate at death | −$35.3B | +0.7 | 101.0% | Fails |
-| $250,000 a person | −$25.8B | +0.5 | 100.5% | Fails narrowly |
-| $1M a person | −$58.4B | +1.2 | 102.2% | Fails |
-| $5M a person, portable | −$86.4B | +1.8 | **103.8%** | Fails |
+| As priced, central (low / high) | −$13.3B (−32.8 / +19.0) | +0.3 (+0.7 / −0.4) | **99.8%** (100.8% / 98.0%) | Passes at the central figure; fails at the low end |
+| As priced, preferential rate at death | −$42.1B | +0.9 | 101.4% | Fails |
+| $250,000 a person | −$26.8B | +0.6 | 100.5% | Fails narrowly |
+| $1M a person | −$60.0B | +1.3 | 102.3% | Fails |
+| $5M a person, portable | −$90.7B | +1.9 | **104.0%** | Fails |
 
 Every row crosses the gate's 0.05-point line in both test years, so any re-estimate goes to Espen (`DEC-2026-12-04-36`). A2, B3 and F2: not estimated here. HS3 falls on the top 1%. G6 does too under an exemption of $1M or more. Under the priced design some heirs below the top fifth pay (part 2, item 9), so a household run comes before that booking.
 
@@ -98,21 +98,21 @@ Every row crosses the gate's 0.05-point line in both test years, so any re-estim
 
 **Option 1. Keep G6 as it was priced, and let the plan's rates reach gains taxed at death (recommended).**
 - What it means: no exemption beyond today's exclusions (the $250,000/$500,000 home exclusion and gifts to charity), with tax on family farms and closely held businesses deferred while the family keeps them, not forgiven. Gains on the last return are taxed like any other income, so above $1M they meet HS3's rate. JCT's option names no rule for spouses; deferring the tax to the second death, as Treasury's design does, would lower the early years and is not priced here.
-- Cost to the goals: re-estimate −$12.6B in FY2040; FY2040 debt about +0.3 point; FY2056 debt about +0.7 point, to about 99.8% (range 98.2-100.9%). No offset is needed at the central figure; the goal holds with about 0.2 point to spare.
+- Cost to the goals: re-estimate −$13.3B in FY2040; FY2040 debt about +0.3 point; FY2056 debt about +0.7 point, to about 99.8% (range 98.0-100.8%). No offset is needed at the central figure; the goal holds with about 0.2 point to spare.
 - Burden: many more estates file, and heirs of ordinary savers with large gains pay something. Basis records are the main cost; a default-basis rule (Gale, Hall and Sabelhaus suggest 10% of value) keeps it simple. Canada has taxed gains at death this way since 1972. The United States enacted a milder cousin, carryover basis, in 1976 and repealed it in 1980 before it took effect.
-- Variant 1b, a $250,000 per person floor to spare small estates the filing: about −$26B, FY2056 about 100.5%, so it needs about $13B more in FY2040 from elsewhere.
+- Variant 1b, a $250,000 per person floor to spare small estates the filing: about −$27B, FY2056 about 100.5%, so it needs about $14B more in FY2040 from elsewhere.
 
 **Option 2. Choose a Treasury-style exemption and offset the loss.**
 - What it means: $5M a person, portable, as in every Biden Green Book since 2022, or $1M a person, as in 2021 and the STEP Act.
-- Cost to the goals: at $5M, −$86B in FY2040; FY2040 debt +1.8 points; FY2056 about 103.8%, so about $78-86B a year in FY2040 must be found elsewhere to hold the goal. At $1M: −$58B; FY2056 about 102.2%.
+- Cost to the goals: at $5M, −$91B in FY2040; FY2040 debt +1.9 points; FY2056 about 104.0%, so about $80-90B a year in FY2040 must be found elsewhere to hold the goal. At $1M: −$60B; FY2056 about 102.3%.
 - What it buys: the tax reaches only large estates, which is simpler and easier to pass. The offset would come from the reserve trims (`DEC-2026-12-08-03`) or another source, at a size not yet matched by anything on the menu.
 
 **Option 3. Book a range and a backstop.**
 - What it means: whatever is chosen above, book the central re-estimate now, and carry the gap to the low end as a named yield risk with a backstop, so a shortfall shows up and is answered.
-- Cost to the goals: with option 1, the central +0.7 point is booked and a further +1.1 points (to about 100.9%) sits in the risk register; the backstop is the first reserve trims, which the rules already name as the return plan's backups for sized risks.
+- Cost to the goals: with option 1, the central +0.7 point is booked and a further +1.0 point (to about 100.8%) sits in the risk register; the backstop is the first reserve trims, which the rules already name as the return plan's backups for sized risks.
 - What it does not do: it does not settle G6's exemption, so on its own it is incomplete.
 
-**Not an option worth taking: leave the pair as booked.** HS3 alone is about $36B over-booked, and the booking that hides it rests on rates at death no row states.
+**Not an option worth taking: leave the pair as booked.** HS3 alone is about $42B over-booked, and the booking that hides it rests on rates at death no row states.
 
 **Recommendation: option 1 with option 3's risk entry.** The evidence supports it: the booked figure is JCT's own score of the priced design, and the cross-check against Treasury's package holds. Option 2 is a fair choice too, but it is a choice to spend 3-5 points of FY2056 debt on a smaller tax, and it needs an offset of that size.
 
@@ -133,4 +133,4 @@ Every row crosses the gate's 0.05-point line in both test years, so any re-estim
 - **JCT's option predates the 2025 law** and was scored against an estate tax that then fell to about $7M in 2026. The plan's G9 restores about that level, so the baseline is close.
 - **Growth from FY2034 to FY2040** is the widest single input (3.1-6.5% a year). JCT's own path grows 8.3% a year over FY2029-34, so the central 4.4% may be low.
 - **The rates at death** assume the plan applies its ordinary rates to the last return, as Treasury's design does. No scorer has scored that with no exemption; the kept share (70-95% of JCT's) is a judgment.
-- **The lifetime part of HS3** uses #717's calibration and Penn Wharton's splits. Its central $9B is about half of #717's stacked figure at elasticity 0.35 ($20B), the half that is not G6's.
+- **The lifetime part of HS3** uses #717's calibration and Penn Wharton's splits. It takes out the ordinary-rate premium on deemed gains that Penn Wharton's and Treasury's rate parts already hold, so that premium is counted once, in the rates-at-death part (Codex review of #719).
