@@ -1,6 +1,6 @@
 # Stage I sheet: a stated position for eight programs the plan does not replace
 
-Role: the decision sheet for Espen (they/them) on the eight "unstated" rows of `models/data/budget/accounts/program-stances.csv` (ledger WS-044, `DEC-2026-12-11-07`; board "Owed" item 3). It prices each program's options, recommends one, and puts each item on its shelf by `charter/STANDARDS.md`, "Decision memos" (form: `charter/decision-sheet.md`). Status: for Espen, through the lead, December 18, 2026. **Nothing is booked and nothing is decided here.** Every figure is from the committed ledger at `833e66e` (main), printed by `stances.py` and `goal_cost.py`; the commands are at the end.
+Role: the decision sheet for Espen (they/them) on the eight "unstated" rows of `models/data/budget/accounts/program-stances.csv` (ledger WS-044, `DEC-2026-12-11-07`; board "Owed" item 3). It prices each program's options, recommends one, and puts each item on its shelf by `charter/STANDARDS.md`, "Decision memos" (form: `charter/decision-sheet.md`). Status: for Espen, through the lead, December 18, 2026. **Nothing is booked and nothing is decided here.** Every figure is from the committed ledger on main (`833e66e`; the merge of `513fcc0` changed only the board), printed by `stances.py` and `goal_cost.py`; the commands are at the end.
 
 ## The whole federal budget first
 
@@ -14,7 +14,7 @@ From `python3 models/tools/goal_cost.py` and `models/data/whole-federal-budget.c
 
 Debt account: −11.15 points still to offset (FY2056 debt is 11.15 points below the account's opening figure). 75-year test: passes (+0.24% of taxable payroll). Household tests: A2 81.7%, B3 7.0%, F2 thinnest +$240.
 
-**The room is smaller than it looks.** The HS3-G6 re-estimate Espen chose on December 17 (`DEC-2026-12-17-04`) is being booked by another session; it adds about +0.7 point, taking FY2056 debt to about 99.8%. After it, about 0.2 point of room is left under 100%. Every costly option below is measured against that.
+**The room is smaller than it looks.** HS3-G6, the tax on gains at death, is not booked yet and is back with Espen (board, December 18): as chosen on December 17 (`DEC-2026-12-17-04`) it would add about +0.7 point, to about 99.8% in FY2056; the per-person floor priced on December 18 would take FY2056 to about 100.75% before reserve trims, and option D is being priced. This sheet does not reopen that choice. It means that, once HS3-G6 is booked, at most about 0.2 point of room is left under 100%, and possibly none before trims. Every costly option below is measured against that.
 
 ## How to read the costs
 
@@ -37,7 +37,7 @@ Debt account: −11.15 points still to offset (FY2056 debt is 11.15 points below
 | 7 | CDC | OUT-03, OUT-13 | +7% / −21% | keep; restore; GDP share | **Restore to FY2024** (a floor; costs nothing) | $0 | 0 |
 | 8 | Immigration courts (EOIR) | OUT-07 | +6% / −4% | keep; restore; fold into IMM-1 | **Fold into IMM-1** | $0 here | 0 |
 
-Together the recommendations add about **+0.34 point** of FY2056 debt and about +0.13 of FY2040 debt (one `goal_cost.py` run of the three: "About +0.3 points of FY2056 debt"). On top of HS3-G6 that is about 100.1-100.2%, over the line, so **they would need an offset** (question 10).
+Together the recommendations add about **+0.34 point** of FY2056 debt and about +0.13 of FY2040 debt (one `goal_cost.py` run of the three: "About +0.3 points of FY2056 debt"). That is more than the room HS3-G6 leaves on any of its options, so **they would need an offset** (question 10).
 
 ## Shelf 1. Commitments: Espen decides each one
 
@@ -110,7 +110,7 @@ No other stance fits: holding FY2024's share of GDP costs more still ($184.7B, a
 
 Holding FY2024's share of GDP ($27.3B, about +0.27 point) does not fit: much of the Corps' budget is navigation, which has no reason to grow with the economy.
 
-**Why A.** The plan's push on flood risk for OUT-05 runs through CLI-7K's mitigation fund, buyouts and wildfire work and CLI-8's building and flood standards, which are larger than the Corps' gap and aimed at the households most exposed. With about 0.2 point of room, $1.7B a year for the Corps' general program is a lower priority than NIH. B is reasonable if Espen wants flood protection held at FY2024 as well; it is the first item to add back if room appears.
+**Why A.** The plan's push on flood risk for OUT-05 runs through CLI-7K's mitigation fund, buyouts and wildfire work and CLI-8's building and flood standards, which are larger than the Corps' gap and aimed at the households most exposed. With at most about 0.2 point of room, $1.7B a year for the Corps' general program is a lower priority than NIH. B is reasonable if Espen wants flood protection held at FY2024 as well; it is the first item to add back if room appears.
 
 **What stays open.** Whether CLI-7K's large competitive projects should be open to Corps projects. That is clean power's design, not this stance.
 
@@ -187,7 +187,7 @@ Each is decided on its own.
 9. Stances are set and priced on budget authority, with outlays shown beside.
 
 **Paying for it**
-10. The recommended answers to 2, 5 and 6 add about +0.34 point; with HS3-G6 that is about 100.1-100.2% in FY2056. Should their booking wait for the lead to bring an offset (the rule's default, `DEC-2026-12-04-27`), or do they go on the debt account's balance with Espen's OK? This sheet does not pick the offset.
+10. The recommended answers to 2, 5 and 6 add about +0.34 point, more than the room HS3-G6 leaves (at most about 0.2 point). Should their booking wait for the lead to bring an offset (the rule's default, `DEC-2026-12-04-27`), or do they go on the debt account's balance with Espen's OK? This sheet does not pick the offset, and the answer can wait until HS3-G6 is settled.
 
 ## How it was measured, and its limits
 
