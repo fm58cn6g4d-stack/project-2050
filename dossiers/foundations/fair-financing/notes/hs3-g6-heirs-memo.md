@@ -218,6 +218,84 @@ If Espen wants spouses spared too, the cheaper route is to let a surviving spous
 
 **The question for Espen, in plain words.** Spare small estates and the family home, with the tax shrinking to nothing for large estates, and leave spouses under today's rule? That costs about 0.8 point of 2056 debt, paid for by halving housing stage 2's cap, dropping the state option for people below the line, and raising nursing-home residents' share to 30%. Or add the spouse rule too, which costs about a point more and uses every trim kept in reserve?
 
+## D as current law would shape it, and what pays for it (December 18, evening)
+
+Espen chose D with the spouse rule, "conformed to current practice and reasonable evolution of it", and asked whether the pay-fors are worth doing (about 18:50 UTC, through the lead). Nothing here is booked.
+
+### 1. D against current law
+
+| Piece | What current law does | What D does | Cost effect |
+| --- | --- | --- | --- |
+| Spouse | The marital deduction is unlimited for a U.S.-citizen spouse (IRC §2056). Today both deaths also step basis up (§1014) | No tax at the first death. The survivor keeps the original basis and the gains are taxed at the second death (Treasury's FY2022 design) | As priced: about +1.0 point |
+| Trusts for a spouse | A QTIP trust qualifies for the deduction (§2056(b)(7)) | Qualifies for deferral the same way | Inside the 30-50% spouse-share range; no change |
+| A spouse who is not a citizen | No deduction unless the property goes to a qualified domestic trust (§2056(d), §2056A) | The same: deferral only through such a trust | A little cheaper (a small share); not repriced |
+| Unused floor | Today the unused estate-tax exemption passes to the survivor, but only by election on a timely estate return (§2010(c)(4)-(5); a late election allowed up to five years) | **Reasonable evolution:** the unused floor and home cap pass to the survivor automatically, with no return, since nothing is filed at the first death | **+$2.1B in FY2040, about +0.1 point** (on the spouse share, at the second death) |
+| Home | $250,000 a person of home gain excluded on a sale; a surviving spouse keeps $500,000 for two years (§121(b)(4)) | $500,000 a person at death: $250,000 from 1997 carried to today's prices, then indexed; portable, so $1M a couple | As priced: $4.3B, about +0.2 |
+| Community property | Both halves step up at the first death (§1014(b)(6)) | Carryover basis at the first death in every state, so couples are treated alike | No cost change (no tax at the first death either way) |
+| Phase-out | No counterpart | Kept at 50 cents a dollar, about 40% in the band | As priced |
+
+**D, repriced:** about **101.6% of GDP in FY2056** before pay-fors. That is the full-model run (101.41%), plus the half-rate phase-out (+0.06) and automatic portability (+0.1). Reaching about 99.5% takes about 2.1 points.
+
+### 2. The pay-for candidates, tested
+
+**What limits the choice: B3.** D leaves B3 at 10.49% in its worst year, against the guard's 10.5%, so anything that takes income from working households below the top fifth breaks it. The household run on D's own build tested each lever that reaches them:
+- **The corporate rate,** +1 point: B3 10.62%; F2 falls to +$135. Corporate tax falls partly on wages. At +0.5 point, B3 is 10.55%.
+- **The VAT,** +0.1 point: B3 10.66%.
+- **The surtax,** +0.25 point: B3 10.50%, exactly at the line, with F2 unmoved. At +0.5 point, B3 is 10.54%.
+- **None of the reserve trims moves B3.** Row 31 thins F2 by about $18.
+
+Every line below is `goal_cost.py --estimate`. FY2040 dollars are divided by FY2040 GDP ($54.2T).
+
+| Candidate | FY2056 points | Who it touches | What it changes (decision) | Burden | B3 / F2 | `--estimate` |
+| --- | ---: | --- | --- | --- | --- | --- |
+| **(b) Estate tax rate 45% to 50%** | about −0.25 (rough: $4-8B; no lever on file) | Estates above $3.5M, the top 0.2% (the `estate` key) | E1, the estate tax at 2009 parameters (REV-E1, option C35) | None new: the same return | none / none | `yearly:2030:-0.00922` (at $5B) |
+| **(b) Surtax +0.25 point** above $100K/$200K of AGI | about −0.9 | Filers above the line, about a quarter of returns (estimate); $50 on $120,000 of AGI | G24 B's surtax, 3 points from FY2037 (`DEC-2026-11-25-14`, `DEC-2026-12-06-01`) | None new: one rate on the same return | **10.50%**, at the line / none | `yearly:2037:-0.04036` |
+| (b) Corporate rate +1 point (28% to 29%) | about −1.0 | Shareholders and, partly, workers | G1, the 28% rate | None new | **10.62%: breaks B3** / +$135 | `yearly:2030:-0.03282` |
+| (b) VAT +0.1 point | about −0.2 | Everyone who buys | G24 B's VAT, held at 2.88% (`DEC-2026-12-06-01`) | None new | **10.66%: breaks B3** / none | `yearly:2035:-0.0098` |
+| (a) Row 21: housing stage 2's cap at half | about −0.5 | About 400,000 fewer extremely low-income families housed | `DEC-2026-11-24-09` (S11) | Longer waits | none / none | `yearly:2035:-0.01993` |
+| (a) Row 15: the state option below the line dropped | about −0.5 | People below the line in states that would use it (count not on file) | `DEC-2026-11-11-04` | Fewer served | none / none | `yearly:2035:-0.02583 yearly:2040:0.00731` |
+| (a) Row 22: 750,000 down-payment awards, not 1,000,000 | about −0.3 | About 225,000 renter households | `DEC-2026-11-09`/`-10` series | Longer waits | none / none | `yearly:2031:-0.01033` |
+| (a) Row 14: nursing-home residents pay up to 30% of the care part, not 20% | about −0.2 | Nursing-home residents | `DEC-2026-11-11-04` | Homes collect more | none / none | `yearly:2035:-0.00922 yearly:2040:0.00261` |
+| (a) Row 31: SNAP's earned-income deduction at 32.5%, not 45% | about −0.4 | Working SNAP households | `DEC-2026-11-13-03` | None new | none / −$18 | `yearly:2030:-0.01494` |
+| (a) Row 23: housing stage 3 two years later | about −0.1 (one-time) | Disabled renters | `DEC-2026-11-10-03` | A wait | none / none | `once:2039:-15 once:2040:-15` |
+| (c) Home cap back to today's $250,000 | about −0.2 | Long-held homes with gains of $250,000-500,000 a person | Undoes D's home piece | More basis records | none / none | `yearly:2030:-0.00812` |
+| (c) Dollar-for-dollar phase-out | about −0.06 | Estates with $150,000-300,000 of gains | D's phase-out rate | A rate of about 54% in the band | none / none | `yearly:2030:-0.00203` |
+| (c) Interest on long deferrals | not priced | Surviving spouses | D's spouse piece | **Dropped.** Under carryover basis no tax is computed at the first death, so there is nothing to charge interest on without valuing every estate then, the burden deferral avoids | — | — |
+| (d) A smaller margin | each 0.1 point is about $2B a year | Nobody now; it is room against RSK-14 | The aim of about 99.5% (`DEC-2026-12-18-02`: under 100%) | None | none | — |
+
+The six reserve trims were checked against their source memo ([`../memos/R07-R17-P4-trims.md`](../memos/R07-R17-P4-trims.md), part 2) and priced again on today's path. The netted health-fund rows (15, 14) are as in "Savings to keep FY2056 under 100%".
+
+### 3. Ranked, least harmful first
+
+1. **The estate tax rate, 45% to 50%.** It falls on the same top estates as D's tax and on no one else, so B3 and F2 do not move. The figure is rough until it is scored.
+2. **The surtax, +0.25 point.** A small step on a tax the plan already has: about $50 a year on $120,000 of AGI. It holds B3, but exactly at the line, so B3 would have no room.
+3. **A smaller margin, about 99.8% instead of 99.5%.** This is safe only if the reserve trims stay unused, because they are RSK-14's backstop.
+4. **Row 22, fewer down-payment awards.** It slows a new program rather than cutting a service people have.
+5. **Row 21, half of housing stage 2's cap.** It is real harm: about 400,000 fewer of the poorest families housed.
+6. **Row 15, the state option dropped.** People below the line lose coverage, and the number is not on file.
+7. **Rows 14, 31 and 23.** Row 31 reaches F2.
+- **Not recommended:** the corporate rate and the VAT, because each breaks B3. Lowering the home cap or going dollar for dollar would undo what Espen asked for, for little money.
+
+### 4. Recommendation
+
+**First choice, about 99.65% in FY2056:** the surtax +0.25 point, the estate tax at 50%, row 22 and row 21. About −1.9 points.
+- It uses only two of the six trims, and leaves rows 15, 14, 31 and 23 (about −1.2) in reserve for RSK-14.
+- The cost: B3 sits exactly at 10.50%, and about 400,000 fewer families are housed.
+
+**Second choice, about 99.85%, with no tax increase on households:** the estate tax at 50%, plus rows 21, 15, 22 and 14. About −1.7 points.
+- B3 keeps D's 10.49%.
+- It takes four trims, leaving rows 31 and 23 (about −0.5) for RSK-14, and a margin of about 0.15 point.
+
+**Why not the six trims alone:** about 99.65%, but nothing left in reserve, and two of the trims reach people the plan set out to help.
+
+**In plain words for Espen.** D with the spouse rule, shaped as the law already treats spouses and homes, costs about two points of 2056 debt. The cheapest way to pay that adds:
+- a quarter point to the surtax on incomes over $100,000 ($200,000 for couples);
+- five points on the estate tax for estates over $3.5M;
+- 750,000 down-payment awards instead of a million;
+- half of housing stage 2's growth.
+
+This keeps most of the reserve for the risk that the tax raises less than hoped. The other way avoids any tax rise on incomes but cuts more: the estate tax step, plus four of the reserve trims. Raising the corporate tax or the VAT would push the plan's goal for working people without children past its line, so neither is offered.
+
 ## How the figures were made
 
 - **Base.** The re-estimate's levels are the full model's on main after #723 (bookings 1 and 2). The household runs were made on the same inputs before #723's last review fix, which moved MR1 by $2.4B and Q4's average by $2; no B3 or F2 reading changes at the memo's precision.
