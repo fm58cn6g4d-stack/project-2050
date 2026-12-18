@@ -1,6 +1,6 @@
 # HS3-G6: heirs below the top fifth, a memo for Espen
 
-Role: the decision memo on booking 3 of the December 17 bookings (the HS3-G6 joint re-estimate, `DEC-2026-12-17-04`), which the lead took back to Espen. Status: **decided.** Espen chose option B, a per-person floor (`DEC-2026-12-18-01`), booked together with savings that keep FY2056 debt under 100% (`DEC-2026-12-18-02`). The floor is sized and measured below ("The floor"). The savings go to Espen as options ("Savings to keep FY2056 under 100%"). Parts up to "The question for Espen" are the memo as it went to Espen on December 17. Their figures:
+Role: the decision memo on booking 3 of the December 17 bookings (the HS3-G6 joint re-estimate, `DEC-2026-12-17-04`), which the lead took back to Espen. Status: **reopened, for Espen.** Espen chose option B, a per-person floor (`DEC-2026-12-18-01`), booked together with savings (`DEC-2026-12-18-02`). Sized and measured, B cost about twice the first estimate ("The floor"). The lead put A or B back to Espen, and Espen asked for option D to be priced first ("Option D"). The branch books B; nothing changes until Espen chooses. Parts up to "The question for Espen" are the memo as it went to Espen on December 17. Their figures:
 - the re-estimate itself is a full-model run on branch `claude/dec17-hs3g6`;
 - the household columns are full runs of the household model (`models/bookings/household_distribution.py`, `take_home_views.py`) on that branch's inputs;
 - each option's cost beside the re-estimate is `python3 models/tools/goal_cost.py --estimate` (a rule of thumb, not a model run).
@@ -144,6 +144,80 @@ Whichever is chosen, the FY2040 and FY2050 checkpoints move to its path.
 
 Whichever is chosen, the FY2040 and FY2050 checkpoints move to the booked path. The plan would then have little left in reserve if the tax on gains raises as little as its low end.
 
+## Option D: spare small estates, spouses and the family home
+
+Espen asked, before choosing between A and B, for a design that spares small estates, surviving spouses and the family home, "and above all, make it make sense and work simply" (December 18, about 14:30 UTC, through the lead). This section prices it on the merged base, piece by piece and whole. The figures come from [`hs3-g6-option-d.py`](hs3-g6-option-d.py) (pricing) and from scratch runs of the full model and the household model off the branch, which are not committed. Booked: nothing.
+
+**In plain words.** D has three pieces:
+- **Small estates pay nothing.** The first $150,000 of gains is free, and the free amount shrinks as gains rise, so estates with more than $450,000 of gains get none.
+- **A surviving spouse owes nothing until the second death.** The spouse takes over the original cost basis, as Canada and Treasury's 2022 design do.
+- **The family home is spared up to $500,000 of gain a person,** $1M for a couple.
+
+Each piece makes sense on its own. Together they cost about 1.6 points of 2056 debt. The spouse rule is two-thirds of that, so the plan could pay for D only by using nearly every trim it keeps in reserve. **D without the spouse rule** costs less than B, holds the household goals, and needs about the same savings as B.
+
+**1. A floor that phases out.**
+- **The rule.** The exemption is $150,000 for gains up to $150,000. Above that it falls by 50 cents for each dollar of gains, so it is gone at $450,000.
+- **The rate in the band.** On gains between $150,000 and $450,000, each added dollar raises the taxed amount by $1.50. The tax at death on gains below $1M is about 27% (23.8% plus C18's 2 points and H1b's 1.2), so the rate in the band is about **40%**. Dollar for dollar would be simpler to state, but the rate in a band from $150,000 to $300,000 would be about 54%. For that the half rate costs only about $1.2B a year more, so it is the one used here.
+- **Why it is cheaper than B.** B gives every estate its first $150,000 free, the largest included. D gives the larger estates nothing. On the two-group reading the floor costs **$7.9B in FY2040** (B: $17.3B). The tail curve puts every larger estate above about $560,000, so this is the low side: estates in the band that are not heirs' estates are not counted.
+- **B3.** With deferral and the home rule, $150,000 holds B3 (10.49% at worst, FY2039). $100,000 does not (10.56%). Without deferral the floor must be $200,000, phasing out at the same half rate to $600,000: B3 10.48% at worst and F2 +$195, at $9.4B.
+
+**2. A surviving spouse defers.** Gains passing to a spouse are not taxed at the first death. The spouse keeps the original basis, and the gains are taxed at the second death.
+- **What it costs on its own: about +1.0 to +1.1 points of FY2056 debt.** This confirms option C's figure.
+  - About 40% of the tax passes to a spouse (judgment, 30-50%), and the survivor lives about ten more years on average.
+  - In the first years almost none of it comes back, because nothing was deferred before FY2030. The plan collects 64% of the tax in FY2030, 82% by FY2039 and about 88% in the long run.
+  - The loss is mostly delay of a tax that grows 4.4% a year: about $16B in FY2040, and about 12% of the tax for good.
+- **What it buys.** No valuation and no tax at the first death, so a widow or widower never sells the house to pay. It also lowers the tax in FY2030-39, which is why the floor can be $150,000 rather than $200,000.
+
+**3. The family home.** Today's exclusion, $250,000 of home gain a person ($500,000 a couple), was set in 1997 and never indexed. D replaces it at death with a full exemption for a principal residence up to a cap.
+- **The judgment behind it.** Home gains above today's exclusion are taken as about 8% of the tax's base (range 4-12%), spread so that half of that excess is above $500,000 of gain. Grade D: no source on file measures it. Treasury's 2022 design keeps $250,000 a person, portable.
+
+| Home rule at death | Cost in FY2040 | FY2056 debt (quick estimate) |
+| --- | ---: | ---: |
+| Today's exclusion, $250,000 a person | 0 | 0 |
+| **Up to $500,000 of gain a person, portable ($1M a couple)** | **$4.3B** | **about +0.2** |
+| Up to $1M a person | $6.4B | about +0.3 |
+| Up to $2M a person | $7.5B | about +0.4 |
+| No cap | $8.6B | about +0.5 |
+
+- **Who it helps.** Modest homeowners are already spared: a home gain under $250,000 a person owes nothing today. Every dollar of a wider rule goes to homes with larger gains, mostly long-held homes in high-cost places. The first step, to $500,000, mostly reaches families who bought decades ago in places like the Bay Area or Boston. Steps above $1M mostly reach high-value homes.
+- **The recommendation is $500,000 a person.** It restores the 1997 exclusion's value in today's dollars and leaves high-value homes taxed. B3 and F2 do not move, because the household run puts these gains in the top fifth.
+
+**4. Simplicity: who files and what records** (estimates, from the note's two-group curve on Gale, Hall and Sabelhaus's 2021 data; the death count is CDC's 3.07 million in 2024).
+- **No floor (A):** about 490,000 estates a year hold gains outside the home, and every one of them files the schedule of gains on the last return.
+- **A $150,000 floor (B and D):** about 200,000 file. At $200,000, about 165,000.
+- **With spousal deferral:** about 40% of the estates that would file at a first death file nothing until the second death.
+- **Records.** Brokers have reported cost basis for stock bought since 2011 and for funds since 2012. The rest (older lots, real estate other than the home, a business) needs records. Treasury's design allows safe harbors where records are missing.
+- **The home.** A $500,000 cap means only homes whose gain may pass $500,000 a person need a basis record, about half as many as at $250,000 on the judgment above.
+- **No piece adds a test of the heirs.** Each reads only the decedent's own last return.
+
+**D side by side** (full model where marked; the rest quick estimates on the measured runs):
+
+| | A + row 21 | B + savings option 1 | **D as asked** | **D without the spouse rule** |
+| --- | --- | --- | --- | --- |
+| The rule | No floor; INC-1U about 12% wider | $150,000 flat floor | $150,000 phasing out at 50 cents to $450,000; spouse defers; home up to $500,000 a person | $200,000 phasing out at 50 cents to $600,000; home up to $500,000 a person |
+| Cost in FY2040 (beside the re-estimate) | about $3.5B (INC-1U) | $17.3B | about $28B (floor $7.9B, home $4.3B, deferral about $16B) | $13.9B (floor $9.4B, home $4.3B) |
+| FY2040 debt | 111.64% (full model) | 111.94% (full model) | **112.27%** (full model, the dollar-for-dollar run) | about 111.9% |
+| FY2050 debt | 104.26% (full model) | 104.84% (full model) | **105.37%** (full model) | about 104.8% |
+| FY2056 debt before savings | 99.99% (full model) | 100.75% (full model) | **101.41%** (full model); about 101.5% at the half rate | about 100.6% |
+| Savings to reach about 99.5% | row 21 (−0.5): about 99.5% | option 1 (−1.4): about 99.3% | **all six priced reserve trims** (rows 14, 15, 21, 22, 23, 31; −1.9): about 99.5%. The four in option 1 (−1.4) leave it at about 100.0% | rows 21, 15 and 14 (−1.1): about 99.5% |
+| A2 | 81.7% | 81.7% | 81.7% | 81.7% |
+| B3, worst year (the guard: 10.5%) | 10.49% (FY2034) | 10.49% (FY2039) | 10.49% (FY2039) | 10.48% (FY2039) |
+| F2, thinnest | +$31 (Q4, FY2030) | +$192 | +$184 | +$195 |
+| Estates filing a year (estimate) | about 490,000 | about 200,000 | about 200,000, none at a first death to a spouse | about 165,000 |
+| Reserve left for RSK-14 (low end +1.1) | about 1.5 points | about 0.5 | about 0 | about 0.8 (rows 22, 23, 31) |
+
+The household figures for D come from the household model on D's own full-model build, with the heirs' share and deferral's year shape as the memo's runs set them. The A and B rows are this memo's earlier runs. Rows 21, 15 and 14 are the reserve trims in "Savings to keep FY2056 under 100%".
+
+**Recommendation: D without the spouse rule, with rows 21, 15 and 14.**
+- It spares small estates and the family home, the two things Espen named, and B3 and F2 hold.
+- It costs less than B ($13.9B against $17.3B), and fewer estates file.
+- It keeps about 0.8 point of reserve for RSK-14.
+- The spouse rule is the costliest piece, about 1 point by itself. It would use up the whole reserve, leaving nothing if the tax raises as little as its low end.
+
+If Espen wants spouses spared too, the cheaper route is to let a surviving spouse pay the tax on the home and other hard-to-sell assets over time, as Treasury's 15-year plan does. That is not priced here; with interest charged, its debt cost would be small.
+
+**The question for Espen, in plain words.** Spare small estates and the family home, with the tax shrinking to nothing for large estates, and leave spouses under today's rule? That costs about 0.8 point of 2056 debt, paid for by halving housing stage 2's cap, dropping the state option for people below the line, and raising nursing-home residents' share to 30%. Or add the spouse rule too, which costs about a point more and uses every trim kept in reserve?
+
 ## How the figures were made
 
 - **Base.** The re-estimate's levels are the full model's on main after #723 (bookings 1 and 2). The household runs were made on the same inputs before #723's last review fix, which moved MR1 by $2.4B and Q4's average by $2; no B3 or F2 reading changes at the memo's precision.
@@ -176,6 +250,8 @@ This section is a work note for the next session on this branch, not part of the
 - **Risk register.** RSK-14 is in `risks.csv`.
 - **Settlement.** Part 5 of `2-settlement.md` covers HS3's yield risk.
 - **Memo figures** are refreshed to the merged base.
+
+**Update 2 (December 18, evening):** option D is priced (memo section and `hs3-g6-option-d.py`); its full-model runs were scratch commits, not on the branch. To book D, `hs3_g6_booking.py` needs a design switch (floor, phase-out rate, home cap, deferral as G6/G6D year shapes in `fiscal-years.csv` with perm f(2040)/f(2039)); the provisions engine then needs those shapes too (its path tests fail without them).
 
 **Update (December 18, session_01UQzgBx8S5vzJpTouZgWsxL):** the floor is sized ($150,000), booked in `hs3_g6_booking.py` (G6, G6D and their D3 parts) and measured; the memo's "The floor" and "Savings" sections went to the lead. Still to do after Espen picks a savings option: book it, reset `CHECKPOINTS`, fix the debt-account rows (the #725 row's figures and PR number), then items 1 and 4 below. The rebuild loop is scripted in the session's scratchpad, not the repository: rerun it from the list below.
 
