@@ -5,7 +5,7 @@ Role: the version history of `MOD-household`, newest first, one entry per versio
 ## 0.21.0 (2026-12-17)
 
 The December 17 bookings (#723; `DEC-2026-12-17-01`, `-03`): the snapshot ledger follows the booked plan, with EDU-10.03 as a fixed $300M a year from FY2031 and the fuel-tax steps on January 1 (MR1 and MR2 smaller). No code or interface change.
-- **Results:** D3 (Q-G, FY2030-39 average, model keys) Q1 +$14,842 (was +$14,836), Q2 +$12,678 (+$12,668), Q3 +$10,432 (+$10,419), Q4 +$4,326 (+$4,310). F2's thinnest is Q4 in FY2030 at +$241 (+$237); B3 7.0% (unchanged), by year about a tenth lower from FY2036. A results change, so a minor version.
+- **Results:** D3 (Q-G, FY2030-39 average, model keys) Q1 +$14,841 (was +$14,836), Q2 +$12,677 (+$12,668), Q3 +$10,430 (+$10,419), Q4 +$4,324 (+$4,310). F2's thinnest is Q4 in FY2030 at +$240 (+$237); B3 7.0% (unchanged), by year about a tenth lower from FY2036. A results change, so a minor version.
 
 ## 0.20.0 (2026-12-15)
 

@@ -2516,7 +2516,7 @@
    "n": 87,
    "kind": "output",
    "id": "f2",
-   "figure": "$241",
+   "figure": "$240",
    "statement": "F2: the thinnest average gain of any fifth of households below the top, in any year from FY2030; every fifth below the top comes out ahead in every year from 2030 (household model; DEC-2026-12-01-10)",
    "source": {
     "file": "models/data/goals.csv",
@@ -2524,7 +2524,7 @@
      "goal": "f2"
     },
     "column": "value",
-    "value": "241"
+    "value": "240"
    },
    "used_in": [
     "scene-money",
@@ -2586,7 +2586,7 @@
      "year": "2040"
     },
     "column": "debt_public_pct_gdp",
-    "value": "111.28050012106944"
+    "value": "111.28205096129422"
    },
    "used_in": [
     "scene-money",
@@ -2607,7 +2607,7 @@
      "year": "2050"
     },
     "column": "debt_public_pct_gdp",
-    "value": "103.56555787234277"
+    "value": "103.56953702476754"
    },
    "used_in": [
     "scene-money",
@@ -2627,7 +2627,7 @@
      "year": "2056"
     },
     "column": "debt_public_pct_gdp",
-    "value": "99.08114936446663"
+    "value": "99.08668434072737"
    },
    "used_in": [
     "scene-money",
@@ -2689,7 +2689,7 @@
      "year": "2030"
     },
     "column": "deficit_pct_gdp",
-    "value": "5.809280184482122"
+    "value": "5.809301995082086"
    },
    "used_in": [
     "scene-money",
@@ -2710,7 +2710,7 @@
      "year": "2040"
     },
     "column": "deficit_pct_gdp",
-    "value": "3.6536904565878876"
+    "value": "3.65397380890947"
    },
    "used_in": [
     "scene-money",
@@ -2730,7 +2730,7 @@
      "year": "2056"
     },
     "column": "deficit_pct_gdp",
-    "value": "2.653575483708384"
+    "value": "2.6540185634433686"
    },
    "used_in": [
     "scene-money",
@@ -3116,7 +3116,7 @@
    "source": {
     "file": "models/data/whole-federal-budget.csv",
     "kind": "peak",
-    "detail": "{'scenario': 'booked_plan'}, column debt_public_pct_gdp, highest in 2029-2056: 111.69136330554015 in 2039"
+    "detail": "{'scenario': 'booked_plan'}, column debt_public_pct_gdp, highest in 2029-2056: 111.69267865570593 in 2039"
    },
    "used_in": [
     "plan lead"
@@ -3260,12 +3260,12 @@
    "n": 122,
    "kind": "output",
    "id": "hh-q3-consumption",
-   "figure": "−$2,583",
+   "figure": "−$2,585",
    "statement": "The middle fifth, consumption taxes and fees: change a household a year, FY2030-39 average (household model)",
    "source": {
     "file": "dossiers/foundations/fair-financing/notes/household-distribution.md",
     "kind": "table",
-    "detail": "section \"1. R05: earnings, disposable cash and resources, kept apart\", row Consumption taxes and fees, column Q3 = −$2,583"
+    "detail": "section \"1. R05: earnings, disposable cash and resources, kept apart\", row Consumption taxes and fees, column Q3 = −$2,585"
    },
    "used_in": [
     "plan households"
@@ -3290,12 +3290,12 @@
    "n": 124,
    "kind": "output",
    "id": "hh-q3",
-   "figure": "+$10,432",
+   "figure": "+$10,430",
    "statement": "The middle fifth: net change a household a year, FY2030-39 average (household model, D3 scenario Q-G)",
    "source": {
     "file": "dossiers/foundations/fair-financing/notes/household-distribution.md",
     "kind": "table",
-    "detail": "section \"1. R05: earnings, disposable cash and resources, kept apart\", row Net (D3, scenario Q-G), column Q3 = +$10,432"
+    "detail": "section \"1. R05: earnings, disposable cash and resources, kept apart\", row Net (D3, scenario Q-G), column Q3 = +$10,430"
    },
    "used_in": [
     "plan households"
@@ -3337,12 +3337,12 @@
    "n": 126,
    "kind": "output",
    "id": "hh-q1",
-   "figure": "+$14,842",
+   "figure": "+$14,841",
    "statement": "The lowest fifth: net change a household a year, FY2030-39 average (household model, D3 scenario Q-G)",
    "source": {
     "file": "dossiers/foundations/fair-financing/notes/household-distribution.md",
     "kind": "table",
-    "detail": "section \"1. R05: earnings, disposable cash and resources, kept apart\", row Net (D3, scenario Q-G), column Q1 = +$14,842"
+    "detail": "section \"1. R05: earnings, disposable cash and resources, kept apart\", row Net (D3, scenario Q-G), column Q1 = +$14,841"
    },
    "used_in": [
     "plan households"
@@ -3352,12 +3352,12 @@
    "n": 127,
    "kind": "output",
    "id": "hh-q2",
-   "figure": "+$12,678",
+   "figure": "+$12,677",
    "statement": "The second fifth: net change a household a year, FY2030-39 average (household model, D3 scenario Q-G)",
    "source": {
     "file": "dossiers/foundations/fair-financing/notes/household-distribution.md",
     "kind": "table",
-    "detail": "section \"1. R05: earnings, disposable cash and resources, kept apart\", row Net (D3, scenario Q-G), column Q2 = +$12,678"
+    "detail": "section \"1. R05: earnings, disposable cash and resources, kept apart\", row Net (D3, scenario Q-G), column Q2 = +$12,677"
    },
    "used_in": [
     "plan households"
@@ -3367,12 +3367,12 @@
    "n": 128,
    "kind": "output",
    "id": "hh-q4",
-   "figure": "+$4,326",
+   "figure": "+$4,324",
    "statement": "The fourth fifth: net change a household a year, FY2030-39 average (household model, D3 scenario Q-G)",
    "source": {
     "file": "dossiers/foundations/fair-financing/notes/household-distribution.md",
     "kind": "table",
-    "detail": "section \"1. R05: earnings, disposable cash and resources, kept apart\", row Net (D3, scenario Q-G), column Q4 = +$4,326"
+    "detail": "section \"1. R05: earnings, disposable cash and resources, kept apart\", row Net (D3, scenario Q-G), column Q4 = +$4,324"
    },
    "used_in": [
     "plan households"
@@ -3382,12 +3382,12 @@
    "n": 129,
    "kind": "output",
    "id": "hh-q5",
-   "figure": "−$71,724",
+   "figure": "−$71,726",
    "statement": "The top fifth: net change a household a year, FY2030-39 average (household model, D3 scenario Q-G)",
    "source": {
     "file": "dossiers/foundations/fair-financing/notes/household-distribution.md",
     "kind": "table",
-    "detail": "section \"1. R05: earnings, disposable cash and resources, kept apart\", row Net (D3, scenario Q-G), column Q5 = −$71,724"
+    "detail": "section \"1. R05: earnings, disposable cash and resources, kept apart\", row Net (D3, scenario Q-G), column Q5 = −$71,726"
    },
    "used_in": [
     "plan households"
@@ -3436,7 +3436,7 @@
      "year": "2030"
     },
     "column": "debt_public_pct_gdp",
-    "value": "109.36349989646092"
+    "value": "109.3635217070609"
    },
    "used_in": [
     "plan budget"
@@ -3504,7 +3504,7 @@
      "year": "2040"
     },
     "column": "revenue_pct_gdp",
-    "value": "30.601213585125354"
+    "value": "30.601526631910364"
    },
    "used_in": [
     "plan budget"
@@ -3542,7 +3542,7 @@
      "year": "2040"
     },
     "column": "primary_spending_pct_gdp",
-    "value": "29.923208746501206"
+    "value": "29.923748868811902"
    },
    "used_in": [
     "plan budget"
@@ -3580,7 +3580,7 @@
      "year": "2040"
     },
     "column": "interest_pct_gdp",
-    "value": "4.33169529521204"
+    "value": "4.331751572007932"
    },
    "used_in": [
     "plan budget"
@@ -3637,7 +3637,7 @@
      "year": "2040"
     },
     "column": "deficit_bn",
-    "value": "1979.0945096199612"
+    "value": "1979.2479930719928"
    },
    "used_in": [
     "plan budget"
@@ -3674,7 +3674,7 @@
      "year": "2056"
     },
     "column": "funds_break_even_debt_pct_gdp",
-    "value": "115.39547053578274"
+    "value": "115.4010192103759"
    },
    "used_in": [
     "plan budget"
@@ -3720,7 +3720,7 @@
    "n": 148,
    "kind": "output",
    "id": "edu-debt",
-   "figure": "2.4",
+   "figure": "2.5",
    "statement": "What the education booking (#710: the re-estimate of IDEA's share and the booking, DEC-2026-12-16-01) adds to FY2056 debt, in points of GDP: booked debt less the debt account's figure before it",
    "source": {
     "derived": [

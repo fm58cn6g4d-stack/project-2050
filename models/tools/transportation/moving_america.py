@@ -452,14 +452,16 @@ def expansion_authority(sc=B):
 # Reconciliation scores, $B over each act's ten-year window (Draft 2, "Scoring"). Only the clean-car charge is
 # computed here; the other lines were scored in the legacy funding_stack run and are carried as typed.
 SCORE_2029 = {"fuel_steps": 380.4, "zev_truck_excise": -8.4, "ev_fee_end": -14.7, "clean_truck": 12.9}  # FY2029-38
-# The typed fuel-step score is for steps on October 1. With each step on January 1 (memo 7 A, DEC-2026-12-17-03) it is
-# scaled by the model's own fuel-step receipts over the act's window, January dates over October dates.
+# The typed score is Draft 2's "Fuel taxes: indexing and steps", with steps on October 1. With each step on January 1
+# (memo 7 A, DEC-2026-12-17-03; indexing still from October 1, FY2030) it is scaled by the model's own receipts from
+# indexing and steps together over the act's window, January dates over October dates (Codex review of #723).
 
 
 def fuel_step_receipts(d: Design, years=range(2029, 2039)):
-    """The gasoline and diesel steps' receipts over `years` ($B, with the premium): the design's fund receipts less the
-    same design with no steps, net of the clean-vehicle charges, which follow the fuel rates but are scored apart."""
-    none = replace(d, steps={}, prem_steps={})
+    """The gasoline and diesel receipts from indexing and the steps over `years` ($B, with the premium): the design's
+    fund receipts less the same design with neither, net of the clean-vehicle charges, which follow the fuel rates but
+    are scored apart."""
+    none = replace(d, steps={}, prem_steps={}, index_from=9999)
     a, b = Revenue(d), Revenue(none)
     return sum((a(t) - b(t)) - (a.cp(t) - b.cp(t)) - (clean_truck(a, t) - clean_truck(b, t)) for t in years)
 
@@ -472,7 +474,7 @@ def clean_truck(r, t):
 def fuel_steps_score(d: Design = None):
     d = d or Design()
     october = fuel_step_receipts(replace(d, step_share=1.0))
-    if abs(october) < 1e-9:      # a design with no fuel steps (SENSITIVITIES["index only"], memo 7's C and D): no step score
+    if abs(october) < 1e-9:      # a design with neither indexing nor steps (memo 7's D): nothing to score
         return 0.0
     return SCORE_2029["fuel_steps"] * fuel_step_receipts(d) / october
 SCORE_2030 = {"weight_distance": 53.4, "rail_aviation": 73.3}                                           # FY2030-39

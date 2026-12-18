@@ -7,9 +7,9 @@
 | Case | Debt/GDP 2039 | Debt/GDP 2056 | Deficit/GDP 2056 | Stable debt ratio 2045–56? | Broad-income rate needed, total points |
 | --- | ---: | ---: | ---: | --- | ---: |
 | mixed | 111.7% | 99.1% | 2.65% | True | 0.00 |
-| mixed_before_settlement | 123.0% | 152.0% | 7.32% | False | — |
+| mixed_before_settlement | 123.1% | 152.0% | 7.32% | False | — |
 | larger_payroll | 112.9% | 104.4% | 3.07% | True | 0.00 |
-| mixed_downside | 116.7% | 114.8% | 3.87% | False | 0.04 |
+| mixed_downside | 116.7% | 114.8% | 3.87% | False | 0.05 |
 | mixed_all_debt_rate_plus1 | 119.0% | 126.5% | 4.89% | False | 1.48 |
 | mixed_no_macro_translation | 111.5% | 98.1% | 2.54% | True | — |
 | mixed_leave_admin_high | 111.8% | 99.3% | 2.64% | True | — |
@@ -40,16 +40,16 @@ The last column is the total broad-tier rate required under this static tax-yiel
 | 2030 | 6534 | 7364 | 7378 | 9550 | 1456 | 2172 | 109.4% |
 | 2035 | 7898 | 8732 | 12754 | 14620 | 1906 | 1865 | 110.4% |
 | 2039 | 9294 | 10409 | 15828 | 17972 | 2260 | 2144 | 111.7% |
-| 2045 | 11831 | 13205 | 20432 | 22446 | 2783 | 2014 | 108.0% |
-| 2056 | 17910 | 20097 | 30926 | 33466 | 3783 | 2539 | 99.1% |
+| 2045 | 11831 | 13205 | 20432 | 22446 | 2784 | 2014 | 108.0% |
+| 2056 | 17910 | 20097 | 30927 | 33466 | 3784 | 2540 | 99.1% |
 
 Totals above are $B, not $T. The audit CSV exposes every increment and matched gross-up. Internal fund grants do not appear as new external resources.
 
 | Household diagnostic, FY2039 annual net $/household | Q1 | Q2 | Q3 | Q4 | Q5 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| mixed | 10,364 | 6,722 | 2,145 | -3,850 | -73,079 |
-| larger_payroll | 10,292 | 6,506 | 1,761 | -4,093 | -68,195 |
-| mixed_larger_credit | 13,223 | 9,987 | 5,629 | -1,804 | -84,641 |
+| mixed | 10,363 | 6,719 | 2,142 | -3,854 | -73,083 |
+| larger_payroll | 10,291 | 6,503 | 1,758 | -4,096 | -68,199 |
+| mixed_larger_credit | 13,221 | 9,984 | 5,626 | -1,808 | -84,645 |
 
 These are approximate quintile averages including modeled benefits, not a D3 certification or guarantees for individual households. See the assumptions and limits in the assessment.
 

@@ -2,12 +2,12 @@
  "baseline": "adopted: CBO February 2026, FY2026 preliminary actuals, ADJ-T1 and ADJ-T2 (models/data/fiscal-baseline.csv)",
  "coverage": {
   "FY2030": {
-   "outlays": 0.7951,
-   "receipts": 0.9558
+   "outlays": 0.7949,
+   "receipts": 0.9556
   },
   "FY2035": {
    "outlays": 0.8674,
-   "receipts": 0.9673
+   "receipts": 0.9672
   },
   "FY2040": {
    "outlays": 0.8914,
@@ -15,7 +15,7 @@
   }
  },
  "inputs": {
-  "legacy/sources/recovery-budget-audit.csv": "afd6df0fced7d5bffc0ce10eeb3e652cb823a6363ab84f1c02d3a476f4ad6db5",
+  "legacy/sources/recovery-budget-audit.csv": "67127ab52c7aa25fdca74cf1e55147da1811649aa2899b75e66284e163c83260",
   "models/data/budget/accounts/crosswalk.csv": "7d7ab722f00dc0c4229f7ce104d9dfce81c961c4d93fe60e88516d7f620163af",
   "models/data/budget/accounts/groups.csv": "b395630528d2a49ebd0febbcc931c2104fd6c265bacd8ce138114fb5bb4cecf0",
   "models/data/budget/accounts/new-accounts.csv": "99d727051557e9de291a88c937695d933a90a218d00eea19d08269723e1e4765",

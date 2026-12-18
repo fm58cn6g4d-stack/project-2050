@@ -80,7 +80,7 @@
    "file": "models/data/whole-federal-budget.csv"
   },
   "edu-debt": {
-   "figure": "2.4",
+   "figure": "2.5",
    "file": "derived"
   },
   "edu-debt-before": {
@@ -88,7 +88,7 @@
    "file": "models/data/debt-account.csv"
   },
   "f2": {
-   "figure": "$241",
+   "figure": "$240",
    "file": "models/data/goals.csv"
   },
   "goal-100": {
@@ -100,15 +100,15 @@
    "file": "derived"
   },
   "hh-q1": {
-   "figure": "+$14,842",
+   "figure": "+$14,841",
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q2": {
-   "figure": "+$12,678",
+   "figure": "+$12,677",
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q3": {
-   "figure": "+$10,432",
+   "figure": "+$10,430",
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q3-capital": {
@@ -120,7 +120,7 @@
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q3-consumption": {
-   "figure": "\u2212$2,583",
+   "figure": "\u2212$2,585",
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q3-health": {
@@ -140,11 +140,11 @@
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q4": {
-   "figure": "+$4,326",
+   "figure": "+$4,324",
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q5": {
-   "figure": "\u2212$71,724",
+   "figure": "\u2212$71,726",
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "int-2040": {
@@ -285,8 +285,8 @@
   "art/maya-sam-power.svg": "2a77ac79d23c5b631bbd59d2c09f8e1d2f74f9f619e2caf20add50ae89273377",
   "art/maya-sam-transit.svg": "2118b9d8e62d620e22829d450d57b79d552f99b3207c646e3a156dd8756477d7",
   "art/maya-sam-work.svg": "bfe0da8120053b6b34695120c5beb87d8b3442c2146f2bcd43b8c4814562c63a",
-  "claims.html": "559dfff105eef37e6c67e692c57b5ebeaa7aab6284d4a1d82329f1ddc4abc812",
-  "claims.json": "71e796960215f9159a8487b0d442bfc5d936453a28849d10cbe6f0d24c3460da",
+  "claims.html": "035c64ae5faf9eb140e2028dea2bae0fb072981bf0e8a27aa88029b4db8fc644",
+  "claims.json": "0cf70ae1de35f45c5a98f44aab32094d3fdc73c458470482a09d9419f700bef1",
   "fonts/OFL-atkinson-hyperlegible.txt": "e137caeef2ff7c04fbf87078ad09cf3dcba8a3a58a4aa4e2f399d42c50bc4b18",
   "fonts/OFL-space-grotesk.txt": "18a4de52385f6b988782639d5d0cc1326e5a8c2de9a7f01d7b20d9aedcc60943",
   "fonts/atkinson-hyperlegible-latin-400-italic.woff2": "bc8825fd435d4aa8e31449937826d583a7daaae15a83832c91b38375131ebf08",
@@ -294,8 +294,8 @@
   "fonts/atkinson-hyperlegible-latin-700-normal.woff2": "140e2bd25a7315c8a062508391426b0d8c3297400c947b8d847be28f73a199f0",
   "fonts/space-grotesk-latin-400-normal.woff2": "65fd17fcbd2e2f522940b5f67ead3d23329e02891aa5495e74d11a499c0b0673",
   "fonts/space-grotesk-latin-700-normal.woff2": "35f8aec56cfd5cbfdb03cc68733a54a0b05bb3617ffcd5fd332badc0b045ca55",
-  "index.html": "d47cd9ceca0c4687a1f9ca5fc1c257b6a1a4e99c4e59c5525cd72e434ce9b51d",
-  "plan.html": "76c6654aea1432d7fe02213a85c6ff6fdcb6367542994f2a94eb8301972d744e",
+  "index.html": "06a51614ed5d01cc6df06cbaad5fd3489ac92d3de8a8d36a04291ec797310a75",
+  "plan.html": "62ba47908dedebaae098e053ca3002fb723d448e49005fea19f8c8cc74e63047",
   "site.css": "7b8c6610291f1014697e4ace58ffc272b0b1c7da327ed49f3016e99e78025a26",
   "site.js": "edd18a7c304d674a0760ef1d4e5d372a91ddaee6cbd786dd920d9a89c76f8bfc",
   "toolkit.html": "e3d927f286c4a698ae388a2ed1e90b7b3d4926d64aebd7478c9faaace5c5139d"

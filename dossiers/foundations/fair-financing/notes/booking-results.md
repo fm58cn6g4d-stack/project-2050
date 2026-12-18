@@ -37,12 +37,12 @@ The switches (no path of their own): the $300 credit ended, the 2 points ended, 
 
 | | FY2030 | FY2033 | FY2035 | FY2036 | FY2037 | FY2038 | FY2039 | FY2040 | FY2041 | FY2042 | FY2045 | FY2050 | FY2056 | FY2030-39 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Before the settlement | 12.6 | 83.1 | 316.8 | 662.9 | 699.3 | 716.9 | 690.4 | 483.4 | 453.7 | 421.4 | 364.2 | 448.6 | 765.0 | 3277.4 |
-| **Booked** | **67.8** | **-87.1** | **-195.4** | **95.3** | **-246.9** | **-282.3** | **-344.9** | **-555.6** | **-615.6** | **-679.4** | **-870.4** | **-1184.5** | **-1476.2** | **-1181.0** |
+| Before the settlement | 12.6 | 83.1 | 316.9 | 663.0 | 699.4 | 717.0 | 690.5 | 483.6 | 453.9 | 421.5 | 364.4 | 448.8 | 765.2 | 3278.0 |
+| **Booked** | **67.8** | **-87.1** | **-195.3** | **95.4** | **-246.8** | **-282.2** | **-344.8** | **-555.5** | **-615.5** | **-679.3** | **-870.3** | **-1184.4** | **-1476.0** | **-1180.4** |
 
 - Health contribution base rate R = 3.80% from 2035, re-founded as the health fund's rate (G26 A); from FY2041 the fund's own rule (G27 A; the band on the contribution's own share, tested one year ahead, G27.1a A, `DEC-2026-11-26-01`): FY2040 3.80%, FY2043 4.05%, FY2047 4.30%, FY2056 4.55%.
 - The health fund as its own account (`DEC-2026-11-25-28`, `-31`): the general fund's transfer to the fund / the fund's reserve ($B): FY2030 0.0 / 116.4, FY2034 0.0 / 332.8, FY2035 138.7 / 250.0, FY2039 585.8 / 250.0, FY2040 560.7 / 250.0, FY2045 714.0 / 236.4, FY2050 882.7 / 435.8, FY2056 1281.4 / 460.6. The general fund's gap counts only the transfer; FY2030-34's surplus stays in the fund.
-- Every year FY2040-56 closes: worst FY2040, -555.6.
+- Every year FY2040-56 closes: worst FY2040, -555.5.
 - A general-fund reading only, not a rate under `DEC-2026-11-25-12`: the base rate at which the general fund would just close each year: FY2040 1.32%, FY2042 0.98%, FY2045 0.82%, FY2050 0.61%, FY2056 0.82%.
 - Debt, % of GDP: FY2039 111.7, FY2040 111.3, FY2045 108.0, FY2050 103.6, FY2056 99.1 (baseline FY2040 132.7, FY2056 180.2; before the settlement 124.8 and 152.0).
 - Social Security: depletion none through 2100, 75-year balance +0.24% of payroll; conservative sustainability criterion: fails. HI (a current-law comparison after 2035): 2037. The education fund: solvent, reserve $281B in FY2040.
@@ -51,9 +51,9 @@ The switches (no path of their own): the $300 credit ended, the 2 points ended, 
 
 | | FY2040 gap | R points | FY2045 gap | R points | FY2056 gap | R points |
 | --- | --- | --- | --- | --- | --- | --- |
-| without D2 | -313.0 | +0.00 | -564.0 | +0.00 | -981.2 | +0.00 |
-| without HS2 | -453.2 | +0.00 | -747.3 | +0.00 | -1295.2 | +0.00 |
-| without both | -210.5 | +0.00 | -441.0 | +0.00 | -800.2 | +0.00 |
+| without D2 | -312.9 | +0.00 | -563.9 | +0.00 | -981.0 | +0.00 |
+| without HS2 | -453.0 | +0.00 | -747.2 | +0.00 | -1295.0 | +0.00 |
+| without both | -210.4 | +0.00 | -440.8 | +0.00 | -800.0 | +0.00 |
 
 Without the wealth tax, the loss is HS2 net of the stack cap.
 
@@ -61,23 +61,23 @@ Without the wealth tax, the loss is HS2 net of the stack cap.
 
 | Risk | Basis | FY2040 | FY2045 | FY2056 | Base-rate points to cover FY2040 |
 | --- | --- | --- | --- | --- | --- |
-| The wage stack yields at the working elasticity (0.25) | stack note part 3: about $140B in FY2040 (rough, unverified) | -415.6 | -698.7 | -1213.3 | +0.00 |
-| Pre-2025-law scores come in 10% low | 1-audit.md item 22 | -416.6 | -702.2 | -1226.0 | +0.00 |
-| Joint yield risk: both of the above | review F-2, without the VAT row | -276.6 | -530.5 | -963.1 | +0.00 |
-| The avoidance allowance stays at 20% on the base rate | 1-audit.md item 9: the range is 10-25% | -492.6 | -794.7 | -1364.9 | +0.00 |
-| The stack cap at its high end ($55B) | stack note part 4 | -540.6 | -852.4 | -1449.7 | +0.00 |
-| C3A, the clean electricity compliance payments, vanish | 1-audit.md item 43 | -515.0 | -821.6 | -1404.4 | +0.00 |
-| If a scorer counted the fold-in's HI shortfall as new | the grant's size; the correction stands (F-1) | -470.4 | -768.8 | -1329.1 | +0.00 |
+| The wage stack yields at the working elasticity (0.25) | stack note part 3: about $140B in FY2040 (rough, unverified) | -415.5 | -698.5 | -1213.1 | +0.00 |
+| Pre-2025-law scores come in 10% low | 1-audit.md item 22 | -416.4 | -702.1 | -1225.7 | +0.00 |
+| Joint yield risk: both of the above | review F-2, without the VAT row | -276.4 | -530.3 | -962.8 | +0.00 |
+| The avoidance allowance stays at 20% on the base rate | 1-audit.md item 9: the range is 10-25% | -492.5 | -794.6 | -1364.7 | +0.00 |
+| The stack cap at its high end ($55B) | stack note part 4 | -540.5 | -852.3 | -1449.5 | +0.00 |
+| C3A, the clean electricity compliance payments, vanish | 1-audit.md item 43 | -514.9 | -821.5 | -1404.2 | +0.00 |
+| If a scorer counted the fold-in's HI shortfall as new | the grant's size; the correction stands (F-1) | -470.3 | -768.7 | -1328.9 | +0.00 |
 
 ## D3 (scenario Q-G; FY2030-39 average, $ a household a year)
 
 | | Q1 | Q2 | Q3 | Q4 | Q5 | Top 1% |
 | --- | --- | --- | --- | --- | --- | --- |
-| Q-H7 (before the settlement) | +13859 | +12343 | +11535 | +7213 | -60497 | -880841 |
-| **Q-G (booked)** | **+14842** | **+12678** | **+10432** | **+4326** | **-71724** | **-981089** |
+| Q-H7 (before the settlement) | +13858 | +12342 | +11533 | +7211 | -60500 | -880843 |
+| **Q-G (booked)** | **+14841** | **+12677** | **+10430** | **+4324** | **-71726** | **-981092** |
 
 - Revenue-mix test (top 1% and corporations; health's contributions out), FY2030-39: 59%.
-- By year (Q1 / Q2 / Q3 / Q4 / Q5): FY2033 +10845 / +7760 / +5797 / +1557 / -60924; FY2035 +15155 / +13946 / +12298 / +5933 / -73635; FY2037 +20718 / +19669 / +16771 / +7545 / -92638; FY2039 +23304 / +22208 / +18945 / +8622 / -100225.
+- By year (Q1 / Q2 / Q3 / Q4 / Q5): FY2033 +10844 / +7759 / +5796 / +1555 / -60926; FY2035 +15154 / +13944 / +12297 / +5931 / -73637; FY2037 +20717 / +19667 / +16768 / +7542 / -92641; FY2039 +23302 / +22206 / +18942 / +8618 / -100229.
 
 ## The take-home test with G24 B counted (FY2040)
 

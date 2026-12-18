@@ -39,7 +39,7 @@ REVENUE BY SOURCE (clean-car column + totals)
  FY2037-2041: cleancar 23.7 total ex prem 825.3 prem 13.6 total 839.0
  FY2042-2046: cleancar 43.5 total ex prem 964.1 prem 120.6 total 1084.7
  check ded FY32-36 535.43
- 2029 act clean-car score 15.4; gross 367.3 net 275.5
+ 2029 act clean-car score 15.4; gross 369.7 net 277.3
 SENS
  3 pauses: 0.207%/0.218% allin 0.231% 42-46 0.029% cov 95%/108%/134% GF 450.8
  WD2: 0.190%/0.210% allin 0.218% 42-46 0.033% cov 94%/107%/131% GF 412.7
