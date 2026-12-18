@@ -34,7 +34,7 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | C1P | D3 | 236.7 | 0.0 | — | 0.0 |
 | C2 | D3 | 30.0 | 0.0 | — | 0.0 |
 | C3 | D3 | 22.0 | 0.0 | — | 0.0 |
-| C35 | D3 | 150.0 | 0.0 | 20.2 | 0.0 |
+| C35 | D3 | 214.5 | 0.0 | 28.9 | 0.0 |
 | C38 | D3 | 890.0 | 0.0 | 113.5 | 0.0 |
 | C39 | D3 | 400.0 | 0.0 | 50.2 | 0.0 |
 | C3A | D3 | 157.0 | 0.0 | 40.6 | 0.0 |
@@ -60,13 +60,13 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | G11 | D3 | 650.0 | 0.0 | 81.5 | 0.0 |
 | G3 | D3 | 300.0 | 0.0 | 37.6 | 0.0 |
 | G5 | D3 | 270.0 | 0.0 | 33.0 | 0.0 |
-| G6 | D3 | 572.8 | 0.0 | 75.0 | 0.0 |
-| G6D | D3 | 199.5 | 0.0 | 26.1 | 0.0 |
+| G6 | D3 | 444.0 | 0.0 | 63.5 | 0.0 |
+| G6D | D3 | 154.6 | 0.0 | 22.1 | 0.0 |
 | G7 | D3 | 410.0 | 0.0 | 50.1 | 0.0 |
 | G8 | D3 | 400.0 | 0.0 | 54.8 | 0.0 |
 | G8P | D3 | −16.1 | 0.0 | 0.0 | 0.0 |
 | G9 | D3 | 1,450.0 | 0.0 | 181.9 | 0.0 |
-| GX | D3 | −475.9 | 0.0 | −59.7 | 0.0 |
+| GX | D3 | −456.6 | 0.0 | −57.3 | 0.0 |
 | H1a | D3 | 256.0 | 0.0 | 59.9 | 0.0 |
 | H1b | D3 | 500.0 | 0.0 | 62.7 | 0.0 |
 | HCA | D3 | −227.0 | 0.0 | −53.5 | 0.0 |
@@ -214,7 +214,7 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | Group | Side | Booked | D3 rows | D3 / booked | D3 rows |
 | --- | --- | --- | --- | --- | --- |
 | Corporate taxes (25% on workers, 75% on capital) | cost | 1,780.0 | 1,780.0 | 1.00 | G1, G5, G7, C40 |
-| Top-end income, estate and wealth taxes | cost | 5,924.3 | 5,834.4 | 0.98 | G3, G9, G11, G6, G6D, H1b, GX, G10, C18, C35, C38, C39, C41, C43, GXg |
+| Top-end income, estate and wealth taxes | cost | 5,834.4 | 5,834.4 | 1.00 | G3, G9, G11, G6, G6D, H1b, GX, G10, C18, C35, C38, C39, C41, C43, GXg |
 | P4's top-end measures: the surtax from FY2037, its third point, G11's band and tier | cost | 1,221.6 | 1,221.7 | 1.00 | SURg, SUR3g, G11Tg |
 | IRS enforcement (G8) | cost | 133.9 | 133.9 | 1.00 | G8, IRSa |
 | Health streams and investment-income taxes | cost | 2,428.4 | 2,417.6 | 1.00 | HS1, HS2g, HS3, HS3L, HS4, H1a |
