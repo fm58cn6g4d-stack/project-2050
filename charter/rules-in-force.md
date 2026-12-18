@@ -60,12 +60,11 @@ Role: the decisions that govern the project now, one line each, by topic. A new 
 | `DEC-2026-12-04-42` | changed | `DEC-2026-12-04-46` | Plan on 70% clean power in 2035, goal 75%; the standard stays 80% |
 | `DEC-2026-12-05-01` | changed | `DEC-2026-12-05-03` | The line-worker goal is about 45,000 above trend by 2036, not 30,000 |
 | `DEC-2026-12-05-11` | changed | `DEC-2026-12-08-03` | The reserve trims, as return-plan items |
-| `DEC-2026-12-06-01` | changed | `DEC-2026-12-18-02` | The surtax is 3.25 points |
 | `DEC-2026-12-05-14` | changed | `DEC-2026-12-08-06` | Reset to the B3 guard's path |
 | `DEC-2026-12-06-13` | changed | `DEC-2026-12-08-05` | Aimed at pay of $70-100K, from 2034 |
 | `DEC-2026-12-08-06` | changed | `DEC-2026-12-16-02` | Education booked |
 | `DEC-2026-12-12-02` | changed | `DEC-2026-12-12-03` | Labeling #698 no longer publishes |
 | `DEC-2026-12-14-07` | changed | `DEC-2026-12-17-01` | Evaluation is a fixed $300M a year |
-| `DEC-2026-12-17-04` | changed | `DEC-2026-12-18-01` | G6 takes option D |
+| `DEC-2026-12-17-04` | changed | `DEC-2026-12-18-01` | G6 has a floor |
 
 When a decision replaces or changes an earlier one, the PR that records it adds a row to `charter/decision-status.csv` and, if the rule above changes, edits `charter/rules-in-force.csv`.
