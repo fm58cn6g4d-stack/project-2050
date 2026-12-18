@@ -138,7 +138,11 @@ FED_CARE_SHARE = 0.80              # child care's federal share from 2033-34 (ca
 # The copay route has to raise ROW12_SAVING / FED_CARE_SHARE, about $17B, from families, on child care's gross cost of
 # about $81-102B in FY2035 (the trimmed child care line $49.6B / 0.9 = $55.1B at 80% of the net of 15% copays, with or
 # without today's CCDF netted in, `dossiers/care/3c-design-child-care.md` lines 75-81): 17-21 points of gross on top of
-# what the decided charge collects. Taken here at the middle, 19 points.
+# what the decided charge collects. Taken here at the middle, 19 points. Shares of gross are measured on every family
+# with a child under 5 at the plan's cost a child: if families use paid care at the same rate at every income, that
+# rate cancels and the shares are the plan's (the plan's $81-102B gross is 17-21% of all 18.2 million children at
+# $26,000). The other bound (reviewer on #729) has every child in care, so the $17B is only about 3.6 points of a
+# $474B gross: `copay_full_use` solves that case with copays still starting at 85% of state median income.
 COPAY_RISE_SHARE_OF_GROSS = 0.19
 CARE_COST_PER_CHILD = 26000        # memo 10 B's $22,000 a full-time place (3c-design-child-care.md line 81) grown with
                                    # pay to 2035 (judgment, about 3.4% a year); it caps a family's charge at the cost
@@ -148,8 +152,10 @@ COPAY_FREE_LINES = (0.40, 0.20, 0.0)   # three shapes that raise the same money:
 # (`housing_model.schedules`, `leased_by_month`); stage 1's million is homeless people and doubled-up families, whom
 # the survey does not see as renter units of their own, so it is left out (named below).
 HUD_ELI_SIZE = {1: 0.7, 2: 0.8, 3: 0.9, 4: 1.0, 5: 1.08, 6: 1.16, 7: 1.24, 8: 1.32}   # HUD's income-limit size factors
-HAMFI_OVER_SMI4 = 0.84             # HUD's FY2025 national median family income ($104,200) over HHS's four-person state
-                                   # median for FY2025 (about $124,000): AMI from the model's state median (judgment)
+HAMFI_OVER_SMI4 = 104200 / 138351  # HUD's FY2025 national median family income ($104,200) over the model's own
+                                   # four-person median in 2025 (budget.baseline(2025)'s smi4, $138,351), so area median
+                                   # income ages with the model's median: about $44,400 for four in 2035 at 30%
+                                   # (reviewer on #729: 0.84 was a ratio to HHS's median, not the model's)
 SPM_HOUSING_SHARES = (0.42, 0.48, 0.50)   # the SPM's cap on a housing subsidy, as a share of the threshold: the
 # survey's own assisted renters with children in 2035 put (capped subsidy + 30% of 2035 income) / threshold at 0.42 at
 # the median and 0.48 at the 75th percentile (the cap binds for most); 0.50 is the legacy model's input
@@ -209,15 +215,25 @@ def levers(B, by_spm, deduction_change, line200):
                    for u in fam) / gross
     decided = collected(0.85, 0.07)
     target = decided + COPAY_RISE_SHARE_OF_GROSS
+    full_target = decided + ROW12_SAVING_FY2035_BN * 1e9 / FED_CARE_SHARE / gross
+    lo, hi = 0.07, 1.0
+    for _ in range(50):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if collected(0.85, mid) < full_target else (lo, mid)
+    full_cap = hi
     out["copay"] = dict(decided_share=decided, target_share=target, max_at_85=collected(0.85, 1.0), shapes=[],
+                        full_use=dict(target_share=full_target, cap=full_cap, gross_bn=gross / 1e9),
                         payers_decided=sum(u["weight"] for u in fam if charge(u["t_agi"], u["n_people"], 0.85, 0.07) > 0)
                         / sum(u["weight"] for u in fam))
-    for free in COPAY_FREE_LINES:
-        lo, hi = 0.07, 1.0
-        for _ in range(50):
-            mid = (lo + hi) / 2
-            lo, hi = (mid, hi) if collected(free, mid) < target else (lo, mid)
-        cap = hi
+    for free in COPAY_FREE_LINES + ("full_use",):
+        if free == "full_use":
+            free, cap = 0.85, full_cap
+        else:
+            lo, hi = 0.07, 1.0
+            for _ in range(50):
+                mid = (lo + hi) / 2
+                lo, hi = (mid, hi) if collected(free, mid) < target else (lo, mid)
+            cap = hi
 
         def saving(u, free=free, cap=cap):
             q = u["n_dep_u5"] + u["n_dep_5_12"]
@@ -230,7 +246,11 @@ def levers(B, by_spm, deduction_change, line200):
             s["c5"] = s["c4"] + (s["medical"] if s["totval_y"] <= line200(s) else 0.0)
         payers = sum(u["weight"] for u in fam if charge(u["t_agi"], u["n_people"], free, cap) > 0) / sum(u["weight"] for u in fam)
         line4 = free * rules.state_median(4, L["smi4"])
-        out["copay"]["shapes"].append(dict(free=free, cap=cap, line4=line4, payers_share=payers, **_mix_rates(spm, "c5")))
+        rec = dict(free=free, cap=cap, line4=line4, payers_share=payers, **_mix_rates(spm, "c5"))
+        if cap == full_cap and free == 0.85:
+            out["copay"]["full_use"].update(rec)
+        else:
+            out["copay"]["shapes"].append(rec)
 
     # 2. Records-based delivery (FAM-1.08 to 1.10). The central case already pays every family; measured against
     # the filers-only case, with half of today's nonfilers reached between them (a unit is in that half by a fixed
@@ -403,14 +423,20 @@ def levers_markdown(V):
           "the full cost), so copays would have to start lower: %s. Families paying a copay "
           "would rise from about %.0f%% of those with a child under 5 to %.0f-%.0f%%. On today's care spending, which is "
           "all a static run sees, the poverty rate moves little (%s to %s points): poor families report little paid care. "
-          "New users' copays, the care families would forgo, and states that cut back are not counted."
+          "New users' copays, the care families would forgo, and states that cut back are not counted. These shapes assume "
+          "families use paid care at the same rate at every income. At the other bound, with every child under 5 in care "
+          "(a $%.0fB gross), the same $%.0fB is %.1f points of gross: copays could still start at 85%% of state median income, "
+          "rising to %.1f%% of income instead of 7%%, and the rate does not move (%s)."
           % (ROW12_SAVING_FY2035_BN / FED_CARE_SHARE, ROW12_SAVING_FY2035_BN, round(100 * FED_CARE_SHARE),
              round(100 * COPAY_RISE_SHARE_OF_GROSS), 100 * cp["decided_share"], format(CARE_COST_PER_CHILD, ","),
              100 * cp["max_at_85"], 100 * cp["target_share"],
              "; ".join(("from %d%% of state median income, rising to %.0f%% of income" % (round(100 * x["free"]), 100 * x["cap"]))
                        if x["free"] else "from the first dollar, rising to %.0f%%" % (100 * x["cap"]) for x in sh),
              100 * _payers_decided(V), 100 * min(x["payers_share"] for x in sh), 100 * max(x["payers_share"] for x in sh),
-             chg(min(x["children"] for x in sh)), chg(max(x["children"] for x in sh))),
+             chg(min(x["children"] for x in sh)), chg(max(x["children"] for x in sh)),
+             cp["full_use"]["gross_bn"], ROW12_SAVING_FY2035_BN / FED_CARE_SHARE,
+             100 * (cp["full_use"]["target_share"] - cp["decided_share"]), 100 * cp["full_use"]["cap"],
+             chg(cp["full_use"]["children"])),
           "- **Records-based delivery.** The central case already pays every family, so full delivery does not lower %s; "
           "it is what keeps the rate from %s. Today's nonfilers have about %.1f million children and would receive about "
           "$%.0fB of the child benefit in 2035 at the model's amounts." % (pct(b), pct(dv["filers"]["children"]),
