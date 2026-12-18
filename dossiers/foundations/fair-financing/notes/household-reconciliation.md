@@ -130,7 +130,7 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | Settlement S19: The worker transition credit extended to working Medicare enrollees (narrow C2) | D3 | 0.0 | 81.2 | 0.0 | 21.9 |
 | Settlement S20: The VAT's price step: outlays indexed to prices (Social Security, other indexed mandatory spending, the plan's CPI rows) rise once by the 2.88% rate | D3 | 0.0 | 488.2 | 0.0 | 120.1 |
 | Settlement S22: Holdout states: federal long-term care for residents outside Medicaid, with no state payment (5% of the payment at 90%) | D3 | 0.0 | 44.1 | 0.0 | 13.3 |
-| Settlement S23: A third point of the AGI surtax above $100K/$200K, from FY2037 | D3 | 264.8 | 0.0 | 95.0 | 0.0 |
+| Settlement S23: A third point of the AGI surtax above $100K/$200K, from FY2037 | D3 | 331.0 | 0.0 | 118.8 | 0.0 |
 | Settlement S24: G11 mark-to-market extended to the $10-50M band and the $50M-$1B tier, from FY2031 | D3 | 427.3 | 0.0 | 56.9 | 0.0 |
 | housing_extra | D3 | 0.0 | 115.0 | 0.0 | 39.5 |
 | participation (LAB-10, paid on-ramps) | D3 | 0.0 | 82.1 | 0.0 | 11.5 |
@@ -215,7 +215,7 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | --- | --- | --- | --- | --- | --- |
 | Corporate taxes (25% on workers, 75% on capital) | cost | 1,780.0 | 1,780.0 | 1.00 | G1, G5, G7, C40 |
 | Top-end income, estate and wealth taxes | cost | 5,834.4 | 5,834.4 | 1.00 | G3, G9, G11, G6, G6D, H1b, GX, G10, C18, C35, C38, C39, C41, C43, GXg |
-| P4's top-end measures: the surtax from FY2037, its third point, G11's band and tier | cost | 1,221.6 | 1,287.9 | 1.05 **check** | SURg, SUR3g, G11Tg |
+| P4's top-end measures: the surtax from FY2037, its third point, G11's band and tier | cost | 1,287.8 | 1,287.9 | 1.00 | SURg, SUR3g, G11Tg |
 | IRS enforcement (G8) | cost | 133.9 | 133.9 | 1.00 | G8, IRSa |
 | Health streams and investment-income taxes | cost | 2,428.4 | 2,417.6 | 1.00 | HS1, HS2g, HS3, HS3L, HS4, H1a |
 | Social Security: SS-1 and the high-base package (taxes) | cost | 5,308.9 | 5,102.1 | 0.96 | O1, O2, SSF |
