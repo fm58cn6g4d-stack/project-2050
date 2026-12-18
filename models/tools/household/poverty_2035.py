@@ -135,15 +135,14 @@ def run():
 # $136.7B (care_booking.lines_for, central: FAM-2's lines $123.0B after the trim); $24.3B of $242.8B in FY2040.
 ROW12_SAVING_FY2035_BN = 13.7
 FED_CARE_SHARE = 0.80              # child care's federal share from 2033-34 (care_booking.py, FAM-2.01 row)
-# The copay route has to raise ROW12_SAVING / FED_CARE_SHARE, about $17B, from families, on child care's gross cost of
-# about $81-102B in FY2035 (the trimmed child care line $49.6B / 0.9 = $55.1B at 80% of the net of 15% copays, with or
-# without today's CCDF netted in, `dossiers/care/3c-design-child-care.md` lines 75-81): 17-21 points of gross on top of
-# what the decided charge collects. Taken here at the middle, 19 points. Shares of gross are measured on every family
-# with a child under 5 at the plan's cost a child: if families use paid care at the same rate at every income, that
-# rate cancels and the shares are the plan's (the plan's $81-102B gross is 17-21% of all 18.2 million children at
-# $26,000). The other bound (reviewer on #729) has every child in care, so the $17B is only about 3.6 points of a
-# $474B gross: `copay_full_use` solves that case with copays still starting at 85% of state median income.
-COPAY_RISE_SHARE_OF_GROSS = 0.19
+# The copay route has to raise ROW12_SAVING / FED_CARE_SHARE, about $17.1B, from families in FY2035, on child care's
+# gross cost of about $81-102B (the trimmed child care line $49.6B / 0.9 = $55.1B at 80% of the net of 15% copays, with or
+# without today's CCDF netted in, `dossiers/care/3c-design-child-care.md` lines 75-81; the middle, $91.5B, is used).
+# The copays are solved in dollars (reviewer and Codex on #729): each family with a child under 5 uses paid care with a
+# probability scaled so that gross care, at the cost a child below, is $91.5B, under two participation cases: the same
+# rate at every income, and the rate by income that the survey reports today (the share of families with a child under
+# 5 reporting paid care, by tenths of income against state median income).
+COPAY_GROSS_FY2035 = 91.5e9
 CARE_COST_PER_CHILD = 26000        # memo 10 B's $22,000 a full-time place (3c-design-child-care.md line 81) grown with
                                    # pay to 2035 (judgment, about 3.4% a year); it caps a family's charge at the cost
 COPAY_FREE_LINES = (0.40, 0.20, 0.0)   # three shapes that raise the same money: copays from 40%, 20% or 0% of state
@@ -201,56 +200,76 @@ def levers(B, by_spm, deduction_change, line200):
     out = dict(base=base)
 
     # 1. Row 12. The lower federal share: the family's charge is the decided one, so `r5` stands. The copay route:
-    # solve each shape's cap so that the charge on every family with a child under 5, at the plan's cost a child,
-    # rises by COPAY_RISE_SHARE_OF_GROSS of that cost; then redo the child care step with it.
+    # for each participation case, solve each shape's cap so that the charge raises $17.1B more than the decided one;
+    # then redo the child care step with it.
     fam = [u for u in units if u["n_dep_u5"] > 0]
-    gross = sum(u["weight"] * u["n_dep_u5"] * CARE_COST_PER_CHILD for u in fam)
+    need = ROW12_SAVING_FY2035_BN * 1e9 / FED_CARE_SHARE
+
+    def ratio(u):
+        return u["t_agi"] / rules.state_median(u["n_people"], L["smi4"])
 
     def charge(income, size, free, cap):
         x = income / rules.state_median(size, L["smi4"])
         return cap * income * min(max((x - free) / (1.5 - free), 0.0), 1.0)
 
-    def collected(free, cap):
-        return sum(u["weight"] * min(u["n_dep_u5"] * CARE_COST_PER_CHILD, charge(u["t_agi"], u["n_people"], free, cap))
-                   for u in fam) / gross
-    decided = collected(0.85, 0.07)
-    target = decided + COPAY_RISE_SHARE_OF_GROSS
-    full_target = decided + ROW12_SAVING_FY2035_BN * 1e9 / FED_CARE_SHARE / gross
-    lo, hi = 0.07, 1.0
-    for _ in range(50):
-        mid = (lo + hi) / 2
-        lo, hi = (mid, hi) if collected(0.85, mid) < full_target else (lo, mid)
-    full_cap = hi
-    out["copay"] = dict(decided_share=decided, target_share=target, max_at_85=collected(0.85, 1.0), shapes=[],
-                        full_use=dict(target_share=full_target, cap=full_cap, gross_bn=gross / 1e9),
-                        payers_decided=sum(u["weight"] for u in fam if charge(u["t_agi"], u["n_people"], 0.85, 0.07) > 0)
-                        / sum(u["weight"] for u in fam))
-    for free in COPAY_FREE_LINES + ("full_use",):
-        if free == "full_use":
-            free, cap = 0.85, full_cap
-        else:
-            lo, hi = 0.07, 1.0
+    # use rates: by tenths of income against state median income, as the survey reports paid care today
+    ranked = sorted(fam, key=ratio)
+    total_w = sum(u["weight"] for u in fam)
+    today, cut, acc, members = {}, 1, 0.0, []
+    for u in ranked:
+        members.append(u)
+        acc += u["weight"]
+        if acc >= total_w * cut / 10 or u is ranked[-1]:
+            r = sum(m["weight"] for m in members if m.get("childcare", 0) > 0) / sum(m["weight"] for m in members)
+            for m in members:
+                today[id(m)] = r
+            members, cut = [], cut + 1
+
+    def scaled(rate_of):
+        """Use probabilities scaled (each at most 1) so that gross care is COPAY_GROSS_FY2035."""
+        lo, hi = 0.0, 50.0
+        for _ in range(60):
+            k = (lo + hi) / 2
+            g = sum(u["weight"] * min(1.0, k * rate_of(u)) * u["n_dep_u5"] * CARE_COST_PER_CHILD for u in fam)
+            lo, hi = (k, hi) if g < COPAY_GROSS_FY2035 else (lo, k)
+        return {id(u): min(1.0, hi * rate_of(u)) for u in fam}
+
+    payers = lambda free, cap: (sum(u["weight"] for u in fam if charge(u["t_agi"], u["n_people"], free, cap) > 0)  # noqa: E731
+                                / sum(u["weight"] for u in fam))
+    out["copay"] = dict(need_bn=need / 1e9, gross_bn=COPAY_GROSS_FY2035 / 1e9, payers_decided=payers(0.85, 0.07), cases={})
+    for case, rate_of in (("same", lambda u: 1.0), ("today", lambda u: today[id(u)])):
+        use = scaled(rate_of)
+
+        def collected(free, cap, use=use):
+            return sum(u["weight"] * use[id(u)] * min(u["n_dep_u5"] * CARE_COST_PER_CHILD,
+                                                      charge(u["t_agi"], u["n_people"], free, cap)) for u in fam)
+
+        def solve(free, target):
+            if collected(free, 1.0) < target:
+                return None
+            lo, hi = 0.0, 1.0
             for _ in range(50):
                 mid = (lo + hi) / 2
                 lo, hi = (mid, hi) if collected(free, mid) < target else (lo, mid)
-            cap = hi
+            return hi
+        decided = collected(0.85, 0.07)
+        target = decided + need
+        C = dict(decided_bn=decided / 1e9, decided_share=decided / COPAY_GROSS_FY2035, cap_at_85=solve(0.85, target), shapes=[])
+        for free in COPAY_FREE_LINES:
+            cap = solve(free, target)
 
-        def saving(u, free=free, cap=cap):
-            q = u["n_dep_u5"] + u["n_dep_5_12"]
-            if not q or u.get("childcare", 0) <= 0:
-                return 0.0
-            return max(u["childcare"] * u["n_dep_u5"] / q - charge(u["t_agi"], u["n_people"], free, cap), 0.0)
-        for s in spm:
-            # the child care step again, with this shape's charge in place of the decided one
-            s["c4"] = s["r3"] + _deduction_with(s, by_spm, saving)
-            s["c5"] = s["c4"] + (s["medical"] if s["totval_y"] <= line200(s) else 0.0)
-        payers = sum(u["weight"] for u in fam if charge(u["t_agi"], u["n_people"], free, cap) > 0) / sum(u["weight"] for u in fam)
-        line4 = free * rules.state_median(4, L["smi4"])
-        rec = dict(free=free, cap=cap, line4=line4, payers_share=payers, **_mix_rates(spm, "c5"))
-        if cap == full_cap and free == 0.85:
-            out["copay"]["full_use"].update(rec)
-        else:
-            out["copay"]["shapes"].append(rec)
+            def saving(u, free=free, cap=cap):
+                q = u["n_dep_u5"] + u["n_dep_5_12"]
+                if not q or u.get("childcare", 0) <= 0:
+                    return 0.0
+                return max(u["childcare"] * u["n_dep_u5"] / q - charge(u["t_agi"], u["n_people"], free, cap), 0.0)
+            for s in spm:
+                # the child care step again, with this shape's charge in place of the decided one
+                s["c4"] = s["r3"] + _deduction_with(s, by_spm, saving)
+                s["c5"] = s["c4"] + (s["medical"] if s["totval_y"] <= line200(s) else 0.0)
+            C["shapes"].append(dict(free=free, cap=cap, line4=free * rules.state_median(4, L["smi4"]),
+                                    payers_share=payers(free, cap), **_mix_rates(spm, "c5")))
+        out["copay"]["cases"][case] = C
 
     # 2. Records-based delivery (FAM-1.08 to 1.10). The central case already pays every family; measured against
     # the filers-only case, with half of today's nonfilers reached between them (a unit is in that half by a fixed
@@ -386,7 +405,7 @@ def levers_markdown(V):
     cen = runs[(SPM_HOUSING_SHARES[1], "central", "equal")]["children"]
     lo = min(r["children"] for r in runs.values())
     hi = max(r["children"] for r in runs.values())
-    sh = cp["shapes"]
+    same, today = cp["cases"]["same"], cp["cases"]["today"]
     A = ["## The levers on file, priced (`DEC-2026-12-17-05`; a check, nothing booked)", "",
          "Each lever is measured on top of the last step above (%s), which stays the central reading. The note "
          "`dossiers/foundations/notes/child-poverty-2035-levers.md` adds each lever's cost to the goals and its burden." % pct(b), "",
@@ -395,12 +414,13 @@ def levers_markdown(V):
          "| Every step above (central) | %s | | %.2f | %.0f |" % (pct(b), V["base"]["poor_children_m"], V["base"]["gap_bn"]),
          "| 1a. Row 12 by a lower federal share: the family's charge is the decided one | %s | +0.00 | %.2f | %.0f |"
          % (pct(b), V["base"]["poor_children_m"], V["base"]["gap_bn"])]
-    for x in sh:
+    for x, y in zip(same["shapes"], today["shapes"]):
         start = ("from %d%% of state median income ($%s for four)" % (round(100 * x["free"]), format(round(x["line4"], -2), ",.0f"))
                  if x["free"] else "from the first dollar")
         A.append("| 1b. Row 12 by copays instead: copays %s, rising to %.1f%% of income at 150%% of state median income "
-                 "| %s | %s | %.2f | %.0f |" % (start, 100 * x["cap"], pct(x["children"]), chg(x["children"]),
-                                               x["poor_children_m"], x["gap_bn"]))
+                 "(%.1f%% with care used as today) | %s | %s to %s | %.2f | %.0f |"
+                 % (start, 100 * x["cap"], 100 * y["cap"], pct(x["children"]), chg(min(x["children"], y["children"])),
+                    chg(max(x["children"], y["children"])), x["poor_children_m"], x["gap_bn"]))
     A += ["| 2. Records-based delivery reaches every family (the central case) | %s | +0.00 | %.2f | %.0f |"
           % (pct(b), dv["full"]["poor_children_m"], dv["full"]["gap_bn"]),
           "| 2'. It reaches half of today's nonfilers | %s | %s | %.2f | %.0f |"
@@ -416,27 +436,27 @@ def levers_markdown(V):
           % (pct(V["combined"]["children"]), chg(V["combined"]["children"]), V["combined"]["poor_children_m"], V["combined"]["gap_bn"]),
           "",
           "- **Row 12.** A lower federal share leaves families' charge as decided, so the rate does not move. The copay route "
-          "has to raise about $%.0fB from families in FY2035 ($%.1fB of federal saving at child care's %d%% federal share), about "
-          "%d points of child care's gross cost on top of what the decided charge collects (%.0f%% on every family with a child "
-          "under 5 at $%s a child; the care dossier's sizing says 15%%). With copays still starting at 85%% of state median "
-          "income, no rate raises it (at most %.0f%% of gross, against %.0f%% needed: families above the line already pay near "
-          "the full cost), so copays would have to start lower: %s. Families paying a copay "
-          "would rise from about %.0f%% of those with a child under 5 to %.0f-%.0f%%. On today's care spending, which is "
-          "all a static run sees, the poverty rate moves little (%s to %s points): poor families report little paid care. "
-          "New users' copays, the care families would forgo, and states that cut back are not counted. These shapes assume "
-          "families use paid care at the same rate at every income. At the other bound, with every child under 5 in care "
-          "(a $%.0fB gross), the same $%.0fB is %.1f points of gross: copays could still start at 85%% of state median income, "
-          "rising to %.1f%% of income instead of 7%%, and the rate does not move (%s)."
-          % (ROW12_SAVING_FY2035_BN / FED_CARE_SHARE, ROW12_SAVING_FY2035_BN, round(100 * FED_CARE_SHARE),
-             round(100 * COPAY_RISE_SHARE_OF_GROSS), 100 * cp["decided_share"], format(CARE_COST_PER_CHILD, ","),
-             100 * cp["max_at_85"], 100 * cp["target_share"],
-             "; ".join(("from %d%% of state median income, rising to %.0f%% of income" % (round(100 * x["free"]), 100 * x["cap"]))
-                       if x["free"] else "from the first dollar, rising to %.0f%%" % (100 * x["cap"]) for x in sh),
-             100 * _payers_decided(V), 100 * min(x["payers_share"] for x in sh), 100 * max(x["payers_share"] for x in sh),
-             chg(min(x["children"] for x in sh)), chg(max(x["children"] for x in sh)),
-             cp["full_use"]["gross_bn"], ROW12_SAVING_FY2035_BN / FED_CARE_SHARE,
-             100 * (cp["full_use"]["target_share"] - cp["decided_share"]), 100 * cp["full_use"]["cap"],
-             chg(cp["full_use"]["children"])),
+          "has to raise about $%.1fB more from families in FY2035 ($%.1fB of federal saving at child care's %d%% federal "
+          "share). It is solved in dollars, with families using paid care at a rate scaled so that gross child care is the "
+          "plan's $%.1fB ($%s a child), in two cases: the same rate at every income (the decided charge then collects $%.1fB, "
+          "%.0f%% of gross; the care dossier's sizing says 15%%), and the rate by income the survey reports today ($%.1fB, %.0f%%). "
+          "With copays still starting at 85%% of state median income, %s; so copays would have to start lower, and three "
+          "shapes raise the money: %s. Families paying a copay would rise from about %.0f%% of those with a child under 5 to "
+          "%.0f-%.0f%%. On today's care spending, which is all a static run sees, the poverty rate moves little (%s to %s "
+          "points): poor families report little paid care. New users' copays, the care families would forgo, and states that "
+          "cut back are not counted."
+          % (cp["need_bn"], ROW12_SAVING_FY2035_BN, round(100 * FED_CARE_SHARE), cp["gross_bn"], format(CARE_COST_PER_CHILD, ","),
+             same["decided_bn"], 100 * same["decided_share"], today["decided_bn"], 100 * today["decided_share"],
+             ("no rate raises it with the same use at every income (families above the line already pay near the full cost), "
+              "and it would take %.0f%% of income with use as today" % (100 * today["cap_at_85"])) if same["cap_at_85"] is None
+             else "it would take %.0f%% or %.0f%% of income" % (100 * same["cap_at_85"], 100 * today["cap_at_85"]),
+             "; ".join(("from %d%% of state median income, rising to %.0f%% or %.0f%% of income" % (round(100 * x["free"]), 100 * x["cap"], 100 * y["cap"]))
+                       if x["free"] else "from the first dollar, rising to %.0f%% or %.0f%%" % (100 * x["cap"], 100 * y["cap"])
+                       for x, y in zip(same["shapes"], today["shapes"])),
+             100 * cp["payers_decided"], 100 * min(x["payers_share"] for x in same["shapes"]),
+             100 * max(x["payers_share"] for x in same["shapes"]),
+             chg(min(x["children"] for C in (same, today) for x in C["shapes"])),
+             chg(max(x["children"] for C in (same, today) for x in C["shapes"]))),
           "- **Records-based delivery.** The central case already pays every family, so full delivery does not lower %s; "
           "it is what keeps the rate from %s. Today's nonfilers have about %.1f million children and would receive about "
           "$%.0fB of the child benefit in 2035 at the model's amounts." % (pct(b), pct(dv["filers"]["children"]),
@@ -452,10 +472,6 @@ def levers_markdown(V):
              vo["pool"] / 1e6, 100 * vo["pool_poor_share"], SPM_HOUSING_SHARES[0], SPM_HOUSING_SHARES[-1], pct(lo), pct(hi), pct(cen)),
           ""]
     return A
-
-
-def _payers_decided(V):
-    return V["copay"].get("payers_decided", 0.0)
 
 
 def main():
