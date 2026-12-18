@@ -177,6 +177,8 @@ This section is a work note for the next session on this branch, not part of the
 - **Settlement.** Part 5 of `2-settlement.md` covers HS3's yield risk.
 - **Memo figures** are refreshed to the merged base.
 
+**Update (December 18, session_01UQzgBx8S5vzJpTouZgWsxL):** the floor is sized ($150,000), booked in `hs3_g6_booking.py` (G6, G6D and their D3 parts) and measured; the memo's "The floor" and "Savings" sections went to the lead. Still to do after Espen picks a savings option: book it, reset `CHECKPOINTS`, fix the debt-account rows (the #725 row's figures and PR number), then items 1 and 4 below. The rebuild loop is scripted in the session's scratchpad, not the repository: rerun it from the list below.
+
 **What is left:**
 1. **The rebuild has not passed.** It stops at `goal-cost`, because `test_goal_cost.py`'s Checkpoints test fails while booked debt runs 0.05 point or more above a checkpoint. FY2040 is 111.60% against 111.265%; FY2050 is 104.15% against 103.549%. That is expected until the checkpoints are reset, which belongs in the booking PR. In `models/tools/goal_cost.py` the line is `CHECKPOINTS`; cite the decision.
 2. **Size `DEC-2026-12-18-01`'s floor** with the run script below, which reads B3 by year and F2.
