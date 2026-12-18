@@ -104,7 +104,43 @@ class Costs(unittest.TestCase):
 
     def test_table_renders(self):
         t = S.table(X, options=True)
-        self.assertEqual(t.count("option: restore 2024"), sum(r["stance"] == "unstated" for r in R))
+        unstated = sum(r["stance"] == "unstated" for r in R)
+        self.assertEqual(t.count("option: restore 2024"), unstated)
+        self.assertEqual(t.count("option: gdp_share 2024"), unstated)
+        self.assertEqual(S.table(X, options=True, measure="out").count("option: keep"), unstated)
+
+    def test_outlays_are_a_comparison_on_the_same_rule(self):
+        # #716's note: on budget authority restoring CDC to FY2024 costs nothing; on outlays it does, because CDC's
+        # outlays fall as earlier supplementals finish spending out. Decided restores keep pricing on budget authority.
+        cdc = next(r for r in R if r["stance_id"] == "STN-CDC")
+        self.assertEqual(sum(S.cost(cdc, X, "restore", 2024).values()), 0.0)
+        self.assertGreater(sum(S.cost(cdc, X, "restore", 2024, "out").values()), 0.0)
+        out = X.series([S.selector(cdc)], "out")
+        c = S.cost(cdc, X, "restore", 2024, "out")
+        for y in S.YEARS:
+            self.assertAlmostEqual(c[y], max(X.real(out, 2024) * X.defl[X.I[y]] - out[X.I[y]], 0.0) / 1000, places=9)
+        with self.assertRaises(ValueError):
+            S.cost(cdc, X, "restore", 2024, "obligations")
+
+    def test_estimates_are_goal_costs_quick_estimate(self):
+        sys.path.insert(0, os.path.join(ROOT, "models", "tools"))
+        import goal_cost as G
+        import csv
+        rules = list(csv.DictReader(open(os.path.join(ROOT, G.RULES), encoding="utf-8")))
+        est = S.estimates(X)
+        self.assertEqual(len(est), len(S.OPTIONS) * sum(r["stance"] == "unstated" for r in R))
+        for sid, opt, share, p56, p40, spec in est:
+            r = next(r for r in R if r["stance_id"] == sid)
+            self.assertAlmostEqual(share, S.gdp_share_avg(S.cost(r, X, opt, 2024), X), places=12)
+            if opt == "keep":
+                self.assertIsNone(spec)
+            if spec:
+                self.assertEqual((p56, p40), G.estimate([spec], rules)[:2])
+                self.assertGreater(p56, 0.0)
+        # one pinned share, so a change to the averaging shows: NIH's restore, FY2030-36 average, % of GDP
+        nih = next(e for e in est if e[0] == "STN-NIH" and e[1] == "restore")
+        self.assertAlmostEqual(nih[2], 0.0089, places=4)
+        self.assertEqual(nih[5], "yearly:2030:0.0089")
 
 
 if __name__ == "__main__":
