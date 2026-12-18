@@ -24,7 +24,8 @@ Dates follow the scenario calendar (`dossiers/scenario/`): R1, the plan's first 
 | 2027-28 (exception) | The 2028 extension (MOV-28.01): rates and fund credits to September 30, 2029; heavy-vehicle use tax to September 30, 2030; a transfer keeping both accounts solvent through FY2031 | Needs 60 votes under divided government. Without it, credits stop after September 30, 2028 [EV-MOV-004] |
 | By November 2028 (preparation) | Text and CBO scores for MOV-29 ready; Treasury and DOT design the registration-based collection with states that already run road usage charges | Oregon and Utah are the partners [EV-MOV-116] [EV-MOV-119] |
 | Early 2029 | The 2029 act (MOV-29, on R1) | If no multi-year authorization is law by December 31, 2028, the contingency authorization (MOV-31.90) moves on regular order in 2029-30 |
-| October 1, 2029 | Fuel taxes indexed; the first 3-cent step | |
+| October 1, 2029 | Fuel taxes indexed | |
+| January 1, 2030 | The first 3-cent step; each later step, and each fossil-premium step from January 1, 2040, on January 1 | Memo 7 A (`DEC-2026-12-17-03`): after the November elections and in the cheapest-gas months; the price pause unchanged |
 | March 31, 2030 | The highway cost allocation study, which sets the weight-distance schedule | Feeds the 2030 act |
 | Summer 2030 | The 2030 act (MOV-30, on R3) | |
 | October 1, 2030 | Clean-vehicle charge, weight-distance charge and rail diesel (first rates) begin; the EV fee and use tax end | A year after enactment, so collection can be built |

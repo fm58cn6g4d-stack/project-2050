@@ -45,7 +45,7 @@ class TestScenarioApp(unittest.TestCase):
         for i, y in enumerate(A.YB):
             for k in ("revenue", "interest", "deficit", "debt_public"):
                 self.assertAlmostEqual(t[k][i], wfb[y][k + "_bn"], places=2, msg="FY%d %s" % (y, k))
-        self.assertAlmostEqual(100 * t["debt_public"][-1] / t["gdp"][-1], 99.1, places=1)   # 96.6 before the education booking (stage I step I-4); 95.3 before batch 10 (the B3 guard, option B: INC-1U, DEC-2026-12-08-05); 112.7 before batches 7-9 (P4's trims); 120.2 before batch 6 (P4's top-end measures: the surtax from FY2037, its third point, G11's band and tier); 119.8 before batch 5 (the other decided items); 115.6 before batch 4 (the states keep 10%, the holdout states' gap); 115.5 before the restorations' re-estimates (RF-493, RF-496); 116.6 before batch 3b (the child care and long-term care delays); 118.6 before batch 3 (the audit's C3-C5, C7); 113.5 before M1 A (DEC-2026-12-05-15)
+        self.assertAlmostEqual(100 * t["debt_public"][-1] / t["gdp"][-1], 99.1, places=1)   # 99.0 before the fuel-tax steps moved to January 1 (DEC-2026-12-17-03); 99.1 before EDU-10.03's fixed amount (DEC-2026-12-17-01); 96.6 before the education booking (stage I step I-4); 95.3 before batch 10 (the B3 guard, option B: INC-1U, DEC-2026-12-08-05); 112.7 before batches 7-9 (P4's trims); 120.2 before batch 6 (P4's top-end measures: the surtax from FY2037, its third point, G11's band and tier); 119.8 before batch 5 (the other decided items); 115.6 before batch 4 (the states keep 10%, the holdout states' gap); 115.5 before the restorations' re-estimates (RF-493, RF-496); 116.6 before batch 3b (the child care and long-term care delays); 118.6 before batch 3 (the audit's C3-C5, C7); 113.5 before M1 A (DEC-2026-12-05-15)
 
     def test_what_ifs_reproduce_their_sources(self):
         # PR #571's re-check: joint case 151.0% in FY2056; debt-gap-results.md part 5: +100 bp from FY2035, 136.1%
@@ -53,7 +53,7 @@ class TestScenarioApp(unittest.TestCase):
         o = node(js % json.dumps([c["id"] for c in DATA["whatifs"]]))
         # The what-if adds its fixed increment to the booked path: 151.0 on the path before M1 A (DEC-2026-12-05-15, +5.1 points)
         self.assertAlmostEqual(o["states"][0], 131.4, places=1)   # 129.0 before the education booking (stage I step I-4); 127.7 before batch 10 (the B3 guard, option B: INC-1U, DEC-2026-12-08-05); 145.0 before batches 7-9 (P4's trims); 152.5 before batch 6 (P4's top-end measures); 152.1 before batch 5 (the other decided items); unchanged by batch 4: struck, the whole payment is lost whatever share the states keep; 152.0 before the restorations' re-estimates; 153.6 before batch 3b; 156.1 before batch 3
-        self.assertAlmostEqual(o["rates"][0], 120.0, places=1)   # debt-gap-results.md part 5 as regenerated; 117.2 before the education booking (stage I step I-4); 115.8 before batch 10 (the B3 guard, option B: INC-1U, DEC-2026-12-08-05); 135.0 before batches 7-9; 143.4 before batch 6; 143.0 before batch 5; 138.4 before batch 4; 138.3 before the restorations' re-estimates; 139.6 before batch 3b; 141.8 before batch 3; 136.1 before M1 A (DEC-2026-12-05-15)
+        self.assertAlmostEqual(o["rates"][0], 120.0, places=1)   # debt-gap-results.md part 5 as regenerated; 119.9 before the fuel-tax steps moved to January 1 (DEC-2026-12-17-03); 120.0 before EDU-10.03's fixed amount (DEC-2026-12-17-01); 117.2 before the education booking (stage I step I-4); 115.8 before batch 10 (the B3 guard, option B: INC-1U, DEC-2026-12-08-05); 135.0 before batches 7-9; 143.4 before batch 6; 143.0 before batch 5; 138.4 before batch 4; 138.3 before the restorations' re-estimates; 139.6 before batch 3b; 141.8 before batch 3; 136.1 before M1 A (DEC-2026-12-05-15)
         for c in DATA["whatifs"]:   # the page and the Python check agree
             self.assertAlmostEqual(o[c["id"]][0], c["check"]["debt_pct_2056"], places=1, msg=c["id"])
         vat = next(c for c in DATA["whatifs"] if c["id"] == "vat")
@@ -1202,7 +1202,7 @@ var B=Core.balanceDebt([],[],null), r=Core.balance([],[],null,'SURTAX','points',
 Core.balanceOptions(edits).forEach(function(o){ if(!o.edited) Core.balance(edits,[],null,o.lever,o.param,B); });
 console.log(JSON.stringify({r:r,B:B,none:Core.makeLever('SURTAX',{points:r.value}).rule.values,edits:JSON.stringify(edits)===snap,T:JSON.stringify(Core.totals(edits,[]))===T0,n:edits.length,opts:Core.balanceOptions([]).filter(function(x){return x.edited;}).length}));""")
         self.assertEqual((o["r"]["already"], o["r"]["value"], o["none"], o["opts"]), (True, 3, {}, 0))   # at the booked plan nothing must give, and the plan's own size is no edit
-        self.assertAlmostEqual(o["B"], 99.1, places=1)   # 96.6 before the education booking (stage I step I-4)
+        self.assertAlmostEqual(o["B"], 99.1, places=1)   # 99.0 before the fuel-tax steps moved to January 1 (DEC-2026-12-17-03); 99.1 before EDU-10.03's fixed amount (DEC-2026-12-17-01); 96.6 before the education booking (stage I step I-4)
         self.assertEqual((o["edits"], o["T"], o["n"]), (True, True, 1))   # solving adds and changes nothing
 
     def test_a_lever_with_no_figure_is_refused_and_edited_levers_are_marked(self):

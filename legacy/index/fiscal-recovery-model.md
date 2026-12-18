@@ -61,18 +61,18 @@ Delaying C19b/C20 to a three-year 2033–35 phase-in forgoes $0.360T; these rece
 
 | Case | GF primary 2030–39 ($T) | Extra net receipts needed at maturity (% GDP) | FY2040 GF gap ($B) | Total debt/GDP 2056 | FY2056 extra primary adjustment for flat debt/GDP |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Education reference | 2.390 | 1.310% | 556.6 | 175.2% | 3.78% GDP |
-| Recovery: delay C19b/C20 | 2.750 | 1.310% | 556.6 | 176.3% | 3.78% GDP |
-| Recovery downside | 3.990 | 1.612% | 711.9 | 184.8% | 4.14% GDP |
-| Recovery plus housing/service space | 3.251 | 1.491% | 659.0 | 180.8% | 4.00% GDP |
-| Recovery plus housing/service space downside | 4.491 | 1.793% | 814.4 | 189.3% | 4.36% GDP |
-| Replace C19b/C20 plus housing/service space downside | 4.964 | 1.961% | 898.4 | 193.4% | 4.55% GDP |
+| Education reference | 2.397 | 1.309% | 557.4 | 175.3% | 3.78% GDP |
+| Recovery: delay C19b/C20 | 2.757 | 1.309% | 557.4 | 176.3% | 3.78% GDP |
+| Recovery downside | 3.997 | 1.611% | 712.7 | 184.8% | 4.14% GDP |
+| Recovery plus housing/service space | 3.258 | 1.490% | 659.9 | 180.8% | 4.00% GDP |
+| Recovery plus housing/service space downside | 4.498 | 1.792% | 815.2 | 189.4% | 4.36% GDP |
+| Replace C19b/C20 plus housing/service space downside | 4.971 | 1.961% | 899.2 | 193.4% | 4.55% GDP |
 
 | Case | Additional net resources phased 2035–44 (% GDP at maturity) | Debt/GDP 2056 after illustrative adjustment |
 | --- | ---: | ---: |
 | Education reference | 3.34% | 112.8% |
 | Recovery: delay C19b/C20 | 3.34% | 113.7% |
-| Recovery downside | 3.66% | 116.2% |
+| Recovery downside | 3.66% | 116.3% |
 | Recovery plus housing/service space | 3.53% | 114.7% |
 | Recovery plus housing/service space downside | 3.85% | 117.3% |
 | Replace C19b/C20 plus housing/service space downside | 4.02% | 118.1% |
@@ -87,16 +87,16 @@ Average annual net benefit by quintile, dollars per household. All existing bene
 
 | FY | Q1 | Q2 | Q3 | Q4 |
 | --- | ---: | ---: | ---: | ---: |
-| 2030 | 7,157 | 4,788 | 2,381 | -213 |
-| 2031 | 7,289 | 5,119 | 2,613 | -194 |
-| 2032 | 7,842 | 5,359 | 2,449 | -790 |
-| 2033 | 8,584 | 5,926 | 2,672 | -986 |
-| 2034 | 9,150 | 6,363 | 2,936 | -668 |
-| 2035 | 8,909 | 6,016 | 2,535 | -1,311 |
-| 2036 | 8,457 | 5,838 | 2,389 | -1,553 |
-| 2037 | 8,812 | 6,189 | 2,563 | -1,624 |
-| 2038 | 9,274 | 6,558 | 2,775 | -1,616 |
-| 2039 | 9,664 | 6,855 | 2,935 | -1,629 |
+| 2030 | 7,159 | 4,790 | 2,384 | -209 |
+| 2031 | 7,291 | 5,123 | 2,617 | -188 |
+| 2032 | 7,845 | 5,364 | 2,455 | -782 |
+| 2033 | 8,588 | 5,933 | 2,681 | -976 |
+| 2034 | 9,155 | 6,371 | 2,947 | -655 |
+| 2035 | 8,915 | 6,026 | 2,548 | -1,296 |
+| 2036 | 8,464 | 5,849 | 2,404 | -1,535 |
+| 2037 | 8,821 | 6,203 | 2,581 | -1,603 |
+| 2038 | 9,284 | 6,574 | 2,796 | -1,591 |
+| 2039 | 9,674 | 6,871 | 2,956 | -1,603 |
 
 ## Trust-fund redesign comparisons
 

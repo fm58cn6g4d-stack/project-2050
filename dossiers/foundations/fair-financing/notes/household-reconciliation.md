@@ -104,8 +104,8 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | LAB-8 | D3 | 0.0 | 34.0 | 0.0 | 4.9 |
 | LAB-9 | D3 | 0.0 | 26.4 | 0.0 | 3.7 |
 | MF1 | D3 | 4.0 | 0.0 | — | 0.0 |
-| MR1 | D3 | 380.4 | 0.0 | — | 0.0 |
-| MR2 | D3 | 28.6 | 0.0 | — | 0.0 |
+| MR1 | D3 | 364.5 | 0.0 | — | 0.0 |
+| MR2 | D3 | 28.3 | 0.0 | — | 0.0 |
 | MR3 | D3 | −23.1 | 0.0 | — | 0.0 |
 | MR4 | D3 | 53.4 | 0.0 | — | 0.0 |
 | MR5 | D3 | 73.3 | 0.0 | — | 0.0 |
@@ -157,8 +157,8 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | LAB-11T | CONVENTION | −27.0 | 0.0 | −3.7 | 0.0 |
 | LAB-18T | CONVENTION | 1.2 | 0.0 | 0.2 | 0.0 |
 | LAB-2P | CONVENTION | 0.4 | 0.0 | 0.1 | 0.0 |
-| MR6 | CONVENTION | −125.1 | 0.0 | −24.7 | 0.0 |
-| Matched dedicated uses (gross presentation proxy) | CONVENTION | 1,925.2 | 1,925.2 | 258.2 | 258.2 |
+| MR6 | CONVENTION | −121.1 | 0.0 | −24.7 | 0.0 |
+| Matched dedicated uses (gross presentation proxy) | CONVENTION | 1,909.0 | 1,909.0 | 256.2 | 256.2 |
 | SMI administration premiums | CONVENTION | 1.8 | 0.0 | 0.2 | 0.0 |
 | Settlement S21: The VAT's price step: the 25% income and payroll offset S15 is net of goes away when prices rise | CONVENTION | 352.4 | 0.0 | 86.7 | 0.0 |
 | APP-29 | PUBLIC | 0.0 | 13.0 | 0.0 | 0.0 |
@@ -187,7 +187,7 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | DEM-17.02 | PUBLIC | 0.0 | 8.0 | 0.0 | 0.9 |
 | DEM-3 | PUBLIC | 0.0 | 10.0 | 0.0 | 1.7 |
 | DEV-P permanent development programs | PUBLIC | 0.0 | 92.0 | 0.0 | 11.4 |
-| EDU-10.03 | PUBLIC | 0.0 | 6.8 | 0.0 | 0.9 |
+| EDU-10.03 | PUBLIC | 0.0 | 3.1 | 0.0 | 0.4 |
 | EDU-6 | PUBLIC | 0.0 | 1.0 | 0.0 | 0.0 |
 | EDU-8 | PUBLIC | 0.0 | 20.2 | 0.0 | 2.5 |
 | HLT-11 | PUBLIC | 0.0 | 36.0 | 0.0 | 6.9 |
@@ -199,9 +199,9 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | LAB-5 | PUBLIC | 0.0 | 2.0 | 0.0 | 0.0 |
 | LAB-7P | PUBLIC | 0.0 | 1.6 | 0.0 | 0.0 |
 | LAB-8L | PUBLIC | 0.0 | 1.4 | 0.0 | 0.0 |
-| MOV-29 | PUBLIC | 0.0 | 258.0 | 0.0 | 0.0 |
-| MOV-30 | PUBLIC | 0.0 | 91.0 | 0.0 | 0.0 |
-| MOV-31 | PUBLIC | 0.0 | 225.0 | 0.0 | 26.3 |
+| MOV-29 | PUBLIC | 0.0 | 265.0 | 0.0 | 0.0 |
+| MOV-30 | PUBLIC | 0.0 | 93.0 | 0.0 | 0.0 |
+| MOV-31 | PUBLIC | 0.0 | 231.0 | 0.0 | 27.5 |
 | SSA OASDI capacity reclassification | PUBLIC | 0.0 | −15.0 | 0.0 | −1.7 |
 | Settlement S07: Defense flat in real terms from FY2037 (NSC-1A, extended after FY2039) | PUBLIC | 0.0 | −40.4 | 0.0 | −41.9 |
 | Settlement S08: Defense restructured, 5% below the flat-real path by FY2033 | PUBLIC | 0.0 | −434.3 | 0.0 | −59.5 |
@@ -244,7 +244,7 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | AI and work transition support (AI-4) | benefit | 200.0 | 200.0 | 1.00 | E12 |
 | Low-income energy: retrofits and bill protection (CLI-5W, CLI-5L) | benefit | 91.2 | 91.2 | 1.00 | CLIW, CLIL |
 | Carbon, border, methane and process fees (matched) | cost | 1,303.6 | 1,303.6 | 1.00 | C1, C2, C3, C1P, CB1 |
-| Moving America: fuel steps and per-mile charge (matched) | cost | 409.0 | 409.0 | 1.00 | MR |
+| Moving America: fuel steps and per-mile charge (matched) | cost | 392.8 | 392.8 | 1.00 | MR |
 | Moving America: truck, rail and aviation charges (matched) | cost | 126.7 | 126.7 | 1.00 | MRc |
 | Safe Everywhere revenue title (matched) | cost | 90.0 | 91.0 | 1.01 | PS1 |
 | G24 B's sources in the window (S12, S13, S15 gross, S16) | mixed | (audit starts FY2035-40) | 2,052.0 | — | OUTg, DEDg, VATg, VATRg |
@@ -299,10 +299,10 @@ Bounded, not keyed:
 
 | | Q1 | Q2 | Q3 | Q4 | Q5 | Top 1% |
 | --- | --- | --- | --- | --- | --- | --- |
-| Q-G without them | +$14,044 | +$12,381 | +$10,642 | +$5,090 | −$69,711 | −$977,194 |
+| Q-G without them | +$14,049 | +$12,390 | +$10,653 | +$5,104 | −$69,696 | −$977,178 |
 | The E rows | +$374 | +$119 | −$193 | −$563 | −$1,219 | +$1,981 |
 | The minimum wage (MW less MWc) | +$419 | +$168 | −$29 | −$217 | −$811 | −$5,895 |
-| **Q-G as booked now** | **+$14,836** | **+$12,668** | **+$10,419** | **+$4,310** | **−$71,741** | **−$981,108** |
+| **Q-G as booked now** | **+$14,841** | **+$12,677** | **+$10,430** | **+$4,324** | **−$71,726** | **−$981,092** |
 
 | E row, $ a household a year (FY2030-39) | Q1 | Q2 | Q3 | Q4 | Q5 | Top 1% |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -367,17 +367,17 @@ Who gains and who pays for LAB-4.01's steps ($9.50 in January 2030 to $17.00 in 
 
 | Row | Q1 | Q2 | Q3 | Q4 | Q5 |
 | --- | --- | --- | --- | --- | --- |
-| MR: fuel steps and per-mile charge (typed gasoline key) | −$139 | −$222 | −$292 | −$348 | −$389 |
+| MR: fuel steps and per-mile charge (typed gasoline key) | −$134 | −$214 | −$280 | −$334 | −$374 |
 | MRc: truck, rail and aviation charges (consumption key) | −$39 | −$60 | −$82 | −$103 | −$146 |
 | MR3 (added) | +$7 | +$11 | +$15 | +$19 | +$27 |
 
 ## 4. What it means
 
-- **Every fifth below the top comes out ahead over FY2030-39** with every booked line counted: Q1 +$14,836, Q2 +$12,668, Q3 +$10,419, Q4 +$4,310 a household a year (without the E rows and the minimum wage: +$14,044, +$12,381, +$10,642, +$5,090).
+- **Every fifth below the top comes out ahead over FY2030-39** with every booked line counted: Q1 +$14,841, Q2 +$12,677, Q3 +$10,430, Q4 +$4,324 a household a year (without the E rows and the minimum wage: +$14,049, +$12,390, +$10,653, +$5,104).
 - **The SS-7.01 fallback is the E row reaching the middle most broadly**, a payroll rate booked from 2037: $112B over FY2030-39 and $79B in FY2040 (−$720 a Q4 household), rising to a full point of payroll, about $247B, in FY2046. D3 and the take-home test now count it.
 - **The states' long-term care payment (S05) is the largest E row.** Care does not change: S05 changes who pays. But D3's H9 is HLT-9's federal net cost, which nets the states' payment at 50%, so it implies relief to state budgets on the other half; S05 returns that to the Treasury. Keyed on state income taxes paid (the reading D3 now takes: the states raise the payment from their own taxpayers): −$5 a Q1 household and −$243 a Q4 household a year over FY2030-39 (−$16 and −$713 in FY2040). Read as a change of payer only, with no household effect at all, the row would be zero and the fifths that much higher.
 - **Housing stage 2, the latest housing change, nets to +$236 a Q1 household a year over FY2030-39** (+$646 in FY2040) after the S11 cap; D3 now carries it (HOU2, HOU2c).
-- **Transportation taxes were already carried** in D3 (MR and MRc, about −$451 a Q4 household a year), on the typed gasoline and consumption keys; only the zero-emission truck excise with the EV fee's end (MR3, net a small cut) was missing. The transportation dossier's "fairness test once the household model carries fuel taxes" therefore passes at the level of fifths. The CPS has no fuel spending, so the spread within a fifth (rural drivers, long commutes, people without cars) is R06's work.
+- **Transportation taxes were already carried** in D3 (MR and MRc, about −$437 a Q4 household a year), on the typed gasoline and consumption keys; only the zero-emission truck excise with the EV fee's end (MR3, net a small cut) was missing. The transportation dossier's "fairness test once the household model carries fuel taxes" therefore passes at the level of fifths. The CPS has no fuel spending, so the spread within a fifth (rural drivers, long commutes, people without cars) is R06's work.
 - **The keys stay as typed where the CPS cannot measure them** (gasoline, energy, consumption, leave benefits, child care, education): `models/tools/household/keys.csv` says which.
 
 ## 5. Assumptions (labelled)

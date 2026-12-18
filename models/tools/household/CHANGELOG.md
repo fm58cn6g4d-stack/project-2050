@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-household`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.21.0 (2026-12-17)
+
+The December 17 bookings (#723; `DEC-2026-12-17-01`, `-03`): the snapshot ledger follows the booked plan, with EDU-10.03 as a fixed $300M a year from FY2031 and the fuel-tax steps on January 1 (MR1 and MR2 smaller). No code or interface change.
+- **Results:** D3 (Q-G, FY2030-39 average, model keys) Q1 +$14,841 (was +$14,836), Q2 +$12,677 (+$12,668), Q3 +$10,430 (+$10,419), Q4 +$4,324 (+$4,310). F2's thinnest is Q4 in FY2030 at +$240 (+$237); B3 7.0% (unchanged), by year about a tenth lower from FY2036. A results change, so a minor version.
+
 ## 0.20.0 (2026-12-15)
 
 The education booking (stage I step I-4; `dossiers/agenda/education/6-cost.md` part 8): the snapshot ledger follows the booked plan (EDU-8 at $1.7B a year; the new rows EDU-5.02, 5.04, 5.06, EDU-6, EDU-10.03 and the revenue row EDU-5.05; LAB-9's award at the $9,500 Pell maximum), and D3's EDUB row (the education fund's benefits beyond the chosen rows, scenario Q-H7) carries the fund's larger outlays (IDEA's share on a GDP-grown base, Title I held harmless, the staff line): $0.1963T, was $0.0494T. No code changed besides the version.
