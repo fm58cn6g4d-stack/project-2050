@@ -1,6 +1,6 @@
 # HS3-G6: heirs below the top fifth, a memo for Espen
 
-Role: the decision memo on booking 3 of the December 17 bookings (the HS3-G6 joint re-estimate, `DEC-2026-12-17-04`), which the lead took back to Espen. Status: **for Espen; not decided.** Nothing here is booked. The figures:
+Role: the decision memo on booking 3 of the December 17 bookings (the HS3-G6 joint re-estimate, `DEC-2026-12-17-04`), which the lead took back to Espen. Status: **decided.** Espen chose option B, a per-person floor (`DEC-2026-12-18-01`), booked together with savings that keep FY2056 debt under 100% (`DEC-2026-12-18-02`). The floor is sized and measured below ("The floor"). The savings go to Espen as options ("Savings to keep FY2056 under 100%"). Parts up to "The question for Espen" are the memo as it went to Espen on December 17. Their figures:
 - the re-estimate itself is a full-model run on branch `claude/dec17-hs3g6`;
 - the household columns are full runs of the household model (`models/bookings/household_distribution.py`, `take_home_views.py`) on that branch's inputs;
 - each option's cost beside the re-estimate is `python3 models/tools/goal_cost.py --estimate` (a rule of thumb, not a model run).
@@ -85,6 +85,64 @@ Keeping the tax on gains at death broad means some heirs outside the top fifth p
 - **C:** defer the tax when a spouse inherits. This does not fix B3 and costs about +1.1 points.
 
 Whichever is chosen, the FY2040 and FY2050 checkpoints move to its path.
+
+## The floor (December 18, `DEC-2026-12-18-01`)
+
+**The floor is $150,000 of gains a person at death.** It is the smallest round figure in the decided range that holds B3 at or under 10.5% in every year FY2030-39 on the full household run. G6 and G6D are booked above it in `models/bookings/hs3_g6_booking.py`.
+
+**How it was sized.**
+- **The limit.** The household run (`hs3-g6-heirs-runs.py`) moves part of the tax onto the capital-income key, where heirs below the top fifth pay 15% of it. B3's worst year is 10.49% with a quarter of the tax there (FY2039), 10.50% with 0.30 and 10.52% with 0.35. So the floor must leave about 0.30 of the tax on that key, or less.
+- **What a floor leaves.** No source measures gains at death below $1M a person, and the note's power-law curve fails below about $170,000. So the note's script now reads the base in two groups (`hs3-g6-joint.md`, part 8, "December 18"):
+  - the estates whose tax reaches heirs below the top fifth, 15% of the base, with gains averaging about $100,000 (judgment, range $75,000-150,000);
+  - every other estate, from a curve fitted through Gale, Hall and Sabelhaus's $1M and $2.22M points.
+- **At $150,000:** about 22% of the heirs' part is left, and 81% of the whole base. That puts 0.27 of the tax on the capital key, inside the limit. $175,000 would leave 0.22, and $200,000 0.17.
+- **How sure.** At the range's low end ($75,000) the floor leaves 0.17. At its high end ($150,000) it leaves 0.44, and B3 would run about 10.55% in FY2039. At that end no figure in the decided range holds: $200,000 leaves 0.33 (about 10.51%), and about $250,000 would be needed. A measured distribution of small estates' gains would settle it. Until then this share stays in RSK-14 with the yield.
+
+**What it costs: more than the December 17 quick estimate.** That estimate, about $9.7B in FY2040 and +0.53 point, priced only the heirs' share given up. A per-person floor also exempts the first $150,000 of every larger estate, about $7.7B more. On the two-group reading the floor costs **$17.2B in FY2040** (G6 −$14.6B and G6D −$2.7B, net of GX; range $14.9-20.8B). The full model's run puts that at **+0.91 point** of FY2056 debt.
+
+| Measured on the full model (branch `claude/dec17-hs3g6-rebased`) | The re-estimate alone | With the $150,000 floor |
+| --- | ---: | ---: |
+| FY2040 debt | 111.60% | **111.94%** |
+| FY2050 debt | 104.15% | **104.84%** |
+| FY2056 debt | 99.84% | **100.75%**: past the goal by 0.75 point |
+| A2 | 81.7% | 81.7% |
+| B3, FY2030-39 average | 7.0% | 7.1% |
+| B3 by year (the guard: 10.5%) | 10.4% at most | FY2034 10.38, FY2037 10.25, FY2038 10.41, **FY2039 10.49**; the other years 9.25 or under |
+| F2, thinnest | +$241 (Q4, FY2030) | +$192 (Q4, FY2030) |
+
+**The checkpoints** reset to this path once the savings are booked with it (`DEC-2026-12-18-01`, `-02`).
+
+## Savings to keep FY2056 under 100%
+
+**What is needed.** The floor leaves FY2056 debt at 100.75%. Under 100% with about half a point of room takes about **1.25 points**. That is more than the 0.5 point `DEC-2026-12-18-02` expected, because the floor costs more than the quick estimate.
+
+**Where they come from.** The candidates are the seven reserve trims (`DEC-2026-12-06-05`), sized in memo R07-R17-P4 (part 2, rows 14, 15, 20-23 and 31; [`../memos/R07-R17-P4-trims.md`](../memos/R07-R17-P4-trims.md)). They are the backstop the settlement's part 5 names for RSK-14 (`DEC-2026-12-08-03`). The strategy register (`strategy-review.md`) has no other priced saving. Each figure below is P4's FY2040 dollars, priced again on today's path with `goal_cost.py --estimate`. The health-fund rows are netted from FY2040: the general fund keeps 71.7% of a trim.
+- **Left out:** paid leave 10% lower (row 20). In the household run it takes B3 to 10.85% in FY2034, past the guard.
+- **Housing stage 3 two years later** (row 23) is one-time and small (about −0.1). It is used only to round off option 2.
+
+**The catch.** Whatever is booked here comes out of RSK-14's own backstop. The re-estimate's low end is about +1.1 points. After any option below, debt would land about 100.4-100.6% if the low end came true, and only one or two small trims (rows 23 and 31) would be left to cover it.
+
+| | 1. Housing and long-term care (recommended) | 2. Housing and SNAP | 3. Long-term care, down-payment awards and SNAP |
+| --- | --- | --- | --- |
+| What changes | Housing stage 2's cap at half its net size (row 21, from FY2035); 750,000 down-payment awards, not 1,000,000 (row 22, FY2031); the state option below the line dropped (row 15, FY2035); nursing-home residents pay up to 30% of the care part, not 20% (row 14, FY2035) | Rows 21 and 22; housing stage 3 two years later (row 23); SNAP's earned-income deduction at 32.5%, not 45% (row 31, FY2030) | Rows 15, 14, 22 and 31. Housing stage 2 stays whole |
+| FY2040 dollars | about −$30B (−$35B before the health rows are netted: 10.8 + 5.6 + 14 + 5) | about −$40B in FY2039-40, then about −$25B | about −$27B (−$33B before netting: 14 + 5 + 5.6 + 8.1) |
+| **`goal_cost.py --estimate`** | `yearly:2035:-0.01993 yearly:2031:-0.01033 yearly:2035:-0.02583 yearly:2040:0.00731 yearly:2035:-0.00922 yearly:2040:0.00261` | `yearly:2035:-0.01993 yearly:2031:-0.01033 once:2039:-15 once:2040:-15 yearly:2030:-0.01494` | `yearly:2035:-0.02583 yearly:2040:0.00731 yearly:2035:-0.00922 yearly:2040:0.00261 yearly:2031:-0.01033 yearly:2030:-0.01494` |
+| FY2056 debt | about −1.4: **about 99.3%** | about −1.3: **about 99.5%** | about −1.4: **about 99.4%** |
+| FY2040 debt | about −0.4 | about −0.5 | about −0.5 |
+| Room under the goal | about 0.7 point | about 0.5 point | about 0.6 point |
+| Against RSK-14's low end (+1.1) | misses by about 0.4; rows 23 and 31 (about −0.5) left in reserve | misses by about 0.6; rows 14 and 15 (about −0.7) left in reserve | misses by about 0.5; rows 21 and 23 (about −0.6) left in reserve |
+| Who it touches | About 400,000 fewer extremely low-income families housed; about 225,000 fewer renter households get an award; people below the line in states that would have used the option; nursing-home residents | The same two housing groups; disabled renters wait two more years; working SNAP households | People below the line; nursing-home residents; 225,000 renter households; working SNAP households |
+| Burden (guide, don't police) | No new forms, tests or checks. Fewer places and awards mean longer waits. Nursing homes collect a larger share | As 1, plus a smaller SNAP deduction for workers, with no new reporting | As 1 and 2: no new paperwork; nursing homes collect more |
+| A2, B3, F2 (household run) | No change: none of the four rows moves the household model as booked (A2 81.7%, B3 10.49% at worst, F2 +$192) | A2 81.7%; B3 10.49% at worst (FY2034 10.40); **F2 +$174** | As 2: A2 81.7%; B3 10.49%; **F2 +$174** |
+
+**Recommendation: option 1.** It reaches the most room, about 0.7 point. It leaves every household test where the floor puts it, and it keeps SNAP's deduction (row 31, the reserve's earliest saving) for RSK-14. Its weight falls on people the plan set out to help: housing stage 2 and the state option. Option 3 spares housing stage 2 but takes from working SNAP households and thins F2.
+
+**The question for Espen, in plain words.** The $150,000 floor costs more than first estimated, because every larger estate also keeps its first $150,000 tax-free. It takes debt in 2056 to about 100.75%, just over the goal, so about 1.25 points of savings are needed. The only savings on file are the seven trims kept in reserve, the same ones meant to cover the risk that the tax raises less than expected. Which savings should go in?
+- **1 (recommended):** halve housing stage 2's cap, give 750,000 down-payment awards instead of 1,000,000, drop the state option for people below the line, and let nursing-home residents pay up to 30% of the care part. Debt about 99.3%.
+- **2:** the two housing trims, housing stage 3 two years later, and a smaller SNAP deduction for working households. Debt about 99.5%.
+- **3:** the two long-term care trims, fewer down-payment awards and the smaller SNAP deduction, leaving housing stage 2 whole. Debt about 99.4%.
+
+Whichever is chosen, the FY2040 and FY2050 checkpoints move to the booked path. The plan would then have little left in reserve if the tax on gains raises as little as its low end.
 
 ## How the figures were made
 
