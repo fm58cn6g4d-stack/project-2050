@@ -2,47 +2,39 @@
 
 Role: the live status of the plan (`charter/PLAN.md`, section 6): who is working, what is in motion, where each dossier stands, what comes next, known gaps and open questions for Espen. Only the lead edits it, folding in the "For the board" notes from workers' PRs (`DEC-2026-11-12-03`). Status: current. It holds no history: finished work is in Git and the PRs, decisions are in `charter/decisions.md`, and rules are in `charter/STANDARDS.md`.
 
-Updated December 17, 2026, about 17:15 UTC, by the Claude lead `session_01UQzgBvBGvsiTJwUkew1cDj`, at its handoff. The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
+Updated December 18, 2026, about 17:00 UTC, by the Claude lead `session_01UQzgBta1MuLAsZHnFegYKR`. The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
 
 ## Standing sessions
 
 | Role | Session | Title | Since |
 | --- | --- | --- | --- |
-| Lead | `session_01UQzgBvBGvsiTJwUkew1cDj`, handing over in this PR (see "Lead handoff" below); its safety nets were one-shots, all fired (the last `trig_0142Bs1AGXuAHZSzTSUCFohr`, 17:09 UTC); the new lead arms its own | Project 2050: lead | December 17, about 08:05 UTC (handover from `session_01UQzgBxM8KSDcqki3AqdpJS`, #718) |
-| Reviewer | `session_01UQzgBw8HPNLd6U5kHeahxU` | Project 2050: reviewer | December 17, about 08:33 UTC; task `trig_011S6L5FfXg9gLpHcM5AJ47u` (minute 32, every three hours) |
+| Lead | `session_01UQzgBta1MuLAsZHnFegYKR`; safety net a one-shot `send_later` every three hours | Project 2050: lead | December 17, about 17:11 UTC (handover from `session_01UQzgBvBGvsiTJwUkew1cDj`, #724) |
+| Reviewer | `session_01UQzgBti9WCsQEkPhaz6rAw` | Project 2050: reviewer | December 18, about 16:53 UTC; task `trig_01SE3dGbRNnVoZFuBBd1d6ua` (minute 32, every three hours) |
 | Strategy | none live (`session_01UQzgBuA3EdnR7Dx4kUq1un` is archived) | | |
 
-### Lead handoff: December 17, about 17:15 UTC
+### Lead picture: December 18, about 17:00 UTC
 
-The outgoing lead `session_01UQzgBvBGvsiTJwUkew1cDj` reached about 460,000 tokens, close to its 525,000 handover point, and hands over now. Its lineage depth is 3, so it starts the successor itself. The lead picture below is current. In short:
-- **Waiting on Espen:** nothing now. Next: the label on the booking worker's PR #723 (tier 3) once it is approved and current.
-- **Active sessions:**
-  - the reviewer `session_01UQzgBw8HPNLd6U5kHeahxU` (task `trig_011S6L5FfXg9gLpHcM5AJ47u`; about 240,000 tokens at 17:09 UTC);
-  - the booking worker `session_01UQzgBx5dusewUS5PLduFer`: draft PR #723 on `claude/dec17-bookings`, the second of its three bookings in progress at 17:09 UTC; report-back the lead (send it a `handoff` message).
-- **Open PRs:** #723 (the booking worker's) and this PR.
-- **Scheduled:** the reviewer's `trig_011S6L5FfXg9gLpHcM5AJ47u`. The outgoing lead's safety nets have all fired; it keeps one one-shot check on the handover only.
-- **Owed:** the list in the lead picture below, in order. Items 2-6 start once #723 merges, within the three-session cap (count the reviewer while it runs).
-- **The climate discussion** (owed item 7): branch `claude/climate-bills-analysis` is at `508b4d7` (16:09 UTC) with four notes in `dossiers/foundations/notes/`: `climate-bills-analysis.md` (43 elements in six bills), `climate-bill-credit-r1-and-timing.md` (moving the bill credit to R1, other timing questions) and `climate-inconsistencies-2026-12-17.md` (about 12 decisions since November 14 not carried into the clean power spec, README, public case or transportation spec; 12 file conflicts, including LIHEAP against the bill credit; 5 decision-record conflicts) and `climate-recommendations-2026-12-17.md` (recommendations on timing, open design questions and the records, for Espen's discussion; nothing decided). Nothing is fixed and no PR is open, per Espen. The drift may justify raising it sooner than the next stage boundary; ask Espen.
-- **Not in the repository:** nothing.
-
-### Lead picture: December 17, about 15:30 UTC
-
-**Where we are:** stage I (wave two). #718 merged at 15:14 UTC (`DEC-2026-12-17-01` to `-04`). Espen answered #716's three outcome questions at about 15:16 UTC, "Three outcomes questions as suggested" (`DEC-2026-12-17-05` to `-07`, #721, merged 15:31 UTC): price the child-poverty levers on file (a check; nothing booked); note the FY2034 renter line; note renters assisted and look again at the lease-up levers at the home dossier's next update.
+**Where we are:** stage I (wave two), finishing the December 17 bookings. #723 merged December 18 at 01:48 UTC: EDU-10.03 as a fixed $300M a year and the fuel-tax steps on January 1 (FY2056 debt 99.09%, FY2040 111.28%; small-bookings sum +0.017).
+- **HS3-G6 (booking 3) is back with Espen.** The household run found heirs below the top fifth paying about 15% of the broad tax on gains at death (`DEC-2026-12-17-04`), taking B3 past the guard (10.51-10.76% in FY2034 and FY2037-39). Espen chose option B, a per-person floor, booked with savings (recorded in #725, not yet labeled). The full model then priced the $150,000 floor at about twice the quick estimate (+0.91 point, FY2056 100.75%; it exempts the first $150,000 of every large estate too), needing about 1.25 points of reserve trims. The lead put the choice back. Espen asked what makes sense in practice, then asked for **option D**: a floor that phases out for large estates, Canada-style deferral for a surviving spouse, and the family home (perhaps under a cap), "Above all, make it make sense and work simply" (December 18, about 14:30 UTC). The worker is pricing D against A (INC-1U about 12% wider, plus trim row 21: FY2056 about 99.5%, F2 +$31) and B (with trims 14, 15, 21 and 22: about 99.3%). #725 is rewritten to Espen's choice before the label is asked for.
+- **Session cap:** four until Monday, December 21, then three (Espen, December 18, recorded in #725).
+- **Climate discussion:** Espen, December 18: "Wait for stopping point". It stays item 7 below.
 - **Active sessions** (report-back the lead):
-  - the reviewer `session_01UQzgBw8HPNLd6U5kHeahxU`;
-  - the booking worker `session_01UQzgBx5dusewUS5PLduFer` (Owed item 1, draft #723 on `claude/dec17-bookings`, started 15:15 UTC).
-  - Done, for Espen to archive: `session_01UQzgBxLDG6UujEUDoVfWMd` (I-5), `session_01UQzgBw1uuDUM4M2zSha7Uq` (I-6), `session_01UQzgBw2Pfetyv2egJYThoY` (C43/HS3), `session_01UQzgBwKGBKBwsWnQw7FpNJ` (HS3-G6), the outcomes worker `session_01UQzgBuPy9Fv3sdPfCmg8ob` (#716, #720 merged at 15:25 UTC), the former lead `session_01UQzgBxM8KSDcqki3AqdpJS` and the former reviewer `session_01UQzgBvFEZSK2J6zhQ536Sf`.
+  - the reviewer `session_01UQzgBti9WCsQEkPhaz6rAw` (started December 18, about 16:53 UTC);
+  - the HS3-G6 worker `session_01UQzgBx8S5vzJpTouZgWsxL`: branch `claude/dec17-hs3g6-rebased`, no PR yet; memo `dossiers/foundations/fair-financing/notes/hs3-g6-heirs-memo.md`;
+  - the stance-sheet worker `session_01UQzgBtYgysJcRNvX2zMGbP` (Owed item 3), branch `claude/stance-sheet`.
+  - Done, for Espen to archive: the booking worker `session_01UQzgBx5dusewUS5PLduFer` (#723; handed off at about 761,000 tokens), the former reviewer `session_01UQzgBw8HPNLd6U5kHeahxU`, the former lead `session_01UQzgBvBGvsiTJwUkew1cDj`, and those listed December 17.
+- **Open PRs:** #725 (the lead's decisions, tier 3, on hold for option D) and this PR.
 - **Owed, in order:**
-  1. The booking worker (running): EDU-10.03 as a fixed $300M a year (`-17-01`, about -0.02); the January 1 fuel-tax dates and MR1's note (`-17-03`, about +0.04); the HS3-G6 re-estimate per `-17-04`, after a household run for heirs below the top fifth (about +0.7; FY2056 about 99.8%), with the low end (about +1.0 more) as a named yield risk backstopped by the first reserve trims, and #717's HS3 yield-risk entry (settlement part 5 and the risk register).
+  1. HS3-G6: Espen chooses A, B or D; #725 is rewritten to match; one booking PR from the HS3-G6 worker (re-estimate, design, savings if any, the checkpoint reset).
   2. #717's scenario-app step: fix the C43 and HS3 cards' "under-booked" text and `top_income.py`'s check, after the HS3-G6 booking merges.
-  3. The stage I sheet of the eight program stances (`stances.py --options` prices keep and restore-to-FY2024; #716's next step), with #716's note that it should say which measure each stance uses (CDC and EOIR on budget authority against outlays).
+  3. The stage I stance sheet (running).
   4. Pricing the child-poverty levers on file (`DEC-2026-12-17-05`): row 12's lower federal share, full records-based delivery, housing's vouchers in the household model. A check, nothing booked.
-  5. Small items: restore "with the supporting levers" to `DEC-2026-12-04-23`'s status note (the word limit allows it); transportation memo 7's wording note (line 155).
+  5. Small items: restore "with the supporting levers" to `DEC-2026-12-04-23`'s status note, but `charter/rules-in-force.md` is at 1,198 of 1,200 words after #725, so it needs a trim elsewhere or stays out; transportation memo 7's wording note (line 155).
   6. The L4 priority pieces for education and transportation: a short list for Espen.
-  7. **At the next natural stopping point in the stages** (Espen, December 17, about 15:17 UTC; no rush): a climate policy review and a rearrangement of the schedule, starting from an analysis Espen had a separate session run, which Espen wants to discuss. Espen confirmed it is "Project 2050 climate policy analysis", `session_01UQzgBt2tbuQNVWrXeVfNgW`, December 14: 43 climate elements mapped to six bills, plus four repository inconsistencies, left unfixed until the discussion. Saved on branch `claude/climate-bills-analysis` (now `508b4d7`, four notes; see the handoff above).
-  8. After each booking, republish Espen's scenario app (https://claude.ai/artifact/WeraJcj2PJZSpvWSz3qgva; read the live version first; it was version 26 at 05:33 UTC December 17).
+  7. **At the next natural stopping point in the stages** (Espen, December 17 and 18): the climate policy review and a rearrangement of the schedule, starting from the notes on branch `claude/climate-bills-analysis` (`508b4d7`; four notes; the first two need Role/Status lines when they go into a PR).
+  8. After each booking, republish Espen's scenario app (https://claude.ai/artifact/WeraJcj2PJZSpvWSz3qgva; read the live version first). Owed now for #723.
 - **Espen** is on Pacific time until about January 9: the bedtime rule applies from 12:30 am PT.
-- **Not in the repository:** nothing. The climate notes (owed item 7) are on branch `claude/climate-bills-analysis` (`508b4d7`); the first three need Role/Status lines when they go into a PR.
+- **Not in the repository:** nothing.
 
 ### Lead picture: December 17, about 06:35 UTC
 
@@ -142,6 +134,7 @@ The page artifacts are owned by Espen's account; a new lead can republish them.
 - `charter/rules-in-force.md` has a 1,200-word limit; keep decision-status notes short.
 
 **Former standing sessions** (the most recent; earlier ones are in this file's Git history):
+- Reviewer `session_01UQzgBw8HPNLd6U5kHeahxU`: PRs #721 to #725, December 17-18 (handed over December 18 at about 16:53 UTC, at about 503,000 tokens; its task `trig_011S6L5FfXg9gLpHcM5AJ47u` is disabled; no outstanding change requests).
 - Lead `session_01UQzgBvBGvsiTJwUkew1cDj`: December 17. It covered the #718 handover; Espen's labels on #718, #720 and #721; Espen's outcome answers (#721, `DEC-2026-12-17-05` to `-07`); one reviewer handover; the booking worker's start (#723); the climate analysis saved for discussion; board PRs #722 and this handoff. It handed over at about 460,000 tokens.
 - Reviewer `session_01UQzgBvFEZSK2J6zhQ536Sf`: PRs #713 to #720, December 16-17 (handed over December 17 at about 08:33 UTC, at about 689,000 tokens; its task `trig_01QPS1FJ9zVjRnkgoH34n3xg` is disabled; no outstanding change requests).
 - Lead `session_01UQzgBxM8KSDcqki3AqdpJS`: December 16-17. It covered the #711 handover; Espen's answers (#712, #718); the education booking, close-out and memos (#710, #715); the fuel-tax revisit (#714); the C43/HS3 check and the HS3-G6 re-estimate (#717, #719); the outcomes follow-ups (#716); one reviewer handover; and its handoff (#718). It handed over at about 612,000 tokens.
