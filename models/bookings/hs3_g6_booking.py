@@ -5,11 +5,12 @@ Role: the one place the re-estimate's rows are computed and written (fair financ
 `dossiers/foundations/fair-financing/notes/hs3-g6-joint.md`, parts 4-7; part 7 item 1 is this booking). Status: current.
 It books the note's central figures, from `hs3-g6-joint.py` itself, so the booking and the note cannot drift apart:
 
-- **G6, restated to its design.** Gains taxed on the decedent's last return with no exemption beyond today's exclusions
-  (the $250,000/$500,000 home exclusion and gifts to charity); family farms and closely held businesses deferred while the
-  family keeps them, not forgiven (DEC-2026-12-17-04). Its dollars move to the note's own figure, JCT's option 51
-  (alternative 2) carried to FY2040 less the plan's larger estate-tax deduction: $92.1B before GX, against $91.6B booked.
-  GX keeps its 15% of it.
+- **G6, restated to its design.** Gains taxed on the decedent's last return above a per-person floor of $150,000
+  (DEC-2026-12-18-01, sized as the smallest round figure that holds B3 at or under 10.5% in every year FY2030-39), beyond
+  today's exclusions (the $250,000/$500,000 home exclusion and gifts to charity); family farms and closely held
+  businesses deferred while the family keeps them, not forgiven (DEC-2026-12-17-04). Its dollars move to the note's own
+  figure, JCT's option 51 (alternative 2) carried to FY2040, times the share of the base above the floor (the note's
+  two-group curve), less the plan's larger estate-tax deduction. GX keeps its 15% of it.
 - **G6D, the plan's rates on gains taxed at death, under its own label.** HS3's ordinary rate above $1M (the line falling at
   $1M of gains), C18's 2 points and H1b's 1.2 points on the deemed gains of the last return, which no row booked (G6 was
   scored at 23.8% and HS3 is net of G6): $28.8B in FY2040 (19.9-41.3), net of its own 15% overlap haircut, as GX takes
@@ -23,10 +24,11 @@ It books the note's central figures, from `hs3-g6-joint.py` itself, so the booki
   plan's unpriced year) would gain; it is not booked.
 
 Not settled here (DEC-2026-12-17-04): the spousal rule. Deferring the tax to the second death would lower the early years
-and is not priced. The household side (D3): G6D is on G6's key, `death_gains` (all in the top fifth), and HS3L on HS3's
-own, `inv400k`, so no household test moves. With no exemption some heirs below the top fifth pay; the run for them
-(hs3-g6-joint.md part 8) puts B3 above 10.5% in four years at its central share, past the B3 guard's sizing
-(DEC-2026-12-08-05), so that share is a named risk (RSK-14) for Espen, not booked here.
+and is not priced. The household side (D3): HS3L is on HS3's own key, `inv400k`. G6 and G6D carry the heirs' share the
+floor leaves: with no floor, heirs below the top fifth pay about 15% of the tax (the capital key, a proxy;
+hs3-g6-joint.md part 8); above the floor, the share of the tax on the capital key is heirs_kept / kept (the note's
+script), and the rest stays on `death_gains`. The household run (hs3-g6-heirs-memo.md, "The floor") finds B3 at or
+under 10.5% in every year while that share is 0.30 or less.
 
     python3 models/bookings/hs3_g6_booking.py           # the rows and their FY2040 figures
     python3 models/bookings/hs3_g6_booking.py --write   # patch the inputs
@@ -62,7 +64,8 @@ r = WB.r
 # (Penn Wharton 2021, -$4B against $16B); FY2031 half the steady yield (judgment); full from FY2032.
 FIRST_YEAR_OF_TENTH, SECOND_YEAR = -4 / 16, 0.5
 LABELS = {
-    "G6": "Tax capital gains at death on the last return, no exemption beyond today's exclusions (DEC-2026-12-17-04)",
+    "G6": ("Tax capital gains at death on the last return above a $150,000 per-person floor, beyond today's exclusions "
+           "(DEC-2026-12-17-04; DEC-2026-12-18-01)"),
     "G6D": ("The plan's rates on gains taxed at death: HS3's ordinary rate above $1M, C18's 2 points and H1b's 1.2 points "
             "on the last return's deemed gains, net of a 15% overlap haircut (G6D; DEC-2026-12-17-04)"),
     "HS3L": ("HS3 re-estimated on gains realized in life, with G6 in place and the stack counted: about $3B in FY2040, "
@@ -73,6 +76,18 @@ LABELS = {
 G6_BEFORE = {"lo": 0.7, "mid": 0.7, "hi": 0.7}
 GX_BEFORE = {"lo": -0.555, "mid": -0.495, "hi": -0.4425}
 SOURCE = "dossiers/foundations/fair-financing/notes/hs3-g6-joint.md parts 4-7; models/bookings/hs3_g6_booking.py"
+# DEC-2026-12-18-01: the per-person floor, $M of gains at death (hs3-g6-heirs-memo.md, "The floor")
+FLOOR_M = 0.15
+
+
+def heirs_on_capital():
+    """The share of G6's and G6D's tax on the capital key (heirs below the top fifth pay 15% of that part)."""
+    return r(J.heirs_kept(FLOOR_M) / J.kept(FLOOR_M), 3)
+
+
+def d3_parts():
+    k = heirs_on_capital()
+    return f"death_gains {r(1 - k, 3):g}*x; capital {k:g}*x"
 
 
 def hs3_path():
@@ -89,7 +104,7 @@ def booking():
     g = F.growth_index(B, GROW)
     g6_mid = G6_BEFORE["mid"]
     g6_40 = J.G6_PATH40                                   # the booked G6 row in FY2040 ($91.603B, before GX)
-    cases = {c: J.joint(0, c) for c in ("lo", "mid", "hi")}   # (G6 net of GX, rates at death net, HS3 in life)
+    cases = {c: J.joint(FLOOR_M, c) for c in ("lo", "mid", "hi")}   # (G6 net of GX, rates at death net, HS3 in life)
     # G6 restated: the note's G6 at today's rates, before GX
     g6_new40 = cases["mid"][0] / (1 - J.GX)
     g6_scale = g6_new40 / g6_40
@@ -147,20 +162,22 @@ def rows(b):
             "note": ("HS3L, HS3 re-estimated on gains realized in life (DEC-2026-12-17-04): the lifetime yield, about $3B "
                      "in FY2040 on HS3's own shape, with FY2030 a quarter of the tenth year's yield, negative, and FY2031 "
                      "half (the scorers' timing), less HS3's booked path; hs3_g6_booking.py; $B")}]
-    return led, prof, yrs
+    inc = [dict(id=i, parts=d3_parts()) for i in ("G6", "G6D")]
+    return led, prof, yrs, inc
 
 
 def write(b):
-    led, prof, yrs = rows(b)
+    led, prof, yrs, inc = rows(b)
+    WB._patch(os.path.join(INPUTS, "incidence-rows.csv"), inc)
     WB._patch(os.path.join(INPUTS, "ledger-revenue.csv"), led)
     WB._patch(os.path.join(INPUTS, "fiscal-profiles.csv"), prof, match=("table", "base revenue"))
     WB._patch(os.path.join(INPUTS, "fiscal-years.csv"), yrs)
 
 
 def check(b):
-    led, prof, yrs = rows(b)
+    led, prof, yrs, inc = rows(b)
     bad = []
-    for fn, want, match in (("ledger-revenue.csv", led, None), ("fiscal-profiles.csv", prof, ("table", "base revenue")),
+    for fn, want, match in (("incidence-rows.csv", inc, None), ("ledger-revenue.csv", led, None), ("fiscal-profiles.csv", prof, ("table", "base revenue")),
                             ("fiscal-years.csv", yrs, None)):
         have = {(d["id"], d.get(match[0]) if match else None): d for d in csv.DictReader(open(os.path.join(INPUTS, fn)))}
         for w in want:

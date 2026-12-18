@@ -5,7 +5,7 @@ package,G7,Foreign income at full rate,cost,[G7],wages 0.25*x; capital 0.75*x,,l
 package,G3,39.6% top rate above $400K,cost,[G3],above400k,,ledger
 package,G9,2025 cuts reversed above $450K,cost,[G9],above450k,,ledger
 package,G11,Mark-to-market for billionaires,cost,[G11],billionaires,,ledger
-package,G6,Gains taxed at death,cost,[G6],death_gains,,ledger
+package,G6,Gains taxed at death,cost,[G6],death_gains 0.726*x; capital 0.274*x,,ledger
 package,H1b,Medicare/NIIT to 5% above $400K,cost,[H1b],inv400k,,ledger
 package,GX,Overlap and avoidance haircut,cost,[GX],above450k,,ledger
 package,G8,IRS enforcement,cost,[G8],enforcement,,ledger
@@ -128,5 +128,5 @@ option,VATPc,The VAT's price step on the EITC and the child credit (S20; the chi
 option,SURg,"The AGI surtax, 2 points above $100K/$200K (G24 B), from FY2037 (DEC-2026-12-06-01)",cost,0.5296,surtax,,"R07-R17 stage 2 batch 6, DEC-2026-12-06-01 (S14 from FY2037): settlement_booking.py revision_d3(), the item's booked path over FY2030-39; scenario Q-G"
 option,SUR3g,"A third point of the AGI surtax above $100K/$200K, from FY2037 (DEC-2026-12-06-01)",cost,0.2648,surtax,,"R07-R17 stage 2 batch 6, DEC-2026-12-06-01 (S23): settlement_booking.py revision_d3(), the item's booked path over FY2030-39; scenario Q-G"
 option,G11Tg,"G11 mark-to-market extended to the $10-50M band and the $50M-$1B tier, from FY2031 (DEC-2026-12-05-13, -14)",cost,0.4273,billionaires,,"R07-R17 stage 2 batch 6, DEC-2026-12-05-13 and DEC-2026-12-06-14 (S24): settlement_booking.py revision_d3(), the item's booked path over FY2030-39; scenario Q-G"
-option,G6D,The plan's rates on gains taxed at death (G6D; DEC-2026-12-17-04),cost,[G6D],death_gains,,"ledger G6D; key death_gains, as G6's (the share heirs below the top fifth would pay is a named risk, RSK-14, not booked: hs3-g6-joint.md part 8)"
+option,G6D,The plan's rates on gains taxed at death (G6D; DEC-2026-12-17-04),cost,[G6D],death_gains 0.726*x; capital 0.274*x,,"ledger G6D; key death_gains, as G6's (the share heirs below the top fifth would pay is a named risk, RSK-14, not booked: hs3-g6-joint.md part 8)"
 option,HS3L,HS3 re-estimated on gains realized in life (HS3L; DEC-2026-12-17-04),cost,[HS3L],inv400k,,"ledger HS3L; key inv400k, HS3's own"
