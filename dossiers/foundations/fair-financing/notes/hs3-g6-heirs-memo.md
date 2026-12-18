@@ -103,3 +103,56 @@ Whichever is chosen, the FY2040 and FY2050 checkpoints move to its path.
 - **What would change the answer:**
   - a measured share of the tax paid by heirs below the top fifth, which no source gives at zero exemption (part 2, item 9);
   - a JCT score of the broad design, which would replace the re-estimate's own range.
+
+## Handoff (December 18, for the next session)
+
+This section is a work note for the next session on this branch, not part of the memo for Espen. The lead handed the step on when the session that wrote it reached its context limit. `DEC-2026-12-18-01` and `-02` were not yet in `charter/decisions.md` on main when this was written. Read them there before acting: the next steps below follow the lead's description of them.
+
+**Done on the merged base** (branch `claude/dec17-hs3g6-rebased`, from main after #723):
+- **Booking 3 rebased.** It sits on main in `models/bookings/hs3_g6_booking.py` (`--write`, `--check`).
+- **Inputs.** It writes G6 restated, plus the new rows G6D and HS3L. The new rows go into the ledger, provisions, profiles, `fiscal-years.csv`, `policy-accounts.csv`, D3 (both `option` rows in Q-G) and the household, inventory and reconciliation lists.
+- **Delivery spending sort.** G6D and HS3L have rows in `models/tools/delivery/spending_sort.csv`. Without them the delivery model fails with `KeyError ('G6D', 'revenue')`.
+- **Measured on the full model.** FY2056 debt 99.09% → 99.84% (+0.750); FY2040 111.28% → 111.60%; FY2050 → 104.15%.
+- **Debt account.** It has the re-estimate row, as `#725` (a guess at the next PR number; check it when the PR opens).
+- **Pinned figures updated** for the booking: democratic renewal's gap and shares, `test_fiscal_path`/`revision` (99.8), the scenario app, the brief, ledger rounding (22.25), health financing (DEC17 by year), and the household reconciliation's Q4.
+- **Risk register.** RSK-14 is in `risks.csv`.
+- **Settlement.** Part 5 of `2-settlement.md` covers HS3's yield risk.
+- **Memo figures** are refreshed to the merged base.
+
+**What is left:**
+1. **The rebuild has not passed.** It stops at `goal-cost`, because `test_goal_cost.py`'s Checkpoints test fails while booked debt runs 0.05 point or more above a checkpoint. FY2040 is 111.60% against 111.265%; FY2050 is 104.15% against 103.549%. That is expected until the checkpoints are reset, which belongs in the booking PR. In `models/tools/goal_cost.py` the line is `CHECKPOINTS`; cite the decision.
+2. **Size `DEC-2026-12-18-01`'s floor** with the run script below, which reads B3 by year and F2.
+   - The memo's option B (k = 0.25, heirs below the top fifth paying a quarter of their share) held B3 to 10.49%. It cost about $9.7B in FY2040 (`yearly:2030:0.0179`).
+   - Translate the floor into the share kept (`hs3-g6-joint.py`'s `kept()`) and the revenue lost. Rebook G6 and G6D on that floor in `hs3_g6_booking.py`, using `J.joint(exemption_m, case)`.
+3. **2-4 savings options of about 0.5 point** (`DEC-2026-12-18-02`). Give each its `goal_cost.py --estimate` line.
+4. **One booking PR,** with the re-estimate, the floor and the checkpoint reset. Then the full checks.
+
+**Commands and scripts:**
+- `python3 dossiers/foundations/fair-financing/notes/hs3-g6-heirs-runs.py '{"k": 0.25}'`. Run it from the repository root, after a rebuild (it needs `build/`).
+  - `k` is the share of G6 and G6D's tax moved to the capital key (k = 1: heirs below the top fifth pay 15%).
+  - `inc` scales INC1U; `defer` is a list of FY2030-39 factors.
+  - It patches `incidence-rows.csv` and `incidence-phase-in.csv`, then restores them. Each run takes about 3-4 minutes. Don't run two at once.
+- **The rebuild loop.**
+  - Run `bash models/tools/run-all.sh --write --jobs 1`.
+  - On a failure, copy the build outputs that exist into place (the `OUT=(` list in `run-all.sh`).
+  - Then regenerate the notes:
+    - `settlement_booking.py --report`, with the last newline stripped;
+    - `--write` on `take_home_views`, `health_trust_fund`, `fiscal_path`, `fiscal_dynamic`, `fiscal_frontier`, `cli1_tail`, `fiscal_revision`, `household_reconciliation` and `household_distribution`;
+    - `delivery/demand_world.py`, `delivery_run.py` and `findings_tables.py`;
+    - `recovery-budget/model.py --output-dir build`, then `whole_federal_report.py`;
+    - `accounts/build_ledger.py --audit build/recovery-budget-audit.csv`;
+    - `provisions_report.py`, `goal_cost.py --goals-out`, `build_scenario_app.py`, `energy/baaja_run.py`;
+    - `household/run.py --update-snapshot`.
+  - Then rebuild again. Commit before each rebuild, because the contract test reads `git status` on the inputs.
+- **Before the PR:**
+  - regenerate `fy2029_cash.py`, `build_day.py` and `build_site.py`;
+  - bump the changed models' versions and changelogs, record runs with `--record`, and set `assessed_version` in `models/toolkit.csv`.
+  - Then run `bash .github/scripts/run-checks.sh`.
+
+**Traps:**
+- **Change-event line numbers.** `models/tools/delivery/change_events.csv` (and `dossiers/foundations/delivery-capacity/research/data/change_events_all.csv`) cite dossier lines by number. Inserting lines into `2-settlement.md` moves them, and the delivery test fails. Shift the references.
+- **The G6D key.** G6D sits on `death_gains`, as G6 does. Moving either to `capital` (the heirs' share) is the booking decision, and it moves B3 by year.
+- **The checkpoint test** above.
+- **Concurrent rebuilds.** Never run two rebuild loops at once in one worktree. They corrupt `build/`.
+- **Hash-pinned outputs.** Any change to `moving_america.py` changes source hashes in the energy and budget results.
+- **The climate adoption hash.** The climate pricing export is hash-pinned in `climate-adoption.json`. Reconcile its rows if the carbon model moves (see #723).
