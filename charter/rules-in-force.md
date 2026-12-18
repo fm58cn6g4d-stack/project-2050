@@ -65,5 +65,6 @@ Role: the decisions that govern the project now, one line each, by topic. A new 
 | `DEC-2026-12-08-06` | changed | `DEC-2026-12-16-02` | Education booked |
 | `DEC-2026-12-12-02` | changed | `DEC-2026-12-12-03` | Labeling #698 no longer publishes |
 | `DEC-2026-12-14-07` | changed | `DEC-2026-12-17-01` | Evaluation is a fixed $300M a year |
+| `DEC-2026-12-17-04` | changed | `DEC-2026-12-18-01` | G6 has a floor |
 
 When a decision replaces or changes an earlier one, the PR that records it adds a row to `charter/decision-status.csv` and, if the rule above changes, edits `charter/rules-in-force.csv`.
