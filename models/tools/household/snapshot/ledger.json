@@ -579,7 +579,7 @@
   },
   {
    "id": "G6",
-   "mid": 0.7036
+   "mid": 0.5728
   },
   {
    "id": "G7",
@@ -599,7 +599,7 @@
   },
   {
    "id": "GX",
-   "mid": -0.4955
+   "mid": -0.4759
   },
   {
    "id": "E1",
@@ -883,7 +883,7 @@
   },
   {
    "id": "G6D",
-   "mid": 0.2203
+   "mid": 0.1995
   },
   {
    "id": "HS3L",
@@ -895,7 +895,7 @@
   "dynamic_lo": -1.32,
   "dynamic_mid": -0.37,
   "dynamic_optimistic": 0.94,
-  "gap_after_accepted": 2.68,
-  "gap_mid": 7.19
+  "gap_after_accepted": 2.81,
+  "gap_mid": 7.32
  }
 }
