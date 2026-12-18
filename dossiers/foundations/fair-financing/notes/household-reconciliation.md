@@ -8,7 +8,7 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 
 ## 1. Every line, classed
 
-188 booked lines: 104 D3, 45 PUBLIC, 16 TIMING, 13 CONVENTION, 10 OMITTED (bounded).
+190 booked lines: 106 D3, 45 PUBLIC, 16 TIMING, 13 CONVENTION, 10 OMITTED (bounded).
 
 - **D3**: a Q-G row carries it (part 2 checks the amounts).
 - **OMITTED**: it reaches households but D3 has no row for it, or a row at a different amount (none left keyed since the E standard; part 3 lists the rows that now carry them).
@@ -60,12 +60,13 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | G11 | D3 | 650.0 | 0.0 | 81.5 | 0.0 |
 | G3 | D3 | 300.0 | 0.0 | 37.6 | 0.0 |
 | G5 | D3 | 270.0 | 0.0 | 33.0 | 0.0 |
-| G6 | D3 | 700.0 | 0.0 | 91.6 | 0.0 |
+| G6 | D3 | 703.6 | 0.0 | 92.1 | 0.0 |
+| G6D | D3 | 220.3 | 0.0 | 28.8 | 0.0 |
 | G7 | D3 | 410.0 | 0.0 | 50.1 | 0.0 |
 | G8 | D3 | 400.0 | 0.0 | 54.8 | 0.0 |
 | G8P | D3 | −16.1 | 0.0 | 0.0 | 0.0 |
 | G9 | D3 | 1,450.0 | 0.0 | 181.9 | 0.0 |
-| GX | D3 | −495.0 | 0.0 | −62.1 | 0.0 |
+| GX | D3 | −495.5 | 0.0 | −62.2 | 0.0 |
 | H1a | D3 | 256.0 | 0.0 | 59.9 | 0.0 |
 | H1b | D3 | 500.0 | 0.0 | 62.7 | 0.0 |
 | HCA | D3 | −227.0 | 0.0 | −53.5 | 0.0 |
@@ -88,6 +89,7 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | HS1 | D3 | 492.0 | 0.0 | 60.0 | 0.0 |
 | HS2 | D3 | 1,230.0 | 0.0 | 149.9 | 0.0 |
 | HS3 | D3 | 369.0 | 0.0 | 45.0 | 0.0 |
+| HS3L | D3 | −348.4 | 0.0 | −42.0 | 0.0 |
 | HS4 | D3 | 574.0 | 0.0 | 70.0 | 0.0 |
 | HX | D3 | 4,835.0 | 0.0 | 965.8 | 0.0 |
 | IF1 | D3 | 15.0 | 0.0 | — | 0.0 |
@@ -212,10 +214,10 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | Group | Side | Booked | D3 rows | D3 / booked | D3 rows |
 | --- | --- | --- | --- | --- | --- |
 | Corporate taxes (25% on workers, 75% on capital) | cost | 1,780.0 | 1,780.0 | 1.00 | G1, G5, G7, C40 |
-| Top-end income, estate and wealth taxes | cost | 5,832.9 | 5,832.9 | 1.00 | G3, G9, G11, G6, H1b, GX, G10, C18, C35, C38, C39, C41, C43, GXg |
+| Top-end income, estate and wealth taxes | cost | 6,056.3 | 6,056.3 | 1.00 | G3, G9, G11, G6, G6D, H1b, GX, G10, C18, C35, C38, C39, C41, C43, GXg |
 | P4's top-end measures: the surtax from FY2037, its third point, G11's band and tier | cost | 1,221.6 | 1,221.7 | 1.00 | SURg, SUR3g, G11Tg |
 | IRS enforcement (G8) | cost | 133.9 | 133.9 | 1.00 | G8, IRSa |
-| Health streams and investment-income taxes | cost | 2,776.8 | 2,766.0 | 1.00 | HS1, HS2g, HS3, HS4, H1a |
+| Health streams and investment-income taxes | cost | 2,428.4 | 2,417.6 | 1.00 | HS1, HS2g, HS3, HS3L, HS4, H1a |
 | Social Security: SS-1 and the high-base package (taxes) | cost | 5,308.9 | 5,102.1 | 0.96 | O1, O2, SSF |
 | Social Security: benefit changes (SS-3, SS-4) | benefit | 191.5 | 190.0 | 0.99 | F5 |
 | Paid leave contributions (FAM-3) | cost | 1,441.5 | 1,441.5 | 1.00 | P1, LVc |
@@ -299,10 +301,10 @@ Bounded, not keyed:
 
 | | Q1 | Q2 | Q3 | Q4 | Q5 | Top 1% |
 | --- | --- | --- | --- | --- | --- | --- |
-| Q-G without them | +$14,049 | +$12,390 | +$10,653 | +$5,104 | −$69,696 | −$977,178 |
+| Q-G without them | +$14,049 | +$12,390 | +$10,653 | +$5,104 | −$69,271 | −$969,954 |
 | The E rows | +$374 | +$119 | −$193 | −$563 | −$1,219 | +$1,981 |
 | The minimum wage (MW less MWc) | +$419 | +$168 | −$29 | −$217 | −$811 | −$5,895 |
-| **Q-G as booked now** | **+$14,841** | **+$12,677** | **+$10,430** | **+$4,324** | **−$71,726** | **−$981,092** |
+| **Q-G as booked now** | **+$14,841** | **+$12,677** | **+$10,430** | **+$4,324** | **−$71,301** | **−$973,868** |
 
 | E row, $ a household a year (FY2030-39) | Q1 | Q2 | Q3 | Q4 | Q5 | Top 1% |
 | --- | --- | --- | --- | --- | --- | --- |
