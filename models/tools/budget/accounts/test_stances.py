@@ -137,6 +137,10 @@ class Costs(unittest.TestCase):
             if spec:
                 self.assertEqual((p56, p40), G.estimate([spec], rules)[:2])
                 self.assertGreater(p56, 0.0)
+        # one pinned share, so a change to the averaging shows: NIH's restore, FY2030-36 average, % of GDP
+        nih = next(e for e in est if e[0] == "STN-NIH" and e[1] == "restore")
+        self.assertAlmostEqual(nih[2], 0.0089, places=4)
+        self.assertEqual(nih[5], "yearly:2030:0.0089")
 
 
 if __name__ == "__main__":
