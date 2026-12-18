@@ -2,15 +2,28 @@
 
 Role: the live status of the plan (`charter/PLAN.md`, section 6): who is working, what is in motion, where each dossier stands, what comes next, known gaps and open questions for Espen. Only the lead edits it, folding in the "For the board" notes from workers' PRs (`DEC-2026-11-12-03`). Status: current. It holds no history: finished work is in Git and the PRs, decisions are in `charter/decisions.md`, and rules are in `charter/STANDARDS.md`.
 
-Updated December 18, 2026, about 17:00 UTC, by the Claude lead `session_01UQzgBta1MuLAsZHnFegYKR`. The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
+Updated December 18, 2026, about 17:25 UTC, by the Claude lead `session_01UQzgBta1MuLAsZHnFegYKR`, at its handoff. The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
 
 ## Standing sessions
 
 | Role | Session | Title | Since |
 | --- | --- | --- | --- |
-| Lead | `session_01UQzgBta1MuLAsZHnFegYKR`; safety net a one-shot `send_later` every three hours | Project 2050: lead | December 17, about 17:11 UTC (handover from `session_01UQzgBvBGvsiTJwUkew1cDj`, #724) |
+| Lead | `session_01UQzgBta1MuLAsZHnFegYKR`, handing over in this PR (see "Lead handoff" below); its last safety net `trig_01HUAzmW7PyRMmraZBurXyMj` fired at 17:19 UTC and was not re-armed, so the new lead arms its own | Project 2050: lead | December 17, about 17:11 UTC (handover from `session_01UQzgBvBGvsiTJwUkew1cDj`, #724) |
 | Reviewer | `session_01UQzgBti9WCsQEkPhaz6rAw` | Project 2050: reviewer | December 18, about 16:53 UTC; task `trig_01SE3dGbRNnVoZFuBBd1d6ua` (minute 32, every three hours) |
 | Strategy | none live (`session_01UQzgBuA3EdnR7Dx4kUq1un` is archived) | | |
+
+### Lead handoff: December 18, about 17:25 UTC
+
+The outgoing lead `session_01UQzgBta1MuLAsZHnFegYKR` reached about 513,000 tokens, close to its 525,000 handover point. Its lineage depth is 4, so it starts the successor itself. The lead picture below is current (#726, merged 16:55 UTC). In short:
+- **Waiting on Espen:** the HS3-G6 choice among A, B and the new option D. Espen asked to be told when D is ready ("ok, let me know when option D is ready"), so the new lead brings D to Espen when the worker sends `ready`, side by side with A (plus trim row 21) and B (plus savings option 1). Then it rewrites #725's `DEC-2026-12-18-01`/`-02` to Espen's answer, asks the reviewer to review, and asks Espen for the label. #725 already carries `DEC-2026-12-18-03` (four sessions until Monday, December 21) and a comment saying it is on hold.
+- **Active sessions** (report-back: the new lead, by `handoff` message):
+  - the reviewer `session_01UQzgBti9WCsQEkPhaz6rAw` (task `trig_01SE3dGbRNnVoZFuBBd1d6ua`, minute 32 every three hours; started 16:53 UTC);
+  - the HS3-G6 worker `session_01UQzgBx8S5vzJpTouZgWsxL` (about 274,000 tokens): pricing option D on `claude/dec17-hs3g6-rebased`, with no PR. Its brief for D is the lead's message of about 14:40 UTC: a floor that phases out, Canada-style spousal deferral, the family home with or without a cap, simplicity first, side by side with A and B. The memo is `dossiers/foundations/fair-financing/notes/hs3-g6-heirs-memo.md`;
+  - the stance-sheet worker `session_01UQzgBtYgysJcRNvX2zMGbP` (Owed item 3), branch `claude/stance-sheet`, PR soon.
+- **Open PRs:** #725 (the lead's decisions, tier 3, on hold) and this PR.
+- **Scheduled:** the reviewer's task only. None of the outgoing lead's check-ins is pending.
+- **Owed:** the list in the lead picture below. Also fold into item 1: #717's HS3 yield-risk entry (settlement part 5 and the risk register, RSK-14), which the HS3-G6 branch already carries (the reviewer's note on #726). The scenario app was republished as version 27 after #723 (December 18, 16:54 UTC); republish again after the HS3-G6 booking.
+- **Not in the repository:** nothing.
 
 ### Lead picture: December 18, about 17:00 UTC
 
@@ -134,6 +147,7 @@ The page artifacts are owned by Espen's account; a new lead can republish them.
 - `charter/rules-in-force.md` has a 1,200-word limit; keep decision-status notes short.
 
 **Former standing sessions** (the most recent; earlier ones are in this file's Git history):
+- Lead `session_01UQzgBta1MuLAsZHnFegYKR`: December 17-18. It covered the #724 handover; #723's merge (EDU-10.03 and the fuel-tax dates) and its label; splitting HS3-G6 out for Espen on the B3 breach; Espen's December 18 answers and option D (#725, on hold); two worker handovers on context (the booking worker at about 761,000 tokens); one reviewer handover; the stance-sheet worker's start; the scenario app's version 27; board PR #726 and this handoff. It handed over at about 513,000 tokens.
 - Reviewer `session_01UQzgBw8HPNLd6U5kHeahxU`: PRs #721 to #725, December 17-18 (handed over December 18 at about 16:53 UTC, at about 503,000 tokens; its task `trig_011S6L5FfXg9gLpHcM5AJ47u` is disabled; no outstanding change requests).
 - Lead `session_01UQzgBvBGvsiTJwUkew1cDj`: December 17. It covered the #718 handover; Espen's labels on #718, #720 and #721; Espen's outcome answers (#721, `DEC-2026-12-17-05` to `-07`); one reviewer handover; the booking worker's start (#723); the climate analysis saved for discussion; board PRs #722 and this handoff. It handed over at about 460,000 tokens.
 - Reviewer `session_01UQzgBvFEZSK2J6zhQ536Sf`: PRs #713 to #720, December 16-17 (handed over December 17 at about 08:33 UTC, at about 689,000 tokens; its task `trig_01QPS1FJ9zVjRnkgoH34n3xg` is disabled; no outstanding change requests).
