@@ -11,11 +11,11 @@
   },
   "FY2040": {
    "outlays": 0.8914,
-   "receipts": 0.9735
+   "receipts": 0.9736
   }
  },
  "inputs": {
-  "legacy/sources/recovery-budget-audit.csv": "62aea4e24dcc331543ef0d640f9b6d45bef51d97a5f006e4ceb2a7bbe13bf7da",
+  "legacy/sources/recovery-budget-audit.csv": "9c4383dd495804f97953d68002f845bd23679ffd57e5a9f6e3dd3394c1c594ac",
   "models/data/budget/accounts/crosswalk.csv": "7d7ab722f00dc0c4229f7ce104d9dfce81c961c4d93fe60e88516d7f620163af",
   "models/data/budget/accounts/groups.csv": "b395630528d2a49ebd0febbcc931c2104fd6c265bacd8ce138114fb5bb4cecf0",
   "models/data/budget/accounts/new-accounts.csv": "99d727051557e9de291a88c937695d933a90a218d00eea19d08269723e1e4765",

@@ -215,7 +215,7 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | --- | --- | --- | --- | --- | --- |
 | Corporate taxes (25% on workers, 75% on capital) | cost | 1,780.0 | 1,780.0 | 1.00 | G1, G5, G7, C40 |
 | Top-end income, estate and wealth taxes | cost | 5,834.4 | 5,834.4 | 1.00 | G3, G9, G11, G6, G6D, H1b, GX, G10, C18, C35, C38, C39, C41, C43, GXg |
-| P4's top-end measures: the surtax from FY2037, its third point, G11's band and tier | cost | 1,221.6 | 1,221.7 | 1.00 | SURg, SUR3g, G11Tg |
+| P4's top-end measures: the surtax from FY2037, its third point, G11's band and tier | cost | 1,221.6 | 1,287.9 | 1.05 **check** | SURg, SUR3g, G11Tg |
 | IRS enforcement (G8) | cost | 133.9 | 133.9 | 1.00 | G8, IRSa |
 | Health streams and investment-income taxes | cost | 2,428.4 | 2,417.6 | 1.00 | HS1, HS2g, HS3, HS3L, HS4, H1a |
 | Social Security: SS-1 and the high-base package (taxes) | cost | 5,308.9 | 5,102.1 | 0.96 | O1, O2, SSF |
@@ -301,10 +301,10 @@ Bounded, not keyed:
 
 | | Q1 | Q2 | Q3 | Q4 | Q5 | Top 1% |
 | --- | --- | --- | --- | --- | --- | --- |
-| Q-G without them | +$14,044 | +$12,378 | +$10,631 | +$5,060 | −$68,433 | −$953,121 |
+| Q-G without them | +$14,044 | +$12,378 | +$10,630 | +$5,049 | −$68,647 | −$955,597 |
 | The E rows | +$374 | +$119 | −$193 | −$563 | −$1,219 | +$1,981 |
 | The minimum wage (MW less MWc) | +$419 | +$168 | −$29 | −$217 | −$811 | −$5,895 |
-| **Q-G as booked now** | **+$14,836** | **+$12,665** | **+$10,408** | **+$4,280** | **−$70,463** | **−$957,035** |
+| **Q-G as booked now** | **+$14,836** | **+$12,665** | **+$10,407** | **+$4,269** | **−$70,677** | **−$959,511** |
 
 | E row, $ a household a year (FY2030-39) | Q1 | Q2 | Q3 | Q4 | Q5 | Top 1% |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -375,7 +375,7 @@ Who gains and who pays for LAB-4.01's steps ($9.50 in January 2030 to $17.00 in 
 
 ## 4. What it means
 
-- **Every fifth below the top comes out ahead over FY2030-39** with every booked line counted: Q1 +$14,836, Q2 +$12,665, Q3 +$10,408, Q4 +$4,280 a household a year (without the E rows and the minimum wage: +$14,044, +$12,378, +$10,631, +$5,060).
+- **Every fifth below the top comes out ahead over FY2030-39** with every booked line counted: Q1 +$14,836, Q2 +$12,665, Q3 +$10,407, Q4 +$4,269 a household a year (without the E rows and the minimum wage: +$14,044, +$12,378, +$10,630, +$5,049).
 - **The SS-7.01 fallback is the E row reaching the middle most broadly**, a payroll rate booked from 2037: $112B over FY2030-39 and $79B in FY2040 (−$720 a Q4 household), rising to a full point of payroll, about $247B, in FY2046. D3 and the take-home test now count it.
 - **The states' long-term care payment (S05) is the largest E row.** Care does not change: S05 changes who pays. But D3's H9 is HLT-9's federal net cost, which nets the states' payment at 50%, so it implies relief to state budgets on the other half; S05 returns that to the Treasury. Keyed on state income taxes paid (the reading D3 now takes: the states raise the payment from their own taxpayers): −$5 a Q1 household and −$243 a Q4 household a year over FY2030-39 (−$16 and −$713 in FY2040). Read as a change of payer only, with no household effect at all, the row would be zero and the fifths that much higher.
 - **Housing stage 2, the latest housing change, nets to +$236 a Q1 household a year over FY2030-39** (+$646 in FY2040) after the S11 cap; D3 now carries it (HOU2, HOU2c).
