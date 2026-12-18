@@ -45,9 +45,11 @@ class LedgerPrecision(unittest.TestCase):
         # and G5's buyback half at JCT's (0.40 to 0.27): -0.76;
         # 22.38 after the education booking's revenue row, the $500 credit for dependent students (EDU-5.05, -0.02);
         # 22.25 after the HS3-G6 joint re-estimate (DEC-2026-12-17-04): G6 restated (+0.0036), GX (-0.0005), the rates
-        # at death (G6D, +0.2203) and HS3 on gains realized in life (HS3L, -0.3484): -0.125
-        self.assertEqual(money_sum(values), 22.25)
-        self.assertEqual(money_sum(reversed(values)), 22.25)
+        # at death (G6D, +0.2203) and HS3 on gains realized in life (HS3L, -0.3484): -0.125;
+        # 22.12 with its $150,000 per-person floor (DEC-2026-12-18-01): G6 0.7036 to 0.5728, GX (+0.0196), G6D 0.2203 to
+        # 0.1995: -0.130
+        self.assertEqual(money_sum(values), 22.12)
+        self.assertEqual(money_sum(reversed(values)), 22.12)
 
 
 if __name__ == '__main__':
