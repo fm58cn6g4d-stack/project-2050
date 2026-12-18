@@ -7,6 +7,29 @@ Role: the decision memo on booking 3 of the December 17 bookings (the HS3-G6 joi
 
 The parent note is [`hs3-g6-joint.md`](hs3-g6-joint.md), parts 6 and 8.
 
+## As booked (December 18)
+
+Booking 3 books the joint re-estimate with option D and its two pay-fors (`DEC-2026-12-17-04`, `DEC-2026-12-18-01`, `-02`), measured on the full model and the household run:
+
+| | The re-estimate alone | With D | **With D and its pay-fors (booked)** |
+| --- | ---: | ---: | ---: |
+| FY2040 debt | 111.60% | about 112.31% | **111.98%** |
+| FY2050 debt | 104.15% | — | **104.49%** |
+| FY2056 debt | 99.84% | about 101.41% | **100.13%**: 0.13 point over the goal, accepted for now (`DEC-2026-12-18-02`) |
+| A2 | 81.7% | | **81.7%** |
+| B3, worst year (the guard: 10.5%) | | | **10.46%** (FY2039); FY2034 10.37, FY2037 10.27, FY2038 10.41 |
+| F2, thinnest | | | **+$202** (Q4, FY2030) |
+
+- **D's design.**
+  - The floor is $150,000, shrinking by 50 cents a dollar, so it is gone at $450,000.
+  - A surviving spouse defers on carryover basis, with QTIP trusts and qualified domestic trusts as today; the unused floor and home cap pass to the survivor automatically.
+  - The home is exempt up to $500,000 of gain a person, indexed and portable.
+- **The pay-fors.**
+  - **The estate tax at 50%, not 45%, on C35.** About $7.7B in FY2040 (range 6.1-9.7): the plan's estate and gift tax (CBO's baseline with the 2025 law undone, plus C35) times 50/45, less avoidance (elasticity 0.16, Kopczuk and Slemrod; range 0-0.3), less the gains tax's larger deduction on taxable estates. Scored in `hs3_g6_booking.py`.
+  - **The AGI surtax's third point at 1.25 points from FY2037.** About $22B in FY2040 (`fiscal_revision.py`).
+- **Where the figures come from.** "With D" is the full model with both steps, less their quick estimate (−1.29, FY2040 −0.33); a separate run of D alone measured 101.41%.
+- **The checkpoints** reset to the booked path: 111.983% in FY2040 and 104.487% in FY2050.
+
 ## Why it is back
 
 **What Espen chose.** On December 17 Espen chose to keep G6, the tax on gains at death, broad: no exemption beyond today's exclusions ("Keep it broad", `DEC-2026-12-17-04`). The memo behind it (part 6) said the effect on households was not yet measured, "though likely small". The household run has now been done.
