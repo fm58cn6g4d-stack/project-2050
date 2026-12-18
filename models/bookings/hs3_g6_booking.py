@@ -222,7 +222,7 @@ def rows(b):
                      "in FY2040 on HS3's own shape, with FY2030 a quarter of the tenth year's yield, negative, and FY2031 "
                      "half (the scorers' timing), less HS3's booked path; hs3_g6_booking.py; $B")}]
     inc = [dict(id=i, parts=d3_parts()) for i in ("G6", "G6D")]
-    prov = []
+    prov, prov_phase = [], []
     if b.get("defer"):
         perm = f"{b['defer']['perm']:.6f}"
         for i in ("G6", "G6D"):
@@ -237,14 +237,22 @@ def rows(b):
                                    "deferral; perm the FY2040 share collected over FY2039's (hs3_g6_booking.py)"))
             prov.append(dict(id=i, method="years", ramp="1", continues_after_2039=perm,
                              asm_ids="ASM-WINDOW ASM-SIGN ASM-INCREMENT ASM-CALIB-MID ASM-PROF-YEARS"))
+    if b.get("defer"):
+        f = D.deferral_factors()
+        for i in ("G6", "G6D"):
+            prov_phase.append({"id": i, "method": "norm", "same_as": "",
+                               **{f"y{y}": f"{f[y] / f[2039]:.4f}" for y in W},
+                               "note": ("hs3_g6_booking.py: the share collected with the spouse's deferral "
+                                        "(DEC-2026-12-18-01) over FY2039's, as the memo's household runs read it")})
     est = estate_step(b)["mid"]["window"]
     cuts = [dict(id="C35", change=C35_CHANGE, saves_tn=f"{r(E1_BEFORE['mid'] + est, 4):g}")]
-    return led, prof, yrs, inc, prov, cuts
+    return led, prof, yrs, inc, prov, cuts, prov_phase
 
 
 def write(b):
-    led, prof, yrs, inc, prov, cuts = rows(b)
+    led, prof, yrs, inc, prov, cuts, phase = rows(b)
     WB._patch(os.path.join(INPUTS, "incidence-rows.csv"), inc)
+    WB._patch(os.path.join(INPUTS, "incidence-phase-in.csv"), phase)
     WB._patch(os.path.join(INPUTS, "ledger-cuts.csv"), cuts)
     WB._patch(os.path.join(ROOT, "models", "data", "budget", "provisions.csv"), prov)
     WB._patch(os.path.join(INPUTS, "ledger-revenue.csv"), led)
@@ -253,9 +261,9 @@ def write(b):
 
 
 def check(b):
-    led, prof, yrs, inc, prov, cuts = rows(b)
+    led, prof, yrs, inc, prov, cuts, phase = rows(b)
     bad = []
-    for fn, want, match in (("incidence-rows.csv", inc, None), ("ledger-cuts.csv", cuts, None), ("../budget/provisions.csv", prov, None), ("ledger-revenue.csv", led, None), ("fiscal-profiles.csv", prof, ("table", "base revenue")),
+    for fn, want, match in (("incidence-rows.csv", inc, None), ("incidence-phase-in.csv", phase, None), ("ledger-cuts.csv", cuts, None), ("../budget/provisions.csv", prov, None), ("ledger-revenue.csv", led, None), ("fiscal-profiles.csv", prof, ("table", "base revenue")),
                             ("fiscal-years.csv", yrs, None)):
         have = {(d["id"], d.get(match[0]) if match else None): d for d in csv.DictReader(open(os.path.join(INPUTS, fn)))}
         for w in want:
