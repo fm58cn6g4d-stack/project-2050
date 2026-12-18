@@ -37,7 +37,7 @@ All options include the re-estimate as Espen decided it, booked on the full mode
 - the plan's rates on gains taxed at death on their own row;
 - HS3 on gains realized in life.
 
-That is −$12.8B of revenue in FY2040. Debt held by the public is then 111.60% of GDP in FY2040, 104.15% in FY2050 and **99.83% in FY2056**, which leaves 0.17 point of room under the goal.
+That is −$12.8B of revenue in FY2040. Debt held by the public is then 111.60% of GDP in FY2040, 104.15% in FY2050 and **99.84% in FY2056**, which leaves 0.16 point of room under the goal.
 
 The re-estimate's low end is another +1.1 points. It is named as RSK-14, with the first reserve trims as its backstop, and that applies to every option.
 
@@ -50,7 +50,7 @@ The re-estimate's low end is another +1.1 points. It is named as RSK-14, with th
 | **Cost to the goals** (quick estimate) | 0.00651% of GDP every year from FY2035: FY2056 debt about +0.16 point, FY2040 about +0.04 | 0.0179% of GDP every year from FY2030: FY2056 about +0.53 point, FY2040 about +0.20 | 0.079% of GDP in FY2030, falling 0.00514 point a year to 0.0277% from FY2040: FY2056 about +1.13 points, FY2040 about +0.61 |
 | FY2040 debt | about 111.64% | about 111.80% | about 112.21% |
 | FY2050 debt | about 104.27% | about 104.57% | about 105.05% |
-| FY2056 debt | **about 99.99%**: under the goal by about 0.01 point | **about 100.36%**: misses the goal | **about 100.96%**: misses the goal |
+| FY2056 debt | **about 99.99%**: under the goal by about 0.01 point | **about 100.37%**: misses the goal | **about 100.97%**: misses the goal |
 | A2 | 81.7% (no change) | 81.7% | 81.7% |
 | B3, FY2030-39 average | 7.2% | 7.1% | 7.3% |
 | B3, worst year (the guard: 10.5%) | **10.48%** (FY2034); FY2037-39: 10.11, 10.43, 10.44 | **10.49%** (FY2039); FY2034: 10.38, FY2037-38: 10.25, 10.42 | **10.62%** (FY2039): **over**. FY2034 10.54, FY2038 10.60 |
@@ -88,6 +88,7 @@ Whichever is chosen, the FY2040 and FY2050 checkpoints move to its path.
 
 ## How the figures were made
 
+- **Base.** The re-estimate's levels are the full model's on main after #723 (bookings 1 and 2). The household runs were made on the same inputs before #723's last review fix, which moved MR1 by $2.4B and Q4's average by $2; no B3 or F2 reading changes at the memo's precision.
 - **Household runs.** Each run patches the death-gains rows' D3 key on the branch and restores it afterwards:
   - G6 and the rates-at-death row G6D carry `death_gains (1-k)*x; capital k*x`, where k = 1 is the central heirs' share (15% below the top fifth) and k = 0.25 is option B;
   - INC1U's amount is scaled by 1.12 for option A;

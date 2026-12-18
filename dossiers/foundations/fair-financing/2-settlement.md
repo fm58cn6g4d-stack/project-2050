@@ -214,7 +214,7 @@ Each risk alone, added to the booked package (`settlement_booking.py --report`).
     - G6 is restated to its design: no exemption beyond today's exclusions, with family farms and businesses deferred, not forgiven.
     - The plan's rates on gains taxed at death have their own row (G6D).
     - HS3 is re-estimated on gains realized in life (HS3L).
-    - Together that is −$12.8B in FY2040, and FY2056 debt rises +0.75 point, to 99.83%.
+    - Together that is −$12.8B in FY2040, and FY2056 debt rises +0.75 point, to 99.84%.
   - **The low end.** HS3 raises nothing on gains realized in life, G6 grows slowly from JCT's score, and the rates at death keep 70% of their yield. That is about $20B a year less in FY2040 and about +1 point more of FY2056 debt, which breaks the goal.
   - **The backstop** is the first reserve trims (`DEC-2026-12-08-03`), the first items of a President's return plan. Nothing switches on by itself.
   - **The high end** is about $32B more.
