@@ -218,8 +218,8 @@ Each risk alone, added to the booked package (`settlement_booking.py --report`).
   - **The low end.** HS3 raises nothing on gains realized in life, G6 grows slowly from JCT's score, and the rates at death keep 70% of their yield. That is about $20B a year less in FY2040 and about +1 point more of FY2056 debt, which breaks the goal.
   - **The backstop** is the first reserve trims (`DEC-2026-12-08-03`), the first items of a President's return plan. Nothing switches on by itself.
   - **The high end** is about $32B more.
-  - **Heirs below the top fifth.** With no exemption, some of them pay part of G6. That share is not booked. At 15%, B3 runs over 10.5% in four years. It is carried in the same register row for Espen.
-  - **The spousal rule is not settled.**
+  - **Heirs below the top fifth.** Under option D (`DEC-2026-12-18-01`: a $150,000 floor phasing out, a spouse deferring, the home spared up to $500,000 a person) their share is booked in D3; B3 is 10.46% at worst. How much small estates hold is a judgment, carried in this row.
+  - **The spousal rule** is deferral to the second death on carryover basis (`DEC-2026-12-18-01`), paid for with D by the estate tax at 50% and a quarter point of surtax (`DEC-2026-12-18-02`); FY2056 debt lands about 100.1%, accepted for now.
 - **The yield risks fall on a later Congress.** Without a VAT the VAT's own yield risk and the price-rise reading are gone. Memo G8's options C and D keep the later surplus in hand against them; A gives it back.
 - **Defense's 5% restructuring** is a working assumption (range 3-7%), with no CBO score of the package. At 3% the FY2040 saving is about $24B smaller (memo G10).
 - **Capacity and delivery risk.** The $100B delivery line is gone (G9.3), so a delivery cost outside the capacity rows (payment systems, state partners, programs with no capacity row) needs new money when it appears. Memo 10's contingency (about $78.5B inside CAP-7S and CAP-7) stays, for agency staffing and systems only (part 7).
