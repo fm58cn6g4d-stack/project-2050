@@ -211,9 +211,9 @@ class Checkpoints(unittest.TestCase):
 
     def test_the_line_reports_them(self):
         s = G.line(NOW, NOW, G.tests(), G.tests(), ROWS, ROWS, 'main `abc1234`')
-        self.assertIn('Checkpoints (DEC-2026-12-05-14): FY2040 111.27%', s)   # 110.38% before DEC-2026-12-16-02 reset them to the path with education booked (#710); 110.04% before DEC-2026-12-08-06 reset them to B's path
+        self.assertIn('Checkpoints (DEC-2026-12-05-14): FY2040 111.98%', s)   # 111.27% before DEC-2026-12-18-01 and -02 reset them to the path with G6's option D and its pay-fors; 110.38% before DEC-2026-12-16-02 reset them to the path with education booked (#710); 110.04% before DEC-2026-12-08-06 reset them to B's path
         s = G.line(BASE_NOW, BASE_NOW, G.tests(), G.tests(), BASE, BASE, 'main')    # no FY2050 figure: FY2040 only
-        self.assertIn('FY2040 111.27% (booked 115.85%, +4.58 points)', s)   # 110.38%, +5.47 points before DEC-2026-12-16-02's reset; 110.04%, +5.81 points before the reset (DEC-2026-12-08-06)
+        self.assertIn('FY2040 111.98% (booked 115.85%, +3.87 points)', s)   # 111.27%, +4.58 points before DEC-2026-12-18-01 and -02's reset; 110.38%, +5.47 points before DEC-2026-12-16-02's reset; 110.04%, +5.81 points before the reset (DEC-2026-12-08-06)
         self.assertNotIn('FY2050', s)
 
 

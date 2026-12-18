@@ -61,21 +61,21 @@ Delaying C19b/C20 to a three-year 2033–35 phase-in forgoes $0.360T; these rece
 
 | Case | GF primary 2030–39 ($T) | Extra net receipts needed at maturity (% GDP) | FY2040 GF gap ($B) | Total debt/GDP 2056 | FY2056 extra primary adjustment for flat debt/GDP |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Education reference | 2.522 | 1.333% | 570.2 | 176.0% | 3.81% GDP |
-| Recovery: delay C19b/C20 | 2.882 | 1.333% | 570.2 | 177.0% | 3.81% GDP |
-| Recovery downside | 4.122 | 1.635% | 725.5 | 185.6% | 4.17% GDP |
-| Recovery plus housing/service space | 3.383 | 1.514% | 672.6 | 181.6% | 4.02% GDP |
-| Recovery plus housing/service space downside | 4.623 | 1.816% | 828.0 | 190.1% | 4.38% GDP |
-| Replace C19b/C20 plus housing/service space downside | 5.096 | 1.984% | 912.0 | 194.2% | 4.58% GDP |
+| Education reference | 2.744 | 1.366% | 591.9 | 177.2% | 3.85% GDP |
+| Recovery: delay C19b/C20 | 3.104 | 1.366% | 591.9 | 178.3% | 3.85% GDP |
+| Recovery downside | 4.344 | 1.668% | 747.2 | 186.8% | 4.21% GDP |
+| Recovery plus housing/service space | 3.605 | 1.547% | 694.3 | 182.8% | 4.07% GDP |
+| Recovery plus housing/service space downside | 4.845 | 1.849% | 849.6 | 191.3% | 4.43% GDP |
+| Replace C19b/C20 plus housing/service space downside | 5.318 | 2.017% | 933.7 | 195.4% | 4.62% GDP |
 
 | Case | Additional net resources phased 2035–44 (% GDP at maturity) | Debt/GDP 2056 after illustrative adjustment |
 | --- | ---: | ---: |
-| Education reference | 3.36% | 113.1% |
-| Recovery: delay C19b/C20 | 3.37% | 114.0% |
-| Recovery downside | 3.69% | 116.5% |
-| Recovery plus housing/service space | 3.55% | 115.0% |
-| Recovery plus housing/service space downside | 3.87% | 117.6% |
-| Replace C19b/C20 plus housing/service space downside | 4.05% | 118.4% |
+| Education reference | 3.40% | 113.6% |
+| Recovery: delay C19b/C20 | 3.40% | 114.5% |
+| Recovery downside | 3.72% | 117.1% |
+| Recovery plus housing/service space | 3.59% | 115.6% |
+| Recovery plus housing/service space downside | 3.91% | 118.1% |
+| Replace C19b/C20 plus housing/service space downside | 4.08% | 118.9% |
 
 The second table solves for nonincreasing debt/GDP in every year 2045–56, with additional net resources phased 2035–44. These are financing requirements after any offsets and protection, not tax rates or scored receipts; SS/HI reforms are not added again. No behavior, inflation or implementation forecast is implied.
 
@@ -87,16 +87,16 @@ Average annual net benefit by quintile, dollars per household. All existing bene
 
 | FY | Q1 | Q2 | Q3 | Q4 |
 | --- | ---: | ---: | ---: | ---: |
-| 2030 | 7,159 | 4,790 | 2,384 | -209 |
-| 2031 | 7,291 | 5,123 | 2,617 | -188 |
-| 2032 | 7,845 | 5,364 | 2,455 | -782 |
-| 2033 | 8,588 | 5,933 | 2,681 | -976 |
-| 2034 | 9,155 | 6,371 | 2,947 | -655 |
-| 2035 | 8,915 | 6,026 | 2,548 | -1,296 |
-| 2036 | 8,464 | 5,849 | 2,404 | -1,535 |
-| 2037 | 8,821 | 6,203 | 2,581 | -1,603 |
-| 2038 | 9,284 | 6,574 | 2,796 | -1,591 |
-| 2039 | 9,674 | 6,871 | 2,956 | -1,603 |
+| 2030 | 7,155 | 4,783 | 2,369 | -239 |
+| 2031 | 7,287 | 5,115 | 2,602 | -219 |
+| 2032 | 7,841 | 5,356 | 2,439 | -814 |
+| 2033 | 8,584 | 5,924 | 2,664 | -1,009 |
+| 2034 | 9,151 | 6,362 | 2,929 | -690 |
+| 2035 | 8,910 | 6,017 | 2,530 | -1,331 |
+| 2036 | 8,460 | 5,840 | 2,386 | -1,572 |
+| 2037 | 8,816 | 6,194 | 2,562 | -1,640 |
+| 2038 | 9,279 | 6,565 | 2,777 | -1,628 |
+| 2039 | 9,669 | 6,861 | 2,937 | -1,641 |
 
 ## Trust-fund redesign comparisons
 
