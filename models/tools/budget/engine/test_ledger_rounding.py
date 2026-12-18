@@ -46,10 +46,12 @@ class LedgerPrecision(unittest.TestCase):
         # 22.38 after the education booking's revenue row, the $500 credit for dependent students (EDU-5.05, -0.02);
         # 22.25 after the HS3-G6 joint re-estimate (DEC-2026-12-17-04): G6 restated (+0.0036), GX (-0.0005), the rates
         # at death (G6D, +0.2203) and HS3 on gains realized in life (HS3L, -0.3484): -0.125;
-        # 22.12 with its $150,000 per-person floor (DEC-2026-12-18-01): G6 0.7036 to 0.5728, GX (+0.0196), G6D 0.2203 to
-        # 0.1995: -0.130
-        self.assertEqual(money_sum(values), 22.12)
-        self.assertEqual(money_sum(reversed(values)), 22.12)
+        # 22.12 with a flat $150,000 per-person floor (DEC-2026-12-18-01 as first recorded): G6 0.7036 to 0.5728, GX (+0.0196), G6D 0.2203 to
+        # 0.1995: -0.130 (that floor never merged);
+        # 21.97 with option D in its place (DEC-2026-12-18-01): G6 0.444, GX -0.4566, G6D 0.1546, the spouse's deferral
+        # and the home cap included: -0.28 against the re-estimate
+        self.assertEqual(money_sum(values), 21.97)
+        self.assertEqual(money_sum(reversed(values)), 21.97)
 
 
 if __name__ == '__main__':
