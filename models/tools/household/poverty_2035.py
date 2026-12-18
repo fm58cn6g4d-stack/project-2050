@@ -150,9 +150,9 @@ COPAY_FREE_LINES = (0.40, 0.20, 0.0)   # three shapes that raise the same money:
 HUD_ELI_SIZE = {1: 0.7, 2: 0.8, 3: 0.9, 4: 1.0, 5: 1.08, 6: 1.16, 7: 1.24, 8: 1.32}   # HUD's income-limit size factors
 HAMFI_OVER_SMI4 = 0.84             # HUD's FY2025 national median family income ($104,200) over HHS's four-person state
                                    # median for FY2025 (about $124,000): AMI from the model's state median (judgment)
-SPM_HOUSING_SHARES = (0.37, 0.42, 0.50)   # the SPM's cap on a housing subsidy, as a share of the threshold: the
-# survey's own assisted renters with children in 2035 put (capped subsidy + 30% of income) / threshold at 0.37 at the
-# median and 0.42 at the 75th percentile (the cap binds for most); 0.50 is the legacy model's input
+SPM_HOUSING_SHARES = (0.42, 0.48, 0.50)   # the SPM's cap on a housing subsidy, as a share of the threshold: the
+# survey's own assisted renters with children in 2035 put (capped subsidy + 30% of 2035 income) / threshold at 0.42 at
+# the median and 0.48 at the 75th percentile (the cap binds for most); 0.50 is the legacy model's input
 # (models/tools/child-poverty/agenda-assumptions.json, housing_threshold_share)
 
 
@@ -253,14 +253,14 @@ def levers(B, by_spm, deduction_change, line200):
         n = max(int(s["numper"]), 1)
         f = HUD_ELI_SIZE.get(n, 1.32 + 0.08 * (n - 8))
         eli = max(0.30 * HAMFI_OVER_SMI4 * L["smi4"] * f, L["fpl"][0] + L["fpl"][1] * (n - 1))
-        if s["tenure"] == 3 and s["housing"] <= 0 and s["numkids"] > 0 and s["totval"] <= eli:
+        if s["tenure"] == 3 and s["housing"] <= 0 and s["numkids"] > 0 and s["totval_y"] <= eli:
             eligible.append(s)
     pool = sum(s["weight"] for s in eligible)
     eligible_ids = {id(s) for s in eligible}
     runs = {}
     for share in SPM_HOUSING_SHARES:
         for s in spm:
-            s["v"] = s["r5"] + (max(share * s["threshold"] - 0.3 * max(s["totval"], 0.0), 0.0) if id(s) in eligible_ids else 0.0)
+            s["v"] = s["r5"] + (max(share * s["threshold"] - 0.3 * max(s["totval_y"], 0.0), 0.0) if id(s) in eligible_ids else 0.0)
         for count_key in ("central", "low", "high", "leased_75"):
             n_award = leased[count_key]
             # (a) the order the program's guidance gives no data for: equal chance for every eligible unit
@@ -268,7 +268,7 @@ def levers(B, by_spm, deduction_change, line200):
             runs[(share, count_key, "equal")] = _mix_rates(spm, "r5", "v", lambda s, p=p: p if id(s) in eligible_ids else 0.0)
             # (b) memo 2 B's order as national guidance, most severe first: proxied by the lowest income against the
             # threshold first, until the count is used
-            ranked = sorted(eligible, key=lambda s: max(s["totval"], 0.0) / s["threshold"])
+            ranked = sorted(eligible, key=lambda s: max(s["totval_y"], 0.0) / s["threshold"])
             take, left = {}, n_award
             for s in ranked:
                 if left <= 0:
@@ -280,7 +280,7 @@ def levers(B, by_spm, deduction_change, line200):
                            runs=runs)
 
     # All three: the lower federal share (no change), full delivery (the central case) and the vouchers' central run
-    out["combined"] = runs[(0.42, "central", "equal")]
+    out["combined"] = runs[(SPM_HOUSING_SHARES[1], "central", "equal")]
     return out
 
 
@@ -363,7 +363,7 @@ def levers_markdown(V):
     chg = lambda x: "%+.2f" % (x - b)       # noqa: E731
     cp, dv, vo = V["copay"], V["delivery"], V["vouchers"]
     runs = vo["runs"]
-    cen = runs[(0.42, "central", "equal")]["children"]
+    cen = runs[(SPM_HOUSING_SHARES[1], "central", "equal")]["children"]
     lo = min(r["children"] for r in runs.values())
     hi = max(r["children"] for r in runs.values())
     sh = cp["shapes"]
@@ -388,10 +388,10 @@ def levers_markdown(V):
           "| 2''. It reaches only families that file today | %s | %s | %.2f | %.0f |"
           % (pct(dv["filers"]["children"]), chg(dv["filers"]["children"]), dv["filers"]["poor_children_m"], dv["filers"]["gap_bn"]),
           "| 3. Housing stage 2's vouchers, equal chance across the eligible (central) | %s | %s | %.2f | %.0f |"
-          % (pct(cen), chg(cen), runs[(0.42, "central", "equal")]["poor_children_m"], runs[(0.42, "central", "equal")]["gap_bn"]),
+          % (pct(cen), chg(cen), runs[(SPM_HOUSING_SHARES[1], "central", "equal")]["poor_children_m"], runs[(SPM_HOUSING_SHARES[1], "central", "equal")]["gap_bn"]),
           "| 3'. The same count, most severe first (lowest income against the line) | %s | %s | %.2f | %.0f |"
-          % (pct(runs[(0.42, "central", "poorest")]["children"]), chg(runs[(0.42, "central", "poorest")]["children"]),
-             runs[(0.42, "central", "poorest")]["poor_children_m"], runs[(0.42, "central", "poorest")]["gap_bn"]),
+          % (pct(runs[(SPM_HOUSING_SHARES[1], "central", "poorest")]["children"]), chg(runs[(SPM_HOUSING_SHARES[1], "central", "poorest")]["children"]),
+             runs[(SPM_HOUSING_SHARES[1], "central", "poorest")]["poor_children_m"], runs[(SPM_HOUSING_SHARES[1], "central", "poorest")]["gap_bn"]),
           "| **All three** (1a, 2 and 3) | **%s** | **%s** | %.2f | %.0f |"
           % (pct(V["combined"]["children"]), chg(V["combined"]["children"]), V["combined"]["poor_children_m"], V["combined"]["gap_bn"]),
           "",
