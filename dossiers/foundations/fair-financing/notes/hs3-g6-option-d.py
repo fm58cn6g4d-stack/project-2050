@@ -70,10 +70,16 @@ def home_spared(cap):
     return 1 - (0.25 / cap) ** (HOME_ALPHA - 1)
 
 
-def design(floor=0.0, rate=1.0, cap=0.0, mu='mid', home='mid'):
+def design(floor=0.0, rate=1.0, cap=0.0, mu='mid', home='mid', portable=False):
     """FY2040 death-gains revenue by case, the base's kept share and the capital-key share k for the household run.
-    The home relief falls on the larger estates (modest homes sit under today's exclusion)."""
+    The home relief falls on the larger estates (modest homes sit under today's exclusion). With portable, the spouse
+    share of estates (SPOUSE_SHARE, taxed at the second death) gets the couple's two floors: twice the floor, phasing
+    out at the same rate (automatic portability; DEC-2026-12-18-01)."""
     kept, low = floor_shares(floor, rate, mu)
+    if portable and floor:
+        s = SPOUSE_SHARE['mid']
+        kept2, low2 = floor_shares(2 * floor, rate, mu)
+        kept, low = (1 - s) * kept + s * kept2, (1 - s) * low + s * low2
     hs = HOME_SHARE[home] * home_spared(cap)
     kept_all = kept - hs
     k = L * low / kept_all / L
@@ -118,7 +124,8 @@ def main():
     ref, _, _ = design()
     ref40 = sum(ref['mid'])
     print('Death-gains revenue at no exemption (G6 net + G6D), FY2040: $%.1fB' % ref40)
-    rows = [('B: flat $150,000 floor', dict(floor=0.15, rate=0))]
+    rows = [('B: flat $150,000 floor', dict(floor=0.15, rate=0)),
+            ('D as booked (DEC-2026-12-18-01)', dict(floor=0.15, rate=0.5, cap=0.5, portable=True))]
     for fl in (0.15, 0.2, 0.25):
         for rt in (1.0, 0.5):
             rows.append(('floor $%dk phasing out at %g' % (fl * 1000, rt), dict(floor=fl, rate=rt)))

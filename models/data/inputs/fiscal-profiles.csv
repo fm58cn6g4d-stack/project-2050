@@ -78,7 +78,7 @@ base revenue,H1b,,rev_individual,,1,rev_individual>gdp,,,,,
 base revenue,G3,,rev_individual,,1,rev_individual,,,,,
 base revenue,G11,,rev_individual,,1,rev_individual>gdp,,,,,"Mark-to-market; the deemed-realization transition is front-loaded in scores, flattened here"
 base revenue,G5,,rev_corporate,,1,rev_corporate,,,,,
-base revenue,G6,,rev_individual,,2,rev_individual>gdp,,,,,
+base revenue,G6,,rev_individual,,1,rev_individual>gdp,,1.011141,,,"G6 (DEC-2026-12-17-04; DEC-2026-12-18-01): shape in fiscal-years.csv, the spouse's deferral; perm the FY2040 share collected over FY2039's (hs3_g6_booking.py)"
 base revenue,G7,,rev_corporate,,1,rev_corporate,,,,,
 base revenue,G8,,rev_individual,,3,rev_individual,,,,,Enforcement yield builds as staff are hired
 base revenue,G9,,rev_individual,,1,rev_individual,,,,,
@@ -172,5 +172,5 @@ bill,EDU-5.06,,out_other_mandatory,,1,gdp,,0.999923,,,The education booking's pa
 bill,EDU-6,,out_disc_nondefense,,1,gdp,2035,0.000000,,,The education booking's path (fiscal-years.csv); perm fitted so FY2040 is the path's
 bill,EDU-10.03,,out_other_mandatory,,1,gdp,,1.000110,,,"The education booking's path (fiscal-years.csv, then fiscal-after.csv to FY2050)"
 base revenue,EDU-5.05,,rev_individual,,1,gdp,,0.963613,,,"The education booking's path (fiscal-years.csv, then fiscal-after.csv to FY2050)"
-base revenue,G6D,,rev_individual,,2,rev_individual>gdp,,,,,"G6D (DEC-2026-12-17-04): G6's profile, its own base (hs3_g6_booking.py)"
+base revenue,G6D,,rev_individual,,1,rev_individual>gdp,,1.011141,,,"G6D (DEC-2026-12-17-04; DEC-2026-12-18-01): shape in fiscal-years.csv, the spouse's deferral; perm the FY2040 share collected over FY2039's (hs3_g6_booking.py)"
 base revenue,HS3L,,rev_individual,,1,rev_individual>gdp,,0.994924,,,"HS3L (DEC-2026-12-17-04): shape in fiscal-years.csv, HS3's less its lifetime yield with the scorers' first years; perm fitted so FY2040 is the re-estimate's (hs3_g6_booking.py)"
