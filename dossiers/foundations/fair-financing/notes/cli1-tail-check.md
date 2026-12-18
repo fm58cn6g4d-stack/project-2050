@@ -21,12 +21,12 @@ The energy model's level differs from the booking's (it counts the standby build
 | | FY2040 | FY2041 | FY2042 | FY2043 | FY2045 | FY2047 | FY2050 | FY2056 | FY2040-56 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | CLI-1 saving | 9.7 | 20.0 | 39.7 | 56.9 | 71.6 | 81.7 | 80.4 | 77.5 | 1,137.0 |
-| General-fund gap, old profile (− is a margin) | −515.6 | −564.2 | −607.2 | −656.6 | −762.5 | −885.2 | −1,060.9 | −1,345.6 | |
-| General-fund gap, corrected | −525.3 | −584.2 | −646.9 | −713.5 | −834.1 | −966.9 | −1,141.3 | −1,423.1 | |
-| Debt, % of GDP, old profile | 112.0 | 111.5 | 111.2 | 110.6 | 109.4 | 108.1 | 105.9 | 102.4 | |
-| Debt, % of GDP, corrected | 111.9 | 111.5 | 111.0 | 110.4 | 109.0 | 107.4 | 104.8 | 100.7 | |
+| General-fund gap, old profile (− is a margin) | −511.3 | −560.0 | −602.9 | −652.4 | −758.5 | −881.5 | −1,057.7 | −1,344.1 | |
+| General-fund gap, corrected | −521.0 | −580.0 | −642.6 | −709.3 | −830.2 | −963.2 | −1,138.0 | −1,421.6 | |
+| Debt, % of GDP, old profile | 112.2 | 111.8 | 111.4 | 110.9 | 109.7 | 108.3 | 106.2 | 102.7 | |
+| Debt, % of GDP, corrected | 112.2 | 111.7 | 111.3 | 110.6 | 109.3 | 107.7 | 105.1 | 101.1 | |
 
-- The tightest year FY2040-56: FY2040 at −515.6 on the old profile; FY2040 at −525.3 corrected.
+- The tightest year FY2040-56: FY2040 at −511.3 on the old profile; FY2040 at −521.0 corrected.
 - Interest is included in the debt figures (the model's own marginal rate).
 
 ## 3. The tier-3 row
