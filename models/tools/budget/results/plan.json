@@ -6,34 +6,34 @@
    "deficit_bn": 79.521
   },
   "2034": {
-   "debt_bn": -3325.028,
-   "debt_gdp": -7.666,
-   "deficit_bn": -1036.36
+   "debt_bn": -3322.501,
+   "debt_gdp": -7.66,
+   "deficit_bn": -1035.673
   },
   "2039": {
-   "debt_bn": -9343.004,
-   "debt_gdp": -17.9,
-   "deficit_bn": -1558.767
+   "debt_bn": -9335.885,
+   "debt_gdp": -17.886,
+   "deficit_bn": -1557.679
   },
   "2040": {
-   "debt_bn": -11236.734,
-   "debt_gdp": -20.745,
-   "deficit_bn": -1893.729
+   "debt_bn": -11228.436,
+   "debt_gdp": -20.729,
+   "deficit_bn": -1892.551
   },
   "2045": {
-   "debt_bn": -23997.82,
-   "debt_gdp": -36.871,
-   "deficit_bn": -3040.694
+   "debt_bn": -23994.855,
+   "debt_gdp": -36.866,
+   "deficit_bn": -3043.207
   },
   "2050": {
-   "debt_bn": -43471.477,
-   "debt_gdp": -55.94,
-   "deficit_bn": -4454.259
+   "debt_bn": -43491.753,
+   "debt_gdp": -55.966,
+   "deficit_bn": -4460.349
   },
   "2056": {
-   "debt_bn": -76598.501,
-   "debt_gdp": -80.049,
-   "deficit_bn": -6417.663
+   "debt_bn": -76671.709,
+   "debt_gdp": -80.125,
+   "deficit_bn": -6428.564
   }
  },
  "current_law": {
@@ -163,10 +163,10 @@
    "models/data/inputs/decided-revenue.csv": "41483cd4f641041de855b2daec7c009eaea6804018934ea5d3b1d2e8a38c1bb6",
    "models/data/inputs/education-adoption.json": "2b23032616ca20953851909751c0354ee6526347f8a7309b21414313d2ecec72",
    "models/data/inputs/excise-offset.csv": "8cc362a5d923b38517a704cfe767364da99bb14871aec80a30ded64c8b337141",
-   "models/data/inputs/fiscal-after.csv": "157a0bddc3dc1717ec89fe4db2f1d52cfd7c5a97ff30b5cb3be7d0d5423eed3f",
+   "models/data/inputs/fiscal-after.csv": "4afe5cba2b57809e3e421b05bc672358048a408cf56daa8d9673ed67d28535b4",
    "models/data/inputs/fiscal-components.csv": "0fb5b9cd7e7b83e00c3c10ceff6ee407d069a64e4e76c33c782b5f17c9009d22",
    "models/data/inputs/fiscal-fy2029.csv": "477f067da63d64ba54d04f6e7f5fa702fcfa469cec4f0de9802a7f70a3a53fb4",
-   "models/data/inputs/fiscal-profiles.csv": "6fe22b8f6029e549c388ac9ca5a82206229422da579b28cc4a10e98499e3f17d",
+   "models/data/inputs/fiscal-profiles.csv": "4e5968a5aec910d24a877f6033ce39859a555b1360a64fee0b55c48e8a92d822",
    "models/data/inputs/fiscal-years.csv": "afd62fb60970eaf80f2e7b249f65398066703c6a2fd62013c72d2a684e7af5b8",
    "models/data/inputs/funds-hi-rates.csv": "2255534360d5f7ef1edbc72078f92fd50d9ee3103fc55c20edd3c7f050c4e776",
    "models/data/inputs/funds-parameters.csv": "dba2cafe82fe689fcc8305f9836d2744719a7f8e7df6920e7c5ec58e1bbb3a4f",
@@ -179,12 +179,12 @@
    "models/data/inputs/funds-ss-ssa-summary.csv": "48c6b349c6ea9db6f9c817c861b828a1128a8d86a00d2750241e50a4542a1c42",
    "models/data/inputs/incidence-keys.csv": "6d2cfc48064be6a2b48e649a20964e875ced07f2c24050bbb373353965d21ee9",
    "models/data/inputs/incidence-phase-in.csv": "c9925b4f684a64bafc5f149a4bd2796261ed5c68f59d0c0ead60c2566c803352",
-   "models/data/inputs/incidence-rows.csv": "0a2bcc38015e0c78eeb773d00e75b7a1022c0b0a8e86acb9507423a8e3c919e5",
+   "models/data/inputs/incidence-rows.csv": "4e3646676ce88db16f645d130165581a0f4d8ec635bec35b244b6e2ded1d3b11",
    "models/data/inputs/ledger-bills.csv": "ac11ca46dcd2d162e0a4b4406de2628732ae2603bf8ac3186290cd948cc2d8f3",
    "models/data/inputs/ledger-conflicts.csv": "0859546aabb45c1157d860ccc0555cf53b541170e9328f72b6707ba1c19c4cff",
-   "models/data/inputs/ledger-cuts.csv": "f771034cd03501050db6de4e1518b8a1acf003f34a6f665d2e0773218d22ecf5",
+   "models/data/inputs/ledger-cuts.csv": "a5059c1485910ba26e9ca6c02bc35fb2a166f5b5fea0ddb6577ad70499208985",
    "models/data/inputs/ledger-dynamic.csv": "45ef0b33105a46f9977dc0a651a87f47beb8a4a1262808613e3b2c808b6b1c2d",
-   "models/data/inputs/ledger-revenue.csv": "e1d94e713f42bfb0996c9c0899bf005fb6a3f7a81413fbf9263ede3bafbed872",
+   "models/data/inputs/ledger-revenue.csv": "14021ee50fcb4e5923259224564c0f587330a9af1ecc63ce96a131ff5e1d462a",
    "models/data/inputs/readme.md": "57a6828ac518e992fe2f0957fa78776a8a91d1d22f940525733b7d1525abcf77",
    "models/data/inputs/recovery-adoption.json": "6fd7e97727fd04bb0fe3c36f85ca7213e05718aa302c501d8ec6d6938e96a0a8",
    "models/data/inputs/scenarios.json": "b8cfcbb54bfecc5ec2e127a61672d52ad0d419368530a231bc8e76b962e9c430",
@@ -226,49 +226,49 @@
    "interest_gdp": 3.737
   },
   "2034": {
-   "debt_bn": 48110.137,
-   "debt_gdp": 110.921,
-   "deficit_bn": 1890.882,
-   "deficit_gdp": 4.36,
+   "debt_bn": 48112.663,
+   "debt_gdp": 110.927,
+   "deficit_bn": 1891.568,
+   "deficit_gdp": 4.361,
    "interest_gdp": 4.229
   },
   "2039": {
-   "debt_bn": 58659.207,
-   "debt_gdp": 112.383,
-   "deficit_bn": 2171.142,
-   "deficit_gdp": 4.16,
-   "interest_gdp": 4.356
+   "debt_bn": 58666.327,
+   "debt_gdp": 112.396,
+   "deficit_bn": 2172.23,
+   "deficit_gdp": 4.162,
+   "interest_gdp": 4.357
   },
   "2040": {
-   "debt_bn": 60665.74,
-   "debt_gdp": 111.998,
-   "deficit_bn": 2006.743,
-   "deficit_gdp": 3.705,
-   "interest_gdp": 4.359
+   "debt_bn": 60674.038,
+   "debt_gdp": 112.013,
+   "deficit_bn": 2007.921,
+   "deficit_gdp": 3.707,
+   "interest_gdp": 4.36
   },
   "2045": {
-   "debt_bn": 70866.314,
-   "debt_gdp": 108.881,
-   "deficit_bn": 2049.585,
-   "deficit_gdp": 3.149,
+   "debt_bn": 70869.278,
+   "debt_gdp": 108.886,
+   "deficit_bn": 2047.072,
+   "deficit_gdp": 3.145,
    "interest_gdp": 4.31
   },
   "2050": {
-   "debt_bn": 81237.207,
-   "debt_gdp": 104.538,
-   "deficit_bn": 2148.548,
-   "deficit_gdp": 2.765,
-   "interest_gdp": 4.159
+   "debt_bn": 81216.931,
+   "debt_gdp": 104.511,
+   "deficit_bn": 2142.458,
+   "deficit_gdp": 2.757,
+   "interest_gdp": 4.158
   },
   "2056": {
-   "debt_bn": 95882.304,
-   "debt_gdp": 100.201,
-   "deficit_bn": 2597.806,
-   "deficit_gdp": 2.715,
-   "interest_gdp": 3.998
+   "debt_bn": 95809.096,
+   "debt_gdp": 100.124,
+   "deficit_bn": 2586.905,
+   "deficit_gdp": 2.703,
+   "interest_gdp": 3.996
   },
   "FY2030-2039": {
-   "deficit_bn": 20384.907
+   "deficit_bn": 20392.026
   }
  },
  "rows": []
