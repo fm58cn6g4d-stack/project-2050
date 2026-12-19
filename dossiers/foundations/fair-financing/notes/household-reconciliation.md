@@ -217,7 +217,7 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | Top-end income, estate and wealth taxes | cost | 5,834.4 | 5,834.4 | 1.00 | G3, G9, G11, G6, G6D, H1b, GX, G10, C18, C35, C38, C39, C41, C43, GXg |
 | P4's top-end measures: the surtax from FY2037, its third point, G11's band and tier | cost | 1,287.8 | 1,287.9 | 1.00 | SURg, SUR3g, G11Tg |
 | IRS enforcement (G8) | cost | 133.9 | 133.9 | 1.00 | G8, IRSa |
-| Health streams and investment-income taxes | cost | 2,423.2 | 2,417.6 | 1.00 | HS1, HS2g, HS3, HS3L, HS4, H1a |
+| Health streams and investment-income taxes | cost | 2,423.2 | 2,412.3 | 1.00 | HS1, HS2g, HS3, HS3L, HS4, H1a |
 | Social Security: SS-1 and the high-base package (taxes) | cost | 5,308.9 | 5,102.1 | 0.96 | O1, O2, SSF |
 | Social Security: benefit changes (SS-3, SS-4) | benefit | 191.5 | 190.0 | 0.99 | F5 |
 | Paid leave contributions (FAM-3) | cost | 1,441.5 | 1,441.5 | 1.00 | P1, LVc |
@@ -301,10 +301,10 @@ Bounded, not keyed:
 
 | | Q1 | Q2 | Q3 | Q4 | Q5 | Top 1% |
 | --- | --- | --- | --- | --- | --- | --- |
-| Q-G without them | +$14,044 | +$12,378 | +$10,630 | +$5,049 | −$68,647 | −$955,597 |
+| Q-G without them | +$14,044 | +$12,378 | +$10,630 | +$5,049 | −$68,629 | −$955,237 |
 | The E rows | +$374 | +$119 | −$193 | −$563 | −$1,219 | +$1,981 |
 | The minimum wage (MW less MWc) | +$419 | +$168 | −$29 | −$217 | −$811 | −$5,895 |
-| **Q-G as booked now** | **+$14,836** | **+$12,665** | **+$10,407** | **+$4,269** | **−$70,677** | **−$959,511** |
+| **Q-G as booked now** | **+$14,836** | **+$12,665** | **+$10,407** | **+$4,269** | **−$70,659** | **−$959,151** |
 
 | E row, $ a household a year (FY2030-39) | Q1 | Q2 | Q3 | Q4 | Q5 | Top 1% |
 | --- | --- | --- | --- | --- | --- | --- |
