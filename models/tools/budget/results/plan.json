@@ -189,7 +189,7 @@
    "models/data/inputs/recovery-adoption.json": "6fd7e97727fd04bb0fe3c36f85ca7213e05718aa302c501d8ec6d6938e96a0a8",
    "models/data/inputs/scenarios.json": "b8cfcbb54bfecc5ec2e127a61672d52ad0d419368530a231bc8e76b962e9c430",
    "models/data/inputs/settlement-paths.csv": "f6a81a7f1d6a0a2efd97a796ed3bc6fab9c5268b8e2a2933832505338690428b",
-   "models/data/inputs/settlement.json": "7420beef1d2c283b57d2edb0031f612282e94baf356b1acb1175a53f55121074",
+   "models/data/inputs/settlement.json": "a96264bd469a4470e8c570fee7d85a242881f5c3da7c687027ed4383076fe960",
    "models/data/inputs/votes-bills.csv": "b789257ed53185ba61bad385bddf7714686d4075ccd2d09064ad8585392db0f4",
    "models/data/inputs/votes-senate.csv": "2ba0d75a064e7c62b69b3e6138374ded3aba32a1bf55f23105c9380f78423611",
    "models/tools/budget/reforms/plan.json": "5951e720456a6a20da21710d76b096fabb6a753faf109373de4e8992ac261984",
