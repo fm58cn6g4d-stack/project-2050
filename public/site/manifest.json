@@ -231,6 +231,10 @@
    "figure": "+14.5",
    "file": "dossiers/foundations/risk/risk-register.md"
   },
+  "risk-14": {
+   "figure": "+1.1",
+   "file": "dossiers/foundations/risk/risk-register.md"
+  },
   "risks-law": {
    "figure": "2",
    "file": "dossiers/foundations/risk/risks.csv"
@@ -285,8 +289,8 @@
   "art/maya-sam-power.svg": "2a77ac79d23c5b631bbd59d2c09f8e1d2f74f9f619e2caf20add50ae89273377",
   "art/maya-sam-transit.svg": "2118b9d8e62d620e22829d450d57b79d552f99b3207c646e3a156dd8756477d7",
   "art/maya-sam-work.svg": "bfe0da8120053b6b34695120c5beb87d8b3442c2146f2bcd43b8c4814562c63a",
-  "claims.html": "6dee53f3de8cdb5794ca94415e00358e8d8949981d80e9c48cf5c1b134ab1fcf",
-  "claims.json": "5c95ad3add3b501c0937ccc9250b2a6fa0a8075d7b643ebdde95d97b4d8b004d",
+  "claims.html": "ccd27a9e9cd45174ad05abaa817c3adcd631e7998a6305d92974af7ec797d351",
+  "claims.json": "36ebbcc3e59c66b696bb1d992c161513dfa2eaae775db61a0e9e4eedf311b8d9",
   "fonts/OFL-atkinson-hyperlegible.txt": "e137caeef2ff7c04fbf87078ad09cf3dcba8a3a58a4aa4e2f399d42c50bc4b18",
   "fonts/OFL-space-grotesk.txt": "18a4de52385f6b988782639d5d0cc1326e5a8c2de9a7f01d7b20d9aedcc60943",
   "fonts/atkinson-hyperlegible-latin-400-italic.woff2": "bc8825fd435d4aa8e31449937826d583a7daaae15a83832c91b38375131ebf08",
@@ -295,7 +299,7 @@
   "fonts/space-grotesk-latin-400-normal.woff2": "65fd17fcbd2e2f522940b5f67ead3d23329e02891aa5495e74d11a499c0b0673",
   "fonts/space-grotesk-latin-700-normal.woff2": "35f8aec56cfd5cbfdb03cc68733a54a0b05bb3617ffcd5fd332badc0b045ca55",
   "index.html": "19365feceafc7f3b740f93c48db30db094da13491f33d9dde68d298a9361b170",
-  "plan.html": "f6ce5fbe28f600750a2874eeb5ab486c4a9bbcf7bcdefd32e7f72b4a1cdea06e",
+  "plan.html": "5e8f97839b776bee993e11e3b9de87a740e1169588bd3e0878607c5940d9e377",
   "site.css": "7b8c6610291f1014697e4ace58ffc272b0b1c7da327ed49f3016e99e78025a26",
   "site.js": "edd18a7c304d674a0760ef1d4e5d372a91ddaee6cbd786dd920d9a89c76f8bfc",
   "toolkit.html": "08d39f6b8aa4361971d0201bf7b013eea57f6877c06642844f1c6c3e0f794921"

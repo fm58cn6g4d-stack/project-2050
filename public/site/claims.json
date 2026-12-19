@@ -3893,6 +3893,21 @@
   {
    "n": 156,
    "kind": "output",
+   "id": "risk-14",
+   "figure": "+1.1",
+   "statement": "RSK-14, the tax on gains at death and HS3 at the joint re-estimate's low end: FY2056 debt, points (risk register)",
+   "source": {
+    "file": "dossiers/foundations/risk/risk-register.md",
+    "kind": "table",
+    "detail": "section \"By size against the debt goal\", row RSK-14, column FY2056 debt, points = +1.1"
+   },
+   "used_in": [
+    "plan open-risks"
+   ]
+  },
+  {
+   "n": 157,
+   "kind": "output",
    "id": "risk-05",
    "figure": "+6.8",
    "statement": "RSK-05, employers pass on only half of their health savings as pay: FY2056 debt, points (risk register)",
@@ -3906,7 +3921,7 @@
    ]
   },
   {
-   "n": 157,
+   "n": 158,
    "kind": "output",
    "id": "risk-06",
    "figure": "+6.5",
@@ -3921,7 +3936,7 @@
    ]
   },
   {
-   "n": 158,
+   "n": 159,
    "kind": "output",
    "id": "risk-08",
    "figure": "+6.2",
@@ -3936,7 +3951,7 @@
    ]
   },
   {
-   "n": 159,
+   "n": 160,
    "kind": "output",
    "id": "risks-total",
    "figure": "14",
@@ -3951,7 +3966,7 @@
    ]
   },
   {
-   "n": 160,
+   "n": 161,
    "kind": "output",
    "id": "risks-law",
    "figure": "2",
@@ -3966,7 +3981,7 @@
    ]
   },
   {
-   "n": 161,
+   "n": 162,
    "kind": "claim",
    "id": "backups-law",
    "basis": "decision",
@@ -3992,7 +4007,7 @@
    ]
   },
   {
-   "n": 162,
+   "n": 163,
    "kind": "output",
    "id": "risks-unsized",
    "figure": "4",
@@ -4007,7 +4022,7 @@
    ]
   },
   {
-   "n": 163,
+   "n": 164,
    "kind": "output",
    "id": "risks-named",
    "figure": "8",
@@ -4022,7 +4037,7 @@
    ]
   },
   {
-   "n": 164,
+   "n": 165,
    "kind": "claim",
    "id": "reserve-trims",
    "basis": "decision",
@@ -4055,7 +4070,7 @@
    ]
   },
   {
-   "n": 165,
+   "n": 166,
    "kind": "claim",
    "id": "ltc-later",
    "basis": "decision",
@@ -4091,7 +4106,7 @@
    ]
   },
   {
-   "n": 166,
+   "n": 167,
    "kind": "claim",
    "id": "levels",
    "basis": "decision",
@@ -4124,7 +4139,7 @@
    ]
   },
   {
-   "n": 167,
+   "n": 168,
    "kind": "output",
    "id": "items-adopted",
    "figure": "351",
@@ -4139,7 +4154,7 @@
    ]
   },
   {
-   "n": 168,
+   "n": 169,
    "kind": "output",
    "id": "items-l3",
    "figure": "88",
@@ -4154,7 +4169,7 @@
    ]
   },
   {
-   "n": 169,
+   "n": 170,
    "kind": "output",
    "id": "items-l2",
    "figure": "147",
@@ -4169,7 +4184,7 @@
    ]
   },
   {
-   "n": 170,
+   "n": 171,
    "kind": "output",
    "id": "items-l1",
    "figure": "116",
@@ -4184,7 +4199,7 @@
    ]
   },
   {
-   "n": 171,
+   "n": 172,
    "kind": "claim",
    "id": "fy2029",
    "basis": "estimate",
@@ -4210,7 +4225,7 @@
    ]
   },
   {
-   "n": 172,
+   "n": 173,
    "kind": "claim",
    "id": "gf-2036",
    "basis": "estimate",
