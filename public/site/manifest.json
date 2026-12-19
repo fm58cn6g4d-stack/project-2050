@@ -12,7 +12,7 @@
    "file": "charter/rules-in-force.md"
   },
   "aim-miss": {
-   "figure": "5.2",
+   "figure": "5.3",
    "file": "derived"
   },
   "b3": {
@@ -40,11 +40,11 @@
    "file": "models/data/whole-federal-budget.csv"
   },
   "debt-2056": {
-   "figure": "100.2%",
+   "figure": "100.3%",
    "file": "models/data/whole-federal-budget.csv"
   },
   "debt-2056-funds": {
-   "figure": "116.5%",
+   "figure": "116.6%",
    "file": "models/data/whole-federal-debt-two-ways.csv"
   },
   "debt-2056-law": {
@@ -64,7 +64,7 @@
    "file": "models/data/whole-federal-budget.csv"
   },
   "deficit-2040-bn": {
-   "figure": "$2,010 billion",
+   "figure": "$2,011 billion",
    "file": "models/data/whole-federal-budget.csv"
   },
   "deficit-2040-law": {
@@ -80,7 +80,7 @@
    "file": "models/data/whole-federal-budget.csv"
   },
   "edu-debt": {
-   "figure": "3.6",
+   "figure": "3.7",
    "file": "derived"
   },
   "edu-debt-before": {
@@ -96,7 +96,7 @@
    "file": "charter/rules-in-force.md"
   },
   "goal-room": {
-   "figure": "-0.2",
+   "figure": "-0.3",
    "file": "derived"
   },
   "hh-q1": {
@@ -289,8 +289,8 @@
   "art/maya-sam-power.svg": "2a77ac79d23c5b631bbd59d2c09f8e1d2f74f9f619e2caf20add50ae89273377",
   "art/maya-sam-transit.svg": "2118b9d8e62d620e22829d450d57b79d552f99b3207c646e3a156dd8756477d7",
   "art/maya-sam-work.svg": "bfe0da8120053b6b34695120c5beb87d8b3442c2146f2bcd43b8c4814562c63a",
-  "claims.html": "ffc399e4b1ebfad698dcbbf081b9dcdaf0687af83cfbcad280b1ad152690891f",
-  "claims.json": "5f2e1346170973676612f587763bd96319a0f97015b5c3e4120eb324600073f1",
+  "claims.html": "f6d739ea71517856c166972dd8d1e1b737ffed46f5b925eefe4a7d915de97d76",
+  "claims.json": "2ed50b33a65bf3b03841862aefee87c9a0d872b3c466eb1fab6a73c3ac3d6d36",
   "fonts/OFL-atkinson-hyperlegible.txt": "e137caeef2ff7c04fbf87078ad09cf3dcba8a3a58a4aa4e2f399d42c50bc4b18",
   "fonts/OFL-space-grotesk.txt": "18a4de52385f6b988782639d5d0cc1326e5a8c2de9a7f01d7b20d9aedcc60943",
   "fonts/atkinson-hyperlegible-latin-400-italic.woff2": "bc8825fd435d4aa8e31449937826d583a7daaae15a83832c91b38375131ebf08",
@@ -298,8 +298,8 @@
   "fonts/atkinson-hyperlegible-latin-700-normal.woff2": "140e2bd25a7315c8a062508391426b0d8c3297400c947b8d847be28f73a199f0",
   "fonts/space-grotesk-latin-400-normal.woff2": "65fd17fcbd2e2f522940b5f67ead3d23329e02891aa5495e74d11a499c0b0673",
   "fonts/space-grotesk-latin-700-normal.woff2": "35f8aec56cfd5cbfdb03cc68733a54a0b05bb3617ffcd5fd332badc0b045ca55",
-  "index.html": "ec943b72828295b12a17a599ed568f4cc9d716b031d80fc1b7e029695b13200c",
-  "plan.html": "8243e8d70eb946187b1ff8ef1602ce35667662c53e843c958280654a8c5c009c",
+  "index.html": "dab79fb60af2a6f23e9282a3b1cfc60ec60cb8962e57b6ffef3a57938a3790d1",
+  "plan.html": "c0609913e4cdf13e99b3699c561deb14b394869f383a43e7d743da947f5d3597",
   "site.css": "7b8c6610291f1014697e4ace58ffc272b0b1c7da327ed49f3016e99e78025a26",
   "site.js": "edd18a7c304d674a0760ef1d4e5d372a91ddaee6cbd786dd920d9a89c76f8bfc",
   "toolkit.html": "08d39f6b8aa4361971d0201bf7b013eea57f6877c06642844f1c6c3e0f794921"
