@@ -48,9 +48,9 @@ Role: the decisions that govern the project now, one line each, by topic. A new 
 | `DEC-2026-11-10-08` | changed | `DEC-2026-12-17-03` | Fuel-tax steps start January 1 |
 | `DEC-2026-11-15-02` | changed | `DEC-2026-12-01-05` | The take-home test's headline is now A2 |
 | `DEC-2026-11-25-13` | changed | `DEC-2026-12-03-01` | 110% by FY2056 is now a milestone on the way to under 100% |
-| `DEC-2026-11-25-31` | changed | `DEC-2026-12-06-03` | the contribution's fixed share is re-founded on the trimmed cost, so health-fund trims lower debt in full |
+| `DEC-2026-11-25-31` | changed | `DEC-2026-12-06-03` | The fixed share is re-founded on the trimmed cost |
 | `DEC-2026-12-01-06` | changed | `DEC-2026-12-04-08` | B3's line is now 3% of income, not 2% |
-| `DEC-2026-12-01-16` | changed | `DEC-2026-12-04-08` | B3's goal stays at 10%, but it counts households losing more than 3% of income, not 2% |
+| `DEC-2026-12-01-16` | changed | `DEC-2026-12-04-08` | B3 counts households losing more than 3% of income, not 2% |
 | `DEC-2026-12-03-03` | superseded | `DEC-2026-12-04-01` | Withdrawn in full: no cushion; Social Security keeps the 75-year test |
 | `DEC-2026-12-03-07` | changed | `DEC-2026-12-04-09` | About $771B, an opt-in condition |
 | `DEC-2026-12-03-08` | changed | `DEC-2026-12-04-07` | The targets are set, as review triggers, not gates |
@@ -67,5 +67,6 @@ Role: the decisions that govern the project now, one line each, by topic. A new 
 | `DEC-2026-12-12-02` | changed | `DEC-2026-12-12-03` | Labeling #698 no longer publishes |
 | `DEC-2026-12-14-07` | changed | `DEC-2026-12-17-01` | Evaluation is a fixed $300M a year |
 | `DEC-2026-12-17-04` | changed | `DEC-2026-12-18-01` | G6 option D |
+| `DEC-2026-12-18-02` | changed | `DEC-2026-12-19-03` | Over 100% up to 100.7% |
 
 When a decision replaces or changes an earlier one, the PR that records it adds a row to `charter/decision-status.csv` and, if the rule above changes, edits `charter/rules-in-force.csv`.

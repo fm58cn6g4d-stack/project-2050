@@ -3,8 +3,8 @@
 
 Role: reads `models/data/budget/accounts/program-stances.csv`, where every outcome-bearing program the plan does not
 replace states its position, and prices each position from the account ledger. Status: the row type, added December 17,
-2026; six stances decided (`DEC-2026-12-01-18`), eight unstated and to come to Espen on one sheet in stage I, each with
-its cost. It books nothing: a stance that costs money is booked by its own plan row (`plan_row`, for example RST-HS),
+2026; six stances decided (`DEC-2026-12-01-18`), and the eight unstated ones decided from the stage I sheet
+(`DEC-2026-12-19-01`). It books nothing: a stance that costs money is booked by its own plan row (`plan_row`, for example RST-HS),
 and a new costly stance is a commitment under the debt-first rule (`DEC-2026-12-04-27`).
 
 A row names the program by an explorer selector (`group:PRG-...` from `groups.csv`, or `acct:<federal account>:<BEA
@@ -123,14 +123,14 @@ def gdp_share_avg(c, X):
     return sum(100.0 * c[y] * 1000 / X.gdp[X.I[y]] for y in YEARS) / len(YEARS)
 
 
-def estimates(X, measure="ba"):
+def estimates(X, measure="ba", rs=None):
     """[(stance_id, option, average % of GDP, FY2056 points, FY2040 points, goal_cost.py's line)] for every priced option
-    of every unstated row; a zero-cost option has no line."""
+    of every unstated row (of `rs`, default the file's rows); a zero-cost option has no line."""
     sys.path.insert(0, os.path.join(ROOT, "models", "tools"))
     import goal_cost as G
     rules = list(csv.DictReader(open(os.path.join(ROOT, G.RULES), encoding="utf-8")))
     out = []
-    for r in rows():
+    for r in (rows() if rs is None else rs):
         if r["stance"] != "unstated":
             continue
         for opt in OPTIONS:
