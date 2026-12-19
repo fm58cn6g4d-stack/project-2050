@@ -28,7 +28,7 @@
   "models/data/fiscal-baseline.csv": "94660448f9e78071a3647351e2467dc28abd2aea9c8923284a82593403b704e7",
   "models/data/inputs/fiscal-after.csv": "59ab661859131c6741f7deba2c684c3715fec60180ea3cd9ae440543d11327de",
   "models/data/inputs/fiscal-components.csv": "0fb5b9cd7e7b83e00c3c10ceff6ee407d069a64e4e76c33c782b5f17c9009d22",
-  "models/data/inputs/fiscal-profiles.csv": "4e5968a5aec910d24a877f6033ce39859a555b1360a64fee0b55c48e8a92d822",
+  "models/data/inputs/fiscal-profiles.csv": "ca8e078b32c1b9f03359f4b6e27e6b39063d66ddbec321c249d7baef081d0154",
   "models/data/inputs/fiscal-years.csv": "92d7955528586ef88067e125a39e40e4bec9a68d13180ca200cba308cf28eeef"
  },
  "ledger": "MOD-budget account ledger (R24.2; policy-to-account allocations, R24.3; account crosswalk, R24.3b)",
