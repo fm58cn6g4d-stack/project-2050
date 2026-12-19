@@ -26,8 +26,8 @@ It books the note's central figures, from `hs3-g6-joint.py` itself, so the booki
   step-up ended), the second half the steady yield (judgment), full from the third. The year before (FY2029, the
   plan's unpriced year) would gain; it is not booked.
 
-Not settled here (DEC-2026-12-17-04): the spousal rule. Deferring the tax to the second death would lower the early years
-and is not priced. The household side (D3): HS3L is on HS3's own key, `inv400k`. G6 and G6D carry the heirs' share the
+The spousal rule is option D's (DEC-2026-12-18-01): gains passing to a spouse are taxed at the second death on carryover
+basis, booked as G6 and G6D's year shape. The household side (D3): HS3L is on HS3's own key, `inv400k`. G6 and G6D carry the heirs' share the
 floor leaves: with no floor, heirs below the top fifth pay about 15% of the tax (the capital key, a proxy;
 hs3-g6-joint.md part 8); under option D the share of the tax on the capital key is the heirs' estates' taxed share over
 the base's (`hs3-g6-option-d.py`), and the rest stays on `death_gains`. The household run (hs3-g6-heirs-memo.md,
@@ -204,7 +204,7 @@ def rows(b):
            dict(id="GX", lo=f"{b['gx']['lo']:g}", mid=f"{b['gx']['mid']:g}", hi=f"{b['gx']['hi']:g}"),
            dict(id="G6D", option=LABELS["G6D"], channel="General fund", lo=f"{b['g6d']['lo']:g}",
                 mid=f"{b['g6d']['mid']:g}", hi=f"{b['g6d']['hi']:g}", in_base="yes", legal_risk="Low",
-                overlap="Net of its own 15% haircut, as GX takes of G6; the spousal rule is not settled",
+                overlap="Net of its own 15% haircut, as GX takes of G6; the spouse's deferral is its year shape (DEC-2026-12-18-01)",
                 source=SOURCE, reaches_middle="no"),
            dict(id="HS3L", option=LABELS["HS3L"], channel="General fund", lo=f"{b['hs3l']['lo']:g}",
                 mid=f"{b['hs3l']['mid']:g}", hi=f"{b['hs3l']['hi']:g}", in_base="yes", legal_risk="Low",

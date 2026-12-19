@@ -149,7 +149,7 @@ The D3 run is the exact one. The scenario rows add the change outside D3's year 
 - F2's margin all but goes.
 - At twice the share, F2 fails.
 
-So the share is **not booked**, and booking 3 waits for Espen: the options, with each one's debt, A2, B3 by year, F2 and checkpoints, are in [`hs3-g6-heirs-memo.md`](hs3-g6-heirs-memo.md). D3 keeps G6, and the new rates-at-death row G6D, on `death_gains`, so no household test moves. The share is carried with the yield risk in RSK-14, for Espen. Two things would shrink it, and weighing them is Espen's, not this note's:
+So the share was **not booked** then (it is now: option D, booked in #730, puts it in D3), and booking 3 waited for Espen: the options, with each one's debt, A2, B3 by year, F2 and checkpoints, are in [`hs3-g6-heirs-memo.md`](hs3-g6-heirs-memo.md). D3 keeps G6, and the new rates-at-death row G6D, on `death_gains`, so no household test moves. The share is carried with the yield risk in RSK-14, for Espen. Two things would shrink it, and weighing them is Espen's, not this note's:
 - the spousal rule, deferral to the second death, which is not settled;
 - part 6's variant 1b, a $250,000 floor.
 
