@@ -642,13 +642,15 @@ def levers(rows=None):
                "capital gains; dividends; investment income; gains; carried interest; millionaire; HS3",
                "HS3 (provisions.csv; health stream c, dossiers/foundations/health-cost-review.md); top_income.py", [
             _p("line", "Income above which gains and dividends are taxed as ordinary income", "$ of AGI (2026 dollars)",
-               "provisions.csv HS3 (above $nM)", "", 400_000, 10_000_000, 50_000, "HS3:rec:1", "threshold",
+               "provisions.csv HS3 (above $nM)", "", 400_000, 10_000_000, 50_000, "HS3:rec:1;HS3L:rec:1", "threshold",
                "live-estimate", indexed=TH_INDEXED,
                per_unit_basis=TH_BASIS + "; " + level_gap(rows, "hs3") + ". A lower line likely raises more than shown: "
                               "the booking's low yield reflects the gains the wealth and mark-to-market taxes (G11, G6) reach "
                               "first, at the very top, so base added below $1M would keep more. The response range uses the "
                               "taxable-income elasticity (0.12-0.40), which can understate gains' realization response (the "
-                              "stack note's part 3.2: about 0.2-1.0)", incidence="HS3"),
+                              "stack note's part 3.2: about 0.2-1.0). The line moves HS3 and its re-estimate together "
+                              "(HS3L, DEC-2026-12-17-04: about $3B in FY2040 on gains realized in life, not $45B), so a "
+                              "new line scales the restated yield (Codex review of #730)", incidence="HS3;HS3L"),
         ]),
     ]
     for lid, (name, area, syn, src) in TIMING.items():
