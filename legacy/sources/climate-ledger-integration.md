@@ -8,9 +8,9 @@ Before: common outputs rebuilt at `ffe461d32dc0f50f58213bcb5347d49343e46611`, be
 | --- | ---: | ---: |
 | DEC FY2040 GF primary gap ($B) | 71.9 | 756.1 |
 | DEC FY2040 GF primary gap (% GDP) | 0.133 | 1.396 |
-| Recovery mature GF gap (% GDP; negative is headroom) | -0.0083 | -1.0057 |
+| Recovery mature GF gap (% GDP; negative is headroom) | -0.0083 | -1.0023 |
 | DEC 2056 debt (% GDP) | 155.7 | 183.5 |
-| Mixed reserve-corridor 2056 debt (% GDP) | 115.3 | 100.1 |
+| Mixed reserve-corridor 2056 debt (% GDP) | 115.3 | 100.2 |
 | Scenario Q, Q4 annual average ($) | 1,261 | 243 |
 | Mixed recovery Q4 FY2039 ($) | -2,906 | -3,892 |
 
