@@ -13,9 +13,9 @@ Booking 3 books the joint re-estimate with option D and its two pay-fors (`DEC-2
 
 | | The re-estimate alone | With D | **With D and its pay-fors (booked)** |
 | --- | ---: | ---: | ---: |
-| FY2040 debt | 111.60% | about 112.31% | **111.98%** |
-| FY2050 debt | 104.15% | — | **104.49%** |
-| FY2056 debt | 99.84% | about 101.41% | **100.13%**: 0.13 point over the goal, accepted for now (`DEC-2026-12-18-02`) |
+| FY2040 debt | 111.60% | about 112.31% | **112.00%** |
+| FY2050 debt | 104.15% | — | **104.54%** |
+| FY2056 debt | 99.84% | about 101.41% | **100.20%**: 0.20 point over the goal, accepted for now (`DEC-2026-12-18-02`) |
 | A2 | 81.7% | | **81.7%** |
 | B3, worst year (the guard: 10.5%) | | | **10.46%** (FY2039); FY2034 10.37, FY2037 10.27, FY2038 10.41 |
 | F2, thinnest | | | **+$202** (Q4, FY2030) |
@@ -26,9 +26,9 @@ Booking 3 books the joint re-estimate with option D and its two pay-fors (`DEC-2
   - The home is exempt up to $500,000 of gain a person, indexed and portable.
 - **The pay-fors.**
   - **The estate tax at 50%, not 45%, on C35.** About $7.7B in FY2040 (range 6.1-9.7): the plan's estate and gift tax (CBO's baseline with the 2025 law undone, plus C35) times 50/45, less avoidance (elasticity 0.16, Kopczuk and Slemrod; range 0-0.3), less the gains tax's larger deduction on taxable estates. Scored in `hs3_g6_booking.py`.
-  - **The AGI surtax's third point at 1.25 points from FY2037.** About $22B in FY2040 (`fiscal_revision.py`).
+  - **The AGI surtax's third point at 1.25 points from FY2037.** About $22B in FY2040 (`fiscal_revision.py`), less about $1.9B the stack cap nets (S04 nets each added surtax point).
 - **Where the figures come from.** "With D" is the full model with both steps, less their quick estimate (−1.29, FY2040 −0.33); a separate run of D alone measured 101.41%.
-- **The checkpoints** reset to the booked path: 111.983% in FY2040 and 104.487% in FY2050.
+- **The checkpoints** reset to the booked path: 111.998% in FY2040 and 104.538% in FY2050.
 
 ## Why it is back
 
