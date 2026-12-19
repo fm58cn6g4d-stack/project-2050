@@ -118,7 +118,7 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | Settlement S01: GX narrowed: no second haircut on H1b's folded half | D3 | 27.9 | 0.0 | 6.5 | 0.0 |
 | Settlement S02: HCA re-derived at $70B in FY2040 | D3 | −70.2 | 0.0 | −16.5 | 0.0 |
 | Settlement S03: HCU's avoidance allowance by tier: 10% on the base rate, 20% on the surcharge | D3 | 376.7 | 0.0 | 63.0 | 0.0 |
-| Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes | D3 | −390.8 | 0.0 | −47.5 | 0.0 |
+| Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes | D3 | −396.1 | 0.0 | −49.4 | 0.0 |
 | Settlement S05: The states' long-term care payment at 90% (HLT-9.09) | D3 | 0.0 | −392.3 | 0.0 | −118.5 |
 | Settlement S06: The health contribution's base rate R raised from 2.25% from 2035 | D3 | 1,533.9 | 0.0 | 347.2 | 0.0 |
 | Settlement S09: Crop insurance reform (REV-SC3) | D3 | 0.0 | −42.9 | 0.0 | −5.0 |
@@ -217,7 +217,7 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | Top-end income, estate and wealth taxes | cost | 5,834.4 | 5,834.4 | 1.00 | G3, G9, G11, G6, G6D, H1b, GX, G10, C18, C35, C38, C39, C41, C43, GXg |
 | P4's top-end measures: the surtax from FY2037, its third point, G11's band and tier | cost | 1,287.8 | 1,287.9 | 1.00 | SURg, SUR3g, G11Tg |
 | IRS enforcement (G8) | cost | 133.9 | 133.9 | 1.00 | G8, IRSa |
-| Health streams and investment-income taxes | cost | 2,428.4 | 2,417.6 | 1.00 | HS1, HS2g, HS3, HS3L, HS4, H1a |
+| Health streams and investment-income taxes | cost | 2,423.2 | 2,417.6 | 1.00 | HS1, HS2g, HS3, HS3L, HS4, H1a |
 | Social Security: SS-1 and the high-base package (taxes) | cost | 5,308.9 | 5,102.1 | 0.96 | O1, O2, SSF |
 | Social Security: benefit changes (SS-3, SS-4) | benefit | 191.5 | 190.0 | 0.99 | F5 |
 | Paid leave contributions (FAM-3) | cost | 1,441.5 | 1,441.5 | 1.00 | P1, LVc |

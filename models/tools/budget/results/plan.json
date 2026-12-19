@@ -11,29 +11,29 @@
    "deficit_bn": -1036.36
   },
   "2039": {
-   "debt_bn": -9348.55,
-   "debt_gdp": -17.91,
-   "deficit_bn": -1560.755
+   "debt_bn": -9343.004,
+   "debt_gdp": -17.9,
+   "deficit_bn": -1558.767
   },
   "2040": {
-   "debt_bn": -11244.419,
-   "debt_gdp": -20.759,
-   "deficit_bn": -1895.868
+   "debt_bn": -11236.734,
+   "debt_gdp": -20.745,
+   "deficit_bn": -1893.729
   },
   "2045": {
-   "debt_bn": -24018.811,
-   "debt_gdp": -36.903,
-   "deficit_bn": -3043.737
+   "debt_bn": -23997.82,
+   "debt_gdp": -36.871,
+   "deficit_bn": -3040.694
   },
   "2050": {
-   "debt_bn": -43511.088,
-   "debt_gdp": -55.991,
-   "deficit_bn": -4458.477
+   "debt_bn": -43471.477,
+   "debt_gdp": -55.94,
+   "deficit_bn": -4454.259
   },
   "2056": {
-   "debt_bn": -76669.72,
-   "debt_gdp": -80.123,
-   "deficit_bn": -6423.764
+   "debt_bn": -76598.501,
+   "debt_gdp": -80.049,
+   "deficit_bn": -6417.663
   }
  },
  "current_law": {
@@ -188,7 +188,7 @@
    "models/data/inputs/readme.md": "57a6828ac518e992fe2f0957fa78776a8a91d1d22f940525733b7d1525abcf77",
    "models/data/inputs/recovery-adoption.json": "6fd7e97727fd04bb0fe3c36f85ca7213e05718aa302c501d8ec6d6938e96a0a8",
    "models/data/inputs/scenarios.json": "b8cfcbb54bfecc5ec2e127a61672d52ad0d419368530a231bc8e76b962e9c430",
-   "models/data/inputs/settlement-paths.csv": "f6a81a7f1d6a0a2efd97a796ed3bc6fab9c5268b8e2a2933832505338690428b",
+   "models/data/inputs/settlement-paths.csv": "40d2cb6768ff2fbf5046b5e90003b5ae24065afdc46ee2e84a1934ab935d0d5f",
    "models/data/inputs/settlement.json": "a96264bd469a4470e8c570fee7d85a242881f5c3da7c687027ed4383076fe960",
    "models/data/inputs/votes-bills.csv": "b789257ed53185ba61bad385bddf7714686d4075ccd2d09064ad8585392db0f4",
    "models/data/inputs/votes-senate.csv": "2ba0d75a064e7c62b69b3e6138374ded3aba32a1bf55f23105c9380f78423611",
@@ -233,42 +233,42 @@
    "interest_gdp": 4.229
   },
   "2039": {
-   "debt_bn": 58653.661,
-   "debt_gdp": 112.372,
-   "deficit_bn": 2169.154,
-   "deficit_gdp": 4.156,
+   "debt_bn": 58659.207,
+   "debt_gdp": 112.383,
+   "deficit_bn": 2171.142,
+   "deficit_gdp": 4.16,
    "interest_gdp": 4.356
   },
   "2040": {
-   "debt_bn": 60658.055,
-   "debt_gdp": 111.983,
-   "deficit_bn": 2004.604,
-   "deficit_gdp": 3.701,
+   "debt_bn": 60665.74,
+   "debt_gdp": 111.998,
+   "deficit_bn": 2006.743,
+   "deficit_gdp": 3.705,
    "interest_gdp": 4.359
   },
   "2045": {
-   "debt_bn": 70845.322,
-   "debt_gdp": 108.849,
-   "deficit_bn": 2046.542,
-   "deficit_gdp": 3.144,
-   "interest_gdp": 4.309
+   "debt_bn": 70866.314,
+   "debt_gdp": 108.881,
+   "deficit_bn": 2049.585,
+   "deficit_gdp": 3.149,
+   "interest_gdp": 4.31
   },
   "2050": {
-   "debt_bn": 81197.597,
-   "debt_gdp": 104.487,
-   "deficit_bn": 2144.33,
-   "deficit_gdp": 2.759,
-   "interest_gdp": 4.157
+   "debt_bn": 81237.207,
+   "debt_gdp": 104.538,
+   "deficit_bn": 2148.548,
+   "deficit_gdp": 2.765,
+   "interest_gdp": 4.159
   },
   "2056": {
-   "debt_bn": 95811.086,
-   "debt_gdp": 100.127,
-   "deficit_bn": 2591.705,
-   "deficit_gdp": 2.708,
-   "interest_gdp": 3.996
+   "debt_bn": 95882.304,
+   "debt_gdp": 100.201,
+   "deficit_bn": 2597.806,
+   "deficit_gdp": 2.715,
+   "interest_gdp": 3.998
   },
   "FY2030-2039": {
-   "deficit_bn": 20379.361
+   "deficit_bn": 20384.907
   }
  },
  "rows": []
