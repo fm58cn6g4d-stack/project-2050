@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-delivery`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.19.0 (2026-12-19)
+
+Booking 3, the HS3-G6 joint re-estimate with G6's option D and its pay-fors (`DEC-2026-12-17-04`, `DEC-2026-12-18-01`, `-02`): the whole budget the model reads follows the booked plan (receipts only). No code or interface change.
+- **Results:** staffing and capacity paths unchanged; the economy block's receipts follow the plan.
+
 ## 0.18.0 (2026-12-17)
 
 The December 17 bookings (#723; `DEC-2026-12-17-01`, `-03`): the model reads the re-booked budget rows (EDU-10.03 smaller; the general fund's transportation draw a little larger with the fuel-tax steps on January 1). The 2029 act's change event says the first 3-cent step follows on January 1. No code or interface change.

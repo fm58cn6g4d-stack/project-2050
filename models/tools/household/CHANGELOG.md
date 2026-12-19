@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-household`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.22.0 (2026-12-19)
+
+Booking 3, the HS3-G6 joint re-estimate with G6's option D and its pay-fors (`DEC-2026-12-17-04`, `DEC-2026-12-18-01`, `-02`): the snapshot ledger follows the booked plan (G6, G6D and HS3L; C35 at a 50% rate; the surtax's third point at 1.25), and D3 puts G6 and G6D's heirs' share on the capital key (0.27) with the spouse's deferral as their year shape. No code or interface change.
+- **Results:** the reconciled Q4 is +$4,269 (was +$4,324). B3 10.46% at worst (FY2039), 7.0% on average; F2's thinnest is Q4 in FY2030 at +$202; A2 81.7% (unchanged).
+
 ## 0.21.0 (2026-12-17)
 
 The December 17 bookings (#723; `DEC-2026-12-17-01`, `-03`): the snapshot ledger follows the booked plan, with EDU-10.03 as a fixed $300M a year from FY2031 and the fuel-tax steps on January 1 (MR1 and MR2 smaller). No code or interface change.
