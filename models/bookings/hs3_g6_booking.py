@@ -300,7 +300,7 @@ def rows(b):
                                **{f"y{y}": f"{f[y] / f[2039]:.4f}" for y in W},
                                "note": ("hs3_g6_booking.py: the share collected with the spouse's deferral "
                                         "(DEC-2026-12-18-01) over FY2039's, as the memo's household runs read it")})
-    after = []
+    after, perms = [], {}
     if b.get("defer"):
         for i in ("G6", "G6D"):
             after.append({"id": i, **{f"y{y}": f"{v:g}" for y, v in b["defer"]["after"][i].items()},
@@ -323,8 +323,12 @@ def rows(b):
             p = sp[i]
             yrs.append({"id": i, **{f"y{y}": f"{r(p[y], 4):g}" for y in W}, "note": notes[i] + " (window)"})
             after.append({"id": i, **{f"y{y}": f"{r(p[y], 4):g}" for y in range(2040, 2057)}, "note": notes[i]})
-            prov.append(dict(id=i, method="years", ramp="1", continues_after_2039=f"{r(p[2040] / p[2039], 6):.6f}"))
-    return led, prof, yrs, inc, prov, cuts, prov_phase, after
+            perm = f"{r(p[2040] / p[2039], 6):.6f}"
+            prov.append(dict(id=i, method="years", ramp="1", continues_after_2039=perm))
+            perms[i] = perm
+    # GX's and C35's perms in fiscal-profiles.csv equal their specs' (test_provisions.py); fiscal-after.csv sets the years
+    prof_other = [dict(table="base revenue", id="GX", perm=perms["GX"]), dict(table="option", id="C35", perm=perms["C35"])] if perms else []
+    return led, prof + prof_other, yrs, inc, prov, cuts, prov_phase, after
 
 
 def write(b):
@@ -335,14 +339,15 @@ def write(b):
     WB._patch(os.path.join(INPUTS, "ledger-cuts.csv"), cuts)
     WB._patch(os.path.join(ROOT, "models", "data", "budget", "provisions.csv"), prov)
     WB._patch(os.path.join(INPUTS, "ledger-revenue.csv"), led)
-    WB._patch(os.path.join(INPUTS, "fiscal-profiles.csv"), prof, match=("table", "base revenue"))
+    for t in ("base revenue", "option"):
+        WB._patch(os.path.join(INPUTS, "fiscal-profiles.csv"), [p for p in prof if p["table"] == t], match=("table", t))
     WB._patch(os.path.join(INPUTS, "fiscal-years.csv"), yrs)
 
 
 def check(b):
     led, prof, yrs, inc, prov, cuts, phase, after = rows(b)
     bad = []
-    for fn, want, match in (("fiscal-after.csv", after, None), ("incidence-rows.csv", inc, None), ("incidence-phase-in.csv", phase, None), ("ledger-cuts.csv", cuts, None), ("../budget/provisions.csv", prov, None), ("ledger-revenue.csv", led, None), ("fiscal-profiles.csv", prof, ("table", "base revenue")),
+    for fn, want, match in (("fiscal-after.csv", after, None), ("incidence-rows.csv", inc, None), ("incidence-phase-in.csv", phase, None), ("ledger-cuts.csv", cuts, None), ("../budget/provisions.csv", prov, None), ("ledger-revenue.csv", led, None), ("fiscal-profiles.csv", [p for p in prof if p["table"] == "base revenue"], ("table", "base revenue")), ("fiscal-profiles.csv", [p for p in prof if p["table"] == "option"], ("table", "option")),
                             ("fiscal-years.csv", yrs, None)):
         have = {(d["id"], d.get(match[0]) if match else None): d for d in csv.DictReader(open(os.path.join(INPUTS, fn)))}
         for w in want:

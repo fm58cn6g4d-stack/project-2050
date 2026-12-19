@@ -100,8 +100,9 @@ EDU_FY2040 = 30.0
 DEC17_FY2040 = 13.8
 DEC17 = {2030: 22.15, 2031: 11.14, 2032: 10.44, 2033: 10.74, 2034: 11.04, 2035: 11.33, 2036: 11.64, 2037: 11.91, 2038: 12.17, 2039: 12.44}   # the re-estimate's rows by year (fiscal model); the two small bookings are inside the delta
 # G6's option D and the estate tax at 50% (DEC-2026-12-18-01, -02; the surtax's quarter point is a settlement item, after
-# this path): +$21.5B in FY2040 on the gap before the settlement, by year from the full model's run
-DEC18_FY2040 = 21.5
+# this path): +$21.5B in FY2040 on the gap before the settlement, by year from the full model's run; +$25.0B with
+# #730's review fixes (the estate step's deduction on the gains tax paid and on its own path, GX on G6's change by year)
+DEC18_FY2040 = 25.0
 DEC18 = {2030: 9.94, 2031: 26.62, 2032: 25.42, 2033: 24.49, 2034: 23.72, 2035: 23.10, 2036: 22.59, 2037: 22.23, 2038: 21.98, 2039: 21.80}
 EDU = {2030: 5.96, 2031: 21.01, 2032: 18.4, 2033: 40.64, 2034: 41.04, 2035: 27.38, 2036: 27.65, 2037: 28.19, 2038: 28.75, 2039: 29.35}   # by year (the fund's bridge grant carries its increase through FY2035)
 IMM1_ONBUDGET_FY2040 = 2.1      # I1 A: IMM-1's status line on CBO's on-budget figure, FY2040 (DEC-2026-11-25-27; immigration_booking.py)

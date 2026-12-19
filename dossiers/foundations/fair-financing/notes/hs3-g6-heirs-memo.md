@@ -14,8 +14,8 @@ Booking 3 books the joint re-estimate with option D and its two pay-fors (`DEC-2
 | | The re-estimate alone | With D | **With D and its pay-fors (booked)** |
 | --- | ---: | ---: | ---: |
 | FY2040 debt | 111.60% | about 112.33% | **112.04%** |
-| FY2050 debt | 104.15% | — | **104.56%** |
-| FY2056 debt | 99.84% | about 101.34% | **100.20%**: 0.20 point over the goal, accepted for now (`DEC-2026-12-18-02`) |
+| FY2050 debt | 104.15% | — | **104.62%** |
+| FY2056 debt | 99.84% | about 101.38% | **100.30%**: 0.30 point over the goal, accepted for now (`DEC-2026-12-18-02`) |
 | A2 | 81.7% | | **81.7%** |
 | B3, worst year (the guard: 10.5%) | | | **10.46%** (FY2039); FY2034 10.37, FY2037 10.27, FY2038 10.41 |
 | F2, thinnest | | | **+$202** (Q4, FY2030) |
@@ -25,16 +25,17 @@ Booking 3 books the joint re-estimate with option D and its two pay-fors (`DEC-2
   - A surviving spouse defers on carryover basis, with QTIP trusts and qualified domestic trusts as today; the unused floor and home cap pass to the survivor automatically.
   - The home is exempt up to $500,000 of gain a person, indexed and portable.
 - **The pay-fors.**
-  - **The estate tax at 50%, not 45%, on C35.** About $6.5B in FY2040 (range 4.8-8.4): the plan's estate and gift tax (CBO's baseline with the 2025 law undone, plus C35) times 50/45, less avoidance (elasticity 0.16, Kopczuk and Slemrod; range 0-0.3), less the gains tax's larger deduction on taxable estates. Scored in `hs3_g6_booking.py`. The deduction is on the gains tax paid, before today's estate-tax deduction trims it, not on the revenue already net of it (Codex review of #730): $7.7B (range 6.1-9.7) before that fix.
+  - **The estate tax at 50%, not 45%, on C35.** About $6.7B in FY2040 (range 5.0-8.6), on its own scored path: the plan's estate and gift tax (CBO's baseline with the 2025 law undone, plus C35) times 50/45, less avoidance (elasticity 0.16, Kopczuk and Slemrod; range 0-0.3), less the gains tax's larger deduction on taxable estates. Scored in `hs3_g6_booking.py`. The deduction is on the gains tax paid, before today's estate-tax deduction trims it, not on the revenue already net of it (Codex review of #730): $7.7B (range 6.1-9.7) before that fix. The step books on its own path by year; C35's GDP-plus-2 profile would have made it about $7.5B in FY2040.
   - **The AGI surtax's third point at 1.25 points from FY2037.** About $22B in FY2040 (`fiscal_revision.py`), less about $1.9B the stack cap nets (S04 nets each added surtax point).
 - **Where the figures come from.** "With D" is the full model with both steps, less their quick estimate (−1.29, FY2040 −0.33); a separate run of D alone, before the review's fixes, measured 101.41%.
-- **The review's fixes** (Codex's findings on #730). The three on D's pricing, measured together on the full model: FY2056 −0.077 point, FY2040 +0.015, FY2050 −0.027. The fourth, on the estate step, below: FY2056 +0.072, FY2040 +0.023, FY2050 +0.051.
+- **The review's fixes** (Codex's findings on #730). The three on D's pricing, measured together on the full model: FY2056 −0.077 point, FY2040 +0.015, FY2050 −0.027. The fourth, on the estate step, below: FY2056 +0.072, FY2040 +0.023, FY2050 +0.051. The last two, GX and C35 on their own annual paths, below: FY2056 +0.105 together (GX about +0.039, C35 about +0.066 by rule of thumb), FY2040 +0.002, FY2050 +0.054.
   - **The deferral after FY2040.** The booking had held the share collected at FY2040's 82.6% for good. It keeps rising as survivors die, to 88.0% by FY2056, and now does (`fiscal-after.csv`, FY2040-56). About −0.11 point of FY2056 debt by rule of thumb; FY2040 does not move.
   - **The home cap is portable, as the floor is.** The spouse share now gets two home caps ($1M) at the second death, as `DEC-2026-12-18-01` says. About $0.9B a year in FY2040 terms: +0.04 point (FY2040 +0.014). The heirs' share on the capital key moves from 0.272 to 0.275.
   - **HS3's $1M band under the phase-out.** The band had been placed at the floor plus $1M of gains, as if the floor were flat. Under D the floor is gone well below $1M, so the band starts at $1M of gains, and the taxed gains above it cannot exceed every estate's gains above $1M. That lowers G6D by about $0.2B in FY2040: +0.01 point (FY2040 +0.003). The review thread expected the opposite sign; the old reading counted more gains above the line than there are.
   - Together D's death-gains revenue in FY2040 is $91.0B, not $92.1B, before the deferral's year shape.
   - **The estate step's deduction is on the gains tax paid.** G6 and G6D are revenue already net of today's estate-tax deduction; the estate deducts the gains tax it pays, $130B in FY2040 before the deferral, not $91B. So the 5-point step's larger deduction is about $4.3B, not $3.0B, and the step raises about $6.5B, not $7.7B.
-- **The checkpoints** reset to the booked path: 112.036% in FY2040 and 104.562% in FY2050 (111.998% and 104.538% before the review's fixes).
+  - **GX and C35 on their own annual paths.** GX's restatement is now 15% of G6's change in each year, following G6's half first year, deferral and later recovery, not the window change spread on GX's flat ramp. C35 keeps E1 on its GDP-plus-2 profile and adds the 50% step's own scored amounts by year, about $6.7B in FY2040.
+- **The checkpoints** reset to the booked path: 112.038% in FY2040 and 104.616% in FY2050 (111.998% and 104.538% before the review's fixes).
 
 ## Why it is back
 

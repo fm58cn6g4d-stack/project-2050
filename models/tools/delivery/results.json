@@ -10185,7 +10185,7 @@
     "r_broad": 48.834,
     "r_business": 264.507,
     "r_health_swap": 0.0,
-    "r_high": 497.777
+    "r_high": 497.959
    },
    "2031": {
     "o_abroad": 6.225,
@@ -10199,7 +10199,7 @@
     "r_broad": 287.773,
     "r_business": 315.219,
     "r_health_swap": 325.886,
-    "r_high": 1005.271
+    "r_high": 1006.14
    },
    "2032": {
     "o_abroad": 9.548,
@@ -10213,7 +10213,7 @@
     "r_broad": 389.876,
     "r_business": 326.07,
     "r_health_swap": 451.358,
-    "r_high": 1049.8
+    "r_high": 1050.407
    },
    "2033": {
     "o_abroad": 9.764,
@@ -10227,7 +10227,7 @@
     "r_broad": 551.79,
     "r_business": 336.765,
     "r_health_swap": 884.275,
-    "r_high": 1092.9
+    "r_high": 1093.301
    },
    "2034": {
     "o_abroad": 9.984,
@@ -10241,7 +10241,7 @@
     "r_broad": 721.127,
     "r_business": 346.191,
     "r_health_swap": 1501.688,
-    "r_high": 1143.527
+    "r_high": 1143.775
    },
    "2035": {
     "o_abroad": 10.21,
@@ -10255,7 +10255,7 @@
     "r_broad": 1042.976,
     "r_business": 355.587,
     "r_health_swap": 2228.21,
-    "r_high": 1193.456
+    "r_high": 1193.646
    },
    "2036": {
     "o_abroad": 10.441,
@@ -10269,7 +10269,7 @@
     "r_broad": 1254.186,
     "r_business": 370.436,
     "r_health_swap": 2440.626,
-    "r_high": 1242.742
+    "r_high": 1242.608
    },
    "2037": {
     "o_abroad": 10.681,
@@ -10283,7 +10283,7 @@
     "r_broad": 1395.319,
     "r_business": 383.606,
     "r_health_swap": 2570.425,
-    "r_high": 1591.866
+    "r_high": 1591.408
    },
    "2038": {
     "o_abroad": 10.927,
@@ -10297,7 +10297,7 @@
     "r_broad": 1444.834,
     "r_business": 397.595,
     "r_health_swap": 2708.394,
-    "r_high": 1670.716
+    "r_high": 1669.927
    },
    "2039": {
     "o_abroad": 11.178,
@@ -10311,7 +10311,7 @@
     "r_broad": 1497.158,
     "r_business": 415.625,
     "r_health_swap": 2853.943,
-    "r_high": 1752.301
+    "r_high": 1751.185
    },
    "2040": {
     "o_abroad": 11.435,
@@ -10325,7 +10325,7 @@
     "r_broad": 1588.637,
     "r_business": 433.444,
     "r_health_swap": 3007.644,
-    "r_high": 1853.448
+    "r_high": 1852.01
    }
   },
   "cases": {
@@ -10355,158 +10355,158 @@
       "tax_pull_bn": 70.315
      },
      "2030": {
-      "demand_push_pct": 1.843,
+      "demand_push_pct": 1.842,
       "excess_pct": 1.032,
       "flag": "raised",
       "impulse_pct": 1.032,
-      "interest_cost_of_one_point_bn": 409.254,
+      "interest_cost_of_one_point_bn": 409.252,
       "output_gap_pct": 0.0,
       "real_claim_bn": 282.025,
       "real_claim_pct": 0.754,
       "rough_inflation_pts": 0.155,
       "rough_policy_rate_pts": 0.748,
       "spending_push_bn": 959.864,
-      "tax_pull_bn": 271.074
+      "tax_pull_bn": 271.138
      },
      "2031": {
-      "demand_push_pct": 1.296,
-      "excess_pct": -0.746,
+      "demand_push_pct": 1.295,
+      "excess_pct": -0.747,
       "flag": "low",
-      "impulse_pct": -0.546,
-      "interest_cost_of_one_point_bn": 425.024,
+      "impulse_pct": -0.547,
+      "interest_cost_of_one_point_bn": 425.013,
       "output_gap_pct": -0.2,
       "real_claim_bn": 356.667,
       "real_claim_pct": 0.917,
       "rough_inflation_pts": 0.0,
       "rough_policy_rate_pts": 0.0,
       "spending_push_bn": 1471.175,
-      "tax_pull_bn": 967.182
+      "tax_pull_bn": 967.486
      },
      "2032": {
       "demand_push_pct": 1.731,
       "excess_pct": 0.135,
       "flag": "low",
       "impulse_pct": 0.435,
-      "interest_cost_of_one_point_bn": 442.818,
+      "interest_cost_of_one_point_bn": 442.801,
       "output_gap_pct": -0.3,
       "real_claim_bn": 446.058,
       "real_claim_pct": 1.104,
       "rough_inflation_pts": 0.02,
       "rough_policy_rate_pts": 0.098,
       "spending_push_bn": 1889.321,
-      "tax_pull_bn": 1189.755
+      "tax_pull_bn": 1189.968
      },
      "2033": {
-      "demand_push_pct": 1.759,
-      "excess_pct": -0.373,
+      "demand_push_pct": 1.758,
+      "excess_pct": -0.372,
       "flag": "low",
-      "impulse_pct": 0.027,
-      "interest_cost_of_one_point_bn": 462.932,
+      "impulse_pct": 0.028,
+      "interest_cost_of_one_point_bn": 462.91,
       "output_gap_pct": -0.4,
       "real_claim_bn": 498.795,
       "real_claim_pct": 1.188,
       "rough_inflation_pts": 0.0,
       "rough_policy_rate_pts": 0.0,
       "spending_push_bn": 2480.504,
-      "tax_pull_bn": 1742.326
+      "tax_pull_bn": 1742.466
      },
      "2034": {
       "demand_push_pct": 1.526,
-      "excess_pct": -0.733,
+      "excess_pct": -0.732,
       "flag": "low",
-      "impulse_pct": -0.233,
-      "interest_cost_of_one_point_bn": 481.169,
+      "impulse_pct": -0.232,
+      "interest_cost_of_one_point_bn": 481.144,
       "output_gap_pct": -0.5,
       "real_claim_bn": 553.489,
       "real_claim_pct": 1.27,
       "rough_inflation_pts": 0.0,
       "rough_policy_rate_pts": 0.0,
       "spending_push_bn": 3135.066,
-      "tax_pull_bn": 2470.006
+      "tax_pull_bn": 2470.093
      },
      "2035": {
       "demand_push_pct": 1.749,
       "excess_pct": -0.277,
       "flag": "low",
       "impulse_pct": 0.223,
-      "interest_cost_of_one_point_bn": 499.573,
+      "interest_cost_of_one_point_bn": 499.544,
       "output_gap_pct": -0.5,
       "real_claim_bn": 560.829,
       "real_claim_pct": 1.24,
       "rough_inflation_pts": 0.0,
       "rough_policy_rate_pts": 0.0,
       "spending_push_bn": 4224.041,
-      "tax_pull_bn": 3432.894
+      "tax_pull_bn": 3432.961
      },
      "2036": {
       "demand_push_pct": 2.409,
       "excess_pct": 0.16,
       "flag": "low",
       "impulse_pct": 0.66,
-      "interest_cost_of_one_point_bn": 523.105,
+      "interest_cost_of_one_point_bn": 523.077,
       "output_gap_pct": -0.5,
       "real_claim_bn": 681.767,
       "real_claim_pct": 1.452,
       "rough_inflation_pts": 0.024,
       "rough_policy_rate_pts": 0.116,
       "spending_push_bn": 4965.248,
-      "tax_pull_bn": 3834.378
+      "tax_pull_bn": 3834.331
      },
      "2037": {
-      "demand_push_pct": 2.143,
+      "demand_push_pct": 2.144,
       "excess_pct": -0.765,
       "flag": "low",
       "impulse_pct": -0.265,
-      "interest_cost_of_one_point_bn": 543.812,
+      "interest_cost_of_one_point_bn": 543.787,
       "output_gap_pct": -0.5,
       "real_claim_bn": 743.883,
       "real_claim_pct": 1.527,
       "rough_inflation_pts": 0.0,
       "rough_policy_rate_pts": 0.0,
       "spending_push_bn": 5247.206,
-      "tax_pull_bn": 4203.044
+      "tax_pull_bn": 4202.884
      },
      "2038": {
       "demand_push_pct": 2.12,
-      "excess_pct": -0.524,
+      "excess_pct": -0.523,
       "flag": "low",
-      "impulse_pct": -0.024,
-      "interest_cost_of_one_point_bn": 565.21,
+      "impulse_pct": -0.023,
+      "interest_cost_of_one_point_bn": 565.192,
       "output_gap_pct": -0.5,
       "real_claim_bn": 784.543,
       "real_claim_pct": 1.552,
       "rough_inflation_pts": 0.0,
       "rough_policy_rate_pts": 0.0,
       "spending_push_bn": 5473.775,
-      "tax_pull_bn": 4402.175
+      "tax_pull_bn": 4401.899
      },
      "2039": {
       "demand_push_pct": 2.029,
       "excess_pct": -0.591,
       "flag": "low",
       "impulse_pct": -0.091,
-      "interest_cost_of_one_point_bn": 586.773,
+      "interest_cost_of_one_point_bn": 586.766,
       "output_gap_pct": -0.5,
       "real_claim_bn": 812.561,
       "real_claim_pct": 1.549,
       "rough_inflation_pts": 0.0,
       "rough_policy_rate_pts": 0.0,
       "spending_push_bn": 5676.659,
-      "tax_pull_bn": 4612.422
+      "tax_pull_bn": 4612.031
      },
      "2040": {
-      "demand_push_pct": 1.648,
+      "demand_push_pct": 1.649,
       "excess_pct": -0.881,
       "flag": "low",
       "impulse_pct": -0.381,
-      "interest_cost_of_one_point_bn": 606.867,
+      "interest_cost_of_one_point_bn": 606.874,
       "output_gap_pct": -0.5,
       "real_claim_bn": 767.797,
       "real_claim_pct": 1.41,
       "rough_inflation_pts": 0.0,
       "rough_policy_rate_pts": 0.0,
       "spending_push_bn": 5769.017,
-      "tax_pull_bn": 4872.048
+      "tax_pull_bn": 4871.545
      }
     }
    },
@@ -10533,158 +10533,158 @@
       "tax_pull_bn": 120.54
      },
      "2030": {
-      "demand_push_pct": -0.423,
+      "demand_push_pct": -0.424,
       "excess_pct": -0.413,
       "flag": "low",
       "impulse_pct": -0.413,
-      "interest_cost_of_one_point_bn": 409.254,
+      "interest_cost_of_one_point_bn": 409.252,
       "output_gap_pct": 0.0,
       "real_claim_bn": 211.519,
       "real_claim_pct": 0.566,
       "rough_inflation_pts": 0.0,
       "rough_policy_rate_pts": 0.0,
       "spending_push_bn": 319.444,
-      "tax_pull_bn": 477.72
+      "tax_pull_bn": 477.83
      },
      "2031": {
-      "demand_push_pct": -1.829,
-      "excess_pct": -1.605,
+      "demand_push_pct": -1.83,
+      "excess_pct": -1.606,
       "flag": "low",
-      "impulse_pct": -1.405,
-      "interest_cost_of_one_point_bn": 425.024,
+      "impulse_pct": -1.406,
+      "interest_cost_of_one_point_bn": 425.013,
       "output_gap_pct": -0.2,
       "real_claim_bn": 267.5,
       "real_claim_pct": 0.688,
       "rough_inflation_pts": 0.0,
       "rough_policy_rate_pts": 0.0,
       "spending_push_bn": 938.762,
-      "tax_pull_bn": 1649.739
+      "tax_pull_bn": 1650.261
      },
      "2032": {
       "demand_push_pct": -1.818,
-      "excess_pct": -0.289,
+      "excess_pct": -0.288,
       "flag": "low",
-      "impulse_pct": 0.011,
-      "interest_cost_of_one_point_bn": 442.818,
+      "impulse_pct": 0.012,
+      "interest_cost_of_one_point_bn": 442.801,
       "output_gap_pct": -0.3,
       "real_claim_bn": 334.544,
       "real_claim_pct": 0.828,
       "rough_inflation_pts": 0.0,
       "rough_policy_rate_pts": 0.0,
       "spending_push_bn": 1287.702,
-      "tax_pull_bn": 2022.16
+      "tax_pull_bn": 2022.524
      },
      "2033": {
-      "demand_push_pct": -2.257,
-      "excess_pct": -0.84,
+      "demand_push_pct": -2.258,
+      "excess_pct": -0.839,
       "flag": "low",
-      "impulse_pct": -0.44,
-      "interest_cost_of_one_point_bn": 462.932,
+      "impulse_pct": -0.439,
+      "interest_cost_of_one_point_bn": 462.91,
       "output_gap_pct": -0.4,
       "real_claim_bn": 374.097,
       "real_claim_pct": 0.891,
       "rough_inflation_pts": 0.0,
       "rough_policy_rate_pts": 0.0,
       "spending_push_bn": 1997.027,
-      "tax_pull_bn": 2944.543
+      "tax_pull_bn": 2944.783
      },
      "2034": {
       "demand_push_pct": -2.931,
       "excess_pct": -1.173,
       "flag": "low",
       "impulse_pct": -0.673,
-      "interest_cost_of_one_point_bn": 481.169,
+      "interest_cost_of_one_point_bn": 481.144,
       "output_gap_pct": -0.5,
       "real_claim_bn": 415.117,
       "real_claim_pct": 0.952,
       "rough_inflation_pts": 0.0,
       "rough_policy_rate_pts": 0.0,
       "spending_push_bn": 2881.537,
-      "tax_pull_bn": 4158.815
+      "tax_pull_bn": 4158.964
      },
      "2035": {
-      "demand_push_pct": -3.127,
+      "demand_push_pct": -3.128,
       "excess_pct": -0.697,
       "flag": "low",
       "impulse_pct": -0.197,
-      "interest_cost_of_one_point_bn": 499.573,
+      "interest_cost_of_one_point_bn": 499.544,
       "output_gap_pct": -0.5,
       "real_claim_bn": 420.622,
       "real_claim_pct": 0.93,
       "rough_inflation_pts": 0.0,
       "rough_policy_rate_pts": 0.0,
       "spending_push_bn": 4350.341,
-      "tax_pull_bn": 5765.087
+      "tax_pull_bn": 5765.201
      },
      "2036": {
       "demand_push_pct": -3.054,
       "excess_pct": -0.426,
       "flag": "low",
       "impulse_pct": 0.074,
-      "interest_cost_of_one_point_bn": 523.105,
+      "interest_cost_of_one_point_bn": 523.077,
       "output_gap_pct": -0.5,
       "real_claim_bn": 511.325,
       "real_claim_pct": 1.089,
       "rough_inflation_pts": 0.0,
       "rough_policy_rate_pts": 0.0,
       "spending_push_bn": 5002.343,
-      "tax_pull_bn": 6436.038
+      "tax_pull_bn": 6435.957
      },
      "2037": {
       "demand_push_pct": -3.769,
       "excess_pct": -1.215,
       "flag": "low",
       "impulse_pct": -0.715,
-      "interest_cost_of_one_point_bn": 543.812,
+      "interest_cost_of_one_point_bn": 543.787,
       "output_gap_pct": -0.5,
       "real_claim_bn": 557.913,
       "real_claim_pct": 1.145,
       "rough_inflation_pts": 0.0,
       "rough_policy_rate_pts": 0.0,
       "spending_push_bn": 5220.888,
-      "tax_pull_bn": 7057.178
+      "tax_pull_bn": 7056.903
      },
      "2038": {
-      "demand_push_pct": -3.859,
+      "demand_push_pct": -3.858,
       "excess_pct": -0.59,
       "flag": "low",
       "impulse_pct": -0.09,
-      "interest_cost_of_one_point_bn": 565.21,
+      "interest_cost_of_one_point_bn": 565.192,
       "output_gap_pct": -0.5,
       "real_claim_bn": 588.407,
       "real_claim_pct": 1.164,
       "rough_inflation_pts": 0.0,
       "rough_policy_rate_pts": 0.0,
       "spending_push_bn": 5440.252,
-      "tax_pull_bn": 7391.31
+      "tax_pull_bn": 7390.836
      },
      "2039": {
-      "demand_push_pct": -4.022,
+      "demand_push_pct": -4.021,
       "excess_pct": -0.663,
       "flag": "low",
       "impulse_pct": -0.163,
-      "interest_cost_of_one_point_bn": 586.773,
+      "interest_cost_of_one_point_bn": 586.766,
       "output_gap_pct": -0.5,
       "real_claim_bn": 609.421,
       "real_claim_pct": 1.162,
       "rough_inflation_pts": 0.0,
       "rough_policy_rate_pts": 0.0,
       "spending_push_bn": 5634.23,
-      "tax_pull_bn": 7744.283
+      "tax_pull_bn": 7743.613
      },
      "2040": {
-      "demand_push_pct": -4.344,
+      "demand_push_pct": -4.343,
       "excess_pct": -0.822,
       "flag": "low",
       "impulse_pct": -0.322,
-      "interest_cost_of_one_point_bn": 606.867,
+      "interest_cost_of_one_point_bn": 606.874,
       "output_gap_pct": -0.5,
       "real_claim_bn": 575.848,
       "real_claim_pct": 1.058,
       "rough_inflation_pts": 0.0,
       "rough_policy_rate_pts": 0.0,
       "spending_push_bn": 5814.765,
-      "tax_pull_bn": 8179.868
+      "tax_pull_bn": 8179.005
      }
     }
    },
@@ -10718,154 +10718,154 @@
       "excess_pct": 2.476,
       "flag": "raised",
       "impulse_pct": 2.476,
-      "interest_cost_of_one_point_bn": 409.254,
+      "interest_cost_of_one_point_bn": 409.252,
       "output_gap_pct": 0.0,
       "real_claim_bn": 352.532,
       "real_claim_pct": 0.943,
       "rough_inflation_pts": 0.619,
       "rough_policy_rate_pts": 2.167,
       "spending_push_bn": 1600.284,
-      "tax_pull_bn": 64.428
+      "tax_pull_bn": 64.446
      },
      "2031": {
       "demand_push_pct": 4.421,
       "excess_pct": 0.112,
       "flag": "low",
       "impulse_pct": 0.312,
-      "interest_cost_of_one_point_bn": 425.024,
+      "interest_cost_of_one_point_bn": 425.013,
       "output_gap_pct": -0.2,
       "real_claim_bn": 445.834,
       "real_claim_pct": 1.147,
       "rough_inflation_pts": 0.028,
       "rough_policy_rate_pts": 0.098,
       "spending_push_bn": 2003.588,
-      "tax_pull_bn": 284.625
+      "tax_pull_bn": 284.712
      },
      "2032": {
       "demand_push_pct": 5.28,
       "excess_pct": 0.559,
       "flag": "low",
       "impulse_pct": 0.859,
-      "interest_cost_of_one_point_bn": 442.818,
+      "interest_cost_of_one_point_bn": 442.801,
       "output_gap_pct": -0.3,
       "real_claim_bn": 557.573,
       "real_claim_pct": 1.38,
       "rough_inflation_pts": 0.14,
       "rough_policy_rate_pts": 0.489,
       "spending_push_bn": 2490.94,
-      "tax_pull_bn": 357.35
+      "tax_pull_bn": 357.411
      },
      "2033": {
       "demand_push_pct": 5.775,
       "excess_pct": 0.095,
       "flag": "low",
       "impulse_pct": 0.495,
-      "interest_cost_of_one_point_bn": 462.932,
+      "interest_cost_of_one_point_bn": 462.91,
       "output_gap_pct": -0.4,
       "real_claim_bn": 623.494,
       "real_claim_pct": 1.485,
       "rough_inflation_pts": 0.024,
       "rough_policy_rate_pts": 0.083,
       "spending_push_bn": 2963.98,
-      "tax_pull_bn": 540.109
+      "tax_pull_bn": 540.149
      },
      "2034": {
       "demand_push_pct": 5.983,
       "excess_pct": -0.292,
       "flag": "low",
       "impulse_pct": 0.208,
-      "interest_cost_of_one_point_bn": 481.169,
+      "interest_cost_of_one_point_bn": 481.144,
       "output_gap_pct": -0.5,
       "real_claim_bn": 691.861,
       "real_claim_pct": 1.587,
       "rough_inflation_pts": 0.0,
       "rough_policy_rate_pts": 0.0,
       "spending_push_bn": 3388.595,
-      "tax_pull_bn": 781.197
+      "tax_pull_bn": 781.222
      },
      "2035": {
       "demand_push_pct": 6.625,
       "excess_pct": 0.143,
       "flag": "low",
       "impulse_pct": 0.643,
-      "interest_cost_of_one_point_bn": 499.573,
+      "interest_cost_of_one_point_bn": 499.544,
       "output_gap_pct": -0.5,
       "real_claim_bn": 701.037,
       "real_claim_pct": 1.55,
       "rough_inflation_pts": 0.036,
       "rough_policy_rate_pts": 0.125,
       "spending_push_bn": 4097.741,
-      "tax_pull_bn": 1100.701
+      "tax_pull_bn": 1100.72
      },
      "2036": {
       "demand_push_pct": 7.872,
       "excess_pct": 0.746,
       "flag": "low",
       "impulse_pct": 1.246,
-      "interest_cost_of_one_point_bn": 523.105,
+      "interest_cost_of_one_point_bn": 523.077,
       "output_gap_pct": -0.5,
       "real_claim_bn": 852.208,
       "real_claim_pct": 1.815,
       "rough_inflation_pts": 0.187,
       "rough_policy_rate_pts": 0.653,
       "spending_push_bn": 4928.153,
-      "tax_pull_bn": 1232.718
+      "tax_pull_bn": 1232.704
      },
      "2037": {
       "demand_push_pct": 8.056,
-      "excess_pct": -0.316,
+      "excess_pct": -0.315,
       "flag": "low",
-      "impulse_pct": 0.184,
-      "interest_cost_of_one_point_bn": 543.812,
+      "impulse_pct": 0.185,
+      "interest_cost_of_one_point_bn": 543.787,
       "output_gap_pct": -0.5,
       "real_claim_bn": 929.854,
       "real_claim_pct": 1.909,
       "rough_inflation_pts": 0.0,
       "rough_policy_rate_pts": 0.0,
       "spending_push_bn": 5273.523,
-      "tax_pull_bn": 1348.91
+      "tax_pull_bn": 1348.864
      },
      "2038": {
       "demand_push_pct": 8.099,
       "excess_pct": -0.457,
       "flag": "low",
       "impulse_pct": 0.043,
-      "interest_cost_of_one_point_bn": 565.21,
+      "interest_cost_of_one_point_bn": 565.192,
       "output_gap_pct": -0.5,
       "real_claim_bn": 980.679,
       "real_claim_pct": 1.94,
       "rough_inflation_pts": 0.0,
       "rough_policy_rate_pts": 0.0,
       "spending_push_bn": 5507.298,
-      "tax_pull_bn": 1413.04
+      "tax_pull_bn": 1412.961
      },
      "2039": {
       "demand_push_pct": 8.08,
       "excess_pct": -0.519,
       "flag": "low",
       "impulse_pct": -0.019,
-      "interest_cost_of_one_point_bn": 586.773,
+      "interest_cost_of_one_point_bn": 586.766,
       "output_gap_pct": -0.5,
       "real_claim_bn": 1015.701,
       "real_claim_pct": 1.936,
       "rough_inflation_pts": 0.0,
       "rough_policy_rate_pts": 0.0,
       "spending_push_bn": 5719.088,
-      "tax_pull_bn": 1480.561
+      "tax_pull_bn": 1480.449
      },
      "2040": {
       "demand_push_pct": 7.64,
       "excess_pct": -0.94,
       "flag": "low",
       "impulse_pct": -0.44,
-      "interest_cost_of_one_point_bn": 606.867,
+      "interest_cost_of_one_point_bn": 606.874,
       "output_gap_pct": -0.5,
       "real_claim_bn": 959.746,
       "real_claim_pct": 1.763,
       "rough_inflation_pts": 0.0,
       "rough_policy_rate_pts": 0.0,
       "spending_push_bn": 5723.269,
-      "tax_pull_bn": 1564.229
+      "tax_pull_bn": 1564.085
      }
     }
    }
@@ -10937,10 +10937,10 @@
   "commit": null,
   "disclaimer": "Project 2050 analysis of the evidence: not an official score or a benefit determination. It never stands in for a CBO or JCT estimate or for an agency's decision on an individual case.",
   "inputs": {
-   "legacy/sources/recovery-budget-audit.csv": "1fa377763602f68458d2c659427c711d80cc742b555b58592d4ff2c272392ceb",
+   "legacy/sources/recovery-budget-audit.csv": "c9f5871a511a13465d29a5092aca6f8f7acd390c965c60203ac5e05c58a01eaa",
    "models/data/cbo/economic_economic_projections_fiscal_2026-02.csv": "b157c22a34225d153c4182e701163db837bc5129850b4375b2b01015a1833d87",
    "models/data/cbo/economic_long_term_economic_levels_2026-02.csv": "94f7ccc10117dd72407129b1a33e903ff0e9c0b8c78d81639dc53261ff7205fe",
-   "models/data/whole-federal-budget.csv": "4f78b2ea648df9409270b72ec1eab55f2845fb2a01642d3f947e1b9ceb92d7fb",
+   "models/data/whole-federal-budget.csv": "c0d0d3684edeef219d3fa9cb6f231e2541c14b70bd1888c63b3743490c9cab77",
    "models/tools/delivery/agency_hiring.csv": "c476d75b9bf7b97c5f8fb78edadea17e701f24ba3e6b1bb403bfa8dba64eddba",
    "models/tools/delivery/baaja_agencies.csv": "0d232b1105b6afb14366619382f1a05ab036d6579dfc428e7d170d1269640857",
    "models/tools/delivery/baaja_paths.csv": "983f257f52e86fa380f8d7f33cf230447738aa25c3a16bbfd8740a2bf4c207c2",

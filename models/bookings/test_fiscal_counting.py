@@ -125,7 +125,7 @@ class Counting(unittest.TestCase):
         # its own scored path (fiscal-years.csv and fiscal-after.csv, hs3_g6_booking.py shaped_paths(); Codex review of
         # #730), so C35's row as a whole no longer grows at exactly this rate
         e1 = 0.15
-        p = fiscal.row_path(self.B, -e1, prof)
+        p = fiscal.row_path(self.B, -e1, dict(prof, perm=1.0))   # the profile as E1 was booked (perm 1; the row's perm is its years path's)
         self.assertAlmostEqual(sum(p[y] for y in W), -e1 * 1000, places=6)
         whole = fiscal.row_path(self.B, -self.cuts["C35"]["saves_tn"], prof, "C35")
         self.assertAlmostEqual(sum(whole[y] for y in W), -self.cuts["C35"]["saves_tn"] * 1000, places=6)
