@@ -49,9 +49,11 @@ class LedgerPrecision(unittest.TestCase):
         # 22.12 with a flat $150,000 per-person floor (DEC-2026-12-18-01 as first recorded): G6 0.7036 to 0.5728, GX (+0.0196), G6D 0.2203 to
         # 0.1995: -0.130 (that floor never merged);
         # 21.97 with option D in its place (DEC-2026-12-18-01): G6 0.444, GX -0.4566, G6D 0.1546, the spouse's deferral
-        # and the home cap included: -0.28 against the re-estimate
-        self.assertEqual(money_sum(values), 21.97)
-        self.assertEqual(money_sum(reversed(values)), 21.97)
+        # and the home cap included: -0.28 against the re-estimate;
+        # 21.96 after #730's review fixed D's pricing (DEC-2026-12-18-01: the home cap portable as the floor is, the
+        # $1M band read on the phased-out exemption): G6 0.4397, GX -0.456, G6D 0.152: -0.006 (21.97 before)
+        self.assertEqual(money_sum(values), 21.96)
+        self.assertEqual(money_sum(reversed(values)), 21.96)
 
 
 if __name__ == '__main__':

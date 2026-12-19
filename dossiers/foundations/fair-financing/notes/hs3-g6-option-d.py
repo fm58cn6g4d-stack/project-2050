@@ -70,17 +70,39 @@ def home_spared(cap):
     return 1 - (0.25 / cap) ** (HOME_ALPHA - 1)
 
 
+def line_exemption(floor, rate):
+    """The exemption left to an estate whose taxed gains reach $1M, where HS3's ordinary rate starts on the last return.
+    A flat floor keeps it all; under a phase-out it is zero once the floor is gone below $1M of gains (D: gone at
+    $450,000, or $900,000 with the doubled portable floor)."""
+    if not floor:
+        return 0.0
+    if not rate:
+        return floor
+    g = (1 + floor * (1 + rate)) / (1 + rate)      # gains g with g - exemption(g) = $1M
+    return exemption(g, floor, rate)
+
+
 def design(floor=0.0, rate=1.0, cap=0.0, mu='mid', home='mid', portable=False):
     """FY2040 death-gains revenue by case, the base's kept share and the capital-key share k for the household run.
     The home relief falls on the larger estates (modest homes sit under today's exclusion). With portable, the spouse
-    share of estates (SPOUSE_SHARE, taxed at the second death) gets the couple's two floors: twice the floor, phasing
-    out at the same rate (automatic portability; DEC-2026-12-18-01)."""
+    share of estates (SPOUSE_SHARE, taxed at the second death) gets the couple's two floors and two home caps: twice
+    the floor, phasing out at the same rate, and twice the cap (automatic portability of both; DEC-2026-12-18-01;
+    Codex review of #730, finding 2).
+    The ordinary rate's band (HS3's 18.6 points above $1M) is read on the exemption left at $1M of taxed gains, not
+    the floor: under a phase-out it is zero there, so the band starts at $1M of gains (Codex review of #730, finding
+    3). Its share is the taxed gains above that line over this design's taxed base before the home relief, which
+    takes from both in proportion."""
     kept, low = floor_shares(floor, rate, mu)
+    above = J.kept(line_exemption(floor, rate) + 1)
+    spared = home_spared(cap)
     if portable and floor:
         s = SPOUSE_SHARE['mid']
         kept2, low2 = floor_shares(2 * floor, rate, mu)
         kept, low = (1 - s) * kept + s * kept2, (1 - s) * low + s * low2
-    hs = HOME_SHARE[home] * home_spared(cap)
+        above = (1 - s) * above + s * J.kept(line_exemption(2 * floor, rate) + 1)
+        spared = (1 - s) * spared + s * home_spared(2 * cap if cap else cap)
+    line_share = above / kept
+    hs = HOME_SHARE[home] * spared
     kept_all = kept - hs
     k = L * low / kept_all / L
     out = {}
@@ -88,7 +110,7 @@ def design(floor=0.0, rate=1.0, cap=0.0, mu='mid', home='mid', portable=False):
         base = J.JCT40[c] * kept_all
         g6 = base * (1 - J.ESTATE_TRIM[c]) * (1 - J.GX)
         gross = J.JCT40[c] * kept_all / J.JCT_NET[c]
-        pts = 0.186 * J.above_line_share(floor) + 0.032
+        pts = 0.186 * line_share + 0.032
         extra = gross * pts / 0.238 * J.EXTRA_KEPT[c] * (1 - J.EXTRA_DEDUCT[c]) * (1 - J.GX)
         out[c] = (g6, extra)
     return out, kept_all, k

@@ -70,12 +70,12 @@ class Revision(unittest.TestCase):
         # care delays (batch 3b, DEC-2026-12-04-15, -16, -50) to 4.37%, and the restorations' re-estimates (RF-493, RF-496)
         # to 4.39%, and the states' payment at 90% with the holdout states' gap (batch 4, DEC-2026-12-04-09, -12) to 5.91%, and the other
         # decided items (batch 5) to 6.04%, and G11's band and tier (batch 6, S24, which stays in the plan without G24 B;
-        # the surtax's earlier start and third point leave with G24 B's sources) to 5.11%, and P4's trims (batches 7-9, DEC-2026-12-06-02) to 0.01%, the search's floor: the booked path meets 110% without a plug (5.11 before them), and the education booking (stage I step I-4) to 0.21% (0.41% on its first-dollar draft), and EDU-10.03's fixed amount (DEC-2026-12-17-01) to 0.20%, and the fuel-tax steps on January 1 (DEC-2026-12-17-03) to 0.21%, and the HS3-G6 joint re-estimate (DEC-2026-12-17-04) to 0.48%, and G6's option D with the estate step (DEC-2026-12-18-01, -02; the surtax's quarter point leaves with G24 B's sources here) to 0.95% (0.93% before the stack cap netted the added quarter point).
+        # the surtax's earlier start and third point leave with G24 B's sources) to 5.11%, and P4's trims (batches 7-9, DEC-2026-12-06-02) to 0.01%, the search's floor: the booked path meets 110% without a plug (5.11 before them), and the education booking (stage I step I-4) to 0.21% (0.41% on its first-dollar draft), and EDU-10.03's fixed amount (DEC-2026-12-17-01) to 0.20%, and the fuel-tax steps on January 1 (DEC-2026-12-17-03) to 0.21%, and the HS3-G6 joint re-estimate (DEC-2026-12-17-04) to 0.48%, and G6's option D with the estate step (DEC-2026-12-18-01, -02; the surtax's quarter point leaves with G24 B's sources here) to 0.95% (0.93% before the stack cap netted the added quarter point), and #730's review fixes to D's pricing (DEC-2026-12-18-01: the deferral's rising share after FY2040, the portable home cap, the $1M band on the phased-out exemption) to 0.93% (0.95 before).
         # Information only:
         # preserve the decided 2.88% VAT and the unchanged
         # 110% debt goal, reporting its miss.
         bk, pp = D['bk'], D['pp']
-        self.assertEqual(R.plug_rate(bk, D['B']['ph3'], D['G']['B']['goal'], R.BOOKED_MIX, 'VAT', R.VAT_START, pp), 0.95)
+        self.assertEqual(R.plug_rate(bk, D['B']['ph3'], D['G']['B']['goal'], R.BOOKED_MIX, 'VAT', R.VAT_START, pp), 0.93)
         self.assertEqual(R.VAT_RATE, 2.88)
         b = R.booking()
         mix = D['M'][('B', '2')]

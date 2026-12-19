@@ -13,9 +13,9 @@ Booking 3 books the joint re-estimate with option D and its two pay-fors (`DEC-2
 
 | | The re-estimate alone | With D | **With D and its pay-fors (booked)** |
 | --- | ---: | ---: | ---: |
-| FY2040 debt | 111.60% | about 112.31% | **112.00%** |
-| FY2050 debt | 104.15% | — | **104.54%** |
-| FY2056 debt | 99.84% | about 101.41% | **100.20%**: 0.20 point over the goal, accepted for now (`DEC-2026-12-18-02`) |
+| FY2040 debt | 111.60% | about 112.33% | **112.01%** |
+| FY2050 debt | 104.15% | — | **104.51%** |
+| FY2056 debt | 99.84% | about 101.34% | **100.12%**: 0.12 point over the goal, accepted for now (`DEC-2026-12-18-02`) |
 | A2 | 81.7% | | **81.7%** |
 | B3, worst year (the guard: 10.5%) | | | **10.46%** (FY2039); FY2034 10.37, FY2037 10.27, FY2038 10.41 |
 | F2, thinnest | | | **+$202** (Q4, FY2030) |
@@ -27,8 +27,13 @@ Booking 3 books the joint re-estimate with option D and its two pay-fors (`DEC-2
 - **The pay-fors.**
   - **The estate tax at 50%, not 45%, on C35.** About $7.7B in FY2040 (range 6.1-9.7): the plan's estate and gift tax (CBO's baseline with the 2025 law undone, plus C35) times 50/45, less avoidance (elasticity 0.16, Kopczuk and Slemrod; range 0-0.3), less the gains tax's larger deduction on taxable estates. Scored in `hs3_g6_booking.py`.
   - **The AGI surtax's third point at 1.25 points from FY2037.** About $22B in FY2040 (`fiscal_revision.py`), less about $1.9B the stack cap nets (S04 nets each added surtax point).
-- **Where the figures come from.** "With D" is the full model with both steps, less their quick estimate (−1.29, FY2040 −0.33); a separate run of D alone measured 101.41%.
-- **The checkpoints** reset to the booked path: 111.998% in FY2040 and 104.538% in FY2050.
+- **Where the figures come from.** "With D" is the full model with both steps, less their quick estimate (−1.29, FY2040 −0.33); a separate run of D alone, before the review's fixes, measured 101.41%.
+- **The review's fixes** (Codex's three findings on #730), measured together on the full model: FY2056 −0.077 point, FY2040 +0.015, FY2050 −0.027.
+  - **The deferral after FY2040.** The booking had held the share collected at FY2040's 82.6% for good. It keeps rising as survivors die, to 88.0% by FY2056, and now does (`fiscal-after.csv`, FY2040-56). About −0.11 point of FY2056 debt by rule of thumb; FY2040 does not move.
+  - **The home cap is portable, as the floor is.** The spouse share now gets two home caps ($1M) at the second death, as `DEC-2026-12-18-01` says. About $0.9B a year in FY2040 terms: +0.04 point (FY2040 +0.014). The heirs' share on the capital key moves from 0.272 to 0.275.
+  - **HS3's $1M band under the phase-out.** The band had been placed at the floor plus $1M of gains, as if the floor were flat. Under D the floor is gone well below $1M, so the band starts at $1M of gains, and the taxed gains above it cannot exceed every estate's gains above $1M. That lowers G6D by about $0.2B in FY2040: +0.01 point (FY2040 +0.003). The review thread expected the opposite sign; the old reading counted more gains above the line than there are.
+  - Together D's death-gains revenue in FY2040 is $91.0B, not $92.1B, before the deferral's year shape.
+- **The checkpoints** reset to the booked path: 112.013% in FY2040 and 104.511% in FY2050 (111.998% and 104.538% before the review's fixes).
 
 ## Why it is back
 
@@ -252,7 +257,7 @@ Espen chose D with the spouse rule, "conformed to current practice and reasonabl
 | Spouse | The marital deduction is unlimited for a U.S.-citizen spouse (IRC §2056). Today both deaths also step basis up (§1014) | No tax at the first death. The survivor keeps the original basis and the gains are taxed at the second death (Treasury's FY2022 design) | As priced: about +1.0 point |
 | Trusts for a spouse | A QTIP trust qualifies for the deduction (§2056(b)(7)) | Qualifies for deferral the same way | Inside the 30-50% spouse-share range; no change |
 | A spouse who is not a citizen | No deduction unless the property goes to a qualified domestic trust (§2056(d), §2056A) | The same: deferral only through such a trust | A little cheaper (a small share); not repriced |
-| Unused floor | Today the unused estate-tax exemption passes to the survivor, but only by election on a timely estate return (§2010(c)(4)-(5); a late election allowed up to five years) | **Reasonable evolution:** the unused floor and home cap pass to the survivor automatically, with no return, since nothing is filed at the first death | **+$2.1B in FY2040, about +0.1 point** (on the spouse share, at the second death) |
+| Unused floor | Today the unused estate-tax exemption passes to the survivor, but only by election on a timely estate return (§2010(c)(4)-(5); a late election allowed up to five years) | **Reasonable evolution:** the unused floor and home cap pass to the survivor automatically, with no return, since nothing is filed at the first death | **+$3.0B in FY2040, about +0.15 point** with the home cap portable too (on the spouse share, at the second death; +$2.1B for the floor alone, as first priced here; Codex review of #730) |
 | Home | $250,000 a person of home gain excluded on a sale; a surviving spouse keeps $500,000 for two years (§121(b)(4)) | $500,000 a person at death: $250,000 from 1997 carried to today's prices, then indexed; portable, so $1M a couple | As priced: $4.3B, about +0.2 |
 | Community property | Both halves step up at the first death (§1014(b)(6)) | Carryover basis at the first death in every state, so couples are treated alike | No cost change (no tax at the first death either way) |
 | Phase-out | No counterpart | Kept at 50 cents a dollar, about 40% in the band | As priced |

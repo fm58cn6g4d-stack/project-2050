@@ -13,7 +13,8 @@ It books the note's central figures, from `hs3-g6-joint.py` itself, so the booki
   excluded; family farms and closely held businesses deferred while the family keeps them, not forgiven
   (DEC-2026-12-17-04). Its dollars are JCT's option 51 (alternative 2) carried to FY2040, times the share of the base
   D leaves taxed (`hs3-g6-option-d.py`), less the plan's larger estate-tax deduction. GX keeps its 15% of it. The
-  deferral is a year shape (fiscal-years.csv): about 64% of the tax is collected in FY2030, 82% by FY2039.
+  deferral is a year shape (fiscal-years.csv): about 64% of the tax is collected in FY2030, 82% by FY2039; after the
+  window the collected share keeps rising as survivors die, to 88% by FY2056 (fiscal-after.csv, FY2040-56).
 - **G6D, the plan's rates on gains taxed at death, under its own label.** HS3's ordinary rate above $1M (the line falling at
   $1M of gains), C18's 2 points and H1b's 1.2 points on the deemed gains of the last return, which no row booked (G6 was
   scored at 23.8% and HS3 is net of G6): $28.8B in FY2040 (19.9-41.3), net of its own 15% overlap haircut, as GX takes
@@ -140,8 +141,10 @@ def booking():
     hs3l_40 = cases["mid"][2] - hs3_40
     hs3l_perm = hs3l_40 / (hs3l_years[-1] * g[2040] / g[2039])   # row_path: FY2039 x perm x growth
     # The spouse's deferral (DEC-2026-12-18-01): G6 and G6D follow G6's profile (a half year in FY2030, then growth)
-    # times the share collected each year; their window totals fall by the weighted share, and FY2040 on carries the
-    # FY2040 share (perm = f(2040) / f(2039)).
+    # times the share collected each year; their window totals fall by the weighted share. FY2040 is FY2039 x perm
+    # (f(2040) / f(2039)) x growth; from FY2041 the share keeps rising as survivors' deferred gains come due, so each
+    # year carries f(y) / f(2040) on top (fiscal-after.csv, FY2040-56; Codex review of #730, finding 1). A single perm
+    # held the share at FY2040's 82.6% for good, against 88.0% by FY2056.
     defer = None
     if DEFER:
         f = D.deferral_factors()
@@ -151,7 +154,14 @@ def booking():
         g6d = {k: r(v * w, 4) for k, v in g6d.items()}
         dg6 = g6["mid"] - g6_mid
         gx = {k: r(GX_BEFORE[k] - J.GX * dg6, 4) for k in ("lo", "mid", "hi")}
-        defer = dict(years=[r(shape[y] * f[y], 5) for y in W], perm=r(f[2040] / f[2039], 6), w=w, f2040=f[2040])
+        years = [r(shape[y] * f[y], 5) for y in W]
+        defer = dict(years=years, perm=r(f[2040] / f[2039], 6), w=w, f2040=f[2040])
+        # fiscal-after.csv: the row's FY2039 (fiscal-model.py, years path: the shape scaled to the ledger's mid,
+        # revenue negative) grown with the row's index, times the collected share over FY2039's
+        defer["after"] = {}
+        for i, mid in (("G6", g6["mid"]), ("G6D", g6d["mid"])):
+            out39 = years[-1] * (-mid * 1000 / sum(years))
+            defer["after"][i] = {y: r(out39 * f[y] / f[2039] * g[y] / g[2039], 4) for y in range(2040, 2057)}
     return dict(g6=g6, gx=gx, g6d=g6d, defer=defer, hs3l=dict(lo=r(ledger["lo"], 4), mid=r(ledger["mid"], 4), hi=r(ledger["hi"], 4)),
                 hs3l_years=hs3l_years, hs3l_perm=r(hs3l_perm, 6), hs3_perm=perm,
                 fy2040=dict(G6=g6_new40, G6_net=cases["mid"][0], G6D=cases["mid"][1], HS3_life=cases["mid"][2],
@@ -234,7 +244,8 @@ def rows(b):
             prof.append(dict(table="base revenue", id=i, kind="", cat="rev_individual", start="", ramp="1", grow=GROW,
                              end="", perm=perm, fade="", unified_zero="",
                              basis=f"{i} (DEC-2026-12-17-04; DEC-2026-12-18-01): shape in fiscal-years.csv, the spouse's "
-                                   "deferral; perm the FY2040 share collected over FY2039's (hs3_g6_booking.py)"))
+                                   "deferral; perm the FY2040 share collected over FY2039's; FY2040-56 in fiscal-after.csv, "
+                                   "the share still rising (hs3_g6_booking.py)"))
             prov.append(dict(id=i, method="years", ramp="1", continues_after_2039=perm,
                              asm_ids="ASM-WINDOW ASM-SIGN ASM-INCREMENT ASM-CALIB-MID ASM-PROF-YEARS"))
     if b.get("defer"):
@@ -244,13 +255,23 @@ def rows(b):
                                **{f"y{y}": f"{f[y] / f[2039]:.4f}" for y in W},
                                "note": ("hs3_g6_booking.py: the share collected with the spouse's deferral "
                                         "(DEC-2026-12-18-01) over FY2039's, as the memo's household runs read it")})
+    after = []
+    if b.get("defer"):
+        for i in ("G6", "G6D"):
+            after.append({"id": i, **{f"y{y}": f"{v:g}" for y, v in b["defer"]["after"][i].items()},
+                          "note": (f"{i} after the window with the spouse's deferral (DEC-2026-12-18-01): FY2039 grown with "
+                                   "the row's index, times the share collected over FY2039's, which rises from 82.6% in "
+                                   "FY2040 to 88.0% in FY2056 as survivors' deferred gains come due (hs3-g6-option-d.py "
+                                   "deferral_factors; Codex review of #730, finding 1). hs3_g6_booking.py; $B, revenue "
+                                   "negative")})
     est = estate_step(b)["mid"]["window"]
     cuts = [dict(id="C35", change=C35_CHANGE, saves_tn=f"{r(E1_BEFORE['mid'] + est, 4):g}")]
-    return led, prof, yrs, inc, prov, cuts, prov_phase
+    return led, prof, yrs, inc, prov, cuts, prov_phase, after
 
 
 def write(b):
-    led, prof, yrs, inc, prov, cuts, phase = rows(b)
+    led, prof, yrs, inc, prov, cuts, phase, after = rows(b)
+    WB._patch(os.path.join(INPUTS, "fiscal-after.csv"), after)
     WB._patch(os.path.join(INPUTS, "incidence-rows.csv"), inc)
     WB._patch(os.path.join(INPUTS, "incidence-phase-in.csv"), phase)
     WB._patch(os.path.join(INPUTS, "ledger-cuts.csv"), cuts)
@@ -261,9 +282,9 @@ def write(b):
 
 
 def check(b):
-    led, prof, yrs, inc, prov, cuts, phase = rows(b)
+    led, prof, yrs, inc, prov, cuts, phase, after = rows(b)
     bad = []
-    for fn, want, match in (("incidence-rows.csv", inc, None), ("incidence-phase-in.csv", phase, None), ("ledger-cuts.csv", cuts, None), ("../budget/provisions.csv", prov, None), ("ledger-revenue.csv", led, None), ("fiscal-profiles.csv", prof, ("table", "base revenue")),
+    for fn, want, match in (("fiscal-after.csv", after, None), ("incidence-rows.csv", inc, None), ("incidence-phase-in.csv", phase, None), ("ledger-cuts.csv", cuts, None), ("../budget/provisions.csv", prov, None), ("ledger-revenue.csv", led, None), ("fiscal-profiles.csv", prof, ("table", "base revenue")),
                             ("fiscal-years.csv", yrs, None)):
         have = {(d["id"], d.get(match[0]) if match else None): d for d in csv.DictReader(open(os.path.join(INPUTS, fn)))}
         for w in want:
