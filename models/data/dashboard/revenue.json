@@ -1101,7 +1101,7 @@
   "in_base": "Yes",
   "reaches_middle": "No",
   "legal_risk": "Low",
-  "overlap": "Net of its own 15% haircut, as GX takes of G6; the spousal rule is not settled",
+  "overlap": "Net of its own 15% haircut, as GX takes of G6; the spouse's deferral is its year shape (DEC-2026-12-18-01)",
   "source": "dossiers/foundations/fair-financing/notes/hs3-g6-joint.md parts 4-7; models/bookings/hs3_g6_booking.py"
  },
  {

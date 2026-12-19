@@ -20768,7 +20768,7 @@
     "models/tools/inputs.py": "b3729bfe51f592a0b9540e0bd9fd2ab42081e439a470ed13ed6e97aa706df96b",
     "models/tools/budget/engine/fiscal-profiles.py": "fc33a46ecb2ddeeb6e4d5ec74089ea7f9526e5da21702518f0eebd0959a9343d",
     "models/data/fiscal-baseline.csv": "94660448f9e78071a3647351e2467dc28abd2aea9c8923284a82593403b704e7",
-    "build/ledger.json": "000ea808abf8cb1276bcdebba51c3f2d55ce4c83676729060e81b1719347425b",
+    "build/ledger.json": "4a021d08681fd2b2dd76229d15efdc6d440c664c443d920166a72455866b462b",
     "build/fiscal-model.json": "08d168286e12b9c95ce224ed3e35f3e393744469f4ffdb6e02bc527046fd1ae6",
     "legacy/sources/strategic-review-arithmetic.json": "4e084b39f51d47c0ce4da4ca1829dbe7e539748cb7f0239e7f9cf3202ca91123",
     "legacy/sources/education-transforming-education-act-analysis-and-trust-fund.md": "650339290894199f44c0450abfc89292fb9537810baf5aed5f0ce5fbd914625c",
@@ -20797,7 +20797,7 @@
     "models/data/inputs/ledger-conflicts.csv": "0859546aabb45c1157d860ccc0555cf53b541170e9328f72b6707ba1c19c4cff",
     "models/data/inputs/ledger-cuts.csv": "f771034cd03501050db6de4e1518b8a1acf003f34a6f665d2e0773218d22ecf5",
     "models/data/inputs/ledger-dynamic.csv": "45ef0b33105a46f9977dc0a651a87f47beb8a4a1262808613e3b2c808b6b1c2d",
-    "models/data/inputs/ledger-revenue.csv": "4c0f55966067f202b55f880f59f603e15dd6b80abf9c9bfd600e1a109ed1a5ab",
+    "models/data/inputs/ledger-revenue.csv": "e1d94e713f42bfb0996c9c0899bf005fb6a3f7a81413fbf9263ede3bafbed872",
     "models/data/inputs/settlement-paths.csv": "40d2cb6768ff2fbf5046b5e90003b5ae24065afdc46ee2e84a1934ab935d0d5f",
     "models/data/inputs/votes-bills.csv": "b789257ed53185ba61bad385bddf7714686d4075ccd2d09064ad8585392db0f4",
     "models/data/inputs/votes-senate.csv": "2ba0d75a064e7c62b69b3e6138374ded3aba32a1bf55f23105c9380f78423611"

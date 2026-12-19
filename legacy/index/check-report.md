@@ -178,7 +178,7 @@ For each ledger row with a cost, the domain file's lines that name the ID are se
 | G8P | -0.0161 | legacy/domains/domain-revenue.md | no dollar figure next to the ID | — |  |
 | G31P | -0.0361 | legacy/domains/domain-revenue.md | no dollar figure next to the ID | — | Times the decided rows; changes no rate, base or later year. FY2029 receipts (+$200.9B) are fiscal-fy2029.csv's row; H1a's extra FY2030 receipts (+$12.4B) go to HI (funds-parameters.csv hi_h1a_bn) |
 | EDU-5.05 | -0.02 | legacy/domains/domain-revenue.md | no dollar figure next to the ID | — |  |
-| G6D | 0.1546 | legacy/domains/domain-revenue.md | no dollar figure next to the ID | — | Net of its own 15% haircut, as GX takes of G6; the spousal rule is not settled |
+| G6D | 0.1546 | legacy/domains/domain-revenue.md | no dollar figure next to the ID | — | Net of its own 15% haircut, as GX takes of G6; the spouse's deferral is its year shape (DEC-2026-12-18-01) |
 | HS3L | -0.3484 | legacy/domains/domain-revenue.md | no dollar figure next to the ID | — | A re-estimate of HS3, which stays as health_booking.py writes it |
 
 ## 5. Scaled figures

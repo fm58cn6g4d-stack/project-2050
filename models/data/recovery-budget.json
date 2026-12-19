@@ -85,7 +85,7 @@
     "models/data/inputs/recovery-adoption.json": "6fd7e97727fd04bb0fe3c36f85ca7213e05718aa302c501d8ec6d6938e96a0a8",
     "models/tools/recovery-budget/assumptions.json": "6b8c6cafbe8628452f173768bb54480f2373418cc8970f7e1a8732e1c1c4b428",
     "build/fiscal-model.json": "08d168286e12b9c95ce224ed3e35f3e393744469f4ffdb6e02bc527046fd1ae6",
-    "build/ledger.json": "000ea808abf8cb1276bcdebba51c3f2d55ce4c83676729060e81b1719347425b",
+    "build/ledger.json": "4a021d08681fd2b2dd76229d15efdc6d440c664c443d920166a72455866b462b",
     "models/tools/budget/engine/fiscal-profiles.py": "fc33a46ecb2ddeeb6e4d5ec74089ea7f9526e5da21702518f0eebd0959a9343d",
     "models/tools/budget/engine/funds-model.py": "b76d1a7583626c5c23a0b14e031e1dd318d9d5a58efbe37e6d7a1f02394c8fef",
     "legacy/sources/education-transforming-education-act-analysis-and-trust-fund.md": "650339290894199f44c0450abfc89292fb9537810baf5aed5f0ce5fbd914625c",
