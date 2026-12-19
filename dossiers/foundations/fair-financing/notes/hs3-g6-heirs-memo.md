@@ -25,7 +25,7 @@ Booking 3 books the joint re-estimate with option D and its two pay-fors (`DEC-2
   - A surviving spouse defers on carryover basis, with QTIP trusts and qualified domestic trusts as today; the unused floor and home cap pass to the survivor automatically.
   - The home is exempt up to $500,000 of gain a person, indexed and portable.
 - **The pay-fors.**
-  - **The estate tax at 50%, not 45%, on C35.** About $7.7B in FY2040 (range 6.1-9.7): the plan's estate and gift tax (CBO's baseline with the 2025 law undone, plus C35) times 50/45, less avoidance (elasticity 0.16, Kopczuk and Slemrod; range 0-0.3), less the gains tax's larger deduction on taxable estates. Scored in `hs3_g6_booking.py`.
+  - **The estate tax at 50%, not 45%, on C35.** About $6.5B in FY2040 (range 4.8-8.4): the plan's estate and gift tax (CBO's baseline with the 2025 law undone, plus C35) times 50/45, less avoidance (elasticity 0.16, Kopczuk and Slemrod; range 0-0.3), less the gains tax's larger deduction on taxable estates. Scored in `hs3_g6_booking.py`. The deduction is on the gains tax paid, before today's estate-tax deduction trims it, not on the revenue already net of it (Codex review of #730): $7.7B (range 6.1-9.7) before that fix.
   - **The AGI surtax's third point at 1.25 points from FY2037.** About $22B in FY2040 (`fiscal_revision.py`), less about $1.9B the stack cap nets (S04 nets each added surtax point).
 - **Where the figures come from.** "With D" is the full model with both steps, less their quick estimate (−1.29, FY2040 −0.33); a separate run of D alone, before the review's fixes, measured 101.41%.
 - **The review's fixes** (Codex's three findings on #730), measured together on the full model: FY2056 −0.077 point, FY2040 +0.015, FY2050 −0.027.

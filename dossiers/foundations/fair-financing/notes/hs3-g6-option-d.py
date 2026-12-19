@@ -82,7 +82,7 @@ def line_exemption(floor, rate):
     return exemption(g, floor, rate)
 
 
-def design(floor=0.0, rate=1.0, cap=0.0, mu='mid', home='mid', portable=False):
+def design(floor=0.0, rate=1.0, cap=0.0, mu='mid', home='mid', portable=False, paid=False):
     """FY2040 death-gains revenue by case, the base's kept share and the capital-key share k for the household run.
     The home relief falls on the larger estates (modest homes sit under today's exclusion). With portable, the spouse
     share of estates (SPOUSE_SHARE, taxed at the second death) gets the couple's two floors and two home caps: twice
@@ -91,7 +91,10 @@ def design(floor=0.0, rate=1.0, cap=0.0, mu='mid', home='mid', portable=False):
     The ordinary rate's band (HS3's 18.6 points above $1M) is read on the exemption left at $1M of taxed gains, not
     the floor: under a phase-out it is zero there, so the band starts at $1M of gains (Codex review of #730, finding
     3). Its share is the taxed gains above that line over this design's taxed base before the home relief, which
-    takes from both in proportion."""
+    takes from both in proportion.
+    With paid, each case gives instead the gains tax paid (G6, G6D) before any estate-tax deduction trims it: what an
+    estate deducts, so what a higher estate rate is deducted against (Codex review of #730: the estate step's
+    deduction is on the payments, not on the revenue already net of the deduction at today's rates)."""
     kept, low = floor_shares(floor, rate, mu)
     above = J.kept(line_exemption(floor, rate) + 1)
     spared = home_spared(cap)
@@ -111,8 +114,8 @@ def design(floor=0.0, rate=1.0, cap=0.0, mu='mid', home='mid', portable=False):
         g6 = base * (1 - J.ESTATE_TRIM[c]) * (1 - J.GX)
         gross = J.JCT40[c] * kept_all / J.JCT_NET[c]
         pts = 0.186 * line_share + 0.032
-        extra = gross * pts / 0.238 * J.EXTRA_KEPT[c] * (1 - J.EXTRA_DEDUCT[c]) * (1 - J.GX)
-        out[c] = (g6, extra)
+        extra = gross * pts / 0.238 * J.EXTRA_KEPT[c] * (1 - J.GX)
+        out[c] = (gross * (1 - J.GX), extra) if paid else (g6, extra * (1 - J.EXTRA_DEDUCT[c]))
     return out, kept_all, k
 
 

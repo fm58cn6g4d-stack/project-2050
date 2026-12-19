@@ -18,10 +18,11 @@ try:
         if not l.strip():
             continue
         d = dict(zip(cols, next(csv.reader([l]))))
-        if d['id'] in ('G6', 'G6D') and case['k']:
+        if d['id'] in ('G6', 'G6D') and case.get('k') is not None:   # k = 0 too: the whole row on death_gains (Codex review of #730)
             k = case['k']
             m = (sum(case['defer']) / len(case['defer'])) if case.get('defer') else 1.0   # a deferral lowers the window's total
-            d['parts'] = 'death_gains %g*x; capital %g*x' % (1 - k, k * m) if (k < 1 or m != 1) else 'capital'
+            d['parts'] = ('death_gains' if k == 0 else
+                          'death_gains %g*x; capital %g*x' % (1 - k, k * m) if (k < 1 or m != 1) else 'capital')
         elif d['id'] == 'INC1U' and case.get('inc', 1) != 1:
             d['amount'] = repr(float(d['amount']) * case['inc'])
         else:

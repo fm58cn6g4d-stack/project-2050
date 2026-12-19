@@ -113,6 +113,7 @@ def booking():
     g6_mid = G6_BEFORE["mid"]
     g6_40 = J.G6_PATH40                                   # the booked G6 row in FY2040 ($91.603B, before GX)
     dd = D.design(**DESIGN)[0]   # (G6 net of GX, rates at death net) by case, before the deferral's year shape
+    pp = D.design(**DESIGN, paid=True)[0]['mid']   # the same as gains tax paid, before any estate-tax deduction
     cases = {c: (dd[c][0], dd[c][1], J.HS3_LIFE[c]) for c in ("lo", "mid", "hi")}   # and HS3 in life
     # G6 restated: the note's G6 at today's rates, before GX
     g6_new40 = cases["mid"][0] / (1 - J.GX)
@@ -165,6 +166,7 @@ def booking():
     return dict(g6=g6, gx=gx, g6d=g6d, defer=defer, hs3l=dict(lo=r(ledger["lo"], 4), mid=r(ledger["mid"], 4), hi=r(ledger["hi"], 4)),
                 hs3l_years=hs3l_years, hs3l_perm=r(hs3l_perm, 6), hs3_perm=perm,
                 fy2040=dict(G6=g6_new40, G6_net=cases["mid"][0], G6D=cases["mid"][1], HS3_life=cases["mid"][2],
+                            G6_paid=pp[0], G6D_paid=pp[1],
                             HS3L=hs3l_40, total=sum(cases["mid"]) - J.BOOKED["pair"]),
                 ranges={c: sum(cases[c]) - J.BOOKED["pair"] for c in cases})
 
@@ -174,7 +176,9 @@ def booking():
 # change undone (G9 reverses it) plus E1's own increment. The rate rise adds 5/45 statically; reported estates shrink
 # with the net-of-tax share (elasticity 0.16, Kopczuk and Slemrod 2001; range 0-0.3); and the gains tax at death, which
 # the estate tax deducts, is worth 5 points more as a deduction on the part paid by taxable estates (80%, the note's
-# share). The result is added to C35's window total (ledger-cuts.csv; one figure, its central case).
+# share). The deduction is on the gains tax paid, not on G6's and G6D's revenue, which is already net of the deduction
+# at today's rates (Codex review of #730): each is scaled by its FY2040 paid-to-revenue ratio. The result is added to
+# C35's window total (ledger-cuts.csv; one figure, its central case).
 ESTATE_RATE = (0.45, 0.50)
 C35_CHANGE = ("Restore the estate tax at 2009 parameters with a frozen exemption (REV-E1), increment beyond G9, at a 50% "
               "rate, not 45% (DEC-2026-12-18-02; scored in hs3_g6_booking.py)")
@@ -197,8 +201,10 @@ def estate_step(b):
         pre[y] = share * gdp[y]
     e1 = {y: E1_BEFORE["mid"] * 1000 * gdp[y] / sum(gdp[z] for z in W) for y in range(2030, 2041)}
     r0, r1 = ESTATE_RATE
-    dg_window = (b["g6"]["mid"] * (1 - J.GX) + b["g6d"]["mid"]) * 1000   # death-gains tax, FY2030-39, $B
-    dg40 = (b["fy2040"]["G6_net"] + b["fy2040"]["G6D"]) * (b["defer"]["f2040"] if b.get("defer") else 1)
+    f40 = b["fy2040"]
+    p6, p6d = f40["G6_paid"] / f40["G6_net"], f40["G6D_paid"] / f40["G6D"]   # paid over revenue, FY2040
+    dg_window = (b["g6"]["mid"] * (1 - J.GX) * p6 + b["g6d"]["mid"] * p6d) * 1000   # death-gains tax paid, FY2030-39, $B
+    dg40 = (f40["G6_paid"] + f40["G6D_paid"]) * (b["defer"]["f2040"] if b.get("defer") else 1)
     out = {}
     for c, el in ESTATE_ELASTICITY.items():
         gain = r1 / r0 * ((1 - r1) / (1 - r0)) ** el - 1
