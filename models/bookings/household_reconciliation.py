@@ -42,8 +42,8 @@ DECADE = range(2030, 2040)
 D3_GROUPS = [
     ('Corporate taxes (25% on workers, 75% on capital)', 'cost', ['G1', 'G5', 'G7', 'C40'], ['G1', 'G5', 'G7', 'C40']),
     ('Top-end income, estate and wealth taxes', 'cost',
-     ['G3', 'G9', 'G11', 'G6', 'H1b', 'GX', 'G10', 'C18', 'C35', 'C38', 'C39', 'C41', 'C43', 'Settlement S01: GX narrowed: no second haircut on H1b\'s folded half'],
-     ['G3', 'G9', 'G11', 'G6', 'H1b', 'GX', 'G10', 'C18', 'C35', 'C38', 'C39', 'C41', 'C43', 'GXg']),
+     ['G3', 'G9', 'G11', 'G6', 'G6D', 'H1b', 'GX', 'G10', 'C18', 'C35', 'C38', 'C39', 'C41', 'C43', 'Settlement S01: GX narrowed: no second haircut on H1b\'s folded half'],
+     ['G3', 'G9', 'G11', 'G6', 'G6D', 'H1b', 'GX', 'G10', 'C18', 'C35', 'C38', 'C39', 'C41', 'C43', 'GXg']),   # G6D: the HS3-G6 re-estimate (DEC-2026-12-17-04)
     # P4's top-end measures (DEC-2026-12-06-01, -05-13, -06-14; R07-R17 stage 2 batch 6): the surtax from FY2037, its
     # third point and G11's band and tier, each with its own D3 row (settlement_booking.py write_d3)
     ('P4\'s top-end measures: the surtax from FY2037, its third point, G11\'s band and tier', 'cost',
@@ -53,9 +53,9 @@ D3_GROUPS = [
      ['SURg', 'SUR3g', 'G11Tg']),
     ('IRS enforcement (G8)', 'cost', ['G8', 'IRS yield allowance with smaller capacity budget', 'G8P'], ['G8', 'IRSa']),
     ('Health streams and investment-income taxes', 'cost',
-     ['HS1', 'HS2', 'HS3', 'HS4', 'H1a', 'HI H1a and Part A HLT-6 share',
+     ['HS1', 'HS2', 'HS3', 'HS3L', 'HS4', 'H1a', 'HI H1a and Part A HLT-6 share',
       'Settlement S04: Stack cap C1: the wealth tax capped at 100% of a 6% return with the income taxes'],
-     ['HS1', 'HS2g', 'HS3', 'HS4', 'H1a']),
+     ['HS1', 'HS2g', 'HS3', 'HS3L', 'HS4', 'H1a']),   # HS3L: the HS3-G6 re-estimate (DEC-2026-12-17-04)
     ('Social Security: SS-1 and the high-base package (taxes)', 'cost',
      ['SS actual 2031 start, high-base package and SS-7.01 fallback'], ['O1', 'O2', 'SSF']),
     ('Social Security: benefit changes (SS-3, SS-4)', 'benefit',

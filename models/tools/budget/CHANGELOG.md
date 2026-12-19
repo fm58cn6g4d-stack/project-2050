@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"), newest first. Status: current.
 
+## 0.30.0 (2026-12-19)
+
+Booking 3, the HS3-G6 joint re-estimate with G6's option D and its pay-fors (`DEC-2026-12-17-04`, `DEC-2026-12-18-01`, `-02`), with the review's fixes to D's pricing (G6 and G6D's collected share rising after FY2040 in `fiscal-after.csv`, now FY2040-56): the reference results follow the booked plan. No code or interface change.
+- **Results:** the plan's FY2056 debt 100.12% of GDP (was 99.09% on main), FY2040 112.01% (111.28%).
+
 ## 0.29.0 (2026-12-17)
 
 The December 17 bookings (#723; `DEC-2026-12-17-01`, `-03`): EDU-10.03 as a fixed $300M a year from FY2031, grown with GDP, and the fuel-tax and fossil-premium steps on January 1 (the transportation model's `Design.step_share`; MOV-29, MOV-30, MOV-31 and MR6 rebooked from it, MR6's perm 1.0205, MR1's indexing-and-steps score scaled to $364.5B; the climate rows fed by the carbon model's export reconciled, at most $0.011B over FY2030-39). No code or interface change.

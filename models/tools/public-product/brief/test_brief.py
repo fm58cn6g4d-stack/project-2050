@@ -90,7 +90,7 @@ class Moves(unittest.TestCase):
             copy_outputs(self.content, self.day, root)
             note = root / 'dossiers/foundations/fair-financing/notes/household-distribution.md'
             text = note.read_text()
-            text = re.sub(r'(\| \*\*Net \(D3, scenario Q-G\)\*\* \| )\*\*\+\$14,841\*\*', r'\1**+$15,002**', text)
+            text = re.sub(r'(\| \*\*Net \(D3, scenario Q-G\)\*\* \| )\*\*\+\$14,836\*\*', r'\1**+$15,002**', text)
             note.write_text(text)
             self.assertEqual(brief.resolve(self.content, self.day, root)['hh-q1']['text'], '+$15,002')
 
@@ -115,7 +115,7 @@ class Moves(unittest.TestCase):
                 (out / k).write_bytes(v)
             self.assertEqual(site.compare(files, out), ([], []))
             page = (out / 'plan.html').read_text()
-            (out / 'plan.html').write_text(page.replace('99.1%', '95.9%', 1))
+            (out / 'plan.html').write_text(page.replace('100.1%', '95.9%', 1))   # the booked FY2056 path (100.2% before #730's review fixes to D's pricing; 99.8% before DEC-2026-12-18-01, -02)
             self.assertEqual(site.compare(files, out)[0], ['plan.html'])
 
     def test_the_committed_page_is_current(self):
