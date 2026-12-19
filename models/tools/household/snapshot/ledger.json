@@ -513,7 +513,7 @@
   },
   {
    "id": "C35",
-   "saves_tn": 0.2148
+   "saves_tn": 0.2057
   },
   {
    "id": "C36",
@@ -895,7 +895,7 @@
   "dynamic_lo": -1.32,
   "dynamic_mid": -0.37,
   "dynamic_optimistic": 0.94,
-  "gap_after_accepted": 2.9,
+  "gap_after_accepted": 2.91,
   "gap_mid": 7.48
  }
 }
