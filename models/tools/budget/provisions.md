@@ -164,7 +164,7 @@ The reconciliation bills, row by row. The Byrd rule bars a reconciliation bill f
 | MOV-30 | R3 | FY2031-2040 | 76.4 | 0.0 |
 | SAF-10 | R3 | FY2031-2040 | 0.0 | 0.0 |
 
-Not assigned to a bill, in the decided program (scenario DEC): 52 rows (base revenue, the decided options and later-Congress bills: DEM-3, DEM-4, MOV-31, G1, H1a, H1b, HX, IMM-EV, IF1T, G3, G11, G5, G6, G7, G8, G9, G10, GX, CX, MR6, CXP, C18, C19b, C38, C20, C35, C39, C40, C41, C43, C1T, C3A, CXA, HCU, HCW, HCA, HCP, HCH, HEC, HEX, HS1, HS2, HS3, HS4, LAB-11T, LAB-18T, LAB-2P, G8P, G31P, EDU-5.05, G6D, HS3L), a deficit effect of -21.18 trillion dollars over FY2029-38 and -24.98 trillion over FY2030-39 (negative: revenue and savings). The declined options are left out.
+Not assigned to a bill, in the decided program (scenario DEC): 52 rows (base revenue, the decided options and later-Congress bills: DEM-3, DEM-4, MOV-31, G1, H1a, H1b, HX, IMM-EV, IF1T, G3, G11, G5, G6, G7, G8, G9, G10, GX, CX, MR6, CXP, C18, C19b, C38, C20, C35, C39, C40, C41, C43, C1T, C3A, CXA, HCU, HCW, HCA, HCP, HCH, HEC, HEX, HS1, HS2, HS3, HS4, LAB-11T, LAB-18T, LAB-2P, G8P, G31P, EDU-5.05, G6D, HS3L), a deficit effect of -21.17 trillion dollars over FY2029-38 and -24.97 trillion over FY2030-39 (negative: revenue and savings). The declined options are left out.
 
 ## Where the files disagree
 

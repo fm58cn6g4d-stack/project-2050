@@ -4,8 +4,8 @@ Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"
 
 ## 0.30.0 (2026-12-19)
 
-Booking 3, the HS3-G6 joint re-estimate with G6's option D and its pay-fors (`DEC-2026-12-17-04`, `DEC-2026-12-18-01`, `-02`), with the review's fixes to D's pricing (G6 and G6D's collected share rising after FY2040 in `fiscal-after.csv`, now FY2040-56): the reference results follow the booked plan. No code or interface change.
-- **Results:** the plan's FY2056 debt 100.12% of GDP (was 99.09% on main), FY2040 112.01% (111.28%).
+Booking 3, the HS3-G6 joint re-estimate with G6's option D and its pay-fors (`DEC-2026-12-17-04`, `DEC-2026-12-18-01`, `-02`), with the review's fixes (G6 and G6D's collected share rising after FY2040 in `fiscal-after.csv`, now FY2040-56; the estate step's deduction on the gains tax paid): the reference results follow the booked plan. No code or interface change.
+- **Results:** the plan's FY2056 debt 100.20% of GDP (was 99.09% on main), FY2040 112.04% (111.28%).
 
 ## 0.29.0 (2026-12-17)
 

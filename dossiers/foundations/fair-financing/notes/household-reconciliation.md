@@ -34,7 +34,7 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | C1P | D3 | 236.7 | 0.0 | — | 0.0 |
 | C2 | D3 | 30.0 | 0.0 | — | 0.0 |
 | C3 | D3 | 22.0 | 0.0 | — | 0.0 |
-| C35 | D3 | 214.8 | 0.0 | 29.0 | 0.0 |
+| C35 | D3 | 205.7 | 0.0 | 27.7 | 0.0 |
 | C38 | D3 | 890.0 | 0.0 | 113.5 | 0.0 |
 | C39 | D3 | 400.0 | 0.0 | 50.2 | 0.0 |
 | C3A | D3 | 157.0 | 0.0 | 40.6 | 0.0 |
@@ -214,7 +214,7 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | Group | Side | Booked | D3 rows | D3 / booked | D3 rows |
 | --- | --- | --- | --- | --- | --- |
 | Corporate taxes (25% on workers, 75% on capital) | cost | 1,780.0 | 1,780.0 | 1.00 | G1, G5, G7, C40 |
-| Top-end income, estate and wealth taxes | cost | 5,828.4 | 5,828.4 | 1.00 | G3, G9, G11, G6, G6D, H1b, GX, G10, C18, C35, C38, C39, C41, C43, GXg |
+| Top-end income, estate and wealth taxes | cost | 5,819.3 | 5,819.3 | 1.00 | G3, G9, G11, G6, G6D, H1b, GX, G10, C18, C35, C38, C39, C41, C43, GXg |
 | P4's top-end measures: the surtax from FY2037, its third point, G11's band and tier | cost | 1,287.8 | 1,287.9 | 1.00 | SURg, SUR3g, G11Tg |
 | IRS enforcement (G8) | cost | 133.9 | 133.9 | 1.00 | G8, IRSa |
 | Health streams and investment-income taxes | cost | 2,423.2 | 2,412.3 | 1.00 | HS1, HS2g, HS3, HS3L, HS4, H1a |
@@ -301,10 +301,10 @@ Bounded, not keyed:
 
 | | Q1 | Q2 | Q3 | Q4 | Q5 | Top 1% |
 | --- | --- | --- | --- | --- | --- | --- |
-| Q-G without them | +$14,044 | +$12,378 | +$10,630 | +$5,049 | −$68,609 | −$954,890 |
+| Q-G without them | +$14,044 | +$12,378 | +$10,630 | +$5,049 | −$68,578 | −$954,364 |
 | The E rows | +$374 | +$119 | −$193 | −$563 | −$1,219 | +$1,981 |
 | The minimum wage (MW less MWc) | +$419 | +$168 | −$29 | −$217 | −$811 | −$5,895 |
-| **Q-G as booked now** | **+$14,836** | **+$12,665** | **+$10,407** | **+$4,269** | **−$70,639** | **−$958,804** |
+| **Q-G as booked now** | **+$14,836** | **+$12,665** | **+$10,407** | **+$4,269** | **−$70,608** | **−$958,278** |
 
 | E row, $ a household a year (FY2030-39) | Q1 | Q2 | Q3 | Q4 | Q5 | Top 1% |
 | --- | --- | --- | --- | --- | --- | --- |
