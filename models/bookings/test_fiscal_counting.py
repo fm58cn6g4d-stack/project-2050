@@ -121,8 +121,14 @@ class Counting(unittest.TestCase):
         self.assertTrue(prof["grow"].startswith("gdp+"))
         x = float(prof["grow"][4:])
         self.assertTrue(1.4 <= x <= 4.3, "outside ASM-PROF-ESTATE's range")
-        p = fiscal.row_path(self.B, -self.cuts["C35"]["saves_tn"], prof, "C35")
-        self.assertAlmostEqual(sum(p[y] for y in W), -self.cuts["C35"]["saves_tn"] * 1000, places=6)
+        # E1's increment as booked before the 50% step (DEC-2026-12-18-02) is on this profile; the step itself books on
+        # its own scored path (fiscal-years.csv and fiscal-after.csv, hs3_g6_booking.py shaped_paths(); Codex review of
+        # #730), so C35's row as a whole no longer grows at exactly this rate
+        e1 = 0.15
+        p = fiscal.row_path(self.B, -e1, prof)
+        self.assertAlmostEqual(sum(p[y] for y in W), -e1 * 1000, places=6)
+        whole = fiscal.row_path(self.B, -self.cuts["C35"]["saves_tn"], prof, "C35")
+        self.assertAlmostEqual(sum(whole[y] for y in W), -self.cuts["C35"]["saves_tn"] * 1000, places=6)
         for y in range(2031, 2057):
             self.assertAlmostEqual(p[y] / p[y - 1], self.B[y]["gdp"] / self.B[y - 1]["gdp"] * (1 + x / 100), places=9)
 

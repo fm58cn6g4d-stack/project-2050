@@ -187,31 +187,70 @@ E1_BEFORE = {"lo": 0.15, "mid": 0.15, "hi": 0.15}   # C35 as booked before the s
 CBO_DETAIL = os.path.join(ROOT, "models", "data", "budget", "receipts", "cbo_budget_revenue_detail_annual_fy_2026-02.csv")
 
 
+Y_ALL = range(2030, 2057)
+# The profiles the rows had before this booking (fiscal-profiles.csv on main): GX's flat ramp on individual income tax
+# receipts, G6's two-year ramp, C35's GDP plus 2 points (ASM-PROF-ESTATE).
+PROF_BEFORE = {"G6": dict(start=2030, ramp=2, grow="rev_individual>gdp"),
+               "GX": dict(start=2030, ramp=1, grow="rev_individual"),
+               "C35": dict(start=2030, ramp=1, grow="gdp+2.0")}
+
+
+def _profile_path(F, B, mid10, rid):
+    return F._row_path(B, mid10, PROF_BEFORE[rid])
+
+
+def _years_after(b, rid, mid):
+    """A row on its years shape (the window scaled to the ledger's mid, revenue negative) and its fiscal-after.csv years."""
+    yrs = b["defer"]["years"]
+    out = {y: v * (-mid * 1000 / sum(yrs)) for y, v in zip(W, yrs)}
+    out.update(b["defer"]["after"][rid])
+    return out
+
+
 def estate_step(b):
     F = WB.fiscal()
     B = F.read_baseline(os.path.join(ROOT, "models", "data", "fiscal-baseline.csv"))
-    gdp = {y: B[y]["gdp"] for y in range(2030, 2041)}
+    gdp = {y: B[y]["gdp"] for y in Y_ALL}
     cbo = {}
     for row in csv.DictReader(open(CBO_DETAIL)):
         if row["variable"] in ("rev_estate_gift", "chg_rev_leg_estate_gift"):
             cbo.setdefault(int(row["date"][2:]), {})[row["variable"]] = float(row["value"])
     pre = {y: cbo[y]["rev_estate_gift"] - cbo[y]["chg_rev_leg_estate_gift"] for y in range(2030, 2036)}
     share = pre[2035] / gdp[2035]                                  # held as a share of GDP after FY2035
-    for y in range(2036, 2041):
+    for y in range(2036, 2057):
         pre[y] = share * gdp[y]
-    e1 = {y: E1_BEFORE["mid"] * 1000 * gdp[y] / sum(gdp[z] for z in W) for y in range(2030, 2041)}
+    # E1's increment by year as booked: C35's window total before the step on its own profile (Codex review of #730)
+    e1 = {y: -v for y, v in _profile_path(F, B, -E1_BEFORE["mid"], "C35").items() if y in Y_ALL}
     r0, r1 = ESTATE_RATE
     f40 = b["fy2040"]
     p6, p6d = f40["G6_paid"] / f40["G6_net"], f40["G6D_paid"] / f40["G6D"]   # paid over revenue, FY2040
-    dg_window = (b["g6"]["mid"] * (1 - J.GX) * p6 + b["g6d"]["mid"] * p6d) * 1000   # death-gains tax paid, FY2030-39, $B
-    dg40 = (f40["G6_paid"] + f40["G6D_paid"]) * (b["defer"]["f2040"] if b.get("defer") else 1)
+    # death-gains tax paid by year: G6 (net of GX) and G6D on their booked paths, each scaled to what is paid
+    p_g6, p_g6d = _years_after(b, "G6", b["g6"]["mid"]), _years_after(b, "G6D", b["g6d"]["mid"])
+    dg = {y: -(p_g6[y] * (1 - J.GX) * p6 + p_g6d[y] * p6d) for y in Y_ALL}
     out = {}
     for c, el in ESTATE_ELASTICITY.items():
         gain = r1 / r0 * ((1 - r1) / (1 - r0)) ** el - 1
-        win = sum(gain * (pre[y] + e1[y]) for y in W) - (r1 - r0) * 0.8 * dg_window
-        y40 = gain * (pre[2040] + e1[2040]) - (r1 - r0) * 0.8 * dg40
-        out[c] = dict(window=win / 1000, fy2040=y40, gain=gain)
+        yearly = {y: gain * (pre[y] + e1[y]) - (r1 - r0) * 0.8 * dg[y] for y in Y_ALL}
+        out[c] = dict(window=sum(yearly[y] for y in W) / 1000, fy2040=yearly[2040], gain=gain, yearly=yearly)
     return out
+
+
+def shaped_paths(b):
+    """GX and C35 by year, FY2030-56, as fiscal-model.py's paths (billions, a saving negative), so each change books on
+    its own annual path (Codex review of #730):
+    - GX: its profile path before this booking, less 15% of G6's change by year (G6's new path, the years shape and
+      fiscal-after.csv, against its old profile path), not the window change spread on GX's flat ramp;
+    - C35: its profile path before the step (E1, GDP plus 2 points), plus the 50% step's own scored amounts by year."""
+    F = WB.fiscal()
+    B = F.read_baseline(os.path.join(ROOT, "models", "data", "fiscal-baseline.csv"))
+    g6_old = _profile_path(F, B, -G6_BEFORE["mid"], "G6")
+    g6_new = _years_after(b, "G6", b["g6"]["mid"])
+    gx_old = _profile_path(F, B, -GX_BEFORE["mid"], "GX")
+    gx = {y: gx_old[y] - J.GX * (g6_new[y] - g6_old[y]) for y in Y_ALL}
+    c35_old = _profile_path(F, B, -E1_BEFORE["mid"], "C35")
+    step = estate_step(b)["mid"]["yearly"]
+    c35 = {y: c35_old[y] - step[y] for y in Y_ALL}
+    return dict(GX=gx, C35=c35)
 
 def rows(b):
     led = [dict(id="G6", option=LABELS["G6"], lo=f"{b['g6']['lo']:g}", mid=f"{b['g6']['mid']:g}", hi=f"{b['g6']['hi']:g}",
@@ -272,6 +311,19 @@ def rows(b):
                                    "negative")})
     est = estate_step(b)["mid"]["window"]
     cuts = [dict(id="C35", change=C35_CHANGE, saves_tn=f"{r(E1_BEFORE['mid'] + est, 4):g}")]
+    if b.get("defer"):
+        sp = shaped_paths(b)
+        notes = {"GX": ("GX on its own path (Codex review of #730): its profile path before booking 3 (a flat ramp on individual "
+                        "income tax receipts) less 15% of G6's change by year, G6's new path against its old profile; "
+                        "hs3_g6_booking.py shaped_paths(); $B, revenue negative"),
+                 "C35": ("C35 on its own path (Codex review of #730): E1's increment on its profile (GDP plus 2 points, "
+                         "ASM-PROF-ESTATE) plus the 50% step's scored amounts by year (DEC-2026-12-18-02); "
+                         "hs3_g6_booking.py shaped_paths(); $B, a saving negative")}
+        for i in ("GX", "C35"):
+            p = sp[i]
+            yrs.append({"id": i, **{f"y{y}": f"{r(p[y], 4):g}" for y in W}, "note": notes[i] + " (window)"})
+            after.append({"id": i, **{f"y{y}": f"{r(p[y], 4):g}" for y in range(2040, 2057)}, "note": notes[i]})
+            prov.append(dict(id=i, method="years", ramp="1", continues_after_2039=f"{r(p[2040] / p[2039], 6):.6f}"))
     return led, prof, yrs, inc, prov, cuts, prov_phase, after
 
 
