@@ -513,7 +513,7 @@
   },
   {
    "id": "C35",
-   "saves_tn": 0.15
+   "saves_tn": 0.2057
   },
   {
    "id": "C36",
@@ -579,7 +579,7 @@
   },
   {
    "id": "G6",
-   "mid": 0.7
+   "mid": 0.4397
   },
   {
    "id": "G7",
@@ -599,7 +599,7 @@
   },
   {
    "id": "GX",
-   "mid": -0.495
+   "mid": -0.456
   },
   {
    "id": "E1",
@@ -880,6 +880,14 @@
   {
    "id": "EDU-5.05",
    "mid": -0.02
+  },
+  {
+   "id": "G6D",
+   "mid": 0.152
+  },
+  {
+   "id": "HS3L",
+   "mid": -0.3484
   }
  ],
  "summary": {
@@ -887,7 +895,7 @@
   "dynamic_lo": -1.32,
   "dynamic_mid": -0.37,
   "dynamic_optimistic": 0.94,
-  "gap_after_accepted": 2.55,
-  "gap_mid": 7.06
+  "gap_after_accepted": 2.91,
+  "gap_mid": 7.48
  }
 }

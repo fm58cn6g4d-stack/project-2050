@@ -61,7 +61,7 @@ class Registry(unittest.TestCase):
     def test_plan_values_are_the_booked_ones(self):
         # the values the design and the decisions name, read from the files that book them
         for (lv, p), v in {("VAT", "rate"): 2.88, ("VAT", "rebate"): 150, ("VAT", "start"): 2035,
-                           ("SURTAX", "points"): 3, ("SURTAX", "start"): 2037, ("CORP-RATE", "rate"): 28,
+                           ("SURTAX", "points"): 3.25, ("SURTAX", "start"): 2037, ("CORP-RATE", "rate"): 28,
                            ("SS-PAYROLL", "rate"): 12.4, ("MEDICARE-PAYROLL", "rate"): 2.9,
                            ("G11-TIERS", "band"): 0.04, ("G11-TIERS", "tier"): 0.065, ("G11-TIERS", "start"): 2031,
                            ("EDU-FUND-RATE", "rate"): 1.65, ("CHILD-BENEFIT", "amount_6_17"): 300,
@@ -165,7 +165,8 @@ class NoEditsIsTheBookedPlan(unittest.TestCase):
         net = lambda y: 7.5 * hs2[y] / hs2[2040]   # noqa: E731  one added point netted, on HS2's path
         gross = lambda y: BOOKED[("SETTLEMENT-S14", "rec")][y] + BOOKED[("SETTLEMENT-S23", "rec")][y]   # noqa: E731
         for y in (2037, 2040, 2050):
-            self.assertAlmostEqual(d[y], -gross(y) / 3 + net(y), places=9)
+            # 4 points from the booked 3.25 (DEC-2026-12-18-02): three quarters of a point, each netted as before
+            self.assertAlmostEqual(d[y], 0.75 * (-gross(y) / 3.25 + net(y)), places=9)
 
     def test_a_later_start_shifts_the_path(self):
         r = row("CHILD-BENEFIT", "FAM-1.start")

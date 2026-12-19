@@ -78,6 +78,7 @@ G3,revenue,0,0,0,0,0,0,0,0,1,0,0,paid by high-income and high-wealth households
 G11,revenue,0,0,0,0,0,0,0,0,1,0,0,paid by high-income and high-wealth households
 G5,revenue,0,0,0,0,1,0,0,0,0,0,0,paid by corporations
 G6,revenue,0,0,0,0,0,0,0,0,1,0,0,paid by high-income and high-wealth households
+G6D,revenue,0,0,0,0,0,0,0,0,1,0,0,paid by high-income and high-wealth households
 G7,revenue,0,0,0,0,1,0,0,0,0,0,0,paid by corporations
 G8,revenue,0,0,0,0,0,0,0,0,1,0,0,paid by high-income and high-wealth households
 G9,revenue,0,0,0,0,0,0,0,0,1,0,0,paid by high-income and high-wealth households
@@ -88,6 +89,7 @@ MR6,revenue,0,0,0,0,0,0,0,0,0,1,0,broad-based receipts and the income and payrol
 HS1,revenue,0,0,0,0,0.3,0,0,0,0.7,0,0,"judgment: the financial transactions tax, falling mostly on high-wealth holders and financial firms"
 HS2,revenue,0,0,0,0,0,0,0,0,1,0,0,paid by high-income and high-wealth households
 HS3,revenue,0,0,0,0,0,0,0,0,1,0,0,paid by high-income and high-wealth households
+HS3L,revenue,0,0,0,0,0,0,0,0,1,0,0,paid by high-income and high-wealth households
 HS4,revenue,0,0,0,0,1,0,0,0,0,0,0,paid by corporations
 G31P,revenue,0,0,0,0,0,0,0,0,1,0,0,paid by high-income and high-wealth households
 C18,revenue,0,0,0,0,0,0,0,0,1,0,0,paid by high-income and high-wealth households

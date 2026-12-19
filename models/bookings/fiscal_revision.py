@@ -207,7 +207,8 @@ VAT_RATE, VAT_START = 2.88, 2035
 # 2-point line (memo G24: "holds up, at about $190B" in FY2040, 0.175% of GDP a point). SOURCES keeps G19 B's FY2040
 # start: the mixes and goal solves below re-run the decided G19 B and G24 B screens as they were priced.
 SUR_START = 2037
-SUR3_POINTS = 1.0
+# DEC-2026-12-18-02: a quarter point more, to pay with the estate step for G6's option D (DEC-2026-12-18-01)
+SUR3_POINTS = 1.25
 # The VAT's price step (the estimation-bias audit's C5, notes/estimation-bias-audit.md 3.6; a re-estimate booked in
 # R07-R17 stage 2's batch 3 as settlement items S20 and S21). Reading (a) of the fair-financing milestone review's B-1:
 # prices rise once by about the rate and the Federal Reserve allows it, so (1) indexed outlays rise by the rate: Social

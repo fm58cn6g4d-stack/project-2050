@@ -65,7 +65,7 @@ SMALL = 0.05            # a booking under this many points of FY2056 debt needs 
 SMALL_SUM = 0.25        # ... until those without one sum past this
 TOLERANCE = 0.005       # the last row against the booked figure, points. The test is on the level, not on each
                         # PR's change, so movement with no row can never sum past this, however many PRs it takes.
-CHECKPOINTS = ((2040, 111.265), (2050, 103.549))   # % of GDP: the path with education booked (#710; DEC-2026-12-16-02, "Yes and yes": the checkpoints reset to it); 110.377 and 101.710 before it, P4 as booked at R07-R17 stage 2's close, with the B3 guard's option B (DEC-2026-12-08-06: "Reset the checkpoints to B's path"); 110.042 and 100.791 before it
+CHECKPOINTS = ((2040, 112.038), (2050, 104.616))   # % of GDP: the path with G6's option D and its pay-fors booked (DEC-2026-12-18-01, -02: the checkpoints reset to it), with #730's review fixes (the deferral's share rising after FY2040, the portable home cap, the $1M band on the phased-out exemption, the estate step's deduction on the gains tax paid, GX and C35 on their own annual paths); 111.998 and 104.538 before those fixes; 111.265 and 103.549 before it, the path with education booked (#710; DEC-2026-12-16-02, "Yes and yes": the checkpoints reset to it); 110.377 and 101.710 before it, P4 as booked at R07-R17 stage 2's close, with the B3 guard's option B (DEC-2026-12-08-06: "Reset the checkpoints to B's path"); 110.042 and 100.791 before it
 CHECKPOINT_DEC = 'DEC-2026-12-05-14'
 KINDS = ('opening', 'booking', 're-estimate', 'offset', 'approval')
 COLUMNS = ['pr', 'date', 'kind', 'decisions', 'what', 'fy2040_deficit_bn', 'fy2040_debt_pct', 'fy2056_debt_pct',

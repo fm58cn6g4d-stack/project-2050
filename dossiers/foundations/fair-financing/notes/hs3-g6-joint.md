@@ -1,6 +1,6 @@
 # HS3 and G6 together: a joint re-estimate
 
-Role: the follow-up the C43/HS3 check handed to the estimation-bias work (#717, [`c43-hs3-check.md`](c43-hs3-check.md) part 4; `DEC-2026-12-03-09`; the audit is [`../../notes/estimation-bias-audit.md`](../../notes/estimation-bias-audit.md), #623). It re-estimates HS3 (gains and dividends taxed as ordinary income above $1M) and G6 (gains taxed at death) as one package, says what that would move, and sets out the plan's options. Status: **working estimate, December 17, 2026. It books nothing** and changes no model, input, account record or agenda row. Figures: [`hs3-g6-joint.py`](hs3-g6-joint.py). Debt figures are `python3 models/tools/goal_cost.py --estimate` (a rule of thumb, not a model run) against booked FY2056 debt of 99.07% of GDP. Dollar figures are nominal billions in FY2040 unless stated.
+Role: the follow-up the C43/HS3 check handed to the estimation-bias work (#717, [`c43-hs3-check.md`](c43-hs3-check.md) part 4; `DEC-2026-12-03-09`; the audit is [`../../notes/estimation-bias-audit.md`](../../notes/estimation-bias-audit.md), #623). It re-estimates HS3 (gains and dividends taxed as ordinary income above $1M) and G6 (gains taxed at death) as one package, says what that would move, and sets out the plan's options. Status: **decided and booked.** Espen chose option 1 with option 3's risk entry (`DEC-2026-12-17-04`, "Keep it broad"). Part 8's run for heirs below the top fifth found B3 past the B3 guard's line, and Espen then chose a per-person floor (`DEC-2026-12-18-01`; the memo is [`hs3-g6-heirs-memo.md`](hs3-g6-heirs-memo.md)). Espen then chose option D: a floor that phases out, deferral for a surviving spouse and the family home spared up to $500,000 a person (`DEC-2026-12-18-01`), paid for by the estate tax at 50% and a quarter point of the AGI surtax (`DEC-2026-12-18-02`). The booking (`models/bookings/hs3_g6_booking.py`, which reads this note's script and `hs3-g6-option-d.py`) books it; RSK-14 names the low end. Parts 1-7 are the estimate as it went to Espen. Figures: [`hs3-g6-joint.py`](hs3-g6-joint.py). Debt figures are `python3 models/tools/goal_cost.py --estimate` (a rule of thumb, not a model run) against booked FY2056 debt of 99.07% of GDP. Dollar figures are nominal billions in FY2040 unless stated.
 
 ## The answer in brief
 
@@ -122,11 +122,42 @@ This part is the decision memo. When the question goes to Espen, it should go by
 
 ## 7. Follow-ups (not done here)
 
-1. **Booking,** after Espen's answer: a re-estimate pair in the debt account (HS3 on life gains, and the rates at death under its own label), with G6 restated to its design, HS3's first years shaped to the scorers' timing, and a household run if the priced design is kept.
+1. **Booking: written, waiting on the heirs memo** ([`hs3-g6-heirs-memo.md`](hs3-g6-heirs-memo.md)). After Espen's answer: a re-estimate pair in the debt account (HS3 on life gains, and the rates at death under its own label), with G6 restated to its design, HS3's first years shaped to the scorers' timing, and a household run if the priced design is kept.
 2. **Register the remaining sources**: the four Penn Wharton analyses, with #717's owed evidence entries for SRC-6600 to -6602, Agersnap and Zidar and CRS R48562.
 3. **Decide whether SS-2 and the income and health contributions reach deemed gains at death.** It is revenue and a rate question at once (the stack cap, G4 C1).
 4. **The scenario app's G6 card,** if one is built, should name the exemption the price assumes.
 5. **A joint score** of HS3, G6, G11, SS-2, HS2 and the estate tax still settles all of this better than any calibration (#717 part 6, item 3).
+
+## 8. The run for heirs below the top fifth (December 17, before booking)
+
+Part 2, item 9 asked for this run before the priced design was booked. Option 1's tax on gains at death was moved off `death_gains` (all of it in the top fifth, 85% in the top 1%) and onto the capital-income key, so heirs below the top fifth pay a share of it. The tax moved was G6 restated, net of GX, plus the 3.2 points of C18 and H1b that reach every deemed gain: $86.2B in FY2040. HS3's 18.6 points reach only gains above $1M and stay with the top.
+
+The share on the key is 15% (1, 2, 4 and 8% in Q1-Q4). No source estimates it with no exemption (part 2, item 9), so the key is a proxy (grade D, a project estimate). Twice that share is the bracket.
+
+| Run | A2 | B3, FY2030-39 average | B3, worst year | F2, thinnest |
+| --- | --- | --- | --- | --- |
+| As booked, no share below the top fifth | 81.7% | 7.0% | 10.4% (FY2039) | +$241 (Q4, FY2030) |
+| Heirs pay 15%, in D3 itself (`household_distribution.py`) | not rerun | 7.4% | 10.8% (FY2039); over 10.5% in FY2034 and FY2037-39 | +$31 (Q4, FY2030) |
+| Heirs pay 15%, as scenario rows (the full run's method, which also gives A2) | 81.4% | 7.3% | not given | +$124 (Q4, FY2031) |
+| Heirs pay 30%, as scenario rows | 81.1% | 7.5% | not given | −$36 (Q4, FY2031): **F2 fails** |
+
+The D3 run is the exact one. The scenario rows add the change outside D3's year shapes, which is why they read F2 in another year.
+
+**What it means.**
+- At the central share, no average test crosses its line: A2 falls about 0.3 point, B3 rises about 0.4 point, and F2 stays positive.
+- But B3 by year goes past 10.5% in four years. That is past the B3 guard's sizing ("10.5% at most", `DEC-2026-12-08-05`, on `DEC-2026-12-08-02`).
+- F2's margin all but goes.
+- At twice the share, F2 fails.
+
+So the share was **not booked** then (it is now: option D, booked in #730, puts it in D3), and booking 3 waited for Espen: the options, with each one's debt, A2, B3 by year, F2 and checkpoints, are in [`hs3-g6-heirs-memo.md`](hs3-g6-heirs-memo.md). D3 keeps G6, and the new rates-at-death row G6D, on `death_gains`, so no household test moves. The share is carried with the yield risk in RSK-14, for Espen. Two things would shrink it, and weighing them is Espen's, not this note's:
+- the spousal rule, deferral to the second death, which is not settled;
+- part 6's variant 1b, a $250,000 floor.
+
+**December 18: the floor.** Espen first chose a per-person floor of roughly $150,000-200,000, then option D (`DEC-2026-12-18-01`; the memo, "Option D"). The power-law curve below cannot price a floor that small: it passes 1.0 below about $170,000. So below $1M the script now reads the base as two groups (`kept()`, `heirs_kept()`):
+- the estates whose tax reaches heirs below the top fifth, 15% of the base, with gains spread around a mean of about $100,000 (judgment, range $75,000-150,000);
+- the rest, a Pareto tail fitted through Gale, Hall and Sabelhaus's $1M and $2.22M points (every estate above about $560,000), each of which also keeps the first $150,000 free.
+
+At $150,000 the joint estimate is $92.8B (75-122), −$30.0B against the booked pair and $17.2B below no exemption. The tables in parts 4-6 are the estimate as it went to Espen on December 17. On this reading, part 6's $250,000 row would be $86.3B (−$36.6B), not $94.6B. The floor's sizing, measured figures and savings are in the memo, "The floor".
 
 ## Method and limits
 

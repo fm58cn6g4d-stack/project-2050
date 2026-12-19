@@ -324,6 +324,12 @@
               ]
             },
             {
+              "label": "The tax on gains at death and on large gains raises less than expected, at the low end of its estimate",
+              "cells": [
+                "{o:risk-14}"
+              ]
+            },
+            {
               "label": "Employers pass on only half of their health savings as pay",
               "cells": [
                 "{o:risk-05}"
@@ -1043,6 +1049,19 @@
       "format": "{:.1f}",
       "sign": true,
       "statement": "RSK-13, long-term care use at Urban's estimate, above the booked cost: FY2056 debt, points (risk register)",
+      "figures": [
+        "2056"
+      ]
+    },
+    "risk-14": {
+      "kind": "table",
+      "file": "dossiers/foundations/risk/risk-register.md",
+      "section": "By size against the debt goal",
+      "row": "RSK-14",
+      "column": "FY2056 debt, points",
+      "format": "{:.1f}",
+      "sign": true,
+      "statement": "RSK-14, the tax on gains at death and HS3 at the joint re-estimate's low end: FY2056 debt, points (risk register)",
       "figures": [
         "2056"
       ]

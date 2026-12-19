@@ -12,7 +12,7 @@
    "file": "charter/rules-in-force.md"
   },
   "aim-miss": {
-   "figure": "4.1",
+   "figure": "5.3",
    "file": "derived"
   },
   "b3": {
@@ -24,11 +24,11 @@
    "file": "dossiers/foundations/fair-financing/memos/R07-R17-stage2-close.md"
   },
   "debt-2030": {
-   "figure": "109.4%",
+   "figure": "109.5%",
    "file": "models/data/whole-federal-budget.csv"
   },
   "debt-2040": {
-   "figure": "111.3%",
+   "figure": "112.0%",
    "file": "models/data/whole-federal-budget.csv"
   },
   "debt-2040-law": {
@@ -36,15 +36,15 @@
    "file": "models/data/whole-federal-budget.csv"
   },
   "debt-2050": {
-   "figure": "103.6%",
+   "figure": "104.6%",
    "file": "models/data/whole-federal-budget.csv"
   },
   "debt-2056": {
-   "figure": "99.1%",
+   "figure": "100.3%",
    "file": "models/data/whole-federal-budget.csv"
   },
   "debt-2056-funds": {
-   "figure": "115.4%",
+   "figure": "116.6%",
    "file": "models/data/whole-federal-debt-two-ways.csv"
   },
   "debt-2056-law": {
@@ -56,7 +56,7 @@
    "file": "models/data/whole-federal-budget.csv"
   },
   "deficit-2030": {
-   "figure": "5.8%",
+   "figure": "5.9%",
    "file": "models/data/whole-federal-budget.csv"
   },
   "deficit-2040": {
@@ -64,7 +64,7 @@
    "file": "models/data/whole-federal-budget.csv"
   },
   "deficit-2040-bn": {
-   "figure": "$1,979 billion",
+   "figure": "$2,011 billion",
    "file": "models/data/whole-federal-budget.csv"
   },
   "deficit-2040-law": {
@@ -80,7 +80,7 @@
    "file": "models/data/whole-federal-budget.csv"
   },
   "edu-debt": {
-   "figure": "2.5",
+   "figure": "3.7",
    "file": "derived"
   },
   "edu-debt-before": {
@@ -88,7 +88,7 @@
    "file": "models/data/debt-account.csv"
   },
   "f2": {
-   "figure": "$240",
+   "figure": "$202",
    "file": "models/data/goals.csv"
   },
   "goal-100": {
@@ -96,19 +96,19 @@
    "file": "charter/rules-in-force.md"
   },
   "goal-room": {
-   "figure": "0.9",
+   "figure": "-0.3",
    "file": "derived"
   },
   "hh-q1": {
-   "figure": "+$14,841",
+   "figure": "+$14,836",
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q2": {
-   "figure": "+$12,677",
+   "figure": "+$12,665",
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q3": {
-   "figure": "+$10,430",
+   "figure": "+$10,407",
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q3-capital": {
@@ -136,19 +136,19 @@
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q3-tax": {
-   "figure": "\u2212$5,817",
+   "figure": "\u2212$5,839",
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q4": {
-   "figure": "+$4,324",
+   "figure": "+$4,269",
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q5": {
-   "figure": "\u2212$71,726",
+   "figure": "\u2212$70,608",
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "int-2040": {
-   "figure": "4.3%",
+   "figure": "4.4%",
    "file": "models/data/whole-federal-budget.csv"
   },
   "int-2040-law": {
@@ -220,7 +220,7 @@
    "file": "dossiers/foundations/risk/risk-register.md"
   },
   "risk-07": {
-   "figure": "+20.9",
+   "figure": "+21.1",
    "file": "dossiers/foundations/risk/risk-register.md"
   },
   "risk-08": {
@@ -231,16 +231,20 @@
    "figure": "+14.5",
    "file": "dossiers/foundations/risk/risk-register.md"
   },
+  "risk-14": {
+   "figure": "+1.1",
+   "file": "dossiers/foundations/risk/risk-register.md"
+  },
   "risks-law": {
    "figure": "2",
    "file": "dossiers/foundations/risk/risks.csv"
   },
   "risks-named": {
-   "figure": "7",
+   "figure": "8",
    "file": "dossiers/foundations/risk/risks.csv"
   },
   "risks-total": {
-   "figure": "13",
+   "figure": "14",
    "file": "dossiers/foundations/risk/risks.csv"
   },
   "risks-unsized": {
@@ -285,8 +289,8 @@
   "art/maya-sam-power.svg": "2a77ac79d23c5b631bbd59d2c09f8e1d2f74f9f619e2caf20add50ae89273377",
   "art/maya-sam-transit.svg": "2118b9d8e62d620e22829d450d57b79d552f99b3207c646e3a156dd8756477d7",
   "art/maya-sam-work.svg": "bfe0da8120053b6b34695120c5beb87d8b3442c2146f2bcd43b8c4814562c63a",
-  "claims.html": "035c64ae5faf9eb140e2028dea2bae0fb072981bf0e8a27aa88029b4db8fc644",
-  "claims.json": "0cf70ae1de35f45c5a98f44aab32094d3fdc73c458470482a09d9419f700bef1",
+  "claims.html": "f6d739ea71517856c166972dd8d1e1b737ffed46f5b925eefe4a7d915de97d76",
+  "claims.json": "2ed50b33a65bf3b03841862aefee87c9a0d872b3c466eb1fab6a73c3ac3d6d36",
   "fonts/OFL-atkinson-hyperlegible.txt": "e137caeef2ff7c04fbf87078ad09cf3dcba8a3a58a4aa4e2f399d42c50bc4b18",
   "fonts/OFL-space-grotesk.txt": "18a4de52385f6b988782639d5d0cc1326e5a8c2de9a7f01d7b20d9aedcc60943",
   "fonts/atkinson-hyperlegible-latin-400-italic.woff2": "bc8825fd435d4aa8e31449937826d583a7daaae15a83832c91b38375131ebf08",
@@ -294,10 +298,10 @@
   "fonts/atkinson-hyperlegible-latin-700-normal.woff2": "140e2bd25a7315c8a062508391426b0d8c3297400c947b8d847be28f73a199f0",
   "fonts/space-grotesk-latin-400-normal.woff2": "65fd17fcbd2e2f522940b5f67ead3d23329e02891aa5495e74d11a499c0b0673",
   "fonts/space-grotesk-latin-700-normal.woff2": "35f8aec56cfd5cbfdb03cc68733a54a0b05bb3617ffcd5fd332badc0b045ca55",
-  "index.html": "06a51614ed5d01cc6df06cbaad5fd3489ac92d3de8a8d36a04291ec797310a75",
-  "plan.html": "62ba47908dedebaae098e053ca3002fb723d448e49005fea19f8c8cc74e63047",
+  "index.html": "dab79fb60af2a6f23e9282a3b1cfc60ec60cb8962e57b6ffef3a57938a3790d1",
+  "plan.html": "c0609913e4cdf13e99b3699c561deb14b394869f383a43e7d743da947f5d3597",
   "site.css": "7b8c6610291f1014697e4ace58ffc272b0b1c7da327ed49f3016e99e78025a26",
   "site.js": "edd18a7c304d674a0760ef1d4e5d372a91ddaee6cbd786dd920d9a89c76f8bfc",
-  "toolkit.html": "e3d927f286c4a698ae388a2ed1e90b7b3d4926d64aebd7478c9faaace5c5139d"
+  "toolkit.html": "08d39f6b8aa4361971d0201bf7b013eea57f6877c06642844f1c6c3e0f794921"
  }
 }

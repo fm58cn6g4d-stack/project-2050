@@ -38,10 +38,36 @@ JCT40 = {'lo': JCT34 * 1.20, 'mid': JCT34 * G6_PATH40 / G6_PATH34, 'hi': JCT34 *
 # 2. Exemption: share of the no-exemption base kept, fitted to Gale, Hall and Sabelhaus (power law through the
 #    $1M and $2.22M points); a portable $5M a person is read as $5-10M a couple.
 B = math.log(27 / 19) / math.log(2.22)
+#    Below $1M the power law fails (it passes 1.0 below about $170,000), so a floor under $1M is read on two groups
+#    (December 18, for DEC-2026-12-18-01's floor; hs3-g6-heirs-memo.md, "The floor"):
+#    * the estates whose tax reaches heirs below the top fifth: HEIRS_SHARE of the base (the capital key's 15%, part 8),
+#      their gains spread exponentially with mean HEIRS_MEAN_M (judgment, grade D: no source measures it; range
+#      $75,000-150,000), all below $1M;
+#    * the rest: a Pareto tail fitted through Gale, Hall and Sabelhaus's $1M and $2.22M points (alpha about 1.44, every
+#      estate above about $560,000), so a floor below that takes the floor amount from each of them.
+#    At $1M and above, the power law, as before. A floor takes revenue from both groups; the heirs' share kept is
+#    heirs_kept().
+HEIRS_SHARE = 0.15
+HEIRS_MEAN_M = {'lo': 0.075, 'mid': 0.10, 'hi': 0.15}
+_K1, _K2 = (27 / 59) / (1 - HEIRS_SHARE), (19 / 59) / (1 - HEIRS_SHARE)
+TOP_ALPHA = 1 - math.log(_K2 / _K1) / math.log(2.22)
+TOP_MIN_M = (_K1 * TOP_ALPHA) ** (1 / (TOP_ALPHA - 1))
+TOP_MEAN_M = TOP_ALPHA * TOP_MIN_M / (TOP_ALPHA - 1)
 
 
-def kept(exemption_m):
-    return 1.0 if exemption_m == 0 else (27 / 59) * exemption_m ** (-B)
+def heirs_kept(exemption_m, mu='mid'):
+    """Share of the heirs-below-the-top-fifth part of the tax left above a per-person floor."""
+    return math.exp(-exemption_m / HEIRS_MEAN_M[mu])
+
+
+def kept(exemption_m, mu='mid'):
+    if exemption_m == 0:
+        return 1.0
+    if exemption_m >= 1:
+        return (27 / 59) * exemption_m ** (-B)
+    top = (1 - exemption_m / TOP_MEAN_M if exemption_m <= TOP_MIN_M
+           else (exemption_m / TOP_MIN_M) ** (1 - TOP_ALPHA) / TOP_ALPHA)
+    return HEIRS_SHARE * heirs_kept(exemption_m, mu) + (1 - HEIRS_SHARE) * top
 
 
 # 3. The plan's estate tax (C35 45% above a frozen $3.5M; G9 back to about $7M) against JCT's baseline (40% above about
@@ -92,7 +118,8 @@ def joint(exemption_m, case):
 
 
 DESIGNS = [('L: no exemption beyond current exclusions (as priced)', 0),
-           ('L2: $250,000 a person (power law, low confidence)', 0.25),
+           ('F: $150,000 a person (two groups; DEC-2026-12-18-01)', 0.15),
+           ('L2: $250,000 a person (two groups, low confidence)', 0.25),
            ('M: $1M a person', 1),
            ('T: $5M a person, portable (Treasury)', 5),
            ('T2: $10M a couple, read as one', 10)]
