@@ -5483,13 +5483,13 @@
    "models/tools/household/poverty.py": "c185628fc8e34a44c11c161e9c2568ae3a3d1c0f86ccdaf7b3eddbfb5341c28c",
    "models/tools/household/provisions.py": "e4ec3fdab1fa2adcc79abd8531b394b4bb6b44a554d8e54772fdcc3aba27418d",
    "models/tools/household/rules.py": "b2c201617d82918e6d132dcb0ab121d28e79f1ad66c25e97444f3efe5814b397",
-   "models/tools/household/run.py": "a96546558dd568d385581b89bfd8ffe0b845d0a8bd42078318320ed132a277b7",
+   "models/tools/household/run.py": "3a9be3f65d72005f852a560e4f0f2e9bee668c7c7cf523985c5f017224b93dc3",
    "models/tools/household/snap2025.py": "b019dbd9dc9b541ff8ea56e230396455985813bf9a7cdf44062c48edfeb51a38",
    "models/tools/household/tax.py": "3e2ed576da4f6a12af63ae0854b3bbb86e5f0e3a79570a8f9918234b8354fbae",
    "models/tools/inputs.py": "b3729bfe51f592a0b9540e0bd9fd2ab42081e439a470ed13ed6e97aa706df96b",
    "models/tools/scenarios.py": "0d174308e273072ca379ffe74b4195b21272e384438c1afa6624c4cf5f96a709"
   },
-  "commit": null,
+  "commit": "7f5d3f782e664d06d90af789c4161cf6e1363154",
   "disclaimer": "Project 2050 analysis of the evidence: not an official score or a benefit determination. It never stands in for a CBO or JCT estimate or for an agency's decision on an individual case.",
   "inputs": {
    "models/data/cbo/economic_economic_projections_fiscal_2026-02.csv": "b157c22a34225d153c4182e701163db837bc5129850b4375b2b01015a1833d87",
@@ -5508,7 +5508,7 @@
    "models/tools/household/take-home-flags.csv.gz": "46c1bad756fdf5905b86fb6f48e2a8ca4c37b1efb318e0e17b39ce1f8233531e"
   },
   "model_id": "MOD-household",
-  "model_version": "0.21.0",
+  "model_version": "0.22.0",
   "price_basis": "nominal dollars of the year shown (2025 survey dollars aged to 2029 with CBO's February 2026 projections)",
   "scenarios": [
    "A. Base package only (gap unfunded)",
