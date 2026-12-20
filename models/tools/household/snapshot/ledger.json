@@ -448,6 +448,18 @@
   {
    "cost_mid": 0.0031,
    "id": "EDU-10.03"
+  },
+  {
+   "cost_mid": 0.0375,
+   "id": "RST-NIH"
+  },
+  {
+   "cost_mid": 0.0054,
+   "id": "RST-NSF"
+  },
+  {
+   "cost_mid": 0.0172,
+   "id": "RST-CORPS"
   }
  ],
  "cuts": [
@@ -895,7 +907,7 @@
   "dynamic_lo": -1.32,
   "dynamic_mid": -0.37,
   "dynamic_optimistic": 0.94,
-  "gap_after_accepted": 2.91,
-  "gap_mid": 7.48
+  "gap_after_accepted": 2.97,
+  "gap_mid": 7.54
  }
 }
