@@ -69,6 +69,9 @@ mixed,2030,RST-TANF,0,2.511,2.511
 mixed,2030,RST-SSBG,0,0.237,0.237
 mixed,2030,EDU-5.02,0,10.326,10.326
 mixed,2030,EDU-6,0,0.1,0.1
+mixed,2030,RST-NIH,0,3.698,3.698
+mixed,2030,RST-NSF,0,0.521,0.521
+mixed,2030,RST-CORPS,0,1.693,1.693
 mixed,2030,G1,87.998,0,-87.998
 mixed,2030,H1b,41.446,0,-41.446
 mixed,2030,G3,24.868,0,-24.868
@@ -185,6 +188,9 @@ mixed,2031,EDU-5.04,0,5.703,5.703
 mixed,2031,EDU-5.06,0,0.391,0.391
 mixed,2031,EDU-6,0,0.25,0.25
 mixed,2031,EDU-10.03,0,0.296,0.296
+mixed,2031,RST-NIH,0,3.692,3.692
+mixed,2031,RST-NSF,0,0.522,0.522
+mixed,2031,RST-CORPS,0,1.69,1.69
 mixed,2031,G1,90.97,0,-90.97
 mixed,2031,H1b,42.962,0,-42.962
 mixed,2031,HX,49.308,0,-49.308
@@ -311,6 +317,9 @@ mixed,2032,EDU-5.04,0,5.918,5.918
 mixed,2032,EDU-5.06,0,0.406,0.406
 mixed,2032,EDU-6,0,0.25,0.25
 mixed,2032,EDU-10.03,0,0.307,0.307
+mixed,2032,RST-NIH,0,3.694,3.694
+mixed,2032,RST-NSF,0,0.52,0.52
+mixed,2032,RST-CORPS,0,1.69,1.69
 mixed,2032,G1,94.011,0,-94.011
 mixed,2032,H1b,44.617,0,-44.617
 mixed,2032,HX,68.407,0,-68.407
@@ -441,6 +450,9 @@ mixed,2033,EDU-5.04,0,6.142,6.142
 mixed,2033,EDU-5.06,0,0.421,0.421
 mixed,2033,EDU-6,0,0.1,0.1
 mixed,2033,EDU-10.03,0,0.318,0.318
+mixed,2033,RST-NIH,0,3.708,3.708
+mixed,2033,RST-NSF,0,0.527,0.527
+mixed,2033,RST-CORPS,0,1.697,1.697
 mixed,2033,G1,96.954,0,-96.954
 mixed,2033,H1b,46.472,0,-46.472
 mixed,2033,HX,221.029,0,-221.029
@@ -571,6 +583,9 @@ mixed,2034,EDU-5.04,0,6.374,6.374
 mixed,2034,EDU-5.06,0,0.437,0.437
 mixed,2034,EDU-6,0,0.1,0.1
 mixed,2034,EDU-10.03,0,0.33,0.33
+mixed,2034,RST-NIH,0,3.703,3.703
+mixed,2034,RST-NSF,0,0.533,0.533
+mixed,2034,RST-CORPS,0,1.704,1.704
 mixed,2034,G1,99.377,0,-99.377
 mixed,2034,H1b,48.443,0,-48.443
 mixed,2034,HX,440.548,0,-440.548
@@ -701,6 +716,9 @@ mixed,2035,EDU-5.04,0,6.614,6.614
 mixed,2035,EDU-5.06,0,0.453,0.453
 mixed,2035,EDU-6,0,0.2,0.2
 mixed,2035,EDU-10.03,0,0.343,0.343
+mixed,2035,RST-NIH,0,3.714,3.714
+mixed,2035,RST-NSF,0,0.539,0.539
+mixed,2035,RST-CORPS,0,1.704,1.704
 mixed,2035,G1,101.744,0,-101.744
 mixed,2035,H1a,37.337,0,-37.337
 mixed,2035,H1b,50.544,0,-50.544
@@ -841,6 +859,9 @@ mixed,2036,EDU-5.02,0,8.59,8.59
 mixed,2036,EDU-5.04,0,6.864,6.864
 mixed,2036,EDU-5.06,0,0.471,0.471
 mixed,2036,EDU-10.03,0,0.356,0.356
+mixed,2036,RST-NIH,0,3.693,3.693
+mixed,2036,RST-NSF,0,0.541,0.541
+mixed,2036,RST-CORPS,0,1.696,1.696
 mixed,2036,G1,106.12,0,-106.12
 mixed,2036,H1a,51.667,0,-51.667
 mixed,2036,H1b,52.742,0,-52.742
@@ -981,6 +1002,9 @@ mixed,2037,EDU-5.02,0,8.269,8.269
 mixed,2037,EDU-5.04,0,7.123,7.123
 mixed,2037,EDU-5.06,0,0.488,0.488
 mixed,2037,EDU-10.03,0,0.369,0.369
+mixed,2037,RST-NIH,0,3.778,3.778
+mixed,2037,RST-NSF,0,0.553,0.553
+mixed,2037,RST-CORPS,0,1.735,1.735
 mixed,2037,G1,109.823,0,-109.823
 mixed,2037,H1a,53.615,0,-53.615
 mixed,2037,H1b,55.079,0,-55.079
@@ -1127,6 +1151,9 @@ mixed,2038,EDU-5.02,0,7.939,7.939
 mixed,2038,EDU-5.04,0,7.392,7.392
 mixed,2038,EDU-5.06,0,0.507,0.507
 mixed,2038,EDU-10.03,0,0.383,0.383
+mixed,2038,RST-NIH,0,3.865,3.865
+mixed,2038,RST-NSF,0,0.566,0.566
+mixed,2038,RST-CORPS,0,1.775,1.775
 mixed,2038,G1,113.782,0,-113.782
 mixed,2038,H1a,55.642,0,-55.642
 mixed,2038,H1b,57.575,0,-57.575
@@ -1273,6 +1300,9 @@ mixed,2039,EDU-5.02,0,7.6,7.6
 mixed,2039,EDU-5.04,0,7.67,7.67
 mixed,2039,EDU-5.06,0,0.526,0.526
 mixed,2039,EDU-10.03,0,0.398,0.398
+mixed,2039,RST-NIH,0,3.954,3.954
+mixed,2039,RST-NSF,0,0.579,0.579
+mixed,2039,RST-CORPS,0,1.816,1.816
 mixed,2039,G1,119.221,0,-119.221
 mixed,2039,H1a,57.739,0,-57.739
 mixed,2039,H1b,60.119,0,-60.119
@@ -1415,6 +1445,9 @@ mixed,2040,EDU-5.02,0,7.247,7.247
 mixed,2040,EDU-5.04,0,7.96,7.96
 mixed,2040,EDU-5.06,0,0.546,0.546
 mixed,2040,EDU-10.03,0,0.419,0.419
+mixed,2040,RST-NIH,0,4.047,4.047
+mixed,2040,RST-NSF,0,0.589,0.589
+mixed,2040,RST-CORPS,0,1.858,1.858
 mixed,2040,G1,124.521,0,-124.521
 mixed,2040,H1a,59.916,0,-59.916
 mixed,2040,H1b,62.719,0,-62.719
@@ -1556,6 +1589,9 @@ mixed,2041,EDU-5.02,0,6.888,6.888
 mixed,2041,EDU-5.04,0,8.261,8.261
 mixed,2041,EDU-5.06,0,0.566,0.566
 mixed,2041,EDU-10.03,0,0.434,0.434
+mixed,2041,RST-NIH,0,4.14,4.14
+mixed,2041,RST-NSF,0,0.602,0.602
+mixed,2041,RST-CORPS,0,1.9,1.9
 mixed,2041,G1,130.061,0,-130.061
 mixed,2041,H1a,62.182,0,-62.182
 mixed,2041,H1b,65.091,0,-65.091
@@ -1696,6 +1732,9 @@ mixed,2042,EDU-5.02,0,6.518,6.518
 mixed,2042,EDU-5.04,0,8.571,8.571
 mixed,2042,EDU-5.06,0,0.588,0.588
 mixed,2042,EDU-10.03,0,0.451,0.451
+mixed,2042,RST-NIH,0,4.235,4.235
+mixed,2042,RST-NSF,0,0.616,0.616
+mixed,2042,RST-CORPS,0,1.944,1.944
 mixed,2042,G1,135.263,0,-135.263
 mixed,2042,H1a,64.515,0,-64.515
 mixed,2042,H1b,67.533,0,-67.533
@@ -1836,6 +1875,9 @@ mixed,2043,EDU-5.02,0,6.138,6.138
 mixed,2043,EDU-5.04,0,8.892,8.892
 mixed,2043,EDU-5.06,0,0.61,0.61
 mixed,2043,EDU-10.03,0,0.468,0.468
+mixed,2043,RST-NIH,0,4.332,4.332
+mixed,2043,RST-NSF,0,0.63,0.63
+mixed,2043,RST-CORPS,0,1.989,1.989
 mixed,2043,G1,140.774,0,-140.774
 mixed,2043,H1a,66.931,0,-66.931
 mixed,2043,H1b,70.062,0,-70.062
@@ -1976,6 +2018,9 @@ mixed,2044,EDU-5.02,0,5.747,5.747
 mixed,2044,EDU-5.04,0,9.223,9.223
 mixed,2044,EDU-5.06,0,0.632,0.632
 mixed,2044,EDU-10.03,0,0.485,0.485
+mixed,2044,RST-NIH,0,4.432,4.432
+mixed,2044,RST-NSF,0,0.645,0.645
+mixed,2044,RST-CORPS,0,2.034,2.034
 mixed,2044,G1,146.49,0,-146.49
 mixed,2044,H1a,69.428,0,-69.428
 mixed,2044,H1b,72.676,0,-72.676
@@ -2116,6 +2161,9 @@ mixed,2045,EDU-5.02,0,5.345,5.345
 mixed,2045,EDU-5.04,0,9.564,9.564
 mixed,2045,EDU-5.06,0,0.656,0.656
 mixed,2045,EDU-10.03,0,0.503,0.503
+mixed,2045,RST-NIH,0,4.534,4.534
+mixed,2045,RST-NSF,0,0.66,0.66
+mixed,2045,RST-CORPS,0,2.081,2.081
 mixed,2045,G1,152.502,0,-152.502
 mixed,2045,H1a,71.994,0,-71.994
 mixed,2045,H1b,75.362,0,-75.362
@@ -2256,6 +2304,9 @@ mixed,2046,EDU-5.02,0,4.932,4.932
 mixed,2046,EDU-5.04,0,9.913,9.913
 mixed,2046,EDU-5.06,0,0.68,0.68
 mixed,2046,EDU-10.03,0,0.521,0.521
+mixed,2046,RST-NIH,0,4.638,4.638
+mixed,2046,RST-NSF,0,0.675,0.675
+mixed,2046,RST-CORPS,0,2.129,2.129
 mixed,2046,G1,159.679,0,-159.679
 mixed,2046,H1a,74.618,0,-74.618
 mixed,2046,H1b,78.109,0,-78.109
@@ -2395,6 +2446,9 @@ mixed,2047,EDU-5.02,0,4.508,4.508
 mixed,2047,EDU-5.04,0,10.273,10.273
 mixed,2047,EDU-5.06,0,0.704,0.704
 mixed,2047,EDU-10.03,0,0.54,0.54
+mixed,2047,RST-NIH,0,4.745,4.745
+mixed,2047,RST-NSF,0,0.69,0.69
+mixed,2047,RST-CORPS,0,2.178,2.178
 mixed,2047,G1,165.989,0,-165.989
 mixed,2047,H1a,77.326,0,-77.326
 mixed,2047,H1b,80.944,0,-80.944
@@ -2534,6 +2588,9 @@ mixed,2048,EDU-5.02,0,4.072,4.072
 mixed,2048,EDU-5.04,0,10.643,10.643
 mixed,2048,EDU-5.06,0,0.73,0.73
 mixed,2048,EDU-10.03,0,0.56,0.56
+mixed,2048,RST-NIH,0,4.854,4.854
+mixed,2048,RST-NSF,0,0.706,0.706
+mixed,2048,RST-CORPS,0,2.228,2.228
 mixed,2048,G1,172.38,0,-172.38
 mixed,2048,H1a,80.117,0,-80.117
 mixed,2048,H1b,83.865,0,-83.865
@@ -2673,6 +2730,9 @@ mixed,2049,EDU-5.02,0,3.624,3.624
 mixed,2049,EDU-5.04,0,11.026,11.026
 mixed,2049,EDU-5.06,0,0.756,0.756
 mixed,2049,EDU-10.03,0,0.58,0.58
+mixed,2049,RST-NIH,0,4.966,4.966
+mixed,2049,RST-NSF,0,0.722,0.722
+mixed,2049,RST-CORPS,0,2.279,2.279
 mixed,2049,G1,179.129,0,-179.129
 mixed,2049,H1a,82.996,0,-82.996
 mixed,2049,H1b,86.879,0,-86.879
@@ -2812,6 +2872,9 @@ mixed,2050,EDU-5.02,0,3.163,3.163
 mixed,2050,EDU-5.04,0,11.419,11.419
 mixed,2050,EDU-5.06,0,0.783,0.783
 mixed,2050,EDU-10.03,0,0.601,0.601
+mixed,2050,RST-NIH,0,5.08,5.08
+mixed,2050,RST-NSF,0,0.739,0.739
+mixed,2050,RST-CORPS,0,2.332,2.332
 mixed,2050,G1,186.238,0,-186.238
 mixed,2050,H1a,85.958,0,-85.958
 mixed,2050,H1b,89.98,0,-89.98
@@ -2950,6 +3013,9 @@ mixed,2051,EDU-5.02,0,3.276,3.276
 mixed,2051,EDU-5.04,0,11.825,11.825
 mixed,2051,EDU-5.06,0,0.811,0.811
 mixed,2051,EDU-10.03,0,0.622,0.622
+mixed,2051,RST-NIH,0,5.197,5.197
+mixed,2051,RST-NSF,0,0.756,0.756
+mixed,2051,RST-CORPS,0,2.385,2.385
 mixed,2051,G1,193.145,0,-193.145
 mixed,2051,H1a,89.009,0,-89.009
 mixed,2051,H1b,93.173,0,-93.173
@@ -3088,6 +3154,9 @@ mixed,2052,EDU-5.02,0,3.391,3.391
 mixed,2052,EDU-5.04,0,12.243,12.243
 mixed,2052,EDU-5.06,0,0.839,0.839
 mixed,2052,EDU-10.03,0,0.644,0.644
+mixed,2052,RST-NIH,0,5.316,5.316
+mixed,2052,RST-NSF,0,0.773,0.773
+mixed,2052,RST-CORPS,0,2.44,2.44
 mixed,2052,G1,200.127,0,-200.127
 mixed,2052,H1a,92.156,0,-92.156
 mixed,2052,H1b,96.467,0,-96.467
@@ -3226,6 +3295,9 @@ mixed,2053,EDU-5.02,0,3.511,3.511
 mixed,2053,EDU-5.04,0,12.675,12.675
 mixed,2053,EDU-5.06,0,0.869,0.869
 mixed,2053,EDU-10.03,0,0.667,0.667
+mixed,2053,RST-NIH,0,5.439,5.439
+mixed,2053,RST-NSF,0,0.791,0.791
+mixed,2053,RST-CORPS,0,2.496,2.496
 mixed,2053,G1,207.189,0,-207.189
 mixed,2053,H1a,95.408,0,-95.408
 mixed,2053,H1b,99.872,0,-99.872
@@ -3364,6 +3436,9 @@ mixed,2054,EDU-5.02,0,3.635,3.635
 mixed,2054,EDU-5.04,0,13.121,13.121
 mixed,2054,EDU-5.06,0,0.9,0.9
 mixed,2054,EDU-10.03,0,0.69,0.69
+mixed,2054,RST-NIH,0,5.564,5.564
+mixed,2054,RST-NSF,0,0.809,0.809
+mixed,2054,RST-CORPS,0,2.554,2.554
 mixed,2054,G1,214.487,0,-214.487
 mixed,2054,H1a,98.769,0,-98.769
 mixed,2054,H1b,103.389,0,-103.389
@@ -3502,6 +3577,9 @@ mixed,2055,EDU-5.02,0,3.763,3.763
 mixed,2055,EDU-5.04,0,13.583,13.583
 mixed,2055,EDU-5.06,0,0.931,0.931
 mixed,2055,EDU-10.03,0,0.715,0.715
+mixed,2055,RST-NIH,0,5.692,5.692
+mixed,2055,RST-NSF,0,0.828,0.828
+mixed,2055,RST-CORPS,0,2.613,2.613
 mixed,2055,G1,222.207,0,-222.207
 mixed,2055,H1a,102.245,0,-102.245
 mixed,2055,H1b,107.028,0,-107.028
@@ -3640,6 +3718,9 @@ mixed,2056,EDU-5.02,0,3.895,3.895
 mixed,2056,EDU-5.04,0,14.061,14.061
 mixed,2056,EDU-5.06,0,0.964,0.964
 mixed,2056,EDU-10.03,0,0.74,0.74
+mixed,2056,RST-NIH,0,5.823,5.823
+mixed,2056,RST-NSF,0,0.847,0.847
+mixed,2056,RST-CORPS,0,2.673,2.673
 mixed,2056,G1,231.09,0,-231.09
 mixed,2056,H1a,105.846,0,-105.846
 mixed,2056,H1b,110.797,0,-110.797
@@ -3790,6 +3871,9 @@ mixed_before_settlement,2030,RST-TANF,0,2.511,2.511
 mixed_before_settlement,2030,RST-SSBG,0,0.237,0.237
 mixed_before_settlement,2030,EDU-5.02,0,10.326,10.326
 mixed_before_settlement,2030,EDU-6,0,0.1,0.1
+mixed_before_settlement,2030,RST-NIH,0,3.698,3.698
+mixed_before_settlement,2030,RST-NSF,0,0.521,0.521
+mixed_before_settlement,2030,RST-CORPS,0,1.693,1.693
 mixed_before_settlement,2030,G1,87.998,0,-87.998
 mixed_before_settlement,2030,H1b,41.446,0,-41.446
 mixed_before_settlement,2030,G3,24.868,0,-24.868
@@ -3905,6 +3989,9 @@ mixed_before_settlement,2031,EDU-5.04,0,5.703,5.703
 mixed_before_settlement,2031,EDU-5.06,0,0.391,0.391
 mixed_before_settlement,2031,EDU-6,0,0.25,0.25
 mixed_before_settlement,2031,EDU-10.03,0,0.296,0.296
+mixed_before_settlement,2031,RST-NIH,0,3.692,3.692
+mixed_before_settlement,2031,RST-NSF,0,0.522,0.522
+mixed_before_settlement,2031,RST-CORPS,0,1.69,1.69
 mixed_before_settlement,2031,G1,90.97,0,-90.97
 mixed_before_settlement,2031,H1b,42.962,0,-42.962
 mixed_before_settlement,2031,HX,49.308,0,-49.308
@@ -4026,6 +4113,9 @@ mixed_before_settlement,2032,EDU-5.04,0,5.918,5.918
 mixed_before_settlement,2032,EDU-5.06,0,0.406,0.406
 mixed_before_settlement,2032,EDU-6,0,0.25,0.25
 mixed_before_settlement,2032,EDU-10.03,0,0.307,0.307
+mixed_before_settlement,2032,RST-NIH,0,3.694,3.694
+mixed_before_settlement,2032,RST-NSF,0,0.52,0.52
+mixed_before_settlement,2032,RST-CORPS,0,1.69,1.69
 mixed_before_settlement,2032,G1,94.011,0,-94.011
 mixed_before_settlement,2032,H1b,44.617,0,-44.617
 mixed_before_settlement,2032,HX,68.407,0,-68.407
@@ -4151,6 +4241,9 @@ mixed_before_settlement,2033,EDU-5.04,0,6.142,6.142
 mixed_before_settlement,2033,EDU-5.06,0,0.421,0.421
 mixed_before_settlement,2033,EDU-6,0,0.1,0.1
 mixed_before_settlement,2033,EDU-10.03,0,0.318,0.318
+mixed_before_settlement,2033,RST-NIH,0,3.708,3.708
+mixed_before_settlement,2033,RST-NSF,0,0.527,0.527
+mixed_before_settlement,2033,RST-CORPS,0,1.697,1.697
 mixed_before_settlement,2033,G1,96.954,0,-96.954
 mixed_before_settlement,2033,H1b,46.472,0,-46.472
 mixed_before_settlement,2033,HX,221.029,0,-221.029
@@ -4276,6 +4369,9 @@ mixed_before_settlement,2034,EDU-5.04,0,6.374,6.374
 mixed_before_settlement,2034,EDU-5.06,0,0.437,0.437
 mixed_before_settlement,2034,EDU-6,0,0.1,0.1
 mixed_before_settlement,2034,EDU-10.03,0,0.33,0.33
+mixed_before_settlement,2034,RST-NIH,0,3.703,3.703
+mixed_before_settlement,2034,RST-NSF,0,0.533,0.533
+mixed_before_settlement,2034,RST-CORPS,0,1.704,1.704
 mixed_before_settlement,2034,G1,99.377,0,-99.377
 mixed_before_settlement,2034,H1b,48.443,0,-48.443
 mixed_before_settlement,2034,HX,440.548,0,-440.548
@@ -4401,6 +4497,9 @@ mixed_before_settlement,2035,EDU-5.04,0,6.614,6.614
 mixed_before_settlement,2035,EDU-5.06,0,0.453,0.453
 mixed_before_settlement,2035,EDU-6,0,0.2,0.2
 mixed_before_settlement,2035,EDU-10.03,0,0.343,0.343
+mixed_before_settlement,2035,RST-NIH,0,3.714,3.714
+mixed_before_settlement,2035,RST-NSF,0,0.539,0.539
+mixed_before_settlement,2035,RST-CORPS,0,1.704,1.704
 mixed_before_settlement,2035,G1,101.744,0,-101.744
 mixed_before_settlement,2035,H1a,37.337,0,-37.337
 mixed_before_settlement,2035,H1b,50.544,0,-50.544
@@ -4528,6 +4627,9 @@ mixed_before_settlement,2036,EDU-5.02,0,8.59,8.59
 mixed_before_settlement,2036,EDU-5.04,0,6.864,6.864
 mixed_before_settlement,2036,EDU-5.06,0,0.471,0.471
 mixed_before_settlement,2036,EDU-10.03,0,0.356,0.356
+mixed_before_settlement,2036,RST-NIH,0,3.693,3.693
+mixed_before_settlement,2036,RST-NSF,0,0.541,0.541
+mixed_before_settlement,2036,RST-CORPS,0,1.696,1.696
 mixed_before_settlement,2036,G1,106.12,0,-106.12
 mixed_before_settlement,2036,H1a,51.667,0,-51.667
 mixed_before_settlement,2036,H1b,52.742,0,-52.742
@@ -4653,6 +4755,9 @@ mixed_before_settlement,2037,EDU-5.02,0,8.269,8.269
 mixed_before_settlement,2037,EDU-5.04,0,7.123,7.123
 mixed_before_settlement,2037,EDU-5.06,0,0.488,0.488
 mixed_before_settlement,2037,EDU-10.03,0,0.369,0.369
+mixed_before_settlement,2037,RST-NIH,0,3.778,3.778
+mixed_before_settlement,2037,RST-NSF,0,0.553,0.553
+mixed_before_settlement,2037,RST-CORPS,0,1.735,1.735
 mixed_before_settlement,2037,G1,109.823,0,-109.823
 mixed_before_settlement,2037,H1a,53.615,0,-53.615
 mixed_before_settlement,2037,H1b,55.079,0,-55.079
@@ -4778,6 +4883,9 @@ mixed_before_settlement,2038,EDU-5.02,0,7.939,7.939
 mixed_before_settlement,2038,EDU-5.04,0,7.392,7.392
 mixed_before_settlement,2038,EDU-5.06,0,0.507,0.507
 mixed_before_settlement,2038,EDU-10.03,0,0.383,0.383
+mixed_before_settlement,2038,RST-NIH,0,3.865,3.865
+mixed_before_settlement,2038,RST-NSF,0,0.566,0.566
+mixed_before_settlement,2038,RST-CORPS,0,1.775,1.775
 mixed_before_settlement,2038,G1,113.782,0,-113.782
 mixed_before_settlement,2038,H1a,55.642,0,-55.642
 mixed_before_settlement,2038,H1b,57.575,0,-57.575
@@ -4902,6 +5010,9 @@ mixed_before_settlement,2039,EDU-5.02,0,7.6,7.6
 mixed_before_settlement,2039,EDU-5.04,0,7.67,7.67
 mixed_before_settlement,2039,EDU-5.06,0,0.526,0.526
 mixed_before_settlement,2039,EDU-10.03,0,0.398,0.398
+mixed_before_settlement,2039,RST-NIH,0,3.954,3.954
+mixed_before_settlement,2039,RST-NSF,0,0.579,0.579
+mixed_before_settlement,2039,RST-CORPS,0,1.816,1.816
 mixed_before_settlement,2039,G1,119.221,0,-119.221
 mixed_before_settlement,2039,H1a,57.739,0,-57.739
 mixed_before_settlement,2039,H1b,60.119,0,-60.119
@@ -5022,6 +5133,9 @@ mixed_before_settlement,2040,EDU-5.02,0,7.247,7.247
 mixed_before_settlement,2040,EDU-5.04,0,7.96,7.96
 mixed_before_settlement,2040,EDU-5.06,0,0.546,0.546
 mixed_before_settlement,2040,EDU-10.03,0,0.419,0.419
+mixed_before_settlement,2040,RST-NIH,0,4.047,4.047
+mixed_before_settlement,2040,RST-NSF,0,0.589,0.589
+mixed_before_settlement,2040,RST-CORPS,0,1.858,1.858
 mixed_before_settlement,2040,G1,124.521,0,-124.521
 mixed_before_settlement,2040,H1a,59.916,0,-59.916
 mixed_before_settlement,2040,H1b,62.719,0,-62.719
@@ -5142,6 +5256,9 @@ mixed_before_settlement,2041,EDU-5.02,0,6.888,6.888
 mixed_before_settlement,2041,EDU-5.04,0,8.261,8.261
 mixed_before_settlement,2041,EDU-5.06,0,0.566,0.566
 mixed_before_settlement,2041,EDU-10.03,0,0.434,0.434
+mixed_before_settlement,2041,RST-NIH,0,4.14,4.14
+mixed_before_settlement,2041,RST-NSF,0,0.602,0.602
+mixed_before_settlement,2041,RST-CORPS,0,1.9,1.9
 mixed_before_settlement,2041,G1,130.061,0,-130.061
 mixed_before_settlement,2041,H1a,62.182,0,-62.182
 mixed_before_settlement,2041,H1b,65.091,0,-65.091
@@ -5261,6 +5378,9 @@ mixed_before_settlement,2042,EDU-5.02,0,6.518,6.518
 mixed_before_settlement,2042,EDU-5.04,0,8.571,8.571
 mixed_before_settlement,2042,EDU-5.06,0,0.588,0.588
 mixed_before_settlement,2042,EDU-10.03,0,0.451,0.451
+mixed_before_settlement,2042,RST-NIH,0,4.235,4.235
+mixed_before_settlement,2042,RST-NSF,0,0.616,0.616
+mixed_before_settlement,2042,RST-CORPS,0,1.944,1.944
 mixed_before_settlement,2042,G1,135.263,0,-135.263
 mixed_before_settlement,2042,H1a,64.515,0,-64.515
 mixed_before_settlement,2042,H1b,67.533,0,-67.533
@@ -5380,6 +5500,9 @@ mixed_before_settlement,2043,EDU-5.02,0,6.138,6.138
 mixed_before_settlement,2043,EDU-5.04,0,8.892,8.892
 mixed_before_settlement,2043,EDU-5.06,0,0.61,0.61
 mixed_before_settlement,2043,EDU-10.03,0,0.468,0.468
+mixed_before_settlement,2043,RST-NIH,0,4.332,4.332
+mixed_before_settlement,2043,RST-NSF,0,0.63,0.63
+mixed_before_settlement,2043,RST-CORPS,0,1.989,1.989
 mixed_before_settlement,2043,G1,140.774,0,-140.774
 mixed_before_settlement,2043,H1a,66.931,0,-66.931
 mixed_before_settlement,2043,H1b,70.062,0,-70.062
@@ -5499,6 +5622,9 @@ mixed_before_settlement,2044,EDU-5.02,0,5.747,5.747
 mixed_before_settlement,2044,EDU-5.04,0,9.223,9.223
 mixed_before_settlement,2044,EDU-5.06,0,0.632,0.632
 mixed_before_settlement,2044,EDU-10.03,0,0.485,0.485
+mixed_before_settlement,2044,RST-NIH,0,4.432,4.432
+mixed_before_settlement,2044,RST-NSF,0,0.645,0.645
+mixed_before_settlement,2044,RST-CORPS,0,2.034,2.034
 mixed_before_settlement,2044,G1,146.49,0,-146.49
 mixed_before_settlement,2044,H1a,69.428,0,-69.428
 mixed_before_settlement,2044,H1b,72.676,0,-72.676
@@ -5618,6 +5744,9 @@ mixed_before_settlement,2045,EDU-5.02,0,5.345,5.345
 mixed_before_settlement,2045,EDU-5.04,0,9.564,9.564
 mixed_before_settlement,2045,EDU-5.06,0,0.656,0.656
 mixed_before_settlement,2045,EDU-10.03,0,0.503,0.503
+mixed_before_settlement,2045,RST-NIH,0,4.534,4.534
+mixed_before_settlement,2045,RST-NSF,0,0.66,0.66
+mixed_before_settlement,2045,RST-CORPS,0,2.081,2.081
 mixed_before_settlement,2045,G1,152.502,0,-152.502
 mixed_before_settlement,2045,H1a,71.994,0,-71.994
 mixed_before_settlement,2045,H1b,75.362,0,-75.362
@@ -5737,6 +5866,9 @@ mixed_before_settlement,2046,EDU-5.02,0,4.932,4.932
 mixed_before_settlement,2046,EDU-5.04,0,9.913,9.913
 mixed_before_settlement,2046,EDU-5.06,0,0.68,0.68
 mixed_before_settlement,2046,EDU-10.03,0,0.521,0.521
+mixed_before_settlement,2046,RST-NIH,0,4.638,4.638
+mixed_before_settlement,2046,RST-NSF,0,0.675,0.675
+mixed_before_settlement,2046,RST-CORPS,0,2.129,2.129
 mixed_before_settlement,2046,G1,159.679,0,-159.679
 mixed_before_settlement,2046,H1a,74.618,0,-74.618
 mixed_before_settlement,2046,H1b,78.109,0,-78.109
@@ -5855,6 +5987,9 @@ mixed_before_settlement,2047,EDU-5.02,0,4.508,4.508
 mixed_before_settlement,2047,EDU-5.04,0,10.273,10.273
 mixed_before_settlement,2047,EDU-5.06,0,0.704,0.704
 mixed_before_settlement,2047,EDU-10.03,0,0.54,0.54
+mixed_before_settlement,2047,RST-NIH,0,4.745,4.745
+mixed_before_settlement,2047,RST-NSF,0,0.69,0.69
+mixed_before_settlement,2047,RST-CORPS,0,2.178,2.178
 mixed_before_settlement,2047,G1,165.989,0,-165.989
 mixed_before_settlement,2047,H1a,77.326,0,-77.326
 mixed_before_settlement,2047,H1b,80.944,0,-80.944
@@ -5973,6 +6108,9 @@ mixed_before_settlement,2048,EDU-5.02,0,4.072,4.072
 mixed_before_settlement,2048,EDU-5.04,0,10.643,10.643
 mixed_before_settlement,2048,EDU-5.06,0,0.73,0.73
 mixed_before_settlement,2048,EDU-10.03,0,0.56,0.56
+mixed_before_settlement,2048,RST-NIH,0,4.854,4.854
+mixed_before_settlement,2048,RST-NSF,0,0.706,0.706
+mixed_before_settlement,2048,RST-CORPS,0,2.228,2.228
 mixed_before_settlement,2048,G1,172.38,0,-172.38
 mixed_before_settlement,2048,H1a,80.117,0,-80.117
 mixed_before_settlement,2048,H1b,83.865,0,-83.865
@@ -6091,6 +6229,9 @@ mixed_before_settlement,2049,EDU-5.02,0,3.624,3.624
 mixed_before_settlement,2049,EDU-5.04,0,11.026,11.026
 mixed_before_settlement,2049,EDU-5.06,0,0.756,0.756
 mixed_before_settlement,2049,EDU-10.03,0,0.58,0.58
+mixed_before_settlement,2049,RST-NIH,0,4.966,4.966
+mixed_before_settlement,2049,RST-NSF,0,0.722,0.722
+mixed_before_settlement,2049,RST-CORPS,0,2.279,2.279
 mixed_before_settlement,2049,G1,179.129,0,-179.129
 mixed_before_settlement,2049,H1a,82.996,0,-82.996
 mixed_before_settlement,2049,H1b,86.879,0,-86.879
@@ -6209,6 +6350,9 @@ mixed_before_settlement,2050,EDU-5.02,0,3.163,3.163
 mixed_before_settlement,2050,EDU-5.04,0,11.419,11.419
 mixed_before_settlement,2050,EDU-5.06,0,0.783,0.783
 mixed_before_settlement,2050,EDU-10.03,0,0.601,0.601
+mixed_before_settlement,2050,RST-NIH,0,5.08,5.08
+mixed_before_settlement,2050,RST-NSF,0,0.739,0.739
+mixed_before_settlement,2050,RST-CORPS,0,2.332,2.332
 mixed_before_settlement,2050,G1,186.238,0,-186.238
 mixed_before_settlement,2050,H1a,85.958,0,-85.958
 mixed_before_settlement,2050,H1b,89.98,0,-89.98
@@ -6327,6 +6471,9 @@ mixed_before_settlement,2051,EDU-5.02,0,3.276,3.276
 mixed_before_settlement,2051,EDU-5.04,0,11.825,11.825
 mixed_before_settlement,2051,EDU-5.06,0,0.811,0.811
 mixed_before_settlement,2051,EDU-10.03,0,0.622,0.622
+mixed_before_settlement,2051,RST-NIH,0,5.197,5.197
+mixed_before_settlement,2051,RST-NSF,0,0.756,0.756
+mixed_before_settlement,2051,RST-CORPS,0,2.385,2.385
 mixed_before_settlement,2051,G1,193.145,0,-193.145
 mixed_before_settlement,2051,H1a,89.009,0,-89.009
 mixed_before_settlement,2051,H1b,93.173,0,-93.173
@@ -6445,6 +6592,9 @@ mixed_before_settlement,2052,EDU-5.02,0,3.391,3.391
 mixed_before_settlement,2052,EDU-5.04,0,12.243,12.243
 mixed_before_settlement,2052,EDU-5.06,0,0.839,0.839
 mixed_before_settlement,2052,EDU-10.03,0,0.644,0.644
+mixed_before_settlement,2052,RST-NIH,0,5.316,5.316
+mixed_before_settlement,2052,RST-NSF,0,0.773,0.773
+mixed_before_settlement,2052,RST-CORPS,0,2.44,2.44
 mixed_before_settlement,2052,G1,200.127,0,-200.127
 mixed_before_settlement,2052,H1a,92.156,0,-92.156
 mixed_before_settlement,2052,H1b,96.467,0,-96.467
@@ -6563,6 +6713,9 @@ mixed_before_settlement,2053,EDU-5.02,0,3.511,3.511
 mixed_before_settlement,2053,EDU-5.04,0,12.675,12.675
 mixed_before_settlement,2053,EDU-5.06,0,0.869,0.869
 mixed_before_settlement,2053,EDU-10.03,0,0.667,0.667
+mixed_before_settlement,2053,RST-NIH,0,5.439,5.439
+mixed_before_settlement,2053,RST-NSF,0,0.791,0.791
+mixed_before_settlement,2053,RST-CORPS,0,2.496,2.496
 mixed_before_settlement,2053,G1,207.189,0,-207.189
 mixed_before_settlement,2053,H1a,95.408,0,-95.408
 mixed_before_settlement,2053,H1b,99.872,0,-99.872
@@ -6681,6 +6834,9 @@ mixed_before_settlement,2054,EDU-5.02,0,3.635,3.635
 mixed_before_settlement,2054,EDU-5.04,0,13.121,13.121
 mixed_before_settlement,2054,EDU-5.06,0,0.9,0.9
 mixed_before_settlement,2054,EDU-10.03,0,0.69,0.69
+mixed_before_settlement,2054,RST-NIH,0,5.564,5.564
+mixed_before_settlement,2054,RST-NSF,0,0.809,0.809
+mixed_before_settlement,2054,RST-CORPS,0,2.554,2.554
 mixed_before_settlement,2054,G1,214.487,0,-214.487
 mixed_before_settlement,2054,H1a,98.769,0,-98.769
 mixed_before_settlement,2054,H1b,103.389,0,-103.389
@@ -6799,6 +6955,9 @@ mixed_before_settlement,2055,EDU-5.02,0,3.763,3.763
 mixed_before_settlement,2055,EDU-5.04,0,13.583,13.583
 mixed_before_settlement,2055,EDU-5.06,0,0.931,0.931
 mixed_before_settlement,2055,EDU-10.03,0,0.715,0.715
+mixed_before_settlement,2055,RST-NIH,0,5.692,5.692
+mixed_before_settlement,2055,RST-NSF,0,0.828,0.828
+mixed_before_settlement,2055,RST-CORPS,0,2.613,2.613
 mixed_before_settlement,2055,G1,222.207,0,-222.207
 mixed_before_settlement,2055,H1a,102.245,0,-102.245
 mixed_before_settlement,2055,H1b,107.028,0,-107.028
@@ -6917,6 +7076,9 @@ mixed_before_settlement,2056,EDU-5.02,0,3.895,3.895
 mixed_before_settlement,2056,EDU-5.04,0,14.061,14.061
 mixed_before_settlement,2056,EDU-5.06,0,0.964,0.964
 mixed_before_settlement,2056,EDU-10.03,0,0.74,0.74
+mixed_before_settlement,2056,RST-NIH,0,5.823,5.823
+mixed_before_settlement,2056,RST-NSF,0,0.847,0.847
+mixed_before_settlement,2056,RST-CORPS,0,2.673,2.673
 mixed_before_settlement,2056,G1,231.09,0,-231.09
 mixed_before_settlement,2056,H1a,105.846,0,-105.846
 mixed_before_settlement,2056,H1b,110.797,0,-110.797
@@ -7046,6 +7208,9 @@ larger_payroll,2030,RST-TANF,0,2.511,2.511
 larger_payroll,2030,RST-SSBG,0,0.237,0.237
 larger_payroll,2030,EDU-5.02,0,10.326,10.326
 larger_payroll,2030,EDU-6,0,0.1,0.1
+larger_payroll,2030,RST-NIH,0,3.698,3.698
+larger_payroll,2030,RST-NSF,0,0.521,0.521
+larger_payroll,2030,RST-CORPS,0,1.693,1.693
 larger_payroll,2030,G1,87.998,0,-87.998
 larger_payroll,2030,H1b,41.446,0,-41.446
 larger_payroll,2030,G3,24.868,0,-24.868
@@ -7162,6 +7327,9 @@ larger_payroll,2031,EDU-5.04,0,5.703,5.703
 larger_payroll,2031,EDU-5.06,0,0.391,0.391
 larger_payroll,2031,EDU-6,0,0.25,0.25
 larger_payroll,2031,EDU-10.03,0,0.296,0.296
+larger_payroll,2031,RST-NIH,0,3.692,3.692
+larger_payroll,2031,RST-NSF,0,0.522,0.522
+larger_payroll,2031,RST-CORPS,0,1.69,1.69
 larger_payroll,2031,G1,90.97,0,-90.97
 larger_payroll,2031,H1b,42.962,0,-42.962
 larger_payroll,2031,HX,49.308,0,-49.308
@@ -7288,6 +7456,9 @@ larger_payroll,2032,EDU-5.04,0,5.918,5.918
 larger_payroll,2032,EDU-5.06,0,0.406,0.406
 larger_payroll,2032,EDU-6,0,0.25,0.25
 larger_payroll,2032,EDU-10.03,0,0.307,0.307
+larger_payroll,2032,RST-NIH,0,3.694,3.694
+larger_payroll,2032,RST-NSF,0,0.52,0.52
+larger_payroll,2032,RST-CORPS,0,1.69,1.69
 larger_payroll,2032,G1,94.011,0,-94.011
 larger_payroll,2032,H1b,44.617,0,-44.617
 larger_payroll,2032,HX,68.407,0,-68.407
@@ -7418,6 +7589,9 @@ larger_payroll,2033,EDU-5.04,0,6.142,6.142
 larger_payroll,2033,EDU-5.06,0,0.421,0.421
 larger_payroll,2033,EDU-6,0,0.1,0.1
 larger_payroll,2033,EDU-10.03,0,0.318,0.318
+larger_payroll,2033,RST-NIH,0,3.708,3.708
+larger_payroll,2033,RST-NSF,0,0.527,0.527
+larger_payroll,2033,RST-CORPS,0,1.697,1.697
 larger_payroll,2033,G1,96.954,0,-96.954
 larger_payroll,2033,H1b,46.472,0,-46.472
 larger_payroll,2033,HX,221.029,0,-221.029
@@ -7549,6 +7723,9 @@ larger_payroll,2034,EDU-5.04,0,6.374,6.374
 larger_payroll,2034,EDU-5.06,0,0.437,0.437
 larger_payroll,2034,EDU-6,0,0.1,0.1
 larger_payroll,2034,EDU-10.03,0,0.33,0.33
+larger_payroll,2034,RST-NIH,0,3.703,3.703
+larger_payroll,2034,RST-NSF,0,0.533,0.533
+larger_payroll,2034,RST-CORPS,0,1.704,1.704
 larger_payroll,2034,G1,99.377,0,-99.377
 larger_payroll,2034,H1b,48.443,0,-48.443
 larger_payroll,2034,HX,440.548,0,-440.548
@@ -7680,6 +7857,9 @@ larger_payroll,2035,EDU-5.04,0,6.614,6.614
 larger_payroll,2035,EDU-5.06,0,0.453,0.453
 larger_payroll,2035,EDU-6,0,0.2,0.2
 larger_payroll,2035,EDU-10.03,0,0.343,0.343
+larger_payroll,2035,RST-NIH,0,3.714,3.714
+larger_payroll,2035,RST-NSF,0,0.539,0.539
+larger_payroll,2035,RST-CORPS,0,1.704,1.704
 larger_payroll,2035,G1,101.744,0,-101.744
 larger_payroll,2035,H1a,37.337,0,-37.337
 larger_payroll,2035,H1b,50.544,0,-50.544
@@ -7821,6 +8001,9 @@ larger_payroll,2036,EDU-5.02,0,8.59,8.59
 larger_payroll,2036,EDU-5.04,0,6.864,6.864
 larger_payroll,2036,EDU-5.06,0,0.471,0.471
 larger_payroll,2036,EDU-10.03,0,0.356,0.356
+larger_payroll,2036,RST-NIH,0,3.693,3.693
+larger_payroll,2036,RST-NSF,0,0.541,0.541
+larger_payroll,2036,RST-CORPS,0,1.696,1.696
 larger_payroll,2036,G1,106.12,0,-106.12
 larger_payroll,2036,H1a,51.667,0,-51.667
 larger_payroll,2036,H1b,52.742,0,-52.742
@@ -7961,6 +8144,9 @@ larger_payroll,2037,EDU-5.02,0,8.269,8.269
 larger_payroll,2037,EDU-5.04,0,7.123,7.123
 larger_payroll,2037,EDU-5.06,0,0.488,0.488
 larger_payroll,2037,EDU-10.03,0,0.369,0.369
+larger_payroll,2037,RST-NIH,0,3.778,3.778
+larger_payroll,2037,RST-NSF,0,0.553,0.553
+larger_payroll,2037,RST-CORPS,0,1.735,1.735
 larger_payroll,2037,G1,109.823,0,-109.823
 larger_payroll,2037,H1a,53.615,0,-53.615
 larger_payroll,2037,H1b,55.079,0,-55.079
@@ -8107,6 +8293,9 @@ larger_payroll,2038,EDU-5.02,0,7.939,7.939
 larger_payroll,2038,EDU-5.04,0,7.392,7.392
 larger_payroll,2038,EDU-5.06,0,0.507,0.507
 larger_payroll,2038,EDU-10.03,0,0.383,0.383
+larger_payroll,2038,RST-NIH,0,3.865,3.865
+larger_payroll,2038,RST-NSF,0,0.566,0.566
+larger_payroll,2038,RST-CORPS,0,1.775,1.775
 larger_payroll,2038,G1,113.782,0,-113.782
 larger_payroll,2038,H1a,55.642,0,-55.642
 larger_payroll,2038,H1b,57.575,0,-57.575
@@ -8253,6 +8442,9 @@ larger_payroll,2039,EDU-5.02,0,7.6,7.6
 larger_payroll,2039,EDU-5.04,0,7.67,7.67
 larger_payroll,2039,EDU-5.06,0,0.526,0.526
 larger_payroll,2039,EDU-10.03,0,0.398,0.398
+larger_payroll,2039,RST-NIH,0,3.954,3.954
+larger_payroll,2039,RST-NSF,0,0.579,0.579
+larger_payroll,2039,RST-CORPS,0,1.816,1.816
 larger_payroll,2039,G1,119.221,0,-119.221
 larger_payroll,2039,H1a,57.739,0,-57.739
 larger_payroll,2039,H1b,60.119,0,-60.119
@@ -8395,6 +8587,9 @@ larger_payroll,2040,EDU-5.02,0,7.247,7.247
 larger_payroll,2040,EDU-5.04,0,7.96,7.96
 larger_payroll,2040,EDU-5.06,0,0.546,0.546
 larger_payroll,2040,EDU-10.03,0,0.419,0.419
+larger_payroll,2040,RST-NIH,0,4.047,4.047
+larger_payroll,2040,RST-NSF,0,0.589,0.589
+larger_payroll,2040,RST-CORPS,0,1.858,1.858
 larger_payroll,2040,G1,124.521,0,-124.521
 larger_payroll,2040,H1a,59.916,0,-59.916
 larger_payroll,2040,H1b,62.719,0,-62.719
@@ -8536,6 +8731,9 @@ larger_payroll,2041,EDU-5.02,0,6.888,6.888
 larger_payroll,2041,EDU-5.04,0,8.261,8.261
 larger_payroll,2041,EDU-5.06,0,0.566,0.566
 larger_payroll,2041,EDU-10.03,0,0.434,0.434
+larger_payroll,2041,RST-NIH,0,4.14,4.14
+larger_payroll,2041,RST-NSF,0,0.602,0.602
+larger_payroll,2041,RST-CORPS,0,1.9,1.9
 larger_payroll,2041,G1,130.061,0,-130.061
 larger_payroll,2041,H1a,62.182,0,-62.182
 larger_payroll,2041,H1b,65.091,0,-65.091
@@ -8676,6 +8874,9 @@ larger_payroll,2042,EDU-5.02,0,6.518,6.518
 larger_payroll,2042,EDU-5.04,0,8.571,8.571
 larger_payroll,2042,EDU-5.06,0,0.588,0.588
 larger_payroll,2042,EDU-10.03,0,0.451,0.451
+larger_payroll,2042,RST-NIH,0,4.235,4.235
+larger_payroll,2042,RST-NSF,0,0.616,0.616
+larger_payroll,2042,RST-CORPS,0,1.944,1.944
 larger_payroll,2042,G1,135.263,0,-135.263
 larger_payroll,2042,H1a,64.515,0,-64.515
 larger_payroll,2042,H1b,67.533,0,-67.533
@@ -8816,6 +9017,9 @@ larger_payroll,2043,EDU-5.02,0,6.138,6.138
 larger_payroll,2043,EDU-5.04,0,8.892,8.892
 larger_payroll,2043,EDU-5.06,0,0.61,0.61
 larger_payroll,2043,EDU-10.03,0,0.468,0.468
+larger_payroll,2043,RST-NIH,0,4.332,4.332
+larger_payroll,2043,RST-NSF,0,0.63,0.63
+larger_payroll,2043,RST-CORPS,0,1.989,1.989
 larger_payroll,2043,G1,140.774,0,-140.774
 larger_payroll,2043,H1a,66.931,0,-66.931
 larger_payroll,2043,H1b,70.062,0,-70.062
@@ -8956,6 +9160,9 @@ larger_payroll,2044,EDU-5.02,0,5.747,5.747
 larger_payroll,2044,EDU-5.04,0,9.223,9.223
 larger_payroll,2044,EDU-5.06,0,0.632,0.632
 larger_payroll,2044,EDU-10.03,0,0.485,0.485
+larger_payroll,2044,RST-NIH,0,4.432,4.432
+larger_payroll,2044,RST-NSF,0,0.645,0.645
+larger_payroll,2044,RST-CORPS,0,2.034,2.034
 larger_payroll,2044,G1,146.49,0,-146.49
 larger_payroll,2044,H1a,69.428,0,-69.428
 larger_payroll,2044,H1b,72.676,0,-72.676
@@ -9096,6 +9303,9 @@ larger_payroll,2045,EDU-5.02,0,5.345,5.345
 larger_payroll,2045,EDU-5.04,0,9.564,9.564
 larger_payroll,2045,EDU-5.06,0,0.656,0.656
 larger_payroll,2045,EDU-10.03,0,0.503,0.503
+larger_payroll,2045,RST-NIH,0,4.534,4.534
+larger_payroll,2045,RST-NSF,0,0.66,0.66
+larger_payroll,2045,RST-CORPS,0,2.081,2.081
 larger_payroll,2045,G1,152.502,0,-152.502
 larger_payroll,2045,H1a,71.994,0,-71.994
 larger_payroll,2045,H1b,75.362,0,-75.362
@@ -9236,6 +9446,9 @@ larger_payroll,2046,EDU-5.02,0,4.932,4.932
 larger_payroll,2046,EDU-5.04,0,9.913,9.913
 larger_payroll,2046,EDU-5.06,0,0.68,0.68
 larger_payroll,2046,EDU-10.03,0,0.521,0.521
+larger_payroll,2046,RST-NIH,0,4.638,4.638
+larger_payroll,2046,RST-NSF,0,0.675,0.675
+larger_payroll,2046,RST-CORPS,0,2.129,2.129
 larger_payroll,2046,G1,159.679,0,-159.679
 larger_payroll,2046,H1a,74.618,0,-74.618
 larger_payroll,2046,H1b,78.109,0,-78.109
@@ -9375,6 +9588,9 @@ larger_payroll,2047,EDU-5.02,0,4.508,4.508
 larger_payroll,2047,EDU-5.04,0,10.273,10.273
 larger_payroll,2047,EDU-5.06,0,0.704,0.704
 larger_payroll,2047,EDU-10.03,0,0.54,0.54
+larger_payroll,2047,RST-NIH,0,4.745,4.745
+larger_payroll,2047,RST-NSF,0,0.69,0.69
+larger_payroll,2047,RST-CORPS,0,2.178,2.178
 larger_payroll,2047,G1,165.989,0,-165.989
 larger_payroll,2047,H1a,77.326,0,-77.326
 larger_payroll,2047,H1b,80.944,0,-80.944
@@ -9514,6 +9730,9 @@ larger_payroll,2048,EDU-5.02,0,4.072,4.072
 larger_payroll,2048,EDU-5.04,0,10.643,10.643
 larger_payroll,2048,EDU-5.06,0,0.73,0.73
 larger_payroll,2048,EDU-10.03,0,0.56,0.56
+larger_payroll,2048,RST-NIH,0,4.854,4.854
+larger_payroll,2048,RST-NSF,0,0.706,0.706
+larger_payroll,2048,RST-CORPS,0,2.228,2.228
 larger_payroll,2048,G1,172.38,0,-172.38
 larger_payroll,2048,H1a,80.117,0,-80.117
 larger_payroll,2048,H1b,83.865,0,-83.865
@@ -9653,6 +9872,9 @@ larger_payroll,2049,EDU-5.02,0,3.624,3.624
 larger_payroll,2049,EDU-5.04,0,11.026,11.026
 larger_payroll,2049,EDU-5.06,0,0.756,0.756
 larger_payroll,2049,EDU-10.03,0,0.58,0.58
+larger_payroll,2049,RST-NIH,0,4.966,4.966
+larger_payroll,2049,RST-NSF,0,0.722,0.722
+larger_payroll,2049,RST-CORPS,0,2.279,2.279
 larger_payroll,2049,G1,179.129,0,-179.129
 larger_payroll,2049,H1a,82.996,0,-82.996
 larger_payroll,2049,H1b,86.879,0,-86.879
@@ -9792,6 +10014,9 @@ larger_payroll,2050,EDU-5.02,0,3.163,3.163
 larger_payroll,2050,EDU-5.04,0,11.419,11.419
 larger_payroll,2050,EDU-5.06,0,0.783,0.783
 larger_payroll,2050,EDU-10.03,0,0.601,0.601
+larger_payroll,2050,RST-NIH,0,5.08,5.08
+larger_payroll,2050,RST-NSF,0,0.739,0.739
+larger_payroll,2050,RST-CORPS,0,2.332,2.332
 larger_payroll,2050,G1,186.238,0,-186.238
 larger_payroll,2050,H1a,85.958,0,-85.958
 larger_payroll,2050,H1b,89.98,0,-89.98
@@ -9930,6 +10155,9 @@ larger_payroll,2051,EDU-5.02,0,3.276,3.276
 larger_payroll,2051,EDU-5.04,0,11.825,11.825
 larger_payroll,2051,EDU-5.06,0,0.811,0.811
 larger_payroll,2051,EDU-10.03,0,0.622,0.622
+larger_payroll,2051,RST-NIH,0,5.197,5.197
+larger_payroll,2051,RST-NSF,0,0.756,0.756
+larger_payroll,2051,RST-CORPS,0,2.385,2.385
 larger_payroll,2051,G1,193.145,0,-193.145
 larger_payroll,2051,H1a,89.009,0,-89.009
 larger_payroll,2051,H1b,93.173,0,-93.173
@@ -10068,6 +10296,9 @@ larger_payroll,2052,EDU-5.02,0,3.391,3.391
 larger_payroll,2052,EDU-5.04,0,12.243,12.243
 larger_payroll,2052,EDU-5.06,0,0.839,0.839
 larger_payroll,2052,EDU-10.03,0,0.644,0.644
+larger_payroll,2052,RST-NIH,0,5.316,5.316
+larger_payroll,2052,RST-NSF,0,0.773,0.773
+larger_payroll,2052,RST-CORPS,0,2.44,2.44
 larger_payroll,2052,G1,200.127,0,-200.127
 larger_payroll,2052,H1a,92.156,0,-92.156
 larger_payroll,2052,H1b,96.467,0,-96.467
@@ -10206,6 +10437,9 @@ larger_payroll,2053,EDU-5.02,0,3.511,3.511
 larger_payroll,2053,EDU-5.04,0,12.675,12.675
 larger_payroll,2053,EDU-5.06,0,0.869,0.869
 larger_payroll,2053,EDU-10.03,0,0.667,0.667
+larger_payroll,2053,RST-NIH,0,5.439,5.439
+larger_payroll,2053,RST-NSF,0,0.791,0.791
+larger_payroll,2053,RST-CORPS,0,2.496,2.496
 larger_payroll,2053,G1,207.189,0,-207.189
 larger_payroll,2053,H1a,95.408,0,-95.408
 larger_payroll,2053,H1b,99.872,0,-99.872
@@ -10344,6 +10578,9 @@ larger_payroll,2054,EDU-5.02,0,3.635,3.635
 larger_payroll,2054,EDU-5.04,0,13.121,13.121
 larger_payroll,2054,EDU-5.06,0,0.9,0.9
 larger_payroll,2054,EDU-10.03,0,0.69,0.69
+larger_payroll,2054,RST-NIH,0,5.564,5.564
+larger_payroll,2054,RST-NSF,0,0.809,0.809
+larger_payroll,2054,RST-CORPS,0,2.554,2.554
 larger_payroll,2054,G1,214.487,0,-214.487
 larger_payroll,2054,H1a,98.769,0,-98.769
 larger_payroll,2054,H1b,103.389,0,-103.389
@@ -10482,6 +10719,9 @@ larger_payroll,2055,EDU-5.02,0,3.763,3.763
 larger_payroll,2055,EDU-5.04,0,13.583,13.583
 larger_payroll,2055,EDU-5.06,0,0.931,0.931
 larger_payroll,2055,EDU-10.03,0,0.715,0.715
+larger_payroll,2055,RST-NIH,0,5.692,5.692
+larger_payroll,2055,RST-NSF,0,0.828,0.828
+larger_payroll,2055,RST-CORPS,0,2.613,2.613
 larger_payroll,2055,G1,222.207,0,-222.207
 larger_payroll,2055,H1a,102.245,0,-102.245
 larger_payroll,2055,H1b,107.028,0,-107.028
@@ -10620,6 +10860,9 @@ larger_payroll,2056,EDU-5.02,0,3.895,3.895
 larger_payroll,2056,EDU-5.04,0,14.061,14.061
 larger_payroll,2056,EDU-5.06,0,0.964,0.964
 larger_payroll,2056,EDU-10.03,0,0.74,0.74
+larger_payroll,2056,RST-NIH,0,5.823,5.823
+larger_payroll,2056,RST-NSF,0,0.847,0.847
+larger_payroll,2056,RST-CORPS,0,2.673,2.673
 larger_payroll,2056,G1,231.09,0,-231.09
 larger_payroll,2056,H1a,105.846,0,-105.846
 larger_payroll,2056,H1b,110.797,0,-110.797
@@ -10769,6 +11012,9 @@ mixed_downside,2030,RST-TANF,0,2.511,2.511
 mixed_downside,2030,RST-SSBG,0,0.237,0.237
 mixed_downside,2030,EDU-5.02,0,10.326,10.326
 mixed_downside,2030,EDU-6,0,0.1,0.1
+mixed_downside,2030,RST-NIH,0,3.698,3.698
+mixed_downside,2030,RST-NSF,0,0.521,0.521
+mixed_downside,2030,RST-CORPS,0,1.693,1.693
 mixed_downside,2030,G1,87.998,0,-87.998
 mixed_downside,2030,H1b,41.446,0,-41.446
 mixed_downside,2030,G3,24.868,0,-24.868
@@ -10886,6 +11132,9 @@ mixed_downside,2031,EDU-5.04,0,5.703,5.703
 mixed_downside,2031,EDU-5.06,0,0.391,0.391
 mixed_downside,2031,EDU-6,0,0.25,0.25
 mixed_downside,2031,EDU-10.03,0,0.296,0.296
+mixed_downside,2031,RST-NIH,0,3.692,3.692
+mixed_downside,2031,RST-NSF,0,0.522,0.522
+mixed_downside,2031,RST-CORPS,0,1.69,1.69
 mixed_downside,2031,G1,90.97,0,-90.97
 mixed_downside,2031,H1b,42.962,0,-42.962
 mixed_downside,2031,HX,49.308,0,-49.308
@@ -11013,6 +11262,9 @@ mixed_downside,2032,EDU-5.04,0,5.918,5.918
 mixed_downside,2032,EDU-5.06,0,0.406,0.406
 mixed_downside,2032,EDU-6,0,0.25,0.25
 mixed_downside,2032,EDU-10.03,0,0.307,0.307
+mixed_downside,2032,RST-NIH,0,3.694,3.694
+mixed_downside,2032,RST-NSF,0,0.52,0.52
+mixed_downside,2032,RST-CORPS,0,1.69,1.69
 mixed_downside,2032,G1,94.011,0,-94.011
 mixed_downside,2032,H1b,44.617,0,-44.617
 mixed_downside,2032,HX,68.407,0,-68.407
@@ -11144,6 +11396,9 @@ mixed_downside,2033,EDU-5.04,0,6.142,6.142
 mixed_downside,2033,EDU-5.06,0,0.421,0.421
 mixed_downside,2033,EDU-6,0,0.1,0.1
 mixed_downside,2033,EDU-10.03,0,0.318,0.318
+mixed_downside,2033,RST-NIH,0,3.708,3.708
+mixed_downside,2033,RST-NSF,0,0.527,0.527
+mixed_downside,2033,RST-CORPS,0,1.697,1.697
 mixed_downside,2033,G1,96.954,0,-96.954
 mixed_downside,2033,H1b,46.472,0,-46.472
 mixed_downside,2033,HX,221.029,0,-221.029
@@ -11275,6 +11530,9 @@ mixed_downside,2034,EDU-5.04,0,6.374,6.374
 mixed_downside,2034,EDU-5.06,0,0.437,0.437
 mixed_downside,2034,EDU-6,0,0.1,0.1
 mixed_downside,2034,EDU-10.03,0,0.33,0.33
+mixed_downside,2034,RST-NIH,0,3.703,3.703
+mixed_downside,2034,RST-NSF,0,0.533,0.533
+mixed_downside,2034,RST-CORPS,0,1.704,1.704
 mixed_downside,2034,G1,99.377,0,-99.377
 mixed_downside,2034,H1b,48.443,0,-48.443
 mixed_downside,2034,HX,440.548,0,-440.548
@@ -11406,6 +11664,9 @@ mixed_downside,2035,EDU-5.04,0,6.614,6.614
 mixed_downside,2035,EDU-5.06,0,0.453,0.453
 mixed_downside,2035,EDU-6,0,0.2,0.2
 mixed_downside,2035,EDU-10.03,0,0.343,0.343
+mixed_downside,2035,RST-NIH,0,3.714,3.714
+mixed_downside,2035,RST-NSF,0,0.539,0.539
+mixed_downside,2035,RST-CORPS,0,1.704,1.704
 mixed_downside,2035,G1,101.744,0,-101.744
 mixed_downside,2035,H1a,37.337,0,-37.337
 mixed_downside,2035,H1b,50.544,0,-50.544
@@ -11547,6 +11808,9 @@ mixed_downside,2036,EDU-5.02,0,8.59,8.59
 mixed_downside,2036,EDU-5.04,0,6.864,6.864
 mixed_downside,2036,EDU-5.06,0,0.471,0.471
 mixed_downside,2036,EDU-10.03,0,0.356,0.356
+mixed_downside,2036,RST-NIH,0,3.693,3.693
+mixed_downside,2036,RST-NSF,0,0.541,0.541
+mixed_downside,2036,RST-CORPS,0,1.696,1.696
 mixed_downside,2036,G1,106.12,0,-106.12
 mixed_downside,2036,H1a,51.667,0,-51.667
 mixed_downside,2036,H1b,52.742,0,-52.742
@@ -11688,6 +11952,9 @@ mixed_downside,2037,EDU-5.02,0,8.269,8.269
 mixed_downside,2037,EDU-5.04,0,7.123,7.123
 mixed_downside,2037,EDU-5.06,0,0.488,0.488
 mixed_downside,2037,EDU-10.03,0,0.369,0.369
+mixed_downside,2037,RST-NIH,0,3.778,3.778
+mixed_downside,2037,RST-NSF,0,0.553,0.553
+mixed_downside,2037,RST-CORPS,0,1.735,1.735
 mixed_downside,2037,G1,109.823,0,-109.823
 mixed_downside,2037,H1a,53.615,0,-53.615
 mixed_downside,2037,H1b,55.079,0,-55.079
@@ -11835,6 +12102,9 @@ mixed_downside,2038,EDU-5.02,0,7.939,7.939
 mixed_downside,2038,EDU-5.04,0,7.392,7.392
 mixed_downside,2038,EDU-5.06,0,0.507,0.507
 mixed_downside,2038,EDU-10.03,0,0.383,0.383
+mixed_downside,2038,RST-NIH,0,3.865,3.865
+mixed_downside,2038,RST-NSF,0,0.566,0.566
+mixed_downside,2038,RST-CORPS,0,1.775,1.775
 mixed_downside,2038,G1,113.782,0,-113.782
 mixed_downside,2038,H1a,55.642,0,-55.642
 mixed_downside,2038,H1b,57.575,0,-57.575
@@ -11982,6 +12252,9 @@ mixed_downside,2039,EDU-5.02,0,7.6,7.6
 mixed_downside,2039,EDU-5.04,0,7.67,7.67
 mixed_downside,2039,EDU-5.06,0,0.526,0.526
 mixed_downside,2039,EDU-10.03,0,0.398,0.398
+mixed_downside,2039,RST-NIH,0,3.954,3.954
+mixed_downside,2039,RST-NSF,0,0.579,0.579
+mixed_downside,2039,RST-CORPS,0,1.816,1.816
 mixed_downside,2039,G1,119.221,0,-119.221
 mixed_downside,2039,H1a,57.739,0,-57.739
 mixed_downside,2039,H1b,60.119,0,-60.119
@@ -12125,6 +12398,9 @@ mixed_downside,2040,EDU-5.02,0,7.247,7.247
 mixed_downside,2040,EDU-5.04,0,7.96,7.96
 mixed_downside,2040,EDU-5.06,0,0.546,0.546
 mixed_downside,2040,EDU-10.03,0,0.419,0.419
+mixed_downside,2040,RST-NIH,0,4.047,4.047
+mixed_downside,2040,RST-NSF,0,0.589,0.589
+mixed_downside,2040,RST-CORPS,0,1.858,1.858
 mixed_downside,2040,G1,124.521,0,-124.521
 mixed_downside,2040,H1a,59.916,0,-59.916
 mixed_downside,2040,H1b,62.719,0,-62.719
@@ -12267,6 +12543,9 @@ mixed_downside,2041,EDU-5.02,0,6.888,6.888
 mixed_downside,2041,EDU-5.04,0,8.261,8.261
 mixed_downside,2041,EDU-5.06,0,0.566,0.566
 mixed_downside,2041,EDU-10.03,0,0.434,0.434
+mixed_downside,2041,RST-NIH,0,4.14,4.14
+mixed_downside,2041,RST-NSF,0,0.602,0.602
+mixed_downside,2041,RST-CORPS,0,1.9,1.9
 mixed_downside,2041,G1,130.061,0,-130.061
 mixed_downside,2041,H1a,62.182,0,-62.182
 mixed_downside,2041,H1b,65.091,0,-65.091
@@ -12408,6 +12687,9 @@ mixed_downside,2042,EDU-5.02,0,6.518,6.518
 mixed_downside,2042,EDU-5.04,0,8.571,8.571
 mixed_downside,2042,EDU-5.06,0,0.588,0.588
 mixed_downside,2042,EDU-10.03,0,0.451,0.451
+mixed_downside,2042,RST-NIH,0,4.235,4.235
+mixed_downside,2042,RST-NSF,0,0.616,0.616
+mixed_downside,2042,RST-CORPS,0,1.944,1.944
 mixed_downside,2042,G1,135.263,0,-135.263
 mixed_downside,2042,H1a,64.515,0,-64.515
 mixed_downside,2042,H1b,67.533,0,-67.533
@@ -12549,6 +12831,9 @@ mixed_downside,2043,EDU-5.02,0,6.138,6.138
 mixed_downside,2043,EDU-5.04,0,8.892,8.892
 mixed_downside,2043,EDU-5.06,0,0.61,0.61
 mixed_downside,2043,EDU-10.03,0,0.468,0.468
+mixed_downside,2043,RST-NIH,0,4.332,4.332
+mixed_downside,2043,RST-NSF,0,0.63,0.63
+mixed_downside,2043,RST-CORPS,0,1.989,1.989
 mixed_downside,2043,G1,140.774,0,-140.774
 mixed_downside,2043,H1a,66.931,0,-66.931
 mixed_downside,2043,H1b,70.062,0,-70.062
@@ -12690,6 +12975,9 @@ mixed_downside,2044,EDU-5.02,0,5.747,5.747
 mixed_downside,2044,EDU-5.04,0,9.223,9.223
 mixed_downside,2044,EDU-5.06,0,0.632,0.632
 mixed_downside,2044,EDU-10.03,0,0.485,0.485
+mixed_downside,2044,RST-NIH,0,4.432,4.432
+mixed_downside,2044,RST-NSF,0,0.645,0.645
+mixed_downside,2044,RST-CORPS,0,2.034,2.034
 mixed_downside,2044,G1,146.49,0,-146.49
 mixed_downside,2044,H1a,69.428,0,-69.428
 mixed_downside,2044,H1b,72.676,0,-72.676
@@ -12831,6 +13119,9 @@ mixed_downside,2045,EDU-5.02,0,5.345,5.345
 mixed_downside,2045,EDU-5.04,0,9.564,9.564
 mixed_downside,2045,EDU-5.06,0,0.656,0.656
 mixed_downside,2045,EDU-10.03,0,0.503,0.503
+mixed_downside,2045,RST-NIH,0,4.534,4.534
+mixed_downside,2045,RST-NSF,0,0.66,0.66
+mixed_downside,2045,RST-CORPS,0,2.081,2.081
 mixed_downside,2045,G1,152.502,0,-152.502
 mixed_downside,2045,H1a,71.994,0,-71.994
 mixed_downside,2045,H1b,75.362,0,-75.362
@@ -12972,6 +13263,9 @@ mixed_downside,2046,EDU-5.02,0,4.932,4.932
 mixed_downside,2046,EDU-5.04,0,9.913,9.913
 mixed_downside,2046,EDU-5.06,0,0.68,0.68
 mixed_downside,2046,EDU-10.03,0,0.521,0.521
+mixed_downside,2046,RST-NIH,0,4.638,4.638
+mixed_downside,2046,RST-NSF,0,0.675,0.675
+mixed_downside,2046,RST-CORPS,0,2.129,2.129
 mixed_downside,2046,G1,159.679,0,-159.679
 mixed_downside,2046,H1a,74.618,0,-74.618
 mixed_downside,2046,H1b,78.109,0,-78.109
@@ -13112,6 +13406,9 @@ mixed_downside,2047,EDU-5.02,0,4.508,4.508
 mixed_downside,2047,EDU-5.04,0,10.273,10.273
 mixed_downside,2047,EDU-5.06,0,0.704,0.704
 mixed_downside,2047,EDU-10.03,0,0.54,0.54
+mixed_downside,2047,RST-NIH,0,4.745,4.745
+mixed_downside,2047,RST-NSF,0,0.69,0.69
+mixed_downside,2047,RST-CORPS,0,2.178,2.178
 mixed_downside,2047,G1,165.989,0,-165.989
 mixed_downside,2047,H1a,77.326,0,-77.326
 mixed_downside,2047,H1b,80.944,0,-80.944
@@ -13252,6 +13549,9 @@ mixed_downside,2048,EDU-5.02,0,4.072,4.072
 mixed_downside,2048,EDU-5.04,0,10.643,10.643
 mixed_downside,2048,EDU-5.06,0,0.73,0.73
 mixed_downside,2048,EDU-10.03,0,0.56,0.56
+mixed_downside,2048,RST-NIH,0,4.854,4.854
+mixed_downside,2048,RST-NSF,0,0.706,0.706
+mixed_downside,2048,RST-CORPS,0,2.228,2.228
 mixed_downside,2048,G1,172.38,0,-172.38
 mixed_downside,2048,H1a,80.117,0,-80.117
 mixed_downside,2048,H1b,83.865,0,-83.865
@@ -13392,6 +13692,9 @@ mixed_downside,2049,EDU-5.02,0,3.624,3.624
 mixed_downside,2049,EDU-5.04,0,11.026,11.026
 mixed_downside,2049,EDU-5.06,0,0.756,0.756
 mixed_downside,2049,EDU-10.03,0,0.58,0.58
+mixed_downside,2049,RST-NIH,0,4.966,4.966
+mixed_downside,2049,RST-NSF,0,0.722,0.722
+mixed_downside,2049,RST-CORPS,0,2.279,2.279
 mixed_downside,2049,G1,179.129,0,-179.129
 mixed_downside,2049,H1a,82.996,0,-82.996
 mixed_downside,2049,H1b,86.879,0,-86.879
@@ -13532,6 +13835,9 @@ mixed_downside,2050,EDU-5.02,0,3.163,3.163
 mixed_downside,2050,EDU-5.04,0,11.419,11.419
 mixed_downside,2050,EDU-5.06,0,0.783,0.783
 mixed_downside,2050,EDU-10.03,0,0.601,0.601
+mixed_downside,2050,RST-NIH,0,5.08,5.08
+mixed_downside,2050,RST-NSF,0,0.739,0.739
+mixed_downside,2050,RST-CORPS,0,2.332,2.332
 mixed_downside,2050,G1,186.238,0,-186.238
 mixed_downside,2050,H1a,85.958,0,-85.958
 mixed_downside,2050,H1b,89.98,0,-89.98
@@ -13671,6 +13977,9 @@ mixed_downside,2051,EDU-5.02,0,3.276,3.276
 mixed_downside,2051,EDU-5.04,0,11.825,11.825
 mixed_downside,2051,EDU-5.06,0,0.811,0.811
 mixed_downside,2051,EDU-10.03,0,0.622,0.622
+mixed_downside,2051,RST-NIH,0,5.197,5.197
+mixed_downside,2051,RST-NSF,0,0.756,0.756
+mixed_downside,2051,RST-CORPS,0,2.385,2.385
 mixed_downside,2051,G1,193.145,0,-193.145
 mixed_downside,2051,H1a,89.009,0,-89.009
 mixed_downside,2051,H1b,93.173,0,-93.173
@@ -13810,6 +14119,9 @@ mixed_downside,2052,EDU-5.02,0,3.391,3.391
 mixed_downside,2052,EDU-5.04,0,12.243,12.243
 mixed_downside,2052,EDU-5.06,0,0.839,0.839
 mixed_downside,2052,EDU-10.03,0,0.644,0.644
+mixed_downside,2052,RST-NIH,0,5.316,5.316
+mixed_downside,2052,RST-NSF,0,0.773,0.773
+mixed_downside,2052,RST-CORPS,0,2.44,2.44
 mixed_downside,2052,G1,200.127,0,-200.127
 mixed_downside,2052,H1a,92.156,0,-92.156
 mixed_downside,2052,H1b,96.467,0,-96.467
@@ -13949,6 +14261,9 @@ mixed_downside,2053,EDU-5.02,0,3.511,3.511
 mixed_downside,2053,EDU-5.04,0,12.675,12.675
 mixed_downside,2053,EDU-5.06,0,0.869,0.869
 mixed_downside,2053,EDU-10.03,0,0.667,0.667
+mixed_downside,2053,RST-NIH,0,5.439,5.439
+mixed_downside,2053,RST-NSF,0,0.791,0.791
+mixed_downside,2053,RST-CORPS,0,2.496,2.496
 mixed_downside,2053,G1,207.189,0,-207.189
 mixed_downside,2053,H1a,95.408,0,-95.408
 mixed_downside,2053,H1b,99.872,0,-99.872
@@ -14088,6 +14403,9 @@ mixed_downside,2054,EDU-5.02,0,3.635,3.635
 mixed_downside,2054,EDU-5.04,0,13.121,13.121
 mixed_downside,2054,EDU-5.06,0,0.9,0.9
 mixed_downside,2054,EDU-10.03,0,0.69,0.69
+mixed_downside,2054,RST-NIH,0,5.564,5.564
+mixed_downside,2054,RST-NSF,0,0.809,0.809
+mixed_downside,2054,RST-CORPS,0,2.554,2.554
 mixed_downside,2054,G1,214.487,0,-214.487
 mixed_downside,2054,H1a,98.769,0,-98.769
 mixed_downside,2054,H1b,103.389,0,-103.389
@@ -14227,6 +14545,9 @@ mixed_downside,2055,EDU-5.02,0,3.763,3.763
 mixed_downside,2055,EDU-5.04,0,13.583,13.583
 mixed_downside,2055,EDU-5.06,0,0.931,0.931
 mixed_downside,2055,EDU-10.03,0,0.715,0.715
+mixed_downside,2055,RST-NIH,0,5.692,5.692
+mixed_downside,2055,RST-NSF,0,0.828,0.828
+mixed_downside,2055,RST-CORPS,0,2.613,2.613
 mixed_downside,2055,G1,222.207,0,-222.207
 mixed_downside,2055,H1a,102.245,0,-102.245
 mixed_downside,2055,H1b,107.028,0,-107.028
@@ -14366,6 +14687,9 @@ mixed_downside,2056,EDU-5.02,0,3.895,3.895
 mixed_downside,2056,EDU-5.04,0,14.061,14.061
 mixed_downside,2056,EDU-5.06,0,0.964,0.964
 mixed_downside,2056,EDU-10.03,0,0.74,0.74
+mixed_downside,2056,RST-NIH,0,5.823,5.823
+mixed_downside,2056,RST-NSF,0,0.847,0.847
+mixed_downside,2056,RST-CORPS,0,2.673,2.673
 mixed_downside,2056,G1,231.09,0,-231.09
 mixed_downside,2056,H1a,105.846,0,-105.846
 mixed_downside,2056,H1b,110.797,0,-110.797
@@ -14516,6 +14840,9 @@ mixed_all_debt_rate_plus1,2030,RST-TANF,0,2.511,2.511
 mixed_all_debt_rate_plus1,2030,RST-SSBG,0,0.237,0.237
 mixed_all_debt_rate_plus1,2030,EDU-5.02,0,10.326,10.326
 mixed_all_debt_rate_plus1,2030,EDU-6,0,0.1,0.1
+mixed_all_debt_rate_plus1,2030,RST-NIH,0,3.698,3.698
+mixed_all_debt_rate_plus1,2030,RST-NSF,0,0.521,0.521
+mixed_all_debt_rate_plus1,2030,RST-CORPS,0,1.693,1.693
 mixed_all_debt_rate_plus1,2030,G1,87.998,0,-87.998
 mixed_all_debt_rate_plus1,2030,H1b,41.446,0,-41.446
 mixed_all_debt_rate_plus1,2030,G3,24.868,0,-24.868
@@ -14632,6 +14959,9 @@ mixed_all_debt_rate_plus1,2031,EDU-5.04,0,5.703,5.703
 mixed_all_debt_rate_plus1,2031,EDU-5.06,0,0.391,0.391
 mixed_all_debt_rate_plus1,2031,EDU-6,0,0.25,0.25
 mixed_all_debt_rate_plus1,2031,EDU-10.03,0,0.296,0.296
+mixed_all_debt_rate_plus1,2031,RST-NIH,0,3.692,3.692
+mixed_all_debt_rate_plus1,2031,RST-NSF,0,0.522,0.522
+mixed_all_debt_rate_plus1,2031,RST-CORPS,0,1.69,1.69
 mixed_all_debt_rate_plus1,2031,G1,90.97,0,-90.97
 mixed_all_debt_rate_plus1,2031,H1b,42.962,0,-42.962
 mixed_all_debt_rate_plus1,2031,HX,49.308,0,-49.308
@@ -14758,6 +15088,9 @@ mixed_all_debt_rate_plus1,2032,EDU-5.04,0,5.918,5.918
 mixed_all_debt_rate_plus1,2032,EDU-5.06,0,0.406,0.406
 mixed_all_debt_rate_plus1,2032,EDU-6,0,0.25,0.25
 mixed_all_debt_rate_plus1,2032,EDU-10.03,0,0.307,0.307
+mixed_all_debt_rate_plus1,2032,RST-NIH,0,3.694,3.694
+mixed_all_debt_rate_plus1,2032,RST-NSF,0,0.52,0.52
+mixed_all_debt_rate_plus1,2032,RST-CORPS,0,1.69,1.69
 mixed_all_debt_rate_plus1,2032,G1,94.011,0,-94.011
 mixed_all_debt_rate_plus1,2032,H1b,44.617,0,-44.617
 mixed_all_debt_rate_plus1,2032,HX,68.407,0,-68.407
@@ -14888,6 +15221,9 @@ mixed_all_debt_rate_plus1,2033,EDU-5.04,0,6.142,6.142
 mixed_all_debt_rate_plus1,2033,EDU-5.06,0,0.421,0.421
 mixed_all_debt_rate_plus1,2033,EDU-6,0,0.1,0.1
 mixed_all_debt_rate_plus1,2033,EDU-10.03,0,0.318,0.318
+mixed_all_debt_rate_plus1,2033,RST-NIH,0,3.708,3.708
+mixed_all_debt_rate_plus1,2033,RST-NSF,0,0.527,0.527
+mixed_all_debt_rate_plus1,2033,RST-CORPS,0,1.697,1.697
 mixed_all_debt_rate_plus1,2033,G1,96.954,0,-96.954
 mixed_all_debt_rate_plus1,2033,H1b,46.472,0,-46.472
 mixed_all_debt_rate_plus1,2033,HX,221.029,0,-221.029
@@ -15018,6 +15354,9 @@ mixed_all_debt_rate_plus1,2034,EDU-5.04,0,6.374,6.374
 mixed_all_debt_rate_plus1,2034,EDU-5.06,0,0.437,0.437
 mixed_all_debt_rate_plus1,2034,EDU-6,0,0.1,0.1
 mixed_all_debt_rate_plus1,2034,EDU-10.03,0,0.33,0.33
+mixed_all_debt_rate_plus1,2034,RST-NIH,0,3.703,3.703
+mixed_all_debt_rate_plus1,2034,RST-NSF,0,0.533,0.533
+mixed_all_debt_rate_plus1,2034,RST-CORPS,0,1.704,1.704
 mixed_all_debt_rate_plus1,2034,G1,99.377,0,-99.377
 mixed_all_debt_rate_plus1,2034,H1b,48.443,0,-48.443
 mixed_all_debt_rate_plus1,2034,HX,440.548,0,-440.548
@@ -15148,6 +15487,9 @@ mixed_all_debt_rate_plus1,2035,EDU-5.04,0,6.614,6.614
 mixed_all_debt_rate_plus1,2035,EDU-5.06,0,0.453,0.453
 mixed_all_debt_rate_plus1,2035,EDU-6,0,0.2,0.2
 mixed_all_debt_rate_plus1,2035,EDU-10.03,0,0.343,0.343
+mixed_all_debt_rate_plus1,2035,RST-NIH,0,3.714,3.714
+mixed_all_debt_rate_plus1,2035,RST-NSF,0,0.539,0.539
+mixed_all_debt_rate_plus1,2035,RST-CORPS,0,1.704,1.704
 mixed_all_debt_rate_plus1,2035,G1,101.744,0,-101.744
 mixed_all_debt_rate_plus1,2035,H1a,37.337,0,-37.337
 mixed_all_debt_rate_plus1,2035,H1b,50.544,0,-50.544
@@ -15288,6 +15630,9 @@ mixed_all_debt_rate_plus1,2036,EDU-5.02,0,8.59,8.59
 mixed_all_debt_rate_plus1,2036,EDU-5.04,0,6.864,6.864
 mixed_all_debt_rate_plus1,2036,EDU-5.06,0,0.471,0.471
 mixed_all_debt_rate_plus1,2036,EDU-10.03,0,0.356,0.356
+mixed_all_debt_rate_plus1,2036,RST-NIH,0,3.693,3.693
+mixed_all_debt_rate_plus1,2036,RST-NSF,0,0.541,0.541
+mixed_all_debt_rate_plus1,2036,RST-CORPS,0,1.696,1.696
 mixed_all_debt_rate_plus1,2036,G1,106.12,0,-106.12
 mixed_all_debt_rate_plus1,2036,H1a,51.667,0,-51.667
 mixed_all_debt_rate_plus1,2036,H1b,52.742,0,-52.742
@@ -15428,6 +15773,9 @@ mixed_all_debt_rate_plus1,2037,EDU-5.02,0,8.269,8.269
 mixed_all_debt_rate_plus1,2037,EDU-5.04,0,7.123,7.123
 mixed_all_debt_rate_plus1,2037,EDU-5.06,0,0.488,0.488
 mixed_all_debt_rate_plus1,2037,EDU-10.03,0,0.369,0.369
+mixed_all_debt_rate_plus1,2037,RST-NIH,0,3.778,3.778
+mixed_all_debt_rate_plus1,2037,RST-NSF,0,0.553,0.553
+mixed_all_debt_rate_plus1,2037,RST-CORPS,0,1.735,1.735
 mixed_all_debt_rate_plus1,2037,G1,109.823,0,-109.823
 mixed_all_debt_rate_plus1,2037,H1a,53.615,0,-53.615
 mixed_all_debt_rate_plus1,2037,H1b,55.079,0,-55.079
@@ -15574,6 +15922,9 @@ mixed_all_debt_rate_plus1,2038,EDU-5.02,0,7.939,7.939
 mixed_all_debt_rate_plus1,2038,EDU-5.04,0,7.392,7.392
 mixed_all_debt_rate_plus1,2038,EDU-5.06,0,0.507,0.507
 mixed_all_debt_rate_plus1,2038,EDU-10.03,0,0.383,0.383
+mixed_all_debt_rate_plus1,2038,RST-NIH,0,3.865,3.865
+mixed_all_debt_rate_plus1,2038,RST-NSF,0,0.566,0.566
+mixed_all_debt_rate_plus1,2038,RST-CORPS,0,1.775,1.775
 mixed_all_debt_rate_plus1,2038,G1,113.782,0,-113.782
 mixed_all_debt_rate_plus1,2038,H1a,55.642,0,-55.642
 mixed_all_debt_rate_plus1,2038,H1b,57.575,0,-57.575
@@ -15720,6 +16071,9 @@ mixed_all_debt_rate_plus1,2039,EDU-5.02,0,7.6,7.6
 mixed_all_debt_rate_plus1,2039,EDU-5.04,0,7.67,7.67
 mixed_all_debt_rate_plus1,2039,EDU-5.06,0,0.526,0.526
 mixed_all_debt_rate_plus1,2039,EDU-10.03,0,0.398,0.398
+mixed_all_debt_rate_plus1,2039,RST-NIH,0,3.954,3.954
+mixed_all_debt_rate_plus1,2039,RST-NSF,0,0.579,0.579
+mixed_all_debt_rate_plus1,2039,RST-CORPS,0,1.816,1.816
 mixed_all_debt_rate_plus1,2039,G1,119.221,0,-119.221
 mixed_all_debt_rate_plus1,2039,H1a,57.739,0,-57.739
 mixed_all_debt_rate_plus1,2039,H1b,60.119,0,-60.119
@@ -15862,6 +16216,9 @@ mixed_all_debt_rate_plus1,2040,EDU-5.02,0,7.247,7.247
 mixed_all_debt_rate_plus1,2040,EDU-5.04,0,7.96,7.96
 mixed_all_debt_rate_plus1,2040,EDU-5.06,0,0.546,0.546
 mixed_all_debt_rate_plus1,2040,EDU-10.03,0,0.419,0.419
+mixed_all_debt_rate_plus1,2040,RST-NIH,0,4.047,4.047
+mixed_all_debt_rate_plus1,2040,RST-NSF,0,0.589,0.589
+mixed_all_debt_rate_plus1,2040,RST-CORPS,0,1.858,1.858
 mixed_all_debt_rate_plus1,2040,G1,124.521,0,-124.521
 mixed_all_debt_rate_plus1,2040,H1a,59.916,0,-59.916
 mixed_all_debt_rate_plus1,2040,H1b,62.719,0,-62.719
@@ -16003,6 +16360,9 @@ mixed_all_debt_rate_plus1,2041,EDU-5.02,0,6.888,6.888
 mixed_all_debt_rate_plus1,2041,EDU-5.04,0,8.261,8.261
 mixed_all_debt_rate_plus1,2041,EDU-5.06,0,0.566,0.566
 mixed_all_debt_rate_plus1,2041,EDU-10.03,0,0.434,0.434
+mixed_all_debt_rate_plus1,2041,RST-NIH,0,4.14,4.14
+mixed_all_debt_rate_plus1,2041,RST-NSF,0,0.602,0.602
+mixed_all_debt_rate_plus1,2041,RST-CORPS,0,1.9,1.9
 mixed_all_debt_rate_plus1,2041,G1,130.061,0,-130.061
 mixed_all_debt_rate_plus1,2041,H1a,62.182,0,-62.182
 mixed_all_debt_rate_plus1,2041,H1b,65.091,0,-65.091
@@ -16143,6 +16503,9 @@ mixed_all_debt_rate_plus1,2042,EDU-5.02,0,6.518,6.518
 mixed_all_debt_rate_plus1,2042,EDU-5.04,0,8.571,8.571
 mixed_all_debt_rate_plus1,2042,EDU-5.06,0,0.588,0.588
 mixed_all_debt_rate_plus1,2042,EDU-10.03,0,0.451,0.451
+mixed_all_debt_rate_plus1,2042,RST-NIH,0,4.235,4.235
+mixed_all_debt_rate_plus1,2042,RST-NSF,0,0.616,0.616
+mixed_all_debt_rate_plus1,2042,RST-CORPS,0,1.944,1.944
 mixed_all_debt_rate_plus1,2042,G1,135.263,0,-135.263
 mixed_all_debt_rate_plus1,2042,H1a,64.515,0,-64.515
 mixed_all_debt_rate_plus1,2042,H1b,67.533,0,-67.533
@@ -16283,6 +16646,9 @@ mixed_all_debt_rate_plus1,2043,EDU-5.02,0,6.138,6.138
 mixed_all_debt_rate_plus1,2043,EDU-5.04,0,8.892,8.892
 mixed_all_debt_rate_plus1,2043,EDU-5.06,0,0.61,0.61
 mixed_all_debt_rate_plus1,2043,EDU-10.03,0,0.468,0.468
+mixed_all_debt_rate_plus1,2043,RST-NIH,0,4.332,4.332
+mixed_all_debt_rate_plus1,2043,RST-NSF,0,0.63,0.63
+mixed_all_debt_rate_plus1,2043,RST-CORPS,0,1.989,1.989
 mixed_all_debt_rate_plus1,2043,G1,140.774,0,-140.774
 mixed_all_debt_rate_plus1,2043,H1a,66.931,0,-66.931
 mixed_all_debt_rate_plus1,2043,H1b,70.062,0,-70.062
@@ -16423,6 +16789,9 @@ mixed_all_debt_rate_plus1,2044,EDU-5.02,0,5.747,5.747
 mixed_all_debt_rate_plus1,2044,EDU-5.04,0,9.223,9.223
 mixed_all_debt_rate_plus1,2044,EDU-5.06,0,0.632,0.632
 mixed_all_debt_rate_plus1,2044,EDU-10.03,0,0.485,0.485
+mixed_all_debt_rate_plus1,2044,RST-NIH,0,4.432,4.432
+mixed_all_debt_rate_plus1,2044,RST-NSF,0,0.645,0.645
+mixed_all_debt_rate_plus1,2044,RST-CORPS,0,2.034,2.034
 mixed_all_debt_rate_plus1,2044,G1,146.49,0,-146.49
 mixed_all_debt_rate_plus1,2044,H1a,69.428,0,-69.428
 mixed_all_debt_rate_plus1,2044,H1b,72.676,0,-72.676
@@ -16563,6 +16932,9 @@ mixed_all_debt_rate_plus1,2045,EDU-5.02,0,5.345,5.345
 mixed_all_debt_rate_plus1,2045,EDU-5.04,0,9.564,9.564
 mixed_all_debt_rate_plus1,2045,EDU-5.06,0,0.656,0.656
 mixed_all_debt_rate_plus1,2045,EDU-10.03,0,0.503,0.503
+mixed_all_debt_rate_plus1,2045,RST-NIH,0,4.534,4.534
+mixed_all_debt_rate_plus1,2045,RST-NSF,0,0.66,0.66
+mixed_all_debt_rate_plus1,2045,RST-CORPS,0,2.081,2.081
 mixed_all_debt_rate_plus1,2045,G1,152.502,0,-152.502
 mixed_all_debt_rate_plus1,2045,H1a,71.994,0,-71.994
 mixed_all_debt_rate_plus1,2045,H1b,75.362,0,-75.362
@@ -16703,6 +17075,9 @@ mixed_all_debt_rate_plus1,2046,EDU-5.02,0,4.932,4.932
 mixed_all_debt_rate_plus1,2046,EDU-5.04,0,9.913,9.913
 mixed_all_debt_rate_plus1,2046,EDU-5.06,0,0.68,0.68
 mixed_all_debt_rate_plus1,2046,EDU-10.03,0,0.521,0.521
+mixed_all_debt_rate_plus1,2046,RST-NIH,0,4.638,4.638
+mixed_all_debt_rate_plus1,2046,RST-NSF,0,0.675,0.675
+mixed_all_debt_rate_plus1,2046,RST-CORPS,0,2.129,2.129
 mixed_all_debt_rate_plus1,2046,G1,159.679,0,-159.679
 mixed_all_debt_rate_plus1,2046,H1a,74.618,0,-74.618
 mixed_all_debt_rate_plus1,2046,H1b,78.109,0,-78.109
@@ -16842,6 +17217,9 @@ mixed_all_debt_rate_plus1,2047,EDU-5.02,0,4.508,4.508
 mixed_all_debt_rate_plus1,2047,EDU-5.04,0,10.273,10.273
 mixed_all_debt_rate_plus1,2047,EDU-5.06,0,0.704,0.704
 mixed_all_debt_rate_plus1,2047,EDU-10.03,0,0.54,0.54
+mixed_all_debt_rate_plus1,2047,RST-NIH,0,4.745,4.745
+mixed_all_debt_rate_plus1,2047,RST-NSF,0,0.69,0.69
+mixed_all_debt_rate_plus1,2047,RST-CORPS,0,2.178,2.178
 mixed_all_debt_rate_plus1,2047,G1,165.989,0,-165.989
 mixed_all_debt_rate_plus1,2047,H1a,77.326,0,-77.326
 mixed_all_debt_rate_plus1,2047,H1b,80.944,0,-80.944
@@ -16981,6 +17359,9 @@ mixed_all_debt_rate_plus1,2048,EDU-5.02,0,4.072,4.072
 mixed_all_debt_rate_plus1,2048,EDU-5.04,0,10.643,10.643
 mixed_all_debt_rate_plus1,2048,EDU-5.06,0,0.73,0.73
 mixed_all_debt_rate_plus1,2048,EDU-10.03,0,0.56,0.56
+mixed_all_debt_rate_plus1,2048,RST-NIH,0,4.854,4.854
+mixed_all_debt_rate_plus1,2048,RST-NSF,0,0.706,0.706
+mixed_all_debt_rate_plus1,2048,RST-CORPS,0,2.228,2.228
 mixed_all_debt_rate_plus1,2048,G1,172.38,0,-172.38
 mixed_all_debt_rate_plus1,2048,H1a,80.117,0,-80.117
 mixed_all_debt_rate_plus1,2048,H1b,83.865,0,-83.865
@@ -17120,6 +17501,9 @@ mixed_all_debt_rate_plus1,2049,EDU-5.02,0,3.624,3.624
 mixed_all_debt_rate_plus1,2049,EDU-5.04,0,11.026,11.026
 mixed_all_debt_rate_plus1,2049,EDU-5.06,0,0.756,0.756
 mixed_all_debt_rate_plus1,2049,EDU-10.03,0,0.58,0.58
+mixed_all_debt_rate_plus1,2049,RST-NIH,0,4.966,4.966
+mixed_all_debt_rate_plus1,2049,RST-NSF,0,0.722,0.722
+mixed_all_debt_rate_plus1,2049,RST-CORPS,0,2.279,2.279
 mixed_all_debt_rate_plus1,2049,G1,179.129,0,-179.129
 mixed_all_debt_rate_plus1,2049,H1a,82.996,0,-82.996
 mixed_all_debt_rate_plus1,2049,H1b,86.879,0,-86.879
@@ -17259,6 +17643,9 @@ mixed_all_debt_rate_plus1,2050,EDU-5.02,0,3.163,3.163
 mixed_all_debt_rate_plus1,2050,EDU-5.04,0,11.419,11.419
 mixed_all_debt_rate_plus1,2050,EDU-5.06,0,0.783,0.783
 mixed_all_debt_rate_plus1,2050,EDU-10.03,0,0.601,0.601
+mixed_all_debt_rate_plus1,2050,RST-NIH,0,5.08,5.08
+mixed_all_debt_rate_plus1,2050,RST-NSF,0,0.739,0.739
+mixed_all_debt_rate_plus1,2050,RST-CORPS,0,2.332,2.332
 mixed_all_debt_rate_plus1,2050,G1,186.238,0,-186.238
 mixed_all_debt_rate_plus1,2050,H1a,85.958,0,-85.958
 mixed_all_debt_rate_plus1,2050,H1b,89.98,0,-89.98
@@ -17397,6 +17784,9 @@ mixed_all_debt_rate_plus1,2051,EDU-5.02,0,3.276,3.276
 mixed_all_debt_rate_plus1,2051,EDU-5.04,0,11.825,11.825
 mixed_all_debt_rate_plus1,2051,EDU-5.06,0,0.811,0.811
 mixed_all_debt_rate_plus1,2051,EDU-10.03,0,0.622,0.622
+mixed_all_debt_rate_plus1,2051,RST-NIH,0,5.197,5.197
+mixed_all_debt_rate_plus1,2051,RST-NSF,0,0.756,0.756
+mixed_all_debt_rate_plus1,2051,RST-CORPS,0,2.385,2.385
 mixed_all_debt_rate_plus1,2051,G1,193.145,0,-193.145
 mixed_all_debt_rate_plus1,2051,H1a,89.009,0,-89.009
 mixed_all_debt_rate_plus1,2051,H1b,93.173,0,-93.173
@@ -17535,6 +17925,9 @@ mixed_all_debt_rate_plus1,2052,EDU-5.02,0,3.391,3.391
 mixed_all_debt_rate_plus1,2052,EDU-5.04,0,12.243,12.243
 mixed_all_debt_rate_plus1,2052,EDU-5.06,0,0.839,0.839
 mixed_all_debt_rate_plus1,2052,EDU-10.03,0,0.644,0.644
+mixed_all_debt_rate_plus1,2052,RST-NIH,0,5.316,5.316
+mixed_all_debt_rate_plus1,2052,RST-NSF,0,0.773,0.773
+mixed_all_debt_rate_plus1,2052,RST-CORPS,0,2.44,2.44
 mixed_all_debt_rate_plus1,2052,G1,200.127,0,-200.127
 mixed_all_debt_rate_plus1,2052,H1a,92.156,0,-92.156
 mixed_all_debt_rate_plus1,2052,H1b,96.467,0,-96.467
@@ -17673,6 +18066,9 @@ mixed_all_debt_rate_plus1,2053,EDU-5.02,0,3.511,3.511
 mixed_all_debt_rate_plus1,2053,EDU-5.04,0,12.675,12.675
 mixed_all_debt_rate_plus1,2053,EDU-5.06,0,0.869,0.869
 mixed_all_debt_rate_plus1,2053,EDU-10.03,0,0.667,0.667
+mixed_all_debt_rate_plus1,2053,RST-NIH,0,5.439,5.439
+mixed_all_debt_rate_plus1,2053,RST-NSF,0,0.791,0.791
+mixed_all_debt_rate_plus1,2053,RST-CORPS,0,2.496,2.496
 mixed_all_debt_rate_plus1,2053,G1,207.189,0,-207.189
 mixed_all_debt_rate_plus1,2053,H1a,95.408,0,-95.408
 mixed_all_debt_rate_plus1,2053,H1b,99.872,0,-99.872
@@ -17811,6 +18207,9 @@ mixed_all_debt_rate_plus1,2054,EDU-5.02,0,3.635,3.635
 mixed_all_debt_rate_plus1,2054,EDU-5.04,0,13.121,13.121
 mixed_all_debt_rate_plus1,2054,EDU-5.06,0,0.9,0.9
 mixed_all_debt_rate_plus1,2054,EDU-10.03,0,0.69,0.69
+mixed_all_debt_rate_plus1,2054,RST-NIH,0,5.564,5.564
+mixed_all_debt_rate_plus1,2054,RST-NSF,0,0.809,0.809
+mixed_all_debt_rate_plus1,2054,RST-CORPS,0,2.554,2.554
 mixed_all_debt_rate_plus1,2054,G1,214.487,0,-214.487
 mixed_all_debt_rate_plus1,2054,H1a,98.769,0,-98.769
 mixed_all_debt_rate_plus1,2054,H1b,103.389,0,-103.389
@@ -17949,6 +18348,9 @@ mixed_all_debt_rate_plus1,2055,EDU-5.02,0,3.763,3.763
 mixed_all_debt_rate_plus1,2055,EDU-5.04,0,13.583,13.583
 mixed_all_debt_rate_plus1,2055,EDU-5.06,0,0.931,0.931
 mixed_all_debt_rate_plus1,2055,EDU-10.03,0,0.715,0.715
+mixed_all_debt_rate_plus1,2055,RST-NIH,0,5.692,5.692
+mixed_all_debt_rate_plus1,2055,RST-NSF,0,0.828,0.828
+mixed_all_debt_rate_plus1,2055,RST-CORPS,0,2.613,2.613
 mixed_all_debt_rate_plus1,2055,G1,222.207,0,-222.207
 mixed_all_debt_rate_plus1,2055,H1a,102.245,0,-102.245
 mixed_all_debt_rate_plus1,2055,H1b,107.028,0,-107.028
@@ -18087,6 +18489,9 @@ mixed_all_debt_rate_plus1,2056,EDU-5.02,0,3.895,3.895
 mixed_all_debt_rate_plus1,2056,EDU-5.04,0,14.061,14.061
 mixed_all_debt_rate_plus1,2056,EDU-5.06,0,0.964,0.964
 mixed_all_debt_rate_plus1,2056,EDU-10.03,0,0.74,0.74
+mixed_all_debt_rate_plus1,2056,RST-NIH,0,5.823,5.823
+mixed_all_debt_rate_plus1,2056,RST-NSF,0,0.847,0.847
+mixed_all_debt_rate_plus1,2056,RST-CORPS,0,2.673,2.673
 mixed_all_debt_rate_plus1,2056,G1,231.09,0,-231.09
 mixed_all_debt_rate_plus1,2056,H1a,105.846,0,-105.846
 mixed_all_debt_rate_plus1,2056,H1b,110.797,0,-110.797
@@ -18236,6 +18641,9 @@ mixed_no_macro_translation,2030,RST-TANF,0,2.511,2.511
 mixed_no_macro_translation,2030,RST-SSBG,0,0.237,0.237
 mixed_no_macro_translation,2030,EDU-5.02,0,10.326,10.326
 mixed_no_macro_translation,2030,EDU-6,0,0.1,0.1
+mixed_no_macro_translation,2030,RST-NIH,0,3.698,3.698
+mixed_no_macro_translation,2030,RST-NSF,0,0.521,0.521
+mixed_no_macro_translation,2030,RST-CORPS,0,1.693,1.693
 mixed_no_macro_translation,2030,G1,87.998,0,-87.998
 mixed_no_macro_translation,2030,H1b,41.446,0,-41.446
 mixed_no_macro_translation,2030,G3,24.868,0,-24.868
@@ -18352,6 +18760,9 @@ mixed_no_macro_translation,2031,EDU-5.04,0,5.703,5.703
 mixed_no_macro_translation,2031,EDU-5.06,0,0.391,0.391
 mixed_no_macro_translation,2031,EDU-6,0,0.25,0.25
 mixed_no_macro_translation,2031,EDU-10.03,0,0.296,0.296
+mixed_no_macro_translation,2031,RST-NIH,0,3.692,3.692
+mixed_no_macro_translation,2031,RST-NSF,0,0.522,0.522
+mixed_no_macro_translation,2031,RST-CORPS,0,1.69,1.69
 mixed_no_macro_translation,2031,G1,90.97,0,-90.97
 mixed_no_macro_translation,2031,H1b,42.962,0,-42.962
 mixed_no_macro_translation,2031,HX,49.308,0,-49.308
@@ -18478,6 +18889,9 @@ mixed_no_macro_translation,2032,EDU-5.04,0,5.918,5.918
 mixed_no_macro_translation,2032,EDU-5.06,0,0.406,0.406
 mixed_no_macro_translation,2032,EDU-6,0,0.25,0.25
 mixed_no_macro_translation,2032,EDU-10.03,0,0.307,0.307
+mixed_no_macro_translation,2032,RST-NIH,0,3.694,3.694
+mixed_no_macro_translation,2032,RST-NSF,0,0.52,0.52
+mixed_no_macro_translation,2032,RST-CORPS,0,1.69,1.69
 mixed_no_macro_translation,2032,G1,94.011,0,-94.011
 mixed_no_macro_translation,2032,H1b,44.617,0,-44.617
 mixed_no_macro_translation,2032,HX,68.407,0,-68.407
@@ -18608,6 +19022,9 @@ mixed_no_macro_translation,2033,EDU-5.04,0,6.142,6.142
 mixed_no_macro_translation,2033,EDU-5.06,0,0.421,0.421
 mixed_no_macro_translation,2033,EDU-6,0,0.1,0.1
 mixed_no_macro_translation,2033,EDU-10.03,0,0.318,0.318
+mixed_no_macro_translation,2033,RST-NIH,0,3.708,3.708
+mixed_no_macro_translation,2033,RST-NSF,0,0.527,0.527
+mixed_no_macro_translation,2033,RST-CORPS,0,1.697,1.697
 mixed_no_macro_translation,2033,G1,96.954,0,-96.954
 mixed_no_macro_translation,2033,H1b,46.472,0,-46.472
 mixed_no_macro_translation,2033,HX,221.029,0,-221.029
@@ -18738,6 +19155,9 @@ mixed_no_macro_translation,2034,EDU-5.04,0,6.374,6.374
 mixed_no_macro_translation,2034,EDU-5.06,0,0.437,0.437
 mixed_no_macro_translation,2034,EDU-6,0,0.1,0.1
 mixed_no_macro_translation,2034,EDU-10.03,0,0.33,0.33
+mixed_no_macro_translation,2034,RST-NIH,0,3.703,3.703
+mixed_no_macro_translation,2034,RST-NSF,0,0.533,0.533
+mixed_no_macro_translation,2034,RST-CORPS,0,1.704,1.704
 mixed_no_macro_translation,2034,G1,99.377,0,-99.377
 mixed_no_macro_translation,2034,H1b,48.443,0,-48.443
 mixed_no_macro_translation,2034,HX,440.548,0,-440.548
@@ -18868,6 +19288,9 @@ mixed_no_macro_translation,2035,EDU-5.04,0,6.614,6.614
 mixed_no_macro_translation,2035,EDU-5.06,0,0.453,0.453
 mixed_no_macro_translation,2035,EDU-6,0,0.2,0.2
 mixed_no_macro_translation,2035,EDU-10.03,0,0.343,0.343
+mixed_no_macro_translation,2035,RST-NIH,0,3.714,3.714
+mixed_no_macro_translation,2035,RST-NSF,0,0.539,0.539
+mixed_no_macro_translation,2035,RST-CORPS,0,1.704,1.704
 mixed_no_macro_translation,2035,G1,101.744,0,-101.744
 mixed_no_macro_translation,2035,H1a,37.337,0,-37.337
 mixed_no_macro_translation,2035,H1b,50.544,0,-50.544
@@ -19008,6 +19431,9 @@ mixed_no_macro_translation,2036,EDU-5.02,0,8.59,8.59
 mixed_no_macro_translation,2036,EDU-5.04,0,6.864,6.864
 mixed_no_macro_translation,2036,EDU-5.06,0,0.471,0.471
 mixed_no_macro_translation,2036,EDU-10.03,0,0.356,0.356
+mixed_no_macro_translation,2036,RST-NIH,0,3.693,3.693
+mixed_no_macro_translation,2036,RST-NSF,0,0.541,0.541
+mixed_no_macro_translation,2036,RST-CORPS,0,1.696,1.696
 mixed_no_macro_translation,2036,G1,106.12,0,-106.12
 mixed_no_macro_translation,2036,H1a,51.667,0,-51.667
 mixed_no_macro_translation,2036,H1b,52.742,0,-52.742
@@ -19148,6 +19574,9 @@ mixed_no_macro_translation,2037,EDU-5.02,0,8.269,8.269
 mixed_no_macro_translation,2037,EDU-5.04,0,7.123,7.123
 mixed_no_macro_translation,2037,EDU-5.06,0,0.488,0.488
 mixed_no_macro_translation,2037,EDU-10.03,0,0.369,0.369
+mixed_no_macro_translation,2037,RST-NIH,0,3.778,3.778
+mixed_no_macro_translation,2037,RST-NSF,0,0.553,0.553
+mixed_no_macro_translation,2037,RST-CORPS,0,1.735,1.735
 mixed_no_macro_translation,2037,G1,109.823,0,-109.823
 mixed_no_macro_translation,2037,H1a,53.615,0,-53.615
 mixed_no_macro_translation,2037,H1b,55.079,0,-55.079
@@ -19294,6 +19723,9 @@ mixed_no_macro_translation,2038,EDU-5.02,0,7.939,7.939
 mixed_no_macro_translation,2038,EDU-5.04,0,7.392,7.392
 mixed_no_macro_translation,2038,EDU-5.06,0,0.507,0.507
 mixed_no_macro_translation,2038,EDU-10.03,0,0.383,0.383
+mixed_no_macro_translation,2038,RST-NIH,0,3.865,3.865
+mixed_no_macro_translation,2038,RST-NSF,0,0.566,0.566
+mixed_no_macro_translation,2038,RST-CORPS,0,1.775,1.775
 mixed_no_macro_translation,2038,G1,113.782,0,-113.782
 mixed_no_macro_translation,2038,H1a,55.642,0,-55.642
 mixed_no_macro_translation,2038,H1b,57.575,0,-57.575
@@ -19440,6 +19872,9 @@ mixed_no_macro_translation,2039,EDU-5.02,0,7.6,7.6
 mixed_no_macro_translation,2039,EDU-5.04,0,7.67,7.67
 mixed_no_macro_translation,2039,EDU-5.06,0,0.526,0.526
 mixed_no_macro_translation,2039,EDU-10.03,0,0.398,0.398
+mixed_no_macro_translation,2039,RST-NIH,0,3.954,3.954
+mixed_no_macro_translation,2039,RST-NSF,0,0.579,0.579
+mixed_no_macro_translation,2039,RST-CORPS,0,1.816,1.816
 mixed_no_macro_translation,2039,G1,119.221,0,-119.221
 mixed_no_macro_translation,2039,H1a,57.739,0,-57.739
 mixed_no_macro_translation,2039,H1b,60.119,0,-60.119
@@ -19582,6 +20017,9 @@ mixed_no_macro_translation,2040,EDU-5.02,0,7.247,7.247
 mixed_no_macro_translation,2040,EDU-5.04,0,7.96,7.96
 mixed_no_macro_translation,2040,EDU-5.06,0,0.546,0.546
 mixed_no_macro_translation,2040,EDU-10.03,0,0.419,0.419
+mixed_no_macro_translation,2040,RST-NIH,0,4.047,4.047
+mixed_no_macro_translation,2040,RST-NSF,0,0.589,0.589
+mixed_no_macro_translation,2040,RST-CORPS,0,1.858,1.858
 mixed_no_macro_translation,2040,G1,124.521,0,-124.521
 mixed_no_macro_translation,2040,H1a,59.916,0,-59.916
 mixed_no_macro_translation,2040,H1b,62.719,0,-62.719
@@ -19723,6 +20161,9 @@ mixed_no_macro_translation,2041,EDU-5.02,0,6.888,6.888
 mixed_no_macro_translation,2041,EDU-5.04,0,8.261,8.261
 mixed_no_macro_translation,2041,EDU-5.06,0,0.566,0.566
 mixed_no_macro_translation,2041,EDU-10.03,0,0.434,0.434
+mixed_no_macro_translation,2041,RST-NIH,0,4.14,4.14
+mixed_no_macro_translation,2041,RST-NSF,0,0.602,0.602
+mixed_no_macro_translation,2041,RST-CORPS,0,1.9,1.9
 mixed_no_macro_translation,2041,G1,130.061,0,-130.061
 mixed_no_macro_translation,2041,H1a,62.182,0,-62.182
 mixed_no_macro_translation,2041,H1b,65.091,0,-65.091
@@ -19863,6 +20304,9 @@ mixed_no_macro_translation,2042,EDU-5.02,0,6.518,6.518
 mixed_no_macro_translation,2042,EDU-5.04,0,8.571,8.571
 mixed_no_macro_translation,2042,EDU-5.06,0,0.588,0.588
 mixed_no_macro_translation,2042,EDU-10.03,0,0.451,0.451
+mixed_no_macro_translation,2042,RST-NIH,0,4.235,4.235
+mixed_no_macro_translation,2042,RST-NSF,0,0.616,0.616
+mixed_no_macro_translation,2042,RST-CORPS,0,1.944,1.944
 mixed_no_macro_translation,2042,G1,135.263,0,-135.263
 mixed_no_macro_translation,2042,H1a,64.515,0,-64.515
 mixed_no_macro_translation,2042,H1b,67.533,0,-67.533
@@ -20003,6 +20447,9 @@ mixed_no_macro_translation,2043,EDU-5.02,0,6.138,6.138
 mixed_no_macro_translation,2043,EDU-5.04,0,8.892,8.892
 mixed_no_macro_translation,2043,EDU-5.06,0,0.61,0.61
 mixed_no_macro_translation,2043,EDU-10.03,0,0.468,0.468
+mixed_no_macro_translation,2043,RST-NIH,0,4.332,4.332
+mixed_no_macro_translation,2043,RST-NSF,0,0.63,0.63
+mixed_no_macro_translation,2043,RST-CORPS,0,1.989,1.989
 mixed_no_macro_translation,2043,G1,140.774,0,-140.774
 mixed_no_macro_translation,2043,H1a,66.931,0,-66.931
 mixed_no_macro_translation,2043,H1b,70.062,0,-70.062
@@ -20143,6 +20590,9 @@ mixed_no_macro_translation,2044,EDU-5.02,0,5.747,5.747
 mixed_no_macro_translation,2044,EDU-5.04,0,9.223,9.223
 mixed_no_macro_translation,2044,EDU-5.06,0,0.632,0.632
 mixed_no_macro_translation,2044,EDU-10.03,0,0.485,0.485
+mixed_no_macro_translation,2044,RST-NIH,0,4.432,4.432
+mixed_no_macro_translation,2044,RST-NSF,0,0.645,0.645
+mixed_no_macro_translation,2044,RST-CORPS,0,2.034,2.034
 mixed_no_macro_translation,2044,G1,146.49,0,-146.49
 mixed_no_macro_translation,2044,H1a,69.428,0,-69.428
 mixed_no_macro_translation,2044,H1b,72.676,0,-72.676
@@ -20283,6 +20733,9 @@ mixed_no_macro_translation,2045,EDU-5.02,0,5.345,5.345
 mixed_no_macro_translation,2045,EDU-5.04,0,9.564,9.564
 mixed_no_macro_translation,2045,EDU-5.06,0,0.656,0.656
 mixed_no_macro_translation,2045,EDU-10.03,0,0.503,0.503
+mixed_no_macro_translation,2045,RST-NIH,0,4.534,4.534
+mixed_no_macro_translation,2045,RST-NSF,0,0.66,0.66
+mixed_no_macro_translation,2045,RST-CORPS,0,2.081,2.081
 mixed_no_macro_translation,2045,G1,152.502,0,-152.502
 mixed_no_macro_translation,2045,H1a,71.994,0,-71.994
 mixed_no_macro_translation,2045,H1b,75.362,0,-75.362
@@ -20423,6 +20876,9 @@ mixed_no_macro_translation,2046,EDU-5.02,0,4.932,4.932
 mixed_no_macro_translation,2046,EDU-5.04,0,9.913,9.913
 mixed_no_macro_translation,2046,EDU-5.06,0,0.68,0.68
 mixed_no_macro_translation,2046,EDU-10.03,0,0.521,0.521
+mixed_no_macro_translation,2046,RST-NIH,0,4.638,4.638
+mixed_no_macro_translation,2046,RST-NSF,0,0.675,0.675
+mixed_no_macro_translation,2046,RST-CORPS,0,2.129,2.129
 mixed_no_macro_translation,2046,G1,159.679,0,-159.679
 mixed_no_macro_translation,2046,H1a,74.618,0,-74.618
 mixed_no_macro_translation,2046,H1b,78.109,0,-78.109
@@ -20562,6 +21018,9 @@ mixed_no_macro_translation,2047,EDU-5.02,0,4.508,4.508
 mixed_no_macro_translation,2047,EDU-5.04,0,10.273,10.273
 mixed_no_macro_translation,2047,EDU-5.06,0,0.704,0.704
 mixed_no_macro_translation,2047,EDU-10.03,0,0.54,0.54
+mixed_no_macro_translation,2047,RST-NIH,0,4.745,4.745
+mixed_no_macro_translation,2047,RST-NSF,0,0.69,0.69
+mixed_no_macro_translation,2047,RST-CORPS,0,2.178,2.178
 mixed_no_macro_translation,2047,G1,165.989,0,-165.989
 mixed_no_macro_translation,2047,H1a,77.326,0,-77.326
 mixed_no_macro_translation,2047,H1b,80.944,0,-80.944
@@ -20701,6 +21160,9 @@ mixed_no_macro_translation,2048,EDU-5.02,0,4.072,4.072
 mixed_no_macro_translation,2048,EDU-5.04,0,10.643,10.643
 mixed_no_macro_translation,2048,EDU-5.06,0,0.73,0.73
 mixed_no_macro_translation,2048,EDU-10.03,0,0.56,0.56
+mixed_no_macro_translation,2048,RST-NIH,0,4.854,4.854
+mixed_no_macro_translation,2048,RST-NSF,0,0.706,0.706
+mixed_no_macro_translation,2048,RST-CORPS,0,2.228,2.228
 mixed_no_macro_translation,2048,G1,172.38,0,-172.38
 mixed_no_macro_translation,2048,H1a,80.117,0,-80.117
 mixed_no_macro_translation,2048,H1b,83.865,0,-83.865
@@ -20840,6 +21302,9 @@ mixed_no_macro_translation,2049,EDU-5.02,0,3.624,3.624
 mixed_no_macro_translation,2049,EDU-5.04,0,11.026,11.026
 mixed_no_macro_translation,2049,EDU-5.06,0,0.756,0.756
 mixed_no_macro_translation,2049,EDU-10.03,0,0.58,0.58
+mixed_no_macro_translation,2049,RST-NIH,0,4.966,4.966
+mixed_no_macro_translation,2049,RST-NSF,0,0.722,0.722
+mixed_no_macro_translation,2049,RST-CORPS,0,2.279,2.279
 mixed_no_macro_translation,2049,G1,179.129,0,-179.129
 mixed_no_macro_translation,2049,H1a,82.996,0,-82.996
 mixed_no_macro_translation,2049,H1b,86.879,0,-86.879
@@ -20979,6 +21444,9 @@ mixed_no_macro_translation,2050,EDU-5.02,0,3.163,3.163
 mixed_no_macro_translation,2050,EDU-5.04,0,11.419,11.419
 mixed_no_macro_translation,2050,EDU-5.06,0,0.783,0.783
 mixed_no_macro_translation,2050,EDU-10.03,0,0.601,0.601
+mixed_no_macro_translation,2050,RST-NIH,0,5.08,5.08
+mixed_no_macro_translation,2050,RST-NSF,0,0.739,0.739
+mixed_no_macro_translation,2050,RST-CORPS,0,2.332,2.332
 mixed_no_macro_translation,2050,G1,186.238,0,-186.238
 mixed_no_macro_translation,2050,H1a,85.958,0,-85.958
 mixed_no_macro_translation,2050,H1b,89.98,0,-89.98
@@ -21117,6 +21585,9 @@ mixed_no_macro_translation,2051,EDU-5.02,0,3.276,3.276
 mixed_no_macro_translation,2051,EDU-5.04,0,11.825,11.825
 mixed_no_macro_translation,2051,EDU-5.06,0,0.811,0.811
 mixed_no_macro_translation,2051,EDU-10.03,0,0.622,0.622
+mixed_no_macro_translation,2051,RST-NIH,0,5.197,5.197
+mixed_no_macro_translation,2051,RST-NSF,0,0.756,0.756
+mixed_no_macro_translation,2051,RST-CORPS,0,2.385,2.385
 mixed_no_macro_translation,2051,G1,193.145,0,-193.145
 mixed_no_macro_translation,2051,H1a,89.009,0,-89.009
 mixed_no_macro_translation,2051,H1b,93.173,0,-93.173
@@ -21255,6 +21726,9 @@ mixed_no_macro_translation,2052,EDU-5.02,0,3.391,3.391
 mixed_no_macro_translation,2052,EDU-5.04,0,12.243,12.243
 mixed_no_macro_translation,2052,EDU-5.06,0,0.839,0.839
 mixed_no_macro_translation,2052,EDU-10.03,0,0.644,0.644
+mixed_no_macro_translation,2052,RST-NIH,0,5.316,5.316
+mixed_no_macro_translation,2052,RST-NSF,0,0.773,0.773
+mixed_no_macro_translation,2052,RST-CORPS,0,2.44,2.44
 mixed_no_macro_translation,2052,G1,200.127,0,-200.127
 mixed_no_macro_translation,2052,H1a,92.156,0,-92.156
 mixed_no_macro_translation,2052,H1b,96.467,0,-96.467
@@ -21393,6 +21867,9 @@ mixed_no_macro_translation,2053,EDU-5.02,0,3.511,3.511
 mixed_no_macro_translation,2053,EDU-5.04,0,12.675,12.675
 mixed_no_macro_translation,2053,EDU-5.06,0,0.869,0.869
 mixed_no_macro_translation,2053,EDU-10.03,0,0.667,0.667
+mixed_no_macro_translation,2053,RST-NIH,0,5.439,5.439
+mixed_no_macro_translation,2053,RST-NSF,0,0.791,0.791
+mixed_no_macro_translation,2053,RST-CORPS,0,2.496,2.496
 mixed_no_macro_translation,2053,G1,207.189,0,-207.189
 mixed_no_macro_translation,2053,H1a,95.408,0,-95.408
 mixed_no_macro_translation,2053,H1b,99.872,0,-99.872
@@ -21531,6 +22008,9 @@ mixed_no_macro_translation,2054,EDU-5.02,0,3.635,3.635
 mixed_no_macro_translation,2054,EDU-5.04,0,13.121,13.121
 mixed_no_macro_translation,2054,EDU-5.06,0,0.9,0.9
 mixed_no_macro_translation,2054,EDU-10.03,0,0.69,0.69
+mixed_no_macro_translation,2054,RST-NIH,0,5.564,5.564
+mixed_no_macro_translation,2054,RST-NSF,0,0.809,0.809
+mixed_no_macro_translation,2054,RST-CORPS,0,2.554,2.554
 mixed_no_macro_translation,2054,G1,214.487,0,-214.487
 mixed_no_macro_translation,2054,H1a,98.769,0,-98.769
 mixed_no_macro_translation,2054,H1b,103.389,0,-103.389
@@ -21669,6 +22149,9 @@ mixed_no_macro_translation,2055,EDU-5.02,0,3.763,3.763
 mixed_no_macro_translation,2055,EDU-5.04,0,13.583,13.583
 mixed_no_macro_translation,2055,EDU-5.06,0,0.931,0.931
 mixed_no_macro_translation,2055,EDU-10.03,0,0.715,0.715
+mixed_no_macro_translation,2055,RST-NIH,0,5.692,5.692
+mixed_no_macro_translation,2055,RST-NSF,0,0.828,0.828
+mixed_no_macro_translation,2055,RST-CORPS,0,2.613,2.613
 mixed_no_macro_translation,2055,G1,222.207,0,-222.207
 mixed_no_macro_translation,2055,H1a,102.245,0,-102.245
 mixed_no_macro_translation,2055,H1b,107.028,0,-107.028
@@ -21807,6 +22290,9 @@ mixed_no_macro_translation,2056,EDU-5.02,0,3.895,3.895
 mixed_no_macro_translation,2056,EDU-5.04,0,14.061,14.061
 mixed_no_macro_translation,2056,EDU-5.06,0,0.964,0.964
 mixed_no_macro_translation,2056,EDU-10.03,0,0.74,0.74
+mixed_no_macro_translation,2056,RST-NIH,0,5.823,5.823
+mixed_no_macro_translation,2056,RST-NSF,0,0.847,0.847
+mixed_no_macro_translation,2056,RST-CORPS,0,2.673,2.673
 mixed_no_macro_translation,2056,G1,231.09,0,-231.09
 mixed_no_macro_translation,2056,H1a,105.846,0,-105.846
 mixed_no_macro_translation,2056,H1b,110.797,0,-110.797
@@ -21956,6 +22442,9 @@ mixed_leave_admin_high,2030,RST-TANF,0,2.511,2.511
 mixed_leave_admin_high,2030,RST-SSBG,0,0.237,0.237
 mixed_leave_admin_high,2030,EDU-5.02,0,10.326,10.326
 mixed_leave_admin_high,2030,EDU-6,0,0.1,0.1
+mixed_leave_admin_high,2030,RST-NIH,0,3.698,3.698
+mixed_leave_admin_high,2030,RST-NSF,0,0.521,0.521
+mixed_leave_admin_high,2030,RST-CORPS,0,1.693,1.693
 mixed_leave_admin_high,2030,G1,87.998,0,-87.998
 mixed_leave_admin_high,2030,H1b,41.446,0,-41.446
 mixed_leave_admin_high,2030,G3,24.868,0,-24.868
@@ -22072,6 +22561,9 @@ mixed_leave_admin_high,2031,EDU-5.04,0,5.703,5.703
 mixed_leave_admin_high,2031,EDU-5.06,0,0.391,0.391
 mixed_leave_admin_high,2031,EDU-6,0,0.25,0.25
 mixed_leave_admin_high,2031,EDU-10.03,0,0.296,0.296
+mixed_leave_admin_high,2031,RST-NIH,0,3.692,3.692
+mixed_leave_admin_high,2031,RST-NSF,0,0.522,0.522
+mixed_leave_admin_high,2031,RST-CORPS,0,1.69,1.69
 mixed_leave_admin_high,2031,G1,90.97,0,-90.97
 mixed_leave_admin_high,2031,H1b,42.962,0,-42.962
 mixed_leave_admin_high,2031,HX,49.308,0,-49.308
@@ -22198,6 +22690,9 @@ mixed_leave_admin_high,2032,EDU-5.04,0,5.918,5.918
 mixed_leave_admin_high,2032,EDU-5.06,0,0.406,0.406
 mixed_leave_admin_high,2032,EDU-6,0,0.25,0.25
 mixed_leave_admin_high,2032,EDU-10.03,0,0.307,0.307
+mixed_leave_admin_high,2032,RST-NIH,0,3.694,3.694
+mixed_leave_admin_high,2032,RST-NSF,0,0.52,0.52
+mixed_leave_admin_high,2032,RST-CORPS,0,1.69,1.69
 mixed_leave_admin_high,2032,G1,94.011,0,-94.011
 mixed_leave_admin_high,2032,H1b,44.617,0,-44.617
 mixed_leave_admin_high,2032,HX,68.407,0,-68.407
@@ -22328,6 +22823,9 @@ mixed_leave_admin_high,2033,EDU-5.04,0,6.142,6.142
 mixed_leave_admin_high,2033,EDU-5.06,0,0.421,0.421
 mixed_leave_admin_high,2033,EDU-6,0,0.1,0.1
 mixed_leave_admin_high,2033,EDU-10.03,0,0.318,0.318
+mixed_leave_admin_high,2033,RST-NIH,0,3.708,3.708
+mixed_leave_admin_high,2033,RST-NSF,0,0.527,0.527
+mixed_leave_admin_high,2033,RST-CORPS,0,1.697,1.697
 mixed_leave_admin_high,2033,G1,96.954,0,-96.954
 mixed_leave_admin_high,2033,H1b,46.472,0,-46.472
 mixed_leave_admin_high,2033,HX,221.029,0,-221.029
@@ -22458,6 +22956,9 @@ mixed_leave_admin_high,2034,EDU-5.04,0,6.374,6.374
 mixed_leave_admin_high,2034,EDU-5.06,0,0.437,0.437
 mixed_leave_admin_high,2034,EDU-6,0,0.1,0.1
 mixed_leave_admin_high,2034,EDU-10.03,0,0.33,0.33
+mixed_leave_admin_high,2034,RST-NIH,0,3.703,3.703
+mixed_leave_admin_high,2034,RST-NSF,0,0.533,0.533
+mixed_leave_admin_high,2034,RST-CORPS,0,1.704,1.704
 mixed_leave_admin_high,2034,G1,99.377,0,-99.377
 mixed_leave_admin_high,2034,H1b,48.443,0,-48.443
 mixed_leave_admin_high,2034,HX,440.548,0,-440.548
@@ -22588,6 +23089,9 @@ mixed_leave_admin_high,2035,EDU-5.04,0,6.614,6.614
 mixed_leave_admin_high,2035,EDU-5.06,0,0.453,0.453
 mixed_leave_admin_high,2035,EDU-6,0,0.2,0.2
 mixed_leave_admin_high,2035,EDU-10.03,0,0.343,0.343
+mixed_leave_admin_high,2035,RST-NIH,0,3.714,3.714
+mixed_leave_admin_high,2035,RST-NSF,0,0.539,0.539
+mixed_leave_admin_high,2035,RST-CORPS,0,1.704,1.704
 mixed_leave_admin_high,2035,G1,101.744,0,-101.744
 mixed_leave_admin_high,2035,H1a,37.337,0,-37.337
 mixed_leave_admin_high,2035,H1b,50.544,0,-50.544
@@ -22728,6 +23232,9 @@ mixed_leave_admin_high,2036,EDU-5.02,0,8.59,8.59
 mixed_leave_admin_high,2036,EDU-5.04,0,6.864,6.864
 mixed_leave_admin_high,2036,EDU-5.06,0,0.471,0.471
 mixed_leave_admin_high,2036,EDU-10.03,0,0.356,0.356
+mixed_leave_admin_high,2036,RST-NIH,0,3.693,3.693
+mixed_leave_admin_high,2036,RST-NSF,0,0.541,0.541
+mixed_leave_admin_high,2036,RST-CORPS,0,1.696,1.696
 mixed_leave_admin_high,2036,G1,106.12,0,-106.12
 mixed_leave_admin_high,2036,H1a,51.667,0,-51.667
 mixed_leave_admin_high,2036,H1b,52.742,0,-52.742
@@ -22868,6 +23375,9 @@ mixed_leave_admin_high,2037,EDU-5.02,0,8.269,8.269
 mixed_leave_admin_high,2037,EDU-5.04,0,7.123,7.123
 mixed_leave_admin_high,2037,EDU-5.06,0,0.488,0.488
 mixed_leave_admin_high,2037,EDU-10.03,0,0.369,0.369
+mixed_leave_admin_high,2037,RST-NIH,0,3.778,3.778
+mixed_leave_admin_high,2037,RST-NSF,0,0.553,0.553
+mixed_leave_admin_high,2037,RST-CORPS,0,1.735,1.735
 mixed_leave_admin_high,2037,G1,109.823,0,-109.823
 mixed_leave_admin_high,2037,H1a,53.615,0,-53.615
 mixed_leave_admin_high,2037,H1b,55.079,0,-55.079
@@ -23014,6 +23524,9 @@ mixed_leave_admin_high,2038,EDU-5.02,0,7.939,7.939
 mixed_leave_admin_high,2038,EDU-5.04,0,7.392,7.392
 mixed_leave_admin_high,2038,EDU-5.06,0,0.507,0.507
 mixed_leave_admin_high,2038,EDU-10.03,0,0.383,0.383
+mixed_leave_admin_high,2038,RST-NIH,0,3.865,3.865
+mixed_leave_admin_high,2038,RST-NSF,0,0.566,0.566
+mixed_leave_admin_high,2038,RST-CORPS,0,1.775,1.775
 mixed_leave_admin_high,2038,G1,113.782,0,-113.782
 mixed_leave_admin_high,2038,H1a,55.642,0,-55.642
 mixed_leave_admin_high,2038,H1b,57.575,0,-57.575
@@ -23160,6 +23673,9 @@ mixed_leave_admin_high,2039,EDU-5.02,0,7.6,7.6
 mixed_leave_admin_high,2039,EDU-5.04,0,7.67,7.67
 mixed_leave_admin_high,2039,EDU-5.06,0,0.526,0.526
 mixed_leave_admin_high,2039,EDU-10.03,0,0.398,0.398
+mixed_leave_admin_high,2039,RST-NIH,0,3.954,3.954
+mixed_leave_admin_high,2039,RST-NSF,0,0.579,0.579
+mixed_leave_admin_high,2039,RST-CORPS,0,1.816,1.816
 mixed_leave_admin_high,2039,G1,119.221,0,-119.221
 mixed_leave_admin_high,2039,H1a,57.739,0,-57.739
 mixed_leave_admin_high,2039,H1b,60.119,0,-60.119
@@ -23302,6 +23818,9 @@ mixed_leave_admin_high,2040,EDU-5.02,0,7.247,7.247
 mixed_leave_admin_high,2040,EDU-5.04,0,7.96,7.96
 mixed_leave_admin_high,2040,EDU-5.06,0,0.546,0.546
 mixed_leave_admin_high,2040,EDU-10.03,0,0.419,0.419
+mixed_leave_admin_high,2040,RST-NIH,0,4.047,4.047
+mixed_leave_admin_high,2040,RST-NSF,0,0.589,0.589
+mixed_leave_admin_high,2040,RST-CORPS,0,1.858,1.858
 mixed_leave_admin_high,2040,G1,124.521,0,-124.521
 mixed_leave_admin_high,2040,H1a,59.916,0,-59.916
 mixed_leave_admin_high,2040,H1b,62.719,0,-62.719
@@ -23443,6 +23962,9 @@ mixed_leave_admin_high,2041,EDU-5.02,0,6.888,6.888
 mixed_leave_admin_high,2041,EDU-5.04,0,8.261,8.261
 mixed_leave_admin_high,2041,EDU-5.06,0,0.566,0.566
 mixed_leave_admin_high,2041,EDU-10.03,0,0.434,0.434
+mixed_leave_admin_high,2041,RST-NIH,0,4.14,4.14
+mixed_leave_admin_high,2041,RST-NSF,0,0.602,0.602
+mixed_leave_admin_high,2041,RST-CORPS,0,1.9,1.9
 mixed_leave_admin_high,2041,G1,130.061,0,-130.061
 mixed_leave_admin_high,2041,H1a,62.182,0,-62.182
 mixed_leave_admin_high,2041,H1b,65.091,0,-65.091
@@ -23583,6 +24105,9 @@ mixed_leave_admin_high,2042,EDU-5.02,0,6.518,6.518
 mixed_leave_admin_high,2042,EDU-5.04,0,8.571,8.571
 mixed_leave_admin_high,2042,EDU-5.06,0,0.588,0.588
 mixed_leave_admin_high,2042,EDU-10.03,0,0.451,0.451
+mixed_leave_admin_high,2042,RST-NIH,0,4.235,4.235
+mixed_leave_admin_high,2042,RST-NSF,0,0.616,0.616
+mixed_leave_admin_high,2042,RST-CORPS,0,1.944,1.944
 mixed_leave_admin_high,2042,G1,135.263,0,-135.263
 mixed_leave_admin_high,2042,H1a,64.515,0,-64.515
 mixed_leave_admin_high,2042,H1b,67.533,0,-67.533
@@ -23723,6 +24248,9 @@ mixed_leave_admin_high,2043,EDU-5.02,0,6.138,6.138
 mixed_leave_admin_high,2043,EDU-5.04,0,8.892,8.892
 mixed_leave_admin_high,2043,EDU-5.06,0,0.61,0.61
 mixed_leave_admin_high,2043,EDU-10.03,0,0.468,0.468
+mixed_leave_admin_high,2043,RST-NIH,0,4.332,4.332
+mixed_leave_admin_high,2043,RST-NSF,0,0.63,0.63
+mixed_leave_admin_high,2043,RST-CORPS,0,1.989,1.989
 mixed_leave_admin_high,2043,G1,140.774,0,-140.774
 mixed_leave_admin_high,2043,H1a,66.931,0,-66.931
 mixed_leave_admin_high,2043,H1b,70.062,0,-70.062
@@ -23863,6 +24391,9 @@ mixed_leave_admin_high,2044,EDU-5.02,0,5.747,5.747
 mixed_leave_admin_high,2044,EDU-5.04,0,9.223,9.223
 mixed_leave_admin_high,2044,EDU-5.06,0,0.632,0.632
 mixed_leave_admin_high,2044,EDU-10.03,0,0.485,0.485
+mixed_leave_admin_high,2044,RST-NIH,0,4.432,4.432
+mixed_leave_admin_high,2044,RST-NSF,0,0.645,0.645
+mixed_leave_admin_high,2044,RST-CORPS,0,2.034,2.034
 mixed_leave_admin_high,2044,G1,146.49,0,-146.49
 mixed_leave_admin_high,2044,H1a,69.428,0,-69.428
 mixed_leave_admin_high,2044,H1b,72.676,0,-72.676
@@ -24003,6 +24534,9 @@ mixed_leave_admin_high,2045,EDU-5.02,0,5.345,5.345
 mixed_leave_admin_high,2045,EDU-5.04,0,9.564,9.564
 mixed_leave_admin_high,2045,EDU-5.06,0,0.656,0.656
 mixed_leave_admin_high,2045,EDU-10.03,0,0.503,0.503
+mixed_leave_admin_high,2045,RST-NIH,0,4.534,4.534
+mixed_leave_admin_high,2045,RST-NSF,0,0.66,0.66
+mixed_leave_admin_high,2045,RST-CORPS,0,2.081,2.081
 mixed_leave_admin_high,2045,G1,152.502,0,-152.502
 mixed_leave_admin_high,2045,H1a,71.994,0,-71.994
 mixed_leave_admin_high,2045,H1b,75.362,0,-75.362
@@ -24143,6 +24677,9 @@ mixed_leave_admin_high,2046,EDU-5.02,0,4.932,4.932
 mixed_leave_admin_high,2046,EDU-5.04,0,9.913,9.913
 mixed_leave_admin_high,2046,EDU-5.06,0,0.68,0.68
 mixed_leave_admin_high,2046,EDU-10.03,0,0.521,0.521
+mixed_leave_admin_high,2046,RST-NIH,0,4.638,4.638
+mixed_leave_admin_high,2046,RST-NSF,0,0.675,0.675
+mixed_leave_admin_high,2046,RST-CORPS,0,2.129,2.129
 mixed_leave_admin_high,2046,G1,159.679,0,-159.679
 mixed_leave_admin_high,2046,H1a,74.618,0,-74.618
 mixed_leave_admin_high,2046,H1b,78.109,0,-78.109
@@ -24282,6 +24819,9 @@ mixed_leave_admin_high,2047,EDU-5.02,0,4.508,4.508
 mixed_leave_admin_high,2047,EDU-5.04,0,10.273,10.273
 mixed_leave_admin_high,2047,EDU-5.06,0,0.704,0.704
 mixed_leave_admin_high,2047,EDU-10.03,0,0.54,0.54
+mixed_leave_admin_high,2047,RST-NIH,0,4.745,4.745
+mixed_leave_admin_high,2047,RST-NSF,0,0.69,0.69
+mixed_leave_admin_high,2047,RST-CORPS,0,2.178,2.178
 mixed_leave_admin_high,2047,G1,165.989,0,-165.989
 mixed_leave_admin_high,2047,H1a,77.326,0,-77.326
 mixed_leave_admin_high,2047,H1b,80.944,0,-80.944
@@ -24421,6 +24961,9 @@ mixed_leave_admin_high,2048,EDU-5.02,0,4.072,4.072
 mixed_leave_admin_high,2048,EDU-5.04,0,10.643,10.643
 mixed_leave_admin_high,2048,EDU-5.06,0,0.73,0.73
 mixed_leave_admin_high,2048,EDU-10.03,0,0.56,0.56
+mixed_leave_admin_high,2048,RST-NIH,0,4.854,4.854
+mixed_leave_admin_high,2048,RST-NSF,0,0.706,0.706
+mixed_leave_admin_high,2048,RST-CORPS,0,2.228,2.228
 mixed_leave_admin_high,2048,G1,172.38,0,-172.38
 mixed_leave_admin_high,2048,H1a,80.117,0,-80.117
 mixed_leave_admin_high,2048,H1b,83.865,0,-83.865
@@ -24560,6 +25103,9 @@ mixed_leave_admin_high,2049,EDU-5.02,0,3.624,3.624
 mixed_leave_admin_high,2049,EDU-5.04,0,11.026,11.026
 mixed_leave_admin_high,2049,EDU-5.06,0,0.756,0.756
 mixed_leave_admin_high,2049,EDU-10.03,0,0.58,0.58
+mixed_leave_admin_high,2049,RST-NIH,0,4.966,4.966
+mixed_leave_admin_high,2049,RST-NSF,0,0.722,0.722
+mixed_leave_admin_high,2049,RST-CORPS,0,2.279,2.279
 mixed_leave_admin_high,2049,G1,179.129,0,-179.129
 mixed_leave_admin_high,2049,H1a,82.996,0,-82.996
 mixed_leave_admin_high,2049,H1b,86.879,0,-86.879
@@ -24699,6 +25245,9 @@ mixed_leave_admin_high,2050,EDU-5.02,0,3.163,3.163
 mixed_leave_admin_high,2050,EDU-5.04,0,11.419,11.419
 mixed_leave_admin_high,2050,EDU-5.06,0,0.783,0.783
 mixed_leave_admin_high,2050,EDU-10.03,0,0.601,0.601
+mixed_leave_admin_high,2050,RST-NIH,0,5.08,5.08
+mixed_leave_admin_high,2050,RST-NSF,0,0.739,0.739
+mixed_leave_admin_high,2050,RST-CORPS,0,2.332,2.332
 mixed_leave_admin_high,2050,G1,186.238,0,-186.238
 mixed_leave_admin_high,2050,H1a,85.958,0,-85.958
 mixed_leave_admin_high,2050,H1b,89.98,0,-89.98
@@ -24837,6 +25386,9 @@ mixed_leave_admin_high,2051,EDU-5.02,0,3.276,3.276
 mixed_leave_admin_high,2051,EDU-5.04,0,11.825,11.825
 mixed_leave_admin_high,2051,EDU-5.06,0,0.811,0.811
 mixed_leave_admin_high,2051,EDU-10.03,0,0.622,0.622
+mixed_leave_admin_high,2051,RST-NIH,0,5.197,5.197
+mixed_leave_admin_high,2051,RST-NSF,0,0.756,0.756
+mixed_leave_admin_high,2051,RST-CORPS,0,2.385,2.385
 mixed_leave_admin_high,2051,G1,193.145,0,-193.145
 mixed_leave_admin_high,2051,H1a,89.009,0,-89.009
 mixed_leave_admin_high,2051,H1b,93.173,0,-93.173
@@ -24975,6 +25527,9 @@ mixed_leave_admin_high,2052,EDU-5.02,0,3.391,3.391
 mixed_leave_admin_high,2052,EDU-5.04,0,12.243,12.243
 mixed_leave_admin_high,2052,EDU-5.06,0,0.839,0.839
 mixed_leave_admin_high,2052,EDU-10.03,0,0.644,0.644
+mixed_leave_admin_high,2052,RST-NIH,0,5.316,5.316
+mixed_leave_admin_high,2052,RST-NSF,0,0.773,0.773
+mixed_leave_admin_high,2052,RST-CORPS,0,2.44,2.44
 mixed_leave_admin_high,2052,G1,200.127,0,-200.127
 mixed_leave_admin_high,2052,H1a,92.156,0,-92.156
 mixed_leave_admin_high,2052,H1b,96.467,0,-96.467
@@ -25113,6 +25668,9 @@ mixed_leave_admin_high,2053,EDU-5.02,0,3.511,3.511
 mixed_leave_admin_high,2053,EDU-5.04,0,12.675,12.675
 mixed_leave_admin_high,2053,EDU-5.06,0,0.869,0.869
 mixed_leave_admin_high,2053,EDU-10.03,0,0.667,0.667
+mixed_leave_admin_high,2053,RST-NIH,0,5.439,5.439
+mixed_leave_admin_high,2053,RST-NSF,0,0.791,0.791
+mixed_leave_admin_high,2053,RST-CORPS,0,2.496,2.496
 mixed_leave_admin_high,2053,G1,207.189,0,-207.189
 mixed_leave_admin_high,2053,H1a,95.408,0,-95.408
 mixed_leave_admin_high,2053,H1b,99.872,0,-99.872
@@ -25251,6 +25809,9 @@ mixed_leave_admin_high,2054,EDU-5.02,0,3.635,3.635
 mixed_leave_admin_high,2054,EDU-5.04,0,13.121,13.121
 mixed_leave_admin_high,2054,EDU-5.06,0,0.9,0.9
 mixed_leave_admin_high,2054,EDU-10.03,0,0.69,0.69
+mixed_leave_admin_high,2054,RST-NIH,0,5.564,5.564
+mixed_leave_admin_high,2054,RST-NSF,0,0.809,0.809
+mixed_leave_admin_high,2054,RST-CORPS,0,2.554,2.554
 mixed_leave_admin_high,2054,G1,214.487,0,-214.487
 mixed_leave_admin_high,2054,H1a,98.769,0,-98.769
 mixed_leave_admin_high,2054,H1b,103.389,0,-103.389
@@ -25389,6 +25950,9 @@ mixed_leave_admin_high,2055,EDU-5.02,0,3.763,3.763
 mixed_leave_admin_high,2055,EDU-5.04,0,13.583,13.583
 mixed_leave_admin_high,2055,EDU-5.06,0,0.931,0.931
 mixed_leave_admin_high,2055,EDU-10.03,0,0.715,0.715
+mixed_leave_admin_high,2055,RST-NIH,0,5.692,5.692
+mixed_leave_admin_high,2055,RST-NSF,0,0.828,0.828
+mixed_leave_admin_high,2055,RST-CORPS,0,2.613,2.613
 mixed_leave_admin_high,2055,G1,222.207,0,-222.207
 mixed_leave_admin_high,2055,H1a,102.245,0,-102.245
 mixed_leave_admin_high,2055,H1b,107.028,0,-107.028
@@ -25527,6 +26091,9 @@ mixed_leave_admin_high,2056,EDU-5.02,0,3.895,3.895
 mixed_leave_admin_high,2056,EDU-5.04,0,14.061,14.061
 mixed_leave_admin_high,2056,EDU-5.06,0,0.964,0.964
 mixed_leave_admin_high,2056,EDU-10.03,0,0.74,0.74
+mixed_leave_admin_high,2056,RST-NIH,0,5.823,5.823
+mixed_leave_admin_high,2056,RST-NSF,0,0.847,0.847
+mixed_leave_admin_high,2056,RST-CORPS,0,2.673,2.673
 mixed_leave_admin_high,2056,G1,231.09,0,-231.09
 mixed_leave_admin_high,2056,H1a,105.846,0,-105.846
 mixed_leave_admin_high,2056,H1b,110.797,0,-110.797
@@ -25676,6 +26243,9 @@ mixed_ssa_medicare_all_hi,2030,RST-TANF,0,2.511,2.511
 mixed_ssa_medicare_all_hi,2030,RST-SSBG,0,0.237,0.237
 mixed_ssa_medicare_all_hi,2030,EDU-5.02,0,10.326,10.326
 mixed_ssa_medicare_all_hi,2030,EDU-6,0,0.1,0.1
+mixed_ssa_medicare_all_hi,2030,RST-NIH,0,3.698,3.698
+mixed_ssa_medicare_all_hi,2030,RST-NSF,0,0.521,0.521
+mixed_ssa_medicare_all_hi,2030,RST-CORPS,0,1.693,1.693
 mixed_ssa_medicare_all_hi,2030,G1,87.998,0,-87.998
 mixed_ssa_medicare_all_hi,2030,H1b,41.446,0,-41.446
 mixed_ssa_medicare_all_hi,2030,G3,24.868,0,-24.868
@@ -25791,6 +26361,9 @@ mixed_ssa_medicare_all_hi,2031,EDU-5.04,0,5.703,5.703
 mixed_ssa_medicare_all_hi,2031,EDU-5.06,0,0.391,0.391
 mixed_ssa_medicare_all_hi,2031,EDU-6,0,0.25,0.25
 mixed_ssa_medicare_all_hi,2031,EDU-10.03,0,0.296,0.296
+mixed_ssa_medicare_all_hi,2031,RST-NIH,0,3.692,3.692
+mixed_ssa_medicare_all_hi,2031,RST-NSF,0,0.522,0.522
+mixed_ssa_medicare_all_hi,2031,RST-CORPS,0,1.69,1.69
 mixed_ssa_medicare_all_hi,2031,G1,90.97,0,-90.97
 mixed_ssa_medicare_all_hi,2031,H1b,42.962,0,-42.962
 mixed_ssa_medicare_all_hi,2031,HX,49.308,0,-49.308
@@ -25917,6 +26490,9 @@ mixed_ssa_medicare_all_hi,2032,EDU-5.04,0,5.918,5.918
 mixed_ssa_medicare_all_hi,2032,EDU-5.06,0,0.406,0.406
 mixed_ssa_medicare_all_hi,2032,EDU-6,0,0.25,0.25
 mixed_ssa_medicare_all_hi,2032,EDU-10.03,0,0.307,0.307
+mixed_ssa_medicare_all_hi,2032,RST-NIH,0,3.694,3.694
+mixed_ssa_medicare_all_hi,2032,RST-NSF,0,0.52,0.52
+mixed_ssa_medicare_all_hi,2032,RST-CORPS,0,1.69,1.69
 mixed_ssa_medicare_all_hi,2032,G1,94.011,0,-94.011
 mixed_ssa_medicare_all_hi,2032,H1b,44.617,0,-44.617
 mixed_ssa_medicare_all_hi,2032,HX,68.407,0,-68.407
@@ -26047,6 +26623,9 @@ mixed_ssa_medicare_all_hi,2033,EDU-5.04,0,6.142,6.142
 mixed_ssa_medicare_all_hi,2033,EDU-5.06,0,0.421,0.421
 mixed_ssa_medicare_all_hi,2033,EDU-6,0,0.1,0.1
 mixed_ssa_medicare_all_hi,2033,EDU-10.03,0,0.318,0.318
+mixed_ssa_medicare_all_hi,2033,RST-NIH,0,3.708,3.708
+mixed_ssa_medicare_all_hi,2033,RST-NSF,0,0.527,0.527
+mixed_ssa_medicare_all_hi,2033,RST-CORPS,0,1.697,1.697
 mixed_ssa_medicare_all_hi,2033,G1,96.954,0,-96.954
 mixed_ssa_medicare_all_hi,2033,H1b,46.472,0,-46.472
 mixed_ssa_medicare_all_hi,2033,HX,221.029,0,-221.029
@@ -26177,6 +26756,9 @@ mixed_ssa_medicare_all_hi,2034,EDU-5.04,0,6.374,6.374
 mixed_ssa_medicare_all_hi,2034,EDU-5.06,0,0.437,0.437
 mixed_ssa_medicare_all_hi,2034,EDU-6,0,0.1,0.1
 mixed_ssa_medicare_all_hi,2034,EDU-10.03,0,0.33,0.33
+mixed_ssa_medicare_all_hi,2034,RST-NIH,0,3.703,3.703
+mixed_ssa_medicare_all_hi,2034,RST-NSF,0,0.533,0.533
+mixed_ssa_medicare_all_hi,2034,RST-CORPS,0,1.704,1.704
 mixed_ssa_medicare_all_hi,2034,G1,99.377,0,-99.377
 mixed_ssa_medicare_all_hi,2034,H1b,48.443,0,-48.443
 mixed_ssa_medicare_all_hi,2034,HX,440.548,0,-440.548
@@ -26307,6 +26889,9 @@ mixed_ssa_medicare_all_hi,2035,EDU-5.04,0,6.614,6.614
 mixed_ssa_medicare_all_hi,2035,EDU-5.06,0,0.453,0.453
 mixed_ssa_medicare_all_hi,2035,EDU-6,0,0.2,0.2
 mixed_ssa_medicare_all_hi,2035,EDU-10.03,0,0.343,0.343
+mixed_ssa_medicare_all_hi,2035,RST-NIH,0,3.714,3.714
+mixed_ssa_medicare_all_hi,2035,RST-NSF,0,0.539,0.539
+mixed_ssa_medicare_all_hi,2035,RST-CORPS,0,1.704,1.704
 mixed_ssa_medicare_all_hi,2035,G1,101.744,0,-101.744
 mixed_ssa_medicare_all_hi,2035,H1a,37.337,0,-37.337
 mixed_ssa_medicare_all_hi,2035,H1b,50.544,0,-50.544
@@ -26447,6 +27032,9 @@ mixed_ssa_medicare_all_hi,2036,EDU-5.02,0,8.59,8.59
 mixed_ssa_medicare_all_hi,2036,EDU-5.04,0,6.864,6.864
 mixed_ssa_medicare_all_hi,2036,EDU-5.06,0,0.471,0.471
 mixed_ssa_medicare_all_hi,2036,EDU-10.03,0,0.356,0.356
+mixed_ssa_medicare_all_hi,2036,RST-NIH,0,3.693,3.693
+mixed_ssa_medicare_all_hi,2036,RST-NSF,0,0.541,0.541
+mixed_ssa_medicare_all_hi,2036,RST-CORPS,0,1.696,1.696
 mixed_ssa_medicare_all_hi,2036,G1,106.12,0,-106.12
 mixed_ssa_medicare_all_hi,2036,H1a,51.667,0,-51.667
 mixed_ssa_medicare_all_hi,2036,H1b,52.742,0,-52.742
@@ -26587,6 +27175,9 @@ mixed_ssa_medicare_all_hi,2037,EDU-5.02,0,8.269,8.269
 mixed_ssa_medicare_all_hi,2037,EDU-5.04,0,7.123,7.123
 mixed_ssa_medicare_all_hi,2037,EDU-5.06,0,0.488,0.488
 mixed_ssa_medicare_all_hi,2037,EDU-10.03,0,0.369,0.369
+mixed_ssa_medicare_all_hi,2037,RST-NIH,0,3.778,3.778
+mixed_ssa_medicare_all_hi,2037,RST-NSF,0,0.553,0.553
+mixed_ssa_medicare_all_hi,2037,RST-CORPS,0,1.735,1.735
 mixed_ssa_medicare_all_hi,2037,G1,109.823,0,-109.823
 mixed_ssa_medicare_all_hi,2037,H1a,53.615,0,-53.615
 mixed_ssa_medicare_all_hi,2037,H1b,55.079,0,-55.079
@@ -26733,6 +27324,9 @@ mixed_ssa_medicare_all_hi,2038,EDU-5.02,0,7.939,7.939
 mixed_ssa_medicare_all_hi,2038,EDU-5.04,0,7.392,7.392
 mixed_ssa_medicare_all_hi,2038,EDU-5.06,0,0.507,0.507
 mixed_ssa_medicare_all_hi,2038,EDU-10.03,0,0.383,0.383
+mixed_ssa_medicare_all_hi,2038,RST-NIH,0,3.865,3.865
+mixed_ssa_medicare_all_hi,2038,RST-NSF,0,0.566,0.566
+mixed_ssa_medicare_all_hi,2038,RST-CORPS,0,1.775,1.775
 mixed_ssa_medicare_all_hi,2038,G1,113.782,0,-113.782
 mixed_ssa_medicare_all_hi,2038,H1a,55.642,0,-55.642
 mixed_ssa_medicare_all_hi,2038,H1b,57.575,0,-57.575
@@ -26879,6 +27473,9 @@ mixed_ssa_medicare_all_hi,2039,EDU-5.02,0,7.6,7.6
 mixed_ssa_medicare_all_hi,2039,EDU-5.04,0,7.67,7.67
 mixed_ssa_medicare_all_hi,2039,EDU-5.06,0,0.526,0.526
 mixed_ssa_medicare_all_hi,2039,EDU-10.03,0,0.398,0.398
+mixed_ssa_medicare_all_hi,2039,RST-NIH,0,3.954,3.954
+mixed_ssa_medicare_all_hi,2039,RST-NSF,0,0.579,0.579
+mixed_ssa_medicare_all_hi,2039,RST-CORPS,0,1.816,1.816
 mixed_ssa_medicare_all_hi,2039,G1,119.221,0,-119.221
 mixed_ssa_medicare_all_hi,2039,H1a,57.739,0,-57.739
 mixed_ssa_medicare_all_hi,2039,H1b,60.119,0,-60.119
@@ -27021,6 +27618,9 @@ mixed_ssa_medicare_all_hi,2040,EDU-5.02,0,7.247,7.247
 mixed_ssa_medicare_all_hi,2040,EDU-5.04,0,7.96,7.96
 mixed_ssa_medicare_all_hi,2040,EDU-5.06,0,0.546,0.546
 mixed_ssa_medicare_all_hi,2040,EDU-10.03,0,0.419,0.419
+mixed_ssa_medicare_all_hi,2040,RST-NIH,0,4.047,4.047
+mixed_ssa_medicare_all_hi,2040,RST-NSF,0,0.589,0.589
+mixed_ssa_medicare_all_hi,2040,RST-CORPS,0,1.858,1.858
 mixed_ssa_medicare_all_hi,2040,G1,124.521,0,-124.521
 mixed_ssa_medicare_all_hi,2040,H1a,59.916,0,-59.916
 mixed_ssa_medicare_all_hi,2040,H1b,62.719,0,-62.719
@@ -27162,6 +27762,9 @@ mixed_ssa_medicare_all_hi,2041,EDU-5.02,0,6.888,6.888
 mixed_ssa_medicare_all_hi,2041,EDU-5.04,0,8.261,8.261
 mixed_ssa_medicare_all_hi,2041,EDU-5.06,0,0.566,0.566
 mixed_ssa_medicare_all_hi,2041,EDU-10.03,0,0.434,0.434
+mixed_ssa_medicare_all_hi,2041,RST-NIH,0,4.14,4.14
+mixed_ssa_medicare_all_hi,2041,RST-NSF,0,0.602,0.602
+mixed_ssa_medicare_all_hi,2041,RST-CORPS,0,1.9,1.9
 mixed_ssa_medicare_all_hi,2041,G1,130.061,0,-130.061
 mixed_ssa_medicare_all_hi,2041,H1a,62.182,0,-62.182
 mixed_ssa_medicare_all_hi,2041,H1b,65.091,0,-65.091
@@ -27302,6 +27905,9 @@ mixed_ssa_medicare_all_hi,2042,EDU-5.02,0,6.518,6.518
 mixed_ssa_medicare_all_hi,2042,EDU-5.04,0,8.571,8.571
 mixed_ssa_medicare_all_hi,2042,EDU-5.06,0,0.588,0.588
 mixed_ssa_medicare_all_hi,2042,EDU-10.03,0,0.451,0.451
+mixed_ssa_medicare_all_hi,2042,RST-NIH,0,4.235,4.235
+mixed_ssa_medicare_all_hi,2042,RST-NSF,0,0.616,0.616
+mixed_ssa_medicare_all_hi,2042,RST-CORPS,0,1.944,1.944
 mixed_ssa_medicare_all_hi,2042,G1,135.263,0,-135.263
 mixed_ssa_medicare_all_hi,2042,H1a,64.515,0,-64.515
 mixed_ssa_medicare_all_hi,2042,H1b,67.533,0,-67.533
@@ -27442,6 +28048,9 @@ mixed_ssa_medicare_all_hi,2043,EDU-5.02,0,6.138,6.138
 mixed_ssa_medicare_all_hi,2043,EDU-5.04,0,8.892,8.892
 mixed_ssa_medicare_all_hi,2043,EDU-5.06,0,0.61,0.61
 mixed_ssa_medicare_all_hi,2043,EDU-10.03,0,0.468,0.468
+mixed_ssa_medicare_all_hi,2043,RST-NIH,0,4.332,4.332
+mixed_ssa_medicare_all_hi,2043,RST-NSF,0,0.63,0.63
+mixed_ssa_medicare_all_hi,2043,RST-CORPS,0,1.989,1.989
 mixed_ssa_medicare_all_hi,2043,G1,140.774,0,-140.774
 mixed_ssa_medicare_all_hi,2043,H1a,66.931,0,-66.931
 mixed_ssa_medicare_all_hi,2043,H1b,70.062,0,-70.062
@@ -27582,6 +28191,9 @@ mixed_ssa_medicare_all_hi,2044,EDU-5.02,0,5.747,5.747
 mixed_ssa_medicare_all_hi,2044,EDU-5.04,0,9.223,9.223
 mixed_ssa_medicare_all_hi,2044,EDU-5.06,0,0.632,0.632
 mixed_ssa_medicare_all_hi,2044,EDU-10.03,0,0.485,0.485
+mixed_ssa_medicare_all_hi,2044,RST-NIH,0,4.432,4.432
+mixed_ssa_medicare_all_hi,2044,RST-NSF,0,0.645,0.645
+mixed_ssa_medicare_all_hi,2044,RST-CORPS,0,2.034,2.034
 mixed_ssa_medicare_all_hi,2044,G1,146.49,0,-146.49
 mixed_ssa_medicare_all_hi,2044,H1a,69.428,0,-69.428
 mixed_ssa_medicare_all_hi,2044,H1b,72.676,0,-72.676
@@ -27722,6 +28334,9 @@ mixed_ssa_medicare_all_hi,2045,EDU-5.02,0,5.345,5.345
 mixed_ssa_medicare_all_hi,2045,EDU-5.04,0,9.564,9.564
 mixed_ssa_medicare_all_hi,2045,EDU-5.06,0,0.656,0.656
 mixed_ssa_medicare_all_hi,2045,EDU-10.03,0,0.503,0.503
+mixed_ssa_medicare_all_hi,2045,RST-NIH,0,4.534,4.534
+mixed_ssa_medicare_all_hi,2045,RST-NSF,0,0.66,0.66
+mixed_ssa_medicare_all_hi,2045,RST-CORPS,0,2.081,2.081
 mixed_ssa_medicare_all_hi,2045,G1,152.502,0,-152.502
 mixed_ssa_medicare_all_hi,2045,H1a,71.994,0,-71.994
 mixed_ssa_medicare_all_hi,2045,H1b,75.362,0,-75.362
@@ -27862,6 +28477,9 @@ mixed_ssa_medicare_all_hi,2046,EDU-5.02,0,4.932,4.932
 mixed_ssa_medicare_all_hi,2046,EDU-5.04,0,9.913,9.913
 mixed_ssa_medicare_all_hi,2046,EDU-5.06,0,0.68,0.68
 mixed_ssa_medicare_all_hi,2046,EDU-10.03,0,0.521,0.521
+mixed_ssa_medicare_all_hi,2046,RST-NIH,0,4.638,4.638
+mixed_ssa_medicare_all_hi,2046,RST-NSF,0,0.675,0.675
+mixed_ssa_medicare_all_hi,2046,RST-CORPS,0,2.129,2.129
 mixed_ssa_medicare_all_hi,2046,G1,159.679,0,-159.679
 mixed_ssa_medicare_all_hi,2046,H1a,74.618,0,-74.618
 mixed_ssa_medicare_all_hi,2046,H1b,78.109,0,-78.109
@@ -28001,6 +28619,9 @@ mixed_ssa_medicare_all_hi,2047,EDU-5.02,0,4.508,4.508
 mixed_ssa_medicare_all_hi,2047,EDU-5.04,0,10.273,10.273
 mixed_ssa_medicare_all_hi,2047,EDU-5.06,0,0.704,0.704
 mixed_ssa_medicare_all_hi,2047,EDU-10.03,0,0.54,0.54
+mixed_ssa_medicare_all_hi,2047,RST-NIH,0,4.745,4.745
+mixed_ssa_medicare_all_hi,2047,RST-NSF,0,0.69,0.69
+mixed_ssa_medicare_all_hi,2047,RST-CORPS,0,2.178,2.178
 mixed_ssa_medicare_all_hi,2047,G1,165.989,0,-165.989
 mixed_ssa_medicare_all_hi,2047,H1a,77.326,0,-77.326
 mixed_ssa_medicare_all_hi,2047,H1b,80.944,0,-80.944
@@ -28140,6 +28761,9 @@ mixed_ssa_medicare_all_hi,2048,EDU-5.02,0,4.072,4.072
 mixed_ssa_medicare_all_hi,2048,EDU-5.04,0,10.643,10.643
 mixed_ssa_medicare_all_hi,2048,EDU-5.06,0,0.73,0.73
 mixed_ssa_medicare_all_hi,2048,EDU-10.03,0,0.56,0.56
+mixed_ssa_medicare_all_hi,2048,RST-NIH,0,4.854,4.854
+mixed_ssa_medicare_all_hi,2048,RST-NSF,0,0.706,0.706
+mixed_ssa_medicare_all_hi,2048,RST-CORPS,0,2.228,2.228
 mixed_ssa_medicare_all_hi,2048,G1,172.38,0,-172.38
 mixed_ssa_medicare_all_hi,2048,H1a,80.117,0,-80.117
 mixed_ssa_medicare_all_hi,2048,H1b,83.865,0,-83.865
@@ -28279,6 +28903,9 @@ mixed_ssa_medicare_all_hi,2049,EDU-5.02,0,3.624,3.624
 mixed_ssa_medicare_all_hi,2049,EDU-5.04,0,11.026,11.026
 mixed_ssa_medicare_all_hi,2049,EDU-5.06,0,0.756,0.756
 mixed_ssa_medicare_all_hi,2049,EDU-10.03,0,0.58,0.58
+mixed_ssa_medicare_all_hi,2049,RST-NIH,0,4.966,4.966
+mixed_ssa_medicare_all_hi,2049,RST-NSF,0,0.722,0.722
+mixed_ssa_medicare_all_hi,2049,RST-CORPS,0,2.279,2.279
 mixed_ssa_medicare_all_hi,2049,G1,179.129,0,-179.129
 mixed_ssa_medicare_all_hi,2049,H1a,82.996,0,-82.996
 mixed_ssa_medicare_all_hi,2049,H1b,86.879,0,-86.879
@@ -28418,6 +29045,9 @@ mixed_ssa_medicare_all_hi,2050,EDU-5.02,0,3.163,3.163
 mixed_ssa_medicare_all_hi,2050,EDU-5.04,0,11.419,11.419
 mixed_ssa_medicare_all_hi,2050,EDU-5.06,0,0.783,0.783
 mixed_ssa_medicare_all_hi,2050,EDU-10.03,0,0.601,0.601
+mixed_ssa_medicare_all_hi,2050,RST-NIH,0,5.08,5.08
+mixed_ssa_medicare_all_hi,2050,RST-NSF,0,0.739,0.739
+mixed_ssa_medicare_all_hi,2050,RST-CORPS,0,2.332,2.332
 mixed_ssa_medicare_all_hi,2050,G1,186.238,0,-186.238
 mixed_ssa_medicare_all_hi,2050,H1a,85.958,0,-85.958
 mixed_ssa_medicare_all_hi,2050,H1b,89.98,0,-89.98
@@ -28556,6 +29186,9 @@ mixed_ssa_medicare_all_hi,2051,EDU-5.02,0,3.276,3.276
 mixed_ssa_medicare_all_hi,2051,EDU-5.04,0,11.825,11.825
 mixed_ssa_medicare_all_hi,2051,EDU-5.06,0,0.811,0.811
 mixed_ssa_medicare_all_hi,2051,EDU-10.03,0,0.622,0.622
+mixed_ssa_medicare_all_hi,2051,RST-NIH,0,5.197,5.197
+mixed_ssa_medicare_all_hi,2051,RST-NSF,0,0.756,0.756
+mixed_ssa_medicare_all_hi,2051,RST-CORPS,0,2.385,2.385
 mixed_ssa_medicare_all_hi,2051,G1,193.145,0,-193.145
 mixed_ssa_medicare_all_hi,2051,H1a,89.009,0,-89.009
 mixed_ssa_medicare_all_hi,2051,H1b,93.173,0,-93.173
@@ -28694,6 +29327,9 @@ mixed_ssa_medicare_all_hi,2052,EDU-5.02,0,3.391,3.391
 mixed_ssa_medicare_all_hi,2052,EDU-5.04,0,12.243,12.243
 mixed_ssa_medicare_all_hi,2052,EDU-5.06,0,0.839,0.839
 mixed_ssa_medicare_all_hi,2052,EDU-10.03,0,0.644,0.644
+mixed_ssa_medicare_all_hi,2052,RST-NIH,0,5.316,5.316
+mixed_ssa_medicare_all_hi,2052,RST-NSF,0,0.773,0.773
+mixed_ssa_medicare_all_hi,2052,RST-CORPS,0,2.44,2.44
 mixed_ssa_medicare_all_hi,2052,G1,200.127,0,-200.127
 mixed_ssa_medicare_all_hi,2052,H1a,92.156,0,-92.156
 mixed_ssa_medicare_all_hi,2052,H1b,96.467,0,-96.467
@@ -28832,6 +29468,9 @@ mixed_ssa_medicare_all_hi,2053,EDU-5.02,0,3.511,3.511
 mixed_ssa_medicare_all_hi,2053,EDU-5.04,0,12.675,12.675
 mixed_ssa_medicare_all_hi,2053,EDU-5.06,0,0.869,0.869
 mixed_ssa_medicare_all_hi,2053,EDU-10.03,0,0.667,0.667
+mixed_ssa_medicare_all_hi,2053,RST-NIH,0,5.439,5.439
+mixed_ssa_medicare_all_hi,2053,RST-NSF,0,0.791,0.791
+mixed_ssa_medicare_all_hi,2053,RST-CORPS,0,2.496,2.496
 mixed_ssa_medicare_all_hi,2053,G1,207.189,0,-207.189
 mixed_ssa_medicare_all_hi,2053,H1a,95.408,0,-95.408
 mixed_ssa_medicare_all_hi,2053,H1b,99.872,0,-99.872
@@ -28970,6 +29609,9 @@ mixed_ssa_medicare_all_hi,2054,EDU-5.02,0,3.635,3.635
 mixed_ssa_medicare_all_hi,2054,EDU-5.04,0,13.121,13.121
 mixed_ssa_medicare_all_hi,2054,EDU-5.06,0,0.9,0.9
 mixed_ssa_medicare_all_hi,2054,EDU-10.03,0,0.69,0.69
+mixed_ssa_medicare_all_hi,2054,RST-NIH,0,5.564,5.564
+mixed_ssa_medicare_all_hi,2054,RST-NSF,0,0.809,0.809
+mixed_ssa_medicare_all_hi,2054,RST-CORPS,0,2.554,2.554
 mixed_ssa_medicare_all_hi,2054,G1,214.487,0,-214.487
 mixed_ssa_medicare_all_hi,2054,H1a,98.769,0,-98.769
 mixed_ssa_medicare_all_hi,2054,H1b,103.389,0,-103.389
@@ -29108,6 +29750,9 @@ mixed_ssa_medicare_all_hi,2055,EDU-5.02,0,3.763,3.763
 mixed_ssa_medicare_all_hi,2055,EDU-5.04,0,13.583,13.583
 mixed_ssa_medicare_all_hi,2055,EDU-5.06,0,0.931,0.931
 mixed_ssa_medicare_all_hi,2055,EDU-10.03,0,0.715,0.715
+mixed_ssa_medicare_all_hi,2055,RST-NIH,0,5.692,5.692
+mixed_ssa_medicare_all_hi,2055,RST-NSF,0,0.828,0.828
+mixed_ssa_medicare_all_hi,2055,RST-CORPS,0,2.613,2.613
 mixed_ssa_medicare_all_hi,2055,G1,222.207,0,-222.207
 mixed_ssa_medicare_all_hi,2055,H1a,102.245,0,-102.245
 mixed_ssa_medicare_all_hi,2055,H1b,107.028,0,-107.028
@@ -29246,6 +29891,9 @@ mixed_ssa_medicare_all_hi,2056,EDU-5.02,0,3.895,3.895
 mixed_ssa_medicare_all_hi,2056,EDU-5.04,0,14.061,14.061
 mixed_ssa_medicare_all_hi,2056,EDU-5.06,0,0.964,0.964
 mixed_ssa_medicare_all_hi,2056,EDU-10.03,0,0.74,0.74
+mixed_ssa_medicare_all_hi,2056,RST-NIH,0,5.823,5.823
+mixed_ssa_medicare_all_hi,2056,RST-NSF,0,0.847,0.847
+mixed_ssa_medicare_all_hi,2056,RST-CORPS,0,2.673,2.673
 mixed_ssa_medicare_all_hi,2056,G1,231.09,0,-231.09
 mixed_ssa_medicare_all_hi,2056,H1a,105.846,0,-105.846
 mixed_ssa_medicare_all_hi,2056,H1b,110.797,0,-110.797
@@ -29395,6 +30043,9 @@ mixed_ssa_medicare_all_smi,2030,RST-TANF,0,2.511,2.511
 mixed_ssa_medicare_all_smi,2030,RST-SSBG,0,0.237,0.237
 mixed_ssa_medicare_all_smi,2030,EDU-5.02,0,10.326,10.326
 mixed_ssa_medicare_all_smi,2030,EDU-6,0,0.1,0.1
+mixed_ssa_medicare_all_smi,2030,RST-NIH,0,3.698,3.698
+mixed_ssa_medicare_all_smi,2030,RST-NSF,0,0.521,0.521
+mixed_ssa_medicare_all_smi,2030,RST-CORPS,0,1.693,1.693
 mixed_ssa_medicare_all_smi,2030,G1,87.998,0,-87.998
 mixed_ssa_medicare_all_smi,2030,H1b,41.446,0,-41.446
 mixed_ssa_medicare_all_smi,2030,G3,24.868,0,-24.868
@@ -29511,6 +30162,9 @@ mixed_ssa_medicare_all_smi,2031,EDU-5.04,0,5.703,5.703
 mixed_ssa_medicare_all_smi,2031,EDU-5.06,0,0.391,0.391
 mixed_ssa_medicare_all_smi,2031,EDU-6,0,0.25,0.25
 mixed_ssa_medicare_all_smi,2031,EDU-10.03,0,0.296,0.296
+mixed_ssa_medicare_all_smi,2031,RST-NIH,0,3.692,3.692
+mixed_ssa_medicare_all_smi,2031,RST-NSF,0,0.522,0.522
+mixed_ssa_medicare_all_smi,2031,RST-CORPS,0,1.69,1.69
 mixed_ssa_medicare_all_smi,2031,G1,90.97,0,-90.97
 mixed_ssa_medicare_all_smi,2031,H1b,42.962,0,-42.962
 mixed_ssa_medicare_all_smi,2031,HX,49.308,0,-49.308
@@ -29637,6 +30291,9 @@ mixed_ssa_medicare_all_smi,2032,EDU-5.04,0,5.918,5.918
 mixed_ssa_medicare_all_smi,2032,EDU-5.06,0,0.406,0.406
 mixed_ssa_medicare_all_smi,2032,EDU-6,0,0.25,0.25
 mixed_ssa_medicare_all_smi,2032,EDU-10.03,0,0.307,0.307
+mixed_ssa_medicare_all_smi,2032,RST-NIH,0,3.694,3.694
+mixed_ssa_medicare_all_smi,2032,RST-NSF,0,0.52,0.52
+mixed_ssa_medicare_all_smi,2032,RST-CORPS,0,1.69,1.69
 mixed_ssa_medicare_all_smi,2032,G1,94.011,0,-94.011
 mixed_ssa_medicare_all_smi,2032,H1b,44.617,0,-44.617
 mixed_ssa_medicare_all_smi,2032,HX,68.407,0,-68.407
@@ -29767,6 +30424,9 @@ mixed_ssa_medicare_all_smi,2033,EDU-5.04,0,6.142,6.142
 mixed_ssa_medicare_all_smi,2033,EDU-5.06,0,0.421,0.421
 mixed_ssa_medicare_all_smi,2033,EDU-6,0,0.1,0.1
 mixed_ssa_medicare_all_smi,2033,EDU-10.03,0,0.318,0.318
+mixed_ssa_medicare_all_smi,2033,RST-NIH,0,3.708,3.708
+mixed_ssa_medicare_all_smi,2033,RST-NSF,0,0.527,0.527
+mixed_ssa_medicare_all_smi,2033,RST-CORPS,0,1.697,1.697
 mixed_ssa_medicare_all_smi,2033,G1,96.954,0,-96.954
 mixed_ssa_medicare_all_smi,2033,H1b,46.472,0,-46.472
 mixed_ssa_medicare_all_smi,2033,HX,221.029,0,-221.029
@@ -29897,6 +30557,9 @@ mixed_ssa_medicare_all_smi,2034,EDU-5.04,0,6.374,6.374
 mixed_ssa_medicare_all_smi,2034,EDU-5.06,0,0.437,0.437
 mixed_ssa_medicare_all_smi,2034,EDU-6,0,0.1,0.1
 mixed_ssa_medicare_all_smi,2034,EDU-10.03,0,0.33,0.33
+mixed_ssa_medicare_all_smi,2034,RST-NIH,0,3.703,3.703
+mixed_ssa_medicare_all_smi,2034,RST-NSF,0,0.533,0.533
+mixed_ssa_medicare_all_smi,2034,RST-CORPS,0,1.704,1.704
 mixed_ssa_medicare_all_smi,2034,G1,99.377,0,-99.377
 mixed_ssa_medicare_all_smi,2034,H1b,48.443,0,-48.443
 mixed_ssa_medicare_all_smi,2034,HX,440.548,0,-440.548
@@ -30027,6 +30690,9 @@ mixed_ssa_medicare_all_smi,2035,EDU-5.04,0,6.614,6.614
 mixed_ssa_medicare_all_smi,2035,EDU-5.06,0,0.453,0.453
 mixed_ssa_medicare_all_smi,2035,EDU-6,0,0.2,0.2
 mixed_ssa_medicare_all_smi,2035,EDU-10.03,0,0.343,0.343
+mixed_ssa_medicare_all_smi,2035,RST-NIH,0,3.714,3.714
+mixed_ssa_medicare_all_smi,2035,RST-NSF,0,0.539,0.539
+mixed_ssa_medicare_all_smi,2035,RST-CORPS,0,1.704,1.704
 mixed_ssa_medicare_all_smi,2035,G1,101.744,0,-101.744
 mixed_ssa_medicare_all_smi,2035,H1a,37.337,0,-37.337
 mixed_ssa_medicare_all_smi,2035,H1b,50.544,0,-50.544
@@ -30167,6 +30833,9 @@ mixed_ssa_medicare_all_smi,2036,EDU-5.02,0,8.59,8.59
 mixed_ssa_medicare_all_smi,2036,EDU-5.04,0,6.864,6.864
 mixed_ssa_medicare_all_smi,2036,EDU-5.06,0,0.471,0.471
 mixed_ssa_medicare_all_smi,2036,EDU-10.03,0,0.356,0.356
+mixed_ssa_medicare_all_smi,2036,RST-NIH,0,3.693,3.693
+mixed_ssa_medicare_all_smi,2036,RST-NSF,0,0.541,0.541
+mixed_ssa_medicare_all_smi,2036,RST-CORPS,0,1.696,1.696
 mixed_ssa_medicare_all_smi,2036,G1,106.12,0,-106.12
 mixed_ssa_medicare_all_smi,2036,H1a,51.667,0,-51.667
 mixed_ssa_medicare_all_smi,2036,H1b,52.742,0,-52.742
@@ -30307,6 +30976,9 @@ mixed_ssa_medicare_all_smi,2037,EDU-5.02,0,8.269,8.269
 mixed_ssa_medicare_all_smi,2037,EDU-5.04,0,7.123,7.123
 mixed_ssa_medicare_all_smi,2037,EDU-5.06,0,0.488,0.488
 mixed_ssa_medicare_all_smi,2037,EDU-10.03,0,0.369,0.369
+mixed_ssa_medicare_all_smi,2037,RST-NIH,0,3.778,3.778
+mixed_ssa_medicare_all_smi,2037,RST-NSF,0,0.553,0.553
+mixed_ssa_medicare_all_smi,2037,RST-CORPS,0,1.735,1.735
 mixed_ssa_medicare_all_smi,2037,G1,109.823,0,-109.823
 mixed_ssa_medicare_all_smi,2037,H1a,53.615,0,-53.615
 mixed_ssa_medicare_all_smi,2037,H1b,55.079,0,-55.079
@@ -30453,6 +31125,9 @@ mixed_ssa_medicare_all_smi,2038,EDU-5.02,0,7.939,7.939
 mixed_ssa_medicare_all_smi,2038,EDU-5.04,0,7.392,7.392
 mixed_ssa_medicare_all_smi,2038,EDU-5.06,0,0.507,0.507
 mixed_ssa_medicare_all_smi,2038,EDU-10.03,0,0.383,0.383
+mixed_ssa_medicare_all_smi,2038,RST-NIH,0,3.865,3.865
+mixed_ssa_medicare_all_smi,2038,RST-NSF,0,0.566,0.566
+mixed_ssa_medicare_all_smi,2038,RST-CORPS,0,1.775,1.775
 mixed_ssa_medicare_all_smi,2038,G1,113.782,0,-113.782
 mixed_ssa_medicare_all_smi,2038,H1a,55.642,0,-55.642
 mixed_ssa_medicare_all_smi,2038,H1b,57.575,0,-57.575
@@ -30599,6 +31274,9 @@ mixed_ssa_medicare_all_smi,2039,EDU-5.02,0,7.6,7.6
 mixed_ssa_medicare_all_smi,2039,EDU-5.04,0,7.67,7.67
 mixed_ssa_medicare_all_smi,2039,EDU-5.06,0,0.526,0.526
 mixed_ssa_medicare_all_smi,2039,EDU-10.03,0,0.398,0.398
+mixed_ssa_medicare_all_smi,2039,RST-NIH,0,3.954,3.954
+mixed_ssa_medicare_all_smi,2039,RST-NSF,0,0.579,0.579
+mixed_ssa_medicare_all_smi,2039,RST-CORPS,0,1.816,1.816
 mixed_ssa_medicare_all_smi,2039,G1,119.221,0,-119.221
 mixed_ssa_medicare_all_smi,2039,H1a,57.739,0,-57.739
 mixed_ssa_medicare_all_smi,2039,H1b,60.119,0,-60.119
@@ -30741,6 +31419,9 @@ mixed_ssa_medicare_all_smi,2040,EDU-5.02,0,7.247,7.247
 mixed_ssa_medicare_all_smi,2040,EDU-5.04,0,7.96,7.96
 mixed_ssa_medicare_all_smi,2040,EDU-5.06,0,0.546,0.546
 mixed_ssa_medicare_all_smi,2040,EDU-10.03,0,0.419,0.419
+mixed_ssa_medicare_all_smi,2040,RST-NIH,0,4.047,4.047
+mixed_ssa_medicare_all_smi,2040,RST-NSF,0,0.589,0.589
+mixed_ssa_medicare_all_smi,2040,RST-CORPS,0,1.858,1.858
 mixed_ssa_medicare_all_smi,2040,G1,124.521,0,-124.521
 mixed_ssa_medicare_all_smi,2040,H1a,59.916,0,-59.916
 mixed_ssa_medicare_all_smi,2040,H1b,62.719,0,-62.719
@@ -30882,6 +31563,9 @@ mixed_ssa_medicare_all_smi,2041,EDU-5.02,0,6.888,6.888
 mixed_ssa_medicare_all_smi,2041,EDU-5.04,0,8.261,8.261
 mixed_ssa_medicare_all_smi,2041,EDU-5.06,0,0.566,0.566
 mixed_ssa_medicare_all_smi,2041,EDU-10.03,0,0.434,0.434
+mixed_ssa_medicare_all_smi,2041,RST-NIH,0,4.14,4.14
+mixed_ssa_medicare_all_smi,2041,RST-NSF,0,0.602,0.602
+mixed_ssa_medicare_all_smi,2041,RST-CORPS,0,1.9,1.9
 mixed_ssa_medicare_all_smi,2041,G1,130.061,0,-130.061
 mixed_ssa_medicare_all_smi,2041,H1a,62.182,0,-62.182
 mixed_ssa_medicare_all_smi,2041,H1b,65.091,0,-65.091
@@ -31022,6 +31706,9 @@ mixed_ssa_medicare_all_smi,2042,EDU-5.02,0,6.518,6.518
 mixed_ssa_medicare_all_smi,2042,EDU-5.04,0,8.571,8.571
 mixed_ssa_medicare_all_smi,2042,EDU-5.06,0,0.588,0.588
 mixed_ssa_medicare_all_smi,2042,EDU-10.03,0,0.451,0.451
+mixed_ssa_medicare_all_smi,2042,RST-NIH,0,4.235,4.235
+mixed_ssa_medicare_all_smi,2042,RST-NSF,0,0.616,0.616
+mixed_ssa_medicare_all_smi,2042,RST-CORPS,0,1.944,1.944
 mixed_ssa_medicare_all_smi,2042,G1,135.263,0,-135.263
 mixed_ssa_medicare_all_smi,2042,H1a,64.515,0,-64.515
 mixed_ssa_medicare_all_smi,2042,H1b,67.533,0,-67.533
@@ -31162,6 +31849,9 @@ mixed_ssa_medicare_all_smi,2043,EDU-5.02,0,6.138,6.138
 mixed_ssa_medicare_all_smi,2043,EDU-5.04,0,8.892,8.892
 mixed_ssa_medicare_all_smi,2043,EDU-5.06,0,0.61,0.61
 mixed_ssa_medicare_all_smi,2043,EDU-10.03,0,0.468,0.468
+mixed_ssa_medicare_all_smi,2043,RST-NIH,0,4.332,4.332
+mixed_ssa_medicare_all_smi,2043,RST-NSF,0,0.63,0.63
+mixed_ssa_medicare_all_smi,2043,RST-CORPS,0,1.989,1.989
 mixed_ssa_medicare_all_smi,2043,G1,140.774,0,-140.774
 mixed_ssa_medicare_all_smi,2043,H1a,66.931,0,-66.931
 mixed_ssa_medicare_all_smi,2043,H1b,70.062,0,-70.062
@@ -31302,6 +31992,9 @@ mixed_ssa_medicare_all_smi,2044,EDU-5.02,0,5.747,5.747
 mixed_ssa_medicare_all_smi,2044,EDU-5.04,0,9.223,9.223
 mixed_ssa_medicare_all_smi,2044,EDU-5.06,0,0.632,0.632
 mixed_ssa_medicare_all_smi,2044,EDU-10.03,0,0.485,0.485
+mixed_ssa_medicare_all_smi,2044,RST-NIH,0,4.432,4.432
+mixed_ssa_medicare_all_smi,2044,RST-NSF,0,0.645,0.645
+mixed_ssa_medicare_all_smi,2044,RST-CORPS,0,2.034,2.034
 mixed_ssa_medicare_all_smi,2044,G1,146.49,0,-146.49
 mixed_ssa_medicare_all_smi,2044,H1a,69.428,0,-69.428
 mixed_ssa_medicare_all_smi,2044,H1b,72.676,0,-72.676
@@ -31442,6 +32135,9 @@ mixed_ssa_medicare_all_smi,2045,EDU-5.02,0,5.345,5.345
 mixed_ssa_medicare_all_smi,2045,EDU-5.04,0,9.564,9.564
 mixed_ssa_medicare_all_smi,2045,EDU-5.06,0,0.656,0.656
 mixed_ssa_medicare_all_smi,2045,EDU-10.03,0,0.503,0.503
+mixed_ssa_medicare_all_smi,2045,RST-NIH,0,4.534,4.534
+mixed_ssa_medicare_all_smi,2045,RST-NSF,0,0.66,0.66
+mixed_ssa_medicare_all_smi,2045,RST-CORPS,0,2.081,2.081
 mixed_ssa_medicare_all_smi,2045,G1,152.502,0,-152.502
 mixed_ssa_medicare_all_smi,2045,H1a,71.994,0,-71.994
 mixed_ssa_medicare_all_smi,2045,H1b,75.362,0,-75.362
@@ -31582,6 +32278,9 @@ mixed_ssa_medicare_all_smi,2046,EDU-5.02,0,4.932,4.932
 mixed_ssa_medicare_all_smi,2046,EDU-5.04,0,9.913,9.913
 mixed_ssa_medicare_all_smi,2046,EDU-5.06,0,0.68,0.68
 mixed_ssa_medicare_all_smi,2046,EDU-10.03,0,0.521,0.521
+mixed_ssa_medicare_all_smi,2046,RST-NIH,0,4.638,4.638
+mixed_ssa_medicare_all_smi,2046,RST-NSF,0,0.675,0.675
+mixed_ssa_medicare_all_smi,2046,RST-CORPS,0,2.129,2.129
 mixed_ssa_medicare_all_smi,2046,G1,159.679,0,-159.679
 mixed_ssa_medicare_all_smi,2046,H1a,74.618,0,-74.618
 mixed_ssa_medicare_all_smi,2046,H1b,78.109,0,-78.109
@@ -31721,6 +32420,9 @@ mixed_ssa_medicare_all_smi,2047,EDU-5.02,0,4.508,4.508
 mixed_ssa_medicare_all_smi,2047,EDU-5.04,0,10.273,10.273
 mixed_ssa_medicare_all_smi,2047,EDU-5.06,0,0.704,0.704
 mixed_ssa_medicare_all_smi,2047,EDU-10.03,0,0.54,0.54
+mixed_ssa_medicare_all_smi,2047,RST-NIH,0,4.745,4.745
+mixed_ssa_medicare_all_smi,2047,RST-NSF,0,0.69,0.69
+mixed_ssa_medicare_all_smi,2047,RST-CORPS,0,2.178,2.178
 mixed_ssa_medicare_all_smi,2047,G1,165.989,0,-165.989
 mixed_ssa_medicare_all_smi,2047,H1a,77.326,0,-77.326
 mixed_ssa_medicare_all_smi,2047,H1b,80.944,0,-80.944
@@ -31860,6 +32562,9 @@ mixed_ssa_medicare_all_smi,2048,EDU-5.02,0,4.072,4.072
 mixed_ssa_medicare_all_smi,2048,EDU-5.04,0,10.643,10.643
 mixed_ssa_medicare_all_smi,2048,EDU-5.06,0,0.73,0.73
 mixed_ssa_medicare_all_smi,2048,EDU-10.03,0,0.56,0.56
+mixed_ssa_medicare_all_smi,2048,RST-NIH,0,4.854,4.854
+mixed_ssa_medicare_all_smi,2048,RST-NSF,0,0.706,0.706
+mixed_ssa_medicare_all_smi,2048,RST-CORPS,0,2.228,2.228
 mixed_ssa_medicare_all_smi,2048,G1,172.38,0,-172.38
 mixed_ssa_medicare_all_smi,2048,H1a,80.117,0,-80.117
 mixed_ssa_medicare_all_smi,2048,H1b,83.865,0,-83.865
@@ -31999,6 +32704,9 @@ mixed_ssa_medicare_all_smi,2049,EDU-5.02,0,3.624,3.624
 mixed_ssa_medicare_all_smi,2049,EDU-5.04,0,11.026,11.026
 mixed_ssa_medicare_all_smi,2049,EDU-5.06,0,0.756,0.756
 mixed_ssa_medicare_all_smi,2049,EDU-10.03,0,0.58,0.58
+mixed_ssa_medicare_all_smi,2049,RST-NIH,0,4.966,4.966
+mixed_ssa_medicare_all_smi,2049,RST-NSF,0,0.722,0.722
+mixed_ssa_medicare_all_smi,2049,RST-CORPS,0,2.279,2.279
 mixed_ssa_medicare_all_smi,2049,G1,179.129,0,-179.129
 mixed_ssa_medicare_all_smi,2049,H1a,82.996,0,-82.996
 mixed_ssa_medicare_all_smi,2049,H1b,86.879,0,-86.879
@@ -32138,6 +32846,9 @@ mixed_ssa_medicare_all_smi,2050,EDU-5.02,0,3.163,3.163
 mixed_ssa_medicare_all_smi,2050,EDU-5.04,0,11.419,11.419
 mixed_ssa_medicare_all_smi,2050,EDU-5.06,0,0.783,0.783
 mixed_ssa_medicare_all_smi,2050,EDU-10.03,0,0.601,0.601
+mixed_ssa_medicare_all_smi,2050,RST-NIH,0,5.08,5.08
+mixed_ssa_medicare_all_smi,2050,RST-NSF,0,0.739,0.739
+mixed_ssa_medicare_all_smi,2050,RST-CORPS,0,2.332,2.332
 mixed_ssa_medicare_all_smi,2050,G1,186.238,0,-186.238
 mixed_ssa_medicare_all_smi,2050,H1a,85.958,0,-85.958
 mixed_ssa_medicare_all_smi,2050,H1b,89.98,0,-89.98
@@ -32276,6 +32987,9 @@ mixed_ssa_medicare_all_smi,2051,EDU-5.02,0,3.276,3.276
 mixed_ssa_medicare_all_smi,2051,EDU-5.04,0,11.825,11.825
 mixed_ssa_medicare_all_smi,2051,EDU-5.06,0,0.811,0.811
 mixed_ssa_medicare_all_smi,2051,EDU-10.03,0,0.622,0.622
+mixed_ssa_medicare_all_smi,2051,RST-NIH,0,5.197,5.197
+mixed_ssa_medicare_all_smi,2051,RST-NSF,0,0.756,0.756
+mixed_ssa_medicare_all_smi,2051,RST-CORPS,0,2.385,2.385
 mixed_ssa_medicare_all_smi,2051,G1,193.145,0,-193.145
 mixed_ssa_medicare_all_smi,2051,H1a,89.009,0,-89.009
 mixed_ssa_medicare_all_smi,2051,H1b,93.173,0,-93.173
@@ -32414,6 +33128,9 @@ mixed_ssa_medicare_all_smi,2052,EDU-5.02,0,3.391,3.391
 mixed_ssa_medicare_all_smi,2052,EDU-5.04,0,12.243,12.243
 mixed_ssa_medicare_all_smi,2052,EDU-5.06,0,0.839,0.839
 mixed_ssa_medicare_all_smi,2052,EDU-10.03,0,0.644,0.644
+mixed_ssa_medicare_all_smi,2052,RST-NIH,0,5.316,5.316
+mixed_ssa_medicare_all_smi,2052,RST-NSF,0,0.773,0.773
+mixed_ssa_medicare_all_smi,2052,RST-CORPS,0,2.44,2.44
 mixed_ssa_medicare_all_smi,2052,G1,200.127,0,-200.127
 mixed_ssa_medicare_all_smi,2052,H1a,92.156,0,-92.156
 mixed_ssa_medicare_all_smi,2052,H1b,96.467,0,-96.467
@@ -32552,6 +33269,9 @@ mixed_ssa_medicare_all_smi,2053,EDU-5.02,0,3.511,3.511
 mixed_ssa_medicare_all_smi,2053,EDU-5.04,0,12.675,12.675
 mixed_ssa_medicare_all_smi,2053,EDU-5.06,0,0.869,0.869
 mixed_ssa_medicare_all_smi,2053,EDU-10.03,0,0.667,0.667
+mixed_ssa_medicare_all_smi,2053,RST-NIH,0,5.439,5.439
+mixed_ssa_medicare_all_smi,2053,RST-NSF,0,0.791,0.791
+mixed_ssa_medicare_all_smi,2053,RST-CORPS,0,2.496,2.496
 mixed_ssa_medicare_all_smi,2053,G1,207.189,0,-207.189
 mixed_ssa_medicare_all_smi,2053,H1a,95.408,0,-95.408
 mixed_ssa_medicare_all_smi,2053,H1b,99.872,0,-99.872
@@ -32690,6 +33410,9 @@ mixed_ssa_medicare_all_smi,2054,EDU-5.02,0,3.635,3.635
 mixed_ssa_medicare_all_smi,2054,EDU-5.04,0,13.121,13.121
 mixed_ssa_medicare_all_smi,2054,EDU-5.06,0,0.9,0.9
 mixed_ssa_medicare_all_smi,2054,EDU-10.03,0,0.69,0.69
+mixed_ssa_medicare_all_smi,2054,RST-NIH,0,5.564,5.564
+mixed_ssa_medicare_all_smi,2054,RST-NSF,0,0.809,0.809
+mixed_ssa_medicare_all_smi,2054,RST-CORPS,0,2.554,2.554
 mixed_ssa_medicare_all_smi,2054,G1,214.487,0,-214.487
 mixed_ssa_medicare_all_smi,2054,H1a,98.769,0,-98.769
 mixed_ssa_medicare_all_smi,2054,H1b,103.389,0,-103.389
@@ -32828,6 +33551,9 @@ mixed_ssa_medicare_all_smi,2055,EDU-5.02,0,3.763,3.763
 mixed_ssa_medicare_all_smi,2055,EDU-5.04,0,13.583,13.583
 mixed_ssa_medicare_all_smi,2055,EDU-5.06,0,0.931,0.931
 mixed_ssa_medicare_all_smi,2055,EDU-10.03,0,0.715,0.715
+mixed_ssa_medicare_all_smi,2055,RST-NIH,0,5.692,5.692
+mixed_ssa_medicare_all_smi,2055,RST-NSF,0,0.828,0.828
+mixed_ssa_medicare_all_smi,2055,RST-CORPS,0,2.613,2.613
 mixed_ssa_medicare_all_smi,2055,G1,222.207,0,-222.207
 mixed_ssa_medicare_all_smi,2055,H1a,102.245,0,-102.245
 mixed_ssa_medicare_all_smi,2055,H1b,107.028,0,-107.028
@@ -32966,6 +33692,9 @@ mixed_ssa_medicare_all_smi,2056,EDU-5.02,0,3.895,3.895
 mixed_ssa_medicare_all_smi,2056,EDU-5.04,0,14.061,14.061
 mixed_ssa_medicare_all_smi,2056,EDU-5.06,0,0.964,0.964
 mixed_ssa_medicare_all_smi,2056,EDU-10.03,0,0.74,0.74
+mixed_ssa_medicare_all_smi,2056,RST-NIH,0,5.823,5.823
+mixed_ssa_medicare_all_smi,2056,RST-NSF,0,0.847,0.847
+mixed_ssa_medicare_all_smi,2056,RST-CORPS,0,2.673,2.673
 mixed_ssa_medicare_all_smi,2056,G1,231.09,0,-231.09
 mixed_ssa_medicare_all_smi,2056,H1a,105.846,0,-105.846
 mixed_ssa_medicare_all_smi,2056,H1b,110.797,0,-110.797
@@ -33115,6 +33844,9 @@ mixed_reserve_corridor,2030,RST-TANF,0,2.511,2.511
 mixed_reserve_corridor,2030,RST-SSBG,0,0.237,0.237
 mixed_reserve_corridor,2030,EDU-5.02,0,10.326,10.326
 mixed_reserve_corridor,2030,EDU-6,0,0.1,0.1
+mixed_reserve_corridor,2030,RST-NIH,0,3.698,3.698
+mixed_reserve_corridor,2030,RST-NSF,0,0.521,0.521
+mixed_reserve_corridor,2030,RST-CORPS,0,1.693,1.693
 mixed_reserve_corridor,2030,G1,87.998,0,-87.998
 mixed_reserve_corridor,2030,H1b,41.446,0,-41.446
 mixed_reserve_corridor,2030,G3,24.868,0,-24.868
@@ -33231,6 +33963,9 @@ mixed_reserve_corridor,2031,EDU-5.04,0,5.703,5.703
 mixed_reserve_corridor,2031,EDU-5.06,0,0.391,0.391
 mixed_reserve_corridor,2031,EDU-6,0,0.25,0.25
 mixed_reserve_corridor,2031,EDU-10.03,0,0.296,0.296
+mixed_reserve_corridor,2031,RST-NIH,0,3.692,3.692
+mixed_reserve_corridor,2031,RST-NSF,0,0.522,0.522
+mixed_reserve_corridor,2031,RST-CORPS,0,1.69,1.69
 mixed_reserve_corridor,2031,G1,90.97,0,-90.97
 mixed_reserve_corridor,2031,H1b,42.962,0,-42.962
 mixed_reserve_corridor,2031,HX,49.308,0,-49.308
@@ -33357,6 +34092,9 @@ mixed_reserve_corridor,2032,EDU-5.04,0,5.918,5.918
 mixed_reserve_corridor,2032,EDU-5.06,0,0.406,0.406
 mixed_reserve_corridor,2032,EDU-6,0,0.25,0.25
 mixed_reserve_corridor,2032,EDU-10.03,0,0.307,0.307
+mixed_reserve_corridor,2032,RST-NIH,0,3.694,3.694
+mixed_reserve_corridor,2032,RST-NSF,0,0.52,0.52
+mixed_reserve_corridor,2032,RST-CORPS,0,1.69,1.69
 mixed_reserve_corridor,2032,G1,94.011,0,-94.011
 mixed_reserve_corridor,2032,H1b,44.617,0,-44.617
 mixed_reserve_corridor,2032,HX,68.407,0,-68.407
@@ -33487,6 +34225,9 @@ mixed_reserve_corridor,2033,EDU-5.04,0,6.142,6.142
 mixed_reserve_corridor,2033,EDU-5.06,0,0.421,0.421
 mixed_reserve_corridor,2033,EDU-6,0,0.1,0.1
 mixed_reserve_corridor,2033,EDU-10.03,0,0.318,0.318
+mixed_reserve_corridor,2033,RST-NIH,0,3.708,3.708
+mixed_reserve_corridor,2033,RST-NSF,0,0.527,0.527
+mixed_reserve_corridor,2033,RST-CORPS,0,1.697,1.697
 mixed_reserve_corridor,2033,G1,96.954,0,-96.954
 mixed_reserve_corridor,2033,H1b,46.472,0,-46.472
 mixed_reserve_corridor,2033,HX,221.029,0,-221.029
@@ -33617,6 +34358,9 @@ mixed_reserve_corridor,2034,EDU-5.04,0,6.374,6.374
 mixed_reserve_corridor,2034,EDU-5.06,0,0.437,0.437
 mixed_reserve_corridor,2034,EDU-6,0,0.1,0.1
 mixed_reserve_corridor,2034,EDU-10.03,0,0.33,0.33
+mixed_reserve_corridor,2034,RST-NIH,0,3.703,3.703
+mixed_reserve_corridor,2034,RST-NSF,0,0.533,0.533
+mixed_reserve_corridor,2034,RST-CORPS,0,1.704,1.704
 mixed_reserve_corridor,2034,G1,99.377,0,-99.377
 mixed_reserve_corridor,2034,H1b,48.443,0,-48.443
 mixed_reserve_corridor,2034,HX,440.548,0,-440.548
@@ -33747,6 +34491,9 @@ mixed_reserve_corridor,2035,EDU-5.04,0,6.614,6.614
 mixed_reserve_corridor,2035,EDU-5.06,0,0.453,0.453
 mixed_reserve_corridor,2035,EDU-6,0,0.2,0.2
 mixed_reserve_corridor,2035,EDU-10.03,0,0.343,0.343
+mixed_reserve_corridor,2035,RST-NIH,0,3.714,3.714
+mixed_reserve_corridor,2035,RST-NSF,0,0.539,0.539
+mixed_reserve_corridor,2035,RST-CORPS,0,1.704,1.704
 mixed_reserve_corridor,2035,G1,101.744,0,-101.744
 mixed_reserve_corridor,2035,H1a,37.337,0,-37.337
 mixed_reserve_corridor,2035,H1b,50.544,0,-50.544
@@ -33887,6 +34634,9 @@ mixed_reserve_corridor,2036,EDU-5.02,0,8.59,8.59
 mixed_reserve_corridor,2036,EDU-5.04,0,6.864,6.864
 mixed_reserve_corridor,2036,EDU-5.06,0,0.471,0.471
 mixed_reserve_corridor,2036,EDU-10.03,0,0.356,0.356
+mixed_reserve_corridor,2036,RST-NIH,0,3.693,3.693
+mixed_reserve_corridor,2036,RST-NSF,0,0.541,0.541
+mixed_reserve_corridor,2036,RST-CORPS,0,1.696,1.696
 mixed_reserve_corridor,2036,G1,106.12,0,-106.12
 mixed_reserve_corridor,2036,H1a,51.667,0,-51.667
 mixed_reserve_corridor,2036,H1b,52.742,0,-52.742
@@ -34027,6 +34777,9 @@ mixed_reserve_corridor,2037,EDU-5.02,0,8.269,8.269
 mixed_reserve_corridor,2037,EDU-5.04,0,7.123,7.123
 mixed_reserve_corridor,2037,EDU-5.06,0,0.488,0.488
 mixed_reserve_corridor,2037,EDU-10.03,0,0.369,0.369
+mixed_reserve_corridor,2037,RST-NIH,0,3.778,3.778
+mixed_reserve_corridor,2037,RST-NSF,0,0.553,0.553
+mixed_reserve_corridor,2037,RST-CORPS,0,1.735,1.735
 mixed_reserve_corridor,2037,G1,109.823,0,-109.823
 mixed_reserve_corridor,2037,H1a,53.615,0,-53.615
 mixed_reserve_corridor,2037,H1b,55.079,0,-55.079
@@ -34173,6 +34926,9 @@ mixed_reserve_corridor,2038,EDU-5.02,0,7.939,7.939
 mixed_reserve_corridor,2038,EDU-5.04,0,7.392,7.392
 mixed_reserve_corridor,2038,EDU-5.06,0,0.507,0.507
 mixed_reserve_corridor,2038,EDU-10.03,0,0.383,0.383
+mixed_reserve_corridor,2038,RST-NIH,0,3.865,3.865
+mixed_reserve_corridor,2038,RST-NSF,0,0.566,0.566
+mixed_reserve_corridor,2038,RST-CORPS,0,1.775,1.775
 mixed_reserve_corridor,2038,G1,113.782,0,-113.782
 mixed_reserve_corridor,2038,H1a,55.642,0,-55.642
 mixed_reserve_corridor,2038,H1b,57.575,0,-57.575
@@ -34319,6 +35075,9 @@ mixed_reserve_corridor,2039,EDU-5.02,0,7.6,7.6
 mixed_reserve_corridor,2039,EDU-5.04,0,7.67,7.67
 mixed_reserve_corridor,2039,EDU-5.06,0,0.526,0.526
 mixed_reserve_corridor,2039,EDU-10.03,0,0.398,0.398
+mixed_reserve_corridor,2039,RST-NIH,0,3.954,3.954
+mixed_reserve_corridor,2039,RST-NSF,0,0.579,0.579
+mixed_reserve_corridor,2039,RST-CORPS,0,1.816,1.816
 mixed_reserve_corridor,2039,G1,119.221,0,-119.221
 mixed_reserve_corridor,2039,H1a,57.739,0,-57.739
 mixed_reserve_corridor,2039,H1b,60.119,0,-60.119
@@ -34461,6 +35220,9 @@ mixed_reserve_corridor,2040,EDU-5.02,0,7.247,7.247
 mixed_reserve_corridor,2040,EDU-5.04,0,7.96,7.96
 mixed_reserve_corridor,2040,EDU-5.06,0,0.546,0.546
 mixed_reserve_corridor,2040,EDU-10.03,0,0.419,0.419
+mixed_reserve_corridor,2040,RST-NIH,0,4.047,4.047
+mixed_reserve_corridor,2040,RST-NSF,0,0.589,0.589
+mixed_reserve_corridor,2040,RST-CORPS,0,1.858,1.858
 mixed_reserve_corridor,2040,G1,124.521,0,-124.521
 mixed_reserve_corridor,2040,H1a,59.916,0,-59.916
 mixed_reserve_corridor,2040,H1b,62.719,0,-62.719
@@ -34602,6 +35364,9 @@ mixed_reserve_corridor,2041,EDU-5.02,0,6.888,6.888
 mixed_reserve_corridor,2041,EDU-5.04,0,8.261,8.261
 mixed_reserve_corridor,2041,EDU-5.06,0,0.566,0.566
 mixed_reserve_corridor,2041,EDU-10.03,0,0.434,0.434
+mixed_reserve_corridor,2041,RST-NIH,0,4.14,4.14
+mixed_reserve_corridor,2041,RST-NSF,0,0.602,0.602
+mixed_reserve_corridor,2041,RST-CORPS,0,1.9,1.9
 mixed_reserve_corridor,2041,G1,130.061,0,-130.061
 mixed_reserve_corridor,2041,H1a,62.182,0,-62.182
 mixed_reserve_corridor,2041,H1b,65.091,0,-65.091
@@ -34742,6 +35507,9 @@ mixed_reserve_corridor,2042,EDU-5.02,0,6.518,6.518
 mixed_reserve_corridor,2042,EDU-5.04,0,8.571,8.571
 mixed_reserve_corridor,2042,EDU-5.06,0,0.588,0.588
 mixed_reserve_corridor,2042,EDU-10.03,0,0.451,0.451
+mixed_reserve_corridor,2042,RST-NIH,0,4.235,4.235
+mixed_reserve_corridor,2042,RST-NSF,0,0.616,0.616
+mixed_reserve_corridor,2042,RST-CORPS,0,1.944,1.944
 mixed_reserve_corridor,2042,G1,135.263,0,-135.263
 mixed_reserve_corridor,2042,H1a,64.515,0,-64.515
 mixed_reserve_corridor,2042,H1b,67.533,0,-67.533
@@ -34882,6 +35650,9 @@ mixed_reserve_corridor,2043,EDU-5.02,0,6.138,6.138
 mixed_reserve_corridor,2043,EDU-5.04,0,8.892,8.892
 mixed_reserve_corridor,2043,EDU-5.06,0,0.61,0.61
 mixed_reserve_corridor,2043,EDU-10.03,0,0.468,0.468
+mixed_reserve_corridor,2043,RST-NIH,0,4.332,4.332
+mixed_reserve_corridor,2043,RST-NSF,0,0.63,0.63
+mixed_reserve_corridor,2043,RST-CORPS,0,1.989,1.989
 mixed_reserve_corridor,2043,G1,140.774,0,-140.774
 mixed_reserve_corridor,2043,H1a,66.931,0,-66.931
 mixed_reserve_corridor,2043,H1b,70.062,0,-70.062
@@ -35022,6 +35793,9 @@ mixed_reserve_corridor,2044,EDU-5.02,0,5.747,5.747
 mixed_reserve_corridor,2044,EDU-5.04,0,9.223,9.223
 mixed_reserve_corridor,2044,EDU-5.06,0,0.632,0.632
 mixed_reserve_corridor,2044,EDU-10.03,0,0.485,0.485
+mixed_reserve_corridor,2044,RST-NIH,0,4.432,4.432
+mixed_reserve_corridor,2044,RST-NSF,0,0.645,0.645
+mixed_reserve_corridor,2044,RST-CORPS,0,2.034,2.034
 mixed_reserve_corridor,2044,G1,146.49,0,-146.49
 mixed_reserve_corridor,2044,H1a,69.428,0,-69.428
 mixed_reserve_corridor,2044,H1b,72.676,0,-72.676
@@ -35162,6 +35936,9 @@ mixed_reserve_corridor,2045,EDU-5.02,0,5.345,5.345
 mixed_reserve_corridor,2045,EDU-5.04,0,9.564,9.564
 mixed_reserve_corridor,2045,EDU-5.06,0,0.656,0.656
 mixed_reserve_corridor,2045,EDU-10.03,0,0.503,0.503
+mixed_reserve_corridor,2045,RST-NIH,0,4.534,4.534
+mixed_reserve_corridor,2045,RST-NSF,0,0.66,0.66
+mixed_reserve_corridor,2045,RST-CORPS,0,2.081,2.081
 mixed_reserve_corridor,2045,G1,152.502,0,-152.502
 mixed_reserve_corridor,2045,H1a,71.994,0,-71.994
 mixed_reserve_corridor,2045,H1b,75.362,0,-75.362
@@ -35302,6 +36079,9 @@ mixed_reserve_corridor,2046,EDU-5.02,0,4.932,4.932
 mixed_reserve_corridor,2046,EDU-5.04,0,9.913,9.913
 mixed_reserve_corridor,2046,EDU-5.06,0,0.68,0.68
 mixed_reserve_corridor,2046,EDU-10.03,0,0.521,0.521
+mixed_reserve_corridor,2046,RST-NIH,0,4.638,4.638
+mixed_reserve_corridor,2046,RST-NSF,0,0.675,0.675
+mixed_reserve_corridor,2046,RST-CORPS,0,2.129,2.129
 mixed_reserve_corridor,2046,G1,159.679,0,-159.679
 mixed_reserve_corridor,2046,H1a,74.618,0,-74.618
 mixed_reserve_corridor,2046,H1b,78.109,0,-78.109
@@ -35441,6 +36221,9 @@ mixed_reserve_corridor,2047,EDU-5.02,0,4.508,4.508
 mixed_reserve_corridor,2047,EDU-5.04,0,10.273,10.273
 mixed_reserve_corridor,2047,EDU-5.06,0,0.704,0.704
 mixed_reserve_corridor,2047,EDU-10.03,0,0.54,0.54
+mixed_reserve_corridor,2047,RST-NIH,0,4.745,4.745
+mixed_reserve_corridor,2047,RST-NSF,0,0.69,0.69
+mixed_reserve_corridor,2047,RST-CORPS,0,2.178,2.178
 mixed_reserve_corridor,2047,G1,165.989,0,-165.989
 mixed_reserve_corridor,2047,H1a,77.326,0,-77.326
 mixed_reserve_corridor,2047,H1b,80.944,0,-80.944
@@ -35580,6 +36363,9 @@ mixed_reserve_corridor,2048,EDU-5.02,0,4.072,4.072
 mixed_reserve_corridor,2048,EDU-5.04,0,10.643,10.643
 mixed_reserve_corridor,2048,EDU-5.06,0,0.73,0.73
 mixed_reserve_corridor,2048,EDU-10.03,0,0.56,0.56
+mixed_reserve_corridor,2048,RST-NIH,0,4.854,4.854
+mixed_reserve_corridor,2048,RST-NSF,0,0.706,0.706
+mixed_reserve_corridor,2048,RST-CORPS,0,2.228,2.228
 mixed_reserve_corridor,2048,G1,172.38,0,-172.38
 mixed_reserve_corridor,2048,H1a,80.117,0,-80.117
 mixed_reserve_corridor,2048,H1b,83.865,0,-83.865
@@ -35719,6 +36505,9 @@ mixed_reserve_corridor,2049,EDU-5.02,0,3.624,3.624
 mixed_reserve_corridor,2049,EDU-5.04,0,11.026,11.026
 mixed_reserve_corridor,2049,EDU-5.06,0,0.756,0.756
 mixed_reserve_corridor,2049,EDU-10.03,0,0.58,0.58
+mixed_reserve_corridor,2049,RST-NIH,0,4.966,4.966
+mixed_reserve_corridor,2049,RST-NSF,0,0.722,0.722
+mixed_reserve_corridor,2049,RST-CORPS,0,2.279,2.279
 mixed_reserve_corridor,2049,G1,179.129,0,-179.129
 mixed_reserve_corridor,2049,H1a,82.996,0,-82.996
 mixed_reserve_corridor,2049,H1b,86.879,0,-86.879
@@ -35858,6 +36647,9 @@ mixed_reserve_corridor,2050,EDU-5.02,0,3.163,3.163
 mixed_reserve_corridor,2050,EDU-5.04,0,11.419,11.419
 mixed_reserve_corridor,2050,EDU-5.06,0,0.783,0.783
 mixed_reserve_corridor,2050,EDU-10.03,0,0.601,0.601
+mixed_reserve_corridor,2050,RST-NIH,0,5.08,5.08
+mixed_reserve_corridor,2050,RST-NSF,0,0.739,0.739
+mixed_reserve_corridor,2050,RST-CORPS,0,2.332,2.332
 mixed_reserve_corridor,2050,G1,186.238,0,-186.238
 mixed_reserve_corridor,2050,H1a,85.958,0,-85.958
 mixed_reserve_corridor,2050,H1b,89.98,0,-89.98
@@ -35996,6 +36788,9 @@ mixed_reserve_corridor,2051,EDU-5.02,0,3.276,3.276
 mixed_reserve_corridor,2051,EDU-5.04,0,11.825,11.825
 mixed_reserve_corridor,2051,EDU-5.06,0,0.811,0.811
 mixed_reserve_corridor,2051,EDU-10.03,0,0.622,0.622
+mixed_reserve_corridor,2051,RST-NIH,0,5.197,5.197
+mixed_reserve_corridor,2051,RST-NSF,0,0.756,0.756
+mixed_reserve_corridor,2051,RST-CORPS,0,2.385,2.385
 mixed_reserve_corridor,2051,G1,193.145,0,-193.145
 mixed_reserve_corridor,2051,H1a,89.009,0,-89.009
 mixed_reserve_corridor,2051,H1b,93.173,0,-93.173
@@ -36134,6 +36929,9 @@ mixed_reserve_corridor,2052,EDU-5.02,0,3.391,3.391
 mixed_reserve_corridor,2052,EDU-5.04,0,12.243,12.243
 mixed_reserve_corridor,2052,EDU-5.06,0,0.839,0.839
 mixed_reserve_corridor,2052,EDU-10.03,0,0.644,0.644
+mixed_reserve_corridor,2052,RST-NIH,0,5.316,5.316
+mixed_reserve_corridor,2052,RST-NSF,0,0.773,0.773
+mixed_reserve_corridor,2052,RST-CORPS,0,2.44,2.44
 mixed_reserve_corridor,2052,G1,200.127,0,-200.127
 mixed_reserve_corridor,2052,H1a,92.156,0,-92.156
 mixed_reserve_corridor,2052,H1b,96.467,0,-96.467
@@ -36272,6 +37070,9 @@ mixed_reserve_corridor,2053,EDU-5.02,0,3.511,3.511
 mixed_reserve_corridor,2053,EDU-5.04,0,12.675,12.675
 mixed_reserve_corridor,2053,EDU-5.06,0,0.869,0.869
 mixed_reserve_corridor,2053,EDU-10.03,0,0.667,0.667
+mixed_reserve_corridor,2053,RST-NIH,0,5.439,5.439
+mixed_reserve_corridor,2053,RST-NSF,0,0.791,0.791
+mixed_reserve_corridor,2053,RST-CORPS,0,2.496,2.496
 mixed_reserve_corridor,2053,G1,207.189,0,-207.189
 mixed_reserve_corridor,2053,H1a,95.408,0,-95.408
 mixed_reserve_corridor,2053,H1b,99.872,0,-99.872
@@ -36410,6 +37211,9 @@ mixed_reserve_corridor,2054,EDU-5.02,0,3.635,3.635
 mixed_reserve_corridor,2054,EDU-5.04,0,13.121,13.121
 mixed_reserve_corridor,2054,EDU-5.06,0,0.9,0.9
 mixed_reserve_corridor,2054,EDU-10.03,0,0.69,0.69
+mixed_reserve_corridor,2054,RST-NIH,0,5.564,5.564
+mixed_reserve_corridor,2054,RST-NSF,0,0.809,0.809
+mixed_reserve_corridor,2054,RST-CORPS,0,2.554,2.554
 mixed_reserve_corridor,2054,G1,214.487,0,-214.487
 mixed_reserve_corridor,2054,H1a,98.769,0,-98.769
 mixed_reserve_corridor,2054,H1b,103.389,0,-103.389
@@ -36548,6 +37352,9 @@ mixed_reserve_corridor,2055,EDU-5.02,0,3.763,3.763
 mixed_reserve_corridor,2055,EDU-5.04,0,13.583,13.583
 mixed_reserve_corridor,2055,EDU-5.06,0,0.931,0.931
 mixed_reserve_corridor,2055,EDU-10.03,0,0.715,0.715
+mixed_reserve_corridor,2055,RST-NIH,0,5.692,5.692
+mixed_reserve_corridor,2055,RST-NSF,0,0.828,0.828
+mixed_reserve_corridor,2055,RST-CORPS,0,2.613,2.613
 mixed_reserve_corridor,2055,G1,222.207,0,-222.207
 mixed_reserve_corridor,2055,H1a,102.245,0,-102.245
 mixed_reserve_corridor,2055,H1b,107.028,0,-107.028
@@ -36686,6 +37493,9 @@ mixed_reserve_corridor,2056,EDU-5.02,0,3.895,3.895
 mixed_reserve_corridor,2056,EDU-5.04,0,14.061,14.061
 mixed_reserve_corridor,2056,EDU-5.06,0,0.964,0.964
 mixed_reserve_corridor,2056,EDU-10.03,0,0.74,0.74
+mixed_reserve_corridor,2056,RST-NIH,0,5.823,5.823
+mixed_reserve_corridor,2056,RST-NSF,0,0.847,0.847
+mixed_reserve_corridor,2056,RST-CORPS,0,2.673,2.673
 mixed_reserve_corridor,2056,G1,231.09,0,-231.09
 mixed_reserve_corridor,2056,H1a,105.846,0,-105.846
 mixed_reserve_corridor,2056,H1b,110.797,0,-110.797
@@ -36835,6 +37645,9 @@ mixed_corridor_downside,2030,RST-TANF,0,2.511,2.511
 mixed_corridor_downside,2030,RST-SSBG,0,0.237,0.237
 mixed_corridor_downside,2030,EDU-5.02,0,10.326,10.326
 mixed_corridor_downside,2030,EDU-6,0,0.1,0.1
+mixed_corridor_downside,2030,RST-NIH,0,3.698,3.698
+mixed_corridor_downside,2030,RST-NSF,0,0.521,0.521
+mixed_corridor_downside,2030,RST-CORPS,0,1.693,1.693
 mixed_corridor_downside,2030,G1,87.998,0,-87.998
 mixed_corridor_downside,2030,H1b,41.446,0,-41.446
 mixed_corridor_downside,2030,G3,24.868,0,-24.868
@@ -36952,6 +37765,9 @@ mixed_corridor_downside,2031,EDU-5.04,0,5.703,5.703
 mixed_corridor_downside,2031,EDU-5.06,0,0.391,0.391
 mixed_corridor_downside,2031,EDU-6,0,0.25,0.25
 mixed_corridor_downside,2031,EDU-10.03,0,0.296,0.296
+mixed_corridor_downside,2031,RST-NIH,0,3.692,3.692
+mixed_corridor_downside,2031,RST-NSF,0,0.522,0.522
+mixed_corridor_downside,2031,RST-CORPS,0,1.69,1.69
 mixed_corridor_downside,2031,G1,90.97,0,-90.97
 mixed_corridor_downside,2031,H1b,42.962,0,-42.962
 mixed_corridor_downside,2031,HX,49.308,0,-49.308
@@ -37079,6 +37895,9 @@ mixed_corridor_downside,2032,EDU-5.04,0,5.918,5.918
 mixed_corridor_downside,2032,EDU-5.06,0,0.406,0.406
 mixed_corridor_downside,2032,EDU-6,0,0.25,0.25
 mixed_corridor_downside,2032,EDU-10.03,0,0.307,0.307
+mixed_corridor_downside,2032,RST-NIH,0,3.694,3.694
+mixed_corridor_downside,2032,RST-NSF,0,0.52,0.52
+mixed_corridor_downside,2032,RST-CORPS,0,1.69,1.69
 mixed_corridor_downside,2032,G1,94.011,0,-94.011
 mixed_corridor_downside,2032,H1b,44.617,0,-44.617
 mixed_corridor_downside,2032,HX,68.407,0,-68.407
@@ -37210,6 +38029,9 @@ mixed_corridor_downside,2033,EDU-5.04,0,6.142,6.142
 mixed_corridor_downside,2033,EDU-5.06,0,0.421,0.421
 mixed_corridor_downside,2033,EDU-6,0,0.1,0.1
 mixed_corridor_downside,2033,EDU-10.03,0,0.318,0.318
+mixed_corridor_downside,2033,RST-NIH,0,3.708,3.708
+mixed_corridor_downside,2033,RST-NSF,0,0.527,0.527
+mixed_corridor_downside,2033,RST-CORPS,0,1.697,1.697
 mixed_corridor_downside,2033,G1,96.954,0,-96.954
 mixed_corridor_downside,2033,H1b,46.472,0,-46.472
 mixed_corridor_downside,2033,HX,221.029,0,-221.029
@@ -37341,6 +38163,9 @@ mixed_corridor_downside,2034,EDU-5.04,0,6.374,6.374
 mixed_corridor_downside,2034,EDU-5.06,0,0.437,0.437
 mixed_corridor_downside,2034,EDU-6,0,0.1,0.1
 mixed_corridor_downside,2034,EDU-10.03,0,0.33,0.33
+mixed_corridor_downside,2034,RST-NIH,0,3.703,3.703
+mixed_corridor_downside,2034,RST-NSF,0,0.533,0.533
+mixed_corridor_downside,2034,RST-CORPS,0,1.704,1.704
 mixed_corridor_downside,2034,G1,99.377,0,-99.377
 mixed_corridor_downside,2034,H1b,48.443,0,-48.443
 mixed_corridor_downside,2034,HX,440.548,0,-440.548
@@ -37472,6 +38297,9 @@ mixed_corridor_downside,2035,EDU-5.04,0,6.614,6.614
 mixed_corridor_downside,2035,EDU-5.06,0,0.453,0.453
 mixed_corridor_downside,2035,EDU-6,0,0.2,0.2
 mixed_corridor_downside,2035,EDU-10.03,0,0.343,0.343
+mixed_corridor_downside,2035,RST-NIH,0,3.714,3.714
+mixed_corridor_downside,2035,RST-NSF,0,0.539,0.539
+mixed_corridor_downside,2035,RST-CORPS,0,1.704,1.704
 mixed_corridor_downside,2035,G1,101.744,0,-101.744
 mixed_corridor_downside,2035,H1a,37.337,0,-37.337
 mixed_corridor_downside,2035,H1b,50.544,0,-50.544
@@ -37613,6 +38441,9 @@ mixed_corridor_downside,2036,EDU-5.02,0,8.59,8.59
 mixed_corridor_downside,2036,EDU-5.04,0,6.864,6.864
 mixed_corridor_downside,2036,EDU-5.06,0,0.471,0.471
 mixed_corridor_downside,2036,EDU-10.03,0,0.356,0.356
+mixed_corridor_downside,2036,RST-NIH,0,3.693,3.693
+mixed_corridor_downside,2036,RST-NSF,0,0.541,0.541
+mixed_corridor_downside,2036,RST-CORPS,0,1.696,1.696
 mixed_corridor_downside,2036,G1,106.12,0,-106.12
 mixed_corridor_downside,2036,H1a,51.667,0,-51.667
 mixed_corridor_downside,2036,H1b,52.742,0,-52.742
@@ -37754,6 +38585,9 @@ mixed_corridor_downside,2037,EDU-5.02,0,8.269,8.269
 mixed_corridor_downside,2037,EDU-5.04,0,7.123,7.123
 mixed_corridor_downside,2037,EDU-5.06,0,0.488,0.488
 mixed_corridor_downside,2037,EDU-10.03,0,0.369,0.369
+mixed_corridor_downside,2037,RST-NIH,0,3.778,3.778
+mixed_corridor_downside,2037,RST-NSF,0,0.553,0.553
+mixed_corridor_downside,2037,RST-CORPS,0,1.735,1.735
 mixed_corridor_downside,2037,G1,109.823,0,-109.823
 mixed_corridor_downside,2037,H1a,53.615,0,-53.615
 mixed_corridor_downside,2037,H1b,55.079,0,-55.079
@@ -37901,6 +38735,9 @@ mixed_corridor_downside,2038,EDU-5.02,0,7.939,7.939
 mixed_corridor_downside,2038,EDU-5.04,0,7.392,7.392
 mixed_corridor_downside,2038,EDU-5.06,0,0.507,0.507
 mixed_corridor_downside,2038,EDU-10.03,0,0.383,0.383
+mixed_corridor_downside,2038,RST-NIH,0,3.865,3.865
+mixed_corridor_downside,2038,RST-NSF,0,0.566,0.566
+mixed_corridor_downside,2038,RST-CORPS,0,1.775,1.775
 mixed_corridor_downside,2038,G1,113.782,0,-113.782
 mixed_corridor_downside,2038,H1a,55.642,0,-55.642
 mixed_corridor_downside,2038,H1b,57.575,0,-57.575
@@ -38048,6 +38885,9 @@ mixed_corridor_downside,2039,EDU-5.02,0,7.6,7.6
 mixed_corridor_downside,2039,EDU-5.04,0,7.67,7.67
 mixed_corridor_downside,2039,EDU-5.06,0,0.526,0.526
 mixed_corridor_downside,2039,EDU-10.03,0,0.398,0.398
+mixed_corridor_downside,2039,RST-NIH,0,3.954,3.954
+mixed_corridor_downside,2039,RST-NSF,0,0.579,0.579
+mixed_corridor_downside,2039,RST-CORPS,0,1.816,1.816
 mixed_corridor_downside,2039,G1,119.221,0,-119.221
 mixed_corridor_downside,2039,H1a,57.739,0,-57.739
 mixed_corridor_downside,2039,H1b,60.119,0,-60.119
@@ -38191,6 +39031,9 @@ mixed_corridor_downside,2040,EDU-5.02,0,7.247,7.247
 mixed_corridor_downside,2040,EDU-5.04,0,7.96,7.96
 mixed_corridor_downside,2040,EDU-5.06,0,0.546,0.546
 mixed_corridor_downside,2040,EDU-10.03,0,0.419,0.419
+mixed_corridor_downside,2040,RST-NIH,0,4.047,4.047
+mixed_corridor_downside,2040,RST-NSF,0,0.589,0.589
+mixed_corridor_downside,2040,RST-CORPS,0,1.858,1.858
 mixed_corridor_downside,2040,G1,124.521,0,-124.521
 mixed_corridor_downside,2040,H1a,59.916,0,-59.916
 mixed_corridor_downside,2040,H1b,62.719,0,-62.719
@@ -38333,6 +39176,9 @@ mixed_corridor_downside,2041,EDU-5.02,0,6.888,6.888
 mixed_corridor_downside,2041,EDU-5.04,0,8.261,8.261
 mixed_corridor_downside,2041,EDU-5.06,0,0.566,0.566
 mixed_corridor_downside,2041,EDU-10.03,0,0.434,0.434
+mixed_corridor_downside,2041,RST-NIH,0,4.14,4.14
+mixed_corridor_downside,2041,RST-NSF,0,0.602,0.602
+mixed_corridor_downside,2041,RST-CORPS,0,1.9,1.9
 mixed_corridor_downside,2041,G1,130.061,0,-130.061
 mixed_corridor_downside,2041,H1a,62.182,0,-62.182
 mixed_corridor_downside,2041,H1b,65.091,0,-65.091
@@ -38474,6 +39320,9 @@ mixed_corridor_downside,2042,EDU-5.02,0,6.518,6.518
 mixed_corridor_downside,2042,EDU-5.04,0,8.571,8.571
 mixed_corridor_downside,2042,EDU-5.06,0,0.588,0.588
 mixed_corridor_downside,2042,EDU-10.03,0,0.451,0.451
+mixed_corridor_downside,2042,RST-NIH,0,4.235,4.235
+mixed_corridor_downside,2042,RST-NSF,0,0.616,0.616
+mixed_corridor_downside,2042,RST-CORPS,0,1.944,1.944
 mixed_corridor_downside,2042,G1,135.263,0,-135.263
 mixed_corridor_downside,2042,H1a,64.515,0,-64.515
 mixed_corridor_downside,2042,H1b,67.533,0,-67.533
@@ -38615,6 +39464,9 @@ mixed_corridor_downside,2043,EDU-5.02,0,6.138,6.138
 mixed_corridor_downside,2043,EDU-5.04,0,8.892,8.892
 mixed_corridor_downside,2043,EDU-5.06,0,0.61,0.61
 mixed_corridor_downside,2043,EDU-10.03,0,0.468,0.468
+mixed_corridor_downside,2043,RST-NIH,0,4.332,4.332
+mixed_corridor_downside,2043,RST-NSF,0,0.63,0.63
+mixed_corridor_downside,2043,RST-CORPS,0,1.989,1.989
 mixed_corridor_downside,2043,G1,140.774,0,-140.774
 mixed_corridor_downside,2043,H1a,66.931,0,-66.931
 mixed_corridor_downside,2043,H1b,70.062,0,-70.062
@@ -38756,6 +39608,9 @@ mixed_corridor_downside,2044,EDU-5.02,0,5.747,5.747
 mixed_corridor_downside,2044,EDU-5.04,0,9.223,9.223
 mixed_corridor_downside,2044,EDU-5.06,0,0.632,0.632
 mixed_corridor_downside,2044,EDU-10.03,0,0.485,0.485
+mixed_corridor_downside,2044,RST-NIH,0,4.432,4.432
+mixed_corridor_downside,2044,RST-NSF,0,0.645,0.645
+mixed_corridor_downside,2044,RST-CORPS,0,2.034,2.034
 mixed_corridor_downside,2044,G1,146.49,0,-146.49
 mixed_corridor_downside,2044,H1a,69.428,0,-69.428
 mixed_corridor_downside,2044,H1b,72.676,0,-72.676
@@ -38897,6 +39752,9 @@ mixed_corridor_downside,2045,EDU-5.02,0,5.345,5.345
 mixed_corridor_downside,2045,EDU-5.04,0,9.564,9.564
 mixed_corridor_downside,2045,EDU-5.06,0,0.656,0.656
 mixed_corridor_downside,2045,EDU-10.03,0,0.503,0.503
+mixed_corridor_downside,2045,RST-NIH,0,4.534,4.534
+mixed_corridor_downside,2045,RST-NSF,0,0.66,0.66
+mixed_corridor_downside,2045,RST-CORPS,0,2.081,2.081
 mixed_corridor_downside,2045,G1,152.502,0,-152.502
 mixed_corridor_downside,2045,H1a,71.994,0,-71.994
 mixed_corridor_downside,2045,H1b,75.362,0,-75.362
@@ -39038,6 +39896,9 @@ mixed_corridor_downside,2046,EDU-5.02,0,4.932,4.932
 mixed_corridor_downside,2046,EDU-5.04,0,9.913,9.913
 mixed_corridor_downside,2046,EDU-5.06,0,0.68,0.68
 mixed_corridor_downside,2046,EDU-10.03,0,0.521,0.521
+mixed_corridor_downside,2046,RST-NIH,0,4.638,4.638
+mixed_corridor_downside,2046,RST-NSF,0,0.675,0.675
+mixed_corridor_downside,2046,RST-CORPS,0,2.129,2.129
 mixed_corridor_downside,2046,G1,159.679,0,-159.679
 mixed_corridor_downside,2046,H1a,74.618,0,-74.618
 mixed_corridor_downside,2046,H1b,78.109,0,-78.109
@@ -39178,6 +40039,9 @@ mixed_corridor_downside,2047,EDU-5.02,0,4.508,4.508
 mixed_corridor_downside,2047,EDU-5.04,0,10.273,10.273
 mixed_corridor_downside,2047,EDU-5.06,0,0.704,0.704
 mixed_corridor_downside,2047,EDU-10.03,0,0.54,0.54
+mixed_corridor_downside,2047,RST-NIH,0,4.745,4.745
+mixed_corridor_downside,2047,RST-NSF,0,0.69,0.69
+mixed_corridor_downside,2047,RST-CORPS,0,2.178,2.178
 mixed_corridor_downside,2047,G1,165.989,0,-165.989
 mixed_corridor_downside,2047,H1a,77.326,0,-77.326
 mixed_corridor_downside,2047,H1b,80.944,0,-80.944
@@ -39318,6 +40182,9 @@ mixed_corridor_downside,2048,EDU-5.02,0,4.072,4.072
 mixed_corridor_downside,2048,EDU-5.04,0,10.643,10.643
 mixed_corridor_downside,2048,EDU-5.06,0,0.73,0.73
 mixed_corridor_downside,2048,EDU-10.03,0,0.56,0.56
+mixed_corridor_downside,2048,RST-NIH,0,4.854,4.854
+mixed_corridor_downside,2048,RST-NSF,0,0.706,0.706
+mixed_corridor_downside,2048,RST-CORPS,0,2.228,2.228
 mixed_corridor_downside,2048,G1,172.38,0,-172.38
 mixed_corridor_downside,2048,H1a,80.117,0,-80.117
 mixed_corridor_downside,2048,H1b,83.865,0,-83.865
@@ -39458,6 +40325,9 @@ mixed_corridor_downside,2049,EDU-5.02,0,3.624,3.624
 mixed_corridor_downside,2049,EDU-5.04,0,11.026,11.026
 mixed_corridor_downside,2049,EDU-5.06,0,0.756,0.756
 mixed_corridor_downside,2049,EDU-10.03,0,0.58,0.58
+mixed_corridor_downside,2049,RST-NIH,0,4.966,4.966
+mixed_corridor_downside,2049,RST-NSF,0,0.722,0.722
+mixed_corridor_downside,2049,RST-CORPS,0,2.279,2.279
 mixed_corridor_downside,2049,G1,179.129,0,-179.129
 mixed_corridor_downside,2049,H1a,82.996,0,-82.996
 mixed_corridor_downside,2049,H1b,86.879,0,-86.879
@@ -39598,6 +40468,9 @@ mixed_corridor_downside,2050,EDU-5.02,0,3.163,3.163
 mixed_corridor_downside,2050,EDU-5.04,0,11.419,11.419
 mixed_corridor_downside,2050,EDU-5.06,0,0.783,0.783
 mixed_corridor_downside,2050,EDU-10.03,0,0.601,0.601
+mixed_corridor_downside,2050,RST-NIH,0,5.08,5.08
+mixed_corridor_downside,2050,RST-NSF,0,0.739,0.739
+mixed_corridor_downside,2050,RST-CORPS,0,2.332,2.332
 mixed_corridor_downside,2050,G1,186.238,0,-186.238
 mixed_corridor_downside,2050,H1a,85.958,0,-85.958
 mixed_corridor_downside,2050,H1b,89.98,0,-89.98
@@ -39737,6 +40610,9 @@ mixed_corridor_downside,2051,EDU-5.02,0,3.276,3.276
 mixed_corridor_downside,2051,EDU-5.04,0,11.825,11.825
 mixed_corridor_downside,2051,EDU-5.06,0,0.811,0.811
 mixed_corridor_downside,2051,EDU-10.03,0,0.622,0.622
+mixed_corridor_downside,2051,RST-NIH,0,5.197,5.197
+mixed_corridor_downside,2051,RST-NSF,0,0.756,0.756
+mixed_corridor_downside,2051,RST-CORPS,0,2.385,2.385
 mixed_corridor_downside,2051,G1,193.145,0,-193.145
 mixed_corridor_downside,2051,H1a,89.009,0,-89.009
 mixed_corridor_downside,2051,H1b,93.173,0,-93.173
@@ -39876,6 +40752,9 @@ mixed_corridor_downside,2052,EDU-5.02,0,3.391,3.391
 mixed_corridor_downside,2052,EDU-5.04,0,12.243,12.243
 mixed_corridor_downside,2052,EDU-5.06,0,0.839,0.839
 mixed_corridor_downside,2052,EDU-10.03,0,0.644,0.644
+mixed_corridor_downside,2052,RST-NIH,0,5.316,5.316
+mixed_corridor_downside,2052,RST-NSF,0,0.773,0.773
+mixed_corridor_downside,2052,RST-CORPS,0,2.44,2.44
 mixed_corridor_downside,2052,G1,200.127,0,-200.127
 mixed_corridor_downside,2052,H1a,92.156,0,-92.156
 mixed_corridor_downside,2052,H1b,96.467,0,-96.467
@@ -40015,6 +40894,9 @@ mixed_corridor_downside,2053,EDU-5.02,0,3.511,3.511
 mixed_corridor_downside,2053,EDU-5.04,0,12.675,12.675
 mixed_corridor_downside,2053,EDU-5.06,0,0.869,0.869
 mixed_corridor_downside,2053,EDU-10.03,0,0.667,0.667
+mixed_corridor_downside,2053,RST-NIH,0,5.439,5.439
+mixed_corridor_downside,2053,RST-NSF,0,0.791,0.791
+mixed_corridor_downside,2053,RST-CORPS,0,2.496,2.496
 mixed_corridor_downside,2053,G1,207.189,0,-207.189
 mixed_corridor_downside,2053,H1a,95.408,0,-95.408
 mixed_corridor_downside,2053,H1b,99.872,0,-99.872
@@ -40154,6 +41036,9 @@ mixed_corridor_downside,2054,EDU-5.02,0,3.635,3.635
 mixed_corridor_downside,2054,EDU-5.04,0,13.121,13.121
 mixed_corridor_downside,2054,EDU-5.06,0,0.9,0.9
 mixed_corridor_downside,2054,EDU-10.03,0,0.69,0.69
+mixed_corridor_downside,2054,RST-NIH,0,5.564,5.564
+mixed_corridor_downside,2054,RST-NSF,0,0.809,0.809
+mixed_corridor_downside,2054,RST-CORPS,0,2.554,2.554
 mixed_corridor_downside,2054,G1,214.487,0,-214.487
 mixed_corridor_downside,2054,H1a,98.769,0,-98.769
 mixed_corridor_downside,2054,H1b,103.389,0,-103.389
@@ -40293,6 +41178,9 @@ mixed_corridor_downside,2055,EDU-5.02,0,3.763,3.763
 mixed_corridor_downside,2055,EDU-5.04,0,13.583,13.583
 mixed_corridor_downside,2055,EDU-5.06,0,0.931,0.931
 mixed_corridor_downside,2055,EDU-10.03,0,0.715,0.715
+mixed_corridor_downside,2055,RST-NIH,0,5.692,5.692
+mixed_corridor_downside,2055,RST-NSF,0,0.828,0.828
+mixed_corridor_downside,2055,RST-CORPS,0,2.613,2.613
 mixed_corridor_downside,2055,G1,222.207,0,-222.207
 mixed_corridor_downside,2055,H1a,102.245,0,-102.245
 mixed_corridor_downside,2055,H1b,107.028,0,-107.028
@@ -40432,6 +41320,9 @@ mixed_corridor_downside,2056,EDU-5.02,0,3.895,3.895
 mixed_corridor_downside,2056,EDU-5.04,0,14.061,14.061
 mixed_corridor_downside,2056,EDU-5.06,0,0.964,0.964
 mixed_corridor_downside,2056,EDU-10.03,0,0.74,0.74
+mixed_corridor_downside,2056,RST-NIH,0,5.823,5.823
+mixed_corridor_downside,2056,RST-NSF,0,0.847,0.847
+mixed_corridor_downside,2056,RST-CORPS,0,2.673,2.673
 mixed_corridor_downside,2056,G1,231.09,0,-231.09
 mixed_corridor_downside,2056,H1a,105.846,0,-105.846
 mixed_corridor_downside,2056,H1b,110.797,0,-110.797
@@ -40582,6 +41473,9 @@ mixed_legacy_education_floor,2030,RST-TANF,0,2.511,2.511
 mixed_legacy_education_floor,2030,RST-SSBG,0,0.237,0.237
 mixed_legacy_education_floor,2030,EDU-5.02,0,10.326,10.326
 mixed_legacy_education_floor,2030,EDU-6,0,0.1,0.1
+mixed_legacy_education_floor,2030,RST-NIH,0,3.698,3.698
+mixed_legacy_education_floor,2030,RST-NSF,0,0.521,0.521
+mixed_legacy_education_floor,2030,RST-CORPS,0,1.693,1.693
 mixed_legacy_education_floor,2030,G1,87.998,0,-87.998
 mixed_legacy_education_floor,2030,H1b,41.446,0,-41.446
 mixed_legacy_education_floor,2030,G3,24.868,0,-24.868
@@ -40698,6 +41592,9 @@ mixed_legacy_education_floor,2031,EDU-5.04,0,5.703,5.703
 mixed_legacy_education_floor,2031,EDU-5.06,0,0.391,0.391
 mixed_legacy_education_floor,2031,EDU-6,0,0.25,0.25
 mixed_legacy_education_floor,2031,EDU-10.03,0,0.296,0.296
+mixed_legacy_education_floor,2031,RST-NIH,0,3.692,3.692
+mixed_legacy_education_floor,2031,RST-NSF,0,0.522,0.522
+mixed_legacy_education_floor,2031,RST-CORPS,0,1.69,1.69
 mixed_legacy_education_floor,2031,G1,90.97,0,-90.97
 mixed_legacy_education_floor,2031,H1b,42.962,0,-42.962
 mixed_legacy_education_floor,2031,HX,49.308,0,-49.308
@@ -40824,6 +41721,9 @@ mixed_legacy_education_floor,2032,EDU-5.04,0,5.918,5.918
 mixed_legacy_education_floor,2032,EDU-5.06,0,0.406,0.406
 mixed_legacy_education_floor,2032,EDU-6,0,0.25,0.25
 mixed_legacy_education_floor,2032,EDU-10.03,0,0.307,0.307
+mixed_legacy_education_floor,2032,RST-NIH,0,3.694,3.694
+mixed_legacy_education_floor,2032,RST-NSF,0,0.52,0.52
+mixed_legacy_education_floor,2032,RST-CORPS,0,1.69,1.69
 mixed_legacy_education_floor,2032,G1,94.011,0,-94.011
 mixed_legacy_education_floor,2032,H1b,44.617,0,-44.617
 mixed_legacy_education_floor,2032,HX,68.407,0,-68.407
@@ -40954,6 +41854,9 @@ mixed_legacy_education_floor,2033,EDU-5.04,0,6.142,6.142
 mixed_legacy_education_floor,2033,EDU-5.06,0,0.421,0.421
 mixed_legacy_education_floor,2033,EDU-6,0,0.1,0.1
 mixed_legacy_education_floor,2033,EDU-10.03,0,0.318,0.318
+mixed_legacy_education_floor,2033,RST-NIH,0,3.708,3.708
+mixed_legacy_education_floor,2033,RST-NSF,0,0.527,0.527
+mixed_legacy_education_floor,2033,RST-CORPS,0,1.697,1.697
 mixed_legacy_education_floor,2033,G1,96.954,0,-96.954
 mixed_legacy_education_floor,2033,H1b,46.472,0,-46.472
 mixed_legacy_education_floor,2033,HX,221.029,0,-221.029
@@ -41084,6 +41987,9 @@ mixed_legacy_education_floor,2034,EDU-5.04,0,6.374,6.374
 mixed_legacy_education_floor,2034,EDU-5.06,0,0.437,0.437
 mixed_legacy_education_floor,2034,EDU-6,0,0.1,0.1
 mixed_legacy_education_floor,2034,EDU-10.03,0,0.33,0.33
+mixed_legacy_education_floor,2034,RST-NIH,0,3.703,3.703
+mixed_legacy_education_floor,2034,RST-NSF,0,0.533,0.533
+mixed_legacy_education_floor,2034,RST-CORPS,0,1.704,1.704
 mixed_legacy_education_floor,2034,G1,99.377,0,-99.377
 mixed_legacy_education_floor,2034,H1b,48.443,0,-48.443
 mixed_legacy_education_floor,2034,HX,440.548,0,-440.548
@@ -41214,6 +42120,9 @@ mixed_legacy_education_floor,2035,EDU-5.04,0,6.614,6.614
 mixed_legacy_education_floor,2035,EDU-5.06,0,0.453,0.453
 mixed_legacy_education_floor,2035,EDU-6,0,0.2,0.2
 mixed_legacy_education_floor,2035,EDU-10.03,0,0.343,0.343
+mixed_legacy_education_floor,2035,RST-NIH,0,3.714,3.714
+mixed_legacy_education_floor,2035,RST-NSF,0,0.539,0.539
+mixed_legacy_education_floor,2035,RST-CORPS,0,1.704,1.704
 mixed_legacy_education_floor,2035,G1,101.744,0,-101.744
 mixed_legacy_education_floor,2035,H1a,37.337,0,-37.337
 mixed_legacy_education_floor,2035,H1b,50.544,0,-50.544
@@ -41354,6 +42263,9 @@ mixed_legacy_education_floor,2036,EDU-5.02,0,8.59,8.59
 mixed_legacy_education_floor,2036,EDU-5.04,0,6.864,6.864
 mixed_legacy_education_floor,2036,EDU-5.06,0,0.471,0.471
 mixed_legacy_education_floor,2036,EDU-10.03,0,0.356,0.356
+mixed_legacy_education_floor,2036,RST-NIH,0,3.693,3.693
+mixed_legacy_education_floor,2036,RST-NSF,0,0.541,0.541
+mixed_legacy_education_floor,2036,RST-CORPS,0,1.696,1.696
 mixed_legacy_education_floor,2036,G1,106.12,0,-106.12
 mixed_legacy_education_floor,2036,H1a,51.667,0,-51.667
 mixed_legacy_education_floor,2036,H1b,52.742,0,-52.742
@@ -41494,6 +42406,9 @@ mixed_legacy_education_floor,2037,EDU-5.02,0,8.269,8.269
 mixed_legacy_education_floor,2037,EDU-5.04,0,7.123,7.123
 mixed_legacy_education_floor,2037,EDU-5.06,0,0.488,0.488
 mixed_legacy_education_floor,2037,EDU-10.03,0,0.369,0.369
+mixed_legacy_education_floor,2037,RST-NIH,0,3.778,3.778
+mixed_legacy_education_floor,2037,RST-NSF,0,0.553,0.553
+mixed_legacy_education_floor,2037,RST-CORPS,0,1.735,1.735
 mixed_legacy_education_floor,2037,G1,109.823,0,-109.823
 mixed_legacy_education_floor,2037,H1a,53.615,0,-53.615
 mixed_legacy_education_floor,2037,H1b,55.079,0,-55.079
@@ -41640,6 +42555,9 @@ mixed_legacy_education_floor,2038,EDU-5.02,0,7.939,7.939
 mixed_legacy_education_floor,2038,EDU-5.04,0,7.392,7.392
 mixed_legacy_education_floor,2038,EDU-5.06,0,0.507,0.507
 mixed_legacy_education_floor,2038,EDU-10.03,0,0.383,0.383
+mixed_legacy_education_floor,2038,RST-NIH,0,3.865,3.865
+mixed_legacy_education_floor,2038,RST-NSF,0,0.566,0.566
+mixed_legacy_education_floor,2038,RST-CORPS,0,1.775,1.775
 mixed_legacy_education_floor,2038,G1,113.782,0,-113.782
 mixed_legacy_education_floor,2038,H1a,55.642,0,-55.642
 mixed_legacy_education_floor,2038,H1b,57.575,0,-57.575
@@ -41786,6 +42704,9 @@ mixed_legacy_education_floor,2039,EDU-5.02,0,7.6,7.6
 mixed_legacy_education_floor,2039,EDU-5.04,0,7.67,7.67
 mixed_legacy_education_floor,2039,EDU-5.06,0,0.526,0.526
 mixed_legacy_education_floor,2039,EDU-10.03,0,0.398,0.398
+mixed_legacy_education_floor,2039,RST-NIH,0,3.954,3.954
+mixed_legacy_education_floor,2039,RST-NSF,0,0.579,0.579
+mixed_legacy_education_floor,2039,RST-CORPS,0,1.816,1.816
 mixed_legacy_education_floor,2039,G1,119.221,0,-119.221
 mixed_legacy_education_floor,2039,H1a,57.739,0,-57.739
 mixed_legacy_education_floor,2039,H1b,60.119,0,-60.119
@@ -41928,6 +42849,9 @@ mixed_legacy_education_floor,2040,EDU-5.02,0,7.247,7.247
 mixed_legacy_education_floor,2040,EDU-5.04,0,7.96,7.96
 mixed_legacy_education_floor,2040,EDU-5.06,0,0.546,0.546
 mixed_legacy_education_floor,2040,EDU-10.03,0,0.419,0.419
+mixed_legacy_education_floor,2040,RST-NIH,0,4.047,4.047
+mixed_legacy_education_floor,2040,RST-NSF,0,0.589,0.589
+mixed_legacy_education_floor,2040,RST-CORPS,0,1.858,1.858
 mixed_legacy_education_floor,2040,G1,124.521,0,-124.521
 mixed_legacy_education_floor,2040,H1a,59.916,0,-59.916
 mixed_legacy_education_floor,2040,H1b,62.719,0,-62.719
@@ -42069,6 +42993,9 @@ mixed_legacy_education_floor,2041,EDU-5.02,0,6.888,6.888
 mixed_legacy_education_floor,2041,EDU-5.04,0,8.261,8.261
 mixed_legacy_education_floor,2041,EDU-5.06,0,0.566,0.566
 mixed_legacy_education_floor,2041,EDU-10.03,0,0.434,0.434
+mixed_legacy_education_floor,2041,RST-NIH,0,4.14,4.14
+mixed_legacy_education_floor,2041,RST-NSF,0,0.602,0.602
+mixed_legacy_education_floor,2041,RST-CORPS,0,1.9,1.9
 mixed_legacy_education_floor,2041,G1,130.061,0,-130.061
 mixed_legacy_education_floor,2041,H1a,62.182,0,-62.182
 mixed_legacy_education_floor,2041,H1b,65.091,0,-65.091
@@ -42209,6 +43136,9 @@ mixed_legacy_education_floor,2042,EDU-5.02,0,6.518,6.518
 mixed_legacy_education_floor,2042,EDU-5.04,0,8.571,8.571
 mixed_legacy_education_floor,2042,EDU-5.06,0,0.588,0.588
 mixed_legacy_education_floor,2042,EDU-10.03,0,0.451,0.451
+mixed_legacy_education_floor,2042,RST-NIH,0,4.235,4.235
+mixed_legacy_education_floor,2042,RST-NSF,0,0.616,0.616
+mixed_legacy_education_floor,2042,RST-CORPS,0,1.944,1.944
 mixed_legacy_education_floor,2042,G1,135.263,0,-135.263
 mixed_legacy_education_floor,2042,H1a,64.515,0,-64.515
 mixed_legacy_education_floor,2042,H1b,67.533,0,-67.533
@@ -42349,6 +43279,9 @@ mixed_legacy_education_floor,2043,EDU-5.02,0,6.138,6.138
 mixed_legacy_education_floor,2043,EDU-5.04,0,8.892,8.892
 mixed_legacy_education_floor,2043,EDU-5.06,0,0.61,0.61
 mixed_legacy_education_floor,2043,EDU-10.03,0,0.468,0.468
+mixed_legacy_education_floor,2043,RST-NIH,0,4.332,4.332
+mixed_legacy_education_floor,2043,RST-NSF,0,0.63,0.63
+mixed_legacy_education_floor,2043,RST-CORPS,0,1.989,1.989
 mixed_legacy_education_floor,2043,G1,140.774,0,-140.774
 mixed_legacy_education_floor,2043,H1a,66.931,0,-66.931
 mixed_legacy_education_floor,2043,H1b,70.062,0,-70.062
@@ -42489,6 +43422,9 @@ mixed_legacy_education_floor,2044,EDU-5.02,0,5.747,5.747
 mixed_legacy_education_floor,2044,EDU-5.04,0,9.223,9.223
 mixed_legacy_education_floor,2044,EDU-5.06,0,0.632,0.632
 mixed_legacy_education_floor,2044,EDU-10.03,0,0.485,0.485
+mixed_legacy_education_floor,2044,RST-NIH,0,4.432,4.432
+mixed_legacy_education_floor,2044,RST-NSF,0,0.645,0.645
+mixed_legacy_education_floor,2044,RST-CORPS,0,2.034,2.034
 mixed_legacy_education_floor,2044,G1,146.49,0,-146.49
 mixed_legacy_education_floor,2044,H1a,69.428,0,-69.428
 mixed_legacy_education_floor,2044,H1b,72.676,0,-72.676
@@ -42629,6 +43565,9 @@ mixed_legacy_education_floor,2045,EDU-5.02,0,5.345,5.345
 mixed_legacy_education_floor,2045,EDU-5.04,0,9.564,9.564
 mixed_legacy_education_floor,2045,EDU-5.06,0,0.656,0.656
 mixed_legacy_education_floor,2045,EDU-10.03,0,0.503,0.503
+mixed_legacy_education_floor,2045,RST-NIH,0,4.534,4.534
+mixed_legacy_education_floor,2045,RST-NSF,0,0.66,0.66
+mixed_legacy_education_floor,2045,RST-CORPS,0,2.081,2.081
 mixed_legacy_education_floor,2045,G1,152.502,0,-152.502
 mixed_legacy_education_floor,2045,H1a,71.994,0,-71.994
 mixed_legacy_education_floor,2045,H1b,75.362,0,-75.362
@@ -42769,6 +43708,9 @@ mixed_legacy_education_floor,2046,EDU-5.02,0,4.932,4.932
 mixed_legacy_education_floor,2046,EDU-5.04,0,9.913,9.913
 mixed_legacy_education_floor,2046,EDU-5.06,0,0.68,0.68
 mixed_legacy_education_floor,2046,EDU-10.03,0,0.521,0.521
+mixed_legacy_education_floor,2046,RST-NIH,0,4.638,4.638
+mixed_legacy_education_floor,2046,RST-NSF,0,0.675,0.675
+mixed_legacy_education_floor,2046,RST-CORPS,0,2.129,2.129
 mixed_legacy_education_floor,2046,G1,159.679,0,-159.679
 mixed_legacy_education_floor,2046,H1a,74.618,0,-74.618
 mixed_legacy_education_floor,2046,H1b,78.109,0,-78.109
@@ -42908,6 +43850,9 @@ mixed_legacy_education_floor,2047,EDU-5.02,0,4.508,4.508
 mixed_legacy_education_floor,2047,EDU-5.04,0,10.273,10.273
 mixed_legacy_education_floor,2047,EDU-5.06,0,0.704,0.704
 mixed_legacy_education_floor,2047,EDU-10.03,0,0.54,0.54
+mixed_legacy_education_floor,2047,RST-NIH,0,4.745,4.745
+mixed_legacy_education_floor,2047,RST-NSF,0,0.69,0.69
+mixed_legacy_education_floor,2047,RST-CORPS,0,2.178,2.178
 mixed_legacy_education_floor,2047,G1,165.989,0,-165.989
 mixed_legacy_education_floor,2047,H1a,77.326,0,-77.326
 mixed_legacy_education_floor,2047,H1b,80.944,0,-80.944
@@ -43047,6 +43992,9 @@ mixed_legacy_education_floor,2048,EDU-5.02,0,4.072,4.072
 mixed_legacy_education_floor,2048,EDU-5.04,0,10.643,10.643
 mixed_legacy_education_floor,2048,EDU-5.06,0,0.73,0.73
 mixed_legacy_education_floor,2048,EDU-10.03,0,0.56,0.56
+mixed_legacy_education_floor,2048,RST-NIH,0,4.854,4.854
+mixed_legacy_education_floor,2048,RST-NSF,0,0.706,0.706
+mixed_legacy_education_floor,2048,RST-CORPS,0,2.228,2.228
 mixed_legacy_education_floor,2048,G1,172.38,0,-172.38
 mixed_legacy_education_floor,2048,H1a,80.117,0,-80.117
 mixed_legacy_education_floor,2048,H1b,83.865,0,-83.865
@@ -43186,6 +44134,9 @@ mixed_legacy_education_floor,2049,EDU-5.02,0,3.624,3.624
 mixed_legacy_education_floor,2049,EDU-5.04,0,11.026,11.026
 mixed_legacy_education_floor,2049,EDU-5.06,0,0.756,0.756
 mixed_legacy_education_floor,2049,EDU-10.03,0,0.58,0.58
+mixed_legacy_education_floor,2049,RST-NIH,0,4.966,4.966
+mixed_legacy_education_floor,2049,RST-NSF,0,0.722,0.722
+mixed_legacy_education_floor,2049,RST-CORPS,0,2.279,2.279
 mixed_legacy_education_floor,2049,G1,179.129,0,-179.129
 mixed_legacy_education_floor,2049,H1a,82.996,0,-82.996
 mixed_legacy_education_floor,2049,H1b,86.879,0,-86.879
@@ -43325,6 +44276,9 @@ mixed_legacy_education_floor,2050,EDU-5.02,0,3.163,3.163
 mixed_legacy_education_floor,2050,EDU-5.04,0,11.419,11.419
 mixed_legacy_education_floor,2050,EDU-5.06,0,0.783,0.783
 mixed_legacy_education_floor,2050,EDU-10.03,0,0.601,0.601
+mixed_legacy_education_floor,2050,RST-NIH,0,5.08,5.08
+mixed_legacy_education_floor,2050,RST-NSF,0,0.739,0.739
+mixed_legacy_education_floor,2050,RST-CORPS,0,2.332,2.332
 mixed_legacy_education_floor,2050,G1,186.238,0,-186.238
 mixed_legacy_education_floor,2050,H1a,85.958,0,-85.958
 mixed_legacy_education_floor,2050,H1b,89.98,0,-89.98
@@ -43463,6 +44417,9 @@ mixed_legacy_education_floor,2051,EDU-5.02,0,3.276,3.276
 mixed_legacy_education_floor,2051,EDU-5.04,0,11.825,11.825
 mixed_legacy_education_floor,2051,EDU-5.06,0,0.811,0.811
 mixed_legacy_education_floor,2051,EDU-10.03,0,0.622,0.622
+mixed_legacy_education_floor,2051,RST-NIH,0,5.197,5.197
+mixed_legacy_education_floor,2051,RST-NSF,0,0.756,0.756
+mixed_legacy_education_floor,2051,RST-CORPS,0,2.385,2.385
 mixed_legacy_education_floor,2051,G1,193.145,0,-193.145
 mixed_legacy_education_floor,2051,H1a,89.009,0,-89.009
 mixed_legacy_education_floor,2051,H1b,93.173,0,-93.173
@@ -43601,6 +44558,9 @@ mixed_legacy_education_floor,2052,EDU-5.02,0,3.391,3.391
 mixed_legacy_education_floor,2052,EDU-5.04,0,12.243,12.243
 mixed_legacy_education_floor,2052,EDU-5.06,0,0.839,0.839
 mixed_legacy_education_floor,2052,EDU-10.03,0,0.644,0.644
+mixed_legacy_education_floor,2052,RST-NIH,0,5.316,5.316
+mixed_legacy_education_floor,2052,RST-NSF,0,0.773,0.773
+mixed_legacy_education_floor,2052,RST-CORPS,0,2.44,2.44
 mixed_legacy_education_floor,2052,G1,200.127,0,-200.127
 mixed_legacy_education_floor,2052,H1a,92.156,0,-92.156
 mixed_legacy_education_floor,2052,H1b,96.467,0,-96.467
@@ -43739,6 +44699,9 @@ mixed_legacy_education_floor,2053,EDU-5.02,0,3.511,3.511
 mixed_legacy_education_floor,2053,EDU-5.04,0,12.675,12.675
 mixed_legacy_education_floor,2053,EDU-5.06,0,0.869,0.869
 mixed_legacy_education_floor,2053,EDU-10.03,0,0.667,0.667
+mixed_legacy_education_floor,2053,RST-NIH,0,5.439,5.439
+mixed_legacy_education_floor,2053,RST-NSF,0,0.791,0.791
+mixed_legacy_education_floor,2053,RST-CORPS,0,2.496,2.496
 mixed_legacy_education_floor,2053,G1,207.189,0,-207.189
 mixed_legacy_education_floor,2053,H1a,95.408,0,-95.408
 mixed_legacy_education_floor,2053,H1b,99.872,0,-99.872
@@ -43877,6 +44840,9 @@ mixed_legacy_education_floor,2054,EDU-5.02,0,3.635,3.635
 mixed_legacy_education_floor,2054,EDU-5.04,0,13.121,13.121
 mixed_legacy_education_floor,2054,EDU-5.06,0,0.9,0.9
 mixed_legacy_education_floor,2054,EDU-10.03,0,0.69,0.69
+mixed_legacy_education_floor,2054,RST-NIH,0,5.564,5.564
+mixed_legacy_education_floor,2054,RST-NSF,0,0.809,0.809
+mixed_legacy_education_floor,2054,RST-CORPS,0,2.554,2.554
 mixed_legacy_education_floor,2054,G1,214.487,0,-214.487
 mixed_legacy_education_floor,2054,H1a,98.769,0,-98.769
 mixed_legacy_education_floor,2054,H1b,103.389,0,-103.389
@@ -44015,6 +44981,9 @@ mixed_legacy_education_floor,2055,EDU-5.02,0,3.763,3.763
 mixed_legacy_education_floor,2055,EDU-5.04,0,13.583,13.583
 mixed_legacy_education_floor,2055,EDU-5.06,0,0.931,0.931
 mixed_legacy_education_floor,2055,EDU-10.03,0,0.715,0.715
+mixed_legacy_education_floor,2055,RST-NIH,0,5.692,5.692
+mixed_legacy_education_floor,2055,RST-NSF,0,0.828,0.828
+mixed_legacy_education_floor,2055,RST-CORPS,0,2.613,2.613
 mixed_legacy_education_floor,2055,G1,222.207,0,-222.207
 mixed_legacy_education_floor,2055,H1a,102.245,0,-102.245
 mixed_legacy_education_floor,2055,H1b,107.028,0,-107.028
@@ -44153,6 +45122,9 @@ mixed_legacy_education_floor,2056,EDU-5.02,0,3.895,3.895
 mixed_legacy_education_floor,2056,EDU-5.04,0,14.061,14.061
 mixed_legacy_education_floor,2056,EDU-5.06,0,0.964,0.964
 mixed_legacy_education_floor,2056,EDU-10.03,0,0.74,0.74
+mixed_legacy_education_floor,2056,RST-NIH,0,5.823,5.823
+mixed_legacy_education_floor,2056,RST-NSF,0,0.847,0.847
+mixed_legacy_education_floor,2056,RST-CORPS,0,2.673,2.673
 mixed_legacy_education_floor,2056,G1,231.09,0,-231.09
 mixed_legacy_education_floor,2056,H1a,105.846,0,-105.846
 mixed_legacy_education_floor,2056,H1b,110.797,0,-110.797
@@ -44303,6 +45275,9 @@ mixed_larger_credit,2030,RST-TANF,0,2.511,2.511
 mixed_larger_credit,2030,RST-SSBG,0,0.237,0.237
 mixed_larger_credit,2030,EDU-5.02,0,10.326,10.326
 mixed_larger_credit,2030,EDU-6,0,0.1,0.1
+mixed_larger_credit,2030,RST-NIH,0,3.698,3.698
+mixed_larger_credit,2030,RST-NSF,0,0.521,0.521
+mixed_larger_credit,2030,RST-CORPS,0,1.693,1.693
 mixed_larger_credit,2030,G1,87.998,0,-87.998
 mixed_larger_credit,2030,H1b,41.446,0,-41.446
 mixed_larger_credit,2030,G3,24.868,0,-24.868
@@ -44418,6 +45393,9 @@ mixed_larger_credit,2031,EDU-5.04,0,5.703,5.703
 mixed_larger_credit,2031,EDU-5.06,0,0.391,0.391
 mixed_larger_credit,2031,EDU-6,0,0.25,0.25
 mixed_larger_credit,2031,EDU-10.03,0,0.296,0.296
+mixed_larger_credit,2031,RST-NIH,0,3.692,3.692
+mixed_larger_credit,2031,RST-NSF,0,0.522,0.522
+mixed_larger_credit,2031,RST-CORPS,0,1.69,1.69
 mixed_larger_credit,2031,G1,90.97,0,-90.97
 mixed_larger_credit,2031,H1b,42.962,0,-42.962
 mixed_larger_credit,2031,HX,49.308,0,-49.308
@@ -44539,6 +45517,9 @@ mixed_larger_credit,2032,EDU-5.04,0,5.918,5.918
 mixed_larger_credit,2032,EDU-5.06,0,0.406,0.406
 mixed_larger_credit,2032,EDU-6,0,0.25,0.25
 mixed_larger_credit,2032,EDU-10.03,0,0.307,0.307
+mixed_larger_credit,2032,RST-NIH,0,3.694,3.694
+mixed_larger_credit,2032,RST-NSF,0,0.52,0.52
+mixed_larger_credit,2032,RST-CORPS,0,1.69,1.69
 mixed_larger_credit,2032,G1,94.011,0,-94.011
 mixed_larger_credit,2032,H1b,44.617,0,-44.617
 mixed_larger_credit,2032,HX,68.407,0,-68.407
@@ -44664,6 +45645,9 @@ mixed_larger_credit,2033,EDU-5.04,0,6.142,6.142
 mixed_larger_credit,2033,EDU-5.06,0,0.421,0.421
 mixed_larger_credit,2033,EDU-6,0,0.1,0.1
 mixed_larger_credit,2033,EDU-10.03,0,0.318,0.318
+mixed_larger_credit,2033,RST-NIH,0,3.708,3.708
+mixed_larger_credit,2033,RST-NSF,0,0.527,0.527
+mixed_larger_credit,2033,RST-CORPS,0,1.697,1.697
 mixed_larger_credit,2033,G1,96.954,0,-96.954
 mixed_larger_credit,2033,H1b,46.472,0,-46.472
 mixed_larger_credit,2033,HX,221.029,0,-221.029
@@ -44789,6 +45773,9 @@ mixed_larger_credit,2034,EDU-5.04,0,6.374,6.374
 mixed_larger_credit,2034,EDU-5.06,0,0.437,0.437
 mixed_larger_credit,2034,EDU-6,0,0.1,0.1
 mixed_larger_credit,2034,EDU-10.03,0,0.33,0.33
+mixed_larger_credit,2034,RST-NIH,0,3.703,3.703
+mixed_larger_credit,2034,RST-NSF,0,0.533,0.533
+mixed_larger_credit,2034,RST-CORPS,0,1.704,1.704
 mixed_larger_credit,2034,G1,99.377,0,-99.377
 mixed_larger_credit,2034,H1b,48.443,0,-48.443
 mixed_larger_credit,2034,HX,440.548,0,-440.548
@@ -44914,6 +45901,9 @@ mixed_larger_credit,2035,EDU-5.04,0,6.614,6.614
 mixed_larger_credit,2035,EDU-5.06,0,0.453,0.453
 mixed_larger_credit,2035,EDU-6,0,0.2,0.2
 mixed_larger_credit,2035,EDU-10.03,0,0.343,0.343
+mixed_larger_credit,2035,RST-NIH,0,3.714,3.714
+mixed_larger_credit,2035,RST-NSF,0,0.539,0.539
+mixed_larger_credit,2035,RST-CORPS,0,1.704,1.704
 mixed_larger_credit,2035,G1,101.744,0,-101.744
 mixed_larger_credit,2035,H1a,37.337,0,-37.337
 mixed_larger_credit,2035,H1b,50.544,0,-50.544
@@ -45041,6 +46031,9 @@ mixed_larger_credit,2036,EDU-5.02,0,8.59,8.59
 mixed_larger_credit,2036,EDU-5.04,0,6.864,6.864
 mixed_larger_credit,2036,EDU-5.06,0,0.471,0.471
 mixed_larger_credit,2036,EDU-10.03,0,0.356,0.356
+mixed_larger_credit,2036,RST-NIH,0,3.693,3.693
+mixed_larger_credit,2036,RST-NSF,0,0.541,0.541
+mixed_larger_credit,2036,RST-CORPS,0,1.696,1.696
 mixed_larger_credit,2036,G1,106.12,0,-106.12
 mixed_larger_credit,2036,H1a,51.667,0,-51.667
 mixed_larger_credit,2036,H1b,52.742,0,-52.742
@@ -45166,6 +46159,9 @@ mixed_larger_credit,2037,EDU-5.02,0,8.269,8.269
 mixed_larger_credit,2037,EDU-5.04,0,7.123,7.123
 mixed_larger_credit,2037,EDU-5.06,0,0.488,0.488
 mixed_larger_credit,2037,EDU-10.03,0,0.369,0.369
+mixed_larger_credit,2037,RST-NIH,0,3.778,3.778
+mixed_larger_credit,2037,RST-NSF,0,0.553,0.553
+mixed_larger_credit,2037,RST-CORPS,0,1.735,1.735
 mixed_larger_credit,2037,G1,109.823,0,-109.823
 mixed_larger_credit,2037,H1a,53.615,0,-53.615
 mixed_larger_credit,2037,H1b,55.079,0,-55.079
@@ -45291,6 +46287,9 @@ mixed_larger_credit,2038,EDU-5.02,0,7.939,7.939
 mixed_larger_credit,2038,EDU-5.04,0,7.392,7.392
 mixed_larger_credit,2038,EDU-5.06,0,0.507,0.507
 mixed_larger_credit,2038,EDU-10.03,0,0.383,0.383
+mixed_larger_credit,2038,RST-NIH,0,3.865,3.865
+mixed_larger_credit,2038,RST-NSF,0,0.566,0.566
+mixed_larger_credit,2038,RST-CORPS,0,1.775,1.775
 mixed_larger_credit,2038,G1,113.782,0,-113.782
 mixed_larger_credit,2038,H1a,55.642,0,-55.642
 mixed_larger_credit,2038,H1b,57.575,0,-57.575
@@ -45415,6 +46414,9 @@ mixed_larger_credit,2039,EDU-5.02,0,7.6,7.6
 mixed_larger_credit,2039,EDU-5.04,0,7.67,7.67
 mixed_larger_credit,2039,EDU-5.06,0,0.526,0.526
 mixed_larger_credit,2039,EDU-10.03,0,0.398,0.398
+mixed_larger_credit,2039,RST-NIH,0,3.954,3.954
+mixed_larger_credit,2039,RST-NSF,0,0.579,0.579
+mixed_larger_credit,2039,RST-CORPS,0,1.816,1.816
 mixed_larger_credit,2039,G1,119.221,0,-119.221
 mixed_larger_credit,2039,H1a,57.739,0,-57.739
 mixed_larger_credit,2039,H1b,60.119,0,-60.119
@@ -45535,6 +46537,9 @@ mixed_larger_credit,2040,EDU-5.02,0,7.247,7.247
 mixed_larger_credit,2040,EDU-5.04,0,7.96,7.96
 mixed_larger_credit,2040,EDU-5.06,0,0.546,0.546
 mixed_larger_credit,2040,EDU-10.03,0,0.419,0.419
+mixed_larger_credit,2040,RST-NIH,0,4.047,4.047
+mixed_larger_credit,2040,RST-NSF,0,0.589,0.589
+mixed_larger_credit,2040,RST-CORPS,0,1.858,1.858
 mixed_larger_credit,2040,G1,124.521,0,-124.521
 mixed_larger_credit,2040,H1a,59.916,0,-59.916
 mixed_larger_credit,2040,H1b,62.719,0,-62.719
@@ -45655,6 +46660,9 @@ mixed_larger_credit,2041,EDU-5.02,0,6.888,6.888
 mixed_larger_credit,2041,EDU-5.04,0,8.261,8.261
 mixed_larger_credit,2041,EDU-5.06,0,0.566,0.566
 mixed_larger_credit,2041,EDU-10.03,0,0.434,0.434
+mixed_larger_credit,2041,RST-NIH,0,4.14,4.14
+mixed_larger_credit,2041,RST-NSF,0,0.602,0.602
+mixed_larger_credit,2041,RST-CORPS,0,1.9,1.9
 mixed_larger_credit,2041,G1,130.061,0,-130.061
 mixed_larger_credit,2041,H1a,62.182,0,-62.182
 mixed_larger_credit,2041,H1b,65.091,0,-65.091
@@ -45774,6 +46782,9 @@ mixed_larger_credit,2042,EDU-5.02,0,6.518,6.518
 mixed_larger_credit,2042,EDU-5.04,0,8.571,8.571
 mixed_larger_credit,2042,EDU-5.06,0,0.588,0.588
 mixed_larger_credit,2042,EDU-10.03,0,0.451,0.451
+mixed_larger_credit,2042,RST-NIH,0,4.235,4.235
+mixed_larger_credit,2042,RST-NSF,0,0.616,0.616
+mixed_larger_credit,2042,RST-CORPS,0,1.944,1.944
 mixed_larger_credit,2042,G1,135.263,0,-135.263
 mixed_larger_credit,2042,H1a,64.515,0,-64.515
 mixed_larger_credit,2042,H1b,67.533,0,-67.533
@@ -45893,6 +46904,9 @@ mixed_larger_credit,2043,EDU-5.02,0,6.138,6.138
 mixed_larger_credit,2043,EDU-5.04,0,8.892,8.892
 mixed_larger_credit,2043,EDU-5.06,0,0.61,0.61
 mixed_larger_credit,2043,EDU-10.03,0,0.468,0.468
+mixed_larger_credit,2043,RST-NIH,0,4.332,4.332
+mixed_larger_credit,2043,RST-NSF,0,0.63,0.63
+mixed_larger_credit,2043,RST-CORPS,0,1.989,1.989
 mixed_larger_credit,2043,G1,140.774,0,-140.774
 mixed_larger_credit,2043,H1a,66.931,0,-66.931
 mixed_larger_credit,2043,H1b,70.062,0,-70.062
@@ -46012,6 +47026,9 @@ mixed_larger_credit,2044,EDU-5.02,0,5.747,5.747
 mixed_larger_credit,2044,EDU-5.04,0,9.223,9.223
 mixed_larger_credit,2044,EDU-5.06,0,0.632,0.632
 mixed_larger_credit,2044,EDU-10.03,0,0.485,0.485
+mixed_larger_credit,2044,RST-NIH,0,4.432,4.432
+mixed_larger_credit,2044,RST-NSF,0,0.645,0.645
+mixed_larger_credit,2044,RST-CORPS,0,2.034,2.034
 mixed_larger_credit,2044,G1,146.49,0,-146.49
 mixed_larger_credit,2044,H1a,69.428,0,-69.428
 mixed_larger_credit,2044,H1b,72.676,0,-72.676
@@ -46131,6 +47148,9 @@ mixed_larger_credit,2045,EDU-5.02,0,5.345,5.345
 mixed_larger_credit,2045,EDU-5.04,0,9.564,9.564
 mixed_larger_credit,2045,EDU-5.06,0,0.656,0.656
 mixed_larger_credit,2045,EDU-10.03,0,0.503,0.503
+mixed_larger_credit,2045,RST-NIH,0,4.534,4.534
+mixed_larger_credit,2045,RST-NSF,0,0.66,0.66
+mixed_larger_credit,2045,RST-CORPS,0,2.081,2.081
 mixed_larger_credit,2045,G1,152.502,0,-152.502
 mixed_larger_credit,2045,H1a,71.994,0,-71.994
 mixed_larger_credit,2045,H1b,75.362,0,-75.362
@@ -46250,6 +47270,9 @@ mixed_larger_credit,2046,EDU-5.02,0,4.932,4.932
 mixed_larger_credit,2046,EDU-5.04,0,9.913,9.913
 mixed_larger_credit,2046,EDU-5.06,0,0.68,0.68
 mixed_larger_credit,2046,EDU-10.03,0,0.521,0.521
+mixed_larger_credit,2046,RST-NIH,0,4.638,4.638
+mixed_larger_credit,2046,RST-NSF,0,0.675,0.675
+mixed_larger_credit,2046,RST-CORPS,0,2.129,2.129
 mixed_larger_credit,2046,G1,159.679,0,-159.679
 mixed_larger_credit,2046,H1a,74.618,0,-74.618
 mixed_larger_credit,2046,H1b,78.109,0,-78.109
@@ -46368,6 +47391,9 @@ mixed_larger_credit,2047,EDU-5.02,0,4.508,4.508
 mixed_larger_credit,2047,EDU-5.04,0,10.273,10.273
 mixed_larger_credit,2047,EDU-5.06,0,0.704,0.704
 mixed_larger_credit,2047,EDU-10.03,0,0.54,0.54
+mixed_larger_credit,2047,RST-NIH,0,4.745,4.745
+mixed_larger_credit,2047,RST-NSF,0,0.69,0.69
+mixed_larger_credit,2047,RST-CORPS,0,2.178,2.178
 mixed_larger_credit,2047,G1,165.989,0,-165.989
 mixed_larger_credit,2047,H1a,77.326,0,-77.326
 mixed_larger_credit,2047,H1b,80.944,0,-80.944
@@ -46486,6 +47512,9 @@ mixed_larger_credit,2048,EDU-5.02,0,4.072,4.072
 mixed_larger_credit,2048,EDU-5.04,0,10.643,10.643
 mixed_larger_credit,2048,EDU-5.06,0,0.73,0.73
 mixed_larger_credit,2048,EDU-10.03,0,0.56,0.56
+mixed_larger_credit,2048,RST-NIH,0,4.854,4.854
+mixed_larger_credit,2048,RST-NSF,0,0.706,0.706
+mixed_larger_credit,2048,RST-CORPS,0,2.228,2.228
 mixed_larger_credit,2048,G1,172.38,0,-172.38
 mixed_larger_credit,2048,H1a,80.117,0,-80.117
 mixed_larger_credit,2048,H1b,83.865,0,-83.865
@@ -46604,6 +47633,9 @@ mixed_larger_credit,2049,EDU-5.02,0,3.624,3.624
 mixed_larger_credit,2049,EDU-5.04,0,11.026,11.026
 mixed_larger_credit,2049,EDU-5.06,0,0.756,0.756
 mixed_larger_credit,2049,EDU-10.03,0,0.58,0.58
+mixed_larger_credit,2049,RST-NIH,0,4.966,4.966
+mixed_larger_credit,2049,RST-NSF,0,0.722,0.722
+mixed_larger_credit,2049,RST-CORPS,0,2.279,2.279
 mixed_larger_credit,2049,G1,179.129,0,-179.129
 mixed_larger_credit,2049,H1a,82.996,0,-82.996
 mixed_larger_credit,2049,H1b,86.879,0,-86.879
@@ -46722,6 +47754,9 @@ mixed_larger_credit,2050,EDU-5.02,0,3.163,3.163
 mixed_larger_credit,2050,EDU-5.04,0,11.419,11.419
 mixed_larger_credit,2050,EDU-5.06,0,0.783,0.783
 mixed_larger_credit,2050,EDU-10.03,0,0.601,0.601
+mixed_larger_credit,2050,RST-NIH,0,5.08,5.08
+mixed_larger_credit,2050,RST-NSF,0,0.739,0.739
+mixed_larger_credit,2050,RST-CORPS,0,2.332,2.332
 mixed_larger_credit,2050,G1,186.238,0,-186.238
 mixed_larger_credit,2050,H1a,85.958,0,-85.958
 mixed_larger_credit,2050,H1b,89.98,0,-89.98
@@ -46840,6 +47875,9 @@ mixed_larger_credit,2051,EDU-5.02,0,3.276,3.276
 mixed_larger_credit,2051,EDU-5.04,0,11.825,11.825
 mixed_larger_credit,2051,EDU-5.06,0,0.811,0.811
 mixed_larger_credit,2051,EDU-10.03,0,0.622,0.622
+mixed_larger_credit,2051,RST-NIH,0,5.197,5.197
+mixed_larger_credit,2051,RST-NSF,0,0.756,0.756
+mixed_larger_credit,2051,RST-CORPS,0,2.385,2.385
 mixed_larger_credit,2051,G1,193.145,0,-193.145
 mixed_larger_credit,2051,H1a,89.009,0,-89.009
 mixed_larger_credit,2051,H1b,93.173,0,-93.173
@@ -46958,6 +47996,9 @@ mixed_larger_credit,2052,EDU-5.02,0,3.391,3.391
 mixed_larger_credit,2052,EDU-5.04,0,12.243,12.243
 mixed_larger_credit,2052,EDU-5.06,0,0.839,0.839
 mixed_larger_credit,2052,EDU-10.03,0,0.644,0.644
+mixed_larger_credit,2052,RST-NIH,0,5.316,5.316
+mixed_larger_credit,2052,RST-NSF,0,0.773,0.773
+mixed_larger_credit,2052,RST-CORPS,0,2.44,2.44
 mixed_larger_credit,2052,G1,200.127,0,-200.127
 mixed_larger_credit,2052,H1a,92.156,0,-92.156
 mixed_larger_credit,2052,H1b,96.467,0,-96.467
@@ -47076,6 +48117,9 @@ mixed_larger_credit,2053,EDU-5.02,0,3.511,3.511
 mixed_larger_credit,2053,EDU-5.04,0,12.675,12.675
 mixed_larger_credit,2053,EDU-5.06,0,0.869,0.869
 mixed_larger_credit,2053,EDU-10.03,0,0.667,0.667
+mixed_larger_credit,2053,RST-NIH,0,5.439,5.439
+mixed_larger_credit,2053,RST-NSF,0,0.791,0.791
+mixed_larger_credit,2053,RST-CORPS,0,2.496,2.496
 mixed_larger_credit,2053,G1,207.189,0,-207.189
 mixed_larger_credit,2053,H1a,95.408,0,-95.408
 mixed_larger_credit,2053,H1b,99.872,0,-99.872
@@ -47194,6 +48238,9 @@ mixed_larger_credit,2054,EDU-5.02,0,3.635,3.635
 mixed_larger_credit,2054,EDU-5.04,0,13.121,13.121
 mixed_larger_credit,2054,EDU-5.06,0,0.9,0.9
 mixed_larger_credit,2054,EDU-10.03,0,0.69,0.69
+mixed_larger_credit,2054,RST-NIH,0,5.564,5.564
+mixed_larger_credit,2054,RST-NSF,0,0.809,0.809
+mixed_larger_credit,2054,RST-CORPS,0,2.554,2.554
 mixed_larger_credit,2054,G1,214.487,0,-214.487
 mixed_larger_credit,2054,H1a,98.769,0,-98.769
 mixed_larger_credit,2054,H1b,103.389,0,-103.389
@@ -47312,6 +48359,9 @@ mixed_larger_credit,2055,EDU-5.02,0,3.763,3.763
 mixed_larger_credit,2055,EDU-5.04,0,13.583,13.583
 mixed_larger_credit,2055,EDU-5.06,0,0.931,0.931
 mixed_larger_credit,2055,EDU-10.03,0,0.715,0.715
+mixed_larger_credit,2055,RST-NIH,0,5.692,5.692
+mixed_larger_credit,2055,RST-NSF,0,0.828,0.828
+mixed_larger_credit,2055,RST-CORPS,0,2.613,2.613
 mixed_larger_credit,2055,G1,222.207,0,-222.207
 mixed_larger_credit,2055,H1a,102.245,0,-102.245
 mixed_larger_credit,2055,H1b,107.028,0,-107.028
@@ -47430,6 +48480,9 @@ mixed_larger_credit,2056,EDU-5.02,0,3.895,3.895
 mixed_larger_credit,2056,EDU-5.04,0,14.061,14.061
 mixed_larger_credit,2056,EDU-5.06,0,0.964,0.964
 mixed_larger_credit,2056,EDU-10.03,0,0.74,0.74
+mixed_larger_credit,2056,RST-NIH,0,5.823,5.823
+mixed_larger_credit,2056,RST-NSF,0,0.847,0.847
+mixed_larger_credit,2056,RST-CORPS,0,2.673,2.673
 mixed_larger_credit,2056,G1,231.09,0,-231.09
 mixed_larger_credit,2056,H1a,105.846,0,-105.846
 mixed_larger_credit,2056,H1b,110.797,0,-110.797

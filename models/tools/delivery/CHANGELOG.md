@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-delivery`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.20.0 (2026-12-20)
+
+The program stances' restores (`DEC-2026-12-19-01`, `-03`): the whole budget the model reads carries RST-NIH, RST-NSF and RST-CORPS, about $6B a year, sorted in `spending_sort.csv` as research grants (mostly purchases) and civil works (half building). No code or interface change.
+- **Results:** staffing and capacity paths unchanged; the economy block's outlays follow the plan.
+
 ## 0.19.0 (2026-12-19)
 
 Booking 3, the HS3-G6 joint re-estimate with G6's option D and its pay-fors (`DEC-2026-12-17-04`, `DEC-2026-12-18-01`, `-02`): the whole budget the model reads follows the booked plan (receipts only). No code or interface change.

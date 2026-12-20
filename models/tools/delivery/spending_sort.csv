@@ -186,3 +186,6 @@ EDU-5.06,outlay,1,0,0,0,0,0,0,0,0,0,0,grants and loan relief to students and fam
 EDU-6,outlay,0,0.3,0.7,0,0,0,0,0,0,0,0,"judgment: agency staff, with about three tenths for systems and contracts"
 EDU-10.03,outlay,0,1,0,0,0,0,0,0,0,0,0,services bought from providers or grantees
 EDU-5.05,revenue,0,0,0,0,0,0,0,0,0,1,0,"a credit on the income tax for families with students in the child credit's range, sorted with the broad-based income tax lines (EDU-5.05)"
+RST-NIH,outlay,0,0.8,0.15,0.05,0,0,0,0,0,0,0,"judgment: about four fifths extramural research grants and contracts (services bought from grantees), the rest NIH's own scientists and staff and its buildings (DEC-2026-12-19-01)"
+RST-NSF,outlay,0,0.85,0.05,0.1,0,0,0,0,0,0,0,"judgment: research and education grants (services bought from grantees), with about a tenth for major facilities and a little for agency operations (DEC-2026-12-19-01)"
+RST-CORPS,outlay,0,0.25,0.25,0.5,0,0,0,0,0,0,0,"judgment: about half construction and major rehabilitation by contract, a quarter the Corps' own staff (operation, maintenance, the Regulatory Program), a quarter other contracted services (DEC-2026-12-19-01)"

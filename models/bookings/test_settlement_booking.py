@@ -171,9 +171,10 @@ class SettlementBooking(unittest.TestCase):
         # Option D on G6 (DEC-2026-12-18-01) is paid partly by S23's quarter point (DEC-2026-12-18-02), a revision item, so
         # without the revision items FY2041 falls about $2B short; it closes from FY2042 (FY2041 before). With #730's review
         # fixes (the estate step's deduction on the gains tax paid and on its own scored path; GX on G6's change by year) FY2041 is
-        # about $7.3B short; it still closes from FY2042.
+        # about $7.3B short; it still closes from FY2042. With the NIH, NSF and Corps restores (DEC-2026-12-19-01, -03; about
+        # +$6.5B in FY2041) FY2041 is about $13.9B short; it still closes from FY2042.
         self.assertTrue(all(alone[y] <= 0.05 for y in range(2042, 2057)))
-        self.assertTrue(alone[2041] < 8)
+        self.assertTrue(alone[2041] < 15)
         self.assertTrue(all(alone[y] - ssp[y] <= 0.05 for y in range(2042, 2057)))
         # The rate's own check, on the settlement before G24 B and PH-3 (step 7's package). Step 7 booked 3.80% as the
         # lowest closing rate and G16 B (DEC-2026-11-25-02) held it to FY2040; since December 1's S18 and S19 the step 7
