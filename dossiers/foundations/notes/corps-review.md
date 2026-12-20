@@ -46,7 +46,7 @@ Role: the review Espen asked for on December 20, 2026 (`DEC-2026-12-20-03`): wha
 - **The 2021 infrastructure law** gave $17.1B, of which $11.6B was construction, mostly in FY2022 [CRS IN11723, via #735]. As it spends out, construction outlays run about $4.5-5.0B a year in FY2024-28 and then fall back (the ledger). By January 2029 most of it is spent; the drop-off is the "cliff" option C partly fills.
 - **Withheld and unspent money.** During the October 2025 shutdown, OMB announced a pause on "over $11 billion in lower-priority projects". In February 2026 the Assistant Secretary told Congress that $45B was appropriated but not spent, and that USACE must "be better at executing the funding" [SRC-6606]. This is executive-branch testimony from 2026 and partly a result of the administration's own pause, so it gets the extra skepticism `DEC-2026-10-30-01` asks for. The order of magnitude fits the Corps' own 36% spend rate (#735).
 
-**Staff.** About 26,000 civilians in civil works (FY2025 financial report, via #735). The Regulatory Program normally has about 1,300; an estimated 15-30% left in 2025 [SRC-6612]. That estimate comes from a former program chief quoted in the press; the Corps said it had no count. About 1,068 Corps employees were offered buyouts in March 2025. No official departure count is published (`baaja_agencies.csv`, row `corps`).
+**Staff.** About 26,000 civilians in civil works (FY2025 financial report, via #735). The Regulatory Program normally has about 1,300; an estimated 15-30% left in 2025 [SRC-6612]. That estimate comes from a former program chief quoted in the press; the Corps said it had no count. No official departure count is published (`baaja_agencies.csv`, row `corps`, uses the same press estimate).
 
 **How projects are authorized, funded and shared** [SRC-6607]:
 - A project needs two authorizations from Congress, a study and then construction, nearly always in a biennial Water Resources Development Act (WRDA), and appropriations for each.
@@ -206,7 +206,7 @@ These are questions for Espen, below, not changes. The booking worker books C as
 ## Questions for Espen
 
 1. **Option C's construction money: repair first?** Ask the work plan to fund rehabilitation of existing locks, dams and levees and dam-safety work before new projects, inside C's booked amount. *Recommended: yes* (no cost).
-2. **Option C's third year of permit hiring.** Keep it automatic, or let the FY2032 tranche wait on a first-year read of district permit counts and the NAPA workforce study? *Recommended: wait on the read* (no cost; a review trigger, not a gate).
+2. **Option C's third year of permit hiring.** Keep it automatic, or let the FY2032 tranche wait on a first-year read of district permit counts and the NAPA workforce study? *Recommended: wait on the read* (no cost). This is a hold on one tranche until the read is in: the tranche goes ahead unless the counts show staff are not the binding limit.
 3. **Fund ESA consultation staff** (BAAJA sec. 1307, $150M a year from FY2030, carried past FY2031)? *Recommended: yes*, about +0.01 point (estimate).
 4. **Open CLI-7K's large competitive projects to Corps flood projects**, and apply CLI-8.01's flood standard to Corps design? *Recommended: yes to both* (no booked cost).
 5. **Clocks for Corps section 408 permissions for all public infrastructure**, and general permits for the plan's grid and shoreline work at the 2031 reissuance? *Recommended: yes* (no cost).
