@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""restorations.py: existing programs with no plan row, restored to their FY2024 real funding (DEC-2026-12-01-18).
+"""restorations.py: existing programs with no plan row, restored to their FY2024 real funding (DEC-2026-12-01-18, DEC-2026-12-19-01).
 
 Role: books Espen's December 1 answer B1 ("B: restore FY2024 real levels" — "or fold in where it makes sense for the
 project's intent and designs"), with FY2024 as the base year (`DEC-2026-12-01-15`) and TANF kept and refocused
-(`DEC-2026-12-02-01`). Status: booked (queued bookings, December 2026). Each program's row is the gap between its
+(`DEC-2026-12-02-01`). Status: booked (queued bookings, December 2026; NIH, NSF and the Corps, stage I owed item 1, December 20). Each program's row is the gap between its
 FY2024 funding in real terms and CBO's February 2026 baseline, from FY2030, the plan's first full budget year (FY2029
 is the full-year bill after the CR, APP-29's placeholder). Nothing is cut: a year where the baseline is above the
 FY2024 real level books zero.
@@ -16,6 +16,12 @@ FY2024 real level books zero.
 | TANF | Restored and kept (DEC-2026-12-02-01; the memo is `dossiers/secure-floor/notes/tanf-with-the-child-benefit.md`) | RST-TANF |
 | Child care entitlement | Folded in already: FAM-2.04 keeps CCDF as an indexed block grant for children 5-12 and nets its under-5 money into the guarantee (`dossiers/care/6bcd-cost.md`) | none (FAM-2) |
 | Social Services Block Grant | Restored | RST-SSBG |
+| NIH | Restored (`DEC-2026-12-19-01`; booked on Espen's OK with no offset now, `DEC-2026-12-19-03`) | RST-NIH |
+| National Science Foundation | Restored (`DEC-2026-12-19-01`, `-03`) | RST-NSF |
+| Corps of Engineers, civil works | Restored (`DEC-2026-12-19-01`, `-03`); its expansion beyond the restore (`DEC-2026-12-19-02`) is priced for Espen and not booked here | RST-CORPS |
+
+The last three are the costly program stances of `DEC-2026-12-19-01` (`program-stances.csv`, `stances.py`), each priced
+on its whole program group (`groups.csv`), so the row books exactly the stance's cost.
 
 Method (`gaps()`):
 - **The level is budget authority**, what Congress provides (the explorer's and the insights note's "funding"), from
@@ -48,20 +54,33 @@ W = list(range(2030, 2040))
 GROW = "cpi"
 AFTER_LAST = 2050          # fiscal-after.csv's last column: the fixed programs' gap after the window (RF-493)
 
-# (row, label, selector on the explorer, fixed amount in law (flat nominal) or discretionary (grows with prices), category)
+# (row, label, selector on the explorer, fixed amount in law (flat nominal) or discretionary (grows with prices), category,
+#  CBO account line, its title, the decisions, the ledger domain)
+Q = "DEC-2026-12-01-18"
+S19 = "DEC-2026-12-19-01;DEC-2026-12-19-03"
 PROGRAMS = [
     ("RST-HS", "Head Start restored to its FY2024 real funding (DEC-2026-12-01-18)",
      ("group", "PRG-HEAD-START"), "discretionary", "out_disc_nondefense",
-     "CBO-075-1536-0-1-506-D-NDF", "Head Start's share of Children and Families Services Programs"),
+     "CBO-075-1536-0-1-506-D-NDF", "Head Start's share of Children and Families Services Programs", Q, "Family"),
     ("RST-LIHEAP", "LIHEAP's block grant restored to its FY2024 real funding (DEC-2026-12-01-18)",
      ("acct", "075-1502:discretionary"), "discretionary", "out_disc_nondefense",
-     "CBO-075-1502-0-1-609-D-NDF", "Low income home energy assistance"),
+     "CBO-075-1502-0-1-609-D-NDF", "Low income home energy assistance", Q, "Family"),
     ("RST-TANF", "TANF's block grant restored to its FY2024 real funding, kept and refocused (DEC-2026-12-01-18, DEC-2026-12-02-01)",
      ("acct", "075-1552:mandatory"), "fixed", "out_other_mandatory",
-     "CBO-075-1552-0-1-609-M-OTH", "Temporary assistance for needy families"),
+     "CBO-075-1552-0-1-609-M-OTH", "Temporary assistance for needy families", Q, "Family"),
     ("RST-SSBG", "The Social Services Block Grant restored to its FY2024 real funding (DEC-2026-12-01-18)",
      ("acct", "075-1534:mandatory"), "fixed", "out_other_mandatory",
-     "CBO-075-1534-0-1-506-M-OTH", "Social services block grant"),
+     "CBO-075-1534-0-1-506-M-OTH", "Social services block grant", Q, "Family"),
+    ("RST-NIH", "NIH restored to its FY2024 real funding, on budget authority (DEC-2026-12-19-01, -03)",
+     ("group", "PRG-NIH"), "discretionary", "out_disc_nondefense",
+     "policy-accounts.csv", "NIH's institutes and centers, pro rata", S19, "Health"),
+    ("RST-NSF", "The National Science Foundation restored to its FY2024 real funding, on budget authority (DEC-2026-12-19-01, -03)",
+     ("group", "PRG-NSF"), "discretionary", "out_disc_nondefense",
+     "policy-accounts.csv", "NSF's nondefense accounts, pro rata", S19, "Capacity"),
+    ("RST-CORPS", "The Corps of Engineers' civil works restored to their FY2024 real funding, on budget authority "
+     "(DEC-2026-12-19-01, -03; the expansion, DEC-2026-12-19-02, is not booked here)",
+     ("group", "PRG-CORPS-CIVIL-WORKS"), "discretionary", "out_disc_nondefense",
+     "policy-accounts.csv", "the Corps' nondefense civil works accounts, pro rata", S19, "Climate"),
 ]
 NOT_BOOKED = {"WIC": ("acct", "012-3510:discretionary")}
 
@@ -167,22 +186,26 @@ NOTE = ("restorations.py (DEC-2026-12-01-18): the gap between FY2024's budget au
 
 def write_inputs(b):
     led, prof, yrs, spec, after = [], [], [], [], []
-    for rid, label, sel, how, cat, _, _ in PROGRAMS:
+    for rid, label, sel, how, cat, _, _, dec, domain in PROGRAMS:
         r = b["rows"][rid]
         disc = cat == "out_disc_nondefense"
-        led.append(dict(id=rid, legacy_id="—", bill=label, domain="Family",
+        decs = dec.replace(";", ", ")
+        led.append(dict(id=rid, legacy_id="—", bill=label, domain=domain,
                         source="models/bookings/restorations.py", rail="APPROPS" if disc else "R2",
                         channel="General fund", cost_lo=f"{r['mid']:.4f}", cost_mid=f"{r['mid']:.4f}",
                         cost_hi=f"{r['mid']:.4f}", own_revenue_mid="0", basis="estimate",
-                        note=("Queued bookings (DEC-2026-12-01-18, FY2024 base DEC-2026-12-01-15): FY2024's budget "
+                        note=(("Queued bookings (DEC-2026-12-01-18, FY2024 base DEC-2026-12-01-15)" if dec == Q else
+                               "Program stance (%s; Espen's OK with no offset now)" % decs) +
+                              ": FY2024's budget "
                               "authority, $%.2fB in FY2026 dollars, restored in real terms from FY2030; the gap to CBO's "
                               "February 2026 account baseline; zero where the baseline is higher" % r["real24"]),
                         floor_days="0", felt_months="12", durability="70", target="2029-12" if disc else "2029-summer"))
         prof.append(dict(table="bill", id=rid, cat=cat, start="", ramp="1", grow=GROW, end="", perm=f"{r['perm']:.6f}",
                          fade="", unified_zero="",
                          basis="FY2024's real funding less CBO's baseline (fiscal-years.csv; restorations.py); perm "
-                               "fitted so FY2040 is the gap's, then prices (DEC-2026-12-01-18)"))
-        yrs.append({"id": rid, **{f"y{y}": f"{v:g}" for y, v in zip(W, r["years"])}, "note": NOTE})
+                               "fitted so FY2040 is the gap's, then prices (%s)" % decs))
+        yrs.append({"id": rid, **{f"y{y}": f"{v:g}" for y, v in zip(W, r["years"])},
+                    "note": NOTE if dec == Q else NOTE.replace(Q, decs)})
         if how == "fixed":     # RF-493: a flat baseline, so the gap grows faster than prices; carried to FY2050
             after.append({"id": rid, **{f"y{y}": f"{v:.4f}" for y, v in r["after"].items()},
                           "note": "restorations.py (DEC-2026-12-01-18; RF-493): the gap to the flat baseline after the "
@@ -199,7 +222,7 @@ def write_inputs(b):
                          indexation_basis="model", expiry="none", expiry_basis="model",
                          continues_after_2039=f"{r['perm']:.6f}", fade="0.0", unified="same", asm_ids=ASM_D,
                          notes="Profile: FY2024's real funding less CBO's account baseline (fiscal-years.csv; "
-                               "models/bookings/restorations.py; DEC-2026-12-01-18)", **k))
+                               "models/bookings/restorations.py; %s)" % decs, **k))
     _patch(os.path.join(INPUTS, "ledger-bills.csv"), led)
     _patch(os.path.join(INPUTS, "fiscal-profiles.csv"), prof, match=("table", "bill"))
     _patch(os.path.join(INPUTS, "fiscal-years.csv"), yrs)
@@ -213,8 +236,8 @@ def main():
         print("%-11s FY2024 real $%.2fB; FY2030-39 $%.1fB; FY2030 %.2f, FY2035 %.2f, FY2039 %.2f, FY2040 %.2f; perm %.6f"
               % (rid, r["real24"], r["mid"] * 1000, r["years"][0], r["years"][5], r["years"][9], r["fy2040"], r["perm"]))
     tot = [sum(b["rows"][k]["years"][i] for k in b["rows"]) for i in range(10)]
-    print("All four: FY2030 $%.2fB, FY2030-39 $%.1fB, FY2040 $%.2fB" % (
-        tot[0], sum(tot), sum(r["fy2040"] for r in b["rows"].values())))
+    print("All %d: FY2030 $%.2fB, FY2030-39 $%.1fB, FY2040 $%.2fB" % (
+        len(b["rows"]), tot[0], sum(tot), sum(r["fy2040"] for r in b["rows"].values())))
     print("WIC: the baseline is above the FY2024 real level by at least $%.2fB a year (FY2030-36)" % b["wic_margin_bn"])
     if "--write" in sys.argv:
         write_inputs(b)

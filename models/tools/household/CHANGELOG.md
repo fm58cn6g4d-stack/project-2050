@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-household`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.23.0 (2026-12-20)
+
+The program stances' restores (`DEC-2026-12-19-01`, `-03`): the snapshot ledger carries RST-NIH, RST-NSF and RST-CORPS (NIH, NSF and the Corps of Engineers' civil works at FY2024 real funding). They are public goods with no household key, so no household line moves. No code or interface change.
+- **Results:** the plan-wide gap's middle reading is $7.54T (was $7.48T), $2.97T after the accepted items ($2.91T); B3, F2 and A2 unchanged.
+
 ## 0.22.0 (2026-12-19)
 
 Booking 3, the HS3-G6 joint re-estimate with G6's option D and its pay-fors (`DEC-2026-12-17-04`, `DEC-2026-12-18-01`, `-02`): the snapshot ledger follows the booked plan (G6, G6D and HS3L; C35 at a 50% rate; the surtax's third point at 1.25), and D3 puts G6 and G6D's heirs' share on the capital key (0.275, with the home cap portable as the review of #730 found it should be) with the spouse's deferral as their year shape. No code or interface change.

@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"), newest first. Status: current.
 
+## 0.31.0 (2026-12-20)
+
+The program stances' restores (`DEC-2026-12-19-01`, `-03`; stage I owed item 1): RST-NIH, RST-NSF and RST-CORPS, each the gap between its program group's FY2024 budget authority in real terms and CBO's February 2026 account baseline, booked through `models/bookings/restorations.py` as RST-HS is (outlays equal to the gap), and placed pro rata on each program's nondefense discretionary accounts (`policy-accounts.csv`). The reference results follow the booked plan. No code or interface change.
+- **Results:** the plan's FY2056 debt 100.65% of GDP (was 100.30% on main), FY2040 112.19% (112.04%).
+
 ## 0.30.0 (2026-12-19)
 
 Booking 3, the HS3-G6 joint re-estimate with G6's option D and its pay-fors (`DEC-2026-12-17-04`, `DEC-2026-12-18-01`, `-02`), with the review's fixes (G6 and G6D's collected share rising after FY2040 in `fiscal-after.csv`, now FY2040-56; the estate step's deduction on the gains tax paid; GX and C35 on their own annual paths): the reference results follow the booked plan. No code or interface change.
