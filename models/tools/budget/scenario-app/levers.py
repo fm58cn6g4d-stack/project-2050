@@ -270,7 +270,9 @@ POLICY_BILLS = {"FAM-1": "CHILD-BENEFIT", "FAM-1E": "CHILD-BENEFIT", "EDU-5": "P
 BILL_LINE = {"FAM-3": "LINE-PAID-LEAVE-ACTUAL-CONTRIBUTIONS-AND-BENE", "SS-1": "LINE-SS-ACTUAL-2031-START-HIGH-BASE-PACKAGE-A"}
 BILL_AREA = [  # (prefix, timing lever)
     ("HLT-", "T-HEALTH"), ("FAM-2", "T-CHILD-CARE"), ("INC-", "T-INCOME-SUPPORT"), ("RST-", "T-RESTORATIONS"),
-    ("EDU-", "T-EDUCATION"), ("CLI-", "T-CLIMATE"), ("HOU-", "T-HOUSING"), ("LAB-", "T-WORK"), ("AI-", "T-WORK"),
+    ("EDU-", "T-EDUCATION"), ("CLI-", "T-CLIMATE"),
+    ("XP-CORPS-", "T-CLIMATE"),   # the Corps' expansion beyond its restore (DEC-2026-12-20-02): permit staff and civil works
+    ("HOU-", "T-HOUSING"), ("LAB-", "T-WORK"), ("AI-", "T-WORK"),
     ("IMM-", "T-IMMIGRATION"), ("DEM-", "T-DEMOCRACY"), ("CRT-", "T-DEMOCRACY"), ("CAP-", "T-CAPACITY"),
     ("APP-", "T-CAPACITY"), ("MOV-", "T-TRANSPORT"), ("SS-", "T-SOCIAL-SECURITY"),
 ]
