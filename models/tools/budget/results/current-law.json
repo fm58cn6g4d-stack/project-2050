@@ -109,7 +109,7 @@
    "models/tools/budget/engine/funds-model.py": "b76d1a7583626c5c23a0b14e031e1dd318d9d5a58efbe37e6d7a1f02394c8fef",
    "models/tools/budget/engine/ledger-build.py": "8635198f5ed3c3b9a1b3d294bb7eb731147db4189ecc169559e18e9ddf164b02",
    "models/tools/budget/engine/window.py": "9b831c5d8c20c7ea3a972260413597a096cf56da3b3abb0ff916c5a22b451cf2",
-   "models/tools/budget/run.py": "ee2dc8be557b2f2c06157af566716d59a42f4afa4c2de4fcd1a74539629bee34",
+   "models/tools/budget/run.py": "730ba203c6d1b3897ddfbc5f553a2997e22277ad862040ac63e3ee8ee26a9431",
    "models/tools/inputs.py": "b3729bfe51f592a0b9540e0bd9fd2ab42081e439a470ed13ed6e97aa706df96b",
    "models/tools/scenarios.py": "0d174308e273072ca379ffe74b4195b21272e384438c1afa6624c4cf5f96a709",
    "models/tools/transportation/moving_america.py": "cf8ce89fb75b7b3978f65e7b6545e4ab5501feb80673b77b7e5c8ef02d4882aa",
@@ -193,7 +193,7 @@
    "models/tools/budget/reforms/current-law.json": "81095e57d652df66108f8e2333cb632feecc70b26397f1486fa2790a49576530"
   },
   "model_id": "MOD-budget",
-  "model_version": "0.30.0",
+  "model_version": "0.31.0",
   "price_basis": "nominal dollars",
   "scenarios": [
    "current-law"
