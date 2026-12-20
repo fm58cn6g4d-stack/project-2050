@@ -2,29 +2,23 @@
 
 Role: the live status of the plan (`charter/PLAN.md`, section 6): who is working, what is in motion, where each dossier stands, what comes next, known gaps and open questions for Espen. Only the lead edits it, folding in the "For the board" notes from workers' PRs (`DEC-2026-11-12-03`). Status: current. It holds no history: finished work is in Git and the PRs, decisions are in `charter/decisions.md`, and rules are in `charter/STANDARDS.md`.
 
-Updated December 20, 2026, about 03:40 UTC, by the Claude lead `session_01UQzgBsomZan4bpceaL1ydR`, at its handoff. The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
+Updated December 20, 2026, about 17:10 UTC, by the Claude lead `session_01UQzgBvPdaQ1gBeqdmtAVs9`, on taking over. The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
 
 ## Standing sessions
 
 | Role | Session | Title | Since |
 | --- | --- | --- | --- |
-| Lead | `session_01UQzgBsomZan4bpceaL1ydR`, handing over in this PR (see "Lead handoff" below). Its lineage depth is 5, so Espen starts the successor. Its last safety net `trig_012mroVzDbFSXy1HApnfkQXy` fires at 05:34 UTC on December 20; the new lead arms its own and disables that one | Project 2050: lead | December 18, about 17:22 UTC (handover from `session_01UQzgBta1MuLAsZHnFegYKR`, #728) |
-| Reviewer | `session_01UQzgBti9WCsQEkPhaz6rAw`, about 473,000 tokens at 03:30 UTC on December 20: hand it over before 600,000 | Project 2050: reviewer | December 18, about 16:53 UTC; task `trig_01SE3dGbRNnVoZFuBBd1d6ua` (minute 32, every three hours) |
+| Lead | `session_01UQzgBvPdaQ1gBeqdmtAVs9` (started by Espen; lineage depth 0; a 400,000-token window, so it hands over near 300,000) | Project 2050: lead | December 20, about 17:03 UTC (handover from `session_01UQzgBsomZan4bpceaL1ydR`, #732) |
+| Reviewer | `session_01UQzgBtdmKhRavHEwVMhnry` | Project 2050: reviewer | December 20, about 17:04 UTC; task `trig_014rRWgLtSMYoGbA8qWkqSHP` (minute 32, every three hours) |
 | Strategy | none live (`session_01UQzgBuA3EdnR7Dx4kUq1un` is archived) | | |
 
-### Lead handoff: December 20, about 03:40 UTC
+### In motion: December 20, about 17:10 UTC
 
-The outgoing lead `session_01UQzgBsomZan4bpceaL1ydR` is at about 420,000 tokens, close to its 525,000 handover point, at a natural boundary: the December 17 bookings are done, and Espen's December 19 answers are merged. Its lineage depth is 5 and no strategy session is live, so **Espen starts the new lead** with: "You are the new Project 2050 lead: follow the handoff in charter/PROGRESS.md and .claude/skills/sessions/SKILL.md."
-- **Active sessions:** only the reviewer `session_01UQzgBti9WCsQEkPhaz6rAw` (task `trig_01SE3dGbRNnVoZFuBBd1d6ua`). It was at about 473,000 tokens, so **hand it over soon**, before 600,000 (this skill, "Handing over the reviewer"). It has no outstanding change requests. No worker is running.
-  - Done, for Espen to archive:
-    - the HS3-G6 workers `session_01UQzgBx8S5vzJpTouZgWsxL` (handed off at about 628,000 tokens) and `session_01UQzgBxDqmyBRUq5LqdecTv` (finished #730);
-    - the stance-sheet worker `session_01UQzgBtYgysJcRNvX2zMGbP` (#727);
-    - the child-poverty worker `session_01UQzgBvKXH28tAQJxNKuQwv` (#729);
-    - the former lead `session_01UQzgBta1MuLAsZHnFegYKR`.
-- **Open PRs:** this one only.
-- **Scheduled:** the outgoing lead's safety net `trig_012mroVzDbFSXy1HApnfkQXy` (a lean check: open PRs, sessions, the cap, context, the scenario app's full-run requests; it re-arms about three hours out). The new lead re-arms its own with `send_later` and disables this one with `update_trigger` (`enabled: false`). Never delete it.
-- **Waiting on Espen:** nothing. Next to Espen: the Corps' expansion when it is priced (Owed item 1).
-- **Not in the repository:** nothing.
+- **Worker, report-back the lead:** `session_01UQzgBuddREpCKXozszYCtY` (Most capable), owed item 1, started 17:04 UTC: part A books the NIH, NSF and Corps restores (tier 3, `DEC-2026-12-19-01`, `-03`); part B is a priced options sheet for the Corps' expansion (routine, `-02`). Branches `claude/stance-restores` and `claude/corps-expansion-options`.
+- **Open PRs:** this board PR only.
+- **Scheduled:** the lead's safety net `trig_01JqEYcEC2ro8qgVBYXiGgnZ` (20:04 UTC; it re-arms about three hours out and runs the scenario app's full-run requests); the reviewer's task above. Disabled, never deleted: the outgoing lead's `trig_01WppwS4Vg2ALtTb2r83wmjr` and the old reviewer's `trig_01SE3dGbRNnVoZFuBBd1d6ua`.
+- **Next, once item 1's booking lands:** owed item 2 (the scenario app's C43 and HS3 cards and `top_income.py`'s check), then the republish. Item 2 waits so the two don't regenerate the same outputs at once.
+- **Waiting on Espen:** nothing yet. Next to Espen: the Corps' expansion options, then part A's label.
 
 ### Lead picture: December 20, about 03:40 UTC
 
@@ -167,6 +161,7 @@ The page artifacts are owned by Espen's account; a new lead can republish them.
 - `charter/rules-in-force.md` has a 1,200-word limit; keep decision-status notes short.
 
 **Former standing sessions** (the most recent; earlier ones are in this file's Git history):
+- Reviewer `session_01UQzgBti9WCsQEkPhaz6rAw`: PRs #726 to #732, December 18-20 (handed over December 20 at about 17:04 UTC, at about 505,000 tokens; its task `trig_01SE3dGbRNnVoZFuBBd1d6ua` is disabled; no outstanding change requests).
 - Lead `session_01UQzgBsomZan4bpceaL1ydR`: December 18-20. It covered the #728 handover; Espen's choice of option D with its two pay-fors (#725); booking 3 (#730: two workers, one handoff on context, seven Codex pricing fixes); the scenario app's republish (version 28); Espen's December 19 answers on the stance sheet and child poverty (#731); and this handoff. It handed over at about 420,000 tokens.
 - Lead `session_01UQzgBta1MuLAsZHnFegYKR`: December 17-18. It covered the #724 handover; #723's merge (EDU-10.03 and the fuel-tax dates) and its label; splitting HS3-G6 out for Espen on the B3 breach; Espen's December 18 answers and option D (#725, on hold); two worker handovers on context (the booking worker at about 761,000 tokens); one reviewer handover; the stance-sheet worker's start; the scenario app's version 27; board PR #726 and this handoff. It handed over at about 513,000 tokens.
 - Reviewer `session_01UQzgBw8HPNLd6U5kHeahxU`: PRs #721 to #725, December 17-18 (handed over December 18 at about 16:53 UTC, at about 503,000 tokens; its task `trig_011S6L5FfXg9gLpHcM5AJ47u` is disabled; no outstanding change requests).
