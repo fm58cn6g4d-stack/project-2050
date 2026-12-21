@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-household`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.25.0 (2026-12-21)
+
+The consultation staff (`DEC-2026-12-21-04`): the snapshot ledger carries XP-ESA-CONSULT and XP-NMFS-PERMIT (ESA consultation and NOAA Fisheries' permitting staff). They are public goods with no household key, so no household line moves. No code or interface change.
+- **Results:** the plan-wide gap's middle reading is $7.58T (was $7.57T), $3.01T after the accepted items ($3.00T); B3, F2 and A2 unchanged.
+
 ## 0.24.0 (2026-12-21)
 
 The Corps' expansion, option C (`DEC-2026-12-20-02`): the snapshot ledger carries XP-CORPS-REG and XP-CORPS-BLD (more permit staff and civil works construction). They are public goods with no household key, so no household line moves. No code or interface change.

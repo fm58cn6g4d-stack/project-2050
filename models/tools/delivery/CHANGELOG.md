@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-delivery`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.22.0 (2026-12-21)
+
+The consultation staff (`DEC-2026-12-21-04`): the whole budget the model reads carries XP-ESA-CONSULT and XP-NMFS-PERMIT, about $0.25B in FY2040, sorted in `spending_sort.csv` as public pay (the services' consultation biologists). No code or interface change.
+- **Results:** staffing and capacity paths unchanged; the economy block's outlays follow the plan.
+
 ## 0.21.0 (2026-12-21)
 
 The Corps' expansion, option C (`DEC-2026-12-20-02`): the whole budget the model reads carries XP-CORPS-REG and XP-CORPS-BLD, about $4.3B in FY2040, sorted in `spending_sort.csv` as public pay (the permit staff) and building by contract (construction, nine tenths building). No code or interface change.
