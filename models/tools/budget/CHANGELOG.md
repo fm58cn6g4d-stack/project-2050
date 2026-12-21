@@ -4,7 +4,7 @@ Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"
 
 ## 0.33.0 (2026-12-21)
 
-The consultation staff that permits wait on (`DEC-2026-12-21-04`): XP-ESA-CONSULT (BAAJA sec. 1307's $150M a year for ESA section 7 consultation, from FY2030, grown with prices after FY2031) and XP-NMFS-PERMIT (NOAA Fisheries' other permitting staff, $50M a year in FY2024 dollars, phased in over FY2030-32), both annual appropriations with outlays equal to budget authority, through `models/bookings/consultation_booking.py`, placed on the Fish and Wildlife Service's Resource Management and NOAA's Operations, Research and Facilities (`policy-accounts.csv`). No code or interface change.
+The consultation staff that permits wait on (`DEC-2026-12-21-04`): XP-ESA-CONSULT (BAAJA sec. 1307's $150M a year for ESA section 7 consultation, from FY2030, grown with prices after FY2031) and XP-NMFS-PERMIT (NOAA Fisheries' other permitting staff, $50M a year in FY2024 dollars, phased in over FY2030-32), both annual appropriations with outlays equal to budget authority, through `models/bookings/consultation_booking.py`, placed on the Fish and Wildlife Service's Resource Management and NOAA's Operations, Research and Facilities (`policy-accounts.csv`). `ledger-build.py` keeps the two rows to $1 million (a new `FINE_ROWS` set beside `EXACT_ROWS`), so the calibrated years are the sized ones (Codex on #740). No interface change.
 - **Results:** the plan's FY2056 debt 100.87% of GDP (was 100.86% on main), FY2040 112.27% (112.27%; +0.006 point).
 
 ## 0.32.0 (2026-12-21)
