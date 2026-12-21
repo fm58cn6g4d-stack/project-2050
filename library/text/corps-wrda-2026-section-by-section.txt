@@ -1,0 +1,1014 @@
+Source: https://transportation.house.gov/UploadedFiles/FINAL_WRDA_2026_Conference_Section_by_Section.pdf
+Publisher: House Committee on Transportation and Infrastructure
+Retrieved: 2026-12-20
+Original SHA-256: a8bd8e32683920c027b800db1e717d458a78775e873c7ba15a3b3a4e433bf7bf
+Rights: public domain (U.S. government work)
+Text version made by library/fetch_public.py; passages are verbatim.
+---
+Division G – Sam Graves Water Resources Development Act of 2026
+Section By Section
+Sec. 7000. Short title; Table of Contents. This section provides that the Act may be cited as the
+“Sam Graves Water Resources Development Act of 2026”. This section also includes the table of
+contents.
+TITLE LXXI – WATER RESOURCES DEVELOPMENT
+Sec. 7001. Short Title.
+This section provides that this title may be cited as the “Water Resources Development Act of
+2026.”
+Sec. 7002. Secretary Defined. This section provides that in this title, the term “Secretary” means
+the Secretary of the Army.
+Subtitle A – General Provisions
+Sec. 7101. Implementation of this Title.
+This section directs the Secretary of the Army (Secretary) to develop a comprehensive plan to
+implement Title LXXI.
+Sec. 7102. Levee Owners Board.
+This section establishes a Levee Owners Board to develop recommendations regarding levee
+system reliability and the United States Army Corps of Engineers’ (Corps) levee safety program.
+Sec. 7103. Contributions by Non-Federal Interests.
+This section amends section 902 of the Water Resources Development Act of 1986 to provide
+additional flexibility to non-Federal interests regarding contributed funds for projects.
+Sec. 7104. Electronic Submission and Tracking of Permit Applications.
+This section requires the Secretary to use an electronic system for project permit application
+preparation, submission, and tracking.
+Sec. 7105. Removal or Remediation of Contaminated Sediment.
+This section authorizes the Secretary to develop a joint plan, in coordination with the nonFederal interest for the project and approved by the Environmental Protection Agency (EPA), to
+carry out projects with contaminated sediment concerns.
+Sec. 7106. Continuing Authority Programs.
+This section establishes a new continuing authority program (CAP) for improving completed
+flood risk management projects and modifies an existing program by expanding it to drought
+resilience activities. This section also modifies authorizations for the Corps’ existing CAPs and
+provides direction to the Corps regarding the implementation of the CAPs, including adjustment
+
+Page 1 of 27
+
+to CAP authorities made by the Water Resources Development Act of 2024.
+Sec. 7107. Program Offices Within Directorate of Civil Works.
+This section directs the Secretary to establish two offices in the Directorate of Civil Works: an
+Office on Technical Assistance and Community Outreach and an Office on Alternative Delivery
+Methods.
+Sec. 7108. Strengthening Non-Federal Study Partnerships.
+This section provides a non-Federal interest greater control over feasibility study schedules and
+costs and requires notifications to Congress when a study is extended or terminated.
+Sec. 7109. Procedures.
+This section outlines procedures for the Secretary when carrying out certain studies and projects.
+Sec. 7110. Preconstruction Planning, Engineering, and Design.
+This section provides additional authority to the Corps for preconstruction planning, engineering,
+and design activities.
+Sec. 7111. Policy on Utilization of All Corps Authorities and Missions.
+This section establishes the policy that the Corps maximize use of the full array of its authorities
+and its mission areas, including addressing local water resource challenges, developing economic
+and environmental benefit analyses of proposed projects, and maximizing development of
+project alternatives.
+Sec. 7112. Coordination.
+This section directs the Secretary to ensure that databases on Corps’ recreational sites are
+consistent and compatible with similar databases for other Federal agencies.
+Sec. 7113. Congressional Communications.
+This section establishes requirements for certain Congressional communications and direction to
+the Corps regarding the availability of project information.
+Sec. 7114. Dredged Material Management Plans.
+This section provides additional flexibility to navigation projects by requiring dredged material
+management plans to identify dredged material placement capacity for a minimum of 10 years.
+Sec. 7115. Inland Waterways Users Board.
+This section directs the Inland Waterways Users Board and the Secretary to submit certain
+reports to Congress.
+Sec. 7116. Dredging Coordination.
+This section directs the Secretary to consult with non-Federal interests, state and local
+governments, and other stakeholders on scope and timelines when entering into contracts, or
+making any changes to contracts, for maintenance dredging.
+Sec. 7117. Federal Standard for Dredged Material Disposal or Placement.
+Page 2 of 27
+
+This section directs the Secretary to update regulations related to the Federal standard for
+dredged material management to align with requirements in prior Water Resources Development
+Acts.
+Sec. 7118. Allocations from the Harbor Maintenance Trust Fund.
+This section clarifies Harbor Maintenance Trust Fund (HMTF) allocation requirements from the
+Water Resources Development Act of 2020. Additionally, this section requires an annual report
+from the Corps on allocations from the HMTF for each category of projects and variations
+between required and actual allocations.
+Sec. 7119. Soo Locks Operator Wage Rates.
+This section establishes a normalized wage rate for Corps employees at the Soo Locks in Sault
+Sainte Marie, Michigan.
+Sec. 7120. Beneficial Use of Dredged Material from Harbors in the State of Ohio.
+This section directs the Secretary to expedite execution of agreements with non-Federal sponsors
+for the design, construction, or operation of a facility providing for beneficial use of dredged
+material from a Federally authorized harbor in the State of Ohio.
+Sec. 7121. Vessel Removal by Corps of Engineers.
+This section makes technical and conforming amendments for existing vessel removal authority.
+Sec. 7122. Minimum Real Estate Interest.
+This section directs the Secretary to revise or update the Corps’ policy and guidance documents
+related to identifying and approving the appropriate minimum real estate interest for a water
+resources development project.
+Sec. 7123. Real Estate Appraisal Validity.
+This section directs the Secretary to review and update all policies and guidance applicable to the
+real estate appraisal process for water resources development projects to identify efficiencies and
+align durations associated with appraisal and certified cost estimate validity.
+Sec. 7124. Corps of Engineers Real Estate Guidance and Outreach.
+This section directs the Secretary to include real estate authorities of the Corps in the required
+outreach and education efforts by the agency.
+Sec. 7125. Comprehensive Feasibility Studies and Approaches for Flood Risk Management
+and Coastal Storm Risk Management.
+This section clarifies that the Corps’ flood risk management and coastal storm risk management
+missions should address all sources (or drivers) of flooding and includes a Sense of Congress
+that the Corps should give equal consideration to structural and nonstructural approaches.
+Sec. 7126. Nonstructural Flood and Coastal Storm Risk Management.
+This section provides additional authorities and modifies existing authorities and pilot programs
+to advance nonstructural features in feasibility studies and projects. This section also directs the
+Secretary to submit a report to Congress on the status of nonstructural approaches to flood risk
+Page 3 of 27
+
+management and coastal storm risk management for certain authorized water resources
+development projects.
+Sec. 7127. Recreational Access.
+This section includes a Sense of Congress that the Secretary should minimize impacts or
+disruption to public recreational amenities during implementation of a water resources
+development project. This section also directs the Secretary to develop plans to minimize
+disruptions to recreational amenities both during and after construction of a water resources
+development project.
+Sec. 7128. Law Enforcement at Water Resources Development Projects.
+This section increases the authorized amount for the Secretary to contract with state or local
+governments for providing law enforcement services at Corps’ facilities, as authorized under
+section 120 of the Water Resources Development Act of 1976.
+Sec. 7129. Wildfire Assessments on Certain Projects in Arizona, California, Colorado, New
+Mexico, Oregon, and Washington.
+This section directs the Secretary, at the request of a non-Federal sponsor, to develop wildfire
+risk assessments and wildfire mitigation plans for water resources development projects in
+certain states.
+Sec. 7130. Disaster Debris Removal.
+This section includes a Sense of Congress that contracts used by the Corps for emergency debris
+removal should expedite removal of such debris and minimize harmful impacts to property or
+wildlife. This section also requires the Secretary to evaluate certain factors when determining
+standard terms for use in emergency debris removal contracts.
+Sec. 7131. Reservoir Sediment Pilot Program.
+This section directs the Secretary to establish a pilot program to allow states to remove sediment
+behind or downstream from Corps-owned or operated dams in order to restore authorized storage
+or release capacity of the project.
+Sec. 7132. Watershed and River Basin Assessments.
+This section includes additional locations for watershed-based studies under section 729 of the
+Water Resources Development Act of 1986.
+Sec. 7133. Feasibility Studies; Review of Shoreline and Streambank Protection.
+This section adds shoreline protection and emergency streambank protection projects to the
+requirements for developing feasibility studies established in the Water Resources Development
+Act of 2020.
+Sec. 7134. Harmful Algal Bloom Demonstration Program.
+This section includes additional locations for the management of harmful algal blooms under
+section 128 of the Water Resources Development Act of 2020 and requires the Secretary to
+provide annual reports to Congress on the status of the program.
+
+Page 4 of 27
+
+Sec. 7135. Shoreline and Riverine Protection and Restoration.
+This section includes additional locations for projects to reduce flood hazards and restore rivers
+under section 212(e) of the Water Resources Development Act of 1999.
+Sec. 7136. Environmental Dredging.
+This section adds Ipswich River, Massachusetts to section 312 of the Water Resources
+Development Act of 1990.
+Sec. 7137. Corps of Engineers Workforce.
+This section includes a Sense of Congress that the Corps should maintain a workforce necessary
+to achieve its missions, including through use of apprenticeship and mentoring programs, and
+requires a National Academy of Public Administration study on Corps workforce needs.
+Sec. 7138. Support of Army Civil Works Missions.
+This section amends an existing authority that allows the Secretary to enter into cooperative
+agreements, contracts, or any other authorized means to support the civil works missions of the
+Corps.
+Sec. 7139. Ability to Pay.
+This section includes additional studies and projects for the Secretary to determine the nonFederal interest’s ability to pay under section 1139(c) of the Water Resources Development Act of
+2024 and section 103(m) of the Water Resources Development Act of 1986.
+Sec. 7140. Pilot Program Prioritization.
+This section includes additional flood risk management and coastal storm risk management
+projects for the Secretary to consider under section 118 of the Water Resources Development Act
+of 2020.
+Sec. 7141. Sense of Congress Regarding Evaluation of Flood Risk Management Projects.
+This section includes a Sense of Congress that the Secretary should review and communicate to
+the non-Federal interest the minimum real estate interest necessary for completed flood risk
+management projects to maintain project benefits and process non-Federal requests for
+alterations.
+Sec. 7142. Sense of Congress on Munitions Disposal.
+This section includes a Sense of Congress that the Secretary should collaborate with the
+Secretary of Defense to identify the agency responsible for remediation of explosive ordnance
+and unexploded ordnance disposal.
+Sec. 7143. Sense of Congress Related to Everglades Agricultural Area Project.
+This section includes a Sense of Congress that the Secretary should take certain actions related to
+the Everglades Agricultural Area, Central Everglades, Everglades National Park, St. Lucie
+Estuary, Caloosahatchee River Estuary, and Lake Worth Lagoon in Florida.
+
+Page 5 of 27
+
+Subtitle B – Studies and Reports
+Sec. 7201. Authorization of Proposed Feasibility Studies.
+This section authorizes the Secretary to carry out new feasibility studies.
+Sec. 7202. Expedited Completion of Feasibility Studies, Reports, and Additional
+Documents.
+This section directs the Secretary to expedite completion of various studies and projects that have
+been previously authorized.
+Sec. 7203. Expedited Modification of Existing Feasibility Studies.
+This section makes certain modifications to previously authorized feasibility studies.
+Sec. 7204. Expedited Completion of a Feasibility Study.
+This section directs the Secretary to expedite the review and coordination of a feasibility study
+carried out by a non-Federal interest.
+Sec. 7205. Reports to Congress.
+This section establishes requirements for certain reports required in prior Water Resources
+Development Acts.
+Sec. 7206. Corps of Engineers Reports.
+This section directs the Secretary to develop various reports to Congress, including: the
+formulation of future water resources development projects; commercial and industrial water use
+impacts; forecast-informed reservoir operations; recreational access for floating cabins;
+easements for hurricane and storm damage reduction projects; maximizing the beneficial use of
+dredged material; limits on fees paid for architectural and engineering services; and moving the
+Little Rock District to the Mississippi Valley Division.
+Sec. 7207. Report on the Inland Waterways System.
+This section directs the Secretary to conduct a comprehensive study to evaluate and recommend
+local and systematic measures to improve the reliability and effectiveness of projects within the
+inland and intracoastal waterways of the United States.
+Sec. 7208. Coastal Storm Risk Management Trust Fund Study.
+This section directs the Secretary to conduct a study on establishing a Coastal Storm Risk
+Management Trust Fund.
+Sec. 7209. Contracting Efficiency.
+This section includes a Sense of Congress that the Corps should maximize efficiency through use
+of multiyear or continuing contracts. This section also requires the Comptroller of the United
+States to study the benefits of the Corps using multiyear or continuing contracts for construction
+of authorized water resource development projects.
+
+Page 6 of 27
+
+Sec. 7210. Assessment of Emerging Harbor Maintenance Backlog.
+This section directs the Secretary to assess Federally authorized emerging harbors and report to
+Congress within one year with administrative or legislative recommendations to address
+maintenance backlogs. This section also directs the Secretary to include a priority list of
+emerging harbors in the report to Congress.
+Sec. 7211. GAO Studies.
+This section requires studies of certain authorities, requirements, policies, and activities of the
+Corps by the Government Accountability Office (GAO).
+Sec. 7212. Inspector General Reports.
+This section directs the Engineer Inspector General of the Corps to submit three reports to
+Congress.
+Sec. 7213. Acceleration of Emergency Inland Navigation Projects.
+This section directs the Secretary to expedite rehabilitation of any inland navigation projects
+operating under a declared emergency to ensure continued navigation functionality and structural
+integrity, including through expedited completion of any required study, design, or construction
+activities.
+Sec. 7214. Assessment of Commercial Fish Landings Data.
+This section directs the Secretary to provide Congress with the results of the corrective action
+plan developed by the Secretary in response to a GAO study regarding use of commercial fishing
+data in budget prioritization.
+Sec. 7215. Engineer Research and Development Center Assessments.
+This section directs the Secretary to conduct research and develop activities regarding the
+following: natural infrastructure in dryland streams technologies; shoreline stabilization and
+erosion control technologies; and marine and hydrokinetic energy technologies. This section also
+directs the Secretary to provide reports to Congress on these activities.
+Sec. 7216. Corps of Engineers Lease Durations.
+This section directs the Secretary to provide a briefing to Congress on the status of the
+implementation of section 8136 of the Water Resources Development Act of 2022.
+Sec. 7217. Implementation of Review of Corps of Engineers Assets.
+This section directs the Secretary to brief Congress on the status of the implementation of section
+6002 of the Water Resources Reform and Development Act of 2014.
+Sec. 7218. Briefing on Shoreline Management Plans and Enhanced Development.
+This section requires the Secretary to brief Congress on shoreline management plans for Corps
+projects and the status of the implementation of section 164 of the Water Resources Development
+Act of 2020.
+
+Page 7 of 27
+
+Sec. 7219. Briefing on Retention of Recreation Fees.
+This section directs the Secretary to provide a briefing to Congress on the status of the
+implementation of section 1154 of the Water Resources Development Act of 2024.
+Sec. 7220. Post-Disaster Watershed Assessment for Impacted Areas.
+This section includes additional locations for post-disaster watershed assessments under section
+3025 of the Water Resources Reform and Development Act of 2014. This section also requires the
+Secretary to provide a report to Congress on the status of these assessments.
+Sec. 7221. Updated Plan on Federal Hopper Dredge Recapitalization.
+This section directs the Secretary to update the plan and timeline included in the Corps report
+titled, “Hopper Dredge Recapitalization Analysis” and share the updated plan and timeline with
+Congress.
+Sec. 7222. Dredging Vessels.
+This section directs the Secretary to provide a briefing to Congress on opportunities for the
+Corps to contract with the private sector for the design and procurement of dredging vessels
+owned and operated by the Corps.
+Sec. 7223. Report on Certain Navigation Projects.
+This section requires the Secretary to submit a report to Congress on the condition of lock and
+dam facilities along certain waterways.
+Sec. 7224. Choctawhatchee and Pea River Basins, Alabama and Florida.
+This section directs the Secretary to carry out the study previously authorized for the
+Choctawhatchee and Pea River basins in accordance with its authorization and in consultation
+with non-Federal project sponsors and state, local, and Tribal governments.
+Sec. 7225. Mobile Harbor Land Use Assessment.
+This section directs the Secretary to assess the long-term viability of existing dredged material
+placement areas for Mobile Harbor, including state-owned upland dredged materials disposal
+facilities.
+Sec. 7226. Report on Mobile Harbor, Alabama.
+This section requires the Secretary to submit a report to Congress on any impacts of surface
+transportation infrastructure on the ability of the Corps to carry out construction or operation and
+maintenance activities in Mobile Harbor, Alabama.
+Sec. 7227. Report on Implementation of Executive Orders Pertaining to Alaska.
+This section requires the Secretary to submit a report to Congress on the Corps’ implementation
+of executive orders pertaining to Alaska.
+Sec. 7228. Dardanelle Lock and Dam, Arkansas.
+This section directs the Secretary to expedite the assessment necessary to determine what repairs
+are needed at Dardanelle Lock and Dam, Lake Dardanelle, Arkansas.
+Page 8 of 27
+
+Sec. 7229. Imperial Streams Salton Sea, California.
+This section requires the Secretary to consider certain measures or alternatives when carrying out
+the feasibility study in Imperial Streams Salton Sea, California.
+Sec. 7230. Expedited After-Action Review of Lake Okeechobee Recovery Operations.
+This section directs the Secretary to expedite completion of an after-action review for the Lake
+Okeechobee recovery operations that occurred between December 2024 and June 2025.
+Sec. 7231. Honolulu Harbor, Hawaii.
+This section directs the Secretary to use certain existing authorities when carrying out the
+feasibility study for modifications to Honolulu Harbor, Hawaii.
+Sec. 7232. Chicago Area Waterway System.
+This section directs the Secretary to provide to Congress an assessment and plan for carrying out
+activities for the closure of the Calumet Harbor Dredged Material Disposal Facility within one
+year.
+Sec. 7233. Great Lakes and Mississippi River Interbasin Project, Brandon Road, Will
+County, Illinois.
+This section directs the Secretary to submit to Congress an assessment and plan related to
+contaminated sediment for the Great Lakes and Mississippi River Interbasin Study project.
+Sec. 7234. Columbus and Hickman, Kentucky.
+This section provides additional direction to the Secretary when carrying out the feasibility study
+for Columbus and Hickman, Kentucky.
+Sec. 7235. Columbia Lock and Dam, Louisiana.
+This section directs the Secretary to submit to Congress a report regarding the Columbia Lock
+and Dam that includes a description of structural concerns, actions taken to address those
+concerns, evaluation of recommended remedial actions, and a timeline and cost estimate of
+remediation work.
+Sec. 7236. Disposition Study for Cape Cod Canal, Massachusetts.
+This section directs the Secretary to conduct a disposition study for lands within the Cape Cod
+Canal project.
+Sec. 7237. Hoosic River, Massachusetts.
+This section directs the Secretary to use certain existing authorities when carrying out the
+feasibility study for Hoosic River, Massachusetts.
+Sec. 7238. New England Regional Confined Aquatic Disposal Facilities.
+This section directs the Secretary to expedite completion of the assessment related to confined
+aquatic disposal facilities in the New England District under section 8121(c) of the Water
+Resources Development Act of 2022.
+
+Page 9 of 27
+
+Sec. 7239. Big Sandy Lake, Minnesota.
+This section directs the Secretary to establish a shoreline management plan at Big Sandy Lake
+and to conduct a disposition study for lands at Big Sandy Lake.
+Sec. 7240. Public Recreational Amenities at Grenada Lake, Mississippi.
+This section authorizes the Secretary to study the incorporation of additional public recreation
+amenities at Grenada Lake, Mississippi.
+Sec. 7241. Lower Mississippi River Comprehensive Management Study.
+This section directs the Secretary to expedite the Lower Mississippi River comprehensive
+management study under section 213 of the Water Resources Development Act of 2020.
+Sec. 7242. Briefing on Status of Certain Activities on Missouri River.
+This section modifies the congressional briefing requirements under section 1228 of the Water
+Resources Reform and Development Act of 2024.
+Sec. 7243. Upper Missouri River Basin Sedimentation.
+This section directs the Secretary to conduct a comprehensive study on sedimentation issues in
+the Upper Missouri River Basin and develop recommendations to address sedimentation.
+Sec. 7244. Table Rock Lake Disposition Study, Missouri and Arkansas.
+This section directs the Secretary to conduct a disposition study for lands at Table Rock Lake.
+Sec. 7245. Table Rock Lake, Missouri and Arkansas.
+This section directs the Secretary to permit the ongoing presence of certain eligible structures at
+Table Rock Lake in Missouri and Arkansas.
+Sec. 7246. Wehrspann Lake, Nebraska.
+This section requires the Secretary to complete a project deficiency report for the spillway basin,
+Wehrspann Lake, Nebraska.
+Sec. 7247. Evaluation of Atomic Contamination at Cochiti Lake, Sandoval County, New
+Mexico.
+This section directs the Secretary to assess the lands around Cochiti Lake to determine its
+eligibility for addition to the Formerly Utilized Sites Remedial Action Program (FUSRAP) and
+to report the findings to Congress.
+Sec. 7248. New York and New Jersey Harbor and Tributaries, New York and New Jersey.
+This section establishes alternative cost-justification analysis of natural and nature-based features
+for the New York and New Jersey Harbor and Tributaries project and associated studies.
+Sec. 7249. New Jersey Hot Spot Erosion Mitigation.
+This section establishes an alternative cost-justification analysis of natural and nature-based
+features for New Jersey hot spot erosion mitigation projects, authorized under section 1217 of
+the Water Resources Development Act of 2024.
+Page 10 of 27
+
+Sec. 7250. Briefing on Deferred Maintenance at Lake Sakakawea and Missouri River
+Recreational Sites in North Dakota.
+This section directs the Secretary to brief Congress on the efforts to address deferred
+maintenance at Corps’ recreation sites in North Dakota.
+Sec. 7251. Ashtabula Harbor, Ohio.
+This section provides additional direction to the Secretary in developing the dredged material
+management plan for Ashtabula Harbor, Ohio.
+Sec. 7252. Arbuckle-Timbered Hills, Oklahoma.
+This section directs the Secretary to conduct a study on water supply, water storage capacity, and
+drought resiliency for regions overlaying the Arbuckle-Timbered Hills aquifer.
+Sec. 7253. Foster Joseph Sayers Reservoir and Dam, Pennsylvania.
+This section directs the Secretary to conduct a disposition study for lands at Foster Joseph Sayers
+Reservoir and Dam.
+Sec. 7254. Greater Providence, Rhode Island.
+This section authorizes a study for flood and coastal storm risk management in Providence,
+Rhode Island.
+Sec. 7255. Charleston, South Carolina.
+This section provides direction to the Secretary regarding a flood risk management and coastal
+storm risk management project and a feasibility study in Charleston, South Carolina.
+Sec. 7256. Humphreys County, Tennessee.
+This section directs the Secretary to coordinate with the Natural Resources Conservation Service
+within the United States Department of Agriculture to expedite completion of watershed
+planning assistance to Humphreys County.
+Sec. 7257. Sam Rayburn Reservoir, Texas.
+This section directs the Secretary, at the request of and in coordination with the Secretary of
+Agriculture, to assess the condition of the Harvey Creek boat ramp at the Sam Rayburn
+Reservoir and provide technical assistance regarding repairs.
+Sec. 7258. Sense of Congress on National Academy of Sciences Study on Upper Rio Grande
+Basin.
+This section expresses the sense of Congress that Secretary should use current or future funding
+to carry out the study required under section 1230 of the Water Resources Development Act of
+2024. This section also directs the Secretary to provide regular updates to Congress on
+completion of the report.
+
+Page 11 of 27
+
+Sec. 7259. Sense of Congress on National Academy of Sciences Study on Water Allocation,
+Supply, and Demand.
+This section expresses the sense of Congress that Secretary should use current or future funding
+to carry out the study required under section 158 of the Water Resources Development Act of
+2020.
+Subtitle C – Deauthorizations and Modifications
+Sec. 7301. Deauthorization of Inactive Projects.
+This section establishes a process for the deauthorization of certain water resources development
+projects or elements of such projects that lack local support, lack funding, or no longer have a
+relevant or feasible authorized purpose.
+Sec. 7302. General Reauthorizations.
+This section reauthorizes, funding for, or modifies various Corps programs.
+Sec. 7303. Conveyances.
+This section authorizes multiple conveyances of property or easements from the Secretary,
+pursuant to certain requirements, to non-Federal entities.
+Sec. 7304. Reports on Conveyances.
+This section requires the Secretary to carry out analyses of certain proposed conveyances of land
+owned by the Corps.
+Sec. 7305. Specific Deauthorizations.
+This section deauthorizes certain projects or portions of projects.
+Sec. 7306. Forecast-Informed Reservoir Operations.
+This section identifies additional opportunities for the use of forecast-informed reservoir
+operations at Corps projects by adding the New Hogan Dam and Lake and the Shasta Dam Lake
+to the report required by section 1162(c) of the Water Resources Development Act of 2024 and
+the Pend Oreille River Basin to the report required by section 1222(c) of the Water Resources
+Development Act of 2018.
+Sec. 7307. Floodplain Management Services.
+This section expands the types of assistance the Secretary can provide under the Floodplain
+Management Services program, established in section 206 of the Flood Control Act of 1960, to
+include supporting states’ development of integrated floodplain management programs. This
+section also adds rural communities as a priority area for the Secretary to provide technical
+assistance under this program.
+Sec. 7308. Planning Assistance to States.
+This section expands the types of technical assistance the Secretary may provide under the
+Planning Assistance to States program, established by section 22 of the Water Resources
+Development Act of 1974.
+Page 12 of 27
+
+Sec. 7309. Maintenance of Navigation Channels.
+This section includes the Bayport East Turning Basin and Channel Expansion of Houston Ship
+Channel in Texas for assessment by the Secretary for assumption of Federal maintenance
+responsibilities under section 509(a) of the Water Resources Development Act of 1996.
+Sec. 7310. Contracts for Water Supply.
+This section amends specific water supply contracts in Missouri and Mississippi.
+Sec. 7311. Coast Guard Anchorages.
+This section modifies an authority of the Secretary related to certain anchorages under section
+106 of the Water Resources Development Act of 2020.
+Sec. 7312. Rehabilitation of Pump Stations.
+This section provides the Secretary with additional authority and priority areas for the
+rehabilitation of certain pump stations under section 133 of the Water Resources Development
+Act of 2020.
+Sec. 7313. Terrestrial Noxious Weed Control Program.
+This section modifies the program for the control of terrestrial noxious weeds on land owned by
+the Corps under section 503 of the Water Resources Development Act of 2020.
+Sec. 7314. Wilson Lock Floating Guide Wall.
+This section modifies section 1370 of the Water Resources Development Act of 2024 to require a
+Congressional briefing on the use of that authority by the Secretary.
+Sec. 7315. Freight Movement, Mobile Bay, Alabama.
+This section directs the Secretary to work with other Federal agencies to facilitate the safe and
+efficient movement of goods at the Port of Mobile, Alabama.
+Sec. 7316. Mobile Harbor, Alabama.
+This section limits the acceptable methods of placement of dredged material in Mobile Bay, with
+limited exceptions.
+Sec. 7317. Mendenhall Glacier Outburst Flooding, Alaska.
+This section directs the Secretary to expedite completion of the Mendenhall Glacier Outburst
+Flood Technical Report and to develop recommendations to provide permanent flood control
+mitigation for glacial lake outburst floods.
+Sec. 7318. Port of Nome, Alaska.
+This section directs the Secretary to consider the national security benefits of certain facilities,
+improvements, and infrastructure related to the Federal navigation project at the Port of Nome.
+
+Page 13 of 27
+
+Sec. 7319. Regulatory Program Funding for the Alaska District.
+This section directs the Secretary to ensure that the Alaska District is adequately staffed and
+resourced.
+Sec. 7320. Grand Prairie Region and Bayou Meto Basin, Arkansas.
+This section directs the Secretary to modify the project partnership agreement for the project at
+Grand Prairie Region and Bayou Meto Basin, Arkansas.
+Sec. 7321. Hansen Dam, Los Angeles–San Gabriel River Basin, California.
+This section directs the Secretary to coordinate with the City of Los Angeles to identify
+recreational opportunities while evaluating and implementing the water control manual update at
+the Hansen Dam project.
+Sec. 7322. Morro Bay, California.
+This section directs the Secretary to repair or conduct maintenance activities on breakwaters,
+revetments, or seawalls that are part of the project for harbor maintenance at Morro Bay.
+Sec. 7323. Oceanside, California.
+This section directs the Secretary to coordinate with the City of Oceanside on the scope and
+recommendations of the study for the shoreline protection project authorized pursuant to section
+414 of the Water Resources Development Act of 2000.
+Sec. 7324. Pajaro River, California.
+This section directs the Secretary to provide a certain amount of credit towards the non-Federal
+share of the cost of the project at Pajaro River, Watsonville, California.
+Sec. 7325. Westminster, East Garden Grove, California.
+This section modifies the project in Westminster, East Garden Grove, California.
+Sec. 7326. Rio Grande Environmental Management Program, Colorado, New Mexico, and
+Texas.
+This section modifies the Rio Grande Environmental Management Program, authorized by
+section 5056 of the Water Resources Development Act of 2007, to clarify eligible projects and
+require periodic updates to Congress on program activities.
+Sec. 7327. Federal Triangle Area, Washington, District of Columbia.
+This section authorizes the Secretary to analyze alternatives on Federally-owned property as part
+of the feasibility study for flood risk management in the Federal Triangle Area of Washington,
+D.C.
+Sec. 7328. Washington Metropolitan Area, Washington, District of Columbia, Maryland,
+and Virginia.
+This section directs the Secretary to carry out a second phase of the study authorized by section
+8201(a)(14) of the Water Resources Development Act of 2022 to identify a secondary water
+source for the region.
+
+Page 14 of 27
+
+Sec. 7329. Miami Harbor, Miami-Dade County, Florida.
+This section directs the Secretary to reimburse the non-Federal interest for any advanced funds
+for the Federal share contributed by the non-Federal interest for the navigation project for Miami
+Harbor.
+Sec. 7330. Port Canaveral, Florida.
+This section directs the Secretary to review and identify excess Corps land for conveyance, grant
+of easements, or exchange of land to the Canaveral Port Authority.
+Sec. 7331. Land Exchange, Walton and Bay Counties, Florida.
+This section directs the Secretary to release certain Federal easements in Bay County and Walton
+County, Florida, in exchange for the conveyance of certain lands to the Corps.
+Sec. 7332. Rend Lake, Illinois.
+This section directs the Secretary to amend a water supply contract in Illinois.
+Sec. 7333. Senator Mitch McConnell Lock and Dam.
+This section redesignates the Kentucky Lock and Dam as the “Senator Mitch McConnell Lock
+and Dam.”
+Sec. 7334. Mississippi River Gulf Outlet, Louisiana.
+This section authorizes the Secretary to accept easements to satisfy property requirements for the
+ecosystem restoration project located at Mississippi River-Gulf Outlet, authorized by section
+7013(a)(4) of the Water Resources Development Act of 2007.
+Sec. 7335. Assateague Island, Maryland and Virginia.
+This section increases the authorized amount for the Assateague Island restoration work in Ocean
+City, Maryland under section 534 of the Water Resources Development Act of 1996.
+Sec. 7336. Baltimore Harbor and Channels, Maryland.
+This section directs the Secretary to maintain the Curtis Creek branch channel of the Baltimore
+Harbor and Channels navigation project to a specified depth if certain conditions are met.
+Sec. 7337. Cumberland, Maryland.
+This section modifies the project for restoration of the Chesapeake and Ohio Canal, Cumberland,
+Maryland under section 535 of the Water Resources Development Act of 1996.
+Sec. 7338. Jack Hubbard Memorial Breakwater, Burt Township, Michigan.
+This section names the breakwater at the Grand Marais Harbor, Michigan, the “Jack Hubbard
+Memorial Breakwater.”
+Sec. 7339. Sardis Lake, Panola County, Mississippi.
+This section requires the Secretary to convey lands to the City of Sardis, authorized by section
+8377 of the Water Resources Development Act of 2022, within 180 days of enactment of this Act.
+
+Page 15 of 27
+
+Sec. 7340. Cooperative Agreements, New Mexico.
+This section modifies section 3117 of the Water Resources Development Act of 2007 to allow the
+Secretary to enter into a cooperative agreement with an Indian Tribe for certain activities at
+Corps projects in New Mexico.
+Sec. 7341. Kinzua Dam, Allegheny River, New York and Pennsylvania.
+This section directs the Secretary to identify any property not needed for operation of the Kinzua
+Dam project and to convey such property to the Seneca Nation of Indians.
+Sec. 7342. Surf City and North Topsail Beach, North Carolina.
+This section deauthorizes a portion of the authorized hurricane and storm damage risk reduction
+project in Surf City and North Topsail Beach, North Carolina.
+Sec. 7343. Land Access in North Dakota.
+This section directs the Secretary to address issues raised by landowners with property adjacent
+to land owned by the Corps.
+Sec. 7344. Williston Levee, North Dakota.
+This section directs the Secretary to coordinate with Federal agencies and state and local
+agencies when carrying out activities related to the Williston Levee in North Dakota.
+Sec. 7345. Toussaint River Federal Navigation Project, Carroll Township, Ohio.
+This section directs the Secretary to align the cost share requirements for operation and
+maintenance activities for the Toussaint River navigation project with section 101(b)(1) of the
+Water Resources Development Act of 1986.
+Sec. 7346. Lake Eufaula, Oklahoma.
+This section directs the Secretary to develop an encroachment resolution plan for Lake Eufaula,
+Oklahoma.
+Sec. 7347. Coos Bay, Oregon.
+This section allows the Secretary to reimburse the non-Federal interest for work related to
+Federal project for navigation, Coos Bay, Oregon, if certain requirements are met.
+Sec. 7348. Willamette River Basin, Oregon.
+This section requires the Secretary to develop a contingency plan to address certain issues if they
+are the result of the operation of the Corps’ Detroit Dam and Green Peter Dam, Willamette
+Basin, Oregon.
+Sec. 7349. Rio Puerto Nuevo Flood Risk Management Project, San Juan, Puerto Rico.
+This section directs the Secretary to carry out a general reevaluation report for certain elements
+of the Rio Puerto Nuevo flood risk management project.
+
+Page 16 of 27
+
+Sec. 7350. Lower Blackstone River, Rhode Island.
+This section modifies the project for ecosystem, Lower Blackstone River, authorized by 206 of
+the Water Resources Development Act of 1996.
+Sec. 7351. Rhode Island Coastline, Rhode Island.
+This section modifies the project, Rhode Island Coastline, Rhode Island.
+Sec.7352. Control of Invasive Species in South Dakota.
+This section directs the Secretary to address invasive species in South Dakota.
+Sec. 7353. Brazos Island Harbor Channel Improvement Project, Texas.
+This section requires the Secretary to reimburse the non-Federal interest for the Federal share of
+the construction cost of the Brazos Island Harbor Channel Improvement Project, Texas.
+Sec. 7354. Buffalo Bayou Tributaries and Resiliency Study, Texas.
+This section directs the Secretary to expedite the Buffalo Bayou Tributaries and Resiliency Study
+and Chief’s report. This section also directs the Secretary to only develop and analyze
+alternatives for a comprehensive project that are acceptable to the non-Federal interest.
+Sec. 7355. Chambers, Galveston, and Harris Counties, Texas, Expedited Real Estate
+Transfers.
+This section clarifies that certain lands and easements are part of the conveyance of lands and
+easements held by the Corps required to be carried out by the Secretary under section 1327 of the
+Water Resources Development Act of 2024.
+Sec. 7356. Coastal Virginia.
+This section authorizes the Secretary to analyze alternatives on Federally-owned property as part
+of the feasibility study for the Virginia Coastal project.
+Sec. 7357. Norfolk Coastal Storm Risk Management, Virginia.
+This section authorizes the Secretary to analyze alternatives on Federally-owned property as part
+of the feasibility study for the modification of the Norfolk Coastal Storm Risk Management
+project in Virginia.
+Sec. 7358. Puget Sound and Adjacent Waters Restoration, Washington.
+This section modifies the authorized funding amount for projects carried out under the Puget
+Sound and Adjacent Waters Restoration program established by section 544 of the Water
+Resources Development Act of 2000.
+Sec. 7359. Puget Sound Nearshore Ecosystem Restoration, Washington.
+This section directs the Secretary to consider the removal, relocation, and replacement of certain
+structures as project costs when implementing the ecosystem restoration project in the Puget
+Sound, authorized by section 1401(4) of the Water Resources Development Act of 2016.
+
+Page 17 of 27
+
+Sec. 7360. Small Projects for Flood Risk Management, West Virginia.
+This section authorizes the Secretary to carry out small flood risk management projects in West
+Virginia.
+Sec. 7361. South Charleston, West Virginia.
+This section directs the Secretary to expedite the reviews of certain approvals for a recreation
+project in South Charleston, West Virginia.
+Sec. 7362. Upper Guyandotte River Basin, West Virginia.
+This section modifies certain projects resulting from a feasibility study on the Upper Guyandotte
+River Basin.
+Sec. 7363. Milwaukee Metropolitan Sewerage District, Wisconsin.
+This section directs the Secretary to partner with non-Federal interests on certain activities while
+carrying out upgrades to the project for flood control within the Milwaukee Metropolitan
+Sewerage District under the requirements of section 506 of the Water Resources Development
+Act of 2000 (as amended by this Act).
+Sec. 7364. Great Lakes Commission.
+This section authorizes appropriations for fiscal year 2027 through fiscal year 2030 for the Great
+Lakes Commission to support water resources development projects.
+Sec. 7365. Great Lakes Fishery and Ecosystem Restoration.
+This section establishes a limit for the Federal expenditure for a project carried out under the
+Great Lakes Fishery and Ecosystem Restoration program, authorized by section 506 of the Water
+Resources Development Act of 2000.
+Sec. 7366. Implementation of Section 202 Program.
+This section affirms the implementation guidance for the program under section 202 of the
+Energy and Water Development Appropriations Act of 1981.
+Sec. 7367. Lower Columbia River.
+This section allows certain costs related to the Lower Willamette and Columbia Rivers
+navigation project to be considered as operation and maintenance costs under section 210(a)(2)
+of the Water Resources Development Act of 1986.
+Sec. 7368. Lower Columbia River Basin Ecosystem Restoration Assessment.
+This section directs the Secretary to assess the lower Columbia River Basin to identify
+opportunities and measures to support fish habitat restoration.
+Sec. 7369. Hydraulic Evaluation of Upper Mississippi River.
+This section clarifies how the Federal Emergency Management Agency shall use data derived
+from the study authorized by section 8219 of the Water Resources Development Act of 2022 with
+respect to any area of the Upper Mississippi River.
+
+Page 18 of 27
+
+Sec. 7370. Lower Missouri River Comprehensive Flood protection.
+This section authorizes the Secretary to establish a program to design and construct flood risk
+management projects in the Lower Missouri River as identified in the Lower Missouri Flood
+Risk and Resiliency System Plan.
+Sec. 7371. Missouri River Recovery Implementation Committee.
+This section requires that the Chair of the Missouri River Recovery Implementation Committee,
+authorized by section 5018(b) of the Water Resources Development Act of 2007, be elected by
+the Members of that committee.
+Sec. 7372. Impact of Extreme Weather Events Along the Tennessee River.
+This section directs the Secretary to brief Congress on the impact of extreme weather events on
+Corps’ navigation projects along the Tennessee River.
+Sec. 7373. Environmental Infrastructure.
+This section provides new authorizations and modifies existing authorities for environmental
+infrastructure projects.
+Sec. 7374. Sense of Congress Relating to Shallow Draft and Recreational Harbor Dredging
+in the Great Lakes Region.
+This section expresses the sense of Congress on the importance of shallow draft and recreational
+harbors in the Great Lakes Navigation System and the need to address the dredging needs of
+those harbors.
+Sec. 7375. Sense of Congress on Burns Waterway Harbor, Indiana.
+This section expresses the Sense of Congress that the Secretary should use certain information
+when carrying out the feasibility study for Burns Waterway Harbor, Indiana.
+Sec. 7376. Sense of Congress on McClellan–Kerr Arkansas River Navigation System.
+This section expresses the Sense of Congress on the importance of the McClellan-Kerr Arkansas
+River Navigation System and the need to provide funding to improve that system.
+Sec. 7377. Sense of Congress Relating to Ice Jam Risk in Nebraska.
+This section expresses the Sense of Congress that the Secretary should address ice jams along the
+Missouri River, Nebraska, and increase coordination with impacted stakeholders.
+Sec. 7378. Sense of Congress on Platte River, Nebraska.
+This section expresses the Sense of Congress on the prioritization of flood risk management on
+the Platte River, Nebraska.
+Sec. 7379. Sense of Congress on Flood risk, Farmington, New Hampshire.
+This section expresses the Sense of Congress on the Corps assisting with levee accreditation in
+Farmington, New Hampshire.
+
+Page 19 of 27
+
+Sec. 7380. Sense of Congress Relating to Black River and Toledo Harbor, Ohio.
+This section expresses the Sense of Congress that the Secretary should coordinate with relevant
+stakeholders to address dredging needs at Toledo Harbor, Ohio.
+Subtitle D – Water Resources Infrastructure
+Sec. 7401. Project Authorizations.
+This section authorizes 19 projects for construction that have completed technical review by the
+Corps and are recommended by the Chief of Engineers.
+Sec. 7402. Additional Project Authorizations Pursuant to Study by Non-Federal Interest.
+This section authorizes four water resources development projects carried out pursuant to section
+203 of the Water Resources Development Act of 1986.
+Sec. 7403. Expedited Completion of Projects and Activities.
+This section directs the Secretary to expedite completion of various projects and activities that
+have been previously authorized.
+Subtitle E – Dam Safety
+Sec. 7501. National Dam Safety Program Amendments.
+This section reauthorizes the Federal Emergency Management Agency’s (FEMA’s) High Hazard
+Potential Dam (HHPD) Program through 2031. This section also makes additional changes to the
+HHPD and National Dam Safety programs, including ensuring non-state regulated dams, such as
+lowhead dams, are not included for the purposes of formulas related to the National Dam Safety
+Program.
+Sec. 7502. Study on High Hazard Potential Dam Prioritizations.
+This section requires the FEMA Administrator to complete, and report to Congress within one
+year of enactment, a study to identify bottlenecks preventing states from prioritizing certain high
+hazard potential dam projects and produce recommendations on how to address those challenges.
+TITLE LXXII – DRINKING WATER AND WASTEWATER INFRASTRUCTURE
+Sec. 7600. Administrator Defined.
+In this division, the term “Administrator” means the Administrator of the Environmental
+Protection Agency (EPA).
+Subtitle A – Clean Water Act Provisions
+Sec. 7601. Research Investigations, Training, and Information.
+This section reauthorizes a grant program for technical assistance at $75 million for each of
+fiscal years 2027 through 2030. This section also amends the program to include grants for the
+development and implementation of programs to protect, manage, or restore wetlands.
+
+Page 20 of 27
+
+Sec. 7602. State Management Assistance.
+This section reauthorizes a grant program for state management assistance at $75 million for
+each of fiscal years 2027 through 2030.
+Sec. 7603. Enhanced Aquifer Use and Recharge.
+This section reauthorizes the Enhanced Aquifer Use and Recharge Program at $5 million for
+each of fiscal years 2027 through 2030.
+Sec. 7604. Alternative Water Source Projects.
+This section reauthorizes a grant program for alternative water source projects at $25 million for
+each of fiscal years 2027 through 2030. This section also amends the definition of “critical water
+supply needs.”
+Sec. 7605. Sewer Overflow and Reuse Municipal Grants.
+This section reauthorizes the sewer overflow and stormwater municipal grants program at $280
+million for each of fiscal years 2027 through 2030.
+Sec. 7606. Grants for Construction and Refurbishing of Individual Household
+Decentralized Wastewater Systems for Individuals with Low or Moderate Income.
+This section reauthorizes a grant program for the construction, repair, or replacement of
+decentralized wastewater systems for low- and moderate-income households at $50 million for
+each of fiscal years 2027 through 2030.
+Sec. 7607. Definition of Intelligent Water Infrastructure Technology.
+This section adds a definition for “intelligent water infrastructure technology” to the Clean
+Water Act.
+Sec. 7608. Clean Water State Revolving Funds.
+This section reauthorizes the Clean Water State Revolving Fund (CWSRF) at $3.5 billion for
+each of fiscal years 2027 through 2030. This section also makes eligible activities to address
+perfluoroalkyl and polyfluoroalkyl substances (PFAS) under the CWSRF. This section also
+expands eligibilities for a municipal or intermunicipal, interstate, or state agencies. Additionally,
+this section changes how the total CWSRF funding a state may use for administrative use and
+technical assistance is calculated. This section also amends the additional percent of funds that a
+state may use for technical assistance to small and rural communities from two percent to four
+percent.
+Sec. 7609. Repeals.
+This section repeals select unused grant programs under the Clean Water Act and amends the
+scope of the eligible uses of other programs.
+Sec. 7610. Grants to Alaska to Improve Sanitation in Rural and Native Villages.
+This section reauthorizes a program to provide grants to Alaska to improve sanitation in rural
+and Native villages at $60 million for each of fiscal years 2027 through 2030. This section also
+amends the program to include training and technical assistance for operations and maintenance
+of emergency repairs.
+Page 21 of 27
+
+Sec. 7611. Centers of Excellence for Stormwater Control Infrastructure Technologies.
+This section reauthorizes the Centers of Excellence for stormwater control infrastructure
+technologies at $5 million for each of fiscal years 2027 through 2030.
+Sec. 7612. GAO Report on Clean Water Technical Assistance.
+This section directs the Government Accountability Office (GAO) to review EPA’s Clean Water
+Act technical assistance programs and to submit a report to Congress on the findings of the
+review and any recommendations on how to improve the programs.
+Subtitle B – Safe Drinking Water Act Provisions
+Sec. 7620. Community Water System Risk and Resilience.
+This section reauthorizes the Community Water System Risk and Resilience technical assistance
+and grants at $25 million for each of fiscal years 2027 and 2028.
+Sec. 7621. Technical Assistance and Grants for Emergencies Affecting Public Water
+Systems.
+This section reauthorizes the Emergency Grant Program at $30 million for each of fiscal years
+2027 through 2030. This section also reauthorizes a grant program for technical assistance to
+small public water systems at $32 million for each of fiscal years 2027 through 2030.
+Sec. 7622. Authorization of Grants for State Programs.
+This section reauthorizes the Public Water System Supervision Grant Program at $125 million
+for each of fiscal years 2027 through 2030. This section also provides that the grant funds may
+be used for cybersecurity capacity building.
+Sec. 7623. Drinking Water State Revolving Loan Funds.
+This section makes eligible activities to address PFAS and lead service line replacement projects
+under the Drinking Water State Revolving Fund (DWSRF). This section also makes eligible
+under the DWSRF projects that improve drinking water service, while also providing wildfire
+suppression benefits.
+The DWSRF is reauthorized at $3.75 billion for fiscal year 2027, $4 billion for fiscal year 2028,
+$4.25 billion for fiscal year 2029, and $4.5 billion for fiscal year 2030. This section also changes
+how the total DWSRF funding that a state may use for administrative use and technical
+assistance is calculated.
+This section allows the Administrator to utilize the management and oversight set aside for all
+Build America, Buy America provisions. This section also adds an annual reporting requirement
+for states on the projects that have received assistance from their DWSRF. This section adds a
+quality-based selection requirement for the DWSRF, mirroring the requirement in the CWSRF.
+This section also extends the separate small system technical assistance set aside through fiscal
+year 2030.
+
+Page 22 of 27
+
+Sec. 7624. Source Water Petition Program.
+This section reauthorizes the Source Water Petition Program at $5 million for each of fiscal years
+2027 through 2030.
+Sec. 7625. Assistance to Colonias.
+This section expands the eligibility of the Assistance to Colonias program to local governments
+and increases the Federal cost share to at least 80 percent. This section reauthorizes the program
+at $50 million for each of fiscal years 2027 through 2030.
+Sec. 7626. Assistance for Small and Disadvantaged Communities.
+This section reauthorizes the Safe Water for Small and Disadvantaged Communities program at
+$140 million for each of fiscal years 2027 through 2030. This section also amends the Drinking
+Water Infrastructure Resilience and Sustainability Program to make eligible projects to address
+cybersecurity vulnerabilities and expands eligible entities to include institutions of higher
+education with cybersecurity experience. The program is reauthorized at $25 million for each of
+fiscal years 2027 through 2030.
+Sec. 7627. Reducing Lead in Drinking Water.
+This section reauthorizes the EPA’s Reducing Lead in Drinking Water Grant Program at $100
+million for fiscal year 2027, $120 million for fiscal year 2028, $130 million for fiscal year 2029,
+and $150 million for fiscal year 2030.
+Sec. 7628. Operational Sustainability of Small Public Water Systems.
+This section reauthorizes the Operational Sustainability Program for small public water systems
+under the Safe Drinking Water Act (SDWA) at $50 million for each of fiscal years 2027 through
+2030.
+Sec. 7629. Midsize and Large Drinking Water System Infrastructure Resilience and
+Sustainability Program.
+This section reauthorizes the Midsize and Large Drinking Water System Infrastructure
+Resilience and Sustainability Program at $45 million for each of fiscal years 2027 through 2030.
+Sec. 7630. Voluntary School and Child Care Program Lead Testing and Reduction Grant.
+This section reauthorizes the Voluntary School and Child Care Lead Testing Grant Program at
+$55 million for each of fiscal years 2027 through 2030. This section also provides that the
+program shall be used to make grants for point-of-use filtration systems in schools and child care
+programs. This section increases the amount that may be used for administration from four
+percent to 15 percent.
+Sec. 7631. Indian Reservation Drinking Water Program.
+This section adds the Upper Colorado River Basin to the list of eligible projects in the Tribal
+Drinking Water program and reauthorizes the program at $67.5 million for each of fiscal years
+2027 through 2030.
+
+Page 23 of 27
+
+Sec. 7632. Certified Point-Of-Use Filtration Distribution Pilot Program.
+This section establishes a pilot program to award grants to purchase and distribute certified
+point-of-use filtration systems to lower potential contaminants in drinking water. The
+Administrator shall submit a report describing the results of the pilot program to Congress within
+two years after the pilot program is established. The program is authorized at $10 million for
+each of fiscal years 2027 through 2030.
+Subtitle C – General Provisions
+Sec. 7640. Digital Infrastructure Technology Grant Program.
+This section establishes a grant program to assist publicly owned water systems and treatment
+works in certain areas to deploy and maintain digital infrastructure technology. The program is
+authorized at $15 million for each of fiscal years 2027 through 2030. This section also directs the
+GAO to submit a report to Congress that evaluates the results of the program and make
+recommendations on how to improve the program.
+Sec. 7641. Water Sector Workforce.
+This section directs the Administrator to update the “America’s Water Sector Workforce
+Initiative” to assist small and rural communities. This section also makes training related to
+cybersecurity in the water sector an eligible use of funds for the Innovative Water Infrastructure
+Workforce Development Program and reauthorizes the program at $15 million for each of fiscal
+years 2027 through 2030.
+Sec. 7642. Water Infrastructure Finance and Innovation Act of 2014.
+This section reauthorizes the Water Infrastructure Finance and Innovation Act program at $65
+million for each of fiscal years 2027 through 2030. This section also requires the EPA to publish
+the average amount of time it takes for an application to be processed by the EPA and the Office
+of Management and Budget before the obligation of funding. This section also provides interest
+rate flexibility for the program and provides an extended maturity date for projects that have a
+useful life of more than 35 years.
+Sec. 7643. Water Intelligence, Security, and Cyber Threat Protection.
+This section directs the EPA to establish a program to support and maintain the participation of
+community water systems and treatment works in the Water Information Sharing and Analysis
+Center. The program is authorized at $10 million for each of fiscal years 2027 through 2030.
+This section also requires the EPA to submit a report to Congress on the state of cybersecurity in
+the water sector and any legislative changes that may be needed for the EPA to better assist the
+water sector with cybersecurity.
+Sec. 7644. Combating Plastic Waste.
+This section reauthorizes programs from the Save Our Seas 2.0 Act. This section reauthorizes the
+Post-consumer Materials Management Infrastructure Grant Program at $55 million for each of
+fiscal years 2027 through 2030. This section also reauthorizes drinking water infrastructure
+grants, wastewater infrastructure grants, and Trash Free Waters grants respectively at $10 million
+
+Page 24 of 27
+
+for each of fiscal years 2027 through 2030. This section also makes a technical amendment to
+include the District of Columbia in the wastewater infrastructure grants program.
+Sec. 7645. Nonpotable Aquifer Exemptions for Class VI Wells.
+This section directs the Administrator to update regulations to provide for exemptions that allow
+the use of non-potable aquifers for class VI injection wells used for geologic sequestration of
+carbon dioxide.
+Sec. 7646. Microplastic Study.
+This section directs the EPA to conduct a study on technologies that may assist water and
+wastewater systems in the detection, characterization, capture, and removal of microplastics and
+nanoplastics and submit a report to Congress describing the results of the study.
+Sec. 7647. Water Resources Research Act Amendments.
+This section reauthorizes the water resources research and technology institutes at $16 million
+for each of fiscal years 2027 through 2030. This section provides that up to 20 percent of the
+funds made available may be used for grants for research focused on water problems of an
+interstate nature.
+Subtitle D – Clean Water Geographic Programs
+Sec. 7650. Great Lakes Restoration Initiative.
+This section reauthorizes the Great Lakes Restoration Initiative at $475 million for each of fiscal
+years 2027 through 2030.
+Sec. 7651. Reauthorization of Long Island Sound Programs.
+This section reauthorizes the Long Island Sound grants at $40 million and the Long Island Sound
+Stewardship grants at $25 million for each of fiscal years 2027 through 2030.
+Sec. 7652. Patrick Leahy Lake Champlain Basin Program.
+This section reauthorizes the Patrick Leahy Lake Champlain Basin Program at $35 million for
+each of fiscal years 2027 through 2030. This section also requires the EPA to submit a report to
+Congress assessing the effectiveness of the New England Interstate Water Pollution Control
+Commission in serving as the fiscal agent for the Program.
+Sec. 7653. Columbia River Basin Restoration.
+This section reauthorizes the Columbia River Basin Restoration Program at $30 million for each
+of fiscal years 2027 through 2030.
+Sec. 7654. San Francisco Bay Restoration Program.
+This section amends the San Francisco Bay Restoration Program to clarify program
+implementation and Federal cost share.
+Sec. 7655. Southeast New England Program.
+This section codifies the Southeast New England Geographic Program and authorizes the
+program at $7.5 million for each of fiscal years 2027 through 2030.
+Page 25 of 27
+
+Sec. 7656. National Estuary Program.
+This section reauthorizes the National Estuary Program at $50 million for each of fiscal years
+2027 through 2030. This section also expands eligibility for the Mississippi Sound if at least
+$850,000 is made available.
+Sec. 7657. Coastal Recreation Water Quality Monitoring and Notification.
+This section reauthorizes a grant program for coastal recreation water quality monitoring and
+notification at $30 million for each of fiscal years 2027 through 2030. This section also expands
+eligible uses of the grants to include the identification of sources of contamination and amends
+the definition of “coastal recreation waters.”
+Sec. 7658. Limitation on Use of Funds.
+This section bars foreign countries of concern or any non-Federal entity headquartered in a
+foreign country of concern from receiving funds from EPA geographic programs.
+Sec. 7659. Geographic Program Report.
+This section requires the GAO to submit a report to Congress on the progress made under the
+geographic programs and the management of their funds.
+TITLE LXXIII – RECYCLING
+Sec. 7701. Recycling Infrastructure and Accessibility Improvements.
+This section establishes a pilot program, known as the Recycling Infrastructure and Accessibility
+Program (Program), at the EPA, to award competitive grants for improving recycling access in
+communities. $30 million is authorized for each of fiscal years 2027 through 2031 to implement
+the Program.
+Sec. 7702. Recycling and Composting Data Collection.
+This section requires the EPA Administrator, in consultation with states, local governments, and
+Tribes, to submit a report to Congress on the capability of the United States to implement a
+national composting strategy for compostable materials to reduce contamination rates for
+recycling. For each of fiscal years 2027 through 2031, $4 million is authorized to be appropriated
+to carry out this section.
+Sec. 7703. Environmental Remediation and Critical Material Recovery Program.
+This section directs the EPA to carry out a program to investigate, evaluate, and support
+processes, methods, and systems to identify and recover critical materials at contaminated sites.
+This section sunsets the program 10 years after the date of enactment of this bill.
+Sec. 7704. National Critical Mineral Recovery Strategy.
+This section directs the EPA Administrator to develop a strategy, in consultation with other
+Federal agencies, to assist with the recovery of critical minerals from discarded materials. The
+Administrator must report to Congress on the actions taken pursuant to the strategy and describe
+recommendations for legislation to carry out the strategy.
+
+Page 26 of 27
+
+TITLE LXXIV – STRENGTHENING OVERSIGHT OF PUBLIC BUILDINGS
+Sec. 7801. GSA Collaboration with Federal Tenants.
+This section expands on certain provisions in the Thomas R. Carper Water Resources
+Development Act of 2024 by directing the General Services Administration (GSA)
+Administrator to collaborate with Federal tenants on shared-space arrangements.
+Sec. 7802. Report on State of Real Estate Portfolio of GSA.
+This section directs GSA to reinstate the State of the Portfolio report. This annual report
+will provide Congress with a complete accounting and analysis of the GSA’s real estate
+holdings.
+Sec. 7803. Strengthening Oversight.
+This section directs the Office of Management and Budget (OMB) and the GSA to
+provide access to space utilization data to the GAO. This section also strengthens and
+clarifies an existing provision to ensure agencies with independent leasing authority are
+reporting their space utilization data for office space leases to Congress.
+Sec. 7804. Swing Space to Support Building Sales.
+This section extends the period of time for the sale of the Wilber J. Cohen Federal
+building in D.C. and allows the GSA to retain that building for the purposes of swing
+space to facilitate the sale or renovation of other Federal buildings.
+Sec. 7805. Public Buildings Reform Board.
+This section extends the Public Buildings Reform Board (PBRB) through 2028 and
+directs the PBRB to conduct a fourth round of recommendations related to the disposal of
+underutilized Federal properties. This section also clarifies that OMB and the GSA
+Administrator shall make all USE IT Act data available to the PBRB.
+
+Page 27 of 27
+
+
