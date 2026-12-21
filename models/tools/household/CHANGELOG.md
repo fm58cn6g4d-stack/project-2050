@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-household`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.24.0 (2026-12-21)
+
+The Corps' expansion, option C (`DEC-2026-12-20-02`): the snapshot ledger carries XP-CORPS-REG and XP-CORPS-BLD (more permit staff and civil works construction). They are public goods with no household key, so no household line moves. No code or interface change.
+- **Results:** the plan-wide gap's middle reading is $7.57T (was $7.54T), $3.00T after the accepted items ($2.97T); B3, F2 and A2 unchanged.
+
 ## 0.23.0 (2026-12-20)
 
 The program stances' restores (`DEC-2026-12-19-01`, `-03`): the snapshot ledger carries RST-NIH, RST-NSF and RST-CORPS (NIH, NSF and the Corps of Engineers' civil works at FY2024 real funding). They are public goods with no household key, so no household line moves. No code or interface change.

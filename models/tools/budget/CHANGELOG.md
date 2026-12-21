@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"), newest first. Status: current.
 
+## 0.32.0 (2026-12-21)
+
+The Corps of Engineers' expansion beyond its restore, option C (`DEC-2026-12-20-02`; the sheet `dossiers/foundations/notes/corps-expansion-options.md`): XP-CORPS-REG (the Regulatory Program up 50%, outlays equal to budget authority) and XP-CORPS-BLD ($3.0B a year more construction in FY2024 dollars, outlays on the nondefense spend-out, `budget_authority` `spendout`), both through `models/bookings/restorations.py`, grown with prices and phased over FY2030-32, placed on the Corps' Regulatory Program and Construction accounts (`policy-accounts.csv`). CLI-14P's Corps share is placed on the Regulatory Program first. The reference results follow the booked plan. No code or interface change.
+- **Results:** the plan's FY2056 debt 100.86% of GDP (was 100.65% on main), FY2040 112.27% (112.19%).
+
 ## 0.31.0 (2026-12-20)
 
 The program stances' restores (`DEC-2026-12-19-01`, `-03`; stage I owed item 1): RST-NIH, RST-NSF and RST-CORPS, each the gap between its program group's FY2024 budget authority in real terms and CBO's February 2026 account baseline, booked through `models/bookings/restorations.py` as RST-HS is (outlays equal to the gap), and placed pro rata on each program's nondefense discretionary accounts (`policy-accounts.csv`). The reference results follow the booked plan. No code or interface change.
