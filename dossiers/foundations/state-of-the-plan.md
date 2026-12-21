@@ -14,7 +14,7 @@ Role: where the plan stands today, for Espen (they/them): the whole budget, the 
 - **What would close it:** about 0.04% of GDP a year in savings or revenue from FY2035 (about $20B in FY2040), by the rules of thumb. Starting later takes more.
 - **The aim:** under 95% (a 5-point margin, `DEC-2026-12-05-11`), 5.9 points from today's booked figure.
 - **Where the package starts:** the decided but unbooked items and the estimation-bias audit's central corrections take FY2056 to about 121.8% before any package (as of December 5: `dossiers/foundations/fair-financing/notes/r07-r17-unbooked.md`; memo R07-R17-P4, "The whole federal budget first").
-- **The debt account:** -9.39 points of FY2056 debt added since the opening figure and not yet offset, over 20 entries (`models/data/debt-account.csv`).
+- **The debt account:** -9.37 points of FY2056 debt added since the opening figure and not yet offset, over 21 entries (`models/data/debt-account.csv`).
 
 ## The other tests
 
