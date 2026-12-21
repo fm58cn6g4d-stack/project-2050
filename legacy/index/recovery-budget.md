@@ -14,7 +14,7 @@
 | mixed_no_macro_translation | 112.5% | 99.8% | 2.65% | True | — |
 | mixed_leave_admin_high | 112.7% | 101.1% | 2.75% | True | — |
 | mixed_ssa_medicare_all_hi | 112.6% | 100.9% | 2.76% | True | — |
-| mixed_ssa_medicare_all_smi | 112.6% | 100.8% | 2.76% | True | — |
+| mixed_ssa_medicare_all_smi | 112.6% | 100.9% | 2.76% | True | — |
 | mixed_reserve_corridor | 112.6% | 100.9% | 2.76% | True | — |
 | mixed_corridor_downside | 117.6% | 116.6% | 3.98% | False | — |
 | mixed_legacy_education_floor | 112.7% | 101.0% | 2.77% | True | — |
@@ -38,10 +38,10 @@ The last column is the total broad-tier rate required under this static tax-yiel
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2029 | 6261 | 7015 | 6462 | 8640 | 1346 | 2178 | 107.6% |
 | 2030 | 6534 | 7364 | 7345 | 9557 | 1456 | 2212 | 109.5% |
-| 2035 | 7898 | 8732 | 12719 | 14640 | 1917 | 1921 | 111.1% |
-| 2039 | 9294 | 10409 | 15812 | 18001 | 2278 | 2189 | 112.6% |
+| 2035 | 7898 | 8732 | 12719 | 14640 | 1917 | 1922 | 111.1% |
+| 2039 | 9294 | 10409 | 15812 | 18002 | 2279 | 2190 | 112.6% |
 | 2045 | 11831 | 13205 | 20416 | 22490 | 2815 | 2074 | 109.3% |
-| 2056 | 17910 | 20097 | 30908 | 33549 | 3851 | 2641 | 100.9% |
+| 2056 | 17910 | 20097 | 30908 | 33550 | 3851 | 2642 | 100.9% |
 
 Totals above are $B, not $T. The audit CSV exposes every increment and matched gross-up. Internal fund grants do not appear as new external resources.
 

@@ -8,7 +8,7 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 
 ## 1. Every line, classed
 
-195 booked lines: 106 D3, 50 PUBLIC, 16 TIMING, 13 CONVENTION, 10 OMITTED (bounded).
+197 booked lines: 106 D3, 52 PUBLIC, 16 TIMING, 13 CONVENTION, 10 OMITTED (bounded).
 
 - **D3**: a Q-G row carries it (part 2 checks the amounts).
 - **OMITTED**: it reaches households but D3 has no row for it, or a row at a different amount (none left keyed since the E standard; part 3 lists the rows that now carry them).
@@ -213,6 +213,8 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | Smaller capacity and AI authorizations | PUBLIC | 0.0 | −923.5 | 0.0 | −59.2 |
 | XP-CORPS-BLD | PUBLIC | 0.0 | 29.3 | 0.0 | 4.1 |
 | XP-CORPS-REG | PUBLIC | 0.0 | 1.3 | 0.0 | 0.2 |
+| XP-ESA-CONSULT | PUBLIC | 0.0 | 1.6 | 0.0 | 0.2 |
+| XP-NMFS-PERMIT | PUBLIC | 0.0 | 0.6 | 0.0 | 0.1 |
 
 ## 2. Lines D3 carries: booked amount against the D3 rows (FY2030-39, $B)
 

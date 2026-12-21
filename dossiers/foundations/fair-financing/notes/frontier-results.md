@@ -46,10 +46,10 @@ Each G8 option changes R after 2035, so it changes the other money a goal needs.
 | Debt falling as a share of GDP from the mid-2030s (no rise after FY2035) | 69.0% (booked) | B | 572 | 540 | 775 | 954 | 76.1 |
 | Debt falling as a share of GDP from the mid-2030s (no rise after FY2035) | 69.0% (booked) | C | 466 | 540 | 775 | 954 | 76.1 |
 | Debt falling as a share of GDP from the mid-2030s (no rise after FY2035) | 69.0% (booked) | D | 466 | 540 | 775 | 954 | 76.1 |
-| Under 100% of GDP by FY2050 | 69.0% (booked) | A | 132 | 153 | 267 | 428 | 93.8 |
-| Under 100% of GDP by FY2050 | 69.0% (booked) | B | 238 | 153 | 219 | 270 | 93.8 |
-| Under 100% of GDP by FY2050 | 69.0% (booked) | C | 132 | 153 | 219 | 270 | 93.8 |
-| Under 100% of GDP by FY2050 | 69.0% (booked) | D | 132 | 153 | 219 | 270 | 93.8 |
+| Under 100% of GDP by FY2050 | 69.0% (booked) | A | 132 | 153 | 267 | 428 | 93.9 |
+| Under 100% of GDP by FY2050 | 69.0% (booked) | B | 238 | 153 | 219 | 270 | 93.9 |
+| Under 100% of GDP by FY2050 | 69.0% (booked) | C | 132 | 153 | 219 | 270 | 93.9 |
+| Under 100% of GDP by FY2050 | 69.0% (booked) | D | 132 | 153 | 219 | 270 | 93.9 |
 | Under 100% of GDP by FY2055 | 69.0% (booked) | A | 31 | 36 | 99 | 221 | 99.2 |
 | Under 100% of GDP by FY2055 | 69.0% (booked) | B | 137 | 36 | 51 | 63 | 99.2 |
 | Under 100% of GDP by FY2055 | 69.0% (booked) | C | 31 | 36 | 51 | 63 | 99.2 |

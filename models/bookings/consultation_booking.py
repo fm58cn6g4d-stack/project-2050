@@ -41,8 +41,8 @@ DEC = "DEC-2026-12-21-04"
 
 ESA_BN = 0.150             # BAAJA sec. 1307's yearly authorization, $ billion (SRC-6200, p. 17)
 ESA_LAST_LAW = 2031        # the authorization's last year; the plan carries it on, grown with prices from here
-FWS_SHARE = 0.70           # XP-ESA-CONSULT's FWS share, by FY2024 consultation budgets (the note's part 2)
-NMFS_FY24_BN = 0.060       # XP-NMFS-PERMIT, FY2024 dollars: the note's central option (part 3)
+FWS_SHARE = 0.75           # XP-ESA-CONSULT's FWS share: FY2024 $118.2M (FWS) against about $40.6M (NMFS, ESA and MMPA) (the note's part 2)
+NMFS_FY24_BN = 0.050       # XP-NMFS-PERMIT, FY2024 dollars: the note's central option (part 3; low 0.015, high 0.080)
 PHASE = {2030: 1 / 3, 2031: 2 / 3}   # FY2030-32: a third, two thirds, then in full (as option C)
 
 FWS_ACCT = "CBO-014-1611-0-1-302-D-NDF"
