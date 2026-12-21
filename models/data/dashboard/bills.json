@@ -3518,11 +3518,11 @@
   "rail": "APPROPS",
   "rail_name": "Annual appropriations",
   "channel": "General fund",
-  "cost_lo": 0.0016,
-  "cost_mid": 0.0016,
-  "cost_hi": 0.0016,
+  "cost_lo": 0.001615,
+  "cost_mid": 0.001615,
+  "cost_hi": 0.001615,
   "own_revenue": 0,
-  "net_mid": 0.0016,
+  "net_mid": 0.001615,
   "basis": "estimate",
   "basis_note": "The consultation staff that permits wait on (DEC-2026-12-21-04; a booking under 0.05 point, on Espen's decision): BAAJA sec. 1307 (SRC-6200) authorizes $150M a year for FY2027-31 for ESA section 7 consultation and state participation and appropriates nothing; the plan appropriates it from FY2030 and carries it on, grown with prices after FY2031; about 75% to the Fish and Wildlife Service and 25% to NOAA Fisheries",
   "floor_days": 0,
@@ -3535,9 +3535,9 @@
   "own_rev_hi": 0,
   "own_rev_channel": "",
   "gf_rule": "all",
-  "gf_lo": 0.0016,
-  "gf_mid": 0.0016,
-  "gf_hi": 0.0016
+  "gf_lo": 0.001615,
+  "gf_mid": 0.001615,
+  "gf_hi": 0.001615
  },
  {
   "id": "XP-NMFS-PERMIT",
@@ -3548,11 +3548,11 @@
   "rail": "APPROPS",
   "rail_name": "Annual appropriations",
   "channel": "General fund",
-  "cost_lo": 0.0006,
-  "cost_mid": 0.0006,
-  "cost_hi": 0.0006,
+  "cost_lo": 0.000572,
+  "cost_mid": 0.000572,
+  "cost_hi": 0.000572,
   "own_revenue": 0,
-  "net_mid": 0.0006,
+  "net_mid": 0.000572,
   "basis": "estimate",
   "basis_note": "The consultation staff that permits wait on (DEC-2026-12-21-04; a booking under 0.05 point, on Espen's decision): NOAA Fisheries' permitting work outside ESA section 7 (marine mammal incidental take authorizations, essential fish habitat, Fish and Wildlife Coordination Act and hydropower reviews) and the plan's added federal actions, $0.050B a year in FY2024 dollars, grown with prices, phased in over FY2030-32; on top of CAP-7's NOAA share, CLI-14P and XP-ESA-CONSULT (dossiers/foundations/notes/consultation-booking.md)",
   "floor_days": 0,
@@ -3565,8 +3565,8 @@
   "own_rev_hi": 0,
   "own_rev_channel": "",
   "gf_rule": "all",
-  "gf_lo": 0.0006,
-  "gf_mid": 0.0006,
-  "gf_hi": 0.0006
+  "gf_lo": 0.000572,
+  "gf_mid": 0.000572,
+  "gf_hi": 0.000572
  }
 ]

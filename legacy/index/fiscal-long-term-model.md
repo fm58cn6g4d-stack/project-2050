@@ -135,7 +135,7 @@ Plan totals and the D4 tests keep FY2030-39 (DEC-2026-11-08-05). FY2029 is price
 
 | | FY2029 | FY2030 | FY2039 | FY2056 |
 | --- | --- | --- | --- | --- |
-| Program primary deficit, DEC+FY29 less DEC ($B) | 78.0 | -5.4 | 0.0 | 0.0 |
+| Program primary deficit, DEC+FY29 less DEC ($B) | 78.0 | -5.3 | 0.0 | 0.0 |
 | Program debt, DEC+FY29 less DEC ($B) | 79.5 | 77.2 | 109.4 | 218.1 |
 
 Each bill's score over its own CBO window (R1 under the FY2029 resolution is FY2029-38) is in models/tools/budget/provisions.md, from the same annual series.
