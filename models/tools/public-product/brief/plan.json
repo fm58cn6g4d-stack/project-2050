@@ -290,7 +290,7 @@
         "id": "risks",
         "title": "Big risks that would need Congress to act",
         "text": [
-          "The plan keeps a register of {o:risks-total} risks. Of these, {o:risks-law} have a backup written into law: if health spending runs over its budget, or the wealth tax on the largest fortunes is struck down, the health contribution that households pay steps up to cover it, to about 5.4% if both happen; for the wealth tax, two other charges come first.{c:backups-law} A further {o:risks-unsized} are not sized and have no backup written yet, among them whether there will be enough care, health and construction workers. The other {o:risks-named} are sized and have no automatic backup:"
+          "The plan keeps a register of {o:risks-total} risks. Of these, {o:risks-law} have a backup written into law: if health spending runs over its budget, or the wealth tax on the largest fortunes is struck down, the health contribution that households pay steps up to cover it, to about 5.4% if both happen; for the wealth tax, two other charges come first.{c:backups-law} A further {o:risks-unsized} are not sized and have no backup written yet, among them whether there will be enough care, health and construction workers. The other {o:risks-named} have only a named backup: {o:risks-named-unsized} of them, emergency disaster money, is not sized, and the remaining {o:risks-named-sized} are sized and have no automatic backup:"
         ],
         "table": {
           "caption": "What each would add to debt in 2056, in points of GDP, on our estimates, if it happened and nothing replaced what was lost",
@@ -1129,7 +1129,27 @@
         "standing": "named only"
       },
       "format": "{}",
-      "statement": "Sized risks whose backup is named only (return-plan items, DEC-2026-12-08-03), not automatic"
+      "statement": "Risks whose backup is named only (return-plan items, DEC-2026-12-08-03), not automatic, sized or not"
+    },
+    "risks-named-unsized": {
+      "kind": "count",
+      "file": "dossiers/foundations/risk/risks.csv",
+      "where": {
+        "size": "not_sized",
+        "standing": "named only"
+      },
+      "format": "{}",
+      "statement": "Risks not yet sized whose backup is named only (RSK-15, emergency disaster money)"
+    },
+    "risks-named-sized": {
+      "kind": "derived",
+      "op": "sub",
+      "of": [
+        "risks-named",
+        "risks-named-unsized"
+      ],
+      "format": "{:.0f}",
+      "statement": "Sized risks whose backup is named only: those with a named backup less those not yet sized"
     },
     "risks-unsized": {
       "kind": "count",
