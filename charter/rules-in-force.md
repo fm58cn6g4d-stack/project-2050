@@ -47,7 +47,7 @@ Role: the decisions that govern the project now, one line each, by topic. A new 
 | --- | --- | --- | --- |
 | `DEC-2026-11-10-08` | changed | `DEC-2026-12-17-03` | Fuel-tax steps start January 1 |
 | `DEC-2026-11-15-02` | changed | `DEC-2026-12-01-05` | The take-home test's headline is now A2 |
-| `DEC-2026-11-25-13` | changed | `DEC-2026-12-03-01` | 110% by FY2056 is now a milestone on the way to under 100% |
+| `DEC-2026-11-25-13` | changed | `DEC-2026-12-03-01` | 110% by FY2056 is now a milestone |
 | `DEC-2026-11-25-31` | changed | `DEC-2026-12-06-03` | The fixed share is re-founded on the trimmed cost |
 | `DEC-2026-12-01-06` | changed | `DEC-2026-12-04-08` | B3's line is now 3% of income, not 2% |
 | `DEC-2026-12-01-16` | changed | `DEC-2026-12-04-08` | B3 counts households losing more than 3% of income, not 2% |
@@ -67,6 +67,7 @@ Role: the decisions that govern the project now, one line each, by topic. A new 
 | `DEC-2026-12-12-02` | changed | `DEC-2026-12-12-03` | Labeling #698 no longer publishes |
 | `DEC-2026-12-14-07` | changed | `DEC-2026-12-17-01` | Evaluation is a fixed $300M a year |
 | `DEC-2026-12-17-04` | changed | `DEC-2026-12-18-01` | G6 option D |
-| `DEC-2026-12-18-02` | changed | `DEC-2026-12-19-03` | Over 100% up to 100.7% |
+| `DEC-2026-12-18-02` | changed | `DEC-2026-12-19-03` | Up to 100.7% |
+| `DEC-2026-12-19-03` | changed | `DEC-2026-12-20-02` | Up to 100.9% |
 
 When a decision replaces or changes an earlier one, the PR that records it adds a row to `charter/decision-status.csv` and, if the rule above changes, edits `charter/rules-in-force.csv`.
