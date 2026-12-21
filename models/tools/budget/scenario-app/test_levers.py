@@ -213,11 +213,16 @@ class Thresholds(unittest.TestCase):
         for lv, line in (("C43-BRACKET", "c43"), ("HS3-GAINS", "hs3")):
             b = row(lv, "line")["per_unit_basis"]
             r = res[line]
-            self.assertIn("about $%.0fB in FY2040" % r["model"][1], b, lv)
-            self.assertIn("booked $%.1fB (%+.0f%%)" % (r["booked"], 100 * r["off"]), b, lv)
+            c = r["cal"]
+            self.assertIn("the booked $%.1fB in FY2040 is " % r["booked"], b, lv)
+            self.assertIn({"inside": "inside that range", "above": "above the top of that range"}[r["vs_cal"]], b, lv)
+            self.assertIn("#717's check", b, lv)
+            self.assertIn("%.0f" % c["hi"], b, lv)
+            self.assertNotIn("under-booked", b.lower(), lv)
+            self.assertNotIn("%+.0f%%" % (100 * r["off"]), b, lv)   # no more "-62%" / "-82%" against the textbook figure
         self.assertIn("A lower line likely raises more than shown", row("HS3-GAINS", "line")["per_unit_basis"])
         self.assertIn("can understate gains' realization response", row("HS3-GAINS", "line")["per_unit_basis"])
-        self.assertNotIn("IRS data put this line", row("SURTAX", "line_irs")["per_unit_basis"])   # the surtax reproduces
+        self.assertNotIn("#717's check", row("SURTAX", "line_irs")["per_unit_basis"])   # the surtax reproduces
 
     def test_the_page_and_the_reference_interpolate_alike(self):
         sh = LV.threshold_share(row("HS3-GAINS", "line"), 1_000_000)
