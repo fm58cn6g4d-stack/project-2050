@@ -24,7 +24,7 @@ are booked equal to budget authority (`ASM-BA-EQUALS-OUTLAYS`, as the restores a
   On top of what the plan already pays NOAA Fisheries for: CAP-7's NOAA share (the 2025 staff losses), CLI-14P (the
   reviewing agencies at their record hiring pace) and XP-ESA-CONSULT's NOAA share (ESA section 7).
 
-After FY2039 both carry on with the CPI from their FY2040 amount (a fitted `perm`).
+After FY2039 both carry on with the CPI from their FY2040 amount (a fitted `perm`). The ledger keeps both rows to $1 million (`ledger-build.py` FINE_ROWS, Codex on #740), so the calibrated years are the sized ones: at $0.1B, FY2030 read $149M, not $150M.
 
   python3 models/bookings/consultation_booking.py            # print the paths
   python3 models/bookings/consultation_booking.py --write    # write the rows into models/data/inputs and provisions.csv
