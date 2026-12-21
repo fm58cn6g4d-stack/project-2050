@@ -470,11 +470,11 @@
    "id": "XP-CORPS-BLD"
   },
   {
-   "cost_mid": 0.0016,
+   "cost_mid": 0.001615,
    "id": "XP-ESA-CONSULT"
   },
   {
-   "cost_mid": 0.0006,
+   "cost_mid": 0.000572,
    "id": "XP-NMFS-PERMIT"
   }
  ],

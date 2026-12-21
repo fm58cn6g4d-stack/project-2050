@@ -54,8 +54,10 @@ EXACT_ROWS = {"RST-HS", "RST-LIHEAP", "RST-TANF", "RST-SSBG",
               "EDU-5", "LAB-9",   # batch 7: the phased Pell line (P4 row 33) and the halved service year (row 32)
               "EDU-8", "EDU-5.02", "EDU-5.04", "EDU-5.06", "EDU-6", "EDU-10.03",   # the education booking (stage I step I-4)
               "RST-NIH", "RST-NSF", "RST-CORPS",   # the program stances' restores (DEC-2026-12-19-01, -03)
-              "XP-CORPS-REG", "XP-CORPS-BLD",   # the Corps' expansion, option C (DEC-2026-12-20-02)
-              "XP-ESA-CONSULT", "XP-NMFS-PERMIT"}   # the consultation staff (DEC-2026-12-21-04)
+              "XP-CORPS-REG", "XP-CORPS-BLD"}   # the Corps' expansion, option C (DEC-2026-12-20-02)
+# Rows the ledger keeps to $1 million: rows of a few hundred million dollars a year, where even $0.1B over the window
+# moves the calibrated years by several percent (Codex on #740).
+FINE_ROWS = {"XP-ESA-CONSULT", "XP-NMFS-PERMIT"}   # the consultation staff (DEC-2026-12-21-04)
 
 def _moving_america():
     """Draft 2's figures from the transportation model (models/tools/transportation/), at the precision Draft 2 prints:
@@ -190,7 +192,7 @@ def main():
         if rule=="all": g = (b["cost_lo"],b["cost_mid"],b["cost_hi"])
         elif rule=="residual": g = (max(0,b["cost_lo"]-rhi), max(0,b["cost_mid"]-rmid), max(0,b["cost_hi"]-rlo))
         else: g = (0,0,0)
-        b["gf_lo"],b["gf_mid"],b["gf_hi"] = [x if b["id"] in CL.delta_rows(2030) else round(x,4 if b["id"] in EXACT_ROWS else 3) for x in g]
+        b["gf_lo"],b["gf_mid"],b["gf_hi"] = [x if b["id"] in CL.delta_rows(2030) else round(x,6 if b["id"] in FINE_ROWS else 4 if b["id"] in EXACT_ROWS else 3) for x in g]
         b["net_mid"] = b["gf_mid"] if rule!="none" else round(b["cost_mid"]-b["own_revenue"],3)
     with open("bills.csv","w",newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(bills[0].keys())); w.writeheader(); w.writerows(bills)

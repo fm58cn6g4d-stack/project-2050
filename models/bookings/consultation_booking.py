@@ -77,7 +77,7 @@ def paths(X=None, F=None, B=None):
     out = {}
     for rid, p in ba.items():
         years = [round(p[y], 4) for y in W]
-        mid = round(sum(years) / 1000, 4)
+        mid = round(sum(years) / 1000, 6)   # $T to $1M: the ledger keeps these rows at this precision (FINE_ROWS)
         v39 = years[-1] * (mid * 1000 / sum(years))
         perm = p[2040] / (v39 * cpi[2040] / cpi[2039])
         out[rid] = dict(ba=p, years=years, mid=mid, perm=perm)
@@ -113,7 +113,7 @@ def write_inputs(x):
         r = x[rid]
         led.append(dict(id=rid, legacy_id="—", bill=label, domain=domain,
                         source="models/bookings/consultation_booking.py", rail="APPROPS", channel="General fund",
-                        cost_lo=f"{r['mid']:.4f}", cost_mid=f"{r['mid']:.4f}", cost_hi=f"{r['mid']:.4f}",
+                        cost_lo=f"{r['mid']:.6f}", cost_mid=f"{r['mid']:.6f}", cost_hi=f"{r['mid']:.6f}",
                         own_revenue_mid="0", basis="estimate", note=LEDGER_NOTE[rid],
                         floor_days="0", felt_months="12", durability="70", target="2029-12"))
         prof.append(dict(table="bill", id=rid, cat="out_disc_nondefense", start="", ramp="1", grow=GROW, end="",
