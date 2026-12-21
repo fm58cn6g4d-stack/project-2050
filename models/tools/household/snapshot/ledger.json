@@ -460,6 +460,14 @@
   {
    "cost_mid": 0.0172,
    "id": "RST-CORPS"
+  },
+  {
+   "cost_mid": 0.0013,
+   "id": "XP-CORPS-REG"
+  },
+  {
+   "cost_mid": 0.0293,
+   "id": "XP-CORPS-BLD"
   }
  ],
  "cuts": [
@@ -907,7 +915,7 @@
   "dynamic_lo": -1.32,
   "dynamic_mid": -0.37,
   "dynamic_optimistic": 0.94,
-  "gap_after_accepted": 2.97,
-  "gap_mid": 7.54
+  "gap_after_accepted": 3.0,
+  "gap_mid": 7.57
  }
 }

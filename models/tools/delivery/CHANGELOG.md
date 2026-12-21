@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-delivery`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.21.0 (2026-12-21)
+
+The Corps' expansion, option C (`DEC-2026-12-20-02`): the whole budget the model reads carries XP-CORPS-REG and XP-CORPS-BLD, about $4.3B in FY2040, sorted in `spending_sort.csv` as public pay (the permit staff) and building by contract (construction, nine tenths building). No code or interface change.
+- **Results:** staffing and capacity paths unchanged; the economy block's outlays follow the plan.
+
 ## 0.20.0 (2026-12-20)
 
 The program stances' restores (`DEC-2026-12-19-01`, `-03`): the whole budget the model reads carries RST-NIH, RST-NSF and RST-CORPS, about $6B a year, sorted in `spending_sort.csv` as research grants (mostly purchases) and civil works (half building). No code or interface change.
