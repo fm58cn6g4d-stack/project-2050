@@ -6,14 +6,14 @@ Role: one list of every finding the project's reviews have raised, with its stat
 
 | Status | Rows |
 | --- | ---: |
-| done | 456 |
+| done | 457 |
 | owed, small | 17 |
 | owed, needs a booking | 20 |
 | owed, needs Espen | 6 |
-| owed, work item | 35 |
+| owed, work item | 37 |
 | deferred on purpose | 20 |
 | rejected | 6 |
-| **Total** | **560** |
+| **Total** | **563** |
 
 **The statuses.**
 - **done**: fixed, checked in the current file on main (not taken on a PR's word); the row cites the PR or commit.
@@ -836,6 +836,9 @@ Role: one list of every finding the project's reviews have raised, with its stat
 | RF-558 | #630, [review](https://github.com/fm58cn6g4d-stack/project-2050/pull/630#issuecomment-7440827770) (reviewer) | The board's merged list ("#596-#604, #606-#617") leaves out #605, which has merged | nit | done | Done in the board update of December 6: "#596 to #640, every one" |
 | RF-559 | #624, [review](https://github.com/fm58cn6g4d-stack/project-2050/pull/624#issuecomment-7441725489) (reviewer) | Table 1's figures did not come through in the saved CBO 60814 text (#624): only the "$469B lower" passage is there, so the audit's $881B cannot be read from the saved text alone | nit | done | Done here: SRC-6213's catalog row says the tables came through as titles and notes only and points to CBO's supplemental data (www.cbo.gov/publication/60438#data) |
 | RF-560 | #658, review of `f857b58` (reviewer, `session_01UQzgBxMAogj6KWADAb1GRs`) | The stack cap (S04, batch 6) nets P4's added surtax points against the wealth tax (about $7.5B a point in FY2040) but not the 2 points G24 B already booked from FY2040: about $15B in FY2040, rising to about $26B by FY2056, about +0.4-0.5 points of FY2056 debt booked as revenue the cap would take back | defect | owed, needs a booking | Recorded in memo `R07-R17-stage2-close` (owed list) on #658; not booked |
+| RF-561 | #738, review (reviewer `session_01UQzgBtdmKhRavHEwVMhnry`) | CLI-14P may pay again for about 300 Corps permit staff (the rise from about 1,000 to about 1,300, on the way back to about 1,430) that CBO's baseline (account 096-3126) already funds: about $0.05-0.06B a year. RST-CORPS's pro-rata share on the same account, about $0.05B a year, needs the same check | defect | owed, work item | Check at CLI-14P's next resizing, when it is split by agency |
+| RF-562 | #740, "For the board" (worker `session_01UQzgBtzuZe4BaSvu4zUqVG`) | CLI-14P's source covers every reviewing agency, NOAA Fisheries included, and CAP-7's NOAA share restores NOAA's 2025 staff losses: the two may both pay for NOAA Fisheries' rehiring (#740 assumes both do, so it adds nothing on top) | design question | owed, work item | With RF-561, at CLI-14P's split by agency |
+| RF-563 | #736, review (reviewer, optional nit) | `corps-review.md`'s body said the FY2032 tranche goes ahead "if counts show staff are binding", against question 2's "unless the counts show staff are not" | nit | done | Done in the December 21 board PR: the body now matches question 2 (`DEC-2026-12-21-03`) |
 
 ## Part 2. Workstreams and recommendations
 

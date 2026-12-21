@@ -199,7 +199,7 @@ Mostly yes:
 
 Two findings argue for no-cost riders, not a change of size:
 1. **Repair first.** The backlog is mostly repair of existing works, and C's construction money can reach repair through the existing account (C1).
-2. **The permit load may shrink.** BAAJA sec. 1204, *Sackett* and the pending WOTUS rule will move many decisions off the individual-permit track. Section 408 work and the plan's own grid and clean-power build push the other way. The net is unknown. C phases its staff in over FY2030-32; holding the FY2032 tranche (about a third, roughly $0.04B a year) until a first-year read of district counts and the NAPA study costs nothing to decide now and protects against over-hiring. If the counts show staff are the binding limit, the tranche goes ahead.
+2. **The permit load may shrink.** BAAJA sec. 1204, *Sackett* and the pending WOTUS rule will move many decisions off the individual-permit track. Section 408 work and the plan's own grid and clean-power build push the other way. The net is unknown. C phases its staff in over FY2030-32; holding the FY2032 tranche (about a third, roughly $0.04B a year) until a first-year read of district counts and the NAPA study costs nothing to decide now and protects against over-hiring. The tranche goes ahead unless the counts show staff are not the binding limit (question 2 below; `DEC-2026-12-21-03`).
 
 These are questions for Espen, below, not changes. The booking worker books C as decided.
 
