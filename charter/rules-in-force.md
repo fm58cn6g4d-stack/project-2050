@@ -4,7 +4,7 @@ Role: the decisions that govern the project now, one line each, by topic. A new 
 
 ## Goals and tests
 
-- Debt held by the public is under 100% of GDP by FY2056, and the plan aims for under 95% (a 5-point margin; the reserve trims are the return plan's first backups for sized risks); 110% by FY2056 is a milestone on the way. `DEC-2026-12-03-01`, `DEC-2026-12-05-11`, `DEC-2026-12-08-03`
+- Debt held by the public is under 100% of GDP by FY2056 (FY2056 above 100% is accepted for now, up to about 100.9%), and the plan aims for under 95% (a 5-point margin; the reserve trims are the return plan's first backups for sized risks); 110% by FY2056 is a milestone on the way. `DEC-2026-12-03-01`, `DEC-2026-12-05-11`, `DEC-2026-12-08-03`, `DEC-2026-12-18-02`, `DEC-2026-12-19-03`, `DEC-2026-12-20-02`
 - Social Security keeps the 75-year actuarial test, with no dedicated-fund cushions; its surplus counts in the debt path as it works in law, invested in Treasury bonds. `DEC-2026-12-04-01`
 - The take-home headline is A2: the share of workers in the bottom four fifths who come out ahead, employer side counted. The all-workers reading is shown beside it, labeled secondary. `DEC-2026-12-01-05`, `DEC-2026-12-03-06`
 - B3: by FY2035, no more than 10% of working-age households without children in the bottom four fifths lose more than 3% of income, every year or nearly. `DEC-2026-12-01-06`, `DEC-2026-12-04-08`, `DEC-2026-12-04-07`, `DEC-2026-12-08-02`
@@ -46,26 +46,26 @@ Role: the decisions that govern the project now, one line each, by topic. A new 
 | Decision | Status | Replaced or changed by | What changed |
 | --- | --- | --- | --- |
 | `DEC-2026-11-10-08` | changed | `DEC-2026-12-17-03` | Fuel-tax steps start January 1 |
-| `DEC-2026-11-15-02` | changed | `DEC-2026-12-01-05` | The take-home test's headline is now A2 |
-| `DEC-2026-11-25-13` | changed | `DEC-2026-12-03-01` | 110% by FY2056 is now a milestone |
-| `DEC-2026-11-25-31` | changed | `DEC-2026-12-06-03` | The fixed share is re-founded on the trimmed cost |
+| `DEC-2026-11-15-02` | changed | `DEC-2026-12-01-05` | Take-home headline: A2 |
+| `DEC-2026-11-25-13` | changed | `DEC-2026-12-03-01` | 110% by FY2056: a milestone |
+| `DEC-2026-11-25-31` | changed | `DEC-2026-12-06-03` | Fixed share re-founded on the trimmed cost |
 | `DEC-2026-12-01-06` | changed | `DEC-2026-12-04-08` | B3's line is 3%, not 2% |
-| `DEC-2026-12-01-16` | changed | `DEC-2026-12-04-08` | B3 counts households losing more than 3% of income, not 2% |
+| `DEC-2026-12-01-16` | changed | `DEC-2026-12-04-08` | B3 counts households losing over 3% of income, not 2% |
 | `DEC-2026-12-03-03` | superseded | `DEC-2026-12-04-01` | Withdrawn: no cushion; Social Security keeps the 75-year test |
 | `DEC-2026-12-03-07` | changed | `DEC-2026-12-04-09` | About $771B, an opt-in condition |
-| `DEC-2026-12-03-08` | changed | `DEC-2026-12-04-07` | The targets are set, as review triggers, not gates |
+| `DEC-2026-12-03-08` | changed | `DEC-2026-12-04-07` | Targets set as review triggers, not gates |
 | `DEC-2026-12-04-08` | changed | `DEC-2026-12-08-02` | Every year or nearly |
 | `DEC-2026-12-04-16` | changed | `DEC-2026-12-08-01` | Long-term care starts January 2036, for now |
-| `DEC-2026-12-04-23` | changed | `DEC-2026-12-05-22` | Clean heat 45% of sales in 2032, not 40% |
+| `DEC-2026-12-04-23` | changed | `DEC-2026-12-05-22` | Clean heat 45% of sales in 2032, not 40%, with the supporting levers |
 | `DEC-2026-12-04-42` | changed | `DEC-2026-12-04-46` | Plan on 70% clean power in 2035, goal 75%; standard 80% |
 | `DEC-2026-12-05-01` | changed | `DEC-2026-12-05-03` | Line workers 45,000 above trend by 2036, not 30,000 |
-| `DEC-2026-12-05-11` | changed | `DEC-2026-12-08-03` | The reserve trims, as return-plan items |
-| `DEC-2026-12-05-14` | changed | `DEC-2026-12-08-06` | Reset to the B3 guard's path |
+| `DEC-2026-12-05-11` | changed | `DEC-2026-12-08-03` | Reserve trims, as return-plan items |
+| `DEC-2026-12-05-14` | changed | `DEC-2026-12-08-06` | Reset to B3 guard's path |
 | `DEC-2026-12-06-01` | changed | `DEC-2026-12-18-02` | Surtax 3.25 points |
-| `DEC-2026-12-06-13` | changed | `DEC-2026-12-08-05` | Aimed at pay of $70-100K, from 2034 |
+| `DEC-2026-12-06-13` | changed | `DEC-2026-12-08-05` | Aimed at $70-100K pay, from 2034 |
 | `DEC-2026-12-08-06` | changed | `DEC-2026-12-16-02` | Education booked |
 | `DEC-2026-12-12-02` | changed | `DEC-2026-12-12-03` | Labeling #698 no longer publishes |
-| `DEC-2026-12-14-07` | changed | `DEC-2026-12-17-01` | Evaluation is a fixed $300M a year |
+| `DEC-2026-12-14-07` | changed | `DEC-2026-12-17-01` | Evaluation: fixed $300M a year |
 | `DEC-2026-12-17-04` | changed | `DEC-2026-12-18-01` | G6 option D |
 | `DEC-2026-12-18-02` | changed | `DEC-2026-12-19-03` | Up to 100.7% |
 | `DEC-2026-12-19-03` | changed | `DEC-2026-12-20-02` | Up to 100.9% |
