@@ -468,6 +468,14 @@
   {
    "cost_mid": 0.0293,
    "id": "XP-CORPS-BLD"
+  },
+  {
+   "cost_mid": 0.001615,
+   "id": "XP-ESA-CONSULT"
+  },
+  {
+   "cost_mid": 0.000572,
+   "id": "XP-NMFS-PERMIT"
   }
  ],
  "cuts": [
@@ -915,7 +923,7 @@
   "dynamic_lo": -1.32,
   "dynamic_mid": -0.37,
   "dynamic_optimistic": 0.94,
-  "gap_after_accepted": 3.0,
-  "gap_mid": 7.57
+  "gap_after_accepted": 3.01,
+  "gap_mid": 7.58
  }
 }

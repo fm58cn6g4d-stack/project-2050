@@ -272,6 +272,7 @@ BILL_AREA = [  # (prefix, timing lever)
     ("HLT-", "T-HEALTH"), ("FAM-2", "T-CHILD-CARE"), ("INC-", "T-INCOME-SUPPORT"), ("RST-", "T-RESTORATIONS"),
     ("EDU-", "T-EDUCATION"), ("CLI-", "T-CLIMATE"),
     ("XP-CORPS-", "T-CLIMATE"),   # the Corps' expansion beyond its restore (DEC-2026-12-20-02): permit staff and civil works
+    ("XP-ESA-", "T-CLIMATE"), ("XP-NMFS-", "T-CLIMATE"),   # the consultation staff permits wait on (DEC-2026-12-21-04)
     ("HOU-", "T-HOUSING"), ("LAB-", "T-WORK"), ("AI-", "T-WORK"),
     ("IMM-", "T-IMMIGRATION"), ("DEM-", "T-DEMOCRACY"), ("CRT-", "T-DEMOCRACY"), ("CAP-", "T-CAPACITY"),
     ("APP-", "T-CAPACITY"), ("MOV-", "T-TRANSPORT"), ("SS-", "T-SOCIAL-SECURITY"),

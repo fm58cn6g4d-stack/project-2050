@@ -191,3 +191,5 @@ RST-NSF,outlay,0,0.85,0.05,0.1,0,0,0,0,0,0,0,"judgment: research and education g
 RST-CORPS,outlay,0,0.25,0.25,0.5,0,0,0,0,0,0,0,"judgment: about half construction and major rehabilitation by contract, a quarter the Corps' own staff (operation, maintenance, the Regulatory Program), a quarter other contracted services (DEC-2026-12-19-01)"
 XP-CORPS-REG,outlay,0,0,1,0,0,0,0,0,0,0,0,"public and publicly paid staff: the Regulatory Program's permit staff (DEC-2026-12-20-02, option C)"
 XP-CORPS-BLD,outlay,0,0.1,0,0.9,0,0,0,0,0,0,0,"judgment: civil works construction, all contracted out (corps-expansion-options.md), about nine tenths building and a tenth design and other contracted services (DEC-2026-12-20-02, option C)"
+XP-ESA-CONSULT,outlay,0,0,1,0,0,0,0,0,0,0,0,"public and publicly paid staff: the services' consultation biologists, and the states' consultation staff BAAJA sec. 1304 lets the money support (DEC-2026-12-21-04)"
+XP-NMFS-PERMIT,outlay,0,0,1,0,0,0,0,0,0,0,0,"public and publicly paid staff: NOAA Fisheries' permitting biologists (DEC-2026-12-21-04)"

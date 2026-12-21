@@ -338,6 +338,8 @@ PUBLIC = ['HLT-8', 'HLT-11', 'EDU-8', 'CLI-3', 'CLI-7', 'CLI-7N', 'CLI-7K', 'CLI
           'RST-NIH', 'RST-NSF', 'RST-CORPS',
           # the Corps' expansion, option C (DEC-2026-12-20-02): permit staff and civil works, public goods with no household key
           'XP-CORPS-REG', 'XP-CORPS-BLD',
+          # the consultation staff permits wait on (DEC-2026-12-21-04): federal reviewers, public goods with no household key
+          'XP-ESA-CONSULT', 'XP-NMFS-PERMIT',
           'NSC-8', 'SAF-10', 'MOV-29', 'MOV-30', 'MOV-31', 'DEV-P permanent development programs',
           'Smaller capacity and AI authorizations', 'SSA OASDI capacity reclassification',
           'Settlement S08: Defense restructured, 5% below the flat-real path by FY2033',

@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"), newest first. Status: current.
 
+## 0.33.0 (2026-12-21)
+
+The consultation staff that permits wait on (`DEC-2026-12-21-04`): XP-ESA-CONSULT (BAAJA sec. 1307's $150M a year for ESA section 7 consultation, from FY2030, grown with prices after FY2031) and XP-NMFS-PERMIT (NOAA Fisheries' other permitting staff, $50M a year in FY2024 dollars, phased in over FY2030-32), both annual appropriations with outlays equal to budget authority, through `models/bookings/consultation_booking.py`, placed on the Fish and Wildlife Service's Resource Management and NOAA's Operations, Research and Facilities (`policy-accounts.csv`). `ledger-build.py` keeps the two rows to $1 million (a new `FINE_ROWS` set beside `EXACT_ROWS`), so the calibrated years are the sized ones (Codex on #740). No interface change.
+- **Results:** the plan's FY2056 debt 100.87% of GDP (was 100.86% on main), FY2040 112.27% (112.27%; +0.006 point).
+
 ## 0.32.0 (2026-12-21)
 
 The Corps of Engineers' expansion beyond its restore, option C (`DEC-2026-12-20-02`; the sheet `dossiers/foundations/notes/corps-expansion-options.md`): XP-CORPS-REG (the Regulatory Program up 50%, outlays equal to budget authority) and XP-CORPS-BLD ($3.0B a year more construction in FY2024 dollars, outlays on the nondefense spend-out, `budget_authority` `spendout`), both through `models/bookings/restorations.py`, grown with prices and phased over FY2030-32, placed on the Corps' Regulatory Program and Construction accounts (`policy-accounts.csv`). CLI-14P's Corps share is placed on the Regulatory Program first. The reference results follow the booked plan. No code or interface change.

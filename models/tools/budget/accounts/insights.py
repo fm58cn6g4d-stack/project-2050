@@ -43,7 +43,7 @@ FOOTPRINTS = [
      "HLT-1 to HLT-11 (the single plan replaces most of this footprint)"),
     ("OUT-04", "A home: rental assistance and homelessness", "HOU-1, housing stage 2"),
     ("OUT-05", "Prepared country: energy aid, efficiency, disasters, water",
-     "CLI-* (credits, contracts, the standard), RST-LIHEAP, RST-CORPS, XP-CORPS-REG, XP-CORPS-BLD; no row for FEMA"),
+     "CLI-* (credits, contracts, the standard), RST-LIHEAP, RST-CORPS, XP-CORPS-REG, XP-CORPS-BLD, XP-ESA-CONSULT, XP-NMFS-PERMIT; no row for FEMA"),
     ("OUT-06", "Work: training, UI, labor-standards agencies", "LAB-1, LAB-8, LAB-11, LAB-18"),
     ("OUT-07", "Immigration: adjudication against enforcement", "IMM-1 to IMM-6"),
     ("OUT-09", "Delivery: SSA, IRS and CMS administration, elections", "CAP-7, CAP-7S, DEM-11, APP-29"),

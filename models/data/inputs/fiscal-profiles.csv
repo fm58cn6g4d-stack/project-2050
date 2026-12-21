@@ -179,3 +179,5 @@ bill,RST-NSF,,out_disc_nondefense,,1,cpi,,0.993873,,,"FY2024's real funding less
 bill,RST-CORPS,,out_disc_nondefense,,1,cpi,,0.999878,,,"FY2024's real funding less CBO's baseline (fiscal-years.csv; restorations.py); perm fitted so FY2040 is the gap's, then prices (DEC-2026-12-19-01, DEC-2026-12-19-03)"
 bill,XP-CORPS-REG,,out_disc_nondefense,,1,cpi,,0.972609,,,"The Corps' expansion, option C (fiscal-years.csv; restorations.py); perm fitted so FY2040 is the row's, then prices (DEC-2026-12-20-02)"
 bill,XP-CORPS-BLD,,out_disc_nondefense,,1,cpi,,0.999317,,,"The Corps' expansion, option C (fiscal-years.csv; restorations.py); perm fitted so FY2040 is the spent-out outlays's, then prices (DEC-2026-12-20-02)"
+bill,XP-ESA-CONSULT,,out_disc_nondefense,,1,cpi,,0.999850,,,"The consultation staff (fiscal-years.csv; consultation_booking.py); perm fitted so FY2040 is the row's, then prices (DEC-2026-12-21-04)"
+bill,XP-NMFS-PERMIT,,out_disc_nondefense,,1,cpi,,1.000725,,,"The consultation staff (fiscal-years.csv; consultation_booking.py); perm fitted so FY2040 is the row's, then prices (DEC-2026-12-21-04)"
