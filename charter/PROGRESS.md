@@ -2,7 +2,7 @@
 
 Role: the live status of the plan (`charter/PLAN.md`, section 6): who is working, what is in motion, where each dossier stands, what comes next, known gaps and open questions for Espen. Only the lead edits it, folding in the "For the board" notes from workers' PRs (`DEC-2026-11-12-03`). Status: current. It holds no history: finished work is in Git and the PRs, decisions are in `charter/decisions.md`, and rules are in `charter/STANDARDS.md`.
 
-Updated December 20, 2026, about 17:10 UTC, by the Claude lead `session_01UQzgBvPdaQ1gBeqdmtAVs9`, on taking over. The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
+Updated December 21, 2026, about 06:10 UTC, by the Claude lead `session_01UQzgBvPdaQ1gBeqdmtAVs9`. The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
 
 ## Standing sessions
 
@@ -12,56 +12,45 @@ Updated December 20, 2026, about 17:10 UTC, by the Claude lead `session_01UQzgBv
 | Reviewer | `session_01UQzgBtdmKhRavHEwVMhnry` | Project 2050: reviewer | December 20, about 17:04 UTC; task `trig_014rRWgLtSMYoGbA8qWkqSHP` (minute 32, every three hours) |
 | Strategy | none live (`session_01UQzgBuA3EdnR7Dx4kUq1un` is archived) | | |
 
-### In motion: December 20, about 17:10 UTC
+### In motion: December 21, about 06:10 UTC
 
-- **Worker, report-back the lead:** `session_01UQzgBuddREpCKXozszYCtY` (Most capable), owed item 1, started 17:04 UTC: part A books the NIH, NSF and Corps restores (tier 3, `DEC-2026-12-19-01`, `-03`); part B is a priced options sheet for the Corps' expansion (routine, `-02`). Branches `claude/stance-restores` and `claude/corps-expansion-options`.
+- **Sessions:** none working. The lead and the reviewer are idle between events (reviewer at about 406,000 tokens, handover before 600,000). Done, for Espen to archive once nothing more comes to them: the restores worker `session_01UQzgBuddREpCKXozszYCtY` (#734, #735), the Corps review worker `session_01UQzgBuekdgQWzUtBvxk6Wh` (#736), the option C worker `session_01UQzgBwoWYXSpL17NJH6rts` (#738) and the consultation worker `session_01UQzgBtzuZe4BaSvu4zUqVG` (#740).
 - **Open PRs:** this board PR only.
-- **Scheduled:** the lead's safety net `trig_01JqEYcEC2ro8qgVBYXiGgnZ` (20:04 UTC; it re-arms about three hours out and runs the scenario app's full-run requests); the reviewer's task above. Disabled, never deleted: the outgoing lead's `trig_01WppwS4Vg2ALtTb2r83wmjr` and the old reviewer's `trig_01SE3dGbRNnVoZFuBBd1d6ua`.
-- **Next, once item 1's booking lands:** owed item 2 (the scenario app's C43 and HS3 cards and `top_income.py`'s check), then the republish. Item 2 waits so the two don't regenerate the same outputs at once.
-- **Waiting on Espen:** nothing yet. Next to Espen: the Corps' expansion options, then part A's label.
+- **Scheduled:** the lead's safety net `trig_016FZXnPkavuBmNMpXAbuBnj` (08:06 UTC; it re-arms about three hours out and runs the scenario app's full-run requests); the reviewer's task `trig_014rRWgLtSMYoGbA8qWkqSHP`. Disabled or fired, never deleted: the lead's earlier one-shots (`trig_01JqEYcEC2ro8qgVBYXiGgnZ`, `trig_018bxojTJgsHAQ8vGxgJYezo`, `trig_018C23Qu2rn46Xxzp2vwfHU3`, `trig_012gGzmqBmDurqWengyJX35P`), the outgoing lead's `trig_01WppwS4Vg2ALtTb2r83wmjr` and the old reviewer's `trig_01SE3dGbRNnVoZFuBBd1d6ua`.
+- **Session cap:** three from December 21 (`DEC-2026-12-21-09`'s four lapsed when #736 and #738 merged).
+- **Waiting on Espen:** nothing.
 
-### Lead picture: December 20, about 03:40 UTC
+### Lead picture: December 21, about 06:10 UTC
 
-**Where we are:** stage I (wave two). The December 17 bookings are done:
-- #723: EDU-10.03 and the fuel-tax dates.
-- #730, booking 3, merged December 19 at 22:31 UTC: HS3-G6 with G6 on option D (a phasing-out floor, spousal deferral on current-law lines, the family home) and its two pay-fors (the estate tax at 50%, the AGI surtax's third point at 1.25 from FY2037).
-- **Booked:** FY2040 debt 112.04%, FY2050 104.62%, **FY2056 100.30%**, accepted for now (`DEC-2026-12-18-02`). B3 10.464% at worst (FY2039), F2 +$202, A2 81.7%. The checkpoints reset to the booked path.
-- **#730's review:** Codex found seven pricing defects over five heads, all fixed. RSK-14 carries D's two unsourced judgments (the heirs' average gains, the home share); at their high ends B3 likely passes 10.5% (not measured).
-- **The scenario app** was republished as version 28 after #730 (December 19, about 22:32 UTC). Only its data block changed.
-
-**Espen's December 19 answers** (#731, merged December 20 at about 03:25 UTC, `DEC-2026-12-19-01` to `-05`):
-- **The eight program stances, on budget authority:**
-  - FEMA's fund and the Universal Service Fund keep;
-  - NIH, NSF and **the Corps of Engineers restore to FY2024** (the sheet recommended keep for the Corps);
-  - CDC restores to FY2024 as a floor, $0;
-  - public broadcasting folds into AI-10;
-  - EOIR folds into IMM-1.
-- **The Corps grows beyond the restore:** faster permitting and more civil works, sized and priced for Espen before anything is booked.
-- **The costly stances are booked on Espen's OK with no offset now.** FY2056 is accepted up to about 100.7%; the overshoot comes back at the next tax or savings decision, or at `-18-02`'s review. Public broadcasting's +0.04, when AI-10 is booked, takes it to about 100.76%: name that to Espen then.
-- **Row 12's child care trim:** by a lower federal share.
-- **Child poverty in 2035:** about 8.4%. Measure again later.
+**Where we are:** stage I (wave two). Owed item 1 of December 20 is done, and the Corps work Espen asked for on December 20 with it:
+- **#734** booked the NIH, NSF and Corps restores to FY2024 (`DEC-2026-12-19-01`, `-03`); **#735** priced options for the Corps' expansion.
+- **#737** recorded Espen's December 20 answers (`DEC-2026-12-20-01` to `-03`): checkpoints on #734's path; the Corps grows by option C; a review of the Corps.
+- **#736**, the review of the Corps (`dossiers/foundations/notes/corps-review.md`): the binding limits are staff, execution (about $45B unspent) and sponsors' shares; BAAJA does most of what law can; WRDA 2026 passed Congress December 19.
+- **#739** recorded Espen's December 21 answers to the review's questions (`DEC-2026-12-21-01` to `-09`).
+- **#738** booked option C (Regulatory Program +50%, about 650 staff over FY2030-32; construction +$3.0B a year in FY2024 dollars).
+- **#740** booked `DEC-2026-12-21-04`: BAAJA sec. 1307's $150M a year for ESA consultation (about 75% FWS, 25% NOAA Fisheries) from FY2030, carried past FY2031, and $50M a year (FY2024 dollars) for NOAA Fisheries' other permit work (options $15M, $50M, $80M; `dossiers/foundations/notes/consultation-booking.md`).
+- **Booked now:** **FY2056 debt 100.87%** (accepted up to about 100.9%, `DEC-2026-12-20-02`); checkpoints 112.268% (FY2040) and 105.050% (FY2050) (`DEC-2026-12-21-01`); #740's path sits 0.005 and 0.010 point above them, reported only.
+- **The scenario app** was republished after #738 (version 29) and after #740 (version 30). Only its data block changed.
 
 **Owed, in order:**
-1. **Book the decided restores and price the Corps' expansion.** One worker (Most capable), from main:
-   - NIH's, NSF's and the Corps' restores as plan rows through `models/bookings/restorations.py` (as RST-HS), each row's `plan_row` set in `program-stances.csv`;
-   - debt-account rows citing `DEC-2026-12-19-01` and `-03` (quick estimate about +0.42 point, FY2056 about 100.7%), measured on the full model;
-   - then a priced sheet of options for the Corps' expansion (`DEC-2026-12-19-02`: the Regulatory Program's capacity for permits under CWA 404 and RHA 10, and civil works construction), for Espen. Tier 3.
-2. **#717's scenario-app step**, now unblocked: fix the C43 and HS3 cards' "under-booked" text and `top_income.py`'s check. #730 changed the HS3 lever to move HS3 and HS3L together.
-3. **Small items:**
-   - restore "with the supporting levers" to `DEC-2026-12-04-23`'s status note, if the rules page (1,195 of 1,200 words) allows;
-   - the rules page's goal line doesn't say FY2056 over 100% is accepted for now (`DEC-2026-12-18-02`, `-19-03`);
+1. **#717's scenario-app step:** fix the C43 and HS3 cards' "under-booked" text and `top_income.py`'s check. #730 changed the HS3 lever to move HS3 and HS3L together.
+2. **Small items:**
+   - restore "with the supporting levers" to `DEC-2026-12-04-23`'s status note, if the rules page (1,198 of 1,200 words) allows;
+   - the rules page's goal line doesn't say FY2056 over 100% is accepted for now (`DEC-2026-12-18-02`, `-19-03`, `-20-02`);
    - transportation memo 7's wording note (line 155);
    - `models/tools/household/MODEL-CARD.md`'s version;
-   - `groups.csv`'s blank `outcome_id` for PRG-NIH and PRG-NSF (OUT-13);
    - a risk-register line for emergency disaster money outside the baseline (FEMA);
-   - the stale `day.html` preview the full checks report.
-4. **The L4 priority pieces** for education and transportation: a short list for Espen.
-5. **The climate policy review and a rearrangement of the schedule**, at the next natural stopping point (Espen, December 17 and 18): the bookings' end is a candidate, so ask Espen. Start from branch `claude/climate-bills-analysis` (`508b4d7`; four notes; the first two need Role/Status lines in a PR).
-6. **After each booking**, republish the scenario app (https://claude.ai/artifact/WeraJcj2PJZSpvWSz3qgva). Read the live version first; for a data-only rebuild, diff the page outside its data block.
+   - the stale `day.html` preview the full checks report;
+   - catalogue #740's budget documents in `library/` with `fetch_public.py` (light tier).
+3. **When AI-10 is booked:** public broadcasting's +0.04 takes FY2056 to about 100.91%, just above the about 100.9% accepted. Ask Espen then: accept up to about 100.95%, or name an offset.
+4. **CLI-14P's split by agency** settles RF-561 (a possible double count of Corps permit staff in CBO's baseline) and RF-562 (CLI-14P and CAP-7 may both pay for NOAA Fisheries' rehiring).
+5. **The L4 priority pieces** for education and transportation: a short list for Espen. Transportation's L4 pieces also state ports and inland waterways at current law (`DEC-2026-12-21-07`).
+6. **The climate policy review and a rearrangement of the schedule**, at the next natural stopping point (Espen, December 17 and 18). The Corps work's end is a candidate: ask Espen. Start from branch `claude/climate-bills-analysis` (`508b4d7`; four notes; the first two need Role/Status lines in a PR).
+7. **Corps follow-ups on dates, not now:** option C's FY2032 permit tranche waits on a first-year reading of district counts and the NAPA workforce study (`DEC-2026-12-21-03`); the faster-permit measure is a review trigger (`-08`); general permits at the 2031 reissuance (`-06`).
+8. **After each booking**, republish the scenario app (https://claude.ai/artifact/WeraJcj2PJZSpvWSz3qgva). Read the live version first; for a data-only rebuild, diff the page outside its data block.
 
-- **Session cap:** four until Monday, December 21 (`DEC-2026-12-18-03`), then three.
 - **Espen** is on Pacific time until about January 9: the bedtime rule applies from 12:30 am PT.
-- **Lesson from #730:** ask Espen for a label only after the reviewer approves the current head **and** Codex's review of that head is finished with nothing open. Twice the label was asked for too early.
+- **Lesson from #730 and #739:** ask Espen for a label only after the reviewer approves the current head, Codex's review of that head is finished with nothing open, and CI is green. After one tier-3 PR merges, the next one falls behind main: its author merges main once (the label and approval carry when the diff is unchanged).
 
 ### Lead picture: December 17, about 06:35 UTC
 
@@ -95,7 +84,7 @@ Updated December 20, 2026, about 17:10 UTC, by the Claude lead `session_01UQzgBv
 
 **Whole budget, as booked on main (after #658):** FY2056 debt held by the public **96.64% of GDP**, FY2040 110.38%, FY2050 101.71%. The goal, under 100% (`DEC-2026-12-03-01`), passes with 3.4 points of room; the 95% aim (`DEC-2026-12-05-11`) is missed by 1.6 points. B3 is 7.0% on the FY2030-39 average and 10.5% at most in any year (`DEC-2026-12-08-02`, `-05`); A2 81.7%; F2 passes (thinnest +$181); Social Security's 75-year test passes (+0.24% of payroll, #654). The checkpoints are 110.377% (FY2040) and 101.710% (FY2050) (`DEC-2026-12-08-06`), and G20 B's path follows the booked line down to 96.64% in FY2056 (`DEC-2026-12-08-04`).
 
-**Where we are in the plan.** On the route back (`DEC-2026-12-05-26`), whose last step is stage I: 1. the merge line is clear; 2. R24 through scenario app v2 is merged, and R24.5 and R24.6 too (#668-#670); **3. stage 2, booking P4: done** (#646, #647, #649, #654, #655, #658; the close memo is `dossiers/foundations/fair-financing/memos/R07-R17-stage2-close.md`); **4. stage H: H10 and the "state of the plan" brief merged December 9** (#661, #662, #663, #664); H11: Espen reviewed the site and brief (`DEC-2026-12-12-01`); the research-preview preparation (#698) merged December 14 as an internal preview, with GitHub Pages left off (`DEC-2026-12-12-02`, `-03`); a full release waits; **5. the outcomes refresh: done** (#666; Espen's answers `DEC-2026-12-11-01` to `-11`, #680); scenario app round 3 done (#685-#695, #697, #699); **6. stage I (wave two): started December 12** with no stage-boundary review (`DEC-2026-12-12-04`); education booked and at L3 (#701, #707, #710, #715); the December 17 bookings done (#723, #730, HS3-G6 on option D); the stage I stance sheet answered (#731, December 19). Next: the decided restores and the Corps' expansion (Owed item 1).
+**Where we are in the plan.** On the route back (`DEC-2026-12-05-26`), whose last step is stage I: 1. the merge line is clear; 2. R24 through scenario app v2 is merged, and R24.5 and R24.6 too (#668-#670); **3. stage 2, booking P4: done** (#646, #647, #649, #654, #655, #658; the close memo is `dossiers/foundations/fair-financing/memos/R07-R17-stage2-close.md`); **4. stage H: H10 and the "state of the plan" brief merged December 9** (#661, #662, #663, #664); H11: Espen reviewed the site and brief (`DEC-2026-12-12-01`); the research-preview preparation (#698) merged December 14 as an internal preview, with GitHub Pages left off (`DEC-2026-12-12-02`, `-03`); a full release waits; **5. the outcomes refresh: done** (#666; Espen's answers `DEC-2026-12-11-01` to `-11`, #680); scenario app round 3 done (#685-#695, #697, #699); **6. stage I (wave two): started December 12** with no stage-boundary review (`DEC-2026-12-12-04`); education booked and at L3 (#701, #707, #710, #715); the December 17 bookings done (#723, #730, HS3-G6 on option D); the stage I stance sheet answered (#731, December 19); the restores and the Corps' expansion booked (#734, #738, #740, December 20-21). Next: the owed list in the December 21 lead picture.
 
 **Stage 2 closed, December 8-9.** #655 (batch 3b, the care delays) merged December 8 at 17:19 UTC; #657 recorded Espen's December 8 decisions (`DEC-2026-12-08-01` to `-06`); #658 (batches 4-11 in one PR, `DEC-2026-12-09-03`) merged December 9 at 03:01 UTC. The scenario app was republished after each (version 11 now).
 
@@ -114,7 +103,7 @@ Updated December 20, 2026, about 17:10 UTC, by the Claude lead `session_01UQzgBv
 
 **Merge line:** this PR (routine, the board and the lead handoff); #723 (tier 3, the booking worker's). #720, #721 and #722 merged at 15:25, 15:31 and 15:34 UTC.
 
-**Scheduled:** the lead's safety net (one-shot, re-armed about every three hours; it includes the scenario app's "ask for a full run" job, `DEC-2026-12-11-16`); the reviewer's task `trig_011S6L5FfXg9gLpHcM5AJ47u`. Disabled, not deleted: the former reviewers' `trig_01QPS1FJ9zVjRnkgoH34n3xg`, `trig_01YMmagwvEsTGjNHsYonPLz2`, `trig_01C6ZnbHm4nA3rNteufevsMm`, `trig_01TTAEFyfR2WfMdD1HntqSLN`, `trig_01EwbhdmFRfjoX4pQM2X9K61`, `trig_01Trweia16EDtfWrZxPPvBXu`, `trig_01QT3Rya6NdogJtn8yh9xoER`, `trig_01Cv1SsBqBHM2GB14WkBxvCa`, `trig_01EVwmErxjdoEciDcUyogBNx`, `trig_01WgbahuYMpDyErBZ35M4NGo` and `trig_014AEiNW13ypTaRfYyVMFy5q`, and the former leads' `trig_0142Bs1AGXuAHZSzTSUCFohr`, `trig_01QMTFqb9gZwEEJJbvMozfvy`, `trig_016KwRyHbD71wRdHXBPbzN8H` (fired), `trig_014SM3MCYq9iV1qGRaSiPDLz`, `trig_01LBiowguxBJ1g2YC4Kx95kD`, `trig_01TyVpdj32NzThHbyq7daLmB`, `trig_01X8mUiSD6pAQZzYoG8mv4vu` and its one-shot successors (fired), `trig_011vNJMBu3uoMPMx19FS1cch`, `trig_01RdayKyfr5Wo5bfJqoFRN3H` (fired), `trig_01XoxX4PTWRxAPY26Y9pW7wT`, `trig_0146UxcNKz12GPwu59H2BDoA`, `trig_01KYhCKjQpYCECKP6SyrfEXp`, `trig_017uaK8GbFArdSdJiPdvVeU6`, `trig_01KBipAneq1ZPMHEQpGwsToL` and `trig_01G7BKCG7o6VuSAkxKj5yTVi`.
+**Scheduled:** the lead's safety net (one-shot, re-armed about every three hours; it includes the scenario app's "ask for a full run" job, `DEC-2026-12-11-16`); the reviewer's task `trig_014rRWgLtSMYoGbA8qWkqSHP`. Disabled, not deleted: `trig_011S6L5FfXg9gLpHcM5AJ47u`, the former reviewers' `trig_01QPS1FJ9zVjRnkgoH34n3xg`, `trig_01YMmagwvEsTGjNHsYonPLz2`, `trig_01C6ZnbHm4nA3rNteufevsMm`, `trig_01TTAEFyfR2WfMdD1HntqSLN`, `trig_01EwbhdmFRfjoX4pQM2X9K61`, `trig_01Trweia16EDtfWrZxPPvBXu`, `trig_01QT3Rya6NdogJtn8yh9xoER`, `trig_01Cv1SsBqBHM2GB14WkBxvCa`, `trig_01EVwmErxjdoEciDcUyogBNx`, `trig_01WgbahuYMpDyErBZ35M4NGo` and `trig_014AEiNW13ypTaRfYyVMFy5q`, and the former leads' `trig_0142Bs1AGXuAHZSzTSUCFohr`, `trig_01QMTFqb9gZwEEJJbvMozfvy`, `trig_016KwRyHbD71wRdHXBPbzN8H` (fired), `trig_014SM3MCYq9iV1qGRaSiPDLz`, `trig_01LBiowguxBJ1g2YC4Kx95kD`, `trig_01TyVpdj32NzThHbyq7daLmB`, `trig_01X8mUiSD6pAQZzYoG8mv4vu` and its one-shot successors (fired), `trig_011vNJMBu3uoMPMx19FS1cch`, `trig_01RdayKyfr5Wo5bfJqoFRN3H` (fired), `trig_01XoxX4PTWRxAPY26Y9pW7wT`, `trig_0146UxcNKz12GPwu59H2BDoA`, `trig_01KYhCKjQpYCECKP6SyrfEXp`, `trig_017uaK8GbFArdSdJiPdvVeU6`, `trig_01KBipAneq1ZPMHEQpGwsToL` and `trig_01G7BKCG7o6VuSAkxKj5yTVi`.
 
 **Waiting on Espen:** nothing until the booking worker's PR is ready for a label.
 
