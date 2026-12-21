@@ -4026,7 +4026,7 @@
    "kind": "output",
    "id": "risks-named",
    "figure": "9",
-   "statement": "Sized risks whose backup is named only (return-plan items, DEC-2026-12-08-03), not automatic",
+   "statement": "Risks whose backup is named only (return-plan items, DEC-2026-12-08-03), not automatic, sized or not",
    "source": {
     "file": "dossiers/foundations/risk/risks.csv",
     "kind": "count",
@@ -4038,6 +4038,39 @@
   },
   {
    "n": 165,
+   "kind": "output",
+   "id": "risks-named-unsized",
+   "figure": "1",
+   "statement": "Risks not yet sized whose backup is named only (RSK-15, emergency disaster money)",
+   "source": {
+    "file": "dossiers/foundations/risk/risks.csv",
+    "kind": "count",
+    "detail": "rows where {'size': 'not_sized', 'standing': 'named only'}: 1"
+   },
+   "used_in": [
+    "plan open-risks"
+   ]
+  },
+  {
+   "n": 166,
+   "kind": "output",
+   "id": "risks-named-sized",
+   "figure": "8",
+   "statement": "Sized risks whose backup is named only: those with a named backup less those not yet sized",
+   "source": {
+    "derived": [
+     "risks-named",
+     "risks-named-unsized"
+    ],
+    "op": "sub",
+    "value": "9 less 1"
+   },
+   "used_in": [
+    "plan open-risks"
+   ]
+  },
+  {
+   "n": 167,
    "kind": "claim",
    "id": "reserve-trims",
    "basis": "decision",
@@ -4070,7 +4103,7 @@
    ]
   },
   {
-   "n": 166,
+   "n": 168,
    "kind": "claim",
    "id": "ltc-later",
    "basis": "decision",
@@ -4106,7 +4139,7 @@
    ]
   },
   {
-   "n": 167,
+   "n": 169,
    "kind": "claim",
    "id": "levels",
    "basis": "decision",
@@ -4139,7 +4172,7 @@
    ]
   },
   {
-   "n": 168,
+   "n": 170,
    "kind": "output",
    "id": "items-adopted",
    "figure": "351",
@@ -4154,7 +4187,7 @@
    ]
   },
   {
-   "n": 169,
+   "n": 171,
    "kind": "output",
    "id": "items-l3",
    "figure": "88",
@@ -4169,7 +4202,7 @@
    ]
   },
   {
-   "n": 170,
+   "n": 172,
    "kind": "output",
    "id": "items-l2",
    "figure": "147",
@@ -4184,7 +4217,7 @@
    ]
   },
   {
-   "n": 171,
+   "n": 173,
    "kind": "output",
    "id": "items-l1",
    "figure": "116",
@@ -4199,7 +4232,7 @@
    ]
   },
   {
-   "n": 172,
+   "n": 174,
    "kind": "claim",
    "id": "fy2029",
    "basis": "estimate",
@@ -4225,7 +4258,7 @@
    ]
   },
   {
-   "n": 173,
+   "n": 175,
    "kind": "claim",
    "id": "gf-2036",
    "basis": "estimate",
