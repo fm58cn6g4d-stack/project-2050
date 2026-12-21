@@ -6,8 +6,8 @@ Role: every risk to the plan in one table, sized against the debt goal, with its
 
 ## How to read it
 
-- **14 risks.** 10 are sized; 4 wait on the work named beside them.
-- **2 of 14 have a backup that works without a new decision** ("in the law").
+- **15 risks.** 10 are sized; 5 wait on the work named beside them.
+- **2 of 15 have a backup that works without a new decision** ("in the law").
 - **Sizes are computed, not typed.** "The scenario app" means the same what-if case as the app, so the two cannot disagree. The others roll a yearly cost into debt the way the cost line does: interest at the model's marginal rate, with GDP and interest rates unchanged.
 - **Sizes are for one risk at a time** unless a row under "Risks that fail together" says otherwise.
 - **No probabilities.** The project has no basis for them. Rows are ranked by size.
@@ -31,6 +31,7 @@ Role: every risk to the plan in one table, sized against the debt goal, with its
 | RSK-10 | The plan's own demand for workers and goods pushes up wages and prices in 2029-36 | not sized | not sized | not sized | not sized | A deferral list: starts that can slip a year with the least harm, ranked ahead of time | not yet written |
 | RSK-11 | Fixed-dollar promises lose value, or fixed tax thresholds reach more people than intended | not sized | not sized | not sized | not sized | Index what should be indexed; state the rest | not yet written |
 | RSK-12 | The VAT and the carbon fee raise the price level when they start, which raises indexed benefits | not sized | not sized | not sized | not sized | Book the effect; stagger the two start dates if 2a shows a crowded year | not yet written |
+| RSK-15 | Emergency disaster money outside the baseline: FEMA's Disaster Relief Fund is held at CBO's baseline (DEC-2026-12-19-01), but major disasters bring supplemental appropriations that neither CBO's baseline nor the plan's fiscal tests count | not sized | not sized | not sized | not sized | Return-plan items: the reserve trims (DEC-2026-12-08-03), the first items a President's return plan under G20 B must consider if measured debt runs above the path; a plan Congress votes on, not a switch. Emergency money is not booked in advance, as in CBO's baseline | named only |
 
 "FY2040 cost" is the first-round cost that year, before the interest on it. For the interest-rate row it is the added interest itself.
 
@@ -42,7 +43,7 @@ A risk with no backup is listed under "nowhere: no backup", with where its cost 
 
 | Lands on | Risks | Their FY2056 debt, points, before any backup |
 | --- | --- | --- |
-| a later Congress | RSK-04 (+14.7), RSK-05 (+6.8), RSK-07 (+21.2), RSK-08 (+6.2), RSK-13 (+14.5), RSK-14 (+1.1) | +64.4 for the sized rows |
+| a later Congress | RSK-04 (+14.7), RSK-05 (+6.8), RSK-07 (+21.2), RSK-08 (+6.2), RSK-13 (+14.5), RSK-14 (+1.1), RSK-15 (not sized) | +64.4 for the sized rows |
 | base rate | RSK-01 (+9.5), RSK-02 (+5.6), RSK-06 (+6.5) | +21.6 for the sized rows |
 | general fund | RSK-03 (+32.3), RSK-12 (not sized) | +32.3 for the sized rows |
 | later starts | RSK-09 (not sized), RSK-10 (not sized) | not sized |
@@ -217,6 +218,17 @@ Rows that share a cause. The sum is the sized rows added up; it leaves out any i
 - **Early sign:** Tax on gains on final returns and on returns above $1M against the re-estimate, in IRS Statistics of Income (sales of capital assets; individual returns by size of income).
 - **Backup plan:** Return-plan items: the reserve trims (DEC-2026-12-08-03), the first items a President's return plan under G20 B must consider if measured debt runs above the path; a plan Congress votes on, not a switch. The first reserve trims are this risk's named backstop (DEC-2026-12-17-04). **Standing:** named only. **Lands on:** a later Congress.
 - **Home:** `dossiers/foundations/fair-financing/notes/hs3-g6-joint.md`.
+
+### RSK-15. Emergency disaster money outside the baseline: FEMA's Disaster Relief Fund is held at CBO's baseline (DEC-2026-12-19-01), but major disasters bring supplemental appropriations that neither CBO's baseline nor the plan's fiscal tests count
+
+- **Kind:** cost.
+- **What rests on it:** OUT-05; FEMA's Disaster Relief Fund held at CBO's baseline; the debt goal.
+- **Size:** not sized yet. No figure booked. CRS says most of the fund's resources have come through supplemental appropriations, and that FEMA's annual request leaves out the cost of new events above $500 million (CRS R47676, SRC-4740); the fund's budget authority was $12-23B a year in FY2019-23, $36.5B in FY2024 and $51.7B in FY2025 (program-stances-sheet.md, item 1). The Corps' disaster supplementals sit outside the baseline too (corps-review.md). A size needs a view of how often and how large; the sheet's restore-to-FY2024 option (about +1.27 points) is a different thing, a yearly booking.
+- **For households:** None directly; the reserve trims, if a return plan uses them, reach the households in the programs trimmed.
+- **Fails together with:** none named.
+- **Early sign:** The Disaster Relief Fund's balance and FEMA's monthly spend-down projections, and any disaster supplemental request (CRS R47676).
+- **Backup plan:** Return-plan items: the reserve trims (DEC-2026-12-08-03), the first items a President's return plan under G20 B must consider if measured debt runs above the path; a plan Congress votes on, not a switch. Emergency money is not booked in advance, as in CBO's baseline. **Standing:** named only. **Lands on:** a later Congress.
+- **Home:** `dossiers/foundations/notes/program-stances-sheet.md`.
 
 ## What A2 rests on
 
