@@ -36,7 +36,7 @@
    "file": "models/data/whole-federal-budget.csv"
   },
   "debt-2050": {
-   "figure": "105.0%",
+   "figure": "105.1%",
    "file": "models/data/whole-federal-budget.csv"
   },
   "debt-2056": {
@@ -289,8 +289,8 @@
   "art/maya-sam-power.svg": "2a77ac79d23c5b631bbd59d2c09f8e1d2f74f9f619e2caf20add50ae89273377",
   "art/maya-sam-transit.svg": "2118b9d8e62d620e22829d450d57b79d552f99b3207c646e3a156dd8756477d7",
   "art/maya-sam-work.svg": "bfe0da8120053b6b34695120c5beb87d8b3442c2146f2bcd43b8c4814562c63a",
-  "claims.html": "dcb42e2b15b2aeeac7f77a9971e983e193e4edf1efd5b794369b6b82a837bcec",
-  "claims.json": "c18edb205d74efadf761989789a058d8c494f2abc3141ed8f0dc54a66b594590",
+  "claims.html": "bcf05625fb83f76cb36d2ffbb4fccbcc0d32665f2bc0692a243ecca5511a51ef",
+  "claims.json": "a55e833c0c97e5f2559fa9cce4f55eb731d8ed29879c7c7c74d0d38067410b05",
   "fonts/OFL-atkinson-hyperlegible.txt": "e137caeef2ff7c04fbf87078ad09cf3dcba8a3a58a4aa4e2f399d42c50bc4b18",
   "fonts/OFL-space-grotesk.txt": "18a4de52385f6b988782639d5d0cc1326e5a8c2de9a7f01d7b20d9aedcc60943",
   "fonts/atkinson-hyperlegible-latin-400-italic.woff2": "bc8825fd435d4aa8e31449937826d583a7daaae15a83832c91b38375131ebf08",
@@ -298,10 +298,10 @@
   "fonts/atkinson-hyperlegible-latin-700-normal.woff2": "140e2bd25a7315c8a062508391426b0d8c3297400c947b8d847be28f73a199f0",
   "fonts/space-grotesk-latin-400-normal.woff2": "65fd17fcbd2e2f522940b5f67ead3d23329e02891aa5495e74d11a499c0b0673",
   "fonts/space-grotesk-latin-700-normal.woff2": "35f8aec56cfd5cbfdb03cc68733a54a0b05bb3617ffcd5fd332badc0b045ca55",
-  "index.html": "03ab1bfa773ba928df0b291043440d1fa80d670608902072e2f204e066ef8d38",
-  "plan.html": "f7bc208343f3cc17acecb27cc3c29cdf5e82f4cc07a2a9f83a0f98ed83db4273",
+  "index.html": "9908fc6fb506e719291c3f85dbc79e335e6fe88f8ed81d9fb0c731a7a4a2c004",
+  "plan.html": "ad8480140bd48c35aaa6ed2f9c153640cf1dd673199dd281fc1c6d4e1649ba6b",
   "site.css": "7b8c6610291f1014697e4ace58ffc272b0b1c7da327ed49f3016e99e78025a26",
   "site.js": "edd18a7c304d674a0760ef1d4e5d372a91ddaee6cbd786dd920d9a89c76f8bfc",
-  "toolkit.html": "dbcdf61b4ede081326c6aa425a3e4dd127507ec616ebc54b3b998c37a4fe34f9"
+  "toolkit.html": "be84420552416b63895cc2f7ceec4e90ac2d7deba28c0421e3d2144294848f1e"
  }
 }
