@@ -49,6 +49,8 @@ The repository held no income-by-size data before: the household model cites IRS
 
 ## The check against the booked lines
 
+> **Superseded in part:** #717 ([`c43-hs3-check.md`](c43-hs3-check.md)) found C43 and HS3 are not under-booked: the textbook-response figures below overstate. The cards and `top_income.py --check` now compare the booking with #717's calibrated ranges (C43 $10-32B, inside; HS3 -$10B to $40B, booked above the top).
+
 At the booked lines, FY2040, the model's revenue (rate × base × the share kept after people's response, measured from the rate each score started at) against the booked revenue:
 
 | Line | Booked | Static (rate × base) | The model, e 0.12 / 0.25 / 0.40 | Booked against e 0.25 | Verdict |

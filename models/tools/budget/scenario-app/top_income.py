@@ -58,8 +58,12 @@ The check (`check()`): at the booked lines, FY2040, the booked revenue against t
 after people's response measured from the rate the line's score started at (`t0_score`), at e 0.12 / 0.25 / 0.40. The
 stated tolerance: the booked figure lies inside that range. `--check` holds the line whose booked figure is a published
 score (the surtax: CBO's option 46 less the plan's 15% allowance) and reports the others, whose booked figures are a
-scenario's figure (C43, REV-SC1) and a project estimate (HS3); both sit well below the range (the note,
-`dossiers/foundations/fair-financing/notes/top-income-thresholds.md`, says by how much and why).
+scenario's figure (C43, REV-SC1) and a project estimate (HS3). The textbook response alone puts both far above their
+booking (C43 about $59B, HS3 about $255B), but that overstates: #717 put the same IRS base through the published scores
+of the closest real proposals (JCT's 2021 surtaxes above $5M and $10M for C43; Treasury's gains-at-ordinary-rates
+proposal for HS3) and got `CALIBRATED`, FY2040: C43 about $10-32B, HS3 about -$10B to $40B (the note,
+`dossiers/foundations/fair-financing/notes/c43-hs3-check.md`). The check reports each booked figure against that range:
+C43 is inside it, HS3 is above its top (central about $25-30B). Neither is called under-booked, and nothing is rebooked.
 
 Units: $B, nominal, fiscal years. Standard library only.
 """
@@ -96,6 +100,12 @@ STATUS = {
 # points + 3.8%); `t0_plan`: the plan's combined federal rate on the same income without the line (stack note parts
 # 1.2 and 2.2: 68.3% on wages $500K-$5M before P4's surtax; 72.7% above $5M, less C43's 4.4 points; gains above $1M
 # 71.4%, less HS3's 18.6). `scored`: the booked figure is a published score, so the check holds it.
+# FY2040 ranges, $B, from #717's note (`c43-hs3-check.md`, part 3 and 5; `c43-hs3-check.py` reproduces them): the same IRS base
+# through the published scores of the closest real proposals, on its own and stacked on the plan's rates. C43: JCT's
+# JCX-42-21 and JCX-46-21 (2021 surtaxes above $5M and $10M). HS3: Treasury's FY2025 Green Book (gains and dividends at
+# ordinary rates above $1M, with realization at death), at realization elasticities 0.2-0.7; central about $25-30B.
+CALIBRATED = {"c43": {"lo": 10.0, "hi": 32.0, "central": None, "source": "JCT's 2021 scores (JCX-42-21, JCX-46-21)"},
+              "hs3": {"lo": -10.0, "hi": 40.0, "central": (25.0, 30.0), "source": "Treasury's FY2025 Green Book score"}}
 LINES = {
     "surtax": {"rows": ("SETTLEMENT-S14", "SETTLEMENT-S23"), "points": 3.0, "line": 200_000, "base": "agi",
                "by_status": True, "t0_score": 0.408, "t0_plan": 0.683, "scored": True,
@@ -103,12 +113,12 @@ LINES = {
                "booked_basis": "S14: CBO option 46's upper alternative, about $225B for 2 points in FY2040, less the "
                                "plan's 15% avoidance allowance -> $190B (fiscal_revision.SOURCES['SUR']); S23 half of it"},
     "c43": {"rows": ("C43",), "points": 4.4, "line": 5_000_000, "base": "taxable", "by_status": False,
-            "t0_score": 0.408, "t0_plan": 0.683, "scored": False,
+            "t0_score": 0.408, "t0_plan": 0.683, "scored": False, "calibrated": CALIBRATED["c43"],
             "name": "C43, a 45% bracket on income above $5M",
             "booked_basis": "REV-SC1 (legacy/domains/domain-revenue.md: the Talarico scenario's $0.18T, 0.10-0.25, "
                             "over ten years; scenario figures, not scores), grown with top incomes"},
     "hs3": {"rows": ("HS3",), "points": 18.6, "line": 1_000_000, "base": "preferential", "by_status": False,
-            "t0_score": 0.258, "t0_plan": 0.528, "scored": False,
+            "t0_score": 0.258, "t0_plan": 0.528, "scored": False, "calibrated": CALIBRATED["hs3"],
             "name": "HS3, capital gains and dividends taxed as ordinary income above $1M",
             "booked_basis": "dossiers/foundations/health-cost-review.md: $45B (20-70) in FY2040, a project estimate; "
                             "'realizations respond strongly'"},
@@ -349,7 +359,8 @@ def check(dist=None, bk=None, year=2040):
     """At the booked lines, FY2040: the booked revenue against the model's (rate x base x the share kept after people's
     response from the score's starting rate, e 0.12 / 0.25 / 0.40). A line passes when its booked figure lies inside the
     model's range; the check holds the line whose booked figure is a published score (the surtax: CBO's option 46) and
-    reports the others, whose booked figures are a scenario's figure (C43) and a project estimate (HS3)."""
+    reports the others against #717's calibrated ranges (`CALIBRATED`): their booked figures are a scenario's figure (C43) and
+    a project estimate (HS3), and the textbook-response `model` figures overstate them."""
     dist = dist or distribution()
     bk = bk or booked()
     out = []
@@ -358,8 +369,10 @@ def check(dist=None, bk=None, year=2040):
         st = dt * base(k, spec["line"], year, dist)
         b = bk[k][year]
         m = [st * retained(e, spec["t0_score"], dt) for e in (E_LOW, E_CENTRAL, E_HIGH)]
+        cal = spec.get("calibrated")
+        where = None if cal is None else ("below" if b < cal["lo"] else "above" if b > cal["hi"] else "inside")
         out.append({"line": k, "booked": b, "static": st, "implied": b / st, "model": m, "off": b / m[1] - 1,
-                    "inside": m[2] <= b <= m[0], "scored": spec["scored"]})
+                    "inside": m[2] <= b <= m[0], "scored": spec["scored"], "cal": cal, "vs_cal": where})
     return out
 
 
@@ -417,9 +430,27 @@ def render(dist=None):
     return buf.getvalue()
 
 
+def cal_text(r):
+    """One clause: the booked figure against #717's calibrated range (empty for the surtax, which is a published score)."""
+    c = r["cal"]
+    if c is None:
+        return ""
+    rng = "$%.0fB to $%.0fB" % (c["lo"], c["hi"]) if c["lo"] < 0 else "$%.0f-%.0fB" % (c["lo"], c["hi"])
+    rng = rng.replace("$-", "-$")
+    mid = "" if not c["central"] else ", central about $%.0f-%.0fB" % c["central"]
+    verdict = {"inside": "inside", "above": "above the top of", "below": "below the bottom of"}[r["vs_cal"]]
+    return ("booked $%.1fB is %s the calibrated range, %s in FY2040%s (from %s)"
+            % (r["booked"], verdict, rng, mid, c["source"]))
+
+
 def report(res):
     lines = []
     for r in res:
+        if r["cal"] is not None:
+            lines.append("%-7s FY2040 %s. Reported, not held: not a published score. The IRS base with the textbook "
+                         "response alone, $%.1fB at e 0.25 (static $%.1fB), overstates (#717)"
+                         % (r["line"], cal_text(r), r["model"][1], r["static"]))
+            continue
         lines.append("%-7s FY2040 booked $%.1fB; static (rate x base) $%.1fB, so the booking keeps %.0f%%; the model $%.1fB "
                      "(e 0.12) / $%.1fB (0.25) / $%.1fB (0.40): booked is %+.0f%% against e 0.25, %s"
                      % (r["line"], r["booked"], r["static"], 100 * r["implied"], r["model"][0], r["model"][1], r["model"][2],
@@ -430,7 +461,7 @@ def report(res):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--check", action="store_true", help="fail if top-income.csv is stale or the scored line misses")
+    ap.add_argument("--check", action="store_true", help="fail if top-income.csv is stale or the scored line misses (C43 and HS3 are reported against #717's calibrated ranges)")
     ap.add_argument("--print", action="store_true", help="print the check only")
     a = ap.parse_args()
     dist = distribution()

@@ -91,13 +91,19 @@ class TheCheck(unittest.TestCase):
         self.assertLess(abs(s["off"]), 0.10, s)         # and within 10% of e 0.25
         self.assertEqual(TI.failures(list(res.values())), [])
 
-    def test_c43_and_hs3_are_reported_not_held(self):
+    def test_c43_and_hs3_are_reported_against_717s_calibrated_ranges(self):
         res = {r["line"]: r for r in TI.check(DIST)}
         for k in ("c43", "hs3"):
             self.assertFalse(TI.LINES[k]["scored"])
-            self.assertLess(res[k]["off"], 0)           # booked below the model: the finding the README states
+        self.assertIsNone(res["surtax"]["cal"])
+        self.assertEqual(res["c43"]["vs_cal"], "inside")     # $22.6B in $10-32B: booked about right (#717)
+        self.assertEqual(res["hs3"]["vs_cal"], "above")      # $45.0B over the top, $40B: not under-booked (#717)
+        self.assertEqual((res["c43"]["cal"]["lo"], res["c43"]["cal"]["hi"]), (10.0, 32.0))
+        self.assertEqual((res["hs3"]["cal"]["lo"], res["hs3"]["cal"]["hi"]), (-10.0, 40.0))
         text = TI.report(list(res.values()))
-        self.assertIn("reported, not held", text)
+        self.assertIn("Reported, not held", text)
+        self.assertNotIn("under-booked", text.lower())
+        self.assertNotIn("below the range", text)
 
     def test_the_response_rule_is_the_stack_notes(self):
         # stack note part 3.1's method: at e = 0 nothing is lost; more elasticity keeps less
