@@ -1,0 +1,540 @@
+Source: https://www.fisheries.noaa.gov/s3/2024-05/MAFAC-NMFS-Budget-Update-May-2024.pdf
+Publisher: NOAA
+Retrieved: 2026-12-21
+Original SHA-256: 032196af23e1cb04d620a1c1c8bac5843ba33ff38b84f8ed7d793f7703731957
+Rights: public domain (U.S. government work)
+Text version made by library/fetch_public.py; passages are verbatim.
+---
+Budget and Operational Update.
+Marine Fisheries Advisory Committee.
+Brian Pawlak
+NMFS CFO/CAO Director
+Office of Management and Budget
+May 16, 2024
+
+Federal Budget Timeline
+
+Page 2
+
+U.S. Department of Commerce | National Oceanic and Atmospheric Administration | National Marine Fisheries Service
+
+Best opportunities for FY26 Engagement?
+
+Page 3
+
+U.S. Department of Commerce | National Oceanic and Atmospheric Administration | National Marine Fisheries Service
+
+NMFS FY 2024 Budget Outlook
+(ORF Account: our core program funding)
+-
+
+FY23
+Enacted
+
+FY24
+Pres. Bud.
+
+FY24
+Enacted
+
+Total discretionary funding:
+
+$1.09B*
+
+$1.15B
+
+$1.23B
+
+Net change from FY23 Enacted:
+
+Includes inflationary adjustments?
+
+-
+
++$23.0M
+Yes
+
+*Does not include $38.5M in FY23 Community Funded Projects
+(aka Congressional earmarks)
+Page 4
+
+U.S. Department of Commerce | National Oceanic and Atmospheric Administration | National Marine Fisheries Service
+
++$28.0M
+No
+
+Page 5
+
+U.S. Department of Commerce | National Oceanic and Atmospheric Administration | National Marine Fisheries Service
+
+NMFS FY 2024 Enacted:
+
+Page 6
+
+Operations, Research &
+Facilities Account (ORF)
+
+U.S. Department of Commerce | National Oceanic and Atmospheric Administration | National Marine Fisheries Service
+
+FY24 PB
+FY24
+FY23
+Requested
+Enacted
+Enacted
+Increase
+
+24Investment
+Investment Areas
+FYFY24
+Areas: Climate Research
+($ in millions)
+and Offshore Wind
+
+Climate research (CEFI)
+
+-*
+
++$10.0
+
+$19.3
+
++$32.4
+
+$19.3
+
+Fisheries Science & Technical Reviews
+
+$5.5
+
++$6.7
+
+$5.5
+
+Fisheries Management
+
+$3.5
+
+Climate-Informed Fisheries Assessments &
+Management Strategies for Changing
+Oceans (CEFI)
+
+Offshore wind
+
+Scientific Survey Mitigation
+
+Protected Species Environmental Reviews
+& Science
+
+-*
+
++$10.0
+
+$4.3
+
++$14.6
+
+$8.7
+
++$4.5
+
++$3.4
+
+*represents annual appropriations, only (does not include supplemental CEFI funding)
+Page 7
+
+U.S. Department of Commerce | National Oceanic and Atmospheric Administration | National Marine Fisheries Service
+
+-*
+-*
+
+$4.3
+
+$3.5
+
+$8.7
+
+FY24 PB
+FY
+24
+Investment
+Areas
+FY23
+FY 24 Investment Areas: Economic
+Requested
+Enacted
+($ in millions)
+Increase
+Development
+
+Economic Development
+
+$128.5
+
++$7.4
+
+ESA Consultations and MMPA Permitting
+
+~$40.6
+
++$3.0
+
+Pacific Salmon
+
+$72.0
+
++$1.4
+
+$6.5
+
++$2.0
+
+$9.4
+
++$1.0
+
+Targeting and Combating Illegal, Unreported,
+and Unregulated (IUU) Fishing
+Illegal, Unreported, and Unregulated (IUU)
+Fishing Enforcement
+
+Page 8
+
+U.S. Department of Commerce | National Oceanic and Atmospheric Administration | National Marine Fisheries Service
+
+FY24
+Enacted
+(+$3.0)
+$131.5
+~$40.6
+
+(+$3.0)
+$75.0
+
+$6.5
+$9.4
+
+FY24 PB
+FY
+24
+Investment
+Areas
+FY24
+FY23
+FY 24 Investment Areas: Environmental
+Requested
+Enacted
+Enacted
+($
+in
+millions)
+Increase
+Justice and Equity
+
+Environmental Justice And Equity
+
+-
+
++$9.1
+
+-
+
++$3.7
+
+Community Social Vulnerability Indicators
+(CSVI) Toolbox
+
+-
+
+-
+
+-
+
++$1.2
+
+-
+
++$2.8
+
+Workforce Training to Support the Seafood
+Industry
+
+-
+
+-
+
+-
+
++$1.4
+
+-
+
+Advancing and Improving Territorial
+Fisheries Science and Management
+
+Education and Outreach for Diverse
+Participation in Regulatory & Science
+Process
+
+Page 9
+
+U.S. Department of Commerce | National Oceanic and Atmospheric Administration | National Marine Fisheries Service
+
+Net Increase of $20.5M in FY 2024 (ORF)
+Does not include Community Funded Projects (aka earmarks)
+
+Page 10
+
+U.S. Department of Commerce | National Oceanic and Atmospheric Administration | National Marine Fisheries Service
+
+NOAA’s FY 2025 Budget Documents
+Are Online
+
+www.noaa.gov/organization/ budget-finance-performance/budget-and-reports
+Page 11
+
+U.S. Department of Commerce | National Oceanic and Atmospheric Administration | National Marine Fisheries Service
+
+NMFS FY 2025 President’s Budget Request
+
+• $1.2B total in discretionary accounts
+• -$56.1M below FY24 Enacted.
+• Includes:
+
+• +$17.9M inflationary costs (ATBs)
+• -$74.0M (net) program changes
+
+Page 12
+
+U.S. Department of Commerce | National Oceanic and Atmospheric Administration | National Marine Fisheries Service
+
+FY 2025 Priority Investments
+Economic Development
+($ in millions)
+
+FY24
+FY25
+FY25 PB
+Enacted Increase* Request
+
+Offshore wind
+
+$19.3
+
+$24.6
+
+$43.9
+
+Fisheries Science & Technical Reviews
+
+$8.7
+
+$6.3
+
+$9.0
+
+Fisheries Management
+
+$4.3
+
+Scientific Survey Mitigation
+
+$5.5
+
+$10.0
+
+$15.5
+
+Protected Species Environmental Reviews
+& Science
+
+$3.5
+
+$5.5
+
+$6.8
+
+Mitchell Act Hatcheries
+
+$23.6
+
+$10.0
+
+$33.6
+
+Other
+
+Page 13
+
+*Baseline: FY 2024 Annualized CR (= FY23 Enacted)
+U.S. Department of Commerce | National Oceanic and Atmospheric Administration | National Marine Fisheries Service
+
+$2.8
+
+$7.1
+
+FY 2025 – Tough Choices
+Program
+
+Requested
+Change
+($M)*
+
+Prescott Grants Program
+
+Species Recovery Grants
+
+Cooperative Research
+
+Bycatch Reduction Engineering Program
+
+Interjurisdictional Fisheries Grants
+
+Habitat Restoration Program
+
+Fisheries Disaster Assistance Fund
+
+Saltonstall-Kennedy Program
+
+Marine Mammals Projects
+
+Fisheries Data Collection Projects
+
+Fisheries Management Program Projects
+
+Enforcement Projects Reduction
+
+*Baseline: FY 2024 Annualized CR (= FY23 Enacted)
+
+Page 14
+
+U.S. Department of Commerce | National Oceanic and Atmospheric Administration | National Marine Fisheries Service
+
+FY 25 Total
+Request
+($M)
+
+-$4.5
+
+$0
+
+-$7.3
+
+$0
+
+-$9.8
+
+$3.7
+
+-$7.0
+
+$12.3
+
+-$2.7
+
+$0
+
+-$2.9
+
+-$3.4
+
+-$0.3
+
+-$7.0
+
+-$1.2
+
+-$1.9
+
+-$1.0
+
+FY23 Congressional plus-ups
+
+$0
+
+$0
+
+$0
+
+$0
+
+$0
+
+$0
+
+$0
+
+Continue preparing to operate with flat
+budgets as best case scenario
+
+Debt Ceiling Agreement
+Non-defense spending
+Page 15
+
+U.S. Department of Commerce | National Oceanic and Atmospheric Administration | National Marine Fisheries Service
+
+NAPA Report Implementation
+
+Page 16
+
+U.S. Department of Commerce | National Oceanic and Atmospheric Administration | National Marine Fisheries Service
+
+Questions?
+
+Background
+
+FY 2024 Enacted does not fund any of
+NMFS’ requested ORF increases, instead:
++$4.5M
+●
+●
+●
+
+Page 19
+
+Puget Sound Cetacean
+Desk ($0.2M)
+Atlantic Salmon
+($1.3M)
+Pacific Salmon
+($3.0M)
+
+●
+
+●
+●
+
+●
+
++$16.5M
+
+-
+
+Survey Contingency
+Fund ($1.0M)
+
+no new funding
+~
+level with
+FY23 Enacted
+
+Atlantic Bluefin Tuna
+($1.0M)
+
+Aquaculture
+Cooperative Institute
+($5M)
+ASMFC ($10.0M)
+
+U.S. Department of Commerce | National Oceanic and Atmospheric Administration | National Marine Fisheries Service
+
+-$0.5M
+●
+●
+
+European Green Crab
+($1.5M)
+NW Straits Initiative
+($1.0M)
+
+
