@@ -6,7 +6,9 @@ weakens a check fails here. Standard library only.
 
   python3 models/tools/public-product/day/test_day.py
 """
+import contextlib
 import copy
+import io
 import json
 import shutil
 import subprocess
@@ -223,7 +225,9 @@ class PinAndDrift(unittest.TestCase):
             for name in B.OUTPUTS:
                 shutil.copy(B.PREVIEW / name, tmp / name)
             (tmp / 'day.html').write_text('edited by hand')
-            with mock.patch.object(B, 'PREVIEW', tmp):
+            # The builder prints "The committed preview is stale" on purpose here; keep that line out of the
+            # checks' output, where it reads like a real stale preview.
+            with mock.patch.object(B, 'PREVIEW', tmp), contextlib.redirect_stderr(io.StringIO()):
                 self.assertEqual(B.main(['--report']), 1)
         finally:
             shutil.rmtree(tmp)

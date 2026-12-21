@@ -3954,12 +3954,12 @@
    "n": 160,
    "kind": "output",
    "id": "risks-total",
-   "figure": "14",
+   "figure": "15",
    "statement": "Risks in the whole-plan risk register (rows of risks.csv)",
    "source": {
     "file": "dossiers/foundations/risk/risks.csv",
     "kind": "count",
-    "detail": "rows where any: 14"
+    "detail": "rows where any: 15"
    },
    "used_in": [
     "plan open-risks"
@@ -4025,12 +4025,12 @@
    "n": 164,
    "kind": "output",
    "id": "risks-named",
-   "figure": "8",
+   "figure": "9",
    "statement": "Sized risks whose backup is named only (return-plan items, DEC-2026-12-08-03), not automatic",
    "source": {
     "file": "dossiers/foundations/risk/risks.csv",
     "kind": "count",
-    "detail": "rows where {'standing': 'named only'}: 8"
+    "detail": "rows where {'standing': 'named only'}: 9"
    },
    "used_in": [
     "plan open-risks"

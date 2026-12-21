@@ -84,11 +84,11 @@ The booking is under 0.05 point at any option, so changing it later is small.
 
 ## Sources
 
-The sources below are public U.S. government documents, cited by address. They are not yet catalogued in `library/`.
+The sources below are public U.S. government documents, now catalogued in `library/`. Those marked "citation only" refuse automated downloads, so they have a catalogue row and no saved text.
 - CRS R49506, BAAJA summary of all sections (SRC-6200), pp. 13-17, 39-40.
-- NOAA FY2026 Congressional Budget Submission (June 2025), NMFS control table (Exhibit 4B), p. 24; pp. 95, 108, 396.
-- FY2026 explanatory statement for P.L. 119-74, NMFS table, Congressional Record, January 8, 2026, p. H257.
-- NMFS Budget Update to MAFAC, May 2024, slides 7, 8 and 13.
-- FWS FY2026 and FY2027 budget justifications, Ecological Services tables.
+- NOAA FY2026 Congressional Budget Submission (June 2025; SRC-6617, citation only), NMFS control table (Exhibit 4B), p. 24; pp. 95, 108, 396.
+- FY2026 explanatory statement for P.L. 119-74, NMFS table, Congressional Record, January 8, 2026, p. H257 (SRC-6613).
+- NMFS Budget Update to MAFAC, May 2024, slides 7, 8 and 13 (SRC-6616).
+- FWS FY2026 and FY2027 budget justifications, Ecological Services tables (SRC-6614, SRC-6615).
 - P.L. 117-169 sec. 40003 (136 Stat. 2029); P.L. 119-21 sec. 40008 (139 Stat. 136).
-- GAO-04-93 (2004).
+- GAO-04-93 (2004; SRC-6618, citation only).
