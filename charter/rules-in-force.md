@@ -4,7 +4,7 @@ Role: the decisions that govern the project now, one line each, by topic. A new 
 
 ## Goals and tests
 
-- Debt held by the public is under 100% of GDP by FY2056, and the plan aims for under 95% (a 5-point margin; the reserve trims are the return plan's first backups for sized risks); 110% by FY2056 is a milestone; above 100% is accepted for now, up to about 100.9% plus AI items. `DEC-2026-12-03-01`, `DEC-2026-12-05-11`, `DEC-2026-12-08-03`, `DEC-2026-12-18-02`, `DEC-2026-12-19-03`, `DEC-2026-12-20-02`, `DEC-2026-12-22-01`
+- Debt held by the public is under 100% of GDP by FY2056, and the plan aims for under 95% (a 5-point margin; the reserve trims are the return plan's first backups for sized risks); 110% by FY2056 is a milestone; above 100% is accepted for now, up to about 100.9% plus AI and climate items. `DEC-2026-12-03-01`, `DEC-2026-12-05-11`, `DEC-2026-12-08-03`, `DEC-2026-12-18-02`, `DEC-2026-12-19-03`, `DEC-2026-12-20-02`, `DEC-2026-12-22-01`, `DEC-2026-12-22-15`
 - Social Security keeps the 75-year actuarial test, with no dedicated-fund cushions; its surplus counts in the debt path as it works in law, invested in Treasury bonds. `DEC-2026-12-04-01`
 - The take-home headline is A2: the share of workers in the bottom four fifths who come out ahead, employer side counted. The all-workers reading is shown beside it, labeled secondary. `DEC-2026-12-01-05`, `DEC-2026-12-03-06`
 - B3: by FY2035, no more than 10% of working-age households without children in the bottom four fifths lose more than 3% of income, every year or nearly. `DEC-2026-12-01-06`, `DEC-2026-12-04-08`, `DEC-2026-12-04-07`, `DEC-2026-12-08-02`
@@ -35,7 +35,7 @@ Role: the decisions that govern the project now, one line each, by topic. A new 
 ## How sessions work
 
 - Only the lead edits the progress board; workers write "For the board" in their PR. `DEC-2026-11-12-03`
-- PRs merge one at a time, in an order the lead sets, each merging main only after the one before it lands; a worker pushes only at its turn. Up to 4 sessions at once through December 13, then 3. `DEC-2026-11-14-04`, `DEC-2026-12-04-05`, `DEC-2026-12-07-04`
+- PRs merge one at a time, in an order the lead sets, each merging main only after the one before it lands; a worker pushes only at its turn. Up to 3 sessions at once. `DEC-2026-11-14-04`, `DEC-2026-12-04-05`, `DEC-2026-12-07-04`
 - Ask Espen for the label only when the head is final, current with main and approved by the reviewer. `DEC-2026-11-12-04`
 - When an approved PR needs a fix pushed, Espen gives the go-ahead in the author's own session. `DEC-2026-12-02-07`
 - A reviewer handover clears outstanding change requests under the old reviewer's ID. `DEC-2026-11-14-05`
