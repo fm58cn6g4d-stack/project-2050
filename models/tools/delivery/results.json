@@ -10929,7 +10929,7 @@
    "models/tools/delivery/baaja.py": "702bed26e861d51974a1f22ca5f29e8515a6a8c536f83b4821175e8ca5fbd285",
    "models/tools/delivery/build_paths.py": "d88befe2e97aca2cba98da5eb2d75c1121408bdb05a3b6668f9f78c98eb3a3cd",
    "models/tools/delivery/delivery_model.py": "4914754b653166f65e6e2813b979686fd08e4b513efec349ca1a0db4ddbca1f2",
-   "models/tools/delivery/delivery_run.py": "bd1a57c1ef672b6c33d647f588f0f920848a61a8e6b6e852e967ad5c726e2be6",
+   "models/tools/delivery/delivery_run.py": "9d2cca678a6efe6d9ba6cead548387d06a9a892af2a3c77a7f4c6d429ab20ac1",
    "models/tools/delivery/demand_world.py": "7f0c27f66cb4d5fae424a6c5f9b3e633c6e5a802091951272c73879966e973d0",
    "models/tools/delivery/economy.py": "e8923fcd7f16f356077c662554c2743cc077ca53e804d73f4d304b2d35f1a447",
    "models/tools/delivery/institutions.py": "70247fbebe10af0ac5524a313c9a2e244958efb25eec88a715da611c00dd536d"
@@ -10949,11 +10949,11 @@
    "models/tools/delivery/demand_world_build.csv": "5cb1609e063fe259197e41a54c878cdee6ccce9fa48cf9f4e9388413936e3fa0",
    "models/tools/delivery/parameters.csv": "73b65f7a73b86e0ca385170354438f3e4a1f90f2da01e75ffe21dedb09d3d2cb",
    "models/tools/delivery/physical_limits.csv": "ade42fbc4b226599b606361b5fcef8e8d91d30fa5b94d8abc43f6f2b8dfdc99f",
-   "models/tools/delivery/spending_sort.csv": "332485063ef46ab0360a54109f216af8fa9489fd67c62612389810b86c10a6c6",
+   "models/tools/delivery/spending_sort.csv": "45dcd5192f82a4abe024b2e9fca01fa6dab38f70bfa88f198f5f706f7c0cde24",
    "models/tools/immigration/results.json": "29c42787a7f87fdcba6f73e2e5b82fa6e45779c024baca68bf87ef73b74ceebb"
   },
   "model_id": "MOD-delivery",
-  "model_version": "0.22.0",
+  "model_version": "0.23.0",
   "price_basis": "not applicable (counts of workers)",
   "scenarios": [
    "central",
