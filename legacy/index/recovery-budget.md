@@ -10,9 +10,9 @@
 | mixed_before_settlement | 124.2% | 154.7% | 7.50% | False | — |
 | larger_payroll | 113.9% | 106.2% | 3.18% | True | 0.00 |
 | mixed_downside | 117.7% | 116.6% | 3.98% | False | 0.22 |
-| mixed_all_debt_rate_plus1 | 120.1% | 128.7% | 5.04% | False | 1.65 |
-| mixed_no_macro_translation | 112.6% | 99.9% | 2.65% | True | — |
-| mixed_leave_admin_high | 112.8% | 101.2% | 2.76% | True | — |
+| mixed_all_debt_rate_plus1 | 120.0% | 128.7% | 5.04% | False | 1.65 |
+| mixed_no_macro_translation | 112.5% | 99.9% | 2.65% | True | — |
+| mixed_leave_admin_high | 112.8% | 101.2% | 2.75% | True | — |
 | mixed_ssa_medicare_all_hi | 112.7% | 100.9% | 2.76% | True | — |
 | mixed_ssa_medicare_all_smi | 112.7% | 100.9% | 2.76% | True | — |
 | mixed_reserve_corridor | 112.7% | 100.9% | 2.76% | True | — |
@@ -36,9 +36,9 @@ The last column is the total broad-tier rate required under this static tax-yiel
 
 | Fixed-grant comparison, FY | Current-law revenue | Current-law primary spending | Total revenue | Total spending | Net interest | Deficit | Debt/GDP |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 2029 | 6261 | 7015 | 6462 | 8640 | 1346 | 2179 | 107.6% |
+| 2029 | 6261 | 7015 | 6462 | 8640 | 1346 | 2178 | 107.6% |
 | 2030 | 6534 | 7364 | 7345 | 9576 | 1457 | 2231 | 109.5% |
-| 2035 | 7898 | 8732 | 12719 | 14642 | 1918 | 1924 | 111.2% |
+| 2035 | 7898 | 8732 | 12719 | 14642 | 1918 | 1923 | 111.2% |
 | 2039 | 9294 | 10409 | 15812 | 18003 | 2280 | 2191 | 112.7% |
 | 2045 | 11831 | 13205 | 20416 | 22492 | 2817 | 2076 | 109.4% |
 | 2056 | 17910 | 20097 | 30908 | 33553 | 3854 | 2645 | 100.9% |
