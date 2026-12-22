@@ -1,18 +1,18 @@
 # Climate: recommendations on timing, the open design questions and the records
 
-Role: recommendations for Espen's discussion of the climate notes in this folder (`climate-bills-analysis.md`, `climate-bill-credit-r1-and-timing.md`, `climate-inconsistencies-2026-12-17.md`). Status: recommendations only; nothing is decided until Espen answers and the lead records it. Checked against `main` at 83937fe, December 17, 2026.
+Role: recommendations for Espen's discussion of the climate notes in this folder (`climate-bills-analysis.md`, `climate-bill-credit-r1-and-timing.md`, `climate-inconsistencies-2026-12-17.md`). Status: recommendations only; nothing is decided until Espen answers and the lead records it. Written against `main` at 83937fe, December 17, 2026; **rechecked against `main` at cce9dc6 (#747), December 22, 2026**, with changed lines marked *(December 22)*. **The questions Espen answers are now in the decision sheet, `climate-review-2026-12.md`;** this note keeps the reasoning behind them.
 
-Cost lines are the project's quick estimates (`models/tools/goal_cost.py --estimate`), not model runs. Booked FY2056 debt is 99.1%, so there are about 0.9 points of room under the 100% goal, and the 95% aim is already missed. Every recommendation below has to earn its share of that room.
+Cost lines are the project's quick estimates (`models/tools/goal_cost.py --estimate`), not model runs. *(December 22)* Booked FY2056 debt is now **100.87%** (it was 99.1% on December 17). Since then the HS3-G6 option D and its pay-fors (#730), the NIH, NSF and Corps restores (#734), the Corps' expansion (#738) and the consultation funds (#740) were booked, and Espen accepted FY2056 debt over 100% for now, up to about 100.9% (`DEC-2026-12-18-02`, `-19-03`, `-20-02`). So there is **no room under the 100% goal**, and about 0.03 point under the 100.9% Espen accepted, which public broadcasting's queued +0.04 (AI-10) already uses. Every cost below goes past that line and needs Espen's OK (or an offset). The costs are shown to two decimals, because at one decimal everything here rounds to 0.0 or 0.1.
 
 ## The recommendations at a glance
 
 | # | Question | Recommendation | Cost to the goals |
 | --- | --- | --- | --- |
-| 1 | Move the bill credit to R1? | **Yes.** Enact it in R1, together with bill protection; first credits in winter 2029-30 | About +0.0 points ($8B once, FY2030) |
-| 2 | How is LIHEAP's money structured? | **Keep the booked split** ($8B mandatory credit on top of the restored, appropriated block grant). Make the mandatory credit **cover the base** if appropriations fall below the restored level. | About +0.0 points as booked; the guard pays only if Congress cuts |
-| 3 | Restore clean power credits earlier? | **Yes, for power and storage only:** R1 restores 45Y and 48E for projects that begin construction after R1 is enacted. Price it on the energy model first. | Roughly +0.1 points (rough, unmodeled) |
-| 4 | The worker transition guarantee | **Enact it whole in R1**, covering job losses from R1's enactment | About +0.0 points (under $1B) |
-| 5 | The methane fee's timing | **Enact it in R2, charged on emissions from January 1, 2031**, the same date as the carbon fee | About +0.0 points (gives up roughly one year of about $2-4B) |
+| 1 | Move the bill credit to R1? | **Yes.** Enact it in R1, together with bill protection; first credits in winter 2029-30 | About +0.02 point ($8B once, FY2030) |
+| 2 | How is LIHEAP's money structured? | **Keep the booked split** ($8B mandatory credit on top of the restored, appropriated block grant). Make the mandatory credit **cover the base** if appropriations fall below the restored level. | None as booked; the guard pays only if Congress cuts |
+| 3 | Restore clean power credits earlier? | *(December 22: revised)* **Yes, for wind and solar only** (storage, nuclear and geothermal never lost theirs): **R1 enacts R2's restoration of 45Y and 48E now, for projects placed in service from January 1, 2030**, so 2029 starts can finance. A broader version also covers projects started after R1 and finished in 2029. | About 0.00 point for the recommended version; the broader one roughly +0.03 (range +0.02 to +0.05; rough, unmodeled) |
+| 4 | The worker transition guarantee | **Enact it whole in R1**, covering job losses from R1's enactment | About +0.003 point (under $1B) |
+| 5 | The methane fee's timing | **Enact it in R2, charged on emissions from January 1, 2031**, the same date as the carbon fee | About +0.01 point (gives up the 2030 charge, about $4B, about $3B after the tax offset) |
 | 6 | Home repair's single "front door" | **One application, one assessment, one income record; but eligibility flows one way only:** a household that qualifies for LIHEAP, Weatherization or the bill credit qualifies for home repair automatically, not the reverse. Don't merge the programs. | None |
 | 7 | Charger credit plus Charging Gap award | **Allow both, with total federal support capped at the program's 80% of cost**; the auction award is reduced by the credit's value | Slight saving |
 | 8 | Buy Clean on federally funded highways | **Yes, phased:** concrete, cement and steel first; asphalt and glass once their environmental product declarations are common. Written in the clean power and climate act; Moving America cross-refers. | None to the budget |
@@ -31,7 +31,7 @@ Items 1-5 change when people get help or pay, so they belong on your **commitmen
 **Why.**
 - **Bills are rising now,** for reasons that have nothing to do with the plan: residential prices are up about 31% from 2020 to 2025 (EV-CLP-001), and data-center demand and capacity shortfalls are on top of that. R1 is the plan's "restore and protect" bill, and help with today's bills belongs there.
 - **It fixes a real ordering error.** Bill protection (R2) is paid through the credit (R3), which doesn't exist yet when R2 passes.
-- **It costs almost nothing extra:** one more winter, about $8B, rounding to zero points of debt.
+- **It costs little extra:** one more winter, about $8B, about +0.02 point of FY2056 debt *(December 22)*.
 - **The credit doesn't depend on the carbon fee.** In FY2030-39 it is paid from the general fund in any case.
 - **It helps the household test where that test is weakest.** "Every fifth ahead from the first year" (F2) is thinnest in FY2030.
 
@@ -46,7 +46,7 @@ Items 1-5 change when people get help or pay, so they belong on your **commitmen
 **The options.**
 - **(A) Keep the booked split.** The base stays appropriated; the $8B credit is mandatory. *Cost:* as booked. *Risk:* the administration has proposed ending LIHEAP (EV-CLP-035). If a later Congress cuts the base, states lose the application path and crisis money, and the credit's benefit tables are built on a weaker program.
 - **(B) Make the whole $12B mandatory, and stop appropriating the base.** *Cost:* about the same in total, but the restoration row moves to mandatory spending, and the plan's appropriations track must drop LIHEAP so it isn't paid twice. *Gain:* fully protected.
-- **(C) Make the credit mandatory at the full $12B and keep appropriating the base as well.** *Cost:* about $4B a year more, **about +0.3 points** of FY2056 debt. Too expensive for what it buys.
+- **(C) Make the credit mandatory at the full $12B and keep appropriating the base as well.** *Cost:* about $4B a year more, **about +0.35 point** of FY2056 debt *(December 22)*. Too expensive for what it buys.
 
 **Recommendation: (A) plus a guard.**
 - Keep the booked split, which preserves the plan's appropriations track.
@@ -69,6 +69,12 @@ Items 1-5 change when people get help or pay, so they belong on your **commitmen
 - **Leave the household and vehicle credits in R2,** since a 2029 start for them buys little on the build ramp.
 - **Price it on the energy model before you decide.** My rough guess is $20-40B, roughly +0.1 points of FY2056 debt, and that is not a model result. If it comes in well above that, a narrower version could restore storage alone, or wind and solar only in regions short of capacity.
 
+*(December 22, revised.)* Two things change this recommendation:
+- **Storage, nuclear and geothermal never lost their credits.** The 2025 law keeps them at full value for construction starting through 2033 (EV-CLP-222; `3-design.md:11`). Only wind and solar are in the gap (EV-CLP-220), so "storage alone" is not an option and the cost is smaller than the $20-40B above.
+- **The energy model finds grid access, not price, limits wind and solar building** (`models/tools/energy/results.md:54`), so an earlier credit adds less to the 2030 build than this section implied. What a 2029 credit buys most is certainty for projects that start in 2029 and finish in 2030 or later, and those already get R2's credit if R2 applies to projects placed in service from 2030.
+
+So the revised recommendation is the cheap version: **R1 enacts R2's wind and solar restoration now, for projects placed in service from January 1, 2030.** Developers starting in 2029 then know the credit is law, not a promise. It costs about nothing beyond the booking, which already pays credits from FY2030. The broader version (credits also for projects started after R1 and finished in calendar 2029, mostly solar) is roughly $5-15B, about +0.02 to +0.05 point (central about +0.03). That range is rough, good to a factor of about two: it scales two existing figures to one part-year of wind and solar, the JCT score of the 2025 law's cuts to the production and investment credits (about $152B over FY2026-33, EV-CLP-217, an analysis graded C) and the engine's credit total (about $1.03T over FY2030-39, `results.md:72`); it is not a model run. The specification's "from tax year 2030" against `5-delivery.md:90`'s "from the tax year of enactment" also needs settling either way (inconsistencies note, Part 2 row 6).
+
 ## 4. The worker transition guarantee: enact it whole in R1
 
 **Recommendation.** Enact the guarantee (CLI-11.01 to .08) in R1, covering job losses from R1's enactment instead of January 1, 2030. The general fund pays until the carbon fee starts, as you decided for other transition help (`DEC-2026-12-02-06`).
@@ -77,7 +83,8 @@ Items 1-5 change when people get help or pay, so they belong on your **commitmen
 - Coal closures are scheduled before 2030: 172 GW of coal in May 2025 falls to 145 GW by the end of 2028 (EV-CLP-508). Retirements now held back by federal emergency orders are likely to come once those orders lapse.
 - Workers laid off in 2029 shouldn't fall outside a guarantee meant for exactly them.
 - R1 already writes the guarantee into wage insurance's rules (LAB-18.07). Enacting the guarantee in the same bill removes a cross-reference to a law that doesn't exist yet.
-- *Cost:* small. It is booked at $0.73B in FY2030, and an extra year of coverage is likely under $1B.
+- *Cost:* small. It is booked at $0.73B in FY2030, and an extra year of coverage is likely under $1B, about +0.003 point *(December 22)*.
+- *(December 22)* The ledger already books CLI-11 on R2 (`ledger-bills.csv`), while the specification puts it in R3; moving it to R1 settles that too.
 
 ## 5. The methane fee: R2, charged from January 2031
 
@@ -87,7 +94,7 @@ Items 1-5 change when people get help or pay, so they belong on your **commitmen
 - **No retroactivity.**
 - **One start date** for the carbon fee and the methane fee, so EPA and the IRS run one launch.
 - **A full year's notice before the first ton is charged.** The fee's purpose is to get operators to fix leaks and earn the exemption; notice before the charge does that better than a surprise bill.
-- *Cost:* the fee is booked at about $22B over FY2030-39, mostly in the early years before exemptions grow. Giving up the 2030 charge loses roughly $2-4B, about zero points.
+- *Cost:* the fee raises about $22B over FY2030-39 on the revenue menu (`ledger-revenue.csv`, C3), mostly in the early years before exemptions grow. *(December 22)* It isn't a booked row of its own; it enters the booked path through CLI-5's own financing and the tax offset (`models/bookings/clean_power_booking.py`). Giving up the 2030 charge loses about $4B, about $3B after the tax offset: about +0.01 point.
 - *Alternative,* if you want the 2030 receipts: R2 enacted by October 2029, charged from January 1, 2030. That works only if R2 is on time.
 
 ## 6. Home repair's single front door: one door, one-way eligibility
@@ -123,6 +130,8 @@ Items 1-5 change when people get help or pay, so they belong on your **commitmen
 
 ## 9. The conflicting decision records
 
+*(December 22)* Rechecked on main at cce9dc6: none of the five has been recorded since; all still stand as described.
+
 | Conflict | Recommendation |
 | --- | --- |
 | Credit hold: `DEC-2026-11-25-03` says about $52B; the booking says $47.1B (S17: $22.9B and $24.2B) | A correction entry that records the booked $47B, as your rule for quick-sized decisions asks (`DEC-2026-12-09-01`) |
@@ -139,15 +148,16 @@ Items 1-5 change when people get help or pay, so they belong on your **commitmen
    - the 2035 result on the goal's own measure, about 43% below 2005 in net greenhouse gases (not 41% energy carbon dioxide);
    - a recomputed cost headline.
 
-   This is what people read, and today it is wrong on dates and numbers.
+   This is what people read, and today it is wrong on dates and numbers. *(December 22)* The site now says $405 an adult; the public case and the rest of the site are unchanged.
 2. **Then the clean power specification and `provisions.json`.** Rebuild `provisions.json` from the corrected specification, so the two can't drift apart again. The specification needs:
    - the fee start;
    - clean heat at 45% in 2032 and 60% in 2034;
    - the FY2038-39 ceiling on the credits;
    - the grid list and public builder in 2029-30;
    - the vehicle placements from milestone fix B-2;
-   - provisions for line-worker training and permitting staff.
-3. **Then transportation** (the January fuel-tax steps; the per-mile charges from October 2031), **secure floor** (the child benefit's start; the dividend's rail), and **fair financing** (the dropped carbon fee step).
+   - provisions for line-worker training and permitting staff;
+   - *(December 22)* the Corps' place in CLI-7K and CLI-8.01 (`DEC-2026-12-21-05`), and a line that FEMA's Disaster Relief Fund stays at CBO's baseline (`DEC-2026-12-19-01`).
+3. **Then transportation** (the January fuel-tax steps, already in `provisions.json` and `5-delivery.md` since #723 *(December 22)*, still to carry into the specification and `3-design.md`; the per-mile charges from October 2031; the model's re-booked top-up figures), **secure floor** (the child benefit's start; the dividend's rail), and **fair financing** (the dropped carbon fee step).
 4. **Last, the ledger and vote files:** the seven rows booked on a different bill from the one the specifications name, and the clean power act counted as three bills.
 
 Steps 2-4 are routine. Step 1 changes no commitment, but it is public, so it's worth your look before it goes up.

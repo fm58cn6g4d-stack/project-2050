@@ -1,6 +1,6 @@
 # Project 2050's climate policy: what it contains, which bills carry it, and a section-by-section of each bill
 
-Prepared December 14, 2026, from the repository as it stands on `main`. Every item cites the project's own ID so it can be checked. Nothing here is new policy; it gathers what Espen has decided and what the dossiers specify.
+Role: a reference summary of the plan's climate policy: what it contains, which bill carries each piece, and a section-by-section of each bill, gathered from Espen's decisions and the dossiers; the base for the climate review (`climate-review-2026-12.md`). Status: reference, not a decision; nothing here is new policy. Written December 14, 2026, from `main` at that date; **rechecked against `main` at cce9dc6 (#747), December 22, 2026**, for decisions through December 21. Lines changed by the recheck are marked *(December 22)*. Where the dossiers themselves still carry an older figure, this note gives the decision and says so; `climate-inconsistencies-2026-12-17.md` lists those files. Every item cites the project's own ID so it can be checked.
 
 ## How to read this
 
@@ -24,13 +24,13 @@ Prepared December 14, 2026, from the repository as it stands on `main`. Every it
 | # | Element | IDs | Bill |
 | --- | --- | --- | --- |
 | **A. Carbon price and the Climate Dividend** | | | |
-| 1 | Carbon price on power plants and large industry: $25 a ton in 2030, rising to $150 by 2037, then 5% a year; homes, small business and road fuels not charged | REV-C1G.01, .02; REV-C1A.01; REV-C1P.01 | R2 |
-| 2 | Climate Dividend: 80% of combustion receipts paid equally to every adult each quarter, tax-free (about $120 a year in 2030, $405 in 2035, $486 in 2040); 20% to a transition share | CLI-2A.01 to .04; CLI-2O.01 | R2 |
+| 1 | Carbon price on power plants and large industry: first charged January 1, 2031, at about $36 a ton (`DEC-2026-12-02-05`) *(December 22)*, rising to $150 by 2037, then 5% a year; homes, small business and road fuels not charged | REV-C1G.01, .02; REV-C1A.01; REV-C1P.01 | R2 |
+| 2 | Climate Dividend: 80% of combustion receipts paid equally to every adult each quarter, tax-free (a first one-time payment in October-December 2030, the quarter before the price starts *(December 22)*; about $405 a year in 2035, $486 in 2040); 20% to a transition share | CLI-2A.01 to .04; CLI-2O.01 | R2 |
 | 3 | Carbon border adjustment on steel, aluminum, cement, fertilizer, hydrogen and basic chemicals, with an export rebate | REV-C2.01 | R3 |
 | 4 | Methane fee restored from 2030 ($1,200 to $1,500 a ton) | REV-C3.01 | R3 |
 | 5 | End fossil-fuel tax preferences, dual-capacity and foreign oil and gas rules (legacy score about $0.13 trillion over FY2030-39) | REV-TS3, inside package C38 | R2 |
 | **B. Clean power, industry and the grid** | | | |
-| 6 | Clean energy tax credits restored, refundable and transferable at point of sale; published step-down; cost-review trigger; narrower foreign-entity rules | CLI-1A.01 to .04 | R2 |
+| 6 | Clean energy tax credits restored, refundable and transferable at point of sale; published step-down; cost-review trigger; narrower foreign-entity rules; the credits' cost held at its FY2037 level in FY2038-39, written in as a ceiling (`DEC-2026-11-25-03`, `-18`) *(December 22)* | CLI-1A.01 to .04 | R2 |
 | 7 | Carbon capture retrofits: counted as clean at 90% capture; 45Q on top of the carbon price for retrofits begun by 2039 | CLI-4R.01 | Clean power and climate act (compliance) and R2 (credit) |
 | 8 | Contracts for difference for low-carbon steel, cement, aluminum, chemicals and hydrogen | CLI-9.01 | R2 |
 | 9 | Buy Clean: embodied-carbon limits for federal and federally funded construction | CLI-9.02 | Clean power and climate act |
@@ -41,8 +41,8 @@ Prepared December 14, 2026, from the repository as it stands on `main`. Every it
 | 13 | Clean electricity standard: 80% by 2035, 100% by 2040; payment capped at $40/MWh, paid into the general fund | CLI-3A.01, .02 | Clean power and climate act |
 | 14 | Endangerment finding and EPA authority in statute, with deadlines and default standards | CLI-4A.01 | Clean power and climate act |
 | 15 | Vehicle greenhouse standards written into the statute year by year through 2040 | CLI-4E.01 | Clean power and climate act |
-| 16 | Clean-heat standard for heating equipment from 2032 | CLI-4H.01 | Clean power and climate act |
-| 17 | National goals (net zero by 2050; 61-66% below 2005 by 2035), the greenhouse inventory as a duty, and delivery goals | CLI-14.01 to .03 | Clean power and climate act |
+| 16 | Clean-heat standard for heating equipment: 45% of space-heating sales in 2032, 60% in 2034, 100% in 2040 (`DEC-2026-12-05-22`) *(December 22)* | CLI-4H.01 | Clean power and climate act |
+| 17 | National goals (net zero by 2050; 61-66% below 2005 by 2035 in net greenhouse gases, `DEC-2026-12-11-09` *(December 22)*), the greenhouse inventory as a duty, and delivery goals | CLI-14.01 to .03 | Clean power and climate act |
 | **D. Households and bills** | | | |
 | 18 | Automatic energy bill credit for SNAP, SSI, LIHEAP and FDPIR households; cooling counts; water help permanent | CLI-5H.01, .02 | R3 |
 | 19 | Bill protection while bills are above their 2029 level | CLI-5L.01 | R2 |
@@ -51,12 +51,12 @@ Prepared December 14, 2026, from the repository as it stands on `main`. Every it
 | 22 | One front door for home repair, Weatherization, LIHEAP and the clean-power retrofits; the repair fund pays readiness repairs | HOU-12.01, .03 | R2 (money); a regular bill (joint HUD-DOE rule) |
 | 23 | LIHEAP restored to its FY2024 real level | RST-LIHEAP | Annual appropriations |
 | **E. Adaptation and insurance** | | | |
-| 24 | Disaster capital: mitigation fund ($3-6B a year), wildfire work, voluntary buyouts | CLI-7K.01 | R2 |
+| 24 | Disaster capital: mitigation fund ($3-6B a year), wildfire work, voluntary buyouts; the large competitive projects are open to Army Corps flood projects (`DEC-2026-12-21-05`) *(December 22)* | CLI-7K.01 | R2 |
 | 25 | Premium help for flood (NFIP) and for wind, wildfire and hail | CLI-7.01 (money part) | R2 |
 | 26 | Permanent disaster rules: mitigation share 15% to 20%, extreme heat an eligible hazard, one survivor application | CLI-7.01 (rules part) | Clean power and climate act |
 | 27 | NFIP's $22.5B debt cancelled with reauthorization to 2035 | CLI-7N.01 | R2 |
 | 28 | Federal reinsurance facility for wind, wildfire and hail, capped at $150B a year | CLI-7C.01 | R2 |
-| 29 | Building codes as a condition of premium help and reinsurance; a federal flood risk standard for rebuilding | CLI-8.01 | Clean power and climate act (and the facility's own terms in R2) |
+| 29 | Building codes as a condition of premium help and reinsurance; a federal flood risk standard for rebuilding, which also applies to the Corps' project design (`DEC-2026-12-21-05`) *(December 22)* | CLI-8.01 | Clean power and climate act (and the facility's own terms in R2) |
 | 30 | Workplace heat standard in statute, with a floor states cannot lower | LAB-6.01, .03 (LAB-6.02 executive) | The 2029 labor act |
 | **F. Workers and places in transition** | | | |
 | 31 | Transition guarantee: 90% of old wages for two years, $20,000 retraining, pension bridge at 55, lost local tax base replaced, coal-plant refinancing | CLI-11.01 to .08 | R3 |
@@ -66,8 +66,8 @@ Prepared December 14, 2026, from the repository as it stands on `main`. Every it
 | 34 | Conservation payments for methane, nitrous oxide and soil carbon (about $31B) | CLI-13A.01 | R2 |
 | 35 | Reforestation (about $25B) | CLI-13F.01 | R2 |
 | **H. Transportation** | | | |
-| 36 | Fuel taxes made permanent, indexed, with ten 3-cent "Fix-It-First" steps; a fossil transition premium FY2040-44 | MOV-29.01, .02 | R1 |
-| 37 | Clean-vehicle per-mile charge (odometer only) from October 2030, so electric vehicles pay for roads | MOV-29.03 | R1 |
+| 36 | Fuel taxes made permanent, indexed, with ten 3-cent "Fix-It-First" steps, each on January 1 (`DEC-2026-12-17-03`, booked by #723) *(December 22)*; a fossil transition premium FY2040-44 | MOV-29.01, .02 | R1 |
+| 37 | Clean-vehicle per-mile charge (odometer only) from October 1, 2031 (`DEC-2026-12-04-19`) *(December 22)*, so electric vehicles pay for roads | MOV-29.03 | R1 |
 | 38 | Truck excise at 4% (not 12%) for zero-emission trucks | MOV-29.04 | R1 |
 | 39 | Rail and transit packages: $47B in R1 (including $9B zero-emission rail, electrification and trainsets), $33.5B in R3 | MOV-29.06, .07; MOV-30.04, .05 | R1; R3 |
 | 40 | Highway resilience, Carbon Reduction Program and clean-fuel set-asides; the Charging Gap Program replaces NEVI; transit operating help; high-speed and intercity rail | MOV-31.26, .30, .40, .63 and others | Moving America Act of 2031 |
@@ -78,7 +78,7 @@ Prepared December 14, 2026, from the repository as it stands on `main`. Every it
 
 **Climate items with no bill yet:** a compute levy on data centers (AI-6A, held); international climate finance (NSC-9, L1, not yet specified); a public investment corporation (REV-E2, an option only); and two items waiting for the demand-responsive energy model (C6 and row 13's builder half, `DEC-2026-12-04-48`).
 
-**The headline numbers.** The clean power set costs about **$1.73 trillion over FY2030-39 and $84 billion in FY2040** on the general fund (`dossiers/clean-power/README.md`). Transportation adds **$597 billion over FY2030-39** on its general-fund lines. The plan states plainly that no domestic package it has modeled reaches the 2035 goal of 61-66% below 2005; the best reaches about 48% (CLI-14.01).
+**The headline numbers.** The clean power set costs about **$1.73 trillion over FY2030-39 and $84 billion in FY2040** on the general fund (`dossiers/clean-power/README.md`). *(December 22)* That headline predates the January 2031 fee start, the credit hold, clean heat, permitting staff and line-worker training; it has not been recomputed and is likely lower now. Transportation adds **$597 billion over FY2030-39** on its general-fund lines. The plan states plainly that no domestic package it has modeled reaches the 2035 goal of 61-66% below 2005 in net greenhouse gases; the decided set reaches about 43% (energy carbon dioxide alone about 41%; `models/tools/energy/results.md:56`, `DEC-2026-12-11-09`) *(December 22)*. The specification's "about 48%" (CLI-14.01) is the legacy model's figure.
 
 ---
 
@@ -100,7 +100,7 @@ Prepared December 14, 2026, from the repository as it stands on `main`. Every it
 
 ### 1. The 2029 reconciliation act (R1)
 
-**Summary.** The plan's first bill, passed by majority vote around February 2029 on a reconciliation slot held open from 2028 (`DEC-2026-11-28-02`). It is mostly a restoration and income-floor bill: it repeals the 2025 law's health and SNAP cuts, starts the monthly child benefit, rebuilds unemployment insurance and funds an agency rebuild. Its climate content is transportation's revenue reform and first rail and transit investment, plus two worker provisions. Its transportation title raises about **$386.7 billion** gross over FY2029-38 and spends **$47 billion** on rail and transit plus **$209.74 billion** of program top-ups, a net deficit reduction of about $33 billion on the project's own estimate (MOV-29.10, not a CBO or JCT score).
+**Summary.** The plan's first bill, passed by majority vote around February 2029 on a reconciliation slot held open from 2028 (`DEC-2026-11-28-02`). It is mostly a restoration and income-floor bill: it repeals the 2025 law's health and SNAP cuts, starts the monthly child benefit, rebuilds unemployment insurance and funds an agency rebuild. Its climate content is transportation's revenue reform and first rail and transit investment, plus two worker provisions. Its transportation title raises about **$369.7 billion** gross over FY2029-38 (about $277.3 billion after the tax offset) and spends **$47 billion** on rail and transit plus **$217.6 billion** of program top-ups, a net deficit reduction of about $13 billion on the project's own estimate (MOV-29.10, not a CBO or JCT score). *(December 22)* These are the model's figures on main (`models/tools/transportation/moving_america.py`, `ledger_rows()`), after the January step dates and the per-mile charge's move; the dossier's prose still prints Draft 2's $386.7B, $209.74B and about $33B.
 
 **Section-by-section (climate titles).**
 
@@ -109,13 +109,13 @@ Prepared December 14, 2026, from the repository as it stands on `main`. Every it
 | Sec. | Provision | What it does |
 | --- | --- | --- |
 | 1 | MOV-29.05 | Renames the Highway Trust Fund the Surface Transportation Trust Fund, with three accounts (Highway, Mass Transit, Intercity Passenger Rail) taking new revenue 35 / 50 / 15. |
-| 2 | MOV-29.01 | Makes federal fuel taxes permanent and indexed from October 1, 2029, with ten 3-cent "Fix-It-First" steps and a pause when gas prices spike. |
-| 3 | MOV-29.02 | A fossil transition premium: up to five further 2-cent steps, one a year from October 2039, only after all ten Fix-It-First steps. Scores nothing in the 10-year window. |
-| 4 | MOV-29.03 | A per-mile road charge for clean vehicles from October 1, 2030, based only on odometer readings (no tracking): for light vehicles, the gasoline rate divided by 40 per mile; plug-in hybrids pay 30% of that. $750M to Treasury to run it, $25M for a DOT study. |
-| 5 | MOV-29.04 | Makes the truck and tire excises permanent; zero-emission trucks pay 4% instead of 12%; the EV registration fee becomes a one-year bridge. |
+| 2 | MOV-29.01 | Makes federal fuel taxes permanent and indexed from October 1, 2029, with ten 3-cent "Fix-It-First" steps, one each January 1 from 2030 (`DEC-2026-12-17-03`) *(December 22)*, and a pause when gas prices spike. |
+| 3 | MOV-29.02 | A fossil transition premium: up to five further 2-cent steps, one each January 1 from 2040 *(December 22)*, only after all ten Fix-It-First steps. Scores nothing in the 10-year window. |
+| 4 | MOV-29.03 | A per-mile road charge for clean vehicles from October 1, 2031 (`DEC-2026-12-04-19`) *(December 22)*, based only on odometer readings (no tracking): for light vehicles, the gasoline rate divided by 40 per mile; plug-in hybrids pay 30% of that. $750M to Treasury to run it, $25M for a DOT study. |
+| 5 | MOV-29.04 | Makes the truck and tire excises permanent; zero-emission trucks pay 4% instead of 12%; the EV registration fee becomes a bridge through FY2031 *(December 22)*. |
 | 6 | MOV-29.06 | Rail package one, **$35B**: RRIF credit subsidy $6B (supports $35-50B of lending); **zero-emission rail, electrification and trainsets $9B**; repair backlog $8B; long-distance fleet $5.5B; Corridor ID $3.5B; stations and ADA $3B. |
 | 7 | MOV-29.07 | Transit package one, **$12B**: operating transition grants $4B; repair backlog $4B; bus and railcar replacement $3B; TIFIA credit $1B. |
-| 8 | MOV-29.08 | Program top-ups for FY2032-35, $209.74B, paid straight to existing programs (reconciliation cannot transfer into a trust fund). |
+| 8 | MOV-29.08 | Program top-ups for FY2032-35, $217.6B on the model (Draft 2: $209.74B) *(December 22)*, paid straight to existing programs (reconciliation cannot transfer into a trust fund). |
 | 9 | MOV-29.09 | Obligation ramp over FY2029-31, with deadlines: obligate by September 2031, spend capital by September 2036. |
 
 *Title: Workers*
@@ -141,11 +141,11 @@ Prepared December 14, 2026, from the repository as it stands on `main`. Every it
 | --- | --- | --- |
 | 101 | REV-C1G.01 | **Who pays.** Fossil power plants that already report emissions to EPA by continuous monitoring, and industrial facilities emitting at least 25,000 tons a year. Charged on reported emissions, not fuel sales; power plants pay quarterly, industry pays estimated quarterly amounts and settles yearly. The act itself keeps the reporting duty so the price does not depend on EPA's rules of the day. |
 | 102 | REV-C1G.02 | **What is not charged.** Homes, commercial buildings, small businesses, gasoline, diesel and other transport fuel, and facilities under the threshold. |
-| 103 | REV-C1A.01 | **The price.** $25 a ton of CO2 in 2030; equal steps to about $46 in 2032; equal steps to $150 in 2037; then 5% a year. Written in the statute, not delegated. |
+| 103 | REV-C1A.01 | **The price.** First charged January 1, 2031, at about $36 a ton of CO2 (D7's 2031 price; its $25 for 2030 is never charged; `DEC-2026-12-02-05`) *(December 22)*; equal steps to about $46 in 2032; equal steps to $150 in 2037; then 5% a year. Written in the statute, not delegated. |
 | 104 | REV-C1P.01 | **Process emissions** (cement, steel, ammonia, lime, petrochemicals) pay the same price; their receipts first finance the package's net cost. |
 | 105 | CLI-2A.01 | **The Climate Dividend.** One equal share per adult each quarter, named "Climate Dividend" on every deposit; not taxable and not counted as income for any federal program. Children are covered by the child benefit. |
 | 106 | CLI-2A.02 | **Paid without an application for most people:** to tax filers from their return; automatically to Social Security, SSI, VA and Railroad Retirement beneficiaries; a one-page sign-up for everyone else. Protected from offset and garnishment. |
-| 107 | CLI-2A.03 | **Paid first,** from a dividend account with a permanent appropriation; the first payment goes out the quarter before the price starts, like the 2020-21 stimulus payments. |
+| 107 | CLI-2A.03 | **Paid first,** from a dividend account with a permanent appropriation; the first payment goes out the quarter before the price starts, October-December 2030, like the 2020-21 stimulus payments *(December 22)*. |
 | 108 | CLI-2A.04 | **The 80/20 split.** 80% of combustion receipts to the dividend; 20% to a transition share that pays the worker guarantee first, then the add-ons, then (from FY2040) the bill credit. |
 | 109 | CLI-2O.01 | **The financing bridge:** incremental receipts, less the dividend they carry, finance the package's net cost in their own account. |
 
@@ -154,7 +154,7 @@ Prepared December 14, 2026, from the repository as it stands on `main`. Every it
 | Sec. | Provision | What it does |
 | --- | --- | --- |
 | 201 | CLI-1A.01 | From tax year 2030, restores the technology-neutral power and storage credits (45Y, 48E), manufacturing (45X, 48C), home efficiency and heat pumps (25C), rooftop solar and batteries (25D), and vehicles and charging (30D, 25E, 45W, 30C). All refundable, transferable, and paid at the point of sale for households. |
-| 202 | CLI-1A.02 | **Published step-down:** power credits full through 2034, 60% for 2035-37, then none (storage, nuclear and geothermal full through 2039); vehicle credits full through 2032, then 75%, 50%, none after 2034; household credits full through 2034, then heat pumps only for homes under 80% of area median income through 2039. No extension by regulation. |
+| 202 | CLI-1A.02 | **Published step-down:** power credits full through 2034, 60% for 2035-37, then none (storage, nuclear and geothermal full through 2039); vehicle credits full through 2032, then 75%, 50%, none after 2034; household credits full through 2034, then heat pumps only for homes under 80% of area median income through 2039. No extension by regulation. The credits' cost is held at its FY2037 level in FY2038-39, written in as a ceiling (G17 B, G25.2; the decision says about $52B, the booking $47.1B) *(December 22)*. |
 | 203 | CLI-1A.03 | **Cost trigger:** if the credits run more than 25% over the booked path two years running, Treasury reports and every step comes a year sooner unless Congress acts within 180 days. |
 | 204 | CLI-1A.04 | Replaces the 2025 law's broad "prohibited foreign entity" tests with rules aimed at the named countries of concern. |
 | 205 | CLI-4R.01 (credit part) | Amends 45Q: a coal or gas retrofit begun by 2039 earns 45Q for 12 years on top of the carbon price avoided; other stored tons earn the larger of the two. |
@@ -182,7 +182,7 @@ Prepared December 14, 2026, from the repository as it stands on `main`. Every it
 
 | Sec. | Provision | What it does |
 | --- | --- | --- |
-| 601 | CLI-7K.01 | Disaster capital: a standing mitigation fund of $3-6B a year (with a floor for every state and tribe), wildfire risk reduction of $1.5-3.5B a year above today, voluntary buyouts of $1.9-4.7B a year, 2030-39. Mandatory money that cannot be withheld. |
+| 601 | CLI-7K.01 | Disaster capital: a standing mitigation fund of $3-6B a year (with a floor for every state and tribe), wildfire risk reduction of $1.5-3.5B a year above today, voluntary buyouts of $1.9-4.7B a year, 2030-39. Mandatory money that cannot be withheld. The large competitive projects are open to Army Corps flood projects (`DEC-2026-12-21-05`) *(December 22)*. |
 | 602 | CLI-7.01 (money part) | Premium help sized to income for low- and moderate-income homes: under the flood program, and for wind, wildfire and hail in high-risk counties. |
 | 603 | CLI-7N.01 | Cancels NFIP's roughly $22.5B debt to Treasury, with reauthorization to 2035 and a reserve rule (scored about $2.2B). |
 | 604 | CLI-7C.01, CLI-8.01 (test) | A federal reinsurance facility for residential wind, wildfire and hail losses between a 1-in-100 and 1-in-250-year event, capped at $150B a year, priced to expected loss; offered only in states that adopt current hazard-resistant codes. Its $75-150B contingent liability is disclosed, not scored. If the Byrd rule strikes the codes condition, the facility waits for the clean power and climate act. |
@@ -207,7 +207,7 @@ Prepared December 14, 2026, from the repository as it stands on `main`. Every it
 
 ### 3. The FY2031 reconciliation act (R3) ("the 2030 act" in transportation)
 
-**Summary.** The second climate money bill, by about summer 2030. It adds the trade and methane pieces of carbon pricing, the automatic energy bill credit, the second grid tranche, and the full transition guarantee for fossil-fuel workers and their communities. It also carries transportation's second revenue and investment package: **about $126.7 billion** of gross revenue over FY2030-39, **$33.5 billion** for rail and transit and **$57.33 billion** of top-ups.
+**Summary.** The second climate money bill, by about summer 2030. It adds the trade and methane pieces of carbon pricing, the automatic energy bill credit, the second grid tranche, and the full transition guarantee for fossil-fuel workers and their communities. It also carries transportation's second revenue and investment package: **about $126.7 billion** of gross revenue over FY2030-39, **$33.5 billion** for rail and transit and **$59.85 billion** of top-ups on the model (Draft 2: $57.33B) *(December 22)*.
 
 **Section-by-section (climate titles).**
 
@@ -250,12 +250,12 @@ Prepared December 14, 2026, from the repository as it stands on `main`. Every it
 
 | Sec. | Provision | What it does |
 | --- | --- | --- |
-| 501 | MOV-30.01 | Weight-distance charge for trucks over 26,000 lb from October 2030, replacing the heavy-vehicle use tax. |
-| 502 | MOV-30.02 | Rail diesel tax by railroad class: 10 and 5 cents a gallon from October 2030, 15 and 7.5 cents from October 2031, credited to the Rail Account. |
+| 501 | MOV-30.01 | Weight-distance charge for trucks over 26,000 lb from October 1, 2031 (`DEC-2026-12-04-19`) *(December 22)*, replacing the heavy-vehicle use tax. |
+| 502 | MOV-30.02 | Rail diesel tax by railroad class (start date open: it may move with the per-mile charges to October 2031, `dossiers/foundations/delivery-capacity/irs-2030-launches.md`) *(December 22)*: 10 and 5 cents a gallon from October 2030, 15 and 7.5 cents from October 2031, credited to the Rail Account. |
 | 503 | MOV-30.03 | Aviation segment surcharge on domestic flights: $4 in FY2032, rising to $12 by FY2036, then slowly, credited to the Rail Account. |
 | 504 | MOV-30.04 | Rail package two, **$13.5B**: RRIF credit $4B; grade-crossing elimination $4B; **electrification, second tranche, $3B**; workforce and domestic suppliers $2.5B. |
 | 505 | MOV-30.05 | Transit package two, **$20B**: operating transition $5B; repair $6B; buses $1B; station accessibility $3B; Capital Investment Grants $3B; TIFIA $1B; workforce and FTA capacity $1B. |
-| 506 | MOV-30.06 | Top-ups for FY2035 rail and FY2036, $57.33B. |
+| 506 | MOV-30.06 | Top-ups for FY2035 rail and FY2036, $59.85B on the model (Draft 2: $57.33B) *(December 22)*. |
 
 **Other titles (one line each):** AI-related wage insurance (AI-4); a capital fund for libraries and public space (DEM-17); Safety Compacts funding (SAF-10).
 
@@ -271,7 +271,7 @@ Prepared December 14, 2026, from the repository as it stands on `main`. Every it
 
 | Sec. | Provision | What it does |
 | --- | --- | --- |
-| 101 | CLI-14.01 | National targets: net zero by 2050 and 61-66% below 2005 by 2035. The act states that no modeled domestic package reaches the 2035 range and requires a yearly progress report. |
+| 101 | CLI-14.01 | National targets: net zero by 2050 and 61-66% below 2005 by 2035, in net greenhouse gases *(December 22)*. The act states that no modeled domestic package reaches the 2035 range and requires a yearly progress report. |
 | 102 | CLI-14.02 | EPA must publish the national and state greenhouse inventories by April 15 each year and keep facility reporting; if it misses the date, the latest data go out as they stand within 30 days. |
 | 103 | CLI-14.03 | Delivery goals: plan on 70% clean power in 2035 (goal 75%); build about 70 GW of wind and solar in 2030, 110 GW in 2033 and 140 GW a year from 2035; pooled early orders for transformers and switchgear; early training; faster interconnection. |
 
@@ -289,7 +289,7 @@ Prepared December 14, 2026, from the repository as it stands on `main`. Every it
 | --- | --- | --- |
 | 301 | CLI-4A.01 | Congress finds that greenhouse gases endanger health and welfare and gives EPA express authority for vehicle and power plant standards, including generation shifting. Each required rule has a statutory deadline and a default standard if EPA misses it. |
 | 302 | CLI-4E.01 | Fleet-average greenhouse standards for cars, light trucks and medium and heavy trucks written into the statute year by year through 2040, set for electric shares of new sales of about 25% / 50% / two-thirds of cars in 2032 / 2037 / 2040 and 5% / 30% / 40% of trucks. Averaging and trading allowed; no separate sales mandate. |
-| 303 | CLI-4H.01 | Clean-heat standard from 2032: heat pumps or other zero-emission heat reach 60% of a manufacturer's space-heating sales in 2032 and 100% in 2040, water heating on a parallel path; tradable credits; through 2039 an emergency-replacement allowance up to 10% of sales. |
+| 303 | CLI-4H.01 | Clean-heat standard from 2032: heat pumps or other zero-emission heat reach 45% of a manufacturer's space-heating sales in 2032, 60% in 2034 (`DEC-2026-12-05-22`, with its supporting levers) *(December 22)* and 100% in 2040, water heating on a parallel path; tradable credits; through 2039 an emergency-replacement allowance up to 10% of sales. |
 
 *Title IV: The grid and utilities*
 
@@ -298,7 +298,7 @@ Prepared December 14, 2026, from the repository as it stands on `main`. Every it
 | 401 | CLI-6A.01 | A statutory minimum transfer capability between neighboring regions, starting from NERC's 35 GW, enforced and if necessary planned by FERC. |
 | 402 | CLI-6A.02 | Performance-based ratemaking standard for states to consider; no ratepayer-funded lobbying or advertising; governance and transparency rules for regional grid operators; cyber standards for distribution utilities. |
 | 403 | CLI-6A.03 | New loads of 20 MW or more (such as data centers) pay for the generation and wires their connection requires, in every market including ERCOT; other customers may not carry those costs. |
-| 404 | CLI-10.03 | **Public power as builder of last resort.** DOE keeps a national-interest list of lines. If no one files to build a listed line within a year, or a project slips more than a year, DOE first runs a competitive solicitation; the federal builder (TVA, Bonneville, WAPA or a new eastern transmission corporation with federal eminent domain, `DEC-2026-11-14-03`) takes it only if it is the cheapest. |
+| 404 | CLI-10.03 | **Public power as builder of last resort.** DOE keeps a national-interest list of lines. If no one files to build a listed line within a year, or a project slips more than a year, DOE first runs a competitive solicitation; the federal builder (TVA, Bonneville, WAPA or a new eastern transmission corporation with federal eminent domain, `DEC-2026-11-14-03`) takes it only if it is the cheapest. The list and the builder's start move into 2029-30 (`DEC-2026-12-04-22`); the dossier's delivery table still says about 2031-32 *(December 22)*. |
 
 *Title V: Permitting* (one case applies)
 
@@ -318,7 +318,7 @@ Prepared December 14, 2026, from the repository as it stands on `main`. Every it
 | Sec. | Provision | What it does |
 | --- | --- | --- |
 | 701 | CLI-7.01 (rules part) | Post-disaster mitigation share from 15% to 20%; extreme heat an eligible hazard; one survivor application; estimate-based public assistance. |
-| 702 | CLI-8.01 | A state keeps premium help and reinsurance access if it adopts current hazard-resistant building codes within three years; new federal rebuilding aid must meet a forward-looking federal flood risk standard. Conditions attach to new aid only. |
+| 702 | CLI-8.01 | A state keeps premium help and reinsurance access if it adopts current hazard-resistant building codes within three years; new federal rebuilding aid must meet a forward-looking federal flood risk standard, which also applies to the Corps' project design (`DEC-2026-12-21-05`) *(December 22)*. Conditions attach to new aid only. |
 
 ---
 
@@ -341,7 +341,7 @@ Prepared December 14, 2026, from the repository as it stands on `main`. Every it
 | 107 | MOV-31.07 | If authorizations lapse, renewal programs continue at FY2036 levels adjusted for inflation. |
 | 108 | MOV-31.08 | Annual Treasury-CBO report and a capped $25B solvency backstop. |
 | 109 | MOV-31.09 | Shared rail-transit facilities split by train movements. |
-| 110 | MOV-31.10 | Each account spends no more than projected receipts plus balances; coordination with the top-ups ($267.07B). |
+| 110 | MOV-31.10 | Each account spends no more than projected receipts plus balances; coordination with the top-ups ($267.07B in Draft 2's text; the model's top-ups are $277.44B *(December 22)*). |
 | 111 ★ | MOV-31.11 | Road-charge privacy: odometer only; no location, route or time data; no device required; records protected as tax return information; a private right of action. |
 
 *Division B: Federal-aid highways and highway safety*
@@ -451,6 +451,9 @@ Prepared December 14, 2026, from the repository as it stands on `main`. Every it
 - LIHEAP restored to its FY2024 real funding (RST-LIHEAP, `DEC-2026-12-01-18`).
 - Line-worker training toward about 45,000 line workers above trend by 2036, from 2029 (LAB-8L, `DEC-2026-12-05-01`, `-03`).
 - Permitting staff for the grid and clean-power build, from FY2029 (CLI-14P).
+- *(December 22)* Endangered Species Act consultation staff: BAAJA sec. 1307's $150M a year from FY2030 (Fish and Wildlife Service and NOAA Fisheries), and NOAA Fisheries' other permitting staff (XP-ESA-CONSULT, XP-NMFS-PERMIT; `DEC-2026-12-21-04`, #740). Their overlap with CLI-14P is open (RF-561, RF-562).
+- *(December 22)* The Army Corps' civil works restored to FY2024 in real terms and expanded (option C: permit staff up 50%, construction up about $3.0B a year; `DEC-2026-12-19-01`, `DEC-2026-12-20-02`).
+- *(December 22)* FEMA's Disaster Relief Fund kept at CBO's baseline, not restored (`DEC-2026-12-19-01`); disaster money outside the baseline is a named risk (RSK-15).
 
 **House and Senate rules, January 2029**
 - Committee jurisdiction realigned for AI, climate and cyber (CAP-16.01).
@@ -469,7 +472,7 @@ Prepared December 14, 2026, from the repository as it stands on `main`. Every it
 
 ## Part 4. Inconsistencies I found in the repository
 
-These don't change the picture above, but the next session that touches these files should fix them.
+These don't change the picture above, but the next session that touches these files should fix them. *(December 22)* Items 1-3 still hold on main at cce9dc6; the fuller list is `climate-inconsistencies-2026-12-17.md`.
 
 1. **`dossiers/clean-power/provisions.json` is behind its own specification.** It still tags CLI-11.01 (who the transition guarantee covers), CLI-11.08 (paid first) and CLI-7.01 (premium help) as riding the clean power and climate act. The milestone review's finding B-2 moved them to the reconciliation acts that carry their money (`review-milestone.md`, line 24), and `4-specification.md` carries that fix. I followed the specification. The file is built by `tools/build_provisions.py`, so a rebuild may be all it needs.
 2. **The bill ledger books some climate rows on a different act than the specification.** `models/data/inputs/ledger-bills.csv` puts CLI-10 (second grid tranche), CLI-5H (bill credit) and CLI-11 (transition guarantee) on R2, where the specification puts them in R3. It also puts LAB-8 (apprenticeships) and LAB-18 (wage insurance) on R2, where the work specification has R1. This matters only for timing in the vote and budget models, not for the policy.

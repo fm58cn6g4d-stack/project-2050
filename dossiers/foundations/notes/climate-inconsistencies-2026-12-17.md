@@ -1,8 +1,16 @@
 # Climate provisions: changes not yet carried into the files, and files that disagree
 
-Role: an audit note for Espen's discussion of the climate analysis (`climate-bills-analysis.md`, `climate-bill-credit-r1-and-timing.md`). Status: findings only; nothing here is fixed or decided. Checked against `main` at 83937fe, December 17, 2026. I spot-checked the main findings against the files; the rest come from two read-only audits run in this session and are cited by file and line so they can be checked.
+Role: an audit note for Espen's discussion of the climate analysis (`climate-bills-analysis.md`, `climate-bill-credit-r1-and-timing.md`). Status: findings only; nothing here is fixed or decided. Written against `main` at 83937fe, December 17, 2026; **rechecked against `main` at cce9dc6 (#747), December 22, 2026**: every row below was checked again, and the result is in "Recheck, December 22" just below the short version. Questions for Espen are in `climate-review-2026-12.md`. I spot-checked the main findings against the files; the rest come from two read-only audits run in this session and are cited by file and line so they can be checked.
 
 **The short version.** The clean power dossier was written November 13-14. Since then, about fifteen of your decisions have changed climate provisions. The budget model and some of the money sections (`6-cost.md`, `5-delivery.md`) were updated as each one was booked. But the **specification** (`4-specification.md` and `provisions.json`), the **README**, the **public case** (`9-public-case.md`) and the **transportation dossier** mostly were not. So a reader of the specification or the public case sees an older plan than the one that is booked.
+
+## Recheck, December 22 (main at cce9dc6)
+
+- **Fixed since:** only part of Part 1 row 6. #723 (commit 9795acc) put the fuel-tax steps on January 1 in transportation's `provisions.json` (MOV-29.01) and `5-delivery.md:28`; the specification (`:40`) and `3-design.md:85` still say October. Nothing in the clean power dossier's text has changed since December 17 (the one commit touching it, 9795acc, changed `evidence.json` only).
+- **Fixed on the site only:** the dividend reads "$405 an adult" on the public site; `9-public-case.md:11` still says "about $440 a person" (Part 2 row 3).
+- **Everything else still stands,** at the same lines, except transportation's `5-delivery.md`, where the October 2030 rows are now `:31` and `:82` (Part 1 row 5).
+- **Part 3:** none of the five record gaps has been recorded in `charter/decision-status.csv`. Ledger item RF-052 (`review-findings-ledger.md:235`) still says "booked with R07-R17".
+- **New since December 17** (Part 5 below): three decisions about the Corps and disaster money touch climate provisions the specification doesn't yet reflect.
 
 ## Part 1. Your decisions that the files don't yet show
 
@@ -14,8 +22,8 @@ Ordered by how much it matters to a reader.
 | 2 | `DEC-2026-12-05-22` (Dec 5, replacing `-12-04-23`) | Clean-heat standard: **45% of heating sales in 2032, 60% in 2034**, with four supporting levers; booked, energy model rerun | `4-specification.md:78`, `:173` and `provisions.json` (CLI-4H.01: "60% in 2032"); `8-change-our-minds.md:32`; `memos/10-clean-heat-levers.md:3` (still "options for Espen, not decided"); `5-delivery.md:84` cites the replaced decision; `climate-bills-analysis.md` (my note) |
 | 3 | `DEC-2026-11-25-03`, `-18` (G17 B, G25.2) | Clean-energy credits **held at their FY2037 level in FY2038-39, written into law as a ceiling**; booked | `4-specification.md:59-60` (CLI-1A.02, .03: no ceiling); `6-cost.md:19` (credits still rise to $88.8B and $91.7B); no mention anywhere in the clean power dossier |
 | 4 | `DEC-2026-12-04-22` (Dec 4) | **The national grid project list and the public builder's start move into 2029-30** (with line-crew training) | `5-delivery.md:77` ("About 2031: DOE publishes the first national-interest list"), `:78` ("By 2032 … the builder of last resort can start"), `:124`; `8-change-our-minds.md:20`; `models/tools/delivery/change_events.csv:110`. Only the training part was carried in (CLI-14.03). |
-| 5 | `DEC-2026-12-04-19` (Dec 4; booked in stage 2) | Clean-vehicle per-mile charge, truck weight-distance charge and rail diesel tax move from **October 2030 to October 1, 2031** | Transportation `4-specification.md:21`, `:42`, `:57`, `:58`; `5-delivery.md:30`, `:81` |
-| 6 | `DEC-2026-12-17-03` (today) | Fuel-tax steps take effect **each January 1, not October 1** (not yet booked) | Transportation `4-specification.md:20`, `:40`; `3-design.md:85`; `5-delivery.md:27`; `provisions.json` (MOV-29.01) |
+| 5 | `DEC-2026-12-04-19` (Dec 4; booked in stage 2) | Clean-vehicle per-mile charge, truck weight-distance charge and rail diesel tax move from **October 2030 to October 1, 2031** | Transportation `4-specification.md:21`, `:42`, `:57`, `:58`; `5-delivery.md:31`, `:82`; `provisions.json` (MOV-29.03, MOV-30.01, .02) |
+| 6 | `DEC-2026-12-17-03` (Dec 17) | Fuel-tax steps take effect **each January 1, not October 1** (*booked by #723, December 17*) | *Partly fixed by #723:* `provisions.json` (MOV-29.01) and `5-delivery.md:28` now say January 1. Still old: transportation `4-specification.md:40` ("one each Oct 1 from 2029"); `3-design.md:85`. (`4-specification.md:20`'s October 1, 2029 is the indexing date and is right.) |
 | 7 | `DEC-2026-12-11-09` (Dec 11) | The 2035 goal is measured as **net greenhouse gases**; the decided set reaches **about 43%** below 2005 (`results.md:56`) | **`9-public-case.md:42` and the public site** compare "about 41% below 2005" (energy CO2 only) with the 61-66% net-GHG goal, a different measure; `4-specification.md:79` (CLI-14.01) still gives the legacy 48% |
 | 8 | `DEC-2026-11-25-17` (G25.1) and the stage 2 bookings | The credits' tail after FY2039 was corrected, and several clean power rows were rebooked | The headline **"$1.73 trillion over FY2030-39 and $84 billion in FY2040"** (`README.md:3`, **`9-public-case.md:61`**, `6-cost.md` part 6) predates the January 2031 start, the credit hold, clean heat, permitting staff and line-worker training. Not recomputed; it is likely lower now. |
 | 9 | `DEC-2026-11-25-14` (G24 B) | The "larger carbon fee" no longer counts as a later revenue step | `fair-financing/5-budget-process.md:24`, `:93`; `4-fiscal-path.md:325`. `decision-status.csv` doesn't mark `DEC-2026-11-25-05` (which added the step) as changed. |
@@ -32,7 +40,7 @@ Ordered by how much it matters to a reader.
 | 3 | Dividend size in 2035 | `9-public-case.md:11` says "**about $440 a person**"; the same file's `:57` and `:76` say $410; the spec says **$405 an adult**; the model check says $403 | $405 an adult (the energy model). "A person" is wrong, since children are covered by the child benefit, not a share. | Public |
 | 4 | Clean power in 2040; the standard's payments | `4-specification.md:72`, `7-validation.md:13` and the site say 87%; `results.md` says 88%. `README.md:48` says $163B of payments; `results.md` and the ledger say $157B. | `results.md`, the current run | Public (minor) |
 | 5 | Where the standard's payments go | `6-cost.md:99` says they are paid to the bill credit and net to zero; `results.md:54` calls them "a source of bill-protection money" | `DEC-2026-11-14-02`: all general-fund receipts, no pay-out | Internal |
-| 6 | When the credits start | `5-delivery.md`: "from the tax year of enactment"; the spec: "from tax year 2030". These differ if R2 passes in late 2029. | Unclear; relevant to the credit-gap question in the R1 note | Timing |
+| 6 | When the credits start | `5-delivery.md:90`: "The credits apply from the tax year of enactment"; the spec (`:58`) and the delivery table (`5-delivery.md:67`): "from tax year 2030". These differ if R2 passes in late 2029. | Unclear; relevant to the credit-gap question in the R1 note | Timing |
 | 7 | Who the bill credit reaches | Public pages and `agenda.csv` say "SNAP, SSI or energy help" and leave out FDPIR | The spec (FDPIR included, for tribal households) | Public (minor) |
 | 8 | Charging money | The restored charger credit (30C, CLI-1A.01) and the Charging Gap Program's awards of up to 80% of cost (MOV-31.30) have no rule on whether one project can get both | Unaddressed | Design gap |
 | 9 | Buy Clean | CLI-9.02 covers "federally funded highway projects", but the transportation dossier never mentions embodied-carbon limits | Unaddressed in transportation | Design gap |
@@ -52,7 +60,16 @@ Ordered by how much it matters to a reader.
 
 - The R1 note said the clean power delivery timeline still started the fee in 2030. It doesn't; only the specification, README and public case do. It also gave the 2031 price as about $35; the dossier says about $36. Both are corrected in that note.
 - The R1 note listed transportation's fuel-tax steps (October 2029) and per-mile charge (October 2030) as "fine". Both dates have since changed (Part 1, rows 5 and 6). Corrected in that note.
-- `climate-bills-analysis.md` still carries the old carbon price start, the old clean-heat schedule and the $1.73T headline. I've left it unchanged, as the lead asked, and this list supersedes it on those points.
+- `climate-bills-analysis.md` carried the old carbon price start, the old clean-heat schedule and the $1.73T headline. *December 22:* it is now corrected and marked; see its own status line.
+- *December 22:* the recommendations note said the methane fee is "booked at about $22B". It isn't booked as a ledger row of its own: REV-C3 is on the revenue menu (`ledger-revenue.csv`, C3, $0.022T over FY2030-39) and enters the booked path only as part of CLI-5's own financing and the tax offset (`models/bookings/clean_power_booking.py:131-152`). The effect of moving its start is the same; the wording is corrected there.
+
+## Part 5. New since December 17 (checked December 22)
+
+| # | Decision | What it touches | Still missing |
+| --- | --- | --- | --- |
+| 1 | `DEC-2026-12-21-05` (Dec 21) | Clean power's large competitive projects (CLI-7K) are open to Corps flood projects, and CLI-8.01's flood standard applies to Corps design | CLI-7K.01 (`4-specification.md:115`, `provisions.json`) names FEMA and USDA only; CLI-8.01 (`:120`; `5-delivery.md:32`, `:108`) covers only new federal rebuilding aid, with FEMA as the agency. The dossier never mentions the Corps. |
+| 2 | `DEC-2026-12-21-04` (Dec 21) | ESA consultation money (FWS and NOAA Fisheries) and NOAA Fisheries' other permit staff, booked in #740 | CLI-14P (permitting staff) is still "not yet placed by agency" (`6-cost.md:170`), so the overlaps are open as ledger items RF-561 and RF-562 (board owed item 4). Not a climate-review question; listed so the clean-up doesn't settle it by accident. |
+| 3 | `DEC-2026-12-19-01` (Dec 19) | FEMA's Disaster Relief Fund stays at CBO's baseline | CLI-7.01 (`4-specification.md:116`) raises the post-disaster mitigation share from 15% to 20%, which is drawn from aid the Relief Fund pays. The dossier doesn't say the fund is held at baseline; the risk register records the gap as RSK-15. |
 
 ## What I'd suggest, for discussion
 
