@@ -2,7 +2,7 @@
 
 Role: the live status of the plan (`charter/PLAN.md`, section 6): who is working, what is in motion, where each dossier stands, what comes next, known gaps and open questions for Espen. Only the lead edits it, folding in the "For the board" notes from workers' PRs (`DEC-2026-11-12-03`). Status: current. It holds no history: finished work is in Git and the PRs, decisions are in `charter/decisions.md`, and rules are in `charter/STANDARDS.md`.
 
-Updated December 21, 2026, about 08:20 UTC, by the outgoing Claude lead `session_01UQzgBvPdaQ1gBeqdmtAVs9`, at handover. The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
+Updated December 22, 2026, about 02:00 UTC, by the Claude lead `session_01UQzgBt7p1foZdUrZ5ksnYp`. The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
 
 ## Standing sessions
 
@@ -12,17 +12,28 @@ Updated December 21, 2026, about 08:20 UTC, by the outgoing Claude lead `session
 | Reviewer | `session_01UQzgBx2n1nDrKJjmRwkBP9` | Project 2050: reviewer | December 21, about 08:08 UTC; task `trig_01WTGYupqqRyMqB44iqtGVqB` (minute 32, every three hours) |
 | Strategy | none live (`session_01UQzgBuA3EdnR7Dx4kUq1un` is archived) | | |
 
-### Lead handoff: December 21, about 08:20 UTC
+### Lead picture: December 22, about 02:00 UTC
 
-The outgoing lead `session_01UQzgBvPdaQ1gBeqdmtAVs9` reached about 300,000 of its 400,000 tokens and hands over at a quiet point. The plan's stage and the owed list are in the lead picture below; nothing is in flight outside the repository.
+**Where we are:** stage I (wave two). The Corps work is done, and so are owed items 1 and 2 of December 21 (#742, #743, #745, and #744, merged December 22 at 01:36 UTC on Espen's label). The climate step has started (`DEC-2026-12-22-02`). Espen answered its ten recommendations the same night, and confirmed the methane fee's terms (`DEC-2026-12-22-03` to `-13`, this PR); they may be booked past about 100.9% (`-15`). Its aim is to audit the climate plans broadly and to speed the policies that reach residents directly: bill credits, LIHEAP and the like (`-14`). When the AI dossier's items are booked, FY2056 debt may pass the about 100.9% accepted, until the next rightsizing (`DEC-2026-12-22-01`).
 
-- **Where we are:** stage I (wave two). The Corps work is done (#734 to #740); owed items 1 and 2 of the lead picture are done (#742, #743, #745), except #744.
-- **Active sessions:** the reviewer `session_01UQzgBx2n1nDrKJjmRwkBP9` (handed over by the new lead at about 08:08 UTC; the old reviewer is under "Former standing sessions"). The small-items worker `session_01UQzgBxLU99qLXBsKQVdYAr` (Standard), report-back the new lead since 08:08 UTC, owns #744. Done, for Espen to archive: `session_01UQzgBwvFc1YuYzFaDGqvtV` (#742), the four Corps workers (`session_01UQzgBuddREpCKXozszYCtY`, #734 and #735; `session_01UQzgBuekdgQWzUtBvxk6Wh`, #736; `session_01UQzgBwoWYXSpL17NJH6rts`, #738; `session_01UQzgBtzuZe4BaSvu4zUqVG`, #740), the former reviewer `session_01UQzgBtdmKhRavHEwVMhnry` and, once it goes quiet, the former lead `session_01UQzgBvPdaQ1gBeqdmtAVs9`.
-- **Open PRs:** #744 (tier 3, the rules page's goal line and `DEC-2026-12-04-23`'s note; approved at `39fa536`, Codex done, CI green; **asked Espen for the label at about 07:45 UTC**; the page is now at 1,200 words, so the next rule change shortens something in the same PR). This handoff PR (routine).
-- **Scheduled:** the new lead's safety net `trig_01BWnrRtfgKWFTP97AQmbVgp` (11:07 UTC; re-armed about every three hours); the reviewer's task `trig_01WTGYupqqRyMqB44iqtGVqB`. Disabled or fired, never deleted: the outgoing lead's safety net `trig_01J52eeN8EAT9NzFh9SB7Pxh`, the old reviewer's task `trig_014rRWgLtSMYoGbA8qWkqSHP`, the outgoing lead's earlier one-shots (`trig_01JqEYcEC2ro8qgVBYXiGgnZ`, `trig_018bxojTJgsHAQ8vGxgJYezo`, `trig_018C23Qu2rn46Xxzp2vwfHU3`, `trig_012gGzmqBmDurqWengyJX35P`, `trig_016FZXnPkavuBmNMpXAbuBnj`), the lead before's `trig_01WppwS4Vg2ALtTb2r83wmjr` and the old reviewer's `trig_01SE3dGbRNnVoZFuBBd1d6ua`.
-- **Waiting on Espen:** #744's label. Espen's bedtime window is 08:30 to 15:00 UTC (12:30 am PT): if they message then, tell them to go to bed.
-- **New since the lead picture, for the owed list:** the public site's front-door pin shows source drift in six files and needs a re-pin by hand (from #743's worker); the Firecrawl research tool is out of credits until about 03:52 UTC December 22, so a worker that needs web sources waits or uses other tools.
+- **Booked now:** unchanged since #740: FY2056 debt 100.87%; checkpoints 112.268% (FY2040) and 105.050% (FY2050).
+- **Active sessions:** the lead; the reviewer `session_01UQzgBx2n1nDrKJjmRwkBP9`; the climate worker `session_01UQzgBtRCYFBqe734skm7Zw` (Most capable, report-back the lead). Its first PR lands the six climate notes from `claude/climate-bills-analysis` (`0e4a753`), refreshed against main, and prices `DEC-2026-12-22-05` (45Y and 48E in R1; in practice wind and solar, since storage, nuclear and geothermal kept them) on the energy model: about $13B, +0.04 point. Its second PR, `claude/climate-resident-delivery`, holds the broad audit and the list of resident-facing provisions, with numbered questions for Espen. Espen's own "Project 2050 climate policy analysis" session (`session_01UQzgBt2tbuQNVWrXeVfNgW`) wrote the notes and has handed them over. At Espen's request (December 22), the lead archived the finished sessions: #742's worker, the four Corps workers, the former reviewer, the former lead and the small-items worker.
+- **Open PRs:** this one (tier 3: the decision log and the rules page's goal line); #748 (the climate notes and the R1 power-credit price) merged December 22; #750 (the climate audit and faster help for residents, stacked on #748; seven questions for Espen, recommended answers about +0.01 point in all).
+- **Scheduled:** the lead's safety net, a one-shot re-armed about every three hours (`trig_01MxWwwyynaeRyA7BbXMHCQY`, 05:21 UTC); the reviewer's task `trig_01WTGYupqqRyMqB44iqtGVqB`. Disabled or fired, never deleted: the safety nets before it (`trig_01QyFsqiGJMZfvMUKzaVtQW6`, `trig_01BWnrRtfgKWFTP97AQmbVgp`, `trig_01RqetRTZUyhMpXcVjC8tr2j`, `trig_01CMrGLeKQbJbuyqMfaiUApw`, `trig_01WULK3izyhoSxDWMhutmNft`, `trig_01KTjBgJ8cqNVzcdsrZ9qfCD`), `trig_01J52eeN8EAT9NzFh9SB7Pxh`, `trig_014rRWgLtSMYoGbA8qWkqSHP` and those listed under December 21.
+- **Waiting on Espen:** this PR's label.
 - **Session cap:** three.
+
+**Owed, in order** (replaces the December 21 list below):
+1. **The climate step** (`DEC-2026-12-22-02` to `-14`): the notes and the R1 power-credit price (running); the broad audit and the resident-delivery list, then Espen's answers; then booking `-03` to `-07` (after `-05` is priced), and the clean-up in `-12`'s order, the public case first, shown to Espen before it goes up.
+2. **#717's scenario-app step:** fix the C43 and HS3 cards' "under-booked" text and `top_income.py`'s check.
+3. **The front-door pin:** the public site's front-door pin has drift in six cited files since `b8daf5733318`; a person re-pins it (#744's worker).
+4. **CLI-14P's split by agency** settles RF-561 and RF-562. It can ride the climate clean-up.
+5. **The L4 priority pieces** for education and transportation: a short list for Espen. Transportation's L4 pieces state ports and inland waterways at current law (`DEC-2026-12-21-07`).
+6. **The AI dossier's bookings** (AI-10 at FY2024, `DEC-2026-12-19-01`) may go past about 100.9% (`DEC-2026-12-22-01`).
+7. **Corps follow-ups on dates, not now:** as item 7 of December 21.
+8. **After each booking**, republish the scenario app (https://claude.ai/artifact/WeraJcj2PJZSpvWSz3qgva). Read the live version first.
+
+- **Espen** is on Pacific time until about January 9: the bedtime rule applies from 12:30 am PT (08:30 to 15:00 UTC).
 
 ### Lead picture: December 21, about 06:10 UTC
 
