@@ -2,7 +2,7 @@
 
 Role: the sizing note behind `models/bookings/climate_r1_booking.py`. It books the money in Espen's December 22 climate answers: `DEC-2026-12-22-03` to `-07` (the climate recommendations, moved toward R1) and `-17` and `-19` (two of the resident-delivery answers). It also reports the two checks Espen asked for, `-16` (the IRA home rebates) and `-18` (the cost per home of Weatherization's heat pumps). Status: booked (stage I, December 22, 2026). Espen's OK to book past the about 100.9% accepted: `DEC-2026-12-22-15` for `-03` to `-07`; `-17` and `-19` were decided with their costs ("Take all seven", on the lead's question that named them). No offset is named. The overshoot comes back at the next rightsizing (`DEC-2026-12-22-01`, `-15`).
 
-**Result, from the full model run:** FY2056 debt RESULT_56; FY2040 RESULT_40. Details are in "What the booking does to the goals".
+**Result, from the full model run:** FY2056 debt **100.94%** of GDP (was 100.87%, +0.073 point); FY2040 112.34% (was 112.27%, +0.067 point); the FY2040 deficit +$1.4B. Details are in "What the booking does to the goals".
 
 ## What is booked: five new rows
 
@@ -50,7 +50,24 @@ FY2029 is booked in `fiscal-fy2029.csv`, as the other FY2029 lines are; FY2030 o
 
 ## What the booking does to the goals
 
-RESULT_TABLE
+| | Before (main at 3e83f72b) | After | Change |
+| --- | ---: | ---: | ---: |
+| FY2056 debt held by the public | 100.87% | **100.94%** | +0.073 point |
+| FY2040 debt | 112.27% | 112.34% | +0.067 point |
+| FY2050 debt | 105.05% | 105.13% | +0.081 point |
+| FY2040 deficit | $2,026.9B | $2,028.3B | +$1.4B |
+| Debt account, points to offset | −9.37 | −9.30 | |
+| Household tests | A2 81.7%, B3 7.0%, F2 thinnest +$202 | A2 81.7%, B3 7.0%, F2 thinnest **+$241** | F2's thinnest margin (Q4 in FY2030) improves, from the bill credit's first winter |
+| 75-year test | passes, +0.24% of payroll | passes, +0.24% | none |
+
+By quick estimate (`goal_cost.py`'s rules of thumb on each row's path), the +0.073 splits as:
+- CLI-5H1 about +0.024;
+- CLI-1R1 about +0.033;
+- CLI-11R1 about +0.006;
+- CLI-5HA about +0.001;
+- CLI-1HC about +0.009.
+
+**The checkpoints.** FY2040 and FY2050 now run +0.07 and +0.08 point above the checkpoints set on December 21 (`DEC-2026-12-21-01`: 112.27%, 105.05%), past the 0.05 line. As #734 and #738 did, this booking resets them to its own path (112.340%, 105.131%; `models/tools/goal_cost.py`, CHECKPOINTS) for Espen to confirm with the PR's label. If Espen says no, the reset comes out and the booking waits for an offset.
 
 ## The two checks Espen asked for
 
