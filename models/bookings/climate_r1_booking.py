@@ -151,8 +151,14 @@ ACCOUNTS = {  # policy-accounts.csv rows: (account line, share, basis)
                   "(DEC-2026-12-22-06; models/bookings/climate_r1_booking.py)")],
     "CLI-5HA": [("CBO-075-1536-0-1-506-D-NDF", "1", "HHS's LIHEAP office (ACF program direction) rebuilt for the "
                  "automatic credit (DEC-2026-12-22-17; models/bookings/climate_r1_booking.py)")],
-    "CLI-1HC": [("REC-REV_INDIVIDUAL", "1", "25C for tax year 2029, claimed on individual returns: lower individual "
-                 "income tax receipts on CBO's convention (DEC-2026-12-22-19; models/bookings/climate_r1_booking.py)")],
+    # 25C is refundable here, so on CBO's convention the part above a household's liability is an outlay
+    # (credit_splits.py; Codex's P2 on #753): the plan presents 25C from 2030 inside CLI-1's non-vehicle credits at
+    # 0.05 outlay, so its 2029 year takes the same split, an estimate (credit_splits.CLI1_SHARES["non_vehicle"])
+    "CLI-1HC": [("CBO-020-0963-0-1-271-M-OTH", "0.05", "25C for tax year 2029, the part above households' liability "
+                 "paid out (0.05, CLI-1's non-vehicle split, credit_splits.py; DEC-2026-12-22-19)"),
+                ("REC-REV_INDIVIDUAL", "0.95", "25C for tax year 2029, claimed against liability on individual returns "
+                 "(0.95): lower individual income tax receipts on CBO's convention (DEC-2026-12-22-19; "
+                 "models/bookings/climate_r1_booking.py)")],
 }
 
 

@@ -536,4 +536,5 @@ CLI-1R1,outlay,,,CBO-020-0963-0-1-271-M-OTH,0.05,"CLI-1R1, the R1 power credits 
 CLI-1R1,outlay,,,REC-REV_CORPORATE,0.95,"CLI-1R1, the R1 power credits claimed against tax liability (0.95, CLI-1's non-vehicle split): lower receipts on CBO's convention (DEC-2026-12-22-05)"
 CLI-11R1,outlay,,,UNALLOCATED,,"the 2029 cohort of the transition guarantee, placed as CLI-11 is (DEC-2026-12-22-06; models/bookings/climate_r1_booking.py)"
 CLI-5HA,outlay,,,CBO-075-1536-0-1-506-D-NDF,1,HHS's LIHEAP office (ACF program direction) rebuilt for the automatic credit (DEC-2026-12-22-17; models/bookings/climate_r1_booking.py)
-CLI-1HC,outlay,,,REC-REV_INDIVIDUAL,1,"25C for tax year 2029, claimed on individual returns: lower individual income tax receipts on CBO's convention (DEC-2026-12-22-19; models/bookings/climate_r1_booking.py)"
+CLI-1HC,outlay,,,CBO-020-0963-0-1-271-M-OTH,0.05,"25C for tax year 2029, the part above households' liability paid out (0.05, CLI-1's non-vehicle split, credit_splits.py; DEC-2026-12-22-19)"
+CLI-1HC,outlay,,,REC-REV_INDIVIDUAL,0.95,"25C for tax year 2029, claimed against liability on individual returns (0.95): lower individual income tax receipts on CBO's convention (DEC-2026-12-22-19; models/bookings/climate_r1_booking.py)"
