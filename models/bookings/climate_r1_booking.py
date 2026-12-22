@@ -165,7 +165,8 @@ def write_inputs(x):
                         source="models/bookings/climate_r1_booking.py", rail=rail, channel="General fund",
                         cost_lo=f"{r['mid']:.6f}", cost_mid=f"{r['mid']:.6f}", cost_hi=f"{r['mid']:.6f}",
                         own_revenue_mid="0", basis="estimate", note=LEDGER_NOTE[rid],
-                        floor_days="0", felt_months="12", durability="70", target="2029-12"))
+                        floor_days="0", felt_months="12", durability="70",
+                        target="2029-02" if rail == "R1" else "2029-12"))   # R1's window (test_calendar.py)
         prof.append(dict(table="bill", id=rid, cat=cat, start="", ramp="1", grow="cpi" if cpi_row else "gdp", end="",
                          perm=f"{r['perm']:.6f}", fade="", unified_zero="",
                          basis="%s (fiscal-years.csv; climate_r1_booking.py); %s" % (
