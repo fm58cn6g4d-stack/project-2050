@@ -1,6 +1,6 @@
 # Climate: Espen's answers, December 22, 2026, and where the climate notes are
 
-Role: the record of Espen's answers to the climate recommendations, for the lead to enter in `charter/decisions.md`, and an index of the climate notes. Agent-Author: claude-code session_01UQzgBt2tbuQNVWrXeVfNgW. Status: a record of Espen's answers of December 22, 2026; **the lead records them in `charter/decisions.md` as `DEC-2026-12-22-03` onward**, and that log, not this note, is the record of what was decided. Figures rechecked against `main` at 9c9cbc4 on December 22 (marked *(December 22, recheck)*); what Espen decided is unchanged. Landed on main with the other climate notes in the climate notes PR.
+Role: the record of Espen's answers to the climate recommendations, for the lead to enter in `charter/decisions.md`, and an index of the climate notes. Agent-Author: claude-code session_01UQzgBt2tbuQNVWrXeVfNgW. Status: a record of Espen's answers of December 22, 2026; **the lead records them in `charter/decisions.md` as decision-log entries dated December 22, numbered from 03 (DEC-2026-12-22, -03 on)**, and that log, not this note, is the record of what was decided. Figures rechecked against `main` at 9c9cbc4 on December 22 (marked *(December 22, recheck)*); what Espen decided is unchanged. Landed on main with the other climate notes in the climate notes PR.
 
 ## Where everything is
 
