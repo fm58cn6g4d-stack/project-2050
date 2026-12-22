@@ -119,7 +119,7 @@ DEC21 = {2030: 0.17, 2031: 0.19, 2032: 0.21, 2033: 0.22, 2034: 0.22, 2035: 0.23,
 # The December 22 climate answers (DEC-2026-12-22-03 to -07, -17, -19): climate_r1_booking.py's five rows (the bill
 # credit's first winter, the R1 power credits, the guarantee's 2029 cohort, HHS's LIHEAP office, 25C for tax year 2029), +$0.02B in FY2040
 DEC22_FY2040 = 0.02
-DEC22 = {2030: 18.48, 2031: 0.93, 2032: 0.86, 2033: 0.83, 2034: 0.8, 2035: 0.78, 2036: 0.77, 2037: 0.75, 2038: 0.05, 2039: 0.03}
+DEC22 = {2030: 18.31, 2031: 0.88, 2032: 0.81, 2033: 0.78, 2034: 0.77, 2035: 0.75, 2036: 0.74, 2037: 0.74, 2038: 0.05, 2039: 0.03}
 EDU = {2030: 5.96, 2031: 21.01, 2032: 18.4, 2033: 40.64, 2034: 41.04, 2035: 27.38, 2036: 27.65, 2037: 28.19, 2038: 28.75, 2039: 29.35}   # by year (the fund's bridge grant carries its increase through FY2035)
 IMM1_ONBUDGET_FY2040 = 2.1      # I1 A: IMM-1's status line on CBO's on-budget figure, FY2040 (DEC-2026-11-25-27; immigration_booking.py)
 

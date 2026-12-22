@@ -9,5 +9,5 @@ HLT-4,1.50,added,priced,DEC-2026-12-04-39; dossiers/care/tools/care_bcd_path.py 
 DEM-11,0.90,added,priced,DEC-2026-12-04-45; dossiers/foundations/democratic-renewal/6-cost.md part 1,"R07-R17 stage 2 batch 5 (unbooked row 16): the democracy act passed in 2029, so DEM-11's first election-administration grants are paid in FY2029 (about half a year of the $1.8B grant), ahead of the 2030 floor"
 LAB-8L,0.15,added,priced,DEC-2026-12-05-01; DEC-2026-12-05-03,"R07-R17 stage 2 batch 5 (unbooked row 12): line-worker training starts in 2029; FY2030-35 in fiscal-years.csv"
 CLI-14P,0.30,added,priced,DEC-2026-12-04-42; dossiers/foundations/notes/baaja-paths.md,"R07-R17 stage 2 batch 5 (unbooked row 15): permitting staff from FY2029 at 0.00083% of FY2029 GDP ($36.0T)"
-CLI-11R1,0.63,added,priced,DEC-2026-12-22-06; models/bookings/climate_r1_booking.py,"Stage I climate booking: the guarantee's 2029 closures, from R1's enactment; FY2030 on in fiscal-years.csv"
+CLI-11R1,0.46,added,priced,DEC-2026-12-22-06; models/bookings/climate_r1_booking.py,"Stage I climate booking: the guarantee's 2029 closures, from R1's enactment; FY2030 on in fiscal-years.csv"
 CLI-5HA,0.02,added,priced,DEC-2026-12-22-17; models/bookings/climate_r1_booking.py,Stage I climate booking: HHS's LIHEAP office rebuilt in the FY2029 appropriations; FY2030 on in fiscal-years.csv

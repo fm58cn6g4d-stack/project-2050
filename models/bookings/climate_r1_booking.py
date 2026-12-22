@@ -19,7 +19,7 @@ Five new rows, all on top of what is booked, none changing an existing row. The 
   storage qualifying), by fiscal year. FY2038-39 are held at zero: the credits' FY2038-39 ceiling
   (`DEC-2026-11-25-03`, `-18`) is written into law over all of them, so wind's production credit for the 2029 projects
   falls inside it in those years.
-- **CLI-11R1**, the worker guarantee from R1's enactment (`-06`): one more cohort of closures, February-December 2029,
+- **CLI-11R1**, the worker guarantee from R1's enactment (`-06`): one more cohort of closures, February-September 2029 (FY2029; the booked FY2030 cohort covers October-December),
   on the dossier's own arithmetic (`dossiers/clean-power/tools/clean_power_path.py`: `guarantee_per_cohort`, the
   places' tax replacement falling 10 points a year, 3% and 2% growth). FY2029's part is in `fiscal-fy2029.csv`.
 - **CLI-5HA**, HHS's LIHEAP office rebuilt (`-17`): about 30 staff and the records-match systems and technical
@@ -51,7 +51,8 @@ FIRST_WINTER_BN = 8.0      # CLI-5H1: one winter of the credit's added amount ab
 POWER_R1 = {2030: 6.84, 2031: 0.71, 2032: 0.66, 2033: 0.65, 2034: 0.65, 2035: 0.65, 2036: 0.66, 2037: 0.67,
             2038: 0.0, 2039: 0.0}
 POWER_R1_UNCAPPED = {2038: 0.72, 2039: 0.72}   # what the ceiling absorbs (shown, not booked)
-COHORT_2029_SHARE = 11 / 12   # closures from R1's enactment, about February 2029
+COHORT_2029_SHARE = 8 / 12    # closures from R1's enactment (about February 2029) to September 2029: clean_power_path.py's
+                              # profile is by fiscal year, so its booked FY2030 cohort already covers October-December 2029 (Codex's P2 on #753)
 ADMIN_FY26_BN = 0.020      # CLI-5HA: HHS's LIHEAP office and the records match, FY2026 dollars
 CREDIT_25C_BN = 3.0        # CLI-1HC: 25C for tax year 2029, paid in FY2030
 
