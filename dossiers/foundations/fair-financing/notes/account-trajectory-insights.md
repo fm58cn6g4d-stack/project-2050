@@ -143,7 +143,7 @@ The footprints below are an analyst's grouping of existing accounts that bear mo
 | OUT-01 | Child poverty: food, cash and early childhood | 268.0 | 296.7 | 279.9 | 254.8 | -14% | 0.97 | 0.67 | FAM-1, FAM-2, INC-1 to INC-5, EDU-3, RST-HS, RST-TANF, RST-SSBG |
 | OUT-03 | Care: Medicaid, CHIP, marketplace credits, health access | 622.5 | 810.5 | 854.8 | 939.8 | +16% | 2.65 | 2.47 | HLT-1 to HLT-11 (the single plan replaces most of this footprint) |
 | OUT-04 | A home: rental assistance and homelessness | 49.1 | 65.7 | 70.6 | 67.8 | +3% | 0.22 | 0.18 | HOU-1, housing stage 2 |
-| OUT-05 | Prepared country: energy aid, efficiency, disasters, water | 39.5 | 61.5 | 75.0 | 55.6 | -10% | 0.20 | 0.15 | CLI-* (credits, contracts, the standard), RST-LIHEAP; no row for FEMA or the Corps |
+| OUT-05 | Prepared country: energy aid, efficiency, disasters, water | 39.5 | 61.5 | 75.0 | 55.6 | -10% | 0.20 | 0.15 | CLI-* (credits, contracts, the standard), RST-LIHEAP, RST-CORPS, XP-CORPS-REG, XP-CORPS-BLD, XP-ESA-CONSULT, XP-NMFS-PERMIT; no row for FEMA |
 | OUT-06 | Work: training, UI, labor-standards agencies | 39.8 | 47.1 | 49.2 | 51.9 | +10% | 0.15 | 0.14 | LAB-1, LAB-8, LAB-11, LAB-18 |
 | OUT-07 | Immigration: adjudication against enforcement | 34.7 | 41.0 | 48.1 | 43.3 | +6% | 0.13 | 0.11 | IMM-1 to IMM-6 |
 | OUT-09 | Delivery: SSA, IRS and CMS administration, elections | 27.9 | 25.7 | 23.1 | 25.4 | -1% | 0.08 | 0.07 | CAP-7, CAP-7S, DEM-11, APP-29 |
@@ -190,8 +190,8 @@ The mandatory programs inside those footprints, with the booked plan where its r
 | FEMA Disaster Relief Fund | OUT-05 | 16.6 | 31.1 | 38.0 | 20.3 | -35% |
 | Corps of Engineers, civil works | OUT-05 | 8.2 | 12.0 | 13.1 | 8.4 | -30% |
 | CDC | OUT-03 | 9.3 | 12.2 | 10.6 | 9.7 | -21% |
-| NIH | none (research) | 45.2 | 50.9 | 47.0 | 45.9 | -10% |
-| National Science Foundation | none (research) | 9.2 | 9.9 | 9.9 | 8.6 | -13% |
+| NIH | OUT-13 | 45.2 | 50.9 | 47.0 | 45.9 | -10% |
+| National Science Foundation | OUT-13 | 9.2 | 9.9 | 9.9 | 8.6 | -13% |
 | Public broadcasting (CPB) | OUT-09, OUT-10 | 0.6 | 0.6 | 0.1 | 0.1 | -90% |
 | FCC Universal Service Fund | OUT-09, OUT-10, OUT-12 | 12.8 | 9.2 | 8.6 | 6.4 | -31% |
 | Immigration courts (EOIR) | OUT-07 | 0.7 | 1.0 | 0.9 | 0.9 | -4% |

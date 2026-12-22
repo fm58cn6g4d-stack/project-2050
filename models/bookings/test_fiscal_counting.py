@@ -86,8 +86,8 @@ class Counting(unittest.TestCase):
             self.assertAlmostEqual(v, KEEP * m.allocate(y)["gf_total"], delta=0.006, msg=str(y))
         p = self.path("MOV-31")
         self.assertAlmostEqual(sum(p[y] for y in W), self.bills["MOV-31"]["gf_mid"] * 1000, places=6)
-        self.assertAlmostEqual(p[2040], 26.33, delta=0.05)   # 29.26 before R07-R17 stage 2 batch 7 (P4 row 34, x 0.9); 29.0 before R07-R17 stage 2 batch 5 (the per-mile charges a year later)
-        self.assertAlmostEqual(p[2044], 12.83, delta=0.06)   # 14.26 before R07-R17 stage 2 batch 7 (P4 row 34, x 0.9); 14.0 before R07-R17 stage 2 batch 5 (the per-mile charges a year later)
+        self.assertAlmostEqual(p[2040], 27.55, delta=0.05)   # 26.33 before transportation memo 7 A (each step on January 1, DEC-2026-12-17-03); 29.26 before R07-R17 stage 2 batch 7 (P4 row 34, x 0.9); 29.0 before R07-R17 stage 2 batch 5 (the per-mile charges a year later)
+        self.assertAlmostEqual(p[2044], 14.11, delta=0.06)   # 12.83 before transportation memo 7 A (each step on January 1, DEC-2026-12-17-03); 14.26 before R07-R17 stage 2 batch 7 (P4 row 34, x 0.9); 14.0 before R07-R17 stage 2 batch 5 (the per-mile charges a year later)
         g = fiscal.growth_index(self.B, "gdp")
         self.assertAlmostEqual(p[2056], p[2046] * g[2056] / g[2046], places=9)
 
@@ -121,8 +121,14 @@ class Counting(unittest.TestCase):
         self.assertTrue(prof["grow"].startswith("gdp+"))
         x = float(prof["grow"][4:])
         self.assertTrue(1.4 <= x <= 4.3, "outside ASM-PROF-ESTATE's range")
-        p = fiscal.row_path(self.B, -self.cuts["C35"]["saves_tn"], prof, "C35")
-        self.assertAlmostEqual(sum(p[y] for y in W), -self.cuts["C35"]["saves_tn"] * 1000, places=6)
+        # E1's increment as booked before the 50% step (DEC-2026-12-18-02) is on this profile; the step itself books on
+        # its own scored path (fiscal-years.csv and fiscal-after.csv, hs3_g6_booking.py shaped_paths(); Codex review of
+        # #730), so C35's row as a whole no longer grows at exactly this rate
+        e1 = 0.15
+        p = fiscal.row_path(self.B, -e1, dict(prof, perm=1.0))   # the profile as E1 was booked (perm 1; the row's perm is its years path's)
+        self.assertAlmostEqual(sum(p[y] for y in W), -e1 * 1000, places=6)
+        whole = fiscal.row_path(self.B, -self.cuts["C35"]["saves_tn"], prof, "C35")
+        self.assertAlmostEqual(sum(whole[y] for y in W), -self.cuts["C35"]["saves_tn"] * 1000, places=6)
         for y in range(2031, 2057):
             self.assertAlmostEqual(p[y] / p[y - 1], self.B[y]["gdp"] / self.B[y - 1]["gdp"] * (1 + x / 100), places=9)
 

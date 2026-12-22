@@ -2516,7 +2516,7 @@
    "n": 87,
    "kind": "output",
    "id": "f2",
-   "figure": "$237",
+   "figure": "$202",
    "statement": "F2: the thinnest average gain of any fifth of households below the top, in any year from FY2030; every fifth below the top comes out ahead in every year from 2030 (household model; DEC-2026-12-01-10)",
    "source": {
     "file": "models/data/goals.csv",
@@ -2524,7 +2524,7 @@
      "goal": "f2"
     },
     "column": "value",
-    "value": "237"
+    "value": "202"
    },
    "used_in": [
     "scene-money",
@@ -2577,7 +2577,7 @@
    "n": 89,
    "kind": "output",
    "id": "debt-2040",
-   "figure": "111.3%",
+   "figure": "112.3%",
    "statement": "Debt held by the public in FY2040, % of GDP, the whole federal budget with the plan as booked (budget model)",
    "source": {
     "file": "models/data/whole-federal-budget.csv",
@@ -2586,7 +2586,7 @@
      "year": "2040"
     },
     "column": "debt_public_pct_gdp",
-    "value": "111.26469545459723"
+    "value": "112.27326424223851"
    },
    "used_in": [
     "scene-money",
@@ -2598,7 +2598,7 @@
    "n": 90,
    "kind": "output",
    "id": "debt-2050",
-   "figure": "103.5%",
+   "figure": "105.1%",
    "statement": "Debt held by the public in FY2050, % of GDP, the whole federal budget with the plan as booked (budget model)",
    "source": {
     "file": "models/data/whole-federal-budget.csv",
@@ -2607,7 +2607,7 @@
      "year": "2050"
     },
     "column": "debt_public_pct_gdp",
-    "value": "103.54949569739918"
+    "value": "105.06028523360656"
    },
    "used_in": [
     "scene-money",
@@ -2618,7 +2618,7 @@
    "n": 91,
    "kind": "output",
    "id": "debt-2056",
-   "figure": "99.1%",
+   "figure": "100.9%",
    "statement": "Debt held by the public in FY2056, % of GDP, the whole federal budget with the plan as booked (budget model)",
    "source": {
     "file": "models/data/whole-federal-budget.csv",
@@ -2627,7 +2627,7 @@
      "year": "2056"
     },
     "column": "debt_public_pct_gdp",
-    "value": "99.06987940290959"
+    "value": "100.8686393982607"
    },
    "used_in": [
     "scene-money",
@@ -2680,7 +2680,7 @@
    "n": 94,
    "kind": "output",
    "id": "deficit-2030",
-   "figure": "5.8%",
+   "figure": "5.9%",
    "statement": "The whole federal deficit in FY2030, % of GDP, the plan as booked (budget model)",
    "source": {
     "file": "models/data/whole-federal-budget.csv",
@@ -2689,7 +2689,7 @@
      "year": "2030"
     },
     "column": "deficit_pct_gdp",
-    "value": "5.811646634578003"
+    "value": "5.916149397971038"
    },
    "used_in": [
     "scene-money",
@@ -2710,7 +2710,7 @@
      "year": "2040"
     },
     "column": "deficit_pct_gdp",
-    "value": "3.651786533376728"
+    "value": "3.7419257292375305"
    },
    "used_in": [
     "scene-money",
@@ -2721,7 +2721,7 @@
    "n": 96,
    "kind": "output",
    "id": "deficit-2056",
-   "figure": "2.7%",
+   "figure": "2.8%",
    "statement": "The federal deficit in FY2056, % of GDP, the plan as booked (budget model)",
    "source": {
     "file": "models/data/whole-federal-budget.csv",
@@ -2730,7 +2730,7 @@
      "year": "2056"
     },
     "column": "deficit_pct_gdp",
-    "value": "2.6539737152112672"
+    "value": "2.761311088446312"
    },
    "used_in": [
     "scene-money",
@@ -3111,12 +3111,12 @@
    "n": 113,
    "kind": "output",
    "id": "debt-peak",
-   "figure": "112% of GDP in 2039",
+   "figure": "113% of GDP in 2039",
    "statement": "The highest debt held by the public reaches on the booked path, FY2029-2056, % of GDP, and its year (budget model)",
    "source": {
     "file": "models/data/whole-federal-budget.csv",
     "kind": "peak",
-    "detail": "{'scenario': 'booked_plan'}, column debt_public_pct_gdp, highest in 2029-2056: 111.67693764916378 in 2039"
+    "detail": "{'scenario': 'booked_plan'}, column debt_public_pct_gdp, highest in 2029-2056: 112.63004853310073 in 2039"
    },
    "used_in": [
     "plan lead"
@@ -3245,12 +3245,12 @@
    "n": 121,
    "kind": "output",
    "id": "hh-q3-tax",
-   "figure": "−$5,817",
+   "figure": "−$5,839",
    "statement": "The middle fifth, direct taxes and contributions (payroll and health contributions counted): change a household a year, FY2030-39 average (household model)",
    "source": {
     "file": "dossiers/foundations/fair-financing/notes/household-distribution.md",
     "kind": "table",
-    "detail": "section \"1. R05: earnings, disposable cash and resources, kept apart\", row Direct taxes and contributions, column Q3 = −$5,817"
+    "detail": "section \"1. R05: earnings, disposable cash and resources, kept apart\", row Direct taxes and contributions, column Q3 = −$5,839"
    },
    "used_in": [
     "plan households"
@@ -3260,12 +3260,12 @@
    "n": 122,
    "kind": "output",
    "id": "hh-q3-consumption",
-   "figure": "−$2,596",
+   "figure": "−$2,585",
    "statement": "The middle fifth, consumption taxes and fees: change a household a year, FY2030-39 average (household model)",
    "source": {
     "file": "dossiers/foundations/fair-financing/notes/household-distribution.md",
     "kind": "table",
-    "detail": "section \"1. R05: earnings, disposable cash and resources, kept apart\", row Consumption taxes and fees, column Q3 = −$2,596"
+    "detail": "section \"1. R05: earnings, disposable cash and resources, kept apart\", row Consumption taxes and fees, column Q3 = −$2,585"
    },
    "used_in": [
     "plan households"
@@ -3290,12 +3290,12 @@
    "n": 124,
    "kind": "output",
    "id": "hh-q3",
-   "figure": "+$10,419",
+   "figure": "+$10,407",
    "statement": "The middle fifth: net change a household a year, FY2030-39 average (household model, D3 scenario Q-G)",
    "source": {
     "file": "dossiers/foundations/fair-financing/notes/household-distribution.md",
     "kind": "table",
-    "detail": "section \"1. R05: earnings, disposable cash and resources, kept apart\", row Net (D3, scenario Q-G), column Q3 = +$10,419"
+    "detail": "section \"1. R05: earnings, disposable cash and resources, kept apart\", row Net (D3, scenario Q-G), column Q3 = +$10,407"
    },
    "used_in": [
     "plan households"
@@ -3352,12 +3352,12 @@
    "n": 127,
    "kind": "output",
    "id": "hh-q2",
-   "figure": "+$12,668",
+   "figure": "+$12,665",
    "statement": "The second fifth: net change a household a year, FY2030-39 average (household model, D3 scenario Q-G)",
    "source": {
     "file": "dossiers/foundations/fair-financing/notes/household-distribution.md",
     "kind": "table",
-    "detail": "section \"1. R05: earnings, disposable cash and resources, kept apart\", row Net (D3, scenario Q-G), column Q2 = +$12,668"
+    "detail": "section \"1. R05: earnings, disposable cash and resources, kept apart\", row Net (D3, scenario Q-G), column Q2 = +$12,665"
    },
    "used_in": [
     "plan households"
@@ -3367,12 +3367,12 @@
    "n": 128,
    "kind": "output",
    "id": "hh-q4",
-   "figure": "+$4,310",
+   "figure": "+$4,269",
    "statement": "The fourth fifth: net change a household a year, FY2030-39 average (household model, D3 scenario Q-G)",
    "source": {
     "file": "dossiers/foundations/fair-financing/notes/household-distribution.md",
     "kind": "table",
-    "detail": "section \"1. R05: earnings, disposable cash and resources, kept apart\", row Net (D3, scenario Q-G), column Q4 = +$4,310"
+    "detail": "section \"1. R05: earnings, disposable cash and resources, kept apart\", row Net (D3, scenario Q-G), column Q4 = +$4,269"
    },
    "used_in": [
     "plan households"
@@ -3382,12 +3382,12 @@
    "n": 129,
    "kind": "output",
    "id": "hh-q5",
-   "figure": "−$71,741",
+   "figure": "−$70,608",
    "statement": "The top fifth: net change a household a year, FY2030-39 average (household model, D3 scenario Q-G)",
    "source": {
     "file": "dossiers/foundations/fair-financing/notes/household-distribution.md",
     "kind": "table",
-    "detail": "section \"1. R05: earnings, disposable cash and resources, kept apart\", row Net (D3, scenario Q-G), column Q5 = −$71,741"
+    "detail": "section \"1. R05: earnings, disposable cash and resources, kept apart\", row Net (D3, scenario Q-G), column Q5 = −$70,608"
    },
    "used_in": [
     "plan households"
@@ -3427,7 +3427,7 @@
    "n": 132,
    "kind": "output",
    "id": "debt-2030",
-   "figure": "109.4%",
+   "figure": "109.5%",
    "statement": "Debt held by the public in FY2030, % of GDP, the plan as booked (budget model)",
    "source": {
     "file": "models/data/whole-federal-budget.csv",
@@ -3436,7 +3436,7 @@
      "year": "2030"
     },
     "column": "debt_public_pct_gdp",
-    "value": "109.36586634655681"
+    "value": "109.47036910994984"
    },
    "used_in": [
     "plan budget"
@@ -3504,7 +3504,7 @@
      "year": "2040"
     },
     "column": "revenue_pct_gdp",
-    "value": "30.605248898373496"
+    "value": "30.571801891754923"
    },
    "used_in": [
     "plan budget"
@@ -3542,7 +3542,7 @@
      "year": "2040"
     },
     "column": "primary_spending_pct_gdp",
-    "value": "29.9259332985848"
+    "value": "29.944146897131724"
    },
    "used_in": [
     "plan budget"
@@ -3571,7 +3571,7 @@
    "n": 140,
    "kind": "output",
    "id": "int-2040",
-   "figure": "4.3%",
+   "figure": "4.4%",
    "statement": "Net interest in FY2040, % of GDP, the plan as booked (budget model)",
    "source": {
     "file": "models/data/whole-federal-budget.csv",
@@ -3580,7 +3580,7 @@
      "year": "2040"
     },
     "column": "interest_pct_gdp",
-    "value": "4.331102133165426"
+    "value": "4.369580723860728"
    },
    "used_in": [
     "plan budget"
@@ -3628,7 +3628,7 @@
    "n": 143,
    "kind": "output",
    "id": "deficit-2040-bn",
-   "figure": "$1,978 billion",
+   "figure": "$2,027 billion",
    "statement": "The federal deficit in FY2040, nominal $B, the plan as booked (budget model)",
    "source": {
     "file": "models/data/whole-federal-budget.csv",
@@ -3637,7 +3637,7 @@
      "year": "2040"
     },
     "column": "deficit_bn",
-    "value": "1978.0632115341723"
+    "value": "2026.8889097560932"
    },
    "used_in": [
     "plan budget"
@@ -3666,7 +3666,7 @@
    "n": 145,
    "kind": "output",
    "id": "debt-2056-funds",
-   "figure": "115.4%",
+   "figure": "117.2%",
    "statement": "Debt held by the public in FY2056, % of GDP, the plan as booked, if the Social Security and health fund surpluses did not lower borrowing (the funds-break-even view)",
    "source": {
     "file": "models/data/whole-federal-debt-two-ways.csv",
@@ -3674,7 +3674,7 @@
      "year": "2056"
     },
     "column": "funds_break_even_debt_pct_gdp",
-    "value": "115.38419021744664"
+    "value": "117.1865210628499"
    },
    "used_in": [
     "plan budget"
@@ -3684,7 +3684,7 @@
    "n": 146,
    "kind": "output",
    "id": "goal-room",
-   "figure": "0.9",
+   "figure": "-0.9",
    "statement": "How far booked FY2056 debt is under the 100% goal (DEC-2026-12-03-01), in points of GDP: 100 less booked debt",
    "source": {
     "derived": [
@@ -3692,7 +3692,7 @@
      "debt-2056"
     ],
     "op": "sub",
-    "value": "100% less 99.1%"
+    "value": "100% less 100.9%"
    },
    "used_in": [
     "plan open-aim"
@@ -3702,7 +3702,7 @@
    "n": 147,
    "kind": "output",
    "id": "aim-miss",
-   "figure": "4.1",
+   "figure": "5.9",
    "statement": "How far booked FY2056 debt is above the 95% aim (DEC-2026-12-05-11), in points of GDP: booked debt less 95",
    "source": {
     "derived": [
@@ -3710,7 +3710,7 @@
      "aim-95"
     ],
     "op": "sub",
-    "value": "99.1% less 95%"
+    "value": "100.9% less 95%"
    },
    "used_in": [
     "plan open-aim"
@@ -3720,7 +3720,7 @@
    "n": 148,
    "kind": "output",
    "id": "edu-debt",
-   "figure": "2.4",
+   "figure": "4.2",
    "statement": "What the education booking (#710: the re-estimate of IDEA's share and the booking, DEC-2026-12-16-01) adds to FY2056 debt, in points of GDP: booked debt less the debt account's figure before it",
    "source": {
     "derived": [
@@ -3728,7 +3728,7 @@
      "edu-debt-before"
     ],
     "op": "sub",
-    "value": "99.1% less 96.6%"
+    "value": "100.9% less 96.6%"
    },
    "used_in": [
     "plan open-aim"
@@ -3849,12 +3849,12 @@
    "n": 153,
    "kind": "output",
    "id": "risk-07",
-   "figure": "+20.9",
+   "figure": "+21.2",
    "statement": "RSK-07, interest rates one point above CBO's path from FY2035: FY2056 debt, points (risk register)",
    "source": {
     "file": "dossiers/foundations/risk/risk-register.md",
     "kind": "table",
-    "detail": "section \"By size against the debt goal\", row RSK-07, column FY2056 debt, points = +20.9"
+    "detail": "section \"By size against the debt goal\", row RSK-07, column FY2056 debt, points = +21.2"
    },
    "used_in": [
     "plan open-risks"
@@ -3893,6 +3893,21 @@
   {
    "n": 156,
    "kind": "output",
+   "id": "risk-14",
+   "figure": "+1.1",
+   "statement": "RSK-14, the tax on gains at death and HS3 at the joint re-estimate's low end: FY2056 debt, points (risk register)",
+   "source": {
+    "file": "dossiers/foundations/risk/risk-register.md",
+    "kind": "table",
+    "detail": "section \"By size against the debt goal\", row RSK-14, column FY2056 debt, points = +1.1"
+   },
+   "used_in": [
+    "plan open-risks"
+   ]
+  },
+  {
+   "n": 157,
+   "kind": "output",
    "id": "risk-05",
    "figure": "+6.8",
    "statement": "RSK-05, employers pass on only half of their health savings as pay: FY2056 debt, points (risk register)",
@@ -3906,7 +3921,7 @@
    ]
   },
   {
-   "n": 157,
+   "n": 158,
    "kind": "output",
    "id": "risk-06",
    "figure": "+6.5",
@@ -3921,7 +3936,7 @@
    ]
   },
   {
-   "n": 158,
+   "n": 159,
    "kind": "output",
    "id": "risk-08",
    "figure": "+6.2",
@@ -3936,22 +3951,22 @@
    ]
   },
   {
-   "n": 159,
+   "n": 160,
    "kind": "output",
    "id": "risks-total",
-   "figure": "13",
+   "figure": "15",
    "statement": "Risks in the whole-plan risk register (rows of risks.csv)",
    "source": {
     "file": "dossiers/foundations/risk/risks.csv",
     "kind": "count",
-    "detail": "rows where any: 13"
+    "detail": "rows where any: 15"
    },
    "used_in": [
     "plan open-risks"
    ]
   },
   {
-   "n": 160,
+   "n": 161,
    "kind": "output",
    "id": "risks-law",
    "figure": "2",
@@ -3966,7 +3981,7 @@
    ]
   },
   {
-   "n": 161,
+   "n": 162,
    "kind": "claim",
    "id": "backups-law",
    "basis": "decision",
@@ -3992,7 +4007,7 @@
    ]
   },
   {
-   "n": 162,
+   "n": 163,
    "kind": "output",
    "id": "risks-unsized",
    "figure": "4",
@@ -4007,22 +4022,55 @@
    ]
   },
   {
-   "n": 163,
+   "n": 164,
    "kind": "output",
    "id": "risks-named",
-   "figure": "7",
-   "statement": "Sized risks whose backup is named only (return-plan items, DEC-2026-12-08-03), not automatic",
+   "figure": "9",
+   "statement": "Risks whose backup is named only (return-plan items, DEC-2026-12-08-03), not automatic, sized or not",
    "source": {
     "file": "dossiers/foundations/risk/risks.csv",
     "kind": "count",
-    "detail": "rows where {'standing': 'named only'}: 7"
+    "detail": "rows where {'standing': 'named only'}: 9"
    },
    "used_in": [
     "plan open-risks"
    ]
   },
   {
-   "n": 164,
+   "n": 165,
+   "kind": "output",
+   "id": "risks-named-unsized",
+   "figure": "1",
+   "statement": "Risks not yet sized whose backup is named only (RSK-15, emergency disaster money)",
+   "source": {
+    "file": "dossiers/foundations/risk/risks.csv",
+    "kind": "count",
+    "detail": "rows where {'size': 'not_sized', 'standing': 'named only'}: 1"
+   },
+   "used_in": [
+    "plan open-risks"
+   ]
+  },
+  {
+   "n": 166,
+   "kind": "output",
+   "id": "risks-named-sized",
+   "figure": "8",
+   "statement": "Sized risks whose backup is named only: those with a named backup less those not yet sized",
+   "source": {
+    "derived": [
+     "risks-named",
+     "risks-named-unsized"
+    ],
+    "op": "sub",
+    "value": "9 less 1"
+   },
+   "used_in": [
+    "plan open-risks"
+   ]
+  },
+  {
+   "n": 167,
    "kind": "claim",
    "id": "reserve-trims",
    "basis": "decision",
@@ -4055,7 +4103,7 @@
    ]
   },
   {
-   "n": 165,
+   "n": 168,
    "kind": "claim",
    "id": "ltc-later",
    "basis": "decision",
@@ -4091,7 +4139,7 @@
    ]
   },
   {
-   "n": 166,
+   "n": 169,
    "kind": "claim",
    "id": "levels",
    "basis": "decision",
@@ -4124,7 +4172,7 @@
    ]
   },
   {
-   "n": 167,
+   "n": 170,
    "kind": "output",
    "id": "items-adopted",
    "figure": "351",
@@ -4139,7 +4187,7 @@
    ]
   },
   {
-   "n": 168,
+   "n": 171,
    "kind": "output",
    "id": "items-l3",
    "figure": "88",
@@ -4154,7 +4202,7 @@
    ]
   },
   {
-   "n": 169,
+   "n": 172,
    "kind": "output",
    "id": "items-l2",
    "figure": "147",
@@ -4169,7 +4217,7 @@
    ]
   },
   {
-   "n": 170,
+   "n": 173,
    "kind": "output",
    "id": "items-l1",
    "figure": "116",
@@ -4184,7 +4232,7 @@
    ]
   },
   {
-   "n": 171,
+   "n": 174,
    "kind": "claim",
    "id": "fy2029",
    "basis": "estimate",
@@ -4210,7 +4258,7 @@
    ]
   },
   {
-   "n": 172,
+   "n": 175,
    "kind": "claim",
    "id": "gf-2036",
    "basis": "estimate",

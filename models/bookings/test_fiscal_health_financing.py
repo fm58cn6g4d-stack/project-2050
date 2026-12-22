@@ -95,6 +95,27 @@ B10_FY2040 = 29.4
 # the education booking (stage I step I-4, community college last-dollar): the agenda's general-fund gap in FY2040 rises by about $30.0B (the fund's
 # IDEA, Title I and staff money through its general-fund grant, and the new ledger rows)
 EDU_FY2040 = 30.0
+# The December 17 bookings (#723): EDU-10.03's fixed amount and the fuel-tax steps on January 1 (DEC-2026-12-17-01, -03), about
+# +$1.0B in FY2040 together, and the HS3-G6 joint re-estimate (DEC-2026-12-17-04), -$12.8B of revenue: +$13.8B on the gap
+DEC17_FY2040 = 13.8
+DEC17 = {2030: 22.15, 2031: 11.14, 2032: 10.44, 2033: 10.74, 2034: 11.04, 2035: 11.33, 2036: 11.64, 2037: 11.91, 2038: 12.17, 2039: 12.44}   # the re-estimate's rows by year (fiscal model); the two small bookings are inside the delta
+# G6's option D and the estate tax at 50% (DEC-2026-12-18-01, -02; the surtax's quarter point is a settlement item, after
+# this path): +$21.5B in FY2040 on the gap before the settlement, by year from the full model's run; +$25.0B with
+# #730's review fixes (the estate step's deduction on the gains tax paid and on its own path, GX on G6's change by year)
+DEC18_FY2040 = 25.0
+DEC18 = {2030: 9.94, 2031: 26.62, 2032: 25.42, 2033: 24.49, 2034: 23.72, 2035: 23.10, 2036: 22.59, 2037: 22.23, 2038: 21.98, 2039: 21.80}
+# The program stances' restores (DEC-2026-12-19-01, -03): NIH, NSF and the Corps' civil works at FY2024 real funding
+# (restorations.py's RST-NIH, RST-NSF and RST-CORPS), +$6.5B in FY2040
+DEC19_FY2040 = 6.5
+DEC19 = {2030: 5.91, 2031: 5.90, 2032: 5.90, 2033: 5.93, 2034: 5.94, 2035: 5.96, 2036: 5.93, 2037: 6.06, 2038: 6.20, 2039: 6.35}
+# The Corps' expansion, option C (DEC-2026-12-20-02): the Regulatory Program up 50% and $3.0B a year more construction
+# (restorations.py's XP-CORPS-REG and XP-CORPS-BLD, construction's outlays on the nondefense spend-out), +$4.3B in FY2040
+DEC20_FY2040 = 4.3
+DEC20 = {2030: 0.32, 2031: 1.07, 2032: 2.19, 2033: 3.13, 2034: 3.67, 2035: 3.87, 2036: 3.94, 2037: 4.03, 2038: 4.11, 2039: 4.21}
+# The consultation staff permits wait on (DEC-2026-12-21-04): BAAJA sec. 1307's $150M a year and NOAA Fisheries' other
+# permitting staff (consultation_booking.py's XP-ESA-CONSULT and XP-NMFS-PERMIT), +$0.25B in FY2040
+DEC21_FY2040 = 0.25
+DEC21 = {2030: 0.17, 2031: 0.19, 2032: 0.21, 2033: 0.22, 2034: 0.22, 2035: 0.23, 2036: 0.23, 2037: 0.24, 2038: 0.24, 2039: 0.25}
 EDU = {2030: 5.96, 2031: 21.01, 2032: 18.4, 2033: 40.64, 2034: 41.04, 2035: 27.38, 2036: 27.65, 2037: 28.19, 2038: 28.75, 2039: 29.35}   # by year (the fund's bridge grant carries its increase through FY2035)
 IMM1_ONBUDGET_FY2040 = 2.1      # I1 A: IMM-1's status line on CBO's on-budget figure, FY2040 (DEC-2026-11-25-27; immigration_booking.py)
 
@@ -274,12 +295,12 @@ class HealthFinancingBooking(unittest.TestCase):
         paths = {int(r["year"]): float(r["agenda_gf_primary_bn"]) for r in csv.DictReader(open(BUILD / "recovery-budget-paths.csv"))
                  if r["case"] == "mixed_before_settlement"}   # stage G's settlement (step 7) closes FY2040 on; this is the plan before it
         self.assertAlmostEqual(paths[2040], CR.GAP_BEFORE_REASSIGN + calls[2040] + WORK_BOOKING_FY2040 + CLI1_STEPDOWN_FY2040
-                               + IMM1_ONBUDGET_FY2040 + RESTORATIONS_FY2040 + M1A_FY2040 + B3C_FY2040 + B5_FY2040 + B79_FY2040 + B10_FY2040 + EDU_FY2040, delta=3)
-        self.assertAlmostEqual(paths[2040], 482.7, delta=5)        # 452.8 before the education booking (stage I step I-4); 423.3 before batch 10 (the B3 guard, option B, DEC-2026-12-08-05); 734.7 before R07-R17 stage 2 batches 7-9 (P4's trims); 724.7 before batch 5 (the decided items); 678.2 before batch 4 (the states at 90%, DEC-2026-12-04-09); 708.1 before batch 3's C7 (R07-R17 stage 2); 615.3 before M1 A (DEC-2026-12-05-15); 606.7 before the queued bookings' restorations (DEC-2026-12-01-18); DEC-2026-11-15-11's $586B, plus the status rule, plus work's booking (602.7 before it), less CLI-1's step-down (614.0 before it), plus I1 A (604.5 before it)
+                               + IMM1_ONBUDGET_FY2040 + RESTORATIONS_FY2040 + M1A_FY2040 + B3C_FY2040 + B5_FY2040 + B79_FY2040 + B10_FY2040 + EDU_FY2040 + DEC17_FY2040 + DEC18_FY2040 + DEC19_FY2040 + DEC20_FY2040 + DEC21_FY2040, delta=3)
+        self.assertAlmostEqual(paths[2040], 532.6, delta=5)        # 532.3 before the consultation staff (DEC-2026-12-21-04); 528.0 before the Corps' expansion, option C (DEC-2026-12-20-02); 521.5 before the NIH, NSF and Corps restores (DEC-2026-12-19-01, -03); 496.2 before G6's option D and the estate step (DEC-2026-12-18-01, -02); 482.7 before the December 17 bookings (#723: DEC-2026-12-17-01, -03, -04); 452.8 before the education booking (stage I step I-4); 423.3 before batch 10 (the B3 guard, option B, DEC-2026-12-08-05); 734.7 before R07-R17 stage 2 batches 7-9 (P4's trims); 724.7 before batch 5 (the decided items); 678.2 before batch 4 (the states at 90%, DEC-2026-12-04-09); 708.1 before batch 3's C7 (R07-R17 stage 2); 615.3 before M1 A (DEC-2026-12-05-15); 606.7 before the queued bookings' restorations (DEC-2026-12-01-18); DEC-2026-11-15-11's $586B, plus the status rule, plus work's booking (602.7 before it), less CLI-1's step-down (614.0 before it), plus I1 A (604.5 before it)
         before = HF.paths()
         for y in W:     # the rest of the plan's gap before the booking, plus health's first call
             rest = float(before[y]["agenda_gf_primary_bn"]) - HF.need_path(HF.seam())[y]["booked"]
-            self.assertAlmostEqual(paths[y], rest + calls[y] + WORK_BOOKING[y] + IMM1_ONBUDGET[y] + SS1_DONUT.get(y, 0.0) + HLT1E.get(y, 0.0) + R22.get(y, 0.0) + A3[y] + RESTORATIONS[y] + M1A[y] + B3C[y] + B3B.get(y, 0.0) + B5[y] + B79[y] + B10.get(y, 0.0) + EDU[y], delta=6, msg=y)
+            self.assertAlmostEqual(paths[y], rest + calls[y] + WORK_BOOKING[y] + IMM1_ONBUDGET[y] + SS1_DONUT.get(y, 0.0) + HLT1E.get(y, 0.0) + R22.get(y, 0.0) + A3[y] + RESTORATIONS[y] + M1A[y] + B3C[y] + B3B.get(y, 0.0) + B5[y] + B79[y] + B10.get(y, 0.0) + EDU[y] + DEC17[y] + DEC18[y] + DEC19[y] + DEC20[y] + DEC21[y], delta=6, msg=y)
         # with the streams from FY2030 and the steps from 2031, health's own sources exceed its need before 2035
         self.assertTrue(all(calls[y] < 0 for y in range(2030, 2035)))
 

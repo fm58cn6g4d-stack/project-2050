@@ -37,7 +37,7 @@ Espen asked for every item 7 candidate to be priced beside G11 (`DEC-2026-12-01-
 
 | Candidate | JCT, FY2029 | Already booked | What is left, FY2040 | Status |
 | --- | ---: | --- | ---: | --- |
-| C6 Stepped-up basis at death, beyond row G6 | 84.2 | G6, $91.6B in FY2040 ($0.70T FY2030-39) | at most 41.6 (the exemption) | Close: booked in G6; the rest is the exemption, a design choice, and an upper bound because a tax expenditure holds behavior fixed |
+| C6 Stepped-up basis at death, beyond row G6 | 84.2 | G6, $62.9B in FY2040 ($0.44T FY2030-39), on option D (`DEC-2026-12-18-01`) | at most 70.3 (the floor, the spouse's deferral and the home cap) | Close: booked in G6; the rest is D's design, decided, and an upper bound because a tax expenditure holds behavior fixed |
 | C7 Carried interest as ordinary income | inside the 252.1 for gains and dividends | C38 (its REV-TS items include carried interest); HS3 above $1M | 0 | Close: already booked |
 | C8 Like-kind exchanges beyond S10 | 10.8 | S10, $4.9B in FY2040; C38's $500K cap (REV-TS9) | at most 12.2 (the deferral kept under the cap) | Close: what is left is kept by design (G12.2) |
 | C9 The pass-through deduction (199A) below $450K | 80.8 | G9 above $450K (the 2025 law made 199A permanent; G9 reverses it above $450K) | at most 49.6 (low 42.2); 0.09% of GDP | Priced, not recommended: it falls on small business, which Espen asked the plan to spare (`DEC-2026-11-15-03`) |

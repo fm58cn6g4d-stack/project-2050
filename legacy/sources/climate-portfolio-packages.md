@@ -30,8 +30,8 @@ Highest cumulative abatement among packages whose 2030-39 outlays change is at o
 | -200 | yes | credits=standard_led, ces=90by35_100by40, zev=cars_trucks, industry=high, process=on | 46% / 59% / 72% | +4.62 | -200 | +0.25 | +2.66 |
 | +0 | no | credits=standard_led, ces=90by35_100by40, zev=cars_trucks, grid=on, wx=on, heat=on, industry=high, process=on, coal=on | 48% / 63% / 75% | +7.81 | -9 | +0.10 | +2.85 |
 | +0 | yes | credits=standard_led, ces=90by35_100by40, zev=cars_trucks, grid=on, wx=on, heat=on, industry=high, process=on, coal=on | 48% / 63% / 75% | +7.81 | -9 | +0.10 | +2.85 |
-| +150 | no | credits=targeted, ces=90by35_100by40, zev=cars_trucks, grid=on, wx=on, heat=on, industry=high, process=on, coal=on | 48% / 63% / 75% | +7.81 | +88 | +0.10 | +2.85 |
-| +150 | yes | credits=targeted, ces=90by35_100by40, zev=cars_trucks, grid=on, wx=on, heat=on, industry=high, process=on, coal=on | 48% / 63% / 75% | +7.81 | +88 | +0.10 | +2.85 |
+| +150 | no | credits=targeted, ces=90by35_100by40, zev=cars_trucks, grid=on, wx=on, heat=on, industry=high, process=on, coal=on | 48% / 63% / 75% | +7.82 | +88 | +0.10 | +2.85 |
+| +150 | yes | credits=targeted, ces=90by35_100by40, zev=cars_trucks, grid=on, wx=on, heat=on, industry=high, process=on, coal=on | 48% / 63% / 75% | +7.82 | +88 | +0.10 | +2.85 |
 | +300 | no | credits=bridge, ces=90by35_100by40, zev=cars_trucks, grid=on, wx=on, heat=on, industry=high, process=on, coal=on | 48% / 63% / 75% | +7.82 | +262 | +0.10 | +2.85 |
 | +300 | yes | credits=bridge, ces=90by35_100by40, zev=cars_trucks, grid=on, wx=on, heat=on, industry=high, process=on, coal=on | 48% / 63% / 75% | +7.82 | +262 | +0.10 | +2.85 |
 | +500 | no | credits=bridge, ces=90by35_100by40, zev=cars_trucks, grid=on, wx=on, heat=on, industry=high, process=on, coal=on | 48% / 63% / 75% | +7.82 | +262 | +0.10 | +2.85 |
@@ -67,7 +67,7 @@ Packages that no other package beats on both lower outlays and more abatement (2
 | -192 | +4.80 | 46% / 73% | +3.11 | credits=standard_led, zev=cars_trucks, heat=on, industry=on, process=on, coal=on |
 | -192 | +5.11 | 46% / 73% | +3.15 | credits=standard_led, ces=90by35_100by40, zev=cars_trucks, heat=on, industry=on, process=on, coal=on |
 | -185 | +5.68 | 47% / 72% | +1.72 | credits=standard_led, zev=cars_trucks, grid=on, process=on, coal=on |
-| -184 | +5.77 | 47% / 72% | +2.00 | credits=standard_led, ces=90by35_100by40, zev=cars_trucks, grid=on, process=on, coal=on |
+| -184 | +5.78 | 47% / 72% | +2.00 | credits=standard_led, ces=90by35_100by40, zev=cars_trucks, grid=on, process=on, coal=on |
 | -162 | +6.53 | 47% / 73% | +2.29 | credits=standard_led, zev=cars_trucks, grid=on, heat=on, process=on, coal=on |
 | -162 | +6.62 | 47% / 74% | +2.53 | credits=standard_led, ces=90by35_100by40, zev=cars_trucks, grid=on, heat=on, process=on, coal=on |
 | -129 | +6.97 | 47% / 74% | +2.36 | credits=standard_led, zev=cars_trucks, grid=on, heat=on, industry=on, process=on, coal=on |
@@ -76,9 +76,9 @@ Packages that no other package beats on both lower outlays and more abatement (2
 | -76 | +7.50 | 48% / 74% | +2.63 | credits=standard_led, ces=90by35_100by40, zev=cars_trucks, grid=on, heat=on, industry=high, process=on, coal=on |
 | -9 | +7.72 | 48% / 74% | +2.63 | credits=standard_led, zev=cars_trucks, grid=on, wx=on, heat=on, industry=high, process=on, coal=on |
 | -9 | +7.81 | 48% / 75% | +2.85 | credits=standard_led, ces=90by35_100by40, zev=cars_trucks, grid=on, wx=on, heat=on, industry=high, process=on, coal=on |
-| +88 | +7.81 | 48% / 75% | +2.85 | credits=targeted, ces=90by35_100by40, zev=cars_trucks, grid=on, wx=on, heat=on, industry=high, process=on, coal=on |
+| +88 | +7.82 | 48% / 75% | +2.85 | credits=targeted, ces=90by35_100by40, zev=cars_trucks, grid=on, wx=on, heat=on, industry=high, process=on, coal=on |
 | +262 | +7.82 | 48% / 75% | +2.85 | credits=bridge, ces=90by35_100by40, zev=cars_trucks, grid=on, wx=on, heat=on, industry=high, process=on, coal=on |
-| +819 | +7.89 | 48% / 74% | +0.38 | zev=cars_trucks, grid=on, wx=on, heat=on, industry=high, process=on, coal=on |
+| +819 | +7.90 | 48% / 74% | +0.38 | zev=cars_trucks, grid=on, wx=on, heat=on, industry=high, process=on, coal=on |
 | +819 | +7.99 | 48% / 75% | +0.67 | ces=90by35_100by40, zev=cars_trucks, grid=on, wx=on, heat=on, industry=high, process=on, coal=on |
 
 ## Layering inside the recommended package
@@ -143,7 +143,7 @@ Each row adds to the one above, starting from the recommended package. These tes
 | Step | Net GHG below 2005: 2035 / 2040 / 2050 | Extra net GHG avoided 2030-50 (Gt) | Outlays ($B 2025, 2030-39) | REV-C1 change ($T nominal) | Bill 2040 ($/month) |
 | --- | --- | --- | --- | --- | --- |
 | Package A (approved price; with the floor measures) | 48% / 63% / 74% | +7.74 | +11 | +0.10 | +2.02 |
-| + price path to $200 by 2037 | 48% / 64% / 76% | +9.03 | +32 | +0.58 | +3.69 |
+| + price path to $200 by 2037 | 48% / 64% / 76% | +9.04 | +32 | +0.58 | +3.69 |
 | + coal out by 2032 | 48% / 63% / 76% | +9.08 | +14 | +0.58 | +4.36 |
 
 ## Outside the model: farms, forests and removal (CLI-13)
@@ -170,6 +170,6 @@ Source hashes (SHA-256):
 - `models/tools/carbon/cfd-model.js`: `0d587d0bc954e060daf6be1b0b5cbf7f9a0a924d4ca9c0af25dc144fa0bcb5f6`
 - `models/tools/carbon/cfd-households.js`: `c376c045092a976e24e1e6a0634763bfcd53153f59a719a2bc4d3f447d1968d4`
 - `models/tools/carbon/cfd-cex-2024.json`: `11f4b296801bc20d596eb1893138e734352bae0ef9527e13c1d35b99fc635588`
-- `build/carbon-config.json`: `5406ab7bbaf2056e2fa9f732bc1881f7fb89b87d59b258f2e12f9c5a6d0c0cb9`
+- `build/carbon-config.json`: `780c68ce0b7ccc89b38abe7fcdf31e28142dc019a5865312e22fdecc6c1eb5a0`
 - `models/tools/climate-portfolio/packages.py`: `def50a0e88ec62caafe4a5499e63d469196076247bc8cd2140f10182524f6f06`
 - `models/tools/climate-portfolio/packages.json`: `3dba81388e5663010c2f685e549f9b03ff343c13d72ba13cedc00e03aa42957e`

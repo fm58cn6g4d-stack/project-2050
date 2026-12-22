@@ -1,6 +1,6 @@
 # Memo 7: The evaluation set-aside, a share or a fixed amount
 
-Role: decision memo for Espen from the L3 close-out (stage I step I-5), on the L2 milestone review's finding A-2 (`../review-milestone.md`). Status: **open**: put to Espen, not adopted; provision EDU-10.03 stays as booked until Espen answers. Sources are named in plain text; bracketed tags point to the evidence register (`../evidence.json`).
+Role: decision memo for Espen from the L3 close-out (stage I step I-5), on the L2 milestone review's finding A-2 (`../review-milestone.md`). Status: **decided: B** (`DEC-2026-12-17-01`, Espen, December 17: "Yes to all three"); EDU-10.03 is booked as B by the December 17 bookings PR (about −0.02 point of FY2056 debt, the model's run). Sources are named in plain text; bracketed tags point to the evidence register (`../evidence.json`).
 
 **This memo decides how much the plan sets aside to evaluate its own education money** (EDU-10.03, part of memo 6 C, `DEC-2026-12-14-07`).
 

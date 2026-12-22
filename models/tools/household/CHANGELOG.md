@@ -2,6 +2,31 @@
 
 Role: the version history of `MOD-household`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.25.0 (2026-12-21)
+
+The consultation staff (`DEC-2026-12-21-04`): the snapshot ledger carries XP-ESA-CONSULT and XP-NMFS-PERMIT (ESA consultation and NOAA Fisheries' permitting staff). They are public goods with no household key, so no household line moves. No code or interface change.
+- **Results:** the plan-wide gap's middle reading is $7.58T (was $7.57T), $3.01T after the accepted items ($3.00T); B3, F2 and A2 unchanged.
+
+## 0.24.0 (2026-12-21)
+
+The Corps' expansion, option C (`DEC-2026-12-20-02`): the snapshot ledger carries XP-CORPS-REG and XP-CORPS-BLD (more permit staff and civil works construction). They are public goods with no household key, so no household line moves. No code or interface change.
+- **Results:** the plan-wide gap's middle reading is $7.57T (was $7.54T), $3.00T after the accepted items ($2.97T); B3, F2 and A2 unchanged.
+
+## 0.23.0 (2026-12-20)
+
+The program stances' restores (`DEC-2026-12-19-01`, `-03`): the snapshot ledger carries RST-NIH, RST-NSF and RST-CORPS (NIH, NSF and the Corps of Engineers' civil works at FY2024 real funding). They are public goods with no household key, so no household line moves. No code or interface change.
+- **Results:** the plan-wide gap's middle reading is $7.54T (was $7.48T), $2.97T after the accepted items ($2.91T); B3, F2 and A2 unchanged.
+
+## 0.22.0 (2026-12-19)
+
+Booking 3, the HS3-G6 joint re-estimate with G6's option D and its pay-fors (`DEC-2026-12-17-04`, `DEC-2026-12-18-01`, `-02`): the snapshot ledger follows the booked plan (G6, G6D and HS3L; C35 at a 50% rate; the surtax's third point at 1.25), and D3 puts G6 and G6D's heirs' share on the capital key (0.275, with the home cap portable as the review of #730 found it should be) with the spouse's deferral as their year shape. No code or interface change.
+- **Results:** the reconciled Q4 is +$4,269 (was +$4,324). B3 10.46% at worst (FY2039), 7.0% on average; F2's thinnest is Q4 in FY2030 at +$202; A2 81.7% (unchanged).
+
+## 0.21.0 (2026-12-17)
+
+The December 17 bookings (#723; `DEC-2026-12-17-01`, `-03`): the snapshot ledger follows the booked plan, with EDU-10.03 as a fixed $300M a year from FY2031 and the fuel-tax steps on January 1 (MR1 and MR2 smaller). No code or interface change.
+- **Results:** D3 (Q-G, FY2030-39 average, model keys) Q1 +$14,841 (was +$14,836), Q2 +$12,677 (+$12,668), Q3 +$10,430 (+$10,419), Q4 +$4,324 (+$4,310). F2's thinnest is Q4 in FY2030 at +$240 (+$237); B3 7.0% (unchanged), by year about a tenth lower from FY2036. A results change, so a minor version.
+
 ## 0.20.0 (2026-12-15)
 
 The education booking (stage I step I-4; `dossiers/agenda/education/6-cost.md` part 8): the snapshot ledger follows the booked plan (EDU-8 at $1.7B a year; the new rows EDU-5.02, 5.04, 5.06, EDU-6, EDU-10.03 and the revenue row EDU-5.05; LAB-9's award at the $9,500 Pell maximum), and D3's EDUB row (the education fund's benefits beyond the chosen rows, scenario Q-H7) carries the fund's larger outlays (IDEA's share on a GDP-grown base, Title I held harmless, the staff line): $0.1963T, was $0.0494T. No code changed besides the version.

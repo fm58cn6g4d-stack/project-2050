@@ -32,7 +32,7 @@ bill,SS-1,,out_social_security,,1,special_ss,,,,,"D8 package: net -$4.80T in win
 bill,CLI-1,,out_other_mandatory,,1,gdp,,0.8,0.04,,Clean-energy credits; scale down as deployment saturates after 2039 (estimate)
 bill,CLI-2,,out_other_mandatory,,1,gdp,,,,yes,Dividend is paid from the carbon fee; its 20% remainder funds CLI-5 (counted there)
 bill,CLI-3,,out_disc_nondefense,,2,gdp,,,,,
-bill,CLI-5,,out_other_mandatory,,3,gdp,,0.147361,,,"Net of fee and border revenue; year shape in fiscal-years.csv (clean power booking: the booked base plus memo 1 B's lost transition share); perm fitted so FY2040 is the booked base's, as the add-ons end with the window"
+bill,CLI-5,,out_other_mandatory,,3,gdp,,0.147366,,,"Net of fee and border revenue; year shape in fiscal-years.csv (clean power booking: the booked base plus memo 1 B's lost transition share); perm fitted so FY2040 is the booked base's, as the add-ons end with the window"
 bill,CLI-6,,out_other_mandatory,,1,gdp,,,,,
 bill,CLI-7,,out_other_mandatory,,1,gdp,,,,,
 bill,HOU-1,,out_other_mandatory,,2,gdp,,0.55,,,Component paths in fiscal-components.csv book dossiers/home/6-cost.md section 1.2 line by line (housing fix step 7); aggregate columns retained for reference
@@ -78,17 +78,17 @@ base revenue,H1b,,rev_individual,,1,rev_individual>gdp,,,,,
 base revenue,G3,,rev_individual,,1,rev_individual,,,,,
 base revenue,G11,,rev_individual,,1,rev_individual>gdp,,,,,"Mark-to-market; the deemed-realization transition is front-loaded in scores, flattened here"
 base revenue,G5,,rev_corporate,,1,rev_corporate,,,,,
-base revenue,G6,,rev_individual,,2,rev_individual>gdp,,,,,
+base revenue,G6,,rev_individual,,1,rev_individual>gdp,,1.011141,,,"G6 (DEC-2026-12-17-04; DEC-2026-12-18-01): shape in fiscal-years.csv, the spouse's deferral; perm the FY2040 share collected over FY2039's; FY2040-56 in fiscal-after.csv, the share still rising (hs3_g6_booking.py)"
 base revenue,G7,,rev_corporate,,1,rev_corporate,,,,,
 base revenue,G8,,rev_individual,,3,rev_individual,,,,,Enforcement yield builds as staff are hired
 base revenue,G9,,rev_individual,,1,rev_individual,,,,,
 base revenue,G10,,rev_other,,1,gdp,,,,,
-base revenue,GX,,rev_individual,,1,rev_individual,,,,,
+base revenue,GX,,rev_individual,,1,rev_individual,,1.045122,,,
 base revenue,CX,,rev_individual,,1,gdp,,0.980337,,,"Excise offset on the carbon, border and methane fees; shape follows their receipts (fiscal-years.csv); perm fitted so FY2040 is the booked offset under memo 1 B (clean power booking)"
-base revenue,MR6,,rev_individual,,1,gdp,,,,,"Excise offset on Moving America's new excises; shape follows their receipts (fiscal-years.csv), as CX"
+base revenue,MR6,,rev_individual,,1,gdp,,1.020543,,,"Excise offset on Moving America's new excises; shape follows their receipts (fiscal-years.csv), as CX; perm restores the quarter of FY2039's step not yet in force on January 1 dates (transportation memo 7 A, DEC-2026-12-17-03), so after FY2039 the offset grows from a full year of every step, as with the October dates (the model's FY2039 offset, October over January dates)"
 base revenue,HX,,rev_individual,,1,out_medicare_net,,1.000129,,,"Ending the employer tax exclusion as groups move (HLT-7.22); shape from the dossier's path (fiscal-years.csv); grows with premiums after 2039 (CBO's Medicare category, as C19b); perm fitted so FY2040 is the path's $966B after part 6's federal-coverage correction ($1,043B before)"
 option,C18,revenue,rev_individual,,1,rev_individual,,,,,
-option,C35,revenue,rev_other,,1,gdp+2.0,,,,,"Estate tax increment; exemption frozen in nominal terms, so receipts grow faster than GDP: GDP plus 2.0 points a year (range 1.4-4.3), from CBO's and JCT's estate tax projections (ASM-PROF-ESTATE; DEC-2026-11-12-08)"
+option,C35,revenue,rev_other,,1,gdp+2.0,,1.052013,,,"Estate tax increment; exemption frozen in nominal terms, so receipts grow faster than GDP: GDP plus 2.0 points a year (range 1.4-4.3), from CBO's and JCT's estate tax projections (ASM-PROF-ESTATE; DEC-2026-11-12-08)"
 option,C19b,revenue,rev_individual,2031,2,out_medicare_net,,,,,Exclusion cap revenue tracks premium growth (proxied by Medicare per-GDP growth)
 option,C19,revenue,rev_individual,2031,2,out_medicare_net,,,,,
 option,C20,revenue,rev_individual,,1,rev_individual,,,,,
@@ -170,5 +170,14 @@ bill,EDU-5.02,,out_other_mandatory,,1,gdp,,0.919309,,,"The education booking's p
 bill,EDU-5.04,,out_other_mandatory,,1,gdp,,1.000002,,,The education booking's path (fiscal-years.csv); perm fitted so FY2040 is the path's
 bill,EDU-5.06,,out_other_mandatory,,1,gdp,,0.999923,,,The education booking's path (fiscal-years.csv); perm fitted so FY2040 is the path's
 bill,EDU-6,,out_disc_nondefense,,1,gdp,2035,0.000000,,,The education booking's path (fiscal-years.csv); perm fitted so FY2040 is the path's
-bill,EDU-10.03,,out_other_mandatory,,1,gdp,,0.997441,,,"The education booking's path (fiscal-years.csv, then fiscal-after.csv to FY2050)"
+bill,EDU-10.03,,out_other_mandatory,,1,gdp,,1.000110,,,"The education booking's path (fiscal-years.csv, then fiscal-after.csv to FY2050)"
 base revenue,EDU-5.05,,rev_individual,,1,gdp,,0.963613,,,"The education booking's path (fiscal-years.csv, then fiscal-after.csv to FY2050)"
+base revenue,G6D,,rev_individual,,1,rev_individual>gdp,,1.011141,,,"G6D (DEC-2026-12-17-04; DEC-2026-12-18-01): shape in fiscal-years.csv, the spouse's deferral; perm the FY2040 share collected over FY2039's; FY2040-56 in fiscal-after.csv, the share still rising (hs3_g6_booking.py)"
+base revenue,HS3L,,rev_individual,,1,rev_individual>gdp,,0.994924,,,"HS3L (DEC-2026-12-17-04): shape in fiscal-years.csv, HS3's less its lifetime yield with the scorers' first years; perm fitted so FY2040 is the re-estimate's (hs3_g6_booking.py)"
+bill,RST-NIH,,out_disc_nondefense,,1,cpi,,1.000388,,,"FY2024's real funding less CBO's baseline (fiscal-years.csv; restorations.py); perm fitted so FY2040 is the gap's, then prices (DEC-2026-12-19-01, DEC-2026-12-19-03)"
+bill,RST-NSF,,out_disc_nondefense,,1,cpi,,0.993873,,,"FY2024's real funding less CBO's baseline (fiscal-years.csv; restorations.py); perm fitted so FY2040 is the gap's, then prices (DEC-2026-12-19-01, DEC-2026-12-19-03)"
+bill,RST-CORPS,,out_disc_nondefense,,1,cpi,,0.999878,,,"FY2024's real funding less CBO's baseline (fiscal-years.csv; restorations.py); perm fitted so FY2040 is the gap's, then prices (DEC-2026-12-19-01, DEC-2026-12-19-03)"
+bill,XP-CORPS-REG,,out_disc_nondefense,,1,cpi,,0.972609,,,"The Corps' expansion, option C (fiscal-years.csv; restorations.py); perm fitted so FY2040 is the row's, then prices (DEC-2026-12-20-02)"
+bill,XP-CORPS-BLD,,out_disc_nondefense,,1,cpi,,0.999317,,,"The Corps' expansion, option C (fiscal-years.csv; restorations.py); perm fitted so FY2040 is the spent-out outlays's, then prices (DEC-2026-12-20-02)"
+bill,XP-ESA-CONSULT,,out_disc_nondefense,,1,cpi,,0.999850,,,"The consultation staff (fiscal-years.csv; consultation_booking.py); perm fitted so FY2040 is the row's, then prices (DEC-2026-12-21-04)"
+bill,XP-NMFS-PERMIT,,out_disc_nondefense,,1,cpi,,1.000725,,,"The consultation staff (fiscal-years.csv; consultation_booking.py); perm fitted so FY2040 is the row's, then prices (DEC-2026-12-21-04)"

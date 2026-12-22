@@ -76,18 +76,18 @@ From the transportation model (`transportation/moving_america.py`, Draft 2's des
 | FY | Highway: receipts / program / top-up | Transit: receipts / program / top-up | Rail: receipts / program / top-up | Trapped |
 | --- | --- | --- | --- | --- |
 | 2029 | 43 / 77 / 34 | 7 / 24 / 17 | 0 / 18 / 18 | 0 |
-| 2030 | 46 / 78 / 32 | 11 / 33 / 22 | 1 / 30 / 28 | 0 |
-| 2031 | 50 / 80 / 30 | 15 / 36 / 21 | 3 / 39 / 36 | 0 |
-| 2032 | 55 / 84 / 29 | 21 / 40 / 19 | 8 / 40 / 32 | 0 |
-| 2034 | 64 / 92 / 28 | 30 / 44 / 14 | 14 / 52 / 38 | 0 |
-| 2036 | 74 / 101 / 27 | 41 / 48 / 7 | 21 / 59 / 38 | 0 |
-| 2038 | 91 / 106 / 15 | 43 / 52 / 9 | 25 / 43 / 18 | 0 |
+| 2030 | 46 / 78 / 33 | 10 / 33 / 23 | 1 / 30 / 29 | 0 |
+| 2031 | 49 / 80 / 31 | 14 / 36 / 22 | 2 / 39 / 37 | 0 |
+| 2032 | 55 / 84 / 29 | 20 / 40 / 20 | 7 / 40 / 32 | 0 |
+| 2034 | 63 / 92 / 29 | 29 / 44 / 15 | 14 / 52 / 38 | 0 |
+| 2036 | 73 / 101 / 28 | 40 / 48 / 8 | 20 / 59 / 38 | 0 |
+| 2038 | 90 / 106 / 15 | 42 / 52 / 10 | 24 / 43 / 18 | 0 |
 | 2040 | 101 / 111 / 10 | 49 / 56 / 7 | 30 / 43 / 13 | 0 |
-| 2042 | 109 / 117 / 8 | 54 / 60 / 6 | 37 / 48 / 11 | 0 |
-| 2044 | 118 / 123 / 5 | 60 / 64 / 4 | 43 / 48 / 6 | 0 |
+| 2042 | 109 / 117 / 8 | 53 / 60 / 6 | 37 / 48 / 12 | 0 |
+| 2044 | 117 / 123 / 5 | 59 / 64 / 4 | 42 / 48 / 6 | 0 |
 | 2046 | 124 / 129 / 5 | 64 / 68 / 4 | 44 / 48 / 5 | 0 |
 
-Where an account's receipts fall short of its program, the gap is a general-fund top-up, counted in the ledger (MOV-29, MOV-30 and the later-Congress MOV-31), so no account runs a deficit; the top-ups shrink to $14B in FY2046. Programs here include expansion; on renewal alone, FY2042-46 receipts cover 95% of highway, 109% of transit and 135% of rail renewal (the transportation model). D4 requires the Highway Trust Fund to remain whole for 75 years. This model stops in 2046 and does not establish that test; renewal coverage in the 2040s is evidence for that period only. Expansion still draws on the general fund.
+Where an account's receipts fall short of its program, the gap is a general-fund top-up, counted in the ledger (MOV-29, MOV-30 and the later-Congress MOV-31), so no account runs a deficit; the top-ups shrink to $14B in FY2046. Programs here include expansion; on renewal alone, FY2042-46 receipts cover 95% of highway, 109% of transit and 134% of rail renewal (the transportation model). D4 requires the Highway Trust Fund to remain whole for 75 years. This model stops in 2046 and does not establish that test; renewal coverage in the 2040s is evidence for that period only. Expansion still draws on the general fund.
 
 ## Carbon channel (D7)
 

@@ -136,8 +136,8 @@
  },
  {
   "id": "C35",
-  "change": "Restore the estate tax at 2009 parameters with a frozen exemption (REV-E1), increment beyond G9",
-  "saves_tn": 0.15,
+  "change": "Restore the estate tax at 2009 parameters with a frozen exemption (REV-E1), increment beyond G9, at a 50% rate, not 45% (DEC-2026-12-18-02; scored in hs3_g6_booking.py)",
+  "saves_tn": 0.2057,
   "saves_days": 0,
   "kind": "Revenue (accepted, Decision Brief 1)",
   "why": "Package B, Decision Brief 1; top 0.2% of estates; counted beyond G9",

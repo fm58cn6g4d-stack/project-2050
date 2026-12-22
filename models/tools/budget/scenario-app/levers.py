@@ -270,7 +270,10 @@ POLICY_BILLS = {"FAM-1": "CHILD-BENEFIT", "FAM-1E": "CHILD-BENEFIT", "EDU-5": "P
 BILL_LINE = {"FAM-3": "LINE-PAID-LEAVE-ACTUAL-CONTRIBUTIONS-AND-BENE", "SS-1": "LINE-SS-ACTUAL-2031-START-HIGH-BASE-PACKAGE-A"}
 BILL_AREA = [  # (prefix, timing lever)
     ("HLT-", "T-HEALTH"), ("FAM-2", "T-CHILD-CARE"), ("INC-", "T-INCOME-SUPPORT"), ("RST-", "T-RESTORATIONS"),
-    ("EDU-", "T-EDUCATION"), ("CLI-", "T-CLIMATE"), ("HOU-", "T-HOUSING"), ("LAB-", "T-WORK"), ("AI-", "T-WORK"),
+    ("EDU-", "T-EDUCATION"), ("CLI-", "T-CLIMATE"),
+    ("XP-CORPS-", "T-CLIMATE"),   # the Corps' expansion beyond its restore (DEC-2026-12-20-02): permit staff and civil works
+    ("XP-ESA-", "T-CLIMATE"), ("XP-NMFS-", "T-CLIMATE"),   # the consultation staff permits wait on (DEC-2026-12-21-04)
+    ("HOU-", "T-HOUSING"), ("LAB-", "T-WORK"), ("AI-", "T-WORK"),
     ("IMM-", "T-IMMIGRATION"), ("DEM-", "T-DEMOCRACY"), ("CRT-", "T-DEMOCRACY"), ("CAP-", "T-CAPACITY"),
     ("APP-", "T-CAPACITY"), ("MOV-", "T-TRANSPORT"), ("SS-", "T-SOCIAL-SECURITY"),
 ]
@@ -312,13 +315,19 @@ TH_BASIS = ("the booked path times the income above the new line over the income
 
 
 def level_gap(rows, line):
-    """The sentence a threshold card carries when the model and the booking disagree on the line's level (the reviewer
-    on #695): top_income.check() at the booked line, FY2040, read live so it cannot go stale."""
+    """The sentence a threshold card carries about the line's booked level, read live from top_income.check() at the
+    booked line, FY2040, so it cannot go stale. The surtax reproduces its published score and gets none. C43 and HS3 are
+    compared with #717's ranges, which put the IRS base through JCT's and Treasury's published scores: the textbook
+    response alone (about $59B, $255B) overstates them, so the card never calls them under-booked."""
     sys.path.insert(0, HERE)
     import top_income as TI   # noqa: E402
     r = next(x for x in TI.check(bk=TI.booked(rows)) if x["line"] == line)
-    return ("the IRS data put this line at about $%.0fB in FY2040 (e 0.25) against the booked $%.1fB (%+.0f%%); the "
-            "card keeps the booked level, so its changes are uncertain by that gap" % (r["model"][1], r["booked"], 100 * r["off"]))
+    c = r["cal"]
+    rng = ("$%.0fB to $%.0fB" % (c["lo"], c["hi"])).replace("$-", "-$") if c["lo"] < 0 else "$%.0f-%.0fB" % (c["lo"], c["hi"])
+    verdict = {"inside": "inside that range", "above": "above the top of that range", "below": "below that range"}[r["vs_cal"]]
+    return ("the booked $%.1fB in FY2040 is %s: putting the IRS income data through %s gives about %s (#717's check, "
+            "`c43-hs3-check.md`; the textbook response alone, about $%.0fB, overstates). The card keeps the booked level, so "
+            "its changes carry that range's uncertainty" % (r["booked"], verdict, c["source"], rng, r["model"][1]))
 
 
 def _lever(lid, name, area, synonyms, source, params):
@@ -642,13 +651,15 @@ def levers(rows=None):
                "capital gains; dividends; investment income; gains; carried interest; millionaire; HS3",
                "HS3 (provisions.csv; health stream c, dossiers/foundations/health-cost-review.md); top_income.py", [
             _p("line", "Income above which gains and dividends are taxed as ordinary income", "$ of AGI (2026 dollars)",
-               "provisions.csv HS3 (above $nM)", "", 400_000, 10_000_000, 50_000, "HS3:rec:1", "threshold",
+               "provisions.csv HS3 (above $nM)", "", 400_000, 10_000_000, 50_000, "HS3:rec:1;HS3L:rec:1", "threshold",
                "live-estimate", indexed=TH_INDEXED,
                per_unit_basis=TH_BASIS + "; " + level_gap(rows, "hs3") + ". A lower line likely raises more than shown: "
-                              "the booking's low yield reflects the gains the wealth and mark-to-market taxes (G11, G6) reach "
-                              "first, at the very top, so base added below $1M would keep more. The response range uses the "
+                              "the booking keeps a small share of the static base partly because the gains the wealth and mark-to-market taxes (G11, G6) reach "
+                              "first sit at the very top, so base added below $1M would keep more. The response range uses the "
                               "taxable-income elasticity (0.12-0.40), which can understate gains' realization response (the "
-                              "stack note's part 3.2: about 0.2-1.0)", incidence="HS3"),
+                              "stack note's part 3.2: about 0.2-1.0). The line moves HS3 and its re-estimate together "
+                              "(HS3L, DEC-2026-12-17-04: about $3B in FY2040 on gains realized in life, not $45B), so a "
+                              "new line scales the restated yield (Codex review of #730)", incidence="HS3;HS3L"),
         ]),
     ]
     for lid, (name, area, syn, src) in TIMING.items():

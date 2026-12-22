@@ -209,6 +209,17 @@ Each risk alone, added to the booked package (`settlement_booking.py --report`).
   - **S02, the 0.9% folded in** ($70B, against the $53.5B first booked): at $53.5B, +$16.5B, **+0.07 points**.
   - **If one misses,** the rule fails in FY2040-44 at once: the margin there is $0.4-6B. Nothing switches on by itself. A later Congress would have to raise the base rate by the points above, or find the money elsewhere, until the defense path's surplus covers the miss in the late 2040s. Memo G8's options C and D keep that surplus in hand; A gives it back.
 - **The package has almost no margin in FY2040-44.** Every risk row breaks the rule there on its own. From the late 2040s the surplus absorbs most single risks; the joint yield risk breaks it in every year.
+- **HS3 and G6's yield (RSK-14; #717's owed item; `DEC-2026-12-17-04`).**
+  - **What is booked.** The joint re-estimate is booked at its central figure (#723; `notes/hs3-g6-joint.md`, parts 4-8):
+    - G6 is restated to its design: no exemption beyond today's exclusions, with family farms and businesses deferred, not forgiven.
+    - The plan's rates on gains taxed at death have their own row (G6D).
+    - HS3 is re-estimated on gains realized in life (HS3L).
+    - Together that is −$12.8B in FY2040, and FY2056 debt rises +0.75 point, to 99.84%.
+  - **The low end.** HS3 raises nothing on gains realized in life, G6 grows slowly from JCT's score, and the rates at death keep 70% of their yield. That is about $20B a year less in FY2040 and about +1 point more of FY2056 debt, which breaks the goal.
+  - **The backstop** is the first reserve trims (`DEC-2026-12-08-03`), the first items of a President's return plan. Nothing switches on by itself.
+  - **The high end** is about $32B more.
+  - **Heirs below the top fifth.** Under option D (`DEC-2026-12-18-01`: a $150,000 floor phasing out, a spouse deferring, the home spared up to $500,000 a person) their share is booked in D3; B3 is 10.46% at worst. How much small estates hold is a judgment, carried in this row.
+  - **The spousal rule** is deferral to the second death on carryover basis (`DEC-2026-12-18-01`), paid for with D by the estate tax at 50% and a quarter point of surtax (`DEC-2026-12-18-02`); FY2056 debt lands about 100.2%, accepted for now.
 - **The yield risks fall on a later Congress.** Without a VAT the VAT's own yield risk and the price-rise reading are gone. Memo G8's options C and D keep the later surplus in hand against them; A gives it back.
 - **Defense's 5% restructuring** is a working assumption (range 3-7%), with no CBO score of the package. At 3% the FY2040 saving is about $24B smaller (memo G10).
 - **Capacity and delivery risk.** The $100B delivery line is gone (G9.3), so a delivery cost outside the capacity rows (payment systems, state partners, programs with no capacity row) needs new money when it appears. Memo 10's contingency (about $78.5B inside CAP-7S and CAP-7) stays, for agency staffing and systems only (part 7).

@@ -2,6 +2,31 @@
 
 Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"), newest first. Status: current.
 
+## 0.33.0 (2026-12-21)
+
+The consultation staff that permits wait on (`DEC-2026-12-21-04`): XP-ESA-CONSULT (BAAJA sec. 1307's $150M a year for ESA section 7 consultation, from FY2030, grown with prices after FY2031) and XP-NMFS-PERMIT (NOAA Fisheries' other permitting staff, $50M a year in FY2024 dollars, phased in over FY2030-32), both annual appropriations with outlays equal to budget authority, through `models/bookings/consultation_booking.py`, placed on the Fish and Wildlife Service's Resource Management and NOAA's Operations, Research and Facilities (`policy-accounts.csv`). `ledger-build.py` keeps the two rows to $1 million (a new `FINE_ROWS` set beside `EXACT_ROWS`), so the calibrated years are the sized ones (Codex on #740). No interface change.
+- **Results:** the plan's FY2056 debt 100.87% of GDP (was 100.86% on main), FY2040 112.27% (112.27%; +0.006 point).
+
+## 0.32.0 (2026-12-21)
+
+The Corps of Engineers' expansion beyond its restore, option C (`DEC-2026-12-20-02`; the sheet `dossiers/foundations/notes/corps-expansion-options.md`): XP-CORPS-REG (the Regulatory Program up 50%, outlays equal to budget authority) and XP-CORPS-BLD ($3.0B a year more construction in FY2024 dollars, outlays on the nondefense spend-out, `budget_authority` `spendout`), both through `models/bookings/restorations.py`, grown with prices and phased over FY2030-32, placed on the Corps' Regulatory Program and Construction accounts (`policy-accounts.csv`). CLI-14P's Corps share is placed on the Regulatory Program first. The reference results follow the booked plan. No code or interface change.
+- **Results:** the plan's FY2056 debt 100.86% of GDP (was 100.65% on main), FY2040 112.27% (112.19%).
+
+## 0.31.0 (2026-12-20)
+
+The program stances' restores (`DEC-2026-12-19-01`, `-03`; stage I owed item 1): RST-NIH, RST-NSF and RST-CORPS, each the gap between its program group's FY2024 budget authority in real terms and CBO's February 2026 account baseline, booked through `models/bookings/restorations.py` as RST-HS is (outlays equal to the gap), and placed pro rata on each program's nondefense discretionary accounts (`policy-accounts.csv`). The reference results follow the booked plan. No code or interface change.
+- **Results:** the plan's FY2056 debt 100.65% of GDP (was 100.30% on main), FY2040 112.19% (112.04%).
+
+## 0.30.0 (2026-12-19)
+
+Booking 3, the HS3-G6 joint re-estimate with G6's option D and its pay-fors (`DEC-2026-12-17-04`, `DEC-2026-12-18-01`, `-02`), with the review's fixes (G6 and G6D's collected share rising after FY2040 in `fiscal-after.csv`, now FY2040-56; the estate step's deduction on the gains tax paid; GX and C35 on their own annual paths): the reference results follow the booked plan. No code or interface change.
+- **Results:** the plan's FY2056 debt 100.30% of GDP (was 99.09% on main), FY2040 112.04% (111.28%).
+
+## 0.29.0 (2026-12-17)
+
+The December 17 bookings (#723; `DEC-2026-12-17-01`, `-03`): EDU-10.03 as a fixed $300M a year from FY2031, grown with GDP, and the fuel-tax and fossil-premium steps on January 1 (the transportation model's `Design.step_share`; MOV-29, MOV-30, MOV-31 and MR6 rebooked from it, MR6's perm 1.0205, MR1's indexing-and-steps score scaled to $364.5B; the climate rows fed by the carbon model's export reconciled, at most $0.011B over FY2030-39). No code or interface change.
+- **Results:** the plan's FY2056 debt 99.09% of GDP (was 99.07%), FY2040 111.28% (111.26%), FY2040 deficit $1,979.2B (+$1.2B). A results change, so a minor version.
+
 ## 0.28.0 (2026-12-15)
 
 The education booking (stage I step I-4; `dossiers/agenda/education/6-cost.md` part 8; `models/bookings/education_booking.py`), with Espen's OK (`DEC-2026-12-16-01`), free community college last-dollar (`-03`) and the checkpoints reset to this path (`-02`).

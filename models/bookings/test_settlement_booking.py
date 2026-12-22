@@ -168,8 +168,16 @@ class SettlementBooking(unittest.TestCase):
         # FY2040, -$580B in FY2056), net of HX's Social Security part too; before them it was short through FY2056.
         # The education booking (stage I step I-4, about +$68B in FY2040): without G24 B and PH-3 it is about $5B short in
         # FY2040 and closes every year from FY2041 (about -$465B in FY2056)
-        self.assertTrue(all(alone[y] <= 0.05 for y in range(2041, 2057)))
-        self.assertTrue(all(alone[y] - ssp[y] <= 0.05 for y in range(2041, 2057)))
+        # Option D on G6 (DEC-2026-12-18-01) is paid partly by S23's quarter point (DEC-2026-12-18-02), a revision item, so
+        # without the revision items FY2041 falls about $2B short; it closes from FY2042 (FY2041 before). With #730's review
+        # fixes (the estate step's deduction on the gains tax paid and on its own scored path; GX on G6's change by year) FY2041 is
+        # about $7.3B short; it still closes from FY2042. With the NIH, NSF and Corps restores (DEC-2026-12-19-01, -03; about
+        # +$6.5B in FY2041) FY2041 is about $13.9B short; it still closes from FY2042. With the Corps' expansion, option C
+        # (DEC-2026-12-20-02; about +$4.4B of outlays in FY2041, plus interest) FY2041 is about $18.3B short; it still
+        # closes from FY2042.
+        self.assertTrue(all(alone[y] <= 0.05 for y in range(2042, 2057)))
+        self.assertTrue(alone[2041] < 20)
+        self.assertTrue(all(alone[y] - ssp[y] <= 0.05 for y in range(2042, 2057)))
         # The rate's own check, on the settlement before G24 B and PH-3 (step 7's package). Step 7 booked 3.80% as the
         # lowest closing rate and G16 B (DEC-2026-11-25-02) held it to FY2040; since December 1's S18 and S19 the step 7
         # package at 3.80% is about $35B short in FY2040 (about 4.0% would close it), which G24 B's room covers in the booked

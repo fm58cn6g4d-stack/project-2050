@@ -61,7 +61,7 @@ class Registry(unittest.TestCase):
     def test_plan_values_are_the_booked_ones(self):
         # the values the design and the decisions name, read from the files that book them
         for (lv, p), v in {("VAT", "rate"): 2.88, ("VAT", "rebate"): 150, ("VAT", "start"): 2035,
-                           ("SURTAX", "points"): 3, ("SURTAX", "start"): 2037, ("CORP-RATE", "rate"): 28,
+                           ("SURTAX", "points"): 3.25, ("SURTAX", "start"): 2037, ("CORP-RATE", "rate"): 28,
                            ("SS-PAYROLL", "rate"): 12.4, ("MEDICARE-PAYROLL", "rate"): 2.9,
                            ("G11-TIERS", "band"): 0.04, ("G11-TIERS", "tier"): 0.065, ("G11-TIERS", "start"): 2031,
                            ("EDU-FUND-RATE", "rate"): 1.65, ("CHILD-BENEFIT", "amount_6_17"): 300,
@@ -165,7 +165,8 @@ class NoEditsIsTheBookedPlan(unittest.TestCase):
         net = lambda y: 7.5 * hs2[y] / hs2[2040]   # noqa: E731  one added point netted, on HS2's path
         gross = lambda y: BOOKED[("SETTLEMENT-S14", "rec")][y] + BOOKED[("SETTLEMENT-S23", "rec")][y]   # noqa: E731
         for y in (2037, 2040, 2050):
-            self.assertAlmostEqual(d[y], -gross(y) / 3 + net(y), places=9)
+            # 4 points from the booked 3.25 (DEC-2026-12-18-02): three quarters of a point, each netted as before
+            self.assertAlmostEqual(d[y], 0.75 * (-gross(y) / 3.25 + net(y)), places=9)
 
     def test_a_later_start_shifts_the_path(self):
         r = row("CHILD-BENEFIT", "FAM-1.start")
@@ -212,11 +213,16 @@ class Thresholds(unittest.TestCase):
         for lv, line in (("C43-BRACKET", "c43"), ("HS3-GAINS", "hs3")):
             b = row(lv, "line")["per_unit_basis"]
             r = res[line]
-            self.assertIn("about $%.0fB in FY2040" % r["model"][1], b, lv)
-            self.assertIn("booked $%.1fB (%+.0f%%)" % (r["booked"], 100 * r["off"]), b, lv)
+            c = r["cal"]
+            self.assertIn("the booked $%.1fB in FY2040 is " % r["booked"], b, lv)
+            self.assertIn({"inside": "inside that range", "above": "above the top of that range"}[r["vs_cal"]], b, lv)
+            self.assertIn("#717's check", b, lv)
+            self.assertIn("%.0f" % c["hi"], b, lv)
+            self.assertNotIn("under-booked", b.lower(), lv)
+            self.assertNotIn("%+.0f%%" % (100 * r["off"]), b, lv)   # no more "-62%" / "-82%" against the textbook figure
         self.assertIn("A lower line likely raises more than shown", row("HS3-GAINS", "line")["per_unit_basis"])
         self.assertIn("can understate gains' realization response", row("HS3-GAINS", "line")["per_unit_basis"])
-        self.assertNotIn("IRS data put this line", row("SURTAX", "line_irs")["per_unit_basis"])   # the surtax reproduces
+        self.assertNotIn("#717's check", row("SURTAX", "line_irs")["per_unit_basis"])   # the surtax reproduces
 
     def test_the_page_and_the_reference_interpolate_alike(self):
         sh = LV.threshold_share(row("HS3-GAINS", "line"), 1_000_000)
