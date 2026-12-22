@@ -1,6 +1,6 @@
 # Climate: where the money comes from, reconciliation or annual appropriations
 
-Role: for each climate provision, whether its money is meant to be enacted once in a reconciliation act (mandatory spending, a tax credit or a fee) or appropriated each year in the ordinary appropriations bills, and from which year. Reflects Espen's answers of December 22 (`climate-decisions-2026-12-22.md`). Sources: the clean power and transportation specifications' vehicle tables, and `models/data/inputs/ledger-bills.csv` (the "rail" column). Agent-Author: claude-code session_01UQzgBt2tbuQNVWrXeVfNgW.
+Role: for each climate provision, whether its money is meant to be enacted once in a reconciliation act (mandatory spending, a tax credit or a fee) or appropriated each year in the ordinary appropriations bills, and from which year. Reflects Espen's answers of December 22 (`climate-decisions-2026-12-22.md`). Sources: the clean power and transportation specifications' vehicle tables, and `models/data/inputs/ledger-bills.csv` (the "rail" column). Agent-Author: claude-code session_01UQzgBt2tbuQNVWrXeVfNgW. Status: a working map for the booking and the clean-up that follow Espen's answers; nothing in it is booked or decided beyond those answers. Rechecked against `main` at 9c9cbc4 on December 22: the ledger rails in part 4 are as stated (every row named is still on R2, CLI-7 on FLOOR); changed lines are marked *(December 22)*.
 
 **Two kinds of money**
 - **Reconciliation:** enacted once, and paid every year without another vote: mandatory spending, tax credits and fees. The Byrd rule lets reconciliation carry only things that change spending or revenue, plus the terms that decide how much is paid.
@@ -17,7 +17,7 @@ Where this map differs from the ledger, the ledger is the one to fix (part 4).
 | The automatic bill credit (CLI-5H.01, .02), *moved from R3 (Dec 22)* | Mandatory, about $8B a year on top of LIHEAP's base | Winter 2029-30 (FY2030) |
 | The LIHEAP backstop, *new (Dec 22)* | Mandatory, paid only if appropriations fall below the restored level | FY2030 |
 | Bill protection (CLI-5L.01), *moved from R2 (Dec 22)* | Mandatory | FY2030 |
-| Power and storage credits, 45Y and 48E (part of CLI-1A), *moved from R2 for projects starting construction after enactment (Dec 22; to be priced)* | Tax credits (direct pay counts as outlays) | Enactment, 2029 |
+| Power and storage credits, 45Y and 48E (part of CLI-1A), *moved from R2 for projects starting construction after enactment (Dec 22; priced at about $13B over FY2030-39, mostly FY2030, `climate-r1-power-credits-pricing.md`)* | Tax credits (direct pay counts as outlays) | Enactment, 2029 |
 | The worker transition guarantee (CLI-11.01 to .08), *moved from R3 (Dec 22)* | Mandatory; the general fund pays until the carbon fee starts | Job losses from enactment, 2029 |
 | Wage insurance (LAB-18), into which the guarantee is written | Mandatory | 2029 |
 | The methane fee (REV-C3.01), *moved from R3 (Dec 22)* | Revenue, charged on emissions from January 1, 2030; EPA's running costs as a small mandatory appropriation (working choice) | Calendar 2030 |
@@ -81,7 +81,7 @@ These have a program law (in a reconciliation act or a regular-order bill). The 
 | CLI-11 (guarantee) | R2 | R1 |
 | LAB-18 (wage insurance) | R2 | R1, per the labor specification (check) |
 | REV-C3 (methane fee) | Inside CLI-5's financing, R3 | Its own receipts row, R1, from calendar 2030 |
-| CLI-1 (credits) | R2 | R2, plus a new R1 row for the 45Y and 48E restoration, once priced |
+| CLI-1 (credits) | R2 | R2, plus a new R1 row for the 45Y and 48E restoration (*December 22:* priced, about $13B, range $13-54B) |
 | CLI-7 (disaster permanent pieces) | FLOOR, with $78B of money | Split: premium help R2; the mitigation share annual appropriations; the rules FLOOR |
 | CLI-10 (second tranche, builder) | R2 | R3, per the specification, plus the builder's start (part 3, item 1) |
 | CLI-3A, CLI-7, CLI-10, LAB-8 | Rails differ from the specifications | See `climate-inconsistencies-2026-12-17.md`, part 2 |
