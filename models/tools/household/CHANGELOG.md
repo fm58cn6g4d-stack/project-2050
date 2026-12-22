@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-household`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.26.0 (2026-12-22)
+
+The December 22 climate answers (`climate_r1_booking.py`): two new E rows in Q-G, CLI5H1 (the bill credit's first winter, on the low-income energy key) and CLI1HC (25C for tax year 2029, on the household clean-credit key), and CLI11 carries the guarantee's 2029 cohort (CLI-11R1). CLI-1R1 and CLI-5HA are public, with no household key. No code or interface change.
+- **Results:** see the regenerated `results.md`; the household tests (A2, B3, F2) are reported in the PR's cost line.
+
 ## 0.25.0 (2026-12-21)
 
 The consultation staff (`DEC-2026-12-21-04`): the snapshot ledger carries XP-ESA-CONSULT and XP-NMFS-PERMIT (ESA consultation and NOAA Fisheries' permitting staff). They are public goods with no household key, so no household line moves. No code or interface change.

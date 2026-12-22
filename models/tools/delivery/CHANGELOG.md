@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-delivery`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.23.0 (2026-12-22)
+
+The December 22 climate answers (`climate_r1_booking.py`): the whole budget the model reads carries CLI-5H1, CLI-1R1, CLI-11R1, CLI-5HA and CLI-1HC, and two FY2029 lines (CLI-11R1, CLI-5HA), sorted in `spending_sort.csv`: payments to households (the first winter, the 2029 cohort, 25C), public pay (HHS's LIHEAP office), and the R1 power credits mostly as income to owners (the energy model finds they add no building in 2029). No code or interface change.
+- **Results:** staffing and capacity paths unchanged; the economy block's outlays follow the plan (about $18.5B more in FY2030).
+
 ## 0.22.0 (2026-12-21)
 
 The consultation staff (`DEC-2026-12-21-04`): the whole budget the model reads carries XP-ESA-CONSULT and XP-NMFS-PERMIT, about $0.25B in FY2040, sorted in `spending_sort.csv` as public pay (the services' consultation biologists). No code or interface change.
