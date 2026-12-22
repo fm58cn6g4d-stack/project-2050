@@ -73,7 +73,7 @@ FEES,norm,,1,1,1,1,1,1,1,1,1,1,the E standard: the row's booked FY2030-39 path (
 LAB10,norm,,0.1791,0.3718,0.5787,0.8007,0.831,0.8624,0.8949,0.9287,0.9637,1,the E standard: the row's booked FY2030-39 path (household_reconciliation.py write_d3)
 HLT10,norm,,0,0,0,0,0,0,0.5774,0.8298,0.9165,1,the E standard: the row's booked FY2030-39 path (household_reconciliation.py write_d3)
 NSC10,norm,,1,1,1,1,1,1,1,1,1,1,the E standard: the row's booked FY2030-39 path (household_reconciliation.py write_d3)
-CLI11,norm,,0.5851,0.716,0.8213,0.913,1,0.7744,0.5352,0.4849,0.4294,0.3689,the E standard: the row's booked FY2030-39 path (household_reconciliation.py write_d3)
+CLI11,norm,,0.5208,0.7039,0.813,0.9087,1,0.7736,0.5338,0.4857,0.4329,0.3745,the E standard: the row's booked FY2030-39 path (household_reconciliation.py write_d3)
 MW,norm,,0.04634,0.1383,0.2641,0.4244,0.6134,0.8286,0.9031,0.9335,0.9662,1,LAB-4's steps from January 2030 on the fiscal-year blend (min_wage_household.py)
 MWc,norm,,0.04445,0.1336,0.2571,0.4175,0.6087,0.8277,0.9032,0.9335,0.9662,1,LAB-4's steps from January 2030 on the fiscal-year blend (min_wage_household.py)
 VATPs,norm,,0,0,0,0,0,0.4312,0.8949,0.9287,0.9637,1,C5: item S20's booked FY2030-39 path (settlement_booking.py write_d3)

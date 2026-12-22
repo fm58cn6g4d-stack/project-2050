@@ -8,7 +8,7 @@ mixed,2029,FY2029 line: HLT-4 (fiscal-fy2029.csv),0,1.5,1.5
 mixed,2029,FY2029 line: DEM-11 (fiscal-fy2029.csv),0,0.9,0.9
 mixed,2029,FY2029 line: LAB-8L (fiscal-fy2029.csv),0,0.15,0.15
 mixed,2029,FY2029 line: CLI-14P (fiscal-fy2029.csv),0,0.3,0.3
-mixed,2029,FY2029 line: CLI-11R1 (fiscal-fy2029.csv),0,0.63,0.63
+mixed,2029,FY2029 line: CLI-11R1 (fiscal-fy2029.csv),0,0.46,0.46
 mixed,2029,FY2029 line: CLI-5HA (fiscal-fy2029.csv),0,0.02,0.02
 mixed,2030,HLT-1,0,64.5,64.5
 mixed,2030,HLT-1E,0,98.145,98.145
@@ -80,7 +80,7 @@ mixed,2030,XP-ESA-CONSULT,0,0.15,0.15
 mixed,2030,XP-NMFS-PERMIT,0,0.019,0.019
 mixed,2030,CLI-5H1,0,8.0,8.0
 mixed,2030,CLI-1R1,0,6.84,6.84
-mixed,2030,CLI-11R1,0,0.62,0.62
+mixed,2030,CLI-11R1,0,0.451,0.451
 mixed,2030,CLI-5HA,0,0.022,0.022
 mixed,2030,CLI-1HC,0,3.0,3.0
 mixed,2030,G1,87.998,0,-87.998
@@ -207,7 +207,7 @@ mixed,2031,XP-CORPS-BLD,0,0.986,0.986
 mixed,2031,XP-ESA-CONSULT,0,0.15,0.15
 mixed,2031,XP-NMFS-PERMIT,0,0.039,0.039
 mixed,2031,CLI-1R1,0,0.71,0.71
-mixed,2031,CLI-11R1,0,0.196,0.196
+mixed,2031,CLI-11R1,0,0.143,0.143
 mixed,2031,CLI-5HA,0,0.022,0.022
 mixed,2031,G1,90.97,0,-90.97
 mixed,2031,H1b,42.962,0,-42.962
@@ -343,7 +343,7 @@ mixed,2032,XP-CORPS-BLD,0,2.06,2.06
 mixed,2032,XP-ESA-CONSULT,0,0.153,0.153
 mixed,2032,XP-NMFS-PERMIT,0,0.06,0.06
 mixed,2032,CLI-1R1,0,0.66,0.66
-mixed,2032,CLI-11R1,0,0.175,0.175
+mixed,2032,CLI-11R1,0,0.127,0.127
 mixed,2032,CLI-5HA,0,0.023,0.023
 mixed,2032,G1,94.011,0,-94.011
 mixed,2032,H1b,44.617,0,-44.617
@@ -483,7 +483,7 @@ mixed,2033,XP-CORPS-BLD,0,2.998,2.998
 mixed,2033,XP-ESA-CONSULT,0,0.156,0.156
 mixed,2033,XP-NMFS-PERMIT,0,0.061,0.061
 mixed,2033,CLI-1R1,0,0.65,0.65
-mixed,2033,CLI-11R1,0,0.153,0.153
+mixed,2033,CLI-11R1,0,0.111,0.111
 mixed,2033,CLI-5HA,0,0.023,0.023
 mixed,2033,G1,96.954,0,-96.954
 mixed,2033,H1b,46.472,0,-46.472
@@ -623,7 +623,7 @@ mixed,2034,XP-CORPS-BLD,0,3.536,3.536
 mixed,2034,XP-ESA-CONSULT,0,0.159,0.159
 mixed,2034,XP-NMFS-PERMIT,0,0.062,0.062
 mixed,2034,CLI-1R1,0,0.65,0.65
-mixed,2034,CLI-11R1,0,0.13,0.13
+mixed,2034,CLI-11R1,0,0.095,0.095
 mixed,2034,CLI-5HA,0,0.024,0.024
 mixed,2034,G1,99.377,0,-99.377
 mixed,2034,H1b,48.443,0,-48.443
@@ -763,7 +763,7 @@ mixed,2035,XP-CORPS-BLD,0,3.73,3.73
 mixed,2035,XP-ESA-CONSULT,0,0.162,0.162
 mixed,2035,XP-NMFS-PERMIT,0,0.063,0.063
 mixed,2035,CLI-1R1,0,0.65,0.65
-mixed,2035,CLI-11R1,0,0.106,0.106
+mixed,2035,CLI-11R1,0,0.077,0.077
 mixed,2035,CLI-5HA,0,0.024,0.024
 mixed,2035,G1,101.744,0,-101.744
 mixed,2035,H1a,37.337,0,-37.337
@@ -913,7 +913,7 @@ mixed,2036,XP-CORPS-BLD,0,3.804,3.804
 mixed,2036,XP-ESA-CONSULT,0,0.165,0.165
 mixed,2036,XP-NMFS-PERMIT,0,0.065,0.065
 mixed,2036,CLI-1R1,0,0.66,0.66
-mixed,2036,CLI-11R1,0,0.081,0.081
+mixed,2036,CLI-11R1,0,0.059,0.059
 mixed,2036,CLI-5HA,0,0.025,0.025
 mixed,2036,G1,106.12,0,-106.12
 mixed,2036,H1a,51.667,0,-51.667
@@ -1063,7 +1063,7 @@ mixed,2037,XP-CORPS-BLD,0,3.882,3.882
 mixed,2037,XP-ESA-CONSULT,0,0.169,0.169
 mixed,2037,XP-NMFS-PERMIT,0,0.066,0.066
 mixed,2037,CLI-1R1,0,0.67,0.67
-mixed,2037,CLI-11R1,0,0.055,0.055
+mixed,2037,CLI-11R1,0,0.04,0.04
 mixed,2037,CLI-5HA,0,0.025,0.025
 mixed,2037,G1,109.823,0,-109.823
 mixed,2037,H1a,53.615,0,-53.615
@@ -1218,7 +1218,7 @@ mixed,2038,XP-CORPS-REG,0,0.154,0.154
 mixed,2038,XP-CORPS-BLD,0,3.966,3.966
 mixed,2038,XP-ESA-CONSULT,0,0.173,0.173
 mixed,2038,XP-NMFS-PERMIT,0,0.068,0.068
-mixed,2038,CLI-11R1,0,0.028,0.028
+mixed,2038,CLI-11R1,0,0.021,0.021
 mixed,2038,CLI-5HA,0,0.026,0.026
 mixed,2038,G1,113.782,0,-113.782
 mixed,2038,H1a,55.642,0,-55.642
@@ -3966,7 +3966,7 @@ mixed_before_settlement,2029,FY2029 line: HLT-4 (fiscal-fy2029.csv),0,1.5,1.5
 mixed_before_settlement,2029,FY2029 line: DEM-11 (fiscal-fy2029.csv),0,0.9,0.9
 mixed_before_settlement,2029,FY2029 line: LAB-8L (fiscal-fy2029.csv),0,0.15,0.15
 mixed_before_settlement,2029,FY2029 line: CLI-14P (fiscal-fy2029.csv),0,0.3,0.3
-mixed_before_settlement,2029,FY2029 line: CLI-11R1 (fiscal-fy2029.csv),0,0.63,0.63
+mixed_before_settlement,2029,FY2029 line: CLI-11R1 (fiscal-fy2029.csv),0,0.46,0.46
 mixed_before_settlement,2029,FY2029 line: CLI-5HA (fiscal-fy2029.csv),0,0.02,0.02
 mixed_before_settlement,2030,HLT-1,0,64.5,64.5
 mixed_before_settlement,2030,HLT-1E,0,98.145,98.145
@@ -4038,7 +4038,7 @@ mixed_before_settlement,2030,XP-ESA-CONSULT,0,0.15,0.15
 mixed_before_settlement,2030,XP-NMFS-PERMIT,0,0.019,0.019
 mixed_before_settlement,2030,CLI-5H1,0,8.0,8.0
 mixed_before_settlement,2030,CLI-1R1,0,6.84,6.84
-mixed_before_settlement,2030,CLI-11R1,0,0.62,0.62
+mixed_before_settlement,2030,CLI-11R1,0,0.451,0.451
 mixed_before_settlement,2030,CLI-5HA,0,0.022,0.022
 mixed_before_settlement,2030,CLI-1HC,0,3.0,3.0
 mixed_before_settlement,2030,G1,87.998,0,-87.998
@@ -4164,7 +4164,7 @@ mixed_before_settlement,2031,XP-CORPS-BLD,0,0.986,0.986
 mixed_before_settlement,2031,XP-ESA-CONSULT,0,0.15,0.15
 mixed_before_settlement,2031,XP-NMFS-PERMIT,0,0.039,0.039
 mixed_before_settlement,2031,CLI-1R1,0,0.71,0.71
-mixed_before_settlement,2031,CLI-11R1,0,0.196,0.196
+mixed_before_settlement,2031,CLI-11R1,0,0.143,0.143
 mixed_before_settlement,2031,CLI-5HA,0,0.022,0.022
 mixed_before_settlement,2031,G1,90.97,0,-90.97
 mixed_before_settlement,2031,H1b,42.962,0,-42.962
@@ -4295,7 +4295,7 @@ mixed_before_settlement,2032,XP-CORPS-BLD,0,2.06,2.06
 mixed_before_settlement,2032,XP-ESA-CONSULT,0,0.153,0.153
 mixed_before_settlement,2032,XP-NMFS-PERMIT,0,0.06,0.06
 mixed_before_settlement,2032,CLI-1R1,0,0.66,0.66
-mixed_before_settlement,2032,CLI-11R1,0,0.175,0.175
+mixed_before_settlement,2032,CLI-11R1,0,0.127,0.127
 mixed_before_settlement,2032,CLI-5HA,0,0.023,0.023
 mixed_before_settlement,2032,G1,94.011,0,-94.011
 mixed_before_settlement,2032,H1b,44.617,0,-44.617
@@ -4430,7 +4430,7 @@ mixed_before_settlement,2033,XP-CORPS-BLD,0,2.998,2.998
 mixed_before_settlement,2033,XP-ESA-CONSULT,0,0.156,0.156
 mixed_before_settlement,2033,XP-NMFS-PERMIT,0,0.061,0.061
 mixed_before_settlement,2033,CLI-1R1,0,0.65,0.65
-mixed_before_settlement,2033,CLI-11R1,0,0.153,0.153
+mixed_before_settlement,2033,CLI-11R1,0,0.111,0.111
 mixed_before_settlement,2033,CLI-5HA,0,0.023,0.023
 mixed_before_settlement,2033,G1,96.954,0,-96.954
 mixed_before_settlement,2033,H1b,46.472,0,-46.472
@@ -4565,7 +4565,7 @@ mixed_before_settlement,2034,XP-CORPS-BLD,0,3.536,3.536
 mixed_before_settlement,2034,XP-ESA-CONSULT,0,0.159,0.159
 mixed_before_settlement,2034,XP-NMFS-PERMIT,0,0.062,0.062
 mixed_before_settlement,2034,CLI-1R1,0,0.65,0.65
-mixed_before_settlement,2034,CLI-11R1,0,0.13,0.13
+mixed_before_settlement,2034,CLI-11R1,0,0.095,0.095
 mixed_before_settlement,2034,CLI-5HA,0,0.024,0.024
 mixed_before_settlement,2034,G1,99.377,0,-99.377
 mixed_before_settlement,2034,H1b,48.443,0,-48.443
@@ -4700,7 +4700,7 @@ mixed_before_settlement,2035,XP-CORPS-BLD,0,3.73,3.73
 mixed_before_settlement,2035,XP-ESA-CONSULT,0,0.162,0.162
 mixed_before_settlement,2035,XP-NMFS-PERMIT,0,0.063,0.063
 mixed_before_settlement,2035,CLI-1R1,0,0.65,0.65
-mixed_before_settlement,2035,CLI-11R1,0,0.106,0.106
+mixed_before_settlement,2035,CLI-11R1,0,0.077,0.077
 mixed_before_settlement,2035,CLI-5HA,0,0.024,0.024
 mixed_before_settlement,2035,G1,101.744,0,-101.744
 mixed_before_settlement,2035,H1a,37.337,0,-37.337
@@ -4837,7 +4837,7 @@ mixed_before_settlement,2036,XP-CORPS-BLD,0,3.804,3.804
 mixed_before_settlement,2036,XP-ESA-CONSULT,0,0.165,0.165
 mixed_before_settlement,2036,XP-NMFS-PERMIT,0,0.065,0.065
 mixed_before_settlement,2036,CLI-1R1,0,0.66,0.66
-mixed_before_settlement,2036,CLI-11R1,0,0.081,0.081
+mixed_before_settlement,2036,CLI-11R1,0,0.059,0.059
 mixed_before_settlement,2036,CLI-5HA,0,0.025,0.025
 mixed_before_settlement,2036,G1,106.12,0,-106.12
 mixed_before_settlement,2036,H1a,51.667,0,-51.667
@@ -4972,7 +4972,7 @@ mixed_before_settlement,2037,XP-CORPS-BLD,0,3.882,3.882
 mixed_before_settlement,2037,XP-ESA-CONSULT,0,0.169,0.169
 mixed_before_settlement,2037,XP-NMFS-PERMIT,0,0.066,0.066
 mixed_before_settlement,2037,CLI-1R1,0,0.67,0.67
-mixed_before_settlement,2037,CLI-11R1,0,0.055,0.055
+mixed_before_settlement,2037,CLI-11R1,0,0.04,0.04
 mixed_before_settlement,2037,CLI-5HA,0,0.025,0.025
 mixed_before_settlement,2037,G1,109.823,0,-109.823
 mixed_before_settlement,2037,H1a,53.615,0,-53.615
@@ -5106,7 +5106,7 @@ mixed_before_settlement,2038,XP-CORPS-REG,0,0.154,0.154
 mixed_before_settlement,2038,XP-CORPS-BLD,0,3.966,3.966
 mixed_before_settlement,2038,XP-ESA-CONSULT,0,0.173,0.173
 mixed_before_settlement,2038,XP-NMFS-PERMIT,0,0.068,0.068
-mixed_before_settlement,2038,CLI-11R1,0,0.028,0.028
+mixed_before_settlement,2038,CLI-11R1,0,0.021,0.021
 mixed_before_settlement,2038,CLI-5HA,0,0.026,0.026
 mixed_before_settlement,2038,G1,113.782,0,-113.782
 mixed_before_settlement,2038,H1a,55.642,0,-55.642
@@ -7459,7 +7459,7 @@ larger_payroll,2029,FY2029 line: HLT-4 (fiscal-fy2029.csv),0,1.5,1.5
 larger_payroll,2029,FY2029 line: DEM-11 (fiscal-fy2029.csv),0,0.9,0.9
 larger_payroll,2029,FY2029 line: LAB-8L (fiscal-fy2029.csv),0,0.15,0.15
 larger_payroll,2029,FY2029 line: CLI-14P (fiscal-fy2029.csv),0,0.3,0.3
-larger_payroll,2029,FY2029 line: CLI-11R1 (fiscal-fy2029.csv),0,0.63,0.63
+larger_payroll,2029,FY2029 line: CLI-11R1 (fiscal-fy2029.csv),0,0.46,0.46
 larger_payroll,2029,FY2029 line: CLI-5HA (fiscal-fy2029.csv),0,0.02,0.02
 larger_payroll,2030,HLT-1,0,64.5,64.5
 larger_payroll,2030,HLT-1E,0,98.145,98.145
@@ -7531,7 +7531,7 @@ larger_payroll,2030,XP-ESA-CONSULT,0,0.15,0.15
 larger_payroll,2030,XP-NMFS-PERMIT,0,0.019,0.019
 larger_payroll,2030,CLI-5H1,0,8.0,8.0
 larger_payroll,2030,CLI-1R1,0,6.84,6.84
-larger_payroll,2030,CLI-11R1,0,0.62,0.62
+larger_payroll,2030,CLI-11R1,0,0.451,0.451
 larger_payroll,2030,CLI-5HA,0,0.022,0.022
 larger_payroll,2030,CLI-1HC,0,3.0,3.0
 larger_payroll,2030,G1,87.998,0,-87.998
@@ -7658,7 +7658,7 @@ larger_payroll,2031,XP-CORPS-BLD,0,0.986,0.986
 larger_payroll,2031,XP-ESA-CONSULT,0,0.15,0.15
 larger_payroll,2031,XP-NMFS-PERMIT,0,0.039,0.039
 larger_payroll,2031,CLI-1R1,0,0.71,0.71
-larger_payroll,2031,CLI-11R1,0,0.196,0.196
+larger_payroll,2031,CLI-11R1,0,0.143,0.143
 larger_payroll,2031,CLI-5HA,0,0.022,0.022
 larger_payroll,2031,G1,90.97,0,-90.97
 larger_payroll,2031,H1b,42.962,0,-42.962
@@ -7794,7 +7794,7 @@ larger_payroll,2032,XP-CORPS-BLD,0,2.06,2.06
 larger_payroll,2032,XP-ESA-CONSULT,0,0.153,0.153
 larger_payroll,2032,XP-NMFS-PERMIT,0,0.06,0.06
 larger_payroll,2032,CLI-1R1,0,0.66,0.66
-larger_payroll,2032,CLI-11R1,0,0.175,0.175
+larger_payroll,2032,CLI-11R1,0,0.127,0.127
 larger_payroll,2032,CLI-5HA,0,0.023,0.023
 larger_payroll,2032,G1,94.011,0,-94.011
 larger_payroll,2032,H1b,44.617,0,-44.617
@@ -7934,7 +7934,7 @@ larger_payroll,2033,XP-CORPS-BLD,0,2.998,2.998
 larger_payroll,2033,XP-ESA-CONSULT,0,0.156,0.156
 larger_payroll,2033,XP-NMFS-PERMIT,0,0.061,0.061
 larger_payroll,2033,CLI-1R1,0,0.65,0.65
-larger_payroll,2033,CLI-11R1,0,0.153,0.153
+larger_payroll,2033,CLI-11R1,0,0.111,0.111
 larger_payroll,2033,CLI-5HA,0,0.023,0.023
 larger_payroll,2033,G1,96.954,0,-96.954
 larger_payroll,2033,H1b,46.472,0,-46.472
@@ -8075,7 +8075,7 @@ larger_payroll,2034,XP-CORPS-BLD,0,3.536,3.536
 larger_payroll,2034,XP-ESA-CONSULT,0,0.159,0.159
 larger_payroll,2034,XP-NMFS-PERMIT,0,0.062,0.062
 larger_payroll,2034,CLI-1R1,0,0.65,0.65
-larger_payroll,2034,CLI-11R1,0,0.13,0.13
+larger_payroll,2034,CLI-11R1,0,0.095,0.095
 larger_payroll,2034,CLI-5HA,0,0.024,0.024
 larger_payroll,2034,G1,99.377,0,-99.377
 larger_payroll,2034,H1b,48.443,0,-48.443
@@ -8216,7 +8216,7 @@ larger_payroll,2035,XP-CORPS-BLD,0,3.73,3.73
 larger_payroll,2035,XP-ESA-CONSULT,0,0.162,0.162
 larger_payroll,2035,XP-NMFS-PERMIT,0,0.063,0.063
 larger_payroll,2035,CLI-1R1,0,0.65,0.65
-larger_payroll,2035,CLI-11R1,0,0.106,0.106
+larger_payroll,2035,CLI-11R1,0,0.077,0.077
 larger_payroll,2035,CLI-5HA,0,0.024,0.024
 larger_payroll,2035,G1,101.744,0,-101.744
 larger_payroll,2035,H1a,37.337,0,-37.337
@@ -8367,7 +8367,7 @@ larger_payroll,2036,XP-CORPS-BLD,0,3.804,3.804
 larger_payroll,2036,XP-ESA-CONSULT,0,0.165,0.165
 larger_payroll,2036,XP-NMFS-PERMIT,0,0.065,0.065
 larger_payroll,2036,CLI-1R1,0,0.66,0.66
-larger_payroll,2036,CLI-11R1,0,0.081,0.081
+larger_payroll,2036,CLI-11R1,0,0.059,0.059
 larger_payroll,2036,CLI-5HA,0,0.025,0.025
 larger_payroll,2036,G1,106.12,0,-106.12
 larger_payroll,2036,H1a,51.667,0,-51.667
@@ -8517,7 +8517,7 @@ larger_payroll,2037,XP-CORPS-BLD,0,3.882,3.882
 larger_payroll,2037,XP-ESA-CONSULT,0,0.169,0.169
 larger_payroll,2037,XP-NMFS-PERMIT,0,0.066,0.066
 larger_payroll,2037,CLI-1R1,0,0.67,0.67
-larger_payroll,2037,CLI-11R1,0,0.055,0.055
+larger_payroll,2037,CLI-11R1,0,0.04,0.04
 larger_payroll,2037,CLI-5HA,0,0.025,0.025
 larger_payroll,2037,G1,109.823,0,-109.823
 larger_payroll,2037,H1a,53.615,0,-53.615
@@ -8672,7 +8672,7 @@ larger_payroll,2038,XP-CORPS-REG,0,0.154,0.154
 larger_payroll,2038,XP-CORPS-BLD,0,3.966,3.966
 larger_payroll,2038,XP-ESA-CONSULT,0,0.173,0.173
 larger_payroll,2038,XP-NMFS-PERMIT,0,0.068,0.068
-larger_payroll,2038,CLI-11R1,0,0.028,0.028
+larger_payroll,2038,CLI-11R1,0,0.021,0.021
 larger_payroll,2038,CLI-5HA,0,0.026,0.026
 larger_payroll,2038,G1,113.782,0,-113.782
 larger_payroll,2038,H1a,55.642,0,-55.642
@@ -11419,7 +11419,7 @@ mixed_downside,2029,FY2029 line: HLT-4 (fiscal-fy2029.csv),0,1.5,1.5
 mixed_downside,2029,FY2029 line: DEM-11 (fiscal-fy2029.csv),0,0.9,0.9
 mixed_downside,2029,FY2029 line: LAB-8L (fiscal-fy2029.csv),0,0.15,0.15
 mixed_downside,2029,FY2029 line: CLI-14P (fiscal-fy2029.csv),0,0.3,0.3
-mixed_downside,2029,FY2029 line: CLI-11R1 (fiscal-fy2029.csv),0,0.63,0.63
+mixed_downside,2029,FY2029 line: CLI-11R1 (fiscal-fy2029.csv),0,0.46,0.46
 mixed_downside,2029,FY2029 line: CLI-5HA (fiscal-fy2029.csv),0,0.02,0.02
 mixed_downside,2030,HLT-1,0,64.5,64.5
 mixed_downside,2030,HLT-1E,0,98.145,98.145
@@ -11491,7 +11491,7 @@ mixed_downside,2030,XP-ESA-CONSULT,0,0.15,0.15
 mixed_downside,2030,XP-NMFS-PERMIT,0,0.019,0.019
 mixed_downside,2030,CLI-5H1,0,8.0,8.0
 mixed_downside,2030,CLI-1R1,0,6.84,6.84
-mixed_downside,2030,CLI-11R1,0,0.62,0.62
+mixed_downside,2030,CLI-11R1,0,0.451,0.451
 mixed_downside,2030,CLI-5HA,0,0.022,0.022
 mixed_downside,2030,CLI-1HC,0,3.0,3.0
 mixed_downside,2030,G1,87.998,0,-87.998
@@ -11619,7 +11619,7 @@ mixed_downside,2031,XP-CORPS-BLD,0,0.986,0.986
 mixed_downside,2031,XP-ESA-CONSULT,0,0.15,0.15
 mixed_downside,2031,XP-NMFS-PERMIT,0,0.039,0.039
 mixed_downside,2031,CLI-1R1,0,0.71,0.71
-mixed_downside,2031,CLI-11R1,0,0.196,0.196
+mixed_downside,2031,CLI-11R1,0,0.143,0.143
 mixed_downside,2031,CLI-5HA,0,0.022,0.022
 mixed_downside,2031,G1,90.97,0,-90.97
 mixed_downside,2031,H1b,42.962,0,-42.962
@@ -11756,7 +11756,7 @@ mixed_downside,2032,XP-CORPS-BLD,0,2.06,2.06
 mixed_downside,2032,XP-ESA-CONSULT,0,0.153,0.153
 mixed_downside,2032,XP-NMFS-PERMIT,0,0.06,0.06
 mixed_downside,2032,CLI-1R1,0,0.66,0.66
-mixed_downside,2032,CLI-11R1,0,0.175,0.175
+mixed_downside,2032,CLI-11R1,0,0.127,0.127
 mixed_downside,2032,CLI-5HA,0,0.023,0.023
 mixed_downside,2032,G1,94.011,0,-94.011
 mixed_downside,2032,H1b,44.617,0,-44.617
@@ -11897,7 +11897,7 @@ mixed_downside,2033,XP-CORPS-BLD,0,2.998,2.998
 mixed_downside,2033,XP-ESA-CONSULT,0,0.156,0.156
 mixed_downside,2033,XP-NMFS-PERMIT,0,0.061,0.061
 mixed_downside,2033,CLI-1R1,0,0.65,0.65
-mixed_downside,2033,CLI-11R1,0,0.153,0.153
+mixed_downside,2033,CLI-11R1,0,0.111,0.111
 mixed_downside,2033,CLI-5HA,0,0.023,0.023
 mixed_downside,2033,G1,96.954,0,-96.954
 mixed_downside,2033,H1b,46.472,0,-46.472
@@ -12038,7 +12038,7 @@ mixed_downside,2034,XP-CORPS-BLD,0,3.536,3.536
 mixed_downside,2034,XP-ESA-CONSULT,0,0.159,0.159
 mixed_downside,2034,XP-NMFS-PERMIT,0,0.062,0.062
 mixed_downside,2034,CLI-1R1,0,0.65,0.65
-mixed_downside,2034,CLI-11R1,0,0.13,0.13
+mixed_downside,2034,CLI-11R1,0,0.095,0.095
 mixed_downside,2034,CLI-5HA,0,0.024,0.024
 mixed_downside,2034,G1,99.377,0,-99.377
 mixed_downside,2034,H1b,48.443,0,-48.443
@@ -12179,7 +12179,7 @@ mixed_downside,2035,XP-CORPS-BLD,0,3.73,3.73
 mixed_downside,2035,XP-ESA-CONSULT,0,0.162,0.162
 mixed_downside,2035,XP-NMFS-PERMIT,0,0.063,0.063
 mixed_downside,2035,CLI-1R1,0,0.65,0.65
-mixed_downside,2035,CLI-11R1,0,0.106,0.106
+mixed_downside,2035,CLI-11R1,0,0.077,0.077
 mixed_downside,2035,CLI-5HA,0,0.024,0.024
 mixed_downside,2035,G1,101.744,0,-101.744
 mixed_downside,2035,H1a,37.337,0,-37.337
@@ -12330,7 +12330,7 @@ mixed_downside,2036,XP-CORPS-BLD,0,3.804,3.804
 mixed_downside,2036,XP-ESA-CONSULT,0,0.165,0.165
 mixed_downside,2036,XP-NMFS-PERMIT,0,0.065,0.065
 mixed_downside,2036,CLI-1R1,0,0.66,0.66
-mixed_downside,2036,CLI-11R1,0,0.081,0.081
+mixed_downside,2036,CLI-11R1,0,0.059,0.059
 mixed_downside,2036,CLI-5HA,0,0.025,0.025
 mixed_downside,2036,G1,106.12,0,-106.12
 mixed_downside,2036,H1a,51.667,0,-51.667
@@ -12481,7 +12481,7 @@ mixed_downside,2037,XP-CORPS-BLD,0,3.882,3.882
 mixed_downside,2037,XP-ESA-CONSULT,0,0.169,0.169
 mixed_downside,2037,XP-NMFS-PERMIT,0,0.066,0.066
 mixed_downside,2037,CLI-1R1,0,0.67,0.67
-mixed_downside,2037,CLI-11R1,0,0.055,0.055
+mixed_downside,2037,CLI-11R1,0,0.04,0.04
 mixed_downside,2037,CLI-5HA,0,0.025,0.025
 mixed_downside,2037,G1,109.823,0,-109.823
 mixed_downside,2037,H1a,53.615,0,-53.615
@@ -12637,7 +12637,7 @@ mixed_downside,2038,XP-CORPS-REG,0,0.154,0.154
 mixed_downside,2038,XP-CORPS-BLD,0,3.966,3.966
 mixed_downside,2038,XP-ESA-CONSULT,0,0.173,0.173
 mixed_downside,2038,XP-NMFS-PERMIT,0,0.068,0.068
-mixed_downside,2038,CLI-11R1,0,0.028,0.028
+mixed_downside,2038,CLI-11R1,0,0.021,0.021
 mixed_downside,2038,CLI-5HA,0,0.026,0.026
 mixed_downside,2038,G1,113.782,0,-113.782
 mixed_downside,2038,H1a,55.642,0,-55.642
@@ -15403,7 +15403,7 @@ mixed_all_debt_rate_plus1,2029,FY2029 line: HLT-4 (fiscal-fy2029.csv),0,1.5,1.5
 mixed_all_debt_rate_plus1,2029,FY2029 line: DEM-11 (fiscal-fy2029.csv),0,0.9,0.9
 mixed_all_debt_rate_plus1,2029,FY2029 line: LAB-8L (fiscal-fy2029.csv),0,0.15,0.15
 mixed_all_debt_rate_plus1,2029,FY2029 line: CLI-14P (fiscal-fy2029.csv),0,0.3,0.3
-mixed_all_debt_rate_plus1,2029,FY2029 line: CLI-11R1 (fiscal-fy2029.csv),0,0.63,0.63
+mixed_all_debt_rate_plus1,2029,FY2029 line: CLI-11R1 (fiscal-fy2029.csv),0,0.46,0.46
 mixed_all_debt_rate_plus1,2029,FY2029 line: CLI-5HA (fiscal-fy2029.csv),0,0.02,0.02
 mixed_all_debt_rate_plus1,2030,HLT-1,0,64.5,64.5
 mixed_all_debt_rate_plus1,2030,HLT-1E,0,98.145,98.145
@@ -15475,7 +15475,7 @@ mixed_all_debt_rate_plus1,2030,XP-ESA-CONSULT,0,0.15,0.15
 mixed_all_debt_rate_plus1,2030,XP-NMFS-PERMIT,0,0.019,0.019
 mixed_all_debt_rate_plus1,2030,CLI-5H1,0,8.0,8.0
 mixed_all_debt_rate_plus1,2030,CLI-1R1,0,6.84,6.84
-mixed_all_debt_rate_plus1,2030,CLI-11R1,0,0.62,0.62
+mixed_all_debt_rate_plus1,2030,CLI-11R1,0,0.451,0.451
 mixed_all_debt_rate_plus1,2030,CLI-5HA,0,0.022,0.022
 mixed_all_debt_rate_plus1,2030,CLI-1HC,0,3.0,3.0
 mixed_all_debt_rate_plus1,2030,G1,87.998,0,-87.998
@@ -15602,7 +15602,7 @@ mixed_all_debt_rate_plus1,2031,XP-CORPS-BLD,0,0.986,0.986
 mixed_all_debt_rate_plus1,2031,XP-ESA-CONSULT,0,0.15,0.15
 mixed_all_debt_rate_plus1,2031,XP-NMFS-PERMIT,0,0.039,0.039
 mixed_all_debt_rate_plus1,2031,CLI-1R1,0,0.71,0.71
-mixed_all_debt_rate_plus1,2031,CLI-11R1,0,0.196,0.196
+mixed_all_debt_rate_plus1,2031,CLI-11R1,0,0.143,0.143
 mixed_all_debt_rate_plus1,2031,CLI-5HA,0,0.022,0.022
 mixed_all_debt_rate_plus1,2031,G1,90.97,0,-90.97
 mixed_all_debt_rate_plus1,2031,H1b,42.962,0,-42.962
@@ -15738,7 +15738,7 @@ mixed_all_debt_rate_plus1,2032,XP-CORPS-BLD,0,2.06,2.06
 mixed_all_debt_rate_plus1,2032,XP-ESA-CONSULT,0,0.153,0.153
 mixed_all_debt_rate_plus1,2032,XP-NMFS-PERMIT,0,0.06,0.06
 mixed_all_debt_rate_plus1,2032,CLI-1R1,0,0.66,0.66
-mixed_all_debt_rate_plus1,2032,CLI-11R1,0,0.175,0.175
+mixed_all_debt_rate_plus1,2032,CLI-11R1,0,0.127,0.127
 mixed_all_debt_rate_plus1,2032,CLI-5HA,0,0.023,0.023
 mixed_all_debt_rate_plus1,2032,G1,94.011,0,-94.011
 mixed_all_debt_rate_plus1,2032,H1b,44.617,0,-44.617
@@ -15878,7 +15878,7 @@ mixed_all_debt_rate_plus1,2033,XP-CORPS-BLD,0,2.998,2.998
 mixed_all_debt_rate_plus1,2033,XP-ESA-CONSULT,0,0.156,0.156
 mixed_all_debt_rate_plus1,2033,XP-NMFS-PERMIT,0,0.061,0.061
 mixed_all_debt_rate_plus1,2033,CLI-1R1,0,0.65,0.65
-mixed_all_debt_rate_plus1,2033,CLI-11R1,0,0.153,0.153
+mixed_all_debt_rate_plus1,2033,CLI-11R1,0,0.111,0.111
 mixed_all_debt_rate_plus1,2033,CLI-5HA,0,0.023,0.023
 mixed_all_debt_rate_plus1,2033,G1,96.954,0,-96.954
 mixed_all_debt_rate_plus1,2033,H1b,46.472,0,-46.472
@@ -16018,7 +16018,7 @@ mixed_all_debt_rate_plus1,2034,XP-CORPS-BLD,0,3.536,3.536
 mixed_all_debt_rate_plus1,2034,XP-ESA-CONSULT,0,0.159,0.159
 mixed_all_debt_rate_plus1,2034,XP-NMFS-PERMIT,0,0.062,0.062
 mixed_all_debt_rate_plus1,2034,CLI-1R1,0,0.65,0.65
-mixed_all_debt_rate_plus1,2034,CLI-11R1,0,0.13,0.13
+mixed_all_debt_rate_plus1,2034,CLI-11R1,0,0.095,0.095
 mixed_all_debt_rate_plus1,2034,CLI-5HA,0,0.024,0.024
 mixed_all_debt_rate_plus1,2034,G1,99.377,0,-99.377
 mixed_all_debt_rate_plus1,2034,H1b,48.443,0,-48.443
@@ -16158,7 +16158,7 @@ mixed_all_debt_rate_plus1,2035,XP-CORPS-BLD,0,3.73,3.73
 mixed_all_debt_rate_plus1,2035,XP-ESA-CONSULT,0,0.162,0.162
 mixed_all_debt_rate_plus1,2035,XP-NMFS-PERMIT,0,0.063,0.063
 mixed_all_debt_rate_plus1,2035,CLI-1R1,0,0.65,0.65
-mixed_all_debt_rate_plus1,2035,CLI-11R1,0,0.106,0.106
+mixed_all_debt_rate_plus1,2035,CLI-11R1,0,0.077,0.077
 mixed_all_debt_rate_plus1,2035,CLI-5HA,0,0.024,0.024
 mixed_all_debt_rate_plus1,2035,G1,101.744,0,-101.744
 mixed_all_debt_rate_plus1,2035,H1a,37.337,0,-37.337
@@ -16308,7 +16308,7 @@ mixed_all_debt_rate_plus1,2036,XP-CORPS-BLD,0,3.804,3.804
 mixed_all_debt_rate_plus1,2036,XP-ESA-CONSULT,0,0.165,0.165
 mixed_all_debt_rate_plus1,2036,XP-NMFS-PERMIT,0,0.065,0.065
 mixed_all_debt_rate_plus1,2036,CLI-1R1,0,0.66,0.66
-mixed_all_debt_rate_plus1,2036,CLI-11R1,0,0.081,0.081
+mixed_all_debt_rate_plus1,2036,CLI-11R1,0,0.059,0.059
 mixed_all_debt_rate_plus1,2036,CLI-5HA,0,0.025,0.025
 mixed_all_debt_rate_plus1,2036,G1,106.12,0,-106.12
 mixed_all_debt_rate_plus1,2036,H1a,51.667,0,-51.667
@@ -16458,7 +16458,7 @@ mixed_all_debt_rate_plus1,2037,XP-CORPS-BLD,0,3.882,3.882
 mixed_all_debt_rate_plus1,2037,XP-ESA-CONSULT,0,0.169,0.169
 mixed_all_debt_rate_plus1,2037,XP-NMFS-PERMIT,0,0.066,0.066
 mixed_all_debt_rate_plus1,2037,CLI-1R1,0,0.67,0.67
-mixed_all_debt_rate_plus1,2037,CLI-11R1,0,0.055,0.055
+mixed_all_debt_rate_plus1,2037,CLI-11R1,0,0.04,0.04
 mixed_all_debt_rate_plus1,2037,CLI-5HA,0,0.025,0.025
 mixed_all_debt_rate_plus1,2037,G1,109.823,0,-109.823
 mixed_all_debt_rate_plus1,2037,H1a,53.615,0,-53.615
@@ -16613,7 +16613,7 @@ mixed_all_debt_rate_plus1,2038,XP-CORPS-REG,0,0.154,0.154
 mixed_all_debt_rate_plus1,2038,XP-CORPS-BLD,0,3.966,3.966
 mixed_all_debt_rate_plus1,2038,XP-ESA-CONSULT,0,0.173,0.173
 mixed_all_debt_rate_plus1,2038,XP-NMFS-PERMIT,0,0.068,0.068
-mixed_all_debt_rate_plus1,2038,CLI-11R1,0,0.028,0.028
+mixed_all_debt_rate_plus1,2038,CLI-11R1,0,0.021,0.021
 mixed_all_debt_rate_plus1,2038,CLI-5HA,0,0.026,0.026
 mixed_all_debt_rate_plus1,2038,G1,113.782,0,-113.782
 mixed_all_debt_rate_plus1,2038,H1a,55.642,0,-55.642
@@ -19360,7 +19360,7 @@ mixed_no_macro_translation,2029,FY2029 line: HLT-4 (fiscal-fy2029.csv),0,1.5,1.5
 mixed_no_macro_translation,2029,FY2029 line: DEM-11 (fiscal-fy2029.csv),0,0.9,0.9
 mixed_no_macro_translation,2029,FY2029 line: LAB-8L (fiscal-fy2029.csv),0,0.15,0.15
 mixed_no_macro_translation,2029,FY2029 line: CLI-14P (fiscal-fy2029.csv),0,0.3,0.3
-mixed_no_macro_translation,2029,FY2029 line: CLI-11R1 (fiscal-fy2029.csv),0,0.63,0.63
+mixed_no_macro_translation,2029,FY2029 line: CLI-11R1 (fiscal-fy2029.csv),0,0.46,0.46
 mixed_no_macro_translation,2029,FY2029 line: CLI-5HA (fiscal-fy2029.csv),0,0.02,0.02
 mixed_no_macro_translation,2030,HLT-1,0,64.5,64.5
 mixed_no_macro_translation,2030,HLT-1E,0,98.145,98.145
@@ -19432,7 +19432,7 @@ mixed_no_macro_translation,2030,XP-ESA-CONSULT,0,0.15,0.15
 mixed_no_macro_translation,2030,XP-NMFS-PERMIT,0,0.019,0.019
 mixed_no_macro_translation,2030,CLI-5H1,0,8.0,8.0
 mixed_no_macro_translation,2030,CLI-1R1,0,6.84,6.84
-mixed_no_macro_translation,2030,CLI-11R1,0,0.62,0.62
+mixed_no_macro_translation,2030,CLI-11R1,0,0.451,0.451
 mixed_no_macro_translation,2030,CLI-5HA,0,0.022,0.022
 mixed_no_macro_translation,2030,CLI-1HC,0,3.0,3.0
 mixed_no_macro_translation,2030,G1,87.998,0,-87.998
@@ -19559,7 +19559,7 @@ mixed_no_macro_translation,2031,XP-CORPS-BLD,0,0.986,0.986
 mixed_no_macro_translation,2031,XP-ESA-CONSULT,0,0.15,0.15
 mixed_no_macro_translation,2031,XP-NMFS-PERMIT,0,0.039,0.039
 mixed_no_macro_translation,2031,CLI-1R1,0,0.71,0.71
-mixed_no_macro_translation,2031,CLI-11R1,0,0.196,0.196
+mixed_no_macro_translation,2031,CLI-11R1,0,0.143,0.143
 mixed_no_macro_translation,2031,CLI-5HA,0,0.022,0.022
 mixed_no_macro_translation,2031,G1,90.97,0,-90.97
 mixed_no_macro_translation,2031,H1b,42.962,0,-42.962
@@ -19695,7 +19695,7 @@ mixed_no_macro_translation,2032,XP-CORPS-BLD,0,2.06,2.06
 mixed_no_macro_translation,2032,XP-ESA-CONSULT,0,0.153,0.153
 mixed_no_macro_translation,2032,XP-NMFS-PERMIT,0,0.06,0.06
 mixed_no_macro_translation,2032,CLI-1R1,0,0.66,0.66
-mixed_no_macro_translation,2032,CLI-11R1,0,0.175,0.175
+mixed_no_macro_translation,2032,CLI-11R1,0,0.127,0.127
 mixed_no_macro_translation,2032,CLI-5HA,0,0.023,0.023
 mixed_no_macro_translation,2032,G1,94.011,0,-94.011
 mixed_no_macro_translation,2032,H1b,44.617,0,-44.617
@@ -19835,7 +19835,7 @@ mixed_no_macro_translation,2033,XP-CORPS-BLD,0,2.998,2.998
 mixed_no_macro_translation,2033,XP-ESA-CONSULT,0,0.156,0.156
 mixed_no_macro_translation,2033,XP-NMFS-PERMIT,0,0.061,0.061
 mixed_no_macro_translation,2033,CLI-1R1,0,0.65,0.65
-mixed_no_macro_translation,2033,CLI-11R1,0,0.153,0.153
+mixed_no_macro_translation,2033,CLI-11R1,0,0.111,0.111
 mixed_no_macro_translation,2033,CLI-5HA,0,0.023,0.023
 mixed_no_macro_translation,2033,G1,96.954,0,-96.954
 mixed_no_macro_translation,2033,H1b,46.472,0,-46.472
@@ -19975,7 +19975,7 @@ mixed_no_macro_translation,2034,XP-CORPS-BLD,0,3.536,3.536
 mixed_no_macro_translation,2034,XP-ESA-CONSULT,0,0.159,0.159
 mixed_no_macro_translation,2034,XP-NMFS-PERMIT,0,0.062,0.062
 mixed_no_macro_translation,2034,CLI-1R1,0,0.65,0.65
-mixed_no_macro_translation,2034,CLI-11R1,0,0.13,0.13
+mixed_no_macro_translation,2034,CLI-11R1,0,0.095,0.095
 mixed_no_macro_translation,2034,CLI-5HA,0,0.024,0.024
 mixed_no_macro_translation,2034,G1,99.377,0,-99.377
 mixed_no_macro_translation,2034,H1b,48.443,0,-48.443
@@ -20115,7 +20115,7 @@ mixed_no_macro_translation,2035,XP-CORPS-BLD,0,3.73,3.73
 mixed_no_macro_translation,2035,XP-ESA-CONSULT,0,0.162,0.162
 mixed_no_macro_translation,2035,XP-NMFS-PERMIT,0,0.063,0.063
 mixed_no_macro_translation,2035,CLI-1R1,0,0.65,0.65
-mixed_no_macro_translation,2035,CLI-11R1,0,0.106,0.106
+mixed_no_macro_translation,2035,CLI-11R1,0,0.077,0.077
 mixed_no_macro_translation,2035,CLI-5HA,0,0.024,0.024
 mixed_no_macro_translation,2035,G1,101.744,0,-101.744
 mixed_no_macro_translation,2035,H1a,37.337,0,-37.337
@@ -20265,7 +20265,7 @@ mixed_no_macro_translation,2036,XP-CORPS-BLD,0,3.804,3.804
 mixed_no_macro_translation,2036,XP-ESA-CONSULT,0,0.165,0.165
 mixed_no_macro_translation,2036,XP-NMFS-PERMIT,0,0.065,0.065
 mixed_no_macro_translation,2036,CLI-1R1,0,0.66,0.66
-mixed_no_macro_translation,2036,CLI-11R1,0,0.081,0.081
+mixed_no_macro_translation,2036,CLI-11R1,0,0.059,0.059
 mixed_no_macro_translation,2036,CLI-5HA,0,0.025,0.025
 mixed_no_macro_translation,2036,G1,106.12,0,-106.12
 mixed_no_macro_translation,2036,H1a,51.667,0,-51.667
@@ -20415,7 +20415,7 @@ mixed_no_macro_translation,2037,XP-CORPS-BLD,0,3.882,3.882
 mixed_no_macro_translation,2037,XP-ESA-CONSULT,0,0.169,0.169
 mixed_no_macro_translation,2037,XP-NMFS-PERMIT,0,0.066,0.066
 mixed_no_macro_translation,2037,CLI-1R1,0,0.67,0.67
-mixed_no_macro_translation,2037,CLI-11R1,0,0.055,0.055
+mixed_no_macro_translation,2037,CLI-11R1,0,0.04,0.04
 mixed_no_macro_translation,2037,CLI-5HA,0,0.025,0.025
 mixed_no_macro_translation,2037,G1,109.823,0,-109.823
 mixed_no_macro_translation,2037,H1a,53.615,0,-53.615
@@ -20570,7 +20570,7 @@ mixed_no_macro_translation,2038,XP-CORPS-REG,0,0.154,0.154
 mixed_no_macro_translation,2038,XP-CORPS-BLD,0,3.966,3.966
 mixed_no_macro_translation,2038,XP-ESA-CONSULT,0,0.173,0.173
 mixed_no_macro_translation,2038,XP-NMFS-PERMIT,0,0.068,0.068
-mixed_no_macro_translation,2038,CLI-11R1,0,0.028,0.028
+mixed_no_macro_translation,2038,CLI-11R1,0,0.021,0.021
 mixed_no_macro_translation,2038,CLI-5HA,0,0.026,0.026
 mixed_no_macro_translation,2038,G1,113.782,0,-113.782
 mixed_no_macro_translation,2038,H1a,55.642,0,-55.642
@@ -23317,7 +23317,7 @@ mixed_leave_admin_high,2029,FY2029 line: HLT-4 (fiscal-fy2029.csv),0,1.5,1.5
 mixed_leave_admin_high,2029,FY2029 line: DEM-11 (fiscal-fy2029.csv),0,0.9,0.9
 mixed_leave_admin_high,2029,FY2029 line: LAB-8L (fiscal-fy2029.csv),0,0.15,0.15
 mixed_leave_admin_high,2029,FY2029 line: CLI-14P (fiscal-fy2029.csv),0,0.3,0.3
-mixed_leave_admin_high,2029,FY2029 line: CLI-11R1 (fiscal-fy2029.csv),0,0.63,0.63
+mixed_leave_admin_high,2029,FY2029 line: CLI-11R1 (fiscal-fy2029.csv),0,0.46,0.46
 mixed_leave_admin_high,2029,FY2029 line: CLI-5HA (fiscal-fy2029.csv),0,0.02,0.02
 mixed_leave_admin_high,2030,HLT-1,0,64.5,64.5
 mixed_leave_admin_high,2030,HLT-1E,0,98.145,98.145
@@ -23389,7 +23389,7 @@ mixed_leave_admin_high,2030,XP-ESA-CONSULT,0,0.15,0.15
 mixed_leave_admin_high,2030,XP-NMFS-PERMIT,0,0.019,0.019
 mixed_leave_admin_high,2030,CLI-5H1,0,8.0,8.0
 mixed_leave_admin_high,2030,CLI-1R1,0,6.84,6.84
-mixed_leave_admin_high,2030,CLI-11R1,0,0.62,0.62
+mixed_leave_admin_high,2030,CLI-11R1,0,0.451,0.451
 mixed_leave_admin_high,2030,CLI-5HA,0,0.022,0.022
 mixed_leave_admin_high,2030,CLI-1HC,0,3.0,3.0
 mixed_leave_admin_high,2030,G1,87.998,0,-87.998
@@ -23516,7 +23516,7 @@ mixed_leave_admin_high,2031,XP-CORPS-BLD,0,0.986,0.986
 mixed_leave_admin_high,2031,XP-ESA-CONSULT,0,0.15,0.15
 mixed_leave_admin_high,2031,XP-NMFS-PERMIT,0,0.039,0.039
 mixed_leave_admin_high,2031,CLI-1R1,0,0.71,0.71
-mixed_leave_admin_high,2031,CLI-11R1,0,0.196,0.196
+mixed_leave_admin_high,2031,CLI-11R1,0,0.143,0.143
 mixed_leave_admin_high,2031,CLI-5HA,0,0.022,0.022
 mixed_leave_admin_high,2031,G1,90.97,0,-90.97
 mixed_leave_admin_high,2031,H1b,42.962,0,-42.962
@@ -23652,7 +23652,7 @@ mixed_leave_admin_high,2032,XP-CORPS-BLD,0,2.06,2.06
 mixed_leave_admin_high,2032,XP-ESA-CONSULT,0,0.153,0.153
 mixed_leave_admin_high,2032,XP-NMFS-PERMIT,0,0.06,0.06
 mixed_leave_admin_high,2032,CLI-1R1,0,0.66,0.66
-mixed_leave_admin_high,2032,CLI-11R1,0,0.175,0.175
+mixed_leave_admin_high,2032,CLI-11R1,0,0.127,0.127
 mixed_leave_admin_high,2032,CLI-5HA,0,0.023,0.023
 mixed_leave_admin_high,2032,G1,94.011,0,-94.011
 mixed_leave_admin_high,2032,H1b,44.617,0,-44.617
@@ -23792,7 +23792,7 @@ mixed_leave_admin_high,2033,XP-CORPS-BLD,0,2.998,2.998
 mixed_leave_admin_high,2033,XP-ESA-CONSULT,0,0.156,0.156
 mixed_leave_admin_high,2033,XP-NMFS-PERMIT,0,0.061,0.061
 mixed_leave_admin_high,2033,CLI-1R1,0,0.65,0.65
-mixed_leave_admin_high,2033,CLI-11R1,0,0.153,0.153
+mixed_leave_admin_high,2033,CLI-11R1,0,0.111,0.111
 mixed_leave_admin_high,2033,CLI-5HA,0,0.023,0.023
 mixed_leave_admin_high,2033,G1,96.954,0,-96.954
 mixed_leave_admin_high,2033,H1b,46.472,0,-46.472
@@ -23932,7 +23932,7 @@ mixed_leave_admin_high,2034,XP-CORPS-BLD,0,3.536,3.536
 mixed_leave_admin_high,2034,XP-ESA-CONSULT,0,0.159,0.159
 mixed_leave_admin_high,2034,XP-NMFS-PERMIT,0,0.062,0.062
 mixed_leave_admin_high,2034,CLI-1R1,0,0.65,0.65
-mixed_leave_admin_high,2034,CLI-11R1,0,0.13,0.13
+mixed_leave_admin_high,2034,CLI-11R1,0,0.095,0.095
 mixed_leave_admin_high,2034,CLI-5HA,0,0.024,0.024
 mixed_leave_admin_high,2034,G1,99.377,0,-99.377
 mixed_leave_admin_high,2034,H1b,48.443,0,-48.443
@@ -24072,7 +24072,7 @@ mixed_leave_admin_high,2035,XP-CORPS-BLD,0,3.73,3.73
 mixed_leave_admin_high,2035,XP-ESA-CONSULT,0,0.162,0.162
 mixed_leave_admin_high,2035,XP-NMFS-PERMIT,0,0.063,0.063
 mixed_leave_admin_high,2035,CLI-1R1,0,0.65,0.65
-mixed_leave_admin_high,2035,CLI-11R1,0,0.106,0.106
+mixed_leave_admin_high,2035,CLI-11R1,0,0.077,0.077
 mixed_leave_admin_high,2035,CLI-5HA,0,0.024,0.024
 mixed_leave_admin_high,2035,G1,101.744,0,-101.744
 mixed_leave_admin_high,2035,H1a,37.337,0,-37.337
@@ -24222,7 +24222,7 @@ mixed_leave_admin_high,2036,XP-CORPS-BLD,0,3.804,3.804
 mixed_leave_admin_high,2036,XP-ESA-CONSULT,0,0.165,0.165
 mixed_leave_admin_high,2036,XP-NMFS-PERMIT,0,0.065,0.065
 mixed_leave_admin_high,2036,CLI-1R1,0,0.66,0.66
-mixed_leave_admin_high,2036,CLI-11R1,0,0.081,0.081
+mixed_leave_admin_high,2036,CLI-11R1,0,0.059,0.059
 mixed_leave_admin_high,2036,CLI-5HA,0,0.025,0.025
 mixed_leave_admin_high,2036,G1,106.12,0,-106.12
 mixed_leave_admin_high,2036,H1a,51.667,0,-51.667
@@ -24372,7 +24372,7 @@ mixed_leave_admin_high,2037,XP-CORPS-BLD,0,3.882,3.882
 mixed_leave_admin_high,2037,XP-ESA-CONSULT,0,0.169,0.169
 mixed_leave_admin_high,2037,XP-NMFS-PERMIT,0,0.066,0.066
 mixed_leave_admin_high,2037,CLI-1R1,0,0.67,0.67
-mixed_leave_admin_high,2037,CLI-11R1,0,0.055,0.055
+mixed_leave_admin_high,2037,CLI-11R1,0,0.04,0.04
 mixed_leave_admin_high,2037,CLI-5HA,0,0.025,0.025
 mixed_leave_admin_high,2037,G1,109.823,0,-109.823
 mixed_leave_admin_high,2037,H1a,53.615,0,-53.615
@@ -24527,7 +24527,7 @@ mixed_leave_admin_high,2038,XP-CORPS-REG,0,0.154,0.154
 mixed_leave_admin_high,2038,XP-CORPS-BLD,0,3.966,3.966
 mixed_leave_admin_high,2038,XP-ESA-CONSULT,0,0.173,0.173
 mixed_leave_admin_high,2038,XP-NMFS-PERMIT,0,0.068,0.068
-mixed_leave_admin_high,2038,CLI-11R1,0,0.028,0.028
+mixed_leave_admin_high,2038,CLI-11R1,0,0.021,0.021
 mixed_leave_admin_high,2038,CLI-5HA,0,0.026,0.026
 mixed_leave_admin_high,2038,G1,113.782,0,-113.782
 mixed_leave_admin_high,2038,H1a,55.642,0,-55.642
@@ -27274,7 +27274,7 @@ mixed_ssa_medicare_all_hi,2029,FY2029 line: HLT-4 (fiscal-fy2029.csv),0,1.5,1.5
 mixed_ssa_medicare_all_hi,2029,FY2029 line: DEM-11 (fiscal-fy2029.csv),0,0.9,0.9
 mixed_ssa_medicare_all_hi,2029,FY2029 line: LAB-8L (fiscal-fy2029.csv),0,0.15,0.15
 mixed_ssa_medicare_all_hi,2029,FY2029 line: CLI-14P (fiscal-fy2029.csv),0,0.3,0.3
-mixed_ssa_medicare_all_hi,2029,FY2029 line: CLI-11R1 (fiscal-fy2029.csv),0,0.63,0.63
+mixed_ssa_medicare_all_hi,2029,FY2029 line: CLI-11R1 (fiscal-fy2029.csv),0,0.46,0.46
 mixed_ssa_medicare_all_hi,2029,FY2029 line: CLI-5HA (fiscal-fy2029.csv),0,0.02,0.02
 mixed_ssa_medicare_all_hi,2030,HLT-1,0,64.5,64.5
 mixed_ssa_medicare_all_hi,2030,HLT-1E,0,98.145,98.145
@@ -27346,7 +27346,7 @@ mixed_ssa_medicare_all_hi,2030,XP-ESA-CONSULT,0,0.15,0.15
 mixed_ssa_medicare_all_hi,2030,XP-NMFS-PERMIT,0,0.019,0.019
 mixed_ssa_medicare_all_hi,2030,CLI-5H1,0,8.0,8.0
 mixed_ssa_medicare_all_hi,2030,CLI-1R1,0,6.84,6.84
-mixed_ssa_medicare_all_hi,2030,CLI-11R1,0,0.62,0.62
+mixed_ssa_medicare_all_hi,2030,CLI-11R1,0,0.451,0.451
 mixed_ssa_medicare_all_hi,2030,CLI-5HA,0,0.022,0.022
 mixed_ssa_medicare_all_hi,2030,CLI-1HC,0,3.0,3.0
 mixed_ssa_medicare_all_hi,2030,G1,87.998,0,-87.998
@@ -27472,7 +27472,7 @@ mixed_ssa_medicare_all_hi,2031,XP-CORPS-BLD,0,0.986,0.986
 mixed_ssa_medicare_all_hi,2031,XP-ESA-CONSULT,0,0.15,0.15
 mixed_ssa_medicare_all_hi,2031,XP-NMFS-PERMIT,0,0.039,0.039
 mixed_ssa_medicare_all_hi,2031,CLI-1R1,0,0.71,0.71
-mixed_ssa_medicare_all_hi,2031,CLI-11R1,0,0.196,0.196
+mixed_ssa_medicare_all_hi,2031,CLI-11R1,0,0.143,0.143
 mixed_ssa_medicare_all_hi,2031,CLI-5HA,0,0.022,0.022
 mixed_ssa_medicare_all_hi,2031,G1,90.97,0,-90.97
 mixed_ssa_medicare_all_hi,2031,H1b,42.962,0,-42.962
@@ -27608,7 +27608,7 @@ mixed_ssa_medicare_all_hi,2032,XP-CORPS-BLD,0,2.06,2.06
 mixed_ssa_medicare_all_hi,2032,XP-ESA-CONSULT,0,0.153,0.153
 mixed_ssa_medicare_all_hi,2032,XP-NMFS-PERMIT,0,0.06,0.06
 mixed_ssa_medicare_all_hi,2032,CLI-1R1,0,0.66,0.66
-mixed_ssa_medicare_all_hi,2032,CLI-11R1,0,0.175,0.175
+mixed_ssa_medicare_all_hi,2032,CLI-11R1,0,0.127,0.127
 mixed_ssa_medicare_all_hi,2032,CLI-5HA,0,0.023,0.023
 mixed_ssa_medicare_all_hi,2032,G1,94.011,0,-94.011
 mixed_ssa_medicare_all_hi,2032,H1b,44.617,0,-44.617
@@ -27748,7 +27748,7 @@ mixed_ssa_medicare_all_hi,2033,XP-CORPS-BLD,0,2.998,2.998
 mixed_ssa_medicare_all_hi,2033,XP-ESA-CONSULT,0,0.156,0.156
 mixed_ssa_medicare_all_hi,2033,XP-NMFS-PERMIT,0,0.061,0.061
 mixed_ssa_medicare_all_hi,2033,CLI-1R1,0,0.65,0.65
-mixed_ssa_medicare_all_hi,2033,CLI-11R1,0,0.153,0.153
+mixed_ssa_medicare_all_hi,2033,CLI-11R1,0,0.111,0.111
 mixed_ssa_medicare_all_hi,2033,CLI-5HA,0,0.023,0.023
 mixed_ssa_medicare_all_hi,2033,G1,96.954,0,-96.954
 mixed_ssa_medicare_all_hi,2033,H1b,46.472,0,-46.472
@@ -27888,7 +27888,7 @@ mixed_ssa_medicare_all_hi,2034,XP-CORPS-BLD,0,3.536,3.536
 mixed_ssa_medicare_all_hi,2034,XP-ESA-CONSULT,0,0.159,0.159
 mixed_ssa_medicare_all_hi,2034,XP-NMFS-PERMIT,0,0.062,0.062
 mixed_ssa_medicare_all_hi,2034,CLI-1R1,0,0.65,0.65
-mixed_ssa_medicare_all_hi,2034,CLI-11R1,0,0.13,0.13
+mixed_ssa_medicare_all_hi,2034,CLI-11R1,0,0.095,0.095
 mixed_ssa_medicare_all_hi,2034,CLI-5HA,0,0.024,0.024
 mixed_ssa_medicare_all_hi,2034,G1,99.377,0,-99.377
 mixed_ssa_medicare_all_hi,2034,H1b,48.443,0,-48.443
@@ -28028,7 +28028,7 @@ mixed_ssa_medicare_all_hi,2035,XP-CORPS-BLD,0,3.73,3.73
 mixed_ssa_medicare_all_hi,2035,XP-ESA-CONSULT,0,0.162,0.162
 mixed_ssa_medicare_all_hi,2035,XP-NMFS-PERMIT,0,0.063,0.063
 mixed_ssa_medicare_all_hi,2035,CLI-1R1,0,0.65,0.65
-mixed_ssa_medicare_all_hi,2035,CLI-11R1,0,0.106,0.106
+mixed_ssa_medicare_all_hi,2035,CLI-11R1,0,0.077,0.077
 mixed_ssa_medicare_all_hi,2035,CLI-5HA,0,0.024,0.024
 mixed_ssa_medicare_all_hi,2035,G1,101.744,0,-101.744
 mixed_ssa_medicare_all_hi,2035,H1a,37.337,0,-37.337
@@ -28178,7 +28178,7 @@ mixed_ssa_medicare_all_hi,2036,XP-CORPS-BLD,0,3.804,3.804
 mixed_ssa_medicare_all_hi,2036,XP-ESA-CONSULT,0,0.165,0.165
 mixed_ssa_medicare_all_hi,2036,XP-NMFS-PERMIT,0,0.065,0.065
 mixed_ssa_medicare_all_hi,2036,CLI-1R1,0,0.66,0.66
-mixed_ssa_medicare_all_hi,2036,CLI-11R1,0,0.081,0.081
+mixed_ssa_medicare_all_hi,2036,CLI-11R1,0,0.059,0.059
 mixed_ssa_medicare_all_hi,2036,CLI-5HA,0,0.025,0.025
 mixed_ssa_medicare_all_hi,2036,G1,106.12,0,-106.12
 mixed_ssa_medicare_all_hi,2036,H1a,51.667,0,-51.667
@@ -28328,7 +28328,7 @@ mixed_ssa_medicare_all_hi,2037,XP-CORPS-BLD,0,3.882,3.882
 mixed_ssa_medicare_all_hi,2037,XP-ESA-CONSULT,0,0.169,0.169
 mixed_ssa_medicare_all_hi,2037,XP-NMFS-PERMIT,0,0.066,0.066
 mixed_ssa_medicare_all_hi,2037,CLI-1R1,0,0.67,0.67
-mixed_ssa_medicare_all_hi,2037,CLI-11R1,0,0.055,0.055
+mixed_ssa_medicare_all_hi,2037,CLI-11R1,0,0.04,0.04
 mixed_ssa_medicare_all_hi,2037,CLI-5HA,0,0.025,0.025
 mixed_ssa_medicare_all_hi,2037,G1,109.823,0,-109.823
 mixed_ssa_medicare_all_hi,2037,H1a,53.615,0,-53.615
@@ -28483,7 +28483,7 @@ mixed_ssa_medicare_all_hi,2038,XP-CORPS-REG,0,0.154,0.154
 mixed_ssa_medicare_all_hi,2038,XP-CORPS-BLD,0,3.966,3.966
 mixed_ssa_medicare_all_hi,2038,XP-ESA-CONSULT,0,0.173,0.173
 mixed_ssa_medicare_all_hi,2038,XP-NMFS-PERMIT,0,0.068,0.068
-mixed_ssa_medicare_all_hi,2038,CLI-11R1,0,0.028,0.028
+mixed_ssa_medicare_all_hi,2038,CLI-11R1,0,0.021,0.021
 mixed_ssa_medicare_all_hi,2038,CLI-5HA,0,0.026,0.026
 mixed_ssa_medicare_all_hi,2038,G1,113.782,0,-113.782
 mixed_ssa_medicare_all_hi,2038,H1a,55.642,0,-55.642
@@ -31230,7 +31230,7 @@ mixed_ssa_medicare_all_smi,2029,FY2029 line: HLT-4 (fiscal-fy2029.csv),0,1.5,1.5
 mixed_ssa_medicare_all_smi,2029,FY2029 line: DEM-11 (fiscal-fy2029.csv),0,0.9,0.9
 mixed_ssa_medicare_all_smi,2029,FY2029 line: LAB-8L (fiscal-fy2029.csv),0,0.15,0.15
 mixed_ssa_medicare_all_smi,2029,FY2029 line: CLI-14P (fiscal-fy2029.csv),0,0.3,0.3
-mixed_ssa_medicare_all_smi,2029,FY2029 line: CLI-11R1 (fiscal-fy2029.csv),0,0.63,0.63
+mixed_ssa_medicare_all_smi,2029,FY2029 line: CLI-11R1 (fiscal-fy2029.csv),0,0.46,0.46
 mixed_ssa_medicare_all_smi,2029,FY2029 line: CLI-5HA (fiscal-fy2029.csv),0,0.02,0.02
 mixed_ssa_medicare_all_smi,2030,HLT-1,0,64.5,64.5
 mixed_ssa_medicare_all_smi,2030,HLT-1E,0,98.145,98.145
@@ -31302,7 +31302,7 @@ mixed_ssa_medicare_all_smi,2030,XP-ESA-CONSULT,0,0.15,0.15
 mixed_ssa_medicare_all_smi,2030,XP-NMFS-PERMIT,0,0.019,0.019
 mixed_ssa_medicare_all_smi,2030,CLI-5H1,0,8.0,8.0
 mixed_ssa_medicare_all_smi,2030,CLI-1R1,0,6.84,6.84
-mixed_ssa_medicare_all_smi,2030,CLI-11R1,0,0.62,0.62
+mixed_ssa_medicare_all_smi,2030,CLI-11R1,0,0.451,0.451
 mixed_ssa_medicare_all_smi,2030,CLI-5HA,0,0.022,0.022
 mixed_ssa_medicare_all_smi,2030,CLI-1HC,0,3.0,3.0
 mixed_ssa_medicare_all_smi,2030,G1,87.998,0,-87.998
@@ -31429,7 +31429,7 @@ mixed_ssa_medicare_all_smi,2031,XP-CORPS-BLD,0,0.986,0.986
 mixed_ssa_medicare_all_smi,2031,XP-ESA-CONSULT,0,0.15,0.15
 mixed_ssa_medicare_all_smi,2031,XP-NMFS-PERMIT,0,0.039,0.039
 mixed_ssa_medicare_all_smi,2031,CLI-1R1,0,0.71,0.71
-mixed_ssa_medicare_all_smi,2031,CLI-11R1,0,0.196,0.196
+mixed_ssa_medicare_all_smi,2031,CLI-11R1,0,0.143,0.143
 mixed_ssa_medicare_all_smi,2031,CLI-5HA,0,0.022,0.022
 mixed_ssa_medicare_all_smi,2031,G1,90.97,0,-90.97
 mixed_ssa_medicare_all_smi,2031,H1b,42.962,0,-42.962
@@ -31565,7 +31565,7 @@ mixed_ssa_medicare_all_smi,2032,XP-CORPS-BLD,0,2.06,2.06
 mixed_ssa_medicare_all_smi,2032,XP-ESA-CONSULT,0,0.153,0.153
 mixed_ssa_medicare_all_smi,2032,XP-NMFS-PERMIT,0,0.06,0.06
 mixed_ssa_medicare_all_smi,2032,CLI-1R1,0,0.66,0.66
-mixed_ssa_medicare_all_smi,2032,CLI-11R1,0,0.175,0.175
+mixed_ssa_medicare_all_smi,2032,CLI-11R1,0,0.127,0.127
 mixed_ssa_medicare_all_smi,2032,CLI-5HA,0,0.023,0.023
 mixed_ssa_medicare_all_smi,2032,G1,94.011,0,-94.011
 mixed_ssa_medicare_all_smi,2032,H1b,44.617,0,-44.617
@@ -31705,7 +31705,7 @@ mixed_ssa_medicare_all_smi,2033,XP-CORPS-BLD,0,2.998,2.998
 mixed_ssa_medicare_all_smi,2033,XP-ESA-CONSULT,0,0.156,0.156
 mixed_ssa_medicare_all_smi,2033,XP-NMFS-PERMIT,0,0.061,0.061
 mixed_ssa_medicare_all_smi,2033,CLI-1R1,0,0.65,0.65
-mixed_ssa_medicare_all_smi,2033,CLI-11R1,0,0.153,0.153
+mixed_ssa_medicare_all_smi,2033,CLI-11R1,0,0.111,0.111
 mixed_ssa_medicare_all_smi,2033,CLI-5HA,0,0.023,0.023
 mixed_ssa_medicare_all_smi,2033,G1,96.954,0,-96.954
 mixed_ssa_medicare_all_smi,2033,H1b,46.472,0,-46.472
@@ -31845,7 +31845,7 @@ mixed_ssa_medicare_all_smi,2034,XP-CORPS-BLD,0,3.536,3.536
 mixed_ssa_medicare_all_smi,2034,XP-ESA-CONSULT,0,0.159,0.159
 mixed_ssa_medicare_all_smi,2034,XP-NMFS-PERMIT,0,0.062,0.062
 mixed_ssa_medicare_all_smi,2034,CLI-1R1,0,0.65,0.65
-mixed_ssa_medicare_all_smi,2034,CLI-11R1,0,0.13,0.13
+mixed_ssa_medicare_all_smi,2034,CLI-11R1,0,0.095,0.095
 mixed_ssa_medicare_all_smi,2034,CLI-5HA,0,0.024,0.024
 mixed_ssa_medicare_all_smi,2034,G1,99.377,0,-99.377
 mixed_ssa_medicare_all_smi,2034,H1b,48.443,0,-48.443
@@ -31985,7 +31985,7 @@ mixed_ssa_medicare_all_smi,2035,XP-CORPS-BLD,0,3.73,3.73
 mixed_ssa_medicare_all_smi,2035,XP-ESA-CONSULT,0,0.162,0.162
 mixed_ssa_medicare_all_smi,2035,XP-NMFS-PERMIT,0,0.063,0.063
 mixed_ssa_medicare_all_smi,2035,CLI-1R1,0,0.65,0.65
-mixed_ssa_medicare_all_smi,2035,CLI-11R1,0,0.106,0.106
+mixed_ssa_medicare_all_smi,2035,CLI-11R1,0,0.077,0.077
 mixed_ssa_medicare_all_smi,2035,CLI-5HA,0,0.024,0.024
 mixed_ssa_medicare_all_smi,2035,G1,101.744,0,-101.744
 mixed_ssa_medicare_all_smi,2035,H1a,37.337,0,-37.337
@@ -32135,7 +32135,7 @@ mixed_ssa_medicare_all_smi,2036,XP-CORPS-BLD,0,3.804,3.804
 mixed_ssa_medicare_all_smi,2036,XP-ESA-CONSULT,0,0.165,0.165
 mixed_ssa_medicare_all_smi,2036,XP-NMFS-PERMIT,0,0.065,0.065
 mixed_ssa_medicare_all_smi,2036,CLI-1R1,0,0.66,0.66
-mixed_ssa_medicare_all_smi,2036,CLI-11R1,0,0.081,0.081
+mixed_ssa_medicare_all_smi,2036,CLI-11R1,0,0.059,0.059
 mixed_ssa_medicare_all_smi,2036,CLI-5HA,0,0.025,0.025
 mixed_ssa_medicare_all_smi,2036,G1,106.12,0,-106.12
 mixed_ssa_medicare_all_smi,2036,H1a,51.667,0,-51.667
@@ -32285,7 +32285,7 @@ mixed_ssa_medicare_all_smi,2037,XP-CORPS-BLD,0,3.882,3.882
 mixed_ssa_medicare_all_smi,2037,XP-ESA-CONSULT,0,0.169,0.169
 mixed_ssa_medicare_all_smi,2037,XP-NMFS-PERMIT,0,0.066,0.066
 mixed_ssa_medicare_all_smi,2037,CLI-1R1,0,0.67,0.67
-mixed_ssa_medicare_all_smi,2037,CLI-11R1,0,0.055,0.055
+mixed_ssa_medicare_all_smi,2037,CLI-11R1,0,0.04,0.04
 mixed_ssa_medicare_all_smi,2037,CLI-5HA,0,0.025,0.025
 mixed_ssa_medicare_all_smi,2037,G1,109.823,0,-109.823
 mixed_ssa_medicare_all_smi,2037,H1a,53.615,0,-53.615
@@ -32440,7 +32440,7 @@ mixed_ssa_medicare_all_smi,2038,XP-CORPS-REG,0,0.154,0.154
 mixed_ssa_medicare_all_smi,2038,XP-CORPS-BLD,0,3.966,3.966
 mixed_ssa_medicare_all_smi,2038,XP-ESA-CONSULT,0,0.173,0.173
 mixed_ssa_medicare_all_smi,2038,XP-NMFS-PERMIT,0,0.068,0.068
-mixed_ssa_medicare_all_smi,2038,CLI-11R1,0,0.028,0.028
+mixed_ssa_medicare_all_smi,2038,CLI-11R1,0,0.021,0.021
 mixed_ssa_medicare_all_smi,2038,CLI-5HA,0,0.026,0.026
 mixed_ssa_medicare_all_smi,2038,G1,113.782,0,-113.782
 mixed_ssa_medicare_all_smi,2038,H1a,55.642,0,-55.642
@@ -35187,7 +35187,7 @@ mixed_reserve_corridor,2029,FY2029 line: HLT-4 (fiscal-fy2029.csv),0,1.5,1.5
 mixed_reserve_corridor,2029,FY2029 line: DEM-11 (fiscal-fy2029.csv),0,0.9,0.9
 mixed_reserve_corridor,2029,FY2029 line: LAB-8L (fiscal-fy2029.csv),0,0.15,0.15
 mixed_reserve_corridor,2029,FY2029 line: CLI-14P (fiscal-fy2029.csv),0,0.3,0.3
-mixed_reserve_corridor,2029,FY2029 line: CLI-11R1 (fiscal-fy2029.csv),0,0.63,0.63
+mixed_reserve_corridor,2029,FY2029 line: CLI-11R1 (fiscal-fy2029.csv),0,0.46,0.46
 mixed_reserve_corridor,2029,FY2029 line: CLI-5HA (fiscal-fy2029.csv),0,0.02,0.02
 mixed_reserve_corridor,2030,HLT-1,0,64.5,64.5
 mixed_reserve_corridor,2030,HLT-1E,0,98.145,98.145
@@ -35259,7 +35259,7 @@ mixed_reserve_corridor,2030,XP-ESA-CONSULT,0,0.15,0.15
 mixed_reserve_corridor,2030,XP-NMFS-PERMIT,0,0.019,0.019
 mixed_reserve_corridor,2030,CLI-5H1,0,8.0,8.0
 mixed_reserve_corridor,2030,CLI-1R1,0,6.84,6.84
-mixed_reserve_corridor,2030,CLI-11R1,0,0.62,0.62
+mixed_reserve_corridor,2030,CLI-11R1,0,0.451,0.451
 mixed_reserve_corridor,2030,CLI-5HA,0,0.022,0.022
 mixed_reserve_corridor,2030,CLI-1HC,0,3.0,3.0
 mixed_reserve_corridor,2030,G1,87.998,0,-87.998
@@ -35386,7 +35386,7 @@ mixed_reserve_corridor,2031,XP-CORPS-BLD,0,0.986,0.986
 mixed_reserve_corridor,2031,XP-ESA-CONSULT,0,0.15,0.15
 mixed_reserve_corridor,2031,XP-NMFS-PERMIT,0,0.039,0.039
 mixed_reserve_corridor,2031,CLI-1R1,0,0.71,0.71
-mixed_reserve_corridor,2031,CLI-11R1,0,0.196,0.196
+mixed_reserve_corridor,2031,CLI-11R1,0,0.143,0.143
 mixed_reserve_corridor,2031,CLI-5HA,0,0.022,0.022
 mixed_reserve_corridor,2031,G1,90.97,0,-90.97
 mixed_reserve_corridor,2031,H1b,42.962,0,-42.962
@@ -35522,7 +35522,7 @@ mixed_reserve_corridor,2032,XP-CORPS-BLD,0,2.06,2.06
 mixed_reserve_corridor,2032,XP-ESA-CONSULT,0,0.153,0.153
 mixed_reserve_corridor,2032,XP-NMFS-PERMIT,0,0.06,0.06
 mixed_reserve_corridor,2032,CLI-1R1,0,0.66,0.66
-mixed_reserve_corridor,2032,CLI-11R1,0,0.175,0.175
+mixed_reserve_corridor,2032,CLI-11R1,0,0.127,0.127
 mixed_reserve_corridor,2032,CLI-5HA,0,0.023,0.023
 mixed_reserve_corridor,2032,G1,94.011,0,-94.011
 mixed_reserve_corridor,2032,H1b,44.617,0,-44.617
@@ -35662,7 +35662,7 @@ mixed_reserve_corridor,2033,XP-CORPS-BLD,0,2.998,2.998
 mixed_reserve_corridor,2033,XP-ESA-CONSULT,0,0.156,0.156
 mixed_reserve_corridor,2033,XP-NMFS-PERMIT,0,0.061,0.061
 mixed_reserve_corridor,2033,CLI-1R1,0,0.65,0.65
-mixed_reserve_corridor,2033,CLI-11R1,0,0.153,0.153
+mixed_reserve_corridor,2033,CLI-11R1,0,0.111,0.111
 mixed_reserve_corridor,2033,CLI-5HA,0,0.023,0.023
 mixed_reserve_corridor,2033,G1,96.954,0,-96.954
 mixed_reserve_corridor,2033,H1b,46.472,0,-46.472
@@ -35802,7 +35802,7 @@ mixed_reserve_corridor,2034,XP-CORPS-BLD,0,3.536,3.536
 mixed_reserve_corridor,2034,XP-ESA-CONSULT,0,0.159,0.159
 mixed_reserve_corridor,2034,XP-NMFS-PERMIT,0,0.062,0.062
 mixed_reserve_corridor,2034,CLI-1R1,0,0.65,0.65
-mixed_reserve_corridor,2034,CLI-11R1,0,0.13,0.13
+mixed_reserve_corridor,2034,CLI-11R1,0,0.095,0.095
 mixed_reserve_corridor,2034,CLI-5HA,0,0.024,0.024
 mixed_reserve_corridor,2034,G1,99.377,0,-99.377
 mixed_reserve_corridor,2034,H1b,48.443,0,-48.443
@@ -35942,7 +35942,7 @@ mixed_reserve_corridor,2035,XP-CORPS-BLD,0,3.73,3.73
 mixed_reserve_corridor,2035,XP-ESA-CONSULT,0,0.162,0.162
 mixed_reserve_corridor,2035,XP-NMFS-PERMIT,0,0.063,0.063
 mixed_reserve_corridor,2035,CLI-1R1,0,0.65,0.65
-mixed_reserve_corridor,2035,CLI-11R1,0,0.106,0.106
+mixed_reserve_corridor,2035,CLI-11R1,0,0.077,0.077
 mixed_reserve_corridor,2035,CLI-5HA,0,0.024,0.024
 mixed_reserve_corridor,2035,G1,101.744,0,-101.744
 mixed_reserve_corridor,2035,H1a,37.337,0,-37.337
@@ -36092,7 +36092,7 @@ mixed_reserve_corridor,2036,XP-CORPS-BLD,0,3.804,3.804
 mixed_reserve_corridor,2036,XP-ESA-CONSULT,0,0.165,0.165
 mixed_reserve_corridor,2036,XP-NMFS-PERMIT,0,0.065,0.065
 mixed_reserve_corridor,2036,CLI-1R1,0,0.66,0.66
-mixed_reserve_corridor,2036,CLI-11R1,0,0.081,0.081
+mixed_reserve_corridor,2036,CLI-11R1,0,0.059,0.059
 mixed_reserve_corridor,2036,CLI-5HA,0,0.025,0.025
 mixed_reserve_corridor,2036,G1,106.12,0,-106.12
 mixed_reserve_corridor,2036,H1a,51.667,0,-51.667
@@ -36242,7 +36242,7 @@ mixed_reserve_corridor,2037,XP-CORPS-BLD,0,3.882,3.882
 mixed_reserve_corridor,2037,XP-ESA-CONSULT,0,0.169,0.169
 mixed_reserve_corridor,2037,XP-NMFS-PERMIT,0,0.066,0.066
 mixed_reserve_corridor,2037,CLI-1R1,0,0.67,0.67
-mixed_reserve_corridor,2037,CLI-11R1,0,0.055,0.055
+mixed_reserve_corridor,2037,CLI-11R1,0,0.04,0.04
 mixed_reserve_corridor,2037,CLI-5HA,0,0.025,0.025
 mixed_reserve_corridor,2037,G1,109.823,0,-109.823
 mixed_reserve_corridor,2037,H1a,53.615,0,-53.615
@@ -36397,7 +36397,7 @@ mixed_reserve_corridor,2038,XP-CORPS-REG,0,0.154,0.154
 mixed_reserve_corridor,2038,XP-CORPS-BLD,0,3.966,3.966
 mixed_reserve_corridor,2038,XP-ESA-CONSULT,0,0.173,0.173
 mixed_reserve_corridor,2038,XP-NMFS-PERMIT,0,0.068,0.068
-mixed_reserve_corridor,2038,CLI-11R1,0,0.028,0.028
+mixed_reserve_corridor,2038,CLI-11R1,0,0.021,0.021
 mixed_reserve_corridor,2038,CLI-5HA,0,0.026,0.026
 mixed_reserve_corridor,2038,G1,113.782,0,-113.782
 mixed_reserve_corridor,2038,H1a,55.642,0,-55.642
@@ -39144,7 +39144,7 @@ mixed_corridor_downside,2029,FY2029 line: HLT-4 (fiscal-fy2029.csv),0,1.5,1.5
 mixed_corridor_downside,2029,FY2029 line: DEM-11 (fiscal-fy2029.csv),0,0.9,0.9
 mixed_corridor_downside,2029,FY2029 line: LAB-8L (fiscal-fy2029.csv),0,0.15,0.15
 mixed_corridor_downside,2029,FY2029 line: CLI-14P (fiscal-fy2029.csv),0,0.3,0.3
-mixed_corridor_downside,2029,FY2029 line: CLI-11R1 (fiscal-fy2029.csv),0,0.63,0.63
+mixed_corridor_downside,2029,FY2029 line: CLI-11R1 (fiscal-fy2029.csv),0,0.46,0.46
 mixed_corridor_downside,2029,FY2029 line: CLI-5HA (fiscal-fy2029.csv),0,0.02,0.02
 mixed_corridor_downside,2030,HLT-1,0,64.5,64.5
 mixed_corridor_downside,2030,HLT-1E,0,98.145,98.145
@@ -39216,7 +39216,7 @@ mixed_corridor_downside,2030,XP-ESA-CONSULT,0,0.15,0.15
 mixed_corridor_downside,2030,XP-NMFS-PERMIT,0,0.019,0.019
 mixed_corridor_downside,2030,CLI-5H1,0,8.0,8.0
 mixed_corridor_downside,2030,CLI-1R1,0,6.84,6.84
-mixed_corridor_downside,2030,CLI-11R1,0,0.62,0.62
+mixed_corridor_downside,2030,CLI-11R1,0,0.451,0.451
 mixed_corridor_downside,2030,CLI-5HA,0,0.022,0.022
 mixed_corridor_downside,2030,CLI-1HC,0,3.0,3.0
 mixed_corridor_downside,2030,G1,87.998,0,-87.998
@@ -39344,7 +39344,7 @@ mixed_corridor_downside,2031,XP-CORPS-BLD,0,0.986,0.986
 mixed_corridor_downside,2031,XP-ESA-CONSULT,0,0.15,0.15
 mixed_corridor_downside,2031,XP-NMFS-PERMIT,0,0.039,0.039
 mixed_corridor_downside,2031,CLI-1R1,0,0.71,0.71
-mixed_corridor_downside,2031,CLI-11R1,0,0.196,0.196
+mixed_corridor_downside,2031,CLI-11R1,0,0.143,0.143
 mixed_corridor_downside,2031,CLI-5HA,0,0.022,0.022
 mixed_corridor_downside,2031,G1,90.97,0,-90.97
 mixed_corridor_downside,2031,H1b,42.962,0,-42.962
@@ -39481,7 +39481,7 @@ mixed_corridor_downside,2032,XP-CORPS-BLD,0,2.06,2.06
 mixed_corridor_downside,2032,XP-ESA-CONSULT,0,0.153,0.153
 mixed_corridor_downside,2032,XP-NMFS-PERMIT,0,0.06,0.06
 mixed_corridor_downside,2032,CLI-1R1,0,0.66,0.66
-mixed_corridor_downside,2032,CLI-11R1,0,0.175,0.175
+mixed_corridor_downside,2032,CLI-11R1,0,0.127,0.127
 mixed_corridor_downside,2032,CLI-5HA,0,0.023,0.023
 mixed_corridor_downside,2032,G1,94.011,0,-94.011
 mixed_corridor_downside,2032,H1b,44.617,0,-44.617
@@ -39622,7 +39622,7 @@ mixed_corridor_downside,2033,XP-CORPS-BLD,0,2.998,2.998
 mixed_corridor_downside,2033,XP-ESA-CONSULT,0,0.156,0.156
 mixed_corridor_downside,2033,XP-NMFS-PERMIT,0,0.061,0.061
 mixed_corridor_downside,2033,CLI-1R1,0,0.65,0.65
-mixed_corridor_downside,2033,CLI-11R1,0,0.153,0.153
+mixed_corridor_downside,2033,CLI-11R1,0,0.111,0.111
 mixed_corridor_downside,2033,CLI-5HA,0,0.023,0.023
 mixed_corridor_downside,2033,G1,96.954,0,-96.954
 mixed_corridor_downside,2033,H1b,46.472,0,-46.472
@@ -39763,7 +39763,7 @@ mixed_corridor_downside,2034,XP-CORPS-BLD,0,3.536,3.536
 mixed_corridor_downside,2034,XP-ESA-CONSULT,0,0.159,0.159
 mixed_corridor_downside,2034,XP-NMFS-PERMIT,0,0.062,0.062
 mixed_corridor_downside,2034,CLI-1R1,0,0.65,0.65
-mixed_corridor_downside,2034,CLI-11R1,0,0.13,0.13
+mixed_corridor_downside,2034,CLI-11R1,0,0.095,0.095
 mixed_corridor_downside,2034,CLI-5HA,0,0.024,0.024
 mixed_corridor_downside,2034,G1,99.377,0,-99.377
 mixed_corridor_downside,2034,H1b,48.443,0,-48.443
@@ -39904,7 +39904,7 @@ mixed_corridor_downside,2035,XP-CORPS-BLD,0,3.73,3.73
 mixed_corridor_downside,2035,XP-ESA-CONSULT,0,0.162,0.162
 mixed_corridor_downside,2035,XP-NMFS-PERMIT,0,0.063,0.063
 mixed_corridor_downside,2035,CLI-1R1,0,0.65,0.65
-mixed_corridor_downside,2035,CLI-11R1,0,0.106,0.106
+mixed_corridor_downside,2035,CLI-11R1,0,0.077,0.077
 mixed_corridor_downside,2035,CLI-5HA,0,0.024,0.024
 mixed_corridor_downside,2035,G1,101.744,0,-101.744
 mixed_corridor_downside,2035,H1a,37.337,0,-37.337
@@ -40055,7 +40055,7 @@ mixed_corridor_downside,2036,XP-CORPS-BLD,0,3.804,3.804
 mixed_corridor_downside,2036,XP-ESA-CONSULT,0,0.165,0.165
 mixed_corridor_downside,2036,XP-NMFS-PERMIT,0,0.065,0.065
 mixed_corridor_downside,2036,CLI-1R1,0,0.66,0.66
-mixed_corridor_downside,2036,CLI-11R1,0,0.081,0.081
+mixed_corridor_downside,2036,CLI-11R1,0,0.059,0.059
 mixed_corridor_downside,2036,CLI-5HA,0,0.025,0.025
 mixed_corridor_downside,2036,G1,106.12,0,-106.12
 mixed_corridor_downside,2036,H1a,51.667,0,-51.667
@@ -40206,7 +40206,7 @@ mixed_corridor_downside,2037,XP-CORPS-BLD,0,3.882,3.882
 mixed_corridor_downside,2037,XP-ESA-CONSULT,0,0.169,0.169
 mixed_corridor_downside,2037,XP-NMFS-PERMIT,0,0.066,0.066
 mixed_corridor_downside,2037,CLI-1R1,0,0.67,0.67
-mixed_corridor_downside,2037,CLI-11R1,0,0.055,0.055
+mixed_corridor_downside,2037,CLI-11R1,0,0.04,0.04
 mixed_corridor_downside,2037,CLI-5HA,0,0.025,0.025
 mixed_corridor_downside,2037,G1,109.823,0,-109.823
 mixed_corridor_downside,2037,H1a,53.615,0,-53.615
@@ -40362,7 +40362,7 @@ mixed_corridor_downside,2038,XP-CORPS-REG,0,0.154,0.154
 mixed_corridor_downside,2038,XP-CORPS-BLD,0,3.966,3.966
 mixed_corridor_downside,2038,XP-ESA-CONSULT,0,0.173,0.173
 mixed_corridor_downside,2038,XP-NMFS-PERMIT,0,0.068,0.068
-mixed_corridor_downside,2038,CLI-11R1,0,0.028,0.028
+mixed_corridor_downside,2038,CLI-11R1,0,0.021,0.021
 mixed_corridor_downside,2038,CLI-5HA,0,0.026,0.026
 mixed_corridor_downside,2038,G1,113.782,0,-113.782
 mixed_corridor_downside,2038,H1a,55.642,0,-55.642
@@ -43128,7 +43128,7 @@ mixed_legacy_education_floor,2029,FY2029 line: HLT-4 (fiscal-fy2029.csv),0,1.5,1
 mixed_legacy_education_floor,2029,FY2029 line: DEM-11 (fiscal-fy2029.csv),0,0.9,0.9
 mixed_legacy_education_floor,2029,FY2029 line: LAB-8L (fiscal-fy2029.csv),0,0.15,0.15
 mixed_legacy_education_floor,2029,FY2029 line: CLI-14P (fiscal-fy2029.csv),0,0.3,0.3
-mixed_legacy_education_floor,2029,FY2029 line: CLI-11R1 (fiscal-fy2029.csv),0,0.63,0.63
+mixed_legacy_education_floor,2029,FY2029 line: CLI-11R1 (fiscal-fy2029.csv),0,0.46,0.46
 mixed_legacy_education_floor,2029,FY2029 line: CLI-5HA (fiscal-fy2029.csv),0,0.02,0.02
 mixed_legacy_education_floor,2030,HLT-1,0,64.5,64.5
 mixed_legacy_education_floor,2030,HLT-1E,0,98.145,98.145
@@ -43200,7 +43200,7 @@ mixed_legacy_education_floor,2030,XP-ESA-CONSULT,0,0.15,0.15
 mixed_legacy_education_floor,2030,XP-NMFS-PERMIT,0,0.019,0.019
 mixed_legacy_education_floor,2030,CLI-5H1,0,8.0,8.0
 mixed_legacy_education_floor,2030,CLI-1R1,0,6.84,6.84
-mixed_legacy_education_floor,2030,CLI-11R1,0,0.62,0.62
+mixed_legacy_education_floor,2030,CLI-11R1,0,0.451,0.451
 mixed_legacy_education_floor,2030,CLI-5HA,0,0.022,0.022
 mixed_legacy_education_floor,2030,CLI-1HC,0,3.0,3.0
 mixed_legacy_education_floor,2030,G1,87.998,0,-87.998
@@ -43327,7 +43327,7 @@ mixed_legacy_education_floor,2031,XP-CORPS-BLD,0,0.986,0.986
 mixed_legacy_education_floor,2031,XP-ESA-CONSULT,0,0.15,0.15
 mixed_legacy_education_floor,2031,XP-NMFS-PERMIT,0,0.039,0.039
 mixed_legacy_education_floor,2031,CLI-1R1,0,0.71,0.71
-mixed_legacy_education_floor,2031,CLI-11R1,0,0.196,0.196
+mixed_legacy_education_floor,2031,CLI-11R1,0,0.143,0.143
 mixed_legacy_education_floor,2031,CLI-5HA,0,0.022,0.022
 mixed_legacy_education_floor,2031,G1,90.97,0,-90.97
 mixed_legacy_education_floor,2031,H1b,42.962,0,-42.962
@@ -43463,7 +43463,7 @@ mixed_legacy_education_floor,2032,XP-CORPS-BLD,0,2.06,2.06
 mixed_legacy_education_floor,2032,XP-ESA-CONSULT,0,0.153,0.153
 mixed_legacy_education_floor,2032,XP-NMFS-PERMIT,0,0.06,0.06
 mixed_legacy_education_floor,2032,CLI-1R1,0,0.66,0.66
-mixed_legacy_education_floor,2032,CLI-11R1,0,0.175,0.175
+mixed_legacy_education_floor,2032,CLI-11R1,0,0.127,0.127
 mixed_legacy_education_floor,2032,CLI-5HA,0,0.023,0.023
 mixed_legacy_education_floor,2032,G1,94.011,0,-94.011
 mixed_legacy_education_floor,2032,H1b,44.617,0,-44.617
@@ -43603,7 +43603,7 @@ mixed_legacy_education_floor,2033,XP-CORPS-BLD,0,2.998,2.998
 mixed_legacy_education_floor,2033,XP-ESA-CONSULT,0,0.156,0.156
 mixed_legacy_education_floor,2033,XP-NMFS-PERMIT,0,0.061,0.061
 mixed_legacy_education_floor,2033,CLI-1R1,0,0.65,0.65
-mixed_legacy_education_floor,2033,CLI-11R1,0,0.153,0.153
+mixed_legacy_education_floor,2033,CLI-11R1,0,0.111,0.111
 mixed_legacy_education_floor,2033,CLI-5HA,0,0.023,0.023
 mixed_legacy_education_floor,2033,G1,96.954,0,-96.954
 mixed_legacy_education_floor,2033,H1b,46.472,0,-46.472
@@ -43743,7 +43743,7 @@ mixed_legacy_education_floor,2034,XP-CORPS-BLD,0,3.536,3.536
 mixed_legacy_education_floor,2034,XP-ESA-CONSULT,0,0.159,0.159
 mixed_legacy_education_floor,2034,XP-NMFS-PERMIT,0,0.062,0.062
 mixed_legacy_education_floor,2034,CLI-1R1,0,0.65,0.65
-mixed_legacy_education_floor,2034,CLI-11R1,0,0.13,0.13
+mixed_legacy_education_floor,2034,CLI-11R1,0,0.095,0.095
 mixed_legacy_education_floor,2034,CLI-5HA,0,0.024,0.024
 mixed_legacy_education_floor,2034,G1,99.377,0,-99.377
 mixed_legacy_education_floor,2034,H1b,48.443,0,-48.443
@@ -43883,7 +43883,7 @@ mixed_legacy_education_floor,2035,XP-CORPS-BLD,0,3.73,3.73
 mixed_legacy_education_floor,2035,XP-ESA-CONSULT,0,0.162,0.162
 mixed_legacy_education_floor,2035,XP-NMFS-PERMIT,0,0.063,0.063
 mixed_legacy_education_floor,2035,CLI-1R1,0,0.65,0.65
-mixed_legacy_education_floor,2035,CLI-11R1,0,0.106,0.106
+mixed_legacy_education_floor,2035,CLI-11R1,0,0.077,0.077
 mixed_legacy_education_floor,2035,CLI-5HA,0,0.024,0.024
 mixed_legacy_education_floor,2035,G1,101.744,0,-101.744
 mixed_legacy_education_floor,2035,H1a,37.337,0,-37.337
@@ -44033,7 +44033,7 @@ mixed_legacy_education_floor,2036,XP-CORPS-BLD,0,3.804,3.804
 mixed_legacy_education_floor,2036,XP-ESA-CONSULT,0,0.165,0.165
 mixed_legacy_education_floor,2036,XP-NMFS-PERMIT,0,0.065,0.065
 mixed_legacy_education_floor,2036,CLI-1R1,0,0.66,0.66
-mixed_legacy_education_floor,2036,CLI-11R1,0,0.081,0.081
+mixed_legacy_education_floor,2036,CLI-11R1,0,0.059,0.059
 mixed_legacy_education_floor,2036,CLI-5HA,0,0.025,0.025
 mixed_legacy_education_floor,2036,G1,106.12,0,-106.12
 mixed_legacy_education_floor,2036,H1a,51.667,0,-51.667
@@ -44183,7 +44183,7 @@ mixed_legacy_education_floor,2037,XP-CORPS-BLD,0,3.882,3.882
 mixed_legacy_education_floor,2037,XP-ESA-CONSULT,0,0.169,0.169
 mixed_legacy_education_floor,2037,XP-NMFS-PERMIT,0,0.066,0.066
 mixed_legacy_education_floor,2037,CLI-1R1,0,0.67,0.67
-mixed_legacy_education_floor,2037,CLI-11R1,0,0.055,0.055
+mixed_legacy_education_floor,2037,CLI-11R1,0,0.04,0.04
 mixed_legacy_education_floor,2037,CLI-5HA,0,0.025,0.025
 mixed_legacy_education_floor,2037,G1,109.823,0,-109.823
 mixed_legacy_education_floor,2037,H1a,53.615,0,-53.615
@@ -44338,7 +44338,7 @@ mixed_legacy_education_floor,2038,XP-CORPS-REG,0,0.154,0.154
 mixed_legacy_education_floor,2038,XP-CORPS-BLD,0,3.966,3.966
 mixed_legacy_education_floor,2038,XP-ESA-CONSULT,0,0.173,0.173
 mixed_legacy_education_floor,2038,XP-NMFS-PERMIT,0,0.068,0.068
-mixed_legacy_education_floor,2038,CLI-11R1,0,0.028,0.028
+mixed_legacy_education_floor,2038,CLI-11R1,0,0.021,0.021
 mixed_legacy_education_floor,2038,CLI-5HA,0,0.026,0.026
 mixed_legacy_education_floor,2038,G1,113.782,0,-113.782
 mixed_legacy_education_floor,2038,H1a,55.642,0,-55.642
@@ -47086,7 +47086,7 @@ mixed_larger_credit,2029,FY2029 line: HLT-4 (fiscal-fy2029.csv),0,1.5,1.5
 mixed_larger_credit,2029,FY2029 line: DEM-11 (fiscal-fy2029.csv),0,0.9,0.9
 mixed_larger_credit,2029,FY2029 line: LAB-8L (fiscal-fy2029.csv),0,0.15,0.15
 mixed_larger_credit,2029,FY2029 line: CLI-14P (fiscal-fy2029.csv),0,0.3,0.3
-mixed_larger_credit,2029,FY2029 line: CLI-11R1 (fiscal-fy2029.csv),0,0.63,0.63
+mixed_larger_credit,2029,FY2029 line: CLI-11R1 (fiscal-fy2029.csv),0,0.46,0.46
 mixed_larger_credit,2029,FY2029 line: CLI-5HA (fiscal-fy2029.csv),0,0.02,0.02
 mixed_larger_credit,2030,HLT-1,0,64.5,64.5
 mixed_larger_credit,2030,HLT-1E,0,98.145,98.145
@@ -47158,7 +47158,7 @@ mixed_larger_credit,2030,XP-ESA-CONSULT,0,0.15,0.15
 mixed_larger_credit,2030,XP-NMFS-PERMIT,0,0.019,0.019
 mixed_larger_credit,2030,CLI-5H1,0,8.0,8.0
 mixed_larger_credit,2030,CLI-1R1,0,6.84,6.84
-mixed_larger_credit,2030,CLI-11R1,0,0.62,0.62
+mixed_larger_credit,2030,CLI-11R1,0,0.451,0.451
 mixed_larger_credit,2030,CLI-5HA,0,0.022,0.022
 mixed_larger_credit,2030,CLI-1HC,0,3.0,3.0
 mixed_larger_credit,2030,G1,87.998,0,-87.998
@@ -47284,7 +47284,7 @@ mixed_larger_credit,2031,XP-CORPS-BLD,0,0.986,0.986
 mixed_larger_credit,2031,XP-ESA-CONSULT,0,0.15,0.15
 mixed_larger_credit,2031,XP-NMFS-PERMIT,0,0.039,0.039
 mixed_larger_credit,2031,CLI-1R1,0,0.71,0.71
-mixed_larger_credit,2031,CLI-11R1,0,0.196,0.196
+mixed_larger_credit,2031,CLI-11R1,0,0.143,0.143
 mixed_larger_credit,2031,CLI-5HA,0,0.022,0.022
 mixed_larger_credit,2031,G1,90.97,0,-90.97
 mixed_larger_credit,2031,H1b,42.962,0,-42.962
@@ -47415,7 +47415,7 @@ mixed_larger_credit,2032,XP-CORPS-BLD,0,2.06,2.06
 mixed_larger_credit,2032,XP-ESA-CONSULT,0,0.153,0.153
 mixed_larger_credit,2032,XP-NMFS-PERMIT,0,0.06,0.06
 mixed_larger_credit,2032,CLI-1R1,0,0.66,0.66
-mixed_larger_credit,2032,CLI-11R1,0,0.175,0.175
+mixed_larger_credit,2032,CLI-11R1,0,0.127,0.127
 mixed_larger_credit,2032,CLI-5HA,0,0.023,0.023
 mixed_larger_credit,2032,G1,94.011,0,-94.011
 mixed_larger_credit,2032,H1b,44.617,0,-44.617
@@ -47550,7 +47550,7 @@ mixed_larger_credit,2033,XP-CORPS-BLD,0,2.998,2.998
 mixed_larger_credit,2033,XP-ESA-CONSULT,0,0.156,0.156
 mixed_larger_credit,2033,XP-NMFS-PERMIT,0,0.061,0.061
 mixed_larger_credit,2033,CLI-1R1,0,0.65,0.65
-mixed_larger_credit,2033,CLI-11R1,0,0.153,0.153
+mixed_larger_credit,2033,CLI-11R1,0,0.111,0.111
 mixed_larger_credit,2033,CLI-5HA,0,0.023,0.023
 mixed_larger_credit,2033,G1,96.954,0,-96.954
 mixed_larger_credit,2033,H1b,46.472,0,-46.472
@@ -47685,7 +47685,7 @@ mixed_larger_credit,2034,XP-CORPS-BLD,0,3.536,3.536
 mixed_larger_credit,2034,XP-ESA-CONSULT,0,0.159,0.159
 mixed_larger_credit,2034,XP-NMFS-PERMIT,0,0.062,0.062
 mixed_larger_credit,2034,CLI-1R1,0,0.65,0.65
-mixed_larger_credit,2034,CLI-11R1,0,0.13,0.13
+mixed_larger_credit,2034,CLI-11R1,0,0.095,0.095
 mixed_larger_credit,2034,CLI-5HA,0,0.024,0.024
 mixed_larger_credit,2034,G1,99.377,0,-99.377
 mixed_larger_credit,2034,H1b,48.443,0,-48.443
@@ -47820,7 +47820,7 @@ mixed_larger_credit,2035,XP-CORPS-BLD,0,3.73,3.73
 mixed_larger_credit,2035,XP-ESA-CONSULT,0,0.162,0.162
 mixed_larger_credit,2035,XP-NMFS-PERMIT,0,0.063,0.063
 mixed_larger_credit,2035,CLI-1R1,0,0.65,0.65
-mixed_larger_credit,2035,CLI-11R1,0,0.106,0.106
+mixed_larger_credit,2035,CLI-11R1,0,0.077,0.077
 mixed_larger_credit,2035,CLI-5HA,0,0.024,0.024
 mixed_larger_credit,2035,G1,101.744,0,-101.744
 mixed_larger_credit,2035,H1a,37.337,0,-37.337
@@ -47957,7 +47957,7 @@ mixed_larger_credit,2036,XP-CORPS-BLD,0,3.804,3.804
 mixed_larger_credit,2036,XP-ESA-CONSULT,0,0.165,0.165
 mixed_larger_credit,2036,XP-NMFS-PERMIT,0,0.065,0.065
 mixed_larger_credit,2036,CLI-1R1,0,0.66,0.66
-mixed_larger_credit,2036,CLI-11R1,0,0.081,0.081
+mixed_larger_credit,2036,CLI-11R1,0,0.059,0.059
 mixed_larger_credit,2036,CLI-5HA,0,0.025,0.025
 mixed_larger_credit,2036,G1,106.12,0,-106.12
 mixed_larger_credit,2036,H1a,51.667,0,-51.667
@@ -48092,7 +48092,7 @@ mixed_larger_credit,2037,XP-CORPS-BLD,0,3.882,3.882
 mixed_larger_credit,2037,XP-ESA-CONSULT,0,0.169,0.169
 mixed_larger_credit,2037,XP-NMFS-PERMIT,0,0.066,0.066
 mixed_larger_credit,2037,CLI-1R1,0,0.67,0.67
-mixed_larger_credit,2037,CLI-11R1,0,0.055,0.055
+mixed_larger_credit,2037,CLI-11R1,0,0.04,0.04
 mixed_larger_credit,2037,CLI-5HA,0,0.025,0.025
 mixed_larger_credit,2037,G1,109.823,0,-109.823
 mixed_larger_credit,2037,H1a,53.615,0,-53.615
@@ -48226,7 +48226,7 @@ mixed_larger_credit,2038,XP-CORPS-REG,0,0.154,0.154
 mixed_larger_credit,2038,XP-CORPS-BLD,0,3.966,3.966
 mixed_larger_credit,2038,XP-ESA-CONSULT,0,0.173,0.173
 mixed_larger_credit,2038,XP-NMFS-PERMIT,0,0.068,0.068
-mixed_larger_credit,2038,CLI-11R1,0,0.028,0.028
+mixed_larger_credit,2038,CLI-11R1,0,0.021,0.021
 mixed_larger_credit,2038,CLI-5HA,0,0.026,0.026
 mixed_larger_credit,2038,G1,113.782,0,-113.782
 mixed_larger_credit,2038,H1a,55.642,0,-55.642
