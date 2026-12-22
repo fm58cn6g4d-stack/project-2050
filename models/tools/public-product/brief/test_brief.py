@@ -90,7 +90,7 @@ class Moves(unittest.TestCase):
             copy_outputs(self.content, self.day, root)
             note = root / 'dossiers/foundations/fair-financing/notes/household-distribution.md'
             text = note.read_text()
-            text = re.sub(r'(\| \*\*Net \(D3, scenario Q-G\)\*\* \| )\*\*\+\$14,856\*\*', r'\1**+$15,002**', text)
+            text = re.sub(r'(\| \*\*Net \(D3, scenario Q-G\)\*\* \| )\*\*\+\$14,855\*\*', r'\1**+$15,002**', text)
             note.write_text(text)
             self.assertEqual(brief.resolve(self.content, self.day, root)['hh-q1']['text'], '+$15,002')
 

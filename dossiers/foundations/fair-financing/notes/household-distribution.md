@@ -9,8 +9,8 @@ Fiscal context first: the booked plan still runs an overall federal deficit of a
 | Goal | Measure | Now |
 | --- | --- | --- |
 | B3 guardrail (`DEC-2026-12-01-06`; line at 3% since `DEC-2026-12-04-08`) | Working-age households without children in Q1-Q4 losing more than 3% of income, FY2030-39 average (goal: no more than 10% by FY2035; met on the 3% line, R12 priced on the old 2% line) | **7.0%** (goal met; 36.7% lose at all; 13.2% lose more than 2%) |
-| F2 (`DEC-2026-12-01-10`) | Every fifth below the top ahead in every year from FY2030 | **met: the thinnest is Q4 in FY2030 (+$241)** |
-| Each fifth, FY2030-39 average | $ a household a year | Q1 +$14,856, Q2 +$12,674, Q3 +$10,413, Q4 +$4,273, Q5 −$70,604 |
+| F2 (`DEC-2026-12-01-10`) | Every fifth below the top ahead in every year from FY2030 | **met: the thinnest is Q4 in FY2030 (+$240)** |
+| Each fifth, FY2030-39 average | $ a household a year | Q1 +$14,855, Q2 +$12,673, Q3 +$10,413, Q4 +$4,273, Q5 −$70,604 |
 
 **Data and denominators.** CPS ASEC 2026 households (survey data, income year 2025), aged to 2029 and grown to the middle of FY2030-39 (FY2034-35) with nominal GDP per household (×1.186). Fifths are D3's: equal numbers of households ranked by size-adjusted expanded cash income. Every figure is per household per year, FY2030-39 average, nominal dollars, unless a table says otherwise. Shares are of the survey's household totals, which under-cover top incomes: they are not shares of national income. Static: no change in work, prices or behaviour beyond D3's conventions.
 
@@ -23,11 +23,11 @@ Each row of the plan goes to one channel. Corporate taxes are split: 25% lowers 
 | Earnings (pay) | +$2,041 | +$3,494 | +$3,856 | +$1,393 | −$6,801 |
 | Capital income | −$88 | −$176 | −$352 | −$703 | −$7,471 |
 | Direct taxes and contributions | −$287 | −$2,309 | −$5,839 | −$9,374 | −$66,893 |
-| Cash benefits | +$4,239 | +$4,756 | +$4,941 | +$4,329 | +$2,726 |
+| Cash benefits | +$4,239 | +$4,756 | +$4,940 | +$4,329 | +$2,726 |
 | Health premiums and out-of-pocket costs | +$1,855 | +$4,012 | +$7,003 | +$9,747 | +$11,352 |
 | Consumption taxes and fees | −$1,292 | −$1,926 | −$2,585 | −$3,185 | −$4,237 |
 | Noncash benefits (SNAP) and services in kind | +$8,388 | +$4,822 | +$3,389 | +$2,066 | +$720 |
-| **Net (D3, scenario Q-G)** | **+$14,856** | **+$12,674** | **+$10,413** | **+$4,273** | **−$70,604** |
+| **Net (D3, scenario Q-G)** | **+$14,855** | **+$12,673** | **+$10,413** | **+$4,273** | **−$70,604** |
 
 ### Levels before and after (FY2034-35 dollars a household)
 
@@ -40,10 +40,10 @@ Each row of the plan goes to one channel. Corporate taxes are split: 25% lowers 
 | | after | $15,311 | $55,709 | $108,614 | $180,423 | $421,237 |
 | | change | +14.6% | +6.3% | +3.3% | +0.4% | -3.3% |
 | Disposable cash income | before | $28,016 | $68,103 | $107,228 | $157,593 | $324,481 |
-| | after | $33,921 | $73,869 | $109,834 | $153,238 | $246,042 |
+| | after | $33,920 | $73,868 | $109,834 | $153,238 | $246,041 |
 | | change | +21.1% | +8.5% | +2.4% | -2.8% | -24.2% |
 | Spendable cash (after health costs and consumption taxes) | before | $24,911 | $61,807 | $98,816 | $146,974 | $310,917 |
-| | after | $31,378 | $69,659 | $105,841 | $149,181 | $239,594 |
+| | after | $31,378 | $69,659 | $105,840 | $149,181 | $239,594 |
 | | change | +26.0% | +12.7% | +7.1% | +1.5% | -22.9% |
 | Noncash benefits and services (new, at cost) | change | +$8,388 | +$4,822 | +$3,389 | +$2,066 | +$720 |
 | Persons a household | | 2.08 | 2.39 | 2.51 | 2.52 | 2.52 |
@@ -77,23 +77,23 @@ Each row's fifth amount is spread over the fifth's households in proportion to t
 | Working-age, no children (workers without children) | all | 35.8% | −$16,129 | 54.7% | 37.8% | 33.4% |
 | Working-age, no children (workers without children) | Q1-Q4 | 32.0% | +$3,020 | 36.7% | 13.2% | 7.0% |
 | Families with children | all | 27.1% | +$173 | 21.8% | 20.1% | 19.6% |
-| Families with children | Q1-Q4 | 27.2% | +$23,058 | 2.8% | 0.8% | 0.3% |
+| Families with children | Q1-Q4 | 27.2% | +$23,057 | 2.8% | 0.8% | 0.3% |
 | Retirees (65+, no pay) | all | 20.4% | +$5,136 | 7.5% | 6.2% | 5.8% |
 | Retirees (65+, no pay) | Q1-Q4 | 24.0% | +$8,232 | 1.9% | 0.7% | 0.4% |
-| Older households with pay (65+, working) | all | 14.7% | −$6,785 | 29.4% | 25.5% | 24.1% |
+| Older households with pay (65+, working) | all | 14.7% | −$6,786 | 29.4% | 25.5% | 24.1% |
 | Older households with pay (65+, working) | Q1-Q4 | 14.0% | +$11,432 | 7.1% | 2.5% | 1.2% |
-| Renters | all | 33.5% | +$2,967 | 26.3% | 17.0% | 14.4% |
-| Renters | Q1-Q4 | 36.9% | +$11,470 | 16.4% | 5.9% | 3.0% |
-| Homeowners | all | 65.4% | −$10,286 | 34.0% | 27.5% | 25.8% |
+| Renters | all | 33.5% | +$2,967 | 26.3% | 17.0% | 14.5% |
+| Renters | Q1-Q4 | 36.9% | +$11,470 | 16.4% | 5.9% | 3.1% |
+| Homeowners | all | 65.4% | −$10,287 | 34.0% | 27.5% | 25.8% |
 | Homeowners | Q1-Q4 | 61.9% | +$10,015 | 13.0% | 4.6% | 2.5% |
 | Rural (outside metro areas) | all | 14.2% | +$1,180 | 22.2% | 15.9% | 14.1% |
-| Rural (outside metro areas) | Q1-Q4 | 15.4% | +$10,875 | 10.9% | 3.8% | 1.9% |
-| Metro | all | 85.0% | −$6,916 | 32.9% | 25.2% | 23.2% |
+| Rural (outside metro areas) | Q1-Q4 | 15.4% | +$10,874 | 10.9% | 3.8% | 1.9% |
+| Metro | all | 85.0% | −$6,917 | 32.9% | 25.2% | 23.2% |
 | Metro | Q1-Q4 | 83.7% | +$10,475 | 14.9% | 5.4% | 2.9% |
 | Employer coverage in the household | all | 56.3% | −$12,671 | 42.9% | 33.5% | 31.4% |
 | Employer coverage in the household | Q1-Q4 | 49.8% | +$11,379 | 19.4% | 6.4% | 3.6% |
-| Individual-market coverage, no employer coverage | all | 4.0% | +$1,577 | 20.1% | 14.2% | 12.7% |
-| Individual-market coverage, no employer coverage | Q1-Q4 | 4.4% | +$11,150 | 10.1% | 3.5% | 1.9% |
+| Individual-market coverage, no employer coverage | all | 4.0% | +$1,576 | 20.1% | 14.2% | 12.7% |
+| Individual-market coverage, no employer coverage | Q1-Q4 | 4.4% | +$11,149 | 10.1% | 3.5% | 1.9% |
 
 ### Where it comes from, Q1-Q4 households ($ a year, by channel)
 
@@ -101,22 +101,22 @@ Each row's fifth amount is spread over the fifth's households in proportion to t
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | All households | +$2,696 | −$330 | −$4,452 | +$4,566 | +$5,654 | −$2,247 | +$4,666 |
 | Working-age, no children (workers without children) | +$1,702 | −$196 | −$5,082 | +$3,141 | +$4,834 | −$2,261 | +$882 |
-| Families with children | +$6,105 | −$289 | −$7,741 | +$9,317 | +$8,170 | −$3,019 | +$10,515 |
+| Families with children | +$6,105 | −$289 | −$7,741 | +$9,316 | +$8,170 | −$3,019 | +$10,515 |
 | Retirees (65+, no pay) | +$1,177 | −$518 | −$983 | +$2,207 | +$3,968 | −$1,543 | +$3,924 |
 | Older households with pay (65+, working) | +$2,003 | −$404 | −$4,371 | +$4,670 | +$7,801 | −$2,580 | +$4,313 |
 | Renters | +$2,075 | −$134 | −$3,338 | +$4,708 | +$3,942 | −$1,961 | +$6,177 |
 | Homeowners | +$3,085 | −$448 | −$5,153 | +$4,489 | +$6,714 | −$2,427 | +$3,757 |
-| Rural (outside metro areas) | +$2,780 | −$313 | −$3,864 | +$4,539 | +$5,174 | −$2,119 | +$4,678 |
-| Metro | +$2,678 | −$332 | −$4,567 | +$4,566 | +$5,743 | −$2,271 | +$4,658 |
+| Rural (outside metro areas) | +$2,780 | −$313 | −$3,864 | +$4,538 | +$5,174 | −$2,119 | +$4,678 |
+| Metro | +$2,678 | −$332 | −$4,567 | +$4,565 | +$5,743 | −$2,271 | +$4,658 |
 | Employer coverage in the household | +$6,587 | −$331 | −$7,980 | +$4,579 | +$7,912 | −$2,727 | +$3,338 |
-| Individual-market coverage, no employer coverage | −$2,978 | −$347 | −$1,664 | +$4,737 | +$9,162 | −$2,254 | +$4,494 |
+| Individual-market coverage, no employer coverage | −$2,978 | −$347 | −$1,664 | +$4,736 | +$9,162 | −$2,254 | +$4,494 |
 
 ### Rural and metro households by fifth (average change)
 
 | | Q1 | Q2 | Q3 | Q4 | Q5 |
 | --- | --- | --- | --- | --- | --- |
-| Rural | +$13,590 | +$12,616 | +$10,724 | +$4,691 | −$65,101 |
-| Metro | +$15,155 | +$12,658 | +$10,337 | +$4,194 | −$71,223 |
+| Rural | +$13,589 | +$12,616 | +$10,723 | +$4,691 | −$65,101 |
+| Metro | +$15,154 | +$12,657 | +$10,336 | +$4,194 | −$71,223 |
 
 - **Rural is measured by income mix, not by driving.** Fuel and energy charges are spread by income within a fifth; the CPS has no fuel spending. Even at twice their fifth's average fuel and per-mile charge (part 3 of the reconciliation: $139-$390 a household a year by fifth), a rural household in the bottom four fifths would pay at most a few hundred dollars more a year, small against the averages above, but enough to matter to a low-income household with a long commute.
 
@@ -126,7 +126,7 @@ Espen's December 11 goals for renters (OUT-04-T2, `DEC-2026-12-11-04`) and rural
 
 | FY | B3: working-age, no children, losing over 3% | Renters losing over 3% (goal: 5% or fewer) | Rural losing anything | Metro losing anything | Rural no less likely to come out ahead? |
 | --- | ---: | ---: | ---: | ---: | --- |
-| 2030 | 0.2% | 0.9% | 46.9% | 48.6% | yes |
+| 2030 | 0.2% | 0.9% | 47.0% | 48.6% | yes |
 | 2031 | 0.4% | 0.3% | 22.5% | 27.7% | yes |
 | 2032 | 0.6% | 0.4% | 19.5% | 24.9% | yes |
 | 2033 | 4.5% | 2.2% | 14.7% | 19.6% | yes |
@@ -146,18 +146,18 @@ D3's own year paths (`incidence-phase-in.csv` profiles; every E row and the mini
 
 | Year | Q1 | Q2 | Q3 | Q4 | Q5 |
 | --- | --- | --- | --- | --- | --- |
-| 2030 | +$7,941 | +$4,108 | +$2,407 | +$241 | −$40,986 |
-| 2031 | +$8,148 | +$4,730 | +$3,046 | +$246 | −$49,710 |
-| 2032 | +$9,069 | +$5,627 | +$3,789 | +$509 | −$53,453 |
-| 2033 | +$10,840 | +$7,749 | +$5,776 | +$1,513 | −$59,755 |
-| 2034 | +$12,624 | +$10,038 | +$8,042 | +$2,975 | −$67,196 |
+| 2030 | +$7,940 | +$4,107 | +$2,405 | +$240 | −$40,987 |
+| 2031 | +$8,148 | +$4,730 | +$3,046 | +$246 | −$49,711 |
+| 2032 | +$9,068 | +$5,627 | +$3,788 | +$509 | −$53,453 |
+| 2033 | +$10,840 | +$7,749 | +$5,775 | +$1,513 | −$59,755 |
+| 2034 | +$12,623 | +$10,038 | +$8,042 | +$2,975 | −$67,196 |
 | 2035 | +$15,149 | +$13,934 | +$12,275 | +$5,886 | −$72,328 |
 | 2036 | +$18,747 | +$17,768 | +$15,329 | +$7,413 | −$76,015 |
 | 2037 | +$20,711 | +$19,656 | +$16,743 | +$7,460 | −$91,833 |
 | 2038 | +$22,031 | +$20,934 | +$17,812 | +$7,959 | −$95,514 |
 | 2039 | +$23,296 | +$22,193 | +$18,915 | +$8,532 | −$99,249 |
 
-- The fourth fifth's thinnest year is FY2030 (+$241). Every fifth below the top is ahead in every year.
+- The fourth fifth's thinnest year is FY2030 (+$240). Every fifth below the top is ahead in every year.
 - After FY2039 the SS-7.01 fallback keeps rising ($79B in FY2040 alone, to a full point of payroll in FY2046), the VAT is fully in, and the AGI surtax starts; D3's window does not see these years. `revision-results.md` part 4 gives D3 in FY2040 and FY2050 for the booked mix without the fallback.
 
 ## 4. Income shocks: what the plan does in the same year (FY2040, 2026 dollars)

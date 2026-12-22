@@ -104,7 +104,7 @@ The reconciliation bills, row by row. The Byrd rule bars a reconciliation bill f
 | Row | Vehicle | Window | Over its window ($B) | Ten years after it ($B) |
 | --- | --- | --- | --- | --- |
 | CAP-7S | R1 | FY2029-2038 | 560.0 | 0.0 |
-| CLI-11R1 | R1 | FY2029-2038 | 2.2 | 0.0 |
+| CLI-11R1 | R1 | FY2029-2038 | 1.6 | 0.0 |
 | CLI-1HC | R1 | FY2029-2038 | 3.0 | 0.0 |
 | CLI-1R1 | R1 | FY2029-2038 | 11.5 | 0.0 |
 | CLI-5H1 | R1 | FY2029-2038 | 8.0 | 0.0 |

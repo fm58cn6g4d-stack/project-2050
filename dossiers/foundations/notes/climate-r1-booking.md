@@ -2,7 +2,7 @@
 
 Role: the sizing note behind `models/bookings/climate_r1_booking.py`. It books the money in Espen's December 22 climate answers: `DEC-2026-12-22-03` to `-07` (the climate recommendations, moved toward R1) and `-17` and `-19` (two of the resident-delivery answers). It also reports the two checks Espen asked for, `-16` (the IRA home rebates) and `-18` (the cost per home of Weatherization's heat pumps). Status: booked (stage I, December 22, 2026). Espen's OK to book past the about 100.9% accepted: `DEC-2026-12-22-15` for `-03` to `-07`; `-17` and `-19` were decided with their costs ("Take all seven", on the lead's question that named them). No offset is named. The overshoot comes back at the next rightsizing (`DEC-2026-12-22-01`, `-15`).
 
-**Result, from the full model run:** FY2056 debt **100.94%** of GDP (was 100.87%, +0.073 point); FY2040 112.34% (was 112.27%, +0.067 point); the FY2040 deficit +$1.4B. Details are in "What the booking does to the goals".
+**Result, from the full model run:** FY2056 debt **100.94%** of GDP (was 100.87%, +0.071 point); FY2040 112.34% (was 112.27%, +0.066 point); the FY2040 deficit +$1.4B. Details are in "What the booking does to the goals".
 
 ## What is booked: five new rows
 
@@ -12,7 +12,7 @@ None of the five changes an existing row. All are nominal dollars by federal fis
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
 | CLI-5H1 | `-03` | The automatic bill credit's first winter, 2029-30: one more winter at the credit's added amount above LIHEAP's base | — | $8.0B | — | $8.0B | R1, mandatory |
 | CLI-1R1 | `-05` | 45Y and 48E for wind, solar and storage beginning construction after R1's enactment and finished in 2029 | — | $6.84B | $4.65B (about $0.7B a year, FY2031-37) | $11.5B | R1, tax credits |
-| CLI-11R1 | `-06` | The worker guarantee's 2029 cohort: closures from R1's enactment | $0.63B | $0.62B | $0.93B (the places' tax replacement, falling) | $2.17B | R1, mandatory |
+| CLI-11R1 | `-06` | The worker guarantee's 2029 cohort: closures from R1's enactment to September 2029 | $0.46B | $0.45B | $0.67B (the places' tax replacement, falling) | $1.58B | R1, mandatory |
 | CLI-5HA | `-17` | HHS's LIHEAP office rebuilt: about 30 staff, the records match, technical assistance to states and tribes | $0.021B | $0.022B | about $0.02B a year, with prices | $0.26B (FY2029-39), then on | Annual appropriations |
 | CLI-1HC | `-19` | 25C (home efficiency and heat pumps) for tax year 2029 | — | $3.0B | — | $3.0B | R1, tax credit |
 
@@ -30,9 +30,9 @@ FY2029 is booked in `fiscal-fy2029.csv`, as the other FY2029 lines are; FY2030 o
   - **FY2038-39 are booked at zero.** The credits' FY2038-39 ceiling (`DEC-2026-11-25-03`, `-18`) is written into law over all of them, so wind's production credit for the 2029 projects, about $0.72B in each of those years, falls inside the cap.
   - Split for the accounts as CLI-1's non-vehicle credits are: 5% elective payment, 95% claimed against tax.
 - **CLI-11R1, the dossier's own arithmetic.**
-  - It uses `clean_power_path.py`: the 14,000 covered closures a year that its profile uses from 2030, times 11/12 for February-December 2029.
+  - It uses `clean_power_path.py`: the 14,000 covered closures a year that its profile uses from 2030, times 8/12 for February-September 2029. The profile runs by fiscal year, so its booked FY2030 cohort already covers October-December 2029 closures (Codex's P2 on #753).
   - Workers are paid half in the closure year and half the next. The places' lost tax is replaced in full, then 10 points less a year for ten years.
-  - The decision's quick estimate was "under $1B". That counted one year of worker payments only. The full cohort, with both years of payments and the places' ten-year tail, is about $2.2B. It is still small: about +0.006 point.
+  - The decision's quick estimate was "under $1B". That counted one year of worker payments only. The full cohort, with both years of payments and the places' ten-year tail, is about $1.6B. It is still small: about +0.005 point.
 - **CLI-5HA, an estimate.**
   - HHS laid off about two dozen LIHEAP staff in April 2025 (EV-CLP-036, data, graded C).
   - About 30 staff at about $0.2M each with overhead is about $6M. The records match (SNAP, SSI and FDPIR rolls against LIHEAP grantees' vendor files) and technical assistance to states and tribes add about $14M.
@@ -52,22 +52,22 @@ FY2029 is booked in `fiscal-fy2029.csv`, as the other FY2029 lines are; FY2030 o
 
 | | Before (main at 3e83f72b) | After | Change |
 | --- | ---: | ---: | ---: |
-| FY2056 debt held by the public | 100.87% | **100.94%** | +0.073 point |
-| FY2040 debt | 112.27% | 112.34% | +0.067 point |
-| FY2050 debt | 105.05% | 105.13% | +0.081 point |
+| FY2056 debt held by the public | 100.87% | **100.94%** | +0.071 point |
+| FY2040 debt | 112.27% | 112.34% | +0.066 point |
+| FY2050 debt | 105.05% | 105.13% | +0.079 point |
 | FY2040 deficit | $2,026.9B | $2,028.3B | +$1.4B |
 | Debt account, points to offset | −9.37 | −9.30 | |
 | Household tests | A2 81.7%, B3 7.0%, F2 thinnest +$202 | A2 81.7%, B3 7.0%, F2 thinnest **+$241** | F2's thinnest margin (Q4 in FY2030) improves, from the bill credit's first winter |
 | 75-year test | passes, +0.24% of payroll | passes, +0.24% | none |
 
-By quick estimate (`goal_cost.py`'s rules of thumb on each row's path), the +0.073 splits as:
+By quick estimate (`goal_cost.py`'s rules of thumb on each row's path), the +0.071 splits as:
 - CLI-5H1 about +0.024;
 - CLI-1R1 about +0.033;
-- CLI-11R1 about +0.006;
+- CLI-11R1 about +0.005;
 - CLI-5HA about +0.001;
 - CLI-1HC about +0.009.
 
-**The checkpoints.** FY2040 and FY2050 now run +0.07 and +0.08 point above the checkpoints set on December 21 (`DEC-2026-12-21-01`: 112.27%, 105.05%), past the 0.05 line. As #734 and #738 did, this booking resets them to its own path (112.340%, 105.131%; `models/tools/goal_cost.py`, CHECKPOINTS) for Espen to confirm with the PR's label. If Espen says no, the reset comes out and the booking waits for an offset.
+**The checkpoints.** FY2040 and FY2050 now run +0.07 and +0.08 point above the checkpoints set on December 21 (`DEC-2026-12-21-01`: 112.27%, 105.05%), past the 0.05 line. As #734 and #738 did, this booking resets them to its own path (112.339%, 105.129%; `models/tools/goal_cost.py`, CHECKPOINTS) for Espen to confirm with the PR's label. If Espen says no, the reset comes out and the booking waits for an offset.
 
 ## The two checks Espen asked for
 

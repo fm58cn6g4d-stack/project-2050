@@ -4,8 +4,8 @@ Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"
 
 ## 0.34.0 (2026-12-22)
 
-The December 22 climate answers (`DEC-2026-12-22-03` to `-07`, `-17`, `-19`; `models/bookings/climate_r1_booking.py`; `dossiers/foundations/notes/climate-r1-booking.md`): five new rows. CLI-5H1 (the bill credit's first winter, $8.0B in FY2030), CLI-1R1 (45Y and 48E from R1's enactment, the energy model's central case, $11.5B over FY2030-37), CLI-11R1 (the worker guarantee's 2029 cohort, $0.63B in FY2029 and $1.55B over FY2030-38), CLI-5HA (HHS's LIHEAP office, $20M a year in FY2026 dollars from FY2029) and CLI-1HC (25C for tax year 2029, $3.0B in FY2030). The ledger keeps them to $1 million (FINE_ROWS). No code or interface change.
-- **Results:** the plan's FY2056 debt 100.94% of GDP (was 100.87% on main), FY2040 112.34% (112.27%; +0.067 point).
+The December 22 climate answers (`DEC-2026-12-22-03` to `-07`, `-17`, `-19`; `models/bookings/climate_r1_booking.py`; `dossiers/foundations/notes/climate-r1-booking.md`): five new rows. CLI-5H1 (the bill credit's first winter, $8.0B in FY2030), CLI-1R1 (45Y and 48E from R1's enactment, the energy model's central case, $11.5B over FY2030-37), CLI-11R1 (the worker guarantee's 2029 cohort, February-September 2029, $0.46B in FY2029 and $1.13B over FY2030-38), CLI-5HA (HHS's LIHEAP office, $20M a year in FY2026 dollars from FY2029) and CLI-1HC (25C for tax year 2029, $3.0B in FY2030). The ledger keeps them to $1 million (FINE_ROWS). No code or interface change.
+- **Results:** the plan's FY2056 debt 100.94% of GDP (was 100.87% on main), FY2040 112.34% (112.27%; +0.066 point).
 
 ## 0.33.0 (2026-12-21)
 

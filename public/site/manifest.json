@@ -88,7 +88,7 @@
    "file": "models/data/debt-account.csv"
   },
   "f2": {
-   "figure": "$241",
+   "figure": "$240",
    "file": "models/data/goals.csv"
   },
   "goal-100": {
@@ -100,11 +100,11 @@
    "file": "derived"
   },
   "hh-q1": {
-   "figure": "+$14,856",
+   "figure": "+$14,855",
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q2": {
-   "figure": "+$12,674",
+   "figure": "+$12,673",
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q3": {
@@ -116,7 +116,7 @@
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q3-cash": {
-   "figure": "+$4,941",
+   "figure": "+$4,940",
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q3-consumption": {
@@ -297,8 +297,8 @@
   "art/maya-sam-power.svg": "2a77ac79d23c5b631bbd59d2c09f8e1d2f74f9f619e2caf20add50ae89273377",
   "art/maya-sam-transit.svg": "2118b9d8e62d620e22829d450d57b79d552f99b3207c646e3a156dd8756477d7",
   "art/maya-sam-work.svg": "bfe0da8120053b6b34695120c5beb87d8b3442c2146f2bcd43b8c4814562c63a",
-  "claims.html": "40cf0ab66f0039d93a04f0955d228eefe8540260988b7b8dcb560fc640fa6453",
-  "claims.json": "93821882262c18977a3c3c52762b58409b319df6847527d64ca8e7764a8646d7",
+  "claims.html": "b5d65aa1e106eca366466af28854bc876d855b4fe69f9f0358a48c745517036a",
+  "claims.json": "4fc5fcba2b1f255a0bc245f10ef9371972c59363d74cfe2d6424ab14da8d3f8e",
   "fonts/OFL-atkinson-hyperlegible.txt": "e137caeef2ff7c04fbf87078ad09cf3dcba8a3a58a4aa4e2f399d42c50bc4b18",
   "fonts/OFL-space-grotesk.txt": "18a4de52385f6b988782639d5d0cc1326e5a8c2de9a7f01d7b20d9aedcc60943",
   "fonts/atkinson-hyperlegible-latin-400-italic.woff2": "bc8825fd435d4aa8e31449937826d583a7daaae15a83832c91b38375131ebf08",
@@ -306,8 +306,8 @@
   "fonts/atkinson-hyperlegible-latin-700-normal.woff2": "140e2bd25a7315c8a062508391426b0d8c3297400c947b8d847be28f73a199f0",
   "fonts/space-grotesk-latin-400-normal.woff2": "65fd17fcbd2e2f522940b5f67ead3d23329e02891aa5495e74d11a499c0b0673",
   "fonts/space-grotesk-latin-700-normal.woff2": "35f8aec56cfd5cbfdb03cc68733a54a0b05bb3617ffcd5fd332badc0b045ca55",
-  "index.html": "2db8e5078a5fee8d6d018bf7f8c5f86f6947da7dd388111ccf1c300cdbdb6529",
-  "plan.html": "15b165782a29d1a85bb05e94dcfd5e8b9b5068003e4c5fcc4e06a1013fca8fa1",
+  "index.html": "281ee1253a77b728076370eac0381922f2494197a2918e3b8f1d91fb8a4334a9",
+  "plan.html": "b0356d92a5f897a7e855831581168b1c439c44f0d5ddd12880453e4511c9cdbb",
   "site.css": "7b8c6610291f1014697e4ace58ffc272b0b1c7da327ed49f3016e99e78025a26",
   "site.js": "edd18a7c304d674a0760ef1d4e5d372a91ddaee6cbd786dd920d9a89c76f8bfc",
   "toolkit.html": "5fcebb42bf8b3aa97178db3c6575024eb652a2c76f733d0b4e07f811883a29e7"
