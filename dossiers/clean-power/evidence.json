@@ -11191,5 +11191,620 @@
   "supports": [
    "dossiers/clean-power/design-test.md"
   ]
+ },
+ {
+  "id": "EV-CLP-760",
+  "statement": "BAAJA's transmission permitting section lets FERC permit transmission lines capable of carrying at least 230 kilovolts, and the section does not apply within ERCOT's area.",
+  "claim": "data",
+  "figures": [
+   "230 kilovolts"
+  ],
+  "source": "SRC-4622",
+  "anchor": [
+   "voltage of not less than 230 kilovolts; or",
+   "``(1) ERCOT.--This section shall not apply within the area"
+  ],
+  "locator": "§2101, new FPA 216(b)(5)(A)(i) and 216(k)(1)",
+  "grade": "A",
+  "fact_date": "2026-12",
+  "checked": "2026-12-23",
+  "recheck": "2027-12-31",
+  "context": "Primary law: the enrolled text of BAAJA, P.L. 119-155, signed December 3, 2026, saved as a text version in library/. The permit also needs the line to be used in interstate or foreign commerce and to be in the public interest (216(b)(2)-(4)).",
+  "supports": [
+   "dossiers/clean-power/regional/README.md",
+   "dossiers/clean-power/4-specification.md",
+   "dossiers/foundations/notes/baaja.md"
+  ]
+ },
+ {
+  "id": "EV-CLP-761",
+  "statement": "Where a planning region fails to submit a regional or joint interregional planning process, BAAJA's transmission planning section has FERC grant an extension of not more than 6 months; it names no backup planner.",
+  "claim": "data",
+  "figures": [
+   "6 months"
+  ],
+  "source": "SRC-4622",
+  "anchor": [
+   "``(j) Failure To Submit Planning Process.--In the event that",
+   "submission of the planning process for not more than 6 months after the"
+  ],
+  "locator": "§2103, new FPA 225(j)",
+  "grade": "A",
+  "fact_date": "2026-12",
+  "checked": "2026-12-23",
+  "recheck": "2027-12-31",
+  "context": "Primary law: the enrolled text of BAAJA, P.L. 119-155, signed December 3, 2026, saved as a text version in library/. \"Names no backup planner\" is a reading of subsection (j), which provides only the extension; the section does not cover ERCOT (new FPA 225(a) and (b)(1)).",
+  "supports": [
+   "dossiers/clean-power/regional/policy-changes.md",
+   "dossiers/clean-power/4-specification.md"
+  ]
+ },
+ {
+  "id": "EV-CLP-762",
+  "statement": "BAAJA's consolidated planning section requires FERC, within 18 months of enactment, to require each Transmission Organization to file a consolidated interconnection and regional transmission planning process with a single decision point, filed within 2 years of enactment.",
+  "claim": "data",
+  "figures": [
+   "18 months",
+   "2 years"
+  ],
+  "source": "SRC-4622",
+  "anchor": [
+   "than 18 months after the date of enactment of the Bipartisan American",
+   "issue a rule requiring each Transmission Organization to file a",
+   "``(A) a single decision point;",
+   "``(1) filed with the Commission not later than 2 years after"
+  ],
+  "locator": "§2106, new FPA 228(a) and (b)",
+  "grade": "A",
+  "fact_date": "2026-12",
+  "checked": "2026-12-23",
+  "recheck": "2027-12-31",
+  "context": "Primary law: the enrolled text of BAAJA, P.L. 119-155, signed December 3, 2026, saved as a text version in library/. The rule reaches Transmission Organizations only, which is why CLI-6A.04 extends it to transmission providers outside them. The process also publishes planned connection points with an upfront, fixed per-megawatt fee (228(a)(2)).",
+  "supports": [
+   "dossiers/clean-power/4-specification.md",
+   "dossiers/clean-power/regional/policy-changes.md"
+  ]
+ },
+ {
+  "id": "EV-CLP-763",
+  "statement": "BAAJA's ratepayer protection section lets a state condition retail service to a computational load site on the site's owner or operator procuring or contracting for new generation sufficient to serve its demand.",
+  "claim": "data",
+  "figures": [],
+  "source": "SRC-4622",
+  "anchor": [
+   "``(D) condition the provision of retail electric service to",
+   "load operator for new generation resources sufficient to serve"
+  ],
+  "locator": "§2107, new FPA 229(c)(1)(D)",
+  "grade": "A",
+  "fact_date": "2026-12",
+  "checked": "2026-12-23",
+  "recheck": "2027-12-31",
+  "context": "Primary law: the enrolled text of BAAJA, P.L. 119-155, signed December 3, 2026, saved as a text version in library/. A state may do this; the act does not require it. The act defines a computational load site by its use (data centers, AI and crypto mining), not by a size in megawatts.",
+  "supports": [
+   "dossiers/clean-power/regional/policy-changes.md",
+   "dossiers/clean-power/4-specification.md"
+  ]
+ },
+ {
+  "id": "EV-CLP-764",
+  "statement": "NERC's 2024 study recommended about 14 GW of added transfer capability between ERCOT and its neighbors, and found that ERCOT's resource deficiencies remained even after that increase.",
+  "claim": "analysis",
+  "figures": [
+   "14 GW"
+  ],
+  "source": "SRC-4623",
+  "anchor": [
+   "Recommendations for prudent increases to transfer capability total approximately 14 GW between the ERCOT-Front Range, ERCOT-SPP South, and ERCOT-MISO South interfaces.",
+   "In ERCOT and California North, resource deficiencies remained even after increasing transfer capability by 14 GW and 1 GW, respectively."
+  ],
+  "locator": "ITCS parts 2 and 3, Executive Summary",
+  "grade": "C",
+  "fact_date": "2024-11",
+  "checked": "2026-12-23",
+  "recheck": "2027-11-30",
+  "context": "NERC, the industry-funded, FERC-certified reliability organization, November 2024 (the same study as SRC-4690; see EV-CLP-403 for its limits). A reliability study under modeled weather years, not a transmission plan. The README's storm-insurance pairs at 0.3-2 GW each come from the same report's regional tables; they are not recorded here.",
+  "supports": [
+   "dossiers/clean-power/regional/README.md"
+  ],
+  "corroboration": [
+   {
+    "evidence": "EV-CLP-404",
+    "stance": "supports"
+   }
+  ]
+ },
+ {
+  "id": "EV-CLP-765",
+  "statement": "PJM's capacity auction for the 2029/2030 delivery year procured 16,313 MW less than PJM's Reliability Requirement, more than double the shortfall of each of the past two auctions.",
+  "claim": "data",
+  "figures": [
+   "16,313 MW",
+   "2029/2030"
+  ],
+  "source": "SRC-4624",
+  "anchor": [
+   "2029/2030 Capacity Price The capacity procured in the auction is 16,313 MW short of PJM's Reliability Requirement, more than double the shortfall produced in each of the past two auctions"
+  ],
+  "locator": "Press release, \"2029/2030 Capacity Price\"",
+  "grade": "A",
+  "fact_date": "2026-12",
+  "checked": "2026-12-23",
+  "recheck": "2027-07-31",
+  "context": "PJM, the grid operator, on its own auction, December 22, 2026. The auction result is the operator's official count; the release's framing (\"an urgent signal\") is its own.",
+  "supports": [
+   "dossiers/clean-power/regional/README.md"
+  ]
+ },
+ {
+  "id": "EV-CLP-766",
+  "statement": "FERC's December 2026 order denied five states' complaint against MISO's latest long-range transmission portfolio: 24 projects forming a 3,631-mile backbone of 345 kV and 765 kV lines, in service between 2032 and 2034, whose cost estimate rose from $21.87bn at approval to $27.15bn in the third quarter of 2026.",
+  "claim": "data",
+  "figures": [
+   "3,631",
+   "2032",
+   "2034",
+   "$21.87bn",
+   "$27.15bn"
+  ],
+  "source": "SRC-4626",
+  "anchor": [
+   "denied a complaint by the public service commissions of North Dakota, Montana, Arkansas, Mississippi and Louisiana",
+   "24 projects forming a 3,631 mile backbone of 345 kV and 765 kV lines, with in service dates between 2032 and 2034.",
+   "Portfolio cost $21.87bn $27.15bn"
+  ],
+  "locator": "Opening paragraph; \"How much does MISO Tranche 2.1 cost now, and per mile?\" and its table",
+  "grade": "C",
+  "fact_date": "2026-12",
+  "checked": "2026-12-23",
+  "recheck": "2027-06-30",
+  "context": "energynews.biz, an advertising-supported trade outlet, December 21, 2026, reporting FERC order EL25-109 of December 17, 2026 and MISO's own project dashboard (updated September 30, 2026). The approval figure is in 2024 dollars; the article's text rounds it to $21.8 billion. Its benefit-cost and per-household figures are the outlet's own calculations and are not used.",
+  "supports": [
+   "dossiers/clean-power/regional/README.md"
+  ]
+ },
+ {
+  "id": "EV-CLP-767",
+  "statement": "The Public Utility Commission of Texas approved a rule requiring large loads to pay transmission charges on at least 85% of their contracted peak demand for a minimum of 15 years.",
+  "claim": "data",
+  "figures": [
+   "85%",
+   "15 years"
+  ],
+  "source": "SRC-4627",
+  "anchor": [
+   "requiring large loads to pay transmission charges on at least 85% of their contracted peak demand for a minimum of 15 years.",
+   "based on whichever is highest: 85% of contracted peak demand"
+  ],
+  "locator": "Dive Brief, first bullet; Dive Insight, first paragraph",
+  "grade": "C",
+  "fact_date": "2026-12",
+  "checked": "2026-12-23",
+  "recheck": "2027-06-30",
+  "context": "Utility Dive (Informa TechTarget), a trade publication, December 21, 2026, reporting the commission's order. The billing demand is the highest of 85% of contracted peak, the customer's non-coincident peak and its 12CP demand.",
+  "supports": [
+   "dossiers/clean-power/regional/README.md"
+  ]
+ },
+ {
+  "id": "EV-CLP-768",
+  "statement": "ERCOT's study of the Southern Spirit DC tie examined imports of up to 3,000 MW and exports of up to 3,150 MW, with an expected in-service year of 2032.",
+  "claim": "analysis",
+  "figures": [
+   "3,000 MW",
+   "3,150 MW",
+   "2032"
+  ],
+  "source": "SRC-4628",
+  "anchor": [
+   "import (up to 3,000 MW) and export (up to 3,150 MW) from/to Southern Spirit POI, respectively",
+   "Expected in-service year of SST: 2032"
+  ],
+  "locator": "Slide 2, \"Introduction\"",
+  "grade": "C",
+  "fact_date": "2026-12",
+  "checked": "2026-12-23",
+  "recheck": "2027-06-30",
+  "context": "ERCOT, the Texas grid operator, presenting a consultant's study (Electric Power Engineers) to its Regional Planning Group, December 15, 2026. The in-service year is the developer's expectation as ERCOT records it, not a commitment.",
+  "supports": [
+   "dossiers/clean-power/regional/README.md"
+  ]
+ },
+ {
+  "id": "EV-CLP-769",
+  "statement": "A complaint at FERC by clean-energy and conservation groups alleges that the Southeastern Regional Transmission Planning process's annual ten-year regional plan simply rolls up the sponsors' local plans.",
+  "claim": "analysis",
+  "figures": [],
+  "source": "SRC-4629",
+  "anchor": [
+   "the annual SERTP ten-year regional expansion plan simply rolls up all the SERTP Sponsors’ local plans"
+  ],
+  "locator": "Complaint, discussion of the SERTP planning process",
+  "grade": "D",
+  "fact_date": "2026-12",
+  "checked": "2026-12-23",
+  "recheck": "2027-06-30",
+  "context": "A party's allegation, not a finding: Energy Alabama, the South Carolina Coastal Conservation League, the Southern Alliance for Clean Energy and others, represented by the Southern Environmental Law Center, December 2026. FERC has not ruled; the sponsoring utilities contest it.",
+  "supports": [
+   "dossiers/clean-power/regional/README.md"
+  ]
+ },
+ {
+  "id": "EV-CLP-770",
+  "statement": "Southern Company reported a large-load pipeline of 75 GW with 10 GW fully contracted, raised its five-year spending plan from $76 billion to $81 billion, and its chief executive said \"There's a lot of gas in the plan.\"",
+  "claim": "data",
+  "figures": [
+   "75 GW",
+   "10 GW",
+   "$76 billion",
+   "$81 billion"
+  ],
+  "source": "SRC-4631",
+  "anchor": [
+   "The utility company’s large load pipeline now sits at 75 GW, with 10 GW fully contracted.",
+   "raising its five-year spending plan from $76 billion to $81 billion",
+   "There's a lot of gas in the plan"
+  ],
+  "locator": "Subheading; opening paragraph; quotation of Chris Womack",
+  "grade": "C",
+  "fact_date": "2026-02",
+  "checked": "2026-12-23",
+  "recheck": "2027-02-28",
+  "context": "Utility Dive, February 20, 2026, reporting Southern's fourth-quarter 2025 earnings call: company statements, with Southern's stake in its own growth case.",
+  "supports": [
+   "dossiers/clean-power/regional/README.md"
+  ]
+ },
+ {
+  "id": "EV-CLP-771",
+  "statement": "Bonneville proposed in March 2026 to join SPP's Markets+ with a target market go-live date of October 1, 2028.",
+  "claim": "data",
+  "figures": [
+   "October 1, 2028"
+  ],
+  "source": "SRC-4633",
+  "anchor": [
+   "Herein, Bonneville proposes to join Markets+ with a target market go-live date of October 1, 2028."
+  ],
+  "locator": "Section 1, \"Introduction\"",
+  "grade": "A",
+  "fact_date": "2026-03",
+  "checked": "2026-12-23",
+  "recheck": "2027-03-31",
+  "context": "Bonneville Power Administration, a federal power marketing agency, on its own proposed decision. A proposal open for comment, not a final decision; a later interview says Bonneville is reconsidering (EV-CLP-772).",
+  "supports": [
+   "dossiers/clean-power/regional/README.md"
+  ]
+ },
+ {
+  "id": "EV-CLP-772",
+  "statement": "An interviewer for VerdeXchange said in November 2026 that the Bonneville Power Administration is reconsidering and could join EDAM.",
+  "claim": "analysis",
+  "figures": [],
+  "source": "SRC-4634",
+  "anchor": [
+   "Its utilities have since signaled Markets+, while the Bonneville Power Administration is reconsidering and could join EDAM."
+  ],
+  "locator": "Interview, question on Arizona and Bonneville",
+  "grade": "D",
+  "fact_date": "2026-11",
+  "checked": "2026-12-23",
+  "recheck": "2027-05-31",
+  "context": "VerdeXchange (a project of Community Partners), November 10, 2026. The statement is the interviewer's, put to Michael Colvin of the Environmental Defense Fund, which favors EDAM; Bonneville has not announced a change.",
+  "supports": [
+   "dossiers/clean-power/regional/README.md"
+  ]
+ },
+ {
+  "id": "EV-CLP-773",
+  "statement": "New York ISO's 2026 Reliability Needs Assessment finds a transmission-constrained deficiency in New York City beginning in 2032, worsening to 1,850 MW for 15 hours later in the decade, which limited-duration storage would likely not meet unless combined with other solutions.",
+  "claim": "analysis",
+  "figures": [
+   "2032",
+   "1,850 MW",
+   "15 hours"
+  ],
+  "source": "SRC-4635",
+  "anchor": [
+   "a transmission-constrained deficiency in New York City beginning in 2032",
+   "worsening to a total deficiency of 1,850 MW for 15 hours",
+   "storage projects would likely not provide the reliability value set forth below, unless they are combined with other solutions"
+  ],
+  "locator": "Executive summary; New York City summer transmission security margin (Figure 40)",
+  "grade": "C",
+  "fact_date": "2026-11",
+  "checked": "2026-12-23",
+  "recheck": "2027-11-30",
+  "context": "New York ISO, the state's grid operator, November 2026: its own planning assessment under its base case, which it updates before acting. The winter deficiency is about 800 MW for sixteen hours in 2036.",
+  "supports": [
+   "dossiers/clean-power/regional/README.md"
+  ]
+ },
+ {
+  "id": "EV-CLP-774",
+  "statement": "Maine regulators approved contracts for Central Maine Power to buy the 600 megawatt output of the County Line wind project for 20 years, with turbines to become operational in two phases in 2033 and 2034.",
+  "claim": "data",
+  "figures": [
+   "600 megawatt",
+   "20 years",
+   "2033",
+   "2034"
+  ],
+  "source": "SRC-4636",
+  "anchor": [
+   "Central Maine Power will buy the 600 megawatt output of the County Line wind project",
+   "The deals obligate CMP to buy power from the development for 20 years.",
+   "operational in two phases in 2033 and 2034"
+  ],
+  "locator": "Opening paragraphs",
+  "grade": "C",
+  "fact_date": "2026-12",
+  "checked": "2026-12-23",
+  "recheck": "2027-06-30",
+  "context": "Maine Public, a nonprofit public broadcaster, December 22, 2026. The phase years are the developer's (Clearway) expectation. The article gives no capacity for the new transmission line; Avangrid is to develop it.",
+  "supports": [
+   "dossiers/clean-power/regional/README.md"
+  ]
+ },
+ {
+  "id": "EV-CLP-775",
+  "statement": "Massachusetts again postponed contracts for the SouthCoast Wind and New England Wind offshore projects, totaling 1,878 MW, to a contract-execution deadline of January 29, 2027.",
+  "claim": "data",
+  "figures": [
+   "1,878 MW",
+   "January 29, 2027"
+  ],
+  "source": "SRC-4637",
+  "anchor": [
+   "Massachusetts has again postponed contracts for two major offshore wind projects totaling 1,878 MW (1.88 GW).",
+   "agreed to extend the expected contract-execution deadline to January 29, 2027."
+  ],
+  "locator": "Opening paragraph; paragraph on the deadline",
+  "grade": "C",
+  "fact_date": "2026-12",
+  "checked": "2026-12-23",
+  "recheck": "2027-02-28",
+  "context": "Electrical Technology, an advertising-supported engineering news site, December 2026, repackaging state filings. The 1,878 MW is Massachusetts's share (1,087 MW SouthCoast, 791 MW New England Wind 1), not the projects' full size.",
+  "supports": [
+   "dossiers/clean-power/regional/README.md"
+  ]
+ },
+ {
+  "id": "EV-CLP-776",
+  "statement": "Florida Power & Light's 2026 site plan projects about 20,225 MW of installed utility solar and 7,454 MW of added battery storage by the end of 2035, with natural gas falling from about 68% of its electricity in 2025 to about 57%.",
+  "claim": "analysis",
+  "figures": [
+   "20,225 MW",
+   "7,454 MW",
+   "68%",
+   "57%"
+  ],
+  "source": "SRC-4638",
+  "anchor": [
+   "will result in a total of approximately 20,225 MW of total installed utility solar by the end of 2035.",
+   "FPL is planning to deploy 7,454 MW of battery storage",
+   "In 2025, FPL used natural gas to generate approximately 68% of the total electricity it delivered to its customers.",
+   "projected to decrease to approximately 57%"
+  ],
+  "locator": "Executive summary and Chapter III",
+  "grade": "C",
+  "fact_date": "2026-04",
+  "checked": "2026-12-23",
+  "recheck": "2027-04-30",
+  "context": "Florida Power & Light, April 2026: the utility's own ten-year plan filed with the Florida Public Service Commission, a forecast it may revise yearly. Existing battery storage was 991 MW, so the total would be about 8.4 GW.",
+  "supports": [
+   "dossiers/clean-power/regional/README.md"
+  ]
+ },
+ {
+  "id": "EV-CLP-777",
+  "statement": "WECC reports that SunZia, connecting 3 GW of wind, went into operation in April 2026; TransWest Express is to be completed in 2029; Cross-Tie is expected in service in 2030; and construction of SWIP-North was expected to begin in 2026.",
+  "claim": "data",
+  "figures": [
+   "3 GW",
+   "2026",
+   "2029",
+   "2030"
+  ],
+  "source": "SRC-4639",
+  "anchor": [
+   "connecting 3 GW of wind generation. It went into operation in April 2026.",
+   "when the line is completed in 2029.",
+   "is expected to be in service in 2030.",
+   "Construction is expected to begin in 2026 on SWIP-North"
+  ],
+  "locator": "\"Transmission Project Highlights in 2025\"",
+  "grade": "C",
+  "fact_date": "2026",
+  "checked": "2026-12-23",
+  "recheck": "2027-06-30",
+  "context": "Western Electricity Coordinating Council, the western reliability organization, 2026 State of the Interconnection. Dates are developers' expectations. The page gives SWIP-North no completion year.",
+  "supports": [
+   "dossiers/clean-power/regional/README.md"
+  ]
+ },
+ {
+  "id": "EV-CLP-778",
+  "statement": "Long Haul Ledger reports that Grain Belt Express, meant to move 5,000 megawatts, is still in federal permitting, with the federal dashboard estimating its environmental review complete on Jan 18, 2027.",
+  "claim": "data",
+  "figures": [
+   "5,000 megawatts",
+   "Jan 18, 2027"
+  ],
+  "source": "SRC-4640",
+  "anchor": [
+   "meant to move 5,000 megawatts across four grid regions, still in federal permitting.",
+   "lists environmental review as in progress, with an estimated completion date of Jan 18, 2027."
+  ],
+  "locator": "Introduction; \"Next gate\"",
+  "grade": "C",
+  "fact_date": "2026-11",
+  "checked": "2026-12-23",
+  "recheck": "2027-01-31",
+  "context": "Long Haul Ledger, an independent donation-funded tracker, last changed November 23, 2026, citing the federal Permitting Dashboard. Permitting dates can change.",
+  "supports": [
+   "dossiers/clean-power/regional/README.md"
+  ]
+ },
+ {
+  "id": "EV-CLP-779",
+  "statement": "North Carolina regulators directed Duke to pursue about 3,841 megawatts of new gas generation between 2030 and 2033 and extended certain coal unit-retirement dates.",
+  "claim": "data",
+  "figures": [
+   "3,841 megawatts",
+   "2030",
+   "2033"
+  ],
+  "source": "SRC-4641",
+  "anchor": [
+   "about 1,111 megawatts of additional combustion-turbine generation between 2030 and 2033. Together, those projects total about 3,841 megawatts.",
+   "For coal, regulators extended certain unit-retirement dates beyond those in the commission’s 2024 plan"
+  ],
+  "locator": "Body, paragraphs 3-4",
+  "grade": "C",
+  "fact_date": "2026-11",
+  "checked": "2026-12-23",
+  "recheck": "2027-05-31",
+  "context": "NC Political News, November 19, 2026 (it says the draft was AI-assisted and reviewed by a person), on the Utilities Commission's carbon plan order. Some projects still need separate approval.",
+  "supports": [
+   "dossiers/clean-power/regional/README.md"
+  ]
+ },
+ {
+  "id": "EV-CLP-780",
+  "statement": "EIA reports that Puerto Rico's rooftop solar totaled 1,456 MW at the end of 2025, 20% of the capacity mix, and that 171,372 households and businesses had a battery storage system.",
+  "claim": "data",
+  "figures": [
+   "1,456",
+   "2025",
+   "20%",
+   "171,372"
+  ],
+  "source": "SRC-4642",
+  "anchor": [
+   "totaled 1,456 megawatts (MW) at the end of 2025, 20% of the overall capacity mix.",
+   "171,372 households and businesses had a distributed battery storage system at the end of 2025"
+  ],
+  "locator": "Today in Energy, April 2, 2026, first and third paragraphs",
+  "grade": "A",
+  "fact_date": "2025",
+  "checked": "2026-12-23",
+  "recheck": "2027-04-30",
+  "context": "U.S. Energy Information Administration, the federal statistics agency. Read through a fetch agent on December 23, 2026; the page refused a direct download.",
+  "supports": [
+   "dossiers/clean-power/regional/README.md"
+  ]
+ },
+ {
+  "id": "EV-CLP-781",
+  "statement": "GAO found that about $2.7 billion of about $11.1 billion FEMA obligated for Puerto Rico's grid had been disbursed since 2017, and that DOE reallotted or canceled about $715 million meant for community and low-income households' solar projects.",
+  "claim": "data",
+  "figures": [
+   "$2.7 billion",
+   "$11.1 billion",
+   "2017",
+   "$715 million"
+  ],
+  "source": "SRC-4643",
+  "anchor": [
+   "About $2.7 billion of about $11.1 billion obligated by FEMA has been disbursed since 2017",
+   "DOE has reallotted or canceled about $715 million originally for community and low-income households’ solar projects"
+  ],
+  "locator": "Highlights, \"What GAO Found\"",
+  "grade": "A",
+  "fact_date": "2026-06",
+  "checked": "2026-12-23",
+  "recheck": "2027-06-30",
+  "context": "Government Accountability Office, the congressional auditor, GAO-26-107772 (published June 2, 2026). The obligated figures are agency records; per GAO, COR3, not FEMA, disburses the funds.",
+  "supports": [
+   "dossiers/clean-power/regional/README.md"
+  ]
+ },
+ {
+  "id": "EV-CLP-782",
+  "statement": "The D.C. Circuit rejected DOE's interpretation of an emergency under the Federal Power Act's emergency power and vacated the order that kept Michigan's Campbell coal plant running past its retirement, noting the order had already expired.",
+  "claim": "data",
+  "figures": [],
+  "source": "SRC-4646",
+  "anchor": [
+   "recently rejected DOE’s interpretation of “emergency” and vacated an order that kept a Michigan coal-fired plant running past its scheduled retirement.",
+   "vacatur would not be disruptive because the order had already expired."
+  ],
+  "locator": "\"Defining an Emergency Under FPA Section 202(c)\"",
+  "grade": "C",
+  "fact_date": "2026-10",
+  "checked": "2026-12-23",
+  "recheck": "2027-06-30",
+  "context": "National Law Review, October 7, 2026, republishing Blank Rome LLP's commentary on the September 11, 2026 decision; the firm practices energy regulation. The decision may be subject to further review.",
+  "supports": [
+   "dossiers/clean-power/regional/README.md"
+  ]
+ },
+ {
+  "id": "EV-CLP-783",
+  "statement": "The Anchorage Daily News reports that Cook Inlet gas production is declining and supply could run short of daily demand as soon as this winter; a short-term deal helped, but long-term questions about the Railbelt's energy supply remain.",
+  "claim": "data",
+  "figures": [],
+  "source": "SRC-4647",
+  "anchor": [
+   "could run short of daily demand as soon as this winter",
+   "but long-term questions about the Railbelt’s energy supply remain."
+  ],
+  "locator": "Opening paragraphs",
+  "grade": "C",
+  "fact_date": "2026-11",
+  "checked": "2026-12-23",
+  "recheck": "2027-05-31",
+  "context": "Anchorage Daily News, November 22, 2026, reporting utility and policymaker statements.",
+  "supports": [
+   "dossiers/clean-power/regional/README.md"
+  ]
+ },
+ {
+  "id": "EV-CLP-784",
+  "statement": "FERC's order on PJM's large-load proposal found that certain aspects appeared to present an impermissible intrusion on retail rate regulation, and rejected all but the Large Load definition and registry.",
+  "claim": "data",
+  "figures": [],
+  "source": "SRC-4649",
+  "anchor": [
+   "We find that certain aspects of PJM’s proposal appear to present an impermissible intrusion on retail rate regulation",
+   "We reject PJM’s remaining proposed Tariff revisions, as discussed below."
+  ],
+  "locator": "197 FERC ¶ 61,019, paragraphs 2 and 77",
+  "grade": "A",
+  "fact_date": "2026-10",
+  "checked": "2026-12-23",
+  "recheck": "2027-10-31",
+  "context": "Federal Energy Regulatory Commission, Docket No. ER26-3515-000, issued October 9, 2026: primary law (an agency order). The figure in the citation is the reporter volume, not a finding.",
+  "supports": [
+   "dossiers/clean-power/regional/policy-changes.md",
+   "dossiers/clean-power/regional/README.md",
+   "dossiers/clean-power/4-specification.md"
+  ]
+ },
+ {
+  "id": "EV-CLP-785",
+  "statement": "An EPRI-led study finds that 50 GW of new large load can be served while curtailing less than 0.1% of its annual energy, but most regions require curtailment deeper than 90% in at least one hour.",
+  "claim": "analysis",
+  "figures": [
+   "50 GW",
+   "0.1%",
+   "90%"
+  ],
+  "source": "SRC-4650",
+  "anchor": [
+   "While 50 GW can be served while curtailing less than 0.1% of its annual energy",
+   "Most regions require curtailment deeper than 90% in at least one hour"
+  ],
+  "locator": "Abstract",
+  "grade": "B",
+  "fact_date": "2026-11",
+  "checked": "2026-12-23",
+  "recheck": "2027-11-30",
+  "context": "Johnson and Blanford (Electric Power Research Institute, the utility-funded research institute) and Bistline (Watershed), November 2026 preprint on arXiv, not yet peer reviewed; a model under stated siting assumptions.",
+  "supports": [
+   "dossiers/clean-power/regional/policy-changes.md",
+   "dossiers/clean-power/regional/README.md"
+  ]
  }
 ]
