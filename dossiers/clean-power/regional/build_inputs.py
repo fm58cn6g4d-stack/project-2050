@@ -38,7 +38,9 @@ def fleet():
     eia.update(OWN)
     for d in (op, pl):
         d['r'], d['mw'] = d['Balancing Authority Code'].map(eia), num(d['Net Summer Capacity (MW)']).fillna(0)
-    return op[op.r.notna()], pl[pl.r.notna()]
+    re = pd.read_excel(x, 'Retired', header=2)
+    re['r'], re['mw'] = re['Balancing Authority Code'].map(eia), num(re['Net Summer Capacity (MW)']).fillna(0)
+    return op[op.r.notna()], pl[pl.r.notna()], re[re.r.notna()]
 
 def installed(op, tech, when):
     s = op[op.Technology.isin(tech)]
@@ -56,7 +58,14 @@ def blocks(df, start, weeks=1):
     a = df.loc[start:start + pd.Timedelta(hours=168 * weeks - 1)].values
     return a.reshape(len(a) // STEP, STEP, -1).mean(1)
 
-op, pl = fleet()
+op, pl, ret = fleet()
+def in2025(tech):
+    """Average capacity in service over 2025, for the backcast: plants opened by each month, plus those since retired that were still running."""
+    ms = pd.date_range('2025-01-01', periods=12, freq='MS') + pd.Timedelta(days=14)
+    q = ret[ret.Technology.isin(tech)]; day = lambda a: pd.to_datetime(dict(year=num(q[a + ' Year']), month=num(q[a + ' Month']).clip(1, 12), day=15), errors='coerce')
+    on, off = day('Operating'), day('Retirement')
+    gone = np.array([[q.mw[(q.r == r) & (on <= m) & (off > m)].sum() for r in REG] for m in ms])
+    return (installed(op, tech, ms) + gone).mean(0)
 y25 = balance(['EIA930_BALANCE_2025_Jan_Jun.csv', 'EIA930_BALANCE_2025_Jul_Dec.csv'])
 y21, y22 = balance(['EIA930_BALANCE_2021_Jan_Jun.csv']), balance(['EIA930_BALANCE_2022_Jul_Dec.csv'])
 store = {}
@@ -75,9 +84,11 @@ G = lambda t: np.array([op.mw[(op.r == r) & op.Technology.isin(t)].sum() for r i
 P = lambda t: np.array([pl.mw[(pl.r == r) & pl.Technology.isin(t) & pl.Status.str.contains(r'\((?:U|V|TS)\)', regex=True)].sum() for r in REG])
 cc = ['Natural Gas Fired Combined Cycle']
 ct = ['Natural Gas Fired Combustion Turbine', 'Natural Gas Steam Turbine', 'Natural Gas Internal Combustion Engine', 'Petroleum Liquids', 'Natural Gas with Compressed Air Storage', 'Other Natural Gas']
+COAL = ['Conventional Steam Coal', 'Coal Integrated Gasification Combined Cycle', 'Petroleum Coke']
 fl = pd.DataFrame({'region': REG, 'solar': G(SOL), 'wind': G(WND), 'offshore': G(OFF), 'battery': G(['Batteries']), 'pumped': G(['Hydroelectric Pumped Storage']), 'gas_cc': G(cc), 'gas_peak': G(ct),
-                   'coal': G(['Conventional Steam Coal', 'Coal Integrated Gasification Combined Cycle', 'Petroleum Coke']), 'nuclear': G(['Nuclear']), 'hydro': G(['Conventional Hydroelectric']),
+                   'coal': G(COAL), 'nuclear': G(['Nuclear']), 'hydro': G(['Conventional Hydroelectric']),
                    'uc_solar': P(SOL), 'uc_wind': P(WND), 'uc_offshore': P(OFF), 'uc_battery': P(['Batteries']), 'uc_gas_cc': P(cc), 'uc_gas_peak': P(ct),
+                   **{'y25_' + k: in2025(t) for k, t in dict(solar=SOL, wind=WND, offshore=OFF, battery=['Batteries'], pumped=['Hydroelectric Pumped Storage'], gas_cc=cc, gas_peak=ct, coal=COAL).items()},
                    'avg_demand_2025': avg['2025'], 'avg_demand_2021h1': avg['2021'], 'avg_demand_2022h2': avg['2022'],
                    'avg_demand_2025h1': y25['demand'].loc[:'2025-06-30'].mean().values, 'avg_demand_2025h2': y25['demand'].loc['2025-07-01':].mean().values}).round(0)
 fl.to_csv(OUT + 'fleet.csv', index=False)
