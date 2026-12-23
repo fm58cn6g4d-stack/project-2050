@@ -5,7 +5,7 @@ Role: section 5 of the housing dossier. It says who runs each provision in `4-sp
 ## How to read this section
 
 - **Evidence.** Tags in brackets point to `evidence.json`. Entries new to this section are EV-HOU-340 to 352. Executive-branch sources carry the administration that produced them (`DEC-2026-10-30-01`). GAO and CRS work for Congress. "Judgment" marks this section's own reasoning.
-- **The skepticism rule applied to delivery.** The same rule that discounts an administration's analysis applies to its willingness to carry out a law. The plan starts under a friendly administration in 2029, but the guarantee becomes a right in 2037 and stage 3 opens in 2038, two presidential terms later. So every provision is written to run under an agency that is slow, thin or hostile. Section 8 of this file lists what the statute must say for that.
+- **The skepticism rule applied to delivery.** The same rule that discounts an administration's analysis applies to its willingness to carry out a law. The plan starts under a friendly administration in 2029, but stage 2 opens in 2034 and stage 3 in 2038, after at least one change of presidential term. So every provision is written to run under an agency that is slow, thin or hostile. Section 8 of this file lists what the statute must say for that.
 - **The calendar.** Dates for the vehicles come from the scenario calendar (`models/data/calendar-scenarios.json`, 146 runs). It is a research prototype with illustrative inputs, not a forecast, so this section uses its ranges, not its points.
 
 ## 1. Who runs each provision
@@ -157,7 +157,7 @@ The milestone review asked for a staffing number and a hiring path for each new 
 
 | Program | Who staffs it | Federal staff at peak | Other staff, paid by the program's own administration money | Hiring path | Paid from |
 | --- | --- | --- | --- | --- | --- |
-| The one rental help system: HOU-4A, HOU-4D, HOU-4.08 (the delivery office, data, oversight, appeals, the backstop administrator) | HUD's public and Indian housing office and the delivery office (2.1) | About 400 by 2031 (the delivery office about 60); about 700 by 2037, when stage 2 is a right and stage 3 opens | Housing agency caseworkers and inspectors, about one for every 120 leased households: about 7,500 by 2034, 20,000 by 2039 and 30,000 by about 2041 | Direct hire in 2029-31 (2.1, item 2); 250 by the first awards in 2030 | Federal: the 0.5% set-aside. Agencies: full fees and the issuance fee (HOU-4A.02) |
+| The one rental help system: HOU-4A, HOU-4D, HOU-4.08 (the delivery office, data, oversight, appeals, the backstop administrator) | HUD's public and Indian housing office and the delivery office (2.1) | About 400 by 2031 (the delivery office about 60); about 700 by 2037, when stage 3 is about to open (estimated before stage 2 was capped, so on the high side) | Housing agency caseworkers and inspectors, about one for every 120 leased households: about 7,500 by 2034, 20,000 by 2039 and 30,000 by about 2041 | Direct hire in 2029-31 (2.1, item 2); 250 by the first awards in 2030 | Federal: the 0.5% set-aside. Agencies: full fees and the issuance fee (HOU-4A.02) |
 | Construction loans (HOU-3C.02, with HOU-3C.05) | A new HUD lending office (2.4) | About 200 by 2031, working through state agencies on the risk-share model | State agency underwriters and servicers, paid from loan fees | 50 in 2029, 150 by mid-2030, 200 by 2031 | The set-aside; loan fees |
 | Revolving funds, public housing repair, the zoning reward (HOU-3C.01, HOU-5.01, HOU-6.01) | HUD's community planning and public housing offices | About 150 | State fund staff, about 10-30 a state, about 1,000 in all | Plans reviewed in 2029-30; full staff before the 2032 step to $10 billion | The set-aside; up to 2% of each grant for state administration (judgment) |
 | The emergency fund (HOU-1D) | HUD | About 100 (grantee oversight, the payment-error sample, the data standard) | Grantee staff, paid from the fund's administration share | Named in 2030 with the start (2.5) | The set-aside; the fund's administration share |
@@ -179,7 +179,7 @@ The milestone review asked for a staffing number and a hiring path for each new 
 | Attached awards in tight markets | 2032 | Start in 2033 | Tenant-based awards meanwhile |
 | Repair fund at $4 billion a year | FY2031 | Holds at $2 billion for FY2031 | The rest spread over FY2032-38 |
 | Section 502 loan levels | FY2030-33 | Already follow staff (2.9) | — |
-| The first 250,000 awards; stage 2's 2034 opening; the 2037 right; stage 3's 2038 opening; the standing fund | Fixed | **Never move.** Lagging offices get the backstop administrator and extra administration money instead (2.2, item 4; 3, "Readiness gates") | A right on a date in law cannot wait on a slow agency (section 8) |
+| The first 250,000 awards; stage 2's 2034 opening; stage 3's 2038 opening; the standing fund | Fixed | **Never move.** Lagging offices get the backstop administrator and extra administration money instead (2.2, item 4; 3, "Readiness gates") | A date in law cannot wait on a slow agency (section 8) |
 
 ## 3. Timeline, 2029-2042
 
@@ -210,7 +210,7 @@ The milestone review asked for a staffing number and a hiring path for each new 
 | 2033 | Fourth 250,000, still in stage 1: with no cap, stage 1 is expected to take the whole million (`6-cost.md`, 2.12) | Standing | — | — | The plan's second-term election is in 2032: section 8's protections are tested from here |
 | 2034 | Stage 2 opens: up to 300,000 families a year | Standing | — | Recovery-housing evaluation; renewal by appropriations | — |
 | 2035-36 | Stage 2 enrollment; attached-help evaluation reports (2036) | Standing | — | — | — |
-| 2037 | **Stage 2 becomes a right**: every eligible family that applies gets help, with the duty to house | Standing | Last revolving-fund and repair awards | — | Guarantee remedies in force (6.3); GAO and HUD investor-limit reports |
+| 2037 | Stage 2 held at its cap of about 900,000 awards: a capped program, not a right (`DEC-2026-11-24-09`); the right is a 2040s target, reviewed in 2041 | Standing | Last revolving-fund and repair awards | — | GAO and HUD investor-limit reports |
 | 2038 | **Stage 3 opens** for disabled extremely low-income renters of any age (`DEC-2026-11-10-03`), with Medicaid services and reserved accessible units; HUD reports the 2040s route's count and cost | Standing | Last loan commitments; accessible-unit reservations begin at turnover; HUD's FHA premium review in the actuarial report | HCBS with tenancy supports must be in place where stage 3 lands | — |
 | 2039 | Stage 3 enrolling (to 2040) | Standing | Last FHA loans at the lower premium, unless renewed; down payment help, the repair fund and the zoning reward end with their money unless renewed (`DEC-2026-11-10-03`) | — | The social housing pilot's 2037 evaluation informs the 2040s choices |
 | 2042 | **The 2040s route opens** (proposed date, for Espen; HOU-4.03), only with its financing enacted | Standing | — | — | — |
@@ -269,13 +269,13 @@ HOPE VI returned few residents to rebuilt sites: 19% in one study [EV-HOU-122]. 
 - **residents have a private right to enforce** the right to return, one-for-one replacement and relocation payments (HOU-5.02), with fees for a resident who wins (adopted, `DEC-2026-11-09-10`);
 - **HUD's withholding power** stays, but residents do not have to wait for it.
 
-### 6.3 The guarantee as a right from 2037
+### 6.3 What the guarantee needs if it becomes a right (a 2040s target)
 
-From 2037 every eligible family that applies gets stage 2 help (HOU-4D.01). A right on paper needs these in the statute (judgment; items 2, 5 and 6 adopted, `DEC-2026-11-09-10`):
+Stage 2 is a capped program, not a right (HOU-4D.01; `DEC-2026-11-24-09`): a family gets a written decision and a hearing, as for stage 1, and nothing below beyond that takes effect in the 2030s. A later Congress that votes the right would need these in the statute (judgment; items 2, 5 and 6 were adopted for the right, `DEC-2026-11-09-10`):
 1. **Entitlement words and money.** "Shall provide" to each eligible family, paid from mandatory money that does not depend on a yearly vote (already the design).
 2. **A decision deadline.** A complete application is decided within 30 days; a family that hears nothing is treated as approved, pending checks after award.
 3. **Notice and a hearing.** A written decision with reasons; an informal hearing before an officer outside the deciding office; then review in federal court. The voucher program's existing hearing rules are the base.
-4. **No waiting list for the entitled.** An agency may not put an eligible stage 2 family on a waiting list after 2037. If it cannot issue, the backstop administrator issues.
+4. **No waiting list for the entitled.** An agency may not put an eligible stage 2 family on a waiting list once help is a right. If it cannot issue, the backstop administrator issues.
 5. **The duty to house.** Help finding a home is part of the right: search help and landlord recruitment with every voucher, and, when a search fails, an offer of an attached home or a reissued voucher with a higher payment standard, by a deadline (HOU-4D.01, item 5). If the agency cannot make the offer, the backstop administrator must.
 6. **A private right of action** for families denied or delayed, with fees, and standing for legal aid groups.
 7. **Stage 3 from 2038** carries the same remedies if Espen and the care flagship make it a right; section 4 leaves its pace open.
@@ -365,8 +365,8 @@ Espen decided all six on November 9 as recommended (`DEC-2026-11-09-10`). They s
 2. **Tribal set-asides.** Tribes are already emergency-fund grantees in section 4 (HOU-1D.03). Open: the size of their set-aside, and whether set-asides also reach the revolving funds (HOU-3C.01) and the new awards. ERA used about 3% of its first round [EV-HOU-350] ($0.800 billion of $25 billion [EV-HOU-150]). Recommendation: yes, at a share set from need data in section 6. **Decided: yes, as dedicated tribal policy and investment** (HOU-4.13; sizes proposed, for Espen).
 3. **The services backstop where a state's Medicaid program does not cover tenancy services.** Section 4 pays it only for tenants without Medicaid; delivery suggests extending it to tenants whose state does not cover the service. It costs more and lowers the pressure on states to cover it. Recommendation: yes, through 2035, then only for tenants without Medicaid. **Decided: yes** (HOU-4.12, item 2).
 4. **Mandatory fair housing testing money for 2030-34** to enforce source-of-income protection while HUD's fair housing office rebuilds. Recommendation: yes. **Decided: yes** (HOU-4.06).
-5. **Deemed approval** for guarantee applications not decided within 30 days from 2037. It protects the right against a slow agency but pays some families before checks. Recommendation: yes, with checks after award. **Decided: yes** (HOU-4D.01, item 6).
-6. **Private rights of action with fees.** Section 6 above gives tenants and residents the right to sue, with attorney's fees, to enforce the guarantee from 2037, the right to return and replacement (HOU-5.02) and the Housing First lease protection. This is a substantive commitment, not only a delivery mechanism: it moves enforcement from HUD to courts and exposes agencies and providers to suits. The alternative is administrative enforcement only (HUD withholding money, and hearings), which a hostile HUD could leave unused. Recommendation: yes. **Decided: yes** (HOU-4D.01, HOU-5.02, HOU-4.11).
+5. **Deemed approval** for guarantee applications not decided within 30 days from 2037. It protects the right against a slow agency but pays some families before checks. Recommendation: yes, with checks after award. **Decided: yes** (HOU-4D.01, item 6); it does not take effect while stage 2 is capped (`DEC-2026-11-24-09`).
+6. **Private rights of action with fees.** Section 6 above gives tenants and residents the right to sue, with attorney's fees, to enforce the guarantee (only once it is a right, `DEC-2026-11-24-09`), the right to return and replacement (HOU-5.02) and the Housing First lease protection. This is a substantive commitment, not only a delivery mechanism: it moves enforcement from HUD to courts and exposes agencies and providers to suits. The alternative is administrative enforcement only (HUD withholding money, and hearings), which a hostile HUD could leave unused. Recommendation: yes. **Decided: yes** (HOU-4D.01, HOU-5.02, HOU-4.11).
 
 ## Changes this section asks of section 4
 
