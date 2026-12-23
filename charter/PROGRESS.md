@@ -2,7 +2,7 @@
 
 Role: the live status of the plan (`charter/PLAN.md`, section 6): who is working, what is in motion, where each dossier stands, what comes next, known gaps and open questions for Espen. Only the lead edits it, folding in the "For the board" notes from workers' PRs (`DEC-2026-11-12-03`). Status: current. It holds no history: finished work is in Git and the PRs, decisions are in `charter/decisions.md`, and rules are in `charter/STANDARDS.md`.
 
-Updated December 22, 2026, about 06:10 UTC, by the Claude lead `session_01UQzgBt7p1foZdUrZ5ksnYp`. The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
+Updated December 23, 2026, about 08:40 UTC, by the Claude lead `session_01UQzgBt7p1foZdUrZ5ksnYp`. The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
 
 ## Standing sessions
 
@@ -11,6 +11,27 @@ Updated December 22, 2026, about 06:10 UTC, by the Claude lead `session_01UQzgBt
 | Lead | `session_01UQzgBt7p1foZdUrZ5ksnYp` (started by the outgoing lead; lineage depth 1; Most capable) | Project 2050: lead | December 21, about 08:20 UTC (handover from `session_01UQzgBvPdaQ1gBeqdmtAVs9`, this PR) |
 | Reviewer | `session_01UQzgBx2n1nDrKJjmRwkBP9` | Project 2050: reviewer | December 21, about 08:08 UTC; task `trig_01WTGYupqqRyMqB44iqtGVqB` (minute 32, every three hours) |
 | Strategy | none live (`session_01UQzgBuA3EdnR7Dx4kUq1un` is archived) | | |
+
+### Lead picture: December 23, about 08:40 UTC
+
+**Where we are:** stage I (wave two), the climate step. Every Espen answer is recorded (`DEC-2026-12-22-01` to `-22`: #749 and #752, merged December 22 on Espen's labels), and the climate answers are booked (#753, merged December 23 at about 04:14 UTC on Espen's label, which also confirmed the checkpoint reset). The clean-up has begun in `-12`'s order: step 1, the clean power public case and site, is a draft (#758) for Espen's read. Separately, seven fixes found by Espen's household-explorer session merged (#754, #755, #756): the SNAP standard deduction for households of four or more, and stale dates for paid leave, the housing right, long-term care, pre-K, the health exemption band and the per-mile charges.
+
+- **Booked now:** FY2056 debt 100.94% (#753, +0.071); checkpoints reset to 112.34% (FY2040) and 105.13% (FY2050). The 75-year test passes. The scenario app was republished after #753 (version `1798003883-792d`).
+- **Active sessions:** the lead; the reviewer `session_01UQzgBx2n1nDrKJjmRwkBP9` (about 383,000 tokens at last check); the clean-up step 1 worker `session_01UQzgBucUiq1pDJiBD4Donb` (Most capable, report-back the lead), waiting for Espen's read of #758. Archived December 23: the climate worker (`session_01UQzgBtRCYFBqe734skm7Zw`, #748, #751, #753) and the fixes worker (`session_01UQzgBvZFmzfNc69xGR7oYB`, #754 to #756).
+- **Open PRs:** #758 (tier 2, draft: clean-up step 1, the public case and site; Espen reads it first, then the reviewer); #757 (tier 2, draft: a regional design for the grid, from Espen's own session `session_01UQzgBv5h5KpyDPdK7Ljbza`, with five asks for Espen; the lead does not drive it). Merged December 22-23: #752, #753, #754, #755, #756.
+- **Scheduled:** the lead's safety net, a one-shot re-armed about every three hours (the current one is named in the lead's latest check); the reviewer's task `trig_01WTGYupqqRyMqB44iqtGVqB`. Disabled or fired, never deleted: the safety nets before it (`trig_015Jaaci5vcyvLy935t1V6fq`, `trig_018R1zayDJGSzywxzbzsD2gV`, `trig_01QhLhMwQMFMJ7GbT2Q9xzL9`, `trig_01Pj5YYwTPWoy8ifj6R6CeEN`, `trig_01H9gfiMep2XcGzSFeySo8kr`, `trig_019dCuyLTYVPFEQ6QjHptjqE`, `trig_01VQ7K2nTF4cmz8RvTvFBi2e`, `trig_01PGPKj7aYspFeGDzXzRWjc7`, `trig_013kFEDEJD9HG98gk6xR5cVz`, `trig_01MxWwwyynaeRyA7BbXMHCQY`) and those listed under December 22 and 21.
+- **Waiting on Espen:** a read of #758's public case; #757's five asks (Espen's own session).
+- **Session cap:** three.
+
+**Owed, in order** (replaces the December 22 list below):
+1. **The climate clean-up** (`DEC-2026-12-22-12`): step 1, the public case and site (#758, with Espen); then the clean power specification and a rebuilt `provisions.json` carrying `-03` to `-07` and `-16` to `-22` (the dates #758 cut from the site come back here); then transportation, the secure floor and fair financing; last the ledger rails, `votes-bills.csv` and the record fixes in `-11`. #753's notes: the specification's Weatherization "250,000" is a wording fix (CLI-5W pays for 500,000 more homes a year); the $1.73 trillion climate total needs a recount.
+2. **#717's scenario-app step:** fix the C43 and HS3 cards' "under-booked" text and `top_income.py`'s check.
+3. **The front-door pin:** the public site's front-door pin has drift in six cited files since `b8daf5733318`; a person re-pins it.
+4. **CLI-14P's split by agency** settles RF-561 and RF-562. It can ride the climate clean-up.
+5. **The L4 priority pieces** for education and transportation: a short list for Espen. Transportation's includes low-income transit fares (`DEC-2026-12-22-22`) and ports and inland waterways at current law (`DEC-2026-12-21-07`).
+6. **The AI dossier's bookings** (AI-10 at FY2024, `DEC-2026-12-19-01`) may go past about 100.9% (`DEC-2026-12-22-01`).
+7. **Corps follow-ups on dates, not now:** as item 7 of December 21.
+8. **After each booking**, republish the scenario app (https://claude.ai/artifact/WeraJcj2PJZSpvWSz3qgva). Read the live version first.
 
 ### Lead picture: December 22, about 06:10 UTC
 
