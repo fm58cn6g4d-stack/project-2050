@@ -58,11 +58,13 @@ for ch, ids in {
               'G6D', 'HS3L'],              # the HS3-G6 joint re-estimate (DEC-2026-12-17-04)
     'cash': ['F1', 'INC1', 'INC3', 'INC4', 'F3', 'F5', 'E2d', 'VATRg', 'LAB9', 'LAB11', 'LAB18', 'E12',
              'H7c', 'LVb', 'LAB10', 'CLI11', 'E1h', 'AI4a', 'PH3', 'H7cm', 'VATPs', 'VATPi', 'VATPc',
-             'INC1U'],   # INC-1's upper tier, the B3 guard (DEC-2026-12-08-05; R07-R17 stage 2 batch 10)
+             'INC1U',   # INC-1's upper tier, the B3 guard (DEC-2026-12-08-05; R07-R17 stage 2 batch 10)
+             'CLI1HC'],  # 25C for tax year 2029, a credit like E1h (DEC-2026-12-22-19; climate_r1_booking.py)
     'health': ['H7h', 'PB', 'MA'],
     'prices': ['C1', 'C2', 'C3', 'C1P', 'CB1', 'MR', 'MRc', 'PS1', 'VATg', 'CES', 'MR3'],
     'services': ['INC2', 'INC2D', 'F2', 'EDU', 'EDU3', 'EDU4', 'LAB8', 'EDUB', 'H9', 'LTCs', 'H1', 'H2', 'H3', 'H4', 'H5p', 'HOU', 'INC5',
-                 'HOU2', 'HOU2c', 'CLIW', 'CLIL', 'E2t', 'NSC10', 'VATPn'],
+                 'HOU2', 'HOU2c', 'CLIW', 'CLIL', 'E2t', 'NSC10', 'VATPn',
+                 'CLI5H1'],  # the bill credit's first winter, a bill credit like CLIL (DEC-2026-12-22-03)
 }.items():
     for i in ids:
         ROW_CHANNEL[i] = ch

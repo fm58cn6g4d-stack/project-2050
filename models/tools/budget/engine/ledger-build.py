@@ -57,7 +57,8 @@ EXACT_ROWS = {"RST-HS", "RST-LIHEAP", "RST-TANF", "RST-SSBG",
               "XP-CORPS-REG", "XP-CORPS-BLD"}   # the Corps' expansion, option C (DEC-2026-12-20-02)
 # Rows the ledger keeps to $1 million: rows of a few hundred million dollars a year, where even $0.1B over the window
 # moves the calibrated years by several percent (Codex on #740).
-FINE_ROWS = {"XP-ESA-CONSULT", "XP-NMFS-PERMIT"}   # the consultation staff (DEC-2026-12-21-04)
+FINE_ROWS = {"XP-ESA-CONSULT", "XP-NMFS-PERMIT",   # the consultation staff (DEC-2026-12-21-04)
+             "CLI-5H1", "CLI-1R1", "CLI-11R1", "CLI-5HA", "CLI-1HC"}   # the December 22 climate answers (climate_r1_booking.py)
 
 def _moving_america():
     """Draft 2's figures from the transportation model (models/tools/transportation/), at the precision Draft 2 prints:
