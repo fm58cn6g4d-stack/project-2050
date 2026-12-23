@@ -67,7 +67,7 @@ The federal minimum wage has been stuck at $7.25 since 2009, the labor board was
 | Message | Evidence | Line it must not cross |
 | --- | --- | --- |
 | "$7.25 since 2009. $17 by 2035, then it keeps up." | $7.25 since July 24, 2009 (Department of Labor, 2026) [EV-WRK-002]; six steps from January 1, 2030 (LAB-4.01) | Don't say "$17 now" or "$17 in 2030": the first step is $9.50 on January 1, 2030, and $17 comes on January 1, 2035, if the labor act is signed by June 30, 2029 |
-| "A raise that families keep" | Full-time parents starting at $7.25 keep 81-98% of the raise, on our estimates (section 7, part 1B) | Don't say every worker keeps most of it: a full-time single adult on the marketplace in a non-expansion state keeps about 39% in 2032, against 59% under 2029 law, until the fix the secure floor's owners and stage G may make |
+| "A raise that families keep" | Full-time parents starting at $7.25 keep 81-99% of the raise, on our estimates (section 7, part 1B) | Don't say every worker keeps most of it: a full-time single adult on the marketplace in a non-expansion state keeps about 39% in 2032, against 59% under 2029 law, until the fix the secure floor's owners and stage G may make |
 | "Sign a card, get a union" | In one province's experience, British Columbia's move from card check to mandatory votes cut certification success 19 points, and its return restored it (Riddell, 2004) [EV-WRK-168] | Don't say elections end: a union can still choose one, within 20 days (LAB-1.02) |
 | "The law holds whoever runs the board" | Penalties in federal court with a jury, a private right to sue, and a quorum fallback (LAB-2.01 to 2.04); the board lost its quorum in 2025 (NLRB, 2025; Congressional Research Service, 2026) [EV-WRK-115] [EV-WRK-135] | Don't promise the board itself can't be captured: the design routes around it |
 | "Steal wages, pay three times" | Treble damages for willful theft (LAB-7.04); 611 investigators in 2025 against 1,232 in 1978 (Economic Policy Institute, 2025) [EV-WRK-207] | Don't claim recovery of a set dollar amount: the $13-15 billion loss figures are researchers' estimates (Rutgers researchers, 2025; Economic Policy Institute, 2017) [EV-WRK-210] [EV-WRK-211] |
@@ -201,7 +201,7 @@ The README lists nine items. Espen decided them on November 18: W1 `DEC-2026-11-
 | CBO: 1.3 million to 1.4 million fewer jobs at $15 | Section 1, A.4; section 7, part 6 | EV-WRK-029, EV-WRK-032 |
 | 138 state increases; most estimates negative in a review | Section 1, A.4 | EV-WRK-033, EV-WRK-034 |
 | $17 in 2035 about half the median | Section 3, "What the options cost"; section 7, part 1A | Project arithmetic on EV-WRK-078 |
-| 81-98% kept by full-time parents from $7.25; 48-76% from $12.00 | Section 7, part 1B | Project arithmetic, `tools/floor_household.py` |
+| 81-99% kept by full-time parents from $7.25; 48-76% from $12.00 | Section 7, part 1B | Project arithmetic, `tools/floor_household.py` |
 | The single adult: about 39% under the plan against 59% at 2029 law ($7.25 to $12.50 in 2032); about $90 for paid leave; 52-59% from 2035 | Section 7, part 1B; section 8, part 6 | Project arithmetic, `tools/floor_household.py` |
 | 60 Senate votes for the labor act, or the rules reform; 51 for the reconciliation act | Section 4, "The vehicles"; section 5, part 3 | Legacy D2 (section 3, "Inherited assumptions") |
 | CBO and JCT scores asked for in 2027-28 | Section 3, point 15; section 4, "The vehicles" | `DEC-2026-11-17-28` |

@@ -247,7 +247,7 @@
       "DEC-2026-11-09-02",
       "DEC-2026-11-09-10"
     ],
-    "parameters": "Per-award fee to housing agencies for counseling, landlord outreach, deposits and fees; starts from ROAD's pre-inspected unit list; part of the duty to house under the 2037 right (HOU-4D.01)",
+    "parameters": "Per-award fee to housing agencies for counseling, landlord outreach, deposits and fees; starts from ROAD's pre-inspected unit list; also the search help a stage 2 family gets when a search fails (HOU-4D.01)",
     "eligibility": "New tenant-based awards and moves from attached homes",
     "vehicle": [
       {
@@ -563,7 +563,7 @@
   },
   {
     "id": "HOU-4D.01",
-    "title": "Stage 2: a guarantee for the poorest families with children, with the duty to house from 2037",
+    "title": "Stage 2: help for the poorest families with children, a capped program with the right as a 2040s goal",
     "agenda": "HOU-4D",
     "status": "decided",
     "decisions": [
@@ -573,15 +573,16 @@
       "DEC-2026-11-09-11",
       "DEC-2026-11-09-12",
       "DEC-2026-11-09-14",
-      "DEC-2026-11-10-03"
+      "DEC-2026-11-10-03",
+      "DEC-2026-11-24-09"
     ],
-    "parameters": "Enrollment opens 2034, up to 300,000 a year; a right from 2037; $135B is an estimate, not a cap; exit at 80% of AMI (youngest-child rule judgment); duty to house from 2037: search help and landlord recruitment, and an offer of an attached home or a reissued voucher with a higher payment standard when a search fails (offer within 60 days, continuing until housed); decisions within 30 days or deemed approved, with checks after award; private right of action with attorney's fees; tribal share (HOU-4.13); honest errors found in checks after award are corrected from the next month, never repaid by the household; help ends only for fraud after notice and a hearing (also for stages 1 and 3)",
+    "parameters": "Enrollment opens 2034, up to 300,000 a year, held at about 900,000 awards; a capped program whose yearly appropriation is the cap, with published counts, not a right (DEC-2026-11-24-09); the full right is a 2040s target in law, with a 2041 review on the program's own data; no duty to house: a family whose search fails gets search help and a payment standard up to 120% of the limit (HOU-4.07); a written decision and a hearing as for stage 1; exit at 80% of AMI (youngest-child rule judgment); tribal share (HOU-4.13); honest errors found in checks after award are corrected from the next month, never repaid by the household; help ends only for fraud after notice and a hearing (also for stages 1 and 3)",
     "eligibility": "Unassisted ELI renter households with a child under 18 and severe problems; from 2034 also families with children with no home of their own (doubled up or homeless; DEC-2026-11-09-12)",
     "vehicle": [
       {
         "vehicle": "R2",
         "kind": "mandatory",
-        "note": "effective 2034 and 2037"
+        "note": "effective 2034"
       }
     ],
     "agency": "HUD and housing agencies",
@@ -596,7 +597,7 @@
       "EV-HOU-346"
     ],
     "sources": [],
-    "cost_source": "6-cost.md: $81B FY2030-39 plus about $3B for the duty to house; ledger housing_extra_tn 0.135; wider entry under DEC-2026-11-09-12 about $17B FY2030-39 and $8B in FY2040 (6-cost.md, 2.7); count restated with stage 1 uncapped (1.6 million rather than 1.2 million) about $17B FY2030-39 and $8B in FY2040 (6-cost.md, 2.12); 85% take-up central, full sign-up the cautious reading (DEC-2026-11-10-03)",
+    "cost_source": "6-cost.md: $81B FY2030-39 plus about $3B for the duty to house; ledger housing_extra_tn 0.135; wider entry under DEC-2026-11-09-12 about $17B FY2030-39 and $8B in FY2040 (6-cost.md, 2.7); count restated with stage 1 uncapped (1.6 million rather than 1.2 million) about $17B FY2030-39 and $8B in FY2040 (6-cost.md, 2.12); 85% take-up central, full sign-up the cautious reading (DEC-2026-11-10-03); restated by DEC-2026-11-24-09: the duty to house line removed, about $40.7B lower over FY2037-39 and $18.6B in FY2040 (settlement.json S11)",
     "spec": "dossiers/home/4-specification.md"
   },
   {

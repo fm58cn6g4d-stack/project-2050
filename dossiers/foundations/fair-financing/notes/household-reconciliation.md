@@ -8,7 +8,7 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 
 ## 1. Every line, classed
 
-197 booked lines: 106 D3, 52 PUBLIC, 16 TIMING, 13 CONVENTION, 10 OMITTED (bounded).
+204 booked lines: 109 D3, 54 PUBLIC, 18 TIMING, 13 CONVENTION, 10 OMITTED (bounded).
 
 - **D3**: a Q-G row carries it (part 2 checks the amounts).
 - **OMITTED**: it reaches households but D3 has no row for it, or a row at a different amount (none left keyed since the E standard; part 3 lists the rows that now carry them).
@@ -44,6 +44,9 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | CB1 | D3 | −141.5 | 0.0 | — | 0.0 |
 | CLI-1 | D3 | 0.0 | 756.5 | 0.0 | 46.1 |
 | CLI-11 | D3 | 0.0 | 14.0 | 0.0 | 0.7 |
+| CLI-11R1 | D3 | 0.0 | 1.1 | 0.0 | 0.0 |
+| CLI-1HC | D3 | 0.0 | 3.0 | 0.0 | 0.0 |
+| CLI-5H1 | D3 | 0.0 | 8.0 | 0.0 | 0.0 |
 | CLI-5L | D3 | 0.0 | 7.2 | 0.0 | 1.9 |
 | CLI-5W | D3 | 0.0 | 84.0 | 0.0 | 0.0 |
 | EDU replacement, net of existing-law and old agenda | D3 | 1,668.3 | 196.3 | 288.5 | 26.6 |
@@ -138,7 +141,9 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | C1T | TIMING | 0.0 | 0.0 | 33.1 | 0.0 |
 | CLI-5H | TIMING | 0.0 | 0.0 | 0.0 | 9.9 |
 | FY2029 line: APP-29 (fiscal-fy2029.csv) | TIMING | 0.0 | 0.0 | 0.0 | 0.0 |
+| FY2029 line: CLI-11R1 (fiscal-fy2029.csv) | TIMING | 0.0 | 0.0 | 0.0 | 0.0 |
 | FY2029 line: CLI-14P (fiscal-fy2029.csv) | TIMING | 0.0 | 0.0 | 0.0 | 0.0 |
+| FY2029 line: CLI-5HA (fiscal-fy2029.csv) | TIMING | 0.0 | 0.0 | 0.0 | 0.0 |
 | FY2029 line: DEM-11 (fiscal-fy2029.csv) | TIMING | 0.0 | 0.0 | 0.0 | 0.0 |
 | FY2029 line: FAM-1E (fiscal-fy2029.csv) | TIMING | 0.0 | 0.0 | 0.0 | 0.0 |
 | FY2029 line: G31P (fiscal-fy2029.csv, receipts) | TIMING | 0.0 | 0.0 | 0.0 | 0.0 |
@@ -173,8 +178,10 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | CLI-13A | PUBLIC | 0.0 | 30.8 | 0.0 | 3.5 |
 | CLI-13F | PUBLIC | 0.0 | 24.6 | 0.0 | 0.0 |
 | CLI-14P | PUBLIC | 0.0 | 3.7 | 0.0 | 0.5 |
+| CLI-1R1 | PUBLIC | 0.0 | 11.5 | 0.0 | 0.0 |
 | CLI-3 | PUBLIC | 0.0 | 20.0 | 0.0 | 2.5 |
 | CLI-4R | PUBLIC | 0.0 | 2.0 | 0.0 | 1.6 |
+| CLI-5HA | PUBLIC | 0.0 | 0.2 | 0.0 | 0.0 |
 | CLI-7 | PUBLIC | 0.0 | 78.1 | 0.0 | 9.4 |
 | CLI-7C | PUBLIC | 0.0 | 3.4 | 0.0 | 0.4 |
 | CLI-7K | PUBLIC | 0.0 | 112.5 | 0.0 | 0.0 |
@@ -288,7 +295,9 @@ Where D3 / booked is off by more than 5%:
 | Paid on-ramps (LAB-10, participation) (`LAB10`) | benefit | 82.1 | 11.5 | `workers_ai` | As the budget model's own distribution keys it |
 | Care wage floor in the plan's rates (HLT-10): pay to care workers (`HLT10`) | benefit | 168.0 | 53.7 | `snap_earn` | Low-paid workers; on SNAP's earned-income key as a proxy for low earners |
 | Veterans health and capacity (NSC-10) (`NSC10`) | benefit | 0.0 | 0.0 | `medicare` | Veterans; on the Medicare key as an older-household proxy |
-| Transition guarantee for workers and places (CLI-11) (`CLI11`) | benefit | 14.0 | 0.7 | `workers_ai` | Displaced workers; small |
+| Transition guarantee for workers and places (CLI-11) (`CLI11`) | benefit | 15.1 | 0.7 | `workers_ai` | Displaced workers; small; with its 2029 cohort from R1 (CLI-11R1, DEC-2026-12-22-06) |
+| The bill credit's first winter, 2029-30, in R1 (CLI-5H1) (`CLI5H1`) | benefit | 8.0 | 0.0 | `low_income_energy` | FY2030 only (DEC-2026-12-22-03): SNAP, SSI, LIHEAP and FDPIR households, on the low-income energy key CLIL uses |
+| The home efficiency and heat-pump credit for tax year 2029 (CLI-1HC) (`CLI1HC`) | benefit | 3.0 | 0.0 | `hh_clean` | FY2030 only (DEC-2026-12-22-19): on the household clean-credit key E1h uses |
 
 Bounded, not keyed:
 
@@ -308,10 +317,10 @@ Bounded, not keyed:
 
 | | Q1 | Q2 | Q3 | Q4 | Q5 | Top 1% |
 | --- | --- | --- | --- | --- | --- | --- |
-| Q-G without them | +$14,044 | +$12,378 | +$10,630 | +$5,049 | −$68,578 | −$954,364 |
-| The E rows | +$374 | +$119 | −$193 | −$563 | −$1,219 | +$1,981 |
+| Q-G without them | +$14,043 | +$12,378 | +$10,630 | +$5,049 | −$68,577 | −$954,365 |
+| The E rows | +$393 | +$127 | −$188 | −$559 | −$1,216 | +$1,986 |
 | The minimum wage (MW less MWc) | +$419 | +$168 | −$29 | −$217 | −$811 | −$5,895 |
-| **Q-G as booked now** | **+$14,836** | **+$12,665** | **+$10,407** | **+$4,269** | **−$70,608** | **−$958,278** |
+| **Q-G as booked now** | **+$14,855** | **+$12,673** | **+$10,413** | **+$4,273** | **−$70,604** | **−$958,274** |
 
 | E row, $ a household a year (FY2030-39) | Q1 | Q2 | Q3 | Q4 | Q5 | Top 1% |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -332,7 +341,9 @@ Bounded, not keyed:
 | LAB10 | +$42 | +$70 | +$78 | +$61 | +$28 | +$0 |
 | HLT10 | +$171 | +$218 | +$104 | +$52 | +$26 | +$42 |
 | NSC10 | +$0 | +$0 | +$0 | +$0 | +$0 | +$0 |
-| CLI11 | +$7 | +$12 | +$13 | +$10 | +$5 | +$0 |
+| CLI11 | +$8 | +$13 | +$14 | +$11 | +$5 | +$0 |
+| CLI5H1 | +$18 | +$6 | +$2 | +$1 | +$0 | +$0 |
+| CLI1HC | +$1 | +$1 | +$2 | +$3 | +$3 | +$4 |
 
 ### The minimum wage (LAB-4), an estimate (`DEC-2026-12-01-13`)
 
@@ -371,6 +382,8 @@ Who gains and who pays for LAB-4.01's steps ($9.50 in January 2030 to $17.00 in 
 | HLT10 | +$533 | +$678 | +$322 | +$163 | +$80 |
 | NSC10 | +$0 | +$0 | +$0 | +$0 | +$0 |
 | CLI11 | +$4 | +$6 | +$7 | +$5 | +$2 |
+| CLI5H1 | +$0 | +$0 | +$0 | +$0 | +$0 |
+| CLI1HC | +$0 | +$0 | +$0 | +$0 | +$0 |
 
 ### Transportation taxes in D3 ($ a household a year, FY2030-39 average; − = a cost)
 
@@ -382,7 +395,7 @@ Who gains and who pays for LAB-4.01's steps ($9.50 in January 2030 to $17.00 in 
 
 ## 4. What it means
 
-- **Every fifth below the top comes out ahead over FY2030-39** with every booked line counted: Q1 +$14,836, Q2 +$12,665, Q3 +$10,407, Q4 +$4,269 a household a year (without the E rows and the minimum wage: +$14,044, +$12,378, +$10,630, +$5,049).
+- **Every fifth below the top comes out ahead over FY2030-39** with every booked line counted: Q1 +$14,855, Q2 +$12,673, Q3 +$10,413, Q4 +$4,273 a household a year (without the E rows and the minimum wage: +$14,043, +$12,378, +$10,630, +$5,049).
 - **The SS-7.01 fallback is the E row reaching the middle most broadly**, a payroll rate booked from 2037: $112B over FY2030-39 and $79B in FY2040 (−$720 a Q4 household), rising to a full point of payroll, about $247B, in FY2046. D3 and the take-home test now count it.
 - **The states' long-term care payment (S05) is the largest E row.** Care does not change: S05 changes who pays. But D3's H9 is HLT-9's federal net cost, which nets the states' payment at 50%, so it implies relief to state budgets on the other half; S05 returns that to the Treasury. Keyed on state income taxes paid (the reading D3 now takes: the states raise the payment from their own taxpayers): −$5 a Q1 household and −$243 a Q4 household a year over FY2030-39 (−$16 and −$713 in FY2040). Read as a change of payer only, with no household effect at all, the row would be zero and the fifths that much higher.
 - **Housing stage 2, the latest housing change, nets to +$236 a Q1 household a year over FY2030-39** (+$646 in FY2040) after the S11 cap; D3 now carries it (HOU2, HOU2c).

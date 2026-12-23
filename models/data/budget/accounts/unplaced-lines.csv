@@ -24,3 +24,5 @@ CLI-2O,outlay,a net effect: carbon receipts less the dividend booked as one net 
 LINE-EDU-REPLACEMENT-NET-OF-EXISTING-LAW-AND-,outlay,a net effect: the education fund net of the transfers it replaces
 LINE-DEV-P-PERMANENT-DEVELOPMENT-PROGRAMS,outlay,sized against accounts but not saved by account (legacy capacity comparison)
 LINE-FY2029-LINE-HLT-4-FISCAL-FY2029-CSV,outlay,several agencies with no sourced split
+CLI-11R1,outlay,several agencies with no sourced split (the guarantee's 2029 cohort, placed as CLI-11)
+LINE-FY2029-LINE-CLI-11R1-FISCAL-FY2029-CSV,outlay,several agencies with no sourced split (the guarantee's 2029 cohort's FY2029 cash, placed as CLI-11)

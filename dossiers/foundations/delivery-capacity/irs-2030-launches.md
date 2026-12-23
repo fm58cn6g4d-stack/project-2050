@@ -1,6 +1,6 @@
 # The IRS's 2030 launches: which move, and the voter-registration feed
 
-Role: the delivery follow-up `DEC-2026-12-04-19` asks for: it names which of the IRS's eleven 2030 launches move to 2031-32 and says how the voter-registration feed is ready well before the November 2030 midterms. Status: **written in, December 5, 2026, on Espen's decision; it books nothing.** The per-mile move needs a budget rerun and is booked with the R07-R17 debt packages (`DEC-2026-12-04-27`); the transportation dossier takes the new date in the same package. It sits beside `findings.md` (part 3, "IRS").
+Role: the delivery follow-up `DEC-2026-12-04-19` asks for: it names which of the IRS's eleven 2030 launches move to 2031-32 and says how the voter-registration feed is ready well before the November 2030 midterms. Status: written in on Espen's decision. The per-mile move is booked (R07-R17 stage 2 batch 5) and the transportation dossier carries the new date; this note itself books nothing. It sits beside `findings.md` (part 3, "IRS").
 
 **Espen, December 4** (Open Decisions, item 8): "you may move one or two to 2031 or 32, if required, but i'd really prefer to keep as many in 2030 as possible. anything related to voting is a priority to be done well in advance of the midterms if possible. per-mile charges can be delayed." The child benefit and the main taxes keep their dates.
 
@@ -17,7 +17,7 @@ The count is the change-events extraction's (`research/09-change-events-extracti
 | 5 | The dividend joins the child benefit's monthly file | CLI-2A; FAM-1.09 | **Already January 2031** (`DEC-2026-12-02-05`) |
 | 6 | Yes-or-no residence answers from filing records for the immigration window; back-tax instalment plans (by about October 1, 2030) | IMM-1.06, 1.11, 6.06 | **Stays, 2030.** The filing window opens to all on October 1, 2030 (`DEC-2026-12-04-21`) and leans on these answers |
 | 7 | The small-business wage credit's line on Form 941 (January 1, 2030) | LAB-5.01 | **Stays, 2030.** Named below as the one standby if a second move is ever required |
-| 8 | **The per-mile clean-vehicle charge, the weight-distance charge and rail diesel** (October 1, 2030) | MOV-30 | **Moves to October 1, 2031** (working date; October 1, 2032 at the latest), the move Espen allowed |
+| 8 | **The per-mile clean-vehicle charge and the weight-distance charge** (October 1, 2030; rail diesel, counted with them in the extraction, keeps that date) | MOV-30 | **Moves to October 1, 2031** (working date; October 1, 2032 at the latest), the move Espen allowed |
 | 9 | **The voter-registration feed** (the IRS as a registration agency, DEM-1.02) | DEM-1.02 | **Stays, and runs early:** first full file to the states by June 1, 2030 (part 2) |
 | 10 | The wealth tax: first valuation December 31, 2029, first payment April 2030 | Fair financing (`DEC-2026-12-01-02`) | **Stays,** a decided date; #577 flagged it as the one most exposed to the staff it needs |
 | 11 | The billionaire mark-to-market tax: first deemed realization December 31, 2029 | G11 (`DEC-2026-12-01-02`) | **Stays,** a decided date |
@@ -43,7 +43,7 @@ The feed is DEM-1.02: every benefit point the plan creates is a voter-registrati
 
 ## 3. What this changes elsewhere, and what it leaves
 
-- **Booking:** the per-mile move only, with the R07-R17 packages (`DEC-2026-12-04-27`); nothing here is booked.
-- **The transportation dossier** takes October 1, 2031 for MOV-30's charges when the move is booked, so its section 4, section 5 and the account's year shapes change together.
-- **The delivery model's change calendar** (`research/data/change_events_all.csv`) still dates MOV-30 in 2030; its owner updates it at the next model run (the model is not edited here).
-- **Left open:** whether rail diesel moves with the two per-mile charges or keeps October 2030 on its own; the working answer here moves all three together, as the change-events extraction counts them as one launch. The transportation dossier settles it when it takes the date.
+- **Booking:** done for the per-mile move, with the R07-R17 packages (`DEC-2026-12-04-27`): FY2032 for both charges (`MOD-transportation`).
+- **The transportation dossier** carries October 1, 2031 for MOV-30's two per-mile charges, which the budget model books from FY2032 (R07-R17 stage 2 batch 5).
+- **The delivery model's change calendar** (`research/data/change_events_all.csv`) dates MOV-30's two per-mile charges in 2031.
+- **Rail diesel** keeps October 1, 2030: the booking moved the two per-mile charges only, and the dossier follows it.

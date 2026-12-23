@@ -283,7 +283,7 @@ These add one published page per release and one table a year to reports that al
 
 ### 7.4 The health contribution's rate
 
-`DEC-2026-11-20-06`, `-07`. From the January 2035 endpoint the base rate is 3.80% of AGI, with the exemption as decided (nothing at or below 138% of poverty, phasing up to the full rate at 250%); the pre-2035 steps and the surcharge are unchanged. The rule over time is memo G8 (open): until Espen decides it, the text carries one rate.
+`DEC-2026-11-20-06`, `-07`; the exemption `DEC-2026-12-01-08`. From the January 2035 endpoint the base rate is 3.80% of AGI, with the exemption as decided (nothing at or below 200% of poverty, rising at one steady rate to the full base rate at 300%); the pre-2035 steps and the surcharge are unchanged. The rule over time is memo G8 (open): until Espen decides it, the text carries one rate.
 
 ### 7.5 Housing stage 2 (G14 C)
 

@@ -22,7 +22,7 @@ ROOT = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
 from budget import baseline  # noqa: E402
 from distribution import assign  # noqa: E402
 from families import (FAMILIES, budget as family_budget, care_charge, care_credit_rate, ceiling_check,  # noqa: E402
-                      marginal_rates, plan_budget)
+                      marginal_rates, plan_budget, snap)
 from params import law, index_factor  # noqa: E402
 from poverty import rates  # noqa: E402
 import provisions as P  # noqa: E402
@@ -333,6 +333,13 @@ class Families(unittest.TestCase):
         self.assertAlmostEqual(r[100]["snap"], 24.0, places=1)
         self.assertAlmostEqual(r[150]["income_tax"], 21.1 + 12 - 0.6, delta=1.0)
         self.assertAlmostEqual(r[300]["total"], 7.65 + 12, delta=0.1)
+
+    def test_snap_standard_deduction_by_size(self):
+        L = law(2029)
+        for n in range(1, 9):
+            net = 0.8 * 1000 - L["snap_std"][min(n, 6) - 1]
+            self.assertAlmostEqual(snap(L, {"size": n}, 12000),
+                                   12 * (L["snap_max"][n - 1] - L["snap_brr"] * net), places=6, msg=n)
 
     def test_net_is_budget(self):
         b = family_budget(FAMILIES["single_adult"], 20000)
