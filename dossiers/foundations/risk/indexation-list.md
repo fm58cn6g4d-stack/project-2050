@@ -6,8 +6,8 @@ Role: every dollar amount in the specified provisions and whether its text ties 
 
 | | Indexed | Not indexed | Not stated | All |
 | --- | ---: | ---: | ---: | ---: |
-| Amounts per person, and thresholds | 65 | 11 | 141 | 217 |
-| Appropriations and totals (millions and up) | 34 | 0 | 732 | 766 |
+| Amounts per person, and thresholds | 65 | 11 | 140 | 216 |
+| Appropriations and totals (millions and up) | 34 | 0 | 733 | 767 |
 
 ## By dossier: amounts per person, and thresholds
 
@@ -16,7 +16,7 @@ Role: every dollar amount in the specified provisions and whether its text ties 
 | agenda/education | 6 | 2 | 4 |
 | agenda/transportation | 4 | 0 | 25 |
 | care | 4 | 0 | 4 |
-| clean-power | 3 | 3 | 12 |
+| clean-power | 3 | 3 | 11 |
 | foundations/democratic-renewal | 0 | 0 | 13 |
 | home | 1 | 0 | 9 |
 | immigration | 6 | 0 | 2 |
@@ -50,7 +50,7 @@ Amounts per person and thresholds whose text says they are not indexed. Each one
 | `CAP-7.05` | $17 |
 | `CLI-11.02` | $114,000 |
 | `CLI-11.03` | $20,000 |
-| `CLI-2A.01` | $120, $405, $486, $133,, $439, $492 |
+| `CLI-2A.01` | $405, $486, $439, $492 |
 | `CLI-5W.01` | $8,497 |
 | `DEM-1.07` | $0.85-1.50, $0.30-0.70, $0.55-0.82, $5.50 |
 | `EDU-5.02` | $7,395 |
@@ -107,5 +107,5 @@ Amounts per person and thresholds whose text says they are not indexed. Each one
 | `MOV-31.66` | $300,000,000 |
 | `MOV-31.67` | $2B, $300M |
 | `MOV-31.69` | $25,000 |
-| `REV-C1A.01` | $25, $46, $150 |
+| `REV-C1A.01` | $36, $25, $46, $150 |
 | `SS-5.01` | $200,000, $250,000 |

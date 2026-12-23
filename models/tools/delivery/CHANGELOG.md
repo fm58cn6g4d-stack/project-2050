@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-delivery`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.27.0 (2026-12-23)
+
+The change calendar follows the clean power delivery timeline's grid dates (`DEC-2026-12-04-22`): DOE publishes the first national-interest list in 2029-30, not about 2031, and the first one-year windows close by 2031, not 2032. Rows citing `dossiers/clean-power/5-delivery.md` follow its new line numbers. No code or interface change.
+- **Results:** change load only: DOE and FERC's raised year moves from 2032 to 2031 (two major changes), and one other change moves into 2030. Staffing and capacity paths unchanged.
+
 ## 0.26.0 (2026-12-23)
 
 The change calendar (`change_events.csv`) follows the clean power delivery timeline's December 22 dates (`DEC-2026-12-22-03`, `-06`; the climate clean-up's second step): the first automatic bill credits go out in winter 2029-30, not 2030-31, and the transition guarantee covers closures from R1's enactment (about February 2029), not January 1, 2030. Every row citing `dossiers/clean-power/5-delivery.md` follows its new line numbers. No code or interface change.

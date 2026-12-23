@@ -62,11 +62,12 @@
   "id": "REV-C1A.01",
   "title": "The price path",
   "agenda": "REV-C1A",
-  "status": "decided, memo 1: the legacy path kept",
+  "status": "decided, memo 1: the legacy path kept; first charged in January 2031, `DEC-2026-12-02-05`",
   "decisions": [
-   "DEC-2026-11-13-06"
+   "DEC-2026-11-13-06",
+   "DEC-2026-12-02-05"
   ],
-  "parameters": "$25 a ton of CO2 in 2030; D7's equal steps to about $46 in 2032; equal steps to $150 in 2037; then 5% a year, nominal. Written in the statute, not delegated",
+  "parameters": "First charged on January 1, 2031, at D7's 2031 price of about $36 a ton of CO2 (the legacy path's $25 in 2030 is never charged); D7's equal steps to about $46 in 2032; equal steps to $150 in 2037; then 5% a year, nominal. Written in the statute, not delegated",
   "eligibility": "",
   "vehicle": [
    {
@@ -174,7 +175,7 @@
   "decisions": [
    "DEC-2026-11-13-06"
   ],
-  "parameters": "Every adult 18 and over gets one equal share each quarter, adult dependents included; children are covered by the child benefit (FAM-1), not a share. The payment is called the Climate Dividend in statute and on every deposit and notice. It is not taxable and does not count as income for any federal program (shared rule 1, `DEC-2026-11-12-06`). Size: 80% of the quarter's combustion receipts divided by the adults paid; on the energy model (MOD-energy) about $120 an adult in 2030, $405 in 2035 and $486 in 2040 (nominal, a year; working assumption; the legacy read gave $133, $439 and $492)",
+  "parameters": "Every adult 18 and over gets one equal share each quarter, adult dependents included; children are covered by the child benefit (FAM-1), not a share. The payment is called the Climate Dividend in statute and on every deposit and notice. It is not taxable and does not count as income for any federal program (shared rule 1, `DEC-2026-11-12-06`). Size: 80% of the quarter's combustion receipts divided by the adults paid. Per adult, nominal, a year, on the energy model (MOD-energy): $405 in 2035 and $486 in 2040 (working assumption; the legacy read gave $439 and $492). Before the price starts in January 2031 there are no quarterly payments; the first, one-time payment goes out in October-December 2030 (CLI-2A.03)",
   "eligibility": "",
   "vehicle": [
    {
@@ -229,7 +230,7 @@
    "DEC-2026-11-13-06",
    "DEC-2026-11-13-07"
   ],
-  "parameters": "The fee's receipts go to a Climate Dividend account with a permanent, indefinite appropriation and Treasury's standing disbursement authority, so a lapse in appropriations or a later Congress cannot stop a payment without changing the law. **The first payment is a one-time payment, made the way the 2020-21 economic impact payments were** [EV-CLP-056]: to filers from their latest return, and automatically to Social Security, SSI, VA and Railroad Retirement beneficiaries from those agencies' payment records, in the calendar quarter before the price begins, from an advance repaid from the account's receipts within the year. From the child benefit's first monthly payment (from enactment in 2029, FAM-1.07, `DEC-2026-12-04-32`) the dividend moves to the shared rail (CLI-2A.02). **The price begins on the first calendar quarter that starts at least six months after enactment and after the first dividend is paid** (working choice): on the working timeline, R2 by about January 2030, so the price begins July 1, 2030 and the first dividend goes out in April-June 2030",
+  "parameters": "The fee's receipts go to a Climate Dividend account with a permanent, indefinite appropriation and Treasury's standing disbursement authority, so a lapse in appropriations or a later Congress cannot stop a payment without changing the law. **The first payment is a one-time payment, made the way the 2020-21 economic impact payments were** [EV-CLP-056]: to filers from their latest return, and automatically to Social Security, SSI, VA and Railroad Retirement beneficiaries from those agencies' payment records, in the calendar quarter before the price begins, from an advance repaid from the account's receipts within the year. From the child benefit's first monthly payment (from enactment in 2029, FAM-1.07, `DEC-2026-12-04-32`) the dividend moves to the shared rail (CLI-2A.02). **The price begins on January 1, 2031** (`DEC-2026-12-02-05`), **and the first dividend goes out in October-December 2030**, the quarter before. The price never begins sooner than the first calendar quarter that starts at least six months after enactment and after the first dividend is paid (working choice), so an R2 later than June 2030 moves both",
   "eligibility": "",
   "vehicle": [
    {
@@ -340,7 +341,7 @@
   "decisions": [
    "DEC-2026-11-13-06"
   ],
-  "parameters": "Each credit steps down on a schedule tied to the rule that replaces it (working choice, matching the booked path): power credits at full value for projects starting construction through 2034, 60% for 2035-37 and none after, except storage and firm clean power (nuclear, geothermal) at full value through 2039; vehicle credits at full value through 2032, then 75%, 50% and none after 2034 as the fleet standards bind (CLI-4E.01); the household credits at full value through 2034, then for heat pumps in homes under 80% of area median income only, through 2039; 45X and 48C through 2039. No credit is extended by regulation",
+  "parameters": "Each credit steps down on a schedule tied to the rule that replaces it (working choice, matching the booked path): power credits at full value for projects starting construction through 2034, 60% for 2035-37 and none after, except storage and firm clean power (nuclear, geothermal) at full value through 2039; vehicle credits at full value through 2032, then 75%, 50% and none after 2034 as the fleet standards bind (CLI-4E.01); the household credits at full value through 2034, then for heat pumps in homes under 80% of area median income only, through 2039; 45X and 48C through 2039. No credit is extended by regulation. **A ceiling in FY2038-39:** the credits' outlays and revenue loss in each of FY2038 and FY2039 may not exceed FY2037's, written into the law (`DEC-2026-11-25-03`, `DEC-2026-11-25-18`; booked as about −$47 billion, `6-cost.md`, part 1b); if the credits' cost would exceed it, the cost review trigger (CLI-1A.03) brings the scheduled steps forward (`dossiers/foundations/fair-financing/memos/G25-cli1-after-the-fix.md`, G25.2)",
   "eligibility": "",
   "vehicle": [
    {
@@ -367,7 +368,7 @@
   "decisions": [
    "DEC-2026-11-13-07"
   ],
-  "parameters": "If the credits' outlays and revenue loss run more than 25% above the booked path (`6-cost.md`, part 1) for two fiscal years in a row, Treasury reports to Congress within 90 days and every scheduled step comes forward one year, unless Congress acts within 180 days of the report",
+  "parameters": "If the credits' outlays and revenue loss run more than 25% above the booked path (`6-cost.md`, part 1b) for two fiscal years in a row, Treasury reports to Congress within 90 days and every scheduled step comes forward one year, unless Congress acts within 180 days of the report",
   "eligibility": "",
   "vehicle": [
    {
@@ -728,11 +729,12 @@
   "id": "CLI-4H.01",
   "title": "A clean-heat standard from 2032",
   "agenda": "CLI-4H",
-  "status": "decided, point 9",
+  "status": "decided, point 9; the first step, `DEC-2026-12-05-22`",
   "decisions": [
-   "DEC-2026-11-13-07"
+   "DEC-2026-11-13-07",
+   "DEC-2026-12-05-22"
   ],
-  "parameters": "Each manufacturer of heating equipment sold in the United States meets a rising share of heat pumps or other zero-emission heat in its sales, on two schedules (working choices): *space heating* 60% in 2032, rising in equal steps to 100% in 2040; *water heating* from its 2029 national share, rising in equal steps from 2032 to 100% in 2040. Both starting points are checked against AHRI's shipment data before enactment. Credits are tradable among manufacturers within each schedule. *Emergency replacement:* through 2039, a unit the installer certifies as replacing failed equipment of the same kind may be sold outside the share, up to 10% of a manufacturer's sales, so no household is forced into an unplanned conversion when a furnace or water heater fails in winter. Certified through DOE's existing appliance certification database. Low-income replacements are paid by the credits (CLI-1A.01) and Weatherization's heat pumps (CLI-5W.01)",
+  "parameters": "Each manufacturer of heating equipment sold in the United States meets a rising share of heat pumps or other zero-emission heat in its sales, on two schedules (working choices): *space heating* 45% in 2032, rising 7.5 points a year to 60% in 2034 and 100% from 2040 (`DEC-2026-12-05-22`, memo 10 option B), with its four supporting levers started in 2029-30: heat-pump training for the heating trade through the apprenticeship line, pooled multi-year equipment orders, banked early-action credits for manufacturers in 2030-31, and easy-install equipment for apartments and water heating (`memos/10-clean-heat-levers.md`); *water heating* from its 2029 national share, rising in equal steps from 2032 to 100% in 2040. Both starting points are checked against AHRI's shipment data before enactment. Credits are tradable among manufacturers within each schedule. *Emergency replacement:* through 2039, a unit the installer certifies as replacing failed equipment of the same kind may be sold outside the share, up to 10% of a manufacturer's sales, so no household is forced into an unplanned conversion when a furnace or water heater fails in winter. Certified through DOE's existing appliance certification database. Low-income replacements are paid by the credits (CLI-1A.01) and Weatherization's heat pumps (CLI-5W.01)",
   "eligibility": "",
   "vehicle": [
    {
@@ -758,7 +760,7 @@
   "decisions": [
    "DEC-2026-11-13-07"
   ],
-  "parameters": "Net zero greenhouse gas emissions by 2050, and 61-66% below 2005 by 2035, as the national targets. The act states that no domestic package the project has modeled reaches the 2035 range (the legacy model's best is about 48%), and requires an annual progress report against both",
+  "parameters": "Net zero greenhouse gas emissions by 2050, and 61-66% below 2005 by 2035, as the national targets. The act states that no domestic package the project has modeled reaches the 2035 range (the decided set reaches about 43% below 2005 in net greenhouse gases on the energy model, `models/tools/energy/results.md`; the legacy model's Package A gave about 48%), and requires an annual progress report against both",
   "eligibility": "",
   "vehicle": [
    {
