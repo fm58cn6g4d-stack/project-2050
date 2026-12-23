@@ -55,7 +55,7 @@ And two simplifications in how help reaches people:
 - **HHS's LIHEAP office.** About two dozen of its staff were laid off in April 2025 [EV-CLP-036]. The FY2029 appropriations rebuild it, about 30 staff and the records-match systems (CLI-5H.04), so the match tried in 2027-28 runs for the first winter, 2029-30.
 - **Weatherization.** About 750,000 heat-pump homes a year (CLI-5W.01's 500,000 on top of the add-ons' 250,000) is many times what the network does now, and nearly one home in five audited is deferred for repairs first [EV-HOU-623]. Starting installs in 2030 (`DEC-2026-12-22-18`) gives the states a ramp; home repair's readiness money (HOU-12.03) clears the deferrals. Delivery, not price, is the binding limit.
 - **States' LIHEAP offices.** The automatic credit triples the households served (memo 5: about 17% of eligible households today to about half [EV-CLP-038]) but removes the application interview for most of them. The added work is the yearly records match and the vendor payments, which states already run. Administration stays within LIHEAP's existing administrative allowance.
-- **State unemployment agencies.** The guarantee's volume is small: about 8,000 covered layoffs a year (working assumption, `6-cost.md`, part 1). The agencies paid trade adjustment's wage insurance on the same model. From R1's enactment in about February 2029 they pay it for closures from that day, so Labor's guidance and the closure file go out with R1.
+- **State unemployment agencies.** The guarantee's volume is small: about 14,000 covered layoffs a year in 2030-34, as coal closes, and about 2,000 a year in 2035-39, about 80,000 over the decade (working assumption, `6-cost.md`, part 1). The agencies paid trade adjustment's wage insurance on the same model. From R1's enactment in about February 2029 they pay it for closures from that day, so Labor's guidance and the closure file go out with R1.
 - **FEMA.** The formula floor (CLI-7K.01) is meant to cut the grant-writing work that kept small places out [EV-CLP-605] [EV-CLP-625]; FEMA's own staffing and independence are the legacy CLI-7 design, priced in CAP-7.
 
 ## 3. Timeline
@@ -76,26 +76,26 @@ And two simplifications in how help reaches people:
 | 2030 | Weatherization's first heat-pump installs; 25C claimed on 2029 returns, and the household credits' point-of-sale transfer starts | DOE; states; IRS |
 | From enactment | Credits for tax year 2030; contract rounds open | IRS; DOE |
 | 2029-30 | The clean power and climate act: the standard, the Clean Air Act finding and numbers, the clean-heat standard, the grid statute, permitting, the codes condition for rebuilding aid and premium help, the inventory's date | Congress |
+| 2029-30 | DOE publishes the first national-interest list (CLI-10.03), with line-crew training already started (`DEC-2026-12-04-22`) | DOE |
 | By summer 2030 | R3 enacted: the border adjustment, the add-ons, the second tranche's authority, the builders' borrowing | Congress |
 | October-December 2030 | The first Climate Dividend, a one-time payment through the 2020-21 payments' process, paid from an advance, the quarter before the price begins | Treasury; SSA; VA; RRB |
 | January 1, 2031 | The price begins (`DEC-2026-12-02-05`), at D7's 2031 price of about $36: the first calendar quarter at least six months after enactment and after the first dividend (CLI-2A.03); quarterly dividends follow on the child benefit's rail | IRS; EPA; Fiscal Service |
 | April 2031 | First quarterly excise returns: power plants on their certified quarter, industrial facilities on estimates | IRS; EPA |
 | 2031 | The standard's first compliance year (target set from the 2029 share) | DOE (EIA) |
+| By 2031 | One year after listing, the first windows close (CLI-10.03's one-year trigger); the solicitations and the builder of last resort can start (`DEC-2026-12-04-22`) | DOE; TVA; Bonneville; WAPA; the eastern corporation |
 | From 2032 | The clean-heat standard's first share | DOE |
-| About 2031 | DOE publishes the first national-interest list (CLI-10.03) | DOE |
-| By 2032 | One year after listing, the first windows close (CLI-10.03's one-year trigger); the solicitations and the builder of last resort can start | DOE; TVA; Bonneville; WAPA; the eastern corporation |
 | From 2033, on milestones | The second tranche's money released | DOE |
 | 2035 | The standard at 80%; the price at about $109; the build-ramp goal at about 140 GW a year of wind and solar connected, after about 70 GW in 2030 and 110 in 2033, reported yearly with the median connection time (CLI-14.03) | DOE; IRS; FERC |
 | 2040 | The standard at 100% | DOE |
 
 **Pooled orders beyond clean power: candidate areas** (`DEC-2026-12-04-42`, Espen on item 49: "do the same for other plan areas where purchasing power can be useful, sized and timed to realistic"). A short list, without costs; each owning dossier sizes and times its own if Espen takes it up:
-1. **Heat pumps and heat-pump water heaters** for the clean-heat standard's first steps (CLI-4H; `DEC-2026-12-04-23` asks for the levers behind a higher first step), bought for weatherization, public housing and federal buildings.
+1. **Heat pumps and heat-pump water heaters** for the clean-heat standard's first steps (CLI-4H; the 45% first step in 2032 is backed by pooled orders among its levers, `DEC-2026-12-05-22`), bought for weatherization, public housing and federal buildings.
 2. **Grid equipment for rural co-ops, public power and the public builders** (CLI-10), through the same DOE reserve, so small buyers get factory slots large utilities reserve.
 3. **Factory-built and modular housing** for the housing dossier's production programs (`dossiers/home/3-design.md`, fork 7; the ROAD to Housing Act's manufactured-housing sections, `dossiers/home/road-act.md`).
 4. **Transit buses and rail cars** for transportation's capital programs, building on its equipment pool for jointly funded rolling stock (`dossiers/agenda/transportation/4-specification.md`, MOV-31.49, MOV-31.87).
 5. *Already in the plan, by another route:* drug prices for the single health plan, through negotiation (HLT-6.02).
 
-**The price's start, in every case.** The price is first charged on January 1, 2031 (`DEC-2026-12-02-05`, booked), at D7's prices from 2031, and the first dividend is paid in the quarter before, October-December 2030 (CLI-2A.03). The rule that the price starts at least six months after R2's enactment holds for any enactment through June 2030; a later R2 moves both. The credits apply from the tax year of enactment. The child benefit starts on enactment in 2029 (`DEC-2026-12-04-32`), so its payment rail is running before the dividend joins it.
+**The price's start, in every case.** The price is first charged on January 1, 2031 (`DEC-2026-12-02-05`, booked), at D7's prices from 2031, and the first dividend is paid in the quarter before, October-December 2030 (CLI-2A.03). The rule that the price starts at least six months after R2's enactment holds for any enactment through June 2030; a later R2 moves both. The credits R2 restores apply from tax year 2030 (CLI-1A.01), as booked; R1 restores 45Y and 48E for projects begun after its enactment (CLI-1A.05) and 25C for tax year 2029 (CLI-1A.06). The child benefit starts on enactment in 2029 (`DEC-2026-12-04-32`), so its payment rail is running before the dividend joins it.
 
 **If the clean power and climate act is late or fails.** Nothing in R2 or R3 depends on it; the standard's payments, general-fund receipts (CLI-3A.02, `DEC-2026-11-14-02`), start with the standard itself. The guarantee, the premium help and the price's reporting base ride the reconciliation acts with their money; if the Byrd rule strikes the reinsurance facility's codes condition from R2, the facility waits for the act. Without the standard and the Clean Air Act finding, the credits' step-down (CLI-1A.02) would end subsidies without the rules that replace them; the trigger then reports it, and section 8 says what changes.
 
@@ -130,6 +130,6 @@ Rural places are where the transition's costs and much of its building fall: coa
 ## 7. What delivery leaves open
 
 - **The covered-facility count and the IRS's excise workload.** Studied in implementation; the 2027-28 check of the reporting program's coverage answers it.
-- **The eastern corporation's size.** How many lines reach it after the trigger and the cost test, and so how large it grows. The first windows (about 2032) show it. Whether Texas agrees to any ERCOT-internal listing is Texas's choice.
+- **The eastern corporation's size.** How many lines reach it after the trigger and the cost test, and so how large it grows. The first windows (about 2031) show it. Whether Texas agrees to any ERCOT-internal listing is Texas's choice.
 - **How many households the automatic match reaches.** No study of automatic LIHEAP enrollment is in the register (memo 5). SNAP alone serves about 22.6 million households in an average month [EV-CLP-054], so the match likely reaches more than half of eligible households, and the fixed sum's credit is smaller than today's average benefit (`6-cost.md`, memo 5 B). The 2027-28 preparation match sizes it; the first winter's counts confirm it.
 - **The guarantee's hourly reporting.** State wage records hold quarterly earnings, and only a few states record hours; the worker's monthly statement carries the hours. The published counts (CLI-11.05) show whether that works.
