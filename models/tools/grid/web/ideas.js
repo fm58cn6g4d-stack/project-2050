@@ -6,8 +6,8 @@ const IDEA = {
 const CHOSEN = [
   ['dec23', 'All three together', 'The three changes below, at once, with everything else in the plan.', 'The Texas offer is assumed to be accepted'],
   ['queue_all', 'One connection queue beyond the grid operators', 'The permitting law gives grid-operator regions a single queue with a fixed fee. This extends it to the Southeast and the rest of the West from 2031. Texas stays out.', 'Your answer 2, new provision CLI-6A.04'],
-  ['ties35', 'The 35 GW laid out as you chose', '20 GW on Texas’s borders, 8 GW from the Midwest to the Mid-Atlantic, 7 GW elsewhere, instead of the list federal reliability engineers drew up.', 'Your answers 1 and 3, CLI-6A.01 and CLI-10.04'],
-  ['dcflex50', 'Data centers turn down first', 'From 2030, new data centers can cut half of their power use on the worst storm days. The other half of the rule, bringing new clean supply, isn’t tested here.', 'Your answer 4, CLI-6A.03. Half is the regional design’s own test']
+  ['ties35', 'The 35 GW laid out as you chose', '20 GW on Texas’s borders, 8 GW from the Midwest to the Mid-Atlantic, 7 GW elsewhere, instead of the list federal reliability engineers drew up. The lines open in 2038-40 here, so nothing can change by 2035.', 'Your answers 1 and 3, CLI-6A.01 and CLI-10.04'],
+  ['dcflex50', 'Data centers turn down first', 'From 2030, new data centers can cut half of their power use on the worst storm days. The other half of the rule, bringing new clean supply, isn’t tested here. It means fewer new gas plants, which leaves grid connections for solar. Coal then runs a little more, so CO2 barely moves.', 'Your answer 4, CLI-6A.03. Half is the regional design’s own test']
 ];
 const COAL35 = ['pps_year=2035', 'Close all coal by 2035', 'The project’s own model has coal gone by 2035. This simulator keeps much of it as storm backup. Here every unit without capture closes at the end of 2034, to see what steps in.', 'A check on this model’s coal result, not a policy'];
 const DIAL = [['connm2', -2], [null, 0], ['conn2', 2], ['conn4', 4], ['conn6', 6]];
@@ -26,10 +26,11 @@ function ideasView() {
     if (here >= t) return `The plan already passes ${t}%.`;
     return n == null ? `${t}% isn’t reached even at 6 points a year faster.` : `Reaching ${t}% takes growth ${fmt(n, 1)} points a year faster, every year from 2029.`;
   };
+  const built = r => { let t = 0; for (let y = 2027; y <= 2035; y++) t += g(r, 'build_gas', y); return t; }, gas = r => { const s = sgn(built(r)-built(P), 0); return ['Gas plants built, 2027-35', s === 'no change' ? s : s+' GW']; };
   const card = ([k, n, d, src]) => {
     const r = run(k); if (!r) return '';
     const row = (m, y) => { const q = METRICS[m], s = sgn(g(r, m, y)-g(P, m, y), m === 'clean' ? 1 : q[2]); return [`${q[0]}, ${y}`, s === 'no change' ? s : `${s} ${q[3]}`]; };
-    return `<div class="found"><h3>${esc(n)}</h3><p class="small">${esc(d)}</p>${dl([row('clean', 2035), row('clean', 2040), row('co2', 2035), row('cap_coal', 2035), row('build_gas', 2033), row('build_gas', 2035), row('short', 2035), row('cost_mwh', 2035)])}<p class="note">${esc(src)}.</p><div><button data-idea="${k}">Show it on the map</button></div></div>`;
+    return `<div class="found"><h3>${esc(n)}</h3><p class="small">${esc(d)}</p>${dl([row('clean', 2035), row('clean', 2040), row('co2', 2035), row('cap_coal', 2035), gas(r), row('short', 2035), row('cost_mwh', 2035)])}<p class="note">${esc(src)}.</p><div><button data-idea="${k}">Show it on the map</button></div></div>`;
   };
   const bars = pts.map(([k, v]) => { const c = g(run(k), 'clean', 2035); return `<div class="bar"><span>${v === 0 ? '<b style="text-align:left">The plan as adopted</b>' : `${Math.abs(v)} points a year ${v > 0 ? 'faster' : 'slower'}`}</span><span class="t"><i style="left:0;width:${c}%;background:var(--${v === 0 ? 'ink' : 'hydro'});border-radius:0 4px 4px 0"></i></span><b>${fmt(c, 1)}%</b></div>`; }).join('');
   const rows = pts.map(([k, v]) => { const r = run(k); return [v === 0 ? 'As adopted' : (v > 0 ? '+' : '−')+Math.abs(v)+' points', fmt(at(r.nat.lim_conn, 2035)), fmt(g(r, 'clean', 2040))+'%', fmt(g(r, 'acp_twh', 2035)), fmt(g(r, 'cap_coal', 2035))]; });
@@ -39,7 +40,7 @@ function ideasView() {
   <div class="stack"><h3>Your December 23 choices</h3><p>You said yes to these on the regional design. They aren’t in the plan’s official text yet, so “The adopted plan” on the map leaves them out.</p><div class="cols">${CHOSEN.map(card).join('')}</div></div>
   <div class="stack"><h3>A check on coal</h3><div class="cols">${card(COAL35)}</div></div>${D.regional ? regionalPart() : ''}</div>`;
   if ($('#rg-y')) $('#rg-y').onchange = e => { S.rgy = e.target.value; ideasView(); $('#rg-y').focus(); };
-  $$('[data-idea]').forEach(b => b.onclick = () => { S.on = new Set(POL.map(p => p.k)); S.variant = b.dataset.idea.includes('=') ? b.dataset.idea : 'idea='+b.dataset.idea; if (S.year < 2035) setYear(2035); location.hash = 'map'; changed(); });
+  $$('[data-idea]').forEach(b => b.onclick = () => { S.sel = null; $('#v-map').dataset.p = 'story'; phoneTabs(); S.on = new Set(POL.map(p => p.k)); S.variant = b.dataset.idea.includes('=') ? b.dataset.idea : 'idea='+b.dataset.idea; if (S.year < 2035) setYear(2035); location.hash = 'map'; changed(); });
 }
 
 function regionalPart() {   // two independent models of the same plan, region by region

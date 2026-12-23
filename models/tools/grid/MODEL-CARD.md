@@ -24,18 +24,19 @@
 - Alaska, Hawaii, Puerto Rico and the territories, hour by hour.
 - Full power costs. It adds up fuel, upkeep and payments on what is built after 2025, not older plants and wires.
 
-## Main results, version 0.1.0
+## Main results, version 0.2.0
 
 | | 2026 | 2030 | 2035 | 2040 | 2050 |
 | --- | --: | --: | --: | --: | --: |
 | Today's law: clean share | 43% | 49% | 57% | 64% | 67% |
-| Today's law: power plant CO2, Mt | 1,503 | 1,486 | 1,297 | 1,127 | 1,037 |
-| Today's law: coal open, GW | 164 | 139 | 110 | 101 | 95 |
-| Adopted plan: clean share | 43% | 49% | 65% | 86% | 95% |
-| Adopted plan: power plant CO2, Mt | 1,503 | 1,493 | 738 | 321 | 132 |
+| Today's law: power plant CO2, Mt | 1,503 | 1,485 | 1,293 | 1,125 | 1,038 |
+| Today's law: coal open, GW | 164 | 139 | 110 | 99 | 92 |
+| Adopted plan: clean share | 43% | 49% | 65% | 87% | 95% |
+| Adopted plan: power plant CO2, Mt | 1,503 | 1,489 | 729 | 303 | 133 |
 | Adopted plan: coal open, GW | 164 | 139 | 92 | 0 | 0 |
+| Plan with the December 23 choices: clean share | 43% | 49% | 66% | 87% | 95% |
 
-These are this model's own answers, not results of record.
+These are this model's own answers, not results of record. The December 23 choices (one connection queue outside the grid operators, the 35 GW layout Espen chose, data centers turning down first) are not yet in the plan's official text, so they are a test and not part of the adopted plan here. The rule that data centers bring new clean supply isn't modeled, and Texas is assumed to accept the offer.
 
 ## Known weak points
 
@@ -54,4 +55,4 @@ Results, including the failures, are in `data/results/` and on the page under "H
 
 ## Version
 
-0.1.0, December 23, 2026. Built in one session from public data and the project's files at main `e109e7d`.
+0.2.0, December 23, 2026. Changes from 0.1.0: connection growth from the 2005-2025 record (6.4% a year, was an assumed 5%); the permitting law's connection rules only where its signed text applies them; long storage starts storm weeks full; tests of the December 23 choices and of faster connections; a region-by-region comparison with the regional design. Built from public data and the project's files; the regional design is main `6fe58e7` or later.

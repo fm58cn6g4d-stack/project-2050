@@ -82,7 +82,7 @@ async function run(b, w, h, scheme) {
   for (const q of ['cl', 'plan']) { await p.selectOption('#ixbase', q); for (const m of await values('#ixm')) await p.selectOption('#ixm', m); await look('interactions '+q); }
   await tab('ideas'); for (const y of ['40', '35']) { await p.selectOption('#rg-y', y); await wait(60); await look('regions 20'+y); }
   const ideas = await p.$$eval('[data-idea]', e => e.map(x => x.dataset.idea)); if (ideas.length !== 5) bad.push(`${tag} ${ideas.length} cards of changes, not 5`);
-  for (const i of ideas) { await tab('ideas'); await p.click(`[data-idea="${i}"]`); await wait(900); await look('change '+i); if (!/with/.test(await p.innerText('main'))) bad.push(`${tag} change ${i} did not reach the map`); }
+  for (const i of ideas) { await tab('ideas'); await p.click(`[data-idea="${i}"]`); await wait(900); await look('change '+i); if (!/The plan, with/.test(await p.innerText('#main-panel'))) bad.push(`${tag} change ${i} did not reach the map`); }
   await shot('change'); await tab('week');
   for (const c of ['plan', 'current']) for (const y of await values('#wy')) { await p.selectOption('#wc', c); await p.selectOption('#wy', y); await wait(250); await look(`week ${c} ${y}`); }
   for (const r of ['-1', '3', '5']) { await p.selectOption('#wr', r); await wait(100); await look('week region '+r); }
