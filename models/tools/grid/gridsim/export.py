@@ -17,9 +17,10 @@ JOBS = .18*1.25
 
 
 def pack(name):
-    d = json.load(open(f'{OUT}/{name.replace("/", "_")}.json')); assert d.get('version') == VERSION, f'{name} was run with other code: rerun it'; O = [d['out'][str(y)] for y in YR]; A_ = lambda o, k: np.array(o[k], float); N = {}; Rg = {}; Zz = {}; mil = LK.miles.values
+    d = json.load(open(f'{OUT}/{name.replace("/", "_")}.json')); assert d.get('version') == VERSION, f'{name} was run with other code: rerun it'; O = [d['out'].get(str(y)) for y in YR]; A_ = lambda o, k: np.array(o[k], float); N = {}; Rg = {}; Zz = {}; mil = LK.miles.values
     put = lambda D, k, v: D.setdefault(k, []).append(v); lines = d['lines']; prevlc = LK.mw_fwd.values.copy()
     for i, (y, o) in enumerate(zip(YR, O)):
+        if o is None: continue
         gen = {t: np.array(v, float) for t, v in o['gen'].items()}; cap = {t: np.array(v, float) for t, v in o['cap'].items()}; tg = sum(gen.values()); cl = sum(gen[t] for t in CLEAN)+.9*gen['gasccs']; ld = A_(o, 'load'); c2 = A_(o, 'co2'); pr = A_(o, 'price')
         put(N, 'clean', round(o['clean_share']*100, 2)); put(N, 'co2', round(c2.sum(), 1)); put(N, 'price', round(float(np.average(pr, weights=ld)), 2)); put(N, 'load', round(ld.sum(), 1))
         for g, t in GRP.items(): put(N, 'cap_'+g, round(sum(cap.get(x, np.zeros(NZ)).sum() for x in t)/1e3, 1)); put(N, 'gen_'+g, round(sum(gen.get(x, np.zeros(NZ)).sum() for x in t), 1))

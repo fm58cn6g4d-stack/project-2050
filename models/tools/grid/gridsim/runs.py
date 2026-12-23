@@ -16,6 +16,10 @@ def catalog():
     base = {'current': scenario(['baaja']), 'plan': scenario(SW), 'prebaaja': scenario([])}; NOOP = ('largeload', 'certfix'); pol = [s for s in SW if s != 'baaja' and s not in NOOP]; ACT = [s for s in SW if s not in NOOP]   # the two money-only policies change no plant or line
     singles = {f'cl+{s}': scenario(['baaja', s]) for s in pol}; singles.update({f'plan-{s}': scenario([q for q in SW if q != s]) for s in ACT})
     pairs = {f'cl+{a}+{b}': scenario(['baaja', a, b]) for a, b in itertools.combinations(pol, 2)}; pairs.update({f'plan-{a}-{b}': scenario([q for q in SW if q not in (a, b)]) for a, b in itertools.combinations(ACT, 2)})
+    # Policies that move the results most. A pair is run when at least one of the two is here and the other is too, or when it is a case worth showing; the rest are left out
+    # because one of the two hardly changes anything alone. Pairs run to 2040, where the differences are largest.
+    BIG = dict(cl=('credits', 'price', 'ces', 'pps', 'heat', 'refi'), plan=('baaja', 'credits', 'price', 'ces', 'pps', 'gridmoney', 'heat', 'vehicles')); SHOW = {('price', 'ccs45q'), ('baaja', 'staffing'), ('baaja', 'delivery'), ('pps', 'gridlaw'), ('baaja', 'gridlaw'), ('baaja', 'builder'), ('ces', 'gridlaw')}
+    keep = lambda n: (lambda q: all(x in BIG['cl' if n.startswith('cl') else 'plan'] for x in q) or tuple(sorted(q, key=SW.index)) in {tuple(sorted(x, key=SW.index)) for x in SHOW})([x for x in n.replace('+', '-').split('-')[1:]]); pairs_all = pairs; pairs = {k: v for k, v in pairs.items() if keep(k)}
     V = dict(price_repeal=2033, price_first=2033, price_scale=[.5, 1.5], ces_cap=[20., 80.], ces_first=2033, credits_from=2031., pps_year=[2035, 2045], gridlaw_gw=[17.5, 70.], builder_first=2039, capture=.9, delivery_lead=[1, 2], staffing=['E', 'none']); var = {}
     for k, v in V.items():
         for x in (v if isinstance(v, list) else [v]): var[f'plan~{k}={x}'] = scenario(SW, **{k: x})
@@ -31,7 +35,7 @@ def catalog():
     while len(H) < 12:
         q = [s for s in ACT if s == 'baaja' or g.random() < .3+.4*(len(H) % 2)]
         if 4 <= len(q)-1 <= len(ACT)-4: H[f'mix{len(H)+1}'] = scenario(q)
-    return dict(base=base, singles=singles, variants=var, ranges=R, pairs=pairs, holdout=H)
+    return dict(base=base, singles=singles, variants=var, ranges=R, pairs=pairs, holdout=H, rest={k: v for k, v in pairs_all.items() if k not in pairs})
 
 
 def clean(o):
@@ -62,12 +66,25 @@ def parent(n):
     return next((f for f in (f'{OUT}/basis/{x}.npz' for x in c) if os.path.exists(f)), None)
 
 
+def timed(limit):
+    """Lets GRID_SIMPLEX shorten the first solver's time limit (both solvers reach the same optimum) and logs each solve."""
+    from .lp import LP
+    if getattr(LP, '_timed', None): return
+    f = LP.solve; LP._timed = True
+
+    def solve(s, **k):
+        if k.get('solver') == 'simplex' and k.get('time') == 100: k['time'] = limit
+        q = time.time(); r = f(s, **k); open(RAW+'/solves.txt', 'a').write(f"{os.getpid()} {k.get('solver')} {time.time()-q:.0f} {s.status} {s.iters}\n"); return r
+    LP.solve = solve
+
+
 def one(a):
+    timed(float(os.environ.get('GRID_SIMPLEX', 100)))
     name, p = a; f = f'{OUT}/{name.replace("/", "_")}.json'; t = time.time()
     try:
         from . import sim; sim.BASIS.clear(); q = RAW+'/plan_ckpt2.npz' if name == 'plan' and os.path.exists(RAW+'/plan_ckpt2.npz') else parent(name)
         if q: z = np.load(q); sim.BASIS.update({k[1:]: (z['c'+k[1:]], z['r'+k[1:]]) for k in z.files if k[0] == 'c'})
-        s = sim.Sim(p, log=os.environ.get('GRID_LOG') == '1')
+        pair = name.count('+') == 2 or name.count('-') == 2 and '~' not in name; s = sim.Sim(p, years=sim.w.YEARS[:12] if pair else None, log=os.environ.get('GRID_LOG') == '1')
         for i, y in enumerate(s.years):
             s.year(y, y-(s.years[i-1] if i else 2025))
             if name == 'plan': np.savez_compressed(f'{RAW}/plan_ckpt2', **{f'c{k}': b[0] for k, b in s.bases.items() if b is not None}, **{f'r{k}': b[1] for k, b in s.bases.items() if b is not None})   # keep the long run's progress

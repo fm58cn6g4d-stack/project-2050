@@ -25,7 +25,7 @@ const setKey = on => { // the name of an exact run for this policy mix, if there
   const a = ACT.filter(k => on.has(k)), off = ACT.filter(k => !on.has(k)); let n = null;
   if (!off.length) n = 'plan'; else if (!a.length) n = 'prebaaja'; else if (a.length === 1 && a[0] === 'baaja') n = 'current';
   else if (off.length <= 2) n = 'plan-'+off.join('-'); else if (on.has('baaja') && a.length <= 3) n = 'cl+'+a.filter(k => k !== 'baaja').join('+');
-  return n && D.surface.runs[n] ? n : null;
+  return n && D.surface.runs[n]?.nat.clean.length === D.surface.years.length ? n : null;   // pair runs stop at 2040, so a mix that is only a pair is estimated after that
 };
 const VARS = {
   price: [['price_scale=0.5', 'Half the price'], ['price_scale=1.5', 'Half again as high'], ['price_first=2033', 'Starts in 2033'], ['price_repeal=2033', 'Repealed from 2033']],
@@ -34,10 +34,10 @@ const VARS = {
   builder: [['builder_first=2039', 'First power 2039']], ccs45q: [['capture=0.9', 'Capture reaches 90%']], delivery: [['delivery_lead=1', 'A year earlier'], ['delivery_lead=2', 'Two years earlier']], staffing: [['staffing=E', 'Early path, from 2027']]
 };
 const runs = () => D.surface.runs;
-/* second-order estimate: start from the nearer of today's law and the full plan, add each policy's own effect, then each pair's overlap */
+/* pair runs stop at 2040, and the overlap found in 2040 is held after that. second-order estimate: start from the nearer of today's law and the full plan, add each policy's own effect, then each pair's overlap */
 function estimate(on, pick) {
   const a = ACT.filter(k => k !== 'baaja' && on.has(k)), off = ACT.filter(k => !on.has(k)), R = runs(), g = n => R[n] && pick(R[n]); const add = (x, y, s = 1) => x.map((v, i) => v+s*y[i]), sub = (x, y) => x.map((v, i) => v-y[i]);
-  const expand = (base, list, one, two) => { const b = g(base); if (!b) return null; let o = b.slice(); const d = {}; for (const k of list) { const r = g(one(k)); if (!r) return null; d[k] = sub(r, b); o = add(o, d[k]); } for (let i = 0; i < list.length; i++) for (let j = i+1; j < list.length; j++) { const r = g(two(list[i], list[j])); if (r) o = add(o, sub(sub(sub(r, b), d[list[i]]), d[list[j]])); } return o; };
+  const expand = (base, list, one, two) => { const b = g(base); if (!b) return null; let o = b.slice(); const d = {}; for (const k of list) { const r = g(one(k)); if (!r) return null; d[k] = sub(r, b); o = add(o, d[k]); } for (let i = 0; i < list.length; i++) for (let j = i+1; j < list.length; j++) { const r = g(two(list[i], list[j])); if (r) { const e = r.map((v, t) => v-b[t]-d[list[i]][t]-d[list[j]][t]); o = o.map((v, t) => v+e[Math.min(t, e.length-1)]); } } return o; };
   const P = expand('plan', off, k => 'plan-'+k, (i, j) => `plan-${i}-${j}`), C = on.has('baaja') ? expand('current', a, k => 'cl+'+k, (i, j) => `cl+${i}+${j}`) : null;
   if (!C) return P; if (!P) return C; const wc = 1/(a.length*a.length+.01), wp = 1/(off.length*off.length+.01); return P.map((v, i) => (v*wp+C[i]*wc)/(wp+wc));
 }
