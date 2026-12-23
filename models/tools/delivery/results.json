@@ -10929,7 +10929,7 @@
    "models/tools/delivery/baaja.py": "702bed26e861d51974a1f22ca5f29e8515a6a8c536f83b4821175e8ca5fbd285",
    "models/tools/delivery/build_paths.py": "d88befe2e97aca2cba98da5eb2d75c1121408bdb05a3b6668f9f78c98eb3a3cd",
    "models/tools/delivery/delivery_model.py": "4914754b653166f65e6e2813b979686fd08e4b513efec349ca1a0db4ddbca1f2",
-   "models/tools/delivery/delivery_run.py": "e3f37d0dba6cc092ada7fbfad590e036554791dd446e6ad98233cf7ddfdbdedf",
+   "models/tools/delivery/delivery_run.py": "b23e6c6a0e279c85996d6bd33149653ed8f06b663650078b5730d97bef333805",
    "models/tools/delivery/demand_world.py": "7f0c27f66cb4d5fae424a6c5f9b3e633c6e5a802091951272c73879966e973d0",
    "models/tools/delivery/economy.py": "e8923fcd7f16f356077c662554c2743cc077ca53e804d73f4d304b2d35f1a447",
    "models/tools/delivery/institutions.py": "70247fbebe10af0ac5524a313c9a2e244958efb25eec88a715da611c00dd536d"
@@ -10945,7 +10945,7 @@
    "models/tools/delivery/baaja_agencies.csv": "0d232b1105b6afb14366619382f1a05ab036d6579dfc428e7d170d1269640857",
    "models/tools/delivery/baaja_paths.csv": "983f257f52e86fa380f8d7f33cf230447738aa25c3a16bbfd8740a2bf4c207c2",
    "models/tools/delivery/build_paths.csv": "c7cb2f6c1d75d9ba4c8ecb499522b1f5ec40092584075c1b0187f676d6349a7b",
-   "models/tools/delivery/change_events.csv": "5dcd3528335495b7c5039a36bf447404f2c9376b4a44a5124fbb6d3cb054a963",
+   "models/tools/delivery/change_events.csv": "007a11bb6d43232bd721c01b37a2fedaf2130e0196f21bb02eea92ac2fa20afb",
    "models/tools/delivery/demand_world_build.csv": "5cb1609e063fe259197e41a54c878cdee6ccce9fa48cf9f4e9388413936e3fa0",
    "models/tools/delivery/parameters.csv": "73b65f7a73b86e0ca385170354438f3e4a1f90f2da01e75ffe21dedb09d3d2cb",
    "models/tools/delivery/physical_limits.csv": "ade42fbc4b226599b606361b5fcef8e8d91d30fa5b94d8abc43f6f2b8dfdc99f",
@@ -10953,7 +10953,7 @@
    "models/tools/immigration/results.json": "29c42787a7f87fdcba6f73e2e5b82fa6e45779c024baca68bf87ef73b74ceebb"
   },
   "model_id": "MOD-delivery",
-  "model_version": "0.25.0",
+  "model_version": "0.27.0",
   "price_basis": "not applicable (counts of workers)",
   "scenarios": [
    "central",
@@ -11435,15 +11435,16 @@
   "change_load": {
    "by_year": {
     "2029": {
-     "major": 15,
+     "major": 18,
      "offices_high": [
+      "DOL",
       "HUD",
       "IRS"
      ],
-     "other": 33
+     "other": 34
     },
     "2030": {
-     "major": 48,
+     "major": 45,
      "offices_high": [
       "HUD",
       "IRS",
@@ -11455,16 +11456,16 @@
      "other": 32
     },
     "2031": {
-     "major": 25,
+     "major": 26,
      "offices_high": [
       "IRS",
       "SSA",
       "state_ui"
      ],
-     "other": 37
+     "other": 36
     },
     "2032": {
-     "major": 5,
+     "major": 4,
      "offices_high": [],
      "other": 14
     },
@@ -11747,9 +11748,9 @@
      "name": "Department of Energy and FERC",
      "peak_major": 2,
      "peak_three_years": 4,
-     "peak_year": 2032,
+     "peak_year": 2031,
      "raised_years": [
-      2032
+      2031
      ],
      "years": {
       "2029": {
@@ -11763,32 +11764,32 @@
       },
       "2030": {
        "events": [
-        "CLI-9.01: DOE Loan Programs Office opens contracts-for-difference rounds (new contracts desk) (new program)"
-       ],
-       "every_state": 0,
-       "flag": "low",
-       "major": 1,
-       "other": 0
-      },
-      "2031": {
-       "events": [
-        "HOU-12.03: DOE and HUD publish common assessment/eligibility rule for repair and weatherization (new rule)",
-        "CLI-3A.01, .02: Clean electricity standard's first compliance year: federal compliance account per supplier (EIA) (new system)",
+        "CLI-9.01: DOE Loan Programs Office opens contracts-for-difference rounds (new contracts desk) (new program)",
         "CLI-10.03: DOE publishes the first national-interest transmission list (new rule)"
        ],
        "every_state": 0,
        "flag": "low",
        "major": 1,
-       "other": 2
+       "other": 1
       },
-      "2032": {
+      "2031": {
        "events": [
-        "CLI-4H.01: Clean-heat standard's first share: manufacturer sales-share report and credit ledger (new system)",
+        "HOU-12.03: DOE and HUD publish common assessment/eligibility rule for repair and weatherization (new rule)",
+        "CLI-3A.01, .02: Clean electricity standard's first compliance year: federal compliance account per supplier (EIA) (new system)",
         "CLI-10.02, .03: First one-year windows close: DOE solicitations and cost tests for listed lines (new program)"
        ],
        "every_state": 0,
        "flag": "raised",
        "major": 2,
+       "other": 1
+      },
+      "2032": {
+       "events": [
+        "CLI-4H.01: Clean-heat standard's first share: manufacturer sales-share report and credit ledger (new system)"
+       ],
+       "every_state": 0,
+       "flag": "low",
+       "major": 1,
        "other": 0
       },
       "2033": {
@@ -11856,16 +11857,15 @@
      }
     },
     "DOL": {
-     "high_years": [],
+     "high_years": [
+      2029
+     ],
      "level": "federal",
      "name": "Department of Labor",
-     "peak_major": 2,
+     "peak_major": 3,
      "peak_three_years": 5,
      "peak_year": 2029,
-     "raised_years": [
-      2029,
-      2030
-     ],
+     "raised_years": [],
      "years": {
       "2029": {
        "events": [
@@ -11875,25 +11875,25 @@
         "LAB-3.02, LAB-4.04: Fast-food board appointed; standards boards office and wage commission staffed (reorg)",
         "LAB-6.01, 6.03: OSHA enforces statutory heat minimums (new rule)",
         "LAB-13.01: Wage and Hour takes on enforcement of the 90-day layoff notice (new rule)",
-        "LAB-7.01, 7.05, LAB-8.01 to 8.07: First year of staffing-floor path; outreach grants; first apprenticeship grants (new program)"
+        "LAB-7.01, 7.05, LAB-8.01 to 8.07: First year of staffing-floor path; outreach grants; first apprenticeship grants (new program)",
+        "CLI-11.01 to .03, .05: Labor (ETA) runs the energy transition guarantee and publishes counts (new program)"
        ],
        "every_state": 0,
-       "flag": "raised",
-       "major": 2,
+       "flag": "high",
+       "major": 3,
        "other": 5
       },
       "2030": {
        "events": [
         "LAB-10.01 to 10.04: Labor (ETA) launches LAB-10 on-ramp grants to boards (new program)",
-        "CLI-11.01 to .03, .05: Labor (ETA) runs the energy transition guarantee and publishes counts (new program)",
         "LAB-4.01, LAB-12.02: Wage and Hour enforces the first wage step and overtime threshold (new rule)",
         "LAB-12.03: Wage and Hour enforces farm and live-in domestic overtime (new rule)",
         "LAB-6.01: OSHA issues the final heat standard (new rule)",
         "DEM-13.01: Wage and Hour enforces paid time to vote (new rule)"
        ],
        "every_state": 0,
-       "flag": "raised",
-       "major": 2,
+       "flag": "low",
+       "major": 1,
        "other": 4
       },
       "2031": {
@@ -13115,17 +13115,17 @@
        "events": [
         "LAB-1.01 to 1.08, LAB-7.07: Labor act in force on signature: organizing rules, card check, penalties, pay-discussion right, coverage tests (new rule)",
         "LAB-6.01: Statutory heat minimums apply to employers (new rule)",
-        "LAB-13.01: 90-day layoff notice in force (new rule)"
+        "LAB-13.01: 90-day layoff notice in force (new rule)",
+        "CLI-11.01, .02: Closing-plant owners and site contractors file site payroll within 30 days of notice (new rule)"
        ],
        "every_state": 0,
        "flag": "low",
        "major": 0,
-       "other": 3
+       "other": 4
       },
       "2030": {
        "events": [
         "FAM-3.04: Employers start withholding/remitting the 0.6% paid leave contribution (new rule)",
-        "CLI-11.01, .02: Closing-plant owners and site contractors file site payroll within 30 days of notice (new rule)",
         "LAB-4.01, LAB-12.02: First minimum wage step $9.50; youth wage ends; tipped and 14(c) rates rise; overtime threshold (new rule)",
         "LAB-12.03: Farm overtime after 55 hours (then 50, 45, 40 in later years) and live-in domestic overtime (new rule)",
         "LAB-6.01: Final OSHA heat standard applies (new rule)",
@@ -13134,7 +13134,7 @@
        "every_state": 0,
        "flag": "low",
        "major": 0,
-       "other": 6
+       "other": 5
       },
       "2031": {
        "events": [
@@ -13564,23 +13564,23 @@
      "name": "State utility commissions, energy and energy-assistance offices",
      "peak_major": 1,
      "peak_three_years": 1,
-     "peak_year": 2030,
+     "peak_year": 2029,
      "raised_years": [],
      "years": {
       "2029": {
-       "events": [],
-       "every_state": 0,
-       "flag": "low",
-       "major": 0,
-       "other": 0
-      },
-      "2030": {
        "events": [
         "CLI-5H.01, .02, CLI-5L.01: State LIHEAP offices pay first automatic bill credits from a yearly SNAP/SSI/FDPIR/LIHEAP match (new program)"
        ],
        "every_state": 1,
        "flag": "low",
        "major": 1,
+       "other": 0
+      },
+      "2030": {
+       "events": [],
+       "every_state": 0,
+       "flag": "low",
+       "major": 0,
        "other": 0
       },
       "2031": {
@@ -14116,19 +14116,19 @@
      "raised_years": [],
      "years": {
       "2029": {
-       "events": [],
-       "every_state": 0,
-       "flag": "low",
-       "major": 0,
-       "other": 0
-      },
-      "2030": {
        "events": [
         "CLI-11.01 to .03, .05: State UI agencies pay the transition guarantee's monthly top-up as Labor's agents (new program)"
        ],
        "every_state": 1,
        "flag": "low",
        "major": 1,
+       "other": 0
+      },
+      "2030": {
+       "events": [],
+       "every_state": 0,
+       "flag": "low",
+       "major": 0,
        "other": 0
       },
       "2031": {
