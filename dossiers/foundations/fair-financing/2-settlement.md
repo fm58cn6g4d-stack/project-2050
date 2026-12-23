@@ -219,7 +219,7 @@ Each risk alone, added to the booked package (`settlement_booking.py --report`).
   - **The backstop** is the first reserve trims (`DEC-2026-12-08-03`), the first items of a President's return plan. Nothing switches on by itself.
   - **The high end** is about $32B more.
   - **Heirs below the top fifth.** Under option D (`DEC-2026-12-18-01`: a $150,000 floor phasing out, a spouse deferring, the home spared up to $500,000 a person) their share is booked in D3; B3 is 10.46% at worst. How much small estates hold is a judgment, carried in this row.
-  - **The spousal rule** is deferral to the second death on carryover basis (`DEC-2026-12-18-01`), paid for with D by the estate tax at 50% and a quarter point of surtax (`DEC-2026-12-18-02`); FY2056 debt lands about 100.2%, accepted for now.
+  - **The spousal rule** is deferral to the second death on carryover basis (`DEC-2026-12-18-01`), paid for with D by the estate tax at 50% and a quarter point of surtax (`DEC-2026-12-18-02`); FY2056 debt landed about 100.2% at that decision, accepted for now. Booked FY2056 debt is now 100.94%, after later bookings, the climate answers among them, with Espen's acceptance of the overshoot until the next rightsizing (`DEC-2026-12-20-02`, `DEC-2026-12-22-01`, `-15`; `python3 models/tools/goal_cost.py`).
 - **The yield risks fall on a later Congress.** Without a VAT the VAT's own yield risk and the price-rise reading are gone. Memo G8's options C and D keep the later surplus in hand against them; A gives it back.
 - **Defense's 5% restructuring** is a working assumption (range 3-7%), with no CBO score of the package. At 3% the FY2040 saving is about $24B smaller (memo G10).
 - **Capacity and delivery risk.** The $100B delivery line is gone (G9.3), so a delivery cost outside the capacity rows (payment systems, state partners, programs with no capacity row) needs new money when it appears. Memo 10's contingency (about $78.5B inside CAP-7S and CAP-7) stays, for agency staffing and systems only (part 7).
@@ -369,9 +369,9 @@ Espen decided G29.1 (option 1, `DEC-2026-11-28-01`) and a principle with it: eve
 | S14 | An AGI surtax of 2 points above $100K/$200K, from FY2040 | G19 B, G24 B | 0 | −190.0 | −335.6 | 0 |
 | S15 | A broad VAT at 2.88% from FY2035 (two-year phase-in), net of the income and payroll offset | G24 B, G24.2, G30 | −108.1 | −260.1 | −459.4 | −1,057.2 |
 | S16 | The VAT's rebate, $150 an adult a point, phased out over $60-80K / $120-160K of AGI | G24.1, G30 | +30.6 | +73.7 | +130.3 | +299.7 |
-| S17 | PH-3: the clean-energy credits held at their FY2037 level in FY2038-39 | G17 B, G25.2 | 0 | 0 | 0 | −47.2 |
+| S17 | PH-3: the clean-energy credits held at their FY2037 level in FY2038-39 | G17 B, G25.2 | 0 | 0 | 0 | −47.1 |
 
-$B; − lowers the gap. Together $499.3B in FY2040: the three steps $313.0B, the VAT net of its rebate $186.3B. PH-3 saves $23.0B in FY2038 and $24.2B in FY2039, measured on CLI-1's corrected tail (the same as `fiscal_revision.py` assumed).
+$B; − lowers the gap. Together $499.3B in FY2040: the three steps $313.0B, the VAT net of its rebate $186.3B. PH-3 saves $22.9B in FY2038 and $24.2B in FY2039, $47.1B as booked (`settlement-paths.csv`, S17), measured on CLI-1's corrected tail (the same as `fiscal_revision.py` assumed). Its memo's first count, about $52B, also picked up four other climate lines; `DEC-2026-12-22-11` (a) records the booked figure.
 
 **How they are priced.** `models/bookings/fiscal_revision.py` `booking()`: the sources' paths as in memo G24's mix 2, and the VAT at the decided 2.88%, not re-solved each run. Its own solve, on the plan without these items (`model.without_items`), now gives 2.97% on goal B (information only; the booked VAT remains 2.88%) (`test_fiscal_revision.py`); without that step the rate would solve to zero against itself. `settlement_booking.py` writes them as settlement items S12-S17.
 
