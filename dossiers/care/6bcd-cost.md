@@ -200,7 +200,7 @@ The largest uncertainty is still part B's count of new users and their cost (3b)
 
 | Input | Status | Basis and range |
 | --- | --- | --- |
-| The three-activity line, the hold-harmless, the tiers' structure, no asset test, the care part from 2035, the floor at $20, parity by 2036-37, the staffing numbers, the states' shares, the dates | Commitments (decided) | Section 4 |
+| The three-activity line, the hold-harmless, the tiers' structure, no asset test, the care part from 2035, the floor at $20, parity by 2034-35, the staffing numbers, the states' shares, the dates | Commitments (decided) | Section 4 |
 | New users (about 3.9 million in 2035) and their cost (about $50,000) | Working assumption | 2.8-5.6 million; $31,000-83,000 (3b) |
 | Growth of long-term care spending | Working assumption | 5.5% a year, 4.5-6.5% (3b) |
 | Tier amounts; option 2's 10% | Working assumption until the national assessment study | Section 4, HLT-9.03 |
