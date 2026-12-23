@@ -41,16 +41,25 @@ T0 = [('CAL', 'NWP', 4.4, 8.3, 650), ('CAL', 'MTN', 7.0, 8.2, 500), ('CAL', 'SW'
 SEAM = {('MTN', 'CENT'), ('MTN', 'TEX'), ('SW', 'TEX'), ('SW', 'CENT'), ('TEX', 'CENT'), ('TEX', 'MIDW'), ('TEX', 'SE')}   # cross-interconnection: converters both ends
 NERC = {('MTN', 'TEX'): 5.7, ('TEX', 'MIDW'): 4.6, ('TEX', 'CENT'): 4.9, ('MIDW', 'MIDA'): 1.0, ('MIDA', 'NY'): 1.8, ('MTN', 'CENT'): 1.2, ('CENT', 'MIDW'): 1.7, ('CAL', 'MTN'): 1.1,
         ('TEN', 'CAR'): .3, ('SE', 'CAR'): 2.2, ('CAR', 'MIDA'): 1.6, ('SE', 'FLA'): 1.2, ('MIDW', 'SE'): .3}   # the 27.6 GW of NERC's 35 that falls between these regions
+PHASE = {('TEX', 'SE'): 3.0, ('CENT', 'MIDW'): 2.5, ('MIDW', 'MIDA'): 2.5}      # what is far enough along for 2035: Southern Spirit and Grain Belt Express (split between its two landing regions, a working choice)
+# The layouts Espen chose on December 23, 2026 (ask 1): 35 GW with 20 on Texas's borders, and the same with Midwest-PJM-New York raised, 50 GW. The split within each group is a working choice.
+POLICY = {('SW', 'TEX'): 4.0, ('TEX', 'CENT'): 8.0, ('TEX', 'MIDW'): 4.0, ('TEX', 'SE'): 4.0, ('MIDW', 'MIDA'): 8.0, ('MIDA', 'NY'): 2.0, ('SE', 'FLA'): 1.2, ('SE', 'CAR'): 1.0, ('CAR', 'MIDA'): 1.0, ('MTN', 'CENT'): 1.0, ('CAL', 'MTN'): .8}
+POLICY50 = dict(POLICY) | {('TEX', 'CENT'): 11.0, ('MIDW', 'MIDA'): 18.0, ('MIDA', 'NY'): 4.0}
+HURDLE = 7.0      # $/MWh to move power between regions: set so that a run of 2025 reproduces 2025's actual net flows best (`backcast`)
 WIRE, CONV = 3000, 350      # $/MW-mile and $/kW for converters (working choices)
 # Share of gas plants available: 90% in ordinary weeks; storm weeks from the events' reported outages, rounded (working choices)
-AV = dict(y2025=np.full(R, .90), heat=np.full(R, .87), uri=vec(dict(TEX=.60, CENT=.70, MIDW=.80), .88), elliott=vec(dict(MIDA=.72, CAR=.78, SE=.80, TEN=.72, MIDW=.80, NY=.85, NE=.85), .90))
-VOLL, DRC = 60000, 1000      # $/MWh; set high so that the design must ride through the three storm weeks (each counted as 0.3 of a week a year)
+AV = dict(y2025=np.full(R, .90), heat=np.full(R, .87), dome=np.full(R, .87), uri=vec(dict(TEX=.60, CENT=.70, MIDW=.80), .88), elliott=vec(dict(MIDA=.72, CAR=.78, SE=.80, TEN=.72, MIDW=.80, NY=.85, NE=.85), .90))
+STRESS, DOME = ('uri', 'dome', 'heat', 'elliott'), 24      # three past events and the week of June 23, 2025 (the East's heat dome)
+LIKE = {'uri': 6, 'dome': DOME, 'heat': 34, 'elliott': 49}        # the 2025 week whose hydro and nuclear output each one borrows
+VOLL, DRC = 60000, 1000      # $/MWh; set high so that the design must ride through the four stress weeks (each stress week counts as 0.3 of a week a year, with load 5% higher as a safety margin)
 
 def scaled(cf, target, mean):
     f = np.divide(target, mean, out=np.zeros(R), where=mean > 0); return np.clip(cf * f, 0, 1)
 
-def solve(name, year, ties='none', tie_total=None, weeks=None, load=1.0, fixed=None, noTexas=False, build=False, verbose=False):
-    n, t0 = NAT[year], time.time()
+def solve(name, year, ties='none', tie_total=None, weeks=None, load=1.0, fixed=None, noTexas=False, build=False, backcast=False, flex=0.0, match=0.0, margin=.05, soften=1.0, storcost=1.0, wire=1.0, hurdle=HURDLE, verbose=False):
+    n, t0 = (dict(load=1, wind=1e4, solar=1e4, stor=1e4, hours=2.5, firm=0, co2=0, decay=0) if backcast else NAT[year]), time.time()
+    if match:      # large loads bring their own clean supply: half the energy from solar, half from wind
+        n = dict(n, solar=n['solar'] + match * 500 / 8.76 / .254, wind=n['wind'] + match * 500 / 8.76 / .38)
     weeks = list(range(1, 51, 4)) if weeks is None else weeks
     if tie_total == 0: ties = 'none'
     S25, W25 = Z['y2025_solar'].copy(), Z['y2025_wind'].copy()
@@ -58,22 +67,23 @@ def solve(name, year, ties='none', tie_total=None, weeks=None, load=1.0, fixed=N
     W25 = np.nan_to_num(W25); mS, mW = S25.mean(0), W25.mean(0)
     base = F['avg_demand_2025'].values / 1000 * G25 / (F['avg_demand_2025'].sum() / 1000 * 8.76)      # GW average, scaled to MOD-energy's 2025 generation
     grow = GROW / GROW.sum() * (n['load'] - 1) * G25 / 8.76 * load
-    seg = [('y2025', w) for w in weeks] + ([] if fixed == 'year' else [('uri', 0), ('heat', 0), ('elliott', 0)])
-    stress_w = .3; ordw = 52.14 - (0 if fixed == 'year' else 3 * stress_w)
+    seg = [('y2025', w) for w in weeks] + ([] if fixed == 'year' else [(t, 0) for t in STRESS])
+    stress_w = .3; ordw = 52.14 - (0 if fixed == 'year' else len(STRESS) * stress_w)
     D, S, W, H, N, A, wt = [], [], [], [], [], [], []
     for tag, w in seg:
-        sl = slice(w * NS, (w + 1) * NS); dem = Z[f'{tag}_demand'][sl] / 1000
-        if tag == 'y2025': dem = dem * (base / (F['avg_demand_2025'].values / 1000))
+        src, w = ('y2025', DOME) if tag == 'dome' else (tag, w)
+        sl = slice(w * NS, (w + 1) * NS); dem = Z[f'{src}_demand'][sl] / 1000
+        if src == 'y2025': dem = dem * (base / (F['avg_demand_2025'].values / 1000))
         else:   # storm-week load, raised by the growth in average load since that year
             half = {'uri': 'avg_demand_2021h1', 'heat': 'avg_demand_2022h2', 'elliott': 'avg_demand_2022h2'}[tag]; now = 'avg_demand_2025h1' if tag == 'uri' else 'avg_demand_2025h2'
             dem = dem + np.maximum(0, F[now].values - F[half].values) / 1000
-        s, wd = Z[f'{tag}_solar'][sl].copy(), np.nan_to_num(Z[f'{tag}_wind'][sl])
+        s, wd = Z[f'{src}_solar'][sl].copy(), np.nan_to_num(Z[f'{src}_wind'][sl])
         for r in ('NY', 'NE'): s[:, ix[r]] = s[:, ix['MIDA']]
         s = np.where(np.isnan(s), S25[:NS], s)
-        D.append(dem + grow); S.append(scaled(s, CFS, mS)); W.append(scaled(wd, CFW, mW))
-        H.append(Z[f'{"y2025" if tag != "y2025" else tag}_hydro'][({'uri': 6, 'heat': 34, 'elliott': 49}.get(tag, w)) * NS:][:NS] / 1000)
-        k = {'uri': 6, 'heat': 34, 'elliott': 49}.get(tag, w); N.append((Z['y2025_nuclear'][k * NS:(k + 1) * NS] + Z['y2025_other'][k * NS:(k + 1) * NS]) / 1000)
-        A.append(AV[tag]); wt.append((ordw / len(weeks) if tag == 'y2025' else stress_w) * STEP / 1000)      # GW x steps to TWh
+        D.append((dem + grow) * (1 if tag == 'y2025' else 1 + margin)); S.append(scaled(s, CFS, mS)); W.append(scaled(wd, CFW, mW))
+        k = LIKE.get(tag, w); H.append(Z['y2025_hydro'][k * NS:][:NS] / 1000)
+        N.append((Z['y2025_nuclear'][k * NS:(k + 1) * NS] + Z['y2025_other'][k * NS:(k + 1) * NS]) / 1000)
+        A.append(.9 - (.9 - AV[tag]) * soften); wt.append((ordw / len(weeks) if tag == 'y2025' else stress_w) * STEP / 1000)      # GW x steps to TWh
     K = len(seg); T = K * NS; D, S, W, H, N = map(np.concatenate, (D, S, W, H, N)); A = np.repeat(np.array(A), NS, 0); wt = np.repeat(np.array(wt), NS)
     O = np.zeros((T, R))
     for r in ('NY', 'NE', 'MIDA', 'CAR'):
@@ -85,25 +95,28 @@ def solve(name, year, ties='none', tie_total=None, weeks=None, load=1.0, fixed=N
         nonlocal off; m = int(np.prod(shape)); idx[k] = np.arange(off, off + m).reshape(shape); off += m
     for k in ('Cs', 'Cw', 'Co', 'Cb', 'Cc', 'Ct', 'Cf'): var(k, (R,))
     var('Cl', (L,))
-    for k in ('ren', 'hyd', 'cc', 'ct', 'firm', 'ch', 'dis', 'soc', 'dr', 'uns'): var(k, (T, R))
+    for k in ('ren', 'hyd', 'coal', 'cc', 'ct', 'firm', 'ch', 'dis', 'soc', 'dr', 'uns'): var(k, (T, R))
     var('fp', (T, L)); var('fn', (T, L))
     lb, ub, c = np.zeros(off), np.full(off, np.inf), np.zeros(off); dy = year - 2026
     cap = lambda k: F[k].values / 1000
     def setc(k, lo, hi, cost): lb[idx[k]], ub[idx[k]], c[idx[k]] = lo, np.maximum(lo, hi), cost
-    up = 1.0 if year == 2035 else 1.6
+    up = (1.0 if year == 2035 else 1.6) * (1.25 if match else 1.0)
     setc('Cs', cap('solar') + cap('uc_solar'), MXS * up, ann(1350 * .98 ** (dy * .7), 19)); setc('Cw', cap('wind') + cap('uc_wind'), np.where(MXW > 0, MXW * up, 0), ann(1900 * .993 ** (dy * .7), 33))
-    setc('Co', cap('offshore') + cap('uc_offshore'), MXO[year], ann(5000, 110)); setc('Cb', cap('battery') + cap('uc_battery') + cap('pumped'), np.inf, ann(.7 * 1300 / 4 * n['hours'] * .97 ** (dy * .7), 46))
+    setc('Co', cap('offshore') + cap('uc_offshore'), MXO.get(year, 0), ann(5000, 110)); setc('Cb', cap('battery') + cap('uc_battery') + cap('pumped'), np.inf, storcost * ann(.7 * 1300 / 4 * n['hours'] * .97 ** (dy * .7), 46))
     exc, ext = cap('gas_cc') + cap('uc_gas_cc'), cap('gas_peak') + cap('uc_gas_peak')
     setc('Cc', exc, np.inf, ann(1400, 15)); setc('Ct', ext, np.inf, ann(1000, 9)); setc('Cf', 0, 8.0 * up, ann(3450, 34))
-    tc = np.array([(WIRE * p[4] / 1000 + (CONV if p[:2] in SEAM else 0)) for p in pairs]); mc = {}
+    tc = np.array([(wire * WIRE * p[4] / 1000 + (CONV if p[:2] in SEAM else 0)) for p in pairs]); mc = {}
     nerc = np.array([NERC.get(p[:2], 0) for p in pairs])
-    lo, hi = {'none': (0, 0), 'nerc': (nerc, nerc), 'best': (0, 12.0 if year == 2035 else 20.0)}[ties]; setc('Cl', lo, hi, ann(tc, 0.01 * tc))
-    gp = 3.9 + GASADD; pm = n['co2'] * .0531 
+    layout = lambda d: np.array([d.get(p[:2], 0) for p in pairs]); phase = layout(PHASE)
+    lo, hi = {'none': (0, 0), 'phase': (phase, phase), 'policy35': (layout(POLICY),) * 2, 'policy50': (layout(POLICY50),) * 2, 'nerc': (nerc, nerc), 'best': (0, 12.0 if year == 2035 else 20.0)}[ties]; setc('Cl', lo, hi, ann(tc, 0.01 * tc))
+    gp = 3.9 + GASADD; pm, std = n['co2'] * .0531, 40.0
+    if backcast: gp, pm, std = 3.5 + GASADD, 0.0, 0.0
     def op(k, cost): c[idx[k]] = wt[:, None] * cost
-    op('cc', 6.37 * (gp + pm) + 2.1 + 40); op('ct', 10.5 * (gp + pm) + 5 + 40); op('firm', np.full(R, 40.)); op('dis', np.full(R, 2.)); op('dr', np.full(R, float(DRC))); op('uns', np.full(R, float(VOLL)))
-    for k in ('fp', 'fn'): c[idx[k]] = wt[:, None] * .5
+    op('coal', np.full(R, 27.)); ub[idx['coal']] = cap('coal') * .75 if backcast else 0.0      # coal is gone by 2035 in decided_L; the backcast needs it
+    op('cc', 6.37 * (gp + pm) + 2.1 + std); op('ct', 10.5 * (gp + pm) + 5 + std); op('firm', np.full(R, 40.)); op('dis', np.full(R, 2.)); op('dr', np.full(R, float(DRC))); op('uns', np.full(R, float(VOLL)))
+    for k in ('fp', 'fn'): c[idx[k]] = wt[:, None] * hurdle
     c[idx['Cs'][0]:idx['Cl'][-1] + 1] *= 1000; # everything in $ million: capacity $bn x1000; TWh x $/MWh = $ million
-    ub[idx['dr']] = .04 * D.max(0); ub[idx['hyd']] = np.maximum(H.max(0) * 1.0, .01)
+    ub[idx['dr']] = .04 * D.max(0) + flex * grow; ub[idx['hyd']] = np.maximum(H.max(0) * 1.0, .01)      # flex: share of the new flat load that accepts being turned down first
     rows, cols, vals, rl, ru = [], [], [], [], []; nr = 0
     def con(terms, lo, hi):   # terms: list of (index array, coefficient array); one row per element
         nonlocal nr; m = terms[0][0].size; rid = np.arange(nr, nr + m)
@@ -111,7 +124,7 @@ def solve(name, year, ties='none', tie_total=None, weeks=None, load=1.0, fixed=N
         rl.append(np.broadcast_to(lo, (m,)).astype(float)); ru.append(np.broadcast_to(hi, (m,)).astype(float)); nr += m; return rid
     TT = np.arange(T)[:, None]; tile = lambda k: np.broadcast_to(idx[k], (T, len(idx[k]) if idx[k].ndim == 1 else R))
     # balance
-    bal = [(idx[k], 1.) for k in ('ren', 'hyd', 'cc', 'ct', 'firm', 'dis', 'dr', 'uns')] + [(idx['ch'], -1.)]
+    bal = [(idx[k], 1.) for k in ('ren', 'hyd', 'coal', 'cc', 'ct', 'firm', 'dis', 'dr', 'uns')] + [(idx['ch'], -1.)]
     b0 = con(bal, (D - N).ravel(), (D - N).ravel()).reshape(T, R); loss = .98
     for l, p in enumerate(pairs):
         a, b = ix[p[0]], ix[p[1]]
@@ -136,24 +149,27 @@ def solve(name, year, ties='none', tie_total=None, weeks=None, load=1.0, fixed=N
     if tie_total: total('ties', [idx['Cl']], tie_total)
     if fixed is not None and not isinstance(fixed, str):
         for k in ('Cs', 'Cw', 'Co', 'Cb', 'Cc', 'Ct', 'Cf', 'Cl'): lb[idx[k]] = ub[idx[k]] = fixed[k]
+    if backcast:
+        for k in ('Cs', 'Cw', 'Co', 'Cb', 'Cc', 'Ct', 'Cf', 'Cl'): ub[idx[k]] = lb[idx[k]] = {'Cs': cap('solar'), 'Cw': cap('wind'), 'Co': cap('offshore'), 'Cb': cap('battery') + cap('pumped'), 'Cc': cap('gas_cc'), 'Ct': cap('gas_peak')}.get(k, 0)
     M = sp.csc_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), shape=(nr, off)); rl, ru = np.concatenate(rl), np.concatenate(ru)
     h = highspy.Highs(); h.setOptionValue('output_flag', verbose); h.setOptionValue('solver', 'ipm'); h.setOptionValue('run_crossover', 'off'); h.setOptionValue('threads', 1); h.setOptionValue('ipm_optimality_tolerance', 1e-6)
     lp = highspy.HighsLp(); lp.num_col_, lp.num_row_ = off, nr; lp.col_cost_, lp.col_lower_, lp.col_upper_, lp.row_lower_, lp.row_upper_ = c, lb, ub, rl, ru
     lp.a_matrix_.format_ = highspy.MatrixFormat.kColwise; lp.a_matrix_.start_, lp.a_matrix_.index_, lp.a_matrix_.value_ = M.indptr, M.indices, M.data
     h.passModel(lp); h.run(); st = h.modelStatusToString(h.getModelStatus()); x = np.array(h.getSolution().col_value); du = np.array(h.getSolution().row_dual)
     g = lambda k: x[idx[k]]; E = lambda k: (g(k) * wt[:, None]).sum(0)
-    other = np.concatenate([Z['y2025_other'][({'uri': 6, 'heat': 34, 'elliott': 49}.get(t, w)) * NS:][:NS] / 1000 for t, w in seg])
-    gen = dict(nuclear=((N - other) * wt[:, None]).sum(0), other=(other * wt[:, None]).sum(0), hydro=E('hyd'), windsolar=E('ren'), firm=E('firm'), gas=E('cc') + E('ct'))
+    other = np.concatenate([Z['y2025_other'][LIKE.get(t, w) * NS:][:NS] / 1000 for t, w in seg])
+    gen = dict(nuclear=((N - other) * wt[:, None]).sum(0), other=(other * wt[:, None]).sum(0), hydro=E('hyd'), windsolar=E('ren'), firm=E('firm'), gas=E('cc') + E('ct'), coal=E('coal'))
     pot = ((S * g('Cs') + W * g('Cw') + O * g('Co')) * wt[:, None]).sum(0); tot = sum(gen.values()); dm = (D * wt[:, None]).sum(0)
+    m0 = len(weeks) * NS; price = (du[b0[:m0]] / wt[:m0, None] * D[:m0] * wt[:m0, None]).sum(0) / (D[:m0] * wt[:m0, None]).sum(0)      # load-weighted marginal price in ordinary weeks, $/MWh
     kk = {t: slice(i * NS, (i + 1) * NS) for i, (t, _) in enumerate(seg) if t != 'y2025'}
     cl = {p[0] + '-' + p[1]: round(float(v), 1) for p, v in zip(pairs, g('Cl')) if v > .05}
     vcost = c[idx['ren'].min():] @ x[idx['ren'].min():] / 1000; fc = {k: float(c[idx[k]] @ (g(k) - (0 if k == 'Cl' else lb[idx[k]] * 1.0)) / 1000) for k in ('Cs', 'Cw', 'Co', 'Cb', 'Cc', 'Ct', 'Cf', 'Cl')}
-    out = dict(case=name, year=year, status=st, seconds=round(time.time() - t0), cost_bn=round(float(c @ x / 1000), 2), clean_share=round(float(1 - gen['gas'].sum() / tot.sum()), 4), gas_twh=round(float(gen['gas'].sum())), curtailed_pct=round(float(100 * (1 - gen['windsolar'].sum() / pot.sum())), 1),
+    out = dict(case=name, year=year, status=st, seconds=round(time.time() - t0), cost_bn=round(float(c @ x / 1000), 2), clean_share=round(float(1 - (gen['gas'] + gen['coal']).sum() / tot.sum()), 4), gas_twh=round(float(gen['gas'].sum())), curtailed_pct=round(float(100 * (1 - gen['windsolar'].sum() / pot.sum())), 1),
                demand_twh=round(float(dm.sum())), ties_gw=round(float(g('Cl').sum()), 1), ties=cl, tw_miles=round(float(sum(v * p[4] for p, v in zip(pairs, g('Cl'))) / 1000), 1), tie_invest_bn=round(float((g('Cl') * tc).sum() / 1000), 1),
                storm_unserved_gwh={t: {REG[i]: round(float(v) * STEP) for i, v in enumerate(g('uns')[s].sum(0)) if v * STEP > 1} for t, s in kk.items()}, storm_unserved_peak_gw={t: round(float(g('uns')[s].sum(1).max()), 1) for t, s in kk.items()},
                ordinary_unserved_gwh=round(float((g('uns') * wt[:, None])[:len(weeks) * NS].sum() * 1000), 2),
                regions={r: dict(demand_twh=round(dm[i]), peak_gw=round(float(D[:, i].max()), 1), solar_gw=round(float(g('Cs')[i]), 1), wind_gw=round(float(g('Cw')[i]), 1), offshore_gw=round(float(g('Co')[i]), 1), storage_gw=round(float(g('Cb')[i]), 1), gas_gw=round(float(g('Cc')[i] + g('Ct')[i]), 1),
-                                new_gas_gw=round(float(g('Cc')[i] + g('Ct')[i] - exc[i] - ext[i]), 1), firm_gw=round(float(g('Cf')[i]), 1), gas_twh=round(float(gen['gas'][i])), clean_gen_share=round(float(1 - gen['gas'][i] / tot[i]), 3), clean_vs_demand=round(float((tot[i] - gen['gas'][i]) / dm[i]), 3),
+                                new_gas_gw=round(float(g('Cc')[i] + g('Ct')[i] - exc[i] - ext[i]), 1), firm_gw=round(float(g('Cf')[i]), 1), gas_twh=round(float(gen['gas'][i])), coal_twh=round(float(gen['coal'][i])), price=round(float(price[i]), 1), clean_gen_share=round(float(1 - (gen['gas'][i] + gen['coal'][i]) / tot[i]), 3), clean_vs_demand=round(float((tot[i] - gen['gas'][i] - gen['coal'][i]) / dm[i]), 3),
                                 net_import_twh=round(float(sum(((g('fp')[:, l] * loss * (p[1] == r) - g('fp')[:, l] * (p[0] == r)) + (g('fn')[:, l] * loss * (p[0] == r) - g('fn')[:, l] * (p[1] == r))) @ wt for l, p in enumerate(pairs))))) for i, r in enumerate(REG)})
     out['_caps'] = {k: g(k).tolist() for k in ('Cs', 'Cw', 'Co', 'Cb', 'Cc', 'Ct', 'Cf', 'Cl')}
     return out
@@ -161,21 +177,43 @@ def solve(name, year, ties='none', tie_total=None, weeks=None, load=1.0, fixed=N
 HI = (6109 - 4429) / (5567 - 4429)      # growth in MOD-energy's high-demand case against decided_L's, 2035
 P = dict(build=True)
 CASES = {'2035_least_none': dict(year=2035), '2035_least_nerc': dict(year=2035, ties='nerc'), '2035_least_best35': dict(year=2035, ties='best', tie_total=35),
-         '2035_plan_none': dict(year=2035, **P), '2035_plan_nerc': dict(year=2035, ties='nerc', **P), '2035_plan_best35': dict(year=2035, ties='best', tie_total=35, **P),
+         '2035_plan_none': dict(year=2035, **P), '2035_plan_nerc': dict(year=2035, ties='nerc', **P), '2035_plan_best35': dict(year=2035, ties='best', tie_total=35, **P), '2035_plan_phase': dict(year=2035, ties='phase', **P),
          '2035_plan_best35_hi': dict(year=2035, ties='best', tie_total=35, load=HI, **P),
-         '2040_plan_none': dict(year=2040, **P), '2040_plan_best35': dict(year=2040, ties='best', tie_total=35, **P), '2040_plan_best70': dict(year=2040, ties='best', tie_total=70, **P),
+         '2035_plan_best35_hi_match': dict(year=2035, ties='best', tie_total=35, load=HI, match=.542, **P),
+         '2035_plan_none_flex': dict(year=2035, flex=.5, **P), '2035_plan_phase_flex': dict(year=2035, ties='phase', flex=.5, **P),
+         '2035_plan_none_mild': dict(year=2035, soften=.5, **P), '2035_plan_best35_mild': dict(year=2035, ties='best', tie_total=35, soften=.5, **P),
+         '2040_plan_none': dict(year=2040, **P), '2040_plan_nerc': dict(year=2040, ties='nerc', **P), '2040_plan_policy35': dict(year=2040, ties='policy35', **P), '2040_plan_policy50': dict(year=2040, ties='policy50', **P),
+         '2040_plan_best35_wire2': dict(year=2040, ties='best', tie_total=35, wire=2.0, **P), '2040_plan_best35': dict(year=2040, ties='best', tie_total=35, **P), '2040_plan_best70': dict(year=2040, ties='best', tie_total=70, **P),
          '2040_plan_best70_noTX': dict(year=2040, ties='best', tie_total=70, noTexas=True, **P)}
+# 2025's actual net imports from the other regions, TWh, added up from EIA-930's interchange files (Canada and Mexico left out)
+ACTUAL25 = vec(dict(CAL=41, NWP=-11, MTN=-13, SW=-13, TEX=1, CENT=-7, MIDW=19, MIDA=-30, NY=17, NE=4, CAR=3, SE=-14, TEN=8, FLA=3))
+def backcast(h):
+    """Run 2025's plants on 2025's load and weather, coal included, to test how freely power should move between regions."""
+    global CFS, CFW
+    CFS = np.nan_to_num(np.nanmean(Z['y2025_solar'], 0)); CFW = np.nan_to_num(np.nan_to_num(Z['y2025_wind']).mean(0))
+    o = solve('backcast', 2025, backcast=True, fixed='year', weeks=list(range(0, 51, 2)), hurdle=h); m = np.array([o['regions'][k]['net_import_twh'] for k in REG])
+    return dict(hurdle=h, corr=round(float(np.corrcoef(ACTUAL25, m)[0, 1]), 2), miss=round(float(abs(ACTUAL25 - m).mean()), 1), flows=dict(zip(REG, m.tolist())))
+
 def report():
     """Write results.md from the saved cases (python regional_check.py <input folder> report)."""
     O = {k: json.load(open(IN + f'out_{k}.json')) for k in CASES if os.path.exists(IN + f'out_{k}.json')}
     n = lambda o, k: sum(r[k] for r in o['regions'].values())
     t = ['# Regional siting check: results', '', 'Role: generated by `regional_check.py` (`report`); do not edit by hand. Status: a design aid for `README.md`, not a project model of record. It books nothing.', '',
-         'The `plan` cases must build all the wind, solar and storage in MOD-energy\'s `decided_L` case; the `least` cases may skip any of it. `none` adds no lines between regions, `nerc` adds NERC\'s list (27.6 GW of its 35 falls between these regions), `best35` and `best70` let the program place up to that many GW, `hi` uses the high-demand case, and `noTX` bars new Texas ties.', '',
+         'The `plan` cases must build all the wind, solar and storage in MOD-energy\'s `decided_L` case; the `least` cases may skip any of it. `none` adds no lines between regions, `nerc` adds NERC\'s list (27.6 GW of its 35 falls between these regions), `best35` and `best70` let the program place up to that many GW, `hi` uses the high-demand case, and `noTX` bars new Texas ties. `policy35` and `policy50` are the layouts Espen chose on December 23, 2026. `phase` holds 2035 to what is far enough along to finish, 8 GW. `flex` lets half of the new large load be turned down first, `match` makes the extra data centers bring their own wind and solar, `mild` halves the extra plant failures assumed in storms, and `wire2` doubles the cost of lines.', '',
          '## Cases', '', '| Case | Clean share of generation | New ties, GW | Ties\' cost, $B | New gas plants, GW | Gas burned, TWh | Wind and solar unused | Yearly cost, $B |', '| --- | --- | --- | --- | --- | --- | --- | --- |']
     t += [f"| `{k}` | {o['clean_share']:.1%} | {o['ties_gw']:.1f} | {o['tie_invest_bn']:.0f} | {n(o, 'new_gas_gw'):.0f} | {o['gas_twh']:,} | {o['curtailed_pct']}% | {o['cost_bn']:.0f} |" for k, o in O.items()]
-    t += ['', 'Yearly cost counts new plants, storage, ties, fuel and the carbon price, not existing plants\' fixed costs or lines inside a region. Every case serves all load in the sampled weeks and in the replays of the February 2021, September 2022 and December 2022 weeks, because leaving load unserved is priced at $60,000 a MWh; that shows what adequacy takes, not that the lights are guaranteed.', '', '## Where the new ties go, GW', '', '| Case | Ties |', '| --- | --- |']
+    t += ['', 'Yearly cost counts new plants, storage, ties, fuel and the carbon price, not existing plants\' fixed costs or lines inside a region. Every case serves all load in the sampled weeks and in the replays of the February 2021, September 2022, December 2022 and June 2025 stress weeks with load 5% higher, because leaving load unserved is priced at $60,000 a MWh; that shows what adequacy takes, not that the lights are guaranteed.', '', '## Where the new ties go, GW', '', '| Case | Ties |', '| --- | --- |']
     t += [f"| `{k}` | {', '.join(f'{a} {b}' for a, b in sorted(o['ties'].items(), key=lambda z: -z[1]))} |" for k, o in O.items() if o['ties']]
-    for k in ('2035_plan_best35', '2040_plan_best70'):
+    if os.path.exists(IN + 'backcast.json'):
+        B = json.load(open(IN + 'backcast.json')); b = next(x for x in B if x['hurdle'] == HURDLE)
+        t += ['', '## Test against 2025', '', f"With 2025's plants, load and weather, the check should send power where it really went. A cost to move power between regions was chosen to fit best: ${HURDLE:.0f} a MWh. It is fitted to the one year it is tested on, so this shows the flows are plausible, not that forecasts are right.", '',
+              '| Cost to move power, $/MWh | Average miss by region, TWh | Correlation with actual flows |', '| --- | --- | --- |'] + [f"| {x['hurdle']:g} | {x['miss']} | {x['corr']} |" for x in B]
+        t += ['', '| Net imports from other regions, TWh | ' + ' | '.join(REG) + ' |', '| --- |' + ' --- |' * R, '| Actual, 2025 | ' + ' | '.join(f'{v:.0f}' for v in ACTUAL25) + ' |', f'| Check, at ${HURDLE:.0f} | ' + ' | '.join(str(b['flows'][k]) for k in REG) + ' |']
+    t += ['', '## Where the new gas plants go, GW', '', '| Case | Texas | Mid-Atlantic | Midwest | Southeast, Carolinas, Tennessee, Florida | Everywhere else | Total |', '| --- | --- | --- | --- | --- | --- | --- |']
+    for k, o in O.items():
+        g = {a: v['new_gas_gw'] for a, v in o['regions'].items()}; q = [g['TEX'], g['MIDA'], g['MIDW'], g['SE'] + g['CAR'] + g['TEN'] + g['FLA']]
+        t.append(f"| `{k}` | " + ' | '.join(f'{x:.0f}' for x in q) + f' | {sum(g.values()) - sum(q):.0f} | {sum(g.values()):.0f} |')
+    for k in ('2035_plan_best35', '2040_plan_policy35', '2040_plan_policy50'):
         if k in O:
             t += ['', f'## By region, `{k}`', '', '| Region | Load, TWh | Peak, GW | Solar | Wind (offshore) | Storage | Gas plants (new) | New clean firm | Net imports, TWh | Clean share |', '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |']
             t += [f"| {r} | {v['demand_twh']:.0f} | {v['peak_gw']:.0f} | {v['solar_gw']:.0f} | {v['wind_gw'] + v['offshore_gw']:.0f} ({v['offshore_gw']:.1f}) | {v['storage_gw']:.0f} | {v['gas_gw']:.0f} ({v['new_gas_gw']:.0f}) | {v['firm_gw']:.0f} | {v['net_import_twh']:.0f} | {v['clean_gen_share']:.0%} |" for r, v in O[k]['regions'].items()]
@@ -186,6 +224,9 @@ if __name__ == '__main__':
     if sys.argv[2:] == ['report']: report(); sys.exit()
     import concurrent.futures as cf
     pick = sys.argv[2:] or list(CASES)
+    if pick == ['backcast']:
+        with cf.ProcessPoolExecutor(int(os.environ.get('JOBS', 3))) as ex: b = list(ex.map(backcast, [.5, 5, 7, 8, 10, 15]))
+        json.dump(b, open(IN + 'backcast.json', 'w')); print(*b, sep='\n'); sys.exit()
     with cf.ProcessPoolExecutor(int(os.environ.get('JOBS', 3))) as ex:
         if pick and pick[0] == 'fullyear':     # dispatch every 2025 week with the capacities a case chose
             for k in pick[1:]:
