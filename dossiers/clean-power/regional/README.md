@@ -134,7 +134,7 @@ Any new gas plant should be carbon-capture ready and priced to run less each yea
 
 ## 7. Asks for Espen
 
-1. **Weight the 35 GW minimum toward where it pays?** Recommended: yes. Keep NERC's total and storm list, but put about 20 GW on Texas's borders and let FERC raise Midwest-PJM to 12-20 GW by 2040. The alternative, NERC's list exactly, is simpler and backed by a neutral study, but gives PJM only 1 GW from the Midwest.
+1. **Weight the 35 GW minimum toward where it pays?** Recommended: yes. Keep NERC's total and storm list, but put about 20 GW on Texas's borders and let FERC raise Midwest-PJM to 12-20 GW by 2040. The alternative, NERC's list exactly, is simpler, backed by a neutral study and about as good through 2035 (9 GW of new gas against 10, for about $1 billion more a year). It already puts 15 GW on Texas's borders. Its weakness is after 2035: only 1 GW from the Midwest into PJM.
 2. **Extend BAAJA's one-queue, fixed-fee interconnection to the Southeast and non-RTO West?** Recommended: yes, through an independent planner, without requiring an RTO. It is the largest gap in the law. Utilities there will oppose it.
 3. **Offer Texas a deal instead of a mandate?** Recommended: yes. Ties are financed only if they run both ways, and the act says a tie doesn't bring ERCOT under FERC. If Texas refuses, the money goes to stage C.
 4. **Narrow the large-load rule (`CLI-6A.03`)?** Recommended: keep the 20 MW rule for non-computing loads, and for data centers add only what BAAJA lacks: new clean supply, or agreeing to be turned down first.
