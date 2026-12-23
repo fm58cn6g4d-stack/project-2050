@@ -31,6 +31,8 @@ FNS's September 2025 memorandum: "Households without an elderly or disabled memb
 
 **Does INC-2.01 restore the pre-2025 rule exactly?** Yes, if the repeal strikes sec. 10103's words. INC-2.01 repeals "the energy-assistance and internet-expense changes" (`dossiers/secure-floor/4-specification.md`). Sec. 10103 only inserted words into 7 U.S.C. 2014(e)(6)(C)(iv)(I) and (k)(4); striking them gives back the 2014 rule: more than $20, the current or prior 12 months, payments on the household's behalf counted, and no elderly-or-disabled condition. The LIHEAP Act's deeming rule (42 U.S.C. 8624(f)(2)) was never changed, and the regulation still has the old text, so no new rule is needed.
 
+**The 2026 farm bill changes none of this.** The Farm, Food, and National Security Act of 2026 (H.R. 11270; passed the House December 11 and the Senate December 18, 2026; enrolled December 19) does not amend section 5 of the Food and Nutrition Act, 7 U.S.C. 2014, where the utility allowance rules are, or the LIHEAP Act's 42 U.S.C. 8624(f). Its SNAP subtitle (secs. 4101-4119) delays the states' share of benefit costs by two years, to FY2030 (sec. 4102; CRS IN12723, IF12047), and deals with food definitions, retailers, EBT and reports. Whether it has been signed was not checked here.
+
 ## 2. Does the bill credit count?
 
 CLI-5H.01 pays each household on SNAP, SSI, LIHEAP or FDPIR in the prior year a yearly credit, "Paid by the state LIHEAP office ... to the household's utility or fuel vendor ... or to the household where heat is included in rent", with no application. Its money is a mandatory credit on top of LIHEAP's block grant (`DEC-2026-12-22-04`). Against the rules:
@@ -45,6 +47,8 @@ So once R1 passes, every SNAP household the credit reaches gets the HCSUA. That 
 
 ## 3. What it would cost
 
+*Provisional.* This pricing was done before the 2026 farm bill's SNAP baseline was updated. The lead has asked that it be priced against that baseline once its PR merges; the figures below will be redone then. The farm bill does not touch the allowance rules, so the change should be small: mainly the number of SNAP households in FY2030.
+
 **Who gains.** In FY2024, before the 2025 change took effect, 63.1% of 21.6 million SNAP households already got the HCSUA, 8.5% got a smaller utility allowance and 27.0% got none (USDA FNS, *Characteristics of SNAP Households: FY 2024*, Table B.11). Those already on the HCSUA include today's heat-and-eat households, whose restoration INC-2.01 already prices (CBO's sec. 10103 figure). The credit adds the other two groups:
 - **A smaller allowance** (8.5%): they move up to the heating allowance, a smaller step.
 - **No allowance** (27.0%): mostly people whose utilities are in the rent, who live with others, or who are homeless. Some of them the credit may not reach. It pays a utility account, or the household where heat is in the rent. A homeless household has neither, and someone living rent-free in another person's home may not either.
@@ -57,6 +61,7 @@ So once R1 passes, every SNAP household the credit reaches gets the HCSUA. That 
 | --- | --- | --- | --- |
 | SNAP households | 19.5M | 21.0M | 22.0M |
 | Share of no-allowance households the credit reaches | 50% | 75% | 95% |
+| Share of smaller-allowance households the credit reaches | 90% | 97% | 100% |
 | Share of the new allowance households whose benefit rises | 50% | 60% | 65% |
 | Average gain, no allowance before | $75 | $100 | $130 |
 | Average gain, smaller allowance before | $35 | $50 | $70 |
