@@ -62,11 +62,12 @@
   "id": "REV-C1A.01",
   "title": "The price path",
   "agenda": "REV-C1A",
-  "status": "decided, memo 1: the legacy path kept",
+  "status": "decided, memo 1: the legacy path kept; first charged in January 2031, `DEC-2026-12-02-05`",
   "decisions": [
-   "DEC-2026-11-13-06"
+   "DEC-2026-11-13-06",
+   "DEC-2026-12-02-05"
   ],
-  "parameters": "$25 a ton of CO2 in 2030; D7's equal steps to about $46 in 2032; equal steps to $150 in 2037; then 5% a year, nominal. Written in the statute, not delegated",
+  "parameters": "First charged on January 1, 2031, at D7's 2031 price of about $36 a ton of CO2 (the legacy path's $25 in 2030 is never charged); D7's equal steps to about $46 in 2032; equal steps to $150 in 2037; then 5% a year, nominal. Written in the statute, not delegated",
   "eligibility": "",
   "vehicle": [
    {
@@ -141,17 +142,19 @@
   "id": "REV-C3.01",
   "title": "The methane fee",
   "agenda": "REV-C3",
-  "status": "decided, point 3",
+  "status": "decided, point 3; in R1, `DEC-2026-12-22-07`, `DEC-2026-12-22-13`",
   "decisions": [
-   "DEC-2026-11-13-07"
+   "DEC-2026-11-13-07",
+   "DEC-2026-12-22-07",
+   "DEC-2026-12-22-13"
   ],
-  "parameters": "The Inflation Reduction Act's waste emissions charge (Clean Air Act sec. 136) applies from 2030, undoing the delay to 2034: $1,200 a ton of methane in 2030, $1,350 in 2031, $1,500 from 2032, not indexed, on all methane at oil and gas facilities above 25,000 tons of CO2-equivalent, with no intensity threshold. A facility is exempt for a year if it certifies, on an independent audit and measured reporting, that it meets the leak-prevention standards; a super-emitter event or a failed audit ends the exemption",
+  "parameters": "The Inflation Reduction Act's waste emissions charge (Clean Air Act sec. 136) is restored in R1 (about February 2029) and charged on emissions from January 1, 2030, undoing the delay to 2034, with about ten months' notice and no retroactive charge: $1,200 a ton of methane in 2030, $1,350 in 2031, $1,500 from 2032, not indexed, on all methane at oil and gas facilities above 25,000 tons of CO2-equivalent, with no intensity threshold. A facility is exempt for a year if it certifies, on an independent audit and measured reporting, that it meets the leak-prevention standards; a super-emitter event or a failed audit ends the exemption. R1 says plainly that EPA shall issue the charge's rule and may reissue the substance of the 2024 rule that Congress disapproved under the Congressional Review Act (P.L. 119-2) [EV-CLP-233], which would otherwise bar a rule in substantially the same form. EPA's costs of running the charge (reporting, audits, the exemption's certification) ride R1 as a small mandatory appropriation, as the Inflation Reduction Act's did; the booked receipts are unchanged",
   "eligibility": "",
   "vehicle": [
    {
-    "vehicle": "R3",
-    "kind": "mandatory",
-    "note": "FY2031 reconciliation act"
+    "vehicle": "R1",
+    "kind": "revenue",
+    "note": "2029 reconciliation act (R1), about February 2029"
    }
   ],
   "agency": "EPA, as sec. 136 provided",
@@ -172,7 +175,7 @@
   "decisions": [
    "DEC-2026-11-13-06"
   ],
-  "parameters": "Every adult 18 and over gets one equal share each quarter, adult dependents included; children are covered by the child benefit (FAM-1), not a share. The payment is called the Climate Dividend in statute and on every deposit and notice. It is not taxable and does not count as income for any federal program (shared rule 1, `DEC-2026-11-12-06`). Size: 80% of the quarter's combustion receipts divided by the adults paid; on the energy model (MOD-energy) about $120 an adult in 2030, $405 in 2035 and $486 in 2040 (nominal, a year; working assumption; the legacy read gave $133, $439 and $492)",
+  "parameters": "Every adult 18 and over gets one equal share each quarter, adult dependents included; children are covered by the child benefit (FAM-1), not a share. The payment is called the Climate Dividend in statute and on every deposit and notice. It is not taxable and does not count as income for any federal program (shared rule 1, `DEC-2026-11-12-06`). Size: 80% of the quarter's combustion receipts divided by the adults paid. Per adult, nominal, a year, on the energy model (MOD-energy): $405 in 2035 and $486 in 2040 (working assumption; the legacy read gave $439 and $492). Before the price starts in January 2031 there are no quarterly payments; the first, one-time payment goes out in October-December 2030 (CLI-2A.03)",
   "eligibility": "",
   "vehicle": [
    {
@@ -227,7 +230,7 @@
    "DEC-2026-11-13-06",
    "DEC-2026-11-13-07"
   ],
-  "parameters": "The fee's receipts go to a Climate Dividend account with a permanent, indefinite appropriation and Treasury's standing disbursement authority, so a lapse in appropriations or a later Congress cannot stop a payment without changing the law. **The first payment is a one-time payment, made the way the 2020-21 economic impact payments were** [EV-CLP-056]: to filers from their latest return, and automatically to Social Security, SSI, VA and Railroad Retirement beneficiaries from those agencies' payment records, in the calendar quarter before the price begins, from an advance repaid from the account's receipts within the year. From the child benefit's first monthly payment (from enactment in 2029, FAM-1.07, `DEC-2026-12-04-32`) the dividend moves to the shared rail (CLI-2A.02). **The price begins on the first calendar quarter that starts at least six months after enactment and after the first dividend is paid** (working choice): on the working timeline, R2 by about January 2030, so the price begins July 1, 2030 and the first dividend goes out in April-June 2030",
+  "parameters": "The fee's receipts go to a Climate Dividend account with a permanent, indefinite appropriation and Treasury's standing disbursement authority, so a lapse in appropriations or a later Congress cannot stop a payment without changing the law. **The first payment is a one-time payment, made the way the 2020-21 economic impact payments were** [EV-CLP-056]: to filers from their latest return, and automatically to Social Security, SSI, VA and Railroad Retirement beneficiaries from those agencies' payment records, in the calendar quarter before the price begins, from an advance repaid from the account's receipts within the year. From the child benefit's first monthly payment (from enactment in 2029, FAM-1.07, `DEC-2026-12-04-32`) the dividend moves to the shared rail (CLI-2A.02). **The price begins on January 1, 2031** (`DEC-2026-12-02-05`), **and the first dividend goes out in October-December 2030**, the quarter before. The price never begins sooner than the first calendar quarter that starts at least six months after enactment and after the first dividend is paid (working choice), so an R2 later than June 2030 moves both",
   "eligibility": "",
   "vehicle": [
    {
@@ -303,11 +306,12 @@
   "id": "CLI-1A.01",
   "title": "The credits, from tax year 2030",
   "agenda": "CLI-1A",
-  "status": "decided, memo 2 part 1 B; as booked",
+  "status": "decided, memo 2 part 1 B; as booked; what stays in R2, `DEC-2026-12-22-20`",
   "decisions": [
-   "DEC-2026-11-13-06"
+   "DEC-2026-11-13-06",
+   "DEC-2026-12-22-20"
   ],
-  "parameters": "*Power and storage:* the technology-neutral production and investment credits (secs. 45Y, 48E) for wind and solar again, and for every clean technology. *Manufacturing:* the advanced manufacturing credit (45X), wind components included, and the 48C allocation. *Homes:* 25C (efficiency and heat pumps) and 25D (rooftop solar and batteries). *Vehicles:* 30D, 25E, 45W and 30C. Each refundable; elective pay (sec. 6417) and transfer (sec. 6418) kept; the household and vehicle credits transferred to the dealer or installer at the point of sale",
+  "parameters": "*Power and storage:* the technology-neutral production and investment credits (secs. 45Y, 48E) for wind and solar again, and for every clean technology (for wind and solar projects begun after R1's enactment, R1 restores them first: CLI-1A.05). *Manufacturing:* the advanced manufacturing credit (45X), wind components included, and the 48C allocation. *Homes:* 25C (efficiency and heat pumps; for tax year 2029 already in R1, CLI-1A.06) and 25D (rooftop solar and batteries). *Vehicles:* 30D, 25E, 45W and 30C. 25D and the vehicle credits stay in R2, for tax year 2030 (`DEC-2026-12-22-20`). Each refundable; elective pay (sec. 6417) and transfer (sec. 6418) kept; the household and vehicle credits transferred to the dealer or installer at the point of sale",
   "eligibility": "",
   "vehicle": [
    {
@@ -337,7 +341,7 @@
   "decisions": [
    "DEC-2026-11-13-06"
   ],
-  "parameters": "Each credit steps down on a schedule tied to the rule that replaces it (working choice, matching the booked path): power credits at full value for projects starting construction through 2034, 60% for 2035-37 and none after, except storage and firm clean power (nuclear, geothermal) at full value through 2039; vehicle credits at full value through 2032, then 75%, 50% and none after 2034 as the fleet standards bind (CLI-4E.01); the household credits at full value through 2034, then for heat pumps in homes under 80% of area median income only, through 2039; 45X and 48C through 2039. No credit is extended by regulation",
+  "parameters": "Each credit steps down on a schedule tied to the rule that replaces it (working choice, matching the booked path): power credits at full value for projects starting construction through 2034, 60% for 2035-37 and none after, except storage and firm clean power (nuclear, geothermal) at full value through 2039; vehicle credits at full value through 2032, then 75%, 50% and none after 2034 as the fleet standards bind (CLI-4E.01); the household credits at full value through 2034, then for heat pumps in homes under 80% of area median income only, through 2039; 45X and 48C through 2039. No credit is extended by regulation. **A ceiling in FY2038-39:** the credits' outlays and revenue loss in each of FY2038 and FY2039 may not exceed FY2037's, written into the law (`DEC-2026-11-25-03`, `DEC-2026-11-25-18`; booked as about −$47 billion, `6-cost.md`, part 1b); if the credits' cost would exceed it, the cost review trigger (CLI-1A.03) brings the scheduled steps forward (`dossiers/foundations/fair-financing/memos/G25-cli1-after-the-fix.md`, G25.2)",
   "eligibility": "",
   "vehicle": [
    {
@@ -364,7 +368,7 @@
   "decisions": [
    "DEC-2026-11-13-07"
   ],
-  "parameters": "If the credits' outlays and revenue loss run more than 25% above the booked path (`6-cost.md`, part 1) for two fiscal years in a row, Treasury reports to Congress within 90 days and every scheduled step comes forward one year, unless Congress acts within 180 days of the report",
+  "parameters": "If the credits' outlays and revenue loss run more than 25% above the booked path (`6-cost.md`, part 1b) for two fiscal years in a row, Treasury reports to Congress within 90 days and every scheduled step comes forward one year, unless Congress acts within 180 days of the report",
   "eligibility": "",
   "vehicle": [
    {
@@ -407,6 +411,60 @@
   ],
   "sources": [],
   "cost_source": "6-cost.md, part 1 (credits, as booked)",
+  "spec": "dossiers/clean-power/4-specification.md"
+ },
+ {
+  "id": "CLI-1A.05",
+  "title": "The clean electricity credits in R1",
+  "agenda": "CLI-1A",
+  "status": "decided, `DEC-2026-12-22-05`",
+  "decisions": [
+   "DEC-2026-12-22-05"
+  ],
+  "parameters": "R1 restores the technology-neutral production and investment credits (secs. 45Y, 48E) for projects that begin construction after R1 is enacted (about February 2029). Storage, nuclear and geothermal never lost them under P.L. 119-21 [EV-CLP-222], so in practice the restore is for wind and solar. The step-down, trigger and FY2038-39 ceiling (CLI-1A.02 to .04; `DEC-2026-11-25-03`, `-18`) apply to them as to the rest. Priced on the energy model at about $13 billion over FY2030-39 before the ceiling (range $13-54 billion, a quarter to all of 2029's wind, solar and storage), booked at $11.5 billion, mostly in FY2030 (row CLI-1R1; `dossiers/foundations/notes/climate-r1-power-credits-pricing.md`). If a later price is well above that, the narrower option (wind and solar only in regions short of capacity) goes back to Espen",
+  "eligibility": "",
+  "vehicle": [
+   {
+    "vehicle": "R1",
+    "kind": "revenue",
+    "note": "2029 reconciliation act (R1), about February 2029"
+   }
+  ],
+  "agency": "Treasury (IRS)",
+  "current_law": "",
+  "evidence": [
+   "EV-CLP-220",
+   "EV-CLP-222"
+  ],
+  "sources": [],
+  "cost_source": "Booked row CLI-1R1 (#753; models/bookings/climate_r1_booking.py)",
+  "spec": "dossiers/clean-power/4-specification.md"
+ },
+ {
+  "id": "CLI-1A.06",
+  "title": "The home efficiency and heat-pump credit for tax year 2029",
+  "agenda": "CLI-1A",
+  "status": "decided, `DEC-2026-12-22-19`",
+  "decisions": [
+   "DEC-2026-12-22-19"
+  ],
+  "parameters": "R1 restores sec. 25C for tax year 2029, a year before the other household credits, refundable as in CLI-1A.01. It is claimed on the 2029 return, in early 2030; the point-of-sale transfer starts in 2030 with the other household credits. About $3 billion, in FY2030 (row CLI-1HC; JCT scored 25C's repeal at $21.2 billion through FY2034 [EV-CLP-215])",
+  "eligibility": "",
+  "vehicle": [
+   {
+    "vehicle": "R1",
+    "kind": "revenue",
+    "note": "2029 reconciliation act (R1), about February 2029"
+   }
+  ],
+  "agency": "Treasury (IRS)",
+  "current_law": "",
+  "evidence": [
+   "EV-CLP-215",
+   "EV-CLP-225"
+  ],
+  "sources": [],
+  "cost_source": "Booked row CLI-1HC (#753; models/bookings/climate_r1_booking.py)",
   "spec": "dossiers/clean-power/4-specification.md"
  },
  {
@@ -499,9 +557,10 @@
   "agenda": "CLI-3A",
   "status": "decided, memo 3 part 1 B; where it goes, `DEC-2026-11-14-02`, amending memo 9 B",
   "decisions": [
-   "DEC-2026-11-13-06"
+   "DEC-2026-11-13-06",
+   "DEC-2026-11-14-02"
   ],
-  "parameters": "A supplier short of credits pays an alternative compliance payment per missing megawatt-hour, capped at $40 in 2025 dollars, indexed to prices (working choice, the carbon model's figure). Treasury collects the payments as **general-fund receipts**; they fund no separate account or pay-out (`DEC-2026-11-14-02`). Grid build-out is paid from the general fund through the second tranche and the standby builder (CLI-10.01, CLI-10.03), which can be enlarged if ready-to-build need appears; a grid account funded by the payments was weighed and set aside for now (memo 9). On the energy model's run of the decided set (MOD-energy, `models/tools/energy/results.md`), the clean share is 73% in 2035, 87% in 2040 and 92% in 2045, limited by grid access, not price, so suppliers pay about **$0.16 trillion over FY2030-39 and about $41 billion in FY2040**, then $20-36 billion a year to 2050 ($0.07 trillion and $21 billion if the permitting package passes; `6-cost.md`, part 2). They are a charge on electricity bills; lower- and moderate-income households keep the bill credit's own funding (CLI-5H.01)",
+  "parameters": "A supplier short of credits pays an alternative compliance payment per missing megawatt-hour, capped at $40 in 2025 dollars, indexed to prices (working choice, the carbon model's figure). Treasury collects the payments as **general-fund receipts**; they fund no separate account or pay-out (`DEC-2026-11-14-02`). Grid build-out is paid from the general fund through the second tranche and the standby builder (CLI-10.01, CLI-10.03), which can be enlarged if ready-to-build need appears; a grid account funded by the payments was weighed and set aside for now (memo 9). On the energy model's run of the decided set (MOD-energy, `models/tools/energy/results.md`), the clean share is 73% in 2035, 88% in 2040 and 92% in 2045, limited by grid access, not price, so suppliers pay about **$0.16 trillion over FY2030-39 and about $41 billion in FY2040**, then $20-36 billion a year to 2050 ($0.07 trillion and $21 billion if the permitting package passes; `6-cost.md`, part 2). They are a charge on electricity bills; lower- and moderate-income households keep the bill credit's own funding (CLI-5H.01)",
   "eligibility": "",
   "vehicle": [
    {
@@ -670,11 +729,12 @@
   "id": "CLI-4H.01",
   "title": "A clean-heat standard from 2032",
   "agenda": "CLI-4H",
-  "status": "decided, point 9",
+  "status": "decided, point 9; the first step, `DEC-2026-12-05-22`",
   "decisions": [
-   "DEC-2026-11-13-07"
+   "DEC-2026-11-13-07",
+   "DEC-2026-12-05-22"
   ],
-  "parameters": "Each manufacturer of heating equipment sold in the United States meets a rising share of heat pumps or other zero-emission heat in its sales, on two schedules (working choices): *space heating* 60% in 2032, rising in equal steps to 100% in 2040; *water heating* from its 2029 national share, rising in equal steps from 2032 to 100% in 2040. Both starting points are checked against AHRI's shipment data before enactment. Credits are tradable among manufacturers within each schedule. *Emergency replacement:* through 2039, a unit the installer certifies as replacing failed equipment of the same kind may be sold outside the share, up to 10% of a manufacturer's sales, so no household is forced into an unplanned conversion when a furnace or water heater fails in winter. Certified through DOE's existing appliance certification database. Low-income replacements are paid by the credits (CLI-1A.01) and Weatherization's heat pumps (CLI-5W.01)",
+  "parameters": "Each manufacturer of heating equipment sold in the United States meets a rising share of heat pumps or other zero-emission heat in its sales, on two schedules (working choices): *space heating* 45% in 2032, rising 7.5 points a year to 60% in 2034 and 100% from 2040 (`DEC-2026-12-05-22`, memo 10 option B), with its four supporting levers started in 2029-30: heat-pump training for the heating trade through the apprenticeship line, pooled multi-year equipment orders, banked early-action credits for manufacturers in 2030-31, and easy-install equipment for apartments and water heating (`memos/10-clean-heat-levers.md`); *water heating* from its 2029 national share, rising in equal steps from 2032 to 100% in 2040. Both starting points are checked against AHRI's shipment data before enactment. Credits are tradable among manufacturers within each schedule. *Emergency replacement:* through 2039, a unit the installer certifies as replacing failed equipment of the same kind may be sold outside the share, up to 10% of a manufacturer's sales, so no household is forced into an unplanned conversion when a furnace or water heater fails in winter. Certified through DOE's existing appliance certification database. Low-income replacements are paid by the credits (CLI-1A.01) and Weatherization's heat pumps (CLI-5W.01)",
   "eligibility": "",
   "vehicle": [
    {
@@ -700,7 +760,7 @@
   "decisions": [
    "DEC-2026-11-13-07"
   ],
-  "parameters": "Net zero greenhouse gas emissions by 2050, and 61-66% below 2005 by 2035, as the national targets. The act states that no domestic package the project has modeled reaches the 2035 range (the legacy model's best is about 48%), and requires an annual progress report against both",
+  "parameters": "Net zero greenhouse gas emissions by 2050, and 61-66% below 2005 by 2035, as the national targets. The act states that no domestic package the project has modeled reaches the 2035 range (the decided set reaches about 43% below 2005 in net greenhouse gases on the energy model, `models/tools/energy/results.md`; the legacy model's Package A gave about 48%), and requires an annual progress report against both",
   "eligibility": "",
   "vehicle": [
    {
@@ -949,7 +1009,8 @@
   "agenda": "CLI-10",
   "status": "decided, memo 4 part 1 B; builders and role, `DEC-2026-11-13-10`",
   "decisions": [
-   "DEC-2026-11-13-06"
+   "DEC-2026-11-13-06",
+   "DEC-2026-11-13-10"
   ],
   "parameters": "*The list.* DOE keeps a national-interest list of lines, drawn from its needs study and FERC-approved plans. *The trigger:* a listed line is open to the federal builder if no regional builder has filed to build it within one year of listing, or a filed project misses its construction start by more than a year (working choices). *The competitive-cost test:* DOE first offers the line in a competitive solicitation, to build and own or to build and transfer; the federal builder takes it only if no bid comes or none meets the test, and only if its own estimated cost of service (capital, financing at Treasury's rate, operation) is no higher than the best bid or the regulated estimate, which DOE certifies and publishes. It is not a standing builder everywhere: it acts where existing utilities and builders fail to act. *Who builds:* TVA in its service area; Bonneville in its area; WAPA under its Transmission Infrastructure Program, which already lets it construct lines with at least one terminus in its area [EV-CLP-465]; in the Eastern Interconnection outside TVA, a new federal transmission corporation on TVA's model, with a board, bond authority set in its charter (working choice: $10 billion to start, raised as lines are assigned) and rates under FERC. The corporation starts lean, a small staff that prepares solicitations and cost tests, and grows only with the lines it takes on, contracting their construction (working choice). *Texas:* lines wholly inside ERCOT are off the list unless Texas agrees with DOE to site them and recover their cost through the PUCT-approved transmission cost-of-service charge, because federal backstop siting does not apply in ERCOT [EV-CLP-271] and FERC sets no rates there; ties between ERCOT and its neighbors stay on the list, sited in Texas under Texas law. *Cost recovery* through rates FERC approves from the users of the line, as Bonneville's are. *Siting.* TVA and Bonneville site with their own statutory powers, which include condemnation (TVA, 16 U.S.C. 831c(h) and 831x; Bonneville, 16 U.S.C. 832a; WAPA's to be confirmed). **The eastern corporation's charter grants it federal eminent domain for transmission rights-of-way on TVA's model** (`DEC-2026-11-14-03`): exercised in the name of the United States, in federal district court where the land lies, with just compensation under the Fifth Amendment, and only for lines on the list that it takes after the trigger and the cost test. Whether it reaches state-owned land follows the general rule for federal condemnation (it can, *United States v. Carmack*, 1946), to confirm in drafting. In the East this is the first siting path, ahead of FERC's permits under the bill. Burden: condemnation suits add litigation time and cost to each contested line (counted in the line's cost of service, as TVA's are), and the power is likely to draw political opposition from landowners and states; nothing new is booked. Federal backstop siting does not work under current law: FPA 216's permits and their eminent domain (216(e)) reach only lines inside a DOE national-interest corridor (SRC-4771), and DOE cancelled its last three corridors on August 12, 2026 [EV-CLP-736] [EV-CLP-737]. If the permitting bill is enacted (CLI-3A.03), its §2101 drops the corridor requirement, has FERC issue permits for lines of 230 kV and up once a state has held the application for a year, and keeps 216(e)'s eminent domain for permit holders (S.5653 as introduced [EV-CLP-740]; the November substitute keeps it as well, extends it to state-owned land and has the state go first [EV-CLP-741] [EV-CLP-742] [EV-CLP-263]); the builder uses that path. If it is not, the builder's interstate lines rely on CLI-3A.04's FERC backstop, which must reach listed lines without a DOE corridor, or on Congress listing the lines itself (legacy CLI-6D, \"Congress permits the backbone\", the stronger lever).",
   "eligibility": "",
@@ -978,17 +1039,19 @@
   "id": "CLI-5H.01",
   "title": "An automatic energy bill credit",
   "agenda": "CLI-5H",
-  "status": "decided, memo 5 B",
+  "status": "decided, memo 5 B; in R1 from winter 2029-30, `DEC-2026-12-22-03`; its money, `DEC-2026-12-22-04`",
   "decisions": [
-   "DEC-2026-11-13-06"
+   "DEC-2026-11-13-06",
+   "DEC-2026-12-22-03",
+   "DEC-2026-12-22-04"
   ],
-  "parameters": "A household enrolled in SNAP, SSI, LIHEAP or the Food Distribution Program on Indian Reservations (whose households cannot take SNAP in the same month [EV-CLP-267]) at any time in the prior year gets a yearly credit on its energy bill, with no separate application. Sized from the state's (or tribe's) own LIHEAP benefit table toward 6% of income, using the household's income already on file. **A fixed yearly sum** (working choice): if the matched households' credits exceed the allotment, every credit is scaled down in the same proportion, so the cost is known and the formula is published (`6-cost.md`, memo 5 B, for the matched count and the average credit). Paid by the state LIHEAP office, or by the tribe for tribes that run their own LIHEAP grant [EV-CLP-055], to the household's utility or fuel vendor under the vendor agreements they already hold, or to the household where heat is included in rent. Others apply as now. Money: LIHEAP's block grant made mandatory at about $12 billion a year from FY2031 (R3, with the first credits in winter 2030-31), indexed (working assumption), against about $4 billion today (the standard's payments are general-fund receipts, CLI-3A.02, `DEC-2026-11-14-02`)",
+  "parameters": "A household enrolled in SNAP, SSI, LIHEAP or the Food Distribution Program on Indian Reservations (whose households cannot take SNAP in the same month [EV-CLP-267]) at any time in the prior year gets a yearly credit on its energy bill, with no separate application. Sized from the state's (or tribe's) own LIHEAP benefit table toward 6% of income, using the household's income already on file. **A fixed yearly sum** (working choice): if the matched households' credits exceed the allotment, every credit is scaled down in the same proportion, so the cost is known and the formula is published (`6-cost.md`, memo 5 B, for the matched count and the average credit). Paid by the state LIHEAP office, or by the tribe for tribes that run their own LIHEAP grant [EV-CLP-055], to the household's utility or fuel vendor under the vendor agreements they already hold, or to the household where heat is included in rent. Others apply as now. **Enacted in R1** (about February 2029); **the first credits go out in winter 2029-30**, matched from the prior year's rolls. A state or tribe that cannot match records in time for that first winter pays it on applications, within the same sum. Money: a mandatory credit of about $8 billion a year on top of LIHEAP's restored block grant (about $4 billion, in annual appropriations; `DEC-2026-12-01-18`), about $12 billion a year in all, from FY2030, indexed (working assumption), with the backstop in CLI-5H.03 (the standard's payments are general-fund receipts, CLI-3A.02, `DEC-2026-11-14-02`). The first winter is booked as row CLI-5H1 ($8.0 billion in FY2030); from FY2031 the credit sits inside CLI-5's energy line, and from FY2040 in CLI-5H",
   "eligibility": "",
   "vehicle": [
    {
-    "vehicle": "R3",
+    "vehicle": "R1",
     "kind": "mandatory",
-    "note": "FY2031 reconciliation act"
+    "note": "2029 reconciliation act (R1), about February 2029"
    }
   ],
   "agency": "HHS (LIHEAP), through the states and tribal grantees; SNAP records from the states, SSI records from SSA, FDPIR records from the tribal agencies",
@@ -1010,17 +1073,18 @@
   "id": "CLI-5H.02",
   "title": "Cooling counts, and water help is permanent",
   "agenda": "CLI-5H",
-  "status": "decided, memo 5 B: the legacy add-ons",
+  "status": "decided, memo 5 B: the legacy add-ons; in R1, `DEC-2026-12-22-03`",
   "decisions": [
-   "DEC-2026-11-13-06"
+   "DEC-2026-11-13-06",
+   "DEC-2026-12-22-03"
   ],
-  "parameters": "Summer cooling counts equally with heating in the credit; the low-income household water assistance program becomes permanent, paid the same way to water utilities",
+  "parameters": "Summer cooling counts equally with heating in the credit; the low-income household water assistance program becomes permanent, paid the same way to water utilities. Enacted in R1 with the credit",
   "eligibility": "",
   "vehicle": [
    {
-    "vehicle": "R3",
+    "vehicle": "R1",
     "kind": "mandatory",
-    "note": "FY2031 reconciliation act"
+    "note": "2029 reconciliation act (R1), about February 2029"
    }
   ],
   "agency": "HHS",
@@ -1033,26 +1097,81 @@
   "spec": "dossiers/clean-power/4-specification.md"
  },
  {
-  "id": "CLI-5W.01",
-  "title": "Low-income heat pumps through Weatherization",
-  "agenda": "CLI-5W",
-  "status": "decided, memo 5 B; as booked",
+  "id": "CLI-5H.03",
+  "title": "The LIHEAP backstop",
+  "agenda": "CLI-5H",
+  "status": "decided, `DEC-2026-12-22-04`",
   "decisions": [
-   "DEC-2026-11-13-06"
+   "DEC-2026-12-22-04"
   ],
-  "parameters": "DOE's Weatherization Assistance Program may fund heat pumps, about 250,000 low-income homes a year from 2031 (the carbon model's working figure), on the booked $84 billion",
+  "parameters": "LIHEAP keeps the booked split: the restored block grant (its FY2024 real level, plus 10% in FY2029; `DEC-2026-12-01-18`, `DEC-2026-12-01-04`) stays in annual appropriations, and the credit's about $8 billion a year is mandatory. If a year's appropriation for the block grant falls below the restored level, measured in FY2024 real terms, the credit's mandatory funding rises by the shortfall that year. Rides R1 with the credit. It costs nothing while Congress funds the base, so nothing is booked",
   "eligibility": "",
   "vehicle": [
    {
-    "vehicle": "R2",
+    "vehicle": "R1",
     "kind": "mandatory",
-    "note": "FY2030 reconciliation act"
+    "note": "2029 reconciliation act (R1), about February 2029"
+   }
+  ],
+  "agency": "HHS (LIHEAP); Treasury pays the mandatory part",
+  "current_law": "",
+  "evidence": [
+   "EV-CLP-035"
+  ],
+  "sources": [],
+  "cost_source": "Not booked: pays only if the block grant's appropriation falls below the restored level",
+  "spec": "dossiers/clean-power/4-specification.md"
+ },
+ {
+  "id": "CLI-5H.04",
+  "title": "HHS's LIHEAP office rebuilt",
+  "agenda": "CLI-5H",
+  "status": "decided, `DEC-2026-12-22-17`",
+  "decisions": [
+   "DEC-2026-12-22-17"
+  ],
+  "parameters": "The FY2029 full-year appropriations rebuild HHS's federal LIHEAP office, cut by about two dozen staff in April 2025 [EV-CLP-036]: about 30 staff, the records-match systems (SNAP, SSI and FDPIR rolls against the grantees' vendor files) and technical help to states and tribes, so the credit reaches households in winter 2029-30. The 2027-28 dry-run match is the systems' first use. About $20 million a year in FY2026 dollars from FY2029, grown with prices (row CLI-5HA, on ACF's program-direction account)",
+  "eligibility": "",
+  "vehicle": [
+   {
+    "vehicle": "APPROPS",
+    "kind": "discretionary",
+    "note": "FY2029 full-year appropriations"
+   }
+  ],
+  "agency": "HHS (ACF, the LIHEAP office)",
+  "current_law": "",
+  "evidence": [
+   "EV-CLP-036"
+  ],
+  "sources": [],
+  "cost_source": "Booked row CLI-5HA (#753; models/bookings/climate_r1_booking.py)",
+  "spec": "dossiers/clean-power/4-specification.md"
+ },
+ {
+  "id": "CLI-5W.01",
+  "title": "Low-income heat pumps through Weatherization",
+  "agenda": "CLI-5W",
+  "status": "decided, memo 5 B; as booked; in R1 with installs from 2030, `DEC-2026-12-22-18`",
+  "decisions": [
+   "DEC-2026-11-13-06",
+   "DEC-2026-12-22-18"
+  ],
+  "parameters": "DOE's Weatherization Assistance Program may fund heat pumps, enacted in R1, with the first installs in 2030. The booked $84 billion (row CLI-5W) pays for about 500,000 low-income homes a year on top of the about 250,000 a year that the add-ons' LIHEAP and Weatherization line funds (CLI-5F.01), about 750,000 a year in all (the legacy components table: \"tripled\"). That is about $15,000 a home in 2025 dollars, inside the $10,000-25,000 the program was sized on (`dossiers/foundations/notes/climate-r1-booking.md`; working assumption). The limit is delivery, not price: Weatherization's cost-per-unit limit was $8,497 in 2024 for envelope work alone [EV-HOU-620], and nearly one home in five audited is deferred for repairs first [EV-HOU-623], which home repair's readiness money (HOU-12.03) clears",
+  "eligibility": "",
+  "vehicle": [
+   {
+    "vehicle": "R1",
+    "kind": "mandatory",
+    "note": "2029 reconciliation act (R1), about February 2029"
    }
   ],
   "agency": "DOE (Weatherization), through the states",
   "current_law": "",
   "evidence": [
-   "EV-CLP-702"
+   "EV-CLP-702",
+   "EV-HOU-620",
+   "EV-HOU-623"
   ],
   "sources": [],
   "cost_source": "6-cost.md, part 1 (bills and add-ons; memo 5 B)",
@@ -1062,18 +1181,19 @@
   "id": "CLI-5L.01",
   "title": "Bill protection, and when it ends",
   "agenda": "CLI-5L",
-  "status": "decided, memo 5 B; point 12",
+  "status": "decided, memo 5 B; point 12; in R1, `DEC-2026-12-22-03`",
   "decisions": [
    "DEC-2026-11-13-06",
-   "DEC-2026-11-13-07"
+   "DEC-2026-11-13-07",
+   "DEC-2026-12-22-03"
   ],
-  "parameters": "Low- and moderate-income households get added help while the standard and the price raise bills, funded by its booked line and paid as part of the same bill credit (CLI-5H.01), not as a second program (the standard's payments are general-fund receipts, CLI-3A.02, `DEC-2026-11-14-02`). It ends when EIA's average residential price, adjusted for inflation, is below its 2029 level for two years in a row, not on a fixed date",
+  "parameters": "Low- and moderate-income households get added help while the standard and the price raise bills, funded by its booked line and paid as part of the same bill credit (CLI-5H.01), not as a second program (the standard's payments are general-fund receipts, CLI-3A.02, `DEC-2026-11-14-02`). Enacted in R1 with the credit and paid from winter 2029-30; its booked line already starts in FY2030. It ends when EIA's average residential price, adjusted for inflation, is below its 2029 level for two years in a row, not on a fixed date",
   "eligibility": "",
   "vehicle": [
    {
-    "vehicle": "R2",
+    "vehicle": "R1",
     "kind": "mandatory",
-    "note": "FY2030 reconciliation act"
+    "note": "2029 reconciliation act (R1), about February 2029"
    }
   ],
   "agency": "HHS (paid with CLI-5H.01); EIA measures",
@@ -1111,6 +1231,34 @@
   ],
   "sources": [],
   "cost_source": "6-cost.md, part 1 (bills and add-ons; memo 5 B)",
+  "spec": "dossiers/clean-power/4-specification.md"
+ },
+ {
+  "id": "CLI-5.01",
+  "title": "The IRA home rebates turned back on",
+  "agenda": "CLI-5",
+  "status": "decided, `DEC-2026-12-22-16`",
+  "decisions": [
+   "DEC-2026-12-22-16"
+  ],
+  "parameters": "On January 20, 2029, executive action restores the coverage DOE cut in its notices of May 29, 2026 [EV-HOU-630] [EV-HOU-631] for the Inflation Reduction Act's home rebates (secs. 50121 and 50122, HOMES and HEEHR): rebates for switching from fossil-fuel to electric heating and appliances, and the 40% share for low-income households. It uses money already appropriated, about $8.8 billion available to September 30, 2031 [EV-HOU-629], most of it already obligated to states; on a rough project reading about $5-7 billion is unspent in January 2029 (`dossiers/foundations/notes/climate-r1-booking.md`). No bill, and no cost to the goals: the baseline already spends the balances, and the action changes what they buy",
+  "eligibility": "",
+  "vehicle": [
+   {
+    "vehicle": "EXEC",
+    "kind": "executive",
+    "note": "executive action, January 20, 2029"
+   }
+  ],
+  "agency": "DOE, through the state energy offices that run the rebates",
+  "current_law": "",
+  "evidence": [
+   "EV-HOU-629",
+   "EV-HOU-630",
+   "EV-HOU-631"
+  ],
+  "sources": [],
+  "cost_source": "No cost: money already appropriated (IRA secs. 50121, 50122; DEC-2026-12-22-16)",
   "spec": "dossiers/clean-power/4-specification.md"
  },
  {
@@ -1200,6 +1348,32 @@
   "spec": "dossiers/clean-power/4-specification.md"
  },
  {
+  "id": "CLI-7N.02",
+  "title": "A bridge for flood insurance",
+  "agenda": "CLI-7N",
+  "status": "decided, `DEC-2026-12-22-21`",
+  "decisions": [
+   "DEC-2026-12-22-21"
+  ],
+  "parameters": "If the 2027-28 attempt to reauthorize the flood insurance program fails, the FY2029 full-year appropriations extend its authority to R2, which carries its debt resolution and long reauthorization (CLI-7N.01), so no policy lapses in between. No cost",
+  "eligibility": "",
+  "vehicle": [
+   {
+    "vehicle": "APPROPS",
+    "kind": "discretionary",
+    "note": "FY2029 full-year appropriations"
+   }
+  ],
+  "agency": "FEMA (NFIP)",
+  "current_law": "",
+  "evidence": [
+   "EV-CLP-608"
+  ],
+  "sources": [],
+  "cost_source": "No cost (DEC-2026-12-22-21)",
+  "spec": "dossiers/clean-power/4-specification.md"
+ },
+ {
   "id": "CLI-7C.01",
   "title": "A capped federal reinsurance facility",
   "agenda": "CLI-7C",
@@ -1259,17 +1433,18 @@
   "id": "CLI-11.01",
   "title": "Who is covered, from records already filed",
   "agenda": "CLI-11",
-  "status": "decided, memo 7 B, contractors included by Espen",
+  "status": "decided, memo 7 B, contractors included by Espen; from R1, `DEC-2026-12-22-06`",
   "decisions": [
-   "DEC-2026-11-13-06"
+   "DEC-2026-11-13-06",
+   "DEC-2026-12-22-06"
   ],
-  "parameters": "A worker who loses their job when a covered facility closes or permanently cuts its workforce, on or after January 1, 2030: coal mines; coal- and gas-fired power plants; petroleum refineries; coal and gas processing plants. Covered: the facility's employees, and workers employed by a contractor who worked at the facility for at least six of the last twelve months (working choice). A permanent cut is a WARN Act plant closing or mass layoff at the site; for a facility too small for the WARN Act, the same events by the same definitions, reported to the state. Eligibility comes from the closure notice the employer files and the payroll records for the site: the facility's owner lists its site contractors in the notice, and each contractor files its site payroll with the state within 30 days, under the same remedy as the owner (`5-delivery.md`, part 4). A contractor's worker left off a file may show coverage from their own pay stubs. No application beyond confirming the record; no means test",
+  "parameters": "A worker who loses their job when a covered facility closes or permanently cuts its workforce, on or after the day R1 is enacted (about February 2029): coal mines; coal- and gas-fired power plants; petroleum refineries; coal and gas processing plants. Covered: the facility's employees, and workers employed by a contractor who worked at the facility for at least six of the last twelve months (working choice). A permanent cut is a WARN Act plant closing or mass layoff at the site; for a facility too small for the WARN Act, the same events by the same definitions, reported to the state. Eligibility comes from the closure notice the employer files and the payroll records for the site: the facility's owner lists its site contractors in the notice, and each contractor files its site payroll with the state within 30 days, under the same remedy as the owner (`5-delivery.md`, part 4). A contractor's worker left off a file may show coverage from their own pay stubs. No application beyond confirming the record; no means test",
   "eligibility": "",
   "vehicle": [
    {
-    "vehicle": "FLOOR",
-    "kind": "authorizing",
-    "note": "the clean power and climate act (regular order)"
+    "vehicle": "R1",
+    "kind": "mandatory",
+    "note": "2029 reconciliation act (R1), about February 2029"
    }
   ],
   "agency": "Labor (ETA), with the state unemployment agencies",
@@ -1289,15 +1464,16 @@
   "agenda": "CLI-11",
   "status": "decided, memo 7 B, with Espen's parameters",
   "decisions": [
-   "DEC-2026-11-13-06"
+   "DEC-2026-11-13-06",
+   "DEC-2026-12-22-06"
   ],
   "parameters": "For two years from the job loss: *in a new job,* a top-up equal to 90% of the old hourly wage less the new hourly wage, paid for the hours actually worked, up to the old weekly schedule; *in approved training,* 90% of the old weekly pay; *otherwise,* unemployment benefits only. Unemployment benefits count toward the 90%, so no one gets more than 90% of their old pay. The old wage is capped at twice the national median wage (BLS's annual figure, about $114,000 a year in 2030 on the working assumption). No suitable-job test: any job counts. Paid monthly on the worker's statement of hours and wage with a pay stub, checked after the fact against the state's quarterly wage records",
   "eligibility": "",
   "vehicle": [
    {
-    "vehicle": "R3",
+    "vehicle": "R1",
     "kind": "mandatory",
-    "note": "FY2031 reconciliation act"
+    "note": "2029 reconciliation act (R1), about February 2029"
    }
   ],
   "agency": "Labor (ETA); state unemployment agencies pay, as Labor's agents",
@@ -1318,15 +1494,16 @@
   "agenda": "CLI-11",
   "status": "decided, memo 7 B",
   "decisions": [
-   "DEC-2026-11-13-06"
+   "DEC-2026-11-13-06",
+   "DEC-2026-12-22-06"
   ],
   "parameters": "Up to $20,000 for training from a provider on the state's existing eligible training provider list, paid through an individual training account at an American Job Center",
   "eligibility": "",
   "vehicle": [
    {
-    "vehicle": "R3",
+    "vehicle": "R1",
     "kind": "mandatory",
-    "note": "FY2031 reconciliation act"
+    "note": "2029 reconciliation act (R1), about February 2029"
    }
   ],
   "agency": "Labor (ETA), through state workforce boards",
@@ -1344,15 +1521,16 @@
   "agenda": "CLI-11",
   "status": "decided, memo 7 B",
   "decisions": [
-   "DEC-2026-11-13-06"
+   "DEC-2026-11-13-06",
+   "DEC-2026-12-22-06"
   ],
   "parameters": "A covered worker 55 or older at the job loss with a defined-benefit pension may draw it unreduced from the job loss; Treasury reimburses the plan the cost of waiving the early-retirement reduction, through the Pension Benefit Guaranty Corporation as its agent (working choice). A worker 55 or older without one may take CLI-11.02's training-level support for the full two years without enrolling in training",
   "eligibility": "",
   "vehicle": [
    {
-    "vehicle": "R3",
+    "vehicle": "R1",
     "kind": "mandatory",
-    "note": "FY2031 reconciliation act"
+    "note": "2029 reconciliation act (R1), about February 2029"
    }
   ],
   "agency": "PBGC (for Treasury); Labor",
@@ -1371,15 +1549,16 @@
   "agenda": "CLI-11",
   "status": "decided, memo 7 B, Espen's parameter",
   "decisions": [
-   "DEC-2026-11-13-06"
+   "DEC-2026-11-13-06",
+   "DEC-2026-12-22-06"
   ],
   "parameters": "Labor publishes each year, by state and facility type: workers covered, the path each took (job, training, bridge, none), the average top-up, and the hours and wages of the new jobs. If, in any year, more than half of top-up dollars go to jobs under 20 hours a week or paying under the federal poverty line for a full-time worker (working choice), Labor reports to Congress with options within 90 days. Nothing changes automatically",
   "eligibility": "",
   "vehicle": [
    {
-    "vehicle": "R3",
+    "vehicle": "R1",
     "kind": "mandatory",
-    "note": "FY2031 reconciliation act"
+    "note": "2029 reconciliation act (R1), about February 2029"
    }
   ],
   "agency": "Labor",
@@ -1397,15 +1576,16 @@
   "agenda": "CLI-11",
   "status": "decided, memo 7 B",
   "decisions": [
-   "DEC-2026-11-13-06"
+   "DEC-2026-11-13-06",
+   "DEC-2026-12-22-06"
   ],
   "parameters": "A county, school district or other local taxing unit losing property tax from a closed covered facility gets a yearly payment equal to the lost tax in the first year after closure, falling by 10 points a year to zero after ten years, measured from the assessor's last roll before closure. *Tribal governments* (decided, `DEC-2026-11-13-11`): a tribal government losing lease, royalty or tribal tax revenue from a closed covered facility on or serving its lands gets the same declining payment, measured from its average revenue from the facility in the three years before closure, as shown in its lease and royalty records (working choice). Paid through Interior: the payments-in-lieu-of-taxes office for counties, which already pays them each year, and the Bureau of Indian Affairs, which already administers tribal leases and royalty records, for tribes (working choice, `DEC-2026-11-13-08`)",
   "eligibility": "",
   "vehicle": [
    {
-    "vehicle": "R3",
+    "vehicle": "R1",
     "kind": "mandatory",
-    "note": "FY2031 reconciliation act"
+    "note": "2029 reconciliation act (R1), about February 2029"
    }
   ],
   "agency": "Interior (PILT office; BIA for tribes), for Treasury",
@@ -1426,15 +1606,16 @@
   "agenda": "CLI-11",
   "status": "decided, memo 7 B",
   "decisions": [
-   "DEC-2026-11-13-06"
+   "DEC-2026-11-13-06",
+   "DEC-2026-12-22-06"
   ],
   "parameters": "The Federal Financing Bank buys ratepayer-backed bonds that a state commission approves to refinance a retiring coal plant's remaining book value, at Treasury's rate plus a small spread, if the plant retires on a fixed date and is not mothballed, and at least a tenth of the proceeds goes to the plant's workers and community (working choice, after New Mexico's San Juan bonds)",
   "eligibility": "",
   "vehicle": [
    {
-    "vehicle": "R3",
+    "vehicle": "R1",
     "kind": "mandatory",
-    "note": "FY2031 reconciliation act"
+    "note": "2029 reconciliation act (R1), about February 2029"
    }
   ],
   "agency": "Treasury (Federal Financing Bank); state commissions",
@@ -1450,18 +1631,19 @@
   "id": "CLI-11.08",
   "title": "Paid first from the transition share",
   "agenda": "CLI-11",
-  "status": "decided, memo 7 B; point 5",
+  "status": "decided, memo 7 B; point 5; from R1, `DEC-2026-12-22-06`",
   "decisions": [
    "DEC-2026-11-13-06",
-   "DEC-2026-11-13-07"
+   "DEC-2026-11-13-07",
+   "DEC-2026-12-22-06"
   ],
-  "parameters": "The guarantee's payments are drawn from the carbon price's 20% transition share before any other use; the general fund pays any shortfall. The guarantee is an entitlement: it does not depend on the share's size",
+  "parameters": "The guarantee's payments are drawn from the carbon price's 20% transition share before any other use; the general fund pays any shortfall, and pays the whole guarantee until the carbon price starts in January 2031 (`DEC-2026-12-02-06`). The guarantee is an entitlement: it does not depend on the share's size",
   "eligibility": "",
   "vehicle": [
    {
-    "vehicle": "FLOOR",
-    "kind": "authorizing",
-    "note": "the clean power and climate act (regular order)"
+    "vehicle": "R1",
+    "kind": "mandatory",
+    "note": "2029 reconciliation act (R1), about February 2029"
    }
   ],
   "agency": "Treasury",

@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "source_commit": "da08ab97b1a19b77ea7b9561fb1cf3b815b34312",
-  "source_label": "main after PR #752, December 22, 2026",
+  "source_commit": "5d093d34bc03037d72b706f496b62d77937dacb9",
+  "source_label": "main after PR #756, December 23, 2026",
   "edition_label": "Draft for review, November 26, 2026 (three families)",
   "title": "A day in 2050",
   "description": "One ordinary day in 2050 through three families, and the laws behind it: what each one does, when it starts, what it costs and where it falls short.",
@@ -229,7 +229,7 @@
         ],
         "cost": [
           "On our estimates the country spends about $491 billion a year less on health care at full scale, while households stop paying about $1.55 trillion a year in premiums and out-of-pocket costs.{c:hlt-national}",
-          "Premiums give way to a health contribution on income: 3.80% from 2035, with nothing owed by people with low incomes and the full rate only further up the income scale.{c:hc-rate} In later years the rate can move a quarter point, at most once a year, under the health fund's own rule.{c:hc-rule} It goes into the health fund and can pay only for health care, like the Medicare payroll tax it replaces.{c:health-fund}",
+          "Premiums give way to a health contribution on income: 3.80% from 2035, with nothing owed at or below 200% of poverty, rising to the full rate at 300%.{c:hc-rate} In later years the rate can move a quarter point, at most once a year, under the health fund's own rule.{c:hc-rule} It goes into the health fund and can pay only for health care, like the Medicare payroll tax it replaces.{c:health-fund}",
           "The federal budget's cost rises by far more than the country saves, because the government now pays what premiums used to. The health contribution pays part of that, and the general fund pays the rest, from the taxes in the money scene at the end of the day.{c:health-fund}"
         ],
         "limits": [
@@ -241,7 +241,7 @@
           {
             "q": "Will my taxes go up?",
             "a": [
-              "Yes, for most people. Premiums, deductibles and most copays go away, and a contribution on income takes their place, with nothing owed by people with low incomes.{c:hc-rate} Across the whole plan, on our estimates, every fifth of households below the top comes out ahead on average.{c:d3} The money scene at the end of the day shows how."
+              "Yes, for most people. Premiums, deductibles and most copays go away, and a contribution on income takes their place, with nothing owed at or below 200% of poverty.{c:hc-rate} Across the whole plan, on our estimates, every fifth of households below the top comes out ahead on average.{c:d3} The money scene at the end of the day shows how."
             ]
           },
           {
@@ -401,23 +401,21 @@
         "what_changed": [
           "Power plants and large factories pay for the carbon they put in the air, and most of the money comes back to every adult as a Climate Dividend, paid four times a year, tax-free, with the first payment going out before the price begins. There is no carbon charge on your gas bill or at the pump.{c:carbon-price}",
           "Clean power and the grid built faster: a clean electricity standard of 80% by 2035 and 100% by 2040, and a public builder for needed lines no one else will build.{c:ces}",
-          "Help with energy bills that comes to you: a credit for households already getting SNAP, SSI or energy help, with no new application.",
+          "Help with energy bills that comes to you, from the winter of 2029-30: a credit for households already getting SNAP, SSI, energy help or the food program on tribal lands, with no new application.{c:bill-credit}",
           "Money for every state and tribe to prepare for disasters, and a federal backstop for insurers in a catastrophic year.",
-          "A guarantee for workers when a mine, power plant or refinery closes: up to 90% of their old pay for two years, in a new job or in training, and lost local tax revenue replaced in full at first, then a little less each year for ten years.{c:guarantee}"
+          "A guarantee for workers when a mine, power plant or refinery closes, for closures from early 2029: up to 90% of their old pay for two years, in a new job or in training, and lost local tax revenue replaced in full at first, then a little less each year for ten years.{c:guarantee}"
         ],
         "begins": [
-          "The carbon price from January 2031, at about $36 a ton, reaching $150 by 2037.{c:carbon-price}",
-          "The bill credit from the winter of 2030-31.{c:bill-credit}",
-          "The worker guarantee for closures from 2030.{c:guarantee}"
+          "The carbon price from January 2031, at about $36 a ton, reaching $150 by 2037.{c:carbon-price}"
         ],
         "cost": [
-          "About $1.73 trillion over 2030-39 on our estimates, a little below what the plan first set aside for these purposes, and less after that, as the clean-energy credits step down under the law to nothing by 2047.{c:power-cost}{c:credits-end}",
+          "On our estimates the clean-energy credits step down under the law, and their cost falls to nothing by 2047.{c:credits-end}",
           "On our estimates the dividend is about $405 an adult in 2035, in that year's dollars; it moves with what polluters pay, and shrinks as pollution falls.{c:dividend}"
         ],
         "limits": [
           "Electricity costs somewhat more while the clean grid is built: on our estimates the average price is about a tenth higher than under current law by 2040. On the carbon price and the dividend alone, on our estimates, the lowest-income two-fifths of households come out ahead on average, nationally, though some in states that burn the most coal may be behind.{c:bills}",
-          "The clean electricity standard is a target. On our estimates the grid reaches about 73% clean power in 2035 and 87% in 2040, held back by connections to the grid, and suppliers that fall short pay a capped fee.{c:ces-model}",
-          "It does not reach the 2035 climate goal, a 61-66% cut from 2005, on its own: on our estimates carbon emissions from energy fall about 41% below 2005 by 2035.{c:emissions}",
+          "The clean electricity standard is a target. On our estimates the grid reaches about 73% clean power in 2035 and 88% in 2040, held back by connections to the grid, and suppliers that fall short pay a capped fee.{c:ces-model}",
+          "It does not reach the 2035 climate goal, a 61-66% cut from 2005, on its own: on our estimates the country's net greenhouse gases fall about 43% below 2005 by 2035.{c:emissions}",
           "The worker guarantee covers closures, not every oil and gas job."
         ],
         "questions": [
@@ -576,7 +574,7 @@
         ],
         "what_changed": [
           "The top end and corporations pay first: the corporate rate rises to 28%, the top income tax rate returns to 39.6% for the highest earners, a new 45% bracket applies to incomes in the millions, and the 2025 law's tax cuts are reversed at the top.{c:top-rows}",
-          "Premiums give way to a health contribution on income: 3.80% from 2035, with nothing owed by people with low incomes and the full rate only further up the income scale.{c:hc-rate} It replaces the Medicare payroll tax and works like it: it goes into the health fund, pays only for the health system, and is never spent on anything else in the budget. The general fund pays the rest of health's cost.{c:health-fund} A separate payroll contribution of 1.65 points funds the education fund.{c:edu}",
+          "Premiums give way to a health contribution on income: 3.80% from 2035, with nothing owed at or below 200% of poverty, rising to the full rate at 300%.{c:hc-rate} It replaces the Medicare payroll tax and works like it: it goes into the health fund, pays only for the health system, and is never spent on anything else in the budget. The general fund pays the rest of health's cost.{c:health-fund} A separate payroll contribution of 1.65 points funds the education fund.{c:edu}",
           "Spending gives way too, across the whole federal budget: programs are trimmed, the health system's own costs among them, defense is held flat after inflation after 2036 and restructured, crop insurance is reformed and a tax break for real-estate investors ends.{c:cuts}",
           "Later steps: limits on itemized deductions and a surtax on income above $100K for a single filer and $200K for a couple; and a value-added tax on what people buy of 2.88%, enacted in the 2033-34 Congress to start in 2035. Its rebate, $150 an adult for each point, goes in full to people under $60K of income ($120K for a couple) and phases out by $80K ($160K).{c:later-steps}{c:vat}",
           "Nothing new in those steps reaches the middle class before 2035, so the plan's first years are paid for by the top end, corporations and savings.{c:populist}",
@@ -615,7 +613,7 @@
           {
             "q": "Who pays?",
             "a": [
-              "Corporations and the highest earners first.{c:top-rows} Then a health contribution on income, which replaces premiums and deductibles, exempts people with low incomes, and pays only for health care.{c:hc-rate}{c:health-fund} Then savings across the rest of the federal budget, defense included.{c:cuts} From 2035, a value-added tax of 2.88% with a rebate for people below an income line.{c:vat}"
+              "Corporations and the highest earners first.{c:top-rows} Then a health contribution on income, which replaces premiums and deductibles, exempts people at or below 200% of poverty, and pays only for health care.{c:hc-rate}{c:health-fund} Then savings across the rest of the federal budget, defense included.{c:cuts} From 2035, a value-added tax of 2.88% with a rebate for people below an income line.{c:vat}"
             ]
           },
           {
@@ -750,23 +748,6 @@
         }
       ]
     },
-    "bill-credit": {
-      "basis": "decision",
-      "statement": "Bill credit for SNAP/SSI/LIHEAP households from winter 2030-31",
-      "figures": [
-        "2030-31"
-      ],
-      "sources": [
-        {
-          "path": "dossiers/clean-power/5-delivery.md",
-          "anchor": "| Winter 2030-31 | The first automatic bill credits, matched from FY2030 rolls"
-        },
-        {
-          "path": "dossiers/clean-power/4-specification.md",
-          "anchor": "A household enrolled in SNAP, SSI, LIHEAP or the Food Distribution Program on Indian Reservations"
-        }
-      ]
-    },
     "bills": {
       "basis": "estimate",
       "statement": "Average retail electricity price about a tenth higher than current law by 2040; the bottom two-fifths come out ahead on average nationally on the carbon channel (2035)",
@@ -800,7 +781,7 @@
         },
         {
           "path": "dossiers/clean-power/4-specification.md",
-          "anchor": "$25 a ton of CO2 in 2030; D7's equal steps to about $46 in 2032; equal steps to $150 in 2037"
+          "anchor": "D7's equal steps to about $46 in 2032; equal steps to $150 in 2037"
         },
         {
           "path": "dossiers/clean-power/4-specification.md",
@@ -984,14 +965,14 @@
       "figures": [
         "73%",
         "2035",
-        "87%",
+        "88%",
         "2040"
       ],
-      "statement": "The energy model reaches 73% clean power in 2035 and 87% in 2040; grid access, not price, is the limit; suppliers short of credits pay the capped payment (CLI-3A.02)",
+      "statement": "The energy model reaches 73% clean power in 2035 and 88% in 2040; grid access, not price, is the limit; suppliers short of credits pay the capped payment (CLI-3A.02)",
       "sources": [
         {
           "path": "dossiers/clean-power/7-validation.md",
-          "anchor": "The energy model (MOD-energy) reaches 73% in 2035, 87% in 2040 and 92% in 2045, because grid access, not price, is the limit"
+          "anchor": "The energy model (MOD-energy) reaches 73% in 2035, 88% in 2040 and 92% in 2045, because grid access, not price, is the limit"
         }
       ]
     },
@@ -1186,7 +1167,7 @@
       "sources": [
         {
           "path": "dossiers/clean-power/4-specification.md",
-          "anchor": "on the energy model (MOD-energy) about $120 an adult in 2030, $405 in 2035 and $486 in 2040"
+          "anchor": "$405 in 2035 and $486 in 2040"
         }
       ]
     },
@@ -1250,17 +1231,17 @@
     },
     "emissions": {
       "basis": "estimate",
-      "statement": "Energy emissions about 41% below 2005 by 2035 against a 61-66% goal",
+      "statement": "Net greenhouse gases about 43% below 2005 by 2035 on the energy model, against the 61-66% goal, which is measured in net greenhouse gases (DEC-2026-12-11-09)",
       "figures": [
         "2035",
-        "41%",
+        "43%",
         "2005",
         "61-66%"
       ],
       "sources": [
         {
           "path": "dossiers/clean-power/7-validation.md",
-          "anchor": "the decided set reaches about 41% below 2005 in energy CO2 in 2035"
+          "anchor": "the decided set reaches about 41% below 2005 in energy CO2 in 2035 and 52% in 2040**, and net greenhouse gases 43% and "
         },
         {
           "path": "dossiers/clean-power/4-specification.md",
@@ -1367,21 +1348,34 @@
         }
       ]
     },
-    "guarantee": {
+    "bill-credit": {
       "basis": "decision",
-      "statement": "Worker guarantee for closures from 2030: up to 90% of old pay for two years; tax base replaced over ten years",
+      "statement": "The automatic energy bill credit is enacted in R1 and its first credits go out in winter 2029-30 (CLI-5H.01, DEC-2026-12-22-03)",
       "figures": [
-        "90%",
-        "2030"
+        "2029-30"
       ],
       "sources": [
         {
           "path": "dossiers/clean-power/4-specification.md",
-          "anchor": "**The income guarantee: 90% for two years**"
+          "anchor": "the first credits go out in winter 2029-30"
+        }
+      ]
+    },
+    "guarantee": {
+      "basis": "decision",
+      "statement": "Worker guarantee: up to 90% of old pay for two years; tax base replaced over ten years; for closures from R1's enactment, about February 2029 (CLI-11.01, DEC-2026-12-22-06)",
+      "figures": [
+        "90%",
+        "2029"
+      ],
+      "sources": [
+        {
+          "path": "dossiers/clean-power/4-specification.md",
+          "anchor": "on or after the day R1 is enacted (about February 2029)"
         },
         {
           "path": "dossiers/clean-power/4-specification.md",
-          "anchor": "on or after January 1, 2030: coal mines; coal- and gas-fired power plants"
+          "anchor": "**The income guarantee: 90% for two years**"
         },
         {
           "path": "dossiers/clean-power/4-specification.md",
@@ -1391,15 +1385,17 @@
     },
     "hc-rate": {
       "basis": "decision",
-      "statement": "Health contribution base rate 3.80% of AGI from the January 2035 endpoint, with an exemption for low incomes",
+      "statement": "Health contribution base rate 3.80% of AGI from the January 2035 endpoint; nothing at or below 200% of poverty, phasing up to full rate at 300%",
       "figures": [
         "3.80%",
-        "2035"
+        "2035",
+        "200%",
+        "300%"
       ],
       "sources": [
         {
           "path": "dossiers/foundations/fair-financing/2-settlement.md",
-          "anchor": "From the January 2035 endpoint the base rate is 3.80% of AGI, with the exemption as decided"
+          "anchor": "From the January 2035 endpoint the base rate is 3.80% of AGI, with the exemption as decided (nothing at or below 200% of poverty, rising at one steady rate to the full base rate at 300%)"
         }
       ]
     },
@@ -1836,25 +1832,6 @@
           "anchor": "The plan begins in January 2029 (`DEC-2026-10-29-01`)"
         }
       ]
-    },
-    "power-cost": {
-      "basis": "estimate",
-      "statement": "About $1.73T over 2030-39, a little below what the budget already carried ($1.81T). The $84B in FY2040 in 6-cost.md predates #493's CLI-1 correction, so the page no longer shows it",
-      "figures": [
-        "$1.73 trillion",
-        "2030-39"
-      ],
-      "sources": [
-        {
-          "path": "dossiers/clean-power/6-cost.md",
-          "anchor": "about **$1.73 trillion over FY2030-39 and $84 billion in FY2040**"
-        },
-        {
-          "path": "dossiers/clean-power/6-cost.md",
-          "anchor": "against $1.81 trillion and $165 billion booked before"
-        }
-      ],
-      "recheck": "clean-power 6-cost.md still states $84B in FY2040 from before #493; reread when its owner restates the yearly cost"
     },
     "prek": {
       "basis": "decision",

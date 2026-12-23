@@ -56,7 +56,7 @@
         "scene": "power",
         "home": "clean-power",
         "dossier": "dossiers/clean-power/README.md",
-        "text": "A clean electricity standard of 80% by 2035 and 100% by 2040{c:ces}, and a price on carbon from power plants and large emitters from January 2031, with a dividend that can go out before the price reaches bills{c:carbon-price}: about $405 an adult in 2035, on our estimates.{c:dividend} Honestly, on our model the grid reaches about 73% clean power in 2035, short of the standard: connecting new power to the grid, not its price, is the limit.{c:ces-model} Electricity prices run about a tenth higher than under today's law by 2040, on our estimates{c:bills}, and energy emissions fall about 41% below 2005 by 2035, short of the 61-66% goal.{c:emissions}"
+        "text": "A clean electricity standard of 80% by 2035 and 100% by 2040{c:ces}, and a price on carbon from power plants and large emitters from January 2031, with a dividend that can go out before the price reaches bills{c:carbon-price}: about $405 an adult in 2035, on our estimates.{c:dividend} Honestly, on our model the grid reaches about 73% clean power in 2035, short of the standard: connecting new power to the grid, not its price, is the limit.{c:ces-model} Electricity prices run about a tenth higher than under today's law by 2040, on our estimates{c:bills}, and net greenhouse gases fall about 43% below 2005 by 2035, short of the 61-66% goal.{c:emissions}"
       },
       {
         "id": "work",
@@ -88,7 +88,7 @@
         "scene": "money",
         "home": "foundations/fair-financing",
         "dossier": "dossiers/foundations/fair-financing/README.md",
-        "text": "The corporate rate rises to 28% and the top income tax rate returns to 39.6%.{c:top-rows} Premiums give way to a health contribution on income, 3.80% from 2035 with nothing owed by people with low incomes{c:hc-rate}, which pays only for the health system.{c:health-fund} Later steps: limits on itemized deductions and a surtax of 2 points on income above $100K for a single filer and $200K for a couple{c:later-steps}, starting in 2037 with a third point added then{c:surtax}; and from 2035 a value-added tax, a tax on what people buy, of 2.88%, with a rebate for people below an income line.{c:vat} Nothing new reaches the middle class before 2035.{c:populist}",
+        "text": "The corporate rate rises to 28% and the top income tax rate returns to 39.6%.{c:top-rows} Premiums give way to a health contribution on income, 3.80% from 2035 with nothing owed at or below 200% of poverty{c:hc-rate}, which pays only for the health system.{c:health-fund} Later steps: limits on itemized deductions and a surtax of 2 points on income above $100K for a single filer and $200K for a couple{c:later-steps}, starting in 2037 with a third point added then{c:surtax}; and from 2035 a value-added tax, a tax on what people buy, of 2.88%, with a rebate for people below an income line.{c:vat} Nothing new reaches the middle class before 2035.{c:populist}",
         "level_note": "Its rates and steps are set by the financing settlement's decisions; the item register still lists its older revenue items as directions."
       },
       {

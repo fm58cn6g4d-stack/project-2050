@@ -322,7 +322,7 @@ Memos G15 to G19 are in [`memos/`](memos/README.md). Espen decided each on its o
 - **G16 B: hold R at 3.80% to FY2040,** then lower it by trigger toward 3.25% (76.2% take-home) as certified savings appear.
 - **G17 B: hold the clean-energy credits at their FY2037 level in FY2038-39 (PH-3, about $47B; step 8b's first count of $52B also picked up four other climate lines, corrected in step 9)**, with long-term care's phasing (PH-1, $262B) named as the fallback. Housing's stage 2 (PH-2) saves only $10B on top of G14 C's cap, so it is left alone.
 - **G18 D′:** G8's step-down measured against the debt goal.
-- **G19 B: from FY2037, limits on itemized deductions and a larger carbon fee first,** an AGI surtax from FY2040 if needed, and R last.
+- **G19 B: from FY2037, limits on itemized deductions and a larger carbon fee first,** an AGI surtax from FY2040 if needed, and R last. *Later:* G24 B (`DEC-2026-11-25-14`) dropped the larger carbon fee and added a rebated VAT from FY2035.
 
 **The recommended set's money in FY2040** ("held flat", R 3.80%): $461B of other money.
 - Already found:

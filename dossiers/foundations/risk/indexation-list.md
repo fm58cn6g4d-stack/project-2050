@@ -6,8 +6,8 @@ Role: every dollar amount in the specified provisions and whether its text ties 
 
 | | Indexed | Not indexed | Not stated | All |
 | --- | ---: | ---: | ---: | ---: |
-| Amounts per person, and thresholds | 63 | 11 | 140 | 214 |
-| Appropriations and totals (millions and up) | 33 | 0 | 722 | 755 |
+| Amounts per person, and thresholds | 65 | 11 | 140 | 216 |
+| Appropriations and totals (millions and up) | 34 | 0 | 733 | 767 |
 
 ## By dossier: amounts per person, and thresholds
 
@@ -16,7 +16,7 @@ Role: every dollar amount in the specified provisions and whether its text ties 
 | agenda/education | 6 | 2 | 4 |
 | agenda/transportation | 4 | 0 | 25 |
 | care | 4 | 0 | 4 |
-| clean-power | 1 | 3 | 11 |
+| clean-power | 3 | 3 | 11 |
 | foundations/democratic-renewal | 0 | 0 | 13 |
 | home | 1 | 0 | 9 |
 | immigration | 6 | 0 | 2 |
@@ -31,9 +31,9 @@ Amounts per person and thresholds whose text says they are not indexed. Each one
 | --- | --- | --- |
 | `EDU-5.05` | $500 | From tax year 2029, when the American Family Act ends the $500 credit for other dependents: a $500 credit (not indexed, as the old credit was not) for each dependent aged 19-23 enrolled at least half time, on the same terms as the old credit (in the child credit's phase-out), claimed on the retur... |
 | `EDU-5.05` | $500 | From tax year 2029, when the American Family Act ends the $500 credit for other dependents: a $500 credit (not indexed, as the old credit was not) for each dependent aged 19-23 enrolled at least half time, on the same terms as the old credit (in the child credit's phase-out), claimed on the retur... |
-| `REV-C3.01` | $1,200 | The Inflation Reduction Act's waste emissions charge (Clean Air Act sec. 136) applies from 2030, undoing the delay to 2034: $1,200 a ton of methane in 2030, $1,350 in 2031, $1,500 from 2032, not indexed, on all methane at oil and gas facilities above 25,000 tons of CO2-equivalent, with no intensi... |
-| `REV-C3.01` | $1,350 | The Inflation Reduction Act's waste emissions charge (Clean Air Act sec. 136) applies from 2030, undoing the delay to 2034: $1,200 a ton of methane in 2030, $1,350 in 2031, $1,500 from 2032, not indexed, on all methane at oil and gas facilities above 25,000 tons of CO2-equivalent, with no intensi... |
-| `REV-C3.01` | $1,500 | The Inflation Reduction Act's waste emissions charge (Clean Air Act sec. 136) applies from 2030, undoing the delay to 2034: $1,200 a ton of methane in 2030, $1,350 in 2031, $1,500 from 2032, not indexed, on all methane at oil and gas facilities above 25,000 tons of CO2-equivalent, with no intensi... |
+| `REV-C3.01` | $1,200 | The Inflation Reduction Act's waste emissions charge (Clean Air Act sec. 136) is restored in R1 (about February 2029) and charged on emissions from January 1, 2030, undoing the delay to 2034, with about ten months' notice and no retroactive charge: $1,200 a ton of methane in 2030, $1,350 in 2031,... |
+| `REV-C3.01` | $1,350 | The Inflation Reduction Act's waste emissions charge (Clean Air Act sec. 136) is restored in R1 (about February 2029) and charged on emissions from January 1, 2030, undoing the delay to 2034, with about ten months' notice and no retroactive charge: $1,200 a ton of methane in 2030, $1,350 in 2031,... |
+| `REV-C3.01` | $1,500 | The Inflation Reduction Act's waste emissions charge (Clean Air Act sec. 136) is restored in R1 (about February 2029) and charged on emissions from January 1, 2030, undoing the delay to 2034, with about ten months' notice and no retroactive charge: $1,200 a ton of methane in 2030, $1,350 in 2031,... |
 | `FAM-1.02` | $166.67 | The extra amount falls by 5% of modified AGI above $150,000 for joint returns and $112,500 for others, indexed from 2022 and rounded to $5,000 (about $180,000 and $135,000 in 2030), down to $166.67 a month a child ($2,000 a year, not indexed); the rest falls by 5% above $400,000 joint and $300,00... |
 | `FAM-1.02` | $2,000 | The extra amount falls by 5% of modified AGI above $150,000 for joint returns and $112,500 for others, indexed from 2022 and rounded to $5,000 (about $180,000 and $135,000 in 2030), down to $166.67 a month a child ($2,000 a year, not indexed); the rest falls by 5% above $400,000 joint and $300,00... |
 | `FAM-1.02` | $400,000 | The extra amount falls by 5% of modified AGI above $150,000 for joint returns and $112,500 for others, indexed from 2022 and rounded to $5,000 (about $180,000 and $135,000 in 2030), down to $166.67 a month a child ($2,000 a year, not indexed); the rest falls by 5% above $400,000 joint and $300,00... |
@@ -43,14 +43,15 @@ Amounts per person and thresholds whose text says they are not indexed. Each one
 
 ## Not stated: the list to review
 
-61 provisions carry an amount per person or a threshold with no word on indexing in its sentence. Some are indexed elsewhere in the provision or by the law they amend; the review settles each.
+62 provisions carry an amount per person or a threshold with no word on indexing in its sentence. Some are indexed elsewhere in the provision or by the law they amend; the review settles each.
 
 | Provision | Amounts |
 | --- | --- |
 | `CAP-7.05` | $17 |
 | `CLI-11.02` | $114,000 |
 | `CLI-11.03` | $20,000 |
-| `CLI-2A.01` | $120, $405, $486, $133,, $439, $492 |
+| `CLI-2A.01` | $405, $486, $439, $492 |
+| `CLI-5W.01` | $8,497 |
 | `DEM-1.07` | $0.85-1.50, $0.30-0.70, $0.55-0.82, $5.50 |
 | `EDU-5.02` | $7,395 |
 | `EDU-5.03` | $10, $10B, $0 |
@@ -106,5 +107,5 @@ Amounts per person and thresholds whose text says they are not indexed. Each one
 | `MOV-31.66` | $300,000,000 |
 | `MOV-31.67` | $2B, $300M |
 | `MOV-31.69` | $25,000 |
-| `REV-C1A.01` | $25, $46, $150 |
+| `REV-C1A.01` | $36, $25, $46, $150 |
 | `SS-5.01` | $200,000, $250,000 |

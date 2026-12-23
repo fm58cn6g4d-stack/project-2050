@@ -7,7 +7,7 @@ Role: section 5 of the transportation dossier. It says who runs each provision o
 | Agency | Runs | Provisions |
 | --- | --- | --- |
 | **Treasury (IRS)** | Fuel taxes, steps and the price pause; the clean-vehicle per-mile charge (with states, at registration); the weight-distance charge (through the fuel-tax filings carriers already make); rail diesel; account receipts and projections | MOV-29, MOV-30; division A secs. 102-104, 108, 110, 111 |
-| **FHWA** | Formula highway programs; Interstate and Bridge Renewal; fix-it-first reports and reviews; Safe System; resilience and freight set-asides; the Charging Gap Program's gap map and auctions | Division B |
+| **FHWA** | Formula highway programs; Interstate and Bridge Renewal; fix-it-first reports and reviews; Safe System; resilience and freight set-asides; the Charging Gap Program's gap map and auctions, with the charger credit's value stated in each bid (`DEC-2026-12-22-09`); Buy Clean's limits for highway materials, from published declarations, cross-referred from the clean power and climate act (MOV-31.34, `DEC-2026-12-22-10`) | Division B |
 | **FTA** | Formula and repair programs; the operating tier and its published reports; Capital Investment Grants | Division C |
 | **FRA** | Corridor development; Tier 1 gates and the readiness reserve; terminals; regional commissions; the national fleet | Division D |
 | **The Secretary of Transportation** | Certifies Tier 1 readiness for the reserve; sets joint-facility shares; publishes the yearly account report with Treasury | Division A secs. 106, 108, 109 |
@@ -21,7 +21,7 @@ Dates follow the scenario calendar (`dossiers/scenario/`): R1, the plan's first 
 
 | When | What | Notes |
 | --- | --- | --- |
-| 2027-28 (exception) | The 2028 extension (MOV-28.01): rates and fund credits to September 30, 2029; heavy-vehicle use tax to September 30, 2030; a transfer keeping both accounts solvent through FY2031 | Needs 60 votes under divided government. Without it, credits stop after September 30, 2028 [EV-MOV-004] |
+| 2027-28 (exception) | The 2028 extension (MOV-28.01): rates and fund credits to September 30, 2029; heavy-vehicle use tax to September 30, 2030 (the 2030 act carries it a year more, to September 30, 2031, MOV-30.01); a transfer keeping both accounts solvent through FY2031 | Needs 60 votes under divided government. Without it, credits stop after September 30, 2028 [EV-MOV-004] |
 | By November 2028 (preparation) | Text and CBO scores for MOV-29 ready; Treasury and DOT design the registration-based collection with states that already run road usage charges | Oregon and Utah are the partners [EV-MOV-116] [EV-MOV-119] |
 | Early 2029 | The 2029 act (MOV-29, on R1) | If no multi-year authorization is law by December 31, 2028, the contingency authorization (MOV-31.90) moves on regular order in 2029-30 |
 | October 1, 2029 | Fuel taxes indexed | |
