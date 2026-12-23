@@ -3628,8 +3628,8 @@
    "dynamic_lo": -1.32,
    "dynamic_mid": -0.37,
    "dynamic_optimistic": 0.94,
-   "gap_after_accepted": 3.01,
-   "gap_mid": 7.58
+   "gap_after_accepted": 3.03,
+   "gap_mid": 7.6
   },
   "legacy": {
    "gf": {
@@ -5492,7 +5492,6 @@
   "commit": null,
   "disclaimer": "Project 2050 analysis of the evidence: not an official score or a benefit determination. It never stands in for a CBO or JCT estimate or for an agency's decision on an individual case.",
   "inputs": {
-   "build/ledger.json": "350ed2edccba30d2884cacc720220a10fbdb279c1d1ee3ca208167c88085a731",
    "models/data/cbo/economic_economic_projections_fiscal_2026-02.csv": "b157c22a34225d153c4182e701163db837bc5129850b4375b2b01015a1833d87",
    "models/data/household/households.csv.gz": "34413c856024ff094b09856102fd85d546cd58a1d8feb8e6a6dc7658f8289c31",
    "models/data/household/spm.csv.gz": "2282c395e2c6c2e4589197be39d16cebbfb23fedaaf7bef10b4bf8399c34b6c7",
@@ -5505,6 +5504,7 @@
    "models/tools/household/keys.csv": "7237631372f0c78bbbb2e5a0b624bb184b95e29d464f16b125f59643124b7587",
    "models/tools/household/parameters.csv": "44ca6bae863a432b0fede272c99e9eb0a1de31f77de65ec782576de664bb1afa",
    "models/tools/household/plan-parameters.csv": "4032eb59f7d312be01c16f495ce92b0e7023a06d79df4b7b59cd651a80cd9d56",
+   "models/tools/household/snapshot/ledger.json": "5b20e545e9f23709bcb9c697707944d4a3190b404dd58945f4e8e9834b6d50ad",
    "models/tools/household/take-home-flags.csv.gz": "46c1bad756fdf5905b86fb6f48e2a8ca4c37b1efb318e0e17b39ce1f8233531e"
   },
   "model_id": "MOD-household",
