@@ -28,6 +28,7 @@ They are changes to policy. In short:
 
 - **Working choices:** the 2040 date, the 8 GW Midwest-PJM floor, and FERC's reassignment.
 - **Why a statute is still needed.** BAAJA requires joint planning but sets no minimum. If regions don't file, it lets FERC grant up to six more months and provides no backup planner [SRC-4622, §2103, new FPA 225(j)].
+- **Tested.** In the regional check for 2040, this layout leaves 10 GW of new gas plants to build, against 20 GW with NERC's list (27.6 GW of it falls between the check's regions, so it is also smaller) and 44 GW with no new lines. It saves about $3 billion a year. If lines cost twice as much, the check would build only 18 GW, so FERC should test each line's cost (`results.md`).
 - **What is given up.** NERC's own list has about 15 GW on Texas's borders and about 20 elsewhere. Moving 5 GW means some smaller pairs on it lose their guaranteed minimum.
 - **Agency:** FERC; NERC. **Vehicle:** the act. **Cost:** none booked; FERC is fee-funded.
 
@@ -53,6 +54,7 @@ They are changes to policy. In short:
 - **Legal footing.** Current law already says that obeying FERC interconnection and wheeling orders doesn't make a utility subject to FERC for anything else (16 U.S.C. 824(b)(2)). BAAJA leaves ERCOT out of federal siting and planning. The act would state the same promise for these lines.
 - **`CLI-10.03`, amended:** "ties between ERCOT and its neighbors stay on the list, sited in Texas under Texas law" gains "and only on the terms of CLI-10.04". Lines wholly inside ERCOT stay off the list, as now (`DEC-2026-11-13-10`).
 - **`CLI-6A.03`, amended:** the act no longer "directs" Texas's utility commission. Applying the rule becomes a condition Texas accepts with the money (part 4).
+- **Say openly:** in the check, the lines raise Texas's wholesale energy price by about 5% in 2040 because it sells more, and cut its new gas plants from 44 GW to 10. If Texas refuses, the national clean share barely changes (88.1% against 88.5%) and costs rise about $2 billion a year.
 - **Agency:** DOE; the Public Utility Commission of Texas. **Vehicle:** the act. **Cost:** none new; it uses money already booked.
 
 ## 4. Data centers bring clean power or go first (`CLI-6A.03`, amended)
@@ -65,6 +67,7 @@ They are changes to policy. In short:
 
 - **Working choices:** the 20 MW size for (b), the matching test, and all of (d).
 - **Why it is written this way.** States may already require either condition; BAAJA confirms it but doesn't require it [SRC-4622, §2107, new FPA 229(c)(1)(D)-(E)]. On October 9, 2026 FERC rejected PJM's own version, finding that it appeared to regulate retail customers, which federal law leaves to the states [SRC-4649]. So the act puts the duty on the wholesale customer and gives FERC clear authority.
+- **Tested: the two halves do different jobs.** In Texas, letting half of the new large load be turned down first cuts new gas plants from 49 GW to 28 by 2035, because those plants are storm backup. In PJM it saves none, because PJM is short of year-round energy. There, new clean supply does the work: if data centers grow fast, it cuts new gas from 50 GW to 29 (`results.md`). The rule needs both.
 - **Why "by up to all of it".** A 2026 EPRI-led study finds that 50 GW of flexible load would lose under 0.1% of its yearly energy, but in most regions would have to drop by more than 90% in at least one hour [SRC-4650].
 - **Agency:** FERC; state commissions; the Public Utility Commission of Texas under CLI-10.04. **Vehicle:** the act. **Cost:** none booked.
 
