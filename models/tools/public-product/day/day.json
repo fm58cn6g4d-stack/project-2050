@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "source_commit": "c512bbafdcc344f34fcd614081fd88309bacacac",
+  "source_commit": "5d093d34bc03037d72b706f496b62d77937dacb9",
   "source_label": "main after PR #756, December 23, 2026",
   "edition_label": "Draft for review, November 26, 2026 (three families)",
   "title": "A day in 2050",
@@ -781,7 +781,7 @@
         },
         {
           "path": "dossiers/clean-power/4-specification.md",
-          "anchor": "$25 a ton of CO2 in 2030; D7's equal steps to about $46 in 2032; equal steps to $150 in 2037"
+          "anchor": "D7's equal steps to about $46 in 2032; equal steps to $150 in 2037"
         },
         {
           "path": "dossiers/clean-power/4-specification.md",
@@ -1167,7 +1167,7 @@
       "sources": [
         {
           "path": "dossiers/clean-power/4-specification.md",
-          "anchor": "on the energy model (MOD-energy) about $120 an adult in 2030, $405 in 2035 and $486 in 2040"
+          "anchor": "$405 in 2035 and $486 in 2040"
         }
       ]
     },
@@ -1241,7 +1241,7 @@
       "sources": [
         {
           "path": "dossiers/clean-power/7-validation.md",
-          "anchor": "the decided set reaches about 41% below 2005 in energy CO2 in 2035 and 52% in 2040**, and net greenhouse gases 43% and 66% in 2035 and 2050"
+          "anchor": "the decided set reaches about 41% below 2005 in energy CO2 in 2035 and 52% in 2040**, and net greenhouse gases 43% and "
         },
         {
           "path": "dossiers/clean-power/4-specification.md",
