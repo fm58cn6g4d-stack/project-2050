@@ -12,19 +12,28 @@ SPEC = os.path.join(DOSSIER, "4-specification.md")
 OUT = os.path.join(DOSSIER, "provisions.json")
 ID = re.compile(r"^[A-Z]{2,4}-[A-Z]{0,3}\d+[A-Za-z]?\.\d{2}$")
 
+R1 = ("R1", "mandatory", "2029 reconciliation act (R1), about February 2029")
+R1REV = ("R1", "revenue", "2029 reconciliation act (R1), about February 2029")
+APPROPS = ("APPROPS", "discretionary", "FY2029 full-year appropriations")
+EXEC = ("EXEC", "executive", "executive action, January 20, 2029")
 R2 = ("R2", "mandatory", "FY2030 reconciliation act")
 R3 = ("R3", "mandatory", "FY2031 reconciliation act")
 FLOOR = ("FLOOR", "authorizing", "the clean power and climate act (regular order)")
 VEHICLE = {
     **{i: [R2] for i in ["REV-C1G.01", "REV-C1G.02", "REV-C1A.01", "REV-C1P.01", "CLI-2A.01", "CLI-2A.02", "CLI-2A.03",
                          "CLI-2A.04", "CLI-2O.01", "CLI-1A.01", "CLI-1A.02", "CLI-1A.03", "CLI-1A.04", "CLI-9.01",
-                         "CLI-10G.01", "CLI-5L.01", "CLI-5W.01", "CLI-7C.01", "CLI-7N.01", "CLI-7K.01", "CLI-13A.01",
+                         "CLI-10G.01", "CLI-7C.01", "CLI-7N.01", "CLI-7K.01", "CLI-13A.01",
                          "CLI-13F.01"]},
-    **{i: [R3] for i in ["REV-C2.01", "REV-C3.01", "CLI-5F.01", "CLI-5H.01", "CLI-5H.02", "CLI-10.01", "CLI-10.02",
-                         "CLI-11.02", "CLI-11.03", "CLI-11.04", "CLI-11.05", "CLI-11.06", "CLI-11.07"]},
+    # DEC-2026-12-22-03 to -07, -13, -18, -19: what reaches residents first rides R1
+    **{i: [R1] for i in ["CLI-5H.01", "CLI-5H.02", "CLI-5H.03", "CLI-5L.01", "CLI-5W.01", "CLI-11.01", "CLI-11.02",
+                         "CLI-11.03", "CLI-11.04", "CLI-11.05", "CLI-11.06", "CLI-11.07", "CLI-11.08"]},
+    **{i: [R1REV] for i in ["REV-C3.01", "CLI-1A.05", "CLI-1A.06"]},
+    **{i: [APPROPS] for i in ["CLI-5H.04", "CLI-7N.02"]},  # DEC-2026-12-22-17, -21
+    "CLI-5.01": [EXEC],  # DEC-2026-12-22-16
+    **{i: [R3] for i in ["REV-C2.01", "CLI-5F.01", "CLI-10.01", "CLI-10.02"]},
     **{i: [FLOOR] for i in ["CLI-3A.01", "CLI-3A.02", "CLI-3A.03", "CLI-3A.04", "CLI-4A.01", "CLI-4E.01", "CLI-4H.01",
                             "CLI-14.01", "CLI-14.02", "CLI-6A.01", "CLI-6A.02", "CLI-6A.03", "CLI-10.03", "CLI-9.02",
-                            "CLI-7.01", "CLI-8.01", "CLI-11.01", "CLI-11.08"]},
+                            "CLI-7.01", "CLI-8.01"]},
     # memo 8 D: the compliance rule rides the standard's act, the 45Q retrofit credit the credits' reconciliation act
     "CLI-4R.01": [FLOOR, R2],
     "CLI-14.03": [("FLOOR", "authorizing",
@@ -48,7 +57,17 @@ OVERRIDE = {
                       current_law="Wind and solar connections reached a record of about 36 GW in 2024; "
                                   "no federal equipment reserve or build goal",
                       cost_source="Not booked; priced with the R07-R17 packages (DEC-2026-12-04-27)"),
+    "CLI-5.01": dict(cost_source="No cost: money already appropriated (IRA secs. 50121, 50122; DEC-2026-12-22-16)"),
+    "CLI-5H.03": dict(cost_source="Not booked: pays only if the block grant's appropriation falls below the restored level"),
+    "CLI-5H.04": dict(cost_source="Booked row CLI-5HA (#753; models/bookings/climate_r1_booking.py)"),
+    "CLI-7N.02": dict(cost_source="No cost (DEC-2026-12-22-21)"),
+    "CLI-1A.05": dict(cost_source="Booked row CLI-1R1 (#753; models/bookings/climate_r1_booking.py)"),
+    "CLI-1A.06": dict(cost_source="Booked row CLI-1HC (#753; models/bookings/climate_r1_booking.py)"),
 }
+
+
+# A decision that moved a whole group of provisions, which their own status cells do not repeat.
+GROUP_DECISIONS = {"CLI-11.": "DEC-2026-12-22-06"}  # the guarantee enacted whole in R1
 
 
 def cost_source(pid):
@@ -72,6 +91,8 @@ def build():
             decs.append("DEC-2026-11-13-06")
         if re.search(r"\bpoints?\b", status):
             decs.append("DEC-2026-11-13-07")
+        decs += [d for d in re.findall(r"DEC-\d{4}-\d{2}-\d{2}-\d{2}", status) if d not in decs]
+        decs += [d for k, d in GROUP_DECISIONS.items() if pid.startswith(k) and d not in decs]
         evidence = [e.strip() for e in ev.split(",") if e.strip().startswith("EV-")]
         out.append(dict(id=pid, title=title, agenda=pid.rsplit(".", 1)[0], status=status, decisions=decs,
                         parameters=params, eligibility="",

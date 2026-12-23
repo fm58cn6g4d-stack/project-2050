@@ -1,5 +1,5 @@
 {
- "source_commit": "99b39a906e0f6d52f3ceab8aee15d17c3742e495",
+ "source_commit": "7d3730656e61a99507ba47bece717d7a4a7ac6bf",
  "blobs": {
   "dossiers/agenda/transportation/3-design.md": "ce2e0e62e5cd4cc6d76fe01e897e20f9b2eb1b66",
   "dossiers/agenda/transportation/4-specification.md": "4d3556d877c9b57d8871c0771d3127fa3242eb28",
@@ -97,9 +97,9 @@
   "dossiers/clean-power/4-specification.md#ada69896db842a49": 71,
   "dossiers/clean-power/5-delivery.md#5dffe625b4bb72bb": 72,
   "dossiers/clean-power/7-validation.md#1e4a19d43d79399a": 58,
-  "dossiers/clean-power/7-validation.md#21b65fa0f1fd0461": 13,
   "dossiers/clean-power/7-validation.md#94f1901f582b172e": 26,
   "dossiers/clean-power/7-validation.md#a959c4b0d5f9be18": 77,
+  "dossiers/clean-power/7-validation.md#d0fb295f0be2e697": 13,
   "dossiers/foundations/democratic-renewal/3-design.md#0ead82d51ce99bfe": 148,
   "dossiers/foundations/democratic-renewal/4-specification.md#0b9f11fbeb8790c9": 197,
   "dossiers/foundations/democratic-renewal/4-specification.md#222fdefd672b1f7a": 56,
