@@ -27,10 +27,10 @@ Ten-year amounts are FY2030-39 deficit effects in trillions on the unified basis
 | Regular (annual) appropriations | 27 | 27 | discretionary 27 |  |
 | Supplemental or emergency appropriations | 0 | 0 |  |  |
 | Advance appropriation | 0 | 0 |  |  |
-| Reconciliation (R1, R2, R3) | 82 | 82 | discretionary 7, mandatory 55, revenue 18, transfer 2 |  |
+| Reconciliation (R1, R2, R3) | 83 | 82 | discretionary 7, mandatory 55, revenue 19, transfer 2 |  |
 | Regular-order authorization | 33 | 33 | discretionary 8, mandatory 10, none 15 |  |
 | Not a provision (financing line or feedback) | 16 | 9 | revenue 9, none 7 |  |
-| Unknown | 84 | 38 | discretionary 2, mandatory 4, revenue 78 |  |
+| Unknown | 83 | 38 | discretionary 2, mandatory 4, revenue 77 |  |
 
 No row is modeled as a supplemental, emergency or advance appropriation: nothing in the ledger or its notes says any is (CONVENTIONS.md, section 4). The vehicle of a bill is its ledger rail; of a revenue or option row, the reconciliation package that `models/data/inputs/votes-bills.csv` assigns it to, where it does.
 
@@ -76,7 +76,7 @@ A field is `unknown` where the repository does not say. Nothing was guessed. For
 | `continues_after_2039` | 0 | none |
 | `unified` | 0 | none |
 
-For the 53 rows the model does not score, the profile fields are unknown by construction (no profile exists): category 53, vehicle 46, indexation 53, expiry 53, unified 53.
+For the 53 rows the model does not score, the profile fields are unknown by construction (no profile exists): category 53, vehicle 45, indexation 53, expiry 53, unified 53.
 
 ### Model assumptions with no statement in the ledger
 
@@ -93,8 +93,8 @@ Budget choice 3 (DEC-2026-11-08-05, `ASM-BILL-WINDOW`): plan totals and the D4 t
 
 | Vehicle | Bills | Window | Over its window ($B) | Ten years after it ($B) | FY2029 unpriced |
 | --- | --- | --- | --- | --- | --- |
-| R1 | 19 | FY2029-2038 | 3570 | 3396 | MOV-29 |
-| R2 | 40 | FY2030-2039 | 4533 | 5428 | none |
+| R1 | 23 | FY2029-2038 | 3662 | 3532 | MOV-29 |
+| R2 | 36 | FY2030-2039 | 4427 | 5289 | none |
 | R3 | 5 | FY2031-2040 | 593 | 431 | none |
 | FLOOR | 30 | FY2029-2038, FY2030-2039 | 15315 | 42011 | none |
 | APPROPS | 27 | FY2029-2038, FY2030-2039, FY2031-2040 | 639 | 956 | none |
@@ -104,10 +104,14 @@ The reconciliation bills, row by row. The Byrd rule bars a reconciliation bill f
 | Row | Vehicle | Window | Over its window ($B) | Ten years after it ($B) |
 | --- | --- | --- | --- | --- |
 | CAP-7S | R1 | FY2029-2038 | 560.0 | 0.0 |
+| CLI-11 | R1 | FY2029-2038 | 13.1 | 8.4 |
 | CLI-11R1 | R1 | FY2029-2038 | 1.6 | 0.0 |
 | CLI-1HC | R1 | FY2029-2038 | 3.0 | 0.0 |
 | CLI-1R1 | R1 | FY2029-2038 | 11.5 | 0.0 |
+| CLI-5H | R1 | FY2029-2038 | 0.0 | 97.8 |
 | CLI-5H1 | R1 | FY2029-2038 | 8.0 | 0.0 |
+| CLI-5L | R1 | FY2029-2038 | 5.4 | 20.4 |
+| CLI-5W | R1 | FY2029-2038 | 73.9 | 10.2 |
 | FAM-1 | R1 | FY2029-2038 | 1501.9 | 2065.8 |
 | FAM-1E | R1 | FY2029-2038 | 202.6 | 0.0 |
 | HLT-1 | R1 | FY2029-2038 | 86.0 | 0.0 |
@@ -126,16 +130,12 @@ The reconciliation bills, row by row. The Byrd rule bars a reconciliation bill f
 | CLI-1 | R2 | FY2030-2039 | 756.5 | 157.6 |
 | CLI-10 | R2 | FY2030-2039 | 60.0 | 0.0 |
 | CLI-10G | R2 | FY2030-2039 | 39.4 | 0.0 |
-| CLI-11 | R2 | FY2030-2039 | 14.0 | 8.5 |
 | CLI-13A | R2 | FY2030-2039 | 30.8 | 38.3 |
 | CLI-13F | R2 | FY2030-2039 | 24.6 | 0.0 |
 | CLI-2 | R2 | FY2030-2039 | 0.0 | 0.0 |
 | CLI-2O | R2 | FY2030-2039 | -83.6 | -102.1 |
 | CLI-3A | R2 | FY2030-2039 | 0.0 | 0.0 |
 | CLI-4R | R2 | FY2030-2039 | 2.0 | 18.7 |
-| CLI-5H | R2 | FY2030-2039 | 0.0 | 109.9 |
-| CLI-5L | R2 | FY2030-2039 | 7.2 | 20.3 |
-| CLI-5W | R2 | FY2030-2039 | 84.0 | 0.0 |
 | CLI-7C | R2 | FY2030-2039 | 3.4 | 4.6 |
 | CLI-7K | R2 | FY2030-2039 | 112.5 | 0.0 |
 | CLI-7N | R2 | FY2030-2039 | 2.2 | 0.0 |
