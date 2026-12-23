@@ -65,7 +65,7 @@ def all_runs(detail=('current', 'plan')):
     for f in sorted(glob.glob(OUT+'/*.json')):
         n = os.path.basename(f)[:-5]
         if n.startswith('mix'): continue
-        a, b = pack(n); S[n] = dict(nat=a['nat'], reg=a['reg'])
+        a, b = pack(n); S[n] = dict(nat=a['nat'], reg=a['reg'] if n in ('current', 'plan') else {'hold': a['reg']['hold']})
         if n.count('+')+n.count('-') <= 1 and '?' not in n: fn = n.replace('+', '_p_').replace('-', '_m_').replace('~', '_v_').replace('=', '_'); json.dump(nn(b), open(f'{W}/s/{fn}.json', 'w'), separators=(',', ':'), allow_nan=False); det.append([n, fn])
     json.dump(nn(dict(years=YR, runs=S, detail=dict(det))), open(W+'/surface.json', 'w'), separators=(',', ':'), allow_nan=False); print(len(S), 'runs', len(det), 'with detail', os.path.getsize(W+'/surface.json')//1000, 'kB')
 

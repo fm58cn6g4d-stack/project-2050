@@ -21,7 +21,7 @@ function fillFor(L, d, z) {
   const v = L.get(d, z); if (!Number.isFinite(v)) return resolved('var(--land)'); if (L.div) { const t = Math.max(-1, Math.min(1, v/L.hi)); return resolved(Math.abs(t) < .02 ? 'var(--land)' : mixc(t > 0 ? 'hydro' : 'gas', 'land', Math.abs(t)*.85)); }
   return resolved(mixc(L.c, 'land', Math.round(Math.max(0, Math.min(1, (v-L.lo)/(L.hi-L.lo)))*12)/12*.8));
 }
-function fit() { const c = $('#map'), w = c.clientWidth, h = c.clientHeight; const pad = 10; M.k = Math.min((w-2*pad)/1000, (h-2*pad)/620); M.x = (w-1000*M.k)/2; M.y = w < 600 ? 34 : (h-620*M.k)/2; draw(); }
+function fit() { const c = $('#map'), w = c.clientWidth, h = c.clientHeight; const pad = 10; M.k = Math.min((w-2*pad)/1000, (h-2*pad)/620); M.x = (w-1000*M.k)/2; M.y = w < 600 ? 64 : (h-620*M.k)/2; draw(); }
 function draw() { if (!M.raf) M.raf = requestAnimationFrame(() => { M.raf = 0; paint(); }); }
 function paint() {
   const c = $('#map'), w = c.clientWidth, h = c.clientHeight; if (!w || !M.paths || !D.det) return; const r = Math.min(devicePixelRatio || 1, 2.5); if (c.width !== Math.round(w*r)) c.width = Math.round(w*r); if (c.height !== Math.round(h*r)) c.height = Math.round(h*r);
