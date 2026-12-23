@@ -61,6 +61,7 @@ So once R1 passes, every SNAP household the credit reaches gets the HCSUA. That 
 | --- | --- | --- | --- |
 | SNAP households | 19.5M | 21.0M | 22.0M |
 | Share of no-allowance households the credit reaches | 50% | 75% | 95% |
+| Share of smaller-allowance households the credit reaches | 90% | 97% | 100% |
 | Share of the new allowance households whose benefit rises | 50% | 60% | 65% |
 | Average gain, no allowance before | $75 | $100 | $130 |
 | Average gain, smaller allowance before | $35 | $50 | $70 |
