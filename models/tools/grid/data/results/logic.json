@@ -1,0 +1,57 @@
+[
+ {
+  "n": "With every plan policy off, the settings are exactly today\u2019s law",
+  "ok": true,
+  "d": "All settings compared"
+ },
+ {
+  "n": "The carbon price is zero in 2030 and about $36 in 2031",
+  "ok": true,
+  "d": "DEC-2026-12-02-05"
+ },
+ {
+  "n": "No coal unit runs after it closes",
+  "ok": true,
+  "d": "12 runs, every year"
+ },
+ {
+  "n": "Nothing the model adds opens before it could be built",
+  "ok": true,
+  "d": "Earliest dates allow for studies, permits and construction"
+ },
+ {
+  "n": "Building never goes past the national limits",
+  "ok": true,
+  "d": "180 run-years rebuilt from the saved results; crews, turbines and wind"
+ },
+ {
+  "n": "No policy changes anything before its own start date",
+  "ok": true,
+  "d": "First year each moves power plant CO2 by more than 3 million tons, on today\u2019s law: staffing never, credits 2031, pps 2037, ccs45q 2040, gridlaw 2040, utilrules 2037, gridmoney 2033, builder 2043, delivery 2032"
+ },
+ {
+  "n": "Ordinary days are served in both base cases",
+  "ok": true,
+  "d": "unserved share of the year\u2019s demand, worst year: {'current': np.float64(0.0), 'plan': np.float64(0.0)}"
+ },
+ {
+  "n": "Supply equals demand in every zone and time step",
+  "ok": true,
+  "d": "91,520 zone and time-step balances rebuilt; the largest gap is 0.000 MW"
+ },
+ {
+  "n": "No line carries more than its limit",
+  "ok": true,
+  "d": "largest excess 0.000 MW"
+ },
+ {
+  "n": "Storage gives back no more than it took in, less losses",
+  "ok": true,
+  "d": "largest excess 0.000 MWh in a day"
+ },
+ {
+  "n": "Loosening any building limit never raises cost",
+  "ok": true,
+  "d": "Change in 2031 cost, $ billion a year: grid connections -6.75, crews 0.00, equipment 0.00, gas turbines 0.00, wind industry -1.01"
+ }
+]

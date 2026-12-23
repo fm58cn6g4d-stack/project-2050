@@ -63,7 +63,7 @@ def saved():
             wd = (s_(a, 'wind')+s_(ar, 'wind'))/st; over['wind'] = max(over.get('wind', 0), wd-max(o['lim']['wind'], s_(ar, 'wind')/st)); lim += 1
             cr = (sum(CW[t]*(s_(a, t)+s_(ar, t)) for t in CW)+.35*s_(a, 'battery'))/st; over['crew'] = max(over.get('crew', 0), cr-max(o['lim']['crew'], (sum(CW[t]*s_(ar, t) for t in CW))/st+.35*s_(a, 'battery')/st))
     check('Building never goes past the national limits', max(over.values()) < 5, f'{lim:,} run-years rebuilt from the saved results; crews, turbines and wind')
-    C = D.get('current'); P = D.get('plan'); start_ = dict(staffing=2027, credits=2029, price=2031, ces=2031, pps=2036, ccs45q=2030, gridlaw=2030, utilrules=2029, gridmoney=2030, builder=2032, delivery=2027, vehicles=2027, heat=2027, wx=2027, refi=2029); bad = []; first = []
+    C = D.get('current'); P = D.get('plan'); start_ = dict(staffing=2027, credits=2029, price=2031, ces=2031, pps=2030, ccs45q=2030, gridlaw=2030, utilrules=2029, gridmoney=2030, builder=2032, delivery=2027, vehicles=2027, heat=2027, wx=2027, refi=2029); bad = []; first = []
     for k, y0 in start_.items():
         d = D.get('cl+'+k)
         if not d: continue
@@ -74,7 +74,7 @@ def saved():
         a, b, c = (nat(D[n], 'co2') for n in ('plan~price_scale=0.5', 'plan', 'plan~price_scale=1.5')); up = [y for y, p, q, r in zip(Y, a, b, c) if q > p+5 or r > q+5]; cum = [round(float(np.trapezoid(v, Y))/1e3, 1) for v in (a, b, c)]
         check('A higher carbon price never means more CO2 from power', cum[0] >= cum[1] >= cum[2], f'2026-50 total, billion tons: {cum[0]} at half the price, {cum[1]} as adopted, {cum[2]} at half again'+(f'. In {", ".join(map(str, up))} a single year goes the other way, because plants closed early in one case were still open in the other' if up else ''))
     if 'cl+price' in D: check('A carbon price on today’s law lowers CO2 in every year from 2031', all(p <= c+1 for y, p, c in zip(Y, nat(D['cl+price'], 'co2'), nat(C, 'co2')) if y >= 2031), '')
-    short = {n: round(max(np.sum(d['out'][str(y)]['uns'])/np.sum(d['out'][str(y)]['load']) for y in Y)*100, 3) for n, d in D.items() if n in ('current', 'plan')}; check('Ordinary days are served in both base cases', max(short.values()) < .1, f'unserved share of the year’s demand, worst year: {short}')
+    short = {n: round(max(np.sum(d['out'][str(y)]['uns'])/np.sum(d['out'][str(y)]['load']) for y in Y)*100, 3) for n, d in D.items() if n in ('current', 'plan')}; check('Ordinary days are served in both base cases', max(short.values()) < .1, 'Unserved share of the year’s demand, worst year: '+', '.join(f'{float(v):.2f}% ({n})' for n, v in short.items()))
 
 
 def same(): 

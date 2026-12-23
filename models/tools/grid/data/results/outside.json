@@ -1,0 +1,22 @@
+[
+ {
+  "n": "RFF: the permitting law brings about 30% more transmission by 2041",
+  "v": "1% more here, 2040",
+  "d": "This model builds fewer lines from the law because it follows only lines between its 55 regions, holds building to the project’s yearly limit on line miles, and keeps many lines stalled over who pays. The project’s own calibration also lands at about 60% of RFF’s figure."
+ },
+ {
+  "n": "Rhodium: 1.9 to 2.6 TW-miles a year of new lines between regions with the law",
+  "v": "0.6 here; 2.3 with the plan",
+  "d": "A TW-mile is a thousand gigawatt-miles. Rhodium lets lines be built wherever they pay. Here each must clear planning, cost sharing and permits, and many stall."
+ },
+ {
+  "n": "DOE planning study: 2.1 to 2.6 times the 2020 grid by 2050",
+  "v": "2.0 times here with the plan, 1.3 under today’s law",
+  "d": "DOE’s study asks what would be cheapest with few limits. This one asks what could be built, one line at a time."
+ },
+ {
+  "n": "EIA Annual Energy Outlook 2026, 2050: about 40% gas, 20% wind, 20% solar",
+  "v": "24% gas, 26% wind, 22% solar here, today’s law",
+  "d": "This model keeps more coal (8% of power in 2050) and builds less gas, because gas plant costs here follow July 2026 quotes and turbines are scarce. EIA expects 25% to 50% more power use by 2050 across its cases; here it is 36% more."
+ }
+]
