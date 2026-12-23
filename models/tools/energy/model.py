@@ -85,7 +85,7 @@ def retro(scale):
 
 
 WORLD = {"cesAcp": P["ces_acp"], "gsTx": P["grid_statute_tx"], "wxHomes": P["weatherize_homes_m"],
-         "crYears": int(a("credit_years")), "crVehYears": int(a("vehicle_credit_years")), "retailNetCredits": True, "retailAcp": True,
+         "crYears": int(a("credit_years")), "crVehYears": int(a("vehicle_credit_years")), "retailNetCredits": True, "creditsOnce": True, "retailAcp": True, "firmBase": a("firm_base_gw"),
          "gpTx": 0.8 * a("grid_standby_scale"), "gpRecon": 15 * a("grid_standby_scale"), "gpCurt": 0.05 * a("grid_standby_scale"), "gpCost": 12 * a("grid_standby_scale"),  # the standby builder: the engine's grid program, scaled
          "fuelSpread": {k: round(v * a("fuel_spread_mult"), 4) for k, v in data.fuel_spread().items()},  # regional and plant fuel prices (HI-1): plants switch between coal and gas gradually
          # recalibrated with the spread to the engine's own 2025 targets (EIA coal output 750 TWh, power CO2 1,485 Mt): coal's running cost

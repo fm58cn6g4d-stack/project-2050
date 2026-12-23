@@ -482,7 +482,7 @@
    "id": "CLI-5H1"
   },
   {
-   "cost_mid": 0.01149,
+   "cost_mid": 0.01096,
    "id": "CLI-1R1"
   },
   {
@@ -855,11 +855,11 @@
   },
   {
    "id": "C3A",
-   "mid": 0.157
+   "mid": 0.167
   },
   {
    "id": "CXA",
-   "mid": -0.0383
+   "mid": -0.0407
   },
   {
    "id": "HCU",
@@ -943,7 +943,7 @@
   "dynamic_lo": -1.32,
   "dynamic_mid": -0.37,
   "dynamic_optimistic": 0.94,
-  "gap_after_accepted": 3.03,
-  "gap_mid": 7.6
+  "gap_after_accepted": 3.02,
+  "gap_mid": 7.59
  }
 }

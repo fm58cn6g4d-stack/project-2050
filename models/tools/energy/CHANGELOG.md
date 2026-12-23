@@ -2,6 +2,16 @@
 
 Role: the version history of `MOD-energy`, newest first, under the rule in `models/schema/README.md` ("Versions"). Status: current. The model's results of record (`results.json`) carry no results header yet, so the toolkit check cannot read their version (`rc_versioned` fails, as before); this file starts the record.
 
+## 0.3.0 (2026-12-23)
+
+Two fixes to the results of record, booked together so the figures move once.
+
+- **Fixed: the plant credits came off retail prices twice.** `capNew` already nets the solar, storage and reactor investment credits out of plant costs; `retailNetCredits` then subtracted the same credits again as cash in the year they were paid. It also subtracted the grid program's spending, the transmission credit, and fusion and hydro money, whose costs are in no retail price. With `creditsOnce`, only wind's production credit is subtracted. The plan's price in 2031 had read below current law; it is now about 0.2 cents above.
+- **Fixed: existing plants missing from firm capacity (`RF-053`).** `firmBase` adds 59 GW: hydro and other small plants at peak above their yearly average (15), pumped storage (20) and oil plants (24). The engine had started 2025 short by about that much and filled the gap with batteries. Cause and test: `dossiers/clean-power/regional/storage.md` (#767).
+- Both options are off by default and in `LEGACY_WORLD`, so the legacy reproduction is unchanged.
+- **Results of record, the decided set, before and after:** clean power 73% in both in 2035, 88% to 87% in 2040; energy CO2 41% to 40% below 2005 in 2035; net greenhouse gases 43% to 42%; retail price 14.9 to 15.5 cents in 2035 (current law 14.3 to 14.1); carbon price receipts $1,139B to $1,167B over FY2030-39; the standard's payments $157B to $167B; credits $1,030B to $1,022B; the dividend $403 to $412 an adult in 2035. Households, net on the carbon channel in 2035, lowest fifth first: +97, +82, +6, -183, -822 to +80, +62, -4, -184, -788.
+- **BAAJA runs:** the plan's 2035 clean power 74% on both paths (was 73%). The delivery model's build path (`demand_world_build.csv`) follows.
+
 ## 0.2.3 (2026-12-05)
 
 - **Fixed: the transmission response read generation replacing retired coal as load growth** (Codex on #595). The response's load pressure (`txDemand`, `pl`) now uses new electricity use only (base growth, the engine's vehicles and heat pumps, data centers); the generation that replaces retiring coal still counts toward what is built, as before. The response's ceiling, rechecked against RFF, stays at 4 points: BAAJA in current law gives +31% by 2041 at high demand (was +32%; RFF +30%) and +14% at the engine's demand (was +21%). Lever notes in `models/tools/delivery/baaja_paths.csv`.

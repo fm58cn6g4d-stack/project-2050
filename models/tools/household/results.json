@@ -3628,8 +3628,8 @@
    "dynamic_lo": -1.32,
    "dynamic_mid": -0.37,
    "dynamic_optimistic": 0.94,
-   "gap_after_accepted": 3.03,
-   "gap_mid": 7.6
+   "gap_after_accepted": 3.02,
+   "gap_mid": 7.59
   },
   "legacy": {
    "gf": {
@@ -3658,7 +3658,7 @@
      76
     ],
     "Q-G": [
-     15.76,
+     15.77,
      7.48,
      1.7,
      58
@@ -4075,7 +4075,7 @@
      76
     ],
     "Q-G": [
-     15.76,
+     15.77,
      7.48,
      1.7,
      58
@@ -5497,14 +5497,14 @@
    "models/data/household/spm.csv.gz": "2282c395e2c6c2e4589197be39d16cebbfb23fedaaf7bef10b4bf8399c34b6c7",
    "models/data/household/units.csv.gz": "931a0fa064e18cc3eed9d294b9252b6dcf2beff89381a51cc1be2344eb4794e8",
    "models/data/inputs/incidence-keys.csv": "6d2cfc48064be6a2b48e649a20964e875ced07f2c24050bbb373353965d21ee9",
-   "models/data/inputs/incidence-phase-in.csv": "2e0f2ccceb188eb63c5c72a6e56b412b0d3d9cd9c2be1bf7da2f64b50951233f",
-   "models/data/inputs/incidence-rows.csv": "e1bc05bde7d9904e726175d2dd71e53554c92b8c18382416e9b68496c4e87418",
+   "models/data/inputs/incidence-phase-in.csv": "e5b785a66cd099179efcf27068774c78c800290b01d4ed3b4de0e9728506188c",
+   "models/data/inputs/incidence-rows.csv": "d7f8cc4680c2d23f39a9a0cbb259d1b75d8f7ff6ae3b16228760ca4ef4bd34d4",
    "models/data/inputs/scenarios.json": "5877619e818d9b60ee528896f4775c028482f82e20985c57525cc004d25cdd34",
    "models/tools/household/intervals.json": "87271d7926d5e16e6cde5571a790001bacfb7086d6e2d4f095a98d55d59ccdca",
    "models/tools/household/keys.csv": "7237631372f0c78bbbb2e5a0b624bb184b95e29d464f16b125f59643124b7587",
    "models/tools/household/parameters.csv": "44ca6bae863a432b0fede272c99e9eb0a1de31f77de65ec782576de664bb1afa",
    "models/tools/household/plan-parameters.csv": "4032eb59f7d312be01c16f495ce92b0e7023a06d79df4b7b59cd651a80cd9d56",
-   "models/tools/household/snapshot/ledger.json": "5b20e545e9f23709bcb9c697707944d4a3190b404dd58945f4e8e9834b6d50ad",
+   "models/tools/household/snapshot/ledger.json": "06124c97cb052f0b8e784291a044038352b8ad2c56b03accc5cfe6a2a4f552d5",
    "models/tools/household/take-home-flags.csv.gz": "46c1bad756fdf5905b86fb6f48e2a8ca4c37b1efb318e0e17b39ce1f8233531e"
   },
   "model_id": "MOD-household",
@@ -8183,88 +8183,88 @@
     "legacy": {
      "Q1": {
       "benefit": 16406,
-      "cost": 2338,
-      "net": 14068,
-      "pct": 61.2
+      "cost": 2342,
+      "net": 14064,
+      "pct": 61.1
      },
      "Q2": {
       "benefit": 20927,
-      "cost": 7325,
-      "net": 13602,
+      "cost": 7330,
+      "net": 13597,
       "pct": 22.7
      },
      "Q3": {
       "benefit": 26216,
-      "cost": 14835,
-      "net": 11381,
+      "cost": 14842,
+      "net": 11374,
       "pct": 10.8
      },
      "Q4": {
       "benefit": 29489,
-      "cost": 24569,
-      "net": 4921,
+      "cost": 24577,
+      "net": 4912,
       "pct": 2.7
      },
      "Q5": {
       "benefit": 27731,
-      "cost": 101522,
-      "net": -73791,
+      "cost": 101533,
+      "net": -73802,
       "pct": -14.2
      },
      "Q5x": {
       "benefit": 27800,
-      "cost": 52661,
-      "net": -24861,
+      "cost": 52671,
+      "net": -24871,
       "pct": null
      },
      "T1": {
       "benefit": 26403,
-      "cost": 1029881,
-      "net": -1003478,
+      "cost": 1029902,
+      "net": -1003499,
       "pct": -23.3
      }
     },
     "model": {
      "Q1": {
       "benefit": 17041,
-      "cost": 2186,
-      "net": 14855,
-      "pct": 52.7
+      "cost": 2190,
+      "net": 14852,
+      "pct": 52.6
      },
      "Q2": {
       "benefit": 19456,
-      "cost": 6783,
-      "net": 12673,
+      "cost": 6788,
+      "net": 12668,
       "pct": 16.5
      },
      "Q3": {
       "benefit": 24290,
-      "cost": 13877,
-      "net": 10413,
+      "cost": 13884,
+      "net": 10406,
       "pct": 8.0
      },
      "Q4": {
       "benefit": 27295,
-      "cost": 23021,
-      "net": 4273,
+      "cost": 23030,
+      "net": 4265,
       "pct": 2.1
      },
      "Q5": {
       "benefit": 26890,
-      "cost": 97494,
-      "net": -70604,
+      "cost": 97504,
+      "net": -70614,
       "pct": -15.0
      },
      "Q5x": {
       "benefit": 27146,
-      "cost": 51031,
-      "net": -23885,
+      "cost": 51040,
+      "net": -23894,
       "pct": null
      },
      "T1": {
       "benefit": 22029,
-      "cost": 980303,
-      "net": -958274,
+      "cost": 980323,
+      "net": -958294,
       "pct": -60.9
      }
     }

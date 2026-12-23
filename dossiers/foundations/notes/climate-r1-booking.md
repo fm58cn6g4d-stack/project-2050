@@ -11,7 +11,7 @@ None of the five changes an existing row. All are nominal dollars by federal fis
 | Row | Decision | What it pays for | FY2029 | FY2030 | FY2031-39 | In all | Vehicle |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
 | CLI-5H1 | `-03` | The automatic bill credit's first winter, 2029-30: one more winter at the credit's added amount above LIHEAP's base | — | $8.0B | — | $8.0B | R1, mandatory |
-| CLI-1R1 | `-05` | 45Y and 48E for wind, solar and storage beginning construction after R1's enactment and finished in 2029 | — | $6.84B | $4.65B (about $0.7B a year, FY2031-37) | $11.5B | R1, tax credits |
+| CLI-1R1 | `-05` | 45Y and 48E for wind, solar and storage beginning construction after R1's enactment and finished in 2029 | — | $6.46B | $4.53B (about $0.7B a year, FY2031-37) | $11.0B (*$11.5B before MOD-energy 0.3.0, December 23*) | R1, tax credits |
 | CLI-11R1 | `-06` | The worker guarantee's 2029 cohort: closures from R1's enactment to September 2029 | $0.46B | $0.45B | $0.67B (the places' tax replacement, falling) | $1.58B | R1, mandatory |
 | CLI-5HA | `-17` | HHS's LIHEAP office rebuilt: about 30 staff, the records match, technical assistance to states and tribes | $0.021B | $0.022B | about $0.02B a year, with prices | $0.26B (FY2029-39), then on | Annual appropriations |
 | CLI-1HC | `-19` | 25C (home efficiency and heat pumps) for tax year 2029 | — | $3.0B | — | $3.0B | R1, tax credit |
