@@ -1,8 +1,8 @@
 # A regional design for the grid and energy system
 
-Role: where Project 2050's clean power plan gets built, region by region: the generation, the lines, the firm power, who builds, under which law, and when. Status: **draft proposal, December 23, 2026; not decided.** It changes no booked figure, provision or model of record. What Espen has already decided is cited by its ID; part 7 lists what is new and needs an answer. Written on the signed text of BAAJA (P.L. 119-155) [SRC-4622] and the plan as it starts on January 20, 2029.
+Role: where Project 2050's clean power plan gets built, region by region: the generation, the lines, the firm power, who builds, under which law, and when. Status: **draft, December 23, 2026. Espen answered its five questions the same day; `policy-changes.md` holds the exact policy text.** The rest is a proposal. It changes no booked figure or model of record, and the specification changes only when those answers are entered there. Written on the signed text of BAAJA (P.L. 119-155) [SRC-4622] and the plan as it starts on January 20, 2029.
 
-Files: `results.md` (the siting check's output), `regional_check.py` and `build_inputs.py` (how it was made; a design aid, not a project model).
+Files: `policy-changes.md` (the five decisions as exact changes), `results.md` (the siting check's output), `regional_check.py` and `build_inputs.py` (how it was made; a design aid, not a project model).
 
 ## 1. The design in brief
 
@@ -22,11 +22,11 @@ Files: `results.md` (the siting check's output), `regional_check.py` and `build_
 | Siting | FERC can permit interstate lines of 230 kV or more after a state's one-year clock [SRC-4622, §2101]. TVA, Bonneville and WAPA are covered; state, city and most co-op utilities are not unless they volunteer | Staff FERC to use it from day one |
 | Existing corridors | Upgrades within, and up to a quarter mile beside, existing rights-of-way skip environmental and historic review [§2102]. FERC must require grid-enhancing technology and better conductors where they pay [§2109] | Fund public and co-op utilities, which the FERC rule misses |
 | Planning between regions | Joint planning is required: rule due June 2027, filings December 2028, so first selections about 2030-31 [§2103] | **No minimum transfer amount exists in law.** `CLI-6A.01` supplies it |
-| Interconnection | One plan, one queue and a fixed fee per MW, **in RTO regions only** [§2106] | **The Southeast and the non-RTO West are left out** (ask 2) |
-| Data centers | Other customers may not carry the costs a data center adds, including generation. No size threshold; computing loads only [§2107] | Other large loads, clean supply, and Texas (ask 4). The section has no ERCOT exclusion, but whether it binds Texas's retail rates is unsettled |
-| Permits | Agencies face damages for "interference" and for treating like projects differently [§§1401-1402] | Protect the plan's own standards, and cap damages (ask 5) |
+| Interconnection | One plan, one queue and a fixed fee per MW, **in RTO regions only** [§2106] | **The Southeast and the non-RTO West are left out.** `CLI-6A.04` (new) supplies it |
+| Data centers | Other customers may not carry the costs a data center adds, including generation. No size threshold; computing loads only [§2107] | Other large loads, clean supply, and Texas (`CLI-6A.03`, amended). The section has no ERCOT exclusion, but whether it binds Texas's retail rates is unsettled |
+| Permits | Agencies face damages for "interference" and for treating like projects differently [§§1401-1402] | Protect the plan's own standards, and cap damages (`CLI-3A.03`, rewritten) |
 | Credits | Wind and solar credits ended for projects starting after July 4, 2026; storage, nuclear and geothermal continue | R1 restores them for projects that start after enactment (Espen, December 22, answer 3) |
-| Texas | Outside FERC siting and planning [§§2101, 2103] | A deal, not a mandate (ask 3) |
+| Texas | Outside FERC siting and planning [§§2101, 2103] | An offer, not a mandate (`CLI-10.04`, new) |
 
 Emergency orders keeping old plants open need a clean end. In September 2026 the D.C. Circuit rejected DOE's use of them for the Campbell coal plant [SRC-4646]. From January 2029, DOE should let them lapse unless the grid operator shows a specific shortage, and then use short, paid contracts with an end date.
 
@@ -87,7 +87,7 @@ Shares are clean power as a share of the region's own generation: 2035 from the 
 ### The East
 
 **Mid-Atlantic (PJM).** The hardest region: one-fifth of the country's demand, the most data centers, the least room. In order:
-1. *By 2029:* PJM's emergency purchase, now waiting on FERC until February 28, 2027 [SRC-4625], should count storage, demand response, nuclear uprates and surplus grid connections equally with gas. New data centers bring new supply or accept being turned down first.
+1. *By 2029:* PJM's emergency purchase, now waiting on FERC until February 28, 2027 [SRC-4625], should count storage, demand response, nuclear uprates and surplus grid connections equally with gas. New data centers bring new clean supply or accept being turned down first. PJM tried a version of this; FERC rejected it on October 9, 2026, because it appeared to regulate retail customers [SRC-4649]. PJM plans to refile in January 2027. `CLI-6A.03` gives FERC the authority it lacked.
 2. *2029-33:* upgrade conductors, connect the backlog, and add storage at retiring plants.
 3. *2033-40:* 12-20 GW from the Midwest, more offshore wind, and about 8 GW of clean firm power by 2035 and 13 GW by 2040 (nuclear restarts and new units, gas with carbon capture, geothermal where possible).
 
@@ -99,7 +99,7 @@ Any new gas plant should be carbon-capture ready and priced to run less each yea
 
 **Carolinas.** Large nuclear fleet and good solar. North Carolina just approved about 3.8 GW of new gas for 2030-33 [SRC-4641]. The standard and restored credits should shift the later units to solar, storage and nuclear uprates.
 
-**Southeast.** The planning gap. Regional planning here largely adds up each utility's own plan, a pending complaint says [SRC-4629, a party's claim]. No RTO means no BAAJA interconnection reform. Southern has 10 GW of large load contracted and says "there's a lot of gas in the plan" [SRC-4631]. The design: an independent regional planner with one queue (ask 2), without forcing an RTO.
+**Southeast.** The planning gap. Regional planning here largely adds up each utility's own plan, a pending complaint says [SRC-4629, a party's claim]. No RTO means no BAAJA interconnection reform. Southern has 10 GW of large load contracted and says "there's a lot of gas in the plan" [SRC-4631]. The design: an independent regional planner with one queue (`CLI-6A.04`), without forcing an RTO.
 
 **Tennessee Valley.** The one utility the federal government owns. Its August plan adds 7-26 GW of gas by 2040 and keeps coal running [SRC-4630]. From 2029 a new board majority, as seats open, should redo that plan to meet the standard, using the $60B bond limit (`CLI-10.02`) for storage, nuclear, solar and lines to its neighbors.
 
@@ -109,8 +109,12 @@ Any new gas plant should be carbon-capture ready and priced to run less each yea
 
 - **Puerto Rico.** Rooftop solar is already a fifth of capacity, with batteries at 171,000 sites [SRC-4642]. FEMA has paid out only $2.7B of $11.1B, and DOE cut or moved about $715M of solar aid [SRC-4643]. On day one: release obligated money, restore low-income solar, and run home batteries as one power plant.
 - **Alaska.** The Railbelt faces a Cook Inlet gas shortage [SRC-4647]. Expand Bradley Lake hydro, add a second link between its regions, wind and heat pumps. Diesel villages get wind, solar and batteries through USDA and the Denali Commission.
-- **Hawaii.** Each island stands alone, so solar, longer storage and geothermal where communities agree.
-- **Guam, the Virgin Islands, American Samoa and the Northern Marianas.** Solar with storage in place of oil, through Interior and FEMA rebuilding money. *Not researched here; a first sketch.*
+- **Hawaii.** Hawaiian Electric's islands were 37% renewable in 2025: 32% on Oahu, 57% on Hawaii Island. About 45% of its single-family homes have rooftop solar [SRC-4651]. State law asks for 100% by 2045. The live question is liquefied natural gas: state regulators sent one company's $2 billion plan back to competitive bidding in November, and talks continue [SRC-4652]. The design: storage and geothermal first; any new plant must be able to run on clean fuel and be sized as backup. No federal money for a new gas import terminal.
+- **Guam.** Solar awards total about 242 MW toward a 330 MW goal by 2028, with batteries that move power into the evening [SRC-4653]. Peak demand is 266 MW, and an efficient 198 MW oil-fired plant opened in December 2025 [SRC-4654]. Island law requires 50% renewable by 2030 and 100% by 2045 [SRC-4653]. Help pay for batteries and typhoon-hardened lines.
+- **U.S. Virgin Islands.** Two solar farms with batteries on St. Croix now supply more than 30 MW, and 35 MW more is planned for St. Thomas [SRC-4655]. Finish those and release rebuilding money.
+- **Northern Marianas.** Two super typhoons hit in 2026. Rota's grid was about 60% restored at the November report, while a solar and battery contract for all three islands nears award [SRC-4656]. Rebuild with solar, batteries and buried or hardened lines, not like for like.
+- **American Samoa.** A 25 MW solar farm with 80 MWh of batteries is planned at the airport by the end of 2027 [SRC-4657].
+- **All of them** rely on imported fuel. Use FEMA rebuilding money, Interior grants and USDA loans together, and let FEMA pay for a better system than the one that failed.
 
 ## 5. Beyond power plants
 
@@ -132,13 +136,15 @@ Any new gas plant should be carbon-capture ready and priced to run less each yea
 | **2032-35** | Southern Spirit, Grain Belt, Midwest and Plains 765 kV, Maine line; 70-140 GW a year of wind and solar; coal power ends |
 | **2035-42** | Texas border ties, Midwest-PJM-New York, new nuclear and geothermal; the last tenth |
 
-## 7. Asks for Espen
+## 7. What Espen decided
 
-1. **Weight the 35 GW minimum toward where it pays?** Recommended: yes. Keep NERC's total and storm list, but put about 20 GW on Texas's borders and let FERC raise Midwest-PJM to 12-20 GW by 2040. The alternative, NERC's list exactly, is simpler, backed by a neutral study and about as good through 2035 (9 GW of new gas against 10, for about $1 billion more a year). It already puts 15 GW on Texas's borders. Its weakness is after 2035: only 1 GW from the Midwest into PJM.
-2. **Extend BAAJA's one-queue, fixed-fee interconnection to the Southeast and non-RTO West?** Recommended: yes, through an independent planner, without requiring an RTO. It is the largest gap in the law. Utilities there will oppose it.
-3. **Offer Texas a deal instead of a mandate?** Recommended: yes. Ties are financed only if they run both ways, and the act says a tie doesn't bring ERCOT under FERC. If Texas refuses, the money goes to stage C.
-4. **Narrow the large-load rule (`CLI-6A.03`)?** Recommended: keep the 20 MW rule for non-computing loads, and for data centers add only what BAAJA lacks: new clean supply, or agreeing to be turned down first.
-5. **Rewrite `CLI-3A.03` to fit the signed law?** Recommended: yes. Keep the cap on damages, extend it to §1402 (up to 100% of construction cost, uncapped, and open to fossil projects after 2029 too), and state plainly that the clean standard and planned retirements aren't interference. `CLI-3A.04` can be retired, since the law passed.
+On December 23, 2026 Espen said yes to all five. `policy-changes.md` gives the current text, the new text, the working choices and the log entries.
+
+1. **The 35 GW minimum goes where it pays:** about 20 GW on Texas's borders, at least 8 GW between the Midwest and PJM (`CLI-6A.01`).
+2. **Faster interconnection reaches the Southeast and the non-RTO West,** with no forced market (`CLI-6A.04`, new).
+3. **Texas gets an offer, not a mandate** (`CLI-10.04`, new).
+4. **Data centers bring new clean supply or are turned down first** (`CLI-6A.03`).
+5. **Permit damages are capped, and the clean standard is protected** (`CLI-3A.03`; `CLI-3A.04` retired).
 
 ## 8. How sure this is
 
@@ -148,4 +154,4 @@ Any new gas plant should be carbon-capture ready and priced to run less each yea
 - **Without Texas's agreement,** the 2040 design still works: 36 GW of ties, 88.3% clean instead of 88.6%, about $3 billion a year more, and Texas builds its own new gas for storms.
 - **A question for the energy model.** Left free to choose, the check builds about 105-120 GW of storage by 2035, not the national model's 482. Requiring the full amount adds about 2 points of clean power and about $33 billion a year. Coarse hours and few weeks understate storage, so this isn't a finding against the plan, but MOD-energy's storage should be tested before any storage money is enlarged.
 - **Bills by region are unknown.** MOD-energy has one national price, so this design makes no regional bill claim.
-- **Sources.** Many were read as search extracts, noted in `library/catalog.csv`. BAAJA was read in its enrolled text. The Hawaii and territories lines rest on general knowledge and need sources. No entries were added to `evidence.json`; that comes with a decision to take this into the dossier.
+- **Sources.** Many were read as search extracts, noted in `library/catalog.csv`. BAAJA was read in its enrolled text. The Hawaii and territories part now has sources, but no modeling. No entries were added to `evidence.json`; that comes with a decision to take this into the dossier.
