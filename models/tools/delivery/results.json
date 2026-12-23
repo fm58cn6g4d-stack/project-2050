@@ -10929,7 +10929,7 @@
    "models/tools/delivery/baaja.py": "702bed26e861d51974a1f22ca5f29e8515a6a8c536f83b4821175e8ca5fbd285",
    "models/tools/delivery/build_paths.py": "d88befe2e97aca2cba98da5eb2d75c1121408bdb05a3b6668f9f78c98eb3a3cd",
    "models/tools/delivery/delivery_model.py": "4914754b653166f65e6e2813b979686fd08e4b513efec349ca1a0db4ddbca1f2",
-   "models/tools/delivery/delivery_run.py": "7b1e34e967a51f5ada2ed9225ae94089379ef3399afc05c64449585cb4227005",
+   "models/tools/delivery/delivery_run.py": "e3f37d0dba6cc092ada7fbfad590e036554791dd446e6ad98233cf7ddfdbdedf",
    "models/tools/delivery/demand_world.py": "7f0c27f66cb4d5fae424a6c5f9b3e633c6e5a802091951272c73879966e973d0",
    "models/tools/delivery/economy.py": "e8923fcd7f16f356077c662554c2743cc077ca53e804d73f4d304b2d35f1a447",
    "models/tools/delivery/institutions.py": "70247fbebe10af0ac5524a313c9a2e244958efb25eec88a715da611c00dd536d"
@@ -10945,7 +10945,7 @@
    "models/tools/delivery/baaja_agencies.csv": "0d232b1105b6afb14366619382f1a05ab036d6579dfc428e7d170d1269640857",
    "models/tools/delivery/baaja_paths.csv": "983f257f52e86fa380f8d7f33cf230447738aa25c3a16bbfd8740a2bf4c207c2",
    "models/tools/delivery/build_paths.csv": "c7cb2f6c1d75d9ba4c8ecb499522b1f5ec40092584075c1b0187f676d6349a7b",
-   "models/tools/delivery/change_events.csv": "261a1bee4087f4182673ee2014f5f41c18e2a9a868567e0f418f42c287799e87",
+   "models/tools/delivery/change_events.csv": "5dcd3528335495b7c5039a36bf447404f2c9376b4a44a5124fbb6d3cb054a963",
    "models/tools/delivery/demand_world_build.csv": "5cb1609e063fe259197e41a54c878cdee6ccce9fa48cf9f4e9388413936e3fa0",
    "models/tools/delivery/parameters.csv": "73b65f7a73b86e0ca385170354438f3e4a1f90f2da01e75ffe21dedb09d3d2cb",
    "models/tools/delivery/physical_limits.csv": "ade42fbc4b226599b606361b5fcef8e8d91d30fa5b94d8abc43f6f2b8dfdc99f",
@@ -10953,7 +10953,7 @@
    "models/tools/immigration/results.json": "29c42787a7f87fdcba6f73e2e5b82fa6e45779c024baca68bf87ef73b74ceebb"
   },
   "model_id": "MOD-delivery",
-  "model_version": "0.24.0",
+  "model_version": "0.25.0",
   "price_basis": "not applicable (counts of workers)",
   "scenarios": [
    "central",
@@ -11452,7 +11452,7 @@
       "state_elections",
       "state_housing"
      ],
-     "other": 31
+     "other": 32
     },
     "2031": {
      "major": 25,
@@ -12440,6 +12440,7 @@
         "CLI-2A.01 to .04: First Climate Dividend: one-time payment through the 2020-21 economic impact payment process (new program)",
         "IMM-1.06, 1.11, 6.06: IRS yes-or-no residence answers from filing records; back-tax instalment plans (new system)",
         "LAB-5.01: Small-business wage credit: new claim line on Form 941 (three step years) (new system)",
+        "MOV-30: Rail diesel tax begins at its first rates on the excise return (new rule)",
         "DEM-1.02: IRS becomes a voter registration agency (passes citizen-of-voting-age record to states) (new system)",
         "no ID: Wealth tax: first valuation December 31, 2029; first payment April 2030 (new program)",
         "G11: Billionaire mark-to-market tax: first deemed realization December 31, 2029 (new program)",
@@ -12448,7 +12449,7 @@
        "every_state": 0,
        "flag": "high",
        "major": 8,
-       "other": 2
+       "other": 3
       },
       "2031": {
        "events": [

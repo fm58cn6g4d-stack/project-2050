@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-delivery`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.25.0 (2026-12-23)
+
+The change calendar gets back rail diesel's October 2030 start, as its own rule change for the IRS. 0.24.0 dropped it when it moved the two per-mile charges to 2031 (found by Codex on #754). No code or interface change.
+- **Results:** the IRS has one more other (not major) change in 2030. Major changes, staffing and capacity paths unchanged.
+
 ## 0.24.0 (2026-12-23)
 
 The change calendar (`change_events.csv`) follows two dates the dossiers had carried past their decisions: the clean-vehicle and weight-distance charges begin in 2031, not 2030 (`DEC-2026-12-04-19`, as booked), and housing stage 2 does not become a right in 2037 (`DEC-2026-11-24-09`), so its two events are dropped. No code or interface change.
