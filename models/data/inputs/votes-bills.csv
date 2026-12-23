@@ -45,8 +45,8 @@ RTS-1,FLOOR,0.005,0.15,0.12,0,2,0.15,0.3,no,war game: repro,Reproductive Freedom
 RTS-3,FLOOR,0.005,0.12,0.18,0,2,0.12,0.28,no,war game: eq,Equality Act
 EXE-1,FLOOR,0.01,0.08,0.05,0,4,0.2,0.15,no,war game: wp,Executive-power guardrails
 SS-1,FLOOR,0.01,0.18,0.05,0,1,0.05,0.25,no,war game: ss,Social Security (D8 baseline)
-CLI-3,FLOOR,0.01,0.14,0.26,0,2,0.1,0.38,no,war game: ces,"The clean power and climate act: Clean Energy Standard, permitting fixes and Buy Clean (CLI-9.02, DEC-2026-12-22-10)"
-CLI-6,FLOOR,0.01,0.12,0.15,0,2,0.1,0.25,no,estimate,Grid and utility statute
+CLI-3,FLOOR,0.01,0.14,0.26,0,2,0.1,0.38,no,war game: ces,"The clean power and climate act: Clean Energy Standard, permitting fixes with the permit-damages cap (CLI-3A.03, DEC-2026-12-23-05) and Buy Clean (CLI-9.02, DEC-2026-12-22-10)"
+CLI-6,FLOOR,0.01,0.12,0.15,0,2,0.1,0.25,no,estimate,"Grid and utility statute (the interregional minimum, one-queue interconnection outside RTOs and the split large-load rule, DEC-2026-12-23-01, -02, -04)"
 CLI-7,FLOOR,0.005,0.06,0.06,0,6,0.3,0.15,no,estimate,Disaster response and flood insurance
 HOU-7,FLOOR,0.01,0.1,0.12,0,2,0.15,0.2,no,estimate,Housing floor bill (zoning conditions)
 AI-1,FLOOR,0.01,0.1,0.08,0,4,0.2,0.2,no,estimate,AI bill
