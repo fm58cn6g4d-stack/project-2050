@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-delivery`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.26.0 (2026-12-23)
+
+The change calendar (`change_events.csv`) follows the clean power delivery timeline's December 22 dates (`DEC-2026-12-22-03`, `-06`; the climate clean-up's second step): the first automatic bill credits go out in winter 2029-30, not 2030-31, and the transition guarantee covers closures from R1's enactment (about February 2029), not January 1, 2030. Every row citing `dossiers/clean-power/5-delivery.md` follows its new line numbers. No code or interface change.
+- **Results:** change load only: three major changes move from 2030 to 2029 (state LIHEAP offices, state unemployment agencies and Labor's guarantee office), so 2029 has 18 major changes and 2030 has 45; Labor becomes a high-load office in 2029 (three major changes) and is no longer raised in 2030. Staffing and capacity paths unchanged.
+
 ## 0.25.0 (2026-12-23)
 
 The change calendar gets back rail diesel's October 2030 start, as its own rule change for the IRS. 0.24.0 dropped it when it moved the two per-mile charges to 2031 (found by Codex on #754). No code or interface change.

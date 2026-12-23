@@ -1,6 +1,6 @@
 # Clean, affordable power and a prepared country: the public case
 
-Role: section 9 of the clean power dossier: a plain-language brief, messages, hard questions and a can-say list for a general reader. Status: rewritten for the climate clean-up's first step (`DEC-2026-12-22-12`), to match the decisions of December 22, 2026 (`DEC-2026-12-22-03` to `-22`) and their booking (#753); for Espen to read before it goes up. It leads with what reaches residents directly, and when (`DEC-2026-12-22-14`). Sections 1-8 do not yet carry every December 22 decision (the specification and delivery timeline catch up in the clean-up's next step), so where they lag, a figure here traces to the decision by its ID or to a booked ledger row; every number is in the source table at the end. Sources are named in plain text before each tag. Project estimates say "about" or "on our estimates"; each promise says when it starts. The plan begins in January 2029; its first budget bill, R1, passes in about February 2029 (`DEC-2026-11-28-02`).
+Role: section 9 of the clean power dossier: a plain-language brief, messages, hard questions and a can-say list for a general reader. Status: rewritten for the climate clean-up's first step (`DEC-2026-12-22-12`), to match the decisions of December 22, 2026 (`DEC-2026-12-22-03` to `-22`) and their booking (#753); for Espen to read before it goes up. It leads with what reaches residents directly, and when (`DEC-2026-12-22-14`). Sections 4-6 carry the December 22 decisions since the clean-up's second step (CLI-5H.01 to .04, CLI-5W.01, CLI-5.01, CLI-1A.05, .06, CLI-7N.02, CLI-11.01; section 5's timeline; section 6, part 1b); a figure traces to its section, the decision by its ID or a booked ledger row, and every number is in the source table at the end. Sources are named in plain text before each tag. Project estimates say "about" or "on our estimates"; each promise says when it starts. The plan begins in January 2029; its first budget bill, R1, passes in about February 2029 (`DEC-2026-11-28-02`).
 
 ## The brief
 
@@ -40,6 +40,8 @@ Role: section 9 of the clean power dossier: a plain-language brief, messages, ha
 
 The plan is budgeted as a whole. On its books, debt held by the public is 100.94% of the economy in 2056, against the goal of under 100%; Espen has accepted that overshoot for now, and it is brought back under the goal when the plan is next trimmed to fit (`DEC-2026-12-22-15`, `DEC-2026-12-22-01`). The plan's checkpoints are 112.34% in 2040 and 105.13% in 2050.
 
+On our estimates, the clean power plan as booked costs the federal government about $1.72 trillion over 2030-39 and about $75 billion in 2040, after what the carbon price and the clean power standard's payments bring in, and before the Climate Dividend, which the price pays for (section 6, part 1b). Most of it is the clean energy credits, the help with bills and homes, and disaster readiness.
+
 The December 2026 decisions that bring help forward cost about $24 billion more over 2029-39, and add about 0.07 point to debt in 2056 (#753): the bill credit's first winter about $8 billion, the clean power credits from R1 about $11.5 billion, the home credit for 2029 about $3 billion, the worker guarantee from R1 about $1.6 billion, and the rebuilt energy-help office about $20 million a year. The home rebates and the earlier Weatherization heat pumps add nothing: the rebates' money is already set aside, and the heat pumps were already paid for from 2030. The methane fee's money is already counted, at its January 2030 start.
 
 ## The case in one paragraph
@@ -60,7 +62,7 @@ Americans are paying more for power, more for insurance and more after every sto
 - **"Isn't this a carbon tax?"** It is a price on the biggest polluters: power plants and large industrial facilities, from 2031. Households pay no carbon charge of their own, and most of the money comes back to every adult, with the first payment made before the price begins.
 - **"Canada tried a carbon tax with a rebate and dropped it."** Canada dropped the charge on consumers and kept the price on large emitters (Government of Canada, 2025) [EV-CLP-310]. This plan is the part Canada kept.
 - **"Will my electric bill go up?"** Bills are already rising, before any of this plan. While the clean grid is built, the carbon price and what utilities pay when they fall short of the clean power standard show up in bills too, and as the clean energy credits step down after 2034 less of their savings reach bills. On our estimates the average price is about a tenth higher than under current law by 2040. That is why the bill credit and bill protection start first, in the winter of 2029-30, before the price begins. On our estimates, the lowest-income two-fifths of households come out ahead on average, nationally, on the price and the dividend alone, before the bill credit (section 7).
-- **"What does it cost?"** The plan is budgeted as a whole, and its debt in 2056 is 100.94% of the economy on its books, a little over its goal, an overshoot Espen accepted for now. The December decisions to bring help forward add about $24 billion over 2029-39 (see "What it costs").
+- **"What does it cost?"** On our estimates about $1.72 trillion over 2030-39, after what the price and the standard's payments bring in. The plan is budgeted as a whole, and its debt in 2056 is 100.94% of the economy on its books, a little over its goal, an overshoot Espen accepted for now. The December decisions to bring help forward add about $24 billion over 2029-39 (see "What it costs").
 - **"Why not send the Climate Dividend sooner too?"** It is paid from the carbon price, which starts in 2031. An earlier payment would be money with nothing behind it. The bill credit, which doesn't depend on the price, starts a year sooner instead.
 - **"Does it meet the climate goals?"** Not by 2035 on its own, and we say so. On our estimates it cuts the country's net greenhouse gases to about 43% below 2005 by 2035 (section 7), against a national goal of 61-66% (Congressional Research Service) [EV-CLP-116]. It puts the country on the path to net zero by 2050 and requires the government to publish the count every year.
 - **"Who pays if a hurricane overwhelms insurers?"** Insurers and premiums first. The federal backstop starts only above a once-in-a-century loss, is capped at $150 billion, and is paid back afterward (section 4).
@@ -83,7 +85,7 @@ Americans are paying more for power, more for insurance and more after every sto
 | "Home rebates turned back on from January 20, 2029, with money Congress already set aside" | An exact rebate total: how much is left in 2029 is a rough estimate |
 | "Lower-income households come out ahead on average on the price and dividend, on our estimates" | "Every family comes out ahead": the middle fifth is about even and the top two-fifths pay more than they get on the carbon channel, and households on coal- or oil-heavy grids may be behind |
 | "Puts us on the path to net zero by 2050" | "Meets the 2035 goal" |
-| "Budgeted as part of the whole plan; the help brought forward adds about $24 billion" | That it is paid for, or the November total of $1.73 trillion as today's cost: it predates the 2031 price start and later changes, and is recounted in the clean-up's next step |
+| "About $1.72 trillion over 2030-39 on our estimates, budgeted as part of the whole plan; the help brought forward adds about $24 billion" | That it is paid for on its own, or the November total of $1.73 trillion as today's cost (it predates the 2031 price start and later changes) |
 | "A guarantee for workers when a mine, plant or refinery closes, from early 2029" | That it covers every oil and gas worker: field jobs without a closure are not covered |
 | "A federal backstop for insurers above a once-in-a-century loss, capped" | "The government will cover your home" |
 
@@ -99,15 +101,15 @@ Americans are paying more for power, more for insurance and more after every sto
 | The bill credit: who, how sized, first winter, fallback | SNAP, SSI, LIHEAP, FDPIR; toward 6% of income; winter 2029-30; applications where records aren't ready | 4 (CLI-5H.01, .02); decision | Decided, `DEC-2026-12-22-03`; booked row CLI-5H1 |
 | Bill protection, and when it ends | from winter 2029-30; ends when the real average price is below its 2029 level two years running | 4 (CLI-5L.01); decision | Decided, `DEC-2026-12-22-03`; EV-CLP-001 |
 | LIHEAP restored | FY2024 real level, plus 10% in FY2029 | decisions | Decided, `DEC-2026-12-01-18`, `DEC-2026-12-01-04`; booked row RST-LIHEAP |
-| LIHEAP backstop | the credit's mandatory money rises by any shortfall | decision | Decided, `DEC-2026-12-22-04` |
-| LIHEAP office cut, then rebuilt | cut in 2025; rebuilt in the FY2029 budget, about $20 million a year | decision | EV-CLP-036; decided, `DEC-2026-12-22-17`; booked row CLI-5HA |
-| Home rebates | $8.8 billion, available to September 30, 2031; restored January 20, 2029 | decision | EV-HOU-629 to EV-HOU-631; decided, `DEC-2026-12-22-16` |
+| LIHEAP backstop | the credit's mandatory money rises by any shortfall | 4 (CLI-5H.03); decision | Decided, `DEC-2026-12-22-04` |
+| LIHEAP office cut, then rebuilt | cut in 2025; rebuilt in the FY2029 budget, about $20 million a year | 4 (CLI-5H.04); decision | EV-CLP-036; decided, `DEC-2026-12-22-17`; booked row CLI-5HA |
+| Home rebates | $8.8 billion, available to September 30, 2031; restored January 20, 2029 | 4 (CLI-5.01); decision | EV-HOU-629 to EV-HOU-631; decided, `DEC-2026-12-22-16` |
 | Home rebates left in January 2029 | about $5-7 billion | `dossiers/foundations/notes/climate-r1-booking.md` (#753) | Project estimate from award records; not yet in the evidence register (clean-up's evidence pass) |
 | Weatherization heat pumps | first installs in 2030 | 4 (CLI-5W.01); decision | Decided, `DEC-2026-12-22-18`; booked row CLI-5W (from FY2030) |
-| Home efficiency credit (25C) | ended after 2025; back for tax year 2029; at the point of sale from 2030 | decision | EV-CLP-225; decided, `DEC-2026-12-22-19`; booked row CLI-1HC |
+| Home efficiency credit (25C) | ended after 2025; back for tax year 2029; at the point of sale from 2030 | 4 (CLI-1A.06); decision | EV-CLP-225; decided, `DEC-2026-12-22-19`; booked row CLI-1HC |
 | Guarantee | 90% for two years; pension at 55; tax base, and tribal revenue, over ten years; from R1's enactment | 4 (CLI-11.02, .04, .06); decision | Decided, `DEC-2026-11-13-06`, `-11`, `DEC-2026-12-22-06`, `DEC-2026-12-02-06`; booked rows CLI-11, CLI-11R1 |
 | Wind and solar credit gap under the 2025 law | construction by July 4, 2026 or service by end-2027; storage, nuclear and geothermal kept theirs | 3 | EV-CLP-220, EV-CLP-222 |
-| Clean power credits in R1 | projects starting construction after R1 | decision | Decided, `DEC-2026-12-22-05`; booked row CLI-1R1 |
+| Clean power credits in R1 | projects starting construction after R1 | 4 (CLI-1A.05); decision | Decided, `DEC-2026-12-22-05`; booked row CLI-1R1 |
 | Methane fee | $1,200 (2030), $1,350 (2031), $1,500 from 2032; from January 1, 2030; exemption on audit; EPA's rule authorized | 4 (REV-C3.01); decisions | Decided, `DEC-2026-12-22-07`, `-13`; EV-CLP-232, EV-CLP-233 |
 | What stays in R2 | rooftop solar and batteries (25D), vehicle and charger credits (30D, 25E, 45W, 30C), tax year 2030; R2 by about January 2030 | 4 (vehicles table); 5, part 4 | Decided, `DEC-2026-12-22-20` |
 | Price path | about $36 from January 1, 2031 to $150 by 2037 | 5, part 4; 4 (REV-C1A.01) | Decided, `DEC-2026-12-02-05`; EV-CLP-700 |
@@ -115,16 +117,17 @@ Americans are paying more for power, more for insurance and more after every sto
 | Climate Dividend per adult, 2035 | about $405 (a couple about $810) | 4 (CLI-2A.01) | The energy model (MOD-energy); project estimate |
 | Standard | 80% by 2035, 100% by 2040 | 4 (CLI-3A.01) | Decided, `DEC-2026-11-13-06` |
 | Grid list and public builder | start in 2029-30 | decision | Decided, `DEC-2026-12-04-22` |
-| Flood insurance bridge | in the FY2029 budget, if not renewed in 2027-28 | decision | Decided, `DEC-2026-12-22-21`; EV-CLP-608 |
+| Flood insurance bridge | in the FY2029 budget, if not renewed in 2027-28 | 4 (CLI-7N.02); decision | Decided, `DEC-2026-12-22-21`; EV-CLP-608 |
 | Solar and wind cheaper than new gas | $40-98 and $37-99 against $51-129 a megawatt-hour | 2 (memo 2) | EV-CLP-456, EV-CLP-457 |
 | Clean investment in Republican districts | 77% | 2 | EV-CLP-208 |
 | Coal workers' lost earnings | about 1.6 years of wages | 1, 7 | EV-CLP-516 |
 | Worked example | $26 job topped up to $36 an hour | 7, part 4 (the miner); 4, Part G (the rule) | 90% of $40, the guarantee's rule |
 | Rosebud County's tax base replaced, then 10 points less a year | full in year one, over ten years | 4 (CLI-11.06); 6, part 1 | Decided, `DEC-2026-11-13-06`; EV-CLP-514 |
 | Debt in FY2056, as booked | 100.94% of GDP; the overshoot accepted for now | `models/data/debt-account.csv` (#753 row) | `python3 models/tools/goal_cost.py`; decided, `DEC-2026-12-22-15`, `DEC-2026-12-22-01`, `DEC-2026-12-20-02` |
-| Checkpoints | 112.34% (FY2040), 105.13% (FY2050) | `models/data/goals.csv` | `python3 models/tools/goal_cost.py` (#753's reset, for Espen to confirm with its label) |
+| Checkpoints | 112.34% (FY2040), 105.13% (FY2050) | `models/data/goals.csv` | `python3 models/tools/goal_cost.py` (#753's reset, confirmed by Espen's label on #753) |
 | Cost of the help brought forward | about $24 billion over FY2029-39; about +0.07 point of FY2056 debt | ledger rows CLI-5H1 ($8.0B), CLI-1R1 ($11.5B), CLI-1HC ($3.0B), CLI-11R1 ($1.6B with FY2029), CLI-5HA ($0.26B with FY2029) | #753 (debt-account row: +0.071 point) |
 | Methane fee receipts | unchanged at the January 2030 start | decision | `DEC-2026-12-22-07`, `-13` (booked receipts unchanged) |
+| The plan's clean power total, booked | about $1.72 trillion (FY2030-39), about $75 billion (FY2040) | 6, part 1b | Project arithmetic on the booked rows (`dossiers/clean-power/tools/recount.py`); not an official score |
 | The November total, not used as today's cost | $1.73 trillion (FY2030-39) | 6, part 1 | Predates `DEC-2026-12-02-05` and later bookings (`climate-inconsistencies-2026-12-17.md`, part 1 row 8) |
 | Low-income households ahead on the carbon channel | bottom two-fifths ahead on average, nationally, in 2035 | 7, part 4 | The energy model's household module |
 | Electricity price by 2040 | about a tenth above current law | 7 | The energy model; project estimate |
