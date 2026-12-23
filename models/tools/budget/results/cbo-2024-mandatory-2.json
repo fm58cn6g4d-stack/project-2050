@@ -188,7 +188,7 @@
    "models/data/inputs/scenarios.json": "5877619e818d9b60ee528896f4775c028482f82e20985c57525cc004d25cdd34",
    "models/data/inputs/settlement-paths.csv": "40d2cb6768ff2fbf5046b5e90003b5ae24065afdc46ee2e84a1934ab935d0d5f",
    "models/data/inputs/settlement.json": "a96264bd469a4470e8c570fee7d85a242881f5c3da7c687027ed4383076fe960",
-   "models/data/inputs/votes-bills.csv": "e7f284d8c64ac05b699f71127ff21edce22cbc21251935a2cb8c505806e12f30",
+   "models/data/inputs/votes-bills.csv": "1e8709cc474ace0c890641f0fd97e343d904925102e46412fb64f3bf942a49e8",
    "models/data/inputs/votes-senate.csv": "2ba0d75a064e7c62b69b3e6138374ded3aba32a1bf55f23105c9380f78423611",
    "models/tools/budget/reforms/cbo-2024-mandatory-2.json": "5b0508bcbd6813fc558e55e325c52d729cf945af49fe8fe5aac007812794d4c0"
   },

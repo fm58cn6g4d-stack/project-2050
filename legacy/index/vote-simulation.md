@@ -36,7 +36,7 @@ A package needs 50 senators plus the Vice President and gets no Republican votes
 | --- | --- | --- | --- | --- | --- | --- |
 | DEM-1: Electoral and civil-rights package | Regular order | 71% | 82% | 92% | 0% | Yes |
 | HLT-3: Public option (carries HLT-5) | Regular order | 42% | 49% | 0% | 0% | Yes |
-| CLI-6: Grid and utility statute | Regular order | 66% | 76% | 0% | 0% | No |
+| CLI-6: Grid and utility statute (the interregional minimum, one-queue interconnection outside RTOs and the split large-load rule, DEC-2026-12-23-01, -02, -04) | Regular order | 66% | 76% | 0% | 0% | No |
 | CLI-7: Disaster response and flood insurance | Regular order | 72% | 82% | 0% | 0% | Yes |
 | IMM-1: Immigration bill | Regular order | 28% | 32% | 0% | 0% | Yes |
 | AI-1: AI bill | Regular order | 70% | 80% | 0% | 0% | No |
@@ -78,9 +78,9 @@ Senators who vote against any rules change regardless (the planning case assumes
 | AI-1: AI bill | 70% | 99% | 70% | No | 0% | estimate |
 | HOU-7: Housing floor bill (zoning conditions) | 70% | 99% | 69% | Yes | 0% | estimate |
 | RTS-3: Equality Act | 69% | 98% | 68% | Yes | 0% | war game: eq |
-| CLI-6: Grid and utility statute | 67% | 99% | 66% | No | 0% | estimate |
+| CLI-6: Grid and utility statute (the interregional minimum, one-queue interconnection outside RTOs and the split large-load rule, DEC-2026-12-23-01, -02, -04) | 67% | 99% | 66% | No | 0% | estimate |
 | RTS-1: Reproductive Freedom Act | 66% | 98% | 65% | Yes | 0% | war game: repro |
-| CLI-3: The clean power and climate act: Clean Energy Standard, permitting fixes and Buy Clean (CLI-9.02, DEC-2026-12-22-10) | 65% | 95% | 61% | Yes | 0% | war game: ces |
+| CLI-3: The clean power and climate act: Clean Energy Standard, permitting fixes with the permit-damages cap (CLI-3A.03, DEC-2026-12-23-05) and Buy Clean (CLI-9.02, DEC-2026-12-22-10) | 65% | 95% | 61% | Yes | 0% | war game: ces |
 | DEM-6: Puerto Rico status | 63% | 98% | 61% | Yes | 79% | war game: pr |
 | SS-1: Social Security (D8 baseline) | 59% | 99% | 58% | Yes | 0% | war game: ss |
 | INT-1: Government ethics | 56% | 98% | 55% | Yes | 0% | war game: eth |

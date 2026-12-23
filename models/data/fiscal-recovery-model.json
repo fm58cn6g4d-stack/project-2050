@@ -20799,7 +20799,7 @@
     "models/data/inputs/ledger-dynamic.csv": "45ef0b33105a46f9977dc0a651a87f47beb8a4a1262808613e3b2c808b6b1c2d",
     "models/data/inputs/ledger-revenue.csv": "14021ee50fcb4e5923259224564c0f587330a9af1ecc63ce96a131ff5e1d462a",
     "models/data/inputs/settlement-paths.csv": "40d2cb6768ff2fbf5046b5e90003b5ae24065afdc46ee2e84a1934ab935d0d5f",
-    "models/data/inputs/votes-bills.csv": "e7f284d8c64ac05b699f71127ff21edce22cbc21251935a2cb8c505806e12f30",
+    "models/data/inputs/votes-bills.csv": "1e8709cc474ace0c890641f0fd97e343d904925102e46412fb64f3bf942a49e8",
     "models/data/inputs/votes-senate.csv": "2ba0d75a064e7c62b69b3e6138374ded3aba32a1bf55f23105c9380f78423611"
   }
 }
