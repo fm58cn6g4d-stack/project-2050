@@ -123,7 +123,7 @@ def cliffs(year=2029):
 
 # ---- The 65-cent ceiling check (INC-5.02, shared rule 2): every plan layer -------------------------------------------
 # The plan's layers on a typical family's added dollar, from the dossiers' decided designs:
-#   * payroll: the employee's 7.65%, plus paid leave's worker share (FAM-3.04: 0.3% from 2030, up to 0.55% at the
+#   * payroll: the employee's 7.65%, plus paid leave's worker share (FAM-3.04: 0.3% from 2031, up to 0.55% at the
 #     1.10% ceiling);
 #   * income tax: 2029 law, with FAM-1's child benefit in place of section 24 (`rules.afa_child_benefit`) and, for the
 #     single adult, INC-1.01's childless credit; INC-1.02 changes nothing for these families;
