@@ -45,5 +45,5 @@ The feed is DEM-1.02: every benefit point the plan creates is a voter-registrati
 
 - **Booking:** done for the per-mile move, with the R07-R17 packages (`DEC-2026-12-04-27`): FY2032 for both charges (`MOD-transportation`).
 - **The transportation dossier** carries October 1, 2031 for MOV-30's two per-mile charges, which the budget model books from FY2032 (R07-R17 stage 2 batch 5).
-- **The delivery model's change calendar** (`research/data/change_events_all.csv`) still dates MOV-30 in 2030; its owner updates it at the next model run (the model is not edited here).
+- **The delivery model's change calendar** (`research/data/change_events_all.csv`) dates MOV-30's two per-mile charges in 2031.
 - **Rail diesel** keeps October 1, 2030: the booking moved the two per-mile charges only, and the dossier follows it.

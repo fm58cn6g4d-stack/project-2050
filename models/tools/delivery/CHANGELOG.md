@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-delivery`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.23.0 (2026-12-23)
+
+The change calendar (`change_events.csv`) follows two dates the dossiers had carried past their decisions: the clean-vehicle and weight-distance charges begin in 2031, not 2030 (`DEC-2026-12-04-19`, as booked), and housing stage 2 does not become a right in 2037 (`DEC-2026-11-24-09`), so its two events are dropped. No code or interface change.
+- **Results:** change load only: the IRS's peak falls from 9 to 8 major changes in 2030, and state motor vehicle and transportation departments are no longer flagged as raised. In `findings.md`, one major change moves from 2030 to 2031 for state offices and one for federal offices. Staffing and capacity paths unchanged.
+
 ## 0.22.0 (2026-12-21)
 
 The consultation staff (`DEC-2026-12-21-04`): the whole budget the model reads carries XP-ESA-CONSULT and XP-NMFS-PERMIT, about $0.25B in FY2040, sorted in `spending_sort.csv` as public pay (the services' consultation biologists). No code or interface change.
