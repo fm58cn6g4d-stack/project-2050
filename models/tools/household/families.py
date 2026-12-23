@@ -54,7 +54,7 @@ def snap(L, f, earnings, bbce=False, shelter=0.0, other_income=0.0):
     line = fpl(L, n) / 12
     if gross > (2.0 if bbce else L["snap_gross_test"]) * line:
         return 0.0
-    std = L["snap_std"][min(max(n - 3, 0), 3)] if n >= 4 else L["snap_std"][0]
+    std = L["snap_std"][min(n, len(L["snap_std"])) - 1]  # by household size, 1 to 6 or more
     adj = gross - L["snap_earn_ded"] * earnings / 12 - std
     excess = min(max(shelter - 0.5 * adj, 0), L["snap_shelter_cap"]) if shelter else 0.0
     net = max(adj - excess, 0)

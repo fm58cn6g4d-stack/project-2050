@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-household`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.26.0 (2026-12-23)
+
+Fix: the typical families' SNAP standard deduction is read by household size (`families.py`, `snap`). Households of 4, 5 and 6 or more got the 2-, 3- and 4-person amounts. No ledger, input or interface change; no booked figure reads this calculator.
+- **Results:** one typical-family figure moves: the married couple with two children at 75% of poverty loses 31.7 cents per added dollar (was 31.6) in the current-law, marketplace and plan columns. The 65-cent ceiling check, D3, poverty and every distribution figure are unchanged.
+
 ## 0.25.0 (2026-12-21)
 
 The consultation staff (`DEC-2026-12-21-04`): the snapshot ledger carries XP-ESA-CONSULT and XP-NMFS-PERMIT (ESA consultation and NOAA Fisheries' permitting staff). They are public goods with no household key, so no household line moves. No code or interface change.
