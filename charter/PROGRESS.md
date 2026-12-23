@@ -8,13 +8,13 @@ Updated December 24, 2026, about 00:00 UTC, by the outgoing Claude lead `session
 
 | Role | Session | Title | Since |
 | --- | --- | --- | --- |
-| Lead | `session_01UQzgBvamoNJw826QvF9Rhc` (started by the outgoing lead; Most capable) | Project 2050: lead | December 24, about 00:00 UTC (handover from `session_01UQzgBt7p1foZdUrZ5ksnYp`, this PR) |
+| Lead | `session_01UQzgBumnotfzTNdzBWwfpa` (started by the outgoing lead; Most capable) | Project 2050: lead | December 24, about 00:00 UTC (handover from `session_01UQzgBt7p1foZdUrZ5ksnYp`, this PR) |
 | Reviewer | `session_01UQzgBx2n1nDrKJjmRwkBP9` | Project 2050: reviewer | December 21, about 08:08 UTC; task `trig_01WTGYupqqRyMqB44iqtGVqB` (minute 32, every three hours) |
 | Strategy | none live (`session_01UQzgBuA3EdnR7Dx4kUq1un` is archived) | | |
 
 ### Lead handoff: December 24, about 00:00 UTC
 
-The outgoing lead `session_01UQzgBt7p1foZdUrZ5ksnYp` hands over at about 570,000 tokens. The new lead, `session_01UQzgBvamoNJw826QvF9Rhc`, takes this note as its picture. Former lead `session_01UQzgBt7p1foZdUrZ5ksnYp`: December 21-23; it covered the Corps follow-ups, the December 22 decisions (#749, #752), the climate bookings (#753), the household-explorer fixes (#754-#756), the climate clean-up steps 1-4 (#758, #761-#764, #768, #769), the regional grid decisions (#760), the SNAP allowance check (#765, #766) and the farm bill's start.
+The outgoing lead `session_01UQzgBt7p1foZdUrZ5ksnYp` hands over at about 570,000 tokens. The new lead, `session_01UQzgBumnotfzTNdzBWwfpa`, takes this note as its picture (the first successor started, `session_01UQzgBvamoNJw826QvF9Rhc`, failed to start and is archived). Former lead `session_01UQzgBt7p1foZdUrZ5ksnYp`: December 21-23; it covered the Corps follow-ups, the December 22 decisions (#749, #752), the climate bookings (#753), the household-explorer fixes (#754-#756), the climate clean-up steps 1-4 (#758, #761-#764, #768, #769), the regional grid decisions (#760), the SNAP allowance check (#765, #766) and the farm bill's start.
 
 **Where we are:** stage I (wave two), the climate step's clean-up (`DEC-2026-12-22-12`). Steps 1-3 merged December 23 (#758, #761, #762, #763, #764); the regional grid design and its decisions merged (#757, #760: `DEC-2026-12-23-01` to `-05`; #768 wrote them into the clean power files). Step 4 (#769) waits on Espen's label. Booked: FY2056 debt 100.94%; checkpoints 112.34% (FY2040), 105.13% (FY2050); unchanged since #753.
 
@@ -210,6 +210,7 @@ The page artifacts are owned by Espen's account; a new lead can republish them.
 - `charter/rules-in-force.md` has a 1,200-word limit; keep decision-status notes short.
 
 **Former standing sessions** (the most recent; earlier ones are in this file's Git history):
+- Lead `session_01UQzgBt7p1foZdUrZ5ksnYp`: December 21-23. It covered the Corps follow-ups, the December 22 decisions (#749, #752), the climate bookings (#753), the household-explorer fixes (#754-#756), the climate clean-up steps 1-4 (#758, #761-#764, #768, #769), the regional grid decisions (#760), the SNAP allowance check (#765, #766), the farm bill's start and this handoff (#771). It handed over at about 570,000 tokens.
 - Reviewer `session_01UQzgBtdmKhRavHEwVMhnry`: PRs #733 to #745, December 20-21 (handed over December 21 at about 08:08 UTC, at about 488,000 tokens; its task `trig_014rRWgLtSMYoGbA8qWkqSHP` is disabled; no outstanding change requests).
 - Lead `session_01UQzgBvPdaQ1gBeqdmtAVs9`: December 20-21. It covered the #733 handover; the NIH, NSF and Corps restores and the Corps options (#734, #735); Espen's December 20 and 21 answers (#737, #739); the Corps review (#736); option C (#738); ESA consultation and NOAA Fisheries permitting (#740); the board (#741); the C43 and HS3 cards (#742); the small items (#743, #745, #744 open); one reviewer start; the scenario app's republishes (versions 29 to 31).
 - Reviewer `session_01UQzgBti9WCsQEkPhaz6rAw`: PRs #726 to #732, December 18-20 (handed over December 20 at about 17:04 UTC, at about 505,000 tokens; its task `trig_01SE3dGbRNnVoZFuBBd1d6ua` is disabled; no outstanding change requests).
