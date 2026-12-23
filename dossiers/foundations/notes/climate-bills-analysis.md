@@ -175,7 +175,7 @@ Role: a reference summary of the plan's climate policy: what it contains, which 
 
 | Sec. | Provision | What it does |
 | --- | --- | --- |
-| 501 | CLI-5W.01 | Weatherization may fund heat pumps, about 250,000 low-income homes a year from 2031 ($84B booked). |
+| 501 | CLI-5W.01 | Weatherization may fund heat pumps from 2030 (`DEC-2026-12-22-18`), about 500,000 low-income homes a year on the booked $84B, on top of the add-ons' 250,000 *(December 23)*. |
 | 502 | CLI-5L.01 | Bill protection for low- and moderate-income households, paid as part of the bill credit; it ends when real residential electricity prices are below 2029's for two years in a row, not on a fixed date. |
 
 *Title VI: Disasters and insurance*
@@ -237,7 +237,7 @@ Role: a reference summary of the plan's climate policy: what it contains, which 
 
 | Sec. | Provision | What it does |
 | --- | --- | --- |
-| 401 | CLI-11.01 | **Who is covered:** workers who lose jobs on or after January 1, 2030 when a coal mine, coal or gas power plant, refinery, or coal or gas processing plant closes or permanently cuts staff, including contractors who worked there six of the last twelve months. Eligibility comes from the employer's closure notice and payroll records. |
+| 401 | CLI-11.01 | **Who is covered:** workers who lose jobs on or after R1's enactment, about February 2029 (`DEC-2026-12-22-06`) *(December 23)*, when a coal mine, coal or gas power plant, refinery, or coal or gas processing plant closes or permanently cuts staff, including contractors who worked there six of the last twelve months. Eligibility comes from the employer's closure notice and payroll records. |
 | 402 | CLI-11.02 | **Income guarantee, two years:** in a new job, a top-up to 90% of the old hourly wage for hours worked; in training, 90% of old weekly pay; unemployment benefits count toward the 90%. Old wage capped at twice the national median. No suitable-job test. |
 | 403 | CLI-11.03 | Up to $20,000 for training through an American Job Center account. |
 | 404 | CLI-11.04 | **Pension bridge at 55:** an unreduced pension from the job loss, Treasury reimbursing the plan through PBGC; workers 55+ without a pension get training-level support for two years without enrolling. |
@@ -295,17 +295,19 @@ Role: a reference summary of the plan's climate policy: what it contains, which 
 
 | Sec. | Provision | What it does |
 | --- | --- | --- |
-| 401 | CLI-6A.01 | A statutory minimum transfer capability between neighboring regions, starting from NERC's 35 GW, enforced and if necessary planned by FERC. |
+| 401 | CLI-6A.01 | A statutory minimum of 35 GW of added transfer capability between neighboring regions by the end of 2040: about 20 GW on ERCOT's borders, only if Texas accepts the offer in sec. 405, and 15 GW elsewhere, at least 8 GW of it Midwest-PJM; FERC enforces it and writes the plan where regions don't (`DEC-2026-12-23-01`) *(December 23)*. |
 | 402 | CLI-6A.02 | Performance-based ratemaking standard for states to consider; no ratepayer-funded lobbying or advertising; governance and transparency rules for regional grid operators; cyber standards for distribution utilities. |
-| 403 | CLI-6A.03 | New loads of 20 MW or more (such as data centers) pay for the generation and wires their connection requires, in every market including ERCOT; other customers may not carry those costs. |
-| 404 | CLI-10.03 | **Public power as builder of last resort.** DOE keeps a national-interest list of lines. If no one files to build a listed line within a year, or a project slips more than a year, DOE first runs a competitive solicitation; the federal builder (TVA, Bonneville, WAPA or a new eastern transmission corporation with federal eminent domain, `DEC-2026-11-14-03`) takes it only if it is the cheapest. The list and the builder's start move into 2029-30 (`DEC-2026-12-04-22`); the dossier's delivery table still says about 2031-32 *(December 22)*. |
+| 403 | CLI-6A.03 | New loads of 20 MW or more pay for the generation and wires their connection requires; data centers also get firm service only for the part matched by new clean supply, and the rest is turned down first; ERCOT only as a condition of sec. 405's money (`DEC-2026-12-23-04`) *(December 23)*. |
+| 404 | CLI-10.03 | **Public power as builder of last resort.** DOE keeps a national-interest list of lines. If no one files to build a listed line within a year, or a project slips more than a year, DOE first runs a competitive solicitation; the federal builder (TVA, Bonneville, WAPA or a new eastern transmission corporation with federal eminent domain, `DEC-2026-11-14-03`) takes it only if it is the cheapest. The list and the builder's start move into 2029-30 (`DEC-2026-12-04-22`); the dossier's delivery table still says about 2031-32 *(December 22)*. Ties with ERCOT only on the terms of sec. 405 (`DEC-2026-12-23-03`) *(December 23)*. |
+| 405 | CLI-10.04 | **The Texas offer:** grid-tranche money for two-way ties between ERCOT and its neighbors, with Texas's commission approving the Texas part and no FERC jurisdiction over ERCOT; open 18 months, then the money goes to Midwest-Mid-Atlantic-New York lines (`DEC-2026-12-23-03`) *(December 23)*. |
+| 406 | CLI-6A.04 | One-queue, fixed-fee interconnection under BAAJA §2106's standards for transmission providers outside the regional markets, through an independent planner, with no market or RTO required (`DEC-2026-12-23-02`) *(December 23)*. |
 
-*Title V: Permitting* (one case applies)
+*Title V: Permitting*
 
 | Sec. | Provision | What it does |
 | --- | --- | --- |
-| 501 | CLI-3A.03 | **If the bipartisan permitting package has become law:** keeps its transmission siting and faster reviews, but no emissions standard, clean standard or planned retirement counts as "interference" with a permit, and damages are capped (the lesser of 10% of sunk cost or $100M a project a year). |
-| 502 | CLI-3A.04 | **If it has not:** a narrow title with FERC backstop siting for listed lines, deadlines for federal decisions on transmission and clean power, a 150-day window for court challenges, and no permit-certainty damages. |
+| 501 | CLI-3A.03 | **Limits on BAAJA's permit damages (P.L. 119-155):** its siting, faster reviews and court remedies stay; the clean standard, emissions standards, planned retirements and class-wide rules are never interference, bad faith or disparate treatment under §§1401 or 1402; money damages capped at the lesser of 10% of spending or $100M a project a year (`DEC-2026-12-23-05`) *(December 23)*. |
+| 502 | CLI-3A.04 | *Retired* (`DEC-2026-12-23-05`) *(December 23)*: it applied only if the package failed. |
 
 *Title VI: Clean industry*
 

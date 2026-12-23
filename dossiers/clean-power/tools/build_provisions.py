@@ -31,8 +31,9 @@ VEHICLE = {
     **{i: [APPROPS] for i in ["CLI-5H.04", "CLI-7N.02"]},  # DEC-2026-12-22-17, -21
     "CLI-5.01": [EXEC],  # DEC-2026-12-22-16
     **{i: [R3] for i in ["REV-C2.01", "CLI-5F.01", "CLI-10.01", "CLI-10.02"]},
-    **{i: [FLOOR] for i in ["CLI-3A.01", "CLI-3A.02", "CLI-3A.03", "CLI-3A.04", "CLI-4A.01", "CLI-4E.01", "CLI-4H.01",
-                            "CLI-14.01", "CLI-14.02", "CLI-6A.01", "CLI-6A.02", "CLI-6A.03", "CLI-10.03", "CLI-9.02",
+    **{i: [FLOOR] for i in ["CLI-3A.01", "CLI-3A.02", "CLI-3A.03", "CLI-4A.01", "CLI-4E.01", "CLI-4H.01",
+                            "CLI-14.01", "CLI-14.02", "CLI-6A.01", "CLI-6A.02", "CLI-6A.03", "CLI-6A.04", "CLI-10.03",
+                            "CLI-10.04", "CLI-9.02",
                             "CLI-7.01", "CLI-8.01"]},
     # memo 8 D: the compliance rule rides the standard's act, the 45Q retrofit credit the credits' reconciliation act
     "CLI-4R.01": [FLOOR, R2],
