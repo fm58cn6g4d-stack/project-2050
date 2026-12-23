@@ -37,7 +37,7 @@ Every one of these is a legacy working choice, not a decision of Espen's for thi
 | 9. Public case | `9-public-case.md`, with its source table | Reviewed (L2), fixes applied |
 | Milestone review | `review-milestone.md`: the L2/L3 review (#344); its fixes are #346 | Current |
 | Re-review on the energy model | `review-m4.md`: the decided set run on MOD-energy (`DEC-2026-11-13-12`), with what the booking must use | Current |
-| Regional design | `regional/README.md`: where the plan gets built, region by region, on BAAJA's signed text, with `regional/results.md` (a siting check, not a model of record) | **Draft proposal**, December 23, 2026; not decided, books nothing |
+| Regional design | `regional/README.md`: where the plan gets built, region by region, on BAAJA's signed text, with `regional/results.md` (a siting check, not a model of record) | **Draft proposal**, December 23, 2026; books nothing. Espen decided five policy questions from it the same day (`regional/policy-changes.md`) |
 
 ## Evidence and sources
 
