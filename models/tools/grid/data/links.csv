@@ -123,3 +123,4 @@ NJ,NY_NYCLI,DC,1650,1650,,127.8,,,"override: Neptune 660 MW (ReEDS), Linden VFT 
 TX_ERCOT_E,MS,DC,0,0,,645.6,,1510.8,"new corridor (Southern Spirit); DC cost about $2.34M a mile, the median of the ReEDS DC routes"
 TX_ERCOT_W,CO,DC,0,0,,710.9,,1663.5,"new corridor (NERC ITCS); DC cost about $2.34M a mile, the median of the ReEDS DC routes"
 TX_ERCOT_W,OK,DC,0,0,,492.8,,1153.1,"new corridor (NERC ITCS); DC cost about $2.34M a mile, the median of the ReEDS DC routes"
+TX_ERCOT_W,NM,DC,0,0,,396.3,,927.4,"new corridor (draft regional design, PR #757); DC cost about $2.34M a mile, the median of the ReEDS DC routes"

@@ -27,12 +27,14 @@ def named():
     return out
 
 
-def durations(p, phi, staff, kind, y):
+def durations(p, phi, staff, kind, y, texas=False, tx_permit=2.):
     """Years in each stage for a line starting in year y. phi: BAAJA's effect that year (0-1); staff: permitting staff as a share of target."""
+    tex = kind != 'inter' and texas; pc = phi if y >= 2030 else 0.       # joint plans and cost sharing between regions start about 2030 (section 2103: rule mid-2027, filings December 2028)
+    if tex: phi = 0.
     if kind == 'reconductor': d = [.5, .5, 1.5-1.2*phi, .8, 1.2, 0]                      # section 2102: no review in existing rights-of-way
     else:
-        d = [1., 2.5-1.5*phi, 5.-2.5*phi, 1., 3., 0]                                    # 2103/2106 cost sharing; 2101 and title I permits: 5 years before, 2.5 under the law at full staff (baaja_paths.csv)
-        if kind == 'inter': d[1] += 1.5-1.*phi
+        d = [1., 2.5-1.5*(0 if tex else pc if kind == 'inter' else phi), tx_permit if tex else 5.-2.5*phi, 1., 3., 0]                                    # 2103/2106 cost sharing; 2101 and title I permits: 5 years before, 2.5 under the law at full staff (baaja_paths.csv)
+        if kind == 'inter': d[1] += 1.5-1.*pc
         if p['gridlaw'] and kind == 'inter' and y >= 2030: d[1] = min(d[1], 1.)
     if p['delivery'] and y >= 2028-p['delivery_lead']: d[3] = max(.3, d[3]-.7)            # CLI-14.03: transformers and switchgear ordered early in a pool
     return d

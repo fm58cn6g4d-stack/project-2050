@@ -33,6 +33,7 @@ OFF = dict(
     gridlaw=False, gridlaw_gw=35., largeload=False, utilrules=False,
     gridmoney=False, builder=False, builder_first=2037,
     delivery=False, delivery_lead=0, vehicles=False, heat=False, wx=False, certfix=False, refi=False,
+    queue_all=False, ties='nerc', dcflex=False, coal_idle=False, conn_extra=0.,     # ideas to test, none adopted: one queue in every region, a different list of ties, data centers turning down first, idle coal closing, faster connections
     early_response=False,                        # developers and coal owners do not act on the plan before it is law
     demand='central', build='central', gas='central', capcost='central', linedelay=0)
 SWITCHES = ['baaja', 'staffing', 'credits', 'price', 'ces', 'pps', 'ccs45q', 'gridlaw', 'largeload', 'utilrules', 'gridmoney', 'builder', 'delivery', 'vehicles', 'heat', 'wx', 'certfix', 'refi']

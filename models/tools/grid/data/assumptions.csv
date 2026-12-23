@@ -39,8 +39,8 @@ coal_stick_iou,30,15,45,$/kW-yr,assumption,"How far below break-even a regulated
 coal_stick_public,40,20,60,$/kW-yr,assumption,as above for co-ops and public power
 coal_stick_refi,10,5,20,$/kW-yr,assumption,"as above once CLI-11.07's federal refinancing of the plant's debt is available"
 coal_notice,2,1,3,years,sourced,"Closure notice to closure; grid operators require 6 to 24 months"
-conn_growth_law,0.05,0.02,0.08,share a year,assumption,"Growth in what regions can connect, without BAAJA: FERC Order 2023 cluster studies against longer queues (median wait 61 months, LBNL)"
-conn_growth_baaja,0.04,0.01,0.07,share a year,assumption,"Added at full effect by BAAJA's joint planning, interconnection computing rule and grid technologies (sections 2103, 2106, 2109, 2110)"
+conn_growth_law,0.064,0.03,0.084,share a year,sourced,"Growth in what regions connect each year, before the 2026 permitting law: the national trend in capacity opened 2005-2025 (EIA-860M, batteries at half). High: the 2010-2025 trend. Low: about what the Plains and Mid-Atlantic operators managed"
+conn_growth_baaja,0.04,0.01,0.07,share a year,assumption,"Added at full effect by the law's single queue with a fixed fee (section 2106), which covers grid-operator regions only; filings are due December 2028, so it counts from 2030"
 conn_growth_money,0.02,0.01,0.04,share a year,assumption,"Added while federal grid money (CLI-10G.01, 10.01) pays for network upgrades"
 conn_growth_util,0.01,0,0.02,share a year,assumption,"Added by CLI-6A.02's shared savings for grid technologies"
 crew_2025,70,62,78,solar-equivalent GW,project,"The project's 2025 workforce ceiling (42 GW of wind and solar, demand_response.csv) plus what 2025's batteries, gas, data centers and lines used"
@@ -64,3 +64,6 @@ new_wind_derate,0.88,0.8,1.0,share,assumption,"New wind against the 2035-design 
 new_solar_derate,0.92,0.85,1.0,share,assumption,"New solar against the profiles: 2024 output was 80% of them; newer plants with larger arrays sit closer"
 cap_ccs_coal,2757,2376,3172,$/kW,project,"EPA retrofit cost for coal (models/tools/energy/assumptions.csv ccs_retrofit_capex_coal, SRC-5067)"
 ccs_hurdle,0.10,0.07,0.13,real rate,assumption,"Return owners would need on a capture retrofit, earned back over the credit's 12 years: no U.S. power plant retrofit is under construction in 2026 despite a credit of $85 a ton, and federal awards were cancelled in 2025"
+conn_baaja_other,0.25,0,0.5,share,assumption,"Share of that gain outside grid-operator regions, from faster studies and grid technology (sections 2109, 2110), which reach public utilities. None in Texas's own grid, which the law leaves out"
+tx_permit_years,2,1.5,3,years,assumption,"Time to site a line inside Texas's own grid: a state process with no federal permit, so the 2026 law does not change it"
+dc_flex_share,0.25,0.1,0.5,share,assumption,"Share of data center power use that could turn down in the worst storm days, if the 'turn down first' idea were law"

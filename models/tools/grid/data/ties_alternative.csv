@@ -1,0 +1,12 @@
+region,from_region,mw,zone_a,zone_b,note
+Texas,Plains,6000,TX_ERCOT_W,OK,"Ask 1 of the draft regional design (PR #757): about 20 GW on Texas's borders and 10 GW from the Midwest to the Mid-Atlantic. Zone pairs and splits are this model's"
+Texas,Gulf states,5000,TX_ERCOT_E,TX_MISO,as above
+Texas,Southeast,2000,TX_ERCOT_E,MS,as above
+Texas,Front Range,3000,TX_ERCOT_W,CO,as above
+Texas,Southwest,4000,TX_ERCOT_W,NM,as above
+Mid-Atlantic,Midwest,6000,IN,OH,as above
+Mid-Atlantic,Midwest,4000,IL_MISO,IL_PJM,as above
+New York,Mid-Atlantic,2000,NJ,NY_NYCLI,as above
+Florida,Georgia,1000,FL,GA,as above
+Carolinas,Georgia,1000,GA,SC,as above
+Carolinas,Mid-Atlantic,1000,NC,VA_W,as above

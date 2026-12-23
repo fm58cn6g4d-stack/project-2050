@@ -45,8 +45,8 @@ function build(sy, q, sh, C) {
     if (C.hcap[z] > 0) ix.h.push([z, i, col(0, Math.min(.35*q.hy[k], C.hcap[z]), C.hcap[z], [[bal+k, 1], [hyr+z*nc+sh.cyc[i], 1]])]);
   }
   C.links.forEach((l, j) => { const F = l.f+sy.link[j], R = l.r+sy.link[j]; for (let i = 0; i < T; i++) { const c = (l.h+.02)*W[i], a = bal+l.a*T+i, b = bal+l.b*T+i; if (F > 0) ix.f.push([j, i, 1, col(c, 0, F, [[a, -1], [b, 1-l.loss]])]); if (R > 0) ix.f.push([j, i, -1, col(c, 0, R, [[b, -1], [a, 1-l.loss]])]); } });
-  for (const [P, E, rt] of [[sy.batt, sy.batt_mwh, C.rteB], [sy.psh, sy.psh.map(x => x*10), C.rteP], [sy.ldes, sy.ldes.map(x => x*100), .45]]) {
-    const s = Math.sqrt(rt); for (let z = 0; z < N; z++) if (P[z] > .5) { const K = rows(T, () => [0, 0]); for (let i = 0; i < T; i++) { const k = bal+z*T+i; ix.c.push([z, i, col(.4*W[i], 0, P[z], [[k, -1], [K+i, -dt*s]])]); ix.d.push([z, i, col(.4*W[i], 0, P[z], [[k, 1], [K+i, dt/s]])]); col(0, 0, E[z], nxt[i] === i ? [] : [[K+i, 1], [K+nxt[i], -1]]); } }
+  for (const [P, E, rt, lng] of [[sy.batt, sy.batt_mwh, C.rteB], [sy.psh, sy.psh.map(x => x*10), C.rteP], [sy.ldes, sy.ldes.map(x => x*100), .45, nc === 1]]) {      // hundred-hour storage starts a storm week full and need not refill by its end
+    const s = Math.sqrt(rt); for (let z = 0; z < N; z++) if (P[z] > .5) { const K = rows(T, i => lng && i === 0 ? [E[z], E[z]] : [0, 0]); for (let i = 0; i < T; i++) { const k = bal+z*T+i; ix.c.push([z, i, col(.4*W[i], 0, P[z], [[k, -1], [K+i, -dt*s]])]); ix.d.push([z, i, col(.4*W[i], 0, P[z], [[k, 1], [K+i, dt/s]])]); col(0, 0, E[z], nxt[i] === i ? [] : lng && nxt[i] === 0 ? [[K+i, 1]] : [[K+i, 1], [K+nxt[i], -1]]); } }
   }
   return {ix, model: {numCols: cost.length, numRows: nr, colCost: Float64Array.from(cost), colLower: Float64Array.from(lo), colUpper: Float64Array.from(hi), rowLower: Float64Array.from(rl), rowUpper: Float64Array.from(ru), matrix: {format: 'csc', numRows: nr, numCols: cost.length, starts: Int32Array.from(st), indices: Int32Array.from(ri), values: Float64Array.from(va)}}};
 }

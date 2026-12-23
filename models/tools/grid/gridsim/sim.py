@@ -27,7 +27,7 @@ class Sim:
         s.p = {**PO.OFF, **p}; s.years = years or w.YEARS; s.log = log; s.a = {k: (float(v['value']) if p.get('sens', {}).get(k) is None else float(v[p['sens'][k]])) for k, v in w.ROWS.items()} if 'sens' in p else {k: float(v['value']) for k, v in w.ROWS.items()}
         s.phi = PO.permit_effect(p); s.staff = PO.staff_index(p); s.ccs_early = np.zeros(NZ); s.new = {t: np.zeros(NZ) for t in ('gascc', 'gasct', 'gasccs', 'nuclear', 'geo', 'ldes')}
         s.bp = np.zeros(NZ); s.be = np.zeros(NZ); s.vnew = np.zeros(len(w.BINS)); s.vcred = np.zeros(len(w.BINS)); s.pipe = {t: np.zeros(NZ) for t in ('wind', 'solar', 'offwind', 'gascc', 'gasct')}
-        s.addf = np.zeros(len(LK)); s.coal = w.COAL.copy(); s.coal['state'] = 'run'; s.coal['close'] = np.nan; s.coal['why'] = ''; s.coal['neg'] = 0; s.coal['margin'] = np.nan; s.coal['ccs_on'] = np.nan; s.coal['conv'] = False; s.coal['hist'] = [[] for _ in range(len(s.coal))]
+        s.addf = np.zeros(len(LK)); s.coal = w.COAL.copy(); s.coal['state'] = 'run'; s.coal['close'] = np.nan; s.coal['why'] = ''; s.coal['neg'] = 0; s.coal['margin'] = np.nan; s.coal['ccs_on'] = np.nan; s.coal['conv'] = False; s.coal['idle'] = 0.; s.coal['hist'] = [[] for _ in range(len(s.coal))]
         s.dcprev = 0.; s.safe = 0.; s.lines = [dict(l, start=None) for l in LN.named()]; s.nl = 0; s.share29 = None; s.gasmult = 1.; s.retired_mw = np.zeros(NZ); s.reuse = np.zeros(NZ); s.ccgas = []; s.out = {}; s.dcshort = np.zeros(NZ); s.last = 2025; s.lastb = None; s.bases = {}; s.cohort = []; s.intermw = 0.; s.paid = {}; s.ccs_started = 0.
         s.over = over or {}
         # announced coal closures, held by federal orders while those continue
@@ -72,14 +72,14 @@ class Sim:
             ann = cost*(w.crf(a['wacc'], 40)+.015)/mw*(.75 if money else 1.)       # federal grants, loans and capacity contracts cover part of the cost (assumption: a quarter in value)
             cand.append((val[k]/ann, k, 'inter' if inter else 'intra', mw, cost, r.miles))
             if r.type == 'AC' and r.mw_fwd > 1000 and r.miles < 250 and not any(l['link'] == k and l['kind'] == 'reconductor' for l in s.lines if 'kind' in l): cand.append((val[k]/(cost*.45*(w.crf(a['wacc'], 40)+.01)/(.35*r.mw_fwd)), k, 'reconductor', .35*r.mw_fwd, cost*.45, r.miles*.8))
-        cand.sort(key=lambda c: -c[0]); n = {}; lim = {'inter': (1+3*phi)*step, 'intra': (4+4*phi)*step, 'reconductor': (3+5*phi)*step}
+        cand.sort(key=lambda c: -c[0]); n = {}; lim = {'inter': (1+3*(phi if y >= 2030 else 0))*step, 'intra': (4+4*phi)*step, 'reconductor': (3+5*phi)*step}
         for bc, k, kind, mw, cost, mi in cand:
             if bc < (1.0 if p['utilrules'] and kind == 'reconductor' and y >= 2030 else 1.25) or n.get(kind, 0) >= lim[kind]: continue
             if busy.get(k, 0) > 1.0*max(LK.mw_fwd[k]+s.addf[k], 2000): continue
             if not s.add_line(k, kind, mw, cost, mi, y, phi, f'price gap pays {bc:.1f} times its yearly cost'): continue
             n[kind] = n.get(kind, 0)+1; busy[k] = busy.get(k, 0)+mw
         if p['gridlaw'] and y >= 2030:   # CLI-6A.01: regions must file lines that reach NERC's 35 GW; started in thirds over 2030-2032 whether or not price gaps pay
-            nm = pd.read_csv(DATA+'/nerc_minimum.csv'); nm['k'] = [tuple(sorted((str(a), str(b)))) for a, b in zip(nm.zone_a, nm.zone_b)]; nm = nm[nm.zone_a.notna()].groupby('k', sort=False).agg(mw=('mw', 'max'), zone_a=('zone_a', 'first'), zone_b=('zone_b', 'first')).reset_index(); frac = min(1., (y-2029)/3)
+            nm = pd.read_csv(DATA+('/nerc_minimum.csv' if p['ties'] == 'nerc' else '/ties_alternative.csv')); nm['k'] = [tuple(sorted((str(a), str(b)))) for a, b in zip(nm.zone_a, nm.zone_b)]; nm = nm[nm.zone_a.notna()].groupby('k', sort=False).agg(mw=('mw', 'max'), zone_a=('zone_a', 'first'), zone_b=('zone_b', 'first')).reset_index(); frac = min(1., (y-2029)/3)
             for i, r in nm[nm.zone_a.notna()].iterrows():
                 x, z = ZI[r.zone_a], ZI[r.zone_b]; k = LN.KD.get((min(x, z), max(x, z)))
                 if k is None or i/len(nm) > frac or ('min', i) in s.paid: continue
@@ -95,7 +95,7 @@ class Sim:
                     l['done'] = dn; l['taken'] = y; l['status'] = 'built by the public builder'; l['cal'] = {'permits': y, 'equipment ordered': l['done']-3.5, 'construction': l['done']-3, 'energized': l['done']}; s.nb += 1; l['why'] += '; stalled, then taken up by the public builder of last resort'
 
     def add_line(s, k, kind, mw, cost, mi, y, phi, why, law=False):
-        d = LN.durations(s.p, phi, s.staff[min(y, 2050)], kind, y); st = np.cumsum([y]+d[:-1]); r = LK.loc[k]; st_ = (not law) and LN.stall(k, sum(1 for l in s.lines if l['link'] == k and l.get('start')), s.p, phi, kind, 'texas' in (Z.interconnect[r.ia], Z.interconnect[r.ib]) and Z.interconnect[r.ia] != Z.interconnect[r.ib])
+        tx_ = Z.interconnect[LK.ia[k]] == 'texas' == Z.interconnect[LK.ib[k]]; d = LN.durations(s.p, phi, s.staff[min(y, 2050)], kind, y, tx_, s.a['tx_permit_years']); st = np.cumsum([y]+d[:-1]); r = LK.loc[k]; st_ = (not law) and LN.stall(k, sum(1 for l in s.lines if l['link'] == k and l.get('start')), s.p, phi, kind, 'texas' in (Z.interconnect[r.ia], Z.interconnect[r.ib]) and Z.interconnect[r.ia] != Z.interconnect[r.ib])
         if not st_ and not s.fits(float(st[-3 if kind != 'x' else -3]), float(st[-1]), mi): return False
         s.nl += 1; s.lines.append(dict(id=f'L{s.nl}', name=f'{Z.name[r.ia]} to {Z.name[r.ib]}'+(' upgrade' if kind == 'reconductor' else ' line'), a=int(r.ia), b=int(r.ib), link=int(k), mw=float(mw), miles=float(mi), kv=r.kv, type='reconductor' if kind == 'reconductor' else r.type, kind=kind, stage='need identified', start=y, cost=float(cost), why=why, inter=bool(LN.INTER[k]),
             status='stalled' if st_ else 'moving', done=None if st_ else float(st[-1]), cal=dict(zip(LN.STAGES, [float(x) for x in st])), origin='model', geo=[Z.node_lat[r.ia], Z.node_lon[r.ia], Z.node_lat[r.ib], Z.node_lon[r.ib]]))
@@ -110,7 +110,9 @@ class Sim:
             return v
         crew = grow(g('crew_2025'), g('crew_growth'), g('crew_growth_plan'), tr); eq = grow(g('equip_2025'), g('equip_growth'), g('equip_growth_plan'), 2028-p['delivery_lead'])
         turb = g('turbine_2027')*(1+g('turbine_growth'))**(min(y, 2040)-2027); wind = g('wind_max_2026')*(1+g('wind_growth'))**max(0, min(y, 2040)-2029)
-        cg = lambda q: g('conn_growth_law')+g('conn_growth_baaja')*s.phi[q]+(g('conn_growth_money') if p['gridmoney'] and 2031 <= q <= 2040 else 0)+(g('conn_growth_util') if p['utilrules'] and q >= 2031 else 0); c = np.ones(NG_ := w.NG)
+        rto = np.array([1. if r in ('CAISO', 'ISONE', 'MISO', 'NYISO', 'PJM', 'SPP') else 0. if r == 'ERCOT' else g('conn_baaja_other') for r in w.REG]); full = np.ones(w.NG)      # section 2106 covers grid-operator regions; Texas is outside the law
+        reach = lambda q: np.where((full > 0) & p['queue_all'] & (q >= 2031) & (np.array(w.REG) != 'ERCOT'), 1., rto)*(1. if q >= 2030 else .25)
+        cg = lambda q: g('conn_growth_law')+(p['conn_extra'] if q >= 2029 else 0)+g('conn_growth_baaja')*s.phi[q]*reach(q)+(g('conn_growth_money') if p['gridmoney'] and 2031 <= q <= 2040 else 0)+(g('conn_growth_util') if p['utilrules'] and q >= 2031 else 0)
         f = 1.
         for q in range(2027, y+1): f *= 1+cg(q)*(1 if q <= 2040 else .3)*bl
         loc = np.zeros(w.NG)
@@ -184,6 +186,7 @@ class Sim:
         r_ = m.rows('dur', (NZ,), -np.inf, 0); m.add(r_, ne_, 1.); m.add(r_, np_, -8.); r_ = m.rows('durmin', (NZ,), 0, np.inf); m.add(r_, ne_, 1.); m.add(r_, np_, -2.)
         # data centers can be made to wait
         dcnew = np.maximum(dc-w.dc_zone(2026, p['demand']), 0)/8760; dw = m.var('dcwait', (NZ,), 0, dcnew, a['dc_defer_usd_mw']+45*8760)
+        fl = m.var('dcflex', (NZ, w.NS), 0, (a['dc_flex_share'] if p['dcflex'] and y >= 2030 else 0.)*dcnew[:, None], 300.)
         # variables: dispatch
         ng = len(G); zg = np.array([g['z'] for g in G]); capm = np.stack([g['cap']*g['av'] for g in G]); mc = np.stack([np.broadcast_to(g['mc'], (T,)) for g in G]); isnew = np.array([g['new'] is not None for g in G]); WW = WTA[None, :]
         pv = m.var('p', (ng, T), 0, np.where(isnew[:, None], np.inf, capm), mc*WW); rr = m.rows('newcap', (int(isnew.sum()), T), -np.inf, capm[isnew]); idx = np.where(isnew)[0]; m.add(rr, pv[idx], 1.) if len(idx) else None
@@ -198,7 +201,7 @@ class Sim:
         e = w.HYD[:, MO]*3/(w.DAYS_[MO]*24) if hasattr(w, 'DAYS_') else w.HYD[:, MO]*3/(DAYS[MO]*24); hlo = np.minimum(.35*e/3, w.HCAP[:, None]); hhi = np.repeat(w.HCAP[:, None]*.90, T, 1); hy = m.var('hyd', (NZ, T), hlo, np.maximum(hlo, hhi), 0.); nd = T//8; he = m.rows('hyde', (NZ, nd), 0, e.reshape(NZ, nd, 8).sum(2)*1.001); m.add(np.repeat(he[:, :, None], 8, 2).reshape(NZ, T), hy, 3.)
         fv = m.var('fwd', (len(LK), T), 0, fwd[:, None], (LK.hurdle.values[:, None]+.02)*WW); rv = m.var('rev', (len(LK), T), 0, rev[:, None], (LK.hurdle.values[:, None]+.02)*WW)
         bal = m.rows('bal', (NZ, T), L_-must-vav, L_-must-vav); t_ = np.arange(T)
-        m.add(bal[zg], pv, 1.); m.add(bal, cu, -1.); m.add(bal, un, 1.); m.add(bal, hy, 1.); m.add(bal, dw[:, None], 1.*mul[None])
+        m.add(bal[zg], pv, 1.); m.add(bal, cu, -1.); m.add(bal, un, 1.); m.add(bal, hy, 1.); m.add(bal, dw[:, None], 1.*mul[None]); m.add(bal[:, w.NR:], fl, 1.)
         ia, ib, ls = LK.ia.values, LK.ib.values, LK.loss.values[:, None]; m.add(bal[ia], fv, -1.); m.add(bal[ib], fv, 1-ls); m.add(bal[ib], rv, -1.); m.add(bal[ia], rv, 1-ls)
         for i, r in enumerate(B.itertuples()):
             m.add(bal[r.z], np.full(T, n[i]), w.CF[r.tech][r.col]*(ub[i] > 0))
@@ -333,6 +336,9 @@ class Sim:
         forced = s.over.get('coal', {})
         # announced dates: an owner whose unit now earns well beyond its costs puts the closure off; one losing money keeps to it
         ann = run & c.why.str.startswith('announced') & (c.close > y+.5) & (c.close <= y+step+2) & (mar > 20) & ~c.held; c.loc[ann, 'close'] = c.close+3; c.loc[ann, 'why'] = 'announced, then put off: it is earning more than it costs'
+        cf = np.where(spread > 0, av, 0.)[:, :w.NR]@w.WT/8760; c['idle'] = np.where(cf < .10, c.idle+step, 0) if 'idle' in c else 0*cf
+        if p['coal_idle'] and y >= 2030:
+            j = run & (c.idle >= 5) & c.close.isna(); c.loc[j, 'close'] = y+a['coal_notice']; c.loc[j, 'state'] = 'notice'; c.loc[j, 'why'] = 'plan test: it ran less than a tenth of the time for five years'
         cand = run & ~c.why.str.startswith(('uneconomic', 'plan')) & (c.neg >= need) & (~(c.close <= y+a['coal_notice']+.5))
         if not held:
             # a region's grid operator will not let more than about a fifth of its coal give notice in a year (assumption), and holds units where supply is short

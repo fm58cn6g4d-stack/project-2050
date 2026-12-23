@@ -1,0 +1,40 @@
+/* Ideas to test: changes nobody has adopted, run in the full model with the rest of the plan on. */
+const IDEA = {
+  'idea=queue_all': 'one connection queue everywhere', 'idea=ties': 'the 35 GW placed where it pays', 'idea=dcflex': 'data centers turning down first', 'idea=coal_idle': 'idle coal closing',
+  'idea=conn2': 'connections growing 2 points faster', 'idea=conn4': 'connections growing 4 points faster', 'idea=conn6': 'connections growing 6 points faster', 'idea=connm2': 'connections growing 2 points slower'
+};
+const IDEAS = [
+  ['queue_all', 'One connection queue in every region', 'The permitting law gives grid-operator regions a single queue with a fixed fee. This extends it to the Southeast and the rest of the West from 2031.', 'Ask 2 in the draft regional design'],
+  ['ties', 'Put the 35 GW of ties where they pay', 'Keeps the total but moves it: 20 GW on Texas’s borders and 10 GW from the Midwest to the Mid-Atlantic, instead of the list federal reliability engineers drew up.', 'Ask 1 in the draft regional design'],
+  ['dcflex', 'Data centers turn down first', 'From 2030, new data centers can cut a quarter of their power use on the worst storm days. The quarter is an assumption.', 'Part of ask 4 in the draft regional design'],
+  ['coal_idle', 'Idle coal can’t stand by for years', 'A coal unit that runs less than a tenth of the time for five years has to close, because crews and spare parts won’t wait. This tests a result the simulator leans on.', 'A check on this model, not a policy']
+];
+const DIAL = [['connm2', -2], [null, 0], ['conn2', 2], ['conn4', 4], ['conn6', 6]];
+
+function ideasView() {
+  const el = $('#v-ideas'), R = runs(), run = k => R[k ? 'plan~idea='+k : 'plan'], P = R.plan, g = (r, k, y) => at(mOf(r, k), y), pts = DIAL.filter(d => run(d[0]));
+  const need = t => {   // how much faster connections must grow to reach a clean share in 2035, read between the runs
+    for (let i = 1; i < pts.length; i++) {
+      const a = g(run(pts[i-1][0]), 'clean', 2035), b = g(run(pts[i][0]), 'clean', 2035);
+      if (a < t && b >= t) return pts[i-1][1]+(t-a)/(b-a)*(pts[i][1]-pts[i-1][1]);
+    }
+    return null;
+  };
+  const reach = t => {
+    const n = need(t), here = g(P, 'clean', 2035);
+    if (here >= t) return `The plan already passes ${t}%.`;
+    return n == null ? `${t}% isn’t reached even at 6 points a year faster.` : `Reaching ${t}% takes growth ${fmt(n, 1)} points a year faster, every year from 2029.`;
+  };
+  const card = ([k, n, d, src]) => {
+    const r = run(k); if (!r) return '';
+    const row = (m, y) => { const q = METRICS[m], s = sgn(g(r, m, y)-g(P, m, y), m === 'clean' ? 1 : q[2]); return [`${q[0]}, ${y}`, s === 'no change' ? s : `${s} ${q[3]}`]; };
+    return `<div class="found"><h3>${esc(n)}</h3><p class="small">${esc(d)}</p>${dl([row('clean', 2035), row('clean', 2040), row('co2', 2035), row('cap_coal', 2035), row('build_gas', 2035), row('cost_mwh', 2040)])}<p class="note">${esc(src)}. Not decided.</p><div><button data-idea="${k}">Show it on the map</button></div></div>`;
+  };
+  const bars = pts.map(([k, v]) => { const c = g(run(k), 'clean', 2035); return `<div class="bar"><span>${v === 0 ? '<b style="text-align:left">The plan as adopted</b>' : `${Math.abs(v)} points a year ${v > 0 ? 'faster' : 'slower'}`}</span><span class="t"><i style="left:0;width:${c}%;background:var(--${v === 0 ? 'ink' : 'hydro'});border-radius:0 4px 4px 0"></i></span><b>${fmt(c, 1)}%</b></div>`; }).join('');
+  const rows = pts.map(([k, v]) => { const r = run(k); return [v === 0 ? 'As adopted' : (v > 0 ? '+' : '−')+Math.abs(v)+' points', fmt(at(r.nat.lim_conn, 2035)), fmt(g(r, 'clean', 2040))+'%', fmt(g(r, 'acp_twh', 2035)), fmt(g(r, 'cap_coal', 2035))]; });
+  el.innerHTML = `<div class="wrap"><div class="stack"><h2>Ideas to test</h2><p class="lead">None of these is adopted. Each was run in full with the rest of the plan on, to show what it would change.</p></div>
+  <div class="stack"><h3>What if regions connected plants faster?</h3><p>This limit holds the plan back most, and it is the least certain number in the model. The plan reaches ${fmt(g(P, 'clean', 2035))}% clean in 2035. ${[70, 75, 80].map(reach).join(' ')}</p>
+  <div class="cols"><div><h4>Clean share in 2035</h4>${bars}</div><div class="stack">${table(['', 'Can connect in 2035, GW', 'Clean, 2040', 'Bought out in 2035, TWh', 'Coal still open in 2035, GW'], rows, [1, 2, 3, 4])}<p class="note">Regions opened 49 GW in 2025, with batteries counted at half. From 2005 to 2025 that grew 6.4% a year.</p></div></div></div>
+  <div class="stack"><h3>Four more</h3><div class="cols">${IDEAS.map(card).join('')}</div></div></div>`;
+  $$('[data-idea]').forEach(b => b.onclick = () => { S.on = new Set(POL.map(p => p.k)); S.variant = 'idea='+b.dataset.idea; if (S.year < 2035) setYear(2035); location.hash = 'map'; changed(); });
+}

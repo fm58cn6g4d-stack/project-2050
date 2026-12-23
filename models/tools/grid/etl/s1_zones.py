@@ -75,7 +75,7 @@ print(len(z), 'zones', len(o), 'links'); print(o.groupby('type').agg(n=('a','siz
 print(o[o.a.str.contains('VA')|o.b.str.contains('VA')].to_string()); print(o[o.ac_cost_musd==''].to_string())
 # corridors with no AC link today that named projects or NERC's recommendations would open (zero capacity now)
 new = []
-for a, b, n in [('TX_ERCOT_E','MS','Southern Spirit'), ('TX_ERCOT_W','CO','NERC ITCS'), ('TX_ERCOT_W','OK','NERC ITCS')]:
+for a, b, n in [('TX_ERCOT_E','MS','Southern Spirit'), ('TX_ERCOT_W','CO','NERC ITCS'), ('TX_ERCOT_W','OK','NERC ITCS'), ('TX_ERCOT_W','NM','draft regional design, PR #757')]:
     d = 1.3*hav(Zi.loc[a], Zi.loc[b]); new.append(dict(a=a, b=b, type='DC', mw_fwd=0, mw_rev=0, kv='', miles=round(d, 1), ac_cost_musd='', dc_cost_musd=round(d*2.34, 1), source=f'new corridor ({n}); DC cost about $2.34M a mile, the median of the ReEDS DC routes'))
 o = pd.concat([o, pd.DataFrame(new)], ignore_index=True); dcm = o[(o.dc_cost_musd != '') & (o.type == 'AC')]; print('median DC $M/mile', (dcm.dc_cost_musd.astype(float)/dcm.miles).median()); o.to_csv(DATA+'/links.csv', index=False)
 

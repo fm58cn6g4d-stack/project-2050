@@ -2,14 +2,14 @@
 {
 "k": "baaja",
 "name": "The 2026 permitting law (BAAJA)",
-"ids": "P.L. signed December 3, 2026; secs. 1106, 1110, 2101-2110",
+"ids": "P.L. 119-155, signed December 3, 2026; secs. 1106, 1110, 2101-2110",
 "law": true,
 "start": 2027,
-"startText": "In force. Its effect builds over 2027-31",
-"does": "Cuts federal review of big power lines from about five years to two and a half, lets federal and state reviews run at once, spreads line costs across regions, and speeds grid-connection studies.",
-"how": "Shortens each new line's cost-sharing and permit stages, makes fewer lines stall, lets more lines start each year, and raises how much each region can connect by up to 4% a year. By the project's staffing arithmetic, 40% of the effect doesn't depend on staff, and today's staff reach about 84% of it.",
-"cant": "The signed text isn't on file. The December 1 summary says section 2107 confirms states' power over data-center rates and has FERC change how transmission costs are charged to them. Section 2110 asks for rules on faster studies, not a deadline. How far connections speed up is this model's assumption.",
-"src": "SRC-6200; models/tools/delivery/baaja.py",
+"startText": "In force. Permits speed up over 2027-31; connections and joint plans from about 2030",
+"does": "Cuts federal review of big power lines from about five years to two and a half and lets federal regulators approve a line of 230 kV or more if a state hasn't acted in a year. Neighboring regions must plan lines together. Grid operators must offer one queue with a fixed fee for connecting plants.",
+"how": "Shortens each new line's permit stage from 2027. Joint planning and cost sharing between regions start about 2030, after the law's filing deadlines. Connections speed up by up to 4% a year in regions with a grid operator, about a quarter of that in the Southeast and the rest of the West, and not at all in Texas. By the project's staffing arithmetic, today's staff reach about 84% of the effect.",
+"cant": "How far connections speed up is this model's assumption; the law sets deadlines and rules, not a number. City, state and most co-op utilities are exempt unless they join, which isn't tracked line by line.",
+"src": "SRC-4622 (the signed text, in draft PR #757); models/tools/delivery/baaja.py",
 "dec": "DEC-2026-12-04-22"
 },
 {
@@ -68,7 +68,7 @@
 "startText": "End of 2039",
 "does": "No coal plant may run without carbon capture from 2040.",
 "how": "Any coal unit still open closes at the end of 2039, including one with carbon capture that catches less than 90%. Newer units may switch to gas.",
-"cant": "The project's files don't agree on this date. The provision only gives EPA the power to set standards, and memo 3 says the standard closes no plant by date. Memo 8 and the energy model use 2040, so this does too. No yearly steps before 2040 are set, so none are assumed.",
+"cant": "The project's files don't agree on this date. The provision only gives EPA the power to set standards, and memo 3 says the standard closes no plant by date. Memo 8 and the energy model use 2040. Espen chose to keep 2040 here (December 23). No yearly steps before 2040 are set, so none are assumed.",
 "src": "dossiers/clean-power/memos (memo 8); models/tools/energy",
 "dec": "DEC-2026-11-14-01, DEC-2026-11-13-06"
 },
@@ -103,7 +103,7 @@
 "start": 2030,
 "startText": "2030",
 "does": "New users of 20 megawatts or more pay for the plants and wires they need, in Texas too.",
-"how": "Moves who pays, not what is built. It shows in the money view.",
+"how": "Moves who pays, not what is built. The signed permitting law already says data centers should carry the full cost they cause; this adds other big users and Texas.",
 "cant": "Data centers might build less or move elsewhere. That response isn't simulated, so this switch changes no plant or line.",
 "src": "dossiers/clean-power/4-specification.md",
 "dec": "DEC-2026-11-13-07"
