@@ -82,7 +82,7 @@ Transportation relies on few of `dossiers/shared-rules.md`'s rules, because it h
 
 - **The question.** Fuel taxes have not risen since 1993 [EV-MOV-135], and electric cars pay no fuel tax. What fills the gap: higher fuel taxes, a per-mile charge on clean vehicles, the general fund, or a mix?
 - **As chosen (option A).**
-  - Fuel taxes are made permanent and indexed, plus ten 3-cent steps from October 2029, each deferred in a year of high gas prices.
+  - Fuel taxes are made permanent and indexed from October 2029, plus ten 3-cent steps, one each January 1 from 2030 (memo 7 A, `DEC-2026-12-17-03`), each deferred in a year of high gas prices.
   - Clean vehicles pay per mile at the rate a 40-mpg car pays in fuel tax.
   - After the steps, a "fossil transition premium" adds five 2-cent steps in FY2040-44 that clean vehicles never pay.
 - **What it costs drivers.** For a 25-mpg car, the federal fuel tax goes from $88 a year to $225 in FY2036 [EV-MOV-201]. In 2029 dollars the gasoline rate ends near the 1993 rate's real value [EV-MOV-202]. An electric car pays $77 a year in FY2031 and $141 in FY2036 [EV-MOV-204].
@@ -123,6 +123,7 @@ Transportation relies on few of `dossiers/shared-rules.md`'s rules, because it h
   - D: B's money with lighter conditions.
 - **Recommendation: D**, under the design lens. Keep the money, the maintenance of effort and the service floor, which protect riders. Replace the narrower use rules with published reporting. Memo 4 lists each condition with its burden.
 - **Decided:** option D, as recommended (`DEC-2026-11-10-08`).
+- **Low-income fares are not added now** (`DEC-2026-12-22-22`). The climate audit found no reduced-fare or low-income provision in the plan (`dossiers/foundations/notes/climate-resident-delivery.md`, A4). Espen left it open for transportation's L4 list, to be designed with this tier. It would be a new program: each $1B a year from FY2030 is about +0.08 point of FY2056 debt (a quick estimate, `goal_cost.py --estimate`).
 
 ## Fork 5. Conditions on states (memo 5)
 
@@ -156,7 +157,7 @@ Each point was a yes-or-no question for Espen. Espen decided all eight as recomm
    - The packages obligate over FY2029-31.
 
    Recommended: yes. Obligating each package in its enactment year leaves a $26.7B rail cliff [EV-MOV-217], and placing top-ups by fiscal year would make the 2030 act fail the Byrd out-year test [EV-MOV-218]. Decided: yes (`DEC-2026-11-10-08`).
-4. **The Charging Gap Program replaces NEVI (A-27).** National reverse auctions on a published gap map: half paid at energization, half over five years for uptime, a 24-month lapse rule, unspent NEVI balances folded in. It costs $2.63B of formula money, with no new money, but the method is untested at federal scale [EV-MOV-216]. Recommended: yes, with the auction treated as something to study in implementation (section 8). Decided: yes (`DEC-2026-11-10-08`).
+4. **The Charging Gap Program replaces NEVI (A-27).** National reverse auctions on a published gap map: half paid at energization, half over five years for uptime, a 24-month lapse rule, unspent NEVI balances folded in. It costs $2.63B of formula money, with no new money, but the method is untested at federal scale [EV-MOV-216]. Recommended: yes, with the auction treated as something to study in implementation (section 8). Decided: yes (`DEC-2026-11-10-08`). *Later, with the climate decisions:* a site may get both an award and the charger credit (sec. 30C, restored in R2 for tax year 2030), with total federal support capped at 80% of documented cost: the bid states the credit's value and the award is reduced by it. It saves a little, until the vehicle credits phase out after 2034 (`DEC-2026-12-22-09`, `-20`).
 5. **Resilience, clean fuels and freight (A-26).**
    - A 4% resilience set-aside.
    - The Carbon Reduction Program restored inside formula money.
@@ -164,7 +165,7 @@ Each point was a yes-or-no question for Espen. Espen decided all eight as recomm
    - The 91,000-lb truck pilot ends in 2031.
    - 15% of freight formula money goes to truck parking.
 
-   The set-asides move about $2.6B a year of formula money out of state discretion [EV-MOV-215]. Recommended: yes, kept as set-asides of existing money rather than new programs. Decided: yes (`DEC-2026-11-10-08`).
+   The set-asides move about $2.6B a year of formula money out of state discretion [EV-MOV-215]. Recommended: yes, kept as set-asides of existing money rather than new programs. Decided: yes (`DEC-2026-11-10-08`). *Later, with the climate decisions:* Buy Clean applies to federally funded highways, phased in: concrete, cement and steel first; asphalt and glass once their environmental product declarations are common; limits set from published declarations and tightened every three years; small projects exempt. The clean power and climate act writes it (CLI-9.02), and division B cross-refers (MOV-31.34). No budget cost (`DEC-2026-12-22-10`).
 6. **One renewal definition for all three accounts (A-19); drafted dates shifted one year, except the transit base years (A-20).** Recommended: yes. Decided: yes (`DEC-2026-11-10-08`).
 7. **A transportation outcome.** Add to `charter/outcomes.md`: "People can get where they need to go, safely and affordably." Measures:
    - traffic deaths (NHTSA's FARS);
