@@ -22,6 +22,7 @@ ST = dict(AL='Alabama',AR='Arkansas',AZ='Arizona',CO='Colorado',CT='Connecticut'
 z['name'] = [NAMES.get(r) or ST[r] for r in z.r]
 z = z.sort_values('r').reset_index(drop=True)
 z[['r','name','st','interconnect','transreg','transgrp','nercr','node_lat','node_lon']].to_csv(DATA+'/zones.csv', index=False, float_format='%.4f')
+cz.loc[cz.FIPS.isin(['36005', '36047', '36061', '36081', '36085']), 'r'] = 'NY_NYCLI'   # the published zone holds only Long Island; its name and New York's real bottleneck need the five boroughs
 cz.sort_values('FIPS').to_csv(DATA+'/county_zone.csv', index=False)
 
 # transfer limits: published pairs by zone hash
@@ -72,3 +73,13 @@ for n, mw, a, b in [('Pacific DC Intertie',3100,'OR','CA_S'),('Square Butte',500
 o = pd.DataFrame(out).rename(columns={'km_v': 'kv'}); o.to_csv(DATA+'/links.csv', index=False)
 print(len(z), 'zones', len(o), 'links'); print(o.groupby('type').agg(n=('a','size'), gw=('mw_fwd','sum')))
 print(o[o.a.str.contains('VA')|o.b.str.contains('VA')].to_string()); print(o[o.ac_cost_musd==''].to_string())
+# corridors with no AC link today that named projects or NERC's recommendations would open (zero capacity now)
+new = []
+for a, b, n in [('TX_ERCOT_E','MS','Southern Spirit'), ('TX_ERCOT_W','CO','NERC ITCS'), ('TX_ERCOT_W','OK','NERC ITCS')]:
+    d = 1.3*hav(Zi.loc[a], Zi.loc[b]); new.append(dict(a=a, b=b, type='DC', mw_fwd=0, mw_rev=0, kv='', miles=round(d, 1), ac_cost_musd='', dc_cost_musd=round(d*2.34, 1), source=f'new corridor ({n}); DC cost about $2.34M a mile, the median of the ReEDS DC routes'))
+o = pd.concat([o, pd.DataFrame(new)], ignore_index=True); dcm = o[(o.dc_cost_musd != '') & (o.type == 'AC')]; print('median DC $M/mile', (dcm.dc_cost_musd.astype(float)/dcm.miles).median()); o.to_csv(DATA+'/links.csv', index=False)
+
+# transfer limits the published set gets wrong, replaced from the grid operators' own studies
+for r in pd.read_csv(DATA+'/limit_overrides.csv').itertuples():
+    k = o.index[(o.a == r.a) & (o.b == r.b) & (o.type == r.type)]; assert len(k) == 1, (r.a, r.b); o.loc[k, ['mw_fwd', 'mw_rev', 'source']] = [r.mw_fwd, r.mw_rev, 'override: '+r.source]
+o.to_csv(DATA+'/links.csv', index=False)

@@ -47,7 +47,7 @@ pid,gid,plant,entity,owner,st,county,zone,tech,mw,mwh,yp,mp,Status,lat,lon
 64209,26SBB,Bellefield 2 Solar & Energy Storage Farm,26SB 8me LLC,Independent power producer,CA,Kern,CA_S,battery,500,,2026,12,"(V) Under construction, more than 50 percent complete",35.018,-118.07
 64215,45MGA,Aratina Solar Center 2,45MG 8me LLC,Independent power producer,CA,Kern,CA_S,solar,150,,2026,12,"(TS) Construction complete, but not yet in commercial operation",35.063,-118.09
 64215,45MGB,Aratina Solar Center 2,45MG 8me LLC,Independent power producer,CA,Kern,CA_S,battery,113,,2026,12,"(TS) Construction complete, but not yet in commercial operation",35.063,-118.09
-64291,B4,Lincoln Medical and Mental Health Center,Lincoln Medical and Mental Health Center,Commercial,NY,Bronx,NY_UP,oil,1,,2026,12,"(TS) Construction complete, but not yet in commercial operation",40.817,-73.924
+64291,B4,Lincoln Medical and Mental Health Center,Lincoln Medical and Mental Health Center,Commercial,NY,Bronx,NY_NYCLI,oil,1,,2026,12,"(TS) Construction complete, but not yet in commercial operation",40.817,-73.924
 64531,KOV4A,Noosa Energy Storage LLC,Engie North America,Independent power producer,CA,San Joaquin,CA_N,battery,99,,2026,12,"(U) Under construction, less than or equal to 50 percent complete",37.756,-121.15
 64672,BLUJS,"Blue Jay Solar I, LLC","Blue Jay Solar I, LLC",Independent power producer,TX,Grimes,TX_ERCOT_E,solar,210,,2026,12,"(TS) Construction complete, but not yet in commercial operation",30.705,-96.07
 65028,ROSES,"Roseland Solar Project, LLC","Enel Green Power Roseland Solar, LLC",Independent power producer,TX,Falls,TX_ERCOT_E,solar,500,,2026,12,"(TS) Construction complete, but not yet in commercial operation",31.461,-96.825
@@ -71,7 +71,7 @@ pid,gid,plant,entity,owner,st,county,zone,tech,mw,mwh,yp,mp,Status,lat,lon
 66516,19500,TX Dallas 7750 Dynasty Drive,"Catalyze Dallas 7750 Dynasty Drive Microgrid, LLC",Independent power producer,TX,Dallas,TX_ERCOT_E,solar,2.3,,2026,12,"(TS) Construction complete, but not yet in commercial operation",32.652,-96.756
 66552,MH162,EnerSmart Mesa Heights Sub Station,EnerSmart Storage,Independent power producer,CA,San Diego,CA_S,battery,3,,2026,12,"(U) Under construction, less than or equal to 50 percent complete",32.824,-117.15
 66768,694,Hogs Bay,Greenbacker Renewable Energy Corporation,Independent power producer,ME,Hancock,ME,solar,2,,2026,12,"(V) Under construction, more than 50 percent complete",44.576,-68.2
-66785,ELVAK,Elevate Arthur Kill,"Lighthouse Arthur Kill, LLC",Independent power producer,NY,Richmond,NY_UP,battery,15.1,,2026,12,"(TS) Construction complete, but not yet in commercial operation",40.59,-74.198
+66785,ELVAK,Elevate Arthur Kill,"Lighthouse Arthur Kill, LLC",Independent power producer,NY,Richmond,NY_NYCLI,battery,15.1,,2026,12,"(TS) Construction complete, but not yet in commercial operation",40.59,-74.198
 66871,SOLAR,"GulfStar Power, LLC","GulfStar Power, LLC",Independent power producer,TX,Wharton,TX_ERCOT_E,solar,451.6,,2026,12,"(TS) Construction complete, but not yet in commercial operation",29.191,-95.968
 66905,SOLAR,Ables Springs Solar & Storage,"Ables Springs Solar, LLC",Independent power producer,TX,Kaufman,TX_ERCOT_E,solar,151,,2026,12,"(TS) Construction complete, but not yet in commercial operation",32.82,-96.185
 66914,DAN,"Danish Fields Solar, LLC","Danish Fields Solar, LLC",Independent power producer,TX,Wharton,TX_ERCOT_E,solar,600,,2026,12,"(TS) Construction complete, but not yet in commercial operation",29.014,-96.221
@@ -341,7 +341,7 @@ pid,gid,plant,entity,owner,st,county,zone,tech,mw,mwh,yp,mp,Status,lat,lon
 64290,ATH1S,"SE Athos II, LLC","SE Athos II, LLC",Independent power producer,CA,Riverside,CA_S,battery,102.3,,2027,1,"(U) Under construction, less than or equal to 50 percent complete",33.751,-115.36
 64290,ATHB2,"SE Athos II, LLC","SE Athos II, LLC",Independent power producer,CA,Riverside,CA_S,battery,200,,2027,1,"(U) Under construction, less than or equal to 50 percent complete",33.751,-115.36
 64550,CVOWC,Coastal Virginia Offshore Wind (CVOW) Commercial Project,Dominion Energy Inc.,Investor-owned utility,VA,,VA_E,offwind,2640,,2027,1,"(U) Under construction, less than or equal to 50 percent complete",36.908,-75.349
-66497,BHBA1,Bensonhurst Energy Storage 1 LLC,Convergent Energy and Power LP,Independent power producer,NY,Kings,NY_UP,battery,5,,2027,1,"(U) Under construction, less than or equal to 50 percent complete",40.637,-73.934
+66497,BHBA1,Bensonhurst Energy Storage 1 LLC,Convergent Energy and Power LP,Independent power producer,NY,Kings,NY_NYCLI,battery,5,,2027,1,"(U) Under construction, less than or equal to 50 percent complete",40.637,-73.934
 66830,P5376,Harrah's Atlantic City - POI 1 (Meeting,"Distributed Solar Development, LLC",Independent power producer,NJ,Atlantic,NJ,solar,2.3,,2027,1,"(U) Under construction, less than or equal to 50 percent complete",39.384,-74.426
 66912,HS1,Hill Solar 1,"Hill Solar 1, LLC",Independent power producer,TX,Hill,TX_ERCOT_E,solar,405,,2027,1,"(TS) Construction complete, but not yet in commercial operation",32.139,-97.06
 67265,CTG-1,CHP Plant,Howard University,Independent power producer,DC,District of Columbia,MD,gasct,5.3,,2027,1,"(V) Under construction, more than 50 percent complete",38.92,-77.021
@@ -411,7 +411,7 @@ pid,gid,plant,entity,owner,st,county,zone,tech,mw,mwh,yp,mp,Status,lat,lon
 70177,ALLEN,Allen CSG,AES Clean Energy,Independent power producer,IL,Peoria,IL_MISO,solar,5,,2027,1,"(V) Under construction, more than 50 percent complete",40.917,-89.527
 70196,DEL22,"DEL022-30423B Thorogoods Rd, LLC",Pivot Energy,Independent power producer,DE,Sussex,DE,solar,2,,2027,1,"(V) Under construction, more than 50 percent complete",38.57,-75.265
 70198,FLOR2,"CF IL Solar Marigold Lane, Flora2 LLC",Pivot Energy,Independent power producer,IL,Clay,IL_MISO,solar,2,,2027,1,"(V) Under construction, more than 50 percent complete",38.632,-88.438
-70327,ND012,"Heron Clean Energy, LLC","NineDot Holdings, LLC",Independent power producer,NY,Kings,NY_UP,battery,4.9,,2027,1,"(U) Under construction, less than or equal to 50 percent complete",40.618,-73.932
+70327,ND012,"Heron Clean Energy, LLC","NineDot Holdings, LLC",Independent power producer,NY,Kings,NY_NYCLI,battery,4.9,,2027,1,"(U) Under construction, less than or equal to 50 percent complete",40.618,-73.932
 70336,NCBP1,"NCBP ONE, LLC",Pivot Energy,Independent power producer,MD,Prince Georges,MD,solar,2.5,,2027,1,"(V) Under construction, more than 50 percent complete",38.87,-76.739
 70343,WAGT1,GPI WACO Power,Graphic Packaging International - WACO,Industrial,TX,McLennan,TX_ERCOT_E,gasct,43.4,,2027,1,"(U) Under construction, less than or equal to 50 percent complete",31.477,-97.188
 70373,SDF1A,100a Swiss Dale Farm,Pivot Energy,Independent power producer,MD,Cecil,MD,solar,2,,2027,1,"(V) Under construction, more than 50 percent complete",39.662,-76.051
@@ -520,11 +520,11 @@ pid,gid,plant,entity,owner,st,county,zone,tech,mw,mwh,yp,mp,Status,lat,lon
 70100,IL070,Pivot Energy IL 70 LLC,Pivot Energy,Independent power producer,IL,Boone,IL_PJM,solar,5,,2027,2,"(V) Under construction, more than 50 percent complete",42.228,-88.868
 70176,KIESE,Kieser,AES Clean Energy,Independent power producer,IL,McLean,IL_MISO,solar,5,,2027,2,"(V) Under construction, more than 50 percent complete",40.44,-89.008
 70223,TPSP1,Turnpike Solar Plant,"Duke Energy Florida, LLC",Investor-owned utility,FL,Osceola,FL,solar,74.9,,2027,2,"(V) Under construction, more than 50 percent complete",28.063,-81.223
-70316,ND017,"Piping Plover Clean Energy, LLC","NineDot Holdings, LLC",Independent power producer,NY,Bronx,NY_UP,battery,2.3,,2027,2,"(U) Under construction, less than or equal to 50 percent complete",40.815,-73.86
-70319,ND016,Warbler Clean Energy LLC,"NineDot Holdings, LLC",Independent power producer,NY,Bronx,NY_UP,battery,2.3,,2027,2,"(U) Under construction, less than or equal to 50 percent complete",40.815,-73.86
-70320,ND018,Water Willow A Clean Energy LLC,"NineDot Holdings, LLC",Independent power producer,NY,Queens,NY_UP,battery,3.9,,2027,2,"(U) Under construction, less than or equal to 50 percent complete",40.709,-73.779
-70321,ND019,Water Willow B Clean Energy LLC,"NineDot Holdings, LLC",Independent power producer,NY,Queens,NY_UP,battery,3.9,,2027,2,"(U) Under construction, less than or equal to 50 percent complete",40.709,-73.779
-70328,ND013,"Jamaica Community Energy, LLC","NineDot Holdings, LLC",Independent power producer,NY,Kings,NY_UP,battery,4.9,,2027,2,"(U) Under construction, less than or equal to 50 percent complete",40.638,-73.928
+70316,ND017,"Piping Plover Clean Energy, LLC","NineDot Holdings, LLC",Independent power producer,NY,Bronx,NY_NYCLI,battery,2.3,,2027,2,"(U) Under construction, less than or equal to 50 percent complete",40.815,-73.86
+70319,ND016,Warbler Clean Energy LLC,"NineDot Holdings, LLC",Independent power producer,NY,Bronx,NY_NYCLI,battery,2.3,,2027,2,"(U) Under construction, less than or equal to 50 percent complete",40.815,-73.86
+70320,ND018,Water Willow A Clean Energy LLC,"NineDot Holdings, LLC",Independent power producer,NY,Queens,NY_NYCLI,battery,3.9,,2027,2,"(U) Under construction, less than or equal to 50 percent complete",40.709,-73.779
+70321,ND019,Water Willow B Clean Energy LLC,"NineDot Holdings, LLC",Independent power producer,NY,Queens,NY_NYCLI,battery,3.9,,2027,2,"(U) Under construction, less than or equal to 50 percent complete",40.709,-73.779
+70328,ND013,"Jamaica Community Energy, LLC","NineDot Holdings, LLC",Independent power producer,NY,Kings,NY_NYCLI,battery,4.9,,2027,2,"(U) Under construction, less than or equal to 50 percent complete",40.638,-73.928
 70381,GEN1,Carver Garden,Bullrock-NxtGenREA,Independent power producer,MN,Rice,MN,solar,1,,2027,2,"(U) Under construction, less than or equal to 50 percent complete",44.298,-93.241
 70505,1055,"VS HR Warner NEM, LLC",Valta Energy,Independent power producer,CA,Orange,CA_S,solar,1,,2027,2,"(V) Under construction, more than 50 percent complete",33.716,-117.93
 70523,BA005,Marley Neck 3 - SLBAL005,Prologis Logistics Services Incorporated,Independent power producer,MD,Anne Arundel,MD,solar,2,,2027,2,"(V) Under construction, more than 50 percent complete",39.194,-76.552
@@ -607,8 +607,8 @@ pid,gid,plant,entity,owner,st,county,zone,tech,mw,mwh,yp,mp,Status,lat,lon
 70299,814,"Pioneer Creek Wind, LLC","NextEra Energy Resources, LLC",Independent power producer,KS,Ford,KS,wind,252,,2027,3,"(V) Under construction, more than 50 percent complete",37.735,-99.806
 70301,BOHRE,MN CSG 2019-57,MN CSG 2019-57 LLC,Independent power producer,MN,Blue Earth,MN,solar,1,,2027,3,(T) Regulatory approvals received. Not under construction,44.224,-93.979
 70302,22,"Gum Swamp Solar, LLC","Headwater Energy, LLC",Independent power producer,NC,Scotland,NC,solar,80,,2027,3,"(U) Under construction, less than or equal to 50 percent complete",34.867,-79.599
-70326,ND014,Coral Honeysuckle Clean Energy LLC,"NineDot Holdings, LLC",Independent power producer,NY,Queens,NY_UP,battery,3.7,,2027,3,"(TS) Construction complete, but not yet in commercial operation",40.679,-73.82
-70329,ND015,"Linden Clean Energy, LLC","NineDot Holdings, LLC",Independent power producer,NY,Queens,NY_UP,battery,3.7,,2027,3,"(TS) Construction complete, but not yet in commercial operation",40.679,-73.82
+70326,ND014,Coral Honeysuckle Clean Energy LLC,"NineDot Holdings, LLC",Independent power producer,NY,Queens,NY_NYCLI,battery,3.7,,2027,3,"(TS) Construction complete, but not yet in commercial operation",40.679,-73.82
+70329,ND015,"Linden Clean Energy, LLC","NineDot Holdings, LLC",Independent power producer,NY,Queens,NY_NYCLI,battery,3.7,,2027,3,"(TS) Construction complete, but not yet in commercial operation",40.679,-73.82
 70364,GEN1,Walker Solar,MN8 Energy LLC,Independent power producer,PA,Juniata,PA,solar,80,,2027,3,"(U) Under construction, less than or equal to 50 percent complete",40.586,-77.345
 70378,GEN5,Crane Creek Garden,Bullrock-NxtGenREA,Independent power producer,MN,Waseca,MN,solar,5,,2027,3,"(U) Under construction, less than or equal to 50 percent complete",44.095,-93.655
 70379,GEN2,Fuller Garden,Bullrock-NxtGenREA,Independent power producer,MN,Sherburne,MN,solar,1,,2027,3,"(U) Under construction, less than or equal to 50 percent complete",45.454,-94.007
@@ -815,7 +815,7 @@ pid,gid,plant,entity,owner,st,county,zone,tech,mw,mwh,yp,mp,Status,lat,lon
 71002,PV020,"BWC Basset Brook, LLC",BlueWave Energy,IPP Non-CHP,NY,Delaware,NY_UP,solar,3,,2027,6,"(U) Under construction, less than or equal to 50 percent complete",42.417,-74.64
 71040,CRPV,"Coyote Road Solar, LLC","RWE Americas, LLC",Independent power producer,IL,Tazewell,IL_MISO,solar,150,,2027,6,"(V) Under construction, more than 50 percent complete",40.327,-89.604
 71048,WYBA,"Wythe BESS, LLC","RWE Americas, LLC",Independent power producer,VA,Wythe,VA_W,battery,52,,2027,6,"(V) Under construction, more than 50 percent complete",36.874,-80.823
-54808,STG1,New York University Central Plant,New York University,Independent power producer,NY,New York,NY_UP,gascc,1.8,,2027,7,"(P) Planned for installation, but regulatory approvals not initiated",40.79,-73.923
+54808,STG1,New York University Central Plant,New York University,Independent power producer,NY,New York,NY_NYCLI,gascc,1.8,,2027,7,"(P) Planned for installation, but regulatory approvals not initiated",40.79,-73.923
 56948,COE19,Coolidge Generation Station,Salt River Project,Public power district,AZ,Pinal,AZ,gasct,42,,2027,7,"(U) Under construction, less than or equal to 50 percent complete",32.917,-111.5
 56948,COE20,Coolidge Generation Station,Salt River Project,Public power district,AZ,Pinal,AZ,gasct,42,,2027,7,"(U) Under construction, less than or equal to 50 percent complete",32.917,-111.5
 56948,COE21,Coolidge Generation Station,Salt River Project,Public power district,AZ,Pinal,AZ,gasct,42,,2027,7,"(U) Under construction, less than or equal to 50 percent complete",32.917,-111.5
@@ -867,12 +867,12 @@ pid,gid,plant,entity,owner,st,county,zone,tech,mw,mwh,yp,mp,Status,lat,lon
 69966,FMM,"Four Mile Mesa Solar, LLC","Four Mile Mesa Solar, LLC",Independent power producer,NM,San Juan,NM,solar,100,,2027,7,"(U) Under construction, less than or equal to 50 percent complete",36.868,-108.28
 69966,FMMS,"Four Mile Mesa Solar, LLC","Four Mile Mesa Solar, LLC",Independent power producer,NM,San Juan,NM,battery,100,,2027,7,"(U) Under construction, less than or equal to 50 percent complete",36.868,-108.28
 69992,BA1,Sherwood Forest BESS,"Entergy New Orleans, LLC",Investor-owned utility,LA,Orleans,LA,battery,7.7,,2027,7,(L) Regulatory approvals pending. Not under construction,30.013,-89.944
-70312,ND022,Lobelia Clean Energy LLC,"NineDot Holdings, LLC",Independent power producer,NY,Bronx,NY_UP,battery,4.9,,2027,7,"(U) Under construction, less than or equal to 50 percent complete",40.854,-73.895
-70313,ND024,Lobelia 4452 Clean Energy LLC,"NineDot Holdings, LLC",Independent power producer,NY,Bronx,NY_UP,battery,4.9,,2027,7,"(U) Under construction, less than or equal to 50 percent complete",40.854,-73.895
-70322,ND025,"Wintergreen Clean Energy, LLC","NineDot Holdings, LLC",Independent power producer,NY,Bronx,NY_UP,battery,4.9,,2027,7,"(U) Under construction, less than or equal to 50 percent complete",40.813,-73.89
-70323,ND027,Wintergreen B Clean Energy LLC,"NineDot Holdings, LLC",Independent power producer,NY,Bronx,NY_UP,battery,4.9,,2027,7,"(U) Under construction, less than or equal to 50 percent complete",40.813,-73.89
-70324,ND023,Wintergreen C Clean Energy LLC,"NineDot Holdings, LLC",Independent power producer,NY,Bronx,NY_UP,battery,4.9,,2027,7,"(U) Under construction, less than or equal to 50 percent complete",40.813,-73.89
-70325,ND026,Wintergreen D Clean Energy LLC,"NineDot Holdings, LLC",Independent power producer,NY,Bronx,NY_UP,battery,4.9,,2027,7,"(U) Under construction, less than or equal to 50 percent complete",40.813,-73.89
+70312,ND022,Lobelia Clean Energy LLC,"NineDot Holdings, LLC",Independent power producer,NY,Bronx,NY_NYCLI,battery,4.9,,2027,7,"(U) Under construction, less than or equal to 50 percent complete",40.854,-73.895
+70313,ND024,Lobelia 4452 Clean Energy LLC,"NineDot Holdings, LLC",Independent power producer,NY,Bronx,NY_NYCLI,battery,4.9,,2027,7,"(U) Under construction, less than or equal to 50 percent complete",40.854,-73.895
+70322,ND025,"Wintergreen Clean Energy, LLC","NineDot Holdings, LLC",Independent power producer,NY,Bronx,NY_NYCLI,battery,4.9,,2027,7,"(U) Under construction, less than or equal to 50 percent complete",40.813,-73.89
+70323,ND027,Wintergreen B Clean Energy LLC,"NineDot Holdings, LLC",Independent power producer,NY,Bronx,NY_NYCLI,battery,4.9,,2027,7,"(U) Under construction, less than or equal to 50 percent complete",40.813,-73.89
+70324,ND023,Wintergreen C Clean Energy LLC,"NineDot Holdings, LLC",Independent power producer,NY,Bronx,NY_NYCLI,battery,4.9,,2027,7,"(U) Under construction, less than or equal to 50 percent complete",40.813,-73.89
+70325,ND026,Wintergreen D Clean Energy LLC,"NineDot Holdings, LLC",Independent power producer,NY,Bronx,NY_NYCLI,battery,4.9,,2027,7,"(U) Under construction, less than or equal to 50 percent complete",40.813,-73.89
 70401,CLEM,Clems Way Solar,CleanCapital Holdings,Independent power producer,MA,Bristol,MA,solar,5,,2027,7,"(U) Under construction, less than or equal to 50 percent complete",41.732,-70.894
 70437,GROTN,Groton Flanders Road Landfill,NJR Clean Energy Ventures Corporation,Independent power producer,CT,New London,CT,solar,5,,2027,7,"(U) Under construction, less than or equal to 50 percent complete",41.35,-72.05
 70581,PLGR1,Pledger Solar I,Ellomay USA Inc,Independent power producer,TX,Matagorda,TX_ERCOT_E,solar,5,,2027,7,"(U) Under construction, less than or equal to 50 percent complete",29.19,-95.911
@@ -909,9 +909,9 @@ pid,gid,plant,entity,owner,st,county,zone,tech,mw,mwh,yp,mp,Status,lat,lon
 69825,MADCR,Madden Creek Solar,"Madden Creek Solar, LLC",Independent power producer,IL,Piatt,IL_MISO,solar,5,,2027,8,(T) Regulatory approvals received. Not under construction,40.202,-88.466
 70135,SWNSN,Swenson Solar,Swenson Solar LLC,Independent power producer,TX,Stonewall,TX_ERCOT_W,solar,600,,2027,8,"(U) Under construction, less than or equal to 50 percent complete",32.985,-100.03
 70178,CBLT,Cobalt,RE Cobalt LLC,Independent power producer,CA,Riverside,CA_S,solar,250,,2027,8,"(U) Under construction, less than or equal to 50 percent complete",33.571,-118.18
-70308,ND030,Blue Aster Clean Energy LLC,"NineDot Holdings, LLC",Independent power producer,NY,Kings,NY_UP,battery,4.9,,2027,8,"(U) Under construction, less than or equal to 50 percent complete",40.674,-73.901
-70309,ND031,Blue Aster B Clean Energy LLC,"NineDot Holdings, LLC",Independent power producer,NY,Kings,NY_UP,battery,4.9,,2027,8,"(U) Under construction, less than or equal to 50 percent complete",40.674,-73.901
-70310,ND028,Blue Aster C Clean Energy LLC,"NineDot Holdings, LLC",Independent power producer,NY,Kings,NY_UP,battery,4.9,,2027,8,"(U) Under construction, less than or equal to 50 percent complete",40.674,-73.901
+70308,ND030,Blue Aster Clean Energy LLC,"NineDot Holdings, LLC",Independent power producer,NY,Kings,NY_NYCLI,battery,4.9,,2027,8,"(U) Under construction, less than or equal to 50 percent complete",40.674,-73.901
+70309,ND031,Blue Aster B Clean Energy LLC,"NineDot Holdings, LLC",Independent power producer,NY,Kings,NY_NYCLI,battery,4.9,,2027,8,"(U) Under construction, less than or equal to 50 percent complete",40.674,-73.901
+70310,ND028,Blue Aster C Clean Energy LLC,"NineDot Holdings, LLC",Independent power producer,NY,Kings,NY_NYCLI,battery,4.9,,2027,8,"(U) Under construction, less than or equal to 50 percent complete",40.674,-73.901
 70382,GEN3,Mazaska Garden,Bullrock-NxtGenREA,Independent power producer,MN,Rice,MN,solar,5,,2027,8,"(U) Under construction, less than or equal to 50 percent complete",44.487,-93.134
 70402,LOGN,Logging Swamp North,CleanCapital Holdings,Independent power producer,MA,Plymouth,MA,solar,5,,2027,8,"(U) Under construction, less than or equal to 50 percent complete",41.775,-70.881
 70404,LOGS,Logging Swamp South,CleanCapital Holdings,Independent power producer,MA,Plymouth,MA,solar,5,,2027,8,"(U) Under construction, less than or equal to 50 percent complete",41.774,-70.88
@@ -969,8 +969,8 @@ pid,gid,plant,entity,owner,st,county,zone,tech,mw,mwh,yp,mp,Status,lat,lon
 69994,MONTR,Montour Tower Drive Solar LLC,Dimension Energy LLC,Independent power producer,PA,Columbia,PA,solar,3,,2027,9,(T) Regulatory approvals received. Not under construction,40.982,-76.523
 70020,1,Pinopolis BESS,Pinopolis BESS LLC,Independent power producer,SC,Berkeley,SC,battery,300,,2027,9,"(U) Under construction, less than or equal to 50 percent complete",33.247,-79.985
 70023,EDGCM,Edgecombe Solar LLC,Invenergy Services LLC,Independent power producer,NC,Edgecombe,NC,solar,75,,2027,9,"(U) Under construction, less than or equal to 50 percent complete",35.949,-77.659
-70311,ND020,Eastern BlueBird Clean Energy LLC,"NineDot Holdings, LLC",Independent power producer,NY,Bronx,NY_UP,battery,4.4,,2027,9,"(U) Under construction, less than or equal to 50 percent complete",40.885,-73.829
-70315,ND021,"Northern Cardinal Clean Energy, LLC","NineDot Holdings, LLC",Independent power producer,NY,Bronx,NY_UP,battery,4.4,,2027,9,"(U) Under construction, less than or equal to 50 percent complete",40.885,-73.829
+70311,ND020,Eastern BlueBird Clean Energy LLC,"NineDot Holdings, LLC",Independent power producer,NY,Bronx,NY_NYCLI,battery,4.4,,2027,9,"(U) Under construction, less than or equal to 50 percent complete",40.885,-73.829
+70315,ND021,"Northern Cardinal Clean Energy, LLC","NineDot Holdings, LLC",Independent power producer,NY,Bronx,NY_NYCLI,battery,4.4,,2027,9,"(U) Under construction, less than or equal to 50 percent complete",40.885,-73.829
 70912,DHSOL,Dawn Harvest Solar Energy Center LLC,Invenergy Services LLC,Independent power producer,WI,Rock,WI,solar,150,,2027,9,"(P) Planned for installation, but regulatory approvals not initiated",42.672,-88.947
 70954,TWE,Towner Wind,Public Service Co of Colorado,Investor-owned utility,CO,Kiowa,CO,wind,500,,2027,9,(T) Regulatory approvals received. Not under construction,38.4,-102.09
 50736,FSS13,Pure Hedge LLC,Pure Hedge LLC,Independent power producer,CT,Windham,CT,battery,20,,2027,10,"(U) Under construction, less than or equal to 50 percent complete",41.712,-71.822
@@ -1008,7 +1008,7 @@ pid,gid,plant,entity,owner,st,county,zone,tech,mw,mwh,yp,mp,Status,lat,lon
 69820,GRA2,Grace Energy Center,"Grace Orchard Interconnection, LLC",Independent power producer,CA,Riverside,CA_S,battery,500,,2027,10,(L) Regulatory approvals pending. Not under construction,33.654,-114.7
 70271,OKFL1,"Fiddle Leaf Solar, LLC","Lightsource Renewable Energy Asset Management, LLC",Independent power producer,OK,Delaware,OK,solar,76,,2027,10,"(U) Under construction, less than or equal to 50 percent complete",36.256,-94.587
 70304,24,"Sleepy Creek Solar, LLC","Headwater Energy, LLC",Independent power producer,NC,Bladen,NC,solar,80,,2027,10,"(U) Under construction, less than or equal to 50 percent complete",34.592,-78.326
-70317,ND029,Roseate Tern Clean Energy LLC,"NineDot Holdings, LLC",Independent power producer,NY,Bronx,NY_UP,battery,3.3,,2027,10,"(U) Under construction, less than or equal to 50 percent complete",40.716,-73.887
+70317,ND029,Roseate Tern Clean Energy LLC,"NineDot Holdings, LLC",Independent power producer,NY,Bronx,NY_NYCLI,battery,3.3,,2027,10,"(U) Under construction, less than or equal to 50 percent complete",40.716,-73.887
 70395,BESS1,Pace Road Battery Storage,Tampa Electric Co,Investor-owned utility,FL,Polk,FL,battery,20,,2027,10,"(U) Under construction, less than or equal to 50 percent complete",28.136,-81.83
 70419,RSBA,Royal Slope,Royal Slope Solar LLC,Independent power producer,WA,Grant,WA,battery,260,,2027,10,(T) Regulatory approvals received. Not under construction,46.883,-119.92
 70419,RSPV,Royal Slope,Royal Slope Solar LLC,Independent power producer,WA,Grant,WA,solar,260,,2027,10,(T) Regulatory approvals received. Not under construction,46.883,-119.92
@@ -1694,8 +1694,8 @@ pid,gid,plant,entity,owner,st,county,zone,tech,mw,mwh,yp,mp,Status,lat,lon
 69799,F2G03,Project Matador Gas Plant (PMG),Fermi America,Independent power producer,TX,Carson,TX_SPP,gascc,242.7,,2028,9,"(P) Planned for installation, but regulatory approvals not initiated",35.284,-101.57
 70134,243,Westhampton - NY 0243 (Giaquinto 1),CVE US NY Westhampton 243 LLC,Independent power producer,NY,Suffolk,NY_NYCLI,solar,5,,2028,9,"(P) Planned for installation, but regulatory approvals not initiated",40.836,-72.69
 70541,SPV,Swan Solar,Swan Solar LLC,IPP Non-CHP,MO,Bates,MO,solar,650,,2028,9,"(U) Under construction, less than or equal to 50 percent complete",38.322,-94.596
-61331,BA1,NISA Electric Generation Project,NYC Energy LLC,Industrial,NY,Kings,NY_UP,battery,79.9,,2028,10,(T) Regulatory approvals received. Not under construction,40.706,-73.97
-61331,BA2,NISA Electric Generation Project,NYC Energy LLC,Industrial,NY,Kings,NY_UP,battery,220.1,,2028,10,(T) Regulatory approvals received. Not under construction,40.706,-73.97
+61331,BA1,NISA Electric Generation Project,NYC Energy LLC,Industrial,NY,Kings,NY_NYCLI,battery,79.9,,2028,10,(T) Regulatory approvals received. Not under construction,40.706,-73.97
+61331,BA2,NISA Electric Generation Project,NYC Energy LLC,Industrial,NY,Kings,NY_NYCLI,battery,220.1,,2028,10,(T) Regulatory approvals received. Not under construction,40.706,-73.97
 62400,NA1,Montgomery L&D Hydroelectric Project,Rye Development,Independent power producer,PA,Beaver,PA,hydro,5.5,,2028,10,"(P) Planned for installation, but regulatory approvals not initiated",40.652,-80.387
 62404,NA1,Monongahela L&D4 Hydroelectric Project,Rye Development,Independent power producer,PA,Washington,PA,hydro,4.5,,2028,10,"(P) Planned for installation, but regulatory approvals not initiated",40.146,-79.901
 62425,NA1,Sardis Lake Hydroelectric Project,Rye Development,Independent power producer,MS,Panola,MS,hydro,5.5,,2028,10,"(P) Planned for installation, but regulatory approvals not initiated",34.399,-89.772

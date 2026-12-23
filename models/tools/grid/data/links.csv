@@ -90,7 +90,7 @@ NE,SD,AC,1124,1030,345,262.5,777.5,561.5,ReEDS itl_NARIS z54
 NH,VT,AC,1020,1722,345,78.5,263.8,203.6,ReEDS itl_NARIS z54
 NJ,NY_UP,AC,3265,2363,500,260.8,1113.1,679.7,ReEDS itl_NARIS z54
 NJ,PA,AC,7661,6471,500,223.1,996.3,620.7,ReEDS itl_NARIS z54
-NY_NYCLI,NY_UP,AC,779,1150,345,297.1,2032.6,1951.9,ReEDS itl_NARIS z54
+NY_NYCLI,NY_UP,AC,2900,5125,345,297.1,2032.6,1951.9,"override: Into the city and Long Island: NYISO Operating Study Summer 2026, Table 1.a (Sprain Brook-Dunwoodie South 4225 MW; ConEd-LIPA 900 MW). Reverse: ReEDS z90. The z54 zone holds Long Island only; the five boroughs are moved into it here"
 NY_UP,PA,AC,763,1007,345,241.2,756.9,564.5,ReEDS itl_NARIS z54
 NY_UP,VT,AC,370,434,138,213.1,401.0,528.1,ReEDS itl_NARIS z54
 OH,PA,AC,2894,6219,345,344.8,1061.4,783.3,ReEDS itl_NARIS z54
@@ -98,7 +98,7 @@ OH,WV,AC,9759,13567,765,211.0,1068.9,480.9,ReEDS itl_NARIS z54
 OK,TX_MISO,AC,1071,1089,345,517.5,1583.1,1162.1,ReEDS itl_NARIS z54
 OK,TX_SPP,AC,1115,1189,345,322.9,988.2,725.8,ReEDS itl_NARIS z54
 PA,WV,AC,6384,3756,500,279.9,1122.0,662.4,ReEDS itl_NARIS z54
-TX_ERCOT_E,TX_ERCOT_W,AC,2471,11831,345,353.5,1113.5,827.1,ReEDS itl_NARIS z54
+TX_ERCOT_E,TX_ERCOT_W,AC,9000,12240,345,353.5,1113.5,827.1,"override: West Texas Export limit 12240 MW for 2027 (ERCOT 2025 Regional Transmission Plan economic study); into West Texas 9000 MW (assumption: the least that serves the region through 2025, when no power was cut). ERCOT plans 16200 MW by 2030 with the 765 kV lines"
 NC,VA_E,AC,4189,4550,500,229.5,923.8,549.2,ReEDS itl_NARIS z90 (Virginia split)
 WV,VA_E,AC,4184,3322,500,230.5,974.9,599.1,ReEDS itl_NARIS z90 (Virginia split)
 MD,VA_E,AC,5461,5186,500,205.5,927.2,589.2,ReEDS itl_NARIS z90 (Virginia split)
@@ -119,4 +119,7 @@ ND,MN,DC,500,500,345,392.6,1170.4,848.0,ReEDS hvdc_existing: Square Butte
 ND,MN,DC,1000,1000,345,392.6,1170.4,848.0,ReEDS hvdc_existing: CU
 UT,CA_S,DC,2400,2400,,550.3,,1344.3,ReEDS hvdc_existing: Path 27 (Intermountain)
 CT,NY_NYCLI,DC,330,330,138,72.6,143.3,1634.6,ReEDS hvdc_existing: Cross Sound Cable
-NJ,NY_NYCLI,DC,660,660,,127.8,,,ReEDS hvdc_existing: Neptune Cable
+NJ,NY_NYCLI,DC,1650,1650,,127.8,,,"override: Neptune 660 MW (ReEDS), Linden VFT 330 MW (NYISO Summer 2026 study), Hudson Transmission 660 MW (listed there; size is an assumption)"
+TX_ERCOT_E,MS,DC,0,0,,645.6,,1510.8,"new corridor (Southern Spirit); DC cost about $2.34M a mile, the median of the ReEDS DC routes"
+TX_ERCOT_W,CO,DC,0,0,,710.9,,1663.5,"new corridor (NERC ITCS); DC cost about $2.34M a mile, the median of the ReEDS DC routes"
+TX_ERCOT_W,OK,DC,0,0,,492.8,,1153.1,"new corridor (NERC ITCS); DC cost about $2.34M a mile, the median of the ReEDS DC routes"

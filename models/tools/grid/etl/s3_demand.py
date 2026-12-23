@@ -56,11 +56,7 @@ for y in range(8):
     for k, z in enumerate(zs):
         v = H[(7+y)*8760:(8+y)*8760, cols.index(Z.st[k])].copy()
         W[y, k] = v
-# Uri: recorded ERCOT demand was cut by blackouts; use ERCOT's own day-ahead forecast where it was higher (EIA-930)
-u = pd.read_csv(EIA+'/930_BALANCE_2021_Jan_Jun.csv', low_memory=False, thousands=','); u = u[u['Balancing Authority'].eq('ERCO')]; u['h'] = ((pd.to_datetime(u['UTC Time at End of Hour'], format='mixed')-pd.Timestamp('2021-01-01 07:00'))/pd.Timedelta('1h')).round().astype(int)
-fcst = u.groupby('h')['Demand Forecast (MW)'].mean().reindex(range(8760)); act = u.groupby('h')['Demand (MW)'].mean().reindex(range(8760)); a, e = 24*44, 24*50; print('ERCOT Uri peak: recorded', act[a:e].max(), 'forecast', fcst[a:e].max())
-for k, z in enumerate(zs):
-    if z.startswith('TX_ERCOT'):
-        ratio = (np.maximum(fcst[a:e], act[a:e])/act[a:e]).fillna(1).clip(1, 2).values; W[5, k, a:e] *= ratio
+# Winter Storm Uri: this history already restores the demand that blackouts cut (Texas peaks near 90 GW statewide; ERCOT's own forecast was 76.8 GW), so nothing is added
+np.save(RAW+'/state_mean.npy', W.mean(axis=2))
 W /= W.mean(axis=2, keepdims=True); np.save(RAW+'/demand_wy_shape.npy', W)
 B.to_pickle(RAW+'/ba_demand.pkl'); b.to_pickle(RAW+'/ba930.pkl'); i.to_pickle(RAW+'/int930.pkl'); print('coincident peak GW 2025', D.sum(0).max()/1e3, 'weather-year peak/mean', [(W[y]*np.array([E[z] for z in zs])[:, None]).sum(0).max()/tE for y in range(8)])

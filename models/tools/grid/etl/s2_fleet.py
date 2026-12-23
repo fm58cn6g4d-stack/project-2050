@@ -81,6 +81,7 @@ if __name__ == '__main__':
     nat = st.groupby('tech')[['net','co2']].sum()/1e6; print((nat).round(1).to_string(), nat.sum().round(0).to_dict())
     # zone totals: plant rows by the plant's zone; state-level increments (99999) are shared by the state's zone shares
     pz = F.drop_duplicates('pid').set_index('pid').zone; g['zone'] = g.pid.map(pz); g.loc[g.zone.isna(), 'zone'] = g.st.map(one)
+    fos = g[g.zone.notna() & g.tech.isin(['coal','gascc','gasct','gasst','oil'])].copy(); fos['ind'] = num(fos['EIA Sector Number']).isin([4, 5, 6, 7]); tt = fos.groupby(['zone','tech']).net.sum(); pd.to_pickle((fos[fos.ind].groupby(['zone','tech']).net.sum()/tt).clip(0, 1).dropna().to_dict(), RAW+'/ind_share.pkl')   # on-site industrial and commercial plants
     known = g[g.zone.notna()].groupby(['zone','tech'])[['net','mm','co2']].sum()
     un = g[g.zone.isna() & g.st.isin(STATES48)]; print('unzoned net TWh', un.net.sum()/1e6)
     for (s, t), r in un.groupby(['st','tech'])[['net','mm','co2']].sum().iterrows():
