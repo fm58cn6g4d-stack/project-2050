@@ -11,12 +11,17 @@
  },
  {
   "n": "DOE planning study: 2.1 to 2.6 times the 2020 grid by 2050",
-  "v": "2.0 times here with the plan, 1.3 under today’s law",
+  "v": "1.9 times here with the plan, 1.3 under today’s law",
   "d": "DOE’s study asks what would be cheapest with few limits. This one asks what could be built, one line at a time."
  },
  {
   "n": "EIA Annual Energy Outlook 2026, 2050: about 40% gas, 20% wind, 20% solar",
   "v": "24% gas, 26% wind, 22% solar here, today’s law",
   "d": "This model keeps more coal (8% of power in 2050) and builds less gas, because gas plant costs here follow July 2026 quotes and turbines are scarce. EIA expects 25% to 50% more power use by 2050 across its cases; here it is 36% more."
+ },
+ {
+  "n": "PJM’s auction, December 22, 2026: 16.3 GW short of its reserve target for 2029-30",
+  "v": "0 GW short in the storms here",
+  "d": "PJM’s target holds a cushion above any one storm; this model holds 8% above demand in each test storm. So the two can both be true, but this model is likely too easy on the Mid-Atlantic in 2029-30."
  }
 ]
