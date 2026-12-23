@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "source_commit": "7d3730656e61a99507ba47bece717d7a4a7ac6bf",
+  "source_commit": "c512bbafdcc344f34fcd614081fd88309bacacac",
   "source_label": "main after PR #756, December 23, 2026",
   "edition_label": "Draft for review, November 26, 2026 (three families)",
   "title": "A day in 2050",
@@ -401,9 +401,9 @@
         "what_changed": [
           "Power plants and large factories pay for the carbon they put in the air, and most of the money comes back to every adult as a Climate Dividend, paid four times a year, tax-free, with the first payment going out before the price begins. There is no carbon charge on your gas bill or at the pump.{c:carbon-price}",
           "Clean power and the grid built faster: a clean electricity standard of 80% by 2035 and 100% by 2040, and a public builder for needed lines no one else will build.{c:ces}",
-          "Help with energy bills that comes to you: a credit for households already getting SNAP, SSI, energy help or the food program on tribal lands, with no new application.",
+          "Help with energy bills that comes to you, from the winter of 2029-30: a credit for households already getting SNAP, SSI, energy help or the food program on tribal lands, with no new application.{c:bill-credit}",
           "Money for every state and tribe to prepare for disasters, and a federal backstop for insurers in a catastrophic year.",
-          "A guarantee for workers when a mine, power plant or refinery closes: up to 90% of their old pay for two years, in a new job or in training, and lost local tax revenue replaced in full at first, then a little less each year for ten years.{c:guarantee}"
+          "A guarantee for workers when a mine, power plant or refinery closes, for closures from early 2029: up to 90% of their old pay for two years, in a new job or in training, and lost local tax revenue replaced in full at first, then a little less each year for ten years.{c:guarantee}"
         ],
         "begins": [
           "The carbon price from January 2031, at about $36 a ton, reaching $150 by 2037.{c:carbon-price}"
@@ -414,7 +414,7 @@
         ],
         "limits": [
           "Electricity costs somewhat more while the clean grid is built: on our estimates the average price is about a tenth higher than under current law by 2040. On the carbon price and the dividend alone, on our estimates, the lowest-income two-fifths of households come out ahead on average, nationally, though some in states that burn the most coal may be behind.{c:bills}",
-          "The clean electricity standard is a target. On our estimates the grid reaches about 73% clean power in 2035, held back by connections to the grid, and suppliers that fall short pay a capped fee.{c:ces-model}",
+          "The clean electricity standard is a target. On our estimates the grid reaches about 73% clean power in 2035 and 88% in 2040, held back by connections to the grid, and suppliers that fall short pay a capped fee.{c:ces-model}",
           "It does not reach the 2035 climate goal, a 61-66% cut from 2005, on its own: on our estimates the country's net greenhouse gases fall about 43% below 2005 by 2035.{c:emissions}",
           "The worker guarantee covers closures, not every oil and gas job."
         ],
@@ -964,13 +964,15 @@
       "basis": "model",
       "figures": [
         "73%",
-        "2035"
+        "2035",
+        "88%",
+        "2040"
       ],
-      "statement": "The energy model reaches 73% clean power in 2035; grid access, not price, is the limit; suppliers short of credits pay the capped payment (CLI-3A.02)",
+      "statement": "The energy model reaches 73% clean power in 2035 and 88% in 2040; grid access, not price, is the limit; suppliers short of credits pay the capped payment (CLI-3A.02)",
       "sources": [
         {
           "path": "dossiers/clean-power/7-validation.md",
-          "anchor": "The energy model (MOD-energy) reaches 73% in 2035, "
+          "anchor": "The energy model (MOD-energy) reaches 73% in 2035, 88% in 2040 and 92% in 2045, because grid access, not price, is the limit"
         }
       ]
     },
@@ -1346,13 +1348,31 @@
         }
       ]
     },
-    "guarantee": {
+    "bill-credit": {
       "basis": "decision",
-      "statement": "Worker guarantee: up to 90% of old pay for two years; tax base replaced over ten years (from R1's enactment, DEC-2026-12-22-06, which the specification carries in the clean-up's next step)",
+      "statement": "The automatic energy bill credit is enacted in R1 and its first credits go out in winter 2029-30 (CLI-5H.01, DEC-2026-12-22-03)",
       "figures": [
-        "90%"
+        "2029-30"
       ],
       "sources": [
+        {
+          "path": "dossiers/clean-power/4-specification.md",
+          "anchor": "the first credits go out in winter 2029-30"
+        }
+      ]
+    },
+    "guarantee": {
+      "basis": "decision",
+      "statement": "Worker guarantee: up to 90% of old pay for two years; tax base replaced over ten years; for closures from R1's enactment, about February 2029 (CLI-11.01, DEC-2026-12-22-06)",
+      "figures": [
+        "90%",
+        "2029"
+      ],
+      "sources": [
+        {
+          "path": "dossiers/clean-power/4-specification.md",
+          "anchor": "on or after the day R1 is enacted (about February 2029)"
+        },
         {
           "path": "dossiers/clean-power/4-specification.md",
           "anchor": "**The income guarantee: 90% for two years**"
