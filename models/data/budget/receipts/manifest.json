@@ -19,7 +19,7 @@
  },
  "baseline": {
   "file": "models/data/fiscal-baseline.csv",
-  "sha256": "94660448f9e78071a3647351e2467dc28abd2aea9c8923284a82593403b704e7"
+  "sha256": "489fc66e8175304758eef322076b04b6a92bc18bb8bf60df70b68ea76e5b5591"
  },
  "audit": {
   "file": "legacy/sources/recovery-budget-audit.csv",
