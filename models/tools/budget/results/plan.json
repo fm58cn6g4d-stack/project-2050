@@ -110,7 +110,7 @@
    "models/tools/budget/engine/funds-model.py": "b76d1a7583626c5c23a0b14e031e1dd318d9d5a58efbe37e6d7a1f02394c8fef",
    "models/tools/budget/engine/ledger-build.py": "56b83144c18a307d16b22b70c0598ef976fb0776aff00b3b1647151ab5e68526",
    "models/tools/budget/engine/window.py": "9b831c5d8c20c7ea3a972260413597a096cf56da3b3abb0ff916c5a22b451cf2",
-   "models/tools/budget/run.py": "2d1024ac50085ee75d3772ecf5ce249ec6c7eb05005cce9dc8aa3f872f23901d",
+   "models/tools/budget/run.py": "90d129874e5e101bf3af52ddd613aa1bb1de4985d3ddef4d86f7e91e7c98f5b5",
    "models/tools/inputs.py": "b3729bfe51f592a0b9540e0bd9fd2ab42081e439a470ed13ed6e97aa706df96b",
    "models/tools/recovery-budget/model.py": "3b83c99e4ec7a82bbbdc986ff0e4c8e098c68cdf94054d07bf2c2748c90797ce",
    "models/tools/scenarios.py": "0d174308e273072ca379ffe74b4195b21272e384438c1afa6624c4cf5f96a709",
@@ -196,7 +196,7 @@
    "models/tools/recovery-budget/assumptions.json": "6b8c6cafbe8628452f173768bb54480f2373418cc8970f7e1a8732e1c1c4b428"
   },
   "model_id": "MOD-budget",
-  "model_version": "0.34.0",
+  "model_version": "0.34.1",
   "price_basis": "nominal dollars",
   "scenarios": [
    "current-law",
