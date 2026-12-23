@@ -19,7 +19,7 @@ Role: section 8 of the clean power dossier. For each decided choice, the finding
 | The finding and the numbers in statute | Memo 3 part 2 A | The D.C. Circuit restoring the 2009 finding before 2029 [EV-CLP-243] | Keep the statute; the restored finding is a floor, not a substitute |
 | The grid and the builder of last resort | Memo 4 part 1 B; `DEC-2026-11-13-10` | The first windows (about 2032) showing the competitive-cost test lets no line reach the federal builder, or lets too many | Loosen or tighten the trigger and the test; the standby role stays |
 | | | The second tranche's milestones missed | The money stays unspent; that is the gate's purpose |
-| Permitting | Memo 4 part 2 A | The package's final text (after November 16, 2026) [EV-CLP-261] | Case 1 or case 2 as it stands; if it passed with the permit-certainty section narrowed already [EV-CLP-266], the amendment shrinks to the cap |
+| Permitting | Memo 4 part 2 A, rewritten (`DEC-2026-12-23-05`) | BAAJA is law (P.L. 119-155): settled | CLI-3A.03 limits its §§1401 and 1402 damages; if a later law or court narrows them first [EV-CLP-266], the amendment shrinks to what is left |
 | The automatic bill credit | Memo 5 B | The first winter's match reaching far fewer households than half of those eligible | Outreach at SNAP and SSI offices; not a new application |
 | | | The credit's cost far above $12 billion a year | A lower target burden than 6% of income; Espen's |
 | The disaster package and reinsurance | Memo 6 A | A draw on the facility not recouped within its period | Raise the premium; the cap stays |
@@ -35,7 +35,7 @@ Role: section 8 of the clean power dossier. For each decided choice, the finding
 
 ## Political and legal events
 
-- **The permitting package becomes law unamended, and the plan's amendment fails.** Every later standard then carries a contingent damages cost [EV-CLP-255]; the dossier discloses it in every fiscal test and the standards proceed.
+- **The plan's limits on BAAJA's permit damages fail, and the law stays unamended.** Every later standard then carries a contingent damages cost [EV-CLP-255]; the dossier discloses it in every fiscal test and the standards proceed.
 - **The Byrd rule strikes the dividend account's permanent appropriation from R2.** The dividend still pays; the permanence moves to the clean power and climate act (regular order).
 - **The Senate rules reform fails.** The standard, the Clean Air Act finding, the clean-heat standard and the grid statute need 60 votes. What reconciliation carries (the price and its reporting base, the dividend, credits, contracts, money for the grid, the guarantee with its coverage, and the disaster package with the premium help) stands alone; the reinsurance facility waits for the act only if the Byrd rule strikes its codes condition from R2. The credits' step-down then holds (part 1).
 - **A court finds the border adjustment inconsistent with trade obligations.** The adjustment is rebuilt on the EU's model; the domestic price stays.
@@ -60,7 +60,7 @@ Role: section 8 of the clean power dossier. For each decided choice, the finding
 
 | When | Evidence | What it informs |
 | --- | --- | --- |
-| November 16, 2026 onward | The permitting package's fate and final text | CLI-3A.03 or .04 |
+| 18 months after the clean power and climate act | Whether Texas accepts the offer (CLI-10.04) | CLI-6A.01's 20 GW stays on Texas's borders or is reassigned; the money goes to Midwest-PJM-New York lines |
 | 2027 | The D.C. Circuit's decisions on the 2026 rescissions [EV-CLP-243] | Memo 3 part 2's baseline |
 | 2027-28 | EPA's facility data on every source above the threshold; the reporting program's status | REV-C1G.01's coverage and the IRS's workload |
 | 2027-28 | AHRI shipment shares | CLI-4H.01's starting share |

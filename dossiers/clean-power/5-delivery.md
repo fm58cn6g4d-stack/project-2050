@@ -21,7 +21,8 @@ Every job below runs through an agency, a set of records and a payment system th
 | Clean Air Act standards | EPA, with NHTSA | EPA's vehicle and power plant programs | Statutory deadlines and default standards | CLI-4A.01, CLI-4E.01 |
 | The clean-heat standard | DOE | The appliance standards program's certification database, where manufacturers already certify every model | A sales-share report per manufacturer and a credit ledger | CLI-4H.01 |
 | Goals and the inventory | EPA | The inventory team and the reporting program | A statutory publication date | CLI-14.01, .02 |
-| Grid rules and large loads | FERC; state commissions | FERC's planning orders and enforcement; state rate cases | Transfer minimums; a large-load cost rule | CLI-6A.01 to .03 |
+| Grid rules and large loads | FERC; state commissions | FERC's planning orders and enforcement; BAAJA's joint planning and large-load rules (P.L. 119-155); state rate cases | Transfer minimums weighted to Texas's borders and Midwest-PJM; a large-load cost rule, and for data centers firm service only where matched by new clean supply; one-queue, fixed-fee interconnection outside the regional markets, through an independent planner | CLI-6A.01 to .04 |
+| The Texas offer | DOE; the Public Utility Commission of Texas | The grid tranches' lending, capacity contracts and grants; Texas's own siting and cost-recovery rules | An 18-month offer of federal money for two-way ties with ERCOT's neighbors, with no FERC jurisdiction over ERCOT | CLI-10.04 |
 | Grid money | DOE (Grid Deployment Office; Loan Programs Office) | The transmission facilitation program's capacity contracts and grants; LPO's lending | Two tranches, the second on milestones | CLI-10G.01, CLI-10.01 |
 | Builder of last resort | DOE (the list, solicitation and cost test); TVA, Bonneville and WAPA in their own areas; a new eastern corporation | TVA's and Bonneville's construction and rate-setting; WAPA's Transmission Infrastructure Program, which can construct lines touching its area [EV-CLP-465]; DOE's Transmission Facilitation Program's solicitation and cost-recovery rules [EV-CLP-466] | A standby power with a one-year trigger and a competitive-cost test; a lean TVA-style corporation for the Eastern Interconnection outside TVA; ERCOT-internal lines only with Texas's agreement | CLI-10.02, .03 |
 | The bill credit and bill protection | HHS (LIHEAP), through state LIHEAP offices and tribal LIHEAP grantees | States' and tribes' LIHEAP benefit tables and their vendor agreements, under which they already pay utilities and fuel vendors; SNAP enrollment the states hold; FDPIR enrollment the tribal agencies hold; SSI enrollment SSA already shares with states | A yearly match of last year's SNAP, SSI, FDPIR and LIHEAP rolls; payment without an application, from winter 2029-30; HHS's federal LIHEAP office rebuilt in the FY2029 appropriations to run the match and help the states | CLI-5H.01 to .04, CLI-5L.01 |
@@ -84,6 +85,8 @@ And two simplifications in how help reaches people:
 | From 2032 | The clean-heat standard's first share | DOE |
 | About 2031 | DOE publishes the first national-interest list (CLI-10.03) | DOE |
 | By 2032 | One year after listing, the first windows close (CLI-10.03's one-year trigger); the solicitations and the builder of last resort can start | DOE; TVA; Bonneville; WAPA; the eastern corporation |
+| 12 months after the act | FERC's rule requiring transmission providers outside the regional markets to join an independent interconnection plan (CLI-6A.04); regions file within two years | FERC |
+| 18 months after the act | The Texas offer closes (CLI-10.04): money not committed by then goes to lines between the Midwest, the Mid-Atlantic and New York, and FERC reassigns the 20 GW of Texas-border transfer minimums (CLI-6A.01) | DOE; FERC; the Public Utility Commission of Texas |
 | From 2033, on milestones | The second tranche's money released | DOE |
 | 2035 | The standard at 80%; the price at about $109; the build-ramp goal at about 140 GW a year of wind and solar connected, after about 70 GW in 2030 and 110 in 2033, reported yearly with the median connection time (CLI-14.03) | DOE; IRS; FERC |
 | 2040 | The standard at 100% | DOE |
@@ -106,7 +109,7 @@ And two simplifications in how help reaches people:
 - **The bill credit.** A household that should have been matched and was not applies to the state LIHEAP office as now, and gets the credit for that year. In the first winter, 2029-30, where a state pays on applications, every eligible household applies that way. States' existing fair hearings apply.
 - **The guarantee.** A worker left off the employer's file, or disputing an hourly figure, asks the state unemployment agency, which decides within 30 days (working choice) with the agency's existing appeal. An employer, or a site contractor, that fails to file its record pays the guarantee's cost for its workers (working choice: the WARN Act's own penalty structure).
 - **Places.** A county disputing its tax-base figure takes it to the state, which certifies it; PILT's existing review applies.
-- **Facilities and suppliers.** Court review of rules and orders as the Administrative Procedure Act and the Clean Air Act provide, within CLI-3A.04's shorter windows if case 2 applies.
+- **Facilities and suppliers.** Court review of rules and orders as the Administrative Procedure Act and the Clean Air Act provide, within BAAJA's shorter windows for court challenges (150 days), with the damages limits of CLI-3A.03.
 
 ## 5. States' roles
 

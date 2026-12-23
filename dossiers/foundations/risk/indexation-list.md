@@ -7,7 +7,7 @@ Role: every dollar amount in the specified provisions and whether its text ties 
 | | Indexed | Not indexed | Not stated | All |
 | --- | ---: | ---: | ---: | ---: |
 | Amounts per person, and thresholds | 65 | 11 | 141 | 217 |
-| Appropriations and totals (millions and up) | 34 | 0 | 732 | 766 |
+| Appropriations and totals (millions and up) | 34 | 0 | 733 | 767 |
 
 ## By dossier: amounts per person, and thresholds
 

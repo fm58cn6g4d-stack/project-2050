@@ -580,13 +580,14 @@
  },
  {
   "id": "CLI-3A.03",
-  "title": "Permitting, if the bipartisan package becomes law",
+  "title": "Permit damages, limited under the signed law",
   "agenda": "CLI-3A",
-  "status": "decided, memo 4 part 2 A, case 1",
+  "status": "decided, memo 4 part 2 A; rewritten for P.L. 119-155, `DEC-2026-12-23-05`",
   "decisions": [
-   "DEC-2026-11-13-06"
+   "DEC-2026-11-13-06",
+   "DEC-2026-12-23-05"
   ],
-  "parameters": "The package's transmission siting and faster review stay. Its permit-certainty section is amended so that an emissions standard, the clean electricity standard, a planned retirement or a rule under this act is never an \"interference\" with a permit, and any damages it pays are capped per project and per year, with appropriations required above the cap (working choice: the lesser of 10% of the project's sunk cost or $100 million a project a year)",
+  "parameters": "BAAJA (P.L. 119-155) [SRC-4622] is law. Its permit protections stay, with limits. *What stays:* the bar on revoking permits, reinstatement by a court, the court-order requirement, legal fees, and BAAJA's transmission siting (§2101) and faster reviews (§1403, with its 150-day window for court challenges). *What is protected:* for both §1401 (an agency interfering with a permitted project) and §1402 (bad-faith denial or delay as part of a pattern against one type of project), the clean electricity standard, an emissions standard, a planned retirement, or a rule under this act that applies to a whole class of projects is not interference, bad faith or a pattern of disparate treatment. *The cap:* all money damages under §§1401 and 1402 together, other than legal fees, are limited to the lesser of 10% of what the project has actually spent or $100 million, per project per year; anything above that needs an appropriation (working choice, carried over). *Timing:* the cap applies to agency actions taken after enactment (working choice). The protection mainly matters for §1402, which has no exemption for action under law; §1401(b)(1)(F) already has one. The same cap limits what wind and solar developers could collect from a hostile administration later; they keep the stronger remedy, a court order putting the permit back",
   "eligibility": "",
   "vehicle": [
    {
@@ -601,34 +602,6 @@
    "EV-CLP-255",
    "EV-CLP-256",
    "EV-CLP-266"
-  ],
-  "sources": [],
-  "cost_source": "6-cost.md, part 1 (standards, as booked)",
-  "spec": "dossiers/clean-power/4-specification.md"
- },
- {
-  "id": "CLI-3A.04",
-  "title": "Permitting, if it does not",
-  "agenda": "CLI-3A",
-  "status": "decided, memo 4 part 2 A, case 2",
-  "decisions": [
-   "DEC-2026-11-13-06"
-  ],
-  "parameters": "A narrow permitting title: FERC backstop siting for lines on the national-interest list (CLI-10.03); deadlines for federal decisions on transmission and clean power; a shorter window for court challenges (working choice: 150 days); and no permit-certainty damages",
-  "eligibility": "",
-  "vehicle": [
-   {
-    "vehicle": "FLOOR",
-    "kind": "authorizing",
-    "note": "the clean power and climate act (regular order)"
-   }
-  ],
-  "agency": "FERC; the permitting agencies",
-  "current_law": "",
-  "evidence": [
-   "EV-CLP-250",
-   "EV-CLP-258",
-   "EV-CLP-261"
   ],
   "sources": [],
   "cost_source": "6-cost.md, part 1 (standards, as booked)",
@@ -839,13 +812,14 @@
  },
  {
   "id": "CLI-6A.01",
-  "title": "Interregional transfer minimums",
+  "title": "Interregional transfer minimums, where they pay",
   "agenda": "CLI-6A",
-  "status": "decided, memo 4 part 1 B: the legacy grid statute",
+  "status": "decided, memo 4 part 1 B: the legacy grid statute; weighted, `DEC-2026-12-23-01`",
   "decisions": [
-   "DEC-2026-11-13-06"
+   "DEC-2026-11-13-06",
+   "DEC-2026-12-23-01"
   ],
-  "parameters": "A statutory minimum transfer capability between neighboring regions, starting from NERC's 2024 study's 35 GW of added capability, with FERC enforcing the schedule and planning it where regions do not file",
+  "parameters": "A statutory minimum of 35 GW of added transfer capability between neighboring regions by the end of 2040, the total in NERC's 2024 study. **About 20 GW is on the borders between ERCOT and its neighbors,** available only as Texas accepts the offer in CLI-10.04. **The other 15 GW is outside Texas, at least 8 GW of it between the Midwest (MISO) and the Mid-Atlantic (PJM),** and the rest on the other pairs in NERC's study, chosen for storm reliability. FERC may raise Midwest-PJM to 12-20 GW by 2040 where joint plans show that customers benefit. If Texas has not accepted by the offer's deadline, FERC reassigns the 20 GW to other pairs that pass the same test. FERC enforces the schedule; where regions file no joint plan, or an inadequate one, FERC writes it (BAAJA requires joint planning but sets no minimum and no backup planner [SRC-4622]). Costs follow BAAJA's rule: customers who get no benefit, or a trivial one, are not charged (working choices: the 2040 date, the 8 GW floor, FERC's reassignment; `regional/policy-changes.md`, part 1)",
   "eligibility": "",
   "vehicle": [
    {
@@ -893,13 +867,15 @@
  },
  {
   "id": "CLI-6A.03",
-  "title": "Large new loads pay their own grid costs",
+  "title": "Large new loads pay their own grid costs; data centers bring clean power or go first",
   "agenda": "CLI-6A",
-  "status": "decided, point 10",
+  "status": "decided, point 10; data centers, `DEC-2026-12-23-04`; Texas, `DEC-2026-12-23-03`",
   "decisions": [
-   "DEC-2026-11-13-07"
+   "DEC-2026-11-13-07",
+   "DEC-2026-12-23-04",
+   "DEC-2026-12-23-03"
   ],
-  "parameters": "A new load of 20 MW or more, or new service of that size at an existing large load, pays for the generation capacity and the wires its connection requires, under tariffs the state commission or FERC approves, in every market. In ERCOT, where FERC has no rate jurisdiction, the act directs the Public Utility Commission of Texas to apply the same rule to every ERCOT utility's large-load tariffs, as a condition of the federal grid money and credits that reach ERCOT projects (working choice; the legacy grid statute's clarification that the large-load floor reaches ERCOT utilities). Other customers' rates may not carry those costs",
+  "parameters": "*(a) Large loads other than data centers.* A new load of 20 MW or more, or new service of that size at an existing large load, pays for the generation capacity and the wires its connection requires, under tariffs the state commission or FERC approves. Other customers' rates may not carry those costs. *(b) Data centers.* BAAJA §2107 already bars shifting their costs to other customers, and stays [SRC-4622]. In addition, a utility may take **firm** transmission service for a new computational load site of 20 MW or more only for the part matched by new clean supply: clean as CLI-3A.01 defines it, new since the load applied, deliverable in the same region, and enough to cover the load in the region's tightest hours. The rest takes **interruptible** service: it is turned down before any household or other firm customer, by up to all of it, and the site must show that it can do so. *(c) Who decides.* The duty falls on the utility taking wholesale transmission service; the state decides how the utility meets it with its own customers, and may be stricter (FERC rejected PJM's own version in October 2026 as reaching retail customers [SRC-4649]). *(d) Backup power.* Diesel generators may not be how a site meets (b) except in a declared grid emergency. *(e) Texas.* ERCOT loads are covered only as a condition of the money in CLI-10.04 (working choices: the 20 MW size for (b), the matching test, all of (d); `regional/policy-changes.md`, part 4)",
   "eligibility": "",
   "vehicle": [
    {
@@ -908,12 +884,39 @@
     "note": "the clean power and climate act (regular order)"
    }
   ],
-  "agency": "FERC; state commissions; the Public Utility Commission of Texas for ERCOT",
+  "agency": "FERC; state commissions; the Public Utility Commission of Texas under CLI-10.04",
   "current_law": "",
   "evidence": [
    "EV-CLP-024",
    "EV-CLP-027",
    "EV-CLP-013"
+  ],
+  "sources": [],
+  "cost_source": "6-cost.md, part 1 (no direct cost; FERC is fee-funded)",
+  "spec": "dossiers/clean-power/4-specification.md"
+ },
+ {
+  "id": "CLI-6A.04",
+  "title": "Faster interconnection where BAAJA doesn't reach",
+  "agenda": "CLI-6A",
+  "status": "decided, `DEC-2026-12-23-02`",
+  "decisions": [
+   "DEC-2026-12-23-02"
+  ],
+  "parameters": "Within 12 months of enactment, FERC requires every transmission provider outside a Transmission Organization to join a regional interconnection and transmission plan that meets BAAJA §2106's standards: a joint 20-year look at lines and generation; published connection points; an upfront, fixed fee per megawatt; one queue with a single decision point; and nonrefundable deposits that deter speculative projects [SRC-4622]. The plan is run by a planner independent of any company that owns generation in the region. Regions file within two years of enactment and redo the plan at least every two years; if a region does not file, FERC appoints the planner. TVA, Bonneville and WAPA take part under the same terms as in BAAJA §2103. State, city and most cooperative utilities may join and are not required to. **Nothing here requires a utility to join a regional transmission organization or an energy market, or changes a state's authority over which plants its utilities build.** ERCOT is not covered (working choices: the deadlines, matched to BAAJA's; the independence test; FERC's appointment power; `regional/policy-changes.md`, part 2)",
+  "eligibility": "",
+  "vehicle": [
+   {
+    "vehicle": "FLOOR",
+    "kind": "authorizing",
+    "note": "the clean power and climate act (regular order)"
+   }
+  ],
+  "agency": "FERC; TVA, Bonneville and WAPA in their areas",
+  "current_law": "",
+  "evidence": [
+   "EV-CLP-401",
+   "EV-CLP-405"
   ],
   "sources": [],
   "cost_source": "6-cost.md, part 1 (no direct cost; FERC is fee-funded)",
@@ -1010,7 +1013,7 @@
    "DEC-2026-11-13-06",
    "DEC-2026-11-13-10"
   ],
-  "parameters": "*The list.* DOE keeps a national-interest list of lines, drawn from its needs study and FERC-approved plans. *The trigger:* a listed line is open to the federal builder if no regional builder has filed to build it within one year of listing, or a filed project misses its construction start by more than a year (working choices). *The competitive-cost test:* DOE first offers the line in a competitive solicitation, to build and own or to build and transfer; the federal builder takes it only if no bid comes or none meets the test, and only if its own estimated cost of service (capital, financing at Treasury's rate, operation) is no higher than the best bid or the regulated estimate, which DOE certifies and publishes. It is not a standing builder everywhere: it acts where existing utilities and builders fail to act. *Who builds:* TVA in its service area; Bonneville in its area; WAPA under its Transmission Infrastructure Program, which already lets it construct lines with at least one terminus in its area [EV-CLP-465]; in the Eastern Interconnection outside TVA, a new federal transmission corporation on TVA's model, with a board, bond authority set in its charter (working choice: $10 billion to start, raised as lines are assigned) and rates under FERC. The corporation starts lean, a small staff that prepares solicitations and cost tests, and grows only with the lines it takes on, contracting their construction (working choice). *Texas:* lines wholly inside ERCOT are off the list unless Texas agrees with DOE to site them and recover their cost through the PUCT-approved transmission cost-of-service charge, because federal backstop siting does not apply in ERCOT [EV-CLP-271] and FERC sets no rates there; ties between ERCOT and its neighbors stay on the list, sited in Texas under Texas law. *Cost recovery* through rates FERC approves from the users of the line, as Bonneville's are. *Siting.* TVA and Bonneville site with their own statutory powers, which include condemnation (TVA, 16 U.S.C. 831c(h) and 831x; Bonneville, 16 U.S.C. 832a; WAPA's to be confirmed). **The eastern corporation's charter grants it federal eminent domain for transmission rights-of-way on TVA's model** (`DEC-2026-11-14-03`): exercised in the name of the United States, in federal district court where the land lies, with just compensation under the Fifth Amendment, and only for lines on the list that it takes after the trigger and the cost test. Whether it reaches state-owned land follows the general rule for federal condemnation (it can, *United States v. Carmack*, 1946), to confirm in drafting. In the East this is the first siting path, ahead of FERC's permits under the bill. Burden: condemnation suits add litigation time and cost to each contested line (counted in the line's cost of service, as TVA's are), and the power is likely to draw political opposition from landowners and states; nothing new is booked. Federal backstop siting does not work under current law: FPA 216's permits and their eminent domain (216(e)) reach only lines inside a DOE national-interest corridor (SRC-4771), and DOE cancelled its last three corridors on August 12, 2026 [EV-CLP-736] [EV-CLP-737]. If the permitting bill is enacted (CLI-3A.03), its §2101 drops the corridor requirement, has FERC issue permits for lines of 230 kV and up once a state has held the application for a year, and keeps 216(e)'s eminent domain for permit holders (S.5653 as introduced [EV-CLP-740]; the November substitute keeps it as well, extends it to state-owned land and has the state go first [EV-CLP-741] [EV-CLP-742] [EV-CLP-263]); the builder uses that path. If it is not, the builder's interstate lines rely on CLI-3A.04's FERC backstop, which must reach listed lines without a DOE corridor, or on Congress listing the lines itself (legacy CLI-6D, \"Congress permits the backbone\", the stronger lever).",
+  "parameters": "*The list.* DOE keeps a national-interest list of lines, drawn from its needs study and FERC-approved plans. *The trigger:* a listed line is open to the federal builder if no regional builder has filed to build it within one year of listing, or a filed project misses its construction start by more than a year (working choices). *The competitive-cost test:* DOE first offers the line in a competitive solicitation, to build and own or to build and transfer; the federal builder takes it only if no bid comes or none meets the test, and only if its own estimated cost of service (capital, financing at Treasury's rate, operation) is no higher than the best bid or the regulated estimate, which DOE certifies and publishes. It is not a standing builder everywhere: it acts where existing utilities and builders fail to act. *Who builds:* TVA in its service area; Bonneville in its area; WAPA under its Transmission Infrastructure Program, which already lets it construct lines with at least one terminus in its area [EV-CLP-465]; in the Eastern Interconnection outside TVA, a new federal transmission corporation on TVA's model, with a board, bond authority set in its charter (working choice: $10 billion to start, raised as lines are assigned) and rates under FERC. The corporation starts lean, a small staff that prepares solicitations and cost tests, and grows only with the lines it takes on, contracting their construction (working choice). *Texas:* lines wholly inside ERCOT are off the list unless Texas agrees with DOE to site them and recover their cost through the PUCT-approved transmission cost-of-service charge, because federal backstop siting does not apply in ERCOT [EV-CLP-271] and FERC sets no rates there; ties between ERCOT and its neighbors stay on the list, sited in Texas under Texas law, and only on the terms of CLI-10.04 (`DEC-2026-12-23-03`). *Cost recovery* through rates FERC approves from the users of the line, as Bonneville's are. *Siting.* TVA and Bonneville site with their own statutory powers, which include condemnation (TVA, 16 U.S.C. 831c(h) and 831x; Bonneville, 16 U.S.C. 832a; WAPA's to be confirmed). **The eastern corporation's charter grants it federal eminent domain for transmission rights-of-way on TVA's model** (`DEC-2026-11-14-03`): exercised in the name of the United States, in federal district court where the land lies, with just compensation under the Fifth Amendment, and only for lines on the list that it takes after the trigger and the cost test. Whether it reaches state-owned land follows the general rule for federal condemnation (it can, *United States v. Carmack*, 1946), to confirm in drafting. In the East this is the first siting path, ahead of FERC's permits under the bill. Burden: condemnation suits add litigation time and cost to each contested line (counted in the line's cost of service, as TVA's are), and the power is likely to draw political opposition from landowners and states; nothing new is booked. Federal backstop siting does not work under current law: FPA 216's permits and their eminent domain (216(e)) reach only lines inside a DOE national-interest corridor (SRC-4771), and DOE cancelled its last three corridors on August 12, 2026 [EV-CLP-736] [EV-CLP-737]. The permitting law (BAAJA, P.L. 119-155) [SRC-4622] settles it: its §2101 drops the corridor requirement, has FERC issue permits for lines of 230 kV and up once a state has held the application for a year, and keeps 216(e)'s eminent domain for permit holders, extended to state-owned land with the state going first (as in the November substitute [EV-CLP-741] [EV-CLP-742] [EV-CLP-263]); the builder uses that path.",
   "eligibility": "",
   "vehicle": [
    {
@@ -1028,6 +1031,32 @@
    "EV-CLP-466",
    "EV-CLP-401",
    "EV-CLP-435"
+  ],
+  "sources": [],
+  "cost_source": "6-cost.md, part 1 (memo 4 B)",
+  "spec": "dossiers/clean-power/4-specification.md"
+ },
+ {
+  "id": "CLI-10.04",
+  "title": "An offer to Texas, not a mandate",
+  "agenda": "CLI-10",
+  "status": "decided, `DEC-2026-12-23-03`",
+  "decisions": [
+   "DEC-2026-12-23-03"
+  ],
+  "parameters": "DOE may use the grid tranches (CLI-10G.01, CLI-10.01) for lines between ERCOT and its neighbors if: (a) the line can carry power both ways, in storms as well as ordinary hours; (b) it is open to all users on equal terms; (c) Texas's utility commission approves the Texas part and how its Texas share is paid for; and (d) large loads in ERCOT meet CLI-6A.03. **Building, using or trading over such a line does not make ERCOT, or any utility in it, subject to FERC's jurisdiction for any other purpose** (as 16 U.S.C. 824(b)(2) already provides for FERC interconnection and wheeling orders). The offer is open for 18 months after enactment; money held for it and not committed by then goes to lines between the Midwest, the Mid-Atlantic and New York (working choices: the conditions' wording, the 18 months, loans and capacity contracts before grants; `regional/policy-changes.md`, part 3). In the regional check the lines raise Texas's wholesale energy price by about 5% in 2040, because it sells more, and cut its new gas plants from 44 GW to 10; if Texas refuses, the national clean share barely changes (88.1% against 88.5%) and costs rise about $2 billion a year. Uses money already booked",
+  "eligibility": "",
+  "vehicle": [
+   {
+    "vehicle": "FLOOR",
+    "kind": "authorizing",
+    "note": "the clean power and climate act (regular order)"
+   }
+  ],
+  "agency": "DOE; the Public Utility Commission of Texas",
+  "current_law": "",
+  "evidence": [
+   "EV-CLP-271"
   ],
   "sources": [],
   "cost_source": "6-cost.md, part 1 (memo 4 B)",
