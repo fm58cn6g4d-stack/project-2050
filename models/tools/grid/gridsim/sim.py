@@ -222,7 +222,9 @@ class Sim:
             D = np.bincount(gi, rqv*tot, len(gs)); X = np.bincount(gi, ex, len(gs)); ac = m.var('acp_'+nm, (len(gs),), 0, np.inf, 50e3); k = m.rows(nm, (len(gs),), D-X, np.inf); m.add(k, ac, 1e3); m.add(k[gi[B.z.values]], n, cfm*(ub > 0)); m.add(k[gi], cz_, -1000.); 
             if nm == 'sces': m.add(k[gi], nt['nuclear'], w.AV['nuclear'][:, R]@w.WT)
             m.add(k[gi], nt['geo'], .9*8760)
-        k_ = str(y); bs = BASIS.get(k_) if BASIS.get(k_) is not None else s.lastb; m.solve(time=200, solver='simplex', basis=bs); s.lastb = m.basis; s.m = m; O_iter = m.iters
+        k_ = str(y); bs = BASIS.get(k_) if BASIS.get(k_) is not None else s.lastb; m.solve(time=100, solver='simplex', basis=bs)
+        if m.status != 'Optimal': m.solve(time=600, solver='ipm', crossover='on')      # hard years: interior point, then a clean corner solution
+        s.lastb = m.basis; s.m = m; O_iter = m.iters
         s.bases[k_] = m.basis
         g_ = m.val
         if m.status not in ('Optimal', 'Unknown'): print('WARN', y, m.status)
@@ -255,7 +257,7 @@ class Sim:
         for t in ('wind', 'solar', 'offwind'):
             if got[t].sum() > 0 and y <= 2030: s.cohort.append((y, y+10, sum(got[t][z]*(w.CF[t][w.z_col(t, z, 0)][R]@w.WT)*w.RAT.get((t, ZS[z]), .85) for z in range(NZ) if got[t][z] > 0)*PTC/1e9, -1))
         itc_ = .30*((bnp.sum()+bp.sum())*cap_('batt_p')+(bne.sum()+be.sum())*cap_('batt_e'))*max(cs['batt'], 0)+sum(.30*NT_[t].sum()*cap_(t)*max(cs[t], 0) for t in ('nuclear', 'geo', 'ldes')); O['credits_bn'] = sum(v for a0, a1, v, _ in s.cohort if a0 <= y < a1)+itc_/1e9/yr
-        acpv = float(g_('acp')[0])*1e3; cl = (gz['wind']+gz['solar']+gz['offwind']+gz['hydro']+gz['nuclear']+gz['geo']+.9*gz['gasccs']).sum()+.75*gz['coalccs'].sum(); allg = sum(v.sum() for v in gz.values()); O['clean_share'] = cl/allg
+        acpv = float(g_('acp')[0])*1e3; cl = (gz['wind']+gz['solar']+gz['offwind']+gz['hydro']+gz['nuclear']+gz['geo']+.9*gz['gasccs']).sum(); allg = sum(v.sum() for v in gz.values()); O['clean_share'] = cl/allg
         capval = price[:, S].sum(1); stress_uns = g_('uns')[:, S]
         load_twh = (tot-g_('dcwait')*8760)/1e6
         O.update(gen={t: v for t, v in gz.items()}, cap=capz, co2=co2, load=load_twh, curt=curt/1e6*1., uns=(g_('uns')[:, R]@w.WT)/1e6, suns=stress_uns.max(1), price=(pr[:, R]*L_[:, R])@w.WT/np.maximum(tot, 1), capval=capval, add={**addv, **NT_, 'battery': bnp+bp, 'battery_mwh': bne+be}, arrive=got, step=yr, conn=connd, connlim=lim['conn'], bind=bind, lim={k: float(lim[k]) for k in ('crew', 'equip', 'turbine', 'wind')},

@@ -29,8 +29,8 @@ class LP:
         h.passModel(L)
         if basis is not None and len(basis[0]) == s.n and len(basis[1]) == s.m:
             b = highspy.HighsBasis(); b.col_status = [_ST[k] for k in basis[0]]; b.row_status = [_ST[k] for k in basis[1]]; b.valid = True; h.setBasis(b)
-        h.run(); B = h.getBasis(); s.basis = (np.array([int(k) for k in B.col_status], 'i1'), np.array([int(k) for k in B.row_status], 'i1')) if solver == 'simplex' else None; s.iters = h.getInfo().simplex_iteration_count; s.status = h.modelStatusToString(h.getModelStatus()); S = h.getSolution(); s.x = np.array(S.col_value)*1e3; s.z = np.array(S.col_dual)*1e3; s.y = np.array(S.row_dual)*1e3; s.obj = h.getInfo().objective_function_value*1e6; s.nnz = A.nnz
-        if len(s.x) != s.n: raise RuntimeError('no solution: '+s.status)
+        h.run(); B = h.getBasis(); s.basis = (np.array([int(k) for k in B.col_status], 'i1'), np.array([int(k) for k in B.row_status], 'i1')) if solver == 'simplex' or crossover == 'on' else None; s.iters = h.getInfo().simplex_iteration_count; s.status = h.modelStatusToString(h.getModelStatus()); S = h.getSolution(); s.x = np.array(S.col_value)*1e3; s.z = np.array(S.col_dual)*1e3; s.y = np.array(S.row_dual)*1e3; s.obj = h.getInfo().objective_function_value*1e6; s.nnz = A.nnz
+        if len(s.x) != s.n and s.status != 'Time limit reached': raise RuntimeError('no solution: '+s.status)
         return s
 
     def val(s, name): return s.x[s.names[name]]

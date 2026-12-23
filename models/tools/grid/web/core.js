@@ -52,6 +52,7 @@ const cl = BASE('current'), plan = BASE('plan');
 function at(arr, y = S.year) { const Y = D.surface.years; if (!arr) return NaN; if (y <= Y[0]) return arr[0]; for (let i = 1; i < Y.length; i++) if (y <= Y[i]) return arr[i-1]+(arr[i]-arr[i-1])*(y-Y[i-1])/(Y[i]-Y[i-1]); return arr[arr.length-1]; }
 const yi = (y = S.year) => { const Y = D.surface.years; let k = 0; Y.forEach((v, i) => { if (v <= y) k = i; }); return k; };
 
+const holds = (y = S.year) => { const id = curId(); return runs()[id && runs()[id] ? id : detailId()[0]].reg.hold[yi(y)]; };   // what holds each region back; a mix that wasn't run shows its nearest full run
 /* zone detail for the map: exact when the run has it, else the nearest run that does, and the page says so */
 const detail = {};
 function detailId() { const id = curId(); if (id && D.surface.detail[id]) return [id, true]; const a = ACT.filter(k => k !== 'baaja' && S.on.has(k)), off = ACT.filter(k => !S.on.has(k)); if (off.length <= a.length) { const k = off.map(k => 'plan-'+k).filter(k => D.surface.detail[k])[0]; return [k || 'plan', false]; } const k = a.map(k => 'cl+'+k).filter(k => D.surface.detail[k])[0]; return [S.on.has('baaja') ? (k || 'current') : 'prebaaja', false]; }

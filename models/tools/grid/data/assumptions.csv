@@ -33,8 +33,8 @@ cap_nuclear,8800,6500,12000,$/kW,sourced,"NREL ATB 2024 small reactors in 2025 d
 cap_geo,6200,4500,9000,$/kW,sourced,"NREL ATB 2024 enhanced geothermal near existing fields and class 1-2, 2025 dollars"
 cap_gasccs,3300,2600,4000,$/kW,sourced,"NREL ATB 2024 combined cycle with 95% capture, scaled by the same market premium as gas plants"
 cap_ldes,2300,1700,3000,$/kW,assumption,100-hour storage; no U.S. plant of this size has a public final cost
-fom_coal_a,42,34,50,2017$/kW-yr,assumption,"Fixed operation cost; form after Sargent & Lundy for EIA (2018), quoted from memory, to be checked"
-fom_coal_capex,16.5,12,22,2017$/kW-yr,assumption,"Yearly upkeep investment, plus 0.126 per year of age and 5.7 with a scrubber (Sargent & Lundy form, to be checked)"
+fom_coal_a,37,28.5,44,2017$/kW-yr,sourced,"Fixed operation cost, all coal plants (range across plant sizes): Sargent & Lundy for EIA, May 2018, Table ES-4"
+fom_coal_capex,16.5,12,22,2017$/kW-yr,sourced,"Yearly upkeep investment, plus 0.126 per year of age and 5.7 with a sulfur scrubber: Sargent & Lundy for EIA, May 2018 (16.53 + 0.126 x age + 5.68 x FGD)"
 coal_stick_iou,30,15,45,$/kW-yr,assumption,"How far below break-even a regulated utility lets a unit run before closing it: undepreciated debt, contracts and commission approval"
 coal_stick_public,40,20,60,$/kW-yr,assumption,as above for co-ops and public power
 coal_stick_refi,10,5,20,$/kW-yr,assumption,"as above once CLI-11.07's federal refinancing of the plant's debt is available"

@@ -4,6 +4,11 @@ import json, os, sys, glob, numpy as np, pandas as pd
 from .base import *
 from . import world as w, policy as PO
 from .runs import OUT, SW, catalog
+from . import sim as _sim   # adds each coal unit's distance to storage rock to world.COAL
+def nn(o):
+    return {k: nn(v) for k, v in o.items()} if isinstance(o, dict) else [nn(v) for v in o] if isinstance(o, (list, tuple)) else None if isinstance(o, float) and o != o else o
+
+
 W = HERE+'/web/data'; os.makedirs(W+'/s', exist_ok=True)
 GRP = {'coal': ['coal', 'coalccs'], 'gas': ['gascc', 'gasct', 'gasst', 'gasccs', 'oil'], 'nuclear': ['nuclear'], 'hydro': ['hydro', 'psh'], 'wind': ['wind', 'offwind'], 'solar': ['solar'], 'battery': ['battery', 'ldes'], 'other': ['geo', 'bio', 'other']}
 CLEAN = ['wind', 'solar', 'offwind', 'hydro', 'nuclear', 'geo']; HOLD = ['none', 'conn', 'crew', 'equip', 'turbine', 'wind', 'siting', 'permits']
@@ -57,9 +62,11 @@ CW = dict(solar=1., wind=1.15, offwind=2.5, gascc=.7, gasct=.35, gasccs=1.6, nuc
 def all_runs(detail=('current', 'plan')):
     S = {}; det = []
     for f in sorted(glob.glob(OUT+'/*.json')):
-        n = os.path.basename(f)[:-5]; a, b = pack(n); S[n] = dict(nat=a['nat'], reg=a['reg'])
-        if n.count('+')+n.count('-') <= 1 and '?' not in n: fn = n.replace('+', '_p_').replace('-', '_m_').replace('~', '_v_').replace('=', '_'); json.dump(b, open(f'{W}/s/{fn}.json', 'w'), separators=(',', ':')); det.append([n, fn])
-    json.dump(dict(years=YR, runs=S, detail=dict(det)), open(W+'/surface.json', 'w'), separators=(',', ':')); print(len(S), 'runs', len(det), 'with detail', os.path.getsize(W+'/surface.json')//1000, 'kB')
+        n = os.path.basename(f)[:-5]
+        if n.startswith('mix'): continue
+        a, b = pack(n); S[n] = dict(nat=a['nat'], reg=a['reg'])
+        if n.count('+')+n.count('-') <= 1 and '?' not in n: fn = n.replace('+', '_p_').replace('-', '_m_').replace('~', '_v_').replace('=', '_'); json.dump(nn(b), open(f'{W}/s/{fn}.json', 'w'), separators=(',', ':'), allow_nan=False); det.append([n, fn])
+    json.dump(nn(dict(years=YR, runs=S, detail=dict(det))), open(W+'/surface.json', 'w'), separators=(',', ':'), allow_nan=False); print(len(S), 'runs', len(det), 'with detail', os.path.getsize(W+'/surface.json')//1000, 'kB')
 
 
 def meta():
@@ -73,7 +80,7 @@ def meta():
     nm = pd.read_csv(DATA+'/national_model.csv'); nm = nm[nm.case.isin(['cl_L', 'decided_L'])]; nat = {c: {k: [round(float(g.set_index('year').loc[y, k]), 3) for y in YR] for k in ('clean_share', 'power_mt', 'cap_coal', 'cap_wind', 'cap_solar', 'cap_storage', 'gen_twh', 'built_gw', 'retail_c_kwh')} for c, g in nm.groupby('case')}
     nc = pd.read_csv(DATA+'/noncontig.csv'); ncx = {s: {r.tech: round(r.mw) for r in g.itertuples()} for s, g in nc.groupby('st')}
     ofs = pd.read_csv(DATA+'/research/offshore_wind_status.csv'); of = [dict(n=r.name, st=r.state_connected, mw=None if r.mw != r.mw else r.mw, xy=P(r.lat, r.lon) if r.lat == r.lat else None, s=r.status_dec2026, y=r.online_year_or_expected if r.online_year_or_expected == r.online_year_or_expected else None, src=r.source_url) for r in ofs.itertuples()]
-    json.dump(dict(years=YR, zones=[dict(id=r.r, n=r.name_, st=r.st, r=int(w.RI[i])) for i, r in enumerate(Z.rename(columns={'name': 'name_'}).itertuples())], regions=[dict(id=r, n=SUP[r]) for r in w.REG], links=[[int(a), int(b), t, int(f), round(m)] for a, b, t, f, m in zip(LK.ia, LK.ib, LK.type, LK.mw_fwd, LK.miles)], coal=cz, held=held, assumptions=asm, national=nat, noncontig=ncx, offshore=of, slices=json.load(open(DATA+'/slices.json')), hold=HOLD, opens={z: round(w.OPENS[ST[z]], 2) for z in ZS}, zpop=[round(float(x), 5) for x in w._rs]), open(W+'/meta.json', 'w'), separators=(',', ':')); print('meta', os.path.getsize(W+'/meta.json')//1000, 'kB')
+    json.dump(nn(dict(years=YR, zones=[dict(id=r.r, n=r.name_, st=r.st, r=int(w.RI[i])) for i, r in enumerate(Z.rename(columns={'name': 'name_'}).itertuples())], regions=[dict(id=r, n=SUP[r]) for r in w.REG], links=[[int(a), int(b), t, int(f), round(m)] for a, b, t, f, m in zip(LK.ia, LK.ib, LK.type, LK.mw_fwd, LK.miles)], coal=cz, held=held, assumptions=asm, national=nat, noncontig=ncx, offshore=of, slices=json.load(open(DATA+'/slices.json')), hold=HOLD, opens={z: round(w.OPENS[ST[z]], 2) for z in ZS}, zpop=[round(float(x), 5) for x in w._rs])), open(W+'/meta.json', 'w'), separators=(',', ':'), allow_nan=False); print('meta', os.path.getsize(W+'/meta.json')//1000, 'kB')
 
 
 if __name__ == '__main__': meta(); all_runs()
