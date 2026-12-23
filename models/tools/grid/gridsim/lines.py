@@ -36,6 +36,6 @@ def durations(p, phi, staff, kind, y):
     return d
 
 
-def stall(link, k, p, phi, kind):
+def stall(link, k, p, phi, kind, tie=False):
     """Whether a new line stalls for want of cost sharing or a permit. Same draw for the same line in every case, so cases compare cleanly."""
-    u = (zlib.crc32(f'{link}-{k}'.encode()) % 1000)/1000; base = {'inter': .55, 'intra': .30, 'reconductor': .05}[kind]; return u < base*(1-.65*phi)
+    u = (zlib.crc32(f'{link}-{k}'.encode()) % 1000)/1000; base = {'inter': .55, 'intra': .30, 'reconductor': .05}[kind]; return u < (.85 if tie else base*(1-.65*phi))   # ties into the Texas grid need the state's own agreement, which federal siting law does not reach

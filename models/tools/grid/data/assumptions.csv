@@ -51,13 +51,16 @@ equip_growth,0.09,0.06,0.10,share a year,project,demand_response.csv cap_equip_g
 equip_growth_plan,0.15,0.12,0.22,share a year,project,demand_response.csv cap_equip_growth_from_2029 (with pooled orders)
 turbine_2027,12,9,15,GW a year,sourced,"Gas additions possible in 2027; EIA lists 11 GW planned for 2027 and 19 GW for 2028, EPRI models 7-14 GW a year (research/gas_turbine_supply.csv)"
 turbine_growth,0.08,0.03,0.12,share a year,assumption,"Turbine makers' announced expansions (GE Vernova 20 to 30 GW a year worldwide by 2030), shared with the world"
-wind_max_2026,14,11,18,GW a year,sourced,Record U.S. year was 14.9 GW in 2020 (EIA-860M); 10-12 GW in 2026
+wind_max_2026,12,10,16,GW a year,sourced,"10-12 GW in 2026 against a record 14.9 GW in 2020 (EIA-860M); held there to 2029 while federal wind permits are restricted, then grows"
 wind_growth,0.12,0.06,0.18,share a year,assumption,Growth in yearly wind building after 2026
 stress_margin,0.08,0.05,0.12,share,assumption,"Extra demand held in reserve in the stress events for forecast error and unplanned outages beyond the weather-driven average"
-dc_defer_usd_mw,350000,200000,600000,$/MW-yr,assumption,"What it costs to make a data center wait a year for power; above a new gas turbine's yearly cost and below a blackout's"
+dc_defer_usd_mw,2000000,1000000,3000000,$/MW-yr,assumption,"What it costs to make a data center wait a year for power, beyond the energy it would have bought; above a new gas turbine's yearly cost (about 125000) and below a long blackout's"
+voll_stress,60000,30000,100000,$/MWh,assumption,"Cost of lost load in the stress events, high enough that planners build or make data centers wait rather than accept a long blackout"
 safe_harbor_gw,120,80,150,GW,assumption,"Wind and solar begun by July 4, 2026 that keep today's credits if finished by 2030; EIA lists 150 GW planned"
 gascc_min_load,0.52,0.4,0.6,share of capacity,sourced,"EIA-860 2025: reported minimum load of operating combined cycles, capacity-weighted (computed)"
 selfcommit,0.55,0.3,0.8,share of units,sourced,"Share of utility-owned coal that runs at minimum load whatever the price. SPP's market monitor (2019) found over half of megawatts self-committed; applied to utility, co-op and public units everywhere (assumption outside SPP)"
 spin,0.05,0.03,0.07,share of demand,assumption,"Reserve held on running plants, hydro and storage: about 3% contingency plus 2% for forecast error, by region"
 new_wind_derate,0.88,0.8,1.0,share,assumption,"New wind against the 2035-design profiles: Berkeley Lab finds recent projects average about 38%, below the profiles' 42-45% at the best sites"
 new_solar_derate,0.92,0.85,1.0,share,assumption,"New solar against the profiles: 2024 output was 80% of them; newer plants with larger arrays sit closer"
+cap_ccs_coal,2757,2376,3172,$/kW,project,"EPA retrofit cost for coal (models/tools/energy/assumptions.csv ccs_retrofit_capex_coal, SRC-5067)"
+ccs_hurdle,0.10,0.07,0.13,real rate,assumption,"Return owners would need on a capture retrofit, earned back over the credit's 12 years: no U.S. power plant retrofit is under construction in 2026 despite a credit of $85 a ton, and federal awards were cancelled in 2025"

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The grid, 2026 to 2050</title>
+<meta name="claude:search" content="An interactive map simulator of the U.S. electricity system from 2026 to 2050. Play the years to watch coal units close and wind, solar, storage and power lines get built, switch policies on and off, compare any two, run storm weeks hour by hour, and design your own system. A large map with a year control, side panels and charts; also known as a grid simulator or energy policy model.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#main-panel">Skip the map</a>
+<header>
+  <h1>The grid, 2026 to 2050</h1>
+  <nav aria-label="Views"><div class="scroll" id="tabs"></div></nav>
+</header>
+<main>
+  <section id="v-map" class="view">
+    <div id="stage">
+      <canvas id="map" tabindex="0" role="img" aria-label="Map of the U.S. power system. Use the search box and lists to reach the same information without the map."></canvas>
+      <div id="maplabel" aria-hidden="true"></div>
+      <div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Show the whole country">⤢</button></div>
+      <div id="legend"></div>
+      <div id="tip" role="status"></div>
+      <div id="loading"><strong>Loading the grid</strong><span id="loadtext">Starting</span><progress id="loadbar" max="1" value="0"></progress></div>
+    </div>
+    <aside id="left" aria-label="Policies and layers"></aside>
+    <aside id="main-panel" aria-label="What is selected" tabindex="-1"></aside>
+    <div id="time">
+      <button id="play" aria-label="Play the years"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path id="playicon" d="M5 3l12 7-12 7z" fill="currentColor"/></svg><span id="playword">Play</span></button>
+      <div class="yr"><output id="yearout" for="year">2026</output></div>
+      <div class="track"><input id="year" type="range" min="2026" max="2050" step="1" value="2026" aria-label="Year"><div id="ticks" aria-hidden="true"></div></div>
+      <label class="spd">Speed <select id="speed"><option value="1400">Slow</option><option value="800" selected>Normal</option><option value="350">Fast</option></select></label>
+    </div>
+    <div id="phonetabs" role="tablist" aria-label="Panels"></div>
+  </section>
+  <section id="v-interactions" class="view page" hidden></section>
+  <section id="v-week" class="view page" hidden></section>
+  <section id="v-sure" class="view page" hidden></section>
+  <section id="v-design" class="view page" hidden></section>
+  <section id="v-about" class="view page" hidden></section>
+</main>
+<div id="tour" role="dialog" aria-label="Short tour" hidden></div>
+<div id="live" class="sr" aria-live="polite"></div>
+<script src="core.js"></script>
+<script src="map.js"></script>
+<script src="views.js"></script>
+<script src="design.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

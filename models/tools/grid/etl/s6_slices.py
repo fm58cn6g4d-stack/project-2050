@@ -1,6 +1,6 @@
-"""Time slices for the forward model: 8 representative days from 2016-2023 (weighted to a full year) and 3 stress events of two days each, in 3-hour
+"""Time slices for the forward model: 8 representative days from 2016-2023 (weighted to a full year) and 4 stress events of two days each, in 3-hour
 blocks, for demand, wind, solar and temperature by zone. Stress events: Winter Storm Uri (February 15-16, 2021), Winter Storm Elliott (December 23-24,
-2022), and the worst low-wind, low-sun winter pair of days in the record (found here); plus a western heat wave (September 5-6, 2022) in the week library.
+2022), and the worst low-wind, low-sun winter pair of days in the record (found here), and each interconnection's hottest pair of summer days; plus a western heat wave (September 5-6, 2022) in the week library.
 Writes slices.npz (raw) and data/slices.json; week library weeks.npz with full 168-hour stress weeks and a normal and hot week."""
 import json, sys, numpy as np, pandas as pd
 sys.path.insert(0, '..')
@@ -34,16 +34,23 @@ for tr in range(12):
     c = a.min(1).sum()
     if best is None or c < best[0]: best = (c, m.copy(), np.bincount(l, minlength=K))
 m, w = best[1], best[2]/N*365; o = np.argsort(m % 365); m, w = m[o], w[o]; days = list(m)+[uri, uri+1, ell, ell+1, worst, worst+1]
+# summer peak: each interconnection's own hottest-demand pair of days (they trade almost nothing with each other, so they can be shown together)
+hot = {}
+for ic in ('eastern', 'western', 'texas'):
+    j = np.where(Z.interconnect == ic)[0]; pk = (W[:, j]*E_[j][None, :, None]).sum(1).reshape(8, 365, 24).max(-1).reshape(-1); ok = np.array([150 < k % 365 < 270 for k in range(8*365)]); q = (pk[:-1]+pk[1:])*ok[:-1]; hot[ic] = int(q.argmax()); print('hottest pair', ic, name(hot[ic]))
 print('representative days', [(name(k), round(x, 1)) for k, x in zip(m, w)])
-cut = lambda A: np.stack([A[k//365][..., (k % 365)*24:(k % 365+1)*24].reshape(A.shape[1], 8, 3).mean(-1) for k in days], 1).reshape(A.shape[1], -1)
+one = lambda A, k: A[k//365][..., (k % 365)*24:(k % 365+1)*24].reshape(A.shape[1], 8, 3).mean(-1)
+def cut(A, zcol=None):
+    zc = np.arange(len(Z)) if zcol is None else zcol; ic = Z.interconnect.values[zc]; H = [np.stack([one(A, hot[c]+d)[i] for i, c in enumerate(ic)]) for d in (0, 1)]
+    return np.stack([one(A, k) for k in days]+H, 1).reshape(A.shape[1], -1)
 load = cut(W); R = 8*8; wt = np.repeat(w, 8)*3
 load[:, :R] *= (8760/ (load[:, :R]@wt))[:, None]    # each zone's yearly energy is exact
-out = dict(load=load, temp=cut(T), wt=wt, month=np.repeat([MON[(k % 365)*24] for k in days], 8), days=np.array(days))
+out = dict(load=load, temp=cut(T), wt=wt, month=np.repeat([MON[(k % 365)*24] for k in days]+[7, 7], 8), days=np.array(days))
 for t in CF:
-    c = cut(CF[t]); mean = CF[t].mean((0, 2)); f = mean/np.maximum(c[:, :R]@wt/8760, 1e-4)
+    c = cut(CF[t], np.array([ZI[x.split('|')[0]] for x in C[t]])); mean = CF[t].mean((0, 2)); f = mean/np.maximum(c[:, :R]@wt/8760, 1e-4)
     for _ in range(4): c[:, :R] = np.clip(c[:, :R]*np.clip(f, .6, 1.6)[:, None], 0, 1); f = mean/np.maximum(c[:, :R]@wt/8760, 1e-4)
     out[t] = c; print(t, 'energy error after scaling', float(np.abs(c[:, :R]@wt/8760/mean-1).max()))
-np.savez(RAW+'/slices.npz', **out); json.dump(dict(rep=[dict(date=name(k), days=float(x)) for k, x in zip(m, w)], stress=[dict(name=k, date=name(v)) for k, v in ev.items()]), open(DATA+'/slices.json', 'w'), indent=1)
+np.savez(RAW+'/slices.npz', **out); json.dump(dict(rep=[dict(date=name(k), days=float(x)) for k, x in zip(m, w)], stress=[dict(name=k, date=name(v)) for k, v in ev.items() if k != 'Western heat wave']+[dict(name='Summer peak', date=', '.join(f'{c} {name(v)}' for c, v in hot.items()))]), open(DATA+'/slices.json', 'w'), indent=1)
 wk = {'Winter Storm Uri': uri-3, 'Winter Storm Elliott': min(ell-3, 7*365-7), 'Western heat wave': ev['Western heat wave']-3, 'Low-wind, low-sun winter days': worst-3, 'A typical spring week': 7*365+105, 'A typical hot week': 7*365+205}
 g = lambda A, k: A.transpose(1, 0, 2).reshape(A.shape[1], -1)[:, k*24:(k+7)*24]
 np.savez(RAW+'/weeks.npz', names=np.array(list(wk)), start=np.array([name(k) for k in wk.values()]), month=np.array([MON[(k % 365)*24] for k in wk.values()]), load=np.stack([g(W, k) for k in wk.values()]), temp=np.stack([g(T, k) for k in wk.values()]), **{t: np.stack([g(CF[t], k) for k in wk.values()]) for t in CF})

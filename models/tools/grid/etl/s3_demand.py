@@ -58,5 +58,7 @@ for y in range(8):
         W[y, k] = v
 # Winter Storm Uri: this history already restores the demand that blackouts cut (Texas peaks near 90 GW statewide; ERCOT's own forecast was 76.8 GW), so nothing is added
 np.save(RAW+'/state_mean.npy', W.mean(axis=2))
+# Growth since each weather year has been mostly steady load (data centers, industry), so it is added flat; scaling the old shape up would exaggerate storm peaks
+m0 = W.mean(axis=2, keepdims=True); stm = np.array([sum(E[q] for q in zs if Z.st[zs.index(q)] == Z.st[k]) for k in range(len(zs))])*1e6/8760; np.save(RAW+'/state_mean25.npy', stm); W = np.maximum(W+(stm[None, :, None]-m0), .25*stm[None, :, None])
 W /= W.mean(axis=2, keepdims=True); np.save(RAW+'/demand_wy_shape.npy', W)
 B.to_pickle(RAW+'/ba_demand.pkl'); b.to_pickle(RAW+'/ba930.pkl'); i.to_pickle(RAW+'/int930.pkl'); print('coincident peak GW 2025', D.sum(0).max()/1e3, 'weather-year peak/mean', [(W[y]*np.array([E[z] for z in zs])[:, None]).sum(0).max()/tE for y in range(8)])

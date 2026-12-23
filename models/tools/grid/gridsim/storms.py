@@ -4,11 +4,11 @@ loss FERC and NERC reported; the plain run shows what the standard curves alone 
 import sys, numpy as np, pandas as pd
 from .base import *
 from . import dispatch, backtest as B
-WK = np.load(RAW+'/weeks.npz'); NAMES = list(WK['names']); E25 = pd.read_csv(DATA+'/zone_energy.csv').twh_2025.values*1e6; SM = np.load(RAW+'/state_mean.npy'); _sh = E25/np.array([E25[[i for i, q in enumerate(ZS) if ST[q] == ST[z]]].sum() for z in ZS])   # each state's demand that year; zones by their 2025 share
+WK = np.load(RAW+'/weeks.npz'); NAMES = list(WK['names']); E25 = pd.read_csv(DATA+'/zone_energy.csv').twh_2025.values*1e6; SM = np.load(RAW+'/state_mean.npy'); SM25 = np.load(RAW+'/state_mean25.npy'); _sh = E25/np.array([E25[[i for i, q in enumerate(ZS) if ST[q] == ST[z]]].sum() for z in ZS])   # each state's demand that year; zones by their 2025 share
 
 
 def storm(name, year, texas_loss=None):
-    i = NAMES.index(name); T = 168; mo = int(WK['month'][i]); tm = WK['temp'][i]; load = WK['load'][i]*SM[year-2016][:, None]*_sh[:, None]; F = pd.read_pickle(RAW+'/fleet_zone.pkl'); f = groups_2025(F, year); f['z'] = f.zone.map(ZI); f = f[~f.sheet.eq('Planned')]
+    i = NAMES.index(name); T = 168; mo = int(WK['month'][i]); tm = WK['temp'][i]; load = (WK['load'][i]*SM25[:, None]-(SM25-SM[year-2016])[:, None])*_sh[:, None]; F = pd.read_pickle(RAW+'/fleet_zone.pkl'); f = groups_2025(F, year); f['z'] = f.zone.map(ZI); f = f[~f.sheet.eq('Planned')]
     if year == 2021: f = f[(f.y0 < 2021)]
     gp = np.minimum(gas_price_2025()[:, mo]*5, 40); must = np.zeros((NZ, T)); fo = lambda t: 1-np.interp(tm, *FO[PM[t]]); th = []
     for t in ('nuclear', 'geo', 'bio', 'other'): must += f[f.tech == t].groupby('z').mw.sum().reindex(range(NZ)).fillna(0).values[:, None]*(fo(t) if t == 'nuclear' else .6)

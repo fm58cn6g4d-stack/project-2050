@@ -39,7 +39,7 @@ SWITCHES = ['baaja', 'staffing', 'credits', 'price', 'ces', 'pps', 'ccs45q', 'gr
 
 
 def setting(**k):
-    p = copy.deepcopy(OFF); bad = set(k)-set(p); assert not bad, bad; p.update(k); return p
+    p = copy.deepcopy(OFF); bad = set(k)-set(p)-{'sens'}; assert not bad, bad; p.update(k); return p
 
 
 ON = {s: ('L' if s == 'staffing' else True) for s in SWITCHES}

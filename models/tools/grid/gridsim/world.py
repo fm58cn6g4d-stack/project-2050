@@ -3,10 +3,11 @@ import numpy as np, pandas as pd, json
 from .base import *
 from . import policy as PO
 S_ = np.load(RAW+'/slices.npz'); WT = S_['wt']; NR = len(WT); NT = S_['load'].shape[1]; NS = NT-NR; DT = 3; MO = S_['month']; WT_ALL = np.concatenate([WT, np.full(NS, 3*.1)])
-CF = {t: S_[t] for t in ('wind', 'solar', 'offwind')}; CC = {t: {c: i for i, c in enumerate(json.load(open(RAW+f'/cf_{t}_cols.json')))} for t in CF}
+CF = {t: S_[t].copy() for t in ('wind', 'solar', 'offwind')}; _r = pd.read_csv(DATA+'/vre_ratio.csv'); RAT = {(r.tech, r.zone): r.ratio_used for r in _r.itertuples()}; RATN = {'wind': .81, 'solar': .82, 'offwind': .92}
+CC = {t: {c: i for i, c in enumerate(json.load(open(RAW+f'/cf_{t}_cols.json')))} for t in CF}
 E25 = pd.read_csv(DATA+'/zone_energy.csv').twh_2025.values*1e6
 REG = sorted(set(Z.transreg)); RI = np.array([REG.index(r) for r in Z.transreg]); NG = len(REG)
-YEARS = [2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034, 2035, 2036, 2037, 2038, 2040, 2042, 2045, 2050]
+YEARS = [2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034, 2035, 2037, 2040, 2043, 2046, 2050]
 crf = lambda r, n: r/(1-(1+r)**-n)
 ATB = lambda f: pd.read_csv(REEDS+f'/plant_characteristics/{f}.csv')
 interp = lambda y, xs, vs: float(np.interp(y, xs, vs))
@@ -44,7 +45,7 @@ for k, v in dict(New_England='CT MA ME NH RI VT', Mid_Atlantic='NJ NY PA', East_
 GP25 = gas_price_2025(); _shape = GP25/GP25.mean(1, keepdims=True)
 _ng = {c: pd.read_csv(REEDS+f'/fuelprices/ng_AEO_2026_{f}.csv').set_index('year') for c, f in (('central', 'baseline'), ('low', 'HOG'), ('high', 'LOG'))}
 _ratio = np.array([np.clip(GP25[i].mean()/_ng['central'].loc[2025, _cd[ST[z]]], .6, 1.6) for i, z in enumerate(ZS)])
-STRESS_GAS = {0: 6., 1: 6., 2: 2.}   # storm days: gas price multiple of the month's average (Uri, Elliott, low-wind days); labeled assumption
+STRESS_GAS = {0: 6., 1: 6., 2: 2., 3: 1.2}   # storm days: gas price multiple of the month's average (Uri, Elliott, low-wind days); labeled assumption
 
 
 def gas_price(y, which='central', mult=1.):
@@ -97,7 +98,7 @@ for r in _n.itertuples():
     NUC_EV.append((z, mw, yr)); NUC_NOTE.append((r.name, z, mw, yr, r.event))
 
 # announced pipeline (EIA-860M planned units): share built and delay by status
-_p = pd.read_csv(DATA+'/planned.csv'); _p = _p[_p.zone.isin(ZS)].copy(); _p['z'] = _p.zone.map(ZI); ST_P = {'(V)': (1, 0), '(TS)': (1, 0), '(U)': (.95, 0), '(T)': (.65, 1), '(L)': (.45, 1), '(P)': (.30, 1)}; _k = _p.Status.str.extract(r'^(\(\w+\))')[0]
+_p = pd.read_csv(DATA+'/planned.csv'); _p = _p[_p.zone.isin(ZS)].copy(); _p['z'] = _p.zone.map(ZI); ST_P = {'(V)': (1, 0), '(TS)': (1, 0), '(U)': (.95, 0), '(T)': (.80, 0), '(L)': (.60, 1), '(P)': (.45, 1)}; _k = _p.Status.str.extract(r'^(\(\w+\))')[0]
 _p['b'] = _p.mw*_k.map(lambda k: ST_P.get(k, (0, 0))[0]); _p['yon'] = np.maximum(_p.yp+_k.map(lambda k: ST_P.get(k, (0, 0))[1]), 2026); PIPE = _p[_p.tech.isin(['wind', 'solar', 'offwind', 'battery', 'gascc', 'gasct', 'gasst'])].copy(); PIPE['firm'] = _k.isin(['(V)', '(TS)', '(U)'])
 PIPE.loc[PIPE.tech.eq('battery'), 'mwh'] = PIPE.mwh.fillna(PIPE.mw*3.2)
 
@@ -162,6 +163,14 @@ for t in ('wind', 'solar'):   # existing plants have used the best sites first
 # coal units
 COAL = pd.read_csv(DATA+'/coal_units.csv'); COAL = COAL[~COAL.Status.str.startswith('(OS)') & ~COAL.sector.isin(['Industrial CHP', 'Commercial CHP', 'Industrial Non-CHP', 'Commercial Non-CHP'])].reset_index(drop=True); COAL['z'] = COAL.zone.map(ZI)
 COAL['kind'] = np.where(COAL.owner.isin(['Independent power producer', 'Industrial', 'Commercial']) | COAL.sector.str.startswith('IPP'), 'merchant', np.where(COAL.owner.eq('Investor-owned utility'), 'iou', 'public'))
+# new plants run a little below the 2035-design profiles
+for _t0, _d0 in (('wind', A['new_wind_derate']), ('solar', A['new_solar_derate']), ('offwind', .92)):
+    for _n0, _i0 in CC[_t0].items():
+        if not _n0.endswith('|0'): CF[_t0][_i0] = CF[_t0][_i0]*_d0
+CG = {}; CZ = sorted(COAL.z.unique())
+for _z, _q in COAL.assign(mc=COAL.hr*COAL.fuel_usd).sort_values('mc').groupby('z'):
+    _g = quant_groups(_q, 'mc', 2) if len(_q) > 1 else np.zeros(len(_q), int)
+    for _i in np.unique(_g): CG[(_z, int(_i))] = _q.index[_g == _i].tolist()
 # states with clean or renewable standards (ReEDS), changed for 2025-26 laws (research/state_clean_laws_changes.csv)
 RPS = pd.read_csv(REEDS+'/state_policies/rps_fraction.csv').pivot_table(index='t', columns='st', values='rps_all').ffill(); CESS = pd.read_csv(REEDS+'/state_policies/ces_fraction.csv'); CESS.columns = ['t', 'st', 'v']; CESS = CESS.pivot_table(index='t', columns='st', values='v').ffill()
 RGRP = {r: ('WECC' if r in ('CAISO', 'NorthernGrid', 'WestConnect') else 'East' if r in ('MISO', 'SPP', 'PJM') else r) for r in REG}
