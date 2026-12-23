@@ -58,7 +58,8 @@ def lines():
     # to tax year 2030: about $14.9 billion, then 2% a year (judgment).
     out['INC-1.01, the childless earned income credit (memo 3 part 1 B)'] = filed_to_fy(grown(2030, 14.9, 0.02))
     # Memo 3 part 2 B, SNAP: CBO's nutrition subtitle, almost $187 billion of savings over
-    # FY2025-34 (EV-SEC-035), with every cut in force by 2030; about $20.5 billion in FY2030,
+    # FY2025-34 (EV-SEC-035), with every cut in force by 2030 (the 2026 farm bill delays the state
+    # benefit cost share to FY2030, so it still is: EV-SEC-718); about $20.5 billion in FY2030,
     # growing 2.5% a year (judgment). Includes sec. 10108 (immigrant eligibility), restored
     # as immigration's table decides (DEC-2026-11-12-07, memo 6 C); immigration does not
     # count it again.

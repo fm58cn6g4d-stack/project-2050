@@ -136,6 +136,8 @@ class Parameters(unittest.TestCase):
         adj = {a['id']: a for a in self.fd.ADJUSTMENTS}
         self.assertEqual(float(self.p[('adj.tariff_ruling', 'FY2027-FY2036')]), adj['ADJ-T1']['ten_year_total'])
         self.assertEqual(float(self.p[('adj.tariff_refunds', 'FY2027')]), adj['ADJ-T2']['one_time'][2027])
+        self.assertEqual(float(self.p[('adj.snap_share_delay', 'FY2028')]), adj['ADJ-S1']['one_time'][2028])
+        self.assertEqual(float(self.p[('adj.snap_share_delay', 'FY2029')]), adj['ADJ-S2']['one_time'][2029])
 
     def test_funds(self):
         """Each funds parameter equals the value under its own key in funds-parameters.csv (the funds model's input)."""

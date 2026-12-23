@@ -6,7 +6,7 @@ Role: every assumption the fiscal models use now, in plain language, with where 
 
 **A row records current practice; it does not adopt it.** "Decided by" names a recorded decision only where one exists. "Unrecorded" means the value is set in code or an input table and no decision names it, even when its author is known. "Proposed" marks a working default (for example, how real dollars are shown), not an adopted policy or model input. Fitted values, such as spend-out shares, are approximations of history, not legal rules.
 
-**89 assumptions:** 27 matter a lot, 35 somewhat, 27 little. Amounts are in billions of nominal dollars by fiscal year ($B) or ten-year totals for 2030-39 in trillions ($T), as the unit says. Positive amounts raise the deficit.
+**90 assumptions:** 27 matter a lot, 35 somewhat, 28 little. Amounts are in billions of nominal dollars by fiscal year ($B) or ten-year totals for 2030-39 in trillions ($T), as the unit says. Positive amounts raise the deficit.
 
 **High-impact assumptions with no recorded decision** (set in code or an input table; no `DEC-` entry or decision brief names them):
 
@@ -24,7 +24,7 @@ Role: every assumption the fiscal models use now, in plain language, with where 
 ## Contents
 
 - Baseline (4)
-- Baseline adjustments (3)
+- Baseline adjustments (4)
 - FY2026 actuals (3)
 - Economic paths (3)
 - Interest (7)
@@ -108,6 +108,17 @@ ADJ-T2: the remaining IEEPA tariff refunds, paid in FY2027.
 - **Where:** models/tools/fiscal-data.py:60-61
 - **Source:** AAF (Oct 2026) as cited in the code: about $130B of $166B refunded in FY2026
 - **Decided by:** unrecorded
+
+### ASM-ADJ-S
+
+ADJ-S1 and ADJ-S2: the 2026 farm bill (H.R. 11270 sec. 4102) delays P.L. 119-21's SNAP state benefit share from FY2028 to FY2030, so the federal government pays FY2028's and FY2029's shares; booked as other mandatory outlays.
+
+- **Value:** -5.64 in FY2028 and -5.63 in FY2029 (higher outlays) ($B (one time each))
+- **How much it matters:** low: about $11.3B in two years, about 0.1 point of FY2056 debt with its interest
+- **Where:** models/tools/budget/engine/fiscal-data.py (ADJUSTMENTS ADJ-S1, ADJ-S2); models/data/budget/post-february.csv
+- **Source:** CBO's by-year estimate of sec. 10105 for the Senate substitute (June 29, 2025; SRC-6621, EV-SEC-720); the law: SRC-6619, EV-SEC-718
+- **Decided by:** Espen (the farm bill update, December 23, 2026)
+- **Notes:** An estimate until CBO scores H.R. 11270; the enacted law's delay for the highest-error states makes the true FY2028-29 figures somewhat smaller. The rest of the farm bill is unscored and not adjusted. Booked as outlays, not lower receipts (fiscal-model.py adj_outlays).
 
 ### ASM-ADJ-INTEREST
 

@@ -19,6 +19,7 @@ Role: the counting rules behind every federal budget figure in Project 2050, in 
 - the FY2026 preliminary actual results replace CBO's FY2026 projection (`ASM-FY26-TOTALS`);
 - ADJ-T1 takes out the IEEPA tariff revenue the Supreme Court ended, net of the replacement tariffs, about $0.65 trillion over FY2027-36 (`ASM-ADJ-T1`);
 - ADJ-T2 adds the remaining tariff refunds in FY2027 (`ASM-ADJ-T2`).
+- ADJ-S1 and ADJ-S2 add the federal SNAP outlays of FY2028 and FY2029 that the 2026 farm bill's delay of the state benefit share restores, about $11.3 billion (`ASM-ADJ-S`); they are outlays (other mandatory), not lower receipts.
 
 The adjusted baseline is the one the D4 tests use. The unadjusted CBO baseline stays in the file. The plan's standards say the baseline should be stated as it will stand in 2029, counting enacted laws with later effective dates and scheduled expirations (`DEC-2026-10-29-01`); these adjustments are the project's way of doing that until CBO publishes a new baseline.
 
