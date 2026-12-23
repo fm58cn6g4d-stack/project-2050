@@ -181,3 +181,8 @@ bill,XP-CORPS-REG,,out_disc_nondefense,,1,cpi,,0.972609,,,"The Corps' expansion,
 bill,XP-CORPS-BLD,,out_disc_nondefense,,1,cpi,,0.999317,,,"The Corps' expansion, option C (fiscal-years.csv; restorations.py); perm fitted so FY2040 is the spent-out outlays's, then prices (DEC-2026-12-20-02)"
 bill,XP-ESA-CONSULT,,out_disc_nondefense,,1,cpi,,0.999850,,,"The consultation staff (fiscal-years.csv; consultation_booking.py); perm fitted so FY2040 is the row's, then prices (DEC-2026-12-21-04)"
 bill,XP-NMFS-PERMIT,,out_disc_nondefense,,1,cpi,,1.000725,,,"The consultation staff (fiscal-years.csv; consultation_booking.py); perm fitted so FY2040 is the row's, then prices (DEC-2026-12-21-04)"
+bill,CLI-5H1,,out_other_mandatory,,1,gdp,,0.000000,,,nothing after FY2039 (fiscal-years.csv; climate_r1_booking.py); DEC-2026-12-22-03
+bill,CLI-1R1,,out_other_mandatory,,1,gdp,,0.000000,,,nothing after FY2039 (fiscal-years.csv; climate_r1_booking.py); DEC-2026-12-22-05
+bill,CLI-11R1,,out_other_mandatory,,1,gdp,,0.000000,,,nothing after FY2039 (fiscal-years.csv; climate_r1_booking.py); DEC-2026-12-22-06
+bill,CLI-5HA,,out_disc_nondefense,,1,cpi,,1.001389,,,"perm fitted so FY2040 is the row's, then prices (fiscal-years.csv; climate_r1_booking.py); DEC-2026-12-22-17"
+bill,CLI-1HC,,out_other_mandatory,,1,gdp,,0.000000,,,nothing after FY2039 (fiscal-years.csv; climate_r1_booking.py); DEC-2026-12-22-19

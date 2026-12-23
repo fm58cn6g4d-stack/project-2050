@@ -8,6 +8,8 @@ FY2029 line: HLT-4 (fiscal-fy2029.csv),outlay,0,1,0,0,0,0,0,0,0,0,0,services bou
 FY2029 line: DEM-11 (fiscal-fy2029.csv),outlay,0,0.5,0.5,0,0,0,0,0,0,0,0,"judgment: election administration grants, half staff and half purchases"
 FY2029 line: LAB-8L (fiscal-fy2029.csv),outlay,0,1,0,0,0,0,0,0,0,0,0,services bought from providers or grantees (apprenticeship and line training)
 FY2029 line: CLI-14P (fiscal-fy2029.csv),outlay,0,0,1,0,0,0,0,0,0,0,0,public and publicly paid staff
+FY2029 line: CLI-11R1 (fiscal-fy2029.csv),outlay,1,0,0,0,0,0,0,0,0,0,0,payments to workers and households: the guarantee's 2029 cohort (DEC-2026-12-22-06)
+FY2029 line: CLI-5HA (fiscal-fy2029.csv),outlay,0,0,1,0,0,0,0,0,0,0,0,"public and publicly paid staff: HHS's LIHEAP office (DEC-2026-12-22-17)"
 HLT-1,outlay,0.5,0.5,0,0,0,0,0,0,0,0,0,"judgment: coverage subsidies; half buys care that would not otherwise be used, half lowers what households already pay"
 HLT-1E,outlay,0.5,0.5,0,0,0,0,0,0,0,0,0,"judgment: coverage subsidies; half buys care that would not otherwise be used, half lowers what households already pay"
 HLT-4,outlay,0,1,0,0,0,0,0,0,0,0,0,Medicaid and safety-net services bought for people
@@ -193,3 +195,8 @@ XP-CORPS-REG,outlay,0,0,1,0,0,0,0,0,0,0,0,"public and publicly paid staff: the R
 XP-CORPS-BLD,outlay,0,0.1,0,0.9,0,0,0,0,0,0,0,"judgment: civil works construction, all contracted out (corps-expansion-options.md), about nine tenths building and a tenth design and other contracted services (DEC-2026-12-20-02, option C)"
 XP-ESA-CONSULT,outlay,0,0,1,0,0,0,0,0,0,0,0,"public and publicly paid staff: the services' consultation biologists, and the states' consultation staff BAAJA sec. 1304 lets the money support (DEC-2026-12-21-04)"
 XP-NMFS-PERMIT,outlay,0,0,1,0,0,0,0,0,0,0,0,"public and publicly paid staff: NOAA Fisheries' permitting biologists (DEC-2026-12-21-04)"
+CLI-5H1,outlay,1,0,0,0,0,0,0,0,0,0,0,payments to workers and households: the bill credit's first winter (DEC-2026-12-22-03)
+CLI-1R1,outlay,0,0,0,0.1,0.9,0,0,0,0,0,0,"judgment from the energy model (climate-r1-power-credits-pricing.md): the 2029 credit adds no building there, so most of it is income to owners of projects built anyway (DEC-2026-12-22-05)"
+CLI-11R1,outlay,1,0,0,0,0,0,0,0,0,0,0,payments to workers and households: the guarantee's 2029 cohort (DEC-2026-12-22-06)
+CLI-5HA,outlay,0,0,1,0,0,0,0,0,0,0,0,"public and publicly paid staff: HHS's LIHEAP office and the records match (DEC-2026-12-22-17)"
+CLI-1HC,outlay,1,0,0,0,0,0,0,0,0,0,0,payments to workers and households: 25C for tax year 2029 on home efficiency and heat pumps (DEC-2026-12-22-19)

@@ -294,8 +294,13 @@ ADDED = [
      'HLT-10', 'Low-paid workers; on SNAP\'s earned-income key as a proxy for low earners'),
     ('NSC10', 'Veterans health and capacity (NSC-10)', 'benefit', 'medicare', None, 'NSC-10',
      'Veterans; on the Medicare key as an older-household proxy'),
-    ('CLI11', 'Transition guarantee for workers and places (CLI-11)', 'benefit', 'workers_ai', None, 'CLI-11',
-     'Displaced workers; small'),
+    ('CLI11', 'Transition guarantee for workers and places (CLI-11)', 'benefit', 'workers_ai', None, ['CLI-11', 'CLI-11R1'],
+     'Displaced workers; small; with its 2029 cohort from R1 (CLI-11R1, DEC-2026-12-22-06)'),
+    # the December 22 climate answers (climate_r1_booking.py): the bill credit's first winter and 25C a year early
+    ('CLI5H1', "The bill credit's first winter, 2029-30, in R1 (CLI-5H1)", 'benefit', 'low_income_energy', None, 'CLI-5H1',
+     'FY2030 only (DEC-2026-12-22-03): SNAP, SSI, LIHEAP and FDPIR households, on the low-income energy key CLIL uses'),
+    ('CLI1HC', 'The home efficiency and heat-pump credit for tax year 2029 (CLI-1HC)', 'benefit', 'hh_clean', None, 'CLI-1HC',
+     'FY2030 only (DEC-2026-12-22-19): on the household clean-credit key E1h uses'),
 ]
 # OMITTED, bounded rather than keyed: (line, note)
 BOUNDED = [
@@ -340,6 +345,8 @@ PUBLIC = ['HLT-8', 'HLT-11', 'EDU-8', 'CLI-3', 'CLI-7', 'CLI-7N', 'CLI-7K', 'CLI
           'XP-CORPS-REG', 'XP-CORPS-BLD',
           # the consultation staff permits wait on (DEC-2026-12-21-04): federal reviewers, public goods with no household key
           'XP-ESA-CONSULT', 'XP-NMFS-PERMIT',
+          # the December 22 climate answers: the R1 power credits (to builders, as CLI-9 and CLI-10) and HHS's LIHEAP office
+          'CLI-1R1', 'CLI-5HA',
           'NSC-8', 'SAF-10', 'MOV-29', 'MOV-30', 'MOV-31', 'DEV-P permanent development programs',
           'Smaller capacity and AI authorizations', 'SSA OASDI capacity reclassification',
           'Settlement S08: Defense restructured, 5% below the flat-real path by FY2033',
@@ -356,6 +363,8 @@ TIMING = ['2029 delivery advance from 2030 surge', 'FY2029 line: HLT-1E (fiscal-
           # R07-R17 stage 2 batch 5: FY2029 cash outside the window
           'FY2029 line: HLT-4 (fiscal-fy2029.csv)', 'FY2029 line: DEM-11 (fiscal-fy2029.csv)',
           'FY2029 line: LAB-8L (fiscal-fy2029.csv)', 'FY2029 line: CLI-14P (fiscal-fy2029.csv)',
+          # the December 22 climate answers: FY2029 cash outside the window
+          'FY2029 line: CLI-11R1 (fiscal-fy2029.csv)', 'FY2029 line: CLI-5HA (fiscal-fy2029.csv)',
           'Settlement S12: The SALT-workaround fix (outside screen; G19 B\'s step, kept in G24 B), from FY2037',
           'Settlement S13: Limits on itemized deductions beyond C39 (G19 B\'s step, kept in G24 B), from FY2037',
           'Settlement S15: A broad VAT at 2.88% from FY2035 (two-year phase-in), net of the income and payroll offset',

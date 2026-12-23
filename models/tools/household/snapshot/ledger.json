@@ -476,6 +476,26 @@
   {
    "cost_mid": 0.000572,
    "id": "XP-NMFS-PERMIT"
+  },
+  {
+   "cost_mid": 0.008,
+   "id": "CLI-5H1"
+  },
+  {
+   "cost_mid": 0.01149,
+   "id": "CLI-1R1"
+  },
+  {
+   "cost_mid": 0.001125,
+   "id": "CLI-11R1"
+  },
+  {
+   "cost_mid": 0.000239,
+   "id": "CLI-5HA"
+  },
+  {
+   "cost_mid": 0.003,
+   "id": "CLI-1HC"
   }
  ],
  "cuts": [
@@ -923,7 +943,7 @@
   "dynamic_lo": -1.32,
   "dynamic_mid": -0.37,
   "dynamic_optimistic": 0.94,
-  "gap_after_accepted": 3.01,
-  "gap_mid": 7.58
+  "gap_after_accepted": 3.03,
+  "gap_mid": 7.6
  }
 }

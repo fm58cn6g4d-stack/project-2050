@@ -978,6 +978,9 @@ INCIDENCE_LINES = {
     "LINE-IRS-YIELD-ALLOWANCE-WITH-SMALLER-CAPACIT": {"rec": [["IRSa", 1]]},
     "HLT-10": {"out": [["HLT10", 1]]},
     "CLI-11": {"out": [["CLI11", 1]]},
+    "CLI-11R1": {"out": [["CLI11", 1]]},   # the guarantee's 2029 cohort, keyed with CLI-11 (DEC-2026-12-22-06)
+    "CLI-5H1": {"out": [["CLI5H1", 1]]},   # the bill credit's first winter (DEC-2026-12-22-03)
+    "CLI-1HC": {"out": [["CLI1HC", 1]], "rec": [["CLI1HC", 1]]},   # 25C for tax year 2029: 0.05 paid out, 0.95 lower receipts (Codex's P2 on #753); a bill, so its cost is the households' gain (DEC-2026-12-22-19)
     "G8P": {"rec": [["IRSa", 1]]},
     "LINE-HI-H1A-AND-PART-A-HLT-6-SHARE": {"rec": [["H1a", 1]]},   # HI's share of H1a, which H1a's row counts (+0.2358)
     "INC-1U": {"out": [["INC1U", 1]]},

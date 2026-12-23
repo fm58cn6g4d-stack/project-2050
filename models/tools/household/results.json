@@ -5483,7 +5483,7 @@
    "models/tools/household/poverty.py": "c185628fc8e34a44c11c161e9c2568ae3a3d1c0f86ccdaf7b3eddbfb5341c28c",
    "models/tools/household/provisions.py": "e4ec3fdab1fa2adcc79abd8531b394b4bb6b44a554d8e54772fdcc3aba27418d",
    "models/tools/household/rules.py": "b2c201617d82918e6d132dcb0ab121d28e79f1ad66c25e97444f3efe5814b397",
-   "models/tools/household/run.py": "41f5ec06a0c0abab8d50400883018fa77779783db26ea3ada5fe20b067cf57b2",
+   "models/tools/household/run.py": "97e2846a4e0381d414d25dccdd49d1a72c43256144567b23b87572b62e94a3f5",
    "models/tools/household/snap2025.py": "b019dbd9dc9b541ff8ea56e230396455985813bf9a7cdf44062c48edfeb51a38",
    "models/tools/household/tax.py": "3e2ed576da4f6a12af63ae0854b3bbb86e5f0e3a79570a8f9918234b8354fbae",
    "models/tools/inputs.py": "b3729bfe51f592a0b9540e0bd9fd2ab42081e439a470ed13ed6e97aa706df96b",
@@ -5492,23 +5492,23 @@
   "commit": null,
   "disclaimer": "Project 2050 analysis of the evidence: not an official score or a benefit determination. It never stands in for a CBO or JCT estimate or for an agency's decision on an individual case.",
   "inputs": {
+   "build/ledger.json": "350ed2edccba30d2884cacc720220a10fbdb279c1d1ee3ca208167c88085a731",
    "models/data/cbo/economic_economic_projections_fiscal_2026-02.csv": "b157c22a34225d153c4182e701163db837bc5129850b4375b2b01015a1833d87",
    "models/data/household/households.csv.gz": "34413c856024ff094b09856102fd85d546cd58a1d8feb8e6a6dc7658f8289c31",
    "models/data/household/spm.csv.gz": "2282c395e2c6c2e4589197be39d16cebbfb23fedaaf7bef10b4bf8399c34b6c7",
    "models/data/household/units.csv.gz": "931a0fa064e18cc3eed9d294b9252b6dcf2beff89381a51cc1be2344eb4794e8",
    "models/data/inputs/incidence-keys.csv": "6d2cfc48064be6a2b48e649a20964e875ced07f2c24050bbb373353965d21ee9",
-   "models/data/inputs/incidence-phase-in.csv": "c9925b4f684a64bafc5f149a4bd2796261ed5c68f59d0c0ead60c2566c803352",
-   "models/data/inputs/incidence-rows.csv": "4e3646676ce88db16f645d130165581a0f4d8ec635bec35b244b6e2ded1d3b11",
-   "models/data/inputs/scenarios.json": "b8cfcbb54bfecc5ec2e127a61672d52ad0d419368530a231bc8e76b962e9c430",
+   "models/data/inputs/incidence-phase-in.csv": "2e0f2ccceb188eb63c5c72a6e56b412b0d3d9cd9c2be1bf7da2f64b50951233f",
+   "models/data/inputs/incidence-rows.csv": "e1bc05bde7d9904e726175d2dd71e53554c92b8c18382416e9b68496c4e87418",
+   "models/data/inputs/scenarios.json": "5877619e818d9b60ee528896f4775c028482f82e20985c57525cc004d25cdd34",
    "models/tools/household/intervals.json": "87271d7926d5e16e6cde5571a790001bacfb7086d6e2d4f095a98d55d59ccdca",
    "models/tools/household/keys.csv": "7237631372f0c78bbbb2e5a0b624bb184b95e29d464f16b125f59643124b7587",
    "models/tools/household/parameters.csv": "44ca6bae863a432b0fede272c99e9eb0a1de31f77de65ec782576de664bb1afa",
    "models/tools/household/plan-parameters.csv": "4032eb59f7d312be01c16f495ce92b0e7023a06d79df4b7b59cd651a80cd9d56",
-   "models/tools/household/snapshot/ledger.json": "8bbfb7db087cbe85f98f73929edbc021e0b140f5d634069fc9bc17e43202e67f",
    "models/tools/household/take-home-flags.csv.gz": "46c1bad756fdf5905b86fb6f48e2a8ca4c37b1efb318e0e17b39ce1f8233531e"
   },
   "model_id": "MOD-household",
-  "model_version": "0.26.0",
+  "model_version": "0.27.0",
   "price_basis": "nominal dollars of the year shown (2025 survey dollars aged to 2029 with CBO's February 2026 projections)",
   "scenarios": [
    "A. Base package only (gap unfunded)",
@@ -8182,89 +8182,89 @@
    "Q-G. The package the gap books after stage G's settlement (step 7): Q-H7 without ICB (the 2 points folded into the health contribution), with HCU, HCUw, HCA, HS2 and EDUP replaced by the settlement's rows (HCUg, HCUwg, HCAg, HS2g, EDUPg, EDUP gross) and GX narrowed (GXg); with G24 B's sources booked (DEC-2026-11-28-01) in FY2030-39: the outside fix (OUTg) and the deduction limits (DEDg) from FY2037, the VAT gross (VATg) and its rebate under G30 (VATRg) from FY2035 (the AGI surtax starts in FY2040). since the December 1 household goals, D3's exemption (HXMg, S18) and the narrow C2 credit (H7cm, S19), every booked household line under the E standard (DEC-2026-12-01-09: SSF, LVc, LVb, HOU2, HOU2c, LTCs, PH3, IRSa, AI4a, CES, MR3, LKE, CROP, FEES, LAB10, HLT10, NSC10, CLI11) and the minimum wage as an estimate (MW, MWc; DEC-2026-12-01-13). D3 has no rows for defense or the $300 credit, which move only the gap; and the HS3-G6 joint re-estimate (G6D, HS3L; DEC-2026-12-17-04)": {
     "legacy": {
      "Q1": {
-      "benefit": 16387,
+      "benefit": 16406,
       "cost": 2338,
-      "net": 14049,
-      "pct": 61.1
+      "net": 14068,
+      "pct": 61.2
      },
      "Q2": {
-      "benefit": 20913,
+      "benefit": 20927,
       "cost": 7325,
-      "net": 13588,
-      "pct": 22.6
+      "net": 13602,
+      "pct": 22.7
      },
      "Q3": {
-      "benefit": 26212,
+      "benefit": 26216,
       "cost": 14835,
-      "net": 11377,
+      "net": 11381,
       "pct": 10.8
      },
      "Q4": {
-      "benefit": 29486,
+      "benefit": 29489,
       "cost": 24569,
-      "net": 4917,
+      "net": 4921,
       "pct": 2.7
      },
      "Q5": {
-      "benefit": 27727,
+      "benefit": 27731,
       "cost": 101522,
-      "net": -73795,
+      "net": -73791,
       "pct": -14.2
      },
      "Q5x": {
-      "benefit": 27797,
+      "benefit": 27800,
       "cost": 52661,
-      "net": -24864,
+      "net": -24861,
       "pct": null
      },
      "T1": {
-      "benefit": 26399,
+      "benefit": 26403,
       "cost": 1029881,
-      "net": -1003482,
+      "net": -1003478,
       "pct": -23.3
      }
     },
     "model": {
      "Q1": {
-      "benefit": 17022,
+      "benefit": 17041,
       "cost": 2186,
-      "net": 14836,
-      "pct": 52.6
+      "net": 14855,
+      "pct": 52.7
      },
      "Q2": {
-      "benefit": 19448,
+      "benefit": 19456,
       "cost": 6783,
-      "net": 12665,
+      "net": 12673,
       "pct": 16.5
      },
      "Q3": {
-      "benefit": 24285,
+      "benefit": 24290,
       "cost": 13877,
-      "net": 10407,
+      "net": 10413,
       "pct": 8.0
      },
      "Q4": {
-      "benefit": 27290,
+      "benefit": 27295,
       "cost": 23021,
-      "net": 4269,
+      "net": 4273,
       "pct": 2.1
      },
      "Q5": {
-      "benefit": 26887,
+      "benefit": 26890,
       "cost": 97494,
-      "net": -70608,
+      "net": -70604,
       "pct": -15.0
      },
      "Q5x": {
-      "benefit": 27142,
+      "benefit": 27146,
       "cost": 51031,
-      "net": -23888,
+      "net": -23885,
       "pct": null
      },
      "T1": {
-      "benefit": 22025,
+      "benefit": 22029,
       "cost": 980303,
-      "net": -958278,
+      "net": -958274,
       "pct": -60.9
      }
     }
