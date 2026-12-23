@@ -73,9 +73,9 @@ Role: section 6 of the care dossier for parts B, C and D. It prices the provisio
 | Money Follows the Person, the resource limits, no estate recovery, the CAPABLE demonstration | HLT-4.02, 4.03, 4.04, 4.07 | about $30 billion | under $1 billion | Points 2-4 and 6: $0.45 billion, $2-6 billion and under $0.5 billion a year; the demonstration small (judgment) | Firm |
 | Child care's labor grown with wages, not prices (3d's finding) | FAM-2.01, 2.04 | about $18 billion | about $6 billion | Two-thirds of child care cost is labor; care wages about 1% a year above prices (judgment) | Firm if wages grow so |
 | The floor on new users' hours delayed by option 4 | HLT-10.01 | about −$10 billion | 0 | Memo 17 took option 4's saving off part B but not off the floor on the same hours | Firm |
-| Room and board from 2035 without an asset test (the milestone review's B-1) | HLT-4.08, 9.08 | about $12 billion | about $3.5 billion | Memo 8 C as decided: Medicaid's room-and-board help income-tested only. A few hundred thousand long-stay residents with savings above $10,000 and income below room and board; $3-6 billion a year in all in 2035, about 60% federal (judgment; range $1.8-3.6 billion federal in 2035) | Firm |
+| Room and board from 2036 without an asset test (the milestone review's B-1) | HLT-4.08, 9.08 | about $12 billion | about $3.5 billion | Memo 8 C as decided: Medicaid's room-and-board help income-tested only. A few hundred thousand long-stay residents with savings above $10,000 and income below room and board; $3-6 billion a year in all in 2035, about 60% federal (judgment; range $1.8-3.6 billion federal in 2035) | Firm |
 | CCDF kept for school-age children (M-2) | FAM-2.04 | about $48 billion | about $6 billion | Part C netted all of today's CCDF into the under-5 guarantee; only its under-5 share moves now. In ACF's FY2023 data, 34% of the children CCDF serves are 6 to under 13 and 10% are 5 to under 6 [EV-CAR-700]; school-age care costs less a child, so the working share of spending is 35% (range 30-44%) of about $12.4 billion, at the FY2029 level indexed to prices (`care_bcd_path.py`, `CCDF_SCHOOL_AGE_SHARE`) | Firm |
-| The territories (M-1): child care and pre-K; long-term care from 2035; the bridge and floor outside the capped allotments in 2030-34 | FAM-2.07, HLT-9.01, HLT-4.01, HLT-10.01 | about $25 billion ($7, $16 and $3 billion) | about $6 billion | About 3.5 million people [EV-CAR-356] [EV-CAR-357], with about 92,431 children under 5 in Puerto Rico [EV-CAR-701], not in the part files' national figures; CCDF already reserves up to half of 1% for the four smaller territories and treats Puerto Rico as a state [EV-CAR-702]: 0.5-1.0% of part C's path, 0.5-1.5% of the benefit and the care part, and $0.2-1.0 billion a year for the bridge and floor (judgment) | Firm |
+| The territories (M-1): child care and pre-K; long-term care from 2036; the bridge and floor outside the capped allotments in 2030-35 | FAM-2.07, HLT-9.01, HLT-4.01, HLT-10.01 | about $25 billion ($7, $16 and $3 billion) | about $6 billion | About 3.5 million people [EV-CAR-356] [EV-CAR-357], with about 92,431 children under 5 in Puerto Rico [EV-CAR-701], not in the part files' national figures; CCDF already reserves up to half of 1% for the four smaller territories and treats Puerto Rico as a state [EV-CAR-702]: 0.5-1.0% of part C's path, 0.5-1.5% of the benefit and the care part, and $0.2-1.0 billion a year for the bridge and floor (judgment) | Firm |
 | The status rule (part 2b): new users with no status not covered | HLT-9.01, 9.08, HLT-10.01 | about −$2.8 billion | about −$0.9 billion | `DEC-2026-11-13-01`; `tools/status_rule.py` | Firm |
 | **With these, all three** | | **about $3.11 trillion** | **about $750 billion** | | |
 | Respite and training in the bridge | HLT-4.06 | inside the bridge | — | "A few billion a year inside point 1's match" (memo 9) | — |
@@ -93,7 +93,7 @@ Role: section 6 of the care dossier for parts B, C and D. It prices the provisio
 
 ## 2b. The status rule for long-term care
 
-Espen decided that long-term care narrows with the health plan (November 13, `DEC-2026-11-13-01`: "no, long-term care narrows too"). From January 1, 2035 the home and community care benefit and the care part of institutional care cover people with lawful or registered status, a filing receipt included (HLT-9.01 follows HLT-7.01; IMM-1.23), not every resident. People with no status keep emergency care as today. `tools/status_rule.py` prices it, and `care_bcd_path.py` carries it as three lines:
+Espen decided that long-term care narrows with the health plan (November 13, `DEC-2026-11-13-01`: "no, long-term care narrows too"). From January 1, 2036 the home and community care benefit and the care part of institutional care cover people with lawful or registered status, a filing receipt included (HLT-9.01 follows HLT-7.01; IMM-1.23), not every resident. People with no status keep emergency care as today. `tools/status_rule.py` prices it, and `care_bcd_path.py` carries it as three lines:
 
 | Line | FY2030-39 | FY2040 | Booked on |
 | --- | --- | --- | --- |
@@ -113,7 +113,7 @@ What states pay toward parts B-D, beside the federal cost (central; `care_bcd_pa
 
 | Part | States pay | Federal pays | Basis |
 | --- | --- | --- | --- |
-| Long-term care, from 2035 | About $115 billion in 2035, of which about $42 billion institutional; about $150 billion in FY2040, indexed | The rest of the benefit and the care part, net of that payment (part 1) | 50% of current long-term care spending (HLT-9.09) |
+| Long-term care, from 2036 | About $115 billion at calendar 2035's level, of which about $42 billion institutional; about $150 billion in FY2040, indexed | The rest of the benefit and the care part, net of that payment (part 1) | 50% of current long-term care spending (HLT-9.09) |
 | The bridge's floor, 2030-34 | About $31 billion in all | About $65 billion | Each state's bridge rate, about 68% federal (HLT-10.01) |
 | The bridge's match points | States keep their own spending (the entry condition) | About $122 billion | HLT-4.01 |
 | Child care | About $10 billion a year for the first three years, then about $20 billion at maturity | About $74 billion at maturity (2033), $97 billion in FY2040 | 90%, then 80% (FAM-2.08) |
@@ -172,7 +172,7 @@ A row's components can differ from its total by 0.1 in the last place, from roun
 
 **The status rule** (part 2b) is booked on HLT-9's `status-rule` component (the table) and in HLT-10's row, with health's on HLT-7's (`6-cost.md`, part 2b); both are inside the figures above.
 
-**The test years.** The decided costs are permanent: the benefit, the care part, child care and pre-K, the floor and parity all continue past FY2040 and grow with wages and the population over 85. Nothing in parts B-D ends after FY2040 except the facilities fund (FY2035) and the bridge (FY2034).
+**The test years.** The decided costs are permanent: the benefit, the care part, child care and pre-K, the floor and parity all continue past FY2040 and grow with wages and the population over 85. Nothing in parts B-D ends after FY2040 except the facilities fund (FY2035) and the bridge (FY2036).
 
 **What the booking did, and what it left out** (each labeled on its row):
 1. **HLT-4's legacy long-term care component is retired**, and its down payment is the bridge and the floor in the rows above, so nothing is counted twice (part 4). HLT-9, HLT-10 and HLT-11 are new bills in regular order; FAM-2 is on the decided path.
@@ -200,7 +200,7 @@ The largest uncertainty is still part B's count of new users and their cost (3b)
 
 | Input | Status | Basis and range |
 | --- | --- | --- |
-| The three-activity line, the hold-harmless, the tiers' structure, no asset test, the care part from 2035, the floor at $20, parity by 2034-35, the staffing numbers, the states' shares, the dates | Commitments (decided) | Section 4 |
+| The three-activity line, the hold-harmless, the tiers' structure, no asset test, the care part from 2036, the floor at $20, parity by 2034-35, the staffing numbers, the states' shares, the dates | Commitments (decided) | Section 4 |
 | New users (about 3.9 million in 2035) and their cost (about $50,000) | Working assumption | 2.8-5.6 million; $31,000-83,000 (3b) |
 | Growth of long-term care spending | Working assumption | 5.5% a year, 4.5-6.5% (3b) |
 | Tier amounts; option 2's 10% | Working assumption until the national assessment study | Section 4, HLT-9.03 |
