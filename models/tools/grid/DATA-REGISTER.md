@@ -21,6 +21,9 @@ Every source, with its date, license and what was done to it. "Raw" files stay o
 | Sargent & Lundy for EIA, unit cost study | May 2018 | U.S. government report | Yearly cost of keeping a coal unit | `assumptions.csv` |
 | Lazard; Berkeley Lab; EPRI; DOE; FERC | 2024 to 2026 | Public reports; facts only | Gas plant costs, queues, connection costs, turbine supply | `assumptions.csv`, `research/` |
 | Sabin Center, local restrictions on renewables | 2026 | Public report; counts only | Share of counties closed to wind and solar | `research/siting_restrictions_by_state.csv` |
+| 2026 permitting law, P.L. 119-155, signed text, as read in `dossiers/clean-power/regional/` [SRC-4622] | December 3, 2026 | U.S. public domain | Which regions its connection queue covers, and its dates | `gridsim/policy.py`, `sim.py` |
+| Regional design, `dossiers/clean-power/regional/results.md` | December 23, 2026 | The project's own | Region-by-region comparison; the 35 GW layout and rules Espen chose | `regional_draft.csv`, `ties_alternative.csv` |
+| EIA Form 860M, plants opened by year | 2005 to 2025 | U.S. public domain | How fast regions have connected plants | `assumptions.csv`, `results/connections.json` |
 | Project files: `models/tools/energy`, `models/tools/delivery`, `models/data/inputs/carbon-parameters.csv`, `charter/decisions.md`, `dossiers/clean-power/` | main at `e109e7d` | The project's own | Policy dates and strengths, vehicle and heat pump demand, agency staffing, crews and equipment, the comparison figures | `national_model.csv`, `gridsim/policy.py` |
 
 ## The research tables
@@ -40,4 +43,4 @@ Each row in `data/research/` has its own link and date. Coordinates of planned l
 
 - ReEDS's site-by-site connection costs, stored outside its public copy. Replaced by distance to the nearest line and a cost per mile (an assumption).
 - Map layers that ask for a login. They were left alone.
-- The signed text of the 2026 permitting law. The model follows the project's file and the December 1 congressional summary.
+- Nothing else that was needed. The first version lacked the permitting law's signed text; version 0.2 follows it as the project's regional design read it.

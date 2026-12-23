@@ -39,7 +39,8 @@ These are this model's own answers, not results of record.
 
 ## Known weak points
 
-- **How fast regions can connect plants** is the assumption that matters most and has the least evidence: 5% growth a year under today's rules, up to 4 points more from the permitting law.
+- **How fast regions can connect plants** is the assumption that matters most. Growth of 6.4% a year is the 2005-2025 record; the permitting law's extra, up to 4 points in regions with a grid operator, is a judgment. Started from 2015, the same rule gives 50 GW a year nationally for 2023-25 against 44 in fact, and misses region by region: it allows Texas 6 where 10 opened. In 2015 the known trend was only 2.0%.
+- **The Mid-Atlantic may look too easy.** Its December 22, 2026 auction came up 16.3 GW short for 2029-30; the model shows no shortage there.
 - **The year-by-year view.** Real developers look ahead. The model tends to build a little late and to hold on to old plants.
 - **Existing wind, solar and batteries** are replaced in place at the end of their lives, at full cost.
 - **The 2025 test and the forward years differ.** The test adds plant start-up limits, coal that runs whatever the price, and running reserve. The forward years leave them out so that hundreds of runs can finish; at 2025 gas prices the forward model makes 755 TWh of coal power against 739 recorded.
@@ -49,7 +50,7 @@ These are this model's own answers, not results of record.
 
 ## Tests
 
-Results, including the failures, are in `data/results/` and on the page under "How sure". Two independent reviews found 12 model errors and 19 policy mismatches before release; all were fixed or are stated (`data/results/review.json`). In short: 2025 national output by fuel is within 5% for every major fuel, CO2 within 1%; five regional fuel totals miss the 15% mark, each with a reason.
+Results, including the failures, are in `data/results/` and on the page under "How sure". Two independent reviews of version 0.1 found 12 model errors and 19 policy mismatches; all were fixed or are stated (`data/results/review.json`). In short: 2025 national output by fuel is within 5% for every major fuel, CO2 within 1%; five regional fuel totals miss the 15% mark, each with a reason.
 
 ## Version
 
