@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "source_commit": "71249ab1bdf1849ed0169c19b4dc8c6c09090f36",
-  "source_label": "main after PR #755, December 23, 2026",
+  "source_commit": "99b39a906e0f6d52f3ceab8aee15d17c3742e495",
+  "source_label": "main after PR #756, December 23, 2026",
   "edition_label": "Draft for review, November 26, 2026 (three families)",
   "title": "A day in 2050",
   "description": "One ordinary day in 2050 through three families, and the laws behind it: what each one does, when it starts, what it costs and where it falls short.",
@@ -401,23 +401,21 @@
         "what_changed": [
           "Power plants and large factories pay for the carbon they put in the air, and most of the money comes back to every adult as a Climate Dividend, paid four times a year, tax-free, with the first payment going out before the price begins. There is no carbon charge on your gas bill or at the pump.{c:carbon-price}",
           "Clean power and the grid built faster: a clean electricity standard of 80% by 2035 and 100% by 2040, and a public builder for needed lines no one else will build.{c:ces}",
-          "Help with energy bills that comes to you: a credit for households already getting SNAP, SSI or energy help, with no new application.",
+          "Help with energy bills that comes to you: a credit for households already getting SNAP, SSI, energy help or the food program on tribal lands, with no new application.",
           "Money for every state and tribe to prepare for disasters, and a federal backstop for insurers in a catastrophic year.",
           "A guarantee for workers when a mine, power plant or refinery closes: up to 90% of their old pay for two years, in a new job or in training, and lost local tax revenue replaced in full at first, then a little less each year for ten years.{c:guarantee}"
         ],
         "begins": [
-          "The carbon price from January 2031, at about $36 a ton, reaching $150 by 2037.{c:carbon-price}",
-          "The bill credit from the winter of 2030-31.{c:bill-credit}",
-          "The worker guarantee for closures from 2030.{c:guarantee}"
+          "The carbon price from January 2031, at about $36 a ton, reaching $150 by 2037.{c:carbon-price}"
         ],
         "cost": [
-          "About $1.73 trillion over 2030-39 on our estimates, a little below what the plan first set aside for these purposes, and less after that, as the clean-energy credits step down under the law to nothing by 2047.{c:power-cost}{c:credits-end}",
+          "On our estimates the clean-energy credits step down under the law, and their cost falls to nothing by 2047.{c:credits-end}",
           "On our estimates the dividend is about $405 an adult in 2035, in that year's dollars; it moves with what polluters pay, and shrinks as pollution falls.{c:dividend}"
         ],
         "limits": [
           "Electricity costs somewhat more while the clean grid is built: on our estimates the average price is about a tenth higher than under current law by 2040. On the carbon price and the dividend alone, on our estimates, the lowest-income two-fifths of households come out ahead on average, nationally, though some in states that burn the most coal may be behind.{c:bills}",
           "The clean electricity standard is a target. On our estimates the grid reaches about 73% clean power in 2035 and 87% in 2040, held back by connections to the grid, and suppliers that fall short pay a capped fee.{c:ces-model}",
-          "It does not reach the 2035 climate goal, a 61-66% cut from 2005, on its own: on our estimates carbon emissions from energy fall about 41% below 2005 by 2035.{c:emissions}",
+          "It does not reach the 2035 climate goal, a 61-66% cut from 2005, on its own: on our estimates the country's net greenhouse gases fall about 43% below 2005 by 2035.{c:emissions}",
           "The worker guarantee covers closures, not every oil and gas job."
         ],
         "questions": [
@@ -747,23 +745,6 @@
         {
           "path": "dossiers/foundations/fair-financing/2-settlement.md",
           "anchor": "On a final ruling against HS2, three steps apply in order"
-        }
-      ]
-    },
-    "bill-credit": {
-      "basis": "decision",
-      "statement": "Bill credit for SNAP/SSI/LIHEAP households from winter 2030-31",
-      "figures": [
-        "2030-31"
-      ],
-      "sources": [
-        {
-          "path": "dossiers/clean-power/5-delivery.md",
-          "anchor": "| Winter 2030-31 | The first automatic bill credits, matched from FY2030 rolls"
-        },
-        {
-          "path": "dossiers/clean-power/4-specification.md",
-          "anchor": "A household enrolled in SNAP, SSI, LIHEAP or the Food Distribution Program on Indian Reservations"
         }
       ]
     },
@@ -1250,17 +1231,17 @@
     },
     "emissions": {
       "basis": "estimate",
-      "statement": "Energy emissions about 41% below 2005 by 2035 against a 61-66% goal",
+      "statement": "Net greenhouse gases about 43% below 2005 by 2035 on the energy model, against the 61-66% goal, which is measured in net greenhouse gases (DEC-2026-12-11-09)",
       "figures": [
         "2035",
-        "41%",
+        "43%",
         "2005",
         "61-66%"
       ],
       "sources": [
         {
           "path": "dossiers/clean-power/7-validation.md",
-          "anchor": "the decided set reaches about 41% below 2005 in energy CO2 in 2035"
+          "anchor": "the decided set reaches about 41% below 2005 in energy CO2 in 2035 and 52% in 2040**, and net greenhouse gases 43% and 66% in 2035 and 2050"
         },
         {
           "path": "dossiers/clean-power/4-specification.md",
@@ -1369,19 +1350,14 @@
     },
     "guarantee": {
       "basis": "decision",
-      "statement": "Worker guarantee for closures from 2030: up to 90% of old pay for two years; tax base replaced over ten years",
+      "statement": "Worker guarantee: up to 90% of old pay for two years; tax base replaced over ten years (from R1's enactment, DEC-2026-12-22-06, which the specification carries in the clean-up's next step)",
       "figures": [
-        "90%",
-        "2030"
+        "90%"
       ],
       "sources": [
         {
           "path": "dossiers/clean-power/4-specification.md",
           "anchor": "**The income guarantee: 90% for two years**"
-        },
-        {
-          "path": "dossiers/clean-power/4-specification.md",
-          "anchor": "on or after January 1, 2030: coal mines; coal- and gas-fired power plants"
         },
         {
           "path": "dossiers/clean-power/4-specification.md",
@@ -1838,25 +1814,6 @@
           "anchor": "The plan begins in January 2029 (`DEC-2026-10-29-01`)"
         }
       ]
-    },
-    "power-cost": {
-      "basis": "estimate",
-      "statement": "About $1.73T over 2030-39, a little below what the budget already carried ($1.81T). The $84B in FY2040 in 6-cost.md predates #493's CLI-1 correction, so the page no longer shows it",
-      "figures": [
-        "$1.73 trillion",
-        "2030-39"
-      ],
-      "sources": [
-        {
-          "path": "dossiers/clean-power/6-cost.md",
-          "anchor": "about **$1.73 trillion over FY2030-39 and $84 billion in FY2040**"
-        },
-        {
-          "path": "dossiers/clean-power/6-cost.md",
-          "anchor": "against $1.81 trillion and $165 billion booked before"
-        }
-      ],
-      "recheck": "clean-power 6-cost.md still states $84B in FY2040 from before #493; reread when its owner restates the yearly cost"
     },
     "prek": {
       "basis": "decision",
