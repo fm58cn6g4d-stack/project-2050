@@ -21,7 +21,7 @@ Units: federal fiscal years, nominal $B or % of GDP. Project arithmetic on explo
 **What leans on it.**
 - **G15 B** (debt held flat as a share of GDP from FY2040, at about 117%): "then stepped toward 100% by a debt-path rule as results allow". It costs 0.85% of GDP in FY2040 and 1.03% in FY2056, about $461B and $982B; nothing at r − g of −0.5 and 2.1-2.4% of GDP at +1.5 (`4-fiscal-path.md` part 3).
 - **G16 B** (the health contribution's base rate R held at 3.80% to FY2040, then lowered toward 3.25% by a trigger on certified savings) and **G18 D′** (G8's step-down measured against the debt goal's path): both step R down "only when the trustees certify a surplus beyond the debt goal's path".
-- **G19 B** (from FY2037, itemized-deduction limits and a larger carbon fee first, an AGI surtax from FY2040 if needed, R last): "each step can be switched off by the debt-path rule if results beat the goal". About $430-460B in FY2040.
+- **G19 B** (from FY2037, itemized-deduction limits and a larger carbon fee first, an AGI surtax from FY2040 if needed, R last): "each step can be switched off by the debt-path rule if results beat the goal". About $430-460B in FY2040. *Since G24 B* (`DEC-2026-11-25-14`) the larger carbon fee is no longer a step: the deduction limits and the outside fix (FY2037) and the surtax (FY2040) stay, with a rebated VAT from FY2035 (`2-settlement.md` part 9, S12 to S16). The booked carbon fee itself, from January 1, 2031 (`DEC-2026-12-02-05`), is clean power's and is not a ladder step.
 - **G13 A** (decided, `DEC-2026-11-24-08`): if D2 misses, R steps up a quarter point a year. It is already in law text (`2-settlement.md` part 7.1). The debt rule must not count the same overrun twice.
 - **Step 8a's rate stress** (`4-fiscal-path.md` part 1.5): a shock of 100 to 200 basis points from FY2035 lifts FY2056 debt on the booked path to 157-186% and "undoes any goal unless the plan responds". 8a named "a trigger … that steps up automatically if the average rate on the debt runs a set margin above the plan's assumption" as the case for this part.
 
@@ -90,7 +90,7 @@ Plain version first, then the specification.
 ### 3.2 The ladder: revenue steps enacted early, on by default
 
 The steps are G19 B's, in its order, enacted in the first Congress with their dates in law:
-- **Step 1, FY2037:** limits on itemized deductions beyond C39, and a larger carbon fee with the dividend kept (about $230-460B in FY2040 between them; G19's table).
+- **Step 1, FY2037:** limits on itemized deductions beyond C39 and the SALT-workaround fix (the outside fix), about $123B in FY2040 between them as booked (S13 $95.0B, S12 $28.0B; `2-settlement.md` part 9). G19 B's larger carbon fee dropped out with G24 B (`DEC-2026-11-25-14`); the rebated VAT from FY2035 (S15, S16) took its place in the mix.
 - **Step 2, FY2040:** an AGI surtax (about $167-225B).
 - **The health contribution's base rate is not a ladder step.** It moves only by G13's backstop (if D2 misses) and by G16 B and G18 D′'s step-down, which this rule's finding drives (part 3.3).
 
