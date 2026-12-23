@@ -1,6 +1,6 @@
 # Policy changes from the regional grid design
 
-Role: the record of Espen's five answers on the regional design (`README.md`, part 7), as exact changes to Project 2050 policy. Status: **answered by Espen, December 23, 2026; not yet entered in `charter/decisions.md` or `4-specification.md`.** Those two files are canonical. Until they change, their current text stands.
+Role: the record of Espen's five answers on the regional design (`README.md`, part 7), as exact changes to Project 2050 policy. Status: **answered by Espen, December 23, 2026; entered in `charter/decisions.md` as `DEC-2026-12-23-01` to `-05` (#760) and in `4-specification.md` (#768).** Those two files are canonical; where this record and they differ, they stand.
 
 **Espen's words** (December 23, 2026, session `session_01UQzgBv5h5KpyDPdK7Ljbza`, answering "Questions for you: I recommend yes on all five"): "Yes to all, but if those are changes to project 2050 policy plans, write them up clearly and specifically for the record."
 
@@ -106,12 +106,12 @@ Both protect coal, oil and gas projects as well as wind and solar. Neither has a
 
 The clean-power specification is also next in the climate clean-up (`DEC-2026-12-22-12`), so one session should make both sets of edits.
 
-**Entries ready for the decision log** (IDs to be confirmed when logged):
+**Entries in the decision log** (`charter/decisions.md`, #760):
 
 | ID | Date | Decision | Where |
 | --- | --- | --- | --- |
-| Decision 1 (number to be assigned) | 2026-12-23 | **The 35 GW interregional minimum (CLI-6A.01) favors Texas's borders (about 20 GW) and Midwest-PJM, instead of NERC's list pair by pair.** FERC may raise Midwest-PJM to 12-20 GW by 2040. Amends `DEC-2026-11-13-06` on this point. Espen: "Yes to all" | `dossiers/clean-power/regional/policy-changes.md`, part 1 |
-| Decision 2 (number to be assigned) | 2026-12-23 | **BAAJA's one-queue, fixed-fee interconnection extends to the Southeast and the non-RTO West (new CLI-6A.04),** through an independent planner, with no RTO or market required. Espen: "Yes to all" | the same, part 2 |
-| Decision 3 (number to be assigned) | 2026-12-23 | **Texas gets an offer, not a mandate (new CLI-10.04):** federal money for two-way lines, and ERCOT stays outside FERC's jurisdiction. If Texas refuses, the money goes to Midwest-PJM-New York lines. Espen: "Yes to all" | the same, part 3 |
-| Decision 4 (number to be assigned) | 2026-12-23 | **For data centers, the large-load rule (CLI-6A.03) adds only what BAAJA lacks: new clean supply, or being turned down first.** The cost rule stays for other loads of 20 MW or more. Amends `DEC-2026-11-13-07`, point 10. Espen: "Yes to all" | the same, part 4 |
-| Decision 5 (number to be assigned) | 2026-12-23 | **The permit-damages fix (CLI-3A.03) is rewritten for P.L. 119-155:** damages under §§1401 and 1402 are capped, and the clean standard and planned retirements are protected. CLI-3A.04 is retired. Amends `DEC-2026-11-13-06` on this point. Espen: "Yes to all" | the same, part 5 |
+| DEC-2026-12-23-01 | 2026-12-23 | **The 35 GW interregional minimum (CLI-6A.01) favors Texas's borders (about 20 GW) and Midwest-PJM, instead of NERC's list pair by pair.** FERC may raise Midwest-PJM to 12-20 GW by 2040. Amends `DEC-2026-11-13-06` on this point. Espen: "Yes to all" | `dossiers/clean-power/regional/policy-changes.md`, part 1 |
+| DEC-2026-12-23-02 | 2026-12-23 | **BAAJA's one-queue, fixed-fee interconnection extends to the Southeast and the non-RTO West (new CLI-6A.04),** through an independent planner, with no RTO or market required. Espen: "Yes to all" | the same, part 2 |
+| DEC-2026-12-23-03 | 2026-12-23 | **Texas gets an offer, not a mandate (new CLI-10.04):** federal money for two-way lines, and ERCOT stays outside FERC's jurisdiction. If Texas refuses, the money goes to Midwest-PJM-New York lines. Espen: "Yes to all" | the same, part 3 |
+| DEC-2026-12-23-04 | 2026-12-23 | **For data centers, the large-load rule (CLI-6A.03) adds only what BAAJA lacks: new clean supply, or being turned down first.** The cost rule stays for other loads of 20 MW or more. Amends `DEC-2026-11-13-07`, point 10. Espen: "Yes to all" | the same, part 4 |
+| DEC-2026-12-23-05 | 2026-12-23 | **The permit-damages fix (CLI-3A.03) is rewritten for P.L. 119-155:** damages under §§1401 and 1402 are capped, and the clean standard and planned retirements are protected. CLI-3A.04 is retired. Amends `DEC-2026-11-13-06` on this point. Espen: "Yes to all" | the same, part 5 |

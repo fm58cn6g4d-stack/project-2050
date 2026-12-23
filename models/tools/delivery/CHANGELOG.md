@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-delivery`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.28.0 (2026-12-23)
+
+The change calendar's rows citing `dossiers/clean-power/5-delivery.md` follow its new line numbers, after the regional grid design's two timeline rows (`DEC-2026-12-23-02`, `-03`). No new events, and no code or interface change.
+- **Results:** unchanged apart from the inputs' hashes.
+
 ## 0.27.0 (2026-12-23)
 
 The change calendar follows the clean power delivery timeline's grid dates (`DEC-2026-12-04-22`): DOE publishes the first national-interest list in 2029-30, not about 2031, and the first one-year windows close by 2031, not 2032. Rows citing `dossiers/clean-power/5-delivery.md` follow its new line numbers. No code or interface change.
