@@ -43,7 +43,7 @@ Central case, by year. Care and building workers are calendar years; agency staf
 | Workers short at the central growth ceilings (thousands) | 0 | 0 | 89 | 190 | 272 | 321 | 265 | 518 | 636 | 280 | 19 | 0 |
 | Agency staff added on the plan's path, ten agencies (thousands) | 14 | 36 | 50 | 65 | 71 | 71 | 71 | 71 | 71 | 71 | 71 | 71 |
 | Major changes landing on state offices | 5 | 15 | 5 | 2 | 3 | 2 | 1 | 4 | 0 | 2 | 0 | 0 |
-| Major changes landing on federal offices | 13 | 30 | 20 | 3 | 3 | 2 | 3 | 2 | 0 | 1 | 0 | 0 |
+| Major changes landing on federal offices | 13 | 30 | 21 | 2 | 3 | 2 | 3 | 2 | 0 | 1 | 0 | 0 |
 | Kinds of office with three or more major changes | 3 | 6 | 3 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | Wind and solar to connect, GW (record 36) |  | 68 | 71 | 75 | 77 | 77 | 79 | 81 | 83 | 82 | 81 | 81 |
 | New claim on workers and materials (% of potential output) | 0.1 | 0.8 | 0.9 | 1.1 | 1.2 | 1.3 | 1.3 | 1.5 | 1.5 | 1.6 | 1.6 | 1.4 |
