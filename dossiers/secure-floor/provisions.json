@@ -239,17 +239,19 @@
   "id": "FAM-1.09",
   "title": "One payment rail and notice with the Climate Dividend",
   "agenda": "FAM-1",
-  "status": "proposed to clean power, point 5",
+  "status": "decided, point 5; clean power adopted it (CLI-2A.02, DEC-2026-11-13-06)",
   "decisions": [
-   "DEC-2026-11-12-06"
+   "DEC-2026-11-12-06",
+   "DEC-2026-11-13-06",
+   "DEC-2026-12-02-05"
   ],
-  "parameters": "Treasury builds the benefit's payment file, address record and notice so that the Climate Dividend (CLI-2), when clean power designs it, pays on the same rail as a separately named payment, and so that paid leave and other floor payments can join where they suit. Built for the child benefit whatever clean power decides",
+  "parameters": "Treasury builds the benefit's payment file, address record and notice, and the Climate Dividend (CLI-2) pays on the same rail as a separately named payment, as clean power decided (CLI-2A.02): its first, one-time payment in October-December 2030, then quarterly once the carbon fee starts on January 1, 2031 (DEC-2026-12-02-05). The child benefit uses the rail from R1's enactment in 2029, so the rail is running before the dividend joins it. Paid leave and other floor payments can join where they suit",
   "eligibility": "",
   "vehicle": [
    {
-    "vehicle": "none",
-    "kind": "proposal",
-    "note": "proposed to another dossier, which decides"
+    "vehicle": "R1",
+    "kind": "mandatory",
+    "note": "2029 reconciliation act, with the child benefit's delivery; the dividend joins under R2 (CLI-2A.02)"
    }
   ],
   "agency": "Treasury (IRS, Fiscal Service)",
