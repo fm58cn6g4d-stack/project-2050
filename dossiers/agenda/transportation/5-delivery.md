@@ -28,8 +28,8 @@ Dates follow the scenario calendar (`dossiers/scenario/`): R1, the plan's first 
 | January 1, 2030 | The first 3-cent step; each later step, and each fossil-premium step from January 1, 2040, on January 1 | Memo 7 A (`DEC-2026-12-17-03`): after the November elections and in the cheapest-gas months; the price pause unchanged |
 | March 31, 2030 | The highway cost allocation study, which sets the weight-distance schedule | Feeds the 2030 act |
 | Summer 2030 | The 2030 act (MOV-30, on R3) | |
-| October 1, 2030 | Clean-vehicle charge, weight-distance charge and rail diesel (first rates) begin; the EV fee and use tax end | A year after enactment, so collection can be built |
-| October 1, 2031 | Aviation surcharge and full rail diesel rates; the Moving America Act of 2031 takes effect (FY2032) | |
+| October 1, 2030 | Rail diesel (first rates) begins | |
+| October 1, 2031 | Clean-vehicle and weight-distance charges begin and the EV fee and use tax end (`DEC-2026-12-04-19`); aviation surcharge and full rail diesel rates; the Moving America Act of 2031 takes effect (FY2032) | |
 | FY2032-36 | The 2031 bill's programs; top-ups obligated by 2036-37 and spent by 2038-39 | The packages obligate over FY2029-31 [EV-MOV-217] |
 | FY2037 | Account shares move to 45 / 40 / 15 | |
 | FY2040-44 | The fossil transition premium, five 2-cent steps | |
@@ -79,7 +79,7 @@ None of this stops an administration from slowing work it opposes. It does make 
 
 ## 6. Remedies
 
-- **Taxpayers.** Per-mile charge readings are tax return information, with the Internal Revenue Code's remedies for disclosure, from the charge's first day. From the charge's start on October 1, 2030, the 2029 act defines it by odometer readings only and the readings are tax return information; the bar on collecting location data, the three-year deletion and the private right of action are in the 2031 bill and apply from October 1, 2031 (sec. 111, MOV-31.11). Draft 2 suggests a standalone privacy bill before October 1, 2030 to close that year. That is Draft 2's suggestion, not a plan commitment: no provision, vehicle or agenda row carries it (a question for Espen on the board).
+- **Taxpayers.** Per-mile charge readings are tax return information, with the Internal Revenue Code's remedies for disclosure, from the charge's first day. From the charge's start on October 1, 2031 (`DEC-2026-12-04-19`), the 2029 act defines it by odometer readings only and the readings are tax return information; the bar on collecting location data, the three-year deletion and the private right of action are in the 2031 bill and apply from October 1, 2031 (sec. 111, MOV-31.11), the same day. The year's gap Draft 2 would have closed with a standalone privacy bill is gone if the 2031 bill passes.
 - **States and sponsors.** Executed agreements can be terminated only after notice, a cure period and judicial review (section 4 above).
 - **Riders.** The service floor is a grant condition. An area that drops below 95% of its FY2028-30 service hours loses the operating tier for that year.
 - **The public.** Each state's condition trend, each large lane-adding project's lifecycle analysis, and each transit area's preventive-maintenance share and cost per service hour are published every year. FHWA and FTA review the outliers (memos 4 and 5).

@@ -10929,7 +10929,7 @@
    "models/tools/delivery/baaja.py": "702bed26e861d51974a1f22ca5f29e8515a6a8c536f83b4821175e8ca5fbd285",
    "models/tools/delivery/build_paths.py": "d88befe2e97aca2cba98da5eb2d75c1121408bdb05a3b6668f9f78c98eb3a3cd",
    "models/tools/delivery/delivery_model.py": "4914754b653166f65e6e2813b979686fd08e4b513efec349ca1a0db4ddbca1f2",
-   "models/tools/delivery/delivery_run.py": "9d2cca678a6efe6d9ba6cead548387d06a9a892af2a3c77a7f4c6d429ab20ac1",
+   "models/tools/delivery/delivery_run.py": "7b1e34e967a51f5ada2ed9225ae94089379ef3399afc05c64449585cb4227005",
    "models/tools/delivery/demand_world.py": "7f0c27f66cb4d5fae424a6c5f9b3e633c6e5a802091951272c73879966e973d0",
    "models/tools/delivery/economy.py": "e8923fcd7f16f356077c662554c2743cc077ca53e804d73f4d304b2d35f1a447",
    "models/tools/delivery/institutions.py": "70247fbebe10af0ac5524a313c9a2e244958efb25eec88a715da611c00dd536d"
@@ -10945,7 +10945,7 @@
    "models/tools/delivery/baaja_agencies.csv": "0d232b1105b6afb14366619382f1a05ab036d6579dfc428e7d170d1269640857",
    "models/tools/delivery/baaja_paths.csv": "983f257f52e86fa380f8d7f33cf230447738aa25c3a16bbfd8740a2bf4c207c2",
    "models/tools/delivery/build_paths.csv": "c7cb2f6c1d75d9ba4c8ecb499522b1f5ec40092584075c1b0187f676d6349a7b",
-   "models/tools/delivery/change_events.csv": "2de1ebf933bf8fc89b986cdf90dadc0e0c6620c134f2cba2189cdb272b05c6f5",
+   "models/tools/delivery/change_events.csv": "261a1bee4087f4182673ee2014f5f41c18e2a9a868567e0f418f42c287799e87",
    "models/tools/delivery/demand_world_build.csv": "5cb1609e063fe259197e41a54c878cdee6ccce9fa48cf9f4e9388413936e3fa0",
    "models/tools/delivery/parameters.csv": "73b65f7a73b86e0ca385170354438f3e4a1f90f2da01e75ffe21dedb09d3d2cb",
    "models/tools/delivery/physical_limits.csv": "ade42fbc4b226599b606361b5fcef8e8d91d30fa5b94d8abc43f6f2b8dfdc99f",
@@ -10953,7 +10953,7 @@
    "models/tools/immigration/results.json": "29c42787a7f87fdcba6f73e2e5b82fa6e45779c024baca68bf87ef73b74ceebb"
   },
   "model_id": "MOD-delivery",
-  "model_version": "0.23.0",
+  "model_version": "0.24.0",
   "price_basis": "not applicable (counts of workers)",
   "scenarios": [
    "central",
@@ -11443,7 +11443,7 @@
      "other": 33
     },
     "2030": {
-     "major": 50,
+     "major": 48,
      "offices_high": [
       "HUD",
       "IRS",
@@ -11455,7 +11455,7 @@
      "other": 31
     },
     "2031": {
-     "major": 23,
+     "major": 25,
      "offices_high": [
       "IRS",
       "SSA",
@@ -11493,7 +11493,7 @@
     "2037": {
      "major": 0,
      "offices_high": [],
-     "other": 2
+     "other": 0
     },
     "2038": {
      "major": 3,
@@ -12373,13 +12373,11 @@
        "other": 0
       },
       "2037": {
-       "events": [
-        "HOU-4D.01: Stage 2 a right: remedies in force; HUD at about 700 staff for rental help (new rule)"
-       ],
+       "events": [],
        "every_state": 0,
        "flag": "low",
        "major": 0,
-       "other": 1
+       "other": 0
       },
       "2038": {
        "events": [
@@ -12414,7 +12412,7 @@
      ],
      "level": "federal",
      "name": "IRS",
-     "peak_major": 9,
+     "peak_major": 8,
      "peak_three_years": 18,
      "peak_year": 2030,
      "raised_years": [],
@@ -12442,7 +12440,6 @@
         "CLI-2A.01 to .04: First Climate Dividend: one-time payment through the 2020-21 economic impact payment process (new program)",
         "IMM-1.06, 1.11, 6.06: IRS yes-or-no residence answers from filing records; back-tax instalment plans (new system)",
         "LAB-5.01: Small-business wage credit: new claim line on Form 941 (three step years) (new system)",
-        "MOV-30: Per-mile clean-vehicle charge, weight-distance charge and rail diesel tax begin (new kind of excise) (new system)",
         "DEM-1.02: IRS becomes a voter registration agency (passes citizen-of-voting-age record to states) (new system)",
         "no ID: Wealth tax: first valuation December 31, 2029; first payment April 2030 (new program)",
         "G11: Billionaire mark-to-market tax: first deemed realization December 31, 2029 (new program)",
@@ -12450,7 +12447,7 @@
        ],
        "every_state": 0,
        "flag": "high",
-       "major": 9,
+       "major": 8,
        "other": 2
       },
       "2031": {
@@ -12458,6 +12455,7 @@
         "REV-C1A.01, REV-C1G.01: Carbon price begins: new line on the quarterly excise return (Form 720) (new system)",
         "CLI-2A; FAM-1.09: Quarterly Climate Dividend joins the child benefit's payment file and notice (new system)",
         "REV-C1A.01: First quarterly carbon excise returns from power plants and industrial facilities (workload step)",
+        "MOV-30: Per-mile clean-vehicle charge and weight-distance charge begin (new kind of excise) (new system)",
         "SS-1.01, 2.01, 5.01: Social Security revenue changes: payroll and investment-income tax collection (new rule)",
         "INC-1.01, 1.02, INC-4.01: Filing season 2031: childless EITC and refundable dependent care credit for tax year 2030 (new rule)",
         "FAM-1.08: Single health plan enrollment data joins the child-benefit matching (new system)",
@@ -12468,7 +12466,7 @@
        ],
        "every_state": 0,
        "flag": "high",
-       "major": 6,
+       "major": 7,
        "other": 4
       },
       "2032": {
@@ -13352,12 +13350,10 @@
      "high_years": [],
      "level": "state",
      "name": "State motor vehicle and transportation departments, transit agencies",
-     "peak_major": 2,
+     "peak_major": 1,
      "peak_three_years": 2,
-     "peak_year": 2030,
-     "raised_years": [
-      2030
-     ],
+     "peak_year": 2031,
+     "raised_years": [],
      "years": {
       "2029": {
        "events": [],
@@ -13368,21 +13364,21 @@
       },
       "2030": {
        "events": [
-        "MOV-30: States collect the clean-vehicle per-mile charge at registration from odometer readings (new system)",
         "DEM-1.01, 1.07: Motor vehicle agencies feed registration from records; optional voter-card photo (new system)"
        ],
        "every_state": 1,
-       "flag": "raised",
-       "major": 2,
+       "flag": "low",
+       "major": 1,
        "other": 0
       },
       "2031": {
        "events": [
+        "MOV-30: States collect the clean-vehicle per-mile charge at registration from odometer readings (new system)",
         "MOV-31: State DOTs and transit agencies: 2031 act duties (two published reports, set-asides, MOE and service-floor certifications) (new rule)"
        ],
        "every_state": 0,
        "flag": "low",
-       "major": 0,
+       "major": 1,
        "other": 1
       },
       "2032": {
@@ -13751,13 +13747,11 @@
        "other": 0
       },
       "2037": {
-       "events": [
-        "HOU-4D.01: Stage 2 becomes a right: 30-day decisions, deemed approval, no waiting list, duty to house (new rule)"
-       ],
+       "events": [],
        "every_state": 0,
        "flag": "low",
        "major": 0,
-       "other": 1
+       "other": 0
       },
       "2038": {
        "events": [

@@ -52,7 +52,7 @@ Families with children are working harder for less security. The secure floor pa
 | "On our estimates, child poverty falls to about 9%, about a third lower" | "Ends child poverty" or "cuts it in half" |
 | "Every family below about $150,000 (couples) gets the full benefit" | "Every family gets more than today" (about 5.4 million families above about $210,000 get less, section 6) |
 | "No family has to apply; it starts from records" | "Every child is paid automatically from day one" (records reach most; front doors and returns reach the rest) |
-| "Paid leave from 2031" | "Paid leave from 2030" (contributions start in 2030, benefits in 2031) |
+| "Paid leave from 2031" | "Paid leave from 2030" (contributions and benefits both start in January 2031) |
 | "Full Social Security benefits on time" (from the 2030 act) | "Social Security is solved for 75 years" (no package score exists [EV-SEC-477]) |
 | "About $1.85 trillion over ten years for the child benefit, on our estimates" | A cost stated as an official score |
 

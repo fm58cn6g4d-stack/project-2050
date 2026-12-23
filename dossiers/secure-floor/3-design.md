@@ -242,7 +242,7 @@ From `dossiers/shared-rules.md`. Rules 1, 2 and 4 are this dossier's; the others
 ## How the choices fit together
 
 - **The recommended set, in order.**
-  - *The 2029 reconciliation bill:* the child benefit (memo 1 A) delivered from records (memo 2 B) from 2030; the childless credit, SNAP's restoration and SSI's limits (memo 3); LAB-10's paid on-ramps (memo 4); paid leave's title, contributions from 2030 and benefits from 2031 (memo 5); the exclusion rule (memo 7); points 1-10.
+  - *The 2029 reconciliation bill:* the child benefit (memo 1 A) delivered from records (memo 2 B) from 2030; the childless credit, SNAP's restoration and SSI's limits (memo 3); LAB-10's paid on-ramps (memo 4); paid leave's title, contributions and benefits from 2031 (memo 5); the exclusion rule (memo 7); points 1-10.
   - *The spring 2030 regular-order bill:* Social Security (memo 6 and point 11).
 - **Why it holds together.** One rail delivers every new payment; one rule keeps them from cancelling each other; no phase-out is added in the range where the stack is steep; no benefit depends on work; the on-ramps lead into the plan's own jobs.
 - **Tensions to watch.**

@@ -37,13 +37,13 @@ Outcomes the triggers protect: OUT-04 (a home people can keep), OUT-02 (planning
 
 - **Main uncertainties.**
   - *Who stage 1 reaches first under the plain test.* Literal homelessness alone fills the million awards. Adding 0.4-0.7 million doubled-up families with children could push single homeless adults back by years, chronically homeless people included (`research-doubled-up.md`, 1 and 3) [EV-HOU-424] [EV-HOU-434].
-  - *How many families claim the right in 2037.* Take-up is assumed at 85%, inside the range of SNAP and the earned income credit (`7-validation.md`, 1.3) [EV-HOU-398] [EV-HOU-399]. The bigger risk is the count: families now doubled up may form their own households once help is a right.
+  - *How many eligible families apply.* Take-up is assumed at 85%, inside the range of SNAP and the earned income credit (`7-validation.md`, 1.3) [EV-HOU-398] [EV-HOU-399]. With stage 2 capped (`DEC-2026-11-24-09`), this moves how long families wait more than what it costs.
 - **What would change our minds.**
   - *Stage 1 out of balance,* two years running (`DEC-2026-11-09-12`). Decided (question 2): "imbalance" means that one group's share of stage 1 awards (single adults literally homeless, families literally homeless, or doubled-up families) sits more than 15 points below its share of those assessed as eligible by local intake, or that one group's median wait passes 12 months (the numbers are judgment).
   - *Stage 2's sign-up* below 70% by 2038, the low end of section 6's range. That is a sign of outreach or paperwork failure, not of low need, because these families have severe housing problems (`7-validation.md`, 1.3).
-  - *Stage 2's count* above section 6's high case after 2037. That changes the cost (see 1.11). It does not change who is entitled.
+  - *Stage 2's waiting list* growing well past the program's size. That is evidence for the 2041 review on making it a right (`DEC-2026-11-24-09`).
 - **Who sees it, when.** Stage 1's counts by group, published yearly from 2030 (HOU-4.03). Stage 2's applications, approvals and placements, monthly from 2034. Section 6's estimate at each budget cycle.
-- **What we'd do instead.** For stage 1, first change the intake guidance HUD gives Continuums of Care and housing agencies. Only if the imbalance persists after that, go back to the research note's narrower option: doubled-up families with children enter stage 1 when their arrangement is ending, with the rest routed to stage 2 from 2034, which `DEC-2026-11-09-12` already opens to them (`research-doubled-up.md`, 6). For low sign-up, more outreach through schools and the common application (HOU-4.02). A cap on the right is not a fallback: memo 2 B made it a right, and section 6 prices the cost risk.
+- **What we'd do instead.** For stage 1, first change the intake guidance HUD gives Continuums of Care and housing agencies. Only if the imbalance persists after that, go back to the research note's narrower option: doubled-up families with children enter stage 1 when their arrangement is ending, with the rest routed to stage 2 from 2034, which `DEC-2026-11-09-12` already opens to them (`research-doubled-up.md`, 6). For low sign-up, more outreach through schools and the common application (HOU-4.02). Stage 2 is now capped (`DEC-2026-11-24-09`); whether it becomes a right is for the 2041 review and a later Congress.
 - **Kind.** Review. `DEC-2026-11-09-12` says so in terms.
 
 ### 1.3 Tax credits: option D and its two trials (`DEC-2026-11-09-08`; HOU-2D.01 to .04)
@@ -133,15 +133,14 @@ Outcomes the triggers protect: OUT-04 (a home people can keep), OUT-02 (planning
 
 ### 1.10 The duty to house and the production target (`DEC-2026-11-09-10`; HOU-4D.01, HOU-3C.04)
 
-- **Main uncertainties.** Whether there are homes to place families in when searches fail in tight markets after 2037. In 2022 only 57% of searches succeeded [EV-HOU-395], and the placements depend on attached homes that the capital must first produce. Whether the 60-day deadline (`DEC-2026-11-09-14`) is workable: the median successful search took 78 days [EV-HOU-395].
+- **Main uncertainties.** Stage 2 has no duty to house (`DEC-2026-11-24-09`), so the question is whether admitted families find homes with search help and a higher payment standard. In 2022 only 57% of searches succeeded [EV-HOU-395]; the median successful search took 78 days [EV-HOU-395].
 - **What would change our minds.**
-  - More than 20% of entitled families still unhoused six months after approval (section 7's threshold).
-  - Offers made late, past the 60 days, in more than a quarter of failed searches at an agency (judgment).
+  - More than 20% of admitted families still unhoused six months after approval (section 7's threshold).
   - Placements leaning on the 120% payment standard in a market while rents near the standard rise faster (see 1.1).
   - The target's yearly path missed (see 1.4).
-- **Who sees it, when.** Monthly placements, offers and deadlines from the record, from 2037. HOU-3C.04's yearly production reports. Private suits under HOU-4D.01's remedies, a signal in themselves.
-- **What we'd do instead.** Raise the attached share in that market (question 4). Bring in the backstop administrator where an agency cannot make offers (`5-delivery.md`, 6.3). If the production target is out of reach on cost, publish a lower target with the reason rather than hide the miss. Adding capital would change amounts memo 3 kept, so it would be Espen's decision. The deadline binds the agency, so a missed offer never ends the family's claim (HOU-4D.01; design lens item 4).
-- **Kind.** Review. The remedies are the family's, not a trigger.
+- **Who sees it, when.** Monthly approvals and lease-ups from the record, from 2034. HOU-3C.04's yearly production reports. The 2041 review.
+- **What we'd do instead.** Raise the attached share in that market (question 4). If the production target is out of reach on cost, publish a lower target with the reason rather than hide the miss. Adding capital would change amounts memo 3 kept, so it would be Espen's decision.
+- **Kind.** Review.
 
 ### 1.11 The 2040 fiscal gap sent to the financing settlement (`DEC-2026-11-09-09`)
 
@@ -173,7 +172,7 @@ Outcomes the triggers protect: OUT-04 (a home people can keep), OUT-02 (planning
   - Too few accessible homes reserved: HOU-3C.03's published count of reserved units by place is far below stage 3's demand (judgment: under one reserved unit for every ten households in stage 3 who need one).
 - **Who sees it, when.** The care flagship's scoping, which comes before the 2029 bill. Section 6's re-pricing once the definition is set. HUD's readiness certification a year before the 2038 opening (`5-delivery.md`, 3). HOU-3C.03's count of reserved units.
 - **What we'd do instead.** For cost: enroll the older group over 2040-42 instead of 2038-40 (about $6-7 billion less in each of FY2040 and FY2041), or all of stage 3 over 2038-41 (about $3 billion less in FY2040) (`6-cost.md`, 3.5 and question 1). Which, if either, is Espen's decision (`6-cost.md`, question 13). For services: HOU-4.12's backstop pays where Medicaid does not, and the opening date holds; services are offered, never a condition (HOU-4.08). For accessible homes: tenant-based vouchers with search help in the meantime, and a larger reserved share in the regular bill.
-- **Kind.** Review. Readiness checks release extra administrative money, never a delay of the right (`5-delivery.md`, 3).
+- **Kind.** Review. Readiness checks release extra administrative money, never a delay of a date in law (`5-delivery.md`, 3).
 
 ### 1.14 Help for first-time buyers and broad supply (memos 9 and 10; HOU-10.01, HOU-10.02, HOU-3C.05, HOU-11.01 to .03)
 
@@ -234,7 +233,7 @@ Outcomes the triggers protect: OUT-04 (a home people can keep), OUT-02 (planning
 
 | Condition | What it would change | Signal and source | Threshold (judgment) | What we'd do instead |
 | --- | --- | --- | --- | --- |
-| Rents rise faster than assumed | Cost per household (risk runs upward; `7-validation.md`, 1.1) and the 2037 right's cost | HUD's spending per voucher unit, yearly [EV-HOU-370] | Growth above section 6's high case of 4% a year for two years | Back to the financing settlement (1.11). Neighborhood payment limits and attached homes damp it in tight markets. Help per household is not cut |
+| Rents rise faster than assumed | Cost per household (risk runs upward; `7-validation.md`, 1.1) and stage 2's reach within its cap | HUD's spending per voucher unit, yearly [EV-HOU-370] | Growth above section 6's high case of 4% a year for two years | Back to the financing settlement (1.11). Neighborhood payment limits and attached homes damp it in tight markets. Help per household is not cut |
 | Rents soften and vacancy rises | Fewer tight markets, so fewer attached homes; vouchers lease more easily | The tight-market list; Census vacancy, which reached 7.4% in February 2026 [EV-HOU-068] | The list shrinks by more than a third (judgment) | This happens by design: the list drives the attached share (HOU-4.04). Shift capital toward acquisition and preservation in loosening markets (memo 3 part 3 B) |
 | Interest rates high | Loan deals need deeper subsidy; the D4 tests include interest on added borrowing (`6-cost.md`, "Counting rules") | Loan commitments against schedule; CBO's subsidy rate for the loans | As in 1.4 | More grants, fewer loans (memo 3 part 3 C). The fiscal side goes to the settlement |
 | Construction costs high, or the construction workforce smaller | Homes per dollar and the production target | HOU-3C.04's public money per home; fork 7's workforce check with the immigration dossier [EV-HOU-055] | Above about $400,000 of public money a home (`7-validation.md`, 1.4) | More acquisition; factory-built homes, which the Act eased [EV-HOU-219]; a published lower target (1.10) |
@@ -268,8 +267,9 @@ Everything else in this section is a review.
 | 2034 | Recovery-housing evaluation; middle-income trial's interim report (`DEC-2026-11-09-14`); neighborhood credit awards end; testing money ends | 1.6; 1.3; 1.8 |
 | 2035 | The builder's first results (judgment); the wider services backstop ends | 1.4; 1.6 |
 | 2036 | The attached-help evaluation | 1.1 |
-| 2037 | Stage 2 becomes a right, with the duty to house; GAO and HUD's ten-year investor report; middle-income final report (`DEC-2026-11-09-14`) | 1.2; 1.10; 1.9; 1.3 |
+| 2037 | GAO and HUD's ten-year investor report; middle-income final report (`DEC-2026-11-09-14`) | 1.9; 1.3 |
 | FY2040 | The maturity test | 1.11 |
+| 2041 | The review of stage 2 and the right, on the program's own data (`DEC-2026-11-24-09`) | 1.2; 1.10 |
 | January 2042 | The investor ban's repeal date [EV-HOU-222] | 1.9 |
 
 ## Changes this section asks of sections 4 and 7
@@ -292,7 +292,7 @@ Each is yes or no. **All four are decided:** Espen answered "as recommended" on 
 
 1. **Should every "review" in the plan follow one written procedure?** Proposed: when a trigger fires, the agency publishes a review within six months, with the data, the likely causes and the options in this section. If it misses the deadline, GAO does the review. A review may change guidance, technical help, or how money moves between grantees under the published rules. Any change to who is eligible, the order of reach or benefit levels goes to Congress. A review never cuts a household's help by itself. Recommendation: yes. It makes the design lens's "review, not restriction" hold up under a hostile HUD (`5-delivery.md`, 8). This rests on judgment. **Decided: yes, as recommended.**
 2. **Should "imbalance" in stage 1 (`DEC-2026-11-09-12`) mean** that a group's share of awards is more than 15 points below its share of those found eligible by local intake, or that a group's median wait passes 12 months, two years running? The groups are single adults literally homeless, families literally homeless and doubled-up families. Recommendation: yes. It is a reading of your decision, not a change to it, and the numbers are judgment. It gives the review a clear starting point. The risk it watches is single homeless adults waiting behind doubled-up families (`research-doubled-up.md`, 3). **Decided: yes, as recommended.**
-3. **If R2 fails and housing goes into a smaller R3, what goes first?** Recommendation (judgment): keep the rights and their dates (stage 2 in 2034 and 2037, stage 3 in 2038), the million awards with full fees, the record and the emergency fund's network. Stretch the capital and the credit trials before cutting any of those. The rental help has the strongest evidence [EV-HOU-086], and capital can be awarded later without breaking a promise to a family. This is also a scenario point for the lead. **Decided: as recommended.**
+3. **If R2 fails and housing goes into a smaller R3, what goes first?** Recommendation (judgment): keep the opening dates (stage 2 in 2034, stage 3 in 2038), the million awards with full fees, the record and the emergency fund's network. Stretch the capital and the credit trials before cutting any of those. The rental help has the strongest evidence [EV-HOU-086], and capital can be awarded later without breaking a promise to a family. This is also a scenario point for the lead. **Decided: as recommended** (the 2037 date has since fallen with the right, `DEC-2026-11-24-09`).
 4. **Should HUD be able to raise the attached share toward 50% before the 2036 evaluation,** in a tight market where lease-up stays below 70% at 18 months or rents near the payment standard rise more than 2 points a year faster than other rents, after a published review? Recommendation: yes. It is the fallback the evidence points to first if lease-up fails (1.1), and it answers section 7's ask (`7-validation.md`, 5.1). The 50% ceiling and the right to move after 12 months stay. **Decided: yes, as recommended.**
 
 ## Evidence still needed

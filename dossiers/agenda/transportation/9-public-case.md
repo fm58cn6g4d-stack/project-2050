@@ -47,7 +47,7 @@ We've let the roads and rails run on a 1993 tax that loses value every year and 
 | --- | --- | --- |
 | "Fix it first." Repair is paid before anything new | Repair backlog of $1.1 trillion (FHWA) [EV-MOV-005]; 41,148 poor bridges [EV-MOV-006] | Don't say the plan clears the backlog; it narrows it |
 | "A few cents at a time, and never when gas spikes" | The steps and pause (memo 1); support of 74-75% for a repair-dedicated increase (Mineta Transportation Institute) [EV-MOV-129] [EV-MOV-134] | Don't say gas taxes won't go up. Say how much: $88 to $225 a year for a typical car by 2036 [EV-MOV-201], and about $427 by 2046, about $280 at 2029 prices [EV-MOV-229] |
-| "Electric cars pay their share, and nobody tracks you" | Odometer only from 2030; the location-data bar and deletion rules from October 1, 2031 (section 4, MOV-31.11) | Don't promise zero cost: an electric car pays $141 in 2036 [EV-MOV-204] |
+| "Electric cars pay their share, and nobody tracks you" | Odometer only from October 1, 2031; the location-data bar and deletion rules from October 1, 2031 (section 4, MOV-31.11) | Don't promise zero cost: an electric car pays $141 in 2036 [EV-MOV-204] |
 | "The trucks that wear out the roads pay for them" | The $550 flat tax, unchanged since 1984 [EV-MOV-209] | Don't say trucks pay nothing today |
 | "Keep the buses and trains running" | Fares a quarter below 2019, relief spent [EV-MOV-100] [EV-MOV-103] | Don't say the operating help fills every system's gap; it is shared out by a formula |
 | "Build rail where it works, and pay only when it's ready" | Gates, caps and stages (memo 6); European overruns [EV-MOV-130] | Don't promise high-speed rail by a date |

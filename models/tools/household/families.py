@@ -54,7 +54,7 @@ def snap(L, f, earnings, bbce=False, shelter=0.0, other_income=0.0):
     line = fpl(L, n) / 12
     if gross > (2.0 if bbce else L["snap_gross_test"]) * line:
         return 0.0
-    std = L["snap_std"][min(max(n - 3, 0), 3)] if n >= 4 else L["snap_std"][0]
+    std = L["snap_std"][min(n, len(L["snap_std"])) - 1]  # by household size, 1 to 6 or more
     adj = gross - L["snap_earn_ded"] * earnings / 12 - std
     excess = min(max(shelter - 0.5 * adj, 0), L["snap_shelter_cap"]) if shelter else 0.0
     net = max(adj - excess, 0)
@@ -123,7 +123,7 @@ def cliffs(year=2029):
 
 # ---- The 65-cent ceiling check (INC-5.02, shared rule 2): every plan layer -------------------------------------------
 # The plan's layers on a typical family's added dollar, from the dossiers' decided designs:
-#   * payroll: the employee's 7.65%, plus paid leave's worker share (FAM-3.04: 0.3% from 2030, up to 0.55% at the
+#   * payroll: the employee's 7.65%, plus paid leave's worker share (FAM-3.04: 0.3% from 2031, up to 0.55% at the
 #     1.10% ceiling);
 #   * income tax: 2029 law, with FAM-1's child benefit in place of section 24 (`rules.afa_child_benefit`) and, for the
 #     single adult, INC-1.01's childless credit; INC-1.02 changes nothing for these families;

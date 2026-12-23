@@ -777,7 +777,7 @@
   "decisions": [
    "DEC-2026-11-12-06"
   ],
-  "parameters": "0.6% of covered wages from January 2030, split evenly between worker and employer (0.3% each; self-employed 0.6%), to a paid leave trust fund. The rate steps up 0.10 points each January when the reserve is below one year of projected benefits, to a ceiling of 1.10% (ASM-FUND-LEAVE), and steps back down when it is above eighteen months. A worker at $60,000 pays $180 a year at 0.6% and up to $330 at the ceiling [EV-SEC-676]",
+  "parameters": "0.6% of covered wages from January 2031, with the first benefits (DEC-2026-12-02-05), split evenly between worker and employer (0.3% each; self-employed 0.6%), to a paid leave trust fund. The rate steps up 0.10 points each January when the reserve is below one year of projected benefits, to a ceiling of 1.10% (ASM-FUND-LEAVE), and steps back down when it is above eighteen months. A worker at $60,000 pays $180 a year at 0.6% and up to $330 at the ceiling [EV-SEC-676]",
   "eligibility": "",
   "vehicle": [
    {
