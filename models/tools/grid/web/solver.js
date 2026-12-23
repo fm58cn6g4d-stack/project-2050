@@ -19,11 +19,11 @@ function inputs(sy, sh, C) {
     const c = cap[t] = mk(), q = mc[t] = mk(), e = co2[t] = new Float64Array(N), a = sh.av[CLS[t]];
     for (let z = 0; z < N; z++) {
       const sc = sy.sc[z], cf = C.coalFuel[z]*(1+.002*(y-2025));
-      e[z] = {coal: H.coal[z]*.0957, coalccs: H.coal[z]*1.443*.0957*.25, gascc: H.gascc[z]*.05291, gascc_new: 6.4*.05291, gasct: H.gasct[z]*.05291, gasct_new: 9.5*.05291, gasst: H.gasst[z]*.05291, oil: H.oil[z]*.0742, gasccs: 7.1*.05291*.1}[t];
+      e[z] = {coal: H.coal[z]*.0957, coalccs: H.coal[z]*1.443*.0957*(1-sy.capt), gascc: H.gascc[z]*.05291, gascc_new: 6.4*.05291, gasct: H.gasct[z]*.05291, gasct_new: 9.5*.05291, gasst: H.gasst[z]*.05291, oil: H.oil[z]*.0742, gasccs: 7.1*.05291*.1}[t];
       for (let i = 0; i < T; i++) {
         const k = z*T+i, G = gp[k], gc = (hr, v) => hr*(G+.05291*sc)+v; c[k] = sy.cap[t][z]*a[k];
-        q[k] = t === 'coal' ? H.coal[z]*(cf+.0957*sc)+V.coal : t === 'coalccs' ? H.coal[z]*1.443*(cf+.0957*(.25*sc+.75*(25-85)))+V.coal+6.2 : t === 'gascc' ? gc(H.gascc[z], V.gascc) : t === 'gascc_new' ? gc(6.4, V.gascc)
-          : t === 'gasct' ? gc(H.gasct[z], V.gasct) : t === 'gasct_new' ? gc(9.5, V.gasct) : t === 'gasst' ? gc(H.gasst[z], V.gasst) : t === 'oil' ? H.oil[z]*(16.6+.0742*sc)+V.oil : 7.1*(G+.05291*(.1*sc+.9*(25-85)))+V.gasccs;
+        q[k] = t === 'coal' ? H.coal[z]*(cf+.0957*sc)+V.coal : t === 'coalccs' ? H.coal[z]*1.443*(cf+.0957*((1-sy.capt)*sc+sy.capt*(25-sy.q45c)))+V.coal+6.2 : t === 'gascc' ? gc(H.gascc[z], V.gascc) : t === 'gascc_new' ? gc(6.4, V.gascc)
+          : t === 'gasct' ? gc(H.gasct[z], V.gasct) : t === 'gasct_new' ? gc(9.5, V.gasct) : t === 'gasst' ? gc(H.gasst[z], V.gasst) : t === 'oil' ? H.oil[z]*(16.6+.0742*sc)+V.oil : 7.1*(G+.05291*(.1*sc+.9*(25-sy.q45g[z])))+V.gasccs;
       }
     }
   }

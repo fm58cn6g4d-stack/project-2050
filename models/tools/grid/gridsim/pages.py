@@ -19,8 +19,7 @@ INT = lambda a, s=1: np.round(np.asarray(a, float)*s).astype(int).ravel().tolist
 
 def one(cy):
     c, y = cy; d = json.load(open(f'{OUT}/{c}.json')); sy = k.system(d['out'][str(y)], y, d['setting']); res = []; bad = []
-    J = {q: ([[int(round(x)) for x in t] for t in v] if q == 'zz' else v) for q, v in {}.items()}
-    J = dict(cap={t: INT(v) for t, v in sy['cap'].items()}, vre={t: [INT(a), INT(b)] for t, (a, b) in sy['vre'].items()}, **{t: INT(sy[t]) for t in ('nuclear', 'geo', 'batt', 'batt_mwh', 'psh', 'ldes', 'link', 'dc', 'base')}, **{t: float(sy[t]) for t in ('ev', 'hp', 'roof', 'carbon')}, year=y, gas=sy['gas'], sc=[round(float(x), 3) for x in sy['sc']])
+    J = dict(cap={t: INT(v) for t, v in sy['cap'].items()}, vre={t: [INT(a), INT(b)] for t, (a, b) in sy['vre'].items()}, **{t: INT(sy[t]) for t in ('nuclear', 'geo', 'batt', 'batt_mwh', 'psh', 'ldes', 'link', 'dc', 'base')}, **{t: float(sy[t]) for t in ('ev', 'hp', 'roof', 'carbon')}, year=y, gas=sy['gas'], q45g=[round(float(x), 2) for x in sy['q45g']], q45c=sy['q45c'], capt=sy['capt'], sc=[round(float(x), 3) for x in sy['sc']])
     json.dump(J, open(f'{W}/design/{c}_{y}.json', 'w'), separators=(',', ':'))
     for n in k.WNAMES:
         sh = k.shapes(n); q = k.inputs(sy, sh); o = k.solve(sy, q); T = q['load'].shape[1]

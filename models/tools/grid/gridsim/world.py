@@ -72,6 +72,7 @@ MUST_CO2 = {'chp_coal': 1.02, 'chp_gascc': .39, 'chp_gasct': .52, 'chp_gasst': .
 IMP = np.stack([np.load(RAW+'/foreign25.npy')[:, MON == m].mean(1) for m in range(12)], 1)
 HCAP = _f[_f.tech == 'hydro'].groupby('z').mw.sum().reindex(range(NZ)).fillna(0).values
 PSH = _f[_f.tech == 'psh'].groupby('z').mw.sum(); BAT = _f[_f.tech == 'battery'].assign(e=lambda q: q.mwh.fillna(q.mw*A['battery_hours_existing'])).groupby('z')[['mw', 'e']].sum()
+OLDV = {('batt' if t == 'battery' else t): _f[_f.tech == t][['mw', 'y0']] for t in ('wind', 'solar', 'offwind', 'battery')}      # today's plants by age: replaced in place at the end of their lives, at full cost
 VRE0 = {t: _f[_f.tech == t].groupby('z').mw.sum().reindex(range(NZ)).fillna(0).values for t in ('wind', 'solar', 'offwind')}
 TEMP = S_['temp']; AV = {t: np.stack([avail(t, TEMP[z], MO) for z in range(NZ)]) for t in ('coal', 'gascc', 'gasct', 'gasst', 'oil', 'nuclear')}
 for t in AV:   # maintenance is not scheduled into a storm: in stress events only weather-driven outages apply
@@ -134,9 +135,9 @@ def demand(y, p):
     """Demand by zone and slice (MW), plus its parts in TWh. Vehicles, heat pumps and Weatherization come from the project's energy model, policy by policy."""
     w = p['demand']; dc = dc_zone(y, w); dc25 = dc_zone(2025); c, d = NAT.loc[('cl_L', y)], NAT.loc[('decided_L', y)]; ev0 = NAT.loc[('cl_L', 2025), 'ev_twh']
     ev = (c.ev_twh+c.truck_twh) if not p['vehicles'] else (d.ev_twh+d.truck_twh); hp = c.heatpump_twh; nv, nh, nx = (NAT.loc[(k, y)] for k in ('no_vehicle_std', 'no_heat_std', 'no_wx')); cr = NAT.loc[('no_credits', y)]
-    if p['heat'] and p['wx']: hp = d.heatpump_twh
-    elif p['heat']: hp = nx.heatpump_twh
-    elif p['wx']: hp = c.heatpump_twh+max(d.heatpump_twh-nx.heatpump_twh, 0)
+    y1 = min(y+1, 2050); wxadd = max(NAT.loc[('decided_L', y1)].heatpump_twh-NAT.loc[('no_wx', y1)].heatpump_twh, 0) if y >= 2030 else 0.     # Weatherization's heat pumps a year earlier than the project's model has them (DEC-2026-12-22-18)
+    if p['heat']: hp = nx.heatpump_twh
+    if p['wx']: hp += wxadd
     base = (E25-dc25)*(1+BASEG(w))**(y-2025); roof = np.zeros((NZ, NT)); add = max(0., 7*(min(y, 2040)-2025)+3*max(0, y-2040))   # GW of new rooftop solar: about 7 a year then 3 (assumption, same in every case)
     for z in range(NZ): roof[z] = add*1e3*_rs[z]*CF['solar'][z_col('solar', z, 0)]*.68
     L = base[:, None]*S_['load']/8760+dc[:, None]/8760+(ev-ev0)*1.05e6*_rs[:, None]*EV_S[None]+hp*1.05e6*HP_Z[:, None]*HP_S-roof

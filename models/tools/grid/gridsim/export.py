@@ -3,7 +3,7 @@ and lines go in one file per run, loaded when needed."""
 import json, os, sys, glob, numpy as np, pandas as pd
 from .base import *
 from . import world as w, policy as PO
-from .runs import OUT, SW, catalog
+from .runs import OUT, SW, catalog, VERSION
 from . import sim as _sim   # adds each coal unit's distance to storage rock to world.COAL
 def nn(o):
     return {k: nn(v) for k, v in o.items()} if isinstance(o, dict) else [nn(v) for v in o] if isinstance(o, (list, tuple)) else None if isinstance(o, float) and o != o else o
@@ -17,7 +17,7 @@ JOBS = .18*1.25
 
 
 def pack(name):
-    d = json.load(open(f'{OUT}/{name.replace("/", "_")}.json')); O = [d['out'][str(y)] for y in YR]; A_ = lambda o, k: np.array(o[k], float); N = {}; Rg = {}; Zz = {}; mil = LK.miles.values
+    d = json.load(open(f'{OUT}/{name.replace("/", "_")}.json')); assert d.get('version') == VERSION, f'{name} was run with other code: rerun it'; O = [d['out'][str(y)] for y in YR]; A_ = lambda o, k: np.array(o[k], float); N = {}; Rg = {}; Zz = {}; mil = LK.miles.values
     put = lambda D, k, v: D.setdefault(k, []).append(v); lines = d['lines']; prevlc = LK.mw_fwd.values.copy()
     for i, (y, o) in enumerate(zip(YR, O)):
         gen = {t: np.array(v, float) for t, v in o['gen'].items()}; cap = {t: np.array(v, float) for t, v in o['cap'].items()}; tg = sum(gen.values()); cl = sum(gen[t] for t in CLEAN)+.9*gen['gasccs']; ld = A_(o, 'load'); c2 = A_(o, 'co2'); pr = A_(o, 'price')
@@ -26,10 +26,10 @@ def pack(name):
         put(N, 'cap_coal_ccs', round(cap['coalccs'].sum()/1e3, 2)); st = o['step']; ad = o['add']; ar = o['arrive']; b = {t: (sum(ad.get(t, [0]))+sum(ar.get(t, [0])))/1e3/st for t in ('solar', 'wind', 'offwind', 'gascc', 'gasct')}; b['battery'] = sum(ad['battery'])/1e3/st
         put(N, 'build_solar', round(b['solar'], 1)); put(N, 'build_wind', round(b['wind']+b['offwind'], 1)); put(N, 'build_battery', round(b['battery'], 1)); put(N, 'build_gas', round(b['gascc']+b['gasct'], 1)); put(N, 'build_firm', round(sum(sum(ad[t]) for t in ('nuclear', 'geo', 'gasccs', 'ldes'))/1e3/st, 2))
         c = o['cost']; tot = sum(c.values()); put(N, 'cost_mwh', round(tot*1e3/ld.sum(), 2)); [put(N, 'cost_'+k, round(v, 1)) for k, v in c.items()]; put(N, 'cost_total', round(tot, 1))
-        for k in ('acp_twh', 'acp_bn', 'carbon_bn', 'credits_bn', 'q45_bn', 'grid_public_bn', 'capex_bn', 'gasprice', 'gas_leak', 'capture', 'carbon', 'phi', 'need', 'cesprice'): put(N, k, round(float(o[k]), 3))
+        for k in ('acp_twh', 'acp_bn', 'carbon_bn', 'credits_bn', 'q45_bn', 'grid_public_bn', 'aid_bn', 'capex_bn', 'gasprice', 'gas_leak', 'capture', 'carbon', 'phi', 'need', 'cesprice'): put(N, k, round(float(o[k]), 3))
         put(N, 'curt', round(sum(o['curt']), 1)); put(N, 'short', round(sum(o['suns'])/1e3, 2)); put(N, 'wait', round(sum(o['dcwait'])/1e3, 2)); put(N, 'dc', round(o['parts']['dc'], 0)); put(N, 'ev', round(o['parts']['ev'], 0)); put(N, 'hp', round(o['parts']['hp'], 0)); put(N, 'miles', round(o['miles'], 0))
         lc = np.array(o['linkcap'], float); put(N, 'inter_gw', round(float((lc-LK.mw_fwd.values)[LINTER].sum())/1e3, 1)); put(N, 'line_gw', round(float((lc-LK.mw_fwd.values).sum())/1e3, 1)); put(N, 'twmiles', round(float(((lc-LK.mw_fwd.values)*mil).sum())/1e6, 2)); prevlc = lc
-        lm, bd = o['lim'], o['bind']; put(N, 'lim_crew', round(lm['crew']/1e3)); put(N, 'use_crew', round((sum(CW[t]*(sum(ad.get(t, [0]))+sum(ar.get(t, [0]))) for t in CW)+CWB*sum(ad['battery']))/1e3/st+o['used']['crew']*0/1e3+5*o['miles']/1e3)); put(N, 'lim_conn', round(sum(o['connlim'])/1e3))
+        lm, bd = o['lim'], o['bind']; put(N, 'lim_crew', round(lm['crew']/1e3)); put(N, 'use_crew', round((o['used']['crew']+(sum(CW[t]*sum(ad.get(t, [0])) for t in CW)+CWB*o['bnew'])/st)/1e3)); put(N, 'lim_conn', round(sum(o['connlim'])/1e3))
         for k in ('crew', 'equip', 'turbine', 'wind'): put(N, 'hold_'+k, round(bd[k]/1e3, 1))
         # regions
         R = {'clean': reg(cl)/np.maximum(reg(tg), .1)*100, 'co2': reg(c2), 'price': reg(pr*ld)/np.maximum(reg(ld), .1), 'load': reg(ld), 'short': reg(o['suns'])/1e3, 'wait': reg(o['dcwait'])/1e3, 'cap_conn': np.array(o['connlim'])/1e3}
@@ -37,7 +37,7 @@ def pack(name):
         # what holds a region back: the most valuable limit, in $ a kilowatt a year
         pend = np.zeros(w.NG); vl = np.array(o['vlink'], float)
         for k in range(len(LK)):
-            wait = any(l['link'] == k and l['origin'] and ((l.get('cal') or {}).get('permits', 9e9) <= y < (l.get('cal') or {}).get('construction', 0) or l['status'] == 'stalled') for l in lines)
+            wait = any(l['link'] == k and l['origin'] and ((l.get('cal') or {}).get('permits', 9e9) <= y < (l.get('cal') or {}).get('construction', 0) or (l['start'] is not None and l['start'] <= y and (l['status'] == 'stalled' or y < (l.get('taken') or 0)))) for l in lines)
             if wait: pend[[w.RI[LK.ia[k]], w.RI[LK.ib[k]]]] = np.maximum(pend[[w.RI[LK.ia[k]], w.RI[LK.ib[k]]]], min(vl[k], 4e5)*.5)
         H = np.stack([np.full(w.NG, 5e3), np.array(o['conn'], float), np.full(w.NG, bd['crew']), np.full(w.NG, bd['equip']), np.full(w.NG, bd['turbine']), np.full(w.NG, bd['wind']*.5), np.array(o['siting'], float), pend]); R['hold'] = H.argmax(0); R['holdv'] = H.max(0)/1e3
         for k, v in R.items(): put(Rg, k, [round(float(x), 1 if k not in ('hold',) else 0) for x in v])
@@ -50,7 +50,7 @@ def pack(name):
     WHY = sorted({c['why'] for c in d['coal']}); C = []
     for c in d['coal']:
         cls = c['close']; op = cls is None or c['state'] == 'ccs'; C.append([None if op else round(cls, 1), 1 if c['conv'] and c['state'] != 'ccs' else 0, c['ccs_on'], WHY.index(c['why']), [h[2] for h in c['hist']]])
-    left = lambda y: sum(m for m, c in zip(w.COAL.mw, C) if c[0] is None or c[0] > y+.5); N['jobs_lost'] = [round(JOBS*(w.COAL.mw.sum()-left(y))) for y in YR]; N['coal_closed'] = [sum(1 for c in C if c[0] is not None and c[0] <= y+.5) for y in YR]
+    left = lambda y: sum(m for m, c in zip(w.COAL.mw, C) if c[0] is None or c[0] > y+.5); conv = lambda y: sum(m for m, c in zip(w.COAL.mw, C) if c[1] and c[0] is not None and c[0] <= y+.5); N['jobs_lost'] = [round(JOBS*(w.COAL.mw.sum()-left(y)-conv(y))) for y in YR]; N['conv_gw'] = [round(conv(y)/1e3, 1) for y in YR]; N['coal_closed'] = [sum(1 for c in C if c[0] is not None and c[0] <= y+.5) for y in YR]
     L = [dict(id=l['id'], n=l['name'], a=l['a'], b=l['b'], k=l['link'], mw=round(l['mw'] or 0), mi=round(l['miles'] or 0), t=l['type'], kd=l.get('kind'), g=[round(x, 2) if x is not None else None for x in l['geo']], c={k: round(v, 1) for k, v in (l.get('cal') or {}).items()}, d=None if l['done'] is None else round(l['done'], 1), s=l['status'], why=l.get('why'), o=l['origin'], src=l.get('source'), st=l.get('start'), stage=l.get('stage'), usd=round((l.get('cost') or 0)/1e9, 2)) for l in lines]
     return dict(id=name, nat=N, reg=Rg), dict(id=name, z=Zz, coal=C, why=WHY, lines=L, setting={k: v for k, v in d['setting'].items()})
 

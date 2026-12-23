@@ -10,7 +10,7 @@ for _r in csv.DictReader(open(os.path.join(os.path.dirname(HERE), '..', 'data', 
 
 
 def carbon_price(y, first=2031, repeal=None, scale=1.):
-    """REV-C1A.01 in 2025 dollars a metric ton: D7's path from $25 in 2030, equal steps to $150 in 2037, then 5% a year (nominal); first charged
+    """REV-C1A.01 in 2025 dollars a metric ton: D7's path from $25 in 2030, a straight line to 2032, then another to $150 in 2037, then 5% a year (nominal); first charged
     January 1, 2031 (DEC-2026-12-02-05)."""
     if y < first or (repeal and y >= repeal): return 0.
     n = PATH[y] if y in PATH else PATH[2037]*1.05**(y-2037)
@@ -29,7 +29,7 @@ OFF = dict(
     credits=False, credits_from=2029.15,         # R1, about February 2029 (DEC-2026-12-22-05)
     price=False, price_first=2031, price_repeal=None, price_scale=1.,
     ces=False, ces_first=2031, ces_2035=.80, ces_2040=1., ces_cap=40.,
-    pps=False, pps_year=2040, ccs45q=False,
+    pps=False, pps_year=2040, ccs45q=False, capture=.75,     # share of CO2 a retrofit catches in practice (models/tools/energy/assumptions.csv)
     gridlaw=False, gridlaw_gw=35., largeload=False, utilrules=False,
     gridmoney=False, builder=False, builder_first=2037,
     delivery=False, delivery_lead=0, vehicles=False, heat=False, wx=False, certfix=False, refi=False,

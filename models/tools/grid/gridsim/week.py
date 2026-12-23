@@ -43,7 +43,7 @@ def system(o, y, p):
     a = lambda t: np.array(o['cap'].get(t, np.zeros(NZ)), float); vn = {t: np.array(o['vnew'][t], float) for t in o['vnew']}; gn = {t: np.array(o['gnew'][t], float) for t in o['gnew']}; cp = PO.carbon_price(y, p['price_first'], p['price_repeal'], p['price_scale']) if p['price'] else 0.
     cap = dict(coal=a('coal'), coalccs=a('coalccs'), gascc=np.maximum(a('gascc')-gn['gascc'], 0), gascc_new=gn['gascc'], gasct=np.maximum(a('gasct')-gn['gasct'], 0), gasct_new=gn['gasct'], gasst=a('gasst'), oil=a('oil'), gasccs=a('gasccs')); v = {t: (np.maximum(a(t)-vn[t], 0), vn[t]) for t in ('wind', 'solar', 'offwind')}
     _, parts, dc = w.demand(y, p); dc = np.maximum(dc-np.array(o['dcwait'], float)*8760, 0)
-    return dict(cap=cap, vre=v, nuclear=a('nuclear'), geo=a('geo'), batt=a('battery'), batt_mwh=np.array(o['batt_mwh'], float), psh=a('psh'), ldes=a('ldes'), link=np.array(o['linkcap'], float)-LK.mw_fwd.values, dc=dc, ev=parts['ev'], hp=parts['hp'], base=(w.E25-w.dc_zone(2025))*(1+w.BASEG(p['demand']))**(y-2025), roof=max(0., 7*(min(y, 2040)-2025)+3*max(0, y-2040)), carbon=cp, year=y, gas=p['gas'], sc=np.maximum(state_carbon(y)*1.03**min(y-2026, 20), cp))
+    return dict(cap=cap, vre=v, nuclear=a('nuclear'), geo=a('geo'), batt=a('battery'), batt_mwh=np.array(o['batt_mwh'], float), psh=a('psh'), ldes=a('ldes'), link=np.array(o['linkcap'], float)-LK.mw_fwd.values, dc=dc, ev=parts['ev'], hp=parts['hp'], base=(w.E25-w.dc_zone(2025))*(1+w.BASEG(p['demand']))**(y-2025), roof=max(0., 7*(min(y, 2040)-2025)+3*max(0, y-2040)), carbon=cp, year=y, q45g=np.array(o['q45g'], float), q45c=float(o['q45c']), capt=p['capture'], gas=p['gas'], sc=np.maximum(state_carbon(y)*1.03**min(y-2026, 20), cp))
 
 
 def inputs(sy, sh):
@@ -54,8 +54,8 @@ def inputs(sy, sh):
     for k, v in w.MUST.items(): must += v[:, mo]
     vre = sum(sy['vre'][t][0][:, None]*sh['old'][t]+sy['vre'][t][1][:, None]*sh['new'][t] for t in sy['vre']); cap = np.stack([sy['cap'][t][:, None]*sh['av'][CLS[t]] for t in TT]); sc = sy['sc'][:, None]
     gasc = lambda hr, vom, c=0: hr*(gp+.05291*(1-c)*sc)+vom; cf = COALF[:, None]*(1+.002*(y-2025)); hr = lambda t: HRZ[t][:, None]
-    F = lambda a: np.broadcast_to(a, (NZ, T)); mc = np.stack([F(hr('coal')*(cf+.0957*sc)+w.VOM['coal']), F(hr('coal')*1.443*(cf+.0957*(.25*sc+.75*(25-85)))+w.VOM['coal']+6.2), gasc(hr('gascc'), w.VOM['gascc']), gasc(6.4, w.VOM['gascc']), gasc(hr('gasct'), w.VOM['gasct']), gasc(9.5, w.VOM['gasct']), gasc(hr('gasst'), w.VOM['gasst']), np.broadcast_to(hr('oil')*(16.6+.0742*sc)+w.VOM['oil'], (NZ, T)), 7.1*(gp+.05291*(.1*sc+.9*(25-85)))+w.VOM['gasccs']])
-    co2 = np.stack([HRZ['coal']*.0957, HRZ['coal']*1.443*.0957*.25, HRZ['gascc']*.05291, np.full(NZ, 6.4*.05291), HRZ['gasct']*.05291, np.full(NZ, 9.5*.05291), HRZ['gasst']*.05291, HRZ['oil']*.0742, np.full(NZ, 7.1*.05291*.1)]); hy = w.HYD[:, mo]/(DAYS[mo]*24)
+    F = lambda a: np.broadcast_to(a, (NZ, T)); mc = np.stack([F(hr('coal')*(cf+.0957*sc)+w.VOM['coal']), F(hr('coal')*1.443*(cf+.0957*((1-sy['capt'])*sc+sy['capt']*(25-sy['q45c'])))+w.VOM['coal']+6.2), gasc(hr('gascc'), w.VOM['gascc']), gasc(6.4, w.VOM['gascc']), gasc(hr('gasct'), w.VOM['gasct']), gasc(9.5, w.VOM['gasct']), gasc(hr('gasst'), w.VOM['gasst']), np.broadcast_to(hr('oil')*(16.6+.0742*sc)+w.VOM['oil'], (NZ, T)), 7.1*(gp+.05291*(.1*sc+.9*(25-sy['q45g'][:, None])))+w.VOM['gasccs']])
+    co2 = np.stack([HRZ['coal']*.0957, HRZ['coal']*1.443*.0957*(1-sy['capt']), HRZ['gascc']*.05291, np.full(NZ, 6.4*.05291), HRZ['gasct']*.05291, np.full(NZ, 9.5*.05291), HRZ['gasst']*.05291, HRZ['oil']*.0742, np.full(NZ, 7.1*.05291*.1)]); hy = w.HYD[:, mo]/(DAYS[mo]*24)
     return dict(load=load, must=must, vre=vre, cap=cap, mc=mc, co2=co2, hy=hy, hcap=w.HCAP*.9, wt=sh['wt'], cyc=sh['cyc'])
 
 

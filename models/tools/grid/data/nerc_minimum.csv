@@ -15,3 +15,7 @@ SERC-E,SERC-C,300,NC,TN,NERC ITCS Table ES.1; zone pair is this model's mapping
 SERC-E,SERC-SE,2200,GA,SC,NERC ITCS Table ES.1; zone pair is this model's mapping
 SERC-E,PJM-W,1600,NC,VA_W,NERC ITCS Table ES.1; zone pair is this model's mapping
 SERC-Florida,SERC-SE,1200,FL,GA,NERC ITCS Table ES.1; zone pair is this model's mapping
+New England,Quebec,400,,,NERC ITCS Table ES.1; outside the simulated zones
+New England,Maritimes,300,,,NERC ITCS Table ES.1; outside the simulated zones
+MISO-S,ERCOT,300,TX_ERCOT_E,TX_MISO,NERC ITCS Table ES.1; zone pair is this model's mapping
+MISO-S,SERC-SE,300,AL,MS,NERC ITCS Table ES.1; zone pair is this model's mapping

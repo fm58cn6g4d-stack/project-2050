@@ -18,9 +18,11 @@ def named():
         if r['name'] == 'Southern Spirit': a, b = ZI['TX_ERCOT_E'], ZI['MS']; k = KD[(min(a, b), max(a, b))]
         if r['name'].startswith(('Champlain', 'New England Clean')): k = None   # these bring in Canadian power: counted as imports
         mw = r.mw_transfer_added if r.mw_transfer_added == r.mw_transfer_added else None; src = 'stated' if mw else 'typical for its voltage (assumption)'
+        if r['name'].startswith('ERCOT') and k is not None and {ZS[a], ZS[b]} == {'TX_ERCOT_E', 'TX_ERCOT_W'}: mw = 1320.; src = 'ERCOT plans 16,200 MW of West Texas export by 2030 against 12,240 for 2027, shared among its three 765 kV lines'
         if mw is None and k is not None and r.type in ('AC', '765AC'): mw = KVMW.get(int(r.kv) if r.kv == r.kv else 345, 1500)*.6
         y = r.expected_energized_year if r.expected_energized_year == r.expected_energized_year else r.year_high if r.year_high == r.year_high else None
         if y is None: y = {'construction': 2030, 'permits': 2033, 'cost shared': 2035}.get(r.stage_dec2026)
+        assert not (k is not None and y and not mw and r.stage_dec2026 != 'cancelled'), r['name']      # every dated line on a modeled corridor needs a size
         out.append(dict(id=f'N{i}', name=r['name'], a=a, b=b, link=k, mw=float(mw or 0), mwsrc=src, miles=float(r.miles) if r.miles == r.miles else 0., kv=r.kv, type=r.type, stage=r.stage_dec2026, year=y, geo=[r.from_lat, r.from_lon, r.to_lat, r.to_lon], source=r.source_url, inter=bool(INTER[k]) if k is not None else False))
     return out
 

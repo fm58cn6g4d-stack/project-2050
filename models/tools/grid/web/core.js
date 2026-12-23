@@ -29,9 +29,9 @@ const setKey = on => { // the name of an exact run for this policy mix, if there
 };
 const VARS = {
   price: [['price_scale=0.5', 'Half the price'], ['price_scale=1.5', 'Half again as high'], ['price_first=2033', 'Starts in 2033'], ['price_repeal=2033', 'Repealed from 2033']],
-  ces: [['ces=70/90', '70% in 2035, 90% in 2040'], ['ces_cap=20.0', '$20 payment cap'], ['ces_cap=80.0', '$80 payment cap'], ['ces_first=2033', 'First year 2033']],
+  ces: [['ces=70_90', '70% in 2035, 90% in 2040'], ['ces_cap=20.0', '$20 payment cap'], ['ces_cap=80.0', '$80 payment cap'], ['ces_first=2033', 'First year 2033']],
   credits: [['credits_from=2031.0', 'Law passes in 2031']], pps: [['pps_year=2035', 'Coal ends by 2035'], ['pps_year=2045', 'Coal ends by 2045']], gridlaw: [['gridlaw_gw=17.5', 'Half as much'], ['gridlaw_gw=70.0', 'Twice as much']],
-  builder: [['builder_first=2035', 'First power 2035'], ['builder_first=2039', 'First power 2039']], delivery: [['delivery_lead=1', 'A year earlier'], ['delivery_lead=2', 'Two years earlier']], staffing: [['staffing=E', 'Early path, from 2027']]
+  builder: [['builder_first=2039', 'First power 2039']], ccs45q: [['capture=0.9', 'Capture reaches 90%']], delivery: [['delivery_lead=1', 'A year earlier'], ['delivery_lead=2', 'Two years earlier']], staffing: [['staffing=E', 'Early path, from 2027']]
 };
 const runs = () => D.surface.runs;
 /* second-order estimate: start from the nearer of today's law and the full plan, add each policy's own effect, then each pair's overlap */
