@@ -1,6 +1,6 @@
 [
  {
-  "n": "With every plan policy off, the settings are exactly today’s law",
+  "n": "With every plan policy off, the settings are exactly today\u2019s law",
   "ok": true,
   "d": "All settings compared"
  },
@@ -12,7 +12,7 @@
  {
   "n": "No coal unit runs after it closes",
   "ok": true,
-  "d": "154 runs, every year"
+  "d": "162 runs, every year"
  },
  {
   "n": "Nothing the model adds opens before it could be built",
@@ -22,12 +22,12 @@
  {
   "n": "Building never goes past the national limits",
   "ok": true,
-  "d": "2,151 run-years rebuilt from the saved results; crews, turbines and wind"
+  "d": "2,271 run-years rebuilt from the saved results; crews, turbines and wind"
  },
  {
   "n": "No policy changes anything before its own start date",
   "ok": true,
-  "d": "First year each moves power plant CO2 by more than 3 million tons, on today’s law: rebuild the permitting agencies never, clean power tax credits restored 2031, carbon price on power plants 2031, clean electricity standard 2031, coal without capture ends 2037, capture credit on top of the carbon price 2040, minimum links between regions 2040, utility rules that reward efficient grids 2037, federal grid money 2033, public builder of last resort 2043, early equipment orders and training 2032, vehicle standards and credits 2031, clean-heat standard and home credits 2030, heat pumps for low-income homes 2031, refinance retiring coal plants 2032"
+  "d": "First year each moves power plant CO2 by more than 3 million tons, on today\u2019s law: rebuild the permitting agencies never, clean power tax credits restored 2031, carbon price on power plants 2031, clean electricity standard 2031, coal without capture ends 2037, capture credit on top of the carbon price 2040, minimum links between regions 2040, utility rules that reward efficient grids 2037, federal grid money 2033, public builder of last resort 2043, early equipment orders and training 2032, vehicle standards and credits 2031, clean-heat standard and home credits 2030, heat pumps for low-income homes 2031, refinance retiring coal plants 2032"
  },
  {
   "n": "A higher carbon price never means more CO2 from power",
@@ -35,14 +35,14 @@
   "d": "2026-50 total, billion tons: 16.6 at half the price, 15.7 as adopted, 15.3 at half again"
  },
  {
-  "n": "A carbon price on today’s law lowers CO2 in every year from 2031",
+  "n": "A carbon price on today\u2019s law lowers CO2 in every year from 2031",
   "ok": true,
   "d": ""
  },
  {
   "n": "Ordinary days are served in both base cases",
   "ok": true,
-  "d": "Unserved share of the year’s demand, worst year: 0.00% (current), 0.00% (plan)"
+  "d": "Unserved share of the year\u2019s demand, worst year: 0.00% (current), 0.00% (plan)"
  },
  {
   "n": "Supply equals demand in every zone and time step",
@@ -62,6 +62,6 @@
  {
   "n": "Loosening any building limit never raises cost",
   "ok": true,
-  "d": "Change in the plan’s 2031 cost, in billions of dollars a year: grid connections -6.75, crews 0.00, equipment 0.00, gas turbines 0.00, wind industry -1.01"
+  "d": "Change in the plan\u2019s 2031 cost, in billions of dollars a year: grid connections -6.75, crews 0.00, equipment 0.00, gas turbines 0.00, wind industry -1.01"
  }
 ]
