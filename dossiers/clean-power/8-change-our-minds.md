@@ -17,7 +17,7 @@ Role: section 8 of the clean power dossier. For each decided choice, the finding
 | | | The capped payment raising bills more than the bill protection returns | Lower the cap; Espen's |
 | | | The 2040 target missed by more than five points with suppliers at the cap (the energy model expects about 13) | Put part of the payments into transmission, which is the limit; or move the 100% date; Espen's |
 | The finding and the numbers in statute | Memo 3 part 2 A | The D.C. Circuit restoring the 2009 finding before 2029 [EV-CLP-243] | Keep the statute; the restored finding is a floor, not a substitute |
-| The grid and the builder of last resort | Memo 4 part 1 B; `DEC-2026-11-13-10` | The first windows (about 2032) showing the competitive-cost test lets no line reach the federal builder, or lets too many | Loosen or tighten the trigger and the test; the standby role stays |
+| The grid and the builder of last resort | Memo 4 part 1 B; `DEC-2026-11-13-10` | The first windows (about 2031, `DEC-2026-12-04-22`) showing the competitive-cost test lets no line reach the federal builder, or lets too many | Loosen or tighten the trigger and the test; the standby role stays |
 | | | The second tranche's milestones missed | The money stays unspent; that is the gate's purpose |
 | Permitting | Memo 4 part 2 A, rewritten (`DEC-2026-12-23-05`) | BAAJA is law (P.L. 119-155): settled | CLI-3A.03 limits its §§1401 and 1402 damages; if a later law or court narrows them first [EV-CLP-266], the amendment shrinks to what is left |
 | The automatic bill credit | Memo 5 B | The first winter's match reaching far fewer households than half of those eligible | Outreach at SNAP and SSI offices; not a new application |
@@ -25,11 +25,11 @@ Role: section 8 of the clean power dossier. For each decided choice, the finding
 | The disaster package and reinsurance | Memo 6 A | A draw on the facility not recouped within its period | Raise the premium; the cap stays |
 | | | States not adopting codes within three years [EV-CLP-613] | The condition stands; the help waits for the code |
 | The transition guarantee, hourly, no job test | Memo 7 B with Espen's parameters | The yearly counts (CLI-11.05) showing most top-up dollars going to jobs under 20 hours a week or below the poverty line for a full-time worker | Labor's report to Congress with options; Espen decides. The options include a minimum-hours floor before a top-up is paid. Not a suitable-job test, which Espen rejected |
-| | | Covered layoffs far above 8,000 a year | More cost, not a smaller guarantee: it is an entitlement (CLI-11.08) |
+| | | Covered layoffs far above 14,000 a year in 2030-34 (80,000 over FY2030-39) | More cost, not a smaller guarantee: it is an entitlement (CLI-11.08) |
 | | | Oil and gas field employment falling sharply with no facility closures | Extend the guarantee to field workers (`6-cost.md`, part 2); Espen's |
 | The goals | Point 1 | None: they are the national commitment | — |
 | Road fuels outside the price | Point 2 | Moving America's fuel steps repealed or frozen | REV-C1D, road fuels joining the price around 2040; Espen's |
-| The clean-heat standard | Point 9 | Shipment data (AHRI) showing 60% heat pumps in 2032 is out of reach, or far below the market already | Reset the starting share; the 2040 end stays |
+| The clean-heat standard | Point 9 | Shipment data (AHRI) showing 45% heat pumps in 2032 (`DEC-2026-12-05-22`) is out of reach, or far below the market already | Reset the starting share; the 2040 end stays |
 | Large loads pay their own way | Point 10 | Evidence the rule stops data centers locating in the United States at all | A shared-cost band for the first share of a large load's capacity |
 | Bill protection's sunset | Point 12 | Bills below their 2029 level while low-income burdens stay high | The bill credit continues; it does not sunset |
 
@@ -68,5 +68,5 @@ Role: section 8 of the clean power dossier. For each decided choice, the finding
 | At the booking | The carbon model rerun for memo 1 B's coverage and the decided 100%-by-2040 path; the household model's D3 test with it | The receipts, the dividend, the standard's payments and part 4's distribution |
 | Winter 2030-31 | The first automatic bill credits | Memo 5's reach |
 | 2031 onward | The guarantee's yearly counts; the standard's first compliance year | CLI-11.05; CLI-3A.01 |
-| About 2032 | The first builder-of-last-resort windows close | CLI-10.03's delivery |
+| About 2031 | The first builder-of-last-resort windows close (`DEC-2026-12-04-22`) | CLI-10.03's delivery |
 | Each April, from 2030 | The national inventory (CLI-14.02) | Emissions against section 7, part 5 |

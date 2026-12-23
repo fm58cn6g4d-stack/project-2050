@@ -10929,7 +10929,7 @@
    "models/tools/delivery/baaja.py": "702bed26e861d51974a1f22ca5f29e8515a6a8c536f83b4821175e8ca5fbd285",
    "models/tools/delivery/build_paths.py": "d88befe2e97aca2cba98da5eb2d75c1121408bdb05a3b6668f9f78c98eb3a3cd",
    "models/tools/delivery/delivery_model.py": "4914754b653166f65e6e2813b979686fd08e4b513efec349ca1a0db4ddbca1f2",
-   "models/tools/delivery/delivery_run.py": "f098a64c433e403c83d36d9e65fe75268caa35f13f52a5d774e6f8572e204d65",
+   "models/tools/delivery/delivery_run.py": "d6f5f8c756b96335c2265ab366b49c5c43224706b0b0cc6970c910782c722ad8",
    "models/tools/delivery/demand_world.py": "7f0c27f66cb4d5fae424a6c5f9b3e633c6e5a802091951272c73879966e973d0",
    "models/tools/delivery/economy.py": "e8923fcd7f16f356077c662554c2743cc077ca53e804d73f4d304b2d35f1a447",
    "models/tools/delivery/institutions.py": "70247fbebe10af0ac5524a313c9a2e244958efb25eec88a715da611c00dd536d"
@@ -10945,7 +10945,7 @@
    "models/tools/delivery/baaja_agencies.csv": "0d232b1105b6afb14366619382f1a05ab036d6579dfc428e7d170d1269640857",
    "models/tools/delivery/baaja_paths.csv": "983f257f52e86fa380f8d7f33cf230447738aa25c3a16bbfd8740a2bf4c207c2",
    "models/tools/delivery/build_paths.csv": "c7cb2f6c1d75d9ba4c8ecb499522b1f5ec40092584075c1b0187f676d6349a7b",
-   "models/tools/delivery/change_events.csv": "5aceeb05361623131e3a773140cf17f9d24dad6eef248f2d86049e1005c8e0e9",
+   "models/tools/delivery/change_events.csv": "cba9536df45bdd76e614701f210325f903b6b2e1a2fcb1e52b54cd5557dff388",
    "models/tools/delivery/demand_world_build.csv": "5cb1609e063fe259197e41a54c878cdee6ccce9fa48cf9f4e9388413936e3fa0",
    "models/tools/delivery/parameters.csv": "73b65f7a73b86e0ca385170354438f3e4a1f90f2da01e75ffe21dedb09d3d2cb",
    "models/tools/delivery/physical_limits.csv": "ade42fbc4b226599b606361b5fcef8e8d91d30fa5b94d8abc43f6f2b8dfdc99f",
@@ -10953,7 +10953,7 @@
    "models/tools/immigration/results.json": "29c42787a7f87fdcba6f73e2e5b82fa6e45779c024baca68bf87ef73b74ceebb"
   },
   "model_id": "MOD-delivery",
-  "model_version": "0.26.0",
+  "model_version": "0.28.0",
   "price_basis": "not applicable (counts of workers)",
   "scenarios": [
    "central",
@@ -11453,19 +11453,19 @@
       "state_elections",
       "state_housing"
      ],
-     "other": 31
+     "other": 32
     },
     "2031": {
-     "major": 25,
+     "major": 26,
      "offices_high": [
       "IRS",
       "SSA",
       "state_ui"
      ],
-     "other": 37
+     "other": 36
     },
     "2032": {
-     "major": 5,
+     "major": 4,
      "offices_high": [],
      "other": 14
     },
@@ -11748,9 +11748,9 @@
      "name": "Department of Energy and FERC",
      "peak_major": 2,
      "peak_three_years": 4,
-     "peak_year": 2032,
+     "peak_year": 2031,
      "raised_years": [
-      2032
+      2031
      ],
      "years": {
       "2029": {
@@ -11764,32 +11764,32 @@
       },
       "2030": {
        "events": [
-        "CLI-9.01: DOE Loan Programs Office opens contracts-for-difference rounds (new contracts desk) (new program)"
-       ],
-       "every_state": 0,
-       "flag": "low",
-       "major": 1,
-       "other": 0
-      },
-      "2031": {
-       "events": [
-        "HOU-12.03: DOE and HUD publish common assessment/eligibility rule for repair and weatherization (new rule)",
-        "CLI-3A.01, .02: Clean electricity standard's first compliance year: federal compliance account per supplier (EIA) (new system)",
+        "CLI-9.01: DOE Loan Programs Office opens contracts-for-difference rounds (new contracts desk) (new program)",
         "CLI-10.03: DOE publishes the first national-interest transmission list (new rule)"
        ],
        "every_state": 0,
        "flag": "low",
        "major": 1,
-       "other": 2
+       "other": 1
       },
-      "2032": {
+      "2031": {
        "events": [
-        "CLI-4H.01: Clean-heat standard's first share: manufacturer sales-share report and credit ledger (new system)",
+        "HOU-12.03: DOE and HUD publish common assessment/eligibility rule for repair and weatherization (new rule)",
+        "CLI-3A.01, .02: Clean electricity standard's first compliance year: federal compliance account per supplier (EIA) (new system)",
         "CLI-10.02, .03: First one-year windows close: DOE solicitations and cost tests for listed lines (new program)"
        ],
        "every_state": 0,
        "flag": "raised",
        "major": 2,
+       "other": 1
+      },
+      "2032": {
+       "events": [
+        "CLI-4H.01: Clean-heat standard's first share: manufacturer sales-share report and credit ledger (new system)"
+       ],
+       "every_state": 0,
+       "flag": "low",
+       "major": 1,
        "other": 0
       },
       "2033": {
