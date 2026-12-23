@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from gridsim.base import *
 from gridsim import world as w, policy as PO, sim, runs
 from gridsim.lp import LP
-OUT = runs.OUT; RES = []; Y = w.YEARS
+OUT = runs.OUT; NM = {q['k']: q['name'] for q in json.load(open(HERE+'/web/data/policies.json'))}; RES = []; Y = w.YEARS
 load = lambda n: json.load(open(f'{OUT}/{n.replace("/", "_")}.json'))
 nat = lambda d, k: np.array([np.sum(d['out'][str(y)][k]) for y in Y], float)
 
@@ -36,28 +36,28 @@ def relax():
     s = start('plan', Y[:6]); s.run(); m = s.m; o0 = m.obj; b = m.basis; txt = []; ok = True
     for row, n in (('conn', 'grid connections'), ('crew', 'crews'), ('equip', 'equipment'), ('turbine', 'gas turbines'), ('windind', 'wind industry')):
         q = LP(); q.__dict__.update(m.__dict__); q.ru = list(np.split(np.concatenate(m.ru).copy(), [])); a = np.concatenate(m.ru).copy(); a[m.names['row:'+row]] = a[m.names['row:'+row]]*1.5+1000; q.ru = [a]; q.solve(time=300, solver='simplex', basis=b); d = (q.obj-o0)/1e9; ok &= d < 1e-3; txt.append(f'{n} {d:.2f}')
-    check('Loosening any building limit never raises cost', ok, 'Change in 2031 cost, $ billion a year: '+', '.join(txt))
+    check('Loosening any building limit never raises cost', ok, 'Change in the plan’s 2031 cost, in billions of dollars a year: '+', '.join(txt))
 
 
 def saved():
     F = {os.path.basename(f)[:-5]: f for f in glob.glob(OUT+'/*.json')}; D = {k: json.load(open(f)) for k, f in F.items()}
     ok = 0; worst = 0; ex = []
     for n, d in D.items():
-        for y in Y:
+        for y in [q for q in Y if str(q) in d['out']]:
             o = d['out'][str(y)]; open_ = sum(w.COAL.mw[c['i']] for c in d['coal'] if c['state'] == 'ccs' or c['close'] is None or c['close'] > y+.5)
             cc = sum(o['cap']['coal'])+sum(o['cap']['coalccs'])/(1-.307); 
             if cc > open_*1.0001+1+sum(w.COAL.mw[c['i']] for c in d['coal'] if c['close'] is not None and c['close'] > y-.5 and c['close'] <= y+.5): worst += 1; ex.append((n, y, round(cc-open_)))
     check('No coal unit runs after it closes', worst == 0, f'{len(D)} runs, every year'+(f'; {ex[:3]}' if ex else ''))
     bad = []; 
     for n, d in D.items():
-        for i, y in enumerate(Y):
+        for y in [q for q in Y if str(q) in d['out']]:
             o = d['out'][str(y)]
             for t, y0 in (('solar', 2029), ('wind', 2030), ('offwind', 2033), ('gascc', 2031), ('gasct', 2030), ('nuclear', 2034), ('gasccs', 2033), ('ldes', 2030), ('geo', 2029)):
                 if y < y0 and sum(o['add'].get(t, [0])) > 1: bad.append((n, y, t))
     check('Nothing the model adds opens before it could be built', not bad, 'Earliest dates allow for studies, permits and construction' if not bad else str(bad[:3]))
     over = {}; lim = 0; CW = dict(solar=1., wind=1.15, offwind=2.5, gascc=.7, gasct=.35, gasccs=1.6, nuclear=5., geo=2.5, ldes=.6)
     for n, d in D.items():
-        for y in Y:
+        for y in [q for q in Y if str(q) in d['out']]:
             o = d['out'][str(y)]; st = o['step']; a = o['add']; ar = o['arrive']; s_ = lambda q, t: float(np.sum(q.get(t, [0])))
             tb = (sum(s_(a, t)+s_(ar, t) for t in ('gascc', 'gasct'))+s_(a, 'gasccs'))/st; pre = sum(s_(ar, t) for t in ('gascc', 'gasct'))/st; over['turbine'] = max(over.get('turbine', 0), tb-max(o['lim']['turbine'], pre))
             wd = (s_(a, 'wind')+s_(ar, 'wind'))/st; over['wind'] = max(over.get('wind', 0), wd-max(o['lim']['wind'], s_(ar, 'wind')/st)); lim += 1
@@ -68,7 +68,7 @@ def saved():
         d = D.get('cl+'+k)
         if not d: continue
         df = np.abs(nat(d, 'co2')-nat(C, 'co2')); e = [y for y, v in zip(Y, df) if y < y0 and v > 1.5]; bad += [(k, e)] if e else []
-        g = [y for y, v in zip(Y, df) if v > 3]; first.append(f"{k} {g[0] if g else 'never'}")
+        g = [y for y, v in zip(Y, df) if v > 3]; first.append(f"{NM[k][0].lower()+NM[k][1:]} {g[0] if g else 'never'}")
     check('No policy changes anything before its own start date', not bad, 'First year each moves power plant CO2 by more than 3 million tons, on today’s law: '+', '.join(first) if not bad else str(bad))
     if 'plan~price_scale=0.5' in D:
         a, b, c = (nat(D[n], 'co2') for n in ('plan~price_scale=0.5', 'plan', 'plan~price_scale=1.5')); up = [y for y, p, q, r in zip(Y, a, b, c) if q > p+5 or r > q+5]; cum = [round(float(np.trapezoid(v, Y))/1e3, 1) for v in (a, b, c)]

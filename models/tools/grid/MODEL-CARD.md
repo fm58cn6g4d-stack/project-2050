@@ -24,16 +24,32 @@
 - Alaska, Hawaii, Puerto Rico and the territories, hour by hour.
 - Full power costs. It adds up fuel, upkeep and payments on what is built after 2025, not older plants and wires.
 
+## Main results, version 0.1.0
+
+| | 2026 | 2030 | 2035 | 2040 | 2050 |
+| --- | --: | --: | --: | --: | --: |
+| Today's law: clean share | 43% | 49% | 57% | 64% | 67% |
+| Today's law: power plant CO2, Mt | 1,503 | 1,486 | 1,297 | 1,127 | 1,037 |
+| Today's law: coal open, GW | 164 | 139 | 110 | 101 | 95 |
+| Adopted plan: clean share | 43% | 49% | 65% | 86% | 95% |
+| Adopted plan: power plant CO2, Mt | 1,503 | 1,493 | 738 | 321 | 132 |
+| Adopted plan: coal open, GW | 164 | 139 | 92 | 0 | 0 |
+
+These are this model's own answers, not results of record.
+
 ## Known weak points
 
 - **How fast regions can connect plants** is the assumption that matters most and has the least evidence: 5% growth a year under today's rules, up to 4 points more from the permitting law.
 - **The year-by-year view.** Real developers look ahead. The model tends to build a little late and to hold on to old plants.
+- **Existing wind, solar and batteries** are replaced in place at the end of their lives, at full cost.
+- **The 2025 test and the forward years differ.** The test adds plant start-up limits, coal that runs whatever the price, and running reserve. The forward years leave them out so that hundreds of runs can finish; at 2025 gas prices the forward model makes 755 TWh of coal power against 739 recorded.
+- **Pairs of policies.** 53 pairs were run, to 2040. The rest involve a policy that changes little alone.
 - **Lines** are drawn as point-to-point links with typical lengths and dates. The stall draw is fixed, so runs can be compared, but any one modeled line is an illustration.
 - **State prices and the federal carbon price.** The higher applies. The law's crediting rule isn't written yet in that detail.
 
 ## Tests
 
-Results, including the failures, are in `data/results/` and on the page under "How sure". In short: 2025 national output by fuel is within 5% for every major fuel, CO2 within 1%; five regional fuel totals miss the 15% mark, each with a reason.
+Results, including the failures, are in `data/results/` and on the page under "How sure". Two independent reviews found 12 model errors and 19 policy mismatches before release; all were fixed or are stated (`data/results/review.json`). In short: 2025 national output by fuel is within 5% for every major fuel, CO2 within 1%; five regional fuel totals miss the 15% mark, each with a reason.
 
 ## Version
 

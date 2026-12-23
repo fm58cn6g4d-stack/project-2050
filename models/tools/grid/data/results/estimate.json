@@ -1,0 +1,76 @@
+{
+ "n": 3,
+ "clean_med": 0.47,
+ "clean_max": 1.12,
+ "co2_med": 27.5,
+ "co2_max": 58.6,
+ "arithmetic_worst": null,
+ "arithmetic_checks": 525,
+ "rows": [
+  {
+   "name": "mix10",
+   "on": [
+    "baaja",
+    "credits",
+    "price",
+    "ces",
+    "pps",
+    "gridlaw",
+    "gridmoney",
+    "builder",
+    "vehicles",
+    "heat",
+    "wx"
+   ],
+   "clean": 63.4,
+   "clean_run": 64.48,
+   "co2": 810,
+   "co2_run": 752,
+   "clean_worst_year": 1.8,
+   "d": 1.1242577187650298,
+   "dq": 58.55243960966254
+  },
+  {
+   "name": "mix11",
+   "on": [
+    "baaja",
+    "price",
+    "gridlaw",
+    "builder",
+    "refi"
+   ],
+   "clean": 65.4,
+   "clean_run": 65.42,
+   "co2": 716,
+   "co2_run": 718,
+   "clean_worst_year": 1,
+   "d": 0.011684425631301565,
+   "dq": 1.6007663114872912
+  },
+  {
+   "name": "mix12",
+   "on": [
+    "baaja",
+    "staffing",
+    "credits",
+    "price",
+    "ces",
+    "pps",
+    "gridlaw",
+    "utilrules",
+    "gridmoney",
+    "builder",
+    "vehicles",
+    "wx",
+    "refi"
+   ],
+   "clean": 67.8,
+   "clean_run": 68.29,
+   "co2": 713,
+   "co2_run": 685,
+   "clean_worst_year": 0.5,
+   "d": 0.4696954646451559,
+   "dq": 27.54758201542279
+  }
+ ]
+}
