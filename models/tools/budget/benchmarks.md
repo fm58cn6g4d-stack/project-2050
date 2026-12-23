@@ -13,7 +13,7 @@ Role: the current result of every benchmark of the federal budget model (piece B
 | BL-1 | The baseline equals CBO's February 2026 projections plus the documented adjustments | **pass** | B2's 3 reproduction tests: 3 pass | every cell of models/data/fiscal-baseline.csv, FY1962-2056 | exact (the file's three decimals; the unrounded values are the same floating-point numbers) | — |
 | ID-1 | Deficit equals outlays minus revenue, every year and scenario | **pass** | 3.64e-12 ($B, largest gap) | 0.00 | $1,000 (1e-6 billion): floating-point error only | — |
 | ID-2 | The program's added debt grows by exactly its added deficit (spending, revenue and interest) | **pass** | 1.18e-11 ($B, largest gap) | 0.00 | $1,000 (1e-6 billion) | — |
-| ID-3 | Debt held by the public: the residual after deficits is CBO's own other means of financing, in every scenario | **pass** | 5.28e-11 ($B, largest gap from CBO's residual) | 0.00 | $1,000 (1e-6 billion) | — |
+| ID-3 | Debt held by the public: the residual after deficits is CBO's own other means of financing, in every scenario | **pass** | 4.18e-11 ($B, largest gap from CBO's residual) | 0.00 | $1,000 (1e-6 billion) | — |
 | ID-4a | Interest on the program's borrowing follows from its debt and the stated rates | **pass** | 0.00 ($B, largest gap) | 0.00 | $1,000 (1e-6 billion) | — |
 | ID-4b | The baseline's net interest is consistent with its debt and CBO's average interest rate | **pass** | 0.10 (points, largest gap (implied minus CBO)) | 0.00 | 0.25 percentage point in every year FY2027-36 | — |
 | ID-5 | Nominal equals real times the deflator, and share of GDP times GDP (B2's two conversions) | **pass** | 2.07e-16 (largest relative error) | 0.00 | relative error 1e-12 | — |
@@ -65,7 +65,7 @@ Role: the current result of every benchmark of the federal budget model (piece B
 ### ID-3. Debt held by the public: the residual after deficits is CBO's own other means of financing, in every scenario
 
 - **Result:** pass
-- **Model:** 5.28e-11 ($B, largest gap from CBO's residual)
+- **Model:** 4.18e-11 ($B, largest gap from CBO's residual)
 - **Target:** 0.00
 - **Tolerance:** $1,000 (1e-6 billion)
 - **Source:** CBO February 2026 ten-year and long-term projections of debt and deficits, as stored in the adopted baseline (models/data/fiscal-baseline.csv, to $1 million)
@@ -203,7 +203,7 @@ Role: the current result of every benchmark of the federal budget model (piece B
 - Model by year: FY2027 14, FY2028 20, FY2029 25, FY2030 31, FY2031 36, FY2032 41, FY2033 46, FY2034 51, FY2035 57, FY2036 62.
 - CBO by year: FY2027 14, FY2028 20, FY2029 25, FY2030 31, FY2031 36, FY2032 41, FY2033 46, FY2034 51, FY2035 57, FY2036 62.
 - Before B6 the model applied the higher rate to all of last year's debt at once. On this scenario that method gave $517 billion over FY2027-36 and $34 billion in FY2027 (from a FY2027 start, B4's run: $502 billion and $32 billion), against CBO's $383 billion and $14 billion. Phasing the rate in as debt rolls over is B6's fix (item 1).
-- In the model's own +1 point case (BASE-R1), the phased method adds $95 billion in FY2030, the first year, and $4228 billion over FY2030-39.
+- In the model's own +1 point case (BASE-R1), the phased method adds $96 billion in FY2030, the first year, and $4229 billion over FY2030-39.
 - Cross-check: CBO's 2025 workbook (61183, January 2025 baseline) gives +13.34 billion in FY2026 for the same scenario. Those are the figures in Espen's old CBO scorer (SRC-0203), so that table came from it.
 
 ### SE-2a. Slower growth (productivity growth 0.1 point a year slower from FY2026): added deficits, FY2027-36

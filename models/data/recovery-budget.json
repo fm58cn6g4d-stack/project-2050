@@ -80,7 +80,7 @@
     "models/tools/budget/engine/climate-integration.py": "e31f6a28636a79a662a90caaf41b007a73255588744e2eb29eea32f0cef18ea2",
     "models/data/inputs/climate-adoption.json": "1975fce03b4235e87a6f3dbf3b29f232b2aa2b35b2f6dc6700c0ab1bf783ccfd",
     "legacy/sources/climate-portfolio-pricing.json": "3e4a972621219ded6eea573a2f09a2279753e50e2a3d18ad8f69022f4f6e2b9a",
-    "models/data/fiscal-baseline.csv": "94660448f9e78071a3647351e2467dc28abd2aea9c8923284a82593403b704e7",
+    "models/data/fiscal-baseline.csv": "489fc66e8175304758eef322076b04b6a92bc18bb8bf60df70b68ea76e5b5591",
     "models/data/inputs/education-adoption.json": "2b23032616ca20953851909751c0354ee6526347f8a7309b21414313d2ecec72",
     "models/data/inputs/recovery-adoption.json": "6fd7e97727fd04bb0fe3c36f85ca7213e05718aa302c501d8ec6d6938e96a0a8",
     "models/tools/recovery-budget/assumptions.json": "6b8c6cafbe8628452f173768bb54480f2373418cc8970f7e1a8732e1c1c4b428",
