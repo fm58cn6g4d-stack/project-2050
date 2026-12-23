@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "source_commit": "da08ab97b1a19b77ea7b9561fb1cf3b815b34312",
-  "source_label": "main after PR #752, December 22, 2026",
+  "source_commit": "71249ab1bdf1849ed0169c19b4dc8c6c09090f36",
+  "source_label": "main after PR #755, December 23, 2026",
   "edition_label": "Draft for review, November 26, 2026 (three families)",
   "title": "A day in 2050",
   "description": "One ordinary day in 2050 through three families, and the laws behind it: what each one does, when it starts, what it costs and where it falls short.",
@@ -229,7 +229,7 @@
         ],
         "cost": [
           "On our estimates the country spends about $491 billion a year less on health care at full scale, while households stop paying about $1.55 trillion a year in premiums and out-of-pocket costs.{c:hlt-national}",
-          "Premiums give way to a health contribution on income: 3.80% from 2035, with nothing owed by people with low incomes and the full rate only further up the income scale.{c:hc-rate} In later years the rate can move a quarter point, at most once a year, under the health fund's own rule.{c:hc-rule} It goes into the health fund and can pay only for health care, like the Medicare payroll tax it replaces.{c:health-fund}",
+          "Premiums give way to a health contribution on income: 3.80% from 2035, with nothing owed at or below 200% of poverty, rising to the full rate at 300%.{c:hc-rate} In later years the rate can move a quarter point, at most once a year, under the health fund's own rule.{c:hc-rule} It goes into the health fund and can pay only for health care, like the Medicare payroll tax it replaces.{c:health-fund}",
           "The federal budget's cost rises by far more than the country saves, because the government now pays what premiums used to. The health contribution pays part of that, and the general fund pays the rest, from the taxes in the money scene at the end of the day.{c:health-fund}"
         ],
         "limits": [
@@ -241,7 +241,7 @@
           {
             "q": "Will my taxes go up?",
             "a": [
-              "Yes, for most people. Premiums, deductibles and most copays go away, and a contribution on income takes their place, with nothing owed by people with low incomes.{c:hc-rate} Across the whole plan, on our estimates, every fifth of households below the top comes out ahead on average.{c:d3} The money scene at the end of the day shows how."
+              "Yes, for most people. Premiums, deductibles and most copays go away, and a contribution on income takes their place, with nothing owed at or below 200% of poverty.{c:hc-rate} Across the whole plan, on our estimates, every fifth of households below the top comes out ahead on average.{c:d3} The money scene at the end of the day shows how."
             ]
           },
           {
@@ -576,7 +576,7 @@
         ],
         "what_changed": [
           "The top end and corporations pay first: the corporate rate rises to 28%, the top income tax rate returns to 39.6% for the highest earners, a new 45% bracket applies to incomes in the millions, and the 2025 law's tax cuts are reversed at the top.{c:top-rows}",
-          "Premiums give way to a health contribution on income: 3.80% from 2035, with nothing owed by people with low incomes and the full rate only further up the income scale.{c:hc-rate} It replaces the Medicare payroll tax and works like it: it goes into the health fund, pays only for the health system, and is never spent on anything else in the budget. The general fund pays the rest of health's cost.{c:health-fund} A separate payroll contribution of 1.65 points funds the education fund.{c:edu}",
+          "Premiums give way to a health contribution on income: 3.80% from 2035, with nothing owed at or below 200% of poverty, rising to the full rate at 300%.{c:hc-rate} It replaces the Medicare payroll tax and works like it: it goes into the health fund, pays only for the health system, and is never spent on anything else in the budget. The general fund pays the rest of health's cost.{c:health-fund} A separate payroll contribution of 1.65 points funds the education fund.{c:edu}",
           "Spending gives way too, across the whole federal budget: programs are trimmed, the health system's own costs among them, defense is held flat after inflation after 2036 and restructured, crop insurance is reformed and a tax break for real-estate investors ends.{c:cuts}",
           "Later steps: limits on itemized deductions and a surtax on income above $100K for a single filer and $200K for a couple; and a value-added tax on what people buy of 2.88%, enacted in the 2033-34 Congress to start in 2035. Its rebate, $150 an adult for each point, goes in full to people under $60K of income ($120K for a couple) and phases out by $80K ($160K).{c:later-steps}{c:vat}",
           "Nothing new in those steps reaches the middle class before 2035, so the plan's first years are paid for by the top end, corporations and savings.{c:populist}",
@@ -615,7 +615,7 @@
           {
             "q": "Who pays?",
             "a": [
-              "Corporations and the highest earners first.{c:top-rows} Then a health contribution on income, which replaces premiums and deductibles, exempts people with low incomes, and pays only for health care.{c:hc-rate}{c:health-fund} Then savings across the rest of the federal budget, defense included.{c:cuts} From 2035, a value-added tax of 2.88% with a rebate for people below an income line.{c:vat}"
+              "Corporations and the highest earners first.{c:top-rows} Then a health contribution on income, which replaces premiums and deductibles, exempts people at or below 200% of poverty, and pays only for health care.{c:hc-rate}{c:health-fund} Then savings across the rest of the federal budget, defense included.{c:cuts} From 2035, a value-added tax of 2.88% with a rebate for people below an income line.{c:vat}"
             ]
           },
           {
@@ -1391,15 +1391,17 @@
     },
     "hc-rate": {
       "basis": "decision",
-      "statement": "Health contribution base rate 3.80% of AGI from the January 2035 endpoint, with an exemption for low incomes",
+      "statement": "Health contribution base rate 3.80% of AGI from the January 2035 endpoint; nothing at or below 200% of poverty, phasing up to full rate at 300%",
       "figures": [
         "3.80%",
-        "2035"
+        "2035",
+        "200%",
+        "300%"
       ],
       "sources": [
         {
           "path": "dossiers/foundations/fair-financing/2-settlement.md",
-          "anchor": "From the January 2035 endpoint the base rate is 3.80% of AGI, with the exemption as decided"
+          "anchor": "From the January 2035 endpoint the base rate is 3.80% of AGI, with the exemption as decided (nothing at or below 200% of poverty, rising at one steady rate to the full base rate at 300%)"
         }
       ]
     },
