@@ -1,4 +1,4 @@
-"""Sets the plan's results beside the draft regional design (PR #757, results.md: cases 2035_plan_best35 and 2040_plan_best70), in its 14 regions.
+"""Sets the plan's results beside the regional design (dossiers/clean-power/regional/results.md: cases 2035_plan_best35 and 2040_plan_policy35, the layout Espen chose), in its 14 regions.
 Zones follow state and grid-operator lines, so edges differ a little from its balancing areas.   python3 -m gridsim.regional"""
 import json
 from .base import *

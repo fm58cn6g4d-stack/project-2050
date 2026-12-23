@@ -24,8 +24,8 @@ def catalog():
     for k, v in V.items():
         for x in (v if isinstance(v, list) else [v]): var[f'plan~{k}={x}'] = scenario(SW, **{k: x})
     var['plan~ces=70/90'] = scenario(SW, ces_2035=.70, ces_2040=.90); var['cl~staffing=E'] = scenario(['baaja'], staffing='E'); var['plan-credits~price_repeal=2033'] = scenario([q for q in SW if q != 'credits'], price_repeal=2033)
-    # ideas to test, none adopted (the draft regional design's asks, PR #757, and questions the first version raised)
-    I = dict(queue_all=dict(queue_all=True), ties=dict(ties='best'), dcflex=dict(dcflex=True), conn2=dict(conn_extra=.02), conn4=dict(conn_extra=.04), conn6=dict(conn_extra=.06), connm2=dict(conn_extra=-.02))
+    # changes tested on top of the plan: dec23 is Espen's December 23 answers on the regional design (not yet in the specification), in parts and together; the rest are ideas. Half of new data centers' use turns down, as in that design's own check
+    I = dict(queue_all=dict(queue_all=True), ties35=dict(ties='best'), dcflex50=dict(dcflex=True, sens={'dc_flex_share': 'high'}), dec23=dict(queue_all=True, ties='best', dcflex=True, sens={'dc_flex_share': 'high'}), conn2=dict(conn_extra=.02), conn4=dict(conn_extra=.04), conn6=dict(conn_extra=.06), connm2=dict(conn_extra=-.02))
     for k, v in I.items(): var[f'plan~idea={k}'] = scenario(SW, **v)
     for k in ('conn4', 'queue_all'): var[f'cl~idea={k}'] = scenario(['baaja'], **I[k])
     R = {}

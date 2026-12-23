@@ -75,12 +75,15 @@ async function run(b, w, h, scheme) {
   for (const k of ['ArrowLeft', '+', '-', '0']) await p.keyboard.press(k);
   for (const z of ['#zin', '#zout', '#zfit']) await p.click(z);
 
-  for (const t of ['interactions', 'week', 'sure', 'design', 'about']) { await tab(t); await look(t); await shot(t); }
+  for (const t of ['interactions', 'ideas', 'week', 'sure', 'design', 'about']) { await tab(t); await look(t); await shot(t); }
   await tab('interactions');
   for (const q of await p.$$eval('[data-seed]', e => e.map(x => x.dataset.seed))) { await p.click(`[data-seed="${q}"]`); await wait(60); await look('seed '+q); if (await p.$('#ixbox .warn')) bad.push(`${tag} seed ${q} has no result`); }
   await shot('seed');
   for (const q of ['cl', 'plan']) { await p.selectOption('#ixbase', q); for (const m of await values('#ixm')) await p.selectOption('#ixm', m); await look('interactions '+q); }
-  await tab('week');
+  await tab('ideas'); for (const y of ['40', '35']) { await p.selectOption('#rg-y', y); await wait(60); await look('regions 20'+y); }
+  const ideas = await p.$$eval('[data-idea]', e => e.map(x => x.dataset.idea)); if (ideas.length !== 5) bad.push(`${tag} ${ideas.length} cards of changes, not 5`);
+  for (const i of ideas) { await tab('ideas'); await p.click(`[data-idea="${i}"]`); await wait(900); await look('change '+i); if (!/with/.test(await p.innerText('main'))) bad.push(`${tag} change ${i} did not reach the map`); }
+  await shot('change'); await tab('week');
   for (const c of ['plan', 'current']) for (const y of await values('#wy')) { await p.selectOption('#wc', c); await p.selectOption('#wy', y); await wait(250); await look(`week ${c} ${y}`); }
   for (const r of ['-1', '3', '5']) { await p.selectOption('#wr', r); await wait(100); await look('week region '+r); }
   await tab('sure'); await p.click('#sb-cur'); await look('sure today'); await p.fill('#asq', 'coal'); await look('assumptions');

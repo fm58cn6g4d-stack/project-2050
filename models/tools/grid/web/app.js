@@ -1,6 +1,6 @@
 /* Start-up, navigation, the year control and the tour. */
 {
-const TABS = [['map', 'Map'], ['interactions', 'How policies interact'], ['ideas', 'Ideas to test'], ['week', 'A week'], ['sure', 'How sure'], ['design', 'Design your own'], ['about', 'What it found']];
+const TABS = [['map', 'Map'], ['interactions', 'How policies interact'], ['ideas', 'Changes to test'], ['week', 'A week'], ['sure', 'How sure'], ['design', 'Design your own'], ['about', 'What it found']];
 const bar = (t, v) => { $('#loadtext').textContent = t; if (v != null) $('#loadbar').value = v; };
 let seq = 0;
 async function changed(focus) {

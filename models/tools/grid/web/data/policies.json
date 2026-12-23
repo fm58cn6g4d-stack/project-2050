@@ -9,7 +9,7 @@
 "does": "Cuts federal review of big power lines from about five years to two and a half and lets federal regulators approve a line of 230 kV or more if a state hasn't acted in a year. Neighboring regions must plan lines together. Grid operators must offer one queue with a fixed fee for connecting plants.",
 "how": "Shortens each new line's permit stage from 2027. Joint planning and cost sharing between regions start about 2030, after the law's filing deadlines. Connections speed up by up to 4% a year in regions with a grid operator, about a quarter of that in the Southeast and the rest of the West, and not at all in Texas. By the project's staffing arithmetic, today's staff reach about 84% of the effect.",
 "cant": "How far connections speed up is this model's assumption; the law sets deadlines and rules, not a number. City, state and most co-op utilities are exempt unless they join, which isn't tracked line by line.",
-"src": "SRC-4622 (the signed text, in draft PR #757); models/tools/delivery/baaja.py",
+"src": "SRC-4622 (the signed text, dossiers/clean-power/regional); models/tools/delivery/baaja.py",
 "dec": "DEC-2026-12-04-22"
 },
 {
