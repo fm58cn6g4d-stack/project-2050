@@ -4,6 +4,8 @@ Role: the price of Espen's climate answer 3 of December 22, 2026 (`climate-decis
 
 ## The answer
 
+*(December 23: repriced on MOD-energy 0.3.0, which counts 59 GW of existing plants the reserve had left out, so fewer batteries are built in 2029. The booked central case is $11.0B, was $11.5B; `climate-r1-booking.md`. The table below is the 0.2.3 run.)*
+
 | | FY2030-39 cost | FY2040 | FY2056 debt (quick estimate) |
 | --- | ---: | ---: | ---: |
 | **Central:** a quarter of 2029's wind and solar building qualifies | **about $13B** | about $0 | **about +0.04 point** |

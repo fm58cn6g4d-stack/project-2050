@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Why does the national energy model (MOD-energy) build so much storage, and what changes if that is corrected?
 
-Role: a test beside the model for dossiers/clean-power/regional. It books nothing and changes no model file: it copies the
-engine to a temporary folder, adds two switches to the copy, and runs the plan and current law with and without them.
+Role: a test beside the model for dossiers/clean-power/regional. It books nothing: it runs the plan and
+current law on the model as it was before 0.3.0, with and without the plants it left out. MOD-energy 0.3.0 adopted the fix.
 Usage (from anywhere): python3 storage_check.py           # writes storage.md next to this file
                        python3 storage_check.py --check   # fails if storage.md is stale
 Standard library and node only; about 5 seconds.
 """
-import os, shutil, sys, tempfile
+import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOOLS = os.path.normpath(os.path.join(HERE, '..', '..', '..', 'models', 'tools'))
 sys.dont_write_bytecode = True
@@ -26,35 +26,19 @@ PEAK_ACTUAL = 759                  # EIA, July 29, 2025 (Lower 48 hourly peak; T
 BATT = {2025: 44.1, 2026: 57.6}   # batteries operating at year end, and in November 2026 (EIA-860M)
 DUE_2026 = 5.4                     # planned to open before the end of 2026 (EIA-860M)
 
-def patched(tmp):
-    """A copy of the engine with one switch: firmX, GW of firm capacity added to next year's plan. The run stops if the engine's text has moved."""
-    shutil.copytree(os.path.join(TOOLS, 'energy', 'engine'), os.path.join(tmp, 'energy', 'engine'))
-    shutil.copy(os.path.join(TOOLS, 'energy', 'engine.js'), os.path.join(tmp, 'energy'))
-    os.makedirs(os.path.join(tmp, 'carbon')); shutil.copy(os.path.join(TOOLS, 'carbon', 'cfd-cex-2024.json'), os.path.join(tmp, 'carbon'))
-    f = os.path.join(tmp, 'energy', 'engine', 'cfd-model.js'); s = open(f, encoding='utf-8').read()
-    a = '+ S.stor * d.stC + mSt * stCN + S.ldes * 0.9;'
-    assert s.count(a) == 1, 'the engine changed: update storage_check.py'
-    open(f, 'w', encoding='utf-8').write(s.replace(a, a[:-1] + ' + (w.firmX || 0);'))
+OLD = dict(firmBase=0, creditsOnce=False)      # the model as it was before 0.3.0, which took this test's fix; the comparison starts from there
 
 NORULE = dict(stCurt=dict(c0=1, a=0, max=0))      # the engine's own option, set so that solar brings no storage with it
-WAYS = [('asis', 'As it is', {}), ('norule', 'Solar rule off', NORULE), ('fix', 'Missing plants counted', dict(firmX=MISSING)),
-        ('fixdr', 'Missing plants and demand response counted', dict(firmX=MISSING + DR)), ('fixnorule', 'Missing plants counted, solar rule off', dict(NORULE, firmX=MISSING))]
+WAYS = [('asis', 'As it is', {}), ('norule', 'Solar rule off', NORULE), ('fix', 'Missing plants counted', dict(firmBase=MISSING)),
+        ('fixdr', 'Missing plants and demand response counted', dict(firmBase=MISSING + DR)), ('fixnorule', 'Missing plants counted, solar rule off', dict(NORULE, firmBase=MISSING))]
 
 def run():
     L, _ = m.scenarios(); cs = {c[0]: c for c in br.cases()}
     demand = dict(m.WORLD, txDemand=br.tx_demand(), **br.demand_world())
     base = [('L_plan', 'The plan, with BAAJA and responsive demand (`decided_L`)', cs['decided_L'][2], m.PRICE, demand), ('L_cl', 'Current law, same setting (`cl_L`)', cs['cl_L'][2], None, demand),
             ('rec_plan', "The plan, the model's results of record (`decided`)", L[-1][2], m.PRICE, m.WORLD), ('rec_cl', 'Current law, results of record (`cl`)', L[0][2], None, m.WORLD)]
-    cases = [dict(id=f'{b}|{k}', label=lab, price=pr, policy={a: z for a, z in p.items() if a != '_world'}, world=dict(w, **x)) for b, lab, p, pr, w in base for k, _, x in WAYS]
-    tmp, home = tempfile.mkdtemp(), m.HERE
-    try:
-        patched(tmp); m.HERE = os.path.join(tmp, 'energy')
-        rows = m.run_engine(dict(cases=cases, mcDraws=0, mcSeed=1, world={}, keep=['creditsPower', 'unserved']))['cases']
-        m.HERE = home      # the unpatched engine must give the same answer when the switch is off
-        same = m.run_engine(dict(cases=[c for c in cases if c['id'].endswith('|asis')], mcDraws=0, mcSeed=1, world={}, keep=['creditsPower', 'unserved']))['cases']
-        assert all(rows[k] == same[k] for k in same), 'the copy does not reproduce the model'
-    finally:
-        m.HERE = home; shutil.rmtree(tmp)
+    cases = [dict(id=f'{b}|{k}', label=lab, price=pr, policy={a: z for a, z in p.items() if a != '_world'}, world=dict(w, **{**OLD, **x})) for b, lab, p, pr, w in base for k, _, x in WAYS]
+    rows = m.run_engine(dict(cases=cases, mcDraws=0, mcSeed=1, world={}, keep=['creditsPower', 'unserved']))['cases']
     return base, rows
 
 def report():
@@ -66,7 +50,7 @@ def report():
     r25 = by['L_plan|asis'][2025]; c = r25['cap']; peak = r25['G'] / 8.76 * 1.5
     firm = c['nuc'] * .92 + r25['gen']['hydro'] / 8.76 + c['coal'] * .8 + c['cc'] * .87 + c['ct'] * .9 + c['wind'] * .12 + c['solar'] * max(.04, min(.35, .35 - 1.2 * c['solE'] / r25['G'])) + c['stor'] * .6
     w = ['# Storage in the national energy model: what drives it', '',
-         '*Generated by `storage_check.py`; do not edit by hand. A test beside `MOD-energy`: it changes no model file and books nothing.*', '',
+         '*Generated by `storage_check.py`; do not edit by hand. A test beside `MOD-energy`, on the model as it was before 0.3.0, which adopted "missing plants counted". It books nothing.*', '',
          '## The cause', '',
          f"The model's 2025 peak is right: {peak:.0f} GW, against {PEAK_ACTUAL} measured. With its 13% reserve it wants {peak * 1.13:.0f} GW of dependable capacity and counts only {firm:.0f}, so it starts {peak * 1.13 - firm:.0f} GW short. "
          "It fills that gap mostly with batteries, because it limits how fast gas turbines can be built. The gap isn't real. About the same amount of existing capacity is missing from its count:", '',
@@ -87,7 +71,7 @@ def report():
             w.append(f"| {wl} | {st(i, 2030):.0f} / {st(i, 2035):.0f} / {st(i, 2040):.0f} | {R[2035]['cap']['cc'] + R[2035]['cap']['ct']:.0f} | " + ' / '.join(f"{100 * R[y]['cleanShare']:.1f}%" for y in (2030, 2035, 2040))
                      + f" | {R[2035]['energy']:,.0f} | {R[2030]['retail']:.2f} / {R[2035]['retail']:.2f} |" + (f' {cred(i):,.0f} | {c1(i):,.0f} | {acp(i):,.0f} |' if plan else ''))
         w.append('')
-    w += [f"No run leaves load unserved ({sum(r['unserved'] for v in rows.values() for r in v):.0f} TWh in all). With the switch off, the copy reproduces the model exactly; the script stops if it doesn't."]
+    w += [f"No run leaves load unserved ({sum(r['unserved'] for v in rows.values() for r in v):.0f} TWh in all)."]
     return '\n'.join(w) + '\n'
 
 if __name__ == '__main__':

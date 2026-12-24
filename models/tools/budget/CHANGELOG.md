@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"), newest first. Status: current.
 
+## 0.35.0 (2026-12-23)
+
+The energy model's two fixes (MOD-energy 0.3.0; `RF-053`), rebooked: C3A, the clean standard's payments, $167B over FY2030-39 (was $157B), with its offset CXA; CLI-4R $2.2B (was $2.5B); CLI-1R1 $11.0B (was $11.5B); CLI-1's tail after the window $77.0B in FY2040 (was $74.6B), zero from FY2047 as before. No code or interface change.
+- **Results:** the plan's FY2056 debt 100.91% of GDP (was 100.94% on main), FY2040 112.32% (112.34%), FY2050 105.11% (105.13%); the FY2040 deficit $2,029.3B (was $2,028.3B).
+
 ## 0.34.1 (2026-12-23)
 
 Climate clean-up step 4 (`DEC-2026-12-22-12`): the ledger rails of CLI-5H, CLI-5L, CLI-5W and CLI-11 move from R2 to R1 (with R1's target date), the methane fee's row C3 is assigned to R1 in `provisions.csv`, and `votes-bills.csv` gains the R1 climate row and the FY2029 climate appropriations row. Provenance only: the results headers' input hashes. No code or interface change.

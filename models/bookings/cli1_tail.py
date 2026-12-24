@@ -20,7 +20,7 @@ baseline's tail alone, about $80B a year, a cost the decided statute doesn't hav
 What the decided step-down leaves after FY2039 (CLI-1A.02; the energy model, `models/tools/energy/`, case `decided`,
 which runs the statute's schedule: power credits at full value for construction starts through 2034, 60% for 2035-37,
 none after, storage and firm power through 2039, vehicles through 2034, household credits through 2039 for low-income
-heat pumps, 45X and 48C through 2039; wind's production credit paid for ten years after a plant starts): $62.7B in
+heat pumps, 45X and 48C through 2039; wind's production credit paid for ten years after a plant starts): $65.7B in
 2040, falling to $24.6B in 2043, $7.4B in 2045 and nothing from 2047. That is the real tail: ten-year production credits
 and storage and firm power started by 2039.
 
@@ -50,12 +50,12 @@ OUT = ROOT / 'dossiers/foundations/fair-financing/notes/cli1-tail-check.md'
 YEARS = range(2026, 2057)
 # The energy model's credit cost on the decided set (case `decided`; `models/tools/energy/model.py` accounts()
 # ['credits'], nominal $B, calendar year y read as fiscal year y, the clean-power booking's convention). Re-run with
-# --engine; it agrees with results.json's FY2040 (62.77) and FY2030-39 total (1,037.56); rerun December 2 with the fee from
+# --engine; it agrees with results.json's FY2040 (65.7) and FY2030-39 total (1,022.5); rerun December 2 with the fee from
 # January 2031 (DEC-2026-12-02-05); rerun December 8 with the clean-heat standard at 45% in 2032 (DEC-2026-12-05-22, R07-R17
 # stage 2 batch 5): FY2032-39 a little lower (126.6, 130.1, 128.1, 97.9, 103.1, 98.0, 81.7, 86.8 before), FY2030-39 1,030.0.
-ENERGY_DECIDED = {2030: 86.4, 2031: 99.0, 2032: 124.4, 2033: 128.2, 2034: 126.6, 2035: 97.0, 2036: 102.7,
-                  2037: 97.4, 2038: 81.6, 2039: 86.7, 2040: 62.8, 2041: 56.5, 2042: 47.6, 2043: 24.7, 2044: 11.8,
-                  2045: 7.5, 2046: 3.7, 2047: 0.0, 2048: 0.0, 2049: 0.0, 2050: 0.0}
+ENERGY_DECIDED = {2030: 85.2, 2031: 99.5, 2032: 124.7, 2033: 128.5, 2034: 127.4, 2035: 92.8, 2036: 98.5,
+                  2037: 95.7, 2038: 82.4, 2039: 87.9, 2040: 65.7, 2041: 59.4, 2042: 50.5, 2043: 28.0, 2044: 14.9,
+                  2045: 9.5, 2046: 4.7, 2047: 0.0, 2048: 0.0, 2049: 0.0, 2050: 0.0}
 AFTER_YEARS = range(2040, 2051)   # fiscal-after.csv's columns; the row grows with its index after FY2050 (from zero)
 
 

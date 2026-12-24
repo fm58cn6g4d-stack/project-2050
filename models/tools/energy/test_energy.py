@@ -249,5 +249,17 @@ ok("builder spending: default paid 2030-39; with gridStart=2031 paid 2031-40 (th
    and abs(_sp("b", 2030)) < 0.2 and abs(_sp("b", 2031) - _c) < 0.2 and abs(_sp("b", 2040) - _c) < 0.2 and abs(_sp("b", 2041)) < 0.2,
    f"default 2030 {_sp('a', 2030):.1f}, 2040 {_sp('a', 2040):.1f}; gridStart 2031: 2030 {_sp('b', 2030):.1f}, 2031 {_sp('b', 2031):.1f}, 2041 {_sp('b', 2041):.1f}")
 
+# 0.3.0: the plant credits come off the retail price once, and existing plants count toward the reserve (RF-053).
+_v3 = _run([dict(id=k, policy=dict(_dec), price=m.PRICE, world=w) for k, w in
+            [("on", {}), ("on_nogp", {"gpCost": 0}), ("off", {"creditsOnce": False}), ("off_nogp", {"creditsOnce": False, "gpCost": 0}), ("nobase", {"firmBase": 0})]], {})
+_dp = lambda a, b, y: _v3[a][y]["retail"] - _v3[b][y]["retail"]
+ok("credits once: the grid program's money, whose cost is in no retail price, no longer lowers the price (it did before 0.3.0)",
+   abs(_dp("on", "on_nogp", 2035)) < 0.01 and _dp("off", "off_nogp", 2035) < -0.05, f"2035: now {_dp('on', 'on_nogp', 2035):+.3f}, before {_dp('off', 'off_nogp', 2035):+.3f} cents")
+ok("credits once: the plan's price is higher than with the credits taken twice while plant credits are paid, and the same after they end",
+   all(_dp("on", "off", y) > 0.2 for y in (2031, 2035)) and abs(_dp("on", "off", 2050)) < 0.05, ", ".join(f"{y} {_dp('on', 'off', y):+.2f}" for y in (2031, 2035, 2050)))
+_b26 = {k: _v3[k][2026]["cap"]["stor"] for k in ("on", "nobase")}
+ok("existing plants counted: batteries at the end of 2026 stay below the 63 GW due in fact; without them the engine built about twice that",
+   _b26["on"] < 63 < 100 < _b26["nobase"], f"{_b26['on']:.0f} GW against {_b26['nobase']:.0f}")
+
 print(f"{len(fails)} FAILED: {fails}" if fails else "energy model: all passed")
 sys.exit(1 if fails else 0)

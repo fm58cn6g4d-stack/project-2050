@@ -15,7 +15,7 @@
   }
  },
  "inputs": {
-  "legacy/sources/recovery-budget-audit.csv": "175193110542079f54cf0e4c9d8423d624ea7b3e20df99223fb63cbc7817e7c5",
+  "legacy/sources/recovery-budget-audit.csv": "cb1ab20a19b845581ffbd6aa0ed75825a73632af60d79388836e6e84e4655ba2",
   "models/data/budget/accounts/crosswalk.csv": "7d7ab722f00dc0c4229f7ce104d9dfce81c961c4d93fe60e88516d7f620163af",
   "models/data/budget/accounts/groups.csv": "629dae0601e0e638bd8fd57250366ed92afb7f9d1999308135b2c02c2e9c706e",
   "models/data/budget/accounts/new-accounts.csv": "99d727051557e9de291a88c937695d933a90a218d00eea19d08269723e1e4765",
@@ -26,10 +26,10 @@
   "models/data/budget/post-february.csv": "4f136beb7435800d027f0a1c997a7d7f8f9ed4412d7000937430ea410c303c24",
   "models/data/cbo/budget_spending_detail_annual_fy_2026-02.csv": "161e2432d955fe37815a761454299a0b61de06298aff9bf4fcd89bb88939e1db",
   "models/data/fiscal-baseline.csv": "94660448f9e78071a3647351e2467dc28abd2aea9c8923284a82593403b704e7",
-  "models/data/inputs/fiscal-after.csv": "59ab661859131c6741f7deba2c684c3715fec60180ea3cd9ae440543d11327de",
+  "models/data/inputs/fiscal-after.csv": "7328a6e467c591da6353a29a69078e0f654faa1f93f8e229d1a8b7edd8636964",
   "models/data/inputs/fiscal-components.csv": "0fb5b9cd7e7b83e00c3c10ceff6ee407d069a64e4e76c33c782b5f17c9009d22",
-  "models/data/inputs/fiscal-profiles.csv": "08220acc61e895d69d126ca5f45fa36c5beb5a7548e12b21b4928b0a45804ff1",
-  "models/data/inputs/fiscal-years.csv": "66a0849f421c58886fbb17eff3e7d64a95bb3ce5fa68a658e9b22195ff8928ef"
+  "models/data/inputs/fiscal-profiles.csv": "8f892d26b738d2fe03a7d757d255306dc5784730d68c75483abd6e61379f5005",
+  "models/data/inputs/fiscal-years.csv": "c3ec0822f7208bc7be2ae562e55007933ce68e4eba03d22bd70ef2d1a8e1bc23"
  },
  "ledger": "MOD-budget account ledger (R24.2; policy-to-account allocations, R24.3; account crosswalk, R24.3b)",
  "lines": {
@@ -46,7 +46,7 @@
  },
  "model": {
   "id": "MOD-budget",
-  "version": "0.34.1"
+  "version": "0.35.0"
  },
  "unit": "USD_million_nominal",
  "version": "0.3.0",

@@ -8,21 +8,21 @@
 
 ## 1. Headline numbers
 
-Current values from this run: general-fund claims $29.54T; top-end base $21.94T; ten-year gap $7.60T; gap after accepted options +3.03T; accepted revenue $3.27T; envelope borrowing $1.30T; legacy Senate floor days under F 172; legacy assumed floor-day budget 163; DEC ten-year general-fund deficit $3.65T; DEC total debt, 2056 184.2%; baseline debt, 2056 180.2%; incidence scenario Q, fourth quintile +$243.
+Current values from this run: general-fund claims $29.54T; top-end base $21.95T; ten-year gap $7.59T; gap after accepted options +3.02T; accepted revenue $3.27T; envelope borrowing $1.30T; legacy Senate floor days under F 172; legacy assumed floor-day budget 163; DEC ten-year general-fund deficit $3.64T; DEC total debt, 2056 184.2%; baseline debt, 2056 180.2%; incidence scenario Q, fourth quintile +$243.
 
 | File | Line | Figure | Quoted | This run |
 | --- | --- | --- | --- | --- |
-| legacy/domains/domain-revenue.md | 12 | ten-year gap | gap of **$5.87T** | $7.60T |
+| legacy/domains/domain-revenue.md | 12 | ten-year gap | gap of **$5.87T** | $7.59T |
 | legacy/domains/domain-revenue.md | 26 | general-fund claims | $11.72T claims | $29.54T |
 | legacy/domains/domain-revenue.md | 302 | incidence scenario Q, fourth quintile | fourth quintile nets about +$1,139 | +$243 |
 | legacy/governing/project-2050-governing-decisions.md | 100 | incidence scenario Q, fourth quintile | fourth quintile nets about +$1,139 | +$243 |
-| legacy/governing/project-2050-governing-decisions.md | 104 | ten-year gap | a $5.87T gap | $7.60T |
-| legacy/governing/project-2050-governing-decisions.md | 104 | top-end base | against a $5.85T top-end base | $21.94T |
+| legacy/governing/project-2050-governing-decisions.md | 104 | ten-year gap | a $5.87T gap | $7.59T |
+| legacy/governing/project-2050-governing-decisions.md | 104 | top-end base | against a $5.85T top-end base | $21.95T |
 | legacy/index/revenue-assignment-audit.md | 72 | general-fund claims | $11.72T of claims | $29.54T |
 | legacy/index/revenue-assignment-audit.md | 118 | general-fund claims | $11.72T of claims | $29.54T |
 | legacy/index/revenue-assignment-audit.md | 176 | incidence scenario Q, fourth quintile | fourth quintile at about +$1,139 | +$243 |
-| legacy/index/revenue-assignment-audit.md | 180 | ten-year gap | gap $5.87T | $7.60T |
-| legacy/index/revenue-assignment-audit.md | 180 | top-end base | base $5.85T | $21.94T |
+| legacy/index/revenue-assignment-audit.md | 180 | ten-year gap | gap $5.87T | $7.59T |
+| legacy/index/revenue-assignment-audit.md | 180 | top-end base | base $5.85T | $21.95T |
 
 In dated passages (an "after X" note or a saved state). Usually history to leave alone, sometimes a state line to refresh or mark as dated:
 
@@ -30,7 +30,7 @@ In dated passages (an "after X" note or a saved state). Usually history to leave
 | --- | --- | --- | --- | --- |
 | legacy/index/revenue-assignment-audit.md | 134 | envelope borrowing | $1.15T of borrowing | $1.30T |
 | legacy/index/revenue-assignment-audit.md | 134 | general-fund claims | claims of $11.10T | $29.54T |
-| legacy/index/revenue-assignment-audit.md | 134 | ten-year gap | gap of $5.12T | $7.60T |
+| legacy/index/revenue-assignment-audit.md | 134 | ten-year gap | gap of $5.12T | $7.59T |
 
 ## 2. IDs
 
@@ -138,7 +138,7 @@ For each ledger row with a cost, the domain file's lines that name the ID are se
 | CLI-2O | -0.08364954087207187 | legacy/domains/domain-climate.md | ledger middle not among the figures given for this ID | 0.092, 0.068, 0.1 | Accounting allocation only, not an additional program. Negative cost is transition financing plus process waterfall; CLI-5 retains the already-booked baseline share. CX is separate. Components are never added on top of this financing aggregate. |
 | CLI-10 | 0.06 | legacy/domains/domain-climate.md | ledger middle not among the figures given for this ID | 0.1, 0.35, 0.38, 0.45 | Time-limited capital (D4-B), none before FY2033, ending with the window. $280B of grants, loans and contracts at the first tranche's ratio (EV-CLP-717). The public builders' line capital (TVA, Bonneville, WAPA, the eastern corporation) is repaid from rates; only expected forgiveness of unrepaid balances is a net cost, not booked separately (6-cost.md part 2); the energy model's standby-builder program cost overlaps this row and is not added. clean power booking (dossiers/clean-power/6-cost.md part 6; clean_power_booking.py) |
 | CLI-11 | 0.014 | legacy/domains/domain-climate.md | ledger middle not among the figures given for this ID | 0.08, 0.1, 0.27, 0.35 | Bottom-up on judgment inputs; closures early as coal closes by 2035 on the energy model. Paid first from the transition share (CLI-2A.04), so CLI-5's financing falls by the same amount; booked on the general fund, the same net. clean power booking (dossiers/clean-power/6-cost.md part 6; clean_power_booking.py) Rail R1: enacted whole in R1 (CLI-11.01 to .08; DEC-2026-12-22-06; clean-up step 4). |
-| CLI-4R | 0.002 | legacy/domains/domain-climate.md | no dollar figure next to the ID | — | DEC-2026-11-14-01. The energy model's case retro1_rcredit (research-based limits, 75% capture) is the central case: about $2.6B over FY2030-39 and $1.6B in FY2040 (nominal fiscal years); the high end is retro_hi_rcredit (90% capture, twice the limits): about $12B and $6.0B. The low end is the central case (no lower case is modeled). The credit runs 12 years a retrofit, so it continues after FY2039. The small dip in carbon-price receipts (about $1-2B over FY2030-39) is not booked. clean power booking (dossiers/clean-power/6-cost.md part 6; clean_power_booking.py) |
+| CLI-4R | 0.002 | legacy/domains/domain-climate.md | no dollar figure next to the ID | — | DEC-2026-11-14-01. The energy model's case retro1_rcredit (research-based limits, 75% capture) is the central case: about $2.2B over FY2030-39 and $1.35B in FY2040 (nominal fiscal years); the high end is retro_hi_rcredit (90% capture, twice the limits): about $12B and $5.6B. The low end is the central case (no lower case is modeled). The credit runs 12 years a retrofit, so it continues after FY2039. The small dip in carbon-price receipts (about $1-2B over FY2030-39) is not booked. clean power booking (dossiers/clean-power/6-cost.md part 6; clean_power_booking.py) |
 | LAB-4.09 | 0.002 | legacy/domains/domain-labor.md | no dollar figure next to the ID | — | Work's booking (dossiers/work/6-cost.md part 9; work_booking.py) |
 | LAB-11 | 0.059 | legacy/domains/domain-labor.md | no dollar figure next to the ID | — | Work's booking (dossiers/work/6-cost.md part 9; work_booking.py) |
 | LAB-18 | 0.017 | legacy/domains/domain-labor.md | no dollar figure next to the ID | — | Work's booking (dossiers/work/6-cost.md part 9; work_booking.py) |
@@ -155,7 +155,7 @@ For each ledger row with a cost, the domain file's lines that name the ID are se
 | EDU-6 | 0.001 | legacy/domains/domain-education.md | no dollar figure next to the ID | — | Education booking (dossiers/agenda/education/6-cost.md part 8; education_booking.py) |
 | EDU-10.03 | 0.0031 | legacy/domains/domain-education.md | no dollar figure next to the ID | — | Education booking (dossiers/agenda/education/6-cost.md part 8; education_booking.py) |
 | CLI-5H1 | 0.008 | legacy/domains/domain-climate.md | no dollar figure next to the ID | — | One more winter of the automatic bill credit at its added amount above LIHEAP's base ($8B, memo 5 B), winter 2029-30, FY2030 (DEC-2026-12-22-03; booked past about 100.9% on DEC-2026-12-22-15); bill protection (CLI-5L) rides inside it and is booked from FY2030 already; the CLI-5H and CLI-5L rails move to R1 in the clean-up's last step (DEC-2026-12-22-12) |
-| CLI-1R1 | 0.01149 | legacy/domains/domain-climate.md | no dollar figure next to the ID | — | 45Y and 48E for wind, solar and storage beginning construction after R1's enactment and finished in 2029 (DEC-2026-12-22-05; on DEC-2026-12-22-15): the energy model's central case, a quarter of 2029's builds qualifying (range a quarter to all: about $13-54B; climate-r1-power-credits-pricing.md); FY2038-39 inside the credits' ceiling (DEC-2026-11-25-03) |
+| CLI-1R1 | 0.01096 | legacy/domains/domain-climate.md | no dollar figure next to the ID | — | 45Y and 48E for wind, solar and storage beginning construction after R1's enactment and finished in 2029 (DEC-2026-12-22-05; on DEC-2026-12-22-15): the energy model's central case, a quarter of 2029's builds qualifying (range a quarter to all: about $13-54B; climate-r1-power-credits-pricing.md); FY2038-39 inside the credits' ceiling (DEC-2026-11-25-03) |
 | CLI-11R1 | 0.001125 | legacy/domains/domain-climate.md | no dollar figure next to the ID | — | The transition guarantee's 2029 cohort, closures from R1's enactment (DEC-2026-12-22-06; on DEC-2026-12-22-15): workers paid over two years and the places' tax replacement over ten, on clean_power_path.py's arithmetic; FY2029's part in fiscal-fy2029.csv |
 | CLI-5HA | 0.000239 | legacy/domains/domain-climate.md | no dollar figure next to the ID | — | HHS's LIHEAP office rebuilt (DEC-2026-12-22-17): about 30 staff, the records match and technical assistance to states and tribes for the automatic credit, $20M a year in FY2026 dollars from FY2029, grown with prices (an estimate; climate-r1-booking.md) |
 | CLI-1HC | 0.003 | legacy/domains/domain-climate.md | no dollar figure next to the ID | — | 25C for tax year 2029 (DEC-2026-12-22-19): one year early, claimed on 2029 returns in FY2030, about $3B (JCT scored 25C's repeal at $21.2B through FY2034, EV-CLP-215; refundable here) |
@@ -170,8 +170,8 @@ For each ledger row with a cost, the domain file's lines that name the ID are se
 | ED1 | 2.1 | legacy/domains/domain-revenue.md | ledger middle not among the figures given for this ID | 2.602 | Reaches every worker (~$830-900 a year at the median wage if all on the worker); needs D3 and D4 decisions; would move ~$1.2T of general-fund claims (FAM-2, EDU-1, EDU-3, EDU-4) into the fund |
 | C1P | 0.2366781160088708 | legacy/domains/domain-revenue.md | ledger middle not among the figures given for this ID | 0.244 | Increment against decided $150 baseline. Financing and dividend booked once by CLI-2O and CLI-2. Not available again to CLI-5. |
 | IMM-EV | 0.0233 | legacy/domains/domain-revenue.md | no dollar figure next to the ID | — | Social Security's funds lose about $42B over FY2030-39 on the same convention (dossiers/immigration/6-cost.md part 2); not a sign the mandate pays for itself |
-| C3A | 0.157 | legacy/domains/domain-revenue.md | no dollar figure next to the ID | — | General-fund receipts in full (DEC-2026-11-14-02; no pay-out in CLI-3A); JCT's offset applies (CXA) |
-| CXA | -0.0383 | legacy/domains/domain-revenue.md | no dollar figure next to the ID | — | The payment is a new fee, so the convention for new excise taxes and fees applies (DEC-2026-11-12-08, part 4); the energy model applies none |
+| C3A | 0.167 | legacy/domains/domain-revenue.md | no dollar figure next to the ID | — | General-fund receipts in full (DEC-2026-11-14-02; no pay-out in CLI-3A); JCT's offset applies (CXA) |
+| CXA | -0.0407 | legacy/domains/domain-revenue.md | no dollar figure next to the ID | — | The payment is a new fee, so the convention for new excise taxes and fees applies (DEC-2026-11-12-08, part 4); the energy model applies none |
 | HCU | 4.606 | legacy/domains/domain-revenue.md | no dollar figure next to the ID | — | Replaces HCW, HCA, HCP and HCH; the booked 2 points above $20K/$40K are on top (stage G: drop or fold in; with them 70.1% of workers pass, not 88.7%). Paid into the plan's fund (DEC-2026-11-15-29) |
 | HCW | -1.386 | legacy/domains/domain-revenue.md | no dollar figure next to the ID | — | Formula row of the fold-in (HCU replaces it) |
 | HCA | -0.227 | legacy/domains/domain-revenue.md | no dollar figure next to the ID | — | Formula row of the fold-in (HCU replaces it) |

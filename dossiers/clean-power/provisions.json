@@ -175,7 +175,7 @@
   "decisions": [
    "DEC-2026-11-13-06"
   ],
-  "parameters": "Every adult 18 and over gets one equal share each quarter, adult dependents included; children are covered by the child benefit (FAM-1), not a share. The payment is called the Climate Dividend in statute and on every deposit and notice. It is not taxable and does not count as income for any federal program (shared rule 1, `DEC-2026-11-12-06`). Size: 80% of the quarter's combustion receipts divided by the adults paid. Per adult, nominal, a year, on the energy model (MOD-energy): $405 in 2035 and $486 in 2040 (working assumption; the legacy read gave $439 and $492). Before the price starts in January 2031 there are no quarterly payments; the first, one-time payment goes out in October-December 2030 (CLI-2A.03)",
+  "parameters": "Every adult 18 and over gets one equal share each quarter, adult dependents included; children are covered by the child benefit (FAM-1), not a share. The payment is called the Climate Dividend in statute and on every deposit and notice. It is not taxable and does not count as income for any federal program (shared rule 1, `DEC-2026-11-12-06`). Size: 80% of the quarter's combustion receipts divided by the adults paid. Per adult, nominal, a year, on the energy model (MOD-energy): $412 in 2035 and $496 in 2040 (working assumption; the legacy read gave $439 and $492). Before the price starts in January 2031 there are no quarterly payments; the first, one-time payment goes out in October-December 2030 (CLI-2A.03)",
   "eligibility": "",
   "vehicle": [
    {
@@ -560,7 +560,7 @@
    "DEC-2026-11-13-06",
    "DEC-2026-11-14-02"
   ],
-  "parameters": "A supplier short of credits pays an alternative compliance payment per missing megawatt-hour, capped at $40 in 2025 dollars, indexed to prices (working choice, the carbon model's figure). Treasury collects the payments as **general-fund receipts**; they fund no separate account or pay-out (`DEC-2026-11-14-02`). Grid build-out is paid from the general fund through the second tranche and the standby builder (CLI-10.01, CLI-10.03), which can be enlarged if ready-to-build need appears; a grid account funded by the payments was weighed and set aside for now (memo 9). On the energy model's run of the decided set (MOD-energy, `models/tools/energy/results.md`), the clean share is 73% in 2035, 88% in 2040 and 92% in 2045, limited by grid access, not price, so suppliers pay about **$0.16 trillion over FY2030-39 and about $41 billion in FY2040**, then $20-36 billion a year to 2050 ($0.07 trillion and $21 billion if the permitting package passes; `6-cost.md`, part 2). They are a charge on electricity bills; lower- and moderate-income households keep the bill credit's own funding (CLI-5H.01)",
+  "parameters": "A supplier short of credits pays an alternative compliance payment per missing megawatt-hour, capped at $40 in 2025 dollars, indexed to prices (working choice, the carbon model's figure). Treasury collects the payments as **general-fund receipts**; they fund no separate account or pay-out (`DEC-2026-11-14-02`). Grid build-out is paid from the general fund through the second tranche and the standby builder (CLI-10.01, CLI-10.03), which can be enlarged if ready-to-build need appears; a grid account funded by the payments was weighed and set aside for now (memo 9). On the energy model's run of the decided set (MOD-energy, `models/tools/energy/results.md`), the clean share is 73% in 2035, 87% in 2040 and 91% in 2045, limited by grid access, not price, so suppliers pay about **$0.17 trillion over FY2030-39 and about $42 billion in FY2040**, then $27-38 billion a year to 2050 ($0.10 trillion and $18 billion with BAAJA, now law, which isn't booked; `6-cost.md`, part 2). They are a charge on electricity bills; lower- and moderate-income households keep the bill credit's own funding (CLI-5H.01)",
   "eligibility": "",
   "vehicle": [
    {
@@ -733,7 +733,7 @@
   "decisions": [
    "DEC-2026-11-13-07"
   ],
-  "parameters": "Net zero greenhouse gas emissions by 2050, and 61-66% below 2005 by 2035, as the national targets. The act states that no domestic package the project has modeled reaches the 2035 range (the decided set reaches about 43% below 2005 in net greenhouse gases on the energy model, `models/tools/energy/results.md`; the legacy model's Package A gave about 48%), and requires an annual progress report against both",
+  "parameters": "Net zero greenhouse gas emissions by 2050, and 61-66% below 2005 by 2035, as the national targets. The act states that no domestic package the project has modeled reaches the 2035 range (the decided set reaches about 42% below 2005 in net greenhouse gases on the energy model, `models/tools/energy/results.md`; the legacy model's Package A gave about 48%), and requires an annual progress report against both",
   "eligibility": "",
   "vehicle": [
    {
