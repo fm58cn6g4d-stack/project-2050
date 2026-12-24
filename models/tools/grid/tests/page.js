@@ -92,7 +92,7 @@ async function run(b, w, h, scheme) {
   for (const c of phone ? all.filter((_, i) => i % 6 === 0) : all) { await p.selectOption('#c-b', c); await p.waitForFunction(() => !/Loading the regions/.test(document.querySelector('#c-reg').textContent)); await look('compare '+c); }
   await p.selectOption('#c-b', 'current'); for (const m of await values('#c-m')) { await p.selectOption('#c-m', m); await wait(40); await look('compare metric '+m); }
   await tab('ideas'); for (const y of ['40', '35']) { await p.selectOption('#rg-y', y); await wait(60); await look('regions 20'+y); }
-  const ideas = await p.$$eval('[data-idea]', e => e.map(x => x.dataset.idea)); if (ideas.length !== 7) bad.push(`${tag} ${ideas.length} cards of changes, not 7`);
+  const ideas = await p.$$eval('[data-idea]', e => e.map(x => x.dataset.idea)); if (ideas.length !== 9) bad.push(`${tag} ${ideas.length} cards of changes, not 9`);
   for (const i of ideas) { await tab('ideas'); await p.click(`[data-idea="${i}"]`); await wait(900); await look('change '+i); if (!/The plan, with/.test(await p.innerText('#main-panel'))) bad.push(`${tag} change ${i} did not reach the map`); }
   await shot('change'); await tab('week');
   for (const c of ['plan', 'current']) for (const y of await values('#wy')) { await p.selectOption('#wc', c); await p.selectOption('#wy', y); await wait(250); await look(`week ${c} ${y}`); }

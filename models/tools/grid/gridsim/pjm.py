@@ -6,7 +6,7 @@ from .base import *
 from . import week as k, adequacy as AD
 from .runs import OUT, done
 GR = [('coal', ('coal', 'coalccs')), ('gas', ('gascc', 'gasct', 'gasst', 'oil', 'gasccs')), ('nuclear', ('nuclear',)), ('hydro', ('water',)), ('wind', ('wind', 'offwind')), ('solar', ('solar',)), ('battery', ('battery', 'ldes')), ('other', ('dr', 'other', 'links')), ('flex', ('datacenters',))]
-CASES = ['current', 'plan', 'cl~demand=pjm', 'plan~demand=pjm', 'plan~pjm_rule=off', 'plan~before_dec23', 'plan~idea=flexall', 'plan~idea=flexnow', 'plan~idea=flexnowall', 'plan~demand=pjm+flexnowall', 'plan~idea=midwest20', 'plan~idea=notexas', 'plan~idea=conn4', 'plan~pps_year=2035', 'plan~pps_year=2045', 'cl~idea=nogas', 'plan~idea=nogas', 'cl~demand=pjm+nogas', 'plan~demand=pjm+nogas', 'plan-credits', 'plan-baaja', 'plan-heat', 'plan-vehicles', 'plan-largeload', 'plan-pps']
+CASES = ['current', 'plan', 'cl~demand=pjm', 'plan~demand=pjm', 'plan~pjm_rule=off', 'plan~before_dec23', 'plan~idea=flexall', 'plan~idea=flexnow', 'plan~idea=flexnowall', 'plan~demand=pjm+flexnowall', 'plan~idea=midwest20', 'plan~idea=notexas', 'plan~idea=conn4', 'plan~idea=package4', 'plan~idea=package6', 'plan~pps_year=2035', 'plan~pps_year=2045', 'cl~idea=nogas', 'plan~idea=nogas', 'cl~demand=pjm+nogas', 'plan~demand=pjm+nogas', 'plan-credits', 'plan-baaja', 'plan-heat', 'plan-vehicles', 'plan-largeload', 'plan-pps']
 # PJM's own report on the storm (July 17, 2023), figures 29 and 38: at the worst hour 33,404 MW of 86,058 MW of gas and 7,165 of 45,183 MW of coal were out; over December 23-25 gas was 77% available
 WORST = dict(gas=1-33404/86058, coal=1-7165/45183); REST = dict(gas=.77, coal=1-7165/45183); GASC = ('gascc', 'gascc_new', 'gasct', 'gasct_new', 'gasst', 'gasccs')
 

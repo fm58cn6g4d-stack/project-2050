@@ -14,6 +14,9 @@ const TESTS = [
     ['idea=flexall', 'All unmatched use turns down', 'The rule allows turning down all of the use a site hasn’t matched with new clean supply.', 'CLI-6A.03'],
     ['idea=flexnow', 'Cover sites connecting now', 'Applies the same rule to data centers that connect from 2027.', 'Not decided'],
     ['demand=pjm', 'Demand grows as PJM forecasts', 'PJM expects about 30 GW more peak demand in 2035 than the project’s forecast, mostly data centers.', 'PJM load forecast, January 2026']]],
+  ['Two changes together', 'Faster connections help clean power most, and data centers turning down help the Mid-Atlantic most. These run both at once.', [
+    ['idea=package4', 'Connections 4 points faster, every new data center turns down', 'Regions connect plants 4 points a year faster from 2029, and data centers connecting from 2027 can turn down all of their new use.', 'Not decided'],
+    ['idea=package6', 'Connections 6 points faster, every new data center turns down', 'The same, with 6 points a year.', 'Not decided']]],
   ['A check on coal', 'The project’s own model has coal gone by 2035. This simulator keeps much of it as storm backup.', [
     ['pps_year=2035', 'Close all coal by 2035', 'Every unit without capture closes at the end of 2034, to see what steps in.', 'A check on this model, not a policy']]]
 ];
