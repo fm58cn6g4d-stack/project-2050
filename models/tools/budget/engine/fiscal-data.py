@@ -78,8 +78,10 @@ ADJUSTMENTS = [
     # again. CBO has not scored H.R. 11270 (December 23, 2026); the amounts are CBO's by-year
     # savings for sec. 10105 in its June 29, 2025 estimate of the Senate substitute (-$5.64B FY2028,
     # -$5.63B FY2029; -$40.0B over FY2028-34, against -$40.8B for the enacted law, CRS R48552 table 3).
-    # The enacted law's delay for the highest-error states (clause iii) makes the true FY2028-29
-    # figures somewhat smaller; replace with CBO's score of H.R. 11270 when it is published.
+    # CBO's estimate of P.L. 119-21 as enacted (2025), which already delayed the share for the
+    # highest-error states (its clause iii), would put the FY2028-29 savings somewhat lower. Sec. 4102
+    # strikes clause (iii) and starts every state in FY2030, so under the farm bill no state pays in
+    # FY2028-29. Replace with CBO's score of H.R. 11270 when it is published.
     # The rest of the bill has no CBO score and is left out (CBO's estimates of the earlier H.R. 7567
     # put its net direct spending within about $1 billion of zero over FY2026-36). Negative = higher outlays, as for ADJ-T2.
     {"id": "ADJ-S1", "label": "SNAP state benefit cost share delayed from FY2028 to FY2030 (2026 farm bill, H.R. 11270 sec. 4102): federal outlays FY2028", "kind": "out_other_mandatory",

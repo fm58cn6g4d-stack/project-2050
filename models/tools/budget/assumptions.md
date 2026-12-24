@@ -118,7 +118,7 @@ ADJ-S1 and ADJ-S2: the 2026 farm bill (H.R. 11270 sec. 4102) delays P.L. 119-21'
 - **Where:** models/tools/budget/engine/fiscal-data.py (ADJUSTMENTS ADJ-S1, ADJ-S2); models/data/budget/post-february.csv
 - **Source:** CBO's by-year estimate of sec. 10105 for the Senate substitute (June 29, 2025; SRC-6621, EV-SEC-720); the law: SRC-6619, EV-SEC-718
 - **Decided by:** Espen (the farm bill update, December 23, 2026)
-- **Notes:** An estimate until CBO scores H.R. 11270; the enacted law's delay for the highest-error states makes the true FY2028-29 figures somewhat smaller. The rest of the farm bill is unscored and not adjusted. Booked as outlays, not lower receipts (fiscal-model.py adj_outlays).
+- **Notes:** An estimate until CBO scores H.R. 11270; P.L. 119-21 as enacted in 2025 already delayed the share for the highest-error states (its clause iii), so CBO's figures for that law would be somewhat smaller. Sec. 4102 strikes clause (iii), so under the farm bill no state pays in FY2028-29. The rest of the farm bill is unscored and not adjusted. Booked as outlays, not lower receipts (fiscal-model.py adj_outlays).
 
 ### ASM-ADJ-INTEREST
 
