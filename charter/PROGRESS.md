@@ -2,7 +2,7 @@
 
 Role: the live status of the plan (`charter/PLAN.md`, section 6): who is working, what is in motion, where each dossier stands, what comes next, known gaps and open questions for Espen. Only the lead edits it, folding in the "For the board" notes from workers' PRs (`DEC-2026-11-12-03`). Status: current. It holds no history: finished work is in Git and the PRs, decisions are in `charter/decisions.md`, and rules are in `charter/STANDARDS.md`.
 
-Updated December 24, 2026, about 00:00 UTC, by the outgoing Claude lead `session_01UQzgBt7p1foZdUrZ5ksnYp` (handoff below). The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
+Updated December 24, 2026, about 05:20 UTC, by the Claude lead `session_01UQzgBumnotfzTNdzBWwfpa` (picture below). The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
 
 ## Standing sessions
 
@@ -11,6 +11,29 @@ Updated December 24, 2026, about 00:00 UTC, by the outgoing Claude lead `session
 | Lead | `session_01UQzgBumnotfzTNdzBWwfpa` (started by the outgoing lead; Most capable) | Project 2050: lead | December 24, about 00:00 UTC (handover from `session_01UQzgBt7p1foZdUrZ5ksnYp`, this PR) |
 | Reviewer | `session_01UQzgBx2n1nDrKJjmRwkBP9` | Project 2050: reviewer | December 21, about 08:08 UTC; task `trig_01WTGYupqqRyMqB44iqtGVqB` (minute 32, every three hours) |
 | Strategy | none live (`session_01UQzgBuA3EdnR7Dx4kUq1un` is archived) | | |
+
+### Lead picture: December 24, about 05:20 UTC
+
+**Where we are:** stage I (wave two), the climate step's clean-up (`DEC-2026-12-22-12`). Step 4 merged (#769, on Espen's label). The energy model fix merged (#774, on Espen's label, from Espen's own session `session_01UQzgBv5h5KpyDPdK7Ljbza`). It counts the credits once, counts 59 GW of existing plants (RF-053 closed) and rebooks C3A to $167.0B. Espen chose SNAP option (b) (`DEC-2026-12-24-01`, #772), and #776 wrote it into CLI-5H.01. Also merged: #771 (this lead's handoff), #773 and #775 (the grid follow-ups: delivery 0.29.0 events for CLI-6A.04 and CLI-10.04, and EV-CLP-760 to -785). Booked: **FY2056 debt 100.91%** (was 100.94%). The scenario app was updated after #774 (version `1798089383-0dc8`).
+
+- **Merge order:** #770 (the farm bill, tier 3) is rebuilding on main at MOD-budget 0.36.0 and delivery 0.31.0. FY2056 debt is about +0.04 point, 100.91% to about 100.95%, to be confirmed by the rebuild. The reviewer's request for changes on `5b9f28f` is for merge reasons only. Espen's session may open a routine PR (site figures 87%, 42% and about $410 with a re-pin; regional bills and the Mid-Atlantic supply notes). Whichever lands second merges main.
+- **Active sessions:** the reviewer `session_01UQzgBx2n1nDrKJjmRwkBP9` (about 320,000 tokens); the farm bill worker `session_01UQzgBw8uLP1qCW5sjRHjG6` (about 490,000; report-back the lead). Finished, for Espen to archive: the SNAP worker `session_01UQzgBugJehf2ao35rvrA1f`, the step 4 worker `session_01UQzgBuLiS6shUim92KoZoC` and the grid follow-ups worker `session_01UQzgBwgqU4H1PmLWMEEFvD`. The former lead `session_01UQzgBt7p1foZdUrZ5ksnYp` is quiet.
+- **Scheduled:** the lead's safety net `trig_01RVPEbtBT4jJMnuSFqCXn4M` (05:52 UTC, re-armed every three hours); the reviewer's task `trig_01WTGYupqqRyMqB44iqtGVqB`. Disabled or fired, never deleted: `trig_011ivNrA2251GZ3RPD73iZDM` and the outgoing lead's `trig_01Sz9cj1LyDpNnrb6edxxM6i`.
+- **Waiting on Espen:** #770's label, once it is approved and current.
+- **To record as a decision** when #770 comes to Espen: Espen's framing of the farm bill (December 23, quoted in the handoff below).
+
+**Owed, in order** (replaces the December 24 handoff list below):
+1. **#770 (the farm bill),** then a decision PR recording Espen's framing.
+2. **The BAAJA basis for the clean standard's payments (C3A),** a question for Espen (#774's "For the board"). On the corrected model with BAAJA, the payments are $98B over FY2030-39 and $18B in FY2040. Booked: $167B and $42B, from the results of record, which leave BAAJA out. Moving the booking lowers receipts, so it needs its own run and Espen's decision.
+3. **The climate clean-up's end:** the lead's record fixes for `DEC-2026-12-22-11` (a) to (e) in a decision PR. Then #769's leftovers:
+   - CLI-5's vehicle split, which needs the `climate` scoring method to support splits;
+   - the LAB-18, CLI-7, CLI-10 and CLI-3A rail mismatches, which no December 22 answer decides;
+   - R1's Byrd out-years ($136B more after FY2039 was added);
+   - #764's CLI-9.02 phasing and CLI-1A.01 stacking;
+   - SRC-4632's "ROWE from January 2028".
+4. **#774's follow-ups** (Espen's session): the site's 87%, 42% and about $410 with a re-pin.
+5. **The brief's pin** (`10954d2`): 8 fiscal claims; "aim-for-now" is stale.
+6. As December 23's items 2, 4, 5, 6, 7 and 8 below. After each booking, update the scenario app.
 
 ### Lead handoff: December 24, about 00:00 UTC
 
