@@ -53,8 +53,9 @@ The Mid-Atlantic, GW short on PJM's test:
 
 - **How fast regions can connect plants** is the assumption that matters most. Growth of 6.4% a year is the 2005-2025 record; the permitting law's extra, up to 4 points in regions with a grid operator, is a judgment. Started from 2015, the same rule gives 50 GW a year nationally for 2023-25 against 44 in fact, and misses region by region: it allows Texas 6 where 10 opened. In 2015 the known trend was only 2.0%.
 - **The Mid-Atlantic after 2031 may be too hopeful.** PJM's study has rated supply nearly flat; here a shortage pays owners to build, and they do. PJM's ratings for later years assume a different mix of plants than the plan's. Its emergency purchase (about 6.8 GW by June 2032, not cleared by federal regulators) isn't included. Half of a new line's size counts toward the requirement, an assumption.
+- **Where new reactors go.** Up to version 0.3.1 the model allows 2 GW a year in any zone, with no state siting laws. It puts 6 GW in New York City and Long Island by 2037 under today's law and 14 GW in eastern Virginia by 2043. National totals are capped separately.
 - **Data centers turning down.** The rule allows a site to be turned down by all the use it hasn't matched. The model assumes half of new use, from 2030, for sites connecting after the act.
-- **A Mid-Atlantic storm depends on the neighbors.** With 2022's plant failures and imports held to 3.5 GW, the region is short in the storm repeat. With all the help the lines allow, it isn't. By 2040 the gap in that repeat is larger under the plan (26 GW) than under today's law (13 GW), where the plan's peak is 56 GW higher and its coal is closed.
+- **A Mid-Atlantic storm depends on the neighbors.** With 2022's plant failures and imports held to 3.5 GW, the region is short in the storm repeat. With all the help the lines allow, it isn't. By 2040 the gap in that repeat is larger under the plan (24 GW) than under today's law (12 GW), where the plan's peak is 56 GW higher and its coal is closed.
 - **The year-by-year view.** Real developers look ahead. The model tends to build a little late and to hold on to old plants.
 - **Existing wind, solar and batteries** are replaced in place at the end of their lives, at full cost.
 - **The 2025 test and the forward years differ.** The test adds plant start-up limits, coal that runs whatever the price, and running reserve. The forward years leave them out so that hundreds of runs can finish; at 2025 gas prices the forward model makes 755 TWh of coal power against 739 recorded.
@@ -67,6 +68,8 @@ The Mid-Atlantic, GW short on PJM's test:
 Results, including the failures, are in `data/results/` and on the page under "How sure". Two independent reviews of version 0.1 found 12 model errors and 19 policy mismatches; all were fixed or are stated (`data/results/review.json`). In short: 2025 national output by fuel is within 5% for every major fuel, CO2 within 1%; five regional fuel totals miss the 15% mark, each with a reason.
 
 ## Version
+
+0.3.1, December 24, 2026. The runs are the same as 0.3.0. Changes: a shortage in a storm week is now shared over hours and zones, so its worst hour is well defined (energy short is unchanged; worst hours fell, for example from 26 to 24 GW in the Mid-Atlantic's 2040 storm); a finding that put a 2050 shortage in Texas was wrong, it is in New York and New England; the 70% and 90% clean standard test, dropped by mistake from 0.3.0, is back; a page that compares any two runs; a test of every region without its neighbors (`gridsim/alone.py`).
 
 0.3.0, December 24, 2026. Changes from 0.2.0: PJM's own test of whether it has enough plants, with its ratings, requirement and prices; the December 23 decisions moved from tests into the plan; data center turn-down only for sites connecting after the act; tests with PJM's demand forecast and with no new gas; a page on the Mid-Atlantic shortage.
 

@@ -21,6 +21,11 @@ function inspect() {
   return [...new Set(o)].slice(0, 6);
 }
 
+async function menus(p, tag) {   // every choice a menu offers must be a run the page holds
+  const miss = await p.evaluate(() => { const R = D.surface.runs, a = Object.values(VARS).flat().map(v => v[0]).concat(TESTS.flatMap(t => t[2]).map(c => c[0]), DIAL.map(d => d[0]).filter(Boolean)).map(v => 'plan~'+v).concat(PJL.map(l => l[0]), PJB.map(l => l[0])); return [...new Set(a)].filter(x => !R[x] || !(D.surface.detail[x])); });
+  for (const x of miss) bad.push(`${tag} menu offers a run the page doesn’t have: ${x}`);
+}
+
 async function run(b, w, h, scheme) {
   const tag = `${w}-${scheme}`, p = await b.newPage({viewport: {width: w, height: h}, colorScheme: scheme, reducedMotion: 'reduce'});
   p.on('pageerror', e => bad.push(`${tag} error: ${e.message} ${(e.stack || '').split('\n')[1] || ''}`));
@@ -31,7 +36,7 @@ async function run(b, w, h, scheme) {
   const look = async n => { steps++; for (const x of await p.evaluate(inspect)) bad.push(`${tag} ${n}: ${x}`); };
   const tab = async t => { await p.click(`#tabs a[data-k=${t}]`); await wait(700); };
   const phone = w < 1081, policies = async () => { if (phone) await p.click('[data-pt=policy]'); }, story = async () => { if (phone) await p.click('[data-pt=story]'); };
-  const t0 = Date.now(); await p.goto(url); await p.waitForFunction(() => !document.querySelector('#loading')); console.log(tag, 'loaded in', Date.now()-t0, 'ms');
+  const t0 = Date.now(); await p.goto(url); await p.waitForFunction(() => !document.querySelector('#loading')); console.log(tag, 'loaded in', Date.now()-t0, 'ms'); await menus(p, tag);
 
   if (await p.isVisible('#tour')) {
     for (let i = 0; i < 6; i++) { await look('tour '+(i+1)); if (i < 2) await shot('tour'+(i+1)); await p.click('#t-next'); await wait(80); }
@@ -75,12 +80,17 @@ async function run(b, w, h, scheme) {
   for (const k of ['ArrowLeft', '+', '-', '0']) await p.keyboard.press(k);
   for (const z of ['#zin', '#zout', '#zfit']) await p.click(z);
 
-  for (const t of ['interactions', 'midatlantic', 'ideas', 'week', 'sure', 'design', 'about']) { await tab(t); await look(t); await shot(t); }
+  for (const t of ['interactions', 'compare', 'midatlantic', 'ideas', 'week', 'sure', 'design', 'about']) { await tab(t); await look(t); await shot(t); }
   await tab('interactions');
   for (const q of await p.$$eval('[data-seed]', e => e.map(x => x.dataset.seed))) { await p.click(`[data-seed="${q}"]`); await wait(60); await look('seed '+q); if (await p.$('#ixbox .warn')) bad.push(`${tag} seed ${q} has no result`); }
   await shot('seed');
   for (const q of ['cl', 'plan']) { await p.selectOption('#ixbase', q); for (const m of await values('#ixm')) await p.selectOption('#ixm', m); await look('interactions '+q); }
   await tab('midatlantic'); for (const c of await values('#pj-c')) { await p.selectOption('#pj-c', c); await wait(60); await look('mid-atlantic '+c); }
+  for (const c of await values('#al-c')) { await p.selectOption('#al-c', c); await wait(60); await look('alone '+c); }
+  for (const r of ['0', '4', '10']) { await p.selectOption('#al-r', r); await wait(40); await look('alone region '+r); }
+  await tab('compare'); const all = [...new Set(await values('#c-b'))];
+  for (const c of phone ? all.filter((_, i) => i % 6 === 0) : all) { await p.selectOption('#c-b', c); await p.waitForFunction(() => !/Loading the regions/.test(document.querySelector('#c-reg').textContent)); await look('compare '+c); }
+  await p.selectOption('#c-b', 'current'); for (const m of await values('#c-m')) { await p.selectOption('#c-m', m); await wait(40); await look('compare metric '+m); }
   await tab('ideas'); for (const y of ['40', '35']) { await p.selectOption('#rg-y', y); await wait(60); await look('regions 20'+y); }
   const ideas = await p.$$eval('[data-idea]', e => e.map(x => x.dataset.idea)); if (ideas.length !== 7) bad.push(`${tag} ${ideas.length} cards of changes, not 7`);
   for (const i of ideas) { await tab('ideas'); await p.click(`[data-idea="${i}"]`); await wait(900); await look('change '+i); if (!/The plan, with/.test(await p.innerText('#main-panel'))) bad.push(`${tag} change ${i} did not reach the map`); }

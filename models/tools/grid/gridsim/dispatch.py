@@ -8,14 +8,15 @@ from .lp import LP
 from .base import LK, NZ, A
 
 
-def run(load, must, vre, th, hyd, stor, fwd, rev, dt=1, threads=1, commit_h=24, vre_cost=-0.5, time=300, soc0=.5, spin=None, reg=None):
+def run(load, must, vre, th, hyd, stor, fwd, rev, dt=1, threads=1, commit_h=24, vre_cost=-0.5, time=300, soc0=.5, spin=None, reg=None, spread=False):
     T = load.shape[1]; G = len(th); L = len(LK); m = LP(); w = dt
     cap = np.stack([g['cap'] for g in th]); mc = np.array([g['mc'] for g in th]); mc = mc if mc.ndim == 2 else np.repeat(mc[:, None], T, 1); zg = np.array([g['z'] for g in th])
     P = m.var('p', (G, T), 0, cap, mc*w); ft = m.var('fwd', (L, T), 0, np.repeat(fwd[:, None], T, 1), (LK.hurdle.values[:, None]+.01)*w); rt = m.var('rev', (L, T), 0, np.repeat(rev[:, None], T, 1), (LK.hurdle.values[:, None]+.01)*w)
-    V = m.var('vre', (NZ, T), 0, vre, vre_cost*w); U = m.var('uns', (NZ, T), 0, np.maximum(load, 0), A['voll']*w); X = m.var('spill', (NZ, T), 0, np.maximum(must, 0), 1*w)
+    V = m.var('vre', (NZ, T), 0, vre, vre_cost*w); U = m.var('uns', (NZ, T), 0, np.maximum(load, 0)*(.03 if spread else 1), A['voll']*w); more = [m.var(f'uns{i}', (NZ, T), 0, np.maximum(load, 0)*(.03 if i < 8 else 1), A['voll']*(1+.01*i)*w) for i in range(1, 9)] if spread else [];      # spread: deeper slices of a shortage cost slightly more, so it is shared over hours and zones
+    X = m.var('spill', (NZ, T), 0, np.maximum(must, 0), 1*w)
     H = m.var('hyd', (NZ, T), hyd[0], np.maximum(hyd[0], hyd[1]), 0.)
     bal = m.rows('bal', (NZ, T), load-must, load-must); zi = np.arange(NZ)[:, None]; t = np.arange(T)[None]
-    m.add(bal[zg][:, :], P, 1.); m.add(bal, V, 1.); m.add(bal, U, 1.); m.add(bal, X, -1.); m.add(bal, H, 1.)
+    m.add(bal[zg][:, :], P, 1.); m.add(bal, V, 1.); m.add(bal, U, 1.); [m.add(bal, u_, 1.) for u_ in more]; m.add(bal, X, -1.); m.add(bal, H, 1.)
     ia, ib, ls = LK.ia.values, LK.ib.values, LK.loss.values[:, None]
     m.add(bal[ia], ft, -1.); m.add(bal[ib], ft, 1-ls); m.add(bal[ib], rt, -1.); m.add(bal[ia], rt, 1-ls)
     e = m.rows('hyde', (NZ,), 0, hyd[2]); m.add(np.repeat(e[:, None], T, 1), H, w)
@@ -37,6 +38,6 @@ def run(load, must, vre, th, hyd, stor, fwd, rev, dt=1, threads=1, commit_h=24, 
         ps = [i for i in range(G) if th[i]['tech'] == 'gasct']
         if ps: q = m.var('quick', (len(ps), T), 0, np.inf, 6.*w); m.add(k[reg[zg[ps]]], q, 1.); kk = m.rows('qk', (len(ps), T), -np.inf, cap[ps]); m.add(kk, q, 1.); m.add(kk, P[ps], 1.)
     m.solve(threads=threads, time=time); g = lambda n: m.val(n)
-    out = dict(p=g('p'), vre=g('vre'), uns=g('uns'), hyd=g('hyd'), spill=g('spill'), fwd=g('fwd'), rev=g('rev'), price=m.dual('bal')/w, status=m.status, obj=m.obj, n=m.n, m=m.m)
+    out = dict(p=g('p'), vre=g('vre'), uns=g('uns')+sum(g(f'uns{i}') for i in range(1, 9)) if spread else g('uns'), hyd=g('hyd'), spill=g('spill'), fwd=g('fwd'), rev=g('rev'), price=m.dual('bal')/w, status=m.status, obj=m.obj, n=m.n, m=m.m)
     if stor: out.update(ch=g('ch'), dis=g('dis'), soc=g('soc'))
     return out

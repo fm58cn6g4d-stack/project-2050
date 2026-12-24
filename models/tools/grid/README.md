@@ -32,7 +32,8 @@ python3 -m gridsim.runs base                                  # today's law, no 
 python3 -m gridsim.runs singles variants ranges pairs holdout # each policy, date, strength, range and pair
 python3 -m gridsim.export ; python3 -m gridsim.pages          # the page's data
 python3 -m gridsim.pjm                                        # the Mid-Atlantic page, with a repeat of the December 2022 storm
-python3 -m gridsim.compare                                    # beside outside studies
+python3 -m gridsim.compare       # beside outside studies
+python3 -m gridsim.alone         # every region without its neighbors
 python3 -m gridsim.regional                                   # beside the regional design in dossiers/clean-power/regional
 python3 tests/test_logic.py ; python3 tests/test_web.py ; python3 tests/test_connections.py ; python3 tests/findings.py ; python3 tests/collect.py
 ```

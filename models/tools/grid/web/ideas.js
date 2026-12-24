@@ -2,7 +2,8 @@
 const IDEA = {
   'before_dec23': 'no December 23 decisions', 'idea=notexas': 'Texas turning the offer down', 'idea=midwest20': '20 GW of lines from the Midwest', 'idea=flexall': 'all unmatched data center use turning down', 'idea=flexnow': 'data centers connecting now covered too', 'idea=flexnowall': 'every new data center turning down first',
   'demand=pjm': 'demand growing as PJM forecasts', 'pps_year=2035': 'coal closed by 2035',
-  'idea=conn2': 'connections growing 2 points faster', 'idea=conn4': 'connections growing 4 points faster', 'idea=conn6': 'connections growing 6 points faster', 'idea=connm2': 'connections growing 2 points slower'
+  'idea=conn2': 'connections growing 2 points faster', 'idea=conn4': 'connections growing 4 points faster', 'idea=conn6': 'connections growing 6 points faster', 'idea=connm2': 'connections growing 2 points slower',
+  'idea=package4': 'faster connections (4 points) and every new data center turning down', 'idea=package6': 'faster connections (6 points) and every new data center turning down'
 };
 const TESTS = [
   ['Your December 23 decisions', 'These are now part of the adopted plan: one connection queue in more regions, the 35 GW where it pays, the Texas offer, and data centers that bring clean power or go first.', [
@@ -40,7 +41,7 @@ function ideasView() {
   };
   const bars = pts.map(([k, v]) => { const c = g(run(k), 'clean', 2035); return `<div class="bar"><span>${v === 0 ? '<b style="text-align:left">The plan as adopted</b>' : `${Math.abs(v)} points a year ${v > 0 ? 'faster' : 'slower'}`}</span><span class="t"><i style="left:0;width:${c}%;background:var(--${v === 0 ? 'ink' : 'hydro'});border-radius:0 4px 4px 0"></i></span><b>${fmt(c, 1)}%</b></div>`; }).join('');
   const rows = pts.map(([k, v]) => { const r = run(k); return [v === 0 ? 'As adopted' : (v > 0 ? '+' : '−')+Math.abs(v)+' points', fmt(at(r.nat.lim_conn, 2035)), fmt(g(r, 'clean', 2040))+'%', fmt(g(r, 'acp_twh', 2035)), fmt(g(r, 'cap_coal', 2035))]; });
-  el.innerHTML = `<div class="wrap"><div class="stack"><h2>Changes to test</h2><p class="lead">Changes on top of the adopted plan, each run in full to show what it would do.</p></div>
+  el.innerHTML = `<div class="wrap"><div class="stack"><h2>What if</h2><p class="lead">Changes on top of the adopted plan, each run in full to show what it would do.</p></div>
   <div class="stack"><h3>What if regions connected plants faster?</h3><p>This limit holds the plan back most, and it is the least certain number in the model. The plan reaches ${fmt(g(P, 'clean', 2035))}% clean in 2035. ${[70, 75, 80].map(reach).join(' ')}</p>
   <div class="cols"><div><h4>Clean share in 2035</h4>${bars}</div><div class="stack">${table(['', 'Can connect in 2035, GW', 'Clean, 2040', 'Bought out in 2035, TWh', 'Coal still open in 2035, GW'], rows, [1, 2, 3, 4])}<p class="note">Regions opened 49 GW in 2025, with batteries counted at half. From 2005 to 2025 that grew 6.4% a year.</p></div></div></div>
   ${TESTS.map(([t, d, c]) => `<div class="stack"><h3>${t}</h3><p>${d}</p><div class="cols">${c.map(card).join('')}</div></div>`).join('')}${D.regional ? regionalPart() : ''}</div>`;

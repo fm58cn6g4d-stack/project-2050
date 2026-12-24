@@ -26,8 +26,8 @@ def storm(name, year, texas_loss=None):
     hc = f[f.tech == 'hydro'].groupby('z').mw.sum().reindex(range(NZ)).fillna(0).values; gm = pd.read_csv(DATA+'/gen2025_zone_month.csv'); h = np.zeros(NZ)
     for r in gm[gm.tech == 'hydro'].itertuples(): h[ZI[r.zone]] = max(r[3+mo], 0)
     e = h/(DAYS[mo]*24)*T; st = [dict(z=z, p=u.mw.sum(), e=u.mw.sum()*(10 if t == 'psh' else 2.5), rte=.82, tech=t) for t in ('psh', 'battery') for z, u in f[f.tech == t].groupby('z')]; lim = lambda c: LK[c].values.astype(float); new = LK.source.astype(str).str.contains('new corridor').values
-    r = dispatch.run(load*1., must, vre, th, (np.zeros((NZ, T)), np.repeat(hc[:, None]*.9, T, 1), e), st, lim('mw_fwd'), lim('mw_rev')); u = r['uns']
-    q = pd.DataFrame(dict(zone=ZS, region=Z.transreg, short_gwh=u.sum(1)/1e3, peak_short_gw=u.max(1)/1e3, lost_gw=lost.max(1)/1e3, min_temp_c=tm.min(1), price=np.median(r['price'], 1), load_peak=load.max(1)/1e3, reserve=(sum_by(th, T)+must+vre+hc[:, None]-load).min(1)/1e3)); return q, r
+    r = dispatch.run(load*1., must, vre, th, (np.zeros((NZ, T)), np.repeat(hc[:, None]*.9, T, 1), e), st, lim('mw_fwd'), lim('mw_rev'), spread=True); u = r['uns']
+    q = pd.DataFrame(dict(zone=ZS, region=Z.transreg, short_gwh=u.sum(1)/1e3, peak_short_gw=u.max(1)/1e3, lost_gw=lost.max(1)/1e3, min_temp_c=tm.min(1), price=np.median(r['price'], 1), load_peak=load.max(1)/1e3, reserve=(sum_by(th, T)+must+vre+hc[:, None]-load).min(1)/1e3)); q['peak_short_gw'] = [u[i, (u[Z.transreg.values == q.region[i]]).sum(0).argmax()]/1e3 for i in range(NZ)]; return q, r      # each zone's share of its region's worst hour, so a region's zones add up to it
 
 
 def sum_by(th, T):

@@ -24,8 +24,8 @@ let POL = [], ACT = [];
 const setKey = on => { // the name of an exact run for this policy mix, if there is one
   const a = ACT.filter(k => on.has(k)), off = ACT.filter(k => !on.has(k)); let n = null;
   if (!off.length) n = 'plan'; else if (!a.length) n = 'prebaaja'; else if (a.length === 1 && a[0] === 'baaja') n = 'current';
-  else if (off.length <= 2) n = 'plan-'+off.join('-'); else if (on.has('baaja') && a.length <= 3) n = 'cl+'+a.filter(k => k !== 'baaja').join('+');
-  return n && D.surface.runs[n]?.nat.clean.length === D.surface.years.length ? n : null;   // pair runs stop at 2040, so a mix that is only a pair is estimated after that
+  else if (off.length <= 3) n = 'plan-'+off.join('-'); else if (on.has('baaja') && a.length <= 4) n = 'cl+'+a.filter(k => k !== 'baaja').join('+');
+  return n && D.surface.runs[n]?.nat.clean.length === D.surface.years.length ? n : null;
 };
 const VARS = {
   price: [['price_scale=0.5', 'Half the price'], ['price_scale=1.5', 'Half again as high'], ['price_first=2033', 'Starts in 2033'], ['price_repeal=2033', 'Repealed from 2033']],
@@ -34,11 +34,12 @@ const VARS = {
   builder: [['builder_first=2039', 'First power 2039']], ccs45q: [['capture=0.9', 'Capture reaches 90%']], delivery: [['delivery_lead=1', 'A year earlier'], ['delivery_lead=2', 'Two years earlier']], staffing: [['staffing=E', 'Early path, from 2027']]
 };
 const runs = () => D.surface.runs;
-/* pair runs stop at 2040, and the overlap found in 2040 is held after that. second-order estimate: start from the nearer of today's law and the full plan, add each policy's own effect, then each pair's overlap */
+/* the estimate for a mix that wasn't run: start from the nearer of today's law and the full plan, add each policy's own effect, each pair's overlap, then what threes add beyond their pairs */
 function estimate(on, pick) {
   const a = ACT.filter(k => k !== 'baaja' && on.has(k)), off = ACT.filter(k => !on.has(k)), R = runs(), g = n => R[n] && pick(R[n]); const add = (x, y, s = 1) => x.map((v, i) => v+s*y[i]), sub = (x, y) => x.map((v, i) => v-y[i]);
-  const expand = (base, list, one, two) => { const b = g(base); if (!b) return null; let o = b.slice(); const d = {}; for (const k of list) { const r = g(one(k)); if (!r) return null; d[k] = sub(r, b); o = add(o, d[k]); } for (let i = 0; i < list.length; i++) for (let j = i+1; j < list.length; j++) { const r = g(two(list[i], list[j])); if (r) { const e = r.map((v, t) => v-b[t]-d[list[i]][t]-d[list[j]][t]); o = o.map((v, t) => v+e[Math.min(t, e.length-1)]); } } return o; };
-  const P = expand('plan', off, k => 'plan-'+k, (i, j) => `plan-${i}-${j}`), C = on.has('baaja') ? expand('current', a, k => 'cl+'+k, (i, j) => `cl+${i}+${j}`) : null;
+  const expand = (base, list, one, two, three) => { const b = g(base); if (!b) return null; let o = b.slice(); const d = {}; for (const k of list) { const r = g(one(k)); if (!r) return null; d[k] = sub(r, b); o = add(o, d[k]); } for (let i = 0; i < list.length; i++) for (let j = i+1; j < list.length; j++) { const r = g(two(list[i], list[j])); if (r) { const e = b.map((_, t) => { const q = Math.min(t, r.length-1); return r[q]-b[q]-d[list[i]][q]-d[list[j]][q]; }); o = add(o, d[i+' '+j] = e); } }
+    for (let i = 0; i < list.length; i++) for (let j = i+1; j < list.length; j++) if (d[i+' '+j]) for (let k = j+1; k < list.length; k++) { const r = g(three(list[i], list[j], list[k])), p = [d[i+' '+j], d[i+' '+k], d[j+' '+k]]; if (r && r.length === b.length && p[1] && p[2]) o = o.map((v, t) => v+r[t]-b[t]-d[list[i]][t]-d[list[j]][t]-d[list[k]][t]-p[0][t]-p[1][t]-p[2][t]); } return o; };
+  const P = expand('plan', off, k => 'plan-'+k, (i, j) => `plan-${i}-${j}`, (i, j, k) => `plan-${i}-${j}-${k}`), C = on.has('baaja') ? expand('current', a, k => 'cl+'+k, (i, j) => `cl+${i}+${j}`, (i, j, k) => `cl+${i}+${j}+${k}`) : null;
   if (!C) return P; if (!P) return C; const wc = 1/(a.length*a.length+.01), wp = 1/(off.length*off.length+.01); return P.map((v, i) => (v*wp+C[i]*wc)/(wp+wc));
 }
 const curId = () => S.variant ? 'plan~'+S.variant : setKey(S.on);
@@ -81,7 +82,7 @@ function areaChart(el, xs, sers, o = {}) {
   el.onpointermove = e => { const b = el.getBoundingClientRect(), v = xs[0]+(e.clientX-b.left-L)/(w-L-R)*(xs[xs.length-1]-xs[0]); let k = 0; xs.forEach((x, i) => { if (Math.abs(x-v) < Math.abs(xs[k]-v)) k = i; }); tip(e, `<b>${o.xn ? o.xn(k) : xs[k]}</b><br>${sers.filter(s => s.v[k] > .05).reverse().map(s => `${esc(s.n)}: ${fmt(s.v[k], o.d ?? 0)}`).join('<br>')}${o.line ? `<br>${esc(o.ln || 'Demand')}: ${fmt(o.line[k], o.d ?? 0)}` : ''}${o.u ? `<br>${o.u}` : ''}`); }; el.onpointerleave = () => tip();
 }
 function lineChart(el, xs, sers, o = {}) {
-  const w = el.clientWidth || 320, h = o.h || 170, L = o.left ?? 38, R = o.right ?? 92, B = 22, T0 = 10, all = sers.flatMap(s => s.v).filter(v => v != null), mn = o.min ?? Math.min(0, ...all), mx = o.max ?? Math.max(...all)*1.06, X = x => L+(w-L-R)*(x-xs[0])/(xs[xs.length-1]-xs[0]), Y = v => T0+(h-T0-B)*(1-(v-mn)/(mx-mn)); let out = '';
+  const w = el.clientWidth || 320, h = o.h || 170, L = o.left ?? 38, R = o.right ?? 92, B = 22, T0 = 10, all = sers.flatMap(s => s.v).filter(v => v != null), mn = o.min ?? Math.min(0, ...all), mx = o.max ?? (Math.max(...all)*1.06 || 1), X = x => L+(w-L-R)*(x-xs[0])/(xs[xs.length-1]-xs[0]), Y = v => T0+(h-T0-B)*(1-(v-mn)/(mx-mn)); let out = '';
   for (const t of ticks(mn, mx, 4)) out += `<line x1="${L}" x2="${w-R}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--rule)"/><text x="${L-6}" y="${Y(t)+4}" text-anchor="end">${fmt(t)}</text>`;
   if (o.band) out += `<path d="M${xs.map((x, i) => `${X(x)},${Y(o.band[1][i])}`).join('L')}L${[...xs].reverse().map((x, i) => `${X(x)},${Y(o.band[0][xs.length-1-i])}`).join('L')}Z" fill="var(--hydro)" opacity=".18"/>`;
   const ends = sers.map(s => ({s, y: Y(s.v[s.v.length-1])})).sort((a, b) => a.y-b.y); ends.forEach((e, i) => { if (i && e.y-ends[i-1].y < 15) e.y = ends[i-1].y+15; });

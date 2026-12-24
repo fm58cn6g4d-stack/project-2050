@@ -17,7 +17,7 @@
     "short": 0,
     "load": 4902097331.56
    },
-   "seconds": 0.9
+   "seconds": 1.2
   },
   {
    "case": "current",
@@ -35,7 +35,7 @@
     "short": 0,
     "load": 107271627.33
    },
-   "seconds": 0.7
+   "seconds": 0.8
   },
   {
    "case": "current",
@@ -53,7 +53,7 @@
     "short": 0,
     "load": 97625971.43
    },
-   "seconds": 0.5
+   "seconds": 0.8
   },
   {
    "case": "plan",
@@ -71,7 +71,7 @@
     "short": 0,
     "load": 5393432841.08
    },
-   "seconds": 0.6
+   "seconds": 0.7
   },
   {
    "case": "plan",
@@ -89,7 +89,7 @@
     "short": 0,
     "load": 126182647.11
    },
-   "seconds": 0.7
+   "seconds": 0.9
   },
   {
    "case": "plan",
@@ -107,7 +107,7 @@
     "short": 0,
     "load": 112218633.06
    },
-   "seconds": 0.7
+   "seconds": 1.1
   },
   {
    "case": "plan",
@@ -134,16 +134,16 @@
    "python": {
     "co2": 23.36,
     "cost": 19.54,
-    "short": 99903.17,
+    "short": 100665.05,
     "load": 186114853.47
    },
    "page": {
     "co2": 23.36,
     "cost": 19.54,
-    "short": 99710.18,
+    "short": 100469.38,
     "load": 186113773.2
    },
-   "seconds": 0.9
+   "seconds": 1.1
   },
   {
    "case": "plan",
@@ -161,7 +161,7 @@
     "short": 0,
     "load": 158077871.75
    },
-   "seconds": 0.9
+   "seconds": 1.1
   }
  ]
 }

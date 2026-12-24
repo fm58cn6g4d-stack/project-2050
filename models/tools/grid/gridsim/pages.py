@@ -43,5 +43,5 @@ def fixed():
 if __name__ == '__main__':
     os.makedirs(W+'/weeks', exist_ok=True); os.makedirs(W+'/design', exist_ok=True); fixed(); print('fixed files done', flush=True)
     if len(sys.argv) < 2:
-        with get_context('spawn').Pool(4) as p:
+        with get_context('spawn').Pool(int(os.environ.get("GRID_PROCS", 4))) as p:
             for r in p.imap_unordered(one, [(c, y) for c in CASES for y in YEARS]): print(*r, flush=True)
