@@ -173,7 +173,7 @@ class Sim:
         n = m.var('n', (nb,), 0, ub, cost)
         yk = y >= 2028; nt = {}
         early = {t: v for t, v in dict(gascc=2031, gasct=2030, gasccs=2033, nuclear=2034, geo=2029, ldes=2030).items()}
-        ngmax = {'gasccs': np.array([4000. if STOR[z] else 0 for z in range(NZ)]), 'nuclear': np.full(NZ, 2000.), 'geo': GEO*1., 'ldes': np.full(NZ, 3000.), 'gascc': np.full(NZ, 6000.), 'gasct': np.full(NZ, 6000.)}
+        ngmax = {'gasccs': np.array([4000. if STOR[z] else 0 for z in range(NZ)]), 'nuclear': w.NUCOK*a['nuclear_zone_mw'], 'geo': GEO*1., 'ldes': np.full(NZ, 3000.), 'gascc': np.full(NZ, 6000.), 'gasct': np.full(NZ, 6000.)}
         fut = np.mean([max(PO.carbon_price(q, p['price_first'], p['price_repeal'], p['price_scale']) if p['price'] else 0, 0)-cp for q in range(y, y+12)]) if p['price'] else 0.
         for t in early:
             c0 = ann(t); 
@@ -241,6 +241,7 @@ class Sim:
             m.add(np.full(NZ, k[0]), dw, -C_['dc'])
         k = m.rows('turbine', (1,), -np.inf, max(lim['turbine']*yr-got['gascc'].sum()-got['gasct'].sum(), 0)); [m.add(np.full(NZ, k[0]), nt[t], 1.) for t in ('gascc', 'gasct', 'gasccs')]
         k = m.rows('windind', (1,), -np.inf, max(lim['wind']*yr-got['wind'].sum(), 0)); j = np.where(B.tech.values == 'wind')[0]; m.add(np.full(len(j), k[0]), n[j], 1.)
+        k = m.rows('windzone', (NZ,), -np.inf, np.maximum(np.maximum(w.WINDTOP, a['wind_zone_start_mw'])*(1+a['wind_zone_growth'])**max(0, y-2025)*yr-got['wind'], 0)); m.add(k[B.z.values[j]], n[j], 1.)      # a zone new to wind starts small
         k = m.rows('nucind', (1,), -np.inf, max(0, min(6000., 600.*(y-2033)))*yr); m.add(np.full(NZ, k[0]), nt['nuclear'], 1.); k = m.rows('geoind', (1,), -np.inf, max(0, min(5000., 300.*1.25**(y-2029)))*yr if y >= 2029 else 0.); m.add(np.full(NZ, k[0]), nt['geo'], 1.); k = m.rows('ccsind', (1,), -np.inf, max(0, min(4000., 500.*(y-2032)))*yr); m.add(np.full(NZ, k[0]), nt['gasccs'], 1.); k = m.rows('ldind', (1,), -np.inf, max(0, min(12000., 600.*(y-2029)))*yr); m.add(np.full(NZ, k[0]), nt['ldes'], 1.); j = np.where(B.tech.values == 'offwind')[0]; k = m.rows('ofsind', (1,), -np.inf, max(0, min(4000., 500.*(y-2032)))*yr); m.add(np.full(len(j), k[0]), n[j], 1.)
         # connections by region; a closed plant's own connection can be reused outside the queue
         preg = np.zeros(w.NG); [np.add.at(preg, w.RI, CONN_W[t]*got[t]) for t in ('wind', 'solar', 'offwind', 'gascc', 'gasct')]; np.add.at(preg, w.RI, .5*bp); ru = np.zeros(w.NG); np.add.at(ru, w.RI, s.reuse*.8)
@@ -287,7 +288,7 @@ class Sim:
         # value of moving one more megawatt on each corridor, $/MW-year: price gap less losses and trading cost, both directions
         gap = lambda x, z_, l_: np.maximum(pr[z_]*(1-l_)-pr[x]-LK.hurdle.values[:, None], 0); vlink = (gap(ia, ib, ls)+gap(ib, ia, ls))[:, R]@w.WT+(np.minimum(np.maximum(price[ib]*(1-ls)-price[ia], 0), 15e3)+np.minimum(np.maximum(price[ia]*(1-ls)-price[ib], 0), 15e3))[:, S].sum(1)
         x2 = lambda k: -m.dual(k); bind = dict(crew=float(x2('crew')[0]), equip=float(x2('equip')[0]), turbine=float(x2('turbine')[0]), wind=float(x2('windind')[0])); connd = x2('conn')
-        rz = -m.z[m.names['n']]; sit = np.zeros(w.NG); np.maximum.at(sit, w.RI[B.z.values], np.where(ub > 0, np.maximum(rz, 0), 0)); O['siting'] = sit
+        rz = -m.z[m.names['n']]; sit = np.zeros(w.NG); np.maximum.at(sit, w.RI[B.z.values], np.where(ub > 0, np.maximum(rz, 0), 0)); np.maximum.at(sit, w.RI, x2('windzone')); O['siting'] = sit
         # public money: production credits for ten years, investment credits when built, 45Q, and the federal share of grid lines
         for i, r in enumerate(B.itertuples()):
             if nn[i] > 0 and frac(r.tech) > 0: s.cohort.append((y, y+10, nn[i]*cfm[i]*(1-0)*frac(r.tech)*PTC*(1.35 if r.tech == 'offwind' else 1.)/1e9, r.z))
