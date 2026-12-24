@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"), newest first. Status: current.
 
+## 0.35.0 (2026-12-23)
+
+A new baseline: the 2026 farm bill (H.R. 11270, sec. 4102) delays P.L. 119-21's SNAP state benefit share from FY2028 to FY2030, so the adopted baseline adds ADJ-S1 and ADJ-S2, $5.64B and $5.63B of federal outlays in FY2028 and FY2029 (CBO's by-year figures for sec. 10105; `ASM-ADJ-S`). Interface: a post-February adjustment to an outlay category is now counted as outlays (the fiscal model's `adj_outlays`, the account ledger's outlay bridges and `adjustment_split`, the scenario page), where every adjustment before was lower customs receipts; `ledger_categories` leaves the adjustment bridges out, so the zero-difference gate is unchanged.
+- **Results:** current law's FY2028-29 primary outlays +$5.6B a year and the debt after them higher by that plus its interest; the plan's FY2056 debt 100.98% of GDP (was 100.94% on main), FY2040 112.37% (112.34%; +0.033 point), the FY2040 deficit +$0.7B.
+
 ## 0.34.0 (2026-12-22)
 
 The December 22 climate answers (`DEC-2026-12-22-03` to `-07`, `-17`, `-19`; `models/bookings/climate_r1_booking.py`; `dossiers/foundations/notes/climate-r1-booking.md`): five new rows. CLI-5H1 (the bill credit's first winter, $8.0B in FY2030), CLI-1R1 (45Y and 48E from R1's enactment, the energy model's central case, $11.5B over FY2030-37), CLI-11R1 (the worker guarantee's 2029 cohort, February-September 2029, $0.46B in FY2029 and $1.13B over FY2030-38), CLI-5HA (HHS's LIHEAP office, $20M a year in FY2026 dollars from FY2029) and CLI-1HC (25C for tax year 2029, $3.0B in FY2030). The ledger keeps them to $1 million (FINE_ROWS). No code or interface change.

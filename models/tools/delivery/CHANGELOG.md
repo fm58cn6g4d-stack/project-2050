@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-delivery`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.29.0 (2026-12-23)
+
+The budget model's new baseline (MOD-budget 0.35.0: the 2026 farm bill's SNAP cost-share delay, ADJ-S1 and ADJ-S2) raises the debt the interest cost of a point of output gap is measured on. No code or interface change.
+- **Results:** the interest cost of one point, $387.6B (was $387.4B) in the first case reported, and up by about $0.1B in each case; no other figure moved.
+
 ## 0.28.0 (2026-12-23)
 
 The change calendar's rows citing `dossiers/clean-power/5-delivery.md` follow its new line numbers, after the regional grid design's two timeline rows (`DEC-2026-12-23-02`, `-03`). No new events, and no code or interface change.
