@@ -2,15 +2,34 @@
 
 Role: the live status of the plan (`charter/PLAN.md`, section 6): who is working, what is in motion, where each dossier stands, what comes next, known gaps and open questions for Espen. Only the lead edits it, folding in the "For the board" notes from workers' PRs (`DEC-2026-11-12-03`). Status: current. It holds no history: finished work is in Git and the PRs, decisions are in `charter/decisions.md`, and rules are in `charter/STANDARDS.md`.
 
-Updated December 24, 2026, about 21:10 UTC, by the outgoing Claude lead `session_01UQzgBumnotfzTNdzBWwfpa` (handoff below). The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
+Updated December 24, 2026, about 22:10 UTC, by the Claude lead `session_01UQzgBxEPmNq4Ejm5XtCp9G` (lead picture below). The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
 
 ## Standing sessions
 
 | Role | Session | Title | Since |
 | --- | --- | --- | --- |
-| Lead | `session_01UQzgBxEPmNq4Ejm5XtCp9G` (started by the outgoing lead; Most capable) | Project 2050: lead | December 24, about 21:10 UTC (handover from `session_01UQzgBumnotfzTNdzBWwfpa`, this PR) |
+| Lead | `session_01UQzgBxEPmNq4Ejm5XtCp9G` (started by the outgoing lead; Most capable) | Project 2050: lead | December 24, about 21:10 UTC (handover from `session_01UQzgBumnotfzTNdzBWwfpa`, #781) |
 | Reviewer | `session_01UQzgBx2n1nDrKJjmRwkBP9` | Project 2050: reviewer | December 21, about 08:08 UTC; task `trig_01WTGYupqqRyMqB44iqtGVqB` (minute 32, every three hours) |
 | Strategy | none live (`session_01UQzgBuA3EdnR7Dx4kUq1un` is archived) | | |
+
+### Lead picture: December 24, about 22:10 UTC
+
+**Where we are:** stage I (wave two), the climate step's clean-up (`DEC-2026-12-22-12`). Steps 1-4 are merged; what's left is in "Owed" below. Merged since the 05:20 picture: #770 (the farm bill's baseline update, kept by `DEC-2026-12-24-03`), #778 (the energy model fix's follow-up), #779 (`DEC-2026-12-24-02`, the farm bill as partial progress), #781 (this lead's handoff) and #780 (on Espen's label, December 24 at 22:04 UTC: `-03`, and `-04`, which makes any change to the current-law baseline tier 3 in `.github/merge-policy.json` and `charter/STANDARDS.md`). Booked, unchanged: **FY2056 debt 100.945%**, FY2040 112.356%, FY2050 105.146%. The scenario app is at version `1798094503-032c` (after #770).
+
+- **Open PRs:** this one (tier 2, the board).
+- **Merge queue:** the grid simulator (tier 1 planning aid that books nothing; it touches none of `-04`'s baseline files), then the regional comparison note under `dossiers/clean-power/regional/`, then any BAAJA booking (tier 3). Both grid sessions message the lead before each push.
+- **Active sessions:** the lead; the reviewer `session_01UQzgBx2n1nDrKJjmRwkBP9` (about 489,000 tokens at 21:00 UTC: hand it over before 600,000). Espen's own: the regional grid session `session_01UQzgBv5h5KpyDPdK7Ljbza` (about 264,000 of a 400,000 window) and the grid simulator `session_01UQzgBt22G3bVFU8Xsrtpev` (about 136,000; a full rerun in progress). The former lead `session_01UQzgBumnotfzTNdzBWwfpa` has stepped back.
+- **The BAAJA basis for C3A, revised figures** (the regional grid session, about 21:02 UTC, replacing the 18:40 figures in the handoff below; what-ifs at `b64306d`, not the full pipeline, not checked by the lead). Two errors in the booked C3A line weigh more than BAAJA: after FY2040 the line grows with GDP while MOD-energy has the payments falling, and MOD-energy charges the standard on generation where CLI-3A.01 says a share of sales (the simulator's 2025 sales-to-demand ratio, 0.921, is unchecked). FY2056 debt: both fixes without BAAJA 102.16%; with BAAJA, CLI-1's FY2030-39 cost tied to the model, CLI-4R, CLI-1R1 and the carbon price lines 102.48% (FY2040 112.94%, FY2050 106.29%; build ceiling low / high 101.85% / 102.68%). C3A over FY2030-39: $167.0B booked, about $15B with the fixes and BAAJA at the central pace, $172B at the low pace. The session has asked Espen whether to prepare one budget change with both fixes, BAAJA and the updated credit costs, each effect shown separately, with offset options. Fix 2 needs a MOD-energy change (version and changelog).
+- **Scheduled:** the lead's safety net `trig_01PtjyVVZxfPCq5Tz5RmhPeA` (one-shot, December 25 at 00:03 UTC, re-armed every three hours); the reviewer's task `trig_01WTGYupqqRyMqB44iqtGVqB`. Disabled or fired, never deleted: those listed in the handoff below.
+- **Waiting on Espen:** the BAAJA basis (in the regional grid session).
+- **Session cap:** three Claude sessions working at once, not counting Espen's own.
+
+**Owed, in order** (replaces the 21:10 handoff list below):
+1. **The BAAJA basis for C3A and the two C3A errors** (above), when Espen answers: one booking PR through the full pipeline with a debt-account row and named offsets, tier 3.
+2. **The grid tools** in the merge-queue order above, as their sessions ask.
+3. **The climate clean-up's end:** the lead's record fixes for `DEC-2026-12-22-11` (a) to (e) in a decision PR, then #769's leftovers (as listed under December 24, 05:20).
+4. **The farm bill's small items**, as item 5 of the 21:10 handoff.
+5. **The brief's pin** (`10954d2`), then December 23's items 2 and 4 to 8. After each booking, update the scenario app.
 
 ### Lead handoff: December 24, about 21:10 UTC
 
