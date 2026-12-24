@@ -8,13 +8,13 @@ Updated December 24, 2026, about 21:10 UTC, by the outgoing Claude lead `session
 
 | Role | Session | Title | Since |
 | --- | --- | --- | --- |
-| Lead | `NEW_LEAD_ID` (started by the outgoing lead; Most capable) | Project 2050: lead | December 24, about 21:10 UTC (handover from `session_01UQzgBumnotfzTNdzBWwfpa`, this PR) |
+| Lead | `session_01UQzgBxEPmNq4Ejm5XtCp9G` (started by the outgoing lead; Most capable) | Project 2050: lead | December 24, about 21:10 UTC (handover from `session_01UQzgBumnotfzTNdzBWwfpa`, this PR) |
 | Reviewer | `session_01UQzgBx2n1nDrKJjmRwkBP9` | Project 2050: reviewer | December 21, about 08:08 UTC; task `trig_01WTGYupqqRyMqB44iqtGVqB` (minute 32, every three hours) |
 | Strategy | none live (`session_01UQzgBuA3EdnR7Dx4kUq1un` is archived) | | |
 
 ### Lead handoff: December 24, about 21:10 UTC
 
-The outgoing lead `session_01UQzgBumnotfzTNdzBWwfpa` hands over at about 520,000 tokens. The new lead, `NEW_LEAD_ID`, takes this note as its picture. Former lead `session_01UQzgBumnotfzTNdzBWwfpa`, December 24: it covered #771, #772 and #776 (SNAP option (b), `DEC-2026-12-24-01`), #769, #773 to #775 (grid follow-ups), #774 and #778 (the energy model fix), #770 (the farm bill), #777, #779 (`-02`), #780 (`-03`, `-04`), and the scenario app's updates after #774 and #770.
+The outgoing lead `session_01UQzgBumnotfzTNdzBWwfpa` hands over at about 520,000 tokens. The new lead, `session_01UQzgBxEPmNq4Ejm5XtCp9G`, takes this note as its picture. Former lead `session_01UQzgBumnotfzTNdzBWwfpa`, December 24: it covered #771, #772 and #776 (SNAP option (b), `DEC-2026-12-24-01`), #769, #773 to #775 (grid follow-ups), #774 and #778 (the energy model fix), #770 (the farm bill), #777, #779 (`-02`), #780 (`-03`, `-04`), and the scenario app's updates after #774 and #770.
 
 **Where we are:** stage I (wave two), the climate step's clean-up (`DEC-2026-12-22-12`). Steps 1-4 are merged; what's left is in "Owed". Booked: **FY2056 debt 100.945%**, FY2040 112.356%, FY2050 105.146%. #770 added the farm bill's delay of SNAP's state share to the baseline (+0.036 point, a re-estimate). It merged as tier 2 under the rules then in force; Espen confirmed it (`-03`). The scenario app (https://claude.ai/artifact/WeraJcj2PJZSpvWSz3qgva) was last updated after #770 (version `1798094503-032c`).
 
