@@ -11657,7 +11657,8 @@
   ],
   "source": "SRC-4641",
   "anchor": [
-   "about 1,111 megawatts of additional combustion-turbine generation between 2030 and 2033. Together, those projects total about 3,841 megawatts.",
+   "The order directs Duke to pursue about 2,730 megawatts of new combined-cycle natural gas generation and about 1,111 megawatts of additional combustion-turbine generation between 2030 and 2033.",
+   "Together, those projects total about 3,841 megawatts.",
    "For coal, regulators extended certain unit-retirement dates beyond those in the commission’s 2024 plan"
   ],
   "locator": "Body, paragraphs 3-4",
@@ -11797,7 +11798,7 @@
    "Most regions require curtailment deeper than 90% in at least one hour"
   ],
   "locator": "Abstract",
-  "grade": "B",
+  "grade": "C",
   "fact_date": "2026-11",
   "checked": "2026-12-23",
   "recheck": "2027-11-30",
