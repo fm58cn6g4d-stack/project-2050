@@ -61,6 +61,7 @@ This is the region with the most new data center load, and it is only 55% clean 
 
 - **It is an estimate of differences, not a forecast of bills.** The order of the regions is firmer than the dollars.
 - **The regional check runs high.** On its own it gives a rise of 2.8 cents a kWh in 2035 and 2.3 in 2040. The national model gives 1.5 and 1.2. Part of the 2035 gap is that the check charges the standard's $40 on all gas power, not only on the shortfall. Each region is moved by the same amount, or scaled, to match the national figure. Those are the two ends in the table.
+- **Closing coal plants counts as a saving:** the upkeep of the coal plants that current law keeps open, at $50 a kW a year (a working choice). Without it, no region's bill moves by more than about $1 a month.
 - **It leaves out** lines and wires inside a region, lines between regions, state programs, and how each utility sets rates. Regulated and market regions pass costs on differently.
 - **Whole states stand in for grid regions.** Ohio counts as Mid-Atlantic, and Arkansas and Louisiana as Midwest.
 - **New Mid-Atlantic supply is tested, not priced against alternatives.** The amounts are working choices.

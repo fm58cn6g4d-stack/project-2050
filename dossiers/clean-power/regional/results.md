@@ -44,10 +44,10 @@ The `plan` cases must build all the wind, solar and storage in MOD-energy's `dec
 | `2035_plan_phase_fix` | 71.5% | 8.0 | 11 | 60 | 1,605 | 0.7% | 388 | 317.4 |
 | `2035_plan_phase8_fix` | 71.5% | 13.5 | 17 | 60 | 1,604 | 0.7% | 388 | 317.9 |
 | `2035_plan_phase_fix_pjm_solar` | 72.2% | 8.0 | 11 | 58 | 1,564 | 0.8% | 388 | 316.0 |
-| `2035_plan_phase_fix_pjm_offshore` | 71.8% | 8.0 | 11 | 58 | 1,587 | 0.7% | 388 | 315.4 |
+| `2035_plan_phase_fix_pjm_offshore` | 71.8% | 8.0 | 11 | 58 | 1,587 | 0.7% | 388 | 318.1 |
 | `2035_plan_phase_fix_pjm_firm` | 72.1% | 8.0 | 11 | 55 | 1,569 | 0.7% | 388 | 316.4 |
-| `2035_plan_phase_fix_pjm_all` | 73.2% | 8.0 | 11 | 50 | 1,510 | 0.8% | 388 | 312.9 |
-| `2040_plan_policy35_fix_pjm_all` | 90.5% | 35.0 | 48 | 2 | 600 | 3.6% | 613 | 367.8 |
+| `2035_plan_phase_fix_pjm_all` | 73.2% | 8.0 | 11 | 50 | 1,510 | 0.8% | 388 | 315.6 |
+| `2040_plan_policy35_fix_pjm_all` | 90.5% | 35.0 | 48 | 2 | 600 | 3.6% | 613 | 373.1 |
 | `2040_plan_none_fixdr` | 87.2% | 0.0 | 0 | 43 | 807 | 4.8% | 541 | 371.7 |
 | `2040_plan_policy35_fixdr` | 88.2% | 35.0 | 48 | 11 | 744 | 4.1% | 540 | 368.0 |
 

@@ -155,6 +155,8 @@ def solve(name, year, ties='none', tie_total=None, weeks=None, load=1.0, fixed=N
     lo = .999 if build else -np.inf       # build=True: the plan's wind, solar and storage totals must all be built; otherwise they are only ceilings
     total('solar', [idx['Cs']], n['solar'], lo * n['solar']); total('wind', [idx['Cw'], idx['Co']], n['wind'], lo * n['wind']); total('stor', [idx['Cb']], n['stor'], lo * n['stor']); total('firm', [idx['Cf']], n['firm'])
     had = {k: lb[idx[k]].copy() for k in ('Cs', 'Cw', 'Co', 'Cb', 'Cc', 'Ct', 'Cf')}      # standing or under construction: not counted as a new cost
+    for (r, k), gw in (more or {}).items():
+        if k == 'Co': had[k][ix[r]] -= gw      # offshore wind the case adds is new, so its cost counts
     if tie_total: total('ties', [idx['Cl']], tie_total)
     if fixed is not None and not isinstance(fixed, str):
         for k in ('Cs', 'Cw', 'Co', 'Cb', 'Cc', 'Ct', 'Cf', 'Cl'): lb[idx[k]] = ub[idx[k]] = fixed[k]
@@ -190,7 +192,7 @@ def solve(name, year, ties='none', tie_total=None, weeks=None, load=1.0, fixed=N
     out['_caps'] = {k: g(k).tolist() for k in ('Cs', 'Cw', 'Co', 'Cb', 'Cc', 'Ct', 'Cf', 'Cl')}
     return out
 
-# The energy model's current-law path with BAAJA (`cl_L`), its capacity count corrected; coal TWh is national. No carbon price or clean standard.
+# The energy model's current-law path with BAAJA (`cl_L`), its capacity count corrected; coal is national GW. No carbon price or clean standard.
 CL = {2035: dict(FIX[2035], load=5305 / 4429, wind=256.0, solar=414.0, stor=143 + 23.1, hours=5.1, firm=11.0, co2=0, coal=91.0), 2040: dict(FIX[2040], load=5644 / 4429, wind=309.0, solar=563.0, stor=209 + 23.1, hours=6.5, firm=12.0, co2=0, coal=58.0)}
 # More clean supply inside the Mid-Atlantic (PJM), on top of the plan's national totals, GW by 2035; twice as much by 2040 (working choices)
 PJM = dict(solar={('MIDA', 'Cs'): 25}, offshore={('MIDA', 'Co'): 5}, firm={('MIDA', 'Cf'): 5}); PJM['all'] = {**PJM['solar'], **PJM['offshore'], **PJM['firm']}

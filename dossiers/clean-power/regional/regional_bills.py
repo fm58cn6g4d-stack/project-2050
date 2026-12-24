@@ -2,7 +2,7 @@
 Role: a design aid for bills.md in this folder. It is NOT a project model of record: it books nothing.
 Usage: python regional_bills.py <folder with regional_check.py's saved cases> <EIA's 2024 average monthly bill workbook, table_5A.xlsx>
 Method: each region's change in power supply cost comes from regional_check.py: new plants (wind and solar after a 30% credit under the plan),
-fuel and the carbon price, and power bought less power sold. Every region is then shifted by the same number of cents, so that the average
+fuel and the carbon price, upkeep of the coal plants current law keeps open, and power bought less power sold. Every region is then shifted by the same number of cents, so that the average
 matches the national model's change in the retail price. The result is multiplied by the region's average home use in 2024."""
 import sys, json, csv, os
 import pandas as pd
@@ -15,12 +15,13 @@ ST = dict(CAL=['California'], NWP=['Washington', 'Oregon', 'Idaho', 'Montana'], 
           MIDA=['Pennsylvania', 'New Jersey', 'Maryland', 'Delaware', 'District of Columbia', 'Virginia', 'West Virginia', 'Ohio'], NY=['New York'], NE=['New England'],
           CAR=['North Carolina', 'South Carolina'], SE=['Georgia', 'Alabama', 'Mississippi'], TEN=['Tennessee'], FLA=['Florida'])
 NAT = {2035: 1.51, 2040: 1.21}        # cents a kWh, 2025 dollars: MOD-energy's retail price, `decided_L` less `cl_L`, with both fixes of version 0.3.0
-COAL = {2035: 91, 2040: 58}           # TWh of coal under current law, at $50 a MWh (working choice), shared by where today's coal plants are
+COAL = {2035: 91, 2040: 58}           # GW of coal plants still open under current law (MOD-energy), shared by where today's are
+COAL_FOM = .05                        # their yearly upkeep, $bn per GW ($50 a kW, working choice). The plan closes them, so it is a saving; their fuel is already in `run`
 
 def pay(case, credit, coal=0):
     o = json.load(open(IN + f'out_{case}.json')); p = o['pay']
     fl = {r['region']: float(r['coal']) for r in csv.DictReader(open(IN + 'fleet.csv'))}; t = sum(fl.values())
-    return [(credit * (p['Cs'][i] + p['Cw'][i] + p['Co'][i]) + sum(p[k][i] for k in ('Cc', 'Ct', 'Cf', 'Cb')) + p['run'][i] + coal * fl[r] / t * .05 + p['buy'][i], p['demand'][i]) for i, r in enumerate(REG)]
+    return [(credit * (p['Cs'][i] + p['Cw'][i] + p['Co'][i]) + sum(p[k][i] for k in ('Cc', 'Ct', 'Cf', 'Cb')) + p['run'][i] + coal * fl[r] / t * COAL_FOM + p['buy'][i], p['demand'][i]) for i, r in enumerate(REG)]
 
 def delta(year, plan, credit=.7, scale=False):
     a, b = pay(plan, credit), pay(f'{year}_law_none_fix', 1.0, COAL[year])
