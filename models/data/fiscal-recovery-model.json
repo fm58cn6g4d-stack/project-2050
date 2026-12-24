@@ -20768,8 +20768,8 @@
     "models/tools/inputs.py": "b3729bfe51f592a0b9540e0bd9fd2ab42081e439a470ed13ed6e97aa706df96b",
     "models/tools/budget/engine/fiscal-profiles.py": "fc33a46ecb2ddeeb6e4d5ec74089ea7f9526e5da21702518f0eebd0959a9343d",
     "models/data/fiscal-baseline.csv": "94660448f9e78071a3647351e2467dc28abd2aea9c8923284a82593403b704e7",
-    "build/ledger.json": "03843f3060ee34b069f17d4575c773b012c150db927781a21688b3bad5c0b866",
-    "build/fiscal-model.json": "ae488a7d2d5f2a681a75dcc6203e9a121101af4dc4e381f69f88a9fdcfe81c46",
+    "build/ledger.json": "eb5ebe304fc7234a8b7f98bde49d0b59fe7b25da40232766b0761ebe65673cdb",
+    "build/fiscal-model.json": "bd9272b859f3425cf2dc5fea7b13661daa1e0d99c819a33180a8fea624b5ec59",
     "legacy/sources/strategic-review-arithmetic.json": "4e084b39f51d47c0ce4da4ca1829dbe7e539748cb7f0239e7f9cf3202ca91123",
     "legacy/sources/education-transforming-education-act-analysis-and-trust-fund.md": "650339290894199f44c0450abfc89292fb9537810baf5aed5f0ce5fbd914625c",
     "models/data/inputs/capacity-funding.csv": "8029638510bb7841bcec09bd1244dd09f457a54e45ba6c46b7e3b18ba3082863",
@@ -20793,13 +20793,13 @@
     "models/data/inputs/incidence-keys.csv": "6d2cfc48064be6a2b48e649a20964e875ced07f2c24050bbb373353965d21ee9",
     "models/data/inputs/incidence-phase-in.csv": "2e0f2ccceb188eb63c5c72a6e56b412b0d3d9cd9c2be1bf7da2f64b50951233f",
     "models/data/inputs/incidence-rows.csv": "e1bc05bde7d9904e726175d2dd71e53554c92b8c18382416e9b68496c4e87418",
-    "models/data/inputs/ledger-bills.csv": "d95be77294037c707b53da286df584fba63806babb7d289bfc5267e6c9017bb8",
+    "models/data/inputs/ledger-bills.csv": "5fc35e1b82d711afbe3907eb0d41a7d6061964e57e2e98e5539b69e3f9183dd5",
     "models/data/inputs/ledger-conflicts.csv": "0859546aabb45c1157d860ccc0555cf53b541170e9328f72b6707ba1c19c4cff",
     "models/data/inputs/ledger-cuts.csv": "c06849bc11e09c00f167b588d4812f6d9547dbfcb508032832e54edb2c4d46cb",
     "models/data/inputs/ledger-dynamic.csv": "45ef0b33105a46f9977dc0a651a87f47beb8a4a1262808613e3b2c808b6b1c2d",
     "models/data/inputs/ledger-revenue.csv": "14021ee50fcb4e5923259224564c0f587330a9af1ecc63ce96a131ff5e1d462a",
     "models/data/inputs/settlement-paths.csv": "40d2cb6768ff2fbf5046b5e90003b5ae24065afdc46ee2e84a1934ab935d0d5f",
-    "models/data/inputs/votes-bills.csv": "b789257ed53185ba61bad385bddf7714686d4075ccd2d09064ad8585392db0f4",
+    "models/data/inputs/votes-bills.csv": "1e8709cc474ace0c890641f0fd97e343d904925102e46412fb64f3bf942a49e8",
     "models/data/inputs/votes-senate.csv": "2ba0d75a064e7c62b69b3e6138374ded3aba32a1bf55f23105c9380f78423611"
   }
 }

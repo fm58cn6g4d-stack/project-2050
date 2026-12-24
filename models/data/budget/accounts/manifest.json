@@ -46,7 +46,7 @@
  },
  "model": {
   "id": "MOD-budget",
-  "version": "0.34.0"
+  "version": "0.34.1"
  },
  "unit": "USD_million_nominal",
  "version": "0.3.0",
