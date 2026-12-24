@@ -30,7 +30,7 @@ Role: section 9 of the clean power dossier: a plain-language brief, messages, ha
 
 **In the second budget bill (R2), by about January 2030:** the credits for rooftop solar and home batteries, and for new and used electric cars, trucks and chargers, for the 2030 tax year (`DEC-2026-12-22-20`); the rest of the clean energy credits, stepping down on a fixed schedule as the new rules take over; help with flood, wind, wildfire and hail insurance for lower-income homeowners, from 2030; and the carbon price and the Climate Dividend.
 
-**Polluters pay, and every adult gets a Climate Dividend.** Power plants and large factories pay for the carbon they put in the air, starting January 1, 2031 at about $36 a ton and reaching $150 by 2037 (`DEC-2026-12-02-05`) [EV-CLP-700]. There is no carbon charge on your gas bill or at the pump. Most of the money comes back to every adult as the Climate Dividend, paid four times a year, tax-free. The first payment goes out in October-December 2030, before the price begins. On our estimates it is about $405 an adult in 2035.
+**Polluters pay, and every adult gets a Climate Dividend.** Power plants and large factories pay for the carbon they put in the air, starting January 1, 2031 at about $36 a ton and reaching $150 by 2037 (`DEC-2026-12-02-05`) [EV-CLP-700]. There is no carbon charge on your gas bill or at the pump. Most of the money comes back to every adult as the Climate Dividend, paid four times a year, tax-free. The first payment goes out in October-December 2030, before the price begins. On our estimates it is about $410 an adult in 2035.
 
 **Clean power built faster.** A clean electricity standard of 80% by 2035 and 100% by 2040, and vehicle standards written into law (`DEC-2026-11-13-06`). The national list of needed power lines, and a public builder that steps in where no one else will build one, start in 2029-30 (`DEC-2026-12-04-22`).
 
@@ -70,7 +70,7 @@ Americans are paying more for power, more for insurance and more after every sto
 ## Stories (composite illustrations, not real people)
 
 - **Denise, a home health aide on SNAP in Detroit.** Her energy credit arrives on her bill without a form, starting the winter of 2029-30. Her summer cooling bill counts too.
-- **Linda and Ray, retired in Ohio, heating with gas.** No carbon charge on their gas bill. In 2029 they replace their old furnace with a heat pump and claim the home credit on that year's return. Two Climate Dividends, about $810 a year in 2035 on our estimates, arrive with their Social Security.
+- **Linda and Ray, retired in Ohio, heating with gas.** No carbon charge on their gas bill. In 2029 they replace their old furnace with a heat pump and claim the home credit on that year's return. Two Climate Dividends, about $825 a year in 2035 on our estimates, arrive with their Social Security.
 - **Marcus, 35, a coal miner in West Virginia.** When the mine closes in 2029, he trains as a lineworker at 90% of his old pay. If he takes a job at $26 an hour instead of his old $40, he is topped up to $36 for every hour he works, for the rest of the two years.
 - **Rosebud County, Montana.** When the plant closes, the county's lost property tax is replaced in full the first year, then 10 points less each year over ten years, giving it time to rebuild its tax base.
 
@@ -80,7 +80,7 @@ Americans are paying more for power, more for insurance and more after every sto
 | --- | --- |
 | "Money off your energy bill from the winter of 2029-30, with no application, if you already get SNAP, SSI or energy help" | "Every state pays automatically the first winter": a state that can't match records in time pays on applications that winter |
 | "No carbon charge on your gas bill or at the pump" | "Your energy bills won't go up" (electricity rises somewhat while the grid is built) |
-| "About $405 an adult in 2035, on our estimates" | A firm dividend amount: it moves with what polluters pay |
+| "About $410 an adult in 2035, on our estimates" | A firm dividend amount: it moves with what polluters pay |
 | "The first dividend goes out in late 2030, before the price begins in 2031" | "The dividend starts in 2029": nothing from the carbon price starts before late 2030 |
 | "Home rebates turned back on from January 20, 2029, with money Congress already set aside" | An exact rebate total: how much is left in 2029 is a rough estimate |
 | "Lower-income households come out ahead on average on the price and dividend, on our estimates" | "Every family comes out ahead": the middle fifth is about even and the top two-fifths pay more than they get on the carbon channel, and households on coal- or oil-heavy grids may be behind |

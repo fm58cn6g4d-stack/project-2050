@@ -410,7 +410,7 @@
         ],
         "cost": [
           "On our estimates the clean-energy credits step down under the law, and their cost falls to nothing by 2047.{c:credits-end}",
-          "On our estimates the dividend is about $405 an adult in 2035, in that year's dollars; it moves with what polluters pay, and shrinks as pollution falls.{c:dividend}"
+          "The dividend's size isn't fixed: it moves with what polluters pay, and shrinks as pollution falls.{c:dividend}"
         ],
         "limits": [
           "Electricity costs somewhat more while the clean grid is built: on our estimates the average price is about a tenth higher than under current law. On the carbon price and the dividend alone, on our estimates, the lowest-income two-fifths of households come out ahead on average, nationally, though some in states that burn the most coal may be behind.{c:bills}",
@@ -1154,16 +1154,15 @@
       ]
     },
     "dividend": {
-      "basis": "estimate",
-      "statement": "Climate Dividend about $405 an adult in 2035 (CLI-2A.01; on the energy model)",
+      "basis": "decision",
+      "statement": "The Climate Dividend is 80% of the receipts from burning fuel, shared equally by the adults paid (CLI-2A.01)",
       "figures": [
-        "$405",
-        "2035"
+        "80%"
       ],
       "sources": [
         {
           "path": "dossiers/clean-power/4-specification.md",
-          "anchor": "$405 in 2035 and $486 in 2040"
+          "anchor": "80% of the quarter's combustion receipts divided by the adults paid"
         }
       ]
     },

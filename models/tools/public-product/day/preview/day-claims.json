@@ -850,12 +850,11 @@
    ]
   },
   "dividend": {
-   "basis": "estimate",
+   "basis": "decision",
    "figures": [
-    "$405",
-    "2035"
+    "80%"
    ],
-   "statement": "Climate Dividend about $405 an adult in 2035 (CLI-2A.01; on the energy model)",
+   "statement": "The Climate Dividend is 80% of the receipts from burning fuel, shared equally by the adults paid (CLI-2A.01)",
    "recheck": "",
    "scenes": [
     "jordan-power",
@@ -865,7 +864,7 @@
    "sources": [
     {
      "path": "dossiers/clean-power/4-specification.md",
-     "anchor": "$405 in 2035 and $486 in 2040",
+     "anchor": "80% of the quarter's combustion receipts divided by the adults paid",
      "line": 47,
      "url": "https://github.com/fm58cn6g4d-stack/project-2050/blob/c512bbafdcc344f34fcd614081fd88309bacacac/dossiers/clean-power/4-specification.md#L47"
     }

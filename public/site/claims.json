@@ -2079,17 +2079,16 @@
    "n": 71,
    "kind": "claim",
    "id": "dividend",
-   "basis": "estimate",
+   "basis": "decision",
    "figures": [
-    "$405",
-    "2035"
+    "80%"
    ],
-   "statement": "Climate Dividend about $405 an adult in 2035 (CLI-2A.01; on the energy model)",
+   "statement": "The Climate Dividend is 80% of the receipts from burning fuel, shared equally by the adults paid (CLI-2A.01)",
    "sources": [
     {
      "path": "dossiers/clean-power/4-specification.md",
      "line": 47,
-     "passage": "$405 in 2035 and $486 in 2040"
+     "passage": "80% of the quarter's combustion receipts divided by the adults paid"
     }
    ],
    "pinned_to": "c512bbafdcc344f34fcd614081fd88309bacacac",
