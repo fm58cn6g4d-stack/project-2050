@@ -9,10 +9,11 @@
 3. **Each year, in order.** Plants and lines already under way open. The model then builds and runs the system at least cost for that year, within the limits below. It doesn't see the future, except that gas plant owners count the announced rise in the carbon price. Then each coal owner decides, and new lines start.
 4. **Coal, unit by unit.** An owner closes a unit after two years of losses bigger than it will bear: none for merchants, $30 a kilowatt for investor-owned utilities, $40 for public power, $10 with the plan's refinancing. No unit closes by choice while federal hold orders last (to January 2029), or where the region would run short. Newer units may switch to gas or add carbon capture if that pays.
 5. **Lines, one by one.** 66 announced lines, plus new ones the model starts where the price gap pays for them. Each goes through planning, cost sharing, permits, equipment, construction and switch-on. The 2026 permitting law shortens stages and makes fewer lines stall, as far as agency staff allow (the project's own staffing arithmetic).
-6. **Shared limits.** Crews, transformers and switchgear, gas turbines, and the wind industry are national. Grid connections are regional; a closed plant's connection can be reused.
-7. **Policies.** 18 switches in `gridsim/policy.py`, each with its decision or provision number. With all plan policies off, the settings are exactly today's law.
-8. **The clean electricity standard.** Tradable, with a $40 buy-out. Capture below 90% earns nothing.
-9. **Solver.** HiGHS, open source. Linear programs of about 60,000 variables a year, solved to a corner solution, each run starting from its parent's solution so that small differences between runs mean something. The page's design mode solves a smaller version in the browser with the same solver; `tests/test_web.py` checks they agree.
+6. **Enough plants, PJM's way.** In the Mid-Atlantic, each kind of plant counts at the share PJM gives it (75% for large gas plants, 57% for four-hour batteries, 7% for solar in 2029), and the total must cover PJM's requirement. A shortage is allowed at the auction's price: $338 a megawatt-day in 2029, $594 after. That payment goes to every plant there, including coal, and old gas units stay open while it is above about $190. No other region has this rule.
+7. **Shared limits.** Crews, transformers and switchgear, gas turbines, and the wind industry are national. Grid connections are regional; a closed plant's connection can be reused.
+8. **Policies.** 19 switches in `gridsim/policy.py`, each with its decision or provision number. With all plan policies off, the settings are exactly today's law.
+9. **The clean electricity standard.** Tradable, with a $40 buy-out. Capture below 90% earns nothing.
+10. **Solver.** HiGHS, open source. Linear programs of about 60,000 variables a year, solved to a corner solution, each run starting from its parent's solution so that small differences between runs mean something. The page's design mode solves a smaller version in the browser with the same solver; `tests/test_web.py` checks they agree.
 
 ## What the simulator can't show
 
@@ -24,24 +25,36 @@
 - Alaska, Hawaii, Puerto Rico and the territories, hour by hour.
 - Full power costs. It adds up fuel, upkeep and payments on what is built after 2025, not older plants and wires.
 
-## Main results, version 0.2.0
+## Main results, version 0.3.0
 
 | | 2026 | 2030 | 2035 | 2040 | 2050 |
 | --- | --: | --: | --: | --: | --: |
 | Today's law: clean share | 43% | 49% | 57% | 64% | 67% |
-| Today's law: power plant CO2, Mt | 1,503 | 1,485 | 1,293 | 1,125 | 1,038 |
-| Today's law: coal open, GW | 164 | 139 | 110 | 99 | 92 |
-| Adopted plan: clean share | 43% | 49% | 65% | 87% | 95% |
-| Adopted plan: power plant CO2, Mt | 1,503 | 1,489 | 729 | 303 | 133 |
+| Today's law: power plant CO2, Mt | 1,503 | 1,484 | 1,289 | 1,109 | 1,034 |
+| Today's law: coal open, GW | 164 | 139 | 109 | 100 | 93 |
+| Adopted plan: clean share | 43% | 49% | 66% | 87% | 95% |
+| Adopted plan: power plant CO2, Mt | 1,503 | 1,489 | 722 | 291 | 132 |
 | Adopted plan: coal open, GW | 164 | 139 | 92 | 0 | 0 |
-| Plan with the December 23 choices: clean share | 43% | 49% | 66% | 87% | 95% |
+| Plan without the December 23 decisions: clean share | 43% | 49% | 65% | 86% | 95% |
 
-These are this model's own answers, not results of record. The December 23 choices (one connection queue outside the grid operators, the 35 GW layout Espen chose, data centers turning down first) are not yet in the plan's official text, so they are a test and not part of the adopted plan here. The rule that data centers bring new clean supply isn't modeled, and Texas is assumed to accept the offer.
+These are this model's own answers, not results of record. The plan now includes the four December 23 grid decisions (`DEC-2026-12-23-01` to `-04`). Texas is assumed to accept the offer. The permit-damages limit (`-05`) changes money, not the grid, so its switch does nothing here.
+
+The Mid-Atlantic, GW short on PJM's test:
+
+| | 2029 | 2030 | 2031 | 2032 | 2033 | 2035 |
+| --- | --: | --: | --: | --: | --: | --: |
+| PJM's own study, October 2026 | 2.7 | 11.6 | 14.1 | 16.9 | 18.6 | 28.6 |
+| Today's law | 3.6 | 4.9 | 0 | 0 | 0 | 0 |
+| Adopted plan | 3.6 | 5.0 | 0.6 | 0 | 0 | 0 |
+| Plan, demand as PJM forecasts | 3.6 | 10.9 | 8.6 | 3.9 | 2.1 | 2.2 |
+| The same, no new gas before 2035 beyond plants announced | 3.6 | 10.6 | 9.0 | 7.4 | 9.4 | 8.5 |
 
 ## Known weak points
 
 - **How fast regions can connect plants** is the assumption that matters most. Growth of 6.4% a year is the 2005-2025 record; the permitting law's extra, up to 4 points in regions with a grid operator, is a judgment. Started from 2015, the same rule gives 50 GW a year nationally for 2023-25 against 44 in fact, and misses region by region: it allows Texas 6 where 10 opened. In 2015 the known trend was only 2.0%.
-- **The Mid-Atlantic may look too easy.** Its December 22, 2026 auction came up 16.3 GW short for 2029-30; the model shows no shortage there.
+- **The Mid-Atlantic after 2031 may be too hopeful.** PJM's study has rated supply nearly flat; here a shortage pays owners to build, and they do. PJM's ratings for later years assume a different mix of plants than the plan's. Its emergency purchase (about 6.8 GW by June 2032, not cleared by federal regulators) isn't included. Half of a new line's size counts toward the requirement, an assumption.
+- **Data centers turning down.** The rule allows a site to be turned down by all the use it hasn't matched. The model assumes half of new use, from 2030, for sites connecting after the act.
+- **A Mid-Atlantic storm depends on the neighbors.** With 2022's plant failures and imports held to 3.5 GW, the region is short in the storm repeat. With all the help the lines allow, it isn't.
 - **The year-by-year view.** Real developers look ahead. The model tends to build a little late and to hold on to old plants.
 - **Existing wind, solar and batteries** are replaced in place at the end of their lives, at full cost.
 - **The 2025 test and the forward years differ.** The test adds plant start-up limits, coal that runs whatever the price, and running reserve. The forward years leave them out so that hundreds of runs can finish; at 2025 gas prices the forward model makes 755 TWh of coal power against 739 recorded.
@@ -54,5 +67,7 @@ These are this model's own answers, not results of record. The December 23 choic
 Results, including the failures, are in `data/results/` and on the page under "How sure". Two independent reviews of version 0.1 found 12 model errors and 19 policy mismatches; all were fixed or are stated (`data/results/review.json`). In short: 2025 national output by fuel is within 5% for every major fuel, CO2 within 1%; five regional fuel totals miss the 15% mark, each with a reason.
 
 ## Version
+
+0.3.0, December 24, 2026. Changes from 0.2.0: PJM's own test of whether it has enough plants, with its ratings, requirement and prices; the December 23 decisions moved from tests into the plan; data center turn-down only for sites connecting after the act; tests with PJM's demand forecast and with no new gas; a page on the Mid-Atlantic shortage.
 
 0.2.0, December 23, 2026. Changes from 0.1.0: connection growth from the 2005-2025 record (6.4% a year, was an assumed 5%); the permitting law's connection rules only where its signed text applies them; long storage starts storm weeks full; tests of the December 23 choices and of faster connections; a region-by-region comparison with the regional design. Built from public data and the project's files; the regional design is main `6fe58e7` or later.

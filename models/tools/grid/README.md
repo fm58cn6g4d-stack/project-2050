@@ -9,7 +9,7 @@ It is a planning aid. **Nothing here changes a booked figure or a result of reco
 | `gridsim/` | The model: 55 zones, unit-level coal, line-by-line transmission, yearly building and running at least cost |
 | `etl/` | Turns public data into the files in `data/` |
 | `data/` | Processed inputs, `assumptions.csv` (every number the model assumes, tagged sourced, project or assumption), `research/` (dated, linked research tables), `results/` (test results) |
-| `web/` | The page: map, policy switches, interactions, changes to test, storm weeks, design mode |
+| `web/` | The page: map, policy switches, interactions, changes to test, the Mid-Atlantic shortage, storm weeks, design mode |
 | `tests/` | Logic tests, page-against-model test, estimate test, a test of the connection limit on 2015-2025, a test of every control on the page |
 
 Read [`MODEL-CARD.md`](MODEL-CARD.md) for what it can and can't show, and [`DATA-REGISTER.md`](DATA-REGISTER.md) for every source.
@@ -31,6 +31,8 @@ python3 -m gridsim.validate                                   # 2025 and the sto
 python3 -m gridsim.runs base                                  # today's law, no permitting law, adopted plan
 python3 -m gridsim.runs singles variants ranges pairs holdout # each policy, date, strength, range and pair
 python3 -m gridsim.export ; python3 -m gridsim.pages          # the page's data
+python3 -m gridsim.pjm                                        # the Mid-Atlantic page, with a repeat of the December 2022 storm
+python3 -m gridsim.compare                                    # beside outside studies
 python3 -m gridsim.regional                                   # beside the regional design in dossiers/clean-power/regional
 python3 tests/test_logic.py ; python3 tests/test_web.py ; python3 tests/test_connections.py ; python3 tests/findings.py ; python3 tests/collect.py
 ```
