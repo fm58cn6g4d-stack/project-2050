@@ -5483,7 +5483,7 @@
    "models/tools/household/poverty.py": "c185628fc8e34a44c11c161e9c2568ae3a3d1c0f86ccdaf7b3eddbfb5341c28c",
    "models/tools/household/provisions.py": "e4ec3fdab1fa2adcc79abd8531b394b4bb6b44a554d8e54772fdcc3aba27418d",
    "models/tools/household/rules.py": "b2c201617d82918e6d132dcb0ab121d28e79f1ad66c25e97444f3efe5814b397",
-   "models/tools/household/run.py": "97e2846a4e0381d414d25dccdd49d1a72c43256144567b23b87572b62e94a3f5",
+   "models/tools/household/run.py": "ad4859432516c1f2eea7009cfe0215b5f2f26e4cdf2a14615209623899e45e77",
    "models/tools/household/snap2025.py": "b019dbd9dc9b541ff8ea56e230396455985813bf9a7cdf44062c48edfeb51a38",
    "models/tools/household/tax.py": "3e2ed576da4f6a12af63ae0854b3bbb86e5f0e3a79570a8f9918234b8354fbae",
    "models/tools/inputs.py": "b3729bfe51f592a0b9540e0bd9fd2ab42081e439a470ed13ed6e97aa706df96b",
@@ -5508,7 +5508,7 @@
    "models/tools/household/take-home-flags.csv.gz": "46c1bad756fdf5905b86fb6f48e2a8ca4c37b1efb318e0e17b39ce1f8233531e"
   },
   "model_id": "MOD-household",
-  "model_version": "0.27.0",
+  "model_version": "0.28.0",
   "price_basis": "nominal dollars of the year shown (2025 survey dollars aged to 2029 with CBO's February 2026 projections)",
   "scenarios": [
    "A. Base package only (gap unfunded)",

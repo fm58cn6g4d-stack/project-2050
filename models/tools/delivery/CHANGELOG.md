@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-delivery`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.29.0 (2026-12-23)
+
+The demand world's build path (`demand_world_build.csv`) follows MOD-energy 0.3.0, which counts 59 GW of existing plants toward the reserve and takes the plant credits off prices once. No code or interface change.
+- **Results:** in the demand world, the plan's clean power 74% in 2035 (was 73%) and 95% in 2040 (unchanged); current law 60% in 2040 (was 63%). Current law builds less wind and solar in 2036-40 (47 GW in 2040, was 63). The central worker gaps of 2031 shrink (line-building reading A: electricians 2,700, was 4,100; construction 700, was 5,600); in the stress case the gaps last about two years longer. Line workers stay the binding trade, short by the same 29,000 at the 2036 peak.
+
 ## 0.28.0 (2026-12-23)
 
 The change calendar's rows citing `dossiers/clean-power/5-delivery.md` follow its new line numbers, after the regional grid design's two timeline rows (`DEC-2026-12-23-02`, `-03`). No new events, and no code or interface change.

@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"), newest first. Status: current.
 
+## 0.35.0 (2026-12-23)
+
+The energy model's two fixes (MOD-energy 0.3.0; `RF-053`), rebooked: C3A, the clean standard's payments, $167B over FY2030-39 (was $157B), with its offset CXA; CLI-4R $2.2B (was $2.5B); CLI-1R1 $11.0B (was $11.5B); CLI-1's tail after the window $77.0B in FY2040 (was $74.6B), zero from FY2047 as before. No code or interface change.
+- **Results:** the plan's FY2056 debt 100.91% of GDP (was 100.94% on main), FY2040 112.32% (112.34%), FY2050 105.11% (105.13%); the FY2040 deficit $2,029.3B (was $2,028.3B).
+
 ## 0.34.0 (2026-12-22)
 
 The December 22 climate answers (`DEC-2026-12-22-03` to `-07`, `-17`, `-19`; `models/bookings/climate_r1_booking.py`; `dossiers/foundations/notes/climate-r1-booking.md`): five new rows. CLI-5H1 (the bill credit's first winter, $8.0B in FY2030), CLI-1R1 (45Y and 48E from R1's enactment, the energy model's central case, $11.5B over FY2030-37), CLI-11R1 (the worker guarantee's 2029 cohort, February-September 2029, $0.46B in FY2029 and $1.13B over FY2030-38), CLI-5HA (HHS's LIHEAP office, $20M a year in FY2026 dollars from FY2029) and CLI-1HC (25C for tax year 2029, $3.0B in FY2030). The ledger keeps them to $1 million (FINE_ROWS). No code or interface change.
