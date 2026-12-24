@@ -80,7 +80,7 @@ async function run(b, w, h, scheme) {
   for (const k of ['ArrowLeft', '+', '-', '0']) await p.keyboard.press(k);
   for (const z of ['#zin', '#zout', '#zfit']) await p.click(z);
 
-  for (const t of ['interactions', 'compare', 'midatlantic', 'ideas', 'week', 'sure', 'design', 'about']) { await tab(t); await look(t); await shot(t); }
+  for (const t of ['interactions', 'compare', 'midatlantic', 'ideas', 'sources', 'week', 'sure', 'design', 'about']) { await tab(t); await look(t); await shot(t); }
   await tab('interactions');
   for (const q of await p.$$eval('[data-seed]', e => e.map(x => x.dataset.seed))) { await p.click(`[data-seed="${q}"]`); await wait(60); await look('seed '+q); if (await p.$('#ixbox .warn')) bad.push(`${tag} seed ${q} has no result`); }
   await shot('seed');
@@ -91,6 +91,7 @@ async function run(b, w, h, scheme) {
   await tab('compare'); const all = [...new Set(await values('#c-b'))];
   for (const c of phone ? all.filter((_, i) => i % 6 === 0) : all) { await p.selectOption('#c-b', c); await p.waitForFunction(() => !/Loading the regions/.test(document.querySelector('#c-reg').textContent)); await look('compare '+c); }
   await p.selectOption('#c-b', 'current'); for (const m of await values('#c-m')) { await p.selectOption('#c-m', m); await wait(40); await look('compare metric '+m); }
+  await tab('sources'); for (const y of await values('#so-y')) { await p.selectOption('#so-y', y); await wait(40); await look('sources '+y); } for (const r of await values('#so-r')) { await p.selectOption('#so-r', r); await wait(30); await look('worth '+r); }
   await tab('ideas'); for (const y of ['40', '35']) { await p.selectOption('#rg-y', y); await wait(60); await look('regions 20'+y); }
   const ideas = await p.$$eval('[data-idea]', e => e.map(x => x.dataset.idea)); if (ideas.length !== 9) bad.push(`${tag} ${ideas.length} cards of changes, not 9`);
   for (const i of ideas) { await tab('ideas'); await p.click(`[data-idea="${i}"]`); await wait(900); await look('change '+i); if (!/The plan, with/.test(await p.innerText('#main-panel'))) bad.push(`${tag} change ${i} did not reach the map`); }

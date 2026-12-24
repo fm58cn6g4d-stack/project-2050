@@ -15,7 +15,15 @@
 9. **The clean electricity standard.** Tradable, with a $40 buy-out. Capture below 90% earns nothing.
 10. **Solver.** HiGHS, open source. Linear programs of about 60,000 variables a year, solved to a corner solution, each run starting from its parent's solution so that small differences between runs mean something. The page's design mode solves a smaller version in the browser with the same solver; `tests/test_web.py` checks they agree.
 
+## Sources and tools held out of the main runs
+
+`gridsim/extras.py` adds things to the finished plan run from the outside, one at a time, so the 223 main runs and their fingerprint don't change. With nothing added it reproduces the plan exactly. It covers more rooftop solar with home batteries, car charging that moves and cars that feed power back, better use of today's lines, solar and batteries sharing a gas plant's grid connection, new hydro and pumped storage (`data/new_hydro.csv`, from ReEDS's public supply curves), cheaper geothermal, cheaper small reactors, and states lifting reactor limits. Most amounts and dates are assumptions, stated in `EX` and on the page. Hydro, rooftop, cars and line tools are added on a fixed schedule whether or not they pay. The model chooses the rest on cost. Not tested: savings on local wires, and rated credit for flexible cars in PJM's own test.
+
+The same file reads what a steady clean source would be worth in each region: energy, storm hours and clean credits, less its place in the connection queue. That stands in for fusion, wave power and clean fuels, which have no cost record to model.
+
 ## What the simulator can't show
+
+- A dry year for hydro. Water follows 2025's months, scaled to a normal year.
 
 - Voltage, stability, or what happens in seconds after a fault. The lights "staying on" means supply meets demand.
 - Congestion inside a zone. Reported waste of wind and solar in Texas, the Plains and California is folded into output, not shown as waste.
@@ -71,6 +79,8 @@ PJM's own study (October 2026) has 2.7 GW short in 2029, 11.6 in 2030, 14.1 in 2
 Results, including the failures, are in `data/results/` and on the page under "How sure". Two independent reviews of version 0.1 found 12 model errors and 19 policy mismatches; all were fixed or are stated (`data/results/review.json`). In short: 2025 national output by fuel is within 5% for every major fuel, CO2 within 1%; five regional fuel totals miss the 15% mark, each with a reason.
 
 ## Version
+
+0.5.0, December 24, 2026. The main runs are the same as 0.4.0. Added: a page on every power source and tool, ten runs of sources the plan holds low or leaves out, and what a new clean source would have to cost.
 
 0.4.0, December 24, 2026. All 223 runs redone. Changes: wind on land grows from each zone's own record; no new reactors where state law blocks them, and a yearly limit elsewhere; pairs run to 2050; sets of three policies in the quick estimate; two tests of faster connections together with data center turn-down. National clean shares moved by half a point at most.
 
