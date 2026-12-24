@@ -1068,13 +1068,14 @@
   "id": "CLI-5H.01",
   "title": "An automatic energy bill credit",
   "agenda": "CLI-5H",
-  "status": "decided, memo 5 B; in R1 from winter 2029-30, `DEC-2026-12-22-03`; its money, `DEC-2026-12-22-04`",
+  "status": "decided, memo 5 B; in R1 from winter 2029-30, `DEC-2026-12-22-03`; its money, `DEC-2026-12-22-04`; not a SNAP heating-allowance trigger, `DEC-2026-12-24-01`",
   "decisions": [
    "DEC-2026-11-13-06",
    "DEC-2026-12-22-03",
-   "DEC-2026-12-22-04"
+   "DEC-2026-12-22-04",
+   "DEC-2026-12-24-01"
   ],
-  "parameters": "A household enrolled in SNAP, SSI, LIHEAP or the Food Distribution Program on Indian Reservations (whose households cannot take SNAP in the same month [EV-CLP-267]) at any time in the prior year gets a yearly credit on its energy bill, with no separate application. Sized from the state's (or tribe's) own LIHEAP benefit table toward 6% of income, using the household's income already on file. **A fixed yearly sum** (working choice): if the matched households' credits exceed the allotment, every credit is scaled down in the same proportion, so the cost is known and the formula is published (`6-cost.md`, memo 5 B, for the matched count and the average credit). Paid by the state LIHEAP office, or by the tribe for tribes that run their own LIHEAP grant [EV-CLP-055], to the household's utility or fuel vendor under the vendor agreements they already hold, or to the household where heat is included in rent. Others apply as now. **Enacted in R1** (about February 2029); **the first credits go out in winter 2029-30**, matched from the prior year's rolls. A state or tribe that cannot match records in time for that first winter pays it on applications, within the same sum. Money: a mandatory credit of about $8 billion a year on top of LIHEAP's restored block grant (about $4 billion, in annual appropriations; `DEC-2026-12-01-18`), about $12 billion a year in all, from FY2030, indexed (working assumption), with the backstop in CLI-5H.03 (the standard's payments are general-fund receipts, CLI-3A.02, `DEC-2026-11-14-02`). The first winter is booked as row CLI-5H1 ($8.0 billion in FY2030); from FY2031 the credit sits inside CLI-5's energy line, and from FY2040 in CLI-5H",
+  "parameters": "A household enrolled in SNAP, SSI, LIHEAP or the Food Distribution Program on Indian Reservations (whose households cannot take SNAP in the same month [EV-CLP-267]) at any time in the prior year gets a yearly credit on its energy bill, with no separate application. Sized from the state's (or tribe's) own LIHEAP benefit table toward 6% of income, using the household's income already on file. **A fixed yearly sum** (working choice): if the matched households' credits exceed the allotment, every credit is scaled down in the same proportion, so the cost is known and the formula is published (`6-cost.md`, memo 5 B, for the matched count and the average credit). Paid by the state LIHEAP office, or by the tribe for tribes that run their own LIHEAP grant [EV-CLP-055], to the household's utility or fuel vendor under the vendor agreements they already hold, or to the household where heat is included in rent. Others apply as now. **Enacted in R1** (about February 2029); **the first credits go out in winter 2029-30**, matched from the prior year's rolls. A state or tribe that cannot match records in time for that first winter pays it on applications, within the same sum. Money: a mandatory credit of about $8 billion a year on top of LIHEAP's restored block grant (about $4 billion, in annual appropriations; `DEC-2026-12-01-18`), about $12 billion a year in all, from FY2030, indexed (working assumption), with the backstop in CLI-5H.03 (the standard's payments are general-fund receipts, CLI-3A.02, `DEC-2026-11-14-02`). The first winter is booked as row CLI-5H1 ($8.0 billion in FY2030); from FY2031 the credit sits inside CLI-5's energy line, and from FY2040 in CLI-5H. **SNAP's utility allowance** (`DEC-2026-12-24-01`): the credit is a payment made on the household's behalf by the LIHEAP office, so under the rule INC-2.01 restores it would otherwise give every SNAP household it reaches SNAP's heating-and-cooling allowance [EV-CLP-786] [EV-CLP-788] [EV-CLP-789], and households with an elderly or disabled member would get it even under today's law [EV-CLP-787] [EV-CLP-790]. The act says: \"A payment under this section shall not be considered a payment under the Low-Income Home Energy Assistance Act of 1981 or a similar energy assistance program for purposes of section 5(e)(6)(C)(iv) of the Food and Nutrition Act of 2008 (7 U.S.C. 2014(e)(6)(C)(iv)) or section 2605(f)(2) of the Low-Income Home Energy Assistance Act of 1981 (42 U.S.C. 8624(f)(2)); such a payment shall not be considered income or resources under section 2605(f)(1) of that Act. Payments from a State's block grant under that Act are not affected.\" SNAP households with real heating or cooling costs keep the allowance as INC-2.01 restores it; no cost beyond INC-2.01 as priced (`dossiers/foundations/notes/snap-sua-bill-credit.md`)",
   "eligibility": "",
   "vehicle": [
    {
@@ -1083,7 +1084,7 @@
     "note": "2029 reconciliation act (R1), about February 2029"
    }
   ],
-  "agency": "HHS (LIHEAP), through the states and tribal grantees; SNAP records from the states, SSI records from SSA, FDPIR records from the tribal agencies",
+  "agency": "HHS (LIHEAP), through the states and tribal grantees; SNAP records from the states, SSI records from SSA, FDPIR records from the tribal agencies; USDA (FNS) issues the SNAP guidance",
   "current_law": "",
   "evidence": [
    "EV-CLP-038",
@@ -1092,7 +1093,12 @@
    "EV-CLP-035",
    "EV-CLP-267",
    "EV-CLP-054",
-   "EV-CLP-055"
+   "EV-CLP-055",
+   "EV-CLP-786",
+   "EV-CLP-787",
+   "EV-CLP-788",
+   "EV-CLP-789",
+   "EV-CLP-790"
   ],
   "sources": [],
   "cost_source": "6-cost.md, part 1 (bills and add-ons; memo 5 B)",
