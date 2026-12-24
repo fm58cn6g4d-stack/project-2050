@@ -11806,5 +11806,190 @@
    "dossiers/clean-power/regional/policy-changes.md",
    "dossiers/clean-power/regional/README.md"
   ]
+ },
+ {
+  "id": "EV-CLP-786",
+  "statement": "Before the 2025 law, SNAP's statute required a state that uses a heating-and-cooling standard utility allowance to give it to households that received, or on whose behalf was made, a LIHEAP or similar energy assistance payment greater than $20 a year in the current month or the 12 months before.",
+  "claim": "data",
+  "figures": [
+   "$20",
+   "12"
+  ],
+  "source": "SRC-3885",
+  "anchor": [
+   "the standard utility allowance shall be made available to households that received a payment, or on behalf of which a payment was made, under the Low-Income Home Energy Assistance Act of 1981 (42 U.S.C. 8621 et seq.) or other similar energy assistance program, if in the current month or in the immediately preceding 12 months, the household either received such a payment, or such a payment was made on behalf of the household, that was greater than $20 annually, as determined by the Secretary."
+  ],
+  "locator": "7 U.S.C. 2014(e)(6)(C)(iv)(I)",
+  "grade": "A",
+  "fact_date": "2024",
+  "checked": "2026-12-24",
+  "recheck": "2027-12-31",
+  "context": "U.S. Code, 2024 edition: the rule as the Agricultural Act of 2014 (sec. 4006) set it and before P.L. 119-21 sec. 10103 limited it (EV-CLP-787). This is the rule INC-2.01 restores. CLI-5H.01's credit is paid by the state LIHEAP office on the household's behalf, so without DEC-2026-12-24-01's carve-out it would meet this test.",
+  "supports": [
+   "dossiers/clean-power/4-specification.md",
+   "dossiers/foundations/notes/snap-sua-bill-credit.md"
+  ]
+ },
+ {
+  "id": "EV-CLP-787",
+  "statement": "P.L. 119-21 sec. 10103 limited the energy-assistance route to the heating-and-cooling allowance to households with an elderly or disabled member.",
+  "claim": "data",
+  "figures": [
+   "10103"
+  ],
+  "source": "SRC-1374",
+  "anchor": [
+   "SEC. 10103. AVAILABILITY OF STANDARD UTILITY ALLOWANCES BASED ON",
+   "amended by inserting ``with an elderly or disabled member'' after\n``households''."
+  ],
+  "locator": "sec. 10103(a)",
+  "grade": "A",
+  "fact_date": "2025-07",
+  "checked": "2026-12-24",
+  "recheck": "2027-12-31",
+  "context": "Enacted text (July 4, 2025). Secure floor's EV-SEC-508 gives CRS's summary. Under this rule the bill credit would already confer the allowance on elderly or disabled households, even without INC-2.01.",
+  "corroboration": [
+   {
+    "evidence": "EV-SEC-508",
+    "stance": "supports"
+   }
+  ],
+  "supports": [
+   "dossiers/clean-power/4-specification.md",
+   "dossiers/foundations/notes/snap-sua-bill-credit.md"
+  ]
+ },
+ {
+  "id": "EV-CLP-788",
+  "statement": "The LIHEAP Act says its payments are not income or resources for any federal or state program, SNAP included, unless a law expressly limits that paragraph, and deems the full payment spent on heating or cooling for SNAP's shelter deduction, whether paid directly or indirectly for the household's benefit.",
+  "claim": "data",
+  "figures": [],
+  "source": "SRC-3886",
+  "anchor": [
+   "the amount of any home energy assistance payments or allowances provided directly to, or indirectly for the benefit of, an eligible household under this subchapter shall not be considered income or resources of such household (or any member thereof) for any purpose under any Federal or State law",
+   "the full amount of such payments or allowances shall be deemed to be expended by such household for heating or cooling expenses, without regard to whether such payments or allowances are provided directly to, or indirectly for the benefit of, such household"
+  ],
+  "locator": "42 U.S.C. 8624(f)(1) and (f)(2)(A)",
+  "grade": "A",
+  "fact_date": "2024",
+  "checked": "2026-12-24",
+  "recheck": "2027-12-31",
+  "context": "U.S. Code, 2024 edition. The \"unless enacted in express limitation\" clause is in (f)(1) and guards the income exclusion; (f)(2) has none of its own. DEC-2026-12-24-01's words name (f)(2) and keep (f)(1).",
+  "supports": [
+   "dossiers/clean-power/4-specification.md",
+   "dossiers/foundations/notes/snap-sua-bill-credit.md"
+  ]
+ },
+ {
+  "id": "EV-CLP-789",
+  "statement": "SNAP's regulation gives the heating-and-cooling allowance to households that received, or on whose behalf was made, a LIHEAP or similar payment greater than $20 a year in the current month or the 12 months before, and requires the state to document the payment's date and receipt.",
+  "claim": "data",
+  "figures": [
+   "$20",
+   "12"
+  ],
+  "source": "SRC-3899",
+  "anchor": [
+   "Households that receive a payment or on behalf of which a payment was made under the Low Income Home Energy Assistance Act of 1981 (LIHEAA) or other similar energy assistance program, if in the current month or in the immediately preceding 12 months and such payment was greater than $20 annually."
+  ],
+  "locator": "7 CFR 273.9(d)(6)(iii)(D)(3)",
+  "grade": "A",
+  "fact_date": "2026-11",
+  "checked": "2026-12-24",
+  "recheck": "2027-12-31",
+  "context": "eCFR as of November 9, 2026: still the 2024 rule's text (89 FR 91198), not yet changed for P.L. 119-21, which FNS put in place by memorandum (EV-CLP-790). No new rule is needed if INC-2.01 restores the statute.",
+  "supports": [
+   "dossiers/clean-power/4-specification.md",
+   "dossiers/foundations/notes/snap-sua-bill-credit.md"
+  ]
+ },
+ {
+  "id": "EV-CLP-790",
+  "statement": "FNS told states that, under the 2025 law, households without an elderly or disabled member no longer qualify for the heating-and-cooling allowance through an energy assistance payment of any amount, and must apply the change at application and at the latest at recertification.",
+  "claim": "data",
+  "figures": [],
+  "source": "SRC-6623",
+  "anchor": [
+   "Households without an elderly or disabled member are no longer eligible based on a payment of any amount from a LIHEAA program (or similar energy assistance programs).",
+   "State agencies must apply this policy at initial certification for new applicants and, at a minimum, apply the changes to ongoing households at recertification."
+  ],
+  "locator": "Information memorandum, September 4, 2025, sec. 10103 entry (page 4)",
+  "grade": "B",
+  "fact_date": "2025-09",
+  "checked": "2026-12-24",
+  "recheck": "2027-09-30",
+  "context": "USDA FNS guidance, second Trump administration; read through a search extract (usda.gov refuses the fetch script). Used only for what it tells states to do, which matches the statute (EV-CLP-787).",
+  "corroboration": [
+   {
+    "evidence": "EV-CLP-787",
+    "stance": "supports"
+   }
+  ],
+  "supports": [
+   "dossiers/clean-power/4-specification.md",
+   "dossiers/foundations/notes/snap-sua-bill-credit.md"
+  ]
+ },
+ {
+  "id": "EV-CLP-791",
+  "statement": "In FY2024, of 21,595 thousand SNAP households, 13,617 thousand (63.1%) had the heating-and-cooling allowance, 1,843 thousand (8.5%) another allowance and 5,832 thousand (27.0%) none.",
+  "claim": "data",
+  "figures": [
+   "21,595",
+   "13,617",
+   "63.1",
+   "1,843",
+   "8.5",
+   "5,832",
+   "27.0"
+  ],
+  "source": "SRC-3995",
+  "anchor": [
+   "21,595",
+   "(000)\n%\n13,617\n63.1\n1,843\n8.5\n5,832\n27.0"
+  ],
+  "locator": "Table B.11, total row",
+  "grade": "A",
+  "fact_date": "FY2024",
+  "checked": "2026-12-24",
+  "recheck": "2027-08-31",
+  "context": "USDA SNAP quality-control sample (counts), before P.L. 119-21's sec. 10103 took effect. The base of the note's pricing of option (a); with DEC-2026-12-24-01 nothing is booked from it.",
+  "supports": [
+   "dossiers/foundations/notes/snap-sua-bill-credit.md"
+  ]
+ },
+ {
+  "id": "EV-CLP-792",
+  "statement": "CBO estimated that the 2014 farm bill's $20 threshold for LIHEAP payments would cut SNAP spending by about $8.6 billion over FY2014-FY2023, and, for the House version, that about 850,000 households a year would lose an average of $90 a month.",
+  "claim": "analysis",
+  "figures": [
+   "$20",
+   "$8.6 billion",
+   "FY2014-FY2023",
+   "850,000",
+   "$90"
+  ],
+  "source": "SRC-6622",
+  "anchor": [
+   "approximately $8.6 billion over the 10-year budget window of FY2014-FY2023.",
+   "3102 would result in 850,000 SNAP-recipient households receiving benefits reduced by an",
+   "average of $90 per household per month;",
+   "$20 a year in LIHEAP assistance"
+  ],
+  "locator": "Summary; \"How Many Will Be Affected, By How Much?\"",
+  "grade": "B",
+  "fact_date": "2014-02",
+  "checked": "2026-12-24",
+  "recheck": "2027-12-31",
+  "context": "CRS (nonpartisan) reporting CBO's estimates (CBO, nonpartisan, 2013-14). A cross-check for the note's pricing: heat-and-eat in about 16 states then, against a nationwide credit now. CBO's 2025 estimate for sec. 10103 (EV-SEC-038) is independent of it.",
+  "corroboration": [
+   {
+    "evidence": "EV-SEC-038",
+    "stance": "supports"
+   }
+  ],
+  "supports": [
+   "dossiers/foundations/notes/snap-sua-bill-credit.md"
+  ]
  }
 ]
