@@ -2545,7 +2545,7 @@
    "n": 88,
    "kind": "output",
    "id": "debt-2040",
-   "figure": "112.3%",
+   "figure": "112.4%",
    "statement": "Debt held by the public in FY2040, % of GDP, the whole federal budget with the plan as booked (budget model)",
    "source": {
     "file": "models/data/whole-federal-budget.csv",
@@ -2554,7 +2554,7 @@
      "year": "2040"
     },
     "column": "debt_public_pct_gdp",
-    "value": "112.33880842703489"
+    "value": "112.37193792187067"
    },
    "used_in": [
     "scene-money",
@@ -2566,7 +2566,7 @@
    "n": 89,
    "kind": "output",
    "id": "debt-2050",
-   "figure": "105.1%",
+   "figure": "105.2%",
    "statement": "Debt held by the public in FY2050, % of GDP, the whole federal budget with the plan as booked (budget model)",
    "source": {
     "file": "models/data/whole-federal-budget.csv",
@@ -2575,7 +2575,7 @@
      "year": "2050"
     },
     "column": "debt_public_pct_gdp",
-    "value": "105.12928456268752"
+    "value": "105.16391842629987"
    },
    "used_in": [
     "scene-money",
@@ -2586,7 +2586,7 @@
    "n": 90,
    "kind": "output",
    "id": "debt-2056",
-   "figure": "100.9%",
+   "figure": "101.0%",
    "statement": "Debt held by the public in FY2056, % of GDP, the whole federal budget with the plan as booked (budget model)",
    "source": {
     "file": "models/data/whole-federal-budget.csv",
@@ -2595,7 +2595,7 @@
      "year": "2056"
     },
     "column": "debt_public_pct_gdp",
-    "value": "100.94049376084384"
+    "value": "100.97643091514827"
    },
    "used_in": [
     "scene-money",
@@ -2626,7 +2626,7 @@
    "n": 92,
    "kind": "output",
    "id": "debt-2056-law",
-   "figure": "180.2%",
+   "figure": "180.3%",
    "statement": "Debt held by the public in FY2056, % of GDP, under current law (budget model)",
    "source": {
     "file": "models/data/whole-federal-budget.csv",
@@ -2635,7 +2635,7 @@
      "year": "2056"
     },
     "column": "debt_public_pct_gdp",
-    "value": "180.2495617202377"
+    "value": "180.28549887454213"
    },
    "used_in": [
     "scene-money",
@@ -2657,7 +2657,7 @@
      "year": "2030"
     },
     "column": "deficit_pct_gdp",
-    "value": "5.966127340851444"
+    "value": "5.96734206412668"
    },
    "used_in": [
     "scene-money",
@@ -2678,7 +2678,7 @@
      "year": "2040"
     },
     "column": "deficit_pct_gdp",
-    "value": "3.744540946135623"
+    "value": "3.7458381134808683"
    },
    "used_in": [
     "scene-money",
@@ -2698,7 +2698,7 @@
      "year": "2056"
     },
     "column": "deficit_pct_gdp",
-    "value": "2.7642313827457428"
+    "value": "2.7656719598112374"
    },
    "used_in": [
     "scene-money",
@@ -2720,7 +2720,7 @@
      "year": "2056"
     },
     "column": "deficit_pct_gdp",
-    "value": "9.421537683983866"
+    "value": "9.422978261049366"
    },
    "used_in": [
     "scene-money",
@@ -3084,7 +3084,7 @@
    "source": {
     "file": "models/data/whole-federal-budget.csv",
     "kind": "peak",
-    "detail": "{'scenario': 'booked_plan'}, column debt_public_pct_gdp, highest in 2029-2056: 112.6953537941197 in 2039"
+    "detail": "{'scenario': 'booked_plan'}, column debt_public_pct_gdp, highest in 2029-2056: 112.72838815849971 in 2039"
    },
    "used_in": [
     "plan lead"
@@ -3395,7 +3395,7 @@
    "n": 131,
    "kind": "output",
    "id": "debt-2030",
-   "figure": "109.5%",
+   "figure": "109.6%",
    "statement": "Debt held by the public in FY2030, % of GDP, the plan as booked (budget model)",
    "source": {
     "file": "models/data/whole-federal-budget.csv",
@@ -3404,7 +3404,7 @@
      "year": "2030"
     },
     "column": "debt_public_pct_gdp",
-    "value": "109.52165566572062"
+    "value": "109.5541906054571"
    },
    "used_in": [
     "plan budget"
@@ -3491,7 +3491,7 @@
      "year": "2040"
     },
     "column": "primary_spending_pct_gdp",
-    "value": "19.94999907692876"
+    "value": "19.949999076928762"
    },
    "used_in": [
     "plan budget"
@@ -3510,7 +3510,7 @@
      "year": "2040"
     },
     "column": "primary_spending_pct_gdp",
-    "value": "29.94419674297882"
+    "value": "29.944196742978832"
    },
    "used_in": [
     "plan budget"
@@ -3529,7 +3529,7 @@
      "year": "2040"
     },
     "column": "interest_pct_gdp",
-    "value": "5.117966851398399"
+    "value": "5.119264018743639"
    },
    "used_in": [
     "plan budget"
@@ -3548,7 +3548,7 @@
      "year": "2040"
     },
     "column": "interest_pct_gdp",
-    "value": "4.3721460949117175"
+    "value": "4.373443262256957"
    },
    "used_in": [
     "plan budget"
@@ -3567,7 +3567,7 @@
      "year": "2040"
     },
     "column": "deficit_pct_gdp",
-    "value": "7.200827264565088"
+    "value": "7.202124431910329"
    },
    "used_in": [
     "plan budget"
@@ -3577,7 +3577,7 @@
    "n": 141,
    "kind": "output",
    "id": "debt-2040-law",
-   "figure": "132.7%",
+   "figure": "132.8%",
    "statement": "Debt held by the public in FY2040, % of GDP, under current law (budget model)",
    "source": {
     "file": "models/data/whole-federal-budget.csv",
@@ -3586,7 +3586,7 @@
      "year": "2040"
     },
     "column": "debt_public_pct_gdp",
-    "value": "132.7422118169269"
+    "value": "132.77534131176267"
    },
    "used_in": [
     "plan budget"
@@ -3596,7 +3596,7 @@
    "n": 142,
    "kind": "output",
    "id": "deficit-2040-bn",
-   "figure": "$2,028 billion",
+   "figure": "$2,029 billion",
    "statement": "The federal deficit in FY2040, nominal $B, the plan as booked (budget model)",
    "source": {
     "file": "models/data/whole-federal-budget.csv",
@@ -3605,7 +3605,7 @@
      "year": "2040"
     },
     "column": "deficit_bn",
-    "value": "2028.3054942932831"
+    "value": "2029.0081309291818"
    },
    "used_in": [
     "plan budget"
@@ -3642,7 +3642,7 @@
      "year": "2056"
     },
     "column": "funds_break_even_debt_pct_gdp",
-    "value": "117.25845996837322"
+    "value": "117.2944361063628"
    },
    "used_in": [
     "plan budget"
@@ -3652,7 +3652,7 @@
    "n": 145,
    "kind": "output",
    "id": "goal-room",
-   "figure": "-0.9",
+   "figure": "-1.0",
    "statement": "How far booked FY2056 debt is under the 100% goal (DEC-2026-12-03-01), in points of GDP: 100 less booked debt",
    "source": {
     "derived": [
@@ -3660,7 +3660,7 @@
      "debt-2056"
     ],
     "op": "sub",
-    "value": "100% less 100.9%"
+    "value": "100% less 101.0%"
    },
    "used_in": [
     "plan open-aim"
@@ -3670,7 +3670,7 @@
    "n": 146,
    "kind": "output",
    "id": "aim-miss",
-   "figure": "5.9",
+   "figure": "6.0",
    "statement": "How far booked FY2056 debt is above the 95% aim (DEC-2026-12-05-11), in points of GDP: booked debt less 95",
    "source": {
     "derived": [
@@ -3678,7 +3678,7 @@
      "aim-95"
     ],
     "op": "sub",
-    "value": "100.9% less 95%"
+    "value": "101.0% less 95%"
    },
    "used_in": [
     "plan open-aim"
@@ -3696,7 +3696,7 @@
      "edu-debt-before"
     ],
     "op": "sub",
-    "value": "100.9% less 96.6%"
+    "value": "101.0% less 96.6%"
    },
    "used_in": [
     "plan open-aim"

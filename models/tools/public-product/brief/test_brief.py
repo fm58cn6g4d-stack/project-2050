@@ -115,7 +115,7 @@ class Moves(unittest.TestCase):
                 (out / k).write_bytes(v)
             self.assertEqual(site.compare(files, out), ([], []))
             page = (out / 'plan.html').read_text()
-            (out / 'plan.html').write_text(page.replace('100.9%', '95.9%', 1))   # the booked FY2056 path (100.7% before the Corps' expansion, option C, DEC-2026-12-20-02; 100.3% before the NIH, NSF and Corps restores, DEC-2026-12-19-01, -03; 100.2% before #730's review fixes (DEC-2026-12-18-01, -02: D's pricing, the estate step's deduction on the gains tax paid, GX and C35 on their own annual paths); 99.8% before DEC-2026-12-18-01, -02)
+            (out / 'plan.html').write_text(page.replace('101.0%', '95.9%', 1))   # the booked FY2056 path (100.9% before the farm bill's SNAP cost-share delay, ADJ-S1 and ADJ-S2; 100.7% before the Corps' expansion, option C, DEC-2026-12-20-02; 100.3% before the NIH, NSF and Corps restores, DEC-2026-12-19-01, -03; 100.2% before #730's review fixes (DEC-2026-12-18-01, -02: D's pricing, the estate step's deduction on the gains tax paid, GX and C35 on their own annual paths); 99.8% before DEC-2026-12-18-01, -02)
             self.assertEqual(site.compare(files, out)[0], ['plan.html'])
 
     def test_the_committed_page_is_current(self):
