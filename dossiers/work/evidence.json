@@ -10142,16 +10142,16 @@
  },
  {
   "id": "EV-WRK-712",
-  "statement": "The legacy vote simulation gives the merged labor bill (the PRO Act core with the living wage) a 13% chance of passing the first Congress of the plan, against 77% for the bipartisan national service authorization.",
+  "statement": "The legacy vote simulation gives the merged labor bill (the PRO Act core with the living wage) a 13% chance of passing the first Congress of the plan, against 75% for the bipartisan national service authorization.",
   "claim": "analysis",
   "figures": [
    "13%",
-   "77%"
+   "75%"
   ],
   "source": "SRC-0064",
   "anchor": [
-   "| LAB-1: Labor bill (PRO Act core, living wage) | 13% | 95% | 13% | Yes | 0% | war game: pro + wage (merged, C23) |",
-   "| LAB-9D: National service authorization (bipartisan) | 77% | 100% | 77% | Yes | 11% | estimate |"
+   "| LAB-1: Labor bill (PRO Act core, living wage) | 14% | 95% | 13% | Yes | 0% | war game: pro + wage (merged, C23) |",
+   "| LAB-9D: National service authorization (bipartisan) | 75% | 100% | 75% | Yes | 11% | estimate |"
   ],
   "locator": "Bill table",
   "grade": "D",

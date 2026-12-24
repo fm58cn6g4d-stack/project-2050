@@ -136,7 +136,7 @@ Federal cost against the January 2029 law, in nominal dollars, over FY2030-39 an
 | LAB-9's $35,000 a slot and 250,000 slots | `domain-labor.md`, LAB-9 [EV-WRK-705] | Legacy estimate | Checked against AmeriCorps' rules (about $32,600) |
 | AI-4A, displacement support at a $0.12 trillion envelope; AI causation does not gate help | `legacy/domains/domain-ai.md`, AI-4 [EV-WRK-711] | Legacy, not Espen's; home `agenda/ai` | Memo 8 part 2 proposes its benefit |
 | The labor bill passes under D2's rules change | Legacy D2 | **Espen decided D2** in the legacy governing decisions | Point 16 relies on it for the regular-order bill |
-| The vote odds (13% for the labor bill, 77% for service) | `legacy/index/vote-simulation.md` [EV-WRK-712] | Legacy model output | Cited as a legacy estimate in memo 9 |
+| The vote odds (13% for the labor bill, 75% for service; 77% when memo 9 was written) | `legacy/index/vote-simulation.md` [EV-WRK-712] | Legacy model output | Cited as a legacy estimate in memo 9 |
 | Participation is an offer, not a work condition (LAB-10) | `DEC-2026-11-12-06` | **Espen** | Not reopened; point 10 records rule 6 |
 | The care wage floor through the payer | `DEC-2026-11-11-04` | **Espen** | Not reopened; memo 5 relies on it |
 | Clean power's wage insurance, 90% to twice the median, UI counting toward it | `DEC-2026-11-13-06` | **Espen** | Not reopened; memo 8 gives it precedence |
