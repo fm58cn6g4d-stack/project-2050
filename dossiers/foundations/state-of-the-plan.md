@@ -5,16 +5,16 @@ Role: where the plan stands today, for Espen (they/them): the whole budget, the 
 ## The whole federal budget
 
 - **Deficit:** $2,029B in FY2040, 3.7% of GDP (current law: 7.2%).
-- **Debt held by the public:** 112.4% of GDP in FY2040 and 101.0% in FY2056 (current law: 180.3% in FY2056).
+- **Debt held by the public:** 112.3% of GDP in FY2040 and 100.9% in FY2056 (current law: 180.2% in FY2056).
 - The general fund's margin is a separate measure and not a surplus.
 
 ## The debt goal: under 100% of GDP in FY2056
 
-- **Not met. The gap is 1.0 points.**
-- **What would close it:** about 0.04% of GDP a year in savings or revenue from FY2035 (about $22B in FY2040), by the rules of thumb. Starting later takes more.
-- **The aim:** under 95% (a 5-point margin, `DEC-2026-12-05-11`), 6.0 points from today's booked figure.
+- **Not met. The gap is 0.9 points.**
+- **What would close it:** about 0.04% of GDP a year in savings or revenue from FY2035 (about $21B in FY2040), by the rules of thumb. Starting later takes more.
+- **The aim:** under 95% (a 5-point margin, `DEC-2026-12-05-11`), 5.9 points from today's booked figure.
 - **Where the package starts:** the decided but unbooked items and the estimation-bias audit's central corrections take FY2056 to about 121.8% before any package (as of December 5: `dossiers/foundations/fair-financing/notes/r07-r17-unbooked.md`; memo R07-R17-P4, "The whole federal budget first").
-- **The debt account:** -9.27 points of FY2056 debt added since the opening figure and not yet offset, over 23 entries (`models/data/debt-account.csv`).
+- **The debt account:** -9.33 points of FY2056 debt added since the opening figure and not yet offset, over 23 entries (`models/data/debt-account.csv`).
 
 ## The other tests
 

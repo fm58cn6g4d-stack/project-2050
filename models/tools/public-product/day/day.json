@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "source_commit": "5d093d34bc03037d72b706f496b62d77937dacb9",
+  "source_commit": "c512bbafdcc344f34fcd614081fd88309bacacac",
   "source_label": "main after PR #756, December 23, 2026",
   "edition_label": "Draft for review, November 26, 2026 (three families)",
   "title": "A day in 2050",
@@ -410,12 +410,12 @@
         ],
         "cost": [
           "On our estimates the clean-energy credits step down under the law, and their cost falls to nothing by 2047.{c:credits-end}",
-          "On our estimates the dividend is about $405 an adult in 2035, in that year's dollars; it moves with what polluters pay, and shrinks as pollution falls.{c:dividend}"
+          "The dividend's size isn't fixed: it moves with what polluters pay, and shrinks as pollution falls.{c:dividend}"
         ],
         "limits": [
-          "Electricity costs somewhat more while the clean grid is built: on our estimates the average price is about a tenth higher than under current law by 2040. On the carbon price and the dividend alone, on our estimates, the lowest-income two-fifths of households come out ahead on average, nationally, though some in states that burn the most coal may be behind.{c:bills}",
-          "The clean electricity standard is a target. On our estimates the grid reaches about 73% clean power in 2035 and 88% in 2040, held back by connections to the grid, and suppliers that fall short pay a capped fee.{c:ces-model}",
-          "It does not reach the 2035 climate goal, a 61-66% cut from 2005, on its own: on our estimates the country's net greenhouse gases fall about 43% below 2005 by 2035.{c:emissions}",
+          "Electricity costs somewhat more while the clean grid is built: on our estimates the average price is about a tenth higher than under current law. On the carbon price and the dividend alone, on our estimates, the lowest-income two-fifths of households come out ahead on average, nationally, though some in states that burn the most coal may be behind.{c:bills}",
+          "The clean electricity standard is a target. On our estimates the grid reaches about 73% clean power in 2035, held back by connections to the grid, and suppliers that fall short pay a capped fee.{c:ces-model}",
+          "It does not reach the 2035 climate goal, a 61-66% cut from 2005, on its own: on our estimates it falls well short.{c:emissions}",
           "The worker guarantee covers closures, not every oil and gas job."
         ],
         "questions": [
@@ -750,14 +750,12 @@
     },
     "bills": {
       "basis": "estimate",
-      "statement": "Average retail electricity price about a tenth higher than current law by 2040; the bottom two-fifths come out ahead on average nationally on the carbon channel (2035)",
-      "figures": [
-        "2040"
-      ],
+      "statement": "Average retail electricity price about a tenth higher than current law; the bottom two-fifths come out ahead on average nationally on the carbon channel (2035)",
+      "figures": [],
       "sources": [
         {
           "path": "dossiers/clean-power/7-validation.md",
-          "anchor": "against 14.3 and 14.7 under current law, about a tenth higher by 2040"
+          "anchor": "about a tenth higher"
         },
         {
           "path": "dossiers/clean-power/7-validation.md",
@@ -964,15 +962,13 @@
       "basis": "model",
       "figures": [
         "73%",
-        "2035",
-        "88%",
-        "2040"
+        "2035"
       ],
-      "statement": "The energy model reaches 73% clean power in 2035 and 88% in 2040; grid access, not price, is the limit; suppliers short of credits pay the capped payment (CLI-3A.02)",
+      "statement": "The energy model reaches 73% clean power in 2035; grid access, not price, is the limit; suppliers short of credits pay the capped payment (CLI-3A.02)",
       "sources": [
         {
           "path": "dossiers/clean-power/7-validation.md",
-          "anchor": "The energy model (MOD-energy) reaches 73% in 2035, 88% in 2040 and 92% in 2045, because grid access, not price, is the limit"
+          "anchor": "The energy model (MOD-energy) reaches 73% in 2035, "
         }
       ]
     },
@@ -1158,16 +1154,15 @@
       ]
     },
     "dividend": {
-      "basis": "estimate",
-      "statement": "Climate Dividend about $405 an adult in 2035 (CLI-2A.01; on the energy model)",
+      "basis": "decision",
+      "statement": "The Climate Dividend is 80% of the receipts from burning fuel, shared equally by the adults paid (CLI-2A.01)",
       "figures": [
-        "$405",
-        "2035"
+        "80%"
       ],
       "sources": [
         {
           "path": "dossiers/clean-power/4-specification.md",
-          "anchor": "$405 in 2035 and $486 in 2040"
+          "anchor": "80% of the quarter's combustion receipts divided by the adults paid"
         }
       ]
     },
@@ -1231,17 +1226,16 @@
     },
     "emissions": {
       "basis": "estimate",
-      "statement": "Net greenhouse gases about 43% below 2005 by 2035 on the energy model, against the 61-66% goal, which is measured in net greenhouse gases (DEC-2026-12-11-09)",
+      "statement": "The plan falls well short of the 2035 goal on the energy model: 61-66% below 2005, measured in net greenhouse gases (DEC-2026-12-11-09)",
       "figures": [
         "2035",
-        "43%",
         "2005",
         "61-66%"
       ],
       "sources": [
         {
           "path": "dossiers/clean-power/7-validation.md",
-          "anchor": "the decided set reaches about 41% below 2005 in energy CO2 in 2035 and 52% in 2040**, and net greenhouse gases 43% and "
+          "anchor": "**Well short of the 2035 target,** 61-66%"
         },
         {
           "path": "dossiers/clean-power/4-specification.md",

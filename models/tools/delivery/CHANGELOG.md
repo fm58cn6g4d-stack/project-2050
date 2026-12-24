@@ -2,10 +2,20 @@
 
 Role: the version history of `MOD-delivery`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.31.0 (2026-12-24)
+
+The budget model's new baseline (MOD-budget 0.36.0: the 2026 farm bill's SNAP cost-share delay, ADJ-S1 and ADJ-S2) raises the debt the interest cost of a point of output gap is measured on. No code or interface change.
+- **Results:** {DELIVERY_RESULTS}
+
+## 0.30.0 (2026-12-24)
+
+The demand world's build path (`demand_world_build.csv`) follows MOD-energy 0.3.0, which counts 59 GW of existing plants toward the reserve and takes the plant credits off prices once. No code or interface change.
+- **Results:** in the demand world, the plan's clean power 74% in 2035 (was 73%) and 95% in 2040 (unchanged); current law 60% in 2040 (was 63%). Current law builds less wind and solar in 2036-40 (47 GW in 2040, was 63). The central worker gaps of 2031 shrink (line-building reading A: electricians 2,700, was 4,100; construction 700, was 5,600); in the stress case the gaps last about two years longer. Line workers stay the binding trade, short by the same 29,000 at the 2036 peak.
+
 ## 0.29.0 (2026-12-23)
 
-The budget model's new baseline (MOD-budget 0.35.0: the 2026 farm bill's SNAP cost-share delay, ADJ-S1 and ADJ-S2) raises the debt the interest cost of a point of output gap is measured on. No code or interface change.
-- **Results:** the interest cost of one point, $387.6B (was $387.4B) in the first case reported, and up by about $0.1B in each case; no other figure moved.
+The change calendar adds the regional grid design's two dated federal steps: FERC's rule requiring transmission providers outside the regional markets to join an independent interconnection plan, 12 months after the clean power and climate act (CLI-6A.04, `DEC-2026-12-23-02`), and the Texas offer's close at 18 months, when DOE moves uncommitted money and FERC reassigns the Texas-border transfer minimums (CLI-10.04, CLI-6A.01, `DEC-2026-12-23-01`, `-03`). With the act in 2029-30, both fall in 2031. No code or interface change.
+- **Results:** DOE and FERC's 2031 load has two more changes that are not major (other 1 to 3); major changes stay 2 and the flag stays raised. All 2031 offices together: other 36 to 38. Nothing else moves.
 
 ## 0.28.0 (2026-12-23)
 

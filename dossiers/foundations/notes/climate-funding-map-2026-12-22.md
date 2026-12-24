@@ -85,3 +85,5 @@ These have a program law (in a reconciliation act or a regular-order bill). The 
 | CLI-7 (disaster permanent pieces) | FLOOR, with $78B of money | Split: premium help R2; the mitigation share annual appropriations; the rules FLOOR |
 | CLI-10 (second tranche, builder) | R2 | R3, per the specification, plus the builder's start (part 3, item 1) |
 | CLI-3A, CLI-7, CLI-10, LAB-8 | Rails differ from the specifications | See `climate-inconsistencies-2026-12-17.md`, part 2 |
+
+*Done in the clean-up's last step (`DEC-2026-12-22-12`):* CLI-5H, CLI-5L and CLI-11 (and CLI-5W, `DEC-2026-12-22-18`) are on R1; the methane fee's receipts row C3 is assigned to R1 in `models/data/budget/provisions.csv` and `votes-bills.csv` (row CLI-R1), still crediting CLI-5; the R1 rows for 45Y and 48E (CLI-1R1) and 25C (CLI-1HC) were booked in #753. Not done there: LAB-18, CLI-7's split and CLI-10's R3, which no December 22 answer decides.

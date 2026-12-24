@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-household`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.28.0 (2026-12-23)
+
+The energy model's two fixes (MOD-energy 0.3.0): the row CES, the clean standard's capped payments passed to electricity users, follows the rebooked C3A ($157B to $167B over FY2030-39), and the ledger snapshot follows the rebooked lines. No code or interface change.
+- **Results:** Q-G over FY2030-39, a household a year: Q1 +$14,852 (was +$14,855), Q2 +$12,668 (+$12,673), Q3 +$10,406 (+$10,413), Q4 +$4,265 (+$4,273), Q5 −$70,614 (−$70,604). A2, B3 and F2 do not change as shown.
+
 ## 0.27.0 (2026-12-23)
 
 Fix: the typical families' SNAP standard deduction is read by household size (`families.py`, `snap`). Households of 4, 5 and 6 or more got the 2-, 3- and 4-person amounts. No ledger, input or interface change; no booked figure reads this calculator.

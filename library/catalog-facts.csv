@@ -59,7 +59,7 @@ SRC-0057,legacy/index/dedicated-funds.md,16746,0f655842cd4c999380fca07d1dc1ca3be
 SRC-0058,legacy/index/fiscal-long-term-model.md,50717,356f7cb1472218875dcb6f3a21961eef27b6f93daf731ce1bd28f69b3fc44784,2026-10-20,2026-11-14
 SRC-0059,legacy/index/fiscal-recovery-model.md,8636,ddcb9b5d7881b4a6ef884db11eb0ab69b295d9377190818507fd7e55daef5ddc,2026-10-26,2026-11-14
 SRC-0060,legacy/index/options-register.md,38011,0d07adf817355bde0861b36886179a021545b71e415ad541697ff89e3f7f29cd,2026-11-12,2026-11-12
-SRC-0061,legacy/index/recovery-budget.md,5304,3e772beee959d072069682364249c86e0375c7a2499eefd6934e087841d00190,2026-10-26,2026-11-14
+SRC-0061,legacy/index/recovery-budget.md,5304,39ce40069cb91d23e7df88e5e36d4cea51dc31b3861488e3a092c25ec869dd55,2026-10-26,2026-11-14
 SRC-0062,legacy/index/revenue-assignment-audit.md,19751,f45b8bacc96bb381c81d3e59372517526b82e6d7be6d36e87d13160dc83a28f9,2026-11-12,2026-11-12
 SRC-0063,legacy/index/revenue-household-incidence-model.md,27362,5b3c45e4a5401661bffe5c270d317ea83136f08c3a8e62a5431a99ca464893b2,2026-11-12,2026-11-13
 SRC-0064,legacy/index/vote-simulation.md,10870,b1e6e306de80e516b6bc67864e8981f8d0c089bc79377dd176529ef4c6e29823,2026-11-12,2026-11-12
@@ -1444,5 +1444,4 @@ SRC-6614,library/text/fws-fy2026-budget-justification.txt,325006,9ba4fa144fa2d89
 SRC-6615,library/text/fws-fy2027-budget-justification.txt,489019,96a6eb136028672f2871d64e3327f83462e835758713759c688683ba36a06709,,
 SRC-6616,library/text/nmfs-mafac-budget-update-2024-05.txt,6768,2602fbcbea618b8628f613543a997ba8095e5a6298c3aa965f2b24c597e46db6,,
 SRC-4622,library/text/clp-pl-119-155-baaja-enrolled.txt,482091,23ff079fe762c05e9e0d0ea9dde9870ffb80d16de470229217a2fa2702d0b6a1,,
-SRC-6619,library/text/bill-119-hr11270-farm-food-national-security-act-2026-enrolled.txt,1306885,e1862047073acd5de6d63f627d5a96daeb3426f4254ae4b53a262917200b0dd2,,
-SRC-6620,library/text/crs-in12723-farm-bill-snap-cost-share-delay.txt,7833,8b23baf593be9f0a7c36fa64a065d3b2871cae76786a2d4d8098fa0b8e668a7a,,
+SRC-6622,library/text/crs-r42591-2014-farm-bill-liheap-snap.txt,37889,d2cc8a754808542db05782b13df935c64cd9f46dc0bd104245ed356064037fbf,,

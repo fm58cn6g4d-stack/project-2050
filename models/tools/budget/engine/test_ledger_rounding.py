@@ -52,8 +52,9 @@ class LedgerPrecision(unittest.TestCase):
         # and the home cap included: -0.28 against the re-estimate;
         # 21.96 after #730's review fixed D's pricing (DEC-2026-12-18-01: the home cap portable as the floor is, the
         # $1M band read on the phased-out exemption): G6 0.4397, GX -0.456, G6D 0.152: -0.006 (21.97 before)
-        self.assertEqual(money_sum(values), 21.96)
-        self.assertEqual(money_sum(reversed(values)), 21.96)
+        # 21.97 with C3A's payments and their offset rebooked on MOD-energy 0.3.0: C3A 0.167, CXA -0.0407
+        self.assertEqual(money_sum(values), 21.97)
+        self.assertEqual(money_sum(reversed(values)), 21.97)
 
 
 if __name__ == '__main__':

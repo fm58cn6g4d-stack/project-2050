@@ -54,7 +54,7 @@ What the plan's runs are for:
 The model's scalar parameters, generated from `parameters.csv` (each row's source is an evidence ID, a URL, or an `ASM-` assumption with the range it is run across; "not varied" means low equals high because no sensitivity run exists). The bulk inputs are data files, not parameters: CBO's February 2026 projections (`models/data/cbo/`, built into `models/data/fiscal-baseline.csv` and checked cell for cell by `test_data.py`; its outlay categories for FY2010-2036 are the sums of the account ledger, `models/data/budget/accounts/ledger.csv`, held to CBO's category files by `engine/test_ledger_baseline.py`), OMB's and CBO's historical series (`models/data/budget/`), the Trustees' tables (`models/data/inputs/funds-*.csv`), and, for the plan, the ledger's tables (`models/data/inputs/`).
 
 <!-- generated:parameters:start -->
-28 inputs: 10 traced to evidence, 1 policy parameters, 0 calibrated to a benchmark, 17 labeled assumptions with a tested range.
+26 inputs: 10 traced to evidence, 1 policy parameters, 0 calibrated to a benchmark, 15 labeled assumptions with a tested range.
 
 | ID | Value | Unit | Year | Kind | Source or basis | Range |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -66,8 +66,6 @@ The model's scalar parameters, generated from `parameters.csv` (each row's sourc
 | `fy2026.debt_public` Debt held by the public at the end of FY2026 | 32400 | $B | FY2026 | evidence | https://www.cbo.gov/topics/budget/monthly-budget-review (Monthly Budget Review for September 2026 (ASM-FY26-TOTALS)) |  |
 | `adj.tariff_ruling` Net customs revenue lost when the IEEPA tariffs were replaced by smaller Section 301/338 tariffs | -650 | $B | FY2027-FY2036 | assumption | ASM-ADJ-T1: CRFB (July 2026) on the tariffs that replaced IEEPA's after Learning Resources (SRC-0535; SRC-0822) (engine/fiscal-data.py ADJUSTMENTS ADJ-T1) |  |
 | `adj.tariff_refunds` Remaining court-ordered IEEPA tariff refunds | -36 | $B | FY2027 | assumption | ASM-ADJ-T2: AAF (October 2026): about $130B of $166B refunded in FY2026 (engine/fiscal-data.py ADJUSTMENTS ADJ-T2) |  |
-| `adj.snap_share_delay` Federal SNAP outlays the farm bill's delay of the state benefit share adds in FY2028 | -5.64 | $B | FY2028 | assumption | ASM-ADJ-S: CBO's FY2028 outlays for P.L. 119-21 sec. 10105 (June 29, 2025 estimate of the Senate substitute; SRC-6621, EV-SEC-720), restored by the 2026 farm bill's delay (H.R. 11270 sec. 4102; SRC-6619) (engine/fiscal-data.py ADJUSTMENTS ADJ-S1) |  |
-| `adj.snap_share_delay` Federal SNAP outlays the farm bill's delay of the state benefit share adds in FY2029 | -5.63 | $B | FY2029 | assumption | ASM-ADJ-S: CBO's FY2029 outlays for P.L. 119-21 sec. 10105 (as for FY2028) (engine/fiscal-data.py ADJUSTMENTS ADJ-S2) |  |
 | `cpi.growth` CPI-U growth (CBO's February 2026 path; rounded) | 2.26 | percent a year | FY2026-FY2036 | evidence | SRC-1166 (engine/fiscal-model.py CPI) |  |
 | `cpi.growth` CPI-U growth after CBO's ten-year window (rounded) | 2.3 | percent a year | FY2037-FY2056 | evidence | SRC-1166 (engine/fiscal-model.py CPI) |  |
 | `rate.bill_weight` Weight on the 3-month bill in the rate on new borrowing through FY2036 (the 10-year note takes the rest) | 0.4 | share | none | assumption | ASM-RATE-MARGINAL (engine/fiscal-model.py marginal_rate) |  |
@@ -137,8 +135,8 @@ Every counting rule and method choice has an `ASM-` ID in `models/data/budget/as
 | --- | --- | --- | --- | --- | --- | --- |
 | BL-1 | The baseline equals CBO's February 2026 projections plus the documented adjustments | **pass** | B2's 3 reproduction tests: 3 pass | every cell of models/data/fiscal-baseline.csv, FY1962-2056 | exact (the file's three decimals; the unrounded values are the same floating-point numbers) | — |
 | ID-1 | Deficit equals outlays minus revenue, every year and scenario | **pass** | 3.64e-12 ($B, largest gap) | 0.00 | $1,000 (1e-6 billion): floating-point error only | — |
-| ID-2 | The program's added debt grows by exactly its added deficit (spending, revenue and interest) | **pass** | 1.18e-11 ($B, largest gap) | 0.00 | $1,000 (1e-6 billion) | — |
-| ID-3 | Debt held by the public: the residual after deficits is CBO's own other means of financing, in every scenario | **pass** | 4.18e-11 ($B, largest gap from CBO's residual) | 0.00 | $1,000 (1e-6 billion) | — |
+| ID-2 | The program's added debt grows by exactly its added deficit (spending, revenue and interest) | **pass** | 1.82e-11 ($B, largest gap) | 0.00 | $1,000 (1e-6 billion) | — |
+| ID-3 | Debt held by the public: the residual after deficits is CBO's own other means of financing, in every scenario | **pass** | 4.73e-11 ($B, largest gap from CBO's residual) | 0.00 | $1,000 (1e-6 billion) | — |
 | ID-4a | Interest on the program's borrowing follows from its debt and the stated rates | **pass** | 0.00 ($B, largest gap) | 0.00 | $1,000 (1e-6 billion) | — |
 | ID-4b | The baseline's net interest is consistent with its debt and CBO's average interest rate | **pass** | 0.10 (points, largest gap (implied minus CBO)) | 0.00 | 0.25 percentage point in every year FY2027-36 | — |
 | ID-5 | Nominal equals real times the deflator, and share of GDP times GDP (B2's two conversions) | **pass** | 2.07e-16 (largest relative error) | 0.00 | relative error 1e-12 | — |

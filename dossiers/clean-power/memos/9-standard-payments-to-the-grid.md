@@ -24,7 +24,7 @@ All figures on the energy model (MOD-energy, `models/tools/energy/`, main at `37
 
 **A. As first decided: payments to bill protection and the bill credit.**
 - *What it does:* the payments return to lower- and moderate-income households, on top of the bill credit's own funding.
-- *Outcome on the model:* the decided set (41% below 2005 in 2035; clean 87% in 2040; 16.1 cents).
+- *Outcome on the model:* the decided set (40% below 2005 in 2035; clean 87% in 2040; 16.1 cents).
 - *Cost:* the payments net to zero on the general fund except JCT's 24.4% offset, about $40 billion over FY2030-39 and $10 billion in FY2040 (booked: C3A, CLI-3A, CXA).
 - *Households:* lower- and moderate-income households receive about **$163 billion over FY2030-39 and $41 billion in FY2040**.
 

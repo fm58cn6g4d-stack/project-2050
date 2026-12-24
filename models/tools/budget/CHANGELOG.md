@@ -2,10 +2,20 @@
 
 Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"), newest first. Status: current.
 
-## 0.35.0 (2026-12-23)
+## 0.36.0 (2026-12-24)
 
 A new baseline: the 2026 farm bill (H.R. 11270, sec. 4102) delays P.L. 119-21's SNAP state benefit share from FY2028 to FY2030, so the adopted baseline adds ADJ-S1 and ADJ-S2, $5.64B and $5.63B of federal outlays in FY2028 and FY2029 (CBO's by-year figures for sec. 10105; `ASM-ADJ-S`). Interface: a post-February adjustment to an outlay category is now counted as outlays (the fiscal model's `adj_outlays`, the account ledger's outlay bridges and `adjustment_split`, the scenario page), where every adjustment before was lower customs receipts; `ledger_categories` leaves the adjustment bridges out, so the zero-difference gate is unchanged.
-- **Results:** current law's FY2028-29 primary outlays +$5.6B a year and the debt after them higher by that plus its interest; the plan's FY2056 debt 100.98% of GDP (was 100.94% on main), FY2040 112.37% (112.34%; +0.033 point), the FY2040 deficit +$0.7B.
+- **Results:** {BUDGET_RESULTS}
+
+## 0.35.0 (2026-12-23)
+
+The energy model's two fixes (MOD-energy 0.3.0; `RF-053`), rebooked: C3A, the clean standard's payments, $167B over FY2030-39 (was $157B), with its offset CXA; CLI-4R $2.2B (was $2.5B); CLI-1R1 $11.0B (was $11.5B); CLI-1's tail after the window $77.0B in FY2040 (was $74.6B), zero from FY2047 as before. No code or interface change.
+- **Results:** the plan's FY2056 debt 100.91% of GDP (was 100.94% on main), FY2040 112.32% (112.34%), FY2050 105.11% (105.13%); the FY2040 deficit $2,029.3B (was $2,028.3B).
+
+## 0.34.1 (2026-12-23)
+
+Climate clean-up step 4 (`DEC-2026-12-22-12`): the ledger rails of CLI-5H, CLI-5L, CLI-5W and CLI-11 move from R2 to R1 (with R1's target date), the methane fee's row C3 is assigned to R1 in `provisions.csv`, and `votes-bills.csv` gains the R1 climate row and the FY2029 climate appropriations row. Provenance only: the results headers' input hashes. No code or interface change.
+- **Results:** no figure moved (FY2056 debt 100.94% of GDP, FY2040 112.34%).
 
 ## 0.34.0 (2026-12-22)
 

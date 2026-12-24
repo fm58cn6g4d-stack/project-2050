@@ -50,7 +50,7 @@ Amounts per person and thresholds whose text says they are not indexed. Each one
 | `CAP-7.05` | $17 |
 | `CLI-11.02` | $114,000 |
 | `CLI-11.03` | $20,000 |
-| `CLI-2A.01` | $405, $486, $439, $492 |
+| `CLI-2A.01` | $412, $496, $439, $492 |
 | `CLI-5W.01` | $8,497 |
 | `DEM-1.07` | $0.85-1.50, $0.30-0.70, $0.55-0.82, $5.50 |
 | `EDU-5.02` | $7,395 |
