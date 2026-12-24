@@ -261,5 +261,15 @@ _b26 = {k: _v3[k][2026]["cap"]["stor"] for k in ("on", "nobase")}
 ok("existing plants counted: batteries at the end of 2026 stay below the 63 GW due in fact; without them the engine built about twice that",
    _b26["on"] < 63 < 100 < _b26["nobase"], f"{_b26['on']:.0f} GW against {_b26['nobase']:.0f}")
 
+# 0.4.0: BAAJA is in every case of the results of record, and the clean standard is charged on sales, not generation.
+_cfg, _rec = m.config(), json.load(open(os.path.join(HERE, "results.json")))
+ok("BAAJA: every case carries it, except the benchmark runs matched to outside models",
+   all(c["policy"].get("permitPath") for c in _cfg["cases"] if not c["id"].startswith("b_")), str([c["id"] for c in _cfg["cases"] if not c["policy"].get("permitPath")]))
+ok("clean standard: the law's 80% and 100% of sales are 73.7% and 92.1% of generation",
+   abs(m.CES["target"] - 0.8 * m.a("ces_sales_ratio")) < 1e-9 and abs(m.CES["target2"] - m.a("ces_sales_ratio")) < 1e-9 and m.CES_LAW["target"] == 0.8 and m.CES_LAW["target2"] == 1.0)
+_acp = {k: _rec["scenarios"][k]["window_2030_39"]["acp"] for k in ("decided_fast", "decided", "decided_slow")}
+ok("clean standard: slower building means higher payments (fast, central, slow)", _acp["decided_fast"] <= _acp["decided"] < _acp["decided_slow"], str(_acp))
+ok("clean standard: no payment in a year when clean power meets the target", all(v == 0 for y, v in _rec["provisions"]["CLI-3A.02"]["by_year"].items() if int(y) >= 2040))
+
 print(f"{len(fails)} FAILED: {fails}" if fails else "energy model: all passed")
 sys.exit(1 if fails else 0)

@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-delivery`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.32.0 (2026-12-24)
+
+The demand world's build path (`demand_world_build.csv`) follows MOD-energy 0.4.0, which charges the clean standard on suppliers' sales, not generation. No code or interface change.
+- **Results:** in the demand world, the plan's clean power 74.2% in 2035 (was 74.3%) and 95% in 2040 (unchanged); current law unchanged. The 2031 central construction gap falls (line-building reading A: 400 workers, was 700); in the stress case the electrician gap of 2039 rises about 1,200. The other worker gaps move by less than 5%, and by less than 1,000 workers.
+
 ## 0.31.0 (2026-12-24)
 
 The budget model's new baseline (MOD-budget 0.36.0: the 2026 farm bill's SNAP cost-share delay, ADJ-S1 and ADJ-S2) raises the debt the interest cost of a point of output gap is measured on. No code or interface change.

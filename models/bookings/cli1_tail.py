@@ -53,9 +53,10 @@ YEARS = range(2026, 2057)
 # --engine; it agrees with results.json's FY2040 (65.7) and FY2030-39 total (1,022.5); rerun December 2 with the fee from
 # January 2031 (DEC-2026-12-02-05); rerun December 8 with the clean-heat standard at 45% in 2032 (DEC-2026-12-05-22, R07-R17
 # stage 2 batch 5): FY2032-39 a little lower (126.6, 130.1, 128.1, 97.9, 103.1, 98.0, 81.7, 86.8 before), FY2030-39 1,030.0.
-ENERGY_DECIDED = {2030: 85.2, 2031: 99.5, 2032: 124.7, 2033: 128.5, 2034: 127.4, 2035: 92.8, 2036: 98.5,
-                  2037: 95.7, 2038: 82.4, 2039: 87.9, 2040: 65.7, 2041: 59.4, 2042: 50.5, 2043: 28.0, 2044: 14.9,
-                  2045: 9.5, 2046: 4.7, 2047: 0.0, 2048: 0.0, 2049: 0.0, 2050: 0.0}
+# Rerun December 24 on MOD-energy 0.4.0 (BAAJA in every case, the standard on sales): FY2030-39 1,195.5, was 1,022.5.
+ENERGY_DECIDED = {2030: 92.6, 2031: 109.8, 2032: 142.2, 2033: 154.3, 2034: 165.1, 2035: 119.7, 2036: 124.0,
+                  2037: 114.8, 2038: 84.2, 2039: 88.8, 2040: 54.8, 2041: 49.6, 2042: 42.3, 2043: 19.7, 2044: 12.6,
+                  2045: 9.2, 2046: 5.1, 2047: 0.0, 2048: 0.0, 2049: 0.0, 2050: 0.0}
 AFTER_YEARS = range(2040, 2051)   # fiscal-after.csv's columns; the row grows with its index after FY2050 (from zero)
 
 

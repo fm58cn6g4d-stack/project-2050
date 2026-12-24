@@ -16,6 +16,7 @@ sys.path.insert(0, os.path.join(TOOLS, "transportation"))
 from inputs import read, num, offset_rate  # noqa: E402
 import moving_america as ma  # noqa: E402
 import data  # noqa: E402
+import baaja_world as bw  # noqa: E402
 
 YRS = range(2025, 2051)
 WINDOW = range(2030, 2040)
@@ -70,7 +71,10 @@ METHANE_FEE = {"start": P["ch4_start"], "mult": 0, "path": CH4, "ogShare": P["ch
 NO_FEE = {"startPrice": 0, "step": 0, "ratchet": False}
 COVER_NONE = {"process": False, "methane": False, "fgas": False, "border": False, "bunkers": False}
 MEMO1B = {"buildings": 0, "industry": a("ind_cover"), "nonroad": 0}                # REV-C1G.01-.02
-CES = {"start": P["ces_start"], "target": P["ces_target"], "year": P["ces_year"], "target2": a("ces_target2"), "year2": int(a("ces_year2"))}
+CES_LAW = {"start": P["ces_start"], "target": P["ces_target"], "year": P["ces_year"], "target2": a("ces_target2"), "year2": int(a("ces_year2"))}
+# CLI-3A.01 sets a share of a supplier's sales; the engine measures clean power against generation. A share of sales is that share times
+# sales over generation (0.4.0; before, the engine read the law's share as a share of generation and overstated the payments).
+CES = dict(CES_LAW, target=CES_LAW["target"] * a("ces_sales_ratio"), target2=CES_LAW["target2"] * a("ces_sales_ratio"))
 HEAT = {"start": int(a("heat_std_start")), "share": a("heat_std_share"), "step": a("heat_std_step")}
 RETRO = {"scale": a("ccs_retrofit_scale"), "start": int(a("ccs_retrofit_start")), "lead": int(a("ccs_retrofit_lead_years")), "rate": a("ccs_retrofit_rate_gw"),
          "cap": a("ccs_retrofit_cap_gw"), "coalElig": a("ccs_retrofit_coal_eligible_gw"), "capture": a("ccs_retrofit_capture"),
@@ -162,12 +166,16 @@ def config():
         if r is not None:
             out.setdefault("world", {})["retro"] = dict(retro(r), **({"capture": rc} if rc else {}), **({"q45By": qb} if qb else {}))
         return out
+    def lawful(c, path=bw.RECORD_PATH, col="value", cap="value"):
+        """BAAJA is law (P.L. 119-155): every case carries it, on a staffing path and a building pace."""
+        return dict(c, policy=dict(c["policy"], **bw.policy(path, bool(c["policy"].get("grid")))), world=dict(bw.world(col, cap), **c.get("world", {})))
     cases = [case(*x) for x in L + O]
-    LP, _ = scenarios(permit=int(a("permit_year_sensitivity")))
-    cases += [dict(id="cl_permit", label="Sensitivity: 2029 current law with the 2026-28 permitting package enacted", policy=LP[0][2], price=None),
-              dict(id="decided_permit", label="Sensitivity: the decided set with the permitting package", policy=LP[-1][2], price=PRICE),
-              dict(id="permit_bld_hi", label="Named run for clean power's design test: the permitting package with a builder everywhere (memo 4 option A, the full grid program)", policy=LP[-1][2], price=PRICE,
-                   world=grid_world(1.0))]
+    dec = next(c for c in cases if c["id"] == "decided")
+    vary = [lawful(dict(dec, id="decided_slow", label="Range: the decided set, plants built slowly (equipment, workforce and siting at their low ends)"), cap="low"),
+            lawful(dict(dec, id="decided_fast", label="Range: the decided set, plants built fast (the same at their high ends)"), cap="high"),
+            lawful(dict(dec, id="decided_pathE", label="Range: the decided set, agencies re-staffed early (Path E)"), path="E"),
+            lawful(dict(dec, id="decided_hiload", label="Range: the decided set, high data-center and base load"), col="high")]
+    cases = [lawful(c) for c in cases] + vary
     for c in cases:
         if c["id"] == "decided":
             c["mc"] = True

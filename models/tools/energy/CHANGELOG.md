@@ -2,6 +2,15 @@
 
 Role: the version history of `MOD-energy`, newest first, under the rule in `models/schema/README.md` ("Versions"). Status: current. The model's results of record (`results.json`) carry no results header yet, so the toolkit check cannot read their version (`rc_versioned` fails, as before); this file starts the record.
 
+## 0.4.0 (2026-12-24)
+
+BAAJA in every case, and the clean standard on sales (Espen, December 24, 2026: "BAAJA should be accounted for in every possible future, since it is now law").
+
+- **Changed: BAAJA (P.L. 119-155) is in the baseline of every case**, with the demand world that goes with it: agencies re-staffed on Path L, plants built at the central pace. The settings moved from `baaja_run.py` to `baaja_world.py`, which `model.py` reads too. The old permitting-package cases (`cl_permit`, `decided_permit`, `permit_bld_hi`) are gone; new range cases vary how the law is carried out: `decided_slow`, `decided_fast`, `decided_pathE`, `decided_hiload`. The benchmark runs matched to outside models keep their own settings.
+- **Fixed: the clean standard was charged on generation.** CLI-3A.01 sets a share of suppliers' *sales*. `ces_sales_ratio` (0.921, sales over generation in 2025) turns the law's 80% and 100% into 74% and 92% of generation. The ratio was computed by the grid simulator's session and held constant to 2050.
+- **Results of record, the decided set, before and after:** clean power 73% to 74% in 2035, 87% to 95% in 2040; energy CO2 40% to 41% below 2005 in 2035; retail price 15.5 to 15.6 cents in 2035; carbon price receipts $1,167B to $1,081B over FY2030-39; the standard's payments $167B to $15B ($0B built fast, $172B built slowly) and $42B to $0B in FY2040; credits $1,023B to $1,196B; the dividend $412 to $403 an adult in 2035. No benchmark's result changes.
+- Results are not comparable with earlier versions' case by case: every case, current law included, now has BAAJA and the demand world.
+
 ## 0.3.0 (2026-12-23)
 
 Two fixes to the results of record, booked together so the figures move once.
