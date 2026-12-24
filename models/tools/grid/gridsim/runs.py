@@ -4,7 +4,7 @@ import sys, os, json, time, itertools, hashlib, numpy as np
 from multiprocessing import get_context
 from .base import RAW
 from . import policy as PO
-OUT = RAW+'/runs5'; os.makedirs(OUT, exist_ok=True); VERSION = hashlib.sha256(b''.join(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), f), 'rb').read() for f in ('gridsim/base.py', 'gridsim/world.py', 'gridsim/policy.py', 'gridsim/lines.py', 'gridsim/sim.py', 'gridsim/lp.py', 'gridsim/adequacy.py', 'data/pjm_accreditation.csv', 'data/pjm_requirement.csv', 'data/ties_alternative.csv', 'data/ties_notexas.csv', 'data/ties_midwest20.csv', 'data/assumptions.csv', 'data/links.csv', 'data/nerc_minimum.csv', 'data/nuclear_sites.csv', 'data/research/transmission_projects.csv'))).hexdigest()[:12]   # which code and data made a run
+OUT = RAW+'/runs6'; os.makedirs(OUT, exist_ok=True); VERSION = hashlib.sha256(b''.join(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), f), 'rb').read() for f in ('gridsim/base.py', 'gridsim/world.py', 'gridsim/policy.py', 'gridsim/lines.py', 'gridsim/sim.py', 'gridsim/lp.py', 'gridsim/adequacy.py', 'data/pjm_accreditation.csv', 'data/pjm_requirement.csv', 'data/ties_alternative.csv', 'data/ties_notexas.csv', 'data/ties_midwest20.csv', 'data/assumptions.csv', 'data/links.csv', 'data/nerc_minimum.csv', 'data/nuclear_sites.csv', 'data/research/transmission_projects.csv'))).hexdigest()[:12]   # which code and data made a run
 SW = PO.SWITCHES
 key = lambda on: '+'.join(s for s in SW if s in on) or 'none'
 
@@ -97,12 +97,12 @@ def one(a):
     timed(float(os.environ.get('GRID_SIMPLEX', 100)))
     name, p = a; f = f'{OUT}/{name.replace("/", "_")}.json'; t = time.time()
     try:
-        from . import sim; sim.BASIS.clear(); q = RAW+'/plan_ckpt5.npz' if name == 'plan' and os.path.exists(RAW+'/plan_ckpt5.npz') else parent(name)
+        from . import sim; sim.BASIS.clear(); q = RAW+'/plan_ckpt6.npz' if name == 'plan' and os.path.exists(RAW+'/plan_ckpt6.npz') else parent(name)
         if q: z = np.load(q); sim.BASIS.update({k[1:]: (z['c'+k[1:]], z['r'+k[1:]]) for k in z.files if k[0] == 'c'})
         s = (NoGas(sim) if 'nogas' in name else sim.Sim)(p, log=os.environ.get('GRID_LOG') == '1')
         for i, y in enumerate(s.years):
             s.year(y, y-(s.years[i-1] if i else 2025))
-            if name == 'plan': np.savez_compressed(f'{RAW}/plan_ckpt5', **{f'c{k}': b[0] for k, b in s.bases.items() if b is not None}, **{f'r{k}': b[1] for k, b in s.bases.items() if b is not None})   # keep the long run's progress
+            if name == 'plan': np.savez_compressed(f'{RAW}/plan_ckpt6', **{f'c{k}': b[0] for k, b in s.bases.items() if b is not None}, **{f'r{k}': b[1] for k, b in s.bases.items() if b is not None})   # keep the long run's progress
         json.dump(pack(s), open(f+'.tmp', 'w'), separators=(',', ':')); os.replace(f+'.tmp', f)
         if name.count('+')+name.count('-')+name.count('?')+name.count('~') <= 1: os.makedirs(OUT+'/basis', exist_ok=True); np.savez_compressed(f'{OUT}/basis/{name.replace("/", "_")}', **{f'c{k}': b[0] for k, b in s.bases.items() if b is not None}, **{f'r{k}': b[1] for k, b in s.bases.items() if b is not None})
         o = s.out[2035]; return name, round(time.time()-t), round(o['clean_share'], 3), round(float(o['co2'].sum()))

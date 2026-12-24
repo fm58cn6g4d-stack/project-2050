@@ -247,16 +247,16 @@ class Sim:
         preg = np.zeros(w.NG); [np.add.at(preg, w.RI, CONN_W[t]*got[t]) for t in ('wind', 'solar', 'offwind', 'gascc', 'gasct')]; np.add.at(preg, w.RI, .5*bp); ru = np.zeros(w.NG); np.add.at(ru, w.RI, s.reuse*.8)
         k = m.rows('conn', (w.NG,), -np.inf, np.maximum(lim['conn']*yr-preg, 0)+ru); m.add(k[w.RI[B.z.values]], n, 1.); m.add(k[w.RI], np_, .5); [m.add(k[w.RI], nt[t], CONN_W[t]) for t in nt]
         # clean electricity standard (tradable; suppliers may pay instead) and state standards
-        tot = (L_[:, R]@w.WT); must_clean = (nucg[:, R]@w.WT).sum()+((s.new['geo']*.9*8760).sum()+w.MUST['geo'].sum()*730.5*1+w.MUST['csp'].sum()*730.5); vtot = sum(v.sum() for v in vt.values()); hydt = w.HYD.sum(); sh29 = s.share29 or .47; need = PO.ces_share(p, y, sh29); s.need = need
+        tot = (L_[:, R]@w.WT); must_clean = (nucg[:, R]@w.WT).sum()+((s.new['geo']*.9*8760).sum()+w.MUST['geo'].sum()*730.5*1+w.MUST['csp'].sum()*730.5); vtot = sum(v.sum() for v in vt.values()); hydt = w.HYD.sum(); sh29 = s.share29 or .47; need = PO.ces_share(p, y, sh29/a['sales_share']); s.need = need
         acp = m.var('acp', (1,), 0, np.inf, p['ces_cap']*1e3); base = must_clean+vtot
         # yearly curtailment and captured output by zone, so the standards' national sums stay sparse; hydro's yearly energy is fixed by water
         cz_ = m.var('curt_z', (NZ,), 0, np.inf, 0.); k = m.rows('curt_z', (NZ,), 0, 0); m.add(k, cz_, 1000.); m.add(np.repeat(k[:, None], w.NR, 1), cu[:, R], -w.WT[None]/1.); base = base+hydt
         ccsi = [i for i, g in enumerate(G) if g['capt'] > 0]; cc_ = np.array([.9 if G[i]['capt'] >= .9 else 0. for i in ccsi])[:, None]; cg_ = m.var('capt_g', (len(ccsi),), 0, np.inf, 0.); k = m.rows('capt_g', (len(ccsi),), 0, 0); m.add(k, cg_, 1000.); m.add(np.repeat(k[:, None], w.NR, 1), pv[ccsi][:, R], -cc_*w.WT[None])
-        k = m.rows('ces', (1,), need*tot.sum()-base, np.inf); m.add(k, acp, 1e3); m.add(np.full(nb, k[0]), n, cfm*(ub > 0)); m.add(np.full(NZ, k[0]), cz_, -1000.); m.add(np.full(len(ccsi), k[0]), cg_, 1000.); m.add(np.full(NZ, k[0]), nt['nuclear'], (w.AV['nuclear'][:, R]@w.WT)); m.add(np.full(NZ, k[0]), nt['geo'], .9*8760)
-        m.add(np.full(NZ, k[0]), dw, need*8760)
+        k = m.rows('ces', (1,), need*a['sales_share']*tot.sum()-base, np.inf); m.add(k, acp, 1e3); m.add(np.full(nb, k[0]), n, cfm*(ub > 0)); m.add(np.full(NZ, k[0]), cz_, -1000.); m.add(np.full(len(ccsi), k[0]), cg_, 1000.); m.add(np.full(NZ, k[0]), nt['nuclear'], (w.AV['nuclear'][:, R]@w.WT)); m.add(np.full(NZ, k[0]), nt['geo'], .9*8760)
+        m.add(np.full(NZ, k[0]), dw, need*a['sales_share']*8760)      # the law counts a share of what suppliers sell, not of all the power the grid carries
         rq, cq = w.state_req(y); grp = [w.RGRP[r] for r in Z.transreg]; gs = sorted(set(grp)); gi = np.array([gs.index(g) for g in grp]); ne = ((s.new['geo'][:, None]*.9)@np.full((1, 1), 8760)).ravel()+w.MUST['geo'].sum(1)*730.5+w.MUST['bio'].sum(1)*730.5+w.MUST['csp'].sum(1)*730.5; vz = sum(vt.values()); nz_ = nucg[:, R]@w.WT
         for nm, rqv, ex in (('rps', rq, ne+vz), ('sces', cq, ne+vz+nz_+w.HYD.sum(1)+w.IMP.sum(1)*730.5)):
-            D = np.bincount(gi, rqv*tot, len(gs)); X = np.bincount(gi, ex, len(gs)); ac = m.var('acp_'+nm, (len(gs),), 0, np.inf, 50e3); k = m.rows(nm, (len(gs),), D-X, np.inf); m.add(k, ac, 1e3); m.add(k[gi[B.z.values]], n, cfm*(ub > 0)); m.add(k[gi], cz_, -1000.); 
+            D = np.bincount(gi, rqv*a['sales_share']*tot, len(gs)); X = np.bincount(gi, ex, len(gs)); ac = m.var('acp_'+nm, (len(gs),), 0, np.inf, 50e3); k = m.rows(nm, (len(gs),), D-X, np.inf); m.add(k, ac, 1e3); m.add(k[gi[B.z.values]], n, cfm*(ub > 0)); m.add(k[gi], cz_, -1000.); 
             if nm == 'sces': m.add(k[gi], nt['nuclear'], w.AV['nuclear'][:, R]@w.WT)
             m.add(k[gi], nt['geo'], .9*8760)
         k_ = str(y); bs = BASIS.get(k_) if BASIS.get(k_) is not None else s.lastb; m.solve(time=100, solver='simplex', basis=bs)

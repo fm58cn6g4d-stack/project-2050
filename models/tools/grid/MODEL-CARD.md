@@ -80,7 +80,7 @@ Results, including the failures, are in `data/results/` and on the page under "H
 
 ## Version
 
-0.5.0, December 24, 2026. The main runs are the same as 0.4.0. Added: a page on every power source and tool, ten runs of sources the plan holds low or leaves out, and what a new clean source would have to cost.
+0.5.0, December 24, 2026. All runs redone, because the clean standard and state standards were charged on all the power the grid carries instead of on sales, which are 7.9% lower. That had made the standard's payments more than twice too high, and the plan too clean after 2040. Also added: a page on every power source and tool, ten runs of sources the plan holds low or leaves out, and what a new clean source would have to cost.
 
 0.4.0, December 24, 2026. All 223 runs redone. Changes: wind on land grows from each zone's own record; no new reactors where state law blocks them, and a yearly limit elsewhere; pairs run to 2050; sets of three policies in the quick estimate; two tests of faster connections together with data center turn-down. National clean shares moved by half a point at most.
 
