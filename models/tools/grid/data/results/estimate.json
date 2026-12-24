@@ -1,12 +1,12 @@
 {
  "n": 12,
- "clean_med": 0.28,
- "clean_max": 2.9,
- "clean_any": 7.4,
+ "clean_med": 0.26,
+ "clean_max": 0.56,
+ "clean_any": 2,
  "co2_med": 9,
- "co2_max": 109.7,
+ "co2_max": 20.7,
  "arithmetic_worst": 7.105427357601002e-15,
- "arithmetic_checks": 420,
+ "arithmetic_checks": 525,
  "rows": [
   {
    "name": "mix1",
@@ -22,13 +22,13 @@
     "wx",
     "refi"
    ],
-   "clean": 64.8,
-   "clean_run": 64.62,
-   "co2": 747,
+   "clean": 64.7,
+   "clean_run": 64.53,
+   "co2": 742,
    "co2_run": 737,
-   "clean_worst_year": 0.6,
-   "d": 0.14462901668734673,
-   "dq": 10.406102606537047
+   "clean_worst_year": 0.3,
+   "d": 0.12580126879048237,
+   "dq": 5.3372017652737895
   },
   {
    "name": "mix10",
@@ -41,13 +41,13 @@
     "wx",
     "refi"
    ],
-   "clean": 66.5,
-   "clean_run": 66.51,
+   "clean": 66.4,
+   "clean_run": 66.48,
    "co2": 991,
    "co2_run": 986,
-   "clean_worst_year": 0.3,
-   "d": 0.02128009170806422,
-   "dq": 5.309591134887228
+   "clean_worst_year": 0.6,
+   "d": 0.052746783849201506,
+   "dq": 4.97092727041138
   },
   {
    "name": "mix11",
@@ -58,13 +58,13 @@
     "utilrules",
     "heat"
    ],
-   "clean": 62.6,
-   "clean_run": 62.87,
-   "co2": 766,
-   "co2_run": 759,
-   "clean_worst_year": 1.9,
-   "d": 0.3131753323964901,
-   "dq": 6.298043454761569
+   "clean": 62.4,
+   "clean_run": 62.72,
+   "co2": 760,
+   "co2_run": 753,
+   "clean_worst_year": 1.3,
+   "d": 0.29528969841098274,
+   "dq": 6.37110582639707
   },
   {
    "name": "mix12",
@@ -85,13 +85,159 @@
     "wx",
     "refi"
    ],
-   "clean": 64,
-   "clean_run": 63.91,
-   "co2": 753,
-   "co2_run": 746,
+   "clean": 63.9,
+   "clean_run": 63.89,
+   "co2": 744,
+   "co2_run": 744,
+   "clean_worst_year": 0.2,
+   "d": 0.008789386401311106,
+   "dq": 0.27164179104454433
+  },
+  {
+   "name": "mix13",
+   "on": [
+    "baaja",
+    "gridmoney",
+    "delivery",
+    "vehicles",
+    "heat"
+   ],
+   "clean": 56,
+   "clean_run": 55.76,
+   "co2": 1314,
+   "co2_run": 1313,
+   "clean_worst_year": 1.5,
+   "d": 0.23288941736028335,
+   "dq": 0.9338612041940451
+  },
+  {
+   "name": "mix14",
+   "on": [
+    "baaja",
+    "staffing",
+    "credits",
+    "price",
+    "ccs45q",
+    "utilrules",
+    "gridmoney",
+    "builder",
+    "delivery",
+    "vehicles",
+    "heat",
+    "wx",
+    "refi"
+   ],
+   "clean": 64.4,
+   "clean_run": 64.58,
+   "co2": 735,
+   "co2_run": 729,
    "clean_worst_year": 0.3,
-   "d": 0.05759535655057135,
-   "dq": 6.934577114427952
+   "d": 0.16725476274996254,
+   "dq": 5.80450834220801
+  },
+  {
+   "name": "mix15",
+   "on": [
+    "baaja",
+    "staffing",
+    "pps",
+    "ccs45q",
+    "largeload",
+    "gridmoney",
+    "builder"
+   ],
+   "clean": 58,
+   "clean_run": 57.49,
+   "co2": 1267,
+   "co2_run": 1288,
+   "clean_worst_year": 1.3,
+   "d": 0.463440962934655,
+   "dq": 20.685110177047363
+  },
+  {
+   "name": "mix16",
+   "on": [
+    "baaja",
+    "staffing",
+    "credits",
+    "ces",
+    "pps",
+    "ccs45q",
+    "queue",
+    "largeload",
+    "utilrules",
+    "gridmoney",
+    "builder",
+    "vehicles"
+   ],
+   "clean": 68.4,
+   "clean_run": 68.21,
+   "co2": 964,
+   "co2_run": 981,
+   "clean_worst_year": 0.4,
+   "d": 0.16397274232583925,
+   "dq": 16.62716851356504
+  },
+  {
+   "name": "mix17",
+   "on": [
+    "baaja",
+    "staffing",
+    "credits",
+    "price",
+    "largeload",
+    "utilrules",
+    "refi"
+   ],
+   "clean": 67.8,
+   "clean_run": 68.33,
+   "co2": 686,
+   "co2_run": 669,
+   "clean_worst_year": 1,
+   "d": 0.5621328493185302,
+   "dq": 17.414386702331058
+  },
+  {
+   "name": "mix18",
+   "on": [
+    "baaja",
+    "credits",
+    "price",
+    "ces",
+    "gridlaw",
+    "largeload",
+    "utilrules",
+    "builder",
+    "delivery",
+    "vehicles",
+    "heat",
+    "wx"
+   ],
+   "clean": 64.9,
+   "clean_run": 64.52,
+   "co2": 739,
+   "co2_run": 750,
+   "clean_worst_year": 0.7,
+   "d": 0.40362756336773487,
+   "dq": 10.863762578015553
+  },
+  {
+   "name": "mix19",
+   "on": [
+    "baaja",
+    "ccs45q",
+    "gridlaw",
+    "delivery",
+    "wx",
+    "refi"
+   ],
+   "clean": 57.8,
+   "clean_run": 57.81,
+   "co2": 1242,
+   "co2_run": 1235,
+   "clean_worst_year": 0.9,
+   "d": 0.0448449887587401,
+   "dq": 7.09261625843078
   },
   {
    "name": "mix2",
@@ -109,13 +255,128 @@
     "wx",
     "refi"
    ],
-   "clean": 61.4,
-   "clean_run": 61.75,
+   "clean": 61.3,
+   "clean_run": 61.66,
    "co2": 1105,
-   "co2_run": 1104,
-   "clean_worst_year": 2.5,
-   "d": 0.36706661571775356,
-   "dq": 0.841332314354986
+   "co2_run": 1098,
+   "clean_worst_year": 1.3,
+   "d": 0.34789326200483117,
+   "dq": 6.963202139854957
+  },
+  {
+   "name": "mix20",
+   "on": [
+    "baaja",
+    "credits",
+    "price",
+    "ces",
+    "pps",
+    "ccs45q",
+    "gridlaw",
+    "queue",
+    "delivery",
+    "vehicles",
+    "heat",
+    "wx",
+    "refi"
+   ],
+   "clean": 64.2,
+   "clean_run": 63.9,
+   "co2": 748,
+   "co2_run": 750,
+   "clean_worst_year": 2,
+   "d": 0.31603715536623866,
+   "dq": 1.908567033487202
+  },
+  {
+   "name": "mix21",
+   "on": [
+    "baaja",
+    "credits",
+    "price",
+    "ces",
+    "largeload",
+    "utilrules",
+    "gridmoney",
+    "vehicles",
+    "heat"
+   ],
+   "clean": 66.2,
+   "clean_run": 65.92,
+   "co2": 702,
+   "co2_run": 719,
+   "clean_worst_year": 1.9,
+   "d": 0.2863398151979055,
+   "dq": 17.164480761274262
+  },
+  {
+   "name": "mix22",
+   "on": [
+    "baaja",
+    "staffing",
+    "price",
+    "ces",
+    "pps",
+    "ccs45q",
+    "gridlaw",
+    "queue",
+    "largeload",
+    "utilrules",
+    "gridmoney",
+    "builder",
+    "delivery",
+    "heat"
+   ],
+   "clean": 66.7,
+   "clean_run": 66.84,
+   "co2": 696,
+   "co2_run": 690,
+   "clean_worst_year": 0.4,
+   "d": 0.13373959571939054,
+   "dq": 5.529645443735717
+  },
+  {
+   "name": "mix23",
+   "on": [
+    "baaja",
+    "staffing",
+    "price",
+    "pps",
+    "gridmoney",
+    "refi"
+   ],
+   "clean": 65.7,
+   "clean_run": 66.25,
+   "co2": 706,
+   "co2_run": 694,
+   "clean_worst_year": 1.1,
+   "d": 0.5022914447994253,
+   "dq": 12.470885102354828
+  },
+  {
+   "name": "mix24",
+   "on": [
+    "baaja",
+    "staffing",
+    "ces",
+    "gridlaw",
+    "queue",
+    "utilrules",
+    "gridmoney",
+    "builder",
+    "delivery",
+    "vehicles",
+    "heat",
+    "wx",
+    "refi"
+   ],
+   "clean": 63.8,
+   "clean_run": 63.85,
+   "co2": 1047,
+   "co2_run": 1050,
+   "clean_worst_year": 0.6,
+   "d": 0.06806650100578793,
+   "dq": 2.3107679564548107
   },
   {
    "name": "mix3",
@@ -127,13 +388,13 @@
     "gridlaw",
     "delivery"
    ],
-   "clean": 68.4,
-   "clean_run": 68.42,
-   "co2": 681,
-   "co2_run": 673,
-   "clean_worst_year": 7.4,
-   "d": 0.05816234765114814,
-   "dq": 8.047970654360483
+   "clean": 68.3,
+   "clean_run": 68.32,
+   "co2": 679,
+   "co2_run": 671,
+   "clean_worst_year": 0.9,
+   "d": 0.024081173825592828,
+   "dq": 7.4790024849129395
   },
   {
    "name": "mix4",
@@ -154,13 +415,13 @@
     "wx",
     "refi"
    ],
-   "clean": 69.5,
-   "clean_run": 69.77,
-   "co2": 659,
-   "co2_run": 649,
-   "clean_worst_year": 0.6,
-   "d": 0.2509369817578744,
-   "dq": 9.936401326699752
+   "clean": 69.8,
+   "clean_run": 69.87,
+   "co2": 647,
+   "co2_run": 645,
+   "clean_worst_year": 0.2,
+   "d": 0.0733913764510703,
+   "dq": 2.4830016583747465
   },
   {
    "name": "mix5",
@@ -173,12 +434,12 @@
     "refi"
    ],
    "clean": 64.3,
-   "clean_run": 64.42,
-   "co2": 1038,
+   "clean_run": 64.37,
+   "co2": 1040,
    "co2_run": 1034,
-   "clean_worst_year": 0.5,
-   "d": 0.11883031593895055,
-   "dq": 3.522210389302927
+   "clean_worst_year": 0.3,
+   "d": 0.11439119630814787,
+   "dq": 5.912176073837145
   },
   {
    "name": "mix6",
@@ -198,13 +459,13 @@
     "heat",
     "refi"
    ],
-   "clean": 59,
-   "clean_run": 56.07,
-   "co2": 1171,
-   "co2_run": 1280,
-   "clean_worst_year": 2.9,
-   "d": 2.8991573883904422,
-   "dq": 109.72588909307137
+   "clean": 56.5,
+   "clean_run": 56.28,
+   "co2": 1267,
+   "co2_run": 1266,
+   "clean_worst_year": 0.2,
+   "d": 0.22048156956005727,
+   "dq": 0.9855529131984895
   },
   {
    "name": "mix7",
@@ -218,13 +479,13 @@
     "utilrules",
     "heat"
    ],
-   "clean": 64.4,
-   "clean_run": 65.38,
-   "co2": 1077,
-   "co2_run": 1053,
-   "clean_worst_year": 5.2,
-   "d": 1.0035216749429736,
-   "dq": 24.122325862300613
+   "clean": 64.9,
+   "clean_run": 65.28,
+   "co2": 1048,
+   "co2_run": 1047,
+   "clean_worst_year": 1.5,
+   "d": 0.3658260636156285,
+   "dq": 0.49412830492565263
   },
   {
    "name": "mix8",
@@ -243,13 +504,13 @@
     "vehicles",
     "heat"
    ],
-   "clean": 65.1,
-   "clean_run": 66.08,
-   "co2": 767,
-   "co2_run": 730,
-   "clean_worst_year": 1.7,
-   "d": 1.0047686664300102,
-   "dq": 37.874032658857004
+   "clean": 66,
+   "clean_run": 66.01,
+   "co2": 718,
+   "co2_run": 717,
+   "clean_worst_year": 1.4,
+   "d": 0.038424446811035295,
+   "dq": 1.1506212282567958
   },
   {
    "name": "mix9",
@@ -263,13 +524,13 @@
     "wx",
     "refi"
    ],
-   "clean": 58.6,
-   "clean_run": 57.64,
-   "co2": 1218,
-   "co2_run": 1253,
-   "clean_worst_year": 1.2,
-   "d": 0.9648261978258006,
-   "dq": 35.252677492954035
+   "clean": 57.7,
+   "clean_run": 57.61,
+   "co2": 1256,
+   "co2_run": 1246,
+   "clean_worst_year": 1.4,
+   "d": 0.04510871024021412,
+   "dq": 10.305153670648679
   }
  ]
 }

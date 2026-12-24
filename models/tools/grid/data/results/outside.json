@@ -1,12 +1,12 @@
 [
  {
   "n": "RFF: the permitting law brings about 30% more transmission by 2041",
-  "v": "0% more here, 2040",
+  "v": "1% more here, 2040",
   "d": "This model builds fewer lines from the law because it follows only lines between its 55 regions, holds building to the project’s yearly limit on line miles, and keeps many lines stalled over who pays. The project’s own calibration also lands at about 60% of RFF’s figure."
  },
  {
   "n": "Rhodium: 1.9 to 2.6 TW-miles a year of new lines between regions with the law",
-  "v": "0.6 here; 2.5 with the plan",
+  "v": "0.6 here; 2.6 with the plan",
   "d": "A TW-mile is a thousand gigawatt-miles. Rhodium lets lines be built wherever they pay. Here each must clear planning, cost sharing and permits, and many stall."
  },
  {
