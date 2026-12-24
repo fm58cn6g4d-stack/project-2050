@@ -10929,7 +10929,7 @@
    "models/tools/delivery/baaja.py": "702bed26e861d51974a1f22ca5f29e8515a6a8c536f83b4821175e8ca5fbd285",
    "models/tools/delivery/build_paths.py": "d88befe2e97aca2cba98da5eb2d75c1121408bdb05a3b6668f9f78c98eb3a3cd",
    "models/tools/delivery/delivery_model.py": "4914754b653166f65e6e2813b979686fd08e4b513efec349ca1a0db4ddbca1f2",
-   "models/tools/delivery/delivery_run.py": "1323c546782dedb28643398d1e295749769303a3900e2951e8f16346b2edff7b",
+   "models/tools/delivery/delivery_run.py": "443ddfe002a598df0228624a7be8ca8e6c7c9dd9df97295dcf395b03ef3654fe",
    "models/tools/delivery/demand_world.py": "7f0c27f66cb4d5fae424a6c5f9b3e633c6e5a802091951272c73879966e973d0",
    "models/tools/delivery/economy.py": "e8923fcd7f16f356077c662554c2743cc077ca53e804d73f4d304b2d35f1a447",
    "models/tools/delivery/institutions.py": "70247fbebe10af0ac5524a313c9a2e244958efb25eec88a715da611c00dd536d"
@@ -10945,7 +10945,7 @@
    "models/tools/delivery/baaja_agencies.csv": "0d232b1105b6afb14366619382f1a05ab036d6579dfc428e7d170d1269640857",
    "models/tools/delivery/baaja_paths.csv": "983f257f52e86fa380f8d7f33cf230447738aa25c3a16bbfd8740a2bf4c207c2",
    "models/tools/delivery/build_paths.csv": "c7cb2f6c1d75d9ba4c8ecb499522b1f5ec40092584075c1b0187f676d6349a7b",
-   "models/tools/delivery/change_events.csv": "cba9536df45bdd76e614701f210325f903b6b2e1a2fcb1e52b54cd5557dff388",
+   "models/tools/delivery/change_events.csv": "ad6459632e90ec11ae03ae331f277101d206839b201b41afc8041d2c2368e559",
    "models/tools/delivery/demand_world_build.csv": "6a02eef7812ea94fe99178462ce43c89b64d7952e81332052d6c20cdddec6b4e",
    "models/tools/delivery/parameters.csv": "73b65f7a73b86e0ca385170354438f3e4a1f90f2da01e75ffe21dedb09d3d2cb",
    "models/tools/delivery/physical_limits.csv": "ade42fbc4b226599b606361b5fcef8e8d91d30fa5b94d8abc43f6f2b8dfdc99f",
@@ -10953,7 +10953,7 @@
    "models/tools/immigration/results.json": "29c42787a7f87fdcba6f73e2e5b82fa6e45779c024baca68bf87ef73b74ceebb"
   },
   "model_id": "MOD-delivery",
-  "model_version": "0.29.0",
+  "model_version": "0.30.0",
   "price_basis": "not applicable (counts of workers)",
   "scenarios": [
    "central",
@@ -11462,7 +11462,7 @@
       "SSA",
       "state_ui"
      ],
-     "other": 36
+     "other": 38
     },
     "2032": {
      "major": 4,
@@ -11776,12 +11776,14 @@
        "events": [
         "HOU-12.03: DOE and HUD publish common assessment/eligibility rule for repair and weatherization (new rule)",
         "CLI-3A.01, .02: Clean electricity standard's first compliance year: federal compliance account per supplier (EIA) (new system)",
+        "CLI-6A.04: FERC rule requiring transmission providers outside the regional markets to join an independent interconnection and transmission plan; regions file within two years (new rule)",
+        "CLI-10.04, CLI-6A.01: Texas offer closes: DOE moves uncommitted money to Midwest-Mid-Atlantic-New York lines and FERC reassigns the 20 GW Texas-border transfer minimums (workload step)",
         "CLI-10.02, .03: First one-year windows close: DOE solicitations and cost tests for listed lines (new program)"
        ],
        "every_state": 0,
        "flag": "raised",
        "major": 2,
-       "other": 1
+       "other": 3
       },
       "2032": {
        "events": [
