@@ -1,5 +1,5 @@
 {
- "source_commit": "5d093d34bc03037d72b706f496b62d77937dacb9",
+ "source_commit": "c512bbafdcc344f34fcd614081fd88309bacacac",
  "blobs": {
   "dossiers/agenda/transportation/3-design.md": "ce2e0e62e5cd4cc6d76fe01e897e20f9b2eb1b66",
   "dossiers/agenda/transportation/4-specification.md": "4d3556d877c9b57d8871c0771d3127fa3242eb28",
@@ -98,10 +98,10 @@
   "dossiers/clean-power/4-specification.md#ada69896db842a49": 76,
   "dossiers/clean-power/4-specification.md#b9dab2d4cb1eac36": 47,
   "dossiers/clean-power/5-delivery.md#5dffe625b4bb72bb": 81,
-  "dossiers/clean-power/7-validation.md#00449c60b2a9532b": 77,
   "dossiers/clean-power/7-validation.md#1e4a19d43d79399a": 58,
-  "dossiers/clean-power/7-validation.md#94f1901f582b172e": 26,
-  "dossiers/clean-power/7-validation.md#e982c96e7eaaf109": 13,
+  "dossiers/clean-power/7-validation.md#b2efcf85efeca522": 80,
+  "dossiers/clean-power/7-validation.md#ca948a59919b06df": 26,
+  "dossiers/clean-power/7-validation.md#d0fb295f0be2e697": 13,
   "dossiers/foundations/democratic-renewal/3-design.md#0ead82d51ce99bfe": 148,
   "dossiers/foundations/democratic-renewal/4-specification.md#0b9f11fbeb8790c9": 197,
   "dossiers/foundations/democratic-renewal/4-specification.md#222fdefd672b1f7a": 56,
