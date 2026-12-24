@@ -2,15 +2,39 @@
 
 Role: the live status of the plan (`charter/PLAN.md`, section 6): who is working, what is in motion, where each dossier stands, what comes next, known gaps and open questions for Espen. Only the lead edits it, folding in the "For the board" notes from workers' PRs (`DEC-2026-11-12-03`). Status: current. It holds no history: finished work is in Git and the PRs, decisions are in `charter/decisions.md`, and rules are in `charter/STANDARDS.md`.
 
-Updated December 23, 2026, about 08:40 UTC, by the Claude lead `session_01UQzgBt7p1foZdUrZ5ksnYp`. The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
+Updated December 24, 2026, about 00:00 UTC, by the outgoing Claude lead `session_01UQzgBt7p1foZdUrZ5ksnYp` (handoff below). The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
 
 ## Standing sessions
 
 | Role | Session | Title | Since |
 | --- | --- | --- | --- |
-| Lead | `session_01UQzgBt7p1foZdUrZ5ksnYp` (started by the outgoing lead; lineage depth 1; Most capable) | Project 2050: lead | December 21, about 08:20 UTC (handover from `session_01UQzgBvPdaQ1gBeqdmtAVs9`, this PR) |
+| Lead | `session_01UQzgBumnotfzTNdzBWwfpa` (started by the outgoing lead; Most capable) | Project 2050: lead | December 24, about 00:00 UTC (handover from `session_01UQzgBt7p1foZdUrZ5ksnYp`, this PR) |
 | Reviewer | `session_01UQzgBx2n1nDrKJjmRwkBP9` | Project 2050: reviewer | December 21, about 08:08 UTC; task `trig_01WTGYupqqRyMqB44iqtGVqB` (minute 32, every three hours) |
 | Strategy | none live (`session_01UQzgBuA3EdnR7Dx4kUq1un` is archived) | | |
+
+### Lead handoff: December 24, about 00:00 UTC
+
+The outgoing lead `session_01UQzgBt7p1foZdUrZ5ksnYp` hands over at about 570,000 tokens. The new lead, `session_01UQzgBumnotfzTNdzBWwfpa`, takes this note as its picture (the first successor started, `session_01UQzgBvamoNJw826QvF9Rhc`, failed to start and is archived). Former lead `session_01UQzgBt7p1foZdUrZ5ksnYp`: December 21-23; it covered the Corps follow-ups, the December 22 decisions (#749, #752), the climate bookings (#753), the household-explorer fixes (#754-#756), the climate clean-up steps 1-4 (#758, #761-#764, #768, #769), the regional grid decisions (#760), the SNAP allowance check (#765, #766) and the farm bill's start.
+
+**Where we are:** stage I (wave two), the climate step's clean-up (`DEC-2026-12-22-12`). Steps 1-3 merged December 23 (#758, #761, #762, #763, #764); the regional grid design and its decisions merged (#757, #760: `DEC-2026-12-23-01` to `-05`; #768 wrote them into the clean power files). Step 4 (#769) waits on Espen's label. Booked: FY2056 debt 100.94%; checkpoints 112.34% (FY2040), 105.13% (FY2050); unchanged since #753.
+
+- **Open PRs:**
+  - #769 (tier 3; clean-up step 4, ledger rails and `votes-bills.csv`; author `session_01UQzgBuLiS6shUim92KoZoC`): approved at `bd21afb`, Codex clean, CI green; waits only on Espen's label. A merge queue hold was put on other pushes for it; if main moves, merge main into it right after the label.
+  - #770 (2026 farm bill, H.R. 11270; author `session_01UQzgBw8uLP1qCW5sjRHjG6`): draft while its rebuild and debt-account row finish. It changes adopted inputs, so expect tier 3 and Espen's label.
+  - Coming: the MOD-energy fix (Espen's own session `session_01UQzgBv5h5KpyDPdK7Ljbza`: the retail credit double count, program money in `retailNetCredits`, and the 59 GW capacity gap behind RF-053, with #768's follow-ups 3 and 4 if they fit). Tier 3; moves C3A ($157B to $167B FY2030-39) and other lines. Grid follow-ups (`claude/grid-followups`, `session_01UQzgBwgqU4H1PmLWMEEFvD`: delivery 0.29.0 events for CLI-6A.04 and CLI-10.04, 26 evidence entries for #757's sources) are held locally until #769 merges.
+- **Active sessions:** the reviewer `session_01UQzgBx2n1nDrKJjmRwkBP9` (about 130,000 tokens); the farm bill worker `session_01UQzgBw8uLP1qCW5sjRHjG6`; the SNAP allowance worker `session_01UQzgBugJehf2ao35rvrA1f` (#765, #766 merged; holding its repricing until #770 merges); clean-up step 4 worker `session_01UQzgBuLiS6shUim92KoZoC` (#769); clean-up step 2 worker `session_01UQzgBwgqU4H1PmLWMEEFvD` (grid follow-ups). Espen's own sessions run alongside and are not ours to drive: the regional grid design (`session_01UQzgBv5h5KpyDPdK7Ljbza`) and two competing grid build-out simulators (Espen, December 23: "you can kind of let those proceed in the background"). All report to the lead.
+- **Waiting on Espen:** #769's label; the SNAP choice (below); later #770's and the MOD-energy fix's labels.
+- **The SNAP question (#765, #766):** the automatic bill credit is a LIHEAP payment made on the household's behalf, so under the restored rule it gives every SNAP household it reaches the heating-and-cooling utility allowance: about 3.6 million households, about $86 a month, about $3.8B a year ($1.5-6.9B), about +0.3 point of FY2056 debt (provisional until #770). Options: (b) the act says the credit doesn't count, no cost (recommended); (c) elderly or disabled only, about $1.9B a year; (a) let it count. Asked of Espen; no answer yet.
+- **To record as a decision** when #770 comes to Espen: Espen's framing, December 23, about 21:15 UTC, lead session: "the recently passed farm bill is a compromise between Dems and GOP in the final weeks of Trump's republican trifecta, and it softens some of the harmful cuts the GOP enacted in the OBBBA but Dems will need to go further to reverse them and correct food and safety net policy when they have opportunity to do so while in divided govt 2027-28, and if in their own trifecta come 2029. Treat the updates from the farm bill as partial progress toward the world project 2050 imagines." The farm bill worker has it as its standing instruction.
+- **Scheduled:** the lead's safety net, a one-shot every three hours (the outgoing lead's last one fires December 24 at about 02:45 UTC into the outgoing session; the new lead re-arms its own and the outgoing one is disabled). The reviewer's task `trig_01WTGYupqqRyMqB44iqtGVqB`. Never delete a task.
+- **Session cap:** three Claude sessions working at once, not counting Espen's own.
+
+**Owed, in order:**
+1. **The climate clean-up's end:** #769; the lead's record fixes for `DEC-2026-12-22-11` (a) to (e) in a decision PR; #768's and #769's leftovers (CLI-5's vehicle split; CLI-7, CLI-10 and CLI-3A rails; R1's Byrd out-years; #764's CLI-9.02 phasing and CLI-1A.01 stacking; SRC-4632's "ROWE from January 2028").
+2. **The farm bill (#770), then the SNAP repricing and Espen's choice.**
+3. **The MOD-energy fix** (Espen's session), one tier-3 PR at a time with #770.
+4. **The brief's pin** (`10954d2`): 8 fiscal claims; "aim-for-now" is stale (booked 100.94% is past the 100% goal on `DEC-2026-12-20-02`, `-22-01`, `-22-15`).
+5. As December 23's items 2, 4, 5, 6, 7 and 8 below (#717's scenario-app step; CLI-14P; the L4 pieces, with low-income fares; the AI bookings; Corps dates; republish the scenario app after each booking).
 
 ### Lead picture: December 23, about 08:40 UTC
 
@@ -186,6 +210,7 @@ The page artifacts are owned by Espen's account; a new lead can republish them.
 - `charter/rules-in-force.md` has a 1,200-word limit; keep decision-status notes short.
 
 **Former standing sessions** (the most recent; earlier ones are in this file's Git history):
+- Lead `session_01UQzgBt7p1foZdUrZ5ksnYp`: December 21-23. It covered the Corps follow-ups, the December 22 decisions (#749, #752), the climate bookings (#753), the household-explorer fixes (#754-#756), the climate clean-up steps 1-4 (#758, #761-#764, #768, #769), the regional grid decisions (#760), the SNAP allowance check (#765, #766), the farm bill's start and this handoff (#771). It handed over at about 570,000 tokens.
 - Reviewer `session_01UQzgBtdmKhRavHEwVMhnry`: PRs #733 to #745, December 20-21 (handed over December 21 at about 08:08 UTC, at about 488,000 tokens; its task `trig_014rRWgLtSMYoGbA8qWkqSHP` is disabled; no outstanding change requests).
 - Lead `session_01UQzgBvPdaQ1gBeqdmtAVs9`: December 20-21. It covered the #733 handover; the NIH, NSF and Corps restores and the Corps options (#734, #735); Espen's December 20 and 21 answers (#737, #739); the Corps review (#736); option C (#738); ESA consultation and NOAA Fisheries permitting (#740); the board (#741); the C43 and HS3 cards (#742); the small items (#743, #745, #744 open); one reviewer start; the scenario app's republishes (versions 29 to 31).
 - Reviewer `session_01UQzgBti9WCsQEkPhaz6rAw`: PRs #726 to #732, December 18-20 (handed over December 20 at about 17:04 UTC, at about 505,000 tokens; its task `trig_01SE3dGbRNnVoZFuBBd1d6ua` is disabled; no outstanding change requests).
