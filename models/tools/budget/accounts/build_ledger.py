@@ -10,7 +10,8 @@ Spine: CBO's *Spending Projections, by Budget Account*, February 2026 baseline (
 FY2026-2036, one line per (account `tin`, discretionary or mandatory, CBO `category`). History:
 OMB's public budget database (FY2027 Budget, April 2026), actual years FY2010-2025, outlays and
 budget authority by account. Receipts: the adopted baseline's five receipt categories. Bridges:
-FY2026 preliminary actuals, the tariff adjustments ADJ-T1 and ADJ-T2, and the gap between OMB's
+FY2026 preliminary actuals, the tariff adjustments ADJ-T1 and ADJ-T2 (receipts), the farm bill's SNAP
+cost-share delay ADJ-S1 and ADJ-S2 (other mandatory outlays), and the gap between OMB's
 account history and CBO's historical categories. Every bridge is a named line with
 `residual_flag` = 1; nothing is spread over accounts. The account crosswalk (`crosswalk.csv`, R24.3b) sets
 `series_account` on OMB history lines where OMB and CBO number a program differently, splitting a line by
@@ -424,11 +425,24 @@ def receipt_and_bridge_lines(spine, hist):
                         residual_flag="1")
         ln["FY2026"] = fmt(v)
         lines.append(ln)
-    # The tariff adjustments: the adopted baseline carries them in adj_deficit (+ raises the deficit),
-    # which the whole-federal report reads as lower customs receipts.
+    # The post-February adjustments: the adopted baseline carries them in adj_deficit (+ raises the deficit).
+    # The tariff adjustments are lower customs receipts; an adjustment to an outlay category (ADJ-S1, ADJ-S2:
+    # the farm bill's SNAP cost-share delay) is higher outlays in that category.
     for a in D.post_february():
         if a["kind"] != "adjustment":
             continue
+        if a["category"].startswith("out_"):
+            ln = blank_line(line_id="BRIDGE-%s-%s" % (a["id"], a["category"].upper()), kind="outlay", status="bridge",
+                            legal_status="analysis_estimate", source_id="post-february.csv:" + a["id"],
+                            source_vintage="2026-12", sign="outlay_positive", bea_category="bridge",
+                            mod_category=a["category"], title=a["label"], residual_flag="1", note=a["basis"])
+            one = adjustment_path(a, base)
+            for y in range(PROJ_FIRST, PROJ_LAST + 1):
+                ln["FY%d" % y] = fmt(one.get(y, 0.0) * 1000)
+            lines.append(ln)
+            continue
+        if a["category"] != "rev_customs":
+            raise ValueError("post-february.csv %s: an adjustment to %s needs its bridge rule" % (a["id"], a["category"]))
         ln = blank_line(line_id="BRIDGE-%s-REV_CUSTOMS" % a["id"], kind="receipt", status="bridge",
                         legal_status="analysis_estimate", source_id="post-february.csv:" + a["id"],
                         source_vintage="2026-10" if a["id"] == "ADJ-T2" else "2026-07", sign="receipt_positive",
@@ -453,8 +467,24 @@ def receipt_and_bridge_lines(spine, hist):
     return lines
 
 
+def adjustment_split(base):
+    """({year: billions of lower receipts}, {(outlay category, year): billions of higher outlays}) over all
+    post-February adjustments."""
+    rec, out = {}, {}
+    for a in D.post_february():
+        if a["kind"] != "adjustment":
+            continue
+        for y, v in adjustment_path(a, base).items():
+            if a["category"].startswith("out_"):
+                out[(a["category"], y)] = out.get((a["category"], y), 0.0) + v
+            else:
+                rec[y] = rec.get(y, 0.0) + v
+    return rec, out
+
+
 def adjustment_path(a, base):
-    """{year: billions of lower receipts} for one post-February adjustment, by data.adopted_baseline's rule."""
+    """{year: billions raising the deficit} for one post-February adjustment, by data.adopted_baseline's rule:
+    lower receipts for a receipt adjustment, higher outlays for an outlay one."""
     amt, y0, y1 = float(a["base"]), int(a["year"]), int(a["year_end"])
     if a["rule"] == "one_time":
         return {y0: -amt}
@@ -754,9 +784,11 @@ def policy_lines(spine, audit_path):
 # ---------------------------------------------------------------- reconciliation table
 def reconciliation(spine, hist, other):
     """One row per year and category: account or receipt lines, bridges, the adopted baseline as the
-    project's reports use it, and the difference. Customs receipts are shown net of ADJ-T1 and ADJ-T2,
-    which the adopted baseline carries in adj_deficit and the whole-federal report subtracts from receipts."""
+    project's reports use it, and the difference. Customs receipts are shown net of ADJ-T1 and ADJ-T2, and other
+    mandatory outlays include ADJ-S1 and ADJ-S2: the adopted baseline carries all four in adj_deficit, and the
+    whole-federal report subtracts the first two from receipts and adds the last two to outlays."""
     base = D.adopted_baseline()
+    adj_rec, adj_out = adjustment_split(base)
     bridges = [l for l in other if l["status"] == "bridge"]
     receipts = [l for l in other if l["kind"] == "receipt" and l["status"] != "bridge"]
     br_out, br_rec = _col(bridges, "outlay"), _col(bridges, "receipt")
@@ -766,11 +798,11 @@ def reconciliation(spine, hist, other):
         acc = _col(spine if y >= PROJ_FIRST else hist, "outlay")
         for cat in D.CATS_OUT:
             a, b = acc[(cat, y)], br_out[(cat, y)]
-            target = base[y][cat] * 1000
+            target = (base[y][cat] + adj_out.get((cat, y), 0.0)) * 1000
             rows.append([str(y), cat, "outlays", fmt(a), fmt(b), fmt(a + b), fmt(target), fmt(a + b - target)])
         for cat in D.CATS_REV:
             a, b = rec[(cat, y)], br_rec[(cat, y)]
-            target = (base[y][cat] - (base[y]["adj_deficit"] if cat == "rev_customs" else 0.0)) * 1000
+            target = (base[y][cat] - (adj_rec.get(y, 0.0) if cat == "rev_customs" else 0.0)) * 1000
             rows.append([str(y), cat, "receipts", fmt(a), fmt(b), fmt(a + b), fmt(target), fmt(a + b - target)])
     return ["year", "category", "measure", "lines", "bridges", "ledger_total", "adopted_baseline", "difference"], rows
 

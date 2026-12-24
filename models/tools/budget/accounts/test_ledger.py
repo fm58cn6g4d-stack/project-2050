@@ -21,6 +21,7 @@ import data as D           # noqa: E402
 ROOT = BL.ROOT
 MILLION = 1.0              # tolerance in $ millions where a match is exact up to the sources' rounding
 BASE = D.adopted_baseline()
+ADJ_OUT = BL.adjustment_split(BASE)[1]   # {(outlay category, year): higher outlays}, ADJ-S1 and ADJ-S2
 
 
 def by_cat_year(rows):
@@ -110,10 +111,11 @@ class Projection(unittest.TestCase):
 class Receipts(unittest.TestCase):
     def test_receipts_with_bridges_equal_the_reports(self):
         """CBO's receipts, the FY2026 actuals bridge and the tariff bridges give the receipts the
-        whole-federal report uses: rev_total less adj_deficit."""
+        whole-federal report uses: rev_total less the receipt adjustments (ADJ-T1, ADJ-T2)."""
         rec = L.total([l for l in L.lines("receipt")])
+        adj_rec, _ = BL.adjustment_split(BASE)
         for y in range(BL.HIST_FIRST, BL.PROJ_LAST + 1):
-            self.assertAlmostEqual(rec[y], (BASE[y]["rev_total"] - BASE[y]["adj_deficit"]) * 1000, delta=0.01,
+            self.assertAlmostEqual(rec[y], (BASE[y]["rev_total"] - adj_rec.get(y, 0.0)) * 1000, delta=0.01,
                                    msg="FY%d" % y)
         with open(os.path.join(ROOT, "models", "data", "whole-federal-budget.csv"), newline="") as f:
             wf = {int(r["year"]): float(r["revenue_bn"]) for r in csv.DictReader(f) if r["scenario"] == "current_law"}
@@ -127,6 +129,14 @@ class Receipts(unittest.TestCase):
         self.assertEqual({y for y, v in t["BRIDGE-ADJ-T2-REV_CUSTOMS"].items() if v}, {2027})
         self.assertAlmostEqual(t["BRIDGE-ADJ-T2-REV_CUSTOMS"][2027], -36000, delta=0.01)
 
+    def test_snap_cost_share_bridges(self):
+        """ADJ-S1 and ADJ-S2 (the farm bill's SNAP cost-share delay) are other mandatory outlays in FY2028 and FY2029."""
+        t = {l["line_id"]: l["values"] for l in L.lines("outlay", "bridge")}
+        for i, y, v in (("S1", 2028, 5640), ("S2", 2029, 5630)):
+            line = t["BRIDGE-ADJ-%s-OUT_OTHER_MANDATORY" % i]
+            self.assertEqual({yy for yy, x in line.items() if x}, {y})
+            self.assertAlmostEqual(line[y], v, delta=0.01)
+
 
 class Identities(unittest.TestCase):
     def test_deficit_identity_every_year(self):
@@ -136,13 +146,15 @@ class Identities(unittest.TestCase):
         proj = by_cat_year(L.lines("outlay", "current_law_projection"))
         br = by_cat_year(L.lines("outlay", "bridge"))
         rec = L.total(L.lines("receipt"))
+        _, adj_out = BL.adjustment_split(BASE)
         for y in range(BL.HIST_FIRST, BL.PROJ_LAST + 1):
             src = hist if y <= BL.HIST_LAST else proj
             by = {c: src.get((c, y), 0.0) + br.get((c, y), 0.0) for c in D.CATS_OUT}
             outlays = sum(by.values())
             self.assertAlmostEqual(outlays - rec[y], (BASE[y]["deficit"] + BASE[y]["adj_deficit"]) * 1000,
                                    delta=0.05, msg="FY%d" % y)
-            self.assertAlmostEqual(outlays - by["out_net_interest"], BASE[y]["out_primary"] * 1000,
+            self.assertAlmostEqual(outlays - by["out_net_interest"],
+                                   (BASE[y]["out_primary"] + sum(v for (c, yy), v in adj_out.items() if yy == y)) * 1000,
                                    delta=0.05, msg="FY%d" % y)
 
     def test_decade_flows_add(self):
@@ -569,7 +581,8 @@ class Explorer(unittest.TestCase):
         d, Y = self.data, self.data["meta"]["years"]
         for i, y in enumerate(Y):
             s = sum(a[8][i] or 0 for a in d["accounts"]) + sum(b["v"][i] or 0 for b in d["bridges"])
-            target = BASE[y]["out_total"] * 1000
+            # the outlay adjustments (ADJ-S1, ADJ-S2) are bridges here and sit outside out_total
+            target = (BASE[y]["out_total"] + sum(v for (c, yy), v in ADJ_OUT.items() if yy == y)) * 1000
             self.assertLess(abs(s - target), 2e-4 * target, "FY%d: %s against %s" % (y, s, target))
 
     def test_category_and_function_slices_match_the_ledger(self):

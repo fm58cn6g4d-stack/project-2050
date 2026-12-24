@@ -47,7 +47,7 @@ Espen decided the batch on November 12, 2026 (`DEC-2026-11-12-06`), each memo an
 
 Section 1, part F gives it in full. In brief:
 - **Child credit:** $2,200 a child, indexed, with an earnings phase-in and a $1,700 refundable cap; a Social Security number required for the child and at least one parent [EV-SEC-001] [EV-SEC-003] [EV-SEC-005] [EV-SEC-006].
-- **SNAP:** wider work rules, a state benefit cost share from fiscal 2028, the food plan frozen in real terms [EV-SEC-028] [EV-SEC-030] [EV-SEC-032].
+- **SNAP:** wider work rules, a state benefit cost share from fiscal 2030 (fiscal 2028 in the 2025 law; the 2026 farm bill delayed it two years [EV-SEC-718]), the food plan frozen in real terms [EV-SEC-028] [EV-SEC-030] [EV-SEC-032].
 - **SSI:** $994 a month in 2026, a $2,000 asset limit fixed since 1989 [EV-SEC-041] [EV-SEC-042].
 - **Paid leave:** thirteen state programs, the permanent 45S employer credit, no federal benefit [EV-SEC-309] [EV-SEC-330].
 - **Social Security:** the retirement fund short in the fourth quarter of 2032 [EV-SEC-400].

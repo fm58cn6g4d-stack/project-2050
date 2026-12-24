@@ -79,7 +79,7 @@ Role: the next step of the climate review, for Espen (they/them) through the lea
 | Rooftop solar and batteries (25D) | Homeowners installing solar and batteries | R2; tax year 2030 | Tax year 2029 | As 25C | about $9B once: +0.03 | Keep in R2 (question 5) |
 | Vehicle credits (30D, 25E, 45W, 30C) | New and used electric vehicles at the dealer; chargers | R2; tax year 2030 (ended 2025-26, EV-CLP-224, -226) | Tax year 2029 | Dealer portal restart | about $21B once: +0.06 | Keep in R2 (question 5) |
 | Household resilience credit (in CLI-5F.01) | Roofs, shutters, elevation, defensible space | R3; FY2031 | Tax year 2030 | No parameters (A3) | about 0.00 (the same tax year) | Write it with the household credits, tax year 2030 (clean-up) |
-| Climate Dividend (CLI-2A) | Equal quarterly payment per adult, about $405 a year in 2035 | R2; first payment October-December 2030 | October-December 2030 | Paid from the carbon fee, which starts January 1, 2031 | — | Keep |
+| Climate Dividend (CLI-2A) | Equal quarterly payment per adult, about $410 a year in 2035 | R2; first payment October-December 2030 | October-December 2030 | Paid from the carbon fee, which starts January 1, 2031 | — | Keep |
 | Flood, wind, wildfire and hail premium help (CLI-7.01) | Low- and moderate-income primary homes | R2; FY2030 | FY2030 | New Treasury office; NFIP's systems; the codes condition | none | Keep; NFIP bridge (question 6) |
 | Buyouts and the mitigation fund (CLI-7K.01) | Voluntary buyouts; local mitigation | R2; FY2030 | FY2030 | FEMA's capacity | none | Keep |
 | Worker transition guarantee (CLI-11) | 90% of old wages for two years; training; pension bridge | R1; layoffs from R1's enactment (decided) | 2029 | States' unemployment systems | already decided | Keep |

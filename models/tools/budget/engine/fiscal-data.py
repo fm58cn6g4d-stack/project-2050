@@ -71,6 +71,23 @@ ADJUSTMENTS = [
     # actual); the remaining ~$36B falls in FY2027.
     {"id": "ADJ-T2", "label": "Remaining IEEPA tariff refunds", "kind": "rev_customs",
      "one_time": {2027: -36.0}, "basis": "AAF (Oct 2026): ~$130B of $166B refunded in FY2026"},
+    # The 2026 farm bill (H.R. 11270, the Farm, Food, and National Security Act of 2026, sec. 4102)
+    # moves the start of P.L. 119-21's state share of SNAP benefit costs (sec. 10105) from FY2028 to
+    # FY2030 for every state; from FY2030 on the rule is unchanged (third-preceding-year error rate),
+    # so only FY2028 and FY2029 move. The federal government pays those two years' state shares
+    # again. CBO has not scored H.R. 11270 (December 23, 2026); the amounts are CBO's by-year
+    # savings for sec. 10105 in its June 29, 2025 estimate of the Senate substitute (-$5.64B FY2028,
+    # -$5.63B FY2029; -$40.0B over FY2028-34, against -$40.8B for the enacted law, CRS R48552 table 3).
+    # CBO's estimate of P.L. 119-21 as enacted (2025), which already delayed the share for the
+    # highest-error states (its clause iii), would put the FY2028-29 savings somewhat lower. Sec. 4102
+    # strikes clause (iii) and starts every state in FY2030, so under the farm bill no state pays in
+    # FY2028-29. Replace with CBO's score of H.R. 11270 when it is published.
+    # The rest of the bill has no CBO score and is left out (CBO's estimates of the earlier H.R. 7567
+    # put its net direct spending within about $1 billion of zero over FY2026-36). Negative = higher outlays, as for ADJ-T2.
+    {"id": "ADJ-S1", "label": "SNAP state benefit cost share delayed from FY2028 to FY2030 (2026 farm bill, H.R. 11270 sec. 4102): federal outlays FY2028", "kind": "out_other_mandatory",
+     "one_time": {2028: -5.64}, "basis": "Estimate: CBO's FY2028 outlays for P.L. 119-21 sec. 10105 (-$5.64B, June 29, 2025 Senate-substitute table), which the delay restores; no CBO score of H.R. 11270 yet"},
+    {"id": "ADJ-S2", "label": "SNAP state benefit cost share delayed from FY2028 to FY2030 (2026 farm bill, H.R. 11270 sec. 4102): federal outlays FY2029", "kind": "out_other_mandatory",
+     "one_time": {2029: -5.63}, "basis": "Estimate: CBO's FY2029 outlays for P.L. 119-21 sec. 10105 (-$5.63B, June 29, 2025 Senate-substitute table), which the delay restores; no CBO score of H.R. 11270 yet"},
 ]
 
 CATS_REV = ["rev_individual", "rev_payroll", "rev_corporate", "rev_customs", "rev_other"]
@@ -218,12 +235,14 @@ GATE_TOL = 0.0005   # billions: half the written precision of fiscal-baseline.cs
 
 def ledger_categories(path):
     """{(category, year): billions}: every outlay line of the account ledger (accounts and bridges) summed by
-    its mod_category, FY2010-2036. The ledger's values are millions to the $1,000; they are summed exactly."""
+    its mod_category, FY2010-2036, except the post-February outlay adjustments' bridges, which adj_deficit holds. The ledger's values are millions to the $1,000; they are summed exactly."""
     s = collections.defaultdict(Decimal)
     with open(path, newline="") as f:
         for r in csv.DictReader(f):
             if r["kind"] != "outlay":
                 continue
+            if r["source_id"].startswith("post-february.csv:ADJ-"):
+                continue   # an outlay adjustment (ADJ-S1, ADJ-S2): the baseline carries it in adj_deficit, not here
             if r["mod_category"] not in CATS_OUT:
                 raise SystemExit("ledger line %s has outlay category %r, not one of the baseline's" % (r["line_id"], r["mod_category"]))
             for y in range(LEDGER_YEARS[0], LEDGER_YEARS[1] + 1):

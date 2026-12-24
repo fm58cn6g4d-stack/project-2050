@@ -39,6 +39,15 @@ The `plan` cases must build all the wind, solar and storage in MOD-energy's `dec
 | `2040_plan_none_fix` | 87.4% | 0.0 | 0 | 45 | 797 | 4.2% | 613 | 378.3 |
 | `2040_plan_nerc_fix` | 88.1% | 27.6 | 38 | 23 | 755 | 3.8% | 613 | 376.3 |
 | `2040_plan_policy35_fix` | 88.4% | 35.0 | 48 | 12 | 737 | 3.5% | 613 | 374.8 |
+| `2035_law_none_fix` | 52.7% | 0.0 | 0 | 40 | 2,109 | 0.0% | 166 | 120.5 |
+| `2040_law_none_fix` | 57.9% | 0.0 | 0 | 52 | 2,135 | 0.0% | 232 | 154.6 |
+| `2035_plan_phase_fix` | 71.5% | 8.0 | 11 | 60 | 1,605 | 0.7% | 388 | 317.4 |
+| `2035_plan_phase8_fix` | 71.5% | 13.5 | 17 | 60 | 1,604 | 0.7% | 388 | 317.9 |
+| `2035_plan_phase_fix_pjm_solar` | 72.2% | 8.0 | 11 | 58 | 1,564 | 0.8% | 388 | 316.0 |
+| `2035_plan_phase_fix_pjm_offshore` | 71.8% | 8.0 | 11 | 58 | 1,587 | 0.7% | 388 | 318.1 |
+| `2035_plan_phase_fix_pjm_firm` | 72.1% | 8.0 | 11 | 55 | 1,569 | 0.7% | 388 | 316.4 |
+| `2035_plan_phase_fix_pjm_all` | 73.2% | 8.0 | 11 | 50 | 1,510 | 0.8% | 388 | 315.6 |
+| `2040_plan_policy35_fix_pjm_all` | 90.5% | 35.0 | 48 | 2 | 600 | 3.6% | 613 | 373.1 |
 | `2040_plan_none_fixdr` | 87.2% | 0.0 | 0 | 43 | 807 | 4.8% | 541 | 371.7 |
 | `2040_plan_policy35_fixdr` | 88.2% | 35.0 | 48 | 11 | 744 | 4.1% | 540 | 368.0 |
 
@@ -69,6 +78,13 @@ Yearly cost counts new plants, storage, ties, fuel, the carbon price and the cle
 | `2035_plan_nerc_fix` | MTN-TEX 5.7, TEX-CENT 4.9, TEX-MIDW 4.6, SE-CAR 2.2, MIDA-NY 1.8, CENT-MIDW 1.7, CAR-MIDA 1.6, MTN-CENT 1.2, SE-FLA 1.2, CAL-MTN 1.1, MIDW-MIDA 1.0, MIDW-SE 0.3, TEN-CAR 0.3 |
 | `2040_plan_nerc_fix` | MTN-TEX 5.7, TEX-CENT 4.9, TEX-MIDW 4.6, SE-CAR 2.2, MIDA-NY 1.8, CENT-MIDW 1.7, CAR-MIDA 1.6, MTN-CENT 1.2, SE-FLA 1.2, CAL-MTN 1.1, MIDW-MIDA 1.0, MIDW-SE 0.3, TEN-CAR 0.3 |
 | `2040_plan_policy35_fix` | TEX-CENT 8.0, MIDW-MIDA 8.0, SW-TEX 4.0, TEX-MIDW 4.0, TEX-SE 4.0, MIDA-NY 2.0, SE-FLA 1.2, MTN-CENT 1.0, SE-CAR 1.0, CAR-MIDA 1.0, CAL-MTN 0.8 |
+| `2035_plan_phase_fix` | TEX-SE 3.0, CENT-MIDW 2.5, MIDW-MIDA 2.5 |
+| `2035_plan_phase8_fix` | MIDW-MIDA 8.0, TEX-SE 3.0, CENT-MIDW 2.5 |
+| `2035_plan_phase_fix_pjm_solar` | TEX-SE 3.0, CENT-MIDW 2.5, MIDW-MIDA 2.5 |
+| `2035_plan_phase_fix_pjm_offshore` | TEX-SE 3.0, CENT-MIDW 2.5, MIDW-MIDA 2.5 |
+| `2035_plan_phase_fix_pjm_firm` | TEX-SE 3.0, CENT-MIDW 2.5, MIDW-MIDA 2.5 |
+| `2035_plan_phase_fix_pjm_all` | TEX-SE 3.0, CENT-MIDW 2.5, MIDW-MIDA 2.5 |
+| `2040_plan_policy35_fix_pjm_all` | TEX-CENT 8.0, MIDW-MIDA 8.0, SW-TEX 4.0, TEX-MIDW 4.0, TEX-SE 4.0, MIDA-NY 2.0, SE-FLA 1.2, MTN-CENT 1.0, SE-CAR 1.0, CAR-MIDA 1.0, CAL-MTN 0.8 |
 | `2040_plan_policy35_fixdr` | TEX-CENT 8.0, MIDW-MIDA 8.0, SW-TEX 4.0, TEX-MIDW 4.0, TEX-SE 4.0, MIDA-NY 2.0, SE-FLA 1.2, MTN-CENT 1.0, SE-CAR 1.0, CAR-MIDA 1.0, CAL-MTN 0.8 |
 
 ## Test against 2025
@@ -124,6 +140,15 @@ With 2025's plants, load and weather, the check should send power where it reall
 | `2040_plan_none_fix` | 45 | 0 | 0 | 0 | 0 | 45 |
 | `2040_plan_nerc_fix` | 23 | 0 | 0 | 0 | 0 | 23 |
 | `2040_plan_policy35_fix` | 12 | 0 | 0 | 0 | 0 | 12 |
+| `2035_law_none_fix` | 40 | 0 | 0 | 0 | 0 | 40 |
+| `2040_law_none_fix` | 50 | 2 | 0 | 0 | 0 | 52 |
+| `2035_plan_phase_fix` | 43 | 17 | 0 | 0 | 0 | 60 |
+| `2035_plan_phase8_fix` | 43 | 17 | 0 | 0 | 0 | 60 |
+| `2035_plan_phase_fix_pjm_solar` | 41 | 17 | 0 | 0 | 0 | 58 |
+| `2035_plan_phase_fix_pjm_offshore` | 44 | 15 | 0 | 0 | 0 | 58 |
+| `2035_plan_phase_fix_pjm_firm` | 43 | 12 | 0 | 0 | 0 | 55 |
+| `2035_plan_phase_fix_pjm_all` | 40 | 10 | 0 | 0 | 0 | 50 |
+| `2040_plan_policy35_fix_pjm_all` | 2 | 0 | 0 | 0 | 0 | 2 |
 | `2040_plan_none_fixdr` | 43 | 0 | 0 | 0 | 0 | 43 |
 | `2040_plan_policy35_fixdr` | 11 | 0 | 0 | 0 | 0 | 11 |
 
@@ -160,6 +185,13 @@ The cost of the next unit of power, averaged over load. It includes the carbon p
 | `2040_plan_none_fix` | 64 | 75 | 114 | 95 | 71 |
 | `2040_plan_nerc_fix` | 65 | 78 | 112 | 97 | 73 |
 | `2040_plan_policy35_fix` | 68 | 83 | 110 | 98 | 75 |
+| `2035_plan_phase_fix` | 86 | 102 | 108 | 108 | 94 |
+| `2035_plan_phase8_fix` | 86 | 103 | 108 | 108 | 94 |
+| `2035_plan_phase_fix_pjm_solar` | 85 | 101 | 108 | 108 | 93 |
+| `2035_plan_phase_fix_pjm_offshore` | 86 | 102 | 109 | 108 | 94 |
+| `2035_plan_phase_fix_pjm_firm` | 86 | 102 | 108 | 108 | 94 |
+| `2035_plan_phase_fix_pjm_all` | 85 | 101 | 108 | 108 | 93 |
+| `2040_plan_policy35_fix_pjm_all` | 62 | 77 | 91 | 93 | 71 |
 | `2040_plan_none_fixdr` | 62 | 76 | 115 | 96 | 72 |
 | `2040_plan_policy35_fixdr` | 65 | 82 | 110 | 97 | 75 |
 

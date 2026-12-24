@@ -1,13 +1,13 @@
 # Does the bill credit turn on SNAP's heating allowance for every SNAP household?
 
-Role: analysis for Espen of an interaction between the secure floor's SNAP repeal (INC-2.01) and clean power's automatic bill credit (CLI-5H.01), raised in #764's "For the board" (question 1) and in `dossiers/secure-floor/7-validation.md` ("An interaction not yet priced"). Status: analysis only. It books nothing and changes no provision; the choice at the end is Espen's. Every figure is project arithmetic on public data, not an official score.
+Role: analysis for Espen of an interaction between the secure floor's SNAP repeal (INC-2.01) and clean power's automatic bill credit (CLI-5H.01), raised in #764's "For the board" (question 1) and in `dossiers/secure-floor/7-validation.md`. Status: decided. Espen chose option (b) on December 24, 2026 (`DEC-2026-12-24-01`): "go with (b)". Its words are in CLI-5H.01 (`dossiers/clean-power/4-specification.md`), and the evidence is EV-CLP-786 to EV-CLP-792. Option (a)'s pricing below stays as the record of what was declined; it was not redone against the 2026 farm bill's baseline, which (b) made unnecessary. Nothing is booked. Every figure is project arithmetic on public data, not an official score.
 
 ## The answer in short
 
 - **Yes, as now written.** The credit is a LIHEAP payment made on the household's behalf, it is far above $20, and it comes every year. Under the rule INC-2.01 restores, that alone gives a SNAP household the heating-and-cooling standard utility allowance (the HCSUA, the "heat and eat" link), whether or not it pays a heating bill.
 - **Even without INC-2.01** the credit does this for households with an elderly or disabled member: the 2025 law kept the link for them.
 - **Cost if allowed:** about 6 million more SNAP households get the allowance; about 3.6 million of them get a higher benefit, about $86 a month on average. That is about **$3.8 billion a year** (range $1.5-6.9 billion, FY2031) from the credit's first winter, 2029-30, on, plus about $1.8 billion for that first half-year in FY2030. Quick estimate: **about +0.3 point of FY2056 debt** (range +0.1 to +0.5).
-- **Recommendation: option (b).** The act says the credit does not count as an energy assistance payment for SNAP's utility allowance, though it stays excluded from income. Cost: nothing beyond INC-2.01 as priced.
+- **Decided: option (b)** (`DEC-2026-12-24-01`). The act says the credit does not count as an energy assistance payment for SNAP's utility allowance, though it stays excluded from income. Cost: nothing beyond INC-2.01 as priced.
 
 ## 1. The rules
 
@@ -47,7 +47,7 @@ So once R1 passes, every SNAP household the credit reaches gets the HCSUA. That 
 
 ## 3. What it would cost
 
-*Provisional.* This pricing was done before the 2026 farm bill's SNAP baseline was updated. The lead has asked that it be priced against that baseline once its PR merges; the figures below will be redone then. The farm bill does not touch the allowance rules, so the change should be small: mainly the number of SNAP households in FY2030.
+*Not redone.* This pricing predates the 2026 farm bill's SNAP baseline (#770). Espen's choice of (b) means it is not booked, so it was left as it stands. The farm bill does not touch the allowance rules; the baseline would mainly change the number of SNAP households in FY2030. The first half-year is also undercounted: a December or January credit leaves 8 or 9 benefit months in FY2030, not 6.
 
 **Who gains.** In FY2024, before the 2025 change took effect, 63.1% of 21.6 million SNAP households already got the HCSUA, 8.5% got a smaller utility allowance and 27.0% got none (USDA FNS, *Characteristics of SNAP Households: FY 2024*, Table B.11). Those already on the HCSUA include today's heat-and-eat households, whose restoration INC-2.01 already prices (CBO's sec. 10103 figure). The credit adds the other two groups:
 - **A smaller allowance** (8.5%): they move up to the heating allowance, a smaller step.
@@ -118,4 +118,4 @@ Suggested words for (b), for whichever act carries CLI-5H.01 (R1): "A payment un
 - USDA FNS, *Characteristics of SNAP Households: Fiscal Year 2024* (corrected version, 2026), Tables 3.3, 3.6, B.4, B.11; and FY 2023 (April 2025), Table B.11. These are quality-control data (counts), not analysis.
 - CRS R42591 (February 2014) and R43332 (April 2014) on the 2014 farm bill's $20 threshold and CBO's estimates.
 
-The new sources (the U.S. Code and eCFR text, the FNS memorandum, the FY2024 characteristics report and CRS R42591) are not yet in `library/`. If Espen adopts an option, the provision's PR should save them with `library/fetch_public.py` and add evidence entries.
+In the library and evidence registers: 7 U.S.C. 2014, 2024 edition [SRC-3885, EV-CLP-786]; P.L. 119-21 [SRC-1374, EV-CLP-787]; 42 U.S.C. 8624(f) [SRC-3886, EV-CLP-788]; 7 CFR 273.9 [SRC-3899, EV-CLP-789]; the FNS memorandum, a citation only because usda.gov refuses the fetch script [SRC-6623, EV-CLP-790]; the FY2024 characteristics report [SRC-3995, EV-CLP-791]; CRS R42591 [SRC-6622, EV-CLP-792]. H.R. 11270's enrolled text is saved by #770. The current-law U.S. Code text was read on law.cornell.edu (not a government host) and is not saved: the 2025 amendments are in P.L. 119-21 itself.

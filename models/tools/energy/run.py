@@ -18,7 +18,7 @@ SCC_2020 = {2030: 230, 2040: 270, 2050: 310}   # EPA 2023 (SRC-5006), SC-CO2 at 
 TCRE = (0.27, 0.45, 0.63)                      # IPCC AR6 WG1 SPM D.1.1 (SRC-5037), deg C per 1,000 Gt CO2
 
 
-LEGACY_WORLD = {"crYears": 10, "crVehYears": None, "retailNetCredits": False, "retailAcp": False, "fuelSpread": {"coal": 0, "gas": 0}, "coalVom": 4, "emCal": 1.024, "crPhase": False, "crPowSched": None, "retro": None}   # undo this model's world settings: carbon-model.py runs the defaults
+LEGACY_WORLD = {"crYears": 10, "crVehYears": None, "retailNetCredits": False, "creditsOnce": False, "retailAcp": False, "firmBase": 0, "fuelSpread": {"coal": 0, "gas": 0}, "coalVom": 4, "emCal": 1.024, "crPhase": False, "crPowSched": None, "retro": None}   # undo this model's world settings: carbon-model.py runs the defaults
 
 
 EPS_RETRO_WORLD = {"retro": dict(m.RETRO, scale=1.0, start=2031, lead=1, rate=50, cap=300, coalElig=300, capture=0.95, derateCoal=0, derateGas=0,

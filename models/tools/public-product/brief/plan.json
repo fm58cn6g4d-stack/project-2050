@@ -56,7 +56,7 @@
         "scene": "power",
         "home": "clean-power",
         "dossier": "dossiers/clean-power/README.md",
-        "text": "A clean electricity standard of 80% by 2035 and 100% by 2040{c:ces}, and a price on carbon from power plants and large emitters from January 2031, with a dividend that can go out before the price reaches bills{c:carbon-price}: about $405 an adult in 2035, on our estimates.{c:dividend} Honestly, on our model the grid reaches about 73% clean power in 2035, short of the standard: connecting new power to the grid, not its price, is the limit.{c:ces-model} Electricity prices run about a tenth higher than under today's law by 2040, on our estimates{c:bills}, and net greenhouse gases fall about 43% below 2005 by 2035, short of the 61-66% goal.{c:emissions}"
+        "text": "A clean electricity standard of 80% by 2035 and 100% by 2040{c:ces}, and a price on carbon from power plants and large emitters from January 2031, with a dividend that can go out before the price reaches bills{c:carbon-price}: about $412 an adult in 2035, on our estimates.{c:dividend} Honestly, on our model the grid reaches about 73% clean power in 2035, short of the standard: connecting new power to the grid, not its price, is the limit.{c:ces-model} Electricity prices run about a tenth higher than under today's law from 2035, on our estimates{c:bills}, and net greenhouse gases fall about 42% below 2005 by 2035, short of the 61-66% goal.{c:emissions}"
       },
       {
         "id": "work",

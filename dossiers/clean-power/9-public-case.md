@@ -30,7 +30,7 @@ Role: section 9 of the clean power dossier: a plain-language brief, messages, ha
 
 **In the second budget bill (R2), by about January 2030:** the credits for rooftop solar and home batteries, and for new and used electric cars, trucks and chargers, for the 2030 tax year (`DEC-2026-12-22-20`); the rest of the clean energy credits, stepping down on a fixed schedule as the new rules take over; help with flood, wind, wildfire and hail insurance for lower-income homeowners, from 2030; and the carbon price and the Climate Dividend.
 
-**Polluters pay, and every adult gets a Climate Dividend.** Power plants and large factories pay for the carbon they put in the air, starting January 1, 2031 at about $36 a ton and reaching $150 by 2037 (`DEC-2026-12-02-05`) [EV-CLP-700]. There is no carbon charge on your gas bill or at the pump. Most of the money comes back to every adult as the Climate Dividend, paid four times a year, tax-free. The first payment goes out in October-December 2030, before the price begins. On our estimates it is about $405 an adult in 2035.
+**Polluters pay, and every adult gets a Climate Dividend.** Power plants and large factories pay for the carbon they put in the air, starting January 1, 2031 at about $36 a ton and reaching $150 by 2037 (`DEC-2026-12-02-05`) [EV-CLP-700]. There is no carbon charge on your gas bill or at the pump. Most of the money comes back to every adult as the Climate Dividend, paid four times a year, tax-free. The first payment goes out in October-December 2030, before the price begins. On our estimates it is about $410 an adult in 2035.
 
 **Clean power built faster.** A clean electricity standard of 80% by 2035 and 100% by 2040, and vehicle standards written into law (`DEC-2026-11-13-06`). The national list of needed power lines, and a public builder that steps in where no one else will build one, start in 2029-30 (`DEC-2026-12-04-22`).
 
@@ -38,11 +38,11 @@ Role: section 9 of the clean power dossier: a plain-language brief, messages, ha
 
 ### What it costs, on our estimates
 
-The plan is budgeted as a whole. On its books, debt held by the public is 100.94% of the economy in 2056, against the goal of under 100%; Espen has accepted that overshoot for now, and it is brought back under the goal when the plan is next trimmed to fit (`DEC-2026-12-22-15`, `DEC-2026-12-22-01`). The plan's checkpoints are 112.34% in 2040 and 105.13% in 2050.
+The plan is budgeted as a whole. On its books, debt held by the public is 100.91% of the economy in 2056, against the goal of under 100%; Espen has accepted that overshoot for now, and it is brought back under the goal when the plan is next trimmed to fit (`DEC-2026-12-22-15`, `DEC-2026-12-22-01`). The plan's checkpoints are 112.34% in 2040 and 105.13% in 2050.
 
 On our estimates, the clean power plan as booked costs the federal government about $1.72 trillion over 2030-39 and about $75 billion in 2040, after what the carbon price and the clean power standard's payments bring in, and before the Climate Dividend, which the price pays for (section 6, part 1b). Most of it is the clean energy credits, the help with bills and homes, and disaster readiness.
 
-The December 2026 decisions that bring help forward cost about $24 billion more over 2029-39, and add about 0.07 point to debt in 2056 (#753): the bill credit's first winter about $8 billion, the clean power credits from R1 about $11.5 billion, the home credit for 2029 about $3 billion, the worker guarantee from R1 about $1.6 billion, and the rebuilt energy-help office about $20 million a year. The home rebates and the earlier Weatherization heat pumps add nothing: the rebates' money is already set aside, and the heat pumps were already paid for from 2030. The methane fee's money is already counted, at its January 2030 start.
+The December 2026 decisions that bring help forward cost about $24 billion more over 2029-39, and add about 0.07 point to debt in 2056 (#753): the bill credit's first winter about $8 billion, the clean power credits from R1 about $11 billion, the home credit for 2029 about $3 billion, the worker guarantee from R1 about $1.6 billion, and the rebuilt energy-help office about $20 million a year. The home rebates and the earlier Weatherization heat pumps add nothing: the rebates' money is already set aside, and the heat pumps were already paid for from 2030. The methane fee's money is already counted, at its January 2030 start.
 
 ## The case in one paragraph
 
@@ -61,16 +61,16 @@ Americans are paying more for power, more for insurance and more after every sto
 
 - **"Isn't this a carbon tax?"** It is a price on the biggest polluters: power plants and large industrial facilities, from 2031. Households pay no carbon charge of their own, and most of the money comes back to every adult, with the first payment made before the price begins.
 - **"Canada tried a carbon tax with a rebate and dropped it."** Canada dropped the charge on consumers and kept the price on large emitters (Government of Canada, 2025) [EV-CLP-310]. This plan is the part Canada kept.
-- **"Will my electric bill go up?"** Bills are already rising, before any of this plan. While the clean grid is built, the carbon price and what utilities pay when they fall short of the clean power standard show up in bills too, and as the clean energy credits step down after 2034 less of their savings reach bills. On our estimates the average price is about a tenth higher than under current law by 2040. That is why the bill credit and bill protection start first, in the winter of 2029-30, before the price begins. On our estimates, the lowest-income two-fifths of households come out ahead on average, nationally, on the price and the dividend alone, before the bill credit (section 7).
-- **"What does it cost?"** On our estimates about $1.72 trillion over 2030-39, after what the price and the standard's payments bring in. The plan is budgeted as a whole, and its debt in 2056 is 100.94% of the economy on its books, a little over its goal, an overshoot Espen accepted for now. The December decisions to bring help forward add about $24 billion over 2029-39 (see "What it costs").
+- **"Will my electric bill go up?"** Bills are already rising, before any of this plan. While the clean grid is built, the carbon price and what utilities pay when they fall short of the clean power standard show up in bills too, and as the clean energy credits step down after 2034 less of their savings reach bills. On our estimates the average price is about a tenth higher than under current law from 2035. That is why the bill credit and bill protection start first, in the winter of 2029-30, before the price begins. On our estimates, the lowest-income two-fifths of households come out ahead on average, nationally, on the price and the dividend alone, before the bill credit (section 7).
+- **"What does it cost?"** On our estimates about $1.72 trillion over 2030-39, after what the price and the standard's payments bring in. The plan is budgeted as a whole, and its debt in 2056 is 100.91% of the economy on its books, a little over its goal, an overshoot Espen accepted for now. The December decisions to bring help forward add about $24 billion over 2029-39 (see "What it costs").
 - **"Why not send the Climate Dividend sooner too?"** It is paid from the carbon price, which starts in 2031. An earlier payment would be money with nothing behind it. The bill credit, which doesn't depend on the price, starts a year sooner instead.
-- **"Does it meet the climate goals?"** Not by 2035 on its own, and we say so. On our estimates it cuts the country's net greenhouse gases to about 43% below 2005 by 2035 (section 7), against a national goal of 61-66% (Congressional Research Service) [EV-CLP-116]. It puts the country on the path to net zero by 2050 and requires the government to publish the count every year.
+- **"Does it meet the climate goals?"** Not by 2035 on its own, and we say so. On our estimates it cuts the country's net greenhouse gases to about 42% below 2005 by 2035 (section 7), against a national goal of 61-66% (Congressional Research Service) [EV-CLP-116]. It puts the country on the path to net zero by 2050 and requires the government to publish the count every year.
 - **"Who pays if a hurricane overwhelms insurers?"** Insurers and premiums first. The federal backstop starts only above a once-in-a-century loss, is capped at $150 billion, and is paid back afterward (section 4).
 
 ## Stories (composite illustrations, not real people)
 
 - **Denise, a home health aide on SNAP in Detroit.** Her energy credit arrives on her bill without a form, starting the winter of 2029-30. Her summer cooling bill counts too.
-- **Linda and Ray, retired in Ohio, heating with gas.** No carbon charge on their gas bill. In 2029 they replace their old furnace with a heat pump and claim the home credit on that year's return. Two Climate Dividends, about $810 a year in 2035 on our estimates, arrive with their Social Security.
+- **Linda and Ray, retired in Ohio, heating with gas.** No carbon charge on their gas bill. In 2029 they replace their old furnace with a heat pump and claim the home credit on that year's return. Two Climate Dividends, about $825 a year in 2035 on our estimates, arrive with their Social Security.
 - **Marcus, 35, a coal miner in West Virginia.** When the mine closes in 2029, he trains as a lineworker at 90% of his old pay. If he takes a job at $26 an hour instead of his old $40, he is topped up to $36 for every hour he works, for the rest of the two years.
 - **Rosebud County, Montana.** When the plant closes, the county's lost property tax is replaced in full the first year, then 10 points less each year over ten years, giving it time to rebuild its tax base.
 
@@ -80,7 +80,7 @@ Americans are paying more for power, more for insurance and more after every sto
 | --- | --- |
 | "Money off your energy bill from the winter of 2029-30, with no application, if you already get SNAP, SSI or energy help" | "Every state pays automatically the first winter": a state that can't match records in time pays on applications that winter |
 | "No carbon charge on your gas bill or at the pump" | "Your energy bills won't go up" (electricity rises somewhat while the grid is built) |
-| "About $405 an adult in 2035, on our estimates" | A firm dividend amount: it moves with what polluters pay |
+| "About $410 an adult in 2035, on our estimates" | A firm dividend amount: it moves with what polluters pay |
 | "The first dividend goes out in late 2030, before the price begins in 2031" | "The dividend starts in 2029": nothing from the carbon price starts before late 2030 |
 | "Home rebates turned back on from January 20, 2029, with money Congress already set aside" | An exact rebate total: how much is left in 2029 is a rough estimate |
 | "Lower-income households come out ahead on average on the price and dividend, on our estimates" | "Every family comes out ahead": the middle fifth is about even and the top two-fifths pay more than they get on the carbon channel, and households on coal- or oil-heavy grids may be behind |
@@ -114,7 +114,7 @@ Americans are paying more for power, more for insurance and more after every sto
 | What stays in R2 | rooftop solar and batteries (25D), vehicle and charger credits (30D, 25E, 45W, 30C), tax year 2030; R2 by about January 2030 | 4 (vehicles table); 5, part 4 | Decided, `DEC-2026-12-22-20` |
 | Price path | about $36 from January 1, 2031 to $150 by 2037 | 5, part 4; 4 (REV-C1A.01) | Decided, `DEC-2026-12-02-05`; EV-CLP-700 |
 | First dividend | October-December 2030 | 5, part 4 (CLI-2A.03) | Decided, `DEC-2026-12-02-05` |
-| Climate Dividend per adult, 2035 | about $405 (a couple about $810) | 4 (CLI-2A.01) | The energy model (MOD-energy); project estimate |
+| Climate Dividend per adult, 2035 | about $410 (a couple about $825) | 4 (CLI-2A.01) | The energy model (MOD-energy); project estimate |
 | Standard | 80% by 2035, 100% by 2040 | 4 (CLI-3A.01) | Decided, `DEC-2026-11-13-06` |
 | Grid list and public builder | start in 2029-30 | decision | Decided, `DEC-2026-12-04-22` |
 | Flood insurance bridge | in the FY2029 budget, if not renewed in 2027-28 | 4 (CLI-7N.02); decision | Decided, `DEC-2026-12-22-21`; EV-CLP-608 |
@@ -123,15 +123,15 @@ Americans are paying more for power, more for insurance and more after every sto
 | Coal workers' lost earnings | about 1.6 years of wages | 1, 7 | EV-CLP-516 |
 | Worked example | $26 job topped up to $36 an hour | 7, part 4 (the miner); 4, Part G (the rule) | 90% of $40, the guarantee's rule |
 | Rosebud County's tax base replaced, then 10 points less a year | full in year one, over ten years | 4 (CLI-11.06); 6, part 1 | Decided, `DEC-2026-11-13-06`; EV-CLP-514 |
-| Debt in FY2056, as booked | 100.94% of GDP; the overshoot accepted for now | `models/data/debt-account.csv` (#753 row) | `python3 models/tools/goal_cost.py`; decided, `DEC-2026-12-22-15`, `DEC-2026-12-22-01`, `DEC-2026-12-20-02` |
+| Debt in FY2056, as booked | 100.91% of GDP; the overshoot accepted for now | `models/data/debt-account.csv` (last row) | `python3 models/tools/goal_cost.py`; decided, `DEC-2026-12-22-15`, `DEC-2026-12-22-01`, `DEC-2026-12-20-02` |
 | Checkpoints | 112.34% (FY2040), 105.13% (FY2050) | `models/data/goals.csv` | `python3 models/tools/goal_cost.py` (#753's reset, confirmed by Espen's label on #753) |
-| Cost of the help brought forward | about $24 billion over FY2029-39; about +0.07 point of FY2056 debt | ledger rows CLI-5H1 ($8.0B), CLI-1R1 ($11.5B), CLI-1HC ($3.0B), CLI-11R1 ($1.6B with FY2029), CLI-5HA ($0.26B with FY2029) | #753 (debt-account row: +0.071 point) |
+| Cost of the help brought forward | about $24 billion over FY2029-39; about +0.07 point of FY2056 debt | ledger rows CLI-5H1 ($8.0B), CLI-1R1 ($11.0B), CLI-1HC ($3.0B), CLI-11R1 ($1.6B with FY2029), CLI-5HA ($0.26B with FY2029) | #753 (debt-account row: +0.071 point) |
 | Methane fee receipts | unchanged at the January 2030 start | decision | `DEC-2026-12-22-07`, `-13` (booked receipts unchanged) |
 | The plan's clean power total, booked | about $1.72 trillion (FY2030-39), about $75 billion (FY2040) | 6, part 1b | Project arithmetic on the booked rows (`dossiers/clean-power/tools/recount.py`); not an official score |
 | The November total, not used as today's cost | $1.73 trillion (FY2030-39) | 6, part 1 | Predates `DEC-2026-12-02-05` and later bookings (`climate-inconsistencies-2026-12-17.md`, part 1 row 8) |
 | Low-income households ahead on the carbon channel | bottom two-fifths ahead on average, nationally, in 2035 | 7, part 4 | The energy model's household module |
 | Electricity price by 2040 | about a tenth above current law | 7 | The energy model; project estimate |
-| Emissions in 2035 | about 43% below 2005 (net greenhouse gases) | 7, part 5 | The energy model (`models/tools/energy/results.md`); project estimate; the goal's own measure (`DEC-2026-12-11-09`) |
+| Emissions in 2035 | about 42% below 2005 (net greenhouse gases) | 7, part 5 | The energy model (`models/tools/energy/results.md`); project estimate; the goal's own measure (`DEC-2026-12-11-09`) |
 | The national 2035 goal | 61-66% below 2005 | 4 (CLI-14.01) | EV-CLP-116 |
 | Canada kept the large-emitter price | 2025 | 2 | EV-CLP-310 |
 | Reinsurance cap | $150 billion, above a 1-in-100-year loss | 4 (CLI-7C.01) | EV-CLP-718 |

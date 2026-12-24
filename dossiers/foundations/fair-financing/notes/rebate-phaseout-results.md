@@ -8,15 +8,15 @@ A VAT point raises $90.3B net in FY2040 before the rebate; the rebate for every 
 
 | Limit | Phase-out (single / joint) | Rebate kept | Rebate a point ($B) | Net a point ($B) | VAT rate (FY2035 on) | Workers ahead | Below 200% of poverty |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| No limit (G24 B as decided) | — | 100% | 42.1 | 48.2 | 5.57% | 51.9% | 94.3% |
-| $100K single / $200K joint (Espen's idea) | $100K-120K / $200K-240K | 79% | 33.1 | 57.2 | 4.69% | 53.4% | 95.4% |
-| $75K / $150K | $75K-95K / $150K-190K | 69% | 28.9 | 61.4 | 4.37% | 53.5% | 96.0% |
-| $60K / $120K (decided, G30) | $60K-80K / $120K-160K | 61% | 25.6 | 64.7 | 4.15% | 53.4% | 96.2% |
-| $40K / $80K | $40K-60K / $80K-120K | 47% | 19.8 | 70.5 | 3.80% | 53.0% | 96.8% |
+| No limit (G24 B as decided) | — | 100% | 42.1 | 48.2 | 1.64% | 62.4% | 99.7% |
+| $100K single / $200K joint (Espen's idea) | $100K-120K / $200K-240K | 79% | 33.1 | 57.2 | 1.38% | 62.9% | 99.8% |
+| $75K / $150K | $75K-95K / $150K-190K | 69% | 28.9 | 61.4 | 1.29% | 63.0% | 99.9% |
+| $60K / $120K (decided, G30) | $60K-80K / $120K-160K | 61% | 25.6 | 64.7 | 1.22% | 63.0% | 99.9% |
+| $40K / $80K | $40K-60K / $80K-120K | 47% | 19.8 | 70.5 | 1.12% | 62.6% | 99.9% |
 
 The take-home test counts G19 B's deduction limits, AGI surtax and the outside fix ($313.0B in FY2040), as `fiscal_revision.take_home_mix` does.
 
-Without the VAT (the plan as booked, R at 3.80%): 70.1% of workers ahead, 100.0% below 200% of poverty.
+Without the VAT (the plan as booked, R at 3.80%): 70.3% of workers ahead, 100.0% below 200% of poverty.
 
 ## 2. The rebate against the VAT, by fifth of households (FY2040, $ a household, nominal)
 
@@ -24,11 +24,11 @@ Each cell: VAT paid at the option's rate / rebate received (the share of the VAT
 
 | Limit | Q1 | Q2 | Q3 | Q4 | Q5 |
 | --- | --- | --- | --- | --- | --- |
-| No limit (G24 B as decided) | $1,996 / $1,284 (64%) | $3,105 / $1,512 (49%) | $4,214 / $1,631 (39%) | $5,323 / $1,686 (32%) | $7,541 / $1,708 (23%) |
-| $100K single / $200K joint (Espen's idea) | $1,681 / $1,081 (64%) | $2,615 / $1,273 (49%) | $3,548 / $1,354 (38%) | $4,482 / $1,144 (26%) | $6,350 / $315 (5%) |
-| $75K / $150K | $1,566 / $1,007 (64%) | $2,436 / $1,179 (48%) | $3,306 / $1,183 (36%) | $4,176 / $679 (16%) | $5,916 / $163 (3%) |
-| $60K / $120K (decided, G30) | $1,487 / $957 (64%) | $2,313 / $1,100 (48%) | $3,140 / $952 (30%) | $3,966 / $405 (10%) | $5,618 / $125 (2%) |
-| $40K / $80K | $1,362 / $869 (64%) | $2,118 / $884 (42%) | $2,875 / $498 (17%) | $3,631 / $171 (5%) | $5,145 / $79 (2%) |
+| No limit (G24 B as decided) | $588 / $378 (64%) | $914 / $445 (49%) | $1,241 / $480 (39%) | $1,567 / $496 (32%) | $2,220 / $503 (23%) |
+| $100K single / $200K joint (Espen's idea) | $495 / $318 (64%) | $769 / $375 (49%) | $1,044 / $398 (38%) | $1,319 / $337 (26%) | $1,868 / $93 (5%) |
+| $75K / $150K | $462 / $297 (64%) | $719 / $348 (48%) | $976 / $349 (36%) | $1,233 / $200 (16%) | $1,746 / $48 (3%) |
+| $60K / $120K (decided, G30) | $437 / $281 (64%) | $680 / $323 (48%) | $923 / $280 (30%) | $1,166 / $119 (10%) | $1,652 / $37 (2%) |
+| $40K / $80K | $401 / $256 (64%) | $624 / $260 (42%) | $847 / $147 (17%) | $1,070 / $50 (5%) | $1,516 / $23 (2%) |
 
 ## 3. The share of each fifth's adults who keep the rebate
 

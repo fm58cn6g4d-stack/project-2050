@@ -228,7 +228,7 @@ const CFD = (() => {
     let hiT = 0, saf = 0, sLag1 = null, sLag2 = null, infra = 0, ldvScale = null, evAsc = null, trkE = 0.005, hp = 0, lowT = 0, indEff = 0, bEff = 0, capNew = 0, fomBase = null, avg0 = null, retailAdj = 0;
     const ccsS = { gasproc: 0, ammonia: 0, cement: 0, steel: 0, refH2: 0 };
     let txQ0 = null, txPull = null, icB0 = null; const grid0 = () => w.gridBase + w.gridPerPt * w.txBase; // M4 (option 2): the 2026 backlog reference and the last year's pull, for demand-responsive transmission
-    let KC = null, KN = null, nucCum = 1, wave = 0, tx = null, PS = null, PW = null, KS = null, KW = null, bld = { want: 0, ready: 0, grid: 0, industry: 0, built: 0, tx: 0 }, credNext = 0, crTrig = null, load0 = 0, powerPrev = 9999, windElig = [], credCost = 0, price = 0, missedPrev = false, frozen = false, ratchetYears = 0, cumAb = 0, e2029 = null, elecLoadPrev = 0, dElast = 0;
+    let KC = null, KN = null, nucCum = 1, wave = 0, tx = null, PS = null, PW = null, KS = null, KW = null, bld = { want: 0, ready: 0, grid: 0, industry: 0, built: 0, tx: 0 }, credNext = 0, ptcNext = 0, crTrig = null, load0 = 0, powerPrev = 9999, windElig = [], credCost = 0, price = 0, missedPrev = false, frozen = false, ratchetYears = 0, cumAb = 0, e2029 = null, elecLoadPrev = 0, dElast = 0;
     const rows = [];
     let cesBase = null; const clampT = yy => { const c = pol.ces, b = cesBase === null ? 0.45 : cesBase; if (c.year2 && yy > c.year) return yy >= c.year2 ? c.target2 : c.target + (c.target2 - c.target) * (yy - c.year) / (c.year2 - c.year); return yy >= c.year ? c.target : b + (c.target - b) * (yy - (c.start - 1)) / (c.year - (c.start - 1)); };
     for (let y = Y0; y <= Y1; y++) {
@@ -242,7 +242,7 @@ const CFD = (() => {
       const PB = SP.buildings * P, PBe = SP.buildings * Pe, PI = SP.industry * P, PIe = SP.industry * Pe, PN = SP.nonroad * P, PNe = SP.nonroad * Pe; // sector prices (M4: memo 1 B coverage)
       const dRes = retailAdj, eRes = w.elecRes + dRes, eCom = w.elecCom + dRes, eInd = w.elecInd + dRes; // cents/kWh
 
-      const credPower = credNext;
+      const credPower = credNext, credPtc = ptcNext; // credPtc: the wind production credit alone, the only power credit capNew does not already net out (0.3.0, creditsOnce)
       // M4 (BAAJA paths): permitPath, a year-by-year share of the permitting law's full effect, overrides the four-year ramp from permitYear; gridStart and gridRamp move the grid program's start (default 2031 over six years)
       const phi = pol.permitPath ? clamp(pol.permitPath(y), 0, 1) : pol.permitYear ? clamp((y - pol.permitYear) / 4, 0, 1) : 0; S.phi = phi; S.gp = pol.grid ? (pol.gridLines ? clamp((y - (pol.gridLines - 1)) / 3, 0, 1) : clamp((y - (pol.gridStart || 2031)) / (pol.gridRamp || 6), 0, 1)) : 0; S.gs = pol.gridStatute ? clamp((y - 2030) / 4, 0, 1) : 0; S.q45End = pol.credits ? 2045 : 2035; // current law: construction must start by end-2032, so plants online by about 2035; the credit bill extends it ten years
       const crOn = pol.credits && y >= 2030, cy = y - (2030 + w.crYears), crCons = !crOn ? 0 : cy < 0 ? 1 : cy === 0 ? 0.75 : cy === 1 ? 0.5 : 0, // consumer credits: ten years, then 75% and 50%
@@ -348,7 +348,7 @@ const CFD = (() => {
       if (pol.ces && y === pol.ces.start - 1) cesBase = cleanShare;
       const cesTgt = pol.ces && y >= pol.ces.start ? clampT(y) : null, cesAcpBn = cesTgt !== null && (S.cesL || 0) >= w.cesAcp - 1e-6 ? Math.max(0, cesTgt - cleanShare) * G * w.cesAcp / 1000 : 0;
       if (fomBase === null) fomBase = S.coal * w.fom.coal;
-      const fixed = capNew + (S.coal * w.fom.coal - fomBase) / 1000 - (w.retailNetCredits ? credPower : 0) + (w.retailAcp ? cesAcpBn : 0);                  // $bn/yr vs 2025
+      const fixed = capNew + (S.coal * w.fom.coal - fomBase) / 1000 - (w.retailNetCredits ? (w.creditsOnce ? credPtc : credPower) : 0) + (w.retailAcp ? cesAcpBn : 0);                  // $bn/yr vs 2025
       const avgCost = (d.vcost + P * d.emis + fixed * 1000) / G;                       // $/MWh
       if (avg0 === null) avg0 = avgCost;
       const retailNext = (avgCost - avg0) / 10;                                         // cents/kWh
@@ -558,7 +558,7 @@ const CFD = (() => {
       let mSt = mS * stR * durF0 / durF, mCT = 0; // the same spending buys more storage when it is cheaper
       // 0.2.1: with dcLoad, next year's peak counts next year's data-center growth too (it is not in loadGrowth), so firm capacity is planned for the load that is coming
       const peakN = (G * (1 + w.loadGrowth) + (w.dcLoad ? Math.max(0, dcAt(y + 1) - dcAt(y)) : 0)) / 8.76 * 1.5, credS2 = clamp(0.35 - 1.2 * d.solShare, 0.04, 0.35);
-      const firmN = S.nuc * w.cf.nuc + (w.hydroOther + (S.hyd || 0)) / 8.76 + S.coal * 0.8 + S.cc * 0.87 + S.ct * 0.9 + S.ccs * 0.85 + (S.coalR || 0) * 0.8 + (S.gasR || 0) * 0.87 + S.wind * 0.12 + S.solar * credS2 + S.stor * d.stC + mSt * stCN + S.ldes * 0.9;
+      const firmN = S.nuc * w.cf.nuc + (w.hydroOther + (S.hyd || 0)) / 8.76 + S.coal * 0.8 + S.cc * 0.87 + S.ct * 0.9 + S.ccs * 0.85 + (S.coalR || 0) * 0.8 + (S.gasR || 0) * 0.87 + S.wind * 0.12 + S.solar * credS2 + S.stor * d.stC + mSt * stCN + S.ldes * 0.9 + (w.firmBase || 0); // firmBase (0.3.0): existing plants the fleet above leaves out, GW
       const short = Math.max(0, peakN * 1.13 - firmN);
       if (short > 0) { const kCT = (w.capex.ct * w.fcr + w.fom.ct + 0.08 * 8.76 * Pe * 10.5 * EF.gas) / 0.9, kSt = (cSt * durF * w.fcr + w.fom.stor) / stCN, sh = logistic((kSt - kCT) / 12); mCT = Math.min(short * sh / 0.9, Math.max(0, gasK - mCC)); mSt += (short - mCT * 0.9) / stCN; } // turbines beyond the supply limit are replaced by storage
       const rpl = S.stor / 18, avgD = S.storE / S.stor; // batteries last about 18 years (ASSUMED); worn-out ones are replaced like for like in power, at the duration then on sale
@@ -573,7 +573,8 @@ const CFD = (() => {
       // 0.2.2 (Codex on #588): with gridStart set, the builder's spending runs ten years from its start, as its construction does; without it, 2030-39 as before
       if (pol.grid && y + 1 >= (pol.gridStart || 2030) && y + 1 < (pol.gridStart || 2030) + 10) credNext += w.gpCost;
       if (crNext) credNext += 9 * crC; // transmission investment credit: 30% of about $30bn a year (ASSUMED)
-      credNext += windElig.filter(c => c.end > y + 1).reduce((a, c) => a + c.twh * (c.f === undefined ? 1 : c.f), 0) * w.crPtc / 1000;
+      ptcNext = windElig.filter(c => c.end > y + 1).reduce((a, c) => a + c.twh * (c.f === undefined ? 1 : c.f), 0) * w.crPtc / 1000;
+      credNext += ptcNext;
       powerPrev = power; retailAdj = retailNext;
       if (pol.ces && y + 1 >= pol.ces.start) { // credit price moves toward the level that meets next year's target path, capped at the alternative compliance payment
         const tgt = clampT(y + 1), sh = cleanShare;

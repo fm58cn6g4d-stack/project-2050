@@ -75,7 +75,7 @@ class Revision(unittest.TestCase):
         # preserve the decided 2.88% VAT and the unchanged
         # 110% debt goal, reporting its miss.
         bk, pp = D['bk'], D['pp']
-        self.assertEqual(R.plug_rate(bk, D['B']['ph3'], D['G']['B']['goal'], R.BOOKED_MIX, 'VAT', R.VAT_START, pp), 1.22)   # 1.20 before the December 22 climate answers (climate_r1_booking.py); 1.19 before the consultation staff (DEC-2026-12-21-04); 1.12 before the Corps' expansion, option C (DEC-2026-12-20-02)
+        self.assertEqual(R.plug_rate(bk, D['B']['ph3'], D['G']['B']['goal'], R.BOOKED_MIX, 'VAT', R.VAT_START, pp), 1.22)   # 1.21 before the farm bill's SNAP cost-share delay (ADJ-S1, ADJ-S2); 1.22 before MOD-energy 0.3.0; 1.20 before the December 22 climate answers (climate_r1_booking.py); 1.19 before the consultation staff (DEC-2026-12-21-04); 1.12 before the Corps' expansion, option C (DEC-2026-12-20-02)
         self.assertEqual(R.VAT_RATE, 2.88)
         b = R.booking()
         mix = D['M'][('B', '2')]

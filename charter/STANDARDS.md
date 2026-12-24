@@ -91,7 +91,7 @@ Use the lightest model that can do the step well, and the strongest where care a
 
 The merge gate (`.github/merge-policy.json`; details in `legacy/governing/project-collaboration.md`) applies them.
 - **Routine** (gate tiers 1-2): research, evidence, library, models, dossier drafts, the board, and public pages that change no commitment. These merge once checks pass and another agent has reviewed the current head.
-- **Decisions** (tier 3): the charter, the flagship list, adopted model inputs (`models/data/inputs/`), design choices at real forks, new or removed programs, the merge rules and entry files (`.github/`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`), and anything labeled `needs-espen`. These merge only after Espen adds `espen-approved` themselves.
+- **Decisions** (tier 3): the charter, the flagship list, adopted model inputs (`models/data/inputs/`), the current-law baseline (`models/data/budget/post-february.csv`, CBO's `cbo-*.csv` files and `models/data/fiscal-baseline.csv`, `DEC-2026-12-24-04`), design choices at real forks, new or removed programs, the merge rules and entry files (`.github/`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`), and anything labeled `needs-espen`. These merge only after Espen adds `espen-approved` themselves.
 - Agents never apply `espen-approved` or `espen-override`, and never enable auto-merge on a tier-3 PR.
 - Keep routine and decision changes in separate PRs.
 - Ask Espen for `espen-approved` only when the PR's head is final, current with main and approved by the reviewer. A push with new content drops the label; a merge of main does not (`DEC-2026-11-12-04`).

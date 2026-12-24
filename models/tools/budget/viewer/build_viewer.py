@@ -82,7 +82,8 @@ def generate_model(tmp):
     os.symlink(os.path.join(ROOT, "models", "data"), os.path.join(tmp, "data"))
     tmp = os.path.join(tmp, "tools")
     os.mkdir(tmp)
-    for f in ("ledger-build.py", "inputs.py", "fiscal-profiles.py", "scenarios.py", "fiscal-model.py", "climate-integration.py"):
+    for f in ("ledger-build.py", "inputs.py", "fiscal-profiles.py", "scenarios.py", "fiscal-model.py", "fiscal-data.py",
+              "climate-integration.py"):
         engine = os.path.join(MODEL_TOOLS, "budget", "engine", f)   # the engine moved there in step H4; the readers did not
         shutil.copy(engine if os.path.exists(engine) else os.path.join(MODEL_TOOLS, f), tmp)
     env = dict(os.environ, P2050_INPUTS=os.path.join(ROOT, "models", "data", "inputs"))

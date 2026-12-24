@@ -25,6 +25,25 @@ TOOLS = os.path.normpath(os.path.join(HERE, "..", ".."))
 def _shared(name):
     return os.path.join(HERE, name) if os.path.exists(os.path.join(HERE, name)) else os.path.join(TOOLS, name)
 
+# The post-February adjustments (fiscal-data.py ADJUSTMENTS): an adjustment whose kind is an outlay category
+# (ADJ-S1, ADJ-S2: the farm bill's SNAP cost-share delay) raises primary outlays; the rest (the tariff
+# adjustments) lower receipts. Both are in the baseline's adj_deficit column.
+spec = importlib.util.spec_from_file_location("fiscal_data_adj", os.path.join(HERE, "fiscal-data.py"))
+FDA = importlib.util.module_from_spec(spec); spec.loader.exec_module(FDA)
+
+
+def adj_outlays():
+    """{year: billions of higher outlays} from the one-time outlay adjustments."""
+    out = {}
+    for a in FDA.ADJUSTMENTS:
+        if a["kind"].startswith("out_"):
+            if "one_time" not in a:
+                raise ValueError(a["id"] + ": an outlay adjustment must be one_time")
+            for y, v in a["one_time"].items():
+                out[y] = out.get(y, 0.0) - v
+    return out
+
+
 spec = importlib.util.spec_from_file_location("profiles", os.path.join(HERE, "fiscal-profiles.py"))
 PR = importlib.util.module_from_spec(spec); spec.loader.exec_module(PR)
 
@@ -299,6 +318,7 @@ def build(ledger_path, baseline_path):
     # ---- baseline (adjusted) ----
     cbo_debt_2026 = 32095.165  # CBO Feb 2026 end-FY2026 projection
     adj_primary = {y: B[y]["adj_deficit"] for y in range(Y0, Y1 + 1)}
+    ADJ_OUT = adj_outlays()
     E_I, E_D = debt_roll(B, adj_primary, 0.0, start_balance=B[2026]["debt_public"] - cbo_debt_2026, start_year=2027)
 
     core_debt = lambda y: B[y]["debt_public"] + (E_D.get(y, B[2026]["debt_public"] - cbo_debt_2026) if y >= 2026 else 0.0)
@@ -314,7 +334,8 @@ def build(ledger_path, baseline_path):
                 continue
             sI = shifted.get(y, 0.0)
             sD = sD + sI
-            out[y] = dict(gdp=b["gdp"], rev=b["rev_total"] - adj_primary[y], prim_out=b["out_primary"],
+            out[y] = dict(gdp=b["gdp"], rev=b["rev_total"] - (adj_primary[y] - ADJ_OUT.get(y, 0.0)),
+                          prim_out=b["out_primary"] + ADJ_OUT.get(y, 0.0),
                           interest=b["out_net_interest"] + E_I.get(y, 0.0) + sI,
                           debt=b["debt_public"] + E_D.get(y, 0.0) + sD)
         for y in out:
