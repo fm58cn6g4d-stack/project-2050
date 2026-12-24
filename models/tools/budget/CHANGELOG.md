@@ -5,7 +5,7 @@ Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"
 ## 0.36.0 (2026-12-24)
 
 A new baseline: the 2026 farm bill (H.R. 11270, sec. 4102) delays P.L. 119-21's SNAP state benefit share from FY2028 to FY2030, so the adopted baseline adds ADJ-S1 and ADJ-S2, $5.64B and $5.63B of federal outlays in FY2028 and FY2029 (CBO's by-year figures for sec. 10105; `ASM-ADJ-S`). Interface: a post-February adjustment to an outlay category is now counted as outlays (the fiscal model's `adj_outlays`, the account ledger's outlay bridges and `adjustment_split`, the scenario page), where every adjustment before was lower customs receipts; `ledger_categories` leaves the adjustment bridges out, so the zero-difference gate is unchanged.
-- **Results:** {BUDGET_RESULTS}
+- **Results:** current law's FY2028-29 primary outlays +$5.6B a year, and the debt after them higher by that plus its interest; the plan's FY2056 debt 100.95% of GDP (was 100.91% on main), FY2040 112.36% (112.32%; +0.033 point), FY2050 105.15% (105.11%), the FY2040 deficit +$0.7B.
 
 ## 0.35.0 (2026-12-23)
 

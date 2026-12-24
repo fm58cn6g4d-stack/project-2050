@@ -5,7 +5,7 @@ Role: the version history of `MOD-delivery`, newest first, one entry per version
 ## 0.31.0 (2026-12-24)
 
 The budget model's new baseline (MOD-budget 0.36.0: the 2026 farm bill's SNAP cost-share delay, ADJ-S1 and ADJ-S2) raises the debt the interest cost of a point of output gap is measured on. No code or interface change.
-- **Results:** {DELIVERY_RESULTS}
+- **Results:** the interest cost of one point, $387.6B (was $387.4B) in the first case reported, and up by about $0.1B in each case; no other figure moved.
 
 ## 0.30.0 (2026-12-24)
 
