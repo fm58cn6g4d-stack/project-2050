@@ -83,6 +83,8 @@ def saved():
         a, b, c = (nat(D[n], 'co2') for n in ('plan~price_scale=0.5', 'plan', 'plan~price_scale=1.5')); up = [y for y, p, q, r in zip(Y, a, b, c) if q > p+5 or r > q+5]; cum = [round(float(np.trapezoid(v, Y))/1e3, 1) for v in (a, b, c)]
         check('A higher carbon price never means more CO2 from power', cum[0] >= cum[1] >= cum[2], f'2026-50 total, billion tons: {cum[0]} at half the price, {cum[1]} as adopted, {cum[2]} at half again'+(f'. In {", ".join(map(str, up))} a single year goes the other way, because plants closed early in one case were still open in the other' if up else ''))
     if 'cl+price' in D: check('A carbon price on today’s law lowers CO2 in every year from 2031', all(p <= c+1 for y, p, c in zip(Y, nat(D['cl+price'], 'co2'), nat(C, 'co2')) if y >= 2031), '')
+    K = float(w.ROWS['sales_share']['value']); gap_ = lambda q: sum(sum(q['gen'][t]) for t in ('wind', 'solar', 'offwind', 'hydro', 'nuclear', 'geo'))+.9*sum(q['gen']['gasccs'])+q['acp_twh']-q['need']*K*sum(q['load']); g_ = {y: gap_(D['plan']['out'][str(y)]) for y in Y if D['plan']['out'][str(y)]['acp_twh'] > 1}
+    check('Clean power and payments together cover the standard’s share of sales, no more', all(abs(v) < 60 for v in g_.values()), f'Largest difference {max(abs(v) for v in g_.values()):.0f} TWh, in the {len(g_)} years when suppliers pay')
     short = {n: round(max(np.sum(d['out'][str(y)]['uns'])/np.sum(d['out'][str(y)]['load']) for y in Y)*100, 3) for n, d in D.items() if n in ('current', 'plan')}; check('Ordinary days are served in both base cases', max(short.values()) < .1, 'Unserved share of the year’s demand, worst year: '+', '.join(f'{float(v):.2f}% ({n})' for n, v in short.items()))
 
 
