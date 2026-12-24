@@ -79,7 +79,7 @@ Shares are clean power as a share of the region's own generation: 2035 from the 
 
 **Mountain and Basin.** The West's supplier, with Wyoming and Montana wind and Nevada geothermal. BAAJA speeds public-land rights-of-way and geothermal. Finish Gateway West, TransWest, SWIP-North, Greenlink and Cross-Tie. WAPA's $10B borrowing backs lines no utility will.
 
-**Southwest.** The best solar in the country, and the SunZia line (3 GW) has run since mid-2026 [SRC-4639]. Pair nearly all new solar with storage. This region becomes Texas's western tie. Tribal nations should be offered ownership in lines and plants that cross their land.
+**Southwest.** The best solar in the country, and the SunZia line (3 GW) has run since April 2026 [SRC-4639]. Pair nearly all new solar with storage. This region becomes Texas's western tie. Tribal nations should be offered ownership in lines and plants that cross their land.
 
 ### The center
 
@@ -102,9 +102,9 @@ Any new gas plant should be carbon-capture ready and priced to run less each yea
 
 **New York.** The city is short from 2032, by up to 1,850 MW for 15 hours at a time by 2036; four-hour batteries alone can't fill that [SRC-4635]. The Champlain Hudson line (1,250 MW) opened in May but isn't counted on in winter. Build Sunrise and Empire 1, open the upstate bottleneck, add 2-5 GW from PJM, and develop upstate nuclear for firm supply.
 
-**New England.** Winter fuel is the risk, not summer peak. Maine approved contracts on December 22 for 600 MW of northern wind, running 2033-34, on a new 1,200 MW line [SRC-4636]. Massachusetts has again delayed 1.9 GW of offshore wind contracts, to January 2027 [SRC-4637]. From 2029, reopen those with federal permits settled, and add Québec and Maritimes ties and heat pump efficiency.
+**New England.** Winter fuel is the risk, not summer peak. Maine approved contracts on December 22 for 600 MW of northern wind, running 2033-34, on a new line [SRC-4636]. Massachusetts has again delayed 1.9 GW of offshore wind contracts, to January 2027 [SRC-4637]. From 2029, reopen those with federal permits settled, and add Québec and Maritimes ties and heat pump efficiency.
 
-**Carolinas.** Large nuclear fleet and good solar. North Carolina just approved about 3.8 GW of new gas for 2030-33 [SRC-4641]. The standard and restored credits should shift the later units to solar, storage and nuclear uprates.
+**Carolinas.** Large nuclear fleet and good solar. North Carolina just directed Duke to pursue about 3.8 GW of new gas for 2030-33 [SRC-4641]. The standard and restored credits should shift the later units to solar, storage and nuclear uprates.
 
 **Southeast.** The planning gap. Regional planning here largely adds up each utility's own plan, a pending complaint says [SRC-4629, a party's claim]. No RTO means no BAAJA interconnection reform. Southern has 10 GW of large load contracted and says "there's a lot of gas in the plan" [SRC-4631]. The design: an independent regional planner with one queue (`CLI-6A.04`), without forcing an RTO.
 
