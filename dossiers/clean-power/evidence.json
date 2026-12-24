@@ -11809,7 +11809,7 @@
  },
  {
   "id": "EV-CLP-786",
-  "statement": "Before the 2025 law, SNAP's statute required a state that uses a heating-and-cooling standard utility allowance to give it to households that received, or on whose behalf was made, a LIHEAP or similar energy assistance payment greater than $20 a year in the current month or the 12 months before.",
+  "statement": "Before the most recent amendment, SNAP's statute required a state that uses a heating-and-cooling standard utility allowance to give it to households that received, or on whose behalf was made, a LIHEAP or similar energy assistance payment greater than $20 a year in the current month or the 12 months before.",
   "claim": "data",
   "figures": [
    "$20",
@@ -11832,7 +11832,7 @@
  },
  {
   "id": "EV-CLP-787",
-  "statement": "P.L. 119-21 sec. 10103 limited the energy-assistance route to the heating-and-cooling allowance to households with an elderly or disabled member.",
+  "statement": "The 2025 reconciliation law's sec. 10103 limited the energy-assistance route to the heating-and-cooling allowance to households with an elderly or disabled member.",
   "claim": "data",
   "figures": [
    "10103"
@@ -11847,13 +11847,7 @@
   "fact_date": "2025-07",
   "checked": "2026-12-24",
   "recheck": "2027-12-31",
-  "context": "Enacted text (July 4, 2025). Secure floor's EV-SEC-508 gives CRS's summary. Under this rule the bill credit would already confer the allowance on elderly or disabled households, even without INC-2.01.",
-  "corroboration": [
-   {
-    "evidence": "EV-SEC-508",
-    "stance": "supports"
-   }
-  ],
+  "context": "Enacted text (July 4, 2025). Secure floor's EV-SEC-508 gives CRS's summary. Under this rule the bill credit would already confer the allowance on elderly or disabled households, even without INC-2.01. Corroborated by CRS's summary (EV-SEC-508).",
   "supports": [
    "dossiers/clean-power/4-specification.md",
    "dossiers/foundations/notes/snap-sua-bill-credit.md"
@@ -11919,12 +11913,6 @@
   "checked": "2026-12-24",
   "recheck": "2027-09-30",
   "context": "USDA FNS guidance, second Trump administration; read through a search extract (usda.gov refuses the fetch script). Used only for what it tells states to do, which matches the statute (EV-CLP-787).",
-  "corroboration": [
-   {
-    "evidence": "EV-CLP-787",
-    "stance": "supports"
-   }
-  ],
   "supports": [
    "dossiers/clean-power/4-specification.md",
    "dossiers/foundations/notes/snap-sua-bill-credit.md"
@@ -11932,7 +11920,7 @@
  },
  {
   "id": "EV-CLP-791",
-  "statement": "In FY2024, of 21,595 thousand SNAP households, 13,617 thousand (63.1%) had the heating-and-cooling allowance, 1,843 thousand (8.5%) another allowance and 5,832 thousand (27.0%) none.",
+  "statement": "In the fiscal year USDA's report covers, of 21,595 thousand SNAP households, 13,617 thousand (63.1%) had the heating-and-cooling allowance, 1,843 thousand (8.5%) another allowance and 5,832 thousand (27.0%) none.",
   "claim": "data",
   "figures": [
    "21,595",
@@ -11948,9 +11936,9 @@
    "21,595",
    "(000)\n%\n13,617\n63.1\n1,843\n8.5\n5,832\n27.0"
   ],
-  "locator": "Table B.11, total row",
+  "locator": "Table B.11, total row (FY 2024)",
   "grade": "A",
-  "fact_date": "FY2024",
+  "fact_date": "2024",
   "checked": "2026-12-24",
   "recheck": "2027-08-31",
   "context": "USDA SNAP quality-control sample (counts), before P.L. 119-21's sec. 10103 took effect. The base of the note's pricing of option (a); with DEC-2026-12-24-01 nothing is booked from it.",
