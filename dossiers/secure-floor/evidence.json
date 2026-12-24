@@ -14661,5 +14661,86 @@
   "supports": [
    "dossiers/secure-floor/notes/ss8-budget-treatment.md"
   ]
+ },
+ {
+  "id": "EV-SEC-718",
+  "statement": "Section 4102 of the 2026 farm bill, the Farm, Food, and National Security Act of 2026, changes the start of SNAP's state benefit cost share from fiscal year 2028 to fiscal year 2030 and replaces the fiscal year 2028 election and the high-error-rate delays with one rule: from fiscal year 2030, the error rate of the third preceding fiscal year sets each state's share.",
+  "claim": "data",
+  "figures": [
+   "4102",
+   "2028",
+   "2030"
+  ],
+  "source": "SRC-6619",
+  "anchor": [
+   "4102. State cost share delay Section 4(a)(2)(B) of the Food and Nutrition Act of 2008 ( 7 U.S.C. 2013(a)(2)(B) ) is amended—",
+   "by striking Subject to clause (iii), beginning in fiscal year 2028 and inserting Beginning in fiscal year 2030",
+   "by striking clauses (ii) and (iii) and inserting the following:",
+   "For fiscal year 2030 and each fiscal year thereafter, to calculate the applicable State share under clause (i), the Secretary shall use the payment error rate of the State for the third fiscal year preceding the fiscal year for which the State share is being calculated."
+  ],
+  "locator": "Sec. 4102",
+  "grade": "A",
+  "fact_date": "2026-12",
+  "checked": "2026-12-23",
+  "recheck": "2027-01-15",
+  "context": "Primary law: the enrolled bill H.R. 11270, passed by the House 376-43 (December 11, 2026) and the Senate 88-9 without amendment (December 18), presented to the President December 18 and signed December 23, 2026, as CBS News, UPI and Agri-Pulse report; Congress.gov had not yet recorded the signature or a public law number that evening. The tiers of P.L. 119-21 sec. 10105 (EV-SEC-030) are unchanged, and from FY2030 the rule is the one the 2025 law already set for FY2029 on, so only FY2028-29 change. The bill does not amend the administrative share (EV-SEC-031), the work rules, the Thrifty Food Plan or the energy-assistance utility allowance (EV-SEC-508). Recheck for the public law number.",
+  "supports": [
+   "dossiers/secure-floor/1-problem.md",
+   "dossiers/secure-floor/3-design.md",
+   "dossiers/secure-floor/6-cost.md"
+  ]
+ },
+ {
+  "id": "EV-SEC-719",
+  "statement": "CRS describes the farm bill agreement as delaying the start of states' sharing of SNAP benefit costs from October 1, 2027 to October 1, 2029 for all jurisdictions.",
+  "claim": "data",
+  "figures": [
+   "October 1, 2027"
+  ],
+  "source": "SRC-6620",
+  "anchor": [
+   "Under current law, states are scheduled to begin sharing in the cost of SNAP benefits on October 1, 2027,",
+   "The agreement would delay that start date to October 1,\n2029, for all jurisdictions operating SNAP."
+  ],
+  "locator": "Summary; \"Proposed Changes to Scheduled State SNAP Benefit Cost-Sharing\"",
+  "grade": "A",
+  "fact_date": "2026-12",
+  "checked": "2026-12-23",
+  "recheck": "2027-06-30",
+  "context": "CRS (nonpartisan) Insight, updated December 8, 2026, on the agreement text posted December 6, which H.R. 11270 carries. It also records that states have paid 75 percent of SNAP administrative costs since October 1, 2026. CRS adds that there are no special provisions for high-error states and that the first year's shares use the current fiscal year's error rates.",
+  "supports": [
+   "dossiers/secure-floor/6-cost.md"
+  ]
+ },
+ {
+  "id": "EV-SEC-720",
+  "statement": "CBO estimated that the Senate substitute's SNAP matching funds requirement (sec. 10105) would reduce outlays by $5,640 million in fiscal year 2028 and $5,630 million in fiscal year 2029, and by $40,040 million over 2025-2034.",
+  "claim": "analysis",
+  "figures": [
+   "5,640",
+   "5,630",
+   "40,040"
+  ],
+  "source": "SRC-6621",
+  "anchor": [
+   "Sec. 10105 | Matching Funds Requirements",
+   "| | 2025 | 2026 | 2027 | 2028 | 2029 | 2030 | 2031 | 2032 | 2033 | 2034 | 2025- 2029 | 2025- 2034 |",
+   "Estimated Outlays | 0 | 0 | 0 | -5,640 | -5,630 | -5,640 | -5,650 | -5,820 | -5,830 | -5,830 | -11,270 | -40,040"
+  ],
+  "locator": "Table 1, title I, subtitle A, sec. 10105, estimated outlays, by fiscal year",
+  "grade": "C",
+  "fact_date": "2025-06",
+  "checked": "2026-12-23",
+  "recheck": "2027-01-31",
+  "context": "CBO (nonpartisan) estimate of the Senate substitute posted June 27, 2025, relative to CBO's January 2025 baseline; read through a search extract because cbo.gov blocks automated downloads. The enacted law added the delay for the highest-error states, so its FY2028-29 savings are probably somewhat smaller; CBO's estimate of the enacted law is $40.8 billion over ten years (CRS R48552) and $41 billion over 2028-2034 (EV-SEC-038). The project uses the two years as its estimate of the farm bill delay's federal cost (ADJ-S1, ADJ-S2) until CBO scores H.R. 11270.",
+  "corroboration": [
+   {
+    "evidence": "EV-SEC-038",
+    "stance": "supports"
+   }
+  ],
+  "supports": [
+   "dossiers/secure-floor/6-cost.md"
+  ]
  }
 ]

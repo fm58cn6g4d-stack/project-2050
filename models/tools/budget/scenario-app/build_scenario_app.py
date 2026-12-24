@@ -629,6 +629,14 @@ def budget_categories(pl, totals):
     v = lambda y, k: float(fb[y][k] or 0)
     law = {k: [round(v(y, c), 3) for y in YB] for k, c in (("ss", "out_social_security"), ("medicare", "out_medicare_net"),
            ("health", "out_health_other"), ("other_mand", "out_other_mandatory"), ("defense", "out_disc_defense"), ("nondefense", "out_disc_nondefense"))}
+    # the post-February outlay adjustments (ADJ-S1, ADJ-S2: the farm bill's SNAP cost-share delay) are current-law
+    # outlays the baseline keeps beside its categories, in adj_deficit; the whole-budget report counts them
+    keys = {"out_social_security": "ss", "out_medicare_net": "medicare", "out_health_other": "health",
+            "out_other_mandatory": "other_mand", "out_disc_defense": "defense", "out_disc_nondefense": "nondefense"}
+    for (c, y), amt in BL.adjustment_split(BL.D.adopted_baseline())[1].items():
+        if y in YB:
+            i = list(YB).index(y)
+            law[keys[c]][i] = round(law[keys[c]][i] + amt, 3)
     for i, y in enumerate(YB):
         s_ = sum(law[k][i] for k in law)
         if abs(s_ - totals["current_law"]["primary_spending"][i]) > 0.5:
@@ -690,13 +698,16 @@ def tax_data(audit_csv=None):
         src = list(csv.DictReader(f))
     # The tariff adjustments ADJ-T1 and ADJ-T2 (post-february.csv) sit beside the baseline's categories, in its
     # adj_deficit column, and are all customs: the whole-budget report counts them as lower receipts, so the page's
-    # customs line takes them off and current law by source adds up to the report's current-law receipts
+    # customs line takes them off and current law by source adds up to the report's current-law receipts. The
+    # outlay adjustments there (ADJ-S1, ADJ-S2: the farm bill's SNAP cost-share delay) are outlays, not tax lines.
     with open(os.path.join(ROOT, "models", "data", "budget", "post-february.csv"), newline="") as f:
         adj_cats = {r["category"] for r in csv.DictReader(f) if r["kind"] == "adjustment"}
-    if adj_cats != {"rev_customs"}:
+    if {c for c in adj_cats if not c.startswith("out_")} != {"rev_customs"}:
         raise SystemExit("post-february.csv: an adjustment outside customs (%s); the page's tax lines need its rule" % sorted(adj_cats))
+    _, adj_out = BL.adjustment_split(BL.D.adopted_baseline())
     with open(os.path.join(ROOT, "models", "data", "fiscal-baseline.csv"), newline="") as f:
-        adj = {int(r["year"]): float(r["adj_deficit"] or 0) for r in csv.DictReader(f)}
+        adj = {int(r["year"]): float(r["adj_deficit"] or 0) - sum(v for (c, y), v in adj_out.items() if y == int(r["year"]))
+               for r in csv.DictReader(f)}
     lines = [{"id": r["line_id"], "cat": r["category"], "group": r["cbo_group"],
               "label": r["label"] + (" (after the tariff ruling: ADJ-T1, ADJ-T2)" if r["line_id"] == "customs" else ""),
               "trust": r["line_id"] in TAX_TRUST,

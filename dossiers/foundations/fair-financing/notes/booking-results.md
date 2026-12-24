@@ -44,7 +44,7 @@ The switches (no path of their own): the $300 credit ended, the 2 points ended, 
 - The health fund as its own account (`DEC-2026-11-25-28`, `-31`): the general fund's transfer to the fund / the fund's reserve ($B): FY2030 0.0 / 116.4, FY2034 0.0 / 332.8, FY2035 138.7 / 250.0, FY2039 587.6 / 250.0, FY2040 562.5 / 250.0, FY2045 716.2 / 236.4, FY2050 885.4 / 435.8, FY2056 1284.7 / 460.6. The general fund's gap counts only the transfer; FY2030-34's surplus stays in the fund.
 - Every year FY2040-56 closes: worst FY2040, -527.0.
 - A general-fund reading only, not a rate under `DEC-2026-11-25-12`: the base rate at which the general fund would just close each year: FY2040 1.45%, FY2042 1.10%, FY2045 0.92%, FY2050 0.71%, FY2056 0.90%.
-- Debt, % of GDP: FY2039 112.7, FY2040 112.3, FY2045 109.3, FY2050 105.1, FY2056 100.9 (baseline FY2040 132.7, FY2056 180.2; before the settlement 126.0 and 154.7).
+- Debt, % of GDP: FY2039 112.7, FY2040 112.4, FY2045 109.4, FY2050 105.1, FY2056 100.9 (baseline FY2040 132.8, FY2056 180.3; before the settlement 126.0 and 154.7).
 - Social Security: depletion none through 2100, 75-year balance +0.24% of payroll; conservative sustainability criterion: fails. HI (a current-law comparison after 2035): 2037. The education fund: solvent, reserve $281B in FY2040.
 
 ## The backstop (memos G5, G13): the gap if D2 or the wealth tax fails, and the base-rate points that close it

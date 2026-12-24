@@ -227,7 +227,7 @@ Current law as it will stand when the plan starts (`charter/STANDARDS.md`, "Time
 | Accounts for newborns | — | Trump account deposits for births through 2028 | [EV-SEC-009] |
 | Senior deduction | — | Expires after 2028 | [EV-SEC-010] [EV-SEC-426] |
 | Earned income credit | Unchanged by the 2025 law, indexed | — | [EV-SEC-025] |
-| SNAP | Wider work rules; state benefit cost share from fiscal 2028; 75% state administrative share; food plan frozen in real terms; narrower immigrant eligibility | SNAP-Ed | [EV-SEC-028] to [EV-SEC-033] [EV-SEC-071] |
+| SNAP | Wider work rules; state benefit cost share from fiscal 2030 (the 2026 farm bill moved it from fiscal 2028 [EV-SEC-718]); 75% state administrative share; food plan frozen in real terms; narrower immigrant eligibility | SNAP-Ed | [EV-SEC-028] to [EV-SEC-033] [EV-SEC-071] |
 | Medicaid | Work requirement from 2027; six-month checks; cost sharing above poverty from October 2028 | — | [EV-CAR-001] to [EV-CAR-010] |
 | Premium credits | Original schedule with the 400% cliff; uncapped repayment; no advance credit before verification from 2028 | Enhanced credits (end of 2025) | [EV-SEC-514] [EV-SEC-515] [EV-SEC-517]; [EV-CAR-017] [EV-CAR-031] |
 | Dependent care | Credit up to 50%, nonrefundable; $7,500 exclusion; larger employer credit | — | [EV-CAR-500] [EV-CAR-501] [EV-CAR-502] |

@@ -218,7 +218,7 @@ year,category,measure,lines,bridges,ledger_total,adopted_baseline,difference
 2028,out_social_security,outlays,1875116,0,1875116,1875116,0
 2028,out_medicare_net,outlays,1284490,0,1284490,1284490,0
 2028,out_health_other,outlays,861585,0,861585,861585,0
-2028,out_other_mandatory,outlays,983357,0,983357,983357,0
+2028,out_other_mandatory,outlays,983357,5640,988997,988997,0
 2028,out_disc_defense,outlays,928172,0,928172,928172,0
 2028,out_disc_nondefense,outlays,1000582,0,1000582,1000582,0
 2028,out_net_interest,outlays,1217824,0,1217824,1217824,0
@@ -230,7 +230,7 @@ year,category,measure,lines,bridges,ledger_total,adopted_baseline,difference
 2029,out_social_security,outlays,1978541,0,1978541,1978541,0
 2029,out_medicare_net,outlays,1203992,0,1203992,1203992,0
 2029,out_health_other,outlays,874305,0,874305,874305,0
-2029,out_other_mandatory,outlays,1009766,0,1009766,1009766,0
+2029,out_other_mandatory,outlays,1009766,5630,1015396,1015396,0
 2029,out_disc_defense,outlays,938416,0,938416,938416,0
 2029,out_disc_nondefense,outlays,1009988,0,1009988,1009988,0
 2029,out_net_interest,outlays,1324496,0,1324496,1324496,0
