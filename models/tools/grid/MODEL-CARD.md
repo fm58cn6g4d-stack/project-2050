@@ -1,8 +1,34 @@
-# Model card: grid simulator
+# Grid simulator: model card
 
-**Purpose.** Show Espen how the plan's power policies work, together and apart, on a realistic U.S. grid from 2026 to 2050. **Not for** booking money, replacing the project's energy model, engineering a real line, or predicting any one plant's fate.
+Role: the model card of `MOD-grid`, which shows how the plan's power policies work, together and apart, on a realistic U.S. grid from 2026 to 2050. It serves Espen's planning. Status: **exploratory** (a planning aid; not reviewed for release). It books nothing: no budget figure, result of record or dossier number comes from it, and the energy model (`MOD-energy`) stays the source for those. Owner: the Project 2050 lead session (Claude Code), through GitHub issues on this repository. Version: 0.5.0, see [`CHANGELOG.md`](CHANGELOG.md). Every output is analysis of the evidence, not an official score or a benefit determination.
 
-## How it works
+License: the code is Apache 2.0, this card and the model's other writing are CC BY 4.0, and its parameter and data files are CC0 (see [`LICENSES.md`](../../../LICENSES.md); `DEC-2026-11-25-33`), except data from others, which keeps the terms listed in [`DATA-REGISTER.md`](DATA-REGISTER.md). The page includes the HiGHS solver (`web/highs.js`, `web/highs.wasm`, version 1.16.1), under the MIT license in `web/highs.LICENSE.txt`.
+
+## What it answers
+
+- When a power policy is added, dropped, moved or made stronger, what happens on the grid, where, and why: 2026 to 2050, in 55 zones of the lower 48 states.
+- How two or more policies overlap or help each other.
+- Which coal units close and which lines open, when, and what holds each region back.
+- Whether the Mid-Atlantic meets its grid operator's own test of having enough plants, and whether past storms would leave any region short.
+- What more of a source would do, and what a new clean source would have to cost to be worth building.
+
+## What it cannot answer
+
+- A dry year for hydro. Water follows 2025's months, scaled to a normal year.
+- Voltage, stability, or what happens in seconds after a fault. The lights "staying on" means supply meets demand.
+- Congestion inside a zone. Reported waste of wind and solar in Texas, the Plains and California is folded into output, not shown as waste.
+- Contracts. Take-or-pay coal and pipeline contracts explain most of the regional misses in 2025.
+- Plant crews, spare parts and fuel piles for coal units that hardly run. It lets a unit stand by for years and still start in a storm.
+- Household bills by income, the dividend, the border charge and industry's side of the carbon price. Those are in the project's energy and household models.
+- Alaska, Hawaii, Puerto Rico and the territories, hour by hour.
+- Full power costs. It adds up fuel, upkeep and payments on what is built after 2025, not older plants and wires.
+- It is not for booking money, replacing the energy model, engineering a real line, or predicting any one plant's fate. It never produces an official score or an individual benefit determination.
+
+## Evidence map
+
+Every number the model assumes is a row of [`data/assumptions.csv`](data/assumptions.csv), tagged sourced, project or assumption, with its basis and most with a tested range. Every outside source, with its date, terms and use, is in [`DATA-REGISTER.md`](DATA-REGISTER.md). Policy dates and strengths come from the adopted provisions, named beside each switch in `gridsim/policy.py`. The file isn't yet on the project's parameter schema.
+
+## Mechanisms and their research basis
 
 1. **Places.** 55 zones: ReEDS's published 54-zone set, with Virginia split so Northern Virginia's data centers are visible, and New York City moved out of upstate. Why this set: it is the finest that keeps the transfer limits as published and still solves in minutes. Congestion inside a zone isn't seen.
 2. **Time.** Each year is eight real days, weighted to a full year, plus four two-day stress events: Winter Storm Uri, Winter Storm Elliott, the least windy and sunny winter pair of days from 2016 to 2023, and each grid's summer peak. Three-hour steps. Years run one by one to 2035, then 2037, 2040, 2043, 2046, 2050.
@@ -15,23 +41,15 @@
 9. **The clean electricity standard.** Tradable, with a $40 buy-out. Capture below 90% earns nothing.
 10. **Solver.** HiGHS, open source. Linear programs of about 60,000 variables a year, solved to a corner solution, each run starting from its parent's solution so that small differences between runs mean something. The page's design mode solves a smaller version in the browser with the same solver; `tests/test_web.py` checks they agree.
 
-## Sources and tools held out of the main runs
+### Sources and tools held out of the main runs
 
 `gridsim/extras.py` adds things to the finished plan run from the outside, one at a time, so the 223 main runs and their fingerprint don't change. With nothing added it reproduces the plan exactly. It covers more rooftop solar with home batteries, car charging that moves and cars that feed power back, better use of today's lines, solar and batteries sharing a gas plant's grid connection, new hydro and pumped storage (`data/new_hydro.csv`, from ReEDS's public supply curves), cheaper geothermal, cheaper small reactors, and states lifting reactor limits. Most amounts and dates are assumptions, stated in `EX` and on the page. Hydro, rooftop, cars and line tools are added on a fixed schedule whether or not they pay. The model chooses the rest on cost. Not tested: savings on local wires, and rated credit for flexible cars in PJM's own test.
 
 The same file reads what a steady clean source would be worth in each region: energy, storm hours and clean credits, less its place in the connection queue. That stands in for fusion, wave power and clean fuels, which have no cost record to model.
 
-## What the simulator can't show
+### Results borrowed from the regional check
 
-- A dry year for hydro. Water follows 2025's months, scaled to a normal year.
-
-- Voltage, stability, or what happens in seconds after a fault. The lights "staying on" means supply meets demand.
-- Congestion inside a zone. Reported waste of wind and solar in Texas, the Plains and California is folded into output, not shown as waste.
-- Contracts. Take-or-pay coal and pipeline contracts explain most of the regional misses in 2025.
-- Plant crews, spare parts and fuel piles for coal units that hardly run. It lets a unit stand by for years and still start in a storm.
-- Household bills by income, the dividend, the border charge and industry's side of the carbon price. Those are in the project's energy and household models.
-- Alaska, Hawaii, Puerto Rico and the territories, hour by hour.
-- Full power costs. It adds up fuel, upkeep and payments on what is built after 2025, not older plants and wires.
+The page's Bills tab, and one table on its Shortages tab, show results of the project's regional check (`dossiers/clean-power/regional/bills.md`), copied by `gridsim/regional_bills.py` and labeled as that check's. It takes its national totals from `MOD-energy`, so it isn't a second opinion on them.
 
 ## Main results, version 0.4.0
 
@@ -59,7 +77,7 @@ The Mid-Atlantic, GW short on PJM's test:
 
 PJM's own study (October 2026) has 2.7 GW short in 2029, 11.6 in 2030, 14.1 in 2031, 16.9 in 2032, 18.6 in 2033 and 28.6 in 2035.
 
-## Known weak points
+## Limits
 
 - **How fast regions can connect plants** is the assumption that matters most. Growth of 6.4% a year is the 2005-2025 record; the permitting law's extra, up to 4 points in regions with a grid operator, is a judgment. Started from 2015, the same rule gives 50 GW a year nationally for 2023-25 against 44 in fact, and misses region by region: it allows Texas 6 where 10 opened. In 2015 the known trend was only 2.0%.
 - **Small Mid-Atlantic gaps aren't stable.** Gaps of 2 to 3 GW after 2030 moved between versions 0.3 and 0.4, when only the siting of wind and reactors changed. With PJM's demand, the plan was 2.2 GW short in 2035 in version 0.3 and isn't in 0.4; with no new gas on the project's demand, a gap returned in 2033-34 that wasn't there before.
@@ -74,18 +92,26 @@ PJM's own study (October 2026) has 2.7 GW short in 2029, 11.6 in 2030, 14.1 in 2
 - **Lines** are drawn as point-to-point links with typical lengths and dates. The stall draw is fixed, so runs can be compared, but any one modeled line is an illustration.
 - **State prices and the federal carbon price.** The higher applies. The law's crediting rule isn't written yet in that detail.
 
-## Tests
+## Validation
 
 Results, including the failures, are in `data/results/` and on the page under "How sure". Two independent reviews of version 0.1 found 12 model errors and 19 policy mismatches; all were fixed or are stated (`data/results/review.json`). In short: 2025 national output by fuel is within 5% for every major fuel, CO2 within 1%; five regional fuel totals miss the 15% mark, each with a reason.
 
-## Version
+## Known issues
 
-0.5.0, December 24, 2026. All runs redone, because the clean standard and state standards were charged on all the power the grid carries instead of on sales, which are 7.9% lower. That had made the standard's payments more than twice too high, and the plan too clean after 2040. Also added: a page on every power source and tool, ten runs of sources the plan holds low or leaves out, and what a new clean source would have to cost.
+- The full model can't run in the project's automatic checks: it needs about 20 GB of public downloads and solver packages. Only `tests/test_files.py` runs there. The rest are run by hand before each version, and their results are committed in `data/results/`.
+- Parameters aren't on the project's schema, and there is no results file with the project's header or run log yet.
+- The runs use car and heat pump demand from the energy model before its December 24 correction (#774), which moved it by at most 5.4 TWh in any year.
+- The 2025 share of power sold (92.1%) is held to 2050.
+- The release review hasn't been done.
 
-0.4.0, December 24, 2026. All 223 runs redone. Changes: wind on land grows from each zone's own record; no new reactors where state law blocks them, and a yearly limit elsewhere; pairs run to 2050; sets of three policies in the quick estimate; two tests of faster connections together with data center turn-down. National clean shares moved by half a point at most.
+## How to run
 
-0.3.1, December 24, 2026. The runs are the same as 0.3.0. Changes: a shortage in a storm week is now shared over hours and zones, so its worst hour is well defined (energy short is unchanged; worst hours fell, for example from 26 to 24 GW in the Mid-Atlantic's 2040 storm); a finding that put a 2050 shortage in Texas was wrong, it is in New York and New England; the 70% and 90% clean standard test, dropped by mistake from 0.3.0, is back; a page that compares any two runs; a test of every region without its neighbors (`gridsim/alone.py`).
+See [`README.md`](README.md), "Run it". From a fresh clone, without downloads:
 
-0.3.0, December 24, 2026. Changes from 0.2.0: PJM's own test of whether it has enough plants, with its ratings, requirement and prices; the December 23 decisions moved from tests into the plan; data center turn-down only for sites connecting after the act; tests with PJM's demand forecast and with no new gas; a page on the Mid-Atlantic shortage.
+```bash
+python3 models/tools/grid/tests/test_files.py
+```
 
-0.2.0, December 23, 2026. Changes from 0.1.0: connection growth from the 2005-2025 record (6.4% a year, was an assumed 5%); the permitting law's connection rules only where its signed text applies them; long storage starts storm weeks full; tests of the December 23 choices and of faster connections; a region-by-region comparison with the regional design. Built from public data and the project's files; the regional design is main `6fe58e7` or later.
+## Run log
+
+None in `models/runs.csv`: no figure from this model is quoted in a dossier or booking. Each run file carries a fingerprint of the code and data that made it.

@@ -1,1 +1,4 @@
 __pycache__/
+# Made by gridsim/export.py and its neighbors from finished runs (README.md, "Run it"). policies.json is written by hand.
+web/data/*
+!web/data/policies.json

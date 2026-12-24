@@ -6,7 +6,7 @@ Every source, with its date, license and what was done to it. "Raw" files stay o
 | --- | --- | --- | --- | --- |
 | EIA Form 860M, generator list | November 2026 | U.S. public domain | Every plant: size, type, place, status, planned dates | `coal_units.csv`, `plants_map.csv`, `planned.csv`, `noncontig.csv` |
 | EIA Form 860 | 2025 final | U.S. public domain | Owners, scrubbers, minimum running levels | `coal_units.csv`; two rows of `assumptions.csv` |
-| EIA Form 923 | 2024, 2025 | U.S. public domain | Output, fuel use, fuel cost, storage losses. 2024 only corrects wind and solar; 2025 is the test year | `gen2025_*.csv`, `fuel2025_*.csv`, `vre_ratio.csv` |
+| EIA Form 923 | 2024, 2025 | U.S. public domain | Output, fuel use, fuel cost, storage losses. 2024 only corrects wind and solar; 2025 is the test year | `gen2025_*.csv`, `fuel2025_*.csv`, `vre_ratio.csv`, `vre_ratio_us.csv` |
 | EIA Form 930 | 2021, 2022, 2025 | U.S. public domain | Hourly demand and trade | `zone_energy.csv`; hourly files raw |
 | EIA Form 861M | 2025 | U.S. public domain | Yearly sales by state | `zone_energy.csv` |
 | EIA natural gas prices | Monthly, through 2026 | U.S. public domain | What power plants paid for gas by state and month | raw `ngp.pkl` |
@@ -31,6 +31,9 @@ Every source, with its date, license and what was done to it. "Raw" files stay o
 | [PJM report on Winter Storm Elliott](https://www.pjm.com/-/media/DotCom/library/reports-notices/special-reports/2023/20230717-winter-storm-elliott-event-analysis-and-recommendation-report.pdf) | July 17, 2023 | Public report; facts only | Gas and coal failures and imports in the storm repeat | `gridsim/pjm.py` |
 | Project files: `models/tools/energy`, `models/tools/delivery`, `models/data/inputs/carbon-parameters.csv`, `charter/decisions.md`, `dossiers/clean-power/` | main at `e109e7d` | The project's own | Policy dates and strengths, vehicle and heat pump demand, agency staffing, crews and equipment, the comparison figures | `national_model.csv`, `gridsim/policy.py` |
 | National energy model, corrected (#774) | main at `b64306d`, December 24, 2026 | The project's own | Comparison figures only. The runs still use `national_model.csv` for car and heat pump demand, which moved by at most 5.4 TWh in any year | `national_model_current.csv` |
+| National Conference of State Legislatures, [state limits on new reactors](https://www.ncsl.org/research/environment-and-natural-resources/states-restrictions-on-new-nuclear-power-facility.aspx) | April 2026 | Public page; facts only | Which zones can get new reactors | `nuclear_sites.csv` |
+| Tests of other layouts of the 35 GW (`DEC-2026-12-23-03`) | December 24, 2026 | The project's own; the splits are this model's assumption | The "20 GW from the Midwest" and "Texas says no" tests | `ties_midwest20.csv`, `ties_notexas.csv` |
+| Regional check, `dossiers/clean-power/regional/bills.md` | December 23, 2026 | The project's own | Home electric bills by region and cleaner supply in the Mid-Atlantic, shown as that check's results | page data, by `gridsim/regional_bills.py` |
 | ReEDS hydropower and pumped storage supply curves; Oak Ridge conduit hydropower assessment, 2022 | See `etl/x1_new_hydro.py` | Public | The hydro test on the Sources page | `new_hydro.csv` |
 
 ## The research tables
