@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-delivery`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.29.0 (2026-12-23)
+
+The change calendar adds the regional grid design's two dated federal steps: FERC's rule requiring transmission providers outside the regional markets to join an independent interconnection plan, 12 months after the clean power and climate act (CLI-6A.04, `DEC-2026-12-23-02`), and the Texas offer's close at 18 months, when DOE moves uncommitted money and FERC reassigns the Texas-border transfer minimums (CLI-10.04, CLI-6A.01, `DEC-2026-12-23-01`, `-03`). With the act in 2029-30, both fall in 2031. No code or interface change.
+- **Results:** DOE and FERC's 2031 load has two more changes that are not major (other 1 to 3); major changes stay 2 and the flag stays raised. All 2031 offices together: other 36 to 38. Nothing else moves.
+
 ## 0.28.0 (2026-12-23)
 
 The change calendar's rows citing `dossiers/clean-power/5-delivery.md` follow its new line numbers, after the regional grid design's two timeline rows (`DEC-2026-12-23-02`, `-03`). No new events, and no code or interface change.
