@@ -30,13 +30,13 @@ OFF = dict(
     price=False, price_first=2031, price_repeal=None, price_scale=1.,
     ces=False, ces_first=2031, ces_2035=.80, ces_2040=1., ces_cap=40.,
     pps=False, pps_year=2040, ccs45q=False, capture=.75,     # share of CO2 a retrofit catches in practice (models/tools/energy/assumptions.csv)
-    gridlaw=False, gridlaw_gw=35., largeload=False, utilrules=False,
+    gridlaw=False, gridlaw_gw=35., ties='chosen', queue=False, largeload=False, flex_from=2030, utilrules=False,    # DEC-2026-12-23-01 to -04: the 35 GW layout, one queue outside grid operators, the Texas offer (taken as accepted), data centers bring clean supply or go first
     gridmoney=False, builder=False, builder_first=2037,
     delivery=False, delivery_lead=0, vehicles=False, heat=False, wx=False, certfix=False, refi=False,
-    queue_all=False, ties='nerc', dcflex=False, coal_idle=False, conn_extra=0.,     # ideas to test, none adopted: one queue in every region, a different list of ties, data centers turning down first, idle coal closing, faster connections
+    coal_idle=False, conn_extra=0., pjm_rule=True,     # tests, none adopted: idle coal closing, faster connections, the model without PJM's reserve requirement
     early_response=False,                        # developers and coal owners do not act on the plan before it is law
     demand='central', build='central', gas='central', capcost='central', linedelay=0)
-SWITCHES = ['baaja', 'staffing', 'credits', 'price', 'ces', 'pps', 'ccs45q', 'gridlaw', 'largeload', 'utilrules', 'gridmoney', 'builder', 'delivery', 'vehicles', 'heat', 'wx', 'certfix', 'refi']
+SWITCHES = ['baaja', 'staffing', 'credits', 'price', 'ces', 'pps', 'ccs45q', 'gridlaw', 'queue', 'largeload', 'utilrules', 'gridmoney', 'builder', 'delivery', 'vehicles', 'heat', 'wx', 'certfix', 'refi']
 
 
 def setting(**k):

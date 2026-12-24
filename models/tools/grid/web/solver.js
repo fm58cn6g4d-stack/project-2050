@@ -38,10 +38,11 @@ function build(sy, q, sh, C) {
   const hyr = rows(N*nc, i => [0, hb[i]]), prev = []; const firstOf = {}, lastOf = {}; sh.cyc.forEach((c, t) => { if (!(c in firstOf)) firstOf[c] = t; lastOf[c] = t; }); sh.cyc.forEach((c, t) => prev.push(t === firstOf[c] ? lastOf[c] : t-1));
   const nxt = []; prev.forEach((p, t) => nxt[p] = t);
   const col = (c, l, u, ent) => { cost.push(c*1e-3); lo.push(l*U); hi.push(u === INF ? INF : u*U); for (const [r, v] of ent) { ri.push(r); va.push(v); } st.push(ri.length); return cost.length-1; };
-  const ix = {p: [], v: [], u: [], h: [], f: [], c: [], d: []};
+  const ix = {p: [], v: [], x: [], u: [], h: [], f: [], c: [], d: []};
   for (const t of TT) for (let z = 0; z < N; z++) if (sy.cap[t][z] > .5) for (let i = 0; i < T; i++) { const k = z*T+i; ix.p.push([t, z, i, col(q.mc[t][k]*W[i], 0, q.cap[t][k], [[bal+k, 1]])]); }
   for (let z = 0; z < N; z++) for (let i = 0; i < T; i++) {
     const k = z*T+i; if (q.vre[k] > 0) ix.v.push([z, i, col(-.5*W[i], 0, q.vre[k], [[bal+k, 1]])]); ix.u.push([z, i, col(1e4*W[i], 0, Math.max(q.load[k], 0), [[bal+k, 1]])]); col(W[i], 0, INF, [[bal+k, -1]]);
+    if (nc === 1 && sy.flex?.[z] > .5) ix.x.push([z, i, col(300*W[i], 0, sy.flex[z], [[bal+k, 1]])]);      // interruptible data centers turn down in a storm week
     if (C.hcap[z] > 0) ix.h.push([z, i, col(0, Math.min(.35*q.hy[k], C.hcap[z]), C.hcap[z], [[bal+k, 1], [hyr+z*nc+sh.cyc[i], 1]])]);
   }
   C.links.forEach((l, j) => { const F = l.f+sy.link[j], R = l.r+sy.link[j]; for (let i = 0; i < T; i++) { const c = (l.h+.02)*W[i], a = bal+l.a*T+i, b = bal+l.b*T+i; if (F > 0) ix.f.push([j, i, 1, col(c, 0, F, [[a, -1], [b, 1-l.loss]])]); if (R > 0) ix.f.push([j, i, -1, col(c, 0, R, [[b, -1], [a, 1-l.loss]])]); } });
@@ -54,9 +55,9 @@ function build(sy, q, sh, C) {
 function solveGrid(highs, sy, sh, C) {
   const q = inputs(sy, sh, C), {ix, model} = build(sy, q, sh, C), {N, T} = q, m = highs.createModel(model); let x, status, y;
   try { m.setOption?.('output_flag', false); const r = m.run?.() ?? m.solve?.(); const s = m.getSolution(); x = s.colValue; y = s.rowDual; status = String(r?.status ?? m.getModelStatus?.() ?? ''); } finally { m.dispose ? m.dispose() : m[Symbol.dispose]?.(); }
-  const g = () => new Float64Array(N*T), o = {gen: {}, short: g(), vre: g(), hydro: g(), charge: g(), discharge: g(), flow: C.links.map(() => new Float64Array(T)), load: q.load, must: q.must, status, vars: model.numCols}; for (const t of TT) o.gen[t] = g(); let co2 = 0, cost = 0; const v = j => x[j]*1e3;
+  const g = () => new Float64Array(N*T), o = {gen: {}, short: g(), flexed: g(), vre: g(), hydro: g(), charge: g(), discharge: g(), flow: C.links.map(() => new Float64Array(T)), load: q.load, must: q.must, status, vars: model.numCols}; for (const t of TT) o.gen[t] = g(); let co2 = 0, cost = 0; const v = j => x[j]*1e3;
   for (const [t, z, i, j] of ix.p) { const a = v(j); o.gen[t][z*T+i] = a; co2 += a*q.co2[t][z]*sh.wt[i]; cost += a*q.mc[t][z*T+i]*sh.wt[i]; }
-  for (const [z, i, j] of ix.v) o.vre[z*T+i] = v(j); for (const [z, i, j] of ix.u) o.short[z*T+i] = v(j); for (const [z, i, j] of ix.h) o.hydro[z*T+i] = v(j); for (const [k, i, s, j] of ix.f) o.flow[k][i] += s*v(j); for (const [z, i, j] of ix.c) o.charge[z*T+i] += v(j); for (const [z, i, j] of ix.d) o.discharge[z*T+i] += v(j);
+  for (const [z, i, j] of ix.v) o.vre[z*T+i] = v(j); for (const [z, i, j] of ix.u) o.short[z*T+i] = v(j); for (const [z, i, j] of ix.x) o.flexed[z*T+i] = v(j); for (const [z, i, j] of ix.h) o.hydro[z*T+i] = v(j); for (const [k, i, s, j] of ix.f) o.flow[k][i] += s*v(j); for (const [z, i, j] of ix.c) o.charge[z*T+i] += v(j); for (const [z, i, j] of ix.d) o.discharge[z*T+i] += v(j);
   o.price = g(); for (let k = 0; k < N*T; k++) o.price[k] = y[k]*1e3/sh.wt[k % T]; o.co2 = co2/1e6; o.cost = cost/1e9; let a = 0, b = 0, vt = 0, vu = 0; for (let k = 0; k < N*T; k++) { const w = sh.wt[k % T]; a += o.short[k]*w; b += q.load[k]*w; vt += q.vre[k]*w; vu += o.vre[k]*w; } o.shortMWh = a; o.loadMWh = b; o.spill = vt-vu; o.vreAvail = q.vre; return o;
 }
 

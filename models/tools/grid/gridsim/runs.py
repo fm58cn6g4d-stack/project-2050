@@ -4,7 +4,7 @@ import sys, os, json, time, itertools, hashlib, numpy as np
 from multiprocessing import get_context
 from .base import RAW
 from . import policy as PO
-OUT = RAW+'/runs3'; os.makedirs(OUT, exist_ok=True); VERSION = hashlib.sha256(b''.join(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), f), 'rb').read() for f in ('gridsim/base.py', 'gridsim/world.py', 'gridsim/policy.py', 'gridsim/lines.py', 'gridsim/sim.py', 'gridsim/lp.py', 'data/assumptions.csv', 'data/links.csv', 'data/nerc_minimum.csv', 'data/research/transmission_projects.csv'))).hexdigest()[:12]   # which code and data made a run
+OUT = RAW+'/runs4'; os.makedirs(OUT, exist_ok=True); VERSION = hashlib.sha256(b''.join(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), f), 'rb').read() for f in ('gridsim/base.py', 'gridsim/world.py', 'gridsim/policy.py', 'gridsim/lines.py', 'gridsim/sim.py', 'gridsim/lp.py', 'gridsim/adequacy.py', 'data/pjm_accreditation.csv', 'data/pjm_requirement.csv', 'data/ties_alternative.csv', 'data/ties_notexas.csv', 'data/ties_midwest20.csv', 'data/assumptions.csv', 'data/links.csv', 'data/nerc_minimum.csv', 'data/research/transmission_projects.csv'))).hexdigest()[:12]   # which code and data made a run
 SW = PO.SWITCHES
 key = lambda on: '+'.join(s for s in SW if s in on) or 'none'
 
@@ -13,7 +13,7 @@ def scenario(on=(), **kw): return PO.setting(**{**{'baaja': False}, **{s: PO.ON[
 
 
 def catalog():
-    base = {'current': scenario(['baaja']), 'plan': scenario(SW), 'prebaaja': scenario([])}; NOOP = ('largeload', 'certfix'); pol = [s for s in SW if s != 'baaja' and s not in NOOP]; ACT = [s for s in SW if s not in NOOP]   # the two money-only policies change no plant or line
+    base = {'current': scenario(['baaja']), 'plan': scenario(SW), 'prebaaja': scenario([])}; NOOP = ('certfix',); pol = [s for s in SW if s != 'baaja' and s not in NOOP]; ACT = [s for s in SW if s not in NOOP]   # the money-only policy changes no plant or line
     singles = {f'cl+{s}': scenario(['baaja', s]) for s in pol}; singles.update({f'plan-{s}': scenario([q for q in SW if q != s]) for s in ACT})
     pairs = {f'cl+{a}+{b}': scenario(['baaja', a, b]) for a, b in itertools.combinations(pol, 2)}; pairs.update({f'plan-{a}-{b}': scenario([q for q in SW if q not in (a, b)]) for a, b in itertools.combinations(ACT, 2)})
     # Policies that move the results most. A pair is run when at least one of the two is here and the other is too, or when it is a case worth showing; the rest are left out
@@ -24,10 +24,10 @@ def catalog():
     for k, v in V.items():
         for x in (v if isinstance(v, list) else [v]): var[f'plan~{k}={x}'] = scenario(SW, **{k: x})
     var['plan~ces=70/90'] = scenario(SW, ces_2035=.70, ces_2040=.90); var['cl~staffing=E'] = scenario(['baaja'], staffing='E'); var['plan-credits~price_repeal=2033'] = scenario([q for q in SW if q != 'credits'], price_repeal=2033)
-    # changes tested on top of the plan: dec23 is Espen's December 23 answers on the regional design (not yet in the specification), in parts and together; the rest are ideas. Half of new data centers' use turns down, as in that design's own check
-    I = dict(queue_all=dict(queue_all=True), ties35=dict(ties='best'), dcflex50=dict(dcflex=True, sens={'dc_flex_share': 'high'}), dec23=dict(queue_all=True, ties='best', dcflex=True, sens={'dc_flex_share': 'high'}), conn2=dict(conn_extra=.02), conn4=dict(conn_extra=.04), conn6=dict(conn_extra=.06), connm2=dict(conn_extra=-.02))
+    # changes tested on top of the plan, none adopted: Texas turning the offer down, 20 GW from the Midwest to the Mid-Atlantic, turn-down for all new data center use or for sites connecting now, and faster or slower connections
+    I = dict(notexas=dict(ties='notexas'), midwest20=dict(ties='midwest20'), flexall=dict(sens={'dc_flex_share': 'high'}), flexnow=dict(flex_from=2026), flexnowall=dict(flex_from=2026, sens={'dc_flex_share': 'high'}), conn2=dict(conn_extra=.02), conn4=dict(conn_extra=.04), conn6=dict(conn_extra=.06), connm2=dict(conn_extra=-.02))
     for k, v in I.items(): var[f'plan~idea={k}'] = scenario(SW, **v)
-    for k in ('conn4', 'queue_all'): var[f'cl~idea={k}'] = scenario(['baaja'], **I[k])
+    var['cl~idea=conn4'] = scenario(['baaja'], **I['conn4']); var['plan~before_dec23'] = scenario([q for q in SW if q not in ('queue', 'largeload')], ties='nerc'); var['plan~demand=pjm'] = scenario(SW, demand='pjm'); var['cl~demand=pjm'] = scenario(['baaja'], demand='pjm'); var['plan~pjm_rule=off'] = scenario(SW, pjm_rule=False); var['plan~demand=pjm+flexnowall'] = scenario(SW, demand='pjm', **I['flexnowall'])
     R = {}
     for b, on in (('current', ['baaja']), ('plan', SW)):
         for k in ('demand', 'gas', 'capcost', 'build'):
@@ -86,12 +86,12 @@ def one(a):
     timed(float(os.environ.get('GRID_SIMPLEX', 100)))
     name, p = a; f = f'{OUT}/{name.replace("/", "_")}.json'; t = time.time()
     try:
-        from . import sim; sim.BASIS.clear(); q = RAW+'/plan_ckpt3.npz' if name == 'plan' and os.path.exists(RAW+'/plan_ckpt3.npz') else parent(name)
+        from . import sim; sim.BASIS.clear(); q = RAW+'/plan_ckpt4.npz' if name == 'plan' and os.path.exists(RAW+'/plan_ckpt4.npz') else parent(name)
         if q: z = np.load(q); sim.BASIS.update({k[1:]: (z['c'+k[1:]], z['r'+k[1:]]) for k in z.files if k[0] == 'c'})
         pair = name.count('+') == 2 or name.count('-') == 2 and '~' not in name; s = sim.Sim(p, years=sim.w.YEARS[:12] if pair else None, log=os.environ.get('GRID_LOG') == '1')
         for i, y in enumerate(s.years):
             s.year(y, y-(s.years[i-1] if i else 2025))
-            if name == 'plan': np.savez_compressed(f'{RAW}/plan_ckpt3', **{f'c{k}': b[0] for k, b in s.bases.items() if b is not None}, **{f'r{k}': b[1] for k, b in s.bases.items() if b is not None})   # keep the long run's progress
+            if name == 'plan': np.savez_compressed(f'{RAW}/plan_ckpt4', **{f'c{k}': b[0] for k, b in s.bases.items() if b is not None}, **{f'r{k}': b[1] for k, b in s.bases.items() if b is not None})   # keep the long run's progress
         json.dump(pack(s), open(f+'.tmp', 'w'), separators=(',', ':')); os.replace(f+'.tmp', f)
         if name.count('+')+name.count('-')+name.count('?')+name.count('~') <= 1: os.makedirs(OUT+'/basis', exist_ok=True); np.savez_compressed(f'{OUT}/basis/{name.replace("/", "_")}', **{f'c{k}': b[0] for k, b in s.bases.items() if b is not None}, **{f'r{k}': b[1] for k, b in s.bases.items() if b is not None})
         o = s.out[2035]; return name, round(time.time()-t), round(o['clean_share'], 3), round(float(o['co2'].sum()))

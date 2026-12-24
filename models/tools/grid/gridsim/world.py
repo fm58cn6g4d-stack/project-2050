@@ -121,14 +121,23 @@ _d = _dc.set_index('state'); _c0 = [c for c in _d.columns if c.startswith('twh')
 DC0 = np.array([float(_d[_c0].get(ST[z], 0))*_split.get(z, 1) for z in ZS]); DCG = np.array([(max(float(_d.projected_twh_2030_high.get(ST[z], 0))-float(_d[_c0].get(ST[z], 0)), 0)+.3*float(_d[_c0].get(ST[z], 0)))*_split.get(z, 1) for z in ZS]); DC0 /= DC0.sum(); DCG /= DCG.sum()
 
 
-def dc_zone(y, which='central'): return (dc_twh(2024)*DC0+max(dc_twh(y, which)-dc_twh(2024), 0)*DCG)*1e6
+def dc_zone(y, which='central'):
+    if which == 'pjm': return dc_zone(y)+pjm_extra(y)
+    return (dc_twh(2024)*DC0+max(dc_twh(y, which)-dc_twh(2024), 0)*DCG)*1e6
+
+
+def pjm_extra(y):
+    """The test case 'PJM's own forecast': more data centers in the Mid-Atlantic until the peak meets PJM's 2026 forecast on today's law."""
+    from . import adequacy as AD
+    if y < 2030: return np.zeros(NZ)
+    L = demand(y, PO.CURRENT)[0][AD.PJ].sum(0).max(); q = DCG*AD.PJ; return max(AD.pjm_peak(y)/AD.scale()-L, 0)*8760*q/q.sum()
 
 
 _pop = pd.read_csv(REEDS+'/load/EIA_loadbystate.csv'); _rs = E25/E25.sum()
 _hdd = np.stack([np.maximum(17-temps(y), 0).mean(1) for y in (2018, 2019, 2020)]).mean(0); HP_Z = _rs*_hdd**1.0; HP_Z /= HP_Z.sum()
 _cop = lambda t: np.clip(1.7+.065*(t+8), 1.3, 4.2); _hl = np.maximum(17-TEMP, 0)/_cop(TEMP); HP_S = _hl/np.maximum((_hl[:, :NR]@WT)[:, None], 1e-9)          # heat pump use follows temperature, with efficiency falling in the cold
 _hod = np.tile(np.arange(8)*3+1, NT//8); _ev = np.array([1.35, 1.25, .8, .65, .75, .85, 1.15, 1.2]); EV_S = np.tile(_ev/_ev.mean(), NT//8)/8760                                      # assumption: mostly evening and overnight charging, about 30% managed
-BASEG = lambda w: float(DR['base_load_growth']['value' if w == 'central' else w])
+BASEG = lambda w: float(DR['base_load_growth']['value' if w in ('central', 'pjm') else w])
 
 
 def demand(y, p):

@@ -4,7 +4,7 @@ unit's owner looks at the year's prices and decides to run, give notice, convert
 No foresight beyond the known carbon price path in new gas plants' costs. Money: 2025 dollars."""
 import sys, time, json, numpy as np, pandas as pd
 from .base import *
-from . import world as w, policy as PO, lines as LN
+from . import world as w, policy as PO, lines as LN, adequacy as AD
 from .lp import LP
 R = slice(0, w.NR); S = slice(w.NR, w.NT); T = w.NT; WTA = w.WT_ALL
 CREW = dict(solar=1., wind=1.15, offwind=2.5, batt=.35, gascc=.7, gasct=.35, gasccs=1.6, nuclear=5., geo=2.5, ldes=.6, dc=.9, line=5.)      # solar-equivalent GW per GW built; lines per 1,000 miles (labeled assumption)
@@ -24,7 +24,7 @@ BASIS = {}      # starting points from the current-law run, by year
 
 class Sim:
     def __init__(s, p, years=None, log=False, over=None):
-        s.p = {**PO.OFF, **p}; s.years = years or w.YEARS; s.log = log; s.a = {k: (float(v['value']) if p.get('sens', {}).get(k) is None else float(v[p['sens'][k]])) for k, v in w.ROWS.items()} if 'sens' in p else {k: float(v['value']) for k, v in w.ROWS.items()}
+        s.ret = w.THERM.ret.values.copy(); s.p = {**PO.OFF, **p}; s.years = years or w.YEARS; s.log = log; s.a = {k: (float(v['value']) if p.get('sens', {}).get(k) is None else float(v[p['sens'][k]])) for k, v in w.ROWS.items()} if 'sens' in p else {k: float(v['value']) for k, v in w.ROWS.items()}
         s.phi = PO.permit_effect(p); s.staff = PO.staff_index(p); s.ccs_early = np.zeros(NZ); s.new = {t: np.zeros(NZ) for t in ('gascc', 'gasct', 'gasccs', 'nuclear', 'geo', 'ldes')}
         s.bp = np.zeros(NZ); s.be = np.zeros(NZ); s.vnew = np.zeros(len(w.BINS)); s.vcred = np.zeros(len(w.BINS)); s.pipe = {t: np.zeros(NZ) for t in ('wind', 'solar', 'offwind', 'gascc', 'gasct')}
         s.addf = np.zeros(len(LK)); s.coal = w.COAL.copy(); s.coal['state'] = 'run'; s.coal['close'] = np.nan; s.coal['why'] = ''; s.coal['neg'] = 0; s.coal['margin'] = np.nan; s.coal['ccs_on'] = np.nan; s.coal['conv'] = False; s.coal['idle'] = 0.; s.coal['hist'] = [[] for _ in range(len(s.coal))]
@@ -79,7 +79,7 @@ class Sim:
             if not s.add_line(k, kind, mw, cost, mi, y, phi, f'price gap pays {bc:.1f} times its yearly cost'): continue
             n[kind] = n.get(kind, 0)+1; busy[k] = busy.get(k, 0)+mw
         if p['gridlaw'] and y >= 2030:   # CLI-6A.01: regions must file lines that reach NERC's 35 GW; started in thirds over 2030-2032 whether or not price gaps pay
-            nm = pd.read_csv(DATA+('/nerc_minimum.csv' if p['ties'] == 'nerc' else '/ties_alternative.csv')); nm['k'] = [tuple(sorted((str(a), str(b)))) for a, b in zip(nm.zone_a, nm.zone_b)]; nm = nm[nm.zone_a.notna()].groupby('k', sort=False).agg(mw=('mw', 'max'), zone_a=('zone_a', 'first'), zone_b=('zone_b', 'first')).reset_index(); frac = min(1., (y-2029)/3)
+            nm = pd.read_csv(DATA+{'nerc': '/nerc_minimum.csv', 'chosen': '/ties_alternative.csv', 'notexas': '/ties_notexas.csv', 'midwest20': '/ties_midwest20.csv'}[p['ties']]); nm['k'] = [tuple(sorted((str(a), str(b)))) for a, b in zip(nm.zone_a, nm.zone_b)]; nm = nm[nm.zone_a.notna()].groupby('k', sort=False).agg(mw=('mw', 'max'), zone_a=('zone_a', 'first'), zone_b=('zone_b', 'first')).reset_index(); frac = min(1., (y-2029)/3)
             for i, r in nm[nm.zone_a.notna()].iterrows():
                 x, z = ZI[r.zone_a], ZI[r.zone_b]; k = LN.KD.get((min(x, z), max(x, z)))
                 if k is None or i/len(nm) > frac or ('min', i) in s.paid: continue
@@ -111,7 +111,7 @@ class Sim:
         crew = grow(g('crew_2025'), g('crew_growth'), g('crew_growth_plan'), tr); eq = grow(g('equip_2025'), g('equip_growth'), g('equip_growth_plan'), 2028-p['delivery_lead'])
         turb = g('turbine_2027')*(1+g('turbine_growth'))**(min(y, 2040)-2027); wind = g('wind_max_2026')*(1+g('wind_growth'))**max(0, min(y, 2040)-2029)
         rto = np.array([1. if r in ('CAISO', 'ISONE', 'MISO', 'NYISO', 'PJM', 'SPP') else 0. if r == 'ERCOT' else g('conn_baaja_other') for r in w.REG]); full = np.ones(w.NG)      # section 2106 covers grid-operator regions; Texas is outside the law
-        reach = lambda q: np.where((full > 0) & p['queue_all'] & (q >= 2031) & (np.array(w.REG) != 'ERCOT'), 1., rto)*(1. if q >= 2030 else .25)
+        reach = lambda q: np.where((full > 0) & p['queue'] & (q >= 2032) & (np.array(w.REG) != 'ERCOT'), 1., rto)*(1. if q >= 2030 else .25)
         cg = lambda q: g('conn_growth_law')+(p['conn_extra'] if q >= 2029 else 0)+g('conn_growth_baaja')*s.phi[q]*reach(q)+(g('conn_growth_money') if p['gridmoney'] and 2031 <= q <= 2040 else 0)+(g('conn_growth_util') if p['utilrules'] and q >= 2031 else 0)
         f = 1.
         for q in range(2027, y+1): f *= 1+cg(q)*(1 if q <= 2040 else .3)*bl
@@ -137,7 +137,7 @@ class Sim:
         fwd = LK.mw_fwd.values+s.addf; rev = LK.mw_rev.values+s.addf
         c = s.coal; live = (c.state.eq('run') | c.state.eq('notice')) & ~(c.close <= y+.5) | c.state.eq('ccs')
         newly = (c.state.isin(['run', 'notice'])) & (c.close <= y+.5); c.loc[newly, 'state'] = 'closed'; mwc = c[newly & ~c.conv].groupby('z').mw.sum().reindex(range(NZ)).fillna(0).values; s.reuse += mwc; s.closed_now = c[newly]
-        co = c[live & ~c.state.eq('ccs')]; m = LP(); G = []; av = w.AV; hu = lambda t: w.THERM[(w.THERM.ret > y)]
+        co = c[live & ~c.state.eq('ccs')]; m = LP(); G = []; av = w.AV; hu = lambda t: w.THERM[(s.ret > y)]
         th = hu(0).groupby(['z', 'grp']).mw.sum()
         def add(z, tech, cap, hr, co2, fuel, av_, name, vom, minl=0., cc=None, new=None, capt=0.): G.append(dict(z=z, tech=tech, cap=cap, mc=hr*(fuel+co2*(1-capt)*sc[z])+vom, av=av_, name=name, hr=hr, co2=co2*(1-capt), minl=minl, new=new, capt=capt, fuel=fuel, t45=0.))
         for r in w.OLD.itertuples(): t = w.TG[r.grp]; add(r.z, t, th.get((r.z, r.grp), 0.), r.hr, .05291 if t != 'oil' else .0742, gp[r.z] if t != 'oil' else np.full(T, 16.6), av[t][r.z], r.grp, w.VOM[t])
@@ -186,7 +186,8 @@ class Sim:
         r_ = m.rows('dur', (NZ,), -np.inf, 0); m.add(r_, ne_, 1.); m.add(r_, np_, -8.); r_ = m.rows('durmin', (NZ,), 0, np.inf); m.add(r_, ne_, 1.); m.add(r_, np_, -2.)
         # data centers can be made to wait
         dcnew = np.maximum(dc-w.dc_zone(2026, p['demand']), 0)/8760; dw = m.var('dcwait', (NZ,), 0, dcnew, a['dc_defer_usd_mw']+45*8760)
-        fl = m.var('dcflex', (NZ, w.NS), 0, (a['dc_flex_share'] if p['dcflex'] and y >= 2030 else 0.)*dcnew[:, None], 300.)
+        flexmw = (a['dc_flex_share'] if p['largeload'] and y >= 2030 else 0.)*np.maximum(dc-w.dc_zone(p['flex_from'], p['demand']), 0)/8760      # only sites that connect after the act
+        fl = m.var('dcflex', (NZ, w.NS), 0, flexmw[:, None], 300.)
         # variables: dispatch
         ng = len(G); zg = np.array([g['z'] for g in G]); capm = np.stack([g['cap']*g['av'] for g in G]); mc = np.stack([np.broadcast_to(g['mc'], (T,)) for g in G]); isnew = np.array([g['new'] is not None for g in G]); WW = WTA[None, :]
         pv = m.var('p', (ng, T), 0, np.where(isnew[:, None], np.inf, capm), mc*WW); rr = m.rows('newcap', (int(isnew.sum()), T), -np.inf, capm[isnew]); idx = np.where(isnew)[0]; m.add(rr, pv[idx], 1.) if len(idx) else None
@@ -215,6 +216,20 @@ class Sim:
             if not fx:
                 k = m.rows('bpow', (nz, T), -np.inf, P0[:, None]); m.add(k, ch, 1.); m.add(k, di, 1.); m.add(k, np_[:, None], -1.); k = m.rows('bene', (nz, T), -np.inf, E0[:, None]); m.add(k, so, 1.); m.add(k, ne_[:, None], -1.)
         ld = m.var('ld', (NZ, w.NS), 0, np.inf, .5); k = m.rows('ldp', (NZ, w.NS), -np.inf, s.new['ldes'][:, None]*.95); m.add(k, ld, 1.); m.add(k, nt['ldes'][:, None], -.95); m.add(bal[:, w.NR:], ld, 1.)   # 100 hours covers a two-day event
+        # PJM's reserve requirement: rated plants, storage and turn-down must cover the peak times PJM's factor, or the shortage carries the auction's price
+        rt = AD.rating(y); PJ = AD.PJ; fac = AD.factor(y)*AD.scale(); ucap = {}
+        def rated(t, v): ucap[t] = ucap.get(t, 0.)+float(v)
+        for g in G:
+            if PJ[g['z']]: rated(g['tech'], g['cap']*rt[g['tech']])
+        rated('nuclear', (nu+s.new['nuclear'])[PJ].sum()*rt['nuclear']); rated('water', (w.HCAP+ph)[PJ].sum()*AD.WATER); rated('ldes', s.new['ldes'][PJ].sum()*rt['ldes']); rated('dr', AD.DR*rt['dr']); rated('other', AD.OTHER); rated('datacenters', flexmw[PJ].sum()*rt['dr'])
+        for t in ex_v: rated(t, ex_v[t][PJ].sum()*rt[t])
+        pb_ = PJ[B.z.values]; [rated(t, s.vnew[pb_ & (B.tech.values == t)].sum()*rt[t]) for t in ex_v]; edge = PJ[ia] != PJ[ib]; rated('links', s.addf[edge].sum()*a['pjm_link_credit'])
+        want = fac*(L_/mul)[PJ].sum(0).max(); on_ = p['pjm_rule'] and y >= 2027; j4, j8 = rt['battery4'], (rt['battery8']-rt['battery4'])/4; zp = np.where(PJ)[0]
+        b1 = m.var('pjm_batt', (1,), 0, AD.storage_room(y)*j4, 0.); b2 = m.var('pjm_batt_more', (1,), 0, np.inf, 0.); sh_ = m.var('pjm_short', (1,), 0, np.inf, a['pjm_price_cap'] if y < 2030 else a['pjm_price'])
+        k = m.rows('pjm_b4', (1,), -np.inf, eb0[PJ].sum()*j4/4); m.add(k, b1, 1.); m.add(k, b2, 1.); m.add(np.full(len(zp), k[0]), ne_[zp], -j4/4)
+        k = m.rows('pjm_b8', (1,), -np.inf, nb0[PJ].sum()*(j4-4*j8)+eb0[PJ].sum()*j8); m.add(k, b1, 1.); m.add(k, b2, 1.); m.add(np.full(len(zp), k[0]), np_[zp], -(j4-4*j8)); m.add(np.full(len(zp), k[0]), ne_[zp], -j8)
+        k = m.rows('pjm', (1,), want-sum(ucap.values()) if on_ else -np.inf, np.inf); m.add(k, b1, 1.); m.add(k, b2, .5); m.add(k, sh_, 1.); i_ = np.where(pb_)[0]; m.add(np.full(len(i_), k[0]), n[i_], np.array([rt[t] for t in B.tech.values[i_]])*(ub[i_] > 0)); m.add(np.full(len(zp), k[0]), dw[zp], fac)
+        for t in ('gascc', 'gasct', 'gasccs', 'nuclear', 'ldes'): m.add(np.full(len(zp), k[0]), nt[t][zp], rt[t])
         # limits shared by the whole country
         lm = s.line_work(y)/1e3; dcg = (dc-w.dc_zone(max(y-1, 2025), p['demand'])).sum()/8760*1.25; used = dict(crew=CREW['line']*lm*1e3+CREW['dc']*dcg, equip=EQUIP['line']*lm*1e3+EQUIP['dc']*dcg); PB = dict(solar=got['solar'].sum(), wind=got['wind'].sum(), offwind=got['offwind'].sum(), batt=bp.sum(), gascc=got['gascc'].sum(), gasct=got['gasct'].sum())
         s.usedlim = {}
@@ -267,7 +282,7 @@ class Sim:
         gz['bio'] = w.MUST['bio'].sum(1)*730.5/1e6; gz['other'] = w.MUST['other'].sum(1)*730.5/1e6; gz['solar'] = gz['solar']+w.MUST['csp'].sum(1)*730.5/1e6
         capz = {t: ex_v[t]+0. for t in ex_v}
         for i, r in enumerate(B.itertuples()): capz[r.tech][r.z] += s.vnew[i]
-        TT = w.THERM[w.THERM.ret > y].groupby(['tech', 'z']).mw.sum(); fr = lambda t: TT[t].reindex(range(NZ)).fillna(0).values if t in TT.index.get_level_values(0) else np.zeros(NZ)
+        TT = w.THERM[s.ret > y].groupby(['tech', 'z']).mw.sum(); fr = lambda t: TT[t].reindex(range(NZ)).fillna(0).values if t in TT.index.get_level_values(0) else np.zeros(NZ)
         capz.update(coal=co.groupby('z').mw.sum().reindex(range(NZ)).fillna(0).values+cx[cx.ccs_on > y].groupby('z').mw.sum().reindex(range(NZ)).fillna(0).values, coalccs=cx[cx.ccs_on <= y].groupby('z').mw.sum().reindex(range(NZ)).fillna(0).values*(1-.307), gascc=fr('gascc')+s.new['gascc']+s.pipe['gascc'], gasct=fr('gasct')+s.new['gasct']+s.pipe['gasct'], gasst=fr('gasst')+conv.groupby('z').mw.sum().reindex(range(NZ)).fillna(0).values, oil=fr('oil'), nuclear=nu+s.new['nuclear'], geo=s.new['geo'].copy(), gasccs=s.new['gasccs'].copy(), battery=nb0+bnp, ldes=s.new['ldes'].copy(), hydro=w.HCAP, psh=ph)
         # value of moving one more megawatt on each corridor, $/MW-year: price gap less losses and trading cost, both directions
         gap = lambda x, z_, l_: np.maximum(pr[z_]*(1-l_)-pr[x]-LK.hurdle.values[:, None], 0); vlink = (gap(ia, ib, ls)+gap(ib, ia, ls))[:, R]@w.WT+(np.minimum(np.maximum(price[ib]*(1-ls)-price[ia], 0), 15e3)+np.minimum(np.maximum(price[ia]*(1-ls)-price[ib], 0), 15e3))[:, S].sum(1)
@@ -279,6 +294,9 @@ class Sim:
         for t in ('wind', 'solar', 'offwind'):
             if got[t].sum() > 0 and y <= 2030: s.cohort.append((y, y+10, sum(got[t][z]*(w.CF[t][w.z_col(t, z, 0)][R]@w.WT)*w.RAT.get((t, ZS[z]), .85) for z in range(NZ) if got[t][z] > 0)*PTC/1e9, -1))
         itc_ = .30*((bnp.sum()+bp.sum())*cap_('batt_p')+(bne.sum()+be.sum())*cap_('batt_e'))*max(cs['batt'], 0)+sum(.30*NT_[t].sum()*cap_(t)*max(cs[t], 0) for t in ('nuclear', 'geo', 'ldes')); O['credits_bn'] = sum(v for a0, a1, v, _ in s.cohort if a0 <= y < a1)+itc_/1e9/yr
+        for t in ('gascc', 'gasct', 'gasccs', 'nuclear', 'ldes'): rated(t, NT_[t][PJ].sum()*rt[t])
+        for t in ex_v: rated(t, addv[t][PJ].sum()*rt[t])
+        ucap['battery'] = float(g_('pjm_batt')[0]+.5*g_('pjm_batt_more')[0]); need_ = want-fac*float(g_('dcwait')[PJ].sum()); have_ = sum(ucap.values()); s.pjmv = float(m.dual('pjm')[0]) if on_ else 0.; O['pjm'] = dict(need=need_, have=have_, short=max(need_-have_, 0.), peak=need_/AD.factor(y), price=s.pjmv, parts=ucap)
         s.dcprev = float(g_('dcwait').sum()); acpv = float(g_('acp')[0])*1e3; cl = (gz['wind']+gz['solar']+gz['offwind']+gz['hydro']+gz['nuclear']+gz['geo']+.9*gz['gasccs']+(CAP if CAP >= .9 else 0)*gz['coalccs']).sum(); allg = sum(v.sum() for v in gz.values()); O['clean_share'] = cl/allg
         capval = price[:, S].sum(1); stress_uns = g_('uns')[:, S]
         load_twh = (tot-g_('dcwait')*8760)/1e6
@@ -294,7 +312,8 @@ class Sim:
         O['aid_bn'] = (sum(v for a0, a1, v, _ in s.cohort if a0 <= y < a1)*1e9+s.itc_yr+s.grid_yr)/1e9      # what credits and grid money take off customers' yearly costs; investment credits spread over 20 years
         O['cost'] = s.costs(y, O, capz, cap_, a, cp); O['q45_bn'] = float(sum(e_[i]*G[i]['hr']*(.05291 if G[i]['tech'] == 'gasccs' else .0957)*G[i]['capt']*G[i]['t45'] for i in range(ng) if G[i]['capt'])/1e9); O['grid_public_bn'] = (.25*sum((l.get('cost') or l['miles']*4e6) for l in s.lines if l.get('done') and l.get('start') and 2030 <= l['start'] <= 2039 and y-yr < l['done'] <= y+.5)/1e9/yr if p['gridmoney'] else 0.); qz = np.zeros(NZ); [qz.__setitem__(G[i]['z'], max(qz[G[i]['z']], G[i]['t45'])) for i in range(ng) if G[i]['tech'] == 'gasccs']; O['q45g'] = qz*(s.ccs_early.sum()/max(s.new['gasccs'].sum(), 1.) if y > 2037 else 1.); O['q45c'] = float(max([g['t45'] for g in G if g['tech'] == 'coalccs'], default=0.)); O['gas_leak'] = gasuse*1e6*.0189*.022*1.0/1e6     # million tons of methane at a 2.2% leak rate (assumption); 18.9 kg of methane in a million Btu
         if y <= 2029: s.share29 = O['clean_share']
-        s.O = O; s.pr = pr; s.price = price
+        s.O = O; s.pr = pr; s.price = price; yn = next((q for q in s.years if q > y), y+1)
+        if s.pjmv > a['pjm_keep_price']: s.ret[AD.PJ[w.THERM.z.values] & (s.ret > y) & (s.ret <= yn)] = yn+1      # an old gas or oil unit in the Mid-Atlantic stays while the auction pays well above its upkeep
         gasref = s.__dict__.setdefault('gas0', gasuse); s.gasmult = float(np.clip((gasuse/ (gasref*interp_ref(y)))**.25, .85, 1.35))      # gas prices move with the power sector's own use (elasticity 0.25 against AEO's path; assumption)
         # connections used by reuse
         useN = np.zeros(NZ); np.add.at(useN, B.z.values, nn); useN += sum(NT_[t]*CONN_W[t] for t in nt)+.5*bnp; ug = np.zeros(w.NG); np.add.at(ug, w.RI, useN); over = np.maximum(ug-np.maximum(lim['conn']*yr-preg, 0), 0)/.8; tot_ = np.zeros(w.NG); np.add.at(tot_, w.RI, s.reuse); s.reuse = s.reuse*(1-np.minimum(over/np.maximum(tot_, 1e-6), 1))[w.RI]*.85**yr
@@ -329,7 +348,7 @@ class Sim:
     def coal_decide(s, y, step, sc, capval):
         p, a, c = s.p, s.a, s.coal; pr = s.pr; run = c.state.isin(['run', 'notice']); nxt = y+step
         z = c.z.values; mc = (c.hr*(c.fuel_usd*(1+.002*(y-2025))+c.co2r*sc[z])+a['vom_coal']).values; av = w.AV['coal'][z]; spread = pr[z]-mc[:, None]
-        day = lambda x: x.reshape(len(c), -1, 8); d = np.maximum(spread, 0)*1.; lo = np.where(spread < 0, spread*a['coal_min_load'], spread); dd = np.maximum(day(lo*av).sum(2), 0); en = dd[:, :w.NR//8]@w.WT[::8]/1e3; cv = (s.price[z]*av)[:, S].sum(1)/1e3-0; cv = np.minimum(cv, 200.)
+        day = lambda x: x.reshape(len(c), -1, 8); d = np.maximum(spread, 0)*1.; lo = np.where(spread < 0, spread*a['coal_min_load'], spread); dd = np.maximum(day(lo*av).sum(2), 0); en = dd[:, :w.NR//8]@w.WT[::8]/1e3; cv = (s.price[z]*av)[:, S].sum(1)/1e3-0; cv = np.minimum(cv+np.where(AD.PJ[z], max(s.pjmv, 0.)*AD.rating(y)['coal']/1e3, 0.), 200.)
         mar = en+cv-s.fom(c, y).values; c['margin'] = mar; c['en'] = en; c['cv'] = cv; stick = c.kind.map(dict(merchant=0., iou=a['coal_stick_iou'], public=a['coal_stick_public'])).values.copy(); refi = p['refi'] and y >= 2029
         if refi: stick = np.where(c.kind.eq('merchant'), stick, np.minimum(stick, a['coal_stick_refi']))
         bad = mar < -stick; c['neg'] = np.where(bad, c.neg+step, 0); need = 2; held = y < a['hold_until']; tight = capval[z]/1e3 > 170

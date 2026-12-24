@@ -1,0 +1,9 @@
+region,from_region,mw,zone_a,zone_b,note
+Mid-Atlantic,Midwest,12000,IN,OH,"Test: Texas turns the offer down and its 20 GW moves, mostly to Midwest-Mid-Atlantic-New York (DEC-2026-12-23-03). The split is this model’s assumption"
+Mid-Atlantic,Midwest,8000,IL_MISO,IL_PJM,"Test: Texas turns the offer down and its 20 GW moves, mostly to Midwest-Mid-Atlantic-New York (DEC-2026-12-23-03). The split is this model’s assumption"
+New York,Mid-Atlantic,6000,NJ,NY_NYCLI,"Test: Texas turns the offer down and its 20 GW moves, mostly to Midwest-Mid-Atlantic-New York (DEC-2026-12-23-03). The split is this model’s assumption"
+Florida,Southeast,2200,FL,GA,"Test: Texas turns the offer down and its 20 GW moves, mostly to Midwest-Mid-Atlantic-New York (DEC-2026-12-23-03). The split is this model’s assumption"
+Plains,Mountain,3000,CO,KS,"Test: Texas turns the offer down and its 20 GW moves, mostly to Midwest-Mid-Atlantic-New York (DEC-2026-12-23-03). The split is this model’s assumption"
+Carolinas,Southeast,1000,GA,SC,"Test: Texas turns the offer down and its 20 GW moves, mostly to Midwest-Mid-Atlantic-New York (DEC-2026-12-23-03). The split is this model’s assumption"
+Carolinas,Mid-Atlantic,1000,NC,VA_W,"Test: Texas turns the offer down and its 20 GW moves, mostly to Midwest-Mid-Atlantic-New York (DEC-2026-12-23-03). The split is this model’s assumption"
+Mountain,California,800,CA_N,NV,"Test: Texas turns the offer down and its 20 GW moves, mostly to Midwest-Mid-Atlantic-New York (DEC-2026-12-23-03). The split is this model’s assumption"

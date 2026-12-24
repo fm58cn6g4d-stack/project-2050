@@ -1,6 +1,6 @@
 /* Start-up, navigation, the year control and the tour. */
 {
-const TABS = [['map', 'Map'], ['interactions', 'How policies interact'], ['ideas', 'Changes to test'], ['week', 'A week'], ['sure', 'How sure'], ['design', 'Design your own'], ['about', 'What it found']];
+const TABS = [['map', 'Map'], ['interactions', 'How policies interact'], ['midatlantic', 'Mid-Atlantic shortage'], ['ideas', 'Changes to test'], ['week', 'A week'], ['sure', 'How sure'], ['design', 'Design your own'], ['about', 'What it found']];
 const bar = (t, v) => { $('#loadtext').textContent = t; if (v != null) $('#loadbar').value = v; };
 let seq = 0;
 async function changed(focus) {
@@ -13,7 +13,7 @@ function changedSel() { mainPanel(); draw(); if (innerWidth <= 1080) { $('#v-map
 Object.assign(window, {changed, select, changedSel, setYear});
 async function route() {
   const h = (location.hash.slice(1).split('-')[0]) || 'map', k = TABS.some(t => t[0] === h) ? h : 'map'; $$('.view').forEach(v => v.hidden = v.id !== 'v-'+k); $$('#tabs a').forEach(a => a.dataset.k === k ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')); $('#tabs a[aria-current]')?.scrollIntoView({block: 'nearest', inline: 'nearest'}); tip(); if (k !== 'map') { play(false); scrollTo(0, 0); }
-  if (k === 'map') { fit(); mainPanel(); } if (k === 'interactions') interactions(); if (k === 'ideas') { D.regional ??= await get('data/regional.json').catch(() => null); ideasView(); } if (k === 'week') weekView(); if (k === 'sure') sureView(); if (k === 'design') { D.gd ??= {}; for (const b of ['plan', 'current']) D.gd[b] ??= await loadDetail(b); designView(); } if (k === 'about') aboutView();
+  if (k === 'map') { fit(); mainPanel(); } if (k === 'interactions') interactions(); if (k === 'ideas') { D.regional ??= await get('data/regional.json').catch(() => null); ideasView(); } if (k === 'midatlantic') { D.pjm ??= await get('data/pjm.json').catch(() => null); pjmView(); } if (k === 'week') weekView(); if (k === 'sure') sureView(); if (k === 'design') { D.gd ??= {}; for (const b of ['plan', 'current']) D.gd[b] ??= await loadDetail(b); designView(); } if (k === 'about') aboutView();
 }
 /* tour */
 const STOPS = [

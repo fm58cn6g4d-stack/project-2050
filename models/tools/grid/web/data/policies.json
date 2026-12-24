@@ -87,26 +87,38 @@
  {
   "k": "gridlaw",
   "name": "Minimum links between regions",
-  "ids": "CLI-6A.01",
+  "ids": "CLI-6A.01, CLI-10.04",
   "start": 2030,
   "startText": "Lines filed 2030-32",
-  "does": "Neighboring regions must be able to share at least 35 GW more power, starting from NERC's list.",
-  "how": "Starts the lines NERC named, a third each year from 2030 to 2032 (an assumption), whether or not price gaps would pay for them. They can't stall over cost sharing.",
-  "cant": "2.6 GW of NERC's list is with Canada, outside this map's simulated regions. The match from NERC's regions to these zones is this model's own. On December 23 you chose a different layout, mostly Texas’s borders and Midwest to Mid-Atlantic. The official text still has the old list, so this switch uses it. The new layout is under Changes to test.",
-  "src": "NERC Interregional Transfer Capability Study, Table ES.1 (November 2024)",
-  "dec": "DEC-2026-11-13-06"
+  "does": "Neighboring regions must be able to share at least 35 GW more power by 2040: about 20 GW on Texas’s borders, at least 8 GW from the Midwest to the Mid-Atlantic, and the rest elsewhere. Texas’s share is an offer it can turn down.",
+  "how": "Starts those lines, a third each year from 2030 to 2032 (an assumption), whether or not price gaps would pay for them. They can’t stall over cost sharing. Texas is assumed to say yes; open this policy to see what happens if it doesn’t.",
+  "cant": "The split between neighboring zones is this model’s own. Whether Texas says yes is a political question it can’t answer.",
+  "src": "dossiers/clean-power/4-specification.md; the layout is the regional design’s case policy35",
+  "dec": "DEC-2026-12-23-01, DEC-2026-12-23-03"
+ },
+ {
+  "k": "queue",
+  "name": "One connection queue in more regions",
+  "ids": "CLI-6A.04",
+  "start": 2032,
+  "startText": "2032, two years after the law",
+  "does": "Extends the permitting law’s single queue and fixed fee to the Southeast and the rest of the West, run by an independent planner. No one has to join a power market. Texas is left out.",
+  "how": "Those regions get the same speed-up in connections that grid-operator regions get from the permitting law, from 2032.",
+  "cant": "How far connections speed up is this model’s assumption. City, state and most co-op utilities can stay out, which isn’t tracked.",
+  "src": "dossiers/clean-power/4-specification.md",
+  "dec": "DEC-2026-12-23-02"
  },
  {
   "k": "largeload",
-  "name": "Data centers pay their own grid costs",
+  "name": "Data centers bring clean power or go first",
   "ids": "CLI-6A.03",
   "start": 2030,
-  "startText": "2030",
-  "does": "New users of 20 megawatts or more pay for the plants and wires they need, in Texas too.",
-  "how": "Moves who pays, not what is built. The signed permitting law already says data centers should carry the full cost they cause; this adds other big users and Texas.",
-  "cant": "Data centers might build less or move elsewhere. That response isn't simulated, so this switch changes no plant or line. On December 23 you changed this for data centers: bring new clean supply or be turned down first, and in Texas only as a condition of federal money. That isn’t in the official text yet; part of it is under Changes to test.",
+  "startText": "Sites that connect after 2030",
+  "does": "New data centers of 20 megawatts or more get firm service only for the part they match with new clean supply in their region. The rest is turned down before any household. Other big new users pay for the plants and wires they need.",
+  "how": "Half of the use at data centers that connect after 2030 can be turned down in the worst storm hours (an assumption). Data centers already connecting before the law aren’t covered.",
+  "cant": "The clean supply they must bring isn’t added separately: the model builds what each region can connect. Data centers might also build less or move. Who pays isn’t shown.",
   "src": "dossiers/clean-power/4-specification.md",
-  "dec": "DEC-2026-11-13-07"
+  "dec": "DEC-2026-12-23-04"
  },
  {
   "k": "utilrules",
@@ -198,11 +210,11 @@
   "ids": "CLI-3A.03",
   "start": 2030,
   "startText": "With the clean power act",
-  "does": "Makes clear that climate rules don't count as breaking a fossil plant's permit, and caps damages.",
+  "does": "Caps what the government owes when it breaks a permit promise, and makes clear that climate rules covering a whole class of plants don’t count as breaking one.",
   "how": "Without it, the government could owe damages when rules close plants. That is shown as a risk beside the coal closures, not simulated.",
-  "cant": "No court has read the law yet. This switch changes no plant or line. On December 23 you approved new wording that covers both damage sections of the law. It changes no plant or line here either.",
+  "cant": "No court has read the law yet. This switch changes no plant or line.",
   "src": "SRC-6200, secs. 1401-1403",
-  "dec": "DEC-2026-11-13-06"
+  "dec": "DEC-2026-12-23-05"
  },
  {
   "k": "refi",
