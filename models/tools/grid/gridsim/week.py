@@ -62,7 +62,7 @@ def inputs(sy, sh):
 
 def solve(sy, q, basis=None):
     """Least-cost running of a fixed system. No building, no plant start-up rules: a plain test of whether the lights stay on and what it costs to run."""
-    T = q['load'].shape[1]; m = LP(); W = q['wt'][None]; dt = 3; L = len(LK); f = LK.mw_fwd.values+sy['link']; r = LK.mw_rev.values+sy['link']; zi = np.arange(NZ)
+    T = q['load'].shape[1]; m = LP(); W = q['wt'][None]; dt = 3; L = len(LK); f = LK.mw_fwd.values+sy['link']; r = LK.mw_rev.values+sy.get('link_rev', sy['link']); zi = np.arange(NZ)
     p = m.var('p', (len(TT), NZ, T), 0, q['cap'], q['mc']*W[None]); v = m.var('v', (NZ, T), 0, q['vre'], -.5*W); u = m.var('u', (NZ, T), 0, np.maximum(q['load'], 0), 10000*W); x = m.var('x', (NZ, T), 0, np.inf, 1.*W); h = m.var('h', (NZ, T), np.minimum(.35*q['hy'], q['hcap'][:, None]), q['hcap'][:, None], 0.)
     hc = (LK.hurdle.values[:, None]+.02)*W; a = m.var('a', (L, T), 0, f[:, None], hc); b = m.var('b', (L, T), 0, r[:, None], hc); B = m.rows('bal', (NZ, T), q['load']-q['must'], q['load']-q['must']); [m.add(B, p[i], 1.) for i in range(len(TT))]; m.add(B, v, 1.); m.add(B, u, 1.); m.add(B, x, -1.); m.add(B, h, 1.); fl = m.var('fl', (NZ, T), 0, sy['flex'][:, None] if q['cyc'].max() == 0 else 0., 300.*W); m.add(B, fl, 1.)      # interruptible data centers turn down in a storm week
     ia, ib, ls = LK.ia.values, LK.ib.values, LK.loss.values[:, None]; m.add(B[ia], a, -1.); m.add(B[ib], a, 1-ls); m.add(B[ib], b, -1.); m.add(B[ia], b, 1-ls)

@@ -27,7 +27,7 @@ def catalog():
     # changes tested on top of the plan, none adopted: Texas turning the offer down, 20 GW from the Midwest to the Mid-Atlantic, turn-down for all new data center use or for sites connecting now, and faster or slower connections
     I = dict(notexas=dict(ties='notexas'), midwest20=dict(ties='midwest20'), flexall=dict(sens={'dc_flex_share': 'high'}), flexnow=dict(flex_from=2026), flexnowall=dict(flex_from=2026, sens={'dc_flex_share': 'high'}), conn2=dict(conn_extra=.02), conn4=dict(conn_extra=.04), conn6=dict(conn_extra=.06), connm2=dict(conn_extra=-.02))
     for k, v in I.items(): var[f'plan~idea={k}'] = scenario(SW, **v)
-    var['cl~idea=conn4'] = scenario(['baaja'], **I['conn4']); var['plan~before_dec23'] = scenario([q for q in SW if q not in ('queue', 'largeload')], ties='nerc'); var['plan~demand=pjm'] = scenario(SW, demand='pjm'); var['cl~demand=pjm'] = scenario(['baaja'], demand='pjm'); var['plan~pjm_rule=off'] = scenario(SW, pjm_rule=False); var['plan~demand=pjm+flexnowall'] = scenario(SW, demand='pjm', **I['flexnowall'])
+    var['cl~idea=conn4'] = scenario(['baaja'], **I['conn4']); var['plan~before_dec23'] = scenario([q for q in SW if q not in ('queue', 'largeload')], ties='nerc'); var['plan~demand=pjm'] = scenario(SW, demand='pjm'); var['cl~demand=pjm'] = scenario(['baaja'], demand='pjm'); var['plan~pjm_rule=off'] = scenario(SW, pjm_rule=False); var.update({f'{b}{x}': scenario(on, **({'demand': 'pjm'} if 'pjm' in x else {})) for b, on in (('cl', ['baaja']), ('plan', SW)) for x in ('~idea=nogas', '~demand=pjm+nogas')}); var['plan~demand=pjm+flexnowall'] = scenario(SW, demand='pjm', **I['flexnowall'])
     R = {}
     for b, on in (('current', ['baaja']), ('plan', SW)):
         for k in ('demand', 'gas', 'capcost', 'build'):
@@ -82,13 +82,20 @@ def timed(limit):
     LP.solve = solve
 
 
+def NoGas(sim):
+    """A test: until 2035 no gas plant is built, anywhere, beyond those already announced."""
+    class Late(sim.Sim):
+        def limits(s, y, step): o = super().limits(y, step); o['turbine'] = 0. if y < 2035 else o['turbine']; return o
+    return Late
+
+
 def one(a):
     timed(float(os.environ.get('GRID_SIMPLEX', 100)))
     name, p = a; f = f'{OUT}/{name.replace("/", "_")}.json'; t = time.time()
     try:
         from . import sim; sim.BASIS.clear(); q = RAW+'/plan_ckpt4.npz' if name == 'plan' and os.path.exists(RAW+'/plan_ckpt4.npz') else parent(name)
         if q: z = np.load(q); sim.BASIS.update({k[1:]: (z['c'+k[1:]], z['r'+k[1:]]) for k in z.files if k[0] == 'c'})
-        pair = name.count('+') == 2 or name.count('-') == 2 and '~' not in name; s = sim.Sim(p, years=sim.w.YEARS[:12] if pair else None, log=os.environ.get('GRID_LOG') == '1')
+        pair = name.count('+') == 2 or name.count('-') == 2 and '~' not in name; s = (NoGas(sim) if 'nogas' in name else sim.Sim)(p, years=sim.w.YEARS[:12] if pair else None, log=os.environ.get('GRID_LOG') == '1')
         for i, y in enumerate(s.years):
             s.year(y, y-(s.years[i-1] if i else 2025))
             if name == 'plan': np.savez_compressed(f'{RAW}/plan_ckpt4', **{f'c{k}': b[0] for k, b in s.bases.items() if b is not None}, **{f'r{k}': b[1] for k, b in s.bases.items() if b is not None})   # keep the long run's progress
