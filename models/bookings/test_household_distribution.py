@@ -67,7 +67,10 @@ class Distribution(unittest.TestCase):
         # Less from FY2036, a tenth or so, with the fuel-tax steps on January 1 (DEC-2026-12-17-03): 9.3 and 10.3 in FY2036-37 before
         # G6's option D and its pay-fors (DEC-2026-12-18-01, -02): the heirs' share in D3 and the surtax's quarter point lift
         # FY2031-32 about 0.15 point; 0.3 and 0.5 before
-        memo = {2030: 0.2, 2031: 0.4, 2032: 0.65, 2033: 4.5, 2034: 10.4, 2035: 8.6, 2036: 9.2, 2037: 10.25, 2038: 10.4, 2039: 10.5}
+        # Option C (Espen, December 24, 2026; MOD-energy 0.4.0): the clean standard's payments passed into power prices (CES)
+        # fall from $167B to $15B over FY2030-39 and the households' share of the credits (E1h) rises, so B3 is lower from
+        # FY2033, by up to half a point: 4.5, 10.4, 8.6, 9.2, 10.25, 10.4 and 10.5 in FY2033-39 before
+        memo = {2030: 0.2, 2031: 0.4, 2032: 0.65, 2033: 4.1, 2034: 10.05, 2035: 8.05, 2036: 8.9, 2037: 9.85, 2038: 9.95, 2039: 10.0}
         by = D['by_year']['years']
         for y, v in memo.items():
             self.assertAlmostEqual(by[y]['b3'], v, delta=0.11, msg=y)
