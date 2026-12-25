@@ -2,7 +2,7 @@
 
 Role: the live status of the plan (`charter/PLAN.md`, section 6): who is working, what is in motion, where each dossier stands, what comes next, known gaps and open questions for Espen. Only the lead edits it, folding in the "For the board" notes from workers' PRs (`DEC-2026-11-12-03`). Status: current. It holds no history: finished work is in Git and the PRs, decisions are in `charter/decisions.md`, and rules are in `charter/STANDARDS.md`.
 
-Updated December 25, 2026, about 21:35 UTC, by the outgoing Claude lead `session_01UQzgBxEPmNq4Ejm5XtCp9G` (handoff below). The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
+Updated December 25, 2026, about 21:45 UTC, by the Claude lead `session_01UQzgBwzPPdjmr5QwDf72tj` (lead picture below; handoff #794). The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
 
 ## Standing sessions
 
@@ -11,6 +11,19 @@ Updated December 25, 2026, about 21:35 UTC, by the outgoing Claude lead `session
 | Lead | `session_01UQzgBwzPPdjmr5QwDf72tj` (started by the outgoing lead; Most capable) | Project 2050: lead | December 25, about 21:35 UTC (handover from `session_01UQzgBxEPmNq4Ejm5XtCp9G`, this PR) |
 | Reviewer | `session_01UQzgBuPoDymqdvAZZ3MDQ9` | Project 2050: reviewer | December 24, about 22:07 UTC (handover from `session_01UQzgBx2n1nDrKJjmRwkBP9` at about 511,000 tokens); task `trig_017ZQjwaJrXxB1TqbZ9g6QoV` (minute 32, every three hours) |
 | Strategy | none live (`session_01UQzgBuA3EdnR7Dx4kUq1un` is archived) | | |
+
+### Lead picture: December 25, about 21:45 UTC
+
+**Where we are:** as in the handoff below. #794 (the handoff) merged at 21:30 UTC. Booked figures unchanged: FY2056 debt 102.589%.
+
+- **Open PRs:** #793 (regional grid session, tier 2; waits on Codex's findings at `257aafb` and the reviewer); this one (tier 1, the board).
+- **Merge queue:** #793, then MOD-energy 0.5.0 (regional grid session; if it moves results of record, one tier-3 PR with its booking, debt-account row, goal_cost line and Espen's label, like #784), then MOD-grid 0.6.0 (grid simulator session, started December 25 about 21:27 UTC under Espen's "fix the issues" go-ahead: owners and builders look ahead at the carbon price, upkeep tapers before a known closing date, the data center turn-down equation left open in #790, two dead settings removed, full rerun; books nothing; it asks Espen before opening a PR), then memo 11's revision.
+- **Espen on gas-switching plants** (lead session, December 25 about 21:33 UTC, verbatim): "i remain skeptical that the government should subsidize inefficient conversions from coal to gas plants when the plants will still be making money off the new gas generation, but i'm open to it if you show me the reasoning." Not a decision. Both grid sessions were asked to make the switch to gas an owner's decision on cost in MOD-energy 0.5.0 and MOD-grid 0.6.0, to report how many GW switch with and without `CLI-11.07` eligibility, and to give memo 11's revision three versions of its point 1 (switchers don't qualify; qualify for the coal equipment they shut; qualify only with a date to stop burning gas or a run limit, the outgoing lead's middle path).
+- **Active sessions:** the lead `session_01UQzgBwzPPdjmr5QwDf72tj`; the reviewer `session_01UQzgBuPoDymqdvAZZ3MDQ9` (about 443,000 tokens). Espen's own: the regional grid session `session_01UQzgBv5h5KpyDPdK7Ljbza` (about 360,000 of a 400,000 window: it may need a fresh session for MOD-energy 0.5.0, with Espen's OK) and the grid simulator `session_01UQzgBt22G3bVFU8Xsrtpev` (about 487,000 of 1,000,000). No workers.
+- **Scheduled:** the lead's safety net `trig_01W5mjppQbSqor7ijBHeVrrw` (one-shot, December 26, 00:29 UTC, re-armed every three hours); the reviewer's task `trig_017ZQjwaJrXxB1TqbZ9g6QoV`. Disabled, never deleted: `trig_01Tcdx4Tb6fNhmJHmje2CnTy` (outgoing lead's last safety net) and those below.
+- **Waiting on Espen:** memo 11's three questions, held until the new runs are in.
+
+Owed: as in the handoff below.
 
 ### Lead handoff: December 25, about 21:35 UTC
 
