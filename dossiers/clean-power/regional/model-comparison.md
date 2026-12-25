@@ -2,7 +2,7 @@
 
 Role: what the project's two power models agree on, where they differ and why, on the adopted plan with BAAJA (P.L. 119-155) and the clean standard charged on sales. Status: a comparison, not a result of record. It books nothing and changes no policy.
 
-Versions: the energy model is `MOD-energy` 0.4.0 (`models/tools/energy`); the grid simulator is `MOD-grid` 0.5.0 (`models/tools/grid`, #783). Compare them again after each major update of either.
+Versions: the energy model is `MOD-energy` 0.4.0 (`models/tools/energy`); the grid simulator is `MOD-grid` 0.5.0 (`models/tools/grid`). Compare them again after each major update of either.
 
 ## In brief
 
@@ -10,7 +10,7 @@ Versions: the energy model is `MOD-energy` 0.4.0 (`models/tools/energy`); the gr
 - **The simulator sits close to the energy model's slow-building case,** which has 65% in 2035 and 87% in 2040.
 - **The standard's payments depend mostly on building speed.** In 2025 dollars over 2031-39: about $11 billion in the energy model, $95 billion in the simulator, $109 billion in the energy model's slow case and nothing in its fast case.
 - **The biggest single difference is coal.** The energy model closes the last coal plant by 2034. The simulator still has 95 GW open in 2035 and none in 2040.
-- **What this means for the budget.** The range should run from the fast case to the slow case, and the simulator points to its upper half. Money tied to coal closures may also come later than booked (part 4).
+- **What this means for the budget.** The range should run from the fast case to the slow case, and the simulator points to its upper half. Help for coal workers may also be needed later than booked, at about the same cost (part 4).
 
 ## 1. What each model is for
 
@@ -79,7 +79,7 @@ The simulator skips some years after 2035; its total fills them on a straight li
 ## 4. What to do with it
 
 - **Budget range.** Carry the standard's payments from the fast case to the slow case, as option C does. The simulator is a reason to take the upper half of that range seriously, not to move the middle figure.
-- **Coal closures.** The transition guarantee (`CLI-11`) is timed on the energy model's closures, mostly before 2035. If the simulator is right, much of that help falls in the late 2030s. The lead could test the guarantee on the simulator's closure dates.
+- **Coal closures.** The transition guarantee (`CLI-11`) is timed on the energy model's closures, mostly before 2035. On the simulator's dates its cost and the debt barely change, but a third or more of the workers would lose their jobs in 2038-40 (`coal-timing.md`).
 - **Next checks, in order:** why solar keeps paying in the energy model under current law after 2040, and stops paying in the simulator; the energy model's coal closing rule, tested against the simulator's unit-by-unit dates; and the battery gap.
 
 ## 5. The sales share
