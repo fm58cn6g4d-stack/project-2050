@@ -12,7 +12,7 @@ Before: common outputs rebuilt at `ffe461d32dc0f50f58213bcb5347d49343e46611`, be
 | DEC 2056 debt (% GDP) | 155.7 | 185.8 |
 | Mixed reserve-corridor 2056 debt (% GDP) | 115.3 | 102.6 |
 | Scenario Q, Q4 annual average ($) | 1,261 | 282 |
-| Mixed recovery Q4 FY2039 ($) | -2,906 | -3,846 |
+| Mixed recovery Q4 FY2039 ($) | -2,906 | -3,893 |
 
 The climate package's own mature-year delta is zero in the conservative case (second table), so it moves neither maturity measure; any change in them above comes from other parts of the plan. The climate package raises debt because early general-fund and capital costs are borrowed, with interest. D4 is not relaxed: DEC still fails maturity; the mixed recovery illustration retains only narrow GF headroom, and it does not certify all-fund solvency. The mixed recovery tax rates remain illustrative.
 

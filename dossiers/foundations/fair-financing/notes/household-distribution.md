@@ -9,7 +9,7 @@ Fiscal context first: the booked plan still runs an overall federal deficit of a
 | Goal | Measure | Now |
 | --- | --- | --- |
 | B3 guardrail (`DEC-2026-12-01-06`; line at 3% since `DEC-2026-12-04-08`) | Working-age households without children in Q1-Q4 losing more than 3% of income, FY2030-39 average (goal: no more than 10% by FY2035; met on the 3% line, R12 priced on the old 2% line) | **6.7%** (goal met; 36.0% lose at all; 12.2% lose more than 2%) |
-| F2 (`DEC-2026-12-01-10`) | Every fifth below the top ahead in every year from FY2030 | **met: the thinnest is Q4 in FY2030 (+$270)** |
+| F2 (`DEC-2026-12-01-10`) | Every fifth below the top ahead in every year from FY2030 | **met: the thinnest is Q4 in FY2030 (+$258)** |
 | Each fifth, FY2030-39 average | $ a household a year | Q1 +$14,921, Q2 +$12,768, Q3 +$10,544, Q4 +$4,433, Q5 −$70,415 |
 
 **Data and denominators.** CPS ASEC 2026 households (survey data, income year 2025), aged to 2029 and grown to the middle of FY2030-39 (FY2034-35) with nominal GDP per household (×1.186). Fifths are D3's: equal numbers of households ranked by size-adjusted expanded cash income. Every figure is per household per year, FY2030-39 average, nominal dollars, unless a table says otherwise. Shares are of the survey's household totals, which under-cover top incomes: they are not shares of national income. Static: no change in work, prices or behaviour beyond D3's conventions.
@@ -126,15 +126,15 @@ Espen's December 11 goals for renters (OUT-04-T2, `DEC-2026-12-11-04`) and rural
 
 | FY | B3: working-age, no children, losing over 3% | Renters losing over 3% (goal: 5% or fewer) | Rural losing anything | Metro losing anything | Rural no less likely to come out ahead? |
 | --- | ---: | ---: | ---: | ---: | --- |
-| 2030 | 0.2% | 0.8% | 46.4% | 48.0% | yes |
-| 2031 | 0.4% | 0.3% | 22.1% | 27.5% | yes |
-| 2032 | 0.6% | 0.4% | 19.3% | 24.5% | yes |
-| 2033 | 4.1% | 2.0% | 14.5% | 19.2% | yes |
-| 2034 | 10.1% | 4.9% | 13.1% | 17.1% | yes |
-| 2035 | 8.1% | 3.7% | 10.3% | 13.9% | yes |
-| 2036 | 8.9% | 3.8% | 9.2% | 13.0% | yes |
+| 2030 | 0.2% | 0.9% | 46.6% | 48.3% | yes |
+| 2031 | 0.4% | 0.3% | 22.2% | 27.5% | yes |
+| 2032 | 0.6% | 0.4% | 19.2% | 24.5% | yes |
+| 2033 | 4.0% | 1.9% | 14.4% | 19.1% | yes |
+| 2034 | 10.0% | 4.9% | 12.9% | 17.0% | yes |
+| 2035 | 8.0% | 3.6% | 10.3% | 13.8% | yes |
+| 2036 | 8.8% | 3.8% | 9.2% | 13.0% | yes |
 | 2037 | 9.9% | 4.3% | 9.4% | 13.2% | yes |
-| 2038 | 10.0% | 4.4% | 9.2% | 13.1% | yes |
+| 2038 | 10.0% | 4.4% | 9.3% | 13.1% | yes |
 | 2039 | 10.0% | 4.4% | 9.1% | 12.9% | yes |
 
 - **Renters (OUT-04-T2):** met in every year; the highest year is FY2034 (4.9%). A few tenths of a point may be survey noise (part 5).
@@ -146,18 +146,18 @@ D3's own year paths (`incidence-phase-in.csv` profiles; every E row and the mini
 
 | Year | Q1 | Q2 | Q3 | Q4 | Q5 |
 | --- | --- | --- | --- | --- | --- |
-| 2030 | +$7,949 | +$4,122 | +$2,429 | +$270 | −$40,956 |
-| 2031 | +$8,157 | +$4,746 | +$3,070 | +$277 | −$49,679 |
-| 2032 | +$9,085 | +$5,653 | +$3,827 | +$558 | −$53,401 |
-| 2033 | +$10,871 | +$7,795 | +$5,841 | +$1,594 | −$59,663 |
-| 2034 | +$12,675 | +$10,113 | +$8,146 | +$3,102 | −$67,047 |
-| 2035 | +$15,224 | +$14,040 | +$12,421 | +$6,063 | −$72,116 |
-| 2036 | +$18,833 | +$17,890 | +$15,496 | +$7,616 | −$75,771 |
-| 2037 | +$20,810 | +$19,796 | +$16,934 | +$7,691 | −$91,553 |
-| 2038 | +$22,160 | +$21,118 | +$18,067 | +$8,269 | −$95,146 |
-| 2039 | +$23,447 | +$22,408 | +$19,211 | +$8,892 | −$98,819 |
+| 2030 | +$7,945 | +$4,116 | +$2,419 | +$258 | −$40,969 |
+| 2031 | +$8,154 | +$4,742 | +$3,064 | +$269 | −$49,687 |
+| 2032 | +$9,087 | +$5,656 | +$3,832 | +$563 | −$53,395 |
+| 2033 | +$10,877 | +$7,805 | +$5,857 | +$1,615 | −$59,642 |
+| 2034 | +$12,688 | +$10,135 | +$8,181 | +$3,146 | −$67,002 |
+| 2035 | +$15,229 | +$14,050 | +$12,436 | +$6,083 | −$72,096 |
+| 2036 | +$18,837 | +$17,897 | +$15,508 | +$7,630 | −$75,756 |
+| 2037 | +$20,810 | +$19,795 | +$16,933 | +$7,690 | −$91,554 |
+| 2038 | +$22,148 | +$21,098 | +$18,036 | +$8,229 | −$95,186 |
+| 2039 | +$23,435 | +$22,386 | +$19,177 | +$8,848 | −$98,864 |
 
-- The fourth fifth's thinnest year is FY2030 (+$270). Every fifth below the top is ahead in every year.
+- The fourth fifth's thinnest year is FY2030 (+$258). Every fifth below the top is ahead in every year.
 - After FY2039 the SS-7.01 fallback keeps rising ($79B in FY2040 alone, to a full point of payroll in FY2046), the VAT is fully in, and the AGI surtax starts; D3's window does not see these years. `revision-results.md` part 4 gives D3 in FY2040 and FY2050 for the booked mix without the fallback.
 
 ## 4. Income shocks: what the plan does in the same year (FY2040, 2026 dollars)

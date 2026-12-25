@@ -13346,156 +13346,156 @@
   "incidence_diagnostic": {
     "2030": {
       "Q1": {
-        "old_net": 6918,
-        "new_net_before_unallocated_protection": 7164
+        "old_net": 6914,
+        "new_net_before_unallocated_protection": 7160
       },
       "Q2": {
-        "old_net": 4533,
-        "new_net_before_unallocated_protection": 4799
+        "old_net": 4526,
+        "new_net_before_unallocated_protection": 4792
       },
       "Q3": {
-        "old_net": 2175,
-        "new_net_before_unallocated_protection": 2395
+        "old_net": 2164,
+        "new_net_before_unallocated_protection": 2384
       },
       "Q4": {
-        "old_net": -356,
-        "new_net_before_unallocated_protection": -207
+        "old_net": -369,
+        "new_net_before_unallocated_protection": -220
       },
       "Q5": {
-        "old_net": -40323,
-        "new_net_before_unallocated_protection": -40239
+        "old_net": -40336,
+        "new_net_before_unallocated_protection": -40252
       }
     },
     "2031": {
       "Q1": {
-        "old_net": 7034,
-        "new_net_before_unallocated_protection": 7297
+        "old_net": 7031,
+        "new_net_before_unallocated_protection": 7294
       },
       "Q2": {
-        "old_net": 4928,
-        "new_net_before_unallocated_protection": 5131
+        "old_net": 4924,
+        "new_net_before_unallocated_protection": 5127
       },
       "Q3": {
-        "old_net": 2581,
-        "new_net_before_unallocated_protection": 2628
+        "old_net": 2574,
+        "new_net_before_unallocated_protection": 2621
       },
       "Q4": {
-        "old_net": -6,
-        "new_net_before_unallocated_protection": -186
+        "old_net": -15,
+        "new_net_before_unallocated_protection": -195
       },
       "Q5": {
-        "old_net": -41784,
-        "new_net_before_unallocated_protection": -42326
+        "old_net": -41793,
+        "new_net_before_unallocated_protection": -42335
       }
     },
     "2032": {
       "Q1": {
-        "old_net": 7599,
-        "new_net_before_unallocated_protection": 7850
+        "old_net": 7601,
+        "new_net_before_unallocated_protection": 7852
       },
       "Q2": {
-        "old_net": 5271,
-        "new_net_before_unallocated_protection": 5373
+        "old_net": 5274,
+        "new_net_before_unallocated_protection": 5376
       },
       "Q3": {
-        "old_net": 2631,
-        "new_net_before_unallocated_protection": 2466
+        "old_net": 2636,
+        "new_net_before_unallocated_protection": 2471
       },
       "Q4": {
-        "old_net": -226,
-        "new_net_before_unallocated_protection": -780
+        "old_net": -220,
+        "new_net_before_unallocated_protection": -774
       },
       "Q5": {
-        "old_net": -43284,
-        "new_net_before_unallocated_protection": -44512
+        "old_net": -43278,
+        "new_net_before_unallocated_protection": -44506
       }
     },
     "2033": {
       "Q1": {
-        "old_net": 8369,
-        "new_net_before_unallocated_protection": 8594
+        "old_net": 8376,
+        "new_net_before_unallocated_protection": 8601
       },
       "Q2": {
-        "old_net": 5962,
-        "new_net_before_unallocated_protection": 5942
+        "old_net": 5973,
+        "new_net_before_unallocated_protection": 5953
       },
       "Q3": {
-        "old_net": 3098,
-        "new_net_before_unallocated_protection": 2692
+        "old_net": 3116,
+        "new_net_before_unallocated_protection": 2710
       },
       "Q4": {
-        "old_net": -8,
-        "new_net_before_unallocated_protection": -973
+        "old_net": 14,
+        "new_net_before_unallocated_protection": -951
       },
       "Q5": {
-        "old_net": -44495,
-        "new_net_before_unallocated_protection": -46467
+        "old_net": -44472,
+        "new_net_before_unallocated_protection": -46444
       }
     },
     "2034": {
       "Q1": {
-        "old_net": 8972,
-        "new_net_before_unallocated_protection": 9162
+        "old_net": 8985,
+        "new_net_before_unallocated_protection": 9175
       },
       "Q2": {
-        "old_net": 6540,
-        "new_net_before_unallocated_protection": 6381
+        "old_net": 6563,
+        "new_net_before_unallocated_protection": 6404
       },
       "Q3": {
-        "old_net": 3631,
-        "new_net_before_unallocated_protection": 2959
+        "old_net": 3668,
+        "new_net_before_unallocated_protection": 2996
       },
       "Q4": {
-        "old_net": 760,
-        "new_net_before_unallocated_protection": -652
+        "old_net": 806,
+        "new_net_before_unallocated_protection": -606
       },
       "Q5": {
-        "old_net": -45300,
-        "new_net_before_unallocated_protection": -48076
+        "old_net": -45254,
+        "new_net_before_unallocated_protection": -48030
       }
     },
     "2035": {
       "Q1": {
-        "old_net": 8769,
-        "new_net_before_unallocated_protection": 8921
+        "old_net": 8775,
+        "new_net_before_unallocated_protection": 8927
       },
       "Q2": {
-        "old_net": 6346,
-        "new_net_before_unallocated_protection": 6036
+        "old_net": 6357,
+        "new_net_before_unallocated_protection": 6047
       },
       "Q3": {
-        "old_net": 3520,
-        "new_net_before_unallocated_protection": 2561
+        "old_net": 3536,
+        "new_net_before_unallocated_protection": 2577
       },
       "Q4": {
-        "old_net": 602,
-        "new_net_before_unallocated_protection": -1292
+        "old_net": 622,
+        "new_net_before_unallocated_protection": -1272
       },
       "Q5": {
-        "old_net": -46834,
-        "new_net_before_unallocated_protection": -50476
+        "old_net": -46813,
+        "new_net_before_unallocated_protection": -50455
       }
     },
     "2036": {
       "Q1": {
-        "old_net": 8310,
-        "new_net_before_unallocated_protection": 8471
+        "old_net": 8315,
+        "new_net_before_unallocated_protection": 8476
       },
       "Q2": {
-        "old_net": 6180,
-        "new_net_before_unallocated_protection": 5861
+        "old_net": 6187,
+        "new_net_before_unallocated_protection": 5868
       },
       "Q3": {
-        "old_net": 3413,
-        "new_net_before_unallocated_protection": 2418
+        "old_net": 3425,
+        "new_net_before_unallocated_protection": 2430
       },
       "Q4": {
-        "old_net": 437,
-        "new_net_before_unallocated_protection": -1531
+        "old_net": 452,
+        "new_net_before_unallocated_protection": -1516
       },
       "Q5": {
-        "old_net": -48639,
-        "new_net_before_unallocated_protection": -52426
+        "old_net": -48623,
+        "new_net_before_unallocated_protection": -52410
       }
     },
     "2037": {
@@ -13504,64 +13504,64 @@
         "new_net_before_unallocated_protection": 8828
       },
       "Q2": {
-        "old_net": 6548,
-        "new_net_before_unallocated_protection": 6215
+        "old_net": 6547,
+        "new_net_before_unallocated_protection": 6214
       },
       "Q3": {
         "old_net": 3631,
         "new_net_before_unallocated_protection": 2595
       },
       "Q4": {
-        "old_net": 449,
-        "new_net_before_unallocated_protection": -1598
+        "old_net": 448,
+        "new_net_before_unallocated_protection": -1599
       },
       "Q5": {
-        "old_net": -50630,
-        "new_net_before_unallocated_protection": -54568
+        "old_net": -50631,
+        "new_net_before_unallocated_protection": -54569
       }
     },
     "2038": {
       "Q1": {
-        "old_net": 9121,
-        "new_net_before_unallocated_protection": 9292
+        "old_net": 9109,
+        "new_net_before_unallocated_protection": 9280
       },
       "Q2": {
-        "old_net": 6936,
-        "new_net_before_unallocated_protection": 6587
+        "old_net": 6915,
+        "new_net_before_unallocated_protection": 6566
       },
       "Q3": {
-        "old_net": 3890,
-        "new_net_before_unallocated_protection": 2811
+        "old_net": 3857,
+        "new_net_before_unallocated_protection": 2778
       },
       "Q4": {
-        "old_net": 545,
-        "new_net_before_unallocated_protection": -1585
+        "old_net": 503,
+        "new_net_before_unallocated_protection": -1627
       },
       "Q5": {
-        "old_net": -52564,
-        "new_net_before_unallocated_protection": -56661
+        "old_net": -52606,
+        "new_net_before_unallocated_protection": -56703
       }
     },
     "2039": {
       "Q1": {
-        "old_net": 9507,
-        "new_net_before_unallocated_protection": 9682
+        "old_net": 9494,
+        "new_net_before_unallocated_protection": 9669
       },
       "Q2": {
-        "old_net": 7249,
-        "new_net_before_unallocated_protection": 6884
+        "old_net": 7226,
+        "new_net_before_unallocated_protection": 6861
       },
       "Q3": {
-        "old_net": 4097,
-        "new_net_before_unallocated_protection": 2973
+        "old_net": 4060,
+        "new_net_before_unallocated_protection": 2936
       },
       "Q4": {
-        "old_net": 621,
-        "new_net_before_unallocated_protection": -1596
+        "old_net": 575,
+        "new_net_before_unallocated_protection": -1642
       },
       "Q5": {
-        "old_net": -54554,
-        "new_net_before_unallocated_protection": -58815
+        "old_net": -54601,
+        "new_net_before_unallocated_protection": -58862
       }
     }
   },
@@ -20763,7 +20763,7 @@
     "models/data/inputs/education-adoption.json": "2b23032616ca20953851909751c0354ee6526347f8a7309b21414313d2ecec72",
     "models/tools/budget/engine/fiscal-model.py": "0798a557799d55934263ef3653cdc82b8f8754fc80c71cfcf92965b46b6d7ed2",
     "models/tools/budget/engine/funds-model.py": "b76d1a7583626c5c23a0b14e031e1dd318d9d5a58efbe37e6d7a1f02394c8fef",
-    "models/tools/household/d3.py": "a3cd38e21c6b842bd5aae4c78298153508cc77566f3dcd8d63ad9ccce408bebc",
+    "models/tools/household/d3.py": "11b7025d199b4ddffa446483ded3f972ff35fb339df200536e79099e3ec44f01",
     "models/tools/household/provisions.py": "e4ec3fdab1fa2adcc79abd8531b394b4bb6b44a554d8e54772fdcc3aba27418d",
     "models/tools/inputs.py": "b3729bfe51f592a0b9540e0bd9fd2ab42081e439a470ed13ed6e97aa706df96b",
     "models/tools/budget/engine/fiscal-profiles.py": "fc33a46ecb2ddeeb6e4d5ec74089ea7f9526e5da21702518f0eebd0959a9343d",

@@ -4,4 +4,4 @@ debt_fy2040,113.001,% of GDP,,Debt held by the public in FY2040,models/data/whol
 ss75,0.241,% of taxable payroll,yes,Social Security's 75-year actuarial balance; the test is zero or better,models/data/recovery-budget.json
 a2,81.7,% of Q1-Q4 workers,,A2: workers in the bottom four fifths who come out ahead,dossiers/foundations/fair-financing/notes/take-home-views.md
 b3,6.7,% of households,yes,B3: working-age households without children in Q1-Q4 losing more than 3% of income (DEC-2026-12-04-08),dossiers/foundations/fair-financing/notes/household-distribution.md
-f2,270,dollars a year,yes,F2: the thinnest gain of any fifth below the top in any year from FY2030,dossiers/foundations/fair-financing/notes/household-distribution.md
+f2,258,dollars a year,yes,F2: the thinnest gain of any fifth below the top in any year from FY2030,dossiers/foundations/fair-financing/notes/household-distribution.md

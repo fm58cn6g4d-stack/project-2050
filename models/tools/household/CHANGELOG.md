@@ -4,8 +4,8 @@ Role: the version history of `MOD-household`, newest first, one entry per versio
 
 ## 0.29.0 (2026-12-24)
 
-Option C (Espen, December 24, 2026; MOD-energy 0.4.0, BAAJA in every case, the clean standard on sales): the row CES follows the rebooked C3A ($167B to $15B over FY2030-39), PH3 the smaller FY2038-39 hold, and E1h, the households' 30% of CLI-1, the ledger's rebooked CLI-1 (+$128B, BAAJA's added credits). Code: `d3.py` reads E1h's legacy amount from `climate-adoption.json` (`legacy_gf_tn`) instead of a fixed $0.90T, so its year path keeps summing to the row.
-- **Results:** Q-G over FY2030-39, a household a year: Q1 +$14,921 (was +$14,852), Q2 +$12,768 (+$12,668), Q3 +$10,544 (+$10,406), Q4 +$4,433 (+$4,265), Q5 −$70,415 (−$70,614). B3 6.7% (was 7.0%); F2's thinnest gain +$270 (+$240).
+Option C (Espen, December 24, 2026; MOD-energy 0.4.0, BAAJA in every case, the clean standard on sales): the row CES follows the rebooked C3A ($167B to $15B over FY2030-39), PH3 the smaller FY2038-39 hold, and E1h, the households' 30% of CLI-1, the ledger's rebooked CLI-1 (+$128B, BAAJA's added credits). Code: `d3.py` reads E1h's legacy amount from `climate-adoption.json` (`legacy_gf_tn`) instead of a fixed $0.90T, and spreads it by year on CLI-1's own `fiscal-years.csv` row, the budget model's shape with the re-estimate year by year (it was flat; Codex's P2 on #784), so its year path keeps summing to the row and follows the booking.
+- **Results:** Q-G over FY2030-39, a household a year: Q1 +$14,921 (was +$14,852), Q2 +$12,768 (+$12,668), Q3 +$10,544 (+$10,406), Q4 +$4,433 (+$4,265), Q5 −$70,415 (−$70,614). B3 6.7% (was 7.0%); F2's thinnest gain +$258 (+$240).
 
 ## 0.28.0 (2026-12-23)
 
