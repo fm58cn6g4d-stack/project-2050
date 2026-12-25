@@ -101,8 +101,9 @@ def ledger_row(path, rid):
 def energy_acp():
     res = json.load(open(os.path.join(ROOT, "models", "tools", "energy", "results.json")))
     p = res["provisions"]["CLI-3A.02"]["by_year"]
-    permit = res["scenarios"]["decided_permit"]["window_2030_39"]["acp"]
-    return {y: -float(p[str(y)]) for y in FY}, permit
+    # The range is how fast plants are built (BAAJA is in every case): fast building leaves suppliers short of nothing
+    fast, slow = (res["scenarios"][k]["window_2030_39"]["acp"] for k in ("decided_fast", "decided_slow"))
+    return {y: abs(float(p[str(y)])) for y in range(FY[0], 2051)}, fast, slow
 
 
 def energy_retrofit():
@@ -182,15 +183,19 @@ def booking():
     revenue["C1T"] = (0.0, 0.0, 0.0)
 
     # The clean standard's payments, their pay-out and the offset on them
-    acp, permit = energy_acp()
+    acp, fast, slow = energy_acp()
     years["C3A"] = window(acp)
     years["CXA"] = [round(-OFFSET * v, 2) for v in window(acp)]
     for rid, grow in (("C3A", "gdp"), ("CXA", "gdp")):
-        perms[rid] = perm_for(F, B, acp[2039], acp[2040], grow)
+        perms[rid] = perm_for(F, B, acp[2039], acp[2040], grow) if acp[2039] else 0.0
+    # After FY2039 both rows follow the energy model year by year to FY2050 (fiscal-after.csv): the payments fall as the grid
+    # gets cleaner. Before, FY2040's amount grew with GDP for good (option C, Espen, December 24, 2026).
+    after["C3A"] = {y: -round(acp[y], 2) + 0.0 for y in range(2040, 2051)}
+    after["CXA"] = {y: round(OFFSET * acp[y], 2) for y in range(2040, 2051)}
     mid = r(sum(years["C3A"]) / 1000, 3)
-    low = r(permit / 1000, 3)
-    revenue["C3A"] = (low, mid, mid)
-    revenue["CXA"] = (r(-OFFSET * mid), r(-OFFSET * mid), r(-OFFSET * low))
+    low, high = r(fast / 1000, 3), r(slow / 1000, 3)
+    revenue["C3A"] = (low, mid, high)
+    revenue["CXA"] = (r(-OFFSET * high), r(-OFFSET * mid), r(-OFFSET * low))
     # DEC-2026-11-14-02: CLI-3A pays out nothing; every payment stays as a general-fund receipt
     years["CLI-3A"] = [0.0] * len(W)
     perms["CLI-3A"] = 0.0

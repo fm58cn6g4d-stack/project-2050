@@ -2,7 +2,7 @@
 
 Role: where Project 2050's clean power plan gets built, region by region: the generation, the lines, the firm power, who builds, under which law, and when. Status: **draft, December 23, 2026. Espen answered its five questions the same day; `policy-changes.md` holds the exact policy text.** The rest is a proposal. It changes no booked figure or model of record, and the specification changes only when those answers are entered there. Written on the signed text of BAAJA (P.L. 119-155) [SRC-4622] and the plan as it starts on January 20, 2029.
 
-Files: `policy-changes.md` (the five decisions as exact changes), `results.md` (the siting check's output), `storage.md` and `storage_check.py` (why the national model builds so much storage), `regional_check.py` and `build_inputs.py` (how it was made; a design aid, not a project model), `bills.md` and `regional_bills.py` (home electric bills by region, and more clean supply in the Mid-Atlantic).
+Files: `policy-changes.md` (the five decisions as exact changes), `results.md` (the siting check's output), `storage.md` and `storage_check.py` (why the national model builds so much storage), `regional_check.py` and `build_inputs.py` (how it was made; a design aid, not a project model), `bills.md` and `regional_bills.py` (home electric bills by region, and more clean supply in the Mid-Atlantic), `baaja_debt_check.py` (what option C, BAAJA with the standard on sales, does to debt, line by line).
 
 ## 1. The design in brief
 

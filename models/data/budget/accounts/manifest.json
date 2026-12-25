@@ -2,20 +2,20 @@
  "baseline": "adopted: CBO February 2026, FY2026 preliminary actuals, ADJ-T1 and ADJ-T2 (models/data/fiscal-baseline.csv)",
  "coverage": {
   "FY2030": {
-   "outlays": 0.7981,
-   "receipts": 0.9569
+   "outlays": 0.7985,
+   "receipts": 0.957
   },
   "FY2035": {
-   "outlays": 0.8677,
-   "receipts": 0.9674
+   "outlays": 0.8679,
+   "receipts": 0.9673
   },
   "FY2040": {
-   "outlays": 0.8916,
-   "receipts": 0.9736
+   "outlays": 0.8915,
+   "receipts": 0.9734
   }
  },
  "inputs": {
-  "legacy/sources/recovery-budget-audit.csv": "cb1ab20a19b845581ffbd6aa0ed75825a73632af60d79388836e6e84e4655ba2",
+  "legacy/sources/recovery-budget-audit.csv": "a6f7df3d8eb18a82e7233fd6d058ea9d57ebbcf11ee2ff47e3ac8e48ae8c360e",
   "models/data/budget/accounts/crosswalk.csv": "7d7ab722f00dc0c4229f7ce104d9dfce81c961c4d93fe60e88516d7f620163af",
   "models/data/budget/accounts/groups.csv": "629dae0601e0e638bd8fd57250366ed92afb7f9d1999308135b2c02c2e9c706e",
   "models/data/budget/accounts/new-accounts.csv": "99d727051557e9de291a88c937695d933a90a218d00eea19d08269723e1e4765",
@@ -26,10 +26,10 @@
   "models/data/budget/post-february.csv": "8a24e0456ad73d0f7f2bf86d9f0f125c33a97a7afa90bf992c7f5b7b8d9c6ae8",
   "models/data/cbo/budget_spending_detail_annual_fy_2026-02.csv": "161e2432d955fe37815a761454299a0b61de06298aff9bf4fcd89bb88939e1db",
   "models/data/fiscal-baseline.csv": "489fc66e8175304758eef322076b04b6a92bc18bb8bf60df70b68ea76e5b5591",
-  "models/data/inputs/fiscal-after.csv": "7328a6e467c591da6353a29a69078e0f654faa1f93f8e229d1a8b7edd8636964",
+  "models/data/inputs/fiscal-after.csv": "3ce2a03665f13065d77121df83c66d165ea7a41cf239113a5530a49ac63b1086",
   "models/data/inputs/fiscal-components.csv": "0fb5b9cd7e7b83e00c3c10ceff6ee407d069a64e4e76c33c782b5f17c9009d22",
-  "models/data/inputs/fiscal-profiles.csv": "8f892d26b738d2fe03a7d757d255306dc5784730d68c75483abd6e61379f5005",
-  "models/data/inputs/fiscal-years.csv": "c3ec0822f7208bc7be2ae562e55007933ce68e4eba03d22bd70ef2d1a8e1bc23"
+  "models/data/inputs/fiscal-profiles.csv": "19999e170831471c56fe6a9aefa89d2144be8a78521932c020850c98a0804660",
+  "models/data/inputs/fiscal-years.csv": "0161df7dddac390b805592c8ce31dd95deae614a2820f0a871505bb2ca4f75b6"
  },
  "ledger": "MOD-budget account ledger (R24.2; policy-to-account allocations, R24.3; account crosswalk, R24.3b)",
  "lines": {
@@ -46,7 +46,7 @@
  },
  "model": {
   "id": "MOD-budget",
-  "version": "0.36.0"
+  "version": "0.37.0"
  },
  "unit": "USD_million_nominal",
  "version": "0.3.0",

@@ -123,6 +123,14 @@ class D3:
             self._profiles = P_
         return self._profiles
 
+    def cli1_shape(self):
+        """CLI-1's FY2030-39 year shape in the budget model (fiscal-years.csv), normalized to sum to 1; None if it has none."""
+        if not hasattr(self, "_cli1_shape"):
+            row = next((r for r in read("fiscal-years.csv") if r["id"] == "CLI-1"), None)
+            v = [num(row[f"y{t}"]) for t in YRS] if row else None
+            self._cli1_shape = [x / sum(v) for x in v] if v else None
+        return self._cli1_shape
+
     def annual_fraction(self, rid, amount_tn, y):
         """A row's amount in year y ($T); the climate rows follow the climate account's own path."""
         CL = climate()
@@ -140,7 +148,12 @@ class D3:
             shape = lambda t: 1.52 * self.profiles().get(rid, self.profiles()["flat"])[t - 2030] + CL.account(t)["dividend_bn"] / 1000  # noqa: E731
             return amount_tn * shape(y) / sum(shape(t) for t in YRS)
         if rid == "E1h":
-            return .3 * .9 * w + .3 * CL.CONFIG["credit_split"]["CLI-1"] * CL.item("credits", y) / 1000
+            # the legacy credit set (legacy_gf_tn: $0.90T, plus BAAJA's re-estimate since option C) on the budget model's own
+            # year shape (CLI-1's fiscal-years.csv row, which carries the re-estimate year by year; Codex's P2 on #784), and the
+            # export's delta; the row's own profile (flat) only if CLI-1 has no year shape
+            shape = self.cli1_shape()
+            legacy = CL.CONFIG["legacy_gf_tn"]["CLI-1"] * (shape[y - 2030] if shape else w)
+            return .3 * legacy + .3 * CL.CONFIG["credit_split"]["CLI-1"] * CL.item("credits", y) / 1000
         return amount_tn * w
 
     def series(self, opts):
