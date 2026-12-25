@@ -63,7 +63,7 @@ coal_most,1,0.2,1,"the most of a unit's capacity whose owners give notice in a y
 coal_ramp,300,150,300,"$/kW-yr of loss beyond the usual at which every owner gives notice. Set so a loss of about $50, roughly Britain's from its 2015 carbon price, gives about Britain's 17% a year (17.5 GW in 2015 to 8.5 GW in 2019: DUKES 2017; Green and Staffell 2021). The loss is an estimate"
 coal_refi_shift,25,10,40,$/kW-yr: how much sooner a utility or public owner lets go when CLI-11.07 refinances the old debt. Judgment: the grid simulator cuts the loss they bear from 30 to 40 down to 10
 coal_conv_capex,484.74,346.24,600,"2022 $/kW for a 75 MW unit, falling with size to the 0.35 power: switching a coal boiler to gas (EPA, 2023 Reference Case, table 5-18; low: cyclone boilers)"
-coal_conv_pipe,60,20,200,2022 $/kW for the gas line to the plant. Labeled assumption: EPA's plant-by-plant costs (table 5-22) aren't loaded
+coal_conv_pipe,140,60,210,"$/kW for the gas line to a unit missing from EPA's plant-by-plant table 5-22, which coal_gas_line.csv holds for the rest (average $210): the table's capacity-weighted median, as the grid simulator. Labeled assumption"
 coal_conv_life,15,10,20,years over which an owner recovers the switch. Judgment
 coal_conv_rate,0.07,0.06,0.09,real cost of money for the switch. Judgment
 coal_announced_early,0.17,0,1,"share of announced closings that happen on time while federal hold orders last: owners closed 2.6 of 8.5 GW planned for 2025 and, through November, none of 6.4 GW planned for 2026 (EIA, Today in Energy, April 13, 2026, SRC-4723; EIA-860M, December 2025 and November 2026)"

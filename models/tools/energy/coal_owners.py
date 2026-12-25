@@ -15,12 +15,14 @@ OFF_GRID = ("Industrial CHP", "Commercial CHP", "Industrial Non-CHP", "Commercia
 
 def units():
     """Units able to run, with their owner's kind. Factories' and campuses' own plants are left out, as in the grid simulator."""
+    line = {(r["pid"], r["gid"]): r for r in csv.DictReader(open(os.path.join(HERE, "coal_gas_line.csv"), encoding="utf-8"))}   # EPA table 5-22, as the grid simulator prepared it
     out = []
     for r in csv.DictReader(open(UNITS, encoding="utf-8")):
         if r["Status"].startswith("(OS)") or r["sector"] in OFF_GRID:
             continue
         kind = "merchant" if r["owner"] in MERCHANT or r["sector"].startswith("IPP") else "iou" if r["owner"] == "Investor-owned utility" else "public"
-        out.append(dict(mw=float(r["mw"]), hr=float(r["hr"]), fuel=float(r["fuel_usd"]), ef=float(r["co2r"]), y0=int(float(r["y0"])), fgd=r["fgd"] == "True", kind=kind,
+        g = line.get((r["pid"], r["gid"]))
+        out.append(dict(pipe=float(g["pipe_usd22_kw"]) if g and g["pipe_usd22_kw"] else None, canSwitch=not g or g["can_switch"] != "0", mw=float(r["mw"]), hr=float(r["hr"]), fuel=float(r["fuel_usd"]), ef=float(r["co2r"]), y0=int(float(r["y0"])), fgd=r["fgd"] == "True", kind=kind,
                         close=int(float(r["yr"])) if r["yr"] else None))
     f = FLEET_2025 * 1000 / sum(u["mw"] for u in out)
     return [dict(u, mw=round(u["mw"] * f, 3)) for u in out]

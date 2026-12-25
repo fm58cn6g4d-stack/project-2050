@@ -225,8 +225,8 @@ const CFD = (() => {
     const end = c.rule ? c.rule - 1 : 9999, left = clamp((end - y) / R.taper, 0, 1), gasEnd = c.gasEnd || 9999;
     const earn = (hr, fuel, ef, vom) => { const mc = hr * (fuel + c.P5 * ef) + vom; return c.d.bands.reduce((a, p) => a + Math.max(0, p - mc), 0) * hrs * R.avail / 1000; };
     const switches = u => { // new burners and a gas line, a third less upkeep, 5% more fuel per MWh (EPA's 2023 reference case, tables 5-18 and 5-22)
-      if (!R.convert || u.mw0 < 25) return 0;
-      const capex = (R.convCapex * Math.pow(75 / u.mw0, 0.35) + R.convPipe) * R.infl22, n = Math.min(R.convLife, gasEnd - y - R.notice); if (n < 1) return 0;
+      if (!R.convert || u.mw0 < 25 || u.canSwitch === false) return 0;
+      const capex = (R.convCapex * Math.pow(75 / u.mw0, 0.35) + (u.pipe ?? R.convPipe) * (R.pipeMult ?? 1)) * R.infl22, n = Math.min(R.convLife, gasEnd - y - R.notice); if (n < 1) return 0;
       const crf = R.convRate / (1 - Math.pow(1 + R.convRate, -n)), age = y - u.y0, fom = (R.fomA + R.fomCapex + R.fomAge * age) * R.infl * 0.67;
       const net = earn(u.hr * 1.05, w.gasPower, EF.gas, w.coalVom * 0.75) + cap * R.avail - fom - capex * crf + (R.convSubsidy || 0) * crf;
       u.convNet = net; return net > 0 ? capex : 0; };
