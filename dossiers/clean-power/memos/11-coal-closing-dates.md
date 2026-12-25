@@ -55,17 +55,17 @@ Covered job losses, on the plan's own arithmetic. The first figure counts every 
 - *What it gives up:* most late closures could land in one year, about 21,000 job losses in FY2040.
 
 **B. Spread dates as the condition for the loans (recommended).** Treasury opens a set amount of closings for each year-end from 2033 to 2039, about 10 GW a year for the whole country. Owners pick an open year, first come, first served. If the area's grid operator finds it short of reliable power, the date can move by up to two years, but not past 2039, and the loan stands.
-- *Cost:* about $0.14 billion, range $0 to $0.85 billion, against $0.25 billion booked. **Cost to the goals (quick estimate):** about 0.0 point of FY2056 debt.
+- *Cost:* about $0.14 billion, range $0 to $0.85 billion, against $0.25 billion booked. At the top of the range, **cost to the goals** (quick estimate, not a model run): $1B cost once in FY2036. About +0.0 points of FY2056 debt (102.6% → about 102.6%); gap to under 100%: about 2.6 points. FY2040 debt about +0.0 points. Household tests: not estimated here.
 - *What it gives up:* it is voluntary, and nothing shows how many utilities would sign up. It leaves out private power companies' 20 GW, because their customers can't be charged for the bonds.
 - *Burden:* small. The state commission's order and the closing notice are already needed; the owner adds a year.
 
 **C. B, plus a declining limit for every owner.** The power plant standard would also cap each owner's coal at falling levels from 2033 to 2039.
-- *Cost:* as B. **Cost to the goals (quick estimate):** about 0.0 point.
+- *Cost:* as B, and the same **cost to the goals.**
 - *What it buys:* near certainty. FY2040 job losses fall to about 5,300.
 - *What it gives up:* a new federal rule on each owner, open to lawsuits, that forces closures in places short of power. An owner with one plant has nothing to spread.
 
 **D. B, plus closing payments to private owners.** Treasury runs auctions, and the lowest bids to close on a set date win, as Germany did for hard coal. Alberta also paid its owners, about US$1.1 billion for six plants [5].
-- *Cost:* $2 billion to $8 billion for 20 GW, at $100 to $400 a kilowatt (judgment). **Cost to the goals (quick estimate):** about 0.0 point of FY2056 debt.
+- *Cost:* $2 billion to $8 billion for 20 GW, at $100 to $400 a kilowatt (judgment). At the top of the range, **cost to the goals** (quick estimate, not a model run): $8B cost once in FY2036. About +0.0 points of FY2056 debt (102.6% → about 102.6%); gap to under 100%: about 2.6 points. FY2040 debt about +0.0 points. Household tests: not estimated here.
 - *What it gives up:* it pays owners to do what the 2040 rule makes them do anyway, for plants that hardly run.
 
 **Why B.** It gets most of the gain with a tool the plan already has, at no new cost, and lets owners and states choose their dates. If fewer than half of the utility plants have picked a date by 2032, C is the next step to consider.
@@ -93,4 +93,4 @@ Read December 25, 2026. They are not in the evidence register yet; they would be
 4. Department of Energy, Title 17 program guidance, May 2026. A charge for risk may be added: <https://www.energy.gov/documents/doe-edf-title-17-energy-financing-program-guidance-2026-05-13>
 5. World Bank, on Germany's auctions and Alberta's agreements: <https://documents1.worldbank.org/curated/en/099063025162022732/txt/P177911-5cd5b11b-68b6-4e92-a029-0385bb82a2ec.txt>
 
-Runs: `../regional/late-coal-units.csv` lists the 175 units and the test's dates. The scripts and yearly results are at commit `16933fd`, in `models/tools/grid/data/results/coal-dates/`.
+Runs: `../regional/late-coal-units.csv` lists the 175 units and the test's dates. `../regional/coal-dates/` has the yearly results (`results.txt`) and the scripts, made at commit `16933fd`. The scripts need the simulator's raw data to run. A fourth case there, `idle`, closes any plant that has hardly run for five years; it shuts only about 4 GW early by 2037, so it isn't an option here.

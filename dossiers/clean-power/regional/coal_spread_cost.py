@@ -2,7 +2,7 @@
 
 Role: the arithmetic for memo 11 (../memos/11-coal-closing-dates.md). It books nothing. Workers and places use coal_timing_check.py's method.
 Input: late-coal-units.csv, the 175 units MOD-grid 0.5.1 keeps on coal until the 2040 limit under the adopted plan, with the test's closing dates
-(the grid simulator session's runs, December 25, 2026; its scripts are at commit 16933fd, models/tools/grid/data/results/coal-dates/).
+(the grid simulator session's runs, December 25, 2026; coal-dates/ holds the scripts and yearly results, made at commit 16933fd).
 Usage, after run-all.sh has written build/:  python3 dossiers/clean-power/regional/coal_spread_cost.py
 """
 import collections, csv
