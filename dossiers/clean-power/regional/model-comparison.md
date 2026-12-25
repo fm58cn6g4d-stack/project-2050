@@ -10,7 +10,7 @@ Versions: the energy model is `MOD-energy` 0.4.0 (`models/tools/energy`); the gr
 - **The simulator sits close to the energy model's slow-building case,** which has 65% in 2035 and 87% in 2040.
 - **The standard's payments depend mostly on building speed.** In 2025 dollars over 2031-39: about $11 billion in the energy model, $95 billion in the simulator, $109 billion in the energy model's slow case and nothing in its fast case.
 - **The biggest single difference is coal.** The energy model closes the last coal plant by 2034. The simulator still has 95 GW open in 2035 and none in 2040.
-- **Much of that is a timing rule in the energy model that looks wrong** (part 4). Its owners act on the carbon price from 2026, three years before the plan could be law. Fixing it makes the plan's 2030 emissions cut smaller, 24% to 25% below 2005 instead of 28%. It barely moves the debt.
+- **Much of that is a timing rule in the energy model that looks wrong** (part 4). Its owners act on the carbon price from 2026, three years before the plan could be law. Fixing it makes the plan's 2030 emissions cut smaller, about 25% below 2005 instead of 28%. It barely moves the debt.
 - **What this means for the budget.** The range should run from the fast case to the slow case, and the simulator points to its upper half. Help for coal workers may also be needed later than booked, at about the same cost (part 5).
 
 ## 1. What each model is for
@@ -87,15 +87,15 @@ The simulator skips some years after 2035; its total fills them on a straight li
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | As it is | 105 | 41 / 0 | 195 / 364 | 52 / 74 / 95% | 15 | 28.3 / 42.8 / 56.4% | |
 | Owners react from 2029 | 34 | 91 / 0 | 132 / 311 | 49 / 71 / 94% | 38 | 25.3 / 41.7 / 56.1% | −0.02 |
-| And at most 14.9 GW closes a year until 2039 | 34 | 121 / 47 | 109 / 292 | 49 / 71 / 94% | 37 | 24.2 / 41.7 / 56.1% | −0.04 |
+| *Test: the same, if closures never beat the 14.9 GW record before 2039* | 34 | 121 / 47 | 109 / 292 | 49 / 71 / 94% | 37 | 24.2 / 41.7 / 56.1% | −0.04 |
 | The simulator's coal fleet, nothing else changed | 24 | 139 / 95 | 118 / 272 | 52 / 75 / 95% | 14 | 24.8 / 42.6 / 56.4% | +0.06 |
 | *The simulator itself* | | 139 / 95 | 132 / 218 | 49 / 66 / 87% | | | |
 
-- **Emissions move most.** With both changes the country emits about 1.7 billion tons more over 2026-50. The gap is widest in 2030 and nearly gone by 2040.
-- **The debt barely moves.** The clean standard's payments rise by about $22 billion over ten years, mostly offset by other lines. 2056 debt falls by less than 0.01 point in the slow case and 0.14 point in the fast case.
+- **Emissions move most.** With owners reacting from 2029, the country emits about 1.5 billion tons more over 2026-50 (1.7 in the record-pace test). The gap is widest in 2030 and nearly gone by 2040.
+- **The debt barely moves.** The clean standard's payments rise by about $22 billion over ten years, mostly offset by other lines. In the record-pace test, 2056 debt falls by less than 0.01 point in the slow case and 0.14 point in the fast case.
 - **The two models then agree better before 2035.** Clean power in 2030 is 49% in both. The later gap, 71% against 66% in 2035, is building speed.
 - **Coal explains most of the battery gap.** With the simulator's coal fleet, the energy model needs 92 GW fewer batteries in 2035, out of a gap of 146.
-- **Closure dates for coal matter more, not less.** With both changes the energy model also has 47 GW open in 2035.
+- **How long coal stays depends on how fast owners can close under the law.** With no limit it is gone by 2035. In the record-pace test 47 GW is still open then.
 
 **Solar under current law.** The energy model has 2,266 TWh of solar in 2050 and the simulator 1,361. Two rules drive it:
 
@@ -115,7 +115,7 @@ The minimum build alone would give about 1,750 TWh, more than the simulator buil
 
 - **Budget range.** Carry the standard's payments from the fast case to the slow case, as option C does. The simulator is a reason to take the upper half of that range seriously, not to move the middle figure.
 - **Coal closures.** The transition guarantee (`CLI-11`) is timed on the energy model's closures, mostly before 2035. On the simulator's dates its cost and the debt barely change, but a third or more of the workers would lose their jobs in 2038-40 (`coal-timing.md`).
-- **Fix the energy model's timing (recommended).** Let owners and builders react from 2029, and cap coal closures at the record year until the 2040 rule. This changes the results of record, so it comes as its own change. Espen asked for it on December 25.
+- **Fix the energy model's timing (recommended).** Through 2028, match what owners are doing and have announced. Once the plan is law, let owners and builders respond to its prices and rules, with no ceiling taken from past closures. Keep only limits with evidence of a real constraint, such as grid reliability, equipment or crews, each with its source and a test that eases it. This changes the results of record, so it comes as its own change. Espen asked for it on December 25.
 - **Next checks, in order:** the minimum solar build after 2040; how solar's value falls in each model; and the rest of the battery gap.
 
 ## 6. The sales share
@@ -125,7 +125,7 @@ The standard is a share of power sold (`CLI-3A.01`). Both models use 0.921. The 
 ## Limits
 
 - Part 4's debt figures move only the clean standard's payments, the clean power credits and the carbon price. The transition guarantee isn't moved (`coal-timing.md`).
-- The 14.9 GW cap is a record, not a physical limit. A strong law could beat it.
+- The 14.9 GW record is used only as a test of slower closures. It isn't a limit on what the plan can do: no past year had a law like it.
 - Both models are working or exploratory tools, not official scores.
 - They share many inputs, so agreement between them is weaker evidence than two independent studies would be.
 - The simulator covers the lower 48 states. The energy model counts the whole country, less than 1% more power.
