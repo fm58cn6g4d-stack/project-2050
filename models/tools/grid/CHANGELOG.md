@@ -2,6 +2,10 @@
 
 Role: the version history of `MOD-grid`, newest first. Status: current.
 
+## 0.5.1 (2026-12-25)
+
+No run and no result of the main cases changed. Fixes from the review of #783: in the page's design mode, an old result clears when the design changes, gas plants already built can be removed (oldest first), and removing an existing plant saves its upkeep instead of its whole building cost. A run that isn't fully solved can no longer be saved, a change to any committed input marks old runs as out of date, and the national demand files rebuild from named commits. A new check covers data centers that are waiting to connect.
+
 ## 0.5.0 (2026-12-25)
 
 All runs redone, because the clean standard and state standards were charged on all the power the grid carries instead of on sales, which are 7.9% lower. That had made the standard's payments more than twice too high, and the plan too clean after 2040. Also added: a page on every power source and tool, ten runs of sources the plan holds low or leaves out, what a new clean source would have to cost, and the regional check's electric bills. The plan's payments over 2031-39 fell from $204 billion to about $95 billion, and its 2050 clean share from 95% to 93%.

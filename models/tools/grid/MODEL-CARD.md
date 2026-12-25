@@ -1,6 +1,6 @@
 # Grid simulator: model card
 
-Role: the model card of `MOD-grid`, which shows how the plan's power policies work, together and apart, on a realistic U.S. grid from 2026 to 2050. It serves Espen's planning. Status: **exploratory** (a planning aid; not reviewed for release). It books nothing: no budget figure, result of record or dossier number comes from it, and the energy model (`MOD-energy`) stays the source for those. Owner: the Project 2050 lead session (Claude Code), through GitHub issues on this repository. Version: 0.5.0, see [`CHANGELOG.md`](CHANGELOG.md). Every output is analysis of the evidence, not an official score or a benefit determination.
+Role: the model card of `MOD-grid`, which shows how the plan's power policies work, together and apart, on a realistic U.S. grid from 2026 to 2050. It serves Espen's planning. Status: **exploratory** (a planning aid; not reviewed for release). It books nothing: no budget figure, result of record or dossier number comes from it, and the energy model (`MOD-energy`) stays the source for those. Owner: the Project 2050 lead session (Claude Code), through GitHub issues on this repository. Version: 0.5.1, see [`CHANGELOG.md`](CHANGELOG.md). Every output is analysis of the evidence, not an official score or a benefit determination.
 
 License: the code is Apache 2.0, this card and the model's other writing are CC BY 4.0, and its parameter and data files are CC0 (see [`LICENSES.md`](../../../LICENSES.md); `DEC-2026-11-25-33`), except data from others, which keeps the terms listed in [`DATA-REGISTER.md`](DATA-REGISTER.md). The page includes the HiGHS solver (`web/highs.js`, `web/highs.wasm`, version 1.16.1), under the MIT license in `web/highs.LICENSE.txt`.
 
@@ -116,6 +116,7 @@ Results, including the failures, are in `data/results/` and on the page under "H
 
 ## Known issues
 
+- When a data center's connection is delayed in a place covered by the data center rule, the model still counts it as able to turn down. None of the 233 saved runs has both in one zone, and `tests/test_logic.py` fails if one ever does. The equation will be fixed in the next version, because that means redoing every run.
 - The full model can't run in the project's automatic checks: it needs about 20 GB of public downloads and solver packages. Only `tests/test_files.py` runs there. The rest are run by hand before each version, and their results are committed in `data/results/`.
 - Parameters aren't on the project's schema, and there is no results file with the project's header or run log yet.
 - The runs use car and heat pump demand from the energy model before its December 24 correction (#774), which moved it by at most 5.4 TWh in any year.
