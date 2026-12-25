@@ -35,6 +35,7 @@ OFF = dict(
     delivery=False, delivery_lead=0, vehicles=False, heat=False, wx=False, certfix=False, refi=False,
     coal_idle=False, conn_extra=0., pjm_rule=True,     # tests, none adopted: idle coal closing, faster connections, the model without PJM's reserve requirement
     switch_end=None, switch_loan=True,           # coal units that switch to gas: the first year they may not burn it (a test), and whether CLI-11.07's refinancing still covers a unit that switches (undecided; memo 11)
+    coal_cap=None,                               # under the plan no yearly limit on coal closings (Espen, December 25, 2026); two years' notice and the hold where power is short set the pace. Tests: the record's pace (0.08) and just above the fastest region-year on record (0.22)
     ease='',                                     # tests of the building limits: 'conn', 'build' or 'all' doubles them from 2029
     expect_from=2029, expect_share=1.,           # owners and builders count on the plan's carbon price only once it is law (early 2029), and on all of its scheduled rise; half is a test (they fear repeal)
     demand='central', build='central', gas='central', capcost='central', linedelay=0)

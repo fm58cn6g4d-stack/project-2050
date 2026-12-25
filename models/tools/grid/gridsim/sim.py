@@ -19,6 +19,19 @@ def conn_base():
 
 
 CONN0 = conn_base()
+
+
+def agreements():
+    """Connection agreements signed each year, by region: GW as this model counts connections (a battery as half). LBNL reports five regions by year; for the rest, the agreements still waiting to be built, over the average wait in those five."""
+    d = pd.read_csv(DATA+'/research/connection_agreements.csv'); yr = [f'a{y}' for y in range(2016, 2026)]; k = d.a2025.notna(); wait = d.signed_gw[k].sum()/d.a2025[k].sum(); d.loc[~k, yr] = np.repeat((d.signed_gw[~k]/wait).values[:, None], 10, 1)
+    tot = d.solar_gw+d.storage_gw+d.wind_gw+d.gas_gw; wt = (tot-.5*d.storage_gw)/tot; A = np.zeros((w.NG, 10)); U = np.zeros(w.NG); own = dict(zip(w.REG, CONN0))
+    for i, r in d.iterrows():
+        m = r.model_regions.split(); t = sum(own[x] for x in m)
+        for x in m: j = w.REG.index(x) if isinstance(w.REG, list) else list(w.REG).index(x); A[j] = r[yr].values.astype(float)*wt[i]*own[x]/t*1e3; U[j] = (r.active_gw-r.signed_gw)*wt[i]*own[x]/t*1e3
+    return A, U
+
+
+SIGNED, WAITING = agreements()
 BASIS = {}      # starting points from the current-law run, by year
 
 
@@ -103,7 +116,7 @@ class Sim:
     # ---- national and regional limits
     def limits(s, y, step):
         p, a = s.p, s.a; g = lambda k: a[k]; tr = 2029-p['delivery_lead']; bl = {'central': 1., 'low': .9, 'high': 1.1}[p['build']]
-        def grow(b, g0, g1, start):
+        def grow(b, g0, g1, start, y=y):
             v = b
             for q in range(2026, y+1): v *= 1+(g1 if (p['delivery'] and q > start) else g0)*(1 if q <= 2036 else .4 if q <= 2042 else .15)*bl
             return v
@@ -111,14 +124,17 @@ class Sim:
         turb = g('turbine_2027')*(1+g('turbine_growth'))**(min(y, 2040)-2027); wind = g('wind_max_2026')*(1+g('wind_growth'))**max(0, min(y, 2040)-2029)
         rto = np.array([1. if r in ('CAISO', 'ISONE', 'MISO', 'NYISO', 'PJM', 'SPP') else 0. if r == 'ERCOT' else g('conn_baaja_other') for r in w.REG]); full = np.ones(w.NG)      # section 2106 covers grid-operator regions; Texas is outside the law
         reach = lambda q: np.where((full > 0) & p['queue'] & (q >= 2032) & (np.array(w.REG) != 'ERCOT'), 1., rto)*(1. if q >= 2030 else .25)
-        cg = lambda q: g('conn_growth_law')+(p['conn_extra'] if q >= 2029 else 0)+g('conn_growth_baaja')*s.phi[q]*reach(q)+(g('conn_growth_money') if p['gridmoney'] and 2031 <= q <= 2040 else 0)+(g('conn_growth_util') if p['utilrules'] and q >= 2031 else 0)
-        f = 1.
-        for q in range(2027, y+1): f *= 1+cg(q)*(1 if q <= 2040 else .3)*bl
+        # Connections: what opens in a year is the average of the agreements signed two to five years before, times the share that get built. Signing holds at its 2025 pace; where the permitting law's rules apply (one queue,
+        # a fixed fee, one decision), the projects already waiting also get their answers, over a few years, and later requests replace them,
+        # growing with what crews can build: once answers are prompt, crews and equipment set the pace, not the queue.
+        signed = lambda q: SIGNED[:, q-2016] if q <= 2025 else SIGNED[:, 9]*(1+g('conn_growth_law'))**(min(q, 2040)-2025)+WAITING*g('conn_reach_share')/g('conn_clear_years')*s.phi[min(q, 2050)]*reach(q)*max(1., grow(1., g('crew_growth'), g('crew_growth_plan'), tr, min(q, 2050))/grow(1., g('crew_growth'), g('crew_growth_plan'), tr, 2032))
+        built = g('conn_built')+(g('conn_built_money') if p['gridmoney'] and 2031 <= y <= 2040 else 0)+(g('conn_built_util') if p['utilrules'] and y >= 2031 else 0)
+        CO = np.mean([signed(q) for q in range(y-5, y-1)], axis=0)*built*bl*(1+p['conn_extra'])**max(0, min(y, 2040)-2028)
         loc = np.zeros(w.NG)
         for l in s.lines:   # lines inside a region also open local connections: 0.15 GW a year for each GW-class project in its first five years
             if l.get('done') and l['done'] <= y < l['done']+5 and l['a'] is not None: loc[w.RI[l['a']]] += 150.*(1 if l['link'] is None else .5)
         
-        z1 = 2. if p['ease'] in ('build', 'all') and y >= 2029 else 1.; z2 = 2. if p['ease'] in ('conn', 'all') and y >= 2029 else 1.; return dict(crew=crew*1e3*z1, equip=eq*1e3*z1, turbine=turb*1e3*z1, wind=wind*1e3*z1, conn=(CONN0*f+loc)*z2)
+        z1 = 2. if p['ease'] in ('build', 'all') and y >= 2029 else 1.; z2 = 2. if p['ease'] in ('conn', 'all') and y >= 2029 else 1.; return dict(crew=crew*1e3*z1, equip=eq*1e3*z1, turbine=turb*1e3*z1, wind=wind*1e3*z1, conn=(CO+loc)*z2)
 
     # ---- one year
     def year(s, y, step, probe=False):
@@ -389,7 +405,7 @@ class Sim:
         if not held:
             # under today's law, closings go no faster than regions have managed: commissions, contracts, replacement plants and reliability studies set the pace (tests/test_coal_history.py). Units stay where supply is short
             for r in range(w.NG):
-                j = c.index[cand & (w.RI[z] == r)]; j = sorted(j, key=lambda i: mar[i]+stick[i]); lim_ = a['coal_pace_plan' if y >= p['expect_from'] and (p['price'] or p['pps'] or p['refi']) else 'coal_pace']*step*c.mw[(w.RI[z] == r) & c.state.isin(['run', 'notice', 'ccs'])].sum()+300; tot = 0
+                j = c.index[cand & (w.RI[z] == r)]; j = sorted(j, key=lambda i: mar[i]+stick[i]); lim_ = ((p['coal_cap'] or 1.) if y >= p['expect_from'] and (p['price'] or p['pps'] or p['refi']) else a['coal_pace'])*step*c.mw[(w.RI[z] == r) & c.state.isin(['run', 'notice', 'ccs'])].sum()+300; tot = 0
                 for i in j:
                     if tight[i]: c.loc[i, 'why'] = 'losing money, but held open: the area is short of reliable power'; continue
                     if tot+c.mw[i] > lim_: continue
@@ -407,6 +423,8 @@ class Sim:
                 room -= c.mw[i]; s.ccs_started += c.mw[i]; c.loc[i, 'state'] = 'ccs'; c.loc[i, 'ccs_on'] = y+7; c.loc[i, 'close'] = np.nan; c.loc[i, 'why'] = 'adds carbon capture: the capture credit and the carbon price it avoids pay for it'
         if p['pps']:      # CLI-4A.01: no coal unit without capture after the end of 2039
             j = run & (c.close.isna() | (c.close >= p['pps_year'])) & (y >= p['pps_year']-3-step); c.loc[j, 'close'] = p['pps_year']-.01; c.loc[j, 'why'] = 'plan: the power plant standard ends coal without carbon capture by 2040'
+        # the grid operator looks again before the date: while an area is short of reliable power, a closing its owner chose waits
+        late = c.state.eq('notice') & c.why.str.startswith('uneconomic') & (c.close <= nxt+.5) & tight; c.loc[late, 'close'] = nxt+1.
         for i, st, mg, cl in zip(c.index, c.state, c.margin, c.close): c.at[i, 'hist'].append((y, st, round(float(mg), 1)))
 
     def run(s):
