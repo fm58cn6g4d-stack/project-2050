@@ -2,7 +2,7 @@
 dispatches within the year's limits (connections by region, and one national pool of crews, equipment and turbines shared by everything); (3) each coal
 unit's owner looks at the year's prices and decides to run, give notice, convert or retrofit; (4) new lines start where price gaps pay for them.
 No foresight beyond the known carbon price path in new gas plants' costs. Money: 2025 dollars."""
-import sys, time, json, numpy as np, pandas as pd
+import sys, time, json, zlib, numpy as np, pandas as pd
 from .base import *
 from . import world as w, policy as PO, lines as LN, adequacy as AD
 from .lp import LP
@@ -121,7 +121,7 @@ class Sim:
             for q in range(2026, y+1): v *= 1+(g1 if (p['delivery'] and q > start) else g0)*(1 if q <= 2036 else .4 if q <= 2042 else .15)*bl
             return v
         crew = grow(g('crew_2025'), g('crew_growth'), g('crew_growth_plan'), tr); eq = grow(g('equip_2025'), g('equip_growth'), g('equip_growth_plan'), 2028-p['delivery_lead'])
-        turb = g('turbine_2027')*(1+g('turbine_growth'))**(min(y, 2040)-2027); wind = g('wind_max_2026')*(1+g('wind_growth'))**max(0, min(y, 2040)-2029)
+        turb = g('turbine_2027')*(1+g('turbine_growth'))**(min(y, 2040)-2027); fast = max(0, min(y, 2035)-2029) if p['price'] or p['ces'] or p['credits'] else 0; wind = g('wind_max_2026')*(1+g('wind_growth_plan'))**fast*(1+g('wind_growth'))**(max(0, min(y, 2040)-2029)-fast)
         rto = np.array([1. if r in ('CAISO', 'ISONE', 'MISO', 'NYISO', 'PJM', 'SPP') else 0. if r == 'ERCOT' else g('conn_baaja_other') for r in w.REG]); full = np.ones(w.NG)      # section 2106 covers grid-operator regions; Texas is outside the law
         reach = lambda q: np.where((full > 0) & p['queue'] & (q >= 2032) & (np.array(w.REG) != 'ERCOT'), 1., rto)*(1. if q >= 2030 else .25)
         # Connections: what opens in a year is the average of the agreements signed two to five years before, times the share that get built. Signing holds at its 2025 pace; where the permitting law's rules apply (one queue,
@@ -401,7 +401,9 @@ class Sim:
         cf = np.where(spread > 0, av, 0.)[:, :w.NR]@w.WT/8760; c['idle'] = np.where(cf < .10, c.idle+step, 0) if 'idle' in c else 0*cf
         if p['coal_idle'] and y >= 2030:
             j = run & (c.idle >= 5) & c.close.isna(); c.loc[j, 'close'] = y+a['coal_notice']; c.loc[j, 'state'] = 'notice'; c.loc[j, 'why'] = 'plan test: it ran less than a tenth of the time for five years'
-        cand = run & ~c.why.str.startswith(('uneconomic', 'plan')) & (c.neg >= need) & (~(c.close <= y+a['coal_notice']+.5))
+        # a regulated or public utility decides in its resource plan, filed every few years; a merchant owner can decide in any year
+        cyc = max(1, int(round(a['plan_cycle_years']))); turn = c.kind.eq('merchant') | np.array([step >= cyc or (y+zlib.crc32(str(e).encode())) % cyc == 0 for e in c.entity])
+        cand = run & turn & ~c.why.str.startswith(('uneconomic', 'plan')) & (c.neg >= need) & (~(c.close <= y+a['coal_notice']+.5))
         if not held:
             # under today's law, closings go no faster than regions have managed: commissions, contracts, replacement plants and reliability studies set the pace (tests/test_coal_history.py). Units stay where supply is short
             for r in range(w.NG):

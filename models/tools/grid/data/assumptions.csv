@@ -86,3 +86,5 @@ switch_cap,484.74,346.24,640,2022$/kW at 75 MW,sourced,"New gas burners and chan
 switch_hr,0.05,0.03,0.08,share,sourced,"Extra fuel a coal boiler needs once it burns gas: EPA, same table"
 switch_life,20,12,30,years,assumption,"Years over which an owner expects to earn back a switch to gas, given the age of the boilers"
 switch_loan_value,10,5,20,$/kW-yr,assumption,"What a utility gives up by switching if CLI-11.07's refinancing covers only units that retire: about 2.5 points of interest on $400 a kilowatt still owed (memo 11)"
+wind_growth_plan,0.27,0.12,0.39,share a year,sourced,"Growth in the wind industry's yearly output for the plan's first six years, 2029-2035: what it managed in its fastest long stretch (yearly additions, two-year averages, grew 27% a year from 2006 to 2012 and up to 39% over other six-year spans; EIA-860M). After that, wind_growth"
+plan_cycle_years,3,1,4,years,sourced,"How often a utility files the resource plan in which it decides on closing plants: every three years in Indiana, Kentucky (807 KAR 5:058) and Georgia (O.C.G.A. 46-3A-2); Washington every four, with a two-year update"

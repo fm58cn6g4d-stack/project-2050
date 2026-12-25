@@ -44,7 +44,7 @@ def catalog():
             for x in ('low', 'high'): R[f'{b}?{k}={x}'] = scenario(on, **{k: x})
         for k in ('conn_growth_law', 'conn_built', 'conn_clear_years', 'wacc', 'coal_stick_iou', 'turbine_growth', 'wind_growth')+(('wind_zone_growth',) if b == 'current' else ()):
             for x in ('low', 'high'): R[f'{b}?{k}={x}'] = scenario(on, sens={k: x})
-        for k in ('coal_pace',) if b == 'current' else ('coal_look_years', 'build_look_years', 'wind_zone_growth_plan', 'switch_cap'):
+        for k in ('coal_pace',) if b == 'current' else ('coal_look_years', 'build_look_years', 'wind_zone_growth_plan', 'wind_growth_plan', 'plan_cycle_years', 'switch_cap'):
             for x in ('low', 'high'): R[f'{b}?{k}={x}'] = scenario(on, sens={k: x})
         for x in (4,): R[f'{b}?linedelay={x}'] = scenario(on, linedelay=x)
     import random; g = random.Random(2050); H = {}      # random mixes no other run covers, to test the page's quick estimate
