@@ -103,6 +103,14 @@ async function run(b, w, h, scheme) {
   await tab('design'); await p.click('#g-addp'); await p.click('#g-addl'); await p.fill('#g-cq', 'WY'); await wait(80); await (await p.$$('[data-cu]'))[0].selectOption('gas');
   await p.click('#g-run'); await p.waitForFunction(() => /Result for|didn/.test(document.querySelector('#g-res')?.textContent || ''), null, {timeout: 120000});
   await look('design result'); await shot('design-result'); if (/didn/.test(await p.textContent('#g-res'))) bad.push(tag+' design test failed');
+  const has = () => p.$eval('#g-res', e => e.textContent.trim().length > 0), run2 = async () => { await p.click('#g-run'); await p.waitForFunction(() => /Result for|didn/.test(document.querySelector('#g-res')?.textContent || ''), null, {timeout: 120000}); };
+  await p.click('#g-addl'); if (await has()) bad.push(tag+' an old result stayed after the design changed'); await p.click('#g-undo'); if (await has()) bad.push(tag+' an old result came back after undo');
+  if (w > 1000 && scheme === 'light') {      // removing gas plants must reach the ones already there, and save upkeep only
+    const z = await p.$eval('#g-z', e => [...e.options].find(o => /Texas/.test(o.textContent)).value); await p.selectOption('#g-z', z); await p.selectOption('#g-k', 'gascc'); await p.fill('#g-gw', '-5'); const c0 = await p.evaluate(async () => { await designData(); return applied(await designData()).cost; }); await p.click('#g-addp');
+    const [c1, gone] = await p.evaluate(async i => { const q = await designData(), a = applied(q), t = o => o.cap.gascc[i]+o.cap.gascc_new[i]; return [a.cost, t(q)-t(a.s)]; }, +z); if (Math.abs(gone-5000) > 1 || Math.abs(c0-c1-5*.035) > .001) bad.push(`${tag} removing 5 GW of gas removed ${gone} MW and saved $${(c0-c1).toFixed(3)} bn`);
+    await p.click('#g-undo');
+  }
+  await run2();
   await p.fill('#g-name', 'Test'); await p.click('#g-save'); await look('saved'); await p.click('#g-copy'); await p.click('[data-load="0"]'); await p.click('[data-del="0"]'); await p.click('#g-undo'); await p.click('#g-clear'); await look('cleared');
   await p.close();
 }

@@ -2,9 +2,13 @@
   python3 -m gridsim.runs base | singles | pairs | variants | ranges | holdout   (each skips what is already done with the current code version)"""
 import sys, os, json, time, itertools, hashlib, numpy as np
 from multiprocessing import get_context
-from .base import RAW
+from .base import RAW, DATA
 from . import policy as PO
 OUT = RAW+'/runs6'; os.makedirs(OUT, exist_ok=True); VERSION = hashlib.sha256(b''.join(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), f), 'rb').read() for f in ('gridsim/base.py', 'gridsim/world.py', 'gridsim/policy.py', 'gridsim/lines.py', 'gridsim/sim.py', 'gridsim/lp.py', 'gridsim/adequacy.py', 'data/pjm_accreditation.csv', 'data/pjm_requirement.csv', 'data/ties_alternative.csv', 'data/ties_notexas.csv', 'data/ties_midwest20.csv', 'data/assumptions.csv', 'data/links.csv', 'data/nerc_minimum.csv', 'data/nuclear_sites.csv', 'data/research/transmission_projects.csv'))).hexdigest()[:12]   # which code and data made a run
+# Everything else the model reads from data/. If any of it changes, the version changes too, so old results can't pass as current. FIRST marks the inputs the version 0.5.0 runs were made with.
+# Not covered: the raw downloads outside the repository. New results from them go to a new folder.
+INPUTS = ('coal_storage_miles.csv', 'coal_units.csv', 'county_zone.csv', 'fuel2025_gas_state_month.csv', 'gen2025_zone_month.csv', 'national_model.csv', 'planned.csv', 'storage_zones.json', 'vre_ratio.csv', 'zone_energy.csv', 'zones.csv', 'vre_bins_wind.csv', 'vre_bins_solar.csv', 'vre_bins_offwind.csv', 'research/data_centers_by_state.csv', 'research/nuclear_events.csv', 'research/siting_restrictions_by_state.csv')
+FIRST = 'e58d31db'; _in = hashlib.sha256(b''.join(open(os.path.join(DATA, f), 'rb').read() for f in INPUTS)).hexdigest()[:8]; VERSION += '' if _in == FIRST else '-'+_in
 SW = PO.SWITCHES
 key = lambda on: '+'.join(s for s in SW if s in on) or 'none'
 
@@ -56,6 +60,8 @@ def clean(o):
 
 
 def pack(s):
+    bad = {y: o['status'] for y, o in s.out.items() if o['status'] != 'Optimal'}
+    if bad: raise RuntimeError(f'not solved: {bad}')      # a year without a true solution must not be saved as a result
     L = [{k: l.get(k) for k in ('id', 'name', 'a', 'b', 'link', 'mw', 'miles', 'kv', 'type', 'kind', 'stage', 'start', 'done', 'status', 'why', 'origin', 'geo', 'cal', 'inter', 'source', 'year', 'cost', 'taken')} for l in s.lines]
     C = [dict(i=int(i), state=r['state'], close=r['close'], why=r['why'], conv=bool(r['conv']), ccs_on=r['ccs_on'], held=bool(r['held']), hist=r['hist']) for i, r in s.coal.iterrows()]
     return clean(dict(version=VERSION, years=s.years, out={y: {k: v for k, v in o.items() if k != 'lines'} for y, o in s.out.items()}, lines=L, coal=C, setting=s.p))
@@ -111,7 +117,7 @@ def one(a):
 
 def done(k):
     """Finished with this version of the code and data."""
-    f = f'{OUT}/{k.replace("/", "_")}.json'; h = open(f).read(200) if os.path.exists(f) else ''; return h.startswith('{"version":"'+VERSION) and '2050]' in h      # and run to the last year
+    f = f'{OUT}/{k.replace("/", "_")}.json'; h = open(f).read(200) if os.path.exists(f) else ''; return h.startswith('{"version":"'+VERSION+'"') and '2050]' in h      # and run to the last year
 
 
 if __name__ == '__main__':

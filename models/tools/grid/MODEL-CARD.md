@@ -1,6 +1,6 @@
 # Grid simulator: model card
 
-Role: the model card of `MOD-grid`, which shows how the plan's power policies work, together and apart, on a realistic U.S. grid from 2026 to 2050. It serves Espen's planning. Status: **exploratory** (a planning aid; not reviewed for release). It books nothing: no budget figure, result of record or dossier number comes from it, and the energy model (`MOD-energy`) stays the source for those. Owner: the Project 2050 lead session (Claude Code), through GitHub issues on this repository. Version: 0.5.0, see [`CHANGELOG.md`](CHANGELOG.md). Every output is analysis of the evidence, not an official score or a benefit determination.
+Role: the model card of `MOD-grid`, which shows how the plan's power policies work, together and apart, on a realistic U.S. grid from 2026 to 2050. It serves Espen's planning. Status: **exploratory** (a planning aid; not reviewed for release). It books nothing: no budget figure, result of record or dossier number comes from it, and the energy model (`MOD-energy`) stays the source for those. Owner: the Project 2050 lead session (Claude Code), through GitHub issues on this repository. Version: 0.5.1, see [`CHANGELOG.md`](CHANGELOG.md). Every output is analysis of the evidence, not an official score or a benefit determination.
 
 License: the code is Apache 2.0, this card and the model's other writing are CC BY 4.0, and its parameter and data files are CC0 (see [`LICENSES.md`](../../../LICENSES.md); `DEC-2026-11-25-33`), except data from others, which keeps the terms listed in [`DATA-REGISTER.md`](DATA-REGISTER.md). The page includes the HiGHS solver (`web/highs.js`, `web/highs.wasm`, version 1.16.1), under the MIT license in `web/highs.LICENSE.txt`.
 
@@ -91,7 +91,7 @@ What one added source or tool does to the plan's clean share, in points:
 | States lift reactor limits | 0 | 0 | 0 |
 | All but the last | +7.1 | +2.2 | +2.3 |
 
-Compared with `MOD-energy` 0.3.0 with the 2026 permitting law (the decided set on Path L in `models/tools/energy/baaja_results.md`, on main on December 25, 2026; not the scenario `decided_permit` in its `results.json`): the plan's 2035 clean share is 74% there and 66% here, and 95% against 87% in 2040. Its payments are charged on power made, not sold. A revision (0.4.0) wasn't on main when this version was finished.
+Compared with `MOD-energy` 0.4.0 (the decided set in `models/tools/energy/results.md`, on main at `b15b958`; both models include the 2026 permitting law and charge the standard on power sold): the plan's 2035 clean share is 74% there and 66% here, and 95% against 87% in 2040. Its case with plants built slowly has 65% and 87%. Its payments under the standard are $15 billion over FY2030-39 in each year's dollars, from nothing built fast to $172 billion built slowly; the $95 billion here is in 2025 dollars and calendar years.
 
 PJM's own study (October 2026) has 2.7 GW short in 2029, 11.6 in 2030, 14.1 in 2031, 16.9 in 2032, 18.6 in 2033 and 28.6 in 2035.
 
@@ -116,9 +116,10 @@ Results, including the failures, are in `data/results/` and on the page under "H
 
 ## Known issues
 
+- When a data center's connection is delayed in a place covered by the data center rule, the model still counts it as able to turn down. None of the 233 saved runs has both in one zone, and `tests/test_logic.py` fails if one ever does. The equation will be fixed in the next version, because that means redoing every run.
 - The full model can't run in the project's automatic checks: it needs about 20 GB of public downloads and solver packages. Only `tests/test_files.py` runs there. The rest are run by hand before each version, and their results are committed in `data/results/`.
 - Parameters aren't on the project's schema, and there is no results file with the project's header or run log yet.
-- The runs use car and heat pump demand from the energy model before its December 24 correction (#774), which moved it by at most 5.4 TWh in any year.
+- The runs use car, truck and heat pump demand from the energy model before its December 24 changes (#774, #784). Against version 0.4.0, none of the three is off by more than 4.8 TWh in any year.
 - The 2025 share of power sold (92.1%) is held to 2050.
 - The release review hasn't been done.
 

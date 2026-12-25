@@ -1,6 +1,6 @@
 """Runs the project's national energy model (models/tools/energy) as it stood at a named commit, and saves its yearly numbers.
   python3 etl/n1_national.py e109e7d data/national_model.csv            car, truck and heat pump demand for every run
-  python3 etl/n1_national.py b64306d data/national_model_current.csv    comparison figures on the page and in the card
+  python3 etl/n1_national.py b15b958 data/national_model_current.csv    comparison figures on the page and in the card
   add --check to compare with the saved file instead of writing it
 It works in a temporary copy taken from git, so the energy model and its results are never touched. The engine works out yearly electricity use by
 cars, trucks, heat pumps and factory heat (TWh) but doesn't return it, so the copy gets one added line that returns those four values. No equation changes."""

@@ -25,6 +25,11 @@
   "d": "3,495 run-years rebuilt from the saved results; crews, turbines and wind"
  },
  {
+  "n": "No data center counts as turned down before it is connected",
+  "ok": true,
+  "d": "No zone has both in any run"
+ },
+ {
   "n": "No reactor is built where state law blocks it",
   "ok": true,
   "d": "10 zones closed to new reactors, except in the one test that lifts those laws"
