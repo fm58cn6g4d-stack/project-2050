@@ -71,6 +71,7 @@ Role: section 6 of the clean power dossier. It prices the provisions of `4-speci
 | The December 22 answers (#753; below) | CLI-5H1, CLI-1R1, CLI-11R1, CLI-5HA, CLI-1HC | 23.9 | 0 | none |
 | **The decided set on the general fund, booked** | | **1,721.8** | **75.0** | **1,733.5; 83.6** |
 
+- **Since this recount** (the same rows, the same method): about $1,714 billion and $76.4 billion on main after #774 and #770; **about $1,982 billion over FY2030-39 and $99.5 billion in FY2040 with option C** (part 6, 6g; `DEC-2026-12-24-05`): the standard's payments net of their offset +$115 billion (+$31.6 billion in FY2040), CLI-1's window +$128 billion, the smaller FY2038-39 hold +$26 billion, CLI-1R1 −$1 billion; in FY2040 CLI-1's lower tail −$8.1 billion. The table and the bullets below are the recount at `7d37306`.
 - **By year** (FY2030 to FY2039, $ billion): 148.8, 157.7, 174.0, 183.4, 189.1, 168.1, 171.9, 176.8, 175.2, 176.8; then 75.0 in FY2040.
 - **What moved since November** (−$11.7 billion over FY2030-39, −$8.6 billion in FY2040):
   - the credits held in FY2038-39, −$47.1 billion (the hold was about $52 billion on its memo, $47.1 billion as booked);
@@ -78,7 +79,7 @@ Role: section 6 of the clean power dossier. It prices the provisions of `4-speci
   - the carbon price's start in January 2031 (`DEC-2026-12-02-05`): the fee lines lose FY2030 (−$5.1 billion), and the general fund pays FY2030's transition help itself (`DEC-2026-12-02-06`), so the add-ons rise (+$9.7 billion);
   - the standard's payments on the energy model's rerun (+$4.2 billion net of their offset), permitting staff (+$3.7 billion) and smaller changes to the retrofit credit, the guarantee and the credits (−$1.0 billion);
   - in FY2040, the credits' tail corrected to step down under the statute (`DEC-2026-11-25-17`), −$9.7 billion, and small changes elsewhere, about +$1 billion.
-- **Its share of the plan.** The plan is balanced plan-wide; booked FY2056 debt is 100.91% of GDP (`models/data/debt-account.csv`), the overshoot accepted for now (`DEC-2026-12-22-15`, `-01`). This total is project arithmetic on the booked rows, not an official score.
+- **Its share of the plan.** The plan is balanced plan-wide; booked FY2056 debt is 102.59% of GDP (`models/data/debt-account.csv`), the overshoot accepted for now (`DEC-2026-12-22-15`, `-01`; option C, `DEC-2026-12-24-05`, added 1.64 points). This total is project arithmetic on the booked rows, not an official score.
 
 ### Memo 1 B: the price on power plants and large industry
 
@@ -159,7 +160,7 @@ Priced bottom-up in `clean_power_path.py`, every input a working assumption labe
 | Extending the guarantee to oil and gas field workers | — | about $0.01-0.05 trillion if extended | a few billion | Not in the decided design (`4-specification.md`, "Where particular groups fall"); judgment | Not decided |
 | Bill protection's sunset | CLI-5L.01 | inside the booked $7.2 billion | ends early if bills fall | The booked path stands; the sunset can only shorten it | Firm, a possible saving |
 
-**All-in on the general fund:** about **$1.72 trillion over FY2030-39 and $75 billion in FY2040** on today's booked rows (part 1b; $1.73 trillion and $84 billion at the November booking), with the standard's payments as receipts and memo 8 D's retrofit credit, with the credits' cost risk, the facility's exposure and the standard's payments disclosed beside it. It is not a score.
+**All-in on the general fund:** about **$1.98 trillion over FY2030-39 and $100 billion in FY2040** on today's booked rows with option C (part 1b; $1.72 trillion and $75 billion at the recount after #753; $1.73 trillion and $84 billion at the November booking), with the standard's payments as receipts and memo 8 D's retrofit credit, with the credits' cost risk, the facility's exposure and the standard's payments disclosed beside it. It is not a score.
 
 ## 3. Benchmarks against outside scores
 
