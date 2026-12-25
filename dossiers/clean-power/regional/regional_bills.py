@@ -14,7 +14,7 @@ ST = dict(CAL=['California'], NWP=['Washington', 'Oregon', 'Idaho', 'Montana'], 
           CENT=['Kansas', 'Oklahoma', 'Nebraska', 'North Dakota', 'South Dakota'], MIDW=['Minnesota', 'Iowa', 'Wisconsin', 'Michigan', 'Indiana', 'Illinois', 'Missouri', 'Arkansas', 'Louisiana', 'Kentucky'],
           MIDA=['Pennsylvania', 'New Jersey', 'Maryland', 'Delaware', 'District of Columbia', 'Virginia', 'West Virginia', 'Ohio'], NY=['New York'], NE=['New England'],
           CAR=['North Carolina', 'South Carolina'], SE=['Georgia', 'Alabama', 'Mississippi'], TEN=['Tennessee'], FLA=['Florida'])
-NAT = {2035: 1.51, 2040: 1.21}        # cents a kWh, 2025 dollars: MOD-energy's retail price, `decided_L` less `cl_L`, with both fixes of version 0.3.0
+NAT = {2035: 1.30, 2040: 1.10}        # cents a kWh, 2025 dollars: MOD-energy 0.4.0's retail price, the decided set less 2029 current law (results.json); 1.51 and 1.21 on 0.3.0
 COAL = {2035: 91, 2040: 58}           # GW of coal plants still open under current law (MOD-energy), shared by where today's are
 COAL_FOM = .05                        # their yearly upkeep, $bn per GW ($50 a kW, working choice). The plan closes them, so it is a saving; their fuel is already in `run`
 
