@@ -85,7 +85,7 @@ class Debt:
         A, B = m.accounts(new.values()), m.accounts(old.values())
         d = lambda k, y: A[min(y, 2050)][k] - B[min(y, 2050)][k]   # noqa: E731
         scale = sum(self.booked('CLI-1', y) for y in WINDOW) / sum(B[y]['credits'] for y in WINDOW)
-        pay = {y: -(d('acp', y) if y < 2040 else d('acp', 2040) * self.g[y] / self.g[2040]) for y in range(2030, 2057)}
+        pay = {y: -(d('acp', y) if y <= 2050 else d('acp', 2050) * self.g[y] / self.g[2050]) for y in range(2030, 2057)}   # the model's own years to 2050, as clean_power_booking.py does
         price = {y: d('c1', y) if y <= 2050 else d('c1', 2050) * self.g[y] / self.g[2050] for y in range(2031, 2057)}
         ch = {'C3A': pay, 'CXA': {y: -OFFSET * v for y, v in pay.items()}, 'CLI-1': {y: scale * d('credits', y) for y in range(2030, 2051)},
               'C1T': {y: -(1 - OFFSET - DIVIDEND) * v for y, v in price.items()}}

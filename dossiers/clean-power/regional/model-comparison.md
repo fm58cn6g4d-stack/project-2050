@@ -92,7 +92,7 @@ The simulator skips some years after 2035; its total fills them on a straight li
 | *The simulator itself* | | 139 / 95 | 132 / 218 | 49 / 66 / 87% | | | |
 
 - **Emissions move most.** With both changes the country emits about 1.7 billion tons more over 2026-50. The gap is widest in 2030 and nearly gone by 2040.
-- **The debt barely moves.** The clean standard's payments rise by about $22 billion over ten years, mostly offset by other lines. In the slow and fast cases 2056 debt falls 0.09 and 0.14 point.
+- **The debt barely moves.** The clean standard's payments rise by about $22 billion over ten years, mostly offset by other lines. 2056 debt falls by less than 0.01 point in the slow case and 0.14 point in the fast case.
 - **The two models then agree better before 2035.** Clean power in 2030 is 49% in both. The later gap, 71% against 66% in 2035, is building speed.
 - **Coal explains most of the battery gap.** With the simulator's coal fleet, the energy model needs 92 GW fewer batteries in 2035, out of a gap of 146.
 - **Closure dates for coal matter more, not less.** With both changes the energy model also has 47 GW open in 2035.
@@ -115,7 +115,7 @@ The minimum build alone would give about 1,750 TWh, more than the simulator buil
 
 - **Budget range.** Carry the standard's payments from the fast case to the slow case, as option C does. The simulator is a reason to take the upper half of that range seriously, not to move the middle figure.
 - **Coal closures.** The transition guarantee (`CLI-11`) is timed on the energy model's closures, mostly before 2035. On the simulator's dates its cost and the debt barely change, but a third or more of the workers would lose their jobs in 2038-40 (`coal-timing.md`).
-- **Fix the energy model's timing (recommended).** Let owners and builders react from 2029, and cap coal closures at the record year until the 2040 rule. This changes the results of record, so it needs its own change and Espen's go-ahead.
+- **Fix the energy model's timing (recommended).** Let owners and builders react from 2029, and cap coal closures at the record year until the 2040 rule. This changes the results of record, so it comes as its own change. Espen asked for it on December 25.
 - **Next checks, in order:** the minimum solar build after 2040; how solar's value falls in each model; and the rest of the battery gap.
 
 ## 6. The sales share
