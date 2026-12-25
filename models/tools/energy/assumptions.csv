@@ -71,3 +71,4 @@ coal_announced_delay,3,1,6,"years an announced closing missed under a hold order
 coal_announced_kept,0.8,0.17,1,share of announced closings that happen once hold orders end. Judgment: owners who set a date have usually arranged replacements; the low end is the 2025-26 record
 floor_fade_from,2035,2035,2050,the engine's yearly minimum of 20 GW of solar and 8.5 GW of wind stands for state mandates and signed contracts. From this year it fades: few of either run into the 2040s. Judgment
 floor_fade_to,2045,2040,2060,the year the minimum build reaches zero. Judgment
+factory_smooth,0.2,0.1,0.3,"width of the range of use (share of capacity) over which factories and crews go from no growth to full growth, centered on the engine's 85% mark, and from no shrinking to full shrinking, centered on 60%. Judgment: before, a year at 84.9% of capacity meant no growth and 85.1% meant all of it, so small changes elsewhere moved wind building by 15% for good"

@@ -582,7 +582,8 @@ const CFD = (() => {
       bld = { want: wantS + wantW, ready: readyS + readyW, grid, industry: KS + KW, built: mS + mW, tx, pull: txPull };
       PS += wantS * 1.2 / (1 - at) - mS / (1 - at) - w.withdraw * PS; PW += wantW * 1.2 / (1 - at) - mW / (1 - at) - w.withdraw * PW;
       PS = Math.max(0, PS); PW = Math.max(0, PW);
-      const kg = crNext ? w.crK : 0, gk = (m, K, g) => K * (1 + (m / K > 0.85 ? g + kg : m / K < 0.6 ? -w.kShrink : 0));
+      const kg = crNext ? w.crK : 0, busy = u => w.kSmooth ? clamp((u - 0.85) / w.kSmooth + 0.5, 0, 1) : u > 0.85 ? 1 : 0, idle = u => w.kSmooth ? clamp((0.6 - u) / w.kSmooth + 0.5, 0, 1) : u < 0.6 ? 1 : 0, // 0.5.0 (kSmooth): factories and crews expand or shrink by degrees around the same marks, not all at once
+        gk = (m, K, g) => K * (1 + (g + kg) * busy(m / K) - w.kShrink * idle(m / K));
       KS = gk(mS, KS, w.kGrow.solar); KW = gk(mW, KW, w.kGrow.wind);
       const gasK = w.gasK[0] + (w.gasK[1] - w.gasK[0]) * clamp((y + 1 - 2027) / 4, 0, 1);
       // firm options: their first-pass share, plus the wind and solar energy the grid could not connect
@@ -595,8 +596,8 @@ const CFD = (() => {
       const wantC = (need * ws[3] / wsum + uNeed * ws[3] / wf + dC + Math.min(uDisp, w.dispSpeed * dfC) * ws[3] / wl) / (0.8 * 8.76);
       const wantN = (need * ws[4] / wsum + uNeed * ws[4] / wf + dN + Math.min(uDisp, w.dispSpeed * dfN) * ws[4] / wl) / (w.cf.nuc * 8.76);
       const mCCS = y + 1 < w.firmStart.ccs ? 0 : Math.min(KC * pmC, wantC), mN = y + 1 < w.firmStart.nuc ? 0 : Math.min(KN, wantN);
-      if (y + 1 >= w.firmStart.ccs) KC *= 1 + (mCCS / (KC * pmC) > 0.85 ? w.kFirmGrow.ccs : 0);
-      if (y + 1 >= w.firmStart.nuc) KN = Math.min(15, KN * (1 + (mN / KN > 0.85 ? w.kFirmGrow.nuc + (pol.nuclear ? w.npGrow : 0) : 0))); // DOE: 13 GW/yr by 2041
+      if (y + 1 >= w.firmStart.ccs) KC *= 1 + w.kFirmGrow.ccs * busy(mCCS / (KC * pmC));
+      if (y + 1 >= w.firmStart.nuc) KN = Math.min(15, KN * (1 + (w.kFirmGrow.nuc + (pol.nuclear ? w.npGrow : 0)) * busy(mN / KN))); // DOE: 13 GW/yr by 2041
       S.nuc += mN; nucCum += mN;
       // advanced hydro under the program: conduit potential built out over a decade, wave from demonstrations
       if (pol.nuclear && y + 1 >= 2031) { const c = y + 1 <= 2040 ? w.npConduit / 10 : 0, wv = Math.min(w.npWave0 * Math.pow(1 + w.npWaveGrow, y + 1 - 2031), Math.max(0, w.npWaveCap - wave)); wave += wv; S.hyd = (S.hyd || 0) + c * 0.5 * 8.76 + wv * 0.3 * 8.76; }
@@ -607,7 +608,7 @@ const CFD = (() => {
       if (KL === null) KL = L.k0;
       const dfL = dispFirm(lCx * (1 - stItc) * w.fcr + L.fom, 5, 0.35), room = Math.max(0, d.surplus * S.ldesRte - (d.gen.ldes || 0));
       const mL = y + 1 < L.start ? 0 : Math.min(KL, Math.min(w.dispSpeed * dfL, room) / (0.25 * 8.76));
-      if (y + 1 >= L.start) KL = Math.min(L.kMax, KL * (1 + (mL / KL > 0.85 ? L.kGrow : 0)));
+      if (y + 1 >= L.start) KL = Math.min(L.kMax, KL * (1 + L.kGrow * busy(mL / KL)));
       S.ldes += mL;
       const durN = y + 1 <= 2038 ? 4 + (w.storDur38 - 4) * clamp((y + 1 - 2028) / 10, 0, 1) : w.storDur38 + (w.storDurEnd - w.storDur38) * (y + 1 - 2038) / 12, durF0 = 0.28 + 0.72 * durN / 4, durF = 0.28 + 0.72 * durN / 4 * (1 - w.storChem * clamp((y + 1 - 2030) / 10, 0, 1)), // new chemistries cut the cost of the energy part below NREL's lithium-ion path
          stCN = Math.min(0.85, 0.6 + 0.05 * (durN - 4)); // new batteries get longer; cost per kW rises with the energy added

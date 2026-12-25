@@ -67,9 +67,10 @@ YEARS = range(2026, 2057)
 # January 2031 (DEC-2026-12-02-05); rerun December 8 with the clean-heat standard at 45% in 2032 (DEC-2026-12-05-22, R07-R17
 # stage 2 batch 5): FY2032-39 a little lower (126.6, 130.1, 128.1, 97.9, 103.1, 98.0, 81.7, 86.8 before), FY2030-39 1,030.0.
 # Rerun December 24 on MOD-energy 0.4.0 (BAAJA in every case, the standard on sales): FY2030-39 1,195.5, was 1,022.5.
-ENERGY_DECIDED = {2030: 92.6, 2031: 109.8, 2032: 142.2, 2033: 154.3, 2034: 165.1, 2035: 119.7, 2036: 124.0,
-                  2037: 114.8, 2038: 84.2, 2039: 88.8, 2040: 54.8, 2041: 49.6, 2042: 42.3, 2043: 19.7, 2044: 12.6,
-                  2045: 9.2, 2046: 5.1, 2047: 0.0, 2048: 0.0, 2049: 0.0, 2050: 0.0}
+# Rerun December 25 on MOD-energy 0.5.0 (owners and builders act from 2029): FY2030-39 1,173.2.
+ENERGY_DECIDED = {2030: 88.1, 2031: 110.4, 2032: 142.5, 2033: 153.9, 2034: 163.2, 2035: 119.9, 2036: 119.2,
+                  2037: 111.1, 2038: 80.0, 2039: 84.9, 2040: 52.7, 2041: 47.9, 2042: 41.3, 2043: 19.1, 2044: 12.0,
+                  2045: 8.7, 2046: 4.9, 2047: 0.0, 2048: 0.0, 2049: 0.0, 2050: 0.0}
 AFTER_YEARS = range(2040, 2051)   # fiscal-after.csv's columns; the row grows with its index after FY2050 (from zero)
 W = range(2030, 2040)
 # The window before BAAJA's re-estimate: MOD-energy 0.3.0's case decided (nominal $B, kept from the rerun of December 8 above;

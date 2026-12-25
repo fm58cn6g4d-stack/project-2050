@@ -99,7 +99,7 @@ WORLD = {"cesAcp": P["ces_acp"], "gsTx": P["grid_statute_tx"], "wxHomes": P["wea
          "crPhase": True,  # without a schedule, the power credits phase out over three years after the trigger, as the IRA provides
          "crPowSched": {"full": int(a("power_credit_full_through")), "part": a("power_credit_part"), "partEnd": int(a("power_credit_part_through")),
                         "firm": int(a("storage_credit_full_through"))},
-         "lawYear": int(a("law_year")), "coalUnits": co.world(A), "floorFade": [int(a("floor_fade_from")), int(a("floor_fade_to"))],   # no one counts on the plan before it can be law; coal owners decide unit by unit (0.5.0)
+         "lawYear": int(a("law_year")), "coalUnits": co.world(A), "floorFade": [int(a("floor_fade_from")), int(a("floor_fade_to"))], "kSmooth": a("factory_smooth"),   # no one counts on the plan before it can be law; coal owners decide unit by unit (0.5.0)
          "retro": retro(RETRO["scale"])}  # the decided step-down (CLI-1A.02), not the IRA's emissions trigger
 
 

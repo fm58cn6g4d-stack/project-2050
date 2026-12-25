@@ -283,5 +283,15 @@ _acp = {k: _rec["scenarios"][k]["window_2030_39"]["acp"] for k in ("decided_fast
 ok("clean standard: slower building means higher payments (fast, central, slow)", _acp["decided_fast"] <= _acp["decided"] < _acp["decided_slow"], str(_acp))
 ok("clean standard: no payment in a year when clean power meets the target", all(v == 0 for y, v in _rec["provisions"]["CLI-3A.02"]["by_year"].items() if int(y) >= 2040))
 
+# --- factories grow by degrees (0.5.0, kSmooth): a small change elsewhere can't move wind building onto another track
+import coal_owners as co  # noqa: E402
+_dcase = {k: v for k, v in next(c for c in m.config()["cases"] if c["id"] == "decided").items() if k not in ("mc", "households")}
+def _kept(share):   # the decided set if owners kept this share of announced coal closings under the hold orders
+    w = dict(m.config()["world"], coalUnits=co.world(m.A, annEarly=share))
+    r = {x["year"]: x for x in m.run_engine(dict(cases=[_dcase], mcDraws=0, mcSeed=1, world=w))["cases"]["decided"]}
+    return r[2040]["cap"]["wind"]
+_w = [_kept(x / 10) for x in range(5, 10)]
+ok("factories: wind built by 2040 moves smoothly with the coal closings kept", max(abs(b - a) for a, b in zip(_w, _w[1:])) < 0.01 * _w[0], str([round(x, 1) for x in _w]))
+
 print(f"{len(fails)} FAILED: {fails}" if fails else "energy model: all passed")
 sys.exit(1 if fails else 0)
