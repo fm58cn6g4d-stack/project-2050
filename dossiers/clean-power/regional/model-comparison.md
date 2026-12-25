@@ -68,19 +68,23 @@ The simulator skips some years after 2035; its total fills them on a straight li
 
 1. **Building speed.** The energy model limits the country as a whole. The simulator also limits each region, so a slow region can't be made up for by a fast one.
 2. **Coal.** The energy model treats coal as one national fleet. It closes 4 GW a year whatever the price (an assumption, `coalSched`), up to 15% of the rest each year as coal loses to other plants on cost, and another 15% once the fleet runs under 15% of the time. The simulator decides unit by unit, lets owners carry losses for a while, and keeps a unit where its region would run short. Many of its plants stand by and run little: with 95 GW open in 2035, the plan's emissions are still down by half from 2030.
-3. **Batteries.** The energy model builds about 1.7 times as many by 2035. It uses them mostly to meet a national reserve requirement (`storage.md`); the simulator tests real storms and heat waves zone by zone.
-4. **After 2040.** The simulator stops adding solar and builds more wind, and levels off at 93% clean. The energy model keeps adding solar and batteries and reaches almost 100%. The standard is met either way, because it counts sales: 92% of generation is enough, and the simulator meets it by 2043.
-5. **Current law after 2040.** The energy model keeps cleaning up, to 77% in 2050. The simulator stalls at 66%, with nearly all of its 2040 coal still open. One cause is the energy model's fixed 4 GW a year of closures. How much of the gap that explains hasn't been tested. It matters because the plan's effect is measured against current law.
+3. **Batteries.** The energy model builds about 1.7 times as many by 2035. It uses them mostly to meet a national reserve requirement (`storage.md`). The simulator has no national requirement: it plans for real storms and heat waves zone by zone, and only the Mid-Atlantic has a reserve test, its grid operator's own. How much of the gap this explains hasn't been tested.
+4. **After 2040.** The simulator stops adding solar and builds more wind, and levels off at 93% clean. The energy model keeps adding solar and batteries and reaches almost 100%. The standard is met either way, because it counts sales: about 92% of generation is enough. The simulator first meets it in full in 2043, at 91% clean.
+5. **Current law after 2040.** The energy model reaches 77% clean in 2050. The simulator stalls at 66%. This matters because the plan's effect is measured against current law.
+   - *Coal is the smaller part.* The energy model closes 4 GW a year by assumption. Ending unabated coal in 2040 in the simulator lifts its 2050 share to 70%, about 4 of the 11 points; gas replaces most of the coal.
+   - *Solar is most of the rest.* In 2050 the energy model has about 2,270 TWh of solar and 424 GW of batteries; the simulator has 1,361 TWh and 155 GW.
+   - *In the simulator the brake is cost, not building limits.* With no tax credits, more solar doesn't pay there. Adding only the plan's carbon price takes it to 89%.
+   - *Not tested:* whether solar costs, battery costs, gas prices or the way each model runs plants makes the difference. One guess is that extra midday solar loses value faster in a model with 55 zones and real weather.
 
 ## 4. What to do with it
 
 - **Budget range.** Carry the standard's payments from the fast case to the slow case, as option C does. The simulator is a reason to take the upper half of that range seriously, not to move the middle figure.
 - **Coal closures.** The transition guarantee (`CLI-11`) is timed on the energy model's closures, mostly before 2035. If the simulator is right, much of that help falls in the late 2030s. The lead could test the guarantee on the simulator's closure dates.
-- **Next checks, in order:** the current-law gap after 2040; the energy model's coal closing rule, tested against the simulator's unit-by-unit dates; and the battery gap.
+- **Next checks, in order:** why solar keeps paying in the energy model under current law after 2040, and stops paying in the simulator; the energy model's coal closing rule, tested against the simulator's unit-by-unit dates; and the battery gap.
 
 ## 5. The sales share
 
-The standard is a share of power sold (`CLI-3A.01`). Both models use 0.921 as sales over generation. EIA's national figures agree: 4,079.9 TWh sold in 2025 (Form EIA-861M, and *Electric Power Monthly* table 5.1) over 4,425.0 TWh generated at utility scale (table 1.1) is 0.922. It was 0.923 in 2024 and 0.926 in 2023. Both models hold it constant to 2050. A higher share would raise the target.
+The standard is a share of power sold (`CLI-3A.01`). Both models use 0.921. The simulator worked it out for the lower 48 states as sales over generation plus net imports (4,064.7 over 4,412.8 TWh). The energy model applies it to generation. EIA's national figures support that use: 4,079.9 TWh sold in 2025 (Form EIA-861M, and *Electric Power Monthly* table 5.1) over 4,425.0 TWh generated at utility scale (table 1.1) is 0.922. It was 0.923 in 2024 and 0.926 in 2023. Both models hold it constant to 2050. A higher share would raise the target.
 
 ## Limits
 
