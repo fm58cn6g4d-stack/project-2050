@@ -97,9 +97,9 @@ def benchmarks(E, ACC, HH):
     add(id="EM-1", what="Closeness of the current-law path to AEO2026's combination case, 2026-2050 (symmetric mean absolute percentage error, the En-ROADS practice, SRC-5045)",
         model=f"{s:.1f}%", target="0%", tol="reported", result="reported", why="One number for how far apart two whole paths are; the year-by-year gaps are in BL-1.")
     g35 = 100 * cl[2035]["ghgBelow2005"]
-    add(id="BL-2", what="Net greenhouse gases below 2005 in 2035 under current policy", model=f"{g35:.0f}%",
+    add(id="BL-2", what="Net greenhouse gases below 2005 in 2035 under current policy", model=f"{g35:.1f}%",
         target="Rhodium 26-35% (SRC-4474); the 2026 review's OBBBA runs 31-37% (SRC-4479)", tol="inside 26-37%",
-        result="pass" if 26 <= g35 <= 37 else "fail", why="Both benchmarks include the 2025 law; Rhodium's lower end assumes high gas prices and slower clean build.")
+        result="pass" if 26 <= g35 <= 37 else "fail", why="Both benchmarks include the 2025 law; Rhodium's lower end assumes high gas prices and slower clean build. Since 0.5.0 coal closes more slowly here under current law, which puts this baseline at the high-emissions edge.")
     eps = data.eps_runs()
     ch = lambda path, y: 100 * (path[y] / path[2025] - 1)
     mc_ = {y: ch({k: cl[k]["ghgNet"] for k in cl}, y) for y in (2035, 2050)}
@@ -141,7 +141,7 @@ def benchmarks(E, ACC, HH):
     add(id="EP-3", what="Same settings, two models: power plants under the price alone (EP-1's runs): coal generation without and with the price, the extra wind and solar, and fossil generation with carbon capture, TWh",
         model=fmt(mc), target="EPS: " + fmt(ec), tol="reported", result="reported",
         why=f"Both models start 2030 with about the same coal under current policies ({mc[2030][0]:,.0f} and {ec[2030][0]:,.0f} TWh), so the difference is the response, not the starting fleet. "
-            f"In 2030, the price's first year, this engine runs {100 * (1 - mc[2030][1] / mc[2030][0]):.0f}% less coal and has already added {mc[2030][2]:,.0f} TWh of wind and solar, because its investors build ahead on the expected price; EPS runs {100 * (1 - ec[2030][1] / ec[2030][0]):.0f}% less coal and adds none yet. Its coal-to-gas switching in the first year is likely too strong (HI-1). "
+            f"In 2030, the price's first year, this engine runs {100 * (1 - mc[2030][1] / mc[2030][0]):.0f}% less coal and has already added {mc[2030][2]:,.0f} TWh of wind and solar, as its investors start to build on the price expected from 2029; EPS runs {100 * (1 - ec[2030][1] / ec[2030][0]):.0f}% less coal and adds none yet. Its coal-to-gas switching in the first year is likely too strong (HI-1). "
             f"By 2035 both have added about the same wind and solar ({mc[2035][2]:,.0f} and {ec[2035][2]:,.0f} TWh). The difference is carbon capture: EPS fits it to existing coal and gas plants, {ec[2035][3]:,.0f} TWh in 2035 ({ep1[2035]['coal_ccs']:,.0f} from coal), so its gas and coal burn without capture falls far faster. This engine now has a retrofit option (assumptions.csv, ccs_retrofit_*), but on EPA's costs (IPM Table 6-2: a third of a coal unit's output lost, 44% more fuel per MWh), 75% capture in operation (Boundary Dam 3 managed at most 63% a year) and about seven years to build, no retrofit pays under this price before the late 2030s, so the engine builds none here ({mc[2035][3]:,.0f} TWh of capture, all on new gas plants). "
             f"Run on EPS's own retrofit terms as read from its code, unverified (95% capture, no capacity lost, one year to build, every plant eligible), the same engine's price-only run cuts {cut_r[2035]:,.0f} Mt by 2035 instead of {cut0[2035]:,.0f} ({rg[2035]:,.0f} TWh from retrofitted plants), against EPS's {ecut[2035]:,.0f}: those terms alone more than close the 2035 gap between the two models ({share35:.0%} of it). Retrofitting most of the coal fleet within five years is far beyond anything built so far, so EPS's 2035 power cut leans high on that count.")
     b, base = E["b_econ"], E["mov"]

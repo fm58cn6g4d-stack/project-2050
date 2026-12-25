@@ -47,12 +47,12 @@
   },
   {
    "id": "BL-2",
-   "model": "26%",
+   "model": "25.6%",
    "result": "fail",
    "target": "Rhodium 26-35% (SRC-4474); the 2026 review's OBBBA runs 31-37% (SRC-4479)",
    "tol": "inside 26-37%",
    "what": "Net greenhouse gases below 2005 in 2035 under current policy",
-   "why": "Both benchmarks include the 2025 law; Rhodium's lower end assumes high gas prices and slower clean build."
+   "why": "Both benchmarks include the 2025 law; Rhodium's lower end assumes high gas prices and slower clean build. Since 0.5.0 coal closes more slowly here under current law, which puts this baseline at the high-emissions edge."
   },
   {
    "id": "BL-3",
@@ -97,7 +97,7 @@
    "target": "EPS: 2030: coal 546 to 266, wind and solar +0, fossil with capture 0; 2035: coal 353 to 0, wind and solar +716, fossil with capture 762; 2040: coal 278 to 0, wind and solar +650, fossil with capture 899",
    "tol": "reported",
    "what": "Same settings, two models: power plants under the price alone (EP-1's runs): coal generation without and with the price, the extra wind and solar, and fossil generation with carbon capture, TWh",
-   "why": "Both models start 2030 with about the same coal under current policies (623 and 546 TWh), so the difference is the response, not the starting fleet. In 2030, the price's first year, this engine runs 47% less coal and has already added 44 TWh of wind and solar, because its investors build ahead on the expected price; EPS runs 51% less coal and adds none yet. Its coal-to-gas switching in the first year is likely too strong (HI-1). By 2035 both have added about the same wind and solar (336 and 716 TWh). The difference is carbon capture: EPS fits it to existing coal and gas plants, 762 TWh in 2035 (396 from coal), so its gas and coal burn without capture falls far faster. This engine now has a retrofit option (assumptions.csv, ccs_retrofit_*), but on EPA's costs (IPM Table 6-2: a third of a coal unit's output lost, 44% more fuel per MWh), 75% capture in operation (Boundary Dam 3 managed at most 63% a year) and about seven years to build, no retrofit pays under this price before the late 2030s, so the engine builds none here (67 TWh of capture, all on new gas plants). Run on EPS's own retrofit terms as read from its code, unverified (95% capture, no capacity lost, one year to build, every plant eligible), the same engine's price-only run cuts 1,005 Mt by 2035 instead of 781 (576 TWh from retrofitted plants), against EPS's 962: those terms alone more than close the 2035 gap between the two models (124% of it). Retrofitting most of the coal fleet within five years is far beyond anything built so far, so EPS's 2035 power cut leans high on that count."
+   "why": "Both models start 2030 with about the same coal under current policies (623 and 546 TWh), so the difference is the response, not the starting fleet. In 2030, the price's first year, this engine runs 47% less coal and has already added 44 TWh of wind and solar, as its investors start to build on the price expected from 2029; EPS runs 51% less coal and adds none yet. Its coal-to-gas switching in the first year is likely too strong (HI-1). By 2035 both have added about the same wind and solar (336 and 716 TWh). The difference is carbon capture: EPS fits it to existing coal and gas plants, 762 TWh in 2035 (396 from coal), so its gas and coal burn without capture falls far faster. This engine now has a retrofit option (assumptions.csv, ccs_retrofit_*), but on EPA's costs (IPM Table 6-2: a third of a coal unit's output lost, 44% more fuel per MWh), 75% capture in operation (Boundary Dam 3 managed at most 63% a year) and about seven years to build, no retrofit pays under this price before the late 2030s, so the engine builds none here (67 TWh of capture, all on new gas plants). Run on EPS's own retrofit terms as read from its code, unverified (95% capture, no capacity lost, one year to build, every plant eligible), the same engine's price-only run cuts 1,005 Mt by 2035 instead of 781 (576 TWh from retrofitted plants), against EPS's 962: those terms alone more than close the 2035 gap between the two models (124% of it). Retrofitting most of the coal fleet within five years is far beyond anything built so far, so EPS's 2035 power cut leans high on that count."
   },
   {
    "id": "PR-1",
@@ -1423,7 +1423,7 @@
    "models/tools/energy/history.js": "26556357cd6743a9",
    "models/tools/energy/history.py": "6d5db6f13804cfdb",
    "models/tools/energy/model.py": "05863ed06b24b926",
-   "models/tools/energy/run.py": "c01e3c5dc4096114",
+   "models/tools/energy/run.py": "500603d39831dd96",
    "models/tools/grid/data/coal_units.csv": "c84bd8f83d9c359d",
    "models/tools/transportation/moving_america.py": "cf8ce89fb75b7b39"
   },
