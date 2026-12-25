@@ -1,0 +1,32 @@
+[
+ {
+  "n": "The added-sources test with nothing added matches the plan exactly",
+  "ok": true,
+  "d": "840 results compared"
+ },
+ {
+  "n": "Every run finished and solved",
+  "ok": true,
+  "d": "10 runs, 15 years each"
+ },
+ {
+  "n": "The hydro test adds what the data allow, and no more",
+  "ok": true,
+  "d": "11.4 GW of hydro and 10.0 of pumped storage"
+ },
+ {
+  "n": "Twice the new rooftop solar is not more than twice",
+  "ok": true,
+  "d": "1.80 times by 2040: 7 GW a year more, from 2029"
+ },
+ {
+  "n": "Shared connections stay within half the size of the plants in 2035",
+  "ok": true,
+  "d": "170 GW shared by 2035"
+ },
+ {
+  "n": "No new reactor where state law blocks it, unless the test lifts the law",
+  "ok": true,
+  "d": ""
+ }
+]

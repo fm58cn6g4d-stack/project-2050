@@ -1,0 +1,56 @@
+r,name,st,interconnect,transreg,transgrp,nercr,node_lat,node_lon
+AL,Alabama,AL,eastern,SERTP,SERTP,SERC_SE,32.7787,-86.8301
+AR,Arkansas,AR,eastern,MISO,MISO_South,MISO,34.8949,-92.4422
+AZ,Arizona,AZ,western,WestConnect,WestConnect_South,WECC_SW,34.2771,-111.6601
+CA_N,Northern California,CA,western,CAISO,CAISO,WECC_CA,38.8587,-121.3901
+CA_S,Southern California,CA,western,CAISO,CAISO,WECC_CA,34.9929,-117.1331
+CO,Colorado,CO,western,WestConnect,WestConnect_North,WECC_RM,38.9963,-105.5477
+CT,Connecticut,CT,eastern,ISONE,ISONE,NPCC_NE,41.6204,-72.7265
+DE,Delaware,DE,eastern,PJM,PJM_East,PJM,38.9853,-75.4993
+FL,Florida,FL,eastern,FRCC,FRCC,SERC_F,28.6218,-82.4504
+GA,Georgia,GA,eastern,SERTP,SERTP,SERC_SE,32.6400,-83.4355
+IA,Iowa,IA,eastern,MISO,MISO_North,MISO,42.0737,-93.4962
+ID,Idaho,ID,western,NorthernGrid,NorthernGrid_East,WECC_BA,44.3463,-114.6164
+IL_MISO,Downstate Illinois,IL,eastern,MISO,MISO_Central,MISO,39.5419,-89.3116
+IL_PJM,Chicago area (northern Illinois),IL,eastern,PJM,PJM_West,PJM,41.7676,-88.7874
+IN,Indiana,IN,eastern,MISO,MISO_Central,MISO,39.8939,-86.2813
+KS,Kansas,KS,eastern,SPP,SPP_South,SPP,38.4928,-98.3786
+KY,Kentucky,KY,eastern,PJM,PJM_East,PJM,37.5347,-85.3017
+LA,Louisiana,LA,eastern,MISO,MISO_South,MISO,31.0538,-91.9722
+MA,Massachusetts,MA,eastern,ISONE,ISONE,NPCC_NE,42.2546,-71.7947
+MD,Maryland and D.C.,MD,eastern,PJM,PJM_East,PJM,39.0364,-76.7657
+ME,Maine,ME,eastern,ISONE,ISONE,NPCC_NE,45.3574,-69.2378
+MI,Michigan,MI,eastern,MISO,MISO_Central,MISO,44.3160,-85.3840
+MN,Minnesota,MN,eastern,MISO,MISO_North,MISO,46.2760,-94.3055
+MO,Missouri,MO,eastern,MISO,MISO_Central,MISO,38.3565,-92.4582
+MS,Mississippi,MS,eastern,MISO,MISO_South,MISO,32.7374,-89.6677
+MT,Montana,MT,western,NorthernGrid,NorthernGrid_East,WECC_NW,47.0427,-109.6342
+NC,North Carolina,NC,eastern,SERTP,SERTP,SERC_E,35.5545,-79.3714
+ND,North Dakota,ND,eastern,SPP,SPP_North,SPP,47.4458,-100.4662
+NE,Nebraska,NE,eastern,SPP,SPP_North,SPP,41.5354,-99.7956
+NH,New Hampshire,NH,eastern,ISONE,ISONE,NPCC_NE,43.6787,-71.5802
+NJ,New Jersey,NJ,eastern,PJM,PJM_East,PJM,40.1797,-74.6628
+NM,New Mexico,NM,western,WestConnect,WestConnect_South,WECC_SW,34.4095,-106.1128
+NV,Nevada,NV,western,NorthernGrid,NorthernGrid_South,WECC_SW,39.3287,-116.6319
+NY_NYCLI,New York City and Long Island,NY,eastern,NYISO,NYISO,NPCC_NY,40.8401,-73.0051
+NY_UP,Upstate New York,NY,eastern,NYISO,NYISO,NPCC_NY,42.9993,-75.5873
+OH,Ohio,OH,eastern,PJM,PJM_East,PJM,40.2867,-82.7941
+OK,Oklahoma,OK,eastern,SPP,SPP_South,SPP,35.5893,-97.4935
+OR,Oregon,OR,western,NorthernGrid,NorthernGrid_West,WECC_NW,43.9312,-120.5611
+PA,Pennsylvania,PA,eastern,PJM,PJM_East,PJM,40.8772,-77.7993
+RI,Rhode Island,RI,eastern,ISONE,ISONE,NPCC_NE,41.6756,-71.5536
+SC,South Carolina,SC,eastern,SERTP,SERTP,SERC_E,33.9070,-80.8900
+SD,South Dakota,SD,eastern,SPP,SPP_North,SPP,44.4408,-100.2271
+TN,Tennessee,TN,eastern,SERTP,SERTP,SERC_C,35.8585,-86.3495
+TX_ERCOT_E,"East Texas grid (ERCOT: Houston, Dallas, Austin, San Antonio)",TX,texas,ERCOT,ERCOT,ERCOT,30.4272,-97.6603
+TX_ERCOT_W,West Texas grid (ERCOT),TX,texas,ERCOT,ERCOT,ERCOT,31.6166,-102.0384
+TX_MISO,"Southeast Texas (Beaumont, outside ERCOT)",TX,eastern,MISO,MISO_South,MISO,30.4194,-94.4607
+TX_SPP,Texas Panhandle and northeast Texas (outside ERCOT),TX,eastern,SPP,SPP_South,SPP,34.8498,-101.7996
+UT,Utah,UT,western,NorthernGrid,NorthernGrid_South,WECC_BA,39.3052,-111.6705
+VA_E,Eastern Virginia (with Northern Virginia),VA,eastern,PJM,PJM_East,PJM,37.6775,-77.5990
+VA_W,Western Virginia,VA,eastern,PJM,PJM_East,PJM,37.3029,-80.3741
+VT,Vermont,VT,eastern,ISONE,ISONE,NPCC_NE,44.0688,-72.6658
+WA,Washington,WA,western,NorthernGrid,NorthernGrid_West,WECC_NW,47.3789,-120.4522
+WI,Wisconsin,WI,eastern,MISO,MISO_North,MISO,44.6227,-89.9953
+WV,West Virginia,WV,eastern,PJM,PJM_East,PJM,38.6408,-80.6235
+WY,Wyoming,WY,western,NorthernGrid,NorthernGrid_East,WECC_RM,42.9927,-107.5513

@@ -271,7 +271,7 @@ Offset rate 0.244, inflation 0.022; calendar year y booked as fiscal year y; nom
 - `models/tools/delivery/baaja.py`: `702bed26e861d519`
 - `models/tools/delivery/baaja_agencies.csv`: `0d232b1105b6afb1`
 - `models/tools/delivery/baaja_paths.csv`: `983f257f52e86fa3`
-- `models/tools/energy/assumptions.csv`: `34c6898458cfc5ae`
+- `models/tools/energy/assumptions.csv`: `56d7b29b41ec4297`
 - `models/tools/energy/baaja_world.py`: `0598a098a8159602`
 - `models/tools/energy/data.py`: `f36b324e0b55e161`
 - `models/tools/energy/demand_response.csv`: `3e63a05e42b1ed6d`

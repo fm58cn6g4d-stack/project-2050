@@ -1,0 +1,54 @@
+{
+ "rep": [
+  {
+   "date": "2023-01-27",
+   "days": 30.5
+  },
+  {
+   "date": "2017-02-15",
+   "days": 25.875
+  },
+  {
+   "date": "2019-03-25",
+   "days": 48.625
+  },
+  {
+   "date": "2018-03-25",
+   "days": 59.12499999999999
+  },
+  {
+   "date": "2018-05-23",
+   "days": 44.625
+  },
+  {
+   "date": "2020-07-17",
+   "days": 44.875
+  },
+  {
+   "date": "2018-08-18",
+   "days": 46.375
+  },
+  {
+   "date": "2023-12-04",
+   "days": 65.0
+  }
+ ],
+ "stress": [
+  {
+   "name": "Winter Storm Uri",
+   "date": "2021-02-15"
+  },
+  {
+   "name": "Winter Storm Elliott",
+   "date": "2022-12-23"
+  },
+  {
+   "name": "Low-wind, low-sun winter days",
+   "date": "2019-01-14"
+  },
+  {
+   "name": "Summer peak",
+   "date": "eastern 2023-07-27, western 2020-08-18, texas 2023-08-10"
+  }
+ ]
+}

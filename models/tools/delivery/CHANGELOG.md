@@ -6,6 +6,7 @@ Role: the version history of `MOD-delivery`, newest first, one entry per version
 
 The demand world's build path (`demand_world_build.csv`) follows MOD-energy 0.4.0, which charges the clean standard on suppliers' sales, not generation. No code or interface change.
 - **Results:** in the demand world, the plan's clean power 74.2% in 2035 (was 74.3%) and 95% in 2040 (unchanged); current law unchanged. The 2031 central construction gap falls (line-building reading A: 400 workers, was 700); in the stress case the electrician gap of 2039 rises about 1,200. The other worker gaps move by less than 5%, and by less than 1,000 workers.
+- **Results, the budget's option C booking (MOD-budget 0.37.0, `DEC-2026-12-24-05`):** the booked plan's outlays and receipts the model reads move with the rebooked C3A, CXA and CLI-1 (building outlays about 2-6% higher in FY2030-39, business receipts lower); the demand-pressure readings follow the larger deficit (the rough inflation reading 0.167 points, was 0.165; the rough policy-rate reading 0.806, was 0.797) and the interest cost of one point is up about $0.1B.
 
 ## 0.31.0 (2026-12-24)
 
