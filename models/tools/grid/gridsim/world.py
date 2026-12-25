@@ -26,12 +26,12 @@ def capex(tech, y, which='central'):
     g = lambda k: lohi(None, k, which); y = min(max(y, 2026), 2050)
     if tech == 'solar': return g('cap_solar_2026')*_s[y]/_s[2026]*1e3*(1 if True else 0)
     if tech == 'wind': return g('cap_wind_2026')*_w[y]/_w[2026]*1e3
-    if tech == 'offwind': return g('cap_offwind_2030')*interp(y, [2026, 2030, 2050], [1.05, 1, .70])*1e3
+    if tech == 'offwind': return g('cap_offwind_2030')*1e3
     if tech == 'batt_p': return g('cap_batt_kw')*interp(y, [2026, 2030, 2050], [1.05, 1, .85])*1e3
     if tech == 'batt_e': return g('cap_batt_kwh')*_b[y]/_b[2026]*1e3
-    if tech == 'gascc': return g('cap_gascc')*interp(y, [2026, 2030, 2040, 2050], [1, 1.05, .9, .82])*1e3
-    if tech == 'gasct': return g('cap_gasct')*interp(y, [2026, 2030, 2040, 2050], [1, 1.05, .9, .82])*1e3
-    return {'nuclear': g('cap_nuclear')*interp(y, [2030, 2050], [1, .75]), 'geo': g('cap_geo')*interp(y, [2030, 2050], [1, .75]), 'gasccs': g('cap_gasccs')*interp(y, [2030, 2050], [1, .8]), 'ldes': g('cap_ldes')*interp(y, [2030, 2050], [1, .6])}[tech]*1e3
+    if tech == 'gascc': return (g('cap_gascc')-A['turbine_premium_now'])*1e3
+    if tech == 'gasct': return (g('cap_gasct')-A['turbine_premium_now'])*1e3
+    return {'nuclear': g('cap_nuclear'), 'geo': g('cap_geo'), 'gasccs': g('cap_gasccs'), 'ldes': g('cap_ldes')}[tech]*1e3      # their costs fall with what gets built (sim.cheap)
 
 
 FOM = dict(solar=20e3, wind=32e3, offwind=87e3, batt_p=30e3, batt_e=0., gascc=35e3, gasct=22e3, nuclear=150e3, geo=145e3, gasccs=62e3, ldes=25e3)   # $/MW-yr, NREL ATB 2024 in 2025 dollars
@@ -59,7 +59,7 @@ def gas_price(y, which='central', mult=1.):
 _f = pd.read_pickle(RAW+'/fleet_zone.pkl'); _f = _f[(_f.sheet == 'Operating') & ~_f.Status.astype(str).str.startswith('(OS)')].copy(); _f['z'] = _f.zone.map(ZI)
 CHP = _f.sector.isin(['Industrial CHP', 'Commercial CHP', 'Industrial Non-CHP', 'Commercial Non-CHP'])
 _t = _f[~CHP & _f.tech.isin(['gascc', 'gasct', 'gasst', 'oil'])].copy(); AGE = dict(gascc=50, gasct=60, gasst=68, oil=62); _t['ret'] = np.fmin(_t.yr.fillna(2100)+1, np.maximum(_t.y0+_t.tech.map(AGE), 2030)); _t['grp'] = np.where(_t.tech.eq('gascc'), np.where(_t.hr < 7.15, 'cc_a', 'cc_b'), np.where(_t.tech.eq('gasct'), 'ct', np.where(_t.tech.eq('gasst'), 'st', 'oil')))
-THERM = _t[['z', 'tech', 'grp', 'mw', 'hr', 'ret']]
+THERM = _t[['z', 'tech', 'grp', 'mw', 'hr', 'ret']].reset_index(drop=True); AGE0 = _t.y0.values
 OLD = THERM.groupby(['z', 'grp']).apply(lambda q: np.average(q.hr, weights=q.mw), include_groups=False).rename('hr').reset_index(); TG = {'cc_a': 'gascc', 'cc_b': 'gascc', 'ct': 'gasct', 'st': 'gasst', 'oil': 'oil'}
 _gm = pd.read_csv(DATA+'/gen2025_zone_month.csv').set_index(['zone', 'tech']); _ind = pd.read_pickle(RAW+'/ind_share.pkl')
 MUST = {}; HYD = np.zeros((NZ, 12))
@@ -136,21 +136,22 @@ def pjm_extra(y):
 
 
 _pop = pd.read_csv(REEDS+'/load/EIA_loadbystate.csv'); _rs = E25/E25.sum()
+_rr = pd.read_csv(DATA+'/retail_rooftop.csv').set_index('state'); RETAIL = np.array([_rr.retail_usd_mwh[ST[z]] for z in ZS]); _zst = pd.Series(E25).groupby([ST[z] for z in ZS]).transform('sum').values; ROOFZ = np.array([_rr.rooftop_mw_2025[ST[z]] for z in ZS])*E25/_zst; ROOFZ = .5*ROOFZ/ROOFZ.sum()+.5*_rs      # new rooftop solar: half where it is today, half with demand (assumption)
 _hdd = np.stack([np.maximum(17-temps(y), 0).mean(1) for y in (2018, 2019, 2020)]).mean(0); HP_Z = _rs*_hdd**1.0; HP_Z /= HP_Z.sum()
 _cop = lambda t: np.clip(1.7+.065*(t+8), 1.3, 4.2); _hl = np.maximum(17-TEMP, 0)/_cop(TEMP); HP_S = _hl/np.maximum((_hl[:, :NR]@WT)[:, None], 1e-9)          # heat pump use follows temperature, with efficiency falling in the cold
 _hod = np.tile(np.arange(8)*3+1, NT//8); _ev = np.array([1.35, 1.25, .8, .65, .75, .85, 1.15, 1.2]); EV_S = np.tile(_ev/_ev.mean(), NT//8)/8760                                      # assumption: mostly evening and overnight charging, about 30% managed
 BASEG = lambda w: float(DR['base_load_growth']['value' if w in ('central', 'pjm') else w])
 
 
-def demand(y, p):
+def demand(y, p, dc=None, factor=None, roof_gw=None):
     """Demand by zone and slice (MW), plus its parts in TWh. Vehicles, heat pumps and Weatherization come from the project's energy model, policy by policy."""
-    w = p['demand']; dc = dc_zone(y, w); dc25 = dc_zone(2025); c, d = NAT.loc[('cl_L', y)], NAT.loc[('decided_L', y)]; ev0 = NAT.loc[('cl_L', 2025), 'ev_twh']
+    w = p['demand']; dc = dc_zone(y, w) if dc is None else dc; dc25 = dc_zone(2025); c, d = NAT.loc[('cl_L', y)], NAT.loc[('decided_L', y)]; ev0 = NAT.loc[('cl_L', 2025), 'ev_twh']
     ev = (c.ev_twh+c.truck_twh) if not p['vehicles'] else (d.ev_twh+d.truck_twh); hp = c.heatpump_twh; nv, nh, nx = (NAT.loc[(k, y)] for k in ('no_vehicle_std', 'no_heat_std', 'no_wx')); cr = NAT.loc[('no_credits', y)]
     y1 = min(y+1, 2050); wxadd = max(NAT.loc[('decided_L', y1)].heatpump_twh-NAT.loc[('no_wx', y1)].heatpump_twh, 0) if y >= 2030 else 0.     # Weatherization's heat pumps a year earlier than the project's model has them (DEC-2026-12-22-18)
     if p['heat']: hp = nx.heatpump_twh
     if p['wx']: hp += wxadd
-    base = (E25-dc25)*(1+BASEG(w))**(y-2025); roof = np.zeros((NZ, NT)); add = max(0., 7*(min(y, 2040)-2025)+3*max(0, y-2040))   # GW of new rooftop solar: about 7 a year then 3 (assumption, same in every case)
-    for z in range(NZ): roof[z] = add*1e3*_rs[z]*CF['solar'][z_col('solar', z, 0)]*.68
+    base = (E25-dc25)*(1+BASEG(w))**(y-2025)*(1. if factor is None else factor); roof = np.zeros((NZ, NT)); add = A['roof_gw']*(y-2025) if roof_gw is None else roof_gw   # GW of new rooftop solar; the simulation passes its own
+    for z in range(NZ): roof[z] = add*1e3*ROOFZ[z]*CF['solar'][z_col('solar', z, 0)]*.68
     L = base[:, None]*S_['load']/8760+dc[:, None]/8760+(ev-ev0)*1.05e6*_rs[:, None]*EV_S[None]+hp*1.05e6*HP_Z[:, None]*HP_S-roof
     return L, dict(base=base.sum()/1e6, dc=dc.sum()/1e6, ev=ev, hp=hp, roof=float((roof[:, :NR]@WT).sum()/1e6)), dc
 

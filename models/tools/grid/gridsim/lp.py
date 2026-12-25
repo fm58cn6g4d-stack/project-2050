@@ -21,7 +21,7 @@ class LP:
         r, c, v = np.broadcast_arrays(r, c, np.asarray(v, float)); s.R.append(r.ravel()); s.C.append(c.ravel()); s.V.append(v.ravel())
 
     def solve(s, threads=1, time=600, solver='ipm', crossover='off', tol=1e-6, log=False, basis=None):
-        A = sp.csc_matrix((np.concatenate(s.V), (np.concatenate(s.R), np.concatenate(s.C))), shape=(s.m, s.n)); A.sum_duplicates()
+        A = sp.csc_matrix((np.concatenate(s.V), (np.concatenate(s.R), np.concatenate(s.C))), shape=(s.m, s.n)); A.sum_duplicates(); s.A = A
         h = highspy.Highs(); h.setOptionValue('output_flag', log); h.setOptionValue('threads', threads); h.setOptionValue('solver', solver); h.setOptionValue('run_crossover', crossover); h.setOptionValue('time_limit', float(time))
         h.setOptionValue('ipm_optimality_tolerance', tol)
         L = highspy.HighsLp(); L.num_col_ = s.n; L.num_row_ = s.m; u = 1e-3; L.col_cost_ = np.concatenate(s.c)*1e-3; L.col_lower_ = np.concatenate(s.lo)*u; L.col_upper_ = np.concatenate(s.hi)*u; L.row_lower_ = np.concatenate(s.rl)*u; L.row_upper_ = np.concatenate(s.ru)*u
@@ -33,5 +33,6 @@ class LP:
         if len(s.x) != s.n and s.status != 'Time limit reached': raise RuntimeError('no solution: '+s.status)
         return s
 
+    def used(s, name): return s.A[s.names['row:'+name].ravel()]@s.x
     def val(s, name): return s.x[s.names[name]]
     def dual(s, name): return s.y[s.names['row:'+name]]

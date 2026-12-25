@@ -4,10 +4,10 @@ import sys, os, json, time, itertools, hashlib, numpy as np
 from multiprocessing import get_context
 from .base import RAW, DATA
 from . import policy as PO
-OUT = RAW+'/runs7'; os.makedirs(OUT, exist_ok=True)
+OUT = RAW+'/runs8'; os.makedirs(OUT, exist_ok=True)
 # Which code and data made a run: everything the model reads from the repository. If any of it changes, old results no longer count as current. Raw downloads aren't covered; new results from them go to a new folder.
-CODE = ('base.py', 'world.py', 'policy.py', 'lines.py', 'sim.py', 'lp.py', 'adequacy.py')
-INPUTS = ('assumptions.csv', 'links.csv', 'nerc_minimum.csv', 'nuclear_sites.csv', 'pjm_accreditation.csv', 'pjm_requirement.csv', 'ties_alternative.csv', 'ties_notexas.csv', 'ties_midwest20.csv', 'coal_storage_miles.csv', 'coal_units.csv', 'gas_switch.csv', 'county_zone.csv', 'fuel2025_gas_state_month.csv', 'gen2025_zone_month.csv', 'national_model.csv', 'planned.csv', 'storage_zones.json', 'vre_ratio.csv', 'zone_energy.csv', 'zones.csv', 'vre_bins_wind.csv', 'vre_bins_solar.csv', 'vre_bins_offwind.csv', 'research/data_centers_by_state.csv', 'research/nuclear_events.csv', 'research/siting_restrictions_by_state.csv', 'research/transmission_projects.csv', 'research/connection_agreements.csv')
+CODE = ('base.py', 'world.py', 'policy.py', 'lines.py', 'sim.py', 'lp.py', 'adequacy.py', 'industry.py')
+INPUTS = ('assumptions.csv', 'industries.csv', 'retail_rooftop.csv', 'links.csv', 'nerc_minimum.csv', 'nuclear_sites.csv', 'pjm_accreditation.csv', 'pjm_requirement.csv', 'ties_alternative.csv', 'ties_notexas.csv', 'ties_midwest20.csv', 'coal_storage_miles.csv', 'coal_units.csv', 'gas_switch.csv', 'county_zone.csv', 'fuel2025_gas_state_month.csv', 'gen2025_zone_month.csv', 'national_model.csv', 'planned.csv', 'storage_zones.json', 'vre_ratio.csv', 'zone_energy.csv', 'zones.csv', 'vre_bins_wind.csv', 'vre_bins_solar.csv', 'vre_bins_offwind.csv', 'research/data_centers_by_state.csv', 'research/nuclear_events.csv', 'research/siting_restrictions_by_state.csv', 'research/transmission_projects.csv', 'research/connection_agreements.csv')
 VERSION = hashlib.sha256(b''.join(open(f, 'rb').read() for f in [os.path.join(os.path.dirname(os.path.abspath(__file__)), c) for c in CODE]+[os.path.join(DATA, c) for c in INPUTS])).hexdigest()[:12]
 SW = PO.SWITCHES
 key = lambda on: '+'.join(s for s in SW if s in on) or 'none'
@@ -42,16 +42,24 @@ def catalog():
     for b, on in (('current', ['baaja']), ('plan', SW)):
         for k in ('demand', 'gas', 'capcost', 'build'):
             for x in ('low', 'high'): R[f'{b}?{k}={x}'] = scenario(on, **{k: x})
-        for k in ('conn_growth_law', 'conn_built', 'conn_clear_years', 'wacc', 'coal_stick_iou', 'turbine_growth', 'wind_growth')+(('wind_zone_growth',) if b == 'current' else ()):
+        # what drives each part of the system, one at a time (gridsim/industry.py; data/industries.csv)
+        for k in ('all.response', 'all.lead', 'all.ahead', 'all.capacity_cost', 'wind.response', 'crew.response', 'equip.response', 'turbine.response', 'solar.response', 'studies.response', 'windzone.response', 'all.learn_rate', 'orders_years_law' if b == 'plan' else 'orders_years_market', 'conn_built', 'conn_quit_cost', 'conn_clear_years', 'demand_elasticity', 'dc_siting', 'dc_elasticity', 'roof_price_elasticity', 'roof_value_elasticity', 'wacc', 'coal_stick_iou'):
             for x in ('low', 'high'): R[f'{b}?{k}={x}'] = scenario(on, sens={k: x})
-        for k in ('coal_pace',) if b == 'current' else ('coal_look_years', 'build_look_years', 'wind_zone_growth_plan', 'wind_growth_plan', 'plan_cycle_years', 'switch_cap'):
+        for k in ('coal_pace',) if b == 'current' else ('coal_look_years', 'build_look_years', 'plan_cycle_years', 'switch_cap', 'pool_share', 'crew.training_share'):
             for x in ('low', 'high'): R[f'{b}?{k}={x}'] = scenario(on, sens={k: x})
         for x in (4,): R[f'{b}?linedelay={x}'] = scenario(on, linedelay=x)
+    # whole sets of assumptions, to see what outcomes they give together. None is a forecast
+    X = {}
+    fast = dict(sens={'all.response': 'high', 'all.lead': 'low', 'all.ahead': 'high', 'all.learn_rate': 'high'}); slow = dict(sens={'all.response': 'low', 'all.lead': 'high', 'all.ahead': 'low', 'all.learn_rate': 'low'})
+    SETS = dict(fast=fast, slow=slow, surge=dict(demand='high', gas='low'), scarce=dict(demand='high', gas='high', capcost='high', sens=dict(slow['sens'], wacc='high')), calm=dict(demand='low', gas='low'), clean_luck=dict(capcost='low', gas='high', sens=dict(fast['sens'], wacc='low')),
+                local_no=dict(sens={'windzone.response': 'low', 'windzone.lead': 'high', 'windzone.stretch': 'low', 'windzone.slope': 'high', 'studies.response': 'low'}), thrifty=dict(sens={'demand_elasticity': 'high', 'roof_price_elasticity': 'high', 'roof_value_elasticity': 'high'}))
+    for b, on in (('current', ['baaja']), ('plan', SW)): X.update({f'{b}?set={k}': scenario(on, **v) for k, v in SETS.items()})
+    X['plan?set=doubt'] = scenario(SW, expect_share=.5, sens={'orders_years_law': 'low', 'build_look_years': 'low', 'coal_look_years': 'low'})      # investors expect the plan's laws to be cut back
     import random; g = random.Random(2050); H = {}      # random mixes no other run covers, to test the page's quick estimate
     while len(H) < 24:
         q = [s for s in ACT if s == 'baaja' or g.random() < .3+.4*(len(H) % 2)]
         if 4 <= len(q)-1 <= len(ACT)-4: H[f'mix{len(H)+1}'] = scenario(q)
-    return dict(base=base, singles=singles, variants=var, ranges=R, pairs=pairs, triples=triples, holdout=H, rest={k: v for k, v in pairs_all.items() if k not in pairs})
+    return dict(base=base, singles=singles, variants=var, ranges=R, pairs=pairs, triples=triples, sets=X, holdout=H, rest={k: v for k, v in pairs_all.items() if k not in pairs})
 
 
 def clean(o):
@@ -99,7 +107,10 @@ def timed(limit):
 def NoGas(sim):
     """A test: until 2035 no gas plant is built, anywhere, beyond those already announced."""
     class Late(sim.Sim):
-        def limits(s, y, step): o = super().limits(y, step); o['turbine'] = 0. if y < 2035 else o['turbine']; return o
+        def limits(s, y, step):
+            o = super().limits(y, step); c = s.ch['turbine']; s.r0 = s.__dict__.get('r0', c.response); c.response = 0. if y < 2035 else s.r0
+            if y < 2035: c.avg = c.avg*0; o['turbine'] = 0.
+            return o
     return Late
 
 
@@ -107,12 +118,12 @@ def one(a):
     timed(float(os.environ.get('GRID_SIMPLEX', 100)))
     name, p = a; f = f'{OUT}/{name.replace("/", "_")}.json'; t = time.time()
     try:
-        from . import sim; sim.BASIS.clear(); q = RAW+'/plan_ckpt7.npz' if name == 'plan' and os.path.exists(RAW+'/plan_ckpt7.npz') else parent(name)
+        from . import sim; sim.BASIS.clear(); q = RAW+'/plan_ckpt8.npz' if name == 'plan' and os.path.exists(RAW+'/plan_ckpt8.npz') else parent(name)
         if q: z = np.load(q); sim.BASIS.update({k[1:]: (z['c'+k[1:]], z['r'+k[1:]]) for k in z.files if k[0] == 'c'})
         s = (NoGas(sim) if 'nogas' in name else sim.Sim)(p, log=os.environ.get('GRID_LOG') == '1')
         for i, y in enumerate(s.years):
             s.year(y, y-(s.years[i-1] if i else 2025))
-            if name == 'plan': np.savez_compressed(f'{RAW}/plan_ckpt7', **{f'c{k}': b[0] for k, b in s.bases.items() if b is not None}, **{f'r{k}': b[1] for k, b in s.bases.items() if b is not None})   # keep the long run's progress
+            if name == 'plan': np.savez_compressed(f'{RAW}/plan_ckpt8', **{f'c{k}': b[0] for k, b in s.bases.items() if b is not None}, **{f'r{k}': b[1] for k, b in s.bases.items() if b is not None})   # keep the long run's progress
         json.dump(pack(s), open(f+'.tmp', 'w'), separators=(',', ':')); os.replace(f+'.tmp', f)
         if name.count('+')+name.count('-')+name.count('?')+name.count('~') <= 1: os.makedirs(OUT+'/basis', exist_ok=True); np.savez_compressed(f'{OUT}/basis/{name.replace("/", "_")}', **{f'c{k}': b[0] for k, b in s.bases.items() if b is not None}, **{f'r{k}': b[1] for k, b in s.bases.items() if b is not None})
         o = s.out[2035]; return name, round(time.time()-t), round(o['clean_share'], 3), round(float(o['co2'].sum()))

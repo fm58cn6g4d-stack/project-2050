@@ -39,22 +39,9 @@ coal_stick_iou,30,15,45,$/kW-yr,assumption,"How far below break-even a regulated
 coal_stick_public,40,20,60,$/kW-yr,assumption,as above for co-ops and public power
 coal_stick_refi,10,5,20,$/kW-yr,assumption,"as above once CLI-11.07's federal refinancing of the plant's debt is available"
 coal_notice,2,1,3,years,sourced,"Closure notice to closure; grid operators require 6 to 24 months"
-conn_growth_law,0,-0.05,0.064,share a year,assumption,"Growth in connection agreements signed each year after 2025. Zero holds the 2025 pace, itself the highest on record: signings in five regions rose from 22 GW in 2016 to 112 in 2025 (LBNL Queued Up 2026). The high case is the 2005-2025 trend in capacity opened"
 conn_reach_share,0.34,0.20,0.50,share,sourced,"Share of requests that reach a signed agreement: 34% across the four regions with full records (LBNL Queued Up 2026, slide 27)"
 conn_clear_years,4,3,7,years,assumption,"Years to work through the 1,550 GW still waiting for an answer once the permitting law's single queue, fixed fee and one decision point apply (section 2106). A request took 45 months to reach an agreement in 2025 (LBNL)"
 conn_built,0.65,0.43,0.78,share,sourced,"Share of capacity with a signed agreement that gets built: 59% to 78% of agreements from 2015-2019 were operating by the end of 2025, 43% of all from 2000-2022 (LBNL Queued Up 2026, slide 38). Tested on 2023-2025 openings (tests/test_connections.py)"
-conn_built_money,0.10,0.05,0.15,share,assumption,"More of the signed projects get built while federal grid money (CLI-10G.01, 10.01) pays for network upgrades, a leading reason projects quit after signing"
-conn_built_util,0.03,0,0.06,share,assumption,"The same from CLI-6A.02's shared savings for grid technologies"
-crew_2025,70,62,78,solar-equivalent GW,project,"The project's 2025 workforce ceiling (42 GW of wind and solar, demand_response.csv) plus what 2025's batteries, gas, data centers and lines used"
-crew_growth,0.10,0.06,0.12,share a year,project,demand_response.csv cap_work_growth_2026_29
-crew_growth_plan,0.15,0.10,0.18,share a year,project,demand_response.csv cap_work_growth_from_2030 (with the plan's training)
-equip_2025,88,80,96,transformer units,project,"The project's 2025 equipment ceiling (45 GW of wind and solar) plus 2025's batteries, gas, data centers and lines"
-equip_growth,0.09,0.06,0.10,share a year,project,demand_response.csv cap_equip_growth_2026_28
-equip_growth_plan,0.15,0.12,0.22,share a year,project,demand_response.csv cap_equip_growth_from_2029 (with pooled orders)
-turbine_2027,12,9,15,GW a year,sourced,"Gas additions possible in 2027; EIA lists 11 GW planned for 2027 and 19 GW for 2028, EPRI models 7-14 GW a year (research/gas_turbine_supply.csv)"
-turbine_growth,0.08,0.03,0.12,share a year,assumption,"Turbine makers' announced expansions (GE Vernova 20 to 30 GW a year worldwide by 2030), shared with the world"
-wind_max_2026,12,10,16,GW a year,sourced,"10-12 GW in 2026 against a record 14.9 GW in 2020 (EIA-860M); held there to 2029 while federal wind permits are restricted, then grows"
-wind_growth,0.12,0.06,0.18,share a year,assumption,Growth in yearly wind building after 2026
 stress_margin,0.08,0.05,0.12,share,assumption,"Extra demand held in reserve in the stress events for forecast error and unplanned outages beyond the weather-driven average"
 dc_defer_usd_mw,2000000,1000000,3000000,$/MW-yr,assumption,"What it costs to make a data center wait a year for power, beyond the energy it would have bought; above a new gas turbine's yearly cost (about 125000) and below a long blackout's"
 voll_stress,60000,30000,100000,$/MWh,assumption,"Cost of lost load in the stress events, high enough that planners build or make data centers wait rather than accept a long blackout"
@@ -71,9 +58,7 @@ tx_permit_years,2,1.5,3,years,assumption,"Time to site a line inside Texas's own
 dc_flex_share,0.5,0.25,1,share,assumption,"Share of use at data centers that connect after the act (2030) that is not matched by new clean supply and can be turned down first (CLI-6A.03). The regional design tested half"
 pjm_price_cap,123308,123308,123308,$/MW-yr,sourced,"What PJM's auction pays for rated capacity while its price cap lasts: $337.83 a MW-day, 2029/30 auction (PJM, December 22, 2026)"
 pjm_price,216985,123308,325000,$/MW-yr,sourced,"The same without the cap: PJM's simulation cleared at $594.48 a MW-day across much of the region (POWER, December 23, 2026). Used from 2030"
-pjm_keep_price,70000,50000,100000,$/MW-yr,assumption,"Payment for rated capacity above which an old gas or oil unit in the Mid-Atlantic is kept past its usual retirement age; near the yearly fixed cost of an old steam unit"
 pjm_link_credit,0.5,0,0.9,share,assumption,"Share of a new line into the Mid-Atlantic that counts toward PJM's requirement. PJM counts only firm deliveries, and the Midwest may be short at the same time"
-wind_zone_growth,0.17,0.11,0.25,share a year,assumption,"How fast yearly land wind building can grow in one zone from its own best year. EIA plant records: 33 zones that built wind grew from their first three years to their peak at a median of 11% a year, upper quarter 17%. The high end is an assumption"
 wind_zone_start_mw,200,,,MW a year,assumption,"Where a zone with little or no land wind starts. EIA plant records: the first three years averaged 122 MW a year in the middle zone and 202 MW in the upper quarter"
 nuclear_zone_mw,1000,500,2000,MW a year,assumption,"Most new nuclear one zone can add in a year. Georgia added two 1.1 GW reactors in 2023 and 2024, the only large ones finished in the U.S. in decades. States that restrict new reactors get none (nuclear_sites.csv)"
 sales_share,0.921,,,share,sourced,"Power sold to customers as a share of all power the grid carries, mainland, 2025: 4,065 TWh of sales (EIA-861M) against 4,413 of demand (EIA-930, EIA-923). The rest is lost on the wires or made and used on site. The clean standard (CLI-3A.01) and state standards apply to sales"
@@ -81,10 +66,28 @@ coal_look_years,5,3,10,years,assumption,"How far ahead a coal owner looks at the
 build_look_years,10,5,15,years,assumption,"How far ahead a builder of any plant or battery looks at the scheduled carbon price: about the length of a power contract or project loan"
 coal_taper_years,5,3,8,years,assumption,"Over how many last years a coal owner winds down upkeep investment before a known closing date"
 coal_pace,0.08,0.05,0.19,share a year,assumption,"Most of a region's coal whose owners can choose to close it in one year, plus 300 MW. Chosen so the closing rule, replayed on 2014-2023 prices and costs, gives about what closed in 2016-2025 (89 GW against 84); 5% to 19% spans the median busy year and the fastest year of any region (EIA-860M; data/results/coal_history.json)"
-wind_zone_growth_plan,0.25,0.17,0.40,share a year,assumption,"Growth in a zone's yearly land wind under the plan, from 2029: faster than the record's upper quarter (17%), as siting, developers and local crews catch up"
 switch_cap,484.74,346.24,640,2022$/kW at 75 MW,sourced,"New gas burners and changes to a coal boiler; falls with size as (75/MW)^0.35: EPA 2023 power sector modeling documentation, table 5-18. EPA's figure for the other common boiler type is the low case"
 switch_hr,0.05,0.03,0.08,share,sourced,"Extra fuel a coal boiler needs once it burns gas: EPA, same table"
 switch_life,20,12,30,years,assumption,"Years over which an owner expects to earn back a switch to gas, given the age of the boilers"
 switch_loan_value,10,5,20,$/kW-yr,assumption,"What a utility gives up by switching if CLI-11.07's refinancing covers only units that retire: about 2.5 points of interest on $400 a kilowatt still owed (memo 11)"
-wind_growth_plan,0.27,0.12,0.39,share a year,sourced,"Growth in the wind industry's yearly output for the plan's first six years, 2029-2035: what it managed in its fastest long stretch (yearly additions, two-year averages, grew 27% a year from 2006 to 2012 and up to 39% over other six-year spans; EIA-860M). After that, wind_growth"
 plan_cycle_years,3,1,4,years,sourced,"How often a utility files the resource plan in which it decides on closing plants: every three years in Indiana, Kentucky (807 KAR 5:058) and Georgia (O.C.G.A. 46-3A-2); Washington every four, with a two-year update"
+orders_years_law,10,6,15,years,assumption,"How many years of orders makers count on while a law sets lasting demand: the clean standard runs to 2040, the credits to 2037, the carbon price has no end"
+orders_years_market,5,3,8,years,assumption,The same with no such law: about the length of an order book. GE Vernova books turbines four to five years out
+conn_built_most,0.78,0.7,0.85,share,sourced,"Most of a year of signed agreements that has been built so far (2015-2019 agreements: 59% to 78%, LBNL Queued Up 2026): reached when someone pays for grid upgrades"
+conn_quit_cost,380,200,560,$/kW,sourced,"Grid upgrade cost that makes projects quit: withdrawn projects were quoted $428 a kilowatt and finished ones $81 in 2019-2023 (Joule, December 2024; 2022 dollars), the difference in 2025 dollars"
+grid_money_share,0.25,0.1,0.5,share,assumption,"Part of those upgrades the plan's grid money pays (CLI-10G.01, 10.01), as for lines"
+pool_share,1.2,0.6,1.6,units per GW,assumption,"Grid equipment the plan's pooled orders buy for each gigawatt of wind and solar its goals add: a unit each, plus batteries and lines"
+turbine_premium_now,300,200,400,$/kW,sourced,Scarcity already inside today's gas plant prices: turbines near $600 a kilowatt against about $255 before the shortage. The model adds back whatever scarcity each run produces
+demand_elasticity,-0.3,-0.15,-0.45,per 1% of price,sourced,"Power use falls about 0.3% for each 1% higher price after some years: -0.27 after two years (Deryugina, MacKay and Reif 2020); EIA's model -0.50 for homes and -0.18 for businesses"
+demand_adjust,0.25,0.15,0.4,share a year,assumption,How fast use moves toward that: about half within two to three years
+dc_elasticity,0,0,-0.2,per 1% of price,assumption,"Change in national data center growth with the price of power. No estimate found; power is a small part of their cost, so none here"
+dc_siting,-1.2,-0.2,-2.0,per 1% of price,sourced,"How new data centers move between areas as prices differ: -2.0 for the largest companies, -0.2 for shared sites (Elhai and Zhou working paper, not peer reviewed); between them here"
+dc_wait_moves,0.3,0.12,0.48,share,sourced,"Data centers that go elsewhere when power is late: 12% in one industry survey, 48% considering it in another"
+roof_gw,5.65,4.5,7,GW a year,sourced,"Rooftop solar added in January-October 2026 (4.71 GW), at a yearly rate: the first year without the household credit (EIA Electric Power Monthly, December 22, 2026)"
+roof_2025,59.1,59.1,59.1,GW,sourced,Rooftop solar at the end of 2025 (EIA)
+roof_most,400,250,700,GW,assumption,"Rooftop solar people would ever buy, a fraction of what roofs could hold"
+roof_price_elasticity,-0.93,-0.65,-1.7,per 1% of price,sourced,Colas and Saulnier 2024: -0.93 nationally; other studies -0.65 to -1.7
+roof_value_elasticity,0.5,0,1,per 1% of price,assumption,Rooftop solar sales against the price of grid power; Ros and Sai 2023 find a large effect but it depends on net metering
+upkeep_cc,30,20,40,$/kW-yr,assumption,Yearly cost of keeping an old combined-cycle plant
+upkeep_ct,18,12,25,$/kW-yr,assumption,The same for a gas turbine or oil unit
+upkeep_st,40,25,55,$/kW-yr,assumption,The same for an old gas steam unit

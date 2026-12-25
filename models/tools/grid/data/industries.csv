@@ -1,0 +1,178 @@
+chain,key,value,low,high,unit,tag,basis
+battery,start,60000.0,50000.0,90000.0,MWh a year,sourced,2025 installed about 50 GWh; U.S. storage cell plants 20 GWh at the end of 2025 and 96 planned a year later
+battery,price,150000.0,110000.0,200000.0,2025$/MWh,assumption,Pack and enclosure delivered to the U.S.
+battery,slope,0.6,0.3,0.9,share per share,assumption,as solar
+battery,stretch,0.6,0.3,1,share,assumption,Imports at a higher duty
+battery,capacity_cost,100000.0,57000.0,144000.0,2025$/MWh a year,sourced,"Cell plants, $57-144 a kilowatt-hour a year (LG and others)"
+battery,lead,2,2,3,years,sourced,2-3 years for cell plants
+battery,response,0.6,0.29,0.85,per ln(q),assumption,as solar; storage cell capacity is set to rise nearly fivefold in 2026
+battery,credit,45000.0,30000.0,45000.0,2025$/MWh,sourced,"45X: $35 cells, $10 modules a kilowatt-hour"
+battery,credit_ends,2032,2032,2032,year,sourced,as solar
+battery,factory,1,1,1,yes,assumption,48C
+battery,learn_rate,0.2,0.16,0.24,share a doubling,sourced,Glenk and others
+battery,world_2025,675,540,810,GWh,assumption,270 GW (BNEF) at about 2.5 hours
+battery,world_adds,600,430,830,GWh a year,assumption,158 GW in 2026 to 308 in 2036 (BNEF) at about 2.7 hours
+battery,us_reference,60,45,90,GWh a year,assumption,as wind
+battery,idle_close,0.3,0.1,0.6,share a year,assumption,"How fast unused capacity closes, times how far use is below 80%. U.S. gas turbine output fell from 323 units in 2002 to 122 in 2004 when orders dried up (GE; see industry_drivers.csv, G)"
+battery,ahead,1.5,1.2,2.5,times,assumption,"The most capacity makers plan for, as a multiple of today's orders. Expansions announced for 2024-2026 would raise large transformer supply to the U.S. about 1.8 times over three years"
+crew,start,77000.0,68000.0,86000.0,solar-equivalent MW a year,project,"The project's 2025 workforce ceiling plus what 2025's batteries, gas, data centers and lines used (70 GW), grown 10% for 2026 (energy/demand_response.csv)"
+crew,price,400000.0,250000.0,500000.0,2025$/MW,assumption,"Labor in a megawatt built: about 3.6 workers a megawatt-year (178,713 solar installation workers in 2024 for about 50 GW) at $110,000 with benefits"
+crew,slope,0.29,0.2,0.5,share,sourced,Pay rises 1% for each 3.5% more construction labor: Pischke 2018 finds a supply elasticity of about 3.5 (standard error 1.3)
+crew,stretch,0.15,0.05,0.25,share,assumption,Overtime and workers from other trades and states
+crew,capacity_cost,110000.0,60000.0,200000.0,2025$/MW a year,assumption,"Recruiting and training: 3.6 workers at about $30,000, a mix of short installer courses and four-to-five-year electrician apprenticeships"
+crew,lead,2,1,4,years,assumption,Between installer courses (months) and electrician apprenticeships (4-5 years)
+crew,response,0.15,0.08,0.24,per ln(q),assumption,"Set so strong demand gives growth between line building (6-7% a year) and solar installation (24% a year, 2012-2016, Solar Jobs Census)"
+crew,training_share,0.5,0.2,0.8,share,assumption,"Part of training cost the plan's apprenticeship line and early training pay (CLI-14.03, LAB-8)"
+crew,drift,0.03,0.0,0.06,share a year,project,"More output per worker: about 3% a year (energy/demand_response.csv, cap_work_growth rows)"
+crew,idle_close,0.3,0.1,0.6,share a year,assumption,"How fast unused capacity closes, times how far use is below 80%. U.S. gas turbine output fell from 323 units in 2002 to 122 in 2004 when orders dried up (GE; see industry_drivers.csv, G)"
+crew,ahead,1.5,1.2,2.5,times,assumption,"The most capacity makers plan for, as a multiple of today's orders. Expansions announced for 2024-2026 would raise large transformer supply to the U.S. about 1.8 times over three years"
+equip,start,96000.0,87000.0,105000.0,transformer units a year,project,"The project's 2025 equipment ceiling plus 2025's batteries, gas, data centers and lines (88), grown 9% for 2026"
+equip,opens_2027,8600.0,4000.0,12000.0,units a year,project,Announced expansions: about $1.8-2 billion arriving 2026-2028 (energy/demand_response.csv)
+equip,opens_2028,9400.0,5000.0,14000.0,units a year,project,as above
+equip,price,60000.0,40000.0,90000.0,2025$/MW,assumption,Large transformers and switchgear per megawatt built
+equip,slope,0.9,0.5,1.3,share per share,sourced,"Prices rose 77% (about 40% after inflation) while demand ran about 40% above supply: Wood Mackenzie, August-September 2025"
+equip,stretch,0.3,0.1,0.5,share,assumption,Mostly imports: about 80% of large units come from abroad
+equip,capacity_cost,20000.0,13000.0,40000.0,2025$/MW a year,assumption,"$1.3-4.0 million for each large unit a year (Siemens Energy Charlotte and others), about 10 units a gigawatt"
+equip,lead,3,2,3.5,years,sourced,2 to 3.5 years from decision to output (announced plants)
+equip,response,0.14,0.1,0.29,per ln(q),sourced,"Fitted to expansions announced for 2024-2026, about 22% a year of supply; the response fitted to wind would give twice that (tests/test_industry.py)"
+equip,factory,1,1,1,yes,assumption,Restored factory credits (48C) cover grid equipment
+equip,idle_close,0.3,0.1,0.6,share a year,assumption,"How fast unused capacity closes, times how far use is below 80%. U.S. gas turbine output fell from 323 units in 2002 to 122 in 2004 when orders dried up (GE; see industry_drivers.csv, G)"
+equip,ahead,1.5,1.2,2.5,times,assumption,"The most capacity makers plan for, as a multiple of today's orders. Expansions announced for 2024-2026 would raise large transformer supply to the U.S. about 1.8 times over three years"
+gasccs,first_year,2033,2033,2033,year,assumption,Earliest a plant ordered under the plan could open
+gasccs,start,500,250.0,1000,MW a year,assumption,Size of the industry in its first year: one plant
+gasccs,price,1200000.0,840000.0,1560000.0,2025$/MW,assumption,Main equipment and specialist work
+gasccs,slope,0.9,0.5,1.3,share per share,assumption,as transformers
+gasccs,stretch,0.3,0.1,0.5,share,assumption,as transformers
+gasccs,capacity_cost,500000.0,250000.0,1000000.0,2025$/MW a year,assumption,No public figure
+gasccs,lead,4,3,5,years,assumption,Capture equipment and CO2 pipelines
+gasccs,response,0.29,0.2,0.6,per ln(q),assumption,"as wind, whose record is the clearest for a young industry"
+gasccs,learn_rate,0.07,0.01,0.13,share a doubling,sourced,"industry_drivers.csv, E"
+gasccs,world_2025,5,2.5,10,GW,assumption,Experience the starting cost assumes
+gasccs,world_adds,1,0,2,GW a year,assumption,Building abroad that also lowers cost here
+gasccs,idle_close,0.3,0.1,0.6,share a year,assumption,"How fast unused capacity closes, times how far use is below 80%. U.S. gas turbine output fell from 323 units in 2002 to 122 in 2004 when orders dried up (GE; see industry_drivers.csv, G)"
+gasccs,ahead,1.5,1.2,2.5,times,assumption,"The most capacity makers plan for, as a multiple of today's orders. Expansions announced for 2024-2026 would raise large transformer supply to the U.S. about 1.8 times over three years"
+geo,first_year,2029,2029,2029,year,assumption,Earliest a plant ordered under the plan could open
+geo,start,300,150.0,600,MW a year,assumption,Size of the industry in its first year: the plants now under construction
+geo,price,2000000.0,1400000.0,2600000.0,2025$/MW,assumption,Main equipment and specialist work
+geo,slope,0.9,0.5,1.3,share per share,assumption,as transformers
+geo,stretch,0.3,0.1,0.5,share,assumption,as transformers
+geo,capacity_cost,600000.0,300000.0,1200000.0,2025$/MW a year,assumption,"Drilling rigs and crews, largely shared with oil and gas; no public figure per gigawatt"
+geo,lead,2,1,3,years,assumption,Rigs move from oil and gas
+geo,response,0.29,0.2,0.6,per ln(q),assumption,"as wind, whose record is the clearest for a young industry"
+geo,learn_rate,0.09,0.03,0.2,share a doubling,sourced,"industry_drivers.csv, E"
+geo,world_2025,1,0.5,2,GW,assumption,Experience the starting cost assumes
+geo,world_adds,0.1,0,0.2,GW a year,assumption,Building abroad that also lowers cost here
+geo,idle_close,0.3,0.1,0.6,share a year,assumption,"How fast unused capacity closes, times how far use is below 80%. U.S. gas turbine output fell from 323 units in 2002 to 122 in 2004 when orders dried up (GE; see industry_drivers.csv, G)"
+geo,ahead,1.5,1.2,2.5,times,assumption,"The most capacity makers plan for, as a multiple of today's orders. Expansions announced for 2024-2026 would raise large transformer supply to the U.S. about 1.8 times over three years"
+ldes,first_year,2030,2030,2030,year,assumption,Earliest a plant ordered under the plan could open
+ldes,start,600,300.0,1200,MW a year,assumption,Size of the industry in its first year: the plants announced
+ldes,price,1500000.0,1050000.0,1950000.0,2025$/MW,assumption,Main equipment and specialist work
+ldes,slope,0.9,0.5,1.3,share per share,assumption,as transformers
+ldes,stretch,0.3,0.1,0.5,share,assumption,as transformers
+ldes,capacity_cost,400000.0,200000.0,800000.0,2025$/MW a year,assumption,No public figure per gigawatt
+ldes,lead,3,2,4,years,assumption,"as battery plants, for new designs"
+ldes,response,0.29,0.2,0.6,per ln(q),assumption,"as wind, whose record is the clearest for a young industry"
+ldes,learn_rate,0.1,0.045,0.18,share a doubling,sourced,"industry_drivers.csv, E"
+ldes,world_2025,1,0.5,2,GW,assumption,Experience the starting cost assumes
+ldes,world_adds,0.5,0,1.0,GW a year,assumption,Building abroad that also lowers cost here
+ldes,idle_close,0.3,0.1,0.6,share a year,assumption,"How fast unused capacity closes, times how far use is below 80%. U.S. gas turbine output fell from 323 units in 2002 to 122 in 2004 when orders dried up (GE; see industry_drivers.csv, G)"
+ldes,ahead,1.5,1.2,2.5,times,assumption,"The most capacity makers plan for, as a multiple of today's orders. Expansions announced for 2024-2026 would raise large transformer supply to the U.S. about 1.8 times over three years"
+line,start,1500,1200,1800,miles a year,project,345 kV and larger line the country builds now (models/tools/delivery)
+line,opens_2028,300,100,500,miles a year,assumption,Contractors already growing for announced lines
+line,opens_2030,300,100,500,miles a year,assumption,as above
+line,price,4000000.0,3000000.0,5000000.0,2025$ a mile,assumption,Typical cost of a mile of 345-500 kV line
+line,slope,0.29,0.2,0.5,share,sourced,as crews
+line,stretch,0,0,0,share,assumption,Held to the yearly miles in the line schedule
+line,capacity_cost,1,1,1,ratio,assumption,"Not used: q is what the best line refused for lack of crews would earn, over its cost"
+line,lead,3,2,4,years,sourced,Line worker apprenticeships take 3 to 4 years
+line,response,0.055,0.03,0.09,per ln(q),sourced,"Gives 6-7% a year where waiting lines are worth about three times their cost, the fastest stretch on record (BLS, line construction jobs)"
+line,training_share,0.5,0.2,0.8,share,assumption,"as crews; goal of 45,000 more line workers by 2036 (DEC-2026-12-05-03)"
+line,idle_close,0.3,0.1,0.6,share a year,assumption,"How fast unused capacity closes, times how far use is below 80%. U.S. gas turbine output fell from 323 units in 2002 to 122 in 2004 when orders dried up (GE; see industry_drivers.csv, G)"
+line,ahead,1.5,1.2,2.5,times,assumption,"The most capacity makers plan for, as a multiple of today's orders. Expansions announced for 2024-2026 would raise large transformer supply to the U.S. about 1.8 times over three years"
+nuclear,first_year,2034,2034,2034,year,assumption,Earliest a plant ordered under the plan could open
+nuclear,start,600,300.0,1200,MW a year,assumption,Size of the industry in its first year: about two small reactors
+nuclear,price,2500000.0,1750000.0,3250000.0,2025$/MW,assumption,Main equipment and specialist work
+nuclear,slope,0.9,0.5,1.3,share per share,assumption,as transformers
+nuclear,stretch,0.3,0.1,0.5,share,assumption,as transformers
+nuclear,capacity_cost,1000000.0,500000.0,5600000.0,2025$/MW a year,assumption,Forging plant $1.5-2.5 billion; one microreactor plant $5.6 billion a gigawatt. No public figure for large-reactor parts
+nuclear,lead,5,2,7,years,sourced,"5-7 for forgings, 2-3 for a microreactor plant"
+nuclear,response,0.29,0.2,0.6,per ln(q),assumption,"as wind, whose record is the clearest for a young industry"
+nuclear,learn_rate,0.08,0,0.095,share a doubling,sourced,"industry_drivers.csv, E"
+nuclear,world_2025,5,2.5,10,GW,assumption,Experience the starting cost assumes
+nuclear,world_adds,1,0,2,GW a year,assumption,Building abroad that also lowers cost here
+nuclear,idle_close,0.3,0.1,0.6,share a year,assumption,"How fast unused capacity closes, times how far use is below 80%. U.S. gas turbine output fell from 323 units in 2002 to 122 in 2004 when orders dried up (GE; see industry_drivers.csv, G)"
+nuclear,ahead,1.5,1.2,2.5,times,assumption,"The most capacity makers plan for, as a multiple of today's orders. Expansions announced for 2024-2026 would raise large transformer supply to the U.S. about 1.8 times over three years"
+offwind,first_year,2033,2033,2033,year,assumption,Earliest a plant ordered under the plan could open
+offwind,start,500,250.0,1000,MW a year,assumption,Size of the industry in its first year: half a gigawatt
+offwind,price,1500000.0,1050000.0,1950000.0,2025$/MW,assumption,Main equipment and specialist work
+offwind,slope,0.9,0.5,1.3,share per share,assumption,as transformers
+offwind,stretch,0.3,0.1,0.5,share,assumption,as transformers
+offwind,capacity_cost,868000.0,600000.0,1100000.0,2025$/MW a year,sourced,"NREL supply chain road map: blades, nacelles, towers, monopiles"
+offwind,lead,4,3,5,years,sourced,3-5 years
+offwind,response,0.29,0.2,0.6,per ln(q),assumption,"as wind, whose record is the clearest for a young industry"
+offwind,learn_rate,0.05,0,0.19,share a doubling,sourced,"industry_drivers.csv, E"
+offwind,world_2025,90,45.0,180,GW,assumption,Experience the starting cost assumes
+offwind,world_adds,15,0,30,GW a year,assumption,Building abroad that also lowers cost here
+offwind,factory,1,1,1,yes,assumption,48C
+offwind,idle_close,0.3,0.1,0.6,share a year,assumption,"How fast unused capacity closes, times how far use is below 80%. U.S. gas turbine output fell from 323 units in 2002 to 122 in 2004 when orders dried up (GE; see industry_drivers.csv, G)"
+offwind,ahead,1.5,1.2,2.5,times,assumption,"The most capacity makers plan for, as a multiple of today's orders. Expansions announced for 2024-2026 would raise large transformer supply to the U.S. about 1.8 times over three years"
+solar,start,50000.0,42000.0,60000.0,MW a year,sourced,"U.S. module plants 71 GW DC a year, imports for most cells"
+solar,price,350000.0,300000.0,420000.0,2025$/MW,assumption,Modules at about 27 cents a watt DC
+solar,slope,0.6,0.3,0.9,share per share,assumption,"Weaker than transformers: world module plants run well below capacity, and tariffs, not factories, set the U.S. price"
+solar,stretch,0.6,0.3,1,share,assumption,Imports at a higher duty
+solar,capacity_cost,340000.0,160000.0,420000.0,2025$/MW a year,sourced,"Modules $120 and cells $140 million a gigawatt DC, 1.3 DC to AC"
+solar,lead,1.5,1,3,years,sourced,"Modules 0.4-0.9, cells 1.5-3.4 years"
+solar,response,0.6,0.29,0.85,per ln(q),sourced,"U.S. module capacity went from 8 GW a year before the 2022 law (SEIA, in pv magazine, August 2025) to 71 at the end of 2025 once the factory credit paid; that record alone gives 0.84, and this is set lower because cells and trade rules hold it back"
+solar,credit,143000.0,90000.0,143000.0,2025$/MW,sourced,"45X: 4 cents cells, 7 cents modules a watt DC"
+solar,credit_ends,2032,2032,2032,year,sourced,"Full to 2029, then 75%, 50% and 25%"
+solar,factory,1,1,1,yes,assumption,48C
+solar,learn_rate,0.23,0.1,0.3,share a doubling,sourced,Rubin review
+solar,world_2025,2388,2388,2900,GW,sourced,IRENA
+solar,world_adds,600,540,760,GW a year,sourced,"540-649 GW in 2026, 630-864 in 2030"
+solar,us_reference,35,25,45,GW a year,assumption,as wind
+solar,idle_close,0.3,0.1,0.6,share a year,assumption,"How fast unused capacity closes, times how far use is below 80%. U.S. gas turbine output fell from 323 units in 2002 to 122 in 2004 when orders dried up (GE; see industry_drivers.csv, G)"
+solar,ahead,1.5,1.2,2.5,times,assumption,"The most capacity makers plan for, as a multiple of today's orders. Expansions announced for 2024-2026 would raise large transformer supply to the U.S. about 1.8 times over three years"
+studies,price,0,0,0,2025$/MW,assumption,Set in the connection row
+studies,slope,0,0,0,share,assumption,as above
+studies,stretch,0,0,0,share,assumption,as above
+studies,capacity_cost,5000.0,2000.0,10000.0,2025$/MW a year,assumption,Study staff and software; study deposits run a few dollars a kilowatt
+studies,lead,1,1,2,years,assumption,Hiring and yearly study cycles
+studies,response,0.07,0.03,0.1,per ln(q),sourced,Gives the 20% a year at which signings grew in 2016-2025 (LBNL Queued Up 2026)
+studies,idle_close,0.1,0.05,0.3,share a year,assumption,"as other chains, slower"
+studies,ahead,1.5,1.2,2.5,times,assumption,"The most capacity makers plan for, as a multiple of today's orders. Expansions announced for 2024-2026 would raise large transformer supply to the U.S. about 1.8 times over three years"
+turbine,start,9000.0,7000.0,11000.0,MW a year,assumption,Between 2025 additions (5 GW) and what EIA lists for 2027 (11 GW)
+turbine,opens_2027,3000.0,0,5000.0,MW a year,sourced,To about 12 GW: EIA lists 11 GW for 2027 and 19 for 2028; EPRI models 7-14 a year (gas_turbine_supply.csv)
+turbine,opens_2028,2400.0,1000.0,4000.0,MW a year,sourced,GE Vernova from 20 to 24 GW a year worldwide by 2028
+turbine,opens_2030,3600.0,0,5000.0,MW a year,sourced,"GE Vernova to 30 GW a year by 2030; half the analysts asked doubt it (Utility Dive, July 2026)"
+turbine,price,255000.0,220000.0,300000.0,2025$/MW,sourced,"Turbine price before the shortage: $203 a kilowatt in 2019, in 2025 dollars (from Wood Mackenzie, $600 being 195% more)"
+turbine,slope,1.9,1,2.5,share per share,sourced,"Prices about 2.3 times 2019 after inflation with orders 1.7 times what makers can build (Wood Mackenzie, April 2026)"
+turbine,stretch,0.4,0.2,0.8,share,assumption,U.S. buyers can outbid others for slots; U.S. gas building rose fourfold in 1999-2002
+turbine,capacity_cost,60000.0,15000.0,75000.0,2025$/MW a year,sourced,Expansions inside existing plants (GE Vernova and others)
+turbine,lead,3,2,5,years,sourced,"2-3 years, 3-5 for new casting plants"
+turbine,response,0.03,0.02,0.13,per ln(q),sourced,"Makers plan about 8-9% a year to 2030 in the face of prices more than double, after the 2002 bust; the high case follows 1997-2002, when GE went from 65 to 323 units"
+turbine,idle_close,0.3,0.1,0.6,share a year,assumption,"How fast unused capacity closes, times how far use is below 80%. U.S. gas turbine output fell from 323 units in 2002 to 122 in 2004 when orders dried up (GE; see industry_drivers.csv, G)"
+turbine,ahead,1.5,1.2,2.5,times,assumption,"The most capacity makers plan for, as a multiple of today's orders. Expansions announced for 2024-2026 would raise large transformer supply to the U.S. about 1.8 times over three years"
+wind,start,15000.0,12000.0,26000.0,MW a year,sourced,"DOE counts about 15 GW a year of U.S. turbine assembly (2023), the industry 26 (2026); the record year is 14.9 GW"
+wind,price,1050000.0,950000.0,1300000.0,2025$/MW,sourced,"About $1,000 a kilowatt (LBNL 2024 report, 2023 dollars)"
+wind,slope,0.9,0.5,1.3,share per share,assumption,"As transformers; turbine prices doubled in 2002-2008 while makers scrambled, about 40% of it scarcity (LBNL 2011)"
+wind,stretch,0.3,0.1,0.5,share,assumption,Imports: about half of blades already
+wind,capacity_cost,545000.0,400000.0,800000.0,2025$/MW a year,sourced,"Vestas plants: $365 a kilowatt a year in 2008 dollars for nacelles, blades and towers"
+wind,lead,2,1.3,3,years,sourced,"1.3 to 1.9 years for a factory, 2 with orders"
+wind,response,0.29,0.2,0.5,per ln(q),sourced,"Growth per unit of ln(q), fitted to the U.S. wind industry in 2004-2012 (27% a year) from the scarcity part of turbine prices (tests/test_industry.py)"
+wind,credit,100000.0,80000.0,100000.0,2025$/MW,sourced,"45X: blades 2, nacelles 5, towers 3 cents a watt"
+wind,credit_ends,2027,2027,2027,year,sourced,P.L. 119-21: none for parts sold after 2027
+wind,factory,1,1,1,yes,assumption,48C
+wind,learn_rate,0.09,0.02,0.12,share a doubling,sourced,"12% in the Rubin review, 2-9% in newer studies"
+wind,world_2025,1295,1291,1299,GW,sourced,"GWEC, IRENA"
+wind,world_adds,194,150,230,GW a year,sourced,GWEC outlook 2026-2030
+wind,us_reference,10,8,15,GW a year,assumption,U.S. building the cost forecast already counts on
+wind,idle_close,0.3,0.1,0.6,share a year,assumption,"How fast unused capacity closes, times how far use is below 80%. U.S. gas turbine output fell from 323 units in 2002 to 122 in 2004 when orders dried up (GE; see industry_drivers.csv, G)"
+wind,ahead,1.5,1.2,2.5,times,assumption,"The most capacity makers plan for, as a multiple of today's orders. Expansions announced for 2024-2026 would raise large transformer supply to the U.S. about 1.8 times over three years"
+windzone,price,100000.0,60000.0,200000.0,2025$/MW,assumption,"Development: leases, permits, studies, local payments"
+windzone,slope,2,1,4,share per share,assumption,Going faster than an area is used to means dearer land and more opposition
+windzone,stretch,0.5,0.25,1,share,assumption,as above
+windzone,capacity_cost,60000.0,30000.0,120000.0,2025$/MW a year,assumption,A developer team and its local agreements
+windzone,lead,3,2,4,years,assumption,Leases and permits; up to half shorter as the permitting law takes effect
+windzone,response,0.14,0.09,0.22,per ln(q),sourced,"Gives the record of 33 areas that built wind: 11% a year in the middle one, 17% at the upper quarter (EIA plant records)"
+windzone,idle_close,0.3,0.1,0.6,share a year,assumption,"How fast unused capacity closes, times how far use is below 80%. U.S. gas turbine output fell from 323 units in 2002 to 122 in 2004 when orders dried up (GE; see industry_drivers.csv, G)"
+windzone,ahead,1.5,1.2,2.5,times,assumption,"The most capacity makers plan for, as a multiple of today's orders. Expansions announced for 2024-2026 would raise large transformer supply to the U.S. about 1.8 times over three years"
