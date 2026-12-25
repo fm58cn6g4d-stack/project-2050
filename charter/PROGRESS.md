@@ -2,15 +2,39 @@
 
 Role: the live status of the plan (`charter/PLAN.md`, section 6): who is working, what is in motion, where each dossier stands, what comes next, known gaps and open questions for Espen. Only the lead edits it, folding in the "For the board" notes from workers' PRs (`DEC-2026-11-12-03`). Status: current. It holds no history: finished work is in Git and the PRs, decisions are in `charter/decisions.md`, and rules are in `charter/STANDARDS.md`.
 
-Updated December 25, 2026, about 09:15 UTC, by the Claude lead `session_01UQzgBxEPmNq4Ejm5XtCp9G` (lead picture below). The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
+Updated December 25, 2026, about 21:35 UTC, by the outgoing Claude lead `session_01UQzgBxEPmNq4Ejm5XtCp9G` (handoff below). The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
 
 ## Standing sessions
 
 | Role | Session | Title | Since |
 | --- | --- | --- | --- |
-| Lead | `session_01UQzgBxEPmNq4Ejm5XtCp9G` (started by the outgoing lead; Most capable) | Project 2050: lead | December 24, about 21:10 UTC (handover from `session_01UQzgBumnotfzTNdzBWwfpa`, #781) |
+| Lead | `session_01UQzgBwzPPdjmr5QwDf72tj` (started by the outgoing lead; Most capable) | Project 2050: lead | December 25, about 21:35 UTC (handover from `session_01UQzgBxEPmNq4Ejm5XtCp9G`, this PR) |
 | Reviewer | `session_01UQzgBuPoDymqdvAZZ3MDQ9` | Project 2050: reviewer | December 24, about 22:07 UTC (handover from `session_01UQzgBx2n1nDrKJjmRwkBP9` at about 511,000 tokens); task `trig_017ZQjwaJrXxB1TqbZ9g6QoV` (minute 32, every three hours) |
 | Strategy | none live (`session_01UQzgBuA3EdnR7Dx4kUq1un` is archived) | | |
+
+### Lead handoff: December 25, about 21:35 UTC
+
+The outgoing lead `session_01UQzgBxEPmNq4Ejm5XtCp9G` hands over at about 525,000 tokens. The new lead, `session_01UQzgBwzPPdjmr5QwDf72tj`, takes this note as its picture.
+
+**Where we are:** stage I (wave two), the climate step's clean-up (`DEC-2026-12-22-12`), now with a round of model fixes Espen asked for. Booked: **FY2056 debt 102.589%**, FY2040 113.001%, FY2050 106.385% (#784). The debt rule in force accepts about 102.6% until the next rightsizing, plus AI items (`DEC-2026-12-25-01`). The scenario app is at version `1798172207-f2e7` (after #784).
+
+- **Open PRs:** #793 (the regional grid session's further comparison of MOD-energy and MOD-grid, `dossiers/clean-power/regional/`, tier 2, books nothing; author `session_01UQzgBv5h5KpyDPdK7Ljbza`). It finds that MOD-energy's owners react to the carbon price from 2026, before the plan could be law, closing 105 GW of coal in 2026-29 against a record 14.9 GW a year. Reacting from 2029 with closures capped at that record gives 2030 greenhouse gases 24.2% below 2005 (not 28.3%), the standard's payments $37B over FY2030-39 (not $15B), and FY2056 debt about -0.04 point. Also this PR.
+- **The model fixes Espen asked for** (regional grid session, December 25, verified there by that session; check its transcript before quoting): "Ok please fix the issues wherever they appear in the models/simulators/engines so we have more accurate projections, and then reassess the policy plans. I want to make sure we're able to simulate power plant owner behavior and utility and other actors' decisionmaking in response to the other factors (like cost, carbon price, etc) that are changing in the simulation. And then the energy model the budget books from should basically encode the assumptions we are most confident in, I think. But sort this out how you see fit". The regional session's plan, which the outgoing lead accepted: (1) #793 merges; (2) MOD-energy 0.5.0, owners and builders deciding on cost and expected price once the plan is law, in its own PR with before-and-after results; if results of record move booked rows, the booking goes with it as one tier-3 PR through the full pipeline with a debt-account row and Espen's label, like #784; (3) the grid simulator session puts the same rules in MOD-grid; (4) then the policy reassessment, memo 11 included. It is a go-ahead for model work, not for a policy change or booking.
+- **Memo 11** (`dossiers/clean-power/memos/11-coal-closing-dates.md`, #791): Espen's direction to the lead, December 25 about 21:12 UTC: "The goal is for coal to close asap but keep workers and communities whole and to keep power supply stable by surging renewables. I don't want artificial restrictions on how much coal can close per year (maximum). I do think avoiding a bunch closing in the final year makes sense, and probably makes sense for the business perspective of the coal owners, too, who will be looking for ways to keep making money." Not a pick. The lead proposed revising B without its yearly slots (any fixed closing date through 2038, better loan terms for earlier dates), possibly with C's falling per-owner cap (a minimum pace, not a maximum), and asked three questions still open: revise memo 11 that way (and pair with C?); let gas-switching plants qualify for `CLI-11.07`'s refinancing loans for the coal equipment they shut (recommended yes); keep the CLI-11 row's growth after FY2040 for later gas plant and refinery closures (recommended keep). The regional session holds the revision until MOD-energy 0.5.0's runs are in. When Espen answers, record a DEC entry in their own words in a tier-3 PR.
+- **Active sessions:** the reviewer `session_01UQzgBuPoDymqdvAZZ3MDQ9` (task `trig_017ZQjwaJrXxB1TqbZ9g6QoV`). Espen's own, coordinating merges with the lead: the regional grid session `session_01UQzgBv5h5KpyDPdK7Ljbza` (400,000-token window, compacted on December 25) and the grid simulator `session_01UQzgBt22G3bVFU8Xsrtpev` (about 400,000 of 1,000,000). Both message the lead before each push. Finished, for Espen to archive: the decision worker `session_01UQzgBvUDfVmyeF7F5Ta7Bz` (#787), the option C worker `session_01UQzgBtGdqUkyBaSXdJwsoF` (#784), the former reviewer `session_01UQzgBx2n1nDrKJjmRwkBP9`, the former lead `session_01UQzgBumnotfzTNdzBWwfpa`, and those listed in the December 24 handoffs.
+- **Scheduled:** the lead's safety net, a one-shot every three hours: the outgoing lead's last is `trig_01Tcdx4Tb6fNhmJHmje2CnTy` (December 26, 00:18 UTC), which the outgoing lead disables once the new lead confirms; the new lead arms its own. The reviewer's task `trig_017ZQjwaJrXxB1TqbZ9g6QoV`. Disabled or fired, never deleted: `trig_01WTGYupqqRyMqB44iqtGVqB` (former reviewer), `trig_01PtjyVVZxfPCq5Tz5RmhPeA`, `trig_01ABLeoTfnMAQxzdkBpck6SM`, `trig_01JRqEPFRFgMDKoyxz8iDJPh`, `trig_014SdwPCpdNkUrModA59UbGc`, `trig_01E6EccZd1xXUxMBsUvdKUEy`, `trig_01DyM6fcL6jHA515H5Ug9Enb`, `trig_0173czbe337jw5kSbojrPKik`, `trig_01C5qtSFK6VrQSJgY494whHj`, and those listed in earlier handoffs.
+- **Waiting on Espen:** memo 11's three questions (above); any label on the MOD-energy 0.5.0 booking when it comes.
+- **Session cap:** three Claude sessions working at once, not counting Espen's own.
+
+**Owed, in order** (replaces the 09:15 list below):
+1. **The model fixes** in the regional session's order above; the lead runs the merge queue and makes sure a booking that moves results of record goes as one tier-3 PR.
+2. **Memo 11's answers and revision**, after the new runs.
+3. **#769's leftovers** (as listed under December 24, 05:20).
+4. **The farm bill's small items**, as item 5 of the December 24, 21:10 handoff.
+5. **The brief's pin** (`10954d2`), then December 23's items 2 and 4 to 8. After each booking, update the scenario app (read the live version first; a subagent can diff the 1.5 MB page so only the data block changes).
+6. **The next rightsizing** brings FY2056 debt back under 100%.
+
+**Notes for the new lead:** the `gh` search API is the way to watch for labels in a background loop; `update-branch` keeps approvals and labels when main moves; RF-052 can likely close at the ledger's next update; the rules-in-force page is at its 1,200-word limit, so the next status row needs a trim first.
 
 ### Lead picture: December 25, about 09:15 UTC
 
@@ -346,6 +370,7 @@ The page artifacts are owned by Espen's account; a new lead can republish them.
 - `charter/rules-in-force.md` has a 1,200-word limit; keep decision-status notes short.
 
 **Former standing sessions** (the most recent; earlier ones are in this file's Git history):
+- Lead `session_01UQzgBxEPmNq4Ejm5XtCp9G`: December 24-25. It covered #780 to #792 (option C, `DEC-2026-12-24-05`; Espen's answers, `DEC-2026-12-25-01`, `-02`; the grid simulator #783 and #790; the regional notes #786, #788 and memo 11, #791) and the reviewer handover. It handed over at about 525,000 tokens.
 - Reviewer `session_01UQzgBx2n1nDrKJjmRwkBP9`: December 21-24, PRs to #782; its task `trig_01WTGYupqqRyMqB44iqtGVqB` is disabled, not deleted. No change requests left open.
 - Lead `session_01UQzgBumnotfzTNdzBWwfpa`: December 24. It covered #769 to #780 (see the December 24, 21:10 UTC handoff) and two scenario-app updates. It handed over at about 520,000 tokens.
 - Lead `session_01UQzgBt7p1foZdUrZ5ksnYp`: December 21-23. It covered the Corps follow-ups, the December 22 decisions (#749, #752), the climate bookings (#753), the household-explorer fixes (#754-#756), the climate clean-up steps 1-4 (#758, #761-#764, #768, #769), the regional grid decisions (#760), the SNAP allowance check (#765, #766), the farm bill's start and this handoff (#771). It handed over at about 570,000 tokens.
