@@ -9,6 +9,8 @@ Every source, with its date, license and what was done to it. "Raw" files stay o
 | EIA Form 923 | 2024, 2025 | U.S. public domain | Output, fuel use, fuel cost, storage losses. 2024 only corrects wind and solar; 2025 is the test year | `gen2025_*.csv`, `fuel2025_*.csv`, `vre_ratio.csv`, `vre_ratio_us.csv` |
 | EIA Form 930 | 2021, 2022, 2025 | U.S. public domain | Hourly demand and trade | `zone_energy.csv`; hourly files raw |
 | EIA Form 861M | 2025 | U.S. public domain | Yearly sales by state | `zone_energy.csv` |
+| EIA Form 923, earlier years; EIA wholesale power prices (ICE hubs); EIA-860M retirements | 2014-2023; 2014-2025; November 2026 | U.S. public domain, except the hub prices, which EIA republishes from the Intercontinental Exchange (only results are committed) | Testing the coal closing rule against 2016-2025 | `results/coal_history.json` |
+| [EPA 2023 power sector modeling documentation](https://www.epa.gov/power-sector-modeling/documentation-2023-reference-case), tables 5-18 and 5-22 | April 2024 | U.S. public domain | What it costs to switch a coal unit to gas, with a pipeline to each plant | `gas_switch.csv`; rows of `assumptions.csv` |
 | EIA natural gas prices | Monthly, through 2026 | U.S. public domain | What power plants paid for gas by state and month | raw `ngp.pkl` |
 | EIA Annual Energy Outlook 2026, as packaged in ReEDS | 2026 | U.S. public domain | Future gas prices (baseline, high oil and gas supply, low supply) | read directly |
 | ReEDS, National Laboratory of the Rockies (formerly NREL) | GitHub main, December 2026 | BSD 3-clause | Zones, transfer limits, line costs, outage rates by temperature, state clean power laws, technology costs (ATB 2024) | `zones.csv`, `links.csv`, `county_zone.csv` |

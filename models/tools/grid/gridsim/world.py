@@ -175,6 +175,7 @@ for t in ('wind', 'solar'):   # existing plants have used the best sites first
 # coal units
 COAL = pd.read_csv(DATA+'/coal_units.csv'); COAL = COAL[~COAL.Status.str.startswith('(OS)') & ~COAL.sector.isin(['Industrial CHP', 'Commercial CHP', 'Industrial Non-CHP', 'Commercial Non-CHP'])].reset_index(drop=True); COAL['z'] = COAL.zone.map(ZI)
 COAL['kind'] = np.where(COAL.owner.isin(['Independent power producer', 'Industrial', 'Commercial']) | COAL.sector.str.startswith('IPP'), 'merchant', np.where(COAL.owner.eq('Investor-owned utility'), 'iou', 'public'))
+_sw = pd.read_csv(DATA+'/gas_switch.csv', dtype={'gid': str}).set_index(['pid', 'gid']); _sw = _sw.loc[list(zip(COAL.pid, COAL.gid.astype(str)))]; COAL['pipe'] = _sw.pipe_usd22_kw.values; COAL['can_switch'] = _sw.can_switch.values.astype(bool) & (COAL.mw.values > 25)
 # new plants run a little below the 2035-design profiles
 for _t0, _d0 in (('wind', A['new_wind_derate']), ('solar', A['new_solar_derate']), ('offwind', .92)):
     for _n0, _i0 in CC[_t0].items():
