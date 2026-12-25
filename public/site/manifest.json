@@ -88,7 +88,7 @@
    "file": "models/data/debt-account.csv"
   },
   "f2": {
-   "figure": "$270",
+   "figure": "$258",
    "file": "models/data/goals.csv"
   },
   "goal-100": {
@@ -297,8 +297,8 @@
   "art/maya-sam-power.svg": "2a77ac79d23c5b631bbd59d2c09f8e1d2f74f9f619e2caf20add50ae89273377",
   "art/maya-sam-transit.svg": "2118b9d8e62d620e22829d450d57b79d552f99b3207c646e3a156dd8756477d7",
   "art/maya-sam-work.svg": "bfe0da8120053b6b34695120c5beb87d8b3442c2146f2bcd43b8c4814562c63a",
-  "claims.html": "1ca16ad89224491edf9f798f02c073574d55d6e0ad220b893b3d1381e91e5e58",
-  "claims.json": "b85b6bb4aa0b3d99f82274ca3f83fef3c30d7371dc84983516cf040478cb646f",
+  "claims.html": "1c079470b25a99356ccf05b099b78250311d961389c6a2b2f61b5e06e6155449",
+  "claims.json": "0a61e1fa105451503f220ea9d691946abce343026c46a509b2d8c3a9e984cb13",
   "fonts/OFL-atkinson-hyperlegible.txt": "e137caeef2ff7c04fbf87078ad09cf3dcba8a3a58a4aa4e2f399d42c50bc4b18",
   "fonts/OFL-space-grotesk.txt": "18a4de52385f6b988782639d5d0cc1326e5a8c2de9a7f01d7b20d9aedcc60943",
   "fonts/atkinson-hyperlegible-latin-400-italic.woff2": "bc8825fd435d4aa8e31449937826d583a7daaae15a83832c91b38375131ebf08",
@@ -306,8 +306,8 @@
   "fonts/atkinson-hyperlegible-latin-700-normal.woff2": "140e2bd25a7315c8a062508391426b0d8c3297400c947b8d847be28f73a199f0",
   "fonts/space-grotesk-latin-400-normal.woff2": "65fd17fcbd2e2f522940b5f67ead3d23329e02891aa5495e74d11a499c0b0673",
   "fonts/space-grotesk-latin-700-normal.woff2": "35f8aec56cfd5cbfdb03cc68733a54a0b05bb3617ffcd5fd332badc0b045ca55",
-  "index.html": "63831ba1bcf69616b422b13b84a8df0dd1bdfe9174889f43f0e54b9a53309831",
-  "plan.html": "f9d9f1f635d065222235aed397d913502a87575b9d41b752da09eccc7d5a9dec",
+  "index.html": "0a2d8d05d8c087dbadf48eb42f1ec8db28a2d3d6dccbc8a58114443f35aa3c86",
+  "plan.html": "39ee0d1ed3f99e98729ad9d47a02fdd6fc1b80d5e1b0d2bc76d3f435957fc0c7",
   "site.css": "7b8c6610291f1014697e4ace58ffc272b0b1c7da327ed49f3016e99e78025a26",
   "site.js": "edd18a7c304d674a0760ef1d4e5d372a91ddaee6cbd786dd920d9a89c76f8bfc",
   "toolkit.html": "ca27f3ef90bc55f7070f4239d2434040d5ba273cc287404e3e82eb4cc71decf7"

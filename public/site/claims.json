@@ -2484,7 +2484,7 @@
    "n": 86,
    "kind": "output",
    "id": "f2",
-   "figure": "$270",
+   "figure": "$258",
    "statement": "F2: the thinnest average gain of any fifth of households below the top, in any year from FY2030; every fifth below the top comes out ahead in every year from 2030 (household model; DEC-2026-12-01-10)",
    "source": {
     "file": "models/data/goals.csv",
@@ -2492,7 +2492,7 @@
      "goal": "f2"
     },
     "column": "value",
-    "value": "270"
+    "value": "258"
    },
    "used_in": [
     "scene-money",
