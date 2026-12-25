@@ -91,7 +91,7 @@ What one added source or tool does to the plan's clean share, in points:
 | States lift reactor limits | 0 | 0 | 0 |
 | All but the last | +7.1 | +2.2 | +2.3 |
 
-Compared with the energy model of record, `MOD-energy` 0.3.0 with the 2026 permitting law (on main on December 25, 2026): the plan's 2035 clean share is 74% there and 66% here, and 95% against 87% in 2040. Its payments are charged on power made, not sold. A revision (0.4.0) wasn't on main when this version was finished.
+Compared with `MOD-energy` 0.3.0 with the 2026 permitting law (the decided set on Path L in `models/tools/energy/baaja_results.md`, on main on December 25, 2026; not the scenario `decided_permit` in its `results.json`): the plan's 2035 clean share is 74% there and 66% here, and 95% against 87% in 2040. Its payments are charged on power made, not sold. A revision (0.4.0) wasn't on main when this version was finished.
 
 PJM's own study (October 2026) has 2.7 GW short in 2029, 11.6 in 2030, 14.1 in 2031, 16.9 in 2032, 18.6 in 2033 and 28.6 in 2035.
 
