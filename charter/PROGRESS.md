@@ -8,13 +8,13 @@ Updated December 25, 2026, about 21:35 UTC, by the outgoing Claude lead `session
 
 | Role | Session | Title | Since |
 | --- | --- | --- | --- |
-| Lead | `NEW_LEAD_ID` (started by the outgoing lead; Most capable) | Project 2050: lead | December 25, about 21:35 UTC (handover from `session_01UQzgBxEPmNq4Ejm5XtCp9G`, this PR) |
+| Lead | `session_01UQzgBwzPPdjmr5QwDf72tj` (started by the outgoing lead; Most capable) | Project 2050: lead | December 25, about 21:35 UTC (handover from `session_01UQzgBxEPmNq4Ejm5XtCp9G`, this PR) |
 | Reviewer | `session_01UQzgBuPoDymqdvAZZ3MDQ9` | Project 2050: reviewer | December 24, about 22:07 UTC (handover from `session_01UQzgBx2n1nDrKJjmRwkBP9` at about 511,000 tokens); task `trig_017ZQjwaJrXxB1TqbZ9g6QoV` (minute 32, every three hours) |
 | Strategy | none live (`session_01UQzgBuA3EdnR7Dx4kUq1un` is archived) | | |
 
 ### Lead handoff: December 25, about 21:35 UTC
 
-The outgoing lead `session_01UQzgBxEPmNq4Ejm5XtCp9G` hands over at about 525,000 tokens. The new lead, `NEW_LEAD_ID`, takes this note as its picture.
+The outgoing lead `session_01UQzgBxEPmNq4Ejm5XtCp9G` hands over at about 525,000 tokens. The new lead, `session_01UQzgBwzPPdjmr5QwDf72tj`, takes this note as its picture.
 
 **Where we are:** stage I (wave two), the climate step's clean-up (`DEC-2026-12-22-12`), now with a round of model fixes Espen asked for. Booked: **FY2056 debt 102.589%**, FY2040 113.001%, FY2050 106.385% (#784). The debt rule in force accepts about 102.6% until the next rightsizing, plus AI items (`DEC-2026-12-25-01`). The scenario app is at version `1798172207-f2e7` (after #784).
 
