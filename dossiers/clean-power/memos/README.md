@@ -29,3 +29,9 @@ Asked for by Espen's December 4 decisions. Each books nothing until the R07-R17 
 | Memo | Asked by | Recommended | Quick estimate |
 | --- | --- | --- | --- |
 | [10. A higher first step for the clean-heat standard](10-clean-heat-levers.md) | `DEC-2026-12-04-23` | **B**: 45% in 2032 (then about 52% and 60% in 2034), with heat-pump training, pooled orders, banked early-action credits and easy-install equipment; 40% is not a hard upper limit | about $3B once, about 0.0 point of FY2056 debt |
+
+**Asked for by Espen on December 25, 2026: options, not decided.** It books nothing.
+
+| Memo | Recommended | Quick estimate |
+| --- | --- | --- |
+| [11. Spreading out coal plant closures](11-coal-closing-dates.md) | **B**: closing dates spread over 2033-39 as the condition for `CLI-11.07`'s refinancing loans | about $0.14B (to $0.85B), against $0.25B booked; about 0.0 point of FY2056 debt |
