@@ -34,7 +34,7 @@ The second line isn't a saving to count on. The booked tail may stand for closur
 
 ## What it suggests
 
-These are options, not proposals. None has been costed.
+These are options, not proposals. The second is costed in memo 11 (`../memos/11-coal-closing-dates.md`), with a unit-by-unit list from the simulator.
 
 1. **Keep the guarantee open past 2040.** Workers laid off in 2040 need two years of support, and places need ten. The text (`CLI-11.01` to `.06`) sets no end date, so it already allows this. The rules that carry it out should say so.
 2. **Pull closures forward and spread them.** `CLI-11.07` refinances plants that commit to a fixed date. Asking for dates spread across the 2030s would avoid the rush.
