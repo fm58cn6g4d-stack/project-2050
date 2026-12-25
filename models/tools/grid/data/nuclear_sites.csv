@@ -1,0 +1,56 @@
+zone,allowed,why,source
+AL,1,,
+AR,1,,
+AZ,1,,
+CA_N,0,State law blocks new reactors until there is an approved way to reprocess spent fuel,https://www.ncsl.org/research/environment-and-natural-resources/states-restrictions-on-new-nuclear-power-facility.aspx
+CA_S,0,State law blocks new reactors until there is an approved way to reprocess spent fuel,https://www.ncsl.org/research/environment-and-natural-resources/states-restrictions-on-new-nuclear-power-facility.aspx
+CO,1,,
+CT,0,"Allowed only at the Millstone site, or an advanced reactor where the town votes for it",https://www.ncsl.org/research/environment-and-natural-resources/states-restrictions-on-new-nuclear-power-facility.aspx
+DE,1,,
+FL,1,,
+GA,1,,
+IA,1,,
+ID,1,,
+IL_MISO,1,,
+IL_PJM,1,,
+IN,1,,
+KS,1,,
+KY,1,,
+LA,1,,
+MA,0,Needs a statewide vote and approval by the legislature,https://www.ncsl.org/research/environment-and-natural-resources/states-restrictions-on-new-nuclear-power-facility.aspx
+MD,1,,
+ME,0,Needs a statewide vote and waste storage in operation,https://www.ncsl.org/research/environment-and-natural-resources/states-restrictions-on-new-nuclear-power-facility.aspx
+MI,1,,
+MN,0,New reactors are banned,https://www.ncsl.org/research/environment-and-natural-resources/states-restrictions-on-new-nuclear-power-facility.aspx
+MO,1,,
+MS,1,,
+MT,1,,
+NC,1,,
+ND,1,,
+NE,1,,
+NH,1,,
+NJ,1,,
+NM,1,,
+NV,1,,
+NY_NYCLI,0,"Banned in Nassau, Suffolk and part of Queens; no site assumed in the rest of the city. New York’s 5 GW program looks upstate",https://www.ncsl.org/research/environment-and-natural-resources/states-restrictions-on-new-nuclear-power-facility.aspx
+NY_UP,1,,
+OH,1,,
+OK,1,,
+OR,0,Needs a federal waste site and a statewide vote,https://www.ncsl.org/research/environment-and-natural-resources/states-restrictions-on-new-nuclear-power-facility.aspx
+PA,1,,
+RI,0,Needs approval by the legislature,https://www.ncsl.org/research/environment-and-natural-resources/states-restrictions-on-new-nuclear-power-facility.aspx
+SC,1,,
+SD,1,,
+TN,1,,
+TX_ERCOT_E,1,,
+TX_ERCOT_W,1,,
+TX_MISO,1,,
+TX_SPP,1,,
+UT,1,,
+VA_E,1,,
+VA_W,1,,
+VT,0,Needs approval by the legislature,https://www.ncsl.org/research/environment-and-natural-resources/states-restrictions-on-new-nuclear-power-facility.aspx
+WA,1,,
+WI,1,,
+WV,1,,
+WY,1,,

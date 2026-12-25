@@ -1,0 +1,58 @@
+{
+ "today": {
+  "growth": 0.0639,
+  "predicted": 50.3
+ },
+ "old": {
+  "growth": 0.05,
+  "predicted": 44.7
+ },
+ "actual": 44.3,
+ "trend_2005_2015": 0.0197,
+ "regions": {
+  "CAISO": {
+   "limit": 8.0,
+   "actual": 4.2
+  },
+  "ERCOT": {
+   "limit": 6.0,
+   "actual": 10.0
+  },
+  "FRCC": {
+   "limit": 2.8,
+   "actual": 2.8
+  },
+  "ISONE": {
+   "limit": 1.1,
+   "actual": 0.6
+  },
+  "MISO": {
+   "limit": 5.3,
+   "actual": 7.8
+  },
+  "NYISO": {
+   "limit": 1.2,
+   "actual": 0.8
+  },
+  "NorthernGrid": {
+   "limit": 3.6,
+   "actual": 3.4
+  },
+  "PJM": {
+   "limit": 5.6,
+   "actual": 4.7
+  },
+  "SERTP": {
+   "limit": 6.9,
+   "actual": 3.2
+  },
+  "SPP": {
+   "limit": 7.0,
+   "actual": 2.8
+  },
+  "WestConnect": {
+   "limit": 2.7,
+   "actual": 4.1
+  }
+ }
+}

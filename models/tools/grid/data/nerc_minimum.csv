@@ -1,0 +1,21 @@
+region,from_region,mw,zone_a,zone_b,note
+ERCOT,Front Range,5700,TX_ERCOT_W,CO,NERC ITCS Table ES.1 (November 2024); zone pair is this model's mapping
+ERCOT,MISO-S,4300,TX_ERCOT_E,TX_MISO,NERC ITCS Table ES.1; zone pair is this model's mapping
+ERCOT,SPP-S,4100,TX_ERCOT_W,OK,NERC ITCS Table ES.1; zone pair is this model's mapping
+MISO-E,MISO-W,2000,MI,WI,NERC ITCS Table ES.1; zone pair is this model's mapping
+MISO-E,PJM-W,1000,MI,OH,NERC ITCS Table ES.1; zone pair is this model's mapping
+New York,PJM-E,1800,NJ,NY_NYCLI,NERC ITCS Table ES.1; zone pair is this model's mapping
+New York,Quebec,1900,,,NERC ITCS Table ES.1; Champlain Hudson (1250 MW) opened May 2026; the rest is outside the simulated zones
+SPP-S,Front Range,1200,CO,KS,NERC ITCS Table ES.1; zone pair is this model's mapping
+SPP-S,ERCOT,800,TX_ERCOT_W,OK,NERC ITCS Table ES.1; zone pair is this model's mapping
+SPP-S,MISO-W,1700,KS,MO,NERC ITCS Table ES.1; zone pair is this model's mapping
+PJM-S,PJM-E,2800,MD,VA_E,NERC ITCS Table ES.1; zone pair is this model's mapping
+California North,Wasatch Front,1100,CA_N,NV,NERC ITCS Table ES.1; zone pair is this model's mapping
+SERC-E,SERC-C,300,NC,TN,NERC ITCS Table ES.1; zone pair is this model's mapping
+SERC-E,SERC-SE,2200,GA,SC,NERC ITCS Table ES.1; zone pair is this model's mapping
+SERC-E,PJM-W,1600,NC,VA_W,NERC ITCS Table ES.1; zone pair is this model's mapping
+SERC-Florida,SERC-SE,1200,FL,GA,NERC ITCS Table ES.1; zone pair is this model's mapping
+New England,Quebec,400,,,NERC ITCS Table ES.1; outside the simulated zones
+New England,Maritimes,300,,,NERC ITCS Table ES.1; outside the simulated zones
+MISO-S,ERCOT,300,TX_ERCOT_E,TX_MISO,NERC ITCS Table ES.1; zone pair is this model's mapping
+MISO-S,SERC-SE,300,AL,MS,NERC ITCS Table ES.1; zone pair is this model's mapping

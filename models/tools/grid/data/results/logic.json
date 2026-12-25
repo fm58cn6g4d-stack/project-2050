@@ -1,0 +1,82 @@
+[
+ {
+  "n": "With every plan policy off, the settings are exactly today\u2019s law",
+  "ok": true,
+  "d": "All settings compared"
+ },
+ {
+  "n": "The carbon price is zero in 2030 and about $36 in 2031",
+  "ok": true,
+  "d": "DEC-2026-12-02-05"
+ },
+ {
+  "n": "No coal unit runs after it closes",
+  "ok": true,
+  "d": "233 runs, every year"
+ },
+ {
+  "n": "Nothing the model adds opens before it could be built",
+  "ok": true,
+  "d": "Earliest dates allow for studies, permits and construction"
+ },
+ {
+  "n": "Building never goes past the national limits",
+  "ok": true,
+  "d": "3,495 run-years rebuilt from the saved results; crews, turbines and wind"
+ },
+ {
+  "n": "No reactor is built where state law blocks it",
+  "ok": true,
+  "d": "10 zones closed to new reactors, except in the one test that lifts those laws"
+ },
+ {
+  "n": "No area builds wind faster than it could grow",
+  "ok": true,
+  "d": "192,225 zone-years checked against each zone\u2019s own best year"
+ },
+ {
+  "n": "No policy changes anything before its own start date",
+  "ok": true,
+  "d": "First year each moves power plant CO2 by more than 3 million tons, on today\u2019s law: rebuild the permitting agencies 2032, clean power tax credits restored 2031, carbon price on power plants 2031, clean electricity standard 2031, coal without capture ends 2037, capture credit on top of the carbon price never, minimum links between regions 2040, one connection queue in more regions never, data centers bring clean power or go first 2034, utility rules that reward efficient grids 2037, federal grid money 2034, public builder of last resort 2040, early equipment orders and training 2040, vehicle standards and credits 2031, clean-heat standard and home credits 2030, heat pumps for low-income homes 2032, refinance retiring coal plants 2032"
+ },
+ {
+  "n": "A higher carbon price never means more CO2 from power",
+  "ok": true,
+  "d": "2026-50 total, billion tons: 17.0 at half the price, 15.9 as adopted, 15.3 at half again"
+ },
+ {
+  "n": "A carbon price on today\u2019s law lowers CO2 in every year from 2031",
+  "ok": true,
+  "d": ""
+ },
+ {
+  "n": "Clean power and payments together cover the standard\u2019s share of sales, no more",
+  "ok": true,
+  "d": "Largest difference 28 TWh, in the 7 years when suppliers pay"
+ },
+ {
+  "n": "Ordinary days are served in both base cases",
+  "ok": true,
+  "d": "Unserved share of the year\u2019s demand, worst year: 0.00% (current), 0.00% (plan)"
+ },
+ {
+  "n": "Supply equals demand in every zone and time step",
+  "ok": true,
+  "d": "91,520 zone and time-step balances rebuilt; the largest gap is 0.000 MW"
+ },
+ {
+  "n": "No line carries more than its limit",
+  "ok": true,
+  "d": "largest excess 0.000 MW"
+ },
+ {
+  "n": "Storage gives back no more than it took in, less losses",
+  "ok": true,
+  "d": "largest excess 0.000 MWh in a day"
+ },
+ {
+  "n": "Loosening any building limit never raises cost",
+  "ok": true,
+  "d": "Change in the plan\u2019s 2031 cost, in billions of dollars a year: grid connections -6.13, crews 0.00, equipment 0.00, gas turbines 0.00, wind industry -0.89"
+ }
+]

@@ -1,0 +1,45 @@
+# Grid simulator
+
+An interactive model of the mainland U.S. electricity system, 2026 to 2050, under Project 2050's adopted policies. It answers one question: when a policy changes, what happens on the grid, where, and why?
+
+It is a planning aid. **Nothing here changes a booked figure or a result of record.** The project's energy model (`models/tools/energy`) stays the source for those; the page shows its numbers beside these.
+
+| Folder | What is in it |
+| --- | --- |
+| `gridsim/` | The model: 55 zones, unit-level coal, line-by-line transmission, yearly building and running at least cost |
+| `etl/` | Turns public data into the files in `data/` |
+| `data/` | Processed inputs, `assumptions.csv` (every number the model assumes, tagged sourced, project or assumption), `research/` (dated, linked research tables), `results/` (test results) |
+| `web/` | The page: map, policy switches, pairs, comparisons, shortages, sources, bills, storm weeks, design mode. Its data (`web/data/`) is made by the scripts and not committed, except the policy list |
+| `tests/` | Logic tests, page-against-model test, estimate test, a test of the connection limit on 2015-2025, a test of every control on the page |
+
+Read [`MODEL-CARD.md`](MODEL-CARD.md) for what it can and can't show, and [`DATA-REGISTER.md`](DATA-REGISTER.md) for every source.
+
+## Run it
+
+Raw downloads (about 20 GB) stay outside the repository. Set two paths:
+
+```
+export GRID_RAW=/path/to/raw          # downloads and results of runs
+export GRID_REEDS=/path/to/ReEDS/reeds/inputs
+pip install numpy pandas scipy highspy h5py geopandas pyproj shapely python-calamine
+```
+
+```
+python3 etl/d1_profiles.py ; cd etl ; for f in s0_eia s1_zones s2_fleet s3_demand s5_lines ; do python3 $f.py ; done
+for t in wind solar offwind ; do python3 s4_profiles.py $t ; done ; python3 s6_slices.py ; python3 s7_vre_check.py ; python3 s8_storage.py ; python3 w1_map.py ; cd ..
+python3 -m gridsim.validate                                   # 2025 and the storms, about 7 minutes
+python3 -m gridsim.runs base                                  # today's law, no permitting law, adopted plan
+python3 -m gridsim.runs singles variants ranges pairs holdout # each policy, date, strength, range and pair
+python3 -m gridsim.export ; python3 -m gridsim.pages          # the page's data
+python3 -m gridsim.pjm                                        # the Mid-Atlantic page, with a repeat of the December 2022 storm
+python3 -m gridsim.extras ; python3 -m gridsim.sources        # power sources and tools added to the plan, one at a time
+python3 -m gridsim.regional_bills                             # bills and Mid-Atlantic tables from the regional check
+python3 -m gridsim.compare       # beside outside studies
+python3 -m gridsim.alone         # every region without its neighbors
+python3 -m gridsim.regional                                   # beside the regional design in dossiers/clean-power/regional
+python3 tests/test_logic.py ; python3 tests/test_web.py ; python3 tests/test_connections.py ; python3 tests/test_extras.py ; python3 tests/findings.py ; python3 tests/collect.py
+```
+
+Runs resume: finished ones are skipped. Each run carries a fingerprint of the code and data that made it, so changing the model makes it run again.
+
+To see the page: `python3 -m http.server -d web 8000`.

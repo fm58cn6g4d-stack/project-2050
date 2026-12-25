@@ -1,0 +1,4 @@
+a,b,type,mw_fwd,mw_rev,source
+NY_NYCLI,NY_UP,AC,2900,5125,"Into the city and Long Island: NYISO Operating Study Summer 2026, Table 1.a (Sprain Brook-Dunwoodie South 4225 MW; ConEd-LIPA 900 MW). Reverse: ReEDS z90. The z54 zone holds Long Island only; the five boroughs are moved into it here"
+NJ,NY_NYCLI,DC,1650,1650,"Neptune 660 MW (ReEDS), Linden VFT 330 MW (NYISO Summer 2026 study), Hudson Transmission 660 MW (listed there; size is an assumption)"
+TX_ERCOT_E,TX_ERCOT_W,AC,9000,12240,"West Texas Export limit 12240 MW for 2027 (ERCOT 2025 Regional Transmission Plan economic study); into West Texas 9000 MW (assumption: the least that serves the region through 2025, when no power was cut). ERCOT plans 16200 MW by 2030 with the 765 kV lines"

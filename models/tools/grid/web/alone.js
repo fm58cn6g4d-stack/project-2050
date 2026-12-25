@@ -1,0 +1,18 @@
+/* Every region in a hard week with no help from its neighbors. Data: gridsim/alone.py. Shown at the top of the shortages page. */
+const AL = {c: 'plan', r: null};
+const ALC = [['plan', 'The adopted plan'], ['current', 'Today’s law'], ['plan~demand=pjm', 'The plan, if Mid-Atlantic demand grows as PJM forecasts']];
+function alonePart() {
+  const Q = D.alone; if (!Q) return '<div class="stack"><h3>Every region without its neighbors</h3><p class="warn">These numbers did not load. Reload the page to try again.</p></div>';
+  const C = Q.cases[AL.c], n = i => D.meta.regions[i].n, worst = (i, y) => Q.weeks.map(w => ({w, ...C[y][w], q: C[y][w].alone})).reduce((a, b) => b.q.gwh[i] > a.q.gwh[i] ? b : a), ix = Q.regions.map((_, i) => i);
+  const cell = (i, y) => { const x = worst(i, y); return x.q.gwh[i] < .5 ? '<span style="color:var(--soft)">fine</span>' : `<b>${fmt(x.q.pct[i], x.q.pct[i] < 1 ? 2 : 1)}%</b><br><span class="note">${fmt(x.q.gw[i], x.q.gw[i] < 10 ? 1 : 0)} GW</span>`; };
+  const tied = Q.years.flatMap(y => Q.weeks.flatMap(w => ix.filter(i => C[y][w].tied.gwh[i] >= .5).map(i => ({y, w, i, x: C[y][w].tied})))), s = y => ix.filter(i => worst(i, y).q.gwh[i] >= .5).length, late = 2040;
+  const top = ix.map(i => [i, worst(i, late)]).sort((a, b) => b[1].q.pct[i_(b)]-a[1].q.pct[i_(a)]); function i_(q) { return q[0]; }
+  const r = AL.r ?? top[0][0];
+  return `<div class="stack"><h3>Every region without its neighbors</h3><p>This runs each region through six real weeks of weather with every power line to other regions switched off. No storm does that, so read it as how much each region leans on its neighbors, not as a forecast of blackouts.</p>
+  <div class="ctl"><label for="al-c">Show<select id="al-c">${ALC.filter(q => Q.cases[q[0]]).map(([k, l]) => `<option value="${k}" ${k === AL.c ? 'selected' : ''}>${l}</option>`).join('')}</select></label></div>
+  <p>On its own, ${s(2030) === 1 ? '1 of 11 regions falls' : `${s(2030)} of 11 regions fall`} short in its worst week in 2030 and ${s(late)} in ${late}. ${tied.length ? `With the lines on, the shortages left are ${tied.map(t => `${esc(n(t.i))} in ${t.y} (${esc(t.w)}, ${fmt(t.x.gw[t.i], 1)} GW)`).join(', ')}.` : 'With the lines on, none does in any week tested.'}</p>
+  ${table(['Region', ...Q.years.map(String)], ix.map(i => [esc(n(i)), ...Q.years.map(y => cell(i, y))]), Q.years.map((_, i) => i+1))}<p class="note">Share of that week’s power that goes unserved in the region’s worst week, and the size of the gap at its worst hour. Plants fail at their usual rate for the temperature, not at the higher rates of the real 2021 and 2022 storms. Imports from Canada and Mexico stay on.</p>
+  <div class="ctl"><label for="al-r">Look closer at<select id="al-r">${ix.map(i => `<option value="${i}" ${i === r ? 'selected' : ''}>${esc(n(i))}</option>`).join('')}</select></label></div>
+  ${table([n(r)+', unserved alone', ...Q.years.map(String)], Q.weeks.map(w => [esc(w), ...Q.years.map(y => { const q = C[y][w].alone; return q.gwh[r] < .5 ? 'none' : `${fmt(q.gwh[r])} GWh, ${q.hours[r]} hours`; })]).concat([['<b>Most power brought in, with lines on</b>', ...Q.years.map(y => `<b>${fmt(Math.max(...Q.weeks.map(w => C[y][w].tied.help[r])))} GW</b>`)]]), Q.years.map((_, i) => i+1))}<p class="note">The last row is the most the region imports in any hour of these weeks. Some of that is cheap power it could do without.</p></div>`;
+}
+function bindAlone(again) { for (const [id, k] of [['al-c', 'c'], ['al-r', 'r']]) if ($('#'+id)) $('#'+id).onchange = e => { AL[k] = k === 'r' ? +e.target.value : e.target.value; again(); $('#'+id).focus({preventScroll: true}); }; }
