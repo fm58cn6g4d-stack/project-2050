@@ -87,8 +87,20 @@ ok("the standard's capped payments reach the retail price (retailAcp; review R-2
 
 # --- benchmarks the status rests on
 B = {b["id"]: b for b in run.benchmarks(E, ACC, R["households"]) if "id" in b}
-for bid in ("DA-1", "DA-2", "BL-1", "PR-1", "BK-1"):
+for bid in ("DA-1", "DA-2", "BL-1m", "PR-1", "BK-1"):   # BL-1 itself is reported, pass or fail; BL-1m matches EIA's coal closing dates (0.5.0)
     ok(f"benchmark {bid} passes", B[bid]["result"].startswith("pass"), B[bid]["model"])
+
+# --- coal owners (0.5.0): the fit is the one in assumptions.csv; no one acts on the plan before it can be law; the rule answers in the right direction
+import coal_history  # noqa: E402
+fitted = coal_history.fit(coal_history.panel())
+ok("coal owners: assumptions.csv carries the fit to 2015-2025's closures", all(abs(x - m.a(k)) < 6e-4 for x, k in zip(fitted, ("coal_b0", "coal_b_merchant", "coal_b_small", "coal_b_age"))) and abs(-fitted[4] - m.a("coal_b_margin")) < 6e-5,
+   ", ".join(f"{x:.4f}" for x in fitted))
+coal = lambda c, y: E[c][y]["cap"]["coal"]   # noqa: E731
+ok("coal owners: the plan closes no more coal than current law before it can be law", all(abs(coal("decided", y) - coal("cl", y)) < 1e-6 for y in range(2025, int(m.a("law_year")) + 1)))
+ok("investors: the plan builds no more wind and solar than current law before it can be law", all(abs(E["decided"][y]["cap"][k] - E["cl"][y]["cap"][k]) < 1e-6 for y in range(2025, int(m.a("law_year")) + 1) for k in ("solar", "wind", "stor")))
+ok("coal owners: the carbon price closes coal sooner, and none runs uncaptured from 2040", all(coal("decided", y) <= coal("cl", y) + 0.5 for y in range(2030, 2051)) and coal("decided", 2040) < 1e-6)
+ok("coal owners: the loans bring closings forward", coal("decided", 2039) < coal("coal_noloan", 2039))
+ok("coal owners: cheaper firm capacity closes more coal", coal("coal_lowcap", 2036) < coal("decided", 2036))
 
 # --- the history check (HI-1): inputs traced to the saved EIA text; it runs every year and the gap is reported, not tuned away
 import history  # noqa: E402

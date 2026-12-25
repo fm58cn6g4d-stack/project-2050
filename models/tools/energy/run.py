@@ -18,7 +18,7 @@ SCC_2020 = {2030: 230, 2040: 270, 2050: 310}   # EPA 2023 (SRC-5006), SC-CO2 at 
 TCRE = (0.27, 0.45, 0.63)                      # IPCC AR6 WG1 SPM D.1.1 (SRC-5037), deg C per 1,000 Gt CO2
 
 
-LEGACY_WORLD = {"crYears": 10, "crVehYears": None, "retailNetCredits": False, "creditsOnce": False, "retailAcp": False, "firmBase": 0, "fuelSpread": {"coal": 0, "gas": 0}, "coalVom": 4, "emCal": 1.024, "crPhase": False, "crPowSched": None, "retro": None}   # undo this model's world settings: carbon-model.py runs the defaults
+LEGACY_WORLD = {"crYears": 10, "crVehYears": None, "retailNetCredits": False, "creditsOnce": False, "retailAcp": False, "firmBase": 0, "fuelSpread": {"coal": 0, "gas": 0}, "coalVom": 4, "emCal": 1.024, "crPhase": False, "crPowSched": None, "retro": None, "lawYear": None, "coalUnits": None, "floorFade": None}   # undo this model's world settings: carbon-model.py runs the defaults
 
 
 EPS_RETRO_WORLD = {"retro": dict(m.RETRO, scale=1.0, start=2031, lead=1, rate=50, cap=300, coalElig=300, capture=0.95, derateCoal=0, derateGas=0,
@@ -88,6 +88,11 @@ def benchmarks(E, ACC, HH):
         model=", ".join(f"{y}: {cl[y]['energy']:,.0f}" for y in yrs + (2050,)), target=", ".join(f"{y}: {aeo['total'][y]:,.0f}" for y in yrs + (2050,)),
         tol="within 5% in 2030, 2035 and 2040; 2050 reported", result="pass" if all(abs(gaps[y]) <= 0.05 for y in yrs) else "fail",
         why=f"Gaps {', '.join(f'{y} {100 * g:+.1f}%' for y, g in gaps.items())}. They part after 2040: AEO2026 has power CO2 rising again from 2040 (to {aeo['power'][2050]:,.0f} Mt in 2050, with data-center load and gas build), while the engine keeps retiring coal and adding wind and solar ({cl[2050]['power']:,.0f} Mt); and the engine's electric-vehicle uptake is faster ({cl[2050]['transport']:,.0f} against {aeo['transport'][2050]:,.0f} Mt of transport CO2). EIA's own reference cases have missed energy CO2 by 14.6% on average (SRC-5002), so the 2050 gap is inside the range of a baseline's error.")
+    cd = E["cl_dates"]; gd = {y: (cd[y]["energy"] - aeo["total"][y]) / aeo["total"][y] for y in yrs + (2050,)}
+    add(id="BL-1m", what="The same, with EIA's own assumption about coal: every closing date owners had announced is kept",
+        model=", ".join(f"{y}: {cd[y]['energy']:,.0f}" for y in yrs + (2050,)), target=", ".join(f"{y}: {aeo['total'][y]:,.0f}" for y in yrs + (2050,)),
+        tol="within 5% in 2030, 2035 and 2040; 2050 reported", result="pass" if all(abs(gd[y]) <= 0.05 for y in yrs) else "fail",
+        why=f"Gaps {', '.join(f'{y} {100 * g:+.1f}%' for y, g in gd.items())}. AEO2026 keeps the dates owners reported by October 2025. Since then none of the 6.4 GW planned for 2026 has closed (EIA-860M, November 2026), and 2.6 of 8.5 GW closed in 2025, so the model's own current-law case keeps few of them until the federal hold orders end. This run shows how much of BL-1's gap that one difference explains.")
     s = smape([cl[y]["energy"] for y in range(2026, 2051)], [aeo["total"][y] for y in range(2026, 2051)])
     add(id="EM-1", what="Closeness of the current-law path to AEO2026's combination case, 2026-2050 (symmetric mean absolute percentage error, the En-ROADS practice, SRC-5045)",
         model=f"{s:.1f}%", target="0%", tol="reported", result="reported", why="One number for how far apart two whole paths are; the year-by-year gaps are in BL-1.")
@@ -254,7 +259,7 @@ def main():
     ACC = {cid: m.accounts(rows) for cid, rows in R["cases"].items()}
     labels = {c["id"]: c["label"] for c in cfg["cases"]}
     L, O = m.scenarios()
-    layers, options = [c[0] for c in L], [c[0] for c in O] + ["decided_slow", "decided_fast", "decided_pathE", "decided_hiload"]
+    layers, options = [c[0] for c in L], [c[0] for c in O] + ["decided_slow", "decided_fast", "decided_pathE", "decided_hiload", "cl_dates", "coal_noloan", "coal_noswitch", "coal_britain", "coal_lowcap"]
     B = benchmarks(E, ACC, R["households"])
     HIST = next(b["_history"] for b in B if "_history" in b)
     MONTHLY = next(b["_monthly"] for b in B if "_history" in b)
@@ -290,7 +295,7 @@ def main():
     files = ["models/tools/energy/engine/cfd-model.js", "models/tools/energy/engine/cfd-households.js", "models/tools/carbon/cfd-cex-2024.json", "models/tools/energy/engine.js", "models/tools/energy/model.py", "models/tools/energy/baaja_world.py", "models/tools/energy/demand_response.csv", "models/tools/delivery/baaja.py", "models/tools/delivery/baaja_paths.csv", "models/tools/delivery/baaja_agencies.csv",
              "models/tools/energy/run.py", "models/tools/energy/data.py", "models/tools/energy/assumptions.csv", "models/data/inputs/carbon-parameters.csv",
              "models/data/inputs/excise-offset.csv", "models/tools/transportation/moving_america.py", "models/data/energy/eps-us-4.0.7-runs-2026-11-13.csv",
-             "models/data/energy/eps-us-4.0.7-runs-2026-11-13-p2050.csv", "models/data/energy/eps-us-4.0.7-generation-2026-11-13.csv", "models/tools/energy/history.py", "models/tools/energy/history.js"] + [os.path.relpath(os.path.join(data.TEXT, f), ROOT) for f, _ in history.SRC.values()] + ["library/text/m4-eia-mer-t11-06-power-co2.txt"] + [os.path.relpath(os.path.join(data.TEXT, f), ROOT) for pair in data.FUEL_SPREAD_SRC.values() for f in pair] + [os.path.relpath(os.path.join(data.TEXT, f), ROOT) for f in history.MER_MONTHLY.values()] + [os.path.relpath(os.path.join(data.TEXT, f), ROOT) for f, _ in data.AEO.values()]
+             "models/data/energy/eps-us-4.0.7-runs-2026-11-13-p2050.csv", "models/data/energy/eps-us-4.0.7-generation-2026-11-13.csv", "models/tools/energy/history.py", "models/tools/energy/history.js", "models/tools/energy/coal_owners.py", "models/tools/energy/coal_history.py", "models/tools/energy/coal_history.csv", "models/tools/grid/data/coal_units.csv"] + [os.path.relpath(os.path.join(data.TEXT, f), ROOT) for f, _ in history.SRC.values()] + ["library/text/m4-eia-mer-t11-06-power-co2.txt"] + [os.path.relpath(os.path.join(data.TEXT, f), ROOT) for pair in data.FUEL_SPREAD_SRC.values() for f in pair] + [os.path.relpath(os.path.join(data.TEXT, f), ROOT) for f in history.MER_MONTHLY.values()] + [os.path.relpath(os.path.join(data.TEXT, f), ROOT) for f, _ in data.AEO.values()]
     res = {
         "model": "MOD-energy", "status": "working",
         "run": {"inputs_sha256_16": {f: sha(os.path.join(ROOT, f)) for f in files}, "offset_rate": m.OFFSET, "inflation": m.P["inflation"],

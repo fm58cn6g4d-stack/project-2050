@@ -17,6 +17,7 @@ from inputs import read, num, offset_rate  # noqa: E402
 import moving_america as ma  # noqa: E402
 import data  # noqa: E402
 import baaja_world as bw  # noqa: E402
+import coal_owners as co  # noqa: E402
 
 YRS = range(2025, 2051)
 WINDOW = range(2030, 2040)
@@ -98,6 +99,7 @@ WORLD = {"cesAcp": P["ces_acp"], "gsTx": P["grid_statute_tx"], "wxHomes": P["wea
          "crPhase": True,  # without a schedule, the power credits phase out over three years after the trigger, as the IRA provides
          "crPowSched": {"full": int(a("power_credit_full_through")), "part": a("power_credit_part"), "partEnd": int(a("power_credit_part_through")),
                         "firm": int(a("storage_credit_full_through"))},
+         "lawYear": int(a("law_year")), "coalUnits": co.world(A), "floorFade": [int(a("floor_fade_from")), int(a("floor_fade_to"))],   # no one counts on the plan before it can be law; coal owners decide unit by unit (0.5.0)
          "retro": retro(RETRO["scale"])}  # the decided step-down (CLI-1A.02), not the IRA's emissions trigger
 
 
@@ -118,7 +120,7 @@ def scenarios(permit=None):
                             ("heat", "+ the clean-heat standard from 2032 (point 9; CLI-4H)", {"heatStd": HEAT}),
                             ("homes", "+ Weatherization heat pumps and the grid statute (CLI-5W, CLI-6)", {"weatherize": True, "gridStatute": True}),
                             ("builder", "+ public power as standby builder of last resort (memo 4 B, DEC-2026-11-13-10; CLI-10.03), the engine's grid program at half strength", {"grid": True}),
-                            ("decided", "+ the methane fee (point 3; REV-C3): **the decided set**", {"methaneFee": METHANE_FEE})]:
+                            ("decided", "+ the methane fee (point 3; REV-C3) and coal refinancing (CLI-11.07): **the decided set**", {"methaneFee": METHANE_FEE, "coalRefi": True})]:
         prev = dict(prev, **add)
         L.append((cid, label, prev, PRICE))
     decided = prev
@@ -175,6 +177,13 @@ def config():
             lawful(dict(dec, id="decided_fast", label="Range: the decided set, plants built fast (the same at their high ends)"), cap="high"),
             lawful(dict(dec, id="decided_pathE", label="Range: the decided set, agencies re-staffed early (Path E)"), path="E"),
             lawful(dict(dec, id="decided_hiload", label="Range: the decided set, high data-center and base load"), col="high")]
+    own = lambda **k: dict(coalUnits=co.world(A, **k))
+    clw = next(c for c in cases if c["id"] == "cl")
+    vary += [lawful(dict(clw, id="cl_dates", label="Benchmark run: current law, every announced coal closing kept on its date, as EIA's outlook assumes", world=own(annEarly=1, annKept=1))),
+             lawful(dict(dec, id="coal_noloan", label="Coal owners: the decided set without CLI-11.07's refinancing loans", policy=dict(dec["policy"], coalRefi=False))),
+             lawful(dict(dec, id="coal_noswitch", label="Coal owners: the loans don't reach a unit that switches to gas", world=own(refiSwitch=False))),
+             lawful(dict(dec, id="coal_britain", label="Coal owners: they answer large losses no faster than Britain's did after 2015", world=own(most=A["coal_most"]["low"], ramp=60))),
+             lawful(dict(dec, id="coal_lowcap", label="Coal owners: firm capacity earns at most $60/kW-yr", world=own(capMax=60)))]
     cases = [lawful(c) for c in cases] + vary
     for c in cases:
         if c["id"] == "decided":

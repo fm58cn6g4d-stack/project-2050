@@ -141,7 +141,7 @@ const CFD = (() => {
     const add = (k, gw, hr, fuel, ef, vom, avail, extra) => { if (gw <= 0.01) return; const sd = k === 'coal' ? (FS.coal || 0) : (FS.gas || 0);
       if (!sd) { t.push({ k, gw: gw * avail, hr, ef: hr * ef, vc: hr * fuel + vom + P * hr * ef + lam + (extra || 0) }); return; }
       QZ.forEach(z => t.push({ k, gw: gw * avail / QZ.length, hr, ef: hr * ef, vc: hr * fuel * Math.max(0.2, 1 + sd * z) + vom + P * hr * ef + lam + (extra || 0) })); };
-    add('coal', S.coal * 0.3, 9.8, w.coalPower, EF.coal, w.coalVom, 0.8); add('coal', S.coal * 0.4, 10.5, w.coalPower, EF.coal, w.coalVom, 0.8); add('coal', S.coal * 0.3, 11.6, w.coalPower, EF.coal, w.coalVom, 0.8);
+    add('coal', S.coal * 0.3, 9.8, w.coalPower * (S.coalF || 1), EF.coal, w.coalVom, 0.8); add('coal', S.coal * 0.4, 10.5, w.coalPower * (S.coalF || 1), EF.coal, w.coalVom, 0.8); add('coal', S.coal * 0.3, 11.6, w.coalPower * (S.coalF || 1), EF.coal, w.coalVom, 0.8);
     add('cc', S.cc * 0.35, 6.5, w.gasPower, EF.gas, 2.1, 0.87); add('cc', S.cc * 0.4, 7.0, w.gasPower, EF.gas, 2.1, 0.87); add('cc', S.cc * 0.25, 7.7, w.gasPower, EF.gas, 2.1, 0.87);
     add('ct', S.ct * 0.5, 10.0, w.gasPower, EF.gas, 5, 0.9); add('ct', S.ct * 0.5, 11.5, w.gasPower, EF.gas, 5, 0.9);
     const capt = 7.124 * EF.gas * 0.9;
@@ -185,12 +185,12 @@ const CFD = (() => {
     Lmax = Math.max(Lmax, avg * 1.2); const Lmin = Math.max(0, 2 * avg - Lmax), tau = Math.min(1, 2 * avg / Lmax);
     const T = tranches(S, w, P, y), gen = {}, hrs = 8760 / NB, surplus = (windE + solE) * curt;
     if ((S.ldes || 0) > 0.01) T.unshift({ k: 'ldes', gw: S.ldes * 0.9, hr: 0, ef: 0, vc: 5, eLeft: surplus * (S.ldesRte || 0.45) }); // long-duration storage: charged only from wind and solar output that would otherwise be wasted
-    let emis = 0, vcost = 0, priceSum = 0, unserved = 0; const margin = T.map(() => 0);
+    let emis = 0, vcost = 0, priceSum = 0, unserved = 0; const bands = []; const margin = T.map(() => 0);
     for (let b = 0; b < NB; b++) {
       const x = (b + 0.5) / NB, L = Lmin > 0 ? Lmax - (Lmax - Lmin) * x : Math.max(0, Lmax * (1 - x / tau)); let rem = L, price = 0;
       for (let i = 0; i < T.length && rem > 1e-9; i++) { const g = T[i].eLeft === undefined ? Math.min(T[i].gw, rem) : Math.min(T[i].gw, rem, T[i].eLeft * 1000 / hrs); if (T[i].eLeft !== undefined) T[i].eLeft -= g * hrs / 1000; rem -= g; price = T[i].vc; T[i]._g = (T[i]._g || 0) + g * hrs / 1000; }
       if (rem > 1e-9) { price = 250; unserved += rem * hrs / 1000; }
-      priceSum += price;
+      priceSum += price; bands.push(price);
       T.forEach((t, i) => { margin[i] += Math.max(0, price - t.vc) * hrs / 1000; });
     }
     // hydrogen: gas plants burn it instead of gas where it is cheaper including the fee, up to the supply available
@@ -202,7 +202,7 @@ const CFD = (() => {
     const firm = S.nuc * w.cf.nuc + (w.hydroOther + (S.hyd || 0)) / 8.76 + (S.coal * 0.8 + S.cc * 0.87 + S.ct * 0.9 + S.ccs * 0.85 + (S.coalR || 0) * 0.8 + (S.gasR || 0) * 0.87) + S.wind * 0.12 + S.solar * credS + S.stor * stC + (S.ldes || 0) * 0.9;
     const coalCF = S.coal > 0.5 ? (gen.coal || 0) / (S.coal * 8.76) : 0;
     // marginal cost of the dearest running coal and cc tranche (for displacement decisions)
-    return { gen, emis, vcost, price: priceSum / NB, curt, vs, solShare, windShare: windE / G, firm, peak, coalCF, T, margin, unserved, storShift, surplus, curtNet, h2Mt, stC,
+    return { gen, emis, vcost, price: priceSum / NB, bands, curt, vs, solShare, windShare: windE / G, firm, peak, coalCF, T, margin, unserved, storShift, surplus, curtNet, h2Mt, stC,
       windE, solE, nucE, vre };
   }
 
@@ -213,11 +213,56 @@ const CFD = (() => {
     return s / 10;
   }
 
+  // Project 2050 M4 (0.5.0): coal plant owners, fitted to who closed in 2015-2025 (EIA-860M) and, for losses larger than any in that record, to
+  // Britain after its 2015 carbon price. Each year each owner compares what a unit earns (energy at the dispatch's prices with the average carbon
+  // price expected over the next five years, plus firm capacity's value) with running and upkeep. The odds of giving notice depend on the unit's age,
+  // size and owner in ordinary years, fall when it earns more than coal did in 2015-2025, and climb toward `most` a year as it earns less. The model
+  // closes that share of the unit `notice` years later (an expected value, so results don't jump). A closing unit switches to gas if that pays.
+  function coalOwners(U, R, c) {
+    const w = c.w, hrs = 8760 / NB, y = c.y, over = (c.d.firm + c.firmBase) / c.need - 1;
+    const cap = Math.min(R.capMax, c.kNew * clamp(1 - over / R.capSlope, 0, 1)); // firm capacity's yearly value, $/kW-yr: gone when the surplus reaches capSlope
+    const out = { cap, closed: 0, converted: 0, convCost: 0, notice: 0, margin: 0, why: {} }, run = U.filter(u => u.mw > 0.01), total = run.reduce((a, u) => a + u.mw, 0);
+    const end = c.rule ? c.rule - 1 : 9999, left = clamp((end - y) / R.taper, 0, 1), gasEnd = c.gasEnd || 9999;
+    const earn = (hr, fuel, ef, vom) => { const mc = hr * (fuel + c.P5 * ef) + vom; return c.d.bands.reduce((a, p) => a + Math.max(0, p - mc), 0) * hrs * R.avail / 1000; };
+    const switches = u => { // new burners and a gas line, a third less upkeep, 5% more fuel per MWh (EPA's 2023 reference case, tables 5-18 and 5-22)
+      if (!R.convert || u.mw0 < 25) return 0;
+      const capex = (R.convCapex * Math.pow(75 / u.mw0, 0.35) + R.convPipe) * R.infl22, n = Math.min(R.convLife, gasEnd - y - R.notice); if (n < 1) return 0;
+      const crf = R.convRate / (1 - Math.pow(1 + R.convRate, -n)), age = y - u.y0, fom = (R.fomA + R.fomCapex + R.fomAge * age) * R.infl * 0.67;
+      const net = earn(u.hr * 1.05, w.gasPower, EF.gas, w.coalVom * 0.75) + cap * R.avail - fom - capex * crf + (R.convSubsidy || 0) * crf;
+      u.convNet = net; return net > 0 ? capex : 0; };
+    for (const u of run) {
+      const age = y - u.y0; u.mw0 = u.mw0 || u.mw; u.due = u.due || [];
+      const fom = (R.fomA + (R.fomCapex + R.fomAge * age + R.fomFgd * (u.fgd ? 1 : 0)) * left) * R.infl;
+      u.margin = earn(u.hr, u.fuel * w.coalPower / R.coalPower0, u.ef, w.coalVom + c.lam) - fom + cap - R.capNorm; // $/kW-yr, beside coal's usual result in 2015-2025
+      const willSwitch = switches(u) > 0, refi = c.refi && u.kind !== 'merchant' && (R.refiSwitch || !willSwitch) ? R.refiShift : 0;
+      const x = u.margin - refi - R.marginNorm, z = R.b0 + (u.kind === 'merchant' ? R.bMerchant : 0) + (u.mw0 < 300 ? R.bSmall : 0) + R.bAge * age, hb = R.trend / (1 + Math.exp(-z));
+      u.odds = x >= 0 ? hb * Math.exp(-R.bMargin * x) : hb + Math.max(0, R.most - hb) * Math.min(1, -x / R.ramp);
+      if (y >= R.holdUntil - R.notice || !R.holdUntil) { const g = (u.mw - u.due.reduce((a, q) => a + q[1], 0)) * (cap >= R.tight ? 0 : u.odds); u.due.push([y + R.notice - 1, g]); out.notice += g / 1000; }
+      if (u.close === y + 1 || (u.late && u.late === y + 1)) { // an announced closing date: while federal hold orders last few are kept; the rest wait `annDelay` years
+        const free = u.mw - u.due.reduce((a, q) => a + q[1], 0), early = y + 1 < R.holdUntil, k = early ? R.annEarly : R.annKept;
+        u.due.push([y, free * (cap >= R.tight ? 0 : k)]); if (early && !u.late) u.late = Math.max(R.holdUntil, u.close + R.annDelay); }
+      out.margin += u.margin * u.mw / total;
+    }
+    const want = run.reduce((a, u) => a + u.due.reduce((q, d) => q + (d[0] <= y ? d[1] : 0), 0), 0) / 1000, f = want > c.room ? c.room / want : 1;
+    for (const u of run) {
+      let g = Math.min(u.mw, f * u.due.reduce((q, d) => q + (d[0] <= y ? d[1] : 0), 0)), why = 'owner'; u.due = u.due.filter(d => d[0] > y);
+      if (c.rule && y + 1 >= c.rule) { g = Math.min(u.mw, c.room * 1000 - out.closed * 1000); why = 'rule'; }
+      if (g <= 0) continue;
+      out.closed += g / 1000; out.why[why] = (out.why[why] || 0) + g / 1000; const cx = switches(u); u.mw -= g;
+      if (cx) { out.converted += g / 1000; out.convCost += g * cx / 1e6; } // GW, $B
+    }
+    return out;
+  }
+
   // ---------- one simulation ----------
   function simulate(polIn, w, pricePath) {
     const pol = Object.assign({}, POLICY, polIn); pol.cover = Object.assign({}, POLICY.cover, polIn && polIn.cover); pol.sectorPrice = Object.assign({}, POLICY.sectorPrice, polIn && polIn.sectorPrice);
     const SP = pol.sectorPrice, spDefault = SP.buildings === 1 && SP.industry === 1 && SP.nonroad === 1;
-    const S = Object.assign({}, w.cap); S.coalR = 0; S.gasR = 0; S.q45R = 0; const retroQ = []; let retroStarted = 0, retroCoalStarted = 0, retroElig = 0, retroCapt = 0, retroQ45 = 0; S.storE = S.stor * 4; S.ldes = 0; let KL = null; S.windE = S.wind * w.cf.wind * 8.76; S.solE = S.solar * w.cf.solar * 8.76;
+    const S = Object.assign({}, w.cap); S.coalR = 0; S.gasR = 0; S.q45R = 0; const retroQ = []; let retroStarted = 0, retroCoalStarted = 0, retroElig = 0, retroCapt = 0, retroQ45 = 0; S.storE = S.stor * 4; S.ldes = 0; let KL = null;
+    // Project 2050 M4 (0.5.0): coal unit by unit (option coalUnits = { units: [{ mw, hr, fuel, ef, y0, fgd, kind, close }], rules }); see coalOwners
+    const CU = w.coalUnits ? w.coalUnits.units.map(u => Object.assign({ neg: 0 }, u)) : null, CR = CU ? w.coalUnits.rules : null;
+    const coalMix = () => { const m = CU.reduce((a, u) => a + u.mw, 0); return m > 1 ? CU.reduce((a, u) => a + u.mw * u.hr * u.fuel, 0) / m : 0; }; let coalMix0 = 0;
+    if (CU) { S.coal = CU.reduce((a, u) => a + u.mw, 0) / 1000; coalMix0 = coalMix(); } S.windE = S.wind * w.cf.wind * 8.76; S.solE = S.solar * w.cf.solar * 8.76;
     // vehicles: cohorts by age
     const AG = 36, surv = a => 1 / (1 + Math.exp((a - 17) / 4));
     const hist = [0.078, 0.081, 0.076, 0.058, 0.032, 0.018, 0.015, 0.012, 0.01, 0.006]; // EV share of sales, 2025 back to 2016 (2025 SOURCED; earlier ASSUMED)
@@ -228,7 +273,7 @@ const CFD = (() => {
     let hiT = 0, saf = 0, sLag1 = null, sLag2 = null, infra = 0, ldvScale = null, evAsc = null, trkE = 0.005, hp = 0, lowT = 0, indEff = 0, bEff = 0, capNew = 0, fomBase = null, avg0 = null, retailAdj = 0;
     const ccsS = { gasproc: 0, ammonia: 0, cement: 0, steel: 0, refH2: 0 };
     let txQ0 = null, txPull = null, icB0 = null; const grid0 = () => w.gridBase + w.gridPerPt * w.txBase; // M4 (option 2): the 2026 backlog reference and the last year's pull, for demand-responsive transmission
-    let KC = null, KN = null, nucCum = 1, wave = 0, tx = null, PS = null, PW = null, KS = null, KW = null, bld = { want: 0, ready: 0, grid: 0, industry: 0, built: 0, tx: 0 }, credNext = 0, ptcNext = 0, crTrig = null, load0 = 0, powerPrev = 9999, windElig = [], credCost = 0, price = 0, missedPrev = false, frozen = false, ratchetYears = 0, cumAb = 0, e2029 = null, elecLoadPrev = 0, dElast = 0;
+    let coalLog = null, KC = null, KN = null, nucCum = 1, wave = 0, tx = null, PS = null, PW = null, KS = null, KW = null, bld = { want: 0, ready: 0, grid: 0, industry: 0, built: 0, tx: 0 }, credNext = 0, ptcNext = 0, crTrig = null, load0 = 0, powerPrev = 9999, windElig = [], credCost = 0, price = 0, missedPrev = false, frozen = false, ratchetYears = 0, cumAb = 0, e2029 = null, elecLoadPrev = 0, dElast = 0;
     const rows = [];
     let cesBase = null; const clampT = yy => { const c = pol.ces, b = cesBase === null ? 0.45 : cesBase; if (c.year2 && yy > c.year) return yy >= c.year2 ? c.target2 : c.target + (c.target2 - c.target) * (yy - c.year) / (c.year2 - c.year); return yy >= c.year ? c.target : b + (c.target - b) * (yy - (c.start - 1)) / (c.year - (c.start - 1)); };
     for (let y = Y0; y <= Y1; y++) {
@@ -238,7 +283,12 @@ const CFD = (() => {
       else if (y < pol.startYear) price = 0;
       else if (y === pol.startYear) price = pol.startPrice;
       else if (!frozen) { const ex = pol.ratchet && missedPrev ? pol.ratchetExtra : 0; if (ex) ratchetYears++; price += (pol.stepType === 'linear' ? pol.step : price * pol.step / 100) + ex; }
-      const P = price, Pe = pricePath ? (pricePath(y) + pricePath(Math.min(Y1, y + 5)) + pricePath(Math.min(Y1, y + 9))) / 3 : Math.max(expected(pol, y), P);
+      const P = price;
+      // Project 2050 M4 (0.5.0): what owners and builders expect. lawYear: before it they count on no price the law does not already charge;
+      // credence: the share of the scheduled later price they count on (1: all of it; lower: they fear repeal). Neither set: the original engine.
+      const known = !w.lawYear || y >= w.lawYear, cred = w.credence == null ? 1 : w.credence;
+      const ahead = (f, now) => !known ? now : (now + cred * (f(Math.min(Y1, y + 5)) + f(Math.min(Y1, y + 9)))) / 3;
+      const Pe = pricePath ? ahead(pricePath, pricePath(y)) : known ? Math.max(expected(pol, y), P) : P;
       const PB = SP.buildings * P, PBe = SP.buildings * Pe, PI = SP.industry * P, PIe = SP.industry * Pe, PN = SP.nonroad * P, PNe = SP.nonroad * Pe; // sector prices (M4: memo 1 B coverage)
       const dRes = retailAdj, eRes = w.elecRes + dRes, eCom = w.elecCom + dRes, eInd = w.elecInd + dRes; // cents/kWh
 
@@ -251,7 +301,7 @@ const CFD = (() => {
       const cyV = y - (2030 + (w.crVehYears == null ? w.crYears : w.crVehYears)), crVeh = !crOn ? 0 : cyV < 0 ? 1 : cyV === 0 ? 0.75 : cyV === 1 ? 0.5 : 0; // vehicle credits (30D, 25E, 30C, 45W) may end before the other consumer credits
       // --- light-duty vehicles ---
       const road = yy => pol.roadExempt ? (pol.roadPath ? pol.roadPath(Math.min(Y1, yy)) : 0) : null;
-      const PR = pol.roadExempt ? road(y) : P, PRe = pol.roadExempt ? (road(y) + road(y + 5) + road(y + 9)) / 3 : Pe; // road-fuel price signal
+      const PR = pol.roadExempt ? road(y) : P, PRe = pol.roadExempt ? ahead(road, road(y)) : Pe; // road-fuel price signal
       const gasP = w.gasoline + 0.0085 * PR, gasPe = w.gasoline + 0.0085 * PRe;
       const packP = Math.max(w.packFloor, w.pack * Math.pow(1 - w.packDecline, n)) - (crCons ? w.crPack : 0);
       const evCr = crVeh * (w.crEv * erode * w.crEvTake + w.crUsed);
@@ -398,7 +448,7 @@ const CFD = (() => {
       const fMean = FOOT.reduce((a, b) => a + b, 0) / 10, costPc = net * 1000 / pp, divPc = poolD * 1000 / pp;
       rows.push({ year: y, price: P, power, transport, ldv, industry, buildings, energy, process, methane, n2o, hfc: hfcEmis, covered: energy + coveredOther, ghgNet, target,
         below2005: 1 - energy / E2005, ghgBelow2005: 1 - ghgNet / NET2005, rev, gross, net, pool: poolD, transition: net * (1 - pol.dividendShare), perShare, childShare: cs, family4: perShare * (2 + 2 * cs),
-        gen: Object.assign({ nuclear: d.nucE, hydro: w.hydroOther + (S.hyd || 0), wind: d.windE * (1 - d.curt), solar: d.solE * (1 - d.curt) }, d.gen), G, cap: Object.assign({}, S), coalCF: d.coalCF,
+        gen: Object.assign({ nuclear: d.nucE, hydro: w.hydroOther + (S.hyd || 0), wind: d.windE * (1 - d.curt), solar: d.solE * (1 - d.curt) }, d.gen), G, cap: Object.assign({}, S), coalCF: d.coalCF, coalOwners: coalLog,
         retroCoal: S.coalR, retroGas: S.gasR, retroCapt, retroQ45, retroStarted, q45Other,
         credits: credCost + credPower, credInd, cleanShare, methanePrice: Pm, cesPrice: S.cesL || 0, cesTarget: cesTgt, cesAcp: cesAcpBn, creditsPower: credPower, build: bld, evShare: evS, evStock: stockEV / stock, trkE, hp, lowT, ccs: Object.assign({}, ccsS), stored, elecLoad, retail: 13.2 + dRes, wholesale: d.price,
         gasoline: 0.0085 * PR, feeGasoline: pol.roadExempt ? 0 : 0.0085 * P, natgas: 0.0551 * PB, feeHeat: PB, elecDelta: dRes, deciles: FOOT.map(f => divPc - costPc * f / fMean), pop: pp, unserved: d.unserved, missed: missedPrev });
@@ -438,6 +488,8 @@ const CFD = (() => {
       const nucFcr = w.fcr - (pol.nuclear && y + 1 >= 2030 ? w.npFcr : 0);
       const effN = (nucCx * (1 - nucItc) * nucFcr + w.fom.nuc) / (w.cf.nuc * 8.76) + w.nucVar;
       const best = Math.min(effS, effW, effCC, effCCS, effN);
+      const firmCost = st => { const dn = y + 1 <= 2038 ? 4 + (w.storDur38 - 4) * clamp((y + 1 - 2028) / 10, 0, 1) : w.storDur38 + (w.storDurEnd - w.storDur38) * (y + 1 - 2038) / 12; // the cheaper of a new turbine and a new battery, $/firm kW-yr. A turbine's fuel and carbon costs are left out: power prices repay them when it runs
+        return Math.min((w.capex.ct * w.fcr + w.fom.ct) / 0.9, (st * (0.28 + 0.72 * dn / 4) * w.fcr + w.fom.stor) / Math.min(0.85, 0.6 + 0.05 * (dn - 4))); };
       // coal retirement: scheduled, plus economic when going-forward cost exceeds the cheapest replacement
       const coalT = dx.T.filter(t => t.k === 'coal'), coalVC = coalT.length ? coalT.reduce((a, t) => a + t.vc, 0) / coalT.length : 0;
       const coalGF = coalVC + w.fom.coal / (Math.max(0.15, dx.coalCF) * 8.76);
@@ -448,6 +500,10 @@ const CFD = (() => {
       const retroOK = w.retro ? (!pol.standards || w.retro.capture >= (w.retro.comply || 0.9)) : false;
       if (retroOK) ret = Math.min(ret, Math.max(0, S.coal - retroQ.filter(c => !c.done).reduce((a, c) => a + c.coal, 0)));
       if (w.retro && !retroOK && pol.standards && y + 1 >= 2040) S.coalR = 0;
+      if (CU) { // 0.5.0: each owner decides, in place of the fleet-wide rule above
+        const held = retroQ.filter(c => !c.done).reduce((a, c) => a + c.coal, 0), P5 = known && pricePath ? [1, 2, 3, 4, 5].reduce((a, k) => a + (k === 1 ? 1 : cred) * pricePath(Math.min(Y1, y + k)), 0) / 5 : P;
+        const nc = coalOwners(CU, CR, { y, d: dispatch(S, G, P5, w, y), P5, lam: S.cesL || 0, w, need: G * (1 + w.loadGrowth) / 8.76 * 1.5 * 1.13, firmBase: w.firmBase || 0, kNew: firmCost(cSt), rule: pol.standards && known ? CR.ruleYear : null, gasEnd: pol.gasEnd, refi: !!pol.coalRefi && y >= 2029, room: Math.max(0, S.coal - held) });
+        ret = nc.closed; S.ct += nc.converted; capNew += nc.convCost; coalLog = nc; const mx = coalMix(); S.coalF = mx ? mx / coalMix0 : 1; }
       ret = Math.min(S.coal, ret); S.coal -= ret;
       // Project 2050 M4: capture retrofits. Each year, where the expected carbon price or 45Q covers the cost (retroEcon), owners start
       // (from the year `start`) retrofits on coal units still running (coal first, up to coalElig) and then on combined cycles, at most rate GW a year and cap GW
@@ -459,6 +515,7 @@ const CFD = (() => {
         const sg = budget > 0 && retroEcon(w, R, 'gas', Pe, q45) > 0 ? Math.min(budget, Math.max(0, S.cc - retroQ.reduce((a, c) => a + c.gas, 0))) : 0;
         if (sc + sg > 0) { retroQ.push({ on: y + R.lead, coal: sc, gas: sg, q45: q45ok }); retroStarted += sc + sg; retroCoalStarted += sc; }
         for (const c of retroQ) if (c.on === y + 1) { const cc = Math.min(c.coal, S.coal), cg = Math.min(c.gas, S.cc);
+          if (CU) { let k = cc * 1000; for (const u of CU.slice().sort((a, b) => b.y0 - a.y0)) { const g = Math.min(k, u.mw); u.mw -= g; k -= g; } }
           S.coal -= cc; S.coalR += cc * (1 - R.derateCoal); S.cc -= cg; S.gasR += cg * (1 - R.derateGas); c.done = { coal: cc * (1 - R.derateCoal), gas: cg * (1 - R.derateGas) }; }
         const live = retroQ.filter(c => c.done), tot = live.reduce((a, c) => a + c.done.coal + c.done.gas, 0),
           elig = live.filter(c => c.q45 && y + 1 < c.on + 12).reduce((a, c) => a + c.done.coal + c.done.gas, 0);
@@ -479,8 +536,9 @@ const CFD = (() => {
         dfC = dispFirm(w.capex.ccs * w.ccsCostMult * w.fcr + w.fom.ccs, effCCS - lc(w.capex.ccs * w.ccsCostMult, w.fom.ccs, 0.8), 0.8), dfN = dispFirm(nucCx * (1 - nucItc) * nucFcr + w.fom.nuc, w.nucVar, w.cf.nuc),
         dC = w.dispSpeed * dfC * ws[3] / dW, dN = w.dispSpeed * dfN * ws[4] / dW;
       // what investors want to build
-      const wantS = Math.max(nn <= 2 ? w.pipeline.solar : w.floor.solar * pmF, (need * ws[0] / wsum + dS) / (w.cf.newSolar * 8.76));
-      const wantW = Math.max(nn <= 2 ? w.pipeline.wind : w.floor.wind * pmF, (need * ws[1] / wsum + dWd) / (w.cf.newWind * 8.76));
+      const fadeF = w.floorFade ? 1 - clamp((y + 1 - w.floorFade[0]) / (w.floorFade[1] - w.floorFade[0]), 0, 1) : 1; // 0.5.0: the minimum build (mandates, signed contracts) runs out between these years
+      const wantS = Math.max(nn <= 2 ? w.pipeline.solar : w.floor.solar * fadeF * pmF, (need * ws[0] / wsum + dS) / (w.cf.newSolar * 8.76));
+      const wantW = Math.max(nn <= 2 ? w.pipeline.wind : w.floor.wind * fadeF * pmF, (need * ws[1] / wsum + dWd) / (w.cf.newWind * 8.76));
       // what can actually be built: mature projects, industry capacity, grid access
       const gp = pol.grid ? clamp((y + 1 - (pol.gridStart ? pol.gridStart - 1 : 2029)) / 3, 0, 1) : 0; // M4 (BAAJA paths): gridStart, when set, also moves the builder's transmission ramp (default from 2029 over three years)
       // 0.2.1 (gridLines): the year the builder's first new lines carry power (the delivery model's line_arrival). When set, the builder's
@@ -619,6 +677,6 @@ const CFD = (() => {
     return out;
   }
   function scc(y, rate) { const t = SCC[rate], x = clamp((y - 2030) / 10, 0, 2), i = Math.min(1, Math.floor(x)); return (t[i] + (t[i + 1] - t[i]) * (x - i)) * 1.24; }
-  return { WORLD, RANGES, POLICY, INV, E25, E2005, NET2005, simulate, run, monteCarlo, world, dispatch, scc, NOFEE, baseOf };
+  return { WORLD, RANGES, POLICY, INV, E25, E2005, NET2005, simulate, run, monteCarlo, world, dispatch, coalOwners, scc, NOFEE, baseOf };
 })();
 if (typeof module !== 'undefined') module.exports = CFD;
