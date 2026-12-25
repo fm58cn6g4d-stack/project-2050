@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"), newest first. Status: current.
 
+## 0.37.0 (2026-12-25)
+
+Option C for the clean electricity standard's payments (`DEC-2026-12-24-05`; MOD-energy 0.4.0: BAAJA in every case, the standard charged on sales). C3A, the standard's payments, $15.1B over FY2030-39 (was $167.0B) and nothing from FY2035, following the energy model to FY2050 in `fiscal-after.csv` instead of growing FY2040's amount with GDP, with its offset CXA; CLI-1's window +$128.1B, BAAJA's added credits (`models/bookings/cli1_tail.py` `window_reestimate()`: a `fiscal-years.csv` row for CLI-1, its legacy amount 1.028 in `climate-adoption.json`, the ledger +0.128T); CLI-1's tail $40.5B in FY2040 (was $48.6B); PH-3's hold $20.8B (was $47.1B); CLI-4R $1.8B on its path ($2.0B in the ledger, as before) and $0.98B in FY2040; CLI-1R1 $10.0B (was $11.0B). No code or interface change.
+- **Results:** the plan's FY2056 debt 102.59% of GDP (was 100.95%), FY2040 113.00% (112.36%), FY2050 106.39% (105.15%); the FY2040 deficit +$36.4B, to $2,066.4B. Base revenue FY2030-39 $21.83T (was $21.95T).
+
 ## 0.36.0 (2026-12-24)
 
 A new baseline: the 2026 farm bill (H.R. 11270, sec. 4102) delays P.L. 119-21's SNAP state benefit share from FY2028 to FY2030, so the adopted baseline adds ADJ-S1 and ADJ-S2, $5.64B and $5.63B of federal outlays in FY2028 and FY2029 (CBO's by-year figures for sec. 10105; `ASM-ADJ-S`). Interface: a post-February adjustment to an outlay category is now counted as outlays (the fiscal model's `adj_outlays`, the account ledger's outlay bridges and `adjustment_split`, the scenario page), where every adjustment before was lower customs receipts; `ledger_categories` leaves the adjustment bridges out, so the zero-difference gate is unchanged.

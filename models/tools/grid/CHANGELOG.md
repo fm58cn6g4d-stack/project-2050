@@ -4,7 +4,7 @@ Role: the version history of `MOD-grid`, newest first. Status: current.
 
 ## 0.5.1 (2026-12-25)
 
-No run and no result of the main cases changed. Fixes from the review of #783: in the page's design mode, an old result clears when the design changes, gas plants already built can be removed (oldest first), and removing an existing plant saves its upkeep instead of its whole building cost. A run that isn't fully solved can no longer be saved, a change to any committed input marks old runs as out of date, and the national demand files rebuild from named commits. A new check covers data centers that are waiting to connect.
+No run and no result of the main cases changed. Fixes from the review of #783: in the page's design mode, an old result clears when the design changes, gas plants already built can be removed (oldest first), and removing an existing plant saves its upkeep instead of its whole building cost. A run that isn't fully solved can no longer be saved, a change to any committed input marks old runs as out of date, and the national demand files rebuild from named commits. A new check covers data centers that are waiting to connect. The comparison figures now come from `MOD-energy` 0.4.0, and the finding on the clean standard's payments compares them with the new booking (`DEC-2026-12-24-05`).
 
 ## 0.5.0 (2026-12-25)
 

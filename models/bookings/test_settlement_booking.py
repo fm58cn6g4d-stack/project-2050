@@ -174,10 +174,13 @@ class SettlementBooking(unittest.TestCase):
         # about $7.3B short; it still closes from FY2042. With the NIH, NSF and Corps restores (DEC-2026-12-19-01, -03; about
         # +$6.5B in FY2041) FY2041 is about $13.9B short; it still closes from FY2042. With the Corps' expansion, option C
         # (DEC-2026-12-20-02; about +$4.4B of outlays in FY2041, plus interest) FY2041 is about $18.3B short; it still
-        # closes from FY2042.
-        self.assertTrue(all(alone[y] <= 0.05 for y in range(2042, 2057)))
-        self.assertTrue(alone[2041] < 20)
-        self.assertTrue(all(alone[y] - ssp[y] <= 0.05 for y in range(2042, 2057)))
+        # closes from FY2042. With option C (Espen, December 24, 2026: BAAJA in every case, the clean standard on sales, its
+        # payments following the energy model after FY2040, and CLI-1's matching credit cost; about +$23B in FY2040 and more
+        # later, as the standard's payments no longer grow with GDP) FY2041 is about $45B short and FY2042 about $6.5B; it
+        # closes from FY2043.
+        self.assertTrue(all(alone[y] <= 0.05 for y in range(2043, 2057)))
+        self.assertTrue(alone[2041] < 50 and alone[2042] < 10)
+        self.assertTrue(all(alone[y] - ssp[y] <= 0.05 for y in range(2043, 2057)))
         # The rate's own check, on the settlement before G24 B and PH-3 (step 7's package). Step 7 booked 3.80% as the
         # lowest closing rate and G16 B (DEC-2026-11-25-02) held it to FY2040; since December 1's S18 and S19 the step 7
         # package at 3.80% is about $35B short in FY2040 (about 4.0% would close it), which G24 B's room covers in the booked

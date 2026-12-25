@@ -30,15 +30,28 @@ artifact. Not verified: whether the energy model lags plants' entry into service
 doesn't, the ten-year production credits run a few years past FY2047. The window FY2030-39 is untouched (it is
 calibrated to the ledger, and G17 B's hold of FY2038-39 is decided on it).
 
+The window's re-estimate for BAAJA (option C, Espen, December 24, 2026; window_reestimate()): with BAAJA in every case
+(MOD-energy 0.4.0) the energy model's credits over FY2030-39 rise from $1,022.5B to $1,195.6B, because more clean power
+gets built and connected. The booked window comes from the legacy ledger row plus the climate export, so nothing raised it
+by itself. A labeled working assumption, the tie the tail already uses: the booking moves by the model's change, year by
+year, at the booking's own level against the model before BAAJA (booked FY2030-39 over MOD-energy 0.3.0's, about 0.74):
++$128B over FY2030-39. Basis: memo G25's ten-year ratio, applied to the change instead of the level. Range: +$5B if plants
+are built slowly (case decided_slow) to +$175B if built fast (decided_fast), the ledger's low and high. Cost of being
+wrong: each $10B over FY2030-39 is about 0.02 point of FY2056 debt. The fiscal-years.csv row carries the legacy row's
+own shape plus the change; the legacy amount (climate-adoption.json legacy_gf_tn) and the ledger amount move by the same
+total, so the climate export's delta and the calibration are untouched.
+
 Project arithmetic on exploratory models, not official scores.
 
     python3 models/tools/cli1_tail.py            # print the note
     python3 models/tools/cli1_tail.py --write    # write dossiers/foundations/fair-financing/notes/cli1-tail-check.md
     python3 models/tools/cli1_tail.py --after    # print the fiscal-after.csv row the correction needs
     python3 models/tools/cli1_tail.py --engine   # re-run the energy model's decided case and compare (node; slow)
+    python3 models/tools/cli1_tail.py --window   # print the window's re-estimate for BAAJA (the inputs it needs)
 """
 import argparse
 import copy
+import json
 import sys
 from pathlib import Path
 
@@ -53,10 +66,46 @@ YEARS = range(2026, 2057)
 # --engine; it agrees with results.json's FY2040 (65.7) and FY2030-39 total (1,022.5); rerun December 2 with the fee from
 # January 2031 (DEC-2026-12-02-05); rerun December 8 with the clean-heat standard at 45% in 2032 (DEC-2026-12-05-22, R07-R17
 # stage 2 batch 5): FY2032-39 a little lower (126.6, 130.1, 128.1, 97.9, 103.1, 98.0, 81.7, 86.8 before), FY2030-39 1,030.0.
-ENERGY_DECIDED = {2030: 85.2, 2031: 99.5, 2032: 124.7, 2033: 128.5, 2034: 127.4, 2035: 92.8, 2036: 98.5,
-                  2037: 95.7, 2038: 82.4, 2039: 87.9, 2040: 65.7, 2041: 59.4, 2042: 50.5, 2043: 28.0, 2044: 14.9,
-                  2045: 9.5, 2046: 4.7, 2047: 0.0, 2048: 0.0, 2049: 0.0, 2050: 0.0}
+# Rerun December 24 on MOD-energy 0.4.0 (BAAJA in every case, the standard on sales): FY2030-39 1,195.5, was 1,022.5.
+ENERGY_DECIDED = {2030: 92.6, 2031: 109.8, 2032: 142.2, 2033: 154.3, 2034: 165.1, 2035: 119.7, 2036: 124.0,
+                  2037: 114.8, 2038: 84.2, 2039: 88.8, 2040: 54.8, 2041: 49.6, 2042: 42.3, 2043: 19.7, 2044: 12.6,
+                  2045: 9.2, 2046: 5.1, 2047: 0.0, 2048: 0.0, 2049: 0.0, 2050: 0.0}
 AFTER_YEARS = range(2040, 2051)   # fiscal-after.csv's columns; the row grows with its index after FY2050 (from zero)
+W = range(2030, 2040)
+# The window before BAAJA's re-estimate: MOD-energy 0.3.0's case decided (nominal $B, kept from the rerun of December 8 above;
+# dossiers/clean-power/regional/baaja_debt_check.py keeps the same figures) and CLI-1's ledger amounts (lo, mid, hi; $T)
+# and legacy credit set as booked through #774 and #770
+ENERGY_V030 = {2030: 85.21, 2031: 99.47, 2032: 124.66, 2033: 128.45, 2034: 127.44, 2035: 92.85, 2036: 98.47,
+               2037: 95.68, 2038: 82.41, 2039: 87.86}
+LEDGER_V030 = (0.3150748199938628, 0.7564717614555425, 0.9564717614555425)
+LEGACY_V030 = 0.9
+RANGE_CASES = ('decided_slow', 'decided_fast')   # BAAJA carried out slowly (fewest credits) and fast (most)
+
+
+def energy_now():
+    """MOD-energy's credits now: case decided by fiscal year (provisions CLI-1A-model) and the range cases' FY2030-39."""
+    res = json.loads((ROOT / 'models/tools/energy/results.json').read_text())
+    by = res['provisions']['CLI-1A-model']['by_year']
+    return ({y: float(by[str(y)]) for y in W},
+            tuple(res['scenarios'][c]['window_2030_39']['credits'] for c in RANGE_CASES))
+
+
+def window_reestimate(f, b):
+    """BAAJA's re-estimate of CLI-1 over FY2030-39 (option C): the model's change at the booking's level before it.
+    Returns the fiscal-years.csv row (the legacy row's shape plus the change, $B), the new legacy amount and the new
+    ledger (lo, mid, hi), in $T, with the change itself."""
+    k = LEDGER_V030[1] * 1000 / sum(ENERGY_V030.values())
+    new, (slow, fast) = energy_now()
+    add = {y: k * (new[y] - ENERGY_V030[y]) for y in W}
+    g = f.growth_index(b, 'gdp')
+    s = sum(g[y] for y in W)
+    base = {y: LEGACY_V030 * 1000 * g[y] / s for y in W}   # the profile's window: ramp 1 from FY2030, grown with GDP
+    d = round(sum(add.values()) / 1000, 6)
+    old = sum(ENERGY_V030.values())
+    lo, hi = round(k * (slow - old) / 1000, 6), round(k * (fast - old) / 1000, 6)
+    return dict(k=k, add=add, change=d, years=[round(base[y] + add[y], 2) for y in W],
+                legacy=round(LEGACY_V030 + d, 6),
+                ledger=(LEDGER_V030[0] + lo, LEDGER_V030[1] + d, LEDGER_V030[2] + hi), range=(lo, hi))
 
 
 def line(case, name='CLI-1'):
@@ -183,8 +232,11 @@ def markdown(d):
     L.append('| **CLI-1 corrected** (the energy model\'s path at the booking\'s FY2030-39 level, ×%.2f) |' % scale(p0) + ' ' + ' | '.join(
         '**%s**' % f1(p1[y]) for y in show) + ' |')
     L += ['', 'The energy model\'s level differs from the booking\'s (it counts the standby builder\'s credited '
-          'generation and prices take-up on its own build: $1,038B over FY2030-39 against the booked $757B, '
-          '`dossiers/clean-power/6-cost.md` part 5). Its path after FY2039 is scaled to the booking\'s level by the ten-year ratio.', '']
+          'generation and prices take-up on its own build: $%s over FY2030-39 against the booked $%s, '
+          '`dossiers/clean-power/6-cost.md` part 5). Its path after FY2039 is scaled to the booking\'s level by the ten-year ratio. '
+          'The booked window includes BAAJA\'s re-estimate (option C, `window_reestimate()`): MOD-energy 0.4.0\'s change in '
+          'credits against 0.3.0\'s, at the booking\'s level before it.' % (
+              '{:,.0f}'.format(sum(ENERGY_DECIDED[y] for y in W)), '{:,.0f}'.format(sum(p0[y] for y in W))), '']
     sav = {y: p0[y] - p1[y] for y in YEARS}
     L += ['## 2. The correction, priced on the booked case (%s)' % ('booked: `fiscal-after.csv` carries the row' if d['is_booked'] else 'a what-if until the tier-3 input row lands'), '',
           '| | ' + ' | '.join('FY%d' % y for y in (2040, 2041, 2042, 2043, 2045, 2047, 2050, 2056)) + ' | FY2040-56 |',
@@ -213,7 +265,16 @@ def main():
     ap.add_argument('--write', action='store_true')
     ap.add_argument('--after', action='store_true')
     ap.add_argument('--engine', action='store_true')
+    ap.add_argument('--window', action='store_true')
     a = ap.parse_args()
+    if a.window:
+        f, b, _, _ = K.m.load()
+        w = window_reestimate(f, b)
+        print('scale %.4f; change %+.1fB (range %+.1f to %+.1f)' % (w['k'], w['change'] * 1000, w['range'][0] * 1000, w['range'][1] * 1000))
+        print('fiscal-years.csv CLI-1,' + ','.join('%.2f' % v for v in w['years']))
+        print('climate-adoption.json legacy_gf_tn CLI-1', w['legacy'])
+        print('ledger-bills.csv CLI-1 lo, mid, hi', *w['ledger'])
+        return
     if a.engine:
         e = engine_path()
         bad = {y: (v, ENERGY_DECIDED.get(y)) for y, v in e.items() if abs(v - ENERGY_DECIDED.get(y, 0.0)) > 0.06}
