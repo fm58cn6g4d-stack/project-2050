@@ -34,7 +34,7 @@ OFF = dict(
     gridmoney=False, builder=False, builder_first=2037,
     delivery=False, delivery_lead=0, vehicles=False, heat=False, wx=False, certfix=False, refi=False,
     coal_idle=False, conn_extra=0., pjm_rule=True,     # tests, none adopted: idle coal closing, faster connections, the model without PJM's reserve requirement
-    early_response=False,                        # developers and coal owners do not act on the plan before it is law
+    expect_from=2029, expect_share=1.,           # owners and builders count on the plan's carbon price only once it is law (early 2029), and on all of its scheduled rise; half is a test (they fear repeal)
     demand='central', build='central', gas='central', capcost='central', linedelay=0)
 SWITCHES = ['baaja', 'staffing', 'credits', 'price', 'ces', 'pps', 'ccs45q', 'gridlaw', 'queue', 'largeload', 'utilrules', 'gridmoney', 'builder', 'delivery', 'vehicles', 'heat', 'wx', 'certfix', 'refi']
 

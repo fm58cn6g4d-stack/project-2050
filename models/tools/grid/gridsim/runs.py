@@ -4,11 +4,11 @@ import sys, os, json, time, itertools, hashlib, numpy as np
 from multiprocessing import get_context
 from .base import RAW, DATA
 from . import policy as PO
-OUT = RAW+'/runs6'; os.makedirs(OUT, exist_ok=True); VERSION = hashlib.sha256(b''.join(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), f), 'rb').read() for f in ('gridsim/base.py', 'gridsim/world.py', 'gridsim/policy.py', 'gridsim/lines.py', 'gridsim/sim.py', 'gridsim/lp.py', 'gridsim/adequacy.py', 'data/pjm_accreditation.csv', 'data/pjm_requirement.csv', 'data/ties_alternative.csv', 'data/ties_notexas.csv', 'data/ties_midwest20.csv', 'data/assumptions.csv', 'data/links.csv', 'data/nerc_minimum.csv', 'data/nuclear_sites.csv', 'data/research/transmission_projects.csv'))).hexdigest()[:12]   # which code and data made a run
-# Everything else the model reads from data/. If any of it changes, the version changes too, so old results can't pass as current. FIRST marks the inputs the version 0.5.0 runs were made with.
-# Not covered: the raw downloads outside the repository. New results from them go to a new folder.
-INPUTS = ('coal_storage_miles.csv', 'coal_units.csv', 'county_zone.csv', 'fuel2025_gas_state_month.csv', 'gen2025_zone_month.csv', 'national_model.csv', 'planned.csv', 'storage_zones.json', 'vre_ratio.csv', 'zone_energy.csv', 'zones.csv', 'vre_bins_wind.csv', 'vre_bins_solar.csv', 'vre_bins_offwind.csv', 'research/data_centers_by_state.csv', 'research/nuclear_events.csv', 'research/siting_restrictions_by_state.csv')
-FIRST = 'e58d31db'; _in = hashlib.sha256(b''.join(open(os.path.join(DATA, f), 'rb').read() for f in INPUTS)).hexdigest()[:8]; VERSION += '' if _in == FIRST else '-'+_in
+OUT = RAW+'/runs7'; os.makedirs(OUT, exist_ok=True)
+# Which code and data made a run: everything the model reads from the repository. If any of it changes, old results no longer count as current. Raw downloads aren't covered; new results from them go to a new folder.
+CODE = ('base.py', 'world.py', 'policy.py', 'lines.py', 'sim.py', 'lp.py', 'adequacy.py')
+INPUTS = ('assumptions.csv', 'links.csv', 'nerc_minimum.csv', 'nuclear_sites.csv', 'pjm_accreditation.csv', 'pjm_requirement.csv', 'ties_alternative.csv', 'ties_notexas.csv', 'ties_midwest20.csv', 'coal_storage_miles.csv', 'coal_units.csv', 'county_zone.csv', 'fuel2025_gas_state_month.csv', 'gen2025_zone_month.csv', 'national_model.csv', 'planned.csv', 'storage_zones.json', 'vre_ratio.csv', 'zone_energy.csv', 'zones.csv', 'vre_bins_wind.csv', 'vre_bins_solar.csv', 'vre_bins_offwind.csv', 'research/data_centers_by_state.csv', 'research/nuclear_events.csv', 'research/siting_restrictions_by_state.csv', 'research/transmission_projects.csv')
+VERSION = hashlib.sha256(b''.join(open(f, 'rb').read() for f in [os.path.join(os.path.dirname(os.path.abspath(__file__)), c) for c in CODE]+[os.path.join(DATA, c) for c in INPUTS])).hexdigest()[:12]
 SW = PO.SWITCHES
 key = lambda on: '+'.join(s for s in SW if s in on) or 'none'
 
@@ -34,6 +34,7 @@ def catalog():
     I = dict(notexas=dict(ties='notexas'), midwest20=dict(ties='midwest20'), flexall=dict(sens={'dc_flex_share': 'high'}), flexnow=dict(flex_from=2026), flexnowall=dict(flex_from=2026, sens={'dc_flex_share': 'high'}), conn2=dict(conn_extra=.02), conn4=dict(conn_extra=.04), conn6=dict(conn_extra=.06), connm2=dict(conn_extra=-.02))
     for k, v in I.items(): var[f'plan~idea={k}'] = scenario(SW, **v)
     var['cl~idea=conn4'] = scenario(['baaja'], **I['conn4']); var['plan~before_dec23'] = scenario([q for q in SW if q not in ('queue', 'largeload')], ties='nerc'); var['plan~demand=pjm'] = scenario(SW, demand='pjm'); var['cl~demand=pjm'] = scenario(['baaja'], demand='pjm'); var['plan~pjm_rule=off'] = scenario(SW, pjm_rule=False); var.update({f'{b}{x}': scenario(on, **({'demand': 'pjm'} if 'pjm' in x else {})) for b, on in (('cl', ['baaja']), ('plan', SW)) for x in ('~idea=nogas', '~demand=pjm+nogas')}); var['plan~demand=pjm+flexnowall'] = scenario(SW, demand='pjm', **I['flexnowall'])
+    for x in (.5, 0.): var[f'plan~expect_share={x}'] = scenario(SW, expect_share=x)      # owners and builders count on half the scheduled carbon price, or look only at this year's
     # packages of the untested changes: connections 4 or 6 points a year faster, with every new data center able to turn down
     for n in (4, 6): var[f'plan~idea=package{n}'] = scenario(SW, conn_extra=n/100, flex_from=2026, sens={'dc_flex_share': 'high'})
     R = {}
@@ -41,6 +42,8 @@ def catalog():
         for k in ('demand', 'gas', 'capcost', 'build'):
             for x in ('low', 'high'): R[f'{b}?{k}={x}'] = scenario(on, **{k: x})
         for k in ('conn_growth_law', 'conn_growth_baaja', 'wacc', 'coal_stick_iou', 'turbine_growth', 'wind_growth', 'wind_zone_growth'):
+            for x in ('low', 'high'): R[f'{b}?{k}={x}'] = scenario(on, sens={k: x})
+        for k in ('coal_pace',)+(('coal_look_years', 'build_look_years') if b == 'plan' else ()):
             for x in ('low', 'high'): R[f'{b}?{k}={x}'] = scenario(on, sens={k: x})
         for x in (4,): R[f'{b}?linedelay={x}'] = scenario(on, linedelay=x)
     import random; g = random.Random(2050); H = {}      # random mixes no other run covers, to test the page's quick estimate
@@ -103,12 +106,12 @@ def one(a):
     timed(float(os.environ.get('GRID_SIMPLEX', 100)))
     name, p = a; f = f'{OUT}/{name.replace("/", "_")}.json'; t = time.time()
     try:
-        from . import sim; sim.BASIS.clear(); q = RAW+'/plan_ckpt6.npz' if name == 'plan' and os.path.exists(RAW+'/plan_ckpt6.npz') else parent(name)
+        from . import sim; sim.BASIS.clear(); q = RAW+'/plan_ckpt7.npz' if name == 'plan' and os.path.exists(RAW+'/plan_ckpt7.npz') else parent(name)
         if q: z = np.load(q); sim.BASIS.update({k[1:]: (z['c'+k[1:]], z['r'+k[1:]]) for k in z.files if k[0] == 'c'})
         s = (NoGas(sim) if 'nogas' in name else sim.Sim)(p, log=os.environ.get('GRID_LOG') == '1')
         for i, y in enumerate(s.years):
             s.year(y, y-(s.years[i-1] if i else 2025))
-            if name == 'plan': np.savez_compressed(f'{RAW}/plan_ckpt6', **{f'c{k}': b[0] for k, b in s.bases.items() if b is not None}, **{f'r{k}': b[1] for k, b in s.bases.items() if b is not None})   # keep the long run's progress
+            if name == 'plan': np.savez_compressed(f'{RAW}/plan_ckpt7', **{f'c{k}': b[0] for k, b in s.bases.items() if b is not None}, **{f'r{k}': b[1] for k, b in s.bases.items() if b is not None})   # keep the long run's progress
         json.dump(pack(s), open(f+'.tmp', 'w'), separators=(',', ':')); os.replace(f+'.tmp', f)
         if name.count('+')+name.count('-')+name.count('?')+name.count('~') <= 1: os.makedirs(OUT+'/basis', exist_ok=True); np.savez_compressed(f'{OUT}/basis/{name.replace("/", "_")}', **{f'c{k}': b[0] for k, b in s.bases.items() if b is not None}, **{f'r{k}': b[1] for k, b in s.bases.items() if b is not None})
         o = s.out[2035]; return name, round(time.time()-t), round(o['clean_share'], 3), round(float(o['co2'].sum()))
