@@ -27,7 +27,7 @@ Updated December 25, 2026, about 21:45 UTC, by the Claude lead `session_01UQzgBw
 
 - **MOD-grid 0.6.0 is later** (grid simulator session, December 25 about 23:11 UTC): its full batch was stopped so that factory output, crews, firm-power ramps, grid-connection signings, line building, technology costs, rooftop solar, demand and current-law coal closing respond to their drivers, each a setting someone can change (Espen's 23:08 direction). MOD-energy 0.5.0 need not wait for it.
 
-Owed: as in the handoff below, plus: record Espen's direction on realism as a `DEC-` entry in their own words, in the tier-3 PR for memo 11's round of answers.
+Owed: as in the handoff below, plus: record Espen's December 25 directions on realism, on simulating each component from its drivers, and on the roles of MOD-grid and MOD-energy as `DEC-` entries in their own words, in the tier-3 PR for memo 11's round of answers.
 
 ### Lead handoff: December 25, about 21:35 UTC
 
