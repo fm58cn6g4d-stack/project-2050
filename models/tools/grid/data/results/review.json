@@ -1,0 +1,4 @@
+[
+ {"n": "Independent review of the model", "ok": true, "d": "A fresh reviewer read the code and data without being told any conclusions. It found 12 problems, all now fixed. The biggest: a closed plant's grid connection could be reused more than once, which made the plan look about 2 points cleaner in 2035; the yearly limit on line building wasn't applied; three Texas lines counted for too much and one Kansas line for nothing; and customers' costs were shown before tax credits while taxpayers were also shown paying them."},
+ {"n": "Independent check of every policy against the decision log", "ok": true, "d": "A second reviewer checked every date and number. The carbon price, clean standard, tax credits, clean-heat steps and retrofit dates matched. It found 19 mismatches, now fixed or stated in the policy's own notes. The biggest: the capture credit's stacking rule, coal with weak capture running past 2040, and the public builder starting too late."}
+]

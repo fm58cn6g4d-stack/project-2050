@@ -1,0 +1,13 @@
+region,from_region,mw,zone_a,zone_b,note
+Texas,Plains,8000,TX_ERCOT_W,OK,"The 35 GW layout Espen chose December 23, 2026 (dossiers/clean-power/regional/results.md, case 2040_plan_policy35). Zone pairs, and splits within a region pair, are this model's"
+Mid-Atlantic,Midwest,5000,IN,OH,as above
+Texas,Southwest,4000,TX_ERCOT_W,NM,as above
+Texas,Gulf states of the Midwest grid,4000,TX_ERCOT_E,TX_MISO,as above
+Texas,Southeast,4000,TX_ERCOT_E,MS,as above
+Mid-Atlantic,Midwest,3000,IL_MISO,IL_PJM,as above
+New York,Mid-Atlantic,2000,NJ,NY_NYCLI,as above
+Florida,Southeast,1200,FL,GA,as above
+Plains,Mountain,1000,CO,KS,as above
+Carolinas,Southeast,1000,GA,SC,as above
+Carolinas,Mid-Atlantic,1000,NC,VA_W,as above
+Mountain,California,800,CA_N,NV,as above

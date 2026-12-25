@@ -1,0 +1,15 @@
+id,name,load35,solar35,wind35,storage35,clean35,load40,solar40,wind40,storage40,clean40
+CAL,California,377,80,14,38,84,427,128,14,61,93
+NWP,Washington and Oregon,200,3,8,2,79,214,9,8,2,86
+MTN,Mountain and Basin,264,52,33,23,84,293,36,64,16,93
+SW,Arizona and New Mexico,192,65,5,43,86,228,68,12,31,90
+TEX,Texas (ERCOT),722,170,43,130,78,842,272,47,156,91
+CENT,Plains (SPP),374,26,81,31,88,412,38,93,20,94
+MIDW,Midwest (MISO),849,122,85,78,76,909,221,136,106,91
+MIDA,Mid-Atlantic (PJM),1184,104,29,31,56,1355,200,44,106,76
+NY,New York,172,4,5,2,62,180,11,15,4,89
+NE,New England,135,4,8,3,55,143,13,11,9,90
+CAR,Carolinas,265,55,0,34,83,281,88,0,58,92
+SE,"Georgia, Alabama and Mississippi",312,60,0,38,65,348,96,0,62,85
+TEN,Tennessee Valley,195,19,0,5,73,207,56,0,25,88
+FLA,Florida,313,58,0,23,49,333,141,0,72,90

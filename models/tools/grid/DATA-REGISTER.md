@@ -1,0 +1,56 @@
+# Data register
+
+Every source, with its date, license and what was done to it. "Raw" files stay outside the repository; only the processed files listed are committed. All were read between December 22 and 23, 2026.
+
+| Source | Vintage | License | Used for | Processed into |
+| --- | --- | --- | --- | --- |
+| EIA Form 860M, generator list | November 2026 | U.S. public domain | Every plant: size, type, place, status, planned dates | `coal_units.csv`, `plants_map.csv`, `planned.csv`, `noncontig.csv` |
+| EIA Form 860 | 2025 final | U.S. public domain | Owners, scrubbers, minimum running levels | `coal_units.csv`; two rows of `assumptions.csv` |
+| EIA Form 923 | 2024, 2025 | U.S. public domain | Output, fuel use, fuel cost, storage losses. 2024 only corrects wind and solar; 2025 is the test year | `gen2025_*.csv`, `fuel2025_*.csv`, `vre_ratio.csv`, `vre_ratio_us.csv` |
+| EIA Form 930 | 2021, 2022, 2025 | U.S. public domain | Hourly demand and trade | `zone_energy.csv`; hourly files raw |
+| EIA Form 861M | 2025 | U.S. public domain | Yearly sales by state | `zone_energy.csv` |
+| EIA natural gas prices | Monthly, through 2026 | U.S. public domain | What power plants paid for gas by state and month | raw `ngp.pkl` |
+| EIA Annual Energy Outlook 2026, as packaged in ReEDS | 2026 | U.S. public domain | Future gas prices (baseline, high oil and gas supply, low supply) | read directly |
+| ReEDS, National Laboratory of the Rockies (formerly NREL) | GitHub main, December 2026 | BSD 3-clause | Zones, transfer limits, line costs, outage rates by temperature, state clean power laws, technology costs (ATB 2024) | `zones.csv`, `links.csv`, `county_zone.csv` |
+| ReEDS wind, solar, demand and temperature profiles (Zenodo 18462671, 18826700, 18827074, 22771083) | 2016 to 2023 weather | CC BY 4.0 | Hour-by-hour weather, demand shapes, site quality | `vre_bins_*.csv`, `slices.json` |
+| NERC Interregional Transfer Capability Study, Table ES.1 | November 2024 | Public report; facts only | The 35 GW transfer minimum by region pair | `nerc_minimum.csv` |
+| NYISO Summer 2026 study | 2026 | Public report; facts only | Limits into and out of Long Island and New York City | `limit_overrides.csv` |
+| HIFLD transmission lines (ArcGIS copy) | 2024 copy | Public domain | Map drawing and distance to the nearest line. Never used for how much a line can carry | `web/data/map.json` |
+| NATCARB saline formations (ArcGIS copy) | Atlas V | Public domain | Which plants are within 100 miles of rock that can store CO2 | `storage_geology.json`, `storage_zones.json`, `coal_storage_miles.csv` |
+| U.S. Census county boundaries (us-atlas) | 2017 | Public domain; ISC for the package | Map | `web/data/map.json` |
+| Sargent & Lundy for EIA, unit cost study | May 2018 | U.S. government report | Yearly cost of keeping a coal unit | `assumptions.csv` |
+| Lazard; Berkeley Lab; EPRI; DOE; FERC | 2024 to 2026 | Public reports; facts only | Gas plant costs, queues, connection costs, turbine supply | `assumptions.csv`, `research/` |
+| Sabin Center, local restrictions on renewables | 2026 | Public report; counts only | Share of counties closed to wind and solar | `research/siting_restrictions_by_state.csv` |
+| 2026 permitting law, P.L. 119-155, signed text, as read in `dossiers/clean-power/regional/` [SRC-4622] | December 3, 2026 | U.S. public domain | Which regions its connection queue covers, and its dates | `gridsim/policy.py`, `sim.py` |
+| Regional design, `dossiers/clean-power/regional/results.md` | December 23, 2026 | The project's own | Region-by-region comparison; the 35 GW layout and rules Espen chose | `regional_draft.csv`, `ties_alternative.csv` |
+| EIA Form 860M, plants opened by year | 2005 to 2025 | U.S. public domain | How fast regions have connected plants | `assumptions.csv`, `results/connections.json` |
+| [PJM 2026 ELCC and reserve requirement study](https://www.pjm.com/-/media/DotCom/planning/res-adeq/elcc/2026-pjm-elcc-rrs.pdf), table 5 | October 30, 2026 | Public report; facts only | PJM's requirement, forecast peak and expected supply, 2027 to 2036 | `pjm_requirement.csv` |
+| [PJM ratings for the 2029/30 auction](https://www.pjm.com/-/media/DotCom/planning/res-adeq/elcc/29-30-bra-elcc-class-ratings.pdf) and [preliminary ratings to 2042](https://www.pjm.com/-/media/DotCom/planning/res-adeq/elcc/preliminary-elcc-class-ratings-for-period-dy28-dy42-elcc.pdf) | 2026 | Public reports; facts only | The share of each kind of plant that counts | `pjm_accreditation.csv` |
+| [PJM load forecast](https://www.pjm.com/-/media/DotCom/library/reports-notices/load-forecast/2026-load-report.pdf) | January 2026 | Public report; facts only | The "demand as PJM forecasts" test | `gridsim/world.py`, `adequacy.py` |
+| PJM 2029/30 auction, and [POWER's report on it](https://www.powermag.com/blog/pjm-capacity-shortfall-surges-to-16-3-gw-in-third-consecutive-auction-to-miss-reliability-target/) | December 22 and 23, 2026 | Facts only | The 16.3 GW gap, and prices with and without the cap | `assumptions.csv` |
+| [PJM report on Winter Storm Elliott](https://www.pjm.com/-/media/DotCom/library/reports-notices/special-reports/2023/20230717-winter-storm-elliott-event-analysis-and-recommendation-report.pdf) | July 17, 2023 | Public report; facts only | Gas and coal failures and imports in the storm repeat | `gridsim/pjm.py` |
+| Project files: `models/tools/energy`, `models/tools/delivery`, `models/data/inputs/carbon-parameters.csv`, `charter/decisions.md`, `dossiers/clean-power/` | main at `e109e7d` | The project's own | Policy dates and strengths, vehicle and heat pump demand, agency staffing, crews and equipment, the comparison figures | `national_model.csv` (made by `etl/n1_national.py` from that commit, in a copy of the engine with one added line that returns electricity use by cars, trucks, heat pumps and factory heat, which it works out but doesn't return), `gridsim/policy.py` |
+| National energy model, corrected (#774) | main at `b64306d`, December 24, 2026 | The project's own | Comparison figures only. The runs still use `national_model.csv` for car and heat pump demand, which moved by at most 5.4 TWh in any year | `national_model_current.csv` (same script and added line, from `b64306d`) |
+| National Conference of State Legislatures, [state limits on new reactors](https://www.ncsl.org/research/environment-and-natural-resources/states-restrictions-on-new-nuclear-power-facility.aspx) | April 2026 | Public page; facts only | Which zones can get new reactors | `nuclear_sites.csv` |
+| Tests of other layouts of the 35 GW (`DEC-2026-12-23-03`) | December 24, 2026 | The project's own; the splits are this model's assumption | The "20 GW from the Midwest" and "Texas says no" tests | `ties_midwest20.csv`, `ties_notexas.csv` |
+| Regional check, `dossiers/clean-power/regional/bills.md` | December 23, 2026 | The project's own | Home electric bills by region and cleaner supply in the Mid-Atlantic, shown as that check's results | page data, by `gridsim/regional_bills.py` |
+| ReEDS hydropower and pumped storage supply curves; Oak Ridge conduit hydropower assessment, 2022 | See `etl/x1_new_hydro.py` | Public | The hydro test on the Sources page | `new_hydro.csv` |
+
+## The research tables
+
+Each row in `data/research/` has its own link and date. Coordinates of planned lines are approximate. Two tables lean on trackers and press reports more than on primary filings: `offshore_wind_status.csv` and `data_centers_by_state.csv`.
+
+| File | What it holds |
+| --- | --- |
+| `doe_202c_units.csv` | Plants under federal orders to stay open, with first and latest orders |
+| `transmission_projects.csv` | 66 named lines, with stage, dates and size |
+| `nuclear_events.csv` | Restarts, uprates, new reactors and closures |
+| `offshore_wind_status.csv` | Each project, December 2026 |
+| `data_centers_by_state.csv` | Demand now, and 2030 range |
+| `queues_by_region.csv`, `gas_turbine_supply.csv`, `curtailment_2025.csv`, `siting_restrictions_by_state.csv`, `state_clean_laws_changes.csv` | Connection waits, turbine output, wasted power, local bans, state law changes |
+
+## Could not be used
+
+- ReEDS's site-by-site connection costs, stored outside its public copy. Replaced by distance to the nearest line and a cost per mile (an assumption).
+- Map layers that ask for a login. They were left alone.
+- Nothing else that was needed. The first version lacked the permitting law's signed text; version 0.2 follows it as the project's regional design read it.

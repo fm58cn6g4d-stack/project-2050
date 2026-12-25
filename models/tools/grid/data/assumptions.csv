@@ -1,0 +1,77 @@
+key,value,low,high,unit,tag,basis
+spur_usd_mw_mile,4000,3000,6000,$/MW-mile,assumption,"Cost to reach the nearest mapped 230 kV+ line; near ReEDS's published spur-line costs. The ReEDS site-level connection cost file could not be fetched (stored outside the public Git copy)"
+poi_usd_mw,100000,60000,250000,$/MW,assumption,"Substation and local network upgrades per project; Berkeley Lab's connection-cost studies find roughly $50-250/kW by region"
+hurdle_usd_mwh,8,4,12,$/MWh,sourced,"ReEDS cost_hurdle_intra.csv: cost of trading between different balancing authorities, falling to 4 by 2050"
+loss_ac_per_100mi,0.01,0.007,0.013,share,sourced,ReEDS scalars.csv tranloss_permile_ac
+loss_dc_per_100mi,0.005,0.004,0.007,share,sourced,"ReEDS scalars.csv tranloss_permile_dc; plus 1.4% for a pair of converter stations"
+rte_battery,0.862,0.82,0.88,share,sourced,"EIA-923 2025: batteries used 31.0 TWh and returned 26.7 TWh (computed)"
+rte_psh,0.818,0.78,0.84,share,sourced,"EIA-923 2025: pumped storage used 29.5 TWh and returned 24.1 TWh (computed)"
+battery_hours_existing,2.9,2,4,hours,project,EIA-860M reports each unit's energy; this fills units that leave it blank
+psh_hours,10,8,14,hours,assumption,Typical U.S. pumped storage reservoir; EIA does not report hours
+vom_coal,4.5,3.5,6,$/MWh,sourced,"ReEDS and the project's energy engine ($4/MWh, SRC-0077), 2025 dollars"
+vom_gascc,2.2,1.5,3,$/MWh,sourced,NREL ATB 2024 in 2025 dollars
+vom_gasct,7.6,5,10,$/MWh,sourced,NREL ATB 2024 in 2025 dollars
+vom_gasst,5,3,8,$/MWh,assumption,Between combined cycles and coal steam units
+coal_min_load,0.40,0.35,0.5,share of capacity,sourced,"EIA-860 2025: reported minimum load of operating coal units, capacity-weighted (computed)"
+rggi_2025,24.4,20,30,$/metric ton,sourced,"RGGI auctions 67-70 averaged $22.09 a short ton (RGGI 2025 annual report via Vermont PSD, 2026-01-15)"
+rggi_2026,37.5,33,43,$/metric ton,sourced,"RGGI auctions 71-74 (rggi.org; EDF 2026-12-04) averaged $34.04 a short ton; Virginia rejoined July 1, 2026"
+ca_carbon_2025,28,26,31,$/metric ton,assumption,"2025 results not found; set between the 2025 floor and the May 2026 auction ($28.81)"
+ca_carbon_2026,32.9,29,40,$/metric ton,sourced,California-Quebec 49th joint auction November 2026 (CARB)
+wa_carbon_2025,60,50,70,$/metric ton,assumption,"2025 results not found; near the June 2026 auction ($64.56)"
+wa_carbon_2026,34.9,28,45,$/metric ton,sourced,Washington auction 16 December 2026 (Department of Ecology via EDF 2026-12-09)
+voll,10000,5000,20000,$/MWh,assumption,Cost of lost load; ERCOT and MISO use $5000-10000
+hold_until,2029.05,2027.3,2029.05,year,assumption,"Federal hold orders (Federal Power Act 202(c)) keep scheduled coal closures open to January 20, 2029: 9 plants under order in December 2026 and no U.S. coal unit closed in January-November 2026 (EIA-860M)"
+wacc,0.055,0.045,0.07,real rate,assumption,"Real pre-tax cost of capital for power projects; Lazard and NREL ATB span about 4-7%"
+cap_solar_2026,1450,1250,1650,$/kW AC,sourced,"NREL ATB 2024 moderate in 2025 dollars, raised 15% for tariffs and equipment prices; falls with ATB"
+cap_wind_2026,1650,1450,2000,$/kW,sourced,as solar
+cap_offwind_2030,5600,4500,7000,$/kW,sourced,"ATB 2024 fixed-bottom (3,675 in 2022 dollars) raised about 40% to match recent U.S. contract prices (assumption)"
+cap_batt_kw,350,300,420,$/kW,sourced,NREL ATB 2024 battery power cost in 2025 dollars
+cap_batt_kwh,245,190,300,$/kWh,sourced,NREL ATB 2024 battery energy cost; falls with ATB
+cap_gascc,2100,1700,2500,$/kW,sourced,"Lazard July 2026: $1,450-2,100, with $2,400-2,600 quoted for plants after 2028"
+cap_gasct,1400,1100,1700,$/kW,sourced,"Lazard July 2026: $1,100-1,650"
+cap_nuclear,8800,6500,12000,$/kW,sourced,"NREL ATB 2024 small reactors in 2025 dollars ($8,000 in 2022 dollars, 2030); falls to about half by 2050 in ATB, held to a quarter off here (assumption)"
+cap_geo,6200,4500,9000,$/kW,sourced,"NREL ATB 2024 enhanced geothermal near existing fields and class 1-2, 2025 dollars"
+cap_gasccs,3300,2600,4000,$/kW,sourced,"NREL ATB 2024 combined cycle with 95% capture, scaled by the same market premium as gas plants"
+cap_ldes,2300,1700,3000,$/kW,assumption,100-hour storage; no U.S. plant of this size has a public final cost
+fom_coal_a,37,28.5,44,2017$/kW-yr,sourced,"Fixed operation cost, all coal plants (range across plant sizes): Sargent & Lundy for EIA, May 2018, Table ES-4"
+fom_coal_capex,16.5,12,22,2017$/kW-yr,sourced,"Yearly upkeep investment, plus 0.126 per year of age and 5.7 with a sulfur scrubber: Sargent & Lundy for EIA, May 2018 (16.53 + 0.126 x age + 5.68 x FGD)"
+coal_stick_iou,30,15,45,$/kW-yr,assumption,"How far below break-even a regulated utility lets a unit run before closing it: undepreciated debt, contracts and commission approval"
+coal_stick_public,40,20,60,$/kW-yr,assumption,as above for co-ops and public power
+coal_stick_refi,10,5,20,$/kW-yr,assumption,"as above once CLI-11.07's federal refinancing of the plant's debt is available"
+coal_notice,2,1,3,years,sourced,"Closure notice to closure; grid operators require 6 to 24 months"
+conn_growth_law,0.064,0.03,0.084,share a year,sourced,"Growth in what regions connect each year, before the 2026 permitting law: the national trend in capacity opened 2005-2025 (EIA-860M, batteries at half). High: the 2010-2025 trend. Low: about what the Plains and Mid-Atlantic operators managed"
+conn_growth_baaja,0.04,0.01,0.07,share a year,assumption,"Added at full effect by the law's single queue with a fixed fee (section 2106), which covers grid-operator regions only; filings are due December 2028, so it counts from 2030"
+conn_growth_money,0.02,0.01,0.04,share a year,assumption,"Added while federal grid money (CLI-10G.01, 10.01) pays for network upgrades"
+conn_growth_util,0.01,0,0.02,share a year,assumption,"Added by CLI-6A.02's shared savings for grid technologies"
+crew_2025,70,62,78,solar-equivalent GW,project,"The project's 2025 workforce ceiling (42 GW of wind and solar, demand_response.csv) plus what 2025's batteries, gas, data centers and lines used"
+crew_growth,0.10,0.06,0.12,share a year,project,demand_response.csv cap_work_growth_2026_29
+crew_growth_plan,0.15,0.10,0.18,share a year,project,demand_response.csv cap_work_growth_from_2030 (with the plan's training)
+equip_2025,88,80,96,transformer units,project,"The project's 2025 equipment ceiling (45 GW of wind and solar) plus 2025's batteries, gas, data centers and lines"
+equip_growth,0.09,0.06,0.10,share a year,project,demand_response.csv cap_equip_growth_2026_28
+equip_growth_plan,0.15,0.12,0.22,share a year,project,demand_response.csv cap_equip_growth_from_2029 (with pooled orders)
+turbine_2027,12,9,15,GW a year,sourced,"Gas additions possible in 2027; EIA lists 11 GW planned for 2027 and 19 GW for 2028, EPRI models 7-14 GW a year (research/gas_turbine_supply.csv)"
+turbine_growth,0.08,0.03,0.12,share a year,assumption,"Turbine makers' announced expansions (GE Vernova 20 to 30 GW a year worldwide by 2030), shared with the world"
+wind_max_2026,12,10,16,GW a year,sourced,"10-12 GW in 2026 against a record 14.9 GW in 2020 (EIA-860M); held there to 2029 while federal wind permits are restricted, then grows"
+wind_growth,0.12,0.06,0.18,share a year,assumption,Growth in yearly wind building after 2026
+stress_margin,0.08,0.05,0.12,share,assumption,"Extra demand held in reserve in the stress events for forecast error and unplanned outages beyond the weather-driven average"
+dc_defer_usd_mw,2000000,1000000,3000000,$/MW-yr,assumption,"What it costs to make a data center wait a year for power, beyond the energy it would have bought; above a new gas turbine's yearly cost (about 125000) and below a long blackout's"
+voll_stress,60000,30000,100000,$/MWh,assumption,"Cost of lost load in the stress events, high enough that planners build or make data centers wait rather than accept a long blackout"
+safe_harbor_gw,120,80,150,GW,assumption,"Wind and solar begun by July 4, 2026 that keep today's credits if finished by 2030; EIA lists 150 GW planned"
+gascc_min_load,0.52,0.4,0.6,share of capacity,sourced,"EIA-860 2025: reported minimum load of operating combined cycles, capacity-weighted (computed)"
+selfcommit,0.55,0.3,0.8,share of units,sourced,"Share of utility-owned coal that runs at minimum load whatever the price. SPP's market monitor (2019) found over half of megawatts self-committed; applied to utility, co-op and public units everywhere (assumption outside SPP)"
+spin,0.05,0.03,0.07,share of demand,assumption,"Reserve held on running plants, hydro and storage: about 3% contingency plus 2% for forecast error, by region"
+new_wind_derate,0.88,0.8,1.0,share,assumption,"New wind against the 2035-design profiles: Berkeley Lab finds recent projects average about 38%, below the profiles' 42-45% at the best sites"
+new_solar_derate,0.92,0.85,1.0,share,assumption,"New solar against the profiles: 2024 output was 80% of them; newer plants with larger arrays sit closer"
+cap_ccs_coal,2757,2376,3172,$/kW,project,"EPA retrofit cost for coal (models/tools/energy/assumptions.csv ccs_retrofit_capex_coal, SRC-5067)"
+ccs_hurdle,0.10,0.07,0.13,real rate,assumption,"Return owners would need on a capture retrofit, earned back over the credit's 12 years: no U.S. power plant retrofit is under construction in 2026 despite a credit of $85 a ton, and federal awards were cancelled in 2025"
+conn_baaja_other,0.25,0,0.5,share,assumption,"Share of that gain outside grid-operator regions, from faster studies and grid technology (sections 2109, 2110), which reach public utilities. None in Texas's own grid, which the law leaves out"
+tx_permit_years,2,1.5,3,years,assumption,"Time to site a line inside Texas's own grid: a state process with no federal permit, so the 2026 law does not change it"
+dc_flex_share,0.5,0.25,1,share,assumption,"Share of use at data centers that connect after the act (2030) that is not matched by new clean supply and can be turned down first (CLI-6A.03). The regional design tested half"
+pjm_price_cap,123308,123308,123308,$/MW-yr,sourced,"What PJM's auction pays for rated capacity while its price cap lasts: $337.83 a MW-day, 2029/30 auction (PJM, December 22, 2026)"
+pjm_price,216985,123308,325000,$/MW-yr,sourced,"The same without the cap: PJM's simulation cleared at $594.48 a MW-day across much of the region (POWER, December 23, 2026). Used from 2030"
+pjm_keep_price,70000,50000,100000,$/MW-yr,assumption,"Payment for rated capacity above which an old gas or oil unit in the Mid-Atlantic is kept past its usual retirement age; near the yearly fixed cost of an old steam unit"
+pjm_link_credit,0.5,0,0.9,share,assumption,"Share of a new line into the Mid-Atlantic that counts toward PJM's requirement. PJM counts only firm deliveries, and the Midwest may be short at the same time"
+wind_zone_growth,0.17,0.11,0.25,share a year,assumption,"How fast yearly land wind building can grow in one zone from its own best year. EIA plant records: 33 zones that built wind grew from their first three years to their peak at a median of 11% a year, upper quarter 17%. The high end is an assumption"
+wind_zone_start_mw,200,,,MW a year,assumption,"Where a zone with little or no land wind starts. EIA plant records: the first three years averaged 122 MW a year in the middle zone and 202 MW in the upper quarter"
+nuclear_zone_mw,1000,500,2000,MW a year,assumption,"Most new nuclear one zone can add in a year. Georgia added two 1.1 GW reactors in 2023 and 2024, the only large ones finished in the U.S. in decades. States that restrict new reactors get none (nuclear_sites.csv)"
+sales_share,0.921,,,share,sourced,"Power sold to customers as a share of all power the grid carries, mainland, 2025: 4,065 TWh of sales (EIA-861M) against 4,413 of demand (EIA-930, EIA-923). The rest is lost on the wires or made and used on site. The clean standard (CLI-3A.01) and state standards apply to sales"

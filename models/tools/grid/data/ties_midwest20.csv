@@ -1,0 +1,13 @@
+region,from_region,mw,zone_a,zone_b,note
+Texas,Plains,8000,TX_ERCOT_W,OK,"Test: federal regulators raise Midwest to Mid-Atlantic to 20 GW, the top of the range in CLI-6A.01. The split is this model’s assumption"
+Mid-Atlantic,Midwest,12000,IN,OH,"Test: federal regulators raise Midwest to Mid-Atlantic to 20 GW, the top of the range in CLI-6A.01. The split is this model’s assumption"
+Texas,Southwest,4000,TX_ERCOT_W,NM,"Test: federal regulators raise Midwest to Mid-Atlantic to 20 GW, the top of the range in CLI-6A.01. The split is this model’s assumption"
+Texas,Gulf states of the Midwest grid,4000,TX_ERCOT_E,TX_MISO,"Test: federal regulators raise Midwest to Mid-Atlantic to 20 GW, the top of the range in CLI-6A.01. The split is this model’s assumption"
+Texas,Southeast,4000,TX_ERCOT_E,MS,"Test: federal regulators raise Midwest to Mid-Atlantic to 20 GW, the top of the range in CLI-6A.01. The split is this model’s assumption"
+Mid-Atlantic,Midwest,8000,IL_MISO,IL_PJM,"Test: federal regulators raise Midwest to Mid-Atlantic to 20 GW, the top of the range in CLI-6A.01. The split is this model’s assumption"
+New York,Mid-Atlantic,2000,NJ,NY_NYCLI,"Test: federal regulators raise Midwest to Mid-Atlantic to 20 GW, the top of the range in CLI-6A.01. The split is this model’s assumption"
+Florida,Southeast,1200,FL,GA,"Test: federal regulators raise Midwest to Mid-Atlantic to 20 GW, the top of the range in CLI-6A.01. The split is this model’s assumption"
+Plains,Mountain,1000,CO,KS,"Test: federal regulators raise Midwest to Mid-Atlantic to 20 GW, the top of the range in CLI-6A.01. The split is this model’s assumption"
+Carolinas,Southeast,1000,GA,SC,"Test: federal regulators raise Midwest to Mid-Atlantic to 20 GW, the top of the range in CLI-6A.01. The split is this model’s assumption"
+Carolinas,Mid-Atlantic,1000,NC,VA_W,"Test: federal regulators raise Midwest to Mid-Atlantic to 20 GW, the top of the range in CLI-6A.01. The split is this model’s assumption"
+Mountain,California,800,CA_N,NV,"Test: federal regulators raise Midwest to Mid-Atlantic to 20 GW, the top of the range in CLI-6A.01. The split is this model’s assumption"
