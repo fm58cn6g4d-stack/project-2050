@@ -2,15 +2,34 @@
 
 Role: the live status of the plan (`charter/PLAN.md`, section 6): who is working, what is in motion, where each dossier stands, what comes next, known gaps and open questions for Espen. Only the lead edits it, folding in the "For the board" notes from workers' PRs (`DEC-2026-11-12-03`). Status: current. It holds no history: finished work is in Git and the PRs, decisions are in `charter/decisions.md`, and rules are in `charter/STANDARDS.md`.
 
-Updated December 24, 2026, about 22:10 UTC, by the Claude lead `session_01UQzgBxEPmNq4Ejm5XtCp9G` (lead picture below). The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
+Updated December 25, 2026, about 04:30 UTC, by the Claude lead `session_01UQzgBxEPmNq4Ejm5XtCp9G` (lead picture below). The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
 
 ## Standing sessions
 
 | Role | Session | Title | Since |
 | --- | --- | --- | --- |
 | Lead | `session_01UQzgBxEPmNq4Ejm5XtCp9G` (started by the outgoing lead; Most capable) | Project 2050: lead | December 24, about 21:10 UTC (handover from `session_01UQzgBumnotfzTNdzBWwfpa`, #781) |
-| Reviewer | `session_01UQzgBx2n1nDrKJjmRwkBP9` | Project 2050: reviewer | December 21, about 08:08 UTC; task `trig_01WTGYupqqRyMqB44iqtGVqB` (minute 32, every three hours) |
+| Reviewer | `session_01UQzgBuPoDymqdvAZZ3MDQ9` | Project 2050: reviewer | December 24, about 22:07 UTC (handover from `session_01UQzgBx2n1nDrKJjmRwkBP9` at about 511,000 tokens); task `trig_017ZQjwaJrXxB1TqbZ9g6QoV` (minute 32, every three hours) |
 | Strategy | none live (`session_01UQzgBuA3EdnR7Dx4kUq1un` is archived) | | |
+
+### Lead picture: December 25, about 04:30 UTC
+
+**Where we are:** stage I (wave two), the climate step's clean-up (`DEC-2026-12-22-12`), with the grid work Espen asked to proceed semi-autonomously across sessions (December 24, about 22:13 UTC). Merged since the 22:10 picture: #782 (the board), #783 (the grid simulator, MOD-grid 0.5.0, tier 2: an exploratory planning aid that books nothing) and #784 (option C, on Espen's label at 04:15 UTC: `DEC-2026-12-24-05`; BAAJA in every case, the clean standard charged on sales, C3A and CXA following MOD-energy 0.4.0 after FY2040, CLI-1's window re-estimated by a labeled working assumption, +$128.1B). Booked: **FY2056 debt 102.589%**, FY2040 113.001%, FY2050 106.385% (one re-estimate row, #784). Espen's answers to #784's questions, lead session, December 25, just before the label: "1 and yes": offset option 1 (no offset now; the 1.6-point overshoot comes back at the next rightsizing) and the checkpoints reset to 113.001 and 106.385 (under `DEC-2026-12-05-14`). The scenario app was updated after #784 (version `1798172207-f2e7`).
+
+- **Open PRs:** this one (tier 1, the board).
+- **Merge queue:** the grid simulator's follow-up (Codex's five P2 findings on #783 fixed on `claude/grid-simulator` at `47c0b63`; the MOD-energy 0.4.0 comparison; a bills table), then the regional comparison note (`585e3828` on `claude/admiring-davinci-8h74jv`, `dossiers/clean-power/regional/` only), then a CLI-11 what-if on the simulator's coal dates (books nothing). Both grid sessions message the lead before each push.
+- **For the next rightsizing:** the overshoot (2.6 points over the 100% goal). Offset options as #784 listed them: the six reserve trims (about -1.9), a further quarter point of the AGI surtax from FY2037 (about -0.9; B3's yearly path is now 10.0% in FY2039, so check room under the guard on the household model), or both (about -2.8). The grid simulator sits near MOD-energy's slow case (clean share 66% / 87% in 2035 / 2040; about $95B of standard payments in calendar 2031-39), so the booked central case may overstate debt: slow building means more payments and fewer credits.
+- **Active sessions:** the lead; the reviewer `session_01UQzgBuPoDymqdvAZZ3MDQ9` (about 260,000 tokens). Espen's own: the regional grid session `session_01UQzgBv5h5KpyDPdK7Ljbza` (about 198,000) and the grid simulator `session_01UQzgBt22G3bVFU8Xsrtpev` (about 310,000). Finished, for Espen to archive: the option C worker `session_01UQzgBtGdqUkyBaSXdJwsoF` (#784), the former lead `session_01UQzgBumnotfzTNdzBWwfpa` and the former reviewer `session_01UQzgBx2n1nDrKJjmRwkBP9`, as well as those listed in the 21:10 handoff below.
+- **Scheduled:** the lead's safety net `trig_01JRqEPFRFgMDKoyxz8iDJPh` (one-shot, December 25 at 06:07 UTC, re-armed every three hours); the reviewer's task `trig_017ZQjwaJrXxB1TqbZ9g6QoV`. Disabled or fired, never deleted: `trig_01WTGYupqqRyMqB44iqtGVqB` (the former reviewer's), `trig_01PtjyVVZxfPCq5Tz5RmhPeA`, `trig_01ABLeoTfnMAQxzdkBpck6SM`, and those listed in the handoff below.
+- **Waiting on Espen:** nothing.
+- **Session cap:** three Claude sessions working at once, not counting Espen's own.
+
+**Owed, in order** (replaces the 22:10 list below):
+1. **The grid tools** in the merge-queue order above.
+2. **The climate clean-up's end:** the lead's record fixes for `DEC-2026-12-22-11` (a) to (e) in a decision PR, then #769's leftovers (as listed under December 24, 05:20).
+3. **The farm bill's small items**, as item 5 of the 21:10 handoff.
+4. **The brief's pin** (`10954d2`), then December 23's items 2 and 4 to 8. After each booking, update the scenario app.
+5. **The next rightsizing** brings FY2056 debt back under 100% (above).
 
 ### Lead picture: December 24, about 22:10 UTC
 
@@ -287,6 +306,7 @@ The page artifacts are owned by Espen's account; a new lead can republish them.
 - `charter/rules-in-force.md` has a 1,200-word limit; keep decision-status notes short.
 
 **Former standing sessions** (the most recent; earlier ones are in this file's Git history):
+- Reviewer `session_01UQzgBx2n1nDrKJjmRwkBP9`: December 21-24, PRs to #782; its task `trig_01WTGYupqqRyMqB44iqtGVqB` is disabled, not deleted. No change requests left open.
 - Lead `session_01UQzgBumnotfzTNdzBWwfpa`: December 24. It covered #769 to #780 (see the December 24, 21:10 UTC handoff) and two scenario-app updates. It handed over at about 520,000 tokens.
 - Lead `session_01UQzgBt7p1foZdUrZ5ksnYp`: December 21-23. It covered the Corps follow-ups, the December 22 decisions (#749, #752), the climate bookings (#753), the household-explorer fixes (#754-#756), the climate clean-up steps 1-4 (#758, #761-#764, #768, #769), the regional grid decisions (#760), the SNAP allowance check (#765, #766), the farm bill's start and this handoff (#771). It handed over at about 570,000 tokens.
 - Reviewer `session_01UQzgBtdmKhRavHEwVMhnry`: PRs #733 to #745, December 20-21 (handed over December 21 at about 08:08 UTC, at about 488,000 tokens; its task `trig_014rRWgLtSMYoGbA8qWkqSHP` is disabled; no outstanding change requests).
