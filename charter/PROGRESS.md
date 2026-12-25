@@ -2,7 +2,7 @@
 
 Role: the live status of the plan (`charter/PLAN.md`, section 6): who is working, what is in motion, where each dossier stands, what comes next, known gaps and open questions for Espen. Only the lead edits it, folding in the "For the board" notes from workers' PRs (`DEC-2026-11-12-03`). Status: current. It holds no history: finished work is in Git and the PRs, decisions are in `charter/decisions.md`, and rules are in `charter/STANDARDS.md`.
 
-Updated December 25, 2026, about 06:50 UTC, by the Claude lead `session_01UQzgBxEPmNq4Ejm5XtCp9G` (lead picture below). The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
+Updated December 25, 2026, about 09:15 UTC, by the Claude lead `session_01UQzgBxEPmNq4Ejm5XtCp9G` (lead picture below). The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
 
 ## Standing sessions
 
@@ -11,6 +11,26 @@ Updated December 25, 2026, about 06:50 UTC, by the Claude lead `session_01UQzgBx
 | Lead | `session_01UQzgBxEPmNq4Ejm5XtCp9G` (started by the outgoing lead; Most capable) | Project 2050: lead | December 24, about 21:10 UTC (handover from `session_01UQzgBumnotfzTNdzBWwfpa`, #781) |
 | Reviewer | `session_01UQzgBuPoDymqdvAZZ3MDQ9` | Project 2050: reviewer | December 24, about 22:07 UTC (handover from `session_01UQzgBx2n1nDrKJjmRwkBP9` at about 511,000 tokens); task `trig_017ZQjwaJrXxB1TqbZ9g6QoV` (minute 32, every three hours) |
 | Strategy | none live (`session_01UQzgBuA3EdnR7Dx4kUq1un` is archived) | | |
+
+### Lead picture: December 25, about 09:15 UTC
+
+**Where we are:** as at 06:50 below. Merged since: #789 (the board), #790 (the grid simulator's follow-up, MOD-grid 0.5.1: Codex's five #783 findings answered, the comparison with MOD-energy 0.4.0, the new regional bills table) and #791 (memo 11, `dossiers/clean-power/memos/11-coal-closing-dates.md`: options for spreading coal closures over the 2030s; books nothing). The grid work Espen asked for on December 24 is merged. Booked, unchanged: FY2056 debt 102.589%. The debt rule in force reads about 102.6% until the next rightsizing, plus AI items (`DEC-2026-12-25-01`).
+
+- **Open PRs:** this one (tier 1, the board).
+- **Waiting on Espen (memo 11, put to them in the regional grid session and the lead session on December 25):**
+  1. the option: A as decided, **B recommended** (closing dates spread over 2033-39 as the condition for `CLI-11.07`'s refinancing loans; about $0.14B, up to $0.85B, inside the $0.25B booked; about 0.0 point of FY2056 debt), C (B plus a falling cap on each owner) or D (B plus closing payments to private owners, $2-8B);
+  2. whether plants that switch to gas qualify, for the coal equipment they shut (recommended yes);
+  3. whether to keep the CLI-11 row's growth after FY2040, labeled for later refinery and gas plant closures (recommended keep; removing it is about -0.02 point).
+  When Espen answers, the lead records it as a DEC entry in Espen's own words in a tier-3 PR (amending `CLI-11.07` if B, C or D).
+- **Active sessions:** the lead (about 460,000 tokens: hand over before 600,000); the reviewer `session_01UQzgBuPoDymqdvAZZ3MDQ9`. Espen's own: the regional grid session `session_01UQzgBv5h5KpyDPdK7Ljbza` and the grid simulator `session_01UQzgBt22G3bVFU8Xsrtpev`. Finished, for Espen to archive: as listed at 06:50.
+- **Scheduled:** the lead's safety net (one-shot, re-armed every three hours); the reviewer's task `trig_017ZQjwaJrXxB1TqbZ9g6QoV`. Disabled or fired, never deleted: `trig_014SdwPCpdNkUrModA59UbGc` and those listed below.
+
+**Owed, in order** (replaces the 06:50 list below):
+1. **Memo 11's answers** (above), when Espen gives them.
+2. **#769's leftovers** (as listed under December 24, 05:20).
+3. **The farm bill's small items**, as item 5 of the 21:10 handoff.
+4. **The brief's pin** (`10954d2`), then December 23's items 2 and 4 to 8. After each booking, update the scenario app.
+5. **The next rightsizing** brings FY2056 debt back under 100%.
 
 ### Lead picture: December 25, about 06:50 UTC
 
