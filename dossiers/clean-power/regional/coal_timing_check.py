@@ -64,9 +64,13 @@ def main():
         return r[2040], r[2056]
 
     d0 = debt({})
+    row = next(r for r in old['rows'] if r['id'] == 'CLI-11')
+    bk = {y: row['gf'].get(str(y), 0.0) for y in LAST}      # the booked row: after FY2040 it grows with GDP, it does not run out
+    t = lambda k, a, z: sum(k[y] for y in range(a, z + 1))  # noqa: E731
     print(f'plant workers moved: {PLANT:,}; booked debt {d0[0]:.3f}, {d0[1]:.3f}')
-    print('| Case | Workers 2030-34 | 2035-37 | 2038-40 | Cost FY2030-39 | FY2040 | FY2041 | FY2042-50 | Peak | Debt FY2040, FY2056 (points) |')
-    cases = [('booked', BOOKED)] + [(f'{n}, last closures {"in 2040" if late else "over 2038-40"}', profile(mv, late))
+    print(f'the booked row: FY2030-39 {t(bk, 2030, 2039):.1f}, FY2040 {bk[2040]:.2f}, FY2041-50 {t(bk, 2041, 2050):.1f}, FY2030-50 {t(bk, 2030, 2050):.1f}, FY2051-56 {t(bk, 2051, 2056):.1f}')
+    print('| Case | Workers 2030-34 | 2035-37 | 2038-40 | Cost FY2030-39 | FY2040 | FY2041 | FY2042-50 | FY2030-50 | Peak | Debt FY2040, FY2056 (points): timing alone | replacing the booked row |')
+    cases = [('booked closure years', BOOKED)] + [(f'{n}, last closures {"in 2040" if late else "over 2038-40"}', profile(mv, late))
                                     for n, mv in (('plant workers move', PLANT), ('plants and mines move', 70000)) for late in (False, True)]
     for name, p in cases:
         assert abs(sum(p.values()) - sum(BOOKED.values())) < 1
@@ -74,9 +78,10 @@ def main():
         n = lambda a, z: sum(p[y] for y in range(a, z + 1))  # noqa: E731
         s = lambda a, z: sum(k[y] for y in range(a, z + 1))  # noqa: E731
         q = debt({y: k[y] - base[y] for y in LAST})
+        q2 = debt({y: k[y] - bk[y] for y in LAST})
         top = max(k, key=k.get)
-        print(f'| {name} | {n(2030, 2034):,.0f} | {n(2035, 2037):,.0f} | {n(2038, 2040):,.0f} | {s(2030, 2039):.1f} | {k[2040]:.1f} | {k[2041]:.1f} | {s(2042, 2050):.1f} '
-              f'| {k[top]:.1f} in {top} | {q[0] - d0[0]:+.3f}, {q[1] - d0[1]:+.3f} |')
+        print(f'| {name} | {n(2030, 2034):,.0f} | {n(2035, 2037):,.0f} | {n(2038, 2040):,.0f} | {s(2030, 2039):.1f} | {k[2040]:.1f} | {k[2041]:.1f} | {s(2042, 2050):.1f} | {s(2030, 2050):.1f} '
+              f'| {k[top]:.1f} in {top} | {q[0] - d0[0]:+.3f}, {q[1] - d0[1]:+.3f} | {q2[0] - d0[0]:+.3f}, {q2[1] - d0[1]:+.3f} |')
 
 
 if __name__ == '__main__':
