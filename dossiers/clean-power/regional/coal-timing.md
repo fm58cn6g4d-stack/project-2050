@@ -4,17 +4,18 @@ Role: a test of when the help in `CLI-11` is needed, using the grid simulator's 
 
 ## In brief
 
-- **The cost and the debt barely move.** These closures cost about $15.5 billion over FY2030-50 as booked, and $16 billion to $17 billion if plants close when the simulator says. More of it falls after FY2039. Debt in 2056 changes by less than 0.01 point.
+- **The cost and the debt barely move.** These closures cost about $15.5 billion over FY2030-50 on the budget's closure years, and $16 billion to $17 billion on the simulator's. More of it falls after FY2039. Debt in 2056 changes by less than 0.01 point.
+- **The budget already holds more than either.** Its row carries about $23.5 billion over FY2030-50, because it keeps growing with the economy after FY2040 although the closures end. Replacing the row with the costs here would lower 2056 debt by about 0.02 point in every case.
 - **The timing moves a lot.** As booked, 85% of covered workers lose their jobs in 2030-34. On the simulator's dates it is 26% to 59%, and 33% to 65% lose them in 2038-40.
 - **The main risk is a rush at the end, not the money.** In the simulator 93 GW of coal, two thirds of what is open in 2030, closes in the last three years before the 2040 limit. Offices and training programs sized for a steady flow would face it all at once.
 
 ## Results
 
-Everything but the closure year stays as booked: 82,000 workers over 2030-40, and the same pay, take-up and place payments. $ billion, each year's dollars.
+Everything but the closure year follows the budget's assumptions: 82,000 workers over 2030-40, and the same pay, take-up and place payments. $ billion, each year's dollars.
 
 | Case | Workers, 2030-34 | 2035-37 | 2038-40 | Cost, FY2030-39 | FY2040 | FY2041 | Peak year |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Booked | 70,000 | 6,000 | 6,000 | 13.6 | 0.7 | 0.5 | 2.2 in 2034 |
+| The budget's closure years | 70,000 | 6,000 | 6,000 | 13.6 | 0.7 | 0.5 | 2.2 in 2034 |
 | Plant workers move; last closures spread over 2038-40 | 48,000 | 7,000 | 27,000 | 11.3 | 1.6 | 1.1 | 1.6 in 2040 |
 | Plant workers move; last closures all in 2040 | 48,000 | 7,000 | 27,000 | 10.0 | 2.0 | 1.8 | 2.0 in 2040 |
 | Plant and mine workers move; spread over 2038-40 | 22,000 | 8,000 | 53,000 | 8.4 | 2.8 | 1.9 | 2.8 in 2040 |
@@ -22,7 +23,14 @@ Everything but the closure year stays as booked: 82,000 workers over 2030-40, an
 
 **Which case is likelier.** The plant-worker cases. Mines lose work when plants burn less coal, not when they close. In the simulator most coal plants left in 2035 run little, so mine jobs would still go early.
 
-**After 2040.** The booked row keeps growing with the economy from about $0.7 billion in FY2040. That is about $8.5 billion over FY2041-50. The late cases cost $3 billion to $8 billion over the same years. So late closures don't call for new money there.
+**After 2040.** The booked row grows with the economy from about $0.7 billion in FY2040: $8.8 billion over FY2041-50, and $7.0 billion more by FY2056. The costs here run out by 2050: $1 billion over FY2041-50 on the budget's closure years, and $3 billion to $8 billion on the simulator's. So late closures need no new money.
+
+| Change in debt, points of GDP | FY2040 | FY2056 |
+| --- | ---: | ---: |
+| Closure years alone, the booked tail kept | −0.004 to −0.014 | −0.001 to −0.003 |
+| These costs in place of the booked row | −0.005 to −0.015 | −0.023 to −0.024 |
+
+The second line isn't a saving to count on. The booked tail may stand for closures after 2040, such as refineries and gas plants, that aren't modeled here.
 
 ## What it suggests
 
