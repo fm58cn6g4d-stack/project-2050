@@ -8,10 +8,10 @@ Role: one list of every finding the project's reviews have raised, with its stat
 | --- | ---: |
 | done | 458 |
 | owed, small | 17 |
-| owed, needs a booking | 19 |
+| owed, needs a booking | 18 |
 | owed, needs Espen | 6 |
 | owed, work item | 37 |
-| deferred on purpose | 20 |
+| deferred on purpose | 21 |
 | rejected | 6 |
 | **Total** | **563** |
 
@@ -44,8 +44,7 @@ Role: one list of every finding the project's reviews have raised, with its stat
 - RF-046, work item: `models/toolkit.csv` keeps each model's history in its notes column, against "canonical files carry no history"
 - RF-047, work item: A table of booked FY2040 dollars by specification level (L1/L2/L3)
 
-**Clean power and the energy model** (5)
-- RF-052, needs a booking: The results of record credit the public builder's lines from 2029-32, about a point of 2035 clean power and part of the $163B of standard payments
+**Clean power and the energy model** (4)
 - RF-054, work item: Berkeley Lab's June 2026 data-center report is not in the library or the clean-power register
 - RF-055, work item: The "+10-35% throughput" figures have no source; needed before an interconnection lever
 - RF-056, work item: The energy model's results of record carry no version header
@@ -231,7 +230,7 @@ Role: one list of every finding the project's reviews have raised, with its stat
 | ID | Source | Finding | Size | Status | Where handled |
 | --- | --- | --- | --- | --- | --- |
 | RF-051 | Part 2, items 1-5 | Siting counted twice; productivity only from 2030; old data-center path; the builder's lines credited early; next year's peak | defect | done | MOD-energy 0.2.1 (54a4924), merged with the demand world in #595 |
-| RF-052 | Part 2, "found in the results of record" | The results of record credit the public builder's lines from 2029-32, about a point of 2035 clean power and part of the $163B of standard payments | defect | owed, needs a booking | `DEC-2026-12-04-48`; booked with R07-R17 (`DEC-2026-12-04-27`) |
+| RF-052 | Part 2, "found in the results of record" | The results of record credit the public builder's lines from 2029-32, about a point of 2035 clean power and part of the $163B of standard payments | defect | deferred on purpose | `DEC-2026-12-04-48`: deferred to the demand-responsive replacement, not booked with R07-R17 (`DEC-2026-12-22-11` (d), `DEC-2026-12-25-02`). The replacement came with MOD-energy 0.4.0 (#784): the decided set's builder starts in 2030 with its first lines in 2037, and C3A follows the model; closing this row is left to the ledger's next update |
 | RF-053 | Part 2, "found in the results of record" | The base engine adds about 100 GW of batteries in 2026 (about 20 GW is being built), raising costs and prices from the first year | defect | done | MOD-energy 0.3.0 counts 59 GW of existing plants the reserve left out (`dossiers/clean-power/regional/storage.md`, #767); rebooked in the same PR |
 | RF-054 | Part 2, item 3 | Berkeley Lab's June 2026 data-center report is not in the library or the clean-power register | nit | owed, work item | A catalog entry and an evidence row (part "For the board", next) |
 | RF-055 | Part 3, "regional interconnection reforms" | The "+10-35% throughput" figures have no source; needed before an interconnection lever | defect | owed, work item | Faster interconnection is a plan goal (`DEC-2026-12-04-47`); the sourcing is not scheduled |
