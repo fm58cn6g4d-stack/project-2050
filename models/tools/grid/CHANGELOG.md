@@ -2,9 +2,9 @@
 
 Role: the version history of `MOD-grid`, newest first. Status: current.
 
-## 0.5.0 (2026-12-24)
+## 0.5.0 (2026-12-25)
 
-All runs redone, because the clean standard and state standards were charged on all the power the grid carries instead of on sales, which are 7.9% lower. That had made the standard's payments more than twice too high, and the plan too clean after 2040. Also added: a page on every power source and tool, ten runs of sources the plan holds low or leaves out, and what a new clean source would have to cost.
+All runs redone, because the clean standard and state standards were charged on all the power the grid carries instead of on sales, which are 7.9% lower. That had made the standard's payments more than twice too high, and the plan too clean after 2040. Also added: a page on every power source and tool, ten runs of sources the plan holds low or leaves out, what a new clean source would have to cost, and the regional check's electric bills. The plan's payments over 2031-39 fell from $204 billion to about $95 billion, and its 2050 clean share from 95% to 93%.
 
 ## 0.4.0 (2026-12-24)
 

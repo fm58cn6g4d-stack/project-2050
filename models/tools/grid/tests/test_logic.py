@@ -67,10 +67,10 @@ def saved():
     for n, d in D.items():
         sn = d['setting'].get('sens') or {}; a_ = lambda k: float(w.ROWS[k][sn.get(k, 'value')] or w.ROWS[k]['value'])
         for y in [q for q in Y if str(q) in d['out']]:
-            o = d['out'][str(y)]; nu = np.array(o['add']['nuclear'], float); law += [(n, y, ZS[i]) for i in np.where((w.NUCOK == 0) & (nu > 1))[0]]; nz += NZ
+            o = d['out'][str(y)]; nu = np.array(o['add']['nuclear'], float); law += [(n, y, ZS[i]) for i in np.where((w.NUCOK == 0) & (nu > 1))[0] if n != 'plan~add=openstates']; nz += NZ
             top = np.maximum(w.WINDTOP, a_('wind_zone_start_mw'))*(1+a_('wind_zone_growth'))**max(0, y-2025)*o['step']; e = np.array(o['add']['wind'], float)-np.maximum(top-np.array(o['arrive']['wind'], float), 0)
             if e.max() > fast: fast = float(e.max()); worst_ = f'{n} {y} {ZS[int(e.argmax())]}'
-    check('No reactor is built where state law blocks it', not law, f'{int((w.NUCOK == 0).sum())} zones closed to new reactors' if not law else str(law[:3]))
+    check('No reactor is built where state law blocks it', not law, f'{int((w.NUCOK == 0).sum())} zones closed to new reactors, except in the one test that lifts those laws' if not law else str(law[:3]))
     check('No area builds wind faster than it could grow', fast < 5, f'{nz:,} zone-years checked against each zone’s own best year' if fast < 5 else f'{fast:.0f} MW over: {worst_}')
     C = D.get('current'); P = D.get('plan'); start_ = dict(staffing=2027, credits=2029, price=2031, ces=2031, pps=2030, ccs45q=2030, gridlaw=2030, queue=2032, largeload=2030, utilrules=2029, gridmoney=2030, builder=2032, delivery=2027, vehicles=2027, heat=2027, wx=2027, refi=2029); bad = []; first = []
     for k, y0 in start_.items():
