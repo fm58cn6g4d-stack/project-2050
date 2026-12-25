@@ -2,7 +2,7 @@
 
 Role: the live status of the plan (`charter/PLAN.md`, section 6): who is working, what is in motion, where each dossier stands, what comes next, known gaps and open questions for Espen. Only the lead edits it, folding in the "For the board" notes from workers' PRs (`DEC-2026-11-12-03`). Status: current. It holds no history: finished work is in Git and the PRs, decisions are in `charter/decisions.md`, and rules are in `charter/STANDARDS.md`.
 
-Updated December 25, 2026, about 04:30 UTC, by the Claude lead `session_01UQzgBxEPmNq4Ejm5XtCp9G` (lead picture below). The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
+Updated December 25, 2026, about 06:50 UTC, by the Claude lead `session_01UQzgBxEPmNq4Ejm5XtCp9G` (lead picture below). The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
 
 ## Standing sessions
 
@@ -11,6 +11,26 @@ Updated December 25, 2026, about 04:30 UTC, by the Claude lead `session_01UQzgBx
 | Lead | `session_01UQzgBxEPmNq4Ejm5XtCp9G` (started by the outgoing lead; Most capable) | Project 2050: lead | December 24, about 21:10 UTC (handover from `session_01UQzgBumnotfzTNdzBWwfpa`, #781) |
 | Reviewer | `session_01UQzgBuPoDymqdvAZZ3MDQ9` | Project 2050: reviewer | December 24, about 22:07 UTC (handover from `session_01UQzgBx2n1nDrKJjmRwkBP9` at about 511,000 tokens); task `trig_017ZQjwaJrXxB1TqbZ9g6QoV` (minute 32, every three hours) |
 | Strategy | none live (`session_01UQzgBuA3EdnR7Dx4kUq1un` is archived) | | |
+
+### Lead picture: December 25, about 06:50 UTC
+
+**Where we are:** as at 04:30 below. Merged since: #785 (the board), #786 (the regional comparison of MOD-energy 0.4.0 with MOD-grid 0.5.0, the regional bills on 0.4.0, and a CLI-11 what-if on the simulator's coal closure dates; books nothing), #788 (its Codex fix) and #787 (on Espen's label, 06:45 UTC: `DEC-2026-12-25-01` records Espen's "1 and yes" to #784, and the debt rule in force now reads about 102.6% until the next rightsizing; `DEC-2026-12-25-02` makes `DEC-2026-12-22-11`'s record fixes (a) to (e), with (e) overtaken by `DEC-2026-12-24-05`). Booked, unchanged: FY2056 debt 102.589%.
+
+- **Open PRs:** this one (tier 1, the board).
+- **Merge queue:** the grid simulator's follow-up (`claude/grid-simulator`, Codex's #783 fixes and the MOD-energy 0.4.0 comparison), waiting on Espen's go-ahead in that session; then a small PR copying the new regional bills table onto the simulator's page.
+- **For the next climate booking:** the booked CLI-11 row keeps growing with GDP after FY2040 (about $16B over FY2041-56; $23.5B over FY2030-50 against $15.5B for the booked closures), though the booked closures end in 2040 (#788). Decide whether that tail is meant to cover later closures. On the simulator's later closure dates, 33-65% of covered workers lose their jobs in 2038-40, against 7% as booked (#786): CLI-11's help may need to scale up in the late 2030s.
+- **For the ledger's next update:** RF-052 can likely close (#784 met `DEC-2026-12-04-48`'s trigger), including that decision's second half on financing against outcome timelines.
+- **Rules-in-force page:** at its 1,200-word limit since #787; the next status row needs a trim first.
+- **Active sessions:** the lead; the reviewer `session_01UQzgBuPoDymqdvAZZ3MDQ9`. Espen's own: the regional grid session `session_01UQzgBv5h5KpyDPdK7Ljbza` and the grid simulator `session_01UQzgBt22G3bVFU8Xsrtpev` (about 395,000 tokens). Finished, for Espen to archive: the decision worker `session_01UQzgBvUDfVmyeF7F5Ta7Bz` (#787), the option C worker `session_01UQzgBtGdqUkyBaSXdJwsoF` (#784), the former lead `session_01UQzgBumnotfzTNdzBWwfpa`, the former reviewer `session_01UQzgBx2n1nDrKJjmRwkBP9`, and those listed in the 21:10 handoff below.
+- **Scheduled:** the lead's safety net `trig_014SdwPCpdNkUrModA59UbGc` (one-shot, 09:09 UTC, re-armed every three hours); the reviewer's task `trig_017ZQjwaJrXxB1TqbZ9g6QoV`. Disabled or fired, never deleted: `trig_01JRqEPFRFgMDKoyxz8iDJPh` and those listed below.
+- **Waiting on Espen:** the go-ahead for the simulator's follow-up PR, in that session.
+
+**Owed, in order** (replaces the 04:30 list below):
+1. **The grid tools:** the simulator's follow-up, then the bills table on its page.
+2. **#769's leftovers** (as listed under December 24, 05:20), now that `DEC-2026-12-22-11`'s record fixes are done.
+3. **The farm bill's small items**, as item 5 of the 21:10 handoff.
+4. **The brief's pin** (`10954d2`), then December 23's items 2 and 4 to 8. After each booking, update the scenario app.
+5. **The next rightsizing** brings FY2056 debt back under 100%, and settles the CLI-11 tail question above.
 
 ### Lead picture: December 25, about 04:30 UTC
 
