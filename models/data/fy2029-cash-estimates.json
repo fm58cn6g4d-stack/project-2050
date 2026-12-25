@@ -6580,7 +6580,7 @@
     "models/data/inputs/fiscal-profiles.csv": "19999e170831471c56fe6a9aefa89d2144be8a78521932c020850c98a0804660",
     "models/data/inputs/fiscal-years.csv": "0161df7dddac390b805592c8ce31dd95deae614a2820f0a871505bb2ca4f75b6",
     "models/data/inputs/ledger-bills.csv": "e870827685be502e593b860f2bde3140cefa04d41a8cf6b613843b2cb068a3c7",
-    "models/data/recovery-budget.json": "b05acdf4384e24b24d2b0d4df9e6a13f0bb15593e552ce924ef6fb799f23bdb9",
+    "models/data/recovery-budget.json": "16f20c4f693935354844874cced3de553d73c428a1d7cd22e57f2f178e1d560c",
     "models/tools/budget/engine/fiscal-model.py": "0798a557799d55934263ef3653cdc82b8f8754fc80c71cfcf92965b46b6d7ed2",
     "models/tools/budget/engine/fiscal-profiles.py": "fc33a46ecb2ddeeb6e4d5ec74089ea7f9526e5da21702518f0eebd0959a9343d",
     "models/tools/health-coverage/inputs.csv": "f350438f88a2fffa6becf104bc55e048e7cf1a54e8c35f0539ebe0b7e3d12192",
