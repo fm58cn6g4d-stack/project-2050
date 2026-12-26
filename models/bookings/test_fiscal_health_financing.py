@@ -123,10 +123,10 @@ DEC22_FY2040 = 0.02
 # (C3A, net of CXA) fall to about $15B over FY2030-39 and nothing from FY2035, and CLI-1's window takes BAAJA's added credits
 # (+$128B; cli1_tail.py window_reestimate()); CLI-4R and CLI-1R1 a little lower. +$23.2B in FY2040
 OPTC_FY2040 = 23.19
-# MOD-energy 0.5.0 (coal owners decide, no one acts before the law, factories grow by degrees): more of the clean standard's payments (C3A, net of CXA, about $41B over
+# MOD-energy 0.5.0 (coal owners decide, no one acts before the law, factories grow by degrees): more of the clean standard's payments (C3A, net of CXA, about $42B over
 # FY2030-39), a little less CLI-1, and CLI-1R1's credits re-run; the change in the plan's primary balance, fiscal-paths.csv
-E050_FY2040 = -1.19
-E050 = {2030: -7.46, 2031: -0.09, 2032: -3.3, 2033: -5.03, 2034: -6.58, 2035: -4.86, 2036: -4.12, 2037: 0.67, 2038: -2.54, 2039: -2.22}
+E050_FY2040 = 0.92
+E050 = {2030: -7.46, 2031: -0.08, 2032: -3.33, 2033: -5.09, 2034: -6.71, 2035: -5.09, 2036: -4.1, 2037: 0.96, 2038: -2.6, 2039: -2.01}
 OPTC = {2030: 5.68, 2031: 6.84, 2032: 15.09, 2033: 24.23, 2034: 37.45, 2035: 34.0, 2036: 35.43, 2037: 32.99, 2038: 23.41, 2039: 26.99}
 DEC22 = {2030: 18.31, 2031: 0.88, 2032: 0.81, 2033: 0.78, 2034: 0.77, 2035: 0.75, 2036: 0.74, 2037: 0.74, 2038: 0.05, 2039: 0.03}
 EDU = {2030: 5.96, 2031: 21.01, 2032: 18.4, 2033: 40.64, 2034: 41.04, 2035: 27.38, 2036: 27.65, 2037: 28.19, 2038: 28.75, 2039: 29.35}   # by year (the fund's bridge grant carries its increase through FY2035)

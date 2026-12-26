@@ -93,8 +93,8 @@ Budget choice 3 (DEC-2026-11-08-05, `ASM-BILL-WINDOW`): plan totals and the D4 t
 
 | Vehicle | Bills | Window | Over its window ($B) | Ten years after it ($B) | FY2029 unpriced |
 | --- | --- | --- | --- | --- | --- |
-| R1 | 23 | FY2029-2038 | 3659 | 3532 | MOV-29 |
-| R2 | 36 | FY2030-2039 | 4541 | 5262 | none |
+| R1 | 23 | FY2029-2038 | 3659 | 3544 | MOV-29 |
+| R2 | 36 | FY2030-2039 | 4542 | 5262 | none |
 | R3 | 5 | FY2031-2040 | 593 | 431 | none |
 | FLOOR | 30 | FY2029-2038, FY2030-2039 | 15315 | 42011 | none |
 | APPROPS | 27 | FY2029-2038, FY2030-2039, FY2031-2040 | 639 | 956 | none |
@@ -107,7 +107,7 @@ The reconciliation bills, row by row. The Byrd rule bars a reconciliation bill f
 | CLI-11 | R1 | FY2029-2038 | 13.1 | 8.4 |
 | CLI-11R1 | R1 | FY2029-2038 | 1.6 | 0.0 |
 | CLI-1HC | R1 | FY2029-2038 | 3.0 | 0.0 |
-| CLI-1R1 | R1 | FY2029-2038 | 8.1 | 0.0 |
+| CLI-1R1 | R1 | FY2029-2038 | 8.1 | 11.2 |
 | CLI-5H | R1 | FY2029-2038 | 0.0 | 97.8 |
 | CLI-5H1 | R1 | FY2029-2038 | 8.0 | 0.0 |
 | CLI-5L | R1 | FY2029-2038 | 5.4 | 20.4 |
@@ -127,7 +127,7 @@ The reconciliation bills, row by row. The Byrd rule bars a reconciliation bill f
 | INC-5 | R1 | FY2029-2038 | 17.5 | 27.9 |
 | MOV-29 | R1 | FY2029-2038 | 265.0 | 0.0 (FY2029 unpriced) |
 | AI-9 | R2 | FY2030-2039 | 0.0 | 0.0 |
-| CLI-1 | R2 | FY2030-2039 | 870.6 | 138.8 |
+| CLI-1 | R2 | FY2030-2039 | 871.4 | 138.8 |
 | CLI-10 | R2 | FY2030-2039 | 60.0 | 0.0 |
 | CLI-10G | R2 | FY2030-2039 | 39.4 | 0.0 |
 | CLI-13A | R2 | FY2030-2039 | 30.8 | 38.3 |

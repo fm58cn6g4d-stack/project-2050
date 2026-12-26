@@ -293,5 +293,9 @@ def _kept(share):   # the decided set if owners kept this share of announced coa
 _w = [_kept(x / 10) for x in range(5, 10)]
 ok("factories: wind built by 2040 moves smoothly with the coal closings kept", max(abs(b - a) for a, b in zip(_w, _w[1:])) < 0.01 * _w[0], str([round(x, 1) for x in _w]))
 
+# --- switching coal units to gas: its capital reaches yearly power costs annualized, like every other build (Codex on #798)
+_src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "engine", "cfd-model.js"), encoding="utf-8").read()
+ok("gas switching: its capital cost is annualized before it joins yearly power costs", "capNew += nc.convCost * w.fcr" in _src)
+
 print(f"{len(fails)} FAILED: {fails}" if fails else "energy model: all passed")
 sys.exit(1 if fails else 0)

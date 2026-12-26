@@ -503,7 +503,7 @@ const CFD = (() => {
       if (CU) { // 0.5.0: each owner decides, in place of the fleet-wide rule above
         const held = retroQ.filter(c => !c.done).reduce((a, c) => a + c.coal, 0), P5 = known && pricePath ? [1, 2, 3, 4, 5].reduce((a, k) => a + (k === 1 ? 1 : cred) * pricePath(Math.min(Y1, y + k)), 0) / 5 : P;
         const nc = coalOwners(CU, CR, { y, d: dispatch(S, G, P5, w, y), P5, lam: S.cesL || 0, w, need: G * (1 + w.loadGrowth) / 8.76 * 1.5 * 1.13, firmBase: w.firmBase || 0, kNew: firmCost(cSt), rule: pol.standards && known ? CR.ruleYear : null, gasEnd: pol.gasEnd, refi: !!pol.coalRefi && y >= 2029, room: Math.max(0, S.coal - held) });
-        ret = nc.closed; S.ct += nc.converted; capNew += nc.convCost; coalLog = nc; const mx = coalMix(); S.coalF = mx ? mx / coalMix0 : 1; }
+        ret = nc.closed; S.ct += nc.converted; capNew += nc.convCost * w.fcr; coalLog = nc; const mx = coalMix(); S.coalF = mx ? mx / coalMix0 : 1; }
       ret = Math.min(S.coal, ret); S.coal -= ret;
       // Project 2050 M4: capture retrofits. Each year, where the expected carbon price or 45Q covers the cost (retroEcon), owners start
       // (from the year `start`) retrofits on coal units still running (coal first, up to coalElig) and then on combined cycles, at most rate GW a year and cap GW

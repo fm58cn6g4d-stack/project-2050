@@ -210,7 +210,7 @@ def booking():
     # the ledger keeps a bill to $1 billion ($3B for the path's $2.6B), and the model scales the year shape to it;
     # the perm is fitted on the scaled FY2039 so that FY2040 is the model path's own $1.6B
     perms["CLI-4R"] = perm_for(F, B, rq[2039] * mid4 * 1000 / sum(years["CLI-4R"]), rq[2040], "gdp")
-    ledger["CLI-4R"] = (mid4, mid4, r(sum(window(rq_hi)) / 1000, 3))
+    ledger["CLI-4R"] = (mid4, mid4, r(sum(rq_hi[y] for y in W) / 1000, 3))
 
     tn = lambda d: sum(d.get(y, 0.0) for y in W) / 1000  # noqa: E731
     totals = dict(change_window=tn(P["change"]), change_fy2040=P["change"][2040],

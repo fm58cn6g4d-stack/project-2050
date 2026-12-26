@@ -116,7 +116,7 @@ class CleanPowerBooking(unittest.TestCase):
         self.assertEqual(float(bills["cost_mid"]), round(sum(years) / 1000, 3))
         self.assertEqual(float(bills["cost_lo"]), float(bills["cost_mid"]))     # no lower case is modeled
         self.assertEqual(float(bills["cost_hi"]), round(hi["fy2030_39"] / 1000, 3))
-        self.assertEqual(float(bills["cost_hi"]), 0.01)   # 0.009 before MOD-energy 0.5.0; 0.012 before MOD-energy 0.4.0 (BAAJA in every case; option C)
+        self.assertEqual(float(bills["cost_hi"]), 0.011)   # 0.009 before MOD-energy 0.5.0; 0.012 before MOD-energy 0.4.0 (BAAJA in every case; option C)
 
     def test_cli5_general_fund_residual_positive(self):
         """CLI-5's general-fund residual (its booked path, after the transition share's financing) is positive in every

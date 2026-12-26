@@ -4,8 +4,8 @@ Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"
 
 ## 0.38.0 (2026-12-25)
 
-The energy model's owners' decisions (MOD-energy 0.5.0): C3A, the standard's payments, $41.4B over FY2030-39 (was $15.1B) and none from FY2037, with its offset CXA; CLI-1's window $13.9B lower and its tail $39.4B in FY2040 (was $40.5B); PH-3's hold $19.7B (was $20.8B); CLI-4R $0.90B in FY2040; CLI-1R1 $8.1B (was $10.0B). No code or interface change.
-- **Results:** the plan's FY2056 debt 102.49% of GDP (was 102.59%), FY2040 112.92% (113.00%), FY2050 106.29% (106.39%); the FY2040 deficit -$3.0B, to $2,063.4B.
+The energy model's owners' decisions (MOD-energy 0.5.0): C3A, the standard's payments, $42.4B over FY2030-39 (was $15.1B) and none from FY2037, with its offset CXA; CLI-1's window $13.1B lower and its tail $39.4B in FY2040 (was $40.5B); PH-3's hold $19.2B (was $20.8B); CLI-4R $0.90B in FY2040; CLI-1R1 $8.1B (was $10.0B), and now $2.1B in FY2040 and $9.1B over FY2041-47 (`fiscal-after.csv`). No code or interface change.
+- **Results:** the plan's FY2056 debt 102.51% of GDP (was 102.59%), FY2040 112.92% (113.00%), FY2050 106.31% (106.39%); the FY2040 deficit -$0.8B, to $2,065.6B.
 
 ## 0.37.0 (2026-12-25)
 

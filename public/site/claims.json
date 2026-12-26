@@ -2554,7 +2554,7 @@
      "year": "2040"
     },
     "column": "debt_public_pct_gdp",
-    "value": "112.91544356598672"
+    "value": "112.92012585610142"
    },
    "used_in": [
     "scene-money",
@@ -2575,7 +2575,7 @@
      "year": "2050"
     },
     "column": "debt_public_pct_gdp",
-    "value": "106.28814815280066"
+    "value": "106.30893939017633"
    },
    "used_in": [
     "scene-money",
@@ -2595,7 +2595,7 @@
      "year": "2056"
     },
     "column": "debt_public_pct_gdp",
-    "value": "102.48783763949105"
+    "value": "102.50941126217761"
    },
    "used_in": [
     "scene-money",
@@ -2657,7 +2657,7 @@
      "year": "2030"
     },
     "column": "deficit_pct_gdp",
-    "value": "5.96144229683695"
+    "value": "5.961439570511953"
    },
    "used_in": [
     "scene-money",
@@ -2678,7 +2678,7 @@
      "year": "2040"
     },
     "column": "deficit_pct_gdp",
-    "value": "3.8093533243696416"
+    "value": "3.8133557571721686"
    },
    "used_in": [
     "scene-money",
@@ -2698,7 +2698,7 @@
      "year": "2056"
     },
     "column": "deficit_pct_gdp",
-    "value": "2.8805772723736354"
+    "value": "2.8814420727915677"
    },
    "used_in": [
     "scene-money",
@@ -3084,7 +3084,7 @@
    "source": {
     "file": "models/data/whole-federal-budget.csv",
     "kind": "peak",
-    "detail": "{'scenario': 'booked_plan'}, column debt_public_pct_gdp, highest in 2029-2056: 113.22650375733147 in 2039"
+    "detail": "{'scenario': 'booked_plan'}, column debt_public_pct_gdp, highest in 2029-2056: 113.22720928708524 in 2039"
    },
    "used_in": [
     "plan lead"
@@ -3258,12 +3258,12 @@
    "n": 123,
    "kind": "output",
    "id": "hh-q3",
-   "figure": "+$10,524",
+   "figure": "+$10,523",
    "statement": "The middle fifth: net change a household a year, FY2030-39 average (household model, D3 scenario Q-G)",
    "source": {
     "file": "dossiers/foundations/fair-financing/notes/household-distribution.md",
     "kind": "table",
-    "detail": "section \"1. R05: earnings, disposable cash and resources, kept apart\", row Net (D3, scenario Q-G), column Q3 = +$10,524"
+    "detail": "section \"1. R05: earnings, disposable cash and resources, kept apart\", row Net (D3, scenario Q-G), column Q3 = +$10,523"
    },
    "used_in": [
     "plan households"
@@ -3320,12 +3320,12 @@
    "n": 126,
    "kind": "output",
    "id": "hh-q2",
-   "figure": "+$12,753",
+   "figure": "+$12,752",
    "statement": "The second fifth: net change a household a year, FY2030-39 average (household model, D3 scenario Q-G)",
    "source": {
     "file": "dossiers/foundations/fair-financing/notes/household-distribution.md",
     "kind": "table",
-    "detail": "section \"1. R05: earnings, disposable cash and resources, kept apart\", row Net (D3, scenario Q-G), column Q2 = +$12,753"
+    "detail": "section \"1. R05: earnings, disposable cash and resources, kept apart\", row Net (D3, scenario Q-G), column Q2 = +$12,752"
    },
    "used_in": [
     "plan households"
@@ -3350,12 +3350,12 @@
    "n": 128,
    "kind": "output",
    "id": "hh-q5",
-   "figure": "−$70,445",
+   "figure": "−$70,446",
    "statement": "The top fifth: net change a household a year, FY2030-39 average (household model, D3 scenario Q-G)",
    "source": {
     "file": "dossiers/foundations/fair-financing/notes/household-distribution.md",
     "kind": "table",
-    "detail": "section \"1. R05: earnings, disposable cash and resources, kept apart\", row Net (D3, scenario Q-G), column Q5 = −$70,445"
+    "detail": "section \"1. R05: earnings, disposable cash and resources, kept apart\", row Net (D3, scenario Q-G), column Q5 = −$70,446"
    },
    "used_in": [
     "plan households"
@@ -3404,7 +3404,7 @@
      "year": "2030"
     },
     "column": "debt_public_pct_gdp",
-    "value": "109.54829083816738"
+    "value": "109.54828811184238"
    },
    "used_in": [
     "plan budget"
@@ -3510,7 +3510,7 @@
      "year": "2040"
     },
     "column": "primary_spending_pct_gdp",
-    "value": "29.930590672862333"
+    "value": "29.93448603350627"
    },
    "used_in": [
     "plan budget"
@@ -3548,7 +3548,7 @@
      "year": "2040"
     },
     "column": "interest_pct_gdp",
-    "value": "4.393880584394279"
+    "value": "4.393987656552869"
    },
    "used_in": [
     "plan budget"
@@ -3596,7 +3596,7 @@
    "n": 142,
    "kind": "output",
    "id": "deficit-2040-bn",
-   "figure": "$2,063 billion",
+   "figure": "$2,066 billion",
    "statement": "The federal deficit in FY2040, nominal $B, the plan as booked (budget model)",
    "source": {
     "file": "models/data/whole-federal-budget.csv",
@@ -3605,7 +3605,7 @@
      "year": "2040"
     },
     "column": "deficit_bn",
-    "value": "2063.4124152113036"
+    "value": "2065.5804129874487"
    },
    "used_in": [
     "plan budget"
@@ -3642,7 +3642,7 @@
      "year": "2056"
     },
     "column": "funds_break_even_debt_pct_gdp",
-    "value": "118.80932775706509"
+    "value": "118.83094866574115"
    },
    "used_in": [
     "plan budget"

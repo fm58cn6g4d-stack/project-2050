@@ -4,7 +4,7 @@ Role: the price of Espen's climate answer 3 of December 22, 2026 (`climate-decis
 
 ## The answer
 
-*(December 25: repriced on MOD-energy 0.5.0. A quarter of 2029's builds: $12.6B over FY2030-39, of which $8.1B is booked, because the credits' ceiling in FY2038-39 absorbs $4.6B; half $20.0B; all $39.0B. A little more wind built early keeps earning credits into FY2037-39.)*
+*(December 26: repriced on MOD-energy 0.5.0, which replaces the table and the "one-time" reading below. A quarter of 2029's builds costs $12.5B over FY2030-39. Of that $8.1B is booked, because the credits' ceiling absorbs $4.5B in FY2038-39. **It no longer ends in FY2039:** $2.1B in FY2040 and $9.1B over FY2041-47, then nothing. The earlier credit gets a little more wind built early, about 7 GW more by 2032, and that wind keeps earning. Half of 2029's builds: $19.8B; all of them: $39.0B, over FY2030-39.)*
 
 *(December 23: repriced on MOD-energy 0.3.0, which counts 59 GW of existing plants the reserve had left out, so fewer batteries are built in 2029. The booked central case is $11.0B, was $11.5B; `climate-r1-booking.md`. The table below is the 0.2.3 run.)*
 
@@ -16,7 +16,7 @@ Role: the price of Espen's climate answer 3 of December 22, 2026 (`climate-decis
 | Narrower option: storage only (every 2029 build) | about $2B | about $0 | about +0.006 point |
 
 - **The central price, about $13B and +0.04 point, is at or below the December 17 guess** ($20-40B, about +0.1 point). The half case sits inside the guess. Only the outer bound is above it, so by the lead's test the narrower options weren't strictly needed; storage only is priced anyway, because the run was free.
-- **Almost all the money is paid in FY2030:** about $7B of the central $13B, from investment credits claimed on tax-year 2029 returns. The rest is wind's production credit, about $0.7B a year through FY2039, for the wind farms finished in 2029. Nothing continues past FY2039, so the cost is one-time and adds nothing to the permanent cost from FY2040.
+- *(On the 0.2.3 run; see December 26 above.)* **Almost all the money is paid in FY2030:** about $7B of the central $13B, from investment credits claimed on tax-year 2029 returns. The rest is wind's production credit, about $0.7B a year through FY2039, for the wind farms finished in 2029. Nothing continues past FY2039, so the cost is one-time and adds nothing to the permanent cost from FY2040.
 - **With today's booked 100.87% FY2056 debt,** the central case takes it to about 100.91%. That is past the about 100.9% Espen accepted (`DEC-2026-12-20-02`), as AI-10's queued +0.04 already is. So the booking needs Espen's OK to go further, or an offset (board owed item 3).
 
 **What the money buys, on this model: almost nothing measurable.** In every case the engine builds the same wind and solar in 2029-31 as without the earlier credit. Clean power in 2035 stays about 73%, and the 2035 cut stays about 42.7% below 2005. The engine builds about 66 GW of wind and solar in 2029 even without a credit (solar 289 to 337 GW, wind 196 to 214 GW), because grid access, not price, limits building there (`models/tools/energy/results.md:54`). So the credit lowers the cost of projects that are built anyway. The one visible effect is on bills: the credits are netted into prices, so 2030's average retail price is about 1% lower in the central case (14.15 to 14.01 cents a kWh, 2025 dollars), and about 4% lower in the outer bound.

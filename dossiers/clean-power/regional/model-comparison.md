@@ -4,7 +4,7 @@ Role: what the project's two power models agree on, where they differ and why, o
 
 Versions: the energy model is `MOD-energy` 0.4.0 (`models/tools/energy`); the grid simulator is `MOD-grid` 0.5.0 (`models/tools/grid`). Compare them again after each major update of either.
 
-> **Update, December 25, 2026.** `MOD-energy` 0.5.0 fixes the timing rule described in part 4: no one acts on the plan before it can be law, and coal owners decide plant by plant. Its central results are now 71% clean in 2035 and 94% in 2040, with 112 GW of coal open in 2035 and none in 2040, and $41 billion of payments under the standard over FY2030-39 (nominal). The figures below still compare 0.4.0 with `MOD-grid` 0.5.0; the comparison is due again when the simulator's next version is out.
+> **Update, December 25, 2026.** `MOD-energy` 0.5.0 fixes the timing rule described in part 4: no one acts on the plan before it can be law, and coal owners decide plant by plant. Its central results are now 71% clean in 2035 and 94% in 2040, with 112 GW of coal open in 2035 and none in 2040, and $42 billion of payments under the standard over FY2030-39 (nominal). The figures below still compare 0.4.0 with `MOD-grid` 0.5.0; the comparison is due again when the simulator's next version is out.
 
 ## In brief
 

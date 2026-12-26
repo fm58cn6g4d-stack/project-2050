@@ -64,7 +64,7 @@
    "file": "models/data/whole-federal-budget.csv"
   },
   "deficit-2040-bn": {
-   "figure": "$2,063 billion",
+   "figure": "$2,066 billion",
    "file": "models/data/whole-federal-budget.csv"
   },
   "deficit-2040-law": {
@@ -104,11 +104,11 @@
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q2": {
-   "figure": "+$12,753",
+   "figure": "+$12,752",
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q3": {
-   "figure": "+$10,524",
+   "figure": "+$10,523",
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q3-capital": {
@@ -144,7 +144,7 @@
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q5": {
-   "figure": "\u2212$70,445",
+   "figure": "\u2212$70,446",
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "int-2040": {
@@ -297,8 +297,8 @@
   "art/maya-sam-power.svg": "2a77ac79d23c5b631bbd59d2c09f8e1d2f74f9f619e2caf20add50ae89273377",
   "art/maya-sam-transit.svg": "2118b9d8e62d620e22829d450d57b79d552f99b3207c646e3a156dd8756477d7",
   "art/maya-sam-work.svg": "bfe0da8120053b6b34695120c5beb87d8b3442c2146f2bcd43b8c4814562c63a",
-  "claims.html": "ba999b9422182f087a4775c49a383969b026ce0a9b4d4b20c2ac7555efbb5568",
-  "claims.json": "66bc5102c2592ba936962e9b43706cf826cc79785278cf25de2a0371ca568624",
+  "claims.html": "fabb09bada9c522ee22feb6eb3a54d6aaef32eebf6673f3e350738a3d326e782",
+  "claims.json": "16b4fd130e832ba52c31ce40b51b382c61d95e85a9a5e4e27d8ee10e79a0bb63",
   "fonts/OFL-atkinson-hyperlegible.txt": "e137caeef2ff7c04fbf87078ad09cf3dcba8a3a58a4aa4e2f399d42c50bc4b18",
   "fonts/OFL-space-grotesk.txt": "18a4de52385f6b988782639d5d0cc1326e5a8c2de9a7f01d7b20d9aedcc60943",
   "fonts/atkinson-hyperlegible-latin-400-italic.woff2": "bc8825fd435d4aa8e31449937826d583a7daaae15a83832c91b38375131ebf08",
@@ -307,7 +307,7 @@
   "fonts/space-grotesk-latin-400-normal.woff2": "65fd17fcbd2e2f522940b5f67ead3d23329e02891aa5495e74d11a499c0b0673",
   "fonts/space-grotesk-latin-700-normal.woff2": "35f8aec56cfd5cbfdb03cc68733a54a0b05bb3617ffcd5fd332badc0b045ca55",
   "index.html": "e7cc239cda523aeac75243d412dae93917035dc5a14f92d29a4c0a77f64f9b09",
-  "plan.html": "52993997c1f231bb693fb528eb240f749424456aee8a262facbc64992af2a6f1",
+  "plan.html": "92b9d71e2d741784fcbe58ee0a46a390de529132736db8179df09cedee61faaa",
   "site.css": "7b8c6610291f1014697e4ace58ffc272b0b1c7da327ed49f3016e99e78025a26",
   "site.js": "edd18a7c304d674a0760ef1d4e5d372a91ddaee6cbd786dd920d9a89c76f8bfc",
   "toolkit.html": "91fdc3127bd28b5459f9eaa6ae07f8970380b27cc61cf10031c40453833489c5"
