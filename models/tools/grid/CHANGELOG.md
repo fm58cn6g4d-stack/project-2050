@@ -2,6 +2,19 @@
 
 Role: the version history of `MOD-grid`, newest first. Status: current.
 
+## 0.6.0 (2026-12-26)
+
+Espen, December 25: "treat each component of the energy future as a variable to simulate based on factors that affect it". Rates that were set in advance now come out of the simulation. All runs redone.
+
+- **Factories, crews, equipment and connection offices** grow when one more unit a year is worth more than the capacity to make it costs, and shrink when idle (`gridsim/industry.py`, `data/industries.csv`, `tests/test_industry.py`). This replaces fixed yearly growth in wind, solar, batteries, reactors and connections.
+- **Coal owners** have yearly odds of closing each unit, from its losses, age, size and owner, fitted to 2017-2025. This replaces a fixed tolerance for losses, which gave 45 GW of closings where 76 happened. The yearly limit on coal closings is gone.
+- **Demand, data centers and rooftop solar** respond to the price of power. Old gas and oil plants close when they don't earn their upkeep. Young technologies get cheaper as they are built.
+- **Connections** follow signed agreements, the share of them that gets built, and what upgrades cost.
+- **Assumptions tab:** eight whole sets of assumptions on both today's law and the plan, and each main one alone.
+- The comparison uses `MOD-energy` 0.5.0 (#798, not yet approved).
+
+Results for the plan, 0.5.1 to 0.6.0: clean share in 2035 from 66% to 75%, in 2040 from 87% to 90%, in 2050 93% in both; coal open in 2035 from 95 GW to 51; payments under the clean standard over 2031-39 from about $95 billion to $12 billion. Today's law in 2035: 57% in both, 57.5% now.
+
 ## 0.5.1 (2026-12-25)
 
 No run and no result of the main cases changed. Fixes from the review of #783: in the page's design mode, an old result clears when the design changes, gas plants already built can be removed (oldest first), and removing an existing plant saves its upkeep instead of its whole building cost (a plant the design itself added still comes off in full). A run that isn't fully solved can no longer be saved, a change to any committed input marks old runs as out of date, and the national demand files rebuild from named commits. A new check covers data centers that are waiting to connect. The comparison figures now come from `MOD-energy` 0.4.0, and the finding on the clean standard's payments compares them with the new booking (`DEC-2026-12-24-05`). The Bills tab has the regional check's new figures (#786).

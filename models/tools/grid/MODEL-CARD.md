@@ -1,6 +1,6 @@
 # Grid simulator: model card
 
-Role: the model card of `MOD-grid`, which shows how the plan's power policies work, together and apart, on a realistic U.S. grid from 2026 to 2050. It serves Espen's planning. Status: **exploratory** (a planning aid; not reviewed for release). It books nothing: no budget figure, result of record or dossier number comes from it, and the energy model (`MOD-energy`) stays the source for those. Owner: the Project 2050 lead session (Claude Code), through GitHub issues on this repository. Version: 0.5.1, see [`CHANGELOG.md`](CHANGELOG.md). Every output is analysis of the evidence, not an official score or a benefit determination.
+Role: the model card of `MOD-grid`, which shows how the plan's power policies work, together and apart, on a realistic U.S. grid from 2026 to 2050. It serves Espen's planning. Status: **exploratory** (a planning aid; not reviewed for release). It books nothing: no budget figure, result of record or dossier number comes from it, and the energy model (`MOD-energy`) stays the source for those. Owner: the Project 2050 lead session (Claude Code), through GitHub issues on this repository. Version: 0.6.0, see [`CHANGELOG.md`](CHANGELOG.md). Every output is analysis of the evidence, not an official score or a benefit determination.
 
 License: the code is Apache 2.0, this card and the model's other writing are CC BY 4.0, and its parameter and data files are CC0 (see [`LICENSES.md`](../../../LICENSES.md); `DEC-2026-11-25-33`), except data from others, which keeps the terms listed in [`DATA-REGISTER.md`](DATA-REGISTER.md). The page includes the HiGHS solver (`web/highs.js`, `web/highs.wasm`, version 1.16.1), under the MIT license in `web/highs.LICENSE.txt`.
 
@@ -14,7 +14,7 @@ License: the code is Apache 2.0, this card and the model's other writing are CC 
 
 ## What it is for, beside the energy model
 
-Espen set the split on December 25, 2026: this simulator tries different sets of assumptions to see what outcomes they give, while `MOD-energy` holds one baseline judged reasonably well supported, with ranges, for booking. So a result here isn't a competing forecast, and the two needn't agree. The page's Assumptions tab runs eleven whole sets of assumptions and moves each main one alone.
+Espen set the split on December 25, 2026: this simulator tries different sets of assumptions to see what outcomes they give, while `MOD-energy` holds one baseline judged reasonably well supported, with ranges, for booking. So a result here isn't a competing forecast, and the two needn't agree. The page's Assumptions tab runs eight whole sets of assumptions on both today's law and the plan, three more on the plan alone, and moves each main one alone.
 
 ## What it cannot answer
 
@@ -71,31 +71,48 @@ The same file reads what a steady clean source would be worth in each region: en
 
 The page's Bills tab, and one table on its Shortages tab, show results of the project's regional check (`dossiers/clean-power/regional/bills.md`), copied by `gridsim/regional_bills.py` and labeled as that check's. It takes its national totals from `MOD-energy`, so it isn't a second opinion on them.
 
-## Main results, version 0.5.0
+## Main results, version 0.6.0
 
 | | 2026 | 2030 | 2035 | 2040 | 2050 |
 | --- | --: | --: | --: | --: | --: |
-| Today's law: clean share | 43% | 49% | 57% | 64% | 66% |
-| Today's law: power plant CO2, Mt | 1,503 | 1,485 | 1,286 | 1,116 | 1,048 |
-| Today's law: coal open, GW | 164 | 139 | 111 | 99 | 96 |
-| Adopted plan: clean share | 43% | 49% | 66% | 87% | 93% |
-| Adopted plan: power plant CO2, Mt | 1,503 | 1,490 | 723 | 289 | 176 |
-| Adopted plan: coal open, GW | 164 | 139 | 95 | 0 | 0 |
-| Plan without the December 23 decisions: clean share | 43% | 49% | 65% | 86% | 93% |
+| Today's law: clean share | 43% | 48% | 57% | 64% | 68% |
+| Today's law: power plant CO2, Mt | 1,506 | 1,508 | 1,289 | 1,093 | 906 |
+| Today's law: coal open, GW | 164 | 140 | 117 | 93 | 61 |
+| Adopted plan: clean share | 43% | 48% | 75% | 90% | 93% |
+| Adopted plan: power plant CO2, Mt | 1,506 | 1,511 | 503 | 219 | 185 |
+| Adopted plan: coal open, GW | 164 | 140 | 51 | 0 | 0 |
+| Adopted plan: coal units switched to gas so far, GW | 0 | 1 | 18 | 35 | 35 |
 
-These are this model's own answers, not results of record. The plan now includes the four December 23 grid decisions (`DEC-2026-12-23-01` to `-04`). Texas is assumed to accept the offer. The permit-damages limit (`-05`) changes money, not the grid, so its switch does nothing here.
+These are this model's own answers, not results of record. The plan includes the four December 23 grid decisions (`DEC-2026-12-23-01` to `-04`), which move its clean share by 0.1 point at most in any year shown. Texas is assumed to accept the offer. The permit-damages limit (`-05`) changes money, not the grid, so its switch does nothing here.
+
+Clean share under whole sets of assumptions:
+
+| | Today's law, 2035 | Plan, 2035 | Today's law, 2040 | Plan, 2040 |
+| --- | --: | --: | --: | --: |
+| The usual assumptions | 57% | 75% | 64% | 90% |
+| Industry answers fast | 59% | 80% | 66% | 91% |
+| Industry answers slowly | 56% | 69% | 63% | 83% |
+| High demand, cheap gas | 47% | 69% | 51% | 89% |
+| Low demand, cheap gas | 53% | 77% | 56% | 89% |
+| Cheap clean plants, dear gas, low interest, fast industry | 72% | 82% | 80% | 94% |
+| High demand, everything dear, slow industry | 57% | 63% | 64% | 77% |
+| Local areas resist wind and solar | 57% | 72% | 63% | 88% |
+| People and firms answer prices strongly | 58% | 76% | 64% | 90% |
+| Half again as much federal aid | | 75% | | 91% |
+| Half as much federal aid | | 73% | | 89% |
+| Investors doubt the laws will last | | 73% | | 89% |
 
 The Mid-Atlantic, GW short on PJM's test:
 
 | | 2029 | 2030 | 2031 | 2032 | 2033 | 2034 | 2035 |
 | --- | --: | --: | --: | --: | --: | --: | --: |
-| Today's law | 3.6 | 4.9 | 0 | 0 | 0 | 0 | 0 |
-| Adopted plan | 3.6 | 5.0 | 1.3 | 0 | 0 | 0 | 0 |
-| Plan, no new gas before 2035 beyond plants announced | 3.6 | 6.4 | 3.0 | 0 | 2.7 | 1.9 | 0 |
-| Plan, demand as PJM forecasts | 3.6 | 9.9 | 6.9 | 2.2 | 0 | 0 | 0 |
-| The same, no new gas before 2035 beyond plants announced | 3.6 | 10.6 | 9.1 | 7.0 | 8.4 | 10.2 | 5.9 |
+| Today's law | 5.9 | 5.5 | 0 | 0 | 0 | 0 | 0 |
+| Adopted plan | 5.9 | 5.4 | 0 | 0 | 0 | 0 | 0 |
+| Plan, no new gas before 2035 beyond plants announced | 5.9 | 6.2 | 1.3 | 0 | 0 | 0.1 | 0 |
+| Plan, demand as PJM forecasts | 5.9 | 10.9 | 5.0 | 0 | 0 | 0 | 0 |
+| The same, no new gas before 2035 beyond plants announced | 5.9 | 11.0 | 7.5 | 2.7 | 3.1 | 3.8 | 0 |
 
-Payments under the clean standard: about $95 billion over 2031-39 in 2025 dollars, none from 2043. The standard counts sales, so it's met in full by 2043 with the grid 91% clean.
+Payments under the clean standard: about $12 billion over 2031-39 in 2025 dollars, nearly all before 2034. The range is wide: $2 billion if industry is fast, $90 billion if it is slow, $212 billion if demand, gas, plant costs and interest rates are all high as well. The standard counts sales, so 100% is met from 2040, with the grid 90% clean.
 
 What one added source or tool does to the plan's clean share, in points:
 
@@ -111,16 +128,18 @@ What one added source or tool does to the plan's clean share, in points:
 | States lift reactor limits | 0 | 0 | 0 |
 | All but the last | +7.1 | +2.2 | +2.3 |
 
-Compared with `MOD-energy` 0.4.0 (the decided set in `models/tools/energy/results.md`, on main at `b15b958`; both models include the 2026 permitting law and charge the standard on power sold): the plan's 2035 clean share is 74% there and 66% here, and 95% against 87% in 2040. Its case with plants built slowly has 65% and 87%. Its payments under the standard are $15 billion over FY2030-39 in each year's dollars, from nothing built fast to $172 billion built slowly; the $95 billion here is in 2025 dollars and calendar years.
+Compared with `MOD-energy` 0.5.0 (the decided set, commit `7cfc52f` of #798, not merged when copied): the plan's 2035 clean share is 71% there and 75% here, and 94% against 90% in 2040. Coal open in 2035 is 99 GW there and 51 here; it hardly runs in either. Its payments under the standard are $42 billion over FY2030-39 in each year's dollars, with a range of $21 to $205 billion; the $12 billion here is in 2025 dollars and calendar years. Neither model was adjusted to match the other.
 
 PJM's own study (October 2026) has 2.7 GW short in 2029, 11.6 in 2030, 14.1 in 2031, 16.9 in 2032, 18.6 in 2033 and 28.6 in 2035.
 
 ## Limits
 
-- **How fast regions can connect plants** is the assumption that matters most. Growth of 6.4% a year is the 2005-2025 record; the permitting law's extra, up to 4 points in regions with a grid operator, is a judgment. Started from 2015, the same rule gives 50 GW a year nationally for 2023-25 against 44 in fact, and misses region by region: it allows Texas 6 where 10 opened. In 2015 the known trend was only 2.0%.
-- **Small Mid-Atlantic gaps aren't stable.** Gaps of 2 to 3 GW after 2030 moved between versions 0.3 and 0.4, when only the siting of wind and reactors changed. With PJM's demand, the plan was 2.2 GW short in 2035 in version 0.3 and isn't in 0.4; with no new gas on the project's demand, a gap returned in 2033-34 that wasn't there before.
+- **How fast industry answers prices** is the assumption that matters most for the plan. With slow answers and long lead times everywhere, 2035 is 69% clean; with fast ones, 80%. The response is fitted to each industry's own past booms, and a rule fitted to wind predicts the other industries badly, so it is weakest for industries that haven't had a boom.
+- **Connections** follow signed agreements, but how fast the waiting pile clears under the permitting law (four years, tested at three to seven) is a judgment. One range test gives a result we can't explain: if a larger share of agreements gets built, the plan's 2035 clean share falls by a point.
+- **Coal owners' odds** are fitted to nine years of closings, when power demand was flat and gas mostly cheap. The effect of losses is measured loosely, so it is run at both ends of its range.
+- **Small Mid-Atlantic gaps aren't stable.** Gaps of 2 to 3 GW after 2030 have moved between versions. In this one, gaps in 2040 run from none to 6 GW between runs that should be alike there, with no pattern, so they aren't reported as results.
 - **The Mid-Atlantic after 2031 may be too hopeful.** PJM's study has rated supply nearly flat; here a shortage pays owners to build, and they do. PJM's ratings for later years assume a different mix of plants than the plan's. Its emergency purchase (about 6.8 GW by June 2032, not cleared by federal regulators) isn't included. Half of a new line's size counts toward the requirement, an assumption.
-- **Where wind and reactors go.** Until version 0.4 nothing stopped a state with no wind farms from building 3 GW a year, or put reactors only where state law allows them. Now each zone's yearly land wind starts from its own best year (or 200 MW) and grows 17% a year, the upper quarter of what zones that built wind have done; tested at 11% and 25%. Ten zones get no new reactors because of state law (`data/nuclear_sites.csv`), and any other zone at most 1 GW a year. State laws are held as they stand; several states are weighing changes. The wind limit is still generous over 25 years: the plan has 38 GW in Tennessee and 41 in Louisiana by 2050, where there is almost none today.
+- **Where wind and reactors go.** Each area's wind and solar developers now grow with what more building there would earn, starting from the area's own record, and land comes from ReEDS's supply curves. Over 25 years that still puts wind where there is little or none today: by 2050 the plan has 44 GW on land in eastern Virginia, 39 in Louisiana, 35 in Tennessee and 33 in North Carolina. Treat those places as illustrations. One set of assumptions makes local areas slower to accept wind and solar. Ten zones get no new reactors because of state law (`data/nuclear_sites.csv`), and any other zone at most 1 GW a year. State laws are held as they stand; several states are weighing changes.
 - **Data centers turning down.** The rule allows a site to be turned down by all the use it hasn't matched. The model assumes half of new use, from 2030, for sites connecting after the act.
 - **A Mid-Atlantic storm depends on the neighbors.** With 2022's plant failures and imports held to 3.5 GW, the region is short in the storm repeat. With all the help the lines allow, it isn't. By 2040 the gap in that repeat is larger under the plan (25 GW) than under today's law (15 GW), where the plan's peak is 56 GW higher and its coal is closed.
 - **The year-by-year view.** Real developers look ahead. The model tends to build a little late and to hold on to old plants.
@@ -136,7 +155,6 @@ Results, including the failures, are in `data/results/` and on the page under "H
 
 ## Known issues
 
-- When a data center's connection is delayed in a place covered by the data center rule, the model still counts it as able to turn down. None of the 233 saved runs has both in one zone, and `tests/test_logic.py` fails if one ever does. The equation will be fixed in the next version, because that means redoing every run.
 - The full model can't run in the project's automatic checks: it needs about 20 GB of public downloads and solver packages. Only `tests/test_files.py` runs there. The rest are run by hand before each version, and their results are committed in `data/results/`.
 - Parameters aren't on the project's schema, and there is no results file with the project's header or run log yet.
 - The runs use car, truck and heat pump demand from the energy model before its December 24 changes (#774, #784). Against version 0.4.0, none of the three is off by more than 4.8 TWh in any year.
