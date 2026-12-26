@@ -4,12 +4,12 @@ Role: decision memo for Espen, who asked on December 25, 2026 for the cost of sp
 
 **Decision line.** Two choices:
 
-1. **When plants close.** Recommended: **B, a last closing date for each plant that takes a loan, spread over 2033-39.** Owners can always close sooner, and there is no yearly limit. Job losses in the last year, FY2040, fall from about 18,400 to about 8,500 if every utility takes a loan, and to about 13,400 if half do.
+1. **When plants close.** Recommended: **B, a last closing date for each plant that takes a loan, spread over 2033-39.** Owners can always close sooner, and there is no yearly limit. Job losses in the last year, FY2040, fall from about 18,700 to about 8,600 if every utility takes a loan, and to about 13,600 if half do.
 2. **Plants that switch to gas.** Recommended: **version 2, they can get the loan, but only for the coal equipment they shut for good, with no condition on the gas.** Federal cost: about $0.26 billion in all, against $0.25 billion booked (range $0 to $1.6 billion). Requiring an end date for gas would leave more coal to close in the last year and barely change emissions.
 
 ## The question
 
-The power plant standard ends coal without carbon capture by 2040. In the energy model, 73 GW of coal is still open in 2039 and closes in that last year. These plants hardly run by then. Owners keep them because standing ready for peak hours still pays. The help for workers and places (`CLI-11`) is guaranteed whenever a plant closes, but one year would carry a large share of the job losses.
+The power plant standard ends coal without carbon capture by 2040. In the energy model, 74 GW of coal is still open in 2039 and closes in that last year. These plants hardly run by then. Owners keep them because standing ready for peak hours still pays. The help for workers and places (`CLI-11`) is guaranteed whenever a plant closes, but one year would carry a large share of the job losses.
 
 ## What the loan pays for
 
@@ -24,23 +24,23 @@ In the model, an owner switches when the plant's gas earnings cover the conversi
 | | No loans | 1. Switching plants don't qualify | **2. They qualify for the coal equipment they shut** | 3. They qualify if they stop burning gas by 2045 | 3, by 2040 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Plants that switch | 22 GW | 23 GW | **32 GW** | 29 GW | 24 GW |
-| Coal closing in the last year | 98 GW | 81 GW | **73 GW** | 76 GW | 81 GW |
+| Coal closing in the last year | 99 GW | 82 GW | **74 GW** | 77 GW | 82 GW |
 | Loans | none | $43 billion | **$47 billion** | $46 billion | $43 billion |
 | Federal cost | none | $0.24 billion | **$0.26 billion** | $0.25 billion | $0.24 billion |
 | Customers of those utilities pay less, a year | none | about $1.5 billion | **about $1.6 billion** | about $1.6 billion | about $1.5 billion |
 | Workers and communities get (the tenth) | none | $4.3 billion | **$4.7 billion** | $4.6 billion | $4.3 billion |
-| Power plants' CO2, 2031-45 | 6,640 Mt | 6,634 Mt | **6,629 Mt** | 6,630 Mt | 6,633 Mt |
+| Power plants' CO2, 2031-45 | 6,642 Mt | 6,637 Mt | **6,633 Mt** | 6,634 Mt | 6,636 Mt |
 
 - **Most plants that switch would do it without the loan.** The loan adds about 10 GW. Without it, most of those plants would stay on coal until 2040.
 - **An end date on gas changes little.** Emissions move by less than 0.1%. With a 2045 date, about 8 GW of the switching plants no longer take the loan; with 2040, nearly all of them.
-- **The price and the clean standard already do that job.** The model counts converted plants with gas peaking plants. Together these run about 13% of the year in 2035, 1% in 2040 and not at all by 2045. Without both rules they would run 16%, 15% and 11%.
+- **The price and the clean standard already do that job.** Switched plants run about 20% of the year in 2030, 13% in 2035, 1% in 2040 and not at all by 2045. Without both rules they would run 16% in 2035, 16% in 2040 and 11% in 2045.
 
 | Power plants' CO2, Mt | 2030 | 2035 | 2040 | 2045 |
 | --- | ---: | ---: | ---: | ---: |
 | With both rules | 1,392 | 650 | 148 | 108 |
 | Without the carbon price | 1,398 | 869 | 298 | 201 |
-| Without the clean standard | 1,392 | 652 | 176 | 128 |
-| Without either | 1,398 | 1,093 | 734 | 641 |
+| Without the clean standard | 1,392 | 653 | 176 | 128 |
+| Without either | 1,398 | 1,093 | 734 | 639 |
 
 **Why version 2.** It costs about $0.02 billion more than version 1, closes about 8 GW more coal before the last year, and sends about $0.4 billion more to workers and communities. **The case against it:** about 22 GW of the 32 would switch anyway, so much of the added loan goes to owners who needed no push. Version 1 is the choice if that matters more. **If the price or the standard were repealed,** converted plants would run far more. An end date or a run limit on gas is a separate tool for that, for all gas plants, not a term of this loan.
 
@@ -53,19 +53,19 @@ Job losses, on the plan's own arithmetic. The first figure counts every job at a
 | | 2030-34 | 2035-37 | 2038-39 | FY2040 | Cost of the guarantee, FY2030-50 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | As booked (closures too early) | 70,000 | 6,000 | 4,000 | 2,000 | $15.5 billion |
-| No dates | 50,700 (44,900) | 9,900 (8,600) | 7,500 (7,500) | 18,400 (18,400) | $17.1 billion ($15.7 billion) |
-| Half of utilities take a date | 51,500 (45,700) | 12,400 (11,100) | 9,200 (9,200) | 13,400 (13,400) | $17.0 billion ($15.7 billion) |
-| All utilities take a date | 52,300 (46,500) | 14,900 (13,500) | 10,800 (10,800) | 8,500 (8,500) | $16.9 billion ($15.6 billion) |
+| No dates | 50,700 (44,900) | 9,900 (8,600) | 7,200 (7,200) | 18,700 (18,700) | $17.1 billion ($15.7 billion) |
+| Half of utilities take a date | 51,500 (45,700) | 12,500 (11,100) | 8,900 (8,900) | 13,600 (13,600) | $17.0 billion ($15.7 billion) |
+| All utilities take a date | 52,400 (46,600) | 15,000 (13,600) | 10,600 (10,600) | 8,600 (8,600) | $16.9 billion ($15.6 billion) |
 
 The early losses are mostly coal mines, which lose work when plants burn less coal. Closing dates don't change that.
 
 **A. Leave it as decided.** Loans for any plant with a fixed closing date, whatever the date.
 - *Cost:* none new.
-- *What it gives up:* about 18,400 job losses land in FY2040.
+- *What it gives up:* about 18,700 job losses land in FY2040.
 
 **B. A last date for each plant that takes a loan (recommended).** Treasury gives each plant a last closing date, spread over the year-ends from 2033 to 2039, oldest plants first. An owner who closes sooner keeps the loan. **Nothing limits how much can close in a year.** If the area's grid operator finds it short of reliable power, the date can move by up to two years, but not past 2039.
 - *Cost:* none beyond the loans above.
-- *What it gives up:* it is voluntary, and nothing shows how many utilities would sign up. It leaves out private power companies, about 21 GW of the last-year closures, because their customers can't be charged for the bonds.
+- *What it gives up:* it is voluntary, and nothing shows how many utilities would sign up. It leaves out private power companies, about 22 GW of the last-year closures, because their customers can't be charged for the bonds.
 - *Burden:* small. The state commission's order and the closing notice are already needed.
 
 **C. B, plus a declining limit on coal for every owner,** in the power plant standard, from 2033 to 2039.

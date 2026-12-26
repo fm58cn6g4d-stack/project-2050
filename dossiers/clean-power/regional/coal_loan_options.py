@@ -118,11 +118,11 @@ def main():
         pay = lambda q, n: q / (1 - (1 + q) ** -n)  # noqa: E731
         for q in (0.08, 0.09, 0.10):
             print(f'   customers: a utility return of {q:.0%} before tax against 4.25%, 20 years: ${1000 * (pay(q, 20) - pay(0.0425, 20)):.0f}M less a year for each $1B refinanced')
-        print('How much gas peaking plants run, converted coal included (share of the year), and power CO2 (Mt)')
+        print('How much switched plants run (share of the year), and power CO2 (Mt)')
         P = [('both rules', {}, None), ('no carbon price', {}, none), ('no clean standard', {'ces': None}, None), ('neither', {'ces': None}, none)]
         for n, p, price in P:
             r = run(js, {}, p, price); s = summary(r)
-            print(f'   {n:18}', {y: '%.1f%%' % (100 * r[y]['gen'].get('ct', 0) / (r[y]['cap']['ct'] * 8.76)) for y in (2030, 2033, 2035, 2040, 2045)}, 'CO2', {y: round(r[y]['power']) for y in (2030, 2035, 2040, 2045)},
+            print(f'   {n:18}', {y: '%.1f%%' % (100 * r[y]['gen'].get('cg', 0) / (r[y]['cap']['cg'] * 8.76)) for y in (2030, 2033, 2035, 2040, 2045)}, 'CO2', {y: round(r[y]['power']) for y in (2030, 2035, 2040, 2045)},
                   'price', r[2035]['price'], 'switch %.0f GW' % s['switch'])
 
 
