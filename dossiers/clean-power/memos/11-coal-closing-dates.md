@@ -87,7 +87,16 @@ Lending is borrowed money, so debt held by the public is higher until it is repa
 
 ## Will the lights stay on?
 
-The grid simulator tested fixed dates for the same kind of plants on an earlier version (`MOD-grid` 0.5.1, exploratory). Bills and emissions barely moved. No version fell short except in a repeat of the December 2022 storm in the Mid-Atlantic, which was short with or without dates. Most late plants stand in places short of reliable power, so a date needs the safety valve in B. **Those runs are due again** on the simulator's next version before anything is adopted.
+The grid simulator tested option B on its newest version (`MOD-grid` 0.6.0, exploratory, not reviewed; `tests/coal_dates.py` on branch `claude/grid-simulator`). It ran two views of how owners decide:
+
+| Coal closing in the last year | Without dates | Dates for utilities' plants |
+|---|---|---|
+| Owners close at the pace the 2015–2025 record supports | 67 GW | 26 GW |
+| Owners also give notice early, once a scheduled carbon price promises steady losses (an assumption with no record behind it) | 18 GW | 8 GW |
+
+- **Planned supply was enough everywhere, and in the hard weeks tested,** in 2035, 2037 and 2040. The exception is a repeat of the December 2022 storm in the Mid-Atlantic, which fell short in every run. On the first view dates made that shortfall somewhat deeper: 19.1 GW against 17.4 in 2035, and 34.7 against 32.0 in 2040. The safety valve in B took back part of it (18.7 and 34.2). These storm figures come from the simulator session and aren't in its saved results yet.
+- **Emissions, system cost and power prices barely moved** with dates on either view.
+- **On the second view the rush is in 2031, not the last year.** About 54 GW closes that year, and dates starting in 2033 don't touch it.
 
 ## The booked worker help needs new timing
 
@@ -97,8 +106,9 @@ The booked row also keeps growing with the economy after FY2040, though coal clo
 
 ## What could change this
 
-- **Whether the lights stay on with fixed dates.** The reliability runs above are from an older version of the grid simulator. Its 0.6.0 rerun will check option B.
-- **The two power models disagree on how much coal is left for the last year.** This memo's figures come from the energy model: 99 GW open in 2035 and 77 GW closing at the end. The grid simulator's new version (0.6.0, exploratory, not reviewed) has owners closing much sooner under the same plan: 51 GW open in 2035 and 18 GW closing at the end of 2039. If the simulator is closer, there is far less bunching for closing dates to fix. It also finds loans matter less to switching: about 34 GW switches by 2040 with no loans and 35 GW with them, against 22 and 32 GW here.
+- **The December 2022 storm in the Mid-Atlantic.** Dates can deepen that shortfall by up to about 3 GW, and the safety valve recovers only part of it.
+- **Whether owners act early on a carbon price they can see coming.** If they do, far less coal is left for the last year, and the rush to plan for is around 2031. No record tests this: no U.S. coal fleet has faced a scheduled national carbon price.
+- **How much loans change switching to gas.** Here 22 GW switches without loans and 32 GW with them. The simulator's usual run has about 34 and 35 GW by 2040, so the loans may matter less than this memo shows.
 - **What standing ready is worth.** If firm capacity earns at most $60 a kilowatt a year, only 31 GW of coal is left to close in the last year.
 - **How much is still owed** on each plant. No public count by plant is in the record; federal utility filings and state cases would give one.
 - **How much a loan speeds up closing** is a judgment: worth $25 a kilowatt a year to the owner, range $10 to $40.
