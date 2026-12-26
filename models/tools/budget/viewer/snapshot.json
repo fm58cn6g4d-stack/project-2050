@@ -168,7 +168,7 @@
   "DEC-CAUT.gf_worst": {
    "kind": "pct2",
    "label": "DEC-CAUT: D4 test 1, general-fund balance in its worst year, % of GDP",
-   "value": 6.61
+   "value": 6.62
   },
   "DEC-CAUT.interest_pct.2056": {
    "kind": "pct1",
@@ -475,7 +475,7 @@
   "DEC+FY29.debt_pct.2056": {
    "kind": "pct1",
    "label": "DEC+FY29: debt held by the public, % of GDP, FY2056",
-   "value": 185.9
+   "value": 186.0
   },
   "DEC+FY29.envelope_room": {
    "kind": "tn2",
@@ -720,7 +720,7 @@
   "PB+S.debt_pct.2056": {
    "kind": "pct1",
    "label": "PB+S: debt held by the public, % of GDP, FY2056",
-   "value": 190.6
+   "value": 190.7
   },
   "PB+S.envelope_room": {
    "kind": "tn2",
@@ -765,7 +765,7 @@
   "PB.fiscal_gap": {
    "kind": "pct2",
    "label": "PB: fiscal gap, % of GDP (hold the 2029 debt ratio)",
-   "value": 3.04
+   "value": 3.05
   },
   "PB.gf_worst": {
    "kind": "pct2",

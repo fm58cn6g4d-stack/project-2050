@@ -5,7 +5,7 @@ Role: the version history of `MOD-household`, newest first, one entry per versio
 ## 0.30.0 (2026-12-25)
 
 The energy model's owners' decisions (MOD-energy 0.5.0): the row CES follows the rebooked C3A ($15B to $42B over FY2030-39), PH3 and E1h follow the rebooked CLI-1. No code or interface change.
-- **Results:** Q-G over FY2030-39, a household a year: Q1 +$14,910 (was +$14,921), Q2 +$12,753 (+$12,768), Q3 +$10,524 (+$10,544), Q4 +$4,408 (+$4,433). B3 6.7% (unchanged).
+- **Results:** Q-G over FY2030-39, a household a year: Q1 +$14,910 (was +$14,921), Q2 +$12,752 (+$12,768), Q3 +$10,523 (+$10,544), Q4 +$4,408 (+$4,433). B3 6.7% (unchanged).
 
 ## 0.29.0 (2026-12-24)
 

@@ -4,7 +4,7 @@ Role: where the plan stands today, for Espen (they/them): the whole budget, the 
 
 ## The whole federal budget
 
-- **Deficit:** $2,066B in FY2040, 3.8% of GDP (current law: 7.2%).
+- **Deficit:** $2,065B in FY2040, 3.8% of GDP (current law: 7.2%).
 - **Debt held by the public:** 112.9% of GDP in FY2040 and 102.5% in FY2056 (current law: 180.3% in FY2056).
 - The general fund's margin is a separate measure and not a surplus.
 

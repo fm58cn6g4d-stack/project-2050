@@ -115,8 +115,8 @@ Each row's fifth amount is spread over the fifth's households in proportion to t
 
 | | Q1 | Q2 | Q3 | Q4 | Q5 |
 | --- | --- | --- | --- | --- | --- |
-| Rural | +$13,644 | +$12,693 | +$10,832 | +$4,823 | −$64,952 |
-| Metro | +$15,209 | +$12,737 | +$10,447 | +$4,329 | −$71,064 |
+| Rural | +$13,644 | +$12,693 | +$10,832 | +$4,823 | −$64,953 |
+| Metro | +$15,209 | +$12,736 | +$10,447 | +$4,329 | −$71,064 |
 
 - **Rural is measured by income mix, not by driving.** Fuel and energy charges are spread by income within a fifth; the CPS has no fuel spending. Even at twice their fifth's average fuel and per-mile charge (part 3 of the reconciliation: $139-$390 a household a year by fifth), a rural household in the bottom four fifths would pay at most a few hundred dollars more a year, small against the averages above, but enough to matter to a low-income household with a long commute.
 
@@ -149,13 +149,13 @@ D3's own year paths (`incidence-phase-in.csv` profiles; every E row and the mini
 | 2030 | +$7,942 | +$4,110 | +$2,411 | +$247 | −$40,980 |
 | 2031 | +$8,154 | +$4,742 | +$3,064 | +$269 | −$49,688 |
 | 2032 | +$9,070 | +$5,633 | +$3,801 | +$527 | −$53,441 |
-| 2033 | +$10,855 | +$7,776 | +$5,818 | +$1,567 | −$59,702 |
-| 2034 | +$12,660 | +$10,097 | +$8,129 | +$3,085 | −$67,078 |
-| 2035 | +$15,203 | +$14,014 | +$12,389 | +$6,026 | −$72,167 |
-| 2036 | +$18,826 | +$17,881 | +$15,486 | +$7,604 | −$75,787 |
-| 2037 | +$20,808 | +$19,793 | +$16,930 | +$7,686 | −$91,559 |
-| 2038 | +$22,147 | +$21,095 | +$18,032 | +$8,224 | −$95,190 |
-| 2039 | +$23,433 | +$22,384 | +$19,173 | +$8,843 | −$98,868 |
+| 2033 | +$10,855 | +$7,776 | +$5,818 | +$1,567 | −$59,701 |
+| 2034 | +$12,660 | +$10,097 | +$8,130 | +$3,085 | −$67,078 |
+| 2035 | +$15,204 | +$14,015 | +$12,391 | +$6,029 | −$72,165 |
+| 2036 | +$18,826 | +$17,881 | +$15,485 | +$7,603 | −$75,789 |
+| 2037 | +$20,808 | +$19,793 | +$16,929 | +$7,685 | −$91,560 |
+| 2038 | +$22,147 | +$21,095 | +$18,031 | +$8,224 | −$95,191 |
+| 2039 | +$23,433 | +$22,383 | +$19,172 | +$8,842 | −$98,869 |
 
 - The fourth fifth's thinnest year is FY2030 (+$247). Every fifth below the top is ahead in every year.
 - After FY2039 the SS-7.01 fallback keeps rising ($79B in FY2040 alone, to a full point of payroll in FY2046), the VAT is fully in, and the AGI surtax starts; D3's window does not see these years. `revision-results.md` part 4 gives D3 in FY2040 and FY2050 for the booked mix without the fallback.

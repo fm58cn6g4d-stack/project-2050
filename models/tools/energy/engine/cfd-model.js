@@ -228,12 +228,12 @@ const CFD = (() => {
       if (!R.convert || u.mw0 < 25 || u.canSwitch === false) return 0;
       const capex = (R.convCapex * Math.pow(75 / u.mw0, 0.35) + (u.pipe ?? R.convPipe) * (R.pipeMult ?? 1)) * R.infl22, n = Math.min(R.convLife, gasEnd - y - R.notice); if (n < 1) return 0;
       const crf = R.convRate / (1 - Math.pow(1 + R.convRate, -n)), age = y - u.y0, fom = (R.fomA + R.fomCapex + R.fomAge * age) * R.infl * 0.67;
-      const net = earn(u.hr * 1.05, w.gasPower, EF.gas, w.coalVom * 0.75) + cap * R.avail - fom - capex * crf + (R.convSubsidy || 0) * crf;
+      const net = earn(u.hr * 1.05, w.gasPower, EF.gas, w.coalVom * 0.75 + c.lam) + cap * R.avail - fom - capex * crf + (R.convSubsidy || 0) * crf;
       u.convNet = net; return net > 0 ? capex : 0; };
     for (const u of run) {
       const age = y - u.y0; u.mw0 = u.mw0 || u.mw; u.due = u.due || [];
       const fom = (R.fomA + (R.fomCapex + R.fomAge * age + R.fomFgd * (u.fgd ? 1 : 0)) * left) * R.infl;
-      u.margin = earn(u.hr, u.fuel * w.coalPower / R.coalPower0, u.ef, w.coalVom + c.lam) - fom + cap - R.capNorm; // $/kW-yr, beside coal's usual result in 2015-2025
+      u.margin = earn(u.hr, u.fuel * w.coalPower / R.coalPower0, u.ef, w.coalVom + c.lam) - fom + (cap - R.capNorm) * R.avail; // $/kW-yr, beside coal's usual result in 2015-2025
       const willSwitch = switches(u) > 0, refi = c.refi && u.kind !== 'merchant' && (R.refiSwitch || !willSwitch) ? R.refiShift : 0;
       const x = u.margin - refi - R.marginNorm, z = R.b0 + (u.kind === 'merchant' ? R.bMerchant : 0) + (u.mw0 < 300 ? R.bSmall : 0) + R.bAge * age, hb = R.trend / (1 + Math.exp(-z));
       u.odds = x >= 0 ? hb * Math.exp(-R.bMargin * x) : hb + Math.max(0, R.most - hb) * Math.min(1, -x / R.ramp);
@@ -503,7 +503,7 @@ const CFD = (() => {
       if (CU) { // 0.5.0: each owner decides, in place of the fleet-wide rule above
         const held = retroQ.filter(c => !c.done).reduce((a, c) => a + c.coal, 0), P5 = known && pricePath ? [1, 2, 3, 4, 5].reduce((a, k) => a + (k === 1 ? 1 : cred) * pricePath(Math.min(Y1, y + k)), 0) / 5 : P;
         const nc = coalOwners(CU, CR, { y, d: dispatch(S, G, P5, w, y), P5, lam: S.cesL || 0, w, need: G * (1 + w.loadGrowth) / 8.76 * 1.5 * 1.13, firmBase: w.firmBase || 0, kNew: firmCost(cSt), rule: pol.standards && known ? CR.ruleYear : null, gasEnd: pol.gasEnd, refi: !!pol.coalRefi && y >= 2029, room: Math.max(0, S.coal - held) });
-        ret = nc.closed; S.ct += nc.converted; capNew += nc.convCost * w.fcr; coalLog = nc; const mx = coalMix(); S.coalF = mx ? mx / coalMix0 : 1; }
+        ret = nc.closed; S.ct += nc.converted; capNew += nc.convCost * w.fcr + nc.converted * w.fom.coal * 0.67 / 1000; coalLog = nc; const mx = coalMix(); S.coalF = mx ? mx / coalMix0 : 1; }
       ret = Math.min(S.coal, ret); S.coal -= ret;
       // Project 2050 M4: capture retrofits. Each year, where the expected carbon price or 45Q covers the cost (retroEcon), owners start
       // (from the year `start`) retrofits on coal units still running (coal first, up to coalElig) and then on combined cycles, at most rate GW a year and cap GW

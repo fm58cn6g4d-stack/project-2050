@@ -293,9 +293,26 @@ def _kept(share):   # the decided set if owners kept this share of announced coa
 _w = [_kept(x / 10) for x in range(5, 10)]
 ok("factories: wind built by 2040 moves smoothly with the coal closings kept", max(abs(b - a) for a, b in zip(_w, _w[1:])) < 0.01 * _w[0], str([round(x, 1) for x in _w]))
 
-# --- switching coal units to gas: its capital reaches yearly power costs annualized, like every other build (Codex on #798)
-_src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "engine", "cfd-model.js"), encoding="utf-8").read()
-ok("gas switching: its capital cost is annualized before it joins yearly power costs", "capNew += nc.convCost * w.fcr" in _src)
+# --- switching coal units to gas: its costs reach the owner's decision and yearly power costs (Codex on #798)
+def _drun(**w):
+    return {x["year"]: x for x in m.run_engine(dict(cases=[_dcase], mcDraws=0, mcSeed=1, world=dict(m.config()["world"], **w), keep=["coalOwners"]))["cases"]["decided"]}
+def _sw(r): return sum((r[y].get("coalOwners") or {}).get("converted", 0) for y in r)
+def _dcost(a, b, y): return (b[y]["retail"] - a[y]["retail"]) * a[y]["G"] / 100   # $ billion a year: cents times TWh
+_cu = co.world(m.A); _b0 = _drun(coalUnits=_cu); _gw = _sw(_b0)
+# $1,000 more a kW for every gas line, with a grant to the owner of the same amount: the same switches, dearer by a known capital cost
+_pp = lambda d: [dict(u, pipe=(u["pipe"] if u["pipe"] is not None else m.a("coal_conv_pipe")) + d) for u in _cu["units"]]
+_p0, _p1 = _drun(coalUnits=dict(units=_pp(0), rules=_cu["rules"])), _drun(coalUnits=dict(units=_pp(1000), rules=dict(_cu["rules"], convSubsidy=1000 * m.a("coal_infl_2022"))))
+_sh = _dcost(_p0, _p1, 2041) / (_sw(_p0) * 1.1)
+ok("gas switching: its capital reaches yearly power costs at 5-12% a year, not all at once", abs(_sw(_p0) - _sw(_p1)) < 1 and 0.05 < _sh < 0.12, f"{_sh:.3f}, {_sw(_p0):.1f} and {_sw(_p1):.1f} GW")
+# $100 more coal upkeep a kW: with all coal gone, the only plants still paying it are those that switched, at two thirds
+_fom = dict(solar=19, wind=33, cc=15, ct=9, ccs=34, stor=46, nuc=150, coal=50); _f1 = _drun(coalUnits=_cu, fom=dict(_fom, coal=150)); _nc = dict(_cu, rules=dict(_cu["rules"], convert=False))
+_up = (_dcost(_b0, _f1, 2041) - _dcost(_drun(coalUnits=_nc), _drun(coalUnits=_nc, fom=dict(_fom, coal=150)), 2041)) / (_gw * 0.1)
+ok("gas switching: a switched plant keeps two thirds of its upkeep in power costs", 0.45 < _up < 0.9, f"{_up:.2f}")
+# one 500 MW unit, power at $60 whenever it runs: the clean standard's price lowers what a switched plant earns
+_js = """const M=require(process.argv[1]),R=JSON.parse(process.argv[2]),w=Object.assign({},M.WORLD);const f=lam=>{const U=[{mw:500,hr:10.5,fuel:2.4,ef:0.095,y0:1980,fgd:1,kind:'utility',pipe:50}];
+M.coalOwners(U,R,{y:2033,d:{firm:1000,bands:Array(40).fill(60)},P5:0,lam,w,need:1000,firmBase:0,kNew:100,rule:null,refi:false,room:1});return U[0].convNet};console.log(JSON.stringify([f(0),f(10)]))"""
+_n = json.loads(subprocess.run(["node", "-e", _js, os.path.join(os.path.dirname(os.path.abspath(__file__)), "engine", "cfd-model.js"), json.dumps(_cu["rules"])], check=True, capture_output=True, text=True).stdout)
+ok("gas switching: the owner counts the clean standard's price on the plant's gas power", _n[0] - _n[1] > 50, f"{_n}")
 
 print(f"{len(fails)} FAILED: {fails}" if fails else "energy model: all passed")
 sys.exit(1 if fails else 0)

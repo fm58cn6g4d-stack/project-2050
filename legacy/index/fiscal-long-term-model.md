@@ -70,7 +70,7 @@ All program scenarios include every program row (with MOV-31 and DEM-3, which th
 | ID | Scenario | GF 10-yr primary ($T) | Unified 10-yr with interest ($T) | Debt % 2034 | Debt % 2039 | Debt % 2045 | Debt % 2056 | Net interest % 2056 | Fiscal gap (% GDP, hold 2029 ratio) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | BASE | Current-law baseline (CBO Feb 2026, adjusted) | — | — | 118.6 | 130.3 | 145.8 | 180.3 | 7.1 | 2.48 |
-| GROSS | Program spending with the top-end base only (no new options) | 7.12 | 2.26 | 116.0 | 134.6 | 157.2 | 207.7 | 8.2 | 3.42 |
+| GROSS | Program spending with the top-end base only (no new options) | 7.11 | 2.26 | 116.0 | 134.6 | 157.2 | 207.7 | 8.2 | 3.42 |
 | PB | Package B (C18, C35, C19b, C20) | 5.46 | 0.24 | 113.9 | 130.8 | 151.1 | 196.8 | 7.8 | 3.05 |
 | PB+S | Package B + sprint package (C38) | 4.57 | -0.83 | 113.0 | 128.7 | 147.7 | 190.7 | 7.5 | 2.84 |
 | DEC | Decided: Package B + sprint + TS12, HP1, HP3 (C39-C41) + REV-SC1 (C43); none of Decision Brief 2's trims; the adopted capacity and AI trims (CAPACITY_TRIMS) in | 3.85 | -1.70 | 112.2 | 127.1 | 144.9 | 185.7 | 7.3 | 2.67 |
@@ -79,7 +79,7 @@ All program scenarios include every program row (with MOV-31 and DEM-3, which th
 | DEC-R1 | Decided, with interest rates 1 point higher from 2030, phased in as debt rolls over | 3.85 | -1.92 | 114.8 | 134.7 | 160.6 | 222.4 | 10.8 | 3.42 |
 | BASE-R1 | Baseline with interest rates 1 point higher from 2030, phased in as debt rolls over | — | — | 121.5 | 138.4 | 162.0 | 217.4 | 10.6 | 3.28 |
 | DEC+TRIMS | Decided plus the five trims declined in Decision Brief 2 (reference only) | 3.16 | -2.52 | 111.4 | 125.5 | 142.8 | 182.4 | 7.2 | 2.56 |
-| DEC-CAUT | Decided, at the cautious end: every bill at its ledger high cost and every base revenue row at its low yield (disclosure, not a test) | 18.73 | 15.61 | 123.0 | 160.2 | 207.8 | 309.4 | 12.2 | 6.88 |
+| DEC-CAUT | Decided, at the cautious end: every bill at its ledger high cost and every base revenue row at its low yield (disclosure, not a test) | 18.73 | 15.62 | 123.0 | 160.2 | 207.8 | 309.4 | 12.2 | 6.88 |
 | DEC+FY29 | Decided, with the priced FY2029 line on the debt path (disclosure; FY2029 rows still unpriced are listed) | 3.84 | -1.67 | 112.4 | 127.3 | 145.1 | 186.0 | 7.3 | 2.67 |
 
 "GF" is the general fund (what D4's pay-for rule governs). "Unified" adds the dedicated channels, mainly SS-1's surplus; it is what moves debt held by the public. Negative numbers reduce deficits.
@@ -93,17 +93,17 @@ All program scenarios include every program row (with MOV-31 and DEM-3, which th
 | 2032 | -68 | -0.17 | -0.86 | -503 | -53 | -4.17 | 4.9 | 109.5 | 113.6 |
 | 2033 | -19 | -0.04 | -0.91 | -471 | -74 | -5.32 | 5.6 | 110.9 | 116.3 |
 | 2034 | -17 | -0.04 | -0.95 | -486 | -96 | -6.47 | 5.4 | 112.2 | 118.6 |
-| 2035 | 487 | 1.08 | 0.15 | 0 | -110 | -6.48 | 6.2 | 114.1 | 120.6 |
-| 2036 | 867 | 1.86 | 2.05 | 362 | -108 | -5.70 | 7.5 | 117.3 | 123.0 |
-| 2037 | 935 | 1.93 | 4.02 | 412 | -99 | -4.84 | 7.6 | 120.5 | 125.4 |
-| 2038 | 963 | 1.91 | 5.98 | 420 | -87 | -4.01 | 7.7 | 123.8 | 127.8 |
-| 2039 | 957 | 1.83 | 7.87 | 394 | -74 | -3.25 | 7.8 | 127.1 | 130.3 |
-| 2040 | 796 | 1.47 | 9.39 | 221 | -65 | -2.84 | 7.5 | 129.9 | 132.8 |
-| 2042 | 831 | 1.42 | 12.39 | 230 | -52 | -2.05 | 7.8 | 135.8 | 137.8 |
-| 2045 | 901 | 1.38 | 16.82 | 260 | -27 | -0.86 | 8.2 | 144.9 | 145.8 |
+| 2035 | 487 | 1.08 | 0.16 | 1 | -110 | -6.47 | 6.2 | 114.1 | 120.6 |
+| 2036 | 867 | 1.86 | 2.05 | 362 | -108 | -5.69 | 7.5 | 117.3 | 123.0 |
+| 2037 | 935 | 1.93 | 4.02 | 411 | -99 | -4.84 | 7.6 | 120.5 | 125.4 |
+| 2038 | 962 | 1.91 | 5.98 | 419 | -87 | -4.01 | 7.7 | 123.8 | 127.8 |
+| 2039 | 956 | 1.83 | 7.87 | 393 | -74 | -3.25 | 7.8 | 127.1 | 130.3 |
+| 2040 | 796 | 1.47 | 9.39 | 220 | -65 | -2.84 | 7.5 | 129.9 | 132.8 |
+| 2042 | 831 | 1.42 | 12.39 | 229 | -52 | -2.05 | 7.8 | 135.8 | 137.8 |
+| 2045 | 901 | 1.38 | 16.82 | 260 | -28 | -0.86 | 8.2 | 144.9 | 145.8 |
 | 2048 | 984 | 1.36 | 21.27 | 302 | 5 | 0.37 | 8.6 | 154.8 | 154.4 |
 | 2050 | 1,081 | 1.39 | 24.32 | 371 | 33 | 1.31 | 9.0 | 161.8 | 160.5 |
-| 2053 | 1,301 | 1.51 | 29.31 | 548 | 97 | 3.14 | 9.7 | 173.3 | 170.2 |
+| 2053 | 1,301 | 1.51 | 29.30 | 548 | 97 | 3.13 | 9.7 | 173.3 | 170.2 |
 | 2056 | 1,539 | 1.61 | 34.71 | 741 | 194 | 5.44 | 10.4 | 185.7 | 180.3 |
 
 The general fund's 2030-35 deficits are mostly CAP-7S's rebuild surge and Moving America's capital lines, which the envelope holds; from 2040 the general fund runs a surplus. "GF-attributable debt" is reported for information: under the decided rule it is not a guardrail.
@@ -113,7 +113,7 @@ The general fund's 2030-35 deficits are mostly CAP-7S's rebuild surge and Moving
 | Test | PB+S | DEC (decided) | DEC+ENV | DEC+TRIMS (reference) | DEC-CAUT (cautious end, disclosure) | DEC-R1 (rates +1 point, disclosure) |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1. Paid for at maturity: GF balance in FY2040, % of GDP (≤ 0 passes) | 1.64 | 1.47 | 1.47 | 1.38 | 6.10 | 1.47 |
-| … worst year 2040-56 (≤ 0 passes) | 1.79 (fails) | 1.61 (fails) | 1.61 (fails) | 1.53 (fails) | 6.61 (would not pass) | 1.61 (would not pass) |
+| … worst year 2040-56 (≤ 0 passes) | 1.79 (fails) | 1.61 (fails) | 1.61 (fails) | 1.53 (fails) | 6.62 (would not pass) | 1.61 (would not pass) |
 | … FY2039, gross of time-limited lines (information) | 2.00 | 1.83 | 1.85 | 1.67 | 6.49 | 1.83 |
 | 2. Investment envelope: room 2030-39 / held by accepted borrowing lines / left ($T) | 1.60 / 1.30 / 0.30 | 1.60 / 1.30 / 0.30 | 1.60 / 1.30 / 0.30 | 1.60 / 1.30 / 0.30 | 1.60 / 1.30 / 0.30 | 1.60 / 1.30 / 0.30 |
 | 3a. Total debt below the real baseline every year 2030-56 | fails | fails | fails | fails | would not pass | would not pass |
