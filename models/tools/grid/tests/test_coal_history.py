@@ -1,10 +1,13 @@
 """Does the coal closing rule fit the last decade? Replays the simulator's rule (gridsim/sim.py, coal_decide) on each coal plant's own output and fuel cost and on hub power prices, 2014-2023,
-and compares what it would have closed in 2016-2025 with what closed. The yearly pace limit was chosen with this test, so agreement in total is a fit, not a blind check; the timing by year and the split by owner weren't fitted.
+and compares what it closes with what closed. An owner's yearly odds of giving notice rise with its losses over the last two years, with the unit's age and with a merchant owner, and are higher for small units; it closes two years on.
+The odds the simulator uses are fitted to closings in 2017-2025. The test is the second fit: made only on closings through 2021, it is run forward and has to come near what closed in 2022-2025, which it never saw.
   python3 tests/test_coal_history.py          needs GRID_RAW/hist (EIA-923 for 2014-2023, EIA's ICE hub prices for 2014-2025) and GRID_RAW/eia (EIA-860M, EIA-923 for 2024-25); writes data/results/coal_history.json
 Simplifications: one price hub stands for each state; owners' prices are 85% of the hub's weekday daytime price, up to 105% for plants that run least; spare capacity is worth $30 a kilowatt-year everywhere; merchant fuel costs,
 which EIA withholds, are the state's average. Scrubber upkeep is set at half the fleet having one."""
 import os, io, json, zipfile, numpy as np, pandas as pd
 from multiprocessing import get_context
+from scipy.optimize import minimize
+from scipy.special import expit
 RAW = os.environ['GRID_RAW']; H = RAW+'/hist/'; E = RAW+'/eia/'; HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 A = pd.read_csv(HERE+'/data/assumptions.csv').set_index('key'); Y = range(2014, 2026)
 CPI = dict(zip(Y, [236.7, 237.0, 240.0, 245.1, 251.1, 255.7, 258.8, 271.0, 292.7, 304.7, 313.7, 321.0]))      # consumer prices, yearly average (BLS CPI-U; 2025 rounded)
@@ -37,21 +40,26 @@ def main():
     U = units(); I['ERCOT'] = I.ERCOT.fillna(I.IND*.9); alive = lambda y: U[(U.y0 <= y) & ~(U.gone <= y)]; G = G[G.st.isin(HUB) & G.mwh.gt(0)].merge(pd.concat([alive(y).groupby('pid').mw.sum().reset_index().assign(year=y) for y in Y]), on=['pid', 'year'])
     f = G.year.map(lambda y: CPI[2025]/CPI[y]); cf = (G.mwh/G.mw/8760).clip(0, 1); price = np.array([I.loc[y, HUB[s][0]]*HUB[s][1] for y, s in zip(G.year, G.st)])*(.85+.2*(1-cf)); G['earn'] = ((price-G.fuel*(G.btu/G.mwh).clip(8.5, 14))*f-A.value['vom_coal'])*G.mwh/G.mw/1e3+30.
     e = G.pivot_table(index='pid', columns='year', values='earn').reindex(columns=Y).ffill(axis=1); a0 = alive(2015); a0 = a0[a0.pid.isin(e.index)].reset_index(drop=True); fom = lambda y: (A.value['fom_coal_a']+A.value['fom_coal_capex']+.126*(y-a0.y0.values)+5.7*.5)*1.30; mar = {y: a0.pid.map(e[y]).values-fom(y) for y in Y}
-    def replay(pace, merchant=0., utility=None):
-        tol = np.where(a0.kind.eq('merchant'), merchant, A.value['coal_stick_iou'] if utility is None else utility); neg = np.zeros(len(a0)); gone = np.full(len(a0), np.inf); mw = a0.mw.values
-        for y in range(2014, 2024):
-            neg = np.where(mar[y] < -tol, neg+1, 0); c = (neg >= 2) & np.isinf(gone)
-            for r in a0.reg.unique():
-                m = a0.reg.values == r; lim = pace*mw[m & (gone > y)].sum()+300; j = np.where(c & m)[0]; j = j[np.argsort((mar[y]+tol)[j])]; t = 0
-                for i in j:
-                    if t+mw[i] <= lim: t += mw[i]; gone[i] = y+A.value['coal_notice']
-        return gone
-    act = a0.gone.between(2016, 2025).values; mw = a0.mw.values/1e3; T = lambda m: round(float(mw[m].sum()), 1); K = {k: a0.kind.eq(k).values for k in ('merchant', 'utility')}
-    def row(n, g): c = (g >= 2016) & (g <= 2025); return dict(name=n, total=T(c), **{k: T(c & v) for k, v in K.items()}, hit=round(T(c & act)/max(T(c), .1), 2), years={y: T(g == y) for y in range(2016, 2026)})
-    P = [row('What closed', a0.gone.values), row(f"The rule at {A.value['coal_pace']:.0%} a year", replay(A.value['coal_pace']))]+[row(f'The rule at {x:.0%} a year', replay(x)) for x in (A.low['coal_pace'], .22)]+[row('The rule, no loss tolerated by utilities', replay(A.value['coal_pace'], utility=0.)), row('The rule, twice the loss tolerated', replay(A.value['coal_pace'], utility=60.))]
-    b = pd.DataFrame({y: alive(y-1).groupby('reg').mw.sum() for y in range(2015, 2026)}); s = (pd.DataFrame({y: U[U.gone == y].groupby('reg').mw.sum() for y in range(2015, 2026)}).reindex(b.index).fillna(0)/b).where(b > 5000).values; s = s[~np.isnan(s)]
-    o = dict(rows=P, start_gw=T(mw > 0), share_all=round(T(act)/T(mw > 0), 2), regional_pace=dict(median=round(float(np.median(s)), 3), p90=round(float(np.quantile(s, .9)), 3), max=round(float(s.max()), 3)), national_best=round(float((U[U.gone.between(2015, 2025)].groupby('gone').mw.sum()/pd.Series({y: alive(y-1).mw.sum() for y in range(2015, 2026)})).max()), 3))
-    json.dump(o, open(HERE+'/data/results/coal_history.json', 'w'), indent=1); [print(r) for r in P]; print({k: v for k, v in o.items() if k != 'rows'})
+    mw = a0.mw.values/1e3; gone = a0.gone.fillna(9999).values; F = ['base', 'merchant', 'small', 'age', 'loss']; T = lambda v: round(float(np.sum(v)), 1); K = {k: a0.kind.eq(k).values for k in ('merchant', 'utility')}
+    X = lambda y: np.stack([np.ones(len(a0)), K['merchant'], a0.mw.values < 300, (y-a0.y0.values-45)/10, np.clip(-(mar[y]+mar[y-1])/2, -100, 100)/30], 1).astype(float)
+
+    def fit(years, n=5):
+        P = [(X(y)[gone > y+1, :n], (gone == y+2)[gone > y+1], mw[gone > y+1]) for y in years]; x, h, q = (np.concatenate([p[k] for p in P]) for k in range(3)); q = q/q.mean()
+        r = minimize(lambda b: -(q*np.where(h, np.log(expit(x@b)+1e-12), np.log(1-expit(x@b)+1e-12))).sum(), np.zeros(n), method='BFGS'); return r.x, np.sqrt(np.diag(r.hess_inv)), r.fun
+
+    def forward(b, years):
+        left = (gone > years[0]+1)*1.; out = {}
+        for y in years: p = expit(X(y)[:, :len(b)]@b); out[y+2] = mw*left*p; left = left*(1-p)
+        return out
+    row = lambda n, o: dict(name=n, total=T(sum(o.values())), years={y: T(v) for y, v in o.items()}, **{k: T(sum(o.values())[v]) for k, v in K.items()}); real = lambda ys: {y+2: mw*(gone == y+2) for y in ys}
+    all_, first, last = range(2015, 2024), range(2015, 2020), range(2020, 2024); b, se, L = fit(all_); b1 = fit(first)[0]; b0 = fit(first, 4)[0]; L0 = fit(all_, 4)[2]
+    blind = dict(real=row('What closed', real(last)), rule=row('The rule, fitted only to closings through 2021', forward(b1, last)), noloss=row('The same without losses', forward(b0, last)))
+    P = [row('What closed', real(all_)), row('The rule', forward(b, all_))]; use = {k: float(A.value['coal_odds_'+k])*(30 if k == 'loss' else 1) for k in F}; act = gone <= 2025
+    for k, v, s in zip(F, b, se): assert abs(v-use[k]) < max(.02, .15*s), f'coal_odds_{k}: the simulator uses {use[k]:.3f}, the fit gives {v:.3f}'
+    assert abs(blind['rule']['total']/blind['real']['total']-1) < .25, blind; assert L0-L > 5, 'losses add nothing to the fit'
+    fleet = pd.DataFrame({y: alive(y-1).groupby('reg').mw.sum() for y in range(2015, 2026)}); s = (pd.DataFrame({y: U[U.gone == y].groupby('reg').mw.sum() for y in range(2015, 2026)}).reindex(fleet.index).fillna(0)/fleet).where(fleet > 5000).values; s = s[~np.isnan(s)]
+    o = dict(rows=P, blind=blind, odds={k: [round(float(v), 3), round(float(s), 3)] for k, v, s in zip(F, b, se)}, better_with_losses=round(float(L0-L), 1), start_gw=T(mw), share_all=round(T(mw[act])/T(mw), 2), regional_pace=dict(median=round(float(np.median(s)), 3), p90=round(float(np.quantile(s, .9)), 3), max=round(float(s.max()), 3)), national_best=round(float((U[U.gone.between(2015, 2025)].groupby('gone').mw.sum()/pd.Series({y: alive(y-1).mw.sum() for y in range(2015, 2026)})).max()), 3))
+    json.dump(o, open(HERE+'/data/results/coal_history.json', 'w'), indent=1); [print(r) for r in P+list(blind.values())]; print({k: v for k, v in o.items() if k not in ('rows', 'blind')}); print('OK')
 
 
 if __name__ == '__main__': main()

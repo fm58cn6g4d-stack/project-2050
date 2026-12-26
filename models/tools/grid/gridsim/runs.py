@@ -43,9 +43,9 @@ def catalog():
         for k in ('demand', 'gas', 'capcost', 'build'):
             for x in ('low', 'high'): R[f'{b}?{k}={x}'] = scenario(on, **{k: x})
         # what drives each part of the system, one at a time (gridsim/industry.py; data/industries.csv)
-        for k in ('all.response', 'all.lead', 'all.ahead', 'all.capacity_cost', 'wind.response', 'crew.response', 'equip.response', 'turbine.response', 'solar.response', 'studies.response', 'windzone.response', 'solarzone.response', 'all.learn_rate', 'orders_years_law' if b == 'plan' else 'orders_years_market', 'conn_built', 'conn_quit_cost', 'conn_clear_years', 'demand_elasticity', 'dc_siting', 'dc_elasticity', 'roof_price_elasticity', 'roof_value_elasticity', 'wacc', 'coal_stick_iou'):
+        for k in ('all.response', 'all.lead', 'all.ahead', 'all.capacity_cost', 'wind.response', 'crew.response', 'equip.response', 'turbine.response', 'solar.response', 'studies.response', 'windzone.response', 'solarzone.response', 'all.learn_rate', 'orders_years_law' if b == 'plan' else 'orders_years_market', 'conn_built', 'conn_quit_cost', 'conn_clear_years', 'demand_elasticity', 'dc_siting', 'dc_elasticity', 'roof_price_elasticity', 'roof_value_elasticity', 'wacc'):
             for x in ('low', 'high'): R[f'{b}?{k}={x}'] = scenario(on, sens={k: x})
-        for k in ('coal_pace',) if b == 'current' else ('coal_look_years', 'build_look_years', 'plan_cycle_years', 'switch_cap', 'pool_share', 'crew.training_share'):
+        for k in ('coal_odds_loss', 'coal_odds_base', 'nuclear_zone_mw') if b == 'current' else ('coal_stick_iou', 'coal_odds_loss', 'coal_odds_base', 'nuclear_zone_mw', 'coal_look_years', 'build_look_years', 'plan_cycle_years', 'switch_cap', 'pool_share', 'crew.training_share'):
             for x in ('low', 'high'): R[f'{b}?{k}={x}'] = scenario(on, sens={k: x})
         for x in (4,): R[f'{b}?linedelay={x}'] = scenario(on, linedelay=x)
     # whole sets of assumptions, to see what outcomes they give together. None is a forecast

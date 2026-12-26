@@ -45,7 +45,7 @@ class Sim:
         s.ret = w.THERM.ret.values.copy(); s.p = {**PO.OFF, **p}; s.years = years or w.YEARS; s.log = log; s.a = {k: (float(v['value']) if p.get('sens', {}).get(k) is None else float(v[p['sens'][k]])) for k, v in w.ROWS.items()} if 'sens' in p else {k: float(v['value']) for k, v in w.ROWS.items()}
         s.phi = PO.permit_effect(p); s.staff = PO.staff_index(p); s.ccs_early = np.zeros(NZ); s.new = {t: np.zeros(NZ) for t in ('gascc', 'gasct', 'gasccs', 'nuclear', 'geo', 'ldes')}
         s.bp = np.zeros(NZ); s.be = np.zeros(NZ); s.vnew = np.zeros(len(w.BINS)); s.vcred = np.zeros(len(w.BINS)); s.pipe = {t: np.zeros(NZ) for t in ('wind', 'solar', 'offwind', 'gascc', 'gasct')}
-        s.addf = np.zeros(len(LK)); s.coal = w.COAL.copy(); s.coal['state'] = 'run'; s.coal['close'] = np.nan; s.coal['why'] = ''; s.coal['neg'] = 0; s.coal['margin'] = np.nan; s.coal['ccs_on'] = np.nan; s.coal['conv'] = False; s.coal['idle'] = 0.; s.coal['sw'] = 0.; s.swcost = 0.; s.coal['hist'] = [[] for _ in range(len(s.coal))]
+        s.addf = np.zeros(len(LK)); s.coal = w.COAL.copy(); s.coal['state'] = 'run'; s.coal['close'] = np.nan; s.coal['why'] = ''; s.coal['neg'] = 0; s.coal['margin'] = np.nan; s.coal['ccs_on'] = np.nan; s.coal['conv'] = False; s.coal['idle'] = 0.; s.coal['haz'] = 0.; s.coal['draw'] = [-np.log(1-(zlib.crc32(f'{i}/{j}'.encode())+.5)/2**32) for i, j in zip(s.coal.pid, s.coal.gid)]; s.coal['sw'] = 0.; s.swcost = 0.; s.coal['hist'] = [[] for _ in range(len(s.coal))]
         s.dcprev = 0.; s.safe = 0.; s.lines = [dict(l, start=None) for l in LN.named()]; s.nl = 0; s.share29 = None; s.gasmult = 1.; s.retired_mw = np.zeros(NZ); s.reuse = np.zeros(NZ); s.ccgas = []; s.out = {}; s.dcshort = np.zeros(NZ); s.last = 2025; s.lastb = None; s.bases = {}; s.cohort = []; s.intermw = 0.; s.paid = {}; s.ccs_started = 0.
         # announced coal closures, held by federal orders while those continue
         c = s.coal; sch = c.yr.notna(); c.loc[sch, 'close'] = c.yr[sch]+c.mr[sch].fillna(12)/12; held = sch & (c.close < s.a['hold_until']); c['held'] = held; c.loc[held, 'close'] = max(s.a['hold_until'], 0)+1.; c.loc[sch, 'why'] = 'announced'
@@ -473,8 +473,11 @@ class Sim:
         z = c.z.values; mc = (c.hr*(c.fuel_usd*(1+.002*(y-2025))+c.co2r*sc[z])+a['vom_coal']).values; av = w.AV['coal'][z]; up = s.expect(y, a['coal_look_years'], sc, PO.carbon_price(y, p['price_first'], p['price_repeal'], p['price_scale']) if p['price'] else 0.); s.up = up
         spread = pr[z]+(up[:, None]*s.marginal())[z]-mc[:, None]-(c.hr*c.co2r*up[z]).values[:, None]      # judged on the carbon price expected over the next years: its own cost rises, and so does the power price
         day = lambda x: x.reshape(len(c), -1, 8); d = np.maximum(spread, 0)*1.; lo = np.where(spread < 0, spread*a['coal_min_load'], spread); dd = np.maximum(day(lo*av).sum(2), 0); en = dd[:, :w.NR//8]@w.WT[::8]/1e3; cv = (s.price[z]*av)[:, S].sum(1)/1e3-0; cv = np.minimum(cv+np.where(AD.PJ[z], max(s.pjmv, 0.)*AD.rating(y)['coal']/1e3, 0.), 200.)
-        mar = en+cv-s.fom(c, y).values; c['margin'] = mar; c['en'] = en; c['cv'] = cv; stick = c.kind.map(dict(merchant=0., iou=a['coal_stick_iou'], public=a['coal_stick_public'])).values.copy(); refi = p['refi'] and y >= 2029
+        mar = en+cv-s.fom(c, y).values; was = c.margin.fillna(pd.Series(mar, c.index)).values.copy(); c['margin'] = mar; c['en'] = en; c['cv'] = cv; stick = c.kind.map(dict(merchant=0., iou=a['coal_stick_iou'], public=a['coal_stick_public'])).values.copy(); refi = p['refi'] and y >= 2029; stick0 = stick
         if refi: stick = np.where(c.kind.eq('merchant'), stick, np.minimum(stick, a['coal_stick_refi']))
+        # each owner's yearly odds of closing: they rise with its losses over the last two decisions, the unit's age and a merchant owner, and fall with its size. Fitted to 2017-2021 closings and tested on 2022-2025
+        # (tests/test_coal_history.py). Refinanced debt makes the same loss count for more. A unit closes when its odds have added up to a draw fixed in advance for that unit, so two runs differ only by what changes in them
+        loss = np.maximum(-(mar+was)/2, -100.)+stick0-stick; odds = 1/(1+np.exp(-(a['coal_odds_base']+a['coal_odds_merchant']*c.kind.eq('merchant')+a['coal_odds_small']*(c.mw < 300)+a['coal_odds_age']*(y-c.y0-45)/10+a['coal_odds_loss']*loss))).values
         bad = mar < -stick; c['neg'] = np.where(bad, c.neg+step, 0); need = 2; held = y < a['hold_until']; tight = capval[z]/1e3 > 170
         # announced dates: an owner whose unit now earns well beyond its costs puts the closure off; one losing money keeps to it
         ann = run & c.why.str.startswith('announced') & (c.close > y+.5) & (c.close <= y+step+2) & (mar > 20) & ~c.held; c.loc[ann, 'close'] = c.close+3; c.loc[ann, 'why'] = 'announced, then put off: it is earning more than it costs'
@@ -483,18 +486,19 @@ class Sim:
             j = run & (c.idle >= 5) & c.close.isna(); c.loc[j, 'close'] = y+a['coal_notice']; c.loc[j, 'state'] = 'notice'; c.loc[j, 'why'] = 'plan test: it ran less than a tenth of the time for five years'
         # a regulated or public utility decides in its resource plan, filed every few years; a merchant owner can decide in any year
         cyc = max(1, int(round(a['plan_cycle_years']))); turn = c.kind.eq('merchant') | np.array([step >= cyc or (y+zlib.crc32(str(e).encode())) % cyc == 0 for e in c.entity])
-        cand = run & turn & ~c.why.str.startswith(('uneconomic', 'plan')) & (c.neg >= need) & (~(c.close <= y+a['coal_notice']+.5))
+        free = run & c.close.isna() & ~c.why.str.startswith(('uneconomic', 'age', 'plan')); cand = run & turn & ~c.why.str.startswith(('uneconomic', 'age', 'plan')) & (c.neg >= need) & (~(c.close <= y+a['coal_notice']+.5))
+        # a scheduled carbon price or closing date is a known loss, not a guess about the market: an owner facing losses beyond what it will bear gives notice in its next plan, with no yearly limit (Espen, December 25, 2026)
+        known = y >= p['expect_from'] and (p['price'] or p['pps'])
         if not held:
-            # under today's law, closings go no faster than regions have managed: commissions, contracts, replacement plants and reliability studies set the pace (tests/test_coal_history.py). Units stay where supply is short
+            c['haz'] = c.haz-np.log(1-odds)*step*free; drawn = free & (c.haz > c.draw)
             for r in range(w.NG):
-                j = c.index[cand & (w.RI[z] == r)]; j = sorted(j, key=lambda i: mar[i]+stick[i]); lim_ = ((p['coal_cap'] or 1.) if y >= p['expect_from'] and (p['price'] or p['pps'] or p['refi']) else a['coal_pace'])*step*c.mw[(w.RI[z] == r) & c.state.isin(['run', 'notice', 'ccs'])].sum()+300; tot = 0
+                j = c.index[(drawn | (cand if known else False)) & (w.RI[z] == r)]; j = sorted(j, key=lambda i: mar[i]+stick[i]); lim_ = p['coal_cap']*step*c.mw[(w.RI[z] == r) & c.state.isin(['run', 'notice', 'ccs'])].sum()+300 if p['coal_cap'] else np.inf; tot = 0
                 for i in j:
-                    if tight[i]: c.loc[i, 'why'] = 'losing money, but held open: the area is short of reliable power'; continue
+                    if tight[i]: c.loc[i, 'why'] = 'its owner would close it, but it is held open: the area is short of reliable power'; continue
                     if tot+c.mw[i] > lim_: continue
-                    tot += c.mw[i]; gascheap = s.O['gasprice']
-                    c.loc[i, 'state'] = 'notice'; c.loc[i, 'close'] = y+a['coal_notice']
-                    price = c.hr[i]*c.co2r[i]*sc[z[i]]*en[i]*0+1; share = c.hr[i]*c.co2r[i]*(sc[z[i]]+up[z[i]]); soon = up[z[i]] > .25*(sc[z[i]]+up[z[i]])
-                    c.loc[i, 'why'] = ('uneconomic: '+(('the carbon price it expects adds $%.0f a megawatt-hour' if soon else 'the carbon price adds $%.0f a megawatt-hour') % share if share > 12 else 'power prices are below its running and upkeep costs'))
+                    tot += c.mw[i]; c.loc[i, 'state'] = 'notice'; c.loc[i, 'close'] = y+a['coal_notice']
+                    share = c.hr[i]*c.co2r[i]*(sc[z[i]]+up[z[i]]); soon = up[z[i]] > .25*(sc[z[i]]+up[z[i]])
+                    c.loc[i, 'why'] = ('uneconomic: '+(('the carbon price it expects adds $%.0f a megawatt-hour' if soon else 'the carbon price adds $%.0f a megawatt-hour') % share if share > 12 else 'power prices are below its running and upkeep costs')) if loss[i] > 0 else f'age: it covers its costs, but units like it, {y-int(c.y0[i])} years old, close at about {odds[i]:.0%} a year'
         # capture retrofits: owners weigh 45Q and the carbon price avoided against cost; begun 2030-2039, seven years to build, 3 GW a year, near suitable storage
         CAP = p['capture']
         if y >= 2030 and y <= 2039 and not (p['pps'] and CAP < .9):       # under the 2040 rule a unit that captures less than 90% counts as unabated and closes, so no owner starts one
@@ -506,7 +510,7 @@ class Sim:
         if p['pps']:      # CLI-4A.01: no coal unit without capture after the end of 2039
             j = run & (c.close.isna() | (c.close >= p['pps_year'])) & (y >= p['pps_year']-3-step); c.loc[j, 'close'] = p['pps_year']-.01; c.loc[j, 'why'] = 'plan: the power plant standard ends coal without carbon capture by 2040'
         # the grid operator looks again before the date: while an area is short of reliable power, a closing its owner chose waits
-        late = c.state.eq('notice') & c.why.str.startswith('uneconomic') & (c.close <= nxt+.5) & tight; c.loc[late, 'close'] = nxt+1.
+        late = c.state.eq('notice') & c.why.str.startswith(('uneconomic', 'age')) & (c.close <= nxt+.5) & tight; c.loc[late, 'close'] = nxt+1.
         for i, st, mg, cl in zip(c.index, c.state, c.margin, c.close): c.at[i, 'hist'].append((y, st, round(float(mg), 1)))
 
     def run(s):
