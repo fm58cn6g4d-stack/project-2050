@@ -87,8 +87,20 @@ ok("the standard's capped payments reach the retail price (retailAcp; review R-2
 
 # --- benchmarks the status rests on
 B = {b["id"]: b for b in run.benchmarks(E, ACC, R["households"]) if "id" in b}
-for bid in ("DA-1", "DA-2", "BL-1", "PR-1", "BK-1"):
+for bid in ("DA-1", "DA-2", "BL-1m", "PR-1", "BK-1"):   # BL-1 itself is reported, pass or fail; BL-1m matches EIA's coal closing dates (0.5.0)
     ok(f"benchmark {bid} passes", B[bid]["result"].startswith("pass"), B[bid]["model"])
+
+# --- coal owners (0.5.0): the fit is the one in assumptions.csv; no one acts on the plan before it can be law; the rule answers in the right direction
+import coal_history  # noqa: E402
+fitted = coal_history.fit(coal_history.panel())
+ok("coal owners: assumptions.csv carries the fit to 2015-2025's closures", all(abs(x - m.a(k)) < 6e-4 for x, k in zip(fitted, ("coal_b0", "coal_b_merchant", "coal_b_small", "coal_b_age"))) and abs(-fitted[4] - m.a("coal_b_margin")) < 6e-5,
+   ", ".join(f"{x:.4f}" for x in fitted))
+coal = lambda c, y: E[c][y]["cap"]["coal"]   # noqa: E731
+ok("coal owners: the plan closes no more coal than current law before it can be law", all(abs(coal("decided", y) - coal("cl", y)) < 1e-6 for y in range(2025, int(m.a("law_year")) + 1)))
+ok("investors: the plan builds no more wind and solar than current law before it can be law", all(abs(E["decided"][y]["cap"][k] - E["cl"][y]["cap"][k]) < 1e-6 for y in range(2025, int(m.a("law_year")) + 1) for k in ("solar", "wind", "stor")))
+ok("coal owners: the carbon price closes coal sooner, and none runs uncaptured from 2040", all(coal("decided", y) <= coal("cl", y) + 0.5 for y in range(2030, 2051)) and coal("decided", 2040) < 1e-6)
+ok("coal owners: the loans bring closings forward", coal("decided", 2039) < coal("coal_noloan", 2039))
+ok("coal owners: cheaper firm capacity closes more coal", coal("coal_lowcap", 2036) < coal("decided", 2036))
 
 # --- the history check (HI-1): inputs traced to the saved EIA text; it runs every year and the gap is reported, not tuned away
 import history  # noqa: E402
@@ -270,6 +282,64 @@ ok("clean standard: the law's 80% and 100% of sales are 73.7% and 92.1% of gener
 _acp = {k: _rec["scenarios"][k]["window_2030_39"]["acp"] for k in ("decided_fast", "decided", "decided_slow")}
 ok("clean standard: slower building means higher payments (fast, central, slow)", _acp["decided_fast"] <= _acp["decided"] < _acp["decided_slow"], str(_acp))
 ok("clean standard: no payment in a year when clean power meets the target", all(v == 0 for y, v in _rec["provisions"]["CLI-3A.02"]["by_year"].items() if int(y) >= 2040))
+
+# --- factories grow by degrees (0.5.0, kSmooth): a small change elsewhere can't move wind building onto another track
+import coal_owners as co  # noqa: E402
+_dcase = {k: v for k, v in next(c for c in m.config()["cases"] if c["id"] == "decided").items() if k not in ("mc", "households")}
+def _kept(share):   # the decided set if owners kept this share of announced coal closings under the hold orders
+    w = dict(m.config()["world"], coalUnits=co.world(m.A, annEarly=share))
+    r = {x["year"]: x for x in m.run_engine(dict(cases=[_dcase], mcDraws=0, mcSeed=1, world=w))["cases"]["decided"]}
+    return r[2040]["cap"]["wind"]
+_w = [_kept(x / 10) for x in range(5, 10)]
+ok("factories: wind built by 2040 moves smoothly with the coal closings kept", max(abs(b - a) for a, b in zip(_w, _w[1:])) < 0.01 * _w[0], str([round(x, 1) for x in _w]))
+
+# --- switching coal units to gas: its costs reach the owner's decision and yearly power costs (Codex on #798)
+def _drun(**w):
+    return {x["year"]: x for x in m.run_engine(dict(cases=[_dcase], mcDraws=0, mcSeed=1, world=dict(m.config()["world"], **w), keep=["coalOwners"]))["cases"]["decided"]}
+def _sw(r): return sum((r[y].get("coalOwners") or {}).get("converted", 0) for y in r)
+def _dcost(a, b, y): return (b[y]["retail"] - a[y]["retail"]) * a[y]["G"] / 100   # $ billion a year: cents times TWh
+_cu = co.world(m.A); _b0 = _drun(coalUnits=_cu); _gw = _sw(_b0)
+# $1,000 more a kW for every gas line, with a grant to the owner of the same amount: the same switches, dearer by a known capital cost
+_pp = lambda d: [dict(u, pipe=(u["pipe"] if u["pipe"] is not None else m.a("coal_conv_pipe")) + d) for u in _cu["units"]]
+_p0, _p1 = _drun(coalUnits=dict(units=_pp(0), rules=_cu["rules"])), _drun(coalUnits=dict(units=_pp(1000), rules=dict(_cu["rules"], convSubsidy=1000 * m.a("coal_infl_2022"))))
+_sh = _dcost(_p0, _p1, 2041) / (_sw(_p0) * 1.1)
+ok("gas switching: its capital reaches yearly power costs at 5-12% a year, not all at once", abs(_sw(_p0) - _sw(_p1)) < 1 and 0.05 < _sh < 0.12, f"{_sh:.3f}, {_sw(_p0):.1f} and {_sw(_p1):.1f} GW")
+# $100 more coal upkeep a kW: with all coal gone, the only plants still paying it are those that switched, at two thirds
+_fom = dict(solar=19, wind=33, cc=15, ct=9, ccs=34, stor=46, nuc=150, coal=50); _f1 = _drun(coalUnits=_cu, fom=dict(_fom, coal=150)); _nc = dict(_cu, rules=dict(_cu["rules"], convert=False))
+_up = (_dcost(_b0, _f1, 2041) - _dcost(_drun(coalUnits=_nc), _drun(coalUnits=_nc, fom=dict(_fom, coal=150)), 2041)) / (_gw * 0.1)
+ok("gas switching: a switched plant keeps two thirds of its upkeep in power costs", 0.45 < _up < 0.9, f"{_up:.2f}")
+# one 500 MW unit, power at $60 whenever it runs: the clean standard's price lowers what a switched plant earns
+_js = """const M=require(process.argv[1]),R=JSON.parse(process.argv[2]),w=Object.assign({},M.WORLD);const f=lam=>{const U=[{mw:500,hr:10.5,fuel:2.4,ef:0.095,y0:1980,fgd:1,kind:'utility',pipe:50}];
+M.coalOwners(U,R,{y:2033,d:{firm:1000,bands:Array(40).fill(60)},P5:0,lam,w,need:1000,firmBase:0,kNew:100,rule:null,refi:false,room:1});return U[0].convNet};console.log(JSON.stringify([f(0),f(10)]))"""
+_n = json.loads(subprocess.run(["node", "-e", _js, os.path.join(os.path.dirname(os.path.abspath(__file__)), "engine", "cfd-model.js"), json.dumps(_cu["rules"])], check=True, capture_output=True, text=True).stdout)
+ok("gas switching: the owner counts the clean standard's price on the plant's gas power", _n[0] - _n[1] > 50, f"{_n}")
+# the same unit with firm capacity worth $0 and $100 a kW: coal and a switched plant both earn it on the share that counts as firm
+_js2 = _js.replace("const f=lam=>", "const f=kNew=>").replace("lam,w,", "lam:0,w,").replace("kNew:100", "kNew").replace("return U[0].convNet", "return [U[0].margin,U[0].convNet]").replace("f(0),f(10)", "f(0),f(100)")
+_c = json.loads(subprocess.run(["node", "-e", _js2, os.path.join(os.path.dirname(os.path.abspath(__file__)), "engine", "cfd-model.js"), json.dumps(_cu["rules"])], check=True, capture_output=True, text=True).stdout)
+_dc, _dg = _c[1][0] - _c[0][0], _c[1][1] - _c[0][1]
+ok("firm capacity's value: a coal unit and a switched one are paid on the same share", abs(_dc - _dg) < 0.01 and abs(_dc - 100 * m.a("coal_avail")) < 0.01, f"{_dc:.1f} and {_dg:.1f} of $100")
+
+# a switched unit runs as the plant its owner weighed, not as a new turbine (Codex on #798)
+_js3 = """const M=require(process.argv[1]),w=Object.assign({},M.WORLD),S=g=>Object.assign({},w.cap,{coal:0,cg:g,cgHr:11,windE:w.cap.wind*w.cf.wind*8.76,solE:w.cap.solar*w.cf.solar*8.76});
+const a=M.dispatch(S(0),4400,50,w,2033),b=M.dispatch(S(10),4400,50,w,2033),t=b.T.filter(x=>x.k==='cg');
+console.log(JSON.stringify({firm:b.firm-a.firm,gw:t.reduce((q,x)=>q+x.gw,0),hr:t[0].hr,vc:t.reduce((q,x)=>q+x.vc,0)/t.length,want:11*(w.gasPower+50*t[0].ef/11)+w.coalVom*0.75}))"""
+_d = json.loads(subprocess.run(["node", "-e", _js3, os.path.join(os.path.dirname(os.path.abspath(__file__)), "engine", "cfd-model.js")], check=True, capture_output=True, text=True).stdout)
+ok("gas switching: 10 GW switched adds 8 GW of firm capacity and runs at its own heat rate and cost", abs(_d["firm"] - 8) < 1e-6 and abs(_d["gw"] - 8) < 1e-6 and _d["hr"] == 11 and abs(_d["vc"] - _d["want"]) < 0.01, f"{_d}")
+ok("gas switching: every switched unit stays on the books as its own plant type", abs(_b0[2041]["cap"]["cg"] - _gw) < 0.01 and 10 < _b0[2041]["cap"]["cgHr"] < 13, f"{_b0[2041]['cap']['cg']:.1f} GW, heat rate {_b0[2041]['cap']['cgHr']:.2f}")
+_ge = {x["year"]: x for x in m.run_engine(dict(cases=[dict(_dcase, policy=dict(_dcase["policy"], gasEnd=2045))], mcDraws=0, mcSeed=1, world=dict(m.config()["world"], coalUnits=_cu)))["cases"]["decided"]}
+ok("gas switching: where a policy ends their gas in 2045, they close then", _ge[2044]["cap"]["cg"] > 1 and _ge[2045]["cap"]["cg"] == 0, f"{_ge[2044]['cap']['cg']:.1f} GW in 2044")
+
+# an owner's announced closing date holds for capacity already under notice for a later year (Codex on #798)
+_js4 = """const M=require(process.argv[1]),R=Object.assign(JSON.parse(process.argv[2]),{annEarly:1,annKept:1}),w=Object.assign({},M.WORLD);
+const U=[{mw:500,hr:10.5,fuel:2.4,ef:0.095,y0:1960,fgd:1,kind:'utility',pipe:50,close:2034,due:[[2034,250]]}];
+const o=M.coalOwners(U,R,{y:2033,d:{firm:1000,bands:Array(40).fill(20)},P5:0,lam:0,w,need:1000,firmBase:0,kNew:100,rule:null,refi:false,room:1});console.log(JSON.stringify([o.closed,U[0].mw]))"""
+_a = json.loads(subprocess.run(["node", "-e", _js4, os.path.join(os.path.dirname(os.path.abspath(__file__)), "engine", "cfd-model.js"), json.dumps(_cu["rules"])], check=True, capture_output=True, text=True).stdout)
+ok("coal owners: a unit whose owner keeps the announced date closes whole on it, notices for later years included", abs(_a[0] - 0.5) < 1e-9 and _a[1] < 1e-6, f"{_a}")
+# the owners' list and the fleet total are the same coal, in every year and in the case with the most retrofits
+_all = dict(json.loads(json.dumps(m.config())), mcDraws=0, keep=["coalOwners"])
+_all["cases"] = [{k: v for k, v in c.items() if k not in ("mc", "households")} for c in _all["cases"] if c["id"] in ("cl", "decided", "retro_hi_rcredit")]
+_gap = {i: max(abs(q["coalOwners"]["open"] - q["cap"]["coal"]) for q in v if q.get("coalOwners")) for i, v in m.run_engine(_all)["cases"].items()}
+ok("coal owners: their units add up to the fleet every year", len(_gap) == 3 and max(_gap.values()) < 1e-6, f"{_gap}")
 
 print(f"{len(fails)} FAILED: {fails}" if fails else "energy model: all passed")
 sys.exit(1 if fails else 0)

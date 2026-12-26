@@ -1,0 +1,430 @@
+pid,gid,pipe_usd22_kw,pipe_basis,can_switch
+3,4,29.6,EPA table 5-22,1
+3,5,29.6,EPA table 5-22,1
+26,5,140.2,median of the listed plants (assumption),1
+59,1,41.5,EPA table 5-22,1
+60,1,105.5,EPA table 5-22,1
+60,2,105.5,EPA table 5-22,1
+108,1,103.3,EPA table 5-22,1
+130,1,840.9,EPA table 5-22,1
+130,2,840.9,EPA table 5-22,1
+130,3,840.9,EPA table 5-22,1
+130,4,840.9,EPA table 5-22,1
+136,2,43.0,EPA table 5-22,1
+160,ST3,12.1,EPA table 5-22,1
+165,2,307.7,EPA table 5-22,1
+298,1,140.2,median of the listed plants (assumption),1
+298,2,140.2,median of the listed plants (assumption),1
+470,2,140.2,median of the listed plants (assumption),1
+470,3,140.2,median of the listed plants (assumption),1
+525,1,140.2,median of the listed plants (assumption),1
+525,2,140.2,median of the listed plants (assumption),1
+564,1,140.2,median of the listed plants (assumption),1
+564,2,140.2,median of the listed plants (assumption),1
+602,1,140.2,median of the listed plants (assumption),1
+602,2,140.2,median of the listed plants (assumption),1
+628,5,40.8,EPA table 5-22,1
+628,ST4,40.8,EPA table 5-22,1
+667,1,196.2,EPA table 5-22,0
+667,2,196.2,EPA table 5-22,0
+703,1,58.2,EPA table 5-22,1
+703,2,58.2,EPA table 5-22,1
+703,3,58.2,EPA table 5-22,1
+703,4,58.2,EPA table 5-22,1
+876,1,140.2,median of the listed plants (assumption),1
+876,2,140.2,median of the listed plants (assumption),1
+879,5,140.2,median of the listed plants (assumption),1
+879,6,140.2,median of the listed plants (assumption),1
+889,1,140.2,median of the listed plants (assumption),1
+889,2,140.2,median of the listed plants (assumption),1
+963,4,100.3,EPA table 5-22,1
+976,1,140.2,median of the listed plants (assumption),0
+976,2,140.2,median of the listed plants (assumption),0
+976,3,140.2,median of the listed plants (assumption),0
+983,1,177.6,EPA table 5-22,1
+983,2,177.6,EPA table 5-22,1
+983,3,177.6,EPA table 5-22,1
+983,4,177.6,EPA table 5-22,1
+983,5,177.6,EPA table 5-22,1
+983,6,177.6,EPA table 5-22,1
+994,4,140.2,median of the listed plants (assumption),1
+994,ST3,140.2,median of the listed plants (assumption),1
+997,12,140.2,median of the listed plants (assumption),1
+1001,1,140.2,median of the listed plants (assumption),1
+1001,2,140.2,median of the listed plants (assumption),1
+1004,ST,140.2,median of the listed plants (assumption),1
+1012,2,140.2,median of the listed plants (assumption),1
+1012,3,140.2,median of the listed plants (assumption),1
+1040,1,168.5,EPA table 5-22,1
+1040,2,168.5,EPA table 5-22,1
+1073,3,140.2,median of the listed plants (assumption),1
+1082,3,40.8,EPA table 5-22,1
+1082,4,40.8,EPA table 5-22,1
+1091,3,782.6,EPA table 5-22,1
+1167,7,3.4,EPA table 5-22,1
+1167,8,3.4,EPA table 5-22,1
+1167,9,3.4,EPA table 5-22,1
+1241,1,173.2,EPA table 5-22,1
+1241,2,173.2,EPA table 5-22,1
+1250,4,140.2,median of the listed plants (assumption),1
+1250,5,140.2,median of the listed plants (assumption),1
+1355,3,140.2,median of the listed plants (assumption),1
+1356,1,250.3,EPA table 5-22,1
+1356,2,250.3,EPA table 5-22,1
+1356,3,250.3,EPA table 5-22,1
+1356,4,250.3,EPA table 5-22,1
+1364,2,125.6,EPA table 5-22,1
+1364,3,125.6,EPA table 5-22,1
+1364,4,125.6,EPA table 5-22,1
+1379,1,213.3,EPA table 5-22,1
+1379,2,213.3,EPA table 5-22,1
+1379,3,213.3,EPA table 5-22,1
+1379,4,213.3,EPA table 5-22,1
+1379,5,213.3,EPA table 5-22,1
+1379,6,213.3,EPA table 5-22,1
+1379,7,213.3,EPA table 5-22,1
+1379,8,213.3,EPA table 5-22,1
+1379,9,213.3,EPA table 5-22,1
+1384,1,479.8,EPA table 5-22,1
+1384,2,479.8,EPA table 5-22,1
+1393,6,26.4,EPA table 5-22,1
+1710,1,140.2,median of the listed plants (assumption),1
+1710,2,140.2,median of the listed plants (assumption),1
+1710,3,140.2,median of the listed plants (assumption),1
+1733,1,140.2,median of the listed plants (assumption),1
+1733,2,140.2,median of the listed plants (assumption),1
+1733,3,140.2,median of the listed plants (assumption),1
+1733,4,140.2,median of the listed plants (assumption),1
+1893,3,5.3,EPA table 5-22,1
+1893,4,5.3,EPA table 5-22,1
+1915,1,140.2,median of the listed plants (assumption),1
+2079,5,158.2,EPA table 5-22,1
+2103,1,197.1,EPA table 5-22,1
+2103,2,197.1,EPA table 5-22,1
+2103,3,197.1,EPA table 5-22,1
+2103,4,197.1,EPA table 5-22,1
+2107,1,140.2,median of the listed plants (assumption),1
+2107,2,140.2,median of the listed plants (assumption),1
+2167,1,255.4,EPA table 5-22,1
+2167,2,255.4,EPA table 5-22,1
+2168,1,156.6,EPA table 5-22,1
+2168,2,156.6,EPA table 5-22,1
+2168,3,156.6,EPA table 5-22,1
+2240,6,47.0,EPA table 5-22,1
+2240,7,47.0,EPA table 5-22,1
+2240,8,47.0,EPA table 5-22,1
+2277,1,99.6,EPA table 5-22,1
+2277,2,99.6,EPA table 5-22,1
+2291,4,140.2,median of the listed plants (assumption),1
+2291,5,140.2,median of the listed plants (assumption),1
+2364,1,434.9,EPA table 5-22,1
+2364,2,434.9,EPA table 5-22,1
+2442,4,140.2,median of the listed plants (assumption),1
+2442,5,140.2,median of the listed plants (assumption),1
+2712,1,131.3,EPA table 5-22,1
+2712,2,131.3,EPA table 5-22,1
+2712,3,131.3,EPA table 5-22,1
+2712,4,131.3,EPA table 5-22,1
+2727,2,140.2,median of the listed plants (assumption),1
+2727,4,140.2,median of the listed plants (assumption),1
+2817,1,236.1,EPA table 5-22,1
+2817,2,236.1,EPA table 5-22,1
+2823,1,155.5,EPA table 5-22,1
+2823,2,155.5,EPA table 5-22,1
+2828,1,104.0,EPA table 5-22,1
+2828,2,104.0,EPA table 5-22,1
+2828,3,104.0,EPA table 5-22,1
+2832,7,140.2,median of the listed plants (assumption),1
+2832,8,140.2,median of the listed plants (assumption),1
+2876,1,170.9,EPA table 5-22,1
+2876,2,170.9,EPA table 5-22,1
+2876,3,170.9,EPA table 5-22,1
+2876,4,170.9,EPA table 5-22,1
+2876,5,170.9,EPA table 5-22,1
+2914,3,140.2,median of the listed plants (assumption),1
+2914,4,140.2,median of the listed plants (assumption),1
+2935,10,140.2,median of the listed plants (assumption),1
+2935,7,140.2,median of the listed plants (assumption),1
+2935,8,140.2,median of the listed plants (assumption),1
+2935,9,140.2,median of the listed plants (assumption),1
+2936,3,140.2,median of the listed plants (assumption),1
+2936,5,140.2,median of the listed plants (assumption),1
+2936,7,140.2,median of the listed plants (assumption),1
+2936,ST2,140.2,median of the listed plants (assumption),1
+2952,6,320.9,EPA table 5-22,1
+2963,3,140.2,median of the listed plants (assumption),1
+3118,1,140.2,median of the listed plants (assumption),1
+3118,2,140.2,median of the listed plants (assumption),1
+3130,FB1,27.9,EPA table 5-22,0
+3136,1,140.2,median of the listed plants (assumption),1
+3136,2,140.2,median of the listed plants (assumption),1
+3297,1,140.2,median of the listed plants (assumption),1
+3297,2,140.2,median of the listed plants (assumption),1
+3298,ST1,140.2,median of the listed plants (assumption),1
+3399,1,140.2,median of the listed plants (assumption),1
+3399,2,140.2,median of the listed plants (assumption),1
+3403,1,140.2,median of the listed plants (assumption),1
+3403,2,140.2,median of the listed plants (assumption),1
+3403,3,140.2,median of the listed plants (assumption),1
+3403,4,140.2,median of the listed plants (assumption),1
+3407,1,140.2,median of the listed plants (assumption),1
+3407,2,140.2,median of the listed plants (assumption),1
+3407,3,140.2,median of the listed plants (assumption),1
+3407,4,140.2,median of the listed plants (assumption),1
+3407,5,140.2,median of the listed plants (assumption),1
+3407,6,140.2,median of the listed plants (assumption),1
+3407,7,140.2,median of the listed plants (assumption),1
+3407,8,140.2,median of the listed plants (assumption),1
+3407,9,140.2,median of the listed plants (assumption),1
+3470,5,24.7,EPA table 5-22,1
+3470,6,24.7,EPA table 5-22,1
+3470,7,24.7,EPA table 5-22,1
+3470,8,24.7,EPA table 5-22,1
+3845,2,140.2,median of the listed plants (assumption),1
+3935,1,106.2,EPA table 5-22,1
+3935,2,106.2,EPA table 5-22,1
+3935,3,106.2,EPA table 5-22,1
+3943,1,85.1,EPA table 5-22,1
+3943,2,85.1,EPA table 5-22,1
+3944,1,147.2,EPA table 5-22,1
+3944,2,147.2,EPA table 5-22,1
+3944,3,147.2,EPA table 5-22,1
+3948,1,4.7,EPA table 5-22,1
+3948,2,4.7,EPA table 5-22,1
+3954,1,214.9,EPA table 5-22,1
+3954,2,214.9,EPA table 5-22,1
+3954,3,214.9,EPA table 5-22,1
+4041,7,140.2,median of the listed plants (assumption),1
+4041,8,140.2,median of the listed plants (assumption),1
+4050,5,140.2,median of the listed plants (assumption),1
+4078,3,205.5,EPA table 5-22,1
+4078,4,205.5,EPA table 5-22,1
+4158,1,67.4,EPA table 5-22,1
+4158,2,67.4,EPA table 5-22,1
+4158,3,67.4,EPA table 5-22,1
+4158,4,67.4,EPA table 5-22,1
+4162,1,140.2,median of the listed plants (assumption),1
+4162,2,140.2,median of the listed plants (assumption),1
+4271,1,819.4,EPA table 5-22,1
+6002,1,295.6,EPA table 5-22,1
+6002,2,295.6,EPA table 5-22,1
+6002,3,295.6,EPA table 5-22,1
+6002,4,295.6,EPA table 5-22,1
+6004,1,140.2,median of the listed plants (assumption),1
+6004,2,140.2,median of the listed plants (assumption),1
+6009,1,140.2,median of the listed plants (assumption),1
+6009,2,140.2,median of the listed plants (assumption),1
+6017,1,140.2,median of the listed plants (assumption),1
+6018,2,322.6,EPA table 5-22,1
+6021,1,140.2,median of the listed plants (assumption),1
+6021,2,140.2,median of the listed plants (assumption),1
+6021,3,140.2,median of the listed plants (assumption),1
+6030,1,292.5,EPA table 5-22,1
+6030,2,292.5,EPA table 5-22,1
+6034,ST1,140.2,median of the listed plants (assumption),1
+6034,ST2,140.2,median of the listed plants (assumption),1
+6041,1,211.4,EPA table 5-22,1
+6041,2,211.4,EPA table 5-22,1
+6041,3,211.4,EPA table 5-22,0
+6041,4,211.4,EPA table 5-22,0
+6055,1,140.2,median of the listed plants (assumption),1
+6055,3,140.2,median of the listed plants (assumption),1
+6064,1,293.6,EPA table 5-22,1
+6065,1,67.0,EPA table 5-22,1
+6065,2,67.0,EPA table 5-22,1
+6068,1,157.8,EPA table 5-22,1
+6068,2,157.8,EPA table 5-22,1
+6068,3,157.8,EPA table 5-22,1
+6071,1,234.9,EPA table 5-22,1
+6071,2,234.9,EPA table 5-22,1
+6073,1,140.2,median of the listed plants (assumption),1
+6073,2,140.2,median of the listed plants (assumption),1
+6076,3,1205.3,EPA table 5-22,1
+6076,4,1205.3,EPA table 5-22,1
+6077,1,76.8,EPA table 5-22,1
+6077,2,76.8,EPA table 5-22,1
+6085,17,140.2,median of the listed plants (assumption),1
+6085,18,140.2,median of the listed plants (assumption),1
+6090,1,140.2,median of the listed plants (assumption),1
+6090,3,140.2,median of the listed plants (assumption),1
+6095,1,348.5,EPA table 5-22,1
+6095,2,348.5,EPA table 5-22,1
+6096,1,132.1,EPA table 5-22,1
+6096,2,132.1,EPA table 5-22,1
+6098,1,205.6,EPA table 5-22,1
+6101,1,236.1,EPA table 5-22,1
+6113,1,257.5,EPA table 5-22,1
+6113,2,257.5,EPA table 5-22,1
+6113,3,257.5,EPA table 5-22,1
+6113,4,257.5,EPA table 5-22,1
+6113,5,257.5,EPA table 5-22,1
+6138,1,860.6,EPA table 5-22,1
+6139,1,140.2,median of the listed plants (assumption),1
+6139,3,140.2,median of the listed plants (assumption),1
+6146,1,21.7,EPA table 5-22,1
+6146,2,21.7,EPA table 5-22,1
+6146,3,21.7,EPA table 5-22,1
+6165,1,140.2,median of the listed plants (assumption),1
+6165,2,140.2,median of the listed plants (assumption),1
+6165,3,140.2,median of the listed plants (assumption),1
+6166,1,140.2,median of the listed plants (assumption),1
+6166,2,140.2,median of the listed plants (assumption),1
+6177,CO1,140.2,median of the listed plants (assumption),1
+6177,CO2,140.2,median of the listed plants (assumption),1
+6178,1,140.2,median of the listed plants (assumption),1
+6179,1,255.8,EPA table 5-22,1
+6179,2,255.8,EPA table 5-22,1
+6179,3,255.8,EPA table 5-22,1
+6180,OG1,113.1,EPA table 5-22,1
+6180,OG2,113.1,EPA table 5-22,1
+6183,1,308.1,EPA table 5-22,1
+6190,2,2.6,EPA table 5-22,1
+6194,1,140.2,median of the listed plants (assumption),1
+6194,2,140.2,median of the listed plants (assumption),1
+6195,ST1,508.4,EPA table 5-22,1
+6195,ST2,508.4,EPA table 5-22,1
+6204,1,1.1,EPA table 5-22,1
+6204,2,1.1,EPA table 5-22,1
+6204,3,1.1,EPA table 5-22,1
+6213,1,326.8,EPA table 5-22,1
+6213,2,326.8,EPA table 5-22,1
+6249,1,140.2,median of the listed plants (assumption),1
+6249,2,140.2,median of the listed plants (assumption),1
+6249,3,140.2,median of the listed plants (assumption),1
+6249,4,140.2,median of the listed plants (assumption),1
+6250,1,140.2,median of the listed plants (assumption),1
+6254,1,109.1,EPA table 5-22,1
+6257,1,96.0,EPA table 5-22,1
+6257,2,96.0,EPA table 5-22,1
+6257,3,96.0,EPA table 5-22,1
+6264,1,127.2,EPA table 5-22,1
+6469,1,141.1,EPA table 5-22,1
+6469,2,141.1,EPA table 5-22,1
+6641,1,140.2,median of the listed plants (assumption),1
+6641,2,140.2,median of the listed plants (assumption),1
+6664,1,25.2,EPA table 5-22,1
+6705,1,66.8,EPA table 5-22,1
+6705,2,66.8,EPA table 5-22,1
+6705,3,66.8,EPA table 5-22,1
+6705,4,66.8,EPA table 5-22,1
+6761,1,140.2,median of the listed plants (assumption),1
+6768,1,143.0,EPA table 5-22,1
+6772,1,286.0,EPA table 5-22,1
+6823,1,218.4,EPA table 5-22,1
+7030,1,194.4,EPA table 5-22,0
+7030,2,194.4,EPA table 5-22,0
+7097,1,140.2,median of the listed plants (assumption),1
+7097,2,140.2,median of the listed plants (assumption),1
+7213,1,54.0,EPA table 5-22,1
+7213,2,54.0,EPA table 5-22,1
+7343,4,621.3,EPA table 5-22,1
+7504,2,140.2,median of the listed plants (assumption),1
+7790,1,140.2,median of the listed plants (assumption),1
+8023,1,140.2,median of the listed plants (assumption),1
+8023,2,140.2,median of the listed plants (assumption),1
+8066,3,16.6,EPA table 5-22,1
+8066,4,16.6,EPA table 5-22,1
+8069,1,140.2,median of the listed plants (assumption),1
+8069,2,140.2,median of the listed plants (assumption),1
+8102,1,113.1,EPA table 5-22,1
+8102,2,113.1,EPA table 5-22,1
+8219,1,140.2,median of the listed plants (assumption),1
+8222,1,116.4,EPA table 5-22,1
+8223,1,1141.5,EPA table 5-22,1
+8223,2,1141.5,EPA table 5-22,1
+8223,3,1141.5,EPA table 5-22,1
+8223,4,1141.5,EPA table 5-22,1
+10113,GEN1,567.2,EPA table 5-22,0
+10143,COLV,214.4,EPA table 5-22,0
+10151,GEN1,182.0,EPA table 5-22,0
+10234,GEN1,140.2,median of the listed plants (assumption),1
+10234,GEN5,140.2,median of the listed plants (assumption),1
+10343,TG1,183.4,EPA table 5-22,0
+10603,GEN1,78.3,EPA table 5-22,0
+10671,GEN1,32.7,EPA table 5-22,0
+10671,GEN2,32.7,EPA table 5-22,0
+10684,TG5,27.2,EPA table 5-22,1
+10684,TG8,27.2,EPA table 5-22,1
+10684,TG9,27.2,EPA table 5-22,1
+10743,GEN1,140.2,median of the listed plants (assumption),0
+10784,GEN1,307.6,EPA table 5-22,0
+10849,GEN1,140.2,median of the listed plants (assumption),1
+10849,GEN2,140.2,median of the listed plants (assumption),1
+10860,1A,140.2,median of the listed plants (assumption),0
+10860,2A,140.2,median of the listed plants (assumption),0
+10864,GEN1,66.7,EPA table 5-22,0
+10864,GEN2,66.7,EPA table 5-22,0
+10864,GEN3,66.7,EPA table 5-22,0
+10864,GEN4,66.7,EPA table 5-22,0
+10864,GEN5,66.7,EPA table 5-22,0
+10864,GEN6,66.7,EPA table 5-22,0
+10865,GEN2,140.2,median of the listed plants (assumption),0
+10865,GEN3,140.2,median of the listed plants (assumption),0
+10865,GEN4,140.2,median of the listed plants (assumption),0
+10865,GEN5,140.2,median of the listed plants (assumption),0
+10865,GEN6,140.2,median of the listed plants (assumption),0
+10865,GEN7,140.2,median of the listed plants (assumption),0
+10865,GEN8,140.2,median of the listed plants (assumption),0
+50397,GEN5,206.7,EPA table 5-22,0
+50481,TG10,140.2,median of the listed plants (assumption),1
+50481,TG11,140.2,median of the listed plants (assumption),1
+50481,TG12,140.2,median of the listed plants (assumption),1
+50481,TG13,140.2,median of the listed plants (assumption),1
+50481,TG14,140.2,median of the listed plants (assumption),1
+50481,TG15,140.2,median of the listed plants (assumption),1
+50481,TG22,140.2,median of the listed plants (assumption),1
+50481,TG25,140.2,median of the listed plants (assumption),1
+50481,TG26,140.2,median of the listed plants (assumption),1
+50481,TGO7,140.2,median of the listed plants (assumption),1
+50481,TGO8,140.2,median of the listed plants (assumption),1
+50481,TGO9,140.2,median of the listed plants (assumption),1
+50611,GEN1,26.6,EPA table 5-22,0
+50776,GEN1,619.4,EPA table 5-22,0
+50835,GEN1,140.2,median of the listed plants (assumption),1
+50888,GEN1,253.6,EPA table 5-22,0
+50900,GEN3,140.2,median of the listed plants (assumption),1
+50900,GEN5,140.2,median of the listed plants (assumption),1
+50933,GEN6,140.2,median of the listed plants (assumption),1
+50951,GEN1,283.4,EPA table 5-22,0
+50974,GEN1,63.5,EPA table 5-22,0
+54210,G1,140.2,median of the listed plants (assumption),0
+54211,G1,140.2,median of the listed plants (assumption),0
+54211,G2,140.2,median of the listed plants (assumption),0
+54212,G1,140.2,median of the listed plants (assumption),0
+54212,G2,140.2,median of the listed plants (assumption),0
+54213,G1,140.2,median of the listed plants (assumption),0
+54214,G1,140.2,median of the listed plants (assumption),0
+54214,G2,140.2,median of the listed plants (assumption),0
+54276,TG3,140.2,median of the listed plants (assumption),0
+54318,TG1,140.2,median of the listed plants (assumption),1
+54318,TG2,140.2,median of the listed plants (assumption),1
+54533,0001,140.2,median of the listed plants (assumption),1
+54634,SNCP,567.0,EPA table 5-22,0
+54867,M387,140.2,median of the listed plants (assumption),1
+55076,RHGF,16.4,EPA table 5-22,0
+55479,0001,410.8,EPA table 5-22,1
+55749,UNT1,717.5,EPA table 5-22,1
+55856,PC1,140.2,EPA table 5-22,1
+55856,PC2,140.2,EPA table 5-22,1
+56068,1,184.1,EPA table 5-22,1
+56068,2,184.1,EPA table 5-22,1
+56224,001,140.2,median of the listed plants (assumption),1
+56319,0001,390.1,EPA table 5-22,1
+56456,STG1,132.3,EPA table 5-22,1
+56564,1,15.2,EPA table 5-22,1
+56596,5,444.8,EPA table 5-22,1
+56609,01,160.8,EPA table 5-22,1
+56611,S01,4.3,EPA table 5-22,1
+56671,MKA01,73.3,EPA table 5-22,1
+56808,1,637.2,EPA table 5-22,0
+57046,GEN1,176.1,EPA table 5-22,0
+57915,1,140.2,median of the listed plants (assumption),1
+57915,2,140.2,median of the listed plants (assumption),1
+57915,3,140.2,median of the listed plants (assumption),1
+57915,4,140.2,median of the listed plants (assumption),1
+57915,5,140.2,median of the listed plants (assumption),1
+57915,6,140.2,median of the listed plants (assumption),1
+57928,GEN5,140.2,median of the listed plants (assumption),0
+57949,1,140.2,median of the listed plants (assumption),1
+57949,2,140.2,median of the listed plants (assumption),1
+62319,1,140.2,median of the listed plants (assumption),1

@@ -18,7 +18,7 @@ SCC_2020 = {2030: 230, 2040: 270, 2050: 310}   # EPA 2023 (SRC-5006), SC-CO2 at 
 TCRE = (0.27, 0.45, 0.63)                      # IPCC AR6 WG1 SPM D.1.1 (SRC-5037), deg C per 1,000 Gt CO2
 
 
-LEGACY_WORLD = {"crYears": 10, "crVehYears": None, "retailNetCredits": False, "creditsOnce": False, "retailAcp": False, "firmBase": 0, "fuelSpread": {"coal": 0, "gas": 0}, "coalVom": 4, "emCal": 1.024, "crPhase": False, "crPowSched": None, "retro": None}   # undo this model's world settings: carbon-model.py runs the defaults
+LEGACY_WORLD = {"kSmooth": None, "crYears": 10, "crVehYears": None, "retailNetCredits": False, "creditsOnce": False, "retailAcp": False, "firmBase": 0, "fuelSpread": {"coal": 0, "gas": 0}, "coalVom": 4, "emCal": 1.024, "crPhase": False, "crPowSched": None, "retro": None, "lawYear": None, "coalUnits": None, "floorFade": None}   # undo this model's world settings: carbon-model.py runs the defaults
 
 
 EPS_RETRO_WORLD = {"retro": dict(m.RETRO, scale=1.0, start=2031, lead=1, rate=50, cap=300, coalElig=300, capture=0.95, derateCoal=0, derateGas=0,
@@ -88,13 +88,18 @@ def benchmarks(E, ACC, HH):
         model=", ".join(f"{y}: {cl[y]['energy']:,.0f}" for y in yrs + (2050,)), target=", ".join(f"{y}: {aeo['total'][y]:,.0f}" for y in yrs + (2050,)),
         tol="within 5% in 2030, 2035 and 2040; 2050 reported", result="pass" if all(abs(gaps[y]) <= 0.05 for y in yrs) else "fail",
         why=f"Gaps {', '.join(f'{y} {100 * g:+.1f}%' for y, g in gaps.items())}. They part after 2040: AEO2026 has power CO2 rising again from 2040 (to {aeo['power'][2050]:,.0f} Mt in 2050, with data-center load and gas build), while the engine keeps retiring coal and adding wind and solar ({cl[2050]['power']:,.0f} Mt); and the engine's electric-vehicle uptake is faster ({cl[2050]['transport']:,.0f} against {aeo['transport'][2050]:,.0f} Mt of transport CO2). EIA's own reference cases have missed energy CO2 by 14.6% on average (SRC-5002), so the 2050 gap is inside the range of a baseline's error.")
+    cd = E["cl_dates"]; gd = {y: (cd[y]["energy"] - aeo["total"][y]) / aeo["total"][y] for y in yrs + (2050,)}
+    add(id="BL-1m", what="The same, with EIA's own assumption about coal: every closing date owners had announced is kept",
+        model=", ".join(f"{y}: {cd[y]['energy']:,.0f}" for y in yrs + (2050,)), target=", ".join(f"{y}: {aeo['total'][y]:,.0f}" for y in yrs + (2050,)),
+        tol="within 5% in 2030, 2035 and 2040; 2050 reported", result="pass" if all(abs(gd[y]) <= 0.05 for y in yrs) else "fail",
+        why=f"Gaps {', '.join(f'{y} {100 * g:+.1f}%' for y, g in gd.items())}. AEO2026 keeps the dates owners reported by October 2025. Since then none of the 6.4 GW planned for 2026 has closed (EIA-860M, November 2026), and 2.6 of 8.5 GW closed in 2025, so the model's own current-law case keeps few of them until the federal hold orders end. This run shows how much of BL-1's gap that one difference explains.")
     s = smape([cl[y]["energy"] for y in range(2026, 2051)], [aeo["total"][y] for y in range(2026, 2051)])
     add(id="EM-1", what="Closeness of the current-law path to AEO2026's combination case, 2026-2050 (symmetric mean absolute percentage error, the En-ROADS practice, SRC-5045)",
         model=f"{s:.1f}%", target="0%", tol="reported", result="reported", why="One number for how far apart two whole paths are; the year-by-year gaps are in BL-1.")
     g35 = 100 * cl[2035]["ghgBelow2005"]
-    add(id="BL-2", what="Net greenhouse gases below 2005 in 2035 under current policy", model=f"{g35:.0f}%",
+    add(id="BL-2", what="Net greenhouse gases below 2005 in 2035 under current policy", model=f"{g35:.1f}%",
         target="Rhodium 26-35% (SRC-4474); the 2026 review's OBBBA runs 31-37% (SRC-4479)", tol="inside 26-37%",
-        result="pass" if 26 <= g35 <= 37 else "fail", why="Both benchmarks include the 2025 law; Rhodium's lower end assumes high gas prices and slower clean build.")
+        result="pass" if 26 <= g35 <= 37 else "fail", why="Both benchmarks include the 2025 law; Rhodium's lower end assumes high gas prices and slower clean build. Since 0.5.0 coal closes more slowly here under current law, which puts this baseline at the high-emissions edge.")
     eps = data.eps_runs()
     ch = lambda path, y: 100 * (path[y] / path[2025] - 1)
     mc_ = {y: ch({k: cl[k]["ghgNet"] for k in cl}, y) for y in (2035, 2050)}
@@ -136,7 +141,7 @@ def benchmarks(E, ACC, HH):
     add(id="EP-3", what="Same settings, two models: power plants under the price alone (EP-1's runs): coal generation without and with the price, the extra wind and solar, and fossil generation with carbon capture, TWh",
         model=fmt(mc), target="EPS: " + fmt(ec), tol="reported", result="reported",
         why=f"Both models start 2030 with about the same coal under current policies ({mc[2030][0]:,.0f} and {ec[2030][0]:,.0f} TWh), so the difference is the response, not the starting fleet. "
-            f"In 2030, the price's first year, this engine runs {100 * (1 - mc[2030][1] / mc[2030][0]):.0f}% less coal and has already added {mc[2030][2]:,.0f} TWh of wind and solar, because its investors build ahead on the expected price; EPS runs {100 * (1 - ec[2030][1] / ec[2030][0]):.0f}% less coal and adds none yet. Its coal-to-gas switching in the first year is likely too strong (HI-1). "
+            f"In 2030, the price's first year, this engine runs {100 * (1 - mc[2030][1] / mc[2030][0]):.0f}% less coal and has already added {mc[2030][2]:,.0f} TWh of wind and solar, as its investors start to build on the price expected from 2029; EPS runs {100 * (1 - ec[2030][1] / ec[2030][0]):.0f}% less coal and adds none yet. Its coal-to-gas switching in the first year is likely too strong (HI-1). "
             f"By 2035 both have added about the same wind and solar ({mc[2035][2]:,.0f} and {ec[2035][2]:,.0f} TWh). The difference is carbon capture: EPS fits it to existing coal and gas plants, {ec[2035][3]:,.0f} TWh in 2035 ({ep1[2035]['coal_ccs']:,.0f} from coal), so its gas and coal burn without capture falls far faster. This engine now has a retrofit option (assumptions.csv, ccs_retrofit_*), but on EPA's costs (IPM Table 6-2: a third of a coal unit's output lost, 44% more fuel per MWh), 75% capture in operation (Boundary Dam 3 managed at most 63% a year) and about seven years to build, no retrofit pays under this price before the late 2030s, so the engine builds none here ({mc[2035][3]:,.0f} TWh of capture, all on new gas plants). "
             f"Run on EPS's own retrofit terms as read from its code, unverified (95% capture, no capacity lost, one year to build, every plant eligible), the same engine's price-only run cuts {cut_r[2035]:,.0f} Mt by 2035 instead of {cut0[2035]:,.0f} ({rg[2035]:,.0f} TWh from retrofitted plants), against EPS's {ecut[2035]:,.0f}: those terms alone more than close the 2035 gap between the two models ({share35:.0%} of it). Retrofitting most of the coal fleet within five years is far beyond anything built so far, so EPS's 2035 power cut leans high on that count.")
     b, base = E["b_econ"], E["mov"]
@@ -254,7 +259,7 @@ def main():
     ACC = {cid: m.accounts(rows) for cid, rows in R["cases"].items()}
     labels = {c["id"]: c["label"] for c in cfg["cases"]}
     L, O = m.scenarios()
-    layers, options = [c[0] for c in L], [c[0] for c in O] + ["decided_slow", "decided_fast", "decided_pathE", "decided_hiload"]
+    layers, options = [c[0] for c in L], [c[0] for c in O] + ["decided_slow", "decided_fast", "decided_pathE", "decided_hiload", "cl_dates", "coal_noloan", "coal_noswitch", "coal_britain", "coal_lowcap"]
     B = benchmarks(E, ACC, R["households"])
     HIST = next(b["_history"] for b in B if "_history" in b)
     MONTHLY = next(b["_monthly"] for b in B if "_history" in b)
@@ -290,7 +295,7 @@ def main():
     files = ["models/tools/energy/engine/cfd-model.js", "models/tools/energy/engine/cfd-households.js", "models/tools/carbon/cfd-cex-2024.json", "models/tools/energy/engine.js", "models/tools/energy/model.py", "models/tools/energy/baaja_world.py", "models/tools/energy/demand_response.csv", "models/tools/delivery/baaja.py", "models/tools/delivery/baaja_paths.csv", "models/tools/delivery/baaja_agencies.csv",
              "models/tools/energy/run.py", "models/tools/energy/data.py", "models/tools/energy/assumptions.csv", "models/data/inputs/carbon-parameters.csv",
              "models/data/inputs/excise-offset.csv", "models/tools/transportation/moving_america.py", "models/data/energy/eps-us-4.0.7-runs-2026-11-13.csv",
-             "models/data/energy/eps-us-4.0.7-runs-2026-11-13-p2050.csv", "models/data/energy/eps-us-4.0.7-generation-2026-11-13.csv", "models/tools/energy/history.py", "models/tools/energy/history.js"] + [os.path.relpath(os.path.join(data.TEXT, f), ROOT) for f, _ in history.SRC.values()] + ["library/text/m4-eia-mer-t11-06-power-co2.txt"] + [os.path.relpath(os.path.join(data.TEXT, f), ROOT) for pair in data.FUEL_SPREAD_SRC.values() for f in pair] + [os.path.relpath(os.path.join(data.TEXT, f), ROOT) for f in history.MER_MONTHLY.values()] + [os.path.relpath(os.path.join(data.TEXT, f), ROOT) for f, _ in data.AEO.values()]
+             "models/data/energy/eps-us-4.0.7-runs-2026-11-13-p2050.csv", "models/data/energy/eps-us-4.0.7-generation-2026-11-13.csv", "models/tools/energy/history.py", "models/tools/energy/history.js", "models/tools/energy/coal_owners.py", "models/tools/energy/coal_history.py", "models/tools/energy/coal_history.csv", "models/tools/energy/coal_gas_line.csv", "models/tools/grid/data/coal_units.csv"] + [os.path.relpath(os.path.join(data.TEXT, f), ROOT) for f, _ in history.SRC.values()] + ["library/text/m4-eia-mer-t11-06-power-co2.txt"] + [os.path.relpath(os.path.join(data.TEXT, f), ROOT) for pair in data.FUEL_SPREAD_SRC.values() for f in pair] + [os.path.relpath(os.path.join(data.TEXT, f), ROOT) for f in history.MER_MONTHLY.values()] + [os.path.relpath(os.path.join(data.TEXT, f), ROOT) for f, _ in data.AEO.values()]
     res = {
         "model": "MOD-energy", "status": "working",
         "run": {"inputs_sha256_16": {f: sha(os.path.join(ROOT, f)) for f in files}, "offset_rate": m.OFFSET, "inflation": m.P["inflation"],
@@ -354,8 +359,8 @@ def report(res, E, ACC, layers, options, labels):
     w("4. **The coal and gas fleets' wind-down** (GW of capacity, and TWh generated in brackets), for the guarantee's count of covered closures:\n")
     w("| Year | Coal, current law | Coal, decided set | Gas, current law | Gas, decided set |")
     w("| --- | --- | --- | --- | --- |")
-    gas = lambda r: fl(r, "cc") + fl(r, "ct") + fl(r, "ccs")
-    gg = lambda r: sum((r["gen"].get(k, 0) or 0) for k in ("cc", "ct", "ccs"))
+    gas = lambda r: fl(r, "cc") + fl(r, "ct") + fl(r, "cg") + fl(r, "ccs")
+    gg = lambda r: sum((r["gen"].get(k, 0) or 0) for k in ("cc", "ct", "cg", "ccs"))
     for y in (2030, 2035, 2040, 2045):
         w(f"| {y} | {fl(C0[y], 'coal'):,.0f} ({C0[y]['gen'].get('coal', 0):,.0f}) | {fl(X[y], 'coal'):,.0f} ({X[y]['gen'].get('coal', 0):,.0f}) | {gas(C0[y]):,.0f} ({gg(C0[y]):,.0f}) | {gas(X[y]):,.0f} ({gg(X[y]):,.0f}) |")
     w(f"\n5. **The credits against the booking.** The engine counts about ${res['scenarios']['decided']['window_2030_39']['credits']:,.0f} billion over FY2030-39 (the standby builder adds about ${res['scenarios']['builder']['window_2030_39']['credits'] - res['scenarios']['homes']['window_2030_39']['credits']:,.0f} billion of it: its own program cost at half strength, which the engine counts with the credits, and the extra credited wind, solar and storage its lines connect) against the booked CLI-1 of $757 billion; a cross-check, not a score.")

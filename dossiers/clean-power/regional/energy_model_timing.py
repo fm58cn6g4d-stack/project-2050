@@ -1,7 +1,8 @@
 """What the energy model's results owe to three of its rules: when owners react to the plan, how fast coal can close, and its solar floor.
 
 Role: the arithmetic behind part 6 of model-comparison.md. Runs a temporary copy of MOD-energy with small switches added; writes nothing and books
-nothing. Status: a what-if. Run after a rebuild, from the repository's root: python3 dossiers/clean-power/regional/energy_model_timing.py
+nothing. Status: a finished what-if on MOD-energy 0.4.0 (commit 00ad57ae). MOD-energy 0.5.0 fixes what it found, inside the model, so this no longer
+runs on main: check out that commit, rebuild, then python3 dossiers/clean-power/regional/energy_model_timing.py
 
 Switches: lawYear (before it, owners and builders expect no carbon price), retCap (the most coal, GW, that can close in a year before the 2040 rule),
 coalPath (GW of coal open by year, from the grid simulator: coal-dates/results.txt).
@@ -40,7 +41,7 @@ def engine(tmp):
                      ('ret = Math.min(S.coal, ret); S.coal -= ret;',
                       'if (w.retCap && y + 1 < 2040) ret = Math.min(ret, w.retCap); if (w.coalPath) ret = Math.max(0, S.coal - w.coalPath[String(y + 1)]); '
                       'ret = Math.min(S.coal, ret); S.coal -= ret;')):
-        assert s.count(old) == 1, 'the engine changed: ' + old
+        assert s.count(old) == 1, 'this what-if runs on MOD-energy 0.4.0 (commit 00ad57ae) only; 0.5.0 has its fixes. The engine changed: ' + old
         s = s.replace(old, new)
     open(f, 'w', encoding='utf-8').write(s)
     return os.path.join(tmp, 'energy', 'engine.js')
