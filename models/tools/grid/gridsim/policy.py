@@ -26,6 +26,7 @@ def _path():
 PATH = _path()
 OFF = dict(
     baaja=True, staffing='none',                 # the law is in force (signed December 3, 2026); agencies stay at today's staff unless the plan restaffs them
+    credit_scale=1.,                             # a test: the plan's credits for power, factories and rooftop solar, and its aid to factories, larger or smaller than adopted
     credits=False, credits_from=2029.15,         # R1, about February 2029 (DEC-2026-12-22-05)
     price=False, price_first=2031, price_repeal=None, price_scale=1.,
     ces=False, ces_first=2031, ces_2035=.80, ces_2040=1., ces_cap=40.,

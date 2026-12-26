@@ -14,7 +14,7 @@ License: the code is Apache 2.0, this card and the model's other writing are CC 
 
 ## What it is for, beside the energy model
 
-Espen set the split on December 25, 2026: this simulator tries different sets of assumptions to see what outcomes they give, while `MOD-energy` holds one baseline judged reasonably well supported, with ranges, for booking. So a result here isn't a competing forecast, and the two needn't agree. The page's Assumptions tab runs nine whole sets of assumptions and moves each main one alone.
+Espen set the split on December 25, 2026: this simulator tries different sets of assumptions to see what outcomes they give, while `MOD-energy` holds one baseline judged reasonably well supported, with ranges, for booking. So a result here isn't a competing forecast, and the two needn't agree. The page's Assumptions tab runs eleven whole sets of assumptions and moves each main one alone.
 
 ## What it cannot answer
 

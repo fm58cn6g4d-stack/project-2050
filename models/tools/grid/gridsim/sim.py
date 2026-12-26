@@ -127,7 +127,7 @@ class Sim:
     def aid(s, y, k):
         """What the law does for makers in chain k in year y: (factory credit, $ a unit; public share of the cost of new capacity; years of orders they can count on; how fast permits let them move)."""
         p = s.p; T_ = TAB[k]; v = lambda n, d=0.: float(T_.loc[n, 'value']) if n in T_.index else d; plan = p['credits'] and y >= 2030      # CLI-1A.01 restores 45X and 48C from tax year 2030, through 2039
-        law = 0. if y > v('credit_ends', 0) else {2030: .75, 2031: .5, 2032: .25}.get(y, 1.); cr = v('credit')*(1. if plan and y <= 2039 else law); pub = .30 if plan and y <= 2039 and v('factory', 0) else 0.
+        law = 0. if y > v('credit_ends', 0) else {2030: .75, 2031: .5, 2032: .25}.get(y, 1.); cr = v('credit')*(max(p['credit_scale'], law) if plan and y <= 2039 else law); pub = .30*p['credit_scale'] if plan and y <= 2039 and v('factory', 0) else 0.
         if k in ('crew', 'line') and p['delivery'] and y >= 2029-p['delivery_lead']: pub = v('training_share')      # CLI-14.03 and the apprenticeship line pay for training
         sure = s.a['orders_years_law'] if (p['price'] or p['ces'] or p['credits'] or (p['delivery'] and k == 'equip')) and y >= p['expect_from'] else s.a['orders_years_market']
         return cr, pub, sure
@@ -208,7 +208,7 @@ class Sim:
         # variables: build
         H = {}; B = w.BINS; nb = len(B); yc = min(y, 2050); cheap = {t: s.cheap(t, y) for t in ('solar', 'wind', 'offwind', 'batt_p', 'batt_e', *LED)}; cap_ = lambda t: w.capex(t, yc, p['capcost'])*cheap.get(t, 1.); ann = lambda t: cap_(t)*w.crf(a['wacc'], w.LIFE[t])+w.FOM[t]
         ctax = 1/(1-TAX); ptc = lambda sh: sh*PTC*ctax*w.crf(a['wacc'], 30)/w.crf(a['wacc'], CRED_YRS); itc = lambda sh: 1-sh*.30*ctax*(1-.15*TAX)
-        csh = lambda t: PO.credit_share(p, t, y) if step == 1 else float(np.mean([PO.credit_share(p, t, q) for q in range(y-step+1, y+1)])); cs = {t: csh(t if t != 'batt' else 'battery') for t in ('solar', 'wind', 'offwind', 'batt', 'nuclear', 'geo', 'ldes')}; hs = s.a['safe_harbor_gw']-s.safe; frac = lambda t: (max(0., min(1., hs/(35*step))) if cs[t] == -1 else cs[t])
+        csh = lambda t: PO.credit_share(p, t, y) if step == 1 else float(np.mean([PO.credit_share(p, t, q) for q in range(y-step+1, y+1)])); cs = {t: csh(t if t != 'batt' else 'battery') for t in ('solar', 'wind', 'offwind', 'batt', 'nuclear', 'geo', 'ldes')}; cs = {t: v*p['credit_scale'] if v > 0 and p['credits'] and y >= 2030 else v for t, v in cs.items()}; hs = s.a['safe_harbor_gw']-s.safe; frac = lambda t: (max(0., min(1., hs/(35*step))) if cs[t] == -1 else cs[t])
         yr = step; ub = np.zeros(nb); cost = np.zeros(nb); cfm = np.zeros(nb); 
         up = s.expect(y, a['build_look_years'], sc, cp); me = s.marginal() if y > s.years[0] else np.zeros((NZ, T)); WR = w.WT[None]      # each builder judges a plant on the carbon price expected over its first years, and on the power price that goes with it
         gain = lambda x: up*((me[:, R]*x[:, R])@w.WT)      # $/MW-yr more for a clean plant with this output, at the emission rate of whatever sets the price in the hours it runs
@@ -253,7 +253,7 @@ class Sim:
                 if ex_v[t][z] > 0: k = w.z_col(t, z, 0); vav[z] += ex_v[t][z]*w.CF[t][k]*w.RAT.get((t, ZS[z]), w.RATN.get(t, .92)); vt[t][z] = ex_v[t][z]*(w.CF[t][k][R]@w.WT)*w.RAT.get((t, ZS[z]), w.RATN.get(t, .92))
         for i, r in enumerate(B.itertuples()):
             if s.vnew[i] > 0: vav[r.z] += s.vnew[i]*w.CF[r.tech][r.col]; vt[r.tech][r.z] += s.vnew[i]*cfm[i]
-        L_ = L; act = sum(v for a0, a1, v, _ in s.cohort if a0 <= y < a1)*1e9/PTC/max(sum(v.sum() for v in vt.values()), 1.); spill = .5+ptc(max(frac('wind'), frac('solar'), min(act, 1.))); cu = m.var('curt', (NZ, T), 0, np.inf, spill*WW)      # credits are paid on power delivered: throwing it away loses them
+        L_ = L; act = sum(v for a0, a1, v, _ in s.cohort if a0 <= y < a1)*1e9/PTC/max(sum(v.sum() for v in vt.values()), 1.); spill = .5+ptc(max(frac('wind'), frac('solar'), min(act, max(p['credit_scale'], 1.)))); cu = m.var('curt', (NZ, T), 0, np.inf, spill*WW)      # credits are paid on power delivered: throwing it away loses them
         un = m.var('uns', (NZ, T), 0, np.maximum(L_, 0), np.where(np.arange(T) < w.NR, a['voll']*WTA, a['voll_stress']*3.)[None])
         e = w.HYD[:, MO]*3/(w.DAYS_[MO]*24) if hasattr(w, 'DAYS_') else w.HYD[:, MO]*3/(DAYS[MO]*24); hlo = np.minimum(.35*e/3, w.HCAP[:, None]); hhi = np.repeat(w.HCAP[:, None]*.90, T, 1); hy = m.var('hyd', (NZ, T), hlo, np.maximum(hlo, hhi), 0.); nd = T//8; he = m.rows('hyde', (NZ, nd), 0, e.reshape(NZ, nd, 8).sum(2)*1.001); m.add(np.repeat(he[:, :, None], 8, 2).reshape(NZ, T), hy, 3.)
         fv = m.var('fwd', (len(LK), T), 0, fwd[:, None], (LK.hurdle.values[:, None]+.02)*WW); rv = m.var('rev', (len(LK), T), 0, rev[:, None], (LK.hurdle.values[:, None]+.02)*WW)
@@ -441,7 +441,7 @@ class Sim:
         """Rooftop solar added (GW): the pace after the household credit ended, times what the price after credits and the value of the power do to sales."""
         a, p = s.a, s.p; tot = 0.
         for q in range(y-step+1, y+1):
-            cr = .30 if p['credits'] and 2030 <= q <= 2039 else 0.; cost = (w.capex('solar', q)/w.capex('solar', 2026))*(1-cr); val = 1+(float(np.average(s.rise, weights=w.E25)) if 'rise' in s.__dict__ else 0.); tot += a['roof_gw']*cost**a['roof_price_elasticity']*val**a['roof_value_elasticity']*max(0., 1-(s.roof+tot+a['roof_2025'])/a['roof_most'])
+            cr = .30*p['credit_scale'] if p['credits'] and 2030 <= q <= 2039 else 0.; cost = (w.capex('solar', q)/w.capex('solar', 2026))*(1-cr); val = 1+(float(np.average(s.rise, weights=w.E25)) if 'rise' in s.__dict__ else 0.); tot += a['roof_gw']*cost**a['roof_price_elasticity']*val**a['roof_value_elasticity']*max(0., 1-(s.roof+tot+a['roof_2025'])/a['roof_most'])
         return tot
 
     def old_units(s, y, step, price):

@@ -54,6 +54,7 @@ def catalog():
     SETS = dict(fast=fast, slow=slow, surge=dict(demand='high', gas='low'), scarce=dict(demand='high', gas='high', capcost='high', sens=dict(slow['sens'], wacc='high')), calm=dict(demand='low', gas='low'), clean_luck=dict(capcost='low', gas='high', sens=dict(fast['sens'], wacc='low')),
                 local_no=dict(sens={**{f'{z}.{k}': x for z in ('windzone', 'solarzone') for k, x in dict(response='low', lead='high', stretch='low', slope='high').items()}, 'studies.response': 'low'}), thrifty=dict(sens={'demand_elasticity': 'high', 'roof_price_elasticity': 'high', 'roof_value_elasticity': 'high'}))
     for b, on in (('current', ['baaja']), ('plan', SW)): X.update({f'{b}?set={k}': scenario(on, **v) for k, v in SETS.items()})
+    for k, x, e in (('aid_more', 1.5, 'high'), ('aid_less', .5, 'low')): X[f'plan?set={k}'] = scenario(SW, credit_scale=x, sens={'crew.training_share': e, 'line.training_share': e, 'pool_share': e})      # the plan's incentives half again as large, or half as large
     X['plan?set=doubt'] = scenario(SW, expect_share=.5, sens={'orders_years_law': 'low', 'build_look_years': 'low', 'coal_look_years': 'low'})      # investors expect the plan's laws to be cut back
     import random; g = random.Random(2050); H = {}      # random mixes no other run covers, to test the page's quick estimate
     while len(H) < 24:
