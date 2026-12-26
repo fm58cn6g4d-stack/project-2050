@@ -35,8 +35,9 @@ The window's re-estimate for BAAJA (option C, Espen, December 24, 2026; window_r
 gets built and connected. The booked window comes from the legacy ledger row plus the climate export, so nothing raised it
 by itself. A labeled working assumption, the tie the tail already uses: the booking moves by the model's change, year by
 year, at the booking's own level against the model before BAAJA (booked FY2030-39 over MOD-energy 0.3.0's, about 0.74):
-+$128B over FY2030-39. Basis: memo G25's ten-year ratio, applied to the change instead of the level. Range: +$5B if plants
-are built slowly (case decided_slow) to +$175B if built fast (decided_fast), the ledger's low and high. Cost of being
++$128B over FY2030-39 (+$114B since MOD-energy 0.5.0, December 25: coal owners decide plant by plant and no one acts
+before the plan is law, so a little less clean power is built early). Basis: memo G25's ten-year ratio, applied to the change instead of the level. Range: +$1B if plants
+are built slowly (case decided_slow) to +$131B if built fast (decided_fast), the ledger's low and high. Cost of being
 wrong: each $10B over FY2030-39 is about 0.02 point of FY2056 debt. The fiscal-years.csv row carries the legacy row's
 own shape plus the change; the legacy amount (climate-adoption.json legacy_gf_tn) and the ledger amount move by the same
 total, so the climate export's delta and the calibration are untouched.
@@ -67,10 +68,10 @@ YEARS = range(2026, 2057)
 # January 2031 (DEC-2026-12-02-05); rerun December 8 with the clean-heat standard at 45% in 2032 (DEC-2026-12-05-22, R07-R17
 # stage 2 batch 5): FY2032-39 a little lower (126.6, 130.1, 128.1, 97.9, 103.1, 98.0, 81.7, 86.8 before), FY2030-39 1,030.0.
 # Rerun December 24 on MOD-energy 0.4.0 (BAAJA in every case, the standard on sales): FY2030-39 1,195.5, was 1,022.5.
-# Rerun December 25 on MOD-energy 0.5.0 (owners and builders act from 2029): FY2030-39 1,173.2.
-ENERGY_DECIDED = {2030: 88.1, 2031: 110.4, 2032: 142.5, 2033: 153.9, 2034: 163.2, 2035: 119.9, 2036: 119.2,
-                  2037: 111.1, 2038: 80.0, 2039: 84.9, 2040: 52.7, 2041: 47.9, 2042: 41.3, 2043: 19.1, 2044: 12.0,
-                  2045: 8.7, 2046: 4.9, 2047: 0.0, 2048: 0.0, 2049: 0.0, 2050: 0.0}
+# Rerun December 25 on MOD-energy 0.5.0 (owners and builders act from 2029): FY2030-39 1,176.8.
+ENERGY_DECIDED = {2030: 87.3, 2031: 109.5, 2032: 141.9, 2033: 153.9, 2034: 164.0, 2035: 120.7, 2036: 120.6,
+                  2037: 112.4, 2038: 80.7, 2039: 85.8, 2040: 53.3, 2041: 48.3, 2042: 41.5, 2043: 19.1, 2044: 11.9,
+                  2045: 8.7, 2046: 4.8, 2047: 0.0, 2048: 0.0, 2049: 0.0, 2050: 0.0}
 AFTER_YEARS = range(2040, 2051)   # fiscal-after.csv's columns; the row grows with its index after FY2050 (from zero)
 W = range(2030, 2040)
 # The window before BAAJA's re-estimate: MOD-energy 0.3.0's case decided (nominal $B, kept from the rerun of December 8 above;
@@ -235,7 +236,7 @@ def markdown(d):
     L += ['', 'The energy model\'s level differs from the booking\'s (it counts the standby builder\'s credited '
           'generation and prices take-up on its own build: $%s over FY2030-39 against the booked $%s, '
           '`dossiers/clean-power/6-cost.md` part 5). Its path after FY2039 is scaled to the booking\'s level by the ten-year ratio. '
-          'The booked window includes BAAJA\'s re-estimate (option C, `window_reestimate()`): MOD-energy 0.4.0\'s change in '
+          'The booked window includes BAAJA\'s re-estimate (option C, `window_reestimate()`): MOD-energy 0.5.0\'s change in '
           'credits against 0.3.0\'s, at the booking\'s level before it.' % (
               '{:,.0f}'.format(sum(ENERGY_DECIDED[y] for y in W)), '{:,.0f}'.format(sum(p0[y] for y in W))), '']
     sav = {y: p0[y] - p1[y] for y in YEARS}

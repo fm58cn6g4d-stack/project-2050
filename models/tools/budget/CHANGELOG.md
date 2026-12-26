@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"), newest first. Status: current.
 
+## 0.38.0 (2026-12-25)
+
+The energy model's owners' decisions (MOD-energy 0.5.0): C3A, the standard's payments, $41.4B over FY2030-39 (was $15.1B) and none from FY2037, with its offset CXA; CLI-1's window $13.9B lower and its tail $39.4B in FY2040 (was $40.5B); PH-3's hold $19.7B (was $20.8B); CLI-4R $0.90B in FY2040; CLI-1R1 $8.1B (was $10.0B). No code or interface change.
+- **Results:** the plan's FY2056 debt 102.49% of GDP (was 102.59%), FY2040 112.92% (113.00%), FY2050 106.29% (106.39%); the FY2040 deficit -$3.0B, to $2,063.4B.
+
 ## 0.37.0 (2026-12-25)
 
 Option C for the clean electricity standard's payments (`DEC-2026-12-24-05`; MOD-energy 0.4.0: BAAJA in every case, the standard charged on sales). C3A, the standard's payments, $15.1B over FY2030-39 (was $167.0B) and nothing from FY2035, following the energy model to FY2050 in `fiscal-after.csv` instead of growing FY2040's amount with GDP, with its offset CXA; CLI-1's window +$128.1B, BAAJA's added credits (`models/bookings/cli1_tail.py` `window_reestimate()`: a `fiscal-years.csv` row for CLI-1, its legacy amount 1.028 in `climate-adoption.json`, the ledger +0.128T); CLI-1's tail $40.5B in FY2040 (was $48.6B); PH-3's hold $20.8B (was $47.1B); CLI-4R $1.8B on its path ($2.0B in the ledger, as before) and $0.98B in FY2040; CLI-1R1 $10.0B (was $11.0B). No code or interface change.

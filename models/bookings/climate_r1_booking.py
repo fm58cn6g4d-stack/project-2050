@@ -48,9 +48,9 @@ sys.path.insert(0, os.path.join(ROOT, "dossiers", "clean-power", "tools"))
 FIRST_WINTER_BN = 8.0      # CLI-5H1: one winter of the credit's added amount above LIHEAP's base (memo 5 B), FY2030
 # CLI-1R1: the energy model's central case (a quarter of 2029's builds), nominal $B by fiscal year
 # (climate-r1-power-credits-pricing.py; calendar year y paid in FY y+1); FY2038-39 inside the credits' ceiling
-POWER_R1 = {2030: 6.63, 2031: 0.45, 2032: 0.46, 2033: 0.47, 2034: 0.48, 2035: 0.49, 2036: 0.5, 2037: 0.51,
-            2038: 0.0, 2039: 0.0}   # MOD-energy 0.4.0; 6.46, 1.27, 0.64, 0.67, 0.71, 0.75, 0.2, 0.26 on 0.3.0; 6.84, 0.71, 0.66, 0.65, 0.65, 0.65, 0.66, 0.67 before MOD-energy 0.3.0
-POWER_R1_UNCAPPED = {2038: 0.52, 2039: 0.53}   # what the ceiling absorbs (shown, not booked)
+POWER_R1 = {2030: 3.13, 2031: 0.61, 2032: 0.70, 2033: 0.0, 2034: 0.06, 2035: 0.09, 2036: 0.47, 2037: 3.01,
+            2038: 0.0, 2039: 0.0}   # MOD-energy 0.5.0 (a little more wind built early keeps earning credits later); 6.63, 0.45, 0.46, 0.47, 0.48, 0.49, 0.5, 0.51 on 0.4.0; 6.46, 1.27, 0.64, 0.67, 0.71, 0.75, 0.2, 0.26 on 0.3.0
+POWER_R1_UNCAPPED = {2038: 3.02, 2039: 1.57}   # what the ceiling absorbs (shown, not booked)
 COHORT_2029_SHARE = 8 / 12    # closures from R1's enactment (about February 2029) to September 2029: clean_power_path.py's
                               # profile is by fiscal year, so its booked FY2030 cohort already covers October-December 2029 (Codex's P2 on #753)
 ADMIN_FY26_BN = 0.020      # CLI-5HA: HHS's LIHEAP office and the records match, FY2026 dollars
