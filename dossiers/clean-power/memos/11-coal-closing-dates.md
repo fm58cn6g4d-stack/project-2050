@@ -98,6 +98,7 @@ The booked row also keeps growing with the economy after FY2040, though coal clo
 ## What could change this
 
 - **Whether the lights stay on with fixed dates.** The reliability runs above are from an older version of the grid simulator. Its 0.6.0 rerun will check option B.
+- **The two power models disagree on how much coal is left for the last year.** This memo's figures come from the energy model: 99 GW open in 2035 and 77 GW closing at the end. The grid simulator's new version (0.6.0, exploratory, not reviewed) has owners closing much sooner under the same plan: 51 GW open in 2035 and 18 GW closing at the end of 2039. If the simulator is closer, there is far less bunching for closing dates to fix. It also finds loans matter less to switching: about 34 GW switches by 2040 with no loans and 35 GW with them, against 22 and 32 GW here.
 - **What standing ready is worth.** If firm capacity earns at most $60 a kilowatt a year, only 31 GW of coal is left to close in the last year.
 - **How much is still owed** on each plant. No public count by plant is in the record; federal utility filings and state cases would give one.
 - **How much a loan speeds up closing** is a judgment: worth $25 a kilowatt a year to the owner, range $10 to $40.
