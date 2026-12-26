@@ -313,6 +313,11 @@ _js = """const M=require(process.argv[1]),R=JSON.parse(process.argv[2]),w=Object
 M.coalOwners(U,R,{y:2033,d:{firm:1000,bands:Array(40).fill(60)},P5:0,lam,w,need:1000,firmBase:0,kNew:100,rule:null,refi:false,room:1});return U[0].convNet};console.log(JSON.stringify([f(0),f(10)]))"""
 _n = json.loads(subprocess.run(["node", "-e", _js, os.path.join(os.path.dirname(os.path.abspath(__file__)), "engine", "cfd-model.js"), json.dumps(_cu["rules"])], check=True, capture_output=True, text=True).stdout)
 ok("gas switching: the owner counts the clean standard's price on the plant's gas power", _n[0] - _n[1] > 50, f"{_n}")
+# the same unit with firm capacity worth $0 and $100 a kW: coal and a switched plant both earn it on the share that counts as firm
+_js2 = _js.replace("const f=lam=>", "const f=kNew=>").replace("lam,w,", "lam:0,w,").replace("kNew:100", "kNew").replace("return U[0].convNet", "return [U[0].margin,U[0].convNet]").replace("f(0),f(10)", "f(0),f(100)")
+_c = json.loads(subprocess.run(["node", "-e", _js2, os.path.join(os.path.dirname(os.path.abspath(__file__)), "engine", "cfd-model.js"), json.dumps(_cu["rules"])], check=True, capture_output=True, text=True).stdout)
+_dc, _dg = _c[1][0] - _c[0][0], _c[1][1] - _c[0][1]
+ok("firm capacity's value: a coal unit and a switched one are paid on the same share", abs(_dc - _dg) < 0.01 and abs(_dc - 100 * m.a("coal_avail")) < 0.01, f"{_dc:.1f} and {_dg:.1f} of $100")
 
 print(f"{len(fails)} FAILED: {fails}" if fails else "energy model: all passed")
 sys.exit(1 if fails else 0)
