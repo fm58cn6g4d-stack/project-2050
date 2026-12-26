@@ -56,29 +56,32 @@ def saved():
                 if y < y0 and sum(o['add'].get(t, [0])) > 1: bad.append((n, y, t))
     check('Nothing the model adds opens before it could be built', not bad, 'Earliest dates allow for studies, permits and construction' if not bad else str(bad[:3]))
     over = {}; lim = 0; CW = dict(solar=1., wind=1.15, offwind=2.5, gascc=.7, gasct=.35, gasccs=1.6, nuclear=5., geo=2.5, ldes=.6)
+    from gridsim.industry import TAB
     for n, d in D.items():
+        sq = d['setting'].get('sens') or {}; X_ = lambda k: 1+float(TAB[k].loc['stretch', sq.get(k+'.stretch', 'value')])      # normal output and the most it can stretch
         for y in [q for q in Y if str(q) in d['out']]:
             o = d['out'][str(y)]; st = o['step']; a = o['add']; ar = o['arrive']; s_ = lambda q, t: float(np.sum(q.get(t, [0])))
-            tb = (sum(s_(a, t)+s_(ar, t) for t in ('gascc', 'gasct'))+s_(a, 'gasccs'))/st; pre = sum(s_(ar, t) for t in ('gascc', 'gasct'))/st; over['turbine'] = max(over.get('turbine', 0), tb-max(o['lim']['turbine'], pre))
-            wd = (s_(a, 'wind')+s_(ar, 'wind'))/st; over['wind'] = max(over.get('wind', 0), wd-max(o['lim']['wind'], s_(ar, 'wind')/st)); lim += 1
-            cr = (sum(CW[t]*(s_(a, t)+s_(ar, t)) for t in CW)+.35*s_(a, 'battery'))/st; over['crew'] = max(over.get('crew', 0), cr-max(o['lim']['crew'], (sum(CW[t]*s_(ar, t) for t in CW))/st+.35*s_(a, 'battery')/st))
-    check('Building never goes past the national limits', max(over.values()) < 5, f'{lim:,} run-years rebuilt from the saved results; crews, turbines and wind')
+            tb = (sum(s_(a, t)+s_(ar, t) for t in ('gascc', 'gasct'))+s_(a, 'gasccs'))/st; pre = sum(s_(ar, t) for t in ('gascc', 'gasct'))/st; over['turbine'] = max(over.get('turbine', 0), tb-max(o['lim']['turbine']*X_('turbine'), pre))
+            wd = (s_(a, 'wind')+s_(ar, 'wind'))/st; over['wind'] = max(over.get('wind', 0), wd-max(o['lim']['wind']*X_('wind'), s_(ar, 'wind')/st)); lim += 1
+            cr = (sum(CW[t]*(s_(a, t)+s_(ar, t)) for t in CW)+.35*s_(a, 'battery'))/st; over['crew'] = max(over.get('crew', 0), cr-max(o['lim']['crew']*X_('crew'), (sum(CW[t]*s_(ar, t) for t in CW))/st+.35*s_(a, 'battery')/st))
+    check('Building never goes past the national limits', max(over.values()) < 5, f'{lim:,} run-years rebuilt from the saved results; crews, turbines and wind, each at the most its industry could stretch to that year')
     law = []; fast = 0.; worst_ = ''; nz = 0
     for n, d in D.items():
-        sn = d['setting'].get('sens') or {}; a_ = lambda k: float(w.ROWS[k][sn.get(k, 'value')] or w.ROWS[k]['value'])
+        sn = d['setting'].get('sens') or {}; far = {k: 1+float(TAB[k].loc['stretch', sn.get(k+'.stretch', 'value')]) for k in ('windzone', 'solarzone')}
         for y in [q for q in Y if str(q) in d['out']]:
             o = d['out'][str(y)]; nu = np.array(o['add']['nuclear'], float); law += [(n, y, ZS[i]) for i in np.where((w.NUCOK == 0) & (nu > 1))[0] if n != 'plan~add=openstates']; nz += NZ
-            top = np.maximum(w.WINDTOP, a_('wind_zone_start_mw'))*(1+a_('wind_zone_growth'))**max(0, y-2025)*o['step']; e = np.array(o['add']['wind'], float)-np.maximum(top-np.array(o['arrive']['wind'], float), 0)
-            if e.max() > fast: fast = float(e.max()); worst_ = f'{n} {y} {ZS[int(e.argmax())]}'
+            for t, k in (('wind', 'windzone'), ('solar', 'solarzone')):
+                e = np.array(o['add'][t], float)-np.array(o['chains'][k]['capacity'], float)*far[k]*o['step']
+                if e.max() > fast: fast = float(e.max()); worst_ = f'{n} {y} {t} {ZS[int(e.argmax())]}'
     off = 0.      # a data center still waiting to connect can't also be turned down: the rated turn-down in the Mid-Atlantic must match what is connected
     for n, d in D.items():
         p = d['setting']; sn = (p.get('sens') or {}).get('dc_flex_share') or 'value'; sh = float(w.ROWS['dc_flex_share'][sn])
         for y, o in d['out'].items():
             if not p['largeload'] or int(y) < 2030: continue
-            q = np.maximum(w.dc_zone(int(y), p['demand'])-w.dc_zone(p['flex_from'], p['demand']), 0)/8760; most = sh*np.maximum(q-np.array(o['dcwait'], float), 0)[sim.AD.PJ].sum()*sim.AD.rating(int(y))['dr']; off = max(off, o['pjm']['parts'].get('datacenters', 0.)-most)
+            q = np.maximum(np.array(o['dcload'], float)-np.array(d['out'][str(p['flex_from'])]['dcload'], float), 0)*1e6/8760; most = sh*np.maximum(q-np.array(o['dcwait'], float), 0)[sim.AD.PJ].sum()*sim.AD.rating(int(y))['dr']; off = max(off, o['pjm']['parts'].get('datacenters', 0.)-most)
     check('No data center counts as turned down before it is connected', off < 1, f'largest excess {off:.1f} MW')
     check('No reactor is built where state law blocks it', not law, f'{int((w.NUCOK == 0).sum())} zones closed to new reactors, except in the one test that lifts those laws' if not law else str(law[:3]))
-    check('No area builds wind faster than it could grow', fast < 5, f'{nz:,} zone-years checked against each zone’s own best year' if fast < 5 else f'{fast:.0f} MW over: {worst_}')
+    check('No area builds wind or solar faster than its developers could', fast < 5, f'{nz:,} zone-years checked against what each zone’s developers had grown to' if fast < 5 else f'{fast:.0f} MW over: {worst_}')
     C = D.get('current'); P = D.get('plan'); start_ = dict(staffing=2027, credits=2029, price=2031, ces=2031, pps=2030, ccs45q=2030, gridlaw=2030, queue=2032, largeload=2030, utilrules=2029, gridmoney=2030, builder=2032, delivery=2027, vehicles=2027, heat=2027, wx=2027, refi=2029); bad = []; first = []
     for k, y0 in start_.items():
         d = D.get('cl+'+k)

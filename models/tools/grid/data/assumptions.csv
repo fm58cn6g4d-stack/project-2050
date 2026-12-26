@@ -72,26 +72,6 @@ switch_life,20,12,30,years,assumption,"Years over which an owner expects to earn
 switch_loan_value,10,5,20,$/kW-yr,assumption,"What a utility gives up by switching if CLI-11.07's refinancing covers only units that retire: about 2.5 points of interest on $400 a kilowatt still owed (memo 11)"
 plan_cycle_years,3,1,4,years,sourced,"How often a utility files the resource plan in which it decides on closing plants: every three years in Indiana, Kentucky (807 KAR 5:058) and Georgia (O.C.G.A. 46-3A-2); Washington every four, with a two-year update"
 orders_years_law,10,6,15,years,assumption,"How many years of orders makers count on while a law sets lasting demand: the clean standard runs to 2040, the credits to 2037, the carbon price has no end"
-orders_years_market,5,3,8,years,assumption,The same with no such law: about the length of an order book. GE Vernova books turbines four to five years out
-conn_built_most,0.78,0.7,0.85,share,sourced,"Most of a year of signed agreements that has been built so far (2015-2019 agreements: 59% to 78%, LBNL Queued Up 2026): reached when someone pays for grid upgrades"
-conn_quit_cost,380,200,560,$/kW,sourced,"Grid upgrade cost that makes projects quit: withdrawn projects were quoted $428 a kilowatt and finished ones $81 in 2019-2023 (Joule, December 2024; 2022 dollars), the difference in 2025 dollars"
-grid_money_share,0.25,0.1,0.5,share,assumption,"Part of those upgrades the plan's grid money pays (CLI-10G.01, 10.01), as for lines"
-pool_share,1.2,0.6,1.6,units per GW,assumption,"Grid equipment the plan's pooled orders buy for each gigawatt of wind and solar its goals add: a unit each, plus batteries and lines"
-turbine_premium_now,300,200,400,$/kW,sourced,Scarcity already inside today's gas plant prices: turbines near $600 a kilowatt against about $255 before the shortage. The model adds back whatever scarcity each run produces
-demand_elasticity,-0.3,-0.15,-0.45,per 1% of price,sourced,"Power use falls about 0.3% for each 1% higher price after some years: -0.27 after two years (Deryugina, MacKay and Reif 2020); EIA's model -0.50 for homes and -0.18 for businesses"
-demand_adjust,0.25,0.15,0.4,share a year,assumption,How fast use moves toward that: about half within two to three years
-dc_elasticity,0,0,-0.2,per 1% of price,assumption,"Change in national data center growth with the price of power. No estimate found; power is a small part of their cost, so none here"
-dc_siting,-1.2,-0.2,-2.0,per 1% of price,sourced,"How new data centers move between areas as prices differ: -2.0 for the largest companies, -0.2 for shared sites (Elhai and Zhou working paper, not peer reviewed); between them here"
-dc_wait_moves,0.3,0.12,0.48,share,sourced,"Data centers that go elsewhere when power is late: 12% in one industry survey, 48% considering it in another"
-roof_gw,5.65,4.5,7,GW a year,sourced,"Rooftop solar added in January-October 2026 (4.71 GW), at a yearly rate: the first year without the household credit (EIA Electric Power Monthly, December 22, 2026)"
-roof_2025,59.1,59.1,59.1,GW,sourced,Rooftop solar at the end of 2025 (EIA)
-roof_most,400,250,700,GW,assumption,"Rooftop solar people would ever buy, a fraction of what roofs could hold"
-roof_price_elasticity,-0.93,-0.65,-1.7,per 1% of price,sourced,Colas and Saulnier 2024: -0.93 nationally; other studies -0.65 to -1.7
-roof_value_elasticity,0.5,0,1,per 1% of price,assumption,Rooftop solar sales against the price of grid power; Ros and Sai 2023 find a large effect but it depends on net metering
-upkeep_cc,30,20,40,$/kW-yr,assumption,Yearly cost of keeping an old combined-cycle plant
-upkeep_ct,18,12,25,$/kW-yr,assumption,The same for a gas turbine or oil unit
-upkeep_st,40,25,55,$/kW-yr,assumption,The same for an old gas steam unit
-orders_years_law,10,6,15,years,assumption,"How many years of orders makers count on while a law sets lasting demand: the clean standard runs to 2040, the credits to 2037, the carbon price has no end"
 solar_zone_start_mw,300,100,600,MW a year,assumption,"Where an area with little solar starts. EIA plant records: the first three years averaged 72 MW a year in the middle area and 115 in the upper quarter, when solar cost several times more"
 orders_years_market,5,3,8,years,assumption,The same with no such law: about the length of an order book. GE Vernova books turbines four to five years out
 conn_built_most,0.78,0.7,0.85,share,sourced,"Most of a year of signed agreements that has been built so far (2015-2019 agreements: 59% to 78%, LBNL Queued Up 2026): reached when someone pays for grid upgrades"

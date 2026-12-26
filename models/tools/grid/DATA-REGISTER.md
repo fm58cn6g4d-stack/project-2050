@@ -1,6 +1,6 @@
 # Data register
 
-Every source, with its date, license and what was done to it. "Raw" files stay outside the repository; only the processed files listed are committed. All were read between December 22 and 23, 2026.
+Every source, with its date, license and what was done to it. "Raw" files stay outside the repository; only the processed files listed are committed. All were read between December 22 and 26, 2026.
 
 | Source | Vintage | License | Used for | Processed into |
 | --- | --- | --- | --- | --- |
@@ -12,6 +12,9 @@ Every source, with its date, license and what was done to it. "Raw" files stay o
 | EIA Form 923, earlier years; EIA wholesale power prices (ICE hubs); EIA-860M retirements | 2014-2023; 2014-2025; November 2026 | U.S. public domain, except the hub prices, which EIA republishes from the Intercontinental Exchange (only results are committed) | Testing the coal closing rule against 2016-2025 | `results/coal_history.json` |
 | [EPA 2023 power sector modeling documentation](https://www.epa.gov/power-sector-modeling/documentation-2023-reference-case), tables 5-18 and 5-22 | April 2024 | U.S. public domain | What it costs to switch a coal unit to gas, with a pipeline to each plant | `gas_switch.csv`; rows of `assumptions.csv` |
 | [LBNL Queued Up, 2026 edition](https://emp.lbl.gov/publications/queued-2026-edition-characteristics) | June 2026, data through 2025 | Public report; facts cited | Connection agreements signed by region and year, projects waiting, and the share built. Yearly signings are read from a chart, to about 1 GW | `research/connection_agreements.csv` |
+| EIA Form 861M, sales and revenue; small-scale solar | 2025 | U.S. public domain | Average price customers pay, and rooftop solar, by state | `retail_rooftop.csv` (`etl/x3_retail_rooftop.py`) |
+| Supply chain evidence: factory costs and lead times, the 45X credit, imports, learning rates, jobs and training, past turbine prices, data center siting, connection costs of projects that quit | Mostly 2015 to 2026; each row dated | Public reports and papers; facts cited with a link and a short quote. About a third were read only as search excerpts, and the note says so | How fast each supply chain grows and shrinks | `research/industry_drivers.csv`, `industries.csv` |
+| [SEIA and Wood Mackenzie, Solar Market Insight Q4 2026](https://seia.org/research-resources/solar-market-insight-report-q4-2026/) | December 8, 2026 | Public summary; facts cited | Projects that locked in today's credits; a forecast to set beside today's law | `assumptions.csv`, `results/outside.json` |
 | EIA natural gas prices | Monthly, through 2026 | U.S. public domain | What power plants paid for gas by state and month | raw `ngp.pkl` |
 | EIA Annual Energy Outlook 2026, as packaged in ReEDS | 2026 | U.S. public domain | Future gas prices (baseline, high oil and gas supply, low supply) | read directly |
 | ReEDS, National Laboratory of the Rockies (formerly NREL) | GitHub main, December 2026 | BSD 3-clause | Zones, transfer limits, line costs, outage rates by temperature, state clean power laws, technology costs (ATB 2024) | `zones.csv`, `links.csv`, `county_zone.csv` |
@@ -50,6 +53,7 @@ Each row in `data/research/` has its own link and date. Coordinates of planned l
 | `nuclear_events.csv` | Restarts, uprates, new reactors and closures |
 | `offshore_wind_status.csv` | Each project, December 2026 |
 | `data_centers_by_state.csv` | Demand now, and 2030 range |
+| `industry_drivers.csv` | 234 rows on supply chains; rows with no value say what couldn't be found |
 | `queues_by_region.csv`, `gas_turbine_supply.csv`, `curtailment_2025.csv`, `siting_restrictions_by_state.csv`, `state_clean_laws_changes.csv` | Connection waits, turbine output, wasted power, local bans, state law changes |
 
 ## Could not be used
