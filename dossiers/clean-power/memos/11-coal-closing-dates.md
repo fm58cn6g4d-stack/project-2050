@@ -94,7 +94,7 @@ The grid simulator tested option B on its newest version (`MOD-grid` 0.6.0, expl
 | Owners close at the pace the 2015–2025 record supports | 67 GW | 26 GW |
 | Owners also give notice early, once a scheduled carbon price promises steady losses (an assumption with no record behind it) | 18 GW | 8 GW |
 
-- **Planned supply was enough everywhere, and in the hard weeks tested,** in 2035, 2037 and 2040. The exception is a repeat of the December 2022 storm in the Mid-Atlantic, which fell short in every run. On the first view dates made that shortfall somewhat deeper: 19.1 GW against 17.4 in 2035, and 34.7 against 32.0 in 2040. The safety valve in B took back part of it (18.7 and 34.2). These storm figures come from the simulator session and aren't in its saved results yet.
+- **Planned supply was enough everywhere, and in the hard weeks tested,** in 2035, 2037 and 2040. The exception is a repeat of the December 2022 storm in the Mid-Atlantic, which fell short in every run. On the first view dates made that shortfall somewhat deeper: 19.1 GW against 17.4 in 2035, and 34.7 against 32.0 in 2040. The safety valve in B took back part of it (18.7 and 34.2).
 - **Emissions, system cost and power prices barely moved** with dates on either view.
 - **On the second view the rush is in 2031, not the last year.** About 54 GW closes that year, and dates starting in 2033 don't touch it.
 
@@ -107,7 +107,7 @@ The booked row also keeps growing with the economy after FY2040, though coal clo
 ## What could change this
 
 - **The December 2022 storm in the Mid-Atlantic.** Dates can deepen that shortfall by up to about 3 GW, and the safety valve recovers only part of it.
-- **Whether owners act early on a carbon price they can see coming.** If they do, far less coal is left for the last year, and the rush to plan for is around 2031. No record tests this: no U.S. coal fleet has faced a scheduled national carbon price.
+- **Whether owners act early on a carbon price they can see coming.** If they do, far less coal is left for the last year, and the rush to plan for is around 2031. No record tests this: no U.S. coal fleet has faced a scheduled national carbon price. Past closings are a stretch too: losses under the plan are far bigger than any in 2017–2025. The simulator session plans to test both views against Britain after its 2015 carbon price.
 - **How much loans change switching to gas.** Here 22 GW switches without loans and 32 GW with them. The simulator's usual run has about 34 and 35 GW by 2040, so the loans may matter less than this memo shows.
 - **What standing ready is worth.** If firm capacity earns at most $60 a kilowatt a year, only 31 GW of coal is left to close in the last year.
 - **How much is still owed** on each plant. No public count by plant is in the record; federal utility filings and state cases would give one.
