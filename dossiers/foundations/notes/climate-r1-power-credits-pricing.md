@@ -4,6 +4,8 @@ Role: the price of Espen's climate answer 3 of December 22, 2026 (`climate-decis
 
 ## The answer
 
+*(December 25: repriced on MOD-energy 0.5.0. A quarter of 2029's builds: $12.6B over FY2030-39, of which $8.1B is booked, because the credits' ceiling in FY2038-39 absorbs $4.6B; half $20.0B; all $39.0B. A little more wind built early keeps earning credits into FY2037-39.)*
+
 *(December 23: repriced on MOD-energy 0.3.0, which counts 59 GW of existing plants the reserve had left out, so fewer batteries are built in 2029. The booked central case is $11.0B, was $11.5B; `climate-r1-booking.md`. The table below is the 0.2.3 run.)*
 
 | | FY2030-39 cost | FY2040 | FY2056 debt (quick estimate) |
