@@ -50,7 +50,7 @@ class Sim:
         # announced coal closures, held by federal orders while those continue
         c = s.coal; sch = c.yr.notna(); c.loc[sch, 'close'] = c.yr[sch]+c.mr[sch].fillna(12)/12; held = sch & (c.close < s.a['hold_until']); c['held'] = held; c.loc[held, 'close'] = max(s.a['hold_until'], 0)+1.; c.loc[sch, 'why'] = 'announced'
         ez = lambda k: 2. if p.get('ease') in (k, 'all') else 1.; sn = {**({f'all.{k}': p['build'] for k in ('response', 'start', 'ahead')} if p.get('build', 'central') != 'central' else {}), **(p.get('sens') or {})}
-        s.ch = {k: Chain(k, sn, ease=ez('build')) for k in CHAINS}; s.ch['windzone'] = Chain('windzone', sn, k0=np.maximum(w.WINDTOP, s.a['wind_zone_start_mw']), ease=ez('build')); s.ch['studies'] = Chain('studies', sn, k0=SIGNED[:, 9], ease=ez('conn'))
+        s.ch = {k: Chain(k, sn, ease=ez('build')) for k in CHAINS}; s.ch['windzone'] = Chain('windzone', sn, k0=np.maximum(w.WINDTOP, s.a['wind_zone_start_mw']), ease=ez('build')); s.ch['solarzone'] = Chain('solarzone', sn, k0=np.maximum(w.SOLTOP, s.a['solar_zone_start_mw']), ease=ez('build')); s.ch['studies'] = Chain('studies', sn, k0=SIGNED[:, 9], ease=ez('conn'))
         s.signed = {q: SIGNED[:, q-2016] for q in range(2016, 2026)}; s.built_us = {k: 0. for k in (*LED, 'wind', 'solar', 'battery')}; s.dcz = {}; s.dfac = np.ones(NZ); s.p0 = None; s.roof = 0.; s.oldlow = {}; s.refused = (0., 0.); s.backlog = WAITING*s.a['conn_reach_share']
         s.phase_lines(2026)
 
@@ -134,7 +134,7 @@ class Sim:
 
     def limits(s, y, step):
         """What each chain can deliver this year at normal prices, and the grid connections each region can open."""
-        p, a = s.p, s.a; g = lambda k: a[k]; o = {k: float(s.ch[k].open(y, step)[0]) for k in CHAINS}; o['windzone'] = s.ch['windzone'].open(y, step)
+        p, a = s.p, s.a; g = lambda k: a[k]; o = {k: float(s.ch[k].open(y, step)[0]) for k in CHAINS}; o['windzone'] = s.ch['windzone'].open(y, step); s.ch['solarzone'].open(y, step)
         rto = np.array([1. if r in ('CAISO', 'ISONE', 'MISO', 'NYISO', 'PJM', 'SPP') else 0. if r == 'ERCOT' else g('conn_baaja_other') for r in w.REG])      # section 2106 covers grid-operator regions; Texas is outside the law
         reach = lambda q: np.where(p['queue'] & (q >= 2032) & (np.array(w.REG) != 'ERCOT'), 1., rto)*(1. if q >= 2030 else .25)
         # Connections: what opens in a year is the average of the agreements signed two to five years before, times the share that get built. Signings follow the region's capacity to study requests, which grows while
@@ -215,7 +215,7 @@ class Sim:
         for i, r in enumerate(B.itertuples()):
             t = r.tech; prof = w.CF[t][r.col]; e = prof[R]@w.WT; cfm[i] = e; ex = {'wind': 1.45e6, 'solar': 1.25e6, 'offwind': 5e6}[t]
             cost[i] = (cap_(t)+max(r.adder_usd_kw, 0)*1e3)*w.crf(a['wacc'], 30)+w.FOM[t]-ptc(frac(t))*e*(1 if t != 'offwind' else 1.35)-up[r.z]*float((me[r.z, R]*prof[R])@w.WT)
-            ub[i] = max(r.pot-s.vnew[i], 0) if y >= {'solar': 2028, 'wind': 2029, 'offwind': 2033}[t] else 0
+            ub[i] = max(r.pot-s.vnew[i], 0) if y >= {'solar': 2029, 'wind': 2030, 'offwind': 2033}[t] else 0
         n = m.var('n', (nb,), 0, ub, cost)
         yk = y >= 2028; nt = {}
         early = {t: v for t, v in dict(gascc=2031, gasct=2030, gasccs=2033, nuclear=2034, geo=2029, ldes=2030).items()}
@@ -305,6 +305,7 @@ class Sim:
         k = chain('turbine', 'turbine', s.ch['turbine'], got['gascc'].sum()+got['gasct'].sum()); [m.add(np.full(NZ, k[0]), nt[t], 1.) for t in ('gascc', 'gasct', 'gasccs')]
         k = chain('windind', 'wind', s.ch['wind'], got['wind'].sum()); j = np.where(B.tech.values == 'wind')[0]; m.add(np.full(len(j), k[0]), n[j], 1.)
         k = chain('windzone', 'windzone', s.ch['windzone'], got['wind']); m.add(k[B.z.values[j]], n[j], 1.)      # developers, landowners, local permits and crews in one area: an area new to wind starts small and grows if wind pays there
+        k = chain('solarzone', 'solarzone', s.ch['solarzone'], got['solar']); j = np.where(B.tech.values == 'solar')[0]; m.add(k[B.z.values[j]], n[j], 1.)
         for t in ('solar', 'offwind'): j = np.where(B.tech.values == t)[0]; k = chain(ROWOF[t], t, s.ch[t], got[t].sum()); m.add(np.full(len(j), k[0]), n[j], 1.)
         k = chain('battind', 'battery', s.ch['battery'], be.sum()); m.add(np.full(NZ, k[0]), ne_, 1.)
         for t in ('nuclear', 'geo', 'gasccs', 'ldes'): k = chain(ROWOF[t], t, s.ch[t], 0.); m.add(np.full(NZ, k[0]), nt[t], 1.)
@@ -354,7 +355,7 @@ class Sim:
         # value of moving one more megawatt on each corridor, $/MW-year: price gap less losses and trading cost, both directions
         gap = lambda x, z_, l_: np.maximum(pr[z_]*(1-l_)-pr[x]-LK.hurdle.values[:, None], 0); vlink = (gap(ia, ib, ls)+gap(ib, ia, ls))[:, R]@w.WT+(np.minimum(np.maximum(price[ib]*(1-ls)-price[ia], 0), 15e3)+np.minimum(np.maximum(price[ia]*(1-ls)-price[ib], 0), 15e3))[:, S].sum(1)
         x2 = lambda k: -m.dual(k); bind = dict(crew=float(x2('crew')[0]), equip=float(x2('equip')[0]), turbine=float(x2('turbine')[0]), wind=float(x2('windind')[0])); connd = x2('conn')
-        rz = -m.z[m.names['n']]; sit = np.zeros(w.NG); np.maximum.at(sit, w.RI[B.z.values], np.where(ub > 0, np.maximum(rz, 0), 0)); np.maximum.at(sit, w.RI, x2('windzone')); O['siting'] = sit
+        rz = -m.z[m.names['n']]; sit = np.zeros(w.NG); np.maximum.at(sit, w.RI[B.z.values], np.where(ub > 0, np.maximum(rz, 0), 0)); np.maximum.at(sit, w.RI, np.maximum(x2('windzone'), x2('solarzone'))); O['siting'] = sit
         # public money: production credits for ten years, investment credits when built, 45Q, and the federal share of grid lines
         for i, r in enumerate(B.itertuples()):
             if nn[i] > 0 and frac(r.tech) > 0: s.cohort.append((y, y+10, nn[i]*cfm[i]*(1-0)*frac(r.tech)*PTC*(1.35 if r.tech == 'offwind' else 1.)/1e9, r.z))
@@ -423,13 +424,13 @@ class Sim:
             if k == 'equip' and p['delivery']:      # CLI-14.03: the plan's pooled orders, placed from 2029 for the building its goals call for once new factories can open
                 for q in range(max(y-step+1, 2029-p['delivery_lead']), y+1): on = q+round(s.ch[k].lead); s.ch[k].coming.append((on, np.array([max(np.interp(on, *GOAL)-np.interp(on-1, *GOAL), 0)*1e3*a['pool_share']])))
             s.ch[k].settle(y, step, use(k, row), -m.dual(row), w_, credit=cr, public=pub, years=sure)
-        z = s.ch['windzone']; z.lead = z.lead0*(1-.5*s.phi[min(y, 2050)]); z.settle(y, step, use('windzone', 'windzone'), -m.dual('windzone'), w_, years=s.aid(y, 'wind')[2])
+        for k in ('windzone', 'solarzone'): z = s.ch[k]; z.lead = z.lead0*(1-.5*s.phi[min(y, 2050)]); z.settle(y, step, use(k, k), -m.dual(k), w_, years=s.aid(y, 'wind')[2])
         st = s.ch['studies']; st.avg = np.maximum(st.avg, 1e-9); st.settle(y, step, np.where(connd > 0, st.avg, st.avg*np.minimum((preg+m.used('conn')+np.maximum(m.val('conn_more'), 0)-ru)/np.maximum(O['connlim']*step, 1), 1)), connd, w_, years=1.)
         ln = s.ch['line']; ln.open(y, step); cr, pub, sure = s.aid(y, 'line'); ln.settle(y, step, [s.line_work(y)+s.refused[1]], [0.], w_, q=s.refused[0]/(1-pub))
         for k in s.built_us: s.built_us[k] += float(bne.sum()+be.sum() if k == 'battery' else addv[k].sum()+got[k].sum() if k in addv else NT_[k].sum())
         O['chains'] = {k: dict(capacity=c.avg.copy(), used=c.util.copy(), rent=c.rent.copy(), q=c.q.copy()) for k, c in s.ch.items()}
         # scarce equipment and crews cost everyone more, not only the last buyer
-        O['scarcity_bn'] = float(sum((np.maximum(-m.dual(ROWOF.get(k, k)), 0)*use(k, ROWOF.get(k, k))).sum() for k in (*[c for c in CHAINS if c != 'line'], 'windzone'))/1e9); s.annu += O['scarcity_bn']*1e9*step
+        O['scarcity_bn'] = float(sum((np.maximum(-m.dual(ROWOF.get(k, k)), 0)*use(k, ROWOF.get(k, k))).sum() for k in (*[c for c in CHAINS if c != 'line'], 'windzone', 'solarzone'))/1e9); s.annu += O['scarcity_bn']*1e9*step
         # power bills: energy, the cost of being ready for storms, and the clean standard, against the first year
         now = O['price']+(price[:, S]*L_[:, S]).sum(1)/np.maximum(tot, 1)+need*O['cesprice']/1e3; s.p0 = now if s.p0 is None else s.p0; rise = np.clip((now-s.p0)/w.RETAIL, -.4, 1.5); O['bill_rise'] = rise
         s.dfac *= ((1+rise)**a['demand_elasticity']/s.dfac)**(1-(1-a['demand_adjust'])**step); s.rise = rise

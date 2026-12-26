@@ -9,7 +9,7 @@ function inputs(sy, sh, C) {
   const gp = mk(), load = mk(), must = mk(), vre = mk(), hy = mk(), g = C.gasAEO[sy.gas][y];
   for (let z = 0; z < N; z++) for (let t = 0; t < T; t++) {
     const k = z*T+t, m = sh.month[t]; gp[k] = Math.min(g[z]*(1+(C.gasRatio[z]-1)*f)*C.gasShape[z][m]*sh.gasx, 40);
-    load[k] = sy.base[z]*sh.load[k]/8760+sy.dc[z]/8760+(sy.ev-C.ev25)*1.05e6*C.share[z]*sh.ev[t]+sy.hp*1.05e6*C.hpZ[z]*sh.hp[k]-sy.roof*1e3*C.share[z]*sh.old.solar[k]/.82*.68;
+    load[k] = sy.base[z]*sh.load[k]/8760+sy.dc[z]/8760+(sy.ev-C.ev25)*1.05e6*C.share[z]*sh.ev[t]+sy.hp*1.05e6*C.hpZ[z]*sh.hp[k]-sy.roof*1e3*C.roofZ[z]*sh.old.solar[k]/.82*.68;
     must[k] = sy.nuclear[z]*sh.av.nuclear[k]+sy.geo[z]*.9+C.imports[z][m]+C.must[z][m]+(z === C.ny ? 750 : 0)+(z === C.ma ? 720 : 0);
     for (const t2 of ['wind', 'solar', 'offwind']) vre[k] += sy.vre[t2][0][z]*sh.old[t2][k]+sy.vre[t2][1][z]*sh.new[t2][k];
     hy[k] = C.hydro[z][m];

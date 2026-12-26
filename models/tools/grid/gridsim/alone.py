@@ -11,7 +11,7 @@ reg = lambda a: np.stack([np.bincount(w.RI, a[:, t], w.NG) for t in range(a.shap
 
 
 def one(a):
-    c, y, n = a; d = json.load(open(f'{OUT}/{c}.json')); sy = k.system(d['out'][str(y)], y, d['setting']); q = k.inputs(sy, k.shapes(n)); L = reg(q['load']); o = []
+    c, y, n = a; d = json.load(open(f'{OUT}/{c}.json')); sy = k.system(d, y); q = k.inputs(sy, k.shapes(n)); L = reg(q['load']); o = []
     for alone in (False, True):
         s = dict(sy)
         if alone: s['link_rev'] = np.where(CROSS, -LK.mw_rev.values, sy['link']); s['link'] = np.where(CROSS, -LK.mw_fwd.values, sy['link'])

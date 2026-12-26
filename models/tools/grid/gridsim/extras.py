@@ -12,7 +12,7 @@ OUT = runs.OUT; XV = hashlib.sha256(open(os.path.abspath(__file__), 'rb').read()
 ramp = lambda y, a, b: float(np.clip((y-a)/(b-a), 0, 1))
 CONDUIT = 1410.      # MW, Oak Ridge National Laboratory 2022
 EX = {
-    'rooftop': 'Twice as much new rooftop solar from 2029: 7 GW a year more. Half as much home battery power as solar, holding three hours, run as one power plant.',
+    'rooftop': 'Much more new rooftop solar from 2029: 7 GW a year on top of what households buy. Half as much home battery power as solar, holding three hours, run as one power plant.',
     'evflex': 'Half of car charging moves within the day to the cheapest hours. One car in ten can also feed 5 kW back, up to 20 kWh a day.',
     'gets': 'Sensors, power-flow controls and better wire add 15% to every AC link by 2033, and help regions connect plants 1 point a year faster.',
     'surplus': 'Solar and batteries share the grid connection of a gas or oil plant and skip the queue. They run when that plant doesn’t. Up to 5% of those plants’ size a year, half in all.',
@@ -46,12 +46,12 @@ class XSim(sim.Sim):
         s.y0 = y-step; a = s.a; r = lambda f: f(y)-f(s.y0); ann = lambda usd_kw, mw, n: usd_kw*1e3*mw*w.crf(a['wacc'], n)      # $ a year
         s.__dict__.setdefault('annu', 0.); D = w.demand.__wrapped__ if hasattr(w.demand, '__wrapped__') else w.demand; X = s.x; s.exnow = {}
         if 'rooftop' in X:
-            g = lambda q: 7.*np.clip(q-2028, 0, 12)+3.*max(0, q-2040); s.roofx = g(y); b = r(g)*.5e3*w._rs; s.bp += b; s.be += 3*b
+            g = lambda q: 7.*np.clip(q-2028, 0, 12)+3.*max(0, q-2040); s.roofx = g(y); b = r(g)*.5e3*w.ROOFZ; s.bp += b; s.be += 3*b
             s.annu += ann(2300*w._s[min(max(y, 2026), 2050)]/w._s[2026], r(g)*1e3, 25)+ann(3000*w._b[min(max(y, 2026), 2050)]/w._b[2026], b.sum(), 15)      # installed cost to homes and shops, an assumption near today's quotes; falls as large solar and batteries do
 
-            def d2(yy, p, _d=D):
-                L, parts, dc = _d(yy, p); v = np.zeros_like(L)
-                for z in range(NZ): v[z] = s.roofx*1e3*w._rs[z]*w.CF['solar'][w.z_col('solar', z, 0)]*.68
+            def d2(yy, p, _d=D, **kw):
+                L, parts, dc = _d(yy, p, **kw); v = np.zeros_like(L)
+                for z in range(NZ): v[z] = s.roofx*1e3*w.ROOFZ[z]*w.CF['solar'][w.z_col('solar', z, 0)]*.68
                 parts = dict(parts, roof=parts['roof']+float((v[:, :w.NR]@w.WT).sum()/1e6)); return L-v, parts, dc
             d2.__wrapped__ = D; w.demand = d2
         if 'gets' in X:

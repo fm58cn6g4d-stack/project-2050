@@ -18,7 +18,7 @@ INT = lambda a, s=1: np.round(np.asarray(a, float)*s).astype(int).ravel().tolist
 
 
 def one(cy):
-    c, y = cy; d = json.load(open(f'{OUT}/{c}.json')); sy = k.system(d['out'][str(y)], y, d['setting']); res = []; bad = []
+    c, y = cy; d = json.load(open(f'{OUT}/{c}.json')); sy = k.system(d, y); res = []; bad = []
     J = dict(cap={t: INT(v) for t, v in sy['cap'].items()}, vre={t: [INT(a), INT(b)] for t, (a, b) in sy['vre'].items()}, **{t: INT(sy[t]) for t in ('flex', 'nuclear', 'geo', 'batt', 'batt_mwh', 'psh', 'ldes', 'link', 'dc', 'base')}, **{t: float(sy[t]) for t in ('ev', 'hp', 'roof', 'carbon')}, year=y, gas=sy['gas'], q45g=[round(float(x), 2) for x in sy['q45g']], q45c=sy['q45c'], capt=sy['capt'], sc=[round(float(x), 3) for x in sy['sc']])
     json.dump(J, open(f'{W}/design/{c}_{y}.json', 'w'), separators=(',', ':'))
     for n in k.WNAMES:
@@ -33,7 +33,7 @@ def fixed():
     mc = np.zeros((NZ, 12)); mu = np.zeros((NZ, 12))
     for t, v in w.MUST.items(): mu += v; mc += v if t in ('geo', 'csp') else 0
     f2 = lambda a, d=3: [[round(float(x), d) for x in r] for r in a]; f1 = lambda a, d=4: [round(float(x), d) for x in a]
-    C = dict(zones=ZS, links=[[int(a), int(b), round(f), round(r), round(h, 3), round(l, 5)] for a, b, f, r, h, l in zip(LK.ia, LK.ib, LK.mw_fwd, LK.mw_rev, LK.hurdle, LK.loss)], gasAEO={c: {y: f1([w._ng[c].loc[y, w._cd[ST[z]]] for z in ZS]) for y in YEARS} for c in ('central',)}, gasRatio=f1(w._ratio), gasShape=f2(np.clip(w._shape, .5, 4), 4), coalFuel=f1(k.COALF), hr={t: f1(v) for t, v in k.HRZ.items()}, vom=w.VOM, hydro=f2(w.HYD/(DAYS*24), 1), imports=f2(w.IMP, 1), must=f2(mu, 1), mustClean=f2(mc, 1), mustCO2=round(float(sum((v*DAYS*24).sum()*w.MUST_CO2.get(t, 0) for t, v in w.MUST.items())/1e6), 1), hcap=f1(w.HCAP*.9, 1), share=f1(w._rs, 7), hpZ=f1(w.HP_Z, 7), ev25=float(w.NAT.loc[('cl_L', 2025), 'ev_twh']), rteB=A['rte_battery'], rteP=A['rte_psh'], ny=ZI['NY_NYCLI'], ma=ZI['MA'])
+    C = dict(zones=ZS, links=[[int(a), int(b), round(f), round(r), round(h, 3), round(l, 5)] for a, b, f, r, h, l in zip(LK.ia, LK.ib, LK.mw_fwd, LK.mw_rev, LK.hurdle, LK.loss)], gasAEO={c: {y: f1([w._ng[c].loc[y, w._cd[ST[z]]] for z in ZS]) for y in YEARS} for c in ('central',)}, gasRatio=f1(w._ratio), gasShape=f2(np.clip(w._shape, .5, 4), 4), coalFuel=f1(k.COALF), hr={t: f1(v) for t, v in k.HRZ.items()}, vom=w.VOM, hydro=f2(w.HYD/(DAYS*24), 1), imports=f2(w.IMP, 1), must=f2(mu, 1), mustClean=f2(mc, 1), mustCO2=round(float(sum((v*DAYS*24).sum()*w.MUST_CO2.get(t, 0) for t, v in w.MUST.items())/1e6), 1), hcap=f1(w.HCAP*.9, 1), share=f1(w._rs, 7), roofZ=f1(w.ROOFZ, 7), hpZ=f1(w.HP_Z, 7), ev25=float(w.NAT.loc[('cl_L', 2025), 'ev_twh']), rteB=A['rte_battery'], rteP=A['rte_psh'], ny=ZI['NY_NYCLI'], ma=ZI['MA'])
     json.dump(C, open(W+'/design/constants.json', 'w'), separators=(',', ':'))
     for i, n in enumerate(['year']+k.WNAMES):
         s = k.shapes(n); json.dump(dict(N=NZ, T=int(s['T']), wt=[float(x) for x in s['wt']], cyc=INT(s['cyc']), month=INT(s['month']), gasx=float(s['gasx']), ev=[float(x) for x in s['ev']], load=INT(s['load'], 1000), hp=INT(s['hp'], 1e7), old={t: INT(v, 1000) for t, v in s['old'].items()}, new={t: INT(v, 1000) for t, v in s['new'].items()}, av={t: INT(v, 1000) for t, v in s['av'].items()}), open(f'{W}/design/shape_{i}.json', 'w'), separators=(',', ':'))

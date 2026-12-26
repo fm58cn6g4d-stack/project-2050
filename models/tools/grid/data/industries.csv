@@ -132,6 +132,14 @@ solar,world_adds,600,540,760,GW a year,sourced,"540-649 GW in 2026, 630-864 in 2
 solar,us_reference,35,25,45,GW a year,assumption,as wind
 solar,idle_close,0.3,0.1,0.6,share a year,assumption,"How fast unused capacity closes, times how far use is below 80%. U.S. gas turbine output fell from 323 units in 2002 to 122 in 2004 when orders dried up (GE; see industry_drivers.csv, G)"
 solar,ahead,1.5,1.2,2.5,times,assumption,"The most capacity makers plan for, as a multiple of today's orders. Expansions announced for 2024-2026 would raise large transformer supply to the U.S. about 1.8 times over three years"
+solarzone,price,80000.0,50000.0,150000.0,2025$/MW,assumption,as wind development; land is easier to find
+solarzone,slope,2,1,4,share per share,assumption,as wind development
+solarzone,stretch,0.5,0.25,1,share,assumption,as wind development
+solarzone,capacity_cost,50000.0,25000.0,100000.0,2025$/MW a year,assumption,as wind development
+solarzone,lead,2,1,3,years,assumption,Shorter leases and permits than wind
+solarzone,response,0.24,0.14,0.35,per ln(q),sourced,"Solar areas grew faster than wind areas from their first three years to their best one: 43% a year against 27% in the middle area, measured the same way (EIA plant records, 38 and 30 areas); wind value scaled up"
+solarzone,idle_close,0.3,0.1,0.6,share a year,assumption,"How fast unused capacity closes, times how far use is below 80%. U.S. gas turbine output fell from 323 units in 2002 to 122 in 2004 when orders dried up (GE; see industry_drivers.csv, G)"
+solarzone,ahead,1.5,1.2,2.5,times,assumption,"The most capacity makers plan for, as a multiple of today's orders. Expansions announced for 2024-2026 would raise large transformer supply to the U.S. about 1.8 times over three years"
 studies,price,0,0,0,2025$/MW,assumption,Set in the connection row
 studies,slope,0,0,0,share,assumption,as above
 studies,stretch,0,0,0,share,assumption,as above

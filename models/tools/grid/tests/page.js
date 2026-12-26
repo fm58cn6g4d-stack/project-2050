@@ -80,7 +80,7 @@ async function run(b, w, h, scheme) {
   for (const k of ['ArrowLeft', '+', '-', '0']) await p.keyboard.press(k);
   for (const z of ['#zin', '#zout', '#zfit']) await p.click(z);
 
-  for (const t of ['interactions', 'compare', 'midatlantic', 'ideas', 'sources', 'bills', 'week', 'sure', 'design', 'about']) { await tab(t); await look(t); await shot(t); }
+  for (const t of ['interactions', 'assume', 'compare', 'midatlantic', 'ideas', 'sources', 'bills', 'week', 'sure', 'design', 'about']) { await tab(t); await look(t); await shot(t); }
   await tab('interactions');
   for (const q of await p.$$eval('[data-seed]', e => e.map(x => x.dataset.seed))) { await p.click(`[data-seed="${q}"]`); await wait(60); await look('seed '+q); if (await p.$('#ixbox .warn')) bad.push(`${tag} seed ${q} has no result`); }
   await shot('seed');
@@ -88,6 +88,7 @@ async function run(b, w, h, scheme) {
   await tab('midatlantic'); for (const c of await values('#pj-c')) { await p.selectOption('#pj-c', c); await wait(60); await look('mid-atlantic '+c); }
   for (const c of await values('#al-c')) { await p.selectOption('#al-c', c); await wait(60); await look('alone '+c); }
   for (const r of ['0', '4', '10']) { await p.selectOption('#al-r', r); await wait(40); await look('alone region '+r); }
+  await tab('assume'); for (const q of ['b', 'm', 'c', 'r']) for (const v of await values('#a-'+q)) { await p.selectOption('#a-'+q, v); await wait(20); await look(`assumptions ${q} ${v}`); }
   await tab('compare'); const all = [...new Set(await values('#c-b'))];
   for (const c of phone ? all.filter((_, i) => i % 6 === 0) : all) { await p.selectOption('#c-b', c); await p.waitForFunction(() => !/Loading the regions/.test(document.querySelector('#c-reg').textContent)); await look('compare '+c); }
   await p.selectOption('#c-b', 'current'); for (const m of await values('#c-m')) { await p.selectOption('#c-m', m); await wait(40); await look('compare metric '+m); }

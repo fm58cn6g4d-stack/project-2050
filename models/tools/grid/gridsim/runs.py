@@ -43,7 +43,7 @@ def catalog():
         for k in ('demand', 'gas', 'capcost', 'build'):
             for x in ('low', 'high'): R[f'{b}?{k}={x}'] = scenario(on, **{k: x})
         # what drives each part of the system, one at a time (gridsim/industry.py; data/industries.csv)
-        for k in ('all.response', 'all.lead', 'all.ahead', 'all.capacity_cost', 'wind.response', 'crew.response', 'equip.response', 'turbine.response', 'solar.response', 'studies.response', 'windzone.response', 'all.learn_rate', 'orders_years_law' if b == 'plan' else 'orders_years_market', 'conn_built', 'conn_quit_cost', 'conn_clear_years', 'demand_elasticity', 'dc_siting', 'dc_elasticity', 'roof_price_elasticity', 'roof_value_elasticity', 'wacc', 'coal_stick_iou'):
+        for k in ('all.response', 'all.lead', 'all.ahead', 'all.capacity_cost', 'wind.response', 'crew.response', 'equip.response', 'turbine.response', 'solar.response', 'studies.response', 'windzone.response', 'solarzone.response', 'all.learn_rate', 'orders_years_law' if b == 'plan' else 'orders_years_market', 'conn_built', 'conn_quit_cost', 'conn_clear_years', 'demand_elasticity', 'dc_siting', 'dc_elasticity', 'roof_price_elasticity', 'roof_value_elasticity', 'wacc', 'coal_stick_iou'):
             for x in ('low', 'high'): R[f'{b}?{k}={x}'] = scenario(on, sens={k: x})
         for k in ('coal_pace',) if b == 'current' else ('coal_look_years', 'build_look_years', 'plan_cycle_years', 'switch_cap', 'pool_share', 'crew.training_share'):
             for x in ('low', 'high'): R[f'{b}?{k}={x}'] = scenario(on, sens={k: x})
@@ -52,7 +52,7 @@ def catalog():
     X = {}
     fast = dict(sens={'all.response': 'high', 'all.lead': 'low', 'all.ahead': 'high', 'all.learn_rate': 'high'}); slow = dict(sens={'all.response': 'low', 'all.lead': 'high', 'all.ahead': 'low', 'all.learn_rate': 'low'})
     SETS = dict(fast=fast, slow=slow, surge=dict(demand='high', gas='low'), scarce=dict(demand='high', gas='high', capcost='high', sens=dict(slow['sens'], wacc='high')), calm=dict(demand='low', gas='low'), clean_luck=dict(capcost='low', gas='high', sens=dict(fast['sens'], wacc='low')),
-                local_no=dict(sens={'windzone.response': 'low', 'windzone.lead': 'high', 'windzone.stretch': 'low', 'windzone.slope': 'high', 'studies.response': 'low'}), thrifty=dict(sens={'demand_elasticity': 'high', 'roof_price_elasticity': 'high', 'roof_value_elasticity': 'high'}))
+                local_no=dict(sens={**{f'{z}.{k}': x for z in ('windzone', 'solarzone') for k, x in dict(response='low', lead='high', stretch='low', slope='high').items()}, 'studies.response': 'low'}), thrifty=dict(sens={'demand_elasticity': 'high', 'roof_price_elasticity': 'high', 'roof_value_elasticity': 'high'}))
     for b, on in (('current', ['baaja']), ('plan', SW)): X.update({f'{b}?set={k}': scenario(on, **v) for k, v in SETS.items()})
     X['plan?set=doubt'] = scenario(SW, expect_share=.5, sens={'orders_years_law': 'low', 'build_look_years': 'low', 'coal_look_years': 'low'})      # investors expect the plan's laws to be cut back
     import random; g = random.Random(2050); H = {}      # random mixes no other run covers, to test the page's quick estimate

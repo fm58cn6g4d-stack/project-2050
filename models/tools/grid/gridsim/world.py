@@ -74,6 +74,7 @@ HCAP = _f[_f.tech == 'hydro'].groupby('z').mw.sum().reindex(range(NZ)).fillna(0)
 PSH = _f[_f.tech == 'psh'].groupby('z').mw.sum(); BAT = _f[_f.tech == 'battery'].assign(e=lambda q: q.mwh.fillna(q.mw*A['battery_hours_existing'])).groupby('z')[['mw', 'e']].sum()
 OLDV = {('batt' if t == 'battery' else t): _f[_f.tech == t][['mw', 'y0']] for t in ('wind', 'solar', 'offwind', 'battery')}      # today's plants by age: replaced in place at the end of their lives, at full cost
 WINDTOP = _f[_f.tech.eq('wind') & _f.y0.between(2005, 2025)].groupby(['z', 'y0']).mw.sum().groupby('z').max().reindex(range(NZ)).fillna(0).values      # each zone's best year for land wind, MW
+SOLTOP = _f[_f.tech.eq('solar') & _f.y0.between(2015, 2026)].groupby(['z', 'y0']).mw.sum().groupby('z').max().reindex(range(NZ)).fillna(0).values      # each zone's best year for solar, MW
 NUCOK = pd.read_csv(DATA+'/nuclear_sites.csv').set_index('zone').allowed.reindex(ZS).values.astype(float)      # 0 where state law blocks new reactors
 VRE0 = {t: _f[_f.tech == t].groupby('z').mw.sum().reindex(range(NZ)).fillna(0).values for t in ('wind', 'solar', 'offwind')}
 TEMP = S_['temp']; AV = {t: np.stack([avail(t, TEMP[z], MO) for z in range(NZ)]) for t in ('coal', 'gascc', 'gasct', 'gasst', 'oil', 'nuclear')}

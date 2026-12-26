@@ -12,7 +12,7 @@ def main():
     have = [q for q in CASES if os.path.exists(f'{HERE}/web/data/design/{q[0]}_{q[1]}.json')]; names = ['year']+k.WNAMES
     js = json.loads(subprocess.run(['node', HERE+'/tests/test_web.js']+[f'{c}_{y}:{names.index(n)}' for c, y, n in have], capture_output=True, text=True, check=True).stdout); worst = 0; rows = []
     for (c, y, n), j in zip(have, js):
-        d = json.load(open(f'{OUT}/{c}.json')); sy = k.system(d['out'][str(y)], y, d['setting']); q = k.inputs(sy, k.shapes(n)); o = k.solve(sy, q); W = q['wt']; p = dict(co2=o['co2'], cost=o['run_cost'], short=float((o['short']@W).sum()), load=float((q['load']@W).sum()))
+        d = json.load(open(f'{OUT}/{c}.json')); sy = k.system(d, y); q = k.inputs(sy, k.shapes(n)); o = k.solve(sy, q); W = q['wt']; p = dict(co2=o['co2'], cost=o['run_cost'], short=float((o['short']@W).sum()), load=float((q['load']@W).sum()))
         e = max(abs(j['co2']-p['co2'])/p['co2'], abs(j['cost']-p['cost'])/abs(p['cost']), abs(j['load']-p['load'])/p['load'], abs(j['short']-p['short'])/p['load']); worst = max(worst, e); rows.append(dict(case=c, year=y, week=n, python={a: round(b, 2) for a, b in p.items()}, page={a: round(j[a], 2) for a in p}, seconds=round(j['sec'], 1))); print(c, y, n, p, {a: round(j[a], 3) for a in p}, 'sec', j['sec'], flush=True)
     os.makedirs(DATA+'/results', exist_ok=True); json.dump(dict(worst=worst, rows=rows), open(DATA+'/results/web.json', 'w'), indent=1); print('largest difference', f'{worst:.3%}'); return worst < .005
 
