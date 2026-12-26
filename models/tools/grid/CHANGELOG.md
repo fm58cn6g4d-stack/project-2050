@@ -13,7 +13,9 @@ Espen, December 25: "treat each component of the energy future as a variable to 
 - **Assumptions tab:** eight whole sets of assumptions on both today's law and the plan, and each main one alone.
 - The comparison uses `MOD-energy` 0.5.0 (#798, not yet approved).
 
-Results for the plan, 0.5.1 to 0.6.0: clean share in 2035 from 66% to 75%, in 2040 from 87% to 90%, in 2050 93% in both; coal open in 2035 from 95 GW to 51; payments under the clean standard over 2031-39 from about $95 billion to $12 billion. Today's law in 2035: 57% in both, 57.5% now.
+Results for the plan, 0.5.1 to 0.6.0: clean share in 2035 from 66% to 75%, in 2040 from 87% to 90%, in 2050 93% in both; coal open in 2035 from 95 GW to 51; payments under the clean standard over 2031-39 from about $95 billion to $12 billion. Today's law in 2035: 57% in both. The model now charges every buyer the going price when makers are full, which is about $86 billion of the plan's $269 billion cost in 2035; the page shows it.
+
+Checks changed with the rules: builders may act on the carbon price from 2029, when the law exists, so the check on start dates allows that; and the test with nothing added leaves out one solver price, the worth of one more building site, that can have more than one right value.
 
 ## 0.5.1 (2026-12-25)
 

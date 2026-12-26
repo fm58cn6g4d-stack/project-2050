@@ -1,167 +1,167 @@
 {
- "worst": 0.00027908022263794336,
+ "worst": 0.0001808793359416993,
  "rows": [
   {
    "case": "current",
    "year": 2030,
    "week": "year",
    "python": {
-    "co2": 1429.27,
-    "cost": 86.63,
+    "co2": 1453.56,
+    "cost": 88.34,
     "short": 0.0,
-    "load": 4902048361.12
+    "load": 4939560997.74
    },
    "page": {
-    "co2": 1429.26,
-    "cost": 86.63,
+    "co2": 1453.55,
+    "cost": 88.34,
     "short": 0,
-    "load": 4902097331.56
+    "load": 4939611716.81
    },
-   "seconds": 0.9
+   "seconds": 1.1
   },
   {
    "case": "current",
    "year": 2030,
    "week": "Winter Storm Uri",
    "python": {
-    "co2": 40.21,
-    "cost": 11.71,
+    "co2": 40.43,
+    "cost": 11.85,
     "short": 0.0,
-    "load": 107272539.03
+    "load": 108006281.64
    },
    "page": {
-    "co2": 40.21,
-    "cost": 11.71,
+    "co2": 40.43,
+    "cost": 11.85,
     "short": 0,
-    "load": 107271627.33
+    "load": 108005394.31
    },
-   "seconds": 0.8
+   "seconds": 0.9
   },
   {
    "case": "current",
    "year": 2030,
    "week": "Low-wind, low-sun winter days",
    "python": {
-    "co2": 35.87,
-    "cost": 4.42,
+    "co2": 36.05,
+    "cost": 4.44,
     "short": 0.0,
-    "load": 97626660.55
+    "load": 98160953.18
    },
    "page": {
-    "co2": 35.87,
-    "cost": 4.42,
+    "co2": 36.05,
+    "cost": 4.44,
     "short": 0,
-    "load": 97625971.43
-   },
-   "seconds": 0.9
-  },
-  {
-   "case": "plan",
-   "year": 2035,
-   "week": "year",
-   "python": {
-    "co2": 650.84,
-    "cost": 123.53,
-    "short": 0.0,
-    "load": 5393381231.61
-   },
-   "page": {
-    "co2": 650.83,
-    "cost": 123.53,
-    "short": 0,
-    "load": 5393432841.08
-   },
-   "seconds": 0.5
-  },
-  {
-   "case": "plan",
-   "year": 2035,
-   "week": "Winter Storm Uri",
-   "python": {
-    "co2": 34.74,
-    "cost": 16.67,
-    "short": 0.0,
-    "load": 126183601.39
-   },
-   "page": {
-    "co2": 34.74,
-    "cost": 16.66,
-    "short": 0,
-    "load": 126182647.11
+    "load": 98160239.61
    },
    "seconds": 0.7
   },
   {
    "case": "plan",
    "year": 2035,
-   "week": "Low-wind, low-sun winter days",
+   "week": "year",
    "python": {
-    "co2": 30.67,
-    "cost": 7.66,
+    "co2": 436.0,
+    "cost": 83.13,
     "short": 0.0,
-    "load": 112219329.22
+    "load": 5266418257.32
    },
    "page": {
-    "co2": 30.67,
-    "cost": 7.66,
+    "co2": 436.01,
+    "cost": 83.14,
     "short": 0,
-    "load": 112218633.06
+    "load": 5266475461.29
    },
-   "seconds": 1.0
+   "seconds": 0.6
+  },
+  {
+   "case": "plan",
+   "year": 2035,
+   "week": "Winter Storm Uri",
+   "python": {
+    "co2": 27.34,
+    "cost": 15.4,
+    "short": 0.0,
+    "load": 123485632.24
+   },
+   "page": {
+    "co2": 27.34,
+    "cost": 15.4,
+    "short": 0,
+    "load": 123484777.56
+   },
+   "seconds": 0.8
+  },
+  {
+   "case": "plan",
+   "year": 2035,
+   "week": "Low-wind, low-sun winter days",
+   "python": {
+    "co2": 23.38,
+    "cost": 6.69,
+    "short": 0.0,
+    "load": 109511668.44
+   },
+   "page": {
+    "co2": 23.38,
+    "cost": 6.69,
+    "short": 0,
+    "load": 109510906.76
+   },
+   "seconds": 0.8
   },
   {
    "case": "plan",
    "year": 2050,
    "week": "year",
    "python": {
-    "co2": 96.99,
-    "cost": 29.15,
+    "co2": 104.41,
+    "cost": 28.75,
     "short": 0.0,
-    "load": 6964034468.77
+    "load": 6863403553.94
    },
    "page": {
-    "co2": 96.96,
-    "cost": 29.14,
+    "co2": 104.39,
+    "cost": 28.75,
     "short": 0,
-    "load": 6964092782.24
+    "load": 6863471236.83
    },
-   "seconds": 0.5
+   "seconds": 0.9
   },
   {
    "case": "plan",
    "year": 2050,
    "week": "Winter Storm Uri",
    "python": {
-    "co2": 24.56,
-    "cost": 20.17,
-    "short": 116064.56,
-    "load": 186114853.47
+    "co2": 26.0,
+    "cost": 20.91,
+    "short": 267.3,
+    "load": 184526118.02
    },
    "page": {
-    "co2": 24.56,
-    "cost": 20.17,
-    "short": 115901.45,
-    "load": 186113773.2
+    "co2": 26.0,
+    "cost": 20.91,
+    "short": 234.96,
+    "load": 184525192.98
    },
-   "seconds": 1.0
+   "seconds": 1.1
   },
   {
    "case": "plan",
    "year": 2050,
    "week": "Low-wind, low-sun winter days",
    "python": {
-    "co2": 19.97,
-    "cost": 8.75,
+    "co2": 20.52,
+    "cost": 8.82,
     "short": 0.0,
-    "load": 158078580.75
+    "load": 156625309.19
    },
    "page": {
-    "co2": 19.97,
-    "cost": 8.75,
+    "co2": 20.53,
+    "cost": 8.82,
     "short": 0,
-    "load": 158077871.75
+    "load": 156624472.07
    },
-   "seconds": 0.8
+   "seconds": 1.0
   }
  ]
 }

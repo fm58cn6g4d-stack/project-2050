@@ -82,13 +82,14 @@ def saved():
     check('No data center counts as turned down before it is connected', off < 1, f'largest excess {off:.1f} MW')
     check('No reactor is built where state law blocks it', not law, f'{int((w.NUCOK == 0).sum())} zones closed to new reactors, except in the one test that lifts those laws' if not law else str(law[:3]))
     check('No area builds wind or solar faster than its developers could', fast < 5, f'{nz:,} zone-years checked against what each zone’s developers had grown to' if fast < 5 else f'{fast:.0f} MW over: {worst_}')
-    C = D.get('current'); P = D.get('plan'); start_ = dict(staffing=2027, credits=2029, price=2031, ces=2031, pps=2030, ccs45q=2030, gridlaw=2030, queue=2032, largeload=2030, utilrules=2029, gridmoney=2030, builder=2032, delivery=2027, vehicles=2027, heat=2027, wx=2027, refi=2029); bad = []; first = []
+    C = D.get('current'); P = D.get('plan'); start_ = dict(staffing=2027, credits=2029, price=2029, ces=2031, pps=2030, ccs45q=2030, gridlaw=2030, queue=2032, largeload=2030, utilrules=2029, gridmoney=2030, builder=2032, delivery=2027, vehicles=2027, heat=2027, wx=2027, refi=2029); bad = []; first = []
+    # the carbon price is charged from 2031, but builders act on it from 2029, once the law exists (build_look_years); nothing may move before then
     for k, y0 in start_.items():
         d = D.get('cl+'+k)
         if not d: continue
         df = np.abs(nat(d, 'co2')-nat(C, 'co2')); e = [y for y, v in zip(Y, df) if y < y0 and v > 1.5]; bad += [(k, e)] if e else []
         g = [y for y, v in zip(Y, df) if v > 3]; first.append(f"{NM[k][0].lower()+NM[k][1:]} {g[0] if g else 'never'}")
-    check('No policy changes anything before its own start date', not bad, 'First year each moves power plant CO2 by more than 3 million tons, on today’s law: '+', '.join(first) if not bad else str(bad))
+    check('No policy changes anything before it starts, or, for the carbon price, before the law exists in 2029', not bad, 'First year each moves power plant CO2 by more than 3 million tons, on today’s law: '+', '.join(first) if not bad else str(bad))
     if 'plan~price_scale=0.5' in D:
         a, b, c = (nat(D[n], 'co2') for n in ('plan~price_scale=0.5', 'plan', 'plan~price_scale=1.5')); up = [y for y, p, q, r in zip(Y, a, b, c) if q > p+5 or r > q+5]; cum = [round(float(np.trapezoid(v, Y))/1e3, 1) for v in (a, b, c)]
         check('A higher carbon price never means more CO2 from power', cum[0] >= cum[1] >= cum[2], f'2026-50 total, billion tons: {cum[0]} at half the price, {cum[1]} as adopted, {cum[2]} at half again'+(f'. In {", ".join(map(str, up))} a single year goes the other way, because plants closed early in one case were still open in the other' if up else ''))

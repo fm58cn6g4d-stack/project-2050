@@ -12,7 +12,7 @@ const SRCS = {
 const SO = {y: 2035, r: -1};
 function sourcesView() {
   const el = $('#v-sources'), Q = D.extras; if (!Q) { el.innerHTML = '<div class="wrap"><h2>Power sources and tools</h2><p class="warn">These numbers did not load. Reload the page to try again.</p></div>'; return; }
-  const I = y => Q.years.indexOf(y), R = Q.runs, A = Q.amount, P = A.plan, p = (k, y) => fmt(P[k][I(y)], P[k][I(y)] < 10 ? 1 : 0), y = SO.y, d = (k, m, dg = 0) => { const v = R[k][m][I(y)]-R.plan[m][I(y)]; return sgn(v, dg); }, W = Q.worth, wv = q => SO.r < 0 ? W[q].us : W[q].reg[SO.r], roofGW = q => 7*(Math.min(q, 2040)-2025)+3*Math.max(0, q-2040), kg = v => fmt(v*.1345, 1);
+  const I = y => Q.years.indexOf(y), R = Q.runs, A = Q.amount, P = A.plan, p = (k, y) => fmt(P[k][I(y)], P[k][I(y)] < 10 ? 1 : 0), y = SO.y, d = (k, m, dg = 0) => { const v = R[k][m][I(y)]-R.plan[m][I(y)]; return sgn(v, dg); }, W = Q.worth, wv = q => SO.r < 0 ? W[q].us : W[q].reg[SO.r], kg = v => fmt(v*.1345, 1);
   const T = Object.keys(SRCS).filter(k => R[k]).sort((a, b) => a === 'all' ? 1 : b === 'all' ? -1 : R[b].clean[I(2035)]-R[a].clean[I(2035)]);
   const row = (n, how, plan) => [`<b>${n}</b>`, how, plan], out = '<span style="color:var(--soft)">Not in it.</span> ';
   const cover = [
@@ -30,7 +30,7 @@ function sourcesView() {
       row('Large solar and wind', 'Sites sorted by quality and cost, with real hourly weather. Each needs a place in its region’s connection queue.', 'Tax credits, the clean standard and faster queues.'),
       row('Solar or wind with batteries', `The model picks solar, wind and batteries separately, and picks the batteries’ hours: about ${fmt(P.hours[I(2035)], 1)} on average in 2035. A battery takes half a place in the queue, because many share a solar plant’s connection. It has no separate “solar with storage” plant, so it misses some savings.`, 'Storage keeps its full credit through 2039.'),
       row('Long storage', `100-hour storage, used in storms. ${p('ldes', 2035)} GW in 2035, ${p('ldes', 2050)} in 2050.`, 'Same credit.'),
-      row('Rooftop solar', `${roofGW(2035)} GW more by 2035, the same in every run. It lowers the demand the grid sees.`, 'The credit returns in 2030. The simulator doesn’t add extra panels for it, so it may understate the plan.')]],
+      row('Rooftop solar', `Panels at home make ${fmt(P.roof_twh[I(2035)])} TWh in 2035, which lowers the demand the grid sees. How many go up depends on their price after credits and on the price of power.`, 'The credit returns in 2030, and that adds panels.')]],
     ['Homes, cars and neighborhoods', [
       row('Home batteries', out+'The rooftop solar test above adds some.', 'The credit returns in 2030. In the Mid-Atlantic, Midwest and other grid-operator areas, the 2026 law lets them sell power as a group.'),
       row('Car charging', 'Mostly evening and night, on a fixed pattern. Cars don’t wait for cheap hours or send power back.', 'Vehicle credits. Nothing on charging times or cars that power homes.'),

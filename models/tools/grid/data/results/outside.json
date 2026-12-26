@@ -6,7 +6,7 @@
  },
  {
   "n": "Rhodium: 1.9 to 2.6 TW-miles a year of new lines between regions with the law",
-  "v": "0.6 here; 2.6 with the plan",
+  "v": "0.7 here; 2.3 with the plan",
   "d": "A TW-mile is a thousand gigawatt-miles. Rhodium lets lines be built wherever they pay. Here each must clear planning, cost sharing and permits, and many stall."
  },
  {
@@ -16,12 +16,22 @@
  },
  {
   "n": "EIA Annual Energy Outlook 2026, 2050: about 40% gas, 20% wind, 20% solar",
-  "v": "25% gas, 25% wind, 22% solar here, today’s law",
-  "d": "This model keeps more coal (8% of power in 2050) and builds less gas, because gas plant costs here follow July 2026 quotes and turbines are scarce. EIA expects 25% to 50% more power use by 2050 across its cases; here it is 36% more."
+  "v": "26% gas, 26% wind, 22% solar here, today’s law",
+  "d": "This model keeps more coal (5% of power in 2050) and builds less gas, because gas plant costs here follow July 2026 quotes and turbines are scarce. EIA expects 25% to 50% more power use by 2050 across its cases; here it is 36% more."
+ },
+ {
+  "n": "EIA Annual Energy Outlook 2026: about 70 GW of coal closes by 2050 without the 2024 power plant rules, 100 to 125 GW with them",
+  "v": "103 GW here, today’s law",
+  "d": "EIA closes plants on announced dates and on cost. Here each owner’s odds of closing also rise with the plant’s age, as they did in 2017 to 2025, so plants keep closing as they pass 60 and 70 years. If owners keep old plants longer than they used to, this is too many."
+ },
+ {
+  "n": "Solar Energy Industries Association and Wood Mackenzie, December 2026: about 177 GW of large solar in 2026 to 2031",
+  "v": "177 GW here, today’s law",
+  "d": "Their forecast is 230 GW counted at the panels; divided by 1.3, the usual ratio, that is 177 GW at the grid. This model bunches building in the last years before tax credits end."
  },
  {
   "n": "PJM’s auction, December 22, 2026: 16.3 GW short for 2029-30",
-  "v": "3.6 GW short here in 2029, on PJM’s own test",
-  "d": "This model counts 155.1 GW of supply, close to the 155.7 GW in PJM’s October 2026 study, which has 2029-30 at 2.7 GW short. The auction gap is bigger because 147.1 GW was committed, not all 155.7, and 4.7 GW of that covers demand beyond the forecast."
+  "v": "5.9 GW short here in 2029, on PJM’s own test",
+  "d": "This model counts 152.6 GW of supply, close to the 155.7 GW in PJM’s October 2026 study, which has 2029-30 at 2.7 GW short. The auction gap is bigger because 147.1 GW was committed, not all 155.7, and 4.7 GW of that covers demand beyond the forecast."
  }
 ]

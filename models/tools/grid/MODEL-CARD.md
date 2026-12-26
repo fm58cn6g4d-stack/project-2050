@@ -114,19 +114,21 @@ The Mid-Atlantic, GW short on PJM's test:
 
 Payments under the clean standard: about $12 billion over 2031-39 in 2025 dollars, nearly all before 2034. The range is wide: $2 billion if industry is fast, $90 billion if it is slow, $212 billion if demand, gas, plant costs and interest rates are all high as well. The standard counts sales, so 100% is met from 2040, with the grid 90% clean.
 
-What one added source or tool does to the plan's clean share, in points:
+What one added source or tool does to the plan's clean share, in points, and to the cost of running and building in 2035:
 
-| | 2035 | 2040 | 2050 |
-| --- | --: | --: | --: |
-| Solar and batteries sharing gas plants' grid connections | +5.1 | +1.5 | +0.2 |
-| Better use of today's lines | +0.9 | +0.9 | +0.2 |
-| Twice the new rooftop solar, with home batteries | +0.8 | +0.5 | 0 |
-| Car charging that moves, cars that feed power back | +0.5 | +0.3 | +0.3 |
-| Cheaper geothermal | +0.5 | +0.4 | +0.2 |
-| New hydro and pumped storage | +0.4 | +0.1 | 0 |
-| Cheaper small reactors | +0.3 | +1.2 | +2.2 |
-| States lift reactor limits | 0 | 0 | 0 |
-| All but the last | +7.1 | +2.2 | +2.3 |
+| | 2035 | 2040 | 2050 | Cost in 2035, $ billion |
+| --- | --: | --: | --: | --: |
+| Solar and batteries sharing gas plants' grid connections | +1.3 | +0.1 | 0 | +23 |
+| Better use of today's lines | +0.4 | −0.1 | 0 | 0 |
+| Much more new rooftop solar, with home batteries | +0.4 | −0.4 | −0.4 | +4 |
+| Car charging that moves, cars that feed power back | +0.2 | +0.2 | +0.1 | −3 |
+| Cheaper small reactors | +0.2 | +0.2 | +1.7 | 0 |
+| Cheaper geothermal | +0.2 | +0.3 | +0.1 | −1 |
+| New hydro and pumped storage | +0.1 | +0.1 | −0.4 | −3 |
+| States lift reactor limits | 0 | 0 | 0 | 0 |
+| All but the last | +3.6 | +0.9 | +2.3 | +37 |
+
+**Prices when industry is full.** When factories, crews or equipment are at their limit, the model charges every buyer the going price, not only the last one, for as long as the plant lasts. That is about $86 billion of the plan's $269 billion in 2035, and $22 of $180 billion under today's law. It is money paid to makers, not extra steel or labor, and long contracts would make it smaller. Compare costs between runs with that in mind.
 
 Compared with `MOD-energy` 0.5.0 (the decided set, commit `7cfc52f` of #798, not merged when copied): the plan's 2035 clean share is 71% there and 75% here, and 94% against 90% in 2040. Coal open in 2035 is 99 GW there and 51 here; it hardly runs in either. Its payments under the standard are $42 billion over FY2030-39 in each year's dollars, with a range of $21 to $205 billion; the $12 billion here is in 2025 dollars and calendar years. Neither model was adjusted to match the other.
 
@@ -145,7 +147,7 @@ PJM's own study (October 2026) has 2.7 GW short in 2029, 11.6 in 2030, 14.1 in 2
 - **The year-by-year view.** Real developers look ahead. The model tends to build a little late and to hold on to old plants.
 - **Existing wind, solar and batteries** are replaced in place at the end of their lives, at full cost.
 - **The 2025 test and the forward years differ.** The test adds plant start-up limits, coal that runs whatever the price, and running reserve. The forward years leave them out so that hundreds of runs can finish; at 2025 gas prices the forward model makes 755 TWh of coal power against 739 recorded.
-- **Pairs of policies.** 53 pairs were run, and 20 sets of three among the policies that overlap most. The rest involve a policy that changes little alone. A mix that wasn't run is estimated. Twelve random mixes that played no part in building the estimate were run in full to test it: its 2035 clean share was within 0.3 points in the middle case and 0.6 at worst, and up to 1.9 points off in another year. Twelve earlier mixes were used to choose the sets of three, so they aren't counted. Run a mix in full before relying on it.
+- **Pairs of policies.** 53 pairs were run, and 20 sets of three among the policies that overlap most. The rest involve a policy that changes little alone. A mix that wasn't run is estimated. Twelve random mixes that played no part in building the estimate were run in full to test it: its 2035 clean share was within 0.2 points in the middle case and 1.0 at worst, and up to 3.4 points off in another year. Twelve earlier mixes were used to choose the sets of three, so they aren't counted. Run a mix in full before relying on it.
 - **Lines** are drawn as point-to-point links with typical lengths and dates. The stall draw is fixed, so runs can be compared, but any one modeled line is an illustration.
 - **State prices and the federal carbon price.** The higher applies. The law's crediting rule isn't written yet in that detail.
 
