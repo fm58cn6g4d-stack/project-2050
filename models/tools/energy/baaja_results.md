@@ -37,15 +37,15 @@ BAAJA is now in the baseline of every case except the "before BAAJA" reference r
 | Path L, the full demand world, low data-center and base load (LBNL low) | 50% / 75% / 95% | 2036 | 1.6 / 3.9 | 19.8 / 44.9 | 3,980 | 8 |
 | Path L, the full demand world, high data-center and base load (LBNL high) | 47% / 66% / 88% | 2038 | 1.9 / 4.0 | 22.6 / 48.4 | 3,980 | 158 |
 | Path L, the full demand world, the build ceiling's constraints at their low ends (equipment, workforce, siting) | 48% / 63% / 86% | 2039 | 1.8 / 4.0 | 22.2 / 47.9 | 3,980 | 205 |
-| Path L, the full demand world, the build ceiling's constraints at their high ends (equipment, workforce, siting) | 49% / 73% / 94% | 2037 | 1.8 / 4.0 | 22.2 / 47.9 | 3,980 | 21 |
+| Path L, the full demand world, the build ceiling's constraints at their high ends (equipment, workforce, siting) | 49% / 73% / 94% | 2037 | 1.8 / 4.0 | 22.2 / 47.9 | 3,980 | 20 |
 | Path L: the plan's equipment orders and workforce training start a year earlier (2028 and 2029) | 49% / 72% / 94% | 2037 | 1.8 / 4.0 | 22.2 / 47.9 | 3,980 | 35 |
 | Path L: equipment orders and training start two years earlier (2027 and 2028; the 2027-28 exception) | 49% / 72% / 94% | 2037 | 1.8 / 4.0 | 22.2 / 47.9 | 3,980 | 30 |
 | Reference only: 0.2.0's form, the ceiling cut by the siting share (it double counts the engine's own siting losses and sits below 2026's measured build) | 47% / 66% / 92% | 2038 | 1.8 / 4.0 | 22.2 / 48.0 | 3,980 | 110 |
-| Reference only: workforce growth of 7% a year in 2026-29 (headcount alone, no productivity gain before 2030, as in 0.2.0), siting out of the ceiling | 48% / 68% / 93% | 2038 | 1.8 / 4.0 | 22.2 / 47.9 | 3,980 | 72 |
+| Reference only: workforce growth of 7% a year in 2026-29 (headcount alone, no productivity gain before 2030, as in 0.2.0), siting out of the ceiling | 48% / 69% / 93% | 2038 | 1.8 / 4.0 | 22.2 / 47.9 | 3,980 | 72 |
 | Path L, sensitivity: wind and solar output starts to be wasted at a 30% share, not 42% (regional limits the one-region engine does not see) | 49% / 71% / 90% | 2037 | 1.8 / 4.0 | 22.2 / 47.9 | 3,980 | 44 |
 | Reference only: the builder's new-line growth credited from its start, as before 0.2.1 | 49% / 71% / 94% | 2037 | 1.8 / 4.0 | 22.5 / 48.3 | 3,980 | 42 |
-| Reference only: Path L with a history-based build ceiling (12% a year from 2025) | 48% / 66% / 91% | 2038 | 1.8 / 4.0 | 22.2 / 48.0 | 3,980 | 114 |
-| Path L, the full demand world, the favourable corner: low load, the build constraints high, high transmission response | 51% / 76% / 95% | 2036 | 1.7 / 4.3 | 21.5 / 47.1 | 3,980 | 3 |
+| Reference only: Path L with a history-based build ceiling (12% a year from 2025) | 48% / 66% / 91% | 2038 | 1.8 / 4.0 | 22.2 / 47.9 | 3,980 | 113 |
+| Path L, the full demand world, the favourable corner: low load, the build constraints high, high transmission response | 51% / 76% / 96% | 2036 | 1.7 / 4.3 | 21.5 / 47.1 | 3,980 | 3 |
 | Path L, the full demand world, the hard corner: high load, the build constraints low, low transmission response | 46% / 58% / 78% | 2041 | 1.7 / 3.4 | 20.4 / 43.7 | 3,980 | 374 |
 | Path L: 2029 current law with BAAJA, high data-center and base load | 46% / 51% / 58% | after 2050 | 1.8 / 3.4 | 20.5 / 43.3 | 3,832 | 0 |
 | Path L (late): small increases in FY2027-28; most re-staffing enacted in 2029 with the plan: the decided set, staffing read as a percentage of size only | 49% / 71% / 94% | 2037 | 1.8 / 4.0 | 22.2 / 47.9 | 3,980 | 42 |
@@ -96,7 +96,7 @@ The smaller of what equipment supply and the workforce support (`demand_response
 | --- | --- | --- | --- | --- | --- | --- |
 | Ceiling, GW a year | 46 | 56 | 71 | 108 | 142 | 188 |
 | What sets it | workforce | workforce | workforce | workforce | workforce | workforce |
-| Built, Path L | 46 | 30 | 62 | 108 | 138 | 139 |
+| Built, Path L | 46 | 30 | 62 | 108 | 138 | 138 |
 
 ## The demand world, step by step (Path L, the decided set)
 
@@ -113,16 +113,16 @@ Every mechanism is in `demand_response.csv` (data centers, base load, queue cong
 | Path L, the full demand world, low data-center and base load (LBNL low) | 75% / 95% | 2036 | 8 |
 | Path L, the full demand world, high data-center and base load (LBNL high) | 66% / 88% | 2038 | 158 |
 | Path L, the full demand world, the build ceiling's constraints at their low ends (equipment, workforce, siting) | 63% / 86% | 2039 | 205 |
-| Path L, the full demand world, the build ceiling's constraints at their high ends (equipment, workforce, siting) | 73% / 94% | 2037 | 21 |
+| Path L, the full demand world, the build ceiling's constraints at their high ends (equipment, workforce, siting) | 73% / 94% | 2037 | 20 |
 | Path L: the plan's equipment orders and workforce training start a year earlier (2028 and 2029) | 72% / 94% | 2037 | 35 |
 | Path L: equipment orders and training start two years earlier (2027 and 2028; the 2027-28 exception) | 72% / 94% | 2037 | 30 |
 | Path L, sensitivity: wind and solar output starts to be wasted at a 30% share, not 42% (regional limits the one-region engine does not see) | 71% / 90% | 2037 | 44 |
-| Reference only: workforce growth of 7% a year in 2026-29 (headcount alone, no productivity gain before 2030, as in 0.2.0), siting out of the ceiling | 68% / 93% | 2038 | 72 |
+| Reference only: workforce growth of 7% a year in 2026-29 (headcount alone, no productivity gain before 2030, as in 0.2.0), siting out of the ceiling | 69% / 93% | 2038 | 72 |
 | Reference only: 0.2.0's form, the ceiling cut by the siting share (it double counts the engine's own siting losses and sits below 2026's measured build) | 66% / 92% | 2038 | 110 |
-| Reference only: Path L with a history-based build ceiling (12% a year from 2025) | 66% / 91% | 2038 | 114 |
+| Reference only: Path L with a history-based build ceiling (12% a year from 2025) | 66% / 91% | 2038 | 113 |
 | Path L (late): small increases in FY2027-28; most re-staffing enacted in 2029 with the plan: the decided set, low end (response ceiling a quarter lower, crews growing 5% a year) | 71% / 93% | 2037 | 46 |
 | Path L (late): small increases in FY2027-28; most re-staffing enacted in 2029 with the plan: the decided set, high end (response ceiling a quarter higher, crews growing 15% a year) | 71% / 94% | 2037 | 43 |
-| Path L, the full demand world, the favourable corner: low load, the build constraints high, high transmission response | 76% / 95% | 2036 | 3 |
+| Path L, the full demand world, the favourable corner: low load, the build constraints high, high transmission response | 76% / 96% | 2036 | 3 |
 | Path L, the full demand world, the hard corner: high load, the build constraints low, low transmission response | 58% / 78% | 2041 | 374 |
 
 ## Cross-check: the hand-set effect

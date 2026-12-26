@@ -359,8 +359,8 @@ def report(res, E, ACC, layers, options, labels):
     w("4. **The coal and gas fleets' wind-down** (GW of capacity, and TWh generated in brackets), for the guarantee's count of covered closures:\n")
     w("| Year | Coal, current law | Coal, decided set | Gas, current law | Gas, decided set |")
     w("| --- | --- | --- | --- | --- |")
-    gas = lambda r: fl(r, "cc") + fl(r, "ct") + fl(r, "ccs")
-    gg = lambda r: sum((r["gen"].get(k, 0) or 0) for k in ("cc", "ct", "ccs"))
+    gas = lambda r: fl(r, "cc") + fl(r, "ct") + fl(r, "cg") + fl(r, "ccs")
+    gg = lambda r: sum((r["gen"].get(k, 0) or 0) for k in ("cc", "ct", "cg", "ccs"))
     for y in (2030, 2035, 2040, 2045):
         w(f"| {y} | {fl(C0[y], 'coal'):,.0f} ({C0[y]['gen'].get('coal', 0):,.0f}) | {fl(X[y], 'coal'):,.0f} ({X[y]['gen'].get('coal', 0):,.0f}) | {gas(C0[y]):,.0f} ({gg(C0[y]):,.0f}) | {gas(X[y]):,.0f} ({gg(X[y]):,.0f}) |")
     w(f"\n5. **The credits against the booking.** The engine counts about ${res['scenarios']['decided']['window_2030_39']['credits']:,.0f} billion over FY2030-39 (the standby builder adds about ${res['scenarios']['builder']['window_2030_39']['credits'] - res['scenarios']['homes']['window_2030_39']['credits']:,.0f} billion of it: its own program cost at half strength, which the engine counts with the credits, and the extra credited wind, solar and storage its lines connect) against the booked CLI-1 of $757 billion; a cross-check, not a score.")

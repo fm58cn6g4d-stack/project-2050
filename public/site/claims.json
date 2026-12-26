@@ -2554,7 +2554,7 @@
      "year": "2040"
     },
     "column": "debt_public_pct_gdp",
-    "value": "112.91922031059043"
+    "value": "112.91922186827834"
    },
    "used_in": [
     "scene-money",
@@ -2575,7 +2575,7 @@
      "year": "2050"
     },
     "column": "debt_public_pct_gdp",
-    "value": "106.30628009134695"
+    "value": "106.30628171976755"
    },
    "used_in": [
     "scene-money",
@@ -2595,7 +2595,7 @@
      "year": "2056"
     },
     "column": "debt_public_pct_gdp",
-    "value": "102.50665189252014"
+    "value": "102.50665358221904"
    },
    "used_in": [
     "scene-money",
@@ -2657,7 +2657,7 @@
      "year": "2030"
     },
     "column": "deficit_pct_gdp",
-    "value": "5.961439570511953"
+    "value": "5.96144229683695"
    },
    "used_in": [
     "scene-money",
@@ -2678,7 +2678,7 @@
      "year": "2040"
     },
     "column": "deficit_pct_gdp",
-    "value": "3.8128859009984595"
+    "value": "3.8128859619888815"
    },
    "used_in": [
     "scene-money",
@@ -2698,7 +2698,7 @@
      "year": "2056"
     },
     "column": "deficit_pct_gdp",
-    "value": "2.8813314606765945"
+    "value": "2.881331528409882"
    },
    "used_in": [
     "scene-money",
@@ -3084,7 +3084,7 @@
    "source": {
     "file": "models/data/whole-federal-budget.csv",
     "kind": "peak",
-    "detail": "{'scenario': 'booked_plan'}, column debt_public_pct_gdp, highest in 2029-2056: 113.22675714545883 in 2039"
+    "detail": "{'scenario': 'booked_plan'}, column debt_public_pct_gdp, highest in 2029-2056: 113.2267586986739 in 2039"
    },
    "used_in": [
     "plan lead"
@@ -3404,7 +3404,7 @@
      "year": "2030"
     },
     "column": "debt_public_pct_gdp",
-    "value": "109.54828811184238"
+    "value": "109.54829083816738"
    },
    "used_in": [
     "plan budget"
@@ -3548,7 +3548,7 @@
      "year": "2040"
     },
     "column": "interest_pct_gdp",
-    "value": "4.393960874575623"
+    "value": "4.393960935566047"
    },
    "used_in": [
     "plan budget"
@@ -3605,7 +3605,7 @@
      "year": "2040"
     },
     "column": "deficit_bn",
-    "value": "2065.3259059938355"
+    "value": "2065.3259390305175"
    },
    "used_in": [
     "plan budget"
@@ -3642,7 +3642,7 @@
      "year": "2056"
     },
     "column": "funds_break_even_debt_pct_gdp",
-    "value": "118.82818295437751"
+    "value": "118.82818467580243"
    },
    "used_in": [
     "plan budget"

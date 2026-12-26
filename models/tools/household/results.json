@@ -4034,7 +4034,7 @@
      "2038": {
       "Q1": 9094,
       "Q2": 6447,
-      "Q3": 2801,
+      "Q3": 2800,
       "Q4": -1226,
       "Q5": -53557
      },
@@ -4358,7 +4358,7 @@
      "2035": {
       "Q1": 9404,
       "Q2": 5398,
-      "Q3": 3435,
+      "Q3": 3434,
       "Q4": 717,
       "Q5": -45303
      },
@@ -5497,14 +5497,14 @@
    "models/data/household/spm.csv.gz": "2282c395e2c6c2e4589197be39d16cebbfb23fedaaf7bef10b4bf8399c34b6c7",
    "models/data/household/units.csv.gz": "931a0fa064e18cc3eed9d294b9252b6dcf2beff89381a51cc1be2344eb4794e8",
    "models/data/inputs/incidence-keys.csv": "6d2cfc48064be6a2b48e649a20964e875ced07f2c24050bbb373353965d21ee9",
-   "models/data/inputs/incidence-phase-in.csv": "62dc68bb3324a25886577b9c1c07366eefd9c4d0dc5492d28186e5b1bb226536",
+   "models/data/inputs/incidence-phase-in.csv": "e4e0f249f33e64d099c4468462cc51818103ed2573165cb43f60caffbd780acb",
    "models/data/inputs/incidence-rows.csv": "8c9aa314f8fdb8374eccbe370f648cc05366b90132237d57520d37932b67b83f",
    "models/data/inputs/scenarios.json": "5877619e818d9b60ee528896f4775c028482f82e20985c57525cc004d25cdd34",
    "models/tools/household/intervals.json": "87271d7926d5e16e6cde5571a790001bacfb7086d6e2d4f095a98d55d59ccdca",
    "models/tools/household/keys.csv": "7237631372f0c78bbbb2e5a0b624bb184b95e29d464f16b125f59643124b7587",
    "models/tools/household/parameters.csv": "44ca6bae863a432b0fede272c99e9eb0a1de31f77de65ec782576de664bb1afa",
    "models/tools/household/plan-parameters.csv": "4032eb59f7d312be01c16f495ce92b0e7023a06d79df4b7b59cd651a80cd9d56",
-   "models/tools/household/snapshot/ledger.json": "494c54ee4c537c064e31f9f139a4190fea9403791c40f51d060949d785fb5161",
+   "models/tools/household/snapshot/ledger.json": "f640059a3b42caee2304d557038df2bea3550e773381e51e7439901ae29ab9d0",
    "models/tools/household/take-home-flags.csv.gz": "46c1bad756fdf5905b86fb6f48e2a8ca4c37b1efb318e0e17b39ce1f8233531e"
   },
   "model_id": "MOD-household",
@@ -7602,7 +7602,7 @@
     "Q4": 264,
     "Q5": -44597,
     "Q5x": -15589,
-    "T1": -595748,
+    "T1": -595749,
     "change_q1": -400,
     "change_q4": -14,
     "step": "Households: the CPS count grown to FY2034-35, 147.1M"
@@ -7758,7 +7758,7 @@
     "Q4": 227,
     "Q5": -44881,
     "Q5x": -15891,
-    "T1": -595684,
+    "T1": -595685,
     "change_q1": -45,
     "change_q4": 21,
     "step": "Key `partb` measured on the CPS"
@@ -7770,7 +7770,7 @@
     "Q4": 227,
     "Q5": -44881,
     "Q5x": -15891,
-    "T1": -595684,
+    "T1": -595685,
     "change_q1": 0,
     "change_q4": 0,
     "step": "Key `persons` measured on the CPS"
@@ -7918,7 +7918,7 @@
       "pct": 36.4
      },
      "Q2": {
-      "benefit": 8092,
+      "benefit": 8091,
       "cost": 1881,
       "net": 6211,
       "pct": 10.4
@@ -7944,7 +7944,7 @@
      "Q5x": {
       "benefit": 3494,
       "cost": 16023,
-      "net": -12529,
+      "net": -12530,
       "pct": null
      },
      "T1": {
@@ -8008,7 +8008,7 @@
       "pct": 36.2
      },
      "Q2": {
-      "benefit": 8092,
+      "benefit": 8091,
       "cost": 2096,
       "net": 5995,
       "pct": 10.0
@@ -8112,7 +8112,7 @@
      "Q4": {
       "benefit": 5208,
       "cost": 5792,
-      "net": -584,
+      "net": -585,
       "pct": -0.3
      },
      "Q5": {
@@ -8368,7 +8368,7 @@
       "pct": 36.3
      },
      "Q2": {
-      "benefit": 8092,
+      "benefit": 8091,
       "cost": 2002,
       "net": 6090,
       "pct": 10.1
@@ -8458,7 +8458,7 @@
       "pct": 36.2
      },
      "Q2": {
-      "benefit": 8092,
+      "benefit": 8091,
       "cost": 2044,
       "net": 6047,
       "pct": 10.1

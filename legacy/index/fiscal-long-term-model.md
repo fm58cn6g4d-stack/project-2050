@@ -79,7 +79,7 @@ All program scenarios include every program row (with MOV-31 and DEM-3, which th
 | DEC-R1 | Decided, with interest rates 1 point higher from 2030, phased in as debt rolls over | 3.85 | -1.92 | 114.8 | 134.7 | 160.6 | 222.4 | 10.8 | 3.42 |
 | BASE-R1 | Baseline with interest rates 1 point higher from 2030, phased in as debt rolls over | — | — | 121.5 | 138.4 | 162.0 | 217.4 | 10.6 | 3.28 |
 | DEC+TRIMS | Decided plus the five trims declined in Decision Brief 2 (reference only) | 3.16 | -2.52 | 111.4 | 125.5 | 142.8 | 182.4 | 7.2 | 2.56 |
-| DEC-CAUT | Decided, at the cautious end: every bill at its ledger high cost and every base revenue row at its low yield (disclosure, not a test) | 18.73 | 15.62 | 123.0 | 160.2 | 207.8 | 309.4 | 12.2 | 6.88 |
+| DEC-CAUT | Decided, at the cautious end: every bill at its ledger high cost and every base revenue row at its low yield (disclosure, not a test) | 18.73 | 15.62 | 123.0 | 160.2 | 207.9 | 309.4 | 12.2 | 6.88 |
 | DEC+FY29 | Decided, with the priced FY2029 line on the debt path (disclosure; FY2029 rows still unpriced are listed) | 3.84 | -1.67 | 112.4 | 127.3 | 145.1 | 186.0 | 7.3 | 2.67 |
 
 "GF" is the general fund (what D4's pay-for rule governs). "Unified" adds the dedicated channels, mainly SS-1's surplus; it is what moves debt held by the public. Negative numbers reduce deficits.
@@ -102,7 +102,7 @@ All program scenarios include every program row (with MOV-31 and DEM-3, which th
 | 2042 | 831 | 1.42 | 12.39 | 229 | -52 | -2.05 | 7.8 | 135.8 | 137.8 |
 | 2045 | 901 | 1.38 | 16.82 | 260 | -28 | -0.86 | 8.2 | 144.9 | 145.8 |
 | 2048 | 984 | 1.36 | 21.27 | 302 | 5 | 0.37 | 8.6 | 154.8 | 154.4 |
-| 2050 | 1,081 | 1.39 | 24.32 | 371 | 33 | 1.31 | 9.0 | 161.8 | 160.5 |
+| 2050 | 1,081 | 1.39 | 24.32 | 371 | 33 | 1.30 | 9.0 | 161.8 | 160.5 |
 | 2053 | 1,301 | 1.51 | 29.30 | 548 | 97 | 3.13 | 9.7 | 173.3 | 170.2 |
 | 2056 | 1,539 | 1.61 | 34.71 | 741 | 194 | 5.44 | 10.4 | 185.7 | 180.3 |
 

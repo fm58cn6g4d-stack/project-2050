@@ -70,7 +70,7 @@ YEARS = range(2026, 2057)
 # Rerun December 24 on MOD-energy 0.4.0 (BAAJA in every case, the standard on sales): FY2030-39 1,195.5, was 1,022.5.
 # Rerun December 25 on MOD-energy 0.5.0 (owners and builders act from 2029): FY2030-39 1,177.9.
 ENERGY_DECIDED = {2030: 87.3, 2031: 109.5, 2032: 142.0, 2033: 154.0, 2034: 164.3, 2035: 121.5, 2036: 120.6,
-                  2037: 112.3, 2038: 79.9, 2039: 85.9, 2040: 53.0, 2041: 48.0, 2042: 41.2, 2043: 18.9,
+                  2037: 112.3, 2038: 79.8, 2039: 85.9, 2040: 53.0, 2041: 48.0, 2042: 41.2, 2043: 18.9,
                   2044: 11.8, 2045: 8.5, 2046: 4.8, 2047: 0.0, 2048: 0.0, 2049: 0.0, 2050: 0.0}
 AFTER_YEARS = range(2040, 2051)   # fiscal-after.csv's columns; the row grows with its index after FY2050 (from zero)
 W = range(2030, 2040)

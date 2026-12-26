@@ -319,5 +319,15 @@ _c = json.loads(subprocess.run(["node", "-e", _js2, os.path.join(os.path.dirname
 _dc, _dg = _c[1][0] - _c[0][0], _c[1][1] - _c[0][1]
 ok("firm capacity's value: a coal unit and a switched one are paid on the same share", abs(_dc - _dg) < 0.01 and abs(_dc - 100 * m.a("coal_avail")) < 0.01, f"{_dc:.1f} and {_dg:.1f} of $100")
 
+# a switched unit runs as the plant its owner weighed, not as a new turbine (Codex on #798)
+_js3 = """const M=require(process.argv[1]),w=Object.assign({},M.WORLD),S=g=>Object.assign({},w.cap,{coal:0,cg:g,cgHr:11,windE:w.cap.wind*w.cf.wind*8.76,solE:w.cap.solar*w.cf.solar*8.76});
+const a=M.dispatch(S(0),4400,50,w,2033),b=M.dispatch(S(10),4400,50,w,2033),t=b.T.filter(x=>x.k==='cg');
+console.log(JSON.stringify({firm:b.firm-a.firm,gw:t.reduce((q,x)=>q+x.gw,0),hr:t[0].hr,vc:t.reduce((q,x)=>q+x.vc,0)/t.length,want:11*(w.gasPower+50*t[0].ef/11)+w.coalVom*0.75}))"""
+_d = json.loads(subprocess.run(["node", "-e", _js3, os.path.join(os.path.dirname(os.path.abspath(__file__)), "engine", "cfd-model.js")], check=True, capture_output=True, text=True).stdout)
+ok("gas switching: 10 GW switched adds 8 GW of firm capacity and runs at its own heat rate and cost", abs(_d["firm"] - 8) < 1e-6 and abs(_d["gw"] - 8) < 1e-6 and _d["hr"] == 11 and abs(_d["vc"] - _d["want"]) < 0.01, f"{_d}")
+ok("gas switching: every switched unit stays on the books as its own plant type", abs(_b0[2041]["cap"]["cg"] - _gw) < 0.01 and 10 < _b0[2041]["cap"]["cgHr"] < 13, f"{_b0[2041]['cap']['cg']:.1f} GW, heat rate {_b0[2041]['cap']['cgHr']:.2f}")
+_ge = {x["year"]: x for x in m.run_engine(dict(cases=[dict(_dcase, policy=dict(_dcase["policy"], gasEnd=2045))], mcDraws=0, mcSeed=1, world=dict(m.config()["world"], coalUnits=_cu)))["cases"]["decided"]}
+ok("gas switching: where a policy ends their gas in 2045, they close then", _ge[2044]["cap"]["cg"] > 1 and _ge[2045]["cap"]["cg"] == 0, f"{_ge[2044]['cap']['cg']:.1f} GW in 2044")
+
 print(f"{len(fails)} FAILED: {fails}" if fails else "energy model: all passed")
 sys.exit(1 if fails else 0)

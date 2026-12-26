@@ -27,7 +27,7 @@ mixed,2030,EDU-4,0,1.318,1.318
 mixed,2030,EDU-5,0,6.619,6.619
 mixed,2030,EDU-7,0,-3.366,-3.366
 mixed,2030,EDU-8,0,1.7,1.7
-mixed,2030,CLI-1,0,85.999,85.999
+mixed,2030,CLI-1,0,86.0,86.0
 mixed,2030,CLI-3,0,0.878,0.878
 mixed,2030,CLI-5,0,20.83,20.83
 mixed,2030,CLI-7,0,3.791,3.791
@@ -148,7 +148,7 @@ mixed,2031,EDU-4,0,2.736,2.736
 mixed,2031,EDU-5,0,13.529,13.529
 mixed,2031,EDU-7,0,-3.494,-3.494
 mixed,2031,EDU-8,0,1.764,1.764
-mixed,2031,CLI-1,0,97.402,97.402
+mixed,2031,CLI-1,0,97.403,97.403
 mixed,2031,CLI-3,0,1.824,1.824
 mixed,2031,CLI-5,0,19.309,19.309
 mixed,2031,CLI-7,0,5.811,5.811
@@ -284,7 +284,7 @@ mixed,2032,EDU-4,0,2.839,2.839
 mixed,2032,EDU-5,0,20.758,20.758
 mixed,2032,EDU-7,0,-3.626,-3.626
 mixed,2032,EDU-8,0,1.831,1.831
-mixed,2032,CLI-1,0,108.946,108.946
+mixed,2032,CLI-1,0,108.947,108.947
 mixed,2032,CLI-3,0,1.892,1.892
 mixed,2032,CLI-5,0,27.397,27.397
 mixed,2032,CLI-7,0,7.919,7.919
@@ -362,8 +362,8 @@ mixed,2032,MR6,-6.292,0,6.292
 mixed,2032,CXP,-2.719,0,2.719
 mixed,2032,IMM-EV,0.791,0,-0.791
 mixed,2032,IF1T,-0.378,0,0.378
-mixed,2032,C3A,11.33,0,-11.33
-mixed,2032,CXA,-2.752,0,2.752
+mixed,2032,C3A,11.349,0,-11.349
+mixed,2032,CXA,-2.755,0,2.755
 mixed,2032,HCU,267.642,0,-267.642
 mixed,2032,HEC,140.417,0,-140.417
 mixed,2032,HEX,-43.865,0,43.865
@@ -422,7 +422,7 @@ mixed,2033,EDU-4,0,2.946,2.946
 mixed,2033,EDU-5,0,21.228,21.228
 mixed,2033,EDU-7,0,-3.762,-3.762
 mixed,2033,EDU-8,0,1.9,1.9
-mixed,2033,CLI-1,0,114.576,114.576
+mixed,2033,CLI-1,0,114.578,114.578
 mixed,2033,CLI-3,0,1.964,1.964
 mixed,2033,CLI-5,0,30.124,30.124
 mixed,2033,CLI-7,0,8.093,8.093
@@ -501,8 +501,8 @@ mixed,2033,MR6,-8.401,0,8.401
 mixed,2033,CXP,-3.35,0,3.35
 mixed,2033,IMM-EV,1.601,0,-1.601
 mixed,2033,IF1T,-0.388,0,0.388
-mixed,2033,C3A,11.251,0,-11.251
-mixed,2033,CXA,-2.732,0,2.732
+mixed,2033,C3A,11.27,0,-11.27
+mixed,2033,CXA,-2.735,0,2.735
 mixed,2033,HCU,329.203,0,-329.203
 mixed,2033,HEC,453.719,0,-453.719
 mixed,2033,HEX,-141.725,0,141.725
@@ -563,7 +563,7 @@ mixed,2034,EDU-4,0,3.057,3.057
 mixed,2034,EDU-5,0,21.708,21.708
 mixed,2034,EDU-7,0,-3.904,-3.904
 mixed,2034,EDU-8,0,1.972,1.972
-mixed,2034,CLI-1,0,120.21,120.21
+mixed,2034,CLI-1,0,120.212,120.212
 mixed,2034,CLI-3,0,2.038,2.038
 mixed,2034,CLI-5,0,32.2,32.2
 mixed,2034,CLI-7,0,8.271,8.271
@@ -641,8 +641,8 @@ mixed,2034,MR6,-10.653,0,10.653
 mixed,2034,CXP,-3.49,0,3.49
 mixed,2034,IMM-EV,2.512,0,-2.512
 mixed,2034,IF1T,-0.398,0,0.398
-mixed,2034,C3A,9.873,0,-9.873
-mixed,2034,CXA,-2.397,0,2.397
+mixed,2034,C3A,9.879,0,-9.879
+mixed,2034,CXA,-2.399,0,2.399
 mixed,2034,HCU,412.844,0,-412.844
 mixed,2034,HEC,904.308,0,-904.308
 mixed,2034,HEX,-282.469,0,282.469
@@ -704,7 +704,7 @@ mixed,2035,EDU-4,0,3.172,3.172
 mixed,2035,EDU-5,0,22.198,22.198
 mixed,2035,EDU-7,0,-4.052,-4.052
 mixed,2035,EDU-8,0,2.046,2.046
-mixed,2035,CLI-1,0,74.767,74.767
+mixed,2035,CLI-1,0,74.758,74.758
 mixed,2035,CLI-3,0,2.115,2.115
 mixed,2035,CLI-5,0,25.224,25.224
 mixed,2035,CLI-7,0,8.453,8.453
@@ -782,8 +782,8 @@ mixed,2035,MR6,-13.048,0,13.048
 mixed,2035,CXP,-3.384,0,3.384
 mixed,2035,IMM-EV,3.373,0,-3.373
 mixed,2035,IF1T,-0.408,0,0.408
-mixed,2035,C3A,7.097,0,-7.097
-mixed,2035,CXA,-1.726,0,1.726
+mixed,2035,C3A,7.079,0,-7.079
+mixed,2035,CXA,-1.718,0,1.718
 mixed,2035,HCU,591.785,0,-591.785
 mixed,2035,HCW,-201.204,0,201.204
 mixed,2035,HCA,-32.952,0,32.952
@@ -858,7 +858,7 @@ mixed,2036,EDU-4,0,3.292,3.292
 mixed,2036,EDU-5,0,22.698,22.698
 mixed,2036,EDU-7,0,-4.205,-4.205
 mixed,2036,EDU-8,0,2.124,2.124
-mixed,2036,CLI-1,0,67.229,67.229
+mixed,2036,CLI-1,0,67.231,67.231
 mixed,2036,CLI-3,0,2.195,2.195
 mixed,2036,CLI-5,0,26.896,26.896
 mixed,2036,CLI-7,0,8.639,8.639
@@ -932,7 +932,7 @@ mixed,2036,MR6,-15.631,0,15.631
 mixed,2036,CXP,-3.121,0,3.121
 mixed,2036,IMM-EV,3.503,0,-3.503
 mixed,2036,IF1T,-0.418,0,0.418
-mixed,2036,C3A,2.448,0,-2.448
+mixed,2036,C3A,2.423,0,-2.423
 mixed,2036,CXA,-0.592,0,0.592
 mixed,2036,HCU,664.256,0,-664.256
 mixed,2036,HCW,-279.006,0,279.006
@@ -1009,7 +1009,7 @@ mixed,2037,EDU-4,0,3.416,3.416
 mixed,2037,EDU-5,0,23.218,23.218
 mixed,2037,EDU-7,0,-4.364,-4.364
 mixed,2037,EDU-8,0,2.204,2.204
-mixed,2037,CLI-1,0,60.917,60.917
+mixed,2037,CLI-1,0,60.919,60.919
 mixed,2037,CLI-3,0,2.278,2.278
 mixed,2037,CLI-5,0,28.888,28.888
 mixed,2037,CLI-7,0,8.829,8.829
@@ -1163,7 +1163,7 @@ mixed,2038,EDU-4,0,3.545,3.545
 mixed,2038,EDU-5,0,23.748,23.748
 mixed,2038,EDU-7,0,-4.528,-4.528
 mixed,2038,EDU-8,0,2.287,2.287
-mixed,2038,CLI-1,0,69.631,69.631
+mixed,2038,CLI-1,0,69.562,69.562
 mixed,2038,CLI-3,0,2.364,2.364
 mixed,2038,CLI-5,0,35.102,35.102
 mixed,2038,CLI-7,0,9.023,9.023
@@ -1281,7 +1281,7 @@ mixed,2038,"Settlement S13: Limits on itemized deductions beyond C39 (G19 B's st
 mixed,2038,"Settlement S14: An AGI surtax of 2 points above $100K/$200K (G19 B's step, kept in G24 B), from FY2037",176.4429,0,-176.4429
 mixed,2038,"Settlement S15: A broad VAT at 2.88% from FY2035 (two-year phase-in), net of the income and payroll offset",241.5075,0,-241.5075
 mixed,2038,"Settlement S16: The VAT rebate, $150 an adult a point (2040 dollars), phased out over $60-80K / $120-160K of AGI (G30)",0,68.4768,68.4768
-mixed,2038,Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,0,-8.714,-8.714
+mixed,2038,Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,0,-8.643,-8.643
 mixed,2038,Settlement S18: The health contribution's exemption moved to 200%-300% of poverty (D3),-24.7746,0,24.7746
 mixed,2038,Settlement S19: The worker transition credit extended to working Medicare enrollees (narrow C2),0,18.4977,18.4977
 mixed,2038,"Settlement S20: The VAT's price step: outlays indexed to prices (Social Security, other indexed mandatory spending, the plan's CPI rows) rise once by the 2.88% rate",0,111.5267,111.5267
@@ -1317,7 +1317,7 @@ mixed,2039,EDU-4,0,3.679,3.679
 mixed,2039,EDU-5,0,24.298,24.298
 mixed,2039,EDU-7,0,-4.699,-4.699
 mixed,2039,EDU-8,0,2.373,2.373
-mixed,2039,CLI-1,0,71.32,71.32
+mixed,2039,CLI-1,0,71.321,71.321
 mixed,2039,CLI-3,0,2.453,2.453
 mixed,2039,CLI-5,0,35.946,35.946
 mixed,2039,CLI-7,0,9.222,9.222
@@ -1433,7 +1433,7 @@ mixed,2039,"Settlement S13: Limits on itemized deductions beyond C39 (G19 B's st
 mixed,2039,"Settlement S14: An AGI surtax of 2 points above $100K/$200K (G19 B's step, kept in G24 B), from FY2037",183.0864,0,-183.0864
 mixed,2039,"Settlement S15: A broad VAT at 2.88% from FY2035 (two-year phase-in), net of the income and payroll offset",250.6009,0,-250.6009
 mixed,2039,"Settlement S16: The VAT rebate, $150 an adult a point (2040 dollars), phased out over $60-80K / $120-160K of AGI (G30)",0,71.0551,71.0551
-mixed,2039,Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,0,-10.403,-10.403
+mixed,2039,Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,0,-10.402,-10.402
 mixed,2039,Settlement S18: The health contribution's exemption moved to 200%-300% of poverty (D3),-25.7073,0,25.7073
 mixed,2039,Settlement S19: The worker transition credit extended to working Medicare enrollees (narrow C2),0,20.1515,20.1515
 mixed,2039,"Settlement S20: The VAT's price step: outlays indexed to prices (Social Security, other indexed mandatory spending, the plan's CPI rows) rise once by the 2.88% rate",0,115.726,115.726
@@ -3952,7 +3952,7 @@ mixed_before_settlement,2030,EDU-4,0,1.318,1.318
 mixed_before_settlement,2030,EDU-5,0,6.619,6.619
 mixed_before_settlement,2030,EDU-7,0,-3.366,-3.366
 mixed_before_settlement,2030,EDU-8,0,1.7,1.7
-mixed_before_settlement,2030,CLI-1,0,85.999,85.999
+mixed_before_settlement,2030,CLI-1,0,86.0,86.0
 mixed_before_settlement,2030,CLI-3,0,0.878,0.878
 mixed_before_settlement,2030,CLI-5,0,20.83,20.83
 mixed_before_settlement,2030,CLI-7,0,3.791,3.791
@@ -4072,7 +4072,7 @@ mixed_before_settlement,2031,EDU-4,0,2.736,2.736
 mixed_before_settlement,2031,EDU-5,0,13.529,13.529
 mixed_before_settlement,2031,EDU-7,0,-3.494,-3.494
 mixed_before_settlement,2031,EDU-8,0,1.764,1.764
-mixed_before_settlement,2031,CLI-1,0,97.402,97.402
+mixed_before_settlement,2031,CLI-1,0,97.403,97.403
 mixed_before_settlement,2031,CLI-3,0,1.824,1.824
 mixed_before_settlement,2031,CLI-5,0,19.309,19.309
 mixed_before_settlement,2031,CLI-7,0,5.811,5.811
@@ -4203,7 +4203,7 @@ mixed_before_settlement,2032,EDU-4,0,2.839,2.839
 mixed_before_settlement,2032,EDU-5,0,20.758,20.758
 mixed_before_settlement,2032,EDU-7,0,-3.626,-3.626
 mixed_before_settlement,2032,EDU-8,0,1.831,1.831
-mixed_before_settlement,2032,CLI-1,0,108.946,108.946
+mixed_before_settlement,2032,CLI-1,0,108.947,108.947
 mixed_before_settlement,2032,CLI-3,0,1.892,1.892
 mixed_before_settlement,2032,CLI-5,0,27.397,27.397
 mixed_before_settlement,2032,CLI-7,0,7.919,7.919
@@ -4281,8 +4281,8 @@ mixed_before_settlement,2032,MR6,-6.292,0,6.292
 mixed_before_settlement,2032,CXP,-2.719,0,2.719
 mixed_before_settlement,2032,IMM-EV,0.791,0,-0.791
 mixed_before_settlement,2032,IF1T,-0.378,0,0.378
-mixed_before_settlement,2032,C3A,11.33,0,-11.33
-mixed_before_settlement,2032,CXA,-2.752,0,2.752
+mixed_before_settlement,2032,C3A,11.349,0,-11.349
+mixed_before_settlement,2032,CXA,-2.755,0,2.755
 mixed_before_settlement,2032,HCU,267.642,0,-267.642
 mixed_before_settlement,2032,HEC,140.417,0,-140.417
 mixed_before_settlement,2032,HEX,-43.865,0,43.865
@@ -4336,7 +4336,7 @@ mixed_before_settlement,2033,EDU-4,0,2.946,2.946
 mixed_before_settlement,2033,EDU-5,0,21.228,21.228
 mixed_before_settlement,2033,EDU-7,0,-3.762,-3.762
 mixed_before_settlement,2033,EDU-8,0,1.9,1.9
-mixed_before_settlement,2033,CLI-1,0,114.576,114.576
+mixed_before_settlement,2033,CLI-1,0,114.578,114.578
 mixed_before_settlement,2033,CLI-3,0,1.964,1.964
 mixed_before_settlement,2033,CLI-5,0,30.124,30.124
 mixed_before_settlement,2033,CLI-7,0,8.093,8.093
@@ -4415,8 +4415,8 @@ mixed_before_settlement,2033,MR6,-8.401,0,8.401
 mixed_before_settlement,2033,CXP,-3.35,0,3.35
 mixed_before_settlement,2033,IMM-EV,1.601,0,-1.601
 mixed_before_settlement,2033,IF1T,-0.388,0,0.388
-mixed_before_settlement,2033,C3A,11.251,0,-11.251
-mixed_before_settlement,2033,CXA,-2.732,0,2.732
+mixed_before_settlement,2033,C3A,11.27,0,-11.27
+mixed_before_settlement,2033,CXA,-2.735,0,2.735
 mixed_before_settlement,2033,HCU,329.203,0,-329.203
 mixed_before_settlement,2033,HEC,453.719,0,-453.719
 mixed_before_settlement,2033,HEX,-141.725,0,141.725
@@ -4472,7 +4472,7 @@ mixed_before_settlement,2034,EDU-4,0,3.057,3.057
 mixed_before_settlement,2034,EDU-5,0,21.708,21.708
 mixed_before_settlement,2034,EDU-7,0,-3.904,-3.904
 mixed_before_settlement,2034,EDU-8,0,1.972,1.972
-mixed_before_settlement,2034,CLI-1,0,120.21,120.21
+mixed_before_settlement,2034,CLI-1,0,120.212,120.212
 mixed_before_settlement,2034,CLI-3,0,2.038,2.038
 mixed_before_settlement,2034,CLI-5,0,32.2,32.2
 mixed_before_settlement,2034,CLI-7,0,8.271,8.271
@@ -4550,8 +4550,8 @@ mixed_before_settlement,2034,MR6,-10.653,0,10.653
 mixed_before_settlement,2034,CXP,-3.49,0,3.49
 mixed_before_settlement,2034,IMM-EV,2.512,0,-2.512
 mixed_before_settlement,2034,IF1T,-0.398,0,0.398
-mixed_before_settlement,2034,C3A,9.873,0,-9.873
-mixed_before_settlement,2034,CXA,-2.397,0,2.397
+mixed_before_settlement,2034,C3A,9.879,0,-9.879
+mixed_before_settlement,2034,CXA,-2.399,0,2.399
 mixed_before_settlement,2034,HCU,412.844,0,-412.844
 mixed_before_settlement,2034,HEC,904.308,0,-904.308
 mixed_before_settlement,2034,HEX,-282.469,0,282.469
@@ -4608,7 +4608,7 @@ mixed_before_settlement,2035,EDU-4,0,3.172,3.172
 mixed_before_settlement,2035,EDU-5,0,22.198,22.198
 mixed_before_settlement,2035,EDU-7,0,-4.052,-4.052
 mixed_before_settlement,2035,EDU-8,0,2.046,2.046
-mixed_before_settlement,2035,CLI-1,0,74.767,74.767
+mixed_before_settlement,2035,CLI-1,0,74.758,74.758
 mixed_before_settlement,2035,CLI-3,0,2.115,2.115
 mixed_before_settlement,2035,CLI-5,0,25.224,25.224
 mixed_before_settlement,2035,CLI-7,0,8.453,8.453
@@ -4686,8 +4686,8 @@ mixed_before_settlement,2035,MR6,-13.048,0,13.048
 mixed_before_settlement,2035,CXP,-3.384,0,3.384
 mixed_before_settlement,2035,IMM-EV,3.373,0,-3.373
 mixed_before_settlement,2035,IF1T,-0.408,0,0.408
-mixed_before_settlement,2035,C3A,7.097,0,-7.097
-mixed_before_settlement,2035,CXA,-1.726,0,1.726
+mixed_before_settlement,2035,C3A,7.079,0,-7.079
+mixed_before_settlement,2035,CXA,-1.718,0,1.718
 mixed_before_settlement,2035,HCU,591.785,0,-591.785
 mixed_before_settlement,2035,HCW,-201.204,0,201.204
 mixed_before_settlement,2035,HCA,-32.952,0,32.952
@@ -4749,7 +4749,7 @@ mixed_before_settlement,2036,EDU-4,0,3.292,3.292
 mixed_before_settlement,2036,EDU-5,0,22.698,22.698
 mixed_before_settlement,2036,EDU-7,0,-4.205,-4.205
 mixed_before_settlement,2036,EDU-8,0,2.124,2.124
-mixed_before_settlement,2036,CLI-1,0,67.229,67.229
+mixed_before_settlement,2036,CLI-1,0,67.231,67.231
 mixed_before_settlement,2036,CLI-3,0,2.195,2.195
 mixed_before_settlement,2036,CLI-5,0,26.896,26.896
 mixed_before_settlement,2036,CLI-7,0,8.639,8.639
@@ -4823,7 +4823,7 @@ mixed_before_settlement,2036,MR6,-15.631,0,15.631
 mixed_before_settlement,2036,CXP,-3.121,0,3.121
 mixed_before_settlement,2036,IMM-EV,3.503,0,-3.503
 mixed_before_settlement,2036,IF1T,-0.418,0,0.418
-mixed_before_settlement,2036,C3A,2.448,0,-2.448
+mixed_before_settlement,2036,C3A,2.423,0,-2.423
 mixed_before_settlement,2036,CXA,-0.592,0,0.592
 mixed_before_settlement,2036,HCU,664.256,0,-664.256
 mixed_before_settlement,2036,HCW,-279.006,0,279.006
@@ -4885,7 +4885,7 @@ mixed_before_settlement,2037,EDU-4,0,3.416,3.416
 mixed_before_settlement,2037,EDU-5,0,23.218,23.218
 mixed_before_settlement,2037,EDU-7,0,-4.364,-4.364
 mixed_before_settlement,2037,EDU-8,0,2.204,2.204
-mixed_before_settlement,2037,CLI-1,0,60.917,60.917
+mixed_before_settlement,2037,CLI-1,0,60.919,60.919
 mixed_before_settlement,2037,CLI-3,0,2.278,2.278
 mixed_before_settlement,2037,CLI-5,0,28.888,28.888
 mixed_before_settlement,2037,CLI-7,0,8.829,8.829
@@ -5018,7 +5018,7 @@ mixed_before_settlement,2038,EDU-4,0,3.545,3.545
 mixed_before_settlement,2038,EDU-5,0,23.748,23.748
 mixed_before_settlement,2038,EDU-7,0,-4.528,-4.528
 mixed_before_settlement,2038,EDU-8,0,2.287,2.287
-mixed_before_settlement,2038,CLI-1,0,69.631,69.631
+mixed_before_settlement,2038,CLI-1,0,69.562,69.562
 mixed_before_settlement,2038,CLI-3,0,2.364,2.364
 mixed_before_settlement,2038,CLI-5,0,35.102,35.102
 mixed_before_settlement,2038,CLI-7,0,9.023,9.023
@@ -5150,7 +5150,7 @@ mixed_before_settlement,2039,EDU-4,0,3.679,3.679
 mixed_before_settlement,2039,EDU-5,0,24.298,24.298
 mixed_before_settlement,2039,EDU-7,0,-4.699,-4.699
 mixed_before_settlement,2039,EDU-8,0,2.373,2.373
-mixed_before_settlement,2039,CLI-1,0,71.32,71.32
+mixed_before_settlement,2039,CLI-1,0,71.321,71.321
 mixed_before_settlement,2039,CLI-3,0,2.453,2.453
 mixed_before_settlement,2039,CLI-5,0,35.946,35.946
 mixed_before_settlement,2039,CLI-7,0,9.222,9.222
@@ -7412,7 +7412,7 @@ larger_payroll,2030,EDU-4,0,1.318,1.318
 larger_payroll,2030,EDU-5,0,6.619,6.619
 larger_payroll,2030,EDU-7,0,-3.366,-3.366
 larger_payroll,2030,EDU-8,0,1.7,1.7
-larger_payroll,2030,CLI-1,0,85.999,85.999
+larger_payroll,2030,CLI-1,0,86.0,86.0
 larger_payroll,2030,CLI-3,0,0.878,0.878
 larger_payroll,2030,CLI-5,0,20.83,20.83
 larger_payroll,2030,CLI-7,0,3.791,3.791
@@ -7533,7 +7533,7 @@ larger_payroll,2031,EDU-4,0,2.736,2.736
 larger_payroll,2031,EDU-5,0,13.529,13.529
 larger_payroll,2031,EDU-7,0,-3.494,-3.494
 larger_payroll,2031,EDU-8,0,1.764,1.764
-larger_payroll,2031,CLI-1,0,97.402,97.402
+larger_payroll,2031,CLI-1,0,97.403,97.403
 larger_payroll,2031,CLI-3,0,1.824,1.824
 larger_payroll,2031,CLI-5,0,19.309,19.309
 larger_payroll,2031,CLI-7,0,5.811,5.811
@@ -7669,7 +7669,7 @@ larger_payroll,2032,EDU-4,0,2.839,2.839
 larger_payroll,2032,EDU-5,0,20.758,20.758
 larger_payroll,2032,EDU-7,0,-3.626,-3.626
 larger_payroll,2032,EDU-8,0,1.831,1.831
-larger_payroll,2032,CLI-1,0,108.946,108.946
+larger_payroll,2032,CLI-1,0,108.947,108.947
 larger_payroll,2032,CLI-3,0,1.892,1.892
 larger_payroll,2032,CLI-5,0,27.397,27.397
 larger_payroll,2032,CLI-7,0,7.919,7.919
@@ -7747,8 +7747,8 @@ larger_payroll,2032,MR6,-6.292,0,6.292
 larger_payroll,2032,CXP,-2.719,0,2.719
 larger_payroll,2032,IMM-EV,0.791,0,-0.791
 larger_payroll,2032,IF1T,-0.378,0,0.378
-larger_payroll,2032,C3A,11.33,0,-11.33
-larger_payroll,2032,CXA,-2.752,0,2.752
+larger_payroll,2032,C3A,11.349,0,-11.349
+larger_payroll,2032,CXA,-2.755,0,2.755
 larger_payroll,2032,HCU,267.642,0,-267.642
 larger_payroll,2032,HEC,140.417,0,-140.417
 larger_payroll,2032,HEX,-43.865,0,43.865
@@ -7807,7 +7807,7 @@ larger_payroll,2033,EDU-4,0,2.946,2.946
 larger_payroll,2033,EDU-5,0,21.228,21.228
 larger_payroll,2033,EDU-7,0,-3.762,-3.762
 larger_payroll,2033,EDU-8,0,1.9,1.9
-larger_payroll,2033,CLI-1,0,114.576,114.576
+larger_payroll,2033,CLI-1,0,114.578,114.578
 larger_payroll,2033,CLI-3,0,1.964,1.964
 larger_payroll,2033,CLI-5,0,30.124,30.124
 larger_payroll,2033,CLI-7,0,8.093,8.093
@@ -7886,8 +7886,8 @@ larger_payroll,2033,MR6,-8.401,0,8.401
 larger_payroll,2033,CXP,-3.35,0,3.35
 larger_payroll,2033,IMM-EV,1.601,0,-1.601
 larger_payroll,2033,IF1T,-0.388,0,0.388
-larger_payroll,2033,C3A,11.251,0,-11.251
-larger_payroll,2033,CXA,-2.732,0,2.732
+larger_payroll,2033,C3A,11.27,0,-11.27
+larger_payroll,2033,CXA,-2.735,0,2.735
 larger_payroll,2033,HCU,329.203,0,-329.203
 larger_payroll,2033,HEC,453.719,0,-453.719
 larger_payroll,2033,HEX,-141.725,0,141.725
@@ -7949,7 +7949,7 @@ larger_payroll,2034,EDU-4,0,3.057,3.057
 larger_payroll,2034,EDU-5,0,21.708,21.708
 larger_payroll,2034,EDU-7,0,-3.904,-3.904
 larger_payroll,2034,EDU-8,0,1.972,1.972
-larger_payroll,2034,CLI-1,0,120.21,120.21
+larger_payroll,2034,CLI-1,0,120.212,120.212
 larger_payroll,2034,CLI-3,0,2.038,2.038
 larger_payroll,2034,CLI-5,0,32.2,32.2
 larger_payroll,2034,CLI-7,0,8.271,8.271
@@ -8027,8 +8027,8 @@ larger_payroll,2034,MR6,-10.653,0,10.653
 larger_payroll,2034,CXP,-3.49,0,3.49
 larger_payroll,2034,IMM-EV,2.512,0,-2.512
 larger_payroll,2034,IF1T,-0.398,0,0.398
-larger_payroll,2034,C3A,9.873,0,-9.873
-larger_payroll,2034,CXA,-2.397,0,2.397
+larger_payroll,2034,C3A,9.879,0,-9.879
+larger_payroll,2034,CXA,-2.399,0,2.399
 larger_payroll,2034,HCU,412.844,0,-412.844
 larger_payroll,2034,HEC,904.308,0,-904.308
 larger_payroll,2034,HEX,-282.469,0,282.469
@@ -8091,7 +8091,7 @@ larger_payroll,2035,EDU-4,0,3.172,3.172
 larger_payroll,2035,EDU-5,0,22.198,22.198
 larger_payroll,2035,EDU-7,0,-4.052,-4.052
 larger_payroll,2035,EDU-8,0,2.046,2.046
-larger_payroll,2035,CLI-1,0,74.767,74.767
+larger_payroll,2035,CLI-1,0,74.758,74.758
 larger_payroll,2035,CLI-3,0,2.115,2.115
 larger_payroll,2035,CLI-5,0,25.224,25.224
 larger_payroll,2035,CLI-7,0,8.453,8.453
@@ -8169,8 +8169,8 @@ larger_payroll,2035,MR6,-13.048,0,13.048
 larger_payroll,2035,CXP,-3.384,0,3.384
 larger_payroll,2035,IMM-EV,3.373,0,-3.373
 larger_payroll,2035,IF1T,-0.408,0,0.408
-larger_payroll,2035,C3A,7.097,0,-7.097
-larger_payroll,2035,CXA,-1.726,0,1.726
+larger_payroll,2035,C3A,7.079,0,-7.079
+larger_payroll,2035,CXA,-1.718,0,1.718
 larger_payroll,2035,HCU,591.785,0,-591.785
 larger_payroll,2035,HCW,-201.204,0,201.204
 larger_payroll,2035,HCA,-32.952,0,32.952
@@ -8246,7 +8246,7 @@ larger_payroll,2036,EDU-4,0,3.292,3.292
 larger_payroll,2036,EDU-5,0,22.698,22.698
 larger_payroll,2036,EDU-7,0,-4.205,-4.205
 larger_payroll,2036,EDU-8,0,2.124,2.124
-larger_payroll,2036,CLI-1,0,67.229,67.229
+larger_payroll,2036,CLI-1,0,67.231,67.231
 larger_payroll,2036,CLI-3,0,2.195,2.195
 larger_payroll,2036,CLI-5,0,26.896,26.896
 larger_payroll,2036,CLI-7,0,8.639,8.639
@@ -8320,7 +8320,7 @@ larger_payroll,2036,MR6,-15.631,0,15.631
 larger_payroll,2036,CXP,-3.121,0,3.121
 larger_payroll,2036,IMM-EV,3.503,0,-3.503
 larger_payroll,2036,IF1T,-0.418,0,0.418
-larger_payroll,2036,C3A,2.448,0,-2.448
+larger_payroll,2036,C3A,2.423,0,-2.423
 larger_payroll,2036,CXA,-0.592,0,0.592
 larger_payroll,2036,HCU,664.256,0,-664.256
 larger_payroll,2036,HCW,-279.006,0,279.006
@@ -8397,7 +8397,7 @@ larger_payroll,2037,EDU-4,0,3.416,3.416
 larger_payroll,2037,EDU-5,0,23.218,23.218
 larger_payroll,2037,EDU-7,0,-4.364,-4.364
 larger_payroll,2037,EDU-8,0,2.204,2.204
-larger_payroll,2037,CLI-1,0,60.917,60.917
+larger_payroll,2037,CLI-1,0,60.919,60.919
 larger_payroll,2037,CLI-3,0,2.278,2.278
 larger_payroll,2037,CLI-5,0,28.888,28.888
 larger_payroll,2037,CLI-7,0,8.829,8.829
@@ -8551,7 +8551,7 @@ larger_payroll,2038,EDU-4,0,3.545,3.545
 larger_payroll,2038,EDU-5,0,23.748,23.748
 larger_payroll,2038,EDU-7,0,-4.528,-4.528
 larger_payroll,2038,EDU-8,0,2.287,2.287
-larger_payroll,2038,CLI-1,0,69.631,69.631
+larger_payroll,2038,CLI-1,0,69.562,69.562
 larger_payroll,2038,CLI-3,0,2.364,2.364
 larger_payroll,2038,CLI-5,0,35.102,35.102
 larger_payroll,2038,CLI-7,0,9.023,9.023
@@ -8670,7 +8670,7 @@ larger_payroll,2038,"Settlement S13: Limits on itemized deductions beyond C39 (G
 larger_payroll,2038,"Settlement S14: An AGI surtax of 2 points above $100K/$200K (G19 B's step, kept in G24 B), from FY2037",176.4429,0,-176.4429
 larger_payroll,2038,"Settlement S15: A broad VAT at 2.88% from FY2035 (two-year phase-in), net of the income and payroll offset",241.5075,0,-241.5075
 larger_payroll,2038,"Settlement S16: The VAT rebate, $150 an adult a point (2040 dollars), phased out over $60-80K / $120-160K of AGI (G30)",0,68.4768,68.4768
-larger_payroll,2038,Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,0,-8.714,-8.714
+larger_payroll,2038,Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,0,-8.643,-8.643
 larger_payroll,2038,Settlement S18: The health contribution's exemption moved to 200%-300% of poverty (D3),-24.7746,0,24.7746
 larger_payroll,2038,Settlement S19: The worker transition credit extended to working Medicare enrollees (narrow C2),0,18.4977,18.4977
 larger_payroll,2038,"Settlement S20: The VAT's price step: outlays indexed to prices (Social Security, other indexed mandatory spending, the plan's CPI rows) rise once by the 2.88% rate",0,111.5267,111.5267
@@ -8705,7 +8705,7 @@ larger_payroll,2039,EDU-4,0,3.679,3.679
 larger_payroll,2039,EDU-5,0,24.298,24.298
 larger_payroll,2039,EDU-7,0,-4.699,-4.699
 larger_payroll,2039,EDU-8,0,2.373,2.373
-larger_payroll,2039,CLI-1,0,71.32,71.32
+larger_payroll,2039,CLI-1,0,71.321,71.321
 larger_payroll,2039,CLI-3,0,2.453,2.453
 larger_payroll,2039,CLI-5,0,35.946,35.946
 larger_payroll,2039,CLI-7,0,9.222,9.222
@@ -8822,7 +8822,7 @@ larger_payroll,2039,"Settlement S13: Limits on itemized deductions beyond C39 (G
 larger_payroll,2039,"Settlement S14: An AGI surtax of 2 points above $100K/$200K (G19 B's step, kept in G24 B), from FY2037",183.0864,0,-183.0864
 larger_payroll,2039,"Settlement S15: A broad VAT at 2.88% from FY2035 (two-year phase-in), net of the income and payroll offset",250.6009,0,-250.6009
 larger_payroll,2039,"Settlement S16: The VAT rebate, $150 an adult a point (2040 dollars), phased out over $60-80K / $120-160K of AGI (G30)",0,71.0551,71.0551
-larger_payroll,2039,Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,0,-10.403,-10.403
+larger_payroll,2039,Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,0,-10.402,-10.402
 larger_payroll,2039,Settlement S18: The health contribution's exemption moved to 200%-300% of poverty (D3),-25.7073,0,25.7073
 larger_payroll,2039,Settlement S19: The worker transition credit extended to working Medicare enrollees (narrow C2),0,20.1515,20.1515
 larger_payroll,2039,"Settlement S20: The VAT's price step: outlays indexed to prices (Social Security, other indexed mandatory spending, the plan's CPI rows) rise once by the 2.88% rate",0,115.726,115.726
@@ -11339,7 +11339,7 @@ mixed_downside,2030,EDU-4,0,1.318,1.318
 mixed_downside,2030,EDU-5,0,6.619,6.619
 mixed_downside,2030,EDU-7,0,-3.366,-3.366
 mixed_downside,2030,EDU-8,0,1.7,1.7
-mixed_downside,2030,CLI-1,0,85.999,85.999
+mixed_downside,2030,CLI-1,0,86.0,86.0
 mixed_downside,2030,CLI-3,0,0.878,0.878
 mixed_downside,2030,CLI-5,0,20.83,20.83
 mixed_downside,2030,CLI-7,0,3.791,3.791
@@ -11461,7 +11461,7 @@ mixed_downside,2031,EDU-4,0,2.736,2.736
 mixed_downside,2031,EDU-5,0,13.529,13.529
 mixed_downside,2031,EDU-7,0,-3.494,-3.494
 mixed_downside,2031,EDU-8,0,1.764,1.764
-mixed_downside,2031,CLI-1,0,97.402,97.402
+mixed_downside,2031,CLI-1,0,97.403,97.403
 mixed_downside,2031,CLI-3,0,1.824,1.824
 mixed_downside,2031,CLI-5,0,19.309,19.309
 mixed_downside,2031,CLI-7,0,5.811,5.811
@@ -11598,7 +11598,7 @@ mixed_downside,2032,EDU-4,0,2.839,2.839
 mixed_downside,2032,EDU-5,0,20.758,20.758
 mixed_downside,2032,EDU-7,0,-3.626,-3.626
 mixed_downside,2032,EDU-8,0,1.831,1.831
-mixed_downside,2032,CLI-1,0,108.946,108.946
+mixed_downside,2032,CLI-1,0,108.947,108.947
 mixed_downside,2032,CLI-3,0,1.892,1.892
 mixed_downside,2032,CLI-5,0,27.397,27.397
 mixed_downside,2032,CLI-7,0,7.919,7.919
@@ -11676,8 +11676,8 @@ mixed_downside,2032,MR6,-6.292,0,6.292
 mixed_downside,2032,CXP,-2.719,0,2.719
 mixed_downside,2032,IMM-EV,0.791,0,-0.791
 mixed_downside,2032,IF1T,-0.378,0,0.378
-mixed_downside,2032,C3A,11.33,0,-11.33
-mixed_downside,2032,CXA,-2.752,0,2.752
+mixed_downside,2032,C3A,11.349,0,-11.349
+mixed_downside,2032,CXA,-2.755,0,2.755
 mixed_downside,2032,HCU,267.642,0,-267.642
 mixed_downside,2032,HEC,140.417,0,-140.417
 mixed_downside,2032,HEX,-43.865,0,43.865
@@ -11737,7 +11737,7 @@ mixed_downside,2033,EDU-4,0,2.946,2.946
 mixed_downside,2033,EDU-5,0,21.228,21.228
 mixed_downside,2033,EDU-7,0,-3.762,-3.762
 mixed_downside,2033,EDU-8,0,1.9,1.9
-mixed_downside,2033,CLI-1,0,114.576,114.576
+mixed_downside,2033,CLI-1,0,114.578,114.578
 mixed_downside,2033,CLI-3,0,1.964,1.964
 mixed_downside,2033,CLI-5,0,30.124,30.124
 mixed_downside,2033,CLI-7,0,8.093,8.093
@@ -11816,8 +11816,8 @@ mixed_downside,2033,MR6,-8.401,0,8.401
 mixed_downside,2033,CXP,-3.35,0,3.35
 mixed_downside,2033,IMM-EV,1.601,0,-1.601
 mixed_downside,2033,IF1T,-0.388,0,0.388
-mixed_downside,2033,C3A,11.251,0,-11.251
-mixed_downside,2033,CXA,-2.732,0,2.732
+mixed_downside,2033,C3A,11.27,0,-11.27
+mixed_downside,2033,CXA,-2.735,0,2.735
 mixed_downside,2033,HCU,329.203,0,-329.203
 mixed_downside,2033,HEC,453.719,0,-453.719
 mixed_downside,2033,HEX,-141.725,0,141.725
@@ -11879,7 +11879,7 @@ mixed_downside,2034,EDU-4,0,3.057,3.057
 mixed_downside,2034,EDU-5,0,21.708,21.708
 mixed_downside,2034,EDU-7,0,-3.904,-3.904
 mixed_downside,2034,EDU-8,0,1.972,1.972
-mixed_downside,2034,CLI-1,0,120.21,120.21
+mixed_downside,2034,CLI-1,0,120.212,120.212
 mixed_downside,2034,CLI-3,0,2.038,2.038
 mixed_downside,2034,CLI-5,0,32.2,32.2
 mixed_downside,2034,CLI-7,0,8.271,8.271
@@ -11957,8 +11957,8 @@ mixed_downside,2034,MR6,-10.653,0,10.653
 mixed_downside,2034,CXP,-3.49,0,3.49
 mixed_downside,2034,IMM-EV,2.512,0,-2.512
 mixed_downside,2034,IF1T,-0.398,0,0.398
-mixed_downside,2034,C3A,9.873,0,-9.873
-mixed_downside,2034,CXA,-2.397,0,2.397
+mixed_downside,2034,C3A,9.879,0,-9.879
+mixed_downside,2034,CXA,-2.399,0,2.399
 mixed_downside,2034,HCU,412.844,0,-412.844
 mixed_downside,2034,HEC,904.308,0,-904.308
 mixed_downside,2034,HEX,-282.469,0,282.469
@@ -12021,7 +12021,7 @@ mixed_downside,2035,EDU-4,0,3.172,3.172
 mixed_downside,2035,EDU-5,0,22.198,22.198
 mixed_downside,2035,EDU-7,0,-4.052,-4.052
 mixed_downside,2035,EDU-8,0,2.046,2.046
-mixed_downside,2035,CLI-1,0,74.767,74.767
+mixed_downside,2035,CLI-1,0,74.758,74.758
 mixed_downside,2035,CLI-3,0,2.115,2.115
 mixed_downside,2035,CLI-5,0,25.224,25.224
 mixed_downside,2035,CLI-7,0,8.453,8.453
@@ -12099,8 +12099,8 @@ mixed_downside,2035,MR6,-13.048,0,13.048
 mixed_downside,2035,CXP,-3.384,0,3.384
 mixed_downside,2035,IMM-EV,3.373,0,-3.373
 mixed_downside,2035,IF1T,-0.408,0,0.408
-mixed_downside,2035,C3A,7.097,0,-7.097
-mixed_downside,2035,CXA,-1.726,0,1.726
+mixed_downside,2035,C3A,7.079,0,-7.079
+mixed_downside,2035,CXA,-1.718,0,1.718
 mixed_downside,2035,HCU,591.785,0,-591.785
 mixed_downside,2035,HCW,-201.204,0,201.204
 mixed_downside,2035,HCA,-32.952,0,32.952
@@ -12176,7 +12176,7 @@ mixed_downside,2036,EDU-4,0,3.292,3.292
 mixed_downside,2036,EDU-5,0,22.698,22.698
 mixed_downside,2036,EDU-7,0,-4.205,-4.205
 mixed_downside,2036,EDU-8,0,2.124,2.124
-mixed_downside,2036,CLI-1,0,67.229,67.229
+mixed_downside,2036,CLI-1,0,67.231,67.231
 mixed_downside,2036,CLI-3,0,2.195,2.195
 mixed_downside,2036,CLI-5,0,26.896,26.896
 mixed_downside,2036,CLI-7,0,8.639,8.639
@@ -12250,7 +12250,7 @@ mixed_downside,2036,MR6,-15.631,0,15.631
 mixed_downside,2036,CXP,-3.121,0,3.121
 mixed_downside,2036,IMM-EV,3.503,0,-3.503
 mixed_downside,2036,IF1T,-0.418,0,0.418
-mixed_downside,2036,C3A,2.448,0,-2.448
+mixed_downside,2036,C3A,2.423,0,-2.423
 mixed_downside,2036,CXA,-0.592,0,0.592
 mixed_downside,2036,HCU,664.256,0,-664.256
 mixed_downside,2036,HCW,-279.006,0,279.006
@@ -12328,7 +12328,7 @@ mixed_downside,2037,EDU-4,0,3.416,3.416
 mixed_downside,2037,EDU-5,0,23.218,23.218
 mixed_downside,2037,EDU-7,0,-4.364,-4.364
 mixed_downside,2037,EDU-8,0,2.204,2.204
-mixed_downside,2037,CLI-1,0,60.917,60.917
+mixed_downside,2037,CLI-1,0,60.919,60.919
 mixed_downside,2037,CLI-3,0,2.278,2.278
 mixed_downside,2037,CLI-5,0,28.888,28.888
 mixed_downside,2037,CLI-7,0,8.829,8.829
@@ -12483,7 +12483,7 @@ mixed_downside,2038,EDU-4,0,3.545,3.545
 mixed_downside,2038,EDU-5,0,23.748,23.748
 mixed_downside,2038,EDU-7,0,-4.528,-4.528
 mixed_downside,2038,EDU-8,0,2.287,2.287
-mixed_downside,2038,CLI-1,0,69.631,69.631
+mixed_downside,2038,CLI-1,0,69.562,69.562
 mixed_downside,2038,CLI-3,0,2.364,2.364
 mixed_downside,2038,CLI-5,0,35.102,35.102
 mixed_downside,2038,CLI-7,0,9.023,9.023
@@ -12601,7 +12601,7 @@ mixed_downside,2038,"Settlement S13: Limits on itemized deductions beyond C39 (G
 mixed_downside,2038,"Settlement S14: An AGI surtax of 2 points above $100K/$200K (G19 B's step, kept in G24 B), from FY2037",176.4429,0,-176.4429
 mixed_downside,2038,"Settlement S15: A broad VAT at 2.88% from FY2035 (two-year phase-in), net of the income and payroll offset",241.5075,0,-241.5075
 mixed_downside,2038,"Settlement S16: The VAT rebate, $150 an adult a point (2040 dollars), phased out over $60-80K / $120-160K of AGI (G30)",0,68.4768,68.4768
-mixed_downside,2038,Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,0,-8.714,-8.714
+mixed_downside,2038,Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,0,-8.643,-8.643
 mixed_downside,2038,Settlement S18: The health contribution's exemption moved to 200%-300% of poverty (D3),-24.7746,0,24.7746
 mixed_downside,2038,Settlement S19: The worker transition credit extended to working Medicare enrollees (narrow C2),0,18.4977,18.4977
 mixed_downside,2038,"Settlement S20: The VAT's price step: outlays indexed to prices (Social Security, other indexed mandatory spending, the plan's CPI rows) rise once by the 2.88% rate",0,111.5267,111.5267
@@ -12638,7 +12638,7 @@ mixed_downside,2039,EDU-4,0,3.679,3.679
 mixed_downside,2039,EDU-5,0,24.298,24.298
 mixed_downside,2039,EDU-7,0,-4.699,-4.699
 mixed_downside,2039,EDU-8,0,2.373,2.373
-mixed_downside,2039,CLI-1,0,71.32,71.32
+mixed_downside,2039,CLI-1,0,71.321,71.321
 mixed_downside,2039,CLI-3,0,2.453,2.453
 mixed_downside,2039,CLI-5,0,35.946,35.946
 mixed_downside,2039,CLI-7,0,9.222,9.222
@@ -12754,7 +12754,7 @@ mixed_downside,2039,"Settlement S13: Limits on itemized deductions beyond C39 (G
 mixed_downside,2039,"Settlement S14: An AGI surtax of 2 points above $100K/$200K (G19 B's step, kept in G24 B), from FY2037",183.0864,0,-183.0864
 mixed_downside,2039,"Settlement S15: A broad VAT at 2.88% from FY2035 (two-year phase-in), net of the income and payroll offset",250.6009,0,-250.6009
 mixed_downside,2039,"Settlement S16: The VAT rebate, $150 an adult a point (2040 dollars), phased out over $60-80K / $120-160K of AGI (G30)",0,71.0551,71.0551
-mixed_downside,2039,Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,0,-10.403,-10.403
+mixed_downside,2039,Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,0,-10.402,-10.402
 mixed_downside,2039,Settlement S18: The health contribution's exemption moved to 200%-300% of poverty (D3),-25.7073,0,25.7073
 mixed_downside,2039,Settlement S19: The worker transition credit extended to working Medicare enrollees (narrow C2),0,20.1515,20.1515
 mixed_downside,2039,"Settlement S20: The VAT's price step: outlays indexed to prices (Social Security, other indexed mandatory spending, the plan's CPI rows) rise once by the 2.88% rate",0,115.726,115.726
@@ -15290,7 +15290,7 @@ mixed_all_debt_rate_plus1,2030,EDU-4,0,1.318,1.318
 mixed_all_debt_rate_plus1,2030,EDU-5,0,6.619,6.619
 mixed_all_debt_rate_plus1,2030,EDU-7,0,-3.366,-3.366
 mixed_all_debt_rate_plus1,2030,EDU-8,0,1.7,1.7
-mixed_all_debt_rate_plus1,2030,CLI-1,0,85.999,85.999
+mixed_all_debt_rate_plus1,2030,CLI-1,0,86.0,86.0
 mixed_all_debt_rate_plus1,2030,CLI-3,0,0.878,0.878
 mixed_all_debt_rate_plus1,2030,CLI-5,0,20.83,20.83
 mixed_all_debt_rate_plus1,2030,CLI-7,0,3.791,3.791
@@ -15411,7 +15411,7 @@ mixed_all_debt_rate_plus1,2031,EDU-4,0,2.736,2.736
 mixed_all_debt_rate_plus1,2031,EDU-5,0,13.529,13.529
 mixed_all_debt_rate_plus1,2031,EDU-7,0,-3.494,-3.494
 mixed_all_debt_rate_plus1,2031,EDU-8,0,1.764,1.764
-mixed_all_debt_rate_plus1,2031,CLI-1,0,97.402,97.402
+mixed_all_debt_rate_plus1,2031,CLI-1,0,97.403,97.403
 mixed_all_debt_rate_plus1,2031,CLI-3,0,1.824,1.824
 mixed_all_debt_rate_plus1,2031,CLI-5,0,19.309,19.309
 mixed_all_debt_rate_plus1,2031,CLI-7,0,5.811,5.811
@@ -15547,7 +15547,7 @@ mixed_all_debt_rate_plus1,2032,EDU-4,0,2.839,2.839
 mixed_all_debt_rate_plus1,2032,EDU-5,0,20.758,20.758
 mixed_all_debt_rate_plus1,2032,EDU-7,0,-3.626,-3.626
 mixed_all_debt_rate_plus1,2032,EDU-8,0,1.831,1.831
-mixed_all_debt_rate_plus1,2032,CLI-1,0,108.946,108.946
+mixed_all_debt_rate_plus1,2032,CLI-1,0,108.947,108.947
 mixed_all_debt_rate_plus1,2032,CLI-3,0,1.892,1.892
 mixed_all_debt_rate_plus1,2032,CLI-5,0,27.397,27.397
 mixed_all_debt_rate_plus1,2032,CLI-7,0,7.919,7.919
@@ -15625,8 +15625,8 @@ mixed_all_debt_rate_plus1,2032,MR6,-6.292,0,6.292
 mixed_all_debt_rate_plus1,2032,CXP,-2.719,0,2.719
 mixed_all_debt_rate_plus1,2032,IMM-EV,0.791,0,-0.791
 mixed_all_debt_rate_plus1,2032,IF1T,-0.378,0,0.378
-mixed_all_debt_rate_plus1,2032,C3A,11.33,0,-11.33
-mixed_all_debt_rate_plus1,2032,CXA,-2.752,0,2.752
+mixed_all_debt_rate_plus1,2032,C3A,11.349,0,-11.349
+mixed_all_debt_rate_plus1,2032,CXA,-2.755,0,2.755
 mixed_all_debt_rate_plus1,2032,HCU,267.642,0,-267.642
 mixed_all_debt_rate_plus1,2032,HEC,140.417,0,-140.417
 mixed_all_debt_rate_plus1,2032,HEX,-43.865,0,43.865
@@ -15685,7 +15685,7 @@ mixed_all_debt_rate_plus1,2033,EDU-4,0,2.946,2.946
 mixed_all_debt_rate_plus1,2033,EDU-5,0,21.228,21.228
 mixed_all_debt_rate_plus1,2033,EDU-7,0,-3.762,-3.762
 mixed_all_debt_rate_plus1,2033,EDU-8,0,1.9,1.9
-mixed_all_debt_rate_plus1,2033,CLI-1,0,114.576,114.576
+mixed_all_debt_rate_plus1,2033,CLI-1,0,114.578,114.578
 mixed_all_debt_rate_plus1,2033,CLI-3,0,1.964,1.964
 mixed_all_debt_rate_plus1,2033,CLI-5,0,30.124,30.124
 mixed_all_debt_rate_plus1,2033,CLI-7,0,8.093,8.093
@@ -15764,8 +15764,8 @@ mixed_all_debt_rate_plus1,2033,MR6,-8.401,0,8.401
 mixed_all_debt_rate_plus1,2033,CXP,-3.35,0,3.35
 mixed_all_debt_rate_plus1,2033,IMM-EV,1.601,0,-1.601
 mixed_all_debt_rate_plus1,2033,IF1T,-0.388,0,0.388
-mixed_all_debt_rate_plus1,2033,C3A,11.251,0,-11.251
-mixed_all_debt_rate_plus1,2033,CXA,-2.732,0,2.732
+mixed_all_debt_rate_plus1,2033,C3A,11.27,0,-11.27
+mixed_all_debt_rate_plus1,2033,CXA,-2.735,0,2.735
 mixed_all_debt_rate_plus1,2033,HCU,329.203,0,-329.203
 mixed_all_debt_rate_plus1,2033,HEC,453.719,0,-453.719
 mixed_all_debt_rate_plus1,2033,HEX,-141.725,0,141.725
@@ -15826,7 +15826,7 @@ mixed_all_debt_rate_plus1,2034,EDU-4,0,3.057,3.057
 mixed_all_debt_rate_plus1,2034,EDU-5,0,21.708,21.708
 mixed_all_debt_rate_plus1,2034,EDU-7,0,-3.904,-3.904
 mixed_all_debt_rate_plus1,2034,EDU-8,0,1.972,1.972
-mixed_all_debt_rate_plus1,2034,CLI-1,0,120.21,120.21
+mixed_all_debt_rate_plus1,2034,CLI-1,0,120.212,120.212
 mixed_all_debt_rate_plus1,2034,CLI-3,0,2.038,2.038
 mixed_all_debt_rate_plus1,2034,CLI-5,0,32.2,32.2
 mixed_all_debt_rate_plus1,2034,CLI-7,0,8.271,8.271
@@ -15904,8 +15904,8 @@ mixed_all_debt_rate_plus1,2034,MR6,-10.653,0,10.653
 mixed_all_debt_rate_plus1,2034,CXP,-3.49,0,3.49
 mixed_all_debt_rate_plus1,2034,IMM-EV,2.512,0,-2.512
 mixed_all_debt_rate_plus1,2034,IF1T,-0.398,0,0.398
-mixed_all_debt_rate_plus1,2034,C3A,9.873,0,-9.873
-mixed_all_debt_rate_plus1,2034,CXA,-2.397,0,2.397
+mixed_all_debt_rate_plus1,2034,C3A,9.879,0,-9.879
+mixed_all_debt_rate_plus1,2034,CXA,-2.399,0,2.399
 mixed_all_debt_rate_plus1,2034,HCU,412.844,0,-412.844
 mixed_all_debt_rate_plus1,2034,HEC,904.308,0,-904.308
 mixed_all_debt_rate_plus1,2034,HEX,-282.469,0,282.469
@@ -15967,7 +15967,7 @@ mixed_all_debt_rate_plus1,2035,EDU-4,0,3.172,3.172
 mixed_all_debt_rate_plus1,2035,EDU-5,0,22.198,22.198
 mixed_all_debt_rate_plus1,2035,EDU-7,0,-4.052,-4.052
 mixed_all_debt_rate_plus1,2035,EDU-8,0,2.046,2.046
-mixed_all_debt_rate_plus1,2035,CLI-1,0,74.767,74.767
+mixed_all_debt_rate_plus1,2035,CLI-1,0,74.758,74.758
 mixed_all_debt_rate_plus1,2035,CLI-3,0,2.115,2.115
 mixed_all_debt_rate_plus1,2035,CLI-5,0,25.224,25.224
 mixed_all_debt_rate_plus1,2035,CLI-7,0,8.453,8.453
@@ -16045,8 +16045,8 @@ mixed_all_debt_rate_plus1,2035,MR6,-13.048,0,13.048
 mixed_all_debt_rate_plus1,2035,CXP,-3.384,0,3.384
 mixed_all_debt_rate_plus1,2035,IMM-EV,3.373,0,-3.373
 mixed_all_debt_rate_plus1,2035,IF1T,-0.408,0,0.408
-mixed_all_debt_rate_plus1,2035,C3A,7.097,0,-7.097
-mixed_all_debt_rate_plus1,2035,CXA,-1.726,0,1.726
+mixed_all_debt_rate_plus1,2035,C3A,7.079,0,-7.079
+mixed_all_debt_rate_plus1,2035,CXA,-1.718,0,1.718
 mixed_all_debt_rate_plus1,2035,HCU,591.785,0,-591.785
 mixed_all_debt_rate_plus1,2035,HCW,-201.204,0,201.204
 mixed_all_debt_rate_plus1,2035,HCA,-32.952,0,32.952
@@ -16121,7 +16121,7 @@ mixed_all_debt_rate_plus1,2036,EDU-4,0,3.292,3.292
 mixed_all_debt_rate_plus1,2036,EDU-5,0,22.698,22.698
 mixed_all_debt_rate_plus1,2036,EDU-7,0,-4.205,-4.205
 mixed_all_debt_rate_plus1,2036,EDU-8,0,2.124,2.124
-mixed_all_debt_rate_plus1,2036,CLI-1,0,67.229,67.229
+mixed_all_debt_rate_plus1,2036,CLI-1,0,67.231,67.231
 mixed_all_debt_rate_plus1,2036,CLI-3,0,2.195,2.195
 mixed_all_debt_rate_plus1,2036,CLI-5,0,26.896,26.896
 mixed_all_debt_rate_plus1,2036,CLI-7,0,8.639,8.639
@@ -16195,7 +16195,7 @@ mixed_all_debt_rate_plus1,2036,MR6,-15.631,0,15.631
 mixed_all_debt_rate_plus1,2036,CXP,-3.121,0,3.121
 mixed_all_debt_rate_plus1,2036,IMM-EV,3.503,0,-3.503
 mixed_all_debt_rate_plus1,2036,IF1T,-0.418,0,0.418
-mixed_all_debt_rate_plus1,2036,C3A,2.448,0,-2.448
+mixed_all_debt_rate_plus1,2036,C3A,2.423,0,-2.423
 mixed_all_debt_rate_plus1,2036,CXA,-0.592,0,0.592
 mixed_all_debt_rate_plus1,2036,HCU,664.256,0,-664.256
 mixed_all_debt_rate_plus1,2036,HCW,-279.006,0,279.006
@@ -16272,7 +16272,7 @@ mixed_all_debt_rate_plus1,2037,EDU-4,0,3.416,3.416
 mixed_all_debt_rate_plus1,2037,EDU-5,0,23.218,23.218
 mixed_all_debt_rate_plus1,2037,EDU-7,0,-4.364,-4.364
 mixed_all_debt_rate_plus1,2037,EDU-8,0,2.204,2.204
-mixed_all_debt_rate_plus1,2037,CLI-1,0,60.917,60.917
+mixed_all_debt_rate_plus1,2037,CLI-1,0,60.919,60.919
 mixed_all_debt_rate_plus1,2037,CLI-3,0,2.278,2.278
 mixed_all_debt_rate_plus1,2037,CLI-5,0,28.888,28.888
 mixed_all_debt_rate_plus1,2037,CLI-7,0,8.829,8.829
@@ -16426,7 +16426,7 @@ mixed_all_debt_rate_plus1,2038,EDU-4,0,3.545,3.545
 mixed_all_debt_rate_plus1,2038,EDU-5,0,23.748,23.748
 mixed_all_debt_rate_plus1,2038,EDU-7,0,-4.528,-4.528
 mixed_all_debt_rate_plus1,2038,EDU-8,0,2.287,2.287
-mixed_all_debt_rate_plus1,2038,CLI-1,0,69.631,69.631
+mixed_all_debt_rate_plus1,2038,CLI-1,0,69.562,69.562
 mixed_all_debt_rate_plus1,2038,CLI-3,0,2.364,2.364
 mixed_all_debt_rate_plus1,2038,CLI-5,0,35.102,35.102
 mixed_all_debt_rate_plus1,2038,CLI-7,0,9.023,9.023
@@ -16544,7 +16544,7 @@ mixed_all_debt_rate_plus1,2038,"Settlement S13: Limits on itemized deductions be
 mixed_all_debt_rate_plus1,2038,"Settlement S14: An AGI surtax of 2 points above $100K/$200K (G19 B's step, kept in G24 B), from FY2037",176.4429,0,-176.4429
 mixed_all_debt_rate_plus1,2038,"Settlement S15: A broad VAT at 2.88% from FY2035 (two-year phase-in), net of the income and payroll offset",241.5075,0,-241.5075
 mixed_all_debt_rate_plus1,2038,"Settlement S16: The VAT rebate, $150 an adult a point (2040 dollars), phased out over $60-80K / $120-160K of AGI (G30)",0,68.4768,68.4768
-mixed_all_debt_rate_plus1,2038,Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,0,-8.714,-8.714
+mixed_all_debt_rate_plus1,2038,Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,0,-8.643,-8.643
 mixed_all_debt_rate_plus1,2038,Settlement S18: The health contribution's exemption moved to 200%-300% of poverty (D3),-24.7746,0,24.7746
 mixed_all_debt_rate_plus1,2038,Settlement S19: The worker transition credit extended to working Medicare enrollees (narrow C2),0,18.4977,18.4977
 mixed_all_debt_rate_plus1,2038,"Settlement S20: The VAT's price step: outlays indexed to prices (Social Security, other indexed mandatory spending, the plan's CPI rows) rise once by the 2.88% rate",0,111.5267,111.5267
@@ -16580,7 +16580,7 @@ mixed_all_debt_rate_plus1,2039,EDU-4,0,3.679,3.679
 mixed_all_debt_rate_plus1,2039,EDU-5,0,24.298,24.298
 mixed_all_debt_rate_plus1,2039,EDU-7,0,-4.699,-4.699
 mixed_all_debt_rate_plus1,2039,EDU-8,0,2.373,2.373
-mixed_all_debt_rate_plus1,2039,CLI-1,0,71.32,71.32
+mixed_all_debt_rate_plus1,2039,CLI-1,0,71.321,71.321
 mixed_all_debt_rate_plus1,2039,CLI-3,0,2.453,2.453
 mixed_all_debt_rate_plus1,2039,CLI-5,0,35.946,35.946
 mixed_all_debt_rate_plus1,2039,CLI-7,0,9.222,9.222
@@ -16696,7 +16696,7 @@ mixed_all_debt_rate_plus1,2039,"Settlement S13: Limits on itemized deductions be
 mixed_all_debt_rate_plus1,2039,"Settlement S14: An AGI surtax of 2 points above $100K/$200K (G19 B's step, kept in G24 B), from FY2037",183.0864,0,-183.0864
 mixed_all_debt_rate_plus1,2039,"Settlement S15: A broad VAT at 2.88% from FY2035 (two-year phase-in), net of the income and payroll offset",250.6009,0,-250.6009
 mixed_all_debt_rate_plus1,2039,"Settlement S16: The VAT rebate, $150 an adult a point (2040 dollars), phased out over $60-80K / $120-160K of AGI (G30)",0,71.0551,71.0551
-mixed_all_debt_rate_plus1,2039,Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,0,-10.403,-10.403
+mixed_all_debt_rate_plus1,2039,Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,0,-10.402,-10.402
 mixed_all_debt_rate_plus1,2039,Settlement S18: The health contribution's exemption moved to 200%-300% of poverty (D3),-25.7073,0,25.7073
 mixed_all_debt_rate_plus1,2039,Settlement S19: The worker transition credit extended to working Medicare enrollees (narrow C2),0,20.1515,20.1515
 mixed_all_debt_rate_plus1,2039,"Settlement S20: The VAT's price step: outlays indexed to prices (Social Security, other indexed mandatory spending, the plan's CPI rows) rise once by the 2.88% rate",0,115.726,115.726
@@ -19214,7 +19214,7 @@ mixed_no_macro_translation,2030,EDU-4,0,1.318,1.318
 mixed_no_macro_translation,2030,EDU-5,0,6.619,6.619
 mixed_no_macro_translation,2030,EDU-7,0,-3.366,-3.366
 mixed_no_macro_translation,2030,EDU-8,0,1.7,1.7
-mixed_no_macro_translation,2030,CLI-1,0,85.999,85.999
+mixed_no_macro_translation,2030,CLI-1,0,86.0,86.0
 mixed_no_macro_translation,2030,CLI-3,0,0.878,0.878
 mixed_no_macro_translation,2030,CLI-5,0,20.83,20.83
 mixed_no_macro_translation,2030,CLI-7,0,3.791,3.791
@@ -19335,7 +19335,7 @@ mixed_no_macro_translation,2031,EDU-4,0,2.736,2.736
 mixed_no_macro_translation,2031,EDU-5,0,13.529,13.529
 mixed_no_macro_translation,2031,EDU-7,0,-3.494,-3.494
 mixed_no_macro_translation,2031,EDU-8,0,1.764,1.764
-mixed_no_macro_translation,2031,CLI-1,0,97.402,97.402
+mixed_no_macro_translation,2031,CLI-1,0,97.403,97.403
 mixed_no_macro_translation,2031,CLI-3,0,1.824,1.824
 mixed_no_macro_translation,2031,CLI-5,0,19.309,19.309
 mixed_no_macro_translation,2031,CLI-7,0,5.811,5.811
@@ -19471,7 +19471,7 @@ mixed_no_macro_translation,2032,EDU-4,0,2.839,2.839
 mixed_no_macro_translation,2032,EDU-5,0,20.758,20.758
 mixed_no_macro_translation,2032,EDU-7,0,-3.626,-3.626
 mixed_no_macro_translation,2032,EDU-8,0,1.831,1.831
-mixed_no_macro_translation,2032,CLI-1,0,108.946,108.946
+mixed_no_macro_translation,2032,CLI-1,0,108.947,108.947
 mixed_no_macro_translation,2032,CLI-3,0,1.892,1.892
 mixed_no_macro_translation,2032,CLI-5,0,27.397,27.397
 mixed_no_macro_translation,2032,CLI-7,0,7.919,7.919
@@ -19549,8 +19549,8 @@ mixed_no_macro_translation,2032,MR6,-6.292,0,6.292
 mixed_no_macro_translation,2032,CXP,-2.719,0,2.719
 mixed_no_macro_translation,2032,IMM-EV,0.791,0,-0.791
 mixed_no_macro_translation,2032,IF1T,-0.378,0,0.378
-mixed_no_macro_translation,2032,C3A,11.33,0,-11.33
-mixed_no_macro_translation,2032,CXA,-2.752,0,2.752
+mixed_no_macro_translation,2032,C3A,11.349,0,-11.349
+mixed_no_macro_translation,2032,CXA,-2.755,0,2.755
 mixed_no_macro_translation,2032,HCU,267.642,0,-267.642
 mixed_no_macro_translation,2032,HEC,140.417,0,-140.417
 mixed_no_macro_translation,2032,HEX,-43.865,0,43.865
@@ -19609,7 +19609,7 @@ mixed_no_macro_translation,2033,EDU-4,0,2.946,2.946
 mixed_no_macro_translation,2033,EDU-5,0,21.228,21.228
 mixed_no_macro_translation,2033,EDU-7,0,-3.762,-3.762
 mixed_no_macro_translation,2033,EDU-8,0,1.9,1.9
-mixed_no_macro_translation,2033,CLI-1,0,114.576,114.576
+mixed_no_macro_translation,2033,CLI-1,0,114.578,114.578
 mixed_no_macro_translation,2033,CLI-3,0,1.964,1.964
 mixed_no_macro_translation,2033,CLI-5,0,30.124,30.124
 mixed_no_macro_translation,2033,CLI-7,0,8.093,8.093
@@ -19688,8 +19688,8 @@ mixed_no_macro_translation,2033,MR6,-8.401,0,8.401
 mixed_no_macro_translation,2033,CXP,-3.35,0,3.35
 mixed_no_macro_translation,2033,IMM-EV,1.601,0,-1.601
 mixed_no_macro_translation,2033,IF1T,-0.388,0,0.388
-mixed_no_macro_translation,2033,C3A,11.251,0,-11.251
-mixed_no_macro_translation,2033,CXA,-2.732,0,2.732
+mixed_no_macro_translation,2033,C3A,11.27,0,-11.27
+mixed_no_macro_translation,2033,CXA,-2.735,0,2.735
 mixed_no_macro_translation,2033,HCU,329.203,0,-329.203
 mixed_no_macro_translation,2033,HEC,453.719,0,-453.719
 mixed_no_macro_translation,2033,HEX,-141.725,0,141.725
@@ -19750,7 +19750,7 @@ mixed_no_macro_translation,2034,EDU-4,0,3.057,3.057
 mixed_no_macro_translation,2034,EDU-5,0,21.708,21.708
 mixed_no_macro_translation,2034,EDU-7,0,-3.904,-3.904
 mixed_no_macro_translation,2034,EDU-8,0,1.972,1.972
-mixed_no_macro_translation,2034,CLI-1,0,120.21,120.21
+mixed_no_macro_translation,2034,CLI-1,0,120.212,120.212
 mixed_no_macro_translation,2034,CLI-3,0,2.038,2.038
 mixed_no_macro_translation,2034,CLI-5,0,32.2,32.2
 mixed_no_macro_translation,2034,CLI-7,0,8.271,8.271
@@ -19828,8 +19828,8 @@ mixed_no_macro_translation,2034,MR6,-10.653,0,10.653
 mixed_no_macro_translation,2034,CXP,-3.49,0,3.49
 mixed_no_macro_translation,2034,IMM-EV,2.512,0,-2.512
 mixed_no_macro_translation,2034,IF1T,-0.398,0,0.398
-mixed_no_macro_translation,2034,C3A,9.873,0,-9.873
-mixed_no_macro_translation,2034,CXA,-2.397,0,2.397
+mixed_no_macro_translation,2034,C3A,9.879,0,-9.879
+mixed_no_macro_translation,2034,CXA,-2.399,0,2.399
 mixed_no_macro_translation,2034,HCU,412.844,0,-412.844
 mixed_no_macro_translation,2034,HEC,904.308,0,-904.308
 mixed_no_macro_translation,2034,HEX,-282.469,0,282.469
@@ -19891,7 +19891,7 @@ mixed_no_macro_translation,2035,EDU-4,0,3.172,3.172
 mixed_no_macro_translation,2035,EDU-5,0,22.198,22.198
 mixed_no_macro_translation,2035,EDU-7,0,-4.052,-4.052
 mixed_no_macro_translation,2035,EDU-8,0,2.046,2.046
-mixed_no_macro_translation,2035,CLI-1,0,74.767,74.767
+mixed_no_macro_translation,2035,CLI-1,0,74.758,74.758
 mixed_no_macro_translation,2035,CLI-3,0,2.115,2.115
 mixed_no_macro_translation,2035,CLI-5,0,25.224,25.224
 mixed_no_macro_translation,2035,CLI-7,0,8.453,8.453
@@ -19969,8 +19969,8 @@ mixed_no_macro_translation,2035,MR6,-13.048,0,13.048
 mixed_no_macro_translation,2035,CXP,-3.384,0,3.384
 mixed_no_macro_translation,2035,IMM-EV,3.373,0,-3.373
 mixed_no_macro_translation,2035,IF1T,-0.408,0,0.408
-mixed_no_macro_translation,2035,C3A,7.097,0,-7.097
-mixed_no_macro_translation,2035,CXA,-1.726,0,1.726
+mixed_no_macro_translation,2035,C3A,7.079,0,-7.079
+mixed_no_macro_translation,2035,CXA,-1.718,0,1.718
 mixed_no_macro_translation,2035,HCU,591.785,0,-591.785
 mixed_no_macro_translation,2035,HCW,-201.204,0,201.204
 mixed_no_macro_translation,2035,HCA,-32.952,0,32.952
@@ -20045,7 +20045,7 @@ mixed_no_macro_translation,2036,EDU-4,0,3.292,3.292
 mixed_no_macro_translation,2036,EDU-5,0,22.698,22.698
 mixed_no_macro_translation,2036,EDU-7,0,-4.205,-4.205
 mixed_no_macro_translation,2036,EDU-8,0,2.124,2.124
-mixed_no_macro_translation,2036,CLI-1,0,67.229,67.229
+mixed_no_macro_translation,2036,CLI-1,0,67.231,67.231
 mixed_no_macro_translation,2036,CLI-3,0,2.195,2.195
 mixed_no_macro_translation,2036,CLI-5,0,26.896,26.896
 mixed_no_macro_translation,2036,CLI-7,0,8.639,8.639
@@ -20119,7 +20119,7 @@ mixed_no_macro_translation,2036,MR6,-15.631,0,15.631
 mixed_no_macro_translation,2036,CXP,-3.121,0,3.121
 mixed_no_macro_translation,2036,IMM-EV,3.503,0,-3.503
 mixed_no_macro_translation,2036,IF1T,-0.418,0,0.418
-mixed_no_macro_translation,2036,C3A,2.448,0,-2.448
+mixed_no_macro_translation,2036,C3A,2.423,0,-2.423
 mixed_no_macro_translation,2036,CXA,-0.592,0,0.592
 mixed_no_macro_translation,2036,HCU,664.256,0,-664.256
 mixed_no_macro_translation,2036,HCW,-279.006,0,279.006
@@ -20196,7 +20196,7 @@ mixed_no_macro_translation,2037,EDU-4,0,3.416,3.416
 mixed_no_macro_translation,2037,EDU-5,0,23.218,23.218
 mixed_no_macro_translation,2037,EDU-7,0,-4.364,-4.364
 mixed_no_macro_translation,2037,EDU-8,0,2.204,2.204
-mixed_no_macro_translation,2037,CLI-1,0,60.917,60.917
+mixed_no_macro_translation,2037,CLI-1,0,60.919,60.919
 mixed_no_macro_translation,2037,CLI-3,0,2.278,2.278
 mixed_no_macro_translation,2037,CLI-5,0,28.888,28.888
 mixed_no_macro_translation,2037,CLI-7,0,8.829,8.829
@@ -20350,7 +20350,7 @@ mixed_no_macro_translation,2038,EDU-4,0,3.545,3.545
 mixed_no_macro_translation,2038,EDU-5,0,23.748,23.748
 mixed_no_macro_translation,2038,EDU-7,0,-4.528,-4.528
 mixed_no_macro_translation,2038,EDU-8,0,2.287,2.287
-mixed_no_macro_translation,2038,CLI-1,0,69.631,69.631
+mixed_no_macro_translation,2038,CLI-1,0,69.562,69.562
 mixed_no_macro_translation,2038,CLI-3,0,2.364,2.364
 mixed_no_macro_translation,2038,CLI-5,0,35.102,35.102
 mixed_no_macro_translation,2038,CLI-7,0,9.023,9.023
@@ -20468,7 +20468,7 @@ mixed_no_macro_translation,2038,"Settlement S13: Limits on itemized deductions b
 mixed_no_macro_translation,2038,"Settlement S14: An AGI surtax of 2 points above $100K/$200K (G19 B's step, kept in G24 B), from FY2037",176.4429,0,-176.4429
 mixed_no_macro_translation,2038,"Settlement S15: A broad VAT at 2.88% from FY2035 (two-year phase-in), net of the income and payroll offset",241.5075,0,-241.5075
 mixed_no_macro_translation,2038,"Settlement S16: The VAT rebate, $150 an adult a point (2040 dollars), phased out over $60-80K / $120-160K of AGI (G30)",0,68.4768,68.4768
-mixed_no_macro_translation,2038,Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,0,-8.714,-8.714
+mixed_no_macro_translation,2038,Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,0,-8.643,-8.643
 mixed_no_macro_translation,2038,Settlement S18: The health contribution's exemption moved to 200%-300% of poverty (D3),-24.7746,0,24.7746
 mixed_no_macro_translation,2038,Settlement S19: The worker transition credit extended to working Medicare enrollees (narrow C2),0,18.4977,18.4977
 mixed_no_macro_translation,2038,"Settlement S20: The VAT's price step: outlays indexed to prices (Social Security, other indexed mandatory spending, the plan's CPI rows) rise once by the 2.88% rate",0,111.5267,111.5267
@@ -20504,7 +20504,7 @@ mixed_no_macro_translation,2039,EDU-4,0,3.679,3.679
 mixed_no_macro_translation,2039,EDU-5,0,24.298,24.298
 mixed_no_macro_translation,2039,EDU-7,0,-4.699,-4.699
 mixed_no_macro_translation,2039,EDU-8,0,2.373,2.373
-mixed_no_macro_translation,2039,CLI-1,0,71.32,71.32
+mixed_no_macro_translation,2039,CLI-1,0,71.321,71.321
 mixed_no_macro_translation,2039,CLI-3,0,2.453,2.453
 mixed_no_macro_translation,2039,CLI-5,0,35.946,35.946
 mixed_no_macro_translation,2039,CLI-7,0,9.222,9.222
@@ -20620,7 +20620,7 @@ mixed_no_macro_translation,2039,"Settlement S13: Limits on itemized deductions b
 mixed_no_macro_translation,2039,"Settlement S14: An AGI surtax of 2 points above $100K/$200K (G19 B's step, kept in G24 B), from FY2037",183.0864,0,-183.0864
 mixed_no_macro_translation,2039,"Settlement S15: A broad VAT at 2.88% from FY2035 (two-year phase-in), net of the income and payroll offset",250.6009,0,-250.6009
 mixed_no_macro_translation,2039,"Settlement S16: The VAT rebate, $150 an adult a point (2040 dollars), phased out over $60-80K / $120-160K of AGI (G30)",0,71.0551,71.0551
-mixed_no_macro_translation,2039,Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,0,-10.403,-10.403
+mixed_no_macro_translation,2039,Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,0,-10.402,-10.402
 mixed_no_macro_translation,2039,Settlement S18: The health contribution's exemption moved to 200%-300% of poverty (D3),-25.7073,0,25.7073
 mixed_no_macro_translation,2039,Settlement S19: The worker transition credit extended to working Medicare enrollees (narrow C2),0,20.1515,20.1515
 mixed_no_macro_translation,2039,"Settlement S20: The VAT's price step: outlays indexed to prices (Social Security, other indexed mandatory spending, the plan's CPI rows) rise once by the 2.88% rate",0,115.726,115.726
@@ -23138,7 +23138,7 @@ mixed_leave_admin_high,2030,EDU-4,0,1.318,1.318
 mixed_leave_admin_high,2030,EDU-5,0,6.619,6.619
 mixed_leave_admin_high,2030,EDU-7,0,-3.366,-3.366
 mixed_leave_admin_high,2030,EDU-8,0,1.7,1.7
-mixed_leave_admin_high,2030,CLI-1,0,85.999,85.999
+mixed_leave_admin_high,2030,CLI-1,0,86.0,86.0
 mixed_leave_admin_high,2030,CLI-3,0,0.878,0.878
 mixed_leave_admin_high,2030,CLI-5,0,20.83,20.83
 mixed_leave_admin_high,2030,CLI-7,0,3.791,3.791
@@ -23259,7 +23259,7 @@ mixed_leave_admin_high,2031,EDU-4,0,2.736,2.736
 mixed_leave_admin_high,2031,EDU-5,0,13.529,13.529
 mixed_leave_admin_high,2031,EDU-7,0,-3.494,-3.494
 mixed_leave_admin_high,2031,EDU-8,0,1.764,1.764
-mixed_leave_admin_high,2031,CLI-1,0,97.402,97.402
+mixed_leave_admin_high,2031,CLI-1,0,97.403,97.403
 mixed_leave_admin_high,2031,CLI-3,0,1.824,1.824
 mixed_leave_admin_high,2031,CLI-5,0,19.309,19.309
 mixed_leave_admin_high,2031,CLI-7,0,5.811,5.811
@@ -23395,7 +23395,7 @@ mixed_leave_admin_high,2032,EDU-4,0,2.839,2.839
 mixed_leave_admin_high,2032,EDU-5,0,20.758,20.758
 mixed_leave_admin_high,2032,EDU-7,0,-3.626,-3.626
 mixed_leave_admin_high,2032,EDU-8,0,1.831,1.831
-mixed_leave_admin_high,2032,CLI-1,0,108.946,108.946
+mixed_leave_admin_high,2032,CLI-1,0,108.947,108.947
 mixed_leave_admin_high,2032,CLI-3,0,1.892,1.892
 mixed_leave_admin_high,2032,CLI-5,0,27.397,27.397
 mixed_leave_admin_high,2032,CLI-7,0,7.919,7.919
@@ -23473,8 +23473,8 @@ mixed_leave_admin_high,2032,MR6,-6.292,0,6.292
 mixed_leave_admin_high,2032,CXP,-2.719,0,2.719
 mixed_leave_admin_high,2032,IMM-EV,0.791,0,-0.791
 mixed_leave_admin_high,2032,IF1T,-0.378,0,0.378
-mixed_leave_admin_high,2032,C3A,11.33,0,-11.33
-mixed_leave_admin_high,2032,CXA,-2.752,0,2.752
+mixed_leave_admin_high,2032,C3A,11.349,0,-11.349
+mixed_leave_admin_high,2032,CXA,-2.755,0,2.755
 mixed_leave_admin_high,2032,HCU,267.642,0,-267.642
 mixed_leave_admin_high,2032,HEC,140.417,0,-140.417
 mixed_leave_admin_high,2032,HEX,-43.865,0,43.865
@@ -23533,7 +23533,7 @@ mixed_leave_admin_high,2033,EDU-4,0,2.946,2.946
 mixed_leave_admin_high,2033,EDU-5,0,21.228,21.228
 mixed_leave_admin_high,2033,EDU-7,0,-3.762,-3.762
 mixed_leave_admin_high,2033,EDU-8,0,1.9,1.9
-mixed_leave_admin_high,2033,CLI-1,0,114.576,114.576
+mixed_leave_admin_high,2033,CLI-1,0,114.578,114.578
 mixed_leave_admin_high,2033,CLI-3,0,1.964,1.964
 mixed_leave_admin_high,2033,CLI-5,0,30.124,30.124
 mixed_leave_admin_high,2033,CLI-7,0,8.093,8.093
@@ -23612,8 +23612,8 @@ mixed_leave_admin_high,2033,MR6,-8.401,0,8.401
 mixed_leave_admin_high,2033,CXP,-3.35,0,3.35
 mixed_leave_admin_high,2033,IMM-EV,1.601,0,-1.601
 mixed_leave_admin_high,2033,IF1T,-0.388,0,0.388
-mixed_leave_admin_high,2033,C3A,11.251,0,-11.251
-mixed_leave_admin_high,2033,CXA,-2.732,0,2.732
+mixed_leave_admin_high,2033,C3A,11.27,0,-11.27
+mixed_leave_admin_high,2033,CXA,-2.735,0,2.735
 mixed_leave_admin_high,2033,HCU,329.203,0,-329.203
 mixed_leave_admin_high,2033,HEC,453.719,0,-453.719
 mixed_leave_admin_high,2033,HEX,-141.725,0,141.725
@@ -23674,7 +23674,7 @@ mixed_leave_admin_high,2034,EDU-4,0,3.057,3.057
 mixed_leave_admin_high,2034,EDU-5,0,21.708,21.708
 mixed_leave_admin_high,2034,EDU-7,0,-3.904,-3.904
 mixed_leave_admin_high,2034,EDU-8,0,1.972,1.972
-mixed_leave_admin_high,2034,CLI-1,0,120.21,120.21
+mixed_leave_admin_high,2034,CLI-1,0,120.212,120.212
 mixed_leave_admin_high,2034,CLI-3,0,2.038,2.038
 mixed_leave_admin_high,2034,CLI-5,0,32.2,32.2
 mixed_leave_admin_high,2034,CLI-7,0,8.271,8.271
@@ -23752,8 +23752,8 @@ mixed_leave_admin_high,2034,MR6,-10.653,0,10.653
 mixed_leave_admin_high,2034,CXP,-3.49,0,3.49
 mixed_leave_admin_high,2034,IMM-EV,2.512,0,-2.512
 mixed_leave_admin_high,2034,IF1T,-0.398,0,0.398
-mixed_leave_admin_high,2034,C3A,9.873,0,-9.873
-mixed_leave_admin_high,2034,CXA,-2.397,0,2.397
+mixed_leave_admin_high,2034,C3A,9.879,0,-9.879
+mixed_leave_admin_high,2034,CXA,-2.399,0,2.399
 mixed_leave_admin_high,2034,HCU,412.844,0,-412.844
 mixed_leave_admin_high,2034,HEC,904.308,0,-904.308
 mixed_leave_admin_high,2034,HEX,-282.469,0,282.469
@@ -23815,7 +23815,7 @@ mixed_leave_admin_high,2035,EDU-4,0,3.172,3.172
 mixed_leave_admin_high,2035,EDU-5,0,22.198,22.198
 mixed_leave_admin_high,2035,EDU-7,0,-4.052,-4.052
 mixed_leave_admin_high,2035,EDU-8,0,2.046,2.046
-mixed_leave_admin_high,2035,CLI-1,0,74.767,74.767
+mixed_leave_admin_high,2035,CLI-1,0,74.758,74.758
 mixed_leave_admin_high,2035,CLI-3,0,2.115,2.115
 mixed_leave_admin_high,2035,CLI-5,0,25.224,25.224
 mixed_leave_admin_high,2035,CLI-7,0,8.453,8.453
@@ -23893,8 +23893,8 @@ mixed_leave_admin_high,2035,MR6,-13.048,0,13.048
 mixed_leave_admin_high,2035,CXP,-3.384,0,3.384
 mixed_leave_admin_high,2035,IMM-EV,3.373,0,-3.373
 mixed_leave_admin_high,2035,IF1T,-0.408,0,0.408
-mixed_leave_admin_high,2035,C3A,7.097,0,-7.097
-mixed_leave_admin_high,2035,CXA,-1.726,0,1.726
+mixed_leave_admin_high,2035,C3A,7.079,0,-7.079
+mixed_leave_admin_high,2035,CXA,-1.718,0,1.718
 mixed_leave_admin_high,2035,HCU,591.785,0,-591.785
 mixed_leave_admin_high,2035,HCW,-201.204,0,201.204
 mixed_leave_admin_high,2035,HCA,-32.952,0,32.952
@@ -23969,7 +23969,7 @@ mixed_leave_admin_high,2036,EDU-4,0,3.292,3.292
 mixed_leave_admin_high,2036,EDU-5,0,22.698,22.698
 mixed_leave_admin_high,2036,EDU-7,0,-4.205,-4.205
 mixed_leave_admin_high,2036,EDU-8,0,2.124,2.124
-mixed_leave_admin_high,2036,CLI-1,0,67.229,67.229
+mixed_leave_admin_high,2036,CLI-1,0,67.231,67.231
 mixed_leave_admin_high,2036,CLI-3,0,2.195,2.195
 mixed_leave_admin_high,2036,CLI-5,0,26.896,26.896
 mixed_leave_admin_high,2036,CLI-7,0,8.639,8.639
@@ -24043,7 +24043,7 @@ mixed_leave_admin_high,2036,MR6,-15.631,0,15.631
 mixed_leave_admin_high,2036,CXP,-3.121,0,3.121
 mixed_leave_admin_high,2036,IMM-EV,3.503,0,-3.503
 mixed_leave_admin_high,2036,IF1T,-0.418,0,0.418
-mixed_leave_admin_high,2036,C3A,2.448,0,-2.448
+mixed_leave_admin_high,2036,C3A,2.423,0,-2.423
 mixed_leave_admin_high,2036,CXA,-0.592,0,0.592
 mixed_leave_admin_high,2036,HCU,664.256,0,-664.256
 mixed_leave_admin_high,2036,HCW,-279.006,0,279.006
@@ -24120,7 +24120,7 @@ mixed_leave_admin_high,2037,EDU-4,0,3.416,3.416
 mixed_leave_admin_high,2037,EDU-5,0,23.218,23.218
 mixed_leave_admin_high,2037,EDU-7,0,-4.364,-4.364
 mixed_leave_admin_high,2037,EDU-8,0,2.204,2.204
-mixed_leave_admin_high,2037,CLI-1,0,60.917,60.917
+mixed_leave_admin_high,2037,CLI-1,0,60.919,60.919
 mixed_leave_admin_high,2037,CLI-3,0,2.278,2.278
 mixed_leave_admin_high,2037,CLI-5,0,28.888,28.888
 mixed_leave_admin_high,2037,CLI-7,0,8.829,8.829
@@ -24274,7 +24274,7 @@ mixed_leave_admin_high,2038,EDU-4,0,3.545,3.545
 mixed_leave_admin_high,2038,EDU-5,0,23.748,23.748
 mixed_leave_admin_high,2038,EDU-7,0,-4.528,-4.528
 mixed_leave_admin_high,2038,EDU-8,0,2.287,2.287
-mixed_leave_admin_high,2038,CLI-1,0,69.631,69.631
+mixed_leave_admin_high,2038,CLI-1,0,69.562,69.562
 mixed_leave_admin_high,2038,CLI-3,0,2.364,2.364
 mixed_leave_admin_high,2038,CLI-5,0,35.102,35.102
 mixed_leave_admin_high,2038,CLI-7,0,9.023,9.023
@@ -24392,7 +24392,7 @@ mixed_leave_admin_high,2038,"Settlement S13: Limits on itemized deductions beyon
 mixed_leave_admin_high,2038,"Settlement S14: An AGI surtax of 2 points above $100K/$200K (G19 B's step, kept in G24 B), from FY2037",176.4429,0,-176.4429
 mixed_leave_admin_high,2038,"Settlement S15: A broad VAT at 2.88% from FY2035 (two-year phase-in), net of the income and payroll offset",241.5075,0,-241.5075
 mixed_leave_admin_high,2038,"Settlement S16: The VAT rebate, $150 an adult a point (2040 dollars), phased out over $60-80K / $120-160K of AGI (G30)",0,68.4768,68.4768
-mixed_leave_admin_high,2038,Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,0,-8.714,-8.714
+mixed_leave_admin_high,2038,Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,0,-8.643,-8.643
 mixed_leave_admin_high,2038,Settlement S18: The health contribution's exemption moved to 200%-300% of poverty (D3),-24.7746,0,24.7746
 mixed_leave_admin_high,2038,Settlement S19: The worker transition credit extended to working Medicare enrollees (narrow C2),0,18.4977,18.4977
 mixed_leave_admin_high,2038,"Settlement S20: The VAT's price step: outlays indexed to prices (Social Security, other indexed mandatory spending, the plan's CPI rows) rise once by the 2.88% rate",0,111.5267,111.5267
@@ -24428,7 +24428,7 @@ mixed_leave_admin_high,2039,EDU-4,0,3.679,3.679
 mixed_leave_admin_high,2039,EDU-5,0,24.298,24.298
 mixed_leave_admin_high,2039,EDU-7,0,-4.699,-4.699
 mixed_leave_admin_high,2039,EDU-8,0,2.373,2.373
-mixed_leave_admin_high,2039,CLI-1,0,71.32,71.32
+mixed_leave_admin_high,2039,CLI-1,0,71.321,71.321
 mixed_leave_admin_high,2039,CLI-3,0,2.453,2.453
 mixed_leave_admin_high,2039,CLI-5,0,35.946,35.946
 mixed_leave_admin_high,2039,CLI-7,0,9.222,9.222
@@ -24544,7 +24544,7 @@ mixed_leave_admin_high,2039,"Settlement S13: Limits on itemized deductions beyon
 mixed_leave_admin_high,2039,"Settlement S14: An AGI surtax of 2 points above $100K/$200K (G19 B's step, kept in G24 B), from FY2037",183.0864,0,-183.0864
 mixed_leave_admin_high,2039,"Settlement S15: A broad VAT at 2.88% from FY2035 (two-year phase-in), net of the income and payroll offset",250.6009,0,-250.6009
 mixed_leave_admin_high,2039,"Settlement S16: The VAT rebate, $150 an adult a point (2040 dollars), phased out over $60-80K / $120-160K of AGI (G30)",0,71.0551,71.0551
-mixed_leave_admin_high,2039,Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,0,-10.403,-10.403
+mixed_leave_admin_high,2039,Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,0,-10.402,-10.402
 mixed_leave_admin_high,2039,Settlement S18: The health contribution's exemption moved to 200%-300% of poverty (D3),-25.7073,0,25.7073
 mixed_leave_admin_high,2039,Settlement S19: The worker transition credit extended to working Medicare enrollees (narrow C2),0,20.1515,20.1515
 mixed_leave_admin_high,2039,"Settlement S20: The VAT's price step: outlays indexed to prices (Social Security, other indexed mandatory spending, the plan's CPI rows) rise once by the 2.88% rate",0,115.726,115.726
@@ -27062,7 +27062,7 @@ mixed_ssa_medicare_all_hi,2030,EDU-4,0,1.318,1.318
 mixed_ssa_medicare_all_hi,2030,EDU-5,0,6.619,6.619
 mixed_ssa_medicare_all_hi,2030,EDU-7,0,-3.366,-3.366
 mixed_ssa_medicare_all_hi,2030,EDU-8,0,1.7,1.7
-mixed_ssa_medicare_all_hi,2030,CLI-1,0,85.999,85.999
+mixed_ssa_medicare_all_hi,2030,CLI-1,0,86.0,86.0
 mixed_ssa_medicare_all_hi,2030,CLI-3,0,0.878,0.878
 mixed_ssa_medicare_all_hi,2030,CLI-5,0,20.83,20.83
 mixed_ssa_medicare_all_hi,2030,CLI-7,0,3.791,3.791
@@ -27182,7 +27182,7 @@ mixed_ssa_medicare_all_hi,2031,EDU-4,0,2.736,2.736
 mixed_ssa_medicare_all_hi,2031,EDU-5,0,13.529,13.529
 mixed_ssa_medicare_all_hi,2031,EDU-7,0,-3.494,-3.494
 mixed_ssa_medicare_all_hi,2031,EDU-8,0,1.764,1.764
-mixed_ssa_medicare_all_hi,2031,CLI-1,0,97.402,97.402
+mixed_ssa_medicare_all_hi,2031,CLI-1,0,97.403,97.403
 mixed_ssa_medicare_all_hi,2031,CLI-3,0,1.824,1.824
 mixed_ssa_medicare_all_hi,2031,CLI-5,0,19.309,19.309
 mixed_ssa_medicare_all_hi,2031,CLI-7,0,5.811,5.811
@@ -27318,7 +27318,7 @@ mixed_ssa_medicare_all_hi,2032,EDU-4,0,2.839,2.839
 mixed_ssa_medicare_all_hi,2032,EDU-5,0,20.758,20.758
 mixed_ssa_medicare_all_hi,2032,EDU-7,0,-3.626,-3.626
 mixed_ssa_medicare_all_hi,2032,EDU-8,0,1.831,1.831
-mixed_ssa_medicare_all_hi,2032,CLI-1,0,108.946,108.946
+mixed_ssa_medicare_all_hi,2032,CLI-1,0,108.947,108.947
 mixed_ssa_medicare_all_hi,2032,CLI-3,0,1.892,1.892
 mixed_ssa_medicare_all_hi,2032,CLI-5,0,27.397,27.397
 mixed_ssa_medicare_all_hi,2032,CLI-7,0,7.919,7.919
@@ -27396,8 +27396,8 @@ mixed_ssa_medicare_all_hi,2032,MR6,-6.292,0,6.292
 mixed_ssa_medicare_all_hi,2032,CXP,-2.719,0,2.719
 mixed_ssa_medicare_all_hi,2032,IMM-EV,0.791,0,-0.791
 mixed_ssa_medicare_all_hi,2032,IF1T,-0.378,0,0.378
-mixed_ssa_medicare_all_hi,2032,C3A,11.33,0,-11.33
-mixed_ssa_medicare_all_hi,2032,CXA,-2.752,0,2.752
+mixed_ssa_medicare_all_hi,2032,C3A,11.349,0,-11.349
+mixed_ssa_medicare_all_hi,2032,CXA,-2.755,0,2.755
 mixed_ssa_medicare_all_hi,2032,HCU,267.642,0,-267.642
 mixed_ssa_medicare_all_hi,2032,HEC,140.417,0,-140.417
 mixed_ssa_medicare_all_hi,2032,HEX,-43.865,0,43.865
@@ -27456,7 +27456,7 @@ mixed_ssa_medicare_all_hi,2033,EDU-4,0,2.946,2.946
 mixed_ssa_medicare_all_hi,2033,EDU-5,0,21.228,21.228
 mixed_ssa_medicare_all_hi,2033,EDU-7,0,-3.762,-3.762
 mixed_ssa_medicare_all_hi,2033,EDU-8,0,1.9,1.9
-mixed_ssa_medicare_all_hi,2033,CLI-1,0,114.576,114.576
+mixed_ssa_medicare_all_hi,2033,CLI-1,0,114.578,114.578
 mixed_ssa_medicare_all_hi,2033,CLI-3,0,1.964,1.964
 mixed_ssa_medicare_all_hi,2033,CLI-5,0,30.124,30.124
 mixed_ssa_medicare_all_hi,2033,CLI-7,0,8.093,8.093
@@ -27535,8 +27535,8 @@ mixed_ssa_medicare_all_hi,2033,MR6,-8.401,0,8.401
 mixed_ssa_medicare_all_hi,2033,CXP,-3.35,0,3.35
 mixed_ssa_medicare_all_hi,2033,IMM-EV,1.601,0,-1.601
 mixed_ssa_medicare_all_hi,2033,IF1T,-0.388,0,0.388
-mixed_ssa_medicare_all_hi,2033,C3A,11.251,0,-11.251
-mixed_ssa_medicare_all_hi,2033,CXA,-2.732,0,2.732
+mixed_ssa_medicare_all_hi,2033,C3A,11.27,0,-11.27
+mixed_ssa_medicare_all_hi,2033,CXA,-2.735,0,2.735
 mixed_ssa_medicare_all_hi,2033,HCU,329.203,0,-329.203
 mixed_ssa_medicare_all_hi,2033,HEC,453.719,0,-453.719
 mixed_ssa_medicare_all_hi,2033,HEX,-141.725,0,141.725
@@ -27597,7 +27597,7 @@ mixed_ssa_medicare_all_hi,2034,EDU-4,0,3.057,3.057
 mixed_ssa_medicare_all_hi,2034,EDU-5,0,21.708,21.708
 mixed_ssa_medicare_all_hi,2034,EDU-7,0,-3.904,-3.904
 mixed_ssa_medicare_all_hi,2034,EDU-8,0,1.972,1.972
-mixed_ssa_medicare_all_hi,2034,CLI-1,0,120.21,120.21
+mixed_ssa_medicare_all_hi,2034,CLI-1,0,120.212,120.212
 mixed_ssa_medicare_all_hi,2034,CLI-3,0,2.038,2.038
 mixed_ssa_medicare_all_hi,2034,CLI-5,0,32.2,32.2
 mixed_ssa_medicare_all_hi,2034,CLI-7,0,8.271,8.271
@@ -27675,8 +27675,8 @@ mixed_ssa_medicare_all_hi,2034,MR6,-10.653,0,10.653
 mixed_ssa_medicare_all_hi,2034,CXP,-3.49,0,3.49
 mixed_ssa_medicare_all_hi,2034,IMM-EV,2.512,0,-2.512
 mixed_ssa_medicare_all_hi,2034,IF1T,-0.398,0,0.398
-mixed_ssa_medicare_all_hi,2034,C3A,9.873,0,-9.873
-mixed_ssa_medicare_all_hi,2034,CXA,-2.397,0,2.397
+mixed_ssa_medicare_all_hi,2034,C3A,9.879,0,-9.879
+mixed_ssa_medicare_all_hi,2034,CXA,-2.399,0,2.399
 mixed_ssa_medicare_all_hi,2034,HCU,412.844,0,-412.844
 mixed_ssa_medicare_all_hi,2034,HEC,904.308,0,-904.308
 mixed_ssa_medicare_all_hi,2034,HEX,-282.469,0,282.469
@@ -27738,7 +27738,7 @@ mixed_ssa_medicare_all_hi,2035,EDU-4,0,3.172,3.172
 mixed_ssa_medicare_all_hi,2035,EDU-5,0,22.198,22.198
 mixed_ssa_medicare_all_hi,2035,EDU-7,0,-4.052,-4.052
 mixed_ssa_medicare_all_hi,2035,EDU-8,0,2.046,2.046
-mixed_ssa_medicare_all_hi,2035,CLI-1,0,74.767,74.767
+mixed_ssa_medicare_all_hi,2035,CLI-1,0,74.758,74.758
 mixed_ssa_medicare_all_hi,2035,CLI-3,0,2.115,2.115
 mixed_ssa_medicare_all_hi,2035,CLI-5,0,25.224,25.224
 mixed_ssa_medicare_all_hi,2035,CLI-7,0,8.453,8.453
@@ -27816,8 +27816,8 @@ mixed_ssa_medicare_all_hi,2035,MR6,-13.048,0,13.048
 mixed_ssa_medicare_all_hi,2035,CXP,-3.384,0,3.384
 mixed_ssa_medicare_all_hi,2035,IMM-EV,3.373,0,-3.373
 mixed_ssa_medicare_all_hi,2035,IF1T,-0.408,0,0.408
-mixed_ssa_medicare_all_hi,2035,C3A,7.097,0,-7.097
-mixed_ssa_medicare_all_hi,2035,CXA,-1.726,0,1.726
+mixed_ssa_medicare_all_hi,2035,C3A,7.079,0,-7.079
+mixed_ssa_medicare_all_hi,2035,CXA,-1.718,0,1.718
 mixed_ssa_medicare_all_hi,2035,HCU,591.785,0,-591.785
 mixed_ssa_medicare_all_hi,2035,HCW,-201.204,0,201.204
 mixed_ssa_medicare_all_hi,2035,HCA,-32.952,0,32.952
@@ -27892,7 +27892,7 @@ mixed_ssa_medicare_all_hi,2036,EDU-4,0,3.292,3.292
 mixed_ssa_medicare_all_hi,2036,EDU-5,0,22.698,22.698
 mixed_ssa_medicare_all_hi,2036,EDU-7,0,-4.205,-4.205
 mixed_ssa_medicare_all_hi,2036,EDU-8,0,2.124,2.124
-mixed_ssa_medicare_all_hi,2036,CLI-1,0,67.229,67.229
+mixed_ssa_medicare_all_hi,2036,CLI-1,0,67.231,67.231
 mixed_ssa_medicare_all_hi,2036,CLI-3,0,2.195,2.195
 mixed_ssa_medicare_all_hi,2036,CLI-5,0,26.896,26.896
 mixed_ssa_medicare_all_hi,2036,CLI-7,0,8.639,8.639
@@ -27966,7 +27966,7 @@ mixed_ssa_medicare_all_hi,2036,MR6,-15.631,0,15.631
 mixed_ssa_medicare_all_hi,2036,CXP,-3.121,0,3.121
 mixed_ssa_medicare_all_hi,2036,IMM-EV,3.503,0,-3.503
 mixed_ssa_medicare_all_hi,2036,IF1T,-0.418,0,0.418
-mixed_ssa_medicare_all_hi,2036,C3A,2.448,0,-2.448
+mixed_ssa_medicare_all_hi,2036,C3A,2.423,0,-2.423
 mixed_ssa_medicare_all_hi,2036,CXA,-0.592,0,0.592
 mixed_ssa_medicare_all_hi,2036,HCU,664.256,0,-664.256
 mixed_ssa_medicare_all_hi,2036,HCW,-279.006,0,279.006
@@ -28043,7 +28043,7 @@ mixed_ssa_medicare_all_hi,2037,EDU-4,0,3.416,3.416
 mixed_ssa_medicare_all_hi,2037,EDU-5,0,23.218,23.218
 mixed_ssa_medicare_all_hi,2037,EDU-7,0,-4.364,-4.364
 mixed_ssa_medicare_all_hi,2037,EDU-8,0,2.204,2.204
-mixed_ssa_medicare_all_hi,2037,CLI-1,0,60.917,60.917
+mixed_ssa_medicare_all_hi,2037,CLI-1,0,60.919,60.919
 mixed_ssa_medicare_all_hi,2037,CLI-3,0,2.278,2.278
 mixed_ssa_medicare_all_hi,2037,CLI-5,0,28.888,28.888
 mixed_ssa_medicare_all_hi,2037,CLI-7,0,8.829,8.829
@@ -28197,7 +28197,7 @@ mixed_ssa_medicare_all_hi,2038,EDU-4,0,3.545,3.545
 mixed_ssa_medicare_all_hi,2038,EDU-5,0,23.748,23.748
 mixed_ssa_medicare_all_hi,2038,EDU-7,0,-4.528,-4.528
 mixed_ssa_medicare_all_hi,2038,EDU-8,0,2.287,2.287
-mixed_ssa_medicare_all_hi,2038,CLI-1,0,69.631,69.631
+mixed_ssa_medicare_all_hi,2038,CLI-1,0,69.562,69.562
 mixed_ssa_medicare_all_hi,2038,CLI-3,0,2.364,2.364
 mixed_ssa_medicare_all_hi,2038,CLI-5,0,35.102,35.102
 mixed_ssa_medicare_all_hi,2038,CLI-7,0,9.023,9.023
@@ -28315,7 +28315,7 @@ mixed_ssa_medicare_all_hi,2038,"Settlement S13: Limits on itemized deductions be
 mixed_ssa_medicare_all_hi,2038,"Settlement S14: An AGI surtax of 2 points above $100K/$200K (G19 B's step, kept in G24 B), from FY2037",176.4429,0,-176.4429
 mixed_ssa_medicare_all_hi,2038,"Settlement S15: A broad VAT at 2.88% from FY2035 (two-year phase-in), net of the income and payroll offset",241.5075,0,-241.5075
 mixed_ssa_medicare_all_hi,2038,"Settlement S16: The VAT rebate, $150 an adult a point (2040 dollars), phased out over $60-80K / $120-160K of AGI (G30)",0,68.4768,68.4768
-mixed_ssa_medicare_all_hi,2038,Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,0,-8.714,-8.714
+mixed_ssa_medicare_all_hi,2038,Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,0,-8.643,-8.643
 mixed_ssa_medicare_all_hi,2038,Settlement S18: The health contribution's exemption moved to 200%-300% of poverty (D3),-24.7746,0,24.7746
 mixed_ssa_medicare_all_hi,2038,Settlement S19: The worker transition credit extended to working Medicare enrollees (narrow C2),0,18.4977,18.4977
 mixed_ssa_medicare_all_hi,2038,"Settlement S20: The VAT's price step: outlays indexed to prices (Social Security, other indexed mandatory spending, the plan's CPI rows) rise once by the 2.88% rate",0,111.5267,111.5267
@@ -28351,7 +28351,7 @@ mixed_ssa_medicare_all_hi,2039,EDU-4,0,3.679,3.679
 mixed_ssa_medicare_all_hi,2039,EDU-5,0,24.298,24.298
 mixed_ssa_medicare_all_hi,2039,EDU-7,0,-4.699,-4.699
 mixed_ssa_medicare_all_hi,2039,EDU-8,0,2.373,2.373
-mixed_ssa_medicare_all_hi,2039,CLI-1,0,71.32,71.32
+mixed_ssa_medicare_all_hi,2039,CLI-1,0,71.321,71.321
 mixed_ssa_medicare_all_hi,2039,CLI-3,0,2.453,2.453
 mixed_ssa_medicare_all_hi,2039,CLI-5,0,35.946,35.946
 mixed_ssa_medicare_all_hi,2039,CLI-7,0,9.222,9.222
@@ -28467,7 +28467,7 @@ mixed_ssa_medicare_all_hi,2039,"Settlement S13: Limits on itemized deductions be
 mixed_ssa_medicare_all_hi,2039,"Settlement S14: An AGI surtax of 2 points above $100K/$200K (G19 B's step, kept in G24 B), from FY2037",183.0864,0,-183.0864
 mixed_ssa_medicare_all_hi,2039,"Settlement S15: A broad VAT at 2.88% from FY2035 (two-year phase-in), net of the income and payroll offset",250.6009,0,-250.6009
 mixed_ssa_medicare_all_hi,2039,"Settlement S16: The VAT rebate, $150 an adult a point (2040 dollars), phased out over $60-80K / $120-160K of AGI (G30)",0,71.0551,71.0551
-mixed_ssa_medicare_all_hi,2039,Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,0,-10.403,-10.403
+mixed_ssa_medicare_all_hi,2039,Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,0,-10.402,-10.402
 mixed_ssa_medicare_all_hi,2039,Settlement S18: The health contribution's exemption moved to 200%-300% of poverty (D3),-25.7073,0,25.7073
 mixed_ssa_medicare_all_hi,2039,Settlement S19: The worker transition credit extended to working Medicare enrollees (narrow C2),0,20.1515,20.1515
 mixed_ssa_medicare_all_hi,2039,"Settlement S20: The VAT's price step: outlays indexed to prices (Social Security, other indexed mandatory spending, the plan's CPI rows) rise once by the 2.88% rate",0,115.726,115.726
@@ -30985,7 +30985,7 @@ mixed_ssa_medicare_all_smi,2030,EDU-4,0,1.318,1.318
 mixed_ssa_medicare_all_smi,2030,EDU-5,0,6.619,6.619
 mixed_ssa_medicare_all_smi,2030,EDU-7,0,-3.366,-3.366
 mixed_ssa_medicare_all_smi,2030,EDU-8,0,1.7,1.7
-mixed_ssa_medicare_all_smi,2030,CLI-1,0,85.999,85.999
+mixed_ssa_medicare_all_smi,2030,CLI-1,0,86.0,86.0
 mixed_ssa_medicare_all_smi,2030,CLI-3,0,0.878,0.878
 mixed_ssa_medicare_all_smi,2030,CLI-5,0,20.83,20.83
 mixed_ssa_medicare_all_smi,2030,CLI-7,0,3.791,3.791
@@ -31106,7 +31106,7 @@ mixed_ssa_medicare_all_smi,2031,EDU-4,0,2.736,2.736
 mixed_ssa_medicare_all_smi,2031,EDU-5,0,13.529,13.529
 mixed_ssa_medicare_all_smi,2031,EDU-7,0,-3.494,-3.494
 mixed_ssa_medicare_all_smi,2031,EDU-8,0,1.764,1.764
-mixed_ssa_medicare_all_smi,2031,CLI-1,0,97.402,97.402
+mixed_ssa_medicare_all_smi,2031,CLI-1,0,97.403,97.403
 mixed_ssa_medicare_all_smi,2031,CLI-3,0,1.824,1.824
 mixed_ssa_medicare_all_smi,2031,CLI-5,0,19.309,19.309
 mixed_ssa_medicare_all_smi,2031,CLI-7,0,5.811,5.811
@@ -31242,7 +31242,7 @@ mixed_ssa_medicare_all_smi,2032,EDU-4,0,2.839,2.839
 mixed_ssa_medicare_all_smi,2032,EDU-5,0,20.758,20.758
 mixed_ssa_medicare_all_smi,2032,EDU-7,0,-3.626,-3.626
 mixed_ssa_medicare_all_smi,2032,EDU-8,0,1.831,1.831
-mixed_ssa_medicare_all_smi,2032,CLI-1,0,108.946,108.946
+mixed_ssa_medicare_all_smi,2032,CLI-1,0,108.947,108.947
 mixed_ssa_medicare_all_smi,2032,CLI-3,0,1.892,1.892
 mixed_ssa_medicare_all_smi,2032,CLI-5,0,27.397,27.397
 mixed_ssa_medicare_all_smi,2032,CLI-7,0,7.919,7.919
@@ -31320,8 +31320,8 @@ mixed_ssa_medicare_all_smi,2032,MR6,-6.292,0,6.292
 mixed_ssa_medicare_all_smi,2032,CXP,-2.719,0,2.719
 mixed_ssa_medicare_all_smi,2032,IMM-EV,0.791,0,-0.791
 mixed_ssa_medicare_all_smi,2032,IF1T,-0.378,0,0.378
-mixed_ssa_medicare_all_smi,2032,C3A,11.33,0,-11.33
-mixed_ssa_medicare_all_smi,2032,CXA,-2.752,0,2.752
+mixed_ssa_medicare_all_smi,2032,C3A,11.349,0,-11.349
+mixed_ssa_medicare_all_smi,2032,CXA,-2.755,0,2.755
 mixed_ssa_medicare_all_smi,2032,HCU,267.642,0,-267.642
 mixed_ssa_medicare_all_smi,2032,HEC,140.417,0,-140.417
 mixed_ssa_medicare_all_smi,2032,HEX,-43.865,0,43.865
@@ -31380,7 +31380,7 @@ mixed_ssa_medicare_all_smi,2033,EDU-4,0,2.946,2.946
 mixed_ssa_medicare_all_smi,2033,EDU-5,0,21.228,21.228
 mixed_ssa_medicare_all_smi,2033,EDU-7,0,-3.762,-3.762
 mixed_ssa_medicare_all_smi,2033,EDU-8,0,1.9,1.9
-mixed_ssa_medicare_all_smi,2033,CLI-1,0,114.576,114.576
+mixed_ssa_medicare_all_smi,2033,CLI-1,0,114.578,114.578
 mixed_ssa_medicare_all_smi,2033,CLI-3,0,1.964,1.964
 mixed_ssa_medicare_all_smi,2033,CLI-5,0,30.124,30.124
 mixed_ssa_medicare_all_smi,2033,CLI-7,0,8.093,8.093
@@ -31459,8 +31459,8 @@ mixed_ssa_medicare_all_smi,2033,MR6,-8.401,0,8.401
 mixed_ssa_medicare_all_smi,2033,CXP,-3.35,0,3.35
 mixed_ssa_medicare_all_smi,2033,IMM-EV,1.601,0,-1.601
 mixed_ssa_medicare_all_smi,2033,IF1T,-0.388,0,0.388
-mixed_ssa_medicare_all_smi,2033,C3A,11.251,0,-11.251
-mixed_ssa_medicare_all_smi,2033,CXA,-2.732,0,2.732
+mixed_ssa_medicare_all_smi,2033,C3A,11.27,0,-11.27
+mixed_ssa_medicare_all_smi,2033,CXA,-2.735,0,2.735
 mixed_ssa_medicare_all_smi,2033,HCU,329.203,0,-329.203
 mixed_ssa_medicare_all_smi,2033,HEC,453.719,0,-453.719
 mixed_ssa_medicare_all_smi,2033,HEX,-141.725,0,141.725
@@ -31521,7 +31521,7 @@ mixed_ssa_medicare_all_smi,2034,EDU-4,0,3.057,3.057
 mixed_ssa_medicare_all_smi,2034,EDU-5,0,21.708,21.708
 mixed_ssa_medicare_all_smi,2034,EDU-7,0,-3.904,-3.904
 mixed_ssa_medicare_all_smi,2034,EDU-8,0,1.972,1.972
-mixed_ssa_medicare_all_smi,2034,CLI-1,0,120.21,120.21
+mixed_ssa_medicare_all_smi,2034,CLI-1,0,120.212,120.212
 mixed_ssa_medicare_all_smi,2034,CLI-3,0,2.038,2.038
 mixed_ssa_medicare_all_smi,2034,CLI-5,0,32.2,32.2
 mixed_ssa_medicare_all_smi,2034,CLI-7,0,8.271,8.271
@@ -31599,8 +31599,8 @@ mixed_ssa_medicare_all_smi,2034,MR6,-10.653,0,10.653
 mixed_ssa_medicare_all_smi,2034,CXP,-3.49,0,3.49
 mixed_ssa_medicare_all_smi,2034,IMM-EV,2.512,0,-2.512
 mixed_ssa_medicare_all_smi,2034,IF1T,-0.398,0,0.398
-mixed_ssa_medicare_all_smi,2034,C3A,9.873,0,-9.873
-mixed_ssa_medicare_all_smi,2034,CXA,-2.397,0,2.397
+mixed_ssa_medicare_all_smi,2034,C3A,9.879,0,-9.879
+mixed_ssa_medicare_all_smi,2034,CXA,-2.399,0,2.399
 mixed_ssa_medicare_all_smi,2034,HCU,412.844,0,-412.844
 mixed_ssa_medicare_all_smi,2034,HEC,904.308,0,-904.308
 mixed_ssa_medicare_all_smi,2034,HEX,-282.469,0,282.469
@@ -31662,7 +31662,7 @@ mixed_ssa_medicare_all_smi,2035,EDU-4,0,3.172,3.172
 mixed_ssa_medicare_all_smi,2035,EDU-5,0,22.198,22.198
 mixed_ssa_medicare_all_smi,2035,EDU-7,0,-4.052,-4.052
 mixed_ssa_medicare_all_smi,2035,EDU-8,0,2.046,2.046
-mixed_ssa_medicare_all_smi,2035,CLI-1,0,74.767,74.767
+mixed_ssa_medicare_all_smi,2035,CLI-1,0,74.758,74.758
 mixed_ssa_medicare_all_smi,2035,CLI-3,0,2.115,2.115
 mixed_ssa_medicare_all_smi,2035,CLI-5,0,25.224,25.224
 mixed_ssa_medicare_all_smi,2035,CLI-7,0,8.453,8.453
@@ -31740,8 +31740,8 @@ mixed_ssa_medicare_all_smi,2035,MR6,-13.048,0,13.048
 mixed_ssa_medicare_all_smi,2035,CXP,-3.384,0,3.384
 mixed_ssa_medicare_all_smi,2035,IMM-EV,3.373,0,-3.373
 mixed_ssa_medicare_all_smi,2035,IF1T,-0.408,0,0.408
-mixed_ssa_medicare_all_smi,2035,C3A,7.097,0,-7.097
-mixed_ssa_medicare_all_smi,2035,CXA,-1.726,0,1.726
+mixed_ssa_medicare_all_smi,2035,C3A,7.079,0,-7.079
+mixed_ssa_medicare_all_smi,2035,CXA,-1.718,0,1.718
 mixed_ssa_medicare_all_smi,2035,HCU,591.785,0,-591.785
 mixed_ssa_medicare_all_smi,2035,HCW,-201.204,0,201.204
 mixed_ssa_medicare_all_smi,2035,HCA,-32.952,0,32.952
@@ -31816,7 +31816,7 @@ mixed_ssa_medicare_all_smi,2036,EDU-4,0,3.292,3.292
 mixed_ssa_medicare_all_smi,2036,EDU-5,0,22.698,22.698
 mixed_ssa_medicare_all_smi,2036,EDU-7,0,-4.205,-4.205
 mixed_ssa_medicare_all_smi,2036,EDU-8,0,2.124,2.124
-mixed_ssa_medicare_all_smi,2036,CLI-1,0,67.229,67.229
+mixed_ssa_medicare_all_smi,2036,CLI-1,0,67.231,67.231
 mixed_ssa_medicare_all_smi,2036,CLI-3,0,2.195,2.195
 mixed_ssa_medicare_all_smi,2036,CLI-5,0,26.896,26.896
 mixed_ssa_medicare_all_smi,2036,CLI-7,0,8.639,8.639
@@ -31890,7 +31890,7 @@ mixed_ssa_medicare_all_smi,2036,MR6,-15.631,0,15.631
 mixed_ssa_medicare_all_smi,2036,CXP,-3.121,0,3.121
 mixed_ssa_medicare_all_smi,2036,IMM-EV,3.503,0,-3.503
 mixed_ssa_medicare_all_smi,2036,IF1T,-0.418,0,0.418
-mixed_ssa_medicare_all_smi,2036,C3A,2.448,0,-2.448
+mixed_ssa_medicare_all_smi,2036,C3A,2.423,0,-2.423
 mixed_ssa_medicare_all_smi,2036,CXA,-0.592,0,0.592
 mixed_ssa_medicare_all_smi,2036,HCU,664.256,0,-664.256
 mixed_ssa_medicare_all_smi,2036,HCW,-279.006,0,279.006
@@ -31967,7 +31967,7 @@ mixed_ssa_medicare_all_smi,2037,EDU-4,0,3.416,3.416
 mixed_ssa_medicare_all_smi,2037,EDU-5,0,23.218,23.218
 mixed_ssa_medicare_all_smi,2037,EDU-7,0,-4.364,-4.364
 mixed_ssa_medicare_all_smi,2037,EDU-8,0,2.204,2.204
-mixed_ssa_medicare_all_smi,2037,CLI-1,0,60.917,60.917
+mixed_ssa_medicare_all_smi,2037,CLI-1,0,60.919,60.919
 mixed_ssa_medicare_all_smi,2037,CLI-3,0,2.278,2.278
 mixed_ssa_medicare_all_smi,2037,CLI-5,0,28.888,28.888
 mixed_ssa_medicare_all_smi,2037,CLI-7,0,8.829,8.829
@@ -32121,7 +32121,7 @@ mixed_ssa_medicare_all_smi,2038,EDU-4,0,3.545,3.545
 mixed_ssa_medicare_all_smi,2038,EDU-5,0,23.748,23.748
 mixed_ssa_medicare_all_smi,2038,EDU-7,0,-4.528,-4.528
 mixed_ssa_medicare_all_smi,2038,EDU-8,0,2.287,2.287
-mixed_ssa_medicare_all_smi,2038,CLI-1,0,69.631,69.631
+mixed_ssa_medicare_all_smi,2038,CLI-1,0,69.562,69.562
 mixed_ssa_medicare_all_smi,2038,CLI-3,0,2.364,2.364
 mixed_ssa_medicare_all_smi,2038,CLI-5,0,35.102,35.102
 mixed_ssa_medicare_all_smi,2038,CLI-7,0,9.023,9.023
@@ -32239,7 +32239,7 @@ mixed_ssa_medicare_all_smi,2038,"Settlement S13: Limits on itemized deductions b
 mixed_ssa_medicare_all_smi,2038,"Settlement S14: An AGI surtax of 2 points above $100K/$200K (G19 B's step, kept in G24 B), from FY2037",176.4429,0,-176.4429
 mixed_ssa_medicare_all_smi,2038,"Settlement S15: A broad VAT at 2.88% from FY2035 (two-year phase-in), net of the income and payroll offset",241.5075,0,-241.5075
 mixed_ssa_medicare_all_smi,2038,"Settlement S16: The VAT rebate, $150 an adult a point (2040 dollars), phased out over $60-80K / $120-160K of AGI (G30)",0,68.4768,68.4768
-mixed_ssa_medicare_all_smi,2038,Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,0,-8.714,-8.714
+mixed_ssa_medicare_all_smi,2038,Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,0,-8.643,-8.643
 mixed_ssa_medicare_all_smi,2038,Settlement S18: The health contribution's exemption moved to 200%-300% of poverty (D3),-24.7746,0,24.7746
 mixed_ssa_medicare_all_smi,2038,Settlement S19: The worker transition credit extended to working Medicare enrollees (narrow C2),0,18.4977,18.4977
 mixed_ssa_medicare_all_smi,2038,"Settlement S20: The VAT's price step: outlays indexed to prices (Social Security, other indexed mandatory spending, the plan's CPI rows) rise once by the 2.88% rate",0,111.5267,111.5267
@@ -32275,7 +32275,7 @@ mixed_ssa_medicare_all_smi,2039,EDU-4,0,3.679,3.679
 mixed_ssa_medicare_all_smi,2039,EDU-5,0,24.298,24.298
 mixed_ssa_medicare_all_smi,2039,EDU-7,0,-4.699,-4.699
 mixed_ssa_medicare_all_smi,2039,EDU-8,0,2.373,2.373
-mixed_ssa_medicare_all_smi,2039,CLI-1,0,71.32,71.32
+mixed_ssa_medicare_all_smi,2039,CLI-1,0,71.321,71.321
 mixed_ssa_medicare_all_smi,2039,CLI-3,0,2.453,2.453
 mixed_ssa_medicare_all_smi,2039,CLI-5,0,35.946,35.946
 mixed_ssa_medicare_all_smi,2039,CLI-7,0,9.222,9.222
@@ -32391,7 +32391,7 @@ mixed_ssa_medicare_all_smi,2039,"Settlement S13: Limits on itemized deductions b
 mixed_ssa_medicare_all_smi,2039,"Settlement S14: An AGI surtax of 2 points above $100K/$200K (G19 B's step, kept in G24 B), from FY2037",183.0864,0,-183.0864
 mixed_ssa_medicare_all_smi,2039,"Settlement S15: A broad VAT at 2.88% from FY2035 (two-year phase-in), net of the income and payroll offset",250.6009,0,-250.6009
 mixed_ssa_medicare_all_smi,2039,"Settlement S16: The VAT rebate, $150 an adult a point (2040 dollars), phased out over $60-80K / $120-160K of AGI (G30)",0,71.0551,71.0551
-mixed_ssa_medicare_all_smi,2039,Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,0,-10.403,-10.403
+mixed_ssa_medicare_all_smi,2039,Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,0,-10.402,-10.402
 mixed_ssa_medicare_all_smi,2039,Settlement S18: The health contribution's exemption moved to 200%-300% of poverty (D3),-25.7073,0,25.7073
 mixed_ssa_medicare_all_smi,2039,Settlement S19: The worker transition credit extended to working Medicare enrollees (narrow C2),0,20.1515,20.1515
 mixed_ssa_medicare_all_smi,2039,"Settlement S20: The VAT's price step: outlays indexed to prices (Social Security, other indexed mandatory spending, the plan's CPI rows) rise once by the 2.88% rate",0,115.726,115.726
@@ -34909,7 +34909,7 @@ mixed_reserve_corridor,2030,EDU-4,0,1.318,1.318
 mixed_reserve_corridor,2030,EDU-5,0,6.619,6.619
 mixed_reserve_corridor,2030,EDU-7,0,-3.366,-3.366
 mixed_reserve_corridor,2030,EDU-8,0,1.7,1.7
-mixed_reserve_corridor,2030,CLI-1,0,85.999,85.999
+mixed_reserve_corridor,2030,CLI-1,0,86.0,86.0
 mixed_reserve_corridor,2030,CLI-3,0,0.878,0.878
 mixed_reserve_corridor,2030,CLI-5,0,20.83,20.83
 mixed_reserve_corridor,2030,CLI-7,0,3.791,3.791
@@ -35030,7 +35030,7 @@ mixed_reserve_corridor,2031,EDU-4,0,2.736,2.736
 mixed_reserve_corridor,2031,EDU-5,0,13.529,13.529
 mixed_reserve_corridor,2031,EDU-7,0,-3.494,-3.494
 mixed_reserve_corridor,2031,EDU-8,0,1.764,1.764
-mixed_reserve_corridor,2031,CLI-1,0,97.402,97.402
+mixed_reserve_corridor,2031,CLI-1,0,97.403,97.403
 mixed_reserve_corridor,2031,CLI-3,0,1.824,1.824
 mixed_reserve_corridor,2031,CLI-5,0,19.309,19.309
 mixed_reserve_corridor,2031,CLI-7,0,5.811,5.811
@@ -35166,7 +35166,7 @@ mixed_reserve_corridor,2032,EDU-4,0,2.839,2.839
 mixed_reserve_corridor,2032,EDU-5,0,20.758,20.758
 mixed_reserve_corridor,2032,EDU-7,0,-3.626,-3.626
 mixed_reserve_corridor,2032,EDU-8,0,1.831,1.831
-mixed_reserve_corridor,2032,CLI-1,0,108.946,108.946
+mixed_reserve_corridor,2032,CLI-1,0,108.947,108.947
 mixed_reserve_corridor,2032,CLI-3,0,1.892,1.892
 mixed_reserve_corridor,2032,CLI-5,0,27.397,27.397
 mixed_reserve_corridor,2032,CLI-7,0,7.919,7.919
@@ -35244,8 +35244,8 @@ mixed_reserve_corridor,2032,MR6,-6.292,0,6.292
 mixed_reserve_corridor,2032,CXP,-2.719,0,2.719
 mixed_reserve_corridor,2032,IMM-EV,0.791,0,-0.791
 mixed_reserve_corridor,2032,IF1T,-0.378,0,0.378
-mixed_reserve_corridor,2032,C3A,11.33,0,-11.33
-mixed_reserve_corridor,2032,CXA,-2.752,0,2.752
+mixed_reserve_corridor,2032,C3A,11.349,0,-11.349
+mixed_reserve_corridor,2032,CXA,-2.755,0,2.755
 mixed_reserve_corridor,2032,HCU,267.642,0,-267.642
 mixed_reserve_corridor,2032,HEC,140.417,0,-140.417
 mixed_reserve_corridor,2032,HEX,-43.865,0,43.865
@@ -35304,7 +35304,7 @@ mixed_reserve_corridor,2033,EDU-4,0,2.946,2.946
 mixed_reserve_corridor,2033,EDU-5,0,21.228,21.228
 mixed_reserve_corridor,2033,EDU-7,0,-3.762,-3.762
 mixed_reserve_corridor,2033,EDU-8,0,1.9,1.9
-mixed_reserve_corridor,2033,CLI-1,0,114.576,114.576
+mixed_reserve_corridor,2033,CLI-1,0,114.578,114.578
 mixed_reserve_corridor,2033,CLI-3,0,1.964,1.964
 mixed_reserve_corridor,2033,CLI-5,0,30.124,30.124
 mixed_reserve_corridor,2033,CLI-7,0,8.093,8.093
@@ -35383,8 +35383,8 @@ mixed_reserve_corridor,2033,MR6,-8.401,0,8.401
 mixed_reserve_corridor,2033,CXP,-3.35,0,3.35
 mixed_reserve_corridor,2033,IMM-EV,1.601,0,-1.601
 mixed_reserve_corridor,2033,IF1T,-0.388,0,0.388
-mixed_reserve_corridor,2033,C3A,11.251,0,-11.251
-mixed_reserve_corridor,2033,CXA,-2.732,0,2.732
+mixed_reserve_corridor,2033,C3A,11.27,0,-11.27
+mixed_reserve_corridor,2033,CXA,-2.735,0,2.735
 mixed_reserve_corridor,2033,HCU,329.203,0,-329.203
 mixed_reserve_corridor,2033,HEC,453.719,0,-453.719
 mixed_reserve_corridor,2033,HEX,-141.725,0,141.725
@@ -35445,7 +35445,7 @@ mixed_reserve_corridor,2034,EDU-4,0,3.057,3.057
 mixed_reserve_corridor,2034,EDU-5,0,21.708,21.708
 mixed_reserve_corridor,2034,EDU-7,0,-3.904,-3.904
 mixed_reserve_corridor,2034,EDU-8,0,1.972,1.972
-mixed_reserve_corridor,2034,CLI-1,0,120.21,120.21
+mixed_reserve_corridor,2034,CLI-1,0,120.212,120.212
 mixed_reserve_corridor,2034,CLI-3,0,2.038,2.038
 mixed_reserve_corridor,2034,CLI-5,0,32.2,32.2
 mixed_reserve_corridor,2034,CLI-7,0,8.271,8.271
@@ -35523,8 +35523,8 @@ mixed_reserve_corridor,2034,MR6,-10.653,0,10.653
 mixed_reserve_corridor,2034,CXP,-3.49,0,3.49
 mixed_reserve_corridor,2034,IMM-EV,2.512,0,-2.512
 mixed_reserve_corridor,2034,IF1T,-0.398,0,0.398
-mixed_reserve_corridor,2034,C3A,9.873,0,-9.873
-mixed_reserve_corridor,2034,CXA,-2.397,0,2.397
+mixed_reserve_corridor,2034,C3A,9.879,0,-9.879
+mixed_reserve_corridor,2034,CXA,-2.399,0,2.399
 mixed_reserve_corridor,2034,HCU,412.844,0,-412.844
 mixed_reserve_corridor,2034,HEC,904.308,0,-904.308
 mixed_reserve_corridor,2034,HEX,-282.469,0,282.469
@@ -35586,7 +35586,7 @@ mixed_reserve_corridor,2035,EDU-4,0,3.172,3.172
 mixed_reserve_corridor,2035,EDU-5,0,22.198,22.198
 mixed_reserve_corridor,2035,EDU-7,0,-4.052,-4.052
 mixed_reserve_corridor,2035,EDU-8,0,2.046,2.046
-mixed_reserve_corridor,2035,CLI-1,0,74.767,74.767
+mixed_reserve_corridor,2035,CLI-1,0,74.758,74.758
 mixed_reserve_corridor,2035,CLI-3,0,2.115,2.115
 mixed_reserve_corridor,2035,CLI-5,0,25.224,25.224
 mixed_reserve_corridor,2035,CLI-7,0,8.453,8.453
@@ -35664,8 +35664,8 @@ mixed_reserve_corridor,2035,MR6,-13.048,0,13.048
 mixed_reserve_corridor,2035,CXP,-3.384,0,3.384
 mixed_reserve_corridor,2035,IMM-EV,3.373,0,-3.373
 mixed_reserve_corridor,2035,IF1T,-0.408,0,0.408
-mixed_reserve_corridor,2035,C3A,7.097,0,-7.097
-mixed_reserve_corridor,2035,CXA,-1.726,0,1.726
+mixed_reserve_corridor,2035,C3A,7.079,0,-7.079
+mixed_reserve_corridor,2035,CXA,-1.718,0,1.718
 mixed_reserve_corridor,2035,HCU,591.785,0,-591.785
 mixed_reserve_corridor,2035,HCW,-201.204,0,201.204
 mixed_reserve_corridor,2035,HCA,-32.952,0,32.952
@@ -35740,7 +35740,7 @@ mixed_reserve_corridor,2036,EDU-4,0,3.292,3.292
 mixed_reserve_corridor,2036,EDU-5,0,22.698,22.698
 mixed_reserve_corridor,2036,EDU-7,0,-4.205,-4.205
 mixed_reserve_corridor,2036,EDU-8,0,2.124,2.124
-mixed_reserve_corridor,2036,CLI-1,0,67.229,67.229
+mixed_reserve_corridor,2036,CLI-1,0,67.231,67.231
 mixed_reserve_corridor,2036,CLI-3,0,2.195,2.195
 mixed_reserve_corridor,2036,CLI-5,0,26.896,26.896
 mixed_reserve_corridor,2036,CLI-7,0,8.639,8.639
@@ -35814,7 +35814,7 @@ mixed_reserve_corridor,2036,MR6,-15.631,0,15.631
 mixed_reserve_corridor,2036,CXP,-3.121,0,3.121
 mixed_reserve_corridor,2036,IMM-EV,3.503,0,-3.503
 mixed_reserve_corridor,2036,IF1T,-0.418,0,0.418
-mixed_reserve_corridor,2036,C3A,2.448,0,-2.448
+mixed_reserve_corridor,2036,C3A,2.423,0,-2.423
 mixed_reserve_corridor,2036,CXA,-0.592,0,0.592
 mixed_reserve_corridor,2036,HCU,664.256,0,-664.256
 mixed_reserve_corridor,2036,HCW,-279.006,0,279.006
@@ -35891,7 +35891,7 @@ mixed_reserve_corridor,2037,EDU-4,0,3.416,3.416
 mixed_reserve_corridor,2037,EDU-5,0,23.218,23.218
 mixed_reserve_corridor,2037,EDU-7,0,-4.364,-4.364
 mixed_reserve_corridor,2037,EDU-8,0,2.204,2.204
-mixed_reserve_corridor,2037,CLI-1,0,60.917,60.917
+mixed_reserve_corridor,2037,CLI-1,0,60.919,60.919
 mixed_reserve_corridor,2037,CLI-3,0,2.278,2.278
 mixed_reserve_corridor,2037,CLI-5,0,28.888,28.888
 mixed_reserve_corridor,2037,CLI-7,0,8.829,8.829
@@ -36045,7 +36045,7 @@ mixed_reserve_corridor,2038,EDU-4,0,3.545,3.545
 mixed_reserve_corridor,2038,EDU-5,0,23.748,23.748
 mixed_reserve_corridor,2038,EDU-7,0,-4.528,-4.528
 mixed_reserve_corridor,2038,EDU-8,0,2.287,2.287
-mixed_reserve_corridor,2038,CLI-1,0,69.631,69.631
+mixed_reserve_corridor,2038,CLI-1,0,69.562,69.562
 mixed_reserve_corridor,2038,CLI-3,0,2.364,2.364
 mixed_reserve_corridor,2038,CLI-5,0,35.102,35.102
 mixed_reserve_corridor,2038,CLI-7,0,9.023,9.023
@@ -36163,7 +36163,7 @@ mixed_reserve_corridor,2038,"Settlement S13: Limits on itemized deductions beyon
 mixed_reserve_corridor,2038,"Settlement S14: An AGI surtax of 2 points above $100K/$200K (G19 B's step, kept in G24 B), from FY2037",176.4429,0,-176.4429
 mixed_reserve_corridor,2038,"Settlement S15: A broad VAT at 2.88% from FY2035 (two-year phase-in), net of the income and payroll offset",241.5075,0,-241.5075
 mixed_reserve_corridor,2038,"Settlement S16: The VAT rebate, $150 an adult a point (2040 dollars), phased out over $60-80K / $120-160K of AGI (G30)",0,68.4768,68.4768
-mixed_reserve_corridor,2038,Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,0,-8.714,-8.714
+mixed_reserve_corridor,2038,Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,0,-8.643,-8.643
 mixed_reserve_corridor,2038,Settlement S18: The health contribution's exemption moved to 200%-300% of poverty (D3),-24.7746,0,24.7746
 mixed_reserve_corridor,2038,Settlement S19: The worker transition credit extended to working Medicare enrollees (narrow C2),0,18.4977,18.4977
 mixed_reserve_corridor,2038,"Settlement S20: The VAT's price step: outlays indexed to prices (Social Security, other indexed mandatory spending, the plan's CPI rows) rise once by the 2.88% rate",0,111.5267,111.5267
@@ -36199,7 +36199,7 @@ mixed_reserve_corridor,2039,EDU-4,0,3.679,3.679
 mixed_reserve_corridor,2039,EDU-5,0,24.298,24.298
 mixed_reserve_corridor,2039,EDU-7,0,-4.699,-4.699
 mixed_reserve_corridor,2039,EDU-8,0,2.373,2.373
-mixed_reserve_corridor,2039,CLI-1,0,71.32,71.32
+mixed_reserve_corridor,2039,CLI-1,0,71.321,71.321
 mixed_reserve_corridor,2039,CLI-3,0,2.453,2.453
 mixed_reserve_corridor,2039,CLI-5,0,35.946,35.946
 mixed_reserve_corridor,2039,CLI-7,0,9.222,9.222
@@ -36315,7 +36315,7 @@ mixed_reserve_corridor,2039,"Settlement S13: Limits on itemized deductions beyon
 mixed_reserve_corridor,2039,"Settlement S14: An AGI surtax of 2 points above $100K/$200K (G19 B's step, kept in G24 B), from FY2037",183.0864,0,-183.0864
 mixed_reserve_corridor,2039,"Settlement S15: A broad VAT at 2.88% from FY2035 (two-year phase-in), net of the income and payroll offset",250.6009,0,-250.6009
 mixed_reserve_corridor,2039,"Settlement S16: The VAT rebate, $150 an adult a point (2040 dollars), phased out over $60-80K / $120-160K of AGI (G30)",0,71.0551,71.0551
-mixed_reserve_corridor,2039,Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,0,-10.403,-10.403
+mixed_reserve_corridor,2039,Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,0,-10.402,-10.402
 mixed_reserve_corridor,2039,Settlement S18: The health contribution's exemption moved to 200%-300% of poverty (D3),-25.7073,0,25.7073
 mixed_reserve_corridor,2039,Settlement S19: The worker transition credit extended to working Medicare enrollees (narrow C2),0,20.1515,20.1515
 mixed_reserve_corridor,2039,"Settlement S20: The VAT's price step: outlays indexed to prices (Social Security, other indexed mandatory spending, the plan's CPI rows) rise once by the 2.88% rate",0,115.726,115.726
@@ -38833,7 +38833,7 @@ mixed_corridor_downside,2030,EDU-4,0,1.318,1.318
 mixed_corridor_downside,2030,EDU-5,0,6.619,6.619
 mixed_corridor_downside,2030,EDU-7,0,-3.366,-3.366
 mixed_corridor_downside,2030,EDU-8,0,1.7,1.7
-mixed_corridor_downside,2030,CLI-1,0,85.999,85.999
+mixed_corridor_downside,2030,CLI-1,0,86.0,86.0
 mixed_corridor_downside,2030,CLI-3,0,0.878,0.878
 mixed_corridor_downside,2030,CLI-5,0,20.83,20.83
 mixed_corridor_downside,2030,CLI-7,0,3.791,3.791
@@ -38955,7 +38955,7 @@ mixed_corridor_downside,2031,EDU-4,0,2.736,2.736
 mixed_corridor_downside,2031,EDU-5,0,13.529,13.529
 mixed_corridor_downside,2031,EDU-7,0,-3.494,-3.494
 mixed_corridor_downside,2031,EDU-8,0,1.764,1.764
-mixed_corridor_downside,2031,CLI-1,0,97.402,97.402
+mixed_corridor_downside,2031,CLI-1,0,97.403,97.403
 mixed_corridor_downside,2031,CLI-3,0,1.824,1.824
 mixed_corridor_downside,2031,CLI-5,0,19.309,19.309
 mixed_corridor_downside,2031,CLI-7,0,5.811,5.811
@@ -39092,7 +39092,7 @@ mixed_corridor_downside,2032,EDU-4,0,2.839,2.839
 mixed_corridor_downside,2032,EDU-5,0,20.758,20.758
 mixed_corridor_downside,2032,EDU-7,0,-3.626,-3.626
 mixed_corridor_downside,2032,EDU-8,0,1.831,1.831
-mixed_corridor_downside,2032,CLI-1,0,108.946,108.946
+mixed_corridor_downside,2032,CLI-1,0,108.947,108.947
 mixed_corridor_downside,2032,CLI-3,0,1.892,1.892
 mixed_corridor_downside,2032,CLI-5,0,27.397,27.397
 mixed_corridor_downside,2032,CLI-7,0,7.919,7.919
@@ -39170,8 +39170,8 @@ mixed_corridor_downside,2032,MR6,-6.292,0,6.292
 mixed_corridor_downside,2032,CXP,-2.719,0,2.719
 mixed_corridor_downside,2032,IMM-EV,0.791,0,-0.791
 mixed_corridor_downside,2032,IF1T,-0.378,0,0.378
-mixed_corridor_downside,2032,C3A,11.33,0,-11.33
-mixed_corridor_downside,2032,CXA,-2.752,0,2.752
+mixed_corridor_downside,2032,C3A,11.349,0,-11.349
+mixed_corridor_downside,2032,CXA,-2.755,0,2.755
 mixed_corridor_downside,2032,HCU,267.642,0,-267.642
 mixed_corridor_downside,2032,HEC,140.417,0,-140.417
 mixed_corridor_downside,2032,HEX,-43.865,0,43.865
@@ -39231,7 +39231,7 @@ mixed_corridor_downside,2033,EDU-4,0,2.946,2.946
 mixed_corridor_downside,2033,EDU-5,0,21.228,21.228
 mixed_corridor_downside,2033,EDU-7,0,-3.762,-3.762
 mixed_corridor_downside,2033,EDU-8,0,1.9,1.9
-mixed_corridor_downside,2033,CLI-1,0,114.576,114.576
+mixed_corridor_downside,2033,CLI-1,0,114.578,114.578
 mixed_corridor_downside,2033,CLI-3,0,1.964,1.964
 mixed_corridor_downside,2033,CLI-5,0,30.124,30.124
 mixed_corridor_downside,2033,CLI-7,0,8.093,8.093
@@ -39310,8 +39310,8 @@ mixed_corridor_downside,2033,MR6,-8.401,0,8.401
 mixed_corridor_downside,2033,CXP,-3.35,0,3.35
 mixed_corridor_downside,2033,IMM-EV,1.601,0,-1.601
 mixed_corridor_downside,2033,IF1T,-0.388,0,0.388
-mixed_corridor_downside,2033,C3A,11.251,0,-11.251
-mixed_corridor_downside,2033,CXA,-2.732,0,2.732
+mixed_corridor_downside,2033,C3A,11.27,0,-11.27
+mixed_corridor_downside,2033,CXA,-2.735,0,2.735
 mixed_corridor_downside,2033,HCU,329.203,0,-329.203
 mixed_corridor_downside,2033,HEC,453.719,0,-453.719
 mixed_corridor_downside,2033,HEX,-141.725,0,141.725
@@ -39373,7 +39373,7 @@ mixed_corridor_downside,2034,EDU-4,0,3.057,3.057
 mixed_corridor_downside,2034,EDU-5,0,21.708,21.708
 mixed_corridor_downside,2034,EDU-7,0,-3.904,-3.904
 mixed_corridor_downside,2034,EDU-8,0,1.972,1.972
-mixed_corridor_downside,2034,CLI-1,0,120.21,120.21
+mixed_corridor_downside,2034,CLI-1,0,120.212,120.212
 mixed_corridor_downside,2034,CLI-3,0,2.038,2.038
 mixed_corridor_downside,2034,CLI-5,0,32.2,32.2
 mixed_corridor_downside,2034,CLI-7,0,8.271,8.271
@@ -39451,8 +39451,8 @@ mixed_corridor_downside,2034,MR6,-10.653,0,10.653
 mixed_corridor_downside,2034,CXP,-3.49,0,3.49
 mixed_corridor_downside,2034,IMM-EV,2.512,0,-2.512
 mixed_corridor_downside,2034,IF1T,-0.398,0,0.398
-mixed_corridor_downside,2034,C3A,9.873,0,-9.873
-mixed_corridor_downside,2034,CXA,-2.397,0,2.397
+mixed_corridor_downside,2034,C3A,9.879,0,-9.879
+mixed_corridor_downside,2034,CXA,-2.399,0,2.399
 mixed_corridor_downside,2034,HCU,412.844,0,-412.844
 mixed_corridor_downside,2034,HEC,904.308,0,-904.308
 mixed_corridor_downside,2034,HEX,-282.469,0,282.469
@@ -39515,7 +39515,7 @@ mixed_corridor_downside,2035,EDU-4,0,3.172,3.172
 mixed_corridor_downside,2035,EDU-5,0,22.198,22.198
 mixed_corridor_downside,2035,EDU-7,0,-4.052,-4.052
 mixed_corridor_downside,2035,EDU-8,0,2.046,2.046
-mixed_corridor_downside,2035,CLI-1,0,74.767,74.767
+mixed_corridor_downside,2035,CLI-1,0,74.758,74.758
 mixed_corridor_downside,2035,CLI-3,0,2.115,2.115
 mixed_corridor_downside,2035,CLI-5,0,25.224,25.224
 mixed_corridor_downside,2035,CLI-7,0,8.453,8.453
@@ -39593,8 +39593,8 @@ mixed_corridor_downside,2035,MR6,-13.048,0,13.048
 mixed_corridor_downside,2035,CXP,-3.384,0,3.384
 mixed_corridor_downside,2035,IMM-EV,3.373,0,-3.373
 mixed_corridor_downside,2035,IF1T,-0.408,0,0.408
-mixed_corridor_downside,2035,C3A,7.097,0,-7.097
-mixed_corridor_downside,2035,CXA,-1.726,0,1.726
+mixed_corridor_downside,2035,C3A,7.079,0,-7.079
+mixed_corridor_downside,2035,CXA,-1.718,0,1.718
 mixed_corridor_downside,2035,HCU,591.785,0,-591.785
 mixed_corridor_downside,2035,HCW,-201.204,0,201.204
 mixed_corridor_downside,2035,HCA,-32.952,0,32.952
@@ -39670,7 +39670,7 @@ mixed_corridor_downside,2036,EDU-4,0,3.292,3.292
 mixed_corridor_downside,2036,EDU-5,0,22.698,22.698
 mixed_corridor_downside,2036,EDU-7,0,-4.205,-4.205
 mixed_corridor_downside,2036,EDU-8,0,2.124,2.124
-mixed_corridor_downside,2036,CLI-1,0,67.229,67.229
+mixed_corridor_downside,2036,CLI-1,0,67.231,67.231
 mixed_corridor_downside,2036,CLI-3,0,2.195,2.195
 mixed_corridor_downside,2036,CLI-5,0,26.896,26.896
 mixed_corridor_downside,2036,CLI-7,0,8.639,8.639
@@ -39744,7 +39744,7 @@ mixed_corridor_downside,2036,MR6,-15.631,0,15.631
 mixed_corridor_downside,2036,CXP,-3.121,0,3.121
 mixed_corridor_downside,2036,IMM-EV,3.503,0,-3.503
 mixed_corridor_downside,2036,IF1T,-0.418,0,0.418
-mixed_corridor_downside,2036,C3A,2.448,0,-2.448
+mixed_corridor_downside,2036,C3A,2.423,0,-2.423
 mixed_corridor_downside,2036,CXA,-0.592,0,0.592
 mixed_corridor_downside,2036,HCU,664.256,0,-664.256
 mixed_corridor_downside,2036,HCW,-279.006,0,279.006
@@ -39822,7 +39822,7 @@ mixed_corridor_downside,2037,EDU-4,0,3.416,3.416
 mixed_corridor_downside,2037,EDU-5,0,23.218,23.218
 mixed_corridor_downside,2037,EDU-7,0,-4.364,-4.364
 mixed_corridor_downside,2037,EDU-8,0,2.204,2.204
-mixed_corridor_downside,2037,CLI-1,0,60.917,60.917
+mixed_corridor_downside,2037,CLI-1,0,60.919,60.919
 mixed_corridor_downside,2037,CLI-3,0,2.278,2.278
 mixed_corridor_downside,2037,CLI-5,0,28.888,28.888
 mixed_corridor_downside,2037,CLI-7,0,8.829,8.829
@@ -39977,7 +39977,7 @@ mixed_corridor_downside,2038,EDU-4,0,3.545,3.545
 mixed_corridor_downside,2038,EDU-5,0,23.748,23.748
 mixed_corridor_downside,2038,EDU-7,0,-4.528,-4.528
 mixed_corridor_downside,2038,EDU-8,0,2.287,2.287
-mixed_corridor_downside,2038,CLI-1,0,69.631,69.631
+mixed_corridor_downside,2038,CLI-1,0,69.562,69.562
 mixed_corridor_downside,2038,CLI-3,0,2.364,2.364
 mixed_corridor_downside,2038,CLI-5,0,35.102,35.102
 mixed_corridor_downside,2038,CLI-7,0,9.023,9.023
@@ -40095,7 +40095,7 @@ mixed_corridor_downside,2038,"Settlement S13: Limits on itemized deductions beyo
 mixed_corridor_downside,2038,"Settlement S14: An AGI surtax of 2 points above $100K/$200K (G19 B's step, kept in G24 B), from FY2037",176.4429,0,-176.4429
 mixed_corridor_downside,2038,"Settlement S15: A broad VAT at 2.88% from FY2035 (two-year phase-in), net of the income and payroll offset",241.5075,0,-241.5075
 mixed_corridor_downside,2038,"Settlement S16: The VAT rebate, $150 an adult a point (2040 dollars), phased out over $60-80K / $120-160K of AGI (G30)",0,68.4768,68.4768
-mixed_corridor_downside,2038,Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,0,-8.714,-8.714
+mixed_corridor_downside,2038,Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,0,-8.643,-8.643
 mixed_corridor_downside,2038,Settlement S18: The health contribution's exemption moved to 200%-300% of poverty (D3),-24.7746,0,24.7746
 mixed_corridor_downside,2038,Settlement S19: The worker transition credit extended to working Medicare enrollees (narrow C2),0,18.4977,18.4977
 mixed_corridor_downside,2038,"Settlement S20: The VAT's price step: outlays indexed to prices (Social Security, other indexed mandatory spending, the plan's CPI rows) rise once by the 2.88% rate",0,111.5267,111.5267
@@ -40132,7 +40132,7 @@ mixed_corridor_downside,2039,EDU-4,0,3.679,3.679
 mixed_corridor_downside,2039,EDU-5,0,24.298,24.298
 mixed_corridor_downside,2039,EDU-7,0,-4.699,-4.699
 mixed_corridor_downside,2039,EDU-8,0,2.373,2.373
-mixed_corridor_downside,2039,CLI-1,0,71.32,71.32
+mixed_corridor_downside,2039,CLI-1,0,71.321,71.321
 mixed_corridor_downside,2039,CLI-3,0,2.453,2.453
 mixed_corridor_downside,2039,CLI-5,0,35.946,35.946
 mixed_corridor_downside,2039,CLI-7,0,9.222,9.222
@@ -40248,7 +40248,7 @@ mixed_corridor_downside,2039,"Settlement S13: Limits on itemized deductions beyo
 mixed_corridor_downside,2039,"Settlement S14: An AGI surtax of 2 points above $100K/$200K (G19 B's step, kept in G24 B), from FY2037",183.0864,0,-183.0864
 mixed_corridor_downside,2039,"Settlement S15: A broad VAT at 2.88% from FY2035 (two-year phase-in), net of the income and payroll offset",250.6009,0,-250.6009
 mixed_corridor_downside,2039,"Settlement S16: The VAT rebate, $150 an adult a point (2040 dollars), phased out over $60-80K / $120-160K of AGI (G30)",0,71.0551,71.0551
-mixed_corridor_downside,2039,Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,0,-10.403,-10.403
+mixed_corridor_downside,2039,Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,0,-10.402,-10.402
 mixed_corridor_downside,2039,Settlement S18: The health contribution's exemption moved to 200%-300% of poverty (D3),-25.7073,0,25.7073
 mixed_corridor_downside,2039,Settlement S19: The worker transition credit extended to working Medicare enrollees (narrow C2),0,20.1515,20.1515
 mixed_corridor_downside,2039,"Settlement S20: The VAT's price step: outlays indexed to prices (Social Security, other indexed mandatory spending, the plan's CPI rows) rise once by the 2.88% rate",0,115.726,115.726
@@ -42784,7 +42784,7 @@ mixed_legacy_education_floor,2030,EDU-4,0,1.318,1.318
 mixed_legacy_education_floor,2030,EDU-5,0,6.619,6.619
 mixed_legacy_education_floor,2030,EDU-7,0,-3.366,-3.366
 mixed_legacy_education_floor,2030,EDU-8,0,1.7,1.7
-mixed_legacy_education_floor,2030,CLI-1,0,85.999,85.999
+mixed_legacy_education_floor,2030,CLI-1,0,86.0,86.0
 mixed_legacy_education_floor,2030,CLI-3,0,0.878,0.878
 mixed_legacy_education_floor,2030,CLI-5,0,20.83,20.83
 mixed_legacy_education_floor,2030,CLI-7,0,3.791,3.791
@@ -42905,7 +42905,7 @@ mixed_legacy_education_floor,2031,EDU-4,0,2.736,2.736
 mixed_legacy_education_floor,2031,EDU-5,0,13.529,13.529
 mixed_legacy_education_floor,2031,EDU-7,0,-3.494,-3.494
 mixed_legacy_education_floor,2031,EDU-8,0,1.764,1.764
-mixed_legacy_education_floor,2031,CLI-1,0,97.402,97.402
+mixed_legacy_education_floor,2031,CLI-1,0,97.403,97.403
 mixed_legacy_education_floor,2031,CLI-3,0,1.824,1.824
 mixed_legacy_education_floor,2031,CLI-5,0,19.309,19.309
 mixed_legacy_education_floor,2031,CLI-7,0,5.811,5.811
@@ -43041,7 +43041,7 @@ mixed_legacy_education_floor,2032,EDU-4,0,2.839,2.839
 mixed_legacy_education_floor,2032,EDU-5,0,20.758,20.758
 mixed_legacy_education_floor,2032,EDU-7,0,-3.626,-3.626
 mixed_legacy_education_floor,2032,EDU-8,0,1.831,1.831
-mixed_legacy_education_floor,2032,CLI-1,0,108.946,108.946
+mixed_legacy_education_floor,2032,CLI-1,0,108.947,108.947
 mixed_legacy_education_floor,2032,CLI-3,0,1.892,1.892
 mixed_legacy_education_floor,2032,CLI-5,0,27.397,27.397
 mixed_legacy_education_floor,2032,CLI-7,0,7.919,7.919
@@ -43119,8 +43119,8 @@ mixed_legacy_education_floor,2032,MR6,-6.292,0,6.292
 mixed_legacy_education_floor,2032,CXP,-2.719,0,2.719
 mixed_legacy_education_floor,2032,IMM-EV,0.791,0,-0.791
 mixed_legacy_education_floor,2032,IF1T,-0.378,0,0.378
-mixed_legacy_education_floor,2032,C3A,11.33,0,-11.33
-mixed_legacy_education_floor,2032,CXA,-2.752,0,2.752
+mixed_legacy_education_floor,2032,C3A,11.349,0,-11.349
+mixed_legacy_education_floor,2032,CXA,-2.755,0,2.755
 mixed_legacy_education_floor,2032,HCU,267.642,0,-267.642
 mixed_legacy_education_floor,2032,HEC,140.417,0,-140.417
 mixed_legacy_education_floor,2032,HEX,-43.865,0,43.865
@@ -43179,7 +43179,7 @@ mixed_legacy_education_floor,2033,EDU-4,0,2.946,2.946
 mixed_legacy_education_floor,2033,EDU-5,0,21.228,21.228
 mixed_legacy_education_floor,2033,EDU-7,0,-3.762,-3.762
 mixed_legacy_education_floor,2033,EDU-8,0,1.9,1.9
-mixed_legacy_education_floor,2033,CLI-1,0,114.576,114.576
+mixed_legacy_education_floor,2033,CLI-1,0,114.578,114.578
 mixed_legacy_education_floor,2033,CLI-3,0,1.964,1.964
 mixed_legacy_education_floor,2033,CLI-5,0,30.124,30.124
 mixed_legacy_education_floor,2033,CLI-7,0,8.093,8.093
@@ -43258,8 +43258,8 @@ mixed_legacy_education_floor,2033,MR6,-8.401,0,8.401
 mixed_legacy_education_floor,2033,CXP,-3.35,0,3.35
 mixed_legacy_education_floor,2033,IMM-EV,1.601,0,-1.601
 mixed_legacy_education_floor,2033,IF1T,-0.388,0,0.388
-mixed_legacy_education_floor,2033,C3A,11.251,0,-11.251
-mixed_legacy_education_floor,2033,CXA,-2.732,0,2.732
+mixed_legacy_education_floor,2033,C3A,11.27,0,-11.27
+mixed_legacy_education_floor,2033,CXA,-2.735,0,2.735
 mixed_legacy_education_floor,2033,HCU,329.203,0,-329.203
 mixed_legacy_education_floor,2033,HEC,453.719,0,-453.719
 mixed_legacy_education_floor,2033,HEX,-141.725,0,141.725
@@ -43320,7 +43320,7 @@ mixed_legacy_education_floor,2034,EDU-4,0,3.057,3.057
 mixed_legacy_education_floor,2034,EDU-5,0,21.708,21.708
 mixed_legacy_education_floor,2034,EDU-7,0,-3.904,-3.904
 mixed_legacy_education_floor,2034,EDU-8,0,1.972,1.972
-mixed_legacy_education_floor,2034,CLI-1,0,120.21,120.21
+mixed_legacy_education_floor,2034,CLI-1,0,120.212,120.212
 mixed_legacy_education_floor,2034,CLI-3,0,2.038,2.038
 mixed_legacy_education_floor,2034,CLI-5,0,32.2,32.2
 mixed_legacy_education_floor,2034,CLI-7,0,8.271,8.271
@@ -43398,8 +43398,8 @@ mixed_legacy_education_floor,2034,MR6,-10.653,0,10.653
 mixed_legacy_education_floor,2034,CXP,-3.49,0,3.49
 mixed_legacy_education_floor,2034,IMM-EV,2.512,0,-2.512
 mixed_legacy_education_floor,2034,IF1T,-0.398,0,0.398
-mixed_legacy_education_floor,2034,C3A,9.873,0,-9.873
-mixed_legacy_education_floor,2034,CXA,-2.397,0,2.397
+mixed_legacy_education_floor,2034,C3A,9.879,0,-9.879
+mixed_legacy_education_floor,2034,CXA,-2.399,0,2.399
 mixed_legacy_education_floor,2034,HCU,412.844,0,-412.844
 mixed_legacy_education_floor,2034,HEC,904.308,0,-904.308
 mixed_legacy_education_floor,2034,HEX,-282.469,0,282.469
@@ -43461,7 +43461,7 @@ mixed_legacy_education_floor,2035,EDU-4,0,3.172,3.172
 mixed_legacy_education_floor,2035,EDU-5,0,22.198,22.198
 mixed_legacy_education_floor,2035,EDU-7,0,-4.052,-4.052
 mixed_legacy_education_floor,2035,EDU-8,0,2.046,2.046
-mixed_legacy_education_floor,2035,CLI-1,0,74.767,74.767
+mixed_legacy_education_floor,2035,CLI-1,0,74.758,74.758
 mixed_legacy_education_floor,2035,CLI-3,0,2.115,2.115
 mixed_legacy_education_floor,2035,CLI-5,0,25.224,25.224
 mixed_legacy_education_floor,2035,CLI-7,0,8.453,8.453
@@ -43539,8 +43539,8 @@ mixed_legacy_education_floor,2035,MR6,-13.048,0,13.048
 mixed_legacy_education_floor,2035,CXP,-3.384,0,3.384
 mixed_legacy_education_floor,2035,IMM-EV,3.373,0,-3.373
 mixed_legacy_education_floor,2035,IF1T,-0.408,0,0.408
-mixed_legacy_education_floor,2035,C3A,7.097,0,-7.097
-mixed_legacy_education_floor,2035,CXA,-1.726,0,1.726
+mixed_legacy_education_floor,2035,C3A,7.079,0,-7.079
+mixed_legacy_education_floor,2035,CXA,-1.718,0,1.718
 mixed_legacy_education_floor,2035,HCU,591.785,0,-591.785
 mixed_legacy_education_floor,2035,HCW,-201.204,0,201.204
 mixed_legacy_education_floor,2035,HCA,-32.952,0,32.952
@@ -43615,7 +43615,7 @@ mixed_legacy_education_floor,2036,EDU-4,0,3.292,3.292
 mixed_legacy_education_floor,2036,EDU-5,0,22.698,22.698
 mixed_legacy_education_floor,2036,EDU-7,0,-4.205,-4.205
 mixed_legacy_education_floor,2036,EDU-8,0,2.124,2.124
-mixed_legacy_education_floor,2036,CLI-1,0,67.229,67.229
+mixed_legacy_education_floor,2036,CLI-1,0,67.231,67.231
 mixed_legacy_education_floor,2036,CLI-3,0,2.195,2.195
 mixed_legacy_education_floor,2036,CLI-5,0,26.896,26.896
 mixed_legacy_education_floor,2036,CLI-7,0,8.639,8.639
@@ -43689,7 +43689,7 @@ mixed_legacy_education_floor,2036,MR6,-15.631,0,15.631
 mixed_legacy_education_floor,2036,CXP,-3.121,0,3.121
 mixed_legacy_education_floor,2036,IMM-EV,3.503,0,-3.503
 mixed_legacy_education_floor,2036,IF1T,-0.418,0,0.418
-mixed_legacy_education_floor,2036,C3A,2.448,0,-2.448
+mixed_legacy_education_floor,2036,C3A,2.423,0,-2.423
 mixed_legacy_education_floor,2036,CXA,-0.592,0,0.592
 mixed_legacy_education_floor,2036,HCU,664.256,0,-664.256
 mixed_legacy_education_floor,2036,HCW,-279.006,0,279.006
@@ -43766,7 +43766,7 @@ mixed_legacy_education_floor,2037,EDU-4,0,3.416,3.416
 mixed_legacy_education_floor,2037,EDU-5,0,23.218,23.218
 mixed_legacy_education_floor,2037,EDU-7,0,-4.364,-4.364
 mixed_legacy_education_floor,2037,EDU-8,0,2.204,2.204
-mixed_legacy_education_floor,2037,CLI-1,0,60.917,60.917
+mixed_legacy_education_floor,2037,CLI-1,0,60.919,60.919
 mixed_legacy_education_floor,2037,CLI-3,0,2.278,2.278
 mixed_legacy_education_floor,2037,CLI-5,0,28.888,28.888
 mixed_legacy_education_floor,2037,CLI-7,0,8.829,8.829
@@ -43920,7 +43920,7 @@ mixed_legacy_education_floor,2038,EDU-4,0,3.545,3.545
 mixed_legacy_education_floor,2038,EDU-5,0,23.748,23.748
 mixed_legacy_education_floor,2038,EDU-7,0,-4.528,-4.528
 mixed_legacy_education_floor,2038,EDU-8,0,2.287,2.287
-mixed_legacy_education_floor,2038,CLI-1,0,69.631,69.631
+mixed_legacy_education_floor,2038,CLI-1,0,69.562,69.562
 mixed_legacy_education_floor,2038,CLI-3,0,2.364,2.364
 mixed_legacy_education_floor,2038,CLI-5,0,35.102,35.102
 mixed_legacy_education_floor,2038,CLI-7,0,9.023,9.023
@@ -44038,7 +44038,7 @@ mixed_legacy_education_floor,2038,"Settlement S13: Limits on itemized deductions
 mixed_legacy_education_floor,2038,"Settlement S14: An AGI surtax of 2 points above $100K/$200K (G19 B's step, kept in G24 B), from FY2037",176.4429,0,-176.4429
 mixed_legacy_education_floor,2038,"Settlement S15: A broad VAT at 2.88% from FY2035 (two-year phase-in), net of the income and payroll offset",241.5075,0,-241.5075
 mixed_legacy_education_floor,2038,"Settlement S16: The VAT rebate, $150 an adult a point (2040 dollars), phased out over $60-80K / $120-160K of AGI (G30)",0,68.4768,68.4768
-mixed_legacy_education_floor,2038,Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,0,-8.714,-8.714
+mixed_legacy_education_floor,2038,Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,0,-8.643,-8.643
 mixed_legacy_education_floor,2038,Settlement S18: The health contribution's exemption moved to 200%-300% of poverty (D3),-24.7746,0,24.7746
 mixed_legacy_education_floor,2038,Settlement S19: The worker transition credit extended to working Medicare enrollees (narrow C2),0,18.4977,18.4977
 mixed_legacy_education_floor,2038,"Settlement S20: The VAT's price step: outlays indexed to prices (Social Security, other indexed mandatory spending, the plan's CPI rows) rise once by the 2.88% rate",0,111.5267,111.5267
@@ -44074,7 +44074,7 @@ mixed_legacy_education_floor,2039,EDU-4,0,3.679,3.679
 mixed_legacy_education_floor,2039,EDU-5,0,24.298,24.298
 mixed_legacy_education_floor,2039,EDU-7,0,-4.699,-4.699
 mixed_legacy_education_floor,2039,EDU-8,0,2.373,2.373
-mixed_legacy_education_floor,2039,CLI-1,0,71.32,71.32
+mixed_legacy_education_floor,2039,CLI-1,0,71.321,71.321
 mixed_legacy_education_floor,2039,CLI-3,0,2.453,2.453
 mixed_legacy_education_floor,2039,CLI-5,0,35.946,35.946
 mixed_legacy_education_floor,2039,CLI-7,0,9.222,9.222
@@ -44190,7 +44190,7 @@ mixed_legacy_education_floor,2039,"Settlement S13: Limits on itemized deductions
 mixed_legacy_education_floor,2039,"Settlement S14: An AGI surtax of 2 points above $100K/$200K (G19 B's step, kept in G24 B), from FY2037",183.0864,0,-183.0864
 mixed_legacy_education_floor,2039,"Settlement S15: A broad VAT at 2.88% from FY2035 (two-year phase-in), net of the income and payroll offset",250.6009,0,-250.6009
 mixed_legacy_education_floor,2039,"Settlement S16: The VAT rebate, $150 an adult a point (2040 dollars), phased out over $60-80K / $120-160K of AGI (G30)",0,71.0551,71.0551
-mixed_legacy_education_floor,2039,Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,0,-10.403,-10.403
+mixed_legacy_education_floor,2039,Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39,0,-10.402,-10.402
 mixed_legacy_education_floor,2039,Settlement S18: The health contribution's exemption moved to 200%-300% of poverty (D3),-25.7073,0,25.7073
 mixed_legacy_education_floor,2039,Settlement S19: The worker transition credit extended to working Medicare enrollees (narrow C2),0,20.1515,20.1515
 mixed_legacy_education_floor,2039,"Settlement S20: The VAT's price step: outlays indexed to prices (Social Security, other indexed mandatory spending, the plan's CPI rows) rise once by the 2.88% rate",0,115.726,115.726
@@ -46709,7 +46709,7 @@ mixed_larger_credit,2030,EDU-4,0,1.318,1.318
 mixed_larger_credit,2030,EDU-5,0,6.619,6.619
 mixed_larger_credit,2030,EDU-7,0,-3.366,-3.366
 mixed_larger_credit,2030,EDU-8,0,1.7,1.7
-mixed_larger_credit,2030,CLI-1,0,85.999,85.999
+mixed_larger_credit,2030,CLI-1,0,86.0,86.0
 mixed_larger_credit,2030,CLI-3,0,0.878,0.878
 mixed_larger_credit,2030,CLI-5,0,20.83,20.83
 mixed_larger_credit,2030,CLI-7,0,3.791,3.791
@@ -46829,7 +46829,7 @@ mixed_larger_credit,2031,EDU-4,0,2.736,2.736
 mixed_larger_credit,2031,EDU-5,0,13.529,13.529
 mixed_larger_credit,2031,EDU-7,0,-3.494,-3.494
 mixed_larger_credit,2031,EDU-8,0,1.764,1.764
-mixed_larger_credit,2031,CLI-1,0,97.402,97.402
+mixed_larger_credit,2031,CLI-1,0,97.403,97.403
 mixed_larger_credit,2031,CLI-3,0,1.824,1.824
 mixed_larger_credit,2031,CLI-5,0,19.309,19.309
 mixed_larger_credit,2031,CLI-7,0,5.811,5.811
@@ -46960,7 +46960,7 @@ mixed_larger_credit,2032,EDU-4,0,2.839,2.839
 mixed_larger_credit,2032,EDU-5,0,20.758,20.758
 mixed_larger_credit,2032,EDU-7,0,-3.626,-3.626
 mixed_larger_credit,2032,EDU-8,0,1.831,1.831
-mixed_larger_credit,2032,CLI-1,0,108.946,108.946
+mixed_larger_credit,2032,CLI-1,0,108.947,108.947
 mixed_larger_credit,2032,CLI-3,0,1.892,1.892
 mixed_larger_credit,2032,CLI-5,0,27.397,27.397
 mixed_larger_credit,2032,CLI-7,0,7.919,7.919
@@ -47038,8 +47038,8 @@ mixed_larger_credit,2032,MR6,-6.292,0,6.292
 mixed_larger_credit,2032,CXP,-2.719,0,2.719
 mixed_larger_credit,2032,IMM-EV,0.791,0,-0.791
 mixed_larger_credit,2032,IF1T,-0.378,0,0.378
-mixed_larger_credit,2032,C3A,11.33,0,-11.33
-mixed_larger_credit,2032,CXA,-2.752,0,2.752
+mixed_larger_credit,2032,C3A,11.349,0,-11.349
+mixed_larger_credit,2032,CXA,-2.755,0,2.755
 mixed_larger_credit,2032,HCU,267.642,0,-267.642
 mixed_larger_credit,2032,HEC,140.417,0,-140.417
 mixed_larger_credit,2032,HEX,-43.865,0,43.865
@@ -47093,7 +47093,7 @@ mixed_larger_credit,2033,EDU-4,0,2.946,2.946
 mixed_larger_credit,2033,EDU-5,0,21.228,21.228
 mixed_larger_credit,2033,EDU-7,0,-3.762,-3.762
 mixed_larger_credit,2033,EDU-8,0,1.9,1.9
-mixed_larger_credit,2033,CLI-1,0,114.576,114.576
+mixed_larger_credit,2033,CLI-1,0,114.578,114.578
 mixed_larger_credit,2033,CLI-3,0,1.964,1.964
 mixed_larger_credit,2033,CLI-5,0,30.124,30.124
 mixed_larger_credit,2033,CLI-7,0,8.093,8.093
@@ -47172,8 +47172,8 @@ mixed_larger_credit,2033,MR6,-8.401,0,8.401
 mixed_larger_credit,2033,CXP,-3.35,0,3.35
 mixed_larger_credit,2033,IMM-EV,1.601,0,-1.601
 mixed_larger_credit,2033,IF1T,-0.388,0,0.388
-mixed_larger_credit,2033,C3A,11.251,0,-11.251
-mixed_larger_credit,2033,CXA,-2.732,0,2.732
+mixed_larger_credit,2033,C3A,11.27,0,-11.27
+mixed_larger_credit,2033,CXA,-2.735,0,2.735
 mixed_larger_credit,2033,HCU,329.203,0,-329.203
 mixed_larger_credit,2033,HEC,453.719,0,-453.719
 mixed_larger_credit,2033,HEX,-141.725,0,141.725
@@ -47229,7 +47229,7 @@ mixed_larger_credit,2034,EDU-4,0,3.057,3.057
 mixed_larger_credit,2034,EDU-5,0,21.708,21.708
 mixed_larger_credit,2034,EDU-7,0,-3.904,-3.904
 mixed_larger_credit,2034,EDU-8,0,1.972,1.972
-mixed_larger_credit,2034,CLI-1,0,120.21,120.21
+mixed_larger_credit,2034,CLI-1,0,120.212,120.212
 mixed_larger_credit,2034,CLI-3,0,2.038,2.038
 mixed_larger_credit,2034,CLI-5,0,32.2,32.2
 mixed_larger_credit,2034,CLI-7,0,8.271,8.271
@@ -47307,8 +47307,8 @@ mixed_larger_credit,2034,MR6,-10.653,0,10.653
 mixed_larger_credit,2034,CXP,-3.49,0,3.49
 mixed_larger_credit,2034,IMM-EV,2.512,0,-2.512
 mixed_larger_credit,2034,IF1T,-0.398,0,0.398
-mixed_larger_credit,2034,C3A,9.873,0,-9.873
-mixed_larger_credit,2034,CXA,-2.397,0,2.397
+mixed_larger_credit,2034,C3A,9.879,0,-9.879
+mixed_larger_credit,2034,CXA,-2.399,0,2.399
 mixed_larger_credit,2034,HCU,412.844,0,-412.844
 mixed_larger_credit,2034,HEC,904.308,0,-904.308
 mixed_larger_credit,2034,HEX,-282.469,0,282.469
@@ -47365,7 +47365,7 @@ mixed_larger_credit,2035,EDU-4,0,3.172,3.172
 mixed_larger_credit,2035,EDU-5,0,22.198,22.198
 mixed_larger_credit,2035,EDU-7,0,-4.052,-4.052
 mixed_larger_credit,2035,EDU-8,0,2.046,2.046
-mixed_larger_credit,2035,CLI-1,0,74.767,74.767
+mixed_larger_credit,2035,CLI-1,0,74.758,74.758
 mixed_larger_credit,2035,CLI-3,0,2.115,2.115
 mixed_larger_credit,2035,CLI-5,0,25.224,25.224
 mixed_larger_credit,2035,CLI-7,0,8.453,8.453
@@ -47443,8 +47443,8 @@ mixed_larger_credit,2035,MR6,-13.048,0,13.048
 mixed_larger_credit,2035,CXP,-3.384,0,3.384
 mixed_larger_credit,2035,IMM-EV,3.373,0,-3.373
 mixed_larger_credit,2035,IF1T,-0.408,0,0.408
-mixed_larger_credit,2035,C3A,7.097,0,-7.097
-mixed_larger_credit,2035,CXA,-1.726,0,1.726
+mixed_larger_credit,2035,C3A,7.079,0,-7.079
+mixed_larger_credit,2035,CXA,-1.718,0,1.718
 mixed_larger_credit,2035,HCU,591.785,0,-591.785
 mixed_larger_credit,2035,HCW,-201.204,0,201.204
 mixed_larger_credit,2035,HCA,-32.952,0,32.952
@@ -47506,7 +47506,7 @@ mixed_larger_credit,2036,EDU-4,0,3.292,3.292
 mixed_larger_credit,2036,EDU-5,0,22.698,22.698
 mixed_larger_credit,2036,EDU-7,0,-4.205,-4.205
 mixed_larger_credit,2036,EDU-8,0,2.124,2.124
-mixed_larger_credit,2036,CLI-1,0,67.229,67.229
+mixed_larger_credit,2036,CLI-1,0,67.231,67.231
 mixed_larger_credit,2036,CLI-3,0,2.195,2.195
 mixed_larger_credit,2036,CLI-5,0,26.896,26.896
 mixed_larger_credit,2036,CLI-7,0,8.639,8.639
@@ -47580,7 +47580,7 @@ mixed_larger_credit,2036,MR6,-15.631,0,15.631
 mixed_larger_credit,2036,CXP,-3.121,0,3.121
 mixed_larger_credit,2036,IMM-EV,3.503,0,-3.503
 mixed_larger_credit,2036,IF1T,-0.418,0,0.418
-mixed_larger_credit,2036,C3A,2.448,0,-2.448
+mixed_larger_credit,2036,C3A,2.423,0,-2.423
 mixed_larger_credit,2036,CXA,-0.592,0,0.592
 mixed_larger_credit,2036,HCU,664.256,0,-664.256
 mixed_larger_credit,2036,HCW,-279.006,0,279.006
@@ -47642,7 +47642,7 @@ mixed_larger_credit,2037,EDU-4,0,3.416,3.416
 mixed_larger_credit,2037,EDU-5,0,23.218,23.218
 mixed_larger_credit,2037,EDU-7,0,-4.364,-4.364
 mixed_larger_credit,2037,EDU-8,0,2.204,2.204
-mixed_larger_credit,2037,CLI-1,0,60.917,60.917
+mixed_larger_credit,2037,CLI-1,0,60.919,60.919
 mixed_larger_credit,2037,CLI-3,0,2.278,2.278
 mixed_larger_credit,2037,CLI-5,0,28.888,28.888
 mixed_larger_credit,2037,CLI-7,0,8.829,8.829
@@ -47775,7 +47775,7 @@ mixed_larger_credit,2038,EDU-4,0,3.545,3.545
 mixed_larger_credit,2038,EDU-5,0,23.748,23.748
 mixed_larger_credit,2038,EDU-7,0,-4.528,-4.528
 mixed_larger_credit,2038,EDU-8,0,2.287,2.287
-mixed_larger_credit,2038,CLI-1,0,69.631,69.631
+mixed_larger_credit,2038,CLI-1,0,69.562,69.562
 mixed_larger_credit,2038,CLI-3,0,2.364,2.364
 mixed_larger_credit,2038,CLI-5,0,35.102,35.102
 mixed_larger_credit,2038,CLI-7,0,9.023,9.023
@@ -47907,7 +47907,7 @@ mixed_larger_credit,2039,EDU-4,0,3.679,3.679
 mixed_larger_credit,2039,EDU-5,0,24.298,24.298
 mixed_larger_credit,2039,EDU-7,0,-4.699,-4.699
 mixed_larger_credit,2039,EDU-8,0,2.373,2.373
-mixed_larger_credit,2039,CLI-1,0,71.32,71.32
+mixed_larger_credit,2039,CLI-1,0,71.321,71.321
 mixed_larger_credit,2039,CLI-3,0,2.453,2.453
 mixed_larger_credit,2039,CLI-5,0,35.946,35.946
 mixed_larger_credit,2039,CLI-7,0,9.222,9.222

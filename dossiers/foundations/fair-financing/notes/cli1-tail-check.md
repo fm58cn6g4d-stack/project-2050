@@ -8,10 +8,10 @@ CLI-1 in the budget model is a baseline row (the legacy credit set, $0.90T over 
 
 | | FY2037 | FY2038 | FY2039 | FY2040 | FY2041 | FY2042 | FY2043 | FY2044 | FY2045 | FY2046 | FY2047 | FY2050 | FY2056 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Baseline row (legacy credit set, its profile) | 110.5 | 100.0 | 104.3 | 86.6 | 89.8 | 93.2 | 96.7 | 100.3 | 104.0 | 107.8 | 111.7 | 124.2 | 152.9 |
+| Baseline row (legacy credit set, its profile) | 110.5 | 99.9 | 104.3 | 86.6 | 89.8 | 93.2 | 96.7 | 100.3 | 104.0 | 107.8 | 111.7 | 124.2 | 152.9 |
 | Redesign delta (the export, to CLI-1) | −49.6 | −30.4 | −32.9 | −28.4 | −22.5 | −9.0 | −8.2 | −8.1 | −5.4 | −2.7 | 0.0 | 0.0 | 0.0 |
 | **CLI-1 on the old profile (booked before the correction)** | **60.9** | **69.6** | **71.3** | **58.1** | **67.4** | **84.2** | **88.5** | **92.2** | **98.6** | **105.1** | **111.7** | **124.2** | **152.9** |
-| Energy model, decided step-down (CLI-1A.02) | 112.3 | 79.9 | 85.9 | 53.0 | 48.0 | 41.2 | 18.9 | 11.8 | 8.5 | 4.8 | 0.0 | 0.0 | 0.0 |
+| Energy model, decided step-down (CLI-1A.02) | 112.3 | 79.8 | 85.9 | 53.0 | 48.0 | 41.2 | 18.9 | 11.8 | 8.5 | 4.8 | 0.0 | 0.0 | 0.0 |
 | **CLI-1 corrected** (the energy model's path at the booking's FY2030-39 level, ×0.74) | **60.9** | **69.6** | **71.3** | **39.2** | **35.5** | **30.5** | **14.0** | **8.7** | **6.3** | **3.6** | **0.0** | **0.0** | **0.0** |
 
 The energy model's level differs from the booking's (it counts the standby builder's credited generation and prices take-up on its own build: $1,177 over FY2030-39 against the booked $871, `dossiers/clean-power/6-cost.md` part 5). Its path after FY2039 is scaled to the booking's level by the ten-year ratio. The booked window includes BAAJA's re-estimate (option C, `window_reestimate()`): MOD-energy 0.5.0's change in credits against 0.3.0's, at the booking's level before it.

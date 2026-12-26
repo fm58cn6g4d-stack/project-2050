@@ -144,6 +144,7 @@ const CFD = (() => {
     add('coal', S.coal * 0.3, 9.8, w.coalPower * (S.coalF || 1), EF.coal, w.coalVom, 0.8); add('coal', S.coal * 0.4, 10.5, w.coalPower * (S.coalF || 1), EF.coal, w.coalVom, 0.8); add('coal', S.coal * 0.3, 11.6, w.coalPower * (S.coalF || 1), EF.coal, w.coalVom, 0.8);
     add('cc', S.cc * 0.35, 6.5, w.gasPower, EF.gas, 2.1, 0.87); add('cc', S.cc * 0.4, 7.0, w.gasPower, EF.gas, 2.1, 0.87); add('cc', S.cc * 0.25, 7.7, w.gasPower, EF.gas, 2.1, 0.87);
     add('ct', S.ct * 0.5, 10.0, w.gasPower, EF.gas, 5, 0.9); add('ct', S.ct * 0.5, 11.5, w.gasPower, EF.gas, 5, 0.9);
+    add('cg', S.cg || 0, S.cgHr || 11, w.gasPower, EF.gas, w.coalVom * 0.75, 0.8); // Project 2050 M4 (0.5.0): coal units switched to gas, with the heat rate, upkeep and availability their owners weighed (coalOwners)
     const capt = 7.124 * EF.gas * 0.9;
     if (S.ccs > 0.01) t.push({ k: 'ccs', gw: S.ccs * 0.85, hr: 7.124, ef: 7.124 * EF.gas * 0.1, vc: 7.124 * w.gasPower + 6.6 + w.ts * capt + P * 7.124 * EF.gas - inc * capt + 0.1 * lam });
     // Project 2050 M4: carbon capture retrofitted to existing coal and combined-cycle plants (world option retro; see retroEcon)
@@ -199,7 +200,7 @@ const CFD = (() => {
       gasT.forEach(t => { t._h = t._g * sh(t) * f; h2Mt += t._h * t.hr / 134; }); }
     T.forEach(t => { const g = t._g || 0, h = t._h || 0; gen[t.k] = (gen[t.k] || 0) + g - h; if (h) gen.h2 = (gen.h2 || 0) + h; emis += (g - h) * t.ef * w.emCal; vcost += g * (t.vc - P * t.ef - (t.k === 'ccs' ? 0.1 : t.k === 'ldes' ? 0 : 1) * (S.cesL || 0)) + (h ? h * t.hr * (H.mm - w.gasPower) : 0); });
     const curtNet = Math.max(0, curt - (gen.ldes || 0) / (S.ldesRte || 0.45) / Math.max(1, windE + solE));
-    const firm = S.nuc * w.cf.nuc + (w.hydroOther + (S.hyd || 0)) / 8.76 + (S.coal * 0.8 + S.cc * 0.87 + S.ct * 0.9 + S.ccs * 0.85 + (S.coalR || 0) * 0.8 + (S.gasR || 0) * 0.87) + S.wind * 0.12 + S.solar * credS + S.stor * stC + (S.ldes || 0) * 0.9;
+    const firm = S.nuc * w.cf.nuc + (w.hydroOther + (S.hyd || 0)) / 8.76 + (S.coal * 0.8 + S.cc * 0.87 + S.ct * 0.9 + (S.cg || 0) * 0.8 + S.ccs * 0.85 + (S.coalR || 0) * 0.8 + (S.gasR || 0) * 0.87) + S.wind * 0.12 + S.solar * credS + S.stor * stC + (S.ldes || 0) * 0.9;
     const coalCF = S.coal > 0.5 ? (gen.coal || 0) / (S.coal * 8.76) : 0;
     // marginal cost of the dearest running coal and cc tranche (for displacement decisions)
     return { gen, emis, vcost, price: priceSum / NB, bands, curt, vs, solShare, windShare: windE / G, firm, peak, coalCF, T, margin, unserved, storShift, surplus, curtNet, h2Mt, stC,
@@ -221,7 +222,7 @@ const CFD = (() => {
   function coalOwners(U, R, c) {
     const w = c.w, hrs = 8760 / NB, y = c.y, over = (c.d.firm + c.firmBase) / c.need - 1;
     const cap = Math.min(R.capMax, c.kNew * clamp(1 - over / R.capSlope, 0, 1)); // firm capacity's yearly value, $/kW-yr: gone when the surplus reaches capSlope
-    const out = { cap, closed: 0, converted: 0, convCost: 0, notice: 0, margin: 0, why: {} }, run = U.filter(u => u.mw > 0.01), total = run.reduce((a, u) => a + u.mw, 0);
+    const out = { cap, closed: 0, converted: 0, convCost: 0, convHeat: 0, notice: 0, margin: 0, why: {} }, run = U.filter(u => u.mw > 0.01), total = run.reduce((a, u) => a + u.mw, 0);
     const end = c.rule ? c.rule - 1 : 9999, left = clamp((end - y) / R.taper, 0, 1), gasEnd = c.gasEnd || 9999;
     const earn = (hr, fuel, ef, vom) => { const mc = hr * (fuel + c.P5 * ef) + vom; return c.d.bands.reduce((a, p) => a + Math.max(0, p - mc), 0) * hrs * R.avail / 1000; };
     const switches = u => { // new burners and a gas line, a third less upkeep, 5% more fuel per MWh (EPA's 2023 reference case, tables 5-18 and 5-22)
@@ -249,7 +250,7 @@ const CFD = (() => {
       if (c.rule && y + 1 >= c.rule) { g = Math.min(u.mw, c.room * 1000 - out.closed * 1000); why = 'rule'; }
       if (g <= 0) continue;
       out.closed += g / 1000; out.why[why] = (out.why[why] || 0) + g / 1000; const cx = switches(u); u.mw -= g;
-      if (cx) { out.converted += g / 1000; out.convCost += g * cx / 1e6; } // GW, $B
+      if (cx) { out.converted += g / 1000; out.convCost += g * cx / 1e6; out.convHeat += g / 1000 * u.hr * 1.05; } // GW, $B
     }
     return out;
   }
@@ -258,7 +259,7 @@ const CFD = (() => {
   function simulate(polIn, w, pricePath) {
     const pol = Object.assign({}, POLICY, polIn); pol.cover = Object.assign({}, POLICY.cover, polIn && polIn.cover); pol.sectorPrice = Object.assign({}, POLICY.sectorPrice, polIn && polIn.sectorPrice);
     const SP = pol.sectorPrice, spDefault = SP.buildings === 1 && SP.industry === 1 && SP.nonroad === 1;
-    const S = Object.assign({}, w.cap); S.coalR = 0; S.gasR = 0; S.q45R = 0; const retroQ = []; let retroStarted = 0, retroCoalStarted = 0, retroElig = 0, retroCapt = 0, retroQ45 = 0; S.storE = S.stor * 4; S.ldes = 0; let KL = null;
+    const S = Object.assign({}, w.cap); S.coalR = 0; S.gasR = 0; S.cg = 0; S.q45R = 0; const retroQ = []; let retroStarted = 0, retroCoalStarted = 0, retroElig = 0, retroCapt = 0, retroQ45 = 0; S.storE = S.stor * 4; S.ldes = 0; let KL = null;
     // Project 2050 M4 (0.5.0): coal unit by unit (option coalUnits = { units: [{ mw, hr, fuel, ef, y0, fgd, kind, close }], rules }); see coalOwners
     const CU = w.coalUnits ? w.coalUnits.units.map(u => Object.assign({ neg: 0 }, u)) : null, CR = CU ? w.coalUnits.rules : null;
     const coalMix = () => { const m = CU.reduce((a, u) => a + u.mw, 0); return m > 1 ? CU.reduce((a, u) => a + u.mw * u.hr * u.fuel, 0) / m : 0; }; let coalMix0 = 0;
@@ -394,7 +395,7 @@ const CFD = (() => {
       // stacks. Reported only (q45Other), as the ledger books current-law 45Q outside this model.
       const q45P = y <= S.q45End + 12 ? w.q45 : 0, q45I = y <= S.q45End ? w.q45 : 0, Pind = SP.industry > 0 ? P : 0;
       const q45Other = (((w.q45Stack === true || q45P > P) ? (d.gen.ccs || 0) * 7.124 * EF.gas * 0.9 * q45P : 0) + ((w.q45Stack === true || q45I > Pind) ? stored * q45I : 0)) / 1000;
-      const capR = w.retro ? w.retro.capture : 0.9, fossG = (d.gen.coal || 0) + (d.gen.cc || 0) + (d.gen.ct || 0) + 0.1 * (d.gen.ccs || 0) + (1 - capR) * ((d.gen.coalr || 0) + (d.gen.ccr || 0)), cleanShare = 1 - fossG / G;
+      const capR = w.retro ? w.retro.capture : 0.9, fossG = (d.gen.coal || 0) + (d.gen.cc || 0) + (d.gen.ct || 0) + (d.gen.cg || 0) + 0.1 * (d.gen.ccs || 0) + (1 - capR) * ((d.gen.coalr || 0) + (d.gen.ccr || 0)), cleanShare = 1 - fossG / G;
       if (pol.ces && y === pol.ces.start - 1) cesBase = cleanShare;
       const cesTgt = pol.ces && y >= pol.ces.start ? clampT(y) : null, cesAcpBn = cesTgt !== null && (S.cesL || 0) >= w.cesAcp - 1e-6 ? Math.max(0, cesTgt - cleanShare) * G * w.cesAcp / 1000 : 0;
       if (fomBase === null) fomBase = S.coal * w.fom.coal;
@@ -503,7 +504,10 @@ const CFD = (() => {
       if (CU) { // 0.5.0: each owner decides, in place of the fleet-wide rule above
         const held = retroQ.filter(c => !c.done).reduce((a, c) => a + c.coal, 0), P5 = known && pricePath ? [1, 2, 3, 4, 5].reduce((a, k) => a + (k === 1 ? 1 : cred) * pricePath(Math.min(Y1, y + k)), 0) / 5 : P;
         const nc = coalOwners(CU, CR, { y, d: dispatch(S, G, P5, w, y), P5, lam: S.cesL || 0, w, need: G * (1 + w.loadGrowth) / 8.76 * 1.5 * 1.13, firmBase: w.firmBase || 0, kNew: firmCost(cSt), rule: pol.standards && known ? CR.ruleYear : null, gasEnd: pol.gasEnd, refi: !!pol.coalRefi && y >= 2029, room: Math.max(0, S.coal - held) });
-        ret = nc.closed; S.ct += nc.converted; capNew += nc.convCost * w.fcr + nc.converted * w.fom.coal * 0.67 / 1000; coalLog = nc; const mx = coalMix(); S.coalF = mx ? mx / coalMix0 : 1; }
+        ret = nc.closed; capNew += nc.convCost * w.fcr + nc.converted * w.fom.coal * 0.67 / 1000;
+        if (nc.converted) { S.cgHr = (S.cg * (S.cgHr || 0) + nc.convHeat) / (S.cg + nc.converted); S.cg += nc.converted; } // switched units stay a plant type of their own
+        if (pol.gasEnd && y + 1 >= pol.gasEnd) { capNew -= S.cg * w.fom.coal * 0.67 / 1000; S.cg = 0; } // where a policy ends their gas, they close and their upkeep stops
+         coalLog = nc; const mx = coalMix(); S.coalF = mx ? mx / coalMix0 : 1; }
       ret = Math.min(S.coal, ret); S.coal -= ret;
       // Project 2050 M4: capture retrofits. Each year, where the expected carbon price or 45Q covers the cost (retroEcon), owners start
       // (from the year `start`) retrofits on coal units still running (coal first, up to coalElig) and then on combined cycles, at most rate GW a year and cap GW
@@ -617,7 +621,7 @@ const CFD = (() => {
       let mSt = mS * stR * durF0 / durF, mCT = 0; // the same spending buys more storage when it is cheaper
       // 0.2.1: with dcLoad, next year's peak counts next year's data-center growth too (it is not in loadGrowth), so firm capacity is planned for the load that is coming
       const peakN = (G * (1 + w.loadGrowth) + (w.dcLoad ? Math.max(0, dcAt(y + 1) - dcAt(y)) : 0)) / 8.76 * 1.5, credS2 = clamp(0.35 - 1.2 * d.solShare, 0.04, 0.35);
-      const firmN = S.nuc * w.cf.nuc + (w.hydroOther + (S.hyd || 0)) / 8.76 + S.coal * 0.8 + S.cc * 0.87 + S.ct * 0.9 + S.ccs * 0.85 + (S.coalR || 0) * 0.8 + (S.gasR || 0) * 0.87 + S.wind * 0.12 + S.solar * credS2 + S.stor * d.stC + mSt * stCN + S.ldes * 0.9 + (w.firmBase || 0); // firmBase (0.3.0): existing plants the fleet above leaves out, GW
+      const firmN = S.nuc * w.cf.nuc + (w.hydroOther + (S.hyd || 0)) / 8.76 + S.coal * 0.8 + S.cc * 0.87 + S.ct * 0.9 + (S.cg || 0) * 0.8 + S.ccs * 0.85 + (S.coalR || 0) * 0.8 + (S.gasR || 0) * 0.87 + S.wind * 0.12 + S.solar * credS2 + S.stor * d.stC + mSt * stCN + S.ldes * 0.9 + (w.firmBase || 0); // firmBase (0.3.0): existing plants the fleet above leaves out, GW
       const short = Math.max(0, peakN * 1.13 - firmN);
       if (short > 0) { const kCT = (w.capex.ct * w.fcr + w.fom.ct + 0.08 * 8.76 * Pe * 10.5 * EF.gas) / 0.9, kSt = (cSt * durF * w.fcr + w.fom.stor) / stCN, sh = logistic((kSt - kCT) / 12); mCT = Math.min(short * sh / 0.9, Math.max(0, gasK - mCC)); mSt += (short - mCT * 0.9) / stCN; } // turbines beyond the supply limit are replaced by storage
       const rpl = S.stor / 18, avgD = S.storE / S.stor; // batteries last about 18 years (ASSUMED); worn-out ones are replaced like for like in power, at the duration then on sale
