@@ -238,10 +238,11 @@ const CFD = (() => {
       const willSwitch = switches(u) > 0, refi = c.refi && u.kind !== 'merchant' && (R.refiSwitch || !willSwitch) ? R.refiShift : 0;
       const x = u.margin - refi - R.marginNorm, z = R.b0 + (u.kind === 'merchant' ? R.bMerchant : 0) + (u.mw0 < 300 ? R.bSmall : 0) + R.bAge * age, hb = R.trend / (1 + Math.exp(-z));
       u.odds = x >= 0 ? hb * Math.exp(-R.bMargin * x) : hb + Math.max(0, R.most - hb) * Math.min(1, -x / R.ramp);
-      if (y >= R.holdUntil - R.notice || !R.holdUntil) { const g = (u.mw - u.due.reduce((a, q) => a + q[1], 0)) * (cap >= R.tight ? 0 : u.odds); u.due.push([y + R.notice - 1, g]); out.notice += g / 1000; }
+      if (y >= R.holdUntil - R.notice || !R.holdUntil) { const g = Math.max(0, u.mw - u.due.reduce((a, q) => a + q[1], 0)) * (cap >= R.tight ? 0 : u.odds); u.due.push([y + R.notice - 1, g]); out.notice += g / 1000; }
       if (u.close === y + 1 || (u.late && u.late === y + 1)) { // an announced closing date: while federal hold orders last few are kept; the rest wait `annDelay` years
-        const free = u.mw - u.due.reduce((a, q) => a + q[1], 0), early = y + 1 < R.holdUntil, k = early ? R.annEarly : R.annKept;
-        u.due.push([y, free * (cap >= R.tight ? 0 : k)]); if (early && !u.late) u.late = Math.max(R.holdUntil, u.close + R.annDelay); }
+        const free = Math.max(0, u.mw - u.due.reduce((a, q) => a + q[1], 0)), early = y + 1 < R.holdUntil, k = cap >= R.tight ? 0 : early ? R.annEarly : R.annKept;
+        let g = free * k; u.due.forEach(q => { if (q[0] > y) { g += q[1] * k; q[1] *= 1 - k; } }); // capacity already under notice for a later year keeps the announced date too
+        u.due.push([y, g]); if (early && !u.late) u.late = Math.max(R.holdUntil, u.close + R.annDelay); }
       out.margin += u.margin * u.mw / total;
     }
     const want = run.reduce((a, u) => a + u.due.reduce((q, d) => q + (d[0] <= y ? d[1] : 0), 0), 0) / 1000, f = want > c.room ? c.room / want : 1;
@@ -449,7 +450,7 @@ const CFD = (() => {
       const fMean = FOOT.reduce((a, b) => a + b, 0) / 10, costPc = net * 1000 / pp, divPc = poolD * 1000 / pp;
       rows.push({ year: y, price: P, power, transport, ldv, industry, buildings, energy, process, methane, n2o, hfc: hfcEmis, covered: energy + coveredOther, ghgNet, target,
         below2005: 1 - energy / E2005, ghgBelow2005: 1 - ghgNet / NET2005, rev, gross, net, pool: poolD, transition: net * (1 - pol.dividendShare), perShare, childShare: cs, family4: perShare * (2 + 2 * cs),
-        gen: Object.assign({ nuclear: d.nucE, hydro: w.hydroOther + (S.hyd || 0), wind: d.windE * (1 - d.curt), solar: d.solE * (1 - d.curt) }, d.gen), G, cap: Object.assign({}, S), coalCF: d.coalCF, coalOwners: coalLog,
+        gen: Object.assign({ nuclear: d.nucE, hydro: w.hydroOther + (S.hyd || 0), wind: d.windE * (1 - d.curt), solar: d.solE * (1 - d.curt) }, d.gen), G, cap: Object.assign({}, S), coalCF: d.coalCF, coalOwners: coalLog && Object.assign({}, coalLog, { open: CU.reduce((a, u) => a + u.mw, 0) / 1000 }),
         retroCoal: S.coalR, retroGas: S.gasR, retroCapt, retroQ45, retroStarted, q45Other,
         credits: credCost + credPower, credInd, cleanShare, methanePrice: Pm, cesPrice: S.cesL || 0, cesTarget: cesTgt, cesAcp: cesAcpBn, creditsPower: credPower, build: bld, evShare: evS, evStock: stockEV / stock, trkE, hp, lowT, ccs: Object.assign({}, ccsS), stored, elecLoad, retail: 13.2 + dRes, wholesale: d.price,
         gasoline: 0.0085 * PR, feeGasoline: pol.roadExempt ? 0 : 0.0085 * P, natgas: 0.0551 * PB, feeHeat: PB, elecDelta: dRes, deciles: FOOT.map(f => divPc - costPc * f / fMean), pop: pp, unserved: d.unserved, missed: missedPrev });
@@ -503,7 +504,7 @@ const CFD = (() => {
       if (w.retro && !retroOK && pol.standards && y + 1 >= 2040) S.coalR = 0;
       if (CU) { // 0.5.0: each owner decides, in place of the fleet-wide rule above
         const held = retroQ.filter(c => !c.done).reduce((a, c) => a + c.coal, 0), P5 = known && pricePath ? [1, 2, 3, 4, 5].reduce((a, k) => a + (k === 1 ? 1 : cred) * pricePath(Math.min(Y1, y + k)), 0) / 5 : P;
-        const nc = coalOwners(CU, CR, { y, d: dispatch(S, G, P5, w, y), P5, lam: S.cesL || 0, w, need: G * (1 + w.loadGrowth) / 8.76 * 1.5 * 1.13, firmBase: w.firmBase || 0, kNew: firmCost(cSt), rule: pol.standards && known ? CR.ruleYear : null, gasEnd: pol.gasEnd, refi: !!pol.coalRefi && y >= 2029, room: Math.max(0, S.coal - held) });
+        const nc = coalOwners(CU, CR, { y, d: dispatch(S, G, P5, w, y), P5, lam: S.cesL || 0, w, need: (G * (1 + w.loadGrowth) + (w.dcLoad ? Math.max(0, dcAt(y + 1) - dcAt(y)) : 0)) / 8.76 * 1.5 * 1.13, firmBase: w.firmBase || 0, kNew: firmCost(cSt), rule: pol.standards && known ? CR.ruleYear : null, gasEnd: pol.gasEnd, refi: !!pol.coalRefi && y >= 2029, room: Math.max(0, S.coal - held) });
         ret = nc.closed; capNew += nc.convCost * w.fcr + nc.converted * w.fom.coal * 0.67 / 1000;
         if (nc.converted) { S.cgHr = (S.cg * (S.cgHr || 0) + nc.convHeat) / (S.cg + nc.converted); S.cg += nc.converted; } // switched units stay a plant type of their own
         if (pol.gasEnd && y + 1 >= pol.gasEnd) { capNew -= S.cg * w.fom.coal * 0.67 / 1000; S.cg = 0; } // where a policy ends their gas, they close and their upkeep stops

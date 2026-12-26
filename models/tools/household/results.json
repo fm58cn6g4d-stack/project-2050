@@ -3890,9 +3890,9 @@
      "2038": {
       "Q1": 9106,
       "Q2": 6910,
-      "Q3": 3850,
-      "Q4": 494,
-      "Q5": -52616
+      "Q3": 3849,
+      "Q4": 493,
+      "Q5": -52617
      },
      "2039": {
       "Q1": 9492,
@@ -3962,9 +3962,9 @@
      "2038": {
       "Q1": 9106,
       "Q2": 6910,
-      "Q3": 3850,
-      "Q4": 494,
-      "Q5": -52616
+      "Q3": 3849,
+      "Q4": 493,
+      "Q5": -52617
      },
      "2039": {
       "Q1": 9492,
@@ -4036,7 +4036,7 @@
       "Q2": 6447,
       "Q3": 2800,
       "Q4": -1226,
-      "Q5": -53557
+      "Q5": -53558
      },
      "2039": {
       "Q1": 9480,
@@ -4288,7 +4288,7 @@
       "Q2": 5414,
       "Q3": 3473,
       "Q4": 770,
-      "Q5": -45253
+      "Q5": -45254
      },
      "2036": {
       "Q1": 9015,
@@ -4307,16 +4307,16 @@
      "2038": {
       "Q1": 9847,
       "Q2": 5853,
-      "Q3": 3791,
+      "Q3": 3790,
       "Q4": 675,
-      "Q5": -50875
+      "Q5": -50876
      },
      "2039": {
       "Q1": 10252,
       "Q2": 6125,
       "Q3": 3992,
       "Q4": 755,
-      "Q5": -52797
+      "Q5": -52796
      }
     },
     "Q-C19": {
@@ -4379,16 +4379,16 @@
      "2038": {
       "Q1": 9847,
       "Q2": 5853,
-      "Q3": 3791,
+      "Q3": 3790,
       "Q4": 675,
-      "Q5": -50875
+      "Q5": -50876
      },
      "2039": {
       "Q1": 10252,
       "Q2": 6125,
       "Q3": 3992,
       "Q4": 755,
-      "Q5": -52797
+      "Q5": -52796
      }
     },
     "Q-EDU": {
@@ -4450,10 +4450,10 @@
      },
      "2038": {
       "Q1": 9926,
-      "Q2": 5568,
+      "Q2": 5567,
       "Q3": 2957,
-      "Q4": -820,
-      "Q5": -52323
+      "Q4": -821,
+      "Q5": -52324
      },
      "2039": {
       "Q1": 10334,
@@ -5497,14 +5497,14 @@
    "models/data/household/spm.csv.gz": "2282c395e2c6c2e4589197be39d16cebbfb23fedaaf7bef10b4bf8399c34b6c7",
    "models/data/household/units.csv.gz": "931a0fa064e18cc3eed9d294b9252b6dcf2beff89381a51cc1be2344eb4794e8",
    "models/data/inputs/incidence-keys.csv": "6d2cfc48064be6a2b48e649a20964e875ced07f2c24050bbb373353965d21ee9",
-   "models/data/inputs/incidence-phase-in.csv": "e4e0f249f33e64d099c4468462cc51818103ed2573165cb43f60caffbd780acb",
+   "models/data/inputs/incidence-phase-in.csv": "97dcaa66e94459076019142750afafd85a97d76ce8e0627f3d92edab6fc00273",
    "models/data/inputs/incidence-rows.csv": "8c9aa314f8fdb8374eccbe370f648cc05366b90132237d57520d37932b67b83f",
    "models/data/inputs/scenarios.json": "5877619e818d9b60ee528896f4775c028482f82e20985c57525cc004d25cdd34",
    "models/tools/household/intervals.json": "87271d7926d5e16e6cde5571a790001bacfb7086d6e2d4f095a98d55d59ccdca",
    "models/tools/household/keys.csv": "7237631372f0c78bbbb2e5a0b624bb184b95e29d464f16b125f59643124b7587",
    "models/tools/household/parameters.csv": "44ca6bae863a432b0fede272c99e9eb0a1de31f77de65ec782576de664bb1afa",
    "models/tools/household/plan-parameters.csv": "4032eb59f7d312be01c16f495ce92b0e7023a06d79df4b7b59cd651a80cd9d56",
-   "models/tools/household/snapshot/ledger.json": "f640059a3b42caee2304d557038df2bea3550e773381e51e7439901ae29ab9d0",
+   "models/tools/household/snapshot/ledger.json": "e48da426055740194457594089c3cf015dd2a15ceb5e2d58a23801055d730cab",
    "models/tools/household/take-home-flags.csv.gz": "46c1bad756fdf5905b86fb6f48e2a8ca4c37b1efb318e0e17b39ce1f8233531e"
   },
   "model_id": "MOD-household",
@@ -7591,7 +7591,7 @@
     "Q3": 3263,
     "Q4": 278,
     "Q5": -46845,
-    "Q5x": -16374,
+    "Q5x": -16375,
     "T1": -625781,
     "step": "Legacy model (legacy keys, 140M households)"
    },
@@ -7614,7 +7614,7 @@
     "Q4": 258,
     "Q5": -44581,
     "Q5x": -15574,
-    "T1": -595698,
+    "T1": -595699,
     "change_q1": 18,
     "change_q4": -6,
     "step": "Key `aca_medicaid` measured on the CPS"
@@ -7744,7 +7744,7 @@
     "Q2": 5042,
     "Q3": 3040,
     "Q4": 206,
-    "Q5": -44899,
+    "Q5": -44900,
     "Q5x": -15909,
     "T1": -595716,
     "change_q1": 49,
@@ -7794,7 +7794,7 @@
     "Q4": 228,
     "Q5": -44879,
     "Q5x": -15889,
-    "T1": -595691,
+    "T1": -595692,
     "change_q1": -3,
     "change_q4": 1,
     "step": "Key `snap_cut` measured on the CPS"
@@ -7838,7 +7838,7 @@
    {
     "Q1": 8943,
     "Q2": 5034,
-    "Q3": 3070,
+    "Q3": 3069,
     "Q4": 251,
     "Q5": -44840,
     "Q5x": -15849,
@@ -8484,7 +8484,7 @@
      "Q5x": {
       "benefit": 3494,
       "cost": 19868,
-      "net": -16374,
+      "net": -16375,
       "pct": null
      },
      "T1": {
@@ -8554,7 +8554,7 @@
     "Q1": 8170,
     "Q2": 5575,
     "Q3": 3432,
-    "Q4": 519,
+    "Q4": 518,
     "Q5": -45238,
     "Q5x": -16269,
     "T1": -595656

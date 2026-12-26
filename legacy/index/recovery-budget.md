@@ -48,8 +48,8 @@ Totals above are $B, not $T. The audit CSV exposes every increment and matched g
 | Household diagnostic, FY2039 annual net $/household | Q1 | Q2 | Q3 | Q4 | Q5 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | mixed | 10,356 | 6,706 | 2,117 | -3,899 | -72,181 |
-| larger_payroll | 10,284 | 6,490 | 1,733 | -4,142 | -67,297 |
-| mixed_larger_credit | 13,214 | 9,971 | 5,601 | -1,854 | -83,743 |
+| larger_payroll | 10,284 | 6,490 | 1,733 | -4,141 | -67,297 |
+| mixed_larger_credit | 13,214 | 9,971 | 5,601 | -1,853 | -83,742 |
 
 These are approximate quintile averages including modeled benefits, not a D3 certification or guarantees for individual households. See the assumptions and limits in the assessment.
 

@@ -62,8 +62,8 @@ Delaying C19b/C20 to a three-year 2033–35 phase-in forgoes $0.360T; these rece
 | Case | GF primary 2030–39 ($T) | Extra net receipts needed at maturity (% GDP) | FY2040 GF gap ($B) | Total debt/GDP 2056 | FY2056 extra primary adjustment for flat debt/GDP |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Education reference | 3.074 | 1.442% | 631.7 | 179.5% | 3.94% GDP |
-| Recovery: delay C19b/C20 | 3.434 | 1.442% | 631.7 | 180.5% | 3.94% GDP |
-| Recovery downside | 4.674 | 1.744% | 787.0 | 189.0% | 4.30% GDP |
+| Recovery: delay C19b/C20 | 3.433 | 1.442% | 631.7 | 180.5% | 3.94% GDP |
+| Recovery downside | 4.673 | 1.744% | 787.0 | 189.0% | 4.30% GDP |
 | Recovery plus housing/service space | 3.935 | 1.622% | 734.1 | 185.1% | 4.16% GDP |
 | Recovery plus housing/service space downside | 5.175 | 1.925% | 889.4 | 193.6% | 4.52% GDP |
 | Replace C19b/C20 plus housing/service space downside | 5.648 | 2.093% | 973.5 | 197.6% | 4.71% GDP |
@@ -95,7 +95,7 @@ Average annual net benefit by quintile, dollars per household. All existing bene
 | 2035 | 8,928 | 6,049 | 2,580 | -1,268 |
 | 2036 | 8,474 | 5,864 | 2,424 | -1,523 |
 | 2037 | 8,826 | 6,211 | 2,590 | -1,604 |
-| 2038 | 9,277 | 6,561 | 2,771 | -1,636 |
+| 2038 | 9,277 | 6,561 | 2,770 | -1,637 |
 | 2039 | 9,667 | 6,858 | 2,931 | -1,649 |
 
 ## Trust-fund redesign comparisons

@@ -40,7 +40,7 @@ Each row of the plan goes to one channel. Corporate taxes are split: 25% lowers 
 | | after | $15,311 | $55,709 | $108,614 | $180,423 | $421,237 |
 | | change | +14.6% | +6.3% | +3.3% | +0.4% | -3.3% |
 | Disposable cash income | before | $28,016 | $68,103 | $107,228 | $157,593 | $324,481 |
-| | after | $33,932 | $73,889 | $109,866 | $153,278 | $246,082 |
+| | after | $33,932 | $73,889 | $109,865 | $153,278 | $246,082 |
 | | change | +21.1% | +8.5% | +2.5% | -2.7% | -24.2% |
 | Spendable cash (after health costs and consumption taxes) | before | $24,911 | $61,807 | $98,816 | $146,974 | $310,917 |
 | | after | $31,433 | $69,738 | $105,951 | $149,316 | $239,752 |
@@ -73,7 +73,7 @@ Each row's fifth amount is spread over the fifth's households in proportion to t
 | Kind of household | Scope | Share of households | Average change | Share losing | Losing over 2% of income | Losing over 3% of income |
 | --- | --- | --- | --- | --- | --- | --- |
 | All households | all | 100.0% | −$5,572 | 31.1% | 23.6% | 21.7% |
-| All households | Q1-Q4 | 100.0% | +$10,649 | 13.9% | 4.8% | 2.6% |
+| All households | Q1-Q4 | 100.0% | +$10,648 | 13.9% | 4.8% | 2.6% |
 | Working-age, no children (workers without children) | all | 35.8% | −$16,021 | 54.3% | 37.3% | 33.2% |
 | Working-age, no children (workers without children) | Q1-Q4 | 32.0% | +$3,115 | 36.1% | 12.4% | 6.7% |
 | Families with children | all | 27.1% | +$315 | 21.7% | 20.0% | 19.6% |
@@ -149,7 +149,7 @@ D3's own year paths (`incidence-phase-in.csv` profiles; every E row and the mini
 | 2030 | +$7,942 | +$4,110 | +$2,411 | +$247 | −$40,980 |
 | 2031 | +$8,154 | +$4,742 | +$3,064 | +$269 | −$49,688 |
 | 2032 | +$9,070 | +$5,633 | +$3,801 | +$527 | −$53,441 |
-| 2033 | +$10,855 | +$7,776 | +$5,818 | +$1,567 | −$59,702 |
+| 2033 | +$10,855 | +$7,776 | +$5,818 | +$1,567 | −$59,701 |
 | 2034 | +$12,660 | +$10,097 | +$8,130 | +$3,085 | −$67,078 |
 | 2035 | +$15,204 | +$14,016 | +$12,391 | +$6,029 | −$72,164 |
 | 2036 | +$18,826 | +$17,881 | +$15,486 | +$7,603 | −$75,788 |

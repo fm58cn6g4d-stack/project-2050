@@ -42,7 +42,7 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | C41 | D3 | 60.0 | 0.0 | 7.3 | 0.0 |
 | C43 | D3 | 180.0 | 0.0 | 22.6 | 0.0 |
 | CB1 | D3 | −141.5 | 0.0 | — | 0.0 |
-| CLI-1 | D3 | 0.0 | 870.9 | 0.0 | 39.2 |
+| CLI-1 | D3 | 0.0 | 870.8 | 0.0 | 39.2 |
 | CLI-11 | D3 | 0.0 | 14.0 | 0.0 | 0.7 |
 | CLI-11R1 | D3 | 0.0 | 1.1 | 0.0 | 0.0 |
 | CLI-1HC | D3 | 0.0 | 3.0 | 0.0 | 0.0 |
@@ -128,7 +128,7 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | Settlement S10: Like-kind exchanges ended beyond the booked $500K cap | D3 | 40.0 | 0.0 | 4.9 | 0.0 |
 | Settlement S11: Housing stage 2 (HOU-4D.01) a capped program, not a right, shaped on enrollment | D3 | 0.0 | −40.7 | 0.0 | −18.6 |
 | Settlement S14: An AGI surtax of 2 points above $100K/$200K (G19 B's step, kept in G24 B), from FY2037 | D3 | 529.6 | 0.0 | 190.0 | 0.0 |
-| Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39 | D3 | 0.0 | −19.0 | 0.0 | 0.0 |
+| Settlement S17: PH-3: the clean-energy credits (CLI-1) held at their FY2037 level in FY2038-39 | D3 | 0.0 | −18.9 | 0.0 | 0.0 |
 | Settlement S18: The health contribution's exemption moved to 200%-300% of poverty (D3) | D3 | −135.4 | 0.0 | −26.7 | 0.0 |
 | Settlement S19: The worker transition credit extended to working Medicare enrollees (narrow C2) | D3 | 0.0 | 81.2 | 0.0 | 21.9 |
 | Settlement S20: The VAT's price step: outlays indexed to prices (Social Security, other indexed mandatory spending, the plan's CPI rows) rise once by the 2.88% rate | D3 | 0.0 | 488.2 | 0.0 | 120.1 |
@@ -255,7 +255,7 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | Education (EDU-1, -3, -4, -5) | benefit | 830.0 | 830.0 | 1.00 | EDU, EDU3, EDU4 |
 | Scholarship credit repealed (EDU-7) | cost | 40.0 | 40.0 | 1.00 | EDU7 |
 | Housing (HOU-1) | benefit | 688.0 | 688.0 | 1.00 | HOU |
-| Clean-energy credits, household share (30% of CLI-1) | benefit | 255.6 | 255.6 | 1.00 | E1h, PH3 |
+| Clean-energy credits, household share (30% of CLI-1) | benefit | 255.6 | 255.5 | 1.00 | E1h, PH3 |
 | Work: apprenticeships, service, UI, wage insurance | benefit | 136.4 | 136.4 | 1.00 | LAB8, LAB9, LAB11, LAB18 |
 | AI and work transition support (AI-4) | benefit | 200.0 | 200.0 | 1.00 | E12 |
 | Low-income energy: retrofits and bill protection (CLI-5W, CLI-5L) | benefit | 91.2 | 91.2 | 1.00 | CLIW, CLIL |

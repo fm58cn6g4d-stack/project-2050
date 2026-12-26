@@ -329,5 +329,17 @@ ok("gas switching: every switched unit stays on the books as its own plant type"
 _ge = {x["year"]: x for x in m.run_engine(dict(cases=[dict(_dcase, policy=dict(_dcase["policy"], gasEnd=2045))], mcDraws=0, mcSeed=1, world=dict(m.config()["world"], coalUnits=_cu)))["cases"]["decided"]}
 ok("gas switching: where a policy ends their gas in 2045, they close then", _ge[2044]["cap"]["cg"] > 1 and _ge[2045]["cap"]["cg"] == 0, f"{_ge[2044]['cap']['cg']:.1f} GW in 2044")
 
+# an owner's announced closing date holds for capacity already under notice for a later year (Codex on #798)
+_js4 = """const M=require(process.argv[1]),R=Object.assign(JSON.parse(process.argv[2]),{annEarly:1,annKept:1}),w=Object.assign({},M.WORLD);
+const U=[{mw:500,hr:10.5,fuel:2.4,ef:0.095,y0:1960,fgd:1,kind:'utility',pipe:50,close:2034,due:[[2034,250]]}];
+const o=M.coalOwners(U,R,{y:2033,d:{firm:1000,bands:Array(40).fill(20)},P5:0,lam:0,w,need:1000,firmBase:0,kNew:100,rule:null,refi:false,room:1});console.log(JSON.stringify([o.closed,U[0].mw]))"""
+_a = json.loads(subprocess.run(["node", "-e", _js4, os.path.join(os.path.dirname(os.path.abspath(__file__)), "engine", "cfd-model.js"), json.dumps(_cu["rules"])], check=True, capture_output=True, text=True).stdout)
+ok("coal owners: a unit whose owner keeps the announced date closes whole on it, notices for later years included", abs(_a[0] - 0.5) < 1e-9 and _a[1] < 1e-6, f"{_a}")
+# the owners' list and the fleet total are the same coal, in every year and in the case with the most retrofits
+_all = dict(json.loads(json.dumps(m.config())), mcDraws=0, keep=["coalOwners"])
+_all["cases"] = [{k: v for k, v in c.items() if k not in ("mc", "households")} for c in _all["cases"] if c["id"] in ("cl", "decided", "retro_hi_rcredit")]
+_gap = {i: max(abs(q["coalOwners"]["open"] - q["cap"]["coal"]) for q in v if q.get("coalOwners")) for i, v in m.run_engine(_all)["cases"].items()}
+ok("coal owners: their units add up to the fleet every year", len(_gap) == 3 and max(_gap.values()) < 1e-6, f"{_gap}")
+
 print(f"{len(fails)} FAILED: {fails}" if fails else "energy model: all passed")
 sys.exit(1 if fails else 0)

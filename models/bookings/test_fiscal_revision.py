@@ -23,7 +23,7 @@ class Revision(unittest.TestCase):
     def test_base(self):
         B = D['B']
         self.assertLess(D['base_sim'][2056]['debt_gdp'], B['booked'].rows[2056]['debt_gdp'])
-        self.assertAlmostEqual(sum(B['ph3'].values()), 19.12, delta=0.1)   # 20.8 before MOD-energy 0.5.0 (coal owners decide, no one acts before the law, factories grow by degrees); 47.1 before option C (MOD-energy 0.4.0: BAAJA in every case, the standard on sales; BAAJA's added credits peak by FY2037, so PH-3's hold at FY2037's level saves less); 47.2 before the model sync of December 2 (the climate export rerun with the fee from 2031); CLI-1 alone (fiscal_frontier matched CLI-10 etc. before step 9)
+        self.assertAlmostEqual(sum(B['ph3'].values()), 18.95, delta=0.1)   # 20.8 before MOD-energy 0.5.0 (coal owners decide, no one acts before the law, factories grow by degrees); 47.1 before option C (MOD-energy 0.4.0: BAAJA in every case, the standard on sales; BAAJA's added credits peak by FY2037, so PH-3's hold at FY2037's level saves less); 47.2 before the model sync of December 2 (the climate export rerun with the fee from 2031); CLI-1 alone (fiscal_frontier matched CLI-10 etc. before step 9)
 
     def test_goal_a_level(self):
         s = D['G']['A']['sim']
