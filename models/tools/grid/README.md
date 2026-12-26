@@ -34,6 +34,7 @@ python3 -m gridsim.export ; python3 -m gridsim.pages          # the page's data
 python3 -m gridsim.pjm                                        # the Mid-Atlantic page, with a repeat of the December 2022 storm
 python3 -m gridsim.extras ; python3 -m gridsim.sources        # power sources and tools added to the plan, one at a time
 python3 -m gridsim.regional_bills                             # bills and Mid-Atlantic tables from the regional check
+python3 tests/coal_dates.py base odds ; python3 tests/coal_dates.py utility valve all odds+utility odds+valve odds+all ; python3 tests/coal_dates.py sum  # closing dates for coal plants that take a loan
 python3 -m gridsim.compare       # beside outside studies
 python3 -m gridsim.alone         # every region without its neighbors
 python3 -m gridsim.regional                                   # beside the regional design in dossiers/clean-power/regional
