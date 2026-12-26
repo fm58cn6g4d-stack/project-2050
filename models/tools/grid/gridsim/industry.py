@@ -40,8 +40,8 @@ class Chain:
     def settle(s, y, step, used, dual, wacc, credit=0., public=0., years=6., life=30, ret=.12, speed=1., q=None):
         """After the year is solved: what makers earned, and what they start building. `used` in units a year; `dual` is what one more unit a year would have been worth, $ a year over the plant's life."""
         K = np.maximum(s.avg, 1e-9); s.util = np.asarray(used)/K; now = np.maximum(np.asarray(dual), 0)/crf(wacc, life); w = .5**step; s.rent = w*s.rent+(1-w)*now if y > s.y0 else now      # makers want to see prices last before they build
-        coming = sum((v for _, v in s.coming), np.zeros(len(s.K))); planned = s.K+coming; busy = s.util > .9; left = np.maximum(s.rent-s.price*s.slope*coming/np.maximum(s.K, 1e-9), 0)      # what is already being built will bring the price down
-        s.q = (left+credit)/crf(ret, max(years, 1.))/(s.capacity_cost*(1-public)) if q is None else np.atleast_1d(q); grow = np.where(busy & (s.q > 1), s.response*speed*np.log(np.maximum(s.q, 1)), 0.)
+        coming = sum((v for _, v in s.coming), np.zeros(len(s.K))); planned = s.K+coming; busy = np.clip((s.util-.8)/.2, 0, 1); left = np.maximum(s.rent-s.price*s.slope*coming/np.maximum(s.K, 1e-9), 0)      # what is already being built will bring the price down
+        s.q = (left+credit)/crf(ret, max(years, 1.))/(s.capacity_cost*(1-public)) if q is None else np.atleast_1d(q); grow = busy*s.response*speed*np.log(np.maximum(s.q, 1))      # by degrees between 80% and full use, so a small change elsewhere can't flip it on or off
         most = np.asarray(used)*s.ahead; on = y+max(1, round(s.lead)); at = planned      # nobody builds for more than a set multiple of today's orders
         for j in range(step if y >= s.y0 and grow.any() else 0):
             up = np.maximum(np.minimum(at*(1+grow), np.maximum(most, at)), at); s.coming.append((int(on+j), up-at)); at = up
