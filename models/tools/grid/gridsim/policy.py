@@ -35,7 +35,8 @@ OFF = dict(
     gridmoney=False, builder=False, builder_first=2037,
     delivery=False, delivery_lead=0, vehicles=False, heat=False, wx=False, certfix=False, refi=False,
     coal_idle=False, conn_extra=0., pjm_rule=True,     # tests, none adopted: idle coal closing, faster connections, the model without PJM's reserve requirement
-    switch_end=None, switch_loan=True,           # coal units that switch to gas: the first year they may not burn it (a test), and whether CLI-11.07's refinancing still covers a unit that switches (undecided; memo 11)
+    loan_dates=True,                             # CLI-11.07's loans come with a last closing date, spread over 2033-39 (memo 11 B, DEC-2026-12-28-03); acts only with `refi` on. False is a test
+    switch_end=None, switch_loan=True,           # coal units that switch to gas: the first year they may not burn it (a test), and whether CLI-11.07's refinancing covers one that switches, for the coal equipment it shuts (adopted, same decision). False is a test
     coal_early=False,                            # a test: coal owners give notice as soon as a scheduled carbon price promises losses beyond what they will bear, instead of by the odds fitted to the record
     coal_cap=None,                               # under the plan no yearly limit on coal closings (Espen, December 25, 2026); two years' notice and the hold where power is short set the pace. Tests: the record's pace (0.08) and just above the fastest region-year on record (0.22)
     ease='',                                     # tests of the building limits: 'conn', 'build' or 'all' doubles them from 2029

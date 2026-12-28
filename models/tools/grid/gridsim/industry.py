@@ -27,7 +27,7 @@ class Chain:
 
     def at(s, q):
         """Normal output in year q, from what is open and what is being built."""
-        return (s.K+sum((v for on, v in s.coming if on <= q), np.zeros(len(s.K))))*s.ease*(q >= s.y0)
+        return (s.K+sum((v for on, v in s.coming if on <= q), np.zeros(len(s.K))))*(s.ease if q >= 2029 else 1.)*(q >= s.y0)      # ease: a test that loosens limits from 2029
 
     def open(s, y, step=1):
         """Normal output a year, averaged over the years this step covers; what opens by year y joins the total."""

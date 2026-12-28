@@ -58,7 +58,7 @@ Every number the model assumes is a row of [`data/assumptions.csv`](data/assumpt
 | Interest rates | Set by the wider economy; low and high cases run |
 | Growth in all demand but prices' effect on it; electric cars and heat pumps, policy by policy | From `MOD-energy`; low and high cases run |
 | National growth in data centers | No study of how it responds to power prices was found; low, high and price-sensitive cases run |
-| Most new reactors (1 GW), gas plants (6 GW), batteries (15 GW), long storage (3 GW) and capture plants (4 GW) one zone adds a year | Guards against absurd answers in one place. In the finished plan the reactor and battery ones are reached in one zone, in some years; with cheap clean plants the reactor one is reached in up to 12 zones. Runs with it halved and doubled show what it does |
+| Most new reactors (1 GW), gas plants (6 GW), batteries (15 GW), long storage (3 GW) and capture plants (4 GW) one zone adds a year | Guards against absurd answers in one place. In the finished plan the reactor one is reached in one zone from 2046 and the gas one in two zones in 2030; with cheap clean plants the reactor one is reached in up to 13 zones. Runs with it halved and doubled show what it does |
 | Which lines stall for want of a permit or cost sharing | A fixed draw, made less likely by the permitting law |
 
 ### Sources and tools held out of the main runs

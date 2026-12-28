@@ -2,18 +2,30 @@
 
 Role: the version history of `MOD-grid`, newest first. Status: current.
 
-## 0.6.0 (2026-12-26)
+## 0.6.0 (2026-12-28)
 
 Espen, December 25: "treat each component of the energy future as a variable to simulate based on factors that affect it". Rates that were set in advance now come out of the simulation. All runs redone.
 
 - **Factories, crews, equipment and connection offices** grow when one more unit a year is worth more than the capacity to make it costs, and shrink when idle (`gridsim/industry.py`, `data/industries.csv`, `tests/test_industry.py`). This replaces fixed yearly growth in wind, solar, batteries, reactors and connections.
-- **Coal owners** have yearly odds of closing each unit, from its losses, age, size and owner, fitted to 2017-2025. This replaces a fixed tolerance for losses, which gave 45 GW of closings where 76 happened. The yearly limit on coal closings is gone.
+- **Coal owners** have yearly odds of closing each unit, from its losses, age, size and owner, fitted to 2017-2025, and checked against Britain after 2015. This replaces a fixed tolerance for losses, which gave 45 GW of closings where 76 happened. The yearly limit on coal closings is gone.
 - **Demand, data centers and rooftop solar** respond to the price of power. Old gas and oil plants close when they don't earn their upkeep. Young technologies get cheaper as they are built.
 - **Connections** follow signed agreements, the share of them that gets built, and what upgrades cost.
 - **Assumptions tab:** eight whole sets of assumptions on both today's law and the plan, and each main one alone.
 - The comparison uses `MOD-energy` 0.5.0 (#798).
 
-Results for the plan, 0.5.1 to 0.6.0: clean share in 2035 from 66% to 75%, in 2040 from 87% to 90%, in 2050 93% in both; coal open in 2035 from 95 GW to 51; payments under the clean standard over 2031-39 from about $95 billion to $12 billion. Today's law in 2035: 57% in both. The model now charges every buyer the going price when makers are full, which is about $86 billion of the plan's $269 billion cost in 2035; the page shows it.
+Results for the plan, 0.5.1 to 0.6.0: clean share in 2035 from 66% to 75%, in 2040 from 87% to 90%, in 2050 93% in both; coal open in 2035 from 95 GW to 89; payments under the clean standard over 2031-39 from about $95 billion to $11 billion. Today's law in 2035: 57% in both (57.5% now). The model now charges every buyer the going price when makers are full, which is about $55 billion of the plan's $240 billion cost in 2035; the page shows it.
+
+**Fixed in the review of #801, with every run redone (December 28):**
+
+- The clean standard's cost on power bills was a thousand times too small.
+- The low and high tests of federal aid didn't change the public share of training costs.
+- The going price for full factories was charged on plants already under way, announced lines and data centers, which have agreed their price, and reached each year's cost a year late.
+- Coal units newly switched to gas didn't count toward the Mid-Atlantic's requirement in the year they switched.
+- Coal owners giving notice early on a scheduled carbon price was part of the main runs. It has no record behind it, and Britain's record speaks against it, so it is now a variation (`coal_early`) and the main runs follow the fitted odds. That moves coal open in 2035 from 51 GW to 89. The clean share doesn't change.
+
+`tests/test_logic.py` has a check for each of the first four.
+
+Decided on December 28, after these runs were set up, and not in them: closing dates on coal refinancing loans (`DEC-2026-12-28-03`). `tests/coal_dates.py` tests them.
 
 Checks changed with the rules: builders may act on the carbon price from 2029, when the law exists, so the check on start dates allows that; and the test with nothing added leaves out one solver price, the worth of one more building site, that can have more than one right value.
 

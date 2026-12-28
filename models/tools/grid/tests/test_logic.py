@@ -52,6 +52,24 @@ def money():
     check('The Mid-Atlantic is reported short only when a shortage was the cheapest way out', not odd, f'{n:,} run-years, coal units newly switched to gas counted' if not odd else f'{len(odd)}: {odd[:4]}')
 
 
+def later():
+    """Three more from the second review of #801, and the closing dates on refinancing loans (DEC-2026-12-28-03)."""
+    s = start('plan', None); T_ = w.THERM; s.ret = np.where(s.ret > 2050, s.ret, 2036.5); own = s.ret == 2036.5; s.nxt = 2037; s.gp = np.full((NZ, w.NT), 3.); s.sc = np.zeros(NZ); s.pr = np.full((NZ, w.NT), 500.); s.pjmv = 0.; s.old_units(2035, 1, np.full((NZ, w.NT), 500.*8760)); fit = own & (T_.ret.values+20 > 2036.5)
+    check('An old gas or oil plant that earns its upkeep is still there the next time a year is solved', fit.sum() > 100 and (s.ret[fit] > 2037).all(), f'{int(fit.sum()):,} units made profitable and due to close in 2036, looked at in 2035; the next year solved is 2037')
+    off = []; paid = 0.; bad = []; n = 0; cap = []
+    for f in glob.glob(OUT+'/*.json'):
+        d = json.load(open(f)); o = d['out']; ys = sorted(map(int, o)); last = 0.; y0 = 2025; nm = os.path.basename(f)
+        if '~ease=' in nm: ref = load('plan')['out']; off += [(nm, y) for y in (2026, 2027, 2028) if abs(sum(np.ravel(o[str(y)]['co2']))-sum(np.ravel(ref[str(y)]['co2']))) > .5]
+        for y in ys: q = o[str(y)]; paid += q['conn_more_yr'] > 1e6; q['cost']['new']-last < q['conn_more_yr']/1e9+q['scarcity_bn']*(y-y0)-1e-3 and cap.append((nm, y)); last = q['cost']['new']; y0 = y
+        for u in d['coal']:
+            if u['loan']:
+                n += 1
+                if not d['setting']['refi'] or not d['setting']['loan_dates'] or w.COAL.kind[u['i']] == 'merchant' or u['loan'] < 2029 or not u['close'] < 2040 or not 0 <= u['moved'] <= 2: bad.append((nm, u['i']))
+    check('What builders pay for extra connections is in each year’s cost', paid > 0 and not cap, f'{int(paid):,} run-years with such payments')
+    check('Tests that loosen the building limits change nothing before 2029', not off, 'Connections, factories and crews, and both, against the plan')
+    check('Every refinancing loan goes to a utility, has a closing date before 2040, and moves it by two years at most', n > 0 and not bad, f'{n:,} loans in all the runs')
+
+
 def relax():
     s = start('plan', Y[:6]); s.run(); m = s.m; o0 = m.obj; b = m.basis; txt = []; ok = True
     for row, n in (('conn', 'grid connections'), ('crew', 'crews'), ('equip', 'equipment'), ('turbine', 'gas turbines'), ('windind', 'wind industry')):
@@ -132,4 +150,4 @@ def estimate():
 
 
 if __name__ == '__main__':
-    same(); saved(); money(); physics(); relax(); os.makedirs(DATA+'/results', exist_ok=True); json.dump(RES, open(DATA+'/results/logic.json', 'w'), indent=1); sys.exit(0 if all(r['ok'] for r in RES) else 1)
+    same(); saved(); money(); later(); physics(); relax(); os.makedirs(DATA+'/results', exist_ok=True); json.dump(RES, open(DATA+'/results/logic.json', 'w'), indent=1); sys.exit(0 if all(r['ok'] for r in RES) else 1)
