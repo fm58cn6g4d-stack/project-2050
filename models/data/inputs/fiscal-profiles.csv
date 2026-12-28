@@ -130,7 +130,7 @@ bill,CLI-10,,out_other_mandatory,,1,gdp,,0.0,,,"Time-limited capital (D4-B): sha
 bill,CLI-5H,,out_other_mandatory,2040,1,cpi,,,,,"Nothing in FY2030-39 (inside CLI-5); from FY2040 fiscal-after.csv, then CPI (clean power booking)"
 bill,CLI-11,,out_other_mandatory,,1,gdp,,0.797989,,,"Shape in fiscal-years.csv; perm fitted so FY2040 is the path's $0.7B, then GDP (clean power booking)"
 bill,CLI-3A,,out_other_mandatory,,1,gdp,,0.0,,,"Pays out nothing (DEC-2026-11-14-02): the standard's payments are all general-fund receipts (C3A); kept at zero so the provision stays visible (clean power booking)"
-bill,CLI-4R,,out_other_mandatory,,1,gdp,,1.073114,,,"Shape in fiscal-years.csv; perm fitted so FY2040 is the model path's $0.98B, then GDP (clean power booking)"
+bill,CLI-4R,,out_other_mandatory,,1,gdp,,1.013670,,,"Shape in fiscal-years.csv; perm fitted so FY2040 is the model path's $0.90B, then GDP (clean power booking)"
 base revenue,C1T,,rev_individual,2040,1,gdp,,,,,"Nothing in FY2030-39; from FY2040 fiscal-after.csv, then GDP (DEC-2026-11-13-13; clean power booking)"
 base revenue,C3A,,rev_individual,,1,gdp,,0.000000,,,"The standard's payments: shape in fiscal-years.csv; FY2040-50 the energy model's year by year (fiscal-after.csv; option C, Espen, December 24, 2026), so no perm (clean power booking)"
 base revenue,CXA,,rev_individual,,1,gdp,,0.000000,,,24.4% offset on C3A: shape in fiscal-years.csv; FY2040-50 in fiscal-after.csv, as C3A (clean power booking)
@@ -182,7 +182,7 @@ bill,XP-CORPS-BLD,,out_disc_nondefense,,1,cpi,,0.999317,,,"The Corps' expansion,
 bill,XP-ESA-CONSULT,,out_disc_nondefense,,1,cpi,,0.999850,,,"The consultation staff (fiscal-years.csv; consultation_booking.py); perm fitted so FY2040 is the row's, then prices (DEC-2026-12-21-04)"
 bill,XP-NMFS-PERMIT,,out_disc_nondefense,,1,cpi,,1.000725,,,"The consultation staff (fiscal-years.csv; consultation_booking.py); perm fitted so FY2040 is the row's, then prices (DEC-2026-12-21-04)"
 bill,CLI-5H1,,out_other_mandatory,,1,gdp,,0.000000,,,nothing after FY2039 (fiscal-years.csv; climate_r1_booking.py); DEC-2026-12-22-03
-bill,CLI-1R1,,out_other_mandatory,,1,gdp,,0.000000,,,nothing after FY2039 (fiscal-years.csv; climate_r1_booking.py); DEC-2026-12-22-05
+bill,CLI-1R1,,out_other_mandatory,,1,gdp,,0.000000,,,"after FY2039, fiscal-after.csv (fiscal-years.csv; climate_r1_booking.py); DEC-2026-12-22-05"
 bill,CLI-11R1,,out_other_mandatory,,1,gdp,,0.000000,,,nothing after FY2039 (fiscal-years.csv; climate_r1_booking.py); DEC-2026-12-22-06
 bill,CLI-5HA,,out_disc_nondefense,,1,cpi,,1.001389,,,"perm fitted so FY2040 is the row's, then prices (fiscal-years.csv; climate_r1_booking.py); DEC-2026-12-22-17"
 bill,CLI-1HC,,out_other_mandatory,,1,gdp,,0.000000,,,nothing after FY2039 (fiscal-years.csv; climate_r1_booking.py); DEC-2026-12-22-19

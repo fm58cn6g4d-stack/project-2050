@@ -36,3 +36,39 @@ ccs_retrofit_hr_gas,0.211,0.180,0.244,"heat-rate penalty, combined cycle: EPA IP
 coal_damp,0.6,0.4,0.8,"diagnostic only, not in the plan's runs: the share of the way coal and gas generation move in a period from the dispatch at last period's prices toward this period's (partial adjustment, engine option coalDamp). Tested against HI-1 and HI-2 and the engine's own gas-price elasticity; not adopted because it lowers that elasticity further (results.md, HI-1)"
 firm_base_gw,59,46,65,"GW of existing plants the engine's fleet leaves out of firm capacity when it plans next year: hydro and other small plants at peak above their yearly average (15), pumped storage at 85% (20) and oil plants at 90% (24). EIA-930 hourly 2025 (SRC-4644) and EIA-860M, November 2026 (SRC-4645); dossiers/clean-power/regional/storage.md. The range is a judgment. Fixes RF-053"
 ces_sales_ratio,0.921,0.90,0.95,"electricity sales over generation, 2025: CLI-3A.01 sets a share of sales, the engine works on generation. EIA-861M sales of 4,064.7 TWh over 4,412.8 TWh of utility-scale generation plus net imports, lower 48 (computed by the grid simulator, models/tools/grid, from EIA-861M, EIA-923 and EIA-930). Checked December 24, 2026 against EIA's own totals: 2025 sales 4,079.9 TWh (EIA-861M sales_revenue.xlsx; Electric Power Monthly table 5.1) over 4,425.0 TWh of utility-scale generation (table 1.1) is 0.922; 2024 0.923, 2023 0.926; the rest is line losses and power made and used on site. Held constant to 2050; more data centers served at high voltage would raise it. Range: judgment"
+law_year,2029,2029,2029,the first year anyone counts on the plan's later prices: the plan can't be law before it. Before 0.5.0 investors acted on it from 2026
+coal_fom_run,37,33,41,"coal plant operating upkeep, 2017 $/kW-yr, as the grid simulator (models/tools/grid)"
+coal_fom_capex,16.5,13,20,"yearly big spending to keep a coal unit running, 2017 $/kW-yr; with the next two rows, as the grid simulator"
+coal_fom_age,0.126,0.1,0.15,"the same, for each year of age, 2017 $/kW-yr"
+coal_fom_scrubber,5.7,4.5,7,"the same, for a unit with a scrubber, 2017 $/kW-yr"
+coal_infl_2017,1.3,1.28,1.32,"2017 to 2025 dollars, as the grid simulator"
+coal_infl_2022,1.1,1.08,1.12,2022 to 2025 dollars. Labeled assumption
+coal_avail,0.8,0.75,0.85,share of hours a coal unit can run. Labeled assumption
+coal_fuel_2025,2.42,2.42,2.42,"average delivered coal cost, power sector, 2025, $/MMBtu: Electric Power Annual table 7.4 (SRC-5056). Scales each unit's 2025 cost to other years"
+coal_notice,2,1,3,"years from an owner's decision to closing, as the grid simulator. Judgment"
+coal_hold_until,2029,2029,2031,"federal hold orders keep closings to those already under way until this year, as the grid simulator"
+coal_tight,170,150,200,"$/kW-yr: where firm capacity is worth more than this, no unit is released (grid reliability), as the grid simulator"
+coal_cap_max,200,170,250,"$/kW-yr: the most firm capacity can earn, as the grid simulator"
+coal_cap_slope,0.08,0.05,0.12,firm capacity's value falls to nothing as the surplus over need reaches this share. Judgment
+coal_cap_norm,45,20,90,"$/kW-yr: what firm capacity typically earned in 2015-2025, already in the fitted odds. Judgment: auction prices in the Mid-Atlantic, little elsewhere"
+coal_margin_norm,-45,-60,-30,"$/kW-yr, 2025 dollars: the average unit's energy earnings less upkeep in the years the odds were fitted, before capacity value (coal_history.py)"
+coal_taper,5,3,8,"years before a known end over which owners run down big spending, as the grid simulator"
+coal_b0,-5.609,-5.609,-5.609,yearly odds of closing (log odds): fitted by coal_history.py to the units open in 2015 that closed by 2025
+coal_b_merchant,0.692,0.416,0.968,the same: added for a merchant owner
+coal_b_small,0.852,0.536,1.168,the same: added for a unit under 300 MW
+coal_b_age,0.0445,0.0313,0.0577,the same: for each year of age
+coal_b_margin,0.0029,0,0.0061,the same: for each $/kW-yr of earnings. Weak in the record: earnings alone predict little
+coal_trend,0.5,0.35,1,"the fitted yearly odds times this: closures in 2024 and 2025 (3.3 GW a year) ran at 0.46 of the fitted pace, as demand grew. Gives 101 GW closed by 2050 under current law, against EIA's 70 GW without the 2024 power plant rules and 100 to 125 GW with them (AEO2026)"
+coal_most,1,0.2,1,"the most of a unit's capacity whose owners give notice in a year when losses are very large. No ceiling from past closures (Espen, December 25, 2026); the low end is Britain's pace after 2015"
+coal_ramp,300,150,300,"$/kW-yr of loss beyond the usual at which every owner gives notice. Set so a loss of about $50, roughly Britain's from its 2015 carbon price, gives about Britain's 17% a year (17.5 GW in 2015 to 8.5 GW in 2019: DUKES 2017; Green and Staffell 2021). The loss is an estimate"
+coal_refi_shift,25,10,40,$/kW-yr: how much sooner a utility or public owner lets go when CLI-11.07 refinances the old debt. Judgment: the grid simulator cuts the loss they bear from 30 to 40 down to 10
+coal_conv_capex,484.74,346.24,600,"2022 $/kW for a 75 MW unit, falling with size to the 0.35 power: switching a coal boiler to gas (EPA, 2023 Reference Case, table 5-18; low: cyclone boilers)"
+coal_conv_pipe,140,60,210,"$/kW for the gas line to a unit missing from EPA's plant-by-plant table 5-22, which coal_gas_line.csv holds for the rest (average $210): the table's capacity-weighted median, as the grid simulator. Labeled assumption"
+coal_conv_life,15,10,20,years over which an owner recovers the switch. Judgment
+coal_conv_rate,0.07,0.06,0.09,real cost of money for the switch. Judgment
+coal_announced_early,0.17,0,1,"share of announced closings that happen on time while federal hold orders last: owners closed 2.6 of 8.5 GW planned for 2025 and, through November, none of 6.4 GW planned for 2026 (EIA, Today in Energy, April 13, 2026, SRC-4723; EIA-860M, December 2025 and November 2026)"
+coal_announced_delay,3,1,6,"years an announced closing missed under a hold order is put off, as the grid simulator"
+coal_announced_kept,0.8,0.17,1,share of announced closings that happen once hold orders end. Judgment: owners who set a date have usually arranged replacements; the low end is the 2025-26 record
+floor_fade_from,2035,2035,2050,the engine's yearly minimum of 20 GW of solar and 8.5 GW of wind stands for state mandates and signed contracts. From this year it fades: few of either run into the 2040s. Judgment
+floor_fade_to,2045,2040,2060,the year the minimum build reaches zero. Judgment
+factory_smooth,0.2,0.1,0.3,"width of the range of use (share of capacity) over which factories and crews go from no growth to full growth, centered on the engine's 85% mark, and from no shrinking to full shrinking, centered on 60%. Judgment: before, a year at 84.9% of capacity meant no growth and 85.1% meant all of it, so small changes elsewhere moved wind building by 15% for good"
