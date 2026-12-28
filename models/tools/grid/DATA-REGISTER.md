@@ -1,6 +1,6 @@
 # Data register
 
-Every source, with its date, license and what was done to it. "Raw" files stay outside the repository; only the processed files listed are committed. All were read between December 22 and 23, 2026.
+Every source, with its date, license and what was done to it. "Raw" files stay outside the repository; only the processed files listed are committed. All were read between December 22 and 26, 2026.
 
 | Source | Vintage | License | Used for | Processed into |
 | --- | --- | --- | --- | --- |
@@ -9,6 +9,12 @@ Every source, with its date, license and what was done to it. "Raw" files stay o
 | EIA Form 923 | 2024, 2025 | U.S. public domain | Output, fuel use, fuel cost, storage losses. 2024 only corrects wind and solar; 2025 is the test year | `gen2025_*.csv`, `fuel2025_*.csv`, `vre_ratio.csv`, `vre_ratio_us.csv` |
 | EIA Form 930 | 2021, 2022, 2025 | U.S. public domain | Hourly demand and trade | `zone_energy.csv`; hourly files raw |
 | EIA Form 861M | 2025 | U.S. public domain | Yearly sales by state | `zone_energy.csv` |
+| EIA Form 923, earlier years; EIA wholesale power prices (ICE hubs); EIA-860M retirements | 2014-2023; 2014-2025; November 2026 | U.S. public domain, except the hub prices, which EIA republishes from the Intercontinental Exchange (only results are committed) | Testing the coal closing rule against 2016-2025 | `results/coal_history.json` |
+| [EPA 2023 power sector modeling documentation](https://www.epa.gov/power-sector-modeling/documentation-2023-reference-case), tables 5-18 and 5-22 | April 2024 | U.S. public domain | What it costs to switch a coal unit to gas, with a pipeline to each plant | `gas_switch.csv`; rows of `assumptions.csv` |
+| [LBNL Queued Up, 2026 edition](https://emp.lbl.gov/publications/queued-2026-edition-characteristics) | June 2026, data through 2025 | Public report; facts cited | Connection agreements signed by region and year, projects waiting, and the share built. Yearly signings are read from a chart, to about 1 GW | `research/connection_agreements.csv` |
+| EIA Form 861M, sales and revenue; small-scale solar | 2025 | U.S. public domain | Average price customers pay, and rooftop solar, by state | `retail_rooftop.csv` (`etl/x3_retail_rooftop.py`) |
+| Supply chain evidence: factory costs and lead times, the 45X credit, imports, learning rates, jobs and training, past turbine prices, data center siting, connection costs of projects that quit | Mostly 2015 to 2026; each row dated | Public reports and papers; facts cited with a link and a short quote. About a third were read only as search excerpts, and the note says so | How fast each supply chain grows and shrinks | `research/industry_drivers.csv`, `industries.csv` |
+| [SEIA and Wood Mackenzie, Solar Market Insight Q4 2026](https://seia.org/research-resources/solar-market-insight-report-q4-2026/) | December 8, 2026 | Public summary; facts cited | Projects that locked in today's credits; a forecast to set beside today's law | `assumptions.csv`, `results/outside.json` |
 | EIA natural gas prices | Monthly, through 2026 | U.S. public domain | What power plants paid for gas by state and month | raw `ngp.pkl` |
 | EIA Annual Energy Outlook 2026, as packaged in ReEDS | 2026 | U.S. public domain | Future gas prices (baseline, high oil and gas supply, low supply) | read directly |
 | ReEDS, National Laboratory of the Rockies (formerly NREL) | GitHub main, December 2026 | BSD 3-clause | Zones, transfer limits, line costs, outage rates by temperature, state clean power laws, technology costs (ATB 2024) | `zones.csv`, `links.csv`, `county_zone.csv` |
@@ -27,10 +33,11 @@ Every source, with its date, license and what was done to it. "Raw" files stay o
 | [PJM 2026 ELCC and reserve requirement study](https://www.pjm.com/-/media/DotCom/planning/res-adeq/elcc/2026-pjm-elcc-rrs.pdf), table 5 | October 30, 2026 | Public report; facts only | PJM's requirement, forecast peak and expected supply, 2027 to 2036 | `pjm_requirement.csv` |
 | [PJM ratings for the 2029/30 auction](https://www.pjm.com/-/media/DotCom/planning/res-adeq/elcc/29-30-bra-elcc-class-ratings.pdf) and [preliminary ratings to 2042](https://www.pjm.com/-/media/DotCom/planning/res-adeq/elcc/preliminary-elcc-class-ratings-for-period-dy28-dy42-elcc.pdf) | 2026 | Public reports; facts only | The share of each kind of plant that counts | `pjm_accreditation.csv` |
 | [PJM load forecast](https://www.pjm.com/-/media/DotCom/library/reports-notices/load-forecast/2026-load-report.pdf) | January 2026 | Public report; facts only | The "demand as PJM forecasts" test | `gridsim/world.py`, `adequacy.py` |
+| PJM auction reports for [2027/28](https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2027-2028/2027-2028-bra-report.pdf) and [2028/29](https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2028-2029/2028-2029-bra-results-report.pdf) | 2025 and 2026 | Public reports; facts only | What auctions already held cleared at, 2026 to 2028 | `assumptions.csv` |
 | PJM 2029/30 auction, and [POWER's report on it](https://www.powermag.com/blog/pjm-capacity-shortfall-surges-to-16-3-gw-in-third-consecutive-auction-to-miss-reliability-target/) | December 22 and 23, 2026 | Facts only | The 16.3 GW gap, and prices with and without the cap | `assumptions.csv` |
 | [PJM report on Winter Storm Elliott](https://www.pjm.com/-/media/DotCom/library/reports-notices/special-reports/2023/20230717-winter-storm-elliott-event-analysis-and-recommendation-report.pdf) | July 17, 2023 | Public report; facts only | Gas and coal failures and imports in the storm repeat | `gridsim/pjm.py` |
 | Project files: `models/tools/energy`, `models/tools/delivery`, `models/data/inputs/carbon-parameters.csv`, `charter/decisions.md`, `dossiers/clean-power/` | main at `e109e7d` | The project's own | Policy dates and strengths, vehicle and heat pump demand, agency staffing, crews and equipment, the comparison figures | `national_model.csv` (made by `etl/n1_national.py` from that commit, in a copy of the engine with one added line that returns electricity use by cars, trucks, heat pumps and factory heat, which it works out but doesn't return), `gridsim/policy.py` |
-| National energy model, `MOD-energy` 0.4.0 (#784) | main at `b15b958`, December 25, 2026 | The project's own | Comparison figures only. The runs still use `national_model.csv` for car, truck and heat pump demand; none of the three moved by more than 4.8 TWh in any year | `national_model_current.csv` (same script and added line, from `b15b958`) |
+| National energy model, `MOD-energy` 0.5.0 (#798, merged December 28, 2026) | `7cfc52f`, December 26, 2026 | The project's own | Comparison figures only. The runs still use `national_model.csv` for car, truck and heat pump demand; none of the three moved by more than 4.8 TWh in any year | `national_model_current.csv` (same script and added line, from `7cfc52f`) |
 | National Conference of State Legislatures, [state limits on new reactors](https://www.ncsl.org/research/environment-and-natural-resources/states-restrictions-on-new-nuclear-power-facility.aspx) | April 2026 | Public page; facts only | Which zones can get new reactors | `nuclear_sites.csv` |
 | Tests of other layouts of the 35 GW (`DEC-2026-12-23-03`) | December 24, 2026 | The project's own; the splits are this model's assumption | The "20 GW from the Midwest" and "Texas says no" tests | `ties_midwest20.csv`, `ties_notexas.csv` |
 | Regional check, `dossiers/clean-power/regional/bills.md` | December 23, 2026 | The project's own | Home electric bills by region and cleaner supply in the Mid-Atlantic, shown as that check's results | page data, by `gridsim/regional_bills.py` |
@@ -47,6 +54,7 @@ Each row in `data/research/` has its own link and date. Coordinates of planned l
 | `nuclear_events.csv` | Restarts, uprates, new reactors and closures |
 | `offshore_wind_status.csv` | Each project, December 2026 |
 | `data_centers_by_state.csv` | Demand now, and 2030 range |
+| `industry_drivers.csv` | 234 rows on supply chains; rows with no value say what couldn't be found |
 | `queues_by_region.csv`, `gas_turbine_supply.csv`, `curtailment_2025.csv`, `siting_restrictions_by_state.csv`, `state_clean_laws_changes.csv` | Connection waits, turbine output, wasted power, local bans, state law changes |
 
 ## Could not be used

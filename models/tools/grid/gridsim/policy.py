@@ -26,6 +26,7 @@ def _path():
 PATH = _path()
 OFF = dict(
     baaja=True, staffing='none',                 # the law is in force (signed December 3, 2026); agencies stay at today's staff unless the plan restaffs them
+    credit_scale=1.,                             # a test: the plan's credits for power, factories and rooftop solar, and its aid to factories, larger or smaller than adopted
     credits=False, credits_from=2029.15,         # R1, about February 2029 (DEC-2026-12-22-05)
     price=False, price_first=2031, price_repeal=None, price_scale=1.,
     ces=False, ces_first=2031, ces_2035=.80, ces_2040=1., ces_cap=40.,
@@ -34,7 +35,12 @@ OFF = dict(
     gridmoney=False, builder=False, builder_first=2037,
     delivery=False, delivery_lead=0, vehicles=False, heat=False, wx=False, certfix=False, refi=False,
     coal_idle=False, conn_extra=0., pjm_rule=True,     # tests, none adopted: idle coal closing, faster connections, the model without PJM's reserve requirement
-    early_response=False,                        # developers and coal owners do not act on the plan before it is law
+    loan_dates=True,                             # CLI-11.07's loans come with a last closing date, spread over 2033-39 (memo 11 B, DEC-2026-12-28-03); acts only with `refi` on. False is a test
+    switch_end=None, switch_loan=True,           # coal units that switch to gas: the first year they may not burn it (a test), and whether CLI-11.07's refinancing covers one that switches, for the coal equipment it shuts (adopted, same decision). False is a test
+    coal_early=False,                            # a test: coal owners give notice as soon as a scheduled carbon price promises losses beyond what they will bear, instead of by the odds fitted to the record
+    coal_cap=None,                               # under the plan no yearly limit on coal closings (Espen, December 25, 2026); two years' notice and the hold where power is short set the pace. Tests: the record's pace (0.08) and just above the fastest region-year on record (0.22)
+    ease='',                                     # tests of the building limits: 'conn', 'build' or 'all' doubles them from 2029
+    expect_from=2029, expect_share=1.,           # owners and builders count on the plan's carbon price only once it is law (early 2029), and on all of its scheduled rise; half is a test (they fear repeal)
     demand='central', build='central', gas='central', capcost='central', linedelay=0)
 SWITCHES = ['baaja', 'staffing', 'credits', 'price', 'ces', 'pps', 'ccs45q', 'gridlaw', 'queue', 'largeload', 'utilrules', 'gridmoney', 'builder', 'delivery', 'vehicles', 'heat', 'wx', 'certfix', 'refi']
 

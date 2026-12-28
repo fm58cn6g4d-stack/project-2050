@@ -1,0 +1,34 @@
+{
+ "wind": {
+  "kind": "fit",
+  "years": "2006-2012",
+  "growth_actual": 0.267,
+  "growth_rule": 0.267,
+  "response_fitted": 0.29,
+  "response_used": 0.29
+ },
+ "equip": {
+  "kind": "carried over from wind",
+  "years": "2023-2026",
+  "growth_actual": 0.223,
+  "growth_with_wind_response": 0.529,
+  "growth_rule": 0.228,
+  "note": "About 1,700 large units a year supplied (343 made here, a fifth of the total: DOE); announced additions 70, 410 and 930 units (Wood Mackenzie, September 2025)"
+ },
+ "turbine": {
+  "kind": "carried over from wind",
+  "years": "2025-2030",
+  "growth_actual": 0.084,
+  "growth_with_wind_response": 1.313,
+  "growth_rule": 0.091,
+  "note": "GE Vernova's plan, 20 to 30 GW a year. Far slower than prices alone would give: makers remember 2002"
+ },
+ "solar": {
+  "kind": "carried over from wind",
+  "years": "2022-2025",
+  "growth_actual": 1.07,
+  "growth_with_wind_response": 0.285,
+  "growth_rule": 0.681,
+  "note": "U.S. module plants, about 8 to 71 GW a year, drawn by the factory credit rather than by prices"
+ }
+}

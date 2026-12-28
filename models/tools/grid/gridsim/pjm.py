@@ -12,7 +12,7 @@ WORST = dict(gas=1-33404/86058, coal=1-7165/45183); REST = dict(gas=.77, coal=1-
 
 
 def storm(a):
-    c, y, real, alone = a; d = json.load(open(f'{OUT}/{c}.json')); sy = k.system(d['out'][str(y)], y, d['setting']); sh = k.shapes('Winter Storm Elliott'); q = k.inputs(sy, sh); P = np.where(AD.PJ)[0]
+    c, y, real, alone = a; d = json.load(open(f'{OUT}/{c}.json')); sy = k.system(d, y); sh = k.shapes('Winter Storm Elliott'); q = k.inputs(sy, sh); P = np.where(AD.PJ)[0]
     if real:      # the week runs December 20 to 26 in three-hour steps: December 24 is steps 32 to 39
         for i, t in enumerate(k.TT):
             g = 'gas' if t in GASC else 'coal' if t.startswith('coal') else None
