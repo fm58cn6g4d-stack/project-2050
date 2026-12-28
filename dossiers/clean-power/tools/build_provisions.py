@@ -58,6 +58,7 @@ OVERRIDE = {
                       current_law="Wind and solar connections reached a record of about 36 GW in 2024; "
                                   "no federal equipment reserve or build goal",
                       cost_source="Not booked; priced with the R07-R17 packages (DEC-2026-12-04-27)"),
+    "CLI-11.07": dict(decisions=["DEC-2026-11-13-06", "DEC-2026-12-22-06", "DEC-2026-12-28-03"]),
     "CLI-5.01": dict(cost_source="No cost: money already appropriated (IRA secs. 50121, 50122; DEC-2026-12-22-16)"),
     "CLI-5H.03": dict(cost_source="Not booked: pays only if the block grant's appropriation falls below the restored level"),
     "CLI-5H.04": dict(cost_source="Booked row CLI-5HA (#753; models/bookings/climate_r1_booking.py)"),
