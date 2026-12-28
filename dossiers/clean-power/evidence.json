@@ -11980,5 +11980,56 @@
   "supports": [
    "dossiers/foundations/notes/snap-sua-bill-credit.md"
   ]
+ },
+ {
+  "id": "EV-CLP-793",
+  "statement": "Section 12632(b) of the farm bill enacted in December, the Farm, Food, and National Security Act, rescinds the unobligated balances of the Inflation Reduction Act's section 21002(a).",
+  "claim": "data",
+  "figures": [
+   "12632",
+   "21002"
+  ],
+  "source": "SRC-6619",
+  "anchor": [
+   "12632. Rescissions; repeal",
+   "(b) Other rescission The unobligated balances of amounts appropriated by section 21002(a) of Public Law 117–169 ( 7 U.S.C. 6936 note) are rescinded."
+  ],
+  "grade": "A",
+  "fact_date": "2026-12",
+  "checked": "2026-12-28",
+  "recheck": "2027-01-15",
+  "context": "Enrolled text. The signing on December 23, 2026 rests on press reports (CBS News, UPI, Agri-Pulse, as #770 records); on December 28 Congress.gov's last action was \"Presented to President\" (December 18), with no public law number. CBO has not scored the bill, so the amount rescinded is not published. Section 21002(a) is the IRA's NRCS technical assistance and measurement money (EV-CLP-794).",
+  "supports": [
+   "dossiers/clean-power/1-problem.md",
+   "dossiers/clean-power/4-specification.md"
+  ],
+  "locator": "Title XII, subtitle F, sec. 12632(b)"
+ },
+ {
+  "id": "EV-CLP-794",
+  "statement": "The Inflation Reduction Act's section 21002(a) appropriated $1,000,000,000 for conservation technical assistance through the Natural Resources Conservation Service and $300,000,000 for a program to quantify carbon sequestration and farm greenhouse gas emissions, available until September 30, 2031.",
+  "claim": "data",
+  "figures": [
+   "1,000,000,000",
+   "300,000,000",
+   "2031"
+  ],
+  "source": "SRC-6626",
+  "anchor": [
+   "SEC. 21002. <<NOTE: 7 USC 6936 note.>> CONSERVATION TECHNICAL",
+   "(1) $1,000,000,000 to provide conservation technical",
+   "(2) $300,000,000 to carry out a program to quantify carbon",
+   "to remain available until September 30, 2031 (subject to"
+  ],
+  "grade": "A",
+  "fact_date": "2022-08",
+  "checked": "2026-12-28",
+  "recheck": "2027-12-31",
+  "context": "Public Law 117-169, sec. 21002 (7 U.S.C. 6936 note). The measurement program feeds USDA's Greenhouse Gas Inventory and Assessment Program. Rescinded, unobligated balances only, by the 2026 farm bill (EV-CLP-793).",
+  "supports": [
+   "dossiers/clean-power/1-problem.md",
+   "dossiers/clean-power/4-specification.md"
+  ],
+  "locator": "Sec. 21002(a)(1)-(2), 136 Stat. 2018"
  }
 ]
