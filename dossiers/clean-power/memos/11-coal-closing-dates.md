@@ -1,6 +1,6 @@
 # Memo 11: Spreading out coal plant closures
 
-Role: decision memo for Espen, who asked on December 25, 2026 for the cost of spreading coal closures across the 2030s. **Revised December 26, 2026** on the corrected energy model (`MOD-energy` 0.5.0, #798), with the choice about plants that switch to gas. Status: **decided: B and version 2** (`DEC-2026-12-28-03`, Espen, December 28); the memo books nothing; `CLI-11.07` is amended accordingly, and `CLI-11` is rebooked in a later PR. It amends `CLI-11.07` (refinancing retiring coal plants, memo 7 B). Arithmetic: `../regional/coal_loan_options.py`.
+Role: decision memo for Espen, who asked on December 25, 2026 for the cost of spreading coal closures across the 2030s. **Revised December 26, 2026** on the corrected energy model (`MOD-energy` 0.5.0, #798), with the choice about plants that switch to gas; the grid simulator's figures updated December 28. Status: **decided: B and version 2** (`DEC-2026-12-28-03`, Espen, December 28); the memo books nothing; `CLI-11.07` is amended accordingly, and `CLI-11` is rebooked in a later PR. It amends `CLI-11.07` (refinancing retiring coal plants, memo 7 B). Arithmetic: `../regional/coal_loan_options.py`.
 
 **Decision line.** Two choices:
 
@@ -42,7 +42,7 @@ In the model, an owner switches when the plant's gas earnings cover the conversi
 | Without the clean standard | 1,392 | 653 | 176 | 128 |
 | Without either | 1,398 | 1,093 | 734 | 639 |
 
-**Why version 2.** It costs about $0.02 billion more than version 1, closes about 9 GW more coal before the last year, and sends about $0.4 billion more to workers and communities. **The case against it:** about 22 GW of the 32 would switch anyway, so much of the added loan goes to owners who needed no push. Version 1 is the choice if that matters more. **If the price and the standard were both repealed,** converted plants would run far more. An end date on this loan wouldn't fix that: nearly every switching owner would skip the loan (about 1 GW would still take it with a 2045 date), and emissions would be no lower. An end date or a run limit for all gas plants is the separate tool for that.
+**Why version 2.** It costs about $0.02 billion more than version 1, closes about 9 GW more coal before the last year, and sends about $0.4 billion more to workers and communities. It also leaves about 9 GW more switched plants open after 2040 (33 GW against 24), mostly standing in reserve. **The case against it:** about 22 GW of the 32 would switch anyway, so much of the added loan goes to owners who needed no push. Version 1 is the choice if that matters more. **If the price and the standard were both repealed,** converted plants would run far more. An end date on this loan wouldn't fix that: nearly every switching owner would skip the loan (about 1 GW would still take it with a 2045 date), and emissions would be no lower. An end date or a run limit for all gas plants is the separate tool for that.
 
 **Range.** Federal cost of version 2: $0 to $1.6 billion. Loans: $27 billion to $82 billion. This rests on what is still owed ($250 to $650 a kilowatt, central $400; the top is the fleet's average in 2020 [2], the rest is judgment) and on how much of a switching plant's debt is for coal equipment (40% to 100%, central 70%, a judgment). The customers' saving compares Treasury's rate plus 0.375 point [4] with a 9% utility return before tax, over 20 years (8% to 10% gives $1.3 billion to $2.0 billion; judgment).
 
@@ -87,16 +87,19 @@ Lending is borrowed money, so debt held by the public is higher until it is repa
 
 ## Will the lights stay on?
 
-The grid simulator tested option B on its newest version (`MOD-grid` 0.6.0, exploratory, not reviewed; `tests/coal_dates.py` on branch `claude/grid-simulator`). It ran two views of how owners decide:
+The grid simulator tested option B as decided (`MOD-grid` 0.6.0; `models/tools/grid/data/results/coal_dates.json` at commit `874d3ce`). In its main runs, owners close plants at odds fitted to 2017-2025. As a variation, they also give notice early, once a scheduled carbon price promises steady losses. No U.S. record supports that, and Britain's after its 2015 carbon price speaks against it.
 
-| Coal closing in the last year | Without dates | Dates for utilities' plants |
-|---|---|---|
-| Owners close at the pace the 2015–2025 record supports | 67 GW | 26 GW |
-| Owners also give notice early, once a scheduled carbon price promises steady losses (an assumption with no record behind it) | 18 GW | 8 GW |
+| | Main runs: no dates | Main runs: dates | Early notice: no dates | Early notice: dates |
+|---|---:|---:|---:|---:|
+| Coal closing at the end of 2031 | 11 GW | 8 GW | 55 GW | 53 GW |
+| Coal closing at the end of 2039 | 64 GW | **26 GW** | 29 GW | 8 GW |
+| Coal still open in 2035 | 88 GW | 81 GW | 54 GW | 49 GW |
+| Plants with a dated loan | none | 82 GW | none | 32 GW |
 
-- **Planned supply was enough everywhere, and in the hard weeks tested,** in 2035, 2037 and 2040. The exception is a repeat of the December 2022 storm in the Mid-Atlantic, which fell short in every run. On the first view dates made that shortfall somewhat deeper: 19.1 GW against 17.4 in 2035, and 34.7 against 32.0 in 2040. The safety valve in B took back part of it (18.7 and 34.2).
-- **Emissions, system cost and power prices barely moved** with dates on either view.
-- **On the second view the rush is in 2031, not the last year.** About 54 GW closes that year, and dates starting in 2033 don't touch it.
+- **Dates cut the last-year rush by more than half** in the main runs, and by about three quarters if owners give notice early.
+- **Planned supply was enough everywhere, and in the hard weeks tested,** in 2035, 2037 and 2040. The exception is a repeat of the December 2022 storm in the Mid-Atlantic with little help from neighbors. It fell short in every run. In the main runs dates made that a little worse in 2035 (19.7 GW short against 18.4) and a little better in 2037 (22.8 against 24.7) and 2040 (30.6 against 31.0). These runs include B's safety valve.
+- **Emissions, system cost and power prices barely moved** with dates: in 2035, 513 against 515 million tons of CO2, $246 billion against $247 billion, and $55 against $56 a megawatt-hour.
+- **How many utilities take a loan** follows a rule in the simulator, not evidence: the interest saved against the earnings given up after the date.
 
 ## The booked worker help needs new timing
 
@@ -106,9 +109,9 @@ The booked row also keeps growing with the economy after FY2040, though coal clo
 
 ## What could change this
 
-- **The December 2022 storm in the Mid-Atlantic.** Dates can deepen that shortfall by up to about 3 GW, and the safety valve recovers only part of it.
-- **Whether owners act early on a carbon price they can see coming.** If they do, far less coal is left for the last year, and the rush to plan for is around 2031. No record tests this: no U.S. coal fleet has faced a scheduled national carbon price. Past closings are a stretch too: losses under the plan are far bigger than any in 2017–2025. The simulator session plans to test both views against Britain after its 2015 carbon price.
-- **How much loans change switching to gas.** Here 22 GW switches without loans and 32 GW with them. The simulator's usual run has about 34 and 35 GW by 2040, so the loans may matter less than this memo shows.
+- **The December 2022 storm in the Mid-Atlantic.** It falls 18 to 31 GW short in the simulator with or without dates. In the main runs dates move that by 2 GW at most, up or down.
+- **Whether owners act early on a carbon price they can see coming.** If they do, far less coal is left for the last year, and the rush to plan for is around 2031. No record tests this: no U.S. coal fleet has faced a scheduled national carbon price. The simulator tested both views against Britain after its 2015 carbon price, and the past-closings view fits far better. Past closings are still a stretch: losses under the plan are far bigger than any in 2017–2025.
+- **How much loans change switching to gas.** Here 23 GW switches if switching plants can't borrow and 32 GW if they can. The simulator session reports about 21 and 25 GW by 2040, so the loans may matter less than this memo shows.
 - **What standing ready is worth.** If firm capacity earns at most $60 a kilowatt a year, only 31 GW of coal is left to close in the last year.
 - **How much is still owed** on each plant. No public count by plant is in the record; federal utility filings and state cases would give one.
 - **How much a loan speeds up closing** is a judgment: worth $25 a kilowatt a year to the owner, range $10 to $40.
