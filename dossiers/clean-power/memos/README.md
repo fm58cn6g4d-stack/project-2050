@@ -30,7 +30,7 @@ Asked for by Espen's December 4 decisions. Each books nothing until the R07-R17 
 | --- | --- | --- | --- |
 | [10. A higher first step for the clean-heat standard](10-clean-heat-levers.md) | `DEC-2026-12-04-23` | **B**: 45% in 2032 (then about 52% and 60% in 2034), with heat-pump training, pooled orders, banked early-action credits and easy-install equipment; 40% is not a hard upper limit | about $3B once, about 0.0 point of FY2056 debt |
 
-**Asked for by Espen on December 25, 2026: options, not decided.** It books nothing.
+**Asked for by Espen on December 25, 2026; decided December 28: B and version 2 (`DEC-2026-12-28-03`).** It books nothing; `CLI-11` is rebooked in a later PR.
 
 | Memo | Recommended | Quick estimate |
 | --- | --- | --- |
