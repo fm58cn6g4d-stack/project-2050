@@ -2,9 +2,42 @@
 
 Role: the version history of `MOD-grid`, newest first. Status: current.
 
+## 0.6.0 (2026-12-28)
+
+Espen, December 25: "treat each component of the energy future as a variable to simulate based on factors that affect it". Rates that were set in advance now come out of the simulation. All runs redone.
+
+- **Factories, crews, equipment and connection offices** grow when one more unit a year is worth more than the capacity to make it costs, and shrink when idle (`gridsim/industry.py`, `data/industries.csv`, `tests/test_industry.py`). This replaces fixed yearly growth in wind, solar, batteries, reactors and connections.
+- **Coal owners** have yearly odds of closing each unit, from its losses, age, size and owner, fitted to 2017-2025, and checked against Britain after 2015. This replaces a fixed tolerance for losses, which gave 45 GW of closings where 76 happened. The yearly limit on coal closings is gone.
+- **Demand, data centers and rooftop solar** respond to the price of power. Old gas and oil plants close when they don't earn their upkeep. Young technologies get cheaper as they are built.
+- **Connections** follow signed agreements, the share of them that gets built, and what upgrades cost.
+- **Assumptions tab:** eight whole sets of assumptions on both today's law and the plan, and each main one alone.
+- The comparison uses `MOD-energy` 0.5.0 (#798).
+
+Results for the plan, 0.5.1 to 0.6.0: clean share in 2035 from 66% to 74%, in 2040 from 87% to 90%, in 2050 93% in both; coal open in 2035 from 95 GW to 81; payments under the clean standard over 2031-39 from about $95 billion to $11 billion. Today's law in 2035: 57% in both. The model now charges every buyer the going price when makers are full, which is about $54 billion of the plan's $246 billion cost in 2035; the page shows it.
+
+**Refinancing loans now come with closing dates** (`DEC-2026-12-28-03`), in every run with the plan's coal loans. Loans cover 82 GW. They cut closings at the end of 2039 from 64 GW to 26, and leave the clean share, CO2 and cost about where they were. `tests/coal_dates.py` compares the plan with and without them.
+
+**Fixed in the review of #801, with every run redone twice (December 28):**
+
+- The clean standard's cost on power bills was a thousand times too small.
+- The low and high tests of federal aid didn't change the public share of training costs.
+- The going price for full factories was charged on plants already under way, announced lines and data centers, which have agreed their price, and reached each year's cost a year late.
+- Coal units newly switched to gas didn't count toward the Mid-Atlantic's requirement in the year they switched.
+- Coal owners giving notice early on a scheduled carbon price was part of the main runs. It has no U.S. record behind it, and Britain's record speaks against it, so it is now a variation (`coal_early`) and the main runs follow the fitted odds.
+- After 2035 the model skips years, and several rules looked only one year ahead there. Old gas plants, coal decisions, learning, connections and new factories now use the real gap.
+- What builders pay for extra connections, and for the short lines that tie new plants to the grid, was left out of each year's cost.
+- The Mid-Atlantic's auction price wasn't on its power bills, and 2026 to 2028 used a modeled price where a real one exists.
+- A later start for the tax credits still let rooftop solar and federal aid begin on time.
+- Tests that loosen the building limits changed 2026 to 2028, before the plan's laws exist.
+- A line opening partway through a step could be counted twice.
+
+`tests/test_logic.py` has a check for the main ones.
+
+Checks changed with the rules: builders may act on the carbon price from 2029, when the law exists, so the check on start dates allows that; and the test with nothing added leaves out one solver price, the worth of one more building site, that can have more than one right value.
+
 ## 0.5.1 (2026-12-25)
 
-No run and no result of the main cases changed. Fixes from the review of #783: in the page's design mode, an old result clears when the design changes, gas plants already built can be removed (oldest first), and removing an existing plant saves its upkeep instead of its whole building cost. A run that isn't fully solved can no longer be saved, a change to any committed input marks old runs as out of date, and the national demand files rebuild from named commits. A new check covers data centers that are waiting to connect. The comparison figures now come from `MOD-energy` 0.4.0, and the finding on the clean standard's payments compares them with the new booking (`DEC-2026-12-24-05`). The Bills tab has the regional check's new figures (#786).
+No run and no result of the main cases changed. Fixes from the review of #783: in the page's design mode, an old result clears when the design changes, gas plants already built can be removed (oldest first), and removing an existing plant saves its upkeep instead of its whole building cost (a plant the design itself added still comes off in full). A run that isn't fully solved can no longer be saved, a change to any committed input marks old runs as out of date, and the national demand files rebuild from named commits. A new check covers data centers that are waiting to connect. The comparison figures now come from `MOD-energy` 0.4.0, and the finding on the clean standard's payments compares them with the new booking (`DEC-2026-12-24-05`). The Bills tab has the regional check's new figures (#786).
 
 ## 0.5.0 (2026-12-25)
 

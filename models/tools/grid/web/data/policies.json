@@ -222,10 +222,10 @@
   "ids": "CLI-11.07",
   "start": 2029,
   "startText": "2029",
-  "does": "A federal bank buys low-cost bonds to pay off a closing coal plant's debt, so customers aren't stuck paying it.",
-  "how": "Utilities stop running money-losing units sooner: they close at a $10 loss for each kilowatt a year rather than $30-40.",
-  "cant": "Each plant's real remaining debt isn't public in one place, so it isn't used. The loss an owner will bear is an assumption.",
+  "does": "A federal bank buys low-cost bonds to pay off a closing coal plant's debt, so customers aren't stuck paying it. Each loan comes with a last closing date, spread over 2033 to 2039.",
+  "how": "A utility that takes a loan closes at a $10 loss for each kilowatt a year rather than $30-40, and by its loan’s date at the latest.",
+  "cant": "Each plant's real remaining debt isn't public in one place, so it isn't used. The loss an owner will bear is an assumption. A utility takes a loan when the interest it saves is worth more than what the plant would earn after its closing date: that rule is ours, not the law’s.",
   "src": "dossiers/clean-power/4-specification.md",
-  "dec": "DEC-2026-11-13-06, DEC-2026-12-22-06"
+  "dec": "DEC-2026-11-13-06, DEC-2026-12-22-06, DEC-2026-12-28-03"
  }
 ]

@@ -1,0 +1,10 @@
+lbnl_region,model_regions,a2016,a2017,a2018,a2019,a2020,a2021,a2022,a2023,a2024,a2025,active_gw,signed_gw,solar_gw,storage_gw,wind_gw,gas_gw,basis,source_url,source_date
+CAISO,CAISO,0.5,3,3,2,6,20,9.5,13,17.5,31,191.3,98,66,109,4,0,LBNL,https://emp.lbl.gov/publications/queued-2026-edition-characteristics,2026-06
+ERCOT,ERCOT,8,3,12,9,16,17,21,24,30,44,408.0,119,150,164,42,44,LBNL,https://emp.lbl.gov/publications/queued-2026-edition-characteristics,2026-06
+MISO,MISO,9,4,6,11,10,10.5,12,12.5,8.5,19,382.2,74,162,85,44,68,LBNL,https://emp.lbl.gov/publications/queued-2026-edition-characteristics,2026-06
+SPP,SPP,2.5,1.5,3.5,3.5,4,4.5,5,9,5.5,16,171.2,42,52,48,24,32,LBNL,https://emp.lbl.gov/publications/queued-2026-edition-characteristics,2026-06
+ISO-NE,ISONE,2,0.5,1,1.5,2.5,1,1,2.5,4,2,14.8,9,0,4,4,0,LBNL,https://emp.lbl.gov/publications/queued-2026-edition-characteristics,2026-06
+PJM,PJM,,,,,,,,,,,144.3,38,64,40,17,10,LBNL; yearly signings not reported,https://emp.lbl.gov/publications/queued-2026-edition-characteristics,2026-06
+NYISO,NYISO,,,,,,,,,,,29.2,7,4,10,4,0,LBNL; yearly signings not reported,https://emp.lbl.gov/publications/queued-2026-edition-characteristics,2026-06
+Southeast,FRCC SERTP,,,,,,,,,,,152.9,45,49,23,0,61,LBNL; yearly signings not reported,https://emp.lbl.gov/publications/queued-2026-edition-characteristics,2026-06
+West,NorthernGrid WestConnect,,,,,,,,,,,567.4,69,202,247,55,23,LBNL; yearly signings not reported,https://emp.lbl.gov/publications/queued-2026-edition-characteristics,2026-06

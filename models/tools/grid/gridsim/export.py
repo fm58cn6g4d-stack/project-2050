@@ -32,6 +32,10 @@ def pack(name):
         lc = np.array(o['linkcap'], float); put(N, 'inter_gw', round(float((lc-LK.mw_fwd.values)[LINTER].sum())/1e3, 1)); put(N, 'line_gw', round(float((lc-LK.mw_fwd.values).sum())/1e3, 1)); put(N, 'twmiles', round(float(((lc-LK.mw_fwd.values)*mil).sum())/1e6, 2)); prevlc = lc
         lm, bd = o['lim'], o['bind']; put(N, 'lim_crew', round(lm['crew']/1e3)); put(N, 'use_crew', round((o['used']['crew']+(sum(CW[t]*sum(ad.get(t, [0])) for t in CW)+CWB*o['bnew'])/st)/1e3)); put(N, 'lim_conn', round(sum(o['connlim'])/1e3))
         for k in ('crew', 'equip', 'turbine', 'wind'): put(N, 'hold_'+k, round(bd[k]/1e3, 1))
+        if name in ('current', 'plan') or '?set=' in name:
+            for k, c in o['chains'].items():
+                if k in ('windzone', 'solarzone', 'offwind', 'gasccs'): continue
+                q = np.array(c['capacity'], float); u = q*np.array(c['used'], float); put(N, 'mk_'+k, round(float(q.sum())/1e3, 2)); put(N, 'mu_'+k, round(float(u.sum())/1e3, 2))
         # regions
         R = {'clean': reg(cl)/np.maximum(reg(tg), .1)*100, 'co2': reg(c2), 'price': reg(pr*ld)/np.maximum(reg(ld), .1), 'load': reg(ld), 'short': reg(o['suns'])/1e3, 'wait': reg(o['dcwait'])/1e3, 'cap_conn': np.array(o['connlim'])/1e3}
         for g, t in GRP.items(): R['cap_'+g] = reg(sum(cap.get(x, np.zeros(NZ)) for x in t))/1e3; R['gen_'+g] = reg(sum(gen.get(x, np.zeros(NZ)) for x in t))
@@ -51,7 +55,9 @@ def pack(name):
     WHY = sorted({c['why'] for c in d['coal']}); C = []
     for c in d['coal']:
         cls = c['close']; op = cls is None or c['state'] == 'ccs'; C.append([None if op else round(cls, 1), 1 if c['conv'] and c['state'] != 'ccs' else 0, c['ccs_on'], WHY.index(c['why']), [h[2] for h in c['hist']]])
-    left = lambda y: sum(m for m, c in zip(w.COAL.mw, C) if c[0] is None or c[0] > y+.5); conv = lambda y: sum(m for m, c in zip(w.COAL.mw, C) if c[1] and c[0] is not None and c[0] <= y+.5); N['jobs_lost'] = [round(JOBS*(w.COAL.mw.sum()-left(y)-conv(y))) for y in YR]; N['conv_gw'] = [round(conv(y)/1e3, 1) for y in YR]; N['coal_closed'] = [sum(1 for c in C if c[0] is not None and c[0] <= y+.5) for y in YR]
+    left = lambda y: sum(m for m, c in zip(w.COAL.mw, C) if c[0] is None or c[0] > y+.5); _t, _p, N['premium_bn'] = 0., YR[0]-1, []
+    for y in YR: _t += (d['out'][str(y)].get('scarcity_bn') or 0.)*(y-_p); _p = y; N['premium_bn'].append(round(_t, 1))      # yearly payments, so far, for paying makers' higher prices while they are full
+    N['conv_twh'] = [round(float(np.sum(d['out'][str(y)]['conv_twh'])), 1) for y in YR]; N['conv_co2'] = [round(float(np.sum(d['out'][str(y)]['conv_co2'])), 1) for y in YR]; conv = lambda y: float(np.sum(d['out'][str(y)]['conv_mw'])); N['jobs_lost'] = [round(JOBS*(w.COAL.mw.sum()-left(y)-conv(y))) for y in YR]; N['conv_gw'] = [round(conv(y)/1e3, 1) for y in YR]; N['coal_closed'] = [sum(1 for c in C if c[0] is not None and c[0] <= y+.5) for y in YR]
     L = [dict(id=l['id'], n=l['name'], a=l['a'], b=l['b'], k=l['link'], mw=round(l['mw'] or 0), mi=round(l['miles'] or 0), t=l['type'], kd=l.get('kind'), g=[round(x, 2) if x is not None else None for x in l['geo']], c={k: round(v, 1) for k, v in (l.get('cal') or {}).items()}, d=None if l['done'] is None else round(l['done'], 1), s=l['status'], why=l.get('why'), o=l['origin'], src=l.get('source'), st=l.get('start'), stage=l.get('stage'), usd=round((l.get('cost') or 0)/1e9, 2)) for l in lines]
     return dict(id=name, nat=N, reg=Rg), dict(id=name, z=Zz, coal=C, why=WHY, lines=L, setting={k: v for k, v in d['setting'].items()})
 
@@ -77,7 +83,7 @@ def meta():
     h = pd.read_csv(DATA+'/research/doe_202c_units.csv'); held = {}
     for r in h.itertuples():
         for u in str(r.unit_ids).split(';'): held[f'{int(r.eia_plant_id)}|{u.strip()}'] = dict(first=r.first_order_date, until=r.latest_order_expires, src=r.source_url, note=r.status_dec2026)
-    asm = [{k: (r[k] if k != 'basis' else r[k]) for k in ('key', 'value', 'low', 'high', 'unit', 'tag', 'basis')} for r in csv.DictReader(open(DATA+'/assumptions.csv'))]
+    asm = [{k: (r[k] if k != 'basis' else r[k]) for k in ('key', 'value', 'low', 'high', 'unit', 'tag', 'basis')} for r in csv.DictReader(open(DATA+'/assumptions.csv'))]+[dict(key=f"{r['chain']}.{r['key']}", **{k: r[k] for k in ('value', 'low', 'high', 'unit', 'tag', 'basis')}) for r in csv.DictReader(open(DATA+'/industries.csv'))]
     nm = pd.read_csv(DATA+'/national_model_current.csv'); nm = nm[nm.case.isin(['cl_L', 'decided_L'])]; nat = {c: {k: [round(float(g.set_index('year').loc[y, k]), 3) for y in YR] for k in ('clean_share', 'power_mt', 'cap_coal', 'cap_wind', 'cap_solar', 'cap_storage', 'gen_twh', 'built_gw', 'retail_c_kwh')} for c, g in nm.groupby('case')}
     nc = pd.read_csv(DATA+'/noncontig.csv'); ncx = {s: {r.tech: round(r.mw) for r in g.itertuples()} for s, g in nc.groupby('st')}
     ofs = pd.read_csv(DATA+'/research/offshore_wind_status.csv'); of = [dict(n=r.name, st=r.state_connected, mw=None if r.mw != r.mw else r.mw, xy=P(r.lat, r.lon) if r.lat == r.lat else None, s=r.status_dec2026, y=r.online_year_or_expected if r.online_year_or_expected == r.online_year_or_expected else None, src=r.source_url) for r in ofs.itertuples()]
