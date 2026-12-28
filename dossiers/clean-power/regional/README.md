@@ -73,7 +73,7 @@ Shares are clean power as a share of the region's own generation: 2035 from the 
 
 ### The West
 
-**California.** Clean already most hours; evenings and dry years are the problem. Build storage that lasts longer than four hours, use the Salton Sea and northern geothermal fields, and send midday solar east. The state's utilities may join the new independent western market body (ROWE) from January 2028 [SRC-4632].
+**California.** Clean already most hours; evenings and dry years are the problem. Build storage that lasts longer than four hours, use the Salton Sea and northern geothermal fields, and send midday solar east. From January 1, 2028, state law lets California's grid operator run the western markets under rules set by a new independent body, ROWE, once the operator's board, federal regulators and the state utilities commission have each signed off [SRC-6625]. The operator still runs the markets; the day-ahead market it runs for the West already has PacifiCorp (May 2026) and Portland General (October 2026), with more members due in October 2027 and October 2028 [SRC-4632].
 
 **Northwest.** Hydro is flat and winter peaks are growing; NERC rates it high risk from 2029 [SRC-4415]. Add wind from Montana and Wyoming, storage, heat pump efficiency and demand response. Use Bonneville's added $10B borrowing (`CLI-10.02`) on its own grid first. Bonneville proposed joining Markets+ in 2028 [SRC-4633] and is said to be reconsidering [SRC-4634]. **Design choice: one market for the whole West,** or at least rules that remove the friction between two. DOE can direct Bonneville and WAPA toward it.
 

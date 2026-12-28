@@ -313,7 +313,7 @@ Role: a reference summary of the plan's climate policy: what it contains, which 
 
 | Sec. | Provision | What it does |
 | --- | --- | --- |
-| 601 | CLI-9.02 | Buy Clean: federal and federally funded highway construction buys concrete, steel, asphalt and glass under embodied-carbon limits that tighten every three years. |
+| 601 | CLI-9.02 | Buy Clean: federal and federally funded highway construction buys its materials under embodied-carbon limits that tighten every three years, phased in: concrete, cement and steel first, asphalt and glass later; small projects exempt (`DEC-2026-12-22-10`). |
 
 *Title VII: Disasters, codes and flood risk*
 
