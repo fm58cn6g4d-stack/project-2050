@@ -56,15 +56,22 @@ def later():
     """Three more from the second review of #801, and the closing dates on refinancing loans (DEC-2026-12-28-03)."""
     s = start('plan', None); T_ = w.THERM; s.ret = np.where(s.ret > 2050, s.ret, 2036.5); own = s.ret == 2036.5; s.nxt = 2037; s.gp = np.full((NZ, w.NT), 3.); s.sc = np.zeros(NZ); s.pr = np.full((NZ, w.NT), 500.); s.pjmv = 0.; s.old_units(2035, 1, np.full((NZ, w.NT), 500.*8760)); fit = own & (T_.ret.values+20 > 2036.5)
     check('An old gas or oil plant that earns its upkeep is still there the next time a year is solved', fit.sum() > 100 and (s.ret[fit] > 2037).all(), f'{int(fit.sum()):,} units made profitable and due to close in 2036, looked at in 2035; the next year solved is 2037')
-    off = []; paid = 0.; bad = []; n = 0; cap = []
+    off = []; paid = 0.; bad = []; n = 0; cap = []; past = []
     for f in glob.glob(OUT+'/*.json'):
         d = json.load(open(f)); o = d['out']; ys = sorted(map(int, o)); last = 0.; y0 = 2025; nm = os.path.basename(f)
         if '~ease=' in nm: ref = load('plan')['out']; off += [(nm, y) for y in (2026, 2027, 2028) if abs(sum(np.ravel(o[str(y)]['co2']))-sum(np.ravel(ref[str(y)]['co2']))) > .5]
         for y in ys: q = o[str(y)]; paid += q['conn_more_yr'] > 1e6; q['cost']['new']-last < q['conn_more_yr']/1e9+q['scarcity_bn']*(y-y0)-1e-3 and cap.append((nm, y)); last = q['cost']['new']; y0 = y
+        if d['setting']['pps']: past += [(nm, u['i']) for u in d['coal'] if u['state'] != 'ccs' and not (u['close'] is not None and u['close'] < d['setting']['pps_year'])]
         for u in d['coal']:
             if u['loan']:
                 n += 1
                 if not d['setting']['refi'] or not d['setting']['loan_dates'] or w.COAL.kind[u['i']] == 'merchant' or u['loan'] < 2029 or not u['close'] < 2040 or not 0 <= u['moved'] <= 2: bad.append((nm, u['i']))
+    check('No coal unit without capture outlasts the power plant standard, even where power is short', not past, 'Every unit in every run with the standard')
+    x, z, r = (load(k)['out'] for k in ('plan~credits_from=2031.0', 'plan-credits', 'plan')); d_ = lambda a, b, y: abs(sum(np.ravel(a[str(y)]['co2']))-sum(np.ravel(b[str(y)]['co2'])))+abs(a[str(y)]['roof_gw']-b[str(y)]['roof_gw'])
+    check('If the tax credits pass in 2031, nothing they pay for starts in 2030', d_(x, z, 2030) < .5 < d_(r, z, 2030), f'Rooftop solar in 2030, GW: {x["2030"]["roof_gw"]:.1f} with the later start, {z["2030"]["roof_gw"]:.1f} with no credits, {r["2030"]["roof_gw"]:.1f} under the plan')
+    from gridsim.industry import Chain
+    c_ = Chain('line'); c_.K[:] = 1500.; c_.coming = [(2037, np.array([300.]))]; c_.drift = 0.; c_.open(2037, 2); s = start('plan', None); s.run(); cl_ = s.O['chains']['line']['capacity']; own_ = s.ch['line']
+    check('What opens partway through a step counts only from the year it opens', abs(float(c_.avg[0])-1650) < .1 and np.allclose(cl_, own_.avg), '1,500 miles a year, with 300 more from 2037, averages 1,650 over 2036 and 2037')
     check('What builders pay for extra connections is in each year’s cost', paid > 0 and not cap, f'{int(paid):,} run-years with such payments')
     check('Tests that loosen the building limits change nothing before 2029', not off, 'Connections, factories and crews, and both, against the plan')
     check('Every refinancing loan goes to a utility, has a closing date before 2040, and moves it by two years at most', n > 0 and not bad, f'{n:,} loans in all the runs')

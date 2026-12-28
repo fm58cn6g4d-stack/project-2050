@@ -31,19 +31,19 @@ class Chain:
 
     def open(s, y, step=1):
         """Normal output a year, averaged over the years this step covers; what opens by year y joins the total."""
-        s.avg = np.mean([s.at(q) for q in range(y-step+1, y+1)], axis=0); s.K = (s.K+sum((v for on, v in s.coming if on <= y), np.zeros(len(s.K))))*(1+s.drift)**step; s.coming = [c for c in s.coming if c[0] > y]; return s.avg
+        s.avg = np.mean([s.at(q)*(1+s.drift)**(q-(y-step+1)) for q in range(y-step+1, y+1)], axis=0); s.K = (s.K+sum((v for on, v in s.coming if on <= y), np.zeros(len(s.K))))*(1+s.drift)**step; s.coming = [c for c in s.coming if c[0] > y]; return s.avg
 
     def steps(s, wacc, life=30):
         """What each extra step beyond normal output holds (units a year) and costs ($ a unit, spread over the plant's life)."""
         w = s.stretch/STEPS; return [(s.avg*w, s.price*s.slope*w*(j+.5)*crf(wacc, life)) for j in range(STEPS)]
 
-    def settle(s, y, step, used, dual, wacc, credit=0., public=0., years=6., life=30, ret=.12, speed=1., q=None):
-        """After the year is solved: what makers earned, and what they start building. `used` in units a year; `dual` is what one more unit a year would have been worth, $ a year over the plant's life."""
+    def settle(s, y, step, used, dual, wacc, credit=0., public=0., years=6., life=30, ret=.12, speed=1., q=None, ahead=None):
+        """After the year is solved: what makers earned, and what they start building. `used` in units a year; `dual` is what one more unit a year would have been worth, $ a year over the plant's life. `ahead`: years until the next one solved, whose building decisions are made now."""
         K = np.maximum(s.avg, 1e-9); s.util = np.asarray(used)/K; now = np.maximum(np.asarray(dual), 0)/crf(wacc, life); w = .5**step; s.rent = w*s.rent+(1-w)*now if y > s.y0 else now      # makers want to see prices last before they build
         coming = sum((v for _, v in s.coming), np.zeros(len(s.K))); planned = s.K+coming; busy = np.clip((s.util-.8)/.2, 0, 1); left = np.maximum(s.rent-s.price*s.slope*coming/np.maximum(s.K, 1e-9), 0)      # what is already being built will bring the price down
         s.q = (left+credit)/crf(ret, max(years, 1.))/(s.capacity_cost*(1-public)) if q is None else np.atleast_1d(q); grow = busy*s.response*speed*np.log(np.maximum(s.q, 1))      # by degrees between 80% and full use, so a small change elsewhere can't flip it on or off
         most = np.asarray(used)*s.ahead; on = y+max(1, round(s.lead)); at = planned      # nobody builds for more than a set multiple of today's orders
-        for j in range(step if y >= s.y0 and grow.any() else 0):
+        for j in range((ahead or step) if y >= s.y0 and grow.any() else 0):
             up = np.maximum(np.minimum(at*(1+grow), np.maximum(most, at)), at); s.coming.append((int(on+j), up-at)); at = up
         idle = np.maximum(.8-s.util, 0); s.K = np.maximum(s.K*(1-s.idle_close*idle)**step, np.minimum(s.K, .5*s.K0)) if y >= max(s.y0+3, 2030) else s.K      # until 2030 the list of announced plants is incomplete, so a quiet year there is no sign of idle factories
         s.hist[y] = dict(capacity=s.K.copy(), used=s.util.copy(), rent=s.rent.copy(), q=s.q.copy(), growth=grow.copy())
