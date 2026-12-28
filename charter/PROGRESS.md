@@ -2,7 +2,7 @@
 
 Role: the live status of the plan (`charter/PLAN.md`, section 6): who is working, what is in motion, where each dossier stands, what comes next, known gaps and open questions for Espen. Only the lead edits it, folding in the "For the board" notes from workers' PRs (`DEC-2026-11-12-03`). Status: current. It holds no history: finished work is in Git and the PRs, decisions are in `charter/decisions.md`, and rules are in `charter/STANDARDS.md`.
 
-Updated December 28, 2026, about 02:45 UTC, by the Claude lead `session_01UQzgBwzPPdjmr5QwDf72tj` (lead picture below; handoff #794). The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
+Updated December 28, 2026, about 10:00 UTC, by the Claude lead `session_01UQzgBwzPPdjmr5QwDf72tj` (lead picture below; handoff #794). The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
 
 ## Standing sessions
 
@@ -11,6 +11,34 @@ Updated December 28, 2026, about 02:45 UTC, by the Claude lead `session_01UQzgBw
 | Lead | `session_01UQzgBwzPPdjmr5QwDf72tj` (started by the outgoing lead; Most capable) | Project 2050: lead | December 25, about 21:35 UTC (handover from `session_01UQzgBxEPmNq4Ejm5XtCp9G`, this PR) |
 | Reviewer | `session_01UQzgBwtrGajpaBzi8E4uS7` | Project 2050: reviewer | December 26, about 03:31 UTC (handover from `session_01UQzgBuPoDymqdvAZZ3MDQ9` at about 620,000 tokens); task `trig_0124Xp2dSP1Fw3oPkYwvpNQJ` (minute 32, every three hours) |
 | Strategy | none live (`session_01UQzgBuA3EdnR7Dx4kUq1un` is archived) | | |
+
+### Lead picture: December 28, about 10:00 UTC
+
+**Where we are:** as at 02:45 below, plus these merges: #799 (the board), #800 (memo 11 revised), #802 (on Espen's label, 04:28 UTC: `DEC-2026-12-25-03` to `-05`, the December 25 model directions; `DEC-2026-12-28-01` to `-03`, #798's checkpoints, the 70 GW goal, and memo 11 B with version 2; `CLI-11.07` amended) and #804 (the worker's climate clean-up leftovers and the farm bill's checks, tier 2, books nothing). Booked, unchanged since #798: FY2056 debt 102.507%.
+
+- **Espen's delegation** (lead session, December 28, verbatim): about 04:28 UTC, "Proceed with everything"; about 04:30 UTC, "Take the lead on answering all worker session questions and approvals". The lead answers workers' questions and makes the working calls, each recorded as "lead's call under Espen's delegation". Labels (`espen-approved`) still need Espen. The lead's calls so far:
+  - who sets `CLI-11.07`'s closing dates: Treasury, oldest plants first, as the text already says (Espen, asked "Keep Treasury setting the closing dates, or let owners pick them?": "You pick");
+  - the labor money (LAB-11, LAB-18, LAB-8, LAB-5, LAB-4.09, LAB-9) stays on R2 as booked; the spec's vehicle renamed (#804);
+  - R2 is dated summer 2029, as the ledger and the bookings have it; clean power's vehicle table is restated to match in the climate-splits PR;
+  - #803's checkpoints reset to 112.915% (FY2040) and 106.30% (FY2050), if it merges.
+- **Open PRs:**
+  - #803 (tier 3, the `CLI-11` rebooking, regional grid session): `CLI-11` $11.8B over FY2030-39 (was $13.6B), $1.7B in FY2040, $1.3B in FY2041; FY2056 debt 102.502%; a re-estimate; working assumption half of the late utility plants take a dated loan (none $11.1B, all $12.5B). Approved at `4e8f5fc` (carried over a merge of main), Codex clean, CI green, current; waits only on Espen's label.
+  - #801 (tier 2, grid simulator 0.6.0, grid simulator session): not ready. The rerun finished; Codex's three newer findings are being fixed (one changes results from 2037: old gas plants that still earn their upkeep closed too soon), the engine is being reviewed separately, and the plan run now carries memo 11 B with loan take-up decided by each utility. Coal owners now follow the odds fitted to past closings by default; early notice is a variation (first results: 74.6% clean in 2035, coal open in 2035 89 GW).
+  - Held locally: the worker's `claude/climate-splits` (tier 3, `models/data/inputs/ledger-bills.csv`, no cost to the goals: climate rows split across acts, CLI-3A to FLOOR, CLI-10 to R3, a year-by-year Byrd readout), after #803.
+- **Found, owed before R3 is drafted** (the worker, #804): R3 has no revenue row in the model, and its spending adds $431B over FY2041-50 (AI-4 $362B, CLI-5 $69B). On the year-by-year out-year test, R1 passes every year (thinnest FY2039, -$16.9B net) and R2 passes (FY2040, -$166B). R3's offsets, sunsets or a revenue assignment need checking.
+- **Farm bill:** CBO has not scored H.R. 11270 (December 28), so S09 and the checkpoints wait. Sec. 12632(b)'s rescission of the IRA's NRCS balances doesn't move `CLI-13A`'s booking (#804).
+- **Active sessions:** the lead; the reviewer `session_01UQzgBwtrGajpaBzi8E4uS7`; the worker `session_01UQzgBuPPfQcW4CNhc2LtV2` (climate leftovers, report-back the lead). Espen's own: the regional grid session `session_01UQzgBv5h5KpyDPdK7Ljbza` and the grid simulator `session_01UQzgBt22G3bVFU8Xsrtpev`.
+- **Scheduled:** the lead's safety net (latest `trig_01GkjQcnfr6MxPqUTcAKUJbz` fired 09:52 UTC; re-armed every three hours); the reviewer's task `trig_0124Xp2dSP1Fw3oPkYwvpNQJ`. Fired, never deleted: `trig_01NGcJSEdFQ8u1B8EdGQwat7`, `trig_012ey9KDcZm3cz2U75ptdr1h` and those below.
+- **Waiting on Espen:** #803's label.
+
+**Owed, in order** (replaces the 02:45 list below):
+1. **#803**, then the worker's climate-splits PR (tier 3).
+2. **#801**, when the simulator session says it's ready.
+3. **The scenario app** after #798's and #803's bookings.
+4. **R3's revenue and out-years** (above), before R3 is drafted.
+5. **The brief's pin** (`10954d2`), then December 23's items 2 and 4 to 8 (#717's C43 and HS3 card text and `top_income.py`'s check first).
+6. **The farm bill:** S09 and the checkpoints when CBO scores H.R. 11270.
+7. **The next rightsizing** brings FY2056 debt back under 100%.
 
 ### Lead picture: December 28, about 02:45 UTC
 
