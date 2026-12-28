@@ -73,7 +73,7 @@ Sections 1 and 2 left one question for the household model: how much of a raise 
 - **D3 moves down a little, for a reason that is the model's, not the policy's.** On the decided scenario (Q-H7, model keys) every quintile below the top stays ahead. Q1 goes from +$14,691 to +$14,632 a household a year and Q4 from +$8,130 to +$8,096 (FY2030-39 average). The fall comes from LAB-9's incidence row, which shrinks with the smaller service line; the milestone fix changes no row that has an incidence row, so it leaves these figures as they were. The new rows (unemployment and wage insurance, the floor) have no incidence rows, so D3 counts none of their benefits. A booking should add them (part 2), or D3 will understate what work gives the lower quintiles.
 - **What the run needs at booking** (tier 3, after the milestone review):
   - provision specs for the new rows: the budget model's provision test fails without them, as it should;
-  - the rails (R1, point 16), which the run did not set;
+  - the rails (R2, point 16), which the run did not set;
   - the penalties row on a revenue line, not a rounded spending row;
   - incidence rows for LAB-11 and LAB-18 with measured keys.
 

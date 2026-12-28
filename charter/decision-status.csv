@@ -24,7 +24,7 @@ DEC-2026-12-06-01,changed,DEC-2026-12-18-02,Surtax 3.25 points
 DEC-2026-12-18-02,changed,DEC-2026-12-19-03,Up to 100.7%
 DEC-2026-12-19-03,changed,DEC-2026-12-20-02,Up to 100.9%
 DEC-2026-12-20-01,changed,DEC-2026-12-21-01,Option C
-DEC-2026-11-13-06,changed,DEC-2026-12-23-01,Also -23-05
+DEC-2026-11-13-06,changed,DEC-2026-12-23-01,"Also -23-05, -28-03"
 DEC-2026-11-13-07,changed,DEC-2026-12-23-04,Data-center rule
 DEC-2026-11-13-10,changed,DEC-2026-12-23-03,ERCOT ties
 DEC-2026-11-25-03,changed,DEC-2026-12-25-02,Hold $20.8B
@@ -32,3 +32,4 @@ DEC-2026-11-25-05,changed,DEC-2026-11-25-14,No carbon fee step
 DEC-2026-12-04-07,changed,DEC-2026-12-08-02,B3 every year or nearly
 DEC-2026-12-21-01,changed,DEC-2026-12-25-01,Checkpoints (#784)
 DEC-2026-12-22-11,changed,DEC-2026-12-24-05,(e) overtaken
+DEC-2026-12-25-01,changed,DEC-2026-12-28-01,Checkpoints (#798)

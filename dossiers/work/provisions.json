@@ -134,7 +134,7 @@
   "eligibility": "",
   "vehicle": [
    {
-    "vehicle": "R1",
+    "vehicle": "R2",
     "kind": "revenue",
     "note": "2029 reconciliation act"
    }
@@ -277,7 +277,7 @@
   "eligibility": "",
   "vehicle": [
    {
-    "vehicle": "R1",
+    "vehicle": "R2",
     "kind": "mandatory",
     "note": "2029 reconciliation act"
    }
@@ -1498,7 +1498,7 @@
   "eligibility": "",
   "vehicle": [
    {
-    "vehicle": "R1",
+    "vehicle": "R2",
     "kind": "mandatory",
     "note": "2029 reconciliation act"
    },
@@ -1540,7 +1540,7 @@
   "eligibility": "",
   "vehicle": [
    {
-    "vehicle": "R1",
+    "vehicle": "R2",
     "kind": "mandatory",
     "note": "2029 reconciliation act"
    },
@@ -1573,7 +1573,7 @@
   "eligibility": "",
   "vehicle": [
    {
-    "vehicle": "R1",
+    "vehicle": "R2",
     "kind": "mandatory",
     "note": "2029 reconciliation act"
    },
@@ -1607,7 +1607,7 @@
   "eligibility": "",
   "vehicle": [
    {
-    "vehicle": "R1",
+    "vehicle": "R2",
     "kind": "mandatory",
     "note": "2029 reconciliation act"
    }
@@ -1638,7 +1638,7 @@
   "eligibility": "",
   "vehicle": [
    {
-    "vehicle": "R1",
+    "vehicle": "R2",
     "kind": "revenue",
     "note": "2029 reconciliation act"
    }
@@ -1670,7 +1670,7 @@
   "eligibility": "",
   "vehicle": [
    {
-    "vehicle": "R1",
+    "vehicle": "R2",
     "kind": "mandatory",
     "note": "2029 reconciliation act"
    },
@@ -1733,7 +1733,7 @@
   "eligibility": "",
   "vehicle": [
    {
-    "vehicle": "R1",
+    "vehicle": "R2",
     "kind": "mandatory",
     "note": "2029 reconciliation act"
    },
@@ -1762,11 +1762,11 @@
    "DEC-2026-11-17-10",
    "DEC-2026-11-17-95"
   ],
-  "parameters": "About $1-2 billion over FY2030-32 (judgment: 53 jurisdictions [EV-WRK-376] at about $20-40 million each), as direct spending in R1, paid to each state UI agency on a plan it files with Labor for the January 1, 2031 changes: the benefit standards, the ABC test, work sharing, attestation, the identity checks, the new Extended Benefits triggers and wage insurance with its determination for non-claimants and monthly statement (LAB-18.08). The hours and occupation fields in wage records are priced in LAB-19.01 and stay needed for hours under LAB-18.06 whatever is decided on memo 10. *Why:* 17 of 50 states said their systems could not implement the CARES Act, and modernized states moved faster [EV-DEM-295]",
+  "parameters": "About $1-2 billion over FY2030-32 (judgment: 53 jurisdictions [EV-WRK-376] at about $20-40 million each), as direct spending in R2, paid to each state UI agency on a plan it files with Labor for the January 1, 2031 changes: the benefit standards, the ABC test, work sharing, attestation, the identity checks, the new Extended Benefits triggers and wage insurance with its determination for non-claimants and monthly statement (LAB-18.08). The hours and occupation fields in wage records are priced in LAB-19.01 and stay needed for hours under LAB-18.06 whatever is decided on memo 10. *Why:* 17 of 50 states said their systems could not implement the CARES Act, and modernized states moved faster [EV-DEM-295]",
   "eligibility": "",
   "vehicle": [
    {
-    "vehicle": "R1",
+    "vehicle": "R2",
     "kind": "mandatory",
     "note": "2029 reconciliation act"
    }
@@ -1791,11 +1791,11 @@
   "decisions": [
    "DEC-2026-11-17-10"
   ],
-  "parameters": "Before the all-or-nothing loss of certification, Labor gives a state that has not conformed to LAB-11.01 to 11.03 notice and a cure period of one regular legislative session, with LAB-11.09's grant available. If it still has not conformed, two authorities in R1 apply (provisional fix, a working choice for the milestone review; `6-cost.md`, part 2): (1) *a conformity reduction*, separate from today's loan reduction: its employers' federal credit falls in the steps the law already applies to states with outstanding loans, 5% of the federal tax after the first year and 5% more each later year [EV-WRK-428], about 0.3 percentage point of the 6.0% tax a year (project arithmetic), until it conforms, and the added tax is paid into a federal account in the Unemployment Trust Fund, not to the state's loan or its own account; where the state also carries a Title XII loan, today's loan reduction keeps priority; (2) *authority for Labor to pay* claimants the difference between the state's benefit and the federal standard through the state agency under an agreement, as states already pay federal benefits as Labor's agents [EV-WRK-331], from that federal account; Labor pays directly only if the state refuses the agreement. The federal account may advance a top-up before the reduction's receipts arrive and recovers it from later steps, so the general fund pays nothing by design. *Why two authorities:* in today's law the added tax from reduced credits repays the state's advances and any excess goes to the state's own account, which pays benefits only under the state's law (42 U.S.C. 1101(d)(1)) [EV-WRK-429] [EV-WRK-430] [EV-WRK-432]. Loss of certification stays as the last step. *Statute text (working choice; section numbers in brackets are for the drafters):* (a) NOTICE AND CURE. If the Secretary of Labor finds that a State law does not conform to [the standards in sections 11.01 to 11.03 of this title], the Secretary shall notify the State in writing and allow it a cure period ending 60 days after the adjournment of its next regular legislative session. During the period the State is eligible for grants under [section 11.09]. (b) CONFORMITY REDUCTION. For each calendar year after the cure period in which the State has not conformed, the credit allowable against the tax imposed by section 3301 of the Internal Revenue Code of 1986 is reduced by 0.3 percentage point for the first such year and 0.3 percentage point more for each later year. A reduction under this subsection is separate from a reduction under section 3302(c)(2) of that Code, which applies first. (c) FEDERAL ACCOUNT. There is established in the Unemployment Trust Fund a Federal Conformity Account. The additional tax collected because of subsection (b) shall be paid into it, and shall not be applied to the State's advances or credited to the State's account under section 901(d)(1) of the Social Security Act (42 U.S.C. 1101(d)(1)). (d) PAYMENT OF THE DIFFERENCE. The Secretary may enter into an agreement with the State agency under which the agency, as agent of the United States, pays each claimant the amount by which the benefit the standards in [sections 11.01 to 11.03] require exceeds the benefit State law provides, from the Federal Conformity Account. If the State does not enter into an agreement, the Secretary may pay the claimant directly. (e) ADVANCES. The Secretary of the Treasury shall advance to the Federal Conformity Account the amounts needed under subsection (d) before the receipts under subsection (c) arrive, and shall recover each advance from later receipts of the Account, so that no amount is appropriated from the general fund. (f) LAST STEP. Nothing in this section limits the Secretary's authority to withhold certification under section 3304(c) of that Code.",
+  "parameters": "Before the all-or-nothing loss of certification, Labor gives a state that has not conformed to LAB-11.01 to 11.03 notice and a cure period of one regular legislative session, with LAB-11.09's grant available. If it still has not conformed, two authorities in R2 apply (provisional fix, a working choice for the milestone review; `6-cost.md`, part 2): (1) *a conformity reduction*, separate from today's loan reduction: its employers' federal credit falls in the steps the law already applies to states with outstanding loans, 5% of the federal tax after the first year and 5% more each later year [EV-WRK-428], about 0.3 percentage point of the 6.0% tax a year (project arithmetic), until it conforms, and the added tax is paid into a federal account in the Unemployment Trust Fund, not to the state's loan or its own account; where the state also carries a Title XII loan, today's loan reduction keeps priority; (2) *authority for Labor to pay* claimants the difference between the state's benefit and the federal standard through the state agency under an agreement, as states already pay federal benefits as Labor's agents [EV-WRK-331], from that federal account; Labor pays directly only if the state refuses the agreement. The federal account may advance a top-up before the reduction's receipts arrive and recovers it from later steps, so the general fund pays nothing by design. *Why two authorities:* in today's law the added tax from reduced credits repays the state's advances and any excess goes to the state's own account, which pays benefits only under the state's law (42 U.S.C. 1101(d)(1)) [EV-WRK-429] [EV-WRK-430] [EV-WRK-432]. Loss of certification stays as the last step. *Statute text (working choice; section numbers in brackets are for the drafters):* (a) NOTICE AND CURE. If the Secretary of Labor finds that a State law does not conform to [the standards in sections 11.01 to 11.03 of this title], the Secretary shall notify the State in writing and allow it a cure period ending 60 days after the adjournment of its next regular legislative session. During the period the State is eligible for grants under [section 11.09]. (b) CONFORMITY REDUCTION. For each calendar year after the cure period in which the State has not conformed, the credit allowable against the tax imposed by section 3301 of the Internal Revenue Code of 1986 is reduced by 0.3 percentage point for the first such year and 0.3 percentage point more for each later year. A reduction under this subsection is separate from a reduction under section 3302(c)(2) of that Code, which applies first. (c) FEDERAL ACCOUNT. There is established in the Unemployment Trust Fund a Federal Conformity Account. The additional tax collected because of subsection (b) shall be paid into it, and shall not be applied to the State's advances or credited to the State's account under section 901(d)(1) of the Social Security Act (42 U.S.C. 1101(d)(1)). (d) PAYMENT OF THE DIFFERENCE. The Secretary may enter into an agreement with the State agency under which the agency, as agent of the United States, pays each claimant the amount by which the benefit the standards in [sections 11.01 to 11.03] require exceeds the benefit State law provides, from the Federal Conformity Account. If the State does not enter into an agreement, the Secretary may pay the claimant directly. (e) ADVANCES. The Secretary of the Treasury shall advance to the Federal Conformity Account the amounts needed under subsection (d) before the receipts under subsection (c) arrive, and shall recover each advance from later receipts of the Account, so that no amount is appropriated from the general fund. (f) LAST STEP. Nothing in this section limits the Secretary's authority to withhold certification under section 3304(c) of that Code.",
   "eligibility": "",
   "vehicle": [
    {
-    "vehicle": "R1",
+    "vehicle": "R2",
     "kind": "mandatory",
     "note": "2029 reconciliation act"
    }
@@ -1826,7 +1826,7 @@
   "eligibility": "",
   "vehicle": [
    {
-    "vehicle": "R1",
+    "vehicle": "R2",
     "kind": "mandatory",
     "note": "2029 reconciliation act"
    }
@@ -1856,7 +1856,7 @@
   "eligibility": "",
   "vehicle": [
    {
-    "vehicle": "R1",
+    "vehicle": "R2",
     "kind": "mandatory",
     "note": "2029 reconciliation act"
    }
@@ -1887,7 +1887,7 @@
   "eligibility": "",
   "vehicle": [
    {
-    "vehicle": "R1",
+    "vehicle": "R2",
     "kind": "mandatory",
     "note": "2029 reconciliation act"
    }
@@ -1917,7 +1917,7 @@
   "eligibility": "",
   "vehicle": [
    {
-    "vehicle": "R1",
+    "vehicle": "R2",
     "kind": "mandatory",
     "note": "2029 reconciliation act"
    }
@@ -1944,7 +1944,7 @@
   "eligibility": "",
   "vehicle": [
    {
-    "vehicle": "R1",
+    "vehicle": "R2",
     "kind": "mandatory",
     "note": "2029 reconciliation act"
    }
@@ -1971,7 +1971,7 @@
   "eligibility": "",
   "vehicle": [
    {
-    "vehicle": "R1",
+    "vehicle": "R2",
     "kind": "mandatory",
     "note": "2029 reconciliation act"
    },
@@ -2003,7 +2003,7 @@
   "eligibility": "",
   "vehicle": [
    {
-    "vehicle": "R1",
+    "vehicle": "R2",
     "kind": "mandatory",
     "note": "2029 reconciliation act"
    }
@@ -2027,11 +2027,11 @@
    "DEC-2026-11-18-06",
    "DEC-2026-11-18-21"
   ],
-  "parameters": "*Start:* for separations on or after January 1, 2031, with the UI standards (working choice); if R1 is late, the first January 1 at least 18 months after its enactment. *Agreements:* Labor signs an agreement with each state UI agency to act as its agent, on the model of trade adjustment's, under which states paid its wage insurance [EV-WRK-331] until the program's phased termination began on July 1, 2022 [EV-WRK-330]; Labor pays benefits and the agencies' administrative costs from federal funds. *Monthly statement (decided, W6):* LAB-18.02 pays each month but LAB-18.06's employer reports are quarterly, so the worker confirms each month on the state's claim portal the hours worked at the new job, with the employer's reported rate filled in; the employer's quarterly report, and from 2033 the wage record, checks it after the fact, and an honest overpayment is waived. *Tolerance (confirmed, `DEC-2026-11-18-21`):* a quarter's difference under 10% of the payment or $100, whichever is larger, is not pursued either way. *The statement ends itself:* once a state's wage records hold hours (LAB-18.06), payment is figured from them and the statement stops; until then hours an employer reports monthly are filled in for the worker to confirm, and a missed month may be filed until the end of the benefit year. The alternatives are quarterly payment in arrears on the employer's report, or monthly employer reports",
+  "parameters": "*Start:* for separations on or after January 1, 2031, with the UI standards (working choice); if R2 is late, the first January 1 at least 18 months after its enactment. *Agreements:* Labor signs an agreement with each state UI agency to act as its agent, on the model of trade adjustment's, under which states paid its wage insurance [EV-WRK-331] until the program's phased termination began on July 1, 2022 [EV-WRK-330]; Labor pays benefits and the agencies' administrative costs from federal funds. *Monthly statement (decided, W6):* LAB-18.02 pays each month but LAB-18.06's employer reports are quarterly, so the worker confirms each month on the state's claim portal the hours worked at the new job, with the employer's reported rate filled in; the employer's quarterly report, and from 2033 the wage record, checks it after the fact, and an honest overpayment is waived. *Tolerance (confirmed, `DEC-2026-11-18-21`):* a quarter's difference under 10% of the payment or $100, whichever is larger, is not pursued either way. *The statement ends itself:* once a state's wage records hold hours (LAB-18.06), payment is figured from them and the statement stops; until then hours an employer reports monthly are filled in for the worker to confirm, and a missed month may be filed until the end of the benefit year. The alternatives are quarterly payment in arrears on the employer's report, or monthly employer reports",
   "eligibility": "",
   "vehicle": [
    {
-    "vehicle": "R1",
+    "vehicle": "R2",
     "kind": "mandatory",
     "note": "2029 reconciliation act"
    }
@@ -2061,7 +2061,7 @@
   "eligibility": "",
   "vehicle": [
    {
-    "vehicle": "R1",
+    "vehicle": "R2",
     "kind": "mandatory",
     "note": "2029 reconciliation act"
    }
@@ -2092,7 +2092,7 @@
   "eligibility": "",
   "vehicle": [
    {
-    "vehicle": "R1",
+    "vehicle": "R2",
     "kind": "mandatory",
     "note": "2029 reconciliation act"
    }
@@ -2118,7 +2118,7 @@
   "eligibility": "",
   "vehicle": [
    {
-    "vehicle": "R1",
+    "vehicle": "R2",
     "kind": "mandatory",
     "note": "2029 reconciliation act"
    }
@@ -2145,7 +2145,7 @@
   "eligibility": "",
   "vehicle": [
    {
-    "vehicle": "R1",
+    "vehicle": "R2",
     "kind": "mandatory",
     "note": "2029 reconciliation act"
    },
@@ -2208,7 +2208,7 @@
   "eligibility": "",
   "vehicle": [
    {
-    "vehicle": "R1",
+    "vehicle": "R2",
     "kind": "mandatory",
     "note": "2029 reconciliation act"
    }
@@ -2234,7 +2234,7 @@
   "eligibility": "",
   "vehicle": [
    {
-    "vehicle": "R1",
+    "vehicle": "R2",
     "kind": "mandatory",
     "note": "2029 reconciliation act"
    }
@@ -2398,7 +2398,7 @@
   "eligibility": "",
   "vehicle": [
    {
-    "vehicle": "R1",
+    "vehicle": "R2",
     "kind": "mandatory",
     "note": "2029 reconciliation act, contingent spending"
    }
@@ -2459,7 +2459,7 @@
     "note": "the 2029 labor act (regular order)"
    },
    {
-    "vehicle": "R1",
+    "vehicle": "R2",
     "kind": "mandatory",
     "note": "2029 reconciliation act"
    }
@@ -2578,11 +2578,11 @@
    "DEC-2026-11-17-95",
    "DEC-2026-11-18-19"
   ],
-  "parameters": "For workers displaced from an occupation group or state in a displacement period: wage insurance for a third year, and from one year's tenure instead of three (LAB-18.01, 18.02); for workers under 30, priority for apprenticeship places with LAB-8.01's grants and for service-to-apprenticeship places (LAB-9.03) once that tranche is open. The expansion spends at most $5 billion a year in all (working choice); if the cap binds, the third year is paid first. A worker enrolled during a period keeps the expanded help. Never asks what caused the loss. Zero while off; about $0 to +$0.02 trillion over FY2030-39 on today's evidence (judgment, memo 10). Contingent spending in R1 with wage insurance",
+  "parameters": "For workers displaced from an occupation group or state in a displacement period: wage insurance for a third year, and from one year's tenure instead of three (LAB-18.01, 18.02); for workers under 30, priority for apprenticeship places with LAB-8.01's grants and for service-to-apprenticeship places (LAB-9.03) once that tranche is open. The expansion spends at most $5 billion a year in all (working choice); if the cap binds, the third year is paid first. A worker enrolled during a period keeps the expanded help. Never asks what caused the loss. Zero while off; about $0 to +$0.02 trillion over FY2030-39 on today's evidence (judgment, memo 10). Contingent spending in R2 with wage insurance",
   "eligibility": "",
   "vehicle": [
    {
-    "vehicle": "R1",
+    "vehicle": "R2",
     "kind": "mandatory",
     "note": "2029 reconciliation act, contingent spending"
    }

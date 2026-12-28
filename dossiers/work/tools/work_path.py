@@ -154,14 +154,14 @@ _CREDIT = list(CREDIT_OPTIONS)[1]
 _credit = credit_path(_CREDIT)
 line("credit", "Small-business transition credit, first three steps (revenue effect)",
      ["LAB-5.01"], "revenue", "firm", _credit, credit_path(_CREDIT, 1), credit_path(_CREDIT, 2),
-     "R1 (contingent on the labor act's steps)",
+     "R2 (contingent on the labor act's steps)",
      "Sized from the need (W7); the trust funds held harmless by general-fund transfer")
 
 
 # 3. The 14(c) transition grant (LAB-4.09): $1-3B over five years, FY2030-34.
 line("14c", "14(c) transition grant to VR and developmental disability agencies", ["LAB-4.09"],
      "gf", "firm", [0.4] * 5 + [0.0] * 6, [0.2] * 5 + [0.0] * 6, [0.6] * 5 + [0.0] * 6,
-     "R1", "Section 4: $1-3B over five years")
+     "R2", "Section 4: $1-3B over five years")
 
 # 4. Standards boards office and the wage commission (LAB-3.01-3.04, LAB-4.04):
 # commission staff about $15M; boards office 100-200 staff at about $0.25M each; about
@@ -250,11 +250,11 @@ _R = {w: ui_factors(w)[1] for w in ("central", "low", "high")}
 line("ui_tf", "UI regular benefits from the state trust funds (employer-financed)",
      ["LAB-11.01", "LAB-11.02", "LAB-11.03", "LAB-11.07"], "trust", "firm",
      _tf(_UI["central"]), _tf(_UI["low"]), _tf(_UI["high"]),
-     "R1 (conditions on the FUTA credit)",
+     "R2 (conditions on the FUTA credit)",
      "Matched by employers' state UI taxes over the cycle")
 line("ui_tax", "Employers' state UI taxes on the larger base (receipts, matching the benefits)",
      ["LAB-11.05"], "trust", "firm", scale(_tf(_UI["central"]), -1),
-     scale(_tf(_UI["high"]), -1), scale(_tf(_UI["low"]), -1), "R1",
+     scale(_tf(_UI["high"]), -1), scale(_tf(_UI["low"]), -1), "R2",
      "Inside the trust funds; sign negative. The cycle average: in any one year states "
      "build or draw down reserves, so the two lines match over the cycle, not each year")
 
@@ -271,7 +271,7 @@ line("ui_tax", "Employers' state UI taxes on the larger base (receipts, matching
 _eb0 = cy_to_fy(grow(3.0, 2031, UI_G, 2031))
 _eb = scale(_eb0, _R["central"])
 line("eb", "Extended Benefits, federal share, ordinary years", ["LAB-11.04"], "gf", "firm",
-     _eb, scale(_eb0, _R["low"] / 3.0), scale(_eb0, 2.0 * _R["high"]), "R1",
+     _eb, scale(_eb0, _R["low"] / 3.0), scale(_eb0, 2.0 * _R["high"]), "R2",
      "No recession, as in CBO's projection; a downturn is the contingent line")
 # A moderate two-year downturn: about two million exhaustees a year at about 30 weeks, at
 # about $1,000-1,150 a week in the mid-to-late 2030s on the standard's benefit levels (project
@@ -279,7 +279,7 @@ line("eb", "Extended Benefits, federal share, ordinary years", ["LAB-11.04"], "g
 # year, $120B over the downturn, more in a deeper one (judgment).
 line("eb_recession", "Extended Benefits in one moderate two-year downturn (contingent)",
      ["LAB-11.04"], "gf", "contingent", [0.0] * 11, [0.0] * 11,
-     [0.0] * 5 + [0.0, 0.0, 60.0, 60.0, 0.0, 0.0], "R1",
+     [0.0] * 5 + [0.0, 0.0, 60.0, 60.0, 0.0, 0.0], "R2",
      "Zero in the projection; up to about $120B if a downturn falls in the window")
 
 # 8. State UI administration (LAB-11.06, 11.08): the floor restores about $0.38B a year
@@ -299,14 +299,14 @@ line("ui_admin", "State UI administration: the floor and the larger program's wo
 
 # 9. The conformity and systems grant (LAB-11.09): $1-2B over FY2030-32.
 line("conformity", "UI conformity and systems grant", ["LAB-11.09"], "gf", "firm",
-     [0.5, 0.5, 0.5] + [0.0] * 8, [1 / 3] * 3 + [0.0] * 8, [2 / 3] * 3 + [0.0] * 8, "R1",
+     [0.5, 0.5, 0.5] + [0.0] * 8, [1 / 3] * 3 + [0.0] * 8, [2 / 3] * 3 + [0.0] * 8, "R2",
      "Section 5: 53 jurisdictions at about $20-40M each")
 
 # 10. Hours in quarterly wage records (LAB-18.06, way iii; decided): the hours part of
 # the one-time grant for the new fields, FY2031-33.
 line("hours", "Hours in state wage records, one-time grant", ["LAB-18.06"], "gf", "firm",
      [0.0, 0.05, 0.1, 0.05] + [0.0] * 7, [0.0, 0.03, 0.05, 0.02] + [0.0] * 7,
-     [0.0, 0.1, 0.2, 0.1] + [0.0] * 7, "R1", "Section 5's $0.2-0.5B, less occupation's part")
+     [0.0, 0.1, 0.2, 0.1] + [0.0] * 7, "R2", "Section 5's $0.2-0.5B, less occupation's part")
 
 # 11. Wage insurance benefits (LAB-18.01-18.05, 18.07): separations from January 1, 2033 (DEC-2026-12-04-18; was 2031 before R07-R17 stage 2 batch 5);
 # payments start on reemployment within 12 months and run up to two years. The chain
@@ -362,7 +362,7 @@ _wi_ss = wi_steady()[2]
 _wi = [s * _wi_ss * (1 + WI_G) ** (y - 2033) for s, y in zip(wi_ramp(), YEARS)]
 line("wi", "Wage insurance benefits", ["LAB-18.01", "LAB-18.02", "LAB-18.04", "LAB-18.05",
                                        "LAB-18.07"],
-     "gf", "firm", _wi, scale(_wi, 0.5), scale(_wi, 1.6), "R1",
+     "gf", "firm", _wi, scale(_wi, 0.5), scale(_wi, 1.6), "R2",
      "Memo 8 B's $2-4B a year, re-derived with take-up and the 12-month window")
 
 # 12. Wage insurance administration (LAB-18.06's employer route, 18.08's statement):
@@ -373,7 +373,7 @@ _wi_admin = [0.15, 0.15 + 0.1 * _wi[1]] + [0.1 * v for v in _wi[2:]]
 line("wi_admin", "Wage insurance administration, including the monthly statement",
      ["LAB-18.08"], "gf", "firm", _wi_admin,
      [0.1, 0.1 + 0.08 * _wi[1] * 0.5] + [0.08 * v * 0.5 for v in _wi[2:]],
-     [0.2, 0.2 + 0.12 * _wi[1] * 1.6] + [0.12 * v * 1.6 for v in _wi[2:]], "R1",
+     [0.2, 0.2 + 0.12 * _wi[1] * 1.6] + [0.12 * v * 1.6 for v in _wi[2:]], "R2",
      "Section 5's new line; the statement itself is LAB-18.08 (decided, W6)")
 
 # 13. Apprenticeship grants (LAB-8.01-8.07): new starts rise from 311,035 (FY2025)
@@ -406,7 +406,7 @@ def _apprenticeship(per=12.0, share=0.55, growth_share=0.9, retain=0.75, complet
 _app = _apprenticeship()
 line("apprenticeship", "Apprenticeship grants: instalments, completion, instructors, supports",
      ["LAB-8.01", "LAB-8.02", "LAB-8.03", "LAB-8.04", "LAB-8.06", "LAB-8.07"], "gf", "firm",
-     _app, scale(_app, 0.7), scale(_app, 1.6), "R1",
+     _app, scale(_app, 0.7), scale(_app, 1.6), "R2",
      "Memo 8 C's $4-7B a year at full scale, re-derived with attrition and the ramp")
 
 # 14. National service, civic positions (LAB-9.01, 9.02, 9.04-9.06): 30,000 more a year
@@ -434,7 +434,7 @@ line("service", "National service: 75,000 more civic positions (halved, P4 row 3
                                                                    "LAB-9.04", "LAB-9.05",
                                                                    "LAB-9.06"],
      "gf", "firm", _civic, scale(_civic, 0.85), scale(_civic, 1.15),
-     "Authorization (appropriated) or R1's fallback",
+     "Authorization (appropriated) or R2's fallback",
      "Memo 9 C at the decided scale; the ramp is section 4's")
 
 # 14b. The grantees' match (LAB-9.01's working assumption; milestone review O-5). The
@@ -495,16 +495,16 @@ line("penalties", "Civil penalties under the labor act and wage law (receipts)",
 # about 8%, falls on Social Security (line 18).
 line("ui_offset", "Income-tax offset on employers' larger UI taxes, net of tax on benefits",
      ["LAB-11.05"], "revenue", "firm", scale(_tf(_UI["central"]), 0.05),
-     scale(_tf(_UI["low"]), 0.02), scale(_tf(_UI["high"]), 0.10), "R1",
+     scale(_tf(_UI["low"]), 0.02), scale(_tf(_UI["high"]), 0.10), "R2",
      "A revenue loss to the general fund")
 line("ui_offset_ss", "Payroll-tax offset on employers' larger UI taxes (Social Security)",
      ["LAB-11.05"], "ss", "firm", scale(_tf(_UI["central"]), 0.08),
-     scale(_tf(_UI["low"]), 0.05), scale(_tf(_UI["high"]), 0.10), "R1", "Off budget")
+     scale(_tf(_UI["low"]), 0.05), scale(_tf(_UI["high"]), 0.10), "R2", "Off budget")
 
 # 18. Income tax on wage insurance, which is taxable as wages (INC-5.01): about 10% of
 # payments (8-12%).
 line("wi_tax", "Income tax on wage insurance payments (receipts)", ["LAB-18.02"], "revenue",
-     "firm", scale(_wi, -0.10), scale(_wi, -0.12 * 1.6), scale(_wi, -0.08 * 0.5), "R1",
+     "firm", scale(_wi, -0.10), scale(_wi, -0.12 * 1.6), scale(_wi, -0.08 * 0.5), "R2",
      "A revenue gain")
 
 # ---- Items Espen decided on November 18, priced apart until they are booked ----------
@@ -512,7 +512,7 @@ line("wi_tax", "Income tax on wage insurance payments (receipts)", ["LAB-18.02"]
 # about 7% more recipients (3-12%), with administration.
 line("quits", "Wage insurance for work-connected good-cause quits (decided, W4)",
      ["LAB-18.03"], "gf", "decided-apart", scale(_wi, 0.07 * 1.1), scale(_wi, 0.03 * 0.5),
-     scale(_wi, 0.12 * 1.6 * 1.1), "R1", "LAB-18.03, for Espen")
+     scale(_wi, 0.12 * 1.6 * 1.1), "R2", "LAB-18.03, for Espen")
 
 # 19b. Misuse on the quit route (Espen's November 18 answer W4, DEC-2026-11-18-04): payments to
 # workers whose quit was not in fact work-connected, mainly where the worker never
@@ -523,7 +523,7 @@ line("quits", "Wage insurance for work-connected good-cause quits (decided, W4)"
 # its low case). It is a cost on top of the eligible line, not inside it.
 line("quits_misuse", "Misuse on the quit route: payments not due (decided, W4)",
      ["LAB-18.03"], "gf", "decided-apart", scale(LINES[-1]["central"], 0.20),
-     scale(LINES[-1]["low"], 0.10), scale(LINES[-1]["high"], 0.50), "R1",
+     scale(LINES[-1]["low"], 0.10), scale(LINES[-1]["high"], 0.50), "R2",
      "W4: the misuse Espen asked to price")
 
 # 19c. Wage insurance offered from the records (the W4 design-lens pass): once a state's
@@ -537,7 +537,7 @@ line("wi_offer", "Wage insurance offered from wage records from 2033 (decided, W
      ["LAB-18.05", "LAB-18.06"], "gf", "decided-apart",
      [w * f * (0.7 / 0.6 - 1) for w, f in zip(_wi, _offer)],
      [w * f * (0.65 / 0.6 - 1) * 0.5 for w, f in zip(_wi, _offer)],
-     [w * f * (0.75 / 0.6 - 1) * 1.6 for w, f in zip(_wi, _offer)], "R1",
+     [w * f * (0.75 / 0.6 - 1) * 1.6 for w, f in zip(_wi, _offer)], "R2",
      "W4 design-lens pass: an offer from records replaces the application")
 
 # 20. Memo 10 part 1 C: occupation in wage records (its part of the one-time grant) and
@@ -548,14 +548,14 @@ line("measure", "Displacement measure: occupation field and BLS's report (decide
      ["LAB-19.01", "LAB-19.03"], "gf", "decided-apart",
      [a + b for a, b in zip(_bls, _occ)],
      [a * 0.6 + b * 0.5 for a, b in zip(_bls, _occ)],
-     [a * 1.5 + b * 2.0 for a, b in zip(_bls, _occ)], "R1 and appropriations",
+     [a * 1.5 + b * 2.0 for a, b in zip(_bls, _occ)], "R2 and appropriations",
      "Memo 10 part 1 C, for Espen")
 
 # 21. Memo 10 part 2 C: the standby trigger, zero while off, capped at $5B a year, from
 # about 2035 (contingent; decided as W1).
 line("trigger", "Standby displacement trigger (contingent; decided, W1)",
      ["LAB-19.04", "LAB-19.05"], "gf", "contingent-decided", [0.0] * 11, [0.0] * 11,
-     [0.0] * 5 + [5.0] * 6, "R1", "Zero while off; up to the cap when on")
+     [0.0] * 5 + [5.0] * 6, "R2", "Zero while off; up to the cap when on")
 
 # ---- Agency capacity: democratic renewal's booked CAP-7 lines (reported, not added) --
 _cap = lambda lo, hi, fy40lo, fy40hi: (lo, hi, fy40lo, fy40hi)
