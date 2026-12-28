@@ -2,15 +2,36 @@
 
 Role: the live status of the plan (`charter/PLAN.md`, section 6): who is working, what is in motion, where each dossier stands, what comes next, known gaps and open questions for Espen. Only the lead edits it, folding in the "For the board" notes from workers' PRs (`DEC-2026-11-12-03`). Status: current. It holds no history: finished work is in Git and the PRs, decisions are in `charter/decisions.md`, and rules are in `charter/STANDARDS.md`.
 
-Updated December 25, 2026, about 21:45 UTC, by the Claude lead `session_01UQzgBwzPPdjmr5QwDf72tj` (lead picture below; handoff #794). The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
+Updated December 28, 2026, about 02:45 UTC, by the Claude lead `session_01UQzgBwzPPdjmr5QwDf72tj` (lead picture below; handoff #794). The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
 
 ## Standing sessions
 
 | Role | Session | Title | Since |
 | --- | --- | --- | --- |
 | Lead | `session_01UQzgBwzPPdjmr5QwDf72tj` (started by the outgoing lead; Most capable) | Project 2050: lead | December 25, about 21:35 UTC (handover from `session_01UQzgBxEPmNq4Ejm5XtCp9G`, this PR) |
-| Reviewer | `session_01UQzgBuPoDymqdvAZZ3MDQ9` | Project 2050: reviewer | December 24, about 22:07 UTC (handover from `session_01UQzgBx2n1nDrKJjmRwkBP9` at about 511,000 tokens); task `trig_017ZQjwaJrXxB1TqbZ9g6QoV` (minute 32, every three hours) |
+| Reviewer | `session_01UQzgBwtrGajpaBzi8E4uS7` | Project 2050: reviewer | December 26, about 03:31 UTC (handover from `session_01UQzgBuPoDymqdvAZZ3MDQ9` at about 620,000 tokens); task `trig_0124Xp2dSP1Fw3oPkYwvpNQJ` (minute 32, every three hours) |
 | Strategy | none live (`session_01UQzgBuA3EdnR7Dx4kUq1un` is archived) | | |
+
+### Lead picture: December 28, about 02:45 UTC
+
+**Where we are:** #798 (MOD-energy 0.5.0 and its booking, tier 3, author the regional grid session) merged at 02:32:31 UTC on Espen's label (merge `a4c3842`). Owners and builders now decide on cost and the expected carbon price, and no one acts before the plan could be law. Booked: **FY2056 debt 102.507%** (from 102.589%; range about 101.8-102.6%), FY2040 112.919%, FY2050 about 106.31%. Left out and named in #798: `CLI-11`'s timing (goes with memo 11) and `REV-C1` (the dossier's path, about 3% above the model). #798 also names the two benchmarks it fails (BL-1, BL-2).
+
+- **Espen's answers to #798's questions** (lead session, December 28 about 02:32 UTC, verbatim): "Labeled", then "Yes and keep". The lead's reading: the checkpoints reset to 112.92% (FY2040) and 106.31% (FY2050) (under `DEC-2026-12-05-14`), and the 2030 wind and solar goal stays 70 GW (`DEC-2026-12-04-47`; the model reaches about 62.5 GW, so the goal needs early equipment orders). Record both as `DEC-` entries in Espen's own words in the tier-3 PR for memo 11's round.
+- **Open PRs:** this one (tier 1, the board).
+- **Memo 11** (regional grid session, local commits): its PR now opens from main. Its figures on 0.5.0, by loan version (no loans / switchers don't qualify / coal equipment only, recommended / gas ends 2045 / gas ends 2040): GW switching to gas 22 / 23 / 32 / 29 / 24; closing in the final year 101 / 86 / 77 / 80 / 85 GW; loans none / $43B / $47B / $46B / $43B; federal cost none / $0.24B / $0.26B / $0.25B / $0.24B. Option B (closing dates 2033-39 for loan takers, no yearly cap): FY2040 job losses about 19,300 with no dates, 14,000 if half of utilities pick one, 8,700 if all do. Its questions go to Espen after the PR opens.
+- **MOD-grid 0.6.0** (grid simulator session, `claude/grid-simulator`, pushed, checks pass, no PR; exploratory, books nothing; it asks Espen before opening and writes to the lead first). Under the plan: 75% clean power in 2035 (was 66%), 90% in 2040, 93% in 2050; coal open in 2035 51 GW (was 95); today's law 57% in 2035. Eased limits, 2035 clean share against 74.7%: building limits doubled 78.4%, connection limits doubled 76.4%, both 85.7%. The faster coal closings come from one rule, owners giving notice early once a scheduled carbon price promises losses, which has no record behind it; with only the odds fitted to 2015-2025 closings, 96 GW is open in 2035 (MOD-energy 99) and 67 GW closes in the final year (MOD-energy 77). On those odds, option B's dates cut the final year from 67 to 26 GW with little change in cost, prices or CO2; planned supply held in every region except a repeat of the December 2022 storm in the Mid-Atlantic, short in every run and up to about 3 GW deeper with dates. If owners do act early, the rush is in 2031 (54 GW), which dates from 2033 don't touch. The lead asked the simulator to mark the early-notice rule exploratory and show both 2035 results. Clean standard payments over the 2030s: the simulator's central $12B (2025 dollars) against #798's $42B (each year's dollars); ranges $2-212B and $20.5-205B.
+- **Active sessions:** the lead; the reviewer `session_01UQzgBwtrGajpaBzi8E4uS7` (about 190,000 of 1,000,000). Espen's own: the regional grid session `session_01UQzgBv5h5KpyDPdK7Ljbza` (about 196,000 of 400,000) and the grid simulator `session_01UQzgBt22G3bVFU8Xsrtpev` (about 403,000 of 1,000,000). No workers. Finished, for Espen to archive: as listed in the handoff below.
+- **Scheduled:** the lead's safety net (one-shot, re-armed every three hours; latest `trig_01NGcJSEdFQ8u1B8EdGQwat7`, 03:50 UTC); the reviewer's task `trig_0124Xp2dSP1Fw3oPkYwvpNQJ`. Disabled or fired, never deleted: `trig_017ZQjwaJrXxB1TqbZ9g6QoV` (former reviewer), the lead's earlier one-shots (`trig_01W5mjppQbSqor7ijBHeVrrw`, `trig_01A3vu7yxqdPEGe7X3wnieKv`, `trig_016b9FYWruvh2TjsHjq9cBDU`, `trig_01FQ9qscaA6HDBQnaKacshcf`, `trig_018npbYVctrvD1Hd3dAwH9gS`, `trig_01WgEaLK9HEqNCcx3e9ypN1j`, `trig_011QU4kyeyfQvc4rz1fJR3T9`, `trig_01KUMR14ThLmj1vzidStwzuv`, `trig_01AWN2B8d1Vk7CsxmsSkkwre`, `trig_018coKR6GY8XacnfG4gni7W8`, `trig_01FzpbsWkdvgmHEVjnJhQQ7H`, `trig_01Y9yWoyibUMHbrRsXRFZVUA`, `trig_01BADRx8zzRVRgQkoYPPubKg`, `trig_01NQD2mbpgGfp38gGkhNXLQm`, `trig_01XB1SjCd1p7mM4zcTy9H8A9`, `trig_014xiUoKnEPLD8JypE5CMe7x`, `trig_016aMfhp9CCVgkpWjn5fkSDa`), `trig_01Tcdx4Tb6fNhmJHmje2CnTy` and those listed below.
+- **Waiting on Espen:** memo 11's questions once its PR is open; in the simulator's session, when to open the 0.6.0 PR.
+
+**Owed, in order** (replaces the December 25 handoff's list below):
+1. **Memo 11's PR and Espen's answers**, then one tier-3 PR recording, in Espen's own words, those answers, the #798 answers above, and Espen's December 25 directions on realism, on simulating each component from its drivers, and on the roles of MOD-grid and MOD-energy; then `CLI-11`'s rebooking after the choice.
+2. **MOD-grid 0.6.0's PR**, when Espen says so.
+3. **The scenario app** after #798's booking (read the live version first; only the data block changes).
+4. **#769's leftovers** (as listed under December 24, 05:20).
+5. **The farm bill's small items**, as item 5 of the December 24, 21:10 handoff.
+6. **The brief's pin** (`10954d2`), then December 23's items 2 and 4 to 8.
+7. **The next rightsizing** brings FY2056 debt back under 100%.
 
 ### Lead picture: December 25, about 21:45 UTC
 
@@ -387,6 +408,7 @@ The page artifacts are owned by Espen's account; a new lead can republish them.
 - `charter/rules-in-force.md` has a 1,200-word limit; keep decision-status notes short.
 
 **Former standing sessions** (the most recent; earlier ones are in this file's Git history):
+- Reviewer `session_01UQzgBuPoDymqdvAZZ3MDQ9`: December 24-26, PRs #784 to #798 (handed over December 26 at about 03:31 UTC, at about 620,000 tokens); its task `trig_017ZQjwaJrXxB1TqbZ9g6QoV` is disabled, not deleted. No change requests left open.
 - Lead `session_01UQzgBxEPmNq4Ejm5XtCp9G`: December 24-25. It covered #780 to #792 (option C, `DEC-2026-12-24-05`; Espen's answers, `DEC-2026-12-25-01`, `-02`; the grid simulator #783 and #790; the regional notes #786, #788 and memo 11, #791) and the reviewer handover. It handed over at about 525,000 tokens.
 - Reviewer `session_01UQzgBx2n1nDrKJjmRwkBP9`: December 21-24, PRs to #782; its task `trig_01WTGYupqqRyMqB44iqtGVqB` is disabled, not deleted. No change requests left open.
 - Lead `session_01UQzgBumnotfzTNdzBWwfpa`: December 24. It covered #769 to #780 (see the December 24, 21:10 UTC handoff) and two scenario-app updates. It handed over at about 520,000 tokens.
