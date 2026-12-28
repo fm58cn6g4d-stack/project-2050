@@ -18,7 +18,8 @@ Five new rows, all on top of what is booked, none changing an existing row. The 
   (`dossiers/foundations/notes/climate-r1-power-credits-pricing.md`; a quarter of 2029's finished wind, solar and
   storage qualifying), by fiscal year. FY2038-39 are held at zero: the credits' FY2038-39 ceiling
   (`DEC-2026-11-25-03`, `-18`) is written into law over all of them, so wind's production credit for the 2029 projects
-  falls inside it in those years.
+  falls inside it in those years. After FY2039 the ceiling no longer applies, so the row carries what the energy model
+  still shows, year by year through FY2047 (`fiscal-after.csv`; the reviewer on #798): a little more wind built early.
 - **CLI-11R1**, the worker guarantee from R1's enactment (`-06`): one more cohort of closures, February-September 2029 (FY2029; the booked FY2030 cohort covers October-December),
   on the dossier's own arithmetic (`dossiers/clean-power/tools/clean_power_path.py`: `guarantee_per_cohort`, the
   places' tax replacement falling 10 points a year, 3% and 2% growth). FY2029's part is in `fiscal-fy2029.csv`.
@@ -48,9 +49,11 @@ sys.path.insert(0, os.path.join(ROOT, "dossiers", "clean-power", "tools"))
 FIRST_WINTER_BN = 8.0      # CLI-5H1: one winter of the credit's added amount above LIHEAP's base (memo 5 B), FY2030
 # CLI-1R1: the energy model's central case (a quarter of 2029's builds), nominal $B by fiscal year
 # (climate-r1-power-credits-pricing.py; calendar year y paid in FY y+1); FY2038-39 inside the credits' ceiling
-POWER_R1 = {2030: 6.63, 2031: 0.45, 2032: 0.46, 2033: 0.47, 2034: 0.48, 2035: 0.49, 2036: 0.5, 2037: 0.51,
-            2038: 0.0, 2039: 0.0}   # MOD-energy 0.4.0; 6.46, 1.27, 0.64, 0.67, 0.71, 0.75, 0.2, 0.26 on 0.3.0; 6.84, 0.71, 0.66, 0.65, 0.65, 0.65, 0.66, 0.67 before MOD-energy 0.3.0
-POWER_R1_UNCAPPED = {2038: 0.52, 2039: 0.53}   # what the ceiling absorbs (shown, not booked)
+POWER_R1 = {2030: 3.13, 2031: 0.61, 2032: 0.70, 2033: 0.0, 2034: 0.07, 2035: 0.11, 2036: 0.49, 2037: 2.98,
+            2038: 0.0, 2039: 0.0}   # MOD-energy 0.5.0 (a little more wind built early keeps earning credits later); 6.63, 0.45, 0.46, 0.47, 0.48, 0.49, 0.5, 0.51 on 0.4.0; 6.46, 1.27, 0.64, 0.67, 0.71, 0.75, 0.2, 0.26 on 0.3.0
+POWER_R1_UNCAPPED = {2038: 2.98, 2039: 1.47}   # what the ceiling absorbs (shown, not booked)
+# FY2040 on (calendar 2039 on), the same run: wind's production credit on the wind built early, gone by FY2048
+POWER_R1_AFTER = {2040: 2.10, 2041: 2.06, 2042: 1.83, 2043: 1.62, 2044: 1.29, 2045: 1.02, 2046: 0.76, 2047: 0.42}
 COHORT_2029_SHARE = 8 / 12    # closures from R1's enactment (about February 2029) to September 2029: clean_power_path.py's
                               # profile is by fiscal year, so its booked FY2030 cohort already covers October-December 2029 (Codex's P2 on #753)
 ADMIN_FY26_BN = 0.020      # CLI-5HA: HHS's LIHEAP office and the records match, FY2026 dollars
@@ -130,8 +133,8 @@ LEDGER_NOTE = {
                "move to R1 in the clean-up's last step (DEC-2026-12-22-12)",
     "CLI-1R1": "45Y and 48E for wind, solar and storage beginning construction after R1's enactment and finished in "
                "2029 (DEC-2026-12-22-05; on DEC-2026-12-22-15): the energy model's central case, a quarter of 2029's "
-               "builds qualifying (range a quarter to all: about $13-54B; climate-r1-power-credits-pricing.md); "
-               "FY2038-39 inside the credits' ceiling (DEC-2026-11-25-03)",
+               "builds qualifying (range a quarter to all: about $13-39B before the ceiling; climate-r1-power-credits-pricing.md); "
+               "FY2038-39 inside the credits' ceiling (DEC-2026-11-25-03); FY2040-47 in fiscal-after.csv",
     "CLI-11R1": "The transition guarantee's 2029 cohort, closures from R1's enactment (DEC-2026-12-22-06; on "
                 "DEC-2026-12-22-15): workers paid over two years and the places' tax replacement over ten, on "
                 "clean_power_path.py's arithmetic; FY2029's part in fiscal-fy2029.csv",
@@ -177,7 +180,8 @@ def write_inputs(x):
         prof.append(dict(table="bill", id=rid, cat=cat, start="", ramp="1", grow="cpi" if cpi_row else "gdp", end="",
                          perm=f"{r['perm']:.6f}", fade="", unified_zero="",
                          basis="%s (fiscal-years.csv; climate_r1_booking.py); %s" % (
-                             "perm fitted so FY2040 is the row's, then prices" if cpi_row else "nothing after FY2039",
+                             "perm fitted so FY2040 is the row's, then prices" if cpi_row else
+                             "after FY2039, fiscal-after.csv" if rid == "CLI-1R1" else "nothing after FY2039",
                              DEC[rid])))
         yrs.append({"id": rid, **{f"y{y}": f"{v:g}" for y, v in zip(W, r["years"])},
                     "note": "climate_r1_booking.py (%s): %s; $B by federal fiscal year" % (DEC[rid], label)})
@@ -196,6 +200,10 @@ def write_inputs(x):
     R._patch(os.path.join(INPUTS, "ledger-bills.csv"), led)
     R._patch(os.path.join(INPUTS, "fiscal-profiles.csv"), prof, match=("table", "bill"))
     R._patch(os.path.join(INPUTS, "fiscal-years.csv"), yrs)
+    R._patch(os.path.join(INPUTS, "fiscal-after.csv"), [
+        {"id": "CLI-1R1", **{f"y{y}": f"{POWER_R1_AFTER.get(y, 0.0):g}" for y in range(2040, R.AFTER_LAST + 1)},
+         "note": "climate_r1_booking.py (DEC-2026-12-22-05): the R1 power credits after the window, year by year from the "
+                 "energy model (climate-r1-power-credits-pricing.py; calendar year y paid in FY y+1); nothing from FY2048; $B"}])
     R._patch(os.path.join(ROOT, "models", "data", "budget", "provisions.csv"), spec)
     fy29 = [dict(id=rid, fy2029_bn=f"{x[rid]['fy2029']:.2f}", treatment="added", status="priced",
                  source="%s; models/bookings/climate_r1_booking.py" % DEC[rid],
@@ -226,6 +234,8 @@ def main():
         print("%-9s FY2029 %s, FY2030 %.3f, FY2031 %.3f, FY2035 %.3f, FY2030-39 %.3f; perm %.6f" % (
             rid, "%.3f" % r["fy2029"] if r["fy2029"] is not None else "  —  ", r["years"][0], r["years"][1],
             r["years"][5], s, r["perm"]))
+    print("CLI-1R1 after the window: FY2040 %.2f, FY2041-47 %.2f" % (
+        POWER_R1_AFTER[2040], sum(v for y, v in POWER_R1_AFTER.items() if y > 2040)))
     print("All five: FY2029-39 %.2f ($B); the ceiling absorbs CLI-1R1's FY2038-39 %.2f" % (
         total, sum(POWER_R1_UNCAPPED.values())))
     if "--write" in sys.argv:

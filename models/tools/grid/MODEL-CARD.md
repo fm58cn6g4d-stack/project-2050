@@ -130,7 +130,7 @@ What one added source or tool does to the plan's clean share, in points, and to 
 
 **Prices when industry is full.** When factories, crews or equipment are at their limit, the model charges every buyer the going price, not only the last one, for as long as the plant lasts. That is about $86 billion of the plan's $269 billion in 2035, and $22 of $180 billion under today's law. It is money paid to makers, not extra steel or labor, and long contracts would make it smaller. Compare costs between runs with that in mind.
 
-Compared with `MOD-energy` 0.5.0 (the decided set, commit `7cfc52f` of #798, not merged when copied): the plan's 2035 clean share is 71% there and 75% here, and 94% against 90% in 2040. Coal open in 2035 is 99 GW there and 51 here; it hardly runs in either. Its payments under the standard are $42 billion over FY2030-39 in each year's dollars, with a range of $21 to $205 billion; the $12 billion here is in 2025 dollars and calendar years. Neither model was adjusted to match the other.
+Compared with `MOD-energy` 0.5.0 (the decided set, commit `7cfc52f`, merged in #798): the plan's 2035 clean share is 71% there and 75% here, and 94% against 90% in 2040. Coal open in 2035 is 99 GW there and 51 here; it hardly runs in either. Its payments under the standard are $42 billion over FY2030-39 in each year's dollars, with a range of $21 to $205 billion; the $12 billion here is in 2025 dollars and calendar years. Neither model was adjusted to match the other.
 
 PJM's own study (October 2026) has 2.7 GW short in 2029, 11.6 in 2030, 14.1 in 2031, 16.9 in 2032, 18.6 in 2033 and 28.6 in 2035.
 

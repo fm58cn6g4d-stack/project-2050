@@ -11,7 +11,7 @@ Espen, December 25: "treat each component of the energy future as a variable to 
 - **Demand, data centers and rooftop solar** respond to the price of power. Old gas and oil plants close when they don't earn their upkeep. Young technologies get cheaper as they are built.
 - **Connections** follow signed agreements, the share of them that gets built, and what upgrades cost.
 - **Assumptions tab:** eight whole sets of assumptions on both today's law and the plan, and each main one alone.
-- The comparison uses `MOD-energy` 0.5.0 (#798, not yet approved).
+- The comparison uses `MOD-energy` 0.5.0 (#798).
 
 Results for the plan, 0.5.1 to 0.6.0: clean share in 2035 from 66% to 75%, in 2040 from 87% to 90%, in 2050 93% in both; coal open in 2035 from 95 GW to 51; payments under the clean standard over 2031-39 from about $95 billion to $12 billion. Today's law in 2035: 57% in both. The model now charges every buyer the going price when makers are full, which is about $86 billion of the plan's $269 billion cost in 2035; the page shows it.
 

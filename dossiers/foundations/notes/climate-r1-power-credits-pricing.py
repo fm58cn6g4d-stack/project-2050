@@ -80,7 +80,7 @@ def main():
     base = run(os.path.join(ENERGY, "engine.js"), case)
     variants = [("all 2029 builds (outer bound)", 1.0, 1.0), ("half of 2029's builds", 0.5, 0.5),
                 ("a quarter of 2029's builds (central)", 0.25, 0.25), ("storage only, all 2029 builds", 0.0, 1.0)]
-    years = list(range(2029, 2041))
+    years = list(range(2029, 2051))
     print("Credits in nominal $B by calendar year (the engine's rows are 2025 dollars; deflated as model.accounts() does).")
     print("Calendar 2029's credits are claimed on tax-year 2029 returns, so they are paid in FY2030.\n")
     res = {}
@@ -91,7 +91,7 @@ def main():
         dp = {y: (alt[y]["creditsPower"] - base[y]["creditsPower"]) * m.defl(y) for y in years}
         win = sum(d[y] for y in range(2029, 2039))     # calendar 2029-38 = FY2030-39: calendar year y is paid in FY y+1
         res[label] = dict(by_year={y: round(d[y], 2) for y in years}, power_by_year={y: round(dp[y], 2) for y in years},
-                          fy2030_39=round(win, 1), fy2040=round(d[2040], 2),
+                          fy2030_39=round(win, 1), fy2040=round(d[2039], 2), fy2041_50=round(sum(d[y] for y in range(2040, 2050)), 1),
                           clean_2030=(round(base[2030]["cleanShare"], 4), round(alt[2030]["cleanShare"], 4)),
                           clean_2035=(round(base[2035]["cleanShare"], 4), round(alt[2035]["cleanShare"], 4)),
                           ghg_2035=(round(base[2035]["ghgBelow2005"], 4), round(alt[2035]["ghgBelow2005"], 4)),

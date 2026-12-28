@@ -8,6 +8,6 @@ const out = years.map(Y => {
   const S = Object.assign({ ccs: 0, ldes: 0, hyd: 0, phi: 0, gp: 0, gs: 0, cesL: 0 }, Y.S);
   S.storE = S.stor * 4;
   const d = M.dispatch(S, Y.G, 0, w, Y.year);
-  return { year: Y.year, co2: d.emis, coal: d.gen.coal || 0, gas: (d.gen.cc || 0) + (d.gen.ct || 0), curt: d.curt, unserved: d.unserved };
+  return { year: Y.year, co2: d.emis, coal: d.gen.coal || 0, gas: (d.gen.cc || 0) + (d.gen.ct || 0), curt: d.curt, unserved: d.unserved, bands: d.bands };
 });
 process.stdout.write(JSON.stringify(out));
