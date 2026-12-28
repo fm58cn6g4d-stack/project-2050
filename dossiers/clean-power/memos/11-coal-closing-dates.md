@@ -32,7 +32,7 @@ In the model, an owner switches when the plant's gas earnings cover the conversi
 | Power plants' CO2, 2031-45 | 6,642 Mt | 6,638 Mt | **6,634 Mt** | 6,635 Mt | 6,638 Mt |
 
 - **Most plants that switch would do it without the loan.** The loan adds about 10 GW. Without it, most of those plants would stay on coal until 2040.
-- **An end date on gas changes little.** Emissions move by less than 0.1%. With a 2045 date, about 8 GW of the switching plants no longer take the loan; with 2040, nearly all of them.
+- **An end date on gas changes little.** The plants that take the loan do close on the date: about 20 GW in 2045. But they hardly run by then, so emissions move by less than 0.1%. With a 2045 date, about 8 GW of the switching plants no longer take the loan; with 2040, nearly all of them.
 - **The price and the clean standard already do that job.** Switched plants run about 20% of the year in 2030, 13% in 2035, 1% in 2040 and not at all by 2045. Without both rules they would run 16% in 2035, 16% in 2040 and 11% in 2045.
 
 | Power plants' CO2, Mt | 2030 | 2035 | 2040 | 2045 |
@@ -42,7 +42,7 @@ In the model, an owner switches when the plant's gas earnings cover the conversi
 | Without the clean standard | 1,392 | 653 | 176 | 128 |
 | Without either | 1,398 | 1,093 | 734 | 639 |
 
-**Why version 2.** It costs about $0.02 billion more than version 1, closes about 9 GW more coal before the last year, and sends about $0.4 billion more to workers and communities. **The case against it:** about 22 GW of the 32 would switch anyway, so much of the added loan goes to owners who needed no push. Version 1 is the choice if that matters more. **If the price or the standard were repealed,** converted plants would run far more. An end date or a run limit on gas is a separate tool for that, for all gas plants, not a term of this loan.
+**Why version 2.** It costs about $0.02 billion more than version 1, closes about 9 GW more coal before the last year, and sends about $0.4 billion more to workers and communities. **The case against it:** about 22 GW of the 32 would switch anyway, so much of the added loan goes to owners who needed no push. Version 1 is the choice if that matters more. **If the price and the standard were both repealed,** converted plants would run far more. An end date on this loan wouldn't fix that: nearly every switching owner would skip the loan (about 1 GW would still take it with a 2045 date), and emissions would be no lower. An end date or a run limit for all gas plants is the separate tool for that.
 
 **Range.** Federal cost of version 2: $0 to $1.6 billion. Loans: $27 billion to $82 billion. This rests on what is still owed ($250 to $650 a kilowatt, central $400; the top is the fleet's average in 2020 [2], the rest is judgment) and on how much of a switching plant's debt is for coal equipment (40% to 100%, central 70%, a judgment). The customers' saving compares Treasury's rate plus 0.375 point [4] with a 9% utility return before tax, over 20 years (8% to 10% gives $1.3 billion to $2.0 billion; judgment).
 

@@ -6,6 +6,7 @@ Usage, from the repository root:  python3 dossiers/clean-power/regional/coal_loa
 It runs a copy of the energy model's engine (MOD-energy 0.5.0) in a temporary folder. The copy adds a list of every closing (year,
 owner, whether the plant switched, whether it got a loan) and one test rule: a loan that asks a switching plant to stop burning gas
 by a set year. An owner then takes the loan if the switch still pays with that end date; otherwise the owner switches without a loan.
+Switched plants that took the loan close at the end date; the rest keep running.
 """
 import collections, json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
@@ -24,7 +25,13 @@ PATCH = [
      "const willSwitch = switches(u) > 0, okEnd = R.loanEnd ? !willSwitch || switches(u, R.loanEnd) > 0 : true, "
      "refi = c.refi && u.kind !== 'merchant' && okEnd && (R.refiSwitch || !willSwitch) ? R.refiShift : 0; u.okEnd = okEnd;"),
     ('const cx = switches(u); u.mw -= g;',
-     "const cx = switches(u); (out.ev = out.ev || []).push([y + 1, u.kind, g / 1000, cx ? 1 : 0, c.refi && u.kind !== 'merchant' && (cx ? R.refiSwitch && u.okEnd : true) ? 1 : 0, why]); u.mw -= g;"),
+     "const cx = switches(u); (out.ev = out.ev || []).push([y + 1, u.kind, g / 1000, cx ? 1 : 0, c.refi && u.kind !== 'merchant' && (cx ? R.refiSwitch && u.okEnd : true) ? 1 : 0, why]); u.mw -= g; "
+     "if (R.loanEnd && cx && c.refi && u.kind !== 'merchant' && R.refiSwitch && u.okEnd) { out.endGw = (out.endGw || 0) + g / 1000; out.endHeat = (out.endHeat || 0) + g / 1000 * u.hr * 1.05; }"),
+    ('if (pol.gasEnd && y + 1 >= pol.gasEnd) {',
+     "if (CR.loanEnd) { S.cgEnd = (S.cgEnd || 0) + (nc.endGw || 0); S.cgEndHeat = (S.cgEndHeat || 0) + (nc.endHeat || 0); "
+     "if (y + 1 >= CR.loanEnd && S.cgEnd > 0) { const keep = S.cg - S.cgEnd; if (keep > 1e-9) S.cgHr = (S.cg * S.cgHr - S.cgEndHeat) / keep; "
+     "capNew -= S.cgEnd * w.fom.coal * 0.67 / 1000; S.cg = Math.max(0, keep); S.cgEnd = 0; S.cgEndHeat = 0; } }\n"
+     "        if (pol.gasEnd && y + 1 >= pol.gasEnd) {"),
 ]
 PER_KW = dict(low=250, central=400, high=650)       # $ still owed a kW (coal_spread_cost.py)
 SUBSIDY = dict(low=0.0, central=0.0055, high=0.02)  # share of the loan (the same)
@@ -105,6 +112,7 @@ def main():
             owed = {y: sum(v * PER_KW['central'] / 1e3 * max(0.0, (1 + q) ** (y - k) - pay * ((1 + q) ** (y - k) - 1) / q) for k, v in s['lent'].items() if 0 <= y - k < n20) for y in (2035, 2040, 2045, 2056)}
             print('   loans still owed, central, $B', {y: round(v, 1) for y, v in owed.items()})
             print('   retail', {y: round(r[y]['retail'], 2) for y in (2030, 2035, 2040, 2045)}, '| power CO2', {y: round(r[y]['power']) for y in (2030, 2035, 2039, 2040, 2045)}, '2031-45', round(sum(r[y]['power'] for y in range(2031, 2046))))
+            print('   switched plants open, GW', {y: round(r[y]['cap']['cg'], 1) for y in (2039, 2040, 2041, 2044, 2045, 2046, 2050)}, '| gas turbines and engines, all', {y: round(r[y]['cap']['ct'], 1) for y in (2039, 2041, 2044, 2046, 2050)}, '| retail 2050', round(r[2050]['retail'], 2))
         print('Jobs, on version 2')
         s = summary(res['2. they qualify, coal equipment only']); by = s['by']
         b0, k0 = dict(t.BOOKED), t.cost(t.BOOKED)
@@ -124,6 +132,11 @@ def main():
             r = run(js, {}, p, price); s = summary(r)
             print(f'   {n:18}', {y: '%.1f%%' % (100 * r[y]['gen'].get('cg', 0) / (r[y]['cap']['cg'] * 8.76)) for y in (2030, 2033, 2035, 2040, 2045)}, 'CO2', {y: round(r[y]['power']) for y in (2030, 2035, 2040, 2045)},
                   'price', r[2035]['price'], 'switch %.0f GW' % s['switch'])
+
+        print('Without the price and the standard, power CO2 2031-50 (Mt)')
+        for n, ru in (('2. no end date', {}), ('3a. gas ends by 2045', dict(loanEnd=2045)), ('3b. gas ends by 2040', dict(loanEnd=2040))):
+            r = run(js, ru, {'ces': None}, none); s = summary(r)
+            print(f'   {n:22}', round(sum(r[y]['power'] for y in range(2031, 2051))), 'switch %.1f, with a loan %.1f' % (s['switch'], s['sw_loan']), 'open', {y: round(r[y]['cap']['cg'], 1) for y in (2039, 2040, 2045, 2050)})
 
 
 if __name__ == '__main__':
