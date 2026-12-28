@@ -1,6 +1,6 @@
 # Memo 11: Spreading out coal plant closures
 
-Role: decision memo for Espen, who asked on December 25, 2026 for the cost of spreading coal closures across the 2030s. **Revised December 26, 2026** on the corrected energy model (`MOD-energy` 0.5.0, #798), with the choice about plants that switch to gas. Status: **options for Espen, not decided; books nothing and changes no provision.** It would amend `CLI-11.07` (refinancing retiring coal plants, memo 7 B). Arithmetic: `../regional/coal_loan_options.py`.
+Role: decision memo for Espen, who asked on December 25, 2026 for the cost of spreading coal closures across the 2030s. **Revised December 26, 2026** on the corrected energy model (`MOD-energy` 0.5.0, #798), with the choice about plants that switch to gas. Status: **decided: B and version 2** (`DEC-2026-12-28-03`, Espen, December 28); the memo books nothing; `CLI-11.07` is amended accordingly, and `CLI-11` is rebooked in a later PR. It amends `CLI-11.07` (refinancing retiring coal plants, memo 7 B). Arithmetic: `../regional/coal_loan_options.py`.
 
 **Decision line.** Two choices:
 
