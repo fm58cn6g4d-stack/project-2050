@@ -11998,7 +11998,7 @@
   "fact_date": "2026-12",
   "checked": "2026-12-28",
   "recheck": "2027-01-15",
-  "context": "Enrolled text, signed December 23, 2026 (as #770 records; Congress.gov showed no public law number on December 28). CBO has not scored the bill, so the amount rescinded is not published. Section 21002(a) is the IRA's NRCS technical assistance and measurement money (EV-CLP-794).",
+  "context": "Enrolled text. The signing on December 23, 2026 rests on press reports (CBS News, UPI, Agri-Pulse, as #770 records); on December 28 Congress.gov's last action was "Presented to President" (December 18), with no public law number. CBO has not scored the bill, so the amount rescinded is not published. Section 21002(a) is the IRA's NRCS technical assistance and measurement money (EV-CLP-794).",
   "supports": [
    "dossiers/clean-power/1-problem.md",
    "dossiers/clean-power/4-specification.md"
