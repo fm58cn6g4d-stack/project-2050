@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"), newest first. Status: current.
 
+## 0.39.0 (2026-12-28)
+
+The worker guarantee on the coal closing years of MOD-energy 0.5.0 and memo 11 (`DEC-2026-12-28-03`): CLI-11 $11.8B over FY2030-39 (was $13.6B), $1.7B in FY2040 (was $0.7B) and $1.3B in FY2041 (`fiscal-after.csv`), then the amount booked before, growing with GDP; CLI-11R1 $1.2B over FY2029-38 (was $1.6B). No code or interface change.
+- **Results:** the plan's FY2056 debt 102.502% of GDP (was 102.507%), FY2040 112.915% (112.919%); the FY2040 deficit +$0.8B, to $2,066.2B.
+
 ## 0.38.0 (2026-12-25)
 
 The energy model's owners' decisions (MOD-energy 0.5.0): C3A, the standard's payments, $42.3B over FY2030-39 (was $15.1B) and none from FY2037, with its offset CXA; CLI-1's window $13.7B lower and its tail $39.4B in FY2040 (was $40.5B); PH-3's hold $18.9B (was $20.8B); CLI-4R $0.90B in FY2040; CLI-1R1 $8.1B (was $10.0B), and now $2.1B in FY2040 and $9.0B over FY2041-47 (`fiscal-after.csv`). No code or interface change.
