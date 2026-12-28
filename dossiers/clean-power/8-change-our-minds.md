@@ -25,7 +25,7 @@ Role: section 8 of the clean power dossier. For each decided choice, the finding
 | The disaster package and reinsurance | Memo 6 A | A draw on the facility not recouped within its period | Raise the premium; the cap stays |
 | | | States not adopting codes within three years [EV-CLP-613] | The condition stands; the help waits for the code |
 | The transition guarantee, hourly, no job test | Memo 7 B with Espen's parameters | The yearly counts (CLI-11.05) showing most top-up dollars going to jobs under 20 hours a week or below the poverty line for a full-time worker | Labor's report to Congress with options; Espen decides. The options include a minimum-hours floor before a top-up is paid. Not a suitable-job test, which Espen rejected |
-| | | Covered layoffs far above 14,000 a year in 2030-34 (80,000 over FY2030-39) | More cost, not a smaller guarantee: it is an entitlement (CLI-11.08) |
+| | | Covered layoffs far above 10,000 a year in 2030-34 (72,500 over FY2030-39, then 14,000 in FY2040) | More cost, not a smaller guarantee: it is an entitlement (CLI-11.08) |
 | | | Oil and gas field employment falling sharply with no facility closures | Extend the guarantee to field workers (`6-cost.md`, part 2); Espen's |
 | The goals | Point 1 | None: they are the national commitment | — |
 | Road fuels outside the price | Point 2 | Moving America's fuel steps repealed or frozen | REV-C1D, road fuels joining the price around 2040; Espen's |

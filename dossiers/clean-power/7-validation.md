@@ -14,7 +14,7 @@ Role: section 7 of the clean power dossier: how the costs and results in section
 | Grid tranches | $39 billion booked plus about $60 billion | DOE's lending lost about 3% of disbursements [EV-CLP-427]; REPEAT's 2.3% a year of transmission growth needed [EV-CLP-400] | The subsidy ratio is the legacy design's; DOE's record supports a low loss rate on loans |
 | Bill credit | About $12 billion a year | LIHEAP's $4 billion reaches about 17% of eligible households [EV-CLP-038]; reach rose to 21-22% only when funding rose [EV-CLP-039] | Reach follows money; tripling reach at three times the money is a linear assumption, not a study (part 2) |
 | Disaster package | $0.196 trillion booked | NIBS: $6 per $1 of federal mitigation grants [EV-CLP-610] and $11 per $1 of codes [EV-CLP-611], one institute's model; billion-dollar disasters cost $115-192 billion a year in 2024-25 [EV-CLP-125] [EV-CLP-130] | Small next to the losses; avoided losses are not counted as savings |
-| Transition guarantee | About $14 billion over FY2030-39, front-loaded as coal closes by 2035 on the energy model | Canada's task force set 90% for two years and $20,000 for retraining without a cost [EV-CLP-529]; U.S. coal workers lost about 1.6 years of wages [EV-CLP-516] | Bottom-up working assumption only; no outside score |
+| Transition guarantee | About $12 billion over FY2030-39 and $1.7 billion in FY2040, on the energy model's coal closing years (memo 11) | Canada's task force set 90% for two years and $20,000 for retraining without a cost [EV-CLP-529]; U.S. coal workers lost about 1.6 years of wages [EV-CLP-516] | Bottom-up working assumption only; no outside score |
 
 ## 2. What the models and arithmetic miss
 

@@ -4,7 +4,7 @@ Role: where the plan stands today, for Espen (they/them): the whole budget, the 
 
 ## The whole federal budget
 
-- **Deficit:** $2,065B in FY2040, 3.8% of GDP (current law: 7.2%).
+- **Deficit:** $2,066B in FY2040, 3.8% of GDP (current law: 7.2%).
 - **Debt held by the public:** 112.9% of GDP in FY2040 and 102.5% in FY2056 (current law: 180.3% in FY2056).
 - The general fund's margin is a separate measure and not a surplus.
 
@@ -21,7 +21,7 @@ Role: where the plan stands today, for Espen (they/them): the whole budget, the 
 - **Social Security, 75 years:** passes (+0.24% of taxable payroll).
 - **A2, the take-home headline:** 81.7% of workers in the bottom four fifths come out ahead.
 - **B3:** met; 6.7% of working-age households without children in the bottom four fifths lose more than 3% of income (FY2030-39 average). The goal is no more than 10% by FY2035.
-- **F2:** met; the thinnest result of any fifth below the top in any year is +$247 a year.
+- **F2:** met; the thinnest result of any fifth below the top in any year is +$244 a year.
 
 ## The largest risks
 

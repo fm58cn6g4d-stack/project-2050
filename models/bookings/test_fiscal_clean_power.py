@@ -59,7 +59,7 @@ class CleanPowerBooking(unittest.TestCase):
             self.assertEqual(years[k], [float(x) for x in v], k)
         after = {r["id"]: r for r in rows("fiscal-after.csv")}
         for k, v in self.b["after"].items():
-            self.assertEqual(float(after[k]["y2040"]), v[2040], k)
+            self.assertEqual({y: float(after[k]["y%d" % y] or 0) for y in v}, {y: x + 0.0 for y, x in v.items()}, k)
         prof = {(r["table"], r["id"]): r for r in rows("fiscal-profiles.csv")}
         for k, perm in self.b["perms"].items():
             t = "base revenue" if k in ("CX", "C3A", "CXA", "C1T") else "bill"
@@ -128,6 +128,18 @@ class CleanPowerBooking(unittest.TestCase):
         self.assertEqual({y: v for y, v in path.items() if v <= 0}, {})
         self.assertGreater(min(path.values()), 10.0)              # lowest FY2031, about $16.5B
         self.assertTrue(all(v > 0 for v in self.b["years"]["CLI-5"]), self.b["years"]["CLI-5"])
+
+    def test_the_guarantee_follows_the_energy_models_closings(self):
+        """Memo 11: clean_power_path.py's closings are the energy model's own, and the last-year cost does not last."""
+        for d in ("regional", "tools"):
+            sys.path.insert(0, str(ROOT / "dossiers" / "clean-power" / d))
+        import coal_loan_options
+        import clean_power_path as C
+        self.assertEqual(coal_loan_options.closings(), (C.CLOSINGS, C.CLOSINGS_2040_UTILITY))   # after an energy model change, copy these over and rebook
+        self.assertAlmostEqual(sum(C.PROFILE.values()), sum(C.profile(1).values()), places=6)  # dates move jobs between years, not their number
+        g = [self.gf("CLI-11", y) for y in (2039, 2040, 2041, 2042, 2043)]
+        self.assertTrue(g[1] > g[0] and g[1] > g[2] > g[3], g)                                 # FY2040-41 carry the last closings
+        self.assertLess(g[4] / g[3], 1.06, g)                                                  # then GDP growth from the lower amount
 
     def test_transition_share_from_fy2040_only(self):
         self.assertEqual([self.gf("C1T", y) for y in W], [0.0] * 10)
