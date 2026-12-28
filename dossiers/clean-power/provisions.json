@@ -306,12 +306,13 @@
   "id": "CLI-1A.01",
   "title": "The credits, from tax year 2030",
   "agenda": "CLI-1A",
-  "status": "decided, memo 2 part 1 B; as booked; what stays in R2, `DEC-2026-12-22-20`",
+  "status": "decided, memo 2 part 1 B; as booked; what stays in R2, `DEC-2026-12-22-20`; chargers, `DEC-2026-12-22-09`",
   "decisions": [
    "DEC-2026-11-13-06",
-   "DEC-2026-12-22-20"
+   "DEC-2026-12-22-20",
+   "DEC-2026-12-22-09"
   ],
-  "parameters": "*Power and storage:* the technology-neutral production and investment credits (secs. 45Y, 48E) for wind and solar again, and for every clean technology (for wind and solar projects begun after R1's enactment, R1 restores them first: CLI-1A.05). *Manufacturing:* the advanced manufacturing credit (45X), wind components included, and the 48C allocation. *Homes:* 25C (efficiency and heat pumps; for tax year 2029 already in R1, CLI-1A.06) and 25D (rooftop solar and batteries). *Vehicles:* 30D, 25E, 45W and 30C. 25D and the vehicle credits stay in R2, for tax year 2030 (`DEC-2026-12-22-20`). Each refundable; elective pay (sec. 6417) and transfer (sec. 6418) kept; the household and vehicle credits transferred to the dealer or installer at the point of sale",
+  "parameters": "*Power and storage:* the technology-neutral production and investment credits (secs. 45Y, 48E) for wind and solar again, and for every clean technology (for wind and solar projects begun after R1's enactment, R1 restores them first: CLI-1A.05). *Manufacturing:* the advanced manufacturing credit (45X), wind components included, and the 48C allocation. *Homes:* 25C (efficiency and heat pumps; for tax year 2029 already in R1, CLI-1A.06) and 25D (rooftop solar and batteries). *Vehicles:* 30D, 25E, 45W and 30C. 25D and the vehicle credits stay in R2, for tax year 2030 (`DEC-2026-12-22-20`). *Chargers:* a site may claim 30C and a Charging Gap award together, with the award plus the credit at most 80% of documented cost; the bid states the credit's value and the award is reduced by it (`DEC-2026-12-22-09`). The rule sits on the award side, in Moving America's MOV-31.30; this credit adds no limit of its own, and the combination ends when the vehicle credits phase out after 2034. Each refundable; elective pay (sec. 6417) and transfer (sec. 6418) kept; the household and vehicle credits transferred to the dealer or installer at the point of sale",
   "eligibility": "",
   "vehicle": [
    {
@@ -500,11 +501,12 @@
   "id": "CLI-9.02",
   "title": "Buy Clean in statute",
   "agenda": "CLI-9",
-  "status": "decided, memo 2 part 2 A",
+  "status": "decided, memo 2 part 2 A; phased, `DEC-2026-12-22-10`",
   "decisions": [
-   "DEC-2026-11-13-06"
+   "DEC-2026-11-13-06",
+   "DEC-2026-12-22-10"
   ],
-  "parameters": "Federal construction and federally funded highway projects buy concrete, steel, asphalt and glass under embodied-carbon limits set from environmental product declarations, as GSA's 2023 program did, with limits tightening every three years (working choice)",
+  "parameters": "Federal construction and federally funded highway projects buy their materials under embodied-carbon limits, phased in (`DEC-2026-12-22-10`): concrete, cement and steel first; asphalt and glass once their environmental product declarations are common. Limits are set from published declarations, as GSA's 2023 program did, and tightened every three years. Small projects are exempt (the threshold a working choice for drafting). Moving America's division B cross-refers to this section for Federal-aid highway projects and prints no second standard (MOV-31.34). No budget cost",
   "eligibility": "",
   "vehicle": [
    {
@@ -1700,7 +1702,7 @@
   "decisions": [
    "DEC-2026-11-13-07"
   ],
-  "parameters": "Mandatory USDA conservation funding for practices that cut methane and nitrous oxide and build soil carbon, through the existing conservation programs; about $31 billion over FY2030-39",
+  "parameters": "Mandatory USDA conservation funding for practices that cut methane and nitrous oxide and build soil carbon, through the existing conservation programs; about $31 billion over FY2030-39. The money also pays for NRCS's technical help to farmers in planning and installing the practices, and for field measurement of their results reported to USDA's greenhouse gas inventory (CLI-14.02), which the 2026 farm bill took back from the IRA (sec. 12632(b)) (working choice, inside the booked amount)",
   "eligibility": "",
   "vehicle": [
    {
@@ -1712,7 +1714,9 @@
   "agency": "USDA (NRCS)",
   "current_law": "",
   "evidence": [
-   "EV-CLP-702"
+   "EV-CLP-702",
+   "EV-CLP-793",
+   "EV-CLP-794"
   ],
   "sources": [],
   "cost_source": "6-cost.md, part 1 (farms and forests, as booked)",
