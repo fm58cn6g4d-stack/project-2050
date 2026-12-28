@@ -28,8 +28,8 @@ What is booked (central path, $ billion by federal fiscal year; a cost positive)
   contingent and zero unless an event occurs; Extended Benefits in a downturn; the UI trust funds' own lines
   (employer-financed, net zero on the general fund); the AmeriCorps grantees' match (not federal); the three W10
   provisions (no federal line).
-- Rails are unchanged: the dossier's "R1" is its own name for the money act of mid-2029, which the ledger's R2
-  (summer 2029) already holds; no rail, vote or calendar row moves.
+- Rails are unchanged: the money rides the ledger's R2 (summer 2029), the 2029 reconciliation act DEC-2026-11-17-29
+  names; no rail, vote or calendar row moves. (The dossier called it "R1" until December 28, 2026.)
 """
 import csv
 import importlib.util
