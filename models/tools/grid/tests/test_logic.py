@@ -47,16 +47,16 @@ def money():
         d = json.load(open(f)); o = d['out']; ys = sorted(map(int, o)); last = 0.; y0 = 2025; pr = d['setting']
         for y in ys:
             q = o[str(y)]; low = max(low, q['scarcity_bn']*(y-y0)-(q['cost']['new']-last)); last = q['cost']['new']; y0 = y; n += 1
-            if pr['pjm_rule'] and y >= 2027 and q['pjm']['short'] > 5 and q['pjm']['price'] < .99*(A['pjm_price_cap'] if y < 2030 else A['pjm_price']): odd.append((os.path.basename(f), y, round(q['pjm']['short']), round(q['pjm']['price'])))
+            if pr['pjm_rule'] and y >= 2029 and q['pjm']['short'] > 5 and q['pjm']['price'] < .99*(A['pjm_price_cap'] if y < 2030 else A['pjm_price']): odd.append((os.path.basename(f), y, round(q['pjm']['short']), round(q['pjm']['price'])))
     check('Each year’s cost includes that year’s premium for full factories and crews', low < 1e-3, f'{n:,} run-years')
-    check('The Mid-Atlantic is reported short only when a shortage was the cheapest way out', not odd, f'{n:,} run-years, coal units newly switched to gas counted' if not odd else f'{len(odd)}: {odd[:4]}')
+    check('The Mid-Atlantic is reported short only when a shortage was the cheapest way out', not odd, 'Every run-year from 2029, coal units newly switched to gas counted. Prices through 2028 come from auctions already held' if not odd else f'{len(odd)}: {odd[:4]}')
 
 
 def later():
     """Three more from the second review of #801, and the closing dates on refinancing loans (DEC-2026-12-28-03)."""
     s = start('plan', None); T_ = w.THERM; s.ret = np.where(s.ret > 2050, s.ret, 2036.5); own = s.ret == 2036.5; s.nxt = 2037; s.gp = np.full((NZ, w.NT), 3.); s.sc = np.zeros(NZ); s.pr = np.full((NZ, w.NT), 500.); s.pjmv = 0.; s.old_units(2035, 1, np.full((NZ, w.NT), 500.*8760)); fit = own & (T_.ret.values+20 > 2036.5)
     check('An old gas or oil plant that earns its upkeep is still there the next time a year is solved', fit.sum() > 100 and (s.ret[fit] > 2037).all(), f'{int(fit.sum()):,} units made profitable and due to close in 2036, looked at in 2035; the next year solved is 2037')
-    off = []; paid = 0.; bad = []; n = 0; cap = []; past = []
+    off = []; paid = 0.; bad = []; n = 0; caught = 0; cap = []; past = []
     for f in glob.glob(OUT+'/*.json'):
         d = json.load(open(f)); o = d['out']; ys = sorted(map(int, o)); last = 0.; y0 = 2025; nm = os.path.basename(f)
         if '~ease=' in nm: ref = load('plan')['out']; off += [(nm, y) for y in (2026, 2027, 2028) if abs(sum(np.ravel(o[str(y)]['co2']))-sum(np.ravel(ref[str(y)]['co2']))) > .5]
@@ -64,8 +64,8 @@ def later():
         if d['setting']['pps']: past += [(nm, u['i']) for u in d['coal'] if u['state'] != 'ccs' and not (u['close'] is not None and u['close'] < d['setting']['pps_year'])]
         for u in d['coal']:
             if u['loan']:
-                n += 1
-                if not d['setting']['refi'] or not d['setting']['loan_dates'] or w.COAL.kind[u['i']] == 'merchant' or u['loan'] < 2029 or not u['close'] < 2040 or not 0 <= u['moved'] <= 2: bad.append((nm, u['i']))
+                n += 1; kept = u['state'] == 'ccs'; caught += kept      # a unit that later adds capture repays the loan and drops the date
+                if not d['setting']['refi'] or not d['setting']['loan_dates'] or w.COAL.kind[u['i']] == 'merchant' or u['loan'] < 2029 or not (kept or u['close'] < 2040) or not 0 <= u['moved'] <= 2: bad.append((nm, u['i']))
     check('No coal unit without capture outlasts the power plant standard, even where power is short', not past, 'Every unit in every run with the standard')
     x, z, r = (load(k)['out'] for k in ('plan~credits_from=2031.0', 'plan-credits', 'plan')); d_ = lambda a, b, y: abs(sum(np.ravel(a[str(y)]['co2']))-sum(np.ravel(b[str(y)]['co2'])))+abs(a[str(y)]['roof_gw']-b[str(y)]['roof_gw'])
     check('If the tax credits pass in 2031, nothing they pay for starts in 2030', d_(x, z, 2030) < .5 < d_(r, z, 2030), f'Rooftop solar in 2030, GW: {x["2030"]["roof_gw"]:.1f} with the later start, {z["2030"]["roof_gw"]:.1f} with no credits, {r["2030"]["roof_gw"]:.1f} under the plan')
@@ -74,7 +74,7 @@ def later():
     check('What opens partway through a step counts only from the year it opens', abs(float(c_.avg[0])-1650) < .1 and np.allclose(cl_, own_.avg), '1,500 miles a year, with 300 more from 2037, averages 1,650 over 2036 and 2037')
     check('What builders pay for extra connections is in each year’s cost', paid > 0 and not cap, f'{int(paid):,} run-years with such payments')
     check('Tests that loosen the building limits change nothing before 2029', not off, 'Connections, factories and crews, and both, against the plan')
-    check('Every refinancing loan goes to a utility, has a closing date before 2040, and moves it by two years at most', n > 0 and not bad, f'{n:,} loans in all the runs')
+    check('Every refinancing loan goes to a utility, has a closing date before 2040, and moves it by two years at most', n > 0 and not bad, f'{n:,} loans in all the runs; {caught} of them on units that later add carbon capture and stay open, which the model treats as repaying the loan')
 
 
 def relax():

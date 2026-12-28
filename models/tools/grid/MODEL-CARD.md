@@ -36,12 +36,12 @@ Every number the model assumes is a row of [`data/assumptions.csv`](data/assumpt
 
 1. **Places.** 55 zones: ReEDS's published 54-zone set, with Virginia split so Northern Virginia's data centers are visible, and New York City moved out of upstate. Why this set: it is the finest that keeps the transfer limits as published and still solves in minutes. Congestion inside a zone isn't seen.
 2. **Time.** Each year is eight real days, weighted to a full year, plus four two-day stress events: Winter Storm Uri, Winter Storm Elliott, the least windy and sunny winter pair of days from 2016 to 2023, and each grid's summer peak. Three-hour steps. Years run one by one to 2035, then 2037, 2040, 2043, 2046, 2050.
-3. **Each year, in order.** Plants and lines already under way open. The model then builds and runs the system at least cost for that year, within the limits below. From 2029, when the plan's laws exist, builders count the scheduled carbon price over the next ten years, and coal owners over the next five. Otherwise it doesn't see the future. Then each coal owner decides, new lines start, and factories, crews, households and data centers respond to the year's prices (mechanism 7).
-4. **Coal, unit by unit.** Each owner has yearly odds of deciding to close a unit. They rise with the unit's losses over its last two decisions, its age and a merchant owner, and are higher for units under 300 MW. A utility unit that is 45 years old and breaks even closes at about 3% a year. The odds are fitted to closings in 2017-2025 (`tests/test_coal_history.py`). Fitted only to closings through 2021, the rule gives 26 GW for 2022-2025, where 29 GW closed; without losses in it, it gives 33. Refinanced debt makes the same loss count for more. A scheduled carbon price or closing date is a known loss: under those, an owner gives notice once losses pass what it will bear two decisions in a row (none for merchants, $30 a kilowatt for investor-owned utilities, $40 for public power, $10 with the plan's refinancing), in the year a utility files its resource plan, every three years. No yearly limit applies to either. Upkeep spending tapers over the last five years before a known date. A closing unit may switch to burning gas, at EPA's cost for its size and distance to a pipeline, if that is the cheapest way to supply the area. No unit closes by choice while federal hold orders last (to January 2029), or where power is short.
+3. **Each year, in order.** Plants and lines already under way open. The model then builds and runs the system at least cost for that year, within the limits below. From 2029, when the plan's laws exist, builders count the scheduled carbon price over the next ten years. Otherwise it doesn't see the future. Then each coal owner decides, new lines start, and factories, crews, households and data centers respond to the year's prices (mechanism 7).
+4. **Coal, unit by unit.** Each owner has yearly odds of deciding to close a unit. They rise with the unit's losses over its last two decisions, its age and a merchant owner, and are higher for units under 300 MW. A utility unit that is 45 years old and breaks even closes at about 3% a year. The odds are fitted to closings in 2017-2025 (`tests/test_coal_history.py`). Fitted only to closings through 2021, the rule gives 26 GW for 2022-2025, where 29 GW closed; without losses in it, it gives 33. Refinanced debt makes the same loss count for more. As a check from outside the U.S. record, the same odds leave Britain 10 GW of the 17.5 GW of coal it had when its carbon price rose in 2015, where 8.5 GW was left in 2019, if owners lost about $50 a kilowatt a year (an estimate; 12 GW at half that loss, 9 at one and a half times). No yearly limit applies. One variation, `coal_early`, adds a second rule: under a scheduled carbon price or closing date, an owner gives notice once losses pass what it will bear two decisions in a row (none for merchants, $30 a kilowatt for investor-owned utilities, $40 for public power, $10 with the plan's refinancing). It has no U.S. record behind it, and would leave Britain none, so the main runs don't use it. **Refinancing loans** (`CLI-11.07`, `DEC-2026-12-28-03`): from 2029 a utility, co-op or public owner may take one when it files its resource plan. Treasury gives the unit a last closing date at a year-end from 2033 to 2039, oldest first, as level as possible across all closings. The owner accepts if the interest saved (about $10 a kilowatt in the first year, falling over 20) is worth more than what the unit would earn after that date. It may still close sooner. The date moves by up to two years where power is short, never past 2039. A unit that switches to gas keeps the loan only for the equipment it shuts (70% of what is owed, a judgment). Upkeep spending tapers over the last five years before a known date. A closing unit may switch to burning gas, at EPA's cost for its size and distance to a pipeline, if that is the cheapest way to supply the area. No unit closes by choice while federal hold orders last (to January 2029), or where power is short.
 5. **Lines, one by one.** 66 announced lines, plus new ones the model starts where the price gap pays for them. Each goes through planning, cost sharing, permits, equipment, construction and switch-on. The 2026 permitting law shortens stages and makes fewer lines stall, as far as agency staff allow (the project's own staffing arithmetic).
-6. **Enough plants, PJM's way.** In the Mid-Atlantic, each kind of plant counts at the share PJM gives it (75% for large gas plants, 57% for four-hour batteries, 7% for solar in 2029), and the total must cover PJM's requirement. A shortage is allowed at the auction's price: $338 a megawatt-day in 2029, $594 after. That payment goes to every plant there, including coal, and old gas units stay open while it is above about $190. No other region has this rule.
+6. **Enough plants, PJM's way.** In the Mid-Atlantic, each kind of plant counts at the share PJM gives it (75% for large gas plants, 57% for four-hour batteries, 7% for solar in 2029), and the total must cover PJM's requirement. A shortage is allowed at the auction's price: $338 a megawatt-day in 2029, $594 after. For 2026 to 2028 the price is what PJM's auctions really cleared at ($329, $333 and $325). That payment goes to every plant there, including coal, is on the region's power bills, and old gas units stay open while it is above about $190. No other region has this rule.
 7. **What can be built.** Fourteen supply chains (`gridsim/industry.py`, `data/industries.csv`): building crews, line crews, transformers and switchgear, gas turbines, factories for wind, solar and batteries, five young technologies, each area's wind and solar developers, and each region's connection studies. Each can deliver a normal amount a year, and a limited amount more at rising prices. When one more unit a year is worth more than the capacity to make it costs, the chain expands, and the new capacity opens after its lead time. When it sits idle, it shrinks. The formula is growth = response x ln(q), where q is what makers expect to earn on one more unit, over the years of orders they can count on, divided by what the capacity costs. Factory credits, public training, pooled equipment orders and laws that make demand last all raise q. Makers don't plan for more than 1.5 times today's orders. The response is fitted to each industry's own record (`tests/test_industry.py`); one value for all doesn't fit.
-   **Connections:** what opens is the average of agreements signed two to five years before, times the 65% that get built, or up to 78% if someone pays the grid upgrade bills that make projects quit. The waiting pile is a fixed stock: the permitting law clears it over about four years where its rules apply, and then study capacity sets the pace.
+   **Connections:** what opens is the average of agreements signed two to five years before, times the 65% that get built, or up to 78% if someone pays the grid upgrade bills that make projects quit. Those payments, and the short lines that tie new plants to the grid, are in each year's cost. The waiting pile is a fixed stock: the permitting law clears it over about four years where its rules apply, and then study capacity sets the pace.
    **Demand:** power use falls 0.3% for each 1% rise in the price of power, over some years. New data centers move toward cheaper areas and away from those that make them wait. Rooftop solar follows its price after credits and the value of power, so the plan's household credit now adds panels.
    **Costs:** each doubling of cumulative output cuts a technology's cost by a set share. Reactors, geothermal, long storage, capture and offshore wind get cheaper only as they are built.
    **Old gas and oil plants** stay while they earn their upkeep and close, oldest first, when they don't.
@@ -58,7 +58,7 @@ Every number the model assumes is a row of [`data/assumptions.csv`](data/assumpt
 | Interest rates | Set by the wider economy; low and high cases run |
 | Growth in all demand but prices' effect on it; electric cars and heat pumps, policy by policy | From `MOD-energy`; low and high cases run |
 | National growth in data centers | No study of how it responds to power prices was found; low, high and price-sensitive cases run |
-| Most new reactors (1 GW), gas plants (6 GW), batteries (15 GW), long storage (3 GW) and capture plants (4 GW) one zone adds a year | Guards against absurd answers in one place. In the finished plan the reactor one is reached in one zone from 2046 and the gas one in two zones in 2030; with cheap clean plants the reactor one is reached in up to 13 zones. Runs with it halved and doubled show what it does |
+| Most new reactors (1 GW), gas plants (6 GW), batteries (15 GW), long storage (3 GW) and capture plants (4 GW) one zone adds a year | Guards against absurd answers in one place. In the finished plan the gas one is reached in one zone in 2034 and the reactor one in one zone in 2046; with cheap clean plants the reactor one is reached in up to 16 zones. Runs with it halved and doubled show what it does |
 | Which lines stall for want of a permit or cost sharing | A fixed draw, made less likely by the permitting law |
 
 ### Sources and tools held out of the main runs
@@ -75,80 +75,82 @@ The page's Bills tab, and one table on its Shortages tab, show results of the pr
 
 | | 2026 | 2030 | 2035 | 2040 | 2050 |
 | --- | --: | --: | --: | --: | --: |
-| Today's law: clean share | 43% | 48% | 57% | 64% | 68% |
-| Today's law: power plant CO2, Mt | 1,506 | 1,508 | 1,289 | 1,093 | 906 |
-| Today's law: coal open, GW | 164 | 140 | 117 | 93 | 61 |
-| Adopted plan: clean share | 43% | 48% | 75% | 90% | 93% |
-| Adopted plan: power plant CO2, Mt | 1,506 | 1,511 | 503 | 219 | 185 |
-| Adopted plan: coal open, GW | 164 | 140 | 51 | 0 | 0 |
-| Adopted plan: coal units switched to gas so far, GW | 0 | 1 | 18 | 35 | 35 |
+| Today's law: clean share | 43% | 48% | 57% | 63% | 67% |
+| Today's law: power plant CO2, Mt | 1,506 | 1,510 | 1,292 | 1,107 | 949 |
+| Today's law: coal open, GW | 164 | 141 | 118 | 95 | 65 |
+| Adopted plan: clean share | 43% | 48% | 74% | 90% | 93% |
+| Adopted plan: power plant CO2, Mt | 1,506 | 1,512 | 513 | 224 | 187 |
+| Adopted plan: coal open, GW | 164 | 141 | 81 | 0 | 0 |
+| Adopted plan: coal units switched to gas so far, GW | 0 | 1 | 1 | 25 | 25 |
 
-These are this model's own answers, not results of record. The plan includes the four December 23 grid decisions (`DEC-2026-12-23-01` to `-04`), which move its clean share by 0.1 point at most in any year shown. Texas is assumed to accept the offer. The permit-damages limit (`-05`) changes money, not the grid, so its switch does nothing here.
+These are this model's own answers, not results of record. The plan includes the four December 23 grid decisions (`DEC-2026-12-23-01` to `-04`), which move its clean share by 0.2 point at most in any year shown. Texas is assumed to accept the offer. The permit-damages limit (`-05`) changes money, not the grid, so its switch does nothing here.
 
 Clean share under whole sets of assumptions:
 
 | | Today's law, 2035 | Plan, 2035 | Today's law, 2040 | Plan, 2040 |
 | --- | --: | --: | --: | --: |
-| The usual assumptions | 57% | 75% | 64% | 90% |
-| Industry answers fast | 59% | 80% | 66% | 91% |
-| Industry answers slowly | 56% | 69% | 63% | 83% |
-| High demand, cheap gas | 47% | 69% | 51% | 89% |
-| Low demand, cheap gas | 53% | 77% | 56% | 89% |
-| Cheap clean plants, dear gas, low interest, fast industry | 72% | 82% | 80% | 94% |
-| High demand, everything dear, slow industry | 57% | 63% | 64% | 77% |
-| Local areas resist wind and solar | 57% | 72% | 63% | 88% |
-| People and firms answer prices strongly | 58% | 76% | 64% | 90% |
-| Half again as much federal aid | | 75% | | 91% |
-| Half as much federal aid | | 73% | | 89% |
-| Investors doubt the laws will last | | 73% | | 89% |
+| The usual assumptions | 57% | 74% | 63% | 90% |
+| Industry answers fast | 59% | 79% | 65% | 91% |
+| Industry answers slowly | 56% | 70% | 62% | 85% |
+| High demand, cheap gas | 47% | 71% | 51% | 89% |
+| Low demand, cheap gas | 53% | 76% | 56% | 89% |
+| Cheap clean plants, dear gas, low interest, fast industry | 71% | 81% | 80% | 94% |
+| High demand, everything dear, slow industry | 56% | 64% | 64% | 79% |
+| Local areas resist wind and solar | 56% | 72% | 63% | 88% |
+| People and firms answer prices strongly | 57% | 75% | 63% | 90% |
+| Half again as much federal aid |  | 75% |  | 91% |
+| Half as much federal aid |  | 74% |  | 89% |
+| Investors doubt the laws will last |  | 73% |  | 89% |
 
 The Mid-Atlantic, GW short on PJM's test:
 
 | | 2029 | 2030 | 2031 | 2032 | 2033 | 2034 | 2035 |
 | --- | --: | --: | --: | --: | --: | --: | --: |
-| Today's law | 5.9 | 5.5 | 0 | 0 | 0 | 0 | 0 |
-| Adopted plan | 5.9 | 5.4 | 0 | 0 | 0 | 0 | 0 |
-| Plan, no new gas before 2035 beyond plants announced | 5.9 | 6.2 | 1.3 | 0 | 0 | 0.1 | 0 |
-| Plan, demand as PJM forecasts | 5.9 | 10.9 | 5.0 | 0 | 0 | 0 | 0 |
-| The same, no new gas before 2035 beyond plants announced | 5.9 | 11.0 | 7.5 | 2.7 | 3.1 | 3.8 | 0 |
+| Today's law | 2.3 | 1.6 | 0 | 0 | 0 | 0 | 0 |
+| Adopted plan | 2.2 | 1.4 | 0 | 0 | 0 | 0 | 0 |
+| Plan, no new gas before 2035 beyond plants announced | 2.2 | 2.2 | 0 | 0 | 0 | 0 | 0 |
+| Plan, demand as PJM forecasts | 2.2 | 6.7 | 1.5 | 0 | 0 | 0 | 0 |
+| The same, no new gas before 2035 beyond plants announced | 2.2 | 7.0 | 4.4 | 0 | 0 | 0 | 0.2 |
 
-Payments under the clean standard: about $12 billion over 2031-39 in 2025 dollars, nearly all before 2034. The range is wide: $2 billion if industry is fast, $90 billion if it is slow, $212 billion if demand, gas, plant costs and interest rates are all high as well. The standard counts sales, so 100% is met from 2040, with the grid 90% clean.
+Payments under the clean standard: about $11 billion over 2031-39 in 2025 dollars, all of it in 2031 and 2032. The range is wide: $2 billion if industry is fast, $67 billion if it is slow, $180 billion if demand, gas, plant costs and interest rates are all high as well. The standard counts sales, so 100% is met from 2040, with the grid 90% clean.
 
 What one added source or tool does to the plan's clean share, in points, and to the cost of running and building in 2035:
 
 | | 2035 | 2040 | 2050 | Cost in 2035, $ billion |
 | --- | --: | --: | --: | --: |
-| Solar and batteries sharing gas plants' grid connections | +1.3 | +0.1 | 0 | +23 |
-| Better use of today's lines | +0.4 | −0.1 | 0 | 0 |
-| Much more new rooftop solar, with home batteries | +0.4 | −0.4 | −0.4 | +4 |
-| Car charging that moves, cars that feed power back | +0.2 | +0.2 | +0.1 | −3 |
-| Cheaper small reactors | +0.2 | +0.2 | +1.7 | 0 |
-| Cheaper geothermal | +0.2 | +0.3 | +0.1 | −1 |
-| New hydro and pumped storage | +0.1 | +0.1 | −0.4 | −3 |
+| Solar and batteries sharing gas plants' grid connections | +1.8 | +0.5 | 0 | +28 |
+| Better use of today's lines | +0.9 | +0.4 | 0 | +6 |
+| Car charging that moves, cars that feed power back | 0 | 0 | −0.1 | −1 |
+| Cheaper geothermal | +0.3 | +0.5 | +0.1 | +2 |
+| Much more new rooftop solar, with home batteries | +0.2 | −0.2 | −0.4 | +10 |
+| New hydro and pumped storage | 0 | +0.1 | −0.2 | +1 |
+| Cheaper small reactors | +0.2 | +0.2 | +1.6 | 0 |
 | States lift reactor limits | 0 | 0 | 0 | 0 |
-| All but the last | +3.6 | +0.9 | +2.3 | +37 |
+| All but the last | +3.7 | +1.1 | +2.1 | +31 |
 
-**Prices when industry is full.** When factories, crews or equipment are at their limit, the model charges every buyer the going price, not only the last one, for as long as the plant lasts. That is about $86 billion of the plan's $269 billion in 2035, and $22 of $180 billion under today's law. It is money paid to makers, not extra steel or labor, and long contracts would make it smaller. Compare costs between runs with that in mind.
+**Prices when industry is full.** When factories, crews or equipment are at their limit, the model charges every buyer the going price, not only the last one, for as long as the plant lasts. That is about $54 billion of the plan's $246 billion in 2035, and $16 of $179 billion under today's law. Plants already under way, announced lines and data centers keep the price they agreed. It is money paid to makers, not extra steel or labor, and long contracts would make it smaller. Compare costs between runs with that in mind.
 
-Compared with `MOD-energy` 0.5.0 (the decided set, commit `7cfc52f`, merged in #798): the plan's 2035 clean share is 71% there and 75% here, and 94% against 90% in 2040. Coal open in 2035 is 99 GW there and 51 here; it hardly runs in either. Its payments under the standard are $42 billion over FY2030-39 in each year's dollars, with a range of $21 to $205 billion; the $12 billion here is in 2025 dollars and calendar years. Neither model was adjusted to match the other.
+Compared with `MOD-energy` 0.5.0 (the decided set, commit `7cfc52f`, merged in #798): the plan's 2035 clean share is 71% there and 74% here, and 94% against 90% in 2040. Coal open in 2035 is 99 GW there and 81 here; it hardly runs in either. Its payments under the standard are $42 billion over FY2030-39 in each year's dollars, with a range of $21 to $205 billion; the $11 billion here is in 2025 dollars and calendar years. Neither model was adjusted to match the other.
 
 PJM's own study (October 2026) has 2.7 GW short in 2029, 11.6 in 2030, 14.1 in 2031, 16.9 in 2032, 18.6 in 2033 and 28.6 in 2035.
 
 ## Limits
 
-- **How fast industry answers prices** is the assumption that matters most for the plan. With slow answers and long lead times everywhere, 2035 is 69% clean; with fast ones, 80%. The response is fitted to each industry's own past booms, and a rule fitted to wind predicts the other industries badly, so it is weakest for industries that haven't had a boom.
-- **Connections** follow signed agreements, but how fast the waiting pile clears under the permitting law (four years, tested at three to seven) is a judgment. One range test gives a result we can't explain: if a larger share of agreements gets built, the plan's 2035 clean share falls by a point.
+- **How fast industry answers prices** is the assumption that matters most for the plan. With slow answers and long lead times everywhere, 2035 is 70% clean; with fast ones, 79%. The response is fitted to each industry's own past booms, and a rule fitted to wind predicts the other industries badly, so it is weakest for industries that haven't had a boom.
+- **Connections** follow signed agreements, but how fast the waiting pile clears under the permitting law (four years, tested at three to seven) is a judgment. One range test gives a result we can't explain: if a larger share of agreements gets built, the plan's 2035 clean share falls by half a point.
+- **Small differences between runs mean little.** The model decides one year at a time, so a small change early can shift what gets built later. Several tests that should lower the plan's 2035 clean share raise it by 0.3 to 0.6 point (a later carbon price, credits that start in 2031, no restaffing). Read nothing into a difference under about half a point.
 - **Coal owners' odds** are fitted to nine years of closings, when power demand was flat and gas mostly cheap. The effect of losses is measured loosely, so it is run at both ends of its range.
-- **When coal closes rests on one exploratory rule, with no record behind it.** The main results above (75% clean and 51 GW of coal open in 2035) use it. On the odds fitted to the record alone, 2035 is 75% clean with 96 GW open. An owner facing a scheduled carbon price or closing date gives notice once its losses pass what it will bear. That closes 54 GW at the end of 2031. With the rule off, so that owners follow only the fitted odds, 96 GW is open in 2035 instead of 51, and 67 GW closes at the end of 2039 instead of 18 (`tests/coal_dates.py`). The clean share differs by less than 0.6 points in any year checked. This rule explains nearly all of the difference in coal from `MOD-energy` 0.5.0.
-- **Small Mid-Atlantic gaps aren't stable.** Gaps of 2 to 3 GW after 2030 have moved between versions. In this one, gaps in 2040 run from none to 6 GW between runs that should be alike there, with no pattern, so they aren't reported as results.
+- **When coal closes** is less certain than how clean the grid gets. The main results follow the fitted odds and the loans' closing dates: 81 GW is open in 2035 and 26 GW closes at the end of 2039 (64 without the dates). If owners gave notice as soon as the carbon price is law, 49 GW would be open in 2035, 53 GW would close at the end of 2031 and 8 at the end of 2039 (`tests/coal_dates.py`). The clean share differs by less than half a point in any year checked. The plan's losses are larger than any in the record the odds were fitted to.
+- **How many utilities take a loan** follows a rule of ours, not evidence: owners weigh only interest saved against earnings lost. In the plan loans cover 82 GW. In a repeat of the December 2022 storm with little help from neighbors, the Mid-Atlantic is 19.7 GW short in 2035 and 30.6 in 2040 with the dates, against 18.4 and 31.0 without.
+- **Small Mid-Atlantic gaps aren't stable.** Gaps of 2 to 6 GW after 2030 have come and gone between versions. In this one the plan has none after 2030 on the project's own forecast. Don't read much into a small gap, or its absence, in any one later year.
 - **The Mid-Atlantic after 2031 may be too hopeful.** PJM's study has rated supply nearly flat; here a shortage pays owners to build, and they do. PJM's ratings for later years assume a different mix of plants than the plan's. Its emergency purchase (about 6.8 GW by June 2032, not cleared by federal regulators) isn't included. Half of a new line's size counts toward the requirement, an assumption.
-- **Where wind and reactors go.** Each area's wind and solar developers now grow with what more building there would earn, starting from the area's own record, and land comes from ReEDS's supply curves. Over 25 years that still puts wind where there is little or none today: by 2050 the plan has 44 GW on land in eastern Virginia, 39 in Louisiana, 35 in Tennessee and 33 in North Carolina. Treat those places as illustrations. One set of assumptions makes local areas slower to accept wind and solar. Ten zones get no new reactors because of state law (`data/nuclear_sites.csv`), and any other zone at most 1 GW a year. State laws are held as they stand; several states are weighing changes.
+- **Where wind and reactors go.** Each area's wind and solar developers now grow with what more building there would earn, starting from the area's own record, and land comes from ReEDS's supply curves. Over 25 years that still puts wind where there is little or none today: by 2050 the plan has 44 GW on land in eastern Virginia, 38 in Tennessee, 27 in Louisiana and 26 in North Carolina. Treat those places as illustrations. One set of assumptions makes local areas slower to accept wind and solar. Ten zones get no new reactors because of state law (`data/nuclear_sites.csv`), and any other zone at most 1 GW a year. State laws are held as they stand; several states are weighing changes.
 - **Data centers turning down.** The rule allows a site to be turned down by all the use it hasn't matched. The model assumes half of new use, from 2030, for sites connecting after the act.
-- **A Mid-Atlantic storm depends on the neighbors.** With 2022's plant failures and imports held to 3.5 GW, the region is short in the storm repeat. With all the help the lines allow, it isn't. By 2040 the gap in that repeat is larger under the plan (25 GW) than under today's law (15 GW), where the plan's peak is 56 GW higher and its coal is closed.
+- **A Mid-Atlantic storm depends on the neighbors.** With 2022's plant failures and imports held to 3.5 GW, the region is short in the storm repeat. With all the help the lines allow, it isn't. By 2040 the gap with little help is larger under the plan (31 GW) than under today's law (18 GW): the plan's peak is 45 GW higher and its coal is closed.
 - **The year-by-year view.** Real developers look ahead. The model tends to build a little late and to hold on to old plants.
 - **Existing wind, solar and batteries** are replaced in place at the end of their lives, at full cost.
 - **The 2025 test and the forward years differ.** The test adds plant start-up limits, coal that runs whatever the price, and running reserve. The forward years leave them out so that hundreds of runs can finish; at 2025 gas prices the forward model makes 755 TWh of coal power against 739 recorded.
-- **Pairs of policies.** 53 pairs were run, and 20 sets of three among the policies that overlap most. The rest involve a policy that changes little alone. A mix that wasn't run is estimated. Twelve random mixes that played no part in building the estimate were run in full to test it: its 2035 clean share was within 0.2 points in the middle case and 1.0 at worst, and up to 3.4 points off in another year. Twelve earlier mixes were used to choose the sets of three, so they aren't counted. Run a mix in full before relying on it.
+- **Pairs of policies.** 53 pairs were run, and 20 sets of three among the policies that overlap most. The rest involve a policy that changes little alone. A mix that wasn't run is estimated. Twelve random mixes that played no part in building the estimate were run in full to test it: its 2035 clean share was off by 0.3 points in the middle case and 0.7 at worst, and by up to 2.2 points in another year. Twelve earlier mixes were used to choose the sets of three, so they aren't counted. Run a mix in full before relying on it.
 - **Lines** are drawn as point-to-point links with typical lengths and dates. The stall draw is fixed, so runs can be compared, but any one modeled line is an illustration.
 - **State prices and the federal carbon price.** The higher applies. The law's crediting rule isn't written yet in that detail.
 

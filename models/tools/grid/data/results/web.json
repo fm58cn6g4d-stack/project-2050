@@ -1,93 +1,93 @@
 {
- "worst": 0.00012871728831483935,
+ "worst": 0.00014044613954520573,
  "rows": [
   {
    "case": "current",
    "year": 2030,
    "week": "year",
    "python": {
-    "co2": 1453.56,
-    "cost": 88.34,
+    "co2": 1455.5,
+    "cost": 88.44,
     "short": 0.0,
-    "load": 4939560997.74
+    "load": 4939999949.93
    },
    "page": {
-    "co2": 1453.55,
-    "cost": 88.34,
+    "co2": 1455.49,
+    "cost": 88.44,
     "short": 0,
-    "load": 4939611716.81
+    "load": 4940050665.15
    },
-   "seconds": 1.5
+   "seconds": 1.1
   },
   {
    "case": "current",
    "year": 2030,
    "week": "Winter Storm Uri",
    "python": {
-    "co2": 40.43,
-    "cost": 11.85,
+    "co2": 40.62,
+    "cost": 11.8,
     "short": 0.0,
-    "load": 108006281.64
+    "load": 108015943.47
    },
    "page": {
-    "co2": 40.43,
-    "cost": 11.85,
+    "co2": 40.62,
+    "cost": 11.8,
     "short": 0,
-    "load": 108005394.31
+    "load": 108015055.97
    },
-   "seconds": 1.3
+   "seconds": 0.8
   },
   {
    "case": "current",
    "year": 2030,
    "week": "Low-wind, low-sun winter days",
    "python": {
-    "co2": 36.05,
-    "cost": 4.44,
+    "co2": 36.18,
+    "cost": 4.43,
     "short": 0.0,
-    "load": 98160953.18
+    "load": 98170189.79
    },
    "page": {
-    "co2": 36.05,
-    "cost": 4.44,
+    "co2": 36.18,
+    "cost": 4.43,
     "short": 0,
-    "load": 98160239.61
-   },
-   "seconds": 1.6
-  },
-  {
-   "case": "plan",
-   "year": 2035,
-   "week": "year",
-   "python": {
-    "co2": 438.97,
-    "cost": 83.57,
-    "short": 0.0,
-    "load": 5239870561.5
-   },
-   "page": {
-    "co2": 438.97,
-    "cost": 83.57,
-    "short": 0,
-    "load": 5239927454.04
+    "load": 98169476.25
    },
    "seconds": 0.8
   },
   {
    "case": "plan",
    "year": 2035,
-   "week": "Winter Storm Uri",
+   "week": "year",
    "python": {
-    "co2": 30.73,
-    "cost": 14.17,
+    "co2": 444.53,
+    "cost": 84.58,
     "short": 0.0,
-    "load": 122967331.03
+    "load": 5252394314.17
    },
    "page": {
-    "co2": 30.73,
-    "cost": 14.17,
+    "co2": 444.53,
+    "cost": 84.58,
     "short": 0,
-    "load": 122966486.28
+    "load": 5252451158.97
+   },
+   "seconds": 0.5
+  },
+  {
+   "case": "plan",
+   "year": 2035,
+   "week": "Winter Storm Uri",
+   "python": {
+    "co2": 30.1,
+    "cost": 14.41,
+    "short": 0.0,
+    "load": 123240151.93
+   },
+   "page": {
+    "co2": 30.1,
+    "cost": 14.41,
+    "short": 0,
+    "load": 123239306.04
    },
    "seconds": 0.9
   },
@@ -96,72 +96,72 @@
    "year": 2035,
    "week": "Low-wind, low-sun winter days",
    "python": {
-    "co2": 26.57,
-    "cost": 6.46,
+    "co2": 25.94,
+    "cost": 6.5,
     "short": 0.0,
-    "load": 108991413.6
+    "load": 109256013.05
    },
    "page": {
-    "co2": 26.57,
-    "cost": 6.46,
+    "co2": 25.94,
+    "cost": 6.5,
     "short": 0,
-    "load": 108990657.29
+    "load": 109255259.53
    },
-   "seconds": 0.9
+   "seconds": 0.6
   },
   {
    "case": "plan",
    "year": 2050,
    "week": "year",
    "python": {
-    "co2": 107.31,
-    "cost": 29.09,
+    "co2": 102.96,
+    "cost": 27.75,
     "short": 0.0,
-    "load": 6853387110.26
+    "load": 6863012250.22
    },
    "page": {
-    "co2": 107.3,
-    "cost": 29.09,
+    "co2": 102.95,
+    "cost": 27.74,
     "short": 0,
-    "load": 6853455016.89
+    "load": 6863080080.18
    },
-   "seconds": 0.8
+   "seconds": 0.5
   },
   {
    "case": "plan",
    "year": 2050,
    "week": "Winter Storm Uri",
    "python": {
-    "co2": 26.54,
-    "cost": 21.2,
-    "short": 2275.72,
-    "load": 184307783.55
+    "co2": 26.34,
+    "cost": 20.93,
+    "short": 483.73,
+    "load": 184509657.08
    },
    "page": {
-    "co2": 26.54,
-    "cost": 21.2,
-    "short": 2238.77,
-    "load": 184306859.88
+    "co2": 26.34,
+    "cost": 20.93,
+    "short": 457.19,
+    "load": 184508733.15
    },
-   "seconds": 1.0
+   "seconds": 0.8
   },
   {
    "case": "plan",
    "year": 2050,
    "week": "Low-wind, low-sun winter days",
    "python": {
-    "co2": 20.76,
-    "cost": 8.86,
+    "co2": 20.62,
+    "cost": 8.78,
     "short": 0.0,
-    "load": 156430743.81
+    "load": 156627917.5
    },
    "page": {
-    "co2": 20.76,
-    "cost": 8.86,
+    "co2": 20.62,
+    "cost": 8.78,
     "short": 0,
-    "load": 156429906.29
+    "load": 156627078.08
    },
-   "seconds": 1.0
+   "seconds": 0.8
   }
  ]
 }
