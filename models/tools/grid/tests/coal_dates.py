@@ -1,25 +1,24 @@
 """Closing dates for coal plants that take a refinancing loan (memo 11, option B; asked for by the regional grid session). Not adopted policy.
-Writes GRID_RAW/coal6 and data/results/coal_dates.json; the model's own code and runs don't change.
-  python3 tests/coal_dates.py base odds ; python3 tests/coal_dates.py utility valve all odds+utility odds+valve odds+all ; python3 tests/coal_dates.py sum
+Writes GRID_RAW/coal9 and data/results/coal_dates.json; the model's own code and runs don't change.
+  python3 tests/coal_dates.py base early ; python3 tests/coal_dates.py utility valve all early+utility early+valve early+all ; python3 tests/coal_dates.py sum
 base     the plan again, keeping each unit's record; must match the plan run
-odds     the plan, but owners close only by the yearly odds: the rule for losses known in advance is off. Shows what that rule does
+early    the plan, but owners give notice as soon as a scheduled carbon price or closing date promises losses beyond what they will bear (coal_early); must match that run
 utility  units of utilities, co-ops and public power that the 2040 rule would close get dates at each year's end, 2033 to 2039, so that all closings are as level as they can be
 valve    the same, but a date moves by up to two years, never past 2039, while the unit's area is short of reliable power
 all      dates for every late unit, private owners included
-odds+... the same three where owners close only by the yearly odds, so that much more coal is left for the last year"""
+early+... the same three where owners give notice early, so that much less coal is left for the last year"""
 import sys, os, json, math, time, numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from multiprocessing import get_context
 from gridsim import world as w, runs, sim, export as X, pjm as J, week as k
 from gridsim.base import *
-D = RAW+'/coal6'; C = w.COAL; os.makedirs(D, exist_ok=True); FREE = ('run', 'notice'); last = lambda c: math.ceil(c-.5)-1      # last year a unit runs, by the model's own rule
+D = RAW+'/coal9'; C = w.COAL; os.makedirs(D, exist_ok=True); FREE = ('run', 'notice'); last = lambda c: math.ceil(c-.5)-1      # last year a unit runs, by the model's own rule
 
 
 class CSim(sim.Sim):
     mode = 'base'; plan = {}; conv = {}; moved = {}; rec = {}
     def coal_decide(s, y, step, sc, capval):
         c = s.coal; z = c.z.values
-        if s.mode.startswith('odds'): c['neg'] = -9.
         super().coal_decide(y, step, sc, capval); s.rec[y] = dict(short=capval[z]/1e3 > 170)
         if y < 2029: return
         for i, d in s.plan.items():
@@ -33,15 +32,15 @@ class CSim(sim.Sim):
 def go(mode):
     try:
         runs.timed(60.); z = np.load(f'{runs.OUT}/basis/plan.npz'); sim.BASIS.clear(); sim.BASIS.update({q[1:]: (z['c'+q[1:]], z['r'+q[1:]]) for q in z.files if q[0] == 'c'}); CSim.mode = mode; CSim.moved = {}; CSim.rec = {}
-        if mode not in ('base', 'odds'): K = pd.read_pickle(D+f"/units_{'odds' if mode.startswith('odds') else 'base'}.pkl"); f = K[K.late & (K.kind.ne('merchant') | mode.endswith('all'))]; CSim.plan = {i: float(v)+.99 for i, v in f.fixed.items()}; CSim.conv = K.conv.to_dict()
-        t = time.time(); s = CSim(runs.scenario(runs.SW)).run(); o = runs.pack(s); o['moved'] = {str(i): v for i, v in s.moved.items()}; json.dump(o, open(f'{D}/{mode}.json', 'w'))
-        if mode in ('base', 'odds'): sched(s, o, mode)
+        if mode not in ('base', 'early'): K = pd.read_pickle(D+f"/units_{'early' if mode.startswith('early') else 'base'}.pkl"); f = K[K.late & (K.kind.ne('merchant') | mode.endswith('all'))]; CSim.plan = {i: float(v)+.99 for i, v in f.fixed.items()}; CSim.conv = K.conv.to_dict()
+        t = time.time(); s = CSim(runs.scenario(runs.SW, coal_early=mode.startswith('early'))).run(); o = runs.pack(s); o['moved'] = {str(i): v for i, v in s.moved.items()}; json.dump(o, open(f'{D}/{mode}.json', 'w'))
+        if mode in ('base', 'early'): sched(s, o, mode)
         return mode, round(time.time()-t), {y: round(float(s.out[y]['coal_mw'])/1e3, 1) for y in s.years if 2030 <= y <= 2040}, len(s.moved)
     except Exception: import traceback; return mode, 'ERROR', traceback.format_exc()[-900:]
 
 
 def sched(s, o, mode):
-    P = json.load(open(runs.OUT+'/plan.json'))['out']; diff = [(y, q) for y in P for q in P[y] if q not in ('lines', 'siting') and P[y][q] != o['out'][y][q]]; assert mode == 'odds' or not diff, f'the plan run did not repeat: {diff[:4]}'
+    P = json.load(open(runs.OUT+('/plan.json' if mode == 'base' else '/plan~coal_early=True.json')))['out']; diff = [(y, q) for y in P for q in P[y] if q not in ('lines', 'siting') and P[y][q] != o['out'][y][q]]; assert not diff, f'the run did not repeat: {diff[:4]}'
     K = pd.DataFrame(dict(pid=C.pid, gid=C.gid, plant=C.plant, st=C.st, kind=C.kind, mw=C.mw, y0=C.y0)); K['last'] = [last(x) if x == x else None for x in s.coal.close]; K['conv'] = s.coal.conv; K['late'] = s.coal.close.eq(2039.99); K['short'] = s.rec[2035]['short']
     own = {y: K[~K.late & K['last'].eq(y)].mw.sum() for y in range(2033, 2040)}; T = K[K.late].mw.sum(); lo, hi = 0., 1e5
     for _ in range(60): m = (lo+hi)/2; lo, hi = (m, hi) if sum(max(m-v, 0) for v in own.values()) < T else (lo, m)
@@ -64,7 +63,7 @@ if __name__ == '__main__':
     if A != ['sum']:
         with get_context('spawn').Pool(n, maxtasksperchild=1) as p: [print(*r, flush=True) for r in p.imap_unordered(go, A)]
     else:
-        X.OUT = D; N = [c for c in ('base', 'utility', 'valve', 'all', 'odds', 'odds+utility', 'odds+valve', 'odds+all') if os.path.exists(f'{D}/{c}.json')]; Y = [2030, 2031, 2032, 2033, 2034, 2035, 2037, 2040]; R = {}
+        X.OUT = D; N = [c for c in ('base', 'utility', 'valve', 'all', 'early', 'early+utility', 'early+valve', 'early+all') if os.path.exists(f'{D}/{c}.json')]; Y = [2030, 2031, 2032, 2033, 2034, 2035, 2037, 2040]; R = {}
         for c in N:
             q = X.pack(c)[0]['nat']; d = json.load(open(f'{D}/{c}.json')); g = {}
             for u in d['coal']:

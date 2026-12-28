@@ -126,7 +126,7 @@ class Sim:
     # ---- national and regional limits
     def aid(s, y, k):
         """What the law does for makers in chain k in year y: (factory credit, $ a unit; public share of the cost of new capacity; years of orders they can count on; how fast permits let them move)."""
-        p = s.p; T_ = TAB[k]; v = lambda n, d=0.: float(T_.loc[n, 'value']) if n in T_.index else d; plan = p['credits'] and y >= 2030      # CLI-1A.01 restores 45X and 48C from tax year 2030, through 2039
+        p = s.p; T_ = TAB[k]; sn = p.get('sens') or {}; v = lambda n, d=0.: float(T_.loc[n, sn.get(f'{k}.{n}', sn.get(f'all.{n}', 'value'))]) if n in T_.index else d; plan = p['credits'] and y >= 2030      # CLI-1A.01 restores 45X and 48C from tax year 2030, through 2039
         law = 0. if y > v('credit_ends', 0) else {2030: .75, 2031: .5, 2032: .25}.get(y, 1.); cr = v('credit')*(max(p['credit_scale'], law) if plan and y <= 2039 else law); pub = .30*p['credit_scale'] if plan and y <= 2039 and v('factory', 0) else 0.
         if k in ('crew', 'line') and p['delivery'] and y >= 2029-p['delivery_lead']: pub = v('training_share')      # CLI-14.03 and the apprenticeship line pay for training
         sure = s.a['orders_years_law'] if (p['price'] or p['ces'] or p['credits'] or (p['delivery'] and k == 'equip')) and y >= p['expect_from'] else s.a['orders_years_market']
@@ -364,6 +364,7 @@ class Sim:
         itc_ = .30*((bnp.sum()+bp.sum())*cap_('batt_p')+(bne.sum()+be.sum())*cap_('batt_e'))*max(cs['batt'], 0)+sum(.30*NT_[t].sum()*cap_(t)*max(cs[t], 0) for t in ('nuclear', 'geo', 'ldes')); O['credits_bn'] = sum(v for a0, a1, v, _ in s.cohort if a0 <= y < a1)+itc_/1e9/yr
         for t in ('gascc', 'gasct', 'gasccs', 'nuclear', 'ldes'): rated(t, NT_[t][PJ].sum()*rt[t])
         for t in ex_v: rated(t, addv[t][PJ].sum()*rt[t])
+        rated('gasst', swv[PJ].sum()*rt['gasst'])      # coal units that switch to gas this year
         ucap['battery'] = float(g_('pjm_batt')[0]+.5*g_('pjm_batt_more')[0]); ucap['datacenters'] -= fshare*rt['dr']*float(g_('dcwait_new')[PJ].sum()); need_ = want-fac*float(g_('dcwait')[PJ].sum()); have_ = sum(ucap.values()); s.pjmv = float(m.dual('pjm')[0]) if on_ else 0.; O['pjm'] = dict(need=need_, have=have_, short=max(need_-have_, 0.), peak=need_/AD.factor(y), price=s.pjmv, parts=ucap)
         s.dcprev = float(g_('dcwait').sum()); acpv = float(g_('acp')[0])*1e3; cl = (gz['wind']+gz['solar']+gz['offwind']+gz['hydro']+gz['nuclear']+gz['geo']+.9*gz['gasccs']+(CAP if CAP >= .9 else 0)*gz['coalccs']).sum(); allg = sum(v.sum() for v in gz.values()); O['clean_share'] = cl/allg
         capval = price[:, S].sum(1); stress_uns = g_('uns')[:, S]
@@ -429,10 +430,10 @@ class Sim:
         ln = s.ch['line']; ln.open(y, step); cr, pub, sure = s.aid(y, 'line'); ln.settle(y, step, [s.line_work(y)+s.refused[1]], [0.], w_, q=s.refused[0]/(1-pub))
         for k in s.built_us: s.built_us[k] += float(bne.sum()+be.sum() if k == 'battery' else addv[k].sum()+got[k].sum() if k in addv else NT_[k].sum())
         O['chains'] = {k: dict(capacity=c.avg.copy(), used=c.util.copy(), rent=c.rent.copy(), q=c.q.copy()) for k, c in s.ch.items()}
-        # scarce equipment and crews cost everyone more, not only the last buyer
-        O['scarcity_bn'] = float(sum((np.maximum(-m.dual(ROWOF.get(k, k)), 0)*use(k, ROWOF.get(k, k))).sum() for k in (*[c for c in CHAINS if c != 'line'], 'windzone', 'solarzone'))/1e9); s.annu += O['scarcity_bn']*1e9*step
+        # scarce equipment and crews cost everyone who orders this year more, not only the last buyer; plants already under way, lines and data centers signed earlier and keep their price
+        O['scarcity_bn'] = float(sum((np.maximum(-m.dual(ROWOF.get(k, k)), 0)*(use(k, ROWOF.get(k, k))-s.pre[k]/step)).sum() for k in (*[c for c in CHAINS if c != 'line'], 'windzone', 'solarzone'))/1e9); s.annu += O['scarcity_bn']*1e9*step; O['cost']['new'] = s.annu/1e9      # this year's premium belongs in this year's cost
         # power bills: energy, the cost of being ready for storms, and the clean standard, against the first year
-        now = O['price']+(price[:, S]*L_[:, S]).sum(1)/np.maximum(tot, 1)+need*O['cesprice']/1e3; s.p0 = now if s.p0 is None else s.p0; rise = np.clip((now-s.p0)/w.RETAIL, -.4, 1.5); O['bill_rise'] = rise
+        now = O['price']+(price[:, S]*L_[:, S]).sum(1)/np.maximum(tot, 1)+need*O['cesprice']; s.p0 = now if s.p0 is None else s.p0; rise = np.clip((now-s.p0)/w.RETAIL, -.4, 1.5); O['bill_rise'] = rise
         s.dfac *= ((1+rise)**a['demand_elasticity']/s.dfac)**(1-(1-a['demand_adjust'])**step); s.rise = rise
         s.dclevel = float((1+np.average(rise, weights=w.DCG))**a['dc_elasticity']); s.dcpull = ((1+rise)/np.average(1+rise, weights=w.DCG))**a['dc_siting']*np.where(O['dcwait'] > 1, 1-a['dc_wait_moves'], 1.)
         s.old_units(y, step, price)
@@ -487,8 +488,8 @@ class Sim:
         # a regulated or public utility decides in its resource plan, filed every few years; a merchant owner can decide in any year
         cyc = max(1, int(round(a['plan_cycle_years']))); turn = c.kind.eq('merchant') | np.array([step >= cyc or (y+zlib.crc32(str(e).encode())) % cyc == 0 for e in c.entity])
         free = run & c.close.isna() & ~c.why.str.startswith(('uneconomic', 'age', 'plan')); cand = run & turn & ~c.why.str.startswith(('uneconomic', 'age', 'plan')) & (c.neg >= need) & (~(c.close <= y+a['coal_notice']+.5))
-        # a scheduled carbon price or closing date is a known loss, not a guess about the market: an owner facing losses beyond what it will bear gives notice in its next plan, with no yearly limit (Espen, December 25, 2026)
-        known = y >= p['expect_from'] and (p['price'] or p['pps'])
+        # a test (coal_early): a scheduled carbon price or closing date is a known loss, so an owner facing losses beyond what it will bear gives notice in its next plan. It has no record behind it, and Britain's owners after 2015 didn't act so (tests/test_coal_history.py)
+        known = p['coal_early'] and y >= p['expect_from'] and (p['price'] or p['pps'])
         if not held:
             c['haz'] = c.haz-np.log(1-odds)*step*free; drawn = free & (c.haz > c.draw)
             for r in range(w.NG):

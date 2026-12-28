@@ -4,7 +4,7 @@ import sys, os, json, time, itertools, hashlib, numpy as np
 from multiprocessing import get_context
 from .base import RAW, DATA
 from . import policy as PO
-OUT = RAW+'/runs8'; os.makedirs(OUT, exist_ok=True)
+OUT = RAW+'/runs9'; os.makedirs(OUT, exist_ok=True)
 # Which code and data made a run: everything the model reads from the repository. If any of it changes, old results no longer count as current. Raw downloads aren't covered; new results from them go to a new folder.
 CODE = ('base.py', 'world.py', 'policy.py', 'lines.py', 'sim.py', 'lp.py', 'adequacy.py', 'industry.py')
 INPUTS = ('assumptions.csv', 'industries.csv', 'retail_rooftop.csv', 'links.csv', 'nerc_minimum.csv', 'nuclear_sites.csv', 'pjm_accreditation.csv', 'pjm_requirement.csv', 'ties_alternative.csv', 'ties_notexas.csv', 'ties_midwest20.csv', 'coal_storage_miles.csv', 'coal_units.csv', 'gas_switch.csv', 'county_zone.csv', 'fuel2025_gas_state_month.csv', 'gen2025_zone_month.csv', 'national_model.csv', 'planned.csv', 'storage_zones.json', 'vre_ratio.csv', 'zone_energy.csv', 'zones.csv', 'vre_bins_wind.csv', 'vre_bins_solar.csv', 'vre_bins_offwind.csv', 'research/data_centers_by_state.csv', 'research/nuclear_events.csv', 'research/siting_restrictions_by_state.csv', 'research/transmission_projects.csv', 'research/connection_agreements.csv')
@@ -35,7 +35,7 @@ def catalog():
     for k, v in I.items(): var[f'plan~idea={k}'] = scenario(SW, **v)
     var['cl~idea=conn4'] = scenario(['baaja'], **I['conn4']); var['plan~before_dec23'] = scenario([q for q in SW if q not in ('queue', 'largeload')], ties='nerc'); var['plan~demand=pjm'] = scenario(SW, demand='pjm'); var['cl~demand=pjm'] = scenario(['baaja'], demand='pjm'); var['plan~pjm_rule=off'] = scenario(SW, pjm_rule=False); var.update({f'{b}{x}': scenario(on, **({'demand': 'pjm'} if 'pjm' in x else {})) for b, on in (('cl', ['baaja']), ('plan', SW)) for x in ('~idea=nogas', '~demand=pjm+nogas')}); var['plan~demand=pjm+flexnowall'] = scenario(SW, demand='pjm', **I['flexnowall'])
     for x in (.5, 0.): var[f'plan~expect_share={x}'] = scenario(SW, expect_share=x)      # owners and builders count on half the scheduled carbon price, or look only at this year's
-    var.update({f'plan~coal_cap={x}': scenario(SW, coal_cap=x) for x in (.08, .22)}); var['plan~switch_end=2045'] = scenario(SW, switch_end=2045); var['plan~switch_loan=False'] = scenario(SW, switch_loan=False); var.update({f'plan~ease={x}': scenario(SW, ease=x) for x in ('conn', 'build', 'all')})      # switched units stop burning gas, or lose the refinancing; the building limits doubled from 2029
+    var['plan~coal_early=True'] = scenario(SW, coal_early=True); var['plan~switch_end=2045'] = scenario(SW, switch_end=2045); var['plan~switch_loan=False'] = scenario(SW, switch_loan=False); var.update({f'plan~ease={x}': scenario(SW, ease=x) for x in ('conn', 'build', 'all')})      # switched units stop burning gas, or lose the refinancing; the building limits doubled from 2029
     # packages of the untested changes: connections 4 or 6 points a year faster, with every new data center able to turn down
     for n in (4, 6): var[f'plan~idea=package{n}'] = scenario(SW, conn_extra=n/100, flex_from=2026, sens={'dc_flex_share': 'high'})
     R = {}
@@ -45,7 +45,7 @@ def catalog():
         # what drives each part of the system, one at a time (gridsim/industry.py; data/industries.csv)
         for k in ('all.response', 'all.lead', 'all.ahead', 'all.capacity_cost', 'wind.response', 'crew.response', 'equip.response', 'turbine.response', 'solar.response', 'studies.response', 'windzone.response', 'solarzone.response', 'all.learn_rate', 'orders_years_law' if b == 'plan' else 'orders_years_market', 'conn_built', 'conn_quit_cost', 'conn_clear_years', 'demand_elasticity', 'dc_siting', 'dc_elasticity', 'roof_price_elasticity', 'roof_value_elasticity', 'wacc'):
             for x in ('low', 'high'): R[f'{b}?{k}={x}'] = scenario(on, sens={k: x})
-        for k in ('coal_odds_loss', 'coal_odds_base', 'nuclear_zone_mw') if b == 'current' else ('coal_stick_iou', 'coal_odds_loss', 'coal_odds_base', 'nuclear_zone_mw', 'coal_look_years', 'build_look_years', 'plan_cycle_years', 'switch_cap', 'pool_share', 'crew.training_share'):
+        for k in ('coal_odds_loss', 'coal_odds_base', 'nuclear_zone_mw') if b == 'current' else ('coal_stick_iou', 'coal_odds_loss', 'coal_odds_base', 'nuclear_zone_mw', 'coal_look_years', 'build_look_years', 'switch_cap', 'pool_share', 'crew.training_share'):
             for x in ('low', 'high'): R[f'{b}?{k}={x}'] = scenario(on, sens={k: x})
         for x in (4,): R[f'{b}?linedelay={x}'] = scenario(on, linedelay=x)
     # whole sets of assumptions, to see what outcomes they give together. None is a forecast

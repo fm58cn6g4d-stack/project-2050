@@ -32,6 +32,26 @@ def physics():
     check('Storage gives back no more than it took in, less losses', bad['store'] < 3, f"largest excess {max(bad['store'], 0):.3f} MWh in a day")
 
 
+def money():
+    """Four errors found in review (#801), each with a check so that it can't come back."""
+    t = {x: sim.Sim(runs.scenario(runs.SW, sens={'crew.training_share': x, 'line.training_share': x})) for x in ('low', 'high')}; g = {x: [t[x].aid(2030, k)[1] for k in ('crew', 'line')] for x in t}
+    check('More or less help with training reaches the makers it is meant for', all(a < b for a, b in zip(g['low'], g['high'])), f"public share of training cost, building crews and line crews: {g['low']} at the low setting, {g['high']} at the high one")
+    s = start('plan', Y[:7]); far = 0.; hit = []
+    for i, y in enumerate(s.years):
+        s.year(y, y-(s.years[i-1] if i else 2025)); o = s.O; r = np.asarray(o['bill_rise']); inside = (r > -.39) & (r < 1.49)
+        if o['need'] and o['cesprice'] > 1:
+            storm = r*w.RETAIL+s.p0-o['price']-o['need']*o['cesprice']; hit.append(round(float(o['need']*o['cesprice']), 1)); far = max(far, float(-storm[inside].min())); assert o['cesprice'] <= s.p['ces_cap']+.01      # what is left after power and the standard is the cost of storm hours, which can't be negative or absurd
+    check('The clean standard is on power bills in full', len(hit) > 0 and far < .01, f'it adds {hit} dollars a megawatt-hour in the years when suppliers pay for credits')
+    low = 0.; odd = []; n = 0
+    for f in glob.glob(OUT+'/*.json'):
+        d = json.load(open(f)); o = d['out']; ys = sorted(map(int, o)); last = 0.; y0 = 2025; pr = d['setting']
+        for y in ys:
+            q = o[str(y)]; low = max(low, q['scarcity_bn']*(y-y0)-(q['cost']['new']-last)); last = q['cost']['new']; y0 = y; n += 1
+            if pr['pjm_rule'] and y >= 2027 and q['pjm']['short'] > 5 and q['pjm']['price'] < .99*(A['pjm_price_cap'] if y < 2030 else A['pjm_price']): odd.append((os.path.basename(f), y, round(q['pjm']['short']), round(q['pjm']['price'])))
+    check('Each year’s cost includes that year’s premium for full factories and crews', low < 1e-3, f'{n:,} run-years')
+    check('The Mid-Atlantic is reported short only when a shortage was the cheapest way out', not odd, f'{n:,} run-years, coal units newly switched to gas counted' if not odd else f'{len(odd)}: {odd[:4]}')
+
+
 def relax():
     s = start('plan', Y[:6]); s.run(); m = s.m; o0 = m.obj; b = m.basis; txt = []; ok = True
     for row, n in (('conn', 'grid connections'), ('crew', 'crews'), ('equip', 'equipment'), ('turbine', 'gas turbines'), ('windind', 'wind industry')):
@@ -81,7 +101,7 @@ def saved():
             q = np.maximum(np.array(o['dcload'], float)-np.array(d['out'][str(p['flex_from'])]['dcload'], float), 0)*1e6/8760; most = sh*np.maximum(q-np.array(o['dcwait'], float), 0)[sim.AD.PJ].sum()*sim.AD.rating(int(y))['dr']; off = max(off, o['pjm']['parts'].get('datacenters', 0.)-most)
     check('No data center counts as turned down before it is connected', off < 1, f'largest excess {off:.1f} MW')
     check('No reactor is built where state law blocks it', not law, f'{int((w.NUCOK == 0).sum())} zones closed to new reactors, except in the one test that lifts those laws' if not law else str(law[:3]))
-    check('No area builds wind or solar faster than its developers could', fast < 5, f'{nz:,} zone-years checked against what each zone’s developers had grown to' if fast < 5 else f'{fast:.0f} MW over: {worst_}')
+    check('No area builds wind or solar faster than the model’s developers there could', fast < 5, f'{nz:,} zone-years checked against what each zone’s developers had grown to' if fast < 5 else f'{fast:.0f} MW over: {worst_}')
     C = D.get('current'); P = D.get('plan'); start_ = dict(staffing=2027, credits=2029, price=2029, ces=2031, pps=2030, ccs45q=2030, gridlaw=2030, queue=2032, largeload=2030, utilrules=2029, gridmoney=2030, builder=2032, delivery=2027, vehicles=2027, heat=2027, wx=2027, refi=2029); bad = []; first = []
     # the carbon price is charged from 2031, but builders act on it from 2029, once the law exists (build_look_years); nothing may move before then
     for k, y0 in start_.items():
@@ -112,4 +132,4 @@ def estimate():
 
 
 if __name__ == '__main__':
-    same(); saved(); physics(); relax(); os.makedirs(DATA+'/results', exist_ok=True); json.dump(RES, open(DATA+'/results/logic.json', 'w'), indent=1); sys.exit(0 if all(r['ok'] for r in RES) else 1)
+    same(); saved(); money(); physics(); relax(); os.makedirs(DATA+'/results', exist_ok=True); json.dump(RES, open(DATA+'/results/logic.json', 'w'), indent=1); sys.exit(0 if all(r['ok'] for r in RES) else 1)

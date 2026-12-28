@@ -73,6 +73,14 @@
    "utility": 21.6
   }
  },
+ "britain": {
+  "start": 17.5,
+  "real": 8.5,
+  "rule": 10.2,
+  "low_loss": 11.7,
+  "high_loss": 8.6,
+  "early": 0.0
+ },
  "odds": {
   "base": [
    -3.455,

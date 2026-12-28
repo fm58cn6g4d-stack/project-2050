@@ -57,8 +57,13 @@ def main():
     P = [row('What closed', real(all_)), row('The rule', forward(b, all_))]; use = {k: float(A.value['coal_odds_'+k])*(30 if k == 'loss' else 1) for k in F}; act = gone <= 2025
     for k, v, s in zip(F, b, se): assert abs(v-use[k]) < max(.02, .15*s), f'coal_odds_{k}: the simulator uses {use[k]:.3f}, the fit gives {v:.3f}'
     assert abs(blind['rule']['total']/blind['real']['total']-1) < .25, blind; assert L0-L > 5, 'losses add nothing to the fit'
+    # Britain, as a check from outside the record: its carbon price rose in April 2015, its owners were merchants, its big units averaged about 45 years old, and they lost about $50 a kilowatt a year (the energy
+    # model's estimate, models/tools/energy/assumptions.csv, coal_ramp; the loss is the weak number, so half and one and a half times are shown). 17.5 GW in 2015 had become 8.5 in 2019 (DUKES, same row).
+    # The U.S. odds are used unchanged. The other rule tested in the simulator (coal_early) has a merchant owner give notice after two years of losses, which would leave none.
+    left = lambda loss: round(17.5*float(np.prod([1-expit(use['base']+use['merchant']+use['age']*(y-1970-45)/10+use['loss']*loss/30) for y in range(2015, 2019)])), 1); britain = dict(start=17.5, real=8.5, rule=left(50), low_loss=left(25), high_loss=left(75), early=0.)
+    assert abs((17.5-britain['rule'])/(17.5-8.5)-1) < .25, britain
     fleet = pd.DataFrame({y: alive(y-1).groupby('reg').mw.sum() for y in range(2015, 2026)}); s = (pd.DataFrame({y: U[U.gone == y].groupby('reg').mw.sum() for y in range(2015, 2026)}).reindex(fleet.index).fillna(0)/fleet).where(fleet > 5000).values; s = s[~np.isnan(s)]
-    o = dict(rows=P, blind=blind, odds={k: [round(float(v), 3), round(float(s), 3)] for k, v, s in zip(F, b, se)}, better_with_losses=round(float(L0-L), 1), start_gw=T(mw), share_all=round(T(mw[act])/T(mw), 2), regional_pace=dict(median=round(float(np.median(s)), 3), p90=round(float(np.quantile(s, .9)), 3), max=round(float(s.max()), 3)), national_best=round(float((U[U.gone.between(2015, 2025)].groupby('gone').mw.sum()/pd.Series({y: alive(y-1).mw.sum() for y in range(2015, 2026)})).max()), 3))
+    o = dict(rows=P, blind=blind, britain=britain, odds={k: [round(float(v), 3), round(float(s), 3)] for k, v, s in zip(F, b, se)}, better_with_losses=round(float(L0-L), 1), start_gw=T(mw), share_all=round(T(mw[act])/T(mw), 2), regional_pace=dict(median=round(float(np.median(s)), 3), p90=round(float(np.quantile(s, .9)), 3), max=round(float(s.max()), 3)), national_best=round(float((U[U.gone.between(2015, 2025)].groupby('gone').mw.sum()/pd.Series({y: alive(y-1).mw.sum() for y in range(2015, 2026)})).max()), 3))
     json.dump(o, open(HERE+'/data/results/coal_history.json', 'w'), indent=1); [print(r) for r in P+list(blind.values())]; print({k: v for k, v in o.items() if k not in ('rows', 'blind')}); print('OK')
 
 
