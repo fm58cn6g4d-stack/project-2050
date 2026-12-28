@@ -38,19 +38,19 @@ def shapes(name, dt=3):
     return dict(load=load, hp=hl/norm[:, None], ev=ev, old=old, new=new, av=av, wt=wt, cyc=cyc, month=mo, gasx=gx, T=T, dt=dt)
 
 
-def system(o, y, p):
+def system(d, y):
     """The parts of a scenario year this model needs, by zone (MW)."""
-    a = lambda t: np.array(o['cap'].get(t, np.zeros(NZ)), float); vn = {t: np.array(o['vnew'][t], float) for t in o['vnew']}; gn = {t: np.array(o['gnew'][t], float) for t in o['gnew']}; cp = PO.carbon_price(y, p['price_first'], p['price_repeal'], p['price_scale']) if p['price'] else 0.
+    o, p = d['out'][str(y)], d['setting']; a = lambda t: np.array(o['cap'].get(t, np.zeros(NZ)), float); vn = {t: np.array(o['vnew'][t], float) for t in o['vnew']}; gn = {t: np.array(o['gnew'][t], float) for t in o['gnew']}; cp = PO.carbon_price(y, p['price_first'], p['price_repeal'], p['price_scale']) if p['price'] else 0.
     cap = dict(coal=a('coal'), coalccs=a('coalccs'), gascc=np.maximum(a('gascc')-gn['gascc'], 0), gascc_new=gn['gascc'], gasct=np.maximum(a('gasct')-gn['gasct'], 0), gasct_new=gn['gasct'], gasst=a('gasst'), oil=a('oil'), gasccs=a('gasccs')); v = {t: (np.maximum(a(t)-vn[t], 0), vn[t]) for t in ('wind', 'solar', 'offwind')}
-    _, parts, dc = w.demand(y, p); dc = np.maximum(dc-np.array(o['dcwait'], float)*8760, 0)
-    sh_ = p.get('sens', {}).get('dc_flex_share'); flex = (float(w.ROWS['dc_flex_share'][sh_ or 'value']) if p['largeload'] and y >= 2030 else 0.)*np.maximum(dc-w.dc_zone(p['flex_from'], p['demand']), 0)/8760
-    return dict(flex=flex, cap=cap, vre=v, nuclear=a('nuclear'), geo=a('geo'), batt=a('battery'), batt_mwh=np.array(o['batt_mwh'], float), psh=a('psh'), ldes=a('ldes'), link=np.array(o['linkcap'], float)-LK.mw_fwd.values, dc=dc, ev=parts['ev'], hp=parts['hp'], base=(w.E25-w.dc_zone(2025))*(1+w.BASEG(p['demand']))**(y-2025), roof=max(0., 7*(min(y, 2040)-2025)+3*max(0, y-2040)), carbon=cp, year=y, q45g=np.array(o['q45g'], float), q45c=float(o['q45c']), capt=p['capture'], gas=p['gas'], sc=np.maximum(state_carbon(y)*1.03**min(y-2026, 20), cp))
+    parts, dc = o['parts'], np.array(o['dcload'], float)*1e6; dc = np.maximum(dc-np.array(o['dcwait'], float)*8760, 0)
+    sh_ = p.get('sens', {}).get('dc_flex_share'); flex = (float(w.ROWS['dc_flex_share'][sh_ or 'value']) if p['largeload'] and y >= 2030 else 0.)*np.maximum(dc-np.array(d['out'][str(p['flex_from'])]['dcload'], float)*1e6, 0)/8760
+    return dict(flex=flex, cap=cap, vre=v, nuclear=a('nuclear'), geo=a('geo'), batt=a('battery'), batt_mwh=np.array(o['batt_mwh'], float), psh=a('psh'), ldes=a('ldes'), link=np.array(o['linkcap'], float)-LK.mw_fwd.values, dc=dc, ev=parts['ev'], hp=parts['hp'], base=(w.E25-w.dc_zone(2025))*(1+w.BASEG(p['demand']))**(y-2025)*np.array(o['demand_response'], float), roof=o['roof_gw'], carbon=cp, year=y, q45g=np.array(o['q45g'], float), q45c=float(o['q45c']), capt=p['capture'], gas=p['gas'], sc=np.maximum(state_carbon(y)*1.03**min(y-2026, 20), cp))
 
 
 def inputs(sy, sh):
     """Numbers for the small model: demand, must-take, wind and solar, plant limits and running costs, zone by time step."""
     y, T, mo = sy['year'], sh['T'], sh['month']; g = w._ng[sy['gas']]; b = np.array([g.loc[min(y, 2050), w._cd[ST[z]]] for z in ZS]); f = w.interp(y, [2025, 2035], [1, .5]); gp = np.minimum((b*(1+(w._ratio-1)*f))[:, None]*np.clip(w._shape[:, mo], .5, 4)*sh['gasx'], 40)
-    load = sy['base'][:, None]*sh['load']/8760+sy['dc'][:, None]/8760+(sy['ev']-w.NAT.loc[('cl_L', 2025), 'ev_twh'])*1.05e6*w._rs[:, None]*sh['ev'][None]+sy['hp']*1.05e6*w.HP_Z[:, None]*sh['hp']-sy['roof']*1e3*w._rs[:, None]*sh['old']['solar']/.82*.68
+    load = sy['base'][:, None]*sh['load']/8760+sy['dc'][:, None]/8760+(sy['ev']-w.NAT.loc[('cl_L', 2025), 'ev_twh'])*1.05e6*w._rs[:, None]*sh['ev'][None]+sy['hp']*1.05e6*w.HP_Z[:, None]*sh['hp']-sy['roof']*1e3*w.ROOFZ[:, None]*sh['old']['solar']/.82*.68
     must = sy['nuclear'][:, None]*sh['av']['nuclear']+sy['geo'][:, None]*.9+w.IMP[:, mo]; must[ZI['NY_NYCLI']] += 750; must[ZI['MA']] += 720
     for k, v in w.MUST.items(): must += v[:, mo]
     vre = sum(sy['vre'][t][0][:, None]*sh['old'][t]+sy['vre'][t][1][:, None]*sh['new'][t] for t in sy['vre']); cap = np.stack([sy['cap'][t][:, None]*sh['av'][CLS[t]] for t in TT]); sc = sy['sc'][:, None]

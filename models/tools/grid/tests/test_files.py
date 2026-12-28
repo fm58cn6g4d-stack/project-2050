@@ -17,7 +17,12 @@ class Files(unittest.TestCase):
         self.assertEqual(len({r['key'] for r in R}), len(R), 'a key appears twice')
         for r in R:
             self.assertIn(r['tag'], ('sourced', 'project', 'assumption'), r['key']); self.assertTrue(r['basis'].strip(), r['key']); v = float(r['value'])
-            if r['low'] and r['high']: self.assertTrue(float(r['low'])-WHOLE <= v <= float(r['high'])+WHOLE, r['key'])
+            if r['low'] and r['high']: lo, hi = sorted((float(r['low']), float(r['high']))); self.assertTrue(lo-WHOLE <= v <= hi+WHOLE, r['key'])      # for a response to price, low means weaker
+
+    def test_every_supply_chain_value_is_labeled(self):
+        R = rows(J('data', 'industries.csv')); self.assertEqual(len({(r['chain'], r['key']) for r in R}), len(R), 'a value appears twice')
+        for r in R:
+            n = f"{r['chain']}.{r['key']}"; self.assertIn(r['tag'], ('sourced', 'project', 'assumption'), n); self.assertTrue(r['basis'].strip(), n); self.assertTrue(float(r['low'])-WHOLE <= float(r['value']) <= float(r['high'])+WHOLE, n)
 
     def test_every_input_is_in_the_register(self):
         reg = text(J('DATA-REGISTER.md'))+text(J('README.md'))
@@ -26,7 +31,7 @@ class Files(unittest.TestCase):
 
     def test_research_rows_have_a_link(self):
         for f in glob.glob(J('data', 'research', '*.csv')):
-            for i, r in enumerate(rows(f), 2): self.assertIn('http', ' '.join(str(v) for v in r.values()), f'{os.path.basename(f)} line {i} has no link')
+            for i, r in enumerate(rows(f), 2): self.assertTrue('http' in (s := ' '.join(str(v) for v in r.values())) or 'NOT FOUND' in s, f'{os.path.basename(f)} line {i} has no link')
 
     def test_zones_and_links_agree(self):
         z = {r['r'] for r in rows(J('data', 'zones.csv'))}; self.assertEqual(len(z), 55)

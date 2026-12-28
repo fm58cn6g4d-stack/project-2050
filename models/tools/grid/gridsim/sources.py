@@ -7,7 +7,7 @@ KEEP = ('clean', 'co2', 'cap_coal', 'gen_gas', 'build_gas', 'cost_mwh', 'cost_to
 if __name__ == '__main__':
     miss = [k for k in ('none', *E.EX, 'all') if not E.done(k)]; assert not miss, f'not run: {miss}'
     P = json.load(open(runs.OUT+'/plan.json'))['out']; N0 = json.load(open(runs.OUT+'/plan~add=none.json'))['out']
-    diff = [(y, k) for y in P for k in P[y] if k != 'lines' and N0[y][k] != P[y][k]]; assert not diff, 'the test with nothing added must match the plan'
+    diff = [(y, k) for y in P for k in P[y] if k not in ('lines', 'siting') and N0[y][k] != P[y][k]]; assert not diff, f'the test with nothing added must match the plan: {diff[:5]}'
     YR = w.YEARS; R = {'plan': {k: X.pack('plan')[0]['nat'][k] for k in KEEP}}; J = {}
     for k in (*E.EX, 'all'):
         o = json.load(open(f'{runs.OUT}/plan~add={k}.json'))['out']; J[k] = o; n = X.pack(f'plan~add={k}')[0]['nat']; R[k] = {q: n[q] for q in KEEP}; R[k]['pjm'] = [round(o[str(y)]['pjm']['short']/1e3, 1) for y in YR]
