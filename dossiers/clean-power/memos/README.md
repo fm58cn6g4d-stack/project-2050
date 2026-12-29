@@ -36,7 +36,7 @@ Asked for by Espen's December 4 decisions. Each books nothing until the R07-R17 
 | --- | --- | --- |
 | [11. Spreading out coal plant closures](11-coal-closing-dates.md) | **B**: a last closing date, spread over 2033-39, for each plant that takes one of `CLI-11.07`'s refinancing loans; plants that switch to gas qualify for the coal equipment they shut | about $0.26B (to $1.6B), against $0.25B booked; about 0.0 point of FY2056 debt |
 
-**Asked for by Espen on December 29, 2026 (keep the wind and solar goals and close the gap); open.** It books nothing.
+**Asked for by Espen on December 29, 2026 (keep the wind and solar goals and close the gap); decided December 29 as recommended (`DEC-2026-12-29-04`, `-05`).** It books nothing; the rebooking on the factory rule is a later PR.
 
 | Memo | Recommended | Quick estimate |
 | --- | --- | --- |
